@@ -1,56 +1,62 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VbUrL-00068s-36
-	for mharc-grub-devel@gnu.org; Wed, 30 Oct 2013 08:26:51 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:52856)
+	id 1VbaGd-0008U9-C0
+	for mharc-grub-devel@gnu.org; Wed, 30 Oct 2013 14:13:19 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:36226)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VbUrE-000687-Ls
-	for grub-devel@gnu.org; Wed, 30 Oct 2013 08:26:50 -0400
+	(envelope-from <daniel.kiper@oracle.com>) id 1VbTpU-0006f5-A5
+	for grub-devel@gnu.org; Wed, 30 Oct 2013 07:21:00 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VbUr4-0005Gn-2v
-	for grub-devel@gnu.org; Wed, 30 Oct 2013 08:26:44 -0400
-Received: from mail-ea0-x22b.google.com ([2a00:1450:4013:c01::22b]:61868)
+	(envelope-from <daniel.kiper@oracle.com>) id 1VbTpL-0006uo-JH
+	for grub-devel@gnu.org; Wed, 30 Oct 2013 07:20:52 -0400
+Received: from userp1040.oracle.com ([156.151.31.81]:50116)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VbUr3-0005Gd-RP
-	for grub-devel@gnu.org; Wed, 30 Oct 2013 08:26:34 -0400
-Received: by mail-ea0-f171.google.com with SMTP id h10so614963eak.16
-	for <grub-devel@gnu.org>; Wed, 30 Oct 2013 05:26:33 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:cc:subject
-	:references:in-reply-to:content-type;
-	bh=4Rb+TEURASyYnS/+PXVr0x3IMIloNpsHadVZNLjkx8I=;
-	b=jHE1v0n/0BO0odieG6b/qaD9EgKtBvn0c4SRUX4L7IiPghe/PeqFg3EhMMZJ7Ubjr+
-	5KArkUC5xD9TKbOgS045W05vKGpplU86hUVdonEAV34nY5KQQMzzyI+TvcnKS4RgRE7A
-	xTZbYiRanvv80gcZvpHvJ9gN6zVNHXfBfnZtTM9s27P7cchVTOJIu+bYdC3IdGweG8F5
-	HOK/hljrTd0uWh5ZJqPq+hVofGwrzIgdKYismst6jQbrbNKiFq0hwXArv5kuvVsNd+9U
-	OUy0iGWuNO2NorI8/D3s0r33I71GOQBJQ+C/yp5iIXqWthg9yxVNekPIZMI6RWDzO/Qx
-	Deyw==
-X-Received: by 10.14.148.136 with SMTP id v8mr4796474eej.13.1383135992977;
-	Wed, 30 Oct 2013 05:26:32 -0700 (PDT)
-Received: from [192.168.1.16] (31-249.1-85.cust.bluewin.ch. [85.1.249.31])
-	by mx.google.com with ESMTPSA id b42sm82929695eem.9.2013.10.30.05.26.31
-	for <multiple recipients>
-	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Wed, 30 Oct 2013 05:26:32 -0700 (PDT)
-Message-ID: <5270FAF6.30600@gmail.com>
-Date: Wed, 30 Oct 2013 13:26:30 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:17.0) Gecko/20131005 Icedove/17.0.9
+	(envelope-from <daniel.kiper@oracle.com>) id 1VbTpL-0006ua-Bi
+	for grub-devel@gnu.org; Wed, 30 Oct 2013 07:20:43 -0400
+Received: from ucsinet21.oracle.com (ucsinet21.oracle.com [156.151.31.93])
+	by userp1040.oracle.com (Sentrion-MTA-4.3.1/Sentrion-MTA-4.3.1) with
+	ESMTP id r9UBJZ8i024418
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK);
+	Wed, 30 Oct 2013 11:19:36 GMT
+Received: from aserz7022.oracle.com (aserz7022.oracle.com [141.146.126.231])
+	by ucsinet21.oracle.com (8.14.4+Sun/8.14.4) with ESMTP id
+	r9UBJX9I019739
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=NO);
+	Wed, 30 Oct 2013 11:19:34 GMT
+Received: from abhmt107.oracle.com (abhmt107.oracle.com [141.146.116.59])
+	by aserz7022.oracle.com (8.14.4+Sun/8.14.4) with ESMTP id
+	r9UBJXUB028387; Wed, 30 Oct 2013 11:19:33 GMT
+Received: from debian70-amd64.local.net-space.pl (/89.174.63.77)
+	by default (Oracle Beehive Gateway v4.0)
+	with ESMTP ; Wed, 30 Oct 2013 04:19:32 -0700
+Date: Wed, 30 Oct 2013 12:19:24 +0100
+From: Daniel Kiper <daniel.kiper@oracle.com>
+To: Jan Beulich <JBeulich@suse.com>
+Subject: Is: Wrap-up Was: Re: EFI and multiboot2 devlopment work for Xen
+Message-ID: <20131030111924.GE3425@debian70-amd64.local.net-space.pl>
+References: <20131021125756.GA3626@debian70-amd64.local.net-space.pl>
+	<526599A8.9090501@gmail.com> <52663D54.2020800@gmail.com>
+	<20131028162603.GA4716@phenom.dumpdata.com>
+	<526EA686.70008@gmail.com>
+	<526F7FC402000078000FD7BA@nat28.tlf.novell.com>
 MIME-Version: 1.0
-To: Andrew Cooper <andrew.cooper3@citrix.com>
-Subject: Re: [Xen-devel] Grant table version
-References: <526EA78A.6020104@gmail.com> <526EAF78.2070408@citrix.com>
-In-Reply-To: <526EAF78.2070408@citrix.com>
-X-Enigmail-Version: 1.5.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="----enig2DADMBLHWRWXHKGRUEROP"
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:4013:c01::22b
-Cc: The development of GRUB 2 <grub-devel@gnu.org>,
-	"xen-devel@lists.xen.org" <xen-devel@lists.xen.org>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <526F7FC402000078000FD7BA@nat28.tlf.novell.com>
+User-Agent: Mutt/1.5.21 (2010-09-15)
+X-Source-IP: ucsinet21.oracle.com [156.151.31.93]
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
+X-Received-From: 156.151.31.81
+X-Mailman-Approved-At: Wed, 30 Oct 2013 14:13:17 -0400
+Cc: The development of GNU GRUB <grub-devel@gnu.org>, keir@xen.org,
+	david.woodhouse@intel.com, stefano.stabellini@eu.citrix.com,
+	arvidjaar@gmail.com,
+	Vladimir =?utf-8?Q?'=CF=86-coder=2Fphcoder'?= Serbinenko
+	<phcoder@gmail.com>, linux-kernel@vger.kernel.org,
+	mjg59@srcf.ucam.org, xen-devel@lists.xen.org, mchang@suse.com,
+	shidokht.yadegari@oracle.com, seth.goldberg@oracle.com,
+	ross.philipson@citrix.com, mchang.novell@gmail.com,
+	neal.pollack@oracle.com, boris.ostrovsky@oracle.com,
+	richard.l.maliszewski@intel.com, ian.campbell@citrix.com
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -63,73 +69,62 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 30 Oct 2013 12:26:50 -0000
+X-List-Received-Date: Wed, 30 Oct 2013 11:21:01 -0000
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
-------enig2DADMBLHWRWXHKGRUEROP
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Hi,
 
-On 28.10.2013 19:39, Andrew Cooper wrote:
-> On 28/10/13 18:06, Vladimir '=CF=86-coder/phcoder' Serbinenko wrote:
->> Hello, all. I'm working on pvgrub2 and my problem is following:
->> When you first use grant tables you commit yourself to a particular
->> grant table version. GRUB has to read from disk and hence use grant
->> tables. By doing so it commits anything that it loads to the same vers=
-ion.
->> Would it be possible to have a hypercall to reset grant table version?=
+Here is a short summary of our discussion. It looks
+that we have two choices right now:
+  - chainloader,
+  - multiboot2 protocol.
 
->> Of course, before doing such a call one would need to revoke all grant=
-s
->> or this call would discard all current grants.
->=20
-> You can change back and forth with grant table versions using the
-> GNTTABOP_set_version hypercall, so long as you have no active grants.
->=20
-> It is not possible to revoke a grant, as the grant ABI guarantees that =
-a
-> successful grant stays mapped until explicitly unmapped.  Otherwise, a
-> reset would cause unexpected pagefaults in the mapper domain.
->=20
-> For compatibility reasons it is not strictly required, but it is
-> certainly expected that a new kernel explicitly chooses a gnttab versio=
-n
-> using the hypercall.  There is certainly an area for problems if pvgrub=
-2
-> uses grant v2, then leaves v2 active and hands off to an older kernel
-> who expects v1 and doesn't explicitly set the version.
->=20
-> From this point of view, the safe course of action is to use whichever
-> type of grants you want, then tear down all the front/back pairs, and
-> reset the version to v1 before handing off.
->=20
-Thank you, that's what I did now.
-> ~Andrew
->=20
->>
->>
->>
->> _______________________________________________
->> Xen-devel mailing list
->> Xen-devel@lists.xen.org
->> http://lists.xen.org/xen-devel
->=20
+chainloader solution could be implemented quite easily. Some code should be
+added for command line parsing. However, all arguments for Xen itself and
+modules must be passed as single line with special separators (e.g. ///;
+correct me if I am wrong). This thing makes that solution not very convenient,
+especially if you would like to edit boot command line directly from boot
+loader. chainloader will support PE images directly. However, it could load
+only PE image with Xen. Xen image should load all other parts but they could
+be loaded from FAT filesystem only. This works because it was implemented
+in original Xen EFI implementation. Support for secure boot and shim loader
+could be added. It was implemented by SUSE guys and is available in latest SUSE
+distros. However, it is not merged into GRUB2 upstream (like linuxefi). I do
+not know what are GRUB2 and SUSE guys plans to upstream this solution.
 
+multiboot2 protocol requires some more changes. However, about 80% of code
+is ready. In this case Xen and modules are loaded by GRUB2 itself. It means
+that all images could be placed on any filesystem recognized by GRUB2. Options
+for Xen and modules are passed separately which simplifies command line editing
+in boot loader and parsing. multiboot2 protocol is very flexible and could be
+easily extended in the future if a need arises. Support for secure boot and
+shim loader could be added. However, it was not implemented yet. Probably
+linuxefi module could be used as a reference or even as a base for development.
+However, I do not know are there plans to support such solution by GRUB2
+community. Currently, support for native PE images signatures and GPG signatures
+is under development for GRUB2 upstream.
 
+Personally I prefer multiboot2 protocol solution because it is much
+more flexible and easier for use (even if it is more difficult to
+implement).
 
-------enig2DADMBLHWRWXHKGRUEROP
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+There is still open question that ExitBootServices() should be called by GRUB2
+loader or by loaded image itself on EFI platform. UEFI spec 2.4 states in many
+places that it is "OS loader" or "Operating System" responsibility. However,
+I think that "OS loader" should be understood as a integral piece of "Operating
+System" responsible for its load into memory without usage of any additional
+loader like GRUB2. So in this situation it looks that "Operating System" should
+call ExitBootServices() on EFI platforms instead of GRUB2. Even if we agree that
+this assumption is wrong I think that it is better to give an "Operating System"
+a choice to use boot services. This way OS could decide which source of information
+is more convenient in its case, do extra things with EFI platform support (e.g.
+get memory map directly from EFI) and call ExitBootServices() in relevant time.
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.15 (GNU/Linux)
-Comment: Using GnuPG with Icedove - http://www.enigmail.net/
+There is also third solution for issues with ExitBootServices(). In case
+of multiboot2 protocol OS could request that EFI should be left as is.
+Solution was proposed by Vladimir and I think that it makes sense. However,
+this does not solve problem with ExitBootServices() in case of other
+boot loaders/protocols. So we should take a decision accordingly to above
+considerations in regards to linux, chainloader and similar stuff.
 
-iF4EAREKAAYFAlJw+vYACgkQNak7dOguQgmBIgD+M5NkwTqQ/bzU31jQ0t8/nmq1
-Z4+7TWA0WTubaHOe9UwA/iM07FbUKNiK89XpO+2d+PNE9+qXwwvwYqvVZ/bLVBOM
-=nax/
------END PGP SIGNATURE-----
-
-------enig2DADMBLHWRWXHKGRUEROP--
+Daniel
 
