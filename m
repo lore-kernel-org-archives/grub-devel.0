@@ -1,55 +1,56 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VbEJE-0004ek-Be
-	for mharc-grub-devel@gnu.org; Tue, 29 Oct 2013 14:46:32 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:58376)
+	id 1VbUrL-00068s-36
+	for mharc-grub-devel@gnu.org; Wed, 30 Oct 2013 08:26:51 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:52856)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VbEJ4-0004cx-0e
-	for grub-devel@gnu.org; Tue, 29 Oct 2013 14:46:30 -0400
+	(envelope-from <phcoder@gmail.com>) id 1VbUrE-000687-Ls
+	for grub-devel@gnu.org; Wed, 30 Oct 2013 08:26:50 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VbEIu-0007Hs-Tf
-	for grub-devel@gnu.org; Tue, 29 Oct 2013 14:46:21 -0400
-Received: from mail-we0-x232.google.com ([2a00:1450:400c:c03::232]:54910)
+	(envelope-from <phcoder@gmail.com>) id 1VbUr4-0005Gn-2v
+	for grub-devel@gnu.org; Wed, 30 Oct 2013 08:26:44 -0400
+Received: from mail-ea0-x22b.google.com ([2a00:1450:4013:c01::22b]:61868)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VbEIu-0007GV-Ky
-	for grub-devel@gnu.org; Tue, 29 Oct 2013 14:46:12 -0400
-Received: by mail-we0-f178.google.com with SMTP id q59so280438wes.9
-	for <grub-devel@gnu.org>; Tue, 29 Oct 2013 11:46:10 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1VbUr3-0005Gd-RP
+	for grub-devel@gnu.org; Wed, 30 Oct 2013 08:26:34 -0400
+Received: by mail-ea0-f171.google.com with SMTP id h10so614963eak.16
+	for <grub-devel@gnu.org>; Wed, 30 Oct 2013 05:26:33 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type;
-	bh=OZUF4OASq5p09D2v1/3DxmWc/eLgxCPI5ejF+v5AuIs=;
-	b=Eixm1fZ5gYwQ2yeOe2rDT8Yuy0B8X4Xgfnqtv/mng5LBIlh0NsWYFtrClEYvG+yW7W
-	c/Aeu39Uuc9XtoyoP4vkMQY3jqC4aYmNfhyUpSlkq2vGocwKq8A9HdQhO7zdGpmTk9Ci
-	3NSQkAc182fY76v17DAKLuywkiT/CZ6xgNDJyir9axCes97U31MJEFtssGAgxGWVrnKu
-	QgCPvbhe5rr92fcZy3KTR7zY9ndgcCObbmwHjORKA/j2uDCi5SS5oWHs9dmfvkFQ2pH4
-	c5y+GUPgMTJmaiKCfBMQFtMLqQs2jqHU8N92aNne/uVQRFTE5l5spr7V08LsDTKgsxXr
-	l9LA==
-X-Received: by 10.194.1.139 with SMTP id 11mr844583wjm.33.1383072370123;
-	Tue, 29 Oct 2013 11:46:10 -0700 (PDT)
+	h=message-id:date:from:user-agent:mime-version:to:cc:subject
+	:references:in-reply-to:content-type;
+	bh=4Rb+TEURASyYnS/+PXVr0x3IMIloNpsHadVZNLjkx8I=;
+	b=jHE1v0n/0BO0odieG6b/qaD9EgKtBvn0c4SRUX4L7IiPghe/PeqFg3EhMMZJ7Ubjr+
+	5KArkUC5xD9TKbOgS045W05vKGpplU86hUVdonEAV34nY5KQQMzzyI+TvcnKS4RgRE7A
+	xTZbYiRanvv80gcZvpHvJ9gN6zVNHXfBfnZtTM9s27P7cchVTOJIu+bYdC3IdGweG8F5
+	HOK/hljrTd0uWh5ZJqPq+hVofGwrzIgdKYismst6jQbrbNKiFq0hwXArv5kuvVsNd+9U
+	OUy0iGWuNO2NorI8/D3s0r33I71GOQBJQ+C/yp5iIXqWthg9yxVNekPIZMI6RWDzO/Qx
+	Deyw==
+X-Received: by 10.14.148.136 with SMTP id v8mr4796474eej.13.1383135992977;
+	Wed, 30 Oct 2013 05:26:32 -0700 (PDT)
 Received: from [192.168.1.16] (31-249.1-85.cust.bluewin.ch. [85.1.249.31])
-	by mx.google.com with ESMTPSA id fp10sm3234781wib.2.2013.10.29.11.46.09
-	for <grub-devel@gnu.org>
+	by mx.google.com with ESMTPSA id b42sm82929695eem.9.2013.10.30.05.26.31
+	for <multiple recipients>
 	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Tue, 29 Oct 2013 11:46:09 -0700 (PDT)
-Message-ID: <5270026F.7000503@gmail.com>
-Date: Tue, 29 Oct 2013 19:46:07 +0100
+	Wed, 30 Oct 2013 05:26:32 -0700 (PDT)
+Message-ID: <5270FAF6.30600@gmail.com>
+Date: Wed, 30 Oct 2013 13:26:30 +0100
 From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
 	<phcoder@gmail.com>
 User-Agent: Mozilla/5.0 (X11; Linux x86_64;
 	rv:17.0) Gecko/20131005 Icedove/17.0.9
 MIME-Version: 1.0
-To: grub-devel@gnu.org
-Subject: Re: [grub-devel] loongson-2f mini-pc (fuloong) elf image generation.
-References: <CALUrRGf91+tjCd99Vo=900=7JStbEaOqmGsF7babf-C_f3=zvg@mail.gmail.com>	<51EB078D.3070303@volny.cz>	<CALUrRGeeL2VCjZW+oPBjA3KKzoBHp2LKNpm55rxOU-y2tfDG4Q@mail.gmail.com>	<51EBFE3F.2020509@volny.cz>	<CALUrRGfOaz=kOjmshpWqr3PJwFcrB5aB37Ewa426RtbsgjrOgw@mail.gmail.com>	<754db81ef5b348866aa9285809d3889d@mail.volny.cz>	<51F2960A.6030805@volny.cz>	<CALUrRGfQ4LEuSRGmotvT6odFwy7nh+WkDXjSDzFmPEtqJWjYJA@mail.gmail.com>	<51F2AE5E.5070700@gmail.com>	<CALUrRGchN_chd5L_A0BVHyZ7e3LJ0gv7tqry0q8yFeKffZVyDQ@mail.gmail.com>	<51F522F1.1030507@volny.cz>	<51F524DE.4040903@volny.cz>	<CALUrRGeS7zMGhz6A_SRrv0YLo5gvwoaPZngoKGn69Puu5a6kbw@mail.gmail.com>	<5238AD0C.60608@gmail.com>	<CALUrRGeduz4CEZmCq-oQRVp=u+6uRNP2UqZOQuVjxLe0FKWG=A@mail.gmail.com>	<CALUrRGeXHE7pCAtdEc0vR1KD0DLR2b_yfbKhFLF3DBuD4tRJ3g@mail.gmail.com>	<526D5531.7030601@gmail.com>	<CALUrRGcXHm+S9cFxGc+kUYYZaKEobJBWjCVAEB_S-KfntS6vLw@mail.gmail.com>	<526D7190.2090305@volny.cz>
-	<526D9702.4060403@gmail.com> <52700009.1020903@volny.cz>
-In-Reply-To: <52700009.1020903@volny.cz>
+To: Andrew Cooper <andrew.cooper3@citrix.com>
+Subject: Re: [Xen-devel] Grant table version
+References: <526EA78A.6020104@gmail.com> <526EAF78.2070408@citrix.com>
+In-Reply-To: <526EAF78.2070408@citrix.com>
 X-Enigmail-Version: 1.5.1
 Content-Type: multipart/signed; micalg=pgp-sha512;
 	protocol="application/pgp-signature";
-	boundary="----enig2WNUCIPKEERSPTKKSMIQC"
+	boundary="----enig2DADMBLHWRWXHKGRUEROP"
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:400c:c03::232
+X-Received-From: 2a00:1450:4013:c01::22b
+Cc: The development of GRUB 2 <grub-devel@gnu.org>,
+	"xen-devel@lists.xen.org" <xen-devel@lists.xen.org>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -62,65 +63,61 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 29 Oct 2013 18:46:30 -0000
+X-List-Received-Date: Wed, 30 Oct 2013 12:26:50 -0000
 
 This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
-------enig2WNUCIPKEERSPTKKSMIQC
+------enig2DADMBLHWRWXHKGRUEROP
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-On 29.10.2013 19:35, Ale=C5=A1 Nesrsta wrote:
-> Only short note below...
->=20
-> Dne 27.10.2013 23:43, Vladimir '=CF=86-coder/phcoder' Serbinenko napsal=
-(a):
->> On 27.10.2013 21:03, Ale=C5=A1 Nesrsta wrote:
->>>
->>>
->>> 2.
->>> I don't see loading of OHCI module in debug output !
->>> Do you really have this module included in your image?
->> I have to second this: OHCI module if loaded and there is at least one=
+On 28.10.2013 19:39, Andrew Cooper wrote:
+> On 28/10/13 18:06, Vladimir '=CF=86-coder/phcoder' Serbinenko wrote:
+>> Hello, all. I'm working on pvgrub2 and my problem is following:
+>> When you first use grant tables you commit yourself to a particular
+>> grant table version. GRUB has to read from disk and hence use grant
+>> tables. By doing so it commits anything that it loads to the same vers=
+ion.
+>> Would it be possible to have a hypercall to reset grant table version?=
 
->> PCI device available it will show "pciid =3D %x" message.
->> Can you modify grub_real_dprintf in misc.c to:
->> if (!debug)
->>    debug =3D "all";
+>> Of course, before doing such a call one would need to revoke all grant=
+s
+>> or this call would discard all current grants.
+>=20
+> You can change back and forth with grant table versions using the
+> GNTTABOP_set_version hypercall, so long as you have no active grants.
+>=20
+> It is not possible to revoke a grant, as the grant ABI guarantees that =
+a
+> successful grant stays mapped until explicitly unmapped.  Otherwise, a
+> reset would cause unexpected pagefaults in the mapper domain.
+>=20
+> For compatibility reasons it is not strictly required, but it is
+> certainly expected that a new kernel explicitly chooses a gnttab versio=
+n
+> using the hypercall.  There is certainly an area for problems if pvgrub=
+2
+> uses grant v2, then leaves v2 active and hands off to an older kernel
+> who expects v1 and doesn't explicitly set the version.
+>=20
+> From this point of view, the safe course of action is to use whichever
+> type of grants you want, then tear down all the front/back pairs, and
+> reset the version to v1 before handing off.
+>=20
+Thank you, that's what I did now.
+> ~Andrew
+>=20
 >>
->> So we can be sure that the message wasn't simply lost due to late
->> setting of debug variable.
+>>
+>>
+>> _______________________________________________
+>> Xen-devel mailing list
+>> Xen-devel@lists.xen.org
+>> http://lists.xen.org/xen-devel
 >=20
->=20
-> AFAIK, dl.c module should display for each loaded module something like=
-
-> this (when debug=3Dall as in Javier case):
-> "kern/dl.c:630: module name: ehci"
-> This is missing for OHCI module in debug output sent by Javier, even
-> grub.cfg command to load OHCI is present on the beginning of debug outp=
-ut:
-> ...
-> script/lexer.c:321: token 288 text [insmod]
->=20
-> script/script.c:50: malloc 0x8ff1d920
->=20
-> script/script.c:50: malloc 0x8ff1d900
->=20
-> script/script.c:163: arglist
->=20
-> script/script.c:50: malloc 0x8ff1d8d0
->=20
-> script/lexer.c:321: token 288 text [ohci]
-> ...
->=20
-> I.e., from my point of view, it is sure that OHCI module was not loaded=
-
-> - but there is no debug output which can explain why...
-It's possible that a module named ohci already loaded.
 
 
 
-
-------enig2WNUCIPKEERSPTKKSMIQC
+------enig2DADMBLHWRWXHKGRUEROP
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="signature.asc"
@@ -129,10 +126,10 @@ Content-Disposition: attachment; filename="signature.asc"
 Version: GnuPG v1.4.15 (GNU/Linux)
 Comment: Using GnuPG with Icedove - http://www.enigmail.net/
 
-iF4EAREKAAYFAlJwAm8ACgkQNak7dOguQgmrLAD/RkH9T+wIaBTmD115DmZanuL+
-TPBZrAZrIGn8OIF9KSUBAIZ87wLMRpOY+4JaNGXkExNFQR5VmutjjYIbZ98LrpCl
-=QtW0
+iF4EAREKAAYFAlJw+vYACgkQNak7dOguQgmBIgD+M5NkwTqQ/bzU31jQ0t8/nmq1
+Z4+7TWA0WTubaHOe9UwA/iM07FbUKNiK89XpO+2d+PNE9+qXwwvwYqvVZ/bLVBOM
+=nax/
 -----END PGP SIGNATURE-----
 
-------enig2WNUCIPKEERSPTKKSMIQC--
+------enig2DADMBLHWRWXHKGRUEROP--
 
