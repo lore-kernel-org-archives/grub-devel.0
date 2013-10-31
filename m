@@ -1,56 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VbhIG-0003tp-53
-	for mharc-grub-devel@gnu.org; Wed, 30 Oct 2013 21:43:28 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:52395)
+	id 1VbqDc-00081K-EP
+	for mharc-grub-devel@gnu.org; Thu, 31 Oct 2013 07:15:16 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:40277)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <samuel.thibault@ens-lyon.org>) id 1VbgjV-0007fL-TB
-	for grub-devel@gnu.org; Wed, 30 Oct 2013 21:07:39 -0400
+	(envelope-from <rsb@berentweb.com>) id 1VbqDU-0007sZ-L9
+	for grub-devel@gnu.org; Thu, 31 Oct 2013 07:15:14 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <samuel.thibault@ens-lyon.org>) id 1VbgjQ-0001YK-3g
-	for grub-devel@gnu.org; Wed, 30 Oct 2013 21:07:33 -0400
-Received: from toccata.ens-lyon.fr ([140.77.166.68]:40128
-	helo=toccata.ens-lyon.org) by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <samuel.thibault@ens-lyon.org>) id 1VbgjP-0001U5-TE
-	for grub-devel@gnu.org; Wed, 30 Oct 2013 21:07:28 -0400
-Received: from localhost (localhost [127.0.0.1])
-	by toccata.ens-lyon.org (Postfix) with ESMTP id 24D568408F;
-	Thu, 31 Oct 2013 02:07:16 +0100 (CET)
-X-Virus-Scanned: Debian amavisd-new at toccata.ens-lyon.org
-Received: from toccata.ens-lyon.org ([127.0.0.1])
-	by localhost (toccata.ens-lyon.org [127.0.0.1]) (amavisd-new,
-	port 10024)
-	with ESMTP id Tlc-91YKK0zN; Thu, 31 Oct 2013 02:07:16 +0100 (CET)
-Received: from type.ipv6 (youpi.perso.aquilenet.fr [80.67.176.89])
-	(using TLSv1 with cipher DHE-RSA-AES128-SHA (128/128 bits))
-	(No client certificate requested)
-	by toccata.ens-lyon.org (Postfix) with ESMTPSA id CFE9F8408D;
-	Thu, 31 Oct 2013 02:07:15 +0100 (CET)
-Received: from samy by type.ipv6 with local (Exim 4.80)
-	(envelope-from <samuel.thibault@ens-lyon.org>)
-	id 1VbgjB-0001kL-Re; Thu, 31 Oct 2013 02:07:13 +0100
-Date: Thu, 31 Oct 2013 02:07:13 +0100
-From: Samuel Thibault <samuel.thibault@ens-lyon.org>
-To: Vladimir =?utf-8?Q?'=CF=86-coder=2Fphcoder'?= Serbinenko
-	<phcoder@gmail.com>
-Subject: Re: [Xen-devel] pvgrub2 able to boot netbsd
-Message-ID: <20131031010713.GK7325@type.youpi.perso.aquilenet.fr>
-Mail-Followup-To: Samuel Thibault <samuel.thibault@ens-lyon.org>,
-	Vladimir =?utf-8?Q?'=CF=86-coder=2Fphcoder'?= Serbinenko
-	<phcoder@gmail.com>, 
-	"xen-devel@lists.xen.org" <xen-devel@lists.xen.org>,
-	The development of GRUB 2 <grub-devel@gnu.org>
-References: <5271A7C3.3010102@gmail.com>
+	(envelope-from <rsb@berentweb.com>) id 1VbqDP-0006ri-Ha
+	for grub-devel@gnu.org; Thu, 31 Oct 2013 07:15:08 -0400
+Received: from mail-qa0-x236.google.com ([2607:f8b0:400d:c00::236]:54079)
+	by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <rsb@berentweb.com>) id 1VbpdH-00087v-5f
+	for grub-devel@gnu.org; Thu, 31 Oct 2013 06:37:43 -0400
+Received: by mail-qa0-f54.google.com with SMTP id j15so1538815qaq.6
+	for <grub-devel@gnu.org>; Thu, 31 Oct 2013 03:37:42 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=berentweb.com; s=google;
+	h=mime-version:reply-to:sender:date:message-id:subject:from:to
+	:content-type; bh=ucyzTo1uLwrsP5AvGrgNwf4gpRdCu2HaO5vvEQeVBJQ=;
+	b=kk4VrIRq92+uDv1QnTvuOEQJL4hNlRYbuq9ldxvqPvC+V/s4r39z+JkqNqAQ1EJlK3
+	kkawvaTSLTOHS07mRhm4VRQHioJDWDioGop+c37P8+RDK6JD51ifEQ9dBULQLfbp16e8
+	oS1BsBwdln3toWes6S1nONNUve4z+BWc/R2Bw=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20130820;
+	h=x-gm-message-state:mime-version:reply-to:sender:date:message-id
+	:subject:from:to:content-type;
+	bh=ucyzTo1uLwrsP5AvGrgNwf4gpRdCu2HaO5vvEQeVBJQ=;
+	b=ceJ6a/Td9qMACGq9RhGIPikizAQONNkU2DIN9TCSGpYP7MyoTdqcnq1hH0Vq8gznbB
+	ZbfMGJ5HxE/EwwTP6vASCSTaycC2oa5MYqDpiZ5f4rItZCR0PiinN5SWXt+/MrBkdUIc
+	pSBonPUt8N4bTC4qFJwliDbwPvtx3hxAxFqOPwqJnkC2hCrKPdIDrAqvwcAIF/SnIsiw
+	ekQDCcVF99PYv+X6OitBLxN4K5Sf1SyfpuaK+XHEEwdRg/8cDBKKio8MzhXn52+tb9vO
+	CUue0I5foMqRGKAnQcJ/ZMtFT9FdNpJVAzj6OAFtiRvt0+/HupB1PCdau56wpAMTJXyR
+	fF4g==
+X-Gm-Message-State: ALoCoQmbtLaquIYUwpH6veZC3zMtnL5txC5hs7pHH1Gstsb+3jSpYNA4l+Nsmh6lVYUTBl+2mDXB
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <5271A7C3.3010102@gmail.com>
-User-Agent: Mutt/1.5.21+34 (58baf7c9f32f) (2010-12-30)
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
-X-Received-From: 140.77.166.68
-X-Mailman-Approved-At: Wed, 30 Oct 2013 21:43:26 -0400
-Cc: The development of GRUB 2 <grub-devel@gnu.org>,
-	"xen-devel@lists.xen.org" <xen-devel@lists.xen.org>
+X-Received: by 10.224.12.207 with SMTP id y15mr3838057qay.101.1383215861814;
+	Thu, 31 Oct 2013 03:37:41 -0700 (PDT)
+Sender: rsb@berentweb.com
+Received: by 10.224.42.79 with HTTP; Thu, 31 Oct 2013 03:37:41 -0700 (PDT)
+X-Originating-IP: [83.66.211.57]
+Date: Thu, 31 Oct 2013 12:37:41 +0200
+X-Google-Sender-Auth: 7y-bEAjcmYvlnBVvkNc5KcOGCOA
+Message-ID: <CAPSTskuvM_-jYXgr=Biu4VRApHmsaaAjeMo5ZR-XMdN4Qrge8Q@mail.gmail.com>
+Subject: grub2 boot root-on-zfs errors
+From: Beeblebrox <zaphod@berentweb.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset=ISO-8859-1
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2607:f8b0:400d:c00::236
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -63,18 +61,66 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 31 Oct 2013 01:07:39 -0000
+X-List-Received-Date: Thu, 31 Oct 2013 11:15:14 -0000
 
-Vladimir '=CF=86-coder/phcoder' Serbinenko, le Thu 31 Oct 2013 01:43:47 +=
-0100, a =C3=A9crit :
-> x86_64-xen port available from
-> http://git.savannah.gnu.org/cgit/grub.git/log/?h=3Dphcoder/newports/xen=
-.
-> More specifically commit
-> 5d30ce52f29a98ef03275426cace57ae5e66193c
-> is able to load netbsd kernel.
+I did not have time to play around with trunk/grub for a while so was
+not able to follow-up on the discussion. Continuing from last month's
+topic:
 
-\O/
+> Flex version 2.5.4 is less than 2.3.35.
+2.5 is > 2.3
+The problem was answered by the port maintainer for me:
+"FreeBSD includes an older version of Flex in the base system. You
+will need that the compilation should use the version installed in
+/usr/local/bin instead. Either by putting this directory in your $PATH
+earlier than /usr/bin or by specifying the location on the command
+line."
+Was solved by editing $PATH to look in /usr/local/bin first.
 
-Samuel
+The new problem is that after autogen and configure complete without
+errors, gmake fails (gcc version is 4.6):
+gcc -DHAVE_CONFIG_H -I.   -Wall -W -I./include -DGRUB_UTIL=1
+-DGRUB_LIBDIR=\"/usr/local/lib/grub\"
+-DLOCALEDIR=\"/usr/local/share/locale\"
+-DGRUB_FILE=\"grub_script.yy.c\" -I. -I. -I. -I. -I./include
+-I./include -I./grub-core/lib/libgcrypt-grub/include
+-I./grub-core/lib/libgcrypt-grub/src/  -I./grub-core/lib/minilzo
+-I./grub-core/lib/xzembed -DMINILZO_HAVE_CONFIG_H
+-I/usr/local/include  -Wall -W -Wshadow -Wold-style-definition
+-Wpointer-arith -Wundef -Wextra -Wattributes -Wcast-align
+-Wchar-subscripts -Wcomment -Wdeprecated-declarations
+-Wdisabled-optimization -Wdiv-by-zero -Wendif-labels -Wfloat-equal
+-Wformat-extra-args -Wformat-security -Wformat-y2k -Wimplicit
+-Wimplicit-function-declaration -Wimplicit-int -Winit-self
+-Wint-to-pointer-cast -Winvalid-pch -Wmain -Wmissing-braces
+-Wmissing-field-initializers -Wmissing-format-attribute -Wmultichar
+-Wnonnull -Woverflow -Wparentheses -Wpointer-arith
+-Wpointer-to-int-cast -Wreturn-type -Wsequence-point -Wshadow
+-Wsign-compare -Wstrict-aliasing -Wswitch -Wtrigraphs -Wundef
+-Wunknown-pragmas -Wunused -Wunused-function -Wunused-label
+-Wunused-parameter -Wunused-value  -Wunused-variable -Wvariadic-macros
+-Wvolatile-register-var -Wwrite-strings -Wnested-externs
+-Wstrict-prototypes -Wpointer-sign -Werror  -fno-builtin -Wno-undef
+             -MT libgrubmods_a-grub_script.yy.o -MD -MP -MF
+.deps-util/libgrubmods_a-grub_script.yy.Tpo -c -o
+libgrubmods_a-grub_script.yy.o `test -f 'grub_script.yy.c' || echo
+'./'`grub_script.yy.c
+cc1: warnings being treated as errors
+grub_script.yy.c: In function 'yy_scan_bytes':
+grub_script.yy.c:2298: warning: comparison between signed and unsigned
+gmake[2]: *** [libgrubmods_a-grub_script.yy.o] Error 1
+gmake[2]: Leaving directory `/asp/git/grub'
+gmake[1]: *** [all-recursive] Error 1
+gmake[1]: Leaving directory `/asp/git/grub'
+gmake: *** [all] Error 2
+
+Any ideas how to move forward? I assume I'm on the right branch:
+bzr info -v .
+Standalone tree (format: 2a)
+Related branches:   parent branch:
+http://bzr.savannah.gnu.org/r/grub/trunk/grub/
+Branch history:       5210 revisions       1946 days old
+   first revision: Wed 2008-07-02 19:22:35 +0000
+  latest revision: Sat 2013-09-28 03:06:04 +0200
+Repository:        7726 revisions
 
