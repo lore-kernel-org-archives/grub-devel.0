@@ -1,57 +1,49 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Vbqc6-0006Lp-FD
-	for mharc-grub-devel@gnu.org; Thu, 31 Oct 2013 07:40:34 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:46496)
+	id 1VbuUA-0003PC-QB
+	for mharc-grub-devel@gnu.org; Thu, 31 Oct 2013 11:48:38 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:43059)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <rsb@berentweb.com>) id 1Vbqbz-0006JY-LH
-	for grub-devel@gnu.org; Thu, 31 Oct 2013 07:40:32 -0400
+	(envelope-from <Ian.Campbell@citrix.com>) id 1VbuU3-0003J6-Pl
+	for grub-devel@gnu.org; Thu, 31 Oct 2013 11:48:38 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <rsb@berentweb.com>) id 1Vbqbu-0000Zz-9x
-	for grub-devel@gnu.org; Thu, 31 Oct 2013 07:40:27 -0400
-Received: from mail-qc0-x22f.google.com ([2607:f8b0:400d:c01::22f]:61887)
+	(envelope-from <Ian.Campbell@citrix.com>) id 1VbuTx-0003x8-Qp
+	for grub-devel@gnu.org; Thu, 31 Oct 2013 11:48:31 -0400
+Received: from smtp02.citrix.com ([66.165.176.63]:30726)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <rsb@berentweb.com>) id 1Vbqbu-0000Zv-4J
-	for grub-devel@gnu.org; Thu, 31 Oct 2013 07:40:22 -0400
-Received: by mail-qc0-f175.google.com with SMTP id e16so1542773qcx.6
-	for <grub-devel@gnu.org>; Thu, 31 Oct 2013 04:40:21 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=berentweb.com; s=google;
-	h=mime-version:reply-to:sender:in-reply-to:references:date:message-id
-	:subject:from:to:content-type;
-	bh=tOpuwdfRacbPEP5CtIWA9SyIfbD5pS4VZ9Xm62zw6NU=;
-	b=KAf7rGNr8e81kIc2BUerNEOKYRv7jlBk+2g7LjbTO4tGJGkDKlA0xoGKrfScVlMNw9
-	dnkISJF6yTclBRUrqV1ZZUfuTCb13Muz2mjXni57fCtIQcC+9rrQFAFEiNbyvkvTiIxX
-	n5Luxv5rsc+a3cA7dHugOjUyK/RqTCiev0nvQ=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20130820;
-	h=x-gm-message-state:mime-version:reply-to:sender:in-reply-to
-	:references:date:message-id:subject:from:to:content-type;
-	bh=tOpuwdfRacbPEP5CtIWA9SyIfbD5pS4VZ9Xm62zw6NU=;
-	b=AMcDiE1L3028p0+Xtz2x1TwCkMeVIVqD8pFkKYXXQn0J8gFiuvAuLU+ov3rhA1PeFa
-	FGFiqsolxhD7Az0hm43XUVs1jmmNR/GnU+12ruUmxj3IPt3x2eY7/j+ep6xxL/fSqKuL
-	KLDjuDHS9B2JRZAGkbHEZoA21q69rQT/p0ZidcVtb7AEwV8x3Zu7rRfmsGEeioJ2jtUd
-	dhRBWzD1pPTtFvRe29zqmaDsb1YFGc3Pl+RRbLks03FTzjoDm3N3qJ0AT6RRVfkwiVkh
-	jXXeJMzvNZSVlJAY738FxvICvnnle5aaxGvLgvmH1BxmE9PnjQOY9/8n4O5/Uk/iaVen
-	Vimw==
-X-Gm-Message-State: ALoCoQl1egEeOnr8TdM4LNwlLE0UIPibnnKssKiPwasYtwwihrQjJD3WWsbCFDZ6R3wRvZtMVzED
+	(envelope-from <Ian.Campbell@citrix.com>) id 1VbuTx-0003wz-Mn
+	for grub-devel@gnu.org; Thu, 31 Oct 2013 11:48:25 -0400
+X-IronPort-AV: E=Sophos;i="4.93,609,1378857600"; d="scan'208";a="66772307"
+Received: from accessns.citrite.net (HELO FTLPEX01CL01.citrite.net)
+	([10.9.154.239])
+	by FTLPIPO02.CITRIX.COM with ESMTP; 31 Oct 2013 15:48:24 +0000
+Received: from ukmail1.uk.xensource.com (10.80.16.128) by smtprelay.citrix.com
+	(10.13.107.78) with Microsoft SMTP Server id 14.2.342.4;
+	Thu, 31 Oct 2013 11:48:23 -0400
+Received: from gateway-cbg.eng.citrite.net ([10.80.16.17] helo=[127.0.0.1])	by
+	ukmail1.uk.xensource.com with esmtp (Exim 4.69)	(envelope-from
+	<Ian.Campbell@citrix.com>)	id 1VbuTv-0006SB-La;
+	Thu, 31 Oct 2013 15:48:23 +0000
+Message-ID: <1383234503.25018.117.camel@dagon.hellion.org.uk>
+Subject: Re: [Xen-devel] Grant table version
+From: Ian Campbell <Ian.Campbell@citrix.com>
+To: Vladimir =?UTF-8?Q?=27=CF=86-coder/phcoder=27?= Serbinenko
+	<phcoder@gmail.com>
+Date: Thu, 31 Oct 2013 15:48:23 +0000
+In-Reply-To: <5270FAF6.30600@gmail.com>
+References: <526EA78A.6020104@gmail.com> <526EAF78.2070408@citrix.com>
+	<5270FAF6.30600@gmail.com>
+Organization: Citrix Systems, Inc.
+Content-Type: text/plain; charset="UTF-8"
+X-Mailer: Evolution 3.4.4-4+b1 
 MIME-Version: 1.0
-X-Received: by 10.49.131.39 with SMTP id oj7mr3362763qeb.40.1383219621424;
-	Thu, 31 Oct 2013 04:40:21 -0700 (PDT)
-Sender: rsb@berentweb.com
-Received: by 10.224.42.79 with HTTP; Thu, 31 Oct 2013 04:40:21 -0700 (PDT)
-X-Originating-IP: [83.66.211.57]
-In-Reply-To: <CAPSTskuvM_-jYXgr=Biu4VRApHmsaaAjeMo5ZR-XMdN4Qrge8Q@mail.gmail.com>
-References: <CAPSTskuvM_-jYXgr=Biu4VRApHmsaaAjeMo5ZR-XMdN4Qrge8Q@mail.gmail.com>
-Date: Thu, 31 Oct 2013 13:40:21 +0200
-X-Google-Sender-Auth: DEO3hwql1Yf9ExeLbaSjcsSS9kA
-Message-ID: <CAPSTsktVrk4Ux3iA=EnfzxJFsPuMxqBE4jjA6H755c9aqHTTMQ@mail.gmail.com>
-Subject: Re: grub2 boot root-on-zfs errors
-From: Beeblebrox <zaphod@berentweb.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2607:f8b0:400d:c01::22f
+Content-Transfer-Encoding: quoted-printable
+X-DLP: MIA2
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 66.165.176.63
+Cc: Andrew Cooper <andrew.cooper3@citrix.com>,
+	"xen-devel@lists.xen.org" <xen-devel@lists.xen.org>,
+	The development of GRUB 2 <grub-devel@gnu.org>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -64,9 +56,22 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 31 Oct 2013 11:40:32 -0000
+X-List-Received-Date: Thu, 31 Oct 2013 15:48:38 -0000
 
-switched local repo to git (git://git.savannah.gnu.org/grub.git)
+On Wed, 2013-10-30 at 13:26 +0100, Vladimir '=CF=86-coder/phcoder' Serbinen=
+ko
+wrote:
 
-Compile error persists as advised in previous mail
+> > From this point of view, the safe course of action is to use whichever
+> > type of grants you want, then tear down all the front/back pairs, and
+> > reset the version to v1 before handing off.
+> >=20
+> Thank you, that's what I did now.
+
+FWIW I don't think there is any need for pvgrub to be using the sorts of
+advanced features enabled by gnttab v2. Even Linux doesn't use most
+(any?) of them ;-)
+
+Ian.
+
 
