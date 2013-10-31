@@ -1,59 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Vbwc1-0001T8-U8
-	for mharc-grub-devel@gnu.org; Thu, 31 Oct 2013 14:04:53 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:51668)
+	id 1VbxZt-0001Gw-E3
+	for mharc-grub-devel@gnu.org; Thu, 31 Oct 2013 15:06:45 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:35917)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <rsb@berentweb.com>) id 1Vbwbt-0001RX-Iw
-	for grub-devel@gnu.org; Thu, 31 Oct 2013 14:04:52 -0400
+	(envelope-from <phcoder@gmail.com>) id 1VbxZj-0001Fs-Ku
+	for grub-devel@gnu.org; Thu, 31 Oct 2013 15:06:44 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <rsb@berentweb.com>) id 1Vbwbm-0007YG-On
-	for grub-devel@gnu.org; Thu, 31 Oct 2013 14:04:45 -0400
-Received: from mail-qe0-x235.google.com ([2607:f8b0:400d:c02::235]:65304)
+	(envelope-from <phcoder@gmail.com>) id 1VbxZb-0002GJ-87
+	for grub-devel@gnu.org; Thu, 31 Oct 2013 15:06:35 -0400
+Received: from mail-ee0-x235.google.com ([2a00:1450:4013:c00::235]:35716)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <rsb@berentweb.com>) id 1Vbwbm-0007Y5-Jp
-	for grub-devel@gnu.org; Thu, 31 Oct 2013 14:04:38 -0400
-Received: by mail-qe0-f53.google.com with SMTP id cy11so1963283qeb.26
-	for <grub-devel@gnu.org>; Thu, 31 Oct 2013 11:04:38 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=berentweb.com; s=google;
-	h=mime-version:reply-to:sender:in-reply-to:references:date:message-id
-	:subject:from:to:cc:content-type;
-	bh=S0vGXCtpsSvurRjQTwC0RHbylqBqsEtmOJwJLsjJxfA=;
-	b=FMw5Tan+r7gWy61kiqroPlLxWmwpnDoeVJ6BTGraJmOxBDdWYr8yMYTdFhe8KIMmy9
-	oV+c80Pw42gBc1rEdMIJRfttg4xFV5oTchpC7PHQtbNZo91iKzgEEpz3K9eCWnEmDu5d
-	jwWZNqxiRSty9Ua1eGesvhjOZWKLuDXxGCnY4=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20130820;
-	h=x-gm-message-state:mime-version:reply-to:sender:in-reply-to
-	:references:date:message-id:subject:from:to:cc:content-type;
-	bh=S0vGXCtpsSvurRjQTwC0RHbylqBqsEtmOJwJLsjJxfA=;
-	b=VS+HHwWjbzDxpzRPwQEuRAOnlcYePmqPOYI+z2RPXEsLNrNDZG18piBJ8gKvmSD04R
-	aycLuB+ViYcRhOVSNdUdZUwSvhL57OELh07xMiEGfMfOAjXDX8u7SF9fw7Jxn45aOFlV
-	az2AVGXo49B6WoHK+bBi+5vfb4euHrzFhmTxWmgrx0G+7BA/07+ToTaKzDoeVcGeaL3d
-	tnX/VP9msFac4w09YCEbSjNw0kMLnqagTlmVIaqPjGdr94S7YugnLfx72kWEW1EAJ+ay
-	BXV95Z+ERw/GEsQm7TNNflWf3BTpNVfjbxGPAMCSkYY/0rcSbySjSwzHPNjFHUs8woz9
-	A6oA==
-X-Gm-Message-State: ALoCoQkG1WYLzx9I4NbFk5drfmFMa/Y0gwcjGSiZjKf2Y85709ei3+SRCa1Sx6K/nvtRRWH9uqx4
+	(envelope-from <phcoder@gmail.com>) id 1VbxZa-0002GC-RJ
+	for grub-devel@gnu.org; Thu, 31 Oct 2013 15:06:27 -0400
+Received: by mail-ee0-f53.google.com with SMTP id e51so1559144eek.26
+	for <grub-devel@gnu.org>; Thu, 31 Oct 2013 12:06:25 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type;
+	bh=v8H4mtMeAiaN52BAusGuRIvyJuaEfJVw1leUFCTegFA=;
+	b=l81nAwJwIzuj8//LlCMRWT8qo5JGy1cPC1kbK62kmDsA/bvxn6H8tJtHDiw6rTAbc9
+	ehjVwmHvtb9f+S0FoyFayTODlpp5rpr2NUgdfsoZ+YhvCB4F5iTSMrGPhzaEG9zLMdFh
+	a8QoMP05q2Z3cxFhLWO98NYIETSUr1ypsDoWfnEg9HlNoPOx2DjXRy3LZNIv5i9txD+k
+	jV5QgMrw7ESlovRZcnvDkURknkHDuYT/30xYQVxNZ6jJr/qehhOinfwRyEdC/wz5Q6fm
+	Heesdx/pYaXBX6DYtViDkEG6d5i92HV3dk8FDcY/Gjgl9no+JmSnRKvmnJQYn4El5Tjy
+	WTkw==
+X-Received: by 10.15.24.68 with SMTP id i44mr1608949eeu.87.1383246385541;
+	Thu, 31 Oct 2013 12:06:25 -0700 (PDT)
+Received: from [192.168.1.16] (31-249.1-85.cust.bluewin.ch. [85.1.249.31])
+	by mx.google.com with ESMTPSA id b42sm12215279eem.9.2013.10.31.12.06.24
+	for <grub-devel@gnu.org>
+	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
+	Thu, 31 Oct 2013 12:06:24 -0700 (PDT)
+Message-ID: <5272AA2F.9090307@gmail.com>
+Date: Thu, 31 Oct 2013 20:06:23 +0100
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:17.0) Gecko/20131005 Icedove/17.0.9
 MIME-Version: 1.0
-X-Received: by 10.224.167.16 with SMTP id o16mr6952364qay.58.1383242677835;
-	Thu, 31 Oct 2013 11:04:37 -0700 (PDT)
-Sender: rsb@berentweb.com
-Received: by 10.224.42.79 with HTTP; Thu, 31 Oct 2013 11:04:37 -0700 (PDT)
-X-Originating-IP: [94.123.153.163]
-In-Reply-To: <20131031213211.4e91c3d1@opensuse.site>
-References: <CAPSTskuvM_-jYXgr=Biu4VRApHmsaaAjeMo5ZR-XMdN4Qrge8Q@mail.gmail.com>
-	<20131031213211.4e91c3d1@opensuse.site>
-Date: Thu, 31 Oct 2013 20:04:37 +0200
-X-Google-Sender-Auth: 4YMSzbUblgxWbwHnM_cbLRarnV8
-Message-ID: <CAPSTskv+fcbo6_LgFmH1rJoYnx9nFw3kNEsjcau=9rDNAkL1vw@mail.gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
 Subject: Re: grub2 boot root-on-zfs errors
-From: Beeblebrox <zaphod@berentweb.com>
-To: Andrey Borzenkov <arvidjaar@gmail.com>
-Content-Type: text/plain; charset=ISO-8859-1
+References: <CAPSTskuvM_-jYXgr=Biu4VRApHmsaaAjeMo5ZR-XMdN4Qrge8Q@mail.gmail.com>
+In-Reply-To: <CAPSTskuvM_-jYXgr=Biu4VRApHmsaaAjeMo5ZR-XMdN4Qrge8Q@mail.gmail.com>
+X-Enigmail-Version: 1.5.1
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="----enig2DMLTRBRWAEGDSMUQJTQH"
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2607:f8b0:400d:c02::235
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
+X-Received-From: 2a00:1450:4013:c00::235
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -66,15 +61,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 31 Oct 2013 18:04:52 -0000
+X-List-Received-Date: Thu, 31 Oct 2013 19:06:44 -0000
 
->> cc1: warnings being treated as errors
->> grub_script.yy.c: In function 'yy_scan_bytes':
->> grub_script.yy.c:2298: warning: comparison between signed and unsigned
->
-> It is a flex bug which is hidden on platforms where sizeof(size_t) >
-> sizeof(int).
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+------enig2DMLTRBRWAEGDSMUQJTQH
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-Nothing I can do about flex, so then I just wait for the fix? Then
-grub-on-zfs-amd64 also waits for upstream. Whatever you suggest...
+On 31.10.2013 11:37, Beeblebrox wrote:
+> cc1: warnings being treated as errors
+> grub_script.yy.c: In function 'yy_scan_bytes':
+> grub_script.yy.c:2298: warning: comparison between signed and unsigned
+> gmake[2]: *** [libgrubmods_a-grub_script.yy.o] Error 1
+Buggy flex needs --disable-werror.
+
+
+------enig2DMLTRBRWAEGDSMUQJTQH
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.15 (GNU/Linux)
+Comment: Using GnuPG with Icedove - http://www.enigmail.net/
+
+iF4EAREKAAYFAlJyqi8ACgkQNak7dOguQgkZ+QEArNOZaUJL8kfn/UEpkTXCTvXO
+KUp4ylisozP9FbKvi8gA/3/C226OFGqTdmTJi993oSuXWfA0eGiay24D9a/+h4uw
+=H2+p
+-----END PGP SIGNATURE-----
+
+------enig2DMLTRBRWAEGDSMUQJTQH--
 
