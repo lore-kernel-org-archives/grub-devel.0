@@ -1,51 +1,59 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Vbw6e-0004OK-Ff
-	for mharc-grub-devel@gnu.org; Thu, 31 Oct 2013 13:32:28 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:44316)
+	id 1Vbwc1-0001T8-U8
+	for mharc-grub-devel@gnu.org; Thu, 31 Oct 2013 14:04:53 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:51668)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1Vbw6W-0004NV-WC
-	for grub-devel@gnu.org; Thu, 31 Oct 2013 13:32:27 -0400
+	(envelope-from <rsb@berentweb.com>) id 1Vbwbt-0001RX-Iw
+	for grub-devel@gnu.org; Thu, 31 Oct 2013 14:04:52 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1Vbw6Q-0005uC-Dz
-	for grub-devel@gnu.org; Thu, 31 Oct 2013 13:32:20 -0400
-Received: from mail-la0-x22d.google.com ([2a00:1450:4010:c03::22d]:64454)
+	(envelope-from <rsb@berentweb.com>) id 1Vbwbm-0007YG-On
+	for grub-devel@gnu.org; Thu, 31 Oct 2013 14:04:45 -0400
+Received: from mail-qe0-x235.google.com ([2607:f8b0:400d:c02::235]:65304)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1Vbw6Q-0005u0-5e
-	for grub-devel@gnu.org; Thu, 31 Oct 2013 13:32:14 -0400
-Received: by mail-la0-f45.google.com with SMTP id hp15so2546033lab.4
-	for <grub-devel@gnu.org>; Thu, 31 Oct 2013 10:32:12 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=date:from:to:cc:subject:message-id:in-reply-to:references
-	:mime-version:content-type:content-transfer-encoding;
-	bh=Yp6b135wvcT/ErvLiKBeYDNzw4zmDwGS7k8ZoON4gAk=;
-	b=hYf3GOw6BH+/deJeUr6sWrBJjIMI/JwLnoFySUqTwhWaycEh6T16d32laHW0ejdsK8
-	JJnSYxyc+6Bk0dEqbypHfK2MWoYpWtcqzqyMJTzwplIJWqRytjVQ25GegyPxykBVvzU9
-	+wVWzj3EDYmRnD3Uspf0HbXsM/apERL/ZpCpC5bU49V/ngPQJ7C8jVrNxm99Pb1zEu1K
-	LuzLomC2maQeT5ChNtcG5+fZgXOFIZXqn8YIbz3G/Uz5/6uWXkD5uZYV9V2AIrn+TQcd
-	uBvGcW0nyHoIgs5j/sawyv0k8mnzGio173zefU791ub9G0hlWpI045V5ZOxiDFsB4Uo+
-	USmg==
-X-Received: by 10.112.138.164 with SMTP id qr4mr1885081lbb.49.1383240732742;
-	Thu, 31 Oct 2013 10:32:12 -0700 (PDT)
-Received: from opensuse.site (ppp91-76-174-89.pppoe.mtu-net.ru. [91.76.174.89])
-	by mx.google.com with ESMTPSA id kw2sm627948lbc.7.2013.10.31.10.32.11
-	for <multiple recipients>
-	(version=SSLv3 cipher=RC4-SHA bits=128/128);
-	Thu, 31 Oct 2013 10:32:12 -0700 (PDT)
-Date: Thu, 31 Oct 2013 21:32:11 +0400
-From: Andrey Borzenkov <arvidjaar@gmail.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: grub2 boot root-on-zfs errors
-Message-ID: <20131031213211.4e91c3d1@opensuse.site>
-In-Reply-To: <CAPSTskuvM_-jYXgr=Biu4VRApHmsaaAjeMo5ZR-XMdN4Qrge8Q@mail.gmail.com>
+	(envelope-from <rsb@berentweb.com>) id 1Vbwbm-0007Y5-Jp
+	for grub-devel@gnu.org; Thu, 31 Oct 2013 14:04:38 -0400
+Received: by mail-qe0-f53.google.com with SMTP id cy11so1963283qeb.26
+	for <grub-devel@gnu.org>; Thu, 31 Oct 2013 11:04:38 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=berentweb.com; s=google;
+	h=mime-version:reply-to:sender:in-reply-to:references:date:message-id
+	:subject:from:to:cc:content-type;
+	bh=S0vGXCtpsSvurRjQTwC0RHbylqBqsEtmOJwJLsjJxfA=;
+	b=FMw5Tan+r7gWy61kiqroPlLxWmwpnDoeVJ6BTGraJmOxBDdWYr8yMYTdFhe8KIMmy9
+	oV+c80Pw42gBc1rEdMIJRfttg4xFV5oTchpC7PHQtbNZo91iKzgEEpz3K9eCWnEmDu5d
+	jwWZNqxiRSty9Ua1eGesvhjOZWKLuDXxGCnY4=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20130820;
+	h=x-gm-message-state:mime-version:reply-to:sender:in-reply-to
+	:references:date:message-id:subject:from:to:cc:content-type;
+	bh=S0vGXCtpsSvurRjQTwC0RHbylqBqsEtmOJwJLsjJxfA=;
+	b=VS+HHwWjbzDxpzRPwQEuRAOnlcYePmqPOYI+z2RPXEsLNrNDZG18piBJ8gKvmSD04R
+	aycLuB+ViYcRhOVSNdUdZUwSvhL57OELh07xMiEGfMfOAjXDX8u7SF9fw7Jxn45aOFlV
+	az2AVGXo49B6WoHK+bBi+5vfb4euHrzFhmTxWmgrx0G+7BA/07+ToTaKzDoeVcGeaL3d
+	tnX/VP9msFac4w09YCEbSjNw0kMLnqagTlmVIaqPjGdr94S7YugnLfx72kWEW1EAJ+ay
+	BXV95Z+ERw/GEsQm7TNNflWf3BTpNVfjbxGPAMCSkYY/0rcSbySjSwzHPNjFHUs8woz9
+	A6oA==
+X-Gm-Message-State: ALoCoQkG1WYLzx9I4NbFk5drfmFMa/Y0gwcjGSiZjKf2Y85709ei3+SRCa1Sx6K/nvtRRWH9uqx4
+MIME-Version: 1.0
+X-Received: by 10.224.167.16 with SMTP id o16mr6952364qay.58.1383242677835;
+	Thu, 31 Oct 2013 11:04:37 -0700 (PDT)
+Sender: rsb@berentweb.com
+Received: by 10.224.42.79 with HTTP; Thu, 31 Oct 2013 11:04:37 -0700 (PDT)
+X-Originating-IP: [94.123.153.163]
+In-Reply-To: <20131031213211.4e91c3d1@opensuse.site>
 References: <CAPSTskuvM_-jYXgr=Biu4VRApHmsaaAjeMo5ZR-XMdN4Qrge8Q@mail.gmail.com>
-X-Mailer: Claws Mail 3.9.2 (GTK+ 2.24.18; x86_64-suse-linux-gnu)
-Mime-Version: 1.0
-Content-Type: text/plain; charset=KOI8-R
-Content-Transfer-Encoding: 8bit
+	<20131031213211.4e91c3d1@opensuse.site>
+Date: Thu, 31 Oct 2013 20:04:37 +0200
+X-Google-Sender-Auth: 4YMSzbUblgxWbwHnM_cbLRarnV8
+Message-ID: <CAPSTskv+fcbo6_LgFmH1rJoYnx9nFw3kNEsjcau=9rDNAkL1vw@mail.gmail.com>
+Subject: Re: grub2 boot root-on-zfs errors
+From: Beeblebrox <zaphod@berentweb.com>
+To: Andrey Borzenkov <arvidjaar@gmail.com>
+Content-Type: text/plain; charset=ISO-8859-1
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4010:c03::22d
-Cc: zaphod@berentweb.com
+X-Received-From: 2607:f8b0:400d:c02::235
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -58,27 +66,15 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 31 Oct 2013 17:32:27 -0000
+X-List-Received-Date: Thu, 31 Oct 2013 18:04:52 -0000
 
-В Thu, 31 Oct 2013 12:37:41 +0200
-Beeblebrox <zaphod@berentweb.com> пишет:
+>> cc1: warnings being treated as errors
+>> grub_script.yy.c: In function 'yy_scan_bytes':
+>> grub_script.yy.c:2298: warning: comparison between signed and unsigned
+>
+> It is a flex bug which is hidden on platforms where sizeof(size_t) >
+> sizeof(int).
 
-> I did not have time to play around with trunk/grub for a while so was
-> not able to follow-up on the discussion. Continuing from last month's
-> topic:
-> 
-> > Flex version 2.5.4 is less than 2.3.35.
-> 2.5 is > 2.3
-
-Yes, my apologies.
-
-> cc1: warnings being treated as errors
-> grub_script.yy.c: In function 'yy_scan_bytes':
-> grub_script.yy.c:2298: warning: comparison between signed and unsigned
-
-
-It is a flex bug which is hidden on platforms where sizeof(size_t) >
-sizeof(int).
-
-http://sourceforge.net/p/flex/bugs/140/
+Nothing I can do about flex, so then I just wait for the fix? Then
+grub-on-zfs-amd64 also waits for upstream. Whatever you suggest...
 
