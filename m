@@ -1,59 +1,51 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VbvEd-0002Fu-3s
-	for mharc-grub-devel@gnu.org; Thu, 31 Oct 2013 12:36:39 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:58253)
+	id 1Vbw6e-0004OK-Ff
+	for mharc-grub-devel@gnu.org; Thu, 31 Oct 2013 13:32:28 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:44316)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <rsb@berentweb.com>) id 1VbvEU-0002Dd-Oy
-	for grub-devel@gnu.org; Thu, 31 Oct 2013 12:36:37 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1Vbw6W-0004NV-WC
+	for grub-devel@gnu.org; Thu, 31 Oct 2013 13:32:27 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <rsb@berentweb.com>) id 1VbvEN-00050i-Hu
-	for grub-devel@gnu.org; Thu, 31 Oct 2013 12:36:30 -0400
-Received: from mail-qa0-x22a.google.com ([2607:f8b0:400d:c00::22a]:35020)
+	(envelope-from <arvidjaar@gmail.com>) id 1Vbw6Q-0005uC-Dz
+	for grub-devel@gnu.org; Thu, 31 Oct 2013 13:32:20 -0400
+Received: from mail-la0-x22d.google.com ([2a00:1450:4010:c03::22d]:64454)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <rsb@berentweb.com>) id 1VbvEN-00050W-Dr
-	for grub-devel@gnu.org; Thu, 31 Oct 2013 12:36:23 -0400
-Received: by mail-qa0-f42.google.com with SMTP id w8so4643756qac.8
-	for <grub-devel@gnu.org>; Thu, 31 Oct 2013 09:36:22 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=berentweb.com; s=google;
-	h=mime-version:reply-to:sender:in-reply-to:references:date:message-id
-	:subject:from:to:cc:content-type;
-	bh=jJIpnrvCrzs5a2vdgNZD+3NafevQvcRNQK9sjOy1zTs=;
-	b=FKxBu9SpLmm5ms1/C4WgykFX7ulvvhWETQ9uyoRAem6BrNYGBT9eT/NVfkdCJyWHxF
-	curRS/3CgEzK+PyTJj/5D3BEVsZR+XleTw6XpjJPwjUcZOAk8Src5oOMLn0IhQghlMnd
-	nZS8FTZpqaWW37n3IY1s/bQ1Ut7QsaZnz2rEM=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20130820;
-	h=x-gm-message-state:mime-version:reply-to:sender:in-reply-to
-	:references:date:message-id:subject:from:to:cc:content-type;
-	bh=jJIpnrvCrzs5a2vdgNZD+3NafevQvcRNQK9sjOy1zTs=;
-	b=EUKaTRQwLHEKqKidoPH0TzHT+XJ4c4Xo3s+0/f/NvX+JXuMFarQuHN/7HuTPqsUw3/
-	xHg9PBUY/ss6Vaack9hJWDP0yEF9nh/47yVfSPqTAmc+Ib1YrruTNJb499tOqEoe750W
-	En3HZ/ypqCdosa82E3HhO2Oof/6AZOiBSknVQElvPSJcpjTFy2lhsxWnf4b16hseHxDr
-	JQrX/DmuAwIXRKZtfbiIhnMqE19KYQBSD3iHIEwbMWZUh5vtOdCYbjICn578t1b5+/CW
-	pRIHlXSS4CT479yOk2BWfW+MZJHWnEmI/Dj4Hx0SG612ZKc0iuNsoCVYrE41La9wPztr
-	Upxw==
-X-Gm-Message-State: ALoCoQmyowC3jv9aGBj4xDTIY4agF7fxZ+r1UVDfXjubwpbxuZh1Lv2lYQW4AeNJfMj984IEuxlM
-MIME-Version: 1.0
-X-Received: by 10.49.88.3 with SMTP id bc3mr5405009qeb.30.1383237382822; Thu,
-	31 Oct 2013 09:36:22 -0700 (PDT)
-Sender: rsb@berentweb.com
-Received: by 10.224.42.79 with HTTP; Thu, 31 Oct 2013 09:36:22 -0700 (PDT)
-X-Originating-IP: [94.123.153.163]
-In-Reply-To: <20131031202434.5632881f@opensuse.site>
-References: <CAPSTskuvM_-jYXgr=Biu4VRApHmsaaAjeMo5ZR-XMdN4Qrge8Q@mail.gmail.com>
-	<20131031202434.5632881f@opensuse.site>
-Date: Thu, 31 Oct 2013 18:36:22 +0200
-X-Google-Sender-Auth: 12UFx0oTYQcsHrgyDHVmVjwjww4
-Message-ID: <CAPSTsksO9NGFXFEcgWFzj8zLH70NwwyLyArHGs_JDh0hYPsaDw@mail.gmail.com>
+	(envelope-from <arvidjaar@gmail.com>) id 1Vbw6Q-0005u0-5e
+	for grub-devel@gnu.org; Thu, 31 Oct 2013 13:32:14 -0400
+Received: by mail-la0-f45.google.com with SMTP id hp15so2546033lab.4
+	for <grub-devel@gnu.org>; Thu, 31 Oct 2013 10:32:12 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=date:from:to:cc:subject:message-id:in-reply-to:references
+	:mime-version:content-type:content-transfer-encoding;
+	bh=Yp6b135wvcT/ErvLiKBeYDNzw4zmDwGS7k8ZoON4gAk=;
+	b=hYf3GOw6BH+/deJeUr6sWrBJjIMI/JwLnoFySUqTwhWaycEh6T16d32laHW0ejdsK8
+	JJnSYxyc+6Bk0dEqbypHfK2MWoYpWtcqzqyMJTzwplIJWqRytjVQ25GegyPxykBVvzU9
+	+wVWzj3EDYmRnD3Uspf0HbXsM/apERL/ZpCpC5bU49V/ngPQJ7C8jVrNxm99Pb1zEu1K
+	LuzLomC2maQeT5ChNtcG5+fZgXOFIZXqn8YIbz3G/Uz5/6uWXkD5uZYV9V2AIrn+TQcd
+	uBvGcW0nyHoIgs5j/sawyv0k8mnzGio173zefU791ub9G0hlWpI045V5ZOxiDFsB4Uo+
+	USmg==
+X-Received: by 10.112.138.164 with SMTP id qr4mr1885081lbb.49.1383240732742;
+	Thu, 31 Oct 2013 10:32:12 -0700 (PDT)
+Received: from opensuse.site (ppp91-76-174-89.pppoe.mtu-net.ru. [91.76.174.89])
+	by mx.google.com with ESMTPSA id kw2sm627948lbc.7.2013.10.31.10.32.11
+	for <multiple recipients>
+	(version=SSLv3 cipher=RC4-SHA bits=128/128);
+	Thu, 31 Oct 2013 10:32:12 -0700 (PDT)
+Date: Thu, 31 Oct 2013 21:32:11 +0400
+From: Andrey Borzenkov <arvidjaar@gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
 Subject: Re: grub2 boot root-on-zfs errors
-From: Beeblebrox <zaphod@berentweb.com>
-To: Andrey Borzenkov <arvidjaar@gmail.com>
-Content-Type: text/plain; charset=ISO-8859-1
+Message-ID: <20131031213211.4e91c3d1@opensuse.site>
+In-Reply-To: <CAPSTskuvM_-jYXgr=Biu4VRApHmsaaAjeMo5ZR-XMdN4Qrge8Q@mail.gmail.com>
+References: <CAPSTskuvM_-jYXgr=Biu4VRApHmsaaAjeMo5ZR-XMdN4Qrge8Q@mail.gmail.com>
+X-Mailer: Claws Mail 3.9.2 (GTK+ 2.24.18; x86_64-suse-linux-gnu)
+Mime-Version: 1.0
+Content-Type: text/plain; charset=KOI8-R
+Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2607:f8b0:400d:c00::22a
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
+X-Received-From: 2a00:1450:4010:c03::22d
+Cc: zaphod@berentweb.com
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -66,10 +58,27 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 31 Oct 2013 16:36:37 -0000
+X-List-Received-Date: Thu, 31 Oct 2013 17:32:27 -0000
 
-> What are sizes of size_t and int on your platform?
+В Thu, 31 Oct 2013 12:37:41 +0200
+Beeblebrox <zaphod@berentweb.com> пишет:
 
-My system is amd4 running FreeBSD-9.2
-If you require more information please instruct code to run from CLI for that.
+> I did not have time to play around with trunk/grub for a while so was
+> not able to follow-up on the discussion. Continuing from last month's
+> topic:
+> 
+> > Flex version 2.5.4 is less than 2.3.35.
+> 2.5 is > 2.3
+
+Yes, my apologies.
+
+> cc1: warnings being treated as errors
+> grub_script.yy.c: In function 'yy_scan_bytes':
+> grub_script.yy.c:2298: warning: comparison between signed and unsigned
+
+
+It is a flex bug which is hidden on platforms where sizeof(size_t) >
+sizeof(int).
+
+http://sourceforge.net/p/flex/bugs/140/
 
