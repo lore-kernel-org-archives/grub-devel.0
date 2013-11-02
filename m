@@ -1,33 +1,43 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VcgP2-0005QC-OZ
-	for mharc-grub-devel@gnu.org; Sat, 02 Nov 2013 14:58:32 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:49725)
+	id 1VciWq-0003Ul-Cq
+	for mharc-grub-devel@gnu.org; Sat, 02 Nov 2013 17:14:44 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:38102)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <scdbackup@gmx.net>) id 1VcgOt-0005P3-Qq
-	for grub-devel@gnu.org; Sat, 02 Nov 2013 14:58:31 -0400
+	(envelope-from <j.e.vasquez.v@gmail.com>) id 1VciWo-0003UZ-1e
+	for grub-devel@gnu.org; Sat, 02 Nov 2013 17:14:42 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <scdbackup@gmx.net>) id 1VcgOm-0005fO-H2
-	for grub-devel@gnu.org; Sat, 02 Nov 2013 14:58:23 -0400
-Received: from mout.gmx.net ([212.227.15.19]:60491)
+	(envelope-from <j.e.vasquez.v@gmail.com>) id 1VciWm-0008W6-Rp
+	for grub-devel@gnu.org; Sat, 02 Nov 2013 17:14:41 -0400
+Received: from mail-vb0-x235.google.com ([2607:f8b0:400c:c02::235]:57871)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <scdbackup@gmx.net>) id 1VcgOm-0005f1-7h
-	for grub-devel@gnu.org; Sat, 02 Nov 2013 14:58:16 -0400
-Received: from scdbackup.webframe.org ([87.167.181.135]) by mail.gmx.com
-	(mrgmx001) with ESMTP (Nemesis) id 0M3iU5-1Vu4gx0r3p-00rGYF for
-	<grub-devel@gnu.org>; Sat, 02 Nov 2013 19:58:14 +0100
-Date: Sat, 02 Nov 2013 19:57:18 +0100
-From: "Thomas Schmitt" <scdbackup@gmx.net>
-To: grub-devel@gnu.org
-Subject: How important is the MBR partition offset of grub-mkrescue ?
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Message-Id: <10533651190322788149@scdbackup.webframe.org>
-X-Provags-ID: V03:K0:hDHDg1blgqp097E1b6t6S/fnN3sbkSvNYrKXSRqxFUdAwLsY18a
-	vJmKvslLMMzXvAT1te8+pArsZvNBSgDKuUoZC0Oy2m/EjLvjBUlPDQNm3/uBWWLNFKRQnnR
-	q7DoA33OuQ6uwQ2es2FKV1Gpt8leX/q6hRIsULhozNKwoWXL5GXmolJK3S+YzSot5J5G+Nd
-	fGiXx9iCpK/6lMRHUvZGg==
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
-X-Received-From: 212.227.15.19
+	(envelope-from <j.e.vasquez.v@gmail.com>) id 1VciWm-0008Vz-MW
+	for grub-devel@gnu.org; Sat, 02 Nov 2013 17:14:40 -0400
+Received: by mail-vb0-f53.google.com with SMTP id i11so516745vbh.40
+	for <grub-devel@gnu.org>; Sat, 02 Nov 2013 14:14:40 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type; bh=U16YJqM5FkuXVUTmLfLYQdipVKxaDIDoPg7tVP22uok=;
+	b=b1fLW8nBf+8M8tV9KlXuBjCrk+RxKn5TFC7R0ig5LKmsB9tL0CIikAkIP1DnRQ3YFl
+	gIohNjoszRxgPcIIxs05AXW/ubBc4u4ITLctjAqkl3sMPaIFX4aAQ6bUTBatET6d5sZo
+	IvNK/inJfbTMLQL8dRp3RgagbmrE8ub+mRFtl3h5jdu7Goul5S3LzC65YWVoi0/T8bAe
+	PB3AG0tHfjRlpBb8D2qtFcxBWwQivLCdu0wfL5FjYU+e4QPC8xr8n0DvtIOiJ5YsZsvI
+	+ZjhYPutgtzDUD7EfUouFesXm2pETnO7nrrOKdeQy0skSWIIIeeP1Vsk9IA81ynB0w1C
+	hx5Q==
+MIME-Version: 1.0
+X-Received: by 10.58.216.74 with SMTP id oo10mr5820117vec.0.1383426880246;
+	Sat, 02 Nov 2013 14:14:40 -0700 (PDT)
+Received: by 10.220.214.73 with HTTP; Sat, 2 Nov 2013 14:14:40 -0700 (PDT)
+In-Reply-To: <CALUrRGd-rh9JLaWeMxnPpOXZP0ujyc9MFhAijEjxLtB-zh82=A@mail.gmail.com>
+References: <CALUrRGd-rh9JLaWeMxnPpOXZP0ujyc9MFhAijEjxLtB-zh82=A@mail.gmail.com>
+Date: Sat, 2 Nov 2013 15:14:40 -0600
+Message-ID: <CALUrRGdLZxmvp_4R_eB=Ox0d7nJcegvz_LOrCi3U3K1qJyqH8g@mail.gmail.com>
+Subject: Fwd: [grub-devel] error when compiling getroot
+From: Javier Vasquez <j.e.vasquez.v@gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset=UTF-8
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2607:f8b0:400c:c02::235
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -40,49 +50,67 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 02 Nov 2013 18:58:31 -0000
+X-List-Received-Date: Sat, 02 Nov 2013 21:14:43 -0000
 
-Hi,
+I'm getting the following error when compiling from latest git repo
+(e7b66a28de17b085a9b71d6c500b0b139e94d818) on mipsel (loongson-2f):
 
-i stumbled over a problem in the handling of grub-mkrescue
-images on USB stick by Linux in /dev/disk/by-label.
+gcc -DHAVE_CONFIG_H -I.          -Wall -W -I./include -DGRUB_UTIL=1
+-DGRUB_LIBDIR=\"/usr/lib/grub\" -DLOCALEDIR=\"/usr/share/locale\"
+-DGRUB_FILE=\"grub-core/osdep/getroot.c\" -I. -I. -I. -I. -I./include
+-I./include -I./grub-core/lib/libgcrypt-grub/include
+-I./grub-core/lib/libgcrypt-grub/src/  -I./grub-core/gnulib
+-I./grub-core/gnulib                  -Wall -W -Wshadow
+-Wold-style-definition -Wpointer-arith -Wundef -Wextra -Wattributes
+-Wcast-align -Wchar-subscripts -Wcomment -Wdeprecated-declarations
+-Wdisabled-optimization -Wdiv-by-zero -Wendif-labels -Wfloat-equal
+-Wformat-extra-args -Wformat-security -Wformat-y2k -Wimplicit
+-Wimplicit-function-declaration -Wimplicit-int -Winit-self
+-Wint-to-pointer-cast -Winvalid-pch -Wmain -Wmissing-braces
+-Wmissing-field-initializers -Wmissing-format-attribute -Wmultichar
+-Wnonnull -Woverflow -Wparentheses -Wpointer-arith
+-Wpointer-to-int-cast -Wreturn-type -Wsequence-point -Wshadow
+-Wsign-compare -Wstrict-aliasing -Wswitch -Wtrigraphs -Wundef
+-Wunknown-pragmas -Wunused -Wunused-function -Wunused-label
+-Wunused-parameter -Wunused-value  -Wunused-variable -Wvariadic-macros
+-Wvolatile-register-var -Wwrite-strings -Wnested-externs
+-Wstrict-prototypes -Wpointer-sign -Werror  -Wno-undef
+-Wno-sign-compare -Wno-unused -Wno-unused-parameter
+-Wno-redundant-decls -Wno-unreachable-code -Wno-conversion
+-Wno-old-style-definition -Wno-unsafe-loop-optimizations          -MT
+grub-core/osdep/libgrubkern_a-getroot.o -MD -MP -MF
+grub-core/osdep/.deps-util/libgrubkern_a-getroot.Tpo -c -o
+grub-core/osdep/libgrubkern_a-getroot.o `test -f
+'grub-core/osdep/getroot.c' || echo './'`grub-core/osdep/getroot.c
+In file included from grub-core/osdep/getroot.c:2:0:
+grub-core/osdep/linux/getroot.c: In function ?get_btrfs_fs_prefix?:
+grub-core/osdep/linux/getroot.c:317:10: error: cast increases required
+alignment of target type [-Werror=cast-align]
+    nid = (grub_uint64_t *) (sargs.buf + 16);
+          ^
+grub-core/osdep/linux/getroot.c:319:9: error: cast increases required
+alignment of target type [-Werror=cast-align]
+    br = (struct grub_btrfs_root_backref *) (sargs.buf + 32);
+         ^
+grub-core/osdep/linux/getroot.c:345:10: error: cast increases required
+alignment of target type [-Werror=cast-align]
+    nid = (grub_uint64_t *) (sargs.buf + 16);
+          ^
+grub-core/osdep/linux/getroot.c:348:9: error: cast increases required
+alignment of target type [-Werror=cast-align]
+    ir = (struct grub_btrfs_inode_ref *) (sargs.buf + 32);
+         ^
+cc1: all warnings being treated as errors
+make[2]: *** [grub-core/osdep/libgrubkern_a-getroot.o] Error 1
+make[2]: Leaving directory
+`/home/general/download/grub/grub-e7b66a28de17b085a9b71d6c500b0b139e94d818'
+make[1]: *** [all-recursive] Error 1
+make[1]: Leaving directory
+`/home/general/download/grub/grub-e7b66a28de17b085a9b71d6c500b0b139e94d818'
+make: *** [all] Error 2
 
-The first MBR partition begins at 512-LBA 1 and thus is
-not mountable as ISO image. I understand this is intentional.
+Any idea?
 
-ISO filesystems have a label (Volume Id) which gets used
-for auto-mounting and shows up in modern Linuxes as
-symbolic link in directory /dev/disk/by-label. 
-
-But Linux (or its udev) insists in linking to /dev/sdX1
-rather than to /dev/sdX, where the ISO filesystem is
-mountable.
-So this link cannot be used for mounting the ISO.
-
-I hate automounters, but /dev/disk/by-label is also
-a good way for a booting system to find its own
-filesystem from where it stems.
-
-----------------------------------------------------------
-
-Is a workaround known on Linux side ? (E.g. is it a known
-bug in udev configurations which can be fixed ?)
-
-How important ist the partition start at LBA 1 in comparison
-to this obvious drawback of grub-mkrescue images on Linux ?
-(Start at LBA 0 solves the problem but makes the MBR part
-of the first partition. I understand this is undesirable
-somehow.)
-
-Actually i wanted to show a system packager how to
-use ./by-label instead of test-mounting all files in
-/proc/partitions. Are there other methods which one
-could use in the Linux initial RAM disk to find the
-USB stick from where GRUB2 did boot ?
-
-
-Have a nice day :)
-
-Thomas
-
+--
+Javier.
 
