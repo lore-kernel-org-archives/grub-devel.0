@@ -1,43 +1,58 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VciWq-0003Ul-Cq
-	for mharc-grub-devel@gnu.org; Sat, 02 Nov 2013 17:14:44 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:38102)
+	id 1Vcjo5-0004Hm-UY
+	for mharc-grub-devel@gnu.org; Sat, 02 Nov 2013 18:36:37 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:47591)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <j.e.vasquez.v@gmail.com>) id 1VciWo-0003UZ-1e
-	for grub-devel@gnu.org; Sat, 02 Nov 2013 17:14:42 -0400
+	(envelope-from <phcoder@gmail.com>) id 1Vcjnv-0004Gg-6k
+	for grub-devel@gnu.org; Sat, 02 Nov 2013 18:36:35 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <j.e.vasquez.v@gmail.com>) id 1VciWm-0008W6-Rp
-	for grub-devel@gnu.org; Sat, 02 Nov 2013 17:14:41 -0400
-Received: from mail-vb0-x235.google.com ([2607:f8b0:400c:c02::235]:57871)
+	(envelope-from <phcoder@gmail.com>) id 1Vcjnm-00064h-Ob
+	for grub-devel@gnu.org; Sat, 02 Nov 2013 18:36:27 -0400
+Received: from mail-ee0-x232.google.com ([2a00:1450:4013:c00::232]:53983)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <j.e.vasquez.v@gmail.com>) id 1VciWm-0008Vz-MW
-	for grub-devel@gnu.org; Sat, 02 Nov 2013 17:14:40 -0400
-Received: by mail-vb0-f53.google.com with SMTP id i11so516745vbh.40
-	for <grub-devel@gnu.org>; Sat, 02 Nov 2013 14:14:40 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1Vcjnm-00063q-Hn
+	for grub-devel@gnu.org; Sat, 02 Nov 2013 18:36:18 -0400
+Received: by mail-ee0-f50.google.com with SMTP id l10so408851eei.37
+	for <grub-devel@gnu.org>; Sat, 02 Nov 2013 15:36:17 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type; bh=U16YJqM5FkuXVUTmLfLYQdipVKxaDIDoPg7tVP22uok=;
-	b=b1fLW8nBf+8M8tV9KlXuBjCrk+RxKn5TFC7R0ig5LKmsB9tL0CIikAkIP1DnRQ3YFl
-	gIohNjoszRxgPcIIxs05AXW/ubBc4u4ITLctjAqkl3sMPaIFX4aAQ6bUTBatET6d5sZo
-	IvNK/inJfbTMLQL8dRp3RgagbmrE8ub+mRFtl3h5jdu7Goul5S3LzC65YWVoi0/T8bAe
-	PB3AG0tHfjRlpBb8D2qtFcxBWwQivLCdu0wfL5FjYU+e4QPC8xr8n0DvtIOiJ5YsZsvI
-	+ZjhYPutgtzDUD7EfUouFesXm2pETnO7nrrOKdeQy0skSWIIIeeP1Vsk9IA81ynB0w1C
-	hx5Q==
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type;
+	bh=A+a+QsHw+IkoX1ZE3u4nqyYijd1OfWRC5fox1Dk8TlY=;
+	b=Ai+LuoXDugNgAiwEvQ4O9IfnfKCmDllSo6wX/j5wX8e//kz8m81EJWQKhr2DT8aB+T
+	AZNh7fne8pLp9GnWomJm0m6nVdQltuxRfiddBtr51mc2ScKQTztT7LMgn/A3yWt7vT2l
+	t+f+Mumrsw1lN8/JT7Iudpi0paIKeGl3ARwHX1eMAcfVxC2CISKIs4ZYhZI6QWp7Thea
+	vPQV900xsWvJC495m9DLaPrct7sPR9DJuRnh0PhaFHrmsjYXDowxBHOewykkavnIP6Dk
+	s54tCGagHQ6LsUvBQ2GeDyMHyjR+sRuzhmwpmendb43S8BG0+jmTUvp4bpDS5CnU8G7c
+	v5Kg==
+X-Received: by 10.14.193.198 with SMTP id k46mr128866een.128.1383431776963;
+	Sat, 02 Nov 2013 15:36:16 -0700 (PDT)
+Received: from [192.168.1.16] (31-249.1-85.cust.bluewin.ch. [85.1.249.31])
+	by mx.google.com with ESMTPSA id
+	bn13sm25796974eeb.11.2013.11.02.15.36.15 for <grub-devel@gnu.org>
+	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
+	Sat, 02 Nov 2013 15:36:15 -0700 (PDT)
+Message-ID: <52757E5E.6020505@gmail.com>
+Date: Sat, 02 Nov 2013 23:36:14 +0100
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:17.0) Gecko/20131005 Icedove/17.0.9
 MIME-Version: 1.0
-X-Received: by 10.58.216.74 with SMTP id oo10mr5820117vec.0.1383426880246;
-	Sat, 02 Nov 2013 14:14:40 -0700 (PDT)
-Received: by 10.220.214.73 with HTTP; Sat, 2 Nov 2013 14:14:40 -0700 (PDT)
-In-Reply-To: <CALUrRGd-rh9JLaWeMxnPpOXZP0ujyc9MFhAijEjxLtB-zh82=A@mail.gmail.com>
-References: <CALUrRGd-rh9JLaWeMxnPpOXZP0ujyc9MFhAijEjxLtB-zh82=A@mail.gmail.com>
-Date: Sat, 2 Nov 2013 15:14:40 -0600
-Message-ID: <CALUrRGdLZxmvp_4R_eB=Ox0d7nJcegvz_LOrCi3U3K1qJyqH8g@mail.gmail.com>
-Subject: Fwd: [grub-devel] error when compiling getroot
-From: Javier Vasquez <j.e.vasquez.v@gmail.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
+To: grub-devel@gnu.org
+Subject: Re: grub mishandles corrupt/missing primary GPT
+References: <9DB3EF6D-6E26-4A9F-BB2D-07CCEF378D7A@colorremedies.com>
+	<52687CC7.4010605@gmail.com>
+	<6400C778-E3A3-42FD-ABF7-E15DF635FC40@colorremedies.com>
+	<20131024133902.GS13097@csclub.uwaterloo.ca>
+	<01317010-522C-4C11-9105-0D536426EE36@colorremedies.com>
+In-Reply-To: <01317010-522C-4C11-9105-0D536426EE36@colorremedies.com>
+X-Enigmail-Version: 1.5.1
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="----enig2UETDLOGJHEHBHDKXEQJP"
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2607:f8b0:400c:c02::235
+X-Received-From: 2a00:1450:4013:c00::232
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -50,67 +65,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 02 Nov 2013 21:14:43 -0000
+X-List-Received-Date: Sat, 02 Nov 2013 22:36:35 -0000
 
-I'm getting the following error when compiling from latest git repo
-(e7b66a28de17b085a9b71d6c500b0b139e94d818) on mipsel (loongson-2f):
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+------enig2UETDLOGJHEHBHDKXEQJP
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-gcc -DHAVE_CONFIG_H -I.          -Wall -W -I./include -DGRUB_UTIL=1
--DGRUB_LIBDIR=\"/usr/lib/grub\" -DLOCALEDIR=\"/usr/share/locale\"
--DGRUB_FILE=\"grub-core/osdep/getroot.c\" -I. -I. -I. -I. -I./include
--I./include -I./grub-core/lib/libgcrypt-grub/include
--I./grub-core/lib/libgcrypt-grub/src/  -I./grub-core/gnulib
--I./grub-core/gnulib                  -Wall -W -Wshadow
--Wold-style-definition -Wpointer-arith -Wundef -Wextra -Wattributes
--Wcast-align -Wchar-subscripts -Wcomment -Wdeprecated-declarations
--Wdisabled-optimization -Wdiv-by-zero -Wendif-labels -Wfloat-equal
--Wformat-extra-args -Wformat-security -Wformat-y2k -Wimplicit
--Wimplicit-function-declaration -Wimplicit-int -Winit-self
--Wint-to-pointer-cast -Winvalid-pch -Wmain -Wmissing-braces
--Wmissing-field-initializers -Wmissing-format-attribute -Wmultichar
--Wnonnull -Woverflow -Wparentheses -Wpointer-arith
--Wpointer-to-int-cast -Wreturn-type -Wsequence-point -Wshadow
--Wsign-compare -Wstrict-aliasing -Wswitch -Wtrigraphs -Wundef
--Wunknown-pragmas -Wunused -Wunused-function -Wunused-label
--Wunused-parameter -Wunused-value  -Wunused-variable -Wvariadic-macros
--Wvolatile-register-var -Wwrite-strings -Wnested-externs
--Wstrict-prototypes -Wpointer-sign -Werror  -Wno-undef
--Wno-sign-compare -Wno-unused -Wno-unused-parameter
--Wno-redundant-decls -Wno-unreachable-code -Wno-conversion
--Wno-old-style-definition -Wno-unsafe-loop-optimizations          -MT
-grub-core/osdep/libgrubkern_a-getroot.o -MD -MP -MF
-grub-core/osdep/.deps-util/libgrubkern_a-getroot.Tpo -c -o
-grub-core/osdep/libgrubkern_a-getroot.o `test -f
-'grub-core/osdep/getroot.c' || echo './'`grub-core/osdep/getroot.c
-In file included from grub-core/osdep/getroot.c:2:0:
-grub-core/osdep/linux/getroot.c: In function ?get_btrfs_fs_prefix?:
-grub-core/osdep/linux/getroot.c:317:10: error: cast increases required
-alignment of target type [-Werror=cast-align]
-    nid = (grub_uint64_t *) (sargs.buf + 16);
-          ^
-grub-core/osdep/linux/getroot.c:319:9: error: cast increases required
-alignment of target type [-Werror=cast-align]
-    br = (struct grub_btrfs_root_backref *) (sargs.buf + 32);
-         ^
-grub-core/osdep/linux/getroot.c:345:10: error: cast increases required
-alignment of target type [-Werror=cast-align]
-    nid = (grub_uint64_t *) (sargs.buf + 16);
-          ^
-grub-core/osdep/linux/getroot.c:348:9: error: cast increases required
-alignment of target type [-Werror=cast-align]
-    ir = (struct grub_btrfs_inode_ref *) (sargs.buf + 32);
-         ^
-cc1: all warnings being treated as errors
-make[2]: *** [grub-core/osdep/libgrubkern_a-getroot.o] Error 1
-make[2]: Leaving directory
-`/home/general/download/grub/grub-e7b66a28de17b085a9b71d6c500b0b139e94d818'
-make[1]: *** [all-recursive] Error 1
-make[1]: Leaving directory
-`/home/general/download/grub/grub-e7b66a28de17b085a9b71d6c500b0b139e94d818'
-make: *** [all] Error 2
+On 24.10.2013 20:17, Chris Murphy wrote:
+> Yes it's just being silly. But the take away is that (partitioning) too=
+ls are behaving wrongly if they understand GPT, yet ignore or can't fix p=
+roblems with either GPT. The spec only says software, it doesn't specify =
+what software, so I'm assuming partitioning tools. Obviously the kernel i=
+s software, but it's not in a position to ask the user anything.
+GRUB logic is that it should be able to read corrupted as far as it's
+not too corrupted and let kernel/partitioning tool to do the permanent fi=
+x.
 
-Any idea?
 
---
-Javier.
+------enig2UETDLOGJHEHBHDKXEQJP
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.15 (GNU/Linux)
+Comment: Using GnuPG with Icedove - http://www.enigmail.net/
+
+iF4EAREKAAYFAlJ1fl4ACgkQNak7dOguQgl5ogD/cyefobmwCLmhhPGhnrxlC9mk
+Iuw7ThVec1kQfvofOfcA/2kK9W/15LEgUx2RoV4f5e75e4ZR56d5zp8QW8SaPYDC
+=NWCj
+-----END PGP SIGNATURE-----
+
+------enig2UETDLOGJHEHBHDKXEQJP--
 
