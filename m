@@ -1,46 +1,50 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VdJVV-0008Bn-5N
-	for mharc-grub-devel@gnu.org; Mon, 04 Nov 2013 07:43:49 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:52480)
+	id 1VdJz2-0007mE-D9
+	for mharc-grub-devel@gnu.org; Mon, 04 Nov 2013 08:14:20 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:59345)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1VdJVL-000889-42
-	for grub-devel@gnu.org; Mon, 04 Nov 2013 07:43:47 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1VdJys-0007lR-Hq
+	for grub-devel@gnu.org; Mon, 04 Nov 2013 08:14:19 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1VdJVC-0006Nb-5k
-	for grub-devel@gnu.org; Mon, 04 Nov 2013 07:43:39 -0500
-Received: from mail-lb0-x233.google.com ([2a00:1450:4010:c04::233]:49320)
+	(envelope-from <arvidjaar@gmail.com>) id 1VdJyj-0006lC-Ts
+	for grub-devel@gnu.org; Mon, 04 Nov 2013 08:14:10 -0500
+Received: from mail-lb0-x22f.google.com ([2a00:1450:4010:c04::22f]:65002)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1VdJVB-0006NC-TU
-	for grub-devel@gnu.org; Mon, 04 Nov 2013 07:43:30 -0500
-Received: by mail-lb0-f179.google.com with SMTP id w6so5432299lbh.10
-	for <grub-devel@gnu.org>; Mon, 04 Nov 2013 04:43:28 -0800 (PST)
+	(envelope-from <arvidjaar@gmail.com>) id 1VdJyj-0006l2-MJ
+	for grub-devel@gnu.org; Mon, 04 Nov 2013 08:14:01 -0500
+Received: by mail-lb0-f175.google.com with SMTP id z5so5404910lbh.34
+	for <grub-devel@gnu.org>; Mon, 04 Nov 2013 05:14:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=from:to:subject:date:message-id:in-reply-to:references;
-	bh=7PW0pcVSnMZtB+npUpBHq6e9tJMBYm8lxm/qiOIfsE0=;
-	b=mF10eQBtDL72c/SGopxcvsZW+1HuW8SX15kQSDWG7+I3iohi876sXSzR7DSE5J6cG1
-	N5RGqP8gj0Yg2MyhvwiDDTnInHaydoF/o4dySSo72UAqn+KLfZxC7MCV9ShuTwHjNwRx
-	Q3gSwErjirxEiuXK0BprIJ1aEN0yZnLsUanFdJiKldTj4Zf1F/9/kIyq6bShVomqdN3y
-	wvG1e3hY77mup0Co7x4Vq3nzC8clWw5LPqe1bpKq93YvaTPnn6mp09SJylHMhEOzO7wT
-	NMkcpvDFm8gboGrj1B7NOmhxAohFyRfIJ7Gt7Gltvi8d6wwKoZ5YJhUN6gmzURFC2zhr
-	tk2g==
-X-Received: by 10.152.121.3 with SMTP id lg3mr11778969lab.0.1383569008794;
-	Mon, 04 Nov 2013 04:43:28 -0800 (PST)
-Received: from localhost.localdomain (ppp91-76-174-89.pppoe.mtu-net.ru.
-	[91.76.174.89]) by mx.google.com with ESMTPSA id
-	os9sm16499939lbb.17.2013.11.04.04.43.27 for <grub-devel@gnu.org>
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Mon, 04 Nov 2013 04:43:28 -0800 (PST)
+	h=date:from:to:subject:message-id:in-reply-to:references:mime-version
+	:content-type; bh=5Nt7jJcDr3uAs3rIjlvP74PNz+4RX6LBJq7RnAKLoZU=;
+	b=jlF0QI11UQa6l/Moh2qqdctdrKO2GQxCa0hD3ayLrBvqX8x8lWE4zn9No2l3jZg0sS
+	S4iT96SFkHKsf5J820EHrpatRavGJ8K48bLq6WvHMEkIpc4X/tgPCgTxvK9G2o2IqNNA
+	gfaUZWRpIfFo0BSHJgYXtuDxtf9yaW9n8g63mu0FrahhDytDYuMcNhJjBe6gLiZu8Fd/
+	pa0/wvZufjvc4SyD6Ryb1nxdTo1ZlSGKh0uEEysbS6E8iE8fIhCb6WJINHyHDEZKunZL
+	dfyc2JtjzoM8ypPdJPFlqK/O7H0RQdTFhDkwAMHUgiXUU78krfQiwzKAoTEWyIKZDwSc
+	wwRw==
+X-Received: by 10.112.129.163 with SMTP id nx3mr9213lbb.60.1383570840624;
+	Mon, 04 Nov 2013 05:14:00 -0800 (PST)
+Received: from opensuse.site (ppp91-76-174-89.pppoe.mtu-net.ru. [91.76.174.89])
+	by mx.google.com with ESMTPSA id b1sm22767217lah.6.2013.11.04.05.13.59
+	for <grub-devel@gnu.org> (version=SSLv3 cipher=RC4-SHA bits=128/128);
+	Mon, 04 Nov 2013 05:13:59 -0800 (PST)
+Date: Mon, 4 Nov 2013 17:13:54 +0400
 From: Andrey Borzenkov <arvidjaar@gmail.com>
 To: grub-devel@gnu.org
-Subject: [PATCH] document GRUB_DISABLE_SUBMENU
-Date: Mon,  4 Nov 2013 16:43:14 +0400
-Message-Id: <1383568994-3969-1-git-send-email-arvidjaar@gmail.com>
-X-Mailer: git-send-email 1.8.1.4
-In-Reply-To: <5276D8EA.6050305@gmail.com>
-References: <5276D8EA.6050305@gmail.com>
+Subject: Re: New command to check NT's hibernation state
+Message-ID: <20131104171354.2fb02a17@opensuse.site>
+In-Reply-To: <5276EEF3.1030904@gmail.com>
+References: <mailman.171.1324141254.27913.grub-devel@gnu.org>
+	<4EED5B22.1090904@gmail.com> <5276EEF3.1030904@gmail.com>
+X-Mailer: Claws Mail 3.9.2 (GTK+ 2.24.18; x86_64-suse-linux-gnu)
+Mime-Version: 1.0
+Content-Type: multipart/signed; micalg=PGP-SHA1;
+	boundary="Sig_/WKchLnCUvFOY=Y9d9Tnz9lD";
+	protocol="application/pgp-signature"
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4010:c04::233
+X-Received-From: 2a00:1450:4010:c04::22f
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -53,33 +57,39 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 04 Nov 2013 12:43:47 -0000
+X-List-Received-Date: Mon, 04 Nov 2013 13:14:19 -0000
 
-Signed-off-by: Andrey Borzenkov <arvidjaar@gmail.com>
+--Sig_/WKchLnCUvFOY=Y9d9Tnz9lD
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
----
- docs/grub.texi | 8 ++++++++
- 1 file changed, 8 insertions(+)
+=D0=92 Mon, 04 Nov 2013 01:48:51 +0100
+Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com> =D0=BF=D0=B8=
+=D1=88=D0=B5=D1=82:
 
-diff --git a/docs/grub.texi b/docs/grub.texi
-index fced603..fbabea8 100644
---- a/docs/grub.texi
-+++ b/docs/grub.texi
-@@ -1450,6 +1450,14 @@ Normally, @command{grub-mkconfig} will try to use the external
- systems installed on the same system and generate appropriate menu entries
- for them.  Set this option to @samp{true} to disable this.
- 
-+@item GRUB_DISABLE_SUBMENU
-+Normally, @command{grub-mkconfig} will generate top level menu entry for
-+the kernel with highest version number and put all other found kernels
-+or alternative menu entries for recovery mode in submenu. For entries returned
-+by @command{os-prober} first entry will be put on top level and all others
-+in submenu. If this option is set to @samp{y}, flat menu with all entries
-+on top level will be generated instead.
-+
- @item GRUB_ENABLE_CRYPTODISK
- If set to @samp{y}, @command{grub-mkconfig} and @command{grub-install} will
- check for encrypted disks and generate additional commands needed to access
--- 
-tg: (6750892..) u/grub_disable_submenu (depends on: master)
+> Going through e-mail archives found this one, looks like it got
+> forgotten. Fixed problems with it and simplified greatly and committed.
+
+Is command name a typo?
+
+  cmd =3D grub_register_command ("check_nt_hibrerfil", grub_cmd_nthibr,
+
+Looks like one "r" too much.
+
+Also any reason to omit final "e"? check_nt_hiberfile (or even
+check_nt_hiber_file) looks more readable.
+
+--Sig_/WKchLnCUvFOY=Y9d9Tnz9lD
+Content-Type: application/pgp-signature; name=signature.asc
+Content-Disposition: attachment; filename=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v2.0.19 (GNU/Linux)
+
+iEYEARECAAYFAlJ3nZUACgkQR6LMutpd94wCIwCgvf8SZSanWsc9V94au0SLrvZ1
+2YgAn0GmWJtDNYfstoo9ZpbrEFiRcUdq
+=7+5H
+-----END PGP SIGNATURE-----
+
+--Sig_/WKchLnCUvFOY=Y9d9Tnz9lD--
 
