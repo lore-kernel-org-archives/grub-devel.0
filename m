@@ -1,56 +1,61 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VdMip-0005YO-1c
-	for mharc-grub-devel@gnu.org; Mon, 04 Nov 2013 11:09:47 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:44322)
+	id 1VdSID-0005iM-5J
+	for mharc-grub-devel@gnu.org; Mon, 04 Nov 2013 17:06:41 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:56089)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VdMig-0005Uf-5T
-	for grub-devel@gnu.org; Mon, 04 Nov 2013 11:09:43 -0500
+	(envelope-from <Stefano.Stabellini@citrix.com>) id 1VdQyn-0007Zh-Dp
+	for grub-devel@gnu.org; Mon, 04 Nov 2013 15:42:38 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VdMia-0000vC-FL
-	for grub-devel@gnu.org; Mon, 04 Nov 2013 11:09:38 -0500
-Received: from mail-ee0-x22b.google.com ([2a00:1450:4013:c00::22b]:41223)
+	(envelope-from <Stefano.Stabellini@citrix.com>) id 1VdQyi-00021Y-G3
+	for grub-devel@gnu.org; Mon, 04 Nov 2013 15:42:33 -0500
+Received: from smtp02.citrix.com ([66.165.176.63]:19170)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VdMia-0000ux-8O
-	for grub-devel@gnu.org; Mon, 04 Nov 2013 11:09:32 -0500
-Received: by mail-ee0-f43.google.com with SMTP id b47so1221116eek.16
-	for <grub-devel@gnu.org>; Mon, 04 Nov 2013 08:09:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type;
-	bh=bC47yy2rCf++1rzY09/1ZvJBOI9RVJz26ra430fmaeE=;
-	b=OcBJWbKLArK3yxqT8d34UbFLk0WjuZ1n5wJTSwh68rv0Wd1oW6+MDnaipUxmsjY/hU
-	FEYM+Ufbmj/AC0rQicb5dCrO5GSl9FV9Mawq2iJmNfKvy6SCZF+9Nlfm+rEE7yTReopR
-	IL5DBWLVUwbdrKk/4uWIy0g1lsOjkcLRRYXisEQ48WbTjAOkjz15/jUd7rbp5zKvHzZh
-	7AK4wkNDrKZDMGhzyAL2RIzyRARdkGd9HHLb23s9YOFIYlCHN69X/2H23nQAZxFto0nH
-	f5KW71irgnDDhGEchNKZnL4M0feDnsIIohCny/rc2eP7/PUtQELzqmPrQlIWd033MlZq
-	gWQA==
-X-Received: by 10.14.177.199 with SMTP id d47mr18996269eem.14.1383581371402;
-	Mon, 04 Nov 2013 08:09:31 -0800 (PST)
-Received: from [192.47.248.16] (eduroam-248-16.unifr.ch. [192.47.248.16])
-	by mx.google.com with ESMTPSA id z1sm22379819eeo.14.2013.11.04.08.09.18
-	for <grub-devel@gnu.org>
-	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Mon, 04 Nov 2013 08:09:29 -0800 (PST)
-Message-ID: <5277C6AB.5090808@gmail.com>
-Date: Mon, 04 Nov 2013 17:09:15 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:17.0) Gecko/20131005 Icedove/17.0.9
+	(envelope-from <Stefano.Stabellini@citrix.com>) id 1VdQyi-00021B-A7
+	for grub-devel@gnu.org; Mon, 04 Nov 2013 15:42:28 -0500
+X-IronPort-AV: E=Sophos;i="4.93,634,1378857600"; d="scan'208";a="67891463"
+Received: from accessns.citrite.net (HELO FTLPEX01CL02.citrite.net)
+	([10.9.154.239])
+	by FTLPIPO02.CITRIX.COM with ESMTP; 04 Nov 2013 20:42:27 +0000
+Received: from ukmail1.uk.xensource.com (10.80.16.128) by smtprelay.citrix.com
+	(10.13.107.79) with Microsoft SMTP Server id 14.2.342.4;
+	Mon, 4 Nov 2013 15:42:26 -0500
+Received: from kaball.uk.xensource.com ([10.80.2.59])	by
+	ukmail1.uk.xensource.com with esmtp (Exim 4.69)	(envelope-from
+	<stefano.stabellini@eu.citrix.com>)	id 1VdQyg-0005V0-JQ;
+	Mon, 04 Nov 2013 20:42:26 +0000
+Date: Mon, 4 Nov 2013 20:41:11 +0000
+From: Stefano Stabellini <stefano.stabellini@eu.citrix.com>
+X-X-Sender: sstabellini@kaball.uk.xensource.com
+To: Daniel Kiper <daniel.kiper@oracle.com>
+Subject: Re: Is: Wrap-up Was: Re: EFI and multiboot2 devlopment work for
+ Xen
+In-Reply-To: <20131030111924.GE3425@debian70-amd64.local.net-space.pl>
+Message-ID: <alpine.DEB.2.02.1311042027420.26077@kaball.uk.xensource.com>
+References: <20131021125756.GA3626@debian70-amd64.local.net-space.pl>
+	<526599A8.9090501@gmail.com> <52663D54.2020800@gmail.com>
+	<20131028162603.GA4716@phenom.dumpdata.com>
+	<526EA686.70008@gmail.com>
+	<526F7FC402000078000FD7BA@nat28.tlf.novell.com>
+	<20131030111924.GE3425@debian70-amd64.local.net-space.pl>
+User-Agent: Alpine 2.02 (DEB 1266 2009-07-14)
 MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH] document GRUB_DISABLE_SUBMENU
-References: <5276D8EA.6050305@gmail.com>
-	<1383568994-3969-1-git-send-email-arvidjaar@gmail.com>
-	<52779DFC.80107@gmail.com> <20131104182741.28ac7cc4@opensuse.site>
-In-Reply-To: <20131104182741.28ac7cc4@opensuse.site>
-X-Enigmail-Version: 1.5.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="----enig2JELHNRSDNUFLUIQURPSO"
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:4013:c00::22b
+Content-Type: text/plain; charset="US-ASCII"
+X-DLP: MIA2
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 66.165.176.63
+X-Mailman-Approved-At: Mon, 04 Nov 2013 17:06:39 -0500
+Cc: david.woodhouse@intel.com, arvidjaar@gmail.com, mchang@suse.com,
+	Jan Beulich <JBeulich@suse.com>,
+	The development of GNU GRUB <grub-devel@gnu.org>, keir@xen.org,
+	shidokht.yadegari@oracle.com, seth.goldberg@oracle.com,
+	ross.philipson@citrix.com, grant.likely@linaro.org,
+	mchang.novell@gmail.com, mjg59@srcf.ucam.org, andre.przywara@calxeda.com,
+	Ian Campbell <ian.campbell@citrix.com>, stefano.stabellini@eu.citrix.com,
+	=?UTF-8?Q?Vladimir_'=CF=86-coder=2Fphcoder'_Serbinenko?=
+	<phcoder@gmail.com>, boris.ostrovsky@oracle.com,
+	richard.l.maliszewski@intel.com, linux-kernel@vger.kernel.org,
+	xen-devel@lists.xen.org, neal.pollack@oracle.com
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -63,92 +68,81 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 04 Nov 2013 16:09:43 -0000
+X-List-Received-Date: Mon, 04 Nov 2013 20:42:38 -0000
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
-------enig2JELHNRSDNUFLUIQURPSO
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+On Wed, 30 Oct 2013, Daniel Kiper wrote:
+> Hi,
+> 
+> Here is a short summary of our discussion. It looks
+> that we have two choices right now:
+>   - chainloader,
+>   - multiboot2 protocol.
+> 
+> chainloader solution could be implemented quite easily. Some code should be
+> added for command line parsing. However, all arguments for Xen itself and
+> modules must be passed as single line with special separators (e.g. ///;
+> correct me if I am wrong). This thing makes that solution not very convenient,
+> especially if you would like to edit boot command line directly from boot
+> loader. chainloader will support PE images directly. However, it could load
+> only PE image with Xen. Xen image should load all other parts but they could
+> be loaded from FAT filesystem only. This works because it was implemented
+> in original Xen EFI implementation. Support for secure boot and shim loader
+> could be added. It was implemented by SUSE guys and is available in latest SUSE
+> distros. However, it is not merged into GRUB2 upstream (like linuxefi). I do
+> not know what are GRUB2 and SUSE guys plans to upstream this solution.
+> 
+> multiboot2 protocol requires some more changes. However, about 80% of code
+> is ready. In this case Xen and modules are loaded by GRUB2 itself. It means
+> that all images could be placed on any filesystem recognized by GRUB2. Options
+> for Xen and modules are passed separately which simplifies command line editing
+> in boot loader and parsing. multiboot2 protocol is very flexible and could be
+> easily extended in the future if a need arises. Support for secure boot and
+> shim loader could be added. However, it was not implemented yet. Probably
+> linuxefi module could be used as a reference or even as a base for development.
+> However, I do not know are there plans to support such solution by GRUB2
+> community. Currently, support for native PE images signatures and GPG signatures
+> is under development for GRUB2 upstream.
 
-On 04.11.2013 15:27, Andrey Borzenkov wrote:
-> =D0=92 Mon, 04 Nov 2013 14:15:40 +0100
-> Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com> =D0=BF=D0=
-=B8=D1=88=D0=B5=D1=82:
->> Could you add that toggling this requires changing default/GRUB_DEFAUL=
-T
->> and saved default?
->>
->>
->=20
-> Like this?
->=20
-I think it should be "will" not "may". And also explicit mention of
-default, fallback, GRUB_DEFAULT and grub-reboot/grub-set-default with
-links would be helpful
-> From: Andrey Borzenkov <arvidjaar@gmail.com>
-> To: grub-devel@gnu.org
-> Subject: [PATCH] document GRUB_DISABLE_SUBMENU
->=20
-> Signed-off-by: Andrey Borzenkov <arvidjaar@gmail.com>
->=20
-> ---
->  docs/grub.texi | 9 +++++++++
->  1 file changed, 9 insertions(+)
->=20
-> diff --git a/docs/grub.texi b/docs/grub.texi
-> index fced603..bb9d50a 100644
-> --- a/docs/grub.texi
-> +++ b/docs/grub.texi
-> @@ -1450,6 +1450,15 @@ Normally, @command{grub-mkconfig} will try to us=
-e the external
->  systems installed on the same system and generate appropriate menu ent=
-ries
->  for them.  Set this option to @samp{true} to disable this.
-> =20
-> +@item GRUB_DISABLE_SUBMENU
-> +Normally, @command{grub-mkconfig} will generate top level menu entry f=
-or
-> +the kernel with highest version number and put all other found kernels=
+FYI on ARM it is possible to load a kernel as PE but at the same time
+passing additional info as where the initrd or other additional binaries
+have been loaded or even command line arguments. These info are passed
+from the bootloader to the kernel via Device Tree.  Grant (CC'ed) might
+be able to add additional details on where the code actually lives.
 
-> +or alternative menu entries for recovery mode in submenu. For entries =
-returned
-> +by @command{os-prober} first entry will be put on top level and all ot=
-hers
-> +in submenu. If this option is set to @samp{y}, flat menu with all entr=
-ies
-> +on top level will be generated instead. Changing this option may requi=
-re
-> +changing value of default boot entry.
-> +
->  @item GRUB_ENABLE_CRYPTODISK
->  If set to @samp{y}, @command{grub-mkconfig} and @command{grub-install}=
- will
->  check for encrypted disks and generate additional commands needed to a=
-ccess
->=20
->=20
->=20
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->=20
+So on ARM I expect that we won't be needing multiboot2 after all, our
+small multiboot-module protocol
+(http://code.metager.de/source/xref/xen/docs/misc/arm/device-tree/booting.txt)
+should be sufficient.
 
 
+> Personally I prefer multiboot2 protocol solution because it is much
+> more flexible and easier for use (even if it is more difficult to
+> implement).
 
-------enig2JELHNRSDNUFLUIQURPSO
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+on x86 makes sense
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.15 (GNU/Linux)
-Comment: Using GnuPG with Icedove - http://www.enigmail.net/
 
-iF4EAREKAAYFAlJ3xqwACgkQmBXlbbo5nOs+nQEAlViSq7ooiOPHuzYw2zTkwm7R
-SV8X74u5xmNFOL+HS64BAKBtb142pRo1jc9LeHeZYU4RLVdK8cIPw3Z4tN0q+kJo
-=6paP
------END PGP SIGNATURE-----
+> There is still open question that ExitBootServices() should be called by GRUB2
+> loader or by loaded image itself on EFI platform. UEFI spec 2.4 states in many
+> places that it is "OS loader" or "Operating System" responsibility. However,
+> I think that "OS loader" should be understood as a integral piece of "Operating
+> System" responsible for its load into memory without usage of any additional
+> loader like GRUB2. So in this situation it looks that "Operating System" should
+> call ExitBootServices() on EFI platforms instead of GRUB2. Even if we agree that
+> this assumption is wrong I think that it is better to give an "Operating System"
+> a choice to use boot services. This way OS could decide which source of information
+> is more convenient in its case, do extra things with EFI platform support (e.g.
+> get memory map directly from EFI) and call ExitBootServices() in relevant time.
 
-------enig2JELHNRSDNUFLUIQURPSO--
+I agree
+
+
+> There is also third solution for issues with ExitBootServices(). In case
+> of multiboot2 protocol OS could request that EFI should be left as is.
+> Solution was proposed by Vladimir and I think that it makes sense. However,
+> this does not solve problem with ExitBootServices() in case of other
+> boot loaders/protocols. So we should take a decision accordingly to above
+> considerations in regards to linux, chainloader and similar stuff.
+ 
+
 
