@@ -1,51 +1,56 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VdAZB-0001sT-8v
-	for mharc-grub-devel@gnu.org; Sun, 03 Nov 2013 22:11:01 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:47046)
+	id 1VdB56-0006mW-8V
+	for mharc-grub-devel@gnu.org; Sun, 03 Nov 2013 22:44:00 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:50177)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <hamo.by@gmail.com>) id 1VdAZ7-0001on-CQ
-	for grub-devel@gnu.org; Sun, 03 Nov 2013 22:10:59 -0500
+	(envelope-from <phcoder@gmail.com>) id 1VdB50-0006mO-Pd
+	for grub-devel@gnu.org; Sun, 03 Nov 2013 22:43:59 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <hamo.by@gmail.com>) id 1VdAZ1-0003Az-7K
-	for grub-devel@gnu.org; Sun, 03 Nov 2013 22:10:57 -0500
-Received: from mail-ob0-x22f.google.com ([2607:f8b0:4003:c01::22f]:44909)
+	(envelope-from <phcoder@gmail.com>) id 1VdB4w-0002Tw-BC
+	for grub-devel@gnu.org; Sun, 03 Nov 2013 22:43:54 -0500
+Received: from mail-ea0-x232.google.com ([2a00:1450:4013:c01::232]:41134)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <hamo.by@gmail.com>) id 1VdAZ1-0003Ap-0l
-	for grub-devel@gnu.org; Sun, 03 Nov 2013 22:10:51 -0500
-Received: by mail-ob0-f175.google.com with SMTP id wm4so6544203obc.6
-	for <grub-devel@gnu.org>; Sun, 03 Nov 2013 19:10:50 -0800 (PST)
+	(envelope-from <phcoder@gmail.com>) id 1VdB4w-0002Tq-3F
+	for grub-devel@gnu.org; Sun, 03 Nov 2013 22:43:50 -0500
+Received: by mail-ea0-f178.google.com with SMTP id a10so324558eae.9
+	for <grub-devel@gnu.org>; Sun, 03 Nov 2013 19:43:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:in-reply-to:references:from:date:message-id:subject:to
-	:cc:content-type:content-transfer-encoding;
-	bh=37Obe/VVs0XTkdDgC7qXcKCQr3Cyoj6LrZHbEccMjdI=;
-	b=crHiMXtrb00RgmwiIXGg9SzaLOO4IrmGcnyL9YbT+u6hFcqxgUQxxhMiua16IPSuMX
-	+1/y9pWgRhQhZigiQ9Ln2hfY/UP7HjXZaIcsAfoiycHu4Eou3v63/bXueCeIv+LLX6Ff
-	qWRkxCygljbseeMEIqzGIAHc76814vzOe3sqa5Rs4e7I8JAcAlSzhkhsplK/tyYogqFF
-	PouwatAMuqniN4jKIU91UOZb/cbHbu44sMnfc7rHu2ySfhS4ch/se59sjgUvpdxpZCkL
-	KqUd3A8MJp2vqgZw1FI4ZH2QTbZGorA9EvDcq0wNpXW2RnwRqcQkAmENdshBT75omIix
-	tXgg==
-X-Received: by 10.182.72.234 with SMTP id g10mr12569998obv.21.1383534650124;
-	Sun, 03 Nov 2013 19:10:50 -0800 (PST)
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type;
+	bh=Naf0ODAekP7CYiUqI6aGjSICHs5058THjRX93k7hXy0=;
+	b=GTnrliLHJdXzYEAc0cYYvVb3N7BizvTJ7xNJOA7OUVqvWV0y9j+l2Voj02TH9nSboy
+	EcakTKMeRzKfbsrZq6IAdf6mIPEtLQa2bCIIC+oy8sokA8owiVskC6GyjY/fQerWswpg
+	mTUBt1KNcvPR9mffMr9D9a3f1H6VB889E8OBaHbVvpUOao4zt4ckM7VhGHW1JHn67hj7
+	t8EBrCm9IJGo8NGhmYRCoCLMqBE066RXSeGApXN2PNVcYRMC3zS2lGHZCW6tCO/nUu5p
+	TiQmJJ1P8ld2AePJBSQ/6c49KxiYby37+byzLJGXEjenwtL5ZvWiGZ0dxC/N7pXgUhuD
+	jKkA==
+X-Received: by 10.14.198.197 with SMTP id v45mr5079626een.52.1383536629123;
+	Sun, 03 Nov 2013 19:43:49 -0800 (PST)
+Received: from [192.168.1.16] (31-249.1-85.cust.bluewin.ch. [85.1.249.31])
+	by mx.google.com with ESMTPSA id b42sm40997727eem.9.2013.11.03.19.43.42
+	for <grub-devel@gnu.org>
+	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
+	Sun, 03 Nov 2013 19:43:48 -0800 (PST)
+Message-ID: <527717ED.7040806@gmail.com>
+Date: Mon, 04 Nov 2013 04:43:41 +0100
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:17.0) Gecko/20131005 Icedove/17.0.9
 MIME-Version: 1.0
-Received: by 10.76.81.101 with HTTP; Sun, 3 Nov 2013 19:10:30 -0800 (PST)
-In-Reply-To: <CACtxs8oYSbV-w=k_kLFWLZwVpPb8M3NhHcrW1OUrkTTZsM72ig@mail.gmail.com>
-References: <20130911131804.GA10979@riva.ucam.org>
-	<20130911133129.GB10979@riva.ucam.org>
-	<CACtxs8r+hzwrBS9Oe8a7V+J83sroz3KhX7A9D_NZ30HsUP7cWA@mail.gmail.com>
-	<CACtxs8pWwedHjgwRsShkAVPiYuAq=gyREq--AfUqVEsJHUJhEg@mail.gmail.com>
-	<CACtxs8pzFhEAxjFG3B3ZDY2Y3V=KpsC=sbG_1RHkTTThnowmew@mail.gmail.com>
-	<CACtxs8oYSbV-w=k_kLFWLZwVpPb8M3NhHcrW1OUrkTTZsM72ig@mail.gmail.com>
-From: Yang Bai <hamo.by@gmail.com>
-Date: Mon, 4 Nov 2013 11:10:30 +0800
-Message-ID: <CAO_0yfNTz3um6yjpY-WJdC+wEMq62SvB=XiaPXz-r4bc3isxDA@mail.gmail.com>
-Subject: Re: [RFC][PATCH] Allow hotkeys to interrupt hidden menu
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+To: grub-devel@gnu.org
+Subject: Re: [PATCH] enable emuusb and emupci on emu platform only
+References: <1374389627-26694-1-git-send-email-arvidjaar@gmail.com>
+	<51F139B8.7000500@gmail.com>
+	<20130725210645.100a1ae5@opensuse.site>
+In-Reply-To: <20130725210645.100a1ae5@opensuse.site>
+X-Enigmail-Version: 1.5.1
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="----enig2BGINUABKMTIKMPXIXQJO"
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2607:f8b0:4003:c01::22f
-Cc: phcoder@gmail.com
+X-Received-From: 2a00:1450:4013:c01::232
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -58,221 +63,99 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 04 Nov 2013 03:10:59 -0000
+X-List-Received-Date: Mon, 04 Nov 2013 03:43:59 -0000
 
-Ping. Any updates?
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+------enig2BGINUABKMTIKMPXIXQJO
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-On Mon, Oct 21, 2013 at 2:45 PM, Franz Hsieh <franz.hsieh@canonical.com> wr=
-ote:
-> Hi Vladimir,
->   I don't know if l lose any update from you. Would you give me comments
-> about
->   the latest hotkey patch?
->
->   Summary of the patch:
->   * allow function keys / delete / backspace to interrupt sleep and set
-> 'hotkey' variable.
->   * remove key aliases structure.
->   * using grub_xasprintf instead of grub_snprintf
->   * unset the 'hotkey' variable quickly when it is unneeded in
-> grub_menu_get_hotkey
->
->   Many thanks!
->
-> Franz Hsieh
->
-> On Mon, Oct 14, 2013 at 2:02 PM, Franz Hsieh <franz.hsieh@canonical.com>
-> wrote:
->>
->> On 02.10.2013 10:50, Vladimir '=CF=86-coder/phcoder' Serbinenko wrote:
->>
->> >> Hi, there
->> >>
->> >>   I had merged the patch for enabling hotkey in grub silent mode to
->> >> grub-trunk.
->> >>   The --function-key now has been removed from sleep.mod, now sleep.m=
-od
->> >> will
->> >>   monitor all function keys, delete, tab and backspace.
->> >>
->> > Have you missed on-going opposition, discussion and improvement
->> > proposals from me?
->> > I was going to revert the patch but found out that you didn't actually
->> > commit it, please see my comments to make it acceptable and don't push
->> > it.
->>
->> Sorry I did not say it clearly, I downloaded sources from grub-trunk, ad=
-d
->> my changes,
->> and finished the patch file. I haven't committed the patch to trunk yet.
->>
->> I looked at the codes, there is no ungetkey function to do like ungetc. =
-So
->> currently
->> I made it to read all keys but only accept function keys / delete /
->> backspace and Esc
->> keys to interrupt the sleep thread.
->>
->> Only function keys / delete key / backspace key are allowed for hotkey
->>
->>
->>
->> and will be saved to the hotkey environment variable.
->>
->>
->>
->> On Wed, Oct 2, 2013 at 4:03 PM, Franz Hsieh <franz.hsieh@canonical.com>
->> wrote:
+Go ahead. I mistagged this one in my inbox and hence missed it, sorry
+for this
+On 25.07.2013 19:06, Andrey Borzenkov wrote:
+> =D0=92 Thu, 25 Jul 2013 16:44:08 +0200
+> Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com> =D0=BF=D0=
+=B8=D1=88=D0=B5=D1=82:
+>=20
+>> On 21.07.2013 08:53, Andrey Borzenkov wrote:
+>>> Is there any reason we may want to build them when not building
+>>> --with-platform=3Demu?
 >>>
->>> Hi, there
->>>
->>>   I had merged the patch for enabling hotkey in grub silent mode to
->>> grub-trunk.
->>>   The --function-key now has been removed from sleep.mod, now sleep.mod
->>> will
->>>   monitor all function keys, delete, tab and backspace.
->>>
->>> Thanks!
->>>
->>> Franz Hsieh
->>>
->>>
->>> On Fri, Sep 13, 2013 at 5:18 PM, Franz Hsieh <franz.hsieh@canonical.com=
->
->>> wrote:
->>>>
->>>>
->>>>
->>>>
->>>> On Wed, Sep 11, 2013 at 9:31 PM, Colin Watson <cjwatson@ubuntu.com>
->>>> wrote:
->>>>>
->>>>> Hi Franz,
->>>>>
->>>>> Throughout this patch, please take care to adhere to the GRUB coding
->>>>> style.  This is definitely an improvement over previous versions I've
->>>>> reviewed, but it still has a number of places where functions are
->>>>> called
->>>>> or declared with no space before the opening parenthesis.  That is,
->>>>> "function()" should become "function ()".  I know it's a minor point,
->>>>> but it makes code much easier to read when it's all in the same style=
-.
->>>>>
->>>>> On Wed, Sep 11, 2013 at 02:18:04PM +0100, Franz Hsieh (via Colin
->>>>> Watson)
->>>>> wrote:
->>>>> > +static struct
->>>>> > +{
->>>>> > +  char *name;
->>>>> > +  int key;
->>>>> > +} function_key_aliases[] =3D
->>>>> > +  {
->>>>> > +    {"f1", GRUB_TERM_KEY_F1},
->>>>> > +    {"f2", GRUB_TERM_KEY_F2},
->>>>> > +    {"f3", GRUB_TERM_KEY_F3},
->>>>> > +    {"f4", GRUB_TERM_KEY_F4},
->>>>> > +    {"f5", GRUB_TERM_KEY_F5},
->>>>> > +    {"f6", GRUB_TERM_KEY_F6},
->>>>> > +    {"f7", GRUB_TERM_KEY_F7},
->>>>> > +    {"f8", GRUB_TERM_KEY_F8},
->>>>> > +    {"f9", GRUB_TERM_KEY_F9},
->>>>> > +    {"f10", GRUB_TERM_KEY_F10},
->>>>> > +    {"f11", GRUB_TERM_KEY_F11},
->>>>> > +    {"f12", GRUB_TERM_KEY_F12},
->>>>> > +  };
->>>>> > +
->>>>>
->>>>> This is essentially a copy of hotkey_aliases from
->>>>> grub-core/commands/menuentry.c, and there's duplicated lookup code as
->>>>> well.  Can you find any way to share it?  Since we certainly don't wa=
-nt
->>>>> to put this in the kernel, and neither the sleep module nor the norma=
-l
->>>>> module really ought to depend on the other, I suspect that doing so
->>>>> would require a new module for shared menu code, which may well be
->>>>> overkill for this, but it's worth a look.
->>>>
->>>>
->>>> I also agree to remove duplicate code, but seems not easy to do it
->>>> unless
->>>> we have a shared module, right? Well it would take me some time to
->>>> evaluate.
->>>>
->>>>> At the very least it would be a good idea to bring the contents of th=
-is
->>>>> structure into sync with hotkey_aliases and add comments to encourage
->>>>> developers to keep them that way.
->>>>>
->>>>> I think we should also call this kind of thing simply "hotkey"
->>>>> consistently across the code, rather than it sometimes being
->>>>> "function_key" or "fnkey".
->>>>
->>>>
->>>>>
->>>>>
->>>>> > +      if (key =3D=3D fnkey)
->>>>> > +     {
->>>>> > +       char hotkey[32] =3D {0};
->>>>> > +       grub_snprintf(hotkey, 32, "%d", key);
->>>>> > +       grub_env_set("hotkey", (char*)&hotkey);
->>>>> > +       return 1;
->>>>> > +     }
->>>>>
->>>>> We've generally tried to get rid of this kind of static allocation.
->>>>> Use
->>>>> grub_xasprintf instead:
->>>>>
->>>>>   if (key =3D=3D fnkey)
->>>>>     {
->>>>>       char *hotkey =3D grub_xasprintf ("%d", key);
->>>>>       grub_env_set ("hotkey", hotkey);
->>>>>       grub_free (hotkey);
->>>>>       return 1;
->>>>>     }
->>>>>
->>>>> > +int
->>>>> > +grub_menu_get_hotkey (void)
->>>>>
->>>>> This function is only used in this file, so it should be static.
->>>>
->>>>
->>>> These idea are good and I will do these changes in my patch.
->>>>
->>>>> Rather than having to configure this explicitly, I have an alternativ=
-e
->>>>> suggestion, which ties into my earlier suggestion of making the hotke=
-y
->>>>> code a bit more shared.  Why not have sleep --interruptible look up t=
-he
->>>>> hotkeys configured in the menu and automatically honour any of those?
->>>>> That way you wouldn't have to configure hotkeys in two places (grub.c=
-fg
->>>>> and /etc/default/grub).  Plus, I'm always more comfortable with patch=
-es
->>>>> that don't require adding configuration options.
->>>>
->>>>
->>>> Agree with Colin's points and I will update the patch.
->>>> By the way I would like to combine --function-key and --interruptible.=
- I
->>>> think
->>>> it is a simple way that sleep.mod always checks ESC for interrupt and
->>>> f1~f12 for the
->>>> hotkey.
->>>>
->>>> Thanks for your reviews and if there is any good suggestion, please fe=
-el
->>>> free to tell me.
->>>>
->>>> Regards,
->>>> Franz Hsieh
->>>>
->>>
->>
->
+>> I think it's better to reset COND_EMU_PCI/COND_EMU_USB to false in=20
+>> configure state when not compiling for emu as usage of both enable and=
+=20
+>> consition simultaneously is marginal and it's beter not to rely on it =
+
+>> (so to i.a. permit its removal if necessary)
+>=20
+> I think it makes sense to use both. "enable =3D emu" makes it obvious
+> that module should not be built on other platform. It also makes
+> resulting Makefile.am slightly more readable.
+>=20
+> Actually it is already used this way for SDL.
+>=20
+> Like this?
+>=20
+> diff --git a/configure.ac b/configure.ac
+> index 4fe20a3..acd37f2 100644
+> --- a/configure.ac
+> +++ b/configure.ac
+> @@ -949,6 +949,13 @@ fi
+>  AC_SUBST([enable_grub_emu_sdl])
+>  AC_SUBST([enable_grub_emu_usb])
+>  AC_SUBST([enable_grub_emu_pci])
+> +
+> +else
+> +
+> +# Ignore --enable-emu-* if platform is not emu
+> +enable_grub_emu_sdl=3Dno
+> +enable_grub_emu_usb=3Dno
+> +enable_grub_emu_pci=3Dno
+>  fi
+> =20
+>  AC_ARG_ENABLE([grub-mkfont],
+> diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
+> index 06617d7..230bed5 100644
+> --- a/grub-core/Makefile.core.def
+> +++ b/grub-core/Makefile.core.def
+> @@ -477,6 +477,7 @@ module =3D {
+>  module =3D {
+>    name =3D emuusb;
+>    common =3D bus/usb/usb.c;
+> +  enable =3D emu;
+>    condition =3D COND_GRUB_EMU_USB;
+>  };
+> =20
+> @@ -546,6 +547,7 @@ module =3D {
+>    common =3D bus/emu/pci.c;
+>    common =3D commands/lspci.c;
+> =20
+> +  enable =3D emu;
+>    condition =3D COND_GRUB_EMU_PCI;
+>  };
+> =20
+>=20
 > _______________________________________________
 > Grub-devel mailing list
 > Grub-devel@gnu.org
 > https://lists.gnu.org/mailman/listinfo/grub-devel
->
+>=20
+
+
+
+------enig2BGINUABKMTIKMPXIXQJO
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.15 (GNU/Linux)
+Comment: Using GnuPG with Icedove - http://www.enigmail.net/
+
+iF4EAREKAAYFAlJ3F+0ACgkQmBXlbbo5nOsASwD8CjQW1HXvxl2wUgVWgEsCONl0
+idzILP9N3wZ3d4rF764A/AwXuocCP4FWO3ddjtvT5hHeK0Yzm94jmSWy0O1pBQWF
+=Ix2G
+-----END PGP SIGNATURE-----
+
+------enig2BGINUABKMTIKMPXIXQJO--
 
