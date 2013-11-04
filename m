@@ -1,35 +1,50 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VdKm4-0003B1-6A
-	for mharc-grub-devel@gnu.org; Mon, 04 Nov 2013 09:05:00 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:42015)
+	id 1VdKrH-0007kM-Pv
+	for mharc-grub-devel@gnu.org; Mon, 04 Nov 2013 09:10:23 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:43541)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <scdbackup@gmx.net>) id 1VdKlv-00031Q-Jw
-	for grub-devel@gnu.org; Mon, 04 Nov 2013 09:04:58 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1VdKr8-0007hW-9n
+	for grub-devel@gnu.org; Mon, 04 Nov 2013 09:10:22 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <scdbackup@gmx.net>) id 1VdKlo-0003bL-1U
-	for grub-devel@gnu.org; Mon, 04 Nov 2013 09:04:51 -0500
-Received: from mout.gmx.net ([212.227.15.18]:59939)
+	(envelope-from <arvidjaar@gmail.com>) id 1VdKqz-0005jO-Si
+	for grub-devel@gnu.org; Mon, 04 Nov 2013 09:10:14 -0500
+Received: from mail-la0-x234.google.com ([2a00:1450:4010:c03::234]:41137)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <scdbackup@gmx.net>) id 1VdKln-0003ZT-Oa
-	for grub-devel@gnu.org; Mon, 04 Nov 2013 09:04:43 -0500
-Received: from scdbackup.webframe.org ([87.167.191.213]) by mail.gmx.com
-	(mrgmx003) with ESMTP (Nemesis) id 0LxgM7-1Vj10M3HeV-017G1w for
-	<grub-devel@gnu.org>; Mon, 04 Nov 2013 15:04:41 +0100
-Date: Mon, 04 Nov 2013 15:03:45 +0100
-From: "Thomas Schmitt" <scdbackup@gmx.net>
+	(envelope-from <arvidjaar@gmail.com>) id 1VdKqz-0005h7-KY
+	for grub-devel@gnu.org; Mon, 04 Nov 2013 09:10:05 -0500
+Received: by mail-la0-f52.google.com with SMTP id ev20so3701809lab.11
+	for <grub-devel@gnu.org>; Mon, 04 Nov 2013 06:10:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=date:from:to:subject:message-id:in-reply-to:references:mime-version
+	:content-type:content-transfer-encoding;
+	bh=L+EttdXbToup8RNDEBhLTjbvsI5lFmSEM9wK5PlHqhw=;
+	b=i9FVPDoJXdrpVussjGJgwvS0Tf2pUK4yUyNmk6hjUvpxhVMK9uJKTzWUalFuE6d/+z
+	AXIeo9a9Z/vFrsRPPbe0HYqfwrLUKVBaZFTh2NtyJyv4KgbNxOR6pR20wBztubUO605p
+	gmKYoOTmYtQa4d6AcLZPsX6a4SNcD/Cger3242zWWy75kVvAmuYSB13Qe8U3M9wH0ra+
+	aBVGmKuchQcJsvtbBfp0Ij8Q5JczNpyfz8CiZdsLMBs4ac2xo9oEkBKd7LIa8IGQerTO
+	vzKLwU+tKC5yHwp7Q85QStpxLWnOi91JuokmBmfTyjlmTvGg7On8CHM4XeRbgQ6p0L4J
+	G6IA==
+X-Received: by 10.152.19.66 with SMTP id c2mr1984931lae.27.1383574204546;
+	Mon, 04 Nov 2013 06:10:04 -0800 (PST)
+Received: from opensuse.site (ppp91-76-174-89.pppoe.mtu-net.ru. [91.76.174.89])
+	by mx.google.com with ESMTPSA id f4sm22952146lah.0.2013.11.04.06.10.03
+	for <grub-devel@gnu.org> (version=SSLv3 cipher=RC4-SHA bits=128/128);
+	Mon, 04 Nov 2013 06:10:04 -0800 (PST)
+Date: Mon, 4 Nov 2013 18:10:01 +0400
+From: Andrey Borzenkov <arvidjaar@gmail.com>
 To: grub-devel@gnu.org
 Subject: Re: How important is the MBR partition offset of grub-mkrescue ?
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
+Message-ID: <20131104181001.5f7ed8d0@opensuse.site>
+In-Reply-To: <5455651330173591329@scdbackup.webframe.org>
 References: <20131104160843.5c0cabd2@opensuse.site>
-In-Reply-To: <20131104160843.5c0cabd2@opensuse.site>
-Message-Id: <5455651330173591329@scdbackup.webframe.org>
-X-Provags-ID: V03:K0:HNIAbu4ttdidjxTe52iOPtZ9TA+mtpLFJmM3QcHh/r+H95mdU+r
-	W60asjV8l2wh6ch63nbjAZfjUEUu+Vslc1FTKHDkc8nj16fhCPUbVK8V/p49HzzMW5uEsh4
-	iJoa2LK0Qy4FH8yE757C5HrlVTa1eeUjtsTTyPh+6W8cutkDUH5qwC/PY5pM9MBChk2QB4V
-	w3K9QmN7VsFQkayOpe2og==
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
-X-Received-From: 212.227.15.18
+	<5455651330173591329@scdbackup.webframe.org>
+X-Mailer: Claws Mail 3.9.2 (GTK+ 2.24.18; x86_64-suse-linux-gnu)
+Mime-Version: 1.0
+Content-Type: text/plain; charset=KOI8-R
+Content-Transfer-Encoding: 8bit
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2a00:1450:4010:c03::234
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -42,68 +57,12 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 04 Nov 2013 14:04:59 -0000
+X-List-Received-Date: Mon, 04 Nov 2013 14:10:22 -0000
 
-Hi,
+В Mon, 04 Nov 2013 15:03:45 +0100
+"Thomas Schmitt" <scdbackup@gmx.net> пишет:
 
-Andrey Borzenkov:
-> I confirm this. The culprit is this rule in 60-persistent-storage.rules:
-> 
-> # for partitions import parent information
-> ENV{DEVTYPE}=="partition", IMPORT{parent}="ID_*"
->
-> I'm not really sure how exactly to fix it. [...]
-> I'm interested in which information actually needs to be
-> imported from parent. May be it should be less aggressive.
+> Is there an upstream with whom one could discuss this issue
 
-In its broadness it looks like a mistake.
-Bringing the filesystem label from the overall device to the
-partition makes few sense.
-
-I cannot spot a rule that would exclude DEVTYPE "disk" from
-./by-label. So i assume that the partition link overwrote
-the device link.
-
-I am very unkeen with udev. Just imitating a skilled programmer
-i think that this could be a fix:
-
-ENV{DEVTYPE}=="partition",              IMPORT{parent}="ID_*", \
-        ENV{ID_FS_LABEL}="" , ENV{ID_FS_LABEL_ENC}="" , \
-        ENV{ID_FS_TYPE}="" , ENV{ID_FS_USAGE}=""
-
-I am not sure whether ID_PART_TABLE_TYPE is intended to
-propagate from storage device to partition. At least it
-could make some sense.
-
-Ok. Bold try. Adding the setters to the parent import.
-Running udevadm control --reload-rules. Plugging stick
-with partition start LBA 1.
-Success !
-  epidemic-4.1-b1-1-ts-amd64 -> ../../sdb
-
-So it seems that really the "disk" link was overwritten by the
-"partition" link.
-
-This will still happen if grub-mkrescue was used with extra option
--partition_offset 16. But in that case it is intentional and
-beautifying. (And even if it does not happen, it makes no difference.)
-
-
-> I.e. normally it is assumed that device is either partitioned or not.
-> Situation when we have filesystem on a whole disk *and* individual
-> partitions ... not sure.
-
-Obviously this was not foreseen when the rules were written.
-
-Is there an upstream with whom one could discuss this issue
-and who - in best case - could propagate an improvement
-downstream ?
-
-Can GRUB2 do advertising for above change in the rule set ?
-
-
-Have a nice day :)
-
-Thomas
-
+Yes. It was on Cc on my message; you removed it.
 
