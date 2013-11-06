@@ -1,56 +1,50 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Ve3nq-00072S-J3
-	for mharc-grub-devel@gnu.org; Wed, 06 Nov 2013 09:09:50 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:40256)
+	id 1Ve5cG-0007BQ-HQ
+	for mharc-grub-devel@gnu.org; Wed, 06 Nov 2013 11:06:00 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:38173)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1Ve3ni-0006vV-OW
-	for grub-devel@gnu.org; Wed, 06 Nov 2013 09:09:48 -0500
+	(envelope-from <Ian.Campbell@citrix.com>) id 1Ve5c4-00070Y-Bk
+	for grub-devel@gnu.org; Wed, 06 Nov 2013 11:05:54 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1Ve3nc-0007Ei-PG
-	for grub-devel@gnu.org; Wed, 06 Nov 2013 09:09:42 -0500
-Received: from mail-wi0-f176.google.com ([209.85.212.176]:35201)
+	(envelope-from <Ian.Campbell@citrix.com>) id 1Ve5bx-00034W-Uz
+	for grub-devel@gnu.org; Wed, 06 Nov 2013 11:05:48 -0500
+Received: from smtp.citrix.com ([66.165.176.89]:27960)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1Ve3nc-0007CM-Hw
-	for grub-devel@gnu.org; Wed, 06 Nov 2013 09:09:36 -0500
-Received: by mail-wi0-f176.google.com with SMTP id ex4so3788442wid.3
-	for <grub-devel@gnu.org>; Wed, 06 Nov 2013 06:09:35 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20130820;
-	h=x-gm-message-state:date:from:to:cc:subject:message-id:references
-	:mime-version:content-type:content-disposition:in-reply-to
-	:user-agent;
-	bh=kAaBCTrk8CRjeT0JqQGZEx8SDk5ZyqdqBIJTCJBCHUQ=;
-	b=jnKNTS89b+Aw5r5wx0KYISbub1kg2AzMreVt86+XNRRPSoHmdAZ5IQBh6jLJynRRal
-	+RqTS2pafrmRgbTC5r2d4fAkczTtRp4diRqUWZtrN89EdABVzrt7y91++p3yDA1yKK1Y
-	pJt5zLYh2xb8Cc0uw8EvAEN33Vk6IGKDnUF3g9/gHYb6/HVfHNP9ica1YTdEj+mhmBjx
-	fHPGm7tJpc+evKZ1HavCTy4o+wA7K/W++eRTgiQkr3jRVPaz1ITG3cTPc1SG8t/fNMEb
-	1bHQrmOVGsh6U+2/DcFmveP2TDukvVgjpUtXco3oG2gV1hRhNbSc4wVFB3vJXJ3PuonA
-	7CKg==
-X-Gm-Message-State: ALoCoQlYrbWKtdQ5+zvGKuFBG53EnDT5ePX3AhHKheCR5+klFvI5LHH1l3Bvd4weGRY4Vfg0gPoH
-X-Received: by 10.180.184.14 with SMTP id eq14mr2653883wic.56.1383746975714;
-	Wed, 06 Nov 2013 06:09:35 -0800 (PST)
-Received: from rocoto.smurfnet.nu ([2001:4b98:dc0:41:216:3eff:fea7:75f3])
-	by mx.google.com with ESMTPSA id dj8sm24559904wid.2.2013.11.06.06.09.34
-	for <multiple recipients>
-	(version=TLSv1.2 cipher=RC4-SHA bits=128/128);
-	Wed, 06 Nov 2013 06:09:35 -0800 (PST)
-Date: Wed, 6 Nov 2013 15:09:46 +0100
-From: Leif Lindholm <leif.lindholm@linaro.org>
-To: The development of GNU GRUB <grub-devel@gnu.org>
+	(envelope-from <Ian.Campbell@citrix.com>) id 1Ve5bx-00034C-Pa
+	for grub-devel@gnu.org; Wed, 06 Nov 2013 11:05:41 -0500
+X-IronPort-AV: E=Sophos;i="4.93,647,1378857600"; d="scan'208";a="71216351"
+Received: from accessns.citrite.net (HELO FTLPEX01CL02.citrite.net)
+	([10.9.154.239])
+	by FTLPIPO01.CITRIX.COM with ESMTP; 06 Nov 2013 16:05:40 +0000
+Received: from LONPEX01CL01.citrite.net (10.30.203.101) by
+	FTLPEX01CL02.citrite.net (10.13.107.79) with Microsoft SMTP Server
+	(TLS) id 14.2.342.4; Wed, 6 Nov 2013 11:05:39 -0500
+Received: from [10.80.2.80] (10.30.203.1) by LONPEX01CL01.citrite.net
+	(10.30.203.101) with Microsoft SMTP Server id 14.2.342.4;
+	Wed, 6 Nov 2013 16:05:38 +0000
+Message-ID: <1383753938.26213.130.camel@kazak.uk.xensource.com>
 Subject: Re: [Xen-devel] pvgrub2 for ARM
-Message-ID: <20131106140946.GO1557@rocoto.smurfnet.nu>
+From: Ian Campbell <Ian.Campbell@citrix.com>
+To: Leif Lindholm <leif.lindholm@linaro.org>
+Date: Wed, 6 Nov 2013 16:05:38 +0000
+In-Reply-To: <20131106140946.GO1557@rocoto.smurfnet.nu>
 References: <527A3D68.30908@gmail.com>
 	<1383744355.26213.125.camel@kazak.uk.xensource.com>
+	<20131106140946.GO1557@rocoto.smurfnet.nu>
+Organization: Citrix Systems, Inc.
+Content-Type: text/plain; charset="UTF-8"
+X-Mailer: Evolution 3.4.4-3 
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <1383744355.26213.125.camel@kazak.uk.xensource.com>
-User-Agent: Mutt/1.5.21 (2010-09-15)
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-	[fuzzy]
-X-Received-From: 209.85.212.176
-Cc: Vladimir =?utf-8?Q?'=CF=86-coder=2Fphcoder'?= Serbinenko
-	<phcoder@gmail.com>, "xen-devel@lists.xen.org" <xen-devel@lists.xen.org>
+Content-Transfer-Encoding: 7bit
+X-Originating-IP: [10.30.203.1]
+X-DLP: MIA1
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 66.165.176.89
+Cc: The development of GNU GRUB <grub-devel@gnu.org>,
+	"xen-devel@lists.xen.org" <xen-devel@lists.xen.org>,
+	Vladimir =?UTF-8?Q?=27=CF=86-coder/phcoder=27?= Serbinenko
+	<phcoder@gmail.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -63,31 +57,39 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 06 Nov 2013 14:09:48 -0000
+X-List-Received-Date: Wed, 06 Nov 2013 16:05:57 -0000
 
-On Wed, Nov 06, 2013 at 01:25:55PM +0000, Ian Campbell wrote:
-> > What's with 64-bit ARM?
+On Wed, 2013-11-06 at 15:09 +0100, Leif Lindholm wrote:
+> On Wed, Nov 06, 2013 at 01:25:55PM +0000, Ian Campbell wrote:
+> > > What's with 64-bit ARM?
+> > 
+> > TBH I thought the GRuB On ARM stuff was mainly targeting 64-bit (at
+> > least within Linaro). Do you have native grub on 32-bit ARM already
+> > then?
 > 
-> TBH I thought the GRuB On ARM stuff was mainly targeting 64-bit (at
-> least within Linaro). Do you have native grub on 32-bit ARM already
-> then?
+> Linaro Enterprise Group (where I am) is now almost exclusively focusing
+> on 64-bit, but that only became the case after Connect in Dublin (July).
 
-Linaro Enterprise Group (where I am) is now almost exclusively focusing
-on 64-bit, but that only became the case after Connect in Dublin (July).
+Ah, in Dublin I think I concluded that my previous understanding was
+wrong, not that things were changing!
 
-U-Boot on aarch32 was the first port, since that is what the first
-available hardware was using. Then came UEFI on aarch64.
-
-> As far as 64-bit hardware goes you will have a struggle finding any at
-> all right now, nevermind for under $100.
+> U-Boot on aarch32 was the first port, since that is what the first
+> available hardware was using. Then came UEFI on aarch64.
 > 
-> We should at some point be able to support the freely (as in beer)
-> available Foundation model, but we don't right now.
+> > As far as 64-bit hardware goes you will have a struggle finding any at
+> > all right now, nevermind for under $100.
+> > 
+> > We should at some point be able to support the freely (as in beer)
+> > available Foundation model, but we don't right now.
+> 
+> There are instructions for how to build and run Tianocore edk2 (UEFI)
+> on it:
+> http://sourceforge.net/apps/mediawiki/tianocore/index.php?title=ArmPlatformPkg/AArch64
 
-There are instructions for how to build and run Tianocore edk2 (UEFI)
-on it:
-http://sourceforge.net/apps/mediawiki/tianocore/index.php?title=ArmPlatformPkg/AArch64
+Thanks, that's useful, although by "we" there I meant Xen (still, useful
+info).
 
-/
-    Leif
+Ian.
+
+
 
