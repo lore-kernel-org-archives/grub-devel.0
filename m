@@ -1,41 +1,48 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VeEdS-0000LD-GW
-	for mharc-grub-devel@gnu.org; Wed, 06 Nov 2013 20:43:50 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:46788)
+	id 1VeMd3-0003Um-UX
+	for mharc-grub-devel@gnu.org; Thu, 07 Nov 2013 05:15:57 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:39600)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <darnok@68k.org>) id 1Ve67h-00047L-E6
-	for grub-devel@gnu.org; Wed, 06 Nov 2013 11:38:33 -0500
+	(envelope-from <Ian.Campbell@citrix.com>) id 1VeMcy-0003UM-4i
+	for grub-devel@gnu.org; Thu, 07 Nov 2013 05:15:56 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <darnok@68k.org>) id 1Ve67d-0005z3-3I
-	for grub-devel@gnu.org; Wed, 06 Nov 2013 11:38:29 -0500
-Received: from andromeda.dapyr.net ([206.212.254.10]:35246)
+	(envelope-from <Ian.Campbell@citrix.com>) id 1VeMcu-0007Sl-2N
+	for grub-devel@gnu.org; Thu, 07 Nov 2013 05:15:52 -0500
+Received: from smtp.citrix.com ([66.165.176.89]:53452)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <darnok@68k.org>) id 1Ve67c-0005yD-UG
-	for grub-devel@gnu.org; Wed, 06 Nov 2013 11:38:25 -0500
-Received: from andromeda.dapyr.net (darnok@localhost [127.0.0.1])
-	by andromeda.dapyr.net (8.13.4/8.13.4/Debian-3sarge3) with ESMTP id
-	rA6GcDN8004943
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=NOT);
-	Wed, 6 Nov 2013 11:38:13 -0500
-Received: (from darnok@localhost)
-	by andromeda.dapyr.net (8.13.4/8.13.4/Submit) id rA6GcCnC004941;
-	Wed, 6 Nov 2013 11:38:12 -0500
-Date: Wed, 6 Nov 2013 12:38:12 -0400
-From: Konrad Rzeszutek Wilk <konrad@darnok.org>
-To: "Vladimir '??-coder/phcoder' Serbinenko" <phcoder@gmail.com>
-Subject: Re: [Xen-devel] GRUB2 XEN PV port is able to boot linux
-Message-ID: <20131106163812.GA4861@andromeda.dapyr.net>
-References: <5278687B.70007@gmail.com> <527868AD.6040306@gmail.com>
-Mime-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <527868AD.6040306@gmail.com>
-User-Agent: Mutt/1.5.9i
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x
-X-Received-From: 206.212.254.10
-X-Mailman-Approved-At: Wed, 06 Nov 2013 20:43:49 -0500
-Cc: The development of GRUB 2 <grub-devel@gnu.org>,
-	"xen-devel@lists.xen.org" <xen-devel@lists.xen.org>
+	(envelope-from <Ian.Campbell@citrix.com>) id 1VeMct-0007Sb-TS
+	for grub-devel@gnu.org; Thu, 07 Nov 2013 05:15:47 -0500
+X-IronPort-AV: E=Sophos;i="4.93,651,1378857600"; d="scan'208";a="71518111"
+Received: from accessns.citrite.net (HELO FTLPEX01CL03.citrite.net)
+	([10.9.154.239])
+	by FTLPIPO01.CITRIX.COM with ESMTP; 07 Nov 2013 10:15:47 +0000
+Received: from LONPEX01CL01.citrite.net (10.30.203.101) by
+	FTLPEX01CL03.citrite.net (10.13.107.80) with Microsoft SMTP Server
+	(TLS) id 14.2.342.4; Thu, 7 Nov 2013 05:15:46 -0500
+Received: from [10.80.2.80] (10.30.203.1) by LONPEX01CL01.citrite.net
+	(10.30.203.101) with Microsoft SMTP Server id 14.2.342.4;
+	Thu, 7 Nov 2013 10:15:45 +0000
+Message-ID: <1383819345.26213.147.camel@kazak.uk.xensource.com>
+Subject: Re: [Xen-devel] pvgrub2 for ARM
+From: Ian Campbell <Ian.Campbell@citrix.com>
+To: Bamvor Jian Zhang <bjzhang@suse.com>
+Date: Thu, 7 Nov 2013 10:15:45 +0000
+In-Reply-To: <527B6FED0200003000071F7B@soto.provo.novell.com>
+References: <527A3D68.30908@gmail.com>
+	<1383744355.26213.125.camel@kazak.uk.xensource.com>
+	<527B6FED0200003000071F7B@soto.provo.novell.com>
+Organization: Citrix Systems, Inc.
+Content-Type: text/plain; charset="UTF-8"
+X-Mailer: Evolution 3.4.4-3 
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Originating-IP: [10.30.203.1]
+X-DLP: MIA1
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 66.165.176.89
+Cc: phcoder@gmail.com, "xen-devel@lists.xen.org" <xen-devel@lists.xen.org>,
+	The development of GRUB 2 <grub-devel@gnu.org>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -48,29 +55,49 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 06 Nov 2013 16:38:34 -0000
+X-List-Received-Date: Thu, 07 Nov 2013 10:15:56 -0000
 
-On Tue, Nov 05, 2013 at 04:40:29AM +0100, Vladimir '??-coder/phcoder' Serbinenko wrote:
-> On 05.11.2013 04:39, Vladimir '??-coder/phcoder' Serbinenko wrote:
-> > For now it's 64-bit only but it works. I've also tested with netbsd and
-> > GNU mach. All of them work as well as when launched directly from
-> > hypervisor.
-> Forgot the most important thing: it's available under
-> http://git.savannah.gnu.org/cgit/grub.git/log/?h=phcoder/newports/xen
-> 
-> 
+On Wed, 2013-11-06 at 19:48 -0700, Bamvor Jian Zhang wrote:
+>  >>>Ian Campbell <Ian.Campbell@citrix.com> wrote: 
+> > On Wed, 2013-11-06 at 14:00 +0100, Vladimir 'φ-coder/phcoder' Serbinenko 
+> > wrote: 
+> > > Hello, all. I've ported grub2 to x86_64-xen and i386-xen (PAE only). How 
+> > > big is the difference between ARM and i386 when seen as pv guest? 
+> >  
+> > Very. Xen on ARM uses hardware functionality for second stage paging, so 
+> > there is far less porting to do. 
+> >  
+> > > I have an ARM here but it's a raspberry pi, so no support for xen. Are  
+> > there 
+> > > machines for under $100 on which xen runs? 
+> >  
+> > The current platforms are listed on 
+> > http://wiki.xen.org/wiki/Xen_ARM_with_Virtualization_Extensions. The one 
+> > which is sub $100 is the Allwinner sunxi based stuff. The native Linux 
+> > support is community driven by the linux-sunxi.org folks and is 
+> > progressing nicely. 
+> >  
+> > I've got a cubieboard2 (A20 based, <$100) which is a promising platform.
+> How about cubietruck? 2G memory plus 1G network is better than cb2. it is
+> about 90$.
 
-Fantastic!
+Ah yes, I forgot about the truck. 
 
-I didn't look in details - but will the build of grub2 require
-any specific headers, etc to build this binary?
+I suppose from Vladimir's point of view it would be rather new and
+therefore require more work on the basics to get it going to the point
+of doing grub development on it.
 
-Thanks!
+> > I've mostly been trying to get (native) SATA going, so my Xen
+> > experiments are a bit lightweight, but it does boot. Bamvor has reported
+> > success with using the MMC and documented it on the wiki. I think he's
+> > using an A31 based STB of some sort.
+> i use the NFS as root not the MMC, and the usb storage should work but no
+> lucky for me. i test these on A20 STB(mele A100 Dual, only 40$!!)
+> successful.
 
+Ah, I thought for some reason you had an A31 based thing?
 
-> _______________________________________________
-> Xen-devel mailing list
-> Xen-devel@lists.xen.org
-> http://lists.xen.org/xen-devel
+Ian.
+
 
 
