@@ -1,48 +1,49 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VeMd3-0003Um-UX
-	for mharc-grub-devel@gnu.org; Thu, 07 Nov 2013 05:15:57 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:39600)
+	id 1VeToG-00081r-Ik
+	for mharc-grub-devel@gnu.org; Thu, 07 Nov 2013 12:56:00 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:38586)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <Ian.Campbell@citrix.com>) id 1VeMcy-0003UM-4i
-	for grub-devel@gnu.org; Thu, 07 Nov 2013 05:15:56 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1VeTo6-0007ux-FI
+	for grub-devel@gnu.org; Thu, 07 Nov 2013 12:55:58 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <Ian.Campbell@citrix.com>) id 1VeMcu-0007Sl-2N
-	for grub-devel@gnu.org; Thu, 07 Nov 2013 05:15:52 -0500
-Received: from smtp.citrix.com ([66.165.176.89]:53452)
+	(envelope-from <arvidjaar@gmail.com>) id 1VeTny-0000fg-2C
+	for grub-devel@gnu.org; Thu, 07 Nov 2013 12:55:50 -0500
+Received: from mail-la0-x22f.google.com ([2a00:1450:4010:c03::22f]:57446)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <Ian.Campbell@citrix.com>) id 1VeMct-0007Sb-TS
-	for grub-devel@gnu.org; Thu, 07 Nov 2013 05:15:47 -0500
-X-IronPort-AV: E=Sophos;i="4.93,651,1378857600"; d="scan'208";a="71518111"
-Received: from accessns.citrite.net (HELO FTLPEX01CL03.citrite.net)
-	([10.9.154.239])
-	by FTLPIPO01.CITRIX.COM with ESMTP; 07 Nov 2013 10:15:47 +0000
-Received: from LONPEX01CL01.citrite.net (10.30.203.101) by
-	FTLPEX01CL03.citrite.net (10.13.107.80) with Microsoft SMTP Server
-	(TLS) id 14.2.342.4; Thu, 7 Nov 2013 05:15:46 -0500
-Received: from [10.80.2.80] (10.30.203.1) by LONPEX01CL01.citrite.net
-	(10.30.203.101) with Microsoft SMTP Server id 14.2.342.4;
-	Thu, 7 Nov 2013 10:15:45 +0000
-Message-ID: <1383819345.26213.147.camel@kazak.uk.xensource.com>
-Subject: Re: [Xen-devel] pvgrub2 for ARM
-From: Ian Campbell <Ian.Campbell@citrix.com>
-To: Bamvor Jian Zhang <bjzhang@suse.com>
-Date: Thu, 7 Nov 2013 10:15:45 +0000
-In-Reply-To: <527B6FED0200003000071F7B@soto.provo.novell.com>
-References: <527A3D68.30908@gmail.com>
-	<1383744355.26213.125.camel@kazak.uk.xensource.com>
-	<527B6FED0200003000071F7B@soto.provo.novell.com>
-Organization: Citrix Systems, Inc.
-Content-Type: text/plain; charset="UTF-8"
-X-Mailer: Evolution 3.4.4-3 
-MIME-Version: 1.0
+	(envelope-from <arvidjaar@gmail.com>) id 1VeTnx-0000fV-Hg
+	for grub-devel@gnu.org; Thu, 07 Nov 2013 12:55:41 -0500
+Received: by mail-la0-f47.google.com with SMTP id er20so722684lab.6
+	for <grub-devel@gnu.org>; Thu, 07 Nov 2013 09:55:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=date:from:to:subject:message-id:in-reply-to:references:mime-version
+	:content-type:content-transfer-encoding;
+	bh=8FYTL99a4LocNFlBqaGmnNU5TshTMZFr4DRAYgnOnEo=;
+	b=T8GxZM0iyZ2qVeo4Y872IhR5+o5poOYzo77B9d4c4HBY/Gvl1fSaLc30UNgiAGCMkH
+	JyMJGSXkaN8Xg1T8Hfd88adn01cq2weAY4dieWOWQgKWATZASzvQV34GOkFx9cycBjLD
+	EsoFk3wF5yq910Uxs75mtoFlq1a8a46DUCOKjHPV1CIutEqSW3SdA4yGPyhp3Xns30Ta
+	SoRF0qYzzXW2m2n8iwNWol+pIEEUp6VgvggGd4TWcRL8EV+bZZdF5eUiooRfOu2SH3nn
+	YxybsJ7mst8fysjBLkC9V89pRxJGEagt+rVj5EN+ZXwextVKXlX7v2/Q3A71DZw/MeN1
+	Pivg==
+X-Received: by 10.112.168.105 with SMTP id zv9mr1054274lbb.48.1383846939657;
+	Thu, 07 Nov 2013 09:55:39 -0800 (PST)
+Received: from opensuse.site (ppp91-76-174-89.pppoe.mtu-net.ru. [91.76.174.89])
+	by mx.google.com with ESMTPSA id b1sm4451361lah.6.2013.11.07.09.55.38
+	for <grub-devel@gnu.org> (version=SSLv3 cipher=RC4-SHA bits=128/128);
+	Thu, 07 Nov 2013 09:55:39 -0800 (PST)
+Date: Thu, 7 Nov 2013 21:55:38 +0400
+From: Andrey Borzenkov <arvidjaar@gmail.com>
+To: grub-devel@gnu.org
+Subject: Re: UEFI/PXE: couldn't send network packet
+Message-ID: <20131107215538.73da30b2@opensuse.site>
+In-Reply-To: <CADkWibd9Ow+oL3SxDUBeTjWkj4m3j6K_1EvhvYNV=svZOk2PNg@mail.gmail.com>
+References: <CADkWibd9Ow+oL3SxDUBeTjWkj4m3j6K_1EvhvYNV=svZOk2PNg@mail.gmail.com>
+X-Mailer: Claws Mail 3.9.2 (GTK+ 2.24.18; x86_64-suse-linux-gnu)
+Mime-Version: 1.0
+Content-Type: text/plain; charset=KOI8-R
 Content-Transfer-Encoding: 8bit
-X-Originating-IP: [10.30.203.1]
-X-DLP: MIA1
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 66.165.176.89
-Cc: phcoder@gmail.com, "xen-devel@lists.xen.org" <xen-devel@lists.xen.org>,
-	The development of GRUB 2 <grub-devel@gnu.org>
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2a00:1450:4010:c03::22f
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -55,49 +56,36 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 07 Nov 2013 10:15:56 -0000
+X-List-Received-Date: Thu, 07 Nov 2013 17:55:58 -0000
 
-On Wed, 2013-11-06 at 19:48 -0700, Bamvor Jian Zhang wrote:
->  >>>Ian Campbell <Ian.Campbell@citrix.com> wrote: 
-> > On Wed, 2013-11-06 at 14:00 +0100, Vladimir 'о├-coder/phcoder' Serbinenko 
-> > wrote: 
-> > > Hello, all. I've ported grub2 to x86_64-xen and i386-xen (PAE only). How 
-> > > big is the difference between ARM and i386 when seen as pv guest? 
-> >  
-> > Very. Xen on ARM uses hardware functionality for second stage paging, so 
-> > there is far less porting to do. 
-> >  
-> > > I have an ARM here but it's a raspberry pi, so no support for xen. Are  
-> > there 
-> > > machines for under $100 on which xen runs? 
-> >  
-> > The current platforms are listed on 
-> > http://wiki.xen.org/wiki/Xen_ARM_with_Virtualization_Extensions. The one 
-> > which is sub $100 is the Allwinner sunxi based stuff. The native Linux 
-> > support is community driven by the linux-sunxi.org folks and is 
-> > progressing nicely. 
-> >  
-> > I've got a cubieboard2 (A20 based, <$100) which is a promising platform.
-> How about cubietruck? 2G memory plus 1G network is better than cb2. it is
-> about 90$.
+В Wed, 6 Nov 2013 14:00:24 +0800
+Anthony Alba <ascanio.alba7@gmail.com> пишет:
 
-Ah yes, I forgot about the truck. 
+> Hi,
+> 
+> I have hit a Dell UEFI BIOS (PowerEdge R720 with
+> Broadcom LAN-on-motherboard 2 x 10GbE 2 x 1GbE) which
+> loads GRUB by PXE but GRUB itself hits "error: couldn't send network
+> packet" and cannot download grub.cfg.
+> 
 
-I suppose from Vladimir's point of view it would be rather new and
-therefore require more work on the basics to get it going to the point
-of doing grub development on it.
+Does autoconfiguration by DHCP succeed? 
 
-> > I've mostly been trying to get (native) SATA going, so my Xen
-> > experiments are a bit lightweight, but it does boot. Bamvor has reported
-> > success with using the MMC and documented it on the wiki. I think he's
-> > using an A31 based STB of some sort.
-> i use the NFS as root not the MMC, and the usb storage should work but no
-> lucky for me. i test these on A20 STB(mele A100 Dual, only 40$!!)
-> successful.
-
-Ah, I thought for some reason you had an A31 based thing?
-
-Ian.
-
+> GRUB shows 8(!) efinet cards; there are four physical NICs,
+> each with 2 mac addresses (one for LAN, one for iSCSI offload).
+> This is  a Broadcom BCM57800.
+> 
+> However efinet0 efinet1 are given the same mac address
+> similarly for efinet2, efinet3 etc etc instead, the mac addresses should
+> differ by 1.
+> 
+> The box boots fine with grub-legacy, and an older BIOS/NIC firmware (in
+> fact that is how I got it to install). After the BIOS/NIC firmware upgrade
+> the problems started.
+> 
+> net_ls_addrs, net_ls_cards net_ls_routes don't look suspicious (except for
+> the duplicate mac addresses).
+> 
+> Anthony
 
 
