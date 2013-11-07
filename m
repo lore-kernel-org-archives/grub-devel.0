@@ -1,63 +1,37 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VeUVT-0003kj-OD
-	for mharc-grub-devel@gnu.org; Thu, 07 Nov 2013 13:40:39 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:48843)
+	id 1VeXG5-0008H4-Ht
+	for mharc-grub-devel@gnu.org; Thu, 07 Nov 2013 16:36:57 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:54484)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jonmccune@google.com>) id 1VeUVP-0003kY-1G
-	for grub-devel@gnu.org; Thu, 07 Nov 2013 13:40:36 -0500
+	(envelope-from <bjzhang@suse.com>) id 1VeFe0-0005rU-HG
+	for grub-devel@gnu.org; Wed, 06 Nov 2013 21:48:32 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jonmccune@google.com>) id 1VeUVM-0007ls-0p
-	for grub-devel@gnu.org; Thu, 07 Nov 2013 13:40:34 -0500
-Received: from mail-ve0-x249.google.com ([2607:f8b0:400c:c01::249]:44124)
+	(envelope-from <bjzhang@suse.com>) id 1VeFdv-0000zL-Dv
+	for grub-devel@gnu.org; Wed, 06 Nov 2013 21:48:28 -0500
+Received: from soto.provo.novell.com ([137.65.250.214]:56075)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jonmccune@google.com>) id 1VeUVL-0007le-Kg
-	for grub-devel@gnu.org; Thu, 07 Nov 2013 13:40:31 -0500
-Received: by mail-ve0-f201.google.com with SMTP id jy13so66091veb.0
-	for <grub-devel@gnu.org>; Thu, 07 Nov 2013 10:40:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=20120113;
-	h=from:to:cc:subject:date:message-id;
-	bh=Ppz7rKu3gwL8c7f29uErN7vCx5pFdFNKmOvglWPCueE=;
-	b=oyB3sDxa55h7U5aWvkY8vnF2alVMAvvZID5NhYrRLS6AD+KixaUIxMWd+x7ddBZIr0
-	YfskEHFYHW9ESyjnLESolqedGhg3GoSDj8X+w5IXEWc5gz7kJ8zf8bqwAF9SlHeSjqEt
-	G0mLvofbloCOlexePeAfTw+ktCzgfe2F5mM4yoszB0Ds9oUaT2fsmjXu2gKmcEDZ13wG
-	9a+mMSfbkm5aEN4iy8QoPfYRh5Sx3XDPaUVgRhZTn4wEt7lbJdOhfn6O5nXtqt0o/e1k
-	Fu+Lcxs4ZK/g/ceBPbLjmVGz3NHeqv9A3yq6C2Y/OfChDAcHaI3mBChph6tYRFfplUcO
-	LXZA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20130820;
-	h=x-gm-message-state:from:to:cc:subject:date:message-id;
-	bh=Ppz7rKu3gwL8c7f29uErN7vCx5pFdFNKmOvglWPCueE=;
-	b=nLz0ClT1aJKKaz6pVipNSmWoeU6kjIh3oRiRp9A4sKhWd5yfd2XVuQRULEt2cOpj/w
-	tjpBnYxWC36+VgyqxFA0YQsagHSGyw/HefEr/lqeS0G07hF+iOPJpkVTJdmcFSitXDI6
-	fziFIRy18o3tPQ8c0xrcXKIll+qNNYPE1HQ2yB0I37kGz8FyNtuXdlw6lrVFmQYx28uj
-	YsToogni2JrblFFmcyhkxKOcHmXXQ1X2IQRifl8UwiM4bZWZrngH57oetxiEAKEfcIYU
-	gyei2IflMSSr28exDKZXJLqBFto1WIp2uIS6kx3Em3L5bHpQfxDJKFnwCUyqwl1b/oq0
-	gG1A==
-X-Gm-Message-State: ALoCoQkmlSm2aN1IGL8/91nj/VC9sRlJxu1zz0+nWRALh6A2aVRoNTaD6fzrE+kBKo/nGDeeGuplW6SK6Uzy/kBTaPryF31Q810mbVKIw7CMpR6OGUkfyqHt5CeYSgcdh5vv7nEL1/dkvIWucmOEdhkOkedizc8nONvIoyDLQq6rft0q5JWSxdyQQQE12d8AHNqyYni8JDFZAqmmml+Fcv9LJPxUEqapG+CSGrhI7uYdnYImtg/ag8k=
-X-Received: by 10.236.145.34 with SMTP id o22mr672634yhj.22.1383849630565;
-	Thu, 07 Nov 2013 10:40:30 -0800 (PST)
-Received: from corp2gmr1-1.hot.corp.google.com
-	(corp2gmr1-1.hot.corp.google.com [172.24.189.92])
-	by gmr-mx.google.com with ESMTPS id
-	x74si686219yhh.0.2013.11.07.10.40.30 for <multiple recipients>
-	(version=TLSv1.1 cipher=ECDHE-RSA-AES128-SHA bits=128/128);
-	Thu, 07 Nov 2013 10:40:30 -0800 (PST)
-Received: from yinz.mtv.corp.google.com (yinz.mtv.corp.google.com
-	[172.17.81.122])
-	by corp2gmr1-1.hot.corp.google.com (Postfix) with ESMTP id 5531431C078; 
-	Thu,  7 Nov 2013 10:40:30 -0800 (PST)
-Received: by yinz.mtv.corp.google.com (Postfix, from userid 184367)
-	id C4367C08A7; Thu,  7 Nov 2013 10:40:29 -0800 (PST)
-From: Jon McCune <jonmccune@google.com>
-To: grub-devel@gnu.org
-Subject: [PATCH v1] Support to disable reed-solomon codes
-Date: Thu,  7 Nov 2013 10:40:18 -0800
-Message-Id: <1383849618-17129-1-git-send-email-jonmccune@google.com>
-X-Mailer: git-send-email 1.8.4.1
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2607:f8b0:400c:c01::249
-Cc: Jon McCune <jonmccune@google.com>
+	(envelope-from <bjzhang@suse.com>) id 1VeFdv-0000yc-5W
+	for grub-devel@gnu.org; Wed, 06 Nov 2013 21:48:23 -0500
+Received: from INET-RELAY2-MTA by soto.provo.novell.com
+	with Novell_GroupWise; Wed, 06 Nov 2013 19:48:19 -0700
+Message-Id: <527B6FED0200003000071F7B@soto.provo.novell.com>
+X-Mailer: Novell GroupWise Internet Agent 12.0.2 
+Date: Wed, 06 Nov 2013 19:48:13 -0700
+From: "Bamvor Jian Zhang" <bjzhang@suse.com>
+To: "Ian Campbell" <Ian.Campbell@citrix.com>,<phcoder@gmail.com>
+Subject: Re: [Xen-devel] pvgrub2 for ARM
+References: <527A3D68.30908@gmail.com>
+	<1383744355.26213.125.camel@kazak.uk.xensource.com>
+In-Reply-To: <1383744355.26213.125.camel@kazak.uk.xensource.com>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+Content-Disposition: inline
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x
+X-Received-From: 137.65.250.214
+X-Mailman-Approved-At: Thu, 07 Nov 2013 16:36:55 -0500
+Cc: The development of GRUB 2 <grub-devel@gnu.org>,
+	"xen-devel@lists.xen.org" <xen-devel@lists.xen.org>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -70,205 +44,79 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 07 Nov 2013 18:40:37 -0000
+X-List-Received-Date: Thu, 07 Nov 2013 02:48:33 -0000
 
- [v0] new grub-*-setup flag to disable insertion of reed solomon codes
- [v0] grub-install support for option --no-rs-codes
- [v1] bugfix: also change the maxsec value in util/setup.c
+ >>>Ian Campbell <Ian.Campbell=40citrix.com> wrote:=20
+> On Wed, 2013-11-06 at 14:00 +0100, Vladimir =27=CF=86-coder/phcoder=27 =
+Serbinenko=20
+> wrote:=20
+> > Hello, all. I=27ve ported grub2 to x86_64-xen and i386-xen (PAE only). =
+How=20
+> > big is the difference between ARM and i386 when seen as pv guest?=20
+> =20
+> Very. Xen on ARM uses hardware functionality for second stage paging, =
+so=20
+> there is far less porting to do.=20
+> =20
+> > I have an ARM here but it=27s a raspberry pi, so no support for xen. =
+Are =20
+> there=20
+> > machines for under =24100 on which xen runs?=20
+> =20
+> The current platforms are listed on=20
+> http://wiki.xen.org/wiki/Xen_ARM_with_Virtualization_Extensions. The =
+one=20
+> which is sub =24100 is the Allwinner sunxi based stuff. The native =
+Linux=20
+> support is community driven by the linux-sunxi.org folks and is=20
+> progressing nicely.=20
+> =20
+> I=27ve got a cubieboard2 (A20 based, <=24100) which is a promising =
+platform.
+How about cubietruck? 2G memory plus 1G network is better than cb2. it is
+about 90=24.
+> I=27ve mostly been trying to get (native) SATA going, so my Xen
+> experiments are a bit lightweight, but it does boot. Bamvor has reported
+> success with using the MMC and documented it on the wiki. I think he=27s
+> using an A31 based STB of some sort.
+i use the NFS as root not the MMC, and the usb storage should work but no
+lucky for me. i test these on A20 STB(mele A100 Dual, only 40=24=21=21)
+successful.
 
-Signed-off-by: Jon McCune <jonmccune@google.com>
----
- include/grub/util/install.h |  4 ++--
- util/grub-install.in        |  7 +++++-
- util/grub-setup.c           | 12 +++++++++-
- util/setup.c                | 53 +++++++++++++++++++++++++--------------------
- 4 files changed, 48 insertions(+), 28 deletions(-)
-
-diff --git a/include/grub/util/install.h b/include/grub/util/install.h
-index 7eb6141..9b33368 100644
---- a/include/grub/util/install.h
-+++ b/include/grub/util/install.h
-@@ -53,12 +53,12 @@ void
- grub_util_bios_setup (const char *dir,
- 		      const char *boot_file, const char *core_file,
- 		      const char *dest, int force,
--		      int fs_probe, int allow_floppy);
-+		      int fs_probe, int allow_floppy, int no_rs_codes);
- void
- grub_util_sparc_setup (const char *dir,
- 		       const char *boot_file, const char *core_file,
- 		       const char *dest, int force,
--		       int fs_probe, int allow_floppy);
-+		       int fs_probe, int allow_floppy, int no_rs_codes);
- 
- char *
- grub_install_get_image_targets_string (void);
-diff --git a/util/grub-install.in b/util/grub-install.in
-index 7cd089b..79d103f 100644
---- a/util/grub-install.in
-+++ b/util/grub-install.in
-@@ -87,6 +87,7 @@ usage () {
-     print_option_help  "--removable" "$(gettext "the installation device is removable. This option is only available on EFI.")"
-     print_option_help  "--bootloader-id=$(gettext "ID")" "$(gettext "the ID of bootloader. This option is only available on EFI.")"
-     print_option_help "--efi-directory=$(gettext "DIR")" "$(gettext "use DIR as the EFI System Partition root.")"
-+    print_option_help "--no-rs-codes" "$(gettext "Do not apply any reed-solomon codes, even if there is enough space.")"
- echo
- gettext "INSTALL_DEVICE must be system device filename.";echo
- echo
-@@ -100,6 +101,7 @@ gettext "Report bugs to <bug-grub@gnu.org>."; echo
- allow_floppy=""
- force_file_id=
- efidir=
-+no_rs_codes=""
- 
- # Check the arguments.
- while test $# -gt 0
-@@ -199,6 +201,9 @@ do
-     --no-nvram)
- 	update_nvram=no ;;
- 
-+    --no-rs-codes)
-+	no_rs_codes="--no-rs-codes" ;;
-+
-     # This is an undocumented feature...
-     --debug)
- 	debug=yes ;;
-@@ -680,7 +685,7 @@ fi
- # Perform the grub_modinfo_platform-dependent install
- if [ "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" = "i386-pc" ] || [ "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" = "sparc64-ieee1275" ] ; then
-     # Now perform the installation.
--    "$grub_setup" ${allow_floppy} ${setup_verbose} ${setup_force} --directory="${grubdir}/${grub_modinfo_target_cpu}-$grub_modinfo_platform" \
-+    "$grub_setup" ${allow_floppy} ${setup_verbose} ${setup_force} ${no_rs_codes} --directory="${grubdir}/${grub_modinfo_target_cpu}-$grub_modinfo_platform" \
- 	--device-map="${device_map}" "${install_device}" || exit 1
- elif [ "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" = "i386-ieee1275" ] || [ "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" = "powerpc-ieee1275" ]; then
- 
-diff --git a/util/grub-setup.c b/util/grub-setup.c
-index 90b9de0..088efcf 100644
---- a/util/grub-setup.c
-+++ b/util/grub-setup.c
-@@ -83,6 +83,10 @@ static struct argp_option options[] = {
-       likely to make the install unbootable from HDD.  */
-    N_("make the drive also bootable as floppy (default for fdX devices). May break on some BIOSes."), 0},
- 
-+  {"no-rs-codes", 'n', 0,      0,
-+   N_("Do not apply any reed-solomon codes, even if there is enough space."), 0},
-+
-+
-   { 0, 0, 0, 0, 0, 0 }
- };
- 
-@@ -118,6 +122,7 @@ struct arguments
-   int  fs_probe;
-   int allow_floppy;
-   char *device;
-+  int no_rs_codes;
- };
- 
- static error_t
-@@ -173,6 +178,10 @@ argp_parser (int key, char *arg, struct argp_state *state)
-         verbosity++;
-         break;
- 
-+      case 'n':
-+        arguments->no_rs_codes = 1;
-+        break;
-+
-       case ARGP_KEY_ARG:
-         if (state->arg_num == 0)
-           arguments->device = xstrdup(arg);
-@@ -292,7 +301,8 @@ main (int argc, char *argv[])
- 		   arguments.boot_file ? : DEFAULT_BOOT_FILE,
- 		   arguments.core_file ? : DEFAULT_CORE_FILE,
- 		   dest_dev, arguments.force,
--		   arguments.fs_probe, arguments.allow_floppy);
-+		   arguments.fs_probe, arguments.allow_floppy,
-+		   arguments.no_rs_codes);
- 
-   /* Free resources.  */
-   grub_fini_all ();
-diff --git a/util/setup.c b/util/setup.c
-index 337c304..b60a109 100644
---- a/util/setup.c
-+++ b/util/setup.c
-@@ -248,7 +248,7 @@ void
- SETUP (const char *dir,
-        const char *boot_file, const char *core_file,
-        const char *dest, int force,
--       int fs_probe, int allow_floppy)
-+       int fs_probe, int allow_floppy, int no_rs_codes)
- {
-   char *core_path;
-   char *boot_img, *core_img, *boot_path;
-@@ -486,7 +486,11 @@ SETUP (const char *dir,
- 
-     nsec = core_sectors;
- 
--    maxsec = 2 * core_sectors;
-+    if (!no_rs_codes)
-+      maxsec = 2 * core_sectors;
-+    else
-+      maxsec = core_sectors;
-+
-     if (maxsec > ((0x78000 - GRUB_KERNEL_I386_PC_LINK_ADDR)
- 		>> GRUB_DISK_SECTOR_BITS))
-       maxsec = ((0x78000 - GRUB_KERNEL_I386_PC_LINK_ADDR)
-@@ -547,27 +551,29 @@ SETUP (const char *dir,
-     bl.first_block = (struct grub_boot_blocklist *) (core_img
- 						     + GRUB_DISK_SECTOR_SIZE
- 						     - sizeof (*bl.block));
--
--    grub_size_t no_rs_length;
--    grub_set_unaligned32 ((core_img + GRUB_DISK_SECTOR_SIZE
--			   + GRUB_KERNEL_I386_PC_REED_SOLOMON_REDUNDANCY),
--			  grub_host_to_target32 (nsec * GRUB_DISK_SECTOR_SIZE - core_size));
--    no_rs_length = grub_target_to_host16 
--      (grub_get_unaligned16 (core_img
--			     + GRUB_DISK_SECTOR_SIZE
--			     + GRUB_KERNEL_I386_PC_NO_REED_SOLOMON_LENGTH));
--
--    if (no_rs_length == 0xffff)
--      grub_util_error ("%s", _("core.img version mismatch"));
--
--    void *tmp = xmalloc (core_size);
--    grub_memcpy (tmp, core_img, core_size);
--    grub_reed_solomon_add_redundancy (core_img + no_rs_length + GRUB_DISK_SECTOR_SIZE,
--				      core_size - no_rs_length - GRUB_DISK_SECTOR_SIZE,
--				      nsec * GRUB_DISK_SECTOR_SIZE
--				      - core_size);
--    assert (grub_memcmp (tmp, core_img, core_size) == 0);
--    free (tmp);
-+    if (!no_rs_codes)
-+      {
-+        grub_size_t no_rs_length;
-+        grub_set_unaligned32 ((core_img + GRUB_DISK_SECTOR_SIZE
-+                               + GRUB_KERNEL_I386_PC_REED_SOLOMON_REDUNDANCY),
-+                              grub_host_to_target32 (nsec * GRUB_DISK_SECTOR_SIZE - core_size));
-+        no_rs_length = grub_target_to_host16
-+            (grub_get_unaligned16 (core_img
-+                                   + GRUB_DISK_SECTOR_SIZE
-+                                   + GRUB_KERNEL_I386_PC_NO_REED_SOLOMON_LENGTH));
-+
-+        if (no_rs_length == 0xffff)
-+          grub_util_error ("%s", _("core.img version mismatch"));
-+
-+        void *tmp = xmalloc (core_size);
-+        grub_memcpy (tmp, core_img, core_size);
-+        grub_reed_solomon_add_redundancy (core_img + no_rs_length + GRUB_DISK_SECTOR_SIZE,
-+                                          core_size - no_rs_length - GRUB_DISK_SECTOR_SIZE,
-+                                          nsec * GRUB_DISK_SECTOR_SIZE
-+                                          - core_size);
-+        assert (grub_memcmp (tmp, core_img, core_size) == 0);
-+        free (tmp);
-+      }
- 
-     /* Write the core image onto the disk.  */
-     for (i = 0; i < nsec; i++)
-@@ -762,4 +768,3 @@ unable_to_embed:
-   grub_device_close (dest_dev);
-   grub_device_close (root_dev);
- }
--
--- 
-1.8.4.1
+> =20
+> > What=27s with 64-bit ARM?=20
+> =20
+> TBH I thought the GRuB On ARM stuff was mainly targeting 64-bit (at=20
+> least within Linaro). Do you have native grub on 32-bit ARM already=20
+> then?=20
+> =20
+> As far as 64-bit hardware goes you will have a struggle finding any =
+at=20
+> all right now, nevermind for under =24100.=20
+> =20
+> We should at some point be able to support the freely (as in beer)=20
+> available Foundation model, but we don=27t right now.=20
+> =20
+> > Alternatively, I=27ll probably go for Google HP chromebook 11.=20
+> =20
+> I don;t know about this one, but previous chromebooks have proved a =
+pain=20
+> to get Xen onto, too hard to debug anything on them...=20
+> =20
+> > Or may I have access to some server where I=27d be able to run VMs =
+with my=20
+> > kernel (GRUB) and HDD?=20
+> =20
+> I=27m afraid we don=27t here at least.=20
+> =20
+> Ian.=20
+> =20
+> =20
+> =20
+> _______________________________________________=20
+> Xen-devel mailing list=20
+> Xen-devel=40lists.xen.org=20
+> http://lists.xen.org/xen-devel=20
+> =20
 
 
