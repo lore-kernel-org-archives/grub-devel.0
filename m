@@ -1,54 +1,49 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Veijs-0006V3-P9
-	for mharc-grub-devel@gnu.org; Fri, 08 Nov 2013 04:52:28 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:34310)
+	id 1Vein1-0006xJ-KP
+	for mharc-grub-devel@gnu.org; Fri, 08 Nov 2013 04:55:43 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:34867)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Veijl-0006Tz-Ue
-	for grub-devel@gnu.org; Fri, 08 Nov 2013 04:52:27 -0500
+	(envelope-from <Ian.Campbell@citrix.com>) id 1Veimu-0006wy-Sc
+	for grub-devel@gnu.org; Fri, 08 Nov 2013 04:55:42 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Veijg-0007tY-60
-	for grub-devel@gnu.org; Fri, 08 Nov 2013 04:52:21 -0500
-Received: from mail-ea0-x230.google.com ([2a00:1450:4013:c01::230]:48450)
+	(envelope-from <Ian.Campbell@citrix.com>) id 1Veimo-0000Yn-KN
+	for grub-devel@gnu.org; Fri, 08 Nov 2013 04:55:36 -0500
+Received: from smtp02.citrix.com ([66.165.176.63]:34398)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Veijf-0007qz-Ua
-	for grub-devel@gnu.org; Fri, 08 Nov 2013 04:52:16 -0500
-Received: by mail-ea0-f176.google.com with SMTP id m14so778383eaj.21
-	for <grub-devel@gnu.org>; Fri, 08 Nov 2013 01:52:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type;
-	bh=UvnBG4hLwpFKu/YyX/BxKSQqSPBneEKCjrcN2jgWjf0=;
-	b=Hznkwb12T1mlHMG7465dPxRzDARWO/8NB2tj7UpETH2+7JHMkllaCrFAsedop78IDM
-	Wg5iCyMiEBLxhlFR4qerGGXRliS2ojATj1ZvlYzQpdg+jbTJHyZyp4ePitkGkzZ/NEAf
-	aG3ye/6kVuxqJJQDPjvukoZfk4Cm1LfaHBPiit7hB63PCFMtrbYJbjivLVvOvPP+jzna
-	1+Ln31jDwykZMhHc9P8bxPLNmWVBtZ/2x5frrNXHcBMfIBs1gIGbGnZtMHTv7xWsgrVW
-	quZt+n7uUFZz5P08I6kZhnd97mSKI8VY87alpxRALnCEIDTnwl8shJluE40ksMpq59mO
-	DwRQ==
-X-Received: by 10.14.180.73 with SMTP id i49mr1717725eem.55.1383904334306;
-	Fri, 08 Nov 2013 01:52:14 -0800 (PST)
-Received: from [192.168.1.16] (31-249.1-85.cust.bluewin.ch. [85.1.249.31])
-	by mx.google.com with ESMTPSA id
-	u46sm20592369eep.17.2013.11.08.01.52.12 for <grub-devel@gnu.org>
-	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Fri, 08 Nov 2013 01:52:13 -0800 (PST)
-Message-ID: <527CB447.7060707@gmail.com>
-Date: Fri, 08 Nov 2013 10:52:07 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:17.0) Gecko/20131005 Icedove/17.0.9
+	(envelope-from <Ian.Campbell@citrix.com>) id 1Veimo-0000Yf-En
+	for grub-devel@gnu.org; Fri, 08 Nov 2013 04:55:30 -0500
+X-IronPort-AV: E=Sophos;i="4.93,658,1378857600"; d="scan'208";a="69422483"
+Received: from accessns.citrite.net (HELO FTLPEX01CL02.citrite.net)
+	([10.9.154.239])
+	by FTLPIPO02.CITRIX.COM with ESMTP; 08 Nov 2013 09:55:29 +0000
+Received: from LONPEX01CL01.citrite.net (10.30.203.101) by
+	FTLPEX01CL02.citrite.net (10.13.107.79) with Microsoft SMTP Server
+	(TLS) id 14.2.342.4; Fri, 8 Nov 2013 04:55:28 -0500
+Received: from [10.80.2.80] (10.30.203.1) by LONPEX01CL01.citrite.net
+	(10.30.203.101) with Microsoft SMTP Server id 14.2.342.4;
+	Fri, 8 Nov 2013 09:55:27 +0000
+Message-ID: <1383904527.3189.57.camel@kazak.uk.xensource.com>
+Subject: Re: [Xen-devel] pvgrub2 for ARM
+From: Ian Campbell <Ian.Campbell@citrix.com>
+To: Bamvor Jian Zhang <bjzhang@suse.com>
+Date: Fri, 8 Nov 2013 09:55:27 +0000
+In-Reply-To: <527CDC22020000300003662A@soto.provo.novell.com>
+References: <527A3D68.30908@gmail.com>
+	<1383744355.26213.125.camel@kazak.uk.xensource.com>
+	<527B6FED0200003000071F7B@soto.provo.novell.com>
+	<1383819345.26213.147.camel@kazak.uk.xensource.com>
+	<527CDC22020000300003662A@soto.provo.novell.com>
+Organization: Citrix Systems, Inc.
+Content-Type: text/plain; charset="UTF-8"
+X-Mailer: Evolution 3.4.4-3 
 MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: Git master fails to compile on gcc 4.7
-References: <20131108014413.08799111@crass-Ideapad-Z570>
-In-Reply-To: <20131108014413.08799111@crass-Ideapad-Z570>
-X-Enigmail-Version: 1.5.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="----enig2EJVMWNLOHVFIAHLPTWMV"
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:4013:c01::230
+Content-Transfer-Encoding: 7bit
+X-Originating-IP: [10.30.203.1]
+X-DLP: MIA1
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 66.165.176.63
+Cc: phcoder@gmail.com, xen-devel@lists.xen.org, grub-devel@gnu.org
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -61,48 +56,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 08 Nov 2013 09:52:27 -0000
-
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
-------enig2EJVMWNLOHVFIAHLPTWMV
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-
-Fixed, thanks for reporting.
-On 08.11.2013 08:44, Glenn Washburn wrote:
-> I'm getting this error when compiling master with gcc 4.7.  I suspect
-> this is because of the added gcc attribute on i386.
->=20
-> ./grub.git/grub-core/lib/reed_solomon.c:385:1:
-> error: conflicting types for
-> =E2=80=98grub_reed_solomon_recover=E2=80=99 ./grub.git/grub-core/lib/re=
-ed_solomon.c:56:1:
-> note: previous declaration of =E2=80=98grub_reed_solomon_recover=E2=80=99=
- was here
->=20
->=20
->=20
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->=20
+X-List-Received-Date: Fri, 08 Nov 2013 09:55:42 -0000
 
 
+> > > > I've mostly been trying to get (native) SATA going, so my Xen
+> > > > experiments are a bit lightweight, but it does boot. Bamvor has reported
+> > > > success with using the MMC and documented it on the wiki. I think he's
+> > > > using an A31 based STB of some sort.
+> > > i use the NFS as root not the MMC, and the usb storage should work but no
+> > > lucky for me. i test these on A20 STB(mele A100 Dual, only 40$!!)
+> > > successful.
+> > 
+> > Ah, I thought for some reason you had an A31 based thing?
+> yes, i had A31 STB. but the sd socket is broken, usb fel is not work. 
+> i would try boot from internal flash in future.
+> there are lots of guys work on A20, it seems a better choice to do what I 
+> want.
 
-------enig2EJVMWNLOHVFIAHLPTWMV
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+Yes, the A20 does seem to be getting more traction with upstream folks
+and hobbiests etc and does seem to be a better choice.
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.15 (GNU/Linux)
-Comment: Using GnuPG with Icedove - http://www.enigmail.net/
+I think this is partly because it has a GPU with an active reverse
+engineering effort (MALI=>LIMA) instead of the A31's PowerVR which I
+think doesn't have such an effort.
 
-iF4EAREKAAYFAlJ8tEcACgkQmBXlbbo5nOvYWQD+J4txoEvk+McfNquQjnmbZR48
-PNjBt8UGRDCNthfcoDUA+wb7G4QKZftkgItX+m+jpOzulvcFBhoeOC4A1nocW1w4
-=84iq
------END PGP SIGNATURE-----
+Ian.
 
-------enig2EJVMWNLOHVFIAHLPTWMV--
 
