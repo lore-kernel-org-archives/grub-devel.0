@@ -1,49 +1,44 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Vein1-0006xJ-KP
-	for mharc-grub-devel@gnu.org; Fri, 08 Nov 2013 04:55:43 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:34867)
+	id 1VekP9-0006xk-Cd
+	for mharc-grub-devel@gnu.org; Fri, 08 Nov 2013 06:39:11 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:33794)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <Ian.Campbell@citrix.com>) id 1Veimu-0006wy-Sc
-	for grub-devel@gnu.org; Fri, 08 Nov 2013 04:55:42 -0500
+	(envelope-from <ascanio.alba7@gmail.com>) id 1VekP6-0006vP-TJ
+	for grub-devel@gnu.org; Fri, 08 Nov 2013 06:39:10 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <Ian.Campbell@citrix.com>) id 1Veimo-0000Yn-KN
-	for grub-devel@gnu.org; Fri, 08 Nov 2013 04:55:36 -0500
-Received: from smtp02.citrix.com ([66.165.176.63]:34398)
+	(envelope-from <ascanio.alba7@gmail.com>) id 1VekP2-0002e9-29
+	for grub-devel@gnu.org; Fri, 08 Nov 2013 06:39:08 -0500
+Received: from mail-vc0-x235.google.com ([2607:f8b0:400c:c03::235]:51244)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <Ian.Campbell@citrix.com>) id 1Veimo-0000Yf-En
-	for grub-devel@gnu.org; Fri, 08 Nov 2013 04:55:30 -0500
-X-IronPort-AV: E=Sophos;i="4.93,658,1378857600"; d="scan'208";a="69422483"
-Received: from accessns.citrite.net (HELO FTLPEX01CL02.citrite.net)
-	([10.9.154.239])
-	by FTLPIPO02.CITRIX.COM with ESMTP; 08 Nov 2013 09:55:29 +0000
-Received: from LONPEX01CL01.citrite.net (10.30.203.101) by
-	FTLPEX01CL02.citrite.net (10.13.107.79) with Microsoft SMTP Server
-	(TLS) id 14.2.342.4; Fri, 8 Nov 2013 04:55:28 -0500
-Received: from [10.80.2.80] (10.30.203.1) by LONPEX01CL01.citrite.net
-	(10.30.203.101) with Microsoft SMTP Server id 14.2.342.4;
-	Fri, 8 Nov 2013 09:55:27 +0000
-Message-ID: <1383904527.3189.57.camel@kazak.uk.xensource.com>
-Subject: Re: [Xen-devel] pvgrub2 for ARM
-From: Ian Campbell <Ian.Campbell@citrix.com>
-To: Bamvor Jian Zhang <bjzhang@suse.com>
-Date: Fri, 8 Nov 2013 09:55:27 +0000
-In-Reply-To: <527CDC22020000300003662A@soto.provo.novell.com>
-References: <527A3D68.30908@gmail.com>
-	<1383744355.26213.125.camel@kazak.uk.xensource.com>
-	<527B6FED0200003000071F7B@soto.provo.novell.com>
-	<1383819345.26213.147.camel@kazak.uk.xensource.com>
-	<527CDC22020000300003662A@soto.provo.novell.com>
-Organization: Citrix Systems, Inc.
-Content-Type: text/plain; charset="UTF-8"
-X-Mailer: Evolution 3.4.4-3 
+	(envelope-from <ascanio.alba7@gmail.com>) id 1VekP1-0002dB-SQ
+	for grub-devel@gnu.org; Fri, 08 Nov 2013 06:39:03 -0500
+Received: by mail-vc0-f181.google.com with SMTP id ij19so1302196vcb.12
+	for <grub-devel@gnu.org>; Fri, 08 Nov 2013 03:39:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type; bh=+9XuwlYBiuFiI2Zc4bJEnZfWDWlzWyUqMzAB9owxMaU=;
+	b=m4kZXuPc64Uunvgt5KPhX3xrB734QAnp3H3O1QsnQlXO8JpkMTDUI5pGTLxjm/DLEW
+	+bP7xch7AhajOPsZWakx5sekl0LGyYoQ6uYI06adL/v4YI63CDbV215TR9qorRA/BriD
+	sPpRJPRgVJK8fYdJqeYo/UqvQPMxl4sDxDNtJ+S9OM6ydJATueCI0PYG5l1XGvbVGNTI
+	gyzm6ELkv57wcPPkTmvvMP6tOxS3uTC3+YpI8zJOgC3QXVVlXZIsOODsaC3jxxP/+LLm
+	JPq577IiODywjiRjLzeajlHPCtQoE7NcCpkWNWZVutNmlLUoFmn1DHsBC9EmnNFOWmOF
+	yDWw==
 MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-X-Originating-IP: [10.30.203.1]
-X-DLP: MIA1
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 66.165.176.63
-Cc: phcoder@gmail.com, xen-devel@lists.xen.org, grub-devel@gnu.org
+X-Received: by 10.58.161.231 with SMTP id xv7mr11579100veb.2.1383910742725;
+	Fri, 08 Nov 2013 03:39:02 -0800 (PST)
+Received: by 10.58.191.1 with HTTP; Fri, 8 Nov 2013 03:39:02 -0800 (PST)
+In-Reply-To: <20131107215538.73da30b2@opensuse.site>
+References: <CADkWibd9Ow+oL3SxDUBeTjWkj4m3j6K_1EvhvYNV=svZOk2PNg@mail.gmail.com>
+	<20131107215538.73da30b2@opensuse.site>
+Date: Fri, 8 Nov 2013 19:39:02 +0800
+Message-ID: <CADkWibe+yt9LALzDMuFdAWUUAaH+AR+mCenvChiXWtiFMaNwHA@mail.gmail.com>
+Subject: Re: UEFI/PXE: couldn't send network packet
+From: Anthony Alba <ascanio.alba7@gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: multipart/alternative; boundary=047d7b677472389da304eaa8d4fb
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2607:f8b0:400c:c03::235
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -56,30 +51,124 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 08 Nov 2013 09:55:42 -0000
+X-List-Received-Date: Fri, 08 Nov 2013 11:39:10 -0000
+
+--047d7b677472389da304eaa8d4fb
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+Yes: DHCP autoconfiguration works but it looks odd: after UEFI, the IP
+information is attached to efinet5. If I want to use bootp to try
+autoconfiguration, it only works on efinet4.
+efinet5 / efinet4 both refer to the same Broadcom NIC, one for LAN, and the
+other for iSCSI.
+The mac addresses are the same but should actually differ by 1 (as seen in
+the BIOS).
 
 
-> > > > I've mostly been trying to get (native) SATA going, so my Xen
-> > > > experiments are a bit lightweight, but it does boot. Bamvor has reported
-> > > > success with using the MMC and documented it on the wiki. I think he's
-> > > > using an A31 based STB of some sort.
-> > > i use the NFS as root not the MMC, and the usb storage should work but no
-> > > lucky for me. i test these on A20 STB(mele A100 Dual, only 40$!!)
-> > > successful.
-> > 
-> > Ah, I thought for some reason you had an A31 based thing?
-> yes, i had A31 STB. but the sd socket is broken, usb fel is not work. 
-> i would try boot from internal flash in future.
-> there are lots of guys work on A20, it seems a better choice to do what I 
-> want.
 
-Yes, the A20 does seem to be getting more traction with upstream folks
-and hobbiests etc and does seem to be a better choice.
 
-I think this is partly because it has a GPU with an active reverse
-engineering effort (MALI=>LIMA) instead of the A31's PowerVR which I
-think doesn't have such an effort.
+On Fri, Nov 8, 2013 at 1:55 AM, Andrey Borzenkov <arvidjaar@gmail.com>wrote=
+:
 
-Ian.
+> =D0=92 Wed, 6 Nov 2013 14:00:24 +0800
+> Anthony Alba <ascanio.alba7@gmail.com> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
+>
+> > Hi,
+> >
+> > I have hit a Dell UEFI BIOS (PowerEdge R720 with
+> > Broadcom LAN-on-motherboard 2 x 10GbE 2 x 1GbE) which
+> > loads GRUB by PXE but GRUB itself hits "error: couldn't send network
+> > packet" and cannot download grub.cfg.
+> >
+>
+> Does autoconfiguration by DHCP succeed?
+>
+> > GRUB shows 8(!) efinet cards; there are four physical NICs,
+> > each with 2 mac addresses (one for LAN, one for iSCSI offload).
+> > This is  a Broadcom BCM57800.
+> >
+> > However efinet0 efinet1 are given the same mac address
+> > similarly for efinet2, efinet3 etc etc instead, the mac addresses shoul=
+d
+> > differ by 1.
+> >
+> > The box boots fine with grub-legacy, and an older BIOS/NIC firmware (in
+> > fact that is how I got it to install). After the BIOS/NIC firmware
+> upgrade
+> > the problems started.
+> >
+> > net_ls_addrs, net_ls_cards net_ls_routes don't look suspicious (except
+> for
+> > the duplicate mac addresses).
+> >
+> > Anthony
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
+--047d7b677472389da304eaa8d4fb
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr">Yes: DHCP autoconfiguration works but it looks odd: after =
+UEFI, the IP information is attached to efinet5. If I want to use bootp to =
+try autoconfiguration, it only works on efinet4.<div>efinet5 / efinet4 both=
+ refer to the same Broadcom NIC, one for LAN, and the other for iSCSI.</div=
+>
+<div>The mac addresses are the same but should actually differ by 1 (as see=
+n in the BIOS).</div><div><br></div><div><br></div></div><div class=3D"gmai=
+l_extra"><br><br><div class=3D"gmail_quote">On Fri, Nov 8, 2013 at 1:55 AM,=
+ Andrey Borzenkov <span dir=3D"ltr">&lt;<a href=3D"mailto:arvidjaar@gmail.c=
+om" target=3D"_blank">arvidjaar@gmail.com</a>&gt;</span> wrote:<br>
+<blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1p=
+x #ccc solid;padding-left:1ex">=D0=92 Wed, 6 Nov 2013 14:00:24 +0800<br>
+Anthony Alba &lt;<a href=3D"mailto:ascanio.alba7@gmail.com">ascanio.alba7@g=
+mail.com</a>&gt; =D0=BF=D0=B8=D1=88=D0=B5=D1=82:<br>
+<div class=3D"im"><br>
+&gt; Hi,<br>
+&gt;<br>
+&gt; I have hit a Dell UEFI BIOS (PowerEdge R720 with<br>
+&gt; Broadcom LAN-on-motherboard 2 x 10GbE 2 x 1GbE) which<br>
+&gt; loads GRUB by PXE but GRUB itself hits &quot;error: couldn&#39;t send =
+network<br>
+&gt; packet&quot; and cannot download grub.cfg.<br>
+&gt;<br>
+<br>
+</div>Does autoconfiguration by DHCP succeed?<br>
+<div class=3D"im"><br>
+&gt; GRUB shows 8(!) efinet cards; there are four physical NICs,<br>
+&gt; each with 2 mac addresses (one for LAN, one for iSCSI offload).<br>
+&gt; This is =C2=A0a Broadcom BCM57800.<br>
+&gt;<br>
+&gt; However efinet0 efinet1 are given the same mac address<br>
+&gt; similarly for efinet2, efinet3 etc etc instead, the mac addresses shou=
+ld<br>
+&gt; differ by 1.<br>
+&gt;<br>
+&gt; The box boots fine with grub-legacy, and an older BIOS/NIC firmware (i=
+n<br>
+&gt; fact that is how I got it to install). After the BIOS/NIC firmware upg=
+rade<br>
+&gt; the problems started.<br>
+&gt;<br>
+&gt; net_ls_addrs, net_ls_cards net_ls_routes don&#39;t look suspicious (ex=
+cept for<br>
+&gt; the duplicate mac addresses).<br>
+&gt;<br>
+&gt; Anthony<br>
+<br>
+<br>
+</div>_______________________________________________<br>
+Grub-devel mailing list<br>
+<a href=3D"mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br>
+<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" target=3D"_bl=
+ank">https://lists.gnu.org/mailman/listinfo/grub-devel</a><br>
+</blockquote></div><br></div>
+
+--047d7b677472389da304eaa8d4fb--
 
