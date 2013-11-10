@@ -1,54 +1,57 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VfUDN-0002Tc-79
-	for mharc-grub-devel@gnu.org; Sun, 10 Nov 2013 07:34:05 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:45969)
+	id 1VfUfI-0000BC-7A
+	for mharc-grub-devel@gnu.org; Sun, 10 Nov 2013 08:02:56 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:50478)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VfUDG-0002Qb-7D
-	for grub-devel@gnu.org; Sun, 10 Nov 2013 07:34:03 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1VfUf8-0000B2-L7
+	for grub-devel@gnu.org; Sun, 10 Nov 2013 08:02:55 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VfUDA-00089I-RE
-	for grub-devel@gnu.org; Sun, 10 Nov 2013 07:33:58 -0500
-Received: from mail-ee0-x229.google.com ([2a00:1450:4013:c00::229]:61681)
+	(envelope-from <arvidjaar@gmail.com>) id 1VfUf0-0008Qa-6x
+	for grub-devel@gnu.org; Sun, 10 Nov 2013 08:02:46 -0500
+Received: from mail-lb0-x22f.google.com ([2a00:1450:4010:c04::22f]:41973)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VfUDA-00089E-J9
-	for grub-devel@gnu.org; Sun, 10 Nov 2013 07:33:52 -0500
-Received: by mail-ee0-f41.google.com with SMTP id e53so1903195eek.14
-	for <grub-devel@gnu.org>; Sun, 10 Nov 2013 04:33:51 -0800 (PST)
+	(envelope-from <arvidjaar@gmail.com>) id 1VfUez-0008QR-Vl
+	for grub-devel@gnu.org; Sun, 10 Nov 2013 08:02:38 -0500
+Received: by mail-lb0-f175.google.com with SMTP id z5so2604576lbh.6
+	for <grub-devel@gnu.org>; Sun, 10 Nov 2013 05:02:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type;
-	bh=2oCM7zVdpKdAV9VmFN+16LDT9Oo08HMbJYjJaU8DzL0=;
-	b=qLCN5qt6TFlJJFtm+aF1EbP0hW4LRAW36bVNpeQ9U6G6I8l6/YteqQUZwuFE/UWX+0
-	b17AVqQlWHw5Fmfm0oB/y/bX48du7l17B+bXsQlgQ8jJL05eGtI5x+xfEV9r8sVB5fZG
-	rq13KxcM0oreY8Fh/CMs79XoF+CzD6QlWJTklkJ/hc/jlgG+68UNLtHVWGvyOSiXXlM7
-	p/qvjKDRhuJXrjbv67QJ1z5povt4YLth3jW18gbUmCq0Cvln15BjDdE4nSZ9gAYpwu66
-	74nXXYA+apvRA3oiND4a/xHLP9kaBotez4QeyNLDpf3yhfmmc/craG4bgyQxBqZi+JWH
-	0ZaQ==
-X-Received: by 10.14.103.69 with SMTP id e45mr2039062eeg.51.1384086831723;
-	Sun, 10 Nov 2013 04:33:51 -0800 (PST)
-Received: from [192.168.1.16] (31-249.1-85.cust.bluewin.ch. [85.1.249.31])
-	by mx.google.com with ESMTPSA id x4sm48773446eef.1.2013.11.10.04.33.50
-	for <grub-devel@gnu.org>
-	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Sun, 10 Nov 2013 04:33:50 -0800 (PST)
-Message-ID: <527F7D2C.4000002@gmail.com>
-Date: Sun, 10 Nov 2013 13:33:48 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:17.0) Gecko/20131005 Icedove/17.0.9
-MIME-Version: 1.0
+	h=date:from:to:subject:message-id:in-reply-to:references:mime-version
+	:content-type; bh=aR1NyT5iYFEHHM0QS8UCLbnk/Nkg/Xjkx5ExW8YNTmA=;
+	b=0okO8Gr6V3dhE6WjEOd0qhvOl3cIBtLmY9JaM5p2TEdLS2xsSha2t+oZOS9Ehsk9EZ
+	4eskO0YqAFmT9FR5FMPzCIu4FEOSuRdv6kQQzhAARX6OrQ3eyR1LpOxfOXywyKwZ4bl8
+	nJvy329iQbt7dlsFLLe+SMTK4nPD3d+VezWkDtfu2x1B/rCaAaqMuL9k+epKbKfa8+xT
+	TJfODAArWijBdG2VrXdDtO3PBjJUBBk2BJs/eBjswhmCZZNFobq73TWHnNKVwgi5gPHT
+	ujrjMNmun/sKJ6+Vlc2DnTvfNuqnR/pL5uiisD8ji5WageizvrqUqSAYwPl6ckf+mvVV
+	+q0w==
+X-Received: by 10.152.23.137 with SMTP id m9mr18530738laf.17.1384088556818;
+	Sun, 10 Nov 2013 05:02:36 -0800 (PST)
+Received: from opensuse.site (ppp91-76-174-89.pppoe.mtu-net.ru. [91.76.174.89])
+	by mx.google.com with ESMTPSA id n15sm17943264laa.2.2013.11.10.05.02.35
+	for <grub-devel@gnu.org> (version=SSLv3 cipher=RC4-SHA bits=128/128);
+	Sun, 10 Nov 2013 05:02:36 -0800 (PST)
+Date: Sun, 10 Nov 2013 17:02:34 +0400
+From: Andrey Borzenkov <arvidjaar@gmail.com>
 To: grub-devel@gnu.org
-Subject: Re: grub_machine_fini definition inconsistencies
-References: <20131110005608.000a28da@crass-Ideapad-Z570>
-In-Reply-To: <20131110005608.000a28da@crass-Ideapad-Z570>
-X-Enigmail-Version: 1.5.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="----enig2VAMWPFWPBJVJEHUPEUKJ"
+Subject: Re: __stack_chk_fail in regexp is not defined
+Message-ID: <20131110170234.3c46b23c@opensuse.site>
+In-Reply-To: <527F79A1.1000405@gmail.com>
+References: <20131108124231.3fa344de@crass-Ideapad-Z570>
+	<527D3373.9020804@gmail.com>
+	<20131108144243.79c1af39@crass-Ideapad-Z570>
+	<20131109081158.2d933f37@opensuse.site>
+	<527E1E64.4010601@gmail.com>
+	<20131109230935.47ce1eaf@crass-Ideapad-Z570>
+	<20131110093906.08e8c893@opensuse.site>
+	<20131110113512.1dc916ef@opensuse.site>
+	<527F79A1.1000405@gmail.com>
+X-Mailer: Claws Mail 3.9.2 (GTK+ 2.24.18; x86_64-suse-linux-gnu)
+Mime-Version: 1.0
+Content-Type: multipart/signed; micalg=PGP-SHA1;
+	boundary="Sig_/o35ltnnZfGlzi4vLo1+stz1";
+	protocol="application/pgp-signature"
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4013:c00::229
+X-Received-From: 2a00:1450:4010:c04::22f
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -61,56 +64,42 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 10 Nov 2013 12:34:03 -0000
+X-List-Received-Date: Sun, 10 Nov 2013 13:02:55 -0000
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
-------enig2VAMWPFWPBJVJEHUPEUKJ
+--Sig_/o35ltnnZfGlzi4vLo1+stz1
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-On 10.11.2013 07:56, Glenn Washburn wrote:
-> I'm now getting compilation errors for platform efi.
->=20
-> /home/crass/development/bootloader/grub2-src/grub.git/grub-core/lib/efi=
-/halt.c:
-> In function
-> =E2=80=98grub_halt=E2=80=99: /home/crass/development/bootloader/grub2-s=
-rc/grub.git/grub-core/lib/efi/halt.c:30:3:
-> error: too few arguments to function =E2=80=98grub_machine_fini=E2=80=99=
- In file
-> included
-> from /home/crass/development/bootloader/grub2-src/grub.git/grub-core/li=
-b/efi/halt.c:24:0: /home/crass/development/bootloader/grub2-src/grub.git/=
-include/grub/kernel.h:117:6:
-> note: declared here
->=20
-> grub_machine_fini is defined to take one int argument in
-> include/grub/kernel.h, however grub-core/lib/efi/halt.c is calling
-> grub_machine_fini with no arguments.  Grep has shown several such
-> invocations.
->=20
-Fixed, thanks
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->=20
+=D0=92 Sun, 10 Nov 2013 13:18:41 +0100
+Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com> =D0=BF=D0=B8=
+=D1=88=D0=B5=D1=82:
 
+> Fixed, thanks for spotting those tests.
 
+ if test x"$efiemu_excuse" =3D x ; then
+   AC_CACHE_CHECK([whether options required for efiemu work], grub_cv_cc_ef=
+iemu,
+ [
+-    CFLAGS=3D"$TARGET_CFLAGS -m64 -mcmodel=3Dlarge -mno-red-zone -nostdlib"
++    CFLAGS=3D"$TARGET_CFLAGS -march=3Dcore2 -m64 -mcmodel=3Dlarge -mno-red=
+-zone -nost
+dlib"
 
-------enig2VAMWPFWPBJVJEHUPEUKJ
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+That's still wrong. efiemuXX.o does not use TARGET_CFLAGS, this test
+will always fail on x86 because at this point TARGET_CFLAGS contains
+-m32 already.
+
+--Sig_/o35ltnnZfGlzi4vLo1+stz1
+Content-Type: application/pgp-signature; name=signature.asc
+Content-Disposition: attachment; filename=signature.asc
 
 -----BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.15 (GNU/Linux)
-Comment: Using GnuPG with Icedove - http://www.enigmail.net/
+Version: GnuPG v2.0.19 (GNU/Linux)
 
-iF4EAREKAAYFAlJ/fS0ACgkQmBXlbbo5nOsjfwD9HSqS8Jr7qh3EVImPR0C1ZODW
-ol4RhqS+TPEi+7N20VAA/3wnyQrK4zCVPpfrxdIKHPCJBPcELbXTazIdi6WXVKvh
-=VCFu
+iEYEARECAAYFAlJ/g+oACgkQR6LMutpd94yMogCgvA4K0IDqK5+JU2YCWvy28NN/
+osEAn3JEipHebInri1l55KBAAniptQht
+=tE8S
 -----END PGP SIGNATURE-----
 
-------enig2VAMWPFWPBJVJEHUPEUKJ--
+--Sig_/o35ltnnZfGlzi4vLo1+stz1--
 
