@@ -1,50 +1,55 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VfWNc-0002oM-CT
-	for mharc-grub-devel@gnu.org; Sun, 10 Nov 2013 09:52:48 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:40415)
+	id 1VfX5m-00061n-SW
+	for mharc-grub-devel@gnu.org; Sun, 10 Nov 2013 10:38:26 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:46277)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1VfWNW-0002oB-21
-	for grub-devel@gnu.org; Sun, 10 Nov 2013 09:52:47 -0500
+	(envelope-from <phcoder@gmail.com>) id 1VfX5g-000601-2f
+	for grub-devel@gnu.org; Sun, 10 Nov 2013 10:38:25 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1VfWNQ-0008TS-JW
-	for grub-devel@gnu.org; Sun, 10 Nov 2013 09:52:42 -0500
-Received: from mail-la0-x232.google.com ([2a00:1450:4010:c03::232]:38103)
+	(envelope-from <phcoder@gmail.com>) id 1VfX5a-0004ps-IA
+	for grub-devel@gnu.org; Sun, 10 Nov 2013 10:38:20 -0500
+Received: from mail-ea0-x231.google.com ([2a00:1450:4013:c01::231]:47276)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1VfWNQ-0008TN-B1
-	for grub-devel@gnu.org; Sun, 10 Nov 2013 09:52:36 -0500
-Received: by mail-la0-f50.google.com with SMTP id eo20so3313788lab.9
-	for <grub-devel@gnu.org>; Sun, 10 Nov 2013 06:52:35 -0800 (PST)
+	(envelope-from <phcoder@gmail.com>) id 1VfX5a-0004pl-AN
+	for grub-devel@gnu.org; Sun, 10 Nov 2013 10:38:14 -0500
+Received: by mail-ea0-f177.google.com with SMTP id f15so2126642eak.8
+	for <grub-devel@gnu.org>; Sun, 10 Nov 2013 07:38:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=date:from:to:subject:message-id:in-reply-to:references:mime-version
-	:content-type; bh=DLH9shUXZV3W49/AtmZMMQ41jOX/p1qwuflYMMsm7Ko=;
-	b=wW8vVuBkwszNa3dEqD3PhLXGkpuk4dzCIEUxFDg10vIaksFGd5R0Z8oaS6xS15ypQN
-	rjwzvOCH+rfM0Utp9vSbObv/HO34+qhkr/t7egwzDjK61tgPBb1yiwpBknurwdLtrvqQ
-	Kxk0N5ny4hA0sMHw4qgpVJTDqg2LUGWg3ZJBIObtC+7FxBTKZM86ScKgyaJaPhnKDGGi
-	nLaYngQi1zFAA46i3X/JMiJ2boWP4YmFn0JNk5FsrJSSsbI85x6cOCNgtmpNR6UH5Z2U
-	ZodX7y32FRaxnBCcVcBKPU3xcAXrW6EZx3XrgRsllW21lv2OPwmRM6shqOG0LyLrz1P/
-	tCNA==
-X-Received: by 10.152.120.5 with SMTP id ky5mr19135081lab.18.1384095155186;
-	Sun, 10 Nov 2013 06:52:35 -0800 (PST)
-Received: from opensuse.site (ppp91-76-174-89.pppoe.mtu-net.ru. [91.76.174.89])
-	by mx.google.com with ESMTPSA id
-	mr1sm13433208lbc.16.2013.11.10.06.52.34 for <grub-devel@gnu.org>
-	(version=SSLv3 cipher=RC4-SHA bits=128/128);
-	Sun, 10 Nov 2013 06:52:34 -0800 (PST)
-Date: Sun, 10 Nov 2013 18:52:33 +0400
-From: Andrey Borzenkov <arvidjaar@gmail.com>
-To: grub-devel@gnu.org
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type;
+	bh=4UtUl61j7w0eFJIs3AbivtEbFDvTok+B6Wu3SHqBdW8=;
+	b=E5ziqbTlq/AKp6aG6D+ROC8aT1PnW5F8EtTUf53vMNv7XzYTxsVRZ6I1J6zeMrDeS2
+	dqPBWvY9xIe8UkfFOGT2T7NVbmUvgQqJ7chKklNAgtt6uQEIH7UL7ilvlEhHDAq6uAXR
+	IXhNj3F7LNo3p3+zbioNP3ENg8Pl2FP5NYw5+sk9WDtK0ncb9ONz9kLMI8rlyuCG7aOp
+	lvsMOcXhkU71JVVL5oaJw6QNUULJD1agNP3HiUDhYz3u6JpU7QlZ4dWIA1Y27seShE2B
+	8Ms5y6X0Hys0kY5YGvWHRwVqTJJsxjXQI310HHDOJ3g6YvhmMfxGyNfWgfId4PX8rpfz
+	hPfQ==
+X-Received: by 10.15.54.199 with SMTP id t47mr3374701eew.46.1384097893422;
+	Sun, 10 Nov 2013 07:38:13 -0800 (PST)
+Received: from [192.168.1.16] (31-249.1-85.cust.bluewin.ch. [85.1.249.31])
+	by mx.google.com with ESMTPSA id a51sm12019330eeh.8.2013.11.10.07.38.12
+	for <grub-devel@gnu.org>
+	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
+	Sun, 10 Nov 2013 07:38:12 -0800 (PST)
+Message-ID: <527FA861.1010202@gmail.com>
+Date: Sun, 10 Nov 2013 16:38:09 +0100
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:17.0) Gecko/20131005 Icedove/17.0.9
+MIME-Version: 1.0
+To: The development of GNU GRUB <grub-devel@gnu.org>
 Subject: Re: Install_c merge intention
-Message-ID: <20131110185233.6093bf71@opensuse.site>
-In-Reply-To: <527E2FBD.6060501@gmail.com>
 References: <527E2FBD.6060501@gmail.com>
-X-Mailer: Claws Mail 3.9.2 (GTK+ 2.24.18; x86_64-suse-linux-gnu)
-Mime-Version: 1.0
-Content-Type: multipart/signed; micalg=PGP-SHA1;
-	boundary="Sig_/mrE5ZK7nZPENwMnZO7dc_e+";
-	protocol="application/pgp-signature"
+	<20131110185233.6093bf71@opensuse.site>
+In-Reply-To: <20131110185233.6093bf71@opensuse.site>
+X-Enigmail-Version: 1.5.1
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="----enig2AUKWJDSHIPFUJMFJNQIO"
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4010:c03::232
+X-Received-From: 2a00:1450:4013:c01::231
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -57,46 +62,67 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 10 Nov 2013 14:52:47 -0000
+X-List-Received-Date: Sun, 10 Nov 2013 15:38:25 -0000
 
---Sig_/mrE5ZK7nZPENwMnZO7dc_e+
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+------enig2AUKWJDSHIPFUJMFJNQIO
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-=D0=92 Sat, 09 Nov 2013 13:51:09 +0100
-Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com> =D0=BF=D0=B8=
-=D1=88=D0=B5=D1=82:
+On 10.11.2013 15:52, Andrey Borzenkov wrote:
+> =D0=92 Sat, 09 Nov 2013 13:51:09 +0100
+> Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com> =D0=BF=D0=
+=B8=D1=88=D0=B5=D1=82:
+>=20
+>> Hello, all. install_c is feature complete and I intent to make it
+>> upstream unless issues are raised until 16 Nov. It's available under
+>> http://git.savannah.gnu.org/cgit/grub.git/log/?h=3Dphcoder/install_c
+>>
+>=20
+> As was discussed before
+>=20
+> - shell grub-istall provides relatively easy way to track what is done
+>   (which modules are selected etc). Binary grub-install does not. It
+>   was suggested to enable easy access to this information (like echoing=
 
-> Hello, all. install_c is feature complete and I intent to make it
-> upstream unless issues are raised until 16 Nov. It's available under
-> http://git.savannah.gnu.org/cgit/grub.git/log/?h=3Dphcoder/install_c
+>   invocations of grub-mkimage and grub-setup). This is missing
+>   currently.=20
+>
+I added it.  Is the one I added enough?
+
+> - looks like shell backticks in /etc/default/grub are not evaluated or
+>   I missed it. Only normal shell quoting is interpreted.
+>=20
+There are 2 routines for loading config: Use sh helper or read directly.
+We use sh helper when on unix-like OS and sh is available.
+> - I guess before merging obsolete shell commands should be removed?
+>   They are still present.
+>=20
+Yes, it's to avoid messing with conflicts in deleted files. They'll be
+removed in merge
+>=20
+>=20
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
 >=20
 
-As was discussed before
 
-- shell grub-istall provides relatively easy way to track what is done
-  (which modules are selected etc). Binary grub-install does not. It
-  was suggested to enable easy access to this information (like echoing
-  invocations of grub-mkimage and grub-setup). This is missing
-  currently.=20
 
-- looks like shell backticks in /etc/default/grub are not evaluated or
-  I missed it. Only normal shell quoting is interpreted.
-
-- I guess before merging obsolete shell commands should be removed?
-  They are still present.
-
---Sig_/mrE5ZK7nZPENwMnZO7dc_e+
-Content-Type: application/pgp-signature; name=signature.asc
-Content-Disposition: attachment; filename=signature.asc
+------enig2AUKWJDSHIPFUJMFJNQIO
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
-Version: GnuPG v2.0.19 (GNU/Linux)
+Version: GnuPG v1.4.15 (GNU/Linux)
+Comment: Using GnuPG with Icedove - http://www.enigmail.net/
 
-iEYEARECAAYFAlJ/nbEACgkQR6LMutpd94z/VwCeOOAEreV3MJmtwA++IqB3qdQd
-u9wAn2IjHecgii9Dcl3o0268nbEQsSUa
-=5A7H
+iF4EAREKAAYFAlJ/qGEACgkQmBXlbbo5nOsKCwD/b+y+jo7xHUDP9BG9N2dIrNHB
+iDYbo6+lxOTVjQRnJQcBAJ6omStOmDAgBvIqJgmLRGt+XWZ9oXqZpugcPwMU+hFd
+=3P2T
 -----END PGP SIGNATURE-----
 
---Sig_/mrE5ZK7nZPENwMnZO7dc_e+--
+------enig2AUKWJDSHIPFUJMFJNQIO--
 
