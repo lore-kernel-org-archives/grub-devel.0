@@ -1,54 +1,55 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VfWAO-0007V2-OF
-	for mharc-grub-devel@gnu.org; Sun, 10 Nov 2013 09:39:08 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:38306)
+	id 1VfWAx-0007mL-87
+	for mharc-grub-devel@gnu.org; Sun, 10 Nov 2013 09:39:43 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:38407)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1VfWAH-0007Qr-CW
-	for grub-devel@gnu.org; Sun, 10 Nov 2013 09:39:07 -0500
+	(envelope-from <phcoder@gmail.com>) id 1VfWAn-0007lY-NE
+	for grub-devel@gnu.org; Sun, 10 Nov 2013 09:39:42 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1VfWAB-0003vp-Hr
-	for grub-devel@gnu.org; Sun, 10 Nov 2013 09:39:01 -0500
-Received: from mail-lb0-x231.google.com ([2a00:1450:4010:c04::231]:45487)
+	(envelope-from <phcoder@gmail.com>) id 1VfWAf-00045l-9O
+	for grub-devel@gnu.org; Sun, 10 Nov 2013 09:39:33 -0500
+Received: from mail-ee0-x22d.google.com ([2a00:1450:4013:c00::22d]:59056)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1VfWAB-0003va-6p
-	for grub-devel@gnu.org; Sun, 10 Nov 2013 09:38:55 -0500
-Received: by mail-lb0-f177.google.com with SMTP id u14so2654261lbd.36
-	for <grub-devel@gnu.org>; Sun, 10 Nov 2013 06:38:54 -0800 (PST)
+	(envelope-from <phcoder@gmail.com>) id 1VfWAf-00044e-1L
+	for grub-devel@gnu.org; Sun, 10 Nov 2013 09:39:25 -0500
+Received: by mail-ee0-f45.google.com with SMTP id c4so415117eek.4
+	for <grub-devel@gnu.org>; Sun, 10 Nov 2013 06:39:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=date:from:to:subject:message-id:in-reply-to:references:mime-version
-	:content-type:content-transfer-encoding;
-	bh=bDyqU4RjkJMOWoUgjc4cYLtsRyk1MKPxv/BIjhFQapE=;
-	b=OoNpKH9VRlS1ZKi4fzOFPa5/sNe8pHypPT00C4ixgmFqGZdp/YIjs7o4V1YtLEA6vh
-	g1+AW4pgWe7d1WUDzV5ckqWtW2R4D7Oeb5ZNsig6nbbEMpDVLH8/Gjc/+uenOYSxNJJd
-	4eU4SVJCpJi//VPG5MmTXKhd0suUdSCsYjbZe4wW7oJtv2bsOzvER9uSFZ7Bh4KyeSRZ
-	ax6fG6ZhdKTLnmK9U51u/lCzjt1YEMbJursBS8kEQ1lf4GfW71MoFZxm1T1vl5RfDLSV
-	hVZ6ST5Jr3E6FtB5uOAzvcprYOvL4kU47bjMfCtRdnek2j2OOvOZrbyVZc7GQWpsMaX+
-	lVZw==
-X-Received: by 10.152.121.3 with SMTP id lg3mr18920572lab.0.1384094334079;
-	Sun, 10 Nov 2013 06:38:54 -0800 (PST)
-Received: from opensuse.site (ppp91-76-174-89.pppoe.mtu-net.ru. [91.76.174.89])
-	by mx.google.com with ESMTPSA id xf2sm7985834lbb.4.2013.11.10.06.38.53
-	for <grub-devel@gnu.org> (version=SSLv3 cipher=RC4-SHA bits=128/128);
-	Sun, 10 Nov 2013 06:38:53 -0800 (PST)
-Date: Sun, 10 Nov 2013 18:38:52 +0400
-From: Andrey Borzenkov <arvidjaar@gmail.com>
-To: grub-devel@gnu.org
-Subject: Re: [PATCH] document GRUB_DISABLE_SUBMENU
-Message-ID: <20131110183852.10035707@opensuse.site>
-In-Reply-To: <527F9151.6000906@zen.co.uk>
-References: <5276D8EA.6050305@gmail.com>
-	<1383568994-3969-1-git-send-email-arvidjaar@gmail.com>
-	<52779DFC.80107@gmail.com> <20131104182741.28ac7cc4@opensuse.site>
-	<5277C6AB.5090808@gmail.com>
-	<20131110172010.086e28cf@opensuse.site>
-	<527F8BBC.4050203@gmail.com> <527F9151.6000906@zen.co.uk>
-X-Mailer: Claws Mail 3.9.2 (GTK+ 2.24.18; x86_64-suse-linux-gnu)
-Mime-Version: 1.0
-Content-Type: text/plain; charset=KOI8-R
-Content-Transfer-Encoding: 8bit
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type;
+	bh=Sde231OzlA2Rs+RkRMsAfN1C6R6jyTBqUv8jj0W7mPU=;
+	b=bi8iOq+u5+r8YuqArE63qDTkazXua+fATsppE/+0ajqRma5Ckgj3iWCrkKzI7otmdF
+	F+79DlqjHhyFLrVQ4g/h4Ry8rXyacj1XAhz45Bc9zXbkpJbtGP2UvSVcAmS5lxv2M0hv
+	rr2Nzez3NACZop0DSGKZuTiMbOChLunLLFBOYDd9SpynvJC9D19bcK0453T3LETpuiYl
+	391vSbfez/K6KeONYAvJQoDqhii7dVN2eEyQVFZns3HQgWnX/qxRJiqRLv3SQY10IBlG
+	eRbIvITqlA3u2891vntQiIM6RO1HEJRqHpFwWJ1BvDQKLf2irI8xxkGZQPaL8fSYWyaN
+	M21A==
+X-Received: by 10.15.10.6 with SMTP id f6mr254930eet.57.1384094364088;
+	Sun, 10 Nov 2013 06:39:24 -0800 (PST)
+Received: from [192.168.1.16] (31-249.1-85.cust.bluewin.ch. [85.1.249.31])
+	by mx.google.com with ESMTPSA id w6sm49976734eeo.12.2013.11.10.06.39.23
+	for <grub-devel@gnu.org>
+	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
+	Sun, 10 Nov 2013 06:39:23 -0800 (PST)
+Message-ID: <527F9A98.8040406@gmail.com>
+Date: Sun, 10 Nov 2013 15:39:20 +0100
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:17.0) Gecko/20131005 Icedove/17.0.9
+MIME-Version: 1.0
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: [PATCH] fix qsort invocation in grub-install
+References: <527F8B1E.8040303@gmail.com>
+	<1384093584-19666-1-git-send-email-arvidjaar@gmail.com>
+In-Reply-To: <1384093584-19666-1-git-send-email-arvidjaar@gmail.com>
+X-Enigmail-Version: 1.5.1
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="----enig2HFBBRTLDBMPTIMPTTFIH"
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4010:c04::231
+X-Received-From: 2a00:1450:4013:c00::22d
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -61,17 +62,53 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 10 Nov 2013 14:39:07 -0000
+X-List-Received-Date: Sun, 10 Nov 2013 14:39:42 -0000
 
-В Sun, 10 Nov 2013 13:59:45 +0000
-Barry Jackson <zen25000@zen.co.uk> пишет:
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+------enig2HFBBRTLDBMPTIMPTTFIH
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-> 
-> Is it not inconsistent to use  y/n for GRUB_DISABLE_SUBMENU when all 
-> other variables accept true/false ?
-> 
+On 10.11.2013 15:26, Andrey Borzenkov wrote:
+> Order of elements number and size is reversed.
+>=20
+Go ahead.
+> ---
+>  util/grub-install.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+>=20
+> diff --git a/util/grub-install.c b/util/grub-install.c
+> index 11010cc..87a0b3b 100644
+> --- a/util/grub-install.c
+> +++ b/util/grub-install.c
+> @@ -560,7 +560,7 @@ device_map_check_duplicates (const char *dev_map)
+> =20
+>    fclose (fp);
+> =20
+> -  qsort (d, sizeof (d[0]), filled, (int (*) (const void *, const void =
+*))strcmp);
+> +  qsort (d, filled, sizeof (d[0]), (int (*) (const void *, const void =
+*))strcmp);
+> =20
+>    for (i =3D 0; i + 1 < filled; i++)
+>      if (strcmp (d[i], d[i+1]) =3D=3D 0)
+>=20
 
-GRUB_ENABLE_CRYPTODISK is y/n as well. Both were not officially
-documented up to now so I'm fine with changing it. Feel free to submit
-a patch :)
+
+
+------enig2HFBBRTLDBMPTIMPTTFIH
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.15 (GNU/Linux)
+Comment: Using GnuPG with Icedove - http://www.enigmail.net/
+
+iF4EAREKAAYFAlJ/mpkACgkQmBXlbbo5nOvAjQD+MUVNNjLKajYirOImdkWjiFJY
+U90MhYZfR5K11f2+VxEBAJDO1X3oRinYBdtqvi5Q+RpUFq2SKACtZ2490wbmY6d8
+=2axw
+-----END PGP SIGNATURE-----
+
+------enig2HFBBRTLDBMPTIMPTTFIH--
 
