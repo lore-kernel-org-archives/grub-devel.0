@@ -1,30 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VgBAw-0002kh-Ha
-	for mharc-grub-devel@gnu.org; Tue, 12 Nov 2013 05:26:26 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:52772)
+	id 1VgKC6-0006pb-MW
+	for mharc-grub-devel@gnu.org; Tue, 12 Nov 2013 15:04:14 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:53875)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <lukas@schwaighofer.name>) id 1VgBAp-0002jJ-1W
-	for grub-devel@gnu.org; Tue, 12 Nov 2013 05:26:24 -0500
+	(envelope-from <phcoder@gmail.com>) id 1VgKBz-0006ed-HS
+	for grub-devel@gnu.org; Tue, 12 Nov 2013 15:04:13 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <lukas@schwaighofer.name>) id 1VgBAg-0006ZW-Hl
-	for grub-devel@gnu.org; Tue, 12 Nov 2013 05:26:18 -0500
-Received: from breeze.somlen.de ([217.11.62.50]:55250 helo=mail.somlen.de)
+	(envelope-from <phcoder@gmail.com>) id 1VgKBu-0003S1-7Q
+	for grub-devel@gnu.org; Tue, 12 Nov 2013 15:04:07 -0500
+Received: from mail-ee0-x232.google.com ([2a00:1450:4013:c00::232]:45264)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <lukas@schwaighofer.name>) id 1VgBAg-0006Z8-Ab
-	for grub-devel@gnu.org; Tue, 12 Nov 2013 05:26:10 -0500
-Received: by mail.somlen.de with ESMTPSA id A3EFC31FD61
-	for <grub-devel@gnu.org>; Tue, 12 Nov 2013 11:26:05 +0100 (CET)
-Message-ID: <52820237.6090205@schwaighofer.name>
-Date: Tue, 12 Nov 2013 11:25:59 +0100
-From: Lukas Schwaighofer <lukas@schwaighofer.name>
+	(envelope-from <phcoder@gmail.com>) id 1VgKBt-0003Rn-Vs
+	for grub-devel@gnu.org; Tue, 12 Nov 2013 15:04:02 -0500
+Received: by mail-ee0-f50.google.com with SMTP id b45so3406351eek.9
+	for <grub-devel@gnu.org>; Tue, 12 Nov 2013 12:04:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type;
+	bh=X3JyjzuwJfsFHmTW4FInKuvUemNbjZogKfLGEoYv1QY=;
+	b=HslKKLQTEuXhHgwGG6yH5BVz4ER3dkUMYtVWwNsrmkmDNVSPt3sF92GMrCHlo70ztJ
+	/oQeS3KvKs1yIzfqQLvE5nY9KFgDflCjKJH9x+0uIVxoSQ0O363OUJkHG++MBJyC0kKa
+	ac3aGGPzQmgpXzY1uWVOpFWbFrg0AZTCug6rc1q7V4b7WphaAZR0dvSrXktsr47HIZSg
+	42uTGF7UgI8+sJH2BEoeODqxPJVe92UPhWnUbCNvAL7U8HQXrgfgymBiFKj9ajTgRqCu
+	3xiZlkx6kLIvdGkGas2uFD0isfiQmQGS1FUBPeg0+JnuXCAn0rGbb0OWNzy4ypS/qsnu
+	86MA==
+X-Received: by 10.15.100.198 with SMTP id bn46mr43264194eeb.11.1384286640251; 
+	Tue, 12 Nov 2013 12:04:00 -0800 (PST)
+Received: from [192.168.1.16] (31-249.1-85.cust.bluewin.ch. [85.1.249.31])
+	by mx.google.com with ESMTPSA id 1sm18678048eeg.4.2013.11.12.12.03.58
+	for <grub-devel@gnu.org>
+	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
+	Tue, 12 Nov 2013 12:03:59 -0800 (PST)
+Message-ID: <528289A7.2010501@gmail.com>
+Date: Tue, 12 Nov 2013 21:03:51 +0100
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:17.0) Gecko/20131005 Icedove/17.0.9
 MIME-Version: 1.0
-To: grub-devel@gnu.org
-Subject: [PATCH] grub2 should not unzip Linux initramfs
-Content-Type: multipart/signed; micalg=pgp-sha1;
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: [PATCH] grub2 should not unzip Linux initramfs
+References: <52820237.6090205@schwaighofer.name>
+In-Reply-To: <52820237.6090205@schwaighofer.name>
+X-Enigmail-Version: 1.5.1
+Content-Type: multipart/signed; micalg=pgp-sha512;
 	protocol="application/pgp-signature";
-	boundary="----enig2HDSSLPQRWWUXPNCGVRUR"
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic]
-X-Received-From: 217.11.62.50
+	boundary="----enig2GNLFNFLPDHMRNXPPIVMS"
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2a00:1450:4013:c00::232
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -37,92 +61,65 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 12 Nov 2013 10:26:24 -0000
+X-List-Received-Date: Tue, 12 Nov 2013 20:04:13 -0000
 
 This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
-------enig2HDSSLPQRWWUXPNCGVRUR
-Content-Type: multipart/mixed;
- boundary="------------030509070001050908050406"
-
-This is a multi-part message in MIME format.
---------------030509070001050908050406
+------enig2GNLFNFLPDHMRNXPPIVMS
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-Hi,
+Committed, thanks.
+On 12.11.2013 11:25, Lukas Schwaighofer wrote:
+> Hi,
+>=20
+> the initramfs protocol (see [1]) supports multiple concatenated archive=
+s.
+>=20
+> Because of grub2's implicit unzipping of gz-compressed multiboot
+> modules, a valid initramfs-file (e.g. in my case containing of two
+> concatenated gz-files) may be rendered unbootable.
+>=20
+> I have attached the trivial patch adding --nounzip to the the
+> appropriate module-directive when generating XEN boot entries. As this
+> resembles the behavior when booting without XEN (using the grub2
+> commands linux and initrd) more closely I don't expect any problems.
+>=20
+> I have reported this to the Debian bugtracker before [2] with no
+> response, but I suppose this is the correct point to report this issue.=
 
-the initramfs protocol (see [1]) supports multiple concatenated archives.=
-
-
-Because of grub2's implicit unzipping of gz-compressed multiboot
-modules, a valid initramfs-file (e.g. in my case containing of two
-concatenated gz-files) may be rendered unbootable.
-
-I have attached the trivial patch adding --nounzip to the the
-appropriate module-directive when generating XEN boot entries. As this
-resembles the behavior when booting without XEN (using the grub2
-commands linux and initrd) more closely I don't expect any problems.
-
-I have reported this to the Debian bugtracker before [2] with no
-response, but I suppose this is the correct point to report this issue.
-
-Thank you
-Lukas
-
-
-[1]
-https://www.kernel.org/doc/Documentation/early-userspace/buffer-format.tx=
-t
-[2] http://bugs.debian.org/cgi-bin/bugreport.cgi?bug=3D700197
-
-
---------------030509070001050908050406
-Content-Type: text/x-patch;
- name="xen_initrd_nounzip.patch"
-Content-Transfer-Encoding: quoted-printable
-Content-Disposition: attachment;
- filename="xen_initrd_nounzip.patch"
-
-diff --git a/util/grub.d/20_linux_xen.in b/util/grub.d/20_linux_xen.in
-index 4cf93d2..f12f059 100644
---- a/util/grub.d/20_linux_xen.in
-+++ b/util/grub.d/20_linux_xen.in
-@@ -135,7 +135,7 @@ EOF
-     message=3D"$(gettext_printf "Loading initial ramdisk ...")"
-     sed "s/^/$submenu_indentation/" << EOF
- 	echo	'$(echo "$message" | grub_quote)'
--	module	${rel_dirname}/${initrd}
-+	module	--nounzip   ${rel_dirname}/${initrd}
- EOF
-   fi
-   sed "s/^/$submenu_indentation/" << EOF
+>=20
+> Thank you
+> Lukas
+>=20
+>=20
+> [1]
+> https://www.kernel.org/doc/Documentation/early-userspace/buffer-format.=
+txt
+> [2] http://bugs.debian.org/cgi-bin/bugreport.cgi?bug=3D700197
+>=20
+>=20
+>=20
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+>=20
 
 
---------------030509070001050908050406--
 
-------enig2HDSSLPQRWWUXPNCGVRUR
+------enig2GNLFNFLPDHMRNXPPIVMS
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
-Version: GnuPG v2.0.20 (GNU/Linux)
+Version: GnuPG v1.4.15 (GNU/Linux)
 Comment: Using GnuPG with Icedove - http://www.enigmail.net/
 
-iQIcBAEBAgAGBQJSggI9AAoJEMqNQAGevU6Tq8AP/1Kv72/H5kzsTGcHMMQ7ut/o
-IdDemPqdMh5WbajA5z0TsIGb1crS8ATjSNWZbMiTGRquK0xlsTWsapxNaqqDQbT/
-oprMbiZyEf945TQO8nw6S+dCHE7V+m6chKtAcQzU+kJflHK938DlIaBZ0qow+3YV
-5woajv1IcaAJsvjChNslnDnUVVUBYJiDYSPt0Usc+Y3QaKBzMhxSYv2KcSMgDhut
-yBO4aX060mqLpGymtvJTC5eVLMXqK9PnGfIBUCVgDEBP99mjzZNw3De61GH252zf
-69nOibwJlMnekY/KcSjPhVfQwWZG2F/JHJ0PBVnFuMs/mS1x0Tod3F+fpUvSWcOH
-zA+LvNBm5BEkIGPKRT5hSmobCC6oEGgJw+/C7XWf3iSifmuU3S5lZ/dnl9a+7orG
-Irmm+/qj/jYpGfB0UtVZNpM7F1pOkA0EI/UeTT8ILbtkT710333DnVjarxGk+Aqy
-p9kS+zWbW1PKuaS3gVOMnmgal0r3Lg7ssuRGnA7VxeEYim3s+04gpEVM9g3OGb3W
-uN7nEzjK1jltT4qHhjAP4jv1cVi5fuW+Rfsa2MBFeC2WXPGO4eeRTxSVGXqnTlyV
-+2lrgzgfriWHfnbKm+++BGV8oPEjLRXZyoomTp7KdtMBKrKHVd7WiEL15VqkAjXf
-YhXPNWUOy3IqcBZA6Gbr
-=NM6Q
+iF4EAREKAAYFAlKCia4ACgkQmBXlbbo5nOtKWAEAiZ/es9dKFeUuKYWdjEmXQRoL
+L1TJi+mihNmUH6fo3yQA/j80paITzATnm7yc37rRIxU1Xze+14u1jhZgToDRacBO
+=Ytrc
 -----END PGP SIGNATURE-----
 
-------enig2HDSSLPQRWWUXPNCGVRUR--
+------enig2GNLFNFLPDHMRNXPPIVMS--
 
