@@ -1,54 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VgawT-0008OD-Tt
-	for mharc-grub-devel@gnu.org; Wed, 13 Nov 2013 08:57:13 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:41843)
+	id 1Vgb5D-00051p-56
+	for mharc-grub-devel@gnu.org; Wed, 13 Nov 2013 09:06:15 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:44031)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <konrad.wilk@oracle.com>) id 1VgawL-0008NQ-IK
-	for grub-devel@gnu.org; Wed, 13 Nov 2013 08:57:12 -0500
+	(envelope-from <phcoder@gmail.com>) id 1Vgb53-00051W-BM
+	for grub-devel@gnu.org; Wed, 13 Nov 2013 09:06:13 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <konrad.wilk@oracle.com>) id 1VgawD-0002jV-LN
-	for grub-devel@gnu.org; Wed, 13 Nov 2013 08:57:05 -0500
-Received: from userp1040.oracle.com ([156.151.31.81]:37134)
+	(envelope-from <phcoder@gmail.com>) id 1Vgb4u-0005hY-Kz
+	for grub-devel@gnu.org; Wed, 13 Nov 2013 09:06:05 -0500
+Received: from mail-ea0-x22c.google.com ([2a00:1450:4013:c01::22c]:58194)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <konrad.wilk@oracle.com>) id 1VgawD-0002jD-E7
-	for grub-devel@gnu.org; Wed, 13 Nov 2013 08:56:57 -0500
-Received: from ucsinet21.oracle.com (ucsinet21.oracle.com [156.151.31.93])
-	by userp1040.oracle.com (Sentrion-MTA-4.3.1/Sentrion-MTA-4.3.1) with
-	ESMTP id rADDur4f016407
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK);
-	Wed, 13 Nov 2013 13:56:54 GMT
-Received: from aserz7022.oracle.com (aserz7022.oracle.com [141.146.126.231])
-	by ucsinet21.oracle.com (8.14.4+Sun/8.14.4) with ESMTP id
-	rADDuqUT008552
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=NO);
-	Wed, 13 Nov 2013 13:56:53 GMT
-Received: from abhmp0004.oracle.com (abhmp0004.oracle.com [141.146.116.10])
-	by aserz7022.oracle.com (8.14.4+Sun/8.14.4) with ESMTP id
-	rADDuqjb025743; Wed, 13 Nov 2013 13:56:52 GMT
-Received: from phenom.dumpdata.com (/50.195.21.189)
-	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Wed, 13 Nov 2013 05:56:51 -0800
-Received: by phenom.dumpdata.com (Postfix, from userid 1000)
-	id E2C571BF4A4; Wed, 13 Nov 2013 08:56:50 -0500 (EST)
-Date: Wed, 13 Nov 2013 08:56:50 -0500
-From: Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>
-To: "Vladimir =?utf-8?Q?'=CF=86-coder=2Fphcoder'?= Serbinenko"
+	(envelope-from <phcoder@gmail.com>) id 1Vgb4u-0005hN-8h
+	for grub-devel@gnu.org; Wed, 13 Nov 2013 09:05:56 -0500
+Received: by mail-ea0-f172.google.com with SMTP id h11so223387eaj.3
+	for <grub-devel@gnu.org>; Wed, 13 Nov 2013 06:05:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type;
+	bh=rxErwR6WTbIxCA6AinhEaN7Kc4UqCfLB34690Y5LJsQ=;
+	b=UR9BBig3ndEeOAxUmnm50oLUY8rpca/bKWsKcvX0FZTA7Y9ORMk8SmjVvsDQVB5JKn
+	csMHPSWuWJxsv00s8xNVHBjsEk03ANCh+1u7chTpQTOmUeaAlIzS8hKN5bh+Njl/e2xx
+	wPjr+2WvjvylQS73ETl8rnZLAi09r74YqpeK67L6JdlZwJHdX5qH/iGmL9lwMGSX0+iR
+	rZw0CYWJkFRPI8AhFsxw3janrK88HEiYvcgroKElmXPlWj3CB/A6v1DV5V5+ghLatcw5
+	Ibuf55jaLfXxUtsm13tyUkIBU3Kd2HOWBaTtEXm/spcSbqgy5FoF4h8HkVf14RkxB63c
+	/cSQ==
+X-Received: by 10.14.208.200 with SMTP id q48mr17379094eeo.50.1384351554940;
+	Wed, 13 Nov 2013 06:05:54 -0800 (PST)
+Received: from [192.168.1.16] (31-249.1-85.cust.bluewin.ch. [85.1.249.31])
+	by mx.google.com with ESMTPSA id x4sm88353466eef.1.2013.11.13.06.05.53
+	for <grub-devel@gnu.org>
+	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
+	Wed, 13 Nov 2013 06:05:54 -0800 (PST)
+Message-ID: <52838740.1070009@gmail.com>
+Date: Wed, 13 Nov 2013 15:05:52 +0100
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
 	<phcoder@gmail.com>
-Subject: Re: [PATCH] remove dependency on /boot/config-* in grub.d/20_linux_xen
-Message-ID: <20131113135650.GA2647@phenom.dumpdata.com>
-References: <20130715180006.GA2433@phenom.dumpdata.com>
-	<527FEF3D.1050906@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:17.0) Gecko/20131005 Icedove/17.0.9
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <527FEF3D.1050906@gmail.com>
-User-Agent: Mutt/1.5.21 (2010-09-15)
-Content-Transfer-Encoding: quoted-printable
-X-Source-IP: ucsinet21.oracle.com [156.151.31.93]
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
-X-Received-From: 156.151.31.81
-Cc: The development of GNU GRUB <grub-devel@gnu.org>,
-	xen-devel@lists.xensource.com
+To: grub-devel@gnu.org
+Subject: Re: Division clash between core and libgcc on ARM
+References: <20131113134253.GL16147@riva.ucam.org>
+In-Reply-To: <20131113134253.GL16147@riva.ucam.org>
+X-Enigmail-Version: 1.5.1
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="----enig2RVUQJHEGSWMPKGHVTHWM"
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2a00:1450:4013:c01::22c
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -61,68 +61,118 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 13 Nov 2013 13:57:12 -0000
+X-List-Received-Date: Wed, 13 Nov 2013 14:06:13 -0000
 
-On Sun, Nov 10, 2013 at 09:40:29PM +0100, Vladimir '=CF=86-coder/phcoder'=
- Serbinenko wrote:
-> On 15.07.2013 20:00, Konrad Rzeszutek Wilk wrote:
-> > Hey,
-> >=20
-> > There is a discussion on the linux-kernel mailing list in which the
-> > Linus states that "if you depend on any config file, you're broken
-> > by definition" (https://lkml.org/lkml/2013/7/15/368).
-> >=20
-> Please try my grub_file branch:
-> http://git.savannah.gnu.org/cgit/grub.git/log/?h=3Dphcoder/grub_file
-> It should do what you want.
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+------enig2RVUQJHEGSWMPKGHVTHWM
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+On 13.11.2013 14:42, Colin Watson wrote:
+>   ./configure --build=3Dx86_64-linux-gnu --host=3Darm-linux-gnueabihf -=
+-target=3Darm-linux-gnueabihf --with-platform=3Duboot
+>=20
+> This fails with:
+>=20
+>   arm-linux-gnueabihf-gcc -Wall -W -Wshadow -Wold-style-definition -Wpo=
+inter-arith -Wundef -Wextra -Wattributes -Wchar-subscripts -Wcomment -Wde=
+precated-declarations -Wdisabled-optimization -Wdiv-by-zero -Wendif-label=
+s -Wfloat-equal -Wformat-extra-args -Wformat-security -Wformat-y2k -Wimpl=
+icit -Wimplicit-function-declaration -Wimplicit-int -Winit-self -Wint-to-=
+pointer-cast -Winvalid-pch -Wmain -Wmissing-braces -Wmissing-field-initia=
+lizers -Wmissing-format-attribute -Wmultichar -Wnonnull -Woverflow -Wpare=
+ntheses -Wpointer-arith -Wpointer-to-int-cast -Wreturn-type -Wsequence-po=
+int -Wshadow -Wsign-compare -Wstrict-aliasing -Wswitch -Wtrigraphs -Wunde=
+f -Wunknown-pragmas -Wunused -Wunused-function -Wunused-label -Wunused-pa=
+rameter -Wunused-value  -Wunused-variable -Wvariadic-macros -Wvolatile-re=
+gister-var -Wwrite-strings -Wnested-externs -Wstrict-prototypes -Wpointer=
+-sign -Wcast-align -Werror -Wno-undef -Wno-sign-compare -Wno-unused -Wno-=
+unused-parameter -Wno-redundant-decls -Wno-unreach
+able-code -Wno-conversion -Wno-old-style-definition       -o grub-script-=
+check util/grub_script_check-grub-script-check.o grub-core/kern/emu/grub_=
+script_check-argp_common.o grub-core/osdep/grub_script_check-init.o  libg=
+rubmods.a libgrubgcry.a libgrubkern.a grub-core/gnulib/libgnu.a
+>   arm-linux-gnueabihf-gcc -Wall -W -Wshadow -Wold-style-definition -Wpo=
+inter-arith -Wundef -Wextra -Wattributes -Wchar-subscripts -Wcomment -Wde=
+precated-declarations -Wdisabled-optimization -Wdiv-by-zero -Wendif-label=
+s -Wfloat-equal -Wformat-extra-args -Wformat-security -Wformat-y2k -Wimpl=
+icit -Wimplicit-function-declaration -Wimplicit-int -Winit-self -Wint-to-=
+pointer-cast -Winvalid-pch -Wmain -Wmissing-braces -Wmissing-field-initia=
+lizers -Wmissing-format-attribute -Wmultichar -Wnonnull -Woverflow -Wpare=
+ntheses -Wpointer-arith -Wpointer-to-int-cast -Wreturn-type -Wsequence-po=
+int -Wshadow -Wsign-compare -Wstrict-aliasing -Wswitch -Wtrigraphs -Wunde=
+f -Wunknown-pragmas -Wunused -Wunused-function -Wunused-label -Wunused-pa=
+rameter -Wunused-value  -Wunused-variable -Wvariadic-macros -Wvolatile-re=
+gister-var -Wwrite-strings -Wnested-externs -Wstrict-prototypes -Wpointer=
+-sign -Wcast-align -Werror -Wno-undef -Wno-sign-compare -Wno-unused -Wno-=
+unused-parameter -Wno-redundant-decls -Wno-unreach
+able-code -Wno-conversion -Wno-old-style-definition       -o grub-editenv=
+ util/grub_editenv-grub-editenv.o util/grub_editenv-editenv.o grub-core/o=
+sdep/grub_editenv-init.o  libgrubmods.a libgrubgcry.a libgrubkern.a grub-=
+core/gnulib/libgnu.a
+>   /usr/lib/gcc-cross/arm-linux-gnueabihf/4.8/libgcc.a(_udivsi3.o): In f=
+unction `__aeabi_uidiv':
+>   (.text+0x0): multiple definition of `__udivsi3'
+>   libgrubkern.a(libgrubkern_a-misc.o):misc.c:(.text+0xa3c): first defin=
+ed here
+>   /usr/lib/gcc-cross/arm-linux-gnueabihf/4.8/libgcc.a(_udivsi3.o): In f=
+unction `__aeabi_uidiv':
+>   (.text+0x0): multiple definition of `__aeabi_uidiv'
+>   libgrubkern.a(libgrubkern_a-misc.o):misc.c:(.text+0xa3c): first defin=
+ed here
+>   collect2: error: ld returned 1 exit status
+>=20
+> I don't think we should redirect divisions when building userspace
+> utilities; it would be simpler to just let libgcc handle them in those
+> cases.  How does this look?
+>=20
+good
+go ahead
+>         * grub-core/kern/misc.c: Don't redirect divisions in the
+>         GRUB_UTIL case.
+>=20
+> diff --git a/grub-core/kern/misc.c b/grub-core/kern/misc.c
+> index 8b771a5..194e770 100644
+> --- a/grub-core/kern/misc.c
+> +++ b/grub-core/kern/misc.c
+> @@ -596,6 +596,8 @@ grub_divmod64 (grub_uint64_t n, grub_uint64_t d, gr=
+ub_uint64_t *r)
+>    return q;
+>  }
+> =20
+> +#ifndef GRUB_UTIL
+> +
+>  #if defined (__arm__)
+> =20
+>  grub_uint32_t
+> @@ -639,6 +641,8 @@ __umoddi3 (grub_uint64_t a, grub_uint64_t b)
+> =20
+>  #endif
+> =20
+> +#endif /* GRUB_UTIL */
+> +
+>  /* Convert a long long value to a string. This function avoids 64-bit
+>     modular arithmetic or divisions.  */
+>  static char *
+>=20
+> Thanks,
 >=20
 
-Oddly I get this after I installed it.
 
-/sbin/grub-probe: error: failed to get canonical path of `'.
 
-And I kind of fixed it by removing the 'set -e' at the start
-of the file.
+------enig2RVUQJHEGSWMPKGHVTHWM
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
 
-After that, and with me removing the /boot/config-3.12.0 file
-it generates an proper entry in grub.cfg for the Xen payload!
-Yeey!
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.15 (GNU/Linux)
+Comment: Using GnuPG with Icedove - http://www.enigmail.net/
 
-The other thing I saw was that the 'root' option for Linux
-ended up being 'root=3D' instead of the 'root=3DUUID=3Dblabla'.
+iF4EAREKAAYFAlKDh0AACgkQmBXlbbo5nOusMQD/dKnAmJNZvR3oUfko8lTchWs8
+d1o4wGdqEsQ88qj2ziAA/RhRq/7dKV7XAc+R3nL9TmWrgAoI4wDkNWi/xkMhjeoo
+=2jDU
+-----END PGP SIGNATURE-----
 
-See here:
-
-if [ x"$grub_platform" !=3D xxen \(  x"$grub_cpu" =3D xi386 -o x"$grub_cp=
-u" =3D xx86_64 -o x"$grub_platform" =3D x \) ]; then
-menuentry 'Fedora GNU/Linux, with Xen hypervisor' --class fedora --class =
-gnu-linux --class gnu --class os --class xen $menuentry_id_option 'xen-gn=
-ulinux-simple-' {
-	insmod part_msdos=20
-	insmod ext2
-	set root=3D'hd0,msdos1'
-	if [ x$feature_platform_search_hint =3D xy ]; then
-	  search --no-floppy --fs-uuid --set=3Droot --hint-bios=3Dhd0,msdos1 --h=
-int-efi=3Dhd0,msdos1 --hint-baremetal=3Dahci0,msdos1  760e0266-1a60-4621-=
-b332-0788cf687e33
-	else
-	  search --no-floppy --fs-uuid --set=3Droot 760e0266-1a60-4621-b332-0788=
-cf687e33
-	fi
-	echo	'Loading Xen xen ...'
-        if [ "$grub_platform" =3D "pc" -o "$grub_platform" =3D "" ]; then
-            xen_rm_opts=3D
-        else
-            xen_rm_opts=3D"no-real-mode edd=3Doff"
-        fi
-	multiboot	/xen.gz placeholder guest_loglvl=3Dall com1=3D115200,8n1 conso=
-le=3Dcom1,vga loglvl=3Dall iommu=3Dno-amd-iommu-perdev-intremap,verbose,d=
-ebug,no-intremap  ${xen_rm_opts}
-	echo	'Loading Linux 3.12.0 ...'
-	module	/vmlinuz-3.12.0 placeholder root=3D ro rd.md=3D0 rd.lvm=3D0 rd.dm=
-=3D0 rd.luks=3D0  loglevel=3D8 radeon.modeset=3D0 xen-pciback.hide=3D(05:=
-00.*) console=3Dhvc0=20
-	echo	'Loading initial ramdisk ...'
-	module	/initramfs-3.12.0.img
-}
+------enig2RVUQJHEGSWMPKGHVTHWM--
 
