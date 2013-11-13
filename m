@@ -1,37 +1,36 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VgQAA-0000Cg-5u
-	for mharc-grub-devel@gnu.org; Tue, 12 Nov 2013 21:26:38 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:39536)
+	id 1VgQAM-0000OE-Et
+	for mharc-grub-devel@gnu.org; Tue, 12 Nov 2013 21:26:50 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:39616)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <josh@joshtriplett.org>) id 1VgQA1-0008VG-Gl
-	for grub-devel@gnu.org; Tue, 12 Nov 2013 21:26:36 -0500
+	(envelope-from <josh@joshtriplett.org>) id 1VgQAD-0000FG-Na
+	for grub-devel@gnu.org; Tue, 12 Nov 2013 21:26:48 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <josh@joshtriplett.org>) id 1VgQ9u-0005C3-JB
-	for grub-devel@gnu.org; Tue, 12 Nov 2013 21:26:29 -0500
-Received: from relay3-d.mail.gandi.net ([217.70.183.195]:51110)
+	(envelope-from <josh@joshtriplett.org>) id 1VgQA5-0005KP-3p
+	for grub-devel@gnu.org; Tue, 12 Nov 2013 21:26:41 -0500
+Received: from relay3-d.mail.gandi.net ([217.70.183.195]:55968)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <josh@joshtriplett.org>) id 1VgQ9u-0005By-DC
-	for grub-devel@gnu.org; Tue, 12 Nov 2013 21:26:22 -0500
+	(envelope-from <josh@joshtriplett.org>) id 1VgQA4-0005KC-RA
+	for grub-devel@gnu.org; Tue, 12 Nov 2013 21:26:32 -0500
 Received: from mfilter23-d.gandi.net (mfilter23-d.gandi.net [217.70.178.151])
-	by relay3-d.mail.gandi.net (Postfix) with ESMTP id 8315DA80B5
-	for <grub-devel@gnu.org>; Wed, 13 Nov 2013 03:26:21 +0100 (CET)
+	by relay3-d.mail.gandi.net (Postfix) with ESMTP id C2428A80B0
+	for <grub-devel@gnu.org>; Wed, 13 Nov 2013 03:26:31 +0100 (CET)
 X-Virus-Scanned: Debian amavisd-new at mfilter23-d.gandi.net
 Received: from relay3-d.mail.gandi.net ([217.70.183.195])
 	by mfilter23-d.gandi.net (mfilter23-d.gandi.net [10.0.15.180])
 	(amavisd-new, port 10024)
-	with ESMTP id qiz0DzV2lV9D for <grub-devel@gnu.org>;
-	Wed, 13 Nov 2013 03:26:19 +0100 (CET)
+	with ESMTP id kik36yJCgjmU for <grub-devel@gnu.org>;
+	Wed, 13 Nov 2013 03:26:30 +0100 (CET)
 X-Originating-IP: 50.43.14.201
 Received: from leaf (static-50-43-14-201.bvtn.or.frontiernet.net
 	[50.43.14.201]) (Authenticated sender: josh@joshtriplett.org)
-	by relay3-d.mail.gandi.net (Postfix) with ESMTPSA id 3B4E4A808E
-	for <grub-devel@gnu.org>; Wed, 13 Nov 2013 03:26:19 +0100 (CET)
-Date: Tue, 12 Nov 2013 18:26:17 -0800
+	by relay3-d.mail.gandi.net (Postfix) with ESMTPSA id 5D342A808E
+	for <grub-devel@gnu.org>; Wed, 13 Nov 2013 03:26:29 +0100 (CET)
+Date: Tue, 12 Nov 2013 18:26:27 -0800
 From: Josh Triplett <josh@joshtriplett.org>
 To: grub-devel@gnu.org
-Subject: [PATCH 1/4] efi: Fix firmware memory allocation to round to 4k
-	pages, not 1k
-Message-ID: <51f0dbdee359e22f3164b70e61ab5f274cc50746.1384309081.git.josh@joshtriplett.org>
+Subject: [PATCH 2/4] efi: Fix requests to allocate GRUB_MEMORY_AVAILABLE
+Message-ID: <04626043f86011c00505e719d84d40ef155ce312.1384309081.git.josh@joshtriplett.org>
 References: <cover.1384309081.git.josh@joshtriplett.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
@@ -52,48 +51,41 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 13 Nov 2013 02:26:36 -0000
+X-List-Received-Date: Wed, 13 Nov 2013 02:26:48 -0000
 
-EFI memory allocation operates in 4k pages, but the firmware memory
-allocator used 0x3ff in several places rather than 0xfff.
+EFI firmware refuses to allocate memory of type
+GRUB_EFI_CONVENTIONAL_MEMORY, because that indicates a block of
+available memory that other allocations (or the OS) would then step on.
+Map GRUB_MEMORY_AVAILABLE to GRUB_EFI_LOADER_CODE instead.
 ---
 
 ChangeLog entry:
 
 2013-11-13  Josh Triplett  <josh@joshtriplett.org>
 
-	* grub-core/mmap/efi/mmap.c (grub_mmap_register): Round up/down to
-	  4k page boundaries as expected by firmware rather than 1k
-	  boundaries.
-	  (grub_mmap_malign_and_register): Likewise.
+	* grub-core/mmap/efi/mmap.c (make_efi_memtype): Map
+	  GRUB_MEMORY_AVAILABLE to GRUB_EFI_LOADER_CODE rather than
+	  GRUB_EFI_CONVENTIONAL_MEMORY.  EFI firmware refuses to allocate
+	  memory of type GRUB_EFI_CONVENTIONAL_MEMORY, because that
+	  indicates a block of available memory that other allocations (or
+	  the OS) would then step on.
 
- grub-core/mmap/efi/mmap.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ grub-core/mmap/efi/mmap.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/grub-core/mmap/efi/mmap.c b/grub-core/mmap/efi/mmap.c
-index 4f17c8b..a77efe8 100644
+index a77efe8..e6cd185 100644
 --- a/grub-core/mmap/efi/mmap.c
 +++ b/grub-core/mmap/efi/mmap.c
-@@ -184,8 +184,8 @@ grub_mmap_register (grub_uint64_t start, grub_uint64_t size, int type)
-     return 0;
+@@ -146,7 +146,7 @@ make_efi_memtype (int type)
+       return GRUB_EFI_UNUSABLE_MEMORY;
  
-   b = grub_efi_system_table->boot_services;
--  address = start & (~0x3ffULL);
--  pages = (end - address  + 0x3ff) >> 12;
-+  address = start & (~0xfffULL);
-+  pages = (end - address + 0xfff) >> 12;
-   status = efi_call_2 (b->free_pages, address, pages);
-   if (status != GRUB_EFI_SUCCESS && status != GRUB_EFI_NOT_FOUND)
-     {
-@@ -263,7 +263,7 @@ grub_mmap_malign_and_register (grub_uint64_t align __attribute__ ((unused)),
-   atype = GRUB_EFI_ALLOCATE_ANY_PAGES;
- #endif
+     case GRUB_MEMORY_AVAILABLE:
+-      return GRUB_EFI_CONVENTIONAL_MEMORY;
++      return GRUB_EFI_LOADER_CODE;
  
--  pages = (size + 0x3ff) >> 12;
-+  pages = (size + 0xfff) >> 12;
-   status = efi_call_4 (b->allocate_pages, atype,
- 		       make_efi_memtype (type), pages, &address);
-   if (status != GRUB_EFI_SUCCESS)
+     case GRUB_MEMORY_ACPI:
+       return GRUB_EFI_ACPI_RECLAIM_MEMORY;
 -- 
 1.8.4.3
 
