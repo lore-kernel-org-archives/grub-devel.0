@@ -1,44 +1,50 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VgdRP-0002mz-6S
-	for mharc-grub-devel@gnu.org; Wed, 13 Nov 2013 11:37:19 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:53257)
+	id 1VgeRj-0000Df-CG
+	for mharc-grub-devel@gnu.org; Wed, 13 Nov 2013 12:41:43 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:44656)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <Ian.Campbell@citrix.com>) id 1VgdRH-0002km-Qb
-	for grub-devel@gnu.org; Wed, 13 Nov 2013 11:37:16 -0500
+	(envelope-from <leif.lindholm@linaro.org>) id 1VgeRc-0000DQ-Px
+	for grub-devel@gnu.org; Wed, 13 Nov 2013 12:41:42 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <Ian.Campbell@citrix.com>) id 1VgdRC-000374-R7
-	for grub-devel@gnu.org; Wed, 13 Nov 2013 11:37:11 -0500
-Received: from smtp.citrix.com ([66.165.176.89]:24018)
+	(envelope-from <leif.lindholm@linaro.org>) id 1VgeRV-0005JZ-CN
+	for grub-devel@gnu.org; Wed, 13 Nov 2013 12:41:36 -0500
+Received: from mail-we0-f178.google.com ([74.125.82.178]:48733)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <Ian.Campbell@citrix.com>) id 1VgdRC-00036C-Km
-	for grub-devel@gnu.org; Wed, 13 Nov 2013 11:37:06 -0500
-X-IronPort-AV: E=Sophos;i="4.93,693,1378857600"; d="scan'208";a="74102996"
-Received: from accessns.citrite.net (HELO FTLPEX01CL03.citrite.net)
-	([10.9.154.239])
-	by FTLPIPO01.CITRIX.COM with ESMTP; 13 Nov 2013 16:37:04 +0000
-Received: from [10.80.2.80] (10.80.2.80) by FTLPEX01CL03.citrite.net
-	(10.13.107.80) with Microsoft SMTP Server id 14.2.342.4;
-	Wed, 13 Nov 2013 11:37:03 -0500
-Message-ID: <1384360619.29080.0.camel@kazak.uk.xensource.com>
-Subject: Re: [Xen-devel] pvgrub2 is merged
-From: Ian Campbell <Ian.Campbell@citrix.com>
-To: Vladimir =?UTF-8?Q?=27=CF=86-coder/phcoder=27?= Serbinenko
-	<phcoder@gmail.com>
-Date: Wed, 13 Nov 2013 16:36:59 +0000
-In-Reply-To: <527EA084.6000706@gmail.com>
-References: <527EA084.6000706@gmail.com>
-Organization: Citrix Systems, Inc.
-Content-Type: text/plain; charset="UTF-8"
-X-Mailer: Evolution 3.4.4-3 
+	(envelope-from <leif.lindholm@linaro.org>) id 1VgeRV-0005JO-6X
+	for grub-devel@gnu.org; Wed, 13 Nov 2013 12:41:29 -0500
+Received: by mail-we0-f178.google.com with SMTP id u57so274830wes.23
+	for <grub-devel@gnu.org>; Wed, 13 Nov 2013 09:41:28 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20130820;
+	h=x-gm-message-state:date:from:to:subject:message-id:mime-version
+	:content-type:content-disposition:user-agent;
+	bh=CzW0KeKNUG3LwzSwa04jclE/y50sV3Z6+Zorn//keFw=;
+	b=SD73h1hFQX0mpEGGPs/Zy+f6wr231i4GoAxPb9cLaS957cMjJnZSyUwWkMUFuPbprz
+	smJmrRV/LpazbPRvCYPJMVBE6ABIfpIirqIvu66eUqJbDhjj+kwRkSxWbGU/XiG/uLtz
+	WZvad2EK5L//B7gilAFzP281s7o9pgIGUVD1zA+rWKO61Uc3MhSMw4L2dp4DXS87lU/n
+	vnJTIudmTyatTndkz6YR6zhyR3GzMz2qsJG1SObbG53zrJNniKAMxzU0+VNcUaXLdLBs
+	bk6Jgd0UiHCAW+jdDIQVxMRVcjJd1U/VdA8RSZwbYfAzlIOxGY2hwu8NyxX5YslqP2dH
+	sNvQ==
+X-Gm-Message-State: ALoCoQmbZXRZ1UQ+XRrffMJbn4BgLC0Kv78/4qm1nhsJfPBezFoasmPcZnk8xmLhbAkwqUiEqodI
+X-Received: by 10.180.83.228 with SMTP id t4mr21574037wiy.12.1384364488155;
+	Wed, 13 Nov 2013 09:41:28 -0800 (PST)
+Received: from rocoto.smurfnet.nu ([2001:4b98:dc0:41:216:3eff:fea7:75f3])
+	by mx.google.com with ESMTPSA id
+	ll10sm57689872wic.9.2013.11.13.09.41.26 for <grub-devel@gnu.org>
+	(version=TLSv1.2 cipher=RC4-SHA bits=128/128);
+	Wed, 13 Nov 2013 09:41:27 -0800 (PST)
+Date: Wed, 13 Nov 2013 18:41:40 +0100
+From: Leif Lindholm <leif.lindholm@linaro.org>
+To: grub-devel@gnu.org
+Subject: .gitignore additions?
+Message-ID: <20131113174140.GB12459@rocoto.smurfnet.nu>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Originating-IP: [10.80.2.80]
-X-DLP: MIA2
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 66.165.176.89
-Cc: The development of GRUB 2 <grub-devel@gnu.org>,
-	"xen-devel@lists.xen.org" <xen-devel@lists.xen.org>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/1.5.21 (2010-09-15)
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+	[fuzzy]
+X-Received-From: 74.125.82.178
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -51,23 +57,41 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 13 Nov 2013 16:37:16 -0000
+X-List-Received-Date: Wed, 13 Nov 2013 17:41:42 -0000
 
-On Sat, 2013-11-09 at 21:52 +0100, Vladimir 'φ-coder/phcoder' Serbinenko
-wrote:
-> Hello, all. pvgrub2 has just became part of upstream grub as ports i386-xen and x86_64-xen.
-> http://git.savannah.gnu.org/cgit/grub.git
+Hi there,
 
-I was just talking to some folks here and we thought this might make an
-interesting topic for a talk at fosdem e.g. in the virt and iaas room.
-http://lists.xen.org/archives/html/xen-devel/2013-10/msg01824.html
-http://www.xenproject.org/about/events/viewevent/74-fosdem-2014-virtualization-and-iaas-devroom.html
+Since the migration to git, I end up with a lot of untracked files after
+a build. The below gets rid of them:
 
-I guess you have some interesting war stories from doing a pv port and
-all the kexec/launching stuff?
+diff --git a/.gitignore b/.gitignore
+index e7251ff..1985a6e 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -127,6 +127,7 @@ mod-*.c
+ missing
+ netboot_test
+ *.o
++*.a
+ ohci_test
+ partmap_test
+ pata_test
+@@ -161,10 +162,10 @@ depcomp
+ mdate-sh
+ texinfo.tex
+ grub-core/lib/libgcrypt-grub
+-**/.deps
+-**/.deps-util
+-**/.deps-core
+-**/.dirstamp
++.deps
++.deps-util
++.deps-core
++.dirstamp
+ Makefile.util.am
+ contrib
+ grub-core/bootinfo.txt
 
-Ian.
-
-
-
+/
+    Leif
 
