@@ -1,45 +1,55 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VgwqX-0007FX-VQ
-	for mharc-grub-devel@gnu.org; Thu, 14 Nov 2013 08:20:33 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:40096)
+	id 1VgxZL-0006H2-Jb
+	for mharc-grub-devel@gnu.org; Thu, 14 Nov 2013 09:06:51 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:49783)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <mikko.rantalainen@peda.net>) id 1VgwqR-0007Cj-AX
-	for grub-devel@gnu.org; Thu, 14 Nov 2013 08:20:32 -0500
+	(envelope-from <phcoder@gmail.com>) id 1VgxZB-00067H-VU
+	for grub-devel@gnu.org; Thu, 14 Nov 2013 09:06:48 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <mikko.rantalainen@peda.net>) id 1VgwqI-00047R-MC
-	for grub-devel@gnu.org; Thu, 14 Nov 2013 08:20:27 -0500
-Received: from posti8.jyu.fi ([130.234.5.35]:37720)
+	(envelope-from <phcoder@gmail.com>) id 1VgxZ5-0001Ix-Ce
+	for grub-devel@gnu.org; Thu, 14 Nov 2013 09:06:41 -0500
+Received: from mail-wg0-x22a.google.com ([2a00:1450:400c:c00::22a]:51427)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <mikko.rantalainen@peda.net>) id 1VgwqI-00046z-BI
-	for grub-devel@gnu.org; Thu, 14 Nov 2013 08:20:18 -0500
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by posti8.jyu.fi (8.13.8/8.13.8) with ESMTP id rAEDKEwS015902;
-	Thu, 14 Nov 2013 15:20:14 +0200
-X-Virus-Scanned: amavisd-new at cc.jyu.fi
-Received: from posti8.jyu.fi ([127.0.0.1])
-	by localhost (posti8.jyu.fi [127.0.0.1]) (amavisd-new, port 10024)
-	with ESMTP id z7oGVzjnswuG; Thu, 14 Nov 2013 15:20:11 +0200 (EET)
-Received: from [130.234.78.125] (semyol-329-b.ktl.jyu.fi [130.234.78.125])
-	(authenticated bits=0)
-	by posti8.jyu.fi (8.13.8/8.13.8) with ESMTP id rAEDKAvY015897
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=NO);
-	Thu, 14 Nov 2013 15:20:11 +0200
-Message-ID: <5284CE0A.6090703@peda.net>
-Date: Thu, 14 Nov 2013 15:20:10 +0200
-From: Mikko Rantalainen <mikko.rantalainen@peda.net>
+	(envelope-from <phcoder@gmail.com>) id 1VgxZ5-0001Is-5M
+	for grub-devel@gnu.org; Thu, 14 Nov 2013 09:06:35 -0500
+Received: by mail-wg0-f42.google.com with SMTP id k14so739802wgh.5
+	for <grub-devel@gnu.org>; Thu, 14 Nov 2013 06:06:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type;
+	bh=dP4fgCYumdUYQMVYDpHHuDsSRmjIp7t94QvJxuQhKTw=;
+	b=BVwl2cPzipdE9F2yFoJrelWKU2kFMzDogDwR74SkjMAhNFm3RArg9mMlTdj5Hit5xc
+	PqnikgINd2c64Eihckh4yQ1vkE6vZdzLzwpq0T+IjHnAksFeT0jMB4M1bD68+N26hPmM
+	37V3R8Ultz8i/JDlgKfHCHc4t98pNNOmuXiBEkfdyrkfMet0+vGyOP6Cl+QipTlKKb/W
+	fy7JhTgtrMhL6ZjriO09PicuIQZYzq0BgiWWkNzy/ymfBWvIAQQOQM/82IMvaC6dfYjS
+	4kY6g489MHZ91f2qfUH9KwbX70qAEZSutednQZOpKovqS3KOYdfcg/LUW1DcaxnCFDjc
+	Xdew==
+X-Received: by 10.194.216.38 with SMTP id on6mr2088068wjc.14.1384437994235;
+	Thu, 14 Nov 2013 06:06:34 -0800 (PST)
+Received: from [192.168.42.82] (166-236.197-178.cust.bluewin.ch.
+	[178.197.236.166])
+	by mx.google.com with ESMTPSA id ey4sm7198337wic.11.2013.11.14.06.06.30
+	for <grub-devel@gnu.org>
+	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
+	Thu, 14 Nov 2013 06:06:33 -0800 (PST)
+Message-ID: <5284D8E1.3000504@gmail.com>
+Date: Thu, 14 Nov 2013 15:06:25 +0100
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
 User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:24.0) Gecko/20100101 Thunderbird/24.1.0
+	rv:17.0) Gecko/20131005 Icedove/17.0.9
 MIME-Version: 1.0
 To: grub-devel@gnu.org
-Subject: Re: GIT workflow
-References: <527FBC01.5010509@gmail.com>
-In-Reply-To: <527FBC01.5010509@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: quoted-printable
-X-MIME-Autoconverted: from 8bit to quoted-printable by posti8.jyu.fi id
-	rAEDKEwS015902
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6.x
-X-Received-From: 130.234.5.35
+Subject: Re: [RFC] New port to arm64-efi
+References: <1384432539-7696-1-git-send-email-leif.lindholm@linaro.org>
+In-Reply-To: <1384432539-7696-1-git-send-email-leif.lindholm@linaro.org>
+X-Enigmail-Version: 1.5.1
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="----enig2POLXRQGCFCFWMFHAPDWF"
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2a00:1450:400c:c00::22a
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -52,49 +62,88 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 14 Nov 2013 13:20:32 -0000
+X-List-Received-Date: Thu, 14 Nov 2013 14:06:48 -0000
 
-Vladimir '=CF=86-coder/phcoder' Serbinenko, 2013-11-10 19:01 (Europe/Hels=
-inki):
-> Hello, all. We've switched to git some time ago, now we should have som=
-e
-> kind of workflow documents. In particular I think of following points:
-> - Developpers with commit access can create branches as they see fit as
-> long as it's prefixed by their name and they don't do sth nasty like
-> storing binary or unrelated files.
-> - When committing bigger work should we merge or squash? I think that
-> squash should be possible if developper desires. Is there any reason to
-> use merges?
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+------enig2POLXRQGCFCFWMFHAPDWF
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-Squashed merge is identical to rebase && merge --no-ff except for the=20
-detail that squashing loses any meaningful history for the patch series.=20
-I'd seriously suggest rebase followed by merge --no-ff over squashed=20
-merges. The only exception is the case where commits in the original=20
-work are not logical patches but instead random snapshots of the=20
-directory tree during development of the patch. In that case, squashing=20
-the patch series loses no valuable information.
+Good work. Few minor problems:
+On 14.11.2013 13:35, Leif Lindholm wrote:
+> +
+> +  grub_arch_sync_caches_real (address, len);
+Why not do alignment here? You could align for both dcache and icache,
+this simplifies asm part and makes it a bit more robust.
+> +  grub_uint32_t insword, insmask;
+> +  grub_ssize_t offset, offset_low, offset_high;
+> +
+> +  insword =3D grub_le_to_cpu32 (*place);
+> +  insmask =3D 0xfc000000;
+> +
+> +  offset_low =3D -(1 << 27);
+> +  offset_high =3D (1 << 27) - 1;
+> +
+Should be declared as const.
 
-The reason to keep patch series: git bisect
+> +int grub_setjmp (grub_jmp_buf env) __attribute__ ((returns_twice));
+We have a macro for returns_twice.
+> +/* Unaligned accesses only supported if MMU enabled */
+> +#define GRUB_HAVE_UNALIGNED_ACCESS 1
+> +
+Feels like it shouldn't be defined:
+#undef GRUB_HAVE_UNALIGNED_ACCESS
+Not defining those does no harm unless there is some weird unaligned devi=
+ce.
+> diff --git a/util/grub-install.in b/util/grub-install.in
+> index 4cddf5e..a882acf 100644
+> --- a/util/grub-install.in
+> +++ b/util/grub-install.in
+> @@ -280,6 +280,8 @@ if [ x$source_directory =3D x ]; then
+>  		;;
+>  	    x"arm"*)
+>  		target=3D"arm-uboot";;
+> +	    x"aarch64"*)
+> +		target=3D"arm64-efi";;
+>  	    *)
+>  		gettext "Unable to determine your platform. Use --target." ;
+>  		echo	;;
+> @@ -434,6 +436,8 @@ if [ x"$grub_modinfo_platform" =3D xefi ]; then
+>  		    efi_file=3DBOOTIA64.EFI ;;
+>  		arm)
+>  		    efi_file=3DBOOTARM.EFI ;;
+> +		arm64)
+> +		    efi_file=3DBOOTAARCH64.EFI ;;
+>  	    esac
+>  	else
+>  	    # It is convenient for each architecture to have a different
+> @@ -450,6 +454,8 @@ if [ x"$grub_modinfo_platform" =3D xefi ]; then
+>  		    efi_file=3Dgrubia64.efi ;;
+>  		arm)
+>  		    efi_file=3Dgrubarm.efi ;;
+> +		arm64)
+> +		    efi_file=3Dgrubarm64.efi ;;
+>  		*)
+>  		    efi_file=3Dgrub.efi ;;
+>  	    esac
+I'l need to merge those into install_c. Will you be available to test it?=
 
-> - Which commits should we sign? All? Some? Official releases?
 
-Depends on what you mean by "sign". If you mean
 
-   Signed-off-by: A U Thor <a.u.thor@example.com>
 
-that's the "Developer Certificate Of Origin":
-http://elinux.org/Developer_Certificate_Of_Origin
+------enig2POLXRQGCFCFWMFHAPDWF
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
 
-Other projects (e.g Grub) can decide their own policy for such metadata.=20
-Additional info is available at=20
-http://stackoverflow.com/questions/1962094/what-is-the-sign-off-feature-i=
-n-git-for
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.15 (GNU/Linux)
+Comment: Using GnuPG with Icedove - http://www.enigmail.net/
 
-If you mean digitally signed, the correct method is to use signed tags=20
-for all the releases meant for non-developers. See "git help tag" and=20
-look for "--sign".
+iF4EAREKAAYFAlKE2OEACgkQmBXlbbo5nOtcrAEAnn22EfGF4++zg0qxAmgWVddO
+K2y0xt0fnZdWY3QXTtsA/1yUnvghzfIAD0NgwaCx19TF4O880MknbUHdjelf8ZOd
+=ZWTz
+-----END PGP SIGNATURE-----
 
---=20
-Mikko
-
+------enig2POLXRQGCFCFWMFHAPDWF--
 
