@@ -1,49 +1,59 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VgsQL-0002Kq-4e
-	for mharc-grub-devel@gnu.org; Thu, 14 Nov 2013 03:37:13 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:39405)
+	id 1VguQy-0002yl-Dp
+	for mharc-grub-devel@gnu.org; Thu, 14 Nov 2013 05:46:00 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:39132)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <Ian.Campbell@citrix.com>) id 1VgsQF-0002KI-8C
-	for grub-devel@gnu.org; Thu, 14 Nov 2013 03:37:11 -0500
+	(envelope-from <leif.lindholm@linaro.org>) id 1VguQq-0002yZ-Fl
+	for grub-devel@gnu.org; Thu, 14 Nov 2013 05:45:58 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <Ian.Campbell@citrix.com>) id 1VgsQA-0002Km-UX
-	for grub-devel@gnu.org; Thu, 14 Nov 2013 03:37:07 -0500
-Received: from smtp02.citrix.com ([66.165.176.63]:19609)
+	(envelope-from <leif.lindholm@linaro.org>) id 1VguQh-0007wg-CG
+	for grub-devel@gnu.org; Thu, 14 Nov 2013 05:45:52 -0500
+Received: from mail-wi0-f179.google.com ([209.85.212.179]:33709)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <Ian.Campbell@citrix.com>) id 1VgsQA-0002Kd-Q1
-	for grub-devel@gnu.org; Thu, 14 Nov 2013 03:37:02 -0500
-X-IronPort-AV: E=Sophos;i="4.93,698,1378857600"; d="scan'208";a="71824857"
-Received: from accessns.citrite.net (HELO FTLPEX01CL03.citrite.net)
-	([10.9.154.239])
-	by FTLPIPO02.CITRIX.COM with ESMTP; 14 Nov 2013 08:37:02 +0000
-Received: from ukmail1.uk.xensource.com (10.80.16.128) by smtprelay.citrix.com
-	(10.13.107.80) with Microsoft SMTP Server id 14.2.342.4;
-	Thu, 14 Nov 2013 03:37:01 -0500
-Received: from gateway-cbg.eng.citrite.net ([10.80.16.17] helo=[127.0.0.1])	by
-	ukmail1.uk.xensource.com with esmtp (Exim 4.69)	(envelope-from
-	<Ian.Campbell@citrix.com>)	id 1VgsQ9-0007Iq-DO;
-	Thu, 14 Nov 2013 08:37:01 +0000
-Message-ID: <1384418221.7059.30.camel@dagon.hellion.org.uk>
-Subject: Re: [Xen-devel] pvgrub2 is merged
-From: Ian Campbell <Ian.Campbell@citrix.com>
-To: Vladimir =?UTF-8?Q?=27=CF=86-coder/phcoder=27?= Serbinenko
-	<phcoder@gmail.com>
-Date: Thu, 14 Nov 2013 08:37:01 +0000
-In-Reply-To: <5283C406.7010708@gmail.com>
-References: <527EA084.6000706@gmail.com>
-	<1384360619.29080.0.camel@kazak.uk.xensource.com>
-	<5283C406.7010708@gmail.com>
-Organization: Citrix Systems, Inc.
-Content-Type: text/plain; charset="UTF-8"
-X-Mailer: Evolution 3.4.4-4+b1 
+	(envelope-from <leif.lindholm@linaro.org>) id 1VguQh-0007wc-6a
+	for grub-devel@gnu.org; Thu, 14 Nov 2013 05:45:43 -0500
+Received: by mail-wi0-f179.google.com with SMTP id fb10so2237530wid.0
+	for <grub-devel@gnu.org>; Thu, 14 Nov 2013 02:45:42 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20130820;
+	h=x-gm-message-state:date:from:to:subject:message-id:references
+	:mime-version:content-type:content-disposition
+	:content-transfer-encoding:in-reply-to:user-agent;
+	bh=6wYwQBQdZD+n5mwTxKgTfO4j77GUqdW4Hac0WlArGuQ=;
+	b=m1L13ofVhBQn3Z8K0UV35KJws2+nDvOQgQvL4MxBgWkmNvgtSRMr2ucxi0N9EWp5CU
+	PMFHztHvVPvuZHLXBp2n+AnrEbOdOBQQslTL42rq8OO175L4b/ERXvilkpEvVHFyMTI6
+	9lhhxBiWkhyHsu4sQFXJ7TAQSzY0DJZBZUOa99WtnzEB3gM1jPbI5DUKzJ70mk17IX/Z
+	nhfqe/jLxbY5T7V4nBrRq9upgwUaV7utaLiZwNslze15ZprqirSILvsbtXRglomGDnWQ
+	chuhmEcj9KPYrWTjne6KKt4iA8zccyG0KZoZ1LyVh0XMoJwLRu/tVkqaPyBCXAwjiK7+
+	jDxw==
+X-Gm-Message-State: ALoCoQmSZcY7/AeQ980tw4dh/7uuOb0qVhSzOo1pUT/4EdB/u3HCX6Y4SaHdQdZwsUt4busAFu0Y
+X-Received: by 10.180.198.79 with SMTP id ja15mr1693772wic.36.1384425942279;
+	Thu, 14 Nov 2013 02:45:42 -0800 (PST)
+Received: from rocoto.smurfnet.nu ([2001:4b98:dc0:41:216:3eff:fea7:75f3])
+	by mx.google.com with ESMTPSA id fu1sm33180431wib.8.2013.11.14.02.45.40
+	for <grub-devel@gnu.org>
+	(version=TLSv1.2 cipher=RC4-SHA bits=128/128);
+	Thu, 14 Nov 2013 02:45:41 -0800 (PST)
+Date: Thu, 14 Nov 2013 11:45:53 +0100
+From: Leif Lindholm <leif.lindholm@linaro.org>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: arm-uboot: misc.S:56: Error: r13 not allowed here -- `sub sp,
+	fp, #4'
+Message-ID: <20131114104553.GE13408@rocoto.smurfnet.nu>
+References: <20131113144919.GB30137@riva.ucam.org> <528397A9.5020406@gmail.com>
+	<20131113153654.GV1557@rocoto.smurfnet.nu>
+	<52839E7C.2060408@gmail.com>
+	<20131113160514.GX1557@rocoto.smurfnet.nu>
+	<52841822.1080500@gmail.com>
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-X-DLP: MIA1
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 66.165.176.63
-Cc: The development of GRUB 2 <grub-devel@gnu.org>,
-	"xen-devel@lists.xen.org" <xen-devel@lists.xen.org>
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <52841822.1080500@gmail.com>
+User-Agent: Mutt/1.5.21 (2010-09-15)
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+	[fuzzy]
+X-Received-From: 209.85.212.179
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -56,47 +66,27 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 14 Nov 2013 08:37:11 -0000
+X-List-Received-Date: Thu, 14 Nov 2013 10:45:58 -0000
 
-On Wed, 2013-11-13 at 19:25 +0100, Vladimir '=CF=86-coder/phcoder' Serbinen=
-ko
-wrote:
-> On 13.11.2013 17:36, Ian Campbell wrote:
-> > On Sat, 2013-11-09 at 21:52 +0100, Vladimir '=CF=86-coder/phcoder' Serb=
-inenko
-> > wrote:
-> >> Hello, all. pvgrub2 has just became part of upstream grub as ports i38=
-6-xen and x86_64-xen.
-> >> http://git.savannah.gnu.org/cgit/grub.git
-> >=20
-> > I was just talking to some folks here and we thought this might make an
-> > interesting topic for a talk at fosdem e.g. in the virt and iaas room.
-> > http://lists.xen.org/archives/html/xen-devel/2013-10/msg01824.html
-> > http://www.xenproject.org/about/events/viewevent/74-fosdem-2014-virtual=
-ization-and-iaas-devroom.html
-> >=20
-> > I guess you have some interesting war stories from doing a pv port and
-> > all the kexec/launching stuff?
-> >=20
-> Yes, I can give a talk. Even though it's not clear to me what yet what
-> the contents will be.
+On Thu, Nov 14, 2013 at 01:24:02AM +0100, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
+> >> Hm. I'm confused. According to
+> >> http://stuff.mit.edu/afs/sipb/project/egcs/src/egcs/gcc/config/arm/README-interworking:
+> >> "Note that specifying -mthumb-interwork does result in slightly larger,
+> >> slower code being produced.  This is why interworking support must be
+> >> specifically enabled by a switch."
+> > 
+> > That is fairly outdated documentation (1998).
+> > Yes, it was true before armv5te.
+> > 
+> Hm, the qemu board easiest to test uboot with is versatile pb with
+> arm926 with is armv5t. So no need to worry about this. So we require at
+> least armv5 and arm support. Any boards outside of those resuirement
+> which it makes any sense to support?
 
-AFAICT you did this port with only a pretty minimal amount of input from
-Xen developers, xen-devel, etc which is pretty impressive. I thought you
-might have some interesting insights into some of the murkier corners of
-the Xen PV architecture, things that were easier/harder than expected,
-perhaps some general thoughts or advice on doing a PV OS port etc.
+I wouldn't have thought so, but then I'm not exactly on the
+conservative side in that area. ARMv5 also includes things like the
+original Sheevaplug.
 
->  Does giving a talk gives right to stay at student
-> campus there? (it's the case for some conferences but not all)
-
-I can't find the reference but I seem to remember seeing somewhere that
-fosdem offer neither travel not accommodation subsidies.
-
-Also, this is a devroom rather than main track. When I've given a
-devroom talk in the past it was never suggested to me, but I also never
-asked.
-
-Ian.
-
+/
+    Leif
 
