@@ -1,57 +1,49 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Vgryg-0000Xv-OL
-	for mharc-grub-devel@gnu.org; Thu, 14 Nov 2013 03:08:38 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:35233)
+	id 1VgsQL-0002Kq-4e
+	for mharc-grub-devel@gnu.org; Thu, 14 Nov 2013 03:37:13 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:39405)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VgryX-0000VQ-Vv
-	for grub-devel@gnu.org; Thu, 14 Nov 2013 03:08:35 -0500
+	(envelope-from <Ian.Campbell@citrix.com>) id 1VgsQF-0002KI-8C
+	for grub-devel@gnu.org; Thu, 14 Nov 2013 03:37:11 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VgryS-0002fE-E4
-	for grub-devel@gnu.org; Thu, 14 Nov 2013 03:08:29 -0500
-Received: from mail-wg0-x234.google.com ([2a00:1450:400c:c00::234]:60665)
+	(envelope-from <Ian.Campbell@citrix.com>) id 1VgsQA-0002Km-UX
+	for grub-devel@gnu.org; Thu, 14 Nov 2013 03:37:07 -0500
+Received: from smtp02.citrix.com ([66.165.176.63]:19609)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VgryS-0002ew-70
-	for grub-devel@gnu.org; Thu, 14 Nov 2013 03:08:24 -0500
-Received: by mail-wg0-f52.google.com with SMTP id z12so1508709wgg.31
-	for <grub-devel@gnu.org>; Thu, 14 Nov 2013 00:08:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type;
-	bh=c0bN2AsL0lkE1wdlBbTTdk9zYrHMPOPk6mqQfxl8AkE=;
-	b=ype6N/PTaLk6FJjZCIh91aBDAmnlROn742syg6YkqIeSyfXD7jv+kAkXpS2RStG6aW
-	a7a2g4pa7nvy6ZuNEWUTcotfZ5+EBw5Z+Ojx676ZPHfJ6n1lK8VA3mPChBJNBnIpB6GN
-	bOAOVF8QFHcCM9o1C3pbElh1x2+wY1o+oKCiORSWXgaoQHDlKzMIc6zBs6UdUOBqp4fV
-	PnzKQ/ulD8iDAG50FgDr5H9KCeGxxb7DG6jvQLYZHbic7zhXL6mQpgyD00x8NzoDb7fS
-	VCD2X83i8/rCBrBlE7Y6k/uAtsSqggxMx8RD67PRJE4y3SSdGf4OKD0cSNEBZLQjEmWy
-	znGQ==
-X-Received: by 10.195.13.45 with SMTP id ev13mr241658wjd.20.1384416503452;
-	Thu, 14 Nov 2013 00:08:23 -0800 (PST)
-Received: from [192.168.42.82] (8-237.197-178.cust.bluewin.ch. [178.197.237.8])
-	by mx.google.com with ESMTPSA id 44sm16832045eek.5.2013.11.14.00.08.20
-	for <grub-devel@gnu.org>
-	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Thu, 14 Nov 2013 00:08:22 -0800 (PST)
-Message-ID: <528484F2.2010608@gmail.com>
-Date: Thu, 14 Nov 2013 09:08:18 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	(envelope-from <Ian.Campbell@citrix.com>) id 1VgsQA-0002Kd-Q1
+	for grub-devel@gnu.org; Thu, 14 Nov 2013 03:37:02 -0500
+X-IronPort-AV: E=Sophos;i="4.93,698,1378857600"; d="scan'208";a="71824857"
+Received: from accessns.citrite.net (HELO FTLPEX01CL03.citrite.net)
+	([10.9.154.239])
+	by FTLPIPO02.CITRIX.COM with ESMTP; 14 Nov 2013 08:37:02 +0000
+Received: from ukmail1.uk.xensource.com (10.80.16.128) by smtprelay.citrix.com
+	(10.13.107.80) with Microsoft SMTP Server id 14.2.342.4;
+	Thu, 14 Nov 2013 03:37:01 -0500
+Received: from gateway-cbg.eng.citrite.net ([10.80.16.17] helo=[127.0.0.1])	by
+	ukmail1.uk.xensource.com with esmtp (Exim 4.69)	(envelope-from
+	<Ian.Campbell@citrix.com>)	id 1VgsQ9-0007Iq-DO;
+	Thu, 14 Nov 2013 08:37:01 +0000
+Message-ID: <1384418221.7059.30.camel@dagon.hellion.org.uk>
+Subject: Re: [Xen-devel] pvgrub2 is merged
+From: Ian Campbell <Ian.Campbell@citrix.com>
+To: Vladimir =?UTF-8?Q?=27=CF=86-coder/phcoder=27?= Serbinenko
 	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:17.0) Gecko/20131005 Icedove/17.0.9
+Date: Thu, 14 Nov 2013 08:37:01 +0000
+In-Reply-To: <5283C406.7010708@gmail.com>
+References: <527EA084.6000706@gmail.com>
+	<1384360619.29080.0.camel@kazak.uk.xensource.com>
+	<5283C406.7010708@gmail.com>
+Organization: Citrix Systems, Inc.
+Content-Type: text/plain; charset="UTF-8"
+X-Mailer: Evolution 3.4.4-4+b1 
 MIME-Version: 1.0
-To: grub-devel@gnu.org
-Subject: Re: [PATCH 3/4] efi: Support GRUB_MMAP_MALLOC_LOW in the EFI firmware
-	allocator
-References: <cover.1384309081.git.josh@joshtriplett.org>
-	<b8909a17f77610f4207cdc126c159cfbb0d2008a.1384309081.git.josh@joshtriplett.org>
-	<20131113075934.2e62671d@opensuse.site>
-In-Reply-To: <20131113075934.2e62671d@opensuse.site>
-X-Enigmail-Version: 1.5.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="----enig2NNAPEKPSIKTCTUIHAQBA"
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:400c:c00::234
+Content-Transfer-Encoding: quoted-printable
+X-DLP: MIA1
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 66.165.176.63
+Cc: The development of GRUB 2 <grub-devel@gnu.org>,
+	"xen-devel@lists.xen.org" <xen-devel@lists.xen.org>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -64,41 +56,47 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 14 Nov 2013 08:08:35 -0000
+X-List-Received-Date: Thu, 14 Nov 2013 08:37:11 -0000
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
-------enig2NNAPEKPSIKTCTUIHAQBA
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+On Wed, 2013-11-13 at 19:25 +0100, Vladimir '=CF=86-coder/phcoder' Serbinen=
+ko
+wrote:
+> On 13.11.2013 17:36, Ian Campbell wrote:
+> > On Sat, 2013-11-09 at 21:52 +0100, Vladimir '=CF=86-coder/phcoder' Serb=
+inenko
+> > wrote:
+> >> Hello, all. pvgrub2 has just became part of upstream grub as ports i38=
+6-xen and x86_64-xen.
+> >> http://git.savannah.gnu.org/cgit/grub.git
+> >=20
+> > I was just talking to some folks here and we thought this might make an
+> > interesting topic for a talk at fosdem e.g. in the virt and iaas room.
+> > http://lists.xen.org/archives/html/xen-devel/2013-10/msg01824.html
+> > http://www.xenproject.org/about/events/viewevent/74-fosdem-2014-virtual=
+ization-and-iaas-devroom.html
+> >=20
+> > I guess you have some interesting war stories from doing a pv port and
+> > all the kexec/launching stuff?
+> >=20
+> Yes, I can give a talk. Even though it's not clear to me what yet what
+> the contents will be.
 
-On 13.11.2013 04:59, Andrey Borzenkov wrote:
-> =D0=92 Tue, 12 Nov 2013 18:26:39 -0800
-> Josh Triplett <josh@joshtriplett.org> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
->=20
->> EFI supports allocating memory below a specified address; use that to
->> implement GRUB_MMAP_MALLOC_LOW by requesting memory below 1M.
->=20
-> Out of curiosity - why would you need it on EFI? Your patch does not
-> add any consumer of GRUB_MMAP_MALLOC_LOW and on EFI notion of low
-> memory should not exist?
->=20
-As discussed on IRC, it's for starting other CPUs, for this you need a
-vector in low memory as cpus always start in real mode.
+AFAICT you did this port with only a pretty minimal amount of input from
+Xen developers, xen-devel, etc which is pretty impressive. I thought you
+might have some interesting insights into some of the murkier corners of
+the Xen PV architecture, things that were easier/harder than expected,
+perhaps some general thoughts or advice on doing a PV OS port etc.
 
+>  Does giving a talk gives right to stay at student
+> campus there? (it's the case for some conferences but not all)
 
-------enig2NNAPEKPSIKTCTUIHAQBA
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+I can't find the reference but I seem to remember seeing somewhere that
+fosdem offer neither travel not accommodation subsidies.
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.15 (GNU/Linux)
-Comment: Using GnuPG with Icedove - http://www.enigmail.net/
+Also, this is a devroom rather than main track. When I've given a
+devroom talk in the past it was never suggested to me, but I also never
+asked.
 
-iF4EAREKAAYFAlKEhPIACgkQmBXlbbo5nOstYQD9FWIbxDKpcZPxkt0sH3xUzSmZ
-O4J63LdcGRCJMnfruCIBAK19zxusekwA0gaCQ2m2c8UHHRzjhuBdKdnYw7Rbz0Ka
-=2JrC
------END PGP SIGNATURE-----
+Ian.
 
-------enig2NNAPEKPSIKTCTUIHAQBA--
 
