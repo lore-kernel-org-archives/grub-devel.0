@@ -1,54 +1,55 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VgxfA-0001A2-AX
-	for mharc-grub-devel@gnu.org; Thu, 14 Nov 2013 09:12:52 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:50843)
+	id 1VgynX-0002Hf-9k
+	for mharc-grub-devel@gnu.org; Thu, 14 Nov 2013 10:25:35 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:36960)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Vgxf0-00018v-0X
-	for grub-devel@gnu.org; Thu, 14 Nov 2013 09:12:50 -0500
+	(envelope-from <leif.lindholm@linaro.org>) id 1VgynP-0002HS-T8
+	for grub-devel@gnu.org; Thu, 14 Nov 2013 10:25:32 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Vgxer-0002uA-Jr
-	for grub-devel@gnu.org; Thu, 14 Nov 2013 09:12:41 -0500
-Received: from mail-wg0-x22b.google.com ([2a00:1450:400c:c00::22b]:49378)
+	(envelope-from <leif.lindholm@linaro.org>) id 1VgynL-0000AZ-4o
+	for grub-devel@gnu.org; Thu, 14 Nov 2013 10:25:27 -0500
+Received: from mail-we0-f174.google.com ([74.125.82.174]:57700)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Vgxer-0002ts-Cx
-	for grub-devel@gnu.org; Thu, 14 Nov 2013 09:12:33 -0500
-Received: by mail-wg0-f43.google.com with SMTP id n12so1949831wgh.34
-	for <grub-devel@gnu.org>; Thu, 14 Nov 2013 06:12:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type;
-	bh=QU/XhUvi4pnx4GixuqyauX3gtEHMgb8ucARK68Rs3PM=;
-	b=tjpPbF2/hKFeyT2cIfANDEWLBHwvORoH95WrLPdWE1B0QE+QOBYQ1hx+1TP9ZBHIEq
-	0eyVyE9TbvPC6mu+1CpXfeCAKbXDMQ8Ml3WB3oqB92ABikQbCJUVfEipJviFSWE7TAR9
-	CKN/cp462n+vMOMSu2Qkq1apMc1maTPB1ZpkD1l3KQX89zNPf2PeiNzgjHpzNDGandEP
-	PH+aYvoFaIgE4gtMczHRkFIlWXNeVMfKz4F6S3In1qxPvzT44s88W0J2RvIm2TppAShB
-	c1F3u0YvN+trIO3P6xhrJrdBqKyibG0t0PSXjIf//i0qeYl3JI9I8G6egK6Up9hu9CUf
-	7LdA==
-X-Received: by 10.194.175.66 with SMTP id by2mr1972305wjc.59.1384438352382;
-	Thu, 14 Nov 2013 06:12:32 -0800 (PST)
-Received: from [192.168.42.82] (166-236.197-178.cust.bluewin.ch.
-	[178.197.236.166]) by mx.google.com with ESMTPSA id
-	uc12sm14282037wib.3.2013.11.14.06.12.29 for <grub-devel@gnu.org>
-	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Thu, 14 Nov 2013 06:12:31 -0800 (PST)
-Message-ID: <5284DA4C.9060003@gmail.com>
-Date: Thu, 14 Nov 2013 15:12:28 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:17.0) Gecko/20131005 Icedove/17.0.9
-MIME-Version: 1.0
+	(envelope-from <leif.lindholm@linaro.org>) id 1VgynK-00009T-Ua
+	for grub-devel@gnu.org; Thu, 14 Nov 2013 10:25:23 -0500
+Received: by mail-we0-f174.google.com with SMTP id t61so2162146wes.33
+	for <grub-devel@gnu.org>; Thu, 14 Nov 2013 07:25:21 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20130820;
+	h=x-gm-message-state:date:from:to:subject:message-id:references
+	:mime-version:content-type:content-disposition
+	:content-transfer-encoding:in-reply-to:user-agent;
+	bh=gUeYRnmQkrh7A30kFQulZL6/P7/U9TFW77dLItjqnTo=;
+	b=QGbjmlojYglobeFjOBwc9B5yJP0qO71KgZzQPSVg/bR4bHD/NCiqzqu01h5+Dvxz6x
+	Q5Pg0kGu+ZjYrcYvQ602HQXKPbWBWE5EMIMku6P3HPngXoqdhHehewseQTpUSLBLgGzH
+	Lm25veVUqassq7Yoj+tUtW2UEkKNQspU5jyDy2nIn/BKHjvkTkZ5RZWcYaOCyLG/kgwB
+	ZUzPkvzYe3tWECa0XslUJmBB/6T/ichLo4QEMNzcwhFipV3pLNsJv3D7pCCDDVQ+5h36
+	yrG59t/YvegX/Sp9DWlc9lzLoeYM7LNX2Fppjj3bfSWB62pTxMlf0oOR00xwqwWPGWzM
+	njJA==
+X-Gm-Message-State: ALoCoQlq34qx0/275fRqncdBf8lnyV9d1K/dwp4jlTnpeqs/WqP6yGcBSrzNJxKmBp0exZK5KWJw
+X-Received: by 10.180.77.34 with SMTP id p2mr3320054wiw.59.1384442721543;
+	Thu, 14 Nov 2013 07:25:21 -0800 (PST)
+Received: from rocoto.smurfnet.nu ([2001:4b98:dc0:41:216:3eff:fea7:75f3])
+	by mx.google.com with ESMTPSA id v45sm515288eef.11.2013.11.14.07.25.19
+	for <grub-devel@gnu.org>
+	(version=TLSv1.2 cipher=RC4-SHA bits=128/128);
+	Thu, 14 Nov 2013 07:25:20 -0800 (PST)
+Date: Thu, 14 Nov 2013 16:25:32 +0100
+From: Leif Lindholm <leif.lindholm@linaro.org>
 To: The development of GNU GRUB <grub-devel@gnu.org>
 Subject: Re: [RFC] New port to arm64-efi
+Message-ID: <20131114152532.GG13408@rocoto.smurfnet.nu>
 References: <1384432539-7696-1-git-send-email-leif.lindholm@linaro.org>
-In-Reply-To: <1384432539-7696-1-git-send-email-leif.lindholm@linaro.org>
-X-Enigmail-Version: 1.5.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="----enig2SJDMLEJOONDAUJBCMDHP"
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:400c:c00::22b
+	<5284DA4C.9060003@gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <5284DA4C.9060003@gmail.com>
+User-Agent: Mutt/1.5.21 (2010-09-15)
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+	[fuzzy]
+X-Received-From: 74.125.82.174
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -61,44 +62,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 14 Nov 2013 14:12:50 -0000
+X-List-Received-Date: Thu, 14 Nov 2013 15:25:33 -0000
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
-------enig2SJDMLEJOONDAUJBCMDHP
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+On Thu, Nov 14, 2013 at 03:12:28PM +0100, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
+> > It depends on Vladimir's __ctz[sd]i2 implementation, without which
+> > grub-mkimage will fail with a "missing symbol" error.
+> > 
+> I haven't seen ctz? Is it not needed after all or do you use my patch?
 
-On 14.11.2013 13:35, Leif Lindholm wrote:
-> This patch brings support for UEFI on the 64-bit ARM architecture.
-> It does not yet include a Linux loader, as the boot protocol for
-> UEFI platforms is not yet fully agreed. The chainloader can be used
-> to load a kernel with an integrated UEFI stub loader.
->=20
-> Instructions for how to build and set up UEFI on the ARM Foundation
-> Model (registration required) can be found at:
-> http://sourceforge.net/apps/mediawiki/tianocore/index.php?title=3DArmPl=
-atformPkg/AArch64
->=20
-> It depends on Vladimir's __ctz[sd]i2 implementation, without which
-> grub-mkimage will fail with a "missing symbol" error.
->=20
-I haven't seen ctz? Is it not needed after all or do you use my patch?
+Apologies for lack of clarity - yes, I put your patch in my tree.
 
+Also - I have now moved to a new repo (based on a clean clone of git
+rather than the old one which was checked out using git-bzr):
+	git://git.linaro.org/arm/uefi/grub.git - topic-arm64-efi
+or
+	https://git.linaro.org/gitweb?p=arm/uefi/grub.git
 
+The arm64-efi support lives in there as 4 separate patches, but I
+wasn't sure that was useful for sending to the list.
 
-------enig2SJDMLEJOONDAUJBCMDHP
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.15 (GNU/Linux)
-Comment: Using GnuPG with Icedove - http://www.enigmail.net/
-
-iF4EAREKAAYFAlKE2kwACgkQmBXlbbo5nOtAKAD+LcQJagweTaeO10e+sGrwx42F
-l8V1i0O5GA7l19dV8CMA/A1/qFcTtSOKdQz3Wj9VUqIIH3OFhvb1J3yHULXRqHGK
-=VjSD
------END PGP SIGNATURE-----
-
-------enig2SJDMLEJOONDAUJBCMDHP--
+/
+    Leif
 
