@@ -1,50 +1,51 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VhLsq-00054u-2D
-	for mharc-grub-devel@gnu.org; Fri, 15 Nov 2013 11:04:36 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:54778)
+	id 1VhLzC-0006SK-5f
+	for mharc-grub-devel@gnu.org; Fri, 15 Nov 2013 11:11:10 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:56124)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <bruce.dubbs@gmail.com>) id 1VhLsh-00053L-S1
-	for grub-devel@gnu.org; Fri, 15 Nov 2013 11:04:33 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1VhLz6-0006S9-45
+	for grub-devel@gnu.org; Fri, 15 Nov 2013 11:11:08 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <bruce.dubbs@gmail.com>) id 1VhLsY-00069K-2q
-	for grub-devel@gnu.org; Fri, 15 Nov 2013 11:04:27 -0500
-Received: from mail-ob0-x22c.google.com ([2607:f8b0:4003:c01::22c]:54295)
+	(envelope-from <arvidjaar@gmail.com>) id 1VhLz1-00018H-NW
+	for grub-devel@gnu.org; Fri, 15 Nov 2013 11:11:04 -0500
+Received: from mail-lb0-x22e.google.com ([2a00:1450:4010:c04::22e]:59962)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <bruce.dubbs@gmail.com>) id 1VhLsX-00068D-Ta
-	for grub-devel@gnu.org; Fri, 15 Nov 2013 11:04:18 -0500
-Received: by mail-ob0-f172.google.com with SMTP id wm4so4001617obc.17
-	for <grub-devel@gnu.org>; Fri, 15 Nov 2013 08:04:17 -0800 (PST)
+	(envelope-from <arvidjaar@gmail.com>) id 1VhLz1-00017X-FY
+	for grub-devel@gnu.org; Fri, 15 Nov 2013 11:10:59 -0500
+Received: by mail-lb0-f174.google.com with SMTP id y6so2893456lbh.33
+	for <grub-devel@gnu.org>; Fri, 15 Nov 2013 08:10:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject
-	:content-type:content-transfer-encoding;
-	bh=aYnHPIip5Z47u9e6DuP1SJLsSPn/CqBlq1uES4cISzM=;
-	b=PxxVGPeRifWA+LgOpN0+j2z6NNiYeA8zv+9nu9kzYCgC1uom7WyCUyndIh7vETGi0C
-	dbBgPsfvowWp2n7Qfr+Z+F604SqUUu0d31AXtMqiSOCzR2qwz4rUYFuwCVAfQPUZRI3N
-	lJrC6B4QUAezwtOckFtKMQNKkmlLNPmN1nV0Yb5oFlW1MUc/TQ2zgUErXicr4PyiY4DP
-	7gCL0Kp/VoqwqbwVKygSOsD/VUCWFxVVLr+rKtzKOI4FED/4qM4Su3k1QjT0IMQN5ERr
-	nER+KSwIQuFjcSoWgP1PYwHNef+Hxqj4ukCrLLTVu9xV9H0HSLXJL8xNhlaWssMaPv+c
-	0sYQ==
-X-Received: by 10.182.29.33 with SMTP id g1mr7421920obh.59.1384531457220;
-	Fri, 15 Nov 2013 08:04:17 -0800 (PST)
-Received: from [192.168.0.75] (cpe-72-178-123-130.satx.res.rr.com.
-	[72.178.123.130])
-	by mx.google.com with ESMTPSA id rl1sm418355oeb.7.2013.11.15.08.04.15
-	for <grub-devel@gnu.org>
-	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Fri, 15 Nov 2013 08:04:16 -0800 (PST)
-Message-ID: <528645FF.6080702@gmail.com>
-Date: Fri, 15 Nov 2013 10:04:15 -0600
-From: Bruce Dubbs <bruce.dubbs@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux i686;
-	rv:13.0) Gecko/20120628 Firefox/13.0.1 SeaMonkey/2.10.1
-MIME-Version: 1.0
+	h=date:from:to:cc:subject:message-id:in-reply-to:references
+	:mime-version:content-type:content-transfer-encoding;
+	bh=o61yK3k0AjusFMURD8D8tdle3fYY6WDnhAtc5dxDXOA=;
+	b=oLHRsPCO3FNOVINufj+DzDoLqQbF+8C4x1QiRd9Qq+0Ev+lgrJNJqokiYG4+7jZZpt
+	0kgEuU1vOIAjTgxSQfTQ6krJVLRN457jSIgeovBY4DsdmZdxnrCrwDYCq5yj6cGeoQUq
+	agcXAPo9d2khndYSdoScRCNaV4EPGwBDYGaKxtygetgMArixeDRBqI+CzvmmOUv4Ah4u
+	Y4dPxQZBkMHHJesq+qv67//e5l43vMBhlTeoHiRYWzHl1kbvhepO/Z2fke5a/Vmf+gG/
+	Sn8GbkLyxuOhWyVoacSFUacdKd1OrRRGdYNYDwHY6mfHSCzTC8bR3wBTUr/antw/09ZN
+	d0KA==
+X-Received: by 10.152.120.73 with SMTP id la9mr4683342lab.3.1384531858375;
+	Fri, 15 Nov 2013 08:10:58 -0800 (PST)
+Received: from opensuse.site (ppp91-76-174-89.pppoe.mtu-net.ru. [91.76.174.89])
+	by mx.google.com with ESMTPSA id vz9sm2583637lbb.17.2013.11.15.08.10.57
+	for <multiple recipients>
+	(version=SSLv3 cipher=RC4-SHA bits=128/128);
+	Fri, 15 Nov 2013 08:10:57 -0800 (PST)
+Date: Fri, 15 Nov 2013 20:10:57 +0400
+From: Andrey Borzenkov <arvidjaar@gmail.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: GRUB Manual Broken Link
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Subject: Re: GRUB Manual Broken Link
+Message-ID: <20131115201057.2faa13a6@opensuse.site>
+In-Reply-To: <528645FF.6080702@gmail.com>
+References: <528645FF.6080702@gmail.com>
+X-Mailer: Claws Mail 3.9.2 (GTK+ 2.24.18; x86_64-suse-linux-gnu)
+Mime-Version: 1.0
+Content-Type: text/plain; charset=KOI8-R
+Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2607:f8b0:4003:c01::22c
+X-Received-From: 2a00:1450:4010:c04::22e
+Cc: bruce.dubbs@gmail.com
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -57,23 +58,71 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 15 Nov 2013 16:04:34 -0000
+X-List-Received-Date: Fri, 15 Nov 2013 16:11:08 -0000
 
-I was notified by the GNU webmaster that he is getting complaints about 
-the manual at http://www.gnu.org/software/grub/manual/grub.html having a 
-broken link:
+В Fri, 15 Nov 2013 10:04:15 -0600
+Bruce Dubbs <bruce.dubbs@gmail.com> пишет:
 
-http://www.gnu.org/software/grub/manual/multiboot.html#Top
+> I was notified by the GNU webmaster that he is getting complaints about 
+> the manual at http://www.gnu.org/software/grub/manual/grub.html having a 
+> broken link:
+> 
+> http://www.gnu.org/software/grub/manual/multiboot.html#Top
+> 
+> It should be
+> 
+> http://www.gnu.org/software/grub/manual/multiboot/multiboot.html
+> 
+> Although I do update the web information pages, I don't have a way to 
+> update the main GRUB manual.  I'm not sure, but I think Colin updated 
+> the current manual (which is still listed as Manual 2.00~rc1).
+> 
+> Can we get this manual updated?
+> 
 
-It should be
 
-http://www.gnu.org/software/grub/manual/multiboot/multiboot.html
+The bug is not in manual. Link is generated by texinfo when converting
+grub.texi to HTML. It just need to be regenerated with correct texinfo
+version that knows how to translate multiboot link. See message below:
 
-Although I do update the web information pages, I don't have a way to 
-update the main GRUB manual.  I'm not sure, but I think Colin updated 
-the current manual (which is still listed as Manual 2.00~rc1).
+From: Andrey Borzenkov <arvidjaar@gmail.com>
+To: webmasters-comment@gnu.org
+Subject: Re: [gnu.org #832039] 404
+Date: Fri, 31 May 2013 20:13:59 +0400
+X-Mailer: Claws Mail 3.9.0 (GTK+ 2.24.18; x86_64-suse-linux-gnu)
 
-Can we get this manual updated?
+В Wed, 29 May 2013 11:43:14 -0400
+"Ineiev via RT" <webmasters-comment@gnu.org> пишет:
 
-   -- Bruce
+> > [arvidjaar@gmail.com - Wed May 29 01:28:37 2013]:
+> > I'm not sure how. texinfo external references supports only base file
+> > name and assume that everything is located on the same level.  
+> 
+> Recent texinfo versions (5.0 and later) come with a database of
+> root URLs for different manuals; I'm not sure the manual you need
+> is included, but I think you could try (or at least ask on
+> bug-texinfo).
+>   
+
+Which just confirms - it needs fixing elsewhere, not in grub2 sources :)
+
+Assuming current web layout, it would be this patch below and grub
+manual must be regenerated by texinfo 5.x that includes this patch. I'm
+not really feel to be competent enough to submit this patch myself - I
+simply do not know how web location is decided.
+
+Index: util/htmlxref.cnf
+===================================================================
+--- util/htmlxref.cnf	(revision 5259)
++++ util/htmlxref.cnf	(working copy)
+@@ -459,6 +459,9 @@
+ 
+ mtools		mono	${GS}/mtools/manual/mtools.html
+ 
++multiboot	mono	${GS}/grub/manual/multiboot/multiboot.html
++multiboot	node	${GS}/grub/manual/multiboot/html_node/
++
+ myserver	node	http://www.myserverproject.net/documentation/
+ 
+ nano		mono	http://www.nano-editor.org/dist/latest/nano.html
 
