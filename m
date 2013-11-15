@@ -1,39 +1,39 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VhMay-0001D7-7I
-	for mharc-grub-devel@gnu.org; Fri, 15 Nov 2013 11:50:12 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:37527)
+	id 1VhOR7-0001iq-Hb
+	for mharc-grub-devel@gnu.org; Fri, 15 Nov 2013 13:48:09 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:34953)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <bruce.dubbs@gmail.com>) id 1VhMas-00013r-CJ
-	for grub-devel@gnu.org; Fri, 15 Nov 2013 11:50:10 -0500
+	(envelope-from <bruce.dubbs@gmail.com>) id 1VhOR0-0001Xt-TO
+	for grub-devel@gnu.org; Fri, 15 Nov 2013 13:48:07 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <bruce.dubbs@gmail.com>) id 1VhMan-00052m-W6
-	for grub-devel@gnu.org; Fri, 15 Nov 2013 11:50:06 -0500
-Received: from mail-oa0-x22f.google.com ([2607:f8b0:4003:c02::22f]:34851)
+	(envelope-from <bruce.dubbs@gmail.com>) id 1VhOQv-0006Vk-6H
+	for grub-devel@gnu.org; Fri, 15 Nov 2013 13:48:02 -0500
+Received: from mail-oa0-x22b.google.com ([2607:f8b0:4003:c02::22b]:50160)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <bruce.dubbs@gmail.com>) id 1VhMan-00050p-Rp
-	for grub-devel@gnu.org; Fri, 15 Nov 2013 11:50:01 -0500
-Received: by mail-oa0-f47.google.com with SMTP id i7so4181050oag.6
-	for <grub-devel@gnu.org>; Fri, 15 Nov 2013 08:50:01 -0800 (PST)
+	(envelope-from <bruce.dubbs@gmail.com>) id 1VhOQu-0006VS-W7
+	for grub-devel@gnu.org; Fri, 15 Nov 2013 13:47:57 -0500
+Received: by mail-oa0-f43.google.com with SMTP id g12so4437747oah.30
+	for <grub-devel@gnu.org>; Fri, 15 Nov 2013 10:47:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=message-id:date:from:user-agent:mime-version:to:cc:subject
 	:references:in-reply-to:content-type:content-transfer-encoding;
-	bh=KoxjXsAC0q9yxQcpROLhRlUAQ3jvHNevinb3UTlgZOg=;
-	b=WWpUX032P1YEuZ+Z7YmlnZwJVV8FzI2VnkVzwp3q6as2IQ65fGiQlOklvkHwLLtxWw
-	8G79uzUDeIhJMqght9XR2qWS0DwCFQZVrUdsBrQWzP+L5dJPVkEH3hQbE2hBY0KwiQL2
-	+yRhyp1VTW7BO9VsawAMusnibRkDMyoOxIOGo8COs5cNQpOe23bVYmEbcuT5I63qxWw/
-	45HwOwSc08iMWVG+n+ItzwAs8eXgJOnS5FNs8Vp0haY7XldF0CoqxONpX+Cg/FHkLjSv
-	erfuH0QAwJyzbwr2J8G9tyjH05TRot400Ba21ASt6FlRhsb5M8w8vokzuQHIt13Xbx3c
-	NiWw==
-X-Received: by 10.60.155.166 with SMTP id vx6mr8015312oeb.28.1384534201064;
-	Fri, 15 Nov 2013 08:50:01 -0800 (PST)
+	bh=NyvcmL7VmELJriEK9MvoL/J2QV2uGZz3okxoN0/WfkI=;
+	b=LeaZfmpWFk7iBbFahz4n76oYlGZZSG6yZpiocS2P8hRNW2G8zaMY7+dsK34jzkLoGc
+	ZylNo1cCBT9s9Hz+RNtZT+15d8+yuKXEr07KGL8O+zuOYzq6N5bwsVaRNjBkvDnBg6yd
+	L+fnIuh1DvSiuqQjUK5vJnWdniJc3Jrg3skys7M4lAy8W8G2EwJsHgKy7DanZA7y3L+U
+	lUWTTgNTPQ6oBcKMiwniPmKOg67YKrrITjoOrXMaE5m7UupjSXZ+hKUj65aiYEr7mHVI
+	W6Cu0H8oFoOKS3SfzTzWn53wJRgFVYNgP1vCrpepk4Qax/64tCKwiUqurqLm5QreED8T
+	VaHQ==
+X-Received: by 10.60.117.38 with SMTP id kb6mr8221225oeb.7.1384541276186;
+	Fri, 15 Nov 2013 10:47:56 -0800 (PST)
 Received: from [192.168.0.75] (cpe-72-178-123-130.satx.res.rr.com.
 	[72.178.123.130])
-	by mx.google.com with ESMTPSA id hl3sm4888745obb.0.2013.11.15.08.49.59
+	by mx.google.com with ESMTPSA id hs4sm5428590obb.5.2013.11.15.10.47.54
 	for <multiple recipients>
 	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Fri, 15 Nov 2013 08:50:00 -0800 (PST)
-Message-ID: <528650B6.5070108@gmail.com>
-Date: Fri, 15 Nov 2013 10:49:58 -0600
+	Fri, 15 Nov 2013 10:47:55 -0800 (PST)
+Message-ID: <52866C59.3050506@gmail.com>
+Date: Fri, 15 Nov 2013 12:47:53 -0600
 From: Bruce Dubbs <bruce.dubbs@gmail.com>
 User-Agent: Mozilla/5.0 (X11; Linux i686;
 	rv:13.0) Gecko/20120628 Firefox/13.0.1 SeaMonkey/2.10.1
@@ -47,7 +47,7 @@ Content-Type: text/plain; charset=KOI8-R; format=flowed
 Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2607:f8b0:4003:c02::22f
+X-Received-From: 2607:f8b0:4003:c02::22b
 Cc: The development of GNU GRUB <grub-devel@gnu.org>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
@@ -61,7 +61,7 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 15 Nov 2013 16:50:11 -0000
+X-List-Received-Date: Fri, 15 Nov 2013 18:48:07 -0000
 
 Andrey Borzenkov wrote:
 > ÷ Fri, 15 Nov 2013 10:04:15 -0600
@@ -130,10 +130,30 @@ Andrey Borzenkov wrote:
 >
 >   nano		mono	http://www.nano-editor.org/dist/latest/nano.html
 
-OK. I do have texinfo 5.1 and I see now where that manual is located. 
-on the web site I'll see if I can get it fixed.
+
+For now I made a hack to change the href entry in the html directly but 
+I didn't regenerate all the docs.
+
+The latest version of texinfo is 5.2 and that does not have the patch 
+above, but the file says the latest is at 
+http://ftpmirror.gnu.org/texinfo/htmlxref.cnf. That file *does* have the 
+patch.
+
+Rebuilding texinfo with the latest htmlxref.cnf does fix the problem. 
+There are a couple of warnings though.  I'm using the GRUB-2.0.0 release 
+version since that's the latest official release and don't know if they 
+have been fixed in git or not.
+
+Speaking of official releases, has there been any thought into a new 
+stable release of GRUB?  It's been a while since 2.0 was released.
 
    -- Bruce
+
+
+
+
+
+
 
 
 
