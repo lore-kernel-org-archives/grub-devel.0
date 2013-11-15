@@ -1,56 +1,51 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VhI7D-0002CS-O6
-	for mharc-grub-devel@gnu.org; Fri, 15 Nov 2013 07:03:11 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:53083)
+	id 1VhIPi-0001AG-Ch
+	for mharc-grub-devel@gnu.org; Fri, 15 Nov 2013 07:22:18 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:56534)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VhI76-00029q-0E
-	for grub-devel@gnu.org; Fri, 15 Nov 2013 07:03:08 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1VhIPb-00019g-Ld
+	for grub-devel@gnu.org; Fri, 15 Nov 2013 07:22:16 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VhI6w-0001yW-JN
-	for grub-devel@gnu.org; Fri, 15 Nov 2013 07:03:03 -0500
-Received: from mail-ea0-x22a.google.com ([2a00:1450:4013:c01::22a]:48526)
+	(envelope-from <arvidjaar@gmail.com>) id 1VhIPW-00083c-Fr
+	for grub-devel@gnu.org; Fri, 15 Nov 2013 07:22:11 -0500
+Received: from mail-la0-x235.google.com ([2a00:1450:4010:c03::235]:63990)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VhI6w-0001yM-Cf
-	for grub-devel@gnu.org; Fri, 15 Nov 2013 07:02:54 -0500
-Received: by mail-ea0-f170.google.com with SMTP id q10so962849eaj.29
-	for <grub-devel@gnu.org>; Fri, 15 Nov 2013 04:02:53 -0800 (PST)
+	(envelope-from <arvidjaar@gmail.com>) id 1VhIPW-00083J-7L
+	for grub-devel@gnu.org; Fri, 15 Nov 2013 07:22:06 -0500
+Received: by mail-la0-f53.google.com with SMTP id ea20so2652744lab.40
+	for <grub-devel@gnu.org>; Fri, 15 Nov 2013 04:22:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type;
-	bh=xRIWVbsTDE+Z8FuXyTVoVYbLtgYL7VX0mg1wCov6OCQ=;
-	b=iI3cxDTbh0rqX5d8UEus8o9QzJ/++fVSNBmYV+b9ygQmr5umet97EQUiSS4oQKSKZ8
-	3fR3ClFfIBeR9T7OJKuvfuDwKIoxGII/0ReZRRLuOFNX2yAM1pWEGiWt1QBA23AVLVpe
-	aXenqogiIjIoJch3uElpgtMtzOYskJyXgclz89/M7cWPwW4Ernyr3213v3VPF8pB9zhp
-	qP14BcYquR42c0R1DvdgYmRF8gvW/C/nLkBfjty+iyezwC0sB1KHQSL3Wg2J6zR9+u66
-	wsH2865HRF+/DaM17sDmMqw6SZMKZ062Q/+XkOnzeFLlkVkknkSyvc9pW2qVjQQfwff8
-	49JA==
-X-Received: by 10.14.115.133 with SMTP id e5mr6354eeh.91.1384516973438;
-	Fri, 15 Nov 2013 04:02:53 -0800 (PST)
-Received: from [192.168.1.16] (31-249.1-85.cust.bluewin.ch. [85.1.249.31])
-	by mx.google.com with ESMTPSA id 1sm5786477eeg.4.2013.11.15.04.02.52
-	for <grub-devel@gnu.org>
-	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Fri, 15 Nov 2013 04:02:52 -0800 (PST)
-Message-ID: <52860D6B.6070400@gmail.com>
-Date: Fri, 15 Nov 2013 13:02:51 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:17.0) Gecko/20131005 Icedove/17.0.9
-MIME-Version: 1.0
+	h=date:from:to:subject:message-id:in-reply-to:references:mime-version
+	:content-type; bh=waYFxFGidpPR+57EdiiDvKqslHFpvcvbkNcBSPy82TA=;
+	b=hfxnG58FmJjvl+an+ddZ++TxrUu8+CAOiUKCvcXpAupJdU50+wyIzqm/LMFBgPGYzn
+	j/a5XVNLpPXQjq1TKzqCZkPNlTDsPOTak1QryJ2pqWk3TrRehbDFs+/ZJ1sYzRJOVsKW
+	s9xL7btkMBKUXHZEingN0Xy3mmaOhL4CzpZeC96TGT+jjyESCFcN9xCTwHhwfik6ybT/
+	7yVyeRqrbL7s5z7NosGNEf1ddIorlPafiAtEaOmqv/V4o13XQqWVOGgpAQi7dzt4r70P
+	lRmwZ48UkhbrTwZz6ZoPuE0EjE/3ZhirrlToTxeoHQCynwManfepaJsW+KXICVRvnxep
+	PRKg==
+X-Received: by 10.112.72.233 with SMTP id g9mr3974513lbv.2.1384518125138;
+	Fri, 15 Nov 2013 04:22:05 -0800 (PST)
+Received: from opensuse.site (ppp91-76-174-89.pppoe.mtu-net.ru. [91.76.174.89])
+	by mx.google.com with ESMTPSA id yt9sm1098174lbb.9.2013.11.15.04.22.04
+	for <grub-devel@gnu.org> (version=SSLv3 cipher=RC4-SHA bits=128/128);
+	Fri, 15 Nov 2013 04:22:04 -0800 (PST)
+Date: Fri, 15 Nov 2013 16:22:00 +0400
+From: Andrey Borzenkov <arvidjaar@gmail.com>
 To: grub-devel@gnu.org
-Subject: Re: [RFC] New port to arm64-efi
-References: <1384432539-7696-1-git-send-email-leif.lindholm@linaro.org>
-	<5284DA4C.9060003@gmail.com>
-	<20131114152532.GG13408@rocoto.smurfnet.nu>
-In-Reply-To: <20131114152532.GG13408@rocoto.smurfnet.nu>
-X-Enigmail-Version: 1.5.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="----enig2IHMQVUFRGXQEDCHJNHDJ"
+Subject: Re: PPC build failure with undefined symbols __ashldi3,
+	_restgpr_14_x, ...
+Message-ID: <20131115162200.2c18d0d0@opensuse.site>
+In-Reply-To: <5285FEE1.3030601@gmail.com>
+References: <20131115091954.2b642e0b@opensuse.site>
+	<5285FEE1.3030601@gmail.com>
+X-Mailer: Claws Mail 3.9.2 (GTK+ 2.24.18; x86_64-suse-linux-gnu)
+Mime-Version: 1.0
+Content-Type: multipart/signed; micalg=PGP-SHA1;
+	boundary="Sig_/c8Q2CPIBXpbG6xDpFk2YEaZ";
+	protocol="application/pgp-signature"
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4013:c01::22a
+X-Received-From: 2a00:1450:4010:c03::235
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -63,59 +58,93 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 15 Nov 2013 12:03:09 -0000
+X-List-Received-Date: Fri, 15 Nov 2013 12:22:16 -0000
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
-------enig2IHMQVUFRGXQEDCHJNHDJ
+--Sig_/c8Q2CPIBXpbG6xDpFk2YEaZ
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-On 14.11.2013 16:25, Leif Lindholm wrote:
-> On Thu, Nov 14, 2013 at 03:12:28PM +0100, Vladimir '=CF=86-coder/phcode=
-r' Serbinenko wrote:
->>> It depends on Vladimir's __ctz[sd]i2 implementation, without which
->>> grub-mkimage will fail with a "missing symbol" error.
->>>
->> I haven't seen ctz? Is it not needed after all or do you use my patch?=
+=D0=92 Fri, 15 Nov 2013 12:00:49 +0100
+Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com> =D0=BF=D0=B8=
+=D1=88=D0=B5=D1=82:
 
+> On 15.11.2013 06:19, Andrey Borzenkov wrote:
+> > Sources at 6fcec439545c817fbc8e2f51c667a70037a34a76
+> >=20
+> > Building RPM for PPC (32 or 64 bits) I get
+> >=20
+> > [  187s] cat syminfo.lst | sort | gawk -f ../../grub-core/genmoddep.awk=
+ > moddep.lst || (rm -f moddep.lst; exit 1)
+> > [  187s] __ashldi3 in affs is not defined
+> > [  187s] _restgpr_14_x in affs is not defined
+> > [  187s] _restgpr_20_x in affs is not defined
+> > [  187s] _restgpr_25_x in affs is not defined
+> > [  187s] _restgpr_27_x in affs is not defined
+> > [  187s] _restgpr_28_x in affs is not defined
+> > [  187s] _restgpr_30_x in affs is not defined
+> > ...
+> >=20
+> > for a long list of them.
+> >=20
+> > Full build logs are available as
+> > https://build.opensuse.org/build/home:arvidjaar:grub2-next/openSUSE_Fac=
+tory_PowerPC/ppc/grub2/_log
+> > https://build.opensuse.org/build/home:arvidjaar:grub2-next/openSUSE_Fac=
+tory_PowerPC/ppc64/grub2/_log
+> >=20
+> > I do not myself have access to any PPC system nor any experience with
+> > them.
+> >=20
+> You don't have multilib installed.
+
+Could you elaborate? This is native build on PPC system. It has both 64
+and 32 bit of gcc and libgcc installed:
+
+[   12s] libgcc_s1-32bit-4.8.1_20130909-5.1    ############################=
+############
+[   10s] libgcc_s1-4.8.1_20130909-5.1          ############################=
+############
+[   17s] gcc48-4.8.1_20130909-5.1              ############################=
+############
+[   17s] gcc48-32bit-4.8.1_20130909-5.1        ############################=
+############
+
+This did build successfully until some recent changes (grub2 *is* part
+of openSUSE for PPC). I compared logs for x86 and ppc and both say
+
+[  119s] checking for __bswapsi2... no
+[  119s] checking for __bswapdi2... no
+[  119s] checking for __ashldi3... no
+[  120s] checking for __ashrdi3... no
+[  120s] checking for __lshrdi3... no
+[  120s] checking for __ucmpdi2... no
+[  120s] checking for _restgpr_14_x... no
+
+unfortunately I'm stuck here. For all I can tell it should either fail
+or succeed in both cases.
+
+> > x86 builds OK.
+> >=20
+> > _______________________________________________
+> > Grub-devel mailing list
+> > Grub-devel@gnu.org
+> > https://lists.gnu.org/mailman/listinfo/grub-devel
+> >=20
 >=20
-> Apologies for lack of clarity - yes, I put your patch in my tree.
->=20
-I've committed ctz[ds]i2 patch but define adjust will be needed for arm64=
-=2E
-> Also - I have now moved to a new repo (based on a clean clone of git
-> rather than the old one which was checked out using git-bzr):
-> 	git://git.linaro.org/arm/uefi/grub.git - topic-arm64-efi
-> or
-> 	https://git.linaro.org/gitweb?p=3Darm/uefi/grub.git
->=20
-> The arm64-efi support lives in there as 4 separate patches, but I
-> wasn't sure that was useful for sending to the list.
->=20
-> /
->     Leif
->=20
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
 >=20
 
 
-
-------enig2IHMQVUFRGXQEDCHJNHDJ
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+--Sig_/c8Q2CPIBXpbG6xDpFk2YEaZ
+Content-Type: application/pgp-signature; name=signature.asc
+Content-Disposition: attachment; filename=signature.asc
 
 -----BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.15 (GNU/Linux)
-Comment: Using GnuPG with Icedove - http://www.enigmail.net/
+Version: GnuPG v2.0.19 (GNU/Linux)
 
-iF4EAREKAAYFAlKGDWsACgkQmBXlbbo5nOuBPgD/fm2IdkBaj9DQa0RrQ7yBCFQi
-oQE+l2n9pfH2cfwW3vwA/imko+eH9jTC8D4mozARLCU1eQsLuGvTaYEzrv2/wYtr
-=SMq6
+iEYEARECAAYFAlKGEesACgkQR6LMutpd94yqSACfTLv3yE1o+QFXGw7rbJYGrezN
+o0oAn1QkopnJN0e+IgpY0jHMoVLktvfN
+=B0AB
 -----END PGP SIGNATURE-----
 
-------enig2IHMQVUFRGXQEDCHJNHDJ--
+--Sig_/c8Q2CPIBXpbG6xDpFk2YEaZ--
 
