@@ -1,54 +1,52 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VhOR7-0001iq-Hb
-	for mharc-grub-devel@gnu.org; Fri, 15 Nov 2013 13:48:09 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:34953)
+	id 1VhOpv-0008Ja-ON
+	for mharc-grub-devel@gnu.org; Fri, 15 Nov 2013 14:13:47 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:39221)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <bruce.dubbs@gmail.com>) id 1VhOR0-0001Xt-TO
-	for grub-devel@gnu.org; Fri, 15 Nov 2013 13:48:07 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1VhOpl-0008Fw-Kh
+	for grub-devel@gnu.org; Fri, 15 Nov 2013 14:13:45 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <bruce.dubbs@gmail.com>) id 1VhOQv-0006Vk-6H
-	for grub-devel@gnu.org; Fri, 15 Nov 2013 13:48:02 -0500
-Received: from mail-oa0-x22b.google.com ([2607:f8b0:4003:c02::22b]:50160)
+	(envelope-from <arvidjaar@gmail.com>) id 1VhOpd-0002qg-5U
+	for grub-devel@gnu.org; Fri, 15 Nov 2013 14:13:37 -0500
+Received: from mail-la0-x22b.google.com ([2a00:1450:4010:c03::22b]:54647)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <bruce.dubbs@gmail.com>) id 1VhOQu-0006VS-W7
-	for grub-devel@gnu.org; Fri, 15 Nov 2013 13:47:57 -0500
-Received: by mail-oa0-f43.google.com with SMTP id g12so4437747oah.30
-	for <grub-devel@gnu.org>; Fri, 15 Nov 2013 10:47:56 -0800 (PST)
+	(envelope-from <arvidjaar@gmail.com>) id 1VhOpc-0002qG-TU
+	for grub-devel@gnu.org; Fri, 15 Nov 2013 14:13:29 -0500
+Received: by mail-la0-f43.google.com with SMTP id n7so3060564lam.2
+	for <grub-devel@gnu.org>; Fri, 15 Nov 2013 11:13:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:cc:subject
-	:references:in-reply-to:content-type:content-transfer-encoding;
-	bh=NyvcmL7VmELJriEK9MvoL/J2QV2uGZz3okxoN0/WfkI=;
-	b=LeaZfmpWFk7iBbFahz4n76oYlGZZSG6yZpiocS2P8hRNW2G8zaMY7+dsK34jzkLoGc
-	ZylNo1cCBT9s9Hz+RNtZT+15d8+yuKXEr07KGL8O+zuOYzq6N5bwsVaRNjBkvDnBg6yd
-	L+fnIuh1DvSiuqQjUK5vJnWdniJc3Jrg3skys7M4lAy8W8G2EwJsHgKy7DanZA7y3L+U
-	lUWTTgNTPQ6oBcKMiwniPmKOg67YKrrITjoOrXMaE5m7UupjSXZ+hKUj65aiYEr7mHVI
-	W6Cu0H8oFoOKS3SfzTzWn53wJRgFVYNgP1vCrpepk4Qax/64tCKwiUqurqLm5QreED8T
-	VaHQ==
-X-Received: by 10.60.117.38 with SMTP id kb6mr8221225oeb.7.1384541276186;
-	Fri, 15 Nov 2013 10:47:56 -0800 (PST)
-Received: from [192.168.0.75] (cpe-72-178-123-130.satx.res.rr.com.
-	[72.178.123.130])
-	by mx.google.com with ESMTPSA id hs4sm5428590obb.5.2013.11.15.10.47.54
-	for <multiple recipients>
-	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Fri, 15 Nov 2013 10:47:55 -0800 (PST)
-Message-ID: <52866C59.3050506@gmail.com>
-Date: Fri, 15 Nov 2013 12:47:53 -0600
-From: Bruce Dubbs <bruce.dubbs@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux i686;
-	rv:13.0) Gecko/20120628 Firefox/13.0.1 SeaMonkey/2.10.1
-MIME-Version: 1.0
-To: Andrey Borzenkov <arvidjaar@gmail.com>
-Subject: Re: GRUB Manual Broken Link
-References: <528645FF.6080702@gmail.com>
-	<20131115201057.2faa13a6@opensuse.site>
-In-Reply-To: <20131115201057.2faa13a6@opensuse.site>
-Content-Type: text/plain; charset=KOI8-R; format=flowed
-Content-Transfer-Encoding: 8bit
+	h=date:from:to:subject:message-id:in-reply-to:references:mime-version
+	:content-type:content-transfer-encoding;
+	bh=vPa1JjPCz0Zr7GVnrlaJ6xwHRp4+vDRvuluCEOXFsLc=;
+	b=VkQ+jYGhAhT+HP8opHre/NSS1MFn0z7xU6pWi1uB0o64tvL0EJZ2Ku81xuiongtJmW
+	lzcdBrb8huLGgRP7on5+9hR+31sZhjwBA//JM3WV7TcTtv+iJlKAV07AclZf3Vr8HnkY
+	pAUeg2ADw/MIKGNhx/4YuxFCFeuUKHKc1IvI1qlngDe1qf08rER4BThU/Mz+ikw7cJtI
+	pzAL32UYwkjiMfmQQO+7mqDDJYXQAIEwsEdPmPwF7WgQz7I7z+EA+tbLTI4Hw7TayDYC
+	JiNYQNgdRTjAj8nmd6QzH0Hi/Ty0m3hPDoA/p/XYc8Du3ucv+J4Aqi8Nnw8jdtsoBmvQ
+	TeZA==
+X-Received: by 10.152.225.161 with SMTP id rl1mr2146740lac.38.1384542807405;
+	Fri, 15 Nov 2013 11:13:27 -0800 (PST)
+Received: from opensuse.site (ppp91-76-174-89.pppoe.mtu-net.ru. [91.76.174.89])
+	by mx.google.com with ESMTPSA id c10sm205514lbd.9.2013.11.15.11.13.26
+	for <grub-devel@gnu.org> (version=SSLv3 cipher=RC4-SHA bits=128/128);
+	Fri, 15 Nov 2013 11:13:26 -0800 (PST)
+Date: Fri, 15 Nov 2013 23:13:25 +0400
+From: Andrey Borzenkov <arvidjaar@gmail.com>
+To: grub-devel@gnu.org
+Subject: Re: [PATCH] [ARM] Enable boot module for arm
+Message-ID: <20131115231325.1d3fa95a@opensuse.site>
+In-Reply-To: <51F34AE4.1080709@gmail.com>
+References: <51EBE025.6040302@gmail.com> <51F137FE.4030102@gmail.com>
+	<51F139FF.2030402@gmail.com> <51F13E82.7040207@gmail.com>
+	<20130727074625.64ad89d2@opensuse.site>
+	<51F34AE4.1080709@gmail.com>
+X-Mailer: Claws Mail 3.9.2 (GTK+ 2.24.18; x86_64-suse-linux-gnu)
+Mime-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2607:f8b0:4003:c02::22b
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
+X-Received-From: 2a00:1450:4010:c03::22b
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -61,99 +59,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 15 Nov 2013 18:48:07 -0000
+X-List-Received-Date: Fri, 15 Nov 2013 19:13:46 -0000
 
-Andrey Borzenkov wrote:
-> В Fri, 15 Nov 2013 10:04:15 -0600
-> Bruce Dubbs <bruce.dubbs@gmail.com> пишет:
->
->> I was notified by the GNU webmaster that he is getting complaints about
->> the manual at http://www.gnu.org/software/grub/manual/grub.html having a
->> broken link:
->>
->> http://www.gnu.org/software/grub/manual/multiboot.html#Top
->>
->> It should be
->>
->> http://www.gnu.org/software/grub/manual/multiboot/multiboot.html
->>
->> Although I do update the web information pages, I don't have a way to
->> update the main GRUB manual.  I'm not sure, but I think Colin updated
->> the current manual (which is still listed as Manual 2.00~rc1).
->>
->> Can we get this manual updated?
->>
->
->
-> The bug is not in manual. Link is generated by texinfo when converting
-> grub.texi to HTML. It just need to be regenerated with correct texinfo
-> version that knows how to translate multiboot link. See message below:
->
-> From: Andrey Borzenkov <arvidjaar@gmail.com>
-> To: webmasters-comment@gnu.org
-> Subject: Re: [gnu.org #832039] 404
-> Date: Fri, 31 May 2013 20:13:59 +0400
-> X-Mailer: Claws Mail 3.9.0 (GTK+ 2.24.18; x86_64-suse-linux-gnu)
->
-> В Wed, 29 May 2013 11:43:14 -0400
-> "Ineiev via RT" <webmasters-comment@gnu.org> пишет:
->
->>> [arvidjaar@gmail.com - Wed May 29 01:28:37 2013]:
->>> I'm not sure how. texinfo external references supports only base file
->>> name and assume that everything is located on the same level.
->>
->> Recent texinfo versions (5.0 and later) come with a database of
->> root URLs for different manuals; I'm not sure the manual you need
->> is included, but I think you could try (or at least ask on
->> bug-texinfo).
->>
->
-> Which just confirms - it needs fixing elsewhere, not in grub2 sources :)
->
-> Assuming current web layout, it would be this patch below and grub
-> manual must be regenerated by texinfo 5.x that includes this patch. I'm
-> not really feel to be competent enough to submit this patch myself - I
-> simply do not know how web location is decided.
->
-> Index: util/htmlxref.cnf
-> ===================================================================
-> --- util/htmlxref.cnf	(revision 5259)
-> +++ util/htmlxref.cnf	(working copy)
-> @@ -459,6 +459,9 @@
->
->   mtools		mono	${GS}/mtools/manual/mtools.html
->
-> +multiboot	mono	${GS}/grub/manual/multiboot/multiboot.html
-> +multiboot	node	${GS}/grub/manual/multiboot/html_node/
-> +
->   myserver	node	http://www.myserverproject.net/documentation/
->
->   nano		mono	http://www.nano-editor.org/dist/latest/nano.html
+=D0=92 Sat, 27 Jul 2013 06:21:56 +0200
+Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com> =D0=BF=D0=B8=
+=D1=88=D0=B5=D1=82:
 
+> On 27.07.2013 05:46, Andrey Borzenkov wrote:
+> > =D0=92 Thu, 25 Jul 2013 17:04:34 +0200
+> > Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com> =D0=BF=
+=D0=B8=D1=88=D0=B5=D1=82:
+> >
+> >>>
+> >> ARM branch won't be maintained anymore. My main problem with arm
+> >> currently is that testsuite works neither for arm-efi nor for arm-uboot
+> >> and I didn't find a way to make qemu load file from iso from either
+> >> u-boot or efi.
+> >
+> >
+> > Could you show command line used to run grub under qemu? So far I was
+> > unsuccessful to find working combination. Do you need special u-boot
+> > build?
+> I have exactly the same problem. It's possible to support verstile/pb=20
+> with armv5 but available u-boot tutorials for qemu ask you to=20
+> concatenate payload with u-boot itself which is annoying to handle.
 
-For now I made a hack to change the href entry in the html directly but 
-I didn't regenerate all the docs.
+With current grub (that added support for transparent caches on armv5)
+I can finally boot grub over PXE (core.img or rescue image; need to add
+netboot support) using qemu versatilepb.
 
-The latest version of texinfo is 5.2 and that does not have the patch 
-above, but the file says the latest is at 
-http://ftpmirror.gnu.org/texinfo/htmlxref.cnf. That file *does* have the 
-patch.
-
-Rebuilding texinfo with the latest htmlxref.cnf does fix the problem. 
-There are a couple of warnings though.  I'm using the GRUB-2.0.0 release 
-version since that's the latest official release and don't know if they 
-have been fixed in git or not.
-
-Speaking of official releases, has there been any thought into a new 
-stable release of GRUB?  It's been a while since 2.0 was released.
-
-   -- Bruce
-
-
-
-
-
-
-
-
+Now the problem is to do anything useful hard disk is needed and
+default u-boot for versatileqemu does not seem to offer any support (or
+may be it is qemu -M versatilepb). Were you successful in running arm
+port under qemu?
 
