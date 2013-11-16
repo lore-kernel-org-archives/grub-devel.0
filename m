@@ -1,54 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VhfMG-0007dx-0d
-	for mharc-grub-devel@gnu.org; Sat, 16 Nov 2013 07:52:16 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:59134)
+	id 1VhfOq-0000Ra-Oc
+	for mharc-grub-devel@gnu.org; Sat, 16 Nov 2013 07:54:56 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:59450)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VhfM5-0007dP-M4
-	for grub-devel@gnu.org; Sat, 16 Nov 2013 07:52:14 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1VhfOh-0000It-0P
+	for grub-devel@gnu.org; Sat, 16 Nov 2013 07:54:55 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VhfLx-0004QV-8b
-	for grub-devel@gnu.org; Sat, 16 Nov 2013 07:52:05 -0500
-Received: from mail-ee0-x22d.google.com ([2a00:1450:4013:c00::22d]:35526)
+	(envelope-from <arvidjaar@gmail.com>) id 1VhfOX-00055D-3r
+	for grub-devel@gnu.org; Sat, 16 Nov 2013 07:54:46 -0500
+Received: from mail-lb0-x22e.google.com ([2a00:1450:4010:c04::22e]:51341)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VhfLx-0004QH-1b
-	for grub-devel@gnu.org; Sat, 16 Nov 2013 07:51:57 -0500
-Received: by mail-ee0-f45.google.com with SMTP id d49so1591237eek.32
-	for <grub-devel@gnu.org>; Sat, 16 Nov 2013 04:51:56 -0800 (PST)
+	(envelope-from <arvidjaar@gmail.com>) id 1VhfOW-000556-RX
+	for grub-devel@gnu.org; Sat, 16 Nov 2013 07:54:37 -0500
+Received: by mail-lb0-f174.google.com with SMTP id y6so3500381lbh.5
+	for <grub-devel@gnu.org>; Sat, 16 Nov 2013 04:54:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type;
-	bh=W4YT+L4JoOKZfXZ1G+pFCXp4m+cVzNVf499ejMCNWI8=;
-	b=g/0btb4A//k66Zt6iqaGh0t6eQI1qpka12zRNQBITyfMAtRplfX3jopgPrSR5B317f
-	9BO8nSPpw1Jhx4n3r7g3l3icwd8IXE5iySjWOJBgn6wbZDkVILivaXhZjoMpYUETlSqU
-	vWURxsKHoxIbvJ965uygqZH503oKJj7taMNjHBNwZzLNLvWdIeihu0rjDwWoJqTRMNHy
-	W9mw1Fn4uN6SeU7Nsmy9s4QgoKL2fbfeF4hWJgCIwNkAtTxni3rBneR/hkzza2LRbmHG
-	6rIbARIexCrwNnvFFZY3ekdjmypiQb/GsF7CoH4xDXgyS8+lUeHSlDw2Q0vLzGWyndFf
-	mkqQ==
-X-Received: by 10.14.172.133 with SMTP id t5mr7530068eel.35.1384606316142;
-	Sat, 16 Nov 2013 04:51:56 -0800 (PST)
-Received: from [192.168.1.16] (31-249.1-85.cust.bluewin.ch. [85.1.249.31])
-	by mx.google.com with ESMTPSA id
-	j46sm16484235eew.18.2013.11.16.04.51.55 for <grub-devel@gnu.org>
-	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Sat, 16 Nov 2013 04:51:55 -0800 (PST)
-Message-ID: <52876A6A.7000604@gmail.com>
-Date: Sat, 16 Nov 2013 13:51:54 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:17.0) Gecko/20131005 Icedove/17.0.9
-MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH] MIPS grub_machine_get_bootlocation arguments are used
-References: <1384579551-31536-1-git-send-email-arvidjaar@gmail.com>
-In-Reply-To: <1384579551-31536-1-git-send-email-arvidjaar@gmail.com>
-X-Enigmail-Version: 1.5.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="----enig2LEBBXBMJBDMOHXICNLIL"
+	h=date:from:to:subject:message-id:in-reply-to:references:mime-version
+	:content-type; bh=PHdnzebm76N62LQUuokjrnZYrKFvHRcA2hVN5ZxU7FM=;
+	b=psOunReJauKSWRY5G/upWQdn6RI5kzKGzWOAXa72NKqNW2wrOOAJihCxHUjnIJbcAM
+	MjKSAnmpcLE4gQ8piK1f+BwaNfom6efHJ/ofUYZilhNxk7ItWq7kIrGE4xLqbOoIhrp0
+	LYUDlxceyhF1Isdv0o6y5m2BX/QxOpMJoVh/hUuwdt7r+JCIpGOmBGQ58Ol8ZzXS1P8d
+	0yC+3kxK1iQ2Ta/4+n24cZZvIN9xt3s/wTsgbLc1a+QlkufVsI10hruaa4f0VFcdL78F
+	KrwzYToTQPXRBnufyc5OXwQsXnn55yf55eNtuWYvufKEfSMO4F8cCq5nvFm+ZGFp2irr
+	J7+Q==
+X-Received: by 10.112.77.169 with SMTP id t9mr6383841lbw.3.1384606475507;
+	Sat, 16 Nov 2013 04:54:35 -0800 (PST)
+Received: from opensuse.site (ppp91-76-174-89.pppoe.mtu-net.ru. [91.76.174.89])
+	by mx.google.com with ESMTPSA id h4sm2339848lbe.15.2013.11.16.04.54.34
+	for <grub-devel@gnu.org> (version=SSLv3 cipher=RC4-SHA bits=128/128);
+	Sat, 16 Nov 2013 04:54:34 -0800 (PST)
+Date: Sat, 16 Nov 2013 16:54:33 +0400
+From: Andrey Borzenkov <arvidjaar@gmail.com>
+To: grub-devel@gnu.org
+Subject: Re: [PATCH] [ARM] Enable boot module for arm
+Message-ID: <20131116165433.687403d1@opensuse.site>
+In-Reply-To: <5286C02B.9050404@gmail.com>
+References: <51EBE025.6040302@gmail.com> <51F137FE.4030102@gmail.com>
+	<51F139FF.2030402@gmail.com> <51F13E82.7040207@gmail.com>
+	<20130727074625.64ad89d2@opensuse.site>
+	<51F34AE4.1080709@gmail.com>
+	<20131115231325.1d3fa95a@opensuse.site>
+	<5286C02B.9050404@gmail.com>
+X-Mailer: Claws Mail 3.9.2 (GTK+ 2.24.18; x86_64-suse-linux-gnu)
+Mime-Version: 1.0
+Content-Type: multipart/signed; micalg=PGP-SHA1;
+	boundary="Sig_/.ygKjwfrQbzj7Vue2Jey1ue";
+	protocol="application/pgp-signature"
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4013:c00::22d
+X-Received-From: 2a00:1450:4010:c04::22e
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -61,53 +61,71 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 16 Nov 2013 12:52:14 -0000
+X-List-Received-Date: Sat, 16 Nov 2013 12:54:55 -0000
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
-------enig2LEBBXBMJBDMOHXICNLIL
+--Sig_/.ygKjwfrQbzj7Vue2Jey1ue
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-Go ahead
-On 16.11.2013 06:25, Andrey Borzenkov wrote:
-> ---
->  grub-core/kern/mips/arc/init.c | 3 +--
->  1 file changed, 1 insertion(+), 2 deletions(-)
->=20
-> diff --git a/grub-core/kern/mips/arc/init.c b/grub-core/kern/mips/arc/i=
-nit.c
-> index f12026e..cb6c228 100644
-> --- a/grub-core/kern/mips/arc/init.c
-> +++ b/grub-core/kern/mips/arc/init.c
-> @@ -355,8 +355,7 @@ get_device_name_iter (grub_disk_t disk __attribute_=
-_ ((unused)),
->  }
-> =20
->  void
-> -grub_machine_get_bootlocation (char **device __attribute__ ((unused)),=
+=D0=92 Sat, 16 Nov 2013 01:45:31 +0100
+Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com> =D0=BF=D0=B8=
+=D1=88=D0=B5=D1=82:
 
-> -			       char **path __attribute__ ((unused)))
-> +grub_machine_get_bootlocation (char **device, char **path)
->  {
->    char *loaddev =3D boot_location;
->    char *pptr, *partptr;
->=20
+> On 15.11.2013 20:13, Andrey Borzenkov wrote:
+> > =D0=92 Sat, 27 Jul 2013 06:21:56 +0200
+> > Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com> =D0=BF=
+=D0=B8=D1=88=D0=B5=D1=82:
+> >=20
+> >> On 27.07.2013 05:46, Andrey Borzenkov wrote:
+> >>> =D0=92 Thu, 25 Jul 2013 17:04:34 +0200
+> >>> Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com> =D0=BF=
+=D0=B8=D1=88=D0=B5=D1=82:
+> >>>
+> >>>>>
+> >>>> ARM branch won't be maintained anymore. My main problem with arm
+> >>>> currently is that testsuite works neither for arm-efi nor for arm-ub=
+oot
+> >>>> and I didn't find a way to make qemu load file from iso from either
+> >>>> u-boot or efi.
+> >>>
+> >>>
+> >>> Could you show command line used to run grub under qemu? So far I was
+> >>> unsuccessful to find working combination. Do you need special u-boot
+> >>> build?
+> >> I have exactly the same problem. It's possible to support verstile/pb=
+=20
+> >> with armv5 but available u-boot tutorials for qemu ask you to=20
+> >> concatenate payload with u-boot itself which is annoying to handle.
+> >=20
+> > With current grub (that added support for transparent caches on armv5)
+> > I can finally boot grub over PXE (core.img or rescue image; need to add
+> > netboot support) using qemu versatilepb.
+> >=20
+> > Now the problem is to do anything useful hard disk is needed and
+> > default u-boot for versatileqemu does not seem to offer any support (or
+> > may be it is qemu -M versatilepb). Were you successful in running arm
+> > port under qemu?
+> >=20
+> I didn't do netboot but concatenated with u-boot. It worked to similar
+> extent as what you describe. Another promising board is vexpress but I
+> had problems with MMC support in u-boot don't remember what it was exactl=
+y.
 
 
+Do you mean physical board? The only qemu machine for which I was able
+to build working u-boot was versatilepb.
 
-------enig2LEBBXBMJBDMOHXICNLIL
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+--Sig_/.ygKjwfrQbzj7Vue2Jey1ue
+Content-Type: application/pgp-signature; name=signature.asc
+Content-Disposition: attachment; filename=signature.asc
 
 -----BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.15 (GNU/Linux)
-Comment: Using GnuPG with Icedove - http://www.enigmail.net/
+Version: GnuPG v2.0.19 (GNU/Linux)
 
-iF4EAREKAAYFAlKHamoACgkQmBXlbbo5nOvpywD/Q0i7S0nVo9ydxqIqMcsIQ+io
-xEQOSv3FSNP2+Do2hsABAKTNLhFe+EG+eUWlGQ2v/3eZH1GXU274bwyjTMTGyx8g
-=4pnE
+iEYEARECAAYFAlKHawoACgkQR6LMutpd94yBfQCguL91IWfQxL39Xqg2M9YfL5DA
++EUAoIDk03nlsRToulsXUUN31hlmPfn7
+=q6ms
 -----END PGP SIGNATURE-----
 
-------enig2LEBBXBMJBDMOHXICNLIL--
+--Sig_/.ygKjwfrQbzj7Vue2Jey1ue--
 
