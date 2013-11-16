@@ -1,54 +1,62 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VhfOq-0000Ra-Oc
-	for mharc-grub-devel@gnu.org; Sat, 16 Nov 2013 07:54:56 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:59450)
+	id 1VhfTw-00023m-EJ
+	for mharc-grub-devel@gnu.org; Sat, 16 Nov 2013 08:00:12 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:33221)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1VhfOh-0000It-0P
-	for grub-devel@gnu.org; Sat, 16 Nov 2013 07:54:55 -0500
+	(envelope-from <leif.lindholm@linaro.org>) id 1VhfTp-0001vU-6J
+	for grub-devel@gnu.org; Sat, 16 Nov 2013 08:00:11 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1VhfOX-00055D-3r
-	for grub-devel@gnu.org; Sat, 16 Nov 2013 07:54:46 -0500
-Received: from mail-lb0-x22e.google.com ([2a00:1450:4010:c04::22e]:51341)
+	(envelope-from <leif.lindholm@linaro.org>) id 1VhfTj-00075U-6e
+	for grub-devel@gnu.org; Sat, 16 Nov 2013 08:00:05 -0500
+Received: from mail-ee0-f41.google.com ([74.125.83.41]:39630)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1VhfOW-000556-RX
-	for grub-devel@gnu.org; Sat, 16 Nov 2013 07:54:37 -0500
-Received: by mail-lb0-f174.google.com with SMTP id y6so3500381lbh.5
-	for <grub-devel@gnu.org>; Sat, 16 Nov 2013 04:54:35 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=date:from:to:subject:message-id:in-reply-to:references:mime-version
-	:content-type; bh=PHdnzebm76N62LQUuokjrnZYrKFvHRcA2hVN5ZxU7FM=;
-	b=psOunReJauKSWRY5G/upWQdn6RI5kzKGzWOAXa72NKqNW2wrOOAJihCxHUjnIJbcAM
-	MjKSAnmpcLE4gQ8piK1f+BwaNfom6efHJ/ofUYZilhNxk7ItWq7kIrGE4xLqbOoIhrp0
-	LYUDlxceyhF1Isdv0o6y5m2BX/QxOpMJoVh/hUuwdt7r+JCIpGOmBGQ58Ol8ZzXS1P8d
-	0yC+3kxK1iQ2Ta/4+n24cZZvIN9xt3s/wTsgbLc1a+QlkufVsI10hruaa4f0VFcdL78F
-	KrwzYToTQPXRBnufyc5OXwQsXnn55yf55eNtuWYvufKEfSMO4F8cCq5nvFm+ZGFp2irr
-	J7+Q==
-X-Received: by 10.112.77.169 with SMTP id t9mr6383841lbw.3.1384606475507;
-	Sat, 16 Nov 2013 04:54:35 -0800 (PST)
-Received: from opensuse.site (ppp91-76-174-89.pppoe.mtu-net.ru. [91.76.174.89])
-	by mx.google.com with ESMTPSA id h4sm2339848lbe.15.2013.11.16.04.54.34
-	for <grub-devel@gnu.org> (version=SSLv3 cipher=RC4-SHA bits=128/128);
-	Sat, 16 Nov 2013 04:54:34 -0800 (PST)
-Date: Sat, 16 Nov 2013 16:54:33 +0400
-From: Andrey Borzenkov <arvidjaar@gmail.com>
-To: grub-devel@gnu.org
-Subject: Re: [PATCH] [ARM] Enable boot module for arm
-Message-ID: <20131116165433.687403d1@opensuse.site>
-In-Reply-To: <5286C02B.9050404@gmail.com>
+	(envelope-from <leif.lindholm@linaro.org>) id 1VhfTj-00075A-10
+	for grub-devel@gnu.org; Sat, 16 Nov 2013 07:59:59 -0500
+Received: by mail-ee0-f41.google.com with SMTP id t10so325626eei.28
+	for <grub-devel@gnu.org>; Sat, 16 Nov 2013 04:59:58 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20130820;
+	h=x-gm-message-state:date:from:to:subject:message-id:references
+	:mime-version:content-type:content-disposition
+	:content-transfer-encoding:in-reply-to:user-agent;
+	bh=AUTPCnPXMzS6zPqPLPptX46mrtJ0auBW9dzPpVBGUIg=;
+	b=etHrYJehWpkGJgW6sQQgIgEMiKNEynaAs/ZmS7RPeW5Ahub/DhVqVls1wRKSob7z2y
+	oH46wH2BgeO/eZETxtuSjB/OtrLNczA7qlSO8go0dO1IuhMY7kQSFskc/7BnO3PzD1rJ
+	Y2eZ5c+Lyod3thHeFnDzFHE4RCguJQCvu7fZm3xHYjhnPTF3a74kqXD/lflLV8hAD6E2
+	Wuw9bvL3deBAll4cr25hCqnQIyo7HSU22Vy92LKwFXigi2VbDH+tR+y5PVDCke84CoCP
+	VuZSQ9Io1yPtexBiNUxVNgAptuVrUkack7h0e/d5BqBtrWJKxBqbxz2Fg+GZ5P7/FVic
+	o3ew==
+X-Gm-Message-State: ALoCoQmH91CjZo6vs5cVHW+rRkuh3FpTrCWXKCxZfCyq440ZZiuX0/qH1HckglUOfFuaZufNsr9d
+X-Received: by 10.15.32.198 with SMTP id a46mr7649412eev.31.1384606798077;
+	Sat, 16 Nov 2013 04:59:58 -0800 (PST)
+Received: from rocoto.smurfnet.nu ([2001:4b98:dc0:41:216:3eff:fea7:75f3])
+	by mx.google.com with ESMTPSA id
+	g47sm16543456eeo.19.2013.11.16.04.59.56 for <grub-devel@gnu.org>
+	(version=TLSv1.2 cipher=RC4-SHA bits=128/128);
+	Sat, 16 Nov 2013 04:59:57 -0800 (PST)
+Date: Sat, 16 Nov 2013 14:00:10 +0100
+From: Leif Lindholm <leif.lindholm@linaro.org>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: [PATCH] arm: fix u-boot port syscall interface va_arg handling
+	(was Re: [PATCH] [ARM] Enable boot module for arm)
+Message-ID: <20131116130010.GD30374@rocoto.smurfnet.nu>
 References: <51EBE025.6040302@gmail.com> <51F137FE.4030102@gmail.com>
 	<51F139FF.2030402@gmail.com> <51F13E82.7040207@gmail.com>
 	<20130727074625.64ad89d2@opensuse.site>
 	<51F34AE4.1080709@gmail.com>
 	<20131115231325.1d3fa95a@opensuse.site>
 	<5286C02B.9050404@gmail.com>
-X-Mailer: Claws Mail 3.9.2 (GTK+ 2.24.18; x86_64-suse-linux-gnu)
-Mime-Version: 1.0
-Content-Type: multipart/signed; micalg=PGP-SHA1;
-	boundary="Sig_/.ygKjwfrQbzj7Vue2Jey1ue";
-	protocol="application/pgp-signature"
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:4010:c04::22e
+	<20131116123941.GC30374@rocoto.smurfnet.nu>
+	<528769EF.9070207@gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <528769EF.9070207@gmail.com>
+User-Agent: Mutt/1.5.21 (2010-09-15)
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+	[fuzzy]
+X-Received-From: 74.125.83.41
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -61,71 +69,27 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 16 Nov 2013 12:54:55 -0000
+X-List-Received-Date: Sat, 16 Nov 2013 13:00:11 -0000
 
---Sig_/.ygKjwfrQbzj7Vue2Jey1ue
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+On Sat, Nov 16, 2013 at 01:49:51PM +0100, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
+> On 16.11.2013 13:39, Leif Lindholm wrote:
+> > -	str     r9, transition_space + 8
+> You need to save r9. Otherwise GRUB will crash if compiled with clang.
 
-=D0=92 Sat, 16 Nov 2013 01:45:31 +0100
-Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com> =D0=BF=D0=B8=
-=D1=88=D0=B5=D1=82:
+Hmm, but this is a bug in clang in that case.
 
-> On 15.11.2013 20:13, Andrey Borzenkov wrote:
-> > =D0=92 Sat, 27 Jul 2013 06:21:56 +0200
-> > Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com> =D0=BF=
-=D0=B8=D1=88=D0=B5=D1=82:
-> >=20
-> >> On 27.07.2013 05:46, Andrey Borzenkov wrote:
-> >>> =D0=92 Thu, 25 Jul 2013 17:04:34 +0200
-> >>> Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com> =D0=BF=
-=D0=B8=D1=88=D0=B5=D1=82:
-> >>>
-> >>>>>
-> >>>> ARM branch won't be maintained anymore. My main problem with arm
-> >>>> currently is that testsuite works neither for arm-efi nor for arm-ub=
-oot
-> >>>> and I didn't find a way to make qemu load file from iso from either
-> >>>> u-boot or efi.
-> >>>
-> >>>
-> >>> Could you show command line used to run grub under qemu? So far I was
-> >>> unsuccessful to find working combination. Do you need special u-boot
-> >>> build?
-> >> I have exactly the same problem. It's possible to support verstile/pb=
-=20
-> >> with armv5 but available u-boot tutorials for qemu ask you to=20
-> >> concatenate payload with u-boot itself which is annoying to handle.
-> >=20
-> > With current grub (that added support for transparent caches on armv5)
-> > I can finally boot grub over PXE (core.img or rescue image; need to add
-> > netboot support) using qemu versatilepb.
-> >=20
-> > Now the problem is to do anything useful hard disk is needed and
-> > default u-boot for versatileqemu does not seem to offer any support (or
-> > may be it is qemu -M versatilepb). Were you successful in running arm
-> > port under qemu?
-> >=20
-> I didn't do netboot but concatenated with u-boot. It worked to similar
-> extent as what you describe. Another promising board is vexpress but I
-> had problems with MMC support in u-boot don't remember what it was exactl=
-y.
+From an ABI perspective, grub_uboot_syscall is a veneer:
+the only visible side effect it is permitted to have is to corrupt r12.
 
+We need to additionally switch r8 between grub and u-boot copy because
+u-boot uses it for its global data pointer, and lr because we need to
+corrupt it to make u-boot return to this veneer to switch the r8 back
+again.
 
-Do you mean physical board? The only qemu machine for which I was able
-to build working u-boot was versatilepb.
+This veneer should not touch anything else - so if we need to
+temporarily work around a toolchain ABI bug, can we do this via an
+ifdef and a config option?
 
---Sig_/.ygKjwfrQbzj7Vue2Jey1ue
-Content-Type: application/pgp-signature; name=signature.asc
-Content-Disposition: attachment; filename=signature.asc
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v2.0.19 (GNU/Linux)
-
-iEYEARECAAYFAlKHawoACgkQR6LMutpd94yBfQCguL91IWfQxL39Xqg2M9YfL5DA
-+EUAoIDk03nlsRToulsXUUN31hlmPfn7
-=q6ms
------END PGP SIGNATURE-----
-
---Sig_/.ygKjwfrQbzj7Vue2Jey1ue--
+/
+    Leif
 
