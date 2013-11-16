@@ -1,55 +1,56 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Vhlzi-0004h2-De
-	for mharc-grub-devel@gnu.org; Sat, 16 Nov 2013 14:57:26 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:39354)
+	id 1Vhm0f-0004xL-OA
+	for mharc-grub-devel@gnu.org; Sat, 16 Nov 2013 14:58:25 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:39497)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Vhlzc-0004g2-Ma
-	for grub-devel@gnu.org; Sat, 16 Nov 2013 14:57:25 -0500
+	(envelope-from <phcoder@gmail.com>) id 1Vhm0Z-0004vb-2x
+	for grub-devel@gnu.org; Sat, 16 Nov 2013 14:58:24 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VhlzY-0005rm-3z
-	for grub-devel@gnu.org; Sat, 16 Nov 2013 14:57:20 -0500
-Received: from mail-ea0-x22f.google.com ([2a00:1450:4013:c01::22f]:51952)
+	(envelope-from <phcoder@gmail.com>) id 1Vhm0S-0005y6-No
+	for grub-devel@gnu.org; Sat, 16 Nov 2013 14:58:19 -0500
+Received: from mail-ea0-x230.google.com ([2a00:1450:4013:c01::230]:53693)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VhlzX-0005rg-Rv
-	for grub-devel@gnu.org; Sat, 16 Nov 2013 14:57:16 -0500
-Received: by mail-ea0-f175.google.com with SMTP id z16so1624116ead.34
-	for <grub-devel@gnu.org>; Sat, 16 Nov 2013 11:57:14 -0800 (PST)
+	(envelope-from <phcoder@gmail.com>) id 1Vhm0S-0005xz-GJ
+	for grub-devel@gnu.org; Sat, 16 Nov 2013 14:58:12 -0500
+Received: by mail-ea0-f176.google.com with SMTP id m14so1592695eaj.7
+	for <grub-devel@gnu.org>; Sat, 16 Nov 2013 11:58:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=message-id:date:from:user-agent:mime-version:to:subject:references
 	:in-reply-to:content-type;
-	bh=N3QPD0P/AVTMaVz0e7U6mtqy3AsNJwelTYCtECz2+8o=;
-	b=kEJKO8FaX13vzHAomfXGvms6V53dDlv65MtArUklh4PVj8ks3Jia1jTl8TGDpPUVbq
-	hneqgj7Q1xk2uPRSTEjy0ukcb/P/xBqpsHIeM6jMT89D61UJj8jpTeNSoVEcOzk7EYYl
-	JL8FvhW12J0kGNbUQVEXv2kPpyPErbDJzB+t4JJvhPdIk+CrKUHiTCez7MQ93VnDyTOL
-	JMnViHv6QCxw4hb6qTmv64p20i5ATLe0qkw4K0bHpofWgmlcLgvLppfdnorbhmnqIQZ0
-	SlpMcb73ZIzn3OStVPiw5CotQ/P+HzoAMcU3OpxeoI1OCtBqlV8zaYLh9wrVIH9+EZWT
-	eMSg==
-X-Received: by 10.14.223.3 with SMTP id u3mr119645eep.138.1384631834916;
-	Sat, 16 Nov 2013 11:57:14 -0800 (PST)
+	bh=x1OSkjBaUEXQ+VdcfecyD1N8bLrnqTx35XlgOqMBikQ=;
+	b=AvB8y2tkQMZsj3kHy8HkyyT3R0I5dYt5+yd4XCFWM+BiQq8qvjTapE4JvGQeYsrGYt
+	4J4ekB/tjoZRPSWY1kDEDbQ3dSuNgM+0EFLdrPc9Y8Ib/TamfOdHP9PUC+MCQ8jlBcN+
+	x7F9mKPfc4TpGozkjlF090SibD4eTUOibFEN6K5+rjth51g/iPmeD54JmytgUCvBIk5r
+	XjiHOt4EAweFsR++uIce5lUs2HGKslt37XZ8MbEa09wj0A7C+KbTFjE3Ln5/ocw/aJwx
+	IcUHKaGzl6VpOjW7CzOnqJPq1NUxv4GRLGLH4XYWKxyh1oqVXyHoqVmMrBBAxxO0lNSO
+	adYg==
+X-Received: by 10.14.1.130 with SMTP id 2mr10069194eed.24.1384631891451;
+	Sat, 16 Nov 2013 11:58:11 -0800 (PST)
 Received: from [192.168.1.16] (31-249.1-85.cust.bluewin.ch. [85.1.249.31])
-	by mx.google.com with ESMTPSA id 1sm19794570eeg.4.2013.11.16.11.57.13
+	by mx.google.com with ESMTPSA id 44sm19796705eek.5.2013.11.16.11.58.10
 	for <grub-devel@gnu.org>
 	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Sat, 16 Nov 2013 11:57:14 -0800 (PST)
-Message-ID: <5287CE19.3000909@gmail.com>
-Date: Sat, 16 Nov 2013 20:57:13 +0100
+	Sat, 16 Nov 2013 11:58:10 -0800 (PST)
+Message-ID: <5287CE51.4080701@gmail.com>
+Date: Sat, 16 Nov 2013 20:58:09 +0100
 From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
 	<phcoder@gmail.com>
 User-Agent: Mozilla/5.0 (X11; Linux x86_64;
 	rv:17.0) Gecko/20131005 Icedove/17.0.9
 MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: Install_c merge intention
-References: <527E2FBD.6060501@gmail.com>
-	<20131116235225.133d6fcf@opensuse.site>
-In-Reply-To: <20131116235225.133d6fcf@opensuse.site>
+To: grub-devel@gnu.org
+Subject: Re: [RFC] New port to arm64-efi
+References: <1384432539-7696-1-git-send-email-leif.lindholm@linaro.org>
+	<5284D8E1.3000504@gmail.com>
+	<20131114153112.GH13408@rocoto.smurfnet.nu>
+In-Reply-To: <20131114153112.GH13408@rocoto.smurfnet.nu>
 X-Enigmail-Version: 1.5.1
 Content-Type: multipart/signed; micalg=pgp-sha512;
 	protocol="application/pgp-signature";
-	boundary="----enig2DPTDTAAJENEUUDKFQTHU"
+	boundary="----enig2JSBNSHNBBTTFNPQRMHOK"
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4013:c01::22f
+X-Received-From: 2a00:1450:4013:c01::230
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -62,43 +63,92 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 16 Nov 2013 19:57:25 -0000
+X-List-Received-Date: Sat, 16 Nov 2013 19:58:24 -0000
 
 This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
-------enig2DPTDTAAJENEUUDKFQTHU
+------enig2JSBNSHNBBTTFNPQRMHOK
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-On 16.11.2013 20:52, Andrey Borzenkov wrote:
-> =D0=92 Sat, 09 Nov 2013 13:51:09 +0100
-> Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com> =D0=BF=D0=
-=B8=D1=88=D0=B5=D1=82:
->=20
->> Hello, all. install_c is feature complete and I intent to make it
->> upstream unless issues are raised until 16 Nov. It's available under
->> http://git.savannah.gnu.org/cgit/grub.git/log/?h=3Dphcoder/install_c
->>
->=20
-> Hmm ... I noticed that you set quite a number of options as
-> OPTION_HIDDEN. That is fine, they are not meant for everyday use, but
-> how should users become aware of them? Read the source is not really th=
-e
-> option here (oops, pun unintended). They are not documented in grub.inf=
-o
-> either.
->=20
-> I hoped arpg provides some way to show them (--help-all or similar) but=
+I've imported the port to a branch leiflindholm/arm64 applying few fixes
+I mentioned. Could you test it?
+On 14.11.2013 16:31, Leif Lindholm wrote:
+> On Thu, Nov 14, 2013 at 03:06:25PM +0100, Vladimir '=CF=86-coder/phcode=
+r' Serbinenko wrote:
+>> Good work. Few minor problems:
+>> On 14.11.2013 13:35, Leif Lindholm wrote:
+>>> +
+>>> +  grub_arch_sync_caches_real (address, len);
+>> Why not do alignment here? You could align for both dcache and icache,=
 
-> apparently not.
+>> this simplifies asm part and makes it a bit more robust.
+>>> +  grub_uint32_t insword, insmask;
+>>> +  grub_ssize_t offset, offset_low, offset_high;
+>>> +
+>>> +  insword =3D grub_le_to_cpu32 (*place);
+>>> +  insmask =3D 0xfc000000;
+>>> +
+>>> +  offset_low =3D -(1 << 27);
+>>> +  offset_high =3D (1 << 27) - 1;
+>>> +
+>> Should be declared as const.
+> =20
+> Good point.
 >=20
-> Those options were shown before so it can be considered regression.
+>>> +int grub_setjmp (grub_jmp_buf env) __attribute__ ((returns_twice));
+>> We have a macro for returns_twice.
 >=20
-> Any ideas how to handle this?
+> Ah, I missed when that was introduced. Will fix.
 >=20
-The removed options is because instead of using external tools grub-*
-the C version simply links with appropriate C files and uses functions
-directly and so gets away with trouble of locating binaries.
+>>> +/* Unaligned accesses only supported if MMU enabled */
+>>> +#define GRUB_HAVE_UNALIGNED_ACCESS 1
+>>> +
+>> Feels like it shouldn't be defined:
+>> #undef GRUB_HAVE_UNALIGNED_ACCESS
+>> Not defining those does no harm unless there is some weird unaligned d=
+evice.
 >=20
+> Ok.
+> MMU is always enabled with UEFI though.
+>=20
+>>> diff --git a/util/grub-install.in b/util/grub-install.in
+>>> index 4cddf5e..a882acf 100644
+>>> --- a/util/grub-install.in
+>>> +++ b/util/grub-install.in
+>>> @@ -280,6 +280,8 @@ if [ x$source_directory =3D x ]; then
+>>>  		;;
+>>>  	    x"arm"*)
+>>>  		target=3D"arm-uboot";;
+>>> +	    x"aarch64"*)
+>>> +		target=3D"arm64-efi";;
+>>>  	    *)
+>>>  		gettext "Unable to determine your platform. Use --target." ;
+>>>  		echo	;;
+>>> @@ -434,6 +436,8 @@ if [ x"$grub_modinfo_platform" =3D xefi ]; then
+>>>  		    efi_file=3DBOOTIA64.EFI ;;
+>>>  		arm)
+>>>  		    efi_file=3DBOOTARM.EFI ;;
+>>> +		arm64)
+>>> +		    efi_file=3DBOOTAARCH64.EFI ;;
+>>>  	    esac
+>>>  	else
+>>>  	    # It is convenient for each architecture to have a different
+>>> @@ -450,6 +454,8 @@ if [ x"$grub_modinfo_platform" =3D xefi ]; then
+>>>  		    efi_file=3Dgrubia64.efi ;;
+>>>  		arm)
+>>>  		    efi_file=3Dgrubarm.efi ;;
+>>> +		arm64)
+>>> +		    efi_file=3Dgrubarm64.efi ;;
+>>>  		*)
+>>>  		    efi_file=3Dgrub.efi ;;
+>>>  	    esac
+>> I'l need to merge those into install_c. Will you be available to test =
+it?
+>=20
+> Sure.
+>=20
+> /
+>     Leif
 >=20
 > _______________________________________________
 > Grub-devel mailing list
@@ -108,7 +158,7 @@ directly and so gets away with trouble of locating binaries.
 
 
 
-------enig2DPTDTAAJENEUUDKFQTHU
+------enig2JSBNSHNBBTTFNPQRMHOK
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="signature.asc"
@@ -117,10 +167,10 @@ Content-Disposition: attachment; filename="signature.asc"
 Version: GnuPG v1.4.15 (GNU/Linux)
 Comment: Using GnuPG with Icedove - http://www.enigmail.net/
 
-iF4EAREKAAYFAlKHzhkACgkQmBXlbbo5nOu7CgEAgfGJMo06vn/3bG9pUQNMG91i
-hnLk53xR5HUADVVrYeYA/3S63nisgOEELNAvzt6V3+h575NPFXybr2xgtE2CDXGZ
-=w4Pe
+iF4EAREKAAYFAlKHzlEACgkQmBXlbbo5nOsSrQD/TfOBGivwcyRcC34W+Q9hIiVn
+SowbZCOIIJVT8xFqFm8A/jAu3PXwPcE1ljvlGLemUk+TjjukiVp373/oPaFFiO/T
+=afJ9
 -----END PGP SIGNATURE-----
 
-------enig2DPTDTAAJENEUUDKFQTHU--
+------enig2JSBNSHNBBTTFNPQRMHOK--
 
