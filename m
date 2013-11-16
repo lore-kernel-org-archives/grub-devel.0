@@ -1,58 +1,47 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VhU1F-0001bd-5s
-	for mharc-grub-devel@gnu.org; Fri, 15 Nov 2013 19:45:49 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:33711)
+	id 1VhXpa-0005MZ-OE
+	for mharc-grub-devel@gnu.org; Fri, 15 Nov 2013 23:50:02 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:54390)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VhU17-0001ai-Fz
-	for grub-devel@gnu.org; Fri, 15 Nov 2013 19:45:46 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1VhXpT-0005ML-La
+	for grub-devel@gnu.org; Fri, 15 Nov 2013 23:50:01 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VhU11-0005G2-Vg
-	for grub-devel@gnu.org; Fri, 15 Nov 2013 19:45:41 -0500
-Received: from mail-ea0-x231.google.com ([2a00:1450:4013:c01::231]:34304)
+	(envelope-from <arvidjaar@gmail.com>) id 1VhXpO-0003av-3A
+	for grub-devel@gnu.org; Fri, 15 Nov 2013 23:49:55 -0500
+Received: from mail-la0-x231.google.com ([2a00:1450:4010:c03::231]:51348)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VhU11-0005Fv-GT
-	for grub-devel@gnu.org; Fri, 15 Nov 2013 19:45:35 -0500
-Received: by mail-ea0-f177.google.com with SMTP id f15so1585372eak.36
-	for <grub-devel@gnu.org>; Fri, 15 Nov 2013 16:45:33 -0800 (PST)
+	(envelope-from <arvidjaar@gmail.com>) id 1VhXpN-0003ar-Qp
+	for grub-devel@gnu.org; Fri, 15 Nov 2013 23:49:50 -0500
+Received: by mail-la0-f49.google.com with SMTP id er20so3322126lab.8
+	for <grub-devel@gnu.org>; Fri, 15 Nov 2013 20:49:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type;
-	bh=CagURCAB3K25RszUy+Qh6k5PpbPIBJNL391gIEHxVTA=;
-	b=yLh1D5vkfQERqjJZfTaZ1jchDjVvbYGfCM+WlvtubUp8X2VUWto4aA9jxFcmuAzJP7
-	jAzXsjp3aiwabCfKxFP5zOgLk71b063XcnQoHjMXjIHIfri9Deq6Fx+N23jvXcNMw4jO
-	v+isH2H9vl7H4ZcZCsYgLGt/0/oYe/weNfpe20hJGlTbZtw64si9dJA6WWhRuNnxgPM+
-	08BBNr4IjAL+etv9mNTi5vDLQBqE1iXeVZQdMu2cQf18xR6YLchr68wIz2BmhagkgLwm
-	asM16XUqlk5oQYRzULnKZtfPw2dzzstucRKReOhObpJHxUTwZt6kIjLnGA3n+McgQHzy
-	VGTg==
-X-Received: by 10.15.108.142 with SMTP id cd14mr2070308eeb.139.1384562733515; 
-	Fri, 15 Nov 2013 16:45:33 -0800 (PST)
-Received: from [192.168.1.16] (31-249.1-85.cust.bluewin.ch. [85.1.249.31])
-	by mx.google.com with ESMTPSA id b42sm11356259eem.9.2013.11.15.16.45.32
+	h=from:to:subject:date:message-id:in-reply-to:references;
+	bh=b1olp3S6bSsbagA0CEmwGimx3Nq0P9SiRZjqnXJTN7I=;
+	b=EQScxGe1Zyrj1+sppUjGfkKZ9YXsuR74Vssqi4xgOSEHGqOvMSKUd56TPyMNhW6oFN
+	wpIRRmkoW/N6z6rxmEOI7a5o4Pz6gnE1OWOLh40BPBEUxzhD9+5pYy4fOO8gGIP7QrDu
+	z5uiP2+AxH9tIE4q60kjUS62M75iA1C3hzN7HcEGjcwqAOq0vo8dzEmCe/t9/DXxfEJN
+	0VMipLc6hgulUJlczsYHu+YL0e5eWo3uyneizzPBLVRXgZp52Wj4Z8EsVzFkSTinhq8V
+	KIONMzRZcezjubouogJeuzJaN32h9hRCn7PBgH6Ak4ywbn5ry7+YASZOTn1FitVZCatO
+	ssTw==
+X-Received: by 10.112.51.101 with SMTP id j5mr5495557lbo.17.1384577388492;
+	Fri, 15 Nov 2013 20:49:48 -0800 (PST)
+Received: from localhost.localdomain (ppp91-76-174-89.pppoe.mtu-net.ru.
+	[91.76.174.89])
+	by mx.google.com with ESMTPSA id pg3sm4333832lbb.7.2013.11.15.20.49.47
 	for <grub-devel@gnu.org>
-	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Fri, 15 Nov 2013 16:45:32 -0800 (PST)
-Message-ID: <5286C02B.9050404@gmail.com>
-Date: Sat, 16 Nov 2013 01:45:31 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:17.0) Gecko/20131005 Icedove/17.0.9
-MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH] [ARM] Enable boot module for arm
-References: <51EBE025.6040302@gmail.com> <51F137FE.4030102@gmail.com>
-	<51F139FF.2030402@gmail.com> <51F13E82.7040207@gmail.com>
-	<20130727074625.64ad89d2@opensuse.site>
-	<51F34AE4.1080709@gmail.com>
-	<20131115231325.1d3fa95a@opensuse.site>
-In-Reply-To: <20131115231325.1d3fa95a@opensuse.site>
-X-Enigmail-Version: 1.5.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="----enig2NUVJHCKFAMJWANGSBCDQ"
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Fri, 15 Nov 2013 20:49:48 -0800 (PST)
+From: Andrey Borzenkov <arvidjaar@gmail.com>
+To: grub-devel@gnu.org
+Subject: [PATCH] restore -nostdlib for libgcc symbols tests
+Date: Sat, 16 Nov 2013 08:49:44 +0400
+Message-Id: <1384577384-30226-1-git-send-email-arvidjaar@gmail.com>
+X-Mailer: git-send-email 1.8.1.4
+In-Reply-To: <528632AF.8090303@gmail.com>
+References: <528632AF.8090303@gmail.com>
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4013:c01::231
+X-Received-From: 2a00:1450:4010:c03::231
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -65,76 +54,39 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 16 Nov 2013 00:45:47 -0000
+X-List-Received-Date: Sat, 16 Nov 2013 04:50:01 -0000
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
-------enig2NUVJHCKFAMJWANGSBCDQ
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+> -static shouldn't create problems. Adding -nostdlib like I proposed
+> should solve the problem.
 
-On 15.11.2013 20:13, Andrey Borzenkov wrote:
-> =D0=92 Sat, 27 Jul 2013 06:21:56 +0200
-> Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com> =D0=BF=D0=
-=B8=D1=88=D0=B5=D1=82:
->=20
->> On 27.07.2013 05:46, Andrey Borzenkov wrote:
->>> =D0=92 Thu, 25 Jul 2013 17:04:34 +0200
->>> Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com> =D0=BF=
-=D0=B8=D1=88=D0=B5=D1=82:
->>>
->>>>>
->>>> ARM branch won't be maintained anymore. My main problem with arm
->>>> currently is that testsuite works neither for arm-efi nor for arm-ub=
-oot
->>>> and I didn't find a way to make qemu load file from iso from either
->>>> u-boot or efi.
->>>
->>>
->>> Could you show command line used to run grub under qemu? So far I was=
+Right, it was fallout of "plug the leakage" patch. I think below
+patch is more aligned with the rest of code.
 
->>> unsuccessful to find working combination. Do you need special u-boot
->>> build?
->> I have exactly the same problem. It's possible to support verstile/pb =
+Commit 24f4e57c4684471da088c504dec0380886eece0c plugged leakage
+of CFLAGS between individual tests, which broke test for libgcc
+symbols. It needs -nostdlib which was set in previous test and
+inherited before. Set it explicitly.
 
->> with armv5 but available u-boot tutorials for qemu ask you to=20
->> concatenate payload with u-boot itself which is annoying to handle.
->=20
-> With current grub (that added support for transparent caches on armv5)
-> I can finally boot grub over PXE (core.img or rescue image; need to add=
+---
+ configure.ac | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-> netboot support) using qemu versatilepb.
->=20
-> Now the problem is to do anything useful hard disk is needed and
-> default u-boot for versatileqemu does not seem to offer any support (or=
-
-> may be it is qemu -M versatilepb). Were you successful in running arm
-> port under qemu?
->=20
-I didn't do netboot but concatenated with u-boot. It worked to similar
-extent as what you describe. Another promising board is vexpress but I
-had problems with MMC support in u-boot don't remember what it was exactl=
-y.
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->=20
-
-
-
-------enig2NUVJHCKFAMJWANGSBCDQ
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.15 (GNU/Linux)
-Comment: Using GnuPG with Icedove - http://www.enigmail.net/
-
-iF4EAREKAAYFAlKGwCsACgkQmBXlbbo5nOvC1QD/XWIS7enWtixOoE2EpQKIrEaX
-yRwYRppir2PDU2Sk/KAA+wS0UFfxdhY6MfeuT0FgmDSCVmDL0hZXa5U1ZCVXJ9ZV
-=21x0
------END PGP SIGNATURE-----
-
-------enig2NUVJHCKFAMJWANGSBCDQ--
+diff --git a/configure.ac b/configure.ac
+index 2c4f019..1842910 100644
+--- a/configure.ac
++++ b/configure.ac
+@@ -815,9 +815,9 @@ LIBS="$TARGET_LIBGCC"
+ grub_ASM_USCORE
+ if test "x$TARGET_APPLE_LINKER" = x0 ; then
+ if test x$grub_cv_asm_uscore = xyes; then
+-CFLAGS="$TARGET_CFLAGS -Wl,--defsym,_abort=_main"
++CFLAGS="$TARGET_CFLAGS -nostdlib -Wl,--defsym,_abort=_main"
+ else
+-CFLAGS="$TARGET_CFLAGS -Wl,--defsym,abort=main"
++CFLAGS="$TARGET_CFLAGS -nostdlib -Wl,--defsym,abort=main"
+ fi
+ fi
+ 
+-- 
+tg: (59ba9d1..) u/configure_nostdlib (depends on: master)
 
