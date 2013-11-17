@@ -1,55 +1,42 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VhmE9-0007NJ-OE
-	for mharc-grub-devel@gnu.org; Sat, 16 Nov 2013 15:12:21 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:40925)
+	id 1Vi15x-0003Ov-D0
+	for mharc-grub-devel@gnu.org; Sun, 17 Nov 2013 07:04:53 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:55329)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VhmE3-0007N4-Dv
-	for grub-devel@gnu.org; Sat, 16 Nov 2013 15:12:19 -0500
+	(envelope-from <starous@volny.cz>) id 1Vi15q-0003Iu-11
+	for grub-devel@gnu.org; Sun, 17 Nov 2013 07:04:51 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VhmDy-0001Cc-3M
-	for grub-devel@gnu.org; Sat, 16 Nov 2013 15:12:15 -0500
-Received: from mail-ea0-x22b.google.com ([2a00:1450:4013:c01::22b]:43896)
+	(envelope-from <starous@volny.cz>) id 1Vi15k-0003Av-Ls
+	for grub-devel@gnu.org; Sun, 17 Nov 2013 07:04:45 -0500
+Received: from smtp.volny.cz ([2001:4de8:71c:62::33]:49756)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VhmDx-0001CS-SH
-	for grub-devel@gnu.org; Sat, 16 Nov 2013 15:12:10 -0500
-Received: by mail-ea0-f171.google.com with SMTP id h10so1652994eak.30
-	for <grub-devel@gnu.org>; Sat, 16 Nov 2013 12:12:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type;
-	bh=ViYIDHw8+bdSov1AMw48MhhF3kCQHPpZ5fASZcYrmWY=;
-	b=lS7reCQW0MOHpf30rafXQlUj0sQ9PTZXAJA/4aKY2/ytVex06V00FFKj5ixj1PIBaG
-	dliU773BtA3RHTcI7VZFs0d233yb5h7uS5yhTPZ6E1C5ApGvgdTR8UYKQWcXdcTlqdfx
-	N1Y6omIjMwygPtWhlHLT+FgbTIiS8atCpXM0B2ilN2ncahFsX44VUEuzwDJS7sm0kr0Z
-	s4Vb8T2bpSHh0bGMqFbNLVmeb0YENR/TfGEIwrev1O3WVoWT9TgOyRWhBtGCEoKHLwu4
-	v7dfKe+4fMCNIa1UlNU0JGL4pXmks3xDO3J0Y0gd9eSfmSwUf8DmmgwVC8tvGKWjjhFU
-	aILg==
-X-Received: by 10.14.107.133 with SMTP id o5mr170259eeg.110.1384632728903;
-	Sat, 16 Nov 2013 12:12:08 -0800 (PST)
-Received: from [192.168.1.16] (31-249.1-85.cust.bluewin.ch. [85.1.249.31])
-	by mx.google.com with ESMTPSA id
-	o47sm19844609eem.21.2013.11.16.12.12.08 for <grub-devel@gnu.org>
-	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Sat, 16 Nov 2013 12:12:08 -0800 (PST)
-Message-ID: <5287D197.6070300@gmail.com>
-Date: Sat, 16 Nov 2013 21:12:07 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
+	(envelope-from <starous@volny.cz>) id 1Vi15k-0003AK-GC
+	for grub-devel@gnu.org; Sun, 17 Nov 2013 07:04:40 -0500
+Received: from [192.168.6.11] (unknown [193.86.90.90])
+	(using TLSv1 with cipher DHE-RSA-CAMELLIA256-SHA (256/256 bits))
+	(No client certificate requested)
+	(Authenticated sender: starous@volny.cz)
+	by smtp.volny.cz (Postfix) with ESMTPSA id CFC31260D36
+	for <grub-devel@gnu.org>; Sun, 17 Nov 2013 13:04:36 +0100 (CET)
+Message-ID: <5288B0D6.3030005@volny.cz>
+Date: Sun, 17 Nov 2013 13:04:38 +0100
+From: =?UTF-8?B?QWxlxaEgTmVzcnN0YQ==?= <starous@volny.cz>
 User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:17.0) Gecko/20131005 Icedove/17.0.9
+	rv:24.0) Gecko/20100101 Thunderbird/24.1.0
 MIME-Version: 1.0
-To: grub-devel@gnu.org
-Subject: Re: Install_c merge intention
-References: <527E2FBD.6060501@gmail.com>
-	<20131116235225.133d6fcf@opensuse.site>
-In-Reply-To: <20131116235225.133d6fcf@opensuse.site>
-X-Enigmail-Version: 1.5.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="----enig2JITETVRASNRQKHPCBEHX"
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: [grub-devel] loongson-2f mini-pc (fuloong) elf image generation.
+References: <CALUrRGf91+tjCd99Vo=900=7JStbEaOqmGsF7babf-C_f3=zvg@mail.gmail.com>	<51F2AE5E.5070700@gmail.com>	<CALUrRGchN_chd5L_A0BVHyZ7e3LJ0gv7tqry0q8yFeKffZVyDQ@mail.gmail.com>	<51F522F1.1030507@volny.cz>
+	<51F524DE.4040903@volny.cz>	<CALUrRGeS7zMGhz6A_SRrv0YLo5gvwoaPZngoKGn69Puu5a6kbw@mail.gmail.com>	<5238AD0C.60608@gmail.com>	<CALUrRGeduz4CEZmCq-oQRVp=u+6uRNP2UqZOQuVjxLe0FKWG=A@mail.gmail.com>	<CALUrRGeXHE7pCAtdEc0vR1KD0DLR2b_yfbKhFLF3DBuD4tRJ3g@mail.gmail.com>	<526D5531.7030601@gmail.com>	<CALUrRGcXHm+S9cFxGc+kUYYZaKEobJBWjCVAEB_S-KfntS6vLw@mail.gmail.com>	<526D7190.2090305@volny.cz>
+	<526D9702.4060403@gmail.com>	<52700009.1020903@volny.cz>
+	<52741C88.8090803@volny.cz>	<5274243E.3080101@gmail.com>	<CALUrRGeai5wPs2rJb_bA6DRCPxrkGuwmGzCDm7H19Z=nbTHuZA@mail.gmail.com>	<5276F585.6020701@gmail.com>	<CALUrRGd0FazN+a=q7eyk6-GcWuAAreyNfzE-nnkC5D-1M3UrNA@mail.gmail.com>
+	<CALUrRGfy-dCSkQiPRom_uvD+b1i3ufhQL1W2eGsTQgMmV5VyVw@mail.gmail.com>
+In-Reply-To: <CALUrRGfy-dCSkQiPRom_uvD+b1i3ufhQL1W2eGsTQgMmV5VyVw@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4013:c01::22b
+X-Received-From: 2001:4de8:71c:62::33
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -62,64 +49,45 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 16 Nov 2013 20:12:20 -0000
+X-List-Received-Date: Sun, 17 Nov 2013 12:04:51 -0000
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
-------enig2JITETVRASNRQKHPCBEHX
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Hi,
+something went wrong with debug.
+It looks like serial output stopped work...
+But it worked before, in output you sent 27.10.2013... Did you change=20
+something else than misc.c?
 
-On 16.11.2013 20:52, Andrey Borzenkov wrote:
-> =D0=92 Sat, 09 Nov 2013 13:51:09 +0100
-> Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com> =D0=BF=D0=
-=B8=D1=88=D0=B5=D1=82:
->=20
->> Hello, all. install_c is feature complete and I intent to make it
->> upstream unless issues are raised until 16 Nov. It's available under
->> http://git.savannah.gnu.org/cgit/grub.git/log/?h=3Dphcoder/install_c
+We need somebody's help - Vladimir?
+Or somebody else who knows deep details about GRUB debugging via serial=20
+line on early start of GRUB?
+
+BR,
+Ales
+
+Dne 10.11.2013 20:10, Javier Vasquez napsal(a):
+> On 11/10/13, Javier Vasquez <j.e.vasquez.v@gmail.com> wrote:
+>> On Sun, Nov 3, 2013 at 7:16 PM, Vladimir '=CF=86-coder/phcoder' Serbin=
+enko
+>>> When you do grub_dprintf change you have to do it like:
+>>>    if (!debug)
+>>> #ifdef GRUB_UTIL
+>>>       return;
+>>> #else
+>>>       debug=3D"all";
+>>> #endif
 >>
->=20
-> Hmm ... I noticed that you set quite a number of options as
-> OPTION_HIDDEN. That is fine, they are not meant for everyday use, but
-> how should users become aware of them? Read the source is not really th=
-e
-> option here (oops, pun unintended). They are not documented in grub.inf=
-o
-> either.
->=20
-> I hoped arpg provides some way to show them (--help-all or similar) but=
-
-> apparently not.
->=20
-> Those options were shown before so it can be considered regression.
->=20
-> Any ideas how to handle this?
->=20
-I added --no-bootsector for skipping grub-setup stage and accept
-incredible arguments to grub-setup as synonym to --no-bootsector
->=20
->=20
+>>
+>> I'll be sending the grub.cfg from the mini-pc later, but now I'm able
+>> to see very little output through the serial interface.  Attached goes
+>> this output.
+>
+> Attached goes the grub.cfg used...
+>
+>
+>
 > _______________________________________________
 > Grub-devel mailing list
 > Grub-devel@gnu.org
 > https://lists.gnu.org/mailman/listinfo/grub-devel
->=20
-
-
-
-------enig2JITETVRASNRQKHPCBEHX
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.15 (GNU/Linux)
-Comment: Using GnuPG with Icedove - http://www.enigmail.net/
-
-iF4EAREKAAYFAlKH0ZcACgkQmBXlbbo5nOt2hAD/V0l4MSJr2TrDb3jMmIXEoaMH
-J95FACDR5UwsSg3QLfMA/06AS/rdpcSLw+lOHyVSHykO1+1X4/QTSkTIy7YP1SzQ
-=dILm
------END PGP SIGNATURE-----
-
-------enig2JITETVRASNRQKHPCBEHX--
+>
 
