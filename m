@@ -1,48 +1,39 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Vi8hB-0005pC-Pf
-	for mharc-grub-devel@gnu.org; Sun, 17 Nov 2013 15:11:49 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:46979)
+	id 1ViKH2-0003O8-T9
+	for mharc-grub-devel@gnu.org; Mon, 18 Nov 2013 03:33:36 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:53781)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <lists@colorremedies.com>) id 1Vi8h4-0005ox-0D
-	for grub-devel@gnu.org; Sun, 17 Nov 2013 15:11:48 -0500
+	(envelope-from <holgerg@hgsys.de>) id 1ViKGu-0003Np-CA
+	for Grub-devel@gnu.org; Mon, 18 Nov 2013 03:33:35 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <lists@colorremedies.com>) id 1Vi8gv-00043w-FT
-	for grub-devel@gnu.org; Sun, 17 Nov 2013 15:11:41 -0500
-Received: from [50.115.112.57] (port=58594 helo=slmp-550-94.slc.westdc.net)
+	(envelope-from <holgerg@hgsys.de>) id 1ViKGk-0002dm-Uf
+	for Grub-devel@gnu.org; Mon, 18 Nov 2013 03:33:28 -0500
+Received: from moutng.kundenserver.de ([212.227.17.10]:60760)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <lists@colorremedies.com>) id 1Vi8gv-00043I-5t
-	for grub-devel@gnu.org; Sun, 17 Nov 2013 15:11:33 -0500
-Received: from c-50-183-15-223.hsd1.co.comcast.net ([50.183.15.223]:54468
-	helo=[192.168.1.126])
-	by slmp-550-94.slc.westdc.net with esmtpsa (TLSv1:AES128-SHA:128)
-	(Exim 4.80.1) (envelope-from <lists@colorremedies.com>)
-	id 1Vi8gr-002kCH-ND
-	for grub-devel@gnu.org; Sun, 17 Nov 2013 13:11:30 -0700
-Content-Type: text/plain; charset=us-ascii
-Mime-Version: 1.0 (Mac OS X Mail 6.6 \(1510\))
-Subject: Re: Grub PARTUUID vs UUID
-From: Chris Murphy <lists@colorremedies.com>
-In-Reply-To: <6A6B73A8-6CEB-4228-9AE0-9491B84307B1@colorremedies.com>
-Date: Sun, 17 Nov 2013 13:11:28 -0700
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <CEC3F119-7746-4565-8E89-C2CF0F70E133@colorremedies.com>
-References: <52686BB2.2030004@gmail.com>
-	<6A6B73A8-6CEB-4228-9AE0-9491B84307B1@colorremedies.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-X-Mailer: Apple Mail (2.1510)
-X-AntiAbuse: This header was added to track abuse,
-	please include it with any abuse report
-X-AntiAbuse: Primary Hostname - slmp-550-94.slc.westdc.net
-X-AntiAbuse: Original Domain - gnu.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - colorremedies.com
-X-Get-Message-Sender-Via: slmp-550-94.slc.westdc.net: authenticated_id:
-	whatever@colorremedies.com
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
-X-Received-From: 50.115.112.57
+	(envelope-from <holgerg@hgsys.de>) id 1ViKGk-0002d5-Kr
+	for Grub-devel@gnu.org; Mon, 18 Nov 2013 03:33:18 -0500
+Received: from [10.0.0.100] (p508CDAD8.dip0.t-ipconnect.de [80.140.218.216])
+	by mrelayeu.kundenserver.de (node=mreu1) with ESMTP (Nemesis)
+	id 0MT3ze-1WALWA1ALm-00SKZZ; Mon, 18 Nov 2013 09:33:12 +0100
+Message-ID: <5289D0C5.9080108@hgsys.de>
+Date: Mon, 18 Nov 2013 09:33:09 +0100
+From: Holger Goetz <holgerg@hgsys.de>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:25.0) Gecko/20100101 Thunderbird/25.0
+MIME-Version: 1.0
+To: Grub-devel@gnu.org
+Subject: Booting to local disk from UEFI_PXE booted grub
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Provags-ID: V02:K0:zG3HVJqf+n9iXakLYerBw9N3Es8fpUdq4PgksOluwdd
+	clG5xBmVdoeLVKAuOKEM0DFJDSAU8Nu17DpJdJ/q7nh9vHXSXa
+	j6Are6GOuTgdkE39xPFDWdk7BQKye1aZ2UGksyCSbyQKU9fLk+
+	EVlIoul5LWglItDmKZo4fha7cxy8MhigyS4+c3uxXoJAX0w/VF
+	FdSMeIUdW9Cml4LDqGaXcHCzoPIJgU6TzkFRD4UhSqy751EgrU
+	xerRI/ZXG5f9zQd57ArYB9SXuwu6NgM6g5U3D9JM0g7L+V8ZSl
+	+hO0avRUuEuF58wY9Ddo3BLDvbYwiWsGEq2NhMc7i2iEe3SJA= =
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
+X-Received-From: 212.227.17.10
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -55,37 +46,21 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 17 Nov 2013 20:11:48 -0000
+X-List-Received-Date: Mon, 18 Nov 2013 08:33:35 -0000
 
+Hi all,
 
-On Oct 23, 2013, at 7:58 PM, Chris Murphy <lists@colorremedies.com> =
-wrote:
+I'm looking for the equivalent of "Local boot / boot from HD" for BIOS 
+mode when running in grub stared in UEFI-PXE.
 
->=20
-> On Oct 23, 2013, at 6:37 PM, FireIcer <f1r31c3r@gmail.com> wrote:
->=20
->> I am looking at the impact in general with changing the grub-mkconfig
->> scan not to pickup and update the grub.cfg with the UUID code but the
->> PARTUUID code instead.
->=20
-> grub doesn't require volume UUID, this is something that the kernel =
-wants because that's the only reliably present UUID of some kind since =
-MBRs don't have UUIDs. So yes, it's probably marginally more reliable to =
-use the GPT UniquePartitionGUID: a.) there are two copies, checksummed; =
-b.) they're unlikely to change until repartitioning occurs, whereas file =
-system UUID changes if the file system is recreated on an existing =
-partition.
+With (U)EFI it's no longer easy to say, "boot from HD" as there could be 
+multiple bootloaders present on the EFI  System Partition (ESP).  
+Basically only the UEFI boot system knows which one to boot from the 
+"Bootorder" or "Bootnext" EFI Variable(s).
+Any approach ? Or is there a way to access these EFI variables from the 
+grub config file?
 
-FWIW, the volume UUID is probably more reliable than partition UUID. =
-Here's an example. I just resized a file system, and after that, I have =
-to change the partition size also. But the tools don't seem to allow =
-changing only the end sector value, I have to delete the partition entry =
-then create a new one. When I create the new partition entry, I've =
-created a new partition UUID. So if I were depending on partition UUID =
-to be stable, and used that instead of volume ID, I'd likely have an =
-unbootable system.
-
-
-Chris Murphy
+Thanks,
+Holger
 
 
