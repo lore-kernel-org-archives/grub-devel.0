@@ -1,39 +1,38 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ViKH2-0003O8-T9
-	for mharc-grub-devel@gnu.org; Mon, 18 Nov 2013 03:33:36 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:53781)
+	id 1ViQxS-00087x-3Y
+	for mharc-grub-devel@gnu.org; Mon, 18 Nov 2013 10:41:50 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:54417)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <holgerg@hgsys.de>) id 1ViKGu-0003Np-CA
-	for Grub-devel@gnu.org; Mon, 18 Nov 2013 03:33:35 -0500
+	(envelope-from <cjwatson@ubuntu.com>) id 1ViQxP-00087r-FC
+	for grub-devel@gnu.org; Mon, 18 Nov 2013 10:41:48 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <holgerg@hgsys.de>) id 1ViKGk-0002dm-Uf
-	for Grub-devel@gnu.org; Mon, 18 Nov 2013 03:33:28 -0500
-Received: from moutng.kundenserver.de ([212.227.17.10]:60760)
-	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <holgerg@hgsys.de>) id 1ViKGk-0002d5-Kr
-	for Grub-devel@gnu.org; Mon, 18 Nov 2013 03:33:18 -0500
-Received: from [10.0.0.100] (p508CDAD8.dip0.t-ipconnect.de [80.140.218.216])
-	by mrelayeu.kundenserver.de (node=mreu1) with ESMTP (Nemesis)
-	id 0MT3ze-1WALWA1ALm-00SKZZ; Mon, 18 Nov 2013 09:33:12 +0100
-Message-ID: <5289D0C5.9080108@hgsys.de>
-Date: Mon, 18 Nov 2013 09:33:09 +0100
-From: Holger Goetz <holgerg@hgsys.de>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:25.0) Gecko/20100101 Thunderbird/25.0
+	(envelope-from <cjwatson@ubuntu.com>) id 1ViQxO-0006Qy-Ds
+	for grub-devel@gnu.org; Mon, 18 Nov 2013 10:41:47 -0500
+Received: from v6.chiark.greenend.org.uk ([2001:ba8:1e3::]:40054
+	helo=chiark.greenend.org.uk) by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <cjwatson@ubuntu.com>) id 1ViQxO-0006Qb-7g
+	for grub-devel@gnu.org; Mon, 18 Nov 2013 10:41:46 -0500
+Received: from [172.20.153.9] (helo=riva.pelham.vpn.ucam.org)
+	by chiark.greenend.org.uk (Debian Exim 4.72 #1) with esmtps
+	(return-path cjwatson@ubuntu.com) id 1ViQxM-0006sj-FP
+	for grub-devel@gnu.org; Mon, 18 Nov 2013 15:41:44 +0000
+Received: from ns1.pelham.vpn.ucam.org ([172.20.153.2] helo=riva.ucam.org)
+	by riva.pelham.vpn.ucam.org with esmtps
+	(TLS1.2:DHE_RSA_AES_128_CBC_SHA1:128) (Exim 4.80)
+	(envelope-from <cjwatson@ubuntu.com>) id 1ViQgD-00068a-Dd
+	for grub-devel@gnu.org; Mon, 18 Nov 2013 15:24:01 +0000
+Date: Mon, 18 Nov 2013 15:24:00 +0000
+From: Colin Watson <cjwatson@ubuntu.com>
+To: grub-devel@gnu.org
+Subject: Broken gfxterm_menu tests
+Message-ID: <20131118152359.GA22921@riva.ucam.org>
 MIME-Version: 1.0
-To: Grub-devel@gnu.org
-Subject: Booting to local disk from UEFI_PXE booted grub
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Provags-ID: V02:K0:zG3HVJqf+n9iXakLYerBw9N3Es8fpUdq4PgksOluwdd
-	clG5xBmVdoeLVKAuOKEM0DFJDSAU8Nu17DpJdJ/q7nh9vHXSXa
-	j6Are6GOuTgdkE39xPFDWdk7BQKye1aZ2UGksyCSbyQKU9fLk+
-	EVlIoul5LWglItDmKZo4fha7cxy8MhigyS4+c3uxXoJAX0w/VF
-	FdSMeIUdW9Cml4LDqGaXcHCzoPIJgU6TzkFRD4UhSqy751EgrU
-	xerRI/ZXG5f9zQd57ArYB9SXuwu6NgM6g5U3D9JM0g7L+V8ZSl
-	+hO0avRUuEuF58wY9Ddo3BLDvbYwiWsGEq2NhMc7i2iEe3SJA= =
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
-X-Received-From: 212.227.17.10
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/1.5.21 (2010-09-15)
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2001:ba8:1e3::
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -46,21 +45,60 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 18 Nov 2013 08:33:35 -0000
+X-List-Received-Date: Mon, 18 Nov 2013 15:41:48 -0000
 
-Hi all,
+The gfxterm_menu functional tests fail for me:
 
-I'm looking for the equivalent of "Local boot / boot from HD" for BIOS 
-mode when running in grub stared in UEFI-PXE.
+  gfxterm_menu:
+   tests/video_checksum.c:checksum:620: assert failed: 0 Checksum
+  gfxterm_ch_2560x1440xrgba8888:18 failed: 0xcc233c83 vs
+  0xa948d513
+   tests/video_checksum.c:checksum:620: assert failed: 0 Checksum
+  gfxterm_ch_2560x1440xrgba8888:17 failed: 0xcc233c83 vs
+  0xa948d513
+   tests/video_checksum.c:checksum:620: assert failed: 0 Checksum
+  gfxterm_ch_2560x1440xrgba8888:15 failed: 0x4facdedc vs
+  0xab22150c
+   tests/video_checksum.c:checksum:620: assert failed: 0 Checksum
+  gfxterm_ch_2560x1440xrgba8888:14 failed: 0x4facdedc vs
+  0xab22150c
+   tests/video_checksum.c:checksum:620: assert failed: 0 Checksum
+  gfxterm_ch_2560x1440xrgba8888:13 failed: 0x4facdedc vs
+  0xab22150c
+   tests/video_checksum.c:checksum:620: assert failed: 0 Checksum
+  gfxterm_ch_2560x1440xrgba8888:12 failed: 0x58950884 vs
+  0xbc1bc354
+   tests/video_checksum.c:checksum:620: assert failed: 0 Checksum
+  gfxterm_ch_2560x1440xrgba8888:11 failed: 0x58950884 vs
+  0xbc1bc354
+   tests/video_checksum.c:checksum:620: assert failed: 0 Checksum
+  gfxterm_ch_2560x1440xrgba8888:10 failed: 0x58950884 vs
+  0xbc1bc354
+   tests/video_checksum.c:checksum:620: assert failed: 0 Checksum
+  gfxterm_ch_2560x1440xrgba8888:9 failed: 0x8c5a6902 vs
+  0x68d4a2d2
+   tests/video_checksum.c:checksum:620: assert failed: 0 Checksum
+  gfxterm_ch_2560x1440xrgba8888:8 failed: 0x8c5a6902 vs
+  0x68d4a2d2
+   tests/video_checksum.c:checksum:620: assert failed: 0 Checksum
+  gfxterm_ch_2560x1440xrgba8888:7 failed: 0x8c5a6902 vs
+  0x68d4a2d2
+   tests/video_checksum.c:checksum:620: assert failed: 0 Checksum
+  gfxterm_ch_2560x1440xrgba8888:4 failed: 0xcc233c83 vs
+  0xa948d513
+   tests/video_checksum.c:checksum:620: assert failed: 0 Checksum
+  gfxterm_ch_2560x1440xrgba8888:3 failed: 0x9f8f359d vs
+  0xfae4dc0d
+   tests/video_checksum.c:checksum:620: assert failed: 0 Checksum
+  gfxterm_ch_2560x1440xrgba8888:2 failed: 0x93189e6 vs 0x27a05926
+   tests/video_checksum.c:checksum:620: assert failed: 0 Checksum
+  gfxterm_ch_2560x1440xrgba8888:1 failed: 0x9f8f359d vs
+  0xfae4dc0d
+  [lots more of the same]
 
-With (U)EFI it's no longer easy to say, "boot from HD" as there could be 
-multiple bootloaders present on the EFI  System Partition (ESP).  
-Basically only the UEFI boot system knows which one to boot from the 
-"Bootorder" or "Bootnext" EFI Variable(s).
-Any approach ? Or is there a way to access these EFI variables from the 
-grub config file?
+Is this specific to my environment, or is it happening for everyone?  In
+the latter case I guess the checksums ought to be updated.
 
-Thanks,
-Holger
-
+-- 
+Colin Watson                                       [cjwatson@ubuntu.com]
 
