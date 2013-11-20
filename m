@@ -1,54 +1,57 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Vj0ZY-0003rX-W3
-	for mharc-grub-devel@gnu.org; Wed, 20 Nov 2013 00:43:33 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:45494)
+	id 1Vj0es-0005bS-BY
+	for mharc-grub-devel@gnu.org; Wed, 20 Nov 2013 00:49:02 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:45838)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <development@efficientek.com>) id 1Vj0ZR-0003qi-5b
-	for grub-devel@gnu.org; Wed, 20 Nov 2013 00:43:31 -0500
+	(envelope-from <phcoder@gmail.com>) id 1Vj0eh-0005G9-TL
+	for grub-devel@gnu.org; Wed, 20 Nov 2013 00:49:00 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <development@efficientek.com>) id 1Vj0ZL-0000Fk-7P
-	for grub-devel@gnu.org; Wed, 20 Nov 2013 00:43:25 -0500
-Received: from mail-bk0-f44.google.com ([209.85.214.44]:54950)
+	(envelope-from <phcoder@gmail.com>) id 1Vj0eZ-0001GX-Fs
+	for grub-devel@gnu.org; Wed, 20 Nov 2013 00:48:51 -0500
+Received: from mail-ee0-x22b.google.com ([2a00:1450:4013:c00::22b]:40957)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <development@efficientek.com>) id 1Vj0ZL-0000Fg-0q
-	for grub-devel@gnu.org; Wed, 20 Nov 2013 00:43:19 -0500
-Received: by mail-bk0-f44.google.com with SMTP id d7so3375853bkh.3
-	for <grub-devel@gnu.org>; Tue, 19 Nov 2013 21:43:18 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20130820;
-	h=x-gm-message-state:date:from:to:subject:message-id:in-reply-to
-	:references:mime-version:content-type:content-transfer-encoding;
-	bh=HFhfEm1izL0PZOGcSpMFdOS7RG4cd1QOXKAzgKQJmBU=;
-	b=XgUAKlADwb+aCETU2Mu7iJOEZtZj4BLq+utOvSMXFwVcoh7W2kGM62KOCkpK1vkZNY
-	CSng7nAjr2+xS0rPcXWmDdYsebIZNcKgt1N0nZs87nZuF7nxygprOBqCrB3J621N+0ap
-	BCjsmMtitgNw96Io+Zzp5nNPDDUEEhkRWEbjf8GwneCNGCu6n6Dfqq0sUtbVaqqmXrHv
-	ug18EfK6f8YbYhONifvUtR2wExVKsJWRQKlWf4oH1RmcCTnduJYOqtWLBOeSQlWy7r2X
-	4glzhw87BNXW2l7dqzGxfoRxs04DyKlegP6B1mERmw9Xp4EwCjcbwJ9Iv0LPNQGbhOnP
-	cV7w==
-X-Gm-Message-State: ALoCoQnyuEphWcly57o9z9d5b3zJL6H7YHdM5McLb870K0Alr6jGFZAFa8VIwL8qCbe24MxcFFve
-X-Received: by 10.204.242.68 with SMTP id lh4mr19062098bkb.19.1384926197726;
-	Tue, 19 Nov 2013 21:43:17 -0800 (PST)
-Received: from crass-Ideapad-Z570 (cpe-70-113-30-216.austin.res.rr.com.
-	[70.113.30.216]) by mx.google.com with ESMTPSA id
-	no2sm23194198bkb.15.2013.11.19.21.43.16 for <grub-devel@gnu.org>
-	(version=TLSv1.2 cipher=RC4-SHA bits=128/128);
-	Tue, 19 Nov 2013 21:43:17 -0800 (PST)
-Date: Tue, 19 Nov 2013 23:43:12 -0600
-From: Glenn Washburn <development@efficientek.com>
-To: grub-devel@gnu.org
+	(envelope-from <phcoder@gmail.com>) id 1Vj0eZ-0001GR-7y
+	for grub-devel@gnu.org; Wed, 20 Nov 2013 00:48:43 -0500
+Received: by mail-ee0-f43.google.com with SMTP id c13so3068194eek.16
+	for <grub-devel@gnu.org>; Tue, 19 Nov 2013 21:48:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type;
+	bh=qul5KxjHfBbVbzxF9/gHLJ+mqU+42VxMV0bTnsEgSfI=;
+	b=niP3QC4Az6aAR9r4kpKeMxiB7ZFQ6If5f0F3QcKNUeBegqWHo8fBr7P+DNm8xpKeos
+	NfRXkrkUiAEYVBLLUJDNVSWs7DjEoBtKGry5mNME1TtWUJPMXMXdln+8AnLfePYVBPXg
+	gM2KqqQQbl22fxufIhzQSV6/4vI51hPuLgZWE8RyRBJ9nFgm3rBVjaHxTTNd3oVjE6CN
+	m6NLYXYzt6EHbgImvSQiYHO1k3BUCGU20wigSchDnrS/9Lo5lOtLxnB+o68RMYkQkne+
+	7qu+9i2xh1OuSHi6eq0hOyQCDKd044XIY7puGp35xdJDw6GDg2yX3M0sJ7IK3bOWfkjn
+	IXTw==
+X-Received: by 10.14.3.130 with SMTP id 2mr33301150eeh.36.1384926522340;
+	Tue, 19 Nov 2013 21:48:42 -0800 (PST)
+Received: from [192.168.1.16] (31-249.1-85.cust.bluewin.ch. [85.1.249.31])
+	by mx.google.com with ESMTPSA id x4sm55682005eef.1.2013.11.19.21.48.41
+	for <grub-devel@gnu.org>
+	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
+	Tue, 19 Nov 2013 21:48:41 -0800 (PST)
+Message-ID: <528C4D38.7050607@gmail.com>
+Date: Wed, 20 Nov 2013 06:48:40 +0100
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:17.0) Gecko/20131005 Icedove/17.0.9
+MIME-Version: 1.0
+To: The development of GNU GRUB <grub-devel@gnu.org>
 Subject: Re: Keyfile Support for GRUBs LUKS
-Message-ID: <20131119234312.3e95e55e@crass-Ideapad-Z570>
-In-Reply-To: <20131120015540.GA35248@scollay.m5p.com>
 References: <528BF7A9.8010702@ramses-pyramidenbau.de>
 	<20131119193135.7b3b5d2f@crass-Ideapad-Z570>
 	<20131120015540.GA35248@scollay.m5p.com>
-X-Mailer: Claws Mail 3.9.1 (GTK+ 2.24.20; x86_64-pc-linux-gnu)
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-	[fuzzy]
-X-Received-From: 209.85.214.44
+	<20131119234312.3e95e55e@crass-Ideapad-Z570>
+In-Reply-To: <20131119234312.3e95e55e@crass-Ideapad-Z570>
+X-Enigmail-Version: 1.5.1
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="----enig2XIGBSUITTJHNCRSWXOJJ"
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2a00:1450:4013:c00::22b
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -61,60 +64,39 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 20 Nov 2013 05:43:31 -0000
+X-List-Received-Date: Wed, 20 Nov 2013 05:49:00 -0000
 
-On Tue, 19 Nov 2013 17:55:40 -0800
-Elliott Mitchell <ehem+grub@m5p.com> wrote:
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+------enig2XIGBSUITTJHNCRSWXOJJ
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-> On Tue, Nov 19, 2013 at 07:31:35PM -0600, Glenn Washburn wrote:
-> > I've had this setup ever since grub had LUKS support, except for the
-> > signature checking.  I don't really see the point of checking
-> > signatures if the kernel and initrd are encrypted.
-> 
-> You're setting yourself up for a *lot* of pain then.  In places where
-> security is important, *always* check signatures.  Utilizing
-> encryption without checking signatures leaves you *wide-open* to
-> attacks!  In a case like this, by observing whether the system
-> continues or halts the attacker will be able to figuring out how the
-> incoming stream was handled.  While this may not allow them to figure
-> out what the keys are, it will allow them to easily break in.
-> 
-> Not checking signatures has repeatedly killed zillions of security
-> products.  If you worry about security, signatures are non-optional!
+On 20.11.2013 06:43, Glenn Washburn wrote:
+> Modifying the cipher text just
+> manifests as random data corruption of the plain text device, again not=
 
-I'm not exactly following you.  Checking signatures is a way to verify
-that certain data is what you expect it to be.  Can you provide an
-example of what you mean by "observing whether the system
-continues or halts the attacker will be able to figuring out how the
-incoming stream was handled"?
+> a security issue and nothing that signatures would prevent.
+It's a security threat. Imagine you have somewhere a routine which
+verifies SSH-key when connecting by network. Replace it with random
+data. With some significant probability this decodes to valid opcodes
+but which do no check. Now everyone can use your SSH.
+encryption provides secrecy. Signatures provide verification. Using one
+to achieve the other will always fail.
 
-I'm not saying that signatures aren't useful for security.  They are an
-essential part of trusted computing.  Would you care to elaborate how
-in this specific instance signatures would make the system more secure?
 
-Let me be clear, my comment was based on the assumption (as stated by
-the OP) that the USB stick was "trusted" and the threat model is of an
-"evil maid" attack. Since the USB is trusted it needs no verification.
-What other data do we have then?  A LUKS encrypted device.  Assuming
-that the attacker does not have a way to unlock the drive, she can only
-do cipher text modification or mess with the LUKS header.  Assuming no
-bugs in the LUKS header parsing of the grub on the USB, modifying the
-header will only potentially cause the unlocking of the device to fail
-(nothing signatures would prevent). Modifying the cipher text just
-manifests as random data corruption of the plain text device, again not
-a security issue and nothing that signatures would prevent.
+------enig2XIGBSUITTJHNCRSWXOJJ
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
 
-I assumed by signatures, the OP was referring to signatures for the
-kernel and initrd, which residing inside the encrypted volume would
-make signatures pointless (for this threat model).
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.15 (GNU/Linux)
+Comment: Using GnuPG with Icedove - http://www.enigmail.net/
 
-Now verifying signatures of the code on the USB would certainly be
-worthwhile if you didn't trust it.  But again, they won't prevent a
-determined attacker if the signature verification code is unencrypted
-on the USB.  Obviously untrusted code can't verify the trustworthiness
-of other code/data.  Thus, I previously stated "I'm not sure it'll buy
-you much unless you're using it in combo with hardware/firmware".
+iF4EAREKAAYFAlKMTTgACgkQmBXlbbo5nOs6GAEAlepLbeaObY+bccX+LiGyTbXm
+o0E9trYBMuWk1RtVQ4UA/it+w4RKgKbaRKrV4KjG0rIi+WpXMF/5fRl9AXXyJ/v7
+=Iu0x
+-----END PGP SIGNATURE-----
 
-Looking forward to your response,
-Glenn
+------enig2XIGBSUITTJHNCRSWXOJJ--
 
