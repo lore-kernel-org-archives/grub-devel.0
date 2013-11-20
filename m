@@ -1,43 +1,43 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Vj9dG-0003sN-70
-	for mharc-grub-devel@gnu.org; Wed, 20 Nov 2013 10:23:58 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:55899)
+	id 1Vj9mr-0008I0-Tn
+	for mharc-grub-devel@gnu.org; Wed, 20 Nov 2013 10:33:53 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:57555)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1Vj9dD-0003pV-EL
-	for grub-devel@gnu.org; Wed, 20 Nov 2013 10:23:56 -0500
+	(envelope-from <holgerg@hgsys.de>) id 1Vj9mj-0008H0-RJ
+	for grub-devel@gnu.org; Wed, 20 Nov 2013 10:33:51 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1Vj9dC-0008MQ-3v
-	for grub-devel@gnu.org; Wed, 20 Nov 2013 10:23:55 -0500
-Received: from mail-we0-x233.google.com ([2a00:1450:400c:c03::233]:45014)
+	(envelope-from <holgerg@hgsys.de>) id 1Vj9me-0002dT-HS
+	for grub-devel@gnu.org; Wed, 20 Nov 2013 10:33:45 -0500
+Received: from moutng.kundenserver.de ([212.227.17.9]:65257)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1Vj9YQ-0006vt-Du
-	for grub-devel@gnu.org; Wed, 20 Nov 2013 10:19:02 -0500
-Received: by mail-we0-f179.google.com with SMTP id q59so7379753wes.10
-	for <grub-devel@gnu.org>; Wed, 20 Nov 2013 07:18:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type; bh=qunZwxC8pd5FyIud2CRVqYVvgDoMdU6rroeEsWHy1lw=;
-	b=aBFwIs+F0imf1br+QZZI2d69ZfMTyVxlkFYn/fQTjJuEmAX+r9KvuayKSSKH86Tt1e
-	+rRWD49jXKjjKqrSunDb+gb/WMdYDbl+5pXXLGa7qDvJyDuPDHbhiFEGKIp29JlNVBl/
-	01aBeOG28+yEul7Z8Gf23sw5pgddGT8BIkm3QB2Y0RxUSn1xe3QvVWqsrgZUY2vrokH0
-	J5aIEx0RrnU3VKESNsgTfazPVtFRtLC8iLE4mHj2ARbqeHJHO/KhJCvjMu6p8wscz7PG
-	SV2rqHgWaHtXTa5odQe2EqaywurKu1vOQnimjmM0vpUeItXLEfF2qcOgj62wH0GlJRjt
-	zHDQ==
+	(envelope-from <holgerg@hgsys.de>) id 1Vj9me-0002dO-8K
+	for grub-devel@gnu.org; Wed, 20 Nov 2013 10:33:40 -0500
+Received: from [10.0.0.100] (p4FC27258.dip0.t-ipconnect.de [79.194.114.88])
+	by mrelayeu.kundenserver.de (node=mreu1) with ESMTP (Nemesis)
+	id 0MNhFO-1VltbX3AXC-007YBQ; Wed, 20 Nov 2013 16:33:37 +0100
+Message-ID: <528CD64F.5010605@hgsys.de>
+Date: Wed, 20 Nov 2013 16:33:35 +0100
+From: Holger Goetz <holgerg@hgsys.de>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:26.0) Gecko/20100101 Thunderbird/26.0
 MIME-Version: 1.0
-X-Received: by 10.180.185.201 with SMTP id fe9mr1659749wic.63.1384960737463;
-	Wed, 20 Nov 2013 07:18:57 -0800 (PST)
-Received: by 10.216.219.133 with HTTP; Wed, 20 Nov 2013 07:18:57 -0800 (PST)
-In-Reply-To: <5289D0C5.9080108@hgsys.de>
-References: <5289D0C5.9080108@hgsys.de>
-Date: Wed, 20 Nov 2013 19:18:57 +0400
-Message-ID: <CAA91j0Xj5OncAXvV+8+_VXkGHLboBCyfdxcVx1bT0o7-E8pRpg@mail.gmail.com>
+To: grub-devel@gnu.org, 
+	"arvidjaar@gmail.com >> Andrey Borzenkov" <arvidjaar@gmail.com>
 Subject: Re: Booting to local disk from UEFI_PXE booted grub
-From: Andrey Borzenkov <arvidjaar@gmail.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:400c:c03::233
+References: <5289D0C5.9080108@hgsys.de>
+	<CAA91j0Xj5OncAXvV+8+_VXkGHLboBCyfdxcVx1bT0o7-E8pRpg@mail.gmail.com>
+In-Reply-To: <CAA91j0Xj5OncAXvV+8+_VXkGHLboBCyfdxcVx1bT0o7-E8pRpg@mail.gmail.com>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Provags-ID: V02:K0:8XsIYGnoStdI6PbFO17OxXNxd1dTe8qxp5TtjxuK48N
+	YCSzQThCriJLJGlCbaXjpZ1ZwyZAdM/gvyTs+f1UwS+aHjDga+
+	ej+k7VW8q+TCbQ/mdiIuP6RHb6okeEGJqDUr/evRj+2OpS4Ejv
+	3JefRg4h5NI+ylZ0dKdf3ebC7KKtLgEhQ+a+5A0U3K8rSjqPeP
+	9LYChfwDBGHeHbSn0zDtIHcFGONZMXlP+Kv1c+1sroVgYY9Khr
+	8e31mBj5tQ1NW+4S79CGfUVCMPp5xI5J6Z+YyjR+3t8rMstaH0
+	O68VtODKFMndqjY3HZkhRoPHE7+igcHiuT6vzFCG9TyydPz1w= =
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
+X-Received-From: 212.227.17.9
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -50,31 +50,51 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 20 Nov 2013 15:23:57 -0000
+X-List-Received-Date: Wed, 20 Nov 2013 15:33:51 -0000
 
-On Mon, Nov 18, 2013 at 12:33 PM, Holger Goetz <holgerg@hgsys.de> wrote:
-> Hi all,
->
-> I'm looking for the equivalent of "Local boot / boot from HD" for BIOS mode
-> when running in grub stared in UEFI-PXE.
->
-> With (U)EFI it's no longer easy to say, "boot from HD" as there could be
-> multiple bootloaders present on the EFI  System Partition (ESP).  Basically
-> only the UEFI boot system knows which one to boot from the "Bootorder" or
-> "Bootnext" EFI Variable(s).
+On 20.11.2013 16:18, Andrey Borzenkov wrote:
+> On Mon, Nov 18, 2013 at 12:33 PM, Holger Goetz <holgerg@hgsys.de> wrote:
+>> Hi all,
+>>
+>> I'm looking for the equivalent of "Local boot / boot from HD" for BIOS mode
+>> when running in grub stared in UEFI-PXE.
+>>
+>> With (U)EFI it's no longer easy to say, "boot from HD" as there could be
+>> multiple bootloaders present on the EFI  System Partition (ESP).  Basically
+>> only the UEFI boot system knows which one to boot from the "Bootorder" or
+>> "Bootnext" EFI Variable(s).
+> If you exit grub EFI firmware should continue with next boot menu
+> entry. Would it be OK for you?
 
-If you exit grub EFI firmware should continue with next boot menu
-entry. Would it be OK for you?
+Hi Andrey,
 
-> Any approach ? Or is there a way to access these EFI variables from the grub
-> config file?
->
-> Thanks,
-> Holger
->
->
+yes, thanks, i figured in the meantime that it looks like the is the 
+best option to do.
+
+Have dropped ideas to write a module that adds a command to read (U)EFI 
+environment variables like "BootOrder". Although reading (U)EFI EVs 
+might be handy in other use cases, and base functionality is already 
+available, just not as a command.
+
+Thanks,
+Holger
+
+>> Any approach ? Or is there a way to access these EFI variables from the grub
+>> config file?
+>>
+>> Thanks,
+>> Holger
+>>
+>>
+>> _______________________________________________
+>> Grub-devel mailing list
+>> Grub-devel@gnu.org
+>> https://lists.gnu.org/mailman/listinfo/grub-devel
 > _______________________________________________
 > Grub-devel mailing list
 > Grub-devel@gnu.org
 > https://lists.gnu.org/mailman/listinfo/grub-devel
+>
+>
+
 
