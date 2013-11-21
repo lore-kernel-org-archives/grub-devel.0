@@ -1,44 +1,44 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VjW8n-0006fa-A4
-	for mharc-grub-devel@gnu.org; Thu, 21 Nov 2013 10:26:01 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:43763)
+	id 1VjWEA-000051-Gv
+	for mharc-grub-devel@gnu.org; Thu, 21 Nov 2013 10:31:34 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:45082)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VjW8k-0006fS-8K
-	for grub-devel@gnu.org; Thu, 21 Nov 2013 10:25:59 -0500
+	(envelope-from <phcoder@gmail.com>) id 1VjWE3-0008VK-Jj
+	for grub-devel@gnu.org; Thu, 21 Nov 2013 10:31:32 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VjW8d-0005gI-O8
-	for grub-devel@gnu.org; Thu, 21 Nov 2013 10:25:58 -0500
-Received: from mail-wi0-x231.google.com ([2a00:1450:400c:c05::231]:42699)
+	(envelope-from <phcoder@gmail.com>) id 1VjWDy-0007Dh-J0
+	for grub-devel@gnu.org; Thu, 21 Nov 2013 10:31:27 -0500
+Received: from mail-we0-x232.google.com ([2a00:1450:400c:c03::232]:61025)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VjW8d-0005g4-GG
-	for grub-devel@gnu.org; Thu, 21 Nov 2013 10:25:51 -0500
-Received: by mail-wi0-f177.google.com with SMTP id hq4so1208458wib.16
-	for <grub-devel@gnu.org>; Thu, 21 Nov 2013 07:25:50 -0800 (PST)
+	(envelope-from <phcoder@gmail.com>) id 1VjWDy-0007DA-7Y
+	for grub-devel@gnu.org; Thu, 21 Nov 2013 10:31:22 -0500
+Received: by mail-we0-f178.google.com with SMTP id u56so3623462wes.9
+	for <grub-devel@gnu.org>; Thu, 21 Nov 2013 07:31:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type; bh=3HWw45Gu1EQ/h6p3xqY9BrS0yZWPfDPRrGRMYRu3J8M=;
-	b=SX6jhl048X46iitWfw7CbOgd8SmunRng4YJVV/ltG8GTGovCEzb/3IEr6eR6OI3nMd
-	ULCOXcyqIBV8w72unLKaUX16CzxzrlpTM79iX5TQXzkzoFBgaqmREAsiedV5cnGTuh8N
-	ufFaRuxatzkuxxnQquYZo5uZTV2zf5dbVfRcfrO9KudgChqjYrxxuyaPU2KEOpexUqpU
-	Z3fpRt84EstVHdo3qqnNGcNN6BXjTEiple5qb26zy5w4+UwwC/iWe3qmSV2rCxt4rJUh
-	PeeC2MTW7mOjNk9Zt/OYIoUVLmziEyNfeaT+G0dCYSG0rUxbDkuxYOAVeA/4VOeZbAvc
-	2How==
+	:content-type; bh=7Oz8Lbo2xE5rAPmL2KMEACm2ok26bxRqVuCTqVMk2lk=;
+	b=CFNFsMTud5YoGTh3+Zw0nGztrN/c5ZT5shO12EmaYae46EXKha8wu2udiyJFDstd2N
+	rrdtrTSRd3RSIl3Jru7Ah1RnOtuCdZCQTvevfJAa7AxPO5fhBYRxz6gbVtcOBDyHSitO
+	So6c5j9oma+qmHVstbeWWwsgsoUBgdGbumGPMxBzAAdpRmyXoWX9EShmrg4ek2GoIGBF
+	0Bikj7XcYuFCIw+UspbROFrw0zxqDjfGrsT1gE+IDq5lWOIFIwBEeYND/cITkGHuntq8
+	F+QVNtgZuPjRTXvJiWDZ2ffBKmbcm+Omzlz0hC078yst4ec+vf8otG7kv82x8lbjWnp/
+	IXAg==
 MIME-Version: 1.0
-X-Received: by 10.194.89.105 with SMTP id bn9mr195356wjb.82.1385047550093;
-	Thu, 21 Nov 2013 07:25:50 -0800 (PST)
-Received: by 10.180.39.193 with HTTP; Thu, 21 Nov 2013 07:25:49 -0800 (PST)
-Received: by 10.180.39.193 with HTTP; Thu, 21 Nov 2013 07:25:49 -0800 (PST)
-In-Reply-To: <528E1775.9090304@neuf.fr>
-References: <528E1775.9090304@neuf.fr>
-Date: Thu, 21 Nov 2013 16:25:49 +0100
-Message-ID: <CAEaD8JOpqfJ1wb+2Hu-q=9BEFBaq66i91fvHH0XBscDBGT0X9A@mail.gmail.com>
-Subject: Re: Shouldn't unicode.pf2 be installed into /boot/grub ?
+X-Received: by 10.180.36.80 with SMTP id o16mr6386269wij.1.1385047881248; Thu,
+	21 Nov 2013 07:31:21 -0800 (PST)
+Received: by 10.180.39.193 with HTTP; Thu, 21 Nov 2013 07:31:21 -0800 (PST)
+Received: by 10.180.39.193 with HTTP; Thu, 21 Nov 2013 07:31:21 -0800 (PST)
+In-Reply-To: <528BF7A9.8010702@ramses-pyramidenbau.de>
+References: <528BF7A9.8010702@ramses-pyramidenbau.de>
+Date: Thu, 21 Nov 2013 16:31:21 +0100
+Message-ID: <CAEaD8JN-8cmubGMh7Okzry2yJ6yHfG5D1VuUStWqwGpqDt4wKw@mail.gmail.com>
+Subject: Re: Keyfile Support for GRUBs LUKS
 From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary=047d7bf10aca386dce04ebb183ef
+Content-Type: multipart/alternative; boundary=e89a8f50350ef579a604ebb196e5
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:400c:c05::231
+X-Received-From: 2a00:1450:400c:c03::232
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -51,31 +51,64 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 21 Nov 2013 15:25:59 -0000
+X-List-Received-Date: Thu, 21 Nov 2013 15:31:32 -0000
 
---047d7bf10aca386dce04ebb183ef
+--e89a8f50350ef579a604ebb196e5
 Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
 
-This part is only for backward compatibility. New grub loads fonts from
-$prefix/fonts
-On Nov 21, 2013 3:24 PM, "R=E9mi Mathieu" <remi.mathieu@neuf.fr> wrote:
+Why do you need offset and size options? keyfile option should be
+repeteable. The whole array would be passed down and file would be opened
+instead before reading password and concatebated with it unless
+--no-password was specified as well. If you have remaining questions feel
+free to ask here or on IRC.
+On Nov 20, 2013 12:43 AM, "Ralf Ramsauer" <ralf+grub@ramses-pyramidenbau.de>
+wrote:
 
-> Hi
+> Hi,
 >
-> Here is what can be found in grub.cfg
+> yesterday I realised, that GRUB is already supporting LUKS and even
+> simple DSA signature checking.
 >
-> /"search --no-floppy --fs-uuid --set=3Droot <system_uuid>//
-> //if loadfont /usr/share/grub/unicode.pf2 ; then//"
-> /
-> GNU/Linux file hierarchie has been defined to keep together what is neede=
-d
-> for any operation. So, shouldn't all material needed by grub to be kept i=
-n
-> the /grub directory and the file unicode.pf2 be installed at grub-install
-> time into this very directory ?
+> I was thinking about the following setup:
+>   - fully encrypted harddisk (LUKS) (incl. rootfs).
+>   - no bootloader on harddisk
+>   - kernel + initrd inside encrypted partition
+>   - optionally: signatures of the kernel + initrd
 >
-> Arbiel
+> For "trusted" booting, I thought about an USB stick, that just includes
+> GRUB, a public key for verification and a keyfile for LUKS.
+> Using that setup, no password input would be required during boot. The
+> USB stick can be considered as "trusted environment".
+>
+> Unfortunately, GRUB doesn't support keyfile for Luks up to now. As I'm
+> quite familiar with dm-crypt and LUKS I tried to implement the keyfile
+> feature to GRUB.
+> After spending several hours trying to get a deeper insight into the
+> GRUB internas I finally resigned, as I was missing documentation on
+> several things...
+>
+> I was very confused about the way how GRUB2 is handling its modules and
+> about the strategies how functions are exactly called.
+> The aim is to implement three additional options to cryptodisk.c resp.
+> luks.c:
+>  -k keyfile [e.g. (hd2,msdos3)/mysecretkey]
+>  -o keyfile offset [optional, default: 0]
+>  -s keyfile size [optional, default: keyfilesize]
+>
+> Using LUKS, a keyfile can simply be treated like a passphrase, which
+> basically is already implemented.
+>
+> I would appreciate, if perhaps someone of you could help me with this
+> issue.
+>
+> Thanks in advance!
+>   Ralf
+>
+> --
+> Ralf Ramsauer
+>
+> PGP: 0x8F10049B
+>
 >
 > _______________________________________________
 > Grub-devel mailing list
@@ -83,38 +116,75 @@ n
 > https://lists.gnu.org/mailman/listinfo/grub-devel
 >
 
---047d7bf10aca386dce04ebb183ef
+--e89a8f50350ef579a604ebb196e5
 Content-Type: text/html; charset=ISO-8859-1
 Content-Transfer-Encoding: quoted-printable
 
-<p>This part is only for backward compatibility. New grub loads fonts from =
-$prefix/fonts</p>
-<div class=3D"gmail_quote">On Nov 21, 2013 3:24 PM, &quot;R=E9mi Mathieu&qu=
-ot; &lt;<a href=3D"mailto:remi.mathieu@neuf.fr">remi.mathieu@neuf.fr</a>&gt=
-; wrote:<br type=3D"attribution"><blockquote class=3D"gmail_quote" style=3D=
-"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">
-Hi<br>
-<br>
-Here is what can be found in grub.cfg<br>
-<br>
-/&quot;search --no-floppy --fs-uuid --set=3Droot &lt;system_uuid&gt;//<br>
-//if loadfont /usr/share/grub/unicode.pf2 ; then//&quot;<br>
-/<br>
-GNU/Linux file hierarchie has been defined to keep together what is needed =
-for any operation. So, shouldn&#39;t all material needed by grub to be kept=
- in the /grub directory and the file unicode.pf2 be installed at grub-insta=
-ll time into this very directory ?<br>
+<p>Why do you need offset and size options? keyfile option should be repete=
+able. The whole array would be passed down and file would be opened instead=
+ before reading password and concatebated with it unless --no-password was =
+specified as well. If you have remaining questions feel free to ask here or=
+ on IRC.</p>
 
+<div class=3D"gmail_quote">On Nov 20, 2013 12:43 AM, &quot;Ralf Ramsauer&qu=
+ot; &lt;<a href=3D"mailto:ralf%2Bgrub@ramses-pyramidenbau.de">ralf+grub@ram=
+ses-pyramidenbau.de</a>&gt; wrote:<br type=3D"attribution"><blockquote clas=
+s=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;pad=
+ding-left:1ex">
+Hi,<br>
 <br>
-Arbiel<br>
+yesterday I realised, that GRUB is already supporting LUKS and even<br>
+simple DSA signature checking.<br>
 <br>
-______________________________<u></u>_________________<br>
+I was thinking about the following setup:<br>
+=A0 - fully encrypted harddisk (LUKS) (incl. rootfs).<br>
+=A0 - no bootloader on harddisk<br>
+=A0 - kernel + initrd inside encrypted partition<br>
+=A0 - optionally: signatures of the kernel + initrd<br>
+<br>
+For &quot;trusted&quot; booting, I thought about an USB stick, that just in=
+cludes<br>
+GRUB, a public key for verification and a keyfile for LUKS.<br>
+Using that setup, no password input would be required during boot. The<br>
+USB stick can be considered as &quot;trusted environment&quot;.<br>
+<br>
+Unfortunately, GRUB doesn&#39;t support keyfile for Luks up to now. As I&#3=
+9;m<br>
+quite familiar with dm-crypt and LUKS I tried to implement the keyfile<br>
+feature to GRUB.<br>
+After spending several hours trying to get a deeper insight into the<br>
+GRUB internas I finally resigned, as I was missing documentation on<br>
+several things...<br>
+<br>
+I was very confused about the way how GRUB2 is handling its modules and<br>
+about the strategies how functions are exactly called.<br>
+The aim is to implement three additional options to cryptodisk.c resp.<br>
+luks.c:<br>
+=A0-k keyfile [e.g. (hd2,msdos3)/mysecretkey]<br>
+=A0-o keyfile offset [optional, default: 0]<br>
+=A0-s keyfile size [optional, default: keyfilesize]<br>
+<br>
+Using LUKS, a keyfile can simply be treated like a passphrase, which<br>
+basically is already implemented.<br>
+<br>
+I would appreciate, if perhaps someone of you could help me with this issue=
+.<br>
+<br>
+Thanks in advance!<br>
+=A0 Ralf<br>
+<br>
+--<br>
+Ralf Ramsauer<br>
+<br>
+PGP: 0x8F10049B<br>
+<br>
+<br>
+_______________________________________________<br>
 Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank">Grub-devel@gnu.org<=
-/a><br>
+<a href=3D"mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br>
 <a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" target=3D"_bl=
-ank">https://lists.gnu.org/mailman/<u></u>listinfo/grub-devel</a><br>
+ank">https://lists.gnu.org/mailman/listinfo/grub-devel</a><br>
 </blockquote></div>
 
---047d7bf10aca386dce04ebb183ef--
+--e89a8f50350ef579a604ebb196e5--
 
