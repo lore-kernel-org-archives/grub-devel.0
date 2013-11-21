@@ -1,39 +1,41 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VjZ35-0001IO-VM
-	for mharc-grub-devel@gnu.org; Thu, 21 Nov 2013 13:32:19 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:33765)
+	id 1VjZyP-00072h-AA
+	for mharc-grub-devel@gnu.org; Thu, 21 Nov 2013 14:31:33 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:49920)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <cjwatson@ubuntu.com>) id 1VjZ33-0001IB-0y
-	for grub-devel@gnu.org; Thu, 21 Nov 2013 13:32:18 -0500
+	(envelope-from <the.ridikulus.rat@gmail.com>) id 1VjZyL-00070A-0J
+	for grub-devel@gnu.org; Thu, 21 Nov 2013 14:31:30 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <cjwatson@ubuntu.com>) id 1VjZ31-00042e-Me
-	for grub-devel@gnu.org; Thu, 21 Nov 2013 13:32:16 -0500
-Received: from v6.chiark.greenend.org.uk ([2001:ba8:1e3::]:56096
-	helo=chiark.greenend.org.uk) by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <cjwatson@ubuntu.com>) id 1VjZ31-00042K-FN
-	for grub-devel@gnu.org; Thu, 21 Nov 2013 13:32:15 -0500
-Received: from [172.20.153.9] (helo=riva.pelham.vpn.ucam.org)
-	by chiark.greenend.org.uk (Debian Exim 4.72 #1) with esmtps
-	(return-path cjwatson@ubuntu.com) id 1VjZ2z-0003oQ-T4
-	for grub-devel@gnu.org; Thu, 21 Nov 2013 18:32:14 +0000
-Received: from ns1.pelham.vpn.ucam.org ([172.20.153.2] helo=riva.ucam.org)
-	by riva.pelham.vpn.ucam.org with esmtps
-	(TLS1.2:DHE_RSA_AES_128_CBC_SHA1:128) (Exim 4.80)
-	(envelope-from <cjwatson@ubuntu.com>) id 1VjZ2t-0000Ps-FJ
-	for grub-devel@gnu.org; Thu, 21 Nov 2013 18:32:07 +0000
-Date: Thu, 21 Nov 2013 18:32:06 +0000
-From: Colin Watson <cjwatson@ubuntu.com>
-To: grub-devel@gnu.org
-Subject: [PATCH] Add a --locale-directory option to grub-install and related
-	tools.
-Message-ID: <20131121183206.GA1595@riva.ucam.org>
+	(envelope-from <the.ridikulus.rat@gmail.com>) id 1VjZyI-0006RD-SJ
+	for grub-devel@gnu.org; Thu, 21 Nov 2013 14:31:28 -0500
+Received: from mail-oa0-x231.google.com ([2607:f8b0:4003:c02::231]:54892)
+	by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <the.ridikulus.rat@gmail.com>) id 1VjZyI-0006Qk-N4
+	for grub-devel@gnu.org; Thu, 21 Nov 2013 14:31:26 -0500
+Received: by mail-oa0-f49.google.com with SMTP id i4so238835oah.36
+	for <grub-devel@gnu.org>; Thu, 21 Nov 2013 11:31:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=mime-version:from:date:message-id:subject:to:content-type;
+	bh=yCXRYFOdhsdcimPSNhmEjxilzhTCF9PcGsRuHVNYGaI=;
+	b=JgcbzJ58aToPTJ3sne3/ZR7dLJ9/VLU2EDbAAKyybmw5/Xh2mc9mZceAwcqOOw++89
+	6OreUNdcUQdg+dPE2/veCA2LEvc0C4dDWFcRmxU2hD0qzLugkAmUfvLmNdY/KAntJ9hU
+	CwznCrCacjaHZ+eXD/p3kbIcANBIQ3diQ1gXsO1bpUptuL3BGyTzdEJ9ek4MC4z0Vz8r
+	O4HIW/6PO5TOTaS5jkFWRWqb+BX+AtiCFksWjw+PbnhHKV4pGjMctDTtWQPexND+gtbs
+	TPV8l1CRxf+10e0NsgWvhPLDS+Ku+8x1RnwSPq1VFB9aTipvPZzhhZ/zFe6xS/eNSIKS
+	Z+lA==
+X-Received: by 10.60.42.72 with SMTP id m8mr2092481oel.64.1385062285515; Thu,
+	21 Nov 2013 11:31:25 -0800 (PST)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-User-Agent: Mutt/1.5.21 (2010-09-15)
+Received: by 10.182.128.74 with HTTP; Thu, 21 Nov 2013 11:31:05 -0800 (PST)
+From: Keshav Padram Amburay <the.ridikulus.rat@gmail.com>
+Date: Fri, 22 Nov 2013 01:01:05 +0530
+Message-ID: <CAMPnHXyUZ4VX3h=7jiNVbAgTeYjFqPM4bGB0Xf9FSqMrhmaDcw@mail.gmail.com>
+Subject: [PATCH] Enable grub-install --no-nvram option for EFI targets
+To: grub-devel <grub-devel@gnu.org>
+Content-Type: multipart/mixed; boundary=089e01536b1485424c04ebb4f125
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2001:ba8:1e3::
+X-Received-From: 2607:f8b0:4003:c02::231
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -46,139 +48,73 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 21 Nov 2013 18:32:18 -0000
+X-List-Received-Date: Thu, 21 Nov 2013 19:31:30 -0000
 
-* include/grub/util/install.h (GRUB_INSTALL_OPTIONS): Add
---locale-directory option.
-(enum grub_install_options): Add
-GRUB_INSTALL_OPTIONS_LOCALE_DIRECTORY.
-* util/grub-install-common.c (grub_install_help_filter): Handle
-GRUB_INSTALL_OPTIONS_LOCALE_DIRECTORY.
-(grub_install_parse): Likewise.
-(get_localedir): New function to check for a user-provided option
-before trying grub_util_get_localedir.
-(copy_locales): Use get_localedir rather than
-grub_util_get_localedir.
-(grub_install_copy_files): Likewise.
----
- ChangeLog                   | 17 +++++++++++++++++
- include/grub/util/install.h |  4 ++++
- util/grub-install-common.c  | 20 ++++++++++++++++++--
- 3 files changed, 39 insertions(+), 2 deletions(-)
+--089e01536b1485424c04ebb4f125
+Content-Type: multipart/alternative; boundary=089e01536b1485424704ebb4f123
 
-diff --git a/ChangeLog b/ChangeLog
-index 6d4b5b2..62a4d48 100644
---- a/ChangeLog
-+++ b/ChangeLog
-@@ -1,5 +1,22 @@
- 2013-11-21  Colin Watson  <cjwatson@ubuntu.com>
- 
-+	Add a --locale-directory option to grub-install and related tools.
-+
-+	* include/grub/util/install.h (GRUB_INSTALL_OPTIONS): Add
-+	--locale-directory option.
-+	(enum grub_install_options): Add
-+	GRUB_INSTALL_OPTIONS_LOCALE_DIRECTORY.
-+	* util/grub-install-common.c (grub_install_help_filter): Handle
-+	GRUB_INSTALL_OPTIONS_LOCALE_DIRECTORY.
-+	(grub_install_parse): Likewise.
-+	(get_localedir): New function to check for a user-provided option
-+	before trying grub_util_get_localedir.
-+	(copy_locales): Use get_localedir rather than
-+	grub_util_get_localedir.
-+	(grub_install_copy_files): Likewise.
-+
-+2013-11-21  Colin Watson  <cjwatson@ubuntu.com>
-+
- 	* util/grub-mkrescue.c (main): If a source directory is not
- 	specified, read platform-specific files from subdirectories of
- 	pkglibdir, not pkgdatadir.
-diff --git a/include/grub/util/install.h b/include/grub/util/install.h
-index c1cd6b3..6b0bc33 100644
---- a/include/grub/util/install.h
-+++ b/include/grub/util/install.h
-@@ -47,6 +47,9 @@
-   { "override-directory", GRUB_INSTALL_OPTIONS_DIRECTORY2,		\
-       N_("DIR"), OPTION_HIDDEN,						\
-     N_("use images and modules under DIR [default=%s/<platform>]"), 1 },  \
-+  { "locale-directory", GRUB_INSTALL_OPTIONS_LOCALE_DIRECTORY,		\
-+      N_("DIR"), 0,							\
-+    N_("use translations under DIR [default=%s]"), 1 },			\
-   { "grub-mkimage", GRUB_INSTALL_OPTIONS_GRUB_MKIMAGE,		\
-       "FILE", OPTION_HIDDEN, 0, 1 },					\
-     /* TRANSLATORS: "embed" is a verb (command description).  "*/	\
-@@ -100,6 +103,7 @@ enum grub_install_options {
-   GRUB_INSTALL_OPTIONS_INSTALL_LOCALES,
-   GRUB_INSTALL_OPTIONS_INSTALL_COMPRESS,
-   GRUB_INSTALL_OPTIONS_DIRECTORY2,
-+  GRUB_INSTALL_OPTIONS_LOCALE_DIRECTORY,
-   GRUB_INSTALL_OPTIONS_GRUB_MKIMAGE
- };
- 
-diff --git a/util/grub-install-common.c b/util/grub-install-common.c
-index 4e1d41a..c733489 100644
---- a/util/grub-install-common.c
-+++ b/util/grub-install-common.c
-@@ -58,6 +58,8 @@ grub_install_help_filter (int key, const char *text,
-     case GRUB_INSTALL_OPTIONS_DIRECTORY:
-     case GRUB_INSTALL_OPTIONS_DIRECTORY2:
-       return xasprintf(text, grub_util_get_pkglibdir ());      
-+    case GRUB_INSTALL_OPTIONS_LOCALE_DIRECTORY:
-+      return xasprintf(text, grub_util_get_localedir ());
-     default:
-       return (char *) text;
-     }
-@@ -217,6 +219,7 @@ struct install_list install_locales = { 1, 0, 0, 0 };
- struct install_list install_fonts = { 1, 0, 0, 0 };
- struct install_list install_themes = { 1, 0, 0, 0 };
- char *grub_install_source_directory = NULL;
-+char *grub_install_locale_directory = NULL;
- 
- void
- grub_install_push_module (const char *val)
-@@ -313,6 +316,10 @@ grub_install_parse (int key, char *arg)
-       free (grub_install_source_directory);
-       grub_install_source_directory = xstrdup (arg);
-       return 1;
-+    case GRUB_INSTALL_OPTIONS_LOCALE_DIRECTORY:
-+      free (grub_install_locale_directory);
-+      grub_install_locale_directory = xstrdup (arg);
-+      return 1;
-     case GRUB_INSTALL_OPTIONS_INSTALL_MODULES:
-       handle_install_list (&install_modules, arg, 0);
-       return 1;
-@@ -551,12 +558,21 @@ copy_all (const char *srcd,
-   grub_util_fd_closedir (d);
- }
- 
-+static const char *
-+get_localedir (void)
-+{
-+  if (grub_install_locale_directory)
-+    return grub_install_locale_directory;
-+  else
-+    return grub_util_get_localedir ();
-+}
-+
- static void
- copy_locales (const char *dstd)
- {
-   grub_util_fd_dir_t d;
-   grub_util_fd_dirent_t de;
--  const char *locale_dir = grub_util_get_localedir ();
-+  const char *locale_dir = get_localedir ();
- 
-   d = grub_util_fd_opendir (locale_dir);
-   if (!d)
-@@ -706,7 +722,7 @@ grub_install_copy_files (const char *src,
-     }
-   else
-     {
--      const char *locale_dir = grub_util_get_localedir ();
-+      const char *locale_dir = get_localedir ();
- 
-       for (i = 0; i < install_locales.n_entries; i++)
- 	{
--- 
-1.8.4.3
+--089e01536b1485424704ebb4f123
+Content-Type: text/plain; charset=UTF-8
+
+Hi,
+     The attached patch enables --no-nvram option for EFI targets in
+grub-install so that it is possible to prevent grub-install from create a
+boot entry using efibootmgr in non-removable EFI installs.
+
+With Best Regards,
+
+Keshav
+
+--089e01536b1485424704ebb4f123
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr">Hi,<div>=C2=A0 =C2=A0 =C2=A0The attached patch enables --n=
+o-nvram option for EFI targets in grub-install so that it is possible to pr=
+event grub-install from create a boot entry using efibootmgr in non-removab=
+le EFI installs.</div>
+
+<div><br clear=3D"all"><div><div dir=3D"ltr">With Best Regards,<div><br></d=
+iv><div>Keshav</div></div></div>
+</div></div>
+
+--089e01536b1485424704ebb4f123--
+--089e01536b1485424c04ebb4f125
+Content-Type: text/x-patch; charset=US-ASCII; name="grub-add-no-nvram-to-efi-install.patch"
+Content-Disposition: attachment; 
+	filename="grub-add-no-nvram-to-efi-install.patch"
+Content-Transfer-Encoding: base64
+X-Attachment-Id: f_hoaeatkb0
+
+Y29tbWl0IDMwN2M2YjQ0NDA1NjIyNDVkMmFkZmNjNTg1YjQxNzVlZjljNjEyNjAKQXV0aG9yOiBL
+ZXNoYXYgUGFkcmFtIEFtYnVyYXkgPHRoZS5yaWRpa3VsdXMucmF0QGdtYWlsLmNvbT4KRGF0ZTog
+ICBGcmkgTm92IDIyIDAwOjI2OjM3IDIwMTMgKzA1MzAKCiAgICAqIHV0aWwvZ3J1Yi1pbnN0YWxs
+LmMgKHVwZGF0ZV9udnJhbSk6IFN1cHBvcnQgLS1uby1udnJhbSBmbGFnCiAgICBpbiBFRkkgdGFy
+Z2V0cyB0byBwcmV2ZW50IGdydWItaW5zdGFsbCBmcm9tIGNyZWF0aW5nIGVudHJ5IHVzaW5nCiAg
+ICBlZmlib290bWdyIGluIG5vbi1yZW1vdmFibGUgRUZJIGluc3RhbGxzCgpkaWZmIC0tZ2l0IGEv
+Q2hhbmdlTG9nIGIvQ2hhbmdlTG9nCmluZGV4IDZkNGI1YjIuLmU1NDY3NGIgMTAwNjQ0Ci0tLSBh
+L0NoYW5nZUxvZworKysgYi9DaGFuZ2VMb2cKQEAgLTEsMyArMSw5IEBACisyMDEzLTExLTIyICBL
+ZXNoYXYgUGFkcmFtIEFtYnVyYXkgPHRoZS5yaWRpa3VsdXMucmF0QGdtYWlsLmNvbT4KKworCSog
+dXRpbC9ncnViLWluc3RhbGwuYyAodXBkYXRlX252cmFtKTogU3VwcG9ydCAtLW5vLW52cmFtIGZs
+YWcKKwlpbiBFRkkgdGFyZ2V0cyB0byBwcmV2ZW50IGdydWItaW5zdGFsbCBmcm9tIGNyZWF0aW5n
+IGVudHJ5IHVzaW5nCisJZWZpYm9vdG1nciBpbiBub24tcmVtb3ZhYmxlIEVGSSBpbnN0YWxscwor
+CiAyMDEzLTExLTIxICBDb2xpbiBXYXRzb24gIDxjandhdHNvbkB1YnVudHUuY29tPgogCiAJKiB1
+dGlsL2dydWItbWtyZXNjdWUuYyAobWFpbik6IElmIGEgc291cmNlIGRpcmVjdG9yeSBpcyBub3QK
+ZGlmZiAtLWdpdCBhL3V0aWwvZ3J1Yi1pbnN0YWxsLmMgYi91dGlsL2dydWItaW5zdGFsbC5jCmlu
+ZGV4IDc4ZTlhMDQuLjcyZTg5NTcgMTAwNjQ0Ci0tLSBhL3V0aWwvZ3J1Yi1pbnN0YWxsLmMKKysr
+IGIvdXRpbC9ncnViLWluc3RhbGwuYwpAQCAtMjMzLDcgKzIzMyw3IEBAIHN0YXRpYyBzdHJ1Y3Qg
+YXJncF9vcHRpb24gb3B0aW9uc1tdID0gewogICAgICAgIlRoaXMgb3B0aW9uIGlzIG9ubHkgYXZh
+aWxhYmxlIG9uIEJJT1MgdGFyZ2V0LiIpLCAyfSwKICAgeyJuby1udnJhbSIsIE9QVElPTl9OT19O
+VlJBTSwgMCwgMCwKICAgIE5fKCJkb24ndCB1cGRhdGUgdGhlIGBib290LWRldmljZScgTlZSQU0g
+dmFyaWFibGUuICIKLSAgICAgICJUaGlzIG9wdGlvbiBpcyBvbmx5IGF2YWlsYWJsZSBvbiBJRUVF
+MTI3NSB0YXJnZXRzLiIpLCAyfSwKKyAgICAgICJUaGlzIG9wdGlvbiBpcyBvbmx5IGF2YWlsYWJs
+ZSBvbiBFRkkgYW5kIElFRUUxMjc1IHRhcmdldHMuIiksIDJ9LAogICB7InNraXAtZnMtcHJvYmUi
+LCdzJywwLCAgICAgIDAsCiAgICBOXygiZG8gbm90IHByb2JlIGZvciBmaWxlc3lzdGVtcyBpbiBE
+RVZJQ0UiKSwgMH0sCiAgIHsibm8tYm9vdHNlY3RvciIsIE9QVElPTl9OT19CT09UU0VDVE9SLCAw
+LCAwLApAQCAtMTUwOSw3ICsxNTA5LDcgQEAgbWFpbiAoaW50IGFyZ2MsIGNoYXIgKmFyZ3ZbXSkK
+IAlncnViX2luc3RhbGxfY29weV9maWxlIChpbWdmaWxlLCBkc3QsIDEpOwogCWZyZWUgKGRzdCk7
+CiAgICAgICB9Ci0gICAgICBpZiAoIXJlbW92YWJsZSkKKyAgICAgIGlmICghcmVtb3ZhYmxlICYm
+IHVwZGF0ZV9udnJhbSkKIAl7CiAJICBjaGFyICogZWZpZGlyX2Rpc2s7CiAJICBpbnQgZWZpZGly
+X3BhcnQ7Cg==
+--089e01536b1485424c04ebb4f125--
 
