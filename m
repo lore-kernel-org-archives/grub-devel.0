@@ -1,55 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VjhRf-0000Hn-ME
-	for mharc-grub-devel@gnu.org; Thu, 21 Nov 2013 22:30:15 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:37150)
+	id 1Vjkri-0006Zq-SY
+	for mharc-grub-devel@gnu.org; Fri, 22 Nov 2013 02:09:22 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:51114)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VjhRX-0000Fa-DQ
-	for grub-devel@gnu.org; Thu, 21 Nov 2013 22:30:14 -0500
+	(envelope-from <rsb@berentweb.com>) id 1Vjkrb-0006Yk-UH
+	for grub-devel@gnu.org; Fri, 22 Nov 2013 02:09:21 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VjhRQ-00068W-Mx
-	for grub-devel@gnu.org; Thu, 21 Nov 2013 22:30:07 -0500
-Received: from mail-ee0-x230.google.com ([2a00:1450:4013:c00::230]:53206)
+	(envelope-from <rsb@berentweb.com>) id 1VjkrV-0000Sd-FT
+	for grub-devel@gnu.org; Fri, 22 Nov 2013 02:09:15 -0500
+Received: from mail-qc0-x233.google.com ([2607:f8b0:400d:c01::233]:52275)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VjhRQ-00068Q-Fc
-	for grub-devel@gnu.org; Thu, 21 Nov 2013 22:30:00 -0500
-Received: by mail-ee0-f48.google.com with SMTP id e49so274407eek.7
-	for <grub-devel@gnu.org>; Thu, 21 Nov 2013 19:29:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type;
-	bh=clTonM1SsDek//XpXuYjiUU3jNwNK2HeL2Td0J4gCig=;
-	b=pTnAU3/vxB75q4+CBA/CFGdi4X+8h14v8RUXx0Slv6iqsvlUABQDsXIQSq3Qe3fz5Q
-	7pCNYEuuY8p4xM8+L9dc1FmH8X82Q0MG998gtUsSShQnnzYtm9wI+RRpS+KMf0KBILAK
-	bk6MDvUzcrANUQy9YILUNFFHqil0FPtl/6UbNaC0kSPTGow78exw56tjVwGcihnDThyg
-	1eLw3ysxfXkbzf7K9W367tp90yI238a/ye5swhtFWoRNUfKvDUVxX26GMo1QLNoZ/2sU
-	i6cp4wBJsqOjohV8FSOsuHg2FRAg9p24uyIP1+20avZSyQnN6zOzkeEY1aVwOidQxDum
-	6jEw==
-X-Received: by 10.15.91.3 with SMTP id r3mr13371861eez.18.1385090999506;
-	Thu, 21 Nov 2013 19:29:59 -0800 (PST)
-Received: from [192.168.1.121] (31-249.1-85.cust.bluewin.ch. [85.1.249.31])
-	by mx.google.com with ESMTPSA id
-	v45sm25379810eef.11.2013.11.21.19.29.48 for <grub-devel@gnu.org>
-	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Thu, 21 Nov 2013 19:29:48 -0800 (PST)
-Message-ID: <528ECFAB.7050609@gmail.com>
-Date: Fri, 22 Nov 2013 04:29:47 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:17.0) Gecko/20131005 Icedove/17.0.9
+	(envelope-from <rsb@berentweb.com>) id 1VjkrV-0000SU-AF
+	for grub-devel@gnu.org; Fri, 22 Nov 2013 02:09:09 -0500
+Received: by mail-qc0-f179.google.com with SMTP id x13so317501qcv.24
+	for <grub-devel@gnu.org>; Thu, 21 Nov 2013 23:09:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=berentweb.com; s=google;
+	h=mime-version:reply-to:sender:date:message-id:subject:from:to
+	:content-type; bh=esaWxHp73X5syKoPjqNifHkeplKGvRxfAXrrvJFyoRg=;
+	b=Mlhkk2AKDYUQf54mMZWqBGQfHuVwMkNrzM9WKkK9bb4TLjOC66iCtFf2HJs3utSLeW
+	D7b+yKW+z3GIMnpOkWxiF/vr3s4OanccmWSAYaT5xHJE0Occv+ld9AlLz34JNlhsBHNG
+	0XiBE5KIsT0HbJnGux1xD3b3rgPd6WvVQuxNI=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20130820;
+	h=x-gm-message-state:mime-version:reply-to:sender:date:message-id
+	:subject:from:to:content-type;
+	bh=esaWxHp73X5syKoPjqNifHkeplKGvRxfAXrrvJFyoRg=;
+	b=cAmAIR6s1l+xk7D+d6x7EvtzSX62lP+EHUO133uiK2KXxdcdNjoUU2AcHADouSjD08
+	hOjB9mHiVhPb3OYNvMKdsm+VFc4xL1VD39YiBZVsuLjlXQjb6rO90Nr88avbyJn1TVaf
+	PRJ0z4LLrLiWNfBvuaaxyNAKzJx4dcplM4vhIijQvmMBaQUiPIBnDSi644tRWVxdQWpD
+	cgqTb5g7ObbzEhzUExBk2htNBCfQu0g6XYQIrUPwwrUnVTAeo1rjK3+4NAtZsYHWn9Zr
+	HfMUsoz/NIITTMreQCucWsoMykcMo1cWfSstIKfZ3pLB3rW/ttpd0Tviv1KSxaUm7DD5
+	pQUQ==
+X-Gm-Message-State: ALoCoQlQ+QtRM0jzAe5scrsaC31Ye+n2SH8lPYV5jMYzjJ6FZ9glLlbRxHixi4M3KM7cxp5/9JBJ
 MIME-Version: 1.0
-To: grub-devel@gnu.org
-Subject: Re: [PATCH] Add a --locale-directory option to grub-install and
-	related tools.
-References: <20131121183206.GA1595@riva.ucam.org>
-In-Reply-To: <20131121183206.GA1595@riva.ucam.org>
-X-Enigmail-Version: 1.5.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="----enig2HSNPDQXEOGWAKLBKSONN"
+X-Received: by 10.224.165.133 with SMTP id i5mr18979400qay.11.1385104148341;
+	Thu, 21 Nov 2013 23:09:08 -0800 (PST)
+Sender: rsb@berentweb.com
+Received: by 10.224.122.19 with HTTP; Thu, 21 Nov 2013 23:09:08 -0800 (PST)
+X-Originating-IP: [83.66.222.95]
+Date: Fri, 22 Nov 2013 09:09:08 +0200
+X-Google-Sender-Auth: 0cas-igVIQWDSh7b1lOCQ9mIuSI
+Message-ID: <CAPSTsktwAwCr+Oh05woU0sDUBkh_Z1eAph1gNUrnWeB965F=uA@mail.gmail.com>
+Subject: Re: grub2 boot root-on-zfs errors
+From: Beeblebrox <zaphod@berentweb.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset=ISO-8859-1
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4013:c00::230
+X-Received-From: 2607:f8b0:400d:c01::233
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -62,82 +61,57 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 22 Nov 2013 03:30:14 -0000
+X-List-Received-Date: Fri, 22 Nov 2013 07:09:21 -0000
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
-------enig2HSNPDQXEOGWAKLBKSONN
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+@ Vladimir:
+>> Please attach your config.log
+Enclosed as requested (for latest run)
 
-On 21.11.2013 19:32, Colin Watson wrote:
-> * include/grub/util/install.h (GRUB_INSTALL_OPTIONS): Add
-> --locale-directory option.
-> (enum grub_install_options): Add
-> GRUB_INSTALL_OPTIONS_LOCALE_DIRECTORY.
-> * util/grub-install-common.c (grub_install_help_filter): Handle
-> GRUB_INSTALL_OPTIONS_LOCALE_DIRECTORY.
-> (grub_install_parse): Likewise.
-> (get_localedir): New function to check for a user-provided option
-> before trying grub_util_get_localedir.
-> (copy_locales): Use get_localedir rather than
-> grub_util_get_localedir.
-> (grub_install_copy_files): Likewise.
-I think you need an addition to look for all of
-$localedir/$lang{.mo,.gmo} and $localedir/$lang/LC_MESSAGES/grub.mo.
-Like following (not tested):
+A new problem: I updated the git repo to latest and tried to re-build.
+Build was started with:
+./autogen.sh USE_GCC=any --disable-werror
+./configure USE_GCC=any --disable-werror
+gmake USE_GCC=any
+However, compile fails as below. I cannot seem to get the compiler to
+use gcc46 which is on my system - it insists on using clang.
 
-diff --git a/util/grub-install-common.c b/util/grub-install-common.c
-diff --git a/util/grub-install-common.c b/util/grub-install-common.c
-index 4e1d41a..bf722da 100644
---- a/util/grub-install-common.c
-+++ b/util/grub-install-common.c
-@@ -570,13 +586,26 @@ copy_locales (const char *dstd)
-     {
-       char *srcf;
-       char *dstf;
-+      char *ext;
-       if (strcmp (de->d_name, ".") =3D=3D 0)
-        continue;
-       if (strcmp (de->d_name, "..") =3D=3D 0)
-        continue;
--      srcf =3D grub_util_path_concat_ext (4, locale_dir, de->d_name,
-+      ext =3D grub_strrchr (de->d_name, '.');
-+      if (ext && (grub_strcmp (ext, ".mo") =3D=3D 0
-+                 || grub_strcmp (ext, ".gmo") =3D=3D 0))
-+       {
-+         srcf =3D grub_util_path_concat (2, locale_dir, de->d_name);
-+         dstf =3D grub_util_path_concat (2, dstd, de->d_name);
-+         ext =3D grub_strrchr (dstf, '.');
-+         grub_strcpy (ext, ".mo");
-+       }
-+      else
-+       {
-+         srcf =3D grub_util_path_concat_ext (4, locale_dir, de->d_name,
-                                        "LC_MESSAGES", PACKAGE, ".mo");
--      dstf =3D grub_util_path_concat_ext (2, dstd, de->d_name, ".mo");
-+         dstf =3D grub_util_path_concat_ext (2, dstd, de->d_name, ".mo")=
-;
-+       }
-       grub_install_compress_file (srcf, dstf, 0);
-       free (srcf);
-       free (dstf);
-
-
-
-
-------enig2HSNPDQXEOGWAKLBKSONN
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.15 (GNU/Linux)
-Comment: Using GnuPG with Icedove - http://www.enigmail.net/
-
-iF4EAREKAAYFAlKOz6sACgkQmBXlbbo5nOtZCwEAoU6pOsR8ncNTYLKSiwLf+w5C
-R8jMVhiKgfoLc7PLsGQBAIKytr+sBNcKTqAMHjRIl4KfCdyZRtnWfIcxD09DBHZz
-=gKNz
------END PGP SIGNATURE-----
-
-------enig2HSNPDQXEOGWAKLBKSONN--
+cc -DHAVE_CONFIG_H -I.  -Wall -W -I./include -DGRUB_UTIL=1
+-DGRUB_FILE=\"grub-core/osdep/platform_unix.c\" -I. -I. -I. -I.
+-I./include -I./include -I./grub-core/lib/libgcrypt-grub/include
+-I./grub-core/lib/libgcrypt-grub/src/ -I./grub-core/gnulib
+-I./grub-core/gnulib  -I/usr/local/include -Wall -W -Wshadow
+-Wold-style-definition -Wpointer-arith -Wundef -Wextra -Wattributes
+-Wchar-subscripts -Wcomment -Wdeprecated-declarations
+-Wdisabled-optimization -Wdiv-by-zero -Wendif-labels -Wfloat-equal
+-Wformat-extra-args -Wformat-security -Wformat-y2k -Wimplicit
+-Wimplicit-function-declaration -Wimplicit-int -Winit-self
+-Wint-to-pointer-cast -Winvalid-pch -Wmain -Wmissing-braces
+-Wmissing-field-initializers -Wmissing-format-attribute -Wmultichar
+-Wnonnull -Woverflow -Wparentheses -Wpointer-arith
+-Wpointer-to-int-cast -Wreturn-type -Wsequence-point -Wshadow
+-Wsign-compare -Wstrict-aliasing -Wswitch -Wtrigraphs -Wundef
+-Wunknown-pragmas -Wunused -Wunused-function -Wunused-label
+-Wunused-parameter -Wunused-value  -Wunused-variable -Wvariadic-macros
+-Wvolatile-register-var -Wwrite-strings -Wnested-externs
+-Wstrict-prototypes -Wpointer-sign -Wcast-align -Wno-undef
+-Wno-sign-compare -Wno-unused -Wno-unused-parameter
+-Wno-redundant-decls -Wno-unreachable-code -Wno-conversion
+-Wno-old-style-definition   -MT
+grub-core/osdep/grub_mkrescue-platform_unix.o -MD -MP -MF
+grub-core/osdep/.deps-util/grub_mkrescue-platform_unix.Tpo -c -o
+grub-core/osdep/grub_mkrescue-platform_unix.o `test -f
+'grub-core/osdep/platform_unix.c' || echo
+'./'`grub-core/osdep/platform_unix.c
+In file included from grub-core/osdep/platform_unix.c:2:
+grub-core/osdep/unix/platform.c:34:28: error: use of undeclared
+identifier 'PATH_MAX'
+  char *ret = xmalloc (2 * PATH_MAX);
+                           ^
+grub-core/osdep/unix/platform.c:35:25: error: use of undeclared
+identifier 'PATH_MAX'
+  char *end = ret + 2 * PATH_MAX - 1;
+                        ^
+2 errors generated.
+gmake[2]: *** [grub-core/osdep/grub_mkrescue-platform_unix.o] Error 1
+gmake[2]: Leaving directory `/asp/git/grub'
 
