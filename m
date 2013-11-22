@@ -1,38 +1,38 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VjlOg-0003G5-Om
-	for mharc-grub-devel@gnu.org; Fri, 22 Nov 2013 02:43:26 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:58420)
+	id 1Vjlf2-0000I1-Jz
+	for mharc-grub-devel@gnu.org; Fri, 22 Nov 2013 03:00:20 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:34036)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VjlOZ-0003Ey-K2
-	for grub-devel@gnu.org; Fri, 22 Nov 2013 02:43:25 -0500
+	(envelope-from <phcoder@gmail.com>) id 1Vjlew-0000Ho-Hs
+	for grub-devel@gnu.org; Fri, 22 Nov 2013 03:00:18 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VjlOU-0001W8-4M
-	for grub-devel@gnu.org; Fri, 22 Nov 2013 02:43:19 -0500
-Received: from mail-ea0-x22f.google.com ([2a00:1450:4013:c01::22f]:55369)
+	(envelope-from <phcoder@gmail.com>) id 1Vjles-0006bE-8b
+	for grub-devel@gnu.org; Fri, 22 Nov 2013 03:00:14 -0500
+Received: from mail-ea0-x232.google.com ([2a00:1450:4013:c01::232]:50034)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VjlOT-0001W3-PU
-	for grub-devel@gnu.org; Fri, 22 Nov 2013 02:43:14 -0500
-Received: by mail-ea0-f175.google.com with SMTP id z10so317420ead.20
-	for <grub-devel@gnu.org>; Thu, 21 Nov 2013 23:43:12 -0800 (PST)
+	(envelope-from <phcoder@gmail.com>) id 1Vjler-0006ap-UB
+	for grub-devel@gnu.org; Fri, 22 Nov 2013 03:00:10 -0500
+Received: by mail-ea0-f178.google.com with SMTP id d10so342148eaj.9
+	for <grub-devel@gnu.org>; Fri, 22 Nov 2013 00:00:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=message-id:date:from:user-agent:mime-version:to:cc:subject
 	:references:in-reply-to:content-type;
-	bh=b4zVISKBUMf0YdXjDcMRDnRAj1AUqzqhS/5xLpCkiAU=;
-	b=0D3K4nP4ExD92VUwSJmOR/7zyyOlovrWRdcW4qhgVqfHDYJ5r8UQAvlwjgkHah0YRp
-	UDwcGxKOOO1OhW5yKVldOP5uFt1g8o5JpVo2QNREZ7zq6zH4qfubtOqvQdMeTGNB/BUN
-	yUeLZZjvEcOhewU5LcXp867s3phmEx6urhdFVyZCNjEowvl22oUhw8kjaXBkhYkkIfwo
-	SwN/ywg+zIFILoXP6My89WBVn+2f9kFxmiF9ID7mF3k27Bk+rHYUAXBwS19M7sQAqVPq
-	HjtbuN5COcIe9lK0B6s32W/BkOq4miP+DjbMJbEpimbbmMgaKuoTjmsIQKB8ZdgjNRYg
-	MzpQ==
-X-Received: by 10.14.8.136 with SMTP id 8mr7008068eer.25.1385106192707;
-	Thu, 21 Nov 2013 23:43:12 -0800 (PST)
+	bh=pr3/vDIcEDA5Em3OxiNWnVDvBqe1mkTwnv0zOozBZRk=;
+	b=wV5SgyNeaEQRSld8+Cf0gjhCVy2ZGB7/Ze+N36UAfUN2dHPX3eXnW3/c1DHrI5OS38
+	+34SKyZ8vqNHBfQafhkIt7HxSOQiYbod5rS8PVPwnIp9i2nf7YXUZlUk591mB0dUBHNw
+	Z8HeIpEdbQmx6JLbSiSSSOdvaG7f6FoA1QZ2jNx85t8271luQaZMLrt7ietaXjjvYwKd
+	wSgeOFbB4w8XcyrcXilKrcKx2+SwfUtPQvYuEilMh+s3hVoZPpaUFhCi7/YfgBlwxFQl
+	P0V33A6vI+lZuigwZhHHVWWkYO4kfBDUHqGVz1edKzJIIFayPC5pFrtHhqeqLX0Y7n+c
+	5rAw==
+X-Received: by 10.14.8.136 with SMTP id 8mr7103161eer.25.1385107208800;
+	Fri, 22 Nov 2013 00:00:08 -0800 (PST)
 Received: from [192.168.1.121] (31-249.1-85.cust.bluewin.ch. [85.1.249.31])
-	by mx.google.com with ESMTPSA id z1sm76299135eeo.14.2013.11.21.23.42.57
-	for <multiple recipients>
+	by mx.google.com with ESMTPSA id
+	g47sm76445854eeo.19.2013.11.22.00.00.07 for <multiple recipients>
 	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Thu, 21 Nov 2013 23:43:12 -0800 (PST)
-Message-ID: <528F0B00.60007@gmail.com>
-Date: Fri, 22 Nov 2013 08:42:56 +0100
+	Fri, 22 Nov 2013 00:00:08 -0800 (PST)
+Message-ID: <528F0F06.3010405@gmail.com>
+Date: Fri, 22 Nov 2013 09:00:06 +0100
 From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
 	<phcoder@gmail.com>
 User-Agent: Mozilla/5.0 (X11; Linux x86_64;
@@ -47,10 +47,10 @@ In-Reply-To: <b55ef9e73d2bcd60a3faabd9c65c3704ec732eeb.1385104509.git.jackie.hua
 X-Enigmail-Version: 1.5.1
 Content-Type: multipart/signed; micalg=pgp-sha512;
 	protocol="application/pgp-signature";
-	boundary="----enig2GBEPPTMRJGSDWKPWONBD"
+	boundary="----enig2SLCAOEIEGKGHGPMVKRVA"
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4013:c01::22f
+X-Received-From: 2a00:1450:4013:c01::232
 Cc: The development of GRUB 2 <grub-devel@gnu.org>, dvhart@linux.intel.com,
 	openembedded-core@lists.openembedded.org
 X-BeenThere: grub-devel@gnu.org
@@ -65,10 +65,15 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 22 Nov 2013 07:43:25 -0000
+X-List-Received-Date: Fri, 22 Nov 2013 08:00:18 -0000
 
 This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
-------enig2GBEPPTMRJGSDWKPWONBD
+------enig2SLCAOEIEGKGHGPMVKRVA
+Content-Type: multipart/mixed;
+ boundary="------------020905030906040605010106"
+
+This is a multi-part message in MIME format.
+--------------020905030906040605010106
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
@@ -79,9 +84,7 @@ On 22.11.2013 08:23, jackie.huang@windriver.com wrote:
 > than 4.4, but we don't need to use memory over 4GiB, so add
 > a patch to allow compilation without large model support.
 >=20
-This patch is wrong and would reintroduce a bug. Removing AC_MSG_ERROR
-is all that's needed from this patch. But on the other hand dl.c needs
-safeguards to prevent silent overflow.
+Please try attached patch instead
 > Signed-off-by: Jackie Huang <jackie.huang@windriver.com>
 > ---
 >  ...allow-a-compilation-without-mcmodel-large.patch | 81 ++++++++++++++=
@@ -209,8 +212,96 @@ caf1cd0fd3b3cc11e3"
 >=20
 
 
+--------------020905030906040605010106
+Content-Type: application/x-patch;
+ name="mcmodel.diff"
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment;
+ filename="mcmodel.diff"
 
-------enig2GBEPPTMRJGSDWKPWONBD
+ZGlmZiAtLWdpdCBhL2NvbmZpZ3VyZS5hYyBiL2NvbmZpZ3VyZS5hYwppbmRleCA5ZjhmYjhh
+Li4yYzVlNmVkIDEwMDY0NAotLS0gYS9jb25maWd1cmUuYWMKKysrIGIvY29uZmlndXJlLmFj
+CkBAIC03MjMsOSArNzIzLDcgQEAgaWYgdGVzdCAiJHRhcmdldF9jcHUiID0geDg2XzY0OyB0
+aGVuCiAJCSAgICAgIFtncnViX2N2X2NjX21jbW9kZWw9eWVzXSwKIAkJICAgICAgW2dydWJf
+Y3ZfY2NfbWNtb2RlbD1ub10pCiAgIF0pCi0gIGlmIHRlc3QgIngkZ3J1Yl9jdl9jY19tY21v
+ZGVsIiA9IHhubzsgdGhlbgotICAgIEFDX01TR19FUlJPUihbLW1jbW9kZWw9bGFyZ2Ugbm90
+IHN1cHBvcnRlZC4gVXBncmFkZSB5b3VyIGdjYy5dKQotICBlbHNlCisgIGlmIHRlc3QgIngk
+Z3J1Yl9jdl9jY19tY21vZGVsIiA9IHh5ZXM7IHRoZW4KICAgICBUQVJHRVRfQ0ZMQUdTPSIk
+VEFSR0VUX0NGTEFHUyAtbWNtb2RlbD1sYXJnZSIKICAgZmkKIGZpCmRpZmYgLS1naXQgYS9n
+cnViLWNvcmUva2Vybi9lZmkvbW0uYyBiL2dydWItY29yZS9rZXJuL2VmaS9tbS5jCmluZGV4
+IDE0MDliNWQuLjZlOWRhY2UgMTAwNjQ0Ci0tLSBhL2dydWItY29yZS9rZXJuL2VmaS9tbS5j
+CisrKyBiL2dydWItY29yZS9rZXJuL2VmaS9tbS5jCkBAIC0zMiw2ICszMiwxMiBAQAogI2Rl
+ZmluZSBCWVRFU19UT19QQUdFUyhieXRlcykJKCgoYnl0ZXMpICsgMHhmZmYpID4+IDEyKQog
+I2RlZmluZSBQQUdFU19UT19CWVRFUyhwYWdlcykJKChwYWdlcykgPDwgMTIpCiAKKyNpZiBk
+ZWZpbmVkIChfX2NvZGVfbW9kZWxfbGFyZ2VfXykgfHwgIWRlZmluZWQgKF9feDg2XzY0X18p
+CisjZGVmaW5lIE1BWF9VU0FCTEVfQUREUkVTUyAweGZmZmZmZmZmCisjZWxzZQorI2RlZmlu
+ZSBNQVhfVVNBQkxFX0FERFJFU1MgMHg3ZmZmZmZmZgorI2VuZGlmCisKIC8qIFRoZSBzaXpl
+IG9mIGEgbWVtb3J5IG1hcCBvYnRhaW5lZCBmcm9tIHRoZSBmaXJtd2FyZS4gVGhpcyBtdXN0
+IGJlCiAgICBhIG11bHRpcGxpZXIgb2YgNEtCLiAgKi8KICNkZWZpbmUgTUVNT1JZX01BUF9T
+SVpFCTB4MzAwMApAQCAtNTgsNyArNjQsNyBAQCBncnViX2VmaV9hbGxvY2F0ZV9wYWdlcyAo
+Z3J1Yl9lZmlfcGh5c2ljYWxfYWRkcmVzc190IGFkZHJlc3MsCiAKICNpZiAxCiAgIC8qIExp
+bWl0IHRoZSBtZW1vcnkgYWNjZXNzIHRvIGxlc3MgdGhhbiA0R0IgZm9yIDMyLWJpdCBwbGF0
+Zm9ybXMuICAqLwotICBpZiAoYWRkcmVzcyA+IDB4ZmZmZmZmZmYpCisgIGlmIChhZGRyZXNz
+ID4gTUFYX1VTQUJMRV9BRERSRVNTKQogICAgIHJldHVybiAwOwogI2VuZGlmCiAKQEAgLTY2
+LDcgKzcyLDcgQEAgZ3J1Yl9lZmlfYWxsb2NhdGVfcGFnZXMgKGdydWJfZWZpX3BoeXNpY2Fs
+X2FkZHJlc3NfdCBhZGRyZXNzLAogICBpZiAoYWRkcmVzcyA9PSAwKQogICAgIHsKICAgICAg
+IHR5cGUgPSBHUlVCX0VGSV9BTExPQ0FURV9NQVhfQUREUkVTUzsKLSAgICAgIGFkZHJlc3Mg
+PSAweGZmZmZmZmZmOworICAgICAgYWRkcmVzcyA9IE1BWF9VU0FCTEVfQUREUkVTUzsKICAg
+ICB9CiAgIGVsc2UKICAgICB0eXBlID0gR1JVQl9FRklfQUxMT0NBVEVfQUREUkVTUzsKQEAg
+LTg2LDcgKzkyLDcgQEAgZ3J1Yl9lZmlfYWxsb2NhdGVfcGFnZXMgKGdydWJfZWZpX3BoeXNp
+Y2FsX2FkZHJlc3NfdCBhZGRyZXNzLAogICAgIHsKICAgICAgIC8qIFVnZ2gsIHRoZSBhZGRy
+ZXNzIDAgd2FzIGFsbG9jYXRlZC4uLiBUaGlzIGlzIHRvbyBhbm5veWluZywKIAkgc28gcmVh
+bGxvY2F0ZSBhbm90aGVyIG9uZS4gICovCi0gICAgICBhZGRyZXNzID0gMHhmZmZmZmZmZjsK
+KyAgICAgIGFkZHJlc3MgPSBNQVhfVVNBQkxFX0FERFJFU1M7CiAgICAgICBzdGF0dXMgPSBl
+ZmlfY2FsbF80IChiLT5hbGxvY2F0ZV9wYWdlcywgdHlwZSwgR1JVQl9FRklfTE9BREVSX0RB
+VEEsIHBhZ2VzLCAmYWRkcmVzcyk7CiAgICAgICBncnViX2VmaV9mcmVlX3BhZ2VzICgwLCBw
+YWdlcyk7CiAgICAgICBpZiAoc3RhdHVzICE9IEdSVUJfRUZJX1NVQ0NFU1MpCkBAIC0zMTks
+NyArMzI1LDcgQEAgZmlsdGVyX21lbW9yeV9tYXAgKGdydWJfZWZpX21lbW9yeV9kZXNjcmlw
+dG9yX3QgKm1lbW9yeV9tYXAsCiAgICAgewogICAgICAgaWYgKGRlc2MtPnR5cGUgPT0gR1JV
+Ql9FRklfQ09OVkVOVElPTkFMX01FTU9SWQogI2lmIDEKLQkgICYmIGRlc2MtPnBoeXNpY2Fs
+X3N0YXJ0IDw9IDB4ZmZmZmZmZmYKKwkgICYmIGRlc2MtPnBoeXNpY2FsX3N0YXJ0IDw9IE1B
+WF9VU0FCTEVfQUREUkVTUwogI2VuZGlmCiAJICAmJiBkZXNjLT5waHlzaWNhbF9zdGFydCAr
+IFBBR0VTX1RPX0JZVEVTIChkZXNjLT5udW1fcGFnZXMpID4gMHgxMDAwMDAKIAkgICYmIGRl
+c2MtPm51bV9wYWdlcyAhPSAwKQpAQCAtMzM3LDkgKzM0Myw5IEBAIGZpbHRlcl9tZW1vcnlf
+bWFwIChncnViX2VmaV9tZW1vcnlfZGVzY3JpcHRvcl90ICptZW1vcnlfbWFwLAogI2lmIDEK
+IAkgIGlmIChCWVRFU19UT19QQUdFUyAoZmlsdGVyZWRfZGVzYy0+cGh5c2ljYWxfc3RhcnQp
+CiAJICAgICAgKyBmaWx0ZXJlZF9kZXNjLT5udW1fcGFnZXMKLQkgICAgICA+IEJZVEVTX1RP
+X1BBR0VTICgweDEwMDAwMDAwMExMKSkKKwkgICAgICA+IEJZVEVTX1RPX1BBR0VTIChNQVhf
+VVNBQkxFX0FERFJFU1MrMUxMKSkKIAkgICAgZmlsdGVyZWRfZGVzYy0+bnVtX3BhZ2VzCi0J
+ICAgICAgPSAoQllURVNfVE9fUEFHRVMgKDB4MTAwMDAwMDAwTEwpCisJICAgICAgPSAoQllU
+RVNfVE9fUEFHRVMgKE1BWF9VU0FCTEVfQUREUkVTUysxTEwpCiAJCSAtIEJZVEVTX1RPX1BB
+R0VTIChmaWx0ZXJlZF9kZXNjLT5waHlzaWNhbF9zdGFydCkpOwogI2VuZGlmCiAKZGlmZiAt
+LWdpdCBhL2dydWItY29yZS9rZXJuL3g4Nl82NC9kbC5jIGIvZ3J1Yi1jb3JlL2tlcm4veDg2
+XzY0L2RsLmMKaW5kZXggNjVmMDllZi4uMTdjMTIxNSAxMDA2NDQKLS0tIGEvZ3J1Yi1jb3Jl
+L2tlcm4veDg2XzY0L2RsLmMKKysrIGIvZ3J1Yi1jb3JlL2tlcm4veDg2XzY0L2RsLmMKQEAg
+LTEwMCwxNCArMTAwLDMyIEBAIGdydWJfYXJjaF9kbF9yZWxvY2F0ZV9zeW1ib2xzIChncnVi
+X2RsX3QgbW9kLCB2b2lkICplaGRyKQogCQkgICAgYnJlYWs7CiAKIAkJICBjYXNlIFJfWDg2
+XzY0X1BDMzI6Ci0JCSAgICAqYWRkcjMyICs9IHJlbC0+cl9hZGRlbmQgKyBzeW0tPnN0X3Zh
+bHVlIC0KLQkJICAgICAgICAgICAgICAoRWxmNjRfWHdvcmQpIHNlZy0+YWRkciAtIHJlbC0+
+cl9vZmZzZXQ7CisJCSAgICB7CisJCSAgICAgIGdydWJfaW50NjRfdCB2YWx1ZTsKKwkJICAg
+ICAgdmFsdWUgPSAoKGdydWJfaW50MzJfdCkgKmFkZHIzMikgKyByZWwtPnJfYWRkZW5kICsg
+c3ltLT5zdF92YWx1ZSAtCisJCQkoRWxmNjRfWHdvcmQpIHNlZy0+YWRkciAtIHJlbC0+cl9v
+ZmZzZXQ7CisJCSAgICAgIGlmICh2YWx1ZSAhPSAoZ3J1Yl9pbnQzMl90KSB2YWx1ZSkKKwkJ
+CXJldHVybiBncnViX2Vycm9yIChHUlVCX0VSUl9CQURfTU9EVUxFLCAicmVsb2NhdGlvbiBv
+dXQgb2YgcmFuZ2UiKTsKKwkJICAgICAgKmFkZHIzMiA9IHZhbHVlOworCQkgICAgfQogCQkg
+ICAgYnJlYWs7CiAKICAgICAgICAgICAgICAgICAgIGNhc2UgUl9YODZfNjRfMzI6CisJCSAg
+ICB7CisJCSAgICAgIGdydWJfdWludDY0X3QgdmFsdWUgPSAqYWRkcjMyICsgcmVsLT5yX2Fk
+ZGVuZCArIHN5bS0+c3RfdmFsdWU7CisJCSAgICAgIGlmICh2YWx1ZSAhPSAoZ3J1Yl91aW50
+MzJfdCkgdmFsdWUpCisJCQlyZXR1cm4gZ3J1Yl9lcnJvciAoR1JVQl9FUlJfQkFEX01PRFVM
+RSwgInJlbG9jYXRpb24gb3V0IG9mIHJhbmdlIik7CisJCSAgICAgICphZGRyMzIgPSB2YWx1
+ZTsKKwkJICAgIH0KKwkJICAgIGJyZWFrOwogICAgICAgICAgICAgICAgICAgY2FzZSBSX1g4
+Nl82NF8zMlM6Ci0gICAgICAgICAgICAgICAgICAgICphZGRyMzIgKz0gcmVsLT5yX2FkZGVu
+ZCArIHN5bS0+c3RfdmFsdWU7Ci0gICAgICAgICAgICAgICAgICAgIGJyZWFrOworCQkgICAg
+eworCQkgICAgICBncnViX2ludDY0X3QgdmFsdWUgPSAoKGdydWJfaW50MzJfdCkgKmFkZHIz
+MikgKyByZWwtPnJfYWRkZW5kICsgc3ltLT5zdF92YWx1ZTsKKwkJICAgICAgaWYgKHZhbHVl
+ICE9IChncnViX2ludDMyX3QpIHZhbHVlKQorCQkJcmV0dXJuIGdydWJfZXJyb3IgKEdSVUJf
+RVJSX0JBRF9NT0RVTEUsICJyZWxvY2F0aW9uIG91dCBvZiByYW5nZSIpOworCQkgICAgICAq
+YWRkcjMyID0gdmFsdWU7CisJCSAgICB9CisJCSAgICBicmVhazsKIAogCQkgIGRlZmF1bHQ6
+CiAJCSAgICByZXR1cm4gZ3J1Yl9lcnJvciAoR1JVQl9FUlJfTk9UX0lNUExFTUVOVEVEX1lF
+VCwK
+--------------020905030906040605010106--
+
+------enig2SLCAOEIEGKGHGPMVKRVA
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="signature.asc"
@@ -219,10 +310,10 @@ Content-Disposition: attachment; filename="signature.asc"
 Version: GnuPG v1.4.15 (GNU/Linux)
 Comment: Using GnuPG with Icedove - http://www.enigmail.net/
 
-iF4EAREKAAYFAlKPCwAACgkQmBXlbbo5nOsbvwEAmvIi0chaOyHYPueFa5i5ybWA
-gA2ORtZOr0c01FcecQ0A/A3yhkVs5iPFJcyWaPd++YJZFA5j3WIjEuNons0mD2UK
-=Rsdt
+iF4EAREKAAYFAlKPDwYACgkQmBXlbbo5nOtH8wEAnma5coaIet6lLF4vlHbR4UpY
+nQvbX0LWZmHAqA/qqLsBAK0vR16oK0oXM+zun4nef2DgWM1ozeoAbnuSqyCMq9J7
+=KLLw
 -----END PGP SIGNATURE-----
 
-------enig2GBEPPTMRJGSDWKPWONBD--
+------enig2SLCAOEIEGKGHGPMVKRVA--
 
