@@ -1,50 +1,61 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VkDQJ-0004Gf-HL
-	for mharc-grub-devel@gnu.org; Sat, 23 Nov 2013 08:38:59 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:59984)
+	id 1VkDbe-0008Fi-Hb
+	for mharc-grub-devel@gnu.org; Sat, 23 Nov 2013 08:50:42 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:33454)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1VkDQ9-0004D0-35
-	for grub-devel@gnu.org; Sat, 23 Nov 2013 08:38:57 -0500
+	(envelope-from <rsb@berentweb.com>) id 1VkDbY-0008FW-Hj
+	for grub-devel@gnu.org; Sat, 23 Nov 2013 08:50:41 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1VkDPx-0005m2-Ew
-	for grub-devel@gnu.org; Sat, 23 Nov 2013 08:38:49 -0500
-Received: from mail-lb0-x229.google.com ([2a00:1450:4010:c04::229]:42458)
+	(envelope-from <rsb@berentweb.com>) id 1VkDbT-00011M-B9
+	for grub-devel@gnu.org; Sat, 23 Nov 2013 08:50:36 -0500
+Received: from mail-qa0-x233.google.com ([2607:f8b0:400d:c00::233]:59141)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1VkDPx-0005lu-6V
-	for grub-devel@gnu.org; Sat, 23 Nov 2013 08:38:37 -0500
-Received: by mail-lb0-f169.google.com with SMTP id y6so1940241lbh.0
-	for <grub-devel@gnu.org>; Sat, 23 Nov 2013 05:38:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=date:from:to:cc:subject:message-id:in-reply-to:references
-	:mime-version:content-type:content-transfer-encoding;
-	bh=1ShwNPaa4eugvqjTK/Tui91OoNcwlufyIT5RwFF91yA=;
-	b=IzQB7P30dOmtctMbJZtd6NR1dPJTDorR0OJtXuKSN2SPTsdTGtbZp55YrP9r1hlb0M
-	HBQAe4JNOiiEYIy8jh41SQ1nCoVN6gOfRiqLv39AbpgJxaF/8mcZ06MFpOsZ+VZIa/7E
-	C7sYTpMzEtZi71/wHtKJxd+doDhGHJXqFa78OCmqjlbcQMfaTvUprhbB2qix+pfnqVl1
-	llJIQYQlUIMgUq/I3mSGG/0pMeBcIu+f6DqA4PktA9s8N1VnOj7m2EeFDZwsVBfUqXrm
-	cZXMTEgPFIuT2P2Pj36sSVgCF+Vc/p8/fonru7onI8qqe+2QLmfXf62qVZVMuL5qyqvM
-	pJbw==
-X-Received: by 10.112.219.99 with SMTP id pn3mr13427643lbc.24.1385213915481;
-	Sat, 23 Nov 2013 05:38:35 -0800 (PST)
-Received: from opensuse.site (ppp91-76-170-113.pppoe.mtu-net.ru.
-	[91.76.170.113]) by mx.google.com with ESMTPSA id
-	l10sm30570526lbh.13.2013.11.23.05.38.34 for <multiple recipients>
-	(version=SSLv3 cipher=RC4-SHA bits=128/128);
-	Sat, 23 Nov 2013 05:38:34 -0800 (PST)
-Date: Sat, 23 Nov 2013 17:38:33 +0400
-From: Andrey Borzenkov <arvidjaar@gmail.com>
+	(envelope-from <rsb@berentweb.com>) id 1VkDbT-00011I-3N
+	for grub-devel@gnu.org; Sat, 23 Nov 2013 08:50:31 -0500
+Received: by mail-qa0-f51.google.com with SMTP id o15so5742968qap.3
+	for <grub-devel@gnu.org>; Sat, 23 Nov 2013 05:50:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=berentweb.com; s=google;
+	h=mime-version:reply-to:sender:in-reply-to:references:date:message-id
+	:subject:from:to:content-type;
+	bh=DiBrV0mFM3QQuP7xcYVU+JvKIuGMtaVwP73jdOYRt28=;
+	b=P8GcSfvbj6iY+EJgoFhEWrlNDk2Fm8JNayLsLEJIIzbB13fTEFuMjufR514S2/T5GW
+	SCj6p6Tsu2uj2DkNsqsevo61h0AmQaQqMDzN+gu85tFRJIGLFIaeQIVrJp/la1SpXc+J
+	EL/LBh5jQ8d6+sj9PuKi9kJxV83J5X3VjnnT0=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20130820;
+	h=x-gm-message-state:mime-version:reply-to:sender:in-reply-to
+	:references:date:message-id:subject:from:to:content-type;
+	bh=DiBrV0mFM3QQuP7xcYVU+JvKIuGMtaVwP73jdOYRt28=;
+	b=a/SAM9RAxSLMxIhF0tCaPj1rhcG00PlEDXikx9F+QhNSiNY30YbBGg3r6suK6yHPBr
+	Uz2SgI4gTkolm1dQrsuPknFWoPsiczeCoWexpW741NjTNTPjfl//FvIx8DslARXyF5vu
+	N2sayQxZ90cZkBiNDESyaa1s9or4/5dBH03hfkQMqu6yUOZLYHqv5+SfgFJqqzJFqX2c
+	4Os/4ZTdZ48rXXYrw4vHK22Vd+DbEvwIhiT/leliF0PhRNb+1ytit4ItpJgZM4o8TdtS
+	aAo/La2Xq21YtN/FD2Ns6ruYJvXZzaI348GhS2poehF6M6XOV5vgOuWUWaMuSj7Mh7Uc
+	4OEg==
+X-Gm-Message-State: ALoCoQmXh5U4oB1+PN3P/K9fgy/OM5R9PcPb9UIeqPWECnS+rlA6XSUjCn/jTaEAx4UDw9ZVKxF1
+MIME-Version: 1.0
+X-Received: by 10.224.4.70 with SMTP id 6mr29760324qaq.86.1385214630399; Sat,
+	23 Nov 2013 05:50:30 -0800 (PST)
+Sender: rsb@berentweb.com
+Received: by 10.224.122.19 with HTTP; Sat, 23 Nov 2013 05:50:30 -0800 (PST)
+X-Originating-IP: [83.66.216.233]
+In-Reply-To: <CAPSTskvHOU2PPfXgH3CE1_QNOfq4LZ6KS8sgeHX7DECwcOUjuA@mail.gmail.com>
+References: <CAPSTsksnEsjLfhjzT1+mXhFmwc4DpiAEQq4eg6Aiyxevfdua_A@mail.gmail.com>
+	<CAPSTskuZ2nHt6iKHfgFfWeBxpRyuqPmyXHd3AYCr1muaua+H7w@mail.gmail.com>
+	<CAPSTskthox0_u0FUsMFZiazwf9MhBBFkgXmK031uOgf+hD6HVA@mail.gmail.com>
+	<CAPSTsksdrJGFik68s-GrHPdPyCqo5xPPkn9HMOQPVa67S+-dMw@mail.gmail.com>
+	<CAPSTskvHOU2PPfXgH3CE1_QNOfq4LZ6KS8sgeHX7DECwcOUjuA@mail.gmail.com>
+Date: Sat, 23 Nov 2013 15:50:30 +0200
+X-Google-Sender-Auth: QQGBAymYBOp64poy32A1-GWX5ao
+Message-ID: <CAPSTskuxoL6H+41SYsmxiDh4srVF2Lj++yJd70mv6YoUpR+_pg@mail.gmail.com>
+Subject: Re: grub2 boot root-on-zfs errors
+From: Beeblebrox <zaphod@berentweb.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH] Enable grub-install --no-nvram option for EFI targets
-Message-ID: <20131123173833.3ea3f71d@opensuse.site>
-In-Reply-To: <CAMPnHXyUZ4VX3h=7jiNVbAgTeYjFqPM4bGB0Xf9FSqMrhmaDcw@mail.gmail.com>
-References: <CAMPnHXyUZ4VX3h=7jiNVbAgTeYjFqPM4bGB0Xf9FSqMrhmaDcw@mail.gmail.com>
-X-Mailer: Claws Mail 3.9.2 (GTK+ 2.24.18; x86_64-suse-linux-gnu)
-Mime-Version: 1.0
-Content-Type: text/plain; charset=KOI8-R
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=ISO-8859-1
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4010:c04::229
+X-Received-From: 2607:f8b0:400d:c00::233
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -57,15 +68,39 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 23 Nov 2013 13:38:57 -0000
+X-List-Received-Date: Sat, 23 Nov 2013 13:50:41 -0000
 
-В Fri, 22 Nov 2013 01:01:05 +0530
-Keshav Padram Amburay <the.ridikulus.rat@gmail.com> пишет:
+More progress, but other problem. Compile passed through previous
+error but breaks when building docs (which I really don't need).
+Breaks at:
 
->     N_("don't update the `boot-device' NVRAM variable. "
-> -      "This option is only available on IEEE1275 targets."), 2},
-> +      "This option is only available on EFI and IEEE1275 targets."), 2},
-
-Note that option description is now incorrect. There is no boot-device
-on EFI. Could you change wording to be a bit more generic?
+Making all in docs
+gmake[2]: Entering directory `/asp/git/grub/docs'
+Updating ./version.texi
+restore=: && backupdir=".am$$" && \
+am__cwd=`pwd` && CDPATH="${ZSH_VERSION+.}:" && cd . && \
+rm -rf $backupdir && mkdir $backupdir && \
+if (/usr/local/bin/makeinfo --version) >/dev/null 2>&1; then \
+  for f in grub.info grub.info-[0-9] grub.info-[0-9][0-9] grub.i[0-9]
+grub.i[0-9][0-9]; do \
+    if test -f $f; then mv $f $backupdir; restore=mv; else :; fi; \
+  done; \
+else :; fi && \
+cd "$am__cwd"; \
+if /usr/local/bin/makeinfo   -I . \
+ -o grub.info grub.texi; \
+then \
+  rc=0; \
+  CDPATH="${ZSH_VERSION+.}:" && cd .; \
+else \
+  rc=$?; \
+  CDPATH="${ZSH_VERSION+.}:" && cd . && \
+  $restore $backupdir/* `echo "./grub.info" | sed 's|[^/]*$||'`; \
+fi; \
+rm -rf $backupdir; exit $rc
+Bus error (core dumped)
+Bus error (core dumped)
+gmake[2]: *** [grub.info] Error 138
+gmake[2]: Leaving directory `/asp/git/grub/docs'
+gmake[1]: *** [all-recursive] Error 1
 
