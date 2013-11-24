@@ -1,51 +1,48 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VkbJ8-0003pn-5X
-	for mharc-grub-devel@gnu.org; Sun, 24 Nov 2013 10:09:10 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:50586)
+	id 1VkdN7-0003Nk-2G
+	for mharc-grub-devel@gnu.org; Sun, 24 Nov 2013 12:21:25 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:41909)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1VkbJ1-0003kC-Oy
-	for grub-devel@gnu.org; Sun, 24 Nov 2013 10:09:08 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1VkdN1-0003Lu-Ki
+	for grub-devel@gnu.org; Sun, 24 Nov 2013 12:21:24 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1VkbIx-0001hL-0t
-	for grub-devel@gnu.org; Sun, 24 Nov 2013 10:09:03 -0500
-Received: from mail-la0-x22d.google.com ([2a00:1450:4010:c03::22d]:63798)
+	(envelope-from <arvidjaar@gmail.com>) id 1VkdMw-00031A-RV
+	for grub-devel@gnu.org; Sun, 24 Nov 2013 12:21:19 -0500
+Received: from mail-lb0-x22c.google.com ([2a00:1450:4010:c04::22c]:50275)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1VkbIw-0001h9-Pd
-	for grub-devel@gnu.org; Sun, 24 Nov 2013 10:08:58 -0500
-Received: by mail-la0-f45.google.com with SMTP id eh20so2234113lab.18
-	for <grub-devel@gnu.org>; Sun, 24 Nov 2013 07:08:57 -0800 (PST)
+	(envelope-from <arvidjaar@gmail.com>) id 1VkdMw-00030v-JV
+	for grub-devel@gnu.org; Sun, 24 Nov 2013 12:21:14 -0500
+Received: by mail-lb0-f172.google.com with SMTP id z5so2459794lbh.17
+	for <grub-devel@gnu.org>; Sun, 24 Nov 2013 09:21:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=date:from:to:cc:subject:message-id:in-reply-to:references
-	:mime-version:content-type:content-transfer-encoding;
-	bh=vsC21MrRcP5CA1KLFRJ2kV22/zIk9iE01/8aho5Ok7Q=;
-	b=dXsdFcJpV3lyv4I0FfFhQ5RdRrs0HF1iyHINvsJve51kzM6PfRf4CHxm8UjAc331VC
-	0AhXLe+8C3jvlkllibEkaEmXpi7OmpRYQhoA+KQxkZO7hD7TDBP3L3AyFAAwkFdTW/vw
-	f3kNl8i6OzKsc1FMfsfbYUXCmHKZ9Bm2xSgV/AKyGZ9SPkEcCEsJ7t7O+WnRw7AXGTUh
-	eD+o8RwPJ5VJsJDS2Gw5xjnyRWTE0pawE9k5ctRP9D3oDAYCf3R4dXSjQIYCG40f/qXU
-	jkx92nhehAeo2iqW5T0mftw2XSPtQ8d2hya+u2Gon7FW5fqEw5etn3c8PtmE0audb5Jv
-	YHfg==
-X-Received: by 10.152.3.10 with SMTP id 10mr21118lay.35.1385305737204;
-	Sun, 24 Nov 2013 07:08:57 -0800 (PST)
-Received: from opensuse.site (ppp91-76-170-113.pppoe.mtu-net.ru.
-	[91.76.170.113]) by mx.google.com with ESMTPSA id
-	ed8sm34350256lbc.11.2013.11.24.07.08.56 for <multiple recipients>
-	(version=SSLv3 cipher=RC4-SHA bits=128/128);
-	Sun, 24 Nov 2013 07:08:56 -0800 (PST)
-Date: Sun, 24 Nov 2013 19:08:55 +0400
+	h=from:to:cc:subject:date:message-id:in-reply-to:references;
+	bh=npwEwwFa3qOTQZPsuetzVcuARW3DIXvKSg+2uduCgyU=;
+	b=yNvonDyJsuox6b2OaHqHoiC0hdiGs0CDx5IPKPahfoBBqZTaNqsDJJ7zHkEXb0y81T
+	3r4sGm5RsaHqPHsS/BF154pIP3inIKmEIooqxZQhpN+0whgJlC8RQE2it2hz2H8dp4R9
+	0MM7B0sBYJpXN+BaZP2jbamiO7CSaTqFZcU8ayys0J1vhdpUyuHDqYgEYavkwnPAskSj
+	xYJISLff3Ny9GnKxBX5uKWIp06iMU27gooa3lyIzCP07jCfGRG3W8karAyjpow1mIn1+
+	dSB1xc+vl6/PZedywQ5YaFDlDKJKwIaYduEMXStNZz5xrPUDZZ7JnawzrSKfwFsxcPrE
+	/KhQ==
+X-Received: by 10.112.77.98 with SMTP id r2mr2039505lbw.26.1385313673411;
+	Sun, 24 Nov 2013 09:21:13 -0800 (PST)
+Received: from localhost.localdomain (ppp91-76-170-113.pppoe.mtu-net.ru.
+	[91.76.170.113])
+	by mx.google.com with ESMTPSA id ox6sm7229886lbb.6.2013.11.24.09.21.12
+	for <multiple recipients>
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Sun, 24 Nov 2013 09:21:12 -0800 (PST)
 From: Andrey Borzenkov <arvidjaar@gmail.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: grub2 boot root-on-zfs errors
-Message-ID: <20131124190855.1ffc1147@opensuse.site>
+To: grub-devel@gnu.org
+Subject: [PATCH] Explicitly check for linking format to use for efiemu64 module
+Date: Sun, 24 Nov 2013 21:21:04 +0400
+Message-Id: <1385313664-5982-1-git-send-email-arvidjaar@gmail.com>
+X-Mailer: git-send-email 1.8.1.4
 In-Reply-To: <CAPSTsksxNk2Rz5EKHuDH3vZK1GT=WibQPjrc8GV-Anc2pu_h4g@mail.gmail.com>
 References: <CAPSTsksxNk2Rz5EKHuDH3vZK1GT=WibQPjrc8GV-Anc2pu_h4g@mail.gmail.com>
-X-Mailer: Claws Mail 3.9.2 (GTK+ 2.24.18; x86_64-suse-linux-gnu)
-Mime-Version: 1.0
-Content-Type: text/plain; charset=KOI8-R
-Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4010:c03::22d
-Cc: zaphod@berentweb.com
+X-Received-From: 2a00:1450:4010:c04::22c
+Cc: Beeblebrox <zaphod@berentweb.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -58,45 +55,98 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 24 Nov 2013 15:09:08 -0000
+X-List-Received-Date: Sun, 24 Nov 2013 17:21:24 -0000
 
-В Sun, 24 Nov 2013 11:14:11 +0200
-Beeblebrox <zaphod@berentweb.com> пишет:
+Similar to check for target linking format, also check for efiemu64
+instead of hardcoding -melf_x86_64. This fixes compilation on *BSD
+variants. We cannot easily reuse main target check because platforms
+are different (main target is 32 bit and efiemu64 - 64 bit).
 
-> * Is there a way to compile without docs? This does not work:
-> ./configure --disable-werror --disable-nls --disable-docs
-> 
-> * I disabled the docs section manually in grub/Makefile. gmake
-> completed but still with warning:
-> /usr/bin/ld: unrecognised emulation mode: elf_x86_64
-> Supported emulations: elf_x86_64_fbsd elf_i386_fbsd
-> cc: error: linker command failed with exit code 1 (use -v to see invocation)
-> gmake[3]: [efiemu64.o] Error 1 (ignored)
-> gmake[3]: Leaving directory `/asp/git/grub/grub-core'
-> 
-> * I proceeded with "gmake install" and previous error now causes a problem:
->  /usr/bin/install -c -m 644 all_video.mod gdb.mod testspeed.mod tr.mod
-> progress.mod gcry_arcfour.mod gcry_blowfish.mod gcry_camellia.mod
-> gcry_cast5.mod gcry_crc.mod gcry_des.mod gcry_dsa.mod gcry_idea.mod
-> gcry_md4.mod gcry_md5.mod gcry_rfc2268.mod gcry_rijndael.mod
-> gcry_rmd160.mod gcry_rsa.mod gcry_seed.mod gcry_serpent.mod
-> gcry_sha1.mod gcry_sha256.mod gcry_sha512.mod gcry_tiger.mod
-> gcry_twofish.mod gcry_whirlpool.mod modinfo.sh efiemu32.o ./efiemu64.o
-> '/usr/local/lib/grub/i386-pc'
-> install: ./efiemu64.o: No such file or directory
+This commit adds EFIEMU64_LINK_FORMAT that contains detected
+link option and is used in efiemu64.o linking instead of hardcoded
+value.
 
-As a workaround build with --disable-efiemu. You probably do not need
-it anyway unless booting OS X.
+Reported-By: Beeblebrox <zaphod@berentweb.com>
+---
 
-> gmake[4]: *** [install-platformDATA] Error 71
-> gmake[4]: Leaving directory `/asp/git/grub/grub-core'
-> gmake[3]: *** [install-am] Error 2
-> gmake[3]: Leaving directory `/asp/git/grub/grub-core'
-> gmake[2]: *** [install] Error 2
-> 
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
+Could you test this patch?
+
+ configure.ac          | 29 +++++++++++++++++++++++++++--
+ grub-core/Makefile.am |  2 +-
+ 2 files changed, 28 insertions(+), 3 deletions(-)
+
+diff --git a/configure.ac b/configure.ac
+index 8619a67..be558de 100644
+--- a/configure.ac
++++ b/configure.ac
+@@ -654,6 +654,30 @@ if test x"$efiemu_excuse" = x ; then
+      efiemu_excuse="cannot compile with -m64 -mcmodel=large -mno-red-zone -nostdlib"
+   fi
+ fi
++if test x"$efiemu_excuse" = x ; then
++  AC_CACHE_CHECK([for efiemu64 linking format], [grub_cv_target_cc_efiemu64_link_format], [
++    grub_cv_target_cc_efiemu64_link_format=unknown
++    for format in -melf_x86_64 -melf_x86_64_fbsd -melf_x86_64_obsd -melf_x86_64_haiku -mx86_64pe -arch,x86_64; do
++      CFLAGS="-m64 -nostdlib -O2 -mcmodel=large -mno-red-zone"
++      LDFLAGS="-m64 -Wl,$format -nostdlib"
++      AC_LINK_IFELSE([AC_LANG_PROGRAM([[
++      asm (".globl start; start:");
++      asm (".globl _start; _start:");
++      asm (".globl __start; __start:");
++      void __main (void);
++      void __main (void) {}
++      ]], [[]])], [flag=1], [flag=0])
++      if test x"$flag" = x1; then
++        grub_cv_target_cc_efiemu64_link_format="$format"
++	break;
++      fi
++    done])
++  if test x"$grub_cv_target_cc_efiemu64_link_format" = xunknown; then
++    efiemu_excuse="no suitable link format for efiemu64 found"
++  else
++    EFIEMU64_LINK_FORMAT="-Wl,$grub_cv_target_cc_efiemu64_link_format"
++  fi
++fi
+ if test x"$enable_efiemu" = xyes && test x"$efiemu_excuse" != x ; then
+   AC_MSG_ERROR([efiemu runtime was explicitly requested but can't be compiled])
+ fi
+@@ -663,11 +687,12 @@ else
+ enable_efiemu=no
+ fi
+ AC_SUBST([enable_efiemu])
++AC_SUBST([EFIEMU64_LINK_FORMAT])
+ 
+ CFLAGS="$TARGET_CFLAGS"
+ 
+ if test x"$target_cpu" = xi386 || test x"$target_cpu" = xx86_64; then
+-  AC_CACHE_CHECK([for linking format], [grub_cv_target_cc_link_format], [
++  AC_CACHE_CHECK([for target linking format], [grub_cv_target_cc_link_format], [
+     grub_cv_target_cc_link_format=unknown
+     for format in -melf_${target_cpu} -melf_${target_cpu}_fbsd -melf_${target_cpu}_obsd -melf_${target_cpu}_haiku -m${target_cpu}pe -arch,${target_cpu}; do
+       if test x${target_cpu} != xi386 && test x$format = x${target_cpu}pe; then
+@@ -681,7 +706,7 @@ if test x"$target_cpu" = xi386 || test x"$target_cpu" = xx86_64; then
+       asm (".globl __start; __start:");
+       void __main (void);
+       void __main (void) {}
+-      ]], [[]])], [flag=1], [])
++      ]], [[]])], [flag=1], [flag=0])
+       if test x"$flag" = x1; then
+         grub_cv_target_cc_link_format="$format"
+ 	break;
+diff --git a/grub-core/Makefile.am b/grub-core/Makefile.am
+index e2da083..e6862b7 100644
+--- a/grub-core/Makefile.am
++++ b/grub-core/Makefile.am
+@@ -421,7 +421,7 @@ efiemu64.o: efiemu64_c.o efiemu64_s.o $(TARGET_OBJ2ELEF)
+ 	  $(TARGET_OBJCONV) -felf64 -nu -nd $@.bin $@ || exit 1; \
+ 	  rm -f $@.bin; \
+ 	else \
+-	  $(TARGET_CC) -m64 -Wl,-melf_x86_64 -nostdlib -Wl,-r -o $@ $^ || exit 1; \
++	  $(TARGET_CC) -m64 $(EFIEMU64_LINK_FORMAT) -nostdlib -Wl,-r -o $@ $^ || exit 1; \
+ 	  if test ! -z "$(TARGET_OBJ2ELF)"; then $(TARGET_OBJ2ELF) $@ || (rm -f $@; exit 1); fi; \
+ 	fi
+ 
+-- 
+1.8.1.4
 
 
