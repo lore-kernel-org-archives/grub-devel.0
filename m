@@ -1,54 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VkV7k-0007uD-UJ
-	for mharc-grub-devel@gnu.org; Sun, 24 Nov 2013 03:33:00 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:36014)
+	id 1VkVlp-0000zw-NN
+	for mharc-grub-devel@gnu.org; Sun, 24 Nov 2013 04:14:25 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:39271)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VkV7a-0007tR-Th
-	for grub-devel@gnu.org; Sun, 24 Nov 2013 03:32:59 -0500
+	(envelope-from <rsb@berentweb.com>) id 1VkVli-0000tw-11
+	for grub-devel@gnu.org; Sun, 24 Nov 2013 04:14:23 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VkV7S-0004iQ-Du
-	for grub-devel@gnu.org; Sun, 24 Nov 2013 03:32:50 -0500
-Received: from mail-ea0-x22e.google.com ([2a00:1450:4013:c01::22e]:54488)
+	(envelope-from <rsb@berentweb.com>) id 1VkVlc-0006Df-9U
+	for grub-devel@gnu.org; Sun, 24 Nov 2013 04:14:17 -0500
+Received: from mail-qe0-x22a.google.com ([2607:f8b0:400d:c02::22a]:38693)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VkV7S-0004iK-74
-	for grub-devel@gnu.org; Sun, 24 Nov 2013 03:32:42 -0500
-Received: by mail-ea0-f174.google.com with SMTP id b10so1567027eae.19
-	for <grub-devel@gnu.org>; Sun, 24 Nov 2013 00:32:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type;
-	bh=sFWOLGEg8Ui9B6ma59uRXMKfv6C3dQ1wLppeh8Gxmf0=;
-	b=XoRCSgwjF+x+9kvPItpR/Ln84EbbGGtGdtM6TJ+Mj+hDKX2/ACFDQSPPRWsfXzfIy/
-	CWp0KV0ShioqptSu/OoAlSp02FZrccBSht7Gz2ejhYWAgCkglGbfLSFn72WMV89tO3lH
-	WcbIXaydJeLDTSn/Gh/Nw/mhtqgOZQyea7hZQAzubZ8Gy4SOz8dYUUr1IGIFW28FcZAF
-	DKxZbX5oBCOnWXURNdovKoLu9gPcudJEnpVxbt2m80l9eHaLKvtcU8EtqcW+wbNGtLpw
-	pv2yyCjYwmA4R7KuQpIbC7BRh9YofO68QY4wATyH4V9WfqzZlvvI0UuZiVCNI3IN4g0T
-	qFww==
-X-Received: by 10.14.101.4 with SMTP id a4mr28113720eeg.28.1385281960959;
-	Sun, 24 Nov 2013 00:32:40 -0800 (PST)
-Received: from [192.168.1.121] (31-249.1-85.cust.bluewin.ch. [85.1.249.31])
-	by mx.google.com with ESMTPSA id o1sm33272989eea.10.2013.11.24.00.32.39
-	for <grub-devel@gnu.org>
-	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Sun, 24 Nov 2013 00:32:40 -0800 (PST)
-Message-ID: <5291B99E.20806@gmail.com>
-Date: Sun, 24 Nov 2013 09:32:30 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:17.0) Gecko/20131005 Icedove/17.0.9
+	(envelope-from <rsb@berentweb.com>) id 1VkVlc-0006Db-4s
+	for grub-devel@gnu.org; Sun, 24 Nov 2013 04:14:12 -0500
+Received: by mail-qe0-f42.google.com with SMTP id b4so1684557qen.1
+	for <grub-devel@gnu.org>; Sun, 24 Nov 2013 01:14:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=berentweb.com; s=google;
+	h=mime-version:reply-to:sender:date:message-id:subject:from:to
+	:content-type; bh=CC8JQjN79P/ATi6BnUgNfcwg/KbuyqFJdkTwmdV9URg=;
+	b=GUZUYPJYWrpebJqYSAX2aimuMJtTA39YmaJ3alQiBJcjGvOggWypf/VAOeg74JplQn
+	Wdtz19qivaNwxozg763oXtQ0XECm5tFeTrhaTzzvjt1YBPugnMJ3HWpoynUH5XZ81MYn
+	dCcvZ//NJGHcJ0AHimo8LzKF+Z6U+VCso6lhg=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20130820;
+	h=x-gm-message-state:mime-version:reply-to:sender:date:message-id
+	:subject:from:to:content-type;
+	bh=CC8JQjN79P/ATi6BnUgNfcwg/KbuyqFJdkTwmdV9URg=;
+	b=b1uwHiokLa5hhALf3/GdO6+6IIvBrm+g1bXQvpDgEzzeushbzbO7LFtU7azC1xHVEx
+	p9NHlch3v+Wnso4hv0e5lJrnfy0MFnHitI3H48ZJ7J9y7XHGr7Y5n90n5u+IfHQ/dCD0
+	Ocuolqvyi8Qmza2YOQPlwksWjxyoPQxLPiSjzcpx/jdJekN8cs6qaEFFQDo/HgHrEqlD
+	txuQcQhytPVOdlnhtzUDmCjaoh0PjBz9oILjveWvY/jQNq5ZRWkrDWngxm7XrvByv4ON
+	TzaF49pxftjaImsruftr2+3hiNzuXpwpLSXOeTUlF9X0i6tXfX1WjVVdf971XoEiphij
+	J4nA==
+X-Gm-Message-State: ALoCoQmuVEifjfSC7Im3tjAjCz6Ea7uOQZqqqXEFYYoUb2FbcjT1n35mY6jj1hVHkeunay2fffDu
 MIME-Version: 1.0
+X-Received: by 10.224.37.1 with SMTP id v1mr35366923qad.29.1385284451437; Sun,
+	24 Nov 2013 01:14:11 -0800 (PST)
+Sender: rsb@berentweb.com
+Received: by 10.224.122.19 with HTTP; Sun, 24 Nov 2013 01:14:11 -0800 (PST)
+X-Originating-IP: [83.66.219.126]
+Date: Sun, 24 Nov 2013 11:14:11 +0200
+X-Google-Sender-Auth: y-ZA41M0Xf7ZMoA2pYAZCdv4nmE
+Message-ID: <CAPSTsksxNk2Rz5EKHuDH3vZK1GT=WibQPjrc8GV-Anc2pu_h4g@mail.gmail.com>
+Subject: Re: grub2 boot root-on-zfs errors
+From: Beeblebrox <zaphod@berentweb.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: Configure grub for pxe boot and nfs-mounted root
-References: <CAPSTskt19WDELzTM230a2-JWJQycKPTWgag4UqJEckzvZ6vFLA@mail.gmail.com>
-In-Reply-To: <CAPSTskt19WDELzTM230a2-JWJQycKPTWgag4UqJEckzvZ6vFLA@mail.gmail.com>
-X-Enigmail-Version: 1.5.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="----enig2GETATSPDJIEGNHDKPBLU"
+Content-Type: text/plain; charset=ISO-8859-1
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4013:c01::22e
+X-Received-From: 2607:f8b0:400d:c02::22a
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -61,33 +61,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 24 Nov 2013 08:32:59 -0000
+X-List-Received-Date: Sun, 24 Nov 2013 09:14:23 -0000
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
-------enig2GETATSPDJIEGNHDKPBLU
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+* Is there a way to compile without docs? This does not work:
+./configure --disable-werror --disable-nls --disable-docs
 
-On 24.11.2013 09:14, Beeblebrox wrote:
-> d version:
-> grub-mkimage --format=3Di386-pc-pxe --output=3Dgrub.pxe
-> --prefix=3D'(192.168.2.1)/data/amd64/boot/grub' pxe pxecmd
-No, use grub-mknetdir.
+* I disabled the docs section manually in grub/Makefile. gmake
+completed but still with warning:
+/usr/bin/ld: unrecognised emulation mode: elf_x86_64
+Supported emulations: elf_x86_64_fbsd elf_i386_fbsd
+cc: error: linker command failed with exit code 1 (use -v to see invocation)
+gmake[3]: [efiemu64.o] Error 1 (ignored)
+gmake[3]: Leaving directory `/asp/git/grub/grub-core'
 
-
-------enig2GETATSPDJIEGNHDKPBLU
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.15 (GNU/Linux)
-Comment: Using GnuPG with Icedove - http://www.enigmail.net/
-
-iF4EAREKAAYFAlKRuaYACgkQmBXlbbo5nOuNJAD+OSXlz3OjMTMMfSdN04/qSMME
-3BAkiGaERwAI1m+o0TQBAJzrORtk5tZC9uXe4o03vinRJtQDLNh9lswgc+trRlf1
-=nI/m
------END PGP SIGNATURE-----
-
-------enig2GETATSPDJIEGNHDKPBLU--
+* I proceeded with "gmake install" and previous error now causes a problem:
+ /usr/bin/install -c -m 644 all_video.mod gdb.mod testspeed.mod tr.mod
+progress.mod gcry_arcfour.mod gcry_blowfish.mod gcry_camellia.mod
+gcry_cast5.mod gcry_crc.mod gcry_des.mod gcry_dsa.mod gcry_idea.mod
+gcry_md4.mod gcry_md5.mod gcry_rfc2268.mod gcry_rijndael.mod
+gcry_rmd160.mod gcry_rsa.mod gcry_seed.mod gcry_serpent.mod
+gcry_sha1.mod gcry_sha256.mod gcry_sha512.mod gcry_tiger.mod
+gcry_twofish.mod gcry_whirlpool.mod modinfo.sh efiemu32.o ./efiemu64.o
+'/usr/local/lib/grub/i386-pc'
+install: ./efiemu64.o: No such file or directory
+gmake[4]: *** [install-platformDATA] Error 71
+gmake[4]: Leaving directory `/asp/git/grub/grub-core'
+gmake[3]: *** [install-am] Error 2
+gmake[3]: Leaving directory `/asp/git/grub/grub-core'
+gmake[2]: *** [install] Error 2
 
