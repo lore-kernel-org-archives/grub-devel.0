@@ -1,54 +1,38 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VkVlp-0000zw-NN
-	for mharc-grub-devel@gnu.org; Sun, 24 Nov 2013 04:14:25 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:39271)
+	id 1VkaSU-0007RZ-Ja
+	for mharc-grub-devel@gnu.org; Sun, 24 Nov 2013 09:14:46 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:43398)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <rsb@berentweb.com>) id 1VkVli-0000tw-11
-	for grub-devel@gnu.org; Sun, 24 Nov 2013 04:14:23 -0500
+	(envelope-from <catalin.bungetzianu@t-online.de>) id 1VkaSL-0007Cx-1I
+	for grub-devel@gnu.org; Sun, 24 Nov 2013 09:14:44 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <rsb@berentweb.com>) id 1VkVlc-0006Df-9U
-	for grub-devel@gnu.org; Sun, 24 Nov 2013 04:14:17 -0500
-Received: from mail-qe0-x22a.google.com ([2607:f8b0:400d:c02::22a]:38693)
+	(envelope-from <catalin.bungetzianu@t-online.de>) id 1VkaSD-00046a-LN
+	for grub-devel@gnu.org; Sun, 24 Nov 2013 09:14:36 -0500
+Received: from mailout06.t-online.de ([194.25.134.19]:54365)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <rsb@berentweb.com>) id 1VkVlc-0006Db-4s
-	for grub-devel@gnu.org; Sun, 24 Nov 2013 04:14:12 -0500
-Received: by mail-qe0-f42.google.com with SMTP id b4so1684557qen.1
-	for <grub-devel@gnu.org>; Sun, 24 Nov 2013 01:14:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=berentweb.com; s=google;
-	h=mime-version:reply-to:sender:date:message-id:subject:from:to
-	:content-type; bh=CC8JQjN79P/ATi6BnUgNfcwg/KbuyqFJdkTwmdV9URg=;
-	b=GUZUYPJYWrpebJqYSAX2aimuMJtTA39YmaJ3alQiBJcjGvOggWypf/VAOeg74JplQn
-	Wdtz19qivaNwxozg763oXtQ0XECm5tFeTrhaTzzvjt1YBPugnMJ3HWpoynUH5XZ81MYn
-	dCcvZ//NJGHcJ0AHimo8LzKF+Z6U+VCso6lhg=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20130820;
-	h=x-gm-message-state:mime-version:reply-to:sender:date:message-id
-	:subject:from:to:content-type;
-	bh=CC8JQjN79P/ATi6BnUgNfcwg/KbuyqFJdkTwmdV9URg=;
-	b=b1uwHiokLa5hhALf3/GdO6+6IIvBrm+g1bXQvpDgEzzeushbzbO7LFtU7azC1xHVEx
-	p9NHlch3v+Wnso4hv0e5lJrnfy0MFnHitI3H48ZJ7J9y7XHGr7Y5n90n5u+IfHQ/dCD0
-	Ocuolqvyi8Qmza2YOQPlwksWjxyoPQxLPiSjzcpx/jdJekN8cs6qaEFFQDo/HgHrEqlD
-	txuQcQhytPVOdlnhtzUDmCjaoh0PjBz9oILjveWvY/jQNq5ZRWkrDWngxm7XrvByv4ON
-	TzaF49pxftjaImsruftr2+3hiNzuXpwpLSXOeTUlF9X0i6tXfX1WjVVdf971XoEiphij
-	J4nA==
-X-Gm-Message-State: ALoCoQmuVEifjfSC7Im3tjAjCz6Ea7uOQZqqqXEFYYoUb2FbcjT1n35mY6jj1hVHkeunay2fffDu
+	(envelope-from <catalin.bungetzianu@t-online.de>) id 1VkaSD-00046O-Bg
+	for grub-devel@gnu.org; Sun, 24 Nov 2013 09:14:29 -0500
+Received: from fwd28.aul.t-online.de (fwd28.aul.t-online.de )
+	by mailout06.t-online.de with smtp 
+	id 1VkaSA-0005Lu-Mg; Sun, 24 Nov 2013 15:14:26 +0100
+Received: from [192.9.200.10]
+	(b7fKx-Zr8hOe0Zp6VMIGoUe+MZ3TwpDcEUdqGd9LU729m+j5zuzLdM0Lgj9boXKZj7@[79.207.61.150])
+	by fwd28.t-online.de
+	with esmtp id 1VkaS3-1cbhPk0; Sun, 24 Nov 2013 15:14:19 +0100
+Message-ID: <529209BA.5030301@t-online.de>
+Date: Sun, 24 Nov 2013 15:14:18 +0100
+From: CGC Bungetzianu <catalin.bungetzianu@t-online.de>
+User-Agent: Mozilla/5.0 (X11; Linux i686;
+	rv:24.0) Gecko/20100101 Thunderbird/24.1.0
 MIME-Version: 1.0
-X-Received: by 10.224.37.1 with SMTP id v1mr35366923qad.29.1385284451437; Sun,
-	24 Nov 2013 01:14:11 -0800 (PST)
-Sender: rsb@berentweb.com
-Received: by 10.224.122.19 with HTTP; Sun, 24 Nov 2013 01:14:11 -0800 (PST)
-X-Originating-IP: [83.66.219.126]
-Date: Sun, 24 Nov 2013 11:14:11 +0200
-X-Google-Sender-Auth: y-ZA41M0Xf7ZMoA2pYAZCdv4nmE
-Message-ID: <CAPSTsksxNk2Rz5EKHuDH3vZK1GT=WibQPjrc8GV-Anc2pu_h4g@mail.gmail.com>
-Subject: Re: grub2 boot root-on-zfs errors
-From: Beeblebrox <zaphod@berentweb.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2607:f8b0:400d:c02::22a
+To: grub-devel@gnu.org
+Subject: PATA module extension for ATA/RAID controller SIL680
+Content-Type: multipart/alternative;
+	boundary="------------070204070902020907090201"
+X-ID: b7fKx-Zr8hOe0Zp6VMIGoUe+MZ3TwpDcEUdqGd9LU729m+j5zuzLdM0Lgj9boXKZj7
+X-TOI-MSGID: 5d396bde-b38d-4401-bb61-7f523d982b3d
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6.x
+X-Received-From: 194.25.134.19
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -61,32 +45,80 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 24 Nov 2013 09:14:23 -0000
+X-List-Received-Date: Sun, 24 Nov 2013 14:14:44 -0000
 
-* Is there a way to compile without docs? This does not work:
-./configure --disable-werror --disable-nls --disable-docs
+This is a multi-part message in MIME format.
+--------------070204070902020907090201
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
 
-* I disabled the docs section manually in grub/Makefile. gmake
-completed but still with warning:
-/usr/bin/ld: unrecognised emulation mode: elf_x86_64
-Supported emulations: elf_x86_64_fbsd elf_i386_fbsd
-cc: error: linker command failed with exit code 1 (use -v to see invocation)
-gmake[3]: [efiemu64.o] Error 1 (ignored)
-gmake[3]: Leaving directory `/asp/git/grub/grub-core'
+The controller SIL680 has the same register layout as other pata 
+controllers.
+Only the PCI ID of the device is different. With minimal changes it can 
+be integrated.
 
-* I proceeded with "gmake install" and previous error now causes a problem:
- /usr/bin/install -c -m 644 all_video.mod gdb.mod testspeed.mod tr.mod
-progress.mod gcry_arcfour.mod gcry_blowfish.mod gcry_camellia.mod
-gcry_cast5.mod gcry_crc.mod gcry_des.mod gcry_dsa.mod gcry_idea.mod
-gcry_md4.mod gcry_md5.mod gcry_rfc2268.mod gcry_rijndael.mod
-gcry_rmd160.mod gcry_rsa.mod gcry_seed.mod gcry_serpent.mod
-gcry_sha1.mod gcry_sha256.mod gcry_sha512.mod gcry_tiger.mod
-gcry_twofish.mod gcry_whirlpool.mod modinfo.sh efiemu32.o ./efiemu64.o
-'/usr/local/lib/grub/i386-pc'
-install: ./efiemu64.o: No such file or directory
-gmake[4]: *** [install-platformDATA] Error 71
-gmake[4]: Leaving directory `/asp/git/grub/grub-core'
-gmake[3]: *** [install-am] Error 2
-gmake[3]: Leaving directory `/asp/git/grub/grub-core'
-gmake[2]: *** [install] Error 2
+Catalin
+
+
+33,34d32
+< #define GRUB_SIL680_PCIID 0x06801095
+<
+356d353
+<   int sil680 = 0;
+369,372d365
+<   else if( pciid == GRUB_SIL680_PCIID)
+<     {
+<       sil680 = 1;
+<     }
+375c368
+<   if (!cs5536 && !sil680 && (class >> 16 != 0x0101))
+---
+ >   if (!cs5536 && (class >> 16 != 0x0101))
+386,387d378
+<       else if (sil680)
+<     compat = 1;
+
+
+--------------070204070902020907090201
+Content-Type: text/html; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+
+<html>
+  <head>
+
+    <meta http-equiv="content-type" content="text/html; charset=ISO-8859-1">
+  </head>
+  <body bgcolor="#FFFFFF" text="#000000">
+    <big><tt>The controller SIL680 has the same register layout as other
+        pata controllers.<br>
+        Only the PCI ID of the device is different. With minimal changes
+        it can be integrated.<br>
+        <br>
+        Catalin<br>
+        <br>
+        <br>
+        33,34d32</tt><tt><br>
+      </tt><tt>&lt; #define GRUB_SIL680_PCIID 0x06801095</tt><tt><br>
+      </tt><tt>&lt; </tt><tt><br>
+      </tt><tt>356d353</tt><tt><br>
+      </tt><tt>&lt;&nbsp;&nbsp; int sil680 = 0;</tt><tt><br>
+      </tt><tt>369,372d365</tt><tt><br>
+      </tt><tt>&lt;&nbsp;&nbsp; else if( pciid == GRUB_SIL680_PCIID)</tt><tt><br>
+      </tt><tt>&lt;&nbsp;&nbsp;&nbsp;&nbsp; {</tt><tt><br>
+      </tt><tt>&lt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; sil680 = 1;</tt><tt><br>
+      </tt><tt>&lt;&nbsp;&nbsp;&nbsp;&nbsp; }</tt><tt><br>
+      </tt><tt>375c368</tt><tt><br>
+      </tt><tt>&lt;&nbsp;&nbsp; if (!cs5536 &amp;&amp; !sil680 &amp;&amp; (class
+        &gt;&gt; 16 != 0x0101))</tt><tt><br>
+      </tt><tt>---</tt><tt><br>
+      </tt><tt>&gt;&nbsp;&nbsp; if (!cs5536 &amp;&amp; (class &gt;&gt; 16 !=
+        0x0101))</tt><tt><br>
+      </tt><tt>386,387d378</tt><tt><br>
+      </tt><tt>&lt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; else if (sil680)</tt><tt><br>
+      </tt><tt>&lt; &nbsp;&nbsp; &nbsp;compat = 1;</tt><tt><br>
+      </tt></big><br>
+  </body>
+</html>
+
+--------------070204070902020907090201--
 
