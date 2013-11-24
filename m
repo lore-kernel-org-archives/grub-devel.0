@@ -1,54 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VkUq7-0004V0-He
-	for mharc-grub-devel@gnu.org; Sun, 24 Nov 2013 03:14:47 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:34302)
+	id 1VkV7k-0007uD-UJ
+	for mharc-grub-devel@gnu.org; Sun, 24 Nov 2013 03:33:00 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:36014)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <rsb@berentweb.com>) id 1VkUpz-0004TR-0v
-	for grub-devel@gnu.org; Sun, 24 Nov 2013 03:14:46 -0500
+	(envelope-from <phcoder@gmail.com>) id 1VkV7a-0007tR-Th
+	for grub-devel@gnu.org; Sun, 24 Nov 2013 03:32:59 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <rsb@berentweb.com>) id 1VkUps-00006p-Ew
-	for grub-devel@gnu.org; Sun, 24 Nov 2013 03:14:38 -0500
-Received: from mail-qa0-x22a.google.com ([2607:f8b0:400d:c00::22a]:40073)
+	(envelope-from <phcoder@gmail.com>) id 1VkV7S-0004iQ-Du
+	for grub-devel@gnu.org; Sun, 24 Nov 2013 03:32:50 -0500
+Received: from mail-ea0-x22e.google.com ([2a00:1450:4013:c01::22e]:54488)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <rsb@berentweb.com>) id 1VkUps-00006l-9M
-	for grub-devel@gnu.org; Sun, 24 Nov 2013 03:14:32 -0500
-Received: by mail-qa0-f42.google.com with SMTP id k4so1955567qaq.1
-	for <grub-devel@gnu.org>; Sun, 24 Nov 2013 00:14:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=berentweb.com; s=google;
-	h=mime-version:reply-to:sender:date:message-id:subject:from:to
-	:content-type; bh=aetL1SDiQb4Z4okAh+bHnga++m2tDnkocG774OL+BvE=;
-	b=SjBCi2HCtCfPpy2z3CV4Wqr/Q3gDHj9GrmUikOtsrbtLqdXL+9EAwgh8s9SaczYzi+
-	+0gDpxTK/RZadQpTWWQfZJoRGVn82s3wtH2vjiKKolYgieOkeJyfZUqxwd1YKAt4F3Yn
-	/ctzIdTJ7/nAedBGT8lr501bIW8szB2o9bWvU=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20130820;
-	h=x-gm-message-state:mime-version:reply-to:sender:date:message-id
-	:subject:from:to:content-type;
-	bh=aetL1SDiQb4Z4okAh+bHnga++m2tDnkocG774OL+BvE=;
-	b=arLlgTkTOhMfLO8XC2Ne2PHrnx+wZ+u2rYBuIL3ikIPbYb+V+STzbvcZgytvphi6gm
-	cu2P826vQom50/BzINYnnOmNHkXs5tjWmfC7S+wUM3eZDSB6DVntj4mWvJ+JfeW4n5ai
-	a/9+wJrhzX5FZZVDgZf/m4O+DjlPN7w+2EvbaXtwjC+tRJhmpNyIoORUURAYbnq0xZHr
-	IHVQdp8RuUI87z5Vt663rcBE/CVbVYgb3BIXZ19N6LF2gUMTpXeYsu+9QFtXJHwaer7W
-	FHFeVmAOfnKJNjHpNESNv6twL2tb/5T0WJtuafaEkS9IqmXmrGZxYuI4NSrNkx9Xb5u6
-	JMng==
-X-Gm-Message-State: ALoCoQlUFqZJfPuBMOOTZDI2i39jEWLDwxV0ZyFo6Nn153D0qJLDb9Eadk6id7TP2RxX21LiyuL3
+	(envelope-from <phcoder@gmail.com>) id 1VkV7S-0004iK-74
+	for grub-devel@gnu.org; Sun, 24 Nov 2013 03:32:42 -0500
+Received: by mail-ea0-f174.google.com with SMTP id b10so1567027eae.19
+	for <grub-devel@gnu.org>; Sun, 24 Nov 2013 00:32:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type;
+	bh=sFWOLGEg8Ui9B6ma59uRXMKfv6C3dQ1wLppeh8Gxmf0=;
+	b=XoRCSgwjF+x+9kvPItpR/Ln84EbbGGtGdtM6TJ+Mj+hDKX2/ACFDQSPPRWsfXzfIy/
+	CWp0KV0ShioqptSu/OoAlSp02FZrccBSht7Gz2ejhYWAgCkglGbfLSFn72WMV89tO3lH
+	WcbIXaydJeLDTSn/Gh/Nw/mhtqgOZQyea7hZQAzubZ8Gy4SOz8dYUUr1IGIFW28FcZAF
+	DKxZbX5oBCOnWXURNdovKoLu9gPcudJEnpVxbt2m80l9eHaLKvtcU8EtqcW+wbNGtLpw
+	pv2yyCjYwmA4R7KuQpIbC7BRh9YofO68QY4wATyH4V9WfqzZlvvI0UuZiVCNI3IN4g0T
+	qFww==
+X-Received: by 10.14.101.4 with SMTP id a4mr28113720eeg.28.1385281960959;
+	Sun, 24 Nov 2013 00:32:40 -0800 (PST)
+Received: from [192.168.1.121] (31-249.1-85.cust.bluewin.ch. [85.1.249.31])
+	by mx.google.com with ESMTPSA id o1sm33272989eea.10.2013.11.24.00.32.39
+	for <grub-devel@gnu.org>
+	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
+	Sun, 24 Nov 2013 00:32:40 -0800 (PST)
+Message-ID: <5291B99E.20806@gmail.com>
+Date: Sun, 24 Nov 2013 09:32:30 +0100
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:17.0) Gecko/20131005 Icedove/17.0.9
 MIME-Version: 1.0
-X-Received: by 10.224.37.1 with SMTP id v1mr35086385qad.29.1385280871784; Sun,
-	24 Nov 2013 00:14:31 -0800 (PST)
-Sender: rsb@berentweb.com
-Received: by 10.224.122.19 with HTTP; Sun, 24 Nov 2013 00:14:31 -0800 (PST)
-X-Originating-IP: [83.66.219.126]
-Date: Sun, 24 Nov 2013 10:14:31 +0200
-X-Google-Sender-Auth: AWrQpITOpzXRvB8XVaYN1R1W-b4
-Message-ID: <CAPSTskt19WDELzTM230a2-JWJQycKPTWgag4UqJEckzvZ6vFLA@mail.gmail.com>
-Subject: Configure grub for pxe boot and nfs-mounted root
-From: Beeblebrox <zaphod@berentweb.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
+Subject: Re: Configure grub for pxe boot and nfs-mounted root
+References: <CAPSTskt19WDELzTM230a2-JWJQycKPTWgag4UqJEckzvZ6vFLA@mail.gmail.com>
+In-Reply-To: <CAPSTskt19WDELzTM230a2-JWJQycKPTWgag4UqJEckzvZ6vFLA@mail.gmail.com>
+X-Enigmail-Version: 1.5.1
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="----enig2GETATSPDJIEGNHDKPBLU"
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2607:f8b0:400d:c00::22a
+X-Received-From: 2a00:1450:4013:c01::22e
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -61,36 +61,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 24 Nov 2013 08:14:46 -0000
+X-List-Received-Date: Sun, 24 Nov 2013 08:32:59 -0000
 
-Using grub-trunk. My PXE boot environment is a little different:
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+------enig2GETATSPDJIEGNHDKPBLU
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-* FreeBSD_amd64 jail on /data/amd64, serving dhcp & tftp from jail.
-NFS-related (rpcbind, nfsd, mountd) being served from host (trivial
-detail). Jail IP is 192.168.2.1
-* Once PXE client obtains IP, the tftp-server needs to find Grub's
-grub.pxe, which will then bring up the menu defined in grub.cfg
-* grub.cfg will have 3 different NFS-exported destinations as boot
-choices, which have same IP as jail (nfs:/192.168.2.1:/data/*):
-    + /data/amd64 for FreeBSD_amd64
-    + /data/i386 for FreeBSD_i386
-    + /data/tftp for various *.iso images for booting with "loopback"
+On 24.11.2013 09:14, Beeblebrox wrote:
+> d version:
+> grub-mkimage --format=3Di386-pc-pxe --output=3Dgrub.pxe
+> --prefix=3D'(192.168.2.1)/data/amd64/boot/grub' pxe pxecmd
+No, use grub-mknetdir.
 
-My questions are:
-1. I assume that since dhcp and tftp are being served from /data/amd64
-jail, I must place the grub folder under that path in order for
-tftp-server to find it. I don't see a way where tftp-server would be
-able to serve-up the grub menu if it were in say /data/tftp path?
-2. Do I need to run the code below, is the syntax correct, or is this
-for old version:
-grub-mkimage --format=i386-pc-pxe --output=grub.pxe
---prefix='(192.168.2.1)/data/amd64/boot/grub' pxe pxecmd
-3. Recall that the grub folder will be residing on /data/amd64 or
-/data/tftp. Waht is  the grub.cfg entry for /data/i386? Will this
-work?
-menuentry "FreeBSD_i386" {
-     set root='ip=:::::eth0:dhcp nfsroot=192.168.2.1:/data/i386'
-     kfreebsd /boot/loader     }
 
-Thank you for any input.
+------enig2GETATSPDJIEGNHDKPBLU
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.15 (GNU/Linux)
+Comment: Using GnuPG with Icedove - http://www.enigmail.net/
+
+iF4EAREKAAYFAlKRuaYACgkQmBXlbbo5nOuNJAD+OSXlz3OjMTMMfSdN04/qSMME
+3BAkiGaERwAI1m+o0TQBAJzrORtk5tZC9uXe4o03vinRJtQDLNh9lswgc+trRlf1
+=nI/m
+-----END PGP SIGNATURE-----
+
+------enig2GETATSPDJIEGNHDKPBLU--
 
