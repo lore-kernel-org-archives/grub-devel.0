@@ -1,43 +1,55 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Vl0gZ-0005LZ-9h
-	for mharc-grub-devel@gnu.org; Mon, 25 Nov 2013 13:15:03 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:37190)
+	id 1Vl0jk-0005rZ-12
+	for mharc-grub-devel@gnu.org; Mon, 25 Nov 2013 13:18:20 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:38094)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <sevenbitstech@gmail.com>) id 1Vl0gU-0005JH-Qo
-	for grub-devel@gnu.org; Mon, 25 Nov 2013 13:15:00 -0500
+	(envelope-from <phcoder@gmail.com>) id 1Vl0jd-0005r9-Gu
+	for grub-devel@gnu.org; Mon, 25 Nov 2013 13:18:18 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <sevenbitstech@gmail.com>) id 1Vl0gS-0002Np-TS
-	for grub-devel@gnu.org; Mon, 25 Nov 2013 13:14:58 -0500
-Received: from mail-oa0-x22d.google.com ([2607:f8b0:4003:c02::22d]:58127)
+	(envelope-from <phcoder@gmail.com>) id 1Vl0jY-0003RY-7M
+	for grub-devel@gnu.org; Mon, 25 Nov 2013 13:18:13 -0500
+Received: from mail-ea0-x232.google.com ([2a00:1450:4013:c01::232]:41792)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <sevenbitstech@gmail.com>) id 1Vl0gS-0002Ng-Nl
-	for grub-devel@gnu.org; Mon, 25 Nov 2013 13:14:56 -0500
-Received: by mail-oa0-f45.google.com with SMTP id o6so4753403oag.18
-	for <grub-devel@gnu.org>; Mon, 25 Nov 2013 10:14:55 -0800 (PST)
+	(envelope-from <phcoder@gmail.com>) id 1Vl0jY-0003RK-0E
+	for grub-devel@gnu.org; Mon, 25 Nov 2013 13:18:08 -0500
+Received: by mail-ea0-f178.google.com with SMTP id d10so2744471eaj.37
+	for <grub-devel@gnu.org>; Mon, 25 Nov 2013 10:18:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type; bh=f5zMRkQMia+BwYraYP7qUZ///pHuX7FTRhveTG2CW2Q=;
-	b=jkbj2IsWLBQpeFyRx3LBV2TjHPEesN4US5gduaAHYhqNLxVs95i7HO5vf7Cx8+rLQI
-	k+o1xTTHG8BrveoWQNjsPY9WTuFla8RiQ5ozHvPxljrwQoDPFKQ4SZm00ZukHpK4gWhE
-	flksB2fD1ebduKmsr04YJQZJ+my63xb7yOI4qavdfYt40v08vvzRvwzIuujhFvJz1+Gs
-	NERGLUkwG0zqUosC5LqU9ADgLCqFkcOBbcRkZnjrCSD3EvEHLc8EjgExfPJx6i0LnDgs
-	znOu8tQa8lk/MDUIBIOE8H7rVhiEKCSzuEPrpClUsVnx9pxew1Kd6EfdeFYpsNpRQAFe
-	9bqw==
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type;
+	bh=ny47+w7V4FJp3OsDz6Vi9GtdRnXPt+w5k90I1YPqWAs=;
+	b=MwA9XJlsm4AAydVGnoV7TgNFPAzv+338M8m7DrJEMsxBM3Pv2uPAhaNl9S1uXJXfJ0
+	VZDUs/lrLdLAXcjhHIYGS8KLHgGk9LK4PcQjazM6jfPWI2U8MK8cyVhLQKaXLWxlgK+F
+	VWyyFjcYeR9HdA+t/6bZHhbJ941ShxvIasD7pumFuRQpt0iqaWJPAIiVUke6Jv01cYOh
+	EwD/6/z/lIVFRLIbUQ3smOYmPpWbZNQmyYWjRGgr6+WiCNf7W8DXR49nCjByaaC5ZqjK
+	l3Hos0gbo2nHwp8YUUmOUDS6jcU+ZmxVUlOBWGBA9ikbGkrXvGWXtPfjis1dHXpNKM33
+	Q7zg==
+X-Received: by 10.14.104.201 with SMTP id i49mr8196eeg.78.1385403487195;
+	Mon, 25 Nov 2013 10:18:07 -0800 (PST)
+Received: from [192.168.1.121] (31-249.1-85.cust.bluewin.ch. [85.1.249.31])
+	by mx.google.com with ESMTPSA id u46sm1221921eep.17.2013.11.25.10.18.06
+	for <grub-devel@gnu.org>
+	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
+	Mon, 25 Nov 2013 10:18:06 -0800 (PST)
+Message-ID: <5293945D.5070306@gmail.com>
+Date: Mon, 25 Nov 2013 19:18:05 +0100
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:17.0) Gecko/20131005 Icedove/17.0.9
 MIME-Version: 1.0
-X-Received: by 10.60.145.207 with SMTP id sw15mr7467887oeb.38.1385403295770;
-	Mon, 25 Nov 2013 10:14:55 -0800 (PST)
-Received: by 10.182.161.71 with HTTP; Mon, 25 Nov 2013 10:14:55 -0800 (PST)
-In-Reply-To: <52938FB1.3000108@gmail.com>
-References: <52938FB1.3000108@gmail.com>
-Date: Mon, 25 Nov 2013 13:14:55 -0500
-Message-ID: <CAKCeAn--L46t=OSFx3KrOmuckGHrfYHXCHcDr6S+yXfKAX4ENw@mail.gmail.com>
-Subject: Re: 2.02 Release roadmap
-From: SevenBits <sevenbitstech@gmail.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary=047d7b5d474050add604ec04570d
+Subject: Re: Configure grub for pxe boot and nfs-mounted root
+References: <CAPSTskt19WDELzTM230a2-JWJQycKPTWgag4UqJEckzvZ6vFLA@mail.gmail.com>
+	<CAPSTskuBvdaVH=WPHcaKLTC_9czPk4hxEwvo_ETahJ8i-SePvQ@mail.gmail.com>
+In-Reply-To: <CAPSTskuBvdaVH=WPHcaKLTC_9czPk4hxEwvo_ETahJ8i-SePvQ@mail.gmail.com>
+X-Enigmail-Version: 1.5.1
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="----enig2EFGUXINTRPBISTRWXFXD"
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2607:f8b0:4003:c02::22d
+X-Received-From: 2a00:1450:4013:c01::232
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -50,90 +62,42 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 25 Nov 2013 18:15:00 -0000
+X-List-Received-Date: Mon, 25 Nov 2013 18:18:18 -0000
 
---047d7b5d474050add604ec04570d
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+------enig2EFGUXINTRPBISTRWXFXD
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-It is too late, then, to submit a patch adding a new command to GRUB? I've
-been meaning to submit it but have been busy... it's already done and
-everything, just want to see if I can get upstream. :)
-
-
-On Mon, Nov 25, 2013 at 12:58 PM, Vladimir '=CF=86-coder/phcoder' Serbinenk=
-o <
-phcoder@gmail.com> wrote:
-
-> Hello, all. It's time to start gearing towards 2.02 release
-> - 2.01 number will be skipped in order to follow odd/even convention for
-> release/git.
-> On 17th December will be the feature freeze, after it only bugfixes and
-> documentation will be committed.
-> Release will be when we're confifent enough in absence of major bugs.
-> Features I expect to go in before freeze:
-> - Leif Lindholm's arm64 port: it's pretty complete from what I saw.
-> - multiboot2 extension to skip teminating boot services
-> - mac HFS+ install
-> - yeeloong 3A support (almost done)
-> - grub-file
-> - truecrypt
-> - Andrey's inline inode patch
->
-> In case anyone has unreviewed patches please inform me as soon as
-> possible (mail could have been lost or I might have forgotten some of the=
-m)
->
->
+On 25.11.2013 17:25, Beeblebrox wrote:
+> #  grub-mknetdir -v  =3D> no output
+> dmesg shows nothing
+>=20
+Found the problem. Either use -d or upgrade.
+> ls -la /usr/local/bin/grub-mknetdir
+> -rwxr-xr-x  1 root  wheel  444009 Nov 24 17:53 grub-mknetdir*
+>=20
 > _______________________________________________
 > Grub-devel mailing list
 > Grub-devel@gnu.org
 > https://lists.gnu.org/mailman/listinfo/grub-devel
->
->
+>=20
 
---047d7b5d474050add604ec04570d
-Content-Type: text/html; charset=ISO-8859-7
-Content-Transfer-Encoding: quoted-printable
 
-<div dir=3D"ltr">It is too late, then, to submit a patch adding a new comma=
-nd to GRUB? I&#39;ve been meaning to submit it but have been busy... it&#39=
-;s already done and everything, just want to see if I can get upstream. :)<=
-/div>
-<div class=3D"gmail_extra"><br><br><div class=3D"gmail_quote">On Mon, Nov 2=
-5, 2013 at 12:58 PM, Vladimir &#39;=F6-coder/phcoder&#39; Serbinenko <span =
-dir=3D"ltr">&lt;<a href=3D"mailto:phcoder@gmail.com" target=3D"_blank">phco=
-der@gmail.com</a>&gt;</span> wrote:<br>
-<blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1p=
-x #ccc solid;padding-left:1ex">Hello, all. It&#39;s time to start gearing t=
-owards 2.02 release<br>
-- 2.01 number will be skipped in order to follow odd/even convention for<br=
->
-release/git.<br>
-On 17th December will be the feature freeze, after it only bugfixes and<br>
-documentation will be committed.<br>
-Release will be when we&#39;re confifent enough in absence of major bugs.<b=
-r>
-Features I expect to go in before freeze:<br>
-- Leif Lindholm&#39;s arm64 port: it&#39;s pretty complete from what I saw.=
-<br>
-- multiboot2 extension to skip teminating boot services<br>
-- mac HFS+ install<br>
-- yeeloong 3A support (almost done)<br>
-- grub-file<br>
-- truecrypt<br>
-- Andrey&#39;s inline inode patch<br>
-<br>
-In case anyone has unreviewed patches please inform me as soon as<br>
-possible (mail could have been lost or I might have forgotten some of them)=
-<br>
-<br>
-<br>_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br>
-<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" target=3D"_bl=
-ank">https://lists.gnu.org/mailman/listinfo/grub-devel</a><br>
-<br></blockquote></div><br></div>
 
---047d7b5d474050add604ec04570d--
+------enig2EFGUXINTRPBISTRWXFXD
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.15 (GNU/Linux)
+Comment: Using GnuPG with Icedove - http://www.enigmail.net/
+
+iF4EAREKAAYFAlKTlF0ACgkQmBXlbbo5nOstIwD/effu3XRqLb/PuBwNIS4veZNA
++vVQBPMRG2uVj1+1vpwBAKxiJlFnlyMU6DMDC6i//AmaK/NPbA0i269tz9NL7F0p
+=YZC+
+-----END PGP SIGNATURE-----
+
+------enig2EFGUXINTRPBISTRWXFXD--
 
