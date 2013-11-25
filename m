@@ -1,43 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VkzR5-0005fE-GK
-	for mharc-grub-devel@gnu.org; Mon, 25 Nov 2013 11:54:59 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:43907)
+	id 1Vkzyb-0008Vf-CI
+	for mharc-grub-devel@gnu.org; Mon, 25 Nov 2013 12:29:37 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:52676)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <cjwatson@ubuntu.com>) id 1VkzQz-0005ez-Ac
-	for grub-devel@gnu.org; Mon, 25 Nov 2013 11:54:58 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1VkzyT-0008Ud-NJ
+	for grub-devel@gnu.org; Mon, 25 Nov 2013 12:29:36 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <cjwatson@ubuntu.com>) id 1VkzQu-00025A-HB
-	for grub-devel@gnu.org; Mon, 25 Nov 2013 11:54:53 -0500
-Received: from v6.chiark.greenend.org.uk ([2001:ba8:1e3::]:44092
-	helo=chiark.greenend.org.uk) by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <cjwatson@ubuntu.com>) id 1VkzQu-00024s-BC
-	for grub-devel@gnu.org; Mon, 25 Nov 2013 11:54:48 -0500
-Received: from [172.20.153.9] (helo=riva.pelham.vpn.ucam.org)
-	by chiark.greenend.org.uk (Debian Exim 4.72 #1) with esmtps
-	(return-path cjwatson@ubuntu.com) id 1VkzQs-0004xO-Hu
-	for grub-devel@gnu.org; Mon, 25 Nov 2013 16:54:46 +0000
-Received: from ns1.pelham.vpn.ucam.org ([172.20.153.2] helo=riva.ucam.org)
-	by riva.pelham.vpn.ucam.org with esmtps
-	(TLS1.2:DHE_RSA_AES_128_CBC_SHA1:128) (Exim 4.80)
-	(envelope-from <cjwatson@ubuntu.com>) id 1VkzQr-0001XT-E1
-	for grub-devel@gnu.org; Mon, 25 Nov 2013 16:54:45 +0000
-Date: Mon, 25 Nov 2013 16:54:44 +0000
-From: Colin Watson <cjwatson@ubuntu.com>
-To: grub-devel@gnu.org
+	(envelope-from <arvidjaar@gmail.com>) id 1VkzyN-0004ay-5W
+	for grub-devel@gnu.org; Mon, 25 Nov 2013 12:29:29 -0500
+Received: from mail-lb0-x229.google.com ([2a00:1450:4010:c04::229]:53460)
+	by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <arvidjaar@gmail.com>) id 1VkzyM-0004a3-UZ
+	for grub-devel@gnu.org; Mon, 25 Nov 2013 12:29:23 -0500
+Received: by mail-lb0-f169.google.com with SMTP id y6so3560619lbh.0
+	for <grub-devel@gnu.org>; Mon, 25 Nov 2013 09:29:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=date:from:to:cc:subject:message-id:in-reply-to:references
+	:mime-version:content-type:content-transfer-encoding;
+	bh=31XmZQGkl/3hSoCPJaL7VQ3FqlZsV78DeMO7caM+0vc=;
+	b=rAFsljZXyVBaU3baqjTeF6BxUHy7c3N07cuK36zCP/S5Rafn0ZskFiNigfm/TN5jnM
+	6JLIkrIWfpB+ZoDO90iLgf4/w8+XaiSA1XTsLLCWvfzH2180JRsxZKd3E+9ESUeCZinq
+	H0BYOFGCHfbHQ5tBc4PEdYCcp8rJmvKRlJPAxNFoJ2rvJfJdpYy4Z7vXXVSp2xcurlpE
+	h8pUdnHlY7/wUnDRSxC3hxpqQ2wIr7YYWsQ7jFcCdQXYmndfydtSg+YeH9U69SE4kGFf
+	6IfbnG30XRA0V44Z0u6F6kD7XJBXhfB4I7MNzTcpUzd4cvJzPL1oTd23qiCX1hT80UYy
+	Mcyw==
+X-Received: by 10.112.190.106 with SMTP id gp10mr2027315lbc.37.1385400561205; 
+	Mon, 25 Nov 2013 09:29:21 -0800 (PST)
+Received: from opensuse.site (ppp91-76-170-113.pppoe.mtu-net.ru.
+	[91.76.170.113])
+	by mx.google.com with ESMTPSA id r7sm38737114lbo.5.2013.11.25.09.29.20
+	for <multiple recipients>
+	(version=SSLv3 cipher=RC4-SHA bits=128/128);
+	Mon, 25 Nov 2013 09:29:20 -0800 (PST)
+Date: Mon, 25 Nov 2013 21:29:17 +0400
+From: Andrey Borzenkov <arvidjaar@gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
 Subject: Re: grub2 boot root-on-zfs errors
-Message-ID: <20131125165444.GA5906@riva.ucam.org>
-References: <CAPSTsktwAwCr+Oh05woU0sDUBkh_Z1eAph1gNUrnWeB965F=uA@mail.gmail.com>
-	<528F0806.5000004@gmail.com> <20131122131652.GA19341@riva.ucam.org>
-	<528F5C74.5080006@gmail.com>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
+Message-ID: <20131125212917.278aba02@opensuse.site>
+In-Reply-To: <CAPSTskuwTB0+V31Oopbhu0wbsTOyBMZF__G1dLjV82XzYEiJWw@mail.gmail.com>
+References: <CAPSTsksxNk2Rz5EKHuDH3vZK1GT=WibQPjrc8GV-Anc2pu_h4g@mail.gmail.com>
+	<20131124190855.1ffc1147@opensuse.site>
+	<CAPSTskuwTB0+V31Oopbhu0wbsTOyBMZF__G1dLjV82XzYEiJWw@mail.gmail.com>
+X-Mailer: Claws Mail 3.9.2 (GTK+ 2.24.18; x86_64-suse-linux-gnu)
+Mime-Version: 1.0
+Content-Type: text/plain; charset=KOI8-R
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <528F5C74.5080006@gmail.com>
-User-Agent: Mutt/1.5.21 (2010-09-15)
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2001:ba8:1e3::
+X-Received-From: 2a00:1450:4010:c04::229
+Cc: zaphod@berentweb.com
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -50,21 +61,14 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 25 Nov 2013 16:54:58 -0000
+X-List-Received-Date: Mon, 25 Nov 2013 17:29:36 -0000
 
-On Fri, Nov 22, 2013 at 02:30:28PM +0100, Vladimir 'о├-coder/phcoder' Serbinenko wrote:
-> On 22.11.2013 14:16, Colin Watson wrote:
-> > This will not be sufficient to build on GNU/Hurd (get_ofpathname isn't
-> > directly relevant to that platform, but that function will be compiled
-> > there anyway).  We need to avoid the use of PATH_MAX entirely, per:
-> > 
-> >   https://www.gnu.org/software/hurd/hurd/porting/guidelines.html
-> 
-> Sth like
-> diff --git a/grub-core/osdep/unix/platform.c b/grub-core/osdep/unix/platform.c
+В Mon, 25 Nov 2013 13:08:45 +0200
+Beeblebrox <zaphod@berentweb.com> пишет:
 
-Yes, that looks better to me.  Thanks.
+> * grub-mkconfig does not detect an ubuntu linux (btrfs) install on separate HDD.
 
--- 
-Colin Watson                                       [cjwatson@ubuntu.com]
+Detection of other systems is implemented outside of grub2; it is done
+by os-prober. grub-mkconfig will launch os-prober if it is found and
+interpret its output, that's all. It is done as part of /etc/grub.d framework, so any custom code is possible instead of os-prober.
 
