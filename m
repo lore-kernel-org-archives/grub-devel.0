@@ -1,58 +1,56 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Vku2H-0000Fg-Qy
-	for mharc-grub-devel@gnu.org; Mon, 25 Nov 2013 06:09:01 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:43664)
+	id 1Vku8K-0004Fc-8q
+	for mharc-grub-devel@gnu.org; Mon, 25 Nov 2013 06:15:16 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:45227)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <rsb@berentweb.com>) id 1Vku29-00006M-OA
-	for grub-devel@gnu.org; Mon, 25 Nov 2013 06:09:00 -0500
+	(envelope-from <phcoder@gmail.com>) id 1Vku8A-00048V-5U
+	for grub-devel@gnu.org; Mon, 25 Nov 2013 06:15:14 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <rsb@berentweb.com>) id 1Vku22-0004sP-Ae
-	for grub-devel@gnu.org; Mon, 25 Nov 2013 06:08:52 -0500
-Received: from mail-qa0-x233.google.com ([2607:f8b0:400d:c00::233]:48678)
+	(envelope-from <phcoder@gmail.com>) id 1Vku7x-0006fQ-PL
+	for grub-devel@gnu.org; Mon, 25 Nov 2013 06:15:06 -0500
+Received: from mail-bk0-x22a.google.com ([2a00:1450:4008:c01::22a]:39593)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <rsb@berentweb.com>) id 1Vku22-0004qf-5D
-	for grub-devel@gnu.org; Mon, 25 Nov 2013 06:08:46 -0500
-Received: by mail-qa0-f51.google.com with SMTP id o15so7224030qap.17
-	for <grub-devel@gnu.org>; Mon, 25 Nov 2013 03:08:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=berentweb.com; s=google;
-	h=mime-version:reply-to:sender:in-reply-to:references:date:message-id
-	:subject:from:to:content-type;
-	bh=M3xU9tMiRJKwaxTGzQSGGyeIJE8HYHQsNr0wKN2FPvI=;
-	b=MahJncxbzN3TPxzRjmYrffmBC7MTbAXCjXjyV0PFJUW7OCpZ8DZMKwuVzHUmp5NaGa
-	6A6BoFmv3Pj7136pkg/l84R0J6tYw+SZdGuI24VumtbvBcdhVtOjdyZ5KipbBqOg2Xj0
-	Azdt4WX66gnuwfOQr7hw/nKjpAJJxYAKt+/90=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20130820;
-	h=x-gm-message-state:mime-version:reply-to:sender:in-reply-to
-	:references:date:message-id:subject:from:to:content-type;
-	bh=M3xU9tMiRJKwaxTGzQSGGyeIJE8HYHQsNr0wKN2FPvI=;
-	b=VKFxtxC966kNf1SjLSurwCmJmOwVvrhhUuODeqYDT+beeXgbc7XYijMSDyVaaaZfoR
-	AVreMzIOlB5BcDLYm7849AUHjLeVNBHZ6AyDk4xxrq+tdyu9ztFFVFWwl6pEdap/8zaP
-	uCcNcuyMfJaw1ImXeOKw/s/8nlIHXUzEcnrpgCS9xsz4Np33qSBws7DmwExLIuFToECj
-	KIMovqLeQxykTq3lw/7dLMpVm0wl1PYSU0qYugLwTm8PvGivvq/Pe3b3wn/c1mr5AGuv
-	XidB2T5qQKpzpxlvY91zNr/uWLTanodeFcaJBoyJtfpbWgCNE2jeiSXZGrKVg1LTlqnW
-	7Yvg==
-X-Gm-Message-State: ALoCoQlQKXMHpn61S/JwJtYwLtb3+f1d859L/Rn55pPdFFAE+YSiOO5G+Z37qv7uyQk3H9pYTeqW
+	(envelope-from <phcoder@gmail.com>) id 1Vku7x-0006et-IL
+	for grub-devel@gnu.org; Mon, 25 Nov 2013 06:14:53 -0500
+Received: by mail-bk0-f42.google.com with SMTP id w11so1934883bkz.29
+	for <grub-devel@gnu.org>; Mon, 25 Nov 2013 03:14:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type;
+	bh=zO/RD/yZu++AnorQ1o54BOmtHmSbYjCbCl8IEuIV09w=;
+	b=S7vqvcH5CLSdRj7vvBEgbEAAgsOqwppEQdtsf2guVF3kJQsK6duT5o8/A41ymZFvZ/
+	EzT8raC84LfHs5EvpHczctKfC42UDDOEfMMMt+n6Ygv4yFTML6NdoOtUPOD/zPhLGUt7
+	d6vMB/+9r4tb5AYl2i02SjiK58Jt74kDjROZQqoqcrBtcblgHjvj6dD6H+7P98va2IJ1
+	bxg85dtSa70Gr8Ya888YUdUh2EJAMC7Y3pdqdIdKO+W58t/pfD2GA+VDiSE5Q0QZQPWw
+	fxjZCfZ8wFjnv6O4iqShI5Lm6ZSGdCUne7p5co0feXlw7rsETLihFFq/z2Dp9amvQKIw
+	uKHw==
+X-Received: by 10.204.99.72 with SMTP id t8mr736575bkn.68.1385378091946;
+	Mon, 25 Nov 2013 03:14:51 -0800 (PST)
+Received: from [192.168.1.121] (31-249.1-85.cust.bluewin.ch. [85.1.249.31])
+	by mx.google.com with ESMTPSA id
+	no2sm45827849bkb.15.2013.11.25.03.14.50 for <grub-devel@gnu.org>
+	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
+	Mon, 25 Nov 2013 03:14:51 -0800 (PST)
+Message-ID: <5293312B.9050903@gmail.com>
+Date: Mon, 25 Nov 2013 12:14:51 +0100
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:17.0) Gecko/20131005 Icedove/17.0.9
 MIME-Version: 1.0
-X-Received: by 10.229.172.133 with SMTP id l5mr44356126qcz.18.1385377725424;
-	Mon, 25 Nov 2013 03:08:45 -0800 (PST)
-Sender: rsb@berentweb.com
-Received: by 10.224.122.19 with HTTP; Mon, 25 Nov 2013 03:08:45 -0800 (PST)
-X-Originating-IP: [83.66.213.156]
-In-Reply-To: <20131124190855.1ffc1147@opensuse.site>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: grub2 boot root-on-zfs errors
 References: <CAPSTsksxNk2Rz5EKHuDH3vZK1GT=WibQPjrc8GV-Anc2pu_h4g@mail.gmail.com>
 	<20131124190855.1ffc1147@opensuse.site>
-Date: Mon, 25 Nov 2013 13:08:45 +0200
-X-Google-Sender-Auth: 7jr-hHF57xYijruWVbhOdZDgWn4
-Message-ID: <CAPSTskuwTB0+V31Oopbhu0wbsTOyBMZF__G1dLjV82XzYEiJWw@mail.gmail.com>
-Subject: Re: grub2 boot root-on-zfs errors
-From: Beeblebrox <zaphod@berentweb.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
+	<CAPSTskuwTB0+V31Oopbhu0wbsTOyBMZF__G1dLjV82XzYEiJWw@mail.gmail.com>
+In-Reply-To: <CAPSTskuwTB0+V31Oopbhu0wbsTOyBMZF__G1dLjV82XzYEiJWw@mail.gmail.com>
+X-Enigmail-Version: 1.5.1
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="----enig2LFOKLVWKNEGPHFBRDUNR"
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2607:f8b0:400d:c00::233
+X-Received-From: 2a00:1450:4008:c01::22a
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -65,29 +63,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 25 Nov 2013 11:09:00 -0000
+X-List-Received-Date: Mon, 25 Nov 2013 11:15:14 -0000
 
-Hello.
-I have built and installed Grub from trunk (lbeit without docs and
-efiemu, which I don't need). I have also installed the boot code and
-have booted from grub. Here are my results:
-* grub-probe correctly identifies partitions as ZFS.
-* grub-mkconfig correctly generates a config file and has the correct
-path, insmod code for zfs-booting.
-* grub-mkconfig does not detect an ubuntu linux (btrfs) install on separate HDD.
-* At boot time, grub menu comes up, and starts to boot normally into
-the ZFS pool. However boot stops at mounting root because "no such
-file system", and BTX (the FreeBSD loader) is very unresponsive. This
-is probably because I have newcons installed as patch in
-FreeBSD-current (11).
-* Modified grub.cfg to include menu item having "kfreebsd
-//@/boot/loader" for chain-loading into BTX. Chain-load method
-successfully boots into zfs-based root and mounts all FS. Difference
-between direct-boot and chainload seems to be access to zpool.cache,
-which is actually different and maybe even a little buggy at this date
-in 11 (I had some problems with automatically bringing up non-root
-zpools and had to make some modifications in order to get it working)
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+------enig2LFOKLVWKNEGPHFBRDUNR
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-Advise if any other info is required.
-Thanks and Regards.
+On 25.11.2013 12:08, Beeblebrox wrote:
+> * At boot time, grub menu comes up, and starts to boot normally into
+> the ZFS pool. However boot stops at mounting root because "no such
+> file system", and BTX (the FreeBSD loader) is very unresponsive.
+What do you mean by BTX? The standard GRUB entries for FReeBSD
+circumvent BTX altogether.
+
+
+------enig2LFOKLVWKNEGPHFBRDUNR
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.15 (GNU/Linux)
+Comment: Using GnuPG with Icedove - http://www.enigmail.net/
+
+iF4EAREKAAYFAlKTMSsACgkQmBXlbbo5nOvTegD+Kjw19Y3F185F2g2Nck2Uj+Kl
+azBoswWoMvjG0qAetksBAIp0pkACw4jrjfiqOo6Xj5x4Cyxl8nfVfh/hlBnh/7r+
+=0Bbg
+-----END PGP SIGNATURE-----
+
+------enig2LFOKLVWKNEGPHFBRDUNR--
 
