@@ -1,46 +1,56 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VlDBD-0003NP-Jl
-	for mharc-grub-devel@gnu.org; Tue, 26 Nov 2013 02:35:31 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:53282)
+	id 1VlDSg-0006r1-O5
+	for mharc-grub-devel@gnu.org; Tue, 26 Nov 2013 02:53:34 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:56916)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1VlDBA-0003NA-FG
-	for grub-devel@gnu.org; Tue, 26 Nov 2013 02:35:29 -0500
+	(envelope-from <rsb@berentweb.com>) id 1VlDSY-0006qg-MW
+	for grub-devel@gnu.org; Tue, 26 Nov 2013 02:53:33 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1VlDB9-0000kF-Kf
-	for grub-devel@gnu.org; Tue, 26 Nov 2013 02:35:28 -0500
-Received: from mail-we0-x22f.google.com ([2a00:1450:400c:c03::22f]:41239)
+	(envelope-from <rsb@berentweb.com>) id 1VlDSP-00061R-Sx
+	for grub-devel@gnu.org; Tue, 26 Nov 2013 02:53:26 -0500
+Received: from mail-qa0-x232.google.com ([2607:f8b0:400d:c00::232]:37531)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1VlDB9-0000k5-0W
-	for grub-devel@gnu.org; Tue, 26 Nov 2013 02:35:27 -0500
-Received: by mail-we0-f175.google.com with SMTP id p61so4867559wes.20
-	for <grub-devel@gnu.org>; Mon, 25 Nov 2013 23:35:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:cc:content-type;
-	bh=RbxC/wXcLCiDUJOFydi4AB0EBU/6XDZDGQIwlk3ywo8=;
-	b=Ice7ZRsEx9UVdmDebqbVYWkgUBtRAHxozwnxqxsZpeynt1kw5tsyR9qSc31thloNu/
-	1OF98V5Mc/FboGK2VRoulOqOdZ5V/76pPAZZVknwijrdb4kc2rpE8jn4Cu/YF3syzKPb
-	hij9bwoxy45KsFNh5bkXsKjssDoEUA9g9iVoUY+SSllUmLDmobRpyjE/kDXPHCO8t20d
-	pON8MYIULqDWakGYYLKeysdHlf9jjG2yxc4V/iFrPelThWNl0K/u4jST2EhqmsTQtbrE
-	yNXLI+y8Xrv+seRYYqxdikX4O5Ib65eLlkNhlq013LXVzx88tI3K7AFgYiPiCtN8xHYG
-	dXZA==
+	(envelope-from <rsb@berentweb.com>) id 1VlDSP-00061N-NM
+	for grub-devel@gnu.org; Tue, 26 Nov 2013 02:53:17 -0500
+Received: by mail-qa0-f50.google.com with SMTP id i13so7725464qae.2
+	for <grub-devel@gnu.org>; Mon, 25 Nov 2013 23:53:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=berentweb.com; s=google;
+	h=mime-version:reply-to:sender:date:message-id:subject:from:to
+	:content-type; bh=6sEmYd0kp2VWcn6enrHdeuXNNNbRlns0EPyNEuGxs38=;
+	b=i9j1y+6MdGRCNBhoA5T+GDGR1U5qbjy8vD73N7iLmaxnuOkV3w2r0F7st5BxzSZGh2
+	ZShj8RAJ0SUIm5OTgWx4yWVMci7oOxLpg5nVNXWrV6OG0qad8/PRSyOmGSqOPOT8XpNK
+	MBQSuTw5XQtks0SbSd4AqtVQDWC3K6vzFu7qU=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20130820;
+	h=x-gm-message-state:mime-version:reply-to:sender:date:message-id
+	:subject:from:to:content-type;
+	bh=6sEmYd0kp2VWcn6enrHdeuXNNNbRlns0EPyNEuGxs38=;
+	b=IvtCBgZRKv7J20RVN1VyqX7QIyZJzpaEngdPIgT/AaivQARXMn3P6iiiODFZBkhj2b
+	+2/9VLeUx1q6eTM2TWnS2zPo89RKh9stCjls16P3aDHQNPM2wAWrL3x6UGUNU1lGGyd/
+	bI01eyWMobNzlmTSBf7bBBSTTivOHFMniorlhzxGK1wLRhuw5+okk7XGwb5s+JbSF4+C
+	ZjmRCo853Haj7wSqQJHL/1wkB0Cuq2XZ7iDCgXxm810V3WueRkVgPoOwYmttPPKOawoX
+	1FWyEYhW7E0dyfFP9tBJxp41QNJZMrnVEcJLJptDaj80dJtQtocVh87uAKdi8KrKGUEa
+	5eSg==
+X-Gm-Message-State: ALoCoQnbw0cjMs+liaXHGhRA2ePFz0bWRGUmM5cxc3Ga8HLxnzIoGLstEgEtfmlkDHS04kXGS8Sw
 MIME-Version: 1.0
-X-Received: by 10.194.63.228 with SMTP id j4mr8847062wjs.34.1385451325937;
-	Mon, 25 Nov 2013 23:35:25 -0800 (PST)
-Received: by 10.216.219.133 with HTTP; Mon, 25 Nov 2013 23:35:25 -0800 (PST)
-In-Reply-To: <CAPSTskvuyWrT0q0mqmMYsJVDn8NOi+M7g0mxJG+3HBMH1EQAnA@mail.gmail.com>
-References: <CAPSTskvuyWrT0q0mqmMYsJVDn8NOi+M7g0mxJG+3HBMH1EQAnA@mail.gmail.com>
-Date: Tue, 26 Nov 2013 11:35:25 +0400
-Message-ID: <CAA91j0Vd_Q-yTK+sUr7V=JTJJSun8B_AnJhDgw7pVxnqPhPmLA@mail.gmail.com>
+X-Received: by 10.49.131.5 with SMTP id oi5mr12253395qeb.38.1385452397004;
+	Mon, 25 Nov 2013 23:53:17 -0800 (PST)
+Sender: rsb@berentweb.com
+Received: by 10.224.122.19 with HTTP; Mon, 25 Nov 2013 23:53:16 -0800 (PST)
+X-Originating-IP: [83.66.220.80]
+Date: Tue, 26 Nov 2013 09:53:16 +0200
+X-Google-Sender-Auth: JhthHV3UQXzkgy4iz_GVoUovYuQ
+Message-ID: <CAPSTsktXYU+F-F-8LF8Pcu_QMWZ1aOrp=fBeeCVOkCcAhET4Ew@mail.gmail.com>
 Subject: Re: [PATCH v2] Explicitly check for linking format to use for
 	efiemu64 module
-From: Andrey Borzenkov <arvidjaar@gmail.com>
-To: "Raif S. Berent" <zaphod@berentweb.com>
+From: Beeblebrox <zaphod@berentweb.com>
+To: Andrey Borzenkov <arvidjaar@gmail.com>,
+	The development of GNU GRUB <grub-devel@gnu.org>
 Content-Type: text/plain; charset=ISO-8859-1
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:400c:c03::22f
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
+X-Received-From: 2607:f8b0:400d:c00::232
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -53,12 +63,15 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 26 Nov 2013 07:35:29 -0000
+X-List-Received-Date: Tue, 26 Nov 2013 07:53:33 -0000
 
-On Tue, Nov 26, 2013 at 11:31 AM, Beeblebrox <zaphod@berentweb.com> wrote:
-> It's OK, I don't need it really. Unless you need me to test and get
-> back to you with results.
+OK, I'll try it. But I need clarification:
 
-Would be nice; as new release is planned in not so distant future, we
-should try to iron out problems.
+* Should I copy the repo and do a git rollback on the copy?
+* Easier to copy only grub/docs to another folder, but how do I start
+the build then? The Makefile in grub/docs will fail just as when run
+from top-level.
+
+>> just copy grub.texi over
+From my current repo, or an older ver?
 
