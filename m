@@ -1,64 +1,55 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Vl5rk-0007no-EZ
-	for mharc-grub-devel@gnu.org; Mon, 25 Nov 2013 18:46:56 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:37052)
+	id 1Vl6Q4-0007FA-Er
+	for mharc-grub-devel@gnu.org; Mon, 25 Nov 2013 19:22:24 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:41849)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jonmccune@google.com>) id 1Vl5rh-0007ne-HF
-	for grub-devel@gnu.org; Mon, 25 Nov 2013 18:46:54 -0500
+	(envelope-from <phcoder@gmail.com>) id 1Vl6Px-0007Do-Bl
+	for grub-devel@gnu.org; Mon, 25 Nov 2013 19:22:22 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jonmccune@google.com>) id 1Vl5rg-0005MT-0y
-	for grub-devel@gnu.org; Mon, 25 Nov 2013 18:46:53 -0500
-Received: from mail-yh0-x249.google.com ([2607:f8b0:4002:c01::249]:43015)
+	(envelope-from <phcoder@gmail.com>) id 1Vl6Pr-0006VM-Vm
+	for grub-devel@gnu.org; Mon, 25 Nov 2013 19:22:17 -0500
+Received: from mail-ea0-x233.google.com ([2a00:1450:4013:c01::233]:50353)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jonmccune@google.com>) id 1Vl5rf-0005MN-T7
-	for grub-devel@gnu.org; Mon, 25 Nov 2013 18:46:51 -0500
-Received: by mail-yh0-f73.google.com with SMTP id f64so497310yha.0
-	for <grub-devel@gnu.org>; Mon, 25 Nov 2013 15:46:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=20120113;
-	h=from:to:cc:subject:date:message-id;
-	bh=wMMgHJVcTxBIgntLVCs1Zc9werO51KO1mR3xYdmglRU=;
-	b=UXqhNqg1dzupmHBnHbmNQlwacP2ubtzrSi9i/cfgeB4cKg5lHMHA0m+zwXIag0QFCM
-	FPA+yiDSikLl500VPPyeQ19SAGXqSGIbyy1PMNm1ES56pQtMNkNf/ODPzQchXuKoo6eq
-	6bWjv4VK6LgsD4hLXbNnyi02QlmPFF4w6CW2/b2PPc8AFkgSf3kWDLcxX2uqU+YGuS5t
-	6wXTdYSl62GqsNFsb5P5cThwg9yX26B0Pzxc8o3Kzudt1r8Cfaqx1Tpr6QUxOBNoWsgh
-	nBgtOTWqmMIjd5yMj9J9Pvwh1ozOZpyT4Vt2UTrYbE39WGRd+sj/6C5D8ZpxEeq/X+Lw
-	xpVA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20130820;
-	h=x-gm-message-state:from:to:cc:subject:date:message-id;
-	bh=wMMgHJVcTxBIgntLVCs1Zc9werO51KO1mR3xYdmglRU=;
-	b=K6BYbPTN/H7C/ibbjupv2RIdXCTzW9kr9UxY0B1jj55zD+2qXeJPLFIsbkFmL4AJGb
-	c824K4vfWMPJW3l/2xl7pbsaBUZIznGxVgt1FLzoEK+hyXuDj/i1pjQtTHkrd0noU+JA
-	BuKmr3IepUmk51+vSCeJ51v8JZgaFEoZmgGO1JumIsUKD//EnUs3qq9mnhiM5t+voUwP
-	2xwYgx4W1a1DcFj39GlCuo7gIfodBx6pcQkUoA313rjoGcFZPeMPKNvqUTFHxubfhwMZ
-	84dEatelG+LUT4ZxFOBWN1qLwGWdzUTzkQKQfZ30Ig5SZNkuHjS4z7Ge47zegEeHLlAT
-	haxQ==
-X-Gm-Message-State: ALoCoQntaiQ39QzJGJmc/k+lpuRKpA8xf6r1MUSdrckxNvVUf64IQUcSxhC6BfwkeMCx+MWIH567Peg3Hn88JmC2JxA94PKIZkG2Nc1GaCtW1dlhgMGDwumUQan+1jM89wZ94CYA4QgGTQVk/a+UNJa7lu2+1yhx4W8iXWcDRkJvFGkka66LYz72APWD4fNIHcy/0sBE4c4T9UMK8DQWl4LAVkfGNa01963+MkAukC1RMYfSzrs0oDQ=
-X-Received: by 10.236.115.198 with SMTP id e46mr14501177yhh.33.1385423211055; 
-	Mon, 25 Nov 2013 15:46:51 -0800 (PST)
-Received: from corp2gmr1-2.hot.corp.google.com
-	(corp2gmr1-2.hot.corp.google.com [172.24.189.93])
-	by gmr-mx.google.com with ESMTPS id
-	v64si4935598yhm.3.2013.11.25.15.46.51 for <multiple recipients>
-	(version=TLSv1.1 cipher=ECDHE-RSA-AES128-SHA bits=128/128);
-	Mon, 25 Nov 2013 15:46:51 -0800 (PST)
-Received: from yinz.mtv.corp.google.com (yinz.mtv.corp.google.com
-	[172.17.81.122])
-	by corp2gmr1-2.hot.corp.google.com (Postfix) with ESMTP id DEAD95A420E; 
-	Mon, 25 Nov 2013 15:46:50 -0800 (PST)
-Received: by yinz.mtv.corp.google.com (Postfix, from userid 184367)
-	id 8700BC205C; Mon, 25 Nov 2013 15:46:50 -0800 (PST)
-From: Jon McCune <jonmccune@google.com>
+	(envelope-from <phcoder@gmail.com>) id 1Vl6Pr-0006VB-KD
+	for grub-devel@gnu.org; Mon, 25 Nov 2013 19:22:11 -0500
+Received: by mail-ea0-f179.google.com with SMTP id r15so3033471ead.10
+	for <grub-devel@gnu.org>; Mon, 25 Nov 2013 16:22:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type;
+	bh=VRUEnMic83sW3FllfnOI6UJb2fWvF3janf6GcCEmXAM=;
+	b=aLqN6viS4OxQ342yCa38qMJTP5KfAlKg3DgpdxeBK+3iArXi/da5tTWXQqdpzS06/C
+	YYaF4d2nMEAYhYiZVxWLgxD/48pbnnXe1mklDu+h+6bRg3qy++4W+HjIG9V/USzN1P3w
+	pnfmASm+pRB7eRnDzvtmRGJY85bAjLxyhR3PdCSPdzeTc9bFNwFPfQhoW6PuQEIo/Xp/
+	Yud/KlPrx+smNa+L3dJ57HrR/NNY/YO+CMiEcSE+RfBNEhps6xXJ/o0x/wO12Ho874O3
+	b+Fa15H62n2m6L5ftd2N+PeGB4yr/SY5C1yWoHuUmeT18hQLh3maiu9W1FjTCieaUS+g
+	Y0MQ==
+X-Received: by 10.15.63.134 with SMTP id m6mr508969eex.74.1385425330582;
+	Mon, 25 Nov 2013 16:22:10 -0800 (PST)
+Received: from [192.168.1.121] (31-249.1-85.cust.bluewin.ch. [85.1.249.31])
+	by mx.google.com with ESMTPSA id a51sm3693828eeh.8.2013.11.25.16.22.09
+	for <grub-devel@gnu.org>
+	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
+	Mon, 25 Nov 2013 16:22:09 -0800 (PST)
+Message-ID: <5293E9B0.3090804@gmail.com>
+Date: Tue, 26 Nov 2013 01:22:08 +0100
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:17.0) Gecko/20131005 Icedove/17.0.9
+MIME-Version: 1.0
 To: grub-devel@gnu.org
-Subject: [PATCH v0] Require human interaction to go to normal shell if
-	grub.cfg has a problem
-Date: Mon, 25 Nov 2013 15:46:48 -0800
-Message-Id: <1385423208-18212-1-git-send-email-jonmccune@google.com>
-X-Mailer: git-send-email 1.8.4.1
+Subject: Re: PATCH: added GRUB command to get and set (U)EFI firmware variables
+References: <5293C281.4080601@gmail.com>	<CAEaD8JOM7tdyZToFAWem6WE7TTd5_q2o-0angiYSmVnokYWZrw@mail.gmail.com>	<5293C927.8080208@gmail.com>
+	<5293CA3A.7090702@gmail.com> <5293CF1F.9070009@gmail.com>
+In-Reply-To: <5293CF1F.9070009@gmail.com>
+X-Enigmail-Version: 1.5.1
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="----enig2DIAVFNXWRFUQWBWGREVW"
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2607:f8b0:4002:c01::249
-Cc: Jon McCune <jonmccune@google.com>
+X-Received-From: 2a00:1450:4013:c01::233
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -71,69 +62,290 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 25 Nov 2013 23:46:55 -0000
+X-List-Received-Date: Tue, 26 Nov 2013 00:22:22 -0000
 
-The rescue prompt is very useful for human operators, but not so
-useful in unattended environments.  Add a facility for rebooting
-after a delay, so that, e.g., the system can still PXE boot if
-there is no console attached.
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+------enig2DIAVFNXWRFUQWBWGREVW
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-Signed-off-by: Jon McCune <jonmccune@google.com>
----
- grub-core/normal/main.c | 25 +++++++++++++++++++++++++
- 1 file changed, 25 insertions(+)
+On 25.11.2013 23:28, SevenBits wrote:
+>=20
+> On 11/25/2013 05:07 PM, Vladimir '?-coder/phcoder' Serbinenko wrote:
+>> On 25.11.2013 23:03, SevenBits wrote:
+>>>
+>>> Thanks for your quick reply.
+>>>
+>>> I just have a couple of questions. How do you prefer I allow the user=
+ to
+>>> specify the vendor UUID? By typing it in via the keyboard? And second=
+ly,
+>>> by saying it needs "readable aliases for known types" do you mean tha=
+t
+>>> there should be a function to set an integer, one to set a boolean, e=
+tc?
+>>>
+>> I meant for UUIDs. E.g. one alias "efi" for shared space, "apple" for
+>> apple and so on.
+> So other than a generic variable UUID and Apple, are there others that
+> you think might be necessary? I can try and put in some common ones but=
 
-diff --git a/grub-core/normal/main.c b/grub-core/normal/main.c
-index ad36273..f8953d5 100644
---- a/grub-core/normal/main.c
-+++ b/grub-core/normal/main.c
-@@ -32,6 +32,7 @@
- #include <grub/i18n.h>
- #include <grub/charset.h>
- #include <grub/script_sh.h>
-+#include <grub/time.h>
- 
- GRUB_MOD_LICENSE ("GPLv3+");
- 
-@@ -333,6 +334,21 @@ grub_normal_execute (const char *config, int nested, int batch)
-     }
- }
- 
-+/* Copied from grub-core/commands/sleep.c. */
-+static int
-+grub_interruptible_millisleep (grub_uint32_t ms)
-+{
-+  grub_uint64_t start;
-+
-+  start = grub_get_time_ms ();
-+
-+  while (grub_get_time_ms () - start < ms)
-+    if (grub_getkey_noblock () == GRUB_TERM_ESC)
-+      return 1;
-+
-+  return 0;
-+}
-+
- /* This starts the normal mode.  */
- void
- grub_enter_normal_mode (const char *config)
-@@ -340,6 +356,15 @@ grub_enter_normal_mode (const char *config)
-   grub_boot_time ("Entering normal mode");
-   nested_level++;
-   grub_normal_execute (config, 0, 0);
-+  /* Control only returns from grub_normal_execute() if there is some kind of
-+   * problem with grub.cfg, like it does not exist.  Reboot by default unless
-+   * ESC is pressed within 5 seconds. */
-+  grub_printf ("Press ESC in 5 seconds for a rescue shell.\n");
-+  if (!grub_interruptible_millisleep (5000))
-+    {
-+      grub_printf ("Rebooting instead of going to rescue shell.\n");
-+      grub_reboot ();
-+    }
-   grub_boot_time ("Entering shell");
-   grub_cmdline_run (0);
-   nested_level--;
--- 
-1.8.4.1
+> manufacturers may not disclose what their specific UUIDs are.
+>=20
+I'd include a command to list variables (interactively). We would pretty
+quickly collect most common UUIDs this way.
+>> But type of variable is also an issue and there should be at least
+>> following available:
+>> hex - transform all in hex
+>> utf16 - decode utf16 into utf8
+>> Probably more, didn't really look into issue
+> I see, okay, I'll add some in.
+>=20
+>>> Regarding the patch format, I'll tidy that up and send a proper one.
+>>>
+>>> -- SevenBits
+>>>
+>>> On 11/25/2013 04:41 PM, Vladimir 'phcoder' Serbinenko wrote:
+>>>> please resend as proper and not as reverse patch. Anotjer issie that=
 
+> can be
+>>>> seen from description alone is that you don't allow to specify vendo=
+r
+>>> uuid.
+>>>> it would be needed and slso it needs readable aliases for known type=
+s
+>>>> On Nov 25, 2013 10:35 PM, "SevenBits" <sevenbitstech@gmail.com> wrot=
+e:
+>>>
+>>>>> Hello everyone,
+>>>>>
+>>>>> This patch adds two GRUB two commands to allow the user to get and =
+set
+>>>>> the values of (U)EFI firmware variables. When dealing with (U)EFI
+>>>>> firmware with GRUB I decided this would be a useful tool to have fo=
+r
+>>>>> both developers and end-users.
+>>>>>
+>>>>> The first command, setefivariable, takes two parameters: the name
+> of the
+>>>>> variable to set and its value. The second, getefivariable, also tak=
+es
+>>>>> two parameters: the name of the variable to retrieve and the name
+> of the
+>>>>> GRUB environment variable in which you want to store the result. Th=
+is
+>>>>> can then be checked using GRUB's built in 'if' statement and script=
+ing
+>>>>> capability to allow unique booting capabilities based on whether, f=
+or
+>>>>> example, secure boot is enabled or the (U)EFI firmware is in setup
+> mode.
+>>>>>
+>>>>> Have a look and let me know what you think! The patch follows.
+>>>>>
+>>>>> -- SevenBits
+>>>>>
+>>>>> diff --git a/grub/grub-core/Makefile.core.def
+>>>>> b/grub-orig/grub-core/Makefile.core.def
+>>>>> index 177d6d6..5cd84b1 100644
+>>>>> --- a/grub/grub-core/Makefile.core.def
+>>>>> +++ b/grub-orig/grub-core/Makefile.core.def
+>>>>> @@ -1004,13 +1004,6 @@ module =3D {
+>>>>>  };
+>>>>>
+>>>>>  module =3D {
+>>>>> -  name =3D setvariable;
+>>>>> -  common =3D commands/efi/setvariable.c;
+>>>>> -  enable =3D i386_efi;
+>>>>> -  enable =3D x86_64_efi;
+>>>>> -};
+>>>>> -
+>>>>> -module =3D {
+>>>>>    name =3D pcidump;
+>>>>>    common =3D commands/pcidump.c;
+>>>>>    enable =3D pci;
+>>>>> diff --git a/grub/grub-core/commands/efi/setvariable.c
+>>>>> b/grub/grub-core/commands/efi/setvariable.c
+>>>>> deleted file mode 100644
+>>>>> index b0d0967..0000000
+>>>>> --- a/grub/grub-core/commands/efi/setvariable.c
+>>>>> +++ /dev/null
+>>>>> @@ -1,96 +0,0 @@
+>>>>> -/* setvariable.c - get and set efi firmware variables */
+>>>>> -/*
+>>>>> - *  GRUB  --  GRand Unified Bootloader
+>>>>> - *  Copyright (C) 2013  Free Software Foundation, Inc.
+>>>>> - *
+>>>>> - *  GRUB is free software: you can redistribute it and/or modify
+>>>>> - *  it under the terms of the GNU General Public License as
+> published by
+>>>>> - *  the Free Software Foundation, either version 3 of the License,=
+ or
+>>>>> - *  (at your option) any later version.
+>>>>> - *
+>>>>> - *  GRUB is distributed in the hope that it will be useful,
+>>>>> - *  but WITHOUT ANY WARRANTY; without even the implied warranty of=
+
+>>>>> - *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+>>>>> - *  GNU General Public License for more details.
+>>>>> - *
+>>>>> - *  You should have received a copy of the GNU General Public Lice=
+nse
+>>>>> - *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
+>>>>> - */
+>>>>> -
+>>>>> -#include <grub/env.h>
+>>>>> -#include <grub/dl.h>
+>>>>> -#include <grub/misc.h>
+>>>>> -#include <grub/file.h>
+>>>>> -#include <grub/efi/efi.h>
+>>>>> -#include <grub/pci.h>
+>>>>> -#include <grub/command.h>
+>>>>> -#include <grub/i18n.h>
+>>>>> -
+>>>>> -GRUB_MOD_LICENSE ("GPLv3+");
+>>>>> -
+>>>>> -static grub_err_t
+>>>>> -grub_cmd_setefivariable (grub_command_t cmd __attribute__ ((unused=
+)),
+>>>>> -           int argc, char *argv[])
+>>>>> -{
+>>>>> -    grub_efi_guid_t global =3D GRUB_EFI_GLOBAL_VARIABLE_GUID;
+>>>>> -    if (argc =3D=3D 0)
+>>>>> -        return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("efi variable=
+
+> name
+>>>>> expected"));
+>>>>> -    else if (argc =3D=3D 1)
+>>>>> -        return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("efi variable=
+
+> name
+>>>>> value expected"));
+>>>>> -
+>>>>> -    grub_err_t status;
+>>>>> -    grub_size_t arg_size =3D (grub_strlen(argv[1]) + 1) * sizeof(c=
+har);
+>>>>> -
+>>>>> -    status =3D grub_efi_set_variable (argv[0], &global, argv[1],
+>>> arg_size);
+>>>>> -    if (status !=3D GRUB_ERR_NONE)
+>>>>> -    {
+>>>>> -        grub_printf ("couldn't set efi variable");
+>>>>> -        return status;
+>>>>> -    }
+>>>>> -    return 0;
+>>>>> -}
+>>>>> -
+>>>>> -static grub_err_t
+>>>>> -grub_cmd_getefivariable (grub_command_t cmd __attribute__ ((unused=
+)),
+>>>>> -                 int argc, char *argv[])
+>>>>> -{
+>>>>> -    grub_efi_guid_t global =3D GRUB_EFI_GLOBAL_VARIABLE_GUID;
+>>>>> -    if (argc =3D=3D 0)
+>>>>> -        return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("efi variable=
+
+> name
+>>>>> expected"));
+>>>>> -    else if (argc =3D=3D 1)
+>>>>> -        return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("efi variable=
+
+> name
+>>>>> value expected"));
+>>>>> -
+>>>>> -    grub_size_t var_size;
+>>>>> -    grub_err_t status;
+>>>>> -    char *value =3D (char*)grub_efi_get_variable (argv[0], &global=
+,
+>>>>> &var_size);
+>>>>> -    status =3D grub_env_set (argv[1], value);
+>>>>> -    if (status !=3D GRUB_ERR_NONE)
+>>>>> -    {
+>>>>> -        grub_printf ("couldn't set environment variable");
+>>>>> -        return status;
+>>>>> -    }
+>>>>> -    return 0;
+>>>>> -}
+>>>>> -
+>>>>> -static grub_command_t cmd_setefivariable, cmd_getefivariable;
+>>>>> -
+>>>>> -GRUB_MOD_INIT(loadbios)
+>>>>> -{
+>>>>> -  cmd_setefivariable =3D grub_register_command ("setefivariable",
+>>>>> grub_cmd_setefivariable,
+>>>>> -                    N_("NAME VALUE"),
+>>>>> -                    N_("Set an EFI firmware variable "
+>>>>> -                          "which can be stored and retrieved "
+>>>>> -                          "from between sessions."));
+>>>>> -
+>>>>> -  cmd_getefivariable =3D grub_register_command ("getefivariable",
+>>>>> grub_cmd_getefivariable,
+>>>>> -                    N_("NAME ENV_VARIABLE"),
+>>>>> -                    N_("Gets an EFI firmware variable "
+>>>>> -                          "and stores it as a GRUB environment "
+>>>>> -                          "variable named ENV_VARIABLE."));
+>>>>> -}
+>>>>> -
+>>>>> -GRUB_MOD_FINI(loadbios)
+>>>>> -{
+>>>>> -  grub_unregister_command (cmd_setefivariable);
+>>>>> -  grub_unregister_command (cmd_getefivariable);
+>>>>> -}
+>>>>>
+>>>>> _______________________________________________
+>>>>> Grub-devel mailing list
+>>>>> Grub-devel@gnu.org
+>>>>> https://lists.gnu.org/mailman/listinfo/grub-devel
+>>>>>
+>>>
+>>>
+>>>
+>>>> _______________________________________________
+>>>> Grub-devel mailing list
+>>>> Grub-devel@gnu.org
+>>>> https://lists.gnu.org/mailman/listinfo/grub-devel
+>>>
+>>>
+>>>
+>>>
+>>> _______________________________________________
+>>> Grub-devel mailing list
+>>> Grub-devel@gnu.org
+>>> https://lists.gnu.org/mailman/listinfo/grub-devel
+>>>
+>=20
+>=20
+>=20
+>=20
+>> _______________________________________________
+>> Grub-devel mailing list
+>> Grub-devel@gnu.org
+>> https://lists.gnu.org/mailman/listinfo/grub-devel
+>=20
+>=20
+>=20
+>=20
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+>=20
+
+
+
+------enig2DIAVFNXWRFUQWBWGREVW
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.15 (GNU/Linux)
+Comment: Using GnuPG with Icedove - http://www.enigmail.net/
+
+iF4EAREKAAYFAlKT6bAACgkQmBXlbbo5nOuHLQD+K+BJgMmVXui+g0Mu2h8jurXD
+bofeKjExiVq4I80+iU0A/jzSMKpoT6NLZfAayZCaZu/BJulsfVV9VnsPW+mSOdIf
+=455V
+-----END PGP SIGNATURE-----
+
+------enig2DIAVFNXWRFUQWBWGREVW--
 
