@@ -1,55 +1,64 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VlO2a-0008IG-4p
-	for mharc-grub-devel@gnu.org; Tue, 26 Nov 2013 14:11:20 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:55908)
+	id 1VlP3l-0007Fu-KN
+	for mharc-grub-devel@gnu.org; Tue, 26 Nov 2013 15:16:37 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:57047)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VlO2S-0008Gw-5b
-	for grub-devel@gnu.org; Tue, 26 Nov 2013 14:11:17 -0500
+	(envelope-from <Andrew.Cooper3@citrix.com>) id 1VlO7S-00016e-Nl
+	for grub-devel@gnu.org; Tue, 26 Nov 2013 14:16:27 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VlO2M-000333-Qg
-	for grub-devel@gnu.org; Tue, 26 Nov 2013 14:11:12 -0500
-Received: from mail-ea0-x236.google.com ([2a00:1450:4013:c01::236]:51658)
+	(envelope-from <Andrew.Cooper3@citrix.com>) id 1VlO7N-0004iW-NN
+	for grub-devel@gnu.org; Tue, 26 Nov 2013 14:16:22 -0500
+Received: from smtp02.citrix.com ([66.165.176.63]:23224)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VlO2M-00032p-JP
-	for grub-devel@gnu.org; Tue, 26 Nov 2013 14:11:06 -0500
-Received: by mail-ea0-f182.google.com with SMTP id o10so5342737eaj.41
-	for <grub-devel@gnu.org>; Tue, 26 Nov 2013 11:11:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type;
-	bh=59ezWEJthGX3lblOn8xJBVSnRYmcTSF2ddj36zHNkVs=;
-	b=c2a5SMeeXDq9zdW6HqOyb0y8yIFfobbDuyZ4REZ1/5wSdlR0BQ3/3RNOjieRME0wV3
-	RJkl0MMSXnK1A93tb2LnZ721ObVhdf1kTSfJus2VSo6sEG2+9s5lHHDB8IyPsNTkaKUL
-	QRQOP52F4Stc9/s3Exrb7X1ViFygBvdXdEXwGWzNzhqmQMmD14t4rJ3JxP9zh0fKGDs1
-	cUm+ekbCRLdUPNlhkuYuXl+6T5WB+pDw3+iVRLJ6GmLDWMSIDMw9iO54f3m85GxNGqE5
-	Kafa4wmZx18LKWVagxirhyn93hLpBogZKeTOu/x5NEuqR9821//SBEPug/Ag09vWlQg/
-	NJGg==
-X-Received: by 10.14.215.70 with SMTP id d46mr232437eep.147.1385493065773;
-	Tue, 26 Nov 2013 11:11:05 -0800 (PST)
-Received: from [192.168.1.121] (31-249.1-85.cust.bluewin.ch. [85.1.249.31])
-	by mx.google.com with ESMTPSA id w6sm11815983eeo.12.2013.11.26.11.11.04
-	for <grub-devel@gnu.org>
-	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Tue, 26 Nov 2013 11:11:04 -0800 (PST)
-Message-ID: <5294F247.6080707@gmail.com>
-Date: Tue, 26 Nov 2013 20:11:03 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
+	(envelope-from <Andrew.Cooper3@citrix.com>) id 1VlO7N-0004hx-JX
+	for grub-devel@gnu.org; Tue, 26 Nov 2013 14:16:17 -0500
+X-IronPort-AV: E=Sophos;i="4.93,776,1378857600"; d="scan'208";a="75960871"
+Received: from accessns.citrite.net (HELO FTLPEX01CL02.citrite.net)
+	([10.9.154.239])
+	by FTLPIPO02.CITRIX.COM with ESMTP; 26 Nov 2013 19:16:15 +0000
+Received: from ukmail1.uk.xensource.com (10.80.16.128) by smtprelay.citrix.com
+	(10.13.107.79) with Microsoft SMTP Server id 14.2.342.4;
+	Tue, 26 Nov 2013 14:16:14 -0500
+Received: from andrewcoop.uk.xensource.com ([10.80.2.18])	by
+	ukmail1.uk.xensource.com with esmtp (Exim 4.69)	(envelope-from
+	<andrew.cooper3@citrix.com>)	id 1VlO7K-0002L4-9k;
+	Tue, 26 Nov 2013 19:16:14 +0000
+Message-ID: <5294F37D.805@citrix.com>
+Date: Tue, 26 Nov 2013 19:16:13 +0000
+From: Andrew Cooper <andrew.cooper3@citrix.com>
 User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:17.0) Gecko/20131005 Icedove/17.0.9
+	rv:17.0) Gecko/20130922 Icedove/17.0.9
 MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: 2.02 Release roadmap
-References: <52938FB1.3000108@gmail.com>
-	<20131126224957.14063c3d@opensuse.site>
-In-Reply-To: <20131126224957.14063c3d@opensuse.site>
-X-Enigmail-Version: 1.5.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="----enig2IRKJUFNVOFWALOHINBFG"
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:4013:c01::236
+To: Andrey Borzenkov <arvidjaar@gmail.com>
+Subject: Re: [Xen-devel] pvgrub2 is merged
+References: <527EA084.6000706@gmail.com>
+	<20131110084753.540b0107@opensuse.site>
+	<alpine.DEB.2.00.1311131848160.27356@procyon.dur.ac.uk>
+	<5283DD8F.5080103@gmail.com>
+	<alpine.DEB.2.00.1311141213350.11266@procyon.dur.ac.uk>
+	<alpine.DEB.2.00.1311141657530.28334@procyon.dur.ac.uk>
+	<52850918.1040406@gmail.com>
+	<alpine.DEB.2.00.1311141835430.28334@procyon.dur.ac.uk>
+	<52851D28.1090905@gmail.com> <52851D77.6060203@gmail.com>
+	<alpine.DEB.2.00.1311142058000.23922@procyon.dur.ac.uk>
+	<5285440B.2040301@gmail.com> <5293733B.3090604@m2r.biz>
+	<alpine.DEB.2.00.1311251913210.16022@procyon.dur.ac.uk>
+	<5294E157.90708@m2r.biz> <20131126221221.3fe316e3@opensuse.site>
+In-Reply-To: <20131126221221.3fe316e3@opensuse.site>
+X-Enigmail-Version: 1.6
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+X-DLP: MIA1
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 66.165.176.63
+X-Mailman-Approved-At: Tue, 26 Nov 2013 15:16:35 -0500
+Cc: M A Young <m.a.young@durham.ac.uk>,
+	The development of GNU GRUB <grub-devel@gnu.org>, fabio.fantoni@m2r.biz,
+	"xen-devel@lists.xen.org" <xen-devel@lists.xen.org>,
+	=?UTF-8?B?VmxhZGltaQ==?=
+	=?UTF-8?B?ciAnz4YtY29kZXIvcGhjb2RlcicgU2VyYmluZW5rbw==?=
+	<phcoder@gmail.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -62,69 +71,36 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 26 Nov 2013 19:11:17 -0000
+X-List-Received-Date: Tue, 26 Nov 2013 19:16:27 -0000
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
-------enig2IRKJUFNVOFWALOHINBFG
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-
-On 26.11.2013 19:49, Andrey Borzenkov wrote:
-> =D0=92 Mon, 25 Nov 2013 18:58:09 +0100
-> Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com> =D0=BF=D0=
-=B8=D1=88=D0=B5=D1=82:
->=20
->> Hello, all. It's time to start gearing towards 2.02 release
->> - 2.01 number will be skipped in order to follow odd/even convention f=
-or
->> release/git.
->> On 17th December will be the feature freeze, after it only bugfixes an=
-d
->> documentation will be committed.
->> Release will be when we're confifent enough in absence of major bugs.
->> Features I expect to go in before freeze:
->> - Leif Lindholm's arm64 port: it's pretty complete from what I saw.
->> - multiboot2 extension to skip teminating boot services
->> - mac HFS+ install
->> - yeeloong 3A support (almost done)
->> - grub-file
->> - truecrypt
->> - Andrey's inline inode patch
+On 26/11/13 18:12, Andrey Borzenkov wrote:
+> В Tue, 26 Nov 2013 18:58:47 +0100
+> Fabio Fantoni <fabio.fantoni@m2r.biz> пишет:
+>
+>> I have also another question:
+>> Is possible specify multiple path where search the grub.cfg for support 
+>> all mainly distributions and add a custom cfg path support taking it 
+>> from arguments?
 >>
->> In case anyone has unreviewed patches please inform me as soon as
->> possible (mail could have been lost or I might have forgotten some of =
-them)
->>
->=20
-> What is the state of new-autogen branch? That's something I'd
-> definitely welcome as autogen is not present in all distros which makes=
+> You can do something like
+>
+> if search --set root --file /boot/grub2/grub.cfg ; then
+>   configfile /boot/grub2/grub.cfg
+> elif search --set root --file /boot/grub/grub.cfg ; then
+>   configfile /boot/grub/grub.cfg
+> elif ...
+>   ...
+> fi
+>
+> If xen provides way to pass arguments to kernel, it sure could be
+> implemented as arguments to grub. Actually someone asked for a way to
+> pass arguments to grub on EFI, so this could share implementation.
 
-> maintaining patches that touch build system rather unpleasant.
->=20
-Please start new threads for such requests
->=20
->=20
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->=20
+The way PV guests get a command line from the toolstack is via the
+start_info.cmd_line, which is up to 1024 bytes.
 
+This will be available to anything which gets its hand on the start info
+page.
 
-
-------enig2IRKJUFNVOFWALOHINBFG
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.15 (GNU/Linux)
-Comment: Using GnuPG with Icedove - http://www.enigmail.net/
-
-iF4EAREKAAYFAlKU8kcACgkQmBXlbbo5nOv+QgD8Da3fPchD7E6jHO8dL6UPeOM5
-3JEK+qiq0kCiE3/qcqQBAJAibPSTxZn53hGw46EKIrsgfloSrLeCcBkA9HUip8B3
-=wPO/
------END PGP SIGNATURE-----
-
-------enig2IRKJUFNVOFWALOHINBFG--
+~Andrew
 
