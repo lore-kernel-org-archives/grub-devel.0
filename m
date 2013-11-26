@@ -1,56 +1,56 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VlDSg-0006r1-O5
-	for mharc-grub-devel@gnu.org; Tue, 26 Nov 2013 02:53:34 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:56916)
+	id 1VlDWG-0007oG-VV
+	for mharc-grub-devel@gnu.org; Tue, 26 Nov 2013 02:57:16 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:57633)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <rsb@berentweb.com>) id 1VlDSY-0006qg-MW
-	for grub-devel@gnu.org; Tue, 26 Nov 2013 02:53:33 -0500
+	(envelope-from <phcoder@gmail.com>) id 1VlDWA-0007o6-3F
+	for grub-devel@gnu.org; Tue, 26 Nov 2013 02:57:15 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <rsb@berentweb.com>) id 1VlDSP-00061R-Sx
-	for grub-devel@gnu.org; Tue, 26 Nov 2013 02:53:26 -0500
-Received: from mail-qa0-x232.google.com ([2607:f8b0:400d:c00::232]:37531)
+	(envelope-from <phcoder@gmail.com>) id 1VlDW4-0007LX-Ow
+	for grub-devel@gnu.org; Tue, 26 Nov 2013 02:57:10 -0500
+Received: from mail-ea0-x236.google.com ([2a00:1450:4013:c01::236]:48420)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <rsb@berentweb.com>) id 1VlDSP-00061N-NM
-	for grub-devel@gnu.org; Tue, 26 Nov 2013 02:53:17 -0500
-Received: by mail-qa0-f50.google.com with SMTP id i13so7725464qae.2
-	for <grub-devel@gnu.org>; Mon, 25 Nov 2013 23:53:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=berentweb.com; s=google;
-	h=mime-version:reply-to:sender:date:message-id:subject:from:to
-	:content-type; bh=6sEmYd0kp2VWcn6enrHdeuXNNNbRlns0EPyNEuGxs38=;
-	b=i9j1y+6MdGRCNBhoA5T+GDGR1U5qbjy8vD73N7iLmaxnuOkV3w2r0F7st5BxzSZGh2
-	ZShj8RAJ0SUIm5OTgWx4yWVMci7oOxLpg5nVNXWrV6OG0qad8/PRSyOmGSqOPOT8XpNK
-	MBQSuTw5XQtks0SbSd4AqtVQDWC3K6vzFu7qU=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20130820;
-	h=x-gm-message-state:mime-version:reply-to:sender:date:message-id
-	:subject:from:to:content-type;
-	bh=6sEmYd0kp2VWcn6enrHdeuXNNNbRlns0EPyNEuGxs38=;
-	b=IvtCBgZRKv7J20RVN1VyqX7QIyZJzpaEngdPIgT/AaivQARXMn3P6iiiODFZBkhj2b
-	+2/9VLeUx1q6eTM2TWnS2zPo89RKh9stCjls16P3aDHQNPM2wAWrL3x6UGUNU1lGGyd/
-	bI01eyWMobNzlmTSBf7bBBSTTivOHFMniorlhzxGK1wLRhuw5+okk7XGwb5s+JbSF4+C
-	ZjmRCo853Haj7wSqQJHL/1wkB0Cuq2XZ7iDCgXxm810V3WueRkVgPoOwYmttPPKOawoX
-	1FWyEYhW7E0dyfFP9tBJxp41QNJZMrnVEcJLJptDaj80dJtQtocVh87uAKdi8KrKGUEa
-	5eSg==
-X-Gm-Message-State: ALoCoQnbw0cjMs+liaXHGhRA2ePFz0bWRGUmM5cxc3Ga8HLxnzIoGLstEgEtfmlkDHS04kXGS8Sw
+	(envelope-from <phcoder@gmail.com>) id 1VlDW4-0007LM-H6
+	for grub-devel@gnu.org; Tue, 26 Nov 2013 02:57:04 -0500
+Received: by mail-ea0-f182.google.com with SMTP id o10so4439746eaj.41
+	for <grub-devel@gnu.org>; Mon, 25 Nov 2013 23:57:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type;
+	bh=BMntBu7RNGWprOE6rQriatPmv1oQ8lRDdFqn7oMvJ8Q=;
+	b=k+UQY/ttzXoYEp/Sp6c3q7J4MO5+oeVRI218oyQIkdpO/M1YdhWCxiIhwgYJiP2BNh
+	IhEM9GCj8PnNOAzSMZz8WOJWrRTJkqn1CYqmm40eUMI/XYoozv/e2RHbtgMKvYQaXFJ7
+	8ZLfiziQMT9qKBgQBmwWWTi+9hzerTJZkaz1hzDsfPjTVAIxyLgK7MoGY+nro+GD3bad
+	4/zRfvEwKoMpIgF6BCAYNXPbj6qcFiSGvt4W18kAI63OVVSV2Kk9cMfwojzG9uCFRFQq
+	AYGJiorhuYMNpUHyBkWEMTQmPWCVirdElzAGRFSvpsYkbmlP7VdSTgEBkltlBwg5/3f0
+	7PQA==
+X-Received: by 10.14.182.199 with SMTP id o47mr39464313eem.7.1385452623609;
+	Mon, 25 Nov 2013 23:57:03 -0800 (PST)
+Received: from [192.168.1.121] (31-249.1-85.cust.bluewin.ch. [85.1.249.31])
+	by mx.google.com with ESMTPSA id g47sm6342823eeo.19.2013.11.25.23.57.01
+	for <grub-devel@gnu.org>
+	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
+	Mon, 25 Nov 2013 23:57:02 -0800 (PST)
+Message-ID: <52945445.30403@gmail.com>
+Date: Tue, 26 Nov 2013 08:56:53 +0100
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:17.0) Gecko/20131005 Icedove/17.0.9
 MIME-Version: 1.0
-X-Received: by 10.49.131.5 with SMTP id oi5mr12253395qeb.38.1385452397004;
-	Mon, 25 Nov 2013 23:53:17 -0800 (PST)
-Sender: rsb@berentweb.com
-Received: by 10.224.122.19 with HTTP; Mon, 25 Nov 2013 23:53:16 -0800 (PST)
-X-Originating-IP: [83.66.220.80]
-Date: Tue, 26 Nov 2013 09:53:16 +0200
-X-Google-Sender-Auth: JhthHV3UQXzkgy4iz_GVoUovYuQ
-Message-ID: <CAPSTsktXYU+F-F-8LF8Pcu_QMWZ1aOrp=fBeeCVOkCcAhET4Ew@mail.gmail.com>
-Subject: Re: [PATCH v2] Explicitly check for linking format to use for
-	efiemu64 module
-From: Beeblebrox <zaphod@berentweb.com>
-To: Andrey Borzenkov <arvidjaar@gmail.com>,
-	The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
+To: grub-devel@gnu.org
+Subject: Re: Configure grub for pxe boot and nfs-mounted root
+References: <CAPSTskt19WDELzTM230a2-JWJQycKPTWgag4UqJEckzvZ6vFLA@mail.gmail.com>
+	<CAPSTskuBvdaVH=WPHcaKLTC_9czPk4hxEwvo_ETahJ8i-SePvQ@mail.gmail.com>
+	<CAPSTskunuaq8X6zaphbOS8qrC5qLDR2pE24XiPmxEPfOuqEhZw@mail.gmail.com>
+In-Reply-To: <CAPSTskunuaq8X6zaphbOS8qrC5qLDR2pE24XiPmxEPfOuqEhZw@mail.gmail.com>
+X-Enigmail-Version: 1.5.1
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="----enig2PJJPIAAXAUJCUQRLGJPN"
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2607:f8b0:400d:c00::232
+X-Received-From: 2a00:1450:4013:c01::236
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -63,15 +63,46 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 26 Nov 2013 07:53:33 -0000
+X-List-Received-Date: Tue, 26 Nov 2013 07:57:15 -0000
 
-OK, I'll try it. But I need clarification:
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+------enig2PJJPIAAXAUJCUQRLGJPN
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-* Should I copy the repo and do a git rollback on the copy?
-* Easier to copy only grub/docs to another folder, but how do I start
-the build then? The Makefile in grub/docs will fail just as when run
-from top-level.
+On 26.11.2013 08:22, Beeblebrox wrote:
+>>> Found the problem. Either use -d or upgrade.
+> The -d flag did not work (gave error), so I I upgraded. Works now!
+>=20
+-d requires an argument (consult --help)
+> # grub-mknetdir  --net-directory=3D/data/tftp --subdir=3Dboot
+> Netboot directory for i386-pc created. Configure your DHCP server to
+> point to /data/tftp/boot/i386-pc/core.0
+>=20
+> The DHCP message (where to point) is also very helpful and important.
+> A big hank-you to all of you.
+>=20
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+>=20
 
->> just copy grub.texi over
-From my current repo, or an older ver?
+
+
+------enig2PJJPIAAXAUJCUQRLGJPN
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.15 (GNU/Linux)
+Comment: Using GnuPG with Icedove - http://www.enigmail.net/
+
+iF4EAREKAAYFAlKUVE0ACgkQmBXlbbo5nOumAgD7BLTbnUJodgxSZXACBB+iwEkW
+AmghIM/EM37yWmeSPgYBAKP0LPjO1TYKrDrxcFxc6DV/t4TyA2qs+C7VvmztYEol
+=hF0o
+-----END PGP SIGNATURE-----
+
+------enig2PJJPIAAXAUJCUQRLGJPN--
 
