@@ -1,58 +1,46 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VlCzE-0004Yn-II
-	for mharc-grub-devel@gnu.org; Tue, 26 Nov 2013 02:23:08 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:50765)
+	id 1VlD1t-0007tj-F2
+	for mharc-grub-devel@gnu.org; Tue, 26 Nov 2013 02:25:53 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:51628)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <rsb@berentweb.com>) id 1VlCz6-0004YE-3I
-	for grub-devel@gnu.org; Tue, 26 Nov 2013 02:23:06 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1VlD1q-0007rq-LJ
+	for grub-devel@gnu.org; Tue, 26 Nov 2013 02:25:51 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <rsb@berentweb.com>) id 1VlCyz-0005Bc-GI
-	for grub-devel@gnu.org; Tue, 26 Nov 2013 02:23:00 -0500
-Received: from mail-qe0-x22e.google.com ([2607:f8b0:400d:c02::22e]:57034)
+	(envelope-from <arvidjaar@gmail.com>) id 1VlD1m-0006ND-85
+	for grub-devel@gnu.org; Tue, 26 Nov 2013 02:25:50 -0500
+Received: from mail-wi0-x234.google.com ([2a00:1450:400c:c05::234]:33000)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <rsb@berentweb.com>) id 1VlCyz-0005BY-Bq
-	for grub-devel@gnu.org; Tue, 26 Nov 2013 02:22:53 -0500
-Received: by mail-qe0-f46.google.com with SMTP id a11so5131037qen.19
-	for <grub-devel@gnu.org>; Mon, 25 Nov 2013 23:22:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=berentweb.com; s=google;
-	h=mime-version:reply-to:sender:in-reply-to:references:date:message-id
-	:subject:from:to:content-type;
-	bh=UY8RQCpmEKuuQmEEc+m7kzNKwFnasoAZCcRiP9xLLKU=;
-	b=Ni07rZYiQoNut9UqU//ggAo6rGlM1oV07niJdtGytIFe9qAw9sFzvbYQwC8WCvHBl9
-	8Five0M1wiLqTo1Nkl+8DZpi6rffJ2BCiiZc+pbIcounj1uszkm5LAn2DBdgzLoupQXH
-	3HXP7qs9p9S8yxCH1wtNeAm842d2lPyrQaiBE=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20130820;
-	h=x-gm-message-state:mime-version:reply-to:sender:in-reply-to
-	:references:date:message-id:subject:from:to:content-type;
-	bh=UY8RQCpmEKuuQmEEc+m7kzNKwFnasoAZCcRiP9xLLKU=;
-	b=ZZsg+0gq/hrWcnuhKKF+Lp43LhqXAjrWJRKPLGy8QuqKUC9UPVYIZ3+tgsAeVqcDRu
-	dCjm73Etiva6k7BgQ0UscsXNOMq0yVY0EDb3qwlQUV7YuoENG9zo/zJ8dMMpGF+SQEdr
-	11OlJEmtSv8lU1/++yqD+6bWyNuDXQiqrgED2pBUtxOo/C+fl1qjL88p5WXKLO42dNqJ
-	j/4dPc9Iqh5fvx2jywCDLBpBmUc63JPRdhzVcQU8txV41fUtya4vUbEvjajwfcRPeBbS
-	D44LRjXPlRYZDdPG3I0BOZ8bNlIxTa61pYG5OaDjkD2Q5BwwsMYxe7Hz7a3KixProQFu
-	EW5Q==
-X-Gm-Message-State: ALoCoQmeoQbWSY4N/GmZmQfLSMG5HAU1Hx/ioll4ML9Wj1PVtOcitEhfVInNn+fFXA9CchPHqA0G
+	(envelope-from <arvidjaar@gmail.com>) id 1VlD1m-0006MI-1a
+	for grub-devel@gnu.org; Tue, 26 Nov 2013 02:25:46 -0500
+Received: by mail-wi0-f180.google.com with SMTP id hm4so6637356wib.13
+	for <grub-devel@gnu.org>; Mon, 25 Nov 2013 23:25:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:cc:content-type;
+	bh=+ol8NqhItRiWSAVoEjiNMb+8vO8EILS/hZL/M0Xv4Lw=;
+	b=W1l7TfNctrX7Q/UC8KizR5Gx9zgDEGYjNMygX38uv69iiwYD84h6onojfg8uJ/QhHF
+	Exp9f3OOBinV7jPY8+7behMYWIvK1VzT+3T7r657CBFvcNSNgU4bFPaA5o+/gax3nDkW
+	vjZDj5mw1HAvziA5szpqjzckhG+2sccm+V6Tpnr0JpFisiMADsY7D9DMVBSDqklLEJWe
+	5Ow407JoQZdxqQsT6Ql9/sSg7rfqboiLnyyrcEOVk31Y9A3e4pDDmowlFK/gIGBteMtG
+	bQJolYerxMoU0055x7TrVR97rdq3ZKyB4HBq8UpUvyvP9CJB/+c/Va1BrZAhciSUD3fb
+	ocQw==
 MIME-Version: 1.0
-X-Received: by 10.224.47.3 with SMTP id l3mr53149455qaf.25.1385450572883; Mon,
-	25 Nov 2013 23:22:52 -0800 (PST)
-Sender: rsb@berentweb.com
-Received: by 10.224.122.19 with HTTP; Mon, 25 Nov 2013 23:22:52 -0800 (PST)
-X-Originating-IP: [83.66.220.80]
-In-Reply-To: <CAPSTskuBvdaVH=WPHcaKLTC_9czPk4hxEwvo_ETahJ8i-SePvQ@mail.gmail.com>
-References: <CAPSTskt19WDELzTM230a2-JWJQycKPTWgag4UqJEckzvZ6vFLA@mail.gmail.com>
-	<CAPSTskuBvdaVH=WPHcaKLTC_9czPk4hxEwvo_ETahJ8i-SePvQ@mail.gmail.com>
-Date: Tue, 26 Nov 2013 09:22:52 +0200
-X-Google-Sender-Auth: gLA3uKFrdp8B4XRot5tUPO-HU5E
-Message-ID: <CAPSTskunuaq8X6zaphbOS8qrC5qLDR2pE24XiPmxEPfOuqEhZw@mail.gmail.com>
-Subject: Re: Configure grub for pxe boot and nfs-mounted root
-From: Beeblebrox <zaphod@berentweb.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
+X-Received: by 10.180.89.98 with SMTP id bn2mr16789076wib.63.1385450744974;
+	Mon, 25 Nov 2013 23:25:44 -0800 (PST)
+Received: by 10.216.219.133 with HTTP; Mon, 25 Nov 2013 23:25:44 -0800 (PST)
+In-Reply-To: <CAPSTsku+3NywSXOArm_=gq8pKY+Jcq6eziWi5oqvzE7gHu-X4Q@mail.gmail.com>
+References: <CAPSTsku+3NywSXOArm_=gq8pKY+Jcq6eziWi5oqvzE7gHu-X4Q@mail.gmail.com>
+Date: Tue, 26 Nov 2013 11:25:44 +0400
+Message-ID: <CAA91j0V0EFQbRsSO7_qJ4y9aFQ=etv-JG8E-wX3Ce2igNf-O6w@mail.gmail.com>
+Subject: Re: [PATCH v2] Explicitly check for linking format to use for
+	efiemu64 module
+From: Andrey Borzenkov <arvidjaar@gmail.com>
+To: "Raif S. Berent" <zaphod@berentweb.com>
 Content-Type: text/plain; charset=ISO-8859-1
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2607:f8b0:400d:c02::22e
+X-Received-From: 2a00:1450:400c:c05::234
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -65,15 +53,14 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 26 Nov 2013 07:23:06 -0000
+X-List-Received-Date: Tue, 26 Nov 2013 07:25:51 -0000
 
->> Found the problem. Either use -d or upgrade.
-The -d flag did not work (gave error), so I I upgraded. Works now!
+On Tue, Nov 26, 2013 at 11:19 AM, Beeblebrox <zaphod@berentweb.com> wrote:
 
-# grub-mknetdir  --net-directory=/data/tftp --subdir=boot
-Netboot directory for i386-pc created. Configure your DHCP server to
-point to /data/tftp/boot/i386-pc/core.0
+> Still have to manually clean out the "docs" references in Makefile however.
+>
 
-The DHCP message (where to point) is also very helpful and important.
-A big hank-you to all of you.
+Did earlier versions grub.texi compiled? In this case you could try to
+bisect it. Setup build tree outside of git checkout and just copy
+grub.texi over; it is self contained.
 
