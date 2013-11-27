@@ -1,54 +1,51 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Vlk1G-00014V-36
-	for mharc-grub-devel@gnu.org; Wed, 27 Nov 2013 13:39:26 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:53134)
+	id 1Vlk3u-0002Gw-RT
+	for mharc-grub-devel@gnu.org; Wed, 27 Nov 2013 13:42:10 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:53750)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <sevenbitstech@gmail.com>) id 1Vlk1A-0000wc-1J
-	for grub-devel@gnu.org; Wed, 27 Nov 2013 13:39:24 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1Vlk3n-0002Ee-RE
+	for grub-devel@gnu.org; Wed, 27 Nov 2013 13:42:09 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <sevenbitstech@gmail.com>) id 1Vlk15-0006iL-Ca
-	for grub-devel@gnu.org; Wed, 27 Nov 2013 13:39:19 -0500
-Received: from mail-yh0-x230.google.com ([2607:f8b0:4002:c01::230]:35831)
+	(envelope-from <arvidjaar@gmail.com>) id 1Vlk3i-0007V3-GW
+	for grub-devel@gnu.org; Wed, 27 Nov 2013 13:42:03 -0500
+Received: from mail-la0-x22b.google.com ([2a00:1450:4010:c03::22b]:46356)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <sevenbitstech@gmail.com>) id 1Vlk15-0006iF-6S
-	for grub-devel@gnu.org; Wed, 27 Nov 2013 13:39:15 -0500
-Received: by mail-yh0-f48.google.com with SMTP id f73so5277854yha.21
-	for <grub-devel@gnu.org>; Wed, 27 Nov 2013 10:39:14 -0800 (PST)
+	(envelope-from <arvidjaar@gmail.com>) id 1Vlk3i-0007Uu-89
+	for grub-devel@gnu.org; Wed, 27 Nov 2013 13:41:58 -0500
+Received: by mail-la0-f43.google.com with SMTP id n7so5572666lam.30
+	for <grub-devel@gnu.org>; Wed, 27 Nov 2013 10:41:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type;
-	bh=64UieYCs6MKG+aidiA2Acv96Nwx4BA6DEOX6mJsn9q8=;
-	b=pclXQe6ZSj4oAh6ELhOUKgLOAtS2Q70DKVijqG2lYdeDF9VHY+bOO48JkcGMC0NxC/
-	dNoynrtYuMIhqIA6O01DGbcpu16TqAgR7FQOarLDXopASakg9DlSgcxPO2lmmRFMcQkE
-	kLQ14ZC5Pv8yQH6OwiOCOblCH6yH4nXMXo+/b8U3mYjfGfTAJdWhbed96E3Tm77diyIf
-	qkjrXMiyje/jLPcQXUt/Ei9YmgzCcH15ItsymaAGZkZZr4jsYVnWXSCMqhwhzhBnST2N
-	JBbQRK6LOCoHRGj51hO7RljggcXQ1GfSQPRSqUeSuXMyWBXJ7+FWKpf0Hv2/f87IzmYG
-	ZMEA==
-X-Received: by 10.236.98.73 with SMTP id u49mr1224873yhf.153.1385577554276;
-	Wed, 27 Nov 2013 10:39:14 -0800 (PST)
-Received: from [10.0.0.14] (c-50-169-245-128.hsd1.nh.comcast.net.
-	[50.169.245.128])
-	by mx.google.com with ESMTPSA id r1sm91667709yhf.17.2013.11.27.10.39.13
-	for <grub-devel@gnu.org>
-	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Wed, 27 Nov 2013 10:39:13 -0800 (PST)
-Message-ID: <52963C50.4070101@gmail.com>
-Date: Wed, 27 Nov 2013 13:39:12 -0500
-From: SevenBits <sevenbitstech@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:24.0) Gecko/20100101 Thunderbird/24.1.1
-MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: Loading OS/X 10.7 by grub x86_64-efi fails
-References: <20130509223205.2ce91646@opensuse.site>	<518CE5A2.3060500@gmail.com>
-	<20131127222630.404b1ca2@opensuse.site>
-In-Reply-To: <20131127222630.404b1ca2@opensuse.site>
-X-Enigmail-Version: 1.6
-Content-Type: multipart/alternative;
-	boundary="------------090900060108090805030505"
+	h=date:from:to:subject:message-id:in-reply-to:references:mime-version
+	:content-type:content-transfer-encoding;
+	bh=ZDT21HAtL5BhfOCOJMUD5M3zGr37Qz+5Nz7St5+yBlY=;
+	b=USdRCca/L9zsEbQu3hfunzznZfgxgIcvuQBvGoI2hX6N4V4hEkdhdWANDz3FdtGs86
+	k1JK8NlfvGBLH81Q+lDYn/M66Jj5SZ+ZqKJI/xUJtEaFr2z3zm+kTwybjEKFPA4V7TEm
+	xGXwwH2QJwfB1xc/6a42h3KU+aq3sXtgPPETo4+qyuSiZpN1JwI4jREe8sI9jsmHA1hB
+	JPd2ONJ9YH9xUCc1mQH4i5JE1mWFtzUfp5zO9EC72IQkAIUd8G54c3bj4V6rMgi4D35f
+	2y6enRCr/ud2lnKN3NiU88mneXzbp6lY0grIcZLu2pnGbCsyHNhP8QavWoTrubih3UlS
+	kspA==
+X-Received: by 10.152.181.98 with SMTP id dv2mr30967058lac.15.1385577716953;
+	Wed, 27 Nov 2013 10:41:56 -0800 (PST)
+Received: from opensuse.site (ppp91-76-170-113.pppoe.mtu-net.ru.
+	[91.76.170.113])
+	by mx.google.com with ESMTPSA id z3sm41160900lag.10.2013.11.27.10.41.56
+	for <grub-devel@gnu.org> (version=SSLv3 cipher=RC4-SHA bits=128/128);
+	Wed, 27 Nov 2013 10:41:56 -0800 (PST)
+Date: Wed, 27 Nov 2013 22:41:54 +0400
+From: Andrey Borzenkov <arvidjaar@gmail.com>
+To: grub-devel@gnu.org
+Subject: Re: [PATCH 2/2] ls core command: handle listing of the root directory
+Message-ID: <20131127224154.7e2eb2a1@opensuse.site>
+In-Reply-To: <51AB5B37.5050707@gmail.com>
+References: <518F74AA.6090907@gmail.com> <518F7544.5020202@gmail.com>
+	<51975749.6030501@gmail.com> <51AB5B37.5050707@gmail.com>
+X-Mailer: Claws Mail 3.9.2 (GTK+ 2.24.18; x86_64-suse-linux-gnu)
+Mime-Version: 1.0
+Content-Type: text/plain; charset=KOI8-R
+Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2607:f8b0:4002:c01::230
+X-Received-From: 2a00:1450:4010:c03::22b
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -61,142 +58,103 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 27 Nov 2013 18:39:24 -0000
+X-List-Received-Date: Wed, 27 Nov 2013 18:42:09 -0000
 
-This is a multi-part message in MIME format.
---------------090900060108090805030505
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
+What about this patch? Looks correct to me and reflects actual behavior.
 
 
------BEGIN PGP SIGNED MESSAGE-----
-Hash: SHA1
+В Sun, 02 Jun 2013 16:48:23 +0200
+Francesco Lavra <francescolavra.fl@gmail.com> пишет:
 
-On 11/27/2013 01:26 PM, Andrey Borzenkov wrote:
-> ? Fri, 10 May 2013 14:18:42 +0200
-> Vladimir '?-coder/phcoder' Serbinenko <phcoder@gmail.com> ?????:
->
->> On 09.05.2013 20:32, Andrey Borzenkov wrote:
->>
->>> I have MacBook (Pro?) 3.1 with OS/X 10.7. I installed as second OS
->>> openSUSE 12.3 using EFI CD boot (worked just fine) and x86_64-efi
->>> grub2. I had to manually bless grub on EFI partition to actually boot
->>> it. os-prober also found installed OS/X and added to boot menu.
->>>
->>> The problem is, both 32 and 64 menu options crash during boot. Is it
->>> supposed to work in the first place? If yes, which diagnostic I can
->>> collect to debug it further?
->>
->> I suppose that the bootargs structure may have changed. I'll look into
->> it, thank you for reporting.
->>
->
-> Any progress on it? This has been reported by multiple users. If this
-> does not have chance to be fixed in reasonable timeframe, I'll rather
-> look at directly chainloading of /System/Library/CoreServices/boot.efi
-> instead of using xnu.
-That's what I've always done. Apple's EFI implementation is non-standard
-and sometimes different in each generation of its computers. I just
-therefore always chainload; it is more foolproof and works better than
-xnu anyway in my opinion.
->
->
->
+> On 05/18/2013 12:26 PM, Francesco Lavra wrote:
+> > On 05/12/2013 12:56 PM, Francesco Lavra wrote:
+> >> Currently, listing of the root directory of a device with the command:
+> >> ls (device_name)
+> >> requires the underlying filesystem driver to handle an empty path 
+> >> string as if it was the root directory path "/". This introduces 
+> >> duplicated code across the different filesystem drivers. If a given 
+> >> filesystem driver does not implement special handling of the empty 
+> >> path string, the above command gives "error: invalid file name `'."
+> >> This error happens for instance with the ext4 filesystem.
+> >> The best place to handle correctly the empty path string and transform 
+> >> it in "/" is the function grub_core_cmd_ls(), so that handling from 
+> >> each filesystem driver is not required anymore.
+> > 
+> > After revision 5010, issuing the ls command with a device name as
+> > parameter gives a response such as:
+> > (device_name): Filesystem is <filesystem name>.
+> > But grub.texi says:
+> > "
+> > @deffn Command ls [arg @dots{}]
+> > List devices or files.
+> > 
+> > With no arguments, print all devices known to GRUB.
+> > 
+> > If the argument is a device name enclosed in parentheses (@pxref{Device
+> > syntax}), then list all files at the root directory of that device.
+> > 
+> > If the argument is a directory given as an absolute file name (@pxref{File
+> > name syntax}), then list the contents of that directory.
+> > @end deffn
+> > "
+> > 
+> > Which is the correct behavior?
+> 
+> Depending on the answer to the above question, you might want to 
+> consider applying one of the two patches below, as you see fit.
+> 
+> Regards,
+> Francesco
+> 
+> 2013-06-02  Francesco Lavra  <francescolavra.fl@gmail.com>
+> 
+> 	* docs/grub.texi (ls): Fix command description in case of a device name
+> 	passed as argument.
+> 
+> === modified file 'docs/grub.texi'
+> --- docs/grub.texi	2013-05-11 05:23:26 +0000
+> +++ docs/grub.texi	2013-06-02 14:35:24 +0000
+> @@ -4049,7 +4049,7 @@
+>  With no arguments, print all devices known to GRUB.
+>  
+>  If the argument is a device name enclosed in parentheses (@pxref{Device
+> -syntax}), then list all files at the root directory of that device.
+> +syntax}), then print the name of the filesystem of that device.
+>  
+>  If the argument is a directory given as an absolute file name (@pxref{File
+>  name syntax}), then list the contents of that directory.
+> 
+> 
+> 2013-06-02  Francesco Lavra  <francescolavra.fl@gmail.com>
+> 
+> 	* grub-core/kern/corecmd.c (grub_core_cmd_ls): Fix listing of root
+> 	directory contents.
+> 
+> === modified file 'grub-core/kern/corecmd.c'
+> --- grub-core/kern/corecmd.c	2013-06-02 14:23:14 +0000
+> +++ grub-core/kern/corecmd.c	2013-06-02 14:28:24 +0000
+> @@ -147,13 +147,11 @@
+>  
+>        if (! *path)
+>  	{
+> -	  if (grub_errno == GRUB_ERR_UNKNOWN_FS)
+> -	    grub_errno = GRUB_ERR_NONE;
+> -
+> -	  grub_printf ("(%s): Filesystem is %s.\n",
+> -		       device_name, fs ? fs->name : "unknown");
+> +	  /* The argument is a device name: list all files at the root directory
+> +	     of the device. */
+> +	  path = (char *) "/";
+>  	}
+> -      else if (fs)
+> +      if (fs)
+>  	{
+>  	  (fs->dir) (dev, path, grub_mini_print_files, NULL);
+>  	  grub_xputs ("\n");
+> 
 > _______________________________________________
 > Grub-devel mailing list
 > Grub-devel@gnu.org
 > https://lists.gnu.org/mailman/listinfo/grub-devel
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.12 (GNU/Linux)
-Comment: Using GnuPG with Thunderbird - http://www.enigmail.net/
-
-iQEcBAEBAgAGBQJSljxPAAoJEFbRvtGxmFPElFEH/iXPsfZXrCnFJqWRYuZs9oJ+
-Kdinirl6CAPAgSGwt/ygQzO9OsPA6+MKG2jaAi/hREDYSp509FG1ZIKLm4R3Zqa7
-5WkSMBXELuoaJibSIFaQrNoiJ8C304sH1JBm95OiHQX7Kg/jDrtYGS89mIru2yd6
-LQyjIIYR1gZR0RndJ3zg8jc0hOgvJqZecC0ZGtEwNbaI3wak8FFB9bCmI5EFbk6d
-ovGiBp3BdSYhUFaEIe8FGnsjKKe2zl9vP6G20McramWctgayjMRTNnyRnHzRG6EY
-J1tdzYQcgI4qf3/mE4bd18I045NIJYr0evllhIYDjKpqP/zvG7Ebr6lmB/PaGWY=
-=nbH7
------END PGP SIGNATURE-----
-
-
---------------090900060108090805030505
-Content-Type: text/html; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-
-<html>
-  <head>
-    <meta content="text/html; charset=ISO-8859-1"
-      http-equiv="Content-Type">
-  </head>
-  <body bgcolor="#FFFFFF" text="#000000">
-    <br>
-    -----BEGIN PGP SIGNED MESSAGE-----<br>
-    Hash: SHA1<br>
-    <br>
-    On 11/27/2013 01:26 PM, Andrey Borzenkov wrote:<br>
-    <span style="white-space: pre;">&gt; ? Fri, 10 May 2013 14:18:42
-      +0200<br>
-      &gt; Vladimir '?-coder/phcoder' Serbinenko
-      <a class="moz-txt-link-rfc2396E" href="mailto:phcoder@gmail.com">&lt;phcoder@gmail.com&gt;</a> ?????:<br>
-      &gt;<br>
-      &gt;&gt; On 09.05.2013 20:32, Andrey Borzenkov wrote:<br>
-      &gt;&gt;<br>
-      &gt;&gt;&gt; I have MacBook (Pro?) 3.1 with OS/X 10.7. I installed
-      as second OS<br>
-      &gt;&gt;&gt; openSUSE 12.3 using EFI CD boot (worked just fine)
-      and x86_64-efi<br>
-      &gt;&gt;&gt; grub2. I had to manually bless grub on EFI partition
-      to actually boot<br>
-      &gt;&gt;&gt; it. os-prober also found installed OS/X and added to
-      boot menu.<br>
-      &gt;&gt;&gt;<br>
-      &gt;&gt;&gt; The problem is, both 32 and 64 menu options crash
-      during boot. Is it<br>
-      &gt;&gt;&gt; supposed to work in the first place? If yes, which
-      diagnostic I can<br>
-      &gt;&gt;&gt; collect to debug it further?<br>
-      &gt;&gt;<br>
-      &gt;&gt; I suppose that the bootargs structure may have changed.
-      I'll look into<br>
-      &gt;&gt; it, thank you for reporting.<br>
-      &gt;&gt;<br>
-      &gt;<br>
-      &gt; Any progress on it? This has been reported by multiple users.
-      If this<br>
-      &gt; does not have chance to be fixed in reasonable timeframe,
-      I'll rather<br>
-      &gt; look at directly chainloading of
-      /System/Library/CoreServices/boot.efi<br>
-      &gt; instead of using xnu.</span><br>
-    That's what I've always done. Apple's EFI implementation is
-    non-standard and sometimes different in each generation of its
-    computers. I just therefore always chainload; it is more foolproof
-    and works better than xnu anyway in my opinion.<br>
-    <span style="white-space: pre;">&gt;<br>
-      &gt;<br>
-      &gt;<br>
-      &gt; _______________________________________________<br>
-      &gt; Grub-devel mailing list<br>
-      &gt; <a class="moz-txt-link-abbreviated" href="mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br>
-      &gt; <a class="moz-txt-link-freetext" href="https://lists.gnu.org/mailman/listinfo/grub-devel">https://lists.gnu.org/mailman/listinfo/grub-devel</a></span><br>
-    <br>
-    -----BEGIN PGP SIGNATURE-----<br>
-    Version: GnuPG v1.4.12 (GNU/Linux)<br>
-    Comment: Using GnuPG with Thunderbird - <a class="moz-txt-link-freetext" href="http://www.enigmail.net/">http://www.enigmail.net/</a><br>
-    <br>
-    iQEcBAEBAgAGBQJSljxPAAoJEFbRvtGxmFPElFEH/iXPsfZXrCnFJqWRYuZs9oJ+<br>
-    Kdinirl6CAPAgSGwt/ygQzO9OsPA6+MKG2jaAi/hREDYSp509FG1ZIKLm4R3Zqa7<br>
-    5WkSMBXELuoaJibSIFaQrNoiJ8C304sH1JBm95OiHQX7Kg/jDrtYGS89mIru2yd6<br>
-    LQyjIIYR1gZR0RndJ3zg8jc0hOgvJqZecC0ZGtEwNbaI3wak8FFB9bCmI5EFbk6d<br>
-    ovGiBp3BdSYhUFaEIe8FGnsjKKe2zl9vP6G20McramWctgayjMRTNnyRnHzRG6EY<br>
-    J1tdzYQcgI4qf3/mE4bd18I045NIJYr0evllhIYDjKpqP/zvG7Ebr6lmB/PaGWY=<br>
-    =nbH7<br>
-    -----END PGP SIGNATURE-----<br>
-    <br>
-  </body>
-</html>
-
---------------090900060108090805030505--
 
