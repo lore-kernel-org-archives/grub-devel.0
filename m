@@ -1,54 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Vlk6X-0003ZA-Tw
-	for mharc-grub-devel@gnu.org; Wed, 27 Nov 2013 13:44:53 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:54490)
+	id 1VlkJR-0007D0-6M
+	for mharc-grub-devel@gnu.org; Wed, 27 Nov 2013 13:58:13 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:56747)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <sevenbitstech@gmail.com>) id 1Vlk6S-0003Yy-5t
-	for grub-devel@gnu.org; Wed, 27 Nov 2013 13:44:52 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1VlkJH-0007By-LV
+	for grub-devel@gnu.org; Wed, 27 Nov 2013 13:58:12 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <sevenbitstech@gmail.com>) id 1Vlk6N-0008WT-GX
-	for grub-devel@gnu.org; Wed, 27 Nov 2013 13:44:48 -0500
-Received: from mail-yh0-x230.google.com ([2607:f8b0:4002:c01::230]:39275)
+	(envelope-from <arvidjaar@gmail.com>) id 1VlkJ9-0003mT-3a
+	for grub-devel@gnu.org; Wed, 27 Nov 2013 13:58:03 -0500
+Received: from mail-lb0-x236.google.com ([2a00:1450:4010:c04::236]:37127)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <sevenbitstech@gmail.com>) id 1Vlk6N-0008WP-Ac
-	for grub-devel@gnu.org; Wed, 27 Nov 2013 13:44:43 -0500
-Received: by mail-yh0-f48.google.com with SMTP id f73so5283795yha.21
-	for <grub-devel@gnu.org>; Wed, 27 Nov 2013 10:44:42 -0800 (PST)
+	(envelope-from <arvidjaar@gmail.com>) id 1VlkJ8-0003mJ-S8
+	for grub-devel@gnu.org; Wed, 27 Nov 2013 13:57:55 -0500
+Received: by mail-lb0-f182.google.com with SMTP id u14so5556627lbd.41
+	for <grub-devel@gnu.org>; Wed, 27 Nov 2013 10:57:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type:content-transfer-encoding;
-	bh=hJZPwVej5r/ptzaAoCADETtxxisdTVXmw11MJj1uWUM=;
-	b=ooayvm7apb4j0wBHC038AhFJPfR32GtY97a+7A1EW4ebkcPmfm75izYZP4yQlOoCBl
-	vzGHzxGLEJ/UOLnx0LkE1kYSzvOMyTOsiEAb36iwJ7dnUb3PLwGZKOWPPZzwQW/Xvvrg
-	kcl6K57WyyJnnR+DbL4PVVoFCW3erzwSO+50/GjP7eWTUhPOl0rzFYQyPR4UmwEKF72u
-	9uqGmve2fRPJF95yYfTEnnYr51ZyezkCr6cKphDTDRzfRQWYnDoCXo5X+7pwInmTaFtY
-	MU1t73z597Pqy7aBlyu3AO82pQun9WPzm7Rr1F+xC6f+h6WwhX2GIZg3xwSGL3PpRgqo
-	ZiNw==
-X-Received: by 10.236.115.137 with SMTP id e9mr36843312yhh.39.1385577882812;
-	Wed, 27 Nov 2013 10:44:42 -0800 (PST)
-Received: from [10.0.0.14] (c-50-169-245-128.hsd1.nh.comcast.net.
-	[50.169.245.128])
-	by mx.google.com with ESMTPSA id u52sm91714810yhg.5.2013.11.27.10.44.42
-	for <grub-devel@gnu.org>
-	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Wed, 27 Nov 2013 10:44:42 -0800 (PST)
-Message-ID: <52963D99.5020902@gmail.com>
-Date: Wed, 27 Nov 2013 13:44:41 -0500
-From: SevenBits <sevenbitstech@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:24.0) Gecko/20100101 Thunderbird/24.1.1
-MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
+	h=date:from:to:subject:message-id:in-reply-to:references:mime-version
+	:content-type:content-transfer-encoding;
+	bh=SHkF5Gu7W1tRGoBfbT+d/KwwdQLod4xgurBDk+AP3p8=;
+	b=lxMwTDBLO7+yaVJr1xB2k0kGHka+F/vn3fwPSM9AkSe4m3X6H+PPL7MHSucIj4L/8/
+	GHP7xV13yGP72jHx3D9DCtjppvB1BTlKpBP0B7EVp4iANpUXH5VsMPhysbyXqYbwndyr
+	6Jad2ZGgG1dtj38SjE9Hy1W65yUTjxdbMYAG/gPnVvGoS7z5MlYeJHU10UJBO0TyESc8
+	6Qhxas/G4kehRNttBoS2UPTDf8U5Hcx5BB/iM8BK/R5XJb13IK99XnjZ1WPtclZ4x8qK
+	aH0LQI70qD93WtWEFD/6ckngtH13Egp3xM+i9FIKtNV+Ut+qsjhuGmJSnsSC0hLQJZUm
+	L9Kg==
+X-Received: by 10.112.155.198 with SMTP id vy6mr12203lbb.91.1385578673609;
+	Wed, 27 Nov 2013 10:57:53 -0800 (PST)
+Received: from opensuse.site (ppp91-76-170-113.pppoe.mtu-net.ru.
+	[91.76.170.113])
+	by mx.google.com with ESMTPSA id z3sm41219220lag.10.2013.11.27.10.57.52
+	for <grub-devel@gnu.org> (version=SSLv3 cipher=RC4-SHA bits=128/128);
+	Wed, 27 Nov 2013 10:57:52 -0800 (PST)
+Date: Wed, 27 Nov 2013 22:57:52 +0400
+From: Andrey Borzenkov <arvidjaar@gmail.com>
+To: grub-devel@gnu.org
 Subject: Re: PATCH: added GRUB command to get and set (U)EFI firmware variables
-References: <5293C281.4080601@gmail.com>	<CAEaD8JOM7tdyZToFAWem6WE7TTd5_q2o-0angiYSmVnokYWZrw@mail.gmail.com>	<5293C927.8080208@gmail.com>	<5293CA3A.7090702@gmail.com>
+Message-ID: <20131127225752.153b1495@opensuse.site>
+In-Reply-To: <52963D99.5020902@gmail.com>
+References: <5293C281.4080601@gmail.com>
+	<CAEaD8JOM7tdyZToFAWem6WE7TTd5_q2o-0angiYSmVnokYWZrw@mail.gmail.com>
+	<5293C927.8080208@gmail.com> <5293CA3A.7090702@gmail.com>
 	<5293CF1F.9070009@gmail.com> <5293E9B0.3090804@gmail.com>
-In-Reply-To: <5293E9B0.3090804@gmail.com>
-X-Enigmail-Version: 1.6
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+	<52963D99.5020902@gmail.com>
+X-Mailer: Claws Mail 3.9.2 (GTK+ 2.24.18; x86_64-suse-linux-gnu)
+Mime-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: base64
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2607:f8b0:4002:c01::230
+X-Received-From: 2a00:1450:4010:c04::236
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -61,239 +61,48 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 27 Nov 2013 18:44:53 -0000
+X-List-Received-Date: Wed, 27 Nov 2013 18:58:12 -0000
 
------BEGIN PGP SIGNED MESSAGE-----
-Hash: SHA1
-
-On 11/25/2013 07:22 PM, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
-> On 25.11.2013 23:28, SevenBits wrote:
->> 
->> On 11/25/2013 05:07 PM, Vladimir '?-coder/phcoder' Serbinenko
->> wrote:
->>> On 25.11.2013 23:03, SevenBits wrote:
->>>> 
->>>> Thanks for your quick reply.
->>>> 
->>>> I just have a couple of questions. How do you prefer I allow
->>>> the user to specify the vendor UUID? By typing it in via the
->>>> keyboard? And secondly, by saying it needs "readable aliases
->>>> for known types" do you mean that there should be a function
->>>> to set an integer, one to set a boolean, etc?
->>>> 
->>> I meant for UUIDs. E.g. one alias "efi" for shared space,
->>> "apple" for apple and so on.
->> So other than a generic variable UUID and Apple, are there others
->> that you think might be necessary? I can try and put in some
->> common ones but manufacturers may not disclose what their
->> specific UUIDs are.
->> 
-> I'd include a command to list variables (interactively). We would
-> pretty quickly collect most common UUIDs this way.
-
-So, I've got a command written to print out the system's firmware
-variables. Trouble is I'm not sure what the best way would be to print
-or otherwise display the UUIDs gathered so that we can collect them.
-
-Seeing as how I have an Apple computer as my only (U)EFI-enabled
-machine I won't have a large sample set to use anyway... unless of
-course you'd want to take the patch before it's feature complete so it
-could get the rounds and gather common UUIDs.
-
-Perhaps someone who has been with GRUB for awhile could advise me on
-what the best course of action is in situations like this.
-
->>> But type of variable is also an issue and there should be at
->>> least following available: hex - transform all in hex utf16 -
->>> decode utf16 into utf8 Probably more, didn't really look into
->>> issue
->> I see, okay, I'll add some in.
->> 
->>>> Regarding the patch format, I'll tidy that up and send a
->>>> proper one.
->>>> 
->>>> -- SevenBits
->>>> 
->>>> On 11/25/2013 04:41 PM, Vladimir 'phcoder' Serbinenko wrote:
->>>>> please resend as proper and not as reverse patch. Anotjer
->>>>> issie that
->> can be
->>>>> seen from description alone is that you don't allow to
->>>>> specify vendor
->>>> uuid.
->>>>> it would be needed and slso it needs readable aliases for
->>>>> known types On Nov 25, 2013 10:35 PM, "SevenBits"
->>>>> <sevenbitstech@gmail.com> wrote:
->>>> 
->>>>>> Hello everyone,
->>>>>> 
->>>>>> This patch adds two GRUB two commands to allow the user
->>>>>> to get and set the values of (U)EFI firmware variables.
->>>>>> When dealing with (U)EFI firmware with GRUB I decided
->>>>>> this would be a useful tool to have for both developers
->>>>>> and end-users.
->>>>>> 
->>>>>> The first command, setefivariable, takes two parameters:
->>>>>> the name
->> of the
->>>>>> variable to set and its value. The second,
->>>>>> getefivariable, also takes two parameters: the name of
->>>>>> the variable to retrieve and the name
->> of the
->>>>>> GRUB environment variable in which you want to store the
->>>>>> result. This can then be checked using GRUB's built in
->>>>>> 'if' statement and scripting capability to allow unique
->>>>>> booting capabilities based on whether, for example,
->>>>>> secure boot is enabled or the (U)EFI firmware is in
->>>>>> setup
->> mode.
->>>>>> 
->>>>>> Have a look and let me know what you think! The patch
->>>>>> follows.
->>>>>> 
->>>>>> -- SevenBits
->>>>>> 
->>>>>> diff --git a/grub/grub-core/Makefile.core.def 
->>>>>> b/grub-orig/grub-core/Makefile.core.def index
->>>>>> 177d6d6..5cd84b1 100644 ---
->>>>>> a/grub/grub-core/Makefile.core.def +++
->>>>>> b/grub-orig/grub-core/Makefile.core.def @@ -1004,13
->>>>>> +1004,6 @@ module = { };
->>>>>> 
->>>>>> module = { -  name = setvariable; -  common =
->>>>>> commands/efi/setvariable.c; -  enable = i386_efi; -
->>>>>> enable = x86_64_efi; -}; - -module = { name = pcidump; 
->>>>>> common = commands/pcidump.c; enable = pci; diff --git
->>>>>> a/grub/grub-core/commands/efi/setvariable.c 
->>>>>> b/grub/grub-core/commands/efi/setvariable.c deleted file
->>>>>> mode 100644 index b0d0967..0000000 ---
->>>>>> a/grub/grub-core/commands/efi/setvariable.c +++
->>>>>> /dev/null @@ -1,96 +0,0 @@ -/* setvariable.c - get and
->>>>>> set efi firmware variables */ -/* - *  GRUB  --  GRand
->>>>>> Unified Bootloader - *  Copyright (C) 2013  Free Software
->>>>>> Foundation, Inc. - * - *  GRUB is free software: you can
->>>>>> redistribute it and/or modify - *  it under the terms of
->>>>>> the GNU General Public License as
->> published by
->>>>>> - *  the Free Software Foundation, either version 3 of
->>>>>> the License, or - *  (at your option) any later version. 
->>>>>> - * - *  GRUB is distributed in the hope that it will be
->>>>>> useful, - *  but WITHOUT ANY WARRANTY; without even the
->>>>>> implied warranty of - *  MERCHANTABILITY or FITNESS FOR A
->>>>>> PARTICULAR PURPOSE.  See the - *  GNU General Public
->>>>>> License for more details. - * - *  You should have
->>>>>> received a copy of the GNU General Public License - *
->>>>>> along with GRUB.  If not, see
->>>>>> <http://www.gnu.org/licenses/>. - */ - -#include
->>>>>> <grub/env.h> -#include <grub/dl.h> -#include
->>>>>> <grub/misc.h> -#include <grub/file.h> -#include
->>>>>> <grub/efi/efi.h> -#include <grub/pci.h> -#include
->>>>>> <grub/command.h> -#include <grub/i18n.h> - 
->>>>>> -GRUB_MOD_LICENSE ("GPLv3+"); - -static grub_err_t 
->>>>>> -grub_cmd_setefivariable (grub_command_t cmd
->>>>>> __attribute__ ((unused)), -           int argc, char
->>>>>> *argv[]) -{ -    grub_efi_guid_t global =
->>>>>> GRUB_EFI_GLOBAL_VARIABLE_GUID; -    if (argc == 0) -
->>>>>> return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("efi
->>>>>> variable
->> name
->>>>>> expected")); -    else if (argc == 1) -        return
->>>>>> grub_error (GRUB_ERR_BAD_ARGUMENT, N_("efi variable
->> name
->>>>>> value expected")); - -    grub_err_t status; -
->>>>>> grub_size_t arg_size = (grub_strlen(argv[1]) + 1) *
->>>>>> sizeof(char); - -    status = grub_efi_set_variable
->>>>>> (argv[0], &global, argv[1],
->>>> arg_size);
->>>>>> -    if (status != GRUB_ERR_NONE) -    { -
->>>>>> grub_printf ("couldn't set efi variable"); -
->>>>>> return status; -    } -    return 0; -} - -static
->>>>>> grub_err_t -grub_cmd_getefivariable (grub_command_t cmd
->>>>>> __attribute__ ((unused)), -                 int argc,
->>>>>> char *argv[]) -{ -    grub_efi_guid_t global =
->>>>>> GRUB_EFI_GLOBAL_VARIABLE_GUID; -    if (argc == 0) -
->>>>>> return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("efi
->>>>>> variable
->> name
->>>>>> expected")); -    else if (argc == 1) -        return
->>>>>> grub_error (GRUB_ERR_BAD_ARGUMENT, N_("efi variable
->> name
->>>>>> value expected")); - -    grub_size_t var_size; -
->>>>>> grub_err_t status; -    char *value =
->>>>>> (char*)grub_efi_get_variable (argv[0], &global, 
->>>>>> &var_size); -    status = grub_env_set (argv[1], value); 
->>>>>> -    if (status != GRUB_ERR_NONE) -    { -
->>>>>> grub_printf ("couldn't set environment variable"); -
->>>>>> return status; -    } -    return 0; -} - -static
->>>>>> grub_command_t cmd_setefivariable, cmd_getefivariable; - 
->>>>>> -GRUB_MOD_INIT(loadbios) -{ -  cmd_setefivariable =
->>>>>> grub_register_command ("setefivariable", 
->>>>>> grub_cmd_setefivariable, -                    N_("NAME
->>>>>> VALUE"), -                    N_("Set an EFI firmware
->>>>>> variable " -                          "which can be
->>>>>> stored and retrieved " -                          "from
->>>>>> between sessions.")); - -  cmd_getefivariable =
->>>>>> grub_register_command ("getefivariable", 
->>>>>> grub_cmd_getefivariable, -                    N_("NAME
->>>>>> ENV_VARIABLE"), -                    N_("Gets an EFI
->>>>>> firmware variable " -                          "and
->>>>>> stores it as a GRUB environment " -
->>>>>> "variable named ENV_VARIABLE.")); -} - 
->>>>>> -GRUB_MOD_FINI(loadbios) -{ -  grub_unregister_command
->>>>>> (cmd_setefivariable); -  grub_unregister_command
->>>>>> (cmd_getefivariable); -}
->>>>>> 
->>>>>> _______________________________________________ 
->>>>>> Grub-devel mailing list Grub-devel@gnu.org 
->>>>>> https://lists.gnu.org/mailman/listinfo/grub-devel
->>>>>> 
->>>> 
->>>> 
->>>> 
->>>>> _______________________________________________ Grub-devel
->>>>> mailing list Grub-devel@gnu.org 
->>>>> https://lists.gnu.org/mailman/listinfo/grub-devel
->>>> 
->>>> 
->>>> 
->>>> 
->>>> _______________________________________________ Grub-devel
->>>> mailing list Grub-devel@gnu.org 
->>>> https://lists.gnu.org/mailman/listinfo/grub-devel
->>>> 
->> 
->> 
->> 
->> 
->>> _______________________________________________ Grub-devel
->>> mailing list Grub-devel@gnu.org 
->>> https://lists.gnu.org/mailman/listinfo/grub-devel
->> 
->> 
->> 
->> 
->> _______________________________________________ Grub-devel
->> mailing list Grub-devel@gnu.org 
->> https://lists.gnu.org/mailman/listinfo/grub-devel
->> 
-> 
-> 
-> 
-> 
-> _______________________________________________ Grub-devel mailing
-> list Grub-devel@gnu.org 
-> https://lists.gnu.org/mailman/listinfo/grub-devel
-> 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.12 (GNU/Linux)
-Comment: Using GnuPG with Thunderbird - http://www.enigmail.net/
-
-iQEcBAEBAgAGBQJSlj2ZAAoJEFbRvtGxmFPEwKMH/2ZaeqmlH+0QPaWj0cGMyAuV
-45z4GLWjFyUnXxFPMnk2aZzSo4WDJJapfJQOazB4rXmu/CpqtnyGNuCRFZitCs70
-lw64HpKkAbBhVdQmMY1o0O2uC74WRP7XuGoYai7vMaHAA3VBqMlk2EHfB1FBgHae
-LQf8NMyvzjvBFHmMf79axn4zZKXQJ7bBjqDP2eO7OuEjp/SKMXxOd55S9O+hzw7d
-uy3HKAayWLYC9F/66Wm4oj8hScXc14Si8vW+pwUic9nmTPSXo6gMyDbjPwZYuXaQ
-8zNA1ZjikyNY3Nc22MsmqXr0sHPws9xenUdJDXhWcIk9l/LHXKBRBbycMd9RcvY=
-=W2Lz
------END PGP SIGNATURE-----
+LS0tLS1CRUdJTiBQR1AgU0lHTkVEIE1FU1NBR0UtLS0tLQ0KSGFzaDogU0hBMQ0KDQrQkiBXZWQs
+IDI3IE5vdiAyMDEzIDEzOjQ0OjQxIC0wNTAwDQpTZXZlbkJpdHMgPHNldmVuYml0c3RlY2hAZ21h
+aWwuY29tPiDQv9C40YjQtdGCOg0KDQo+IC0tLS0tQkVHSU4gUEdQIFNJR05FRCBNRVNTQUdFLS0t
+LS0NCj4gSGFzaDogU0hBMQ0KPiANCj4gT24gMTEvMjUvMjAxMyAwNzoyMiBQTSwgVmxhZGltaXIg
+J8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28gd3JvdGU6DQo+ID4gT24gMjUuMTEuMjAxMyAy
+MzoyOCwgU2V2ZW5CaXRzIHdyb3RlOg0KPiA+PiANCj4gPj4gT24gMTEvMjUvMjAxMyAwNTowNyBQ
+TSwgVmxhZGltaXIgJz8tY29kZXIvcGhjb2RlcicgU2VyYmluZW5rbw0KPiA+PiB3cm90ZToNCj4g
+Pj4+IE9uIDI1LjExLjIwMTMgMjM6MDMsIFNldmVuQml0cyB3cm90ZToNCj4gPj4+PiANCj4gPj4+
+PiBUaGFua3MgZm9yIHlvdXIgcXVpY2sgcmVwbHkuDQo+ID4+Pj4gDQo+ID4+Pj4gSSBqdXN0IGhh
+dmUgYSBjb3VwbGUgb2YgcXVlc3Rpb25zLiBIb3cgZG8geW91IHByZWZlciBJIGFsbG93DQo+ID4+
+Pj4gdGhlIHVzZXIgdG8gc3BlY2lmeSB0aGUgdmVuZG9yIFVVSUQ/IEJ5IHR5cGluZyBpdCBpbiB2
+aWEgdGhlDQo+ID4+Pj4ga2V5Ym9hcmQ/IEFuZCBzZWNvbmRseSwgYnkgc2F5aW5nIGl0IG5lZWRz
+ICJyZWFkYWJsZSBhbGlhc2VzDQo+ID4+Pj4gZm9yIGtub3duIHR5cGVzIiBkbyB5b3UgbWVhbiB0
+aGF0IHRoZXJlIHNob3VsZCBiZSBhIGZ1bmN0aW9uDQo+ID4+Pj4gdG8gc2V0IGFuIGludGVnZXIs
+IG9uZSB0byBzZXQgYSBib29sZWFuLCBldGM/DQo+ID4+Pj4gDQo+ID4+PiBJIG1lYW50IGZvciBV
+VUlEcy4gRS5nLiBvbmUgYWxpYXMgImVmaSIgZm9yIHNoYXJlZCBzcGFjZSwNCj4gPj4+ICJhcHBs
+ZSIgZm9yIGFwcGxlIGFuZCBzbyBvbi4NCj4gPj4gU28gb3RoZXIgdGhhbiBhIGdlbmVyaWMgdmFy
+aWFibGUgVVVJRCBhbmQgQXBwbGUsIGFyZSB0aGVyZSBvdGhlcnMNCj4gPj4gdGhhdCB5b3UgdGhp
+bmsgbWlnaHQgYmUgbmVjZXNzYXJ5PyBJIGNhbiB0cnkgYW5kIHB1dCBpbiBzb21lDQo+ID4+IGNv
+bW1vbiBvbmVzIGJ1dCBtYW51ZmFjdHVyZXJzIG1heSBub3QgZGlzY2xvc2Ugd2hhdCB0aGVpcg0K
+PiA+PiBzcGVjaWZpYyBVVUlEcyBhcmUuDQo+ID4+IA0KPiA+IEknZCBpbmNsdWRlIGEgY29tbWFu
+ZCB0byBsaXN0IHZhcmlhYmxlcyAoaW50ZXJhY3RpdmVseSkuIFdlIHdvdWxkDQo+ID4gcHJldHR5
+IHF1aWNrbHkgY29sbGVjdCBtb3N0IGNvbW1vbiBVVUlEcyB0aGlzIHdheS4NCj4gDQo+IFNvLCBJ
+J3ZlIGdvdCBhIGNvbW1hbmQgd3JpdHRlbiB0byBwcmludCBvdXQgdGhlIHN5c3RlbSdzIGZpcm13
+YXJlDQo+IHZhcmlhYmxlcy4gVHJvdWJsZSBpcyBJJ20gbm90IHN1cmUgd2hhdCB0aGUgYmVzdCB3
+YXkgd291bGQgYmUgdG8gcHJpbnQNCj4gb3Igb3RoZXJ3aXNlIGRpc3BsYXkgdGhlIFVVSURzIGdh
+dGhlcmVkIHNvIHRoYXQgd2UgY2FuIGNvbGxlY3QgdGhlbS4NCj4gDQoNCkkgdGhpbmsgaXQgaXMg
+cmF0aGVyIHByZW1hdHVyZSBhdCB0aGlzIHBvaW50LiBXaGF0IGlzIG5lZWRlZCBmaXJzdCBpcw0K
+c2FuZSBmcmFtZXdvcmsgZm9yIGhhbmRsaW5nIEVGSSB2YXJpYWJsZXMsIHdoaWNoIG1lYW5zIC0g
+aGFuZGxpbmcgR1VJRCwNCm9wdGlvbnMgKGR1cmluZyBzZXQgb3IgYXMgZmlsdGVyIGluIGxpc3Rp
+bmcgdmFyaWFibGVzKSBhbmQgY29udmVyc2lvbiBvZg0KYXJiaXRyYXJ5IGJpbmFyeSBkYXRhIGZy
+b20vdG8gZXh0ZXJuYWwgcHJpbnRhYmxlIHJlcHJlc2VudGF0aW9uLg0KDQo+IA0KPiA+Pj4gQnV0
+IHR5cGUgb2YgdmFyaWFibGUgaXMgYWxzbyBhbiBpc3N1ZSBhbmQgdGhlcmUgc2hvdWxkIGJlIGF0
+DQo+ID4+PiBsZWFzdCBmb2xsb3dpbmcgYXZhaWxhYmxlOiBoZXggLSB0cmFuc2Zvcm0gYWxsIGlu
+IGhleCB1dGYxNiAtDQo+ID4+PiBkZWNvZGUgdXRmMTYgaW50byB1dGY4IFByb2JhYmx5IG1vcmUs
+IGRpZG4ndCByZWFsbHkgbG9vayBpbnRvDQo+ID4+PiBpc3N1ZQ0KPiA+PiBJIHNlZSwgb2theSwg
+SSdsbCBhZGQgc29tZSBpbi4NCj4gPj4NCg0KDQpZZXMsIHBsZWFzZS4gQWRkaW5nIGFsaWFzZXMg
+Zm9yIEdVSUQgY2FuIGFsd2F5cyBjb21lIGxhdGVyIGFuZCBpcyBub3QNCnJlYWxseSB0aGF0IGlt
+cG9ydGFudC4NCi0tLS0tQkVHSU4gUEdQIFNJR05BVFVSRS0tLS0tDQpWZXJzaW9uOiBHbnVQRyB2
+Mi4wLjE5IChHTlUvTGludXgpDQoNCmlFWUVBUkVDQUFZRkFsS1dRTEFBQ2drUVI2TE11dHBkOTR5
+TVpnQ2cwdlY4WVdzZ1dQU0RLK1pjbzluWlZmcUkNCkViQUFvS0NvODh5UE9wRDBJbERuL0VpWFox
+aG5UN1JZDQo9WFVWKw0KLS0tLS1FTkQgUEdQIFNJR05BVFVSRS0tLS0tDQo=
 
