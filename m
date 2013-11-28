@@ -1,59 +1,53 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Vm1JK-0005TI-71
-	for mharc-grub-devel@gnu.org; Thu, 28 Nov 2013 08:07:14 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:42661)
+	id 1Vm1dM-0002HN-4P
+	for mharc-grub-devel@gnu.org; Thu, 28 Nov 2013 08:27:56 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:46253)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <fabio.fantoni@m2r.biz>) id 1Vm1JC-0005Sf-Nl
-	for grub-devel@gnu.org; Thu, 28 Nov 2013 08:07:12 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1Vm1dE-0002Gc-LM
+	for grub-devel@gnu.org; Thu, 28 Nov 2013 08:27:54 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <fabio.fantoni@m2r.biz>) id 1Vm1J6-0005Wr-Ii
-	for grub-devel@gnu.org; Thu, 28 Nov 2013 08:07:06 -0500
-Received: from mail-wg0-f54.google.com ([74.125.82.54]:55357)
+	(envelope-from <arvidjaar@gmail.com>) id 1Vm1d9-0003MZ-3v
+	for grub-devel@gnu.org; Thu, 28 Nov 2013 08:27:48 -0500
+Received: from mail-la0-x234.google.com ([2a00:1450:4010:c03::234]:51198)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <fabio.fantoni@m2r.biz>) id 1Vm1J6-0005Wg-AD
-	for grub-devel@gnu.org; Thu, 28 Nov 2013 08:07:00 -0500
-Received: by mail-wg0-f54.google.com with SMTP id n12so7102306wgh.33
-	for <grub-devel@gnu.org>; Thu, 28 Nov 2013 05:06:59 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20130820;
-	h=x-gm-message-state:message-id:date:from:user-agent:mime-version:to
-	:cc:subject:references:in-reply-to:content-type
-	:content-transfer-encoding;
-	bh=3Q13btJ0IVDWZXkFPcezavwz15tYYsI+O69XBCL95js=;
-	b=IdQ9ZorOYBM2sWS+uhy1TS8SR+IW16ZpmnWBswJb6bKhINnep7NQKnJqLykdr7E1Zy
-	NgbXhfmzOEwmifeppVnq5J407b6rtc+S/OF5coL8p4m99wSc9a4baNXOGzxaoL+iuovv
-	B4aNWpvnun1fOovBifiCC8Sfa0B3vSm0LCPkjMywrzYU4o7527V9J9dpDcEX+7Zr1BBx
-	mdLqymVcP1D+wzXVAUWV1MC2maU0WhMQ4F6u8v/6p7HkFPzCEoxyUKqhx5sP7k1V+AFE
-	VBvyzaP/FE9gX7XNf0BStQyG/7C0wPYacKXlSRjRWLyLYXVMmNCjxjfOmoTng2apN2Gj
-	gdHw==
-X-Gm-Message-State: ALoCoQn8iiudjflbAl2bSavUcrnnGXQneC383cqR34ru85SGIpy3u8GVCrPqAILkoHG1Nb0Ji0ea
-X-Received: by 10.181.5.40 with SMTP id cj8mr2448686wid.18.1385644019000;
-	Thu, 28 Nov 2013 05:06:59 -0800 (PST)
-Received: from [192.168.1.26] (ip-73-126.sn2.eutelia.it. [83.211.73.126])
-	by mx.google.com with ESMTPSA id
-	je17sm81181639wic.4.2013.11.28.05.06.56 for <multiple recipients>
-	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Thu, 28 Nov 2013 05:06:57 -0800 (PST)
-Message-ID: <52973FF8.7040502@m2r.biz>
-Date: Thu, 28 Nov 2013 14:07:04 +0100
-From: Fabio Fantoni <fabio.fantoni@m2r.biz>
-User-Agent: Mozilla/5.0 (Windows NT 6.1; WOW64;
-	rv:24.0) Gecko/20100101 Thunderbird/24.1.1
-MIME-Version: 1.0
-To: Andrey Borzenkov <arvidjaar@gmail.com>
-Subject: Re: [Xen-devel] pvgrub2 is merged
-References: <527EA084.6000706@gmail.com>	<20131110084753.540b0107@opensuse.site>	<alpine.DEB.2.00.1311131848160.27356@procyon.dur.ac.uk>	<5283DD8F.5080103@gmail.com>	<alpine.DEB.2.00.1311141213350.11266@procyon.dur.ac.uk>	<alpine.DEB.2.00.1311141657530.28334@procyon.dur.ac.uk>	<52850918.1040406@gmail.com>	<alpine.DEB.2.00.1311141835430.28334@procyon.dur.ac.uk>	<52851D28.1090905@gmail.com>	<52851D77.6060203@gmail.com>	<alpine.DEB.2.00.1311142058000.23922@procyon.dur.ac.uk>	<5285440B.2040301@gmail.com>	<5293733B.3090604@m2r.biz>	<alpine.DEB.2.00.1311251913210.16022@procyon.dur.ac.uk>	<5294E157.90708@m2r.biz>	<20131126221221.3fe316e3@opensuse.site>	<5295D867.9050306@m2r.biz>	<5295DCA0.2010805@gmail.com>	<529616EA.4000504@m2r.biz>	<529617B7.2020507@gmail.com>	<52961CD5.1040009@m2r.biz>
-	<20131127213552.3120f5e5@opensuse.site>
-In-Reply-To: <20131127213552.3120f5e5@opensuse.site>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+	(envelope-from <arvidjaar@gmail.com>) id 1Vm1d8-0003MN-MI
+	for grub-devel@gnu.org; Thu, 28 Nov 2013 08:27:43 -0500
+Received: by mail-la0-f52.google.com with SMTP id y1so4218746lam.11
+	for <grub-devel@gnu.org>; Thu, 28 Nov 2013 05:27:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=date:from:to:cc:subject:message-id:in-reply-to:references
+	:mime-version:content-type:content-transfer-encoding;
+	bh=yo68sTeSif1uW/gdSPSHXt8CyhuAMiUkiZiMFSZjZjs=;
+	b=Q1NcYyYI0usHHgs6qq5I4WM0Pb2wlt98Do7J2F/HgwPyp/zENtKpw4mwpBVAPVSH+w
+	xB8DIOjD3Kn8Sd9u5fVHqdl+EDnHRW9RuI2k9oadtxoitqADLsNzG3VbtJ901pwXjEeZ
+	TyaCo2fIcKeidfb/jFz0WZmLqRsgNeG/ovTNbQMBhVT+ZrY1wBYkDCv70n1cok4z7wrB
+	DdYJNSNSDKp5ojtiECDKWFbAhnEpW0XYjw/+TOUhA6GwfxmnmotYaSe28K5s1oEtRsZK
+	gER9RAKe4Swpll5Zk4WejIGKJd/c9FR1hqjDjoeDMt/MoPenGengEMvajJJ0SFJ8VnAF
+	sXTA==
+X-Received: by 10.152.21.74 with SMTP id t10mr75784lae.65.1385645261404;
+	Thu, 28 Nov 2013 05:27:41 -0800 (PST)
+Received: from opensuse.site (ppp91-76-170-113.pppoe.mtu-net.ru.
+	[91.76.170.113]) by mx.google.com with ESMTPSA id
+	sd11sm58792251lab.2.2013.11.28.05.27.40 for <multiple recipients>
+	(version=SSLv3 cipher=RC4-SHA bits=128/128);
+	Thu, 28 Nov 2013 05:27:40 -0800 (PST)
+Date: Thu, 28 Nov 2013 17:27:38 +0400
+From: Andrey Borzenkov <arvidjaar@gmail.com>
+To: grub-devel@gnu.org
+Subject: Re: [PATCH 2/2] ls core command: handle listing of the root directory
+Message-ID: <20131128172738.3ce52427@opensuse.site>
+In-Reply-To: <CAEaD8JPUUKooY2H2E1Z3YzEiAyJsQHHF8L9qZmb2dsD65+B5Mg@mail.gmail.com>
+References: <518F74AA.6090907@gmail.com> <518F7544.5020202@gmail.com>
+	<51975749.6030501@gmail.com> <51AB5B37.5050707@gmail.com>
+	<20131127224154.7e2eb2a1@opensuse.site>
+	<CAEaD8JPUUKooY2H2E1Z3YzEiAyJsQHHF8L9qZmb2dsD65+B5Mg@mail.gmail.com>
+X-Mailer: Claws Mail 3.9.2 (GTK+ 2.24.18; x86_64-suse-linux-gnu)
+Mime-Version: 1.0
+Content-Type: text/plain; charset=KOI8-R
 Content-Transfer-Encoding: 8bit
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-	[fuzzy]
-X-Received-From: 74.125.82.54
-Cc: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>, M A Young <m.a.young@durham.ac.uk>,
-	"xen-devel@lists.xen.org" <xen-devel@lists.xen.org>,
-	The development of GNU GRUB <grub-devel@gnu.org>
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2a00:1450:4010:c03::234
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -66,98 +60,125 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 28 Nov 2013 13:07:12 -0000
+X-List-Received-Date: Thu, 28 Nov 2013 13:27:54 -0000
 
-Il 27/11/2013 18:35, Andrey Borzenkov ha scritto:
-> п▓ Wed, 27 Nov 2013 17:24:53 +0100
-> Fabio Fantoni <fabio.fantoni@m2r.biz> п©п╦я┬п╣я┌:
->
->> Il 27/11/2013 17:03, Vladimir 'о├-coder/phcoder' Serbinenko ha scritto:
->>> On 27.11.2013 16:59, Fabio Fantoni wrote:
->>>> Il 27/11/2013 12:50, Vladimir 'о├-coder/phcoder' Serbinenko ha scritto:
->>>>> That pretty much explains what happened: you don't have any
->>>>> /boot/grub2/grub.cfg and when looking for /boot/grub/grub.cfg GRUB found
->>>>> its own memdisk and fell into recursion. I'm not sure what should be the
->>>>> proper way to solve this recursion.
-> Yes, it was a bit naive on my side. Recursion in principle can be
-> stopped by using global variable, but search is limited to the first
-> match only anyway, so I guess it is not worth it.
->
->>>> Anyone know how to exclude memdisk from the search please?
-> Please look in grub2 sources at docs/osdetect.cfg. It implements
-> advanced run-time detection of possible bootable files from
-> various operating systems. It boils down to loop across all devices,
-> and of course you can either limit device names (like looking for hd*
-> only) or explicitly exclude known ones (like memdisk).
->
->> Is it possible to specify a different default grub.cfg path (different
->> from all other distributions) changing this command:
->> ./grub-mkstandalone --grub-mkimage=./grub-mkimage -o pvgrub2.xen -O
->> x86_64-xen -d grub-core/ boot/grub/grub.cfg
->> Is it hardcoded as /boot/grub/grub.cfg for grub memdisk or can be set?
->>
-> Not really. Currently the situation is
->
-> - grub-mkstandalone hardcodes $prefix as (memdisk)/boot/grub
-> - after launch grub unconditionally starts "normal" module if at all
->    possible
-> - normal module always tries to load and execute $prefix/grub.cfg if no
->    explicit configuration file name is given as argument
->
-> But I think that using osdetect.cfg or something based on this idea
-> won't require changing defaults at all.
+В Thu, 28 Nov 2013 07:31:54 +0100
+"Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com> пишет:
 
-Thanks for your reply.
+> this very confusing with 2 opposite patches in same mail. I don't have my
+> keys here. Feel free to commit documentation patch. If you commit on
+> Francesco's behalf don't forget --author
 
-I did this script that is working about finding and include the grub.cfg 
-of pv domUs with many cases:
+Done.
 
-cat > boot/grub/grub.cfg <<EOF
-insmod lvm
-insmod ext2
-insmod part_msdos
-insmod part_gpt
-insmod btrfs
+> On Nov 27, 2013 7:42 PM, "Andrey Borzenkov" <arvidjaar@gmail.com> wrote:
+> 
+> > What about this patch? Looks correct to me and reflects actual behavior.
+> >
+> >
+> > В Sun, 02 Jun 2013 16:48:23 +0200
+> > Francesco Lavra <francescolavra.fl@gmail.com> пишет:
+> >
+> > > On 05/18/2013 12:26 PM, Francesco Lavra wrote:
+> > > > On 05/12/2013 12:56 PM, Francesco Lavra wrote:
+> > > >> Currently, listing of the root directory of a device with the command:
+> > > >> ls (device_name)
+> > > >> requires the underlying filesystem driver to handle an empty path
+> > > >> string as if it was the root directory path "/". This introduces
+> > > >> duplicated code across the different filesystem drivers. If a given
+> > > >> filesystem driver does not implement special handling of the empty
+> > > >> path string, the above command gives "error: invalid file name `'."
+> > > >> This error happens for instance with the ext4 filesystem.
+> > > >> The best place to handle correctly the empty path string and transform
+> > > >> it in "/" is the function grub_core_cmd_ls(), so that handling from
+> > > >> each filesystem driver is not required anymore.
+> > > >
+> > > > After revision 5010, issuing the ls command with a device name as
+> > > > parameter gives a response such as:
+> > > > (device_name): Filesystem is <filesystem name>.
+> > > > But grub.texi says:
+> > > > "
+> > > > @deffn Command ls [arg @dots{}]
+> > > > List devices or files.
+> > > >
+> > > > With no arguments, print all devices known to GRUB.
+> > > >
+> > > > If the argument is a device name enclosed in parentheses (@pxref{Device
+> > > > syntax}), then list all files at the root directory of that device.
+> > > >
+> > > > If the argument is a directory given as an absolute file name
+> > (@pxref{File
+> > > > name syntax}), then list the contents of that directory.
+> > > > @end deffn
+> > > > "
+> > > >
+> > > > Which is the correct behavior?
+> > >
+> > > Depending on the answer to the above question, you might want to
+> > > consider applying one of the two patches below, as you see fit.
+> > >
+> > > Regards,
+> > > Francesco
+> > >
+> > > 2013-06-02  Francesco Lavra  <francescolavra.fl@gmail.com>
+> > >
+> > >       * docs/grub.texi (ls): Fix command description in case of a device
+> > name
+> > >       passed as argument.
+> > >
+> > > === modified file 'docs/grub.texi'
+> > > --- docs/grub.texi    2013-05-11 05:23:26 +0000
+> > > +++ docs/grub.texi    2013-06-02 14:35:24 +0000
+> > > @@ -4049,7 +4049,7 @@
+> > >  With no arguments, print all devices known to GRUB.
+> > >
+> > >  If the argument is a device name enclosed in parentheses (@pxref{Device
+> > > -syntax}), then list all files at the root directory of that device.
+> > > +syntax}), then print the name of the filesystem of that device.
+> > >
+> > >  If the argument is a directory given as an absolute file name
+> > (@pxref{File
+> > >  name syntax}), then list the contents of that directory.
+> > >
+> > >
+> > > 2013-06-02  Francesco Lavra  <francescolavra.fl@gmail.com>
+> > >
+> > >       * grub-core/kern/corecmd.c (grub_core_cmd_ls): Fix listing of root
+> > >       directory contents.
+> > >
+> > > === modified file 'grub-core/kern/corecmd.c'
+> > > --- grub-core/kern/corecmd.c  2013-06-02 14:23:14 +0000
+> > > +++ grub-core/kern/corecmd.c  2013-06-02 14:28:24 +0000
+> > > @@ -147,13 +147,11 @@
+> > >
+> > >        if (! *path)
+> > >       {
+> > > -       if (grub_errno == GRUB_ERR_UNKNOWN_FS)
+> > > -         grub_errno = GRUB_ERR_NONE;
+> > > -
+> > > -       grub_printf ("(%s): Filesystem is %s.\n",
+> > > -                    device_name, fs ? fs->name : "unknown");
+> > > +       /* The argument is a device name: list all files at the root
+> > directory
+> > > +          of the device. */
+> > > +       path = (char *) "/";
+> > >       }
+> > > -      else if (fs)
+> > > +      if (fs)
+> > >       {
+> > >         (fs->dir) (dev, path, grub_mini_print_files, NULL);
+> > >         grub_xputs ("\n");
+> > >
+> > > _______________________________________________
+> > > Grub-devel mailing list
+> > > Grub-devel@gnu.org
+> > > https://lists.gnu.org/mailman/listinfo/grub-devel
+> >
+> >
+> > _______________________________________________
+> > Grub-devel mailing list
+> > Grub-devel@gnu.org
+> > https://lists.gnu.org/mailman/listinfo/grub-devel
+> >
 
-insmod regexp
-for dev in (*); do
-     # $device: parenthesis removed from $dev
-     regexp -s device '\((.*)\)' $dev
-     set root=$device
-     for file in /boot/vmlinuz-* /boot/linux-*; do
-         if test -f $file; then
-             set saved_root=$root
-         fi
-     done
-done
-set root=$saved_root
-
-if test -f /boot/grub2/grub.cfg ; then
-     configfile /boot/grub2/grub.cfg
-elif test -f /boot/grub/grub.cfg ; then
-     configfile /boot/grub/grub.cfg
-fi
-EOF
-
-@xen developer: Are there other modules to insert for other partitions 
-or file systems, other grub cfg path for other distributions or other 
-kernel type to search that support xen pv domUs?
-I think is good do and post complete pvgrub2 cfg that support all pv domUs.
-
-@xen and grub developer: I'm still unable to boot any entry of Sid pv 
-domU using official kernel:
-xl -vvv create -c /etc/xen/sid.cfg
-...
-Caricamento Linux 3.11-1-amd64...
-Caricamento ramdisk iniziale...
-xc: debug: hypercall buffer: total allocations:247 total releases:247
-xc: debug: hypercall buffer: current allocations:0 maximum allocations:4
-xc: debug: hypercall buffer: cache current size:4
-xc: debug: hypercall buffer: cache hits:236 misses:4 toobig:7
-
-Any ideas?
-
-If you need more tests/informations tell me and I'll post them.
-
-Thanks for any reply.
 
