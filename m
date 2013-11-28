@@ -1,41 +1,42 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VlojD-0006ts-IN
-	for mharc-grub-devel@gnu.org; Wed, 27 Nov 2013 18:41:07 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:38286)
+	id 1VlrNz-0007zN-7q
+	for mharc-grub-devel@gnu.org; Wed, 27 Nov 2013 21:31:23 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:34187)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <cjwatson@ubuntu.com>) id 1VlojA-0006sT-3w
-	for grub-devel@gnu.org; Wed, 27 Nov 2013 18:41:06 -0500
+	(envelope-from <cjwatson@ubuntu.com>) id 1VlrNv-0007th-1j
+	for grub-devel@gnu.org; Wed, 27 Nov 2013 21:31:21 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <cjwatson@ubuntu.com>) id 1Vloj8-0006hf-4l
-	for grub-devel@gnu.org; Wed, 27 Nov 2013 18:41:04 -0500
-Received: from v6.chiark.greenend.org.uk ([2001:ba8:1e3::]:43684
+	(envelope-from <cjwatson@ubuntu.com>) id 1VlrNt-0000iP-9G
+	for grub-devel@gnu.org; Wed, 27 Nov 2013 21:31:19 -0500
+Received: from v6.chiark.greenend.org.uk ([2001:ba8:1e3::]:48811
 	helo=chiark.greenend.org.uk) by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <cjwatson@ubuntu.com>) id 1Vloj7-0006h3-Oc
-	for grub-devel@gnu.org; Wed, 27 Nov 2013 18:41:02 -0500
+	(envelope-from <cjwatson@ubuntu.com>) id 1VlrNs-0000hU-Sr
+	for grub-devel@gnu.org; Wed, 27 Nov 2013 21:31:17 -0500
 Received: from [172.20.153.9] (helo=riva.pelham.vpn.ucam.org)
 	by chiark.greenend.org.uk (Debian Exim 4.72 #1) with esmtps
-	(return-path cjwatson@ubuntu.com) id 1Vloj6-0007aZ-0k
-	for grub-devel@gnu.org; Wed, 27 Nov 2013 23:41:00 +0000
+	(return-path cjwatson@ubuntu.com) id 1VlrNr-00039Y-E9
+	for grub-devel@gnu.org; Thu, 28 Nov 2013 02:31:15 +0000
 Received: from ns1.pelham.vpn.ucam.org ([172.20.153.2] helo=riva.ucam.org)
 	by riva.pelham.vpn.ucam.org with esmtps
 	(TLS1.2:DHE_RSA_AES_128_CBC_SHA1:128) (Exim 4.80)
-	(envelope-from <cjwatson@ubuntu.com>) id 1Vloj5-0008IQ-5I
-	for grub-devel@gnu.org; Wed, 27 Nov 2013 23:40:59 +0000
-Date: Wed, 27 Nov 2013 23:40:57 +0000
+	(envelope-from <cjwatson@ubuntu.com>) id 1VlrNa-0000f7-Mp
+	for grub-devel@gnu.org; Thu, 28 Nov 2013 02:30:58 +0000
+Date: Thu, 28 Nov 2013 02:30:56 +0000
 From: Colin Watson <cjwatson@ubuntu.com>
 To: grub-devel@gnu.org
 Subject: Re: [RFC][PATCH] Allow hotkeys to interrupt hidden menu
-Message-ID: <20131127234057.GA23139@riva.ucam.org>
+Message-ID: <20131128023056.GA19545@riva.ucam.org>
 References: <20130911131804.GA10979@riva.ucam.org>
 	<20130911133129.GB10979@riva.ucam.org>
 	<CACtxs8r+hzwrBS9Oe8a7V+J83sroz3KhX7A9D_NZ30HsUP7cWA@mail.gmail.com>
 	<CACtxs8pWwedHjgwRsShkAVPiYuAq=gyREq--AfUqVEsJHUJhEg@mail.gmail.com>
 	<CACtxs8pzFhEAxjFG3B3ZDY2Y3V=KpsC=sbG_1RHkTTThnowmew@mail.gmail.com>
 	<CACtxs8oYSbV-w=k_kLFWLZwVpPb8M3NhHcrW1OUrkTTZsM72ig@mail.gmail.com>
+	<20131127234057.GA23139@riva.ucam.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <CACtxs8oYSbV-w=k_kLFWLZwVpPb8M3NhHcrW1OUrkTTZsM72ig@mail.gmail.com>
+In-Reply-To: <20131127234057.GA23139@riva.ucam.org>
 User-Agent: Mutt/1.5.21 (2010-09-15)
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
@@ -52,73 +53,81 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 27 Nov 2013 23:41:06 -0000
+X-List-Received-Date: Thu, 28 Nov 2013 02:31:21 -0000
 
-On Mon, Oct 21, 2013 at 02:45:04PM +0800, Franz Hsieh wrote:
->   I don't know if l lose any update from you. Would you give me comments
-> about the latest hotkey patch?
+Following discussion with Vladimir on IRC, here's another attempt.  The
+preferred user-facing configuration mechanism is now simpler, although
+some unfortunate compatibility code is required to make all this work.
 
-Vladimir and I talked about this on IRC today.  We share a dislike for
-the hardcoded hotkey names.  Between us, we came up with a better plan:
+Revamp hidden timeout handling
 
- * The simplest way to work out what hotkeys to honour is to introspect
-   the menu structure itself.  However, this can only be done after all
-   the top-level commands in grub.cfg have been executed, so it can't be
-   done in the "sleep" command.
- * There's nothing particular that says that we have to implement the
-   hidden timeout in a "sleep" command, although we have to take some
-   care to ensure configuration file compatibility with older modules.
-   Since the main timeout is implemented in normal.mod, it makes some
-   sense for the hidden timeout to go there too, where we can get at the
-   menu structure.
- * The simplest way to arrange for configuration file compatibility is
-   to add a new "hiddentimeout" command that sets a "hidden_timeout"
-   environment variable; we could also set the environment variable
-   directly, but having a command allows us to detect the absence of
-   that command and infer that we need to fall back to the old
-   mechanism.
+Add a new timeout_style environment variable and a corresponding
+GRUB_TIMEOUT_STYLE configuration key for grub-mkconfig.  This
+controls hidden-timeout handling more simply than the previous
+arrangements, and pressing any hotkeys associated with menu entries
+during the hidden timeout will now boot the corresponding menu entry
+immediately.
 
-Here's a candidate patch.  This does duplicate "sleep" a little bit, but
-it has the great advantages of not duplicating the list of valid hotkeys
-and of only honouring hotkeys that are associated with menu entries.
-
- Add a new "hiddentimeout" command.  If this is used, then the
- menu will use a hidden timeout much as was previously done with "sleep
- --interruptible", except that pressing any hotkeys associated with menu
- entries will boot the corresponding menu entry immediately.
-
+GRUB_HIDDEN_TIMEOUT=<non-empty> + GRUB_TIMEOUT=<non-zero> now
+generates a warning, and if it shows the menu it will do so as if
+the second timeout were not present.  Other combinations are
+translated into reasonable equivalents.
 ---
- ChangeLog                          |   7 ++
- docs/grub.texi                     |  39 ++++++--
- grub-core/Makefile.core.def        |   5 ++
- grub-core/commands/hiddentimeout.c |  68 ++++++++++++++
- grub-core/normal/menu.c            | 177 ++++++++++++++++++++++++++++++++-----
- util/grub.d/00_header.in           |   6 +-
- 6 files changed, 271 insertions(+), 31 deletions(-)
- create mode 100644 grub-core/commands/hiddentimeout.c
+ ChangeLog                |  14 ++++
+ docs/grub.texi           |  57 ++++++++++++---
+ grub-core/normal/main.c  |   2 +-
+ grub-core/normal/menu.c  | 175 +++++++++++++++++++++++++++++++++++++++++------
+ util/grub-mkconfig.in    |   1 +
+ util/grub.d/00_header.in |  35 +++++++++-
+ 6 files changed, 251 insertions(+), 33 deletions(-)
 
 diff --git a/ChangeLog b/ChangeLog
-index d24f533..cfca08a 100644
+index d24f533..4cc4562 100644
 --- a/ChangeLog
 +++ b/ChangeLog
-@@ -1,3 +1,10 @@
-+2013-11-27  Colin Watson  <cjwatson@ubuntu.com>
+@@ -1,3 +1,17 @@
++2013-11-28  Colin Watson  <cjwatson@ubuntu.com>
 +
-+	Add a new "hiddentimeout" command.  If this is used, then the menu
-+	will use a hidden timeout much as was previously done with "sleep
-+	--interruptible", except that pressing any hotkeys associated with
-+	menu entries will boot the corresponding menu entry immediately.
++	Add a new timeout_style environment variable and a corresponding
++	GRUB_TIMEOUT_STYLE configuration key for grub-mkconfig.  This
++	controls hidden-timeout handling more simply than the previous
++	arrangements, and pressing any hotkeys associated with menu entries
++	during the hidden timeout will now boot the corresponding menu entry
++	immediately.
++
++	GRUB_HIDDEN_TIMEOUT=<non-empty> + GRUB_TIMEOUT=<non-zero> now
++	generates a warning, and if it shows the menu it will do so as if
++	the second timeout were not present.  Other combinations are
++	translated into reasonable equivalents.
 +
  2013-11-27  Vladimir Serbinenko  <phcoder@gmail.com>
  
  	Eliminate variable length arrays in grub_vsnprintf_real.
 diff --git a/docs/grub.texi b/docs/grub.texi
-index 6aee292..3b92105 100644
+index 6aee292..f494a3d 100644
 --- a/docs/grub.texi
 +++ b/docs/grub.texi
-@@ -1299,13 +1299,19 @@ immediately without displaying the menu, or to @samp{-1} to wait
+@@ -1298,19 +1298,46 @@ a key is pressed.  The default is @samp{5}.  Set to @samp{0} to boot
+ immediately without displaying the menu, or to @samp{-1} to wait
  indefinitely.
  
++If @samp{GRUB_TIMEOUT_STYLE} is set to @samp{countdown} or @samp{hidden},
++the timeout is instead counted before the menu is displayed.
++
++@item GRUB_TIMEOUT_STYLE
++If this option is unset or set to @samp{menu}, then GRUB will display the
++menu and then wait for the timeout set by @samp{GRUB_TIMEOUT} to expire
++before booting the default entry.  Pressing a key interrupts the timeout.
++
++If this option is set to @samp{countdown} or @samp{hidden}, then, before
++displaying the menu, GRUB will wait for the timeout set by
++@samp{GRUB_TIMEOUT} to expire.  If @key{ESC} is pressed during that time, it
++will display the menu and wait for input according to @samp{GRUB_TIMEOUT}.
++If a hotkey associated with a menu entry is pressed, it will boot the
++associated menu entry immediately.  If the timeout expires before either of
++these happens, it will display the menu.  In the @samp{countdown} case, it
++will show a one-line indication of the remaining time.
++
  @item GRUB_HIDDEN_TIMEOUT
 -Wait this many seconds for @key{ESC} to be pressed before displaying the menu.
 -If no @key{ESC} is pressed during that time, display the menu for the number of
@@ -127,147 +136,105 @@ index 6aee292..3b92105 100644
 -to @samp{0} so that the menu is not displayed at all unless @key{ESC} is
 -pressed.
 -Unset by default.
-+Wait this many seconds for @key{ESC} or a hotkey associated with a menu
-+entry to be pressed before displaying the menu.  If @key{ESC} is pressed,
-+display the menu and wait for input according to @samp{GRUB_TIMEOUT}.  If a
-+hotkey is pressed, boot the associated menu entry immediately.  If the
-+timeout expires before either of these happens, display the menu for the
-+number of seconds specified in @samp{GRUB_TIMEOUT} before booting the
-+default entry.
++Wait this many seconds before displaying the menu.  If @key{ESC} is pressed
++during that time, display the menu and wait for input according to
++@samp{GRUB_TIMEOUT}.  If a hotkey associated with a menu entry is pressed,
++boot the associated menu entry immediately.  If the timeout expires before
++either of these happens, display the menu for the number of seconds
++specified in @samp{GRUB_TIMEOUT} before booting the default entry.
 +
-+We expect that most people who use @samp{GRUB_HIDDEN_TIMEOUT} will want to
-+have @samp{GRUB_TIMEOUT} set to @samp{0} so that the menu is not displayed
-+at all unless @key{ESC} is pressed.
++If you set @samp{GRUB_HIDDEN_TIMEOUT}, you should also set
++@samp{GRUB_TIMEOUT=0} so that the menu is not displayed at all unless
++@key{ESC} is pressed.
 +
-+This option is unset by default.
++This option is unset by default, and is deprecated in favour of the less
++confusing @samp{GRUB_TIMEOUT_STYLE=countdown} or
++@samp{GRUB_TIMEOUT_STYLE=hidden}.
  
  @item GRUB_HIDDEN_TIMEOUT_QUIET
  In conjunction with @samp{GRUB_HIDDEN_TIMEOUT}, set this to @samp{true} to
-@@ -3736,6 +3742,7 @@ you forget a command, you can run the command @command{help}
- * halt::                        Shut down your computer
- * hashsum::                     Compute or check hash checksum
- * help::                        Show help messages
-+* hiddentimeout::               Configure the hidden menu timeout
- * initrd::                      Load a Linux initrd
- * initrd16::                    Load a Linux initrd (16-bit mode)
- * insmod::                      Insert a module
-@@ -4243,6 +4250,24 @@ about each of the commands whose names begin with those @var{patterns}.
- @end deffn
+ suppress the verbose countdown while waiting for a key to be pressed before
+-displaying the menu.  Unset by default.
++displaying the menu.
++
++This option is unset by default, and is deprecated in favour of the less
++confusing @samp{GRUB_TIMEOUT_STYLE=countdown}.
+ 
+ @item GRUB_DEFAULT_BUTTON
+ @itemx GRUB_TIMEOUT_BUTTON
+@@ -3030,6 +3057,7 @@ These variables have special meaning to GRUB.
+ * superusers::
+ * theme::
+ * timeout::
++* timeout_style::
+ @end menu
  
  
-+@node hiddentimeout
-+@subsection hiddentimeout
-+
-+@deffn Command hiddentimeout [@option{--visible-timeout} timeout] timeout
-+Configure the @samp{normal} module (@pxref{normal}) to wait @var{timeout}
-+seconds for @key{ESC} or a hotkey associated with a menu entry to be pressed
-+before displaying the menu.  If @key{ESC} is pressed, display the menu and
-+wait for input according to the value of the @samp{timeout} variable
-+(@pxref{timeout}).  If a hotkey is pressed, boot the associated menu entry
-+immediately.  If the timeout expires before either of these happens, display
-+the menu for the number of seconds specified in the @samp{timeout} variable
-+before booting the default entry.
-+
-+If the @option{--visible-timeout} option is given, then configure the
-+@samp{normal} module to set the @samp{timeout} variable to its value if the
-+timeout expires without any of the recognised keys being pressed.
-+@end deffn
-+
- @node initrd
- @subsection initrd
+@@ -3462,10 +3490,23 @@ keyboard input before booting the default menu entry.  A timeout of @samp{0}
+ means to boot the default entry immediately without displaying the menu; a
+ timeout of @samp{-1} (or unset) means to wait indefinitely.
  
-diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
-index 5cd84b1..41114a8 100644
---- a/grub-core/Makefile.core.def
-+++ b/grub-core/Makefile.core.def
-@@ -2247,3 +2247,8 @@ module = {
-   name = progress;
-   common = lib/progress.c;
++If @samp{timeout_style} (@pxref{timeout_style}) is set to @samp{countdown}
++or @samp{hidden}, the timeout is instead counted before the menu is
++displayed.
++
+ This variable is often set by @samp{GRUB_TIMEOUT} or
+ @samp{GRUB_HIDDEN_TIMEOUT} (@pxref{Simple configuration}).
+ 
+ 
++@node timeout_style
++@subsection timeout_style
++
++This variable may be set to @samp{menu}, @samp{countdown}, or @samp{hidden}
++to control the way in which the timeout (@pxref{timeout}) interacts with
++displaying the menu.  See the documentation of @samp{GRUB_TIMEOUT_STYLE}
++(@pxref{Simple configuration}) for details.
++
++
+ @node Environment block
+ @section The GRUB environment block
+ 
+diff --git a/grub-core/normal/main.c b/grub-core/normal/main.c
+index ad36273..778de61 100644
+--- a/grub-core/normal/main.c
++++ b/grub-core/normal/main.c
+@@ -523,7 +523,7 @@ static const char *features[] = {
+   "feature_chainloader_bpb", "feature_ntldr", "feature_platform_search_hint",
+   "feature_default_font_path", "feature_all_video_module",
+   "feature_menuentry_id", "feature_menuentry_options", "feature_200_final",
+-  "feature_nativedisk_cmd"
++  "feature_nativedisk_cmd", "feature_timeout_style"
  };
-+
-+module = {
-+  name = hiddentimeout;
-+  common = commands/hiddentimeout.c;
-+};
-diff --git a/grub-core/commands/hiddentimeout.c b/grub-core/commands/hiddentimeout.c
-new file mode 100644
-index 0000000..99fdaff
---- /dev/null
-+++ b/grub-core/commands/hiddentimeout.c
-@@ -0,0 +1,68 @@
-+/* hiddentimeout.c - command to configure the hidden menu timeout  */
-+/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2013  Free Software Foundation, Inc.
-+ *
-+ *  GRUB is free software: you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation, either version 3 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  GRUB is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-+ */
-+
-+#include <grub/dl.h>
-+#include <grub/misc.h>
-+#include <grub/env.h>
-+#include <grub/extcmd.h>
-+#include <grub/i18n.h>
-+
-+GRUB_MOD_LICENSE ("GPLv3+");
-+
-+static const struct grub_arg_option options[] =
-+  {
-+    {"verbose", 'v', 0, N_("Verbose countdown."), 0, 0},
-+    {"visible-timeout", 0, 0,
-+     N_("Timeout for the visible menu after the hidden timeout expires."),
-+     0, ARG_TYPE_INT},
-+    {0, 0, 0, 0, 0, 0}
-+  };
-+
-+static grub_err_t
-+grub_cmd_hiddentimeout (grub_extcmd_context_t ctxt, int argc, char **args)
-+{
-+  struct grub_arg_list *state = ctxt->state;
-+
-+  if (argc != 1)
-+    return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("one argument expected"));
-+
-+  grub_env_set ("hidden_timeout", args[0]);
-+  grub_env_set ("hidden_timeout_verbose", state[0].set ? "1" : "0");
-+
-+  if (state[1].set)
-+    grub_env_set ("visible_timeout", state[1].arg);
-+
-+  return GRUB_ERR_NONE;
-+}
-+
-+static grub_extcmd_t cmd;
-+
-+GRUB_MOD_INIT(hiddentimeout)
-+{
-+  cmd = grub_register_extcmd ("hiddentimeout", grub_cmd_hiddentimeout, 0,
-+			      N_("NUMBER_OF_SECONDS"),
-+			      N_("Show hidden menu for a specified number of "
-+				 "seconds."),
-+			      options);
-+}
-+
-+GRUB_MOD_FINI(hiddentimeout)
-+{
-+  grub_unregister_extcmd (cmd);
-+}
+ 
+ GRUB_MOD_INIT(normal)
 diff --git a/grub-core/normal/menu.c b/grub-core/normal/menu.c
-index 9b88290..cea8d47 100644
+index 9b88290..fa85c35 100644
 --- a/grub-core/normal/menu.c
 +++ b/grub-core/normal/menu.c
-@@ -70,6 +70,21 @@ grub_menu_get_entry (grub_menu_t menu, int no)
+@@ -40,6 +40,22 @@
+ grub_err_t (*grub_gfxmenu_try_hook) (int entry, grub_menu_t menu,
+ 				     int nested) = NULL;
+ 
++enum timeout_style {
++  TIMEOUT_STYLE_MENU,
++  TIMEOUT_STYLE_COUNTDOWN,
++  TIMEOUT_STYLE_HIDDEN
++};
++
++struct timeout_style_name {
++  const char *name;
++  enum timeout_style style;
++} timeout_style_names[] = {
++  {"menu", TIMEOUT_STYLE_MENU},
++  {"countdown", TIMEOUT_STYLE_COUNTDOWN},
++  {"hidden", TIMEOUT_STYLE_HIDDEN},
++  {NULL, 0}
++};
++
+ /* Wait until the user pushes any key so that the user
+    can see what happened.  */
+ void
+@@ -70,6 +86,38 @@ grub_menu_get_entry (grub_menu_t menu, int no)
    return e;
  }
  
@@ -286,57 +253,27 @@ index 9b88290..cea8d47 100644
 +  return -1;
 +}
 +
++/* Return the timeout style.  If the variable "timeout_style" is not set or
++   invalid, default to TIMEOUT_STYLE_MENU.  */
++static enum timeout_style
++get_timeout_style (void)
++{
++  const char *val;
++  struct timeout_style_name *style_name;
++
++  val = grub_env_get ("timeout_style");
++  if (val)
++    for (style_name = timeout_style_names; style_name->name; style_name++)
++      if (grub_strcmp (style_name->name, val) == 0)
++	return style_name->style;
++
++  return TIMEOUT_STYLE_MENU;
++}
++
  /* Return the current timeout. If the variable "timeout" is not set or
     invalid, return -1.  */
  int
-@@ -113,6 +128,46 @@ grub_menu_set_timeout (int timeout)
-     }
- }
- 
-+/* Return the current hidden timeout.  If the variable "hidden_timeout" is
-+   not set or invalid, return -1.  */
-+static int
-+get_hidden_timeout (void)
-+{
-+  const char *val;
-+  int hidden_timeout;
-+
-+  val = grub_env_get ("hidden_timeout");
-+  if (! val)
-+    return -1;
-+
-+  grub_error_push ();
-+
-+  hidden_timeout = (int) grub_strtoul (val, 0, 0);
-+
-+  /* If the value is invalid, unset the variable.  */
-+  if (grub_errno != GRUB_ERR_NONE)
-+    {
-+      grub_env_unset ("hidden_timeout");
-+      grub_errno = GRUB_ERR_NONE;
-+      hidden_timeout = -1;
-+    }
-+
-+  grub_error_pop ();
-+
-+  return hidden_timeout;
-+}
-+
-+/* Return 1 if the hidden timeout should show a verbose countdown, otherwise
-+   0.  */
-+static int
-+get_hidden_timeout_verbose (void)
-+{
-+  const char *val;
-+
-+  val = grub_env_get ("hidden_timeout_verbose");
-+  return val && grub_strtoul (val, 0, 0) != 0;
-+}
-+
- /* Get the first entry number from the value of the environment variable NAME,
-    which is a space-separated list of non-negative integers.  The entry number
-    which is returned is stripped from the value of NAME.  If no entry number
-@@ -488,6 +543,33 @@ get_entry_number (grub_menu_t menu, const char *name)
+@@ -488,6 +536,33 @@ get_entry_number (grub_menu_t menu, const char *name)
    return entry;
  }
  
@@ -370,30 +307,38 @@ index 9b88290..cea8d47 100644
  #define GRUB_MENU_PAGE_SIZE 10
  
  /* Show the menu and handle menu entry selection.  Returns the menu entry
-@@ -501,7 +583,7 @@ run_menu (grub_menu_t menu, int nested, int *auto_boot)
- {
+@@ -502,6 +577,7 @@ run_menu (grub_menu_t menu, int nested, int *auto_boot)
    grub_uint64_t saved_time;
    int default_entry, current_entry;
--  int timeout;
-+  int hidden_timeout, timeout;
+   int timeout;
++  enum timeout_style timeout_style;
  
    default_entry = get_entry_number (menu, "default");
  
-@@ -510,6 +592,65 @@ run_menu (grub_menu_t menu, int nested, int *auto_boot)
+@@ -510,8 +586,71 @@ run_menu (grub_menu_t menu, int nested, int *auto_boot)
    if (default_entry < 0 || default_entry >= menu->size)
      default_entry = 0;
  
-+  hidden_timeout = get_hidden_timeout ();
-+  if (hidden_timeout != -1)
++  timeout = grub_menu_get_timeout ();
++  if (timeout < 0)
++    /* If there is no timeout, the "countdown" and "hidden" styles result in
++       the system doing nothing and providing no or very little indication
++       why.  Technically this is what the user asked for, but it's not very
++       useful and likely to be a source of confusion, so we disallow this.  */
++    grub_env_unset ("timeout_style");
++
++  timeout_style = get_timeout_style ();
++
++  if (timeout_style == TIMEOUT_STYLE_COUNTDOWN
++      || timeout_style == TIMEOUT_STYLE_HIDDEN)
 +    {
-+      int verbose = get_hidden_timeout_verbose ();
 +      static struct grub_term_coordinate *pos;
 +      int entry = -1;
 +
-+      if (verbose && hidden_timeout)
++      if (timeout_style == TIMEOUT_STYLE_COUNTDOWN && timeout)
 +	{
 +	  pos = grub_term_save_pos ();
-+	  print_countdown (pos, hidden_timeout);
++	  print_countdown (pos, timeout);
 +	}
 +
 +      /* Enter interruptible sleep until Escape or a menu hotkey is pressed,
@@ -411,41 +356,39 @@ index 9b88290..cea8d47 100644
 +		break;
 +	    }
 +	  if (key == GRUB_TERM_ESC)
-+	    break;
-+
-+	  if (hidden_timeout > 0 && has_second_elapsed (&saved_time))
 +	    {
-+	      hidden_timeout--;
-+	      if (verbose)
-+		print_countdown (pos, hidden_timeout);
-+	    }
-+
-+	  if (hidden_timeout == 0)
-+	    {
-+	      const char *visible_timeout;
-+
-+	      visible_timeout = grub_env_get ("visible_timeout");
-+	      if (visible_timeout)
-+		grub_env_set ("timeout", visible_timeout);
++	      timeout = -1;
 +	      break;
 +	    }
++
++	  if (timeout > 0 && has_second_elapsed (&saved_time))
++	    {
++	      timeout--;
++	      if (timeout_style == TIMEOUT_STYLE_COUNTDOWN)
++		print_countdown (pos, timeout);
++	    }
++
++	  if (timeout == 0)
++	    /* We will fall through to auto-booting the default entry.  */
++	    break;
 +	}
 +
-+      /* Don't do this again.  */
-+      grub_env_unset ("hidden_timeout");
-+      grub_env_unset ("visible_timeout");
-+
++      grub_env_unset ("timeout");
++      grub_env_unset ("timeout_style");
 +      if (entry >= 0)
 +	{
-+	  *auto_boot = 1;
++	  *auto_boot = 0;
 +	  return entry;
 +	}
 +    }
 +
    /* If timeout is 0, drawing is pointless (and ugly).  */
-   if (grub_menu_get_timeout () == 0)
+-  if (grub_menu_get_timeout () == 0)
++  if (timeout == 0)
      {
-@@ -540,18 +681,11 @@ run_menu (grub_menu_t menu, int nested, int *auto_boot)
+       *auto_boot = 1;
+       return default_entry;
+@@ -540,18 +679,11 @@ run_menu (grub_menu_t menu, int nested, int *auto_boot)
        if (grub_normal_exit_level)
  	return -1;
  
@@ -468,7 +411,7 @@ index 9b88290..cea8d47 100644
  	}
  
        if (timeout == 0)
-@@ -653,16 +787,15 @@ run_menu (grub_menu_t menu, int nested, int *auto_boot)
+@@ -653,16 +785,15 @@ run_menu (grub_menu_t menu, int nested, int *auto_boot)
  
  	    default:
  	      {
@@ -494,26 +437,70 @@ index 9b88290..cea8d47 100644
  	      }
  	      break;
  	    }
+diff --git a/util/grub-mkconfig.in b/util/grub-mkconfig.in
+index ba1d4ef..50f73aa 100644
+--- a/util/grub-mkconfig.in
++++ b/util/grub-mkconfig.in
+@@ -186,6 +186,7 @@ export GRUB_DEFAULT \
+   GRUB_HIDDEN_TIMEOUT \
+   GRUB_HIDDEN_TIMEOUT_QUIET \
+   GRUB_TIMEOUT \
++  GRUB_TIMEOUT_STYLE \
+   GRUB_DEFAULT_BUTTON \
+   GRUB_HIDDEN_TIMEOUT_BUTTON \
+   GRUB_TIMEOUT_BUTTON \
 diff --git a/util/grub.d/00_header.in b/util/grub.d/00_header.in
-index 9838720..6d2f074 100644
+index 9838720..d5cf342 100644
 --- a/util/grub.d/00_header.in
 +++ b/util/grub.d/00_header.in
-@@ -289,8 +289,10 @@ make_timeout ()
+@@ -282,14 +282,45 @@ fi
+ 
+ make_timeout ()
+ {
+-    if [ "x${1}" != "x" ] ; then
++    if [ "x${GRUB_TIMEOUT_STYLE}" != "x" ] ; then
++	cat << EOF
++if [ x\$feature_timeout_style = xy ] ; then
++  set timeout_style=${GRUB_TIMEOUT_STYLE}
++  set timeout=${2}
++EOF
++	if [ "x${GRUB_TIMEOUT_STYLE}" != "xmenu" ] ; then
++	    # Fallback hidden-timeout code in case the timeout_style feature
++	    # is unavailable.  Note that we now ignore GRUB_HIDDEN_TIMEOUT
++	    # and take the hidden-timeout from GRUB_TIMEOUT instead.
++	    if [ "x${GRUB_TIMEOUT_STYLE}" = "xhidden" ] ; then
++		verbose=
++	    else
++		verbose=" --verbose"
++	    fi
++	    cat << EOF
++elif sleep$verbose --interruptible ${2} ; then
++  set timeout=0
++EOF
++	fi
++	cat << EOF
++fi
++EOF
++    elif [ "x${1}" != "x" ] ; then
++	if [ "x${2}" != "x0" ] ; then
++	    grub_warn "$(gettext "Setting GRUB_TIMEOUT to a non-zero value when GRUB_HIDDEN_TIMEOUT is set is no longer supported.")"
++	fi
+ 	if [ "x${GRUB_HIDDEN_TIMEOUT_QUIET}" = "xtrue" ] ; then
+ 	    verbose=
++	    style="hidden"
+ 	else
  	    verbose=" --verbose"
++	    style="countdown"
  	fi
  	cat << EOF
 -if sleep$verbose --interruptible ${1} ; then
--  set timeout=${2}
-+if ! hiddentimeout$verbose --visible-timeout=${2} ${1} ; then
-+  if sleep$verbose --interruptible ${1} ; then
-+    set timeout=${2}
-+  fi
++if [ x\$feature_timeout_style = xy ] ; then
++  set timeout_style=$style
++  set timeout=${1}
++elif sleep$verbose --interruptible ${1} ; then
+   set timeout=${2}
  fi
  EOF
-     else
 -- 
 1.8.4.4
-
--- 
-Colin Watson                                       [cjwatson@ubuntu.com]
 
