@@ -1,52 +1,51 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Vm5MW-0003r9-US
-	for mharc-grub-devel@gnu.org; Thu, 28 Nov 2013 12:26:48 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:36607)
+	id 1Vm5Uj-0007m9-6m
+	for mharc-grub-devel@gnu.org; Thu, 28 Nov 2013 12:35:17 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:38286)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1Vm5MR-0003qb-Gd
-	for grub-devel@gnu.org; Thu, 28 Nov 2013 12:26:47 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1Vm5Ua-0007jX-7e
+	for grub-devel@gnu.org; Thu, 28 Nov 2013 12:35:16 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1Vm5MN-00063v-9v
-	for grub-devel@gnu.org; Thu, 28 Nov 2013 12:26:43 -0500
-Received: from mail-lb0-x231.google.com ([2a00:1450:4010:c04::231]:51891)
+	(envelope-from <arvidjaar@gmail.com>) id 1Vm5UQ-0000Dv-83
+	for grub-devel@gnu.org; Thu, 28 Nov 2013 12:35:08 -0500
+Received: from mail-la0-x235.google.com ([2a00:1450:4010:c03::235]:47081)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1Vm5MM-00063p-U0
-	for grub-devel@gnu.org; Thu, 28 Nov 2013 12:26:39 -0500
-Received: by mail-lb0-f177.google.com with SMTP id w7so6318100lbi.36
-	for <grub-devel@gnu.org>; Thu, 28 Nov 2013 09:26:37 -0800 (PST)
+	(envelope-from <arvidjaar@gmail.com>) id 1Vm5UP-0000Dj-WF
+	for grub-devel@gnu.org; Thu, 28 Nov 2013 12:34:58 -0500
+Received: by mail-la0-f53.google.com with SMTP id ea20so6315616lab.12
+	for <grub-devel@gnu.org>; Thu, 28 Nov 2013 09:34:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=date:from:to:subject:message-id:in-reply-to:references:mime-version
 	:content-type:content-transfer-encoding;
-	bh=CeVpqhTeSVgbQozlgnqNG+bOmj0D/WwSyB29P1lZXAM=;
-	b=OeOtbLUoW958GxbJvsefBnre8lZvHBq9iT/EZV/08lzuETdE9iD3v8upHnDdTpFC1s
-	95ZW19JbJFRVP7fOb+ya6iyAeflKj1T4De3MdfRd9dyUaw7wnrW2bjO5VvcMZK6dPmNU
-	qPJHXL6Yy0gW+dcCPPfiIgCAtxg/hLt0TSRagEKJNxeUPPgzkoUJ/fITfhFM+72uQajM
-	lUjIBDdL8zuhmwUAPUnrkI4yvSgJI9RJ7IZ4wjhS2QcOsm+5VeqiWXjepQvDu7gq7iz+
-	MVYKA8LrqY7ISCpw16C3sLFbE6d+PotletQfIf7OXSgWxfMxkttMwvGeesN96ybWFbiU
-	ncEw==
-X-Received: by 10.152.120.102 with SMTP id lb6mr4793214lab.37.1385659597861;
-	Thu, 28 Nov 2013 09:26:37 -0800 (PST)
+	bh=Sy1QDNcXi3e4sU03tPh0a358Y7yCF8wG4bCHmvX7keQ=;
+	b=vogF67AvakRNATyAXk2u/Y4RlDAwlJp/jDlFnAZr8k6gnVpq4b5UbNpTwAt3Sm0Lo/
+	4pMb+TqtIC5fcG8ox7ruMPAN4x6TxafslTxJhyfpAi9dBTDuHB2KLv8VxxaQKInV/iVL
+	aWVjKNGF4X0MJ/IQuP33YwhztQiYNgTL+kNjXwaVMsT9vARGD9tJHe9aaQmos4X2w5mE
+	zlzRAcpZmQMIMgCOxFIx/LiMW5Nze3F1lxlhT7VnW98KD6hd4jk8NmGUeOxOzrnQmLo7
+	/uDyExbwUSmrXPP/wHcaKqtBzw4taSL1998UpvW6MlSY1ZFFwy/qAf0XBfV3396CYoqb
+	pUjQ==
+X-Received: by 10.112.189.202 with SMTP id gk10mr26597813lbc.11.1385660096655; 
+	Thu, 28 Nov 2013 09:34:56 -0800 (PST)
 Received: from opensuse.site (ppp91-76-170-113.pppoe.mtu-net.ru.
-	[91.76.170.113])
-	by mx.google.com with ESMTPSA id i8sm19682165lbh.2.2013.11.28.09.26.36
-	for <grub-devel@gnu.org> (version=SSLv3 cipher=RC4-SHA bits=128/128);
-	Thu, 28 Nov 2013 09:26:37 -0800 (PST)
-Date: Thu, 28 Nov 2013 21:26:36 +0400
+	[91.76.170.113]) by mx.google.com with ESMTPSA id
+	dv8sm39603954lbc.15.2013.11.28.09.34.55 for <grub-devel@gnu.org>
+	(version=SSLv3 cipher=RC4-SHA bits=128/128);
+	Thu, 28 Nov 2013 09:34:56 -0800 (PST)
+Date: Thu, 28 Nov 2013 21:34:55 +0400
 From: Andrey Borzenkov <arvidjaar@gmail.com>
 To: grub-devel@gnu.org
-Subject: Re: GIT workflow
-Message-ID: <20131128212636.61e5bbbe@opensuse.site>
-In-Reply-To: <CAEaD8JO4cNnvkA4J3Cvj2Wxn_rzXaK=LNZEjn+TQhw8ONg4iBw@mail.gmail.com>
-References: <527FBC01.5010509@gmail.com> <5284CE0A.6090703@peda.net>
-	<20131125222642.0f84c87b@opensuse.site>
-	<CAEaD8JO4cNnvkA4J3Cvj2Wxn_rzXaK=LNZEjn+TQhw8ONg4iBw@mail.gmail.com>
+Subject: Re: [PATCH v0] Require human interaction to go to normal shell if
+	grub.cfg has a problem
+Message-ID: <20131128213455.2aa3d691@opensuse.site>
+In-Reply-To: <1385423208-18212-1-git-send-email-jonmccune@google.com>
+References: <1385423208-18212-1-git-send-email-jonmccune@google.com>
 X-Mailer: Claws Mail 3.9.2 (GTK+ 2.24.18; x86_64-suse-linux-gnu)
 Mime-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=KOI8-R
+Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4010:c04::231
+X-Received-From: 2a00:1450:4010:c03::235
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -59,107 +58,84 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 28 Nov 2013 17:26:47 -0000
+X-List-Received-Date: Thu, 28 Nov 2013 17:35:16 -0000
 
-=D0=92 Thu, 28 Nov 2013 07:45:00 +0100
-"Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com> =D0=BF=D0=B8=D1=88=D0=
-=B5=D1=82:
+В Mon, 25 Nov 2013 15:46:48 -0800
+Jon McCune <jonmccune@google.com> пишет:
 
-> I don't like the idea of double work to essentially have 2 commit message=
-s.
-> But it's possible to remove Changelog file. I'd like to know if any other
-> major gnu projects made the move.
+> The rescue prompt is very useful for human operators, but not so
+> useful in unattended environments.  Add a facility for rebooting
+> after a delay, so that, e.g., the system can still PXE boot if
+> there is no console attached.
+> 
+> Signed-off-by: Jon McCune <jonmccune@google.com>
+> ---
+>  grub-core/normal/main.c | 25 +++++++++++++++++++++++++
+>  1 file changed, 25 insertions(+)
+> 
+> diff --git a/grub-core/normal/main.c b/grub-core/normal/main.c
 
-Oh, I did not dare to ask but if you mention it :)
+You get rescue prompt when you can *not* launch normal.mod. 
 
-Yes, ChangeLog is the major source of merge conflicts and makes it
-impossible to cleanly cherry-pick patches for package maintenance.
+> index ad36273..f8953d5 100644
+> --- a/grub-core/normal/main.c
+> +++ b/grub-core/normal/main.c
+> @@ -32,6 +32,7 @@
+>  #include <grub/i18n.h>
+>  #include <grub/charset.h>
+>  #include <grub/script_sh.h>
+> +#include <grub/time.h>
+>  
+>  GRUB_MOD_LICENSE ("GPLv3+");
+>  
+> @@ -333,6 +334,21 @@ grub_normal_execute (const char *config, int nested, int batch)
+>      }
+>  }
+>  
+> +/* Copied from grub-core/commands/sleep.c. */
+> +static int
+> +grub_interruptible_millisleep (grub_uint32_t ms)
+> +{
+> +  grub_uint64_t start;
+> +
+> +  start = grub_get_time_ms ();
+> +
+> +  while (grub_get_time_ms () - start < ms)
+> +    if (grub_getkey_noblock () == GRUB_TERM_ESC)
+> +      return 1;
+> +
+> +  return 0;
+> +}
+> +
+>  /* This starts the normal mode.  */
+>  void
+>  grub_enter_normal_mode (const char *config)
+> @@ -340,6 +356,15 @@ grub_enter_normal_mode (const char *config)
+>    grub_boot_time ("Entering normal mode");
+>    nested_level++;
+>    grub_normal_execute (config, 0, 0);
+> +  /* Control only returns from grub_normal_execute() if there is some kind of
+> +   * problem with grub.cfg, like it does not exist.  Reboot by default unless
+> +   * ESC is pressed within 5 seconds. */
 
-So please ...=20
+grub-mkrescue creates CD that starts normal CLI without grub.cfg. So
+please - not as default. You can make it dependent on variable which
+can be set in embedded grub.cfg for the cases when you really need it.
 
-> On Nov 25, 2013 7:27 PM, "Andrey Borzenkov" <arvidjaar@gmail.com> wrote:
->=20
-> > =D0=92 Thu, 14 Nov 2013 15:20:10 +0200
-> > Mikko Rantalainen <mikko.rantalainen@peda.net> =D0=BF=D0=B8=D1=88=D0=B5=
-=D1=82:
-> >
-> > > Vladimir '=CF=86-coder/phcoder' Serbinenko, 2013-11-10 19:01
-> > (Europe/Helsinki):
-> > > > Hello, all. We've switched to git some time ago, now we should have
-> > some
-> > > > kind of workflow documents. In particular I think of following poin=
-ts:
-> > > > - Developpers with commit access can create branches as they see fi=
-t as
-> > > > long as it's prefixed by their name and they don't do sth nasty like
-> > > > storing binary or unrelated files.
-> > > > - When committing bigger work should we merge or squash? I think th=
-at
-> > > > squash should be possible if developper desires. Is there any reaso=
-n to
-> > > > use merges?
-> > >
-> > > Squashed merge is identical to rebase && merge --no-ff except for the
-> > > detail that squashing loses any meaningful history for the patch seri=
-es.
-> > > I'd seriously suggest rebase followed by merge --no-ff over squashed
-> > > merges. The only exception is the case where commits in the original
-> > > work are not logical patches but instead random snapshots of the
-> > > directory tree during development of the patch. In that case, squashi=
-ng
-> > > the patch series loses no valuable information.
-> > >
-> > > The reason to keep patch series: git bisect
-> > >
-> >
-> > Also squash is losing individual contribution.
-> >
-> > I think it really depends. For simple patches that are self-contained
-> > squash is actually better; that is basically what TopGIT does to
-> > maintain patches. For anything developed over long time history should
-> > be preserved (a.k.a. merge).
-> >
-> > > > - Which commits should we sign? All? Some? Official releases?
-> > >
-> > > Depends on what you mean by "sign". If you mean
-> > >
-> > >    Signed-off-by: A U Thor <a.u.thor@example.com>
-> > >
-> > > that's the "Developer Certificate Of Origin":
-> > > http://elinux.org/Developer_Certificate_Of_Origin
-> > >
-> > > Other projects (e.g Grub) can decide their own policy for such metada=
-ta.
-> > > Additional info is available at
-> > >
-> > http://stackoverflow.com/questions/1962094/what-is-the-sign-off-feature=
--in-git-for
-> > >
-> > > If you mean digitally signed, the correct method is to use signed tags
-> > > for all the releases meant for non-developers. See "git help tag" and
-> > > look for "--sign".
-> > >
-> >
-> > Release tags should better be signed; is there official key to be used
-> > in this case?
-> >
-> > I have additional topic
-> >
-> > - format of commit message
-> >
-> > Established GIT commit message is single summary line followed by more
-> > extensive description if necessary. Quite a number of git commands and
-> > wrappers around git assume that the summary line is present. Currently
-> > commit message format is near to useless. Half of the first line is
-> > lost for file name; the second half is partial sentence, often
-> > meaningless.
-> >
-> > Could we break with tradition "commit message" =3D=3D "ChangeLog entry"?
-> >
-> > _______________________________________________
-> > Grub-devel mailing list
-> > Grub-devel@gnu.org
-> > https://lists.gnu.org/mailman/listinfo/grub-devel
-> >
+> +  grub_printf ("Press ESC in 5 seconds for a rescue shell.\n");
+
+"for a command line". This is not rescue shell.
+
+> +  if (!grub_interruptible_millisleep (5000))
+> +    {
+> +      grub_printf ("Rebooting instead of going to rescue shell.\n");
+
+Ditto.
+
+> +      grub_reboot ();
+> +    }
+>    grub_boot_time ("Entering shell");
+>    grub_cmdline_run (0);
+>    nested_level--;
 
 
