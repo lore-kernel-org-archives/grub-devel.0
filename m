@@ -1,44 +1,44 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VmJA6-0001R0-1e
-	for mharc-grub-devel@gnu.org; Fri, 29 Nov 2013 03:10:54 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:56459)
+	id 1VmJHT-0002Xr-KK
+	for mharc-grub-devel@gnu.org; Fri, 29 Nov 2013 03:18:31 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:57976)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1VmJ9u-0001My-Ut
-	for grub-devel@gnu.org; Fri, 29 Nov 2013 03:10:51 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1VmJHK-0002WG-So
+	for grub-devel@gnu.org; Fri, 29 Nov 2013 03:18:29 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1VmJ9m-0003i5-Hp
-	for grub-devel@gnu.org; Fri, 29 Nov 2013 03:10:42 -0500
-Received: from mail-lb0-x229.google.com ([2a00:1450:4010:c04::229]:45652)
+	(envelope-from <arvidjaar@gmail.com>) id 1VmJHE-00063y-AR
+	for grub-devel@gnu.org; Fri, 29 Nov 2013 03:18:22 -0500
+Received: from mail-lb0-x232.google.com ([2a00:1450:4010:c04::232]:33196)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1VmJ9m-0003hy-A7
-	for grub-devel@gnu.org; Fri, 29 Nov 2013 03:10:34 -0500
-Received: by mail-lb0-f169.google.com with SMTP id y6so6973064lbh.28
-	for <grub-devel@gnu.org>; Fri, 29 Nov 2013 00:10:33 -0800 (PST)
+	(envelope-from <arvidjaar@gmail.com>) id 1VmJHE-00063u-2T
+	for grub-devel@gnu.org; Fri, 29 Nov 2013 03:18:16 -0500
+Received: by mail-lb0-f178.google.com with SMTP id c11so6929896lbj.9
+	for <grub-devel@gnu.org>; Fri, 29 Nov 2013 00:18:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=from:to:subject:date:message-id;
-	bh=xyWcwIEy9SysaJYtH4TYLQgWfgGG00oxurKxI28H3K4=;
-	b=TnTW7PGEWUF4sPhu/BHd/52Xlhw4uSDKNicqu0zOjHfeDXmVNkV8jh+G9UCv4loCLj
-	J7x2TKiWYrfhMlqm2Rd4ZkzFcUwCVLKmYlerPX3SH0AAffHvYpmI5LCRQZvFe4d20vZa
-	tW4RRyJjPziLrDaxpuwZx6E/UT9prQ7oWLiJSKusIiIDfDePPDGhhPYEh5lqSLMxT5lA
-	8S4l5oAubcTib5gskyF3ymt+bagOapuK+GX7bTh75kLpaTP1SDkJDBL8kMp7gZi0pS9v
-	eehaRKc2fnUcmlkCQwppvj7k2GYpHMNsKH13Qo14QqvqMWtrqowywYH9a0gg6IN42vJJ
-	TF+g==
-X-Received: by 10.152.28.161 with SMTP id c1mr7778325lah.24.1385712633274;
-	Fri, 29 Nov 2013 00:10:33 -0800 (PST)
+	bh=raWJr9AMJI3zmWouAqIHx6Lui0PCepKeo4fKJmkuqmo=;
+	b=CIHyXTAJvKQclnlBPQS26px5DfUtfUKISaRUzmviBImvNANbzIZ2FU7ZyME2zsvrb0
+	sXZ8MDY5C4+58JXizvmHS6vJRhD8guNOhJU3zdNKlHoLduhRS0hbpG+gdCYUhcJFtlwP
+	BGEaXkyI4fcsMeOECNubRH8fBIGSZ2DJxauZsP7xIgQ2+ly7k8CvkmwmhLS+ElwID3Kg
+	qJf4hVdLDqqSlY0qrgmpBVAOd0ciogQPqTsq075KTyvriFxVFJu7c82fbGo2wGUl2sj7
+	L7d+K1uKDDipevD3zL+oK9mbivMRh0QeM/GJ9/dDySHYMU337ID+naS07xEssbRGl6yO
+	AHiw==
+X-Received: by 10.112.210.136 with SMTP id mu8mr17794396lbc.25.1385713094962; 
+	Fri, 29 Nov 2013 00:18:14 -0800 (PST)
 Received: from localhost.localdomain (ppp91-76-134-134.pppoe.mtu-net.ru.
 	[91.76.134.134]) by mx.google.com with ESMTPSA id
-	np10sm28645508lbb.7.2013.11.29.00.10.32 for <grub-devel@gnu.org>
+	mq10sm51121112lbb.12.2013.11.29.00.18.14 for <grub-devel@gnu.org>
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Fri, 29 Nov 2013 00:10:32 -0800 (PST)
+	Fri, 29 Nov 2013 00:18:14 -0800 (PST)
 From: Andrey Borzenkov <arvidjaar@gmail.com>
 To: grub-devel@gnu.org
-Subject: [PATCH] use light-gray as default color in normal.mod for consistency
-Date: Fri, 29 Nov 2013 12:10:27 +0400
-Message-Id: <1385712627-31628-1-git-send-email-arvidjaar@gmail.com>
+Subject: [PATCH] fix use of grub-probe instead of ${grub_probe}
+Date: Fri, 29 Nov 2013 12:18:11 +0400
+Message-Id: <1385713091-32204-1-git-send-email-arvidjaar@gmail.com>
 X-Mailer: git-send-email 1.8.1.4
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4010:c04::229
+X-Received-From: 2a00:1450:4010:c04::232
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -51,38 +51,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 29 Nov 2013 08:10:51 -0000
-
-As we are in clean up stage ... annoyed me for quite some time.
-
-Defalut font color on PC console seems to be light-gray; this is
-what user also gets in rescue prompt and what is defined as
-GRUB_TERM_DEFAULT_NORMAL_COLOR. But normal.mod defaults to white.
-This makes unpleasant visual effect as colors are changed after kernel
-is booted.
-
-Use the same color eveywhere for consistency and default to light-gray
-as this is also what at least Linux kernel is using by default.
+X-List-Received-Date: Fri, 29 Nov 2013 08:18:29 -0000
 
 ---
- grub-core/normal/main.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ util/grub.d/30_os-prober.in | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/grub-core/normal/main.c b/grub-core/normal/main.c
-index ad36273..644e916 100644
---- a/grub-core/normal/main.c
-+++ b/grub-core/normal/main.c
-@@ -572,8 +572,8 @@ GRUB_MOD_INIT(normal)
-   grub_env_export ("color_highlight");
+diff --git a/util/grub.d/30_os-prober.in b/util/grub.d/30_os-prober.in
+index 3d1b938..0470e66 100644
+--- a/util/grub.d/30_os-prober.in
++++ b/util/grub.d/30_os-prober.in
+@@ -112,7 +112,7 @@ for OS in ${OSPROBED} ; do
+   LONGNAME="`echo ${OS} | cut -d ':' -f 2 | tr '^' ' '`"
+   LABEL="`echo ${OS} | cut -d ':' -f 3 | tr '^' ' '`"
+   BOOT="`echo ${OS} | cut -d ':' -f 4`"
+-  UUID="`grub-probe --target=fs_uuid --device ${DEVICE%@*}`"
++  UUID="`${grub_probe} --target=fs_uuid --device ${DEVICE%@*}`"
+   EXPUUID="$UUID"
  
-   /* Set default color names.  */
--  grub_env_set ("color_normal", "white/black");
--  grub_env_set ("color_highlight", "black/white");
-+  grub_env_set ("color_normal", "light-gray/black");
-+  grub_env_set ("color_highlight", "black/light-gray");
- 
-   for (i = 0; i < ARRAY_SIZE (features); i++)
-     {
+   if [ x"${DEVICE#*@}" != x ] ; then
 -- 
-tg: (69ca97c..) u/default-color (depends on: master)
+tg: (69ca97c..) u/grub-probe-in-os_prober (depends on: master)
 
