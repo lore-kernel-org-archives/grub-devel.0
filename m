@@ -1,45 +1,49 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VmRRU-00031f-Ln
-	for mharc-grub-devel@gnu.org; Fri, 29 Nov 2013 12:01:24 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:57991)
+	id 1VmRkc-0006tg-S6
+	for mharc-grub-devel@gnu.org; Fri, 29 Nov 2013 12:21:10 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:35270)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1VmRRK-0002i0-HM
-	for grub-devel@gnu.org; Fri, 29 Nov 2013 12:01:23 -0500
+	(envelope-from <cjwatson@ubuntu.com>) id 1VmRkZ-0006s6-8a
+	for grub-devel@gnu.org; Fri, 29 Nov 2013 12:21:08 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1VmRRC-0008C0-53
-	for grub-devel@gnu.org; Fri, 29 Nov 2013 12:01:14 -0500
-Received: from mail-la0-x229.google.com ([2a00:1450:4010:c03::229]:54896)
-	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1VmRRB-0008Bu-Tr
-	for grub-devel@gnu.org; Fri, 29 Nov 2013 12:01:06 -0500
-Received: by mail-la0-f41.google.com with SMTP id eo20so7164097lab.28
-	for <grub-devel@gnu.org>; Fri, 29 Nov 2013 09:01:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=from:to:subject:date:message-id;
-	bh=RM/Z3iFDMRRJunFNFGKrMSMOxNbC37p+HIcgROenBpE=;
-	b=opDJ1goKqoThs0Q6/UfYsLOdg/yV2XLI5uMg1HLVbpSn+IQ1e8GYLNfq7NV1Pn70rX
-	MBIdbioHu5tpdizoZWlE+bTXzihoFkMGkQ6aIp2KsT0xm73sBtgGdjvTIkYrMOEOjFf3
-	zh7fgubnz6oWoLFK0oKgxKFOmMLnfhQgpBIwx5O+7X5CKO01Pr/BnhRCjd/r4r/wc803
-	L27NzN9BqFjWkqdIBSKu26TrFN+3RavWIdtKVSqCcvg4xl/kLo0wEriiQ5W1qCvS7cHl
-	NR7WxWJolmutz+n0NFecJ4jJBa0Dx74tLC513NVPQjq78BpcGpIfo8XAkDiLO2MEaPOA
-	5FNg==
-X-Received: by 10.112.173.70 with SMTP id bi6mr28981lbc.56.1385744464782;
-	Fri, 29 Nov 2013 09:01:04 -0800 (PST)
-Received: from localhost.localdomain (ppp91-76-134-134.pppoe.mtu-net.ru.
-	[91.76.134.134])
-	by mx.google.com with ESMTPSA id ox6sm26286467lbb.6.2013.11.29.09.01.04
-	for <grub-devel@gnu.org>
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Fri, 29 Nov 2013 09:01:04 -0800 (PST)
-From: Andrey Borzenkov <arvidjaar@gmail.com>
-To: grub-devel@gnu.org
-Subject: [PATCH] add grub_qsort_strcmp to use when sorting array of strings
-Date: Fri, 29 Nov 2013 21:01:00 +0400
-Message-Id: <1385744460-6624-1-git-send-email-arvidjaar@gmail.com>
-X-Mailer: git-send-email 1.8.1.4
+	(envelope-from <cjwatson@ubuntu.com>) id 1VmRkY-000753-46
+	for grub-devel@gnu.org; Fri, 29 Nov 2013 12:21:07 -0500
+Received: from v6.chiark.greenend.org.uk ([2001:ba8:1e3::]:33723
+	helo=chiark.greenend.org.uk) by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <cjwatson@ubuntu.com>) id 1VmRkX-00074t-UX
+	for grub-devel@gnu.org; Fri, 29 Nov 2013 12:21:06 -0500
+Received: from [172.20.153.9] (helo=riva.pelham.vpn.ucam.org)
+	by chiark.greenend.org.uk (Debian Exim 4.72 #1) with esmtps
+	(return-path cjwatson@ubuntu.com) id 1VmRkX-0000t2-6x
+	for grub-devel@gnu.org; Fri, 29 Nov 2013 17:21:05 +0000
+Received: from ns1.pelham.vpn.ucam.org ([172.20.153.2] helo=riva.ucam.org)
+	by riva.pelham.vpn.ucam.org with esmtps
+	(TLS1.2:DHE_RSA_AES_128_CBC_SHA1:128) (Exim 4.80)
+	(envelope-from <cjwatson@ubuntu.com>) id 1VmRkQ-0001WA-0e
+	for grub-devel@gnu.org; Fri, 29 Nov 2013 17:20:58 +0000
+Date: Fri, 29 Nov 2013 17:20:56 +0000
+From: Colin Watson <cjwatson@ubuntu.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: [RFC][PATCH] Allow hotkeys to interrupt hidden menu
+Message-ID: <20131129172056.GH16321@riva.ucam.org>
+References: <CACtxs8pWwedHjgwRsShkAVPiYuAq=gyREq--AfUqVEsJHUJhEg@mail.gmail.com>
+	<CACtxs8pzFhEAxjFG3B3ZDY2Y3V=KpsC=sbG_1RHkTTThnowmew@mail.gmail.com>
+	<CACtxs8oYSbV-w=k_kLFWLZwVpPb8M3NhHcrW1OUrkTTZsM72ig@mail.gmail.com>
+	<20131127234057.GA23139@riva.ucam.org>
+	<20131128023056.GA19545@riva.ucam.org>
+	<CAEaD8JMyTg4aGDx6me+f_KG-VupuH2toS5KdXnd0BGqitjEkiQ@mail.gmail.com>
+	<20131128110428.GA9590@riva.ucam.org> <52974E75.2060003@gmail.com>
+	<20131129161845.GG16321@riva.ucam.org>
+	<20131129205603.1a2b6fa7@opensuse.site>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20131129205603.1a2b6fa7@opensuse.site>
+User-Agent: Mutt/1.5.21 (2010-09-15)
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4010:c03::229
+X-Received-From: 2001:ba8:1e3::
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -52,62 +56,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 29 Nov 2013 17:01:23 -0000
+X-List-Received-Date: Fri, 29 Nov 2013 17:21:08 -0000
 
-Compare function used in qsort gets arguments by reference, so strcmp
-cannot be used directly - it expects pointer to char, but gets pointer
-to pointer to char.
+On Fri, Nov 29, 2013 at 08:56:03PM +0400, Andrey Borzenkov wrote:
+> В Fri, 29 Nov 2013 16:18:45 +0000
+> Colin Watson <cjwatson@ubuntu.com> пишет:
+> > +Some laptop vendors provide an additional power-on button which boots
+> > +another OS.  GRUB supports such buttons with the @samp{GRUB_TIMEOUT_BUTTON},
+> > +@samp{GRUB_TIMEOUT_STYLE_BUTTON}, @samp{GRUB_DEFAULT_BUTTON},
+> > +@samp{GRUB_HIDDEN_TIMEOUT_BUTTON} and @samp{GRUB_BUTTON_CMOS_ADDRESS}
+> > +variables in default/grub (@pxref{Simple configuration}).
+> > +@samp{GRUB_TIMEOUT_BUTTON}, @samp{GRUB_TIMEOUT_STYLE_BUTTON},
+> > +@samp{GRUB_DEFAULT_BUTTON}, and @samp{GRUB_HIDDEN_TIMEOUT_BUTTON} are used
+> 
+> Please do not mention (resp. remove) deprecated options here. This falls
+> under "endorse usage" :)
 
-Introduce new helper grub_qsort_strcmp and use it in grub-install.
-This helper is going to be used in a couple more places as well so
-add it to global file, not in grub-install.c.
+Fixed, thanks.
 
----
- include/grub/util/misc.h | 2 ++
- util/grub-install.c      | 2 +-
- util/misc.c              | 8 ++++++++
- 3 files changed, 11 insertions(+), 1 deletion(-)
-
-diff --git a/include/grub/util/misc.h b/include/grub/util/misc.h
-index 6aacf23..192874d 100644
---- a/include/grub/util/misc.h
-+++ b/include/grub/util/misc.h
-@@ -47,4 +47,6 @@ void grub_util_init_nls (void);
- 
- void grub_util_host_init (int *argc, char ***argv);
- 
-+int grub_qsort_strcmp (const void *, const void *);
-+
- #endif /* ! GRUB_UTIL_MISC_HEADER */
-diff --git a/util/grub-install.c b/util/grub-install.c
-index 5354a6d..1870182 100644
---- a/util/grub-install.c
-+++ b/util/grub-install.c
-@@ -583,7 +583,7 @@ device_map_check_duplicates (const char *dev_map)
- 
-   fclose (fp);
- 
--  qsort (d, filled, sizeof (d[0]), (int (*) (const void *, const void *))strcmp);
-+  qsort (d, filled, sizeof (d[0]), grub_qsort_strcmp);
- 
-   for (i = 0; i + 1 < filled; i++)
-     if (strcmp (d[i], d[i+1]) == 0)
-diff --git a/util/misc.c b/util/misc.c
-index 0de340b..9eb1fc1 100644
---- a/util/misc.c
-+++ b/util/misc.c
-@@ -256,3 +256,11 @@ void
- grub_register_exported_symbols (void)
- {
- }
-+
-+/* Used in comparison of arrays of strings with qsort */
-+int
-+grub_qsort_strcmp (const void *p1, const void *p2)
-+{
-+  return strcmp(*(char **)p1, *(char **)p2);
-+}
-+
+  http://git.savannah.gnu.org/gitweb/?p=grub.git;a=commitdiff;h=f70ab525f941fc24cd721720751e2f0ff283b17c
+  
 -- 
-tg: (69ca97c..) u/qsort-fix (depends on: master)
+Colin Watson                                       [cjwatson@ubuntu.com]
 
