@@ -1,50 +1,42 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VmSHn-00036i-JW
-	for mharc-grub-devel@gnu.org; Fri, 29 Nov 2013 12:55:27 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:41468)
+	id 1VmSce-00014m-UQ
+	for mharc-grub-devel@gnu.org; Fri, 29 Nov 2013 13:17:00 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:46621)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1VmSHd-0002vY-9a
-	for grub-devel@gnu.org; Fri, 29 Nov 2013 12:55:25 -0500
+	(envelope-from <cjwatson@ubuntu.com>) id 1VmScb-00013S-NR
+	for grub-devel@gnu.org; Fri, 29 Nov 2013 13:16:58 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1VmSHU-0001LE-Kd
-	for grub-devel@gnu.org; Fri, 29 Nov 2013 12:55:17 -0500
-Received: from mail-la0-x231.google.com ([2a00:1450:4010:c03::231]:49941)
-	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1VmSHU-0001J6-Cs
-	for grub-devel@gnu.org; Fri, 29 Nov 2013 12:55:08 -0500
-Received: by mail-la0-f49.google.com with SMTP id er20so6873814lab.22
-	for <grub-devel@gnu.org>; Fri, 29 Nov 2013 09:55:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=date:from:to:subject:message-id:in-reply-to:references:mime-version
-	:content-type; bh=hWiLPFEM87P8hKrbCPrCY4vpZsXIJ+X5jfFKoUS4ZV0=;
-	b=QHbkl1aVDtglgtxHAKM1wKdPW6EdUtXlyQMTYo3/hm2t+yxFwr2kUZoDtwI0iWZmBK
-	AYzSRj5wJJM0wGnqXAq63ExzUgod14YT5FC+hQurb9RZtISMJJZOxK5Nq5LoQnnq3oFa
-	tLk+cFK+9BNLctqqtdhPI1uzpT2Xu/G5jOJv/f1ejmUud8q1IhvsxX95gEUvsbCAgrZq
-	f4rx1xFS7DSfyIuvH378nsrk56uwJJPz82kx2RhyNbOJ0PWk+YO9RQ9VCK8IdOsIBrmg
-	GjQWlTmTrCUg1BhTM1Nd/iLhfjcbUr1GVvHYAarDj+zvkZSAsa2j+qcQWx2qYnFSmKO/
-	Jnsw==
-X-Received: by 10.152.203.168 with SMTP id kr8mr1506812lac.44.1385747707094;
-	Fri, 29 Nov 2013 09:55:07 -0800 (PST)
-Received: from opensuse.site (ppp91-76-134-134.pppoe.mtu-net.ru.
-	[91.76.134.134])
-	by mx.google.com with ESMTPSA id xl4sm61281047lac.9.2013.11.29.09.55.05
-	for <grub-devel@gnu.org> (version=SSLv3 cipher=RC4-SHA bits=128/128);
-	Fri, 29 Nov 2013 09:55:06 -0800 (PST)
-Date: Fri, 29 Nov 2013 21:55:05 +0400
-From: Andrey Borzenkov <arvidjaar@gmail.com>
+	(envelope-from <cjwatson@ubuntu.com>) id 1VmSca-0000SE-K1
+	for grub-devel@gnu.org; Fri, 29 Nov 2013 13:16:57 -0500
+Received: from v6.chiark.greenend.org.uk ([2001:ba8:1e3::]:35931
+	helo=chiark.greenend.org.uk) by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <cjwatson@ubuntu.com>) id 1VmSca-0000R8-E7
+	for grub-devel@gnu.org; Fri, 29 Nov 2013 13:16:56 -0500
+Received: from [172.20.153.9] (helo=riva.pelham.vpn.ucam.org)
+	by chiark.greenend.org.uk (Debian Exim 4.72 #1) with esmtps
+	(return-path cjwatson@ubuntu.com) id 1VmScY-0006mH-VB
+	for grub-devel@gnu.org; Fri, 29 Nov 2013 18:16:55 +0000
+Received: from ns1.pelham.vpn.ucam.org ([172.20.153.2] helo=riva.ucam.org)
+	by riva.pelham.vpn.ucam.org with esmtps
+	(TLS1.2:DHE_RSA_AES_128_CBC_SHA1:128) (Exim 4.80)
+	(envelope-from <cjwatson@ubuntu.com>) id 1VmScY-0001lQ-4z
+	for grub-devel@gnu.org; Fri, 29 Nov 2013 18:16:54 +0000
+Date: Fri, 29 Nov 2013 18:16:52 +0000
+From: Colin Watson <cjwatson@ubuntu.com>
 To: grub-devel@gnu.org
-Subject: Re: 2.02 Release roadmap
-Message-ID: <20131129215505.69e1c34a@opensuse.site>
-In-Reply-To: <52938FB1.3000108@gmail.com>
-References: <52938FB1.3000108@gmail.com>
-X-Mailer: Claws Mail 3.9.2 (GTK+ 2.24.18; x86_64-suse-linux-gnu)
-Mime-Version: 1.0
-Content-Type: multipart/signed; micalg=PGP-SHA1;
-	boundary="Sig_/9V47V+jYPo2vRUDFcc_0r44";
-	protocol="application/pgp-signature"
+Subject: Re: pvgrub2 is merged
+Message-ID: <20131129181652.GI16321@riva.ucam.org>
+References: <527EA084.6000706@gmail.com> <20131129132422.GC16321@riva.ucam.org>
+	<20131129214427.02439ae0@opensuse.site>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20131129214427.02439ae0@opensuse.site>
+User-Agent: Mutt/1.5.21 (2010-09-15)
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4010:c03::231
+X-Received-From: 2001:ba8:1e3::
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -57,33 +49,60 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 29 Nov 2013 17:55:25 -0000
+X-List-Received-Date: Fri, 29 Nov 2013 18:16:58 -0000
 
---Sig_/9V47V+jYPo2vRUDFcc_0r44
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+On Fri, Nov 29, 2013 at 09:44:27PM +0400, Andrey Borzenkov wrote:
+> В Fri, 29 Nov 2013 13:24:22 +0000
+> Colin Watson <cjwatson@ubuntu.com> пишет:
+> > On Sat, Nov 09, 2013 at 09:52:20PM +0100, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
+> > > Hello, all. pvgrub2 has just became part of upstream grub as ports
+> > > i386-xen and x86_64-xen.
+> > 
+> > Could anyone offer packaging advice for which ports should be built
+> > here?  Is it reasonable to assume that a 32-bit userspace only needs the
+> > 32-bit Xen port and a 64-bit userspace only needs the 64-bit Xen port,
+> > or is it possible that there could be cross-architecture combinations
+> > here?  Does the architecture of the GRUB port have to match the
+> > architecture of the Xen hypervisor?
+> 
+> I guess this question is better asked on xen-devel.
 
-=D0=92 Mon, 25 Nov 2013 18:58:09 +0100
-Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com> =D0=BF=D0=B8=
-=D1=88=D0=B5=D1=82:
+I'm not subscribed there, and was hoping not to have to start by
+explaining PV-GRUB2, especially since I don't fully understand it myself
+yet. :-)
 
-> - Andrey's inline inode patch
->=20
+> Assuming we have 64 bit dom0 and try to boot 32 bit domU. Is it
+> possible to start with loading 64 bit grub that loads 32 bit kernel
+> and jumps to it? If yes (and in other direction too) situation becomes
+> relatively simple.
 
-Should I commit it? I will be off next week and not sure how much time
-I will have over next week until 16 December.
+This is why I want to know exactly what's compatible with what, indeed.
+I can answer part of the question by code inspection: I see in
+grub-core/loader/i386/xen.c that the GRUB Xen port can only load Linux
+kernels that exactly match its own architecture.  That means that we
+have four entities, any of which are potentially 32-bit or 64-bit, and
+we need to know the full compatibility matrix:
 
---Sig_/9V47V+jYPo2vRUDFcc_0r44
-Content-Type: application/pgp-signature; name=signature.asc
-Content-Disposition: attachment; filename=signature.asc
+  dom0
+    ... can run? ...
+  domU
+    ... can load? ...
+  GRUB
+    ... can load? ...
+  guest kernel
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v2.0.19 (GNU/Linux)
+I gather that OpenSUSE only supports 64-bit hypervisors?  If so then you
+probably don't care about the first part, but I'd still like to
+understand it.
 
-iEYEARECAAYFAlKY1PkACgkQR6LMutpd94we5QCdFWPfnRUKpmWCaDcR5NEFIh3J
-EEwAn2HtnIDEQ4q6IVW9swAxhFrv3NUg
-=KAGG
------END PGP SIGNATURE-----
+I would assume that you can't run a 64-bit GRUB on a 32-bit domU because
+the guest won't have a suitable memory layout, but I don't know for
+sure.  I also assume that if you have a 32-bit hypervisor you can't run
+anything 64-bit on top of it, but ditto.
 
---Sig_/9V47V+jYPo2vRUDFcc_0r44--
+It would be nice to know why the restriction that GRUB must match the
+guest kernel exists, and whether this is intrinsic or fixable.
+
+-- 
+Colin Watson                                       [cjwatson@ubuntu.com]
 
