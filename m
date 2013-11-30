@@ -1,55 +1,51 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Vmhy6-0000AO-Jm
-	for mharc-grub-devel@gnu.org; Sat, 30 Nov 2013 05:40:10 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:35041)
+	id 1VmiHe-00066S-Qm
+	for mharc-grub-devel@gnu.org; Sat, 30 Nov 2013 06:00:22 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:37458)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Vmhxv-0008WM-Ry
-	for grub-devel@gnu.org; Sat, 30 Nov 2013 05:40:08 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1VmiHV-00065Y-HG
+	for grub-devel@gnu.org; Sat, 30 Nov 2013 06:00:21 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Vmhxn-00062p-Et
-	for grub-devel@gnu.org; Sat, 30 Nov 2013 05:39:59 -0500
-Received: from mail-ea0-x236.google.com ([2a00:1450:4013:c01::236]:46640)
+	(envelope-from <arvidjaar@gmail.com>) id 1VmiHL-0003f5-JY
+	for grub-devel@gnu.org; Sat, 30 Nov 2013 06:00:13 -0500
+Received: from mail-lb0-x22b.google.com ([2a00:1450:4010:c04::22b]:62951)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Vmhxn-00062j-7R
-	for grub-devel@gnu.org; Sat, 30 Nov 2013 05:39:51 -0500
-Received: by mail-ea0-f182.google.com with SMTP id o10so10391182eaj.27
-	for <grub-devel@gnu.org>; Sat, 30 Nov 2013 02:39:50 -0800 (PST)
+	(envelope-from <arvidjaar@gmail.com>) id 1VmiHL-0003Z3-Aj
+	for grub-devel@gnu.org; Sat, 30 Nov 2013 06:00:03 -0500
+Received: by mail-lb0-f171.google.com with SMTP id q8so7467724lbi.16
+	for <grub-devel@gnu.org>; Sat, 30 Nov 2013 03:00:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type;
-	bh=aRjY9jml8ZM6i50XSyHPW/dCO7NXfrQN86+h1/Pi8Fg=;
-	b=K/nkAZtTWjpiUcUG8CV+n7IohqWIDtUQxCmDP2E4xyT56lDwxMnHpTSz6vhzRnzWsC
-	Z3HlwYQHKGugj5c0tEmy+8z9eAy5s52FVAytdcii8LPjbw5Y2CcWFC0bNFet3eKbJsi6
-	OeGjNskXPujHUH3nN0R6ItPwQP/dH/ckX01bqpB7ybdM14YESP7/mhmpctx0Nj2CCjBq
-	1y/IoMQL16slwb2MxetP3btycp7hH019qaxgtwOjZXtrTBw57K6bdCeA1SYwKhJRdR8h
-	GO0y0z7pUMIXA575tFwuCXoNX3g1Zl4R+u0m4X4OmHDOzqSf9GNhQSQoBgNRQ5xJysxW
-	2QoQ==
-X-Received: by 10.15.67.195 with SMTP id u43mr32422540eex.14.1385807990345;
-	Sat, 30 Nov 2013 02:39:50 -0800 (PST)
-Received: from [192.168.1.16] (31-249.1-85.cust.bluewin.ch. [85.1.249.31])
-	by mx.google.com with ESMTPSA id 4sm37387951eed.14.2013.11.30.02.39.49
-	for <grub-devel@gnu.org>
-	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Sat, 30 Nov 2013 02:39:49 -0800 (PST)
-Message-ID: <5299C075.9010408@gmail.com>
-Date: Sat, 30 Nov 2013 11:39:49 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:17.0) Gecko/20131005 Icedove/17.0.9
-MIME-Version: 1.0
+	h=date:from:to:subject:message-id:in-reply-to:references:mime-version
+	:content-type; bh=CnXn+2IwEWUUzlnbyoeK2JDUlaLZp/Fq5aEWrG2GZps=;
+	b=cPpFTjT2d+WsP55pX99wuJLenNhLUYEIb7uWC1/wPFqOBYUsEQV46iijnDx1YmGRcw
+	9s8JFBkzeWFMv6Ax3mTzCI7PXHpho5VBoHfRGX8YmTraF6GSiEbbrK8Sicybh9x0xi+D
+	Ff/bVDWd5hjdQN6qZfcnLw5Vdrz4UMsq0g1NdScZ9MTmuH4GcDBGc/MWg+HmE982jwtO
+	g155zVCP1irY/uEMtr3DX9vymqQ17HE89gNIVn7V9P/RjW3ktCwljsUg2z1uxT4SwAe/
+	ACaOBoUlCO/05cLGmvQhkn5Thn/zBABsfVq+NWVD5xQikxXcQUptqUxKi1Y0r/rJ0Rp3
+	Auyg==
+X-Received: by 10.112.204.74 with SMTP id kw10mr36717049lbc.13.1385809201611; 
+	Sat, 30 Nov 2013 03:00:01 -0800 (PST)
+Received: from opensuse.site (ppp91-76-134-134.pppoe.mtu-net.ru.
+	[91.76.134.134])
+	by mx.google.com with ESMTPSA id xl4sm64715504lac.9.2013.11.30.03.00.00
+	for <grub-devel@gnu.org> (version=SSLv3 cipher=RC4-SHA bits=128/128);
+	Sat, 30 Nov 2013 03:00:00 -0800 (PST)
+Date: Sat, 30 Nov 2013 14:59:59 +0400
+From: Andrey Borzenkov <arvidjaar@gmail.com>
 To: grub-devel@gnu.org
-Subject: Re: [PATCH] document sleep command exit codes
-References: <20131129161845.GG16321@riva.ucam.org>
-	<1385746197-8215-1-git-send-email-arvidjaar@gmail.com>
-In-Reply-To: <1385746197-8215-1-git-send-email-arvidjaar@gmail.com>
-X-Enigmail-Version: 1.5.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="----enig2GBTKOQAWPFDUPIFJXJWR"
+Subject: Re: [PATCH] add grub_qsort_strcmp to use when sorting array of strings
+Message-ID: <20131130145959.0c2f158a@opensuse.site>
+In-Reply-To: <5299C050.4040507@gmail.com>
+References: <1385744460-6624-1-git-send-email-arvidjaar@gmail.com>
+	<5299C050.4040507@gmail.com>
+X-Mailer: Claws Mail 3.9.2 (GTK+ 2.24.18; x86_64-suse-linux-gnu)
+Mime-Version: 1.0
+Content-Type: multipart/signed; micalg=PGP-SHA1;
+	boundary="Sig_/w_66LVsrLDsughuNN2fKzAS";
+	protocol="application/pgp-signature"
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4013:c01::236
+X-Received-From: 2a00:1450:4010:c04::22b
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -62,61 +58,43 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 30 Nov 2013 10:40:08 -0000
+X-List-Received-Date: Sat, 30 Nov 2013 11:00:22 -0000
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
-------enig2GBTKOQAWPFDUPIFJXJWR
+--Sig_/w_66LVsrLDsughuNN2fKzAS
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-On 29.11.2013 18:29, Andrey Borzenkov wrote:
->>                          "sleep --interruptible" returns true (i.e. 0)=
+=D0=92 Sat, 30 Nov 2013 11:39:12 +0100
+Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com> =D0=BF=D0=B8=
+=D1=88=D0=B5=D1=82:
 
->> if and only if the timeout expires *without* being interrupted,=20
->=20
-> This should not require digging in sources ...
->=20
-Go ahead
-> ---
->  docs/grub.texi | 3 ++-
->  1 file changed, 2 insertions(+), 1 deletion(-)
->=20
-> diff --git a/docs/grub.texi b/docs/grub.texi
-> index 529e328..ceea7eb 100644
-> --- a/docs/grub.texi
-> +++ b/docs/grub.texi
-> @@ -4883,7 +4883,8 @@ Alias for @code{hashsum --hash sha512 arg @dots{}=
-}. See command @command{hashsum
->  @deffn Command sleep [@option{--verbose}] [@option{--interruptible}] c=
-ount
->  Sleep for @var{count} seconds. If option @option{--interruptible} is g=
-iven,
->  allow @key{ESC} to interrupt sleep. With @option{--verbose} show count=
-down
-> -of remaining seconds.
-> +of remaining seconds. Exit code is set to 0 if timeout expired and to =
-1
-> +if timeout was interrupted by @key{ESC}.
->  @end deffn
-> =20
-> =20
->=20
+> On 29.11.2013 18:01, Andrey Borzenkov wrote:
+> > Compare function used in qsort gets arguments by reference, so strcmp
+> > cannot be used directly - it expects pointer to char, but gets pointer
+> > to pointer to char.
+> >=20
+> > Introduce new helper grub_qsort_strcmp and use it in grub-install.
+> > This helper is going to be used in a couple more places as well so
+> > add it to global file, not in grub-install.c.
+> >=20
+> Nice catch. But I don't we have enough use for grub_qsort_strcmp to make
+> it global. Can you make it static in grub-install.c ?
 
+I have pending patches to sort long lists in help output of commands
+(grub-mkimage and grub-probe target lists). They are long enough to
+wish some ordering.
 
-
-------enig2GBTKOQAWPFDUPIFJXJWR
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+--Sig_/w_66LVsrLDsughuNN2fKzAS
+Content-Type: application/pgp-signature; name=signature.asc
+Content-Disposition: attachment; filename=signature.asc
 
 -----BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.15 (GNU/Linux)
-Comment: Using GnuPG with Icedove - http://www.enigmail.net/
+Version: GnuPG v2.0.19 (GNU/Linux)
 
-iF4EAREKAAYFAlKZwHUACgkQmBXlbbo5nOsxNgEAqeqtIcegAHGmo2ZT5WgLcb+r
-7wL8WulgWMPZWxgSvoIBAIfZ/ef5RuDklfNMDtlrTYgJqX+Yk4IQ4rImbqkiopwz
-=1q+H
+iEYEARECAAYFAlKZxS8ACgkQR6LMutpd94w0SACeMMBvPn/QOBN8S6Z3LMmRRJz4
+Qd0An2iILzVPEEoymAPeaAji5IX0FWvw
+=MvGy
 -----END PGP SIGNATURE-----
 
-------enig2GBTKOQAWPFDUPIFJXJWR--
+--Sig_/w_66LVsrLDsughuNN2fKzAS--
 
