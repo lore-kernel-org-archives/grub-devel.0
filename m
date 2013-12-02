@@ -1,57 +1,60 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VnZBN-0002qa-JI
-	for mharc-grub-devel@gnu.org; Mon, 02 Dec 2013 14:29:25 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:48188)
+	id 1VnZM2-0007Vl-78
+	for mharc-grub-devel@gnu.org; Mon, 02 Dec 2013 14:40:26 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:50666)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jonmccune@google.com>) id 1VnZBJ-0002lv-Vd
-	for grub-devel@gnu.org; Mon, 02 Dec 2013 14:29:23 -0500
+	(envelope-from <leif.lindholm@linaro.org>) id 1VnZLu-0007Py-Jm
+	for grub-devel@gnu.org; Mon, 02 Dec 2013 14:40:24 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jonmccune@google.com>) id 1VnZBH-0006Cm-Dw
-	for grub-devel@gnu.org; Mon, 02 Dec 2013 14:29:21 -0500
-Received: from mail-ie0-x22b.google.com ([2607:f8b0:4001:c03::22b]:44404)
+	(envelope-from <leif.lindholm@linaro.org>) id 1VnZLm-0001Na-6J
+	for grub-devel@gnu.org; Mon, 02 Dec 2013 14:40:18 -0500
+Received: from mail-we0-f175.google.com ([74.125.82.175]:56121)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jonmccune@google.com>) id 1VnZBH-0006CW-8o
-	for grub-devel@gnu.org; Mon, 02 Dec 2013 14:29:19 -0500
-Received: by mail-ie0-f171.google.com with SMTP id ar20so21185586iec.2
-	for <grub-devel@gnu.org>; Mon, 02 Dec 2013 11:29:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=20120113;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type; bh=9v7/8jS6ec9Ujc7jM4QjZ4qSCjOlWg0rM9pXvPwS1ts=;
-	b=GcbpxzPHNv9bAPChMrSu7x5OFUJ6RJkqeRURoOUfUZWRhJUQiWgnMfeZZ/kUXwWC9V
-	HZS6oC/39k00afOSA3AUbPypiZ8qmDrFZg9h2c56la4IT8+noKkrA+oHJ84z5xoyjC/j
-	NpmReNvd3EVSQAJfmTKZU0103mhdVnU36yWeE78UGLhE8YeYDABAA6xIkUUdD8cpZUX4
-	jS+IX859UETxSs8FH6KaJxj4QM0Lpzitj36tLqFIvQoiP5pEegfd6dYwxslKit5fm8Bm
-	Ks69QF2xC1wczWj9Gi2pqHkyyY0zGJYj9k+eVWkXo8XGUWxgir87tg1Z8PYZEa9w3gHn
-	WPSg==
+	(envelope-from <leif.lindholm@linaro.org>) id 1VnZLm-0001NW-0n
+	for grub-devel@gnu.org; Mon, 02 Dec 2013 14:40:10 -0500
+Received: by mail-we0-f175.google.com with SMTP id p61so12263645wes.6
+	for <grub-devel@gnu.org>; Mon, 02 Dec 2013 11:40:09 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20130820;
-	h=x-gm-message-state:mime-version:in-reply-to:references:date
-	:message-id:subject:from:to:content-type;
-	bh=9v7/8jS6ec9Ujc7jM4QjZ4qSCjOlWg0rM9pXvPwS1ts=;
-	b=B7SDfnduk8wmxvEhceslQuVQbnrQxN9WcwQnPEt9t3yazWWI0EkkUhM1w9rIqBHwtx
-	Kmam3gQoE2qwkOCmXsLE+EraqlEYWpweFobSJqvfO1QiBNggxwM1UHwPsp28FSo3hNI4
-	EImg8XBl0EyxODjaLrM2DvXgdMX4O6kqDtQM4iqqURb8yXlsexl55el0oMO2PYbOCP8p
-	U70BjLMtTVkI81wXSbXFfoxAoH6dcDRalbUa5aaEH8CL2r/I/XabixmReZRlOjOx0Ja6
-	gRGU9OVEXWYsgaUSLq7/7QVJnZRmgAJe62QtGxiuyVoy6hrh/Q1d3SwihpJsBfb4Eo1R
-	h5EA==
-X-Gm-Message-State: ALoCoQn6+afuo0fMu04ZZdTRDlP4j6EaI16+Zu4INuNkdK6KWvbZ2Vy3CdmYgEsSnrf0KqNdBdT92elylTkJNhXKxm8c0BfNb8/hjytL2063F/abrpXXofqX/Gpp+noSy4jSvFjDksvnV7Y8yOR53ZHJAj+iob7nUrxn7f7GsE4Z1yk4OTUzty7ses7VYIrR/0d06klf+YZj
-MIME-Version: 1.0
-X-Received: by 10.50.62.3 with SMTP id u3mr19194290igr.49.1386012558564; Mon,
-	02 Dec 2013 11:29:18 -0800 (PST)
-Received: by 10.64.81.17 with HTTP; Mon, 2 Dec 2013 11:29:18 -0800 (PST)
-In-Reply-To: <529CDD89.6050808@gmail.com>
-References: <1386011595-14832-1-git-send-email-jonmccune@google.com>
-	<529CDD89.6050808@gmail.com>
-Date: Mon, 2 Dec 2013 11:29:18 -0800
-Message-ID: <CADtfRCUWzD4RSzm3_DvYBPzkSOvRg-rsA0fDfUQ+51xTGwL0hg@mail.gmail.com>
-Subject: Re: [PATCH v0] Make clear that passing --grub-mkimage to grub-install
-	is not supported.
-From: Jonathan McCune <jonmccune@google.com>
+	h=x-gm-message-state:date:from:to:subject:message-id:references
+	:mime-version:content-type:content-disposition
+	:content-transfer-encoding:in-reply-to:user-agent;
+	bh=XUl69+pTFvE12QD87ngT+eCRc7VBNbzIHW5KZGSqDy0=;
+	b=mgChnDVeULFNr0pfCaLnllazKe99AKJBFGVDBffMSMqbNBga516Q6siqzAVNNMGO71
+	ZjznaEGMWI6ia+HOcHvIRRcvJZz0AyUJIJ3JtzfW2tW+E45K72TPe+bSk4HSXr9ZiSky
+	yS44sc//YhNU5PYuOn08IlQzzrgcySZgj0OPhaFkX7URsqAH+DcX2Ct1DQG6s7cZ8bEy
+	DumNdvikCo0MmgK+brkJyD4tmooS3gDneHsyzuDyz7s+AEHkYyZDaCuK5ahZr35HnHh7
+	IRQwG8kgNqtvazI/rn+eFLGChA9767AUpZ6gApw9LjedwN4eQz10NLx2ZD0bFgWdarww
+	pV5Q==
+X-Gm-Message-State: ALoCoQnCeSv2A0qYk10IoJOWp9TRXpBPe9aEe63aAZcACTQNAHuK3dz5DHAEfLcKH93zjOhhIoE6
+X-Received: by 10.180.198.46 with SMTP id iz14mr19779657wic.40.1386013209051; 
+	Mon, 02 Dec 2013 11:40:09 -0800 (PST)
+Received: from rocoto.smurfnet.nu ([2001:4b98:dc0:41:216:3eff:fea7:75f3])
+	by mx.google.com with ESMTPSA id y20sm25090184wib.0.2013.12.02.11.40.06
+	for <grub-devel@gnu.org>
+	(version=TLSv1.2 cipher=RC4-SHA bits=128/128);
+	Mon, 02 Dec 2013 11:40:07 -0800 (PST)
+Date: Mon, 2 Dec 2013 20:40:20 +0100
+From: Leif Lindholm <leif.lindholm@linaro.org>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary=047d7bdc15e835fb3704ec923244
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2607:f8b0:4001:c03::22b
+Subject: Re: [PATCH, RFC, RFT] ARM relocation fixes
+Message-ID: <20131202194020.GN24997@rocoto.smurfnet.nu>
+References: <529AD1E8.8010305@gmail.com>
+	<20131202105330.GA24997@rocoto.smurfnet.nu>
+	<529C6820.9090902@gmail.com>
+	<20131202112846.GC24997@rocoto.smurfnet.nu>
+	<529C7305.5070002@gmail.com>
+	<20131202133051.GE24997@rocoto.smurfnet.nu>
+	<529CC74C.2060903@gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <529CC74C.2060903@gmail.com>
+User-Agent: Mutt/1.5.21 (2010-09-15)
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+	[fuzzy]
+X-Received-From: 74.125.82.175
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -64,54 +67,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 02 Dec 2013 19:29:23 -0000
+X-List-Received-Date: Mon, 02 Dec 2013 19:40:25 -0000
 
---047d7bdc15e835fb3704ec923244
-Content-Type: text/plain; charset=ISO-8859-7
-Content-Transfer-Encoding: quoted-printable
-
-On Mon, Dec 2, 2013 at 11:20 AM, Vladimir '=F6-coder/phcoder' Serbinenko <
-phcoder@gmail.com> wrote:
-
-> On 02.12.2013 20:13, Jon McCune wrote:
-> > A reasonable alternative would be to completely remove all traces
-> > of --grub-mkimage, and simply have it fail like any other unrecognized
-> > flag to grub-install, but this will not be as clear to those who may
-> > go looking for what has happened to --grub-mkimage.
-> >
-> The reason for this option was to specify where grub-mkimage is located.
-> Your ways of using it were unsupported interface abuses. I have never
-> seen any script abusing grub-mkimage such way (that is other than yours).
+On Mon, Dec 02, 2013 at 06:45:48PM +0100, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
+> > My default ARMv7 UEFI build fails to grub-install with
+> > /work/local/grub/uefi/sbin/grub-install: error: bl/b.w targettting ARM.
 >
+> This is a problem because of asm functions which are always ARM and gcc
+> uses bl to jump to them from thumb that an't be satisified. I wonder if
+> it's better to add veneers to mkimage or to add explicit thumb interwork
+> to all asm functions like I did in my other patch.
 
-Okay, nevermind this patch then.
+Ah. When linking with a standalone linker, it rewrites BL to BLX where
+this is required for state change - so doing that #ifdef GRUB_UTIL
+wouldn't be wrong.
 
--Jon
+> In my local build
+> I've cheated by decraling all those functions with __attribute__
+> ((long_call)) but it's probably not right solution so I didn't commit it.
 
---047d7bdc15e835fb3704ec923244
-Content-Type: text/html; charset=ISO-8859-7
-Content-Transfer-Encoding: quoted-printable
+On a lazy note, putting -mlong-calls back into CFLAGS_PLATFORM resolves
+this issue (since it forces full address loads into PC rather than
+using relative addressing and unconditional instruction set state
+change).
 
-<div dir=3D"ltr"><div class=3D"gmail_extra"><div class=3D"gmail_quote">On M=
-on, Dec 2, 2013 at 11:20 AM, Vladimir &#39;=F6-coder/phcoder&#39; Serbinenk=
-o <span dir=3D"ltr">&lt;<a href=3D"mailto:phcoder@gmail.com" target=3D"_bla=
-nk">phcoder@gmail.com</a>&gt;</span> wrote:<br>
-<blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1p=
-x #ccc solid;padding-left:1ex"><div class=3D"im">On 02.12.2013 20:13, Jon M=
-cCune wrote:<br>
-&gt; A reasonable alternative would be to completely remove all traces<br>
-&gt; of --grub-mkimage, and simply have it fail like any other unrecognized=
-<br>
-&gt; flag to grub-install, but this will not be as clear to those who may<b=
-r>
-&gt; go looking for what has happened to --grub-mkimage.<br>
-&gt;<br>
-</div>The reason for this option was to specify where grub-mkimage is locat=
-ed.<br>
-Your ways of using it were unsupported interface abuses. I have never<br>
-seen any script abusing grub-mkimage such way (that is other than yours).<b=
-r></blockquote><div><br></div><div>Okay, nevermind this patch then.</div><d=
-iv><br></div><div>-Jon</div><div><br></div></div></div></div>
-
---047d7bdc15e835fb3704ec923244--
+/
+    Leif
 
