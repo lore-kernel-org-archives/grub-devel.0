@@ -1,38 +1,39 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VnRuc-0000DW-Kf
-	for mharc-grub-devel@gnu.org; Mon, 02 Dec 2013 06:43:38 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:53377)
+	id 1VnRxP-0002B5-Ec
+	for mharc-grub-devel@gnu.org; Mon, 02 Dec 2013 06:46:31 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:54696)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VnRuU-0000DG-Me
-	for grub-devel@gnu.org; Mon, 02 Dec 2013 06:43:37 -0500
+	(envelope-from <phcoder@gmail.com>) id 1VnRxI-0002AL-FV
+	for grub-devel@gnu.org; Mon, 02 Dec 2013 06:46:29 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VnRuJ-0006Oa-Uf
-	for grub-devel@gnu.org; Mon, 02 Dec 2013 06:43:30 -0500
-Received: from mail-ea0-x22a.google.com ([2a00:1450:4013:c01::22a]:61487)
+	(envelope-from <phcoder@gmail.com>) id 1VnRxC-0007Z8-R6
+	for grub-devel@gnu.org; Mon, 02 Dec 2013 06:46:24 -0500
+Received: from mail-ea0-x22e.google.com ([2a00:1450:4013:c01::22e]:64181)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VnRuJ-0006MK-JL
-	for grub-devel@gnu.org; Mon, 02 Dec 2013 06:43:19 -0500
-Received: by mail-ea0-f170.google.com with SMTP id k10so8932849eaj.15
-	for <grub-devel@gnu.org>; Mon, 02 Dec 2013 03:43:18 -0800 (PST)
+	(envelope-from <phcoder@gmail.com>) id 1VnRxC-0007Ye-Gg
+	for grub-devel@gnu.org; Mon, 02 Dec 2013 06:46:18 -0500
+Received: by mail-ea0-f174.google.com with SMTP id b10so8787779eae.33
+	for <grub-devel@gnu.org>; Mon, 02 Dec 2013 03:46:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=message-id:date:from:user-agent:mime-version:to:subject:references
 	:in-reply-to:content-type;
-	bh=6hFPyK+UwjKVJCfbZcd8ydSf5Pa37x+2jmTJdjdPfFU=;
-	b=LJCRbgBE10aJLh5BLgsZvwuy1Sly62c5+HhN2cMnUqF45xgDVFQ5YenkkvS3jMNgCe
-	iuDcguy9opS4FlZbyY2TAeWvf1nyGofynUPDi4FLNCXrYDbnPjQj7g0HCgv+bSSJWV+H
-	n8CSBQEyAFmmmmgeiANZJBMMD3zUCfNdDPJkHLatB82NL7WBLVE4jZqCqxbdSWhU6PzR
-	rLEs/NbyjG1zmGfji6BbnAKBsFMuA/BIeTxKpJNYv0fFKkx52gIhz4NEWV7DtqVqSK7T
-	sNAQwdbnbi+YNyc7W2YYCMotbfDZ6aNGzuPJcnUwreOVzwYFgikaG7+z8TLZj9EW91gU
-	Uhag==
-X-Received: by 10.14.225.137 with SMTP id z9mr52732eep.145.1385984598684;
-	Mon, 02 Dec 2013 03:43:18 -0800 (PST)
+	bh=Enr2fvMtdirDK3vK4gPouzDqIK3jVQQwTmcLGV/FXq0=;
+	b=SDNCEQaRgaAtCLDCPd7IUXDDaW9jvb243JXE4sEXatbkmCkJB7xlP2wnrVbGgzNRpG
+	ydgN21p3fMYIoZY7KvBnEwN4dSy8b1iFgwzTQ28Ld3pPOkgbvkv33PBqf1qe9rlO2jzw
+	xIN/xTa/UMIA4pfdkieuw0vahvK384lIV/AQn3KOy2tobuVM7VX4H/Uyhi1ZPA5Ocy/d
+	VeA5VRG058upMgF6Yz+7H9F3PPn2+zMGKvucrth7nrpZg0SZtZ/QzI+dXecrU6Es4YfP
+	Js/9S8RCgVJYcclA1rL+8uJAGv1KfdnmIgEeCOAGpNP69xHUQbzoqM+EF6DvYCboOb1y
+	hyXA==
+X-Received: by 10.14.207.194 with SMTP id n42mr510450eeo.76.1385984777452;
+	Mon, 02 Dec 2013 03:46:17 -0800 (PST)
 Received: from [192.168.42.154] (146-236.197-178.cust.bluewin.ch.
-	[178.197.236.146]) by mx.google.com with ESMTPSA id
-	o47sm70150123eem.21.2013.12.02.03.43.14 for <grub-devel@gnu.org>
+	[178.197.236.146])
+	by mx.google.com with ESMTPSA id h48sm69955037eev.3.2013.12.02.03.46.15
+	for <grub-devel@gnu.org>
 	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Mon, 02 Dec 2013 03:43:18 -0800 (PST)
-Message-ID: <529C724F.3030006@gmail.com>
-Date: Mon, 02 Dec 2013 12:43:11 +0100
+	Mon, 02 Dec 2013 03:46:16 -0800 (PST)
+Message-ID: <529C7305.5070002@gmail.com>
+Date: Mon, 02 Dec 2013 12:46:13 +0100
 From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
 	<phcoder@gmail.com>
 User-Agent: Mozilla/5.0 (X11; Linux x86_64;
@@ -48,10 +49,10 @@ In-Reply-To: <20131202112846.GC24997@rocoto.smurfnet.nu>
 X-Enigmail-Version: 1.5.1
 Content-Type: multipart/signed; micalg=pgp-sha512;
 	protocol="application/pgp-signature";
-	boundary="----enig2IRFFDPLVDQEVEKQQLOVI"
+	boundary="----enig2HSAOHGESGUECXKJFXCKB"
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4013:c01::22a
+X-Received-From: 2a00:1450:4013:c01::22e
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -64,10 +65,10 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 02 Dec 2013 11:43:37 -0000
+X-List-Received-Date: Mon, 02 Dec 2013 11:46:30 -0000
 
 This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
-------enig2IRFFDPLVDQEVEKQQLOVI
+------enig2HSAOHGESGUECXKJFXCKB
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
@@ -97,6 +98,7 @@ om
 >=20
 > Ok, I'll hold off.
 >=20
+I've uploaded current work to phcoder/reloc
 >>> on Saturday, based on a bug report
 >>> from Jon Masters @ Red Hat. Although an unlikely corner case, it does=
 
@@ -148,7 +150,6 @@ rget,
 > which isn't wrong, but that offset test can only fail when your GRUB
 > kernel is greater than 128MB in size.
 >=20
-True that's why it just aborts the image creation.
 > /
 >     Leif
 >=20
@@ -160,7 +161,7 @@ True that's why it just aborts the image creation.
 
 
 
-------enig2IRFFDPLVDQEVEKQQLOVI
+------enig2HSAOHGESGUECXKJFXCKB
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="signature.asc"
@@ -169,10 +170,10 @@ Content-Disposition: attachment; filename="signature.asc"
 Version: GnuPG v1.4.15 (GNU/Linux)
 Comment: Using GnuPG with Icedove - http://www.enigmail.net/
 
-iF4EAREKAAYFAlKcck8ACgkQmBXlbbo5nOu+1wD/Zvnbav7nZTeocFqU8RkccBDY
-EpwYaNde0X3sukYnkOMBAK+mJLgpBTa1mQGIwfCkcLOBbvJYkXFMiN//micu66do
-=+pUP
+iF4EAREKAAYFAlKccwUACgkQmBXlbbo5nOv49AD7BcbJwlef0uCNGvRQb/cVhDWq
+xJSmHtObofWcQsqVUT0BAIOESwkAtFAurymdH+IMesJdSaGpE7JiCwNHBKNzwEI8
+=cDaK
 -----END PGP SIGNATURE-----
 
-------enig2IRFFDPLVDQEVEKQQLOVI--
+------enig2HSAOHGESGUECXKJFXCKB--
 
