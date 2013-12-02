@@ -1,43 +1,55 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VnHNL-00082R-Jj
-	for mharc-grub-devel@gnu.org; Sun, 01 Dec 2013 19:28:35 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:43389)
+	id 1VnKfY-000579-R6
+	for mharc-grub-devel@gnu.org; Sun, 01 Dec 2013 22:59:36 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:35316)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <sevenbitstech@gmail.com>) id 1VnHNH-000822-Ng
-	for grub-devel@gnu.org; Sun, 01 Dec 2013 19:28:33 -0500
+	(envelope-from <phcoder@gmail.com>) id 1VnKfS-0004xI-ND
+	for grub-devel@gnu.org; Sun, 01 Dec 2013 22:59:35 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <sevenbitstech@gmail.com>) id 1VnHNG-0007sR-4t
-	for grub-devel@gnu.org; Sun, 01 Dec 2013 19:28:31 -0500
-Received: from mail-oa0-x22b.google.com ([2607:f8b0:4003:c02::22b]:41461)
+	(envelope-from <phcoder@gmail.com>) id 1VnKfK-0004iW-TU
+	for grub-devel@gnu.org; Sun, 01 Dec 2013 22:59:30 -0500
+Received: from mail-ea0-x235.google.com ([2a00:1450:4013:c01::235]:49813)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <sevenbitstech@gmail.com>) id 1VnHNF-0007sN-TM
-	for grub-devel@gnu.org; Sun, 01 Dec 2013 19:28:30 -0500
-Received: by mail-oa0-f43.google.com with SMTP id i7so12468313oag.30
-	for <grub-devel@gnu.org>; Sun, 01 Dec 2013 16:28:28 -0800 (PST)
+	(envelope-from <phcoder@gmail.com>) id 1VnKfK-0004hW-Ii
+	for grub-devel@gnu.org; Sun, 01 Dec 2013 22:59:22 -0500
+Received: by mail-ea0-f181.google.com with SMTP id m10so8484758eaj.40
+	for <grub-devel@gnu.org>; Sun, 01 Dec 2013 19:59:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type; bh=QxVGFRVICJ2ZSz6DSPpudpG67JhNqaFBoJun4fFPv7M=;
-	b=D3ZpNh9wT8S/vSopGGII/qvLv19aDzItL2/icGADVwNtM2QtSUfAPxSE+aQl9k0Zff
-	8kZzu36SWbBlVu5Qx4Kh5l4c1qduiKi0dJphwOhUtTwd9EiKJljDeBvglqLA/Rjj+2fW
-	xlxSP0jlB5rPv0cHurKnvPEzloBDfURPwJ7eEvV5+os/IhmO96OVWescByA43rpmzSF5
-	m4Bv0UeLSGrzplen5Lb+BQmhARrIkWTUQ6YquFj5TpfPWWLIQ/mDEv20lgULNq/Zgaua
-	XGOfaCXG6MnXojF3+ghQhKVjxK0quMGEwq9xFgNwzLA6AYIxxNW1rnTSAaQ2TUP0DgKn
-	TuIA==
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type;
+	bh=VYRZJH6N/Lq+ydNdZCLGaxJeTqkSPIvWK/qd2Vr3fnA=;
+	b=Wk/hrIe4npBeby8HhRH1H6te14TL3fc4rf+Lh1v6mYWqE6kNE8dv5ZlOJWDGMMjh5L
+	yJrORazcEmaoQRNCEt8O8y0SEQlQDo2C052ky4ZnTi4ZPgDFvrQvMVxcdi0sQAb/FLP7
+	YUj2Bdvb6cvHQuHkpy5XtBAwQHiBAgYqg0bEoHwD1y38cHoqKB5aNJ8X5CJK6wHe6xgb
+	5OuGSeOTSUWvXfyM9hR1dfDyjSy68xZy0dxpLfzFxRC1vGqDoTOqVNEfQjsxc5Kk2jIq
+	KctR19ClWi98rB5pQ/KaUaoFFRCTSoq/aTpw53Ihjown4WcZkY3A/xhaUYR2eZO9Otgj
+	oEZw==
+X-Received: by 10.15.83.8 with SMTP id b8mr60167074eez.6.1385956761087;
+	Sun, 01 Dec 2013 19:59:21 -0800 (PST)
+Received: from [192.168.1.16] (85-188.196-178.cust.bluewin.ch.
+	[178.196.188.85])
+	by mx.google.com with ESMTPSA id 1sm66480504eeg.4.2013.12.01.19.59.19
+	for <grub-devel@gnu.org>
+	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
+	Sun, 01 Dec 2013 19:59:19 -0800 (PST)
+Message-ID: <529C0595.8020101@gmail.com>
+Date: Mon, 02 Dec 2013 04:59:17 +0100
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:17.0) Gecko/20131005 Icedove/17.0.9
 MIME-Version: 1.0
-X-Received: by 10.60.62.172 with SMTP id z12mr52274253oer.4.1385944108848;
-	Sun, 01 Dec 2013 16:28:28 -0800 (PST)
-Received: by 10.182.161.71 with HTTP; Sun, 1 Dec 2013 16:28:28 -0800 (PST)
-In-Reply-To: <6ED1B54066274C3FB1D6D7611122D749@xps>
-References: <6ED1B54066274C3FB1D6D7611122D749@xps>
-Date: Sun, 1 Dec 2013 19:28:28 -0500
-Message-ID: <CAKCeAn_OYOGb4__Fx8Pdtjb4SA2C19==V5eA2exF10L13_QqZQ@mail.gmail.com>
+To: grub-devel@gnu.org
 Subject: Re: Proposition for Add-on
-From: SevenBits <sevenbitstech@gmail.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary=001a11c20976495d3c04ec8242fa
+References: <6ED1B54066274C3FB1D6D7611122D749@xps>
+In-Reply-To: <6ED1B54066274C3FB1D6D7611122D749@xps>
+X-Enigmail-Version: 1.5.1
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="----enig2MENTXJPGWSWFTWGLCUQC"
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2607:f8b0:4003:c02::22b
+X-Received-From: 2a00:1450:4013:c01::235
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -50,215 +62,134 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 02 Dec 2013 00:28:33 -0000
+X-List-Received-Date: Mon, 02 Dec 2013 03:59:35 -0000
 
---001a11c20976495d3c04ec8242fa
-Content-Type: text/plain; charset=windows-1252
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+------enig2MENTXJPGWSWFTWGLCUQC
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-The way things like this are usually done on mailing lists like this one
-are that you post a patch file containing the changes that you have made to
-the entire project, not simply the source file you want included. There are
-special commands for this, which you can find on the Internet. You also
-typically put the patch in the body of your message without formatting.
-
-One of the head people on the project will then review it and see if it's
-worth including. I'm new here myself, but it's important to learn the
-proper way to do things.
-
--- SevenBits
-
-On Sunday, December 1, 2013, Michel Benoit wrote:
-
+On 02.12.2013 01:11, Michel Benoit wrote:
 > Hi!
->
-> I=92ve d develop an internal command for grub to help the administrators =
-of
-> pool of dual boot machine.
->
+>=20
+> I=E2=80=99ve d develop an internal command for grub to help the adminis=
+trators
+> of pool of dual boot machine.
+>=20
 > The problem: We have class with near 100 computers in dual boot, under
-> windows we have a maintenance period in the night to automatically instal=
-l
-> update. For that, in grub we put Windows has the default menu-entry.
->
-> The only time the computers are in linux, is when a student is using it.
-> It's not a good time to install update. To install update, security patch=
-,
-> or other package, i was forced to pass computer by computer.
->
->
-> To get a period for the maintenance in linux, i wrote a simple module for
-> grub that select the default menu-entry depending of the time of the day.
->
+> windows we have a maintenance period in the night to automatically
+> install update. For that, in grub we put Windows has the default
+> menu-entry.
+>=20
+> The only time the computers are in linux, is when a student is using it=
+=2E
+> It's not a good time to install update. To install update, security
+> patch, or other package, i was forced to pass computer by computer.
+>=20
+No neede to write a module for this. Just do:
+insmod datehook
+if [ $HOUR -ge 4 -a $HOUR -lt 6 ]; then
+  default=3Dlinux
+else
+  default=3Dwindows
+fi
+>=20
+> To get a period for the maintenance in linux, i wrote a simple module
+> for grub that select the default menu-entry depending of the time of th=
+e
+> day.
+>=20
 > ex. :
->
+>=20
 >    I set the period from 4am to 6am with the default boot to linux.
 >    So i can put a script in the crontab at 4h05 to install the update.
 >    (you have to put a shutdown -r command in Windows task scheduler at
 > 4.00 am. And use a wake on lan for computer that are down)
->
-> Is it possible to integrate in in the distribution of grub, if you think
+>=20
+> Is it possible to integrate in in the distribution of grub, if you thin=
+k
 > it could help other user.
->
-> ------------------------------------------------------------
-> ------------------------------------------------------------
-> -------------------------------------
->
+>=20
+> -----------------------------------------------------------------------=
+-------------------------------------------------------------------------=
+-------------
+>=20
+>=20
 > The principal module grub-core/commands/select_by_time.c
->
+>=20
 > The configuration file, two option
->
+>=20
 >        the simple version /etc/grub.d/98_select_by_time
->
->                    In 98_select_by_time, you select the period of time an=
-d
-> the menuentry for that period, you can use many period of time. It use th=
-e
-> 24 hours time format notation without colon.
->
+>=20
+>                    In 98_select_by_time, you select the period of time
+> and the menuentry for that period, you can use many period of time. It
+> use the 24 hours time format notation without colon.
+>=20
 >        ex:
->
+>=20
 >            # from 4 am to 6 am select item 3 as default
 >            select_by_time 0400 0600 3
 >            # and from 11h25 pm to midnight select item 5 as default
 >            select_by_time 2325 2400 5
->
+>=20
 >       or
->
+>=20
 >        the more complete /etc/grub.d/99_select_by_time, that use the
 > config file /boot/grub/select_by_time.cfg
 >        With this version you don't have to know the position of the
 > operating system in grub.cfg (menuitem).
->
+>=20
 >        exemple of select_by_time.cfg
->
+>=20
 >            select_default Windows
->            select_by_time 5:00 6:00 ubuntu           # maintenance period
+>            select_by_time 5:00 6:00 ubuntu           # maintenance peri=
+od
 >            select_by_time 13:00 15:00 ubuntu       # linux course
->            select_by_time 19:00 2308 "Linux 3.2.0-23-generic"    # specif=
-ic
->
-> =96-----------------------------------------------------------
-> ---------------------------
->
-> Right now, we are using select_by_time with 98_select_by_time, and we sav=
-e
-> a lot of days of work.
-> If you think it could be helpful for other administrator, could you put i=
-t
-> in a future grub distribution (the source code is very simple).
+>            select_by_time 19:00 2308 "Linux 3.2.0-23-generic"    # spec=
+ific
+>=20
+> =E2=80=93--------------------------------------------------------------=
+------------------------
+>=20
+>=20
+> Right now, we are using select_by_time with 98_select_by_time, and we
+> save a lot of days of work.
+> If you think it could be helpful for other administrator, could you put=
+
+> it in a future grub distribution (the source code is very simple).
 > The 99_select_by_time is optional, it's just more easy to use.
->
+>=20
 > Thank's
->
+>=20
 > ------------------------------------------------------
 > Michel Benoit (morph1853)
-> Technicien Syst=E8mes Ordin=E9s
+> Technicien Syst=C3=A8mes Ordin=C3=A9s
 > Dep. Informatique
-> Universit=E9 de Sherbooke
+> Universit=C3=A9 de Sherbooke
 > michel.benoit@usherbrooke.ca
->
+>=20
+>=20
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+>=20
 
---001a11c20976495d3c04ec8242fa
-Content-Type: text/html; charset=windows-1252
-Content-Transfer-Encoding: quoted-printable
 
-The way things like this are usually done on mailing lists like this one ar=
-e that you post a patch file containing the changes that you have made to t=
-he entire project, not simply the source file you want included. There are =
-special commands for this, which you can find on the Internet. You also typ=
-ically put the patch in the body of your message without formatting.<div>
-<br></div><div>One of the head people on the project will then review it an=
-d see if it&#39;s worth including. I&#39;m new here myself, but it&#39;s im=
-portant to learn the proper way to do things.</div><div><br></div><div>
--- SevenBits=A0<br><br>On Sunday, December 1, 2013, Michel Benoit  wrote:<b=
-r><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:=
-1px #ccc solid;padding-left:1ex">Hi!<br>
-<br>
-I=92ve d develop an internal command for grub to help the administrators of=
- pool of dual boot machine.<br>
-<br>
-The problem: We have class with near 100 computers in dual boot, under wind=
-ows we have a maintenance period in the night to automatically install upda=
-te. For that, in grub we put Windows has the default menu-entry.<br>
-<br>
-The only time the computers are in linux, is when a student is using it. It=
-&#39;s not a good time to install update. To install update, security patch=
-, or other package, i was forced to pass computer by computer.<br>
-<br>
-<br>
-To get a period for the maintenance in linux, i wrote a simple module for g=
-rub that select the default menu-entry depending of the time of the day.<br=
->
-<br>
-ex. :<br>
-<br>
-=A0 =A0I set the period from 4am to 6am with the default boot to linux.<br>
-=A0 =A0So i can put a script in the crontab at 4h05 to install the update.<=
-br>
-=A0 =A0(you have to put a shutdown -r command in Windows task scheduler at =
-4.00 am. And use a wake on lan for computer that are down)<br>
-<br>
-Is it possible to integrate in in the distribution of grub, if you think it=
- could help other user.<br>
-<br>
-------------------------------<u></u>------------------------------<u></u>-=
------------------------------<u></u>------------------------------<u></u>--=
-----------------------------<u></u>-------<br>
-<br>
-The principal module grub-core/commands/select_by_<u></u>time.c<br>
-<br>
-The configuration file, two option<br>
-<br>
-=A0 =A0 =A0 =A0the simple version /etc/grub.d/98_select_by_time<br>
-<br>
-=A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0In 98_select_by_time, you select the=
- period of time and the menuentry for that period, you can use many period =
-of time. It use the 24 hours time format notation without colon.<br>
-<br>
-=A0 =A0 =A0 =A0ex:<br>
-<br>
-=A0 =A0 =A0 =A0 =A0 =A0# from 4 am to 6 am select item 3 as default<br>
-=A0 =A0 =A0 =A0 =A0 =A0select_by_time 0400 0600 3<br>
-=A0 =A0 =A0 =A0 =A0 =A0# and from 11h25 pm to midnight select item 5 as def=
-ault<br>
-=A0 =A0 =A0 =A0 =A0 =A0select_by_time 2325 2400 5<br>
-<br>
-=A0 =A0 =A0 or<br>
-<br>
-=A0 =A0 =A0 =A0the more complete /etc/grub.d/99_select_by_time, that use th=
-e config file /boot/grub/select_by_time.cfg<br>
-=A0 =A0 =A0 =A0With this version you don&#39;t have to know the position of=
- the operating system in grub.cfg (menuitem).<br>
-<br>
-=A0 =A0 =A0 =A0exemple of select_by_time.cfg<br>
-<br>
-=A0 =A0 =A0 =A0 =A0 =A0select_default Windows<br>
-=A0 =A0 =A0 =A0 =A0 =A0select_by_time 5:00 6:00 ubuntu =A0 =A0 =A0 =A0 =A0 =
-# maintenance period<br>
-=A0 =A0 =A0 =A0 =A0 =A0select_by_time 13:00 15:00 ubuntu =A0 =A0 =A0 # linu=
-x course<br>
-=A0 =A0 =A0 =A0 =A0 =A0select_by_time 19:00 2308 &quot;Linux 3.2.0-23-gener=
-ic&quot; =A0 =A0# specific<br>
-<br>
-=96-----------------------------<u></u>------------------------------<u></u=
->---------------------------<br>
-<br>
-Right now, we are using select_by_time with 98_select_by_time, and we save =
-a lot of days of work.<br>
-If you think it could be helpful for other administrator, could you put it =
-in a future grub distribution (the source code is very simple).<br>
-The 99_select_by_time is optional, it&#39;s just more easy to use.<br>
-<br>
-Thank&#39;s<br>
-<br>
-------------------------------<u></u>------------------------<br>
-Michel Benoit (morph1853)<br>
-Technicien Syst=E8mes Ordin=E9s<br>
-Dep. Informatique<br>
-Universit=E9 de Sherbooke<br>
-<a>michel.benoit@usherbrooke.ca</a><br>
-</blockquote></div>
 
---001a11c20976495d3c04ec8242fa--
+------enig2MENTXJPGWSWFTWGLCUQC
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.15 (GNU/Linux)
+Comment: Using GnuPG with Icedove - http://www.enigmail.net/
+
+iF4EAREKAAYFAlKcBZUACgkQmBXlbbo5nOs1oAD+LlE/MQ+i3qpPnMCnq2/8Tadd
+byxfy+4xdQOIY2mIG70A/RdzpaMmO1KsCrNd8PY+OzrhndWSlmsVnE7i9yVr3Bqc
+=vpvA
+-----END PGP SIGNATURE-----
+
+------enig2MENTXJPGWSWFTWGLCUQC--
 
