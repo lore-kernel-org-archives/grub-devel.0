@@ -1,55 +1,43 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VnMIh-00045u-S2
-	for mharc-grub-devel@gnu.org; Mon, 02 Dec 2013 00:44:07 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:44743)
+	id 1VnQ79-0001Ev-3O
+	for mharc-grub-devel@gnu.org; Mon, 02 Dec 2013 04:48:27 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:54278)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VnMIa-00044A-6O
-	for grub-devel@gnu.org; Mon, 02 Dec 2013 00:44:06 -0500
+	(envelope-from <Ian.Campbell@citrix.com>) id 1VnQ6y-0001Ae-5U
+	for grub-devel@gnu.org; Mon, 02 Dec 2013 04:48:21 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VnMIT-0007mr-Kn
-	for grub-devel@gnu.org; Mon, 02 Dec 2013 00:44:00 -0500
-Received: from mail-ea0-x22b.google.com ([2a00:1450:4013:c01::22b]:65164)
+	(envelope-from <Ian.Campbell@citrix.com>) id 1VnQ6s-00035H-SV
+	for grub-devel@gnu.org; Mon, 02 Dec 2013 04:48:15 -0500
+Received: from smtp02.citrix.com ([66.165.176.63]:25517)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VnMIT-0007ml-Dj
-	for grub-devel@gnu.org; Mon, 02 Dec 2013 00:43:53 -0500
-Received: by mail-ea0-f171.google.com with SMTP id h10so8626169eak.30
-	for <grub-devel@gnu.org>; Sun, 01 Dec 2013 21:43:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type;
-	bh=E0Xc9lok3Th7xE89LyzCARiVNj4T2Ox9QZKW1JuIDTI=;
-	b=zRRqKSUhUS/RgCD4cRlDmrSWf7xuj3YFXgZepr3m0mfxeECfZ68bKDmFw45qKEMEGo
-	++B3cKKMdKMQf7tIynU1GbTekklqGwiLJOdwNXj4QbKaRHwDbdtX8TEIWIjfsmhK7ViG
-	30Gu67hMuG0t/Y3DmnL/pzWhySqArXBqN/+VHggT19nbNaAabRbEPy213mdim1/yQZnv
-	H0vnjGGnpdThEadhnY66oXopgDx1dAbZBsQj9kHnAohOU1RL571arHnnLVAO4iv6vkfp
-	5CGMohO/eJLWerGs4AtJ4QFK21Ss9+DWLp5lKfVkkAz5qohMiR+kV/blzyBdqnVeOfgM
-	mj5Q==
-X-Received: by 10.15.35.67 with SMTP id f43mr120258eev.100.1385963032495;
-	Sun, 01 Dec 2013 21:43:52 -0800 (PST)
-Received: from [192.168.1.16] (85-188.196-178.cust.bluewin.ch.
-	[178.196.188.85])
-	by mx.google.com with ESMTPSA id 4sm54851716eed.14.2013.12.01.21.43.51
-	for <grub-devel@gnu.org>
-	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Sun, 01 Dec 2013 21:43:51 -0800 (PST)
-Message-ID: <529C1E15.8070207@gmail.com>
-Date: Mon, 02 Dec 2013 06:43:49 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:17.0) Gecko/20131005 Icedove/17.0.9
+	(envelope-from <Ian.Campbell@citrix.com>) id 1VnQ6s-00035B-NC
+	for grub-devel@gnu.org; Mon, 02 Dec 2013 04:48:10 -0500
+X-IronPort-AV: E=Sophos;i="4.93,809,1378857600"; d="scan'208";a="77246629"
+Received: from accessns.citrite.net (HELO FTLPEX01CL01.citrite.net)
+	([10.9.154.239])
+	by FTLPIPO02.CITRIX.COM with ESMTP; 02 Dec 2013 09:48:08 +0000
+Received: from [10.80.2.80] (10.80.2.80) by FTLPEX01CL01.citrite.net
+	(10.13.107.78) with Microsoft SMTP Server id 14.2.342.4; Mon, 2 Dec 2013
+	04:48:07 -0500
+Message-ID: <1385977687.7108.11.camel@kazak.uk.xensource.com>
+Subject: Re: [Xen-devel] pvgrub2 is merged
+From: Ian Campbell <Ian.Campbell@citrix.com>
+To: Andrey Borzenkov <arvidjaar@gmail.com>
+Date: Mon, 2 Dec 2013 09:48:07 +0000
+In-Reply-To: <20131129214427.02439ae0@opensuse.site>
+References: <527EA084.6000706@gmail.com> <20131129132422.GC16321@riva.ucam.org>
+	<20131129214427.02439ae0@opensuse.site>
+Organization: Citrix Systems, Inc.
+Content-Type: text/plain; charset="UTF-8"
+X-Mailer: Evolution 3.4.4-3 
 MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH] fix use of grub-probe instead of ${grub_probe}
-References: <1385713091-32204-1-git-send-email-arvidjaar@gmail.com>
-In-Reply-To: <1385713091-32204-1-git-send-email-arvidjaar@gmail.com>
-X-Enigmail-Version: 1.5.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="----enig2AEGCOSACXXNMLFQOLPKI"
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:4013:c01::22b
+Content-Transfer-Encoding: 8bit
+X-Originating-IP: [10.80.2.80]
+X-DLP: MIA1
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 66.165.176.63
+Cc: grub-devel@gnu.org, "xen-devel@lists.xen.org" <xen-devel@lists.xen.org>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -62,49 +50,57 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 02 Dec 2013 05:44:06 -0000
+X-List-Received-Date: Mon, 02 Dec 2013 09:48:22 -0000
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
-------enig2AEGCOSACXXNMLFQOLPKI
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+On Fri, 2013-11-29 at 21:44 +0400, Andrey Borzenkov wrote:
+> В Fri, 29 Nov 2013 13:24:22 +0000
+> Colin Watson <cjwatson@ubuntu.com> пишет:
+> 
+> > On Sat, Nov 09, 2013 at 09:52:20PM +0100, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
+> > > Hello, all. pvgrub2 has just became part of upstream grub as ports
+> > > i386-xen and x86_64-xen.
+> > 
+> > Could anyone offer packaging advice for which ports should be built
+> > here?  Is it reasonable to assume that a 32-bit userspace only needs the
+> > 32-bit Xen port and a 64-bit userspace only needs the 64-bit Xen port,
+> > or is it possible that there could be cross-architecture combinations
+> > here?  Does the architecture of the GRUB port have to match the
+> > architecture of the Xen hypervisor?
+> > 
+> 
+> I guess this question is better asked on xen-devel. Assuming we have 64
+> bit dom0 and try to boot 32 bit domU. Is it possible to start with
+> loading 64 bit grub that loads 32 bit kernel and jumps to it? If yes
+> (and in other direction too) situation becomes relatively simple.
 
-Go ahead.
-On 29.11.2013 09:18, Andrey Borzenkov wrote:
-> ---
->  util/grub.d/30_os-prober.in | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
->=20
-> diff --git a/util/grub.d/30_os-prober.in b/util/grub.d/30_os-prober.in
-> index 3d1b938..0470e66 100644
-> --- a/util/grub.d/30_os-prober.in
-> +++ b/util/grub.d/30_os-prober.in
-> @@ -112,7 +112,7 @@ for OS in ${OSPROBED} ; do
->    LONGNAME=3D"`echo ${OS} | cut -d ':' -f 2 | tr '^' ' '`"
->    LABEL=3D"`echo ${OS} | cut -d ':' -f 3 | tr '^' ' '`"
->    BOOT=3D"`echo ${OS} | cut -d ':' -f 4`"
-> -  UUID=3D"`grub-probe --target=3Dfs_uuid --device ${DEVICE%@*}`"
-> +  UUID=3D"`${grub_probe} --target=3Dfs_uuid --device ${DEVICE%@*}`"
->    EXPUUID=3D"$UUID"
-> =20
->    if [ x"${DEVICE#*@}" !=3D x ] ; then
->=20
+AIUI it is not in general possible for a 32-bit PV guest to convert
+itself to 64-bit or vice versa, which is essentially what would have to
+happen to boot the other type of kernel. So once you have selected the
+grub binary to use it cannot boot the other type of kernel. (Yes, this
+is an annoying technical restriction...)
 
+It is however possible to run 32-bit and 64-bit guests on a 32-bit dom0
+with a 64-bit underlying hypervisor. It is also possible to run both
+types of guest on a 64-bit kernel and 64-bit underlying hypervisor.
 
+So, for packaging purposes it would be best to provide both 32- and
+64-bit grub binaries for both 32- and 64-bit userspace.
 
-------enig2AEGCOSACXXNMLFQOLPKI
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+> > For those familiar with Debian packaging, I'm trying to work out whether
+> > it's sufficient to just build grub-xen{,-bin,-dbg} packages which would
+> > be i386-xen on i386 and x86_64-xen on amd64, or whether I have to have
+> > two variants on each architecture the way I do for EFI.  All other
+> > things being equal I'd prefer to keep the package count as low as
+> > possible, but only if that won't break real-world use cases.
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.15 (GNU/Linux)
-Comment: Using GnuPG with Icedove - http://www.enigmail.net/
+Sorry!
 
-iF4EAREKAAYFAlKcHhUACgkQmBXlbbo5nOuMngD/YbJMmAZB6A32TlLrPgEJmrEY
-4JwwiCaV3ZVXSqdN+EUA+gPQSkwj/ND+FQ+yZOXZtWrs6XISaxaJTWeCZirtboMa
-=YQas
------END PGP SIGNATURE-----
+> For a long time I dream of possibility to mark grub platform packages
+> as noarch (speaking about RPM) - they *are* noarch from the OS PoV. I
+> was told that was impossible, but may be I should try once more.
 
-------enig2AEGCOSACXXNMLFQOLPKI--
+That does sound like a good idea.
+
+Ian.
+
 
