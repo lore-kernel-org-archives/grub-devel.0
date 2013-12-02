@@ -1,49 +1,60 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VnVa8-00049z-Ny
-	for mharc-grub-devel@gnu.org; Mon, 02 Dec 2013 10:38:44 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:54430)
+	id 1VnXMX-0004RS-NQ
+	for mharc-grub-devel@gnu.org; Mon, 02 Dec 2013 12:32:49 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:51998)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <zoran.stojsavljevic@intel.com>) id 1VnVZy-00042F-8T
-	for grub-devel@gnu.org; Mon, 02 Dec 2013 10:38:42 -0500
+	(envelope-from <leif.lindholm@linaro.org>) id 1VnXMQ-0004Ll-Oi
+	for grub-devel@gnu.org; Mon, 02 Dec 2013 12:32:48 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <zoran.stojsavljevic@intel.com>) id 1VnVZp-0007G4-Ma
-	for grub-devel@gnu.org; Mon, 02 Dec 2013 10:38:34 -0500
-Received: from mga11.intel.com ([192.55.52.93]:32114)
+	(envelope-from <leif.lindholm@linaro.org>) id 1VnXMK-0002mE-PW
+	for grub-devel@gnu.org; Mon, 02 Dec 2013 12:32:42 -0500
+Received: from mail-wi0-f180.google.com ([209.85.212.180]:44612)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <zoran.stojsavljevic@intel.com>) id 1VnVZp-00077M-Go
-	for grub-devel@gnu.org; Mon, 02 Dec 2013 10:38:25 -0500
-Received: from fmsmga002.fm.intel.com ([10.253.24.26])
-	by fmsmga102.fm.intel.com with ESMTP; 02 Dec 2013 07:38:21 -0800
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="4.93,811,1378882800"; d="scan'208";a="443221026"
-Received: from irsmsx102.ger.corp.intel.com ([163.33.3.155])
-	by fmsmga002.fm.intel.com with ESMTP; 02 Dec 2013 07:38:20 -0800
-Received: from irsmsx153.ger.corp.intel.com (163.33.192.75) by
-	IRSMSX102.ger.corp.intel.com (163.33.3.155) with Microsoft SMTP Server
-	(TLS) id 14.3.123.3; Mon, 2 Dec 2013 15:38:17 +0000
-Received: from irsmsx104.ger.corp.intel.com ([169.254.5.135]) by
-	IRSMSX153.ger.corp.intel.com ([169.254.9.129]) with mapi id
-	14.03.0123.003; Mon, 2 Dec 2013 15:38:17 +0000
-From: "Stojsavljevic, Zoran" <zoran.stojsavljevic@intel.com>
-To: "grub-devel@gnu.org" <grub-devel@gnu.org>
-Subject: How to implant in GRUB 1.96 and GRUB 2.00+ kernel command from GRUB
-	0.97?
-Thread-Topic: How to implant in GRUB 1.96 and GRUB 2.00+ kernel command from
-	GRUB 0.97?
-Thread-Index: Ac7vdH8NlQCL5wKkSMau8DlXkinnSA==
-Date: Mon, 2 Dec 2013 15:38:16 +0000
-Message-ID: <67BFA875989E5748A862DFF55409F2A21B13CB10@IRSMSX104.ger.corp.intel.com>
-Accept-Language: en-GB, en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-x-originating-ip: [163.33.239.181]
-Content-Type: text/plain; charset="us-ascii"
+	(envelope-from <leif.lindholm@linaro.org>) id 1VnXMK-0002mA-JE
+	for grub-devel@gnu.org; Mon, 02 Dec 2013 12:32:36 -0500
+Received: by mail-wi0-f180.google.com with SMTP id hn9so798053wib.13
+	for <grub-devel@gnu.org>; Mon, 02 Dec 2013 09:32:35 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20130820;
+	h=x-gm-message-state:date:from:to:subject:message-id:references
+	:mime-version:content-type:content-disposition:in-reply-to
+	:user-agent;
+	bh=NJLxmI0HhDVAibTAXHMn2Sh0oFCFfOe5woGmuhax66g=;
+	b=J7NKCQE1GEAY56cVzAqAIPLV5iz3Y308u7gp3vZR0USSId+9l4/rbM+zwE9+zQ0rtj
+	WcXc6ghogpYMD4aSH2Dyw4IJ7QrnlyyggZXnAORLgciXGboJLIoI9ElT+QscxZdGCLDE
+	+rlBN9gd/b9BUWkjQR1QtsMm9l2ZFIZbsdPsvEzkEAqK0XZ9WNv6XSAP5jsWPBmOcu9O
+	FCVWnWCF9/DcYY/rezL76o0C453jFJYpZzcCZEHh3Z0VBo4GawUpcHY85o2UsLkGyyR3
+	qN70vdm/Hf/Q4Ik9ZY/Jr6pJ8oZkI7oR704j8HVnHx7Xp7k+L9oXi21WlMr9bRRHl+3d
+	PLSg==
+X-Gm-Message-State: ALoCoQmu3LjV1Fg96S1hO38ShyakoYfFnem0zzd8Dqe7Q1vE3P5AbPYYKfhJelYZfnTsVVN2G/AI
+X-Received: by 10.180.211.71 with SMTP id na7mr19438736wic.5.1386005555728;
+	Mon, 02 Dec 2013 09:32:35 -0800 (PST)
+Received: from rocoto.smurfnet.nu ([2001:4b98:dc0:41:216:3eff:fea7:75f3])
+	by mx.google.com with ESMTPSA id n6sm104456312wix.3.2013.12.02.09.32.32
+	for <grub-devel@gnu.org>
+	(version=TLSv1.2 cipher=RC4-SHA bits=128/128);
+	Mon, 02 Dec 2013 09:32:32 -0800 (PST)
+Date: Mon, 2 Dec 2013 18:32:47 +0100
+From: Leif Lindholm <leif.lindholm@linaro.org>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: [PATCH, RFC, RFT] ARM relocation fixes
+Message-ID: <20131202173247.GJ24997@rocoto.smurfnet.nu>
+References: <529AD1E8.8010305@gmail.com>
+	<20131202105330.GA24997@rocoto.smurfnet.nu>
+	<529C6820.9090902@gmail.com>
+	<20131202112846.GC24997@rocoto.smurfnet.nu>
+	<529C7305.5070002@gmail.com>
+	<20131202133051.GE24997@rocoto.smurfnet.nu>
+	<20131202141450.GG24997@rocoto.smurfnet.nu>
+	<20131202143306.GI24997@rocoto.smurfnet.nu>
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 192.55.52.93
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20131202143306.GI24997@rocoto.smurfnet.nu>
+User-Agent: Mutt/1.5.21 (2010-09-15)
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+	[fuzzy]
+X-Received-From: 209.85.212.180
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -56,42 +67,59 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 02 Dec 2013 15:38:43 -0000
+X-List-Received-Date: Mon, 02 Dec 2013 17:32:48 -0000
 
-Hello,
+On Mon, Dec 02, 2013 at 03:33:06PM +0100, Leif Lindholm wrote:
+> > > Ok, so I've tested this on arm64, and it works on the commercial FVP
+> > > Base model (which does not trigger veneer generation due to its runtime
+> > > memory map), but crashes on the Foundation model (which does).
+> > > So the generic dl refactoring seems correct, but somehing about the
+> > > veneers is fishy.
+> > 
+> > Well, this one seems to be because mod->trampptr is never initilised
+> > (which should be a problem also on the other archs?).
+> > 
+> > With
+> > diff --git a/grub-core/kern/dl.c b/grub-core/kern/dl.c
+> > index 33ccc98..92027e0 100644
+> > --- a/grub-core/kern/dl.c
+> > +++ b/grub-core/kern/dl.c
+> > @@ -317,6 +317,7 @@ grub_dl_load_segments (grub_dl_t mod, const Elf_Ehdr *e)
+> >  #if !defined (__i386__) && !defined (__x86_64__) && !defined (__sparc__)
+> >    ptr = (char *) ALIGN_UP ((grub_addr_t) ptr, GRUB_ARCH_DL_TRAMP_ALIGN);
+> >    mod->tramp = ptr;
+> > +  mod->trampptr = (ptr + tramp);
+> >    ptr += tramp;
+> >    ptr = (char *) ALIGN_UP ((grub_addr_t) ptr, GRUB_ARCH_DL_GOT_ALIGN);
+> >    mod->got = ptr;
+> > 
+> > This runs successfully on my foundation model.
+> 
+> Umm, that's obviously not correct. But it did work :)
+> 
+> What is needed is to store the size of the module before adding
+> trampoline and got sizes.
 
-I have old 32bit GRUB version 0.97 installed long time ago on HDD. I am add=
-ing to it 32bit kernels for testing with the command: linux (hd0, 1)/images=
-/bzImage_x.y.z [options] ...<cr>
+So - after some much needed Lunch, and coffee, I think the below would
+be correct?
 
-I was able to add and boot standalone Bare Metal environment (around 60KB i=
-n size) using the following two lines:
-kernel (hd0,1)/images/kernel<cr>
-boot<cr>
-
-This does boot my CPUs to use cases I would like them to execute.
-
-I tried the same for GRUB version 1.96, but this does not work anymore! Did=
- not try it for GRUB 2.00+...
-
-The question is: what are the substitutes for commands (in GRUB 0.97):  ker=
-nel (hd0,1)/images/kernel<cr> boot<cr>
-[1] For GRUB 1.96?
-[2] For GRUB 2.00+?
-
-Thank you in advance,
-Zoran
-_______
-Most of The Time you should be "intel inside" to be capable to think "out o=
-f the box".
-
-Intel GmbH
-Dornacher Strasse 1
-85622 Feldkirchen/Muenchen, Deutschland
-Sitz der Gesellschaft: Feldkirchen bei Muenchen
-Geschaeftsfuehrer: Christian Lamprechter, Hannes Schwaderer, Douglas Lusk
-Registergericht: Muenchen HRB 47456
-Ust.-IdNr./VAT Registration No.: DE129385895
-Citibank Frankfurt a.M. (BLZ 502 109 00) 600119052
-
+diff --git a/grub-core/kern/dl.c b/grub-core/kern/dl.c
+index 33ccc98..a83b744 100644
+--- a/grub-core/kern/dl.c
++++ b/grub-core/kern/dl.c
+@@ -316,10 +316,10 @@ grub_dl_load_segments (grub_dl_t mod, const Elf_Ehdr *e)
+     }
+ #if !defined (__i386__) && !defined (__x86_64__) && !defined (__sparc__)
+   ptr = (char *) ALIGN_UP ((grub_addr_t) ptr, GRUB_ARCH_DL_TRAMP_ALIGN);
+-  mod->tramp = ptr;
++  mod->tramp = mod->trampptr = ptr;
+   ptr += tramp;
+   ptr = (char *) ALIGN_UP ((grub_addr_t) ptr, GRUB_ARCH_DL_GOT_ALIGN);
+-  mod->got = ptr;
++  mod->got = mod->gotptr = ptr;
+   ptr += got;
+ #endif
+ 
+/
+    Leif
 
