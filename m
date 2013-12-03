@@ -1,39 +1,39 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VnigA-0005MK-54
-	for mharc-grub-devel@gnu.org; Tue, 03 Dec 2013 00:37:50 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:36727)
+	id 1Vnl3H-0000Zs-G1
+	for mharc-grub-devel@gnu.org; Tue, 03 Dec 2013 03:09:51 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:37246)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Vnig2-0005M2-SJ
-	for grub-devel@gnu.org; Tue, 03 Dec 2013 00:37:48 -0500
+	(envelope-from <phcoder@gmail.com>) id 1Vnl3A-0000XC-Tl
+	for grub-devel@gnu.org; Tue, 03 Dec 2013 03:09:50 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Vnifx-0006K4-HE
-	for grub-devel@gnu.org; Tue, 03 Dec 2013 00:37:42 -0500
-Received: from mail-ee0-x229.google.com ([2a00:1450:4013:c00::229]:55987)
+	(envelope-from <phcoder@gmail.com>) id 1Vnl35-00038U-86
+	for grub-devel@gnu.org; Tue, 03 Dec 2013 03:09:44 -0500
+Received: from mail-ee0-x229.google.com ([2a00:1450:4013:c00::229]:58686)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Vnifx-0006K0-AZ
-	for grub-devel@gnu.org; Tue, 03 Dec 2013 00:37:37 -0500
-Received: by mail-ee0-f41.google.com with SMTP id t10so1190088eei.28
-	for <grub-devel@gnu.org>; Mon, 02 Dec 2013 21:37:36 -0800 (PST)
+	(envelope-from <phcoder@gmail.com>) id 1Vnl35-00038P-09
+	for grub-devel@gnu.org; Tue, 03 Dec 2013 03:09:39 -0500
+Received: by mail-ee0-f41.google.com with SMTP id t10so1224043eei.14
+	for <grub-devel@gnu.org>; Tue, 03 Dec 2013 00:09:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=message-id:date:from:user-agent:mime-version:to:subject:references
 	:in-reply-to:content-type;
-	bh=uJCrHjf1rWR1+/QqujxO0ytaDASwjFXy5wXMICGR0ts=;
-	b=T1bfl+MUuGkDBnKAm3tWEjsMViNjTdejpYxj8Y7gNu8UykuzXPA1E/4m5BbVH2S8Hf
-	6TMfiOJwh6D5zFyNgccImZRDDn5/m7oE3dhwuzF+j/zwZ/ffx3c4K9v2wXSqpyMM7/tX
-	cL/06EfbzWFgcciaiPxncAgAtxNemK0P7pfM7TkWE7m8/6dwGhC/IR14PlavRcH92GEm
-	vjXVMdIq5IxgxeJ06eq5lRx23Vvs/pQyodzNud7gjhHmUl4i4iZjYAHRJqIGMzOq/nQ6
-	NWq9oTyyntdYwd5iychCQluoMMj12hB020q1JHsEhoMyCZo04qShp9d/c6svcDsYrWIS
-	O2vg==
-X-Received: by 10.14.221.193 with SMTP id r41mr971089eep.92.1386049055944;
-	Mon, 02 Dec 2013 21:37:35 -0800 (PST)
+	bh=iw7hvBnItlrsqCc//7bHLDd+yZX6jCChE8TC765KJng=;
+	b=oZ0yBocDCcUNtj5uTsCaMhLb80YnNo1+SPDECylFfOi/9XdqxsmYy9BnGsIU122B22
+	YaWebA3AnZNBwHd1vWPp8LhwDdtRo9sNYIw9Q8UFHfFe5bnDREKLBjcYDSH3q5a7J0J1
+	9I5jbtSLVFRUbWWlt14B6EEKqmVELOBAmTRdpY0HwMquwKC2Pa+OUSZ9dTS8KhjwoZ/v
+	16VVEJRBD/xeFfIywQDz38BZ+I0YZpl5q88uy55rcff7Q8HxrSZD40ZHqxuJO2+h5THt
+	7qvNIxXLX8HIVVtEq96CrgnDzConYhF0InxcYdviA/atMN9mtE1Q1MFm3Pn7u6Zrhesy
+	JofA==
+X-Received: by 10.15.100.199 with SMTP id bn47mr16957491eeb.5.1386058178125;
+	Tue, 03 Dec 2013 00:09:38 -0800 (PST)
 Received: from [192.168.1.16] (85-188.196-178.cust.bluewin.ch.
 	[178.196.188.85])
-	by mx.google.com with ESMTPSA id 4sm65999269eed.14.2013.12.02.21.37.34
+	by mx.google.com with ESMTPSA id o1sm36059422eea.10.2013.12.03.00.09.36
 	for <grub-devel@gnu.org>
 	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Mon, 02 Dec 2013 21:37:35 -0800 (PST)
-Message-ID: <529D6E1D.3010806@gmail.com>
-Date: Tue, 03 Dec 2013 06:37:33 +0100
+	Tue, 03 Dec 2013 00:09:37 -0800 (PST)
+Message-ID: <529D91C0.8040109@gmail.com>
+Date: Tue, 03 Dec 2013 09:09:36 +0100
 From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
 	<phcoder@gmail.com>
 User-Agent: Mozilla/5.0 (X11; Linux x86_64;
@@ -55,7 +55,7 @@ In-Reply-To: <20131202204622.GO24997@rocoto.smurfnet.nu>
 X-Enigmail-Version: 1.5.1
 Content-Type: multipart/signed; micalg=pgp-sha512;
 	protocol="application/pgp-signature";
-	boundary="----enig2DASBGCKQUILJOIMNWVBW"
+	boundary="----enig2IIWWXLXPJURDOXGDGRXL"
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
 X-Received-From: 2a00:1450:4013:c00::229
@@ -71,10 +71,10 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 03 Dec 2013 05:37:48 -0000
+X-List-Received-Date: Tue, 03 Dec 2013 08:09:50 -0000
 
 This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
-------enig2DASBGCKQUILJOIMNWVBW
+------enig2IIWWXLXPJURDOXGDGRXL
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
@@ -103,11 +103,8 @@ e
 > (Yes, that is effectively a 32-bit encoding in what is a 16-bit
 > instruction set - but so is the basic BL.)
 >=20
-I've looked through encoding of those instructions and see how much it's
-a mess. b* and b*x don't have similar set of options which makes
-validating them a difficult error-prone task. So I think, I'll just add
-veneers to mkimage, just like we do on ia64 (either by making a
-pc-relative variant of veneers or adding fixup for them)
+In my branch I added veneers to mkimage. Do you have a tutorial on
+setting up arm-efi VM?
 > /
 >     Leif
 >=20
@@ -119,7 +116,7 @@ pc-relative variant of veneers or adding fixup for them)
 
 
 
-------enig2DASBGCKQUILJOIMNWVBW
+------enig2IIWWXLXPJURDOXGDGRXL
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="signature.asc"
@@ -128,10 +125,10 @@ Content-Disposition: attachment; filename="signature.asc"
 Version: GnuPG v1.4.15 (GNU/Linux)
 Comment: Using GnuPG with Icedove - http://www.enigmail.net/
 
-iF4EAREKAAYFAlKdbh0ACgkQmBXlbbo5nOuSnAD/ZaPObY6hoLQWehxbtmQvNMvt
-nX3cS/7AIMbiaD2Zr38A/0jg2Dpr9w/kIijJBFN/PPvyHcM0nCE0FRzRDsSVCUA0
-=DD+I
+iF4EAREKAAYFAlKdkcAACgkQmBXlbbo5nOtr1wD+Om2Iz3kHmMY8+XIzsmPnxL4c
+FzTqjKjyKRsfL1uSTYoA/1HkGI8yvflJF+qukuxBCMKJtQkwx8u7EkVTihnKX1qp
+=K94p
 -----END PGP SIGNATURE-----
 
-------enig2DASBGCKQUILJOIMNWVBW--
+------enig2IIWWXLXPJURDOXGDGRXL--
 
