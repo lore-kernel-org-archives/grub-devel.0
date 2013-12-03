@@ -1,59 +1,64 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VnaQX-0003qS-RU
-	for mharc-grub-devel@gnu.org; Mon, 02 Dec 2013 15:49:09 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:41285)
+	id 1VnigA-0005MK-54
+	for mharc-grub-devel@gnu.org; Tue, 03 Dec 2013 00:37:50 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:36727)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jonmccune@google.com>) id 1VnaQT-0003px-Um
-	for grub-devel@gnu.org; Mon, 02 Dec 2013 15:49:07 -0500
+	(envelope-from <phcoder@gmail.com>) id 1Vnig2-0005M2-SJ
+	for grub-devel@gnu.org; Tue, 03 Dec 2013 00:37:48 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jonmccune@google.com>) id 1VnaQS-0007Z0-NJ
-	for grub-devel@gnu.org; Mon, 02 Dec 2013 15:49:05 -0500
-Received: from mail-ie0-x231.google.com ([2607:f8b0:4001:c03::231]:64495)
+	(envelope-from <phcoder@gmail.com>) id 1Vnifx-0006K4-HE
+	for grub-devel@gnu.org; Tue, 03 Dec 2013 00:37:42 -0500
+Received: from mail-ee0-x229.google.com ([2a00:1450:4013:c00::229]:55987)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jonmccune@google.com>) id 1VnaQS-0007Yp-Dd
-	for grub-devel@gnu.org; Mon, 02 Dec 2013 15:49:04 -0500
-Received: by mail-ie0-f177.google.com with SMTP id tp5so21888316ieb.36
-	for <grub-devel@gnu.org>; Mon, 02 Dec 2013 12:49:03 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=20120113;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type; bh=oUIPwQoIgTjZz3KJwq7jpxO9vHLgaagkdSNUgdUQcUQ=;
-	b=JmYNM+aRksUJczKC1ZBpmK4z+NiH9n+qpmberEeWYraqpir/32zJmKrZMycn/0b8cP
-	hcV16OURc/bfs8LDe66CcRq+lxTiAx/q6pAs5Yyy52HGwNUgz+MUdVqXO2iprg7Dv39T
-	0ZMp3yvfZHq7WGKqSCeu1rwB7SXTsfaayApM/OKJPl1SKV7B83YvECEH2znNWvfhouNA
-	mCX53fRo8EKmju+kj3tUcz3cEoq75n57gaDbY43szBVBnO/ksL9glpoiWwcojmNO5Io0
-	8SmPGk0lNFrClaPS+7NdY0j1v89uRuIgdDpFfR5bMMfwCy8Fnw7EHtyWof6BfGOHY44v
-	r5pw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20130820;
-	h=x-gm-message-state:mime-version:in-reply-to:references:date
-	:message-id:subject:from:to:content-type;
-	bh=oUIPwQoIgTjZz3KJwq7jpxO9vHLgaagkdSNUgdUQcUQ=;
-	b=HCtKG8exiE6SfRvDlFyckqYb1ZY7XDP+erCoLcATmdRTVArGpoWKipIqlq8Z0DO/P6
-	uFC3K/MBKvUQPdVSohOCj6qD4mFRbSYvGlo7O2L06xghSK4Dd6SUhaEHPs5elwKQdn3C
-	Pn3OhoRz1wjnNPBg6E8PZuAmPhb+hOxdnC/q4xq9Cv+y6UfKnqg0DTux/2nWNosLOyZs
-	SlHAwVXSggz/iTI/UAwF8MeIPDQnYQI0rbr0RFR79/idpX06GuqMTuRY2aI4CPdtJSMP
-	CmlehPwvIRDsEW4JB1+OqaJBWogOt2K0Kq2m2D0IC5x/5rz23/1mOiMKX/4VHLj/mjjv
-	o1xA==
-X-Gm-Message-State: ALoCoQkwI98PQ8KMOBR4SRHu285WCrnBLhFhS3XvBqdqVWBr7LI/qweAPXsY/ZorJ2kLHfjR6TVr5LWgmfxcy4N4LNTi2Q1RKbWCy9OTBhRL9MuEs9HiegCFGtUVVGFWtDsXrGUcbdT+3mgrocrHl8Iacx4oUzYXGvllaMlYU9BwQJtJLEfsvzu+DyrdaPo1Mt0UNrjPpa4k
+	(envelope-from <phcoder@gmail.com>) id 1Vnifx-0006K0-AZ
+	for grub-devel@gnu.org; Tue, 03 Dec 2013 00:37:37 -0500
+Received: by mail-ee0-f41.google.com with SMTP id t10so1190088eei.28
+	for <grub-devel@gnu.org>; Mon, 02 Dec 2013 21:37:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type;
+	bh=uJCrHjf1rWR1+/QqujxO0ytaDASwjFXy5wXMICGR0ts=;
+	b=T1bfl+MUuGkDBnKAm3tWEjsMViNjTdejpYxj8Y7gNu8UykuzXPA1E/4m5BbVH2S8Hf
+	6TMfiOJwh6D5zFyNgccImZRDDn5/m7oE3dhwuzF+j/zwZ/ffx3c4K9v2wXSqpyMM7/tX
+	cL/06EfbzWFgcciaiPxncAgAtxNemK0P7pfM7TkWE7m8/6dwGhC/IR14PlavRcH92GEm
+	vjXVMdIq5IxgxeJ06eq5lRx23Vvs/pQyodzNud7gjhHmUl4i4iZjYAHRJqIGMzOq/nQ6
+	NWq9oTyyntdYwd5iychCQluoMMj12hB020q1JHsEhoMyCZo04qShp9d/c6svcDsYrWIS
+	O2vg==
+X-Received: by 10.14.221.193 with SMTP id r41mr971089eep.92.1386049055944;
+	Mon, 02 Dec 2013 21:37:35 -0800 (PST)
+Received: from [192.168.1.16] (85-188.196-178.cust.bluewin.ch.
+	[178.196.188.85])
+	by mx.google.com with ESMTPSA id 4sm65999269eed.14.2013.12.02.21.37.34
+	for <grub-devel@gnu.org>
+	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
+	Mon, 02 Dec 2013 21:37:35 -0800 (PST)
+Message-ID: <529D6E1D.3010806@gmail.com>
+Date: Tue, 03 Dec 2013 06:37:33 +0100
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:17.0) Gecko/20131005 Icedove/17.0.9
 MIME-Version: 1.0
-X-Received: by 10.50.225.39 with SMTP id rh7mr19962485igc.10.1386017343659;
-	Mon, 02 Dec 2013 12:49:03 -0800 (PST)
-Received: by 10.64.81.17 with HTTP; Mon, 2 Dec 2013 12:49:03 -0800 (PST)
-In-Reply-To: <CAA91j0V1hSvDLtjNbvAxx1MOyVii1b0U7D6QJ05sBx2pDzu_YA@mail.gmail.com>
-References: <1385423208-18212-1-git-send-email-jonmccune@google.com>
-	<20131128213455.2aa3d691@opensuse.site>
-	<CADtfRCVW1djg-y64f=cxRPOb156zAZwpWcp-zc=U8bt4+HJFWw@mail.gmail.com>
-	<CAA91j0V1hSvDLtjNbvAxx1MOyVii1b0U7D6QJ05sBx2pDzu_YA@mail.gmail.com>
-Date: Mon, 2 Dec 2013 12:49:03 -0800
-Message-ID: <CADtfRCXSG=zToOXKuVM7WgF5XWUEBARAf3=mzCtAAStGY1BzDQ@mail.gmail.com>
-Subject: Re: [PATCH v0] Require human interaction to go to normal shell if
-	grub.cfg has a problem
-From: Jonathan McCune <jonmccune@google.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary=001a11c3a8cc6bf72704ec934f58
+Subject: Re: [PATCH, RFC, RFT] ARM relocation fixes
+References: <529AD1E8.8010305@gmail.com>
+	<20131202105330.GA24997@rocoto.smurfnet.nu>
+	<529C6820.9090902@gmail.com>
+	<20131202112846.GC24997@rocoto.smurfnet.nu>
+	<529C7305.5070002@gmail.com>
+	<20131202133051.GE24997@rocoto.smurfnet.nu>
+	<529CC74C.2060903@gmail.com>
+	<20131202194020.GN24997@rocoto.smurfnet.nu>
+	<529CE7DF.6000906@gmail.com>
+	<20131202204622.GO24997@rocoto.smurfnet.nu>
+In-Reply-To: <20131202204622.GO24997@rocoto.smurfnet.nu>
+X-Enigmail-Version: 1.5.1
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="----enig2DASBGCKQUILJOIMNWVBW"
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2607:f8b0:4001:c03::231
+X-Received-From: 2a00:1450:4013:c00::229
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -66,70 +71,67 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 02 Dec 2013 20:49:07 -0000
+X-List-Received-Date: Tue, 03 Dec 2013 05:37:48 -0000
 
---001a11c3a8cc6bf72704ec934f58
-Content-Type: text/plain; charset=ISO-8859-1
-
-On Mon, Dec 2, 2013 at 12:38 PM, Andrey Borzenkov <arvidjaar@gmail.com>wrote:
-
->
-> I still do not quite understand how rebooting can fix the problem. The
-> only case it may happen is when you have intermittent network issues
-> where grub fails to read some file.
->
-
-Ah, rebooting allows a machine to network boot, e.g., PXE boot using its
-NIC.
-
-
-> I have a feeling that you attempt to paper over some problem outside of
-> grub.
->
-
-This is somewhat true, in that grub's own commands should not get the
-machine into a state where this functionality is useful.  But furthering
-the real life example, users / administrators might make a mistake and
-create a broken config.  If the machine is unattended, it seems reasonable
-that the user might prefer for it to reboot.  Otherwise, it becomes
-necessary to somehow cause a reboot out-of-band.  These out-of-band
-solutions are generally proprietary and I think it's a good idea to have
-support for avoiding them if desired.
-
-Thanks,
--Jon
-
---001a11c3a8cc6bf72704ec934f58
-Content-Type: text/html; charset=ISO-8859-1
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+------enig2DASBGCKQUILJOIMNWVBW
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-<div dir=3D"ltr"><div class=3D"gmail_extra"><div class=3D"gmail_quote">On M=
-on, Dec 2, 2013 at 12:38 PM, Andrey Borzenkov <span dir=3D"ltr">&lt;<a href=
-=3D"mailto:arvidjaar@gmail.com" target=3D"_blank">arvidjaar@gmail.com</a>&g=
-t;</span> wrote:<br>
-<blockquote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-=
-left-width:1px;border-left-color:rgb(204,204,204);border-left-style:solid;p=
-adding-left:1ex"><div class=3D""><div class=3D"h5"><br>
-</div></div>I still do not quite understand how rebooting can fix the probl=
-em. The<br>
-only case it may happen is when you have intermittent network issues<br>
-where grub fails to read some file.<br></blockquote><div><br></div>Ah, rebo=
-oting allows a machine to network boot, e.g., PXE boot using its NIC.<div>=
-=A0</div><blockquote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8e=
-x;border-left-width:1px;border-left-color:rgb(204,204,204);border-left-styl=
-e:solid;padding-left:1ex">
+On 02.12.2013 21:46, Leif Lindholm wrote:
+> On Mon, Dec 02, 2013 at 09:04:47PM +0100, Vladimir '=CF=86-coder/phcode=
+r' Serbinenko wrote:
+>>>>> My default ARMv7 UEFI build fails to grub-install with
+>>>>> /work/local/grub/uefi/sbin/grub-install: error: bl/b.w targettting =
+ARM.
+>>>>
+>>>> This is a problem because of asm functions which are always ARM and =
+gcc
+>>>> uses bl to jump to them from thumb that an't be satisified. I wonder=
+ if
+>>>> it's better to add veneers to mkimage or to add explicit thumb inter=
+work
+>>>> to all asm functions like I did in my other patch.
+>>>
+>>> Ah. When linking with a standalone linker, it rewrites BL to BLX wher=
+e
+>>> this is required for state change
+>>
+>> Doesn't this require Thumb2 ?
+>=20
+> No, BLX immediate has been supported since ARMv5T.
+> (Yes, that is effectively a 32-bit encoding in what is a 16-bit
+> instruction set - but so is the basic BL.)
+>=20
+I've looked through encoding of those instructions and see how much it's
+a mess. b* and b*x don't have similar set of options which makes
+validating them a difficult error-prone task. So I think, I'll just add
+veneers to mkimage, just like we do on ia64 (either by making a
+pc-relative variant of veneers or adding fixup for them)
+> /
+>     Leif
+>=20
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+>=20
 
-I have a feeling that you attempt to paper over some problem outside of gru=
-b.<br></blockquote><div><br></div><div>This is somewhat true, in that grub&=
-#39;s own commands should not get the machine into a state where this funct=
-ionality is useful. =A0But furthering the real life example, users / admini=
-strators might make a mistake and create a broken config. =A0If the machine=
- is unattended, it seems reasonable that the user might prefer for it to re=
-boot. =A0Otherwise, it becomes necessary to somehow cause a reboot out-of-b=
-and. =A0These out-of-band solutions are generally proprietary and I think i=
-t&#39;s a good idea to have support for avoiding them if desired.</div>
-<div><br></div><div><div>Thanks,</div><div>-Jon</div></div><div><br></div><=
-/div></div></div>
 
---001a11c3a8cc6bf72704ec934f58--
+
+------enig2DASBGCKQUILJOIMNWVBW
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.15 (GNU/Linux)
+Comment: Using GnuPG with Icedove - http://www.enigmail.net/
+
+iF4EAREKAAYFAlKdbh0ACgkQmBXlbbo5nOuSnAD/ZaPObY6hoLQWehxbtmQvNMvt
+nX3cS/7AIMbiaD2Zr38A/0jg2Dpr9w/kIijJBFN/PPvyHcM0nCE0FRzRDsSVCUA0
+=DD+I
+-----END PGP SIGNATURE-----
+
+------enig2DASBGCKQUILJOIMNWVBW--
 
