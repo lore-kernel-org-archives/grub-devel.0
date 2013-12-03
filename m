@@ -1,63 +1,62 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VnnxZ-0001WD-Ta
-	for mharc-grub-devel@gnu.org; Tue, 03 Dec 2013 06:16:09 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:51451)
+	id 1Vno3V-0003Wu-CK
+	for mharc-grub-devel@gnu.org; Tue, 03 Dec 2013 06:22:17 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:52787)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1VnnxT-0001Ve-95
-	for grub-devel@gnu.org; Tue, 03 Dec 2013 06:16:09 -0500
+	(envelope-from <fabio.fantoni@m2r.biz>) id 1Vno3M-0003Va-Mq
+	for grub-devel@gnu.org; Tue, 03 Dec 2013 06:22:16 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1VnnxN-0004pZ-8z
-	for grub-devel@gnu.org; Tue, 03 Dec 2013 06:16:03 -0500
-Received: from mail-we0-f182.google.com ([74.125.82.182]:42210)
+	(envelope-from <fabio.fantoni@m2r.biz>) id 1Vno3F-0006YC-Ai
+	for grub-devel@gnu.org; Tue, 03 Dec 2013 06:22:08 -0500
+Received: from mail-bk0-f48.google.com ([209.85.214.48]:37208)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1VnnxN-0004pT-3A
-	for grub-devel@gnu.org; Tue, 03 Dec 2013 06:15:57 -0500
-Received: by mail-we0-f182.google.com with SMTP id q59so13473204wes.13
-	for <grub-devel@gnu.org>; Tue, 03 Dec 2013 03:15:56 -0800 (PST)
+	(envelope-from <fabio.fantoni@m2r.biz>) id 1Vno3F-0006Y7-3x
+	for grub-devel@gnu.org; Tue, 03 Dec 2013 06:22:01 -0500
+Received: by mail-bk0-f48.google.com with SMTP id v10so5898090bkz.21
+	for <grub-devel@gnu.org>; Tue, 03 Dec 2013 03:22:00 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20130820;
-	h=x-gm-message-state:date:from:to:subject:message-id:references
-	:mime-version:content-type:content-disposition
-	:content-transfer-encoding:in-reply-to:user-agent;
-	bh=mxdI2HTWBmIo1/KleDgZQl8YjHvlT96egs57NwBin28=;
-	b=dbOM2w1AaMl1AvkIrW6B/XqV4ejNh/o8KYA6E/EtbFVAHXBW/K5q1b64BSeXZzyfmj
-	FstPDKhsOn1Yojlu4gDzhczkQ5OROLBgDaYlE1zDBmEOEM/nUTV8fQn9WHzalnzPep+T
-	7oTApnHjcBfOIlxzslnQYPJgjc8ajfcmdWwGqEjMe5DiUh2cbTatmrcp+Jxm8NpBF+wl
-	WIX5B5A6ka0RIhe1KfDFmOdnzb5wK4DP47vK8IatXh4JQeMtiTAc6zemPROsGCQnK7dz
-	JdeK1cyp0zri4IUn/1i+hMKVZWSK71YPDD6zW2uXD8b/z5gJWy1wGL3a/1ow2eNApA4A
-	UtLA==
-X-Gm-Message-State: ALoCoQmAujCwocr0x4XXhe19B4fqeJYNfTq7Miu5hU+q4tZwWEdYXEUuHHa4gni5ZXiqS1Vm6HaE
-X-Received: by 10.180.107.168 with SMTP id hd8mr1970280wib.32.1386069355901;
-	Tue, 03 Dec 2013 03:15:55 -0800 (PST)
-Received: from rocoto.smurfnet.nu ([2001:4b98:dc0:41:216:3eff:fea7:75f3])
-	by mx.google.com with ESMTPSA id
-	uc18sm4458912wib.11.2013.12.03.03.15.54 for <grub-devel@gnu.org>
-	(version=TLSv1.2 cipher=RC4-SHA bits=128/128);
-	Tue, 03 Dec 2013 03:15:55 -0800 (PST)
-Date: Tue, 3 Dec 2013 12:16:10 +0100
-From: Leif Lindholm <leif.lindholm@linaro.org>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH, RFC, RFT] ARM relocation fixes
-Message-ID: <20131203111609.GT24997@rocoto.smurfnet.nu>
-References: <20131202133051.GE24997@rocoto.smurfnet.nu>
-	<529CC74C.2060903@gmail.com>
-	<20131202194020.GN24997@rocoto.smurfnet.nu>
-	<529CE7DF.6000906@gmail.com>
-	<20131202204622.GO24997@rocoto.smurfnet.nu>
-	<529D6E1D.3010806@gmail.com>
-	<20131203081441.GR24997@rocoto.smurfnet.nu>
-	<529D94E0.3060402@gmail.com>
-	<20131203084730.GS24997@rocoto.smurfnet.nu>
-	<529DA4E1.8050201@gmail.com>
+	h=x-gm-message-state:message-id:date:from:user-agent:mime-version:to
+	:cc:subject:references:in-reply-to:content-type
+	:content-transfer-encoding;
+	bh=zOljKh+rcjzkoHH5bDX418GGWH/S7jzK6HUcRzInsw8=;
+	b=HAYjV1K4UqCU4X099eaQ57Y5XX8z7N/tmEpBpFKBa7K/YOeHhpZmu8MeyX4AsOmjWD
+	R51FOwkdd8NZlD3q5H/6moB6SAA6hkStBQUhq1kLTUxbdb2FYLAxahVyOkzc01iBu86Z
+	j1TD/QsjzXg57rUXERFpungjluCOZPCCUcn/CmjfgTTRgKpTIiTC4gSQeoZRu+Nv0jwu
+	QuY+TAigISvvDFSADW/fq0fI/2Jskzzzg5QIlhRN6CFSOeYDortOAVUHd1YmwfPNvE9t
+	VizLjG35FH5hKjEjfWYbpApGnnD5/NUybrEQCtyX7PGbZUVw/BoFPRjsIdfIiuuehvPr
+	YsYg==
+X-Gm-Message-State: ALoCoQksAGrhvb//FBNI5+qcBX5iA7KFR2urnrNL/6EfpPdw0eq8HfP1TOVr3yAAxo+kfg1mM8Mz
+X-Received: by 10.204.123.3 with SMTP id n3mr711524bkr.73.1386069720114;
+	Tue, 03 Dec 2013 03:22:00 -0800 (PST)
+Received: from [192.168.1.26] (ip-73-126.sn2.eutelia.it. [83.211.73.126])
+	by mx.google.com with ESMTPSA id qe6sm78106561bkb.5.2013.12.03.03.21.59
+	for <multiple recipients>
+	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
+	Tue, 03 Dec 2013 03:21:59 -0800 (PST)
+Message-ID: <529DBED9.80105@m2r.biz>
+Date: Tue, 03 Dec 2013 12:22:01 +0100
+From: Fabio Fantoni <fabio.fantoni@m2r.biz>
+User-Agent: Mozilla/5.0 (Windows NT 6.1; WOW64;
+	rv:24.0) Gecko/20100101 Thunderbird/24.1.1
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
+To: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+Subject: Re: [Xen-devel] pvgrub2 is merged
+References: <527EA084.6000706@gmail.com>	<5283DD8F.5080103@gmail.com>	<alpine.DEB.2.00.1311141213350.11266@procyon.dur.ac.uk>	<alpine.DEB.2.00.1311141657530.28334@procyon.dur.ac.uk>	<52850918.1040406@gmail.com>	<alpine.DEB.2.00.1311141835430.28334@procyon.dur.ac.uk>	<52851D28.1090905@gmail.com>	<52851D77.6060203@gmail.com>	<alpine.DEB.2.00.1311142058000.23922@procyon.dur.ac.uk>	<5285440B.2040301@gmail.com>	<5293733B.3090604@m2r.biz>	<alpine.DEB.2.00.1311251913210.16022@procyon.dur.ac.uk>	<5294E157.90708@m2r.biz>	<20131126221221.3fe316e3@opensuse.site>	<5295D867.9050306@m2r.biz>	<5295DCA0.2010805@gmail.com>	<529616EA.4000504@m2r.biz>	<529617B7.2020507@gmail.com>	<52961CD5.1040009@m2r.biz>
+	<20131127213552.3120f5e5@opensuse.site>
+	<52973FF8.7040502@m2r.biz> <52974D98.3090608@gmail.com>
+	<5297508C.40607@m2r.biz> <52987A43.9070806@m2r.biz>
+	<52987D7F.3050006@gmail.com> <52988F86.6050008@m2r.biz>
+	<529DB2F1.4080509@m2r.biz> <529DB363.7080003@gmail.com>
+In-Reply-To: <529DB363.7080003@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <529DA4E1.8050201@gmail.com>
-User-Agent: Mutt/1.5.21 (2010-09-15)
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 	[fuzzy]
-X-Received-From: 74.125.82.182
+X-Received-From: 209.85.214.48
+Cc: The development of GNU GRUB <grub-devel@gnu.org>,
+	xen-devel <xen-devel@lists.xensource.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -70,61 +69,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 03 Dec 2013 11:16:09 -0000
+X-List-Received-Date: Tue, 03 Dec 2013 11:22:16 -0000
 
-On Tue, Dec 03, 2013 at 10:31:13AM +0100, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
-> >> I meant that you can use conditions with bl but not blx. So if we have a
-> >> reloc on ARM bl.e targetting Thumb then we have to add veneers. Since we
-> >> have only small number of interworking calls it's probably easier to
-> >> always add veneers on interworking relative relocations rather than
-> >> having micro-optimisation and get some minor case wrong.
-> > 
-> > OK, but the only place we could ever have a problem with this would
-> > be if we had asm in the kernel _explicitly_ done as .thumb.
-> > Which we don't. We explicitly moved away from that in order to have
-> > support for pre-v7 processors.
-> > 
-> We also call C code from asm. One such instance (for division
-> instructions) caused the problem
-> > All modules will have full 32-bit external references, so will not
-> > use these instructions anyway. Any internal references within modules
-> > will be linked with LD, which will fix this up automatically.
-> > 
-> In my small test I compiled:
-> extern void g(void);
-> 
-> void f (int x)
-> {
->   if (!x)
->     g();
-> }
-> And got following assembly with -Os:
-> 
->    0:	e3500000 	cmp	r0, #0
->    4:	e92d4008 	push	{r3, lr}
->    8:	0bfffffe 	bleq	0 <g>
-> 			8: R_ARM_JUMP24	g
->    c:	e8bd4008 	pop	{r3, lr}
->   10:	e12fff1e 	bx	lr
-> 
-> If g is a function in thumb kernel or thumb module then you need a veneer.
+Il 03/12/2013 11:33, Vladimir 'φ-coder/phcoder' Serbinenko ha scritto:
+> On 03.12.2013 11:31, Fabio Fantoni wrote:
+>> If you need more tests/informations tell me and I'll post them.
+> I've already asked you for exact kernel that I can download (and SHA512
+> to check it's the same one) and got only vague response
+>
 
-Ok, you got me. Didn't consider -Os.
-But the second case would still be auto-added by the linker.
+Thanks for reply.
+The actual kernel used is from this package:
+http://packages.debian.org/sid/linux-image-3.11-2-amd64
 
-But what is the objection to -mlong-calls?
+I already checked kernel's files integrity with md5 (using the debian 
+package's md5sums file and is correct).
+Same domU with pygrub with manual and minimal grub.cfg configuration and 
+it boots correctly, but with pvgrub2 and grub.cfg created automatically 
+(see attachment of previous mail) it doesn't boot.
 
-My armv7 kernel ends up only slightly larger with this option (57272
-bytes vs. 57088) - 184 bytes, from which 12 bytes per veneer can be
-subtracted. And the overall arm-efi directory is smaller (10031244 vs.
-10254924). For just the *.mod too (1229498 vs. 1234034).
-
-When compiling for For ARM (A32) (i.e. armv6), there is no difference
-in kernel size, but modules do grow 1.8% from 1477726 to 1503986.
-But is it really worth adding complexity to grub-mkimage for a small
-benefit to legacy platforms only? Could we instead add an arm_cflags
-with -mlong-calls for kernel in Makefile.core.def?
-
-/
-    Leif
+Thanks for any reply.
 
