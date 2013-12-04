@@ -1,50 +1,53 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VoEMu-0008ER-Qz
-	for mharc-grub-devel@gnu.org; Wed, 04 Dec 2013 10:28:04 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:41736)
+	id 1VoENg-0000Xh-Gb
+	for mharc-grub-devel@gnu.org; Wed, 04 Dec 2013 10:28:52 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:42011)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1VoEMo-0008BJ-PY
-	for grub-devel@gnu.org; Wed, 04 Dec 2013 10:28:03 -0500
+	(envelope-from <floppym@gentoo.org>) id 1VoENZ-0000QM-29
+	for grub-devel@gnu.org; Wed, 04 Dec 2013 10:28:50 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1VoEMk-0003Fg-13
-	for grub-devel@gnu.org; Wed, 04 Dec 2013 10:27:58 -0500
-Received: from mail-qc0-f170.google.com ([209.85.216.170]:63188)
+	(envelope-from <floppym@gentoo.org>) id 1VoENT-0003iH-9L
+	for grub-devel@gnu.org; Wed, 04 Dec 2013 10:28:44 -0500
+Received: from woodpecker.gentoo.org
+	([2001:470:ea4a:1:214:c2ff:fe64:b2d3]:59040 helo=smtp.gentoo.org)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1VoEMj-0003FV-Sn
-	for grub-devel@gnu.org; Wed, 04 Dec 2013 10:27:53 -0500
-Received: by mail-qc0-f170.google.com with SMTP id x13so2279626qcv.15
-	for <grub-devel@gnu.org>; Wed, 04 Dec 2013 07:27:53 -0800 (PST)
+	(envelope-from <floppym@gentoo.org>) id 1VoENS-0003i5-WC
+	for grub-devel@gnu.org; Wed, 04 Dec 2013 10:28:39 -0500
+Received: from mail-ie0-f170.google.com (mail-ie0-f170.google.com
+	[209.85.223.170])
+	(using TLSv1 with cipher ECDHE-RSA-RC4-SHA (128/128 bits))
+	(No client certificate requested) (Authenticated sender: floppym)
+	by smtp.gentoo.org (Postfix) with ESMTPSA id 66DA433F412
+	for <grub-devel@gnu.org>; Wed,  4 Dec 2013 15:28:38 +0000 (UTC)
+Received: by mail-ie0-f170.google.com with SMTP id qd12so27154057ieb.15
+	for <grub-devel@gnu.org>; Wed, 04 Dec 2013 07:28:37 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20130820;
-	h=x-gm-message-state:date:from:to:subject:message-id:mime-version
-	:content-type:content-disposition:user-agent;
-	bh=q7WV3jhz5Z6LwpfPTnImL407lCcAMM/clgzZl/VwPAs=;
-	b=fSq6SJYOlJF6hipsaMwzhiGWNNwIg8jYxlLqOFgJJouy4C5Iw/fpuusr+5rsazKKQO
-	r/Nt0WdubJyVNY82dru0+cvXw5+j5rfq0aO+7JE9OxA85ooeXTtvVp3widqnGc1sCs19
-	lldcCED8OeJYZvk75pin9Aiog3rASTl9GpBjR8PtNPuboMvyGEMPER+fz3Q9tvlRa/Ly
-	aPAIHxal6e+Hy70sntWGBHwa3Bkqw9iv9y5GlMGRx5ncLYap4mwmtZ6SUVHGdq9Cg3js
-	zCbDALm5Tuto47rlXCzzK1UxByLxHyB9pMSOHX2hrK4tD/scCteUQedXVt0LcSNoep4J
-	+IfA==
-X-Gm-Message-State: ALoCoQkkjjTQOMleHJTiXOp/xpo+aUBBSf/yEr8hT3/LhEI9gmOKZcZsmr7LQXSmYcU3wC8OzGDs
-X-Received: by 10.224.125.195 with SMTP id z3mr138639835qar.13.1386170873038; 
-	Wed, 04 Dec 2013 07:27:53 -0800 (PST)
-Received: from rocoto.smurfnet.nu ([2001:4b98:dc0:41:216:3eff:fea7:75f3])
-	by mx.google.com with ESMTPSA id nq5sm13253767qeb.8.2013.12.04.07.27.51
-	for <grub-devel@gnu.org>
-	(version=TLSv1.2 cipher=RC4-SHA bits=128/128);
-	Wed, 04 Dec 2013 07:27:51 -0800 (PST)
-Date: Wed, 4 Dec 2013 16:28:07 +0100
-From: Leif Lindholm <leif.lindholm@linaro.org>
-To: grub-devel@gnu.org
-Subject: fdt: fix for add_subnode()
-Message-ID: <20131204152807.GW24997@rocoto.smurfnet.nu>
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type;
+	bh=RMkDAOJzgj+YjGBHjGEhP6U6wMxqT4/Ekz3JpQsNcQI=;
+	b=d2BoMgdQl2ci9VOqQteNFSofjkQcnnKMZKtPskL8zffgZc/xh8Z3BYnKCmeScxbAR9
+	OvJc1NA3xEgJe9QuDdkBSpOvrZcxeN8HfvccIqMSDhyY5Ma4iY8dr1z4w25z/z1QlY/r
+	4IvCgugnqBDnAuN45urU/rXDDDVxX+xDd+K6mZJirFP34SSG9f7lFW0wVoWmEHieBgCF
+	gJ4xFSO74tSHGSJF75hgZ66IkAaBkAe+NacXpgImuoTpm4SILZKY09/NBGu49+Q4RBOf
+	oCsiLdbC/YKFD70T+3/RW/h+WM4D3Xv/LIUGHXqtj+wK2dZk4P5LyfAWb3nLrQkZSbrC
+	pxBQ==
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="adJ1OR3c6QgCpb/j"
-Content-Disposition: inline
-User-Agent: Mutt/1.5.21 (2010-09-15)
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-	[fuzzy]
-X-Received-From: 209.85.216.170
+X-Received: by 10.50.45.73 with SMTP id k9mr1486107igm.38.1386170916969; Wed,
+	04 Dec 2013 07:28:36 -0800 (PST)
+Received: by 10.64.139.5 with HTTP; Wed, 4 Dec 2013 07:28:36 -0800 (PST)
+In-Reply-To: <20131204101202.GB3709@riva.ucam.org>
+References: <CAJ0EP40i=3V=vLwa8gA0vbCSM+Hsaz-C7jaq7LnQRzqsJJFSNw@mail.gmail.com>
+	<20131204101202.GB3709@riva.ucam.org>
+Date: Wed, 4 Dec 2013 10:28:36 -0500
+Message-ID: <CAJ0EP43H9p76d4P6UZ02RY87qmJVMLmoeJBALVdj4byEiegBHA@mail.gmail.com>
+Subject: Re: [PATCH] Replace print statement with sys.stdout.write for python3
+	compatibility
+From: Mike Gilbert <floppym@gentoo.org>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: multipart/mixed; boundary=089e010d9e721da7b404ecb711d1
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
+X-Received-From: 2001:470:ea4a:1:214:c2ff:fe64:b2d3
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -57,69 +60,58 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 04 Dec 2013 15:28:03 -0000
+X-List-Received-Date: Wed, 04 Dec 2013 15:28:50 -0000
 
+--089e010d9e721da7b404ecb711d1
+Content-Type: text/plain; charset=UTF-8
 
---adJ1OR3c6QgCpb/j
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+On Wed, Dec 4, 2013 at 5:12 AM, Colin Watson <cjwatson@ubuntu.com> wrote:
+> On Tue, Dec 03, 2013 at 08:14:09PM -0500, Mike Gilbert wrote:
+>> Gmail likes to mangle patches, so I'm attaching it.
+>
+> Could we please use the clearer bilingual form of "from __future__
+> import print_function" at the top followed by print(s, end="")?  This
+> does require bumping our minimum required Python version to 2.6; but
+> that was released five years ago, so I would have thought that would be
+> an acceptable requirement by now.
+>
 
-The current fdt support fails to update the size of the dt_struct after
-adding a new node. Attached is the suggested fix.
+That's fine by me. I have attached a patch for that.
 
-/
-    Leif
+--089e010d9e721da7b404ecb711d1
+Content-Type: application/octet-stream; name="gentpl-python3-print.patch"
+Content-Disposition: attachment; filename="gentpl-python3-print.patch"
+Content-Transfer-Encoding: base64
+X-Attachment-Id: f_hosqbsyh0
 
---adJ1OR3c6QgCpb/j
-Content-Type: text/x-diff; charset=us-ascii
-Content-Disposition: attachment; filename="0001-grub-core-lib-fdt.c-correctly-update-size_dt_struct-.patch"
-
-From d424d2fe0581c1f036aae9a8b0371d65d007ef61 Mon Sep 17 00:00:00 2001
-From: Leif Lindholm <leif.lindholm@linaro.org>
-Date: Wed, 4 Dec 2013 12:59:21 +0000
-Subject: [PATCH] grub-core/lib/fdt.c: correctly update size_dt_struct in
- add_subnode()
-
----
- ChangeLog           |    4 ++++
- grub-core/lib/fdt.c |    2 ++
- 2 files changed, 6 insertions(+)
-
-diff --git a/ChangeLog b/ChangeLog
-index ccd9e8e..1a96695 100644
---- a/ChangeLog
-+++ b/ChangeLog
-@@ -1,3 +1,7 @@
-+2013-12-04  Leif Lindholm  <leif.lindholm@linaro.org>
-+
-+	* grub-core/kern/fdt.c: Update struct size when adding node.
-+
- 2013-12-04  Vladimir Serbinenko  <phcoder@gmail.com>
- 
- 	* configure.ac: Allow compilation with older GCC for ARM.
-diff --git a/grub-core/lib/fdt.c b/grub-core/lib/fdt.c
-index 9b77e1c..9c886fc 100644
---- a/grub-core/lib/fdt.c
-+++ b/grub-core/lib/fdt.c
-@@ -132,6 +132,7 @@ static int add_subnode (void *fdt, int parentoffset, const char *name)
-                                    + parentoffset);
-   grub_uint32_t *end = (void *) struct_end (fdt);
-   unsigned int entry_size = node_entry_size (name);
-+  unsigned int struct_size = grub_fdt_get_size_dt_struct(fdt);
-   char *node_name;
- 
-   SKIP_NODE_NAME(node_name, token, end);
-@@ -167,6 +168,7 @@ insert:
-   token[entry_size / sizeof(*token) - 2] = 0;	/* padding bytes */
-   grub_strcpy((char *) (token + 1), name);
-   token[entry_size / sizeof(*token) - 1] = grub_cpu_to_be32(FDT_END_NODE);
-+  grub_fdt_set_size_dt_struct (fdt, struct_size + entry_size);
-   return ((grub_addr_t) token - (grub_addr_t) fdt
-           - grub_fdt_get_off_dt_struct(fdt));
- }
--- 
-1.7.10.4
-
-
---adJ1OR3c6QgCpb/j--
+RnJvbSBmM2ZkZGU2YTgyODczZjkwOGEwYzMxNDFjYmQ3ZGE4NTMwMjdmZTJmIE1vbiBTZXAgMTcg
+MDA6MDA6MDAgMjAwMQpGcm9tOiBNaWtlIEdpbGJlcnQgPGZsb3BweW1AZ2VudG9vLm9yZz4KRGF0
+ZTogV2VkLCA0IERlYyAyMDEzIDEwOjI0OjIxIC0wNTAwClN1YmplY3Q6IFtQQVRDSF0gZ2VudHBs
+LnB5OiBVc2UgcHl0aG9uMy1zdHlsZSBwcmludCBmdW5jdGlvbgoKLS0tCiBDaGFuZ2VMb2cgfCA1
+ICsrKysrCiBJTlNUQUxMICAgfCAyICstCiBnZW50cGwucHkgfCA0ICsrKy0KIDMgZmlsZXMgY2hh
+bmdlZCwgOSBpbnNlcnRpb25zKCspLCAyIGRlbGV0aW9ucygtKQoKZGlmZiAtLWdpdCBhL0NoYW5n
+ZUxvZyBiL0NoYW5nZUxvZwppbmRleCAzMzIwNmNkLi5mNzczZDZjIDEwMDY0NAotLS0gYS9DaGFu
+Z2VMb2cKKysrIGIvQ2hhbmdlTG9nCkBAIC0xLDMgKzEsOCBAQAorMjAxMy0xMi0wNCAgTWlrZSBH
+aWxiZXJ0ICA8ZmxvcHB5bUBnZW50b28ub3JnPgorCisJKiBJTlNUQUxMOiBSYWlzZSBtaW5pbXVt
+IHB5dGhvbiB2ZXJzaW9uIHRvIDIuNi4KKwkqIGdlbnRwbC5weTogVXNlIHB5dGhvbjMtc3R5bGUg
+cHJpbnQgZnVuY3Rpb24uCisKIDIwMTMtMTItMDMgIENvbGluIFdhdHNvbiAgPGNqd2F0c29uQHVi
+dW50dS5jb20+CiAKIAkqIGdydWItY29yZS9NYWtlZmlsZS5jb3JlLmRlZiAoc2V0am1wKTogRGlz
+dHJpYnV0ZQpkaWZmIC0tZ2l0IGEvSU5TVEFMTCBiL0lOU1RBTEwKaW5kZXggYWQyN2YzZC4uYmQ0
+MWVlZSAxMDA2NDQKLS0tIGEvSU5TVEFMTAorKysgYi9JTlNUQUxMCkBAIC01NCw3ICs1NCw3IEBA
+IFRvIGJ1aWxkIEdSVUIncyBncmFwaGljYWwgdGVybWluYWwgKGdmeHRlcm0pLCB5b3UgbmVlZDoK
+IElmIHlvdSB1c2UgYSBkZXZlbG9wbWVudCBzbmFwc2hvdCBvciB3YW50IHRvIGhhY2sgb24gR1JV
+QiB5b3UgbWF5CiBuZWVkIHRoZSBmb2xsb3dpbmcuCiAKLSogUHl0aG9uIDIuNS4yIG9yIGxhdGVy
+CisqIFB5dGhvbiAyLjYgb3IgbGF0ZXIKICogQXV0b2NvbmYgMi42MCBvciBsYXRlcgogKiBBdXRv
+bWFrZSAxLjEwLjEgb3IgbGF0ZXIKIApkaWZmIC0tZ2l0IGEvZ2VudHBsLnB5IGIvZ2VudHBsLnB5
+CmluZGV4IDFkNDU4M2MuLjAyYmYzMzUgMTAwNjQ0Ci0tLSBhL2dlbnRwbC5weQorKysgYi9nZW50
+cGwucHkKQEAgLTE1LDYgKzE1LDggQEAKICMgIFlvdSBzaG91bGQgaGF2ZSByZWNlaXZlZCBhIGNv
+cHkgb2YgdGhlIEdOVSBHZW5lcmFsIFB1YmxpYyBMaWNlbnNlCiAjICBhbG9uZyB3aXRoIEdSVUIu
+ICBJZiBub3QsIHNlZSA8aHR0cDovL3d3dy5nbnUub3JnL2xpY2Vuc2VzLz4uCiAKK2Zyb20gX19m
+dXR1cmVfXyBpbXBvcnQgcHJpbnRfZnVuY3Rpb24KKwogX19tZXRhY2xhc3NfXyA9IHR5cGUKIAog
+ZnJvbSBvcHRwYXJzZSBpbXBvcnQgT3B0aW9uUGFyc2VyCkBAIC00MzQsNyArNDM2LDcgQEAgZGVm
+IG91dHB1dChzLCBzZWN0aW9uPScnKToKIAogZGVmIHdyaXRlX291dHB1dChzZWN0aW9uPScnKToK
+ICAgICBmb3IgcyBpbiBvdXRwdXRzLmdldChzZWN0aW9uLCBbXSk6Ci0gICAgICAgIHByaW50IHMs
+CisgICAgICAgIHByaW50KHMsIGVuZD0nJykKIAogIwogIyBHbG9iYWwgdmFyaWFibGVzCi0tIAox
+LjguNC40Cgo=
+--089e010d9e721da7b404ecb711d1--
 
