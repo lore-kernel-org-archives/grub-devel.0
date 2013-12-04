@@ -1,46 +1,48 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VntzL-0001Ma-E8
-	for mharc-grub-devel@gnu.org; Tue, 03 Dec 2013 12:42:23 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:35940)
+	id 1Vo12s-000330-7l
+	for mharc-grub-devel@gnu.org; Tue, 03 Dec 2013 20:14:30 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:49340)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <Ian.Campbell@citrix.com>) id 1VntzD-0001In-JH
-	for grub-devel@gnu.org; Tue, 03 Dec 2013 12:42:20 -0500
+	(envelope-from <floppym@gentoo.org>) id 1Vo12i-0002zN-21
+	for grub-devel@gnu.org; Tue, 03 Dec 2013 20:14:25 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <Ian.Campbell@citrix.com>) id 1Vntz8-0008SH-LP
-	for grub-devel@gnu.org; Tue, 03 Dec 2013 12:42:15 -0500
-Received: from smtp02.citrix.com ([66.165.176.63]:59849)
-	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <Ian.Campbell@citrix.com>) id 1Vntz8-0008S6-HG
-	for grub-devel@gnu.org; Tue, 03 Dec 2013 12:42:10 -0500
-X-IronPort-AV: E=Sophos;i="4.93,819,1378857600"; d="scan'208";a="77835781"
-Received: from accessns.citrite.net (HELO FTLPEX01CL01.citrite.net)
-	([10.9.154.239])
-	by FTLPIPO02.CITRIX.COM with ESMTP; 03 Dec 2013 17:41:58 +0000
-Received: from [10.80.2.80] (10.80.2.80) by FTLPEX01CL01.citrite.net
-	(10.13.107.78) with Microsoft SMTP Server id 14.2.342.4; Tue, 3 Dec 2013
-	12:41:58 -0500
-Message-ID: <1386092517.13256.74.camel@kazak.uk.xensource.com>
-Subject: Re: [Xen-devel] pvgrub2 is merged
-From: Ian Campbell <Ian.Campbell@citrix.com>
-To: Colin Watson <cjwatson@ubuntu.com>
-Date: Tue, 3 Dec 2013 17:41:57 +0000
-In-Reply-To: <20131203172728.GA3709@riva.ucam.org>
-References: <527EA084.6000706@gmail.com> <20131129132422.GC16321@riva.ucam.org>
-	<20131129214427.02439ae0@opensuse.site>
-	<1385977687.7108.11.camel@kazak.uk.xensource.com>
-	<20131203172728.GA3709@riva.ucam.org>
-Organization: Citrix Systems, Inc.
-Content-Type: text/plain; charset="UTF-8"
-X-Mailer: Evolution 3.4.4-3 
+	(envelope-from <floppym@gentoo.org>) id 1Vo12a-0001jC-Qf
+	for grub-devel@gnu.org; Tue, 03 Dec 2013 20:14:19 -0500
+Received: from dev.gentoo.org ([2001:470:ea4a:1:214:c2ff:fe64:b2d3]:60294
+	helo=smtp.gentoo.org) by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <floppym@gentoo.org>) id 1Vo12a-0001iv-JX
+	for grub-devel@gnu.org; Tue, 03 Dec 2013 20:14:12 -0500
+Received: from mail-ie0-f170.google.com (mail-ie0-f170.google.com
+	[209.85.223.170])
+	(using TLSv1 with cipher ECDHE-RSA-RC4-SHA (128/128 bits))
+	(No client certificate requested) (Authenticated sender: floppym)
+	by smtp.gentoo.org (Postfix) with ESMTPSA id EBACC33F29E
+	for <grub-devel@gnu.org>; Wed,  4 Dec 2013 01:14:10 +0000 (UTC)
+Received: by mail-ie0-f170.google.com with SMTP id qd12so25672604ieb.15
+	for <grub-devel@gnu.org>; Tue, 03 Dec 2013 17:14:09 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20130820;
+	h=mime-version:date:message-id:subject:from:to:content-type;
+	bh=D9bEXN/6pghHjmHSDBleJznGXoWwyPppcJfGnzM5AXQ=;
+	b=P2XvdHEFhhnw+NV6NfzBTwF6EZjkloaPX+YppiiThShknsZ/cdx5bLJ08PAznSb0PK
+	pJyBFfY7pg3+fuQmkilsKk1xX4kCjiAyzVuQMkqtauz2i9Tuq17emHDe+Rj318rpMjpe
+	1lp1mzMTTXPLIMtTYW+OERUjw9osUrtbWbKPU5ymj+woQskh1pFDBCR6yMOV1iwB7Rx2
+	8PUZnMqnP6s4WOeMdRKFw/03FGRWrleT28fWrq/osWbIJcYcd312sIJeh+K9rE9rJA8m
+	NhJ6SQ8ySfRd5WzJn6UwtIvxVjjcRAtwtFzQQ+KyvBymvg3U398twMX7eJyA4/BYyRci
+	ukgg==
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Originating-IP: [10.80.2.80]
-X-DLP: MIA1
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 66.165.176.63
-Cc: The development of GNU GRUB <grub-devel@gnu.org>,
-	"xen-devel@lists.xen.org" <xen-devel@lists.xen.org>
+X-Received: by 10.50.73.201 with SMTP id n9mr5432148igv.8.1386119649435; Tue,
+	03 Dec 2013 17:14:09 -0800 (PST)
+Received: by 10.64.139.5 with HTTP; Tue, 3 Dec 2013 17:14:09 -0800 (PST)
+Date: Tue, 3 Dec 2013 20:14:09 -0500
+Message-ID: <CAJ0EP40i=3V=vLwa8gA0vbCSM+Hsaz-C7jaq7LnQRzqsJJFSNw@mail.gmail.com>
+Subject: [PATCH] Replace print statement with sys.stdout.write for python3
+	compatibility
+From: Mike Gilbert <floppym@gentoo.org>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: multipart/mixed; boundary=089e013a252e52f57304ecab21a4
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
+X-Received-From: 2001:470:ea4a:1:214:c2ff:fe64:b2d3
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -53,50 +55,39 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 03 Dec 2013 17:42:20 -0000
+X-List-Received-Date: Wed, 04 Dec 2013 01:14:26 -0000
 
-On Tue, 2013-12-03 at 17:27 +0000, Colin Watson wrote:
-> On Mon, Dec 02, 2013 at 09:48:07AM +0000, Ian Campbell wrote:
-> > On Fri, 2013-11-29 at 21:44 +0400, Andrey Borzenkov wrote:
-> > > В Fri, 29 Nov 2013 13:24:22 +0000
-> > > Colin Watson <cjwatson@ubuntu.com> пишет:
-> > > > Could anyone offer packaging advice for which ports should be built
-> > > > here?  Is it reasonable to assume that a 32-bit userspace only needs the
-> > > > 32-bit Xen port and a 64-bit userspace only needs the 64-bit Xen port,
-> > > > or is it possible that there could be cross-architecture combinations
-> > > > here?  Does the architecture of the GRUB port have to match the
-> > > > architecture of the Xen hypervisor?
-> > > 
-> > > I guess this question is better asked on xen-devel. Assuming we have 64
-> > > bit dom0 and try to boot 32 bit domU. Is it possible to start with
-> > > loading 64 bit grub that loads 32 bit kernel and jumps to it? If yes
-> > > (and in other direction too) situation becomes relatively simple.
-> > 
-> > AIUI it is not in general possible for a 32-bit PV guest to convert
-> > itself to 64-bit or vice versa, which is essentially what would have to
-> > happen to boot the other type of kernel. So once you have selected the
-> > grub binary to use it cannot boot the other type of kernel. (Yes, this
-> > is an annoying technical restriction...)
-> > 
-> > It is however possible to run 32-bit and 64-bit guests on a 32-bit dom0
-> > with a 64-bit underlying hypervisor. It is also possible to run both
-> > types of guest on a 64-bit kernel and 64-bit underlying hypervisor.
-> > 
-> > So, for packaging purposes it would be best to provide both 32- and
-> > 64-bit grub binaries for both 32- and 64-bit userspace.
-> 
-> Thanks for the feedback.
-> 
-> I'm inclined, then, to just ship both in the same grub-xen binary
-> package (actually the pattern is grub-xen{,-bin,-dbg} but never mind
-> that for now).  It's a bit different from the usual case since you might
-> well want to actively use both on the same system, and I don't think we
-> would get much out of the two ports being in separate packages.
+--089e013a252e52f57304ecab21a4
+Content-Type: text/plain; charset=UTF-8
 
-Yes, that makes sense to me.
+Gmail likes to mangle patches, so I'm attaching it.
 
-Ian.
+--089e013a252e52f57304ecab21a4
+Content-Type: text/x-patch; charset=US-ASCII; name="gentpl-python3.patch"
+Content-Disposition: attachment; filename="gentpl-python3.patch"
+Content-Transfer-Encoding: base64
+X-Attachment-Id: f_horvr8g90
 
-
-
+RnJvbSAxYWMwZDFmOGZlZGE3Y2JiZTNlNzA2MDc0YWViY2M4MDVlNGYzNjY3IE1vbiBTZXAgMTcg
+MDA6MDA6MDAgMjAwMQpGcm9tOiBNaWtlIEdpbGJlcnQgPGZsb3BweW1AZ2VudG9vLm9yZz4KRGF0
+ZTogVHVlLCAzIERlYyAyMDEzIDIwOjA2OjA3IC0wNTAwClN1YmplY3Q6IFtQQVRDSF0gUmVwbGFj
+ZSBwcmludCBzdGF0ZW1lbnQgd2l0aCBzeXMuc3Rkb3V0LndyaXRlIGZvciBweXRob24zCiBjb21w
+YXRpYmlsaXR5CgotLS0KIENoYW5nZUxvZyB8IDUgKysrKysKIGdlbnRwbC5weSB8IDMgKystCiAy
+IGZpbGVzIGNoYW5nZWQsIDcgaW5zZXJ0aW9ucygrKSwgMSBkZWxldGlvbigtKQoKZGlmZiAtLWdp
+dCBhL0NoYW5nZUxvZyBiL0NoYW5nZUxvZwppbmRleCAzMzIwNmNkLi41ZTFhMDg4IDEwMDY0NAot
+LS0gYS9DaGFuZ2VMb2cKKysrIGIvQ2hhbmdlTG9nCkBAIC0xLDMgKzEsOCBAQAorMjAxMy0xMi0w
+NCAgTWlrZSBHaWxiZXJ0ICA8ZmxvcHB5bUBnZW50b28ub3JnPgorCisJKiBnZW50cGwucHk6IFJl
+cGxhY2UgcHJpbnQgc3RhdGVtZW50IHdpdGggc3lzLnN0ZG91dC53cml0ZSBmb3IKKwlweXRob24z
+IGNvbXBhdGliaWxpdHkuCisKIDIwMTMtMTItMDMgIENvbGluIFdhdHNvbiAgPGNqd2F0c29uQHVi
+dW50dS5jb20+CiAKIAkqIGdydWItY29yZS9NYWtlZmlsZS5jb3JlLmRlZiAoc2V0am1wKTogRGlz
+dHJpYnV0ZQpkaWZmIC0tZ2l0IGEvZ2VudHBsLnB5IGIvZ2VudHBsLnB5CmluZGV4IDFkNDU4M2Mu
+Ljk5NjBjMmQgMTAwNjQ0Ci0tLSBhL2dlbnRwbC5weQorKysgYi9nZW50cGwucHkKQEAgLTE5LDYg
+KzE5LDcgQEAgX19tZXRhY2xhc3NfXyA9IHR5cGUKIAogZnJvbSBvcHRwYXJzZSBpbXBvcnQgT3B0
+aW9uUGFyc2VyCiBpbXBvcnQgcmUKK2ltcG9ydCBzeXMKIAogIwogIyBUaGlzIGlzIHRoZSBweXRo
+b24gc2NyaXB0IHVzZWQgdG8gZ2VuZXJhdGUgTWFrZWZpbGUuKi5hbQpAQCAtNDM0LDcgKzQzNSw3
+IEBAIGRlZiBvdXRwdXQocywgc2VjdGlvbj0nJyk6CiAKIGRlZiB3cml0ZV9vdXRwdXQoc2VjdGlv
+bj0nJyk6CiAgICAgZm9yIHMgaW4gb3V0cHV0cy5nZXQoc2VjdGlvbiwgW10pOgotICAgICAgICBw
+cmludCBzLAorICAgICAgICBzeXMuc3Rkb3V0LndyaXRlKHMpCiAKICMKICMgR2xvYmFsIHZhcmlh
+YmxlcwotLSAKMS44LjQuNAoK
+--089e013a252e52f57304ecab21a4--
 
