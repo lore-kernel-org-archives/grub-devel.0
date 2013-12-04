@@ -1,38 +1,55 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VoKA6-0007vG-8p
-	for mharc-grub-devel@gnu.org; Wed, 04 Dec 2013 16:39:14 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:48488)
+	id 1VoKPB-0004jr-Gv
+	for mharc-grub-devel@gnu.org; Wed, 04 Dec 2013 16:54:49 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:54577)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <cjwatson@ubuntu.com>) id 1VoKA1-0007s3-PA
-	for grub-devel@gnu.org; Wed, 04 Dec 2013 16:39:11 -0500
+	(envelope-from <jonmccune@google.com>) id 1VoKP8-0004e9-QO
+	for grub-devel@gnu.org; Wed, 04 Dec 2013 16:54:47 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <cjwatson@ubuntu.com>) id 1VoKA0-0004Pt-LB
-	for grub-devel@gnu.org; Wed, 04 Dec 2013 16:39:09 -0500
-Received: from v6.chiark.greenend.org.uk ([2001:ba8:1e3::]:37086
-	helo=chiark.greenend.org.uk) by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <cjwatson@ubuntu.com>) id 1VoKA0-0004Pl-Ck
-	for grub-devel@gnu.org; Wed, 04 Dec 2013 16:39:08 -0500
-Received: from [172.20.153.9] (helo=riva.pelham.vpn.ucam.org)
-	by chiark.greenend.org.uk (Debian Exim 4.72 #1) with esmtps
-	(return-path cjwatson@ubuntu.com) id 1VoK9z-0006Nf-AW
-	for grub-devel@gnu.org; Wed, 04 Dec 2013 21:39:07 +0000
-Received: from ns1.pelham.vpn.ucam.org ([172.20.153.2] helo=riva.ucam.org)
-	by riva.pelham.vpn.ucam.org with esmtps
-	(TLS1.2:DHE_RSA_AES_128_CBC_SHA1:128) (Exim 4.80)
-	(envelope-from <cjwatson@ubuntu.com>) id 1VoK9y-0000zZ-8o
-	for grub-devel@gnu.org; Wed, 04 Dec 2013 21:39:06 +0000
-Date: Wed, 4 Dec 2013 21:39:05 +0000
-From: Colin Watson <cjwatson@ubuntu.com>
-To: grub-devel@gnu.org
-Subject: [PATCH] Fix grub-install with OS device name
-Message-ID: <20131204213904.GK16147@riva.ucam.org>
+	(envelope-from <jonmccune@google.com>) id 1VoKP7-00021z-R0
+	for grub-devel@gnu.org; Wed, 04 Dec 2013 16:54:46 -0500
+Received: from mail-ie0-x233.google.com ([2607:f8b0:4001:c03::233]:36894)
+	by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <jonmccune@google.com>) id 1VoKP7-00021j-LR
+	for grub-devel@gnu.org; Wed, 04 Dec 2013 16:54:45 -0500
+Received: by mail-ie0-f179.google.com with SMTP id x13so27807145ief.38
+	for <grub-devel@gnu.org>; Wed, 04 Dec 2013 13:54:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=20120113;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type; bh=ltxXuRiVlgUWfIfce7KMNMw/2oBXJbwPrCO8AxisU8A=;
+	b=hhuO5/96/ErbJsIQXOXyWUuGp12V53l/0nm4+OvSFAaJU2UncV7ooxs4k5Fq4htlF9
+	MXYQnzVuPNz7HeRxQrqyueWtvSuzj8selcRIivWUnzpkFHeLNHHXRCSwUylnYOnmuBLA
+	7J0WrIGttTVxBMBt+T7vNQEv7CeVtWXhPaWGZ5UsZrP5YnXbSJeCEgce5lO465+rh5Wz
+	AdQpmfc3W7ClHPvlNUZx4RJMSDSpx3Rppc7Xi/UWy2woOA8hCoIy/JZyPs10N76XLM6Y
+	v8Axp/1z9dezP0HfF6vYCAk3bMLsGjCno07RnJlalNSWycS9K44whZQH4wWRX/JnCce8
+	dP0g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20130820;
+	h=x-gm-message-state:mime-version:in-reply-to:references:date
+	:message-id:subject:from:to:content-type;
+	bh=ltxXuRiVlgUWfIfce7KMNMw/2oBXJbwPrCO8AxisU8A=;
+	b=LoMk499lmYcAAikBeT1ph/9z3wup5WeAHZKzBbtMHk4QCTPTPDVEpRhhxjNP9Nb+Jp
+	/jkWIw49sxCxpnn7cYS6edjtpo3TvQSPLkCrAxSlEBPLZ1t843okkjrqy/nQe/fP+gBc
+	BoZeGkZNx4TVh149gOlnvp1vKyqWExjeSA/EZ7sbns68bMx5g9+6pwfO8WqFXnfRJBlI
+	hGVhHmCwdT+JkgmfJqU6OegbaWlr7x+oc428FUble0BGx6JlKpHVrTEg+x5YhLeNUbal
+	ua/9N0UGZ5oYDXVO3WQKa6ib1Ek/7r5NqKF4Qc5Fhc3SLjAp8XVSdNiDKge7FwObxJKu
+	+V7Q==
+X-Gm-Message-State: ALoCoQm2EvhG5otTlzViZqbA46lj5dTMx+SdGuVYMLQui0zDzuZJitiP/DgouZzT+2HRAWm4QHl4S+AD0cXj5aJpNZGg7tC80IxawBILJxCfO1bdIYsUP2HKV11ReC7vzpjvWP9DuMSTQYXm1eEU9R1dzxSHPBdE72AiheKgYSUnRoq4y4eZuA3rU9vi2jXT3wlGr7Xz55v+
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-User-Agent: Mutt/1.5.21 (2010-09-15)
+X-Received: by 10.42.61.147 with SMTP id u19mr37948262ich.36.1386194082338;
+	Wed, 04 Dec 2013 13:54:42 -0800 (PST)
+Received: by 10.64.81.17 with HTTP; Wed, 4 Dec 2013 13:54:42 -0800 (PST)
+In-Reply-To: <20131204213904.GK16147@riva.ucam.org>
+References: <20131204213904.GK16147@riva.ucam.org>
+Date: Wed, 4 Dec 2013 13:54:42 -0800
+Message-ID: <CADtfRCU-Yu6i-1Q+QNf4W0B1D9uHX64t_y65No+VdqXmqQUxbQ@mail.gmail.com>
+Subject: Re: [PATCH] Fix grub-install with OS device name
+From: Jonathan McCune <jonmccune@google.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: multipart/alternative; boundary=20cf302234d5de2d7304ecbc7565
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2001:ba8:1e3::
+X-Received-From: 2607:f8b0:4001:c03::233
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -45,175 +62,51 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 04 Dec 2013 21:39:11 -0000
+X-List-Received-Date: Wed, 04 Dec 2013 21:54:47 -0000
 
-* util/setup.c (SETUP): Accept new dev_is_drive argument.  If
-passed, don't map dev to a GRUB drive again.
-* include/grub/util/install.h (grub_util_bios_setup): Update
-prototype.
-(grub_util_sparc_setup): Likewise.
-* util/grub-install.c (main): Tell grub_util_bios_setup that
-install_drive has already been mapped to a GRUB drive.  Likewise for
-grub_util_sparc_setup, and pass install_drive rather than
-install_device.
-* util/grub-setup.c (main): Adjust call to GRUB_SETUP_FUNC.
----
- ChangeLog                   | 13 +++++++++++++
- include/grub/util/install.h |  4 ++--
- util/grub-install.c         |  8 +++++---
- util/grub-setup.c           |  2 +-
- util/setup.c                | 39 ++++++++++++++++++++++-----------------
- 5 files changed, 43 insertions(+), 23 deletions(-)
+--20cf302234d5de2d7304ecbc7565
+Content-Type: text/plain; charset=ISO-8859-1
 
-diff --git a/ChangeLog b/ChangeLog
-index b7e716f..d4a7e02 100644
---- a/ChangeLog
-+++ b/ChangeLog
-@@ -1,5 +1,18 @@
- 2013-12-04  Colin Watson  <cjwatson@ubuntu.com>
- 
-+	* util/setup.c (SETUP): Accept new dev_is_drive argument.  If
-+	passed, don't map dev to a GRUB drive again.
-+	* include/grub/util/install.h (grub_util_bios_setup): Update
-+	prototype.
-+	(grub_util_sparc_setup): Likewise.
-+	* util/grub-install.c (main): Tell grub_util_bios_setup that
-+	install_drive has already been mapped to a GRUB drive.  Likewise for
-+	grub_util_sparc_setup, and pass install_drive rather than
-+	install_device.
-+	* util/grub-setup.c (main): Adjust call to GRUB_SETUP_FUNC.
-+
-+2013-12-04  Colin Watson  <cjwatson@ubuntu.com>
-+
- 	Copying the themes directory in grub-shell isn't
- 	parallel-test-friendly and breaks on the second test when the source
- 	directory is read-only (as in "make distcheck").  Instead, add a
-diff --git a/include/grub/util/install.h b/include/grub/util/install.h
-index 4ba00f5..d1b4567 100644
---- a/include/grub/util/install.h
-+++ b/include/grub/util/install.h
-@@ -180,12 +180,12 @@ grub_install_get_image_target (const char *arg);
- void
- grub_util_bios_setup (const char *dir,
- 		      const char *boot_file, const char *core_file,
--		      const char *dest, int force,
-+		      const char *dev, int dev_is_drive, int force,
- 		      int fs_probe, int allow_floppy);
- void
- grub_util_sparc_setup (const char *dir,
- 		       const char *boot_file, const char *core_file,
--		       const char *dest, int force,
-+		       const char *dev, int dev_is_drive, int force,
- 		       int fs_probe, int allow_floppy);
- 
- char *
-diff --git a/util/grub-install.c b/util/grub-install.c
-index 2d6ef75..3bb82fc 100644
---- a/util/grub-install.c
-+++ b/util/grub-install.c
-@@ -1436,11 +1436,12 @@ main (int argc, char *argv[])
- 			platdir,
- 			device_map,
- 			install_device);
-+	grub_util_info ("('%s' mapped to '%s')", install_device, install_drive);
- 			
- 	/*  Now perform the installation.  */
- 	if (install_bootsector)
- 	  grub_util_bios_setup (platdir, "boot.img", "core.img",
--				install_drive, force,
-+				install_drive, 1, force,
- 				fs_probe, allow_floppy);
- 	break;
-       }
-@@ -1461,12 +1462,13 @@ main (int argc, char *argv[])
- 			!fs_probe ? "--skip-fs-probe" : "",
- 			platdir,
- 			device_map,
--			install_drive);
-+			install_device);
-+	grub_util_info ("('%s' mapped to '%s')", install_device, install_drive);
- 			
- 	/*  Now perform the installation.  */
- 	if (install_bootsector)
- 	  grub_util_sparc_setup (platdir, "boot.img", "core.img",
--				 install_device, force,
-+				 install_drive, 1, force,
- 				 fs_probe, allow_floppy);
- 	break;
-       }
-diff --git a/util/grub-setup.c b/util/grub-setup.c
-index cc3af5d..6e8951e 100644
---- a/util/grub-setup.c
-+++ b/util/grub-setup.c
-@@ -254,7 +254,7 @@ main (int argc, char *argv[])
-   GRUB_SETUP_FUNC (arguments.dir ? : DEFAULT_DIRECTORY,
- 		   arguments.boot_file ? : DEFAULT_BOOT_FILE,
- 		   arguments.core_file ? : DEFAULT_CORE_FILE,
--		   arguments.device, arguments.force,
-+		   arguments.device, 0, arguments.force,
- 		   arguments.fs_probe, arguments.allow_floppy);
- 
-   /* Free resources.  */
-diff --git a/util/setup.c b/util/setup.c
-index c1de3d2..3f8866e 100644
---- a/util/setup.c
-+++ b/util/setup.c
-@@ -247,7 +247,7 @@ identify_partmap (grub_disk_t disk __attribute__ ((unused)),
- void
- SETUP (const char *dir,
-        const char *boot_file, const char *core_file,
--       const char *dev, int force,
-+       const char *dev, int dev_is_drive, int force,
-        int fs_probe, int allow_floppy)
- {
-   char *core_path;
-@@ -270,25 +270,30 @@ SETUP (const char *dir,
- #endif
-   bl.last_length = 0;
- 
--  {
--    size_t len = strlen (dev);
-+  if (dev_is_drive)
-+    dest = xstrdup (dev);
-+  else
-+    {
-+      /* Perhaps the user specified a parenthesised GRUB drive name.  */
-+      size_t len = strlen (dev);
- 
--    if (len > 2 && dev[0] == '(' && dev[len - 1] == ')')
--      {
--	dest = xmalloc (len - 1);
--	strncpy (dest, dev + 1, len - 2);
--	dest[len - 2] = '\0';
--      }
--  }
-+      if (len > 2 && dev[0] == '(' && dev[len - 1] == ')')
-+	{
-+	  dest = xmalloc (len - 1);
-+	  strncpy (dest, dev + 1, len - 2);
-+	  dest[len - 2] = '\0';
-+	}
- 
--  if (! dest)
--    {
--      /* Possibly, the user specified an OS device file.  */
--      dest = grub_util_get_grub_dev (dev);
-       if (! dest)
--          grub_util_error (_("Invalid device `%s'.\n"), dev);
--      grub_util_info ("transformed OS device `%s' into GRUB device `%s'",
--                      dev, dest);
-+	{
-+	  /* Possibly, the user specified an OS device file.  */
-+	  grub_util_pull_device (dev);
-+	  dest = grub_util_get_grub_dev (dev);
-+	  if (! dest)
-+	    grub_util_error (_("Invalid device `%s'.\n"), dev);
-+	  grub_util_info ("transformed OS device `%s' into GRUB device `%s'",
-+			  dev, dest);
-+	}
-     }
- 
- 
--- 
-1.8.4.4
+On Wed, Dec 4, 2013 at 1:39 PM, Colin Watson <cjwatson@ubuntu.com> wrote:
+
+> * util/setup.c (SETUP): Accept new dev_is_drive argument.  If
+> passed, don't map dev to a GRUB drive again.
+> * include/grub/util/install.h (grub_util_bios_setup): Update
+> prototype.
+> (grub_util_sparc_setup): Likewise.
+> * util/grub-install.c (main): Tell grub_util_bios_setup that
+> install_drive has already been mapped to a GRUB drive.  Likewise for
+> grub_util_sparc_setup, and pass install_drive rather than
+> install_device.
+> * util/grub-setup.c (main): Adjust call to GRUB_SETUP_FUNC.
+>
+
+Tested successfully on i386-pc in a QEMU VM.
+
+-Jon
+
+--20cf302234d5de2d7304ecbc7565
+Content-Type: text/html; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><div class=3D"gmail_extra"><div class=3D"gmail_quote">On W=
+ed, Dec 4, 2013 at 1:39 PM, Colin Watson <span dir=3D"ltr">&lt;<a href=3D"m=
+ailto:cjwatson@ubuntu.com" target=3D"_blank">cjwatson@ubuntu.com</a>&gt;</s=
+pan> wrote:<br>
+<blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1p=
+x #ccc solid;padding-left:1ex">* util/setup.c (SETUP): Accept new dev_is_dr=
+ive argument. =A0If<br>
+passed, don&#39;t map dev to a GRUB drive again.<br>
+* include/grub/util/install.h (grub_util_bios_setup): Update<br>
+prototype.<br>
+(grub_util_sparc_setup): Likewise.<br>
+* util/grub-install.c (main): Tell grub_util_bios_setup that<br>
+install_drive has already been mapped to a GRUB drive. =A0Likewise for<br>
+grub_util_sparc_setup, and pass install_drive rather than<br>
+install_device.<br>
+* util/grub-setup.c (main): Adjust call to GRUB_SETUP_FUNC.<br>
+</blockquote><div><br></div><div>Tested successfully on i386-pc in a QEMU V=
+M.</div><div><br></div><div>-Jon</div><div><br></div></div></div></div>
+
+--20cf302234d5de2d7304ecbc7565--
 
