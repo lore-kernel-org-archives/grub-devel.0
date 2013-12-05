@@ -1,38 +1,55 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VodOJ-0002pE-Eh
-	for mharc-grub-devel@gnu.org; Thu, 05 Dec 2013 13:11:11 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:45553)
+	id 1VogLY-0001wj-JA
+	for mharc-grub-devel@gnu.org; Thu, 05 Dec 2013 16:20:32 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:59136)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <cjwatson@ubuntu.com>) id 1VodOC-0002oy-Nl
-	for grub-devel@gnu.org; Thu, 05 Dec 2013 13:11:10 -0500
+	(envelope-from <jonmccune@google.com>) id 1VogLV-0001wB-ID
+	for grub-devel@gnu.org; Thu, 05 Dec 2013 16:20:30 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <cjwatson@ubuntu.com>) id 1VodOB-0001h1-0f
-	for grub-devel@gnu.org; Thu, 05 Dec 2013 13:11:04 -0500
-Received: from v6.chiark.greenend.org.uk ([2001:ba8:1e3::]:33092
-	helo=chiark.greenend.org.uk) by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <cjwatson@ubuntu.com>) id 1VodOA-0001gt-Nv
-	for grub-devel@gnu.org; Thu, 05 Dec 2013 13:11:02 -0500
-Received: from [172.20.153.9] (helo=riva.pelham.vpn.ucam.org)
-	by chiark.greenend.org.uk (Debian Exim 4.72 #1) with esmtps
-	(return-path cjwatson@ubuntu.com) id 1VodO9-0001Z4-Qu
-	for grub-devel@gnu.org; Thu, 05 Dec 2013 18:11:02 +0000
-Received: from ns1.pelham.vpn.ucam.org ([172.20.153.2] helo=riva.ucam.org)
-	by riva.pelham.vpn.ucam.org with esmtps
-	(TLS1.2:DHE_RSA_AES_128_CBC_SHA1:128) (Exim 4.80)
-	(envelope-from <cjwatson@ubuntu.com>) id 1VodO8-00068l-Rj
-	for grub-devel@gnu.org; Thu, 05 Dec 2013 18:11:00 +0000
-Date: Thu, 5 Dec 2013 18:10:59 +0000
-From: Colin Watson <cjwatson@ubuntu.com>
-To: grub-devel@gnu.org
-Subject: Restrictive file permissions
-Message-ID: <20131205181059.GA22848@riva.ucam.org>
+	(envelope-from <jonmccune@google.com>) id 1VogLT-0007Ve-NY
+	for grub-devel@gnu.org; Thu, 05 Dec 2013 16:20:29 -0500
+Received: from mail-ie0-x236.google.com ([2607:f8b0:4001:c03::236]:41886)
+	by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <jonmccune@google.com>) id 1VogLT-0007VH-GN
+	for grub-devel@gnu.org; Thu, 05 Dec 2013 16:20:27 -0500
+Received: by mail-ie0-f182.google.com with SMTP id as1so30740291iec.27
+	for <grub-devel@gnu.org>; Thu, 05 Dec 2013 13:20:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=20120113;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type; bh=f0qtFBvnWBLkzJAQt3sdYKqLH6eQSIZxuObDyPmqORI=;
+	b=K2iT5eBY6iBKJDkruPkdrbG/C9Hiz7LfZ+sVlQ/G1/DbLUk+YVBYMj7eEn4xzxYS/C
+	JjsGyni+FhitlEQKE3V2ooNcXWiRUz2RzAHv+Ijy00jPEx0YKfPnsNE7/VrYTZA5VeA6
+	X6C4HovjgInOztiMsbNU+S6VdYYNg89s4FPv/kpe1e68jMzD8LEatV0+l+pK0LrEY/1o
+	ifRfPHgWeKrFuQMnDqGUbDXma0baQKaYLQTy2kQr6Sgn1tFuO+l5AeIEMkcmQd7T1YhC
+	+5u9S9cMmLeIGZpzuf78vDFBd5O4oXB4AHB79RTA2Km0sKkclmrMJ3uj0gVW2+UyzpBv
+	F/fA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20130820;
+	h=x-gm-message-state:mime-version:in-reply-to:references:date
+	:message-id:subject:from:to:content-type;
+	bh=f0qtFBvnWBLkzJAQt3sdYKqLH6eQSIZxuObDyPmqORI=;
+	b=SdBbn0FD8Di6qSP2ZUk9+TfexJJQrrIIacxVY62iOHR11m+mdSK84mPQNAdQFqwWeP
+	1xDZ2oTSW4dYIVzqRyj8I1WvAiBVe6hJbi7ofmEQr58RtizvMLk6Ex/8hguSeHT43ShE
+	1J25wLiFh2oSIjhXXsSuidp/ziorI6G7abAomk7f2sMHg6sTdwoyFh6QR6HKA+0Z4jcd
+	bXbIW5YB+DRfTDYYX8UFktCarjFtD/Yk63IfuJ3AMJmRnCJl/SLKzA4kCH1A6Qrn0rov
+	0ssb3nld8+igJNevqrIPZJbu5N7ozeF4ENjtKmICbb7UM2T7L10tOT6J0ZPGPokz4DR7
+	8b0Q==
+X-Gm-Message-State: ALoCoQnvo2otCzAJWJ7vA20pDeGrqRPXvNjwdFICtGdr03CJ03LJH4QR+iV9Kth8tZqjuWaEHwx+0F8CyJgdt+DiVEYRsQuahsK308+A4Wvai3IyXfxdwSvF//EcHuj42J9by2RGmMcZ6bGd0z8mzG8srJoxDCmjpjDJ412+Nx7rVtP67CQnOgPRejS6ndiFjk9qjLzQUnqa
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-User-Agent: Mutt/1.5.21 (2010-09-15)
+X-Received: by 10.42.86.193 with SMTP id v1mr43045799icl.35.1386278426800;
+	Thu, 05 Dec 2013 13:20:26 -0800 (PST)
+Received: by 10.64.81.17 with HTTP; Thu, 5 Dec 2013 13:20:26 -0800 (PST)
+In-Reply-To: <20131205181059.GA22848@riva.ucam.org>
+References: <20131205181059.GA22848@riva.ucam.org>
+Date: Thu, 5 Dec 2013 13:20:26 -0800
+Message-ID: <CADtfRCVP_CKHVyCxMu8tTW6VyeTLeuP3euDARU+GPuf4i5vyBA@mail.gmail.com>
+Subject: Re: Restrictive file permissions
+From: Jonathan McCune <jonmccune@google.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: multipart/alternative; boundary=20cf302238eb309a9f04ecd019c0
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2001:ba8:1e3::
+X-Received-From: 2607:f8b0:4001:c03::236
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -45,123 +62,171 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 05 Dec 2013 18:11:10 -0000
+X-List-Received-Date: Thu, 05 Dec 2013 21:20:31 -0000
 
-I learned from a conversation on IRC today that GRUB has started to set
-restrictive file permissions in a few places since 2.00.  Notably:
+--20cf302238eb309a9f04ecd019c0
+Content-Type: text/plain; charset=ISO-8859-1
 
-grub-core/osdep/unix/hostdisk.c:184:  return open (os_dev, flags, S_IRUSR | S_IWUSR);
-grub-core/osdep/bsd/hostdisk.c:93:  ret = open (os_dev, flags, S_IRUSR | S_IWUSR);
-grub-core/osdep/aros/hostdisk.c:183:      ret->fd = open (dev, flg, S_IRUSR | S_IWUSR);
-grub-core/osdep/freebsd/hostdisk.c:109:  ret = open (os_dev, flags, S_IRUSR | S_IWUSR);
-grub-core/osdep/apple/hostdisk.c:83:  ret = open (os_dev, flags, S_IRUSR | S_IWUSR);
-grub-core/osdep/apple/hostdisk.c:87:    ret = open (os_dev, flags | O_SHLOCK, S_IRUSR | S_IWUSR);
-include/grub/osdep/hostfile_unix.h:74:#define grub_util_mkdir(a) mkdir ((a), 0700)
-include/grub/osdep/hostfile_aros.h:71:#define grub_util_mkdir(a) mkdir (a, 0700)
+My $0.02:
 
-Vladimir said on IRC that this is because normal users shouldn't need to
-peek into the internals of a GRUB installation, and that therefore GRUB
-is paranoid by default and opens things up on an exceptional basis where
-needed.
+On Thu, Dec 5, 2013 at 10:10 AM, Colin Watson <cjwatson@ubuntu.com> wrote:
 
-For a project that deals primarily with data that needs to be kept
-secret, I think this would be an entirely reasonable position.  For
-GRUB, though, I disagree strongly.  I'm surprised not to find anything
-in the GNU Standards about this, but Debian Policy has this which is
-somewhat related:
+> I learned from a conversation on IRC today that GRUB has started to set
+> restrictive file permissions in a few places since 2.00.  Notably:
+>
+>
+[snip]
 
-  http://www.debian.org/doc/debian-policy/ch-files.html#s-permissions-owners
 
-  """
-  Files should be owned by root:root, and made writable only by the
-  owner and universally readable (and executable, if appropriate), that
-  is mode 644 or 755.
+> Of things which are copied into /boot/grub/, the only thing I can really
+> think of which needs to be secret is any (hashed or otherwise) passwords
+> set by the administrator.
 
-  Directories should be mode 755 or (for group-writability) mode 2775.
-  The ownership of the directory should be consistent with its mode: if
-  a directory is mode 2775, it should be owned by the group that needs
-  write access to it.
 
-  Control information files should be owned by root:root and either mode
-  644 (for most files) or mode 755 (for executables such as maintainer
-  scripts).
+I agree about the password files.
 
-  Setuid and setgid executables should be mode 4755 or 2755
-  respectively, and owned by the appropriate user or group. They should
-  not be made unreadable (modes like 4711 or 2711 or even 4111); doing
-  so achieves no extra security, because anyone can find the binary in
-  the freely available Debian package; it is merely inconvenient. For
-  the same reason you should not restrict read or execute permissions on
-  non-set-id executables.
 
-  Some setuid programs need to be restricted to particular sets of
-  users, using file permissions. In this case they should be owned by
-  the uid to which they are set-id, and by the group which should be
-  allowed to execute them. They should have mode 4754; again there is no
-  point in making them unreadable to those users who must not be allowed
-  to execute them.
-  """
+> I can *possibly* see an argument for also
+> restricting .sig files (perhaps only if the file they're signing is also
+> world-unreadable [1]), on the grounds that that makes it harder to
+> attempt to generate a second preimage.
 
-Although this is in terms of Debian packages, the general principle at
-work here is that it doesn't make sense to try to keep free software
-secret, as all this does is make things inconvenient for people trying
-to investigate problems.
 
-In some cases this may simply mean that a sysadmin has to use root
-privileges to look into a problem where they might otherwise be able to
-use their ordinary user account; this is only minimally inconvenient,
-but it encourages the approach of just doing everything in a root shell
-which makes it harder to keep audit logs of changes and makes it much
-easier to make destructive mistakes while investigating problems.
+I lean towards considering this a vulnerability in the larger system that
+is trying to use GRUB as a component.
 
-I can imagine cases which are more problematic than that.  For example,
-I am sometimes called upon as a boot expert to look into strange
-problems with servers at work.  I might well be given a user account so
-that I can look around, but I certainly won't be given root access and I
-wouldn't want the liability of having it anyway.  Unnecessarily
-restrictive permissions mean that rather than being able to look at
-files directly I may now have to try to teleoperate a sysadmin, which is
-much more cumbersome.
 
-In a project which is almost entirely dealing with well-known data, I
-think we should have to have active reasons to make things secret from
-ordinary users of the system, rather than making things secret as a
-default.
+> Maybe I missed one or two small
+> things.  But for everything else, and surely for the vast majority of
+> GRUB, locking down access seems to just get in the way of people
+> investigating problems or honestly trying to learn about a system where
+> they just have an ordinary user account, and I don't see that it gains
+> us anything of value.
+>
 
-Of things which are copied into /boot/grub/, the only thing I can really
-think of which needs to be secret is any (hashed or otherwise) passwords
-set by the administrator.  I can *possibly* see an argument for also
-restricting .sig files (perhaps only if the file they're signing is also
-world-unreadable [1]), on the grounds that that makes it harder to
-attempt to generate a second preimage.  Maybe I missed one or two small
-things.  But for everything else, and surely for the vast majority of
-GRUB, locking down access seems to just get in the way of people
-investigating problems or honestly trying to learn about a system where
-they just have an ordinary user account, and I don't see that it gains
-us anything of value.
+I am looking at making serious use of the signature validation features,
+and I don't currently see any utility in keeping the .sig files secret.
 
 I think we should identify the call sites that really need restricted
-permissions, explicitly lock them down, and open things back up for
-everything else.
+> permissions, explicitly lock them down, and open things back up for
+> everything else.
+>
 
-Comments?
+I agree that this policy makes more sense.
 
-[1] On some systems, including Ubuntu, the Linux kernel image in /boot
-    is mode 0600, even though the package is of course in public
-    archives for anyone to see.  The reasoning I've seen for this is
-    that it makes it much less convenient for malware to automatically
-    determine addresses where they might be able to inject malicious
-    code, raising the bar so that it would now have to do much more
-    cumbersome and distribution-specific things to figure out that
-    information.  I don't know how much this gains in practice, but it's
-    a coherent argument because there really is malware that tries to do
-    this.  I don't think the same argument holds for GRUB, though, since
-    it doesn't offer anything like the same interfaces to ordinary users
-    as the Linux kernel, and so doesn't have anything like the same
-    attack vectors.
 
-Thanks,
+>
+> Comments?
+>
 
--- 
-Colin Watson                                       [cjwatson@ubuntu.com]
+Thanks for brining this up.
+
+
+>
+> [1] On some systems, including Ubuntu, the Linux kernel image in /boot
+>     is mode 0600, even though the package is of course in public
+>     archives for anyone to see.  The reasoning I've seen for this is
+>     that it makes it much less convenient for malware to automatically
+>     determine addresses where they might be able to inject malicious
+>     code, raising the bar so that it would now have to do much more
+>     cumbersome and distribution-specific things to figure out that
+>     information.  I don't know how much this gains in practice, but it's
+>     a coherent argument because there really is malware that tries to do
+>     this.  I don't think the same argument holds for GRUB, though, since
+>     it doesn't offer anything like the same interfaces to ordinary users
+>     as the Linux kernel, and so doesn't have anything like the same
+>     attack vectors.
+>
+
+I'm inclined to agree.
+
+-Jon
+
+--20cf302238eb309a9f04ecd019c0
+Content-Type: text/html; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><div class=3D"gmail_extra">My $0.02:</div><div class=3D"gm=
+ail_extra"><br><div class=3D"gmail_quote">On Thu, Dec 5, 2013 at 10:10 AM, =
+Colin Watson <span dir=3D"ltr">&lt;<a href=3D"mailto:cjwatson@ubuntu.com" t=
+arget=3D"_blank">cjwatson@ubuntu.com</a>&gt;</span> wrote:<br>
+<blockquote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-=
+left-width:1px;border-left-color:rgb(204,204,204);border-left-style:solid;p=
+adding-left:1ex">I learned from a conversation on IRC today that GRUB has s=
+tarted to set<br>
+
+restrictive file permissions in a few places since 2.00. =A0Notably:<br><br=
+></blockquote><div><br></div><div>[snip]</div><div>=A0</div><blockquote cla=
+ss=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left-width:1px;=
+border-left-color:rgb(204,204,204);border-left-style:solid;padding-left:1ex=
+">
+
+Of things which are copied into /boot/grub/, the only thing I can really<br=
+>
+think of which needs to be secret is any (hashed or otherwise) passwords<br=
+>
+set by the administrator. =A0</blockquote><div><br></div><div><div>I agree =
+about the password files.</div></div><div>=A0<br></div><blockquote class=3D=
+"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left-width:1px;borde=
+r-left-color:rgb(204,204,204);border-left-style:solid;padding-left:1ex">
+I can *possibly* see an argument for also<br>
+restricting .sig files (perhaps only if the file they&#39;re signing is als=
+o<br>
+world-unreadable [1]), on the grounds that that makes it harder to<br>
+attempt to generate a second preimage. =A0</blockquote><div><br></div><div>=
+I lean towards considering this a vulnerability in the larger system that i=
+s trying to use GRUB as a component.</div><div>=A0</div><blockquote class=
+=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left-width:1px;bo=
+rder-left-color:rgb(204,204,204);border-left-style:solid;padding-left:1ex">
+Maybe I missed one or two small<br>
+things. =A0But for everything else, and surely for the vast majority of<br>
+GRUB, locking down access seems to just get in the way of people<br>
+investigating problems or honestly trying to learn about a system where<br>
+they just have an ordinary user account, and I don&#39;t see that it gains<=
+br>
+us anything of value.<br></blockquote><div><br></div><div>I am looking at m=
+aking serious use of the signature validation features, and I don&#39;t cur=
+rently see any utility in keeping the .sig files secret.</div><div><br>
+</div><blockquote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;b=
+order-left-width:1px;border-left-color:rgb(204,204,204);border-left-style:s=
+olid;padding-left:1ex">
+I think we should identify the call sites that really need restricted<br>
+permissions, explicitly lock them down, and open things back up for<br>
+everything else.<br></blockquote><div><br></div><div>I agree that this poli=
+cy makes more sense.</div><div>=A0</div><blockquote class=3D"gmail_quote" s=
+tyle=3D"margin:0px 0px 0px 0.8ex;border-left-width:1px;border-left-color:rg=
+b(204,204,204);border-left-style:solid;padding-left:1ex">
+
+<br>
+Comments?<br></blockquote><div><br></div><div>Thanks for brining this up.</=
+div><div>=A0</div><blockquote class=3D"gmail_quote" style=3D"margin:0px 0px=
+ 0px 0.8ex;border-left-width:1px;border-left-color:rgb(204,204,204);border-=
+left-style:solid;padding-left:1ex">
+
+<br>
+[1] On some systems, including Ubuntu, the Linux kernel image in /boot<br>
+=A0 =A0 is mode 0600, even though the package is of course in public<br>
+=A0 =A0 archives for anyone to see. =A0The reasoning I&#39;ve seen for this=
+ is<br>
+=A0 =A0 that it makes it much less convenient for malware to automatically<=
+br>
+=A0 =A0 determine addresses where they might be able to inject malicious<br=
+>
+=A0 =A0 code, raising the bar so that it would now have to do much more<br>
+=A0 =A0 cumbersome and distribution-specific things to figure out that<br>
+=A0 =A0 information. =A0I don&#39;t know how much this gains in practice, b=
+ut it&#39;s<br>
+=A0 =A0 a coherent argument because there really is malware that tries to d=
+o<br>
+=A0 =A0 this. =A0I don&#39;t think the same argument holds for GRUB, though=
+, since<br>
+=A0 =A0 it doesn&#39;t offer anything like the same interfaces to ordinary =
+users<br>
+=A0 =A0 as the Linux kernel, and so doesn&#39;t have anything like the same=
+<br>
+=A0 =A0 attack vectors.<br></blockquote><div><br></div><div>I&#39;m incline=
+d to agree.</div><div><br></div><div>-Jon</div><div><br></div></div></div><=
+/div>
+
+--20cf302238eb309a9f04ecd019c0--
 
