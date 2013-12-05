@@ -1,30 +1,30 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VoghZ-0001iV-7h
-	for mharc-grub-devel@gnu.org; Thu, 05 Dec 2013 16:43:17 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:36016)
+	id 1VogsA-0007Hs-Vk
+	for mharc-grub-devel@gnu.org; Thu, 05 Dec 2013 16:54:14 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:38110)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <starous@volny.cz>) id 1VoghS-0001hv-GI
-	for grub-devel@gnu.org; Thu, 05 Dec 2013 16:43:16 -0500
+	(envelope-from <starous@volny.cz>) id 1Vogs4-0007HC-QJ
+	for grub-devel@gnu.org; Thu, 05 Dec 2013 16:54:13 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <starous@volny.cz>) id 1VoghL-0005el-Lk
-	for grub-devel@gnu.org; Thu, 05 Dec 2013 16:43:10 -0500
-Received: from gmmr5.centrum.cz ([2a00:da80:0:502::4]:44257)
+	(envelope-from <starous@volny.cz>) id 1Vogs0-0000XN-3s
+	for grub-devel@gnu.org; Thu, 05 Dec 2013 16:54:08 -0500
+Received: from gmmr5.centrum.cz ([2a00:da80:0:502::4]:39123)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <starous@volny.cz>) id 1VoghL-0005ee-Ak
-	for grub-devel@gnu.org; Thu, 05 Dec 2013 16:43:03 -0500
-Received: from gm-as2.cent (unknown [10.32.3.102])
-	by gmmr5.centrum.cz (Postfix) with ESMTP id 9F1B540A
-	for <grub-devel@gnu.org>; Thu,  5 Dec 2013 22:35:42 +0100 (CET)
+	(envelope-from <starous@volny.cz>) id 1Vogrz-0000XJ-TC
+	for grub-devel@gnu.org; Thu, 05 Dec 2013 16:54:04 -0500
+Received: from gm-as2.cent (unknown [10.32.3.104])
+	by gmmr5.centrum.cz (Postfix) with ESMTP id B0FF37C0
+	for <grub-devel@gnu.org>; Thu,  5 Dec 2013 22:22:09 +0100 (CET)
 Received: by gm-as2.cent (Postfix, from userid 65534)
-	id 84B336533B59D; Thu,  5 Dec 2013 22:35:42 +0100 (CET)
+	id A530664FF7C09; Thu,  5 Dec 2013 22:22:09 +0100 (CET)
 X-Original-From: starous@volny.cz
 X-Envelope-To: grub-devel@gnu.org
 X-Original-IP: 193.86.90.90
 Received: from [192.168.6.11] (unknown [193.86.90.90])
-	by gm-smtp1.centrum.cz (Postfix) with ESMTPX id 0741760049960
-	for <grub-devel@gnu.org>; Thu,  5 Dec 2013 22:34:48 +0100 (CET)
-Message-ID: <52A0F180.7010003@volny.cz>
-Date: Thu, 05 Dec 2013 22:34:56 +0100
+	by gm-smtp2.centrum.cz (Postfix) with ESMTPX id D1BC4A403F
+	for <grub-devel@gnu.org>; Thu,  5 Dec 2013 22:18:45 +0100 (CET)
+Message-ID: <52A0EDB8.2010909@volny.cz>
+Date: Thu, 05 Dec 2013 22:18:48 +0100
 From: =?windows-1252?Q?Ale=9A_Nesrsta?= <starous@volny.cz>
 User-Agent: Mozilla/5.0 (X11; Linux x86_64;
 	rv:24.0) Gecko/20100101 Thunderbird/24.1.1
@@ -55,10 +55,7 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 05 Dec 2013 21:43:16 -0000
-
------BEGIN PGP SIGNED MESSAGE-----
-Hash: SHA256
+X-List-Received-Date: Thu, 05 Dec 2013 21:54:13 -0000
 
 Hi Javier,
 
@@ -106,8 +103,8 @@ and working - but output to serial line was still working!
 
 
 So, I have maybe very stupid idea - try please:
-- - keep the modification in misc.c suggested by Vladimir
-- - modify your grub.cfg in this way:
+- keep the modification in misc.c suggested by Vladimir
+- modify your grub.cfg in this way:
 ...
 ### BEGIN /etc/grub.d/00_header ###
 #serial
@@ -125,15 +122,11 @@ What will be serial debug output in this case?
 BR,
 Ales
 
-
-P.S.
-Sorry if this e-mail will appear twice in ML - I had some problem with
-e-mail client...
-
-
 Dne 17.11.2013 19:31, Javier Vasquez napsal(a):
 > On 11/17/13, Ale=9A Nesrsta <starous@volny.cz> wrote:
->> ... Did you change something else than misc.c?
+>> ...
+>> Did you change
+>> something else than misc.c?
 >=20
 > No, please see attached diff.
 >=20
@@ -141,16 +134,9 @@ Dne 17.11.2013 19:31, Javier Vasquez napsal(a):
 >=20
 >=20
 >=20
-> _______________________________________________ Grub-devel mailing
-> list Grub-devel@gnu.org=20
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
 > https://lists.gnu.org/mailman/listinfo/grub-devel
 >=20
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v2.0.22 (GNU/Linux)
-Comment: Using GnuPG with Thunderbird - http://www.enigmail.net/
-
-iF4EAREIAAYFAlKg8YAACgkQT72HYprvCNFXmAD8C37giDj1iaRI5KRaJMrOWz+i
-+xOF5k9CZ2Z8OlYFQAYA+wd+Ow02LyzTge4bD5WeLid7ExLPMzMThg/Y83MNmo8g
-=3DL7CJ
------END PGP SIGNATURE-----
 
