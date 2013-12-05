@@ -1,56 +1,58 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VoZFn-0006Ku-Qj
-	for mharc-grub-devel@gnu.org; Thu, 05 Dec 2013 08:46:07 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:35335)
+	id 1VoauR-0005bg-Fa
+	for mharc-grub-devel@gnu.org; Thu, 05 Dec 2013 10:32:11 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:59055)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VoZFg-0006K8-QR
-	for grub-devel@gnu.org; Thu, 05 Dec 2013 08:46:06 -0500
+	(envelope-from <phcoder@gmail.com>) id 1VoauL-0005Z3-AW
+	for grub-devel@gnu.org; Thu, 05 Dec 2013 10:32:10 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VoZFb-0003FK-2q
-	for grub-devel@gnu.org; Thu, 05 Dec 2013 08:46:00 -0500
-Received: from mail-wi0-x22b.google.com ([2a00:1450:400c:c05::22b]:37165)
+	(envelope-from <phcoder@gmail.com>) id 1VoauG-0001K9-ND
+	for grub-devel@gnu.org; Thu, 05 Dec 2013 10:32:05 -0500
+Received: from mail-wg0-x22e.google.com ([2a00:1450:400c:c00::22e]:35916)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VoZFa-0003F1-OQ
-	for grub-devel@gnu.org; Thu, 05 Dec 2013 08:45:54 -0500
-Received: by mail-wi0-f171.google.com with SMTP id ca18so9905929wib.10
-	for <grub-devel@gnu.org>; Thu, 05 Dec 2013 05:45:53 -0800 (PST)
+	(envelope-from <phcoder@gmail.com>) id 1VoauG-0001Jz-Fo
+	for grub-devel@gnu.org; Thu, 05 Dec 2013 10:32:00 -0500
+Received: by mail-wg0-f46.google.com with SMTP id m15so16416458wgh.1
+	for <grub-devel@gnu.org>; Thu, 05 Dec 2013 07:31:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=message-id:date:from:user-agent:mime-version:to:subject:references
 	:in-reply-to:content-type;
-	bh=NT9c7QOyLMf+3bD1UDWRfFmBSuSLwtvZO7VlBLfgYko=;
-	b=ihBvM1yOE2TQrPFInMbhq7lPGenGGa13waix/jHRCs1OQ9MRBDP3cTV7QQbcgllCBC
-	rUfBEol9cJo554x/HZCNt1u1LHbd2J1T06zzpGMwIE4pVFLpAjaLgiE6qqX9lzg5+oGq
-	hCO8klP4LZC40pXg6OjhmGj6VuoU3TaZT67TdVn1NQ/ZFmeeBbPqP06pq8kYjEkU+z+8
-	33arOzDzHMPN0Y9XbO5cVCu7bTt2/6IZUhdTo2atoiCKFNUIIfwkkzRn1IcYrhKbFLJv
-	yXe5o1i/BfiKC3ZkyEeF2fMWNOWcJcfTBFRpGwXSEi9J3eWpEOZugoivKg5qSL9X/xfp
-	sdqg==
-X-Received: by 10.180.74.45 with SMTP id q13mr12103183wiv.47.1386251153067;
-	Thu, 05 Dec 2013 05:45:53 -0800 (PST)
+	bh=O4dsnMJhVarh03dtdkxDN1RjipsRK/LXTSh9ZfUd+yY=;
+	b=mXv0WLNIenJKEB1rHy0VWr28t3ndTfc3iQNMMnVDh6T73ner2T/fOuaH/0zpZ54jnA
+	M/s1SJPOQ0VPvoLQY3g+g/DwPcu5/9lrI+fTepa386H8d9FEAMFLJXbZQGJuV/4wUj29
+	9u7YFwC4LSAQjocGGaLVVv+R+MCaR1h3UyAGckOTxMQBXFFp5Y/flfo+nhBmDUSG7ykC
+	Di70zezD0WWrCLjl4kWGv3HUPnBS9tZCsStC+sHi48utW4NBaG8qP62wTWee2v6SObRX
+	+c/YKPYocRuLOjRTugo98Q2RuRvOBRj/+WJOYGv+ky/pq9IweQBDtuupFS/GjXLylJ+W
+	YHgA==
+X-Received: by 10.180.13.142 with SMTP id h14mr12694628wic.3.1386257519635;
+	Thu, 05 Dec 2013 07:31:59 -0800 (PST)
 Received: from [10.2.56.203] (public-docking-pat-hg-mapped-0039.ethz.ch.
 	[195.176.110.104])
-	by mx.google.com with ESMTPSA id gb1sm6595287wic.0.2013.12.05.05.45.51
+	by mx.google.com with ESMTPSA id g16sm7279899wiw.6.2013.12.05.07.31.57
 	for <grub-devel@gnu.org>
 	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Thu, 05 Dec 2013 05:45:51 -0800 (PST)
-Message-ID: <52A0838D.3060308@gmail.com>
-Date: Thu, 05 Dec 2013 14:45:49 +0100
+	Thu, 05 Dec 2013 07:31:57 -0800 (PST)
+Message-ID: <52A09C6B.9020701@gmail.com>
+Date: Thu, 05 Dec 2013 16:31:55 +0100
 From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
 	<phcoder@gmail.com>
 User-Agent: Mozilla/5.0 (X11; Linux x86_64;
 	rv:17.0) Gecko/20131005 Icedove/17.0.9
 MIME-Version: 1.0
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH] On Linux, read partition start offsets from sysfs if
-	possible
-References: <20131205121723.GN16147@riva.ucam.org>
-In-Reply-To: <20131205121723.GN16147@riva.ucam.org>
+Subject: Re: [PATCH] Replace print statement with sys.stdout.write for python3
+	compatibility
+References: <CAJ0EP40i=3V=vLwa8gA0vbCSM+Hsaz-C7jaq7LnQRzqsJJFSNw@mail.gmail.com>
+	<20131204101202.GB3709@riva.ucam.org>
+	<CAJ0EP43H9p76d4P6UZ02RY87qmJVMLmoeJBALVdj4byEiegBHA@mail.gmail.com>
+In-Reply-To: <CAJ0EP43H9p76d4P6UZ02RY87qmJVMLmoeJBALVdj4byEiegBHA@mail.gmail.com>
 X-Enigmail-Version: 1.5.1
 Content-Type: multipart/signed; micalg=pgp-sha512;
 	protocol="application/pgp-signature";
-	boundary="----enig2EOWABAMEARDGOGPVSPRU"
+	boundary="----enig2IJLEERAAIAXBPOMTVOUV"
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:400c:c05::22b
+X-Received-From: 2a00:1450:400c:c00::22e
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -63,176 +65,42 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 05 Dec 2013 13:46:06 -0000
+X-List-Received-Date: Thu, 05 Dec 2013 15:32:10 -0000
 
 This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
-------enig2EOWABAMEARDGOGPVSPRU
+------enig2IJLEERAAIAXBPOMTVOUV
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-Looks good. Go ahead.
-On 05.12.2013 13:17, Colin Watson wrote:
-> This lets us cope with block device drivers that don't implement
-> HDIO_GETGEO.  Fixes Ubuntu bug #1237519.
+On 04.12.2013 16:28, Mike Gilbert wrote:
+> On Wed, Dec 4, 2013 at 5:12 AM, Colin Watson <cjwatson@ubuntu.com> wrot=
+e:
+>> On Tue, Dec 03, 2013 at 08:14:09PM -0500, Mike Gilbert wrote:
+>>> Gmail likes to mangle patches, so I'm attaching it.
+>>
+>> Could we please use the clearer bilingual form of "from __future__
+>> import print_function" at the top followed by print(s, end=3D"")?  Thi=
+s
+>> does require bumping our minimum required Python version to 2.6; but
+>> that was released five years ago, so I would have thought that would b=
+e
+>> an acceptable requirement by now.
+>>
 >=20
-> * grub-core/osdep/linux/hostdisk.c (sysfs_partition_path): New
-> function.
-> (sysfs_partition_start): Likewise.
-> (grub_util_find_partition_start_os): Try sysfs_partition_start
-> before HDIO_GETGEO.
-> ---
->  ChangeLog                        | 12 ++++++
->  grub-core/osdep/linux/hostdisk.c | 89 ++++++++++++++++++++++++++++++++=
-++++++++
->  2 files changed, 101 insertions(+)
+> That's fine by me. I have attached a patch for that.
 >=20
-> diff --git a/ChangeLog b/ChangeLog
-> index d60acab..d08d841 100644
-> --- a/ChangeLog
-> +++ b/ChangeLog
-> @@ -1,3 +1,15 @@
-> +2013-12-05  Colin Watson  <cjwatson@ubuntu.com>
-> +
-> +	On Linux, read partition start offsets from sysfs if possible, to
-> +	cope with block device drivers that don't implement HDIO_GETGEO.
-> +	Fixes Ubuntu bug #1237519.
-> +
-> +	* grub-core/osdep/linux/hostdisk.c (sysfs_partition_path): New
-> +	function.
-> +	(sysfs_partition_start): Likewise.
-> +	(grub_util_find_partition_start_os): Try sysfs_partition_start
-> +	before HDIO_GETGEO.
-> +
->  2013-12-05  Vladimir Serbinenko  <phcoder@gmail.com>
-> =20
->  	Handle unaligned .bss on sparc64.
-> diff --git a/grub-core/osdep/linux/hostdisk.c b/grub-core/osdep/linux/h=
-ostdisk.c
-> index a2c80f3..74d87a4 100644
-> --- a/grub-core/osdep/linux/hostdisk.c
-> +++ b/grub-core/osdep/linux/hostdisk.c
-> @@ -27,6 +27,7 @@
->  #include <grub/emu/misc.h>
->  #include <grub/emu/hostdisk.h>
->  #include <grub/emu/getroot.h>
-> +#include <grub/emu/exec.h>
->  #include <grub/misc.h>
->  #include <grub/i18n.h>
->  #include <grub/list.h>
-> @@ -39,6 +40,7 @@
->  #include <unistd.h>
->  #include <sys/types.h>
->  #include <sys/stat.h>
-> +#include <sys/wait.h>
->  #include <fcntl.h>
->  #include <errno.h>
->  #include <limits.h>
-> @@ -93,12 +95,99 @@ grub_util_get_fd_size_os (grub_util_fd_t fd, const =
-char *name, unsigned *log_sec
->    return nr;
->  }
-> =20
-> +static char *
-> +sysfs_partition_path (const char *dev, const char *entry)
-> +{
-> +  const char *argv[7];
-> +  int fd;
-> +  pid_t pid;
-> +  FILE *udevadm;
-> +  char *buf =3D NULL;
-> +  size_t len =3D 0;
-> +  char *path =3D NULL;
-> +
-> +  argv[0] =3D "udevadm";
-> +  argv[1] =3D "info";
-> +  argv[2] =3D "--query";
-> +  argv[3] =3D "path";
-> +  argv[4] =3D "--name";
-> +  argv[5] =3D dev;
-> +  argv[6] =3D NULL;
-> +
-> +  pid =3D grub_util_exec_pipe (argv, &fd);
-> +
-> +  if (!pid)
-> +    return NULL;
-> +
-> +  /* Parent.  Read udevadm's output.  */
-> +  udevadm =3D fdopen (fd, "r");
-> +  if (!udevadm)
-> +    {
-> +      grub_util_warn (_("Unable to open stream from %s: %s"),
-> +		      "udevadm", strerror (errno));
-> +      close (fd);
-> +      goto out;
-> +    }
-> +
-> +  if (getline (&buf, &len, udevadm) > 0)
-> +    {
-> +      char *newline;
-> +
-> +      newline =3D strchr (buf, '\n');
-> +      if (newline)
-> +	*newline =3D '\0';
-> +      path =3D xasprintf ("/sys%s/%s", buf, entry);
-> +    }
-> +
-> +out:
-> +  if (udevadm)
-> +    fclose (udevadm);
-> +  waitpid (pid, NULL, 0);
-> +  free (buf);
-> +
-> +  return path;
-> +}
-> +
-> +static int
-> +sysfs_partition_start (const char *dev, grub_disk_addr_t *start)
-> +{
-> +  char *path;
-> +  FILE *fp;
-> +  unsigned long long val;
-> +  int ret =3D 0;
-> +
-> +  path =3D sysfs_partition_path (dev, "start");
-> +  if (!path)
-> +    return 0;
-> +
-> +  fp =3D grub_util_fopen (path, "r");
-> +  if (!fp)
-> +    goto out;
-> +
-> +  if (fscanf (fp, "%llu", &val) =3D=3D 1)
-> +    {
-> +      *start =3D (grub_disk_addr_t) val;
-> +      ret =3D 1;
-> +    }
-> +
-> +out:
-> +  free (path);
-> +  if (fp)
-> +    fclose (fp);
-> +
-> +  return ret;
-> +}
-> +
->  grub_disk_addr_t
->  grub_util_find_partition_start_os (const char *dev)
->  {
-> +  grub_disk_addr_t start;
->    grub_util_fd_t fd;
->    struct hd_geometry hdg;
-> =20
-> +  if (sysfs_partition_start (dev, &start))
-> +    return start;
-> +
->    fd =3D open (dev, O_RDONLY);
->    if (fd =3D=3D -1)
->      {
+If Colin is ok with this patch then so am I.
+>=20
+>=20
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
 >=20
 
 
 
-------enig2EOWABAMEARDGOGPVSPRU
+------enig2IJLEERAAIAXBPOMTVOUV
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="signature.asc"
@@ -241,10 +109,10 @@ Content-Disposition: attachment; filename="signature.asc"
 Version: GnuPG v1.4.15 (GNU/Linux)
 Comment: Using GnuPG with Icedove - http://www.enigmail.net/
 
-iF4EAREKAAYFAlKgg44ACgkQmBXlbbo5nOvEcwD/XWtMhLTHseO6o8M0KCMexAXA
-IWE/MsKdCKfGUKpbrg4A/3PBlFwMQWjBQkaivh/fO8i8qD7cOdBtMFLnQv9nm6NH
-=5Azt
+iF4EAREKAAYFAlKgnGwACgkQmBXlbbo5nOvwpQD/U5yTRCL/Hyrz6A0joVmCSqym
+r3RoFpgKmzwku2rMtoIA/iFCh26m7aOjbHdaAW82TkKf4hPv0nA9QTJrNsDr2Y7N
+=6k2v
 -----END PGP SIGNATURE-----
 
-------enig2EOWABAMEARDGOGPVSPRU--
+------enig2IJLEERAAIAXBPOMTVOUV--
 
