@@ -1,52 +1,65 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Vovc4-0004Gj-AC
-	for mharc-grub-devel@gnu.org; Fri, 06 Dec 2013 08:38:36 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:48113)
+	id 1Vowdu-0000e0-Md
+	for mharc-grub-devel@gnu.org; Fri, 06 Dec 2013 09:44:34 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:35074)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Vovbx-0004Fa-PW
-	for grub-devel@gnu.org; Fri, 06 Dec 2013 08:38:34 -0500
+	(envelope-from <fabio.fantoni@m2r.biz>) id 1Vowdm-0000RO-Iz
+	for grub-devel@gnu.org; Fri, 06 Dec 2013 09:44:32 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Vovbs-00007d-JL
-	for grub-devel@gnu.org; Fri, 06 Dec 2013 08:38:29 -0500
-Received: from mail-ea0-x22d.google.com ([2a00:1450:4013:c01::22d]:58476)
+	(envelope-from <fabio.fantoni@m2r.biz>) id 1Vowdf-0003NY-VO
+	for grub-devel@gnu.org; Fri, 06 Dec 2013 09:44:26 -0500
+Received: from mail-ee0-f42.google.com ([74.125.83.42]:48875)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Vovbs-00007M-Af
-	for grub-devel@gnu.org; Fri, 06 Dec 2013 08:38:24 -0500
-Received: by mail-ea0-f173.google.com with SMTP id o10so313011eaj.32
-	for <grub-devel@gnu.org>; Fri, 06 Dec 2013 05:38:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject
-	:content-type; bh=TNuwm1YDu/r+xLXLsWcI7UO3E2G7vzKmTjpuw4jJzUI=;
-	b=bJxCk7PWiniJs0Z5nNHSmbOAXfUY1yNuTTVevlQ10NyqC2MkAelUZ2MOnBjvyLSO6+
-	R7Xty4u/pkoddHr0EX7j8rJy34Ll0l1ZFO82NvCC1GXEk9s66LKMNyurJUGQlSq7Dh4z
-	YYHInIhsrK662EkRcjJrUl4y/AqJqkl21wfRSfz+INZWT4x9TT27ekdi8Xq2hZTVKmLW
-	XcJBepCGJ+OCGntf3MTdsfHkRUtfjUFMqxWnCKPkbzwBwLA8gRSKUNEutzzWBmC6n9Na
-	IUOriWc57HXXwbqr+GZSYZcgCRdB8U1x/BkfGHTsHkAktpPT+1OhkGKPJDU6Zq2TUeNL
-	JNUA==
-X-Received: by 10.14.174.129 with SMTP id x1mr2690262eel.19.1386337103453;
-	Fri, 06 Dec 2013 05:38:23 -0800 (PST)
-Received: from [192.168.1.16] (85-188.196-178.cust.bluewin.ch.
-	[178.196.188.85])
-	by mx.google.com with ESMTPSA id l4sm81947910een.13.2013.12.06.05.38.22
-	for <grub-devel@gnu.org>
+	(envelope-from <fabio.fantoni@m2r.biz>) id 1Vowdf-0003NS-Ic
+	for grub-devel@gnu.org; Fri, 06 Dec 2013 09:44:19 -0500
+Received: by mail-ee0-f42.google.com with SMTP id e53so346373eek.1
+	for <grub-devel@gnu.org>; Fri, 06 Dec 2013 06:44:18 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20130820;
+	h=x-gm-message-state:message-id:date:from:user-agent:mime-version:to
+	:cc:subject:references:in-reply-to:content-type
+	:content-transfer-encoding;
+	bh=v1NffT6J5Wb9eLaJOKpHf2bXSNX4HX8Ii7LrTF6q01k=;
+	b=bmIykX5ffTORdqZp+bfvAq9bkYVVcMv9/ZJDE2w/rIcbnavUl5gaXfh+qlUybbBpR/
+	09M/tNqE3egTtU4C7WC/Lq6zTGxtQ1XOxA+IcXMqqGHpWsqri7GsvrgcbkWknT/rlcy3
+	8iTtwtquqsz15OAgFYSedZV+qiwKNgX0eGFRjmIZReEPJVNne++Bq1dNGb2PUdW4m2Hp
+	35wKuPywTVR65oY0fuE7c5g0U3J5D1/zyCPNx5mrmX8DkcjaRPGziWbTHNOYFs3XSNMf
+	nXrGskn1VBNrBUNAKi7R5970Drb4fWvK6RoYd5ioK7TtA/d6utYKSlaiNJT7cNnWKlT7
+	LEoA==
+X-Gm-Message-State: ALoCoQm5TvgWPReDvEV7Rsp8jDrYLF4ju0w4Zt2dHKoNqK0RXAc62q35zuRWkFnE/zoar9VpAbt3
+X-Received: by 10.14.215.199 with SMTP id e47mr3480610eep.107.1386341058585;
+	Fri, 06 Dec 2013 06:44:18 -0800 (PST)
+Received: from [192.168.1.23] (ip-73-126.sn2.eutelia.it. [83.211.73.126])
+	by mx.google.com with ESMTPSA id
+	a51sm118116478eeh.8.2013.12.06.06.44.17 for <multiple recipients>
 	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Fri, 06 Dec 2013 05:38:22 -0800 (PST)
-Message-ID: <52A1D34D.3020005@gmail.com>
-Date: Fri, 06 Dec 2013 14:38:21 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:17.0) Gecko/20131005 Icedove/17.0.9
+	Fri, 06 Dec 2013 06:44:17 -0800 (PST)
+Message-ID: <52A1E2CD.9030002@m2r.biz>
+Date: Fri, 06 Dec 2013 15:44:29 +0100
+From: Fabio Fantoni <fabio.fantoni@m2r.biz>
+User-Agent: Mozilla/5.0 (Windows NT 6.1; WOW64;
+	rv:24.0) Gecko/20100101 Thunderbird/24.1.1
 MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Subject: [PATCH] Remove GRUBFS
-X-Enigmail-Version: 1.5.1
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="----enig2DUQMDAPGNWDSCPQVFCNA"
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:4013:c01::22d
+To: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+Subject: Re: [Xen-devel] pvgrub2 is merged
+References: <527EA084.6000706@gmail.com>	<alpine.DEB.2.00.1311141835430.28334@procyon.dur.ac.uk>	<52851D28.1090905@gmail.com>	<52851D77.6060203@gmail.com>	<alpine.DEB.2.00.1311142058000.23922@procyon.dur.ac.uk>	<5285440B.2040301@gmail.com>	<5293733B.3090604@m2r.biz>	<alpine.DEB.2.00.1311251913210.16022@procyon.dur.ac.uk>	<5294E157.90708@m2r.biz>	<20131126221221.3fe316e3@opensuse.site>	<5295D867.9050306@m2r.biz>	<5295DCA0.2010805@gmail.com>	<529616EA.4000504@m2r.biz>	<529617B7.2020507@gmail.com>	<52961CD5.1040009@m2r.biz>
+	<20131127213552.3120f5e5@opensuse.site>
+	<52973FF8.7040502@m2r.biz> <52974D98.3090608@gmail.com>
+	<5297508C.40607@m2r.biz> <52987A43.9070806@m2r.biz>
+	<52987D7F.3050006@gmail.com> <52988F86.6050008@m2r.biz>
+	<529DB2F1.4080509@m2r.biz> <529DB363.7080003@gmail.com>
+	<529DBED9.80105@m2r.biz> <529DC07E.8000201@gmail.com>
+	<529DE3FD.90002@m2r.biz> <529DF9D5.2060301@gmail.com>
+	<529E03FB.90603@m2r.biz> <52A1B0CB.3000705@m2r.biz>
+	<52A1B5E8.5090709@gmail.com>
+In-Reply-To: <52A1B5E8.5090709@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+	[fuzzy]
+X-Received-From: 74.125.83.42
+Cc: The development of GRUB 2 <grub-devel@gnu.org>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -59,90 +72,140 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 06 Dec 2013 13:38:35 -0000
+X-List-Received-Date: Fri, 06 Dec 2013 14:44:32 -0000
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
-------enig2DUQMDAPGNWDSCPQVFCNA
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Il 06/12/2013 12:32, Vladimir 'φ-coder/phcoder' Serbinenko ha scritto:
+> On 06.12.2013 12:11, Fabio Fantoni wrote:
+>> Il 03/12/2013 17:16, Fabio Fantoni ha scritto:
+>>> Il 03/12/2013 16:33, Vladimir 'φ-coder/phcoder' Serbinenko ha scritto:
+>>>> On 03.12.2013 15:00, Fabio Fantoni wrote:
+>>>>> Il 03/12/2013 12:29, Vladimir 'φ-coder/phcoder' Serbinenko ha scritto:
+>>>>>> On 03.12.2013 12:22, Fabio Fantoni wrote:
+>>>>>>> Il 03/12/2013 11:33, Vladimir 'φ-coder/phcoder' Serbinenko ha
+>>>>>>> scritto:
+>>>>>>>> On 03.12.2013 11:31, Fabio Fantoni wrote:
+>>>>>>>>> If you need more tests/informations tell me and I'll post them.
+>>>>>>>> I've already asked you for exact kernel that I can download (and
+>>>>>>>> SHA512
+>>>>>>>> to check it's the same one) and got only vague response
+>>>>>>>>
+>>>>>>> Thanks for reply.
+>>>>>>> The actual kernel used is from this package:
+>>>>>>> http://packages.debian.org/sid/linux-image-3.11-2-amd64
+>>>>>>>
+>>>>>>> I already checked kernel's files integrity with md5 (using the debian
+>>>>>>> package's md5sums file and is correct).
+>>>>>>> Same domU with pygrub with manual and minimal grub.cfg
+>>>>>>> configuration and
+>>>>>>> it boots correctly, but with pvgrub2 and grub.cfg created
+>>>>>>> automatically
+>>>>>>> (see attachment of previous mail) it doesn't boot.
+>>>>>>>
+>>>>>> With HEAD:
+>>>>>> phcoder@debian:12:21:06:~/compile/bt/x86_64-xen$ ar x
+>>>>>> ~/downloads/linux-image-3.11-2-amd64_3.11.8-1_amd64.deb
+>>>>>> phcoder@debian:12:23:29:~/compile/bt/x86_64-xen$ tar --xz -xf
+>>>>>> data.tar.xz
+>>>>>> phcoder@debian:12:28:36:~/compile/bt/x86_64-xen$ sha512sum
+>>>>>> boot/vmlinuz-3.11-2-amd64
+>>>>>> 002bc39cfc0191614ec380a44993d20691e1dc8791a8c6f3a163777ef6fb733243d3da48760b2eedfc3ab9b8bd7b8fe2d473cdd3a91eb3d855eb4f3db9f7b6df
+>>>>>>
+>>>>>>
+>>>>>>     boot/vmlinuz-3.11-2-amd64
+>>>>>> phcoder@debian:12:23:38:~/compile/bt/x86_64-xen$ ./grub-mkstandalone
+>>>>>> --grub-mkimage=./grub-mkimage -o grub.xen -O x86_64-xen -d grub-core/
+>>>>>> boot/vmlinuz-3.11-2-amd64
+>>>>>>
+>>>>>>                                 GNU GRUB  version 2.00
+>>>>>>
+>>>>>>       Minimal BASH-like line editing is supported. For the first
+>>>>>> word, TAB
+>>>>>>       lists possible command completions. Anywhere else TAB lists
+>>>>>> possible
+>>>>>>       device or file completions.
+>>>>>>
+>>>>>>
+>>>>>> grub> insmod xzio
+>>>>>> grub> linux /boot/vmlinuz-3.11-2-amd64
+>>>>>> grub> boot
+>>>>>> [    0.000000] Initializing cgroup subsys cpuset
+>>>>>> [    0.000000] Initializing cgroup subsys cpu
+>>>>>> [    0.000000] Initializing cgroup subsys cpuacct
+>>>>>>
+>>>>>> I've uploaded my grub.xen to
+>>>>>> http://download-mirror.savannah.gnu.org/releases/grub/phcoder/grub.xen.xz
+>>>>>>
+>>>>>>
+>>>>>>> Thanks for any reply.
+>>>>>>>
+>>>>> Thanks for your reply.
+>>>>> I tried with your build and gave me:
+>>>>>
+>>>>> Caricamento Linux 3.11-2-amd64...
+>>>>> errore: not xen image.
+>>>>> Caricamento ramdisk iniziale...
+>>>>> errore: ? necessario caricare il kernel prima.
+>>>>>
+>>>>> I also rebuilt pvgrub2 from clean directory, full logs of configure,
+>>>>> make and xl create on attachment.
+>>>>> Also in this case domU destroys on kernel and initrd loading.
+>>>>> I not understand what are my errors and/or forgetfulness.
+>>>>>
+>>>> $ sha512sum /boot/vmlinuz-3.11-2-amd64
+>>> sha512sum /mnt/tmp/boot/vmlinuz-3.11-2-amd64
+>>> 002bc39cfc0191614ec380a44993d20691e1dc8791a8c6f3a163777ef6fb733243d3da48760b2eedfc3ab9b8bd7b8fe2d473cdd3a91eb3d855eb4f3db9f7b6df
+>>> /mnt/tmp/boot/vmlinuz-3.11-2-amd64
+>>>
+>>>> Did you try with kernel embed in GRUB?
+>>> I tried with ./grub-mkstandalone --grub-mkimage=./grub-mkimage -o
+>>> pvgrub2.xen -O x86_64-xen -d grub-core/
+>>> /mnt/tmp/boot/vmlinuz-3.11-2-amd64
+>>> Probably I did something wrong or missed about this test.
+>>> On xl create it arrives to grub console, so I tried to set root and
+>>> include the grub.cfg of domU but gave nothing, only new console line.
+>>> Can you give me more details to do a complete and correct test?
+>>>
+>>>> Did you try root/linux/initrd/boot sequence manually?
+>>> I presume you mean to do insmod, set root and all other command
+>>> manually without using grub.cfg, could you confirm that or give me an
+>>> exact howto?
+>>>
+>> I tried manually sequence instead of do it with grub.cfg (I hope to did
+>> it correctly):
+>>
+>> ...
+>> grub> insmod part_msdos
+>> grub> insmod xzio
+>> grub> insmod ext2
+>> grub> insmod gzio
+>> grub> set root=(xen/xvda,msdos1)
+>> grub> linux /boot/vmlinuz-3.11-2-amd64
+>> root=UUID=3ab55964-09d1-4853-be38-661b56a14 ro console=tty0 debug
+>> grub> initrd /boot/initrd.img-3.11-2-amd64
+>> grub> boot
+>> xc: debug: hypercall buffer: total allocations:237 total releases:237
+>> xc: debug: hypercall buffer: current allocations:0 maximum allocations:4
+>> xc: debug: hypercall buffer: cache current size:4
+>> xc: debug: hypercall buffer: cache hits:226 misses:4 toobig:7
+>>
+>> unfortunately the result is the same :(
+>>
+> Hm, that is different from previous. Previously you spoke about "not a
+> xen image" message. I'd remove console=tty0 and also try without initrd.
 
-It seems that in our codebase we have both GRUBFS and GRUB_FS both referr=
-ing to the same thing: FS of /. Merge them
+Without console and initrd:
 
-diff --git a/util/grub-mkconfig.in b/util/grub-mkconfig.in
-index 016ee82..7b85c88 100644
---- a/util/grub-mkconfig.in
-+++ b/util/grub-mkconfig.in
-@@ -139,6 +139,10 @@ GRUB_DEVICE_BOOT_UUID=3D"`${grub_probe} --device ${G=
-RUB_DEVICE_BOOT} --target=3Dfs_u
- # choosing Hurd filesystem module.
- GRUB_FS=3D"`${grub_probe} --device ${GRUB_DEVICE} --target=3Dfs 2> /dev/=
-null || echo unknown`"
-=20
-+if [ x"$GRUB_FS" =3D xunknown ]; then
-+    GRUB_FS=3D"$(stat -f --printf=3D%T / || echo unknown)"
-+fi
-+
- if test -f ${sysconfdir}/default/grub ; then
-   . ${sysconfdir}/default/grub
- fi
-diff --git a/util/grub.d/10_linux.in b/util/grub.d/10_linux.in
-index e27d6f7..00d1931 100644
---- a/util/grub.d/10_linux.in
-+++ b/util/grub.d/10_linux.in
-@@ -51,13 +51,7 @@ else
-   LINUX_ROOT_DEVICE=3DUUID=3D${GRUB_DEVICE_UUID}
- fi
-=20
--GRUBFS=3D"`${grub_probe} --device ${GRUB_DEVICE} --target=3Dfs 2>/dev/nu=
-ll || true`"
--
--if [ x"$GRUBFS" =3D x ]; then
--    GRUBFS=3D"$(stat -f --printf=3D%T / || true)"
--fi
--
--case x"$GRUBFS" in
-+case x"$GRUB_FS" in
-     xbtrfs)
- 	rootsubvol=3D"`make_system_path_relative_to_its_root /`"
- 	rootsubvol=3D"${rootsubvol#/}"
-diff --git a/util/grub.d/20_linux_xen.in b/util/grub.d/20_linux_xen.in
-index f12f059..a608435 100644
---- a/util/grub.d/20_linux_xen.in
-+++ b/util/grub.d/20_linux_xen.in
-@@ -59,13 +59,7 @@ if [ "${GRUB_CMDLINE_LINUX_XEN_REPLACE_DEFAULT}" ]; th=
-en
-   GRUB_CMDLINE_LINUX_DEFAULT=3D"${GRUB_CMDLINE_LINUX_XEN_REPLACE_DEFAULT=
-}"
- fi
-=20
--GRUBFS=3D"`${grub_probe} --device ${GRUB_DEVICE} --target=3Dfs 2>/dev/nu=
-ll || true`"
--
--if [ x"$GRUBFS" =3D x ]; then
--    GRUBFS=3D"$(stat -f --printf=3D%T /)"
--fi
--
--case x"$GRUBFS" in
-+case x"$GRUB_FS" in
-     xbtrfs)
- 	rootsubvol=3D"`make_system_path_relative_to_its_root /`"
- 	rootsubvol=3D"${rootsubvol#/}"
-
-
-------enig2DUQMDAPGNWDSCPQVFCNA
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.15 (GNU/Linux)
-Comment: Using GnuPG with Icedove - http://www.enigmail.net/
-
-iF4EAREKAAYFAlKh000ACgkQmBXlbbo5nOvMCAD/UxNNdMIxCvjAUGFGfkINqNlu
-TvMZ0sdOZBCUykM97+sBAIov/AP/Bd54TQ+liO+nLWDiYqqDfqghMmN7x7eQyiQk
-=oniR
------END PGP SIGNATURE-----
-
-------enig2DUQMDAPGNWDSCPQVFCNA--
+...
+grub> insmod part_msdos
+grub> insmod xzio
+grub> insmod ext2
+grub> insmod gzio
+grub> set root=(xen/xvda,msdos1)
+grub> linux /boot/vmlinuz-3.11-2-amd64 
+root=UUID=3ab55964-09d1-4853-be38-661b5a476a14 ro debug
+grub> boot
+xc: debug: hypercall buffer: total allocations:247 total releases:247
+xc: debug: hypercall buffer: current allocations:0 maximum allocations:4
+xc: debug: hypercall buffer: cache current size:4
+xc: debug: hypercall buffer: cache hits:236 misses:4 toobig:7
 
