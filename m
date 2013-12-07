@@ -1,50 +1,53 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VpILQ-0006df-Tp
-	for mharc-grub-devel@gnu.org; Sat, 07 Dec 2013 08:54:56 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:34144)
+	id 1VpIPi-0007Rb-Og
+	for mharc-grub-devel@gnu.org; Sat, 07 Dec 2013 08:59:22 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:34729)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1VpILK-0006dA-BB
-	for grub-devel@gnu.org; Sat, 07 Dec 2013 08:54:55 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1VpIPZ-0007Qe-1r
+	for grub-devel@gnu.org; Sat, 07 Dec 2013 08:59:21 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1VpILE-00034I-Rd
-	for grub-devel@gnu.org; Sat, 07 Dec 2013 08:54:50 -0500
-Received: from mail-la0-x22e.google.com ([2a00:1450:4010:c03::22e]:38071)
+	(envelope-from <arvidjaar@gmail.com>) id 1VpIPQ-0004D7-Ko
+	for grub-devel@gnu.org; Sat, 07 Dec 2013 08:59:13 -0500
+Received: from mail-lb0-x22a.google.com ([2a00:1450:4010:c04::22a]:36354)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1VpILE-00033z-JB
-	for grub-devel@gnu.org; Sat, 07 Dec 2013 08:54:44 -0500
-Received: by mail-la0-f46.google.com with SMTP id eh20so707517lab.5
-	for <grub-devel@gnu.org>; Sat, 07 Dec 2013 05:54:43 -0800 (PST)
+	(envelope-from <arvidjaar@gmail.com>) id 1VpIPQ-0004D0-Bu
+	for grub-devel@gnu.org; Sat, 07 Dec 2013 08:59:04 -0500
+Received: by mail-lb0-f170.google.com with SMTP id w7so724437lbi.29
+	for <grub-devel@gnu.org>; Sat, 07 Dec 2013 05:59:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=date:from:to:subject:message-id:in-reply-to:references:mime-version
-	:content-type:content-transfer-encoding;
-	bh=19wTPLDuzJ3ClDzZnPIikiYIzSbkys//vh21E/LOIps=;
-	b=E4izc/qu/MlxA9s4Hvhoay0r3YroxWqrGlCPdjMgR6ImaKzO3XHA9j4v4XI2DBTaP6
-	vkIHsjC/QoJDKVQkVlHUaXlNzQwELzQyjpH4jKbA6Y606kIq0IdDiNgrAVoCz2qHvWck
-	W4v2ro2EU0NtbBbqn78vAz9VUcN9hEdlQ4qJYCAvILLnT2tqslfDyBMekRd5y9fY+upt
-	iwv1PA60r3CWLX/Jm/uUa4MFR4uIixIzvB3I3tQh512vyKZAu02NWHrR+VzDeEnnMGAq
-	+b3iIWbbdTEM94uCT7HSvmUwmVbqYHWbAtvzLyZKK3Pl8PYIe1y4u7UIlTWztkmJb6yr
-	BrYw==
-X-Received: by 10.112.11.170 with SMTP id r10mr2143205lbb.23.1386424483296;
-	Sat, 07 Dec 2013 05:54:43 -0800 (PST)
+	:content-type; bh=zzU84pgSkwk9Idzdvhs6XwKkv0s1FdmTcXCzhIQmaF8=;
+	b=VBR/pxvjCsdMQkT6qQD060XbX5HWD9Qpbg+tZnCauYFnruO6gunnzID/9Ur4g4tJWI
+	Y194rj0uZNUXx7ESpvhg2W9I67YLleaEUYJ4GpjRuTz7H8TDVQVksuXb/wHIj9LPWBSL
+	ISdE7gdMIdNJSEgQfIOqwEd3b+kbIVggR/b/NSWV9tW5qeDXel+7eXecvPc8u9MZ2486
+	YhOi0CoUtjOPFDUHAG3/Bf0sfRmca2LUBwZ+OfixgmpsyGAZjCeNgiRhetQqlsEA93eP
+	ehMluWB+nNeHa+5DlH7PuJAq7SRyiOd5h+ibo3y27C2V5CIithQmF4yQq1Afz42r85uG
+	w01Q==
+X-Received: by 10.152.120.7 with SMTP id ky7mr1241lab.83.1386424743164;
+	Sat, 07 Dec 2013 05:59:03 -0800 (PST)
 Received: from opensuse.site (ppp91-76-134-134.pppoe.mtu-net.ru.
 	[91.76.134.134])
-	by mx.google.com with ESMTPSA id n13sm2091980lbl.17.2013.12.07.05.54.42
+	by mx.google.com with ESMTPSA id t9sm3054890lat.1.2013.12.07.05.59.02
 	for <grub-devel@gnu.org> (version=SSLv3 cipher=RC4-SHA bits=128/128);
-	Sat, 07 Dec 2013 05:54:42 -0800 (PST)
-Date: Sat, 7 Dec 2013 17:54:41 +0400
+	Sat, 07 Dec 2013 05:59:02 -0800 (PST)
+Date: Sat, 7 Dec 2013 17:59:01 +0400
 From: Andrey Borzenkov <arvidjaar@gmail.com>
 To: grub-devel@gnu.org
-Subject: Re: Behaviour if GRUB_ENABLE_CRYPTODISK is unset?
-Message-ID: <20131207175442.5f797aba@opensuse.site>
-In-Reply-To: <20131207132726.GA28299@riva.ucam.org>
-References: <20131207132726.GA28299@riva.ucam.org>
+Subject: Re: [PATCH 2/2 v2] second attempt to fix using grub device name as
+	install device
+Message-ID: <20131207175901.1802ddd6@opensuse.site>
+In-Reply-To: <52A32791.7020008@gmail.com>
+References: <52A2EDA1.7020303@gmail.com>
+	<1386411585-31020-1-git-send-email-arvidjaar@gmail.com>
+	<52A32791.7020008@gmail.com>
 X-Mailer: Claws Mail 3.9.2 (GTK+ 2.24.18; x86_64-suse-linux-gnu)
 Mime-Version: 1.0
-Content-Type: text/plain; charset=KOI8-R
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=PGP-SHA1;
+	boundary="Sig_/zsIW6M0pIHQNtU5jhCjOOVZ";
+	protocol="application/pgp-signature"
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4010:c03::22e
+X-Received-From: 2a00:1450:4010:c04::22a
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -57,55 +60,60 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 07 Dec 2013 13:54:55 -0000
+X-List-Received-Date: Sat, 07 Dec 2013 13:59:21 -0000
 
-В Sat, 7 Dec 2013 13:27:26 +0000
-Colin Watson <cjwatson@ubuntu.com> пишет:
+--Sig_/zsIW6M0pIHQNtU5jhCjOOVZ
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-> I'm carrying this old patch in Debian at the moment, which predates the
-> addition of LUKS support to GRUB:
-> 
-> Index: b/util/grub-mkconfig_lib.in
-> ===================================================================
-> --- a/util/grub-mkconfig_lib.in
-> +++ b/util/grub-mkconfig_lib.in
-> @@ -130,6 +130,15 @@
->      esac
->    done
->  
-> +  if dmsetup status $device 2>/dev/null | grep -q 'crypt[[:space:]]$'; then
-> +    grub_warn \
-> +      "$device is a crypto device, which GRUB cannot read directly.  Some" \
-> +      "necessary modules may be missing from /boot/grub/grub.cfg.  You may" \
-> +      "need to list them in GRUB_PRELOAD_MODULES in /etc/default/grub.  See" \
-> +      "http://bugs.debian.org/542165 for details."
-> +    return 0
-> +  fi
-> +
->    # Abstraction modules aren't auto-loaded.
->    abstraction="`"${grub_probe}" --device $@ --target=abstraction`"
->    for module in ${abstraction} ; do
-> 
-> Now, this is obviously wrong because it renders LUKS support mostly
-> non-functional even if you have GRUB_ENABLE_CRYPTODISK=y, so I'd like to
-> drop it, but that does mean that people who *don't* have
-> GRUB_ENABLE_CRYPTODISK=y will once again see no hint of what to do.
-> 
-> I've never totally understood why GRUB_ENABLE_CRYPTODISK is optional to
-> begin with; it seems like a bit of a "do you want things to work? [y/N]"
-> option to me.  My preferred approach would be to delete the option.  If
-> there's some reason we can't do that, perhaps it would be worth checking
-> for whether it would have any effect if enabled, and if so print an
-> explanatory warning?
-> 
+=D0=92 Sat, 07 Dec 2013 14:50:09 +0100
+Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com> =D0=BF=D0=B8=
+=D1=88=D0=B5=D1=82:
 
-I think it came up recently and explanation was, in this case grub may
-unintentionally end up to need more crypto devices than user expects and
-thus waiting for passphrase on boot.
+> On 07.12.2013 11:19, Andrey Borzenkov wrote:
+> > grub-install already resolved passed install device to grub device. So =
+do the
+> > same as grub-setup and strip parenthesis if we get legacy (hdX).
+> >=20
+> Did you test it with both syntaxes?
 
-One reason it may happen is due to font handling. First, undocumented
-GRUB_FONT which can theoretically point anywhere; second fallback
-to /usr/share and similar if GRUB_FONT is not defined. So even if /boot
-itself is unencrypted, you may suddenly pull in encrypted root.
+Yes.
 
+linux-cor4:~ # /usr/local/grub2/sbin/grub-install '(hd1)'
+FATAL: Error inserting efivars (/lib/modules/3.11.6-4-pae/kernel/drivers/fi=
+rmware/efi/efivars.ko): No such device
+/usr/local/grub2/sbin/grub-install: warning: cannot open directory `/usr/lo=
+cal/grub2/share/locale': No such file or directory.
+Installation finished. No error reported.
+linux-cor4:~ # /usr/local/grub2/sbin/grub-install /dev/sdb
+FATAL: Error inserting efivars (/lib/modules/3.11.6-4-pae/kernel/drivers/fi=
+rmware/efi/efivars.ko): No such device
+/usr/local/grub2/sbin/grub-install: warning: cannot open directory `/usr/lo=
+cal/grub2/share/locale': No such file or directory.
+Installation finished. No error reported.
+linux-cor4:~ # /usr/local/grub2/sbin/grub-install /dev/disk/by-id/ata-QEMU_=
+HARDDISK_QM00002
+FATAL: Error inserting efivars (/lib/modules/3.11.6-4-pae/kernel/drivers/fi=
+rmware/efi/efivars.ko): No such device
+/usr/local/grub2/sbin/grub-install: warning: cannot open directory `/usr/lo=
+cal/grub2/share/locale': No such file or directory.
+Installation finished. No error reported.
+linux-cor4:~ # cat /boot/grub/device.map
+(hd0)	/dev/disk/by-id/ata-QEMU_HARDDISK_QM00001
+(hd1)	/dev/disk/by-id/ata-QEMU_HARDDISK_QM00002
+linux-cor4:~ # exit
+
+--Sig_/zsIW6M0pIHQNtU5jhCjOOVZ
+Content-Type: application/pgp-signature; name=signature.asc
+Content-Disposition: attachment; filename=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v2.0.19 (GNU/Linux)
+
+iEYEARECAAYFAlKjKaUACgkQR6LMutpd94z4DwCfV/fpmcUakPX3YtVxnbB21YLJ
+iqEAoJIr95M6iYorPK+OBBlvXaUSus9I
+=XIz7
+-----END PGP SIGNATURE-----
+
+--Sig_/zsIW6M0pIHQNtU5jhCjOOVZ--
 
