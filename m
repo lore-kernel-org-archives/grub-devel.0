@@ -1,55 +1,48 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VpO9k-00068G-E8
-	for mharc-grub-devel@gnu.org; Sat, 07 Dec 2013 15:07:16 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:57772)
+	id 1VpRVt-0006rU-Ns
+	for mharc-grub-devel@gnu.org; Sat, 07 Dec 2013 18:42:21 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:52198)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VpO9a-000646-Um
-	for grub-devel@gnu.org; Sat, 07 Dec 2013 15:07:15 -0500
+	(envelope-from <lists@colorremedies.com>) id 1VpRVl-0006qT-VQ
+	for grub-devel@gnu.org; Sat, 07 Dec 2013 18:42:19 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VpO9Q-00065b-L8
-	for grub-devel@gnu.org; Sat, 07 Dec 2013 15:07:06 -0500
-Received: from mail-ea0-x22b.google.com ([2a00:1450:4013:c01::22b]:40191)
+	(envelope-from <lists@colorremedies.com>) id 1VpRVf-0001iV-VE
+	for grub-devel@gnu.org; Sat, 07 Dec 2013 18:42:13 -0500
+Received: from [50.115.112.57] (port=57539 helo=slmp-550-94.slc.westdc.net)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VpO9Q-00065V-Ej
-	for grub-devel@gnu.org; Sat, 07 Dec 2013 15:06:56 -0500
-Received: by mail-ea0-f171.google.com with SMTP id h10so867631eak.2
-	for <grub-devel@gnu.org>; Sat, 07 Dec 2013 12:06:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type;
-	bh=kKhMZyQ0neOrPjO7GGwsUQQhWqfMjlLPvHRaWGhaT54=;
-	b=QOg8w5EnGgFZ6H1KqbKxPtx9NfKJA61KvKnBNs1M4DEbGfSjvJ10xB7zExLzMQ9dVR
-	0OdT6EA7ZndJqqzwDrXkxnXkudwtlA25MiJaIpDhlLDoL6tBbEBlqybgZwUdDHH/kiB1
-	OpdlS9iE2UjrLtkIMFefuqrkytRk7etpbSNu8zkNfX0GObxhLt1Xbpj7y0gA1UBqGcf2
-	/9J6oyZgTIjVGrUHcKwkkWVfXxxdOvOtnzLKcI5i074k+53JAdZcqix8AtXojO6awIVu
-	t6MJbykQgPwZI/vQlKtZtLtKNfPXBKZNZ6F5WA+t8mj5+XTJPC56w9CPinnnoL5mDwSZ
-	BH2Q==
-X-Received: by 10.14.215.199 with SMTP id e47mr670698eep.107.1386446815738;
-	Sat, 07 Dec 2013 12:06:55 -0800 (PST)
-Received: from [192.168.1.16] (85-188.196-178.cust.bluewin.ch.
-	[178.196.188.85])
-	by mx.google.com with ESMTPSA id a51sm9742635eeh.8.2013.12.07.12.06.54
-	for <grub-devel@gnu.org>
-	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Sat, 07 Dec 2013 12:06:54 -0800 (PST)
-Message-ID: <52A37FDD.3040304@gmail.com>
-Date: Sat, 07 Dec 2013 21:06:53 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:17.0) Gecko/20131103 Icedove/17.0.10
-MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH] trivial fix for config_file without directory part
-References: <1386445914-18069-1-git-send-email-arvidjaar@gmail.com>
-In-Reply-To: <1386445914-18069-1-git-send-email-arvidjaar@gmail.com>
-X-Enigmail-Version: 1.6
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="3tF6DdpwRPFDgqVnWS1pvoxL2oorO4401"
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:4013:c01::22b
+	(envelope-from <lists@colorremedies.com>) id 1VpRVf-0001iJ-M3
+	for grub-devel@gnu.org; Sat, 07 Dec 2013 18:42:07 -0500
+Received: from c-50-183-15-223.hsd1.co.comcast.net ([50.183.15.223]:56320
+	helo=[192.168.1.145])
+	by slmp-550-94.slc.westdc.net with esmtpsa (TLSv1:AES128-SHA:128)
+	(Exim 4.82) (envelope-from <lists@colorremedies.com>)
+	id 1VpRVY-003mc1-VY; Sat, 07 Dec 2013 16:42:01 -0700
+Content-Type: text/plain; charset=utf-8
+Mime-Version: 1.0 (Mac OS X Mail 6.6 \(1510\))
+Subject: Re: Behaviour if GRUB_ENABLE_CRYPTODISK is unset?
+From: Chris Murphy <lists@colorremedies.com>
+In-Reply-To: <20131207140058.GB28299@riva.ucam.org>
+Date: Sat, 7 Dec 2013 16:42:02 -0700
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <8DA92A3A-4743-4924-932E-CDD51EAE9303@colorremedies.com>
+References: <20131207132726.GA28299@riva.ucam.org> <52A32779.9030604@gmail.com>
+	<20131207140058.GB28299@riva.ucam.org>
+To: The development of GNU GRUB <grub-devel@gnu.org>,
+	Colin Watson <cjwatson@ubuntu.com>
+X-Mailer: Apple Mail (2.1510)
+X-AntiAbuse: This header was added to track abuse,
+	please include it with any abuse report
+X-AntiAbuse: Primary Hostname - slmp-550-94.slc.westdc.net
+X-AntiAbuse: Original Domain - gnu.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - colorremedies.com
+X-Get-Message-Sender-Via: slmp-550-94.slc.westdc.net: authenticated_id:
+	whatever@colorremedies.com
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
+X-Received-From: 50.115.112.57
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -62,36 +55,50 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 07 Dec 2013 20:07:15 -0000
-
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---3tF6DdpwRPFDgqVnWS1pvoxL2oorO4401
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-
-On 07.12.2013 20:51, Andrey Borzenkov wrote:
-> May be it makes sense to generate full pathname (including device part)=
-
-> so that interpretation of $config_directory does not depend on possible=
-
-> change of $root.
-Adding ($root) to config_file/config_directory if none present would be
-good.
+X-List-Received-Date: Sat, 07 Dec 2013 23:42:20 -0000
 
 
---3tF6DdpwRPFDgqVnWS1pvoxL2oorO4401
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+On Dec 7, 2013, at 7:00 AM, Colin Watson <cjwatson@ubuntu.com> wrote:
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.15 (GNU/Linux)
-Comment: Using GnuPG with Icedove - http://www.enigmail.net/
+> On Sat, Dec 07, 2013 at 02:49:45PM +0100, Vladimir '=CF=86-coder/phcoder=
+' Serbinenko wrote:
+>> On 07.12.2013 14:27, Colin Watson wrote:
+>>> I've never totally understood why GRUB_ENABLE_CRYPTODISK is optional =
+to
+>>> begin with; it seems like a bit of a "do you want things to work? =
+[y/N]"
+>>> option to me.  My preferred approach would be to delete the option.=20=
 
-iF4EAREKAAYFAlKjf90ACgkQmBXlbbo5nOvMUQEAimhVPjfkVM4/WAGlTndCHy3B
-0LLpsqskUoSN+5YFb+8BAIfA08VOasS3jKYtk8htp7xTcX82LEuXz+RYG/aAM8+1
-=rtcm
------END PGP SIGNATURE-----
+>>=20
+>> Cryptodisk support is allowed to ask user for password which is not
+>> possible for unattended systems.
+>> E.g. in old config GRUB was looking for unifont under /usr/share. If =
+you
+>> make cryptodisk default a server doing this would stop in password
+>> prompt rather than skipping unifont and going to text mode and
+>> continuing booting.
+>=20
+> OK.  I get that we don't necessarily want to be noisy if it's just for
+> something optional.  But if somebody's /boot is on LUKS, it would be
+> nice to tell them how to enable support for that rather than just =
+having
+> grub-mkconfig fail, right?  I think grub-install already gives =
+specific
+> instructions, so we could do that in grub-mkconfig too.
 
---3tF6DdpwRPFDgqVnWS1pvoxL2oorO4401--
+Encrypted /boot seems to be an edge case, at least for x86 UEFI, on =
+which increasingly systems are shipping with a firmware that doesn't =
+initialize USB at all in order shave off boot time. For these systems, =
+as far as I know, GRUB, or any boot manager, can't initialize USB while =
+boot services is still active. So we're looking at systems with no =
+interactive means to manipulate a boot menu at boot time, or type in =
+passwords. Instead it seems we need an application that modifies e.g. =
+grubenv so the grub.cfg knows what to boot.=20
+
+Anyway, I'm uncertain about the benefit of encrypted /boot. If boot =
+files are supposed to be protected from modification then that's what =
+secure boot is for.
+
+
+Chris Murphy=
 
