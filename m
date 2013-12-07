@@ -1,53 +1,41 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VpIPi-0007Rb-Og
-	for mharc-grub-devel@gnu.org; Sat, 07 Dec 2013 08:59:22 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:34729)
+	id 1VpIRN-0007sZ-3h
+	for mharc-grub-devel@gnu.org; Sat, 07 Dec 2013 09:01:05 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:34961)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1VpIPZ-0007Qe-1r
-	for grub-devel@gnu.org; Sat, 07 Dec 2013 08:59:21 -0500
+	(envelope-from <cjwatson@ubuntu.com>) id 1VpIRK-0007sR-CC
+	for grub-devel@gnu.org; Sat, 07 Dec 2013 09:01:03 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1VpIPQ-0004D7-Ko
-	for grub-devel@gnu.org; Sat, 07 Dec 2013 08:59:13 -0500
-Received: from mail-lb0-x22a.google.com ([2a00:1450:4010:c04::22a]:36354)
-	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1VpIPQ-0004D0-Bu
-	for grub-devel@gnu.org; Sat, 07 Dec 2013 08:59:04 -0500
-Received: by mail-lb0-f170.google.com with SMTP id w7so724437lbi.29
-	for <grub-devel@gnu.org>; Sat, 07 Dec 2013 05:59:03 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=date:from:to:subject:message-id:in-reply-to:references:mime-version
-	:content-type; bh=zzU84pgSkwk9Idzdvhs6XwKkv0s1FdmTcXCzhIQmaF8=;
-	b=VBR/pxvjCsdMQkT6qQD060XbX5HWD9Qpbg+tZnCauYFnruO6gunnzID/9Ur4g4tJWI
-	Y194rj0uZNUXx7ESpvhg2W9I67YLleaEUYJ4GpjRuTz7H8TDVQVksuXb/wHIj9LPWBSL
-	ISdE7gdMIdNJSEgQfIOqwEd3b+kbIVggR/b/NSWV9tW5qeDXel+7eXecvPc8u9MZ2486
-	YhOi0CoUtjOPFDUHAG3/Bf0sfRmca2LUBwZ+OfixgmpsyGAZjCeNgiRhetQqlsEA93eP
-	ehMluWB+nNeHa+5DlH7PuJAq7SRyiOd5h+ibo3y27C2V5CIithQmF4yQq1Afz42r85uG
-	w01Q==
-X-Received: by 10.152.120.7 with SMTP id ky7mr1241lab.83.1386424743164;
-	Sat, 07 Dec 2013 05:59:03 -0800 (PST)
-Received: from opensuse.site (ppp91-76-134-134.pppoe.mtu-net.ru.
-	[91.76.134.134])
-	by mx.google.com with ESMTPSA id t9sm3054890lat.1.2013.12.07.05.59.02
-	for <grub-devel@gnu.org> (version=SSLv3 cipher=RC4-SHA bits=128/128);
-	Sat, 07 Dec 2013 05:59:02 -0800 (PST)
-Date: Sat, 7 Dec 2013 17:59:01 +0400
-From: Andrey Borzenkov <arvidjaar@gmail.com>
+	(envelope-from <cjwatson@ubuntu.com>) id 1VpIRJ-0004nb-Fr
+	for grub-devel@gnu.org; Sat, 07 Dec 2013 09:01:02 -0500
+Received: from v6.chiark.greenend.org.uk ([2001:ba8:1e3::]:49970
+	helo=chiark.greenend.org.uk) by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <cjwatson@ubuntu.com>) id 1VpIRJ-0004nT-9h
+	for grub-devel@gnu.org; Sat, 07 Dec 2013 09:01:01 -0500
+Received: from [172.20.153.9] (helo=riva.pelham.vpn.ucam.org)
+	by chiark.greenend.org.uk (Debian Exim 4.72 #1) with esmtps
+	(return-path cjwatson@ubuntu.com) id 1VpIRI-0007PH-D2
+	for grub-devel@gnu.org; Sat, 07 Dec 2013 14:01:00 +0000
+Received: from ns1.pelham.vpn.ucam.org ([172.20.153.2] helo=riva.ucam.org)
+	by riva.pelham.vpn.ucam.org with esmtps
+	(TLS1.2:DHE_RSA_AES_128_CBC_SHA1:128) (Exim 4.80)
+	(envelope-from <cjwatson@ubuntu.com>) id 1VpIRH-0007bI-Ld
+	for grub-devel@gnu.org; Sat, 07 Dec 2013 14:00:59 +0000
+Date: Sat, 7 Dec 2013 14:00:58 +0000
+From: Colin Watson <cjwatson@ubuntu.com>
 To: grub-devel@gnu.org
-Subject: Re: [PATCH 2/2 v2] second attempt to fix using grub device name as
-	install device
-Message-ID: <20131207175901.1802ddd6@opensuse.site>
-In-Reply-To: <52A32791.7020008@gmail.com>
-References: <52A2EDA1.7020303@gmail.com>
-	<1386411585-31020-1-git-send-email-arvidjaar@gmail.com>
-	<52A32791.7020008@gmail.com>
-X-Mailer: Claws Mail 3.9.2 (GTK+ 2.24.18; x86_64-suse-linux-gnu)
-Mime-Version: 1.0
-Content-Type: multipart/signed; micalg=PGP-SHA1;
-	boundary="Sig_/zsIW6M0pIHQNtU5jhCjOOVZ";
-	protocol="application/pgp-signature"
+Subject: Re: Behaviour if GRUB_ENABLE_CRYPTODISK is unset?
+Message-ID: <20131207140058.GB28299@riva.ucam.org>
+References: <20131207132726.GA28299@riva.ucam.org> <52A32779.9030604@gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <52A32779.9030604@gmail.com>
+User-Agent: Mutt/1.5.21 (2010-09-15)
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4010:c04::22a
+X-Received-From: 2001:ba8:1e3::
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -60,60 +48,27 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 07 Dec 2013 13:59:21 -0000
+X-List-Received-Date: Sat, 07 Dec 2013 14:01:03 -0000
 
---Sig_/zsIW6M0pIHQNtU5jhCjOOVZ
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+On Sat, Dec 07, 2013 at 02:49:45PM +0100, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
+> On 07.12.2013 14:27, Colin Watson wrote:
+> > I've never totally understood why GRUB_ENABLE_CRYPTODISK is optional to
+> > begin with; it seems like a bit of a "do you want things to work? [y/N]"
+> > option to me.  My preferred approach would be to delete the option. 
+> 
+> Cryptodisk support is allowed to ask user for password which is not
+> possible for unattended systems.
+> E.g. in old config GRUB was looking for unifont under /usr/share. If you
+> make cryptodisk default a server doing this would stop in password
+> prompt rather than skipping unifont and going to text mode and
+> continuing booting.
 
-=D0=92 Sat, 07 Dec 2013 14:50:09 +0100
-Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com> =D0=BF=D0=B8=
-=D1=88=D0=B5=D1=82:
+OK.  I get that we don't necessarily want to be noisy if it's just for
+something optional.  But if somebody's /boot is on LUKS, it would be
+nice to tell them how to enable support for that rather than just having
+grub-mkconfig fail, right?  I think grub-install already gives specific
+instructions, so we could do that in grub-mkconfig too.
 
-> On 07.12.2013 11:19, Andrey Borzenkov wrote:
-> > grub-install already resolved passed install device to grub device. So =
-do the
-> > same as grub-setup and strip parenthesis if we get legacy (hdX).
-> >=20
-> Did you test it with both syntaxes?
-
-Yes.
-
-linux-cor4:~ # /usr/local/grub2/sbin/grub-install '(hd1)'
-FATAL: Error inserting efivars (/lib/modules/3.11.6-4-pae/kernel/drivers/fi=
-rmware/efi/efivars.ko): No such device
-/usr/local/grub2/sbin/grub-install: warning: cannot open directory `/usr/lo=
-cal/grub2/share/locale': No such file or directory.
-Installation finished. No error reported.
-linux-cor4:~ # /usr/local/grub2/sbin/grub-install /dev/sdb
-FATAL: Error inserting efivars (/lib/modules/3.11.6-4-pae/kernel/drivers/fi=
-rmware/efi/efivars.ko): No such device
-/usr/local/grub2/sbin/grub-install: warning: cannot open directory `/usr/lo=
-cal/grub2/share/locale': No such file or directory.
-Installation finished. No error reported.
-linux-cor4:~ # /usr/local/grub2/sbin/grub-install /dev/disk/by-id/ata-QEMU_=
-HARDDISK_QM00002
-FATAL: Error inserting efivars (/lib/modules/3.11.6-4-pae/kernel/drivers/fi=
-rmware/efi/efivars.ko): No such device
-/usr/local/grub2/sbin/grub-install: warning: cannot open directory `/usr/lo=
-cal/grub2/share/locale': No such file or directory.
-Installation finished. No error reported.
-linux-cor4:~ # cat /boot/grub/device.map
-(hd0)	/dev/disk/by-id/ata-QEMU_HARDDISK_QM00001
-(hd1)	/dev/disk/by-id/ata-QEMU_HARDDISK_QM00002
-linux-cor4:~ # exit
-
---Sig_/zsIW6M0pIHQNtU5jhCjOOVZ
-Content-Type: application/pgp-signature; name=signature.asc
-Content-Disposition: attachment; filename=signature.asc
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v2.0.19 (GNU/Linux)
-
-iEYEARECAAYFAlKjKaUACgkQR6LMutpd94z4DwCfV/fpmcUakPX3YtVxnbB21YLJ
-iqEAoJIr95M6iYorPK+OBBlvXaUSus9I
-=XIz7
------END PGP SIGNATURE-----
-
---Sig_/zsIW6M0pIHQNtU5jhCjOOVZ--
+-- 
+Colin Watson                                       [cjwatson@ubuntu.com]
 
