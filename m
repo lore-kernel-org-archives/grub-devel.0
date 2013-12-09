@@ -1,63 +1,55 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Vq6v9-0005lT-0r
-	for mharc-grub-devel@gnu.org; Mon, 09 Dec 2013 14:55:11 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:37702)
+	id 1Vq8Cj-0007K0-Cl
+	for mharc-grub-devel@gnu.org; Mon, 09 Dec 2013 16:17:25 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:57192)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jonmccune@google.com>) id 1Vq6v4-0005h9-5P
-	for grub-devel@gnu.org; Mon, 09 Dec 2013 14:55:08 -0500
+	(envelope-from <leif.lindholm@linaro.org>) id 1Vq8Cb-00079F-9U
+	for grub-devel@gnu.org; Mon, 09 Dec 2013 16:17:23 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jonmccune@google.com>) id 1Vq6v0-00033f-Ih
-	for grub-devel@gnu.org; Mon, 09 Dec 2013 14:55:06 -0500
-Received: from mail-oa0-x249.google.com ([2607:f8b0:4003:c02::249]:43025)
+	(envelope-from <leif.lindholm@linaro.org>) id 1Vq8CV-0003Sr-Ac
+	for grub-devel@gnu.org; Mon, 09 Dec 2013 16:17:17 -0500
+Received: from mail-qe0-f48.google.com ([209.85.128.48]:32919)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jonmccune@google.com>) id 1Vq6v0-00031c-84
-	for grub-devel@gnu.org; Mon, 09 Dec 2013 14:55:02 -0500
-Received: by mail-oa0-f73.google.com with SMTP id i4so786707oah.4
-	for <grub-devel@gnu.org>; Mon, 09 Dec 2013 11:55:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=20120113;
-	h=from:to:cc:subject:date:message-id;
-	bh=2weZQm0XVu60UU3BMLKa6JPR9z1uFdKHoRxII8IMtNU=;
-	b=e1YZnvzWpwHtXBpj0jr3I7xYxv3P5jaOu+a9AUi3+gj5UA264ue3fLbnw1HpsRSVQr
-	N4vMJbauWDvk3nq89y2HElHwldlQcRzqtcixh4TRdBuqpqLw2DokAyP+q4uMvWnBSanY
-	iMMRhbJ9KxBYt4vpaoOXf9qJ2kF6G2qfuhXeZZHEp/JPxpZM9qHjlgaqabbEHaTU5Bsu
-	IP9EygtoA8xKeXZtbtfO/f3+JyROao1T9EyowmEfjk+L557hbNNyOhIhtEe5emvWdh8f
-	vviPQ79EaELLI9X7x6j5TsUFyRR9k0U17Q0LTBgoxsf6LlJKoZ22EiDJFx8UqFhoH6CX
-	emwg==
+	(envelope-from <leif.lindholm@linaro.org>) id 1Vq8CV-0003SB-6Y
+	for grub-devel@gnu.org; Mon, 09 Dec 2013 16:17:11 -0500
+Received: by mail-qe0-f48.google.com with SMTP id gc15so3337646qeb.7
+	for <grub-devel@gnu.org>; Mon, 09 Dec 2013 13:17:10 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20130820;
-	h=x-gm-message-state:from:to:cc:subject:date:message-id;
-	bh=2weZQm0XVu60UU3BMLKa6JPR9z1uFdKHoRxII8IMtNU=;
-	b=bE7UfZR9LTL+nTRRj9aQ9hPCX8lxtgdsvkZbiZ6r28wc88ZmDRLr1QbSB1+ft4LBfy
-	Ui61As0mHSRf19mHWS7k5kfl9PBMA4OdTC3SHiEuzeQfq9ZnP5clG7sfN231HCafR4nT
-	DykL2uhRDJvooO/J6iSWfInOtynRRmEKERVfU5J4Sguik8BRGxCBYk/EWCP990R6MomC
-	CTOLIpQsH+DTIYuw48ZiPjFVDJJHADrAzCoyQMS92DpmzqaD5E9a7/Xr+UwLEv6C992S
-	y7MHsbdedc56mw3zB9gjTMOcrqmwA0wjDj6/EkksDjOMZ6h3qSckUi1nFLzYkZ53A84M
-	o+Cg==
-X-Gm-Message-State: ALoCoQnukRSWbdGor8hsSUOkKO5GMthl01hMCDxtYG9a0J1IAsf9sxO7DEIXcUva19pZtnRRdUCBYaf0ZVzYiKxsCw/3f+wcpqZFu65Vvzf8y04KLgfw/gqebYruU1G1Hc4gsX6iUj951w1CwHX8c9mYyltd5yIdZ5E3SpYP2PgrByTSaGtjEKstaOb2ZnnaQ4kVMTfnP2nXiLfArpjUgguaOSD8vnJi09n19wxE1oRlehP6M06qGuc=
-X-Received: by 10.182.108.136 with SMTP id hk8mr7237063obb.11.1386618901042;
-	Mon, 09 Dec 2013 11:55:01 -0800 (PST)
-Received: from corp2gmr1-2.hot.corp.google.com
-	(corp2gmr1-2.hot.corp.google.com [172.24.189.93])
-	by gmr-mx.google.com with ESMTPS id
-	l41si13797126yhi.5.2013.12.09.11.55.01 for <multiple recipients>
-	(version=TLSv1.1 cipher=ECDHE-RSA-AES128-SHA bits=128/128);
-	Mon, 09 Dec 2013 11:55:01 -0800 (PST)
-Received: from yinz.mtv.corp.google.com (yinz.mtv.corp.google.com
-	[172.17.81.122])
-	by corp2gmr1-2.hot.corp.google.com (Postfix) with ESMTP id CBE865A41B3; 
-	Mon,  9 Dec 2013 11:55:00 -0800 (PST)
-Received: by yinz.mtv.corp.google.com (Postfix, from userid 184367)
-	id 67589C2593; Mon,  9 Dec 2013 11:55:00 -0800 (PST)
-From: Jon McCune <jonmccune@google.com>
-To: grub-devel@gnu.org
-Subject: [PATCH v4] Support to disable reed-solomon codes
-Date: Mon,  9 Dec 2013 11:54:57 -0800
-Message-Id: <1386618897-17163-1-git-send-email-jonmccune@google.com>
-X-Mailer: git-send-email 1.8.5.1
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2607:f8b0:4003:c02::249
-Cc: Jon McCune <jonmccune@google.com>
+	h=x-gm-message-state:date:from:to:subject:message-id:references
+	:mime-version:content-type:content-disposition
+	:content-transfer-encoding:in-reply-to:user-agent;
+	bh=Db1wrgpPKIozkhlzF1ywB/RF/BTbokuLZsafddAaVPU=;
+	b=B2lQSKXpj0m4UrapFUNffveJwexhmxfHLgvD2NeAHrMJU/qcJMGfLftiZHm2gLhahm
+	ye2yCZDyZuroT70FkyJRiR83UXxHtmDmLl2YVoXlxb6CKEleN5ahft8jmI7L1So/LnyY
+	+++vu91AdRO4ucCNWfeyTjVQ8AZwWY9n5H5WT/aNOvUTVnehKmuJfG31E5n8GAlWmThC
+	73jXZN03g3XoDPPg0DK/iv9LuhGKws2PBv95d2dr9v4hwnRcIfn22bDKlET5tYgYgpFV
+	Ij9psFrqLcWlLPqwWsgwbDfAwG2yw+0B32J7vmpogvT3aTtae1UVxyU6RuTOCS8TwTRJ
+	8wow==
+X-Gm-Message-State: ALoCoQl+EFACDJgav+899Fqf+meAapM0P8vY6sqVVqR71qmQiBzvnjzzVRAVPbpPRx/6EhHLEPJW
+X-Received: by 10.224.28.72 with SMTP id l8mr37586833qac.35.1386623830648;
+	Mon, 09 Dec 2013 13:17:10 -0800 (PST)
+Received: from rocoto.smurfnet.nu ([2001:4b98:dc0:41:216:3eff:fea7:75f3])
+	by mx.google.com with ESMTPSA id z16sm22631555qab.3.2013.12.09.13.17.08
+	for <grub-devel@gnu.org>
+	(version=TLSv1.2 cipher=RC4-SHA bits=128/128);
+	Mon, 09 Dec 2013 13:17:09 -0800 (PST)
+Date: Mon, 9 Dec 2013 22:17:20 +0100
+From: Leif Lindholm <leif.lindholm@linaro.org>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: kern/efi/mm.c - MAX_USABLE_ADDRESS
+Message-ID: <20131209211720.GA22356@rocoto.smurfnet.nu>
+References: <20131209173036.GK24997@rocoto.smurfnet.nu>
+	<52A61537.7030407@gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <52A61537.7030407@gmail.com>
+User-Agent: Mutt/1.5.21 (2010-09-15)
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+	[fuzzy]
+X-Received-From: 209.85.128.48
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -70,295 +62,36 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 09 Dec 2013 19:55:08 -0000
+X-List-Received-Date: Mon, 09 Dec 2013 21:17:23 -0000
 
- [v0] new grub-*-setup flag to disable insertion of reed solomon codes
- [v0] grub-install support for option --no-rs-codes
- [v1] bugfix: also change the maxsec value in util/setup.c
- [v2] Modified to support new C-language install utilities, added documentation
- [v3] Incorporate feedback from ML. Most significant changes:
-      Clarify Reed Solomon code behavior in documentation
-      Use positive logic within code
-      Move core.img version check outside add_rs_codes conditional
- [v4] Use enum and start from 0x100 for no-short-form option
-      Zero extra memory returned by realloc() prior to use
+On Mon, Dec 09, 2013 at 08:08:39PM +0100, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
+> > A simple fix would be to just stack the ifdefs, but a better one might
+> > be to move the define to one of <cpu/efi/memory.h> (which is currently
+> > a dummy for all platforms, simply including <efi/memory.h>) or types.h.
+> > 
+> cpu/efi/memory.h is a possibility. cpu/types.h isn't because it's, at
+> least partially, EFI limitation (due to EFI bugs), not CPU.
 
-Signed-off-by: Jon McCune <jonmccune@google.com>
----
- docs/grub.texi              | 14 +++++++++++++-
- include/grub/util/install.h |  6 ++++--
- util/grub-install.c         | 19 +++++++++++++++----
- util/grub-setup.c           | 19 +++++++++++++++++--
- util/setup.c                | 39 ++++++++++++++++++++++++++-------------
- 5 files changed, 75 insertions(+), 22 deletions(-)
+Ah, ok - that makes sense then.
 
-diff --git a/docs/grub.texi b/docs/grub.texi
-index 54b02fd..91fa1de 100644
---- a/docs/grub.texi
-+++ b/docs/grub.texi
-@@ -5994,8 +5994,20 @@ mounted on
- Recheck the device map, even if @file{/boot/grub/device.map} already
- exists. You should use this option whenever you add/remove a disk
- into/from your computer.
--@end table
- 
-+@item --no-rs-codes
-+By default on x86 BIOS systems, @command{grub-install} will use some
-+extra space in the bootloader embedding area for Reed-Solomon
-+error-correcting codes. This enables GRUB to still boot successfully
-+if some blocks are corrupted.  The exact amount of protection offered
-+is dependent on available space in the embedding area.  R sectors of
-+redundancy can tolerate up to R/2 corrupted sectors. This
-+redundancy may be cumbersome if attempting to cryptographically
-+validate the contents of the bootloader embedding area, or in more
-+modern systems with GPT-style partition tables (@pxref{BIOS
-+installation}) where GRUB does not reside in any unpartitioned space
-+outside of the MBR.  Disable the Reed-Solomon codes with this option.
-+@end table
- 
- @node Invoking grub-mkconfig
- @chapter Invoking grub-mkconfig
-diff --git a/include/grub/util/install.h b/include/grub/util/install.h
-index beca2d2..20626d4 100644
---- a/include/grub/util/install.h
-+++ b/include/grub/util/install.h
-@@ -183,12 +183,14 @@ void
- grub_util_bios_setup (const char *dir,
- 		      const char *boot_file, const char *core_file,
- 		      const char *dest, int force,
--		      int fs_probe, int allow_floppy);
-+		      int fs_probe, int allow_floppy,
-+		      int add_rs_codes);
- void
- grub_util_sparc_setup (const char *dir,
- 		       const char *boot_file, const char *core_file,
- 		       const char *dest, int force,
--		       int fs_probe, int allow_floppy);
-+		       int fs_probe, int allow_floppy,
-+		       int add_rs_codes);
- 
- char *
- grub_install_get_image_targets_string (void);
-diff --git a/util/grub-install.c b/util/grub-install.c
-index 0aa7f48..5d22f90 100644
---- a/util/grub-install.c
-+++ b/util/grub-install.c
-@@ -68,6 +68,7 @@ static int have_load_cfg = 0;
- static FILE * load_cfg_f = NULL;
- static char *load_cfg;
- static int install_bootsector = 1;
-+static int add_rs_codes = 1;
- 
- enum
-   {
-@@ -93,7 +94,8 @@ enum
-     OPTION_DEBUG_IMAGE,
-     OPTION_NO_FLOPPY,
-     OPTION_DISK_MODULE,
--    OPTION_NO_BOOTSECTOR
-+    OPTION_NO_BOOTSECTOR,
-+    OPTION_NO_RS_CODES,
-   };
- 
- static int fs_probe = 1;
-@@ -180,6 +182,10 @@ argp_parser (int key, char *arg, struct argp_state *state)
-       install_bootsector = 0;
-       return 0;
- 
-+    case OPTION_NO_RS_CODES:
-+      add_rs_codes = 0;
-+      return 0;
-+
-     case OPTION_DEBUG:
-       verbosity++;
-       return 0;
-@@ -238,6 +244,9 @@ static struct argp_option options[] = {
-    N_("do not probe for filesystems in DEVICE"), 0},
-   {"no-bootsector", OPTION_NO_BOOTSECTOR, 0, 0,
-    N_("do not install bootsector"), 0},
-+  {"no-rs-codes", OPTION_NO_RS_CODES, 0, 0,
-+   N_("Do not apply any reed-solomon codes when embedding core.img. "
-+      "This option is only available on x86 BIOS targets."), 0},
- 
-   {"debug", OPTION_DEBUG, 0, OPTION_HIDDEN, 0, 2},
-   {"no-floppy", OPTION_NO_FLOPPY, 0, OPTION_HIDDEN, 0, 2},
-@@ -1435,12 +1444,13 @@ main (int argc, char *argv[])
- 					      "boot.img");
- 	grub_install_copy_file (boot_img_src, boot_img, 1);
- 
--	grub_util_info ("%sgrub-bios-setup %s %s %s %s --directory='%s' --device-map='%s' '%s'",
-+	grub_util_info ("%sgrub-bios-setup %s %s %s %s %s --directory='%s' --device-map='%s' '%s'",
- 			install_bootsector ? "" : "NOT RUNNING: ",
- 			allow_floppy ? "--allow-floppy " : "",
- 			verbosity ? "--verbose " : "",
- 			force ? "--force " : "",
- 			!fs_probe ? "--skip-fs-probe" : "",
-+			!add_rs_codes ? "--no-rs-codes" : "",
- 			platdir,
- 			device_map,
- 			install_device);
-@@ -1449,7 +1459,7 @@ main (int argc, char *argv[])
- 	if (install_bootsector)
- 	  grub_util_bios_setup (platdir, "boot.img", "core.img",
- 				install_drive, force,
--				fs_probe, allow_floppy);
-+				fs_probe, allow_floppy, add_rs_codes);
- 	break;
-       }
-     case GRUB_INSTALL_PLATFORM_SPARC64_IEEE1275:
-@@ -1475,7 +1485,8 @@ main (int argc, char *argv[])
- 	if (install_bootsector)
- 	  grub_util_sparc_setup (platdir, "boot.img", "core.img",
- 				 install_device, force,
--				 fs_probe, allow_floppy);
-+				 fs_probe, allow_floppy,
-+				 0 /* unused */ );
- 	break;
-       }
- 
-diff --git a/util/grub-setup.c b/util/grub-setup.c
-index 90b9de0..7a6ca78 100644
---- a/util/grub-setup.c
-+++ b/util/grub-setup.c
-@@ -64,6 +64,12 @@
- #define DEFAULT_BOOT_FILE	"boot.img"
- #define DEFAULT_CORE_FILE	"core.img"
- 
-+/* Non-printable "keys" for arguments with no short form.
-+ * See grub-core/gnulib/argp.h for details. */
-+enum {
-+  NO_RS_CODES_KEY = 0x100,
-+};
-+
- static struct argp_option options[] = {
-   {"boot-image",  'b', N_("FILE"), 0,
-    N_("use FILE as the boot image [default=%s]"), 0},
-@@ -82,7 +88,9 @@ static struct argp_option options[] = {
-    /* TRANSLATORS: The potential breakage isn't limited to floppies but it's
-       likely to make the install unbootable from HDD.  */
-    N_("make the drive also bootable as floppy (default for fdX devices). May break on some BIOSes."), 0},
--
-+  {"no-rs-codes", NO_RS_CODES_KEY, 0,      0,
-+   N_("Do not apply any reed-solomon codes when embedding core.img. "
-+      "This option is only available on x86 BIOS targets."), 0},
-   { 0, 0, 0, 0, 0, 0 }
- };
- 
-@@ -118,6 +126,7 @@ struct arguments
-   int  fs_probe;
-   int allow_floppy;
-   char *device;
-+  int add_rs_codes;
- };
- 
- static error_t
-@@ -173,6 +182,10 @@ argp_parser (int key, char *arg, struct argp_state *state)
-         verbosity++;
-         break;
- 
-+      case NO_RS_CODES_KEY:
-+        arguments->add_rs_codes = 0;
-+        break;
-+
-       case ARGP_KEY_ARG:
-         if (state->arg_num == 0)
-           arguments->device = xstrdup(arg);
-@@ -233,6 +246,7 @@ main (int argc, char *argv[])
-   /* Default option values. */
-   memset (&arguments, 0, sizeof (struct arguments));
-   arguments.fs_probe  = 1;
-+  arguments.add_rs_codes = 1;
- 
-   /* Parse our arguments */
-   if (argp_parse (&argp, argc, argv, 0, 0, &arguments) != 0)
-@@ -292,7 +306,8 @@ main (int argc, char *argv[])
- 		   arguments.boot_file ? : DEFAULT_BOOT_FILE,
- 		   arguments.core_file ? : DEFAULT_CORE_FILE,
- 		   dest_dev, arguments.force,
--		   arguments.fs_probe, arguments.allow_floppy);
-+		   arguments.fs_probe, arguments.allow_floppy,
-+		   arguments.add_rs_codes);
- 
-   /* Free resources.  */
-   grub_fini_all ();
-diff --git a/util/setup.c b/util/setup.c
-index 337c304..682b320 100644
---- a/util/setup.c
-+++ b/util/setup.c
-@@ -248,7 +248,8 @@ void
- SETUP (const char *dir,
-        const char *boot_file, const char *core_file,
-        const char *dest, int force,
--       int fs_probe, int allow_floppy)
-+       int fs_probe, int allow_floppy,
-+       int add_rs_codes __attribute__ ((unused))) /* unused on sparc64 */
- {
-   char *core_path;
-   char *boot_img, *core_img, *boot_path;
-@@ -486,7 +487,11 @@ SETUP (const char *dir,
- 
-     nsec = core_sectors;
- 
--    maxsec = 2 * core_sectors;
-+    if (add_rs_codes)
-+      maxsec = 2 * core_sectors;
-+    else
-+      maxsec = core_sectors;
-+
-     if (maxsec > ((0x78000 - GRUB_KERNEL_I386_PC_LINK_ADDR)
- 		>> GRUB_DISK_SECTOR_BITS))
-       maxsec = ((0x78000 - GRUB_KERNEL_I386_PC_LINK_ADDR)
-@@ -543,15 +548,16 @@ SETUP (const char *dir,
- 
-     write_rootdev (root_dev, boot_img, bl.first_sector);
- 
-+    /* Round up to the nearest sector boundary, and zero the extra memory */
-     core_img = realloc (core_img, nsec * GRUB_DISK_SECTOR_SIZE);
-+    assert (core_img && (nsec * GRUB_DISK_SECTOR_SIZE >= core_size));
-+    memset (core_img + core_size, 0, nsec * GRUB_DISK_SECTOR_SIZE - core_size);
-+
-     bl.first_block = (struct grub_boot_blocklist *) (core_img
- 						     + GRUB_DISK_SECTOR_SIZE
- 						     - sizeof (*bl.block));
- 
-     grub_size_t no_rs_length;
--    grub_set_unaligned32 ((core_img + GRUB_DISK_SECTOR_SIZE
--			   + GRUB_KERNEL_I386_PC_REED_SOLOMON_REDUNDANCY),
--			  grub_host_to_target32 (nsec * GRUB_DISK_SECTOR_SIZE - core_size));
-     no_rs_length = grub_target_to_host16 
-       (grub_get_unaligned16 (core_img
- 			     + GRUB_DISK_SECTOR_SIZE
-@@ -560,14 +566,21 @@ SETUP (const char *dir,
-     if (no_rs_length == 0xffff)
-       grub_util_error ("%s", _("core.img version mismatch"));
- 
--    void *tmp = xmalloc (core_size);
--    grub_memcpy (tmp, core_img, core_size);
--    grub_reed_solomon_add_redundancy (core_img + no_rs_length + GRUB_DISK_SECTOR_SIZE,
--				      core_size - no_rs_length - GRUB_DISK_SECTOR_SIZE,
--				      nsec * GRUB_DISK_SECTOR_SIZE
--				      - core_size);
--    assert (grub_memcmp (tmp, core_img, core_size) == 0);
--    free (tmp);
-+    if (add_rs_codes)
-+      {
-+	grub_set_unaligned32 ((core_img + GRUB_DISK_SECTOR_SIZE
-+			       + GRUB_KERNEL_I386_PC_REED_SOLOMON_REDUNDANCY),
-+			      grub_host_to_target32 (nsec * GRUB_DISK_SECTOR_SIZE - core_size));
-+
-+	void *tmp = xmalloc (core_size);
-+	grub_memcpy (tmp, core_img, core_size);
-+	grub_reed_solomon_add_redundancy (core_img + no_rs_length + GRUB_DISK_SECTOR_SIZE,
-+					  core_size - no_rs_length - GRUB_DISK_SECTOR_SIZE,
-+					  nsec * GRUB_DISK_SECTOR_SIZE
-+					  - core_size);
-+	assert (grub_memcmp (tmp, core_img, core_size) == 0);
-+	free (tmp);
-+      }
- 
-     /* Write the core image onto the disk.  */
-     for (i = 0; i < nsec; i++)
--- 
-1.8.5.1
+> Real
+> restrictions is a mix of unrelated restriction but it seem to align well
+> with CPU.
+> Increasing it beyond 0xffffffff will need chacking that efi/mm.c can
+> handle it without overflow.
+> The limits are:
+> -0xffffffff on 32-bit platforms due to address space size (i386, arm)
+> -0x7fffffff when x86_64 compiled without -mcmodel=large due to compiler
+> assumptions
+> -0xffffffff on x86_64 because some EFI implementations don't map memory
+> above 4G contrary to spec.
+> - On ia64 it's probably unlimited but I didn't test and there is always
+> a danger of EFI bugs similar to x86_64 one, so better to be conservative
+> about it
+> - arm64. You're the expert.
 
+Thank you - that makes it very clear.
+
+/
+    Leif
 
