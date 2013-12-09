@@ -1,50 +1,55 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Vq4fD-0005bH-Sh
-	for mharc-grub-devel@gnu.org; Mon, 09 Dec 2013 12:30:35 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:38598)
+	id 1Vq6CV-0002LR-Tb
+	for mharc-grub-devel@gnu.org; Mon, 09 Dec 2013 14:09:03 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:58300)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1Vq4f5-0005b2-Vt
-	for grub-devel@gnu.org; Mon, 09 Dec 2013 12:30:34 -0500
+	(envelope-from <phcoder@gmail.com>) id 1Vq6CM-0002JI-MU
+	for grub-devel@gnu.org; Mon, 09 Dec 2013 14:09:03 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1Vq4ez-0002Qa-Ve
-	for grub-devel@gnu.org; Mon, 09 Dec 2013 12:30:27 -0500
-Received: from mail-qa0-f54.google.com ([209.85.216.54]:60358)
+	(envelope-from <phcoder@gmail.com>) id 1Vq6CE-0006qN-8R
+	for grub-devel@gnu.org; Mon, 09 Dec 2013 14:08:54 -0500
+Received: from mail-ee0-x22c.google.com ([2a00:1450:4013:c00::22c]:49093)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1Vq4ez-0002Pg-RZ
-	for grub-devel@gnu.org; Mon, 09 Dec 2013 12:30:21 -0500
-Received: by mail-qa0-f54.google.com with SMTP id f11so2823194qae.20
-	for <grub-devel@gnu.org>; Mon, 09 Dec 2013 09:30:21 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20130820;
-	h=x-gm-message-state:date:from:to:subject:message-id:mime-version
-	:content-type:content-disposition:user-agent;
-	bh=JxESnSSvPfYnu+UrRRt1H8ehaYwXPkwe8XzAbV2pA5E=;
-	b=bBSZ7B8IZu1SnNl1V/oa0IATKSXFsu/ztEnTipjLRoekEAKfgc10iKTbyQ4FRDqNry
-	vppqgs2cLD5msaYFN91m3uqWZt+55E+wk+F0Fu/TC/hEDOwJ/aff4Ba32R5ayowvlc8i
-	IUrAulzGoj87UOKqdOSkeWKCRblX7wXBhmo/uQzQ2uxUA2WbniqTp2EiiOx2s+KHnGLA
-	SQxj7r+/smJqoX5vkhumcmUjPorzlTPI688nVzI7kE1u6w5UNptlrs1U7MylV/ShNpCm
-	L1CxDTmM2w0tPrXEAmJHMLSr/eKfKrchvpFQgnuVOJew4vBTC/UeijahQpj2jZw90UYi
-	yk3w==
-X-Gm-Message-State: ALoCoQkr6gElToUPIsItCxzvm8MnHGvQqf9QH2T6ZsVOoX3veJdhmwQuGEaGiA+YDszq3+JLsC4i
-X-Received: by 10.224.51.7 with SMTP id b7mr36402253qag.74.1386610220925;
-	Mon, 09 Dec 2013 09:30:20 -0800 (PST)
-Received: from rocoto.smurfnet.nu ([2001:4b98:dc0:41:216:3eff:fea7:75f3])
-	by mx.google.com with ESMTPSA id o5sm31800916qeg.2.2013.12.09.09.30.19
+	(envelope-from <phcoder@gmail.com>) id 1Vq6CE-0006qA-0n
+	for grub-devel@gnu.org; Mon, 09 Dec 2013 14:08:46 -0500
+Received: by mail-ee0-f44.google.com with SMTP id b57so1753798eek.31
+	for <grub-devel@gnu.org>; Mon, 09 Dec 2013 11:08:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type;
+	bh=6tIpgGJVZp22Z1towXV/lENjdax/5euKsy76acm3Ue8=;
+	b=UFiZyT7i2evt1PwRCiRE+za/2wSmhUP2atQJP/OyY3vXRGAaVfrzwNDtj9nfdPzdcT
+	65DUgfnk1ONsKn6onT3iZpEQCbR8UAlCI7Pqcy0y+gcfub4q8qitCK90Rygph+VV3/k9
+	bbF9mrxnK/8bYDPCJrDfue78HyjEFU5hJU6fZBIznoyImyMPhWF1bCpGzUeawHAK2iJB
+	sRfgnOMCt6wcWCpfaFz9IFNGQunvMSyOCAQIKCqjdAHit3xXtB8bw9ThWAA6mAqtfTAS
+	kd/p8fB4AEchHsYuW+pDTFhaxOR9uPXAwQRbVom7IB3H5YpBUA+GuMHi7qCV73hv0jUK
+	qyug==
+X-Received: by 10.14.215.199 with SMTP id e47mr69814eep.107.1386616125173;
+	Mon, 09 Dec 2013 11:08:45 -0800 (PST)
+Received: from [192.168.1.16] (85-188.196-178.cust.bluewin.ch.
+	[178.196.188.85])
+	by mx.google.com with ESMTPSA id n1sm32109965eep.20.2013.12.09.11.08.40
 	for <grub-devel@gnu.org>
-	(version=TLSv1.2 cipher=RC4-SHA bits=128/128);
-	Mon, 09 Dec 2013 09:30:20 -0800 (PST)
-Date: Mon, 9 Dec 2013 18:30:36 +0100
-From: Leif Lindholm <leif.lindholm@linaro.org>
-To: grub-devel@gnu.org
-Subject: kern/efi/mm.c - MAX_USABLE_ADDRESS
-Message-ID: <20131209173036.GK24997@rocoto.smurfnet.nu>
+	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
+	Mon, 09 Dec 2013 11:08:40 -0800 (PST)
+Message-ID: <52A61537.7030407@gmail.com>
+Date: Mon, 09 Dec 2013 20:08:39 +0100
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:17.0) Gecko/20131103 Icedove/17.0.10
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-User-Agent: Mutt/1.5.21 (2010-09-15)
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-	[fuzzy]
-X-Received-From: 209.85.216.54
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: kern/efi/mm.c - MAX_USABLE_ADDRESS
+References: <20131209173036.GK24997@rocoto.smurfnet.nu>
+In-Reply-To: <20131209173036.GK24997@rocoto.smurfnet.nu>
+X-Enigmail-Version: 1.6
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="lr7dWQwslgX2cSmKVCJKdI0NSGgPa7EtX"
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2a00:1450:4013:c00::22c
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -57,116 +62,74 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 09 Dec 2013 17:30:34 -0000
+X-List-Received-Date: Mon, 09 Dec 2013 19:09:03 -0000
 
-Hi,
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+--lr7dWQwslgX2cSmKVCJKdI0NSGgPa7EtX
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-The EFI memory management code contains a hard-wired limit restricting
-physical (and virtual, all 1:1 mapped in UEFI) addresses to 32-bit.
-While this may be the right thing to do on x86, and hasn't caused me
-any issues on 32-bit ARM, I have received reports of at least two
-upcoming 64-bit ARM platforms with no RAM in the lower 4GB of physical
-address space.
+On 09.12.2013 18:30, Leif Lindholm wrote:
+> Hi,
+>=20
+> The EFI memory management code contains a hard-wired limit restricting
+> physical (and virtual, all 1:1 mapped in UEFI) addresses to 32-bit.
+> While this may be the right thing to do on x86, and hasn't caused me
+> any issues on 32-bit ARM, I have received reports of at least two
+> upcoming 64-bit ARM platforms with no RAM in the lower 4GB of physical
+> address space.
+>=20
+> A simple fix would be to just stack the ifdefs, but a better one might
+> be to move the define to one of <cpu/efi/memory.h> (which is currently
+> a dummy for all platforms, simply including <efi/memory.h>) or types.h.=
 
-A simple fix would be to just stack the ifdefs, but a better one might
-be to move the define to one of <cpu/efi/memory.h> (which is currently
-a dummy for all platforms, simply including <efi/memory.h>) or types.h.
+>=20
+cpu/efi/memory.h is a possibility. cpu/types.h isn't because it's, at
+least partially, EFI limitation (due to EFI bugs), not CPU. Real
+restrictions is a mix of unrelated restriction but it seem to align well
+with CPU.
+Increasing it beyond 0xffffffff will need chacking that efi/mm.c can
+handle it without overflow.
+The limits are:
+-0xffffffff on 32-bit platforms due to address space size (i386, arm)
+-0x7fffffff when x86_64 compiled without -mcmodel=3Dlarge due to compiler=
 
-So, for something compile tested only on arm64:
-diff --git a/grub-core/kern/efi/mm.c b/grub-core/kern/efi/mm.c
-index 6e9dace..5673d23 100644
---- a/grub-core/kern/efi/mm.c
-+++ b/grub-core/kern/efi/mm.c
-@@ -32,12 +32,6 @@
- #define BYTES_TO_PAGES(bytes)  (((bytes) + 0xfff) >> 12)
- #define PAGES_TO_BYTES(pages)  ((pages) << 12)
- 
--#if defined (__code_model_large__) || !defined (__x86_64__)
--#define MAX_USABLE_ADDRESS 0xffffffff
--#else
--#define MAX_USABLE_ADDRESS 0x7fffffff
--#endif
--
- /* The size of a memory map obtained from the firmware. This must be
-    a multiplier of 4KB.  */
- #define MEMORY_MAP_SIZE        0x3000
-diff --git a/include/grub/arm/types.h b/include/grub/arm/types.h
-index 4a806d0..612ea57 100644
---- a/include/grub/arm/types.h
-+++ b/include/grub/arm/types.h
-@@ -25,6 +25,8 @@
- /* The size of long.  */
- #define GRUB_TARGET_SIZEOF_LONG                4
- 
-+#define MAX_USABLE_ADDRESS             0xffffffff
-+
- /* currently only support little-endian.  */
- #undef GRUB_TARGET_WORDS_BIGENDIAN
- 
-diff --git a/include/grub/arm64/types.h b/include/grub/arm64/types.h
-index d132c5e..d52967d 100644
---- a/include/grub/arm64/types.h
-+++ b/include/grub/arm64/types.h
-@@ -25,6 +25,8 @@
- /* The size of long.  */
- #define GRUB_TARGET_SIZEOF_LONG                8
- 
-+#define MAX_USABLE_ADDRESS		0xffffffffffffULL
-+
- /* currently only support little-endian.  */
- #undef GRUB_TARGET_WORDS_BIGENDIAN
- 
-diff --git a/include/grub/i386/types.h b/include/grub/i386/types.h
-index c20063f..7fa7917 100644
---- a/include/grub/i386/types.h
-+++ b/include/grub/i386/types.h
-@@ -25,6 +25,12 @@
- /* The size of long.  */
- #define GRUB_TARGET_SIZEOF_LONG                4
- 
-+#if defined (__code_model_large__)
-+#define MAX_USABLE_ADDRESS             0xffffffff
-+#else
-+#define MAX_USABLE_ADDRESS             0x7fffffff
-+#endif
-+
- /* i386 is little-endian.  */
- #undef GRUB_TARGET_WORDS_BIGENDIAN
- 
-diff --git a/include/grub/ia64/types.h b/include/grub/ia64/types.h
-index 91a546d..8f13cf6 100644
---- a/include/grub/ia64/types.h
-+++ b/include/grub/ia64/types.h
-@@ -25,6 +25,8 @@
- /* The size of long.  */
- #define GRUB_TARGET_SIZEOF_LONG                8
- 
-+#define MAX_USABLE_ADDRESS             0xffffffff
-+
- /* ia64 is little-endian (usually).  */
- #undef GRUB_TARGET_WORDS_BIGENDIAN
- 
-diff --git a/include/grub/x86_64/types.h b/include/grub/x86_64/types.h
-index d53138e..baa31bb 100644
---- a/include/grub/x86_64/types.h
-+++ b/include/grub/x86_64/types.h
-@@ -25,6 +25,12 @@
- /* The size of long.  */
- #define GRUB_TARGET_SIZEOF_LONG                8
- 
-+#if defined (__code_model_large__)
-+#define MAX_USABLE_ADDRESS             0xffffffff
-+#else
-+#define MAX_USABLE_ADDRESS             0x7fffffff
-+#endif
-+
- /* x86_64 is little-endian.  */
- #undef GRUB_TARGET_WORDS_BIGENDIAN
- 
----
+assumptions
+-0xffffffff on x86_64 because some EFI implementations don't map memory
+above 4G contrary to spec.
+- On ia64 it's probably unlimited but I didn't test and there is always
+a danger of EFI bugs similar to x86_64 one, so better to be conservative
+about it
+- arm64. You're the expert.
+> --- a/include/grub/i386/types.h
+> +++ b/include/grub/i386/types.h
+> @@ -25,6 +25,12 @@
+>  /* The size of long.  */
+>  #define GRUB_TARGET_SIZEOF_LONG                4
+> =20
+> +#if defined (__code_model_large__)
+> +#define MAX_USABLE_ADDRESS             0xffffffff
+> +#else
+> +#define MAX_USABLE_ADDRESS             0x7fffffff
+> +#endif
+> +
+Should be MAX_USABLE_ADDRESS             0xffffffff
 
-Would a cleaned-up patch of the same be acceptable?
 
-/
-    Leif
+
+--lr7dWQwslgX2cSmKVCJKdI0NSGgPa7EtX
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.15 (GNU/Linux)
+Comment: Using GnuPG with Icedove - http://www.enigmail.net/
+
+iF4EAREKAAYFAlKmFTcACgkQmBXlbbo5nOswrAD/fUXPzJmKs7J2zj7ydGPv8UBZ
+QEPNR5kvD67sQYV4JS4A/RYjNwnoQDrlkZExGHdBMIfv45me+XnkAHmGD2j4FQ77
+=xJen
+-----END PGP SIGNATURE-----
+
+--lr7dWQwslgX2cSmKVCJKdI0NSGgPa7EtX--
 
