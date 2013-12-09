@@ -1,56 +1,44 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Vq6kd-0001fs-Ls
-	for mharc-grub-devel@gnu.org; Mon, 09 Dec 2013 14:44:19 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:36129)
+	id 1Vq6pm-00044e-U3
+	for mharc-grub-devel@gnu.org; Mon, 09 Dec 2013 14:49:38 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:36920)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Vq6kU-0001e3-Cb
-	for grub-devel@gnu.org; Mon, 09 Dec 2013 14:44:18 -0500
+	(envelope-from <the.ridikulus.rat@gmail.com>) id 1Vq6pj-00044X-G1
+	for grub-devel@gnu.org; Mon, 09 Dec 2013 14:49:36 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Vq6kL-00007K-D2
-	for grub-devel@gnu.org; Mon, 09 Dec 2013 14:44:10 -0500
-Received: from mail-ee0-x22d.google.com ([2a00:1450:4013:c00::22d]:46221)
+	(envelope-from <the.ridikulus.rat@gmail.com>) id 1Vq6ph-0001ZF-UC
+	for grub-devel@gnu.org; Mon, 09 Dec 2013 14:49:35 -0500
+Received: from mail-vc0-x231.google.com ([2607:f8b0:400c:c03::231]:58513)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Vq6kL-000074-2b
-	for grub-devel@gnu.org; Mon, 09 Dec 2013 14:44:01 -0500
-Received: by mail-ee0-f45.google.com with SMTP id d49so1779286eek.32
-	for <grub-devel@gnu.org>; Mon, 09 Dec 2013 11:44:00 -0800 (PST)
+	(envelope-from <the.ridikulus.rat@gmail.com>) id 1Vq6ph-0001ZA-NQ
+	for grub-devel@gnu.org; Mon, 09 Dec 2013 14:49:33 -0500
+Received: by mail-vc0-f177.google.com with SMTP id hq11so662226vcb.8
+	for <grub-devel@gnu.org>; Mon, 09 Dec 2013 11:49:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type;
-	bh=rEKUgyS1MLU61s7o8LomhwHJ+8QYnCEt+y5AfAAonkY=;
-	b=D+gEMsH1QA6Y7Xr8MDXuNZur3iguJeMzuI3wPZKASlDZpNyuoDdcyNldr1ZLb9j+Q3
-	LsYZnQJhXt/ec3SwifXQ1o06GcTyteH3rgKBb4RxK1iVpDychVa5THfUdIp3Pqih+8+z
-	pgkzWhmwUXq5/MC3AJ7SMsYg1cX9tt6EeHtrfdD7h+GbV8Iruj+cUV/eiMzZhRVr3WKl
-	X9bGcOe/AsmYqHQJgUavw5vkeDmOiev49Iu5cny192S8fYB51WGyKWQ+7olIql63n5XV
-	5fC55gNGqdb1NdUVCY/Nt1xqlP2Tgpf6/8rBoUvr+HVnHSx2npdkCJLF7eaonWELWhRT
-	ynPQ==
-X-Received: by 10.14.114.71 with SMTP id b47mr14307496eeh.26.1386618240214;
-	Mon, 09 Dec 2013 11:44:00 -0800 (PST)
-Received: from [192.168.1.16] (85-188.196-178.cust.bluewin.ch.
-	[178.196.188.85])
-	by mx.google.com with ESMTPSA id 44sm32433680eek.5.2013.12.09.11.43.58
-	for <grub-devel@gnu.org>
-	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Mon, 09 Dec 2013 11:43:58 -0800 (PST)
-Message-ID: <52A61D7D.60109@gmail.com>
-Date: Mon, 09 Dec 2013 20:43:57 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:17.0) Gecko/20131103 Icedove/17.0.10
+	h=mime-version:in-reply-to:references:from:date:message-id:subject:to
+	:content-type; bh=C5JO5TsFDeS1ThDqqcwVHrq/DRupFq3Fe5Yh03zRKZI=;
+	b=xk8Py8qz15JUYjMXZLR3r8PTORN9kRZynvxdH3iZ4RrabA097zczolsRlUGxvb2Brg
+	oJJNyyLUmxTdil/W/yVvmfOOA2/oVWNtNqeW0cCoUoRZwVLIssoc7hBDwoKn/37J5eqc
+	dI5B8Xr5S8o8A9WkTWH1RCuFkJp+SkWSq4l+LD80m27EJodQw50DNol0uTGEKE0poSx/
+	Q/EBXLfg4JIJv3x2mwO0ChNIX9twgQGKTjd734a0UbQrE2MqclaPQ3GvqmtvdBC3JPHA
+	GaiMXaG8mtILpbtEExKILsmNgG1KX2xG/JMIgu7O/yH2Tz7MElEBpcoDMfQ/6hVLcm0B
+	0oXg==
+X-Received: by 10.52.172.68 with SMTP id ba4mr50178vdc.66.1386618573063; Mon,
+	09 Dec 2013 11:49:33 -0800 (PST)
 MIME-Version: 1.0
+Received: by 10.58.25.40 with HTTP; Mon, 9 Dec 2013 11:49:12 -0800 (PST)
+In-Reply-To: <52A6175A.3020005@gmail.com>
+References: <CAMPnHXzmETcfrRoot4KqpiqKWzSpYicZuVeC51pZ86WQ2cxwZg@mail.gmail.com>
+	<52A6175A.3020005@gmail.com>
+From: Keshav Padram Amburay <the.ridikulus.rat@gmail.com>
+Date: Tue, 10 Dec 2013 01:19:12 +0530
+Message-ID: <CAMPnHXzc4pgabJ6ti71Dmt8gZYeg0nsXFT8C_YL4WVaTaKJHZQ@mail.gmail.com>
+Subject: Re: [PATCH] Arch Linux specific grub-mkconfig fixes
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: kern/efi/mm.c - MAX_USABLE_ADDRESS
-References: <20131209173036.GK24997@rocoto.smurfnet.nu>
-	<52A61537.7030407@gmail.com>
-In-Reply-To: <52A61537.7030407@gmail.com>
-X-Enigmail-Version: 1.6
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="DssaEG92rmEBpmXtJfLsKQg2ong9TXdSb"
+Content-Type: multipart/alternative; boundary=089e0160bc6e7cba7004ed1f4bb7
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4013:c00::22d
+X-Received-From: 2607:f8b0:400c:c03::231
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -63,103 +51,170 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 09 Dec 2013 19:44:18 -0000
+X-List-Received-Date: Mon, 09 Dec 2013 19:49:37 -0000
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---DssaEG92rmEBpmXtJfLsKQg2ong9TXdSb
+--089e0160bc6e7cba7004ed1f4bb7
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-On 09.12.2013 20:08, Vladimir '=CF=86-coder/phcoder' Serbinenko wrote:
-> On 09.12.2013 18:30, Leif Lindholm wrote:
->> Hi,
->>
->> The EFI memory management code contains a hard-wired limit restricting=
+On Tue, Dec 10, 2013 at 12:47 AM, Vladimir '=CF=86-coder/phcoder' Serbinenk=
+o <
+phcoder@gmail.com> wrote:
 
->> physical (and virtual, all 1:1 mapped in UEFI) addresses to 32-bit.
->> While this may be the right thing to do on x86, and hasn't caused me
->> any issues on 32-bit ARM, I have received reports of at least two
->> upcoming 64-bit ARM platforms with no RAM in the lower 4GB of physical=
+> This patch clearly doesn't have right attributions, not split according
+> to functional changes and some of parts were already discussed.  As-is
+> patch is unacceptable, the biggest problem being the lack of right
+> attribution. E.g. some parts are apparently by WIP patch by Alexander
+> Kurtz yet he's never mentioned at all.
+> Please never ever send patches to GRUB under wrong authorship acknowledge=
+s.
+>
 
->> address space.
->>
->> A simple fix would be to just stack the ifdefs, but a better one might=
+I was not aware of WIP patch by Alexander Kurtz with respect to the
+GRUB_COLOR_* changes.
 
->> be to move the define to one of <cpu/efi/memory.h> (which is currently=
+Regarding the code adding detection of Arch Linux kernel and initramfs
+files by grub-mkconfig, it is difficult to find out via the current Arch
+Linux SVN based repo structure as to who was the original author of this
+patch, and who all have contributed changes to it (apart from me, Tobias
+Powalowski and Ronald Van Haren), so for now I withdraw this patch. Sorry
+for the mistake.
 
->> a dummy for all platforms, simply including <efi/memory.h>) or types.h=
-=2E
->>
-> cpu/efi/memory.h is a possibility. cpu/types.h isn't because it's, at
-> least partially, EFI limitation (due to EFI bugs), not CPU. Real
-> restrictions is a mix of unrelated restriction but it seem to align wel=
-l
-> with CPU.
-> Increasing it beyond 0xffffffff will need chacking that efi/mm.c can
-> handle it without overflow.
-> The limits are:
-> -0xffffffff on 32-bit platforms due to address space size (i386, arm)
-> -0x7fffffff when x86_64 compiled without -mcmodel=3Dlarge due to compil=
-er
-> assumptions
-> -0xffffffff on x86_64 because some EFI implementations don't map memory=
+On 09.12.2013 20:11, Keshav Padram Amburay wrote:
+> > Hi,
+> >
+> > This patch has been used in Arch Linux's GRUB(2) package for quite some
+> > time (ever since the release of grub 2.00).
+> >
+> > The main feature that distinguishes Arch Linux from other distros is
+> > that its kernel and initramfs (core/linux pkg) are always installed at
+> > /boot/vmlinuz-linux and /boot/initramfs-linux.img and this path does no=
+t
+> > contain the actual kernel version info and therefore does not change
+> > with kernel updates, unlike other distros.
+> >
+> > Also Arch Linux includes a secondary (fallback) initramfs image
+> > at /boot/initramfs-linux-fallback.img which contains modules, that are
+> > excluded by autodetect hook in the normal initramfs image
+> > at /boot/initramfs-linux.img . Thus if the user is unable to boot
+> > using /boot/initramfs-linux.img, he/she may be able to boot
+> > using /boot/initramfs-linux-fallback.img . Arch Linux and its
+> > derivatives use this kind of fallback initramfs setup. This patch also
+> > adds detection of this fallback initramfs image.
+> >
+> > I have attached the patch instead of sending this via git-send-mail,
+> > because 1) I haven't setup git-send-mail, and 2) Mail program seems to
+> > screw up the line indentation.
+> >
+> > With Best Regards,
+> >
+> > Keshav
+> >
+> >
+> > _______________________________________________
+> > Grub-devel mailing list
+> > Grub-devel@gnu.org
+> > https://lists.gnu.org/mailman/listinfo/grub-devel
+> >
+>
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+>
+>
 
-> above 4G contrary to spec.
-> - On ia64 it's probably unlimited but I didn't test and there is always=
+--089e0160bc6e7cba7004ed1f4bb7
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-> a danger of EFI bugs similar to x86_64 one, so better to be conservativ=
-e
-> about it
-> - arm64. You're the expert.
+<div dir=3D"ltr"><div class=3D"gmail_extra"><div class=3D"gmail_quote">On T=
+ue, Dec 10, 2013 at 12:47 AM, Vladimir &#39;=CF=86-coder/phcoder&#39; Serbi=
+nenko <span dir=3D"ltr">&lt;<a href=3D"mailto:phcoder@gmail.com" target=3D"=
+_blank">phcoder@gmail.com</a>&gt;</span> wrote:<br>
 
-If you want to increase it to 0xffffffffffffffff you'll need patch at
-bottom of this mail. All other uses of MAX_USABLE_ADDRESS seem to be
-fine. With this patch we would lose the last usable page but it's just
-4K and this page is dangerous for overflows anyway so better to avoid.
-I'd suggest using something lower (perhaps 1M lower) to avoid potential
-bugs in EFI.
-
-diff --git a/grub-core/kern/efi/mm.c b/grub-core/kern/efi/mm.c
-index 6e9dace..2becb7b 100644
---- a/grub-core/kern/efi/mm.c
-+++ b/grub-core/kern/efi/mm.c
-@@ -30,6 +30,7 @@
-   ((grub_efi_memory_descriptor_t *) ((char *) (desc) + (size)))
-
- #define BYTES_TO_PAGES(bytes)  (((bytes) + 0xfff) >> 12)
-+#define BYTES_TO_PAGES_DOWN(bytes)     ((bytes) >> 12)
- #define PAGES_TO_BYTES(pages)  ((pages) << 12)
-
- #if defined (__code_model_large__) || !defined (__x86_64__)
-@@ -343,9 +344,9 @@ filter_memory_map (grub_efi_memory_descriptor_t
-*memory_map,
- #if 1
-          if (BYTES_TO_PAGES (filtered_desc->physical_start)
-              + filtered_desc->num_pages
--             > BYTES_TO_PAGES (MAX_USABLE_ADDRESS+1LL))
-+             > BYTES_TO_PAGES_DOWN (MAX_USABLE_ADDRESS))
-            filtered_desc->num_pages
--             =3D (BYTES_TO_PAGES (MAX_USABLE_ADDRESS+1LL)
-+             =3D (BYTES_TO_PAGES_DOWN (MAX_USABLE_ADDRESS)
-                 - BYTES_TO_PAGES (filtered_desc->physical_start));
- #endif
+<blockquote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-=
+left-width:1px;border-left-color:rgb(204,204,204);border-left-style:solid;p=
+adding-left:1ex">This patch clearly doesn&#39;t have right attributions, no=
+t split according<br>
 
 
+to functional changes and some of parts were already discussed. =C2=A0As-is=
+<br>
+patch is unacceptable, the biggest problem being the lack of right<br>
+attribution. E.g. some parts are apparently by WIP patch by Alexander<br>
+Kurtz yet he&#39;s never mentioned at all.<br>
+Please never ever send patches to GRUB under wrong authorship acknowledges.=
+<br></blockquote><div><br></div><div>I was not aware of WIP patch by Alexan=
+der Kurtz with respect to the GRUB_COLOR_* changes.</div><div><br></div>
+
+<div>Regarding the code adding detection of Arch Linux kernel and initramfs=
+ files by grub-mkconfig, it is difficult to find out via the current Arch L=
+inux SVN based repo structure as to who was the original author of this pat=
+ch, and who all have contributed changes to it (apart from me, Tobias Powal=
+owski and Ronald Van Haren), so for now I withdraw this patch. Sorry for th=
+e mistake.</div>
+
+<div><br></div><blockquote class=3D"gmail_quote" style=3D"margin:0px 0px 0p=
+x 0.8ex;border-left-width:1px;border-left-color:rgb(204,204,204);border-lef=
+t-style:solid;padding-left:1ex"><div><div class=3D"h5">On 09.12.2013 20:11,=
+ Keshav Padram Amburay wrote:<br>
 
 
---DssaEG92rmEBpmXtJfLsKQg2ong9TXdSb
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+&gt; Hi,<br>
+&gt;<br>
+&gt; This patch has been used in Arch Linux&#39;s GRUB(2) package for quite=
+ some<br>
+&gt; time (ever since the release of grub 2.00).<br>
+&gt;<br>
+&gt; The main feature that distinguishes Arch Linux from other distros is<b=
+r>
+&gt; that its kernel and initramfs (core/linux pkg) are always installed at=
+<br>
+&gt; /boot/vmlinuz-linux and /boot/initramfs-linux.img and this path does n=
+ot<br>
+&gt; contain the actual kernel version info and therefore does not change<b=
+r>
+&gt; with kernel updates, unlike other distros.<br>
+&gt;<br>
+&gt; Also Arch Linux includes a secondary (fallback) initramfs image<br>
+&gt; at /boot/initramfs-linux-fallback.img which contains modules, that are=
+<br>
+&gt; excluded by autodetect hook in the normal initramfs image<br>
+&gt; at /boot/initramfs-linux.img . Thus if the user is unable to boot<br>
+&gt; using /boot/initramfs-linux.img, he/she may be able to boot<br>
+&gt; using /boot/initramfs-linux-fallback.img . Arch Linux and its<br>
+&gt; derivatives use this kind of fallback initramfs setup. This patch also=
+<br>
+&gt; adds detection of this fallback initramfs image.<br>
+&gt;<br>
+&gt; I have attached the patch instead of sending this via git-send-mail,<b=
+r>
+&gt; because 1) I haven&#39;t setup git-send-mail, and 2) Mail program seem=
+s to<br>
+&gt; screw up the line indentation.<br>
+&gt;<br>
+&gt; With Best Regards,<br>
+&gt;<br>
+&gt; Keshav<br>
+&gt;<br>
+&gt;<br>
+</div></div>&gt; _______________________________________________<br>
+&gt; Grub-devel mailing list<br>
+&gt; <a href=3D"mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br>
+&gt; <a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" target=
+=3D"_blank">https://lists.gnu.org/mailman/listinfo/grub-devel</a><br>
+&gt;<br>
+<br>
+<br>
+<br>_______________________________________________<br>
+Grub-devel mailing list<br>
+<a href=3D"mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br>
+<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" target=3D"_bl=
+ank">https://lists.gnu.org/mailman/listinfo/grub-devel</a><br>
+<br></blockquote></div><br></div></div>
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.15 (GNU/Linux)
-Comment: Using GnuPG with Icedove - http://www.enigmail.net/
-
-iF4EAREKAAYFAlKmHX0ACgkQmBXlbbo5nOsTAAEAhj1CBsPZnsleckIHYIejddaY
-9OXm7HhQlSuj6onLbv8BAK72NVqGSfiQ68A/BLravCUgT9SZu8FtOr/ho54zkfIJ
-=dRcp
------END PGP SIGNATURE-----
-
---DssaEG92rmEBpmXtJfLsKQg2ong9TXdSb--
+--089e0160bc6e7cba7004ed1f4bb7--
 
