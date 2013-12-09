@@ -1,55 +1,55 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Vq8Ln-0001ic-9R
-	for mharc-grub-devel@gnu.org; Mon, 09 Dec 2013 16:26:47 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:58560)
+	id 1VqABC-0002Fi-HG
+	for mharc-grub-devel@gnu.org; Mon, 09 Dec 2013 18:23:58 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:34743)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1Vq8Lf-0001ha-Ur
-	for grub-devel@gnu.org; Mon, 09 Dec 2013 16:26:45 -0500
+	(envelope-from <phcoder@gmail.com>) id 1VqAB0-0002Dv-FJ
+	for grub-devel@gnu.org; Mon, 09 Dec 2013 18:23:54 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1Vq8LZ-00064E-W6
-	for grub-devel@gnu.org; Mon, 09 Dec 2013 16:26:39 -0500
-Received: from mail-qe0-f43.google.com ([209.85.128.43]:57327)
+	(envelope-from <phcoder@gmail.com>) id 1VqAAp-0003k9-FH
+	for grub-devel@gnu.org; Mon, 09 Dec 2013 18:23:46 -0500
+Received: from mail-ee0-x22d.google.com ([2a00:1450:4013:c00::22d]:42918)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1Vq8LZ-00064A-SI
-	for grub-devel@gnu.org; Mon, 09 Dec 2013 16:26:33 -0500
-Received: by mail-qe0-f43.google.com with SMTP id 2so3437646qeb.30
-	for <grub-devel@gnu.org>; Mon, 09 Dec 2013 13:26:33 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20130820;
-	h=x-gm-message-state:date:from:to:subject:message-id:references
-	:mime-version:content-type:content-disposition
-	:content-transfer-encoding:in-reply-to:user-agent;
-	bh=BxXfPVNMkdc9inREZO584PkRd3HxwpJorWWt3+MMTQI=;
-	b=M0aAabbhZeUj0R/e2QYGdt0hU6+iANjxaruQSM95kBjfErhaKzRKUl6D/EXkDMiBU5
-	ivpxIGv+ZBOWku/th9QdCaxqshCR07bN3cYUMqQZmBHFCyWZtxHB81pDG/QuqZ380RYY
-	iFBpmPvoC6MsSCXQeSng71t5EVuv/TOHBzYqTGAwraklApMB7jgGFdghq0aEyyw9S4q7
-	822Qkx21W1l8n2j22AOW8TJaT6jrqvNZQ2vKYtjdvBxtj0osyO9GeiAWHxox/KSJRJiv
-	1etrjZk/CIv7ZR1HxUqmnkXppJsoz5o/4dRFKRJJ1CrgZaz581uBazpnqsmR3fybdxxR
-	VY3Q==
-X-Gm-Message-State: ALoCoQnplDZslybhuLXoIgeoLGkfosLAETErpoUe7mjjJr7fmdDj5bTn/wVrfGrTBpOtSYKIPvb2
-X-Received: by 10.224.151.209 with SMTP id d17mr19507684qaw.87.1386624393385; 
-	Mon, 09 Dec 2013 13:26:33 -0800 (PST)
-Received: from rocoto.smurfnet.nu ([2001:4b98:dc0:41:216:3eff:fea7:75f3])
-	by mx.google.com with ESMTPSA id f10sm33763559qej.1.2013.12.09.13.26.32
+	(envelope-from <phcoder@gmail.com>) id 1VqAAp-0003k4-84
+	for grub-devel@gnu.org; Mon, 09 Dec 2013 18:23:35 -0500
+Received: by mail-ee0-f45.google.com with SMTP id d49so1880452eek.4
+	for <grub-devel@gnu.org>; Mon, 09 Dec 2013 15:23:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type;
+	bh=gNVYcWpTB11XeNdtqec3EQ+NRVkKGDIwvysX6lUxEpU=;
+	b=Vpa57t4e6dxZrblZPFQ6ds3S3f62tV37Hvnjbl5PVCemIYjlZa859yJbXfNnmSW/dt
+	FRfIbUSSGDPQiaL0FFlo+zVnA6mPcxwz5SBNQNkRpYIHGEtGvpy5R6lxK8zwpWaqaG9Z
+	+0E99bP+3Dnku1C3lFneF7LfR+IkQ9TkGEaoXZGLbrlQm8gqlQEPK2DR8/SkrlAeYGah
+	OyYthKy0hLrazkp04vVwhCuCLq3ZKb4pAdHS9h/0E/XUJmX3Xs6324Fm4NZWVLAmoHsL
+	Q2mcWsk+jDzvb7yAhE7K+dG7jfrH5MEUsC7yMNwh0eqYY5cRb8mCu5Os4FBdGeL9SO8x
+	LJjQ==
+X-Received: by 10.15.53.193 with SMTP id r41mr14957261eew.2.1386631413201;
+	Mon, 09 Dec 2013 15:23:33 -0800 (PST)
+Received: from [192.168.1.16] (85-188.196-178.cust.bluewin.ch.
+	[178.196.188.85])
+	by mx.google.com with ESMTPSA id v7sm34205622eel.2.2013.12.09.15.23.31
 	for <grub-devel@gnu.org>
-	(version=TLSv1.2 cipher=RC4-SHA bits=128/128);
-	Mon, 09 Dec 2013 13:26:32 -0800 (PST)
-Date: Mon, 9 Dec 2013 22:26:49 +0100
-From: Leif Lindholm <leif.lindholm@linaro.org>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: kern/efi/mm.c - MAX_USABLE_ADDRESS
-Message-ID: <20131209212649.GB22356@rocoto.smurfnet.nu>
-References: <20131209173036.GK24997@rocoto.smurfnet.nu>
-	<52A61537.7030407@gmail.com> <52A61D7D.60109@gmail.com>
+	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
+	Mon, 09 Dec 2013 15:23:32 -0800 (PST)
+Message-ID: <52A650F3.1050509@gmail.com>
+Date: Tue, 10 Dec 2013 00:23:31 +0100
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:17.0) Gecko/20131103 Icedove/17.0.10
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <52A61D7D.60109@gmail.com>
-User-Agent: Mutt/1.5.21 (2010-09-15)
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-	[fuzzy]
-X-Received-From: 209.85.128.43
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: [PATCH v4] Support to disable reed-solomon codes
+References: <1386618897-17163-1-git-send-email-jonmccune@google.com>
+In-Reply-To: <1386618897-17163-1-git-send-email-jonmccune@google.com>
+X-Enigmail-Version: 1.6
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="DiNjkNN786w1SR9quSp103jiTOQAFWBSd"
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2a00:1450:4013:c00::22d
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -62,45 +62,35 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 09 Dec 2013 21:26:46 -0000
+X-List-Received-Date: Mon, 09 Dec 2013 23:23:55 -0000
 
-On Mon, Dec 09, 2013 at 08:43:57PM +0100, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
-> If you want to increase it to 0xffffffffffffffff you'll need patch at
-> bottom of this mail. All other uses of MAX_USABLE_ADDRESS seem to be
-> fine.
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+--DiNjkNN786w1SR9quSp103jiTOQAFWBSd
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-I can limit myself to 48 bits addressing due to current architectural
-restrictions, so not strictly speaking required, but...
+> +    /* Round up to the nearest sector boundary, and zero the extra mem=
+ory */
+>      core_img =3D realloc (core_img, nsec * GRUB_DISK_SECTOR_SIZE);
+> +    assert (core_img && (nsec * GRUB_DISK_SECTOR_SIZE >=3D core_size))=
+;
+Can you change that to xrealloc while on it?
+Other than this, go ahead.
 
-> With this patch we would lose the last usable page but it's just
-> 4K and this page is dangerous for overflows anyway so better to avoid.
-> I'd suggest using something lower (perhaps 1M lower) to avoid potential
-> bugs in EFI.
 
-...this certainly looks like a good idea regardless.
+--DiNjkNN786w1SR9quSp103jiTOQAFWBSd
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
 
-> diff --git a/grub-core/kern/efi/mm.c b/grub-core/kern/efi/mm.c
-> index 6e9dace..2becb7b 100644
-> --- a/grub-core/kern/efi/mm.c
-> +++ b/grub-core/kern/efi/mm.c
-> @@ -30,6 +30,7 @@
->    ((grub_efi_memory_descriptor_t *) ((char *) (desc) + (size)))
-> 
->  #define BYTES_TO_PAGES(bytes)  (((bytes) + 0xfff) >> 12)
-> +#define BYTES_TO_PAGES_DOWN(bytes)     ((bytes) >> 12)
->  #define PAGES_TO_BYTES(pages)  ((pages) << 12)
-> 
->  #if defined (__code_model_large__) || !defined (__x86_64__)
-> @@ -343,9 +344,9 @@ filter_memory_map (grub_efi_memory_descriptor_t
-> *memory_map,
->  #if 1
->           if (BYTES_TO_PAGES (filtered_desc->physical_start)
->               + filtered_desc->num_pages
-> -             > BYTES_TO_PAGES (MAX_USABLE_ADDRESS+1LL))
-> +             > BYTES_TO_PAGES_DOWN (MAX_USABLE_ADDRESS))
->             filtered_desc->num_pages
-> -             = (BYTES_TO_PAGES (MAX_USABLE_ADDRESS+1LL)
-> +             = (BYTES_TO_PAGES_DOWN (MAX_USABLE_ADDRESS)
->                  - BYTES_TO_PAGES (filtered_desc->physical_start));
->  #endif
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.15 (GNU/Linux)
+Comment: Using GnuPG with Icedove - http://www.enigmail.net/
+
+iF4EAREKAAYFAlKmUPMACgkQmBXlbbo5nOv2iQD/XI0QwDusVaggBM1PL+ei8Olu
+UIB86aT6O3XZrrE8e2QA/RYqTxUDavMVqjzehMd82KeSgMiSgkTemfY7rTAaSlUI
+=hB4D
+-----END PGP SIGNATURE-----
+
+--DiNjkNN786w1SR9quSp103jiTOQAFWBSd--
 
