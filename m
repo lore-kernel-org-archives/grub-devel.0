@@ -1,56 +1,49 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VqAfl-000828-CH
-	for mharc-grub-devel@gnu.org; Mon, 09 Dec 2013 18:55:33 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:46706)
+	id 1VqAva-0006in-V2
+	for mharc-grub-devel@gnu.org; Mon, 09 Dec 2013 19:11:54 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:53138)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VqAfa-0007rQ-5A
-	for grub-devel@gnu.org; Mon, 09 Dec 2013 18:55:30 -0500
+	(envelope-from <lists@colorremedies.com>) id 1VqAvR-0006iA-5S
+	for grub-devel@gnu.org; Mon, 09 Dec 2013 19:11:52 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VqAfO-0007tm-86
-	for grub-devel@gnu.org; Mon, 09 Dec 2013 18:55:22 -0500
-Received: from mail-ea0-x230.google.com ([2a00:1450:4013:c01::230]:62103)
+	(envelope-from <lists@colorremedies.com>) id 1VqAvJ-0005lw-RH
+	for grub-devel@gnu.org; Mon, 09 Dec 2013 19:11:45 -0500
+Received: from [50.115.112.57] (port=11419 helo=slmp-550-94.slc.westdc.net)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VqAfM-0007tO-RE
-	for grub-devel@gnu.org; Mon, 09 Dec 2013 18:55:08 -0500
-Received: by mail-ea0-f176.google.com with SMTP id h14so1884267eaj.35
-	for <grub-devel@gnu.org>; Mon, 09 Dec 2013 15:55:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type;
-	bh=PL9A3AdAQdOtKyei6gpOjh4xhJnWXjrTLfgNsLnATiw=;
-	b=vSZhwJm1xB1nbHu2nQ/C49N36TkW8zBZlVxLK4KGivIQJQ5R+QsNPTHF7mnUyyts6a
-	LDkiK/A9uGw7ERU9cOkwB6ZCSgFR0/57RimrZULQFZyd0bQJE3+dAJi9ZquQ7vvFnQcf
-	N8ta/FkjZBMx1oF++A43Be5ct9vuKgoJWqmsUGJjk5lhF3TPLsT6hrGcE39O94gdObxp
-	R4COGhXhbS1JpRxwrw9QVyMJ25VSnO4eZTTAmePa3q7+kw+xs27FcjafJ1jOcZivj/zT
-	Y5tQot1gR78Klbh4vBsTM+tRWfw657pB4ATUNU72545WfwwL80bfBcWZsPtc3f0SMfAy
-	Ov0w==
-X-Received: by 10.14.37.131 with SMTP id y3mr13860543eea.1.1386633307942;
-	Mon, 09 Dec 2013 15:55:07 -0800 (PST)
-Received: from [192.168.1.16] (85-188.196-178.cust.bluewin.ch.
-	[178.196.188.85])
-	by mx.google.com with ESMTPSA id 4sm4579703eed.14.2013.12.09.15.55.06
-	for <grub-devel@gnu.org>
-	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Mon, 09 Dec 2013 15:55:07 -0800 (PST)
-Message-ID: <52A6585A.3060608@gmail.com>
-Date: Tue, 10 Dec 2013 00:55:06 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:17.0) Gecko/20131103 Icedove/17.0.10
-MIME-Version: 1.0
+	(envelope-from <lists@colorremedies.com>) id 1VqAvJ-0005kE-HD
+	for grub-devel@gnu.org; Mon, 09 Dec 2013 19:11:37 -0500
+Received: from c-50-183-15-223.hsd1.co.comcast.net ([50.183.15.223]:62825
+	helo=[192.168.1.145])
+	by slmp-550-94.slc.westdc.net with esmtpsa (TLSv1:AES128-SHA:128)
+	(Exim 4.82) (envelope-from <lists@colorremedies.com>)
+	id 1VqAvF-003Qdp-23
+	for grub-devel@gnu.org; Mon, 09 Dec 2013 17:11:33 -0700
+Content-Type: text/plain; charset=utf-8
+Mime-Version: 1.0 (Mac OS X Mail 6.6 \(1510\))
+Subject: Re: grub mishandles corrupt/missing primary GPT
+From: Chris Murphy <lists@colorremedies.com>
+In-Reply-To: <52A5E7A2.6060104@gmail.com>
+Date: Mon, 9 Dec 2013 17:11:30 -0700
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <50736662-98F2-4F6B-AC7F-E93885391F26@colorremedies.com>
+References: <9DB3EF6D-6E26-4A9F-BB2D-07CCEF378D7A@colorremedies.com>
+	<52687CC7.4010605@gmail.com> <52A5E1A1.3000103@ubuntu.com>
+	<52A5E7A2.6060104@gmail.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH] improve formatting and content of target list in
-	grub-probe help
-References: <1386422824-20342-1-git-send-email-arvidjaar@gmail.com>
-In-Reply-To: <1386422824-20342-1-git-send-email-arvidjaar@gmail.com>
-X-Enigmail-Version: 1.6
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="bdQjhwpK6WdvOn2qHBUL54QV9lttN5KdW"
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:4013:c01::230
+X-Mailer: Apple Mail (2.1510)
+X-AntiAbuse: This header was added to track abuse,
+	please include it with any abuse report
+X-AntiAbuse: Primary Hostname - slmp-550-94.slc.westdc.net
+X-AntiAbuse: Original Domain - gnu.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - colorremedies.com
+X-Get-Message-Sender-Via: slmp-550-94.slc.westdc.net: authenticated_id:
+	whatever@colorremedies.com
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
+X-Received-From: 50.115.112.57
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -63,31 +56,62 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 09 Dec 2013 23:55:30 -0000
-
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---bdQjhwpK6WdvOn2qHBUL54QV9lttN5KdW
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-
-On 07.12.2013 14:27, Andrey Borzenkov wrote:
-> +	  ret =3D xasprintf ("%s\n%s %s [default=3D%s]", _("print TARGET"),
-where does "print" come from?h
+X-List-Received-Date: Tue, 10 Dec 2013 00:11:53 -0000
 
 
---bdQjhwpK6WdvOn2qHBUL54QV9lttN5KdW
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+On Dec 9, 2013, at 8:54 AM, Vladimir '=CF=86-coder/phcoder' Serbinenko =
+<phcoder@gmail.com> wrote:
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.15 (GNU/Linux)
-Comment: Using GnuPG with Icedove - http://www.enigmail.net/
+> On 09.12.2013 16:28, Phillip Susi wrote:
+>> On 10/23/2013 9:49 PM, Vladimir '=CF=86-coder/phcoder' Serbinenko =
+wrote:
+>>> partmap module is size-critical and CRC32 verification is pretty
+>>> big. There are 3 problems with backup header:
+>>=20
+>> The grub core no longer fits in 63 sectors in all but the most =
+trivial
+>> configurations as it is,
+> Not true. I've checked: all configs not involving compressed fs or
+> diskfilter fit in 31K.
+>> and a 2048 sector embed area has been
+>> standard now for several years, so I don't think size is a problem.
+>>=20
+> We're speaking abut GPT, nothing to do with MBR embed area.
+>=20
+> My problem with that is that it increases complexity a lot in =
+currently
+> simple code.
+> And also I had experience with backup header out of place due to disk
+> reconfiguration and primary header corrupted but still well enough to
+> have valid partitions. I could boot this system by using "gpt" linux
+> option. With proposed changes this system would become unbootable.
 
-iF4EAREKAAYFAlKmWFoACgkQmBXlbbo5nOtQ6QD/RKMDeAmouDth4FSoj93/oimP
-e2ncwZPAythTqIYzfxcA/AsxA9/xkOQji4hGeBw0Ttz2ZHEfLDcxGjB/i3lZy88M
-=hG7a
------END PGP SIGNATURE-----
+Technically if the alternate is invalid by being in the wrong location =
+(either end of disk or where the primary header says it should be =
+located), and the header is also invalid because the header is corrupt, =
+then the disk has an invalid GPT. So long as GRUB knows a valid MBR =
+without an 0xEE entry means any found GPT is stale (or rather, simply =
+doesn't go looking for the GPT), it seems possibly reasonable for GRUB =
+to blindly use the primary partition table. If it fails, it fails, even =
+if it's unfortunate there's no fallback to a valid alternate GPT.
 
---bdQjhwpK6WdvOn2qHBUL54QV9lttN5KdW--
+Maybe someone could argue it's a security problem for an invalid GPT =
+being used despite being invalid?
+
+Also, I have some evidence that newer Apple EFI firmware are repairing =
+these cases. I have one older computer that I can consistently corrupt, =
+and it remains corrupted through boot, even to the degree the (linux) =
+kernel face plants by default if the primary header or table is corrupt, =
+unless the gpt kernel parameter is used. Yet a newer computer boots =
+without the kernel complaining, and upon startup completion the GPT is =
+fixed. Identically performed installations were performed in those =
+cases.
+
+So maybe it can be argued the firmware has a role to play in fixing up =
+GPT? Or maybe this is a hideously bad idea for firmware, which as we =
+know is slightly less than massively bug ridden, to have such write =
+privileges to the disk.
+
+
+Chris Murphy=
 
