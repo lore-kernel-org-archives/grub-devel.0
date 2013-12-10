@@ -1,47 +1,46 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VqT8U-0001d5-Va
-	for mharc-grub-devel@gnu.org; Tue, 10 Dec 2013 14:38:27 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:36848)
+	id 1VqWeM-0002vv-37
+	for mharc-grub-devel@gnu.org; Tue, 10 Dec 2013 18:23:34 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:58510)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <psusi@ubuntu.com>) id 1VqT8N-0001TE-CR
-	for grub-devel@gnu.org; Tue, 10 Dec 2013 14:38:25 -0500
+	(envelope-from <starous@volny.cz>) id 1VqWeA-0002oE-Qq
+	for grub-devel@gnu.org; Tue, 10 Dec 2013 18:23:32 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <psusi@ubuntu.com>) id 1VqT8H-0006f0-DI
-	for grub-devel@gnu.org; Tue, 10 Dec 2013 14:38:19 -0500
-Received: from cdptpa-omtalb.mail.rr.com ([75.180.132.120]:47721)
+	(envelope-from <starous@volny.cz>) id 1VqWe4-0005WG-QZ
+	for grub-devel@gnu.org; Tue, 10 Dec 2013 18:23:22 -0500
+Received: from gmmr1.centrum.cz ([46.255.225.252]:38488)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <psusi@ubuntu.com>) id 1VqT8H-0006eo-8O
-	for grub-devel@gnu.org; Tue, 10 Dec 2013 14:38:13 -0500
-X-Authority-Analysis: v=2.0 cv=dq5Z+ic4 c=1 sm=0 a=/DbS/tiKggfTkRRHPZEB4g==:17
-	a=h_Sp9wbh10QA:10 a=Sf1lQz6BAFEA:10 a=S1A5HrydsesA:10
-	a=Qsx_du5GiBkA:10 a=8nJEP1OIZ-IA:10 a=fxJcL_dCAAAA:8
-	a=KGjhK52YXX0A:10 a=tQUrN4PDdR4A:10 a=QfKxxUxMAAAA:8
-	a=40M9Jh3qkufbH6vqYp8A:9 a=wPNLvfGTeEIA:10 a=PoXAWLYL1hQA:10
-	a=/DbS/tiKggfTkRRHPZEB4g==:117
-X-Cloudmark-Score: 0
-X-Authenticated-User: 
-X-Originating-IP: 67.78.168.186
-Received: from [67.78.168.186] ([67.78.168.186:50340] helo=[10.1.1.236])
-	by cdptpa-oedge03.mail.rr.com (envelope-from <psusi@ubuntu.com>)
-	(ecelerity 2.2.3.46 r()) with ESMTP
-	id AD/C0-21884-4AD67A25; Tue, 10 Dec 2013 19:38:12 +0000
-Message-ID: <52A76DA3.1010807@ubuntu.com>
-Date: Tue, 10 Dec 2013 14:38:11 -0500
-From: Phillip Susi <psusi@ubuntu.com>
-User-Agent: Mozilla/5.0 (Windows NT 6.1;
+	(envelope-from <starous@volny.cz>) id 1VqWe4-0005Ve-FY
+	for grub-devel@gnu.org; Tue, 10 Dec 2013 18:23:16 -0500
+Received: from gm-as1.cent (unknown [10.32.3.102])
+	by gmmr1.centrum.cz (Postfix) with ESMTP id 3E6418081742
+	for <grub-devel@gnu.org>; Wed, 11 Dec 2013 00:23:11 +0100 (CET)
+Received: by gm-as1.cent (Postfix, from userid 65534)
+	id 37B2E18604E45; Wed, 11 Dec 2013 00:23:11 +0100 (CET)
+X-Original-From: starous@volny.cz
+X-Envelope-To: grub-devel@gnu.org
+X-Original-IP: 193.86.90.90
+Received: from [192.168.6.11] (unknown [193.86.90.90])
+	by gm-smtp2.centrum.cz (Postfix) with ESMTPX id B009BA4024
+	for <grub-devel@gnu.org>; Wed, 11 Dec 2013 00:23:09 +0100 (CET)
+Message-ID: <52A7A25C.3080807@volny.cz>
+Date: Wed, 11 Dec 2013 00:23:08 +0100
+From: =?windows-1252?Q?Ale=9A_Nesrsta?= <starous@volny.cz>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
 	rv:24.0) Gecko/20100101 Thunderbird/24.1.1
 MIME-Version: 1.0
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: grub mishandles corrupt/missing primary GPT
-References: <9DB3EF6D-6E26-4A9F-BB2D-07CCEF378D7A@colorremedies.com>	<52687CC7.4010605@gmail.com>
-	<52A5E1A1.3000103@ubuntu.com> <52A5E7A2.6060104@gmail.com>
-In-Reply-To: <52A5E7A2.6060104@gmail.com>
+Subject: Re: flash drive timing out,
+	can't boot vmlinuz/initrd (coreboot payload)
+References: <52A76D6C.6070608@gluglug.org.uk>
+In-Reply-To: <52A76D6C.6070608@gluglug.org.uk>
 X-Enigmail-Version: 1.6
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 75.180.132.120
+OpenPGP: id=9AEF08D1
+Content-Type: multipart/signed; micalg=pgp-sha256;
+	protocol="application/pgp-signature";
+	boundary="D3B9gielEewKkBEP0Rx1CLGgSN1dlhG0o"
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
+X-Received-From: 46.255.225.252
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -54,47 +53,106 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 10 Dec 2013 19:38:25 -0000
+X-List-Received-Date: Tue, 10 Dec 2013 23:23:32 -0000
 
------BEGIN PGP SIGNED MESSAGE-----
-Hash: SHA1
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+--D3B9gielEewKkBEP0Rx1CLGgSN1dlhG0o
+Content-Type: text/plain; charset=windows-1252
+Content-Transfer-Encoding: quoted-printable
 
-On 12/9/2013 10:54 AM, Vladimir '?-coder/phcoder' Serbinenko wrote:
-> Not true. I've checked: all configs not involving compressed fs or 
-> diskfilter fit in 31K.
+> Premise: me and phcoder think its a bad/slow USB drive.
+Of course, the USB device could be "bad" - I met some devices which have
+not good implementation of USB mass storage class (or SCSI) specification=
+=2E
+What is surprising, most of these devices were able to work correctly in
+Linux or Windows (at least for the first look) - and I was not able to
+find why. I expect there are many workarounds (or "quirks") in Linux or
+Windows drivers related to these situations.
 
-As I said, "trivial" configurations ;)
+But it could be also some mistake in GRUB USB controller/USBMS/SCSI
+modules - they are not perfect, unfortunately... :-(
 
-ext2 with no raid or lvm fits... btrfs or any combination of raid or
-lvm doesn't.
+=2E..
+> This changed nothing, so then this fix was attempted (after reverting
+> the patches above):
+> http://paste.debian.net/70174/
+>=20
+> After this change, USB booting worked successfully 3 times, but then
+> started failing again with these errors:
+> error: USB Mass Storage stalled
+I think it is not good idea to use Clear Feature HALT in another
+situations than specified in USB mass storage specification(s).
+It usually leads to definitive stall or some another unexpected behavior
+of whole USB device or similar wrong situations - according to my
+experiences/experiments.
+Thus, similar solutions should not be used generally, they should be
+used only if some specific device is detected (some known bad
+Vendors/Product IDs etc.).
 
-> We're speaking abut GPT, nothing to do with MBR embed area.
+>=20
+> Then this fix was attempted (after reverting the above):
+> http://paste.debian.net/70186/
+>=20
+> This also changed nothing.
+>=20
+>=20
+> What other approaches could be taken to resolve this issue?
+It is hard to say if the main reason of the problem is not known.
 
-You seemed to be concerned that increasing the size to deal with GPT
-properly would be bad for MBR setups.  MBR setups already have plenty
-of spare room in the vast majority of cases.
+Timeout should never occur - mostly it does not mean that the device is
+slow: timeout happens when something went wrong, usually when something
+unexpected was sent to the device or something expected was not read
+from device etc. - and, additionally, if timeout happens, the whole USB
+device very often goes to permanent frozen state (e.g. there is no
+answer to any command) and finally only reset of related USB port can
+help in such situation. (Note: It is not possible to perform port
+(device) reset in GRUB from "higher" level, e.g. from USBMS driver etc.
+Additionally, port reset possibly changes USB device address and
+identification in GRUB etc.)
 
-> My problem with that is that it increases complexity a lot in
-> currently simple code. And also I had experience with backup header
-> out of place due to disk reconfiguration and primary header
-> corrupted but still well enough to have valid partitions. I could
-> boot this system by using "gpt" linux option. With proposed changes
-> this system would become unbootable.
+One reason of bad behavior could be that the drive is not able to read
+longer block of data, e.g. more than one sector / 512 bytes in one SCSI
+read command etc.
 
-One very damaged configuration becomes unbootable, many other less
-damaged configurations become bootable.  Good trade in my book.
+Does the USB flash drive work normally in Linux/Windows on the same PC/po=
+rt?
+(E.g. on some older PCs I met problem of bad contacts on too often used
+USB connectors.)
 
+Did you try with GRUB any other flash drive with the same result?
+
+Which GRUB USB module driver is used - UHCI, OHCI or EHCI?
+In case you are using EHCI, did you try also UHCI/OHCI without EHCI
+loaded? And vice versa... - i.e., is it the same behavior of flash drive
+on both USB controllers (USB 1.1 / USB 2.0)?
+
+Which USB flash drive is it (USB ID, vendor and product name etc.)?
+Could you send output of following Linux command
+sudo lsusb -vvv
+when the problematic USB flash drive is connected?
+
+Additionally, I cannot easily found which USB controllers are inside
+Lenovo Thinkpad X60 - could you send also output of
+sudo lspci -vvv
+to know which exact USB controller(s) are installed in PC?
+
+BR,
+Ales
+
+
+--D3B9gielEewKkBEP0Rx1CLGgSN1dlhG0o
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
-Version: GnuPG v2.0.17 (MingW32)
+Version: GnuPG v2.0.22 (GNU/Linux)
 Comment: Using GnuPG with Thunderbird - http://www.enigmail.net/
 
-iQEcBAEBAgAGBQJSp22jAAoJEI5FoCIzSKrwxcEH/1Ban2YrF5XKC0qmywYnUjDc
-Bk29a/1KQTPEgX8L8gm9k6cmdIWis+bPCn2HLxNo738/9OmAlUK23Tt5mXgAfy3j
-6H+wZPl/NunNrYiWrVjql+sBgKyC69k6tGUwEXUeldyQRBfMWagJtbJGlZC7jmcq
-zPwjME+hys+JDXSIhSDLWT6+EpNpwha8e147vlDKJ9CFA83l8WVR1kB6RuIloUly
-iAPHavx33unqPc2vLghsajIj7MhGTzTKy0jDs1g8u1wZW3A2oJKMWAuz/FiCu1fL
-K1wHeR0Mi6QeEKeQkbaNotAgW6CXlWO6zLzhdF7SuQRBsTxLAp6/ymrthGUQECA=
-=tJLy
+iF4EAREIAAYFAlKnol0ACgkQT72HYprvCNFwoQD9FZTRCpCcduH5xGRVF4RSzWpY
+6juSa3D/4i2PW8UMEYsA/Rpgl3lYQqo4WiYIHwAPF3Ngdw2RwbK+qCRXcWshHvmX
+=iSyt
 -----END PGP SIGNATURE-----
+
+--D3B9gielEewKkBEP0Rx1CLGgSN1dlhG0o--
 
