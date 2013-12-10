@@ -1,56 +1,44 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VqOme-0006Pw-6n
-	for mharc-grub-devel@gnu.org; Tue, 10 Dec 2013 09:59:36 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:54544)
+	id 1VqPHm-0001EZ-Gt
+	for mharc-grub-devel@gnu.org; Tue, 10 Dec 2013 10:31:46 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:34828)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1VqOmX-0006DX-QE
-	for grub-devel@gnu.org; Tue, 10 Dec 2013 09:59:34 -0500
+	(envelope-from <phcoder@gmail.com>) id 1VqPHj-0001E7-Mc
+	for grub-devel@gnu.org; Tue, 10 Dec 2013 10:31:45 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1VqOmT-0006O8-1E
-	for grub-devel@gnu.org; Tue, 10 Dec 2013 09:59:29 -0500
-Received: from mail-qe0-f52.google.com ([209.85.128.52]:42357)
+	(envelope-from <phcoder@gmail.com>) id 1VqPHd-0007x0-9W
+	for grub-devel@gnu.org; Tue, 10 Dec 2013 10:31:43 -0500
+Received: from mail-wi0-x234.google.com ([2a00:1450:400c:c05::234]:33433)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1VqOmS-0006O4-TO
-	for grub-devel@gnu.org; Tue, 10 Dec 2013 09:59:24 -0500
-Received: by mail-qe0-f52.google.com with SMTP id ne12so4080071qeb.39
-	for <grub-devel@gnu.org>; Tue, 10 Dec 2013 06:59:24 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20130820;
-	h=x-gm-message-state:date:from:to:subject:message-id:references
-	:mime-version:content-type:content-disposition
-	:content-transfer-encoding:in-reply-to:user-agent;
-	bh=hVt7LrIerh0nv8/GpTG260Hn4yB+c4BVSpORqB7W28g=;
-	b=FdDtx0r8vgiPtBjB+1Y0x2qH/53u95Km4cJ/vTTNw0k09wBnd5RVtJmrb61OrsGikP
-	5oXIBW43o6ts2gKTWGhbCUcoeoV4sA/8fFqzuyxcgC3nyBVJbTVTvrvxiWUmsb89YLkG
-	k6SGvM9r9juYYbiHgmVujjUmnrsY5FJ85Ypul9P93ao+451VZl+owqu5agwOnXGyoQzR
-	tkpPRT55OAXzswArITi/RLFJnFUQRH70u86Fc9lpz0hF7jToQlsP97oXT72ckj+d79tR
-	hSzyI7+ySOP1IwDzYF444YSv6Qurh5AUhh74m826FIvpMP8jDH4XLhG/S/K+vEYl+FkS
-	76fg==
-X-Gm-Message-State: ALoCoQmVwLVOjsfYpxUcgveer/i7ZHo88rOaoNj4npW3nDfvqZ5qNsYAbnBh7dEChXCkWz3tqNG0
-X-Received: by 10.49.94.212 with SMTP id de20mr52013881qeb.51.1386687564291;
-	Tue, 10 Dec 2013 06:59:24 -0800 (PST)
-Received: from rocoto.smurfnet.nu ([2001:4b98:dc0:41:216:3eff:fea7:75f3])
-	by mx.google.com with ESMTPSA id o5sm42068903qeg.2.2013.12.10.06.59.22
-	for <grub-devel@gnu.org>
-	(version=TLSv1.2 cipher=RC4-SHA bits=128/128);
-	Tue, 10 Dec 2013 06:59:23 -0800 (PST)
-Date: Tue, 10 Dec 2013 15:59:40 +0100
-From: Leif Lindholm <leif.lindholm@linaro.org>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: kern/efi/mm.c - MAX_USABLE_ADDRESS
-Message-ID: <20131210145940.GF22356@rocoto.smurfnet.nu>
-References: <20131209173036.GK24997@rocoto.smurfnet.nu>
-	<52A61537.7030407@gmail.com>
-	<20131209211720.GA22356@rocoto.smurfnet.nu>
+	(envelope-from <phcoder@gmail.com>) id 1VqPHc-0007vz-VI
+	for grub-devel@gnu.org; Tue, 10 Dec 2013 10:31:37 -0500
+Received: by mail-wi0-f180.google.com with SMTP id hn9so5515143wib.7
+	for <grub-devel@gnu.org>; Tue, 10 Dec 2013 07:31:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type; bh=FdQxVK7o/XDmsM/0i8hYGKwoeMwA7+NLKR4W2BZqoXs=;
+	b=w9tS3/NvI0WyYmV5d0ETFF6uAeEDUuoEMdDsZQk5GBLUDxd2f5DRF0x1DTxd1T+zM2
+	y3xb0ylXuvn4JXugm2jDScvcFjXf2+wL7jY9uOixuHxt1KDvD2qENbH6KrmfJuvIRr0b
+	BwZj2ureE/XQ7hUq41sv6fhu0cx2CGVRRAxo9K7t4k0TGd32Wr0bb2hwILSFbJs8y1eA
+	Mw6bjsITaRd8gho5lumdNLbnsagtQIkQL8cn5FnDXTcJOOmCEL4wwfxTvl5QyOytdQih
+	3xqm43fyYzr9aOZumcGLkOa/C8Oa4EgCgL8S6jU3QGsqZ8OIXCne+0C5797Wgig+Y0nn
+	1xfA==
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="3MwIy2ne0vdjdPXF"
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20131209211720.GA22356@rocoto.smurfnet.nu>
-User-Agent: Mutt/1.5.21 (2010-09-15)
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-	[fuzzy]
-X-Received-From: 209.85.128.52
+X-Received: by 10.195.12.75 with SMTP id eo11mr62483wjd.92.1386689495624; Tue,
+	10 Dec 2013 07:31:35 -0800 (PST)
+Received: by 10.180.39.193 with HTTP; Tue, 10 Dec 2013 07:31:35 -0800 (PST)
+Received: by 10.180.39.193 with HTTP; Tue, 10 Dec 2013 07:31:35 -0800 (PST)
+In-Reply-To: <ee9f355f5a68ddee2854b42d7373378f.squirrel@ashoka.iitp.ac.in>
+References: <ee9f355f5a68ddee2854b42d7373378f.squirrel@ashoka.iitp.ac.in>
+Date: Tue, 10 Dec 2013 16:31:35 +0100
+Message-ID: <CAEaD8JNwh0dCcxtVaCTkkcyysi92uk81Rdyyqb7jHHbL6cv1VQ@mail.gmail.com>
+Subject: Re: Using librsvg for adding svg support
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: multipart/alternative; boundary=047d7bfcec5cccf17804ed2fce09
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2a00:1450:400c:c05::234
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -63,166 +51,100 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 10 Dec 2013 14:59:34 -0000
+X-List-Received-Date: Tue, 10 Dec 2013 15:31:45 -0000
 
+--047d7bfcec5cccf17804ed2fce09
+Content-Type: text/plain; charset=ISO-8859-1
 
---3MwIy2ne0vdjdPXF
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
+No floats or doubles are present in GRUB. Half of our platforms have no
+standard fp unit. Other half don't enable it on boot. msoft-float would
+pull in too many libraries. The only possibility is to have some fixed
+point type instead. Since C has no operator overload this would require
+either heavy preparse or librsvg rewrite. Both are too expensive in
+maintenance cost for almost no benefit. Using C++ for some modules is
+possible if relevant libraries can be used in sane cross-platform way
+outside of kernel. This can depend heavily on how platform independent
+libstdc++ is. Given trouble we got from libgcc I'm reluctant linking eith
+another library. Idk if C++ can be used without libstdc++
+On Dec 10, 2013 3:38 PM, "Ashutosh Agarwal" <ashutosh.ee12@iitp.ac.in>
+wrote:
 
-On Mon, Dec 09, 2013 at 10:17:20PM +0100, Leif Lindholm wrote:
-> On Mon, Dec 09, 2013 at 08:08:39PM +0100, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
-> > > A simple fix would be to just stack the ifdefs, but a better one might
-> > > be to move the define to one of <cpu/efi/memory.h> (which is currently
-> > > a dummy for all platforms, simply including <efi/memory.h>) or types.h.
-> > > 
-> > cpu/efi/memory.h is a possibility. cpu/types.h isn't because it's, at
-> > least partially, EFI limitation (due to EFI bugs), not CPU.
-> 
-> Ah, ok - that makes sense then.
+>
+> I am a student and I wish to contribute. Reading through the tasks list on
+> savannah.gnu.org I found this thread of my interest - task #11047: Support
+> SVG.
+>
+> I suggest using librsvg, created and used by Gnome.org. It is licensed
+> under GNU GPL v2+ as stated on the documentations page.
+>
+> I seek guidance for starting the actual implementation work and coding. I
+> am comfortable with C and have cloned the repos.
+>
+> Here are the references to librsvg for your perusal.
+> https://wiki.gnome.org/Projects/LibRsvg
+> https://developer.gnome.org/rsvg/2.40/
+>
+>
+> Radsaggi
+> (Ashutosh Agarwal)
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
-How about the attached?
+--047d7bfcec5cccf17804ed2fce09
+Content-Type: text/html; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
 
-Compile tested for arm/arm64/i386/x86_64, runtime tested on arm64.
+<p>No floats or doubles are present in GRUB. Half of our platforms have no =
+standard fp unit. Other half don&#39;t enable it on boot. msoft-float would=
+ pull in too many libraries. The only possibility is to have some fixed poi=
+nt type instead. Since C has no operator overload this would require either=
+ heavy preparse or librsvg rewrite. Both are too expensive in maintenance c=
+ost for almost no benefit. Using C++ for some modules is possible if releva=
+nt libraries can be used in sane cross-platform way outside of kernel. This=
+ can depend heavily on how platform independent libstdc++ is. Given trouble=
+ we got from libgcc I&#39;m reluctant linking eith another library. Idk if =
+C++ can be used without libstdc++</p>
 
-/
-    Leif
+<div class=3D"gmail_quote">On Dec 10, 2013 3:38 PM, &quot;Ashutosh Agarwal&=
+quot; &lt;<a href=3D"mailto:ashutosh.ee12@iitp.ac.in">ashutosh.ee12@iitp.ac=
+.in</a>&gt; wrote:<br type=3D"attribution"><blockquote class=3D"gmail_quote=
+" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">
+<br>
+I am a student and I wish to contribute. Reading through the tasks list on<=
+br>
+<a href=3D"http://savannah.gnu.org" target=3D"_blank">savannah.gnu.org</a> =
+I found this thread of my interest - task #11047: Support<br>
+SVG.<br>
+<br>
+I suggest using librsvg, created and used by Gnome.org. It is licensed<br>
+under GNU GPL v2+ as stated on the documentations page.<br>
+<br>
+I seek guidance for starting the actual implementation work and coding. I<b=
+r>
+am comfortable with C and have cloned the repos.<br>
+<br>
+Here are the references to librsvg for your perusal.<br>
+<a href=3D"https://wiki.gnome.org/Projects/LibRsvg" target=3D"_blank">https=
+://wiki.gnome.org/Projects/LibRsvg</a><br>
+<a href=3D"https://developer.gnome.org/rsvg/2.40/" target=3D"_blank">https:=
+//developer.gnome.org/rsvg/2.40/</a><br>
+<br>
+<br>
+Radsaggi<br>
+(Ashutosh Agarwal)<br>
+<br>
+<br>
+_______________________________________________<br>
+Grub-devel mailing list<br>
+<a href=3D"mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br>
+<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" target=3D"_bl=
+ank">https://lists.gnu.org/mailman/listinfo/grub-devel</a><br>
+</blockquote></div>
 
---3MwIy2ne0vdjdPXF
-Content-Type: text/x-diff; charset=us-ascii
-Content-Disposition: attachment; filename="0001-efi-mm-make-MAX_USABLE_ADDRESS-platform-specific.patch"
-
-From 85e5e8576e944c2c7fb5d910f1b739e37f90d9ec Mon Sep 17 00:00:00 2001
-From: Leif Lindholm <leif.lindholm@linaro.org>
-Date: Tue, 10 Dec 2013 12:24:57 +0000
-Subject: [PATCH] efi: mm: make MAX_USABLE_ADDRESS platform-specific
-
----
- ChangeLog                        |    5 +++++
- grub-core/kern/efi/mm.c          |   12 ++++--------
- include/grub/arm/efi/memory.h    |    5 +++++
- include/grub/arm64/efi/memory.h  |    5 +++++
- include/grub/i386/efi/memory.h   |    5 +++++
- include/grub/ia64/efi/memory.h   |    5 +++++
- include/grub/x86_64/efi/memory.h |    9 +++++++++
- 7 files changed, 38 insertions(+), 8 deletions(-)
-
-diff --git a/ChangeLog b/ChangeLog
-index aa4c05c..fef366a 100644
---- a/ChangeLog
-+++ b/ChangeLog
-@@ -1,3 +1,8 @@
-+2013-12-10  Leif Lindholm <leif.lindholm@linaro.org>
-+
-+	* make MAX_USABLE_ADDRESS platform-specific
-+	* grub-core/kern/efi/mm.c: add Vladimir's new BYTES_TO_PAGES_DOWN macro.
-+
- 2013-12-09  Jon McCune <jonmccune@google.com>
- 
- 	* Add --no-rs-codes flag to optionally disable reed-solomon codes
-diff --git a/grub-core/kern/efi/mm.c b/grub-core/kern/efi/mm.c
-index 6e9dace..3ba69f8 100644
---- a/grub-core/kern/efi/mm.c
-+++ b/grub-core/kern/efi/mm.c
-@@ -21,6 +21,7 @@
- #include <grub/mm.h>
- #include <grub/efi/api.h>
- #include <grub/efi/efi.h>
-+#include <grub/cpu/efi/memory.h>
- 
- #if defined (__i386__) || defined (__x86_64__)
- #include <grub/pci.h>
-@@ -30,14 +31,9 @@
-   ((grub_efi_memory_descriptor_t *) ((char *) (desc) + (size)))
- 
- #define BYTES_TO_PAGES(bytes)	(((bytes) + 0xfff) >> 12)
-+#define BYTES_TO_PAGES_DOWN(bytes)	((bytes) >> 12)
- #define PAGES_TO_BYTES(pages)	((pages) << 12)
- 
--#if defined (__code_model_large__) || !defined (__x86_64__)
--#define MAX_USABLE_ADDRESS 0xffffffff
--#else
--#define MAX_USABLE_ADDRESS 0x7fffffff
--#endif
--
- /* The size of a memory map obtained from the firmware. This must be
-    a multiplier of 4KB.  */
- #define MEMORY_MAP_SIZE	0x3000
-@@ -343,9 +339,9 @@ filter_memory_map (grub_efi_memory_descriptor_t *memory_map,
- #if 1
- 	  if (BYTES_TO_PAGES (filtered_desc->physical_start)
- 	      + filtered_desc->num_pages
--	      > BYTES_TO_PAGES (MAX_USABLE_ADDRESS+1LL))
-+	      > BYTES_TO_PAGES_DOWN (MAX_USABLE_ADDRESS))
- 	    filtered_desc->num_pages
--	      = (BYTES_TO_PAGES (MAX_USABLE_ADDRESS+1LL)
-+	      = (BYTES_TO_PAGES_DOWN (MAX_USABLE_ADDRESS)
- 		 - BYTES_TO_PAGES (filtered_desc->physical_start));
- #endif
- 
-diff --git a/include/grub/arm/efi/memory.h b/include/grub/arm/efi/memory.h
-index c9a61bb..1968b3b 100644
---- a/include/grub/arm/efi/memory.h
-+++ b/include/grub/arm/efi/memory.h
-@@ -1 +1,6 @@
-+#ifndef GRUB_MEMORY_CPU_HEADER
- #include <grub/efi/memory.h>
-+
-+#define MAX_USABLE_ADDRESS 0xffffffff
-+
-+#endif /* ! GRUB_MEMORY_CPU_HEADER */
-diff --git a/include/grub/arm64/efi/memory.h b/include/grub/arm64/efi/memory.h
-index c9a61bb..8340083 100644
---- a/include/grub/arm64/efi/memory.h
-+++ b/include/grub/arm64/efi/memory.h
-@@ -1 +1,6 @@
-+#ifndef GRUB_MEMORY_CPU_HEADER
- #include <grub/efi/memory.h>
-+
-+#define MAX_USABLE_ADDRESS 0xffffffffffffULL
-+
-+#endif /* ! GRUB_MEMORY_CPU_HEADER */
-diff --git a/include/grub/i386/efi/memory.h b/include/grub/i386/efi/memory.h
-index c9a61bb..1968b3b 100644
---- a/include/grub/i386/efi/memory.h
-+++ b/include/grub/i386/efi/memory.h
-@@ -1 +1,6 @@
-+#ifndef GRUB_MEMORY_CPU_HEADER
- #include <grub/efi/memory.h>
-+
-+#define MAX_USABLE_ADDRESS 0xffffffff
-+
-+#endif /* ! GRUB_MEMORY_CPU_HEADER */
-diff --git a/include/grub/ia64/efi/memory.h b/include/grub/ia64/efi/memory.h
-index c9a61bb..1968b3b 100644
---- a/include/grub/ia64/efi/memory.h
-+++ b/include/grub/ia64/efi/memory.h
-@@ -1 +1,6 @@
-+#ifndef GRUB_MEMORY_CPU_HEADER
- #include <grub/efi/memory.h>
-+
-+#define MAX_USABLE_ADDRESS 0xffffffff
-+
-+#endif /* ! GRUB_MEMORY_CPU_HEADER */
-diff --git a/include/grub/x86_64/efi/memory.h b/include/grub/x86_64/efi/memory.h
-index c9a61bb..ed1e640 100644
---- a/include/grub/x86_64/efi/memory.h
-+++ b/include/grub/x86_64/efi/memory.h
-@@ -1 +1,10 @@
-+#ifndef GRUB_MEMORY_CPU_HEADER
- #include <grub/efi/memory.h>
-+
-+#if defined (__code_model_large__)
-+#define MAX_USABLE_ADDRESS 0xffffffff
-+#else
-+#define MAX_USABLE_ADDRESS 0x7fffffff
-+#endif
-+
-+#endif /* ! GRUB_MEMORY_CPU_HEADER */
--- 
-1.7.10.4
-
-
---3MwIy2ne0vdjdPXF--
+--047d7bfcec5cccf17804ed2fce09--
 
