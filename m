@@ -1,53 +1,52 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VqKrh-00015C-Fj
-	for mharc-grub-devel@gnu.org; Tue, 10 Dec 2013 05:48:33 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:55563)
+	id 1VqKvw-0002GO-QF
+	for mharc-grub-devel@gnu.org; Tue, 10 Dec 2013 05:52:56 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:56503)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1VqKrX-00014p-SO
-	for grub-devel@gnu.org; Tue, 10 Dec 2013 05:48:32 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1VqKvg-0002Dm-AH
+	for grub-devel@gnu.org; Tue, 10 Dec 2013 05:52:55 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1VqKrP-0007mB-FL
-	for grub-devel@gnu.org; Tue, 10 Dec 2013 05:48:23 -0500
-Received: from mail-la0-x231.google.com ([2a00:1450:4010:c03::231]:40365)
+	(envelope-from <arvidjaar@gmail.com>) id 1VqKvV-0000Ne-HA
+	for grub-devel@gnu.org; Tue, 10 Dec 2013 05:52:40 -0500
+Received: from mail-la0-x22a.google.com ([2a00:1450:4010:c03::22a]:34163)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1VqKrP-0007m6-77
-	for grub-devel@gnu.org; Tue, 10 Dec 2013 05:48:15 -0500
-Received: by mail-la0-f49.google.com with SMTP id er20so2477534lab.22
-	for <grub-devel@gnu.org>; Tue, 10 Dec 2013 02:48:14 -0800 (PST)
+	(envelope-from <arvidjaar@gmail.com>) id 1VqKvV-0000Na-9R
+	for grub-devel@gnu.org; Tue, 10 Dec 2013 05:52:29 -0500
+Received: by mail-la0-f42.google.com with SMTP id ec20so2556412lab.29
+	for <grub-devel@gnu.org>; Tue, 10 Dec 2013 02:52:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=date:from:to:subject:message-id:in-reply-to:references:mime-version
-	:content-type; bh=UIGoS/w2rbnu0z5u4naXGTZwp7Oo8uXUDpIBnOhTVj4=;
-	b=b2Wyz4VUvItV/P/OJmGR6mn2B29IsKHboC8P8ccvN7bXb25flMBFeZFGRAMn21qDiR
-	Ey8Rw7L2Oi9canBmpJD/uwhAb63nfRIV6wZwaSeq2Nvn2/KkqUSf44Ot91mj1ubgn1TT
-	tCqOJq0udykA5PkCpaauT/N62K8oZ8WLzJa8BpwaP3V4rlOMTK6NuislaBMcQYx9qI8o
-	QyJWyrlEvyApiY2jcl0Rn0kj5hFYhdq7MkJigB1ctkuO9+ej+42cLffTC0G7jzFGyS9R
-	gcS2gY5z6gaZsCkTDJ/V+CEgvdYvlZqe/6vQ6ciHYmZFYb1WuQx1c/cKp737p3wKvxve
-	4hYQ==
-X-Received: by 10.152.203.168 with SMTP id kr8mr4871372lac.44.1386672494080;
-	Tue, 10 Dec 2013 02:48:14 -0800 (PST)
+	:content-type; bh=jGLH+dkS5DL1uEx4P4TRI7+zDoTbUfeIjo90RQH4qS8=;
+	b=nO4t3yTWRKTRXA7SiSUzv2k835P768+BgxiZMibLsPcMaqTaGjC8j2MdIjohJc/Mwc
+	dIqIUwrlsaZvkokxCfHvOgVzH76bnvn2p7zgT3IK5feRizAFZWd38Vv+tR/ha94x+r7S
+	3mr9rhpIQoRQgYePaaKCVCTpWvpgB2acO58PWZ+cXpxJKwsN8PibpEJFwul67Uc1SJ/E
+	25XlQqiyulV3f/JiUjdU4lS0I0Z1bBI5fW/Q2fNK33zRWGgtIjToqlfVQaq7AhbcCc3e
+	0h5tg5KrUJygjw4ApzlRgREQiFTnmovPtSnvql8F1KemvcMo8dKNEyhdQkOe/pdGj/m0
+	GazA==
+X-Received: by 10.152.28.230 with SMTP id e6mr7733698lah.3.1386672747922;
+	Tue, 10 Dec 2013 02:52:27 -0800 (PST)
 Received: from opensuse.site (ppp91-76-134-134.pppoe.mtu-net.ru.
 	[91.76.134.134])
-	by mx.google.com with ESMTPSA id xl4sm20926605lac.9.2013.12.10.02.48.12
+	by mx.google.com with ESMTPSA id e10sm20953993laa.6.2013.12.10.02.52.26
 	for <grub-devel@gnu.org> (version=SSLv3 cipher=RC4-SHA bits=128/128);
-	Tue, 10 Dec 2013 02:48:13 -0800 (PST)
-Date: Tue, 10 Dec 2013 14:48:11 +0400
+	Tue, 10 Dec 2013 02:52:27 -0800 (PST)
+Date: Tue, 10 Dec 2013 14:52:25 +0400
 From: Andrey Borzenkov <arvidjaar@gmail.com>
 To: grub-devel@gnu.org
-Subject: Re: [PATCH] improve formatting and content of target list in
-	grub-probe help
-Message-ID: <20131210144811.64fe7def@opensuse.site>
-In-Reply-To: <52A6CC2B.40109@gmail.com>
-References: <1386422824-20342-1-git-send-email-arvidjaar@gmail.com>
-	<52A6585A.3060608@gmail.com>
-	<20131210094852.39fd9b39@opensuse.site> <52A6CC2B.40109@gmail.com>
+Subject: Re: [PATCH] sort target list in grub-mkimage help output to make it
+	easier to read
+Message-ID: <20131210145225.2f78631a@opensuse.site>
+In-Reply-To: <52A65723.3020107@gmail.com>
+References: <1386422873-20547-1-git-send-email-arvidjaar@gmail.com>
+	<52A65723.3020107@gmail.com>
 X-Mailer: Claws Mail 3.9.2 (GTK+ 2.24.18; x86_64-suse-linux-gnu)
 Mime-Version: 1.0
 Content-Type: multipart/signed; micalg=PGP-SHA1;
-	boundary="Sig_/VetcZ5T0L81n2rxj8GUClCC";
+	boundary="Sig_/CT_f=zbKJKOeK1SG8xOiZc.";
 	protocol="application/pgp-signature"
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4010:c03::231
+X-Received-From: 2a00:1450:4010:c03::22a
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -60,47 +59,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 10 Dec 2013 10:48:32 -0000
+X-List-Received-Date: Tue, 10 Dec 2013 10:52:56 -0000
 
---Sig_/VetcZ5T0L81n2rxj8GUClCC
+--Sig_/CT_f=zbKJKOeK1SG8xOiZc.
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-=D0=92 Tue, 10 Dec 2013 09:09:15 +0100
+=D0=92 Tue, 10 Dec 2013 00:49:55 +0100
 Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com> =D0=BF=D0=B8=
 =D1=88=D0=B5=D1=82:
 
-> On 10.12.2013 06:48, Andrey Borzenkov wrote:
-> > =D0=92 Tue, 10 Dec 2013 00:55:06 +0100
-> > Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com> =D0=BF=
-=D0=B8=D1=88=D0=B5=D1=82:
-> >=20
-> >> On 07.12.2013 14:27, Andrey Borzenkov wrote:
-> >>> +	  ret =3D xasprintf ("%s\n%s %s [default=3D%s]", _("print TARGET"),
-> >> where does "print" come from?h
-> >>
-> >=20
-> > You mean "print" as in "print TARGET" or as in `targets[print]'?
-> >=20
-> >=20
-> I mean former
+> What about similar architectures with dissimilar name? Like i386-efi and
+> x86_64-efi ? And do we really want arm to come first with most common
+> platforms ending somewhere in the middle?
 
-The original help was "print filesystem module, GRUB drive ..." but it
-was too long. As it is mostly internal tool, intention was to provide
-reference for possible values for --target (I personally do not
-remember them all) rather than explaining what they are.
+My use case is - when I get error from grub-mkimage about invalid
+parameter, sorted list allows me to quickly check whether entered
+parameter was correct or not. In which cases are listing i386-efi
+together with x86_64-efi or ordering list according to "platform
+commonality" useful? Just asking if I miss something obvious?
 
---Sig_/VetcZ5T0L81n2rxj8GUClCC
+--Sig_/CT_f=zbKJKOeK1SG8xOiZc.
 Content-Type: application/pgp-signature; name=signature.asc
 Content-Disposition: attachment; filename=signature.asc
 
 -----BEGIN PGP SIGNATURE-----
 Version: GnuPG v2.0.19 (GNU/Linux)
 
-iEYEARECAAYFAlKm8WsACgkQR6LMutpd94w5jwCfb7ubjauwhPU+xdqSpiq6RhM0
-Q2AAoJxAg4q21ATyX8MijkaYxbxz3HMQ
-=EcK+
+iEYEARECAAYFAlKm8mkACgkQR6LMutpd94yrgQCcDP74oxbG8+ZycZ2rKqgg20gD
+H+YAoMo0ApzFIxNlSsK548lspxXJfum1
+=BAUc
 -----END PGP SIGNATURE-----
 
---Sig_/VetcZ5T0L81n2rxj8GUClCC--
+--Sig_/CT_f=zbKJKOeK1SG8xOiZc.--
 
