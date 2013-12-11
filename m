@@ -1,46 +1,59 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VqWeM-0002vv-37
-	for mharc-grub-devel@gnu.org; Tue, 10 Dec 2013 18:23:34 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:58510)
+	id 1VqeSF-0003e8-3g
+	for mharc-grub-devel@gnu.org; Wed, 11 Dec 2013 02:43:35 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:41964)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <starous@volny.cz>) id 1VqWeA-0002oE-Qq
-	for grub-devel@gnu.org; Tue, 10 Dec 2013 18:23:32 -0500
+	(envelope-from <Christian.melki@saabgroup.com>) id 1VqeS6-0003cy-IG
+	for grub-devel@gnu.org; Wed, 11 Dec 2013 02:43:32 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <starous@volny.cz>) id 1VqWe4-0005WG-QZ
-	for grub-devel@gnu.org; Tue, 10 Dec 2013 18:23:22 -0500
-Received: from gmmr1.centrum.cz ([46.255.225.252]:38488)
+	(envelope-from <Christian.melki@saabgroup.com>) id 1VqeRz-0002uw-TY
+	for grub-devel@gnu.org; Wed, 11 Dec 2013 02:43:26 -0500
+Received: from weald.air.saab.se ([136.163.212.3]:57486)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <starous@volny.cz>) id 1VqWe4-0005Ve-FY
-	for grub-devel@gnu.org; Tue, 10 Dec 2013 18:23:16 -0500
-Received: from gm-as1.cent (unknown [10.32.3.102])
-	by gmmr1.centrum.cz (Postfix) with ESMTP id 3E6418081742
-	for <grub-devel@gnu.org>; Wed, 11 Dec 2013 00:23:11 +0100 (CET)
-Received: by gm-as1.cent (Postfix, from userid 65534)
-	id 37B2E18604E45; Wed, 11 Dec 2013 00:23:11 +0100 (CET)
-X-Original-From: starous@volny.cz
-X-Envelope-To: grub-devel@gnu.org
-X-Original-IP: 193.86.90.90
-Received: from [192.168.6.11] (unknown [193.86.90.90])
-	by gm-smtp2.centrum.cz (Postfix) with ESMTPX id B009BA4024
-	for <grub-devel@gnu.org>; Wed, 11 Dec 2013 00:23:09 +0100 (CET)
-Message-ID: <52A7A25C.3080807@volny.cz>
-Date: Wed, 11 Dec 2013 00:23:08 +0100
-From: =?windows-1252?Q?Ale=9A_Nesrsta?= <starous@volny.cz>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:24.0) Gecko/20100101 Thunderbird/24.1.1
-MIME-Version: 1.0
+	(envelope-from <Christian.melki@saabgroup.com>) id 1VqeRz-0002uF-JG
+	for grub-devel@gnu.org; Wed, 11 Dec 2013 02:43:19 -0500
+Received: from mailhub1.air.saab.se ([136.163.213.4])
+	by weald.air.saab.se (8.14.4/8.14.4) with ESMTP id rBB7h8nm016628
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=NO)
+	for <grub-devel@gnu.org>; Wed, 11 Dec 2013 08:43:08 +0100
+Received: from corpappl741.corp.saab.se ([136.163.101.16])
+	by mailhub1.air.saab.se (8.13.8/8.13.8) with ESMTP id rBB7h1Hr030754
+	for <grub-devel@gnu.org>; Wed, 11 Dec 2013 08:43:01 +0100
+Received: from CORPAPPL747.corp.saab.se ([169.254.4.13]) by
+	corpappl741.corp.saab.se ([136.163.101.16]) with mapi id 14.03.0158.001;
+	Wed, 11 Dec 2013 08:43:01 +0100
+From: "Melki Christian (consultant)" <Christian.melki@saabgroup.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: flash drive timing out,
-	can't boot vmlinuz/initrd (coreboot payload)
+Subject: RE: flash drive timing out, can't boot vmlinuz/initrd (coreboot
+	payload)
+Thread-Topic: flash drive timing out, can't boot vmlinuz/initrd (coreboot
+	payload)
+Thread-Index: AQHO9d9TeNMvCXm5r0St21X99B9yKZpOmb2Q
+Date: Wed, 11 Dec 2013 07:43:00 +0000
+Message-ID: <BBCDB0B9B472124D9EED8CB900AA04CA1F95CEF3@corpappl747.corp.saab.se>
 References: <52A76D6C.6070608@gluglug.org.uk>
 In-Reply-To: <52A76D6C.6070608@gluglug.org.uk>
-X-Enigmail-Version: 1.6
-OpenPGP: id=9AEF08D1
-Content-Type: multipart/signed; micalg=pgp-sha256;
-	protocol="application/pgp-signature";
-	boundary="D3B9gielEewKkBEP0Rx1CLGgSN1dlhG0o"
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+x-originating-ip: [139.58.76.39]
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+X-Saab-MailScanner-Information: Please contact the ISP for more information
+X-Saab-MailScanner-ID: rBB7h1Hr030754
+X-Saab-MailScanner: Found to be clean
+X-Saab-MailScanner-SpamCheck: not spam (whitelisted),
+	SpamAssassin (not cached, score=2.593, required 5, BAYES_50 0.80,
+	PB_NE_FROMS 1.00, RDNS_NONE 0.79)
+X-Saab-MailScanner-From: christian.melki@saabgroup.com
+X-Saab-MailScanner-Watermark: 1387352582.35787@mI4MMHJ+MWhm/D4LdHvaDw
+X-Greylist: Sender IP whitelisted, not delayed by milter-greylist-4.2.7
+	(weald.air.saab.se [136.163.212.3]);
+	Wed, 11 Dec 2013 08:43:08 +0100 (CET)
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
-X-Received-From: 46.255.225.252
+X-Received-From: 136.163.212.3
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -53,26 +66,46 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 10 Dec 2013 23:23:32 -0000
+X-List-Received-Date: Wed, 11 Dec 2013 07:43:32 -0000
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---D3B9gielEewKkBEP0Rx1CLGgSN1dlhG0o
-Content-Type: text/plain; charset=windows-1252
-Content-Transfer-Encoding: quoted-printable
+I think you should plug a USB snooper and look at the flow.
+This is initial stuff, so it shouldn't be that much data to look at.
 
+Also, dump the device descriptors using linux (lsusb) for example.
+It should help with quirk-searching.
+
+> I am trying to boot a USB flash drive in GRUB2, when used as a payload
+> for coreboot.
+> This is on a Lenovo Thinkpad X60.
+>=20
+> I am using this config to boot from a Trisquel live USB (the config in
+> correct; it has worked on occasion):
+> menuentry 'Boot Trisquel USB' {
+>      linux (usb0)/casper/vmlinuz boot=3Dcasper noprompt noeject idle=3Dha=
+lt
+>      initrd (usb0)/casper/initrd
+> }
+>=20
+> Sometimes, the linux line fails, and I am taken back to grub menu.
+> Other times, the linux line works, but the initrd line fails (in this
+> case, it boots the kernel but it panics)
+> Sometimes both lines work, and I am able to boot into a Trisquel live
+> usb sucessfully - very rarely.
+> Regardless, when one of the 2 above is true (either vmlinuz and/or
+> initrd fails to load), I get this message:
+> error: USB Mass Storage request failed
+>=20
 > Premise: me and phcoder think its a bad/slow USB drive.
-Of course, the USB device could be "bad" - I met some devices which have
-not good implementation of USB mass storage class (or SCSI) specification=
-=2E
-What is surprising, most of these devices were able to work correctly in
-Linux or Windows (at least for the first look) - and I was not able to
-find why. I expect there are many workarounds (or "quirks") in Linux or
-Windows drivers related to these situations.
-
-But it could be also some mistake in GRUB USB controller/USBMS/SCSI
-modules - they are not perfect, unfortunately... :-(
-
-=2E..
+>=20
+> Here are the attempted fixes (reposted so that they never expire):
+> http://paste.debian.net/70166/
+> After this, I got the message:
+> error: USB Mass Storage request failed (USB Error 7).
+>=20
+> Then I tried this (reposted to never expire):
+> http://paste.debian.net/70171/
+> (increase timeout from 1 second to 10 seconds)
+>=20
 > This changed nothing, so then this fix was attempted (after reverting
 > the patches above):
 > http://paste.debian.net/70174/
@@ -80,15 +113,6 @@ modules - they are not perfect, unfortunately... :-(
 > After this change, USB booting worked successfully 3 times, but then
 > started failing again with these errors:
 > error: USB Mass Storage stalled
-I think it is not good idea to use Clear Feature HALT in another
-situations than specified in USB mass storage specification(s).
-It usually leads to definitive stall or some another unexpected behavior
-of whole USB device or similar wrong situations - according to my
-experiences/experiments.
-Thus, similar solutions should not be used generally, they should be
-used only if some specific device is detected (some known bad
-Vendors/Product IDs etc.).
-
 >=20
 > Then this fix was attempted (after reverting the above):
 > http://paste.debian.net/70186/
@@ -97,62 +121,10 @@ Vendors/Product IDs etc.).
 >=20
 >=20
 > What other approaches could be taken to resolve this issue?
-It is hard to say if the main reason of the problem is not known.
-
-Timeout should never occur - mostly it does not mean that the device is
-slow: timeout happens when something went wrong, usually when something
-unexpected was sent to the device or something expected was not read
-from device etc. - and, additionally, if timeout happens, the whole USB
-device very often goes to permanent frozen state (e.g. there is no
-answer to any command) and finally only reset of related USB port can
-help in such situation. (Note: It is not possible to perform port
-(device) reset in GRUB from "higher" level, e.g. from USBMS driver etc.
-Additionally, port reset possibly changes USB device address and
-identification in GRUB etc.)
-
-One reason of bad behavior could be that the drive is not able to read
-longer block of data, e.g. more than one sector / 512 bytes in one SCSI
-read command etc.
-
-Does the USB flash drive work normally in Linux/Windows on the same PC/po=
-rt?
-(E.g. on some older PCs I met problem of bad contacts on too often used
-USB connectors.)
-
-Did you try with GRUB any other flash drive with the same result?
-
-Which GRUB USB module driver is used - UHCI, OHCI or EHCI?
-In case you are using EHCI, did you try also UHCI/OHCI without EHCI
-loaded? And vice versa... - i.e., is it the same behavior of flash drive
-on both USB controllers (USB 1.1 / USB 2.0)?
-
-Which USB flash drive is it (USB ID, vendor and product name etc.)?
-Could you send output of following Linux command
-sudo lsusb -vvv
-when the problematic USB flash drive is connected?
-
-Additionally, I cannot easily found which USB controllers are inside
-Lenovo Thinkpad X60 - could you send also output of
-sudo lspci -vvv
-to know which exact USB controller(s) are installed in PC?
-
-BR,
-Ales
-
-
---D3B9gielEewKkBEP0Rx1CLGgSN1dlhG0o
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v2.0.22 (GNU/Linux)
-Comment: Using GnuPG with Thunderbird - http://www.enigmail.net/
-
-iF4EAREIAAYFAlKnol0ACgkQT72HYprvCNFwoQD9FZTRCpCcduH5xGRVF4RSzWpY
-6juSa3D/4i2PW8UMEYsA/Rpgl3lYQqo4WiYIHwAPF3Ngdw2RwbK+qCRXcWshHvmX
-=iSyt
------END PGP SIGNATURE-----
-
---D3B9gielEewKkBEP0Rx1CLGgSN1dlhG0o--
+>=20
+>=20
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
 
