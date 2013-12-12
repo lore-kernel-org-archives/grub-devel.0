@@ -1,54 +1,44 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Vr9oH-0004hX-CT
-	for mharc-grub-devel@gnu.org; Thu, 12 Dec 2013 12:12:25 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:37517)
+	id 1VrABz-0003kS-71
+	for mharc-grub-devel@gnu.org; Thu, 12 Dec 2013 12:36:55 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:43370)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1Vr9o7-0004W3-GJ
-	for grub-devel@gnu.org; Thu, 12 Dec 2013 12:12:23 -0500
+	(envelope-from <cjwatson@ubuntu.com>) id 1VrABw-0003ih-EG
+	for grub-devel@gnu.org; Thu, 12 Dec 2013 12:36:53 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1Vr9ny-00045J-Ub
-	for grub-devel@gnu.org; Thu, 12 Dec 2013 12:12:15 -0500
-Received: from mail-la0-x22f.google.com ([2a00:1450:4010:c03::22f]:51896)
-	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1Vr9ny-00044f-Gu
-	for grub-devel@gnu.org; Thu, 12 Dec 2013 12:12:06 -0500
-Received: by mail-la0-f47.google.com with SMTP id ep20so542335lab.34
-	for <grub-devel@gnu.org>; Thu, 12 Dec 2013 09:12:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=date:from:to:subject:message-id:in-reply-to:references:mime-version
-	:content-type:content-transfer-encoding;
-	bh=iXIg37SO11s7Q+zzdNTxb3YtNYSG18KGcu3/ZcTVIc0=;
-	b=xoeSM0UOiXCgEsxHTzrmEwF7sk0n5I0LBilD2VE63+jcBDY7xtP4HKSt8yyHNbz5fU
-	pM0cBhSQGZypp7A78sviUpahKKt8E6+pY8MX3o8us6p+WnLFx0hBm8Ep1UPZCY9ehVMB
-	uwS77P23vJnm+fL761tGU5HTOeK7GaUqlY/7HjFBlNIRbZ7U2wtrBWav+VOz2zxG/OOL
-	/OHsufK+rN6pvmV7io/SQ1tDwuFSs5jTwIsNtZOcbWMQZWuJwfPrysPM4+blI+zvEzpD
-	oUWOzV0smna985VUSZJkKapURis01zwD3M3GxLani9G0r1C9rZQ1FYA+zlouBzN+iLLK
-	c1yQ==
-X-Received: by 10.152.22.228 with SMTP id h4mr221811laf.71.1386868325460;
-	Thu, 12 Dec 2013 09:12:05 -0800 (PST)
-Received: from opensuse.site (ppp91-76-134-134.pppoe.mtu-net.ru.
-	[91.76.134.134]) by mx.google.com with ESMTPSA id
-	ld10sm36011095lab.8.2013.12.12.09.12.03 for <grub-devel@gnu.org>
-	(version=SSLv3 cipher=RC4-SHA bits=128/128);
-	Thu, 12 Dec 2013 09:12:04 -0800 (PST)
-Date: Thu, 12 Dec 2013 21:12:03 +0400
-From: Andrey Borzenkov <arvidjaar@gmail.com>
+	(envelope-from <cjwatson@ubuntu.com>) id 1VrABq-0003Z7-OH
+	for grub-devel@gnu.org; Thu, 12 Dec 2013 12:36:52 -0500
+Received: from v6.chiark.greenend.org.uk ([2001:ba8:1e3::]:51804
+	helo=chiark.greenend.org.uk) by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <cjwatson@ubuntu.com>) id 1VrABq-0003Yn-5F
+	for grub-devel@gnu.org; Thu, 12 Dec 2013 12:36:46 -0500
+Received: from [172.20.153.9] (helo=riva.pelham.vpn.ucam.org)
+	by chiark.greenend.org.uk (Debian Exim 4.72 #1) with esmtps
+	(return-path cjwatson@ubuntu.com) id 1VrABp-0005Ah-4f
+	for grub-devel@gnu.org; Thu, 12 Dec 2013 17:36:45 +0000
+Received: from ns1.pelham.vpn.ucam.org ([172.20.153.2] helo=riva.ucam.org)
+	by riva.pelham.vpn.ucam.org with esmtps
+	(TLS1.2:DHE_RSA_AES_128_CBC_SHA1:128) (Exim 4.80)
+	(envelope-from <cjwatson@ubuntu.com>) id 1VrABo-00030h-62
+	for grub-devel@gnu.org; Thu, 12 Dec 2013 17:36:44 +0000
+Date: Thu, 12 Dec 2013 17:36:43 +0000
+From: Colin Watson <cjwatson@ubuntu.com>
 To: grub-devel@gnu.org
-Subject: Re: [PATCH 2/4] Accept environment variables on the command line
-	for Xen.
-Message-ID: <20131212211203.6231e256@opensuse.site>
-In-Reply-To: <CAEaD8JMdjAkxSfU4vCu=aQ2KL7iS5iRLv67KumQAqdN_npemwQ@mail.gmail.com>
+Subject: Re: [PATCH 3/4] Build grub.xen.
+Message-ID: <20131212173643.GH1431@riva.ucam.org>
 References: <20131212153643.GA1431@riva.ucam.org>
-	<20131212153722.GC1431@riva.ucam.org>
-	<20131212194805.5d81a2e7@opensuse.site>
-	<CAEaD8JMdjAkxSfU4vCu=aQ2KL7iS5iRLv67KumQAqdN_npemwQ@mail.gmail.com>
-X-Mailer: Claws Mail 3.9.2 (GTK+ 2.24.22; x86_64-suse-linux-gnu)
-Mime-Version: 1.0
-Content-Type: text/plain; charset=KOI8-R
-Content-Transfer-Encoding: 8bit
+	<20131212153741.GD1431@riva.ucam.org>
+	<CAEaD8JN=Gg8fut+pXBA0=8abvo5YE=Q4eiXYR6kPT-yRqjNA1Q@mail.gmail.com>
+	<20131212163907.GG1431@riva.ucam.org>
+	<CAEaD8JM_cUCb46GZs8=Ct-M15FHcD_X7tgiq8=570T9cyWs=bA@mail.gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CAEaD8JM_cUCb46GZs8=Ct-M15FHcD_X7tgiq8=570T9cyWs=bA@mail.gmail.com>
+User-Agent: Mutt/1.5.21 (2010-09-15)
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4010:c03::22f
+X-Received-From: 2001:ba8:1e3::
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -61,20 +51,21 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 12 Dec 2013 17:12:24 -0000
+X-List-Received-Date: Thu, 12 Dec 2013 17:36:53 -0000
 
-В Thu, 12 Dec 2013 17:13:13 +0100
-"Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com> пишет:
+On Thu, Dec 12, 2013 at 05:45:30PM +0100, Vladimir 'phcoder' Serbinenko wrote:
+> No I meant full access to just obe of guest partitions. E.g. FTP may be
+> using separate partition and non-admins may have control over it. If system
+> has some kind of automatic user creation and /home is separate someone may
+> register as boot or grub and put grub.xen in his directory. If /tmp is on
+> separate partition and not in RAM then everybody can put grub.xen to
+> /tmp/grub/grub.xen
 
-> - Many platforms add their own command line arguments even if user didn't
-> ask for it. Those shouldn't interfere. In your patch root=sda1 from xen
-> will either be lost or will clobber GRUB root.
+Oh, right.  Perhaps we could just look in a limited set of devices, e.g.
+(xen/xvda) or (xen/xvda1)?  I'm not very familiar with how
+multi-partition Xen guests are typically set up.  How is the root
+partition generally designated at the moment?
 
-My be we could adopt current Linux convention and prefix variables for
-GRUB with grub.foo=xxx (stripping "grub." prefix). I do not know whether
-it could have compatibility implications for current code though.
-
-The reasoning is, it would allow overwriting variables very early
-without need for scripting that is available only after normal is
-loaded.
+-- 
+Colin Watson                                       [cjwatson@ubuntu.com]
 
