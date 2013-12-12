@@ -1,48 +1,47 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Vr8va-0000K5-Mt
-	for mharc-grub-devel@gnu.org; Thu, 12 Dec 2013 11:15:54 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:46606)
+	id 1Vr933-0002cc-Bk
+	for mharc-grub-devel@gnu.org; Thu, 12 Dec 2013 11:23:37 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:51447)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Vr8vV-0000Ih-9M
-	for grub-devel@gnu.org; Thu, 12 Dec 2013 11:15:54 -0500
+	(envelope-from <phcoder@gmail.com>) id 1Vr92q-0002bO-Vv
+	for grub-devel@gnu.org; Thu, 12 Dec 2013 11:23:35 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Vr8vQ-0001Wj-Bb
-	for grub-devel@gnu.org; Thu, 12 Dec 2013 11:15:49 -0500
-Received: from mail-wi0-x232.google.com ([2a00:1450:400c:c05::232]:50721)
+	(envelope-from <phcoder@gmail.com>) id 1Vr92d-0004rt-Rs
+	for grub-devel@gnu.org; Thu, 12 Dec 2013 11:23:24 -0500
+Received: from mail-wi0-x234.google.com ([2a00:1450:400c:c05::234]:50736)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Vr8vP-0001Wb-Q8
-	for grub-devel@gnu.org; Thu, 12 Dec 2013 11:15:44 -0500
-Received: by mail-wi0-f178.google.com with SMTP id bz8so2730351wib.11
-	for <grub-devel@gnu.org>; Thu, 12 Dec 2013 08:15:43 -0800 (PST)
+	(envelope-from <phcoder@gmail.com>) id 1Vr92d-0004rY-H1
+	for grub-devel@gnu.org; Thu, 12 Dec 2013 11:23:11 -0500
+Received: by mail-wi0-f180.google.com with SMTP id hn9so2746632wib.7
+	for <grub-devel@gnu.org>; Thu, 12 Dec 2013 08:23:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type; bh=beNMz9JEILZKn0OZvf1inHsmRYHxtuCSn7/B7as0kmA=;
-	b=kEPUrTy6PmAKTc3hsN3ZU0IZNr/FZy02t3Siy4uI07ZXY4rT3s71/UMO3PeW2y2Qd1
-	IceITbmtpdoh2i4GczaP30tsYE47rOXLl2cXNp4KGeUyq5Btt3m9Ixd02JpCh8/9hSxg
-	mLlEVyqHDe83dW6AqwGgRj4EAKPUUKNI5z10T3WEEhUHe/FVU+jEyBFEOMaAdUnjjwO9
-	/vZQrYJAqPOxeldgZgmEFuOv8RiNtHD+IYdKj/rsYsVRqnngMWGx2U1WuHLKUGyqGEm8
-	fJzyXW5ITdzjQA28XpPwe6hYw+QOwp5iJY2k7dup0ios3JOn0Zwhc05Q+PVO55WHAzLa
-	0gMw==
+	:cc:content-type;
+	bh=T7W6MSmeE4kNyWl0WuFoJWtNBDXY19zin8bWVkh5o1c=;
+	b=0DW0U+IILdAbP/AckV1rJ0hXrNXdnwAuiKKNh4fQSKYRKtFiVIcWl91t7o4rm2c0Fe
+	0i3NV07qD/CB3ez0NPsxKa/MHv6OjtCzsJqzihYzLzrfEoSJ305Y+UKBchZzP9G5Y+mz
+	37ObFpMsHzik5H3umMKwJaXuydg2oiMQTi019+WSd6MNPSfyS7WVEUujUsV7Ln5gfijh
+	UWC69IIvb6ykaVwsF7mgTSLkbuNaCe3LmI2Z5kAU3cz+H4XsjVwjdZmIi575XzpF9Ckr
+	yC8NHbA+72CYDthNiWKSixw+1lkeXq008EiyuZdZ0+qw5lQC4qOnO4UlKASVmOfzF4nP
+	kvPA==
 MIME-Version: 1.0
-X-Received: by 10.180.205.162 with SMTP id lh2mr8280900wic.57.1386864943005;
-	Thu, 12 Dec 2013 08:15:43 -0800 (PST)
-Received: by 10.180.39.193 with HTTP; Thu, 12 Dec 2013 08:15:42 -0800 (PST)
-Received: by 10.180.39.193 with HTTP; Thu, 12 Dec 2013 08:15:42 -0800 (PST)
-In-Reply-To: <20131212161159.GF1431@riva.ucam.org>
+X-Received: by 10.180.14.134 with SMTP id p6mr29917823wic.6.1386865390640;
+	Thu, 12 Dec 2013 08:23:10 -0800 (PST)
+Received: by 10.180.39.193 with HTTP; Thu, 12 Dec 2013 08:23:10 -0800 (PST)
+Received: by 10.180.39.193 with HTTP; Thu, 12 Dec 2013 08:23:10 -0800 (PST)
+In-Reply-To: <20131212153755.GE1431@riva.ucam.org>
 References: <20131212153643.GA1431@riva.ucam.org>
-	<20131212153722.GC1431@riva.ucam.org>
-	<20131212194805.5d81a2e7@opensuse.site>
-	<20131212161159.GF1431@riva.ucam.org>
-Date: Thu, 12 Dec 2013 17:15:42 +0100
-Message-ID: <CAEaD8JPCmBZ7h6dMbeKWH+wW_hTq+kQPyzJSxUd7c2ndsALzSA@mail.gmail.com>
-Subject: Re: [PATCH 2/4] Accept environment variables on the command line for
-	Xen.
+	<20131212153755.GE1431@riva.ucam.org>
+Date: Thu, 12 Dec 2013 17:23:10 +0100
+Message-ID: <CAEaD8JM=+FaDwi7H5A5o1tBeNrZ3TKX_7oNXYU=GyeRjmEiwbw@mail.gmail.com>
+Subject: Re: [Xen-devel] [PATCH 4/4] Improve installation on Xen.
 From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary=001a11c37d284785bd04ed58a8e5
+To: Colin Watson <cjwatson@ubuntu.com>
+Content-Type: multipart/alternative; boundary=f46d04155418f5e66804ed58c2cc
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:400c:c05::232
+X-Received-From: 2a00:1450:400c:c05::234
+Cc: grub-devel@gnu.org, xen-devel@lists.xen.org
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -55,92 +54,157 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 12 Dec 2013 16:15:54 -0000
+X-List-Received-Date: Thu, 12 Dec 2013 16:23:35 -0000
 
---001a11c37d284785bd04ed58a8e5
+--f46d04155418f5e66804ed58c2cc
 Content-Type: text/plain; charset=ISO-8859-1
 
-loongson currently parses only automatic arguments. This shouldn't be a
-problem
-On Dec 12, 2013 5:12 PM, "Colin Watson" <cjwatson@ubuntu.com> wrote:
+This patch would make 32-bit and 64-bit GRUB conflict. This is a valid
+usecase as it's possible to make biarch image by having both kernels and
+32-bit userspace
+On Dec 12, 2013 4:38 PM, "Colin Watson" <cjwatson@ubuntu.com> wrote:
 
-> On Thu, Dec 12, 2013 at 07:48:05PM +0400, Andrey Borzenkov wrote:
-> > > +   Accept environment variables on the command line for Xen.
-> >
-> > Thank you!
-> >
-> > It may make sense to generalize it to other archs. At least EFI
-> > definitely comes in mind. In this case platform specific part is only
-> > to fetch parameter string(s). What about
-> >
-> > - move fetch_command_line_word and parse_command_line to separate file
-> >   that is included for specific platforms only
-> > - make each platform that can accept fetch parameters in platform
-> >   specific way and call common code (parse_command_line)
-> >
-> > Does it make sense?
+> * util/grub-install.c: Copy core image to GRUBDIR/grub.xen on Xen
+> platforms.
+> ---
+>  ChangeLog           |  7 +++++++
+>  util/grub-install.c | 11 +++++++++--
+>  2 files changed, 16 insertions(+), 2 deletions(-)
 >
-> That might well be sensible, yes (multiboot too IIRC), but I was
-> concerned about generalising this too early since some ports already
-> have specialised requirements for command-line parsing - e.g. I think
-> mipsel-loongson has some oddities.  Maybe it would be best to do that
-> kind of thing as a follow-up patch series?
+> diff --git a/ChangeLog b/ChangeLog
+> index 58304f7..f280b59 100644
+> --- a/ChangeLog
+> +++ b/ChangeLog
+> @@ -1,5 +1,12 @@
+>  2013-12-12  Colin Watson  <cjwatson@ubuntu.com>
 >
+> +       Improve installation on Xen.
+> +
+> +       * util/grub-install.c: Copy core image to GRUBDIR/grub.xen on Xen
+> +       platforms.
+> +
+> +2013-12-12  Colin Watson  <cjwatson@ubuntu.com>
+> +
+>         Build grub.xen.
+>
+>         * .gitignore: Add xen.cfg.
+> diff --git a/util/grub-install.c b/util/grub-install.c
+> index 5d22f90..2da05c2 100644
+> --- a/util/grub-install.c
+> +++ b/util/grub-install.c
+> @@ -1576,6 +1576,15 @@ main (int argc, char *argv[])
+>         }
+>        break;
+>
+> +    case GRUB_INSTALL_PLATFORM_I386_XEN:
+> +    case GRUB_INSTALL_PLATFORM_X86_64_XEN:
+> +      {
+> +       char *dst = grub_util_path_concat (2, grubdir, "grub.xen");
+> +       grub_install_copy_file (imgfile, dst, 1);
+> +       free (dst);
+> +      }
+> +      break;
+> +
+>      case GRUB_INSTALL_PLATFORM_MIPSEL_LOONGSON:
+>      case GRUB_INSTALL_PLATFORM_MIPSEL_QEMU_MIPS:
+>      case GRUB_INSTALL_PLATFORM_MIPS_QEMU_MIPS:
+> @@ -1584,8 +1593,6 @@ main (int argc, char *argv[])
+>      case GRUB_INSTALL_PLATFORM_MIPSEL_ARC:
+>      case GRUB_INSTALL_PLATFORM_ARM_UBOOT:
+>      case GRUB_INSTALL_PLATFORM_I386_QEMU:
+> -    case GRUB_INSTALL_PLATFORM_I386_XEN:
+> -    case GRUB_INSTALL_PLATFORM_X86_64_XEN:
+>        grub_util_warn ("%s",
+>                       _("WARNING: no platform-specific install was
+> performed"));
+>        break;
 > --
-> Colin Watson                                       [cjwatson@ubuntu.com]
+> 1.8.4.4
 >
 > _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
+> Xen-devel mailing list
+> Xen-devel@lists.xen.org
+> http://lists.xen.org/xen-devel
 >
 
---001a11c37d284785bd04ed58a8e5
+--f46d04155418f5e66804ed58c2cc
 Content-Type: text/html; charset=ISO-8859-1
 Content-Transfer-Encoding: quoted-printable
 
-<p>loongson currently parses only automatic arguments. This shouldn&#39;t b=
-e a problem</p>
-<div class=3D"gmail_quote">On Dec 12, 2013 5:12 PM, &quot;Colin Watson&quot=
+<p>This patch would make 32-bit and 64-bit GRUB conflict. This is a valid u=
+secase as it&#39;s possible to make biarch image by having both kernels and=
+ 32-bit userspace</p>
+<div class=3D"gmail_quote">On Dec 12, 2013 4:38 PM, &quot;Colin Watson&quot=
 ; &lt;<a href=3D"mailto:cjwatson@ubuntu.com">cjwatson@ubuntu.com</a>&gt; wr=
 ote:<br type=3D"attribution"><blockquote class=3D"gmail_quote" style=3D"mar=
 gin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">
-On Thu, Dec 12, 2013 at 07:48:05PM +0400, Andrey Borzenkov wrote:<br>
-&gt; &gt; + =A0 Accept environment variables on the command line for Xen.<b=
-r>
-&gt;<br>
-&gt; Thank you!<br>
-&gt;<br>
-&gt; It may make sense to generalize it to other archs. At least EFI<br>
-&gt; definitely comes in mind. In this case platform specific part is only<=
-br>
-&gt; to fetch parameter string(s). What about<br>
-&gt;<br>
-&gt; - move fetch_command_line_word and parse_command_line to separate file=
+* util/grub-install.c: Copy core image to GRUBDIR/grub.xen on Xen<br>
+platforms.<br>
+---<br>
+=A0ChangeLog =A0 =A0 =A0 =A0 =A0 | =A07 +++++++<br>
+=A0util/grub-install.c | 11 +++++++++--<br>
+=A02 files changed, 16 insertions(+), 2 deletions(-)<br>
 <br>
-&gt; =A0 that is included for specific platforms only<br>
-&gt; - make each platform that can accept fetch parameters in platform<br>
-&gt; =A0 specific way and call common code (parse_command_line)<br>
-&gt;<br>
-&gt; Does it make sense?<br>
+diff --git a/ChangeLog b/ChangeLog<br>
+index 58304f7..f280b59 100644<br>
+--- a/ChangeLog<br>
++++ b/ChangeLog<br>
+@@ -1,5 +1,12 @@<br>
+=A02013-12-12 =A0Colin Watson =A0&lt;<a href=3D"mailto:cjwatson@ubuntu.com"=
+>cjwatson@ubuntu.com</a>&gt;<br>
 <br>
-That might well be sensible, yes (multiboot too IIRC), but I was<br>
-concerned about generalising this too early since some ports already<br>
-have specialised requirements for command-line parsing - e.g. I think<br>
-mipsel-loongson has some oddities. =A0Maybe it would be best to do that<br>
-kind of thing as a follow-up patch series?<br>
++ =A0 =A0 =A0 Improve installation on Xen.<br>
++<br>
++ =A0 =A0 =A0 * util/grub-install.c: Copy core image to GRUBDIR/grub.xen on=
+ Xen<br>
++ =A0 =A0 =A0 platforms.<br>
++<br>
++2013-12-12 =A0Colin Watson =A0&lt;<a href=3D"mailto:cjwatson@ubuntu.com">c=
+jwatson@ubuntu.com</a>&gt;<br>
++<br>
+=A0 =A0 =A0 =A0 Build grub.xen.<br>
 <br>
+=A0 =A0 =A0 =A0 * .gitignore: Add xen.cfg.<br>
+diff --git a/util/grub-install.c b/util/grub-install.c<br>
+index 5d22f90..2da05c2 100644<br>
+--- a/util/grub-install.c<br>
++++ b/util/grub-install.c<br>
+@@ -1576,6 +1576,15 @@ main (int argc, char *argv[])<br>
+=A0 =A0 =A0 =A0 }<br>
+=A0 =A0 =A0 =A0break;<br>
+<br>
++ =A0 =A0case GRUB_INSTALL_PLATFORM_I386_XEN:<br>
++ =A0 =A0case GRUB_INSTALL_PLATFORM_X86_64_XEN:<br>
++ =A0 =A0 =A0{<br>
++ =A0 =A0 =A0 char *dst =3D grub_util_path_concat (2, grubdir, &quot;grub.x=
+en&quot;);<br>
++ =A0 =A0 =A0 grub_install_copy_file (imgfile, dst, 1);<br>
++ =A0 =A0 =A0 free (dst);<br>
++ =A0 =A0 =A0}<br>
++ =A0 =A0 =A0break;<br>
++<br>
+=A0 =A0 =A0case GRUB_INSTALL_PLATFORM_MIPSEL_LOONGSON:<br>
+=A0 =A0 =A0case GRUB_INSTALL_PLATFORM_MIPSEL_QEMU_MIPS:<br>
+=A0 =A0 =A0case GRUB_INSTALL_PLATFORM_MIPS_QEMU_MIPS:<br>
+@@ -1584,8 +1593,6 @@ main (int argc, char *argv[])<br>
+=A0 =A0 =A0case GRUB_INSTALL_PLATFORM_MIPSEL_ARC:<br>
+=A0 =A0 =A0case GRUB_INSTALL_PLATFORM_ARM_UBOOT:<br>
+=A0 =A0 =A0case GRUB_INSTALL_PLATFORM_I386_QEMU:<br>
+- =A0 =A0case GRUB_INSTALL_PLATFORM_I386_XEN:<br>
+- =A0 =A0case GRUB_INSTALL_PLATFORM_X86_64_XEN:<br>
+=A0 =A0 =A0 =A0grub_util_warn (&quot;%s&quot;,<br>
+=A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 _(&quot;WARNING: no platform-sp=
+ecific install was performed&quot;));<br>
+=A0 =A0 =A0 =A0break;<br>
 --<br>
-Colin Watson =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =
-=A0 =A0 =A0 =A0 [<a href=3D"mailto:cjwatson@ubuntu.com">cjwatson@ubuntu.com=
-</a>]<br>
+1.8.4.4<br>
 <br>
 _______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br>
-<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" target=3D"_bl=
-ank">https://lists.gnu.org/mailman/listinfo/grub-devel</a><br>
+Xen-devel mailing list<br>
+<a href=3D"mailto:Xen-devel@lists.xen.org">Xen-devel@lists.xen.org</a><br>
+<a href=3D"http://lists.xen.org/xen-devel" target=3D"_blank">http://lists.x=
+en.org/xen-devel</a><br>
 </blockquote></div>
 
---001a11c37d284785bd04ed58a8e5--
+--f46d04155418f5e66804ed58c2cc--
 
