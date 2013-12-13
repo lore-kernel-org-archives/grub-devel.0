@@ -1,45 +1,47 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VrSdk-00050r-PF
-	for mharc-grub-devel@gnu.org; Fri, 13 Dec 2013 08:18:48 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:44939)
+	id 1VrTYd-0002GX-AU
+	for mharc-grub-devel@gnu.org; Fri, 13 Dec 2013 09:17:35 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:58124)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <cjwatson@ubuntu.com>) id 1VrSdh-000501-Kx
-	for grub-devel@gnu.org; Fri, 13 Dec 2013 08:18:46 -0500
+	(envelope-from <zoran.stojsavljevic@intel.com>) id 1VrTYU-0002Ct-RP
+	for grub-devel@gnu.org; Fri, 13 Dec 2013 09:17:33 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <cjwatson@ubuntu.com>) id 1VrSdg-0000c6-G5
-	for grub-devel@gnu.org; Fri, 13 Dec 2013 08:18:45 -0500
-Received: from v6.chiark.greenend.org.uk ([2001:ba8:1e3::]:43987
-	helo=chiark.greenend.org.uk) by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <cjwatson@ubuntu.com>) id 1VrSdg-0000by-AD
-	for grub-devel@gnu.org; Fri, 13 Dec 2013 08:18:44 -0500
-Received: from [172.20.153.9] (helo=riva.pelham.vpn.ucam.org)
-	by chiark.greenend.org.uk (Debian Exim 4.72 #1) with esmtps
-	(return-path cjwatson@ubuntu.com)
-	id 1VrSdf-0007HE-C2; Fri, 13 Dec 2013 13:18:43 +0000
-Received: from ns1.pelham.vpn.ucam.org ([172.20.153.2] helo=riva.ucam.org)
-	by riva.pelham.vpn.ucam.org with esmtps
-	(TLS1.2:DHE_RSA_AES_128_CBC_SHA1:128) (Exim 4.80)
-	(envelope-from <cjwatson@ubuntu.com>)
-	id 1VrSde-0006Zr-7a; Fri, 13 Dec 2013 13:18:42 +0000
-Date: Fri, 13 Dec 2013 13:18:41 +0000
-From: Colin Watson <cjwatson@ubuntu.com>
-To: Vladimir =?utf-8?Q?'=CF=86-coder=2Fphcoder'?= Serbinenko
-	<phcoder@gmail.com>
-Subject: Re: [Xen-devel] [PATCH 1/4] Add an option to exclude devices from
-	search results.
-Message-ID: <20131213131841.GW5883@riva.ucam.org>
-References: <20131212153643.GA1431@riva.ucam.org>
-	<20131212153706.GB1431@riva.ucam.org> <52AAFD39.6000501@gmail.com>
+	(envelope-from <zoran.stojsavljevic@intel.com>) id 1VrTYM-000227-Ff
+	for grub-devel@gnu.org; Fri, 13 Dec 2013 09:17:26 -0500
+Received: from mga02.intel.com ([134.134.136.20]:26806)
+	by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <zoran.stojsavljevic@intel.com>) id 1VrTYM-00021r-9i
+	for grub-devel@gnu.org; Fri, 13 Dec 2013 09:17:18 -0500
+Received: from orsmga002.jf.intel.com ([10.7.209.21])
+	by orsmga101.jf.intel.com with ESMTP; 13 Dec 2013 06:17:15 -0800
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="4.95,479,1384329600"; d="scan'208";a="451847745"
+Received: from irsmsx102.ger.corp.intel.com ([163.33.3.155])
+	by orsmga002.jf.intel.com with ESMTP; 13 Dec 2013 06:17:14 -0800
+Received: from irsmsx153.ger.corp.intel.com (163.33.192.75) by
+	IRSMSX102.ger.corp.intel.com (163.33.3.155) with Microsoft SMTP Server
+	(TLS) id 14.3.123.3; Fri, 13 Dec 2013 14:17:12 +0000
+Received: from irsmsx104.ger.corp.intel.com ([169.254.5.135]) by
+	IRSMSX153.ger.corp.intel.com ([169.254.9.129]) with mapi id
+	14.03.0123.003; Fri, 13 Dec 2013 14:17:11 +0000
+From: "Stojsavljevic, Zoran" <zoran.stojsavljevic@intel.com>
+To: "grub-devel@gnu.org" <grub-devel@gnu.org>
+Subject: GRUB configure option --with-platform=coreboot 
+Thread-Topic: GRUB configure option --with-platform=coreboot 
+Thread-Index: Ac74DYMXPdbl8ERfS5u4AmT2t/QYdQ==
+Date: Fri, 13 Dec 2013 14:17:11 +0000
+Message-ID: <67BFA875989E5748A862DFF55409F2A21B141344@IRSMSX104.ger.corp.intel.com>
+Accept-Language: en-GB, en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+x-originating-ip: [163.33.239.180]
+Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <52AAFD39.6000501@gmail.com>
-User-Agent: Mutt/1.5.21 (2010-09-15)
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2001:ba8:1e3::
-Cc: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 134.134.136.20
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -52,21 +54,58 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 13 Dec 2013 13:18:46 -0000
+X-List-Received-Date: Fri, 13 Dec 2013 14:17:34 -0000
 
-On Fri, Dec 13, 2013 at 01:27:37PM +0100, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
-> This is complex problem and I'm unsure how to solve it.
+Hello,
 
-Yes, you're right.  None of this would have been a problem at all except
-that the memdisk config had to be /boot/grub/grub.cfg.  Maybe we could
-just dodge the problem by making it easier to rename that?  We could
-take either or both of two approaches:
+So far, I was able to manage to understand how to configure and update/upgr=
+ade GRUB in various scenarios.
 
- 1) add an environment variable that lets you change the name of
-    grub.cfg as well as its directory (as prefix does)
- 2) make it possible for grub-mkstandalone to build images with the
-    prefix set to something other than (memdisk)/boot/grub
+Today, I again did git clone grub development master tree (snapshot), and t=
+ried to configure for platform coreboot, instead configuring for i386-pc.
 
--- 
-Colin Watson                                       [cjwatson@ubuntu.com]
+After performing ./autogen.sh I executed:
+./configure --with-platform=3Dcoreboot --prefix=3D/usr/local --sysconfdir=
+=3D/etc
+
+The following error poped up: configure: error: qemu, powerpc-ieee1275, cor=
+eboot and loongson ports needs build-time grub-mkfont
+
+I went to investigate a bit, and found that script configure.ac expects to =
+have ready/available tool/script called: grub-mkfont.
+
+In fact, I do not have this one in my /usr (as for example /usr/local/sbin/=
+grub-mkconfig):
+[zoran@localhost usr]$ pwd
+/usr
+[zoran@localhost usr]$ find . -name grub-mkconfig
+find: `./libexec/initscripts/legacy-actions/auditd': Permission denied
+find: `./lib/firewalld': Permission denied
+./local/sbin/grub-mkconfig
+find: `./share/polkit-1/rules.d': Permission denied
+[zoran@localhost usr]$ find . -name grub-mkfont
+find: `./libexec/initscripts/legacy-actions/auditd': Permission denied
+find: `./lib/firewalld': Permission denied
+find: `./share/polkit-1/rules.d': Permission denied
+[zoran@localhost usr]$
+
+Question: how to fix this error? How to obtain script called grub-mkfont? I=
+s there any known workaround for this?
+
+YES, it is good to have SeaBIOS as Coreboot payload, since using FSP + Core=
+boot + SeaBIOS I can boot both Win7/Win8.x as well as Linux via GRUB, but I=
+ wanted also to try GRUB as payload to Coreboot!
+
+Thank you,
+Zoran
+
+Intel GmbH
+Dornacher Strasse 1
+85622 Feldkirchen/Muenchen, Deutschland
+Sitz der Gesellschaft: Feldkirchen bei Muenchen
+Geschaeftsfuehrer: Christian Lamprechter, Hannes Schwaderer, Douglas Lusk
+Registergericht: Muenchen HRB 47456
+Ust.-IdNr./VAT Registration No.: DE129385895
+Citibank Frankfurt a.M. (BLZ 502 109 00) 600119052
+
 
