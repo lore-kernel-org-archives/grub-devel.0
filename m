@@ -1,64 +1,62 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VrXyY-0001cw-3h
-	for mharc-grub-devel@gnu.org; Fri, 13 Dec 2013 14:00:38 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:47501)
+	id 1Vrsmj-0006Kn-LA
+	for mharc-grub-devel@gnu.org; Sat, 14 Dec 2013 12:13:49 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:50916)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jonmccune@google.com>) id 1VrXyV-0001cp-6D
-	for grub-devel@gnu.org; Fri, 13 Dec 2013 14:00:36 -0500
+	(envelope-from <leif.lindholm@linaro.org>) id 1Vrsmb-0006Jq-FB
+	for grub-devel@gnu.org; Sat, 14 Dec 2013 12:13:47 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jonmccune@google.com>) id 1VrXyT-0008SI-Vo
-	for grub-devel@gnu.org; Fri, 13 Dec 2013 14:00:35 -0500
-Received: from mail-pb0-x249.google.com ([2607:f8b0:400e:c01::249]:43634)
+	(envelope-from <leif.lindholm@linaro.org>) id 1VrsmV-0008H3-Fn
+	for grub-devel@gnu.org; Sat, 14 Dec 2013 12:13:41 -0500
+Received: from mail-qc0-f175.google.com ([209.85.216.175]:43675)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jonmccune@google.com>) id 1VrXyT-0008S2-OE
-	for grub-devel@gnu.org; Fri, 13 Dec 2013 14:00:33 -0500
-Received: by mail-pb0-f73.google.com with SMTP id rq2so224185pbb.0
-	for <grub-devel@gnu.org>; Fri, 13 Dec 2013 11:00:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=20120113;
-	h=from:to:cc:subject:date:message-id;
-	bh=i6U9PybGNtVo7SlASACKSvxjor4Kt4M/nGGyi37ykQE=;
-	b=GuH6UvhIa7iQ+KrNYAPLVIKoHHzeXiZb8AtAmeQh3E5b4RQcWi8x38X1YOz8cbouyD
-	fgoMYMnMCDA5ZSNwVTbq+W8eueecRFlBErAHDT2qqoxx7HUwIwgItC4Ua0M8tVIEu7mT
-	Tos6qZv+ZMNA5fFYJ4ljx8+2i9cOjy51w8qoLJ40mKppwsL5JBYBNKB8yLBzewh9fgBe
-	Snf5XXYzDGFMYmjISdOlpN1oksMiZltGmCI+Ns5TBgol6vJuWA6OX9AcEfBKd0xj9rWl
-	oGcQvU3M1/G6nnYyorjbINxSsL47XwQfXeSgyWTILN+YXGIqnexQ9wfYU0OtrNQxD3YR
-	1Jfw==
+	(envelope-from <leif.lindholm@linaro.org>) id 1VrsmV-0008Gy-CM
+	for grub-devel@gnu.org; Sat, 14 Dec 2013 12:13:35 -0500
+Received: by mail-qc0-f175.google.com with SMTP id e9so2506625qcy.20
+	for <grub-devel@gnu.org>; Sat, 14 Dec 2013 09:13:34 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20130820;
-	h=x-gm-message-state:from:to:cc:subject:date:message-id;
-	bh=i6U9PybGNtVo7SlASACKSvxjor4Kt4M/nGGyi37ykQE=;
-	b=kMRkCw398GasiUiGnrMolemHDASAMOMrrlOV+3nTq+XpmlArI4MK8hd9+dKvcSZLuX
-	o3LpPsgehvjZQ0ydMozjhS8nBkUNtHnI2NahA948YcPW8VZl8QQDYNLLmLKqT8kM867a
-	wDprsjU90BPWH0H6Ru8BpS2jvjntt3dyYov/HzqkLci9KXK3jH/3YQGoDW6AC/S7Ng99
-	gz1Z61LOLDGaWEve5fcCAnupTqyLHax3syEWq5UY01TD+0r5Y8jz4Sg0GB/urnDOeyOG
-	svTi0LXQrjHRoKgl0SIIIl+hNEo4k9NSAe8T6D7JXebf/Kaw4ty3/ygICnFmk8gpbCpK
-	0FZg==
-X-Gm-Message-State: ALoCoQl36jzg46d702DwckPTlBP2HZJNLR+nGbqLcrKXWpaZ2PAz/vkgppSVho2xyChq9NHSzUXOeEQYEXQoykRhhmtL8iUG3ZZq7U4GhDiF8odWhVA4LUgNZBmbBB6wCH9P++PzL2vHLEAIxPB/jVlCarRGuz1vzUeCtFS7gxCG2xLjA5RI5/BgCfqruxPviu6V7UbNuJVaLQExssES2FwodnE2YW2usg9B7oCaTow+WW5xi7k6gaw=
-X-Received: by 10.66.65.109 with SMTP id w13mr2266067pas.21.1386961232174;
-	Fri, 13 Dec 2013 11:00:32 -0800 (PST)
-Received: from corp2gmr1-1.hot.corp.google.com
-	(corp2gmr1-1.hot.corp.google.com [172.24.189.92])
-	by gmr-mx.google.com with ESMTPS id
-	l41si844739yhi.5.2013.12.13.11.00.32 for <multiple recipients>
-	(version=TLSv1.1 cipher=ECDHE-RSA-AES128-SHA bits=128/128);
-	Fri, 13 Dec 2013 11:00:32 -0800 (PST)
-Received: from yinz.mtv.corp.google.com (yinz.mtv.corp.google.com
-	[172.17.81.122])
-	by corp2gmr1-1.hot.corp.google.com (Postfix) with ESMTP id F074C31C1D0; 
-	Fri, 13 Dec 2013 11:00:31 -0800 (PST)
-Received: by yinz.mtv.corp.google.com (Postfix, from userid 184367)
-	id 9B958C71AE; Fri, 13 Dec 2013 11:00:31 -0800 (PST)
-From: Jon McCune <jonmccune@google.com>
-To: grub-devel@gnu.org
-Subject: [PATCH v0] Fix double-free introduced by commit
-	33d02a42d64cf06cada1c389e5abba4b9d196cc5
-Date: Fri, 13 Dec 2013 11:00:26 -0800
-Message-Id: <1386961226-32061-1-git-send-email-jonmccune@google.com>
-X-Mailer: git-send-email 1.8.5.1
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2607:f8b0:400e:c01::249
-Cc: Jon McCune <jonmccune@google.com>
+	h=x-gm-message-state:date:from:to:cc:subject:message-id:references
+	:mime-version:content-type:content-disposition
+	:content-transfer-encoding:in-reply-to:user-agent;
+	bh=5gxq7ZOBaNIMtxqUeC/uGG0ptmE+yYPAEtdtIP5ffqQ=;
+	b=PHagpzcihcV16F/UIXAUrz3U4mqZ+UbyvdkszoV1UGIt6SJs/uh9T2OAA4+Kl/QPKI
+	P997/jA/bqrqstSc7FAws0i+aU2Ko3yba7EOYU8YbWEfU7jUhJxuzb2rvsDFmaBasNKg
+	0C8ZehQr9dmaKYCrr3JkVzn0f3bMRx9gxJhRJYfUn+NaQ8C/UBvWa+tbAdsFXtmhsy5z
+	ELT1IzItZJXTNuUYraECCeV4pI7A85qaYB+v2BjcgzQx8XfmAacienTBYBmD99eT4WPq
+	+eqRor0IvYtzS8Q63kVqEX+BXSjdJLIkNgQlSFPjqwEvV/jw1t0zkxGXy9s12wEt3fkj
+	/t5w==
+X-Gm-Message-State: ALoCoQmsa7LJQfKS/q+ZjG1YfnzIb2oZLXYF8qbp8f+aG5ieY22kf3zy+vVj4vHnr3tpDxN/bC/z
+X-Received: by 10.224.34.71 with SMTP id k7mr16496161qad.15.1387041214370;
+	Sat, 14 Dec 2013 09:13:34 -0800 (PST)
+Received: from rocoto.smurfnet.nu ([2001:4b98:dc0:41:216:3eff:fea7:75f3])
+	by mx.google.com with ESMTPSA id a5sm21734289qae.2.2013.12.14.09.13.32
+	for <multiple recipients>
+	(version=TLSv1.2 cipher=RC4-SHA bits=128/128);
+	Sat, 14 Dec 2013 09:13:33 -0800 (PST)
+Date: Sat, 14 Dec 2013 18:13:50 +0100
+From: Leif Lindholm <leif.lindholm@linaro.org>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: [Xen-devel] pvgrub2 is merged
+Message-ID: <20131214171350.GT22356@rocoto.smurfnet.nu>
+References: <527EA084.6000706@gmail.com>
+	<1384360619.29080.0.camel@kazak.uk.xensource.com>
+	<5283C406.7010708@gmail.com>
+	<1384418221.7059.30.camel@dagon.hellion.org.uk>
+	<52A850D4.40900@gmail.com>
+	<1386762709.30271.60.camel@kazak.uk.xensource.com>
+	<52A8527B.2090402@gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <52A8527B.2090402@gmail.com>
+User-Agent: Mutt/1.5.21 (2010-09-15)
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+	[fuzzy]
+X-Received-From: 209.85.216.175
+Cc: Ian Campbell <Ian.Campbell@citrix.com>,
+	"xen-devel@lists.xen.org" <xen-devel@lists.xen.org>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -71,84 +69,21 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 13 Dec 2013 19:00:37 -0000
+X-List-Received-Date: Sat, 14 Dec 2013 17:13:47 -0000
 
-To reproduce the problem, make sure you have a GPG public key available, build and install GRUB:
-grub-install --debug --debug-image="all" --pubkey=/boot/pubkey.gpg --modules="serial terminfo gzio search search_label search_fs_uuid search_fs_file linux vbe video_fb video mmap relocator verify gcry_rsa gcry_dsa gcry_sha256 hashsum gcry_sha1 mpi echo loadenv boottime" /dev/sda
-Sign all the files in /boot/grub/* and reboot.
+On Wed, Dec 11, 2013 at 12:54:35PM +0100, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
+> On 11.12.2013 12:51, Ian Campbell wrote:
+> >> I can't confirm for 100% now, but I'll be 90-95% at FOSDEM and if I'll
+> >> be ther I'm ok to give a talk. Is this offer still on the table?
+> > 
+> > I'm afraid the deadline for submissions has passed (IIRC it was 1
+> > December, at least for the virt devroom).
+> 
+> Ok, np
 
-I tested in a QEMU VM using an i386 target.  I was *not* able to successfully test the changes to the compression routines with 'make check'.  If somebody else could do that, it would be much appreciated.
+Just a thought - but the Distribution devroom call for participation is
+still open (until 22 Dec). It might not be entirely off-topic there.
 
-Signed-off-by: Jon McCune <jonmccune@google.com>
----
- grub-core/commands/verify.c | 1 +
- grub-core/io/gzio.c         | 1 +
- grub-core/io/lzopio.c       | 1 +
- grub-core/io/xzio.c         | 1 +
- grub-core/kern/file.c       | 1 +
- 5 files changed, 5 insertions(+)
-
-diff --git a/grub-core/commands/verify.c b/grub-core/commands/verify.c
-index dbe7e83..e14e07c 100644
---- a/grub-core/commands/verify.c
-+++ b/grub-core/commands/verify.c
-@@ -885,6 +885,7 @@ grub_pubkey_open (grub_file_t io, const char *filename)
-   if (err)
-     return NULL;
-   io->device = 0;
-+  io->name = 0;
-   grub_file_close (io);
-   return ret;
- }
-diff --git a/grub-core/io/gzio.c b/grub-core/io/gzio.c
-index 59ad6da..af222a8 100644
---- a/grub-core/io/gzio.c
-+++ b/grub-core/io/gzio.c
-@@ -1259,6 +1259,7 @@ grub_gzio_close (grub_file_t file)
- 
-   /* No need to close the same device twice.  */
-   file->device = 0;
-+  file->name = 0;
- 
-   return grub_errno;
- }
-diff --git a/grub-core/io/lzopio.c b/grub-core/io/lzopio.c
-index 2895e21..0606d41 100644
---- a/grub-core/io/lzopio.c
-+++ b/grub-core/io/lzopio.c
-@@ -525,6 +525,7 @@ grub_lzopio_close (grub_file_t file)
- 
-   /* Device must not be closed twice.  */
-   file->device = 0;
-+  file->name = 0;
-   return grub_errno;
- }
- 
-diff --git a/grub-core/io/xzio.c b/grub-core/io/xzio.c
-index bcce242..10eb595 100644
---- a/grub-core/io/xzio.c
-+++ b/grub-core/io/xzio.c
-@@ -319,6 +319,7 @@ grub_xzio_close (grub_file_t file)
- 
-   /* Device must not be closed twice.  */
-   file->device = 0;
-+  file->name = 0;
-   return grub_errno;
- }
- 
-diff --git a/grub-core/kern/file.c b/grub-core/kern/file.c
-index 24da12b..9083e4f 100644
---- a/grub-core/kern/file.c
-+++ b/grub-core/kern/file.c
-@@ -188,6 +188,7 @@ grub_file_close (grub_file_t file)
-   if (file->device)
-     grub_device_close (file->device);
-   grub_free (file->name);
-+  file->name = 0;
-   grub_free (file);
-   return grub_errno;
- }
--- 
-1.8.5.1
-
+/
+    Leif
 
