@@ -1,50 +1,62 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VsT2F-0006T5-A1
-	for mharc-grub-devel@gnu.org; Mon, 16 Dec 2013 02:56:15 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:47191)
+	id 1VsVD5-0000dv-W6
+	for mharc-grub-devel@gnu.org; Mon, 16 Dec 2013 05:15:35 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:45245)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <zoran.stojsavljevic@intel.com>) id 1VsT28-0006Si-9w
-	for grub-devel@gnu.org; Mon, 16 Dec 2013 02:56:14 -0500
+	(envelope-from <mswilson@gmail.com>) id 1VsJlh-0000pQ-Lh
+	for grub-devel@gnu.org; Sun, 15 Dec 2013 17:02:42 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <zoran.stojsavljevic@intel.com>) id 1VsT22-00071E-Gp
-	for grub-devel@gnu.org; Mon, 16 Dec 2013 02:56:08 -0500
-Received: from mga14.intel.com ([143.182.124.37]:64666)
+	(envelope-from <mswilson@gmail.com>) id 1VsJlZ-0005f6-83
+	for grub-devel@gnu.org; Sun, 15 Dec 2013 17:02:33 -0500
+Received: from mail-pd0-x22f.google.com ([2607:f8b0:400e:c02::22f]:65461)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <zoran.stojsavljevic@intel.com>) id 1VsT22-00070e-A9
-	for grub-devel@gnu.org; Mon, 16 Dec 2013 02:56:02 -0500
-Received: from fmsmga001.fm.intel.com ([10.253.24.23])
-	by azsmga102.ch.intel.com with ESMTP; 15 Dec 2013 23:55:59 -0800
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="4.95,493,1384329600"; d="scan'208";a="444858417"
-Received: from irsmsx101.ger.corp.intel.com ([163.33.3.153])
-	by fmsmga001.fm.intel.com with ESMTP; 15 Dec 2013 23:55:36 -0800
-Received: from irsmsx105.ger.corp.intel.com (163.33.3.28) by
-	IRSMSX101.ger.corp.intel.com (163.33.3.153) with Microsoft SMTP Server
-	(TLS) id 14.3.123.3; Mon, 16 Dec 2013 07:54:10 +0000
-Received: from irsmsx104.ger.corp.intel.com ([169.254.5.135]) by
-	IRSMSX105.ger.corp.intel.com ([169.254.7.215]) with mapi id
-	14.03.0123.003; Mon, 16 Dec 2013 07:54:11 +0000
-From: "Stojsavljevic, Zoran" <zoran.stojsavljevic@intel.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: RE: GRUB configure option --with-platform=coreboot
-Thread-Topic: GRUB configure option --with-platform=coreboot
-Thread-Index: AQHO+A/aAFiT0W1NKEStkNMKYxqUSppWd2KQ
-Date: Mon, 16 Dec 2013 07:54:09 +0000
-Message-ID: <67BFA875989E5748A862DFF55409F2A21B141868@IRSMSX104.ger.corp.intel.com>
-References: <67BFA875989E5748A862DFF55409F2A21B141344@IRSMSX104.ger.corp.intel.com>
-	<CAEaD8JMrZDyo3QMMfW7qTH5UygowCH8vFVh+0-X-zNC6x0+cxw@mail.gmail.com>
-In-Reply-To: <CAEaD8JMrZDyo3QMMfW7qTH5UygowCH8vFVh+0-X-zNC6x0+cxw@mail.gmail.com>
-Accept-Language: en-GB, en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-x-originating-ip: [163.33.239.180]
-Content-Type: text/plain; charset="us-ascii"
+	(envelope-from <mswilson@gmail.com>) id 1VsJlY-0005en-Rn
+	for grub-devel@gnu.org; Sun, 15 Dec 2013 17:02:25 -0500
+Received: by mail-pd0-f175.google.com with SMTP id w10so4545161pde.20
+	for <grub-devel@gnu.org>; Sun, 15 Dec 2013 14:02:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=sender:date:from:to:cc:subject:message-id:references:mime-version
+	:content-type:content-disposition:content-transfer-encoding
+	:in-reply-to:user-agent;
+	bh=4t/fNHtwagpvQNm2g7zSmj5wU5qwNsxjGJivZ8ppBnw=;
+	b=KmOOzY9WPjUOdP7F8ge1FZSCA09Wj4tN2FKwzSk0zSagDoHBSoE6tg4eqrnSOTMdux
+	Ao2DD5OePIRA9Hz185hz9imnHlFAuEAn0/QIx3qKmSXJnCeP+IZJY/CVCsWItJ4baL0S
+	F5BdO/7Nol0IldbwG/vwzK4gzuMmkDMk0S5Veib1LsPvTkfaQ2+F0btCWNzPbwCyInW8
+	UpNb5zlr73ra3pU1fJkbAgzSrOILHXfcljD2G/DuliPfSkyw69DIh/giZN2ZotWvjoJI
+	9Pl6oJ+pUkrAyCbLao0FXV6ijO2DYo8pHCoowKefbMolf6h0kgaow30tUwWN9ahh2hxN
+	YvWg==
+X-Received: by 10.68.172.65 with SMTP id ba1mr16612905pbc.18.1387144943093;
+	Sun, 15 Dec 2013 14:02:23 -0800 (PST)
+Received: from mswilson@gmail.com (54-240-196-169.amazon.com. [54.240.196.169])
+	by mx.google.com with ESMTPSA id
+	i10sm29156177pat.11.2013.12.15.14.02.19 for <multiple recipients>
+	(version=TLSv1 cipher=RC4-SHA bits=128/128);
+	Sun, 15 Dec 2013 14:02:21 -0800 (PST)
+Sender: Matt Wilson <mswilson@gmail.com>
+Received: by mswilson@gmail.com (sSMTP sendmail emulation);
+	Sun, 15 Dec 2013 14:02:18 -0800
+Date: Sun, 15 Dec 2013 14:02:18 -0800
+From: Matt Wilson <msw@linux.com>
+To: Ian Campbell <Ian.Campbell@citrix.com>
+Subject: Re: [Xen-devel] Grant table version
+Message-ID: <20131215220216.GB993@u109add4315675089e695.ant.amazon.com>
+References: <526EA78A.6020104@gmail.com> <526EAF78.2070408@citrix.com>
+	<5270FAF6.30600@gmail.com>
+	<1383234503.25018.117.camel@dagon.hellion.org.uk>
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 143.182.124.37
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <1383234503.25018.117.camel@dagon.hellion.org.uk>
+User-Agent: Mutt/1.5.21 (2010-09-15)
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2607:f8b0:400e:c02::22f
+X-Mailman-Approved-At: Mon, 16 Dec 2013 05:15:34 -0500
+Cc: Vladimir =?utf-8?Q?'=CF=86-coder=2Fphcoder'?= Serbinenko
+	<phcoder@gmail.com>, "xen-devel@lists.xen.org" <xen-devel@lists.xen.org>,
+	The development of GRUB 2 <grub-devel@gnu.org>,
+	Andrew Cooper <andrew.cooper3@citrix.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -57,79 +69,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 16 Dec 2013 07:56:14 -0000
+X-List-Received-Date: Sun, 15 Dec 2013 22:02:42 -0000
 
-Vladimir writes: "Short answer: libfreetype-dev. I'll make message a little=
- bit more informative"
+On Thu, Oct 31, 2013 at 03:48:23PM +0000, Ian Campbell wrote:
+> On Wed, 2013-10-30 at 13:26 +0100, Vladimir 'φ-coder/phcoder' Serbinenko
+> wrote:
+> 
+> > > From this point of view, the safe course of action is to use whichever
+> > > type of grants you want, then tear down all the front/back pairs, and
+> > > reset the version to v1 before handing off.
+> > > 
+> > Thank you, that's what I did now.
+> 
+> FWIW I don't think there is any need for pvgrub to be using the sorts of
+> advanced features enabled by gnttab v2. Even Linux doesn't use most
+> (any?) of them ;-)
 
-Please, do so.
+Indeed. Vladimir, for maximum compatibility with various versions of
+Xen, it would probably be best to use gnttab v1 only.
 
-Thank you,
-Zoran
-_______
-Most of The Time you should be "intel inside" to be capable to think "out o=
-f the box".
-
-From: grub-devel-bounces+zoran.stojsavljevic=3Dintel.com@gnu.org [mailto:gr=
-ub-devel-bounces+zoran.stojsavljevic=3Dintel.com@gnu.org] On Behalf Of Vlad=
-imir 'phcoder' Serbinenko
-Sent: Friday, December 13, 2013 3:30 PM
-To: The development of GNU GRUB
-Subject: Re: GRUB configure option --with-platform=3Dcoreboot
-Short answer: libfreetype-dev. I'll make message a little bit more informat=
-ive
-On Dec 13, 2013 3:17 PM, "Stojsavljevic, Zoran" <zoran.stojsavljevic@intel.=
-com> wrote:
-Hello,
-
-So far, I was able to manage to understand how to configure and update/upgr=
-ade GRUB in various scenarios.
-
-Today, I again did git clone grub development master tree (snapshot), and t=
-ried to configure for platform coreboot, instead configuring for i386-pc.
-
-After performing ./autogen.sh I executed:
-./configure --with-platform=3Dcoreboot --prefix=3D/usr/local --sysconfdir=
-=3D/etc
-
-The following error poped up: configure: error: qemu, powerpc-ieee1275, cor=
-eboot and loongson ports needs build-time grub-mkfont
-
-I went to investigate a bit, and found that script configure.ac expects to =
-have ready/available tool/script called: grub-mkfont.
-
-In fact, I do not have this one in my /usr (as for example /usr/local/sbin/=
-grub-mkconfig):
-[zoran@localhost usr]$ pwd
-/usr
-[zoran@localhost usr]$ find . -name grub-mkconfig
-find: `./libexec/initscripts/legacy-actions/auditd': Permission denied
-find: `./lib/firewalld': Permission denied
-./local/sbin/grub-mkconfig
-find: `./share/polkit-1/rules.d': Permission denied
-[zoran@localhost usr]$ find . -name grub-mkfont
-find: `./libexec/initscripts/legacy-actions/auditd': Permission denied
-find: `./lib/firewalld': Permission denied
-find: `./share/polkit-1/rules.d': Permission denied
-[zoran@localhost usr]$
-
-Question: how to fix this error? How to obtain script called grub-mkfont? I=
-s there any known workaround for this?
-
-YES, it is good to have SeaBIOS as Coreboot payload, since using FSP + Core=
-boot + SeaBIOS I can boot both Win7/Win8.x as well as Linux via GRUB, but I=
- wanted also to try GRUB as payload to Coreboot!
-
-Thank you,
-Zoran
-
-Intel GmbH
-Dornacher Strasse 1
-85622 Feldkirchen/Muenchen, Deutschland
-Sitz der Gesellschaft: Feldkirchen bei Muenchen
-Geschaeftsfuehrer: Christian Lamprechter, Hannes Schwaderer, Douglas Lusk
-Registergericht: Muenchen HRB 47456
-Ust.-IdNr./VAT Registration No.: DE129385895
-Citibank Frankfurt a.M. (BLZ 502 109 00) 600119052
-
+--msw
 
