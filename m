@@ -1,46 +1,57 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VsWvz-0007Co-0b
-	for mharc-grub-devel@gnu.org; Mon, 16 Dec 2013 07:06:03 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:46909)
+	id 1VsXiF-0006lv-EJ
+	for mharc-grub-devel@gnu.org; Mon, 16 Dec 2013 07:55:55 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:56050)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <samuel.thibault@ens-lyon.org>) id 1VsWvp-0007A5-Fb
-	for grub-devel@gnu.org; Mon, 16 Dec 2013 07:06:00 -0500
+	(envelope-from <Christian.melki@saabgroup.com>) id 1VsXi4-0006lY-Tx
+	for grub-devel@gnu.org; Mon, 16 Dec 2013 07:55:53 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <samuel.thibault@ens-lyon.org>) id 1VsWvh-0006hk-Nd
-	for grub-devel@gnu.org; Mon, 16 Dec 2013 07:05:53 -0500
-Received: from mail3-relais-sop.national.inria.fr ([192.134.164.104]:31055)
-	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <samuel.thibault@ens-lyon.org>) id 1VsWvh-0006hf-Cw
-	for grub-devel@gnu.org; Mon, 16 Dec 2013 07:05:45 -0500
-X-IronPort-AV: E=Sophos;i="4.95,494,1384297200"; d="scan'208";a="41268800"
-Received: from unknown (HELO type.ipv6) ([193.50.110.214])
-	by mail3-relais-sop.national.inria.fr with ESMTP/TLS/DHE-RSA-AES128-SHA;
-	16 Dec 2013 13:05:43 +0100
-Received: from samy by type.ipv6 with local (Exim 4.80)
-	(envelope-from <samuel.thibault@ens-lyon.org>)
-	id 1VsWvf-0003JC-EV; Mon, 16 Dec 2013 13:05:43 +0100
-Date: Mon, 16 Dec 2013 13:05:43 +0100
-From: Samuel Thibault <samuel.thibault@ens-lyon.org>
-To: Ian Campbell <Ian.Campbell@citrix.com>
-Subject: Re: [Xen-devel] [PATCH 0/4] Turn-key PV-GRUB2 installation
-Message-ID: <20131216120543.GB9840@type.bordeaux.inria.fr>
-Mail-Followup-To: Samuel Thibault <samuel.thibault@ens-lyon.org>,
-	Ian Campbell <Ian.Campbell@citrix.com>,
-	Colin Watson <cjwatson@ubuntu.com>, grub-devel@gnu.org,
-	xen-devel@lists.xen.org
-References: <20131212153643.GA1431@riva.ucam.org>
-	<1387194123.20076.86.camel@kazak.uk.xensource.com>
+	(envelope-from <Christian.melki@saabgroup.com>) id 1VsXhv-00048O-S3
+	for grub-devel@gnu.org; Mon, 16 Dec 2013 07:55:44 -0500
+Received: from gate2.combitech.se ([146.75.247.197]:59026
+	helo=weald2.air.saab.se) by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <Christian.melki@saabgroup.com>) id 1VsXhv-00045x-HO
+	for grub-devel@gnu.org; Mon, 16 Dec 2013 07:55:35 -0500
+Received: from mailhub1.air.saab.se ([136.163.213.4])
+	by weald2.air.saab.se (8.14.4/8.14.4) with ESMTP id rBGCtJOY013874
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=NO)
+	for <grub-devel@gnu.org>; Mon, 16 Dec 2013 13:55:19 +0100
+Received: from corpappl743.corp.saab.se ([136.163.101.18])
+	by mailhub1.air.saab.se (8.13.8/8.13.8) with ESMTP id rBGCrTQt030484
+	for <grub-devel@gnu.org>; Mon, 16 Dec 2013 13:53:29 +0100
+Received: from CORPAPPL747.corp.saab.se ([169.254.4.13]) by
+	corpappl743.corp.saab.se ([136.163.101.18]) with mapi id 14.03.0158.001;
+	Mon, 16 Dec 2013 13:53:29 +0100
+From: "Melki Christian (consultant)" <Christian.melki@saabgroup.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: RE: [PATCH] EHCI/USBMS corrections
+Thread-Topic: [PATCH] EHCI/USBMS corrections
+Thread-Index: AQHO9+M0Z9KSp5OdukaQgjPWZOh0+ZpWy0ew
+Date: Mon, 16 Dec 2013 12:53:29 +0000
+Message-ID: <BBCDB0B9B472124D9EED8CB900AA04CA1F95D181@corpappl747.corp.saab.se>
+References: <52AACEDA.9060201@volny.cz>
+In-Reply-To: <52AACEDA.9060201@volny.cz>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+x-originating-ip: [139.58.76.39]
+Content-Type: text/plain; charset="iso-8859-2"
+Content-Transfer-Encoding: quoted-printable
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <1387194123.20076.86.camel@kazak.uk.xensource.com>
-User-Agent: Mutt/1.5.21+34 (58baf7c9f32f) (2010-12-30)
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 192.134.164.104
-Cc: grub-devel@gnu.org, Colin Watson <cjwatson@ubuntu.com>,
-	xen-devel@lists.xen.org
+X-Saab-MailScanner-Information: Please contact the ISP for more information
+X-Saab-MailScanner-ID: rBGCrTQt030484
+X-Saab-MailScanner: Found to be clean
+X-Saab-MailScanner-SpamCheck: not spam (whitelisted),
+	SpamAssassin (not cached, score=1.792, required 5, BAYES_40 -0.00,
+	PB_NE_FROMS 1.00, RDNS_NONE 0.79)
+X-Saab-MailScanner-From: christian.melki@saabgroup.com
+X-Saab-MailScanner-Watermark: 1387803213.93409@t7ZwgKD2npuy3OU+lTTSzA
+X-Greylist: Sender IP whitelisted, not delayed by milter-greylist-4.2.7
+	(weald2.air.saab.se [136.163.212.4]);
+	Mon, 16 Dec 2013 13:55:19 +0100 (CET)
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
+X-Received-From: 146.75.247.197
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -53,15 +64,15 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 16 Dec 2013 12:06:00 -0000
+X-List-Received-Date: Mon, 16 Dec 2013 12:55:53 -0000
 
-Ian Campbell, le Mon 16 Dec 2013 11:42:03 +0000, a écrit :
-> I wonder if it might be possible to chainload somehow from dom0's
-> pvgrub1 to a pvgrub2 from within the guest.
+Ale=B9,
 
-I don't see any ground reason why it shouldn't be possible. I don't have
-a pvgrub2 image under my hand, but pvgrub1 is able to chainload itself,
-for instance.
+On my client, the patch looks truncated. I don't feel like rewriting it by =
+hand.
+Can you encapsulate it somehow? I'd like to try too. Just to get some gener=
+ic feel for the patch, not that I have any current major problems.
 
-Samuel
+Regards,
+Christian
 
