@@ -1,46 +1,55 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VsfD0-0004RG-Ac
-	for mharc-grub-devel@gnu.org; Mon, 16 Dec 2013 15:56:10 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:37526)
+	id 1VsfYB-0001b1-Cq
+	for mharc-grub-devel@gnu.org; Mon, 16 Dec 2013 16:18:03 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:42780)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <starous@volny.cz>) id 1VsfCr-0004Fk-Bf
-	for grub-devel@gnu.org; Mon, 16 Dec 2013 15:56:08 -0500
+	(envelope-from <phcoder@gmail.com>) id 1VsfY4-0001af-QH
+	for grub-devel@gnu.org; Mon, 16 Dec 2013 16:18:01 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <starous@volny.cz>) id 1VsfCj-0004PW-Mk
-	for grub-devel@gnu.org; Mon, 16 Dec 2013 15:56:01 -0500
-Received: from gmmr2.centrum.cz ([46.255.227.252]:47403)
+	(envelope-from <phcoder@gmail.com>) id 1VsfXz-00030v-4l
+	for grub-devel@gnu.org; Mon, 16 Dec 2013 16:17:56 -0500
+Received: from mail-ea0-f172.google.com ([209.85.215.172]:39415)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <starous@volny.cz>) id 1VsfCj-0004PK-As
-	for grub-devel@gnu.org; Mon, 16 Dec 2013 15:55:53 -0500
-Received: from gm-as2.cent (unknown [10.32.3.102])
-	by gmmr2.centrum.cz (Postfix) with ESMTP id 73E186000291
-	for <grub-devel@gnu.org>; Mon, 16 Dec 2013 21:55:50 +0100 (CET)
-Received: by gm-as2.cent (Postfix, from userid 65534)
-	id 67C896F7E444E; Mon, 16 Dec 2013 21:55:50 +0100 (CET)
-X-Original-From: starous@volny.cz
-X-Envelope-To: grub-devel@gnu.org
-X-Original-IP: 193.86.90.90
-Received: from [192.168.6.11] (unknown [193.86.90.90])
-	by gm-smtp1.centrum.cz (Postfix) with ESMTPX id 8138460049969
-	for <grub-devel@gnu.org>; Mon, 16 Dec 2013 21:55:49 +0100 (CET)
-Message-ID: <52AF68D1.9060303@volny.cz>
-Date: Mon, 16 Dec 2013 21:55:45 +0100
-From: =?UTF-8?B?QWxlxaEgTmVzcnN0YQ==?= <starous@volny.cz>
+	(envelope-from <phcoder@gmail.com>) id 1VsfXy-00030r-RE
+	for grub-devel@gnu.org; Mon, 16 Dec 2013 16:17:51 -0500
+Received: by mail-ea0-f172.google.com with SMTP id q10so2111998ead.31
+	for <grub-devel@gnu.org>; Mon, 16 Dec 2013 13:17:15 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type;
+	bh=64E5q4elGA6TSjlMj/B1v8LMz+3klBaz6Sm3BQBDAu0=;
+	b=w25gzgTs9xpNegH5sbrKqEbBLCags6jSJ3HxBW02+Nl85yWbDz4WF2GSru7UQb2NDG
+	VZfCN95yVJzIa+XHlxNVkvY/e462fnjDMHXVU8XNBw/HIXO7mh+DbtIRQfZnigTZrb4x
+	e/vvKIqz2KCIC5gn0FdAoVTWurmxHPLqL9JoYTZVPMUzoNtxJjFH1oiXGB3U5xg4JTVm
+	dhHfO6f8vRvKCeyXkkbZmYdWNv/V9EfC30nLb557AVGtcF1tX0JhBlzxTyKSYxGb6UES
+	mDEr1RzcVlq4/4pLxwsbwxazMaghhMKKXL5wo7lzsuQEixjW5ljIycjOuVOrzG233uoF
+	i31g==
+X-Received: by 10.14.172.130 with SMTP id t2mr18911629eel.68.1387228634977;
+	Mon, 16 Dec 2013 13:17:14 -0800 (PST)
+Received: from [192.168.1.16] (85-188.196-178.cust.bluewin.ch.
+	[178.196.188.85])
+	by mx.google.com with ESMTPSA id h48sm46672681eev.3.2013.12.16.13.17.13
+	for <grub-devel@gnu.org>
+	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
+	Mon, 16 Dec 2013 13:17:13 -0800 (PST)
+Message-ID: <52AF6DD8.1050407@gmail.com>
+Date: Mon, 16 Dec 2013 22:17:12 +0100
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
 User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:24.0) Gecko/20100101 Thunderbird/24.2.0
+	rv:17.0) Gecko/20131103 Icedove/17.0.10
 MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH] EHCI/USBMS corrections
-References: <52AACEDA.9060201@volny.cz>	<BBCDB0B9B472124D9EED8CB900AA04CA1F95D181@corpappl747.corp.saab.se>	<20131216145849.4912F50C@volny.cz>
-	<BBCDB0B9B472124D9EED8CB900AA04CA1F95D1AD@corpappl747.corp.saab.se>
-In-Reply-To: <BBCDB0B9B472124D9EED8CB900AA04CA1F95D1AD@corpappl747.corp.saab.se>
+To: grub-devel@gnu.org
+Subject: Re: [PATCH] add fdt prerequisites for arm64 UEFI Linux loader
+References: <20131216135210.GU22356@rocoto.smurfnet.nu>
+In-Reply-To: <20131216135210.GU22356@rocoto.smurfnet.nu>
 X-Enigmail-Version: 1.6
-OpenPGP: id=9AEF08D1
-Content-Type: multipart/signed; micalg=pgp-sha256;
+Content-Type: multipart/signed; micalg=pgp-sha512;
 	protocol="application/pgp-signature";
-	boundary="USfEHBG1g9TwXL0a8MT4HWOQal8QoWSUC"
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
-X-Received-From: 46.255.227.252
+	boundary="rBDc975AcRq4bmnTa97XOploCqjESpsKv"
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+	[fuzzy]
+X-Received-From: 209.85.215.172
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -53,193 +62,139 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 16 Dec 2013 20:56:08 -0000
+X-List-Received-Date: Mon, 16 Dec 2013 21:18:02 -0000
 
 This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---USfEHBG1g9TwXL0a8MT4HWOQal8QoWSUC
-Content-Type: multipart/mixed;
- boundary="------------020902010505070902040806"
-
-This is a multi-part message in MIME format.
---------------020902010505070902040806
+--rBDc975AcRq4bmnTa97XOploCqjESpsKv
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-Dne 16.12.2013 15:42, Melki Christian (consultant) napsal(a):
-> I think there was more than that.
-> Several lines was more than 80 chars long with diff additions. Cutting =
-and pasting them that was wrapped by some client leads to errors.
-Yes, you are right.
-You can find patch in attachment - I hope in this form it will be OK.
-Sorry for inconvenience related to this patch.
+On 16.12.2013 14:52, Leif Lindholm wrote:
+>=20
+> 0001-fdt-additions-required-for-arm64-Linux-loader.patch
+>=20
+>=20
+>>From ac2166a62495381736fa05668035230607d1bb3d Mon Sep 17 00:00:00 2001
+> From: Leif Lindholm <leif.lindholm@linaro.org>
+> Date: Wed, 4 Dec 2013 13:09:21 +0000
+> Subject: [PATCH 1/2] fdt: additions required for arm64 Linux loader
+>=20
+> - Add grub_fdt_create_empty_tree() function.
+> - Add 64-bit setprop.
+> ---
+>  grub-core/lib/fdt.c |   28 ++++++++++++++++++++++++++++
+>  include/grub/fdt.h  |   20 ++++++++++++++++++++
+>  2 files changed, 48 insertions(+)
+>=20
+> diff --git a/grub-core/lib/fdt.c b/grub-core/lib/fdt.c
+> index 9f34dc7..fb13672 100644
+> --- a/grub-core/lib/fdt.c
+> +++ b/grub-core/lib/fdt.c
+> @@ -423,3 +423,31 @@ int grub_fdt_set_prop (void *fdt, unsigned int nod=
+eoffset, const char *name,
+>    grub_memcpy (prop + 3, val, len);
+>    return 0;
+>  }
+> +
+> +int
+> +grub_fdt_create_empty_tree (void *fdt, unsigned int size)
+> +{
+> +  struct grub_fdt_empty_tree *et;
+> +
+> +  if (size < GRUB_FDT_EMPTY_TREE_SZ)
+> +    return -1;
+> +
+> +  grub_memset (fdt, 0, size);
+> +  et =3D fdt;
+> +
+> +  et->empty_node.node_end =3D grub_cpu_to_be32 (FDT_END);
+> +  et->empty_node.prop_end =3D grub_cpu_to_be32 (FDT_END_NODE);
+grub_cpu_to_be32_compile_time is better suited.
+> +  et->empty_node.prop_start =3D grub_cpu_to_be32 (FDT_BEGIN_NODE);
+> +  ((struct grub_fdt_empty_tree *) fdt)->header.off_mem_rsvmap =3D
+> +    grub_cpu_to_be32 (ALIGN_UP (sizeof (grub_fdt_header_t), 8));
+> +
+> +  grub_fdt_set_off_dt_strings (fdt, sizeof (*et));
+> +  grub_fdt_set_off_dt_struct (fdt, sizeof (grub_fdt_header_t) + 16);
+> +  grub_fdt_set_version (fdt, FDT_SUPPORTED_VERSION);
+> +  grub_fdt_set_last_comp_version (fdt, FDT_SUPPORTED_VERSION);
+> +  grub_fdt_set_size_dt_struct (fdt, sizeof (et->empty_node));
+> +  grub_fdt_set_totalsize (fdt, size);
+> +  grub_fdt_set_magic (fdt, FDT_MAGIC);
+> +
+> +  return 0;
+> +}
+> diff --git a/include/grub/fdt.h b/include/grub/fdt.h
+> index 2ad0536..bbc88ec 100644
+> --- a/include/grub/fdt.h
+> +++ b/include/grub/fdt.h
+> @@ -36,6 +36,19 @@ typedef struct {
+>  	grub_uint32_t size_dt_struct;
+>  } grub_fdt_header_t;
+> =20
+> +struct grub_fdt_empty_tree {
+> +  grub_fdt_header_t header;
+> +  grub_uint64_t empty_rsvmap[2];
+> +  struct {
+> +    grub_uint32_t prop_start;
+> +    grub_uint8_t name[1];
+> +    grub_uint32_t prop_end;
+> +    grub_uint32_t node_end;
+> +  } empty_node;
+> +};
+> +
+> +#define GRUB_FDT_EMPTY_TREE_SZ  sizeof (struct grub_fdt_empty_tree)
+> +
+>  #define grub_fdt_get_header(fdt, field)	\
+>  	grub_be_to_cpu32(((const grub_fdt_header_t *)(fdt))->field)
+>  #define grub_fdt_set_header(fdt, field, value)	\
+> @@ -82,6 +95,7 @@ typedef struct {
+>  #define grub_fdt_set_size_dt_struct(fdt, value)	\
+>  	grub_fdt_set_header(fdt, size_dt_struct, value)
+> =20
+> +int grub_fdt_create_empty_tree (void *fdt, unsigned int size);
+>  int grub_fdt_check_header (void *fdt, unsigned int size);
+>  int grub_fdt_find_subnode (const void *fdt, unsigned int parentoffset,=
 
->> ... I'd like to try too. Just to get some
->> generic feel for the patch, not that I have any current major problems=
-=2E
-The problem is random and depends most probably on speed of CPU and EHCI
-DMA access. On my desktop PC it usually does not happen but it often
-happened on my old notebook where I tried replicate the problem "flash
-drive timing out, can't boot vmlinuz/initrd (coreboot payload)".
+>  			   const char *name);
+> @@ -96,4 +110,10 @@ int grub_fdt_set_prop (void *fdt, unsigned int node=
+offset, const char *name,
+>    grub_fdt_set_prop ((fdt), (nodeoffset), (name), &_val, 4);	\
+>  })
+> =20
+> +#define grub_fdt_set_prop64(fdt, nodeoffset, name, val)        \
+> +({ \
+> +  grub_uint64_t _val =3D grub_cpu_to_be64(val); \
+> +  grub_fdt_set_prop ((fdt), (nodeoffset), (name), &_val, 8);   \
+> +})
+> +
+Why not make it into inline function?
+>  #endif	/* ! GRUB_FDT_HEADER */
+> -- 1.7.10.4
+>=20
+>=20
+>=20
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+>=20
 
-The problem never happens if "ehci" debugging is on (debug=3D"ehci" or
-debug=3D"all") - it is because in this case the debugging texts make
-sufficient delay between setup of transfer QH/TD(s) and first test of QH
-TD overlay state.
 
-BR,
-Ales
 
---------------020902010505070902040806
-Content-Type: text/x-patch;
- name="usb_patch_131212_0.diff"
-Content-Transfer-Encoding: quoted-printable
-Content-Disposition: attachment;
- filename="usb_patch_131212_0.diff"
-
-diff -purB '--exclude=3D.git*' ./grub/grub-core/bus/usb/ehci.c ./grub_pat=
-ched/grub-core/bus/usb/ehci.c
---- ./grub/grub-core/bus/usb/ehci.c	2013-12-13 08:37:58.898205106 +0100
-+++ ./grub_patched/grub-core/bus/usb/ehci.c	2013-12-12 23:39:39.048697014=
- +0100
-@@ -1483,6 +1483,8 @@ grub_ehci_parse_halt (grub_usb_controlle
-   else if ((token & GRUB_EHCI_STATUS_MISSDMF) !=3D 0)
-     err =3D GRUB_USB_ERR_DATA;
-=20
-+  grub_dprintf ("usb", "EHCI-halt: token=3D%08x\n", token);
-+
-   return err;
- }
-=20
-@@ -1513,7 +1515,7 @@ grub_ehci_check_transfer (grub_usb_contr
-   struct grub_ehci *e =3D dev->data;
-   struct grub_ehci_transfer_controller_data *cdata =3D
-     transfer->controller_data;
--  grub_uint32_t token;
-+  grub_uint32_t token, token_ftd;
-=20
-   grub_dprintf ("ehci",
- 		"check_transfer: EHCI STATUS=3D%08x, cdata=3D%p, qh=3D%p\n",
-@@ -1541,13 +1543,18 @@ grub_ehci_check_transfer (grub_usb_contr
-     return grub_ehci_parse_notrun (dev, transfer, actual);
-=20
-   token =3D grub_le_to_cpu32 (cdata->qh_virt->td_overlay.token);
-+  /* If the transfer consist from only one TD, we should check */
-+  /* if the TD was really executed and deactivated - to prevent */
-+  /* false detection of transfer finish. */
-+  token_ftd =3D grub_le_to_cpu32 (cdata->td_first_virt->token);
-=20
-   /* Detect QH halted */
-   if ((token & GRUB_EHCI_STATUS_HALTED) !=3D 0)
-     return grub_ehci_parse_halt (dev, transfer, actual);
-=20
-   /* Detect QH not active - QH is not active and no next TD */
--  if ((token & GRUB_EHCI_STATUS_ACTIVE) =3D=3D 0)
-+  if (token && ((token & GRUB_EHCI_STATUS_ACTIVE) =3D=3D 0)
-+	&& ((token_ftd & GRUB_EHCI_STATUS_ACTIVE) =3D=3D 0))
-     {
-       /* It could be finish at all or short packet condition */
-       if ((grub_le_to_cpu32 (cdata->qh_virt->td_overlay.next_td)
-diff -purB '--exclude=3D.git*' ./grub/grub-core/bus/usb/usbtrans.c ./grub=
-_patched/grub-core/bus/usb/usbtrans.c
---- ./grub/grub-core/bus/usb/usbtrans.c	2013-12-13 08:37:58.901538939 +01=
-00
-+++ ./grub_patched/grub-core/bus/usb/usbtrans.c	2013-12-12 22:45:44.07754=
-7313 +0100
-@@ -302,7 +302,7 @@ grub_usb_bulk_finish_readwrite (grub_usb
-     toggle =3D transfer->transactions[transfer->last_trans].toggle ? 0 :=
- 1;
-   else
-     toggle =3D dev->toggle[transfer->endpoint]; /* Nothing done, take or=
-iginal */
--  grub_dprintf ("usb", "bulk: toggle=3D%d\n", toggle);
-+  grub_dprintf ("usb", "bulk: toggle[%d]=3D%d\n", transfer->endpoint, to=
-ggle);
-   dev->toggle[transfer->endpoint] =3D toggle;
-=20
-   if (transfer->dir =3D=3D GRUB_USB_TRANSFER_TYPE_IN)
-@@ -342,9 +342,9 @@ grub_usb_bulk_readwrite_packetize (grub_
- 				   grub_transfer_type_t type,
- 				   grub_size_t size, char *data)
- {
--  grub_size_t actual, transferred;
-+  grub_size_t actual=3D0, transferred;
-   grub_usb_err_t err =3D GRUB_USB_ERR_NONE;
--  grub_size_t current_size, position;
-+  grub_size_t current_size=3D0, position;
-   grub_size_t max_bulk_transfer_len =3D MAX_USB_TRANSFER_LEN;
-   grub_size_t max;
-=20
-@@ -369,7 +369,11 @@ grub_usb_bulk_readwrite_packetize (grub_
-     }
-=20
-   if (!err && transferred !=3D size)
-+	{
-     err =3D GRUB_USB_ERR_DATA;
-+    grub_dprintf ("usb", "short packet: size=3D%d, transferred=3D%d\n\t\=
-tcurrent_size=3D%d, actual=3D%d\n",
-+      size, transferred, current_size, actual);
-+	}
-   return err;
- }
-=20
-diff -purB '--exclude=3D.git*' ./grub/grub-core/disk/usbms.c ./grub_patch=
-ed/grub-core/disk/usbms.c
---- ./grub/grub-core/disk/usbms.c	2013-12-13 08:37:58.928209769 +0100
-+++ ./grub_patched/grub-core/disk/usbms.c	2013-12-12 21:50:07.680775667 +=
-0100
-@@ -298,6 +298,8 @@ grub_usbms_transfer_bo (struct grub_scsi
-   grub_usb_err_t errCSW =3D GRUB_USB_ERR_NONE;
-   int retrycnt =3D 3 + 1;
-  =20
-+  tag++;
-+ =20
-  retry:
-   retrycnt--;
-   if (retrycnt =3D=3D 0)
-@@ -306,7 +308,7 @@ grub_usbms_transfer_bo (struct grub_scsi
-   /* Setup the request.  */
-   grub_memset (&cbw, 0, sizeof (cbw));
-   cbw.signature =3D grub_cpu_to_le32 (0x43425355);
--  cbw.tag =3D tag++;
-+  cbw.tag =3D tag;
-   cbw.transfer_length =3D grub_cpu_to_le32 (size);
-   cbw.flags =3D (!read_write) << GRUB_USBMS_DIRECTION_BIT;
-   cbw.lun =3D scsi->lun; /* In USB MS CBW are LUN bits on another place =
-than in SCSI CDB, both should be set correctly. */
-@@ -328,6 +330,7 @@ grub_usbms_transfer_bo (struct grub_scsi
-    * XXX: Error recovery is maybe still not fully correct. */
-   err =3D grub_usb_bulk_write (dev->dev, dev->out,
- 			     sizeof (cbw), (char *) &cbw);
-+  grub_dprintf ("usb", "write: %d %d\n", err, GRUB_USB_ERR_STALL);
-   if (err)
-     {
-       if (err =3D=3D GRUB_USB_ERR_STALL)
-@@ -335,7 +338,7 @@ grub_usbms_transfer_bo (struct grub_scsi
- 	  grub_usb_clear_halt (dev->dev, dev->out->endp_addr);
- 	  goto CheckCSW;
- 	}
--      return grub_error (GRUB_ERR_IO, "USB Mass Storage request failed")=
-;
-+      goto retry;
-     }
-=20
-   /* Read/write the data, (maybe) according to specification.  */
-
---------------020902010505070902040806--
-
---USfEHBG1g9TwXL0a8MT4HWOQal8QoWSUC
+--rBDc975AcRq4bmnTa97XOploCqjESpsKv
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
-Version: GnuPG v2.0.22 (GNU/Linux)
-Comment: Using GnuPG with Thunderbird - http://www.enigmail.net/
+Version: GnuPG v1.4.15 (GNU/Linux)
+Comment: Using GnuPG with Icedove - http://www.enigmail.net/
 
-iF4EAREIAAYFAlKvaNIACgkQT72HYprvCNFwoQD+Iw6lKmigMg1cKaYt45Df9n5+
-sMiPuBBEkqKns/aBSeMA/j3bl9+Kn0XUD4nDqTboefc+soxhMWiZhcqXa/5utXpU
-=zpYm
+iF4EAREKAAYFAlKvbdgACgkQmBXlbbo5nOuk7gD/Xhn9aAqhUs8NaSrHppORSzNd
+VchHu95oLsPaK9+BsosA/0sqbYHY7uleXKxoWQ6VY5OZI7ffR7XsIynMcAypqWZM
+=fL2n
 -----END PGP SIGNATURE-----
 
---USfEHBG1g9TwXL0a8MT4HWOQal8QoWSUC--
+--rBDc975AcRq4bmnTa97XOploCqjESpsKv--
 
