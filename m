@@ -1,55 +1,46 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Vsaxn-0000Na-Kj
-	for mharc-grub-devel@gnu.org; Mon, 16 Dec 2013 11:24:11 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:53252)
+	id 1VscnC-0004no-C2
+	for mharc-grub-devel@gnu.org; Mon, 16 Dec 2013 13:21:22 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:33501)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Vsaxe-0000AN-SX
-	for grub-devel@gnu.org; Mon, 16 Dec 2013 11:24:10 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1Vscmz-0004jo-Jx
+	for grub-devel@gnu.org; Mon, 16 Dec 2013 13:21:20 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VsaxZ-0003rd-EU
-	for grub-devel@gnu.org; Mon, 16 Dec 2013 11:24:02 -0500
-Received: from mail-ee0-x229.google.com ([2a00:1450:4013:c00::229]:60788)
+	(envelope-from <arvidjaar@gmail.com>) id 1Vscmr-0001Ug-77
+	for grub-devel@gnu.org; Mon, 16 Dec 2013 13:21:09 -0500
+Received: from mail-la0-x22f.google.com ([2a00:1450:4010:c03::22f]:35667)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VsaxZ-0003qv-7k
-	for grub-devel@gnu.org; Mon, 16 Dec 2013 11:23:57 -0500
-Received: by mail-ee0-f41.google.com with SMTP id t10so2378956eei.28
-	for <grub-devel@gnu.org>; Mon, 16 Dec 2013 08:23:56 -0800 (PST)
+	(envelope-from <arvidjaar@gmail.com>) id 1Vscmq-0001UN-Rm
+	for grub-devel@gnu.org; Mon, 16 Dec 2013 13:21:01 -0500
+Received: by mail-la0-f47.google.com with SMTP id ep20so2843788lab.34
+	for <grub-devel@gnu.org>; Mon, 16 Dec 2013 10:20:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type;
-	bh=vPjj69r8HcMV7n5SAzEkoc3KTXrN0m9gAIeYBKqz+no=;
-	b=f5tKX7XfN9yZsD98Ig7x9cO3q/mftYKQyfjkzGQjdEO4zA2i2J34UhCQmOzHEFjclW
-	6ihyTwkDvWYe+cu47oSPrLakLmW10v8jU7fXYtp3ohWeMkQCLlS1/3tsbvi7HdnKmSvx
-	eJCc3UXd1jR9fC+IaMIvHxFtcIvYc20QUrYyGByImBMapsHtShZ/27mw//ASB3lc1PMs
-	DSHUK+yECGy+vnoFpBjg4RTsRhkRqLVWUSijH9YEdwEAcIZBUNe5MWTqYL8pRI4dX/ul
-	vs6LS8QpPnMJjB4QdsX65AeHl1O0WhneKaYtGRoJVMuPlEOKYGOHBetfLgN1AuwPw9Af
-	VH3A==
-X-Received: by 10.14.210.200 with SMTP id u48mr17602421eeo.63.1387211035979;
-	Mon, 16 Dec 2013 08:23:55 -0800 (PST)
-Received: from [192.168.1.16] (85-188.196-178.cust.bluewin.ch.
-	[178.196.188.85])
-	by mx.google.com with ESMTPSA id a51sm43961166eeh.8.2013.12.16.08.23.53
-	for <grub-devel@gnu.org>
-	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Mon, 16 Dec 2013 08:23:54 -0800 (PST)
-Message-ID: <52AF2906.3020106@gmail.com>
-Date: Mon, 16 Dec 2013 17:23:34 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:17.0) Gecko/20131103 Icedove/17.0.10
-MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH] add arm64 UEFI Linux loader
-References: <20131216135551.GV22356@rocoto.smurfnet.nu>
-In-Reply-To: <20131216135551.GV22356@rocoto.smurfnet.nu>
-X-Enigmail-Version: 1.6
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="3UbeVWRGSlabK4pInEaRDg006sASmJkKB"
+	h=from:to:subject:date:message-id:in-reply-to:references;
+	bh=2kYtC1o2GVck3u4TKj7hgrKa/fxlTfIyLob1pS3Ktsg=;
+	b=H5VN6wl7wLzYxg2cvSlZ+3sfMfZrpBjrkHnGggDsAsMiYJe+zVvfY/1bOS4E3r7ZR2
+	RZRbcnuGPMyNrLiA3J17yfsleT57ZgZy7WNt6WgA9sdXk5hvfT5udCThf9ZI4NsURA1M
+	30omlGAemp22AqEb6q50HRNbu5g8wJgzW4rB8hymKS9uCuSXPYYLmKLeUlBuYdtrog5S
+	BOQD8wiaPKSzch4hzPXnk14GfnaYxAM5xMwIIkDxUXtDYjpIoH+KbvZtIQ7bVAxAsFHh
+	qdSKFyvRkDqMn8lS6HNNgYi2O3onthFKmwwxjVogMoP5PqLPhs7YyB/3VPBFNobqUSjx
+	8heQ==
+X-Received: by 10.152.44.202 with SMTP id g10mr7403510lam.16.1387218059201;
+	Mon, 16 Dec 2013 10:20:59 -0800 (PST)
+Received: from localhost.localdomain (ppp91-76-134-134.pppoe.mtu-net.ru.
+	[91.76.134.134]) by mx.google.com with ESMTPSA id
+	y11sm10407016lbm.13.2013.12.16.10.20.58 for <grub-devel@gnu.org>
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Mon, 16 Dec 2013 10:20:58 -0800 (PST)
+From: Andrey Borzenkov <arvidjaar@gmail.com>
+To: grub-devel@gnu.org
+Subject: [PATCH 0/2] allow redirect of stderr in grub_util_exec*
+Date: Mon, 16 Dec 2013 22:20:50 +0400
+Message-Id: <1387218052-22765-1-git-send-email-arvidjaar@gmail.com>
+X-Mailer: git-send-email 1.8.4
+In-Reply-To: <20131216062201.45b549a4@opensuse.site>
+References: <20131216062201.45b549a4@opensuse.site>
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4013:c00::229
+X-Received-From: 2a00:1450:4010:c03::22f
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -62,42 +53,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 16 Dec 2013 16:24:10 -0000
+X-List-Received-Date: Mon, 16 Dec 2013 18:21:20 -0000
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---3UbeVWRGSlabK4pInEaRDg006sASmJkKB
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+> Hmm ... I'm not sure we really need it at all (in
+> grub_install_get_default_x86_platform). Directory /sys/firmware/efi is
+> not created by module efivars and we check whether this directory
+> exists. I think it can safely be removed.
 
-On 16.12.2013 14:55, Leif Lindholm wrote:
-> This loader supports booting using the UEFI stub method only.
->=20
-I don't see any loader attached to mail at all.
-> Currently debugging an issue with using the load_image method,
-> so usurping the current GRUB image context instead.
->=20
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
-> .
->=20
+OK, it was changed relatively recently so we still need modprobe but
+just need to silence it like it was before in shell code. What about
+the following?
 
+Andrey Borzenkov (2):
+  consolidate grub_util_exec code
+  use grub_util_exec_redirect_all to silence "moprobe efivars"
 
+ grub-core/osdep/linux/platform.c |   4 +-
+ grub-core/osdep/unix/exec.c      | 134 +++++++++++++++++++--------------------
+ include/grub/emu/exec.h          |   3 +
+ include/grub/osdep/exec_unix.h   |  39 ------------
+ 4 files changed, 70 insertions(+), 110 deletions(-)
+ delete mode 100644 include/grub/osdep/exec_unix.h
 
---3UbeVWRGSlabK4pInEaRDg006sASmJkKB
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+-- 
+1.8.4
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.15 (GNU/Linux)
-Comment: Using GnuPG with Icedove - http://www.enigmail.net/
-
-iF4EAREKAAYFAlKvKRkACgkQmBXlbbo5nOvDuQD+OOADyTTp+NoX3NF49LL5Nurf
-Blezj7JgfDpPGmlHTPcA/3EbpSeOgvVEjtCzRPmKPimx3LFsxe7GphKsqCJFaWkD
-=EvTY
------END PGP SIGNATURE-----
-
---3UbeVWRGSlabK4pInEaRDg006sASmJkKB--
 
