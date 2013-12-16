@@ -1,50 +1,41 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VsYeC-0001qD-BX
-	for mharc-grub-devel@gnu.org; Mon, 16 Dec 2013 08:55:48 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:39077)
+	id 1VsYw3-0007k0-Lj
+	for mharc-grub-devel@gnu.org; Mon, 16 Dec 2013 09:14:15 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:43017)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1VsYe5-0001p9-9O
-	for grub-devel@gnu.org; Mon, 16 Dec 2013 08:55:47 -0500
+	(envelope-from <starous@volny.cz>) id 1VsYvw-0007jA-VN
+	for grub-devel@gnu.org; Mon, 16 Dec 2013 09:14:13 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1VsYdz-0004s6-BD
-	for grub-devel@gnu.org; Mon, 16 Dec 2013 08:55:41 -0500
-Received: from mail-qe0-f53.google.com ([209.85.128.53]:60922)
+	(envelope-from <starous@volny.cz>) id 1VsYvs-00033A-L7
+	for grub-devel@gnu.org; Mon, 16 Dec 2013 09:14:08 -0500
+Received: from gmmr4.centrum.cz ([46.255.227.253]:52049)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1VsYdy-0004ry-RN
-	for grub-devel@gnu.org; Mon, 16 Dec 2013 08:55:35 -0500
-Received: by mail-qe0-f53.google.com with SMTP id nc12so3779719qeb.26
-	for <grub-devel@gnu.org>; Mon, 16 Dec 2013 05:55:34 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20130820;
-	h=x-gm-message-state:date:from:to:subject:message-id:mime-version
-	:content-type:content-disposition:user-agent;
-	bh=IBwLl5KbmyXfNnpsOM4w5PMbpzyk2crKVEyPTbZQLv8=;
-	b=cMlk2ggEN88HTK8Zp2L2gXJLPuAbetHigRJWa2icugtRQdRT27L2KQK96Pkbqa6lty
-	7davDRFIPmaXwv6HStzwhZdHNOil1wmFbx7NtJnpy2abQqCv1uPzlY6GN4tfiB5UcfrP
-	cCgt7nI2ld9I4KXkhP20VXj3A7nFtfn7ALlN8W+cnD9kHQm4K1wEoSMOdjpus+WnBKpb
-	CJkAgBsoO4+jVTnw7mDdv8BkEzgc19ge11B92Dn3BQFrwFWIpmcGLioJ0V4DCF4qfxG9
-	mxxQ6kF0SChPvYJ995SsvNwX6ZGZ3IkExpukkR+tvdk5eLUP9neTaSy/wXEcib1S3TIE
-	vEPg==
-X-Gm-Message-State: ALoCoQmI6C6ZRWH6/SU+1w2H0a4/Dd4rTwuAOiNHxpKUbzNAl3xcdpXy0XhJHj+wfRnGhtCM050I
-X-Received: by 10.229.53.68 with SMTP id l4mr32388010qcg.21.1387202134328;
-	Mon, 16 Dec 2013 05:55:34 -0800 (PST)
-Received: from rocoto.smurfnet.nu ([2001:4b98:dc0:41:216:3eff:fea7:75f3])
-	by mx.google.com with ESMTPSA id o3sm4000554qak.5.2013.12.16.05.55.32
-	for <grub-devel@gnu.org>
-	(version=TLSv1.2 cipher=RC4-SHA bits=128/128);
-	Mon, 16 Dec 2013 05:55:33 -0800 (PST)
-Date: Mon, 16 Dec 2013 14:55:51 +0100
-From: Leif Lindholm <leif.lindholm@linaro.org>
-To: grub-devel@gnu.org
-Subject: [PATCH] add arm64 UEFI Linux loader
-Message-ID: <20131216135551.GV22356@rocoto.smurfnet.nu>
+	(envelope-from <starous@volny.cz>) id 1VsYvs-000331-EK
+	for grub-devel@gnu.org; Mon, 16 Dec 2013 09:14:04 -0500
+Received: from mail1001.cent (unknown [10.32.3.104])
+	by gmmr4.centrum.cz (Postfix) with ESMTP id A92C5404
+	for <grub-devel@gnu.org>; Mon, 16 Dec 2013 14:58:49 +0100 (CET)
+Received: by mail1001.cent (Postfix, from userid 33)
+	id A1F9D1288D; Mon, 16 Dec 2013 14:58:49 +0100 (CET)
+To: =?utf-8?q?The_development_of_GNU_GRUB?= <grub-devel@gnu.org>
+Subject: =?utf-8?q?RE=3A_=5BPATCH=5D_EHCI=2FUSBMS_corrections?=
+Received: from 88.146.135.178 (X-Forwarded-For: 88.146.135.178)
+	by mail1001.centrum.cz (centrum.cz multimail) with HTTP
+Date: Mon, 16 Dec 2013 14:58:49 +0100
+From: <starous@volny.cz>
+References: <52AACEDA.9060201@volny.cz>
+	<BBCDB0B9B472124D9EED8CB900AA04CA1F95D181@corpappl747.corp.saab.se>
+In-Reply-To: <BBCDB0B9B472124D9EED8CB900AA04CA1F95D181@corpappl747.corp.saab.se>
+X-Mailer: Centrum Email 5.3
+X-Priority: 3
+X-Original-From: starous@volny.cz
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-User-Agent: Mutt/1.5.21 (2010-09-15)
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-	[fuzzy]
-X-Received-From: 209.85.128.53
+Message-Id: <20131216145849.4912F50C@volny.cz>
+X-Maser: Georgo
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
+X-Received-From: 46.255.227.253
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -57,10 +48,36 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 16 Dec 2013 13:55:47 -0000
+X-List-Received-Date: Mon, 16 Dec 2013 14:14:13 -0000
 
-This loader supports booting using the UEFI stub method only.
+Hi Christian,
+sorry, I am currently ot of the PC with GRUB development, I will resend t=
+he patch in better form later, as attachment.
+But it looks like there are some two strange characters at the end of e-m=
+ail ("0A" or "OA") which are surely not part of the patch - try to delete=
+ them and I hope the patch will work.
+BR,
+Ales
 
-Currently debugging an issue with using the load_image method,
-so usurping the current GRUB image context instead.
+______________________________________________________________
+> Od: "Melki Christian (consultant)" <Christian.melki@saabgroup.com>
+> Komu: The development of GNU GRUB <grub-devel@gnu.org>
+> Datum: 16.12.2013 13:56
+> P=C5=99edm=C4=9Bt: RE: [PATCH] EHCI/USBMS corrections
+>
+>Ale=C5=A1,
+>
+>On my client, the patch looks truncated. I don't feel like rewriting it =
+by hand.
+>Can you encapsulate it somehow? I'd like to try too. Just to get some ge=
+neric feel for the patch, not that I have any current major problems.
+>
+>Regards,
+>Christian
+>
+>_______________________________________________
+>Grub-devel mailing list
+>Grub-devel@gnu.org
+>https://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
