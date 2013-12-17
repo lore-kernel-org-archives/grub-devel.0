@@ -1,46 +1,49 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VsvKi-0000vM-1e
-	for mharc-grub-devel@gnu.org; Tue, 17 Dec 2013 09:09:12 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:39021)
+	id 1VsvML-0001QL-Ld
+	for mharc-grub-devel@gnu.org; Tue, 17 Dec 2013 09:10:53 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:39698)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VsvKY-0000t7-A4
-	for grub-devel@gnu.org; Tue, 17 Dec 2013 09:09:10 -0500
+	(envelope-from <fabio.fantoni@m2r.biz>) id 1VsvMC-0001OY-RY
+	for grub-devel@gnu.org; Tue, 17 Dec 2013 09:10:52 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VsvKP-0003J0-RR
-	for grub-devel@gnu.org; Tue, 17 Dec 2013 09:09:02 -0500
-Received: from mail-ea0-x22d.google.com ([2a00:1450:4013:c01::22d]:40890)
+	(envelope-from <fabio.fantoni@m2r.biz>) id 1VsvM5-0003sj-Bf
+	for grub-devel@gnu.org; Tue, 17 Dec 2013 09:10:44 -0500
+Received: from mail-ea0-f178.google.com ([209.85.215.178]:33613)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VsvKP-0003It-H3
-	for grub-devel@gnu.org; Tue, 17 Dec 2013 09:08:53 -0500
-Received: by mail-ea0-f173.google.com with SMTP id o10so2917510eaj.32
-	for <grub-devel@gnu.org>; Tue, 17 Dec 2013 06:08:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:cc:subject
-	:references:in-reply-to:content-type;
-	bh=IVuKDaB4OVep2TW/mbihxzXWWLJGpBV9Fvc74gbtqfw=;
-	b=LRmUUox3zPu8+hkWTokCFaDsxuPjxUEw6d+FZL0Z7iscc/2NxjA+zzA17AC0FlhU3j
-	8vJT4a1O7AFuW4Qx4uha5GwkJb6INCxSILWeVn17aK8MeaFs+wy9MRTG3n8BCr/02dsu
-	FJD+QiVllN20SjCKBT55+V0J6ddV7UVyTrgy+UAWtfIa39XYaWs3isZCS1VZ0a8z0+cR
-	35G6QXsFYvGwLO46+8jNV7zBIAZWTMQenY+aI1fgiMELfR83f2DUgburV8KAT9ddTmEp
-	0mLKaNWMu+5XVF1VUHL7ufGBuFE9gn+bqAfDK5i/pgw2Yh/c4qrWpMdrSl/taI3dMSRi
-	rFww==
-X-Received: by 10.14.107.3 with SMTP id n3mr23008720eeg.67.1387289332810;
-	Tue, 17 Dec 2013 06:08:52 -0800 (PST)
-Received: from [192.168.1.16] (85-188.196-178.cust.bluewin.ch.
-	[178.196.188.85]) by mx.google.com with ESMTPSA id
-	j46sm53378567eew.18.2013.12.17.06.08.50 for <multiple recipients>
+	(envelope-from <fabio.fantoni@m2r.biz>) id 1VsvM5-0003se-1w
+	for grub-devel@gnu.org; Tue, 17 Dec 2013 09:10:37 -0500
+Received: by mail-ea0-f178.google.com with SMTP id d10so2873083eaj.37
+	for <grub-devel@gnu.org>; Tue, 17 Dec 2013 06:10:36 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20130820;
+	h=x-gm-message-state:message-id:date:from:user-agent:mime-version:to
+	:cc:subject:references:in-reply-to:content-type
+	:content-transfer-encoding;
+	bh=J3Ow1ppw3eDJYdexwRJspLSb+Q7X2f7qMJo0LBnGt5s=;
+	b=Thf+1ip5leZyPntBP0dly+nuM4MZq0a7e78tMxijNOm24BxzUKYm/C/O8yux8l/BCt
+	R8DzFCcZIoZ1hmDx+XgLE1RZN8jFG+kSIk5AxVse/Mqz9+2Exaa8B9XqdqjzZdddgPvc
+	SPYB6W+q83cPpTYCgFQlRkKXSQoD09rTEJRBQ5rCiSvbxV6FJNQbTRMBFPx5c4ywnyxw
+	a+i8qT0ec17moyXKUOKL+r/l/Fo4xUlOGJgz7igNzCg1/ivbiteV+bNsjVA3QmnxXauo
+	B6kTLi0aba/sxjAnGKXNo557/79UHk/4NdgiuSBl43BP3M+uv/McE6rPnZ9P8y4ZCr0S
+	5Azg==
+X-Gm-Message-State: ALoCoQlElzt3U6TgvQ8ZX7a1xjcOF7ZTInz02GrmKmaq3mGcG1SHgUIKZkzlHAU7NtcCCL+57n3h
+X-Received: by 10.14.149.139 with SMTP id x11mr22883597eej.35.1387289435577;
+	Tue, 17 Dec 2013 06:10:35 -0800 (PST)
+Received: from [192.168.1.23] (ip-73-126.sn2.eutelia.it. [83.211.73.126])
+	by mx.google.com with ESMTPSA id
+	j46sm53385137eew.18.2013.12.17.06.10.34 for <multiple recipients>
 	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Tue, 17 Dec 2013 06:08:51 -0800 (PST)
-Message-ID: <52B05AF1.1040508@gmail.com>
-Date: Tue, 17 Dec 2013 15:08:49 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:17.0) Gecko/20131103 Icedove/17.0.10
+	Tue, 17 Dec 2013 06:10:34 -0800 (PST)
+Message-ID: <52B05B5C.1080901@m2r.biz>
+Date: Tue, 17 Dec 2013 15:10:36 +0100
+From: Fabio Fantoni <fabio.fantoni@m2r.biz>
+User-Agent: Mozilla/5.0 (Windows NT 6.1; WOW64;
+	rv:24.0) Gecko/20100101 Thunderbird/24.2.0
 MIME-Version: 1.0
-To: Fabio Fantoni <fabio.fantoni@m2r.biz>
+To: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
 Subject: Re: [Xen-devel] pvgrub2 is merged
-References: <527EA084.6000706@gmail.com>	<5294E157.90708@m2r.biz>	<20131126221221.3fe316e3@opensuse.site>	<5295D867.9050306@m2r.biz>	<5295DCA0.2010805@gmail.com>	<529616EA.4000504@m2r.biz>	<529617B7.2020507@gmail.com>	<52961CD5.1040009@m2r.biz>
+References: <527EA084.6000706@gmail.com>	<20131126221221.3fe316e3@opensuse.site>	<5295D867.9050306@m2r.biz>	<5295DCA0.2010805@gmail.com>	<529616EA.4000504@m2r.biz>	<529617B7.2020507@gmail.com>	<52961CD5.1040009@m2r.biz>
 	<20131127213552.3120f5e5@opensuse.site>
 	<52973FF8.7040502@m2r.biz> <52974D98.3090608@gmail.com>
 	<5297508C.40607@m2r.biz> <52987A43.9070806@m2r.biz>
@@ -54,15 +57,13 @@ References: <527EA084.6000706@gmail.com>	<5294E157.90708@m2r.biz>	<2013112622122
 	<52A2F341.9010606@gmail.com> <52A5961A.2010608@m2r.biz>
 	<52B02B13.1000103@m2r.biz> <52B02F84.6070403@gmail.com>
 	<52B04D6E.3070700@m2r.biz> <52B0527C.40104@gmail.com>
-	<52B057BD.8070701@m2r.biz>
-In-Reply-To: <52B057BD.8070701@m2r.biz>
-X-Enigmail-Version: 1.6
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="CH3g2jv42VaAkijT9EmCe6P56g437riJj"
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:4013:c01::22d
+	<52B057BD.8070701@m2r.biz> <52B05AF1.1040508@gmail.com>
+In-Reply-To: <52B05AF1.1040508@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+	[fuzzy]
+X-Received-From: 209.85.215.178
 Cc: The development of GRUB 2 <grub-devel@gnu.org>,
 	xen-devel <xen-devel@lists.xensource.com>
 X-BeenThere: grub-devel@gnu.org
@@ -77,170 +78,142 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 17 Dec 2013 14:09:10 -0000
+X-List-Received-Date: Tue, 17 Dec 2013 14:10:52 -0000
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---CH3g2jv42VaAkijT9EmCe6P56g437riJj
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-
-
-> Thanks.
-> Now there is another error, probably introduced by xenfb support:
->=20
-doesn't look like related to xenfb. Is it 64-bit or PAE guest?
-> xl -vvv create -c /etc/xen/sid.cfg
-> ...
-> Welcome to GRUB!
-> error: file `/boot/grub/x86_64-xen/gfxterm.mod' not found.
-> error: file `/boot/grub/locale/it.gmo' not found.
-> [    0.000000] PAGETABLE BUG #02!
-> [    1.298688] i8042: No controller found
-> [    1.368244] /build/linux-4VBEpo/linux-3.11.8/drivers/rtc/hctosys.c:
-> unable to open rtc device (rtc0)
-> xc: debug: hypercall buffer: total allocations:237 total releases:237
-> xc: debug: hypercall buffer: current allocations:0 maximum allocations:=
-4
-> xc: debug: hypercall buffer: cache current size:4
-> xc: debug: hypercall buffer: cache hits:226 misses:4 toobig:7
->=20
-> xl dmesg
-> ...
-> (d17) mapping kernel into physical memory
-> (d17) about to get started...
-> (XEN) mm.c:2352:d17 Bad type (saw 7400000000000001 !=3D exp
-> 1000000000000000) for mfn 2171b8 (pfn 3fbe8)
-> (XEN) mm.c:2995:d17 Error while pinning mfn 2171b8
-> (XEN) mm.c:2352:d17 Bad type (saw 7400000000000001 !=3D exp
-> 1000000000000000) for mfn 2171b8 (pfn 3fbe8)
-> (XEN) mm.c:906:d17 Attempt to create linear p.t. with write perms
-> (XEN) mm.c:2352:d17 Bad type (saw 7400000000000001 !=3D exp
-> 1000000000000000) for mfn 2171ba (pfn 3fbe6)
-> (XEN) mm.c:2995:d17 Error while pinning mfn 2171ba
-> (XEN) mm.c:2352:d17 Bad type (saw 7400000000000001 !=3D exp
-> 1000000000000000) for mfn 2171bb (pfn 3fbe5)
-> (XEN) mm.c:2995:d17 Error while pinning mfn 2171bb
-> (XEN) mm.c:2352:d17 Bad type (saw 7400000000000001 !=3D exp
-> 2000000000000000) for mfn 2171b9 (pfn 3fbe7)
-> (XEN) mm.c:948:d17 Attempt to create linear p.t. with write perms
-> (XEN) mm.c:1379:d17 Failure in alloc_l3_table: entry 511
-> (XEN) mm.c:2099:d17 Error while validating mfn 23df00 (pfn 19a0) for
-> type 3000000000000000: caf=3D8000000000000003 taf=3D3000000000000001
-> (XEN) mm.c:972:d17 Attempt to create linear p.t. with write perms
-> (XEN) mm.c:1438:d17 Failure in alloc_l4_table: entry 511
-> (XEN) mm.c:2099:d17 Error while validating mfn 2b5d85 (pfn 241b) for
-> type 4000000000000000: caf=3D8000000000000003 taf=3D4000000000000001
-> (XEN) mm.c:2995:d17 Error while pinning mfn 2b5d85
-> (XEN) mm.c:2352:d17 Bad type (saw 7400000000000001 !=3D exp
-> 2000000000000000) for mfn 2171b9 (pfn 3fbe7)
-> (XEN) mm.c:948:d17 Attempt to create linear p.t. with write perms
-> (XEN) mm.c:1379:d17 Failure in alloc_l3_table: entry 511
-> (XEN) mm.c:2099:d17 Error while validating mfn 23df00 (pfn 19a0) for
-> type 3000000000000000: caf=3D8000000000000003 taf=3D3000000000000001
-> (XEN) mm.c:972:d17 Attempt to create linear p.t. with write perms
-> (XEN) mm.c:1438:d17 Failure in alloc_l4_table: entry 511
-> (XEN) mm.c:2099:d17 Error while validating mfn 2b5d85 (pfn 241b) for
-> type 4000000000000000: caf=3D8000000000000003 taf=3D4000000000000001
-> (XEN) mm.c:3122:d17 Error while installing new mfn 2b5d85
-> (XEN) traps.c:291:d17 Guest switching to user mode with no user page ta=
-bles
-> (XEN) traps.c:320:d17 Fatal error
-> (XEN) domain_crash called from traps.c:321
-> (XEN) Domain 17 (vcpu#1) crashed on cpu#3:
-> (XEN) ----[ Xen-4.4-unstable  x86_64  debug=3Dy  Not tainted ]----
-> (XEN) CPU:    3
-> (XEN) RIP:    e033:[<ffffffff810012ed>]
-> (XEN) RFLAGS: 0000000000000286   EM: 1   CONTEXT: pv guest
-> (XEN) rax: 0000000000000017   rbx: 0000000000000000   rcx: ffffffff8100=
-12ed
-> (XEN) rdx: 0000000000000000   rsi: 0000000000000000   rdi: 000000000000=
-0000
-> (XEN) rbp: 0000000000000000   rsp: ffff88003e1f9fb8   r8: 0000000000000=
-000
-> (XEN) r9:  0000000000000000   r10: 0000000000000000   r11: 000000000000=
-0286
-> (XEN) cr0: 000000008005003b   cr4: 00000000000026f0
-> (XEN) cr3: 00000002b5d86000   cr2: 00007fffb46b9e19
-> (XEN) ds: 0000   es: 0000   fs: 0000   gs: 0000   ss: e02b   cs: e033
-> (XEN) Guest stack trace from rsp=3Dffff88003e1f9fb8:
-> (XEN)    0000000000000000 0000000000000000 0000000000000000
-> 0000000000000000
-> (XEN)    00007f0b1f431500 0000000000000033 0000000000000200
-> 00007fffb46b9ca0
-> (XEN)    000000000000002b ffff88003e004958 ffff88003e004958
-> 0000000000000080
-> (XEN)    ffff88003e1fa080 ffffffff00000006 d5dc82dde2520000
-> 0000000200000001
-> (XEN)    0000000400000003 ffffffff00000005 0501e668a45aed37
-> d3a51001f8186504
-> (XEN)    3d41962be0a726d3 fbee8906bde13da3 9e907ea339feb0c4
-> 270b40af55a0f4b8
-> (XEN)    264b0560a7e2c9dc 0a3145802804d2e1 faf4b4eca4180ba6
-> 01957dd1d4131d2e
-> (XEN)    a18b79fe805a7821 bf0afc62c71eddcb 630fca5df80eb04b
-> 845a16e1648fdd51
-> (XEN)    c588c03d2edcf807 9cf4717d19322687 510724530fcbf04b
-> d8f1199bd10015fe
-> (XEN)    5272422fa11fb05c f2447667cb9fa47a 37c90f94df9206f9
-> 43eca9d987b7240b
-> (XEN)    def99e5d7d577367 9b0d95f77cdf3672 4ef9836df37ccdf6
-> 5a79437e62989ecf
-> (XEN)    3772f347b726713a 27fc0fe3f633e7e4 b975e7e927ca3183
-> a3eb9b3cea9ebb28
-> (XEN)    76b3d73a083d2d34 3e7c801b21bd2ad3 4874b5adac7be5fe
-> 327fb4145bc5967e
-> (XEN)    ce5fd2670ed6fe93 6671781eb982fcaf 865c0f25bbc6796d
-> da793d360234fc4d
-> (XEN)    fe53c86f9465bf2c cf6fc89cfcb9d3e9 a05d1a75741d9703
-> 0670c66fb870cfae
-> (XEN)    fc725a3f8a7f7448 759e29fdd16ebe29 3bea153e12f5193a
-> 8a2727cf5451fa53
-> (XEN)    740afaa283c9cbea e8059556115ea89f 08b76c91fd5bd13f
-> 21d63b340cca2982
-> (XEN)    9ae74e68a733e980 ace9f7ded7134e44 6c7e4a6a743f4959
-> fbe3ca9cd6501e75
-> (XEN)    93b91393e99784e0 dd54b7bd06b739b9 2aefee3afab953f4
-> 5a9c30b6dd98fadc
-> (XEN)    390f275e52fa88ef 18115b1dfc41622e 29960fc50c03101e
-> 04a4d7f6a9fd0795
->=20
->>> In that case it is good to use also -c after create to open the xl
->>> console strightaway and see what pvgrub2 is doing, for example "xl -v=
-vv
->>> create -c /etc/xen/sid.cfg".
->>>
->>>>> git log
->>>>> commit a82010503e3098930a56110826c4ffe6e1609726
->>>>> Author: Vladimir Serbinenko <phcoder@gmail.com>
->>>>> Date:   Tue Dec 17 01:18:09 2013 +0100
->>>>>
->>>>>           Update exclude.pot and mark few strings for translation.
->>>>>
->>>>>
->>>>> My problem on kernel boot with Sid and Wheezy domUs persist.
->>>>>
->>>>> Thanks for any reply.
->>>>>
->>>
+Il 17/12/2013 15:08, Vladimir 'φ-coder/phcoder' Serbinenko ha scritto:
+>> Thanks.
+>> Now there is another error, probably introduced by xenfb support:
 >>
->=20
->=20
+> doesn't look like related to xenfb. Is it 64-bit or PAE guest?
 
+64 bit
 
+>> xl -vvv create -c /etc/xen/sid.cfg
+>> ...
+>> Welcome to GRUB!
+>> error: file `/boot/grub/x86_64-xen/gfxterm.mod' not found.
+>> error: file `/boot/grub/locale/it.gmo' not found.
+>> [    0.000000] PAGETABLE BUG #02!
+>> [    1.298688] i8042: No controller found
+>> [    1.368244] /build/linux-4VBEpo/linux-3.11.8/drivers/rtc/hctosys.c:
+>> unable to open rtc device (rtc0)
+>> xc: debug: hypercall buffer: total allocations:237 total releases:237
+>> xc: debug: hypercall buffer: current allocations:0 maximum allocations:4
+>> xc: debug: hypercall buffer: cache current size:4
+>> xc: debug: hypercall buffer: cache hits:226 misses:4 toobig:7
+>>
+>> xl dmesg
+>> ...
+>> (d17) mapping kernel into physical memory
+>> (d17) about to get started...
+>> (XEN) mm.c:2352:d17 Bad type (saw 7400000000000001 != exp
+>> 1000000000000000) for mfn 2171b8 (pfn 3fbe8)
+>> (XEN) mm.c:2995:d17 Error while pinning mfn 2171b8
+>> (XEN) mm.c:2352:d17 Bad type (saw 7400000000000001 != exp
+>> 1000000000000000) for mfn 2171b8 (pfn 3fbe8)
+>> (XEN) mm.c:906:d17 Attempt to create linear p.t. with write perms
+>> (XEN) mm.c:2352:d17 Bad type (saw 7400000000000001 != exp
+>> 1000000000000000) for mfn 2171ba (pfn 3fbe6)
+>> (XEN) mm.c:2995:d17 Error while pinning mfn 2171ba
+>> (XEN) mm.c:2352:d17 Bad type (saw 7400000000000001 != exp
+>> 1000000000000000) for mfn 2171bb (pfn 3fbe5)
+>> (XEN) mm.c:2995:d17 Error while pinning mfn 2171bb
+>> (XEN) mm.c:2352:d17 Bad type (saw 7400000000000001 != exp
+>> 2000000000000000) for mfn 2171b9 (pfn 3fbe7)
+>> (XEN) mm.c:948:d17 Attempt to create linear p.t. with write perms
+>> (XEN) mm.c:1379:d17 Failure in alloc_l3_table: entry 511
+>> (XEN) mm.c:2099:d17 Error while validating mfn 23df00 (pfn 19a0) for
+>> type 3000000000000000: caf=8000000000000003 taf=3000000000000001
+>> (XEN) mm.c:972:d17 Attempt to create linear p.t. with write perms
+>> (XEN) mm.c:1438:d17 Failure in alloc_l4_table: entry 511
+>> (XEN) mm.c:2099:d17 Error while validating mfn 2b5d85 (pfn 241b) for
+>> type 4000000000000000: caf=8000000000000003 taf=4000000000000001
+>> (XEN) mm.c:2995:d17 Error while pinning mfn 2b5d85
+>> (XEN) mm.c:2352:d17 Bad type (saw 7400000000000001 != exp
+>> 2000000000000000) for mfn 2171b9 (pfn 3fbe7)
+>> (XEN) mm.c:948:d17 Attempt to create linear p.t. with write perms
+>> (XEN) mm.c:1379:d17 Failure in alloc_l3_table: entry 511
+>> (XEN) mm.c:2099:d17 Error while validating mfn 23df00 (pfn 19a0) for
+>> type 3000000000000000: caf=8000000000000003 taf=3000000000000001
+>> (XEN) mm.c:972:d17 Attempt to create linear p.t. with write perms
+>> (XEN) mm.c:1438:d17 Failure in alloc_l4_table: entry 511
+>> (XEN) mm.c:2099:d17 Error while validating mfn 2b5d85 (pfn 241b) for
+>> type 4000000000000000: caf=8000000000000003 taf=4000000000000001
+>> (XEN) mm.c:3122:d17 Error while installing new mfn 2b5d85
+>> (XEN) traps.c:291:d17 Guest switching to user mode with no user page tables
+>> (XEN) traps.c:320:d17 Fatal error
+>> (XEN) domain_crash called from traps.c:321
+>> (XEN) Domain 17 (vcpu#1) crashed on cpu#3:
+>> (XEN) ----[ Xen-4.4-unstable  x86_64  debug=y  Not tainted ]----
+>> (XEN) CPU:    3
+>> (XEN) RIP:    e033:[<ffffffff810012ed>]
+>> (XEN) RFLAGS: 0000000000000286   EM: 1   CONTEXT: pv guest
+>> (XEN) rax: 0000000000000017   rbx: 0000000000000000   rcx: ffffffff810012ed
+>> (XEN) rdx: 0000000000000000   rsi: 0000000000000000   rdi: 0000000000000000
+>> (XEN) rbp: 0000000000000000   rsp: ffff88003e1f9fb8   r8: 0000000000000000
+>> (XEN) r9:  0000000000000000   r10: 0000000000000000   r11: 0000000000000286
+>> (XEN) cr0: 000000008005003b   cr4: 00000000000026f0
+>> (XEN) cr3: 00000002b5d86000   cr2: 00007fffb46b9e19
+>> (XEN) ds: 0000   es: 0000   fs: 0000   gs: 0000   ss: e02b   cs: e033
+>> (XEN) Guest stack trace from rsp=ffff88003e1f9fb8:
+>> (XEN)    0000000000000000 0000000000000000 0000000000000000
+>> 0000000000000000
+>> (XEN)    00007f0b1f431500 0000000000000033 0000000000000200
+>> 00007fffb46b9ca0
+>> (XEN)    000000000000002b ffff88003e004958 ffff88003e004958
+>> 0000000000000080
+>> (XEN)    ffff88003e1fa080 ffffffff00000006 d5dc82dde2520000
+>> 0000000200000001
+>> (XEN)    0000000400000003 ffffffff00000005 0501e668a45aed37
+>> d3a51001f8186504
+>> (XEN)    3d41962be0a726d3 fbee8906bde13da3 9e907ea339feb0c4
+>> 270b40af55a0f4b8
+>> (XEN)    264b0560a7e2c9dc 0a3145802804d2e1 faf4b4eca4180ba6
+>> 01957dd1d4131d2e
+>> (XEN)    a18b79fe805a7821 bf0afc62c71eddcb 630fca5df80eb04b
+>> 845a16e1648fdd51
+>> (XEN)    c588c03d2edcf807 9cf4717d19322687 510724530fcbf04b
+>> d8f1199bd10015fe
+>> (XEN)    5272422fa11fb05c f2447667cb9fa47a 37c90f94df9206f9
+>> 43eca9d987b7240b
+>> (XEN)    def99e5d7d577367 9b0d95f77cdf3672 4ef9836df37ccdf6
+>> 5a79437e62989ecf
+>> (XEN)    3772f347b726713a 27fc0fe3f633e7e4 b975e7e927ca3183
+>> a3eb9b3cea9ebb28
+>> (XEN)    76b3d73a083d2d34 3e7c801b21bd2ad3 4874b5adac7be5fe
+>> 327fb4145bc5967e
+>> (XEN)    ce5fd2670ed6fe93 6671781eb982fcaf 865c0f25bbc6796d
+>> da793d360234fc4d
+>> (XEN)    fe53c86f9465bf2c cf6fc89cfcb9d3e9 a05d1a75741d9703
+>> 0670c66fb870cfae
+>> (XEN)    fc725a3f8a7f7448 759e29fdd16ebe29 3bea153e12f5193a
+>> 8a2727cf5451fa53
+>> (XEN)    740afaa283c9cbea e8059556115ea89f 08b76c91fd5bd13f
+>> 21d63b340cca2982
+>> (XEN)    9ae74e68a733e980 ace9f7ded7134e44 6c7e4a6a743f4959
+>> fbe3ca9cd6501e75
+>> (XEN)    93b91393e99784e0 dd54b7bd06b739b9 2aefee3afab953f4
+>> 5a9c30b6dd98fadc
+>> (XEN)    390f275e52fa88ef 18115b1dfc41622e 29960fc50c03101e
+>> 04a4d7f6a9fd0795
+>>
+>>>> In that case it is good to use also -c after create to open the xl
+>>>> console strightaway and see what pvgrub2 is doing, for example "xl -vvv
+>>>> create -c /etc/xen/sid.cfg".
+>>>>
+>>>>>> git log
+>>>>>> commit a82010503e3098930a56110826c4ffe6e1609726
+>>>>>> Author: Vladimir Serbinenko <phcoder@gmail.com>
+>>>>>> Date:   Tue Dec 17 01:18:09 2013 +0100
+>>>>>>
+>>>>>>            Update exclude.pot and mark few strings for translation.
+>>>>>>
+>>>>>>
+>>>>>> My problem on kernel boot with Sid and Wheezy domUs persist.
+>>>>>>
+>>>>>> Thanks for any reply.
+>>>>>>
+>>
+>
 
---CH3g2jv42VaAkijT9EmCe6P56g437riJj
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.15 (GNU/Linux)
-Comment: Using GnuPG with Icedove - http://www.enigmail.net/
-
-iF4EAREKAAYFAlKwWvIACgkQmBXlbbo5nOuhEgD8DILOgAaMsjaFFxi14XSMOokn
-WnvqJ1UcvmJw6pSm/wYA/iaRwrfNWlMDImBg4vFR8BoKadUjf1lLDjO4RjkfLVws
-=z27s
------END PGP SIGNATURE-----
-
---CH3g2jv42VaAkijT9EmCe6P56g437riJj--
 
