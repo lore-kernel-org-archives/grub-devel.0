@@ -1,39 +1,38 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VssRV-00058h-Jw
-	for mharc-grub-devel@gnu.org; Tue, 17 Dec 2013 06:04:01 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:44995)
+	id 1VstJP-00017t-IV
+	for mharc-grub-devel@gnu.org; Tue, 17 Dec 2013 06:59:43 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:58092)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VssRO-00057e-OQ
-	for grub-devel@gnu.org; Tue, 17 Dec 2013 06:04:00 -0500
+	(envelope-from <phcoder@gmail.com>) id 1VstJH-000110-MI
+	for grub-devel@gnu.org; Tue, 17 Dec 2013 06:59:41 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VssRJ-0005yT-A8
-	for grub-devel@gnu.org; Tue, 17 Dec 2013 06:03:54 -0500
-Received: from mail-ea0-x22a.google.com ([2a00:1450:4013:c01::22a]:36001)
+	(envelope-from <phcoder@gmail.com>) id 1VstJB-0005Eh-Ji
+	for grub-devel@gnu.org; Tue, 17 Dec 2013 06:59:35 -0500
+Received: from mail-ea0-x234.google.com ([2a00:1450:4013:c01::234]:53627)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VssRI-0005yM-Vt
-	for grub-devel@gnu.org; Tue, 17 Dec 2013 06:03:49 -0500
-Received: by mail-ea0-f170.google.com with SMTP id k10so2826499eaj.1
-	for <grub-devel@gnu.org>; Tue, 17 Dec 2013 03:03:48 -0800 (PST)
+	(envelope-from <phcoder@gmail.com>) id 1VstJB-0005ET-7i
+	for grub-devel@gnu.org; Tue, 17 Dec 2013 06:59:29 -0500
+Received: by mail-ea0-f180.google.com with SMTP id f15so2845787eak.11
+	for <grub-devel@gnu.org>; Tue, 17 Dec 2013 03:59:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=message-id:date:from:user-agent:mime-version:to:cc:subject
 	:references:in-reply-to:content-type;
-	bh=w40sRdeXBrem3jmIap0O8+mHzicK2lXnxjiuLLyF/2k=;
-	b=wFA9rwRdrr3LRR7pvtiQNBxS4McTZJd6YuFmGjgQEHRIff+Me4f1SqSfImft2x8GjP
-	kAaBzqZtFfMoTsfy1hPN3xGDo1Zh4Yn3akRlpFw3wy0Xjgc3gRmwEyJrMLi0u4OXDVJw
-	esg+3jOUTpzGOXLZi0wBAC/+IGYzWBFTGhuSinEwPYhAVEC5fOebGDfhnCW0SWyJ44rT
-	Owu/gO5xgwtE94kECdemAsIs8zvHfpR6S0k3F11mgeR5ca1rCBBzC/ik8EZ5eMWBLrXI
-	yc4LWcLogg12VOpSMCMBGcVxgyfIOuGx9w25SppAXwXrvBuuUdxkzKe1jC+l7BU266Pu
-	vQLA==
-X-Received: by 10.14.203.6 with SMTP id e6mr22416447eeo.33.1387278228134;
-	Tue, 17 Dec 2013 03:03:48 -0800 (PST)
+	bh=Bb8Mej72Qm9R1sdCDBDmJOle2TUtN/GI4D1vy6BKrds=;
+	b=ivlhyJo0CS0CIwPZzzltAcr+vYJbgbZMBt0HrDrQsqNTHvpTIlWDlBlwNbD5X7Fk4g
+	1374dyX9lEMeKLc8axNVXW89mBJQVVKAKw/D4NArOFqJWTLpVu1QV/f67PB0/Gg/EdFs
+	+i2R1g7Jj2ewtNb1Dnapc4TPHmcKZcXVJYxi8TlCyj5kgEyXEPe3ZeUY/JazOjiI+yX3
+	S3tWMnBqd8XwCYw83fy5ENHVVMtCEPn13cuQzoSAIzn2prt6wkEt0O3Dq8gAchKz0Kq/
+	Tfboxq1yyvudxvHKTkWaLCQbSLCNTDigzB7EPOWFJQsix/5qVmgTGRYELsh70FvQUczf
+	ox3Q==
+X-Received: by 10.15.74.200 with SMTP id j48mr14315658eey.102.1387281568321;
+	Tue, 17 Dec 2013 03:59:28 -0800 (PST)
 Received: from [192.168.1.16] (85-188.196-178.cust.bluewin.ch.
-	[178.196.188.85])
-	by mx.google.com with ESMTPSA id h3sm51986124eem.15.2013.12.17.03.03.46
-	for <multiple recipients>
+	[178.196.188.85]) by mx.google.com with ESMTPSA id
+	o47sm52441007eem.21.2013.12.17.03.59.26 for <multiple recipients>
 	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Tue, 17 Dec 2013 03:03:47 -0800 (PST)
-Message-ID: <52B02F84.6070403@gmail.com>
-Date: Tue, 17 Dec 2013 12:03:32 +0100
+	Tue, 17 Dec 2013 03:59:27 -0800 (PST)
+Message-ID: <52B03C95.1090507@gmail.com>
+Date: Tue, 17 Dec 2013 12:59:17 +0100
 From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
 	<phcoder@gmail.com>
 User-Agent: Mozilla/5.0 (X11; Linux x86_64;
@@ -58,10 +57,10 @@ In-Reply-To: <52B02B13.1000103@m2r.biz>
 X-Enigmail-Version: 1.6
 Content-Type: multipart/signed; micalg=pgp-sha512;
 	protocol="application/pgp-signature";
-	boundary="NIAKbvP1fEURoaKU6x5HFiX9tQNHBn6b3"
+	boundary="L5RxHeeDAjDA7VG2Klh2PI8H7FFg9oq7X"
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4013:c01::22a
+X-Received-From: 2a00:1450:4013:c01::234
 Cc: The development of GRUB 2 <grub-devel@gnu.org>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
@@ -75,10 +74,10 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 17 Dec 2013 11:04:00 -0000
+X-List-Received-Date: Tue, 17 Dec 2013 11:59:41 -0000
 
 This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---NIAKbvP1fEURoaKU6x5HFiX9tQNHBn6b3
+--L5RxHeeDAjDA7VG2Klh2PI8H7FFg9oq7X
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
@@ -320,24 +319,8 @@ t
 
 > rebuild pvgrub2.
 >=20
-With Xen 4.3 everything seems to work. However if I install Xen 4.4 from
-git. All I get:
-phcoder@debian:11:58:30:~/grub2$ sudo /usr/local/sbin/xl create -f
-grub.dom -vv
-Swipe your right index finger across the fingerprint reader
-xc: error: Could not obtain handle on privileged command interface (2 =3D=
-
-No such file or directory): Internal error
-libxl: error: libxl.c:92:libxl_ctx_alloc: cannot open libxc handle: No
-such file or directory
-cannot init xl context
-phcoder@debian:11:58:36:~/grub2$ sudo mount -t xenfs xenfs /proc/xen/
-phcoder@debian:11:58:46:~/grub2$ sudo /usr/local/sbin/xl create -f
-grub.dom -vv
-option `v' not supported.
-option `v' not supported.
-Parsing config from grub.dom
-<just sits there>
+I could reproduce some of problems after I sorted out where debian
+expects the binaries. Lokking into it.
 > git log
 > commit a82010503e3098930a56110826c4ffe6e1609726
 > Author: Vladimir Serbinenko <phcoder@gmail.com>
@@ -353,7 +336,7 @@ Parsing config from grub.dom
 
 
 
---NIAKbvP1fEURoaKU6x5HFiX9tQNHBn6b3
+--L5RxHeeDAjDA7VG2Klh2PI8H7FFg9oq7X
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="signature.asc"
@@ -362,10 +345,10 @@ Content-Disposition: attachment; filename="signature.asc"
 Version: GnuPG v1.4.15 (GNU/Linux)
 Comment: Using GnuPG with Icedove - http://www.enigmail.net/
 
-iF4EAREKAAYFAlKwL5IACgkQmBXlbbo5nOt0tAEAlaDqCPzmDlSwOSS8i9neZ2gW
-Z2s81torG3AGDyXuVWwBAKn56VNmVIwC2EQWSxr6PL+H2kcwsrNyxYFNRyFuCTYv
-=8TBk
+iF4EAREKAAYFAlKwPJ4ACgkQmBXlbbo5nOs3cgD+LqzK6ohcuYxAtlVPDwEH3ce7
+fQf/fvylO6gNAZRmiRUA/jH1WbQuufumR+TJLkRLmmo+n6be8lh/1rrGck8V9hFu
+=mTND
 -----END PGP SIGNATURE-----
 
---NIAKbvP1fEURoaKU6x5HFiX9tQNHBn6b3--
+--L5RxHeeDAjDA7VG2Klh2PI8H7FFg9oq7X--
 
