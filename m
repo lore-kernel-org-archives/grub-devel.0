@@ -1,56 +1,65 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VtL0r-00020e-5N
-	for mharc-grub-devel@gnu.org; Wed, 18 Dec 2013 12:34:25 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:37277)
+	id 1VtMyN-0007jb-HZ
+	for mharc-grub-devel@gnu.org; Wed, 18 Dec 2013 14:39:59 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:36654)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VtL0k-0001sF-QH
-	for grub-devel@gnu.org; Wed, 18 Dec 2013 12:34:23 -0500
+	(envelope-from <Stefano.Stabellini@citrix.com>) id 1VtMyF-0007ff-5j
+	for grub-devel@gnu.org; Wed, 18 Dec 2013 14:39:57 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VtL0f-0003fH-2R
-	for grub-devel@gnu.org; Wed, 18 Dec 2013 12:34:18 -0500
-Received: from mail-ea0-x232.google.com ([2a00:1450:4013:c01::232]:57562)
+	(envelope-from <Stefano.Stabellini@citrix.com>) id 1VtMy9-0000Gb-5t
+	for grub-devel@gnu.org; Wed, 18 Dec 2013 14:39:51 -0500
+Received: from smtp.citrix.com ([66.165.176.89]:17768)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VtL0e-0003fB-OF
-	for grub-devel@gnu.org; Wed, 18 Dec 2013 12:34:13 -0500
-Received: by mail-ea0-f178.google.com with SMTP id d10so3674105eaj.23
-	for <grub-devel@gnu.org>; Wed, 18 Dec 2013 09:34:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type;
-	bh=l7pEUe1uqf3Pkl1u9Ar3SjJ/XdPZaQKRoK+Awg39a5c=;
-	b=WedtpVgIINSgOhjLlhvkozMbIC8aQNqlpXuSB1oUGEH4ed2vqKwFIw+O632UgDhRnW
-	fZ0bRfvR9o00NXqq9dtNs9vsLIMqstqHsQhZcYcLpkTdouQlghppEQQiIRQRQc/pLEnc
-	4C/KUT48c9RBnzuJmEocjrok/nL4hoF3h3E9Xy5uzCQ/BvwIUw5I5Y5oUR9EffCbbXy1
-	TNCaOvighXHUdbjIsRh4Zu0D5rsr0KL1QED22y39c2D0GbRIFhuXx+VUGoXpyzbDiKbf
-	Pcu6iaxFHJNL8UTOL2VJBQHRgvIxJDzpZeVKRfSmt6yl10YE9uNIB5VMwdkDctYHxkk3
-	NlIw==
-X-Received: by 10.14.211.69 with SMTP id v45mr29774680eeo.75.1387388051887;
-	Wed, 18 Dec 2013 09:34:11 -0800 (PST)
-Received: from [192.168.1.16] (85-188.196-178.cust.bluewin.ch.
-	[178.196.188.85])
-	by mx.google.com with ESMTPSA id j46sm1863306eew.18.2013.12.18.09.34.10
-	for <grub-devel@gnu.org>
-	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Wed, 18 Dec 2013 09:34:10 -0800 (PST)
-Message-ID: <52B1DC91.6060306@gmail.com>
-Date: Wed, 18 Dec 2013 18:34:09 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	(envelope-from <Stefano.Stabellini@citrix.com>) id 1VtMy9-0000GT-1e
+	for grub-devel@gnu.org; Wed, 18 Dec 2013 14:39:45 -0500
+X-IronPort-AV: E=Sophos;i="4.95,508,1384300800"; d="scan'208";a="85888713"
+Received: from accessns.citrite.net (HELO FTLPEX01CL03.citrite.net)
+	([10.9.154.239])
+	by FTLPIPO01.CITRIX.COM with ESMTP; 18 Dec 2013 19:39:42 +0000
+Received: from ukmail1.uk.xensource.com (10.80.16.128) by smtprelay.citrix.com
+	(10.13.107.80) with Microsoft SMTP Server id 14.2.342.4;
+	Wed, 18 Dec 2013 14:39:41 -0500
+Received: from kaball.uk.xensource.com ([10.80.2.59])	by
+	ukmail1.uk.xensource.com with esmtp (Exim 4.69)	(envelope-from
+	<stefano.stabellini@eu.citrix.com>)	id 1VtMy6-00043N-0h;
+	Wed, 18 Dec 2013 19:39:42 +0000
+Date: Wed, 18 Dec 2013 19:39:09 +0000
+From: Stefano Stabellini <stefano.stabellini@eu.citrix.com>
+X-X-Sender: sstabellini@kaball.uk.xensource.com
+To: =?UTF-8?Q?Vladimir_'=CF=86-coder=2Fphcoder'_Serbinenko?=
 	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:17.0) Gecko/20131103 Icedove/17.0.10
+Subject: Re: [Xen-devel] pvgrub2 is merged
+In-Reply-To: <52B1B82D.9050501@gmail.com>
+Message-ID: <alpine.DEB.2.02.1312181936470.8667@kaball.uk.xensource.com>
+References: <527EA084.6000706@gmail.com> <529617B7.2020507@gmail.com>
+	<52961CD5.1040009@m2r.biz> <20131127213552.3120f5e5@opensuse.site>
+	<52973FF8.7040502@m2r.biz> <52974D98.3090608@gmail.com>
+	<5297508C.40607@m2r.biz> <52987A43.9070806@m2r.biz>
+	<52987D7F.3050006@gmail.com> <52988F86.6050008@m2r.biz>
+	<529DB2F1.4080509@m2r.biz> <529DB363.7080003@gmail.com>
+	<529DBED9.80105@m2r.biz> <529DC07E.8000201@gmail.com>
+	<529DE3FD.90002@m2r.biz> <529DF9D5.2060301@gmail.com>
+	<529E03FB.90603@m2r.biz>
+	<52A1B0CB.3000705@m2r.biz> <52A1B5E8.5090709@gmail.com>
+	<52A1E2CD.9030002@m2r.biz> <52A1E56E.3070105@gmail.com>
+	<52A1EBAB.5090006@m2r.biz> <52A2F341.9010606@gmail.com>
+	<52A5961A.2010608@m2r.biz> <52B02B13.1000103@m2r.biz>
+	<52B02F84.6070403@gmail.com>
+	<52B04D6E.3070700@m2r.biz> <52B0527C.40104@gmail.com>
+	<52B057BD.8070701@m2r.biz> <52B05AF1.1040508@gmail.com>
+	<52B05B5C.1080901@m2r.biz> <52B06131.8040809@m2r.biz>
+	<52B1B82D.9050501@gmail.com>
+User-Agent: Alpine 2.02 (DEB 1266 2009-07-14)
 MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH] fix timeout handling with GRUB_HIDDEN_TIMEOUT=0
-References: <1386437059-25559-1-git-send-email-arvidjaar@gmail.com>
-	<20131218212209.24ceaba9@opensuse.site>
-In-Reply-To: <20131218212209.24ceaba9@opensuse.site>
-X-Enigmail-Version: 1.6
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="Rjvrd6AH5jM9A0scHFrnuABX4tvlbFrk3"
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:4013:c01::232
+Content-Type: multipart/mixed;
+	boundary="1342847746-1730941624-1387395549=:8667"
+X-DLP: MIA1
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 66.165.176.89
+Cc: The development of GRUB 2 <grub-devel@gnu.org>,
+	Fabio Fantoni <fabio.fantoni@m2r.biz>,
+	xen-devel <xen-devel@lists.xensource.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -63,158 +72,83 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 18 Dec 2013 17:34:24 -0000
+X-List-Received-Date: Wed, 18 Dec 2013 19:39:57 -0000
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---Rjvrd6AH5jM9A0scHFrnuABX4tvlbFrk3
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+--1342847746-1730941624-1387395549=:8667
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: QUOTED-PRINTABLE
 
-@Colin: can you review this?
-On 18.12.2013 18:22, Andrey Borzenkov wrote:
-> Ping? This fixes actual problem - default /etc/default/grub shipped on
-> openSUSE included GRUB_HIDDEN_TIMEOUT=3D0 which means timeout gets
-> disabled after update.
+On Wed, 18 Dec 2013, Vladimir '=CF=86-coder/phcoder' Serbinenko wrote:
+> On 17.12.2013 15:35, Fabio Fantoni wrote:
+> > Il 17/12/2013 15:10, Fabio Fantoni ha scritto:
+> >> Il 17/12/2013 15:08, Vladimir '=CF=86-coder/phcoder' Serbinenko ha scr=
+itto:
+> >>>> Thanks.
+> >>>> Now there is another error, probably introduced by xenfb support:
+> >>>>
+> >>> doesn't look like related to xenfb. Is it 64-bit or PAE guest?
+> >>
+> >> 64 bit
+> >=20
+> > I did "git reset --hard" to commit "Remove grub_bios_interrupt on
+> > coreboot." and then I applied only
+> > "grub-core/lib/x86_64/xen/relocator.S: Fix hypercall ABI violation."
+> > commit.
+> > Now the Sid domU boot correctly, therefore the regression is caused by
+> > "xenfb" or "xen grants to v1" commit, should I find the exact commit
+> > that causes that problem or these informations are enough for you?
 >=20
-> Colin, I Cc you as author of original patch - what do you think?
+> It's because of vfb. Apparently vfb framebuffer stays mapped as rw even
+> after vfb shutdown
+> phcoder@debian:15:52:40:~/grub2$ sudo xenstore-ls
+> /local/domain/54/device/vfb
+> 0 =3D ""
+>  backend =3D "/local/domain/0/backend/vfb/54/0"
+>  backend-id =3D "0"
+>  state =3D "1"
+> phcoder@debian:15:52:51:~/grub2$ sudo xenstore-ls
+> /local/domain/0/backend/vfb/54/0
+> frontend =3D "/local/domain/54/device/vfb/0"
+> frontend-id =3D "54"
+> online =3D "1"
+> state =3D "2"
+> domain =3D "grub"
+> vnc =3D "1"
+> vnclisten =3D "127.0.0.1"
+> vncdisplay =3D "0"
+> vncunused =3D "1"
+> sdl =3D "0"
+> opengl =3D "0"
+> feature-resize =3D "1"
+> hotplug-status =3D "connected"
 >=20
->=20
-> =D0=92 Sat,  7 Dec 2013 21:24:19 +0400
-> Andrey Borzenkov <arvidjaar@gmail.com> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
->=20
->> Before 44d488477902f0786d6bce44b74713f1713a34a9 combination of
->> GRUB_HIDDEN_TIMEOUT=3D0 and GRUB_TIMEOUT!=3D0 resulted in normal menu =
-with
->> timeout. Now due to GRUB_HIDDEN_TIMEOUT taking precedence, it will alw=
-ays
->> set timeout to 0 and immediately load default entry.
->>
->> To ensure that update does not break existing configuration, refactor
->> make_timeout code. We have
->>
->> a) GRUB_TIMEOUT_STYLE set - assume new code
->> b) GRUB_HIDDEN_TIMEOUT > 0 - use existing logic to set GRUB_TIMEOUT_ST=
-YLE to
->> hidden|countdown
->> c) GRUB_HIDDEN_TIMEOUT =3D 0 - set GRUB_TIMOUT_STYLE to menu
->>
->> There is no need to have special case for GRUB_TIMEOUT_STYLE not set -=
- it is the
->> same as having it set to menu, so consolidate it with previous code.
->>
->> ---
->>  util/grub.d/00_header.in | 58 +++++++++++++++++++++++++--------------=
----------
->>  1 file changed, 30 insertions(+), 28 deletions(-)
->>
->> diff --git a/util/grub.d/00_header.in b/util/grub.d/00_header.in
->> index d2e7252..0c82f23 100644
->> --- a/util/grub.d/00_header.in
->> +++ b/util/grub.d/00_header.in
->> @@ -282,48 +282,50 @@ fi
->> =20
->>  make_timeout ()
->>  {
->> -    if [ "x${1}${3}" !=3D "x" ] ; then
->> -	if [ "x${3}" !=3D "x" ] ; then
->> -	    timeout=3D"${2}"
->> -	    style=3D"${3}"
->> -	else
->> -	    # Handle the deprecated GRUB_HIDDEN_TIMEOUT scheme.
->> -	    timeout=3D"${1}"
->> -	    if [ "x${2}" !=3D "x0" ] ; then
->> -		grub_warn "$(gettext "Setting GRUB_TIMEOUT to a non-zero value when=
- GRUB_HIDDEN_TIMEOUT is set is no longer supported.")"
->> -	    fi
->> -	    if [ "x${GRUB_HIDDEN_TIMEOUT_QUIET}" =3D "xtrue" ] ; then
->> -		style=3D"hidden"
->> -	    else
->> -		style=3D"countdown"
->> -	    fi
->> +    if [ "x${3}" !=3D "x" ] ; then
->> +	timeout=3D"${2}"
->> +	style=3D"${3}"
->> +    elif [ "x${1}" !=3D "x" -a "x${1}" !=3D "x0" ] ; then
->> +	# Handle the deprecated GRUB_HIDDEN_TIMEOUT scheme.
->> +	timeout=3D"${1}"
->> +	if [ "x${2}" !=3D "x0" ] ; then
->> +	    grub_warn "$(gettext "Setting GRUB_TIMEOUT to a non-zero value w=
-hen GRUB_HIDDEN_TIMEOUT is set is no longer supported.")"
->>  	fi
->> -	if [ "x${style}" =3D "xcountdown" ] ; then
->> -	    verbose=3D" --verbose"
->> -	else
->> +	if [ "x${GRUB_HIDDEN_TIMEOUT_QUIET}" =3D "xtrue" ] ; then
->> +	    style=3D"hidden"
->>  	    verbose=3D
->> +	else
->> +	    style=3D"countdown"
->> +	    verbose=3D" --verbose"
->>  	fi
->> -	cat << EOF
->> +    else
->> +	# No hidden timeout, so treat as GRUB_TIMEOUT_STYLE=3Dmenu
->> +	timeout=3D"${2}"
->> +	style=3D"menu"
->> +    fi
->> +    cat << EOF
->>  if [ x\$feature_timeout_style =3D xy ] ; then
->>    set timeout_style=3D${style}
->>    set timeout=3D${timeout}
->>  EOF
->> -	if [ "x${style}" !=3D "xmenu" ] ; then
->> -	    cat << EOF
->> +    if [ "x${style}" =3D "xmenu" ] ; then
->> +	cat << EOF
->> +# Fallback normal timeout code in case the timeout_style feature is
->> +# unavailable.
->> +else
->> +  set timeout=3D${timeout}
->> +EOF
->> +    else
->> +	cat << EOF
->>  # Fallback hidden-timeout code in case the timeout_style feature is
->>  # unavailable.
->>  elif sleep${verbose} --interruptible ${timeout} ; then
->>    set timeout=3D0
->>  EOF
->> -	fi
->> -	cat << EOF
->> +    fi
->> +    cat << EOF
->>  fi
->>  EOF
->> -    else
->> -	cat << EOF
->> -set timeout=3D${2}
->> -EOF
->> -    fi
->>  }
->> =20
->>  if [ "x$GRUB_BUTTON_CMOS_ADDRESS" !=3D "x" ]; then
->=20
->=20
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->=20
+> When I do "dry vfb": do everything except writing vfb state problem
+> disappears. So my question would be:
+> - how can I inspect how backend maps framebuffer pages?
+
+There is only one xenfb backend: hw/display/xenfb.c in the QEMU source
+tree.
 
 
+> - Why does it map as rw and not ro? It doesn't need to write to framebuff=
+er?
 
---Rjvrd6AH5jM9A0scHFrnuABX4tvlbFrk3
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+Actually it is mapping it RO, see hw/display/xenfb.c:xenfb_map_fb
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.15 (GNU/Linux)
-Comment: Using GnuPG with Icedove - http://www.enigmail.net/
 
-iF4EAREKAAYFAlKx3JEACgkQmBXlbbo5nOsAxAD/d3lm3+cwGHO5O8813nn06pkB
-NXTj5TscF69vS0qEwyIA/iF1zTR1EfgZNHjX+u/n9tjDMDWghW4S8JUAxOx8+Cau
-=loeS
------END PGP SIGNATURE-----
+> - How do I force it to drop the mapping?
 
---Rjvrd6AH5jM9A0scHFrnuABX4tvlbFrk3--
+Theoretically QEMU should drop the mapping at disconnect time:
+
+hw/display/xenfb.c:fb_disconnect
+
+    /*
+     * FIXME: qemu can't un-init gfx display (yet?).
+     *   Replacing the framebuffer with anonymous shared memory
+     *   instead.  This releases the guest pages and keeps qemu happy.
+     */
+    fb->pixels =3D mmap(fb->pixels, fb->fbpages * XC_PAGE_SIZE,
+                      PROT_READ | PROT_WRITE, MAP_SHARED | MAP_ANON,
+                      -1, 0);
+--1342847746-1730941624-1387395549=:8667--
 
