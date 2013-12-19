@@ -1,61 +1,36 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VtgFA-0005bl-9j
-	for mharc-grub-devel@gnu.org; Thu, 19 Dec 2013 11:14:36 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:34185)
+	id 1VtgVQ-0002tt-Hd
+	for mharc-grub-devel@gnu.org; Thu, 19 Dec 2013 11:31:24 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:39332)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1VtgF0-0005aw-Dd
-	for grub-devel@gnu.org; Thu, 19 Dec 2013 11:14:34 -0500
+	(envelope-from <joefresh@gmx.us>) id 1VtgVI-0002rC-Oh
+	for grub-devel@gnu.org; Thu, 19 Dec 2013 11:31:22 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1VtgEs-0003m4-07
-	for grub-devel@gnu.org; Thu, 19 Dec 2013 11:14:26 -0500
-Received: from mail-la0-x233.google.com ([2a00:1450:4010:c03::233]:44552)
+	(envelope-from <joefresh@gmx.us>) id 1VtgVC-0001A2-Pm
+	for grub-devel@gnu.org; Thu, 19 Dec 2013 11:31:16 -0500
+Received: from mout.gmx.net ([74.208.4.200]:55734)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1VtgEr-0003m0-Nt
-	for grub-devel@gnu.org; Thu, 19 Dec 2013 11:14:17 -0500
-Received: by mail-la0-f51.google.com with SMTP id ec20so546454lab.24
-	for <grub-devel@gnu.org>; Thu, 19 Dec 2013 08:14:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=date:from:to:subject:message-id:in-reply-to:references:mime-version
-	:content-type; bh=CTL4ACYPE5X9UXv2N5FGxda019VqMa/tdjInFtCjAfw=;
-	b=ijRx/G6uL5bL4TfY+lYDZp+5Mc5gpGxZiUr7POdxmhTFqsf4O3t2eSxQ1UDM7tIEJt
-	xMcYZ1fHnOGSdPqW6vw1SYuQ9KDwGaPR9yImv+NLG52btGz9AQsGpS+o12e2X/vr9E7T
-	wwiXJ3psDrjLsSNQvMsghbcK1l6fkjoi9UDoZDFYcHJ9xyPbPgb00S7S4aU+86mwR8oD
-	NZ60+Q/3CuP5QbrYY4m3NTZJ2PdyHGo4Te9orwbd8VTAB0KqiTK+D+huWn7TnwcnnIm8
-	K6IsYHE2//h4tovNT8RegL2p276SpEfJyyt5GmIYA50SB/rRXTNbtRJMZRRt/grOWoVS
-	lAHg==
-X-Received: by 10.112.78.33 with SMTP id y1mr1086124lbw.11.1387469656427;
-	Thu, 19 Dec 2013 08:14:16 -0800 (PST)
-Received: from opensuse.site (ppp91-76-134-134.pppoe.mtu-net.ru.
-	[91.76.134.134])
-	by mx.google.com with ESMTPSA id mx3sm2678523lbc.14.2013.12.19.08.13.50
-	for <grub-devel@gnu.org> (version=SSLv3 cipher=RC4-SHA bits=128/128);
-	Thu, 19 Dec 2013 08:13:51 -0800 (PST)
-Date: Thu, 19 Dec 2013 20:13:50 +0400
-From: Andrey Borzenkov <arvidjaar@gmail.com>
-To: grub-devel@gnu.org
-Subject: Re: booting btrfs
-Message-ID: <20131219201350.289470c7@opensuse.site>
-In-Reply-To: <526DB36A.7090201@gmail.com>
-References: <0C284942-C2D0-4520-93B1-3982E6AA38DF@colorremedies.com>
-	<525AF8CD.7050100@gmail.com>
-	<F443F299-87EC-4862-8662-A95989134A67@colorremedies.com>
-	<525B2D55.8060502@gmail.com>
-	<339EF7EB-F50A-47F6-99BA-F46ABFECCF74@colorremedies.com>
-	<20131014092807.6917958c@opensuse.site>
-	<3D77CF50-285F-42C2-9325-47AC5ACF5FDC@colorremedies.com>
-	<525C4615.5080803@gmail.com>
-	<4B3D9706-740B-49A2-8314-FF3893071A12@colorremedies.com>
-	<20131016065045.51027e72@opensuse.site>
-	<CD46B769-CB60-4513-A082-54325A140E1E@colorremedies.com>
-	<526DB36A.7090201@gmail.com>
-X-Mailer: Claws Mail 3.9.2 (GTK+ 2.24.22; x86_64-suse-linux-gnu)
-Mime-Version: 1.0
-Content-Type: multipart/signed; micalg=PGP-SHA1;
-	boundary="Sig_/S4LJWYDILQC0/OfEaLlwIVZ";
-	protocol="application/pgp-signature"
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:4010:c03::233
+	(envelope-from <joefresh@gmx.us>) id 1VtgVC-00019y-JX
+	for grub-devel@gnu.org; Thu, 19 Dec 2013 11:31:10 -0500
+Received: from mailout-us.gmx.com ([172.19.198.45]) by mrigmx.server.lan
+	(mrigmxus001) with ESMTP (Nemesis) id 0LjZi0-1VMoej29lI-00bbWS for
+	<grub-devel@gnu.org>; Thu, 19 Dec 2013 17:31:09 +0100
+Received: (qmail 5969 invoked by uid 0); 19 Dec 2013 16:31:09 -0000
+Received: from 174.119.247.117 by rms-us004 with HTTP
+Content-Type: multipart/alternative;
+	boundary="========GMXBoundary94131387470667671507"
+Date: Thu, 19 Dec 2013 11:31:07 -0500
+From: "joe fresh" <dzrdmwjx@gmx.com>
+Message-ID: <20131219163107.94130@gmx.com>
+MIME-Version: 1.0
+Subject: Re: [RFC] Allow separate boot block and core.img location?
+To: "The development of GNU GRUB" <grub-devel@gnu.org>
+X-Flags: 0001
+X-Mailer: GMX.com Web Mailer
+x-registered: 0
+X-GMX-UID: HHrBcqFF3zOlOnh9+n8h6Vp+IGRvb4A+
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
+X-Received-From: 74.208.4.200
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -68,43 +43,73 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 19 Dec 2013 16:14:34 -0000
+X-List-Received-Date: Thu, 19 Dec 2013 16:31:22 -0000
 
---Sig_/S4LJWYDILQC0/OfEaLlwIVZ
-Content-Type: text/plain; charset=UTF-8
+--========GMXBoundary94131387470667671507
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+sda1 was just an example taken from the original request:grub-install --boot-block-location=/dev/sda1 --core-img-location=/dev/sda The intent there was to install the boot block (boot.img) into the first sector of sda1, which is what my suggested workaround would have done as well.
+Also, if sda1 happens to be a fat or ntfs volume, this would need to be tweaked to ensure that the critical volume parameters are preserved.
+The assumption in both cases is that the user knows what they are doing...
+
+Cheers!
+----- Original Message -----
+From: Lennart Sorensen
+Sent: 12/19/13 09:34 AM
+To: The development of GNU GRUB
+Subject: Re: [RFC] Allow separate boot block and core.img location?
+
+On Thu, Dec 19, 2013 at 05:28:16AM -0500, joe fresh wrote: > Isn't this as simple as: > > grub-install /dev/sda > dd if=/dev/sda of=/dev/sda1 bs=512 count=1 > followed by restoring DOS MBR... ? sda1 might not like having it's first sector overwritten. -- Len Sorensen _______________________________________________ Grub-devel mailing list Grub-devel@gnu.org https://lists.gnu.org/mailman/listinfo/grub-devel
+
+--========GMXBoundary94131387470667671507
+Content-Type: text/html; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 
-=D0=92 Mon, 28 Oct 2013 01:44:26 +0100
-Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com> =D0=BF=D0=B8=
-=D1=88=D0=B5=D1=82:
+<span style=3D'font-family:Verdana'><span style=3D'font-size:12px'>sda1 was=
+ just an example taken from the original request:<pre style=3D"white-space:=
+ pre-wrap; word-wrap: break-word; font-size:11;pre"><span style=3D"font-fam=
+ily:Verdana"><span style=3D"font-size:12px">grub-install --boot-block-locat=
+ion=3D/dev/sda1 --core-img-location=3D/dev/sda </span></span></pre>The inte=
+nt there was to install the boot block (boot.img) into the first sector of =
+sda1, which is what my suggested workaround would have done as well.<br />A=
+lso, if sda1 happens to be a fat or ntfs volume, this would need to be twea=
+ked to ensure that the critical volume parameters are preserved.<br />The a=
+ssumption in both cases is that the user knows what they are doing...<br />=
+<br />Cheers!<p style=3D"margin:0px; padding:0px;" >=C2=A0</p><blockquote s=
+tyle=3D"border-left: 1px solid #CCC; padding-left: 5px; margin-left: 5px; m=
+argin-bottom: 0px; margin-top: 0px; margin-right: 0px;" type=3D"cite"><p st=
+yle=3D"margin:0px; padding:0px;" ><span style=3D"font-family:Verdana"><span=
+ style=3D"font-size:12px">----- Original Message -----</span></span></p><p =
+style=3D"margin:0px; padding:0px;" ><span style=3D"font-family:Verdana"><sp=
+an style=3D"font-size:12px">From: Lennart Sorensen</span></span></p><p styl=
+e=3D"margin:0px; padding:0px;" ><span style=3D"font-family:Verdana"><span s=
+tyle=3D"font-size:12px">Sent: 12/19/13 09:34 AM</span></span></p><p style=
+=3D"margin:0px; padding:0px;" ><span style=3D"font-family:Verdana"><span st=
+yle=3D"font-size:12px">To: The development of GNU GRUB</span></span></p><p =
+style=3D"margin:0px; padding:0px;" ><span style=3D"font-family:Verdana"><sp=
+an style=3D"font-size:12px">Subject: Re: [RFC] Allow separate boot block an=
+d core.img location?</span></span></p>=C2=A0<div><div><pre style=3D"white-s=
+pace: pre-wrap; word-wrap: break-word; font-size:11;pre">On Thu, Dec 19, 20=
+13 at 05:28:16AM -0500, joe fresh wrote:=20
+&gt; Isn't this as simple as:=20
+&gt;=20
+&gt; grub-install /dev/sda=20
+&gt; dd if=3D/dev/sda of=3D/dev/sda1 bs=3D512 count=3D1=20
+&gt; followed by restoring DOS MBR... ?=20
 
-> I changed in trunk to make / refer to real root and modified
-> grub-mkrelpath to follow the same convention, even if disk is mounted
-> with subvolid.
->=20
+sda1 might not like having it's first sector overwritten.=20
 
-Can it cause compatibility issues? It means if config file that works
-for grub before this change will stop working after. So e.g. attempt to
-"configfile /file/from/partition/with/old/grub-mkconfig" will fail.
+--=20
+Len Sorensen=20
 
-May be subvolume support should use different syntax. Something like
+_______________________________________________=20
+Grub-devel mailing list=20
+Grub-devel@gnu.org=20
+https://lists.gnu.org/mailman/listinfo/grub-devel</pre></div></div></blockq=
+uote><p style=3D"margin:0px; padding:0px;" >=C2=A0</p><p style=3D"margin:0p=
+x; padding:0px;" >&nbsp;</p><br /><span id=3D"editor_signature"><span style=
+=3D"font-family:Verdana; font-size:12px">&nbsp;</span></span></span></span>
 
-(hd0,1){sv=3Dsubvolume}/xxx
-(hd0,1){svid=3DNNN}/yyy
-
-And continue to interpret old syntax as relative to default.
-
---Sig_/S4LJWYDILQC0/OfEaLlwIVZ
-Content-Type: application/pgp-signature; name=signature.asc
-Content-Disposition: attachment; filename=signature.asc
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v2.0.22 (GNU/Linux)
-
-iEYEARECAAYFAlKzGz4ACgkQR6LMutpd94wABACbBV2WOpXvFH5AV3wLmS+vPtaO
-ylMAn273b1Gphqb9oao9CY2m3tVPPRnp
-=y+dz
------END PGP SIGNATURE-----
-
---Sig_/S4LJWYDILQC0/OfEaLlwIVZ--
+--========GMXBoundary94131387470667671507--
 
