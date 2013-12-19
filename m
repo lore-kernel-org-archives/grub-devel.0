@@ -1,52 +1,61 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Vtg6x-0000BE-Po
-	for mharc-grub-devel@gnu.org; Thu, 19 Dec 2013 11:06:07 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:60061)
+	id 1VtgFA-0005bl-9j
+	for mharc-grub-devel@gnu.org; Thu, 19 Dec 2013 11:14:36 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:34185)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1Vtg6n-0008P4-CD
-	for grub-devel@gnu.org; Thu, 19 Dec 2013 11:06:05 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1VtgF0-0005aw-Dd
+	for grub-devel@gnu.org; Thu, 19 Dec 2013 11:14:34 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1Vtg6e-0000wq-UP
-	for grub-devel@gnu.org; Thu, 19 Dec 2013 11:05:57 -0500
-Received: from mail-lb0-x22e.google.com ([2a00:1450:4010:c04::22e]:51617)
+	(envelope-from <arvidjaar@gmail.com>) id 1VtgEs-0003m4-07
+	for grub-devel@gnu.org; Thu, 19 Dec 2013 11:14:26 -0500
+Received: from mail-la0-x233.google.com ([2a00:1450:4010:c03::233]:44552)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1Vtg6e-0000wY-Lb
-	for grub-devel@gnu.org; Thu, 19 Dec 2013 11:05:48 -0500
-Received: by mail-lb0-f174.google.com with SMTP id y6so549820lbh.19
-	for <grub-devel@gnu.org>; Thu, 19 Dec 2013 08:05:47 -0800 (PST)
+	(envelope-from <arvidjaar@gmail.com>) id 1VtgEr-0003m0-Nt
+	for grub-devel@gnu.org; Thu, 19 Dec 2013 11:14:17 -0500
+Received: by mail-la0-f51.google.com with SMTP id ec20so546454lab.24
+	for <grub-devel@gnu.org>; Thu, 19 Dec 2013 08:14:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=date:from:to:subject:message-id:in-reply-to:references:mime-version
-	:content-type; bh=oDeUv9mMbK972OZV5In7N5GRN83Wg4wb0KYLEonyP9w=;
-	b=WysMpYA6ExP+4dXRRYx7C/a0sdNMLMiYUoYi7Dg3oi5zilXVLiSgG0x+VeOWqPk/l7
-	JsNd8BcZ+l0vRN4JqPmRv3+TfZoWUyEkroNyJGa3AcvWNnPouKw5n3p9sGjiz3wQrAVw
-	kNCOzcYOJkeIFUkQRnnAJdxSDLHsmBdSOBc0VO2HWMQEy+zJ5W6taM6pQ/gPBpYXbHHz
-	7t9smLejA0riVaHTY0JhWYJSjldootyNvqM1Si73ONsF5yu9HL2/YII+DJl2AL/9u+Ey
-	9q7zqh1nmHvoI1WkwP+6cv9il+qYfu0tbcZcXMD5YGNfL+lUgMsQA9L5sxALnQN+Lr+d
-	Q15A==
-X-Received: by 10.112.201.197 with SMTP id kc5mr221400lbc.64.1387469147138;
-	Thu, 19 Dec 2013 08:05:47 -0800 (PST)
+	:content-type; bh=CTL4ACYPE5X9UXv2N5FGxda019VqMa/tdjInFtCjAfw=;
+	b=ijRx/G6uL5bL4TfY+lYDZp+5Mc5gpGxZiUr7POdxmhTFqsf4O3t2eSxQ1UDM7tIEJt
+	xMcYZ1fHnOGSdPqW6vw1SYuQ9KDwGaPR9yImv+NLG52btGz9AQsGpS+o12e2X/vr9E7T
+	wwiXJ3psDrjLsSNQvMsghbcK1l6fkjoi9UDoZDFYcHJ9xyPbPgb00S7S4aU+86mwR8oD
+	NZ60+Q/3CuP5QbrYY4m3NTZJ2PdyHGo4Te9orwbd8VTAB0KqiTK+D+huWn7TnwcnnIm8
+	K6IsYHE2//h4tovNT8RegL2p276SpEfJyyt5GmIYA50SB/rRXTNbtRJMZRRt/grOWoVS
+	lAHg==
+X-Received: by 10.112.78.33 with SMTP id y1mr1086124lbw.11.1387469656427;
+	Thu, 19 Dec 2013 08:14:16 -0800 (PST)
 Received: from opensuse.site (ppp91-76-134-134.pppoe.mtu-net.ru.
 	[91.76.134.134])
-	by mx.google.com with ESMTPSA id z3sm3396336lag.10.2013.12.19.08.05.45
+	by mx.google.com with ESMTPSA id mx3sm2678523lbc.14.2013.12.19.08.13.50
 	for <grub-devel@gnu.org> (version=SSLv3 cipher=RC4-SHA bits=128/128);
-	Thu, 19 Dec 2013 08:05:46 -0800 (PST)
-Date: Thu, 19 Dec 2013 20:05:42 +0400
+	Thu, 19 Dec 2013 08:13:51 -0800 (PST)
+Date: Thu, 19 Dec 2013 20:13:50 +0400
 From: Andrey Borzenkov <arvidjaar@gmail.com>
 To: grub-devel@gnu.org
-Subject: Re: ext4 inline data (Re: grub-2.02~beta1 happened)
-Message-ID: <20131219200542.32cdec6d@opensuse.site>
-In-Reply-To: <52B2C232.70503@gmail.com>
-References: <52B2513C.7070104@gmail.com>
-	<CAA91j0VJJ5QV957zFMe2CQk8i4Pijeo4+XzD6Ndn-K1iNvxs6w@mail.gmail.com>
-	<52B2C232.70503@gmail.com>
+Subject: Re: booting btrfs
+Message-ID: <20131219201350.289470c7@opensuse.site>
+In-Reply-To: <526DB36A.7090201@gmail.com>
+References: <0C284942-C2D0-4520-93B1-3982E6AA38DF@colorremedies.com>
+	<525AF8CD.7050100@gmail.com>
+	<F443F299-87EC-4862-8662-A95989134A67@colorremedies.com>
+	<525B2D55.8060502@gmail.com>
+	<339EF7EB-F50A-47F6-99BA-F46ABFECCF74@colorremedies.com>
+	<20131014092807.6917958c@opensuse.site>
+	<3D77CF50-285F-42C2-9325-47AC5ACF5FDC@colorremedies.com>
+	<525C4615.5080803@gmail.com>
+	<4B3D9706-740B-49A2-8314-FF3893071A12@colorremedies.com>
+	<20131016065045.51027e72@opensuse.site>
+	<CD46B769-CB60-4513-A082-54325A140E1E@colorremedies.com>
+	<526DB36A.7090201@gmail.com>
 X-Mailer: Claws Mail 3.9.2 (GTK+ 2.24.22; x86_64-suse-linux-gnu)
 Mime-Version: 1.0
 Content-Type: multipart/signed; micalg=PGP-SHA1;
-	boundary="Sig_/_FqfW0d3PeUM0Et9zCGgpVy";
+	boundary="Sig_/S4LJWYDILQC0/OfEaLlwIVZ";
 	protocol="application/pgp-signature"
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4010:c04::22e
+X-Received-From: 2a00:1450:4010:c03::233
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -59,56 +68,43 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 19 Dec 2013 16:06:06 -0000
+X-List-Received-Date: Thu, 19 Dec 2013 16:14:34 -0000
 
---Sig_/_FqfW0d3PeUM0Et9zCGgpVy
+--Sig_/S4LJWYDILQC0/OfEaLlwIVZ
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-=D0=92 Thu, 19 Dec 2013 10:53:54 +0100
+=D0=92 Mon, 28 Oct 2013 01:44:26 +0100
 Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com> =D0=BF=D0=B8=
 =D1=88=D0=B5=D1=82:
 
-> On 19.12.2013 07:38, Andrey Borzenkov wrote:
-> > On Thu, Dec 19, 2013 at 5:51 AM, Vladimir '=CF=86-coder/phcoder' Serbin=
-enko
-> > <phcoder@gmail.com> wrote:
-> >> Hello, all. I've just uploaded 2.02~beta1. This also means that we're
-> >> now in freeze. I'm willing to consider exceptions on case-by-case basis
-> >> but it would be exceptions.
-> >=20
-> > You did not answer my question whether I should commit ext4 inline
-> > data support. Do I understand it correctly you do not plan to include
-> > it in release?
-> >=20
-> There were several problems with it:
-> - Apparently the format isn't completely stable. A discussion dated of
-> December 2013 proposes to change format in order to squeeze in a little
-> bit more data.
+> I changed in trunk to make / refer to real root and modified
+> grub-mkrelpath to follow the same convention, even if disk is mounted
+> with subvolid.
+>=20
 
-I suspect we'll need to support both then, just like kernel. But that
-can live in a branch and be tested downstream first, when e2fsprogs
-with inline support is finally available.
+Can it cause compatibility issues? It means if config file that works
+for grub before this change will stop working after. So e.g. attempt to
+"configfile /file/from/partition/with/old/grub-mkconfig" will fail.
 
-> - Patch would crash on ARM due to misaligned access
-> - There are memory leaks.
-> For 2nd and 3rd I've uploaded fixes to andrey/ext4_inline_data but then
-> because lack of support in version packaged by Debian sid I couldn't
-> test it.
+May be subvolume support should use different syntax. Something like
 
-Thank you! Unfortunately I have only x86 to test.
+(hd0,1){sv=3Dsubvolume}/xxx
+(hd0,1){svid=3DNNN}/yyy
 
---Sig_/_FqfW0d3PeUM0Et9zCGgpVy
+And continue to interpret old syntax as relative to default.
+
+--Sig_/S4LJWYDILQC0/OfEaLlwIVZ
 Content-Type: application/pgp-signature; name=signature.asc
 Content-Disposition: attachment; filename=signature.asc
 
 -----BEGIN PGP SIGNATURE-----
 Version: GnuPG v2.0.22 (GNU/Linux)
 
-iEYEARECAAYFAlKzGVgACgkQR6LMutpd94zB1ACfd/Qmkkuk2cVO74vwuNIjckHc
-3ggAnRG31VZsI4WzmE8EgdDctXrTLrh6
-=tSJ1
+iEYEARECAAYFAlKzGz4ACgkQR6LMutpd94wABACbBV2WOpXvFH5AV3wLmS+vPtaO
+ylMAn273b1Gphqb9oao9CY2m3tVPPRnp
+=y+dz
 -----END PGP SIGNATURE-----
 
---Sig_/_FqfW0d3PeUM0Et9zCGgpVy--
+--Sig_/S4LJWYDILQC0/OfEaLlwIVZ--
 
