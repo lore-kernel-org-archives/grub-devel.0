@@ -1,57 +1,59 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VtiGE-0005DO-Kn
-	for mharc-grub-devel@gnu.org; Thu, 19 Dec 2013 13:23:50 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:40651)
+	id 1VtimT-0005fl-I7
+	for mharc-grub-devel@gnu.org; Thu, 19 Dec 2013 13:57:09 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:48915)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VtiG7-0005Bv-1E
-	for grub-devel@gnu.org; Thu, 19 Dec 2013 13:23:48 -0500
+	(envelope-from <leif.lindholm@linaro.org>) id 1VtimL-0005eY-Qu
+	for grub-devel@gnu.org; Thu, 19 Dec 2013 13:57:07 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VtiG1-0004C2-34
-	for grub-devel@gnu.org; Thu, 19 Dec 2013 13:23:42 -0500
-Received: from mail-wi0-x22d.google.com ([2a00:1450:400c:c05::22d]:54015)
+	(envelope-from <leif.lindholm@linaro.org>) id 1VtimE-0006BE-Fp
+	for grub-devel@gnu.org; Thu, 19 Dec 2013 13:57:01 -0500
+Received: from mail-qc0-f174.google.com ([209.85.216.174]:57167)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VtiG0-0004Br-R5
-	for grub-devel@gnu.org; Thu, 19 Dec 2013 13:23:37 -0500
-Received: by mail-wi0-f173.google.com with SMTP id hn9so2677731wib.6
-	for <grub-devel@gnu.org>; Thu, 19 Dec 2013 10:23:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type;
-	bh=MIsQ/1HGN17M36+rzR9VhQPaiPzptgFuWZbmzVut6vk=;
-	b=hPdA+TU5g81a8CM32rAbZjzhJYgI8ORw8kHx1qP166UMVk/br8whpqfIgBurJaHnL1
-	VTu6xxAVgAF9ZBNyah6Jr/FgjSouxhMSIgiJl2cEW9aMuhSVnFgDlWGTrFhHh3uif8ed
-	ro4bcUpi8TEGeKL5cO7BGodeIkqVFwLCaS6Ho0I7v02tgBjeiL+Qe4hFcNMtvnFSefjg
-	3pDLGC6iUtZwJ/qjsv4gymR+n18pZ/1MVVdwnIR42siFf2q6B1ToLY4c/ri9mZDIfarQ
-	/6acO7Dt67tXMTnfRmCcJWhChMos7pdqDKOw/kWRXJvZXv+HA2sbE9A32btsyl0OKlUr
-	iMUg==
-X-Received: by 10.180.86.198 with SMTP id r6mr4070909wiz.27.1387477415967;
-	Thu, 19 Dec 2013 10:23:35 -0800 (PST)
-Received: from [192.168.1.16] (85-188.196-178.cust.bluewin.ch.
-	[178.196.188.85])
-	by mx.google.com with ESMTPSA id h3sm11533723eem.15.2013.12.19.10.23.33
+	(envelope-from <leif.lindholm@linaro.org>) id 1VtimE-0006B8-Ax
+	for grub-devel@gnu.org; Thu, 19 Dec 2013 13:56:54 -0500
+Received: by mail-qc0-f174.google.com with SMTP id n7so1304503qcx.19
+	for <grub-devel@gnu.org>; Thu, 19 Dec 2013 10:56:53 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20130820;
+	h=x-gm-message-state:date:from:to:subject:message-id:references
+	:mime-version:content-type:content-disposition
+	:content-transfer-encoding:in-reply-to:user-agent;
+	bh=aWWuNY9TldQO+Ny6bz26qgpC9KwbF7NyoUfzE92Fwps=;
+	b=mvMdZiHiZDS7lYbh1Mhh71UuMvZmbn65da0yMqFn8df/ph1+FAxIMOthqOLL2F+qXL
+	Qx5zDNQ2+bVCArAgfQi99cJu3vjJP/n3BpRxSkvdbWUTlmiRVCe9uKk/0g+pGP9ah9DQ
+	xKkz2PeDvjm+WZYyua/xOTr0dbROcRCBrrFdrlF7sQpTs6wAOJw3PgC3WRxZVjtFReXU
+	RrwRTPS9CZp/jVgRhMtdjmkoYS5KBx0HNry8RSwZW3TwqtmT+JqZkVRGWLzhmEDx6ypW
+	J23U8sEAVqDMm1jgL/dpluucPSTRFfQwDmQNRjtCjBnLu1wXlOO/eAqNXoBJ6MM265xf
+	dASA==
+X-Gm-Message-State: ALoCoQntft6xQnKswCKaTyH9gDcAlBR5VYoW21K4uXtXzG5rTQR6u/USJ5EgcOQPsiwCWgnnZeEy
+X-Received: by 10.224.46.8 with SMTP id h8mr5919901qaf.49.1387479413475;
+	Thu, 19 Dec 2013 10:56:53 -0800 (PST)
+Received: from rocoto.smurfnet.nu ([2001:4b98:dc0:41:216:3eff:fea7:75f3])
+	by mx.google.com with ESMTPSA id hb2sm12515350qeb.6.2013.12.19.10.56.52
 	for <grub-devel@gnu.org>
-	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Thu, 19 Dec 2013 10:23:34 -0800 (PST)
-Message-ID: <52B339A4.6080709@gmail.com>
-Date: Thu, 19 Dec 2013 19:23:32 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:17.0) Gecko/20131103 Icedove/17.0.10
+	(version=TLSv1.2 cipher=RC4-SHA bits=128/128);
+	Thu, 19 Dec 2013 10:56:52 -0800 (PST)
+Date: Thu, 19 Dec 2013 19:57:10 +0100
+From: Leif Lindholm <leif.lindholm@linaro.org>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: [PATCH] add arm64 UEFI Linux loader
+Message-ID: <20131219185710.GE22356@rocoto.smurfnet.nu>
+References: <20131216135551.GV22356@rocoto.smurfnet.nu>
+	<20131216201301.24356028@opensuse.site>
+	<20131216162403.GW22356@rocoto.smurfnet.nu>
+	<52AF71FB.1080700@gmail.com>
+	<20131218165439.GD22356@rocoto.smurfnet.nu>
+	<52B1D9FA.209@gmail.com>
 MIME-Version: 1.0
-To: grub-devel@gnu.org
-Subject: Re: ext4 inline data (Re: grub-2.02~beta1 happened)
-References: <52B2513C.7070104@gmail.com>
-	<CAA91j0VJJ5QV957zFMe2CQk8i4Pijeo4+XzD6Ndn-K1iNvxs6w@mail.gmail.com>
-	<52B2C232.70503@gmail.com> <20131219200542.32cdec6d@opensuse.site>
-In-Reply-To: <20131219200542.32cdec6d@opensuse.site>
-X-Enigmail-Version: 1.6
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="pqMWX69TueJr86wRrxD6EWpCeDAMwIbQK"
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:400c:c05::22d
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <52B1D9FA.209@gmail.com>
+User-Agent: Mutt/1.5.21 (2010-09-15)
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+	[fuzzy]
+X-Received-From: 209.85.216.174
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -64,81 +66,107 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 19 Dec 2013 18:23:48 -0000
+X-List-Received-Date: Thu, 19 Dec 2013 18:57:08 -0000
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---pqMWX69TueJr86wRrxD6EWpCeDAMwIbQK
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+On Wed, Dec 18, 2013 at 06:23:06PM +0100, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
+> >>> +  if (!orig_fdt)
+> >>> +    {
+> >>> +      fdt_loaded = 0;
+> >>> +      /* Look for FDT in UEFI config tables. */
+> >>> +      tables = grub_efi_system_table->configuration_table;
+> >>> +
+> >>> +      for (i = 0; i < grub_efi_system_table->num_table_entries; i++)
+> >>> +	if (grub_memcmp (&tables[i].vendor_guid, &fdt_guid, sizeof (fdt_guid))
+> >>> +	    == 0)
+> >>> +	  {
+> >>> +	    orig_fdt = tables[i].vendor_table;
+> >>> +	    grub_dprintf ("linux", "found registered FDT @ 0x%p\n", orig_fdt);
+> >>> +	    break;
+> >>> +	  }
+> >>> +    }
+> >>> +  else
+> >>> +    fdt_loaded = 1;
+> >>> +
+> >>> +  size =
+> >>> +    orig_fdt ? grub_fdt_get_totalsize (orig_fdt) : GRUB_FDT_EMPTY_TREE_SZ;
+> >>> +  size += grub_strlen (linux_args) + 0x400;
+> >>> +
+> >>> +  grub_dprintf ("linux", "allocating %d bytes for fdt\n", size);
+> >>> +  fdt = grub_efi_allocate_pages (0, BYTES_TO_PAGES (size));
+> >>> +  if (!fdt)
+> >>> +    return;
+> >>> +
+> >>> +  if (orig_fdt)
+> >>> +    {
+> >>> +      grub_memmove (fdt, orig_fdt, size);
+> >>> +      grub_fdt_set_totalsize (fdt, size);
+> >>> +      if (fdt_loaded)
+> >>> +	grub_free (orig_fdt);
+> >>
+> >> There is a problem with this: in case of failure orig_fdt isn't
+> >> available for next try anymore.
+> > 
+> > Right. I need to also NULL orig_fdt, will do.
+> > 
+> I think that you have to keep orig_fdt as otherwise only first attempt
+> to boot will use FDT supplied by system. Second one won't, likely
+> resulting in another failure
 
-On 19.12.2013 17:05, Andrey Borzenkov wrote:
-> =D0=92 Thu, 19 Dec 2013 10:53:54 +0100
-> Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com> =D0=BF=D0=
-=B8=D1=88=D0=B5=D1=82:
->=20
->> On 19.12.2013 07:38, Andrey Borzenkov wrote:
->>> On Thu, Dec 19, 2013 at 5:51 AM, Vladimir '=CF=86-coder/phcoder' Serb=
-inenko
->>> <phcoder@gmail.com> wrote:
->>>> Hello, all. I've just uploaded 2.02~beta1. This also means that we'r=
-e
->>>> now in freeze. I'm willing to consider exceptions on case-by-case ba=
-sis
->>>> but it would be exceptions.
->>>
->>> You did not answer my question whether I should commit ext4 inline
->>> data support. Do I understand it correctly you do not plan to include=
+No, I null/free FDT loaded with "devicetree" command.
+Anyway, I have refactored this handling a bit in my updated set,
+also improving readability.
 
->>> it in release?
->>>
->> There were several problems with it:
->> - Apparently the format isn't completely stable. A discussion dated of=
+> >>> +  if (!loaded)
+> >>> +    {
+> >>> +      grub_error (GRUB_ERR_BAD_ARGUMENT,
+> >>> +		  N_("you need to load the kernel first"));
+> >>> +      goto fail;
+> >>> +    }
+> >>> +
+> >>> +  files = grub_zalloc (argc * sizeof (files[0]));
+> >>> +  if (!files)
+> >>> +    goto fail;
+> >>> +
+> >>> +  for (i = 0; i < argc; i++)
+> >>> +    {
+> >>> +      grub_file_filter_disable_compression ();
+> >>> +      files[i] = grub_file_open (argv[i]);
+> >>> +      if (!files[i])
+> >>> +	goto fail;
+> >>> +      nfiles++;
+> >>> +      size += ALIGN_UP (grub_file_size (files[i]), 4);
+> >>> +    }
+> >>> +
+> >> Why don't you use methods from loader/linux.c ?
+> > 
+> > Umm, this entire function is quite embarassing - it is left around from
+> > when I included Matthew Garrett's "linuxefi" code for understanding the
+> > process better..
+> > Updated set contains the much simpler one which I meant to include.
+> > ARM* do not even support multiple initrds.
+>
+> They're concatenated in memory if you use common functions and results
+> in valid cpio which will be decompressed/parsed by Linux.
 
->> December 2013 proposes to change format in order to squeeze in a littl=
-e
->> bit more data.
->=20
-> I suspect we'll need to support both then, just like kernel. But that
-> can live in a branch and be tested downstream first, when e2fsprogs
-> with inline support is finally available.
->=20
-Yes, and it would be good to add it to ext234_test.
-This ever chaging format is tricky one to handle. After release we'll
-probably be able to merge it to master.
->> - Patch would crash on ARM due to misaligned access
->> - There are memory leaks.
->> For 2nd and 3rd I've uploaded fixes to andrey/ext4_inline_data but the=
-n
->> because lack of support in version packaged by Debian sid I couldn't
->> test it.
->=20
-> Thank you! Unfortunately I have only x86 to test.
->=20
-cross-compiling for ARM already catches most of them due to -Wcast-align
-as long as you don't cast pointer to int or reverse or use void *.
->=20
->=20
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->=20
+Done. Cleaning up patch for submitting v2.
 
+> >>> +  if (grub_file_read (file, kernel_mem, kernel_size)
+> >>> +      != (grub_int64_t) kernel_size)
+> >>> +    {
+> >>> +      grub_error (GRUB_ERR_FILE_READ_ERROR, N_("Can't read kernel %s"),
+> >>> +		  argv[0]);
+> >> Please look at similar place in other architectures.
+> > 
+> > i386 looks near-identical, apart from the fact that their bzImage has
+> > a size field which the ARM64 image does not. If you want me to change
+> > something here, I'm afraid you will have to rub my nose in it.
+> > 
+> if grub_errno is set you shouldn't override it. And please use the same
+> message verbatim (unexpected end of file): it decreases work for translators
 
+Well, since I have already checked the file size before this, any
+failure will be an i/o error - so I'll just goto fail instead.
 
---pqMWX69TueJr86wRrxD6EWpCeDAMwIbQK
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.15 (GNU/Linux)
-Comment: Using GnuPG with Icedove - http://www.enigmail.net/
-
-iF4EAREKAAYFAlKzOaQACgkQmBXlbbo5nOsTGAEAmdJYbWarpcX2DLlKr/y1TCR0
-IJjOcRQksbymyth53akA/j/AXpM7Ki/NTjd/CFitHCLKfLr6wECrTZl6p/gexMau
-=ZorV
------END PGP SIGNATURE-----
-
---pqMWX69TueJr86wRrxD6EWpCeDAMwIbQK--
+/
+    Leif
 
