@@ -1,36 +1,34 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VtgVQ-0002tt-Hd
-	for mharc-grub-devel@gnu.org; Thu, 19 Dec 2013 11:31:24 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:39332)
+	id 1Vth6s-0004pn-4X
+	for mharc-grub-devel@gnu.org; Thu, 19 Dec 2013 12:10:06 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:44239)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <joefresh@gmx.us>) id 1VtgVI-0002rC-Oh
-	for grub-devel@gnu.org; Thu, 19 Dec 2013 11:31:22 -0500
+	(envelope-from <polynomial-c@gentoo.org>) id 1VtdMm-000858-CU
+	for grub-devel@gnu.org; Thu, 19 Dec 2013 08:10:22 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <joefresh@gmx.us>) id 1VtgVC-0001A2-Pm
-	for grub-devel@gnu.org; Thu, 19 Dec 2013 11:31:16 -0500
-Received: from mout.gmx.net ([74.208.4.200]:55734)
+	(envelope-from <polynomial-c@gentoo.org>) id 1VtdMf-0002eh-Q6
+	for grub-devel@gnu.org; Thu, 19 Dec 2013 08:10:16 -0500
+Received: from smtp.gentoo.org ([140.211.166.183]:50170)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <joefresh@gmx.us>) id 1VtgVC-00019y-JX
-	for grub-devel@gnu.org; Thu, 19 Dec 2013 11:31:10 -0500
-Received: from mailout-us.gmx.com ([172.19.198.45]) by mrigmx.server.lan
-	(mrigmxus001) with ESMTP (Nemesis) id 0LjZi0-1VMoej29lI-00bbWS for
-	<grub-devel@gnu.org>; Thu, 19 Dec 2013 17:31:09 +0100
-Received: (qmail 5969 invoked by uid 0); 19 Dec 2013 16:31:09 -0000
-Received: from 174.119.247.117 by rms-us004 with HTTP
-Content-Type: multipart/alternative;
-	boundary="========GMXBoundary94131387470667671507"
-Date: Thu, 19 Dec 2013 11:31:07 -0500
-From: "joe fresh" <dzrdmwjx@gmx.com>
-Message-ID: <20131219163107.94130@gmx.com>
-MIME-Version: 1.0
-Subject: Re: [RFC] Allow separate boot block and core.img location?
-To: "The development of GNU GRUB" <grub-devel@gnu.org>
-X-Flags: 0001
-X-Mailer: GMX.com Web Mailer
-x-registered: 0
-X-GMX-UID: HHrBcqFF3zOlOnh9+n8h6Vp+IGRvb4A+
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
-X-Received-From: 74.208.4.200
+	(envelope-from <polynomial-c@gentoo.org>) id 1VtdMf-0002dr-KG
+	for grub-devel@gnu.org; Thu, 19 Dec 2013 08:10:09 -0500
+Received: from shanghai.paradoxon.rec (p4FDA906E.dip0.t-ipconnect.de
+	[79.218.144.110])
+	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	(Authenticated sender: polynomial-c@gentoo.org)
+	by smtp.gentoo.org (Postfix) with ESMTPSA id AE54333F5A3;
+	Thu, 19 Dec 2013 13:10:05 +0000 (UTC)
+From: Lars Wendler <polynomial-c@gentoo.org>
+To: grub-devel@gnu.org
+Subject: [PATCH] grub-mkconfig: only use scripts that are executable
+Date: Thu, 19 Dec 2013 14:09:56 +0100
+Message-Id: <1387458596-3824-1-git-send-email-polynomial-c@gentoo.org>
+X-Mailer: git-send-email 1.8.5.2
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
+X-Received-From: 140.211.166.183
+X-Mailman-Approved-At: Thu, 19 Dec 2013 12:10:04 -0500
+Cc: mgorny@gentoo.org, Lars Wendler <polynomial-c@gentoo.org>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -43,73 +41,36 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 19 Dec 2013 16:31:22 -0000
+X-List-Received-Date: Thu, 19 Dec 2013 13:10:23 -0000
 
---========GMXBoundary94131387470667671507
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+commit ec824e0f2a399ce2ab3a2e3353d372a236595059 breaks grub-mkconfig if one of 
+the pre-defined config files are not executable.
 
-sda1 was just an example taken from the original request:grub-install --boot-block-location=/dev/sda1 --core-img-location=/dev/sda The intent there was to install the boot block (boot.img) into the first sector of sda1, which is what my suggested workaround would have done as well.
-Also, if sda1 happens to be a fat or ntfs volume, this would need to be tweaked to ensure that the critical volume parameters are preserved.
-The assumption in both cases is that the user knows what they are doing...
+This patch fixes https://bugs.gentoo.org/494716
 
-Cheers!
------ Original Message -----
-From: Lennart Sorensen
-Sent: 12/19/13 09:34 AM
-To: The development of GNU GRUB
-Subject: Re: [RFC] Allow separate boot block and core.img location?
+Signed-off-by: Lars Wendler <polynomial-c@gentoo.org>
+---
+ util/grub-mkconfig.in | 2 ++
+ 1 file changed, 2 insertions(+)
 
-On Thu, Dec 19, 2013 at 05:28:16AM -0500, joe fresh wrote: > Isn't this as simple as: > > grub-install /dev/sda > dd if=/dev/sda of=/dev/sda1 bs=512 count=1 > followed by restoring DOS MBR... ? sda1 might not like having it's first sector overwritten. -- Len Sorensen _______________________________________________ Grub-devel mailing list Grub-devel@gnu.org https://lists.gnu.org/mailman/listinfo/grub-devel
+diff --git a/util/grub-mkconfig.in b/util/grub-mkconfig.in
+index 0ca0db1..fe33092 100644
+--- a/util/grub-mkconfig.in
++++ b/util/grub-mkconfig.in
+@@ -260,10 +260,12 @@ for i in "${grub_mkconfig_dir}"/* ; do
+       | "${grub_mkconfig_dir}"/30_os-prober \
+       | "${grub_mkconfig_dir}"/40_custom \
+       | "${grub_mkconfig_dir}"/41_custom)
++          if test -x "$i" ; then
+ 	      echo
+               echo "### BEGIN $i ###"
+               "$i"
+               echo "### END $i ###"
++          fi
+       ;;
+     # emacsen backup files. FIXME: support other editors
+     *~) ;;
+-- 
+1.8.5.2
 
---========GMXBoundary94131387470667671507
-Content-Type: text/html; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
-
-<span style=3D'font-family:Verdana'><span style=3D'font-size:12px'>sda1 was=
- just an example taken from the original request:<pre style=3D"white-space:=
- pre-wrap; word-wrap: break-word; font-size:11;pre"><span style=3D"font-fam=
-ily:Verdana"><span style=3D"font-size:12px">grub-install --boot-block-locat=
-ion=3D/dev/sda1 --core-img-location=3D/dev/sda </span></span></pre>The inte=
-nt there was to install the boot block (boot.img) into the first sector of =
-sda1, which is what my suggested workaround would have done as well.<br />A=
-lso, if sda1 happens to be a fat or ntfs volume, this would need to be twea=
-ked to ensure that the critical volume parameters are preserved.<br />The a=
-ssumption in both cases is that the user knows what they are doing...<br />=
-<br />Cheers!<p style=3D"margin:0px; padding:0px;" >=C2=A0</p><blockquote s=
-tyle=3D"border-left: 1px solid #CCC; padding-left: 5px; margin-left: 5px; m=
-argin-bottom: 0px; margin-top: 0px; margin-right: 0px;" type=3D"cite"><p st=
-yle=3D"margin:0px; padding:0px;" ><span style=3D"font-family:Verdana"><span=
- style=3D"font-size:12px">----- Original Message -----</span></span></p><p =
-style=3D"margin:0px; padding:0px;" ><span style=3D"font-family:Verdana"><sp=
-an style=3D"font-size:12px">From: Lennart Sorensen</span></span></p><p styl=
-e=3D"margin:0px; padding:0px;" ><span style=3D"font-family:Verdana"><span s=
-tyle=3D"font-size:12px">Sent: 12/19/13 09:34 AM</span></span></p><p style=
-=3D"margin:0px; padding:0px;" ><span style=3D"font-family:Verdana"><span st=
-yle=3D"font-size:12px">To: The development of GNU GRUB</span></span></p><p =
-style=3D"margin:0px; padding:0px;" ><span style=3D"font-family:Verdana"><sp=
-an style=3D"font-size:12px">Subject: Re: [RFC] Allow separate boot block an=
-d core.img location?</span></span></p>=C2=A0<div><div><pre style=3D"white-s=
-pace: pre-wrap; word-wrap: break-word; font-size:11;pre">On Thu, Dec 19, 20=
-13 at 05:28:16AM -0500, joe fresh wrote:=20
-&gt; Isn't this as simple as:=20
-&gt;=20
-&gt; grub-install /dev/sda=20
-&gt; dd if=3D/dev/sda of=3D/dev/sda1 bs=3D512 count=3D1=20
-&gt; followed by restoring DOS MBR... ?=20
-
-sda1 might not like having it's first sector overwritten.=20
-
---=20
-Len Sorensen=20
-
-_______________________________________________=20
-Grub-devel mailing list=20
-Grub-devel@gnu.org=20
-https://lists.gnu.org/mailman/listinfo/grub-devel</pre></div></div></blockq=
-uote><p style=3D"margin:0px; padding:0px;" >=C2=A0</p><p style=3D"margin:0p=
-x; padding:0px;" >&nbsp;</p><br /><span id=3D"editor_signature"><span style=
-=3D"font-family:Verdana; font-size:12px">&nbsp;</span></span></span></span>
-
---========GMXBoundary94131387470667671507--
 
