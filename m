@@ -1,60 +1,59 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Vtqhr-0003BI-34
-	for mharc-grub-devel@gnu.org; Thu, 19 Dec 2013 22:24:55 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:38575)
+	id 1Vtufm-0001h0-6R
+	for mharc-grub-devel@gnu.org; Fri, 20 Dec 2013 02:39:02 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:58908)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <lists@colorremedies.com>) id 1Vtqhi-0003B6-BC
-	for grub-devel@gnu.org; Thu, 19 Dec 2013 22:24:53 -0500
+	(envelope-from <Christian.melki@saabgroup.com>) id 1Vtufc-0001gD-Kl
+	for grub-devel@gnu.org; Fri, 20 Dec 2013 02:38:59 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <lists@colorremedies.com>) id 1Vtqhb-00051n-1k
-	for grub-devel@gnu.org; Thu, 19 Dec 2013 22:24:46 -0500
-Received: from [50.115.112.57] (port=36038 helo=slmp-550-94.slc.westdc.net)
+	(envelope-from <Christian.melki@saabgroup.com>) id 1VtufV-0006Kx-Fa
+	for grub-devel@gnu.org; Fri, 20 Dec 2013 02:38:52 -0500
+Received: from weald.air.saab.se ([136.163.212.3]:56890)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <lists@colorremedies.com>) id 1Vtqha-0004yP-Pk
-	for grub-devel@gnu.org; Thu, 19 Dec 2013 22:24:38 -0500
-Received: from c-50-183-15-223.hsd1.co.comcast.net ([50.183.15.223]:60494
-	helo=ming.hsd1.co.comcast.net)
-	by slmp-550-94.slc.westdc.net with esmtpsa (TLSv1:AES128-SHA:128)
-	(Exim 4.82) (envelope-from <lists@colorremedies.com>)
-	id 1VtqhU-004Lfa-EA
-	for grub-devel@gnu.org; Thu, 19 Dec 2013 20:24:32 -0700
-Content-Type: text/plain; charset=utf-8
-Mime-Version: 1.0 (Mac OS X Mail 6.6 \(1510\))
-Subject: Re: booting btrfs
-From: Chris Murphy <lists@colorremedies.com>
-In-Reply-To: <52B3376A.7030301@gmail.com>
-Date: Thu, 19 Dec 2013 20:24:26 -0700
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <D8A01C86-8995-4F9B-AE83-E7EB7635F413@colorremedies.com>
-References: <0C284942-C2D0-4520-93B1-3982E6AA38DF@colorremedies.com>
-	<525AF8CD.7050100@gmail.com>
-	<F443F299-87EC-4862-8662-A95989134A67@colorremedies.com>
-	<525B2D55.8060502@gmail.com>
-	<339EF7EB-F50A-47F6-99BA-F46ABFECCF74@colorremedies.com>
-	<20131014092807.6917958c@opensuse.site>
-	<3D77CF50-285F-42C2-9325-47AC5ACF5FDC@colorremedies.com>
-	<525C4615.5080803@gmail.com>
-	<4B3D9706-740B-49A2-8314-FF3893071A12@colorremedies.com>
-	<20131016065045.51027e72@opensuse.site>
-	<CD46B769-CB60-4513-A082-54325A140E1E@colorremedies.com>
-	<526DB36A.7090201@gmail.com>
-	<20131219201350.289470c7@opensuse.site>
-	<52B3376A.7030301@gmail.com>
+	(envelope-from <Christian.melki@saabgroup.com>) id 1VtufV-0006Kj-5A
+	for grub-devel@gnu.org; Fri, 20 Dec 2013 02:38:45 -0500
+Received: from mailhub1.air.saab.se ([136.163.213.4])
+	by weald.air.saab.se (8.14.4/8.14.4) with ESMTP id rBK7chSV006208
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=NO)
+	for <grub-devel@gnu.org>; Fri, 20 Dec 2013 08:38:43 +0100
+Received: from corpappl740.corp.saab.se ([136.163.101.15])
+	by mailhub1.air.saab.se (8.13.8/8.13.8) with ESMTP id rBK7cQC3006683
+	for <grub-devel@gnu.org>; Fri, 20 Dec 2013 08:38:26 +0100
+Received: from CORPAPPL747.corp.saab.se ([169.254.4.221]) by
+	corpappl740.corp.saab.se ([136.163.101.15]) with mapi id 14.03.0174.001;
+	Fri, 20 Dec 2013 08:38:26 +0100
+From: "Melki Christian (consultant)" <Christian.melki@saabgroup.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-X-Mailer: Apple Mail (2.1510)
-X-AntiAbuse: This header was added to track abuse,
-	please include it with any abuse report
-X-AntiAbuse: Primary Hostname - slmp-550-94.slc.westdc.net
-X-AntiAbuse: Original Domain - gnu.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - colorremedies.com
-X-Get-Message-Sender-Via: slmp-550-94.slc.westdc.net: authenticated_id:
-	whatever@colorremedies.com
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6.x
-X-Received-From: 50.115.112.57
+Subject: RE: [PATCH]: xHCI/EHCI - Windows - BIOS bug interaction.
+Thread-Topic: [PATCH]: xHCI/EHCI - Windows - BIOS bug interaction.
+Thread-Index: Ac78n2jE0i0yH6muTUOJx/wkwYLbKwADmXxwABFzQAAAGCtIcA==
+Date: Fri, 20 Dec 2013 07:38:26 +0000
+Message-ID: <BBCDB0B9B472124D9EED8CB900AA04CA1F9688A1@corpappl747.corp.saab.se>
+References: <BBCDB0B9B472124D9EED8CB900AA04CA1F9647AC@corpappl747.corp.saab.se>
+	<BBCDB0B9B472124D9EED8CB900AA04CA1F9667D1@corpappl747.corp.saab.se>
+	<52B35C26.3020009@volny.cz>
+In-Reply-To: <52B35C26.3020009@volny.cz>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+x-originating-ip: [139.58.76.39]
+Content-Type: text/plain; charset="iso-8859-2"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+X-Saab-MailScanner-Information: Please contact the ISP for more information
+X-Saab-MailScanner-ID: rBK7cQC3006683
+X-Saab-MailScanner: Found to be clean
+X-Saab-MailScanner-SpamCheck: not spam (whitelisted),
+	SpamAssassin (not cached, score=2.593, required 5, BAYES_50 0.80,
+	PB_NE_FROMS 1.00, RDNS_NONE 0.79)
+X-Saab-MailScanner-From: christian.melki@saabgroup.com
+X-Saab-MailScanner-Watermark: 1388129908.15364@oYLTV34XrmVctka+YpWXeg
+X-Greylist: Sender IP whitelisted, not delayed by milter-greylist-4.2.7
+	(weald.air.saab.se [136.163.212.3]);
+	Fri, 20 Dec 2013 08:38:43 +0100 (CET)
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
+X-Received-From: 136.163.212.3
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -67,52 +66,58 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 20 Dec 2013 03:24:53 -0000
+X-List-Received-Date: Fri, 20 Dec 2013 07:39:00 -0000
+
+Ale=B9,
+
+You're right. The code was not meant to be final commit or anything.
+Just a base for discussion.
+I have added a filter for the chipset in question in my code, but I'm more =
+curious about odd cases.
+What happens if BIOS intentionally sets ports to USB 3.0 in the port routin=
+g registers of said chipset?
+Will all OS drivers handle that I have routed the ports to the EHCI control=
+ler? Or will stuff break, but the other way around?
+Linux does this on _shutdown_ which means that it assumes, that whatever BI=
+OS does it will be beneficial for the OS booting.
+We do this on boot, after BIOS, which means we could be breaking stuff inst=
+ead.
+
+Regards,
+Christian
 
 
-On Dec 19, 2013, at 11:14 AM, Vladimir '=CF=86-coder/phcoder' Serbinenko =
-<phcoder@gmail.com> wrote:
-
-> On 19.12.2013 17:13, Andrey Borzenkov wrote:
->> =D0=92 Mon, 28 Oct 2013 01:44:26 +0100
->> Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com> =
-=D0=BF=D0=B8=D1=88=D0=B5=D1=82:
->>=20
->>> I changed in trunk to make / refer to real root and modified
->>> grub-mkrelpath to follow the same convention, even if disk is =
-mounted
->>> with subvolid.
->>>=20
->>=20
->> Can it cause compatibility issues? It means if config file that works
->> for grub before this change will stop working after. So e.g. attempt =
-to
->> "configfile /file/from/partition/with/old/grub-mkconfig" will fail.
->>=20
-> Normally I'd consider this a problem but the current behaviour is the
-> intended one, just back when the code was written thre were no =
-changing
-> default yes
->> May be subvolume support should use different syntax. Something like
->>=20
->> (hd0,1){sv=3Dsubvolume}/xxx
->> (hd0,1){svid=3DNNN}/yyy
->>=20
-> This would complicate the code a lot and commit us to maintaining it
-> long-term. Given that btrfs isn't clasified as stable, I consider this
-> behaviour change acceptable and it's better to handle this now rather
-> than perpetuating the issue.
-
-I tend to agree. It'd also be a really small population of possible =
-breakage, because it also requires the default subvolume to have been =
-changed for breakage to happen.
-
-I'm also going to opine that knowledge of configfile, is about as =
-obscure as changing the btrfs default subvolume. I think if someone =
-knows about configfile, even though it's orthogonal to btrfs, that they =
-will have some idea how to troubleshoot or where to go to get help if =
-boot breaks as a result of this change.
-
-
-Chris Murphy=
+> -----Original Message-----
+> From: grub-devel-bounces+christian.melki=3Dsaabgroup.com@gnu.org
+> [mailto:grub-devel-bounces+christian.melki=3Dsaabgroup.com@gnu.org] On
+> Behalf Of Ale=B9 Nesrsta
+> Sent: den 19 december 2013 21:51
+> To: The development of GNU GRUB
+> Subject: Re: [PATCH]: xHCI/EHCI - Windows - BIOS bug interaction.
+>=20
+> Dne 19.12.2013 12:33, Melki Christian (consultant) napsal(a):
+> >...
+> > I'm not an USB expert. :)
+> In this case we are two... :)
+>=20
+>=20
+> According to your patch:
+> Even if this patch looks good for me, I am afraid it is not good way to
+> handle xHCI from EHCI module.
+>=20
+> From my point of view it is maybe little bit better to prepare some
+> "empty" skeleton of xHCI module and include it in GRUB.
+> Such "driver":
+> - will do the thing of your patch only
+> - will be loaded manually only if necessary (or automatically by some
+> hardcoded dependency on EHCI module - ? In such case it probably should
+> include also some Product/Vendor filter or whatever else...)
+> - could be more easily substituted by real xHCI driver module
+>=20
+> My initial simple proposal of "empty" xHCI module, based on your e-mail
+> and patch, is included.
+> Note: This is proposal code only, I didn't compile it nor tested...
+>=20
+> BR,
+> Ales
 
