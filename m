@@ -1,71 +1,48 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Vu1jT-0008Ja-2m
-	for mharc-grub-devel@gnu.org; Fri, 20 Dec 2013 10:11:19 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:41705)
+	id 1Vu3Bm-0007pX-Ts
+	for mharc-grub-devel@gnu.org; Fri, 20 Dec 2013 11:44:38 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:39752)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Vu1jL-0008If-VJ
-	for grub-devel@gnu.org; Fri, 20 Dec 2013 10:11:17 -0500
+	(envelope-from <leif.lindholm@linaro.org>) id 1Vu3Bf-0007Ts-1H
+	for grub-devel@gnu.org; Fri, 20 Dec 2013 11:44:36 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Vu1jD-00068P-Ms
-	for grub-devel@gnu.org; Fri, 20 Dec 2013 10:11:11 -0500
-Received: from mail-ea0-x232.google.com ([2a00:1450:4013:c01::232]:49962)
+	(envelope-from <leif.lindholm@linaro.org>) id 1Vu3BZ-0002li-3C
+	for grub-devel@gnu.org; Fri, 20 Dec 2013 11:44:30 -0500
+Received: from mail-wi0-f176.google.com ([209.85.212.176]:39517)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Vu1jD-00068J-CC
-	for grub-devel@gnu.org; Fri, 20 Dec 2013 10:11:03 -0500
-Received: by mail-ea0-f178.google.com with SMTP id d10so1115360eaj.23
-	for <grub-devel@gnu.org>; Fri, 20 Dec 2013 07:11:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type;
-	bh=i5qagYeciRwyDHKrCpifZGT3Ir6C0AlY9bJasqO5g/s=;
-	b=YYuN58MhIf2ssAQwzYJMkvT/GUn/owxXhF/YDuN941+MxMsWQNz5TNlfQXMKO0AOS3
-	MmgBqpNIj9MbtV+1hm7hdqHq2+7PHiaGSRdCvziss16oD9oos6MBH2+ri3xkjHT21Won
-	ysxPLxQl8VIGm87m5Asr1BBPjmgXyUOZV41Cey23aEuOieTcgD7Yk/H6zeJER7jGjiIW
-	1J8e0sVEN3XX4uBDTbQ/UNwy6/3q/ZbcdpW/ps7L6IwugMsCfp0bk3pIMFTm2KjRGe8W
-	HeArwIgwFzQkjnBt95Z4zld2N3VEYPzFSBI9s8yuOA+DnPbr4LJZ7IOJgqaZE5/KBHRg
-	5r0Q==
-X-Received: by 10.14.246.202 with SMTP id q50mr3601648eer.58.1387552262375;
-	Fri, 20 Dec 2013 07:11:02 -0800 (PST)
-Received: from [192.168.1.16] (85-188.196-178.cust.bluewin.ch.
-	[178.196.188.85])
-	by mx.google.com with ESMTPSA id e3sm19364007eeg.11.2013.12.20.07.11.00
-	for <grub-devel@gnu.org>
-	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Fri, 20 Dec 2013 07:11:00 -0800 (PST)
-Message-ID: <52B45E02.2060006@gmail.com>
-Date: Fri, 20 Dec 2013 16:10:58 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:17.0) Gecko/20131103 Icedove/17.0.10
-MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: booting btrfs
-References: <0C284942-C2D0-4520-93B1-3982E6AA38DF@colorremedies.com>
-	<525AF8CD.7050100@gmail.com>
-	<F443F299-87EC-4862-8662-A95989134A67@colorremedies.com>
-	<525B2D55.8060502@gmail.com>
-	<339EF7EB-F50A-47F6-99BA-F46ABFECCF74@colorremedies.com>
-	<20131014092807.6917958c@opensuse.site>
-	<3D77CF50-285F-42C2-9325-47AC5ACF5FDC@colorremedies.com>
-	<525C4615.5080803@gmail.com>
-	<4B3D9706-740B-49A2-8314-FF3893071A12@colorremedies.com>
-	<20131016065045.51027e72@opensuse.site>
-	<CD46B769-CB60-4513-A082-54325A140E1E@colorremedies.com>
-	<526DB36A.7090201@gmail.com>
-	<20131219201350.289470c7@opensuse.site>
-	<52B3376A.7030301@gmail.com>
-	<CAOx4COVPq906xv0WyG1+XFXv+nUP-KnR+TZ2_Eu19O4gV94MMA@mail.gmail.com>
-	<52B4364F.9020900@gmail.com>
-	<CAOx4COXRr1pSO0N9q7kxYRv1WToOxy09Q4z12Km8wKK3Oh-Dbg@mail.gmail.com>
-In-Reply-To: <CAOx4COXRr1pSO0N9q7kxYRv1WToOxy09Q4z12Km8wKK3Oh-Dbg@mail.gmail.com>
-X-Enigmail-Version: 1.6
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="MiA5Ex32BAEAgQNWtuOm6pkB7B2h8tPA3"
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:4013:c01::232
+	(envelope-from <leif.lindholm@linaro.org>) id 1Vu3BY-0002lY-RB
+	for grub-devel@gnu.org; Fri, 20 Dec 2013 11:44:25 -0500
+Received: by mail-wi0-f176.google.com with SMTP id hq4so8668697wib.15
+	for <grub-devel@gnu.org>; Fri, 20 Dec 2013 08:44:24 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20130820;
+	h=x-gm-message-state:from:to:cc:subject:date:message-id;
+	bh=uB5FH553C6lAuxwnbwCV5M1eKaT1dnCRvDZXE6hegy8=;
+	b=L6UcxHKfql7Xg0BeArzWJHgNHDvWVj10ceqZRj6qiiGhaam6t757i+xehvtCao87X1
+	A7lrVECoEIC1d9r439pSPbm4GzJpbIWzm/dFMsAzwWoCSeBOov0jORmZzOTydlO+F+X+
+	OfpHQF+uQRSW9wORuevVL/UV2/C5guwenzmPsha2c1KR0KA7DDFq3c3OJ7NzdR+SiNud
+	VoVNqPpv8UA7pvyJ3AqTgkCN9O1KDFbB4+vBfMN8kCGLaujT+NWbt4TGzrkPu8F/bnzD
+	/ZXR8LqjA3ELbK9AGNER6KqeKlAw8hZVnQyMrPou/2FIVQ7auZu+aKlTAZs7ys2PU2lP
+	Tnxg==
+X-Gm-Message-State: ALoCoQlmI3j62u4A2XypsIQ9aUevs9j6JFkP0/pcdfpuOlegcROrJ8FZNb6QKyxNeFpKtqZcrUJ9
+X-Received: by 10.194.175.66 with SMTP id by2mr2981950wjc.59.1387557863988;
+	Fri, 20 Dec 2013 08:44:23 -0800 (PST)
+Received: from mohikan.mushroom.smurfnet.nu
+	(cpc4-cmbg17-2-0-cust71.5-4.cable.virginm.net. [86.14.224.72])
+	by mx.google.com with ESMTPSA id bc5sm15458587wib.4.2013.12.20.08.44.22
+	for <multiple recipients>
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Fri, 20 Dec 2013 08:44:23 -0800 (PST)
+From: Leif Lindholm <leif.lindholm@linaro.org>
+To: grub-devel@gnu.org
+Subject: [PATCH v3 2/2] arm64: add EFI Linux loader
+Date: Fri, 20 Dec 2013 16:44:48 +0000
+Message-Id: <1387557889-14365-1-git-send-email-leif.lindholm@linaro.org>
+X-Mailer: git-send-email 1.7.10.4
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+	[fuzzy]
+X-Received-From: 209.85.212.176
+Cc: Leif Lindholm <leif.lindholm@linaro.org>, patches@linaro.org
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -78,172 +55,594 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 20 Dec 2013 15:11:17 -0000
+X-List-Received-Date: Fri, 20 Dec 2013 16:44:37 -0000
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---MiA5Ex32BAEAgQNWtuOm6pkB7B2h8tPA3
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Bugfix of v2 loaded_fdt handling and removal of redundant typedefs.
 
-On 20.12.2013 15:54, Michael Chang wrote:
-> 2013/12/20 Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.co=
-m>:
->> On 20.12.2013 10:46, Michael Chang wrote:
->>> 2013/12/20 Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.=
-com>:
->>>> On 19.12.2013 17:13, Andrey Borzenkov wrote:
->>>>> =D0=92 Mon, 28 Oct 2013 01:44:26 +0100
->>>>> Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com> =D0=BF=
-=D0=B8=D1=88=D0=B5=D1=82:
->>>>>
->>>>>> I changed in trunk to make / refer to real root and modified
->>>>>> grub-mkrelpath to follow the same convention, even if disk is moun=
-ted
->>>>>> with subvolid.
->>>>>>
->>>>>
->>>>> Can it cause compatibility issues? It means if config file that wor=
-ks
->>>>> for grub before this change will stop working after. So e.g. attemp=
-t to
->>>>> "configfile /file/from/partition/with/old/grub-mkconfig" will fail.=
+---
+ grub-core/Makefile.core.def    |    3 +-
+ grub-core/loader/arm64/linux.c |  479 ++++++++++++++++++++++++++++++++++++++++
+ include/grub/arm64/linux.h     |   54 +++++
+ include/grub/efi/api.h         |    4 +
+ 4 files changed, 539 insertions(+), 1 deletion(-)
+ create mode 100644 grub-core/loader/arm64/linux.c
+ create mode 100644 include/grub/arm64/linux.h
 
->>>>>
->>>> Normally I'd consider this a problem but the current behaviour is th=
-e
->>>> intended one, just back when the code was written thre were no chang=
-ing
->>>> default yes
->>>>> May be subvolume support should use different syntax. Something lik=
-e
->>>>>
->>>>> (hd0,1){sv=3Dsubvolume}/xxx
->>>>> (hd0,1){svid=3DNNN}/yyy
->>>>>
->>>> This would complicate the code a lot and commit us to maintaining it=
+diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
+index e5e558c..c916246 100644
+--- a/grub-core/Makefile.core.def
++++ b/grub-core/Makefile.core.def
+@@ -1672,7 +1672,8 @@ module = {
+   sparc64_ieee1275 = loader/sparc64/ieee1275/linux.c;
+   ia64_efi = loader/ia64/efi/linux.c;
+   arm = loader/arm/linux.c;
+-  arm = lib/fdt.c;
++  arm64 = loader/arm64/linux.c;
++  fdt = lib/fdt.c;
+   common = loader/linux.c;
+   common = lib/cmdline.c;
+   enable = noemu;
+diff --git a/grub-core/loader/arm64/linux.c b/grub-core/loader/arm64/linux.c
+new file mode 100644
+index 0000000..52c6160
+--- /dev/null
++++ b/grub-core/loader/arm64/linux.c
+@@ -0,0 +1,479 @@
++/*
++ *  GRUB  --  GRand Unified Bootloader
++ *  Copyright (C) 2013  Free Software Foundation, Inc.
++ *
++ *  GRUB is free software: you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published by
++ *  the Free Software Foundation, either version 3 of the License, or
++ *  (at your option) any later version.
++ *
++ *  GRUB is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ *  GNU General Public License for more details.
++ *
++ *  You should have received a copy of the GNU General Public License
++ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
++ */
++
++#include <grub/command.h>
++#include <grub/err.h>
++#include <grub/file.h>
++#include <grub/fdt.h>
++#include <grub/linux.h>
++#include <grub/loader.h>
++#include <grub/mm.h>
++#include <grub/types.h>
++#include <grub/cpu/linux.h>
++#include <grub/efi/efi.h>
++#include <grub/efi/pe32.h>
++#include <grub/i18n.h>
++#include <grub/lib/cmdline.h>
++
++GRUB_MOD_LICENSE ("GPLv3+");
++
++#define GRUB_EFI_PAGE_SHIFT	12
++#define BYTES_TO_PAGES(bytes)   (((bytes) + 0xfff) >> GRUB_EFI_PAGE_SHIFT)
++#define GRUB_EFI_PE_MAGIC	0x5A4D
++
++static grub_efi_guid_t fdt_guid = GRUB_EFI_DEVICE_TREE_GUID;
++
++static grub_dl_t my_mod;
++static int loaded;
++
++static void *kernel_addr;
++static grub_uint64_t kernel_size;
++
++static char *linux_args;
++static grub_uint32_t cmdline_size;
++
++static grub_addr_t initrd_start;
++static grub_addr_t initrd_end;
++
++static void *loaded_fdt;
++static void *fdt;
++
++static void *
++get_firmware_fdt (void)
++{
++  grub_efi_configuration_table_t *tables;
++  void *firmware_fdt = NULL;
++  unsigned int i;
++
++  /* Look for FDT in UEFI config tables. */
++  tables = grub_efi_system_table->configuration_table;
++
++  for (i = 0; i < grub_efi_system_table->num_table_entries; i++)
++    if (grub_memcmp (&tables[i].vendor_guid, &fdt_guid, sizeof (fdt_guid)) == 0)
++      {
++	firmware_fdt = tables[i].vendor_table;
++	grub_dprintf ("linux", "found registered FDT @ 0x%p\n", firmware_fdt);
++	break;
++      }
++
++  return firmware_fdt;
++}
++
++static void
++get_fdt (void)
++{
++  void *raw_fdt;
++  int size;
++
++  if (fdt)
++    {
++      size = BYTES_TO_PAGES (grub_fdt_get_totalsize (fdt));
++      grub_efi_free_pages ((grub_efi_physical_address_t) fdt, size);
++    }
++
++  if (loaded_fdt)
++    raw_fdt = loaded_fdt;
++  else
++    raw_fdt = get_firmware_fdt();
++
++  size =
++    raw_fdt ? grub_fdt_get_totalsize (raw_fdt) : GRUB_FDT_EMPTY_TREE_SZ;
++  size += 0x400;
++
++  grub_dprintf ("linux", "allocating %d bytes for fdt\n", size);
++  fdt = grub_efi_allocate_pages (0, BYTES_TO_PAGES (size));
++  if (!fdt)
++    return;
++
++  if (raw_fdt)
++    {
++      grub_memmove (fdt, raw_fdt, size);
++      grub_fdt_set_totalsize (fdt, size);
++    }
++  else
++    {
++      grub_fdt_create_empty_tree (fdt, size);
++    }
++}
++
++static grub_err_t
++check_kernel (struct linux_kernel_header *lh)
++{
++  if (lh->magic != GRUB_LINUX_MAGIC)
++    return grub_error(GRUB_ERR_BAD_OS, N_("Invalid kernel image"));
++
++  if ((lh->code0 & 0xffff) != GRUB_EFI_PE_MAGIC)
++    return grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET,
++		       N_("Plain Image kernel not supported - rebuild with CONFIG_UEFI_STUB enabled.\n"));
++
++  grub_dprintf ("linux", "UEFI stub kernel:\n");
++  grub_dprintf ("linux", "text_offset = 0x%012llx\n",
++		(long long unsigned) lh->text_offset);
++  grub_dprintf ("linux", "PE/COFF header @ %08x\n", lh->hdr_offset);
++
++  return GRUB_ERR_NONE;
++}
++
++static grub_err_t
++finalize_params (void)
++{
++  grub_efi_boot_services_t *b;
++  grub_efi_status_t status;
++  int node, retval;
++
++  get_fdt ();
++  if (!fdt)
++    goto failure;
++
++  node = grub_fdt_find_subnode (fdt, 0, "chosen");
++  if (node < 0)
++    node = grub_fdt_add_subnode (fdt, 0, "chosen");
++
++  if (node < 1)
++    goto failure;
++
++  /* Set initrd info */
++  if (initrd_start && initrd_end > initrd_start)
++    {
++      grub_dprintf ("linux", "Initrd @ 0x%012lx-0x%012lx\n",
++		    initrd_start, initrd_end);
++
++      retval = grub_fdt_set_prop64 (fdt, node, "linux,initrd-start",
++				    initrd_start);
++      if (retval)
++	goto failure;
++      retval = grub_fdt_set_prop64 (fdt, node, "linux,initrd-end",
++				    initrd_end);
++      if (retval)
++	goto failure;
++    }
++
++  b = grub_efi_system_table->boot_services;
++  status = b->install_configuration_table (&fdt_guid, fdt);
++  if (status != GRUB_EFI_SUCCESS)
++    goto failure;
++
++  grub_dprintf ("linux", "Installed/updated FDT configuration table @ %p\n",
++		fdt);
++
++  return GRUB_ERR_NONE;
++
++failure:
++  grub_efi_free_pages ((grub_efi_physical_address_t) fdt,
++		       BYTES_TO_PAGES (grub_fdt_get_totalsize (fdt)));
++  fdt = NULL;
++  return GRUB_ERR_BAD_OS;
++}
++
++static grub_err_t
++grub_cmd_devicetree (grub_command_t cmd __attribute__ ((unused)),
++		     int argc, char *argv[])
++{
++  grub_file_t dtb;
++  void *blob = NULL;
++  int size;
++
++  if (!loaded)
++    {
++      grub_error (GRUB_ERR_BAD_ARGUMENT,
++		  N_("you need to load the kernel first"));
++      return GRUB_ERR_BAD_OS;
++    }
++
++  if (argc != 1)
++    return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("filename expected"));
++
++  if (loaded_fdt)
++    grub_free (loaded_fdt);
++  loaded_fdt = NULL;
++
++  dtb = grub_file_open (argv[0]);
++  if (!dtb)
++    goto out;
++
++  size = grub_file_size (dtb);
++  blob = grub_malloc (size);
++  if (!blob)
++    goto out;
++
++  if (grub_file_read (dtb, blob, size) < size)
++    {
++      if (!grub_errno)
++	grub_error (GRUB_ERR_BAD_OS, N_("premature end of file %s"), argv[0]);
++      goto out;
++    }
++
++  if (grub_fdt_check_header (blob, size) != 0)
++    {
++      grub_error (GRUB_ERR_BAD_OS, N_("Invalid FDT"));
++      goto out;
++    }
++
++out:
++  if (dtb)
++    grub_file_close (dtb);
++
++  if (blob)
++    {
++      if (grub_errno == GRUB_ERR_NONE)
++	loaded_fdt = blob;
++      else
++	grub_free (blob);
++    }
++
++  return grub_errno;
++}
++
++static grub_err_t
++grub_linux_boot (void)
++{
++  grub_efi_memory_mapped_device_path_t *mempath;
++  grub_efi_handle_t image_handle;
++  grub_efi_boot_services_t *b;
++  grub_efi_status_t status;
++  grub_err_t retval;
++  grub_efi_loaded_image_t *loaded_image;
++  grub_efi_char16_t *p16;
++  char *p8;
++
++  retval = finalize_params();
++  if (retval != GRUB_ERR_NONE)
++    return retval;
++
++  mempath = grub_malloc (2 * sizeof (grub_efi_memory_mapped_device_path_t));
++  if (!mempath)
++    return GRUB_ERR_OUT_OF_MEMORY;
++
++  mempath[0].header.type = GRUB_EFI_HARDWARE_DEVICE_PATH_TYPE;
++  mempath[0].header.subtype = GRUB_EFI_MEMORY_MAPPED_DEVICE_PATH_SUBTYPE;
++  mempath[0].header.length = grub_cpu_to_le16_compile_time (sizeof (*mempath));
++  mempath[0].memory_type = GRUB_EFI_LOADER_DATA;
++  mempath[0].start_address = (grub_addr_t) kernel_addr;
++  mempath[0].end_address = (grub_addr_t) kernel_addr + kernel_size;
++
++  mempath[1].header.type = GRUB_EFI_END_DEVICE_PATH_TYPE;
++  mempath[1].header.subtype = GRUB_EFI_END_ENTIRE_DEVICE_PATH_SUBTYPE;
++  mempath[1].header.length = 0;
++
++  b = grub_efi_system_table->boot_services;
++  status = b->load_image (0, grub_efi_image_handle,
++			  (grub_efi_device_path_t *) mempath,
++                          kernel_addr, kernel_size, &image_handle);
++  if (status != GRUB_EFI_SUCCESS)
++    return GRUB_ERR_BAD_OS;
++
++  grub_dprintf ("linux", "linux command line: '%s'\n", linux_args);
++
++  /* Convert command line to UCS-2 */
++  loaded_image = grub_efi_get_loaded_image (image_handle);
++  loaded_image->load_options_size =
++    grub_strlen (linux_args) * sizeof (grub_efi_char16_t);
++  loaded_image->load_options = p16 =
++    grub_efi_allocate_pages (0,
++			     BYTES_TO_PAGES (loaded_image->load_options_size));
++  if (!loaded_image->load_options)
++    return GRUB_ERR_OUT_OF_MEMORY;
++
++  p8 = linux_args;
++  do
++    *p16++ = *p8++;
++  while (*p8);
++
++  grub_dprintf("linux", "starting image %p\n", image_handle);
++  status = b->start_image (image_handle, 0, NULL);
++
++  /* When successful, not reached */
++  return grub_errno;
++}
++
++static grub_err_t
++grub_linux_unload (void)
++{
++  grub_dl_unref (my_mod);
++  loaded = 0;
++  if (initrd_start)
++    grub_efi_free_pages ((grub_efi_physical_address_t) initrd_start,
++			 BYTES_TO_PAGES (initrd_end - initrd_start));
++  initrd_start = initrd_end = 0;
++  grub_free (linux_args);
++  if (kernel_addr)
++    grub_efi_free_pages ((grub_efi_physical_address_t) kernel_addr,
++			 BYTES_TO_PAGES (kernel_size));
++  if (fdt)
++    grub_efi_free_pages ((grub_efi_physical_address_t) fdt,
++			 BYTES_TO_PAGES (grub_fdt_get_totalsize (fdt)));
++
++  return GRUB_ERR_NONE;
++}
++
++static grub_err_t
++grub_cmd_initrd (grub_command_t cmd __attribute__ ((unused)),
++		 int argc, char *argv[])
++{
++  struct grub_linux_initrd_context initrd_ctx;
++  int initrd_size, initrd_pages;
++  void *initrd_mem = NULL;
++
++  if (argc == 0)
++    {
++      grub_error (GRUB_ERR_BAD_ARGUMENT, N_("filename expected"));
++      goto fail;
++    }
++
++  if (!loaded)
++    {
++      grub_error (GRUB_ERR_BAD_ARGUMENT,
++		  N_("you need to load the kernel first"));
++      goto fail;
++    }
++
++  if (grub_initrd_init (argc, argv, &initrd_ctx))
++    goto fail;
++
++  initrd_size = grub_get_initrd_size (&initrd_ctx);
++  grub_dprintf ("linux", "Loading initrd\n");
++
++  initrd_pages = (BYTES_TO_PAGES (initrd_size));
++  initrd_mem = grub_efi_allocate_pages (0, initrd_pages);
++  if (!initrd_mem)
++    {
++      grub_error (GRUB_ERR_OUT_OF_MEMORY, "cannot allocate pages");
++      goto fail;
++    }
++
++  if (grub_initrd_load (&initrd_ctx, argv, initrd_mem))
++    goto fail;
++
++  initrd_start = (grub_addr_t) initrd_mem;
++  initrd_end = initrd_start + initrd_size;
++  grub_dprintf ("linux", "[addr=%p, size=0x%x]\n",
++		(void *) initrd_start, initrd_size);
++
++ fail:
++  grub_initrd_close (&initrd_ctx);
++  if (initrd_mem && !initrd_start)
++    grub_efi_free_pages ((grub_efi_physical_address_t) initrd_mem,
++			 initrd_pages);
++
++  return grub_errno;
++}
++
++static grub_err_t
++grub_cmd_linux (grub_command_t cmd __attribute__ ((unused)),
++		int argc, char *argv[])
++{
++  grub_file_t file = 0;
++  struct linux_kernel_header lh;
++
++  grub_dl_ref (my_mod);
++
++  if (argc == 0)
++    {
++      grub_error (GRUB_ERR_BAD_ARGUMENT, N_("filename expected"));
++      goto fail;
++    }
++
++  file = grub_file_open (argv[0]);
++  if (!file)
++    goto fail;
++
++  kernel_size = grub_file_size (file);
++
++  if (grub_file_read (file, &lh, sizeof (lh)) < (long) sizeof (lh))
++    return GRUB_ERR_FILE_READ_ERROR;
++
++  if (check_kernel (&lh) != GRUB_ERR_NONE)
++    goto fail;
++
++  grub_dprintf ("linux", "kernel file size: %lld\n", (long long) kernel_size);
++  kernel_addr = grub_efi_allocate_pages (0, BYTES_TO_PAGES (kernel_size));
++  grub_dprintf ("linux", "kernel numpages: %lld\n",
++		(long long) BYTES_TO_PAGES (kernel_size));
++  if (!kernel_addr)
++    {
++      grub_error (GRUB_ERR_OUT_OF_MEMORY, N_("can't allocate kernel"));
++      goto fail;
++    }
++
++  grub_file_seek (file, 0);
++  if (grub_file_read (file, kernel_addr, kernel_size)
++      < (grub_int64_t) kernel_size)
++    {
++      if (!grub_errno)
++	grub_error (GRUB_ERR_BAD_OS, N_("premature end of file %s"), argv[0]);
++      goto fail;
++    }
++
++  grub_dprintf ("linux", "kernel @ %p\n", kernel_addr);
++
++  cmdline_size = grub_loader_cmdline_size (argc, argv) + sizeof (LINUX_IMAGE);
++  linux_args = grub_malloc (cmdline_size);
++  if (!linux_args)
++    grub_error (GRUB_ERR_OUT_OF_MEMORY, "cannot allocate command line");
++  grub_memcpy (linux_args, LINUX_IMAGE, sizeof (LINUX_IMAGE));
++  grub_create_loader_cmdline (argc, argv,
++			      linux_args + sizeof (LINUX_IMAGE) - 1,
++			      cmdline_size);
++
++  if (grub_errno == GRUB_ERR_NONE)
++    {
++      grub_loader_set (grub_linux_boot, grub_linux_unload, 0);
++      loaded = 1;
++    }
++
++fail:
++  if (file)
++    grub_file_close (file);
++
++  if (grub_errno != GRUB_ERR_NONE)
++    {
++      grub_dl_unref (my_mod);
++      loaded = 0;
++    }
++
++  if (linux_args && !loaded)
++    grub_free (linux_args);
++
++  if (kernel_addr && !loaded)
++    grub_efi_free_pages ((grub_efi_physical_address_t) kernel_addr,
++			 BYTES_TO_PAGES (kernel_size));
++
++  return grub_errno;
++}
++
++
++static grub_command_t cmd_linux, cmd_initrd, cmd_devicetree;
++
++GRUB_MOD_INIT (linux)
++{
++  cmd_linux = grub_register_command ("linux", grub_cmd_linux, 0,
++				     N_("Load Linux."));
++  cmd_initrd = grub_register_command ("initrd", grub_cmd_initrd, 0,
++				      N_("Load initrd."));
++  cmd_devicetree =
++    grub_register_command ("devicetree", grub_cmd_devicetree, 0,
++			   N_("Load DTB file."));
++  my_mod = mod;
++}
++
++GRUB_MOD_FINI (linux)
++{
++  grub_unregister_command (cmd_linux);
++  grub_unregister_command (cmd_initrd);
++  grub_unregister_command (cmd_devicetree);
++}
+diff --git a/include/grub/arm64/linux.h b/include/grub/arm64/linux.h
+new file mode 100644
+index 0000000..53e60c6
+--- /dev/null
++++ b/include/grub/arm64/linux.h
+@@ -0,0 +1,54 @@
++/*
++ *  GRUB  --  GRand Unified Bootloader
++ *  Copyright (C) 2013  Free Software Foundation, Inc.
++ *
++ *  GRUB is free software: you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published by
++ *  the Free Software Foundation, either version 3 of the License, or
++ *  (at your option) any later version.
++ *
++ *  GRUB is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ *  GNU General Public License for more details.
++ *
++ *  You should have received a copy of the GNU General Public License
++ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
++ */
++
++#ifndef GRUB_LINUX_CPU_HEADER
++#define GRUB_LINUX_CPU_HEADER 1
++
++#include <grub/efi/efi.h>
++
++#define GRUB_EFI_KERNEL_STUB_ENTRY_OFFSET 0
++#define GRUB_LINUX_MAX_LOAD_ADDR 0xffffffffffffULL
++
++#define GRUB_LINUX_MAGIC 0x644d5241 /* 'ARM\x64' */
++
++/* From linux/Documentation/arm64/booting.txt */
++struct linux_kernel_header
++{
++  grub_uint32_t code0;		/* Executable code */
++  grub_uint32_t code1;		/* Executable code */
++  grub_uint64_t text_offset;    /* Image load offset */
++  grub_uint64_t res0;		/* reserved */
++  grub_uint64_t res1;		/* reserved */
++  grub_uint64_t res2;		/* reserved */
++  grub_uint64_t res3;		/* reserved */
++  grub_uint64_t res4;		/* reserved */
++  grub_uint32_t magic;		/* Magic number, little endian, "ARM\x64" */
++  grub_uint32_t hdr_offset;	/* Offset of PE/COFF header */
++};
++
++#define grub_linux_get_params() NULL
++extern grub_err_t grub_linux_init_params (void);
++extern grub_err_t grub_linux_finalize_params (void);
++extern grub_err_t grub_linux_register_kernel (struct linux_kernel_header *lh);
++extern grub_err_t grub_linux_register_cmdline (void * addr);
++extern grub_err_t grub_linux_register_initrd (void * addr, grub_size_t size);
++
++extern void grub_efi_linux_arch_register_commands (void);
++extern void grub_efi_linux_arch_unregister_commands (void);
++
++#endif /* ! GRUB_LINUX_CPU_HEADER */
+diff --git a/include/grub/efi/api.h b/include/grub/efi/api.h
+index 5ebdd9f..a0dfec7 100644
+--- a/include/grub/efi/api.h
++++ b/include/grub/efi/api.h
+@@ -276,6 +276,10 @@
+       { 0x82, 0x79, 0xa8, 0x4b, 0x79, 0x61, 0x78, 0x98 } \
+   }
+ 
++#define GRUB_EFI_DEVICE_TREE_GUID \
++  { 0xb1b621d5, 0xf19c, 0x41a5, \
++      { 0x83, 0x0b, 0xd9, 0x15, 0x2c, 0x69, 0xaa, 0xe0 } \
++  }
+ struct grub_efi_sal_system_table
+ {
+   grub_uint32_t signature;
+-- 
+1.7.10.4
 
->>>> long-term. Given that btrfs isn't clasified as stable, I consider th=
-is
->>>> behaviour change acceptable and it's better to handle this now rathe=
-r
->>>> than perpetuating the issue.
->>>
->>> Please consider the case if a snapshot was taken against real root fs=
-
->>> tree to a subvolume with SNAPSHOT_ID. With syntax above providing
->>> mount option support we can possibly boot that snapshot with this
->>> config.
->>>
->>>   set root=3D(hd0,1){svid=3D<SNAPSHOT_ID>}
->>>   set prefix=3D($root)/boot/grub2
->>>   normal
->>>
->>> Without the syntax support it's almost impossible to do that. At leas=
-e
->>> I can't figure out any.
->>>
->> Every volume has a name, even if you don't know it. Use grub-mkrelpath=
-
->> to find out.
->=20
-> That means we need to modify the grub,cfg in snapshot to make files
-> used by config refer to new path output by grub-mkrelpath (relative to
-> real root), right ? That could be difficult to manage especially if
-> you have a lot of snapshots and the update takes time to finish.
->=20
-> Compare to use path relative to snapshot's fs root, we can leave the
-> grub.cfg in snapshot unmodified and by setting snapshot id or name in
-> a master config to switch the snapshot we want to boot. That will make
-> things a lot easier.
->=20
-This is not a reason to force part of path name to become part of device
-name. Also it leaves problem of passing right options to kernel to mount
-right root open.
-Because generated config in snapshot will reset $root, any attempt to
-alter its behaviour by setting $root will fail anyway.
-Sounds like this needs additional complications in generated grub.cfg
-when on btrfs (E.g. overrideable $subvolume variable) and attempts to
-change device naming schemes don't really solve any of problems but
-create bunch of new ones.
-The real solution for your problem has to involve sth like:
-if [ x$bootdir =3D x ]; then
-   bootdir=3D<precomputed bootdir>
-fi
-if [ x$rootdir =3D x ]; then
-   rootdir=3D<precomputed rootdir>
-fi
-
-=2E..
-search ....
-linux $bootdir/vmlinuz-.... root=3D.. subvol=3D$rootdir
-initrd $bootdir/initrd.img
-> Probably a case is in os-prober, we can use that feature to have
-> grub-mount test subvolumes without resorting to linux mount. But I
-> admit that the gain is little.
->=20
-Why isn't the use of subvolume name appropriate?
-One of these days, just for the people who insist un numeric ids rather
-than names I should write a patch to Linux which ones files only by
-inode id and no file name.
-> Regards,
-> Michael
->=20
->>> Thanks,
->>> Michael
->>>
->>>>> And continue to interpret old syntax as relative to default.
->>>>>
->>>>>
->>>>>
->>>>> _______________________________________________
->>>>> Grub-devel mailing list
->>>>> Grub-devel@gnu.org
->>>>> https://lists.gnu.org/mailman/listinfo/grub-devel
->>>>>
->>>>
->>>>
->>>>
->>>> _______________________________________________
->>>> Grub-devel mailing list
->>>> Grub-devel@gnu.org
->>>> https://lists.gnu.org/mailman/listinfo/grub-devel
->>>>
->>>
->>> _______________________________________________
->>> Grub-devel mailing list
->>> Grub-devel@gnu.org
->>> https://lists.gnu.org/mailman/listinfo/grub-devel
->>>
->>
->>
->>
->> _______________________________________________
->> Grub-devel mailing list
->> Grub-devel@gnu.org
->> https://lists.gnu.org/mailman/listinfo/grub-devel
->>
->=20
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->=20
-
-
-
---MiA5Ex32BAEAgQNWtuOm6pkB7B2h8tPA3
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.15 (GNU/Linux)
-Comment: Using GnuPG with Icedove - http://www.enigmail.net/
-
-iF4EAREKAAYFAlK0XgIACgkQmBXlbbo5nOvZdgD/cf3WWA/lk0b0gYYB0OsyBbHD
-aOY9nM7UGZdCz5YF00MA/Rpi5X68adKJP4831kCdpWHu0KjJwamPOX5wOptUkCAi
-=xL+U
------END PGP SIGNATURE-----
-
---MiA5Ex32BAEAgQNWtuOm6pkB7B2h8tPA3--
 
