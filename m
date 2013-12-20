@@ -1,60 +1,74 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VtwfY-0004Yg-Ca
-	for mharc-grub-devel@gnu.org; Fri, 20 Dec 2013 04:46:56 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:50857)
+	id 1Vtyyo-0000Pz-PO
+	for mharc-grub-devel@gnu.org; Fri, 20 Dec 2013 07:14:58 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:57163)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <mchang.novell@gmail.com>) id 1VtwfW-0004WK-Gw
-	for grub-devel@gnu.org; Fri, 20 Dec 2013 04:46:55 -0500
+	(envelope-from <phcoder@gmail.com>) id 1Vtyye-0000PS-UU
+	for grub-devel@gnu.org; Fri, 20 Dec 2013 07:14:57 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <mchang.novell@gmail.com>) id 1VtwfT-000885-Ur
-	for grub-devel@gnu.org; Fri, 20 Dec 2013 04:46:54 -0500
-Received: from mail-ie0-x22c.google.com ([2607:f8b0:4001:c03::22c]:65218)
+	(envelope-from <phcoder@gmail.com>) id 1VtyyW-0002xi-Fs
+	for grub-devel@gnu.org; Fri, 20 Dec 2013 07:14:48 -0500
+Received: from mail-ee0-x22b.google.com ([2a00:1450:4013:c00::22b]:62095)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <mchang.novell@gmail.com>) id 1VtwfT-00087t-Pn
-	for grub-devel@gnu.org; Fri, 20 Dec 2013 04:46:51 -0500
-Received: by mail-ie0-f172.google.com with SMTP id qd12so2834495ieb.31
-	for <grub-devel@gnu.org>; Fri, 20 Dec 2013 01:46:51 -0800 (PST)
+	(envelope-from <phcoder@gmail.com>) id 1VtyyW-0002xZ-5g
+	for grub-devel@gnu.org; Fri, 20 Dec 2013 07:14:40 -0500
+Received: by mail-ee0-f43.google.com with SMTP id c13so1007816eek.16
+	for <grub-devel@gnu.org>; Fri, 20 Dec 2013 04:14:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:sender:in-reply-to:references:date:message-id:subject
-	:from:to:content-type:content-transfer-encoding;
-	bh=LeWOPLBmjCSfyShoiMwtGDjpTK68e0kjS1RaWsnauao=;
-	b=BRTALjiKiC1cJehT5+VV2Q6OR7QgL7iLAXnzFChV50fHmsV3yGNnU3eipbYKNCRSNY
-	yYYzZNgrcN5Odp0XfojRp3fW4vs5uh4k7c93t6/FfmuK7DSBOHjAAc12ly0FY5jsxlhC
-	X8bigBtWD8LkhQtX9Pf+11XOuvs0O5d22nmKyy6zP+d2Ley7BE0fUyvscehTw1ybglQ6
-	vAliULVZjWQp2Qz/M1e9ppkpVF5kM3DJNfEL70iWfSgvEKY+V+qQMLNzbsXAY+H55ns3
-	yXo2S138Qf6X2MfPypgy12Bj0nByzXZiWTLKoDJEixaWanjckXCJqHn4B82gHhCOccui
-	pZQA==
+	h=message-id:date:from:user-agent:mime-version:to:cc:subject
+	:references:in-reply-to:content-type;
+	bh=jhjx/lFkeATtIzifLDziSBxL7ZqEXNoPhpGgoQQrQIo=;
+	b=S5I+aOBzQJHkCrloQBsDSw8oVJf2nuSdagjRHy9Tbc2/qG3lB+dFGw1WPBvzxErbeC
+	t1acUxT8wL8K2vr3KdHolPrd5w83HIgKTR8K89LtHX2EipegYIcCM/DBK3oBJm7J87rD
+	WWUTm+HW2t1WkKKRvDXfcF8dohzEJure8dbYuzliO2LPKokjYEdHvXNIumvqHCWlgst8
+	j6mdaLT73FKHPTSHT4TrYZaoVcvUdwy8JS3bJr2BiPleF6EBCvV8P5U+jtzoNJSPZ5b+
+	aMn+5K0Dxangvv74DIk6g6RZxWu5gbse+Y7hfaJnPVmO5qoYr5fZtgtCF2bgTvanPlHq
+	ieng==
+X-Received: by 10.15.44.4 with SMTP id y4mr2516266eev.71.1387541679305;
+	Fri, 20 Dec 2013 04:14:39 -0800 (PST)
+Received: from [192.168.1.16] (85-188.196-178.cust.bluewin.ch.
+	[178.196.188.85]) by mx.google.com with ESMTPSA id
+	z42sm18046728eeo.17.2013.12.20.04.14.37 for <multiple recipients>
+	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
+	Fri, 20 Dec 2013 04:14:37 -0800 (PST)
+Message-ID: <52B434AC.7090905@gmail.com>
+Date: Fri, 20 Dec 2013 13:14:36 +0100
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:17.0) Gecko/20131103 Icedove/17.0.10
 MIME-Version: 1.0
-X-Received: by 10.50.192.167 with SMTP id hh7mr7002699igc.3.1387532810911;
-	Fri, 20 Dec 2013 01:46:50 -0800 (PST)
-Sender: mchang.novell@gmail.com
-Received: by 10.64.57.199 with HTTP; Fri, 20 Dec 2013 01:46:50 -0800 (PST)
-In-Reply-To: <52B3376A.7030301@gmail.com>
-References: <0C284942-C2D0-4520-93B1-3982E6AA38DF@colorremedies.com>
-	<525AF8CD.7050100@gmail.com>
-	<F443F299-87EC-4862-8662-A95989134A67@colorremedies.com>
-	<525B2D55.8060502@gmail.com>
-	<339EF7EB-F50A-47F6-99BA-F46ABFECCF74@colorremedies.com>
-	<20131014092807.6917958c@opensuse.site>
-	<3D77CF50-285F-42C2-9325-47AC5ACF5FDC@colorremedies.com>
-	<525C4615.5080803@gmail.com>
-	<4B3D9706-740B-49A2-8314-FF3893071A12@colorremedies.com>
-	<20131016065045.51027e72@opensuse.site>
-	<CD46B769-CB60-4513-A082-54325A140E1E@colorremedies.com>
-	<526DB36A.7090201@gmail.com>
-	<20131219201350.289470c7@opensuse.site>
-	<52B3376A.7030301@gmail.com>
-Date: Fri, 20 Dec 2013 17:46:50 +0800
-X-Google-Sender-Auth: zzft_8wthXoMxNrUTbkJQqXJS8s
-Message-ID: <CAOx4COVPq906xv0WyG1+XFXv+nUP-KnR+TZ2_Eu19O4gV94MMA@mail.gmail.com>
-Subject: Re: booting btrfs
-From: Michael Chang <mchang@suse.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=GB2312
-Content-Transfer-Encoding: quoted-printable
+To: Stefano Stabellini <stefano.stabellini@eu.citrix.com>
+Subject: Re: [Xen-devel] pvgrub2 is merged
+References: <527EA084.6000706@gmail.com> <52973FF8.7040502@m2r.biz>
+	<52974D98.3090608@gmail.com> <5297508C.40607@m2r.biz>
+	<52987A43.9070806@m2r.biz> <52987D7F.3050006@gmail.com>
+	<52988F86.6050008@m2r.biz> <529DB2F1.4080509@m2r.biz>
+	<529DB363.7080003@gmail.com> <529DBED9.80105@m2r.biz>
+	<529DC07E.8000201@gmail.com> <529DE3FD.90002@m2r.biz>
+	<529DF9D5.2060301@gmail.com> <529E03FB.90603@m2r.biz>
+	<52A1B0CB.3000705@m2r.biz> <52A1B5E8.5090709@gmail.com>
+	<52A1E2CD.9030002@m2r.biz> <52A1E56E.3070105@gmail.com>
+	<52A1EBAB.5090006@m2r.biz> <52A2F341.9010606@gmail.com>
+	<52A5961A.2010608@m2r.biz> <52B02B13.1000103@m2r.biz>
+	<52B02F84.6070403@gmail.com> <52B04D6E.3070700@m2r.biz>
+	<52B0527C.40104@gmail.com> <52B057BD.8070701@m2r.biz>
+	<52B05AF1.1040508@gmail.com> <52B05B5C.1080901@m2r.biz>
+	<52B06131.8040809@m2r.biz> <52B1B82D.9050501@gmail.com>
+	<alpine.DEB.2.02.1312181936470.8667@kaball.uk.xensource.com>
+	<52B20392.9090001@gmail.com>
+	<alpine.DEB.2.02.1312191125450.8667@kaball.uk.xensource.com>
+In-Reply-To: <alpine.DEB.2.02.1312191125450.8667@kaball.uk.xensource.com>
+X-Enigmail-Version: 1.6
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="95FB2vMDX78UkjdfvUlIGjxaCn1qwqkCb"
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2607:f8b0:4001:c03::22c
+X-Received-From: 2a00:1450:4013:c00::22b
+Cc: The development of GRUB 2 <grub-devel@gnu.org>,
+	Fabio Fantoni <fabio.fantoni@m2r.biz>,
+	xen-devel <xen-devel@lists.xensource.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -67,71 +81,128 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 20 Dec 2013 09:46:55 -0000
+X-List-Received-Date: Fri, 20 Dec 2013 12:14:57 -0000
 
-2013/12/20 Vladimir '=A6=D5-coder/phcoder' Serbinenko <phcoder@gmail.com>:
-> On 19.12.2013 17:13, Andrey Borzenkov wrote:
->> =A7=A3 Mon, 28 Oct 2013 01:44:26 +0100
->> Vladimir '=A6=D5-coder/phcoder' Serbinenko <phcoder@gmail.com> =A7=E1=A7=
-=DA=A7=EA=A7=D6=A7=E4:
->>
->>> I changed in trunk to make / refer to real root and modified
->>> grub-mkrelpath to follow the same convention, even if disk is mounted
->>> with subvolid.
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+--95FB2vMDX78UkjdfvUlIGjxaCn1qwqkCb
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+On 19.12.2013 12:54, Stefano Stabellini wrote:
+> On Wed, 18 Dec 2013, Vladimir '=CF=86-coder/phcoder' Serbinenko wrote:
+>> On 18.12.2013 20:39, Stefano Stabellini wrote:
+>>> On Wed, 18 Dec 2013, Vladimir '=CF=86-coder/phcoder' Serbinenko wrote=
+:
+>>>> On 17.12.2013 15:35, Fabio Fantoni wrote:
+>>>>> Il 17/12/2013 15:10, Fabio Fantoni ha scritto:
+>>>>>> Il 17/12/2013 15:08, Vladimir '=CF=86-coder/phcoder' Serbinenko ha=
+ scritto:
+>>>>>>>> Thanks.
+>>>>>>>> Now there is another error, probably introduced by xenfb support=
+:
+>>>>>>>>
+>>>>>>> doesn't look like related to xenfb. Is it 64-bit or PAE guest?
+>>>>>>
+>>>>>> 64 bit
+>>>>>
+>>>>> I did "git reset --hard" to commit "Remove grub_bios_interrupt on
+>>>>> coreboot." and then I applied only
+>>>>> "grub-core/lib/x86_64/xen/relocator.S: Fix hypercall ABI violation.=
+"
+>>>>> commit.
+>>>>> Now the Sid domU boot correctly, therefore the regression is caused=
+ by
+>>>>> "xenfb" or "xen grants to v1" commit, should I find the exact commi=
+t
+>>>>> that causes that problem or these informations are enough for you?
+>>>>
+>>>> It's because of vfb. Apparently vfb framebuffer stays mapped as rw e=
+ven
+>>>> after vfb shutdown
+>>>> phcoder@debian:15:52:40:~/grub2$ sudo xenstore-ls
+>>>> /local/domain/54/device/vfb
+>>>> 0 =3D ""
+>>>>  backend =3D "/local/domain/0/backend/vfb/54/0"
+>>>>  backend-id =3D "0"
+>>>>  state =3D "1"
+>>>> phcoder@debian:15:52:51:~/grub2$ sudo xenstore-ls
+>>>> /local/domain/0/backend/vfb/54/0
+>>>> frontend =3D "/local/domain/54/device/vfb/0"
+>>>> frontend-id =3D "54"
+>>>> online =3D "1"
+>>>> state =3D "2"
+>>>> domain =3D "grub"
+>>>> vnc =3D "1"
+>>>> vnclisten =3D "127.0.0.1"
+>>>> vncdisplay =3D "0"
+>>>> vncunused =3D "1"
+>>>> sdl =3D "0"
+>>>> opengl =3D "0"
+>>>> feature-resize =3D "1"
+>>>> hotplug-status =3D "connected"
+>>>>
+>>>> When I do "dry vfb": do everything except writing vfb state problem
+>>>> disappears. So my question would be:
+>>>> - how can I inspect how backend maps framebuffer pages?
 >>>
->>
->> Can it cause compatibility issues? It means if config file that works
->> for grub before this change will stop working after. So e.g. attempt to
->> "configfile /file/from/partition/with/old/grub-mkconfig" will fail.
->>
-> Normally I'd consider this a problem but the current behaviour is the
-> intended one, just back when the code was written thre were no changing
-> default yes
->> May be subvolume support should use different syntax. Something like
->>
->> (hd0,1){sv=3Dsubvolume}/xxx
->> (hd0,1){svid=3DNNN}/yyy
->>
-> This would complicate the code a lot and commit us to maintaining it
-> long-term. Given that btrfs isn't clasified as stable, I consider this
-> behaviour change acceptable and it's better to handle this now rather
-> than perpetuating the issue.
+>>> There is only one xenfb backend: hw/display/xenfb.c in the QEMU sourc=
+e
+>>> tree.
+>>>
+>>>
+>>>> - Why does it map as rw and not ro? It doesn't need to write to fram=
+ebuffer?
+>>>
+>>> Actually it is mapping it RO, see hw/display/xenfb.c:xenfb_map_fb
+>>>
+>> ./tools/qemu-xen-dir-remote/hw/xenfb.c:
+>>     xenfb->pixels =3D xc_map_foreign_pages(xen_xc, xenfb->c.xendev.dom=
+,
+>> 					 PROT_READ | PROT_WRITE, fbmfns, xenfb->fbpages);
+>=20
+> You are right, my bad.
+> I did a quick test and it should be safe to modify it to PROT_READ only=
+=2E
+>=20
+>=20
+>>>> - How do I force it to drop the mapping?
+>>>
+>>> Theoretically QEMU should drop the mapping at disconnect time:
+>>>
+>>> hw/display/xenfb.c:fb_disconnect
+>>>
+>>>     /*
+>>>      * FIXME: qemu can't un-init gfx display (yet?).
+>>>      *   Replacing the framebuffer with anonymous shared memory
+>>>      *   instead.  This releases the guest pages and keeps qemu happy=
+=2E
+>>>      */
+>>>     fb->pixels =3D mmap(fb->pixels, fb->fbpages * XC_PAGE_SIZE,
+>>>                       PROT_READ | PROT_WRITE, MAP_SHARED | MAP_ANON,
+>>>                       -1, 0);
+>>>
+>> Could this fail?
+>=20
+> Yes and we don't check for the return value (-1 in case of error). Well=
+ spotted!
+> Do you want to submit a patch to fix both issues or should I do it?
+>=20
+I'm fine with you doing it.
 
-Please consider the case if a snapshot was taken against real root fs
-tree to a subvolume with SNAPSHOT_ID. With syntax above providing
-mount option support we can possibly boot that snapshot with this
-config.
 
-  set root=3D(hd0,1){svid=3D<SNAPSHOT_ID>}
-  set prefix=3D($root)/boot/grub2
-  normal
+--95FB2vMDX78UkjdfvUlIGjxaCn1qwqkCb
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
 
-Without the syntax support it's almost impossible to do that. At lease
-I can't figure out any.
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.15 (GNU/Linux)
+Comment: Using GnuPG with Icedove - http://www.enigmail.net/
 
-Besides we may leverage that mount option support in grub-mount to
-test/develop and so on. For modern innovative file systems the mount
-option support is becoming necessary for dealing many different use
-cases.
+iF4EAREKAAYFAlK0NKwACgkQmBXlbbo5nOuMLAD+PYwXOm0R+h1laetJelId4G+X
+45eEN1PLc0GOW7V/U3YA/1DzhJjoeO/XBnhJReY0qN4jz4ltdbO2yqMN15RtaHGi
+=1o3N
+-----END PGP SIGNATURE-----
 
-Thanks,
-Michael
-
->> And continue to interpret old syntax as relative to default.
->>
->>
->>
->> _______________________________________________
->> Grub-devel mailing list
->> Grub-devel@gnu.org
->> https://lists.gnu.org/mailman/listinfo/grub-devel
->>
->
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->
+--95FB2vMDX78UkjdfvUlIGjxaCn1qwqkCb--
 
