@@ -1,67 +1,52 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VuGpo-00074N-39
-	for mharc-grub-devel@gnu.org; Sat, 21 Dec 2013 02:18:52 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:55594)
+	id 1VuJoz-0008NW-AK
+	for mharc-grub-devel@gnu.org; Sat, 21 Dec 2013 05:30:13 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:54572)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1VuGph-00073A-Bs
-	for grub-devel@gnu.org; Sat, 21 Dec 2013 02:18:49 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1VuJop-00089P-Hw
+	for grub-devel@gnu.org; Sat, 21 Dec 2013 05:30:11 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1VuGpa-0004Lv-Dt
-	for grub-devel@gnu.org; Sat, 21 Dec 2013 02:18:45 -0500
-Received: from mail-lb0-x229.google.com ([2a00:1450:4010:c04::229]:38451)
+	(envelope-from <arvidjaar@gmail.com>) id 1VuJoh-0004s6-3N
+	for grub-devel@gnu.org; Sat, 21 Dec 2013 05:30:03 -0500
+Received: from mail-lb0-x22e.google.com ([2a00:1450:4010:c04::22e]:36284)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1VuGpa-0004LU-1m
-	for grub-devel@gnu.org; Sat, 21 Dec 2013 02:18:38 -0500
-Received: by mail-lb0-f169.google.com with SMTP id u14so1482435lbd.14
-	for <grub-devel@gnu.org>; Fri, 20 Dec 2013 23:18:36 -0800 (PST)
+	(envelope-from <arvidjaar@gmail.com>) id 1VuJog-0004s0-MN
+	for grub-devel@gnu.org; Sat, 21 Dec 2013 05:29:55 -0500
+Received: by mail-lb0-f174.google.com with SMTP id y6so1510716lbh.19
+	for <grub-devel@gnu.org>; Sat, 21 Dec 2013 02:29:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=date:from:to:subject:message-id:in-reply-to:references:mime-version
-	:content-type:content-transfer-encoding;
-	bh=kRQConLMBm5yTWglL7atTKtZhfYqQmBlcgOx+kV/AwI=;
-	b=LZlZzXU946+9ogZb/zWXpaA2ogCIxRCuOC3xE4gj8nE9o/b+XLUgtnQQTTS35TAU0B
-	e/5gyGambzaiHZfRMYcriloPV1LT0020pUyXKwvsS53YqCmuPgYai5Byedcq5nLqCh6k
-	jP1phgxVhfmM1sEc2TBUI1xoD6tcn0PZcw8GUOeoyOg0Erw8xfvS8x96Nj4TD79HglUq
-	Hr2lJDBhCxcCS4vll+ruq+tLMD35ibaAigt5toXnUCdh491s2U3cQNXaCe3LH0FOWu5w
-	W1yfBu67huae1Pi12zuGnsw8GIkn+QxhN8QLgccJSkg0rpNJoQ5qIf4OwUr6W80e5k08
-	HOOQ==
-X-Received: by 10.153.7.106 with SMTP id db10mr5754935lad.9.1387610316394;
-	Fri, 20 Dec 2013 23:18:36 -0800 (PST)
-Received: from opensuse.site (ppp91-76-134-134.pppoe.mtu-net.ru.
+	h=message-id:subject:from:to:date:in-reply-to:references:content-type
+	:mime-version:content-transfer-encoding;
+	bh=xiJnoRpNE1BfFBLNL4qkWZBuxvMRA2PAheRymWG5jcw=;
+	b=aBpFNo8Z0gW6AOvIM3uNEMkAjShuNpWgFDDUr+vLr0POAWRhe2TicRV6cB9aCEFjBh
+	SW15tA2jpFigloIhX5HPc73VFeJ2MCGuII07NtHJW9G6l42UD3bbBypmAQzTyIWu+ueE
+	S87+xR6ii25wvLv9OfwOl5OmyoNQmjalmb6A5oj6enBdTLr4YfDbfRBGsjONFQJAcd26
+	qJFUr4T+E07gEi8TUXJhx0vmo7IDRRim89Rcl4UI0jQbUk/ckCCsrR4Gfa0EVfl7W/Sq
+	jw5hYi2L8o9kwVZJoqJ0IDriiYz7Ak9Grd9m7os9O8w3xepAXGyck9JilRRGEhV9GuuI
+	lJNw==
+X-Received: by 10.152.163.69 with SMTP id yg5mr939021lab.33.1387621793425;
+	Sat, 21 Dec 2013 02:29:53 -0800 (PST)
+Received: from [192.168.1.44] (ppp91-76-134-134.pppoe.mtu-net.ru.
 	[91.76.134.134])
-	by mx.google.com with ESMTPSA id mx3sm6412046lbc.14.2013.12.20.23.18.34
+	by mx.google.com with ESMTPSA id i8sm6757923lbh.2.2013.12.21.02.29.52
 	for <grub-devel@gnu.org> (version=SSLv3 cipher=RC4-SHA bits=128/128);
-	Fri, 20 Dec 2013 23:18:35 -0800 (PST)
-Date: Sat, 21 Dec 2013 11:18:33 +0400
+	Sat, 21 Dec 2013 02:29:52 -0800 (PST)
+Message-ID: <1387621792.918.2.camel@opensuse.site>
+Subject: Re: [PATCH] add --boot-directory option to grub-mkstandalone
 From: Andrey Borzenkov <arvidjaar@gmail.com>
 To: grub-devel@gnu.org
-Subject: Re: booting btrfs
-Message-ID: <20131221111833.41fca8f3@opensuse.site>
-In-Reply-To: <946948C6-BC06-4E4E-A22A-DF6EF86802DE@colorremedies.com>
-References: <0C284942-C2D0-4520-93B1-3982E6AA38DF@colorremedies.com>
-	<525AF8CD.7050100@gmail.com>
-	<F443F299-87EC-4862-8662-A95989134A67@colorremedies.com>
-	<525B2D55.8060502@gmail.com>
-	<339EF7EB-F50A-47F6-99BA-F46ABFECCF74@colorremedies.com>
-	<20131014092807.6917958c@opensuse.site>
-	<3D77CF50-285F-42C2-9325-47AC5ACF5FDC@colorremedies.com>
-	<525C4615.5080803@gmail.com>
-	<4B3D9706-740B-49A2-8314-FF3893071A12@colorremedies.com>
-	<20131016065045.51027e72@opensuse.site>
-	<CD46B769-CB60-4513-A082-54325A140E1E@colorremedies.com>
-	<526DB36A.7090201@gmail.com>
-	<20131219201350.289470c7@opensuse.site>
-	<52B3376A.7030301@gmail.com>
-	<CAOx4COVPq906xv0WyG1+XFXv+nUP-KnR+TZ2_Eu19O4gV94MMA@mail.gmail.com>
-	<52B4364F.9020900@gmail.com>
-	<CAOx4COXRr1pSO0N9q7kxYRv1WToOxy09Q4z12Km8wKK3Oh-Dbg@mail.gmail.com>
-	<946948C6-BC06-4E4E-A22A-DF6EF86802DE@colorremedies.com>
-X-Mailer: Claws Mail 3.9.2 (GTK+ 2.24.22; x86_64-suse-linux-gnu)
+Date: Sat, 21 Dec 2013 14:29:52 +0400
+In-Reply-To: <20131220121616.GA25815@riva.ucam.org>
+References: <20131213131841.GW5883@riva.ucam.org>
+	<1386949254-7733-1-git-send-email-arvidjaar@gmail.com>
+	<20131220121616.GA25815@riva.ucam.org>
+Content-Type: text/plain; charset="UTF-8"
+X-Mailer: Evolution 3.10.2 
 Mime-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4010:c04::229
+X-Received-From: 2a00:1450:4010:c04::22e
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -74,180 +59,141 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 21 Dec 2013 07:18:50 -0000
+X-List-Received-Date: Sat, 21 Dec 2013 10:30:12 -0000
 
-=D0=92 Fri, 20 Dec 2013 21:38:47 -0700
-Chris Murphy <lists@colorremedies.com> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
+В Пт, 20/12/2013 в 12:16 +0000, Colin Watson пишет:
+> On Fri, Dec 13, 2013 at 07:40:54PM +0400, Andrey Borzenkov wrote:
+> > > 2) make it possible for grub-mkstandalone to build images with the
+> > >    prefix set to something other than (memdisk)/boot/grub
+> > 
+> > Like below?
+> 
+> Indeed, I like this general approach, and it's probably better than
+> fiddling around with "search".
+> 
+> > I'm not keen on using --boot-directory; may be using full
+> > --grub-directory (without implied ../grub) will actually be more
+> > logical.
+> 
+> I agree - I would prefer to explicitly specify the whole thing.  Could
+> you redo the patch that way?
+> 
 
->=20
-> On Dec 20, 2013, at 7:54 AM, Michael Chang <mchang@suse.com> wrote:
->=20
-> >> Every volume has a name, even if you don't know it. Use grub-mkrelpath
-> >> to find out.
-> >=20
-> > That means we need to modify the grub,cfg in snapshot to make files
-> > used by config refer to new path output by grub-mkrelpath (relative to
-> > real root), right ? That could be difficult to manage especially if
-> > you have a lot of snapshots and the update takes time to finish.
->=20
-> This isn't just a problem for core.img looking for the wrong grub.cfg for=
- a /boot on Btrfs subvolume snapshot. It's a problem for that grub.cfg poin=
-ting to the wrong root snapshot. And it's a problem for the /etc/fstab on t=
-hat root snapshot, which is likewise incorrect and will be asking for the w=
-rong subvolumes to be mounted.
->=20
-> I really don't think snapshot management is GRUB's job. I think all of th=
-is snapshot management is a userspace tool, and it's going to have to figur=
-e out a way to deal with this.
+See below
 
-Yes I completely agree here. Expecting to be able to boot from pure
-btrfs snapshot is na=C3=AFve. Michael, here is what openSUSE does by default
-when you tell it to use btrfs:
+> >  enum
+> >    {
+> >      OPTION_OUTPUT = 'o',
+> > -    OPTION_FORMAT = 'O'
+> > +    OPTION_FORMAT = 'O',
+> > +    OPTION_BOOT_DIRECTORY = 0x301,
+> > +
+> >    };
+> 
+> Stray newline.
+> 
+Fixed
 
-linux-dwhw:~ # btrfs subvolume list /
-ID 256 gen 47 top level 5 path boot/grub2/i386-pc
-ID 258 gen 18 top level 5 path home
-ID 259 gen 18 top level 5 path opt
-ID 260 gen 18 top level 5 path srv
-ID 261 gen 65 top level 5 path tmp
-ID 262 gen 52 top level 5 path usr/local
-ID 263 gen 18 top level 5 path var/crash
-ID 264 gen 67 top level 5 path var/log
-ID 265 gen 18 top level 5 path var/opt
-ID 266 gen 62 top level 5 path var/spool
-ID 267 gen 57 top level 5 path var/tmp
-ID 269 gen 59 top level 5 path .snapshots
-ID 270 gen 58 top level 5 path .snapshots/1/snapshot
-ID 271 gen 78 top level 5 path test
-linux-dwhw:~ # grep btrfs /proc/self/mountinfo
-21 1 0:17 / / rw,relatime shared:1 - btrfs /dev/sda2 rw,space_cache
+> > @@ -346,8 +359,8 @@ main (int argc, char *argv[])
+> >    grub_install_push_module ("tar");
+> >  
+> >    grub_install_make_image_wrap (grub_install_source_directory,
+> > -				"(memdisk)/boot/grub", output_image,
+> > -				memdisk_img, NULL,
+> > +				xasprintf ("(memdisk)%s/%s", bootdir, "grub"),
+> > +				output_image, memdisk_img, NULL,
+> >  				grub_util_get_target_name (format), 0);
+> >  
+> >    grub_util_unlink (memdisk_img);
+> 
+> I'd probably assign the result of that xasprintf to a variable in order
+> to be able to free it, for valgrind-friendliness.
+> 
 
-"test" is snapshot of / which I set as default and am currently booted
-with it.
+Well, I could do it but as part of separate clean up patch. There are
+many non-freed allocations besides it.
 
-linux-dwhw:~ # btrfs subvolume get-default /
-ID 271 gen 78 top level 5 path test
+From: Andrey Borzenkov <arvidjaar@gmail.com>
+Subject: [PATCH] add --boot-directory option to grub-mkstandalone
 
-And if I now try to access any other subvolumes ...
+This allows changing of hardcoded /boot/grub path on memory disk so it does
+not conflict with on-disk /boot directories.
 
-linux-dwhw:~ # ls -l /boot/grub2/i386-pc/
-total 0
-linux-dwhw:~ # touch /boot/grub2/i386-pc/x
-touch: cannot touch =E2=80=98/boot/grub2/i386-pc/x=E2=80=99: Permission den=
-ied
-linux-dwhw:~ # ls -l /var/spool
-total 0
-linux-dwhw:~ # touch /var/spool/x
-touch: cannot touch =E2=80=98/var/spool/x=E2=80=99: Permission denied
-linux-dwhw:~ # ls -l /var/log
-total 0
-linux-dwhw:~ # touch /var/log/x
-touch: cannot touch =E2=80=98/var/log/x=E2=80=99: Permission denied
+Suggested by Colin Watson
 
-So booting from this snapshot is rather useless.
+---
+ util/grub-mkstandalone.c | 20 ++++++++++++++++----
+ 1 file changed, 16 insertions(+), 4 deletions(-)
 
-The point here is - creating of fully functional alternate boot
-environment involves a bit more than single "btrfs subvolume snapshot"
-invocation. Adding "grub-mkconfig" (or even grub-mkimage to record
-correct prefix) is really just the minor part of it.
+diff --git a/util/grub-mkstandalone.c b/util/grub-mkstandalone.c
+index 576ab40..77c1998 100644
+--- a/util/grub-mkstandalone.c
++++ b/util/grub-mkstandalone.c
+@@ -30,15 +30,19 @@ static char **files;
+ static int nfiles;
+ const struct grub_install_image_target_desc *format;
+ static FILE *memdisk;
++static char *grubdir;
+ 
+ enum
+   {
+     OPTION_OUTPUT = 'o',
+-    OPTION_FORMAT = 'O'
++    OPTION_FORMAT = 'O',
++    OPTION_GRUB_DIRECTORY = 0x301,
+   };
+ 
+ static struct argp_option options[] = {
+   GRUB_INSTALL_OPTIONS,
++  {"grub-directory", OPTION_GRUB_DIRECTORY, N_("DIR"),
++   0, N_("install GRUB images under the directory DIR instead of the /boot/grub directory"), 2},
+   {"output", 'o', N_("FILE"),
+    0, N_("save output in FILE [required]"), 2},
+   {"format", 'O', N_("FILE"), 0, 0, 2},
+@@ -76,6 +80,11 @@ argp_parser (int key, char *arg, struct argp_state *state)
+   switch (key)
+     {
+ 
++    case OPTION_GRUB_DIRECTORY:
++      free (grubdir);
++      grubdir = xstrdup (arg);
++      return 0;
++
+     case 'o':
+       if (output_image)
+ 	free (output_image);
+@@ -294,6 +303,9 @@ main (int argc, char *argv[])
+ 
+   argp_parse (&argp, argc, argv, 0, 0, 0);
+ 
++  if (!grubdir)
++    grubdir = xstrdup ("/boot/grub");
++
+   pkglibdir = grub_util_get_pkglibdir ();
+ 
+   if (!output_image)
+@@ -308,7 +320,7 @@ main (int argc, char *argv[])
+   enum grub_install_plat plat = grub_install_get_target (grub_install_source_directory);
+ 
+   char *memdisk_dir = grub_util_make_temporary_dir ();
+-  char *boot_grub = grub_util_path_concat (3, memdisk_dir, "boot", "grub");
++  char *boot_grub = grub_util_path_concat (2, memdisk_dir, grubdir);
+   grub_install_copy_files (grub_install_source_directory,
+ 			   boot_grub, plat);
+ 
+@@ -346,8 +358,8 @@ main (int argc, char *argv[])
+   grub_install_push_module ("tar");
+ 
+   grub_install_make_image_wrap (grub_install_source_directory,
+-				"(memdisk)/boot/grub", output_image,
+-				memdisk_img, NULL,
++				xasprintf ("(memdisk)%s", bootdir),
++				output_image, memdisk_img, NULL,
+ 				grub_util_get_target_name (format), 0);
+ 
+   grub_util_unlink (memdisk_img);
+-- 
+tg: (065adc3..) u/grub-directory (depends on: master)
 
-> And probably the simplest solution in the short term is for this user
-> space tool to rename the subvolumes. So e.g. subvolumes:
->=20
-> boot
-> root
-> home
->
-> And their read only snapshots:
->=20
-> boot_ro.1
-> boot_ro.2
-> root_ro.1
-> root_ro.2
-> home_ro.1
-> home_ro.2
->=20
-> The user uses a tool to indicate they now want to boot "the most recent s=
-napshot", and the tool does:
->=20
-> mv boot boot_ro.0
-> mv root root_ro.0
-> mv home home_ro.0
-> btrfs subvol snapshot boot_ro.1 boot
-> btrfs subvol snapshot root_ro.1 root
-> btrfs subvol snapshot home_ro.1 root
->
-
-Do you need to reinvent the wheel?
-
-/Boot-Environments
-  /Boot_Environment_1
-    /root
-    /boot
-    ...
-  /Boot_Environment_2
-    ...
-
-The only thing you need to do to switch is equivalent of "btrfs
-set-default /Boot-Environments/Boot_Envirnment_2 ... except it is
-not that straightforward in current btrfs because path names are
-resolved relative to current root :)
-
-> The lack of -r makes the snapshots rw, the file system metadata contains =
-relationship information: each snapshot has a uuid, and a parent uuid. And =
-the parent contains information about each snapshot made of it. But all of =
-this is domain of the snapshot tool. That's a lot easier than having to go =
-find fstab, grub.cfg, and figure out how to get core.img to know what boot =
-subvolume was intended, etc.
->=20
->=20
-> > Compare to use path relative to snapshot's fs root, we can leave the
-> > grub.cfg in snapshot unmodified and by setting snapshot id or name in
-> > a master config to switch the snapshot we want to boot. That will make
-> > things a lot easier.
->
-
-Michael, snapshot of *what*? Whatever means you will use (set-default,
-environment variable, mount options) can set only one single property
-- root of filesystem. You *STILL* need to describe relationships
-between different (snapshots of) multiple subvolumes. I.e. *which*
-snapshot of /boot/grub2/i386-pc are you going to access?
-
-Having grub to always use full pathnames makes it unambiguous. Otherwise
-it is unmanageable on grub level (*any* directory you access may
-potentially have multiple versions). This must really be solved on OS
-level by either
-
-- mandating single subvolume for your snapshottable OS, or
-- adding support to grafting individual subvolumes inside of btrfs.
-  Normal mount will not solve this on bootloader level
-
-=20
-> That sounds something like the Bootloaderspec, which I like in principle =
-in that it recognizes how hostile the distributions are at breaking the boo=
-t behavior of the prior OS, in multiboot contexts. But there's some other t=
-hings that just don't seem workable, and it's also not even adopted upstrea=
-m yet by GRUB and I don't know what the status of this whole idea is.
->=20
-> I think the idea of snapshots in the domain of a boot manager/boot loader=
- is really overly complicated. For another thing, it's not really appropria=
-te to do a rollback and then immediately start modifying it by booting from=
- it. What you'd want to do is snapshot the rollback, and then use that "clo=
-ned" copy of the rollback, leaving the original rollback in place. Otherwis=
-e the provenance of that <inserttime> snapshot is obliterated.
->=20
-> And with all of these snapshots being created, something to clean up all =
-these bouquets is necessary. Do we really want GRUB doing that also? I just=
- this this is out of scope for GRUB.
->=20
-> An FHS for Btrfs installation locations and shapshot behaviors is possibl=
-y needed, so the distributions aren't stepping all over each other in an ev=
-en worse way that booting already is.
->=20
-> Chris Murphy
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
 
 
