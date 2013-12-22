@@ -1,59 +1,55 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VuYDo-0005MD-68
-	for mharc-grub-devel@gnu.org; Sat, 21 Dec 2013 20:52:48 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:38964)
+	id 1Vub5G-0008JU-E5
+	for mharc-grub-devel@gnu.org; Sat, 21 Dec 2013 23:56:10 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:55254)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VuYDi-0005Lp-I4
-	for grub-devel@gnu.org; Sat, 21 Dec 2013 20:52:46 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1Vub59-0008J0-0J
+	for grub-devel@gnu.org; Sat, 21 Dec 2013 23:56:08 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VuYDa-00061C-HO
-	for grub-devel@gnu.org; Sat, 21 Dec 2013 20:52:42 -0500
-Received: from mail-ea0-x233.google.com ([2a00:1450:4013:c01::233]:45706)
+	(envelope-from <arvidjaar@gmail.com>) id 1Vub53-0006Ns-LX
+	for grub-devel@gnu.org; Sat, 21 Dec 2013 23:56:02 -0500
+Received: from mail-la0-x22a.google.com ([2a00:1450:4010:c03::22a]:59478)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VuYDa-000612-9V
-	for grub-devel@gnu.org; Sat, 21 Dec 2013 20:52:34 -0500
-Received: by mail-ea0-f179.google.com with SMTP id r15so1722291ead.24
-	for <grub-devel@gnu.org>; Sat, 21 Dec 2013 17:52:33 -0800 (PST)
+	(envelope-from <arvidjaar@gmail.com>) id 1Vub53-0006No-Cl
+	for grub-devel@gnu.org; Sat, 21 Dec 2013 23:55:57 -0500
+Received: by mail-la0-f42.google.com with SMTP id ec20so1769473lab.15
+	for <grub-devel@gnu.org>; Sat, 21 Dec 2013 20:55:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:cc:subject
-	:references:in-reply-to:content-type;
-	bh=5kPJtzrG0ykhciBWaxKM5J+5mB/zuElEtq/ZSiQ+cUk=;
-	b=vDFJTodzhbLvfKVDK5tpMMPNdKah6I32g5gbx8OonCvmQqAO5/4PkFuL4cStFFFbt+
-	UUIvDBdi0DOqv1uSsCPOxxDOBhULzQycQt+pdUCqVImBS50g8jZweaE6ZdUiUPyAu85E
-	RSmnD2l0/STF4WZ2N/Hhfd05a6Eag15sw0qpkC93K+HmXgfsRbmuYuDhk3PAy+sjqXXH
-	WH86vCqH3fiYr1iVHFai39h/lK4Vgm8f54nTKcmOp19mrxNltb031XpZBLcTCZMFbdFz
-	jGFaiZxIFoqm3CVFXC6magfRRaZCFPNXRVoOi+8SjQz6I7cCMQz7D75+ParaecPN60L+
-	ZZwQ==
-X-Received: by 10.14.212.69 with SMTP id x45mr5072617eeo.69.1387677153222;
-	Sat, 21 Dec 2013 17:52:33 -0800 (PST)
-Received: from [192.168.1.16] (85-188.196-178.cust.bluewin.ch.
-	[178.196.188.85]) by mx.google.com with ESMTPSA id
-	g47sm32269324eeo.19.2013.12.21.17.52.30 for <multiple recipients>
-	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Sat, 21 Dec 2013 17:52:31 -0800 (PST)
-Message-ID: <52B645DE.6090106@gmail.com>
-Date: Sun, 22 Dec 2013 02:52:30 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:17.0) Gecko/20131103 Icedove/17.0.10
-MIME-Version: 1.0
-To: Ian Campbell <ijc@hellion.org.uk>
-Subject: Re: [PATCH] * grub-core/kern/uboot/init.c (uboot_timer_ms) correct
-	units
-References: <1387121014-19415-1-git-send-email-ijc@hellion.org.uk>
-	<52B614E6.1090100@gmail.com>
-	<1387675298.17491.14.camel@dagon.hellion.org.uk>
-	<1387675775.17491.16.camel@dagon.hellion.org.uk>
-In-Reply-To: <1387675775.17491.16.camel@dagon.hellion.org.uk>
-X-Enigmail-Version: 1.6
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="9jh4xpAOexFexf9NVDWTFufeEENJTT0N4"
+	h=message-id:subject:from:to:cc:date:in-reply-to:references
+	:content-type:mime-version;
+	bh=Xiq8DcIDsdnTZtrzKcbQQYOp/vOVTaNtfCY7YtDekrY=;
+	b=HSVoUVmi6tTSi+Ri+le61OS3lGRgVmvO3q+P8YFDlZUqCzB7OiK6j9iKMNkrHEsp0t
+	cay3spfZpgBrTotbtuGpo1WrdOKzbz/mHgtJxSn74/8UoUf5j6RS2+M4VGGKhixy7TDn
+	WI2gqradI71Aop9LMkds8/bqD/Gq2OxFNpZp6Hs0ii/zY2icpzgJyH4yq1l6tCaRD9sg
+	nr2bJSBXrx8Jf7lfXKCGz2u06Yp53lMg26FThTmM4GMMjRSfarZw8+eTRoS47irSjcM5
+	NGMQKUZ/FpRTKo73OVFAnVBQoYGLom2C6IWZGG2kJrUz+R73pzl/LcHPvjoCAnH1v4FA
+	FQgA==
+X-Received: by 10.112.185.67 with SMTP id fa3mr2439570lbc.28.1387688156233;
+	Sat, 21 Dec 2013 20:55:56 -0800 (PST)
+Received: from [192.168.1.44] (ppp91-76-134-134.pppoe.mtu-net.ru.
+	[91.76.134.134])
+	by mx.google.com with ESMTPSA id c8sm10846360lag.3.2013.12.21.20.55.55
+	for <multiple recipients>
+	(version=SSLv3 cipher=RC4-SHA bits=128/128);
+	Sat, 21 Dec 2013 20:55:55 -0800 (PST)
+Message-ID: <1387688151.918.19.camel@opensuse.site>
+Subject: Re: please attempt to minimize string changes
+From: Andrey Borzenkov <arvidjaar@gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Date: Sun, 22 Dec 2013 08:55:51 +0400
+In-Reply-To: <52B62A82.1010500@gmail.com>
+References: <mailman.145169.1387663970.10747.bug-grub@gnu.org>
+	<1387665282.17387.62428913.56FD8AA4@webmail.messagingengine.com>
+	<52B62A82.1010500@gmail.com>
+Content-Type: multipart/signed; micalg="pgp-sha1";
+	protocol="application/pgp-signature"; 
+	boundary="=-+6eh88SYd9gZwQl2zX6H"
+X-Mailer: Evolution 3.10.2 
+Mime-Version: 1.0
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4013:c01::233
-Cc: grub-devel@gnu.org, Leif Lindholm <leif.lindholm@arm.com>
+X-Received-From: 2a00:1450:4010:c03::22a
+Cc: Benno Schulenberg <bensberg@justemail.net>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -66,94 +62,94 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 22 Dec 2013 01:52:46 -0000
+X-List-Received-Date: Sun, 22 Dec 2013 04:56:08 -0000
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---9jh4xpAOexFexf9NVDWTFufeEENJTT0N4
-Content-Type: text/plain; charset=UTF-8
+
+--=-+6eh88SYd9gZwQl2zX6H
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On 22.12.2013 02:29, Ian Campbell wrote:
-> On Sun, 2013-12-22 at 01:21 +0000, Ian Campbell wrote:
->> On Sat, 2013-12-21 at 23:23 +0100, Vladimir '=CF=86-coder/phcoder' Ser=
-binenko
->> wrote:
->>> On 15.12.2013 16:23, Ian Campbell wrote:
->>>> From: Ian Campbell <ian.campbell@citrix.com>
->>>>
->>>> u-boot's API_GET_TIMER returns the current time in ms by directly ex=
-posing the
->>>> internal get_timer which is in ms, which isn't all that clearly docu=
-mented but
->>>> is obvious from the use within u-boot and is mentioned in
->>>> http://www.denx.de/wiki/U-Boot/TaskTimerAPI.
->>>>
->>> During tests on my raspberry pi, I actually experienced the exact
->>> opposite. On PI timer API is in microseconds.
->>> Are you sure you made no mistake?
->>
->> I'm quite sure that on the Midway platform get_timer was returning ms
->> and the 5s grub countdown took 5s after my fix and some interminably
->> long time before it.
->>
->> Sadly actual documentation of the u-boot API is a bit thin on the
->> ground, but get_timer=3D=3Dms is also corroborated by some ad-hoc goog=
-ling I
->> did (e.g. resulting in the above link) as well as inspection of some
->> random u-boot ports. Some ports have an explicit get_timer_us function=
-,
->> which adds credence to the idea that get_timer is in ms instead.
+=D0=92 =D0=92=D1=81, 22/12/2013 =D0=B2 00:55 +0100, Vladimir '=CF=86-coder/=
+phcoder' Serbinenko
+=D0=BF=D0=B8=D1=88=D0=B5=D1=82:
+> >=20
+> > While updating the Dutch translations of grub's messages, I notice that
+> > some strings have changed in unnecessary ways.  The change that makes
+> > me write this mail is the one in util/grub-mkrescue.c, lines 215-217.
+> > Those three lines were gettextized separately, which was very well,
+> > because they are separate paragrahs.  Now they are a single string,
+> > which is not only unwieldy, and ungraspable in one view, but also every
+> > translator has to concatenate her three previous separate translations
+> > into a single one.  Unneeded work.  Please gettextize those paragraphs
+> > again separately, so the translations need to be tweaked only slightly.
+> >=20
+> grub-mkrescue was rewritten in C and current segmentation is imposed by
+> argp. I don't know if there is a way to put old strings there.
+> Perhaps someone more familiar with srgp could help?
+
+Will below patch help? It also removes trailing dot on the first
+paragraph which was not present before. Compile tested.
+
+> >=20
+> > By the way, in grub-core/commands/terminal.c, couldn't
+> >   "[--append|--remove] [TERMINAL1] [TERMINAL2] ..."
+> > simply be:
+> >   "[--append|--remove] [TERMINAL...]"?
+> >=20
+> I find second less clear since it's more difficult to guess that the
+> "..." stands for ("[TERMINAL3]",...)
 >=20
-> See also this patch to u-boot upstream:
->=20
-Ok, I've kept current code as generic and added own timer implementation
-for raspberry pie
-> commit 5eaa215607c8668bfa6a7183407eba8fec63d648
-> Author: Stephen Warren <swarren@wwwdotorg.org>
-> Date:   Wed Mar 27 18:43:23 2013 +0000
->=20
->     ARM: bcm2835: fix get_timer() to return ms
->    =20
->     Apparently, CONFIG_SYS_HZ must be 1000. Change this, and fix the ti=
-mer
->     driver to conform to this.
->    =20
->     Have the timer implementation export a custom API get_timer_us() fo=
-r use
->     by the BCM2835 MMC API, which needs us resolution for a HW workarou=
-nd.
->    =20
->     Signed-off-by: Stephen Warren <swarren@wwwdotorg.org>
->=20
-> and from README:
->=20
-> - CPU timer options:
->                 CONFIG_SYS_HZ
->=20
->                 The frequency of the timer returned by get_timer().
->                 get_timer() must operate in milliseconds and this CONFI=
-G
->                 option must be set to 1000.
->=20
-> Ian.
->=20
->=20
+
+I usually use [TERMINAL ...] (with extra spaces). I find it established
+enough practice at least in UNIX manuals.
+
+From: Andrey Borzenkov <arvidjaar@gmail.com>
+Subject: [PATCH] split grub-mkresecue help text to keep existing translatio=
+ns
+
+Reported by Benno Schulenberg
+
+---
+ util/grub-mkrescue.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/util/grub-mkrescue.c b/util/grub-mkrescue.c
+index ad45f9c..635ae63 100644
+--- a/util/grub-mkrescue.c
++++ b/util/grub-mkrescue.c
+@@ -218,9 +218,9 @@ struct argp argp =3D {
+   N_("Make GRUB CD-ROM, disk, pendrive and floppy bootable image.")"\v"
+   N_("Generates a bootable CD/USB/floppy image.  Arguments other than opti=
+ons to this program"
+      " are passed to xorriso, and indicate source files, source directorie=
+s, or any of the "
+-     "mkisofs options listed by the output of `%s'.\n\n"
+-     "Option -- switches to native xorriso command mode.\n\n"
+-     "Mail xorriso support requests to <bug-xorriso@gnu.org>."),=20
++     "mkisofs options listed by the output of `%s'\n") "\n"
++     N_("Option -- switches to native xorriso command mode.") "\n\n"
++     N_("Mail xorriso support requests to <bug-xorriso@gnu.org>."),=20
+   NULL, help_filter, NULL
+ };
+=20
+--=20
+tg: (bf08219..) u/grub-mkrescue-i18n (depends on: master)
 
 
 
---9jh4xpAOexFexf9NVDWTFufeEENJTT0N4
+--=-+6eh88SYd9gZwQl2zX6H
 Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+Content-Description: This is a digitally signed message part
+Content-Transfer-Encoding: 7bit
 
 -----BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.15 (GNU/Linux)
-Comment: Using GnuPG with Icedove - http://www.enigmail.net/
+Version: GnuPG v2.0.22 (GNU/Linux)
 
-iF4EAREKAAYFAlK2Rd4ACgkQmBXlbbo5nOv0KwD/fWCjri9vVBdnKyU8GKvkmhej
-5fLoGmSIGlJxy1lE28gA/R6PcRKUNgJ2FK+6CSEUJL4KJ2ImefYNLbMUn3gbWzPa
-=IQHP
+iEYEABECAAYFAlK2cNoACgkQR6LMutpd94xexACguu3MWN7GZxJ2Y9mbZ8neag5n
+8ycAmwYKjHKjFLptCS4pssCEUrCb771M
+=IHV+
 -----END PGP SIGNATURE-----
 
---9jh4xpAOexFexf9NVDWTFufeEENJTT0N4--
+--=-+6eh88SYd9gZwQl2zX6H--
+
 
