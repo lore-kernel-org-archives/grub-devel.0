@@ -1,56 +1,55 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Vuq6S-0001gI-M8
-	for mharc-grub-devel@gnu.org; Sun, 22 Dec 2013 15:58:24 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:53527)
+	id 1Vuwn0-0003JY-Ne
+	for mharc-grub-devel@gnu.org; Sun, 22 Dec 2013 23:06:46 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:47547)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Vuq6L-0001fK-8k
-	for grub-devel@gnu.org; Sun, 22 Dec 2013 15:58:23 -0500
+	(envelope-from <phcoder@gmail.com>) id 1Vuwmq-0003JM-Nj
+	for grub-devel@gnu.org; Sun, 22 Dec 2013 23:06:45 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Vuq6F-0002zr-Uk
-	for grub-devel@gnu.org; Sun, 22 Dec 2013 15:58:17 -0500
-Received: from mail-ea0-x232.google.com ([2a00:1450:4013:c01::232]:65133)
+	(envelope-from <phcoder@gmail.com>) id 1Vuwmi-0000QZ-A5
+	for grub-devel@gnu.org; Sun, 22 Dec 2013 23:06:36 -0500
+Received: from mail-ee0-x22a.google.com ([2a00:1450:4013:c00::22a]:39463)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Vuq6F-0002zg-N4
-	for grub-devel@gnu.org; Sun, 22 Dec 2013 15:58:11 -0500
-Received: by mail-ea0-f178.google.com with SMTP id d10so1990757eaj.37
-	for <grub-devel@gnu.org>; Sun, 22 Dec 2013 12:58:10 -0800 (PST)
+	(envelope-from <phcoder@gmail.com>) id 1Vuwmi-0000QT-1p
+	for grub-devel@gnu.org; Sun, 22 Dec 2013 23:06:28 -0500
+Received: by mail-ee0-f42.google.com with SMTP id e53so2108697eek.29
+	for <grub-devel@gnu.org>; Sun, 22 Dec 2013 20:06:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=message-id:date:from:user-agent:mime-version:to:subject:references
 	:in-reply-to:content-type;
-	bh=t75axG16GLi6cwWjJtHCBjGg0TKVug/KO3r7M3tmwnM=;
-	b=i+mEqeZZgilI+6T8TuQH58t/1VZB/bTacvL5vSKu9B0gpl12bPzZIlZgKonOgY7yd4
-	XW3abdudoLMujF+DFLesyGL7ZgezLxvu2Lv6TZdUcAElQZStNpWkTbTjsYCgA9BiU+5g
-	DLQz9KVgRd7v1XEObIR1hN3gPkjQQSyXLpOGa/BvxnSpR/4tqKWc2E47fzX5DK4NXP7M
-	KvI5MOogBQuob2t8N7GThyxTFYus/vinGwkACrEfa51wj3rSfqa1sV0mpxtXrlXyBgX2
-	lRzlL5ak5P+Nfkq5P+d4160ZaIn4uXqA5bCHIcKoj3zKriYlKtGblJ/zsWlS7sPG7FBC
-	nWrA==
-X-Received: by 10.14.53.14 with SMTP id f14mr4126967eec.105.1387745890689;
-	Sun, 22 Dec 2013 12:58:10 -0800 (PST)
+	bh=Jt0Kcl6ShwMpiRXI/4bJ8CwfuDaioi29Hd/afRA+ZoI=;
+	b=EsQhtIhuU0bpM/r0xkm3HL/LkM33ixsuPtsjKQH8nIU4K6SY2fzDpxEZwVWZ+n7Dha
+	gk6R6XMULPd947j3jNQUt0wrB3IEvyzgO/d0zUwCzlJsc4hXILkupTdW0dAr3eGGC5LG
+	ULDD/FpH7jmWBJQRSCJW6vT3PXnIxmTEFGKYdNceEqpj1C3Rc5leZ5lgC0S8fT7rpUcK
+	l3UUycQtuvA7+N3iXdeQoY7iZksdFp1rNoDTbI29TvWr5CjpZX+ZmafNsw4wkh77XW2o
+	9MAQnAwDMQUoD4wKhj5v400AlWEddsreQ0H246FBzFw+gUKK3rHA/yR4NxzcoxCQWtkR
+	ylug==
+X-Received: by 10.15.49.193 with SMTP id j41mr18408330eew.10.1387771586756;
+	Sun, 22 Dec 2013 20:06:26 -0800 (PST)
 Received: from [192.168.1.16] (85-188.196-178.cust.bluewin.ch.
 	[178.196.188.85])
-	by mx.google.com with ESMTPSA id p45sm39617176eeg.1.2013.12.22.12.58.09
+	by mx.google.com with ESMTPSA id h48sm41839486eev.3.2013.12.22.20.06.24
 	for <grub-devel@gnu.org>
 	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Sun, 22 Dec 2013 12:58:09 -0800 (PST)
-Message-ID: <52B75261.307@gmail.com>
-Date: Sun, 22 Dec 2013 21:58:09 +0100
+	Sun, 22 Dec 2013 20:06:25 -0800 (PST)
+Message-ID: <52B7B6C0.6060602@gmail.com>
+Date: Mon, 23 Dec 2013 05:06:24 +0100
 From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
 	<phcoder@gmail.com>
 User-Agent: Mozilla/5.0 (X11; Linux x86_64;
 	rv:17.0) Gecko/20131103 Icedove/17.0.10
 MIME-Version: 1.0
-To: grub-devel@gnu.org
-Subject: Re: ARM kernel parameters
-References: <52B62812.2020405@gmail.com>
-	<20131222194138.GG22356@rocoto.smurfnet.nu>
-In-Reply-To: <20131222194138.GG22356@rocoto.smurfnet.nu>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Subject: Re: [PATCH] improve boot time with standalone images
+References: <52B74B0F.702@gmail.com>
+In-Reply-To: <52B74B0F.702@gmail.com>
 X-Enigmail-Version: 1.6
 Content-Type: multipart/signed; micalg=pgp-sha512;
 	protocol="application/pgp-signature";
-	boundary="e5VheJ2Axlj7QDiPQTpbSwI29ToabadxJ"
+	boundary="xsOlac46GCG0rO9APBNMRWSdqEe1rKvXX"
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4013:c01::232
+X-Received-From: 2a00:1450:4013:c00::22a
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -63,73 +62,38 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 22 Dec 2013 20:58:23 -0000
+X-List-Received-Date: Mon, 23 Dec 2013 04:06:45 -0000
 
 This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---e5VheJ2Axlj7QDiPQTpbSwI29ToabadxJ
+--xsOlac46GCG0rO9APBNMRWSdqEe1rKvXX
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-On 22.12.2013 20:41, Leif Lindholm wrote:
-> On Sun, Dec 22, 2013 at 12:45:22AM +0100, Vladimir '=CF=86-coder/phcode=
-r' Serbinenko wrote:
->> Hello, all. I've been able to boot Linux on my raspberry pi, after
->> fixing several bugs in loader. But for this I had to have a line like:=
+On 22.12.2013 21:26, Vladimir '=CF=86-coder/phcoder' Serbinenko wrote:
+> Hello, all. While testing on raspberry pi using standalone image I've
+> noticed that all file operations were sluggish. The culprit was tar tha=
+t
+> we use as a filesystem for memdisk which requires complete scan to find=
 
->> linux /kernel_cutdown.img dma.dmachans=3D0x???? bcm2708_fb.fbwidth=3D6=
-56
->> bcm2708_fb.fbheight=3D416 bcm2708.boardrev=3D0xe bcm2708.serial=3D0x??=
-??????
->> smsc95xx.macaddr=3D??:??:??:??:?? dwc_otg.lpm_enable=3D0
->> console=3DttyAMA0,115200 kgdboc=3DttyAMA0,115200 console=3Dtty1
->> root=3D/dev/mmcblk0p2 rootfstype=3Dext4 rootwait
->=20
-> Urgh...
->=20
->> When using standard bootloader the part
->> dma.dmachans=3D0x???? bcm2708_fb.fbwidth=3D656 bcm2708_fb.fbheight=3D4=
-16
->> bcm2708.boardrev=3D0xe bcm2708.serial=3D0x????????
->> smsc95xx.macaddr=3D??:??:??:??:??
->> is added automatically. The part
->> dwc_otg.lpm_enable=3D0 console=3DttyAMA0,115200 kgdboc=3DttyAMA0,11520=
-0
->> console=3Dtty1 root=3D/dev/mmcblk0p2 rootfstype=3Dext4 rootwait
->> comes from cmdline.txt.
->>
->> It's not possible to tell for sure then one ends and the other starts.=
+> one file. On most systems it's a minor time penalty but on raspberry pi=
 
->> Does anyone see any problem with prepending the arguments GRUB itself
->> received to the kernel command line on all platforms using ATAGs?
+> it almost halved boot time. I propose a specialised compact and fast
+> uncompressed read-only filesystem by storing filenames in sorted array
+> and using binary search. It's a pretty big change but I feel like it's
+> worth to be put into 2.02.
+> Does anybody disagree?
 >=20
-> The current arm support is heavily geared towards FDT, but permits
-> ATAGs to be passed on unmodified. Adding the ability to modify the
-> command line would certainly make sense.
->=20
-And override initrd tag. That what trunk currently does: appends
-parameters and overrides initrd tag.
-> Making the linux command append instead of replace the command line
-> could make life interesting. If the u-boot bootargs happen to include=20
-> basic options such as root=3D, then Linux's behaviour may not be obviou=
-s.
-But wouldn't it be overriden by later explicit parameter supplied from
-command line?
-> So while potentially simplifying the life of the user, it also
-> increases the amount of awareness they need to have over the U-Boot/
-> GRUB/Linux interaction.
->=20
-> /
->     Leif
->=20
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->=20
+After discussing with Leif Lindholm, it was found out that real culprit
+was disabled cache on U-boot port.
+Time to console
+Cached, tar: 0.5s
+Cached, greffs: 0.3s
+Uncached tar: 7.3s
+Uncached greffs: 4.3s
+On coreboot the speed-up is only 4ms
 
 
-
---e5VheJ2Axlj7QDiPQTpbSwI29ToabadxJ
+--xsOlac46GCG0rO9APBNMRWSdqEe1rKvXX
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="signature.asc"
@@ -138,10 +102,10 @@ Content-Disposition: attachment; filename="signature.asc"
 Version: GnuPG v1.4.15 (GNU/Linux)
 Comment: Using GnuPG with Icedove - http://www.enigmail.net/
 
-iF4EAREKAAYFAlK3UmEACgkQmBXlbbo5nOugQgD+JN8UYvgDs/dj8Y/2BGwVDBAs
-AOL5AMCE0+joz9LexmcBAKgJVKHtENpuEiOpqYMpBA2Mv2vjKshRr39m0vOEBwLU
-=9jJq
+iF4EAREKAAYFAlK3tsAACgkQmBXlbbo5nOvj0QD/U70ZYelYdH1pvzQbgyrqPhZs
+LK9z0yVmnC7ZCwNwbFAA/jkg9m1swzE2z1ajoYjVXx7oACTbJpCM1F0cbvWCHke+
+=ok7x
 -----END PGP SIGNATURE-----
 
---e5VheJ2Axlj7QDiPQTpbSwI29ToabadxJ--
+--xsOlac46GCG0rO9APBNMRWSdqEe1rKvXX--
 
