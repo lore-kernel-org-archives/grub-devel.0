@@ -1,31 +1,46 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VvJ8J-0003rW-QY
-	for mharc-grub-devel@gnu.org; Mon, 23 Dec 2013 22:58:15 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:54010)
+	id 1VvJU2-00076Z-0n
+	for mharc-grub-devel@gnu.org; Mon, 23 Dec 2013 23:20:42 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:60846)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <lists@colorremedies.com>) id 1VvJ8A-0003qx-Jb
-	for grub-devel@gnu.org; Mon, 23 Dec 2013 22:58:13 -0500
+	(envelope-from <phcoder@gmail.com>) id 1VvJTr-00076F-RI
+	for grub-devel@gnu.org; Mon, 23 Dec 2013 23:20:40 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <lists@colorremedies.com>) id 1VvJ83-0001Au-A0
-	for grub-devel@gnu.org; Mon, 23 Dec 2013 22:58:06 -0500
-Received: from [50.115.112.57] (port=53687 helo=slmp-550-94.slc.westdc.net)
+	(envelope-from <phcoder@gmail.com>) id 1VvJTj-0000zJ-6x
+	for grub-devel@gnu.org; Mon, 23 Dec 2013 23:20:31 -0500
+Received: from mail-ee0-x22c.google.com ([2a00:1450:4013:c00::22c]:47858)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <lists@colorremedies.com>) id 1VvJ83-0001AY-3q
-	for grub-devel@gnu.org; Mon, 23 Dec 2013 22:57:59 -0500
-Received: from c-50-183-15-223.hsd1.co.comcast.net ([50.183.15.223]:51397
-	helo=ming.hsd1.co.comcast.net)
-	by slmp-550-94.slc.westdc.net with esmtpsa (TLSv1:AES128-SHA:128)
-	(Exim 4.82) (envelope-from <lists@colorremedies.com>)
-	id 1VvJ80-000u2g-Sr
-	for grub-devel@gnu.org; Mon, 23 Dec 2013 20:57:57 -0700
-Content-Type: text/plain; charset=utf-8
-Mime-Version: 1.0 (Mac OS X Mail 6.6 \(1510\))
+	(envelope-from <phcoder@gmail.com>) id 1VvJTi-0000zB-Vq
+	for grub-devel@gnu.org; Mon, 23 Dec 2013 23:20:23 -0500
+Received: by mail-ee0-f44.google.com with SMTP id b57so2649563eek.17
+	for <grub-devel@gnu.org>; Mon, 23 Dec 2013 20:20:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type;
+	bh=eKCfY8gLJ/kmeFwuUnsVcCdJTaHu/YnHm5pcVUt+E1A=;
+	b=FZt8v9kYntW2fPOAdxGzMTafUVWsvb9EwMTlr1lVFiJNHC6cEIIFaRap8uMmbwroMg
+	kifIGEdbOypJqIKeu6b70d6BMyYOcSXtsgMThH7x5KGOS2KOw6Tw3wCfd2P+Yco9y36D
+	go0J8dFxHZv9c0UcwZ4iK4l9Zp+55u4Tvz8cu+Ao9kort7Rr8JeSeLEFFol89Ym6ROAk
+	prFe9TK8/BA+iwKzRSkNu1ssmcpMV5ZTduqaA+Y9AycYLRbtdYTUomc6Q6jYYcKDFvVw
+	rnZunVFhZoY5izVItFFp9yWoKy9G0VwZfFgQ+a0IdjDxGL+HM3HTW5J/lqwWArzHOAgq
+	QwwQ==
+X-Received: by 10.14.202.137 with SMTP id d9mr25107630eeo.23.1387858821821;
+	Mon, 23 Dec 2013 20:20:21 -0800 (PST)
+Received: from [192.168.1.16] (85-188.196-178.cust.bluewin.ch.
+	[178.196.188.85])
+	by mx.google.com with ESMTPSA id a45sm51328497eem.6.2013.12.23.20.20.20
+	for <grub-devel@gnu.org>
+	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
+	Mon, 23 Dec 2013 20:20:20 -0800 (PST)
+Message-ID: <52B90B83.3090104@gmail.com>
+Date: Tue, 24 Dec 2013 05:20:19 +0100
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:17.0) Gecko/20131103 Icedove/17.0.10
+MIME-Version: 1.0
+To: grub-devel@gnu.org
 Subject: Re: booting btrfs
-From: Chris Murphy <lists@colorremedies.com>
-In-Reply-To: <52B90384.5060907@gmail.com>
-Date: Mon, 23 Dec 2013 20:57:55 -0700
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <9BA99E1B-6F68-48B4-B3E0-E17EF1585DEA@colorremedies.com>
 References: <0C284942-C2D0-4520-93B1-3982E6AA38DF@colorremedies.com>
 	<525AF8CD.7050100@gmail.com>
 	<F443F299-87EC-4862-8662-A95989134A67@colorremedies.com>
@@ -46,22 +61,14 @@ References: <0C284942-C2D0-4520-93B1-3982E6AA38DF@colorremedies.com>
 	<946948C6-BC06-4E4E-A22A-DF6EF86802DE@colorremedies.com>
 	<CAOx4COVrGuoy2eNWqzMDUMPcjehD2NwUp3p_nhnaHDfECG5cYg@mail.gmail.com>
 	<2FA74EFF-1716-4BDA-A8CA-4C63B0682325@colorremedies.com>
-	<52B90384.5060907@gmail.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-X-Mailer: Apple Mail (2.1510)
-X-AntiAbuse: This header was added to track abuse,
-	please include it with any abuse report
-X-AntiAbuse: Primary Hostname - slmp-550-94.slc.westdc.net
-X-AntiAbuse: Original Domain - gnu.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - colorremedies.com
-X-Get-Message-Sender-Via: slmp-550-94.slc.westdc.net: authenticated_id:
-	whatever@colorremedies.com
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6.x
-X-Received-From: 50.115.112.57
+In-Reply-To: <2FA74EFF-1716-4BDA-A8CA-4C63B0682325@colorremedies.com>
+X-Enigmail-Version: 1.6
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="cWuKcvfFMHHwj3SVjXIQdPf4RxrptcgO5"
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2a00:1450:4013:c00::22c
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -74,23 +81,65 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 24 Dec 2013 03:58:13 -0000
+X-List-Received-Date: Tue, 24 Dec 2013 04:20:40 -0000
+
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+--cWuKcvfFMHHwj3SVjXIQdPf4RxrptcgO5
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+On 24.12.2013 04:43, Chris Murphy wrote:
+> d point. Your snapshot tool could first create a read only snapshot, th=
+en for no space
+> cost also create a rw snapshot of the read only one, then add the rw sn=
+apshot to the grub.cfg.
+> The tool could give the user the option to always "revert" the changes =
+caused by booting a snapshot
+> - this would cause the rw snapshot being deleted and a new rw snapshot =
+created from the read only one.
+I don't like the idea of constantly modifying grub.cfg.
+Points to consider:
+- core of GRUB be it in embedding area or efi executable isn't snapshotta=
+ble
+- core and modules version have to match.
+- translations should match originating strings.
+Three together imply that snapshotting $prefix/$cpu-$platform is useless
+if not outright harmful. modules should reside either in .efi
+(mkstandalone way) or in a separate volume, never to be snapshotted.
+The path to this volume would be baked in core, so default volume
+changes won't create core/module mismatch.
+
+The configuration of master GRUB could have a list of all
+snapshots/distros/w/e (alternatively they could be listed at runtime)
+and source a grub.cfg from this snapshot (either directly or after user
+has chosen the submenu) setting some variable to indicate the path to
+snapshot. This slave grub.cfg would contain only entries.
+
+Configuration like themes and timeouts would be set on master level.
+In case of submenu it's possible to change resolution/theme/font and so
+on but it seems like only waste of time.
+
+Init scripts will take care of creating rw clone of snapshot if necessarr=
+y.
+
+In this scenario you don't care what the default volume is, and that's
+the way it should be as single btrfs may contain several distributions
+but only one can own the default.
 
 
-On Dec 23, 2013, at 8:46 PM, Vladimir '=CF=86-coder/phcoder' Serbinenko =
-<phcoder@gmail.com> wrote:
+--cWuKcvfFMHHwj3SVjXIQdPf4RxrptcgO5
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
 
-> On 24.12.2013 04:43, Chris Murphy wrote:
->> Another thing to note is that there are UEFI computers shipping that =
-don't have USB initialized by the firmware by default at boot time. So =
-the user couldn't use this menu on such systems - which some have =
-suggested will become increasingly common. This implies a snapshot tool =
-that provides the UI to choose snapshots prior to rebooting into that =
-snapshot.
-> You just have to use GRUB own USB drivers on those systems.
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.15 (GNU/Linux)
+Comment: Using GnuPG with Icedove - http://www.enigmail.net/
 
-Good to know. Thanks.
+iF0EAREKAAYFAlK5C4MACgkQmBXlbbo5nOv6oQD9H79bgoK32Tm6r3cRsb+BVrnH
+ejh5mBjh1J0NMj+IwR8A+P+fZKDZKC/CAjFQwKvKQMPPWID6yymc+V0c9ihqaOM=
+=ttPA
+-----END PGP SIGNATURE-----
 
-
-Chris Murphy=
+--cWuKcvfFMHHwj3SVjXIQdPf4RxrptcgO5--
 
