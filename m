@@ -1,54 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VvUoe-0003B5-BV
-	for mharc-grub-devel@gnu.org; Tue, 24 Dec 2013 11:26:44 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:40471)
+	id 1VvUuv-0004KJ-Ux
+	for mharc-grub-devel@gnu.org; Tue, 24 Dec 2013 11:33:13 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:41585)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VvUoW-0003Ay-0B
-	for grub-devel@gnu.org; Tue, 24 Dec 2013 11:26:42 -0500
+	(envelope-from <phcoder@gmail.com>) id 1VvUum-0004Iy-BU
+	for grub-devel@gnu.org; Tue, 24 Dec 2013 11:33:12 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VvUoP-0000Oz-74
-	for grub-devel@gnu.org; Tue, 24 Dec 2013 11:26:35 -0500
-Received: from mail-ee0-x230.google.com ([2a00:1450:4013:c00::230]:61955)
+	(envelope-from <phcoder@gmail.com>) id 1VvUud-0002eb-QB
+	for grub-devel@gnu.org; Tue, 24 Dec 2013 11:33:04 -0500
+Received: from mail-ea0-x231.google.com ([2a00:1450:4013:c01::231]:37324)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VvUoP-0000OD-0A
-	for grub-devel@gnu.org; Tue, 24 Dec 2013 11:26:29 -0500
-Received: by mail-ee0-f48.google.com with SMTP id e49so2929441eek.35
-	for <grub-devel@gnu.org>; Tue, 24 Dec 2013 08:26:28 -0800 (PST)
+	(envelope-from <phcoder@gmail.com>) id 1VvUud-0002eJ-Gz
+	for grub-devel@gnu.org; Tue, 24 Dec 2013 11:32:55 -0500
+Received: by mail-ea0-f177.google.com with SMTP id n15so2955495ead.22
+	for <grub-devel@gnu.org>; Tue, 24 Dec 2013 08:32:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=message-id:date:from:user-agent:mime-version:to:subject:references
 	:in-reply-to:content-type;
-	bh=2kQ9VZyFRXGx0D8IATBmKendNvVj0PdzSvqisUdHDeA=;
-	b=vY77fjpYa4HDP3I2wAJjzlFQak+Lm1HEMvfOyyUkmemgidrLkUfyLtuM607UDO4ISU
-	RUHr14z0sM3zX0mn/Yqk68lleHEymh5aT4BZvm1FpohRpsebKELBH33l7ypU9mgcX2kB
-	beaYIvhOusIlA3/BW7CuYj0r0qQPwYSbK4wxFqYr5iKHHGo2xLAEedU0MknmzXrW10xX
-	Yw6OHNbiIJecUgPzU8WZ428wbALZXVp1qmXo+0OCGpX9Ev0CsGUEPbDzoCSbOMewfQWx
-	2pJMMwYYT2MIA6C8+5WmY4HWp20OLBstpGnxt7/HesI+1WIuQTRgXwu61E63Uv+uNOXT
-	GZfw==
-X-Received: by 10.14.221.193 with SMTP id r41mr3133919eep.92.1387902388225;
-	Tue, 24 Dec 2013 08:26:28 -0800 (PST)
+	bh=inSssXIbjwACJGB6r7/5MwJPLYtScNboM6Uq4jx1cAM=;
+	b=qS33CxfkkpyBU5jaGCAPMSvdEoONWyyDQ8aP1lk7Ec9HNbeBxg62YGdLByaC7j6o00
+	8Z7/ib0Q4qF3igwA+JycJUeIFjdrYnxyozfGlv4i1w0ZiOrgAVKp8d7lao3ZRfC/+PJy
+	2bejT/UA/hujwONqEWwdYynwWXwZMp/lAGnankXLn9b89RmoepdKILkURVmzNiOq27ug
+	ZpEXmX45Hvs6UWnHqn/JI7Uvk7qeS1CfsAyDa/4iipvoMrwQZHXR2jTy1bMP6kQ/K08P
+	1QXnj708JJVn9eTbm8dIJ4U8pu+ydyQQSv+RSfAEoCWL6yERXTJmpFzDn9U9kVp3kAqV
+	kbYA==
+X-Received: by 10.15.45.135 with SMTP id b7mr3169432eew.88.1387902774698;
+	Tue, 24 Dec 2013 08:32:54 -0800 (PST)
 Received: from [192.168.1.16] (85-188.196-178.cust.bluewin.ch.
 	[178.196.188.85]) by mx.google.com with ESMTPSA id
-	b41sm56269796eef.16.2013.12.24.08.26.26 for <grub-devel@gnu.org>
+	o47sm56312415eem.21.2013.12.24.08.32.51 for <grub-devel@gnu.org>
 	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Tue, 24 Dec 2013 08:26:26 -0800 (PST)
-Message-ID: <52B9B5B1.7030101@gmail.com>
-Date: Tue, 24 Dec 2013 17:26:25 +0100
+	Tue, 24 Dec 2013 08:32:51 -0800 (PST)
+Message-ID: <52B9B732.1020907@gmail.com>
+Date: Tue, 24 Dec 2013 17:32:50 +0100
 From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
 	<phcoder@gmail.com>
 User-Agent: Mozilla/5.0 (X11; Linux x86_64;
 	rv:17.0) Gecko/20131103 Icedove/17.0.10
 MIME-Version: 1.0
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH] fix timeout handling with GRUB_HIDDEN_TIMEOUT=0
-References: <1386437059-25559-1-git-send-email-arvidjaar@gmail.com>
-In-Reply-To: <1386437059-25559-1-git-send-email-arvidjaar@gmail.com>
+Subject: Re: Restrictive file permissions
+References: <20131205181059.GA22848@riva.ucam.org>
+In-Reply-To: <20131205181059.GA22848@riva.ucam.org>
 X-Enigmail-Version: 1.6
 Content-Type: multipart/signed; micalg=pgp-sha512;
 	protocol="application/pgp-signature";
-	boundary="fp0wMCJtOWKGivmI8q7uwKBv0CaIcM1kH"
+	boundary="hQBUXkkGrFbvJIllfm6IVN8Rxe8U9PUgW"
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4013:c00::230
+X-Received-From: 2a00:1450:4013:c01::231
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -61,110 +61,169 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 24 Dec 2013 16:26:42 -0000
+X-List-Received-Date: Tue, 24 Dec 2013 16:33:12 -0000
 
 This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---fp0wMCJtOWKGivmI8q7uwKBv0CaIcM1kH
+--hQBUXkkGrFbvJIllfm6IVN8Rxe8U9PUgW
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-Committed, thanks
+Done.
+On 05.12.2013 19:10, Colin Watson wrote:
+> I learned from a conversation on IRC today that GRUB has started to set=
 
-On 07.12.2013 18:24, Andrey Borzenkov wrote:
->  util/grub.d/00_header.in | 58 +++++++++++++++++++++++++---------------=
---------
->  1 file changed, 30 insertions(+), 28 deletions(-)
+> restrictive file permissions in a few places since 2.00.  Notably:
 >=20
-> diff --git a/util/grub.d/00_header.in b/util/grub.d/00_header.in
-> index d2e7252..0c82f23 100644
-> --- a/util/grub.d/00_header.in
-> +++ b/util/grub.d/00_header.in
-> @@ -282,48 +282,50 @@ fi
-> =20
->  make_timeout ()
->  {
-> -    if [ "x${1}${3}" !=3D "x" ] ; then
-> -	if [ "x${3}" !=3D "x" ] ; then
-> -	    timeout=3D"${2}"
-> -	    style=3D"${3}"
-> -	else
-> -	    # Handle the deprecated GRUB_HIDDEN_TIMEOUT scheme.
-> -	    timeout=3D"${1}"
-> -	    if [ "x${2}" !=3D "x0" ] ; then
-> -		grub_warn "$(gettext "Setting GRUB_TIMEOUT to a non-zero value when =
-GRUB_HIDDEN_TIMEOUT is set is no longer supported.")"
-> -	    fi
-> -	    if [ "x${GRUB_HIDDEN_TIMEOUT_QUIET}" =3D "xtrue" ] ; then
-> -		style=3D"hidden"
-> -	    else
-> -		style=3D"countdown"
-> -	    fi
-> +    if [ "x${3}" !=3D "x" ] ; then
-> +	timeout=3D"${2}"
-> +	style=3D"${3}"
-> +    elif [ "x${1}" !=3D "x" -a "x${1}" !=3D "x0" ] ; then
-> +	# Handle the deprecated GRUB_HIDDEN_TIMEOUT scheme.
-> +	timeout=3D"${1}"
-> +	if [ "x${2}" !=3D "x0" ] ; then
-> +	    grub_warn "$(gettext "Setting GRUB_TIMEOUT to a non-zero value wh=
-en GRUB_HIDDEN_TIMEOUT is set is no longer supported.")"
->  	fi
-> -	if [ "x${style}" =3D "xcountdown" ] ; then
-> -	    verbose=3D" --verbose"
-> -	else
-> +	if [ "x${GRUB_HIDDEN_TIMEOUT_QUIET}" =3D "xtrue" ] ; then
-> +	    style=3D"hidden"
->  	    verbose=3D
-> +	else
-> +	    style=3D"countdown"
-> +	    verbose=3D" --verbose"
->  	fi
-> -	cat << EOF
-> +    else
-> +	# No hidden timeout, so treat as GRUB_TIMEOUT_STYLE=3Dmenu
-> +	timeout=3D"${2}"
-> +	style=3D"menu"
-> +    fi
-> +    cat << EOF
->  if [ x\$feature_timeout_style =3D xy ] ; then
->    set timeout_style=3D${style}
->    set timeout=3D${timeout}
->  EOF
-> -	if [ "x${style}" !=3D "xmenu" ] ; then
-> -	    cat << EOF
-> +    if [ "x${style}" =3D "xmenu" ] ; then
-> +	cat << EOF
-> +# Fallback normal timeout code in case the timeout_style feature is
-> +# unavailable.
-> +else
-> +  set timeout=3D${timeout}
-> +EOF
-> +    else
-> +	cat << EOF
->  # Fallback hidden-timeout code in case the timeout_style feature is
->  # unavailable.
->  elif sleep${verbose} --interruptible ${timeout} ; then
->    set timeout=3D0
->  EOF
-> -	fi
-> -	cat << EOF
-> +    fi
-> +    cat << EOF
->  fi
->  EOF
-> -    else
-> -	cat << EOF
-> -set timeout=3D${2}
-> -EOF
-> -    fi
->  }
-> =20
->  if [ "x$GRUB_BUTTON_CMOS_ADDRESS" !=3D "x" ]; then
-> -- tg: (bb05e31..) u/fix-hidden-timeout (depends on: master)
+> grub-core/osdep/unix/hostdisk.c:184:  return open (os_dev, flags, S_IRU=
+SR | S_IWUSR);
+> grub-core/osdep/bsd/hostdisk.c:93:  ret =3D open (os_dev, flags, S_IRUS=
+R | S_IWUSR);
+> grub-core/osdep/aros/hostdisk.c:183:      ret->fd =3D open (dev, flg, S=
+_IRUSR | S_IWUSR);
+> grub-core/osdep/freebsd/hostdisk.c:109:  ret =3D open (os_dev, flags, S=
+_IRUSR | S_IWUSR);
+> grub-core/osdep/apple/hostdisk.c:83:  ret =3D open (os_dev, flags, S_IR=
+USR | S_IWUSR);
+> grub-core/osdep/apple/hostdisk.c:87:    ret =3D open (os_dev, flags | O=
+_SHLOCK, S_IRUSR | S_IWUSR);
+> include/grub/osdep/hostfile_unix.h:74:#define grub_util_mkdir(a) mkdir =
+((a), 0700)
+> include/grub/osdep/hostfile_aros.h:71:#define grub_util_mkdir(a) mkdir =
+(a, 0700)
+>=20
+> Vladimir said on IRC that this is because normal users shouldn't need t=
+o
+> peek into the internals of a GRUB installation, and that therefore GRUB=
+
+> is paranoid by default and opens things up on an exceptional basis wher=
+e
+> needed.
+>=20
+> For a project that deals primarily with data that needs to be kept
+> secret, I think this would be an entirely reasonable position.  For
+> GRUB, though, I disagree strongly.  I'm surprised not to find anything
+> in the GNU Standards about this, but Debian Policy has this which is
+> somewhat related:
+>=20
+>   http://www.debian.org/doc/debian-policy/ch-files.html#s-permissions-o=
+wners
+>=20
+>   """
+>   Files should be owned by root:root, and made writable only by the
+>   owner and universally readable (and executable, if appropriate), that=
+
+>   is mode 644 or 755.
+>=20
+>   Directories should be mode 755 or (for group-writability) mode 2775.
+>   The ownership of the directory should be consistent with its mode: if=
+
+>   a directory is mode 2775, it should be owned by the group that needs
+>   write access to it.
+>=20
+>   Control information files should be owned by root:root and either mod=
+e
+>   644 (for most files) or mode 755 (for executables such as maintainer
+>   scripts).
+>=20
+>   Setuid and setgid executables should be mode 4755 or 2755
+>   respectively, and owned by the appropriate user or group. They should=
+
+>   not be made unreadable (modes like 4711 or 2711 or even 4111); doing
+>   so achieves no extra security, because anyone can find the binary in
+>   the freely available Debian package; it is merely inconvenient. For
+>   the same reason you should not restrict read or execute permissions o=
+n
+>   non-set-id executables.
+>=20
+>   Some setuid programs need to be restricted to particular sets of
+>   users, using file permissions. In this case they should be owned by
+>   the uid to which they are set-id, and by the group which should be
+>   allowed to execute them. They should have mode 4754; again there is n=
+o
+>   point in making them unreadable to those users who must not be allowe=
+d
+>   to execute them.
+>   """
+>=20
+> Although this is in terms of Debian packages, the general principle at
+> work here is that it doesn't make sense to try to keep free software
+> secret, as all this does is make things inconvenient for people trying
+> to investigate problems.
+>=20
+> In some cases this may simply mean that a sysadmin has to use root
+> privileges to look into a problem where they might otherwise be able to=
+
+> use their ordinary user account; this is only minimally inconvenient,
+> but it encourages the approach of just doing everything in a root shell=
+
+> which makes it harder to keep audit logs of changes and makes it much
+> easier to make destructive mistakes while investigating problems.
+>=20
+> I can imagine cases which are more problematic than that.  For example,=
+
+> I am sometimes called upon as a boot expert to look into strange
+> problems with servers at work.  I might well be given a user account so=
+
+> that I can look around, but I certainly won't be given root access and =
+I
+> wouldn't want the liability of having it anyway.  Unnecessarily
+> restrictive permissions mean that rather than being able to look at
+> files directly I may now have to try to teleoperate a sysadmin, which i=
+s
+> much more cumbersome.
+>=20
+> In a project which is almost entirely dealing with well-known data, I
+> think we should have to have active reasons to make things secret from
+> ordinary users of the system, rather than making things secret as a
+> default.
+>=20
+> Of things which are copied into /boot/grub/, the only thing I can reall=
+y
+> think of which needs to be secret is any (hashed or otherwise) password=
+s
+> set by the administrator.  I can *possibly* see an argument for also
+> restricting .sig files (perhaps only if the file they're signing is als=
+o
+> world-unreadable [1]), on the grounds that that makes it harder to
+> attempt to generate a second preimage.  Maybe I missed one or two small=
+
+> things.  But for everything else, and surely for the vast majority of
+> GRUB, locking down access seems to just get in the way of people
+> investigating problems or honestly trying to learn about a system where=
+
+> they just have an ordinary user account, and I don't see that it gains
+> us anything of value.
+>=20
+> I think we should identify the call sites that really need restricted
+> permissions, explicitly lock them down, and open things back up for
+> everything else.
+>=20
+> Comments?
+>=20
+> [1] On some systems, including Ubuntu, the Linux kernel image in /boot
+>     is mode 0600, even though the package is of course in public
+>     archives for anyone to see.  The reasoning I've seen for this is
+>     that it makes it much less convenient for malware to automatically
+>     determine addresses where they might be able to inject malicious
+>     code, raising the bar so that it would now have to do much more
+>     cumbersome and distribution-specific things to figure out that
+>     information.  I don't know how much this gains in practice, but it'=
+s
+>     a coherent argument because there really is malware that tries to d=
+o
+>     this.  I don't think the same argument holds for GRUB, though, sinc=
+e
+>     it doesn't offer anything like the same interfaces to ordinary user=
+s
+>     as the Linux kernel, and so doesn't have anything like the same
+>     attack vectors.
+>=20
+> Thanks,
+>=20
 
 
 
---fp0wMCJtOWKGivmI8q7uwKBv0CaIcM1kH
+--hQBUXkkGrFbvJIllfm6IVN8Rxe8U9PUgW
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="signature.asc"
@@ -173,10 +232,10 @@ Content-Disposition: attachment; filename="signature.asc"
 Version: GnuPG v1.4.15 (GNU/Linux)
 Comment: Using GnuPG with Icedove - http://www.enigmail.net/
 
-iF4EAREKAAYFAlK5tbEACgkQmBXlbbo5nOsn/wEAlwz2SkJrxW0q9MV/gHAKGhMV
-RnruWzPciLiLzAZbwRcA/3VsaUhFXgcZs35XhDdO/8k61fRlNltEGo5ofI8xjBKG
-=yoYs
+iF4EAREKAAYFAlK5tzIACgkQmBXlbbo5nOsFNgD+NOLxoE+om2HoF5LBgWc/Sz9l
+6zVyxqDevS1WlnqaClEA/R32xoev7ogYYQgzeLdhJwyckjdBKd24FSQFKW5txeEA
+=cZo/
 -----END PGP SIGNATURE-----
 
---fp0wMCJtOWKGivmI8q7uwKBv0CaIcM1kH--
+--hQBUXkkGrFbvJIllfm6IVN8Rxe8U9PUgW--
 
