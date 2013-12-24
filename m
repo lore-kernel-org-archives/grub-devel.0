@@ -1,46 +1,35 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VvLQw-0000eP-FZ
-	for mharc-grub-devel@gnu.org; Tue, 24 Dec 2013 01:25:38 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:48365)
+	id 1VvMQG-00069a-Vw
+	for mharc-grub-devel@gnu.org; Tue, 24 Dec 2013 02:29:01 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:55139)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VvLQp-0000e6-NK
-	for grub-devel@gnu.org; Tue, 24 Dec 2013 01:25:37 -0500
+	(envelope-from <mchang.novell@gmail.com>) id 1VvMQD-000699-Bi
+	for grub-devel@gnu.org; Tue, 24 Dec 2013 02:28:59 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VvLQh-00080w-Rr
-	for grub-devel@gnu.org; Tue, 24 Dec 2013 01:25:31 -0500
-Received: from mail-ee0-x232.google.com ([2a00:1450:4013:c00::232]:51457)
+	(envelope-from <mchang.novell@gmail.com>) id 1VvMQC-0006ee-1i
+	for grub-devel@gnu.org; Tue, 24 Dec 2013 02:28:57 -0500
+Received: from mail-ig0-x22f.google.com ([2607:f8b0:4001:c05::22f]:62667)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VvLQh-00080q-Hk
-	for grub-devel@gnu.org; Tue, 24 Dec 2013 01:25:23 -0500
-Received: by mail-ee0-f50.google.com with SMTP id c41so2648060eek.23
-	for <grub-devel@gnu.org>; Mon, 23 Dec 2013 22:25:22 -0800 (PST)
+	(envelope-from <mchang.novell@gmail.com>) id 1VvMQB-0006eZ-RB
+	for grub-devel@gnu.org; Tue, 24 Dec 2013 02:28:55 -0500
+Received: by mail-ig0-f175.google.com with SMTP id j1so23143064iga.2
+	for <grub-devel@gnu.org>; Mon, 23 Dec 2013 23:28:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type;
-	bh=nsnECB2DyOL65pvxANVhAfy7MGCSFZFbsTQJtCw3dpY=;
-	b=D0UtAbDdbZK7jYNMSHPp8w688UVRz1tuoch/yPvMI38A8YlQNeSCway7wq/qI/KTeQ
-	nMXCcfmaCsbTTjUxL7DLDEMS9oh8+CDB8K2hCb7aGXbD7bakWQYxH/aQlv70Su6/unBd
-	WkrB8JYCn3I3//o2aKs3nR7DKgnKZ1Tc7ZIWsMNM2hRkv8fK8n4Kj0JM6DuRNpged06H
-	ydvaAZDnYPBGtniBSplPWcEEiWZ9su3dNF88MDNLW3LNpmuxC7iua1D31wZ6RsjZckVF
-	/WdmCLuRTMxffDd4kK01lmeRTrP3TXLpgdVh6FxC91eAc4nrpf5z1Hto9J5rU3mQuw0R
-	mBlw==
-X-Received: by 10.15.65.1 with SMTP id p1mr367474eex.108.1387866322765;
-	Mon, 23 Dec 2013 22:25:22 -0800 (PST)
-Received: from [192.168.1.16] (85-188.196-178.cust.bluewin.ch.
-	[178.196.188.85])
-	by mx.google.com with ESMTPSA id e3sm51994591eeg.11.2013.12.23.22.25.21
-	for <grub-devel@gnu.org>
-	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Mon, 23 Dec 2013 22:25:21 -0800 (PST)
-Message-ID: <52B928D0.5060405@gmail.com>
-Date: Tue, 24 Dec 2013 07:25:20 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:17.0) Gecko/20131103 Icedove/17.0.10
+	h=mime-version:sender:in-reply-to:references:date:message-id:subject
+	:from:to:content-type:content-transfer-encoding;
+	bh=NyGqucHr0Gl3qz4PlAEhvj2RIsIzRNCN21c8fFXpIRE=;
+	b=AVDodAel97qlMNd9Mbax2nAchkyizF6zvwlBxEq5pFO0cVEsbP0zwDPiL/YIpCng1F
+	5qGwpkKQFMEApdY/xqpTZjhzo6XFGpNIr2/MdPbZhSarfcDK3x01fuj+P0qFL7OPd9ag
+	2Ft0DGgjVzSsFfv+DuWtRk2kh+nzHje5xEgS6ZEBcuXD1zjhlb4owxEwZnUr05vZuxZ+
+	qVfDzmX9R4dH/lwU6ggZ97jpmQD7qo2HK2v/ewFfiBHz/0kMzxkaYT7JkWHn81yR0XyJ
+	WRgHRH6dw5z48iIsyQqXX5yvAlCMFQ0EN152W7reEtYBCmNkTG7TrNJ7e+60GJEFizdY
+	ncqQ==
 MIME-Version: 1.0
-To: grub-devel@gnu.org
-Subject: Re: booting btrfs
+X-Received: by 10.42.148.200 with SMTP id s8mr234916icv.67.1387870135164; Mon,
+	23 Dec 2013 23:28:55 -0800 (PST)
+Sender: mchang.novell@gmail.com
+Received: by 10.64.57.199 with HTTP; Mon, 23 Dec 2013 23:28:54 -0800 (PST)
+In-Reply-To: <52B928D0.5060405@gmail.com>
 References: <0C284942-C2D0-4520-93B1-3982E6AA38DF@colorremedies.com>
 	<525B2D55.8060502@gmail.com>
 	<339EF7EB-F50A-47F6-99BA-F46ABFECCF74@colorremedies.com>
@@ -61,14 +50,18 @@ References: <0C284942-C2D0-4520-93B1-3982E6AA38DF@colorremedies.com>
 	<2FA74EFF-1716-4BDA-A8CA-4C63B0682325@colorremedies.com>
 	<52B90B83.3090104@gmail.com>
 	<089F5D53-DF80-44BD-A163-2FB5D489C969@colorremedies.com>
-In-Reply-To: <089F5D53-DF80-44BD-A163-2FB5D489C969@colorremedies.com>
-X-Enigmail-Version: 1.6
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="6He3fobg0jUQrg047briJ5hqmMAU6CGjP"
+	<52B928D0.5060405@gmail.com>
+Date: Tue, 24 Dec 2013 15:28:54 +0800
+X-Google-Sender-Auth: BwQ112ilY862RfvU5wOzeQHaSmE
+Message-ID: <CAOx4COXRmpQvgJm-M9AN8NwSkS_GVR5pEMG2WS57k=9-ijg3+Q@mail.gmail.com>
+Subject: Re: booting btrfs
+From: Michael Chang <mchang@suse.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset=ISO-8859-7
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4013:c00::232
+X-Received-From: 2607:f8b0:4001:c05::22f
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -81,152 +74,161 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 24 Dec 2013 06:25:37 -0000
+X-List-Received-Date: Tue, 24 Dec 2013 07:28:59 -0000
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---6He3fobg0jUQrg047briJ5hqmMAU6CGjP
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-
-On 24.12.2013 07:12, Chris Murphy wrote:
->=20
-> On Dec 23, 2013, at 9:20 PM, Vladimir '=CF=86-coder/phcoder' Serbinenko=
- <phcoder@gmail.com> wrote:
->=20
->> On 24.12.2013 04:43, Chris Murphy wrote:
->>> d point. Your snapshot tool could first create a read only snapshot, =
-then for no space
->>> cost also create a rw snapshot of the read only one, then add the rw =
-snapshot to the grub.cfg.
->>> The tool could give the user the option to always "revert" the change=
-s caused by booting a snapshot
->>> - this would cause the rw snapshot being deleted and a new rw snapsho=
-t created from the read only one.
->> I don't like the idea of constantly modifying grub.cfg.
->=20
-> OK. But in any case, is it valid that we want grub-mkconfig to still be=
- able to produce complete and valid grub.cfgs? We don't want it to revert=
- to a snapshot incapable grub.cfg. If the grub.cfg is corrupt or accident=
-ally deleted, or /boot must be restored, we'd probably want grub-mkconfig=
- to produce a fully correct and capable grub.cfg, yes?
->=20
-you can use source_extract / configfile_extract to take only entries.
->> Points to consider:
->> - core of GRUB be it in embedding area or efi executable isn't snapsho=
-ttable
->> - core and modules version have to match.
->> - translations should match originating strings.
->> Three together imply that snapshotting $prefix/$cpu-$platform is usele=
-ss
->> if not outright harmful. modules should reside either in .efi
->> (mkstandalone way) or in a separate volume, never to be snapshotted.
->> The path to this volume would be baked in core, so default volume
->> changes won't create core/module mismatch.
->=20
-> Yeah I agree. There's a possible work around if someone can think of wh=
-y /boot should be snapshotable:
-Did I mention /boot at all? I spoke only about stuff under $prefix.
-> /boot is a subvolume and /boot/grub is also a subvolume;
-
-> if a snapshot is made of /boot it will not contain /boot/grub at all (t=
-he creation of a snapshot does not
-
-> recursively create snapshots of subvolumes within a subvolume). So in e=
-ffect if /boot/grub is a subvolume
-
-> that will make it immune to being dragged along in a snapshot unintenti=
-onally. *shrug* But I'm
-
-> still not imagining a significant advantage to snapshotting /boot.
->
-/boot has to be snapshotted together with / to ensure coherency between
-kernel, modules and userland. Only $prefix needs exclusion with grub.cfg
-requiring special handling.
-
->=20
->> The configuration of master GRUB could have a list of all
->> snapshots/distros/w/e (alternatively they could be listed at runtime)
->> and source a grub.cfg from this snapshot (either directly or after use=
-r
->> has chosen the submenu) setting some variable to indicate the path to
->> snapshot. This slave grub.cfg would contain only entries.
+2013/12/24 Vladimir '=F6-coder/phcoder' Serbinenko <phcoder@gmail.com>:
+> On 24.12.2013 07:12, Chris Murphy wrote:
 >>
->> Configuration like themes and timeouts would be set on master level.
->> In case of submenu it's possible to change resolution/theme/font and s=
-o
->> on but it seems like only waste of time.
+>> On Dec 23, 2013, at 9:20 PM, Vladimir '=F6-coder/phcoder' Serbinenko <ph=
+coder@gmail.com> wrote:
 >>
->> Init scripts will take care of creating rw clone of snapshot if necess=
-arry.
->=20
-> The user space tool that manages these snapshots, and whatever modifica=
-tions
-> need to be made to make them bootable,
-You need special init handling as you need ability to revert several
-times to a given snapshot every time branching to a new series.
-> should be able to give grub whatever
-> it needs to boot these snapshots. If it's possible that grub, via a mod=
-ule or
-> grub.cfg, can dynamically adjust the menu to show available snapshots t=
-o boot
-> from, without constantly modifying grub.cfg, I think that sounds much m=
-ore stable.
+>>> On 24.12.2013 04:43, Chris Murphy wrote:
+>>>> d point. Your snapshot tool could first create a read only snapshot, t=
+hen for no space
+>>>> cost also create a rw snapshot of the read only one, then add the rw s=
+napshot to the grub.cfg.
+>>>> The tool could give the user the option to always "revert" the changes=
+ caused by booting a snapshot
+>>>> - this would cause the rw snapshot being deleted and a new rw snapshot=
+ created from the read only one.
+>>> I don't like the idea of constantly modifying grub.cfg.
+>>
+>> OK. But in any case, is it valid that we want grub-mkconfig to still be =
+able to produce complete and valid grub.cfgs? We don't want it to revert to=
+ a snapshot incapable grub.cfg. If the grub.cfg is corrupt or accidentally =
+deleted, or /boot must be restored, we'd probably want grub-mkconfig to pro=
+duce a fully correct and capable grub.cfg, yes?
+>>
+> you can use source_extract / configfile_extract to take only entries.
+>>> Points to consider:
+>>> - core of GRUB be it in embedding area or efi executable isn't snapshot=
+table
+>>> - core and modules version have to match.
+>>> - translations should match originating strings.
+>>> Three together imply that snapshotting $prefix/$cpu-$platform is useles=
+s
+>>> if not outright harmful. modules should reside either in .efi
+>>> (mkstandalone way) or in a separate volume, never to be snapshotted.
+>>> The path to this volume would be baked in core, so default volume
+>>> changes won't create core/module mismatch.
+>>
+>> Yeah I agree. There's a possible work around if someone can think of why=
+ /boot should be snapshotable:
+> Did I mention /boot at all? I spoke only about stuff under $prefix.
+>> /boot is a subvolume and /boot/grub is also a subvolume;
 >
+>> if a snapshot is made of /boot it will not contain /boot/grub at all (th=
+e creation of a snapshot does not
+>
+>> recursively create snapshots of subvolumes within a subvolume). So in ef=
+fect if /boot/grub is a subvolume
+>
+>> that will make it immune to being dragged along in a snapshot unintentio=
+nally. *shrug* But I'm
+>
+>> still not imagining a significant advantage to snapshotting /boot.
+>>
+> /boot has to be snapshotted together with / to ensure coherency between
+> kernel, modules and userland. Only $prefix needs exclusion with grub.cfg
+> requiring special handling.
+>
+>>
+>>> The configuration of master GRUB could have a list of all
+>>> snapshots/distros/w/e (alternatively they could be listed at runtime)
+>>> and source a grub.cfg from this snapshot (either directly or after user
+>>> has chosen the submenu) setting some variable to indicate the path to
+>>> snapshot. This slave grub.cfg would contain only entries.
+>>>
+>>> Configuration like themes and timeouts would be set on master level.
+>>> In case of submenu it's possible to change resolution/theme/font and so
+>>> on but it seems like only waste of time.
+>>>
+>>> Init scripts will take care of creating rw clone of snapshot if necessa=
+rry.
+>>
+>> The user space tool that manages these snapshots, and whatever modificat=
+ions
+>> need to be made to make them bootable,
+> You need special init handling as you need ability to revert several
+> times to a given snapshot every time branching to a new series.
+>> should be able to give grub whatever
+>> it needs to boot these snapshots. If it's possible that grub, via a modu=
+le or
+>> grub.cfg, can dynamically adjust the menu to show available snapshots to=
+ boot
+>> from, without constantly modifying grub.cfg, I think that sounds much mo=
+re stable.
+>>
+> insmod regexp
+> for x in /debian/*; do
+>   if [ -f $x/boot/grub/grub.cfg ]; then
+>     submenu "Debian (snapshot at $x)" "$x" {
+>       configfile_extract $1/boot/grub/grub.cfg
+>     }
+> done
+
+As a follow up to your previous example. If we want the grub.cfg
+unmodfied from it's snapshot source, we need to dynamically set it's
+new subvolume to boot. I suppose a more complete config would
+therefore like this.
+
 insmod regexp
 for x in /debian/*; do
-  if [ -f $x/boot/grub/grub.cfg ]; then
-    submenu "Debian (snapshot at $x)" "$x" {
-      configfile_extract $1/boot/grub/grub.cfg
+    if [ -f $x/boot/grub/grub.cfg ]; then
+       submenu "Debian (snapshot at $x)" "$x" {
+       bootdir=3D"$1"
+       rootdir=3D"$1"
+       export bootdir
+       export rootdir
+       configfile_extract $1/boot/grub/grub.cfg
     }
 done
 
->=20
->>
->> In this scenario you don't care what the default volume is, and that's=
+Having a way to retain unmodfied copy of grub.cfg in snapshot is
+pretty important imho, not only because the snapshot could be
+read-only, but also we can diff with snapshots to track it's changes.
 
->> the way it should be as single btrfs may contain several distributions=
+And very thankful for the "$1" magic, it heals my headache of variable
+assignment per each (sub)menu entries.
 
->> but only one can own the default.
->=20
-> Yes, I'm strongly leaning toward the user alone should own the default
-> subvolume. Consider that the user can still change the default subvolum=
-e,
-> and this can't be taken away from them. If a distro uses it, and succes=
-sful
-> boot depends on the correct subvolume being set as default, the user ca=
-n
-> inadvertently break boot by changing the set-default. It doesn't sound =
-OK
-> to put the user in that situation.
+Regards,
+Michael
+
 >
-I don't see any usefullness in default subvolume for fstab-ed disks.
-Every fstab entry should contain explicit subvolume name, possibly
-derived from boot parameters. Default subvolume is mainly interesting
-for removable media.
-
->=20
-> Chris Murphy
+>>
+>>>
+>>> In this scenario you don't care what the default volume is, and that's
+>>> the way it should be as single btrfs may contain several distributions
+>>> but only one can own the default.
+>>
+>> Yes, I'm strongly leaning toward the user alone should own the default
+>> subvolume. Consider that the user can still change the default subvolume=
+,
+>> and this can't be taken away from them. If a distro uses it, and success=
+ful
+>> boot depends on the correct subvolume being set as default, the user can
+>> inadvertently break boot by changing the set-default. It doesn't sound O=
+K
+>> to put the user in that situation.
+>>
+> I don't see any usefullness in default subvolume for fstab-ed disks.
+> Every fstab entry should contain explicit subvolume name, possibly
+> derived from boot parameters. Default subvolume is mainly interesting
+> for removable media.
+>
+>>
+>> Chris Murphy
+>> _______________________________________________
+>> Grub-devel mailing list
+>> Grub-devel@gnu.org
+>> https://lists.gnu.org/mailman/listinfo/grub-devel
+>>
+>
+>
+>
 > _______________________________________________
 > Grub-devel mailing list
 > Grub-devel@gnu.org
 > https://lists.gnu.org/mailman/listinfo/grub-devel
->=20
-
-
-
---6He3fobg0jUQrg047briJ5hqmMAU6CGjP
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.15 (GNU/Linux)
-Comment: Using GnuPG with Icedove - http://www.enigmail.net/
-
-iF4EAREKAAYFAlK5KNAACgkQmBXlbbo5nOsSqAD/VMwIIkI7eRdjkle1QeUrGfpJ
-FP+HX2NxPExuYxS5ghkA/1jjOmLa4M7Zf3qU/W8rSVjub3fOeUrlXEt3kN6EGBB3
-=qUwl
------END PGP SIGNATURE-----
-
---6He3fobg0jUQrg047briJ5hqmMAU6CGjP--
+>
 
