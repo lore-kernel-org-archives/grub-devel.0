@@ -1,56 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VvUNU-0000zW-61
-	for mharc-grub-devel@gnu.org; Tue, 24 Dec 2013 10:58:40 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:35150)
+	id 1VvUoe-0003B5-BV
+	for mharc-grub-devel@gnu.org; Tue, 24 Dec 2013 11:26:44 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:40471)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VvUNN-0000yQ-2Z
-	for grub-devel@gnu.org; Tue, 24 Dec 2013 10:58:38 -0500
+	(envelope-from <phcoder@gmail.com>) id 1VvUoW-0003Ay-0B
+	for grub-devel@gnu.org; Tue, 24 Dec 2013 11:26:42 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VvUNI-0000hY-81
-	for grub-devel@gnu.org; Tue, 24 Dec 2013 10:58:33 -0500
-Received: from mail-ee0-x232.google.com ([2a00:1450:4013:c00::232]:35935)
+	(envelope-from <phcoder@gmail.com>) id 1VvUoP-0000Oz-74
+	for grub-devel@gnu.org; Tue, 24 Dec 2013 11:26:35 -0500
+Received: from mail-ee0-x230.google.com ([2a00:1450:4013:c00::230]:61955)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VvUNI-0000hQ-0J
-	for grub-devel@gnu.org; Tue, 24 Dec 2013 10:58:28 -0500
-Received: by mail-ee0-f50.google.com with SMTP id c41so2910042eek.23
-	for <grub-devel@gnu.org>; Tue, 24 Dec 2013 07:58:26 -0800 (PST)
+	(envelope-from <phcoder@gmail.com>) id 1VvUoP-0000OD-0A
+	for grub-devel@gnu.org; Tue, 24 Dec 2013 11:26:29 -0500
+Received: by mail-ee0-f48.google.com with SMTP id e49so2929441eek.35
+	for <grub-devel@gnu.org>; Tue, 24 Dec 2013 08:26:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=message-id:date:from:user-agent:mime-version:to:subject:references
 	:in-reply-to:content-type;
-	bh=bvzpTNwqG3fTYuEdO7j5Sy57WuKRN6sDCQNGx0azrB8=;
-	b=nT1KiTyitLQRxpY1+LJoFrhpprdZsFwWlLIeMjrQATjTPTHwUCHZmL1nqTfwyY3LX0
-	bRhlSwVeliel4NWkjf1ir2J8LcYynsHPbn8euP7j4+djBXHUW0U11BtrM3Quzds2jSf8
-	Jsq8wgGkIU6XXBommex7jNQU93Iaga6inhLGq8IusJm+YMjXrMposSPiaFOC/ekxuUcq
-	0BPhTtCyHTeLwuXHhsJR/PRD/zvHjHYCroMJfWOxpKGbiJ5O9Y87gskTYzG3mWIaIMFr
-	3GTNPYkWUXx+idYmpyQG/ZjewtnXV5vC+gagp8KtOHuHyKVn/MwH8TZSw2cZPHGDpQfH
-	7TYw==
-X-Received: by 10.14.108.6 with SMTP id p6mr27071606eeg.31.1387900706820;
-	Tue, 24 Dec 2013 07:58:26 -0800 (PST)
+	bh=2kQ9VZyFRXGx0D8IATBmKendNvVj0PdzSvqisUdHDeA=;
+	b=vY77fjpYa4HDP3I2wAJjzlFQak+Lm1HEMvfOyyUkmemgidrLkUfyLtuM607UDO4ISU
+	RUHr14z0sM3zX0mn/Yqk68lleHEymh5aT4BZvm1FpohRpsebKELBH33l7ypU9mgcX2kB
+	beaYIvhOusIlA3/BW7CuYj0r0qQPwYSbK4wxFqYr5iKHHGo2xLAEedU0MknmzXrW10xX
+	Yw6OHNbiIJecUgPzU8WZ428wbALZXVp1qmXo+0OCGpX9Ev0CsGUEPbDzoCSbOMewfQWx
+	2pJMMwYYT2MIA6C8+5WmY4HWp20OLBstpGnxt7/HesI+1WIuQTRgXwu61E63Uv+uNOXT
+	GZfw==
+X-Received: by 10.14.221.193 with SMTP id r41mr3133919eep.92.1387902388225;
+	Tue, 24 Dec 2013 08:26:28 -0800 (PST)
 Received: from [192.168.1.16] (85-188.196-178.cust.bluewin.ch.
 	[178.196.188.85]) by mx.google.com with ESMTPSA id
-	j46sm56063091eew.18.2013.12.24.07.58.25 for <grub-devel@gnu.org>
+	b41sm56269796eef.16.2013.12.24.08.26.26 for <grub-devel@gnu.org>
 	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Tue, 24 Dec 2013 07:58:25 -0800 (PST)
-Message-ID: <52B9AF20.8050805@gmail.com>
-Date: Tue, 24 Dec 2013 16:58:24 +0100
+	Tue, 24 Dec 2013 08:26:26 -0800 (PST)
+Message-ID: <52B9B5B1.7030101@gmail.com>
+Date: Tue, 24 Dec 2013 17:26:25 +0100
 From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
 	<phcoder@gmail.com>
 User-Agent: Mozilla/5.0 (X11; Linux x86_64;
 	rv:17.0) Gecko/20131103 Icedove/17.0.10
 MIME-Version: 1.0
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: rijndael.c warning (was Re: grub-2.02~beta1 happened)
-References: <52B2513C.7070104@gmail.com> <52B28781.2030503@gmail.com>
-	<52B2E8F0.2080402@gmail.com>
-	<CAJ0EP40T0GzM-GCzZ6ZHDOAuAi10vtty+2cP-Yhypd6C62Zbkg@mail.gmail.com>
-In-Reply-To: <CAJ0EP40T0GzM-GCzZ6ZHDOAuAi10vtty+2cP-Yhypd6C62Zbkg@mail.gmail.com>
+Subject: Re: [PATCH] fix timeout handling with GRUB_HIDDEN_TIMEOUT=0
+References: <1386437059-25559-1-git-send-email-arvidjaar@gmail.com>
+In-Reply-To: <1386437059-25559-1-git-send-email-arvidjaar@gmail.com>
 X-Enigmail-Version: 1.6
 Content-Type: multipart/signed; micalg=pgp-sha512;
 	protocol="application/pgp-signature";
-	boundary="fhQbFmhpEkLUsWsjbXUKfGD20bNf05clW"
+	boundary="fp0wMCJtOWKGivmI8q7uwKBv0CaIcM1kH"
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4013:c00::232
+X-Received-From: 2a00:1450:4013:c00::230
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -63,58 +61,110 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 24 Dec 2013 15:58:38 -0000
+X-List-Received-Date: Tue, 24 Dec 2013 16:26:42 -0000
 
 This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---fhQbFmhpEkLUsWsjbXUKfGD20bNf05clW
+--fp0wMCJtOWKGivmI8q7uwKBv0CaIcM1kH
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-On 23.12.2013 23:25, Mike Gilbert wrote:
-> On Thu, Dec 19, 2013 at 7:39 AM, Vladimir '=CF=86-coder/phcoder' Serbin=
-enko
-> <phcoder@gmail.com> wrote:
->> On 19.12.2013 06:43, Bruce Dubbs wrote:
->>> Vladimir '=CF=86-coder/phcoder' Serbinenko wrote:
->>>> Hello, all. I've just uploaded 2.02~beta1. This also means that we'r=
-e
->>>> now in freeze. I'm willing to consider exceptions on case-by-case ba=
-sis
->>>> but it would be exceptions. The major points to do before release:
->>>> - ARM64 loader.
->>>> - Yeeloong 3A support needs some love.
->>>> - XEN would probably need config adjustments.
->>>> - XNU loader needs fixes.
->>>> - NEWS needs contents.
->>>> - Documentation.
->>>> - Loads and loads of testing and some bugfixes.
->>>
->>> There are a few warnings for rijndael.c with gcc 4.8.2.  A couple of
->>> them are pretty trivial.  Others probably should be turned off with
->>> -Wno-strict-aliasing.  Do you want a patch?
->>>
->> This file is managed by libgcrypt. Could you take issue with them? I'm=
+Committed, thanks
 
->> fine with backporting patches from libgcrypt but it's better not to ha=
-ve
->> own patches for libgcrypt (Debian fiasco, remember?)
+On 07.12.2013 18:24, Andrey Borzenkov wrote:
+>  util/grub.d/00_header.in | 58 +++++++++++++++++++++++++---------------=
+--------
+>  1 file changed, 30 insertions(+), 28 deletions(-)
 >=20
-> This has already been fixed upstream, and the change applies to grub's
-> copy of libgcrypt without any issues.
->=20
-> http://git.gnupg.org/cgi-bin/gitweb.cgi?p=3Dlibgcrypt.git;a=3Dcommit;h=3D=
-dfb4673da8ee52d95e0a62c9f49ca8599943f22e
->=20
-Done, thanks.
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->=20
+> diff --git a/util/grub.d/00_header.in b/util/grub.d/00_header.in
+> index d2e7252..0c82f23 100644
+> --- a/util/grub.d/00_header.in
+> +++ b/util/grub.d/00_header.in
+> @@ -282,48 +282,50 @@ fi
+> =20
+>  make_timeout ()
+>  {
+> -    if [ "x${1}${3}" !=3D "x" ] ; then
+> -	if [ "x${3}" !=3D "x" ] ; then
+> -	    timeout=3D"${2}"
+> -	    style=3D"${3}"
+> -	else
+> -	    # Handle the deprecated GRUB_HIDDEN_TIMEOUT scheme.
+> -	    timeout=3D"${1}"
+> -	    if [ "x${2}" !=3D "x0" ] ; then
+> -		grub_warn "$(gettext "Setting GRUB_TIMEOUT to a non-zero value when =
+GRUB_HIDDEN_TIMEOUT is set is no longer supported.")"
+> -	    fi
+> -	    if [ "x${GRUB_HIDDEN_TIMEOUT_QUIET}" =3D "xtrue" ] ; then
+> -		style=3D"hidden"
+> -	    else
+> -		style=3D"countdown"
+> -	    fi
+> +    if [ "x${3}" !=3D "x" ] ; then
+> +	timeout=3D"${2}"
+> +	style=3D"${3}"
+> +    elif [ "x${1}" !=3D "x" -a "x${1}" !=3D "x0" ] ; then
+> +	# Handle the deprecated GRUB_HIDDEN_TIMEOUT scheme.
+> +	timeout=3D"${1}"
+> +	if [ "x${2}" !=3D "x0" ] ; then
+> +	    grub_warn "$(gettext "Setting GRUB_TIMEOUT to a non-zero value wh=
+en GRUB_HIDDEN_TIMEOUT is set is no longer supported.")"
+>  	fi
+> -	if [ "x${style}" =3D "xcountdown" ] ; then
+> -	    verbose=3D" --verbose"
+> -	else
+> +	if [ "x${GRUB_HIDDEN_TIMEOUT_QUIET}" =3D "xtrue" ] ; then
+> +	    style=3D"hidden"
+>  	    verbose=3D
+> +	else
+> +	    style=3D"countdown"
+> +	    verbose=3D" --verbose"
+>  	fi
+> -	cat << EOF
+> +    else
+> +	# No hidden timeout, so treat as GRUB_TIMEOUT_STYLE=3Dmenu
+> +	timeout=3D"${2}"
+> +	style=3D"menu"
+> +    fi
+> +    cat << EOF
+>  if [ x\$feature_timeout_style =3D xy ] ; then
+>    set timeout_style=3D${style}
+>    set timeout=3D${timeout}
+>  EOF
+> -	if [ "x${style}" !=3D "xmenu" ] ; then
+> -	    cat << EOF
+> +    if [ "x${style}" =3D "xmenu" ] ; then
+> +	cat << EOF
+> +# Fallback normal timeout code in case the timeout_style feature is
+> +# unavailable.
+> +else
+> +  set timeout=3D${timeout}
+> +EOF
+> +    else
+> +	cat << EOF
+>  # Fallback hidden-timeout code in case the timeout_style feature is
+>  # unavailable.
+>  elif sleep${verbose} --interruptible ${timeout} ; then
+>    set timeout=3D0
+>  EOF
+> -	fi
+> -	cat << EOF
+> +    fi
+> +    cat << EOF
+>  fi
+>  EOF
+> -    else
+> -	cat << EOF
+> -set timeout=3D${2}
+> -EOF
+> -    fi
+>  }
+> =20
+>  if [ "x$GRUB_BUTTON_CMOS_ADDRESS" !=3D "x" ]; then
+> -- tg: (bb05e31..) u/fix-hidden-timeout (depends on: master)
 
 
 
---fhQbFmhpEkLUsWsjbXUKfGD20bNf05clW
+--fp0wMCJtOWKGivmI8q7uwKBv0CaIcM1kH
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="signature.asc"
@@ -123,10 +173,10 @@ Content-Disposition: attachment; filename="signature.asc"
 Version: GnuPG v1.4.15 (GNU/Linux)
 Comment: Using GnuPG with Icedove - http://www.enigmail.net/
 
-iF4EAREKAAYFAlK5ryAACgkQmBXlbbo5nOsDEQD+KpD7PrmGqq4fweMk9WYmd0Xi
-kfKJu/93OOwcumOoEo0A/3IEZwJ2GHJdLzwNkVoSPVdQbiw5aI7QC3HDnj5QqUBp
-=zGRq
+iF4EAREKAAYFAlK5tbEACgkQmBXlbbo5nOsn/wEAlwz2SkJrxW0q9MV/gHAKGhMV
+RnruWzPciLiLzAZbwRcA/3VsaUhFXgcZs35XhDdO/8k61fRlNltEGo5ofI8xjBKG
+=yoYs
 -----END PGP SIGNATURE-----
 
---fhQbFmhpEkLUsWsjbXUKfGD20bNf05clW--
+--fp0wMCJtOWKGivmI8q7uwKBv0CaIcM1kH--
 
