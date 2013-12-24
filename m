@@ -1,57 +1,56 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VvSa3-0004qE-EN
-	for mharc-grub-devel@gnu.org; Tue, 24 Dec 2013 09:03:31 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:37739)
+	id 1VvUNU-0000zW-61
+	for mharc-grub-devel@gnu.org; Tue, 24 Dec 2013 10:58:40 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:35150)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VvSZw-0004pJ-N1
-	for grub-devel@gnu.org; Tue, 24 Dec 2013 09:03:29 -0500
+	(envelope-from <phcoder@gmail.com>) id 1VvUNN-0000yQ-2Z
+	for grub-devel@gnu.org; Tue, 24 Dec 2013 10:58:38 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VvSZr-00079L-IJ
-	for grub-devel@gnu.org; Tue, 24 Dec 2013 09:03:24 -0500
-Received: from mail-ee0-x22b.google.com ([2a00:1450:4013:c00::22b]:43359)
+	(envelope-from <phcoder@gmail.com>) id 1VvUNI-0000hY-81
+	for grub-devel@gnu.org; Tue, 24 Dec 2013 10:58:33 -0500
+Received: from mail-ee0-x232.google.com ([2a00:1450:4013:c00::232]:35935)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VvSZr-00078h-AY
-	for grub-devel@gnu.org; Tue, 24 Dec 2013 09:03:19 -0500
-Received: by mail-ee0-f43.google.com with SMTP id c13so2914165eek.30
-	for <grub-devel@gnu.org>; Tue, 24 Dec 2013 06:03:18 -0800 (PST)
+	(envelope-from <phcoder@gmail.com>) id 1VvUNI-0000hQ-0J
+	for grub-devel@gnu.org; Tue, 24 Dec 2013 10:58:28 -0500
+Received: by mail-ee0-f50.google.com with SMTP id c41so2910042eek.23
+	for <grub-devel@gnu.org>; Tue, 24 Dec 2013 07:58:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=message-id:date:from:user-agent:mime-version:to:subject:references
 	:in-reply-to:content-type;
-	bh=F0ezhhWdZZEN/ZoI823za9P8AYVeWdRXC0tdGw95yhU=;
-	b=HUqmh9Gxv97BJ18Fhd3rOlb+MAIoHoqZd50tuTClhReGCBZr5dTjNVzSrbft1LaYtv
-	zfYcXbGGgY3EYnQwq539kbuYPUG/4FTxh/pVL2jEZY5f8grR17kfPLEmgob1ipTHBfio
-	53K0fR8wLzpBRM7lV7y8FCwWYDuMZUR8L405Me+2bfjHtP8ffK7EqsWfmla7mfS5rHbB
-	0hfDSc6M6T9YipHsPPwxNUMXs+52ywEQqHdnHwuq7+Leg0lSmUwVZpsxc1fYvJTMQ4Ul
-	evm3w3abmLZGwiGxJD3YNzr5hMb2eM+F6KxRxqVog0hAOVMD85ETLojo0pF1ejhAW6xM
-	ddoA==
-X-Received: by 10.15.49.193 with SMTP id j41mr27805395eew.10.1387893798231;
-	Tue, 24 Dec 2013 06:03:18 -0800 (PST)
+	bh=bvzpTNwqG3fTYuEdO7j5Sy57WuKRN6sDCQNGx0azrB8=;
+	b=nT1KiTyitLQRxpY1+LJoFrhpprdZsFwWlLIeMjrQATjTPTHwUCHZmL1nqTfwyY3LX0
+	bRhlSwVeliel4NWkjf1ir2J8LcYynsHPbn8euP7j4+djBXHUW0U11BtrM3Quzds2jSf8
+	Jsq8wgGkIU6XXBommex7jNQU93Iaga6inhLGq8IusJm+YMjXrMposSPiaFOC/ekxuUcq
+	0BPhTtCyHTeLwuXHhsJR/PRD/zvHjHYCroMJfWOxpKGbiJ5O9Y87gskTYzG3mWIaIMFr
+	3GTNPYkWUXx+idYmpyQG/ZjewtnXV5vC+gagp8KtOHuHyKVn/MwH8TZSw2cZPHGDpQfH
+	7TYw==
+X-Received: by 10.14.108.6 with SMTP id p6mr27071606eeg.31.1387900706820;
+	Tue, 24 Dec 2013 07:58:26 -0800 (PST)
 Received: from [192.168.1.16] (85-188.196-178.cust.bluewin.ch.
-	[178.196.188.85])
-	by mx.google.com with ESMTPSA id h48sm55275877eev.3.2013.12.24.06.03.16
-	for <grub-devel@gnu.org>
+	[178.196.188.85]) by mx.google.com with ESMTPSA id
+	j46sm56063091eew.18.2013.12.24.07.58.25 for <grub-devel@gnu.org>
 	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Tue, 24 Dec 2013 06:03:16 -0800 (PST)
-Message-ID: <52B99423.6030606@gmail.com>
-Date: Tue, 24 Dec 2013 15:03:15 +0100
+	Tue, 24 Dec 2013 07:58:25 -0800 (PST)
+Message-ID: <52B9AF20.8050805@gmail.com>
+Date: Tue, 24 Dec 2013 16:58:24 +0100
 From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
 	<phcoder@gmail.com>
 User-Agent: Mozilla/5.0 (X11; Linux x86_64;
 	rv:17.0) Gecko/20131103 Icedove/17.0.10
 MIME-Version: 1.0
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: "Decompressor is too big" building i386-pc image on Cygwin
-References: <CAA91j0Vot==0Sn9oiLWX7MHDKn28T5uOfVSK7t1iQHy+m247Zw@mail.gmail.com>
-	<52B841F3.6030802@gmail.com>
-	<CAA91j0UFojhL-thy6bKsG+-bNCWzYJ-VqstiSkjsj09TLfofXw@mail.gmail.com>
-In-Reply-To: <CAA91j0UFojhL-thy6bKsG+-bNCWzYJ-VqstiSkjsj09TLfofXw@mail.gmail.com>
+Subject: Re: rijndael.c warning (was Re: grub-2.02~beta1 happened)
+References: <52B2513C.7070104@gmail.com> <52B28781.2030503@gmail.com>
+	<52B2E8F0.2080402@gmail.com>
+	<CAJ0EP40T0GzM-GCzZ6ZHDOAuAi10vtty+2cP-Yhypd6C62Zbkg@mail.gmail.com>
+In-Reply-To: <CAJ0EP40T0GzM-GCzZ6ZHDOAuAi10vtty+2cP-Yhypd6C62Zbkg@mail.gmail.com>
 X-Enigmail-Version: 1.6
 Content-Type: multipart/signed; micalg=pgp-sha512;
 	protocol="application/pgp-signature";
-	boundary="pCOKXqnPpB8dwEO4nnaqFd623o00cn7p4"
+	boundary="fhQbFmhpEkLUsWsjbXUKfGD20bNf05clW"
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4013:c00::22b
+X-Received-From: 2a00:1450:4013:c00::232
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -64,50 +63,49 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 24 Dec 2013 14:03:29 -0000
+X-List-Received-Date: Tue, 24 Dec 2013 15:58:38 -0000
 
 This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---pCOKXqnPpB8dwEO4nnaqFd623o00cn7p4
+--fhQbFmhpEkLUsWsjbXUKfGD20bNf05clW
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-On 24.12.2013 08:38, Andrey Borzenkov wrote:
-> On Mon, Dec 23, 2013 at 6:00 PM, Vladimir '=CF=86-coder/phcoder' Serbin=
+On 23.12.2013 23:25, Mike Gilbert wrote:
+> On Thu, Dec 19, 2013 at 7:39 AM, Vladimir '=CF=86-coder/phcoder' Serbin=
 enko
 > <phcoder@gmail.com> wrote:
->> On 23.12.2013 13:42, Andrey Borzenkov wrote:
->>> bor@server ~/grub-2.02~beta1
->>> $ ./grub-mkimage -d grub-core -O i386-pc -o grub.img
->>> ./grub-mkimage: error: Decompressor is too big.
+>> On 19.12.2013 06:43, Bruce Dubbs wrote:
+>>> Vladimir '=CF=86-coder/phcoder' Serbinenko wrote:
+>>>> Hello, all. I've just uploaded 2.02~beta1. This also means that we'r=
+e
+>>>> now in freeze. I'm willing to consider exceptions on case-by-case ba=
+sis
+>>>> but it would be exceptions. The major points to do before release:
+>>>> - ARM64 loader.
+>>>> - Yeeloong 3A support needs some love.
+>>>> - XEN would probably need config adjustments.
+>>>> - XNU loader needs fixes.
+>>>> - NEWS needs contents.
+>>>> - Documentation.
+>>>> - Loads and loads of testing and some bugfixes.
 >>>
->>> bor@server ~/grub-2.02~beta1
->>> $ ls -l grub-core/*_decompress.img
->>> -rwxr-xr-x 1 bor None 3604 Dec 23 15:53 grub-core/lzma_decompress.img=
+>>> There are a few warnings for rijndael.c with gcc 4.8.2.  A couple of
+>>> them are pretty trivial.  Others probably should be turned off with
+>>> -Wno-strict-aliasing.  Do you want a patch?
+>>>
+>> This file is managed by libgcrypt. Could you take issue with them? I'm=
 
->>>
->>> bor@server ~/grub-2.02~beta1
->>> $
->>>
->>> Well, 3604 is indeed more than size it checks (0x9000 - 0x8200 =3D=3D=
-
->>> 3584). As I definitely can use beta1 on Linux for the same platform,
->>> it looks like Cygwin related?
->>>
->>
->> It has a .rdata section with following contents:
->> Contents of section .rdata:
->>  9000 4743433a 2028474e 55292034 2e382e32  GCC: (GNU) 4.8.2
->>  9010 00000000
->> We'll need to find an option to inhibit this
+>> fine with backporting patches from libgcrypt but it's better not to ha=
+ve
+>> own patches for libgcrypt (Debian fiasco, remember?)
 >=20
-> Adding -Qn to TARGET_CFLAGS fixes it.
+> This has already been fixed upstream, and the change applies to grub's
+> copy of libgcrypt without any issues.
 >=20
-Done
-> Small downside is, compiler used to generate files is no more present
-> in *.image and *.modules. May be we could stuff it in modinfo.sh to
-> facilitate debugging.
+> http://git.gnupg.org/cgi-bin/gitweb.cgi?p=3Dlibgcrypt.git;a=3Dcommit;h=3D=
+dfb4673da8ee52d95e0a62c9f49ca8599943f22e
 >=20
-Done
+Done, thanks.
 > _______________________________________________
 > Grub-devel mailing list
 > Grub-devel@gnu.org
@@ -116,7 +114,7 @@ Done
 
 
 
---pCOKXqnPpB8dwEO4nnaqFd623o00cn7p4
+--fhQbFmhpEkLUsWsjbXUKfGD20bNf05clW
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="signature.asc"
@@ -125,10 +123,10 @@ Content-Disposition: attachment; filename="signature.asc"
 Version: GnuPG v1.4.15 (GNU/Linux)
 Comment: Using GnuPG with Icedove - http://www.enigmail.net/
 
-iF4EAREKAAYFAlK5lCMACgkQmBXlbbo5nOsIDgD/WEY8RJCpCNI2LSg3tsdzJ9/L
-FHCwcrkwI6Pt0hIGU2wA/jzjLJXVaHSBZ9dUUs0/LdDc1J9uRSvwkrTdfjGcsTUN
-=cXoz
+iF4EAREKAAYFAlK5ryAACgkQmBXlbbo5nOsDEQD+KpD7PrmGqq4fweMk9WYmd0Xi
+kfKJu/93OOwcumOoEo0A/3IEZwJ2GHJdLzwNkVoSPVdQbiw5aI7QC3HDnj5QqUBp
+=zGRq
 -----END PGP SIGNATURE-----
 
---pCOKXqnPpB8dwEO4nnaqFd623o00cn7p4--
+--fhQbFmhpEkLUsWsjbXUKfGD20bNf05clW--
 
