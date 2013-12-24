@@ -1,46 +1,31 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VvIwz-0001aW-KH
-	for mharc-grub-devel@gnu.org; Mon, 23 Dec 2013 22:46:33 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:50230)
+	id 1VvJ8J-0003rW-QY
+	for mharc-grub-devel@gnu.org; Mon, 23 Dec 2013 22:58:15 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:54010)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VvIwq-0001aM-6F
-	for grub-devel@gnu.org; Mon, 23 Dec 2013 22:46:32 -0500
+	(envelope-from <lists@colorremedies.com>) id 1VvJ8A-0003qx-Jb
+	for grub-devel@gnu.org; Mon, 23 Dec 2013 22:58:13 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VvIwh-0004s1-LN
-	for grub-devel@gnu.org; Mon, 23 Dec 2013 22:46:24 -0500
-Received: from mail-ee0-x235.google.com ([2a00:1450:4013:c00::235]:42503)
+	(envelope-from <lists@colorremedies.com>) id 1VvJ83-0001Au-A0
+	for grub-devel@gnu.org; Mon, 23 Dec 2013 22:58:06 -0500
+Received: from [50.115.112.57] (port=53687 helo=slmp-550-94.slc.westdc.net)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VvIwh-0004rb-Dd
-	for grub-devel@gnu.org; Mon, 23 Dec 2013 22:46:15 -0500
-Received: by mail-ee0-f53.google.com with SMTP id b57so2648429eek.40
-	for <grub-devel@gnu.org>; Mon, 23 Dec 2013 19:46:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type;
-	bh=ExQ6o2TtdKU/8OYd19CR7UMvclgoAMQp/k9OAY2lb6Y=;
-	b=Rk72q0rZKvmw8Jf/v71i8xRKT2JWyYNV/w1X3Jyt2iZGYGz9hwixCmvbcrWYqxp9U+
-	SK8iZbYoU5edor+379zWx0ttKEWrsqhk7yi3ncUibMIjPG/GEda+K5BEPGoJ5+baBtYv
-	RrHEF6RCzrlDuv40qerBDkDdVN++k0sjaNSCqyZMOEGS1Xs0zL3WT8BTS+hyIQjc9mJm
-	pEvp6cL4AX++UTkmdqC94jJKjFCSbyGdTC8WpKtpO26gC6R6PZabGZpltByarSK/NCbB
-	rvu0wayd62CUDx+vh/ooiUaa8bgSFrqKkeqxA97Z/bpnw0x/YSzsRSwAYBilE8sp1AR1
-	WkaA==
-X-Received: by 10.15.22.137 with SMTP id f9mr24284925eeu.30.1387856774311;
-	Mon, 23 Dec 2013 19:46:14 -0800 (PST)
-Received: from [192.168.1.16] (85-188.196-178.cust.bluewin.ch.
-	[178.196.188.85])
-	by mx.google.com with ESMTPSA id v1sm51151836eef.9.2013.12.23.19.46.13
-	for <grub-devel@gnu.org>
-	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Mon, 23 Dec 2013 19:46:13 -0800 (PST)
-Message-ID: <52B90384.5060907@gmail.com>
-Date: Tue, 24 Dec 2013 04:46:12 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:17.0) Gecko/20131103 Icedove/17.0.10
-MIME-Version: 1.0
-To: grub-devel@gnu.org
+	(envelope-from <lists@colorremedies.com>) id 1VvJ83-0001AY-3q
+	for grub-devel@gnu.org; Mon, 23 Dec 2013 22:57:59 -0500
+Received: from c-50-183-15-223.hsd1.co.comcast.net ([50.183.15.223]:51397
+	helo=ming.hsd1.co.comcast.net)
+	by slmp-550-94.slc.westdc.net with esmtpsa (TLSv1:AES128-SHA:128)
+	(Exim 4.82) (envelope-from <lists@colorremedies.com>)
+	id 1VvJ80-000u2g-Sr
+	for grub-devel@gnu.org; Mon, 23 Dec 2013 20:57:57 -0700
+Content-Type: text/plain; charset=utf-8
+Mime-Version: 1.0 (Mac OS X Mail 6.6 \(1510\))
 Subject: Re: booting btrfs
+From: Chris Murphy <lists@colorremedies.com>
+In-Reply-To: <52B90384.5060907@gmail.com>
+Date: Mon, 23 Dec 2013 20:57:55 -0700
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <9BA99E1B-6F68-48B4-B3E0-E17EF1585DEA@colorremedies.com>
 References: <0C284942-C2D0-4520-93B1-3982E6AA38DF@colorremedies.com>
 	<525AF8CD.7050100@gmail.com>
 	<F443F299-87EC-4862-8662-A95989134A67@colorremedies.com>
@@ -61,14 +46,22 @@ References: <0C284942-C2D0-4520-93B1-3982E6AA38DF@colorremedies.com>
 	<946948C6-BC06-4E4E-A22A-DF6EF86802DE@colorremedies.com>
 	<CAOx4COVrGuoy2eNWqzMDUMPcjehD2NwUp3p_nhnaHDfECG5cYg@mail.gmail.com>
 	<2FA74EFF-1716-4BDA-A8CA-4C63B0682325@colorremedies.com>
-In-Reply-To: <2FA74EFF-1716-4BDA-A8CA-4C63B0682325@colorremedies.com>
-X-Enigmail-Version: 1.6
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="ooCTvdENUMAQR3egDStED7UAafrSbK01x"
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:4013:c00::235
+	<52B90384.5060907@gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+X-Mailer: Apple Mail (2.1510)
+X-AntiAbuse: This header was added to track abuse,
+	please include it with any abuse report
+X-AntiAbuse: Primary Hostname - slmp-550-94.slc.westdc.net
+X-AntiAbuse: Original Domain - gnu.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - colorremedies.com
+X-Get-Message-Sender-Via: slmp-550-94.slc.westdc.net: authenticated_id:
+	whatever@colorremedies.com
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6.x
+X-Received-From: 50.115.112.57
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -81,35 +74,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 24 Dec 2013 03:46:32 -0000
-
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---ooCTvdENUMAQR3egDStED7UAafrSbK01x
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-
-On 24.12.2013 04:43, Chris Murphy wrote:
-> Another thing to note is that there are UEFI computers shipping that do=
-n't have USB initialized by the firmware by default at boot time. So the =
-user couldn't use this menu on such systems - which some have suggested w=
-ill become increasingly common. This implies a snapshot tool that provide=
-s the UI to choose snapshots prior to rebooting into that snapshot.
-You just have to use GRUB own USB drivers on those systems.
+X-List-Received-Date: Tue, 24 Dec 2013 03:58:13 -0000
 
 
---ooCTvdENUMAQR3egDStED7UAafrSbK01x
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+On Dec 23, 2013, at 8:46 PM, Vladimir '=CF=86-coder/phcoder' Serbinenko =
+<phcoder@gmail.com> wrote:
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.15 (GNU/Linux)
-Comment: Using GnuPG with Icedove - http://www.enigmail.net/
+> On 24.12.2013 04:43, Chris Murphy wrote:
+>> Another thing to note is that there are UEFI computers shipping that =
+don't have USB initialized by the firmware by default at boot time. So =
+the user couldn't use this menu on such systems - which some have =
+suggested will become increasingly common. This implies a snapshot tool =
+that provides the UI to choose snapshots prior to rebooting into that =
+snapshot.
+> You just have to use GRUB own USB drivers on those systems.
 
-iF4EAREKAAYFAlK5A4QACgkQmBXlbbo5nOsJJwEAgTatB/cAckmzmx23aHBkP3/D
-bskTaoKI0l1nEajSopwA/i165Qvgee4BZr/bD2tDiBSyEosP6FkkK8eHOaBjf0wL
-=+aNS
------END PGP SIGNATURE-----
+Good to know. Thanks.
 
---ooCTvdENUMAQR3egDStED7UAafrSbK01x--
+
+Chris Murphy=
 
