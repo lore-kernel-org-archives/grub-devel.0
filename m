@@ -1,54 +1,45 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VvnOi-0007Vj-EA
-	for mharc-grub-devel@gnu.org; Wed, 25 Dec 2013 07:17:12 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:39320)
+	id 1VvtAc-0003qy-7v
+	for mharc-grub-devel@gnu.org; Wed, 25 Dec 2013 13:27:02 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:52709)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VvnOb-0007VT-3o
-	for grub-devel@gnu.org; Wed, 25 Dec 2013 07:17:10 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1VvtAR-0003pB-FW
+	for grub-devel@gnu.org; Wed, 25 Dec 2013 13:26:59 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VvnOV-0007uT-OR
-	for grub-devel@gnu.org; Wed, 25 Dec 2013 07:17:05 -0500
-Received: from mail-ee0-x232.google.com ([2a00:1450:4013:c00::232]:59323)
+	(envelope-from <arvidjaar@gmail.com>) id 1VvtAJ-00018u-2D
+	for grub-devel@gnu.org; Wed, 25 Dec 2013 13:26:51 -0500
+Received: from mail-lb0-x22b.google.com ([2a00:1450:4010:c04::22b]:51844)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VvnOV-0007uI-Gc
-	for grub-devel@gnu.org; Wed, 25 Dec 2013 07:16:59 -0500
-Received: by mail-ee0-f50.google.com with SMTP id c41so3231568eek.23
-	for <grub-devel@gnu.org>; Wed, 25 Dec 2013 04:16:58 -0800 (PST)
+	(envelope-from <arvidjaar@gmail.com>) id 1VvtAI-00018h-Qk
+	for grub-devel@gnu.org; Wed, 25 Dec 2013 13:26:42 -0500
+Received: by mail-lb0-f171.google.com with SMTP id w7so3326585lbi.2
+	for <grub-devel@gnu.org>; Wed, 25 Dec 2013 10:26:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type;
-	bh=5IVb6OVtoTlLornJADf66OQvz59YeCcIibLKWHycoKc=;
-	b=JNX05VSM/SJoqwdESX70Sw1bAaq1YtFY1YBFVQRlrcyWQClTlk5M0xioYKbJ75S4wm
-	5UpAmaVCirZOE198ua19qZr6UqBwZr1yacAgrTnuZ01rtfZTKen1v+uijCTvDSJgIy/w
-	SrOknlc8FfYdCq7U9u8nINvyTvzjTspqCXdnZoPmCwQAcei+cMx6TUtH6fdUHU5O+dfh
-	5iJBK+Nh9K4MZU2wPEao9SuPrp+jGy+A75siEIvp0yWv5nW+/T8vmr+7RylfAvIu01zI
-	ZZ8yUrjSDg/eNQtRpARjRuMP2Qtna1MQhNw7hEHgRJBEJkA9Xwt1V/FqMTglkmoi5n1+
-	7Reg==
-X-Received: by 10.14.251.132 with SMTP id b4mr2603222ees.78.1387973818066;
-	Wed, 25 Dec 2013 04:16:58 -0800 (PST)
-Received: from [192.168.1.16] (85-188.196-178.cust.bluewin.ch.
-	[178.196.188.85]) by mx.google.com with ESMTPSA id
-	o47sm63453380eem.21.2013.12.25.04.16.56 for <grub-devel@gnu.org>
-	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Wed, 25 Dec 2013 04:16:56 -0800 (PST)
-Message-ID: <52BACCB2.3020507@gmail.com>
-Date: Wed, 25 Dec 2013 13:16:50 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:17.0) Gecko/20131103 Icedove/17.0.10
-MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: grub tools and Windows UAC
-References: <CAA91j0VpJmP-=NiMoH0gDbSTmpBr=_+S9hMDvBy-2WjwMJyUzA@mail.gmail.com>
-In-Reply-To: <CAA91j0VpJmP-=NiMoH0gDbSTmpBr=_+S9hMDvBy-2WjwMJyUzA@mail.gmail.com>
-X-Enigmail-Version: 1.6
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="vtb7OvQs1TO2okKSx5Pw6DB18UlB6P99l"
+	h=from:to:subject:date:message-id;
+	bh=NSE5BAqK4Xl3f5y86FgbL8RFOzztpjxNp58nff97tsM=;
+	b=W3PZODpNjFnThJgHLZrEYZo5nhyHufnj3roCIZInca1D6NpSxHI2GofV6pMovL1wmd
+	8qqBtWGcrvVteh+LGwt//Jsn2Ms9mC5dKe/ep31sxYxXSv6x71osbej9ykuUU0PsTL/r
+	8zrG+vIvzyWDvx4sOUnk01F/AZ3BrhugVDXDJbDyYg3rhhn2KFC+ohw00b8fSJSQcMDc
+	Eaw6QPJnnRK5gaPeyk/w+wAtUhlhe/r7u4vyucFZIWfNlQr4Wo+qj1P5Myv4V3e3oX8d
+	RJs1q3YK103qDgbyQJwDw1vElxv5Yn15ezFQUUCLCaWFUrjp4Sc4GyyJBzyis8Cvl4gm
+	krGg==
+X-Received: by 10.112.17.39 with SMTP id l7mr1436691lbd.51.1387996001163;
+	Wed, 25 Dec 2013 10:26:41 -0800 (PST)
+Received: from localhost.localdomain (ppp91-76-134-134.pppoe.mtu-net.ru.
+	[91.76.134.134])
+	by mx.google.com with ESMTPSA id bl6sm16875627lbb.5.2013.12.25.10.26.40
+	for <grub-devel@gnu.org>
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Wed, 25 Dec 2013 10:26:40 -0800 (PST)
+From: Andrey Borzenkov <arvidjaar@gmail.com>
+To: grub-devel@gnu.org
+Subject: [PATCH] fix EFI detection on Windows
+Date: Wed, 25 Dec 2013 22:26:35 +0400
+Message-Id: <1387995995-3948-1-git-send-email-arvidjaar@gmail.com>
+X-Mailer: git-send-email 1.8.4
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4013:c00::232
+X-Received-From: 2a00:1450:4010:c04::22b
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -61,46 +52,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 25 Dec 2013 12:17:10 -0000
+X-List-Received-Date: Wed, 25 Dec 2013 18:27:00 -0000
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---vtb7OvQs1TO2okKSx5Pw6DB18UlB6P99l
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+We are on legacy BIOS if GetFirmwareEnvironmentVariable fails (returns
+zero) *and* extended error information is ERROR_INVALID_FUNCTION.
 
-On 25.12.2013 12:11, Andrey Borzenkov wrote:
-> If UAC is enabled, running grub-install (and probably others too - did
-> not try) will request privilege elevation; but then process is
-> re-launched in separate window and disappears after it is finished.
-> This makes even reading help impossible.
-I think that the cause of it is get_default_platform which uses
-get_efi_variable to check for EFI. Perhaps we should check privileges
-and assume BIOS if get_default_platform is run just for the help.
->=20
-> May be grub should check for privilege elevation status and refuse to
-> run if it is not sufficient.
->=20
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->=20
+Cf. http://msdn.microsoft.com/en-us/library/windows/desktop/ms724325%28v=vs.85%29.aspx
 
+---
+ grub-core/osdep/windows/platform.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-
---vtb7OvQs1TO2okKSx5Pw6DB18UlB6P99l
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.15 (GNU/Linux)
-Comment: Using GnuPG with Icedove - http://www.enigmail.net/
-
-iF4EAREKAAYFAlK6zLcACgkQmBXlbbo5nOvxMgD/eZ/cG/K7qV1sKLJWx38MPggi
-b2uEhbN9YPPCHL11mhcBAJD1QOyuYgf0MJi5nQBeajfgKgiAtA3qgQblldY9BsJW
-=6gVn
------END PGP SIGNATURE-----
-
---vtb7OvQs1TO2okKSx5Pw6DB18UlB6P99l--
+diff --git a/grub-core/osdep/windows/platform.c b/grub-core/osdep/windows/platform.c
+index f2b9d71..d217efe 100644
+--- a/grub-core/osdep/windows/platform.c
++++ b/grub-core/osdep/windows/platform.c
+@@ -100,7 +100,7 @@ get_platform (void)
+ 
+   if (!func_GetFirmwareEnvironmentVariableW (L"BootOrder", GRUB_EFI_GLOBAL_VARIABLE_GUID_WINDOWS_STR,
+ 					     buffer, sizeof (buffer))
+-      && GetLastError () != ERROR_INVALID_FUNCTION)
++      && GetLastError () == ERROR_INVALID_FUNCTION)
+     {
+       platform = PLAT_BIOS;
+       return;
+-- 
+tg: (e8f0782..) u/windows-efi-detection (depends on: master)
 
