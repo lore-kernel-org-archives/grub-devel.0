@@ -1,45 +1,44 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VwqfY-0004JM-2l
-	for mharc-grub-devel@gnu.org; Sat, 28 Dec 2013 04:58:56 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:51348)
+	id 1VwslS-0001j0-V7
+	for mharc-grub-devel@gnu.org; Sat, 28 Dec 2013 07:13:10 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:38322)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1VwqfN-0004IS-K5
-	for grub-devel@gnu.org; Sat, 28 Dec 2013 04:58:53 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1VwslJ-0001hq-1H
+	for grub-devel@gnu.org; Sat, 28 Dec 2013 07:13:09 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1VwqfF-0003S2-7i
-	for grub-devel@gnu.org; Sat, 28 Dec 2013 04:58:45 -0500
-Received: from mail-la0-x235.google.com ([2a00:1450:4010:c03::235]:38785)
+	(envelope-from <arvidjaar@gmail.com>) id 1VwslA-00030L-KF
+	for grub-devel@gnu.org; Sat, 28 Dec 2013 07:13:00 -0500
+Received: from mail-lb0-x231.google.com ([2a00:1450:4010:c04::231]:34191)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1VwqfE-0003Ru-W7
-	for grub-devel@gnu.org; Sat, 28 Dec 2013 04:58:37 -0500
-Received: by mail-la0-f53.google.com with SMTP id mc6so4619887lab.40
-	for <grub-devel@gnu.org>; Sat, 28 Dec 2013 01:58:35 -0800 (PST)
+	(envelope-from <arvidjaar@gmail.com>) id 1VwslA-00030G-CL
+	for grub-devel@gnu.org; Sat, 28 Dec 2013 07:12:52 -0500
+Received: by mail-lb0-f177.google.com with SMTP id q8so4611736lbi.8
+	for <grub-devel@gnu.org>; Sat, 28 Dec 2013 04:12:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=from:to:subject:date:message-id;
-	bh=78HoDuU3AROr0EhQ7vatnkuB6Ps6vkPDgivPJUDAWcE=;
-	b=Il2iQ0Ae83hw/7phjaGUR54tXu4dkzLz6RZJ36h9KFndbB1xT6rYcHlGPYM8cBDj58
-	CtJRPNyDU7a+aI3bg/E8thQvBaHVILEJQJKt++pyiUXpAN+yrTYTlfg2wvaBdWBaLgql
-	j3n3fsO0Po+AER4nTcxbhkOoE3GcVm7oAfkoU5/2QNWFflSACNvlM0jAk6LabeWI4zYq
-	L9UW9s3YIjpJkL0RL8CCgXOKr7//BUo3fWHKAd6EJSLxGLVOyF4OVYA2clO75L62n6E2
-	h6tMRYWNPoLg7j4ov/uN+ynvBtMf1vsMlqJA5oVtfer8kzlXH5uoOeiKI4lup3wggoga
-	CldA==
-X-Received: by 10.152.197.67 with SMTP id is3mr5208789lac.61.1388224715825;
-	Sat, 28 Dec 2013 01:58:35 -0800 (PST)
+	bh=Vqaxwk+OD+8+So74/4/ZdKTV17KRF9AMJk6Jy74h9xc=;
+	b=tBbmWEQrkQeDkJIy1Vp9vMEzwcyDbBZJ1jR5ibsgtYCQ7SMZO1zfbku0nxhlR5/dKM
+	R9HoisEvOeZfqrH+vU9QZNaHhRxkIOMKghxxdHZxjrCeMwxlE0fd0hQ1h609Q3b/GPRE
+	gDV46EOxAeuBy2BmT8OYzWCjsVE/yb8ZcfKkNeUwEnbumC4Y2ZGj8xH+xV1fovIS7aID
+	Gf5ri0UhxnSxfk9MddiDDPbZE9JRu41zAvPGjvJpoabgm1syirlBY5+efOh4AGrizQPq
+	PU6bAsF0ymUn5oh14IrqtNg3XF8QYlRMlr4uWVmgzMP2/pys8Qju1pS4QDa2NhrN66SK
+	Vnlg==
+X-Received: by 10.112.218.74 with SMTP id pe10mr21438988lbc.19.1388232771154; 
+	Sat, 28 Dec 2013 04:12:51 -0800 (PST)
 Received: from localhost.localdomain (ppp91-76-134-134.pppoe.mtu-net.ru.
-	[91.76.134.134])
-	by mx.google.com with ESMTPSA id tc8sm23000047lbb.9.2013.12.28.01.58.34
-	for <grub-devel@gnu.org>
+	[91.76.134.134]) by mx.google.com with ESMTPSA id
+	di11sm29798496lac.0.2013.12.28.04.12.50 for <grub-devel@gnu.org>
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Sat, 28 Dec 2013 01:58:35 -0800 (PST)
+	Sat, 28 Dec 2013 04:12:50 -0800 (PST)
 From: Andrey Borzenkov <arvidjaar@gmail.com>
 To: grub-devel@gnu.org
-Subject: [PATCH] fix removal of {cpu,machine} links on mingw/msys
-Date: Sat, 28 Dec 2013 13:58:31 +0400
-Message-Id: <1388224711-10010-1-git-send-email-arvidjaar@gmail.com>
+Subject: [PATCH] rename FILE to avoid conflict with stdio on mingw
+Date: Sat, 28 Dec 2013 16:12:46 +0400
+Message-Id: <1388232766-23712-1-git-send-email-arvidjaar@gmail.com>
 X-Mailer: git-send-email 1.8.4
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4010:c03::235
+X-Received-From: 2a00:1450:4010:c04::231
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -52,42 +51,64 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 28 Dec 2013 09:58:54 -0000
+X-List-Received-Date: Sat, 28 Dec 2013 12:13:09 -0000
 
-At least on Windows 2003 using "ln -s dir1 dir2" in msys shell succeeds,
-but results in what looks like hard link. Subsequent "rm -f dir2" (e.g.
-during second config.status invocation) fails. Check that we also can
-remove link to directory.
+On mingw libintl.h includes stdio.h which causes error due to redefinition of
+FILE. Reimplement without enum to make it less likely to conflict with system
+headers.
 
-Make it more clear in message that we are checking "ln -s".
+grub-core/commands/macbless.c:40:11: error: 'FILE' redeclared as different kind
+of symbol
+   { NONE, FILE, DIR } found;
+           ^
+In file included from c:\mingw\include\libintl.h:314:0,
+                 from ./include/grub/i18n.h:33,
+                 from ./include/grub/misc.h:27,
+                 from ./include/grub/list.h:25,
+                 from ./include/grub/command.h:24,
+                 from grub-core/commands/macbless.c:20:
+c:\mingw\include\stdio.h:145:3: note: previous declaration of 'FILE' was here
+ } FILE;
+   ^
 
 ---
- acinclude.m4 | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ grub-core/commands/macbless.c | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/acinclude.m4 b/acinclude.m4
-index 32d5477..b2bb88d 100644
---- a/acinclude.m4
-+++ b/acinclude.m4
-@@ -418,15 +418,15 @@ else
- [fi]
- ])
+diff --git a/grub-core/commands/macbless.c b/grub-core/commands/macbless.c
+index c521083..3f96a7e 100644
+--- a/grub-core/commands/macbless.c
++++ b/grub-core/commands/macbless.c
+@@ -36,8 +36,8 @@ struct find_node_context
+ {
+   grub_uint64_t inode_found;
+   char *dirname;
+-  enum
+-  { NONE, FILE, DIR } found;
++  int found;
++  int is_dir;
+ };
  
--dnl Check if ln can handle directories properly (mingw).
-+dnl Check if ln -s can handle directories properly (mingw).
- AC_DEFUN([grub_CHECK_LINK_DIR],[
--AC_MSG_CHECKING([whether ln can handle directories properly])
-+AC_MSG_CHECKING([whether ln -s can handle directories properly])
- [mkdir testdir 2>/dev/null
- case $srcdir in
- [\\/$]* | ?:[\\/]* ) reldir=$srcdir/include/grub/util ;;
-     *) reldir=../$srcdir/include/grub/util ;;
- esac
--if ln -s $reldir testdir/util 2>/dev/null ; then]
-+if ln -s $reldir testdir/util 2>/dev/null && rm -f testdir/util 2>/dev/null ; then]
-   AC_MSG_RESULT([yes])
-   [link_dir=yes
- else
+ static int
+@@ -53,7 +53,8 @@ find_inode (const char *filename,
+ 	   && grub_strcasecmp (ctx->dirname, filename) == 0)))
+     {
+       ctx->inode_found = info->inode;
+-      ctx->found = info->dir ? DIR : FILE;
++      ctx->found = 1;
++      ctx->is_dir = info->dir;
+     }
+   return 0;
+ }
+@@ -175,7 +176,7 @@ grub_mac_bless_file (grub_device_t dev, const char *path_in, int intel)
+   grub_free (path);
+ 
+   return grub_mac_bless_inode (dev, (grub_uint32_t) ctx.inode_found,
+-			       (ctx.found == DIR), intel);
++			       ctx.is_dir, intel);
+ }
+ 
+ static grub_err_t
 -- 
-tg: (989af02..) u/mingw/dir-links (depends on: master)
+tg: (989af02..) u/mingw/macbless_stdio_file_conflict (depends on: master)
 
