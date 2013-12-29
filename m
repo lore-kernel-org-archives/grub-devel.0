@@ -1,30 +1,29 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VxLOy-00013l-6m
-	for mharc-grub-devel@gnu.org; Sun, 29 Dec 2013 13:47:52 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:41651)
+	id 1VxLP1-000197-Eg
+	for mharc-grub-devel@gnu.org; Sun, 29 Dec 2013 13:47:55 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:41688)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <ijc@hellion.org.uk>) id 1VxLOq-0000vv-PP
-	for grub-devel@gnu.org; Sun, 29 Dec 2013 13:47:50 -0500
+	(envelope-from <ijc@hellion.org.uk>) id 1VxLOu-0000zD-6e
+	for grub-devel@gnu.org; Sun, 29 Dec 2013 13:47:54 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <ijc@hellion.org.uk>) id 1VxLOk-0008HM-PD
-	for grub-devel@gnu.org; Sun, 29 Dec 2013 13:47:44 -0500
-Received: from benson.vm.bytemark.co.uk ([212.110.190.137]:37718)
+	(envelope-from <ijc@hellion.org.uk>) id 1VxLOo-0008IJ-6I
+	for grub-devel@gnu.org; Sun, 29 Dec 2013 13:47:48 -0500
+Received: from benson.vm.bytemark.co.uk ([212.110.190.137]:37724)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <ijc@hellion.org.uk>) id 1VxLOk-0008H7-K0
-	for grub-devel@gnu.org; Sun, 29 Dec 2013 13:47:38 -0500
+	(envelope-from <ijc@hellion.org.uk>) id 1VxLOn-0008I7-W4
+	for grub-devel@gnu.org; Sun, 29 Dec 2013 13:47:42 -0500
 Received: from cpc22-cmbg14-2-0-cust482.5-4.cable.virginm.net ([86.6.25.227]
 	helo=hastur.hellion.org.uk) by benson.vm.bytemark.co.uk with esmtpsa
 	(TLS1.0:RSA_AES_128_CBC_SHA1:16) (Exim 4.72)
 	(envelope-from <ijc@hellion.org.uk>)
-	id 1VxLOj-0000K8-2B; Sun, 29 Dec 2013 18:47:38 +0000
+	id 1VxLOm-0000KP-Ev; Sun, 29 Dec 2013 18:47:41 +0000
 Received: by hastur.hellion.org.uk (sSMTP sendmail emulation);
-	Sun, 29 Dec 2013 18:47:36 +0000
+	Sun, 29 Dec 2013 18:47:39 +0000
 From: Ian Campbell <ijc@hellion.org.uk>
 To: grub-devel@gnu.org
-Subject: [PATCH 1/7] mkimage: Refactor IMAGE_EFI checks into a function
-	grub_image_needs_reloc.
-Date: Sun, 29 Dec 2013 18:47:30 +0000
-Message-Id: <1388342856-18317-1-git-send-email-ijc@hellion.org.uk>
+Subject: [PATCH 3/7] mkimage: account for space for trampolines earlier
+Date: Sun, 29 Dec 2013 18:47:32 +0000
+Message-Id: <1388342856-18317-3-git-send-email-ijc@hellion.org.uk>
 X-Mailer: git-send-email 1.8.4.rc3
 In-Reply-To: <1388342839.32105.25.camel@hastur.hellion.org.uk>
 References: <1388342839.32105.25.camel@hastur.hellion.org.uk>
@@ -44,90 +43,119 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 29 Dec 2013 18:47:50 -0000
+X-List-Received-Date: Sun, 29 Dec 2013 18:47:54 -0000
+
+In particular we will want to do this before assigning space for .bss,
+otherwise the trampoline will potentially overlap the start of .bss and might
+be cleared before it is used.
+
+I'm in two minds about whether this is fixing and actual (perhaps latent) bug
+or not. AFAICT none of the existing targets which need trampolines require a
+.bss assignment here (e.g. they generate PE images which means the .bss gets
+taken care of at load time).
+
+Apart from duplicating the surrounding if statement this is pure code motion.
 
 Signed-off-by: Ian Campbell <ijc@hellion.org.uk>
 ---
- util/grub-mkimagexx.c | 12 ++++++------
- util/mkimage.c        |  7 +++++++
- 2 files changed, 13 insertions(+), 6 deletions(-)
+ util/grub-mkimagexx.c | 77 ++++++++++++++++++++++++++-------------------------
+ 1 file changed, 40 insertions(+), 37 deletions(-)
 
 diff --git a/util/grub-mkimagexx.c b/util/grub-mkimagexx.c
-index 0a1ac9e..d059396 100644
+index f5e514f..399ff6a 100644
 --- a/util/grub-mkimagexx.c
 +++ b/util/grub-mkimagexx.c
-@@ -1371,7 +1371,7 @@ SUFFIX (locate_sections) (const char *kernel_path,
- 	grub_util_info ("locating the section %s at 0x%"
- 			GRUB_HOST_PRIxLONG_LONG,
- 			name, (unsigned long long) current_address);
--	if (image_target->id != IMAGE_EFI)
-+	if (!grub_image_needs_reloc(image_target))
- 	  {
- 	    current_address = grub_host_to_target_addr (s->sh_addr)
- 	      - image_target->link_addr;
-@@ -1413,7 +1413,7 @@ SUFFIX (locate_sections) (const char *kernel_path,
- 	grub_util_info ("locating the section %s at 0x%"
- 			GRUB_HOST_PRIxLONG_LONG,
- 			name, (unsigned long long) current_address);
--	if (image_target->id != IMAGE_EFI)
-+	if (!grub_image_needs_reloc(image_target))
- 	  current_address = grub_host_to_target_addr (s->sh_addr)
- 	    - image_target->link_addr;
- 	section_addresses[i] = current_address;
-@@ -1486,7 +1486,7 @@ SUFFIX (load_image) (const char *kernel_path, size_t *exec_size,
-   for (i = 0; i < num_sections; i++)
-     section_vaddresses[i] = section_addresses[i] + image_target->vaddr_offset;
+@@ -1481,6 +1481,46 @@ SUFFIX (load_image) (const char *kernel_path, size_t *exec_size,
+ 						exec_size, kernel_sz, align,
+ 						image_target);
  
--  if (image_target->id != IMAGE_EFI)
-+  if (!grub_image_needs_reloc(image_target))
-     {
-       Elf_Addr current_address = *kernel_sz;
- 
-@@ -1507,7 +1507,7 @@ SUFFIX (load_image) (const char *kernel_path, size_t *exec_size,
- 	    grub_util_info ("locating the section %s at 0x%"
- 			    GRUB_HOST_PRIxLONG_LONG,
- 			    name, (unsigned long long) current_address);
--	    if (image_target->id != IMAGE_EFI)
-+	    if (!grub_image_needs_reloc(image_target))
- 	      current_address = grub_host_to_target_addr (s->sh_addr)
- 		- image_target->link_addr;
- 
-@@ -1528,7 +1528,7 @@ SUFFIX (load_image) (const char *kernel_path, size_t *exec_size,
-       || image_target->id == IMAGE_SPARC64_CDCORE)
-     *kernel_sz = ALIGN_UP (*kernel_sz, image_target->mod_align);
- 
--  if (image_target->id == IMAGE_EFI)
 +  if (grub_image_needs_reloc(image_target))
-     {
-       symtab_section = NULL;
-       for (i = 0, s = sections;
-@@ -1588,7 +1588,7 @@ SUFFIX (load_image) (const char *kernel_path, size_t *exec_size,
- 
-   out_img = xmalloc (*kernel_sz + total_module_size);
- 
--  if (image_target->id == IMAGE_EFI)
-+  if (grub_image_needs_reloc(image_target))
-     {
-       *start = SUFFIX (relocate_symbols) (e, sections, symtab_section,
- 					  section_vaddresses, section_entsize,
-diff --git a/util/mkimage.c b/util/mkimage.c
-index 26d9816..645e296 100644
---- a/util/mkimage.c
-+++ b/util/mkimage.c
-@@ -922,6 +922,13 @@ grub_arm_reloc_jump24 (grub_uint32_t *target, Elf32_Addr sym_addr)
-   return GRUB_ERR_NONE;
- }
- 
-+static int grub_image_needs_reloc(const struct grub_install_image_target_desc *target)
-+{
-+  if (target->id == IMAGE_EFI)
-+    return 1;
-+  return 0;
-+}
++    {
++#ifdef MKIMAGE_ELF32
++      if (image_target->elf_target == EM_ARM)
++	{
++	  grub_size_t tramp;
 +
- #pragma GCC diagnostic ignored "-Wcast-align"
++	  *kernel_sz = ALIGN_UP (*kernel_sz, 16);
++
++	  tramp = arm_get_trampoline_size (e, sections, section_entsize,
++					   num_sections, image_target);
++
++	  tramp_off = *kernel_sz;
++	  *kernel_sz += ALIGN_UP (tramp, 16);
++	}
++#endif
++
++#ifdef MKIMAGE_ELF64
++      if (image_target->elf_target == EM_IA_64)
++	{
++	  grub_size_t tramp;
++
++	  *kernel_sz = ALIGN_UP (*kernel_sz, 16);
++
++	  grub_ia64_dl_get_tramp_got_size (e, &tramp, &got);
++
++	  tramp_off = *kernel_sz;
++	  *kernel_sz += ALIGN_UP (tramp, 16);
++
++	  ia64jmp_off = *kernel_sz;
++	  ia64jmpnum = SUFFIX (count_funcs) (e, symtab_section,
++					     image_target);
++	  *kernel_sz += 16 * ia64jmpnum;
++
++	  ia64_got_off = *kernel_sz;
++	  *kernel_sz += ALIGN_UP (got, 16);
++	}
++#endif
++    }
++
+   section_vaddresses = xmalloc (sizeof (*section_addresses) * num_sections);
  
- #define MKIMAGE_ELF32 1
+   for (i = 0; i < num_sections; i++)
+@@ -1540,43 +1580,6 @@ SUFFIX (load_image) (const char *kernel_path, size_t *exec_size,
+ 	    break;
+ 	  }
+ 
+-#ifdef MKIMAGE_ELF32
+-      if (image_target->elf_target == EM_ARM)
+-	{
+-	  grub_size_t tramp;
+-
+-	  *kernel_sz = ALIGN_UP (*kernel_sz, 16);
+-
+-	  tramp = arm_get_trampoline_size (e, sections, section_entsize,
+-					   num_sections, image_target);
+-
+-	  tramp_off = *kernel_sz;
+-	  *kernel_sz += ALIGN_UP (tramp, 16);
+-	}
+-#endif
+-
+-#ifdef MKIMAGE_ELF64
+-      if (image_target->elf_target == EM_IA_64)
+-	{
+-	  grub_size_t tramp;
+-
+-	  *kernel_sz = ALIGN_UP (*kernel_sz, 16);
+-
+-	  grub_ia64_dl_get_tramp_got_size (e, &tramp, &got);
+-
+-	  tramp_off = *kernel_sz;
+-	  *kernel_sz += ALIGN_UP (tramp, 16);
+-
+-	  ia64jmp_off = *kernel_sz;
+-	  ia64jmpnum = SUFFIX (count_funcs) (e, symtab_section,
+-					     image_target);
+-	  *kernel_sz += 16 * ia64jmpnum;
+-
+-	  ia64_got_off = *kernel_sz;
+-	  *kernel_sz += ALIGN_UP (got, 16);
+-	}
+-#endif
+-
+       if (! symtab_section)
+ 	grub_util_error ("%s", _("no symbol table"));
+     }
 -- 
 1.8.4.rc3
 
