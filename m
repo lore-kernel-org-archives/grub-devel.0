@@ -1,54 +1,36 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VxKqa-0003oY-BC
-	for mharc-grub-devel@gnu.org; Sun, 29 Dec 2013 13:12:20 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:37165)
+	id 1VxLOk-0000oH-Lx
+	for mharc-grub-devel@gnu.org; Sun, 29 Dec 2013 13:47:38 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:41533)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1VxKqT-0003nw-J1
-	for grub-devel@gnu.org; Sun, 29 Dec 2013 13:12:18 -0500
+	(envelope-from <ijc@hellion.org.uk>) id 1VxLOc-0000k4-EF
+	for grub-devel@gnu.org; Sun, 29 Dec 2013 13:47:37 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1VxKqO-0006oU-Nq
-	for grub-devel@gnu.org; Sun, 29 Dec 2013 13:12:13 -0500
-Received: from mail-ig0-f181.google.com ([209.85.213.181]:42400)
+	(envelope-from <ijc@hellion.org.uk>) id 1VxLOV-0008C3-3k
+	for grub-devel@gnu.org; Sun, 29 Dec 2013 13:47:30 -0500
+Received: from benson.vm.bytemark.co.uk ([212.110.190.137]:37715)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1VxKqO-0006o0-J6
-	for grub-devel@gnu.org; Sun, 29 Dec 2013 13:12:08 -0500
-Received: by mail-ig0-f181.google.com with SMTP id k19so25865434igc.2
-	for <grub-devel@gnu.org>; Sun, 29 Dec 2013 10:12:07 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20130820;
-	h=x-gm-message-state:mime-version:in-reply-to:references:date
-	:message-id:subject:from:to:content-type;
-	bh=ts9xdYloW4dPDVg9iecfvaq82kn4aUemlDWrTLfyHdI=;
-	b=BgQwF7uZ8o1fDa/rIi24VfgCM/2IlhiEw89SSChNhzuf0KuKmZhZgb42AMlP+Fc+y+
-	r9ljvidIh/pr2dfEd7qo8VPuYZE1j+B0w2qbEWbW//3xkVYY93jIpznDKV/YnpWkh5Hd
-	tX8OF2e9fzbKjJBynFlq0si2ta8fVKsqI/dHNmEhegmKZBSOJmu2yej116xW05B1LKm5
-	HCckPvjgibVN4W4nOGjTkVTrvj/+xfRmMd1mxDAzUk0p2h6Q7zopiUt9P0/eIQXTk4QP
-	lYkM+H34phltHEU4RAKW/jKfnbFcBkyAkg37chAbV9JP20xpM69dRc6P5+JnurGdPANt
-	0dNQ==
-X-Gm-Message-State: ALoCoQmfBwoOl+ygo2R1Vb56in/gZsT1urpu2xQbEhhUlug5fNcyiswcRCUPZMNjnJhjbrZ29Blj
-MIME-Version: 1.0
-X-Received: by 10.50.30.166 with SMTP id t6mr51919539igh.7.1388340727643; Sun,
-	29 Dec 2013 10:12:07 -0800 (PST)
-Received: by 10.64.172.133 with HTTP; Sun, 29 Dec 2013 10:12:07 -0800 (PST)
-In-Reply-To: <1388325687.918.107.camel@opensuse.site>
-References: <1388171255.918.80.camel@opensuse.site> <52BF0657.806@gmail.com>
-	<1388252883.918.88.camel@opensuse.site>
-	<1388257239.918.92.camel@opensuse.site>
-	<CAF7UmSxjGcM5EQ8emMAaoQ8f_Cb7Qrf51k5vkuQzAWS0Sj8qkg@mail.gmail.com>
-	<1388294644.918.99.camel@opensuse.site>
-	<CAF7UmSwUcPmAfjzunGQyt6gVkoM7yfVR5Vi3QVF_EfKTu_4i1g@mail.gmail.com>
-	<CAF7UmSzi37e70uEt1c2b1Cnn9dO_MMcVaUNbjT7sgg-ZOhsyeA@mail.gmail.com>
-	<CAF7UmSzB_Xz6KVQDf8+y3hExJjKmkW8VGu3ej0iqRUEsH76TZQ@mail.gmail.com>
-	<1388325687.918.107.camel@opensuse.site>
-Date: Sun, 29 Dec 2013 18:12:07 +0000
-Message-ID: <CAF7UmSwS9ZnSGYXxcnTBg_EADGAhuY5zw7gS04xPVJCeXTbWWQ@mail.gmail.com>
-Subject: Re: aarch64: relocation 0x105 is not implemented yet.
-From: Leif Lindholm <leif.lindholm@linaro.org>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-	[fuzzy]
-X-Received-From: 209.85.213.181
+	(envelope-from <ijc@hellion.org.uk>) id 1VxLOU-0008Bf-Tt
+	for grub-devel@gnu.org; Sun, 29 Dec 2013 13:47:23 -0500
+Received: from cpc22-cmbg14-2-0-cust482.5-4.cable.virginm.net ([86.6.25.227]
+	helo=[192.168.1.164]) by benson.vm.bytemark.co.uk with esmtpsa
+	(TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.72)
+	(envelope-from <ijc@hellion.org.uk>)
+	id 1VxLOS-0000Jo-KP; Sun, 29 Dec 2013 18:47:20 +0000
+Message-ID: <1388342839.32105.25.camel@hastur.hellion.org.uk>
+Subject: [PATCH 0/7] arm-uboot: support for different RAM bases
+From: Ian Campbell <ijc@hellion.org.uk>
+To: grub-devel@gnu.org
+Date: Sun, 29 Dec 2013 18:47:19 +0000
+Content-Type: text/plain; charset="UTF-8"
+X-Mailer: Evolution 3.4.4-4+b1 
+Mime-Version: 1.0
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
+X-Received-From: 212.110.190.137
+Cc: Vladimir Serbinenko <phcoder@gmail.com>,
+	Leif Lindholm <leif.lindholm@linaro.org>,
+	"ijc@hellion.org.uk" <ijc@hellion.org.uk>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -61,19 +43,39 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 29 Dec 2013 18:12:18 -0000
+X-List-Received-Date: Sun, 29 Dec 2013 18:47:37 -0000
 
-On 29 December 2013 14:01, Andrey Borzenkov <arvidjaar@gmail.com> wrote:
->> On arm64_efi stripflags obviously.
->
-> Yes, this works (i.e. - grub-mkimage does not fail). Of course, module
-> relocation happens at run time and I do not have hardware or software to
-> test it - could you do it? You can download RPM here:
->
-> https://api.opensuse.org/build/home:arvidjaar:grub2-next:ARM/openSUSE_Factory/aarch64/grub2/grub2-arm64-efi-2.02~beta2-225.1.aarch64.rpm
+The current arm-uboot image type is hardcoded to run at address
+0x08000000 which means that it cannot be used on ARM systems which do
+not have RAM starting from address 0 (which is many of them). This is a
+bit of a problem for distros.
 
-Unfortunately, this link appears to require authentication.
+The following series attempts to address this by only performing a
+partial link of the arm-uboot kernel.img at build time and enhancing
+grub-mkimage to finalise the link to a specific address while building
+the core.img.
 
-/
-    Leif
+I have test this on a Midway system, which has RAM at address 0, linking
+to a variety of addresses (0x{0,1,4}8000000) and on a cubieboard2 which
+has RAM at 0x40000000-0x80000000 linked at 0x48000000. (there is an
+unrelated issue on cubieboard2 relating to the scan for the uboot API
+signature, which I'm still investigating, but I hacked around it here
+and things worked fine otherwise).
+
+I have done build only tests of arm64-efi, i386-pc and x86_64-efi. After
+running grub-mkimage under faketime the resulting binaries are bit for
+bit identical in every case (faketime due to the timestamp in the PE
+header).
+
+I haven't yet integrated this into grub-install, I need to think a bit
+more about how to automagically determine the correct link address for a
+given platform.
+
+If no target address is given then the existing hardcoded address
+(0x08000000) is used as the default.
+
+Please CC on any replies since I'm not subscribed.
+
+Ian.
+
 
