@@ -1,47 +1,61 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VxYpJ-0002js-T7
-	for mharc-grub-devel@gnu.org; Mon, 30 Dec 2013 04:07:57 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:40059)
+	id 1VxZyK-00024R-MR
+	for mharc-grub-devel@gnu.org; Mon, 30 Dec 2013 05:21:20 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:49207)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <josh@joshtriplett.org>) id 1VxYpB-0002ji-I2
-	for grub-devel@gnu.org; Mon, 30 Dec 2013 04:07:57 -0500
+	(envelope-from <mchang.novell@gmail.com>) id 1VxZyD-00023d-6Q
+	for grub-devel@gnu.org; Mon, 30 Dec 2013 05:21:18 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <josh@joshtriplett.org>) id 1VxYp1-0002gb-EP
-	for grub-devel@gnu.org; Mon, 30 Dec 2013 04:07:49 -0500
-Received: from relay4-d.mail.gandi.net ([2001:4b98:c:538::196]:43135)
+	(envelope-from <mchang.novell@gmail.com>) id 1VxZy7-0003ZJ-Jt
+	for grub-devel@gnu.org; Mon, 30 Dec 2013 05:21:13 -0500
+Received: from mail-oa0-x22e.google.com ([2607:f8b0:4003:c02::22e]:65013)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <josh@joshtriplett.org>) id 1VxYp1-0002gX-4N
-	for grub-devel@gnu.org; Mon, 30 Dec 2013 04:07:39 -0500
-Received: from mfilter25-d.gandi.net (mfilter25-d.gandi.net [217.70.178.153])
-	by relay4-d.mail.gandi.net (Postfix) with ESMTP id 4937E172098
-	for <grub-devel@gnu.org>; Mon, 30 Dec 2013 10:07:38 +0100 (CET)
-X-Virus-Scanned: Debian amavisd-new at mfilter25-d.gandi.net
-Received: from relay4-d.mail.gandi.net ([217.70.183.196])
-	by mfilter25-d.gandi.net (mfilter25-d.gandi.net [10.0.15.180])
-	(amavisd-new, port 10024)
-	with ESMTP id rz3WZIItnGqj for <grub-devel@gnu.org>;
-	Mon, 30 Dec 2013 10:07:36 +0100 (CET)
-X-Originating-IP: 50.43.14.201
-Received: from leaf (static-50-43-14-201.bvtn.or.frontiernet.net
-	[50.43.14.201]) (Authenticated sender: josh@joshtriplett.org)
-	by relay4-d.mail.gandi.net (Postfix) with ESMTPSA id C1554172095
-	for <grub-devel@gnu.org>; Mon, 30 Dec 2013 10:07:35 +0100 (CET)
-Date: Mon, 30 Dec 2013 01:07:33 -0800
-From: Josh Triplett <josh@joshtriplett.org>
-To: grub-devel@gnu.org
-Subject: [PATCHv2] grub-core/term/efi/console.c: Use
-	EFI_SIMPLE_TEXT_INPUT_EX_PROTOCOL if available
-Message-ID: <20131230090732.GA24297@leaf>
-References: <20131229070445.GA28511@leaf>
- <52C1250D.2040906@gmail.com>
+	(envelope-from <mchang.novell@gmail.com>) id 1VxZy7-0003ZF-Di
+	for grub-devel@gnu.org; Mon, 30 Dec 2013 05:21:07 -0500
+Received: by mail-oa0-f46.google.com with SMTP id o6so11848314oag.33
+	for <grub-devel@gnu.org>; Mon, 30 Dec 2013 02:21:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=sender:date:from:to:cc:subject:message-id:references:mime-version
+	:content-type:content-disposition:in-reply-to:user-agent;
+	bh=sD1MiJ5UFpqElK1BOwTX5RFkRxqbPX6MBEw+PENfdo4=;
+	b=fFs3Q8w3yDZK+TTrn5dCVXsWIcc2xyaa2OGpPiYHbHE+mtrOGGr8+0gicA4WHNp6qv
+	dKUoCDdzFcLYcQqqyHa1n58QdOaOLFROH9PNvNlery4zqPgYUo0DBZJ6eh5T4mSPUFD+
+	0/YoeeIbJn0v91BPlO3ebntxB/tDeSyYGY7CfUFOqAbfAVdkoLBM6bfoamogM1ugpU45
+	uICI8eTOp3iTiaEq9nRbPPSok2IpqO3dgfga/nNR0pub7pk8OY4KA7obLS2rGSNT6pDg
+	zS0B1cO5DT/OAOrdPnnR/ib/cjllPX8cQ/yetJzUmd24vSUaEh5MyfYulMGTzbvr7ffl
+	6Rog==
+X-Received: by 10.60.73.36 with SMTP id i4mr7385524oev.1.1388398866553;
+	Mon, 30 Dec 2013 02:21:06 -0800 (PST)
+Received: from linux-dsax.tai.apac.novell.com ([130.57.30.250])
+	by mx.google.com with ESMTPSA id fz6sm53247699obb.3.2013.12.30.02.21.00
+	for <multiple recipients>
+	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
+	Mon, 30 Dec 2013 02:21:03 -0800 (PST)
+Sender: =?UTF-8?B?5by15paH6I+v?= <mchang.novell@gmail.com>
+Date: Mon, 30 Dec 2013 18:18:16 +0800
+From: Michael Chang <mchang@suse.com>
+To: Chris Murphy <lists@colorremedies.com>
+Subject: Re: booting btrfs
+Message-ID: <20131230101816.GA12355@linux-dsax.tai.apac.novell.com>
+References: <CD46B769-CB60-4513-A082-54325A140E1E@colorremedies.com>
+	<526DB36A.7090201@gmail.com>
+	<20131219201350.289470c7@opensuse.site>
+	<52B3376A.7030301@gmail.com>
+	<CAOx4COVPq906xv0WyG1+XFXv+nUP-KnR+TZ2_Eu19O4gV94MMA@mail.gmail.com>
+	<52B4364F.9020900@gmail.com>
+	<CAOx4COXRr1pSO0N9q7kxYRv1WToOxy09Q4z12Km8wKK3Oh-Dbg@mail.gmail.com>
+	<946948C6-BC06-4E4E-A22A-DF6EF86802DE@colorremedies.com>
+	<CAOx4COVrGuoy2eNWqzMDUMPcjehD2NwUp3p_nhnaHDfECG5cYg@mail.gmail.com>
+	<2FA74EFF-1716-4BDA-A8CA-4C63B0682325@colorremedies.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <52C1250D.2040906@gmail.com>
+In-Reply-To: <2FA74EFF-1716-4BDA-A8CA-4C63B0682325@colorremedies.com>
 User-Agent: Mutt/1.5.21 (2010-09-15)
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2001:4b98:c:538::196
+X-Received-From: 2607:f8b0:4003:c02::22e
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -54,245 +68,95 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 30 Dec 2013 09:07:57 -0000
+X-List-Received-Date: Mon, 30 Dec 2013 10:21:19 -0000
 
-The extended variant of the protocol supports reading key shift states,
-as well as F11 and F12.  This allows more sophisticated line editing
-keys to work, as well as the control keys used at the GRUB menu.
----
+On Mon, Dec 23, 2013 at 08:43:34PM -0700, Chris Murphy wrote:
+> 
+> On Dec 23, 2013, at 7:26 PM, Michael Chang <mchang@suse.com> wrote:
+> 
+> > Now I tend to agree that supporting config for snapshot booting
+> > shouldn't be upstream's consideration due to it's compliexity and
+> > dependency to system, Despite on this, I still like to ask : Did
+> > upstream think about any patch trying to provide relative path support
+> > for btrfs subvolume name or id's a worthy work or not?
+> 
+> My vague recollection is that it did used to work this way before 2.00, but maybe was unintended?
 
-v2: Use OpenProtocol on ConIn, rather than LocateProtocol, to ensure
-that the instance of EFI_SIMPLE_TEXT_INPUT_EX_PROTOCOL matches the
-existing console.
+It used to follow relative path of set-default volume, but was reverted
+to always use absolute path of real root. It's similar to my question
+but mine is to have a path intepretation per any subvolume set via
+environment variable or so.
 
-Tested by creating and booting an EFI image, and using control
-characters for command-line editing (e.g. Ctrl-u, Ctrl-k, or Ctrl-a).
-Transparently falls back to ConIn if OpenProtocol fails, assuming there
-exist any EFI systems that don't support
-EFI_SIMPLE_TEXT_INPUT_EX_PROTOCOL.
+It will work like this way.
 
-Here's an appropriate entry for ChangeLog:
+set btrfs_subvol=.snapshot_1
+<All path intepretation by the .snapshot_1 subvolume ..>
 
-2013-12-28  Josh Triplett  <josh@joshtriplett.org>
+set btrfs_subvol=.snapshot_2
+<All path intepretation by the .snapshot_2 subvolume ..>
 
-	* grub-core/term/efi/console.c: Use EFI_SIMPLE_TEXT_INPUT_EX_PROTOCOL
-	if available.  The extended variant of the protocol supports reading
-	key shift states, as well as F11 and F12.  This allows more
-	sophisticated line editing keys to work, as well as the control keys
-	used at the GRUB menu.
-	(efi_codes): Add F11 and F12.
-	(grub_efi_translate_key): New function, factored out of
-	grub_console_getkey.
-	(grub_console_getkey): Use the Ex protocol if available, and translate
-	shift states to corresponding GRUB key modifiers.
-	(simple_text_input_ex_guid): New variable.
-	(grub_efi_input_init): New function.  Attempt to open the Ex protocol.
-	(grub_console_term_input): Reference grub_efi_input_init.
-	* include/grub/efi/api.h: Define new functions and structures for
-	EFI_SIMPLE_TEXT_INPUT_EX_PROTOCOL.
+But this would bring ambiguous path back that I'm not sure a good idea
+or not to have such feature.
+
+> 
+> > Thanks.  It can be a solution for some use cases but for the one I
+> > want to achieve it's insufficent. What I'm looking for is to list the
+> > available snapshots in the boot menu for selecting and then booting to
+> > it.
+> 
+> OK in that case the tool creates the snapshots, modifies its fstab, and updates grub.cfg so they're displayed.
+> 
+> Direct editing of grub.cfg is fragile in that the user could run grub-mkconfig at any time. It's better for the tool to use an existing entry as a template, and add snapshot entries to 40_custom, then run grub-mkconfig.
+
+Yes. I think this is suggested approch for modifying grub configs.
+What bothers me in hooking into grub-mkconfig is it takes time to
+finish the "entire" config and will slow down snapshot tools in
+creating the snapshot if we hook grub-mkconfig into it's post
+processing scripts.
+
+Does offer an option like `--run-script=90_btrfs_snapshot` to
+grub-mkconfig feasible or not? My apologies if this is off topic
+here.
+
+Regards,
+Michael
 
 
-Might also be worth mentioning in NEWS, under "New/improved terminal and
-video support":
-  * On EFI systems that support EFI_SIMPLE_TEXT_INPUT_EX_PROTOCOL, GRUB
-    can now use that protocol to support control characters for line
-    editing and menus.
+> 
+> Another thing to note is that there are UEFI computers shipping that don't have USB initialized by the firmware by default at boot time. So the user couldn't use this menu on such systems - which some have suggested will become increasingly common. This implies a snapshot tool that provides the UI to choose snapshots prior to rebooting into that snapshot.
+> 
+> > Meanwhile the snapshot is not for os installation,
+> > people occasionally want to boot into it for special reasons like he
+> > want to find from when his system performance start downgrading. I'd
+> > consider such multiboot should not consider os installtion be in
+> > snapshots .. because it makes no sense.
+> 
+> I understand. I mean it's eventually feasible for a single Btrfs volume to contain multiple distributions in their own subvolumes, because Btrfs volumes are designed to be large, and easily extend to multiple devices.
+> 
+> It's essentially the same as multiboot without Btrfs at all, the core.img would point to a stable "master" grub.cfg that in turn uses configfile to point to the grub.cfg for each distribution. Each distribution maintains its own grub.cfg without modifying the "master" that core.img is pointing to. It would be nice if distributions made this configuration easy for users to implement.
+> 
+> I think this might be better than doing it with set-default and leave that strictly a user domain function/short cut to being able to mount without -o subvol= option.
+> 
+> > 
+> >> 
+> >> I think the idea of snapshots in the domain of a boot manager/boot loader is really overly complicated. For another thing, it's not really appropriate to do a rollback and then immediately start modifying it by booting from it. What you'd want to do is snapshot the rollback, and then use that "cloned" copy of the rollback, leaving the original rollback in place. Otherwise the provenance of that <inserttime> snapshot is obliterated.
+> > 
+> > I think that's like seed device and yes there should have such
+> > handling in initrd to use a clone copy of read-only snapshots when
+> > your kernel parameters are asking to mount it as /.
+> 
+> Yes good point. Your snapshot tool could first create a read only snapshot, then for no space cost also create a rw snapshot of the read only one, then add the rw snapshot to the grub.cfg. The tool could give the user the option to always "revert" the changes caused by booting a snapshot - this would cause the rw snapshot being deleted and a new rw snapshot created from the read only one.
+> 
+> 
+> Chris Murphy
+> 
 
- grub-core/term/efi/console.c | 75 ++++++++++++++++++++++++++++++++++----------
- include/grub/efi/api.h       | 54 +++++++++++++++++++++++++++++++
- 2 files changed, 113 insertions(+), 16 deletions(-)
-
-diff --git a/grub-core/term/efi/console.c b/grub-core/term/efi/console.c
-index a37eb84..88caaa8 100644
---- a/grub-core/term/efi/console.c
-+++ b/grub-core/term/efi/console.c
-@@ -104,26 +104,12 @@ const unsigned efi_codes[] =
-     GRUB_TERM_KEY_DC, GRUB_TERM_KEY_PPAGE, GRUB_TERM_KEY_NPAGE, GRUB_TERM_KEY_F1,
-     GRUB_TERM_KEY_F2, GRUB_TERM_KEY_F3, GRUB_TERM_KEY_F4, GRUB_TERM_KEY_F5,
-     GRUB_TERM_KEY_F6, GRUB_TERM_KEY_F7, GRUB_TERM_KEY_F8, GRUB_TERM_KEY_F9,
--    GRUB_TERM_KEY_F10, 0, 0, '\e'
-+    GRUB_TERM_KEY_F10, GRUB_TERM_KEY_F11, GRUB_TERM_KEY_F12, '\e'
-   };
- 
--
- static int
--grub_console_getkey (struct grub_term_input *term __attribute__ ((unused)))
-+grub_efi_translate_key (grub_efi_input_key_t key)
- {
--  grub_efi_simple_input_interface_t *i;
--  grub_efi_input_key_t key;
--  grub_efi_status_t status;
--
--  if (grub_efi_is_finished)
--    return 0;
--
--  i = grub_efi_system_table->con_in;
--  status = efi_call_2 (i->read_key_stroke, i, &key);
--
--  if (status != GRUB_EFI_SUCCESS)
--    return GRUB_TERM_NO_KEY;
--
-   if (key.scan_code == 0)
-     {
-       /* Some firmware implementations use VT100-style codes against the spec.
-@@ -142,6 +128,51 @@ grub_console_getkey (struct grub_term_input *term __attribute__ ((unused)))
-   return GRUB_TERM_NO_KEY;
- }
- 
-+static int
-+grub_console_getkey (struct grub_term_input *term)
-+{
-+  grub_efi_simple_input_interface_t *i;
-+  grub_efi_input_key_t key;
-+  grub_efi_status_t status;
-+  int result;
-+
-+  if (grub_efi_is_finished)
-+    return 0;
-+
-+  if (term->data)
-+    {
-+      grub_efi_simple_text_input_ex_interface_t *iex;
-+      grub_efi_key_data_t key_data;
-+      grub_efi_uint32_t shift_state;
-+
-+      iex = term->data;
-+      status = efi_call_2 (iex->read_key_stroke_ex, iex, &key_data);
-+      if (status != GRUB_EFI_SUCCESS)
-+	return GRUB_TERM_NO_KEY;
-+
-+      result = grub_efi_translate_key (key_data.key);
-+      shift_state = key_data.key_state.key_shift_state;
-+      if (result == GRUB_TERM_NO_KEY || !(shift_state & GRUB_EFI_SHIFT_STATE_VALID))
-+	return result;
-+
-+      if (shift_state & (GRUB_EFI_RIGHT_SHIFT_PRESSED | GRUB_EFI_LEFT_SHIFT_PRESSED))
-+	result |= GRUB_TERM_SHIFT;
-+      if (shift_state & (GRUB_EFI_RIGHT_CONTROL_PRESSED | GRUB_EFI_LEFT_CONTROL_PRESSED))
-+	result |= GRUB_TERM_CTRL;
-+      if (shift_state & (GRUB_EFI_RIGHT_ALT_PRESSED | GRUB_EFI_LEFT_ALT_PRESSED))
-+	result |= GRUB_TERM_ALT;
-+      return result;
-+    }
-+
-+  i = grub_efi_system_table->con_in;
-+  status = efi_call_2 (i->read_key_stroke, i, &key);
-+
-+  if (status != GRUB_EFI_SUCCESS)
-+    return GRUB_TERM_NO_KEY;
-+
-+  return grub_efi_translate_key (key);
-+}
-+
- static struct grub_term_coordinate
- grub_console_getwh (struct grub_term_output *term __attribute__ ((unused)))
- {
-@@ -242,6 +273,17 @@ grub_console_setcursor (struct grub_term_output *term __attribute__ ((unused)),
-   efi_call_2 (o->enable_cursor, o, on);
- }
- 
-+static grub_efi_guid_t simple_text_input_ex_guid = EFI_SIMPLE_TEXT_INPUT_EX_PROTOCOL_GUID;
-+
-+static grub_err_t
-+grub_efi_input_init (struct grub_term_input *term)
-+{
-+  term->data = grub_efi_open_protocol(grub_efi_system_table->console_in_handler,
-+				      &simple_text_input_ex_guid,
-+				      GRUB_EFI_OPEN_PROTOCOL_GET_PROTOCOL);
-+  return 0;
-+}
-+
- static grub_err_t
- grub_efi_console_init (struct grub_term_output *term)
- {
-@@ -261,6 +303,7 @@ grub_efi_console_fini (struct grub_term_output *term)
- static struct grub_term_input grub_console_term_input =
-   {
-     .name = "console",
-+    .init = grub_efi_input_init,
-     .getkey = grub_console_getkey,
-   };
- 
-diff --git a/include/grub/efi/api.h b/include/grub/efi/api.h
-index e5dd543..4e02e88 100644
---- a/include/grub/efi/api.h
-+++ b/include/grub/efi/api.h
-@@ -71,6 +71,18 @@
- 
- #define GRUB_EFI_OPTIONAL_PTR	0x00000001
- 
-+#define GRUB_EFI_SHIFT_STATE_VALID	0x80000000
-+#define GRUB_EFI_RIGHT_SHIFT_PRESSED	0x00000001
-+#define GRUB_EFI_LEFT_SHIFT_PRESSED	0x00000002
-+#define GRUB_EFI_RIGHT_CONTROL_PRESSED	0x00000004
-+#define GRUB_EFI_LEFT_CONTROL_PRESSED	0x00000008
-+#define GRUB_EFI_RIGHT_ALT_PRESSED	0x00000010
-+#define GRUB_EFI_LEFT_ALT_PRESSED	0x00000020
-+#define GRUB_EFI_RIGHT_LOGO_PRESSED	0x00000040
-+#define GRUB_EFI_LEFT_LOGO_PRESSED	0x00000080
-+#define GRUB_EFI_MENU_KEY_PRESSED	0x00000100
-+#define GRUB_EFI_SYS_REQ_PRESSED	0x00000200
-+
- #define GRUB_EFI_LOADED_IMAGE_GUID	\
-   { 0x5b1b31a1, 0x9562, 0x11d2, \
-     { 0x8e, 0x3f, 0x00, 0xa0, 0xc9, 0x69, 0x72, 0x3b } \
-@@ -952,6 +964,20 @@ struct grub_efi_input_key
- };
- typedef struct grub_efi_input_key grub_efi_input_key_t;
- 
-+struct grub_efi_key_state
-+{
-+  grub_efi_uint32_t key_shift_state;
-+  grub_efi_uint8_t key_toggle_state;
-+};
-+typedef struct grub_efi_key_state grub_efi_key_state_t;
-+
-+struct grub_efi_key_data
-+{
-+  grub_efi_input_key_t key;
-+  grub_efi_key_state_t key_state;
-+};
-+typedef struct grub_efi_key_data grub_efi_key_data_t;
-+
- struct grub_efi_simple_text_output_mode
- {
-   grub_efi_int32_t max_mode;
-@@ -1294,6 +1320,34 @@ struct grub_efi_simple_input_interface
- };
- typedef struct grub_efi_simple_input_interface grub_efi_simple_input_interface_t;
- 
-+struct grub_efi_simple_text_input_ex_interface
-+{
-+  grub_efi_status_t
-+  (*reset) (struct grub_efi_simple_text_input_ex_interface *this,
-+	    grub_efi_boolean_t extended_verification);
-+
-+  grub_efi_status_t
-+  (*read_key_stroke_ex) (struct grub_efi_simple_text_input_ex_interface *this,
-+			 grub_efi_key_data_t *key_data);
-+
-+  grub_efi_event_t wait_for_key_ex;
-+
-+  grub_efi_status_t
-+  (*set_state) (struct grub_efi_simple_text_input_ex_interface *this,
-+		grub_uint8_t *key_toggle_state);
-+
-+  grub_efi_status_t
-+  (*register_key_notify) (struct grub_efi_simple_text_input_ex_interface *this,
-+			  grub_efi_key_data_t *key_data,
-+			  grub_efi_status_t (*key_notification_function)(grub_efi_key_data_t *),
-+			  grub_efi_handle_t *notify_handle);
-+
-+  grub_efi_status_t
-+  (*unregister_key_notify) (struct grub_efi_simple_text_input_ex_interface *this,
-+			    grub_efi_handle_t notification_handle);
-+};
-+typedef struct grub_efi_simple_text_input_ex_interface grub_efi_simple_text_input_ex_interface_t;
-+
- struct grub_efi_simple_text_output_interface
- {
-   grub_efi_status_t
 -- 
-1.8.5.2
-
+Michael Chang
+Software Engineer
+Rm. B, 26F, No.216, Tun Hwa S. Rd., Sec.2
+Taipei 106, Taiwan, R.O.C
++886223760030
+mchang@suse.com
+SUSE
 
