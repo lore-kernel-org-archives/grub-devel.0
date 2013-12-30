@@ -1,56 +1,63 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VxbOj-0007yU-Ou
-	for mharc-grub-devel@gnu.org; Mon, 30 Dec 2013 06:52:41 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:59503)
+	id 1VxcC0-0007eg-OZ
+	for mharc-grub-devel@gnu.org; Mon, 30 Dec 2013 07:43:36 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:41297)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1VxbOh-0007xm-96
-	for grub-devel@gnu.org; Mon, 30 Dec 2013 06:52:40 -0500
+	(envelope-from <leif.lindholm@linaro.org>) id 1VxcBt-0007du-Ku
+	for grub-devel@gnu.org; Mon, 30 Dec 2013 07:43:35 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1VxbOf-0000Oy-T5
-	for grub-devel@gnu.org; Mon, 30 Dec 2013 06:52:39 -0500
-Received: from mail-wi0-x22d.google.com ([2a00:1450:400c:c05::22d]:46427)
+	(envelope-from <leif.lindholm@linaro.org>) id 1VxcBm-0005MN-WE
+	for grub-devel@gnu.org; Mon, 30 Dec 2013 07:43:29 -0500
+Received: from mail-wi0-f171.google.com ([209.85.212.171]:45084)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1VxbOf-0000Os-MM
-	for grub-devel@gnu.org; Mon, 30 Dec 2013 06:52:37 -0500
-Received: by mail-wi0-f173.google.com with SMTP id hn9so11572613wib.6
-	for <grub-devel@gnu.org>; Mon, 30 Dec 2013 03:52:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	bh=L0N/aVxTD4ejWLkriGvXEb4XShbSckfWN77NPQpst6o=;
-	b=Hw6PZrWBsPnwJk3U0gUyA9U+Yuj7TUndIagDU/oHKm4FTttGi9FWnqVEzEDif6p/kU
-	q09kK57GglO7dBVl25vpSCQHSp4dYnJFtCA2zmY6ANPcJbgCu3d4tYs39Phvyltc8nVS
-	QG/7m/qT7JCnUG+UFDV/BF0rNTVBcGBhGc9iQkssKdVJXX97omv3JiEu+Q0fd9kJyALX
-	gWnmaomsQWuPlKuIRg2aZq29BW2oyJn5gUQLUC/KPvZLmZ4+9901TFykKAAHpjXuLZs8
-	8Z3WweiF4+jpLrQaIaoyXv828zgRKqGlKBjQhIHNIypE/37cE308Ba4GXmc46fUQTvac
-	XcUA==
+	(envelope-from <leif.lindholm@linaro.org>) id 1VxcBm-0005MD-Py
+	for grub-devel@gnu.org; Mon, 30 Dec 2013 07:43:22 -0500
+Received: by mail-wi0-f171.google.com with SMTP id bz8so16252349wib.16
+	for <grub-devel@gnu.org>; Mon, 30 Dec 2013 04:43:21 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20130820;
+	h=x-gm-message-state:date:from:to:cc:subject:message-id:references
+	:mime-version:content-type:content-disposition:in-reply-to
+	:user-agent;
+	bh=43dBRJ2AoWI8PLvw9CZLwA+/0Id6gRIYsHi+ItqIkDc=;
+	b=IS23pDV5g5zV1QsLrLqZfgX/E5m084MAJl5c20jpL7aGe1iA5OF85agzd7X0yR98AB
+	aH37U+oSX2FB8Kj1yJcu0sGkvl4KVgA92cmPdIpFyPY5zkZiwBhNpzCNmEMYmPiZAtAm
+	qYoBWuii1HRU6o6xfRpVWpzmy/oFn/nLp02k1riqG0jJ554vxTjK2iucHaadHGfzmDpA
+	mICVjAIIlPsNfDG34hm5ce4ZkQyi4ARU0B0u0PFqGK1e8guHc3a5bCYd+z1xobaP2Q38
+	sRVY0DlbZjF1yINDvUarNy+bxnQdz7s5Xsm4MO3ee8N+CyZOoA1jJKJZEeShEQTR0AK9
+	s+Pw==
+X-Gm-Message-State: ALoCoQkSi9dsafWuMtFN+9zfbYxPuwS8yzREoMb8a5JU682c6dQo2jMp24c0C3PXEKKOi5Dcx/iZ
+X-Received: by 10.194.186.140 with SMTP id fk12mr2540087wjc.77.1388407401600; 
+	Mon, 30 Dec 2013 04:43:21 -0800 (PST)
+Received: from bivouac.eciton.net (bivouac.eciton.net. [46.235.226.95])
+	by mx.google.com with ESMTPSA id hv3sm37102236wib.5.2013.12.30.04.43.20
+	for <multiple recipients>
+	(version=TLSv1.2 cipher=RC4-SHA bits=128/128);
+	Mon, 30 Dec 2013 04:43:20 -0800 (PST)
+Date: Mon, 30 Dec 2013 12:43:22 +0000
+From: Leif Lindholm <leif.lindholm@linaro.org>
+To: Andrey Borzenkov <arvidjaar@gmail.com>
+Subject: Re: aarch64: relocation 0x105 is not implemented yet.
+Message-ID: <20131230124322.GE29433@bivouac.eciton.net>
+References: <CAF7UmSxjGcM5EQ8emMAaoQ8f_Cb7Qrf51k5vkuQzAWS0Sj8qkg@mail.gmail.com>
+	<1388294644.918.99.camel@opensuse.site>
+	<CAF7UmSwUcPmAfjzunGQyt6gVkoM7yfVR5Vi3QVF_EfKTu_4i1g@mail.gmail.com>
+	<CAF7UmSzi37e70uEt1c2b1Cnn9dO_MMcVaUNbjT7sgg-ZOhsyeA@mail.gmail.com>
+	<CAF7UmSzB_Xz6KVQDf8+y3hExJjKmkW8VGu3ej0iqRUEsH76TZQ@mail.gmail.com>
+	<1388325687.918.107.camel@opensuse.site>
+	<CAF7UmSwS9ZnSGYXxcnTBg_EADGAhuY5zw7gS04xPVJCeXTbWWQ@mail.gmail.com>
+	<1388343810.918.120.camel@opensuse.site>
+	<20131230004008.GD29433@bivouac.eciton.net>
+	<1388371508.918.122.camel@opensuse.site>
 MIME-Version: 1.0
-X-Received: by 10.194.24.65 with SMTP id s1mr3542196wjf.38.1388404356345; Mon,
-	30 Dec 2013 03:52:36 -0800 (PST)
-Received: by 10.216.237.133 with HTTP; Mon, 30 Dec 2013 03:52:36 -0800 (PST)
-In-Reply-To: <52C158EC.1030508@gmail.com>
-References: <CD46B769-CB60-4513-A082-54325A140E1E@colorremedies.com>
-	<526DB36A.7090201@gmail.com>
-	<20131219201350.289470c7@opensuse.site>
-	<52B3376A.7030301@gmail.com>
-	<CAOx4COVPq906xv0WyG1+XFXv+nUP-KnR+TZ2_Eu19O4gV94MMA@mail.gmail.com>
-	<52B4364F.9020900@gmail.com>
-	<CAOx4COXRr1pSO0N9q7kxYRv1WToOxy09Q4z12Km8wKK3Oh-Dbg@mail.gmail.com>
-	<946948C6-BC06-4E4E-A22A-DF6EF86802DE@colorremedies.com>
-	<CAOx4COVrGuoy2eNWqzMDUMPcjehD2NwUp3p_nhnaHDfECG5cYg@mail.gmail.com>
-	<2FA74EFF-1716-4BDA-A8CA-4C63B0682325@colorremedies.com>
-	<20131230101816.GA12355@linux-dsax.tai.apac.novell.com>
-	<52C158EC.1030508@gmail.com>
-Date: Mon, 30 Dec 2013 15:52:36 +0400
-Message-ID: <CAA91j0VfXta+pQGDgOmBEBG=VO0qre--XnfsikY=gBO47eGSXw@mail.gmail.com>
-Subject: Re: booting btrfs
-From: Andrey Borzenkov <arvidjaar@gmail.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-7
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:400c:c05::22d
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <1388371508.918.122.camel@opensuse.site>
+User-Agent: Mutt/1.5.21 (2010-09-15)
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+	[fuzzy]
+X-Received-From: 209.85.212.171
+Cc: grub-devel@gnu.org
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -63,63 +70,20 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 30 Dec 2013 11:52:40 -0000
+X-List-Received-Date: Mon, 30 Dec 2013 12:43:35 -0000
 
-On Mon, Dec 30, 2013 at 3:28 PM, Vladimir '=F6-coder/phcoder' Serbinenko
-<phcoder@gmail.com> wrote:
-> On 30.12.2013 11:18, Michael Chang wrote:
->> On Mon, Dec 23, 2013 at 08:43:34PM -0700, Chris Murphy wrote:
->>>
->>> On Dec 23, 2013, at 7:26 PM, Michael Chang <mchang@suse.com> wrote:
->>>
->>>> Now I tend to agree that supporting config for snapshot booting
->>>> shouldn't be upstream's consideration due to it's compliexity and
->>>> dependency to system, Despite on this, I still like to ask : Did
->>>> upstream think about any patch trying to provide relative path support
->>>> for btrfs subvolume name or id's a worthy work or not?
->>>
->>> My vague recollection is that it did used to work this way before 2.00,=
- but maybe was unintended?
->>
->> It used to follow relative path of set-default volume, but was reverted
->> to always use absolute path of real root. It's similar to my question
->> but mine is to have a path intepretation per any subvolume set via
->> environment variable or so.
->>
->> It will work like this way.
->>
->> set btrfs_subvol=3D.snapshot_1
->> <All path intepretation by the .snapshot_1 subvolume ..>
->>
->> set btrfs_subvol=3D.snapshot_2
->> <All path intepretation by the .snapshot_2 subvolume ..>
->>
->> But this would bring ambiguous path back that I'm not sure a good idea
->> or not to have such feature.
->>
-> No. Just add $btrfs_subvol into paths that you want modified.
+On Mon, Dec 30, 2013 at 06:45:08AM +0400, Andrey Borzenkov wrote:
+> > Thanks, but lacking liblzma.so.5 and libdevmapper.so.1.03 - any chance
+> > you could pass those across?
+> 
+> You can actually use your own user tools on any platform, but let's make
+> it simple - here is standalone image:
+> 
+> https://dl.dropboxusercontent.com/u/25585681/grubaarch64.efi
 
-I do not think that even this is required. We already have
-${config_directory} so configuraton simply can be done relative to it.
+Much appreciated.
+I can successfully boot Linux on the ARMv8 Foundation model.
 
->>
->> Yes. I think this is suggested approch for modifying grub configs.
->> What bothers me in hooking into grub-mkconfig is it takes time to
->> finish the "entire" config and will slow down snapshot tools in
->> creating the snapshot if we hook grub-mkconfig into it's post
->> processing scripts.
->>
->> Does offer an option like `--run-script=3D90_btrfs_snapshot` to
->> grub-mkconfig feasible or not? My apologies if this is off topic
->> here.
->>
-> Not necessarry.Read my e-mail for explanation on how to do sanely and
-> raise any problems you see with it.
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->
+/
+    Leif
 
