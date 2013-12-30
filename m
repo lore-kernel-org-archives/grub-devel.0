@@ -1,38 +1,39 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VxaOv-00064c-Se
-	for mharc-grub-devel@gnu.org; Mon, 30 Dec 2013 05:48:49 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:52273)
+	id 1VxaUI-000752-Q1
+	for mharc-grub-devel@gnu.org; Mon, 30 Dec 2013 05:54:22 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:52945)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <ijc@hellion.org.uk>) id 1VxaOm-00064V-V7
-	for grub-devel@gnu.org; Mon, 30 Dec 2013 05:48:48 -0500
+	(envelope-from <ijc@hellion.org.uk>) id 1VxaU9-0006su-Sq
+	for grub-devel@gnu.org; Mon, 30 Dec 2013 05:54:21 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <ijc@hellion.org.uk>) id 1VxaOf-0001q0-Jp
-	for grub-devel@gnu.org; Mon, 30 Dec 2013 05:48:40 -0500
-Received: from benson.vm.bytemark.co.uk ([212.110.190.137]:45279)
+	(envelope-from <ijc@hellion.org.uk>) id 1VxaU2-00037E-Ji
+	for grub-devel@gnu.org; Mon, 30 Dec 2013 05:54:13 -0500
+Received: from benson.vm.bytemark.co.uk ([212.110.190.137]:44005)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <ijc@hellion.org.uk>) id 1VxaOf-0001pw-EG
-	for grub-devel@gnu.org; Mon, 30 Dec 2013 05:48:33 -0500
+	(envelope-from <ijc@hellion.org.uk>) id 1VxaU2-000379-DC
+	for grub-devel@gnu.org; Mon, 30 Dec 2013 05:54:06 -0500
 Received: from cpc22-cmbg14-2-0-cust482.5-4.cable.virginm.net ([86.6.25.227]
 	helo=[192.168.1.7]) by benson.vm.bytemark.co.uk with esmtpsa
 	(TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.72)
 	(envelope-from <ijc@hellion.org.uk>)
-	id 1VxaOd-0004qr-Pu; Mon, 30 Dec 2013 10:48:31 +0000
-Message-ID: <1388400511.30225.11.camel@dagon.hellion.org.uk>
-Subject: Re: [PATCH 0/7] arm-uboot: support for different RAM bases
+	id 1VxaU1-0004uI-Ie; Mon, 30 Dec 2013 10:54:05 +0000
+Message-ID: <1388400844.30225.17.camel@dagon.hellion.org.uk>
+Subject: Re: [PATCH 6/7] mkimage: support images which require full
+	relocation at mkimage time.
 From: Ian Campbell <ijc@hellion.org.uk>
-To: Vladimir =?UTF-8?Q?=27=CF=86-coder/phcoder=27?= Serbinenko
-	<phcoder@gmail.com>
-Date: Mon, 30 Dec 2013 10:48:31 +0000
-In-Reply-To: <52C0D294.6040103@gmail.com>
+To: Leif Lindholm <leif.lindholm@linaro.org>
+Date: Mon, 30 Dec 2013 10:54:04 +0000
+In-Reply-To: <20131229225300.GA29433@bivouac.eciton.net>
 References: <1388342839.32105.25.camel@hastur.hellion.org.uk>
-	<52C0D294.6040103@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
+	<1388342856-18317-6-git-send-email-ijc@hellion.org.uk>
+	<20131229225300.GA29433@bivouac.eciton.net>
+Content-Type: text/plain; charset="ISO-8859-1"
 X-Mailer: Evolution 3.4.4-4+b1 
 Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
 X-Received-From: 212.110.190.137
-Cc: grub-devel@gnu.org, Leif Lindholm <leif.lindholm@linaro.org>
+Cc: grub-devel@gnu.org, Vladimir Serbinenko <phcoder@gmail.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -45,30 +46,56 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 30 Dec 2013 10:48:48 -0000
+X-List-Received-Date: Mon, 30 Dec 2013 10:54:21 -0000
 
-On Mon, 2013-12-30 at 02:55 +0100, Vladimir '=CF=86-coder/phcoder' Serbinen=
-ko
-wrote:
-> Is there a way to make uboot to load GRUB at some appropriate address.
+On Sun, 2013-12-29 at 22:53 +0000, Leif Lindholm wrote:
+> > diff --git a/util/grub-mkimage.c b/util/grub-mkimage.c
+> > index a2bd4c1..267beaa 100644
+> > --- a/util/grub-mkimage.c
+> > +++ b/util/grub-mkimage.c
+> > @@ -65,6 +65,7 @@ static struct argp_option options[] = {
+> >     /* TRANSLATORS: platform here isn't identifier. It can be translated.  */
+> >     N_("use images and modules under DIR [default=%s/<platform>]"), 0},
+> >    {"prefix",  'p', N_("DIR"), 0, N_("set prefix directory [default=%s]"), 0},
+> > +  {"target-address", 'T', N_("ADDR"), 0, N_("set kernel target address [default=%d]"), 0},
+> 
+> For this to actually print a default value, you need to also update
+> the help_filter function. Also, you probably want a %p here.
 
-I don't think there is with the uImage format which grub uses today. It
-contains a load address in the header which AFAIK is an absolute address
-with no scope for "u-boot chooses" or "offset from start of RAM" or
-anything like that.
+I hadn't noticed that, but given the lack of any default in the above it
+now seems obvious. Thanks.
 
-In theory we could drop the uImage header and just us a plain Linux
-zImage via u-boot's "bootz" command, which would then put things in the
-hands of the u-boot boot script and environment, but that is not all
-that widely available yet, whereas "bootm" is pretty much everywhere.
+[...]
+> (Of course, you probably want to abstract away the ARM_UBOOT bit...)
 
-> We can do relocations in the startup code if needed.
+That might be tricky in practice -- what do you do if the user hasn't
+given any target yet?
 
-The above notwithstanding I did wonder about this but it seems like
-potentially complex code to write in the early asm portion of things.
+I'm more than a little inclined to suggest that this ought to say
+(literally) "[default=PLATFORM-SPECIFIC]" or something non-committal. A
+lot simpler with no odd corner cases.
 
-I also vaguely played with -fpic/fpie but not with much success and I
-don't know if that solution would be workable in practice.
+[...] 
+> > -      *reloc_size = SUFFIX (make_reloc_section) (e, reloc_section,
+> > -						 section_vaddresses, sections,
+> > -						 section_entsize, num_sections,
+> > -						 strtab, ia64jmp_off
+> > -						 + image_target->vaddr_offset,
+> > -						 2 * ia64jmpnum + (got / 8),
+> > -						 image_target);
+> > +      if (!grub_image_needs_abs_reloc(image_target))
+> > +	  *reloc_size = SUFFIX (make_reloc_section) (e, reloc_section,
+> > +						     section_vaddresses, sections,
+> > +						     section_entsize, num_sections,
+> > +						     strtab, ia64jmp_off
+> > +						     + image_target->vaddr_offset,
+> > +						     2 * ia64jmpnum + (got / 8),
+> > +						     image_target);
+> 
+> The above is only indentation changes?
+
+Other than the addition of the if conditional, the rest is just the
+indentation changes arising from that addition.
 
 Ian.
 
