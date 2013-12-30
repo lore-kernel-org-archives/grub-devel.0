@@ -1,54 +1,64 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VxPPO-0004Ag-Ck
-	for mharc-grub-devel@gnu.org; Sun, 29 Dec 2013 18:04:34 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:39504)
+	id 1VxQu5-00026l-Fe
+	for mharc-grub-devel@gnu.org; Sun, 29 Dec 2013 19:40:21 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:48694)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1VxPPF-00049m-R3
-	for grub-devel@gnu.org; Sun, 29 Dec 2013 18:04:33 -0500
+	(envelope-from <leif.lindholm@linaro.org>) id 1VxQty-0001zA-Us
+	for grub-devel@gnu.org; Sun, 29 Dec 2013 19:40:20 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1VxPP8-0003Jk-4p
-	for grub-devel@gnu.org; Sun, 29 Dec 2013 18:04:25 -0500
-Received: from mail-wi0-f177.google.com ([209.85.212.177]:60494)
+	(envelope-from <leif.lindholm@linaro.org>) id 1VxQtt-00076K-OY
+	for grub-devel@gnu.org; Sun, 29 Dec 2013 19:40:14 -0500
+Received: from mail-we0-f178.google.com ([74.125.82.178]:55268)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1VxPP7-0003Jg-V4
-	for grub-devel@gnu.org; Sun, 29 Dec 2013 18:04:18 -0500
-Received: by mail-wi0-f177.google.com with SMTP id cc10so11099387wib.10
-	for <grub-devel@gnu.org>; Sun, 29 Dec 2013 15:04:17 -0800 (PST)
+	(envelope-from <leif.lindholm@linaro.org>) id 1VxQtt-000769-Iu
+	for grub-devel@gnu.org; Sun, 29 Dec 2013 19:40:09 -0500
+Received: by mail-we0-f178.google.com with SMTP id u57so9804612wes.9
+	for <grub-devel@gnu.org>; Sun, 29 Dec 2013 16:40:08 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20130820;
 	h=x-gm-message-state:date:from:to:cc:subject:message-id:references
-	:mime-version:content-type:content-disposition:in-reply-to
-	:user-agent;
-	bh=vyB+clralapN5OMigEZsqdpaEortzUp9sNxjUtKznkI=;
-	b=ibN9SKOqn5AE8ojKHXc2XdI1aLvN54EnGLRYyRYfbeaJ1V93iSPKfOIAsh05plvIDG
-	8GYY+a8EtoXj6PJ3R18JI3GGDTncvu2e1fbpmSxG+JxogTVKbZXVgONFoDNzW1xHKRga
-	eTO7e7HHFSzstjNGZYIKJelaLl9kWfA94H0x6ZvgW4yOUV+dIlbKe3flp3tjEvO6/7bY
-	JZX1pzuARgMhFNFWdMnyFiXttUdb8Rh2R+bbmeNOAU+eGudEC2e0TnYEpnNYtu6vNBfR
-	T5osqpKlm8tLaKOKICXONDqC2iL+NW7J1DnFy9kwRCDE9AEA4/MRa7o3hNLwBgmxjJfR
-	eBrw==
-X-Gm-Message-State: ALoCoQm9d7UE0EFHhqT1uODfcQbTvBVUg3P4rfKz9qneiJ858sWYmdPaaKxJm+Zmbn60+dIslhrh
-X-Received: by 10.194.243.170 with SMTP id wz10mr96849wjc.74.1388358257085;
-	Sun, 29 Dec 2013 15:04:17 -0800 (PST)
+	:mime-version:content-type:content-disposition
+	:content-transfer-encoding:in-reply-to:user-agent;
+	bh=KguB27i2NNSX1dys/ZerJ+88+ApOXPUiVusWfBmh6ZM=;
+	b=VWOg8ZPfVHZWVxYaFG/4lsqma25nC6BaKz5TUT/xC3C752zyy3anDL6DndNo9dX58K
+	NsXi3ANpdw7ReaD1zBvS9cvujVkqazcIlceoQ6cqNX6LxhlEE7A7PmzbiY70UEBsstyF
+	EbIlq5LNHoZyD32XIRtSCPNbRgzEPxMidyEYQcZgPqZ1nglE43eLTTOZ/KiHjj3DtQ0V
+	NPP5mPHpyPEi7ZiBujtJPr/VRODiIvRY9ZMLx3wMRnBBoBdmyhe7bHSf/CSnEhFd7Grk
+	dmNcC/RaUgneU7hSf+QkkEdAWUZbhhe7jbo0ZMoB6CAjrsWqVHzTnAnPHxi2NMyyNKns
+	4n+g==
+X-Gm-Message-State: ALoCoQmO53XPfnY4YCpUx3DlLpq+VO/Fa6auWMQ0pEqNLyEQVDfWGFeUXBx1IU0VcisS8zNQrpi+
+X-Received: by 10.180.160.166 with SMTP id xl6mr41706664wib.43.1388364008713; 
+	Sun, 29 Dec 2013 16:40:08 -0800 (PST)
 Received: from bivouac.eciton.net (bivouac.eciton.net. [46.235.226.95])
-	by mx.google.com with ESMTPSA id
-	ed13sm24918612wic.9.2013.12.29.15.04.15 for <multiple recipients>
+	by mx.google.com with ESMTPSA id at5sm51552840wic.1.2013.12.29.16.40.06
+	for <multiple recipients>
 	(version=TLSv1.2 cipher=RC4-SHA bits=128/128);
-	Sun, 29 Dec 2013 15:04:16 -0800 (PST)
-Date: Sun, 29 Dec 2013 23:04:17 +0000
+	Sun, 29 Dec 2013 16:40:07 -0800 (PST)
+Date: Mon, 30 Dec 2013 00:40:08 +0000
 From: Leif Lindholm <leif.lindholm@linaro.org>
-To: Ian Campbell <ijc@hellion.org.uk>
-Subject: Re: [PATCH 0/7] arm-uboot: support for different RAM bases
-Message-ID: <20131229230416.GB29433@bivouac.eciton.net>
-References: <1388342839.32105.25.camel@hastur.hellion.org.uk>
+To: Andrey Borzenkov <arvidjaar@gmail.com>
+Subject: Re: aarch64: relocation 0x105 is not implemented yet.
+Message-ID: <20131230004008.GD29433@bivouac.eciton.net>
+References: <1388252883.918.88.camel@opensuse.site>
+	<1388257239.918.92.camel@opensuse.site>
+	<CAF7UmSxjGcM5EQ8emMAaoQ8f_Cb7Qrf51k5vkuQzAWS0Sj8qkg@mail.gmail.com>
+	<1388294644.918.99.camel@opensuse.site>
+	<CAF7UmSwUcPmAfjzunGQyt6gVkoM7yfVR5Vi3QVF_EfKTu_4i1g@mail.gmail.com>
+	<CAF7UmSzi37e70uEt1c2b1Cnn9dO_MMcVaUNbjT7sgg-ZOhsyeA@mail.gmail.com>
+	<CAF7UmSzB_Xz6KVQDf8+y3hExJjKmkW8VGu3ej0iqRUEsH76TZQ@mail.gmail.com>
+	<1388325687.918.107.camel@opensuse.site>
+	<CAF7UmSwS9ZnSGYXxcnTBg_EADGAhuY5zw7gS04xPVJCeXTbWWQ@mail.gmail.com>
+	<1388343810.918.120.camel@opensuse.site>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <1388342839.32105.25.camel@hastur.hellion.org.uk>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <1388343810.918.120.camel@opensuse.site>
 User-Agent: Mutt/1.5.21 (2010-09-15)
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 	[fuzzy]
-X-Received-From: 209.85.212.177
-Cc: grub-devel@gnu.org, Vladimir Serbinenko <phcoder@gmail.com>
+X-Received-From: 74.125.82.178
+Cc: grub-devel@gnu.org
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -61,33 +71,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 29 Dec 2013 23:04:33 -0000
+X-List-Received-Date: Mon, 30 Dec 2013 00:40:20 -0000
 
-Hi Ian,
-
-On Sun, Dec 29, 2013 at 06:47:19PM +0000, Ian Campbell wrote:
-> The current arm-uboot image type is hardcoded to run at address
-> 0x08000000 which means that it cannot be used on ARM systems which do
-> not have RAM starting from address 0 (which is many of them). This is a
-> bit of a problem for distros.
+On Sun, Dec 29, 2013 at 11:03:30PM +0400, Andrey Borzenkov wrote:
+> В Вс, 29/12/2013 в 18:12 +0000, Leif Lindholm пишет:
+> > On 29 December 2013 14:01, Andrey Borzenkov <arvidjaar@gmail.com> wrote:
+> > >> On arm64_efi stripflags obviously.
+> > >
+> > > Yes, this works (i.e. - grub-mkimage does not fail). Of course, module
+> > > relocation happens at run time and I do not have hardware or software to
+> > > test it - could you do it? You can download RPM here:
+> > >
+> > > https://api.opensuse.org/build/home:arvidjaar:grub2-next:ARM/openSUSE_Factory/aarch64/grub2/grub2-arm64-efi-2.02~beta2-225.1.aarch64.rpm
+> > 
+> > Unfortunately, this link appears to require authentication.
+> > 
 > 
-> The following series attempts to address this by only performing a
-> partial link of the arm-uboot kernel.img at build time and enhancing
-> grub-mkimage to finalise the link to a specific address while building
-> the core.img.
+> Sorry.
+> 
+> https://dl.dropboxusercontent.com/u/25585681/grub2-arm64-efi-2.02~beta2-225.1.aarch64.rpm
+> https://dl.dropboxusercontent.com/u/25585681/grub2-2.02~beta2-225.1.aarch64.rpm
 
-Good stuff.
-
-> I have test this on a Midway system, which has RAM at address 0, linking
-> to a variety of addresses (0x{0,1,4}8000000) and on a cubieboard2 which
-> has RAM at 0x40000000-0x80000000 linked at 0x48000000. (there is an
-> unrelated issue on cubieboard2 relating to the scan for the uboot API
-> signature, which I'm still investigating, but I hacked around it here
-> and things worked fine otherwise).
-
-We can add BeagleBone Black to the list (0x88000000 and 0x90000000).
-(Although I'm having issues actually booting Linux on it, which I
-had when I just manually changed the link address, GRUB runs fine.)
+Thanks, but lacking liblzma.so.5 and libdevmapper.so.1.03 - any chance
+you could pass those across?
 
 /
     Leif
