@@ -1,56 +1,61 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VxS52-0004m7-8G
-	for mharc-grub-devel@gnu.org; Sun, 29 Dec 2013 20:55:44 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:54611)
+	id 1VxSr4-0001tz-JG
+	for mharc-grub-devel@gnu.org; Sun, 29 Dec 2013 21:45:22 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:57516)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VxS4z-0004lU-Sf
-	for grub-devel@gnu.org; Sun, 29 Dec 2013 20:55:42 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1VxSqz-0001tq-0n
+	for grub-devel@gnu.org; Sun, 29 Dec 2013 21:45:21 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VxS4y-0005Yq-Uj
-	for grub-devel@gnu.org; Sun, 29 Dec 2013 20:55:41 -0500
-Received: from mail-wi0-x236.google.com ([2a00:1450:400c:c05::236]:62576)
+	(envelope-from <arvidjaar@gmail.com>) id 1VxSqt-0006fX-7Z
+	for grub-devel@gnu.org; Sun, 29 Dec 2013 21:45:16 -0500
+Received: from mail-lb0-x235.google.com ([2a00:1450:4010:c04::235]:39506)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VxS4y-0005Ye-NJ
-	for grub-devel@gnu.org; Sun, 29 Dec 2013 20:55:40 -0500
-Received: by mail-wi0-f182.google.com with SMTP id en1so11142347wid.3
-	for <grub-devel@gnu.org>; Sun, 29 Dec 2013 17:55:39 -0800 (PST)
+	(envelope-from <arvidjaar@gmail.com>) id 1VxSqs-0006et-VG
+	for grub-devel@gnu.org; Sun, 29 Dec 2013 21:45:11 -0500
+Received: by mail-lb0-f181.google.com with SMTP id q8so5198067lbi.26
+	for <grub-devel@gnu.org>; Sun, 29 Dec 2013 18:45:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:cc:subject
-	:references:in-reply-to:content-type;
-	bh=TM0KggL3U+rReUn5ZSzsn0C5OvrfI4b2geVffH8gFGk=;
-	b=vOOesvNUGnzImCvSRaP14q13+0TVf8SY6BHblZcIZjqsTx5bvGl3NG7bXjXW+Ow7kX
-	9U/J0ivkvUz7eN/nySd+MSHXipzePnbkDrUHc9H668U+7tbTqwPBsqC+eYpHeBesj2dL
-	K6vREAmyhba0hbsCAPwm3/JtuG1Uq1MkvD0Hai3oIL9T+PSq8xwcpccv8qDj8weJq3MC
-	mff6qp5ljEZhbdZGZhyL117u/SkwyxkgTA8GktMD6h6KrLijtUkXBQ/wrzGAV1saHSZ1
-	z6xMRU6y9IbAKW3s+eV/LZzCGgymE7/vLu1ikjp3cLCXCnQDGPX8MPZWmqh0unmOIwJ2
-	lOVA==
-X-Received: by 10.195.18.34 with SMTP id gj2mr446058wjd.82.1388368539187;
-	Sun, 29 Dec 2013 17:55:39 -0800 (PST)
-Received: from ?IPv6:2001:67c:20a1:1068:3e97:eff:fe6a:16ab?
-	([2001:67c:20a1:1068:3e97:eff:fe6a:16ab])
-	by mx.google.com with ESMTPSA id ks3sm4706885wjc.10.2013.12.29.17.55.37
-	for <multiple recipients>
-	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Sun, 29 Dec 2013 17:55:38 -0800 (PST)
-Message-ID: <52C0D294.6040103@gmail.com>
-Date: Mon, 30 Dec 2013 02:55:32 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:17.0) Gecko/20131103 Icedove/17.0.10
-MIME-Version: 1.0
-To: Ian Campbell <ijc@hellion.org.uk>
-Subject: Re: [PATCH 0/7] arm-uboot: support for different RAM bases
-References: <1388342839.32105.25.camel@hastur.hellion.org.uk>
-In-Reply-To: <1388342839.32105.25.camel@hastur.hellion.org.uk>
-X-Enigmail-Version: 1.6
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="QWd1G47AxXHS7Qth4DU7CcKDIVDXd5Jnb"
+	h=message-id:subject:from:to:cc:date:in-reply-to:references
+	:content-type:mime-version:content-transfer-encoding;
+	bh=L3M8LeV+Tr+bTrz8ZJfH/pPy8zjv+zj+3fRWgYrArN0=;
+	b=ke+p0KnS5/Ay2bos4ocQ01Shk+15AKNXTptRdEHgM3gXi/eev2fnGA/icfW/HbZkWC
+	Yb8X4SocWfiDBbQPmOSEBOjZFDm1u87JYqUMc0GKc45E0ngZYlrCq8Q/WUPvI/zCLYCI
+	wgoziAhPyTBoN2IVlLbatvJ8+NbmE9zcgzcgpnry9QMuU7YIsnX8xCM74yrVj9Od7Drt
+	ZQeuS5zf8I9g0z4QrkTCC5xxwPhNUiUmw39UU+Qa/FUA8Pk5oQu01h2pqDdXTA1un1ln
+	D8UwvWeHvl5vqGfoC72FzUNHllfiCPBUIIt1VGGucXqTGl49GHeac7Ohhi82igyHEi4n
+	W9mw==
+X-Received: by 10.112.157.194 with SMTP id wo2mr190022lbb.78.1388371509518;
+	Sun, 29 Dec 2013 18:45:09 -0800 (PST)
+Received: from [192.168.1.44] (ppp91-76-134-134.pppoe.mtu-net.ru.
+	[91.76.134.134]) by mx.google.com with ESMTPSA id
+	y11sm26775799lbm.13.2013.12.29.18.45.08 for <multiple recipients>
+	(version=SSLv3 cipher=RC4-SHA bits=128/128);
+	Sun, 29 Dec 2013 18:45:09 -0800 (PST)
+Message-ID: <1388371508.918.122.camel@opensuse.site>
+Subject: Re: aarch64: relocation 0x105 is not implemented yet.
+From: Andrey Borzenkov <arvidjaar@gmail.com>
+To: Leif Lindholm <leif.lindholm@linaro.org>
+Date: Mon, 30 Dec 2013 06:45:08 +0400
+In-Reply-To: <20131230004008.GD29433@bivouac.eciton.net>
+References: <1388252883.918.88.camel@opensuse.site>
+	<1388257239.918.92.camel@opensuse.site>
+	<CAF7UmSxjGcM5EQ8emMAaoQ8f_Cb7Qrf51k5vkuQzAWS0Sj8qkg@mail.gmail.com>
+	<1388294644.918.99.camel@opensuse.site>
+	<CAF7UmSwUcPmAfjzunGQyt6gVkoM7yfVR5Vi3QVF_EfKTu_4i1g@mail.gmail.com>
+	<CAF7UmSzi37e70uEt1c2b1Cnn9dO_MMcVaUNbjT7sgg-ZOhsyeA@mail.gmail.com>
+	<CAF7UmSzB_Xz6KVQDf8+y3hExJjKmkW8VGu3ej0iqRUEsH76TZQ@mail.gmail.com>
+	<1388325687.918.107.camel@opensuse.site>
+	<CAF7UmSwS9ZnSGYXxcnTBg_EADGAhuY5zw7gS04xPVJCeXTbWWQ@mail.gmail.com>
+	<1388343810.918.120.camel@opensuse.site>
+	<20131230004008.GD29433@bivouac.eciton.net>
+Content-Type: text/plain; charset="UTF-8"
+X-Mailer: Evolution 3.10.2 
+Mime-Version: 1.0
+Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:400c:c05::236
-Cc: grub-devel@gnu.org, Leif Lindholm <leif.lindholm@linaro.org>
+X-Received-From: 2a00:1450:4010:c04::235
+Cc: grub-devel@gnu.org
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -63,71 +68,36 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 30 Dec 2013 01:55:42 -0000
+X-List-Received-Date: Mon, 30 Dec 2013 02:45:21 -0000
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---QWd1G47AxXHS7Qth4DU7CcKDIVDXd5Jnb
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+В Пн, 30/12/2013 в 00:40 +0000, Leif Lindholm пишет:
+> On Sun, Dec 29, 2013 at 11:03:30PM +0400, Andrey Borzenkov wrote:
+> > В Вс, 29/12/2013 в 18:12 +0000, Leif Lindholm пишет:
+> > > On 29 December 2013 14:01, Andrey Borzenkov <arvidjaar@gmail.com> wrote:
+> > > >> On arm64_efi stripflags obviously.
+> > > >
+> > > > Yes, this works (i.e. - grub-mkimage does not fail). Of course, module
+> > > > relocation happens at run time and I do not have hardware or software to
+> > > > test it - could you do it? You can download RPM here:
+> > > >
+> > > > https://api.opensuse.org/build/home:arvidjaar:grub2-next:ARM/openSUSE_Factory/aarch64/grub2/grub2-arm64-efi-2.02~beta2-225.1.aarch64.rpm
+> > > 
+> > > Unfortunately, this link appears to require authentication.
+> > > 
+> > 
+> > Sorry.
+> > 
+> > https://dl.dropboxusercontent.com/u/25585681/grub2-arm64-efi-2.02~beta2-225.1.aarch64.rpm
+> > https://dl.dropboxusercontent.com/u/25585681/grub2-2.02~beta2-225.1.aarch64.rpm
+> 
+> Thanks, but lacking liblzma.so.5 and libdevmapper.so.1.03 - any chance
+> you could pass those across?
+> 
 
-On 29.12.2013 19:47, Ian Campbell wrote:
-> The current arm-uboot image type is hardcoded to run at address
-> 0x08000000 which means that it cannot be used on ARM systems which do
-> not have RAM starting from address 0 (which is many of them). This is a=
+You can actually use your own user tools on any platform, but let's make
+it simple - here is standalone image:
 
-> bit of a problem for distros.
->=20
-> The following series attempts to address this by only performing a
-> partial link of the arm-uboot kernel.img at build time and enhancing
-> grub-mkimage to finalise the link to a specific address while building
-> the core.img.
->=20
-> I have test this on a Midway system, which has RAM at address 0, linkin=
-g
-> to a variety of addresses (0x{0,1,4}8000000) and on a cubieboard2 which=
-
-> has RAM at 0x40000000-0x80000000 linked at 0x48000000. (there is an
-> unrelated issue on cubieboard2 relating to the scan for the uboot API
-> signature, which I'm still investigating, but I hacked around it here
-> and things worked fine otherwise).
->=20
-Is there a way to make uboot to load GRUB at some appropriate address.
-We can do relocations in the startup code if needed.
-> I have done build only tests of arm64-efi, i386-pc and x86_64-efi. Afte=
-r
-> running grub-mkimage under faketime the resulting binaries are bit for
-> bit identical in every case (faketime due to the timestamp in the PE
-> header).
->=20
-> I haven't yet integrated this into grub-install, I need to think a bit
-> more about how to automagically determine the correct link address for =
-a
-> given platform.
->=20
-> If no target address is given then the existing hardcoded address
-> (0x08000000) is used as the default.
->=20
-> Please CC on any replies since I'm not subscribed.
->=20
-> Ian.
->=20
->=20
+https://dl.dropboxusercontent.com/u/25585681/grubaarch64.efi
 
 
-
---QWd1G47AxXHS7Qth4DU7CcKDIVDXd5Jnb
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.15 (GNU/Linux)
-Comment: Using GnuPG with Icedove - http://www.enigmail.net/
-
-iF4EAREKAAYFAlLA0pkACgkQmBXlbbo5nOsauwEApo/pUsLHNq1W59DgYzkoZm+y
-ootjpEJJft5y+YTUdFEBAKVcoY2o/UHGzPeQvp8m7JeNWG7jCJwcShyWMxO0q6f+
-=kruX
------END PGP SIGNATURE-----
-
---QWd1G47AxXHS7Qth4DU7CcKDIVDXd5Jnb--
 
