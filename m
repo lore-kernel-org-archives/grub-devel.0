@@ -1,52 +1,36 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Vxf3b-0006B8-C1
-	for mharc-grub-devel@gnu.org; Mon, 30 Dec 2013 10:47:07 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:47315)
+	id 1VxfKh-00012G-Jr
+	for mharc-grub-devel@gnu.org; Mon, 30 Dec 2013 11:04:47 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:50558)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1Vxf3R-0006AC-Q2
-	for grub-devel@gnu.org; Mon, 30 Dec 2013 10:47:06 -0500
+	(envelope-from <andreas@heider.io>) id 1VxfKa-0000yw-SM
+	for grub-devel@gnu.org; Mon, 30 Dec 2013 11:04:46 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1Vxf3G-00072E-0i
-	for grub-devel@gnu.org; Mon, 30 Dec 2013 10:46:57 -0500
-Received: from mail-lb0-x233.google.com ([2a00:1450:4010:c04::233]:35405)
+	(envelope-from <andreas@heider.io>) id 1VxfKU-000420-VV
+	for grub-devel@gnu.org; Mon, 30 Dec 2013 11:04:40 -0500
+Received: from ks35366.kimsufi.com ([213.251.186.122]:57263 helo=meetr.de)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1Vxf3F-00071z-OW
-	for grub-devel@gnu.org; Mon, 30 Dec 2013 10:46:45 -0500
-Received: by mail-lb0-f179.google.com with SMTP id w7so5706079lbi.10
-	for <grub-devel@gnu.org>; Mon, 30 Dec 2013 07:46:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:subject:from:to:date:in-reply-to:references:content-type
-	:mime-version:content-transfer-encoding;
-	bh=VSQEZEPu9lwoRW8tWnA9ZP4NcS+sw9vhXDjnuJr4g9k=;
-	b=OZwsJAKKERe1t486qeXNWTaiJ7wk1fjbvtb64dezTqxjFIP9KHsegepdKwoyXlJhTw
-	VSuNWGPHY/lWhkYWvBjSSNEMmpLTeum5oI5K1s7rhPaaui15TipETfAFXR9yvc0MNpV6
-	hFV/nv5RdVTCF59MrLvUJG0FYGpwb5Uies4cr7XwsBu7JpUiUKj2l6wCSCY8s3njK5c1
-	o58l++owZmZAZTibOj0FGQMQp+XGExdkhurYFS+7eklZbIj+CljHrgfXakMPXhOXZual
-	KR0fuKm47MZ4JWN/521W8+j63Na1NrKyrUdzIc5E4bKvdKAELrmWzvJjEOkmu425lYex
-	p77w==
-X-Received: by 10.152.29.202 with SMTP id m10mr27531798lah.23.1388418404584;
-	Mon, 30 Dec 2013 07:46:44 -0800 (PST)
-Received: from [192.168.1.44] (ppp91-76-134-134.pppoe.mtu-net.ru.
-	[91.76.134.134]) by mx.google.com with ESMTPSA id
-	di11sm36033759lac.0.2013.12.30.07.46.43 for <grub-devel@gnu.org>
-	(version=SSLv3 cipher=RC4-SHA bits=128/128);
-	Mon, 30 Dec 2013 07:46:44 -0800 (PST)
-Message-ID: <1388418403.918.129.camel@opensuse.site>
-Subject: Re: [PATCH 6/7] mkimage: support images which require full
-	relocation at mkimage time.
-From: Andrey Borzenkov <arvidjaar@gmail.com>
+	(envelope-from <andreas@heider.io>) id 1VxfKU-00041s-L3
+	for grub-devel@gnu.org; Mon, 30 Dec 2013 11:04:34 -0500
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by meetr.de (Postfix) with ESMTP id 4E2F64E04B6;
+	Mon, 30 Dec 2013 17:04:33 +0100 (CET)
+Received: from meetr.de ([127.0.0.1])
+	by localhost (ks35366.kimsufi.com [127.0.0.1]) (amavisd-new, port 10024)
+	with ESMTP id IARPkIaR0jLJ; Mon, 30 Dec 2013 17:04:33 +0100 (CET)
+Received: from localhost.localdomain (p4FECB82B.dip0.t-ipconnect.de
+	[79.236.184.43]) (Authenticated sender: andreas@heider.io)
+	by meetr.de (Postfix) with ESMTPSA id CB84E4E04B1;
+	Mon, 30 Dec 2013 17:04:32 +0100 (CET)
+From: Andreas Heider <andreas@heider.io>
 To: grub-devel@gnu.org
-Date: Mon, 30 Dec 2013 19:46:43 +0400
-In-Reply-To: <1388342856-18317-6-git-send-email-ijc@hellion.org.uk>
-References: <1388342839.32105.25.camel@hastur.hellion.org.uk>
-	<1388342856-18317-6-git-send-email-ijc@hellion.org.uk>
-Content-Type: text/plain; charset="UTF-8"
-X-Mailer: Evolution 3.10.2 
-Mime-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:4010:c04::233
+Subject: [PATCH] Add apple_set_os command
+Date: Mon, 30 Dec 2013 17:04:26 +0100
+Message-Id: <1388419466-2023-1-git-send-email-andreas@heider.io>
+X-Mailer: git-send-email 1.8.5.2
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6.x
+X-Received-From: 213.251.186.122
+Cc: Andreas Heider <andreas@heider.io>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -59,29 +43,128 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 30 Dec 2013 15:47:06 -0000
+X-List-Received-Date: Mon, 30 Dec 2013 16:04:46 -0000
 
-В Вс, 29/12/2013 в 18:47 +0000, Ian Campbell пишет:
-> @@ -1530,9 +1551,9 @@ SUFFIX (load_image) (const char *kernel_path, size_t *exec_size,
->    for (i = 0; i < num_sections; i++)
->      section_vaddresses[i] = section_addresses[i] + image_target->vaddr_offset;
->  
-> -  if (!grub_image_needs_reloc(image_target))
-> +  if (!grub_image_needs_reloc(image_target) || grub_image_needs_abs_reloc(image_target))
->      {
+The EFI on current macbooks configures hardware differently depending
+on wether it is booting Mac OS X or a different os, for example
+disabling the internal GPU completely on some models.
 
-grub_image_needs_reloc implies grub_image_need_abs_reloc. Looks like one
-of hunks should be dropped?
+Mac OS X identifies itself using a custom EFI protocol.
 
-> @@ -922,11 +923,16 @@ grub_arm_reloc_jump24 (grub_uint32_t *target, Elf32_Addr sym_addr)
->  static int grub_image_needs_reloc(const struct grub_install_image_target_desc *target)
->  {
->    if (target->id == IMAGE_EFI)
->      return 1;
-> -  return 0;
-> +  return grub_image_needs_abs_reloc(target);
->  }
->  
+This adds a command that fakes the os identification, making all
+hardware accessible.
+---
+ grub-core/Makefile.core.def         |  6 +++
+ grub-core/commands/efi/applesetos.c | 82 +++++++++++++++++++++++++++++++++++++
+ 2 files changed, 88 insertions(+)
+ create mode 100644 grub-core/commands/efi/applesetos.c
 
+diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
+index 42443bc..dc9c4de 100644
+--- a/grub-core/Makefile.core.def
++++ b/grub-core/Makefile.core.def
+@@ -742,6 +742,12 @@ module = {
+ };
+ 
+ module = {
++  name = applesetos;
++  common = commands/efi/applesetos.c;
++  enable = efi;
++};
++
++module = {
+   name = blocklist;
+   common = commands/blocklist.c;
+ };
+diff --git a/grub-core/commands/efi/applesetos.c b/grub-core/commands/efi/applesetos.c
+new file mode 100644
+index 0000000..9464307
+--- /dev/null
++++ b/grub-core/commands/efi/applesetos.c
+@@ -0,0 +1,82 @@
++/* applesetos.c - Pretend to be Mac OS X. */
++/*
++ *  GRUB  --  GRand Unified Bootloader
++ *  Copyright (C) 2013  Free Software Foundation, Inc.
++ *
++ *  GRUB is free software: you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published by
++ *  the Free Software Foundation, either version 3 of the License, or
++ *  (at your option) any later version.
++ *
++ *  GRUB is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ *  GNU General Public License for more details.
++ *
++ *  You should have received a copy of the GNU General Public License
++ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
++ */
++#include <grub/efi/api.h>
++#include <grub/efi/efi.h>
++#include <grub/command.h>
++/* For NULL.  */
++#include <grub/mm.h>
++
++GRUB_MOD_LICENSE ("GPLv3+");
++
++#define GRUB_EFI_APPLE_SET_OS_PROTOCOL_GUID  \
++  { 0xc5c5da95, 0x7d5c, 0x45e6, \
++    { 0xb2, 0xf1, 0x3f, 0xd5, 0x2b, 0xb1, 0x00, 0x77 } \
++  }
++
++struct grub_efi_apple_set_os_interface
++{
++  grub_efi_uint64_t version;
++  void (*set_os_version) (const grub_efi_char8_t *os_version);
++  void (*set_os_vendor) (const grub_efi_char8_t *os_vendor);
++};
++typedef struct grub_efi_apple_set_os_interface grub_efi_apple_set_os_interface_t;
++
++static const grub_efi_char8_t apple_os_version[] = "Mac OS X 10.9";
++static const grub_efi_char8_t apple_os_vendor[]  = "Apple Inc.";
++
++static grub_err_t
++grub_cmd_apple_set_os (grub_command_t cmd __attribute__ ((unused)),
++                       int argc __attribute__ ((unused)),
++                       char **args __attribute__ ((unused)))
++{
++  grub_efi_guid_t apple_set_os_guid = GRUB_EFI_APPLE_SET_OS_PROTOCOL_GUID;
++  grub_efi_apple_set_os_interface_t *set_os;
++  set_os = grub_efi_locate_protocol (&apple_set_os_guid, 0);
++  if (!set_os) {
++    return grub_error (GRUB_ERR_FILE_NOT_FOUND,
++                       "Could not locate the apple set os protocol.");
++  }
++
++  if (set_os->version != 0)
++    {
++      efi_call_1 (set_os->set_os_version, apple_os_version);
++      grub_printf("Set os version to %s\n", apple_os_version);
++    }
++
++  if (set_os->version == 2)
++    {
++      efi_call_1 (set_os->set_os_vendor, apple_os_vendor);
++      grub_printf("Set os vendor to %s\n", apple_os_vendor);
++    }
++
++  return 0;
++}
++
++static grub_command_t cmd;
++
++GRUB_MOD_INIT(applesetos)
++{
++  cmd = grub_register_command ("apple_set_os", grub_cmd_apple_set_os, NULL,
++                               "Register as Apple Inc. Mac OS X 10.9.");
++}
++
++GRUB_MOD_FINI(applesetos)
++{
++  grub_unregister_command (cmd);
++}
+-- 
+1.8.5.2
 
 
