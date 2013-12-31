@@ -1,42 +1,57 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Vy2R2-0003vX-Aw
-	for mharc-grub-devel@gnu.org; Tue, 31 Dec 2013 11:44:52 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:44107)
+	id 1Vy6jl-0006T7-6a
+	for mharc-grub-devel@gnu.org; Tue, 31 Dec 2013 16:20:29 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:50712)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <ijc@hellion.org.uk>) id 1Vy2Qt-0003pz-8k
-	for grub-devel@gnu.org; Tue, 31 Dec 2013 11:44:50 -0500
+	(envelope-from <lists@colorremedies.com>) id 1Vy6jd-0006S0-H3
+	for grub-devel@gnu.org; Tue, 31 Dec 2013 16:20:27 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <ijc@hellion.org.uk>) id 1Vy2Ql-0001eJ-RX
-	for grub-devel@gnu.org; Tue, 31 Dec 2013 11:44:43 -0500
-Received: from benson.vm.bytemark.co.uk ([212.110.190.137]:58746)
+	(envelope-from <lists@colorremedies.com>) id 1Vy6jX-0004bc-Hj
+	for grub-devel@gnu.org; Tue, 31 Dec 2013 16:20:21 -0500
+Received: from [50.115.112.57] (port=60669 helo=slmp-550-94.slc.westdc.net)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <ijc@hellion.org.uk>) id 1Vy2Ql-0001e9-IT
-	for grub-devel@gnu.org; Tue, 31 Dec 2013 11:44:35 -0500
-Received: from host86-160-140-160.range86-160.btcentralplus.com
-	([86.160.140.160] helo=[192.168.1.72])
-	by benson.vm.bytemark.co.uk with esmtpsa
-	(TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.72)
-	(envelope-from <ijc@hellion.org.uk>)
-	id 1Vy2Qj-0000nX-1i; Tue, 31 Dec 2013 16:44:33 +0000
-Message-ID: <1388508272.22802.21.camel@hastur.hellion.org.uk>
-Subject: Re: [PATCH 6/7] mkimage: support images which require full
-	relocation at mkimage time.
-From: Ian Campbell <ijc@hellion.org.uk>
-To: Francesco Lavra <francescolavra.fl@gmail.com>
-Date: Tue, 31 Dec 2013 16:44:32 +0000
-In-Reply-To: <52C2D262.9050202@gmail.com>
-References: <1388342839.32105.25.camel@hastur.hellion.org.uk>
-	<1388342856-18317-6-git-send-email-ijc@hellion.org.uk>
-	<52C2D262.9050202@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-X-Mailer: Evolution 3.4.4-4+b1 
-Mime-Version: 1.0
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
-X-Received-From: 212.110.190.137
-Cc: The development of GNU GRUB <grub-devel@gnu.org>,
-	Leif Lindholm <leif.lindholm@linaro.org>,
-	Vladimir Serbinenko <phcoder@gmail.com>
+	(envelope-from <lists@colorremedies.com>) id 1Vy6jX-0004bV-9F
+	for grub-devel@gnu.org; Tue, 31 Dec 2013 16:20:15 -0500
+Received: from c-50-183-15-223.hsd1.co.comcast.net ([50.183.15.223]:62259
+	helo=[192.168.1.145])
+	by slmp-550-94.slc.westdc.net with esmtpsa (TLSv1:AES128-SHA:128)
+	(Exim 4.82) (envelope-from <lists@colorremedies.com>)
+	id 1Vy6jT-002Vmg-2p; Tue, 31 Dec 2013 14:20:11 -0700
+Content-Type: text/plain; charset=utf-8
+Mime-Version: 1.0 (Mac OS X Mail 6.6 \(1510\))
+Subject: Re: booting btrfs
+From: Chris Murphy <lists@colorremedies.com>
+In-Reply-To: <20131231075048.GA16706@linux-dsax.tai.apac.novell.com>
+Date: Tue, 31 Dec 2013 14:20:10 -0700
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <A9A83CCB-3F53-4C15-90D4-6F7B9AD5435B@colorremedies.com>
+References: <52B3376A.7030301@gmail.com>
+	<CAOx4COVPq906xv0WyG1+XFXv+nUP-KnR+TZ2_Eu19O4gV94MMA@mail.gmail.com>
+	<52B4364F.9020900@gmail.com>
+	<CAOx4COXRr1pSO0N9q7kxYRv1WToOxy09Q4z12Km8wKK3Oh-Dbg@mail.gmail.com>
+	<946948C6-BC06-4E4E-A22A-DF6EF86802DE@colorremedies.com>
+	<CAOx4COVrGuoy2eNWqzMDUMPcjehD2NwUp3p_nhnaHDfECG5cYg@mail.gmail.com>
+	<2FA74EFF-1716-4BDA-A8CA-4C63B0682325@colorremedies.com>
+	<20131230101816.GA12355@linux-dsax.tai.apac.novell.com>
+	<52C158EC.1030508@gmail.com>
+	<CAA91j0VfXta+pQGDgOmBEBG=VO0qre--XnfsikY=gBO47eGSXw@mail.gmail.com>
+	<20131231075048.GA16706@linux-dsax.tai.apac.novell.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>,
+	Michael Chang <mchang@suse.com>
+X-Mailer: Apple Mail (2.1510)
+X-AntiAbuse: This header was added to track abuse,
+	please include it with any abuse report
+X-AntiAbuse: Primary Hostname - slmp-550-94.slc.westdc.net
+X-AntiAbuse: Original Domain - gnu.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - colorremedies.com
+X-Get-Message-Sender-Via: slmp-550-94.slc.westdc.net: authenticated_id:
+	whatever@colorremedies.com
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6.x
+X-Received-From: 50.115.112.57
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -49,90 +64,82 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 31 Dec 2013 16:44:50 -0000
-
-On Tue, 2013-12-31 at 15:19 +0100, Francesco Lavra wrote:
-> On 12/29/2013 07:47 PM, Ian Campbell wrote:
-> > diff --git a/util/grub-mkimagexx.c b/util/grub-mkimagexx.c
-> > index b4216ff..186d259 100644
-> > --- a/util/grub-mkimagexx.c
-> > +++ b/util/grub-mkimagexx.c
-> > @@ -378,6 +378,7 @@ SUFFIX (relocate_symbols) (Elf_Ehdr *e, Elf_Shdr *sections,
-> >  			   Elf_Shdr *symtab_section, Elf_Addr *section_addresses,
-> >  			   Elf_Half section_entsize, Elf_Half num_sections,
-> >  			   void *jumpers, Elf_Addr jumpers_addr,
-> > +			   Elf_Addr bss_addr, size_t bss_size,
-> >  			   const struct grub_install_image_target_desc *image_target)
-> >  {
-> >    Elf_Word symtab_size, sym_size, num_syms;
-> > @@ -416,10 +417,14 @@ SUFFIX (relocate_symbols) (Elf_Ehdr *e, Elf_Shdr *sections,
-> >          }
-> >        else if (cur_index == STN_UNDEF)
-> >  	{
-> > -	  if (sym->st_name)
-> > +	  if (strcmp (name, "__bss_start") == 0 && bss_addr)
-> > +	      sym->st_value = bss_addr;
-> > +	  else if (strcmp (name, "_end") == 0 && bss_addr)
-> > +	      sym->st_value = bss_addr + bss_size;
-> > +	  else if (sym->st_name)
-> >  	    grub_util_error ("undefined symbol %s", name);
-> > -	  else
-> > -	    continue;
-> > +
-> > +	  continue;
-> >  	}
-> >        else if (cur_index >= num_sections)
-> >  	grub_util_error ("section %d does not exist", cur_index);
-> > @@ -584,7 +589,7 @@ static void
-> >  SUFFIX (relocate_addresses) (Elf_Ehdr *e, Elf_Shdr *sections,
-> >  			     Elf_Addr *section_addresses,
-> >  			     Elf_Half section_entsize, Elf_Half num_sections,
-> > -			     const char *strtab,
-> > +			     const char *strtab, grub_uint64_t target_address,
-> >  			     char *pe_target, Elf_Addr tramp_off,
-> >  			     Elf_Addr got_off,
-> >  			     const struct grub_install_image_target_desc *image_target)
-> > @@ -867,6 +872,7 @@ SUFFIX (relocate_addresses) (Elf_Ehdr *e, Elf_Shdr *sections,
-> >  		   {
-> >  		   case R_ARM_ABS32:
-> >  		     {
-> > +		       sym_addr += target_address;
-> >  		       grub_util_info ("  ABS32:\ttarget=0x%08lx\toffset=(0x%08x)",
-> >  				       (unsigned long) ((char *) target
-> >  							- (char *) e),
-> > @@ -928,7 +934,7 @@ SUFFIX (relocate_addresses) (Elf_Ehdr *e, Elf_Shdr *sections,
-> >  			   grub_uint32_t tr_addr;
-> >  			   grub_int32_t new_offset;
-> >  			   tr_addr = (char *) tr - (char *) pe_target
-> > -			     - target_section_addr;
-> > +			     - (target_address - target_section_addr);
-> 
-> target_section_addr was being subtracted from tr before, now it's being
-> added; I guess this is not intentional.
-
-Hrm, yes, it does look suspicious. Good spot.
-
-I added some debug prints to all of this and it came out correct, i.e.
-with this change tr_addr (which is actually an offset) is 0x9290 and
-without it tr_addr is 0xb8009290, which is clearly nonsense. The
-trampolines are placed at 0x9290-0x92a0 (n.b. .bss, which is supposed to
-be right after the trampolines, is from offset 0x92a0, which matches).
-
-I suppose something elsewhere accounts for this offset the other way
-around and everything comes out in the wash. I'll investigate properly
-in the new year.
-
-The R_ARM_THM_{CALL,JUMP*} case is also unchanged, but I don't actually
-see any interworking in that direction so that case never triggers, it
-should certainly be changed to be the same in both cases, whatever that
-turns out to be.
-
-Ian.
-
-> 
-> --
-> Francesco
-> 
+X-List-Received-Date: Tue, 31 Dec 2013 21:20:27 -0000
 
 
+On Dec 31, 2013, at 12:50 AM, Michael Chang <mchang@suse.com> wrote:
+
+> On Mon, Dec 30, 2013 at 03:52:36PM +0400, Andrey Borzenkov wrote:
+>> On Mon, Dec 30, 2013 at 3:28 PM, Vladimir '=CF=86-coder/phcoder' =
+Serbinenko
+>> <phcoder@gmail.com> wrote:
+>>> On 30.12.2013 11:18, Michael Chang wrote:
+>>>> On Mon, Dec 23, 2013 at 08:43:34PM -0700, Chris Murphy wrote:
+>>>>>=20
+>>>>> On Dec 23, 2013, at 7:26 PM, Michael Chang <mchang@suse.com> =
+wrote:
+>>>>>=20
+>>>>>> Now I tend to agree that supporting config for snapshot booting
+>>>>>> shouldn't be upstream's consideration due to it's compliexity and
+>>>>>> dependency to system, Despite on this, I still like to ask : Did
+>>>>>> upstream think about any patch trying to provide relative path =
+support
+>>>>>> for btrfs subvolume name or id's a worthy work or not?
+>>>>>=20
+>>>>> My vague recollection is that it did used to work this way before =
+2.00, but maybe was unintended?
+>>>>=20
+>>>> It used to follow relative path of set-default volume, but was =
+reverted
+>>>> to always use absolute path of real root. It's similar to my =
+question
+>>>> but mine is to have a path intepretation per any subvolume set via
+>>>> environment variable or so.
+>>>>=20
+>>>> It will work like this way.
+>>>>=20
+>>>> set btrfs_subvol=3D.snapshot_1
+>>>> <All path intepretation by the .snapshot_1 subvolume ..>
+>>>>=20
+>>>> set btrfs_subvol=3D.snapshot_2
+>>>> <All path intepretation by the .snapshot_2 subvolume ..>
+>>>>=20
+>>>> But this would bring ambiguous path back that I'm not sure a good =
+idea
+>>>> or not to have such feature.
+>>>>=20
+>>> No. Just add $btrfs_subvol into paths that you want modified.
+>>=20
+>> I do not think that even this is required. We already have
+>> ${config_directory} so configuraton simply can be done relative to =
+it.
+>=20
+> Thanks for pointing me this. I think we can try to figure out
+> subvolume dynamically by combining it with ${prefix}. The script would
+> look like this.
+>=20
+> regexp --set=3Dprefix_path "(/.*)" "$prefix"
+> regexp --set=3Dconfig_directory_path "(/.*)" "$config_directory"
+> regexp --set=3Dsubvol "(.*)$prefix_path" "$config_directory_path"
+>=20
+> if [ -n "$subvol" -a -d "$subvol" ]; then
+>  rootflags=3D"rootflags=3Dsubvol=3D${subvol}"
+> else
+>  rootflags=3D""
+>  subvol=3D""
+> fi
+>=20
+> linux ${subvol}/boot/kernel $rootflags
+> initrd ${subvol}/boot/initrd
+
+Don't those last two lines hardwire a /boot directory? To me this =
+implies /boot is assumed to be a directory on a Btrfs rootfs, and will =
+be snapshot along with rootfs.
+
+To keep /boot stable it seems it should either be in a boot subvolume so =
+that it's separate from rootfs, or maybe even in the short term could be =
+an e.g. ext4, partition.
+
+
+Chris Murphy=
 
