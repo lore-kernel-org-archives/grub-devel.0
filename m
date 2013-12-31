@@ -1,62 +1,55 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Vxu95-0004sr-VH
-	for mharc-grub-devel@gnu.org; Tue, 31 Dec 2013 02:53:47 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:53924)
+	id 1Vy08e-0000C6-Az
+	for mharc-grub-devel@gnu.org; Tue, 31 Dec 2013 09:17:44 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:47727)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <mchang.novell@gmail.com>) id 1Vxu90-0004pZ-9F
-	for grub-devel@gnu.org; Tue, 31 Dec 2013 02:53:46 -0500
+	(envelope-from <francescolavra.fl@gmail.com>) id 1Vy08U-0008TH-4X
+	for grub-devel@gnu.org; Tue, 31 Dec 2013 09:17:42 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <mchang.novell@gmail.com>) id 1Vxu8v-0003rk-Is
-	for grub-devel@gnu.org; Tue, 31 Dec 2013 02:53:42 -0500
-Received: from mail-ob0-x230.google.com ([2607:f8b0:4003:c01::230]:45796)
+	(envelope-from <francescolavra.fl@gmail.com>) id 1Vy08L-0003Jh-N3
+	for grub-devel@gnu.org; Tue, 31 Dec 2013 09:17:34 -0500
+Received: from mail-ea0-x236.google.com ([2a00:1450:4013:c01::236]:57212)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <mchang.novell@gmail.com>) id 1Vxu8v-0003re-CH
-	for grub-devel@gnu.org; Tue, 31 Dec 2013 02:53:37 -0500
-Received: by mail-ob0-f176.google.com with SMTP id vb8so12348841obc.7
-	for <grub-devel@gnu.org>; Mon, 30 Dec 2013 23:53:36 -0800 (PST)
+	(envelope-from <francescolavra.fl@gmail.com>) id 1Vy08L-0003Jc-F7
+	for grub-devel@gnu.org; Tue, 31 Dec 2013 09:17:25 -0500
+Received: by mail-ea0-f182.google.com with SMTP id a15so5610501eae.27
+	for <grub-devel@gnu.org>; Tue, 31 Dec 2013 06:17:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=sender:date:from:to:subject:message-id:references:mime-version
-	:content-type:content-disposition:content-transfer-encoding
-	:in-reply-to:user-agent;
-	bh=RI2zgzEBcMv1FtPAA5SAeFpfskJk3nTj9Nd1zFCn+uQ=;
-	b=Hg8+N/J03J/JY9VyGH3v91ynrlygd7pJQB1+o2ZADCE7C5i32VkUu4mH8hv51597O2
-	pSD0DEoOcUyubUP1HFtNTNqY6L0YbFzbeKIFgD723YsKP3qbnFh3/+QWLzGe2Dtbob1f
-	AyRlKD5yYR0TTGqTj3sCeXpCgDhz3PZURx9pyC6OfK5ovC1lbc75xrV5usjJIkXUkfGI
-	a7yFp1Nh7PeldZEwRRtq9Kw9WVk+0c3fSDM+Uuriu6menoUL56Re6cMyajTbE92N+xKa
-	fOxg/TCe6L0wBgEsL9vsZOylfQWQZ1tb0rwuHHRwidJNieJlRV5PP2pDMP670Do07d0H
-	j36w==
-X-Received: by 10.182.196.3 with SMTP id ii3mr46573901obc.11.1388476416496;
-	Mon, 30 Dec 2013 23:53:36 -0800 (PST)
-Received: from linux-dsax.tai.apac.novell.com ([130.57.30.250])
-	by mx.google.com with ESMTPSA id qh4sm57466427obc.4.2013.12.30.23.53.33
-	for <grub-devel@gnu.org>
+	h=message-id:date:from:user-agent:mime-version:to:cc:subject
+	:references:in-reply-to:content-type:content-transfer-encoding;
+	bh=axWvolhtMNaE9A8AJzJwg2mHS1e36iGUUKrMbHyEw8A=;
+	b=s0HfRDOdXYmxofS4YtkAKZvhsDmarG1SbuWApyGk3rtVqHj+OEDjRji26qEXxZ1rvX
+	3T7qXOprzxWw4HT81Jywfl1WzfTWrJ25bfdGApvNDklnIMUWwWVg2N54kx/Pxpip6WCz
+	wEadIZ2Fb88LGlTgTcsrwLc1CWY4zlMIGTt1uQFiOvOqpPOYHqz8DQziRLLUuSntKFuv
+	rF+pPvxxqdO9uPPp2RRIyku9ac9YbvSOkSp9aDBw+UCFbVVrSBYaoeSWZJr1zbut/T+H
+	tTUA0+ZUOeybYvw++i+axbsYxTNjNuOc2C+xtA0b9b8ltYZCs136QCuXsrGcysMyysjL
+	KA4g==
+X-Received: by 10.15.49.193 with SMTP id j41mr59294991eew.10.1388499443989;
+	Tue, 31 Dec 2013 06:17:23 -0800 (PST)
+Received: from [192.168.56.2] (adsl-ull-216-135.44-151.net24.it.
+	[151.44.135.216]) by mx.google.com with ESMTPSA id
+	l4sm118564801een.13.2013.12.31.06.17.21 for <multiple recipients>
 	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Mon, 30 Dec 2013 23:53:35 -0800 (PST)
-Sender: =?UTF-8?B?5by15paH6I+v?= <mchang.novell@gmail.com>
-Date: Tue, 31 Dec 2013 15:50:48 +0800
-From: Michael Chang <mchang@suse.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: booting btrfs
-Message-ID: <20131231075048.GA16706@linux-dsax.tai.apac.novell.com>
-References: <52B3376A.7030301@gmail.com>
-	<CAOx4COVPq906xv0WyG1+XFXv+nUP-KnR+TZ2_Eu19O4gV94MMA@mail.gmail.com>
-	<52B4364F.9020900@gmail.com>
-	<CAOx4COXRr1pSO0N9q7kxYRv1WToOxy09Q4z12Km8wKK3Oh-Dbg@mail.gmail.com>
-	<946948C6-BC06-4E4E-A22A-DF6EF86802DE@colorremedies.com>
-	<CAOx4COVrGuoy2eNWqzMDUMPcjehD2NwUp3p_nhnaHDfECG5cYg@mail.gmail.com>
-	<2FA74EFF-1716-4BDA-A8CA-4C63B0682325@colorremedies.com>
-	<20131230101816.GA12355@linux-dsax.tai.apac.novell.com>
-	<52C158EC.1030508@gmail.com>
-	<CAA91j0VfXta+pQGDgOmBEBG=VO0qre--XnfsikY=gBO47eGSXw@mail.gmail.com>
+	Tue, 31 Dec 2013 06:17:23 -0800 (PST)
+Message-ID: <52C2D262.9050202@gmail.com>
+Date: Tue, 31 Dec 2013 15:19:14 +0100
+From: Francesco Lavra <francescolavra.fl@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux i686;
+	rv:7.0.1) Gecko/20110929 Thunderbird/7.0.1
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAA91j0VfXta+pQGDgOmBEBG=VO0qre--XnfsikY=gBO47eGSXw@mail.gmail.com>
-User-Agent: Mutt/1.5.21 (2010-09-15)
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: [PATCH 6/7] mkimage: support images which require full relocation
+	at mkimage time.
+References: <1388342839.32105.25.camel@hastur.hellion.org.uk>
+	<1388342856-18317-6-git-send-email-ijc@hellion.org.uk>
+In-Reply-To: <1388342856-18317-6-git-send-email-ijc@hellion.org.uk>
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2607:f8b0:4003:c01::230
+X-Received-From: 2a00:1450:4013:c01::236
+Cc: Vladimir Serbinenko <phcoder@gmail.com>,
+	Leif Lindholm <leif.lindholm@linaro.org>, Ian Campbell <ijc@hellion.org.uk>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -69,99 +62,66 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 31 Dec 2013 07:53:46 -0000
+X-List-Received-Date: Tue, 31 Dec 2013 14:17:43 -0000
 
-On Mon, Dec 30, 2013 at 03:52:36PM +0400, Andrey Borzenkov wrote:
-> On Mon, Dec 30, 2013 at 3:28 PM, Vladimir 'φ-coder/phcoder' Serbinenko
-> <phcoder@gmail.com> wrote:
-> > On 30.12.2013 11:18, Michael Chang wrote:
-> >> On Mon, Dec 23, 2013 at 08:43:34PM -0700, Chris Murphy wrote:
-> >>>
-> >>> On Dec 23, 2013, at 7:26 PM, Michael Chang <mchang@suse.com> wrote:
-> >>>
-> >>>> Now I tend to agree that supporting config for snapshot booting
-> >>>> shouldn't be upstream's consideration due to it's compliexity and
-> >>>> dependency to system, Despite on this, I still like to ask : Did
-> >>>> upstream think about any patch trying to provide relative path support
-> >>>> for btrfs subvolume name or id's a worthy work or not?
-> >>>
-> >>> My vague recollection is that it did used to work this way before 2.00, but maybe was unintended?
-> >>
-> >> It used to follow relative path of set-default volume, but was reverted
-> >> to always use absolute path of real root. It's similar to my question
-> >> but mine is to have a path intepretation per any subvolume set via
-> >> environment variable or so.
-> >>
-> >> It will work like this way.
-> >>
-> >> set btrfs_subvol=.snapshot_1
-> >> <All path intepretation by the .snapshot_1 subvolume ..>
-> >>
-> >> set btrfs_subvol=.snapshot_2
-> >> <All path intepretation by the .snapshot_2 subvolume ..>
-> >>
-> >> But this would bring ambiguous path back that I'm not sure a good idea
-> >> or not to have such feature.
-> >>
-> > No. Just add $btrfs_subvol into paths that you want modified.
-> 
-> I do not think that even this is required. We already have
-> ${config_directory} so configuraton simply can be done relative to it.
+On 12/29/2013 07:47 PM, Ian Campbell wrote:
+> diff --git a/util/grub-mkimagexx.c b/util/grub-mkimagexx.c
+> index b4216ff..186d259 100644
+> --- a/util/grub-mkimagexx.c
+> +++ b/util/grub-mkimagexx.c
+> @@ -378,6 +378,7 @@ SUFFIX (relocate_symbols) (Elf_Ehdr *e, Elf_Shdr *sections,
+>  			   Elf_Shdr *symtab_section, Elf_Addr *section_addresses,
+>  			   Elf_Half section_entsize, Elf_Half num_sections,
+>  			   void *jumpers, Elf_Addr jumpers_addr,
+> +			   Elf_Addr bss_addr, size_t bss_size,
+>  			   const struct grub_install_image_target_desc *image_target)
+>  {
+>    Elf_Word symtab_size, sym_size, num_syms;
+> @@ -416,10 +417,14 @@ SUFFIX (relocate_symbols) (Elf_Ehdr *e, Elf_Shdr *sections,
+>          }
+>        else if (cur_index == STN_UNDEF)
+>  	{
+> -	  if (sym->st_name)
+> +	  if (strcmp (name, "__bss_start") == 0 && bss_addr)
+> +	      sym->st_value = bss_addr;
+> +	  else if (strcmp (name, "_end") == 0 && bss_addr)
+> +	      sym->st_value = bss_addr + bss_size;
+> +	  else if (sym->st_name)
+>  	    grub_util_error ("undefined symbol %s", name);
+> -	  else
+> -	    continue;
+> +
+> +	  continue;
+>  	}
+>        else if (cur_index >= num_sections)
+>  	grub_util_error ("section %d does not exist", cur_index);
+> @@ -584,7 +589,7 @@ static void
+>  SUFFIX (relocate_addresses) (Elf_Ehdr *e, Elf_Shdr *sections,
+>  			     Elf_Addr *section_addresses,
+>  			     Elf_Half section_entsize, Elf_Half num_sections,
+> -			     const char *strtab,
+> +			     const char *strtab, grub_uint64_t target_address,
+>  			     char *pe_target, Elf_Addr tramp_off,
+>  			     Elf_Addr got_off,
+>  			     const struct grub_install_image_target_desc *image_target)
+> @@ -867,6 +872,7 @@ SUFFIX (relocate_addresses) (Elf_Ehdr *e, Elf_Shdr *sections,
+>  		   {
+>  		   case R_ARM_ABS32:
+>  		     {
+> +		       sym_addr += target_address;
+>  		       grub_util_info ("  ABS32:\ttarget=0x%08lx\toffset=(0x%08x)",
+>  				       (unsigned long) ((char *) target
+>  							- (char *) e),
+> @@ -928,7 +934,7 @@ SUFFIX (relocate_addresses) (Elf_Ehdr *e, Elf_Shdr *sections,
+>  			   grub_uint32_t tr_addr;
+>  			   grub_int32_t new_offset;
+>  			   tr_addr = (char *) tr - (char *) pe_target
+> -			     - target_section_addr;
+> +			     - (target_address - target_section_addr);
 
-Thanks for pointing me this. I think we can try to figure out
-subvolume dynamically by combining it with ${prefix}. The script would
-look like this.
+target_section_addr was being subtracted from tr before, now it's being
+added; I guess this is not intentional.
 
-regexp --set=prefix_path "(/.*)" "$prefix"
-regexp --set=config_directory_path "(/.*)" "$config_directory"
-regexp --set=subvol "(.*)$prefix_path" "$config_directory_path"
-
-if [ -n "$subvol" -a -d "$subvol" ]; then
-  rootflags="rootflags=subvol=${subvol}"
-else
-  rootflags=""
-  subvol=""
-fi
-
-linux ${subvol}/boot/kernel $rootflags
-initrd ${subvol}/boot/initrd
-
-Thanks,
-Michael
-
-> 
-> >>
-> >> Yes. I think this is suggested approch for modifying grub configs.
-> >> What bothers me in hooking into grub-mkconfig is it takes time to
-> >> finish the "entire" config and will slow down snapshot tools in
-> >> creating the snapshot if we hook grub-mkconfig into it's post
-> >> processing scripts.
-> >>
-> >> Does offer an option like `--run-script=90_btrfs_snapshot` to
-> >> grub-mkconfig feasible or not? My apologies if this is off topic
-> >> here.
-> >>
-> > Not necessarry.Read my e-mail for explanation on how to do sanely and
-> > raise any problems you see with it.
-> >
-> >
-> > _______________________________________________
-> > Grub-devel mailing list
-> > Grub-devel@gnu.org
-> > https://lists.gnu.org/mailman/listinfo/grub-devel
-> >
-> 
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
-
--- 
-Michael Chang
-Software Engineer
-Rm. B, 26F, No.216, Tun Hwa S. Rd., Sec.2
-Taipei 106, Taiwan, R.O.C
-+886223760030
-mchang@suse.com
-SUSE
+--
+Francesco
 
