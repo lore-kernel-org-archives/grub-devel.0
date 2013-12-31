@@ -1,43 +1,62 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Vxm06-0002t2-Q7
-	for mharc-grub-devel@gnu.org; Mon, 30 Dec 2013 18:11:58 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:39221)
+	id 1VxqZu-0001Hy-Pb
+	for mharc-grub-devel@gnu.org; Mon, 30 Dec 2013 23:05:14 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:48967)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <sevenbitstech@gmail.com>) id 1Vxm03-0002rR-JV
-	for grub-devel@gnu.org; Mon, 30 Dec 2013 18:11:57 -0500
+	(envelope-from <mchang.novell@gmail.com>) id 1VxqZo-0001Fk-VU
+	for grub-devel@gnu.org; Mon, 30 Dec 2013 23:05:13 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <sevenbitstech@gmail.com>) id 1Vxlzv-000604-Bq
-	for grub-devel@gnu.org; Mon, 30 Dec 2013 18:11:55 -0500
-Received: from mail-ob0-x234.google.com ([2607:f8b0:4003:c01::234]:60996)
+	(envelope-from <mchang.novell@gmail.com>) id 1VxqZk-0000Hn-9N
+	for grub-devel@gnu.org; Mon, 30 Dec 2013 23:05:08 -0500
+Received: from mail-oa0-x22a.google.com ([2607:f8b0:4003:c02::22a]:56577)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <sevenbitstech@gmail.com>) id 1Vxlzv-0005zz-4b
-	for grub-devel@gnu.org; Mon, 30 Dec 2013 18:11:47 -0500
-Received: by mail-ob0-f180.google.com with SMTP id wo20so12111526obc.39
-	for <grub-devel@gnu.org>; Mon, 30 Dec 2013 15:11:46 -0800 (PST)
+	(envelope-from <mchang.novell@gmail.com>) id 1VxqZk-0000Fp-2U
+	for grub-devel@gnu.org; Mon, 30 Dec 2013 23:05:04 -0500
+Received: by mail-oa0-f42.google.com with SMTP id i4so12694541oah.15
+	for <grub-devel@gnu.org>; Mon, 30 Dec 2013 20:05:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type; bh=PSB0tWLh/gLGFViZzoiHJi1vHp6fEjUkKuS/B/Rb9Bw=;
-	b=aaww4K6WK0vw2wsbLVMS+1hEyj1XzqxGZHBSS3pQZBaXzv0cx1rh6l3fjiaDBXUjS2
-	AHWEJFAxJiV2QuGQBe6muzXzZTWOEXySGc3aA9fa24++n3vZk+XvdHAGHDPNemWYVTXr
-	tdDHAYE/TXzUtErstNpOc5AEJxbjgUF/NvA7NMwHCEI3crOvxdKWNcnXZ03hkNiaGb+W
-	m9eEob/SbrhXaKffsBt4zkA7dqXNBJzU4l8688Y3saibHNQ+fMUNP4Nd7K8pyUiRhvCk
-	YZ6TbNtXo3/ZASZNoLxgGE44wLZZk26XNxbXvlwIxx/8tMFwfVrd4W+pzkSEwUkrmiCv
-	ZJBQ==
-MIME-Version: 1.0
-X-Received: by 10.182.40.201 with SMTP id z9mr21054960obk.45.1388445106307;
-	Mon, 30 Dec 2013 15:11:46 -0800 (PST)
-Received: by 10.182.161.71 with HTTP; Mon, 30 Dec 2013 15:11:46 -0800 (PST)
-In-Reply-To: <1388419466-2023-1-git-send-email-andreas@heider.io>
-References: <1388419466-2023-1-git-send-email-andreas@heider.io>
-Date: Mon, 30 Dec 2013 18:11:46 -0500
-Message-ID: <CAKCeAn8755nOWScuBhhz4TdT0XPpDwBORnnOZjCnn7YyVoFJyQ@mail.gmail.com>
-Subject: Re: [PATCH] Add apple_set_os command
-From: SevenBits <sevenbitstech@gmail.com>
+	h=sender:date:from:to:subject:message-id:references:mime-version
+	:content-type:content-disposition:content-transfer-encoding
+	:in-reply-to:user-agent;
+	bh=oWqJfA6HVMMcxyuIA7ekAtsH6Hp5nv6dtcmeX0/YyF4=;
+	b=ysHahuMiyBwbtvXi8XXvzA2HDTo2611AowCnOGAgGPS/3lv4E4labySVg1xt/voe0A
+	4ibUnILKEnYQv729zHhHlG9iblRYO1RoITUKjFZW7j5o0khhY+ldikpmI3KzxXxSIFMT
+	/BOKx2MSRzG7PNlWA3EnIDIAowA9BIOtW1/y3jlY8/2rVG4wSj88f7+PsvCr4r3s93A0
+	7UqwRkU98jAVlNQu5yQBAJ04FqNIHJqg/ZKyCdo1/+/EBYY9P6aX/2aJCLPNzSLJuKE+
+	ebP//xb7ymQY2jYpVLp1qkUme0B0JtWRpw4nXsdjVXKOb5wSqJsOdfEHALwB1xYNOnn4
+	0ONQ==
+X-Received: by 10.182.246.39 with SMTP id xt7mr46773748obc.16.1388462703180;
+	Mon, 30 Dec 2013 20:05:03 -0800 (PST)
+Received: from linux-dsax.tai.apac.novell.com ([130.57.30.250])
+	by mx.google.com with ESMTPSA id
+	ii8sm56727510obb.11.2013.12.30.20.05.00 for <grub-devel@gnu.org>
+	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
+	Mon, 30 Dec 2013 20:05:02 -0800 (PST)
+Sender: =?UTF-8?B?5by15paH6I+v?= <mchang.novell@gmail.com>
+Date: Tue, 31 Dec 2013 12:02:15 +0800
+From: Michael Chang <mchang@suse.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary=001a11c33b025a07d804eec89127
+Subject: Re: booting btrfs
+Message-ID: <20131231040215.GB12355@linux-dsax.tai.apac.novell.com>
+References: <20131219201350.289470c7@opensuse.site>
+	<52B3376A.7030301@gmail.com>
+	<CAOx4COVPq906xv0WyG1+XFXv+nUP-KnR+TZ2_Eu19O4gV94MMA@mail.gmail.com>
+	<52B4364F.9020900@gmail.com>
+	<CAOx4COXRr1pSO0N9q7kxYRv1WToOxy09Q4z12Km8wKK3Oh-Dbg@mail.gmail.com>
+	<946948C6-BC06-4E4E-A22A-DF6EF86802DE@colorremedies.com>
+	<CAOx4COVrGuoy2eNWqzMDUMPcjehD2NwUp3p_nhnaHDfECG5cYg@mail.gmail.com>
+	<2FA74EFF-1716-4BDA-A8CA-4C63B0682325@colorremedies.com>
+	<20131230101816.GA12355@linux-dsax.tai.apac.novell.com>
+	<52C158EC.1030508@gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <52C158EC.1030508@gmail.com>
+User-Agent: Mutt/1.5.21 (2010-09-15)
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2607:f8b0:4003:c01::234
+X-Received-From: 2607:f8b0:4003:c02::22a
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -50,344 +69,107 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 30 Dec 2013 23:11:57 -0000
+X-List-Received-Date: Tue, 31 Dec 2013 04:05:13 -0000
 
---001a11c33b025a07d804eec89127
-Content-Type: text/plain; charset=ISO-8859-1
+On Mon, Dec 30, 2013 at 12:28:44PM +0100, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
+> On 30.12.2013 11:18, Michael Chang wrote:
+> > On Mon, Dec 23, 2013 at 08:43:34PM -0700, Chris Murphy wrote:
+> >>
+> >> On Dec 23, 2013, at 7:26 PM, Michael Chang <mchang@suse.com> wrote:
+> >>
+> >>> Now I tend to agree that supporting config for snapshot booting
+> >>> shouldn't be upstream's consideration due to it's compliexity and
+> >>> dependency to system, Despite on this, I still like to ask : Did
+> >>> upstream think about any patch trying to provide relative path support
+> >>> for btrfs subvolume name or id's a worthy work or not?
+> >>
+> >> My vague recollection is that it did used to work this way before 2.00, but maybe was unintended?
+> > 
+> > It used to follow relative path of set-default volume, but was reverted
+> > to always use absolute path of real root. It's similar to my question
+> > but mine is to have a path intepretation per any subvolume set via
+> > environment variable or so.
+> > 
+> > It will work like this way.
+> > 
+> > set btrfs_subvol=.snapshot_1
+> > <All path intepretation by the .snapshot_1 subvolume ..>
+> > 
+> > set btrfs_subvol=.snapshot_2
+> > <All path intepretation by the .snapshot_2 subvolume ..>
+> > 
+> > But this would bring ambiguous path back that I'm not sure a good idea
+> > or not to have such feature.
+> > 
+> No. Just add $btrfs_subvol into paths that you want modified.
 
-On Monday, December 30, 2013, Andreas Heider wrote:
+OK. Good to know. Though I think it could provide usefulness in some
+cases but now I am also convinced that having consistent path
+outweights them.
 
-> The EFI on current macbooks configures hardware differently depending
-> on wether it is booting Mac OS X or a different os, for example
-> disabling the internal GPU completely on some models.
->
-> Mac OS X identifies itself using a custom EFI protocol.
->
-> This adds a command that fakes the os identification, making all
-> hardware accessible.
+> > 
+> > Yes. I think this is suggested approch for modifying grub configs.
+> > What bothers me in hooking into grub-mkconfig is it takes time to
+> > finish the "entire" config and will slow down snapshot tools in
+> > creating the snapshot if we hook grub-mkconfig into it's post
+> > processing scripts.
+> > 
+> > Does offer an option like `--run-script=90_btrfs_snapshot` to
+> > grub-mkconfig feasible or not? My apologies if this is off topic
+> > here.
 
+Sorry I didn't make this clear. In openSUSE, we manage snapshots with
+one tool called snapper. And it uses it's own metadata to describe the
+snapshots (creation date, types, etc ..) and that script is actually
+intended to get the snapshots named and organized from metadata
+provided by snapper.
 
-Just a question: I do a lot of booting Linux on MacBooks, and I frequently
-suffer from this issue. How do we know that this code actually works? I'm
-not criticizing your code or anything, but how can you verify that
-identifying as Apple fixes these issues, or even that this patch works
-correctly. I'm only asking because I'm very interested in this if it works.
+I thought this is not interested by upstream as it's not general and is
+customed feature of downstream distribution, also that it would be
+installed and maintained by snapper or any other package according to
+feature requirments. It's submenu will be created side-by-side with
+the default one we're discussing here (which's dynamically created) as
+add-on to it to offer more choice.
 
+That's why this is off topic in my mind as it seems to deviate the
+discussion. :) I bumped to the issue of running grub-mkconfig slowing
+down the creation process, although there could use other way to get
+around it, I'd like to poke if any one has different ideas.
 
-> ---
->  grub-core/Makefile.core.def         |  6 +++
->  grub-core/commands/efi/applesetos.c | 82
-> +++++++++++++++++++++++++++++++++++++
->  2 files changed, 88 insertions(+)
->  create mode 100644 grub-core/commands/efi/applesetos.c
->
-> diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
-> index 42443bc..dc9c4de 100644
-> --- a/grub-core/Makefile.core.def
-> +++ b/grub-core/Makefile.core.def
-> @@ -742,6 +742,12 @@ module = {
->  };
->
->  module = {
-> +  name = applesetos;
-> +  common = commands/efi/applesetos.c;
-> +  enable = efi;
-> +};
-> +
-> +module = {
->    name = blocklist;
->    common = commands/blocklist.c;
->  };
-> diff --git a/grub-core/commands/efi/applesetos.c
-> b/grub-core/commands/efi/applesetos.c
-> new file mode 100644
-> index 0000000..9464307
-> --- /dev/null
-> +++ b/grub-core/commands/efi/applesetos.c
-> @@ -0,0 +1,82 @@
-> +/* applesetos.c - Pretend to be Mac OS X. */
-> +/*
-> + *  GRUB  --  GRand Unified Bootloader
-> + *  Copyright (C) 2013  Free Software Foundation, Inc.
-> + *
-> + *  GRUB is free software: you can redistribute it and/or modify
-> + *  it under the terms of the GNU General Public License as published by
-> + *  the Free Software Foundation, either version 3 of the License, or
-> + *  (at your option) any later version.
-> + *
-> + *  GRUB is distributed in the hope that it will be useful,
-> + *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-> + *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-> + *  GNU General Public License for more details.
-> + *
-> + *  You should have received a copy of the GNU General Public License
-> + *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-> + */
-> +#include <grub/efi/api.h>
-> +#include <grub/efi/efi.h>
-> +#include <grub/command.h>
-> +/* For NULL.  */
-> +#include <grub/mm.h>
-> +
-> +GRUB_MOD_LICENSE ("GPLv3+");
-> +
-> +#define GRUB_EFI_APPLE_SET_OS_PROTOCOL_GUID  \
-> +  { 0xc5c5da95, 0x7d5c, 0x45e6, \
-> +    { 0xb2, 0xf1, 0x3f, 0xd5, 0x2b, 0xb1, 0x00, 0x77 } \
-> +  }
-> +
-> +struct grub_efi_apple_set_os_interface
-> +{
-> +  grub_efi_uint64_t version;
-> +  void (*set_os_version) (const grub_efi_char8_t *os_version);
-> +  void (*set_os_vendor) (const grub_efi_char8_t *os_vendor);
-> +};
-> +typedef struct grub_efi_apple_set_os_interface
-> grub_efi_apple_set_os_interface_t;
+> > 
+> Not necessarry.Read my e-mail for explanation on how to do sanely and
+> raise any problems you see with it.
+> 
 
+Overall it works for me with your recipe config of dynamic entries.
+The problem I had was extract_entries_configfile cannot execute
+commnads due to they are jailed[1], so no entry could boot under it. 
+OTOH the menu was correctly displayed.
 
-Out of curiosity: how did you find these?
+I have no idea how to unjail the commands, subsequent tests using
+configfile was successful, but not as ideal as having
+extract_entries_configfile as it offers less risk on different menu
+contexts, among other things.
 
+[1]
+error: setparams isn't allowed to execute in an extractor.
+error: insmod isn't allowed to execute in an extractor.
+error: insmod isn't allowed to execute in an extractor.
+error: insmod isn't allowed to execute in an extractor.
+error: insmod isn't allowed to execute in an extractor.
+error: echo isn't allowed to execute in an extractor.
+error: linux isn't allowed to execute in an extractor.
+error: echo isn't allowed to execute in an extractor.
+error: initrd isn't allowed to execute in an extractor.
 
-> +
-> +static const grub_efi_char8_t apple_os_version[] = "Mac OS X 10.9";
-> +static const grub_efi_char8_t apple_os_vendor[]  = "Apple Inc.";
+Anyone can help to pointer me this?
 
+Thanks,
+Michael
 
-Why are you making OS X 10.9 the default? Not every Mac can run 10.9.
-Ideally it would be very cool if you could figure out which version the
-user is running and identify as that.
-
-Secondly, you should include fallbacks in case this is run on a machine
-that isn't a Mac, as then that GUID and protocol won't be defined. It
-should exit gracefully, perhaps with an error message.
-
-
-> +
-> +static grub_err_t
-> +grub_cmd_apple_set_os (grub_command_t cmd __attribute__ ((unused)),
-> +                       int argc __attribute__ ((unused)),
-> +                       char **args __attribute__ ((unused)))
-> +{
-> +  grub_efi_guid_t apple_set_os_guid = GRUB_EFI_APPLE_SET_OS_PROTOCOL_GUID;
-> +  grub_efi_apple_set_os_interface_t *set_os;
-> +  set_os = grub_efi_locate_protocol (&apple_set_os_guid, 0);
-> +  if (!set_os) {
-> +    return grub_error (GRUB_ERR_FILE_NOT_FOUND,
-> +                       "Could not locate the apple set os protocol.");
-> +  }
-> +
-> +  if (set_os->version != 0)
-> +    {
-> +      efi_call_1 (set_os->set_os_version, apple_os_version);
-> +      grub_printf("Set os version to %s\n", apple_os_version);
-> +    }
-> +
-> +  if (set_os->version == 2)
-> +    {
-> +      efi_call_1 (set_os->set_os_vendor, apple_os_vendor);
-> +      grub_printf("Set os vendor to %s\n", apple_os_vendor);
-> +    }
-> +
-> +  return 0;
-> +}
-> +
-> +static grub_command_t cmd;
-> +
-> +GRUB_MOD_INIT(applesetos)
-> +{
-> +  cmd = grub_register_command ("apple_set_os", grub_cmd_apple_set_os,
-> NULL,
-> +                               "Register as Apple Inc. Mac OS X 10.9.");
-> +}
-> +
-> +GRUB_MOD_FINI(applesetos)
-> +{
-> +  grub_unregister_command (cmd);
-> +}
-> --
-> 1.8.5.2
->
->
 > _______________________________________________
 > Grub-devel mailing list
-> Grub-devel@gnu.org <javascript:;>
+> Grub-devel@gnu.org
 > https://lists.gnu.org/mailman/listinfo/grub-devel
->
 
---001a11c33b025a07d804eec89127
-Content-Type: text/html; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
-
-On Monday, December 30, 2013, Andreas Heider  wrote:<br><blockquote class=
-=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padd=
-ing-left:1ex">The EFI on current macbooks configures hardware differently d=
-epending<br>
-
-on wether it is booting Mac OS X or a different os, for example<br>
-disabling the internal GPU completely on some models.<br>
-<br>
-Mac OS X identifies itself using a custom EFI protocol.<br>
-<br>
-This adds a command that fakes the os identification, making all<br>
-hardware accessible.</blockquote><div><br></div><div>Just a question: I do =
-a lot of booting Linux on MacBooks, and I frequently suffer from this issue=
-. How do we know that this code actually works? I&#39;m not criticizing you=
-r code or anything, but how can you verify that identifying as Apple fixes =
-these issues, or even that this patch works correctly. I&#39;m only asking =
-because I&#39;m very interested in this if it works.</div>
-<div>=A0</div><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;=
-border-left:1px #ccc solid;padding-left:1ex">
----<br>
-=A0grub-core/Makefile.core.def =A0 =A0 =A0 =A0 | =A06 +++<br>
-=A0grub-core/commands/efi/applesetos.c | 82 +++++++++++++++++++++++++++++++=
-++++++<br>
-=A02 files changed, 88 insertions(+)<br>
-=A0create mode 100644 grub-core/commands/efi/applesetos.c<br>
-<br>
-diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def<br>
-index 42443bc..dc9c4de 100644<br>
---- a/grub-core/Makefile.core.def<br>
-+++ b/grub-core/Makefile.core.def<br>
-@@ -742,6 +742,12 @@ module =3D {<br>
-=A0};<br>
-<br>
-=A0module =3D {<br>
-+ =A0name =3D applesetos;<br>
-+ =A0common =3D commands/efi/applesetos.c;<br>
-+ =A0enable =3D efi;<br>
-+};<br>
-+<br>
-+module =3D {<br>
-=A0 =A0name =3D blocklist;<br>
-=A0 =A0common =3D commands/blocklist.c;<br>
-=A0};<br>
-diff --git a/grub-core/commands/efi/applesetos.c b/grub-core/commands/efi/a=
-pplesetos.c<br>
-new file mode 100644<br>
-index 0000000..9464307<br>
---- /dev/null<br>
-+++ b/grub-core/commands/efi/applesetos.c<br>
-@@ -0,0 +1,82 @@<br>
-+/* applesetos.c - Pretend to be Mac OS X. */<br>
-+/*<br>
-+ * =A0GRUB =A0-- =A0GRand Unified Bootloader<br>
-+ * =A0Copyright (C) 2013 =A0Free Software Foundation, Inc.<br>
-+ *<br>
-+ * =A0GRUB is free software: you can redistribute it and/or modify<br>
-+ * =A0it under the terms of the GNU General Public License as published by=
-<br>
-+ * =A0the Free Software Foundation, either version 3 of the License, or<br=
->
-+ * =A0(at your option) any later version.<br>
-+ *<br>
-+ * =A0GRUB is distributed in the hope that it will be useful,<br>
-+ * =A0but WITHOUT ANY WARRANTY; without even the implied warranty of<br>
-+ * =A0MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. =A0See the<br>
-+ * =A0GNU General Public License for more details.<br>
-+ *<br>
-+ * =A0You should have received a copy of the GNU General Public License<br=
->
-+ * =A0along with GRUB. =A0If not, see &lt;<a href=3D"http://www.gnu.org/li=
-censes/" target=3D"_blank">http://www.gnu.org/licenses/</a>&gt;.<br>
-+ */<br>
-+#include &lt;grub/efi/api.h&gt;<br>
-+#include &lt;grub/efi/efi.h&gt;<br>
-+#include &lt;grub/command.h&gt;<br>
-+/* For NULL. =A0*/<br>
-+#include &lt;grub/mm.h&gt;<br>
-+<br>
-+GRUB_MOD_LICENSE (&quot;GPLv3+&quot;);<br>
-+<br>
-+#define GRUB_EFI_APPLE_SET_OS_PROTOCOL_GUID =A0\<br>
-+ =A0{ 0xc5c5da95, 0x7d5c, 0x45e6, \<br>
-+ =A0 =A0{ 0xb2, 0xf1, 0x3f, 0xd5, 0x2b, 0xb1, 0x00, 0x77 } \<br>
-+ =A0}<br>
-+<br>
-+struct grub_efi_apple_set_os_interface<br>
-+{<br>
-+ =A0grub_efi_uint64_t version;<br>
-+ =A0void (*set_os_version) (const grub_efi_char8_t *os_version);<br>
-+ =A0void (*set_os_vendor) (const grub_efi_char8_t *os_vendor);<br>
-+};<br>
-+typedef struct grub_efi_apple_set_os_interface grub_efi_apple_set_os_inter=
-face_t;</blockquote><div><br></div><div>Out of curiosity: how did you find =
-these?</div><div>=A0</div><blockquote class=3D"gmail_quote" style=3D"margin=
-:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">
-
-+<br>
-+static const grub_efi_char8_t apple_os_version[] =3D &quot;Mac OS X 10.9&q=
-uot;;<br>
-+static const grub_efi_char8_t apple_os_vendor[] =A0=3D &quot;Apple Inc.&qu=
-ot;;</blockquote><div><br></div><div>Why are you making OS X 10.9 the defau=
-lt? Not every Mac can run 10.9. Ideally it would be very cool if you could =
-figure out which version the user is running and identify as that.</div>
-<div><br></div><div>Secondly, you should include fallbacks in case this is =
-run on a machine that isn&#39;t a Mac, as then that GUID and protocol won&#=
-39;t be defined. It should exit gracefully, perhaps with an error message.<=
-/div>
-<div>=A0</div><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;=
-border-left:1px #ccc solid;padding-left:1ex">
-+<br>
-+static grub_err_t<br>
-+grub_cmd_apple_set_os (grub_command_t cmd __attribute__ ((unused)),<br>
-+ =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 int argc __attribute__ ((unus=
-ed)),<br>
-+ =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 char **args __attribute__ ((u=
-nused)))<br>
-+{<br>
-+ =A0grub_efi_guid_t apple_set_os_guid =3D GRUB_EFI_APPLE_SET_OS_PROTOCOL_G=
-UID;<br>
-+ =A0grub_efi_apple_set_os_interface_t *set_os;<br>
-+ =A0set_os =3D grub_efi_locate_protocol (&amp;apple_set_os_guid, 0);<br>
-+ =A0if (!set_os) {<br>
-+ =A0 =A0return grub_error (GRUB_ERR_FILE_NOT_FOUND,<br>
-+ =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 &quot;Could not locate the ap=
-ple set os protocol.&quot;);<br>
-+ =A0}<br>
-+<br>
-+ =A0if (set_os-&gt;version !=3D 0)<br>
-+ =A0 =A0{<br>
-+ =A0 =A0 =A0efi_call_1 (set_os-&gt;set_os_version, apple_os_version);<br>
-+ =A0 =A0 =A0grub_printf(&quot;Set os version to %s\n&quot;, apple_os_versi=
-on);<br>
-+ =A0 =A0}<br>
-+<br>
-+ =A0if (set_os-&gt;version =3D=3D 2)<br>
-+ =A0 =A0{<br>
-+ =A0 =A0 =A0efi_call_1 (set_os-&gt;set_os_vendor, apple_os_vendor);<br>
-+ =A0 =A0 =A0grub_printf(&quot;Set os vendor to %s\n&quot;, apple_os_vendor=
-);<br>
-+ =A0 =A0}<br>
-+<br>
-+ =A0return 0;<br>
-+}<br>
-+<br>
-+static grub_command_t cmd;<br>
-+<br>
-+GRUB_MOD_INIT(applesetos)<br>
-+{<br>
-+ =A0cmd =3D grub_register_command (&quot;apple_set_os&quot;, grub_cmd_appl=
-e_set_os, NULL,<br>
-+ =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 =A0 &quot;Registe=
-r as Apple Inc. Mac OS X 10.9.&quot;);<br>
-+}<br>
-+<br>
-+GRUB_MOD_FINI(applesetos)<br>
-+{<br>
-+ =A0grub_unregister_command (cmd);<br>
-+}<br>
---<br>
-1.8.5.2<br>
-<br>
-<br>
-_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"javascript:;" onclick=3D"_e(event, &#39;cvml&#39;, &#39;Grub-dev=
-el@gnu.org&#39;)">Grub-devel@gnu.org</a><br>
-<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" target=3D"_bl=
-ank">https://lists.gnu.org/mailman/listinfo/grub-devel</a><br>
-</blockquote>
-
---001a11c33b025a07d804eec89127--
 
