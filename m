@@ -1,56 +1,61 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1VyyX9-00045i-57
-	for mharc-grub-devel@gnu.org; Fri, 03 Jan 2014 01:47:03 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:48584)
+	id 1Vz0ND-0007kS-I4
+	for mharc-grub-devel@gnu.org; Fri, 03 Jan 2014 03:44:55 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:35461)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VyyWz-00045R-St
-	for grub-devel@gnu.org; Fri, 03 Jan 2014 01:47:02 -0500
+	(envelope-from <Christian.melki@saabgroup.com>) id 1Vz0N4-0007aW-PP
+	for grub-devel@gnu.org; Fri, 03 Jan 2014 03:44:54 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VyyWr-0006na-Fm
-	for grub-devel@gnu.org; Fri, 03 Jan 2014 01:46:53 -0500
-Received: from mail-ee0-x229.google.com ([2a00:1450:4013:c00::229]:59300)
+	(envelope-from <Christian.melki@saabgroup.com>) id 1Vz0Mx-0004G0-7W
+	for grub-devel@gnu.org; Fri, 03 Jan 2014 03:44:46 -0500
+Received: from weald.air.saab.se ([136.163.212.3]:56847)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1VyyWr-0006kj-8x
-	for grub-devel@gnu.org; Fri, 03 Jan 2014 01:46:45 -0500
-Received: by mail-ee0-f41.google.com with SMTP id t10so6633350eei.0
-	for <grub-devel@gnu.org>; Thu, 02 Jan 2014 22:46:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type;
-	bh=4u/yyuvmuV9o/H0dWOpE7338ND+mvnW6nUqw00JN7tM=;
-	b=YdWGrlLAa/clOTXIpgW4uoK9Xs4BpPqNmICi3fM/JRA+8jZUd8okxNCKp8lT5T2UV+
-	xBfu7bNwoY9UUJUxkaaIraaYs5j5vvGWSDpkhA+0e44ACStVMxsM58bJ9KvvPLyQdjAn
-	DWnYgp9OeYo9eTLhXxpfoJ7GPcpAXqczHcMlbafJ4kmX3gIArrFGUBIA6Ph2WtmQagIC
-	Y/uDmlYSRdftMUl2P35gOa9RMLrAlSDLCWgx440SJ0ePTzS0I73H4Tzc+mEwkS+Wxje7
-	J8UHvCke3v7zzAjFSI/ibuSuDGIBJ6YtEsQ6EI1Rv7QRgA03LR1qBpOetmjAgLTq8WcA
-	g5yA==
-X-Received: by 10.15.26.200 with SMTP id n48mr19663725eeu.46.1388731601905;
-	Thu, 02 Jan 2014 22:46:41 -0800 (PST)
-Received: from [192.168.1.16] (85-188.196-178.cust.bluewin.ch.
-	[178.196.188.85])
-	by mx.google.com with ESMTPSA id 1sm142325470eeg.4.2014.01.02.22.46.40
-	for <grub-devel@gnu.org>
-	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Thu, 02 Jan 2014 22:46:40 -0800 (PST)
-Message-ID: <52C65CCF.7070801@gmail.com>
-Date: Fri, 03 Jan 2014 07:46:39 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:17.0) Gecko/20131103 Icedove/17.0.10
-MIME-Version: 1.0
+	(envelope-from <Christian.melki@saabgroup.com>) id 1Vz0Mw-0004E5-U2
+	for grub-devel@gnu.org; Fri, 03 Jan 2014 03:44:39 -0500
+Received: from mailhub1.air.saab.se ([136.163.213.4])
+	by weald.air.saab.se (8.14.4/8.14.4) with ESMTP id s038iQ2a017709
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=NO)
+	for <grub-devel@gnu.org>; Fri, 3 Jan 2014 09:44:26 +0100
+Received: from corpappl741.corp.saab.se ([136.163.101.16])
+	by mailhub1.air.saab.se (8.13.8/8.13.8) with ESMTP id s038iLOA021372
+	for <grub-devel@gnu.org>; Fri, 3 Jan 2014 09:44:22 +0100
+Received: from CORPAPPL747.corp.saab.se ([169.254.4.221]) by
+	corpappl741.corp.saab.se ([136.163.101.16]) with mapi id 14.03.0174.001;
+	Fri, 3 Jan 2014 09:44:21 +0100
+From: "Melki Christian (consultant)" <Christian.melki@saabgroup.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH] Add apple_set_os command
-References: <1388419466-2023-1-git-send-email-andreas@heider.io>
-	<CAKCeAn8755nOWScuBhhz4TdT0XPpDwBORnnOZjCnn7YyVoFJyQ@mail.gmail.com>
-In-Reply-To: <CAKCeAn8755nOWScuBhhz4TdT0XPpDwBORnnOZjCnn7YyVoFJyQ@mail.gmail.com>
-X-Enigmail-Version: 1.6
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="4rWFOkIUiOQNK0PnMrb3HTgt1fHDK3U8F"
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:4013:c00::229
+Subject: RE: [PATCH]: xHCI/EHCI - Windows - BIOS bug interaction.
+Thread-Topic: [PATCH]: xHCI/EHCI - Windows - BIOS bug interaction.
+Thread-Index: Ac78n2jE0i0yH6muTUOJx/wkwYLbKwADmXxwABFzQAAAGCtIcAAX2qCAAqqVTKA=
+Date: Fri, 3 Jan 2014 08:44:21 +0000
+Message-ID: <BBCDB0B9B472124D9EED8CB900AA04CA1F968D85@corpappl747.corp.saab.se>
+References: <BBCDB0B9B472124D9EED8CB900AA04CA1F9647AC@corpappl747.corp.saab.se>
+	<BBCDB0B9B472124D9EED8CB900AA04CA1F9667D1@corpappl747.corp.saab.se>
+	<52B35C26.3020009@volny.cz>
+	<BBCDB0B9B472124D9EED8CB900AA04CA1F9688A1@corpappl747.corp.saab.se>
+	<52B49E6D.4010105@volny.cz>
+In-Reply-To: <52B49E6D.4010105@volny.cz>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+x-originating-ip: [139.58.76.39]
+Content-Type: text/plain; charset="iso-8859-2"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+X-Saab-MailScanner-Information: Please contact the ISP for more information
+X-Saab-MailScanner-ID: s038iLOA021372
+X-Saab-MailScanner: Found to be clean
+X-Saab-MailScanner-SpamCheck: not spam (whitelisted),
+	SpamAssassin (not cached, score=2.67, required 5, BAYES_50 0.80,
+	PB_NE_FROMS 1.00, RDNS_NONE 0.79, TW_XH 0.08)
+X-Saab-MailScanner-From: christian.melki@saabgroup.com
+X-Saab-MailScanner-Watermark: 1389343462.41559@B1w24U3HHMKQJzdzPOH5gg
+X-Greylist: Sender IP whitelisted, not delayed by milter-greylist-4.2.7
+	(weald.air.saab.se [136.163.212.3]);
+	Fri, 03 Jan 2014 09:44:26 +0100 (CET)
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
+X-Received-From: 136.163.212.3
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -63,49 +68,181 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 03 Jan 2014 06:47:02 -0000
+X-List-Received-Date: Fri, 03 Jan 2014 08:44:54 -0000
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---4rWFOkIUiOQNK0PnMrb3HTgt1fHDK3U8F
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Ale=B9,
 
-On 31.12.2013 00:11, SevenBits wrote:
-> On Monday, December 30, 2013, Andreas Heider wrote:
+Sorry for the late reply. Holliday vaccation. :)
+
+> Hi Christian,
 >=20
->     The EFI on current macbooks configures hardware differently dependi=
-ng
->     on wether it is booting Mac OS X or a different os, for example
->     disabling the internal GPU completely on some models.
+> I think - generally, if OS is able to work with this Intel chipset, then
+> it should handle change of XUSB2PR and USB3_PSSEN registers state during
+> reboot (or sleep/resume).
+> In opposite case, when OS is not able to work with this chipset, then OS
+> will not touch these registers - and routing to EHCI is the default
+> state, so no problem should happen.
+
+Yes. I think this is the case with Windows if Intel drivers are used.
+Otherwise I think generic Microsoft xHCI drivers are used, and they don't k=
+now anything about Intel specific bugs.
+
 >=20
->     Mac OS X identifies itself using a custom EFI protocol.
+> But I am little bit confused:
 >=20
->     This adds a command that fakes the os identification, making all
->     hardware accessible.
+> I searched XUSB2PR and USB3_PSSEN PCI registers in official xHCI
+> specification "eXtensible Host Controller Interafce for Universal Serial
+> Bus (xHCI)", Revision 1.0, 5/21/10 (downloaded from www.intel.com) - and
+> I didn't find them.
+> Additionally, as far as I understood xHCI specification, xHCI concept is
+> to avoid such port switching (similar to EHCI ports switching to
+> companion OHCI/UHCI controllers).
+
+Maybe I did not clarify my late findings properly.
+This is not a xHCI spec problem, but rather an Intel PantherPoint chipset p=
+roblem.
+
+ > Then I tried to find datasheet of Intel pantherpoint chipset - and I
+> found document "Intel 7 Series / C216 Chipset Family Platform Controller
+> Hub (PCH)", June 2012. And this document includes description of XUSB2PR
+> and USB3_PSSEN PCI registers.
+
+Ah, yes. Correct. :)
+
+> So:
+> Are these PCI registers some only Intel-specific special "non-official"
+> extension? (It looks like that - according to comments in Linux kernel
+> source.)
+> Or are them some new "official" xHCI add-on mentioned in some newer
+> version of xHCI specification, unknown for us yet?
+> How can I distinguish if xHCI contains these (possibly non-official -
+> but very important) special PCI registers or not? Only by Vendor/Device
+> IDs? Or is there some system, e.g. similar to PCI Capabilities etc?
+
+These registers are Intel Pantherpoint specific as far as I understand. By =
+deviceid only.
+
+I did this before you sent your patch last time. It includes the Panterpoin=
+t chipset id.
+(local changes only). They still fit better in a separate quirk or xhci-dri=
+ver module as you suggested.
+
+Index: grub-core/bus/usb/ehci.c
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+--- grub-core/bus/usb/ehci.c    (revision 6012)
++++ grub-core/bus/usb/ehci.c    (revision 6013)
+@@ -41,6 +41,9 @@
+  */
+
+ #define GRUB_EHCI_PCI_SBRN_REG  0x60
++#define GRUB_XHCI_PCI_XUSB2PR   0xD0
++#define GRUB_XHCI_PCI_USB3_PSSEN 0xD8
++#define GRUB_XHCI_INTEL_PPT_PCIID 0x1e318086
+
+ /* Capability registers offsets */
+ enum
+@@ -458,6 +461,41 @@
+   return GRUB_USB_ERR_NONE;
+ }
+
++static int
++grub_xhci_quirk_fix (grub_pci_device_t dev, grub_pci_id_t pciid,
++                     void *data __attribute__ ((unused)))
++{
++  grub_uint32_t class_code;
++  grub_uint32_t interf;
++  grub_uint32_t subclass;
++  grub_uint32_t class;
++  grub_pci_address_t addr;
++
++  addr =3D grub_pci_make_address (dev, GRUB_PCI_REG_CLASS);
++  class_code =3D grub_pci_read (addr) >> 8;
++  interf =3D class_code & 0xFF;
++  subclass =3D (class_code >> 8) & 0xFF;
++  class =3D class_code >> 16;
++
++  /* This is an Intel Pantherpoint xHCI controller.
++   * Quirk fix to put all ports in 2.0 mode.
++   * To be removed when xHCI is properly introduced.
++   */
++  if (class =3D=3D 0x0c && subclass =3D=3D 0x03 && interf =3D=3D 0x30 &&
++      pciid =3D=3D GRUB_XHCI_INTEL_PPT_PCIID)
++    {
++      grub_dprintf("ehci", "Intel PPT, applying quirk fix.\n");
++      addr =3D grub_pci_make_address (dev, GRUB_XHCI_PCI_USB3_PSSEN);
++      grub_pci_write_word (addr, 0x0);
++      grub_pci_read_word(addr);
++      addr =3D grub_pci_make_address (dev, GRUB_XHCI_PCI_XUSB2PR);
++      grub_pci_write_word (addr, 0x0);
++      grub_pci_read_word(addr);
++    }
++
++  return 0;
++}
++
+ /* PCI iteration function... */
+ static int
+ grub_ehci_pci_iter (grub_pci_device_t dev, grub_pci_id_t pciid,
+@@ -1844,6 +1882,12 @@
+   grub_pci_iterate (grub_ehci_pci_iter, NULL);
+ }
+
++static void
++grub_xhci_quirk (void)
++{
++  grub_pci_iterate (grub_xhci_quirk_fix, NULL);
++}
++
+ static grub_err_t
+ grub_ehci_restore_hw (void)
+ {
+@@ -1967,6 +2011,7 @@
+   COMPILE_TIME_ASSERT (sizeof (struct grub_ehci_qh) =3D=3D 96);
+
+   grub_boot_time ("Initing EHCI hardware");
++  grub_xhci_quirk ();
+   grub_ehci_inithw ();
+   grub_boot_time ("Registering EHCI driver");
+   grub_usb_controller_dev_register (&usb_controller);
+
+> Answers of these questions will be important in case when we will try to
+> support xHCI in GRUB.
+
+At first I too thought that these vere more xHCI specific than they were.
+I have reduced this problem to "nice to have" from by behalf rather than
+"must have bugfix".
+I think this will only appear on this Intel chipset, possibly BIOS bug(?) s=
+elected OS (Win7+) without Intel specific xHCI driver...
+Not so many users are likely to get bitten by this.
+
+regards && late season greetings. :)
+Christian
+
+> BR,
+> Ales
 >=20
 >=20
-> Just a question: I do a lot of booting Linux on MacBooks, and I
-> frequently suffer from this issue. How do we know that this code
-> actually works?
-Run on a mac with this code and without and compare results. The ship of
-"works by sane design" has long since sailed away. For most
-manufacturers it's somewhere in Moon orbit but for apple it has long
-since left solar system.
+> Dne 20.12.2013 08:38, Melki Christian (consultant) napsal(a):
+> > Ale=B9,
+> >
+> > You're right. The code was not meant to be final commit or anything.
+> > Just a base for discussion.
+> > I have added a filter for the chipset in question in my code, but I'm m=
+ore
+> curious about odd cases.
+> > What happens if BIOS intentionally sets ports to USB 3.0 in the port ro=
+uting
+> registers of said chipset?
+> > Will all OS drivers handle that I have routed the ports to the EHCI
+> controller? Or will stuff break, but the other way around?
+> > Linux does this on _shutdown_ which means that it assumes, that
+> whatever BIOS does it will be beneficial for the OS booting.
+> > We do this on boot, after BIOS, which means we could be breaking stuff
+> instead.
+> >
+> > Regards,
+> > Christian
 
-
---4rWFOkIUiOQNK0PnMrb3HTgt1fHDK3U8F
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.15 (GNU/Linux)
-Comment: Using GnuPG with Icedove - http://www.enigmail.net/
-
-iF4EAREKAAYFAlLGXM8ACgkQmBXlbbo5nOu51gEAqloUgO2uu+ImbsYTZJ27HYmy
-pEEnF9f8ConPZP3QfAEA/2YZuUjxhSt12o9OpcfwifKL2/FiGgZ1mgUqiVEPJdlJ
-=Mgz6
------END PGP SIGNATURE-----
-
---4rWFOkIUiOQNK0PnMrb3HTgt1fHDK3U8F--
 
