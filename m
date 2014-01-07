@@ -1,54 +1,59 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1W0aCE-000760-Nf
-	for mharc-grub-devel@gnu.org; Tue, 07 Jan 2014 12:12:06 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:47682)
+	id 1W0asT-0006cA-RX
+	for mharc-grub-devel@gnu.org; Tue, 07 Jan 2014 12:55:45 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:59234)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1W0aC7-000737-UR
-	for grub-devel@gnu.org; Tue, 07 Jan 2014 12:12:05 -0500
+	(envelope-from <lists@colorremedies.com>) id 1W0asL-0006ZW-II
+	for grub-devel@gnu.org; Tue, 07 Jan 2014 12:55:43 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1W0aC2-00084k-Kt
-	for grub-devel@gnu.org; Tue, 07 Jan 2014 12:11:59 -0500
-Received: from mail-ea0-x236.google.com ([2a00:1450:4013:c01::236]:44151)
+	(envelope-from <lists@colorremedies.com>) id 1W0asF-0004ve-H5
+	for grub-devel@gnu.org; Tue, 07 Jan 2014 12:55:37 -0500
+Received: from [50.115.112.57] (port=49857 helo=slmp-550-94.slc.westdc.net)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1W0aC2-00084e-ER
-	for grub-devel@gnu.org; Tue, 07 Jan 2014 12:11:54 -0500
-Received: by mail-ea0-f182.google.com with SMTP id a15so345825eae.13
-	for <grub-devel@gnu.org>; Tue, 07 Jan 2014 09:11:53 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type;
-	bh=lpWIokyAu9sJrwRV5DZGFVJrEUCzGieJvHn23VfYbJ4=;
-	b=gG4epm/zgjgjclzwlBLEvZEhC6oNjIIBjVSBMppqgLQJffY83kYgKDfYQfKmfh4tA2
-	cOC/kBh8g/rJ3yEX8QACK2jvb7Kyd6CklyrenJNVjM4/66VKKPvP6nqEbRsk0xG+mjcG
-	+HAY1KLnFmM+bEn/sQaO60b68JJX2K0iYg+WPREtcac1Oj8Wbj1gMdErg9mfIEzFYVpL
-	AVJrqpiMgQJUzWhLkQ6ScZTEUAP/zmrPus3yEJgfRP3ToPC2eBDqtv4B6BbDH2fzJy4B
-	kkIGa7UXR2BlYkxVGnZB0QFYC6F7aSnBMjquliHcCDnf5YFPaxIJ7rg8lAc4nXkCahMC
-	C2YA==
-X-Received: by 10.15.63.78 with SMTP id l54mr389860eex.39.1389114713391;
-	Tue, 07 Jan 2014 09:11:53 -0800 (PST)
-Received: from [192.168.1.16] (85-188.196-178.cust.bluewin.ch.
-	[178.196.188.85]) by mx.google.com with ESMTPSA id
-	e3sm181762043eeg.11.2014.01.07.09.11.52 for <grub-devel@gnu.org>
-	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Tue, 07 Jan 2014 09:11:52 -0800 (PST)
-Message-ID: <52CC3557.8040200@gmail.com>
-Date: Tue, 07 Jan 2014 18:11:51 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:17.0) Gecko/20131103 Icedove/17.0.10
-MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [patch] arm64: set correct length of device path end entry
-References: <20140107170607.GB30907@bivouac.eciton.net>
-In-Reply-To: <20140107170607.GB30907@bivouac.eciton.net>
-X-Enigmail-Version: 1.6
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="lgAUdLp7lM7qepMgd5RbfNRd46d36HFef"
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:4013:c01::236
+	(envelope-from <lists@colorremedies.com>) id 1W0asF-0004uw-6m
+	for grub-devel@gnu.org; Tue, 07 Jan 2014 12:55:31 -0500
+Received: from c-50-183-15-223.hsd1.co.comcast.net ([50.183.15.223]:59927
+	helo=[192.168.1.145])
+	by slmp-550-94.slc.westdc.net with esmtpsa (TLSv1:AES128-SHA:128)
+	(Exim 4.82) (envelope-from <lists@colorremedies.com>)
+	id 1W0asB-0031lM-5t; Tue, 07 Jan 2014 10:55:27 -0700
+Content-Type: text/plain; charset=iso-8859-7
+Mime-Version: 1.0 (Mac OS X Mail 6.6 \(1510\))
+Subject: Re: booting btrfs
+From: Chris Murphy <lists@colorremedies.com>
+In-Reply-To: <CAOx4COWjCAWbGyq3=miMArgfq67CF_kAJhbzj_80gB1XWZ1FxA@mail.gmail.com>
+Date: Tue, 7 Jan 2014 10:55:26 -0700
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <39363BA7-BC57-4731-AD1D-3BD659109E77@colorremedies.com>
+References: <52B3376A.7030301@gmail.com>
+	<CAOx4COVPq906xv0WyG1+XFXv+nUP-KnR+TZ2_Eu19O4gV94MMA@mail.gmail.com>
+	<52B4364F.9020900@gmail.com>
+	<CAOx4COXRr1pSO0N9q7kxYRv1WToOxy09Q4z12Km8wKK3Oh-Dbg@mail.gmail.com>
+	<946948C6-BC06-4E4E-A22A-DF6EF86802DE@colorremedies.com>
+	<CAOx4COVrGuoy2eNWqzMDUMPcjehD2NwUp3p_nhnaHDfECG5cYg@mail.gmail.com>
+	<2FA74EFF-1716-4BDA-A8CA-4C63B0682325@colorremedies.com>
+	<20131230101816.GA12355@linux-dsax.tai.apac.novell.com>
+	<52C158EC.1030508@gmail.com>
+	<CAA91j0VfXta+pQGDgOmBEBG=VO0qre--XnfsikY=gBO47eGSXw@mail.gmail.com>
+	<20131231075048.GA16706@linux-dsax.tai.apac.novell.com>
+	<A9A83CCB-3F53-4C15-90D4-6F7B9AD5435B@colorremedies.com>
+	<CAOx4COWjCAWbGyq3=miMArgfq67CF_kAJhbzj_80gB1XWZ1FxA@mail.gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>,
+	Michael Chang <mchang@suse.com>
+X-Mailer: Apple Mail (2.1510)
+X-AntiAbuse: This header was added to track abuse,
+	please include it with any abuse report
+X-AntiAbuse: Primary Hostname - slmp-550-94.slc.westdc.net
+X-AntiAbuse: Original Domain - gnu.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - colorremedies.com
+X-Get-Message-Sender-Via: slmp-550-94.slc.westdc.net: authenticated_id:
+	whatever@colorremedies.com
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6.x
+X-Received-From: 50.115.112.57
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -61,63 +66,41 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 07 Jan 2014 17:12:05 -0000
+X-List-Received-Date: Tue, 07 Jan 2014 17:55:44 -0000
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---lgAUdLp7lM7qepMgd5RbfNRd46d36HFef
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
 
-On 07.01.2014 18:06, Leif Lindholm wrote:
-> The length of the Device Path End entry in the grub_linux_boot()
-> funtcion is incorrectly set to 0. This triggers an assert failure
-> in debug builds of Tianocore.
+On Jan 1, 2014, at 10:17 PM, Michael Chang <mchang@suse.com> wrote:
 >=20
-> The correct length is 4 bytes (1 byte type, 1 byte subtype,
-> 2 bytes length).
->=20
-> Reported-by: Mark Salter <msalter@redhat.com>
->=20
-> diff --git a/grub-core/loader/arm64/linux.c b/grub-core/loader/arm64/li=
-nux.c
-> index 9d15aad..7c9bc2b 100644
-> --- a/grub-core/loader/arm64/linux.c
-> +++ b/grub-core/loader/arm64/linux.c
-> @@ -268,7 +268,7 @@ grub_linux_boot (void)
-> =20
->    mempath[1].header.type =3D GRUB_EFI_END_DEVICE_PATH_TYPE;
->    mempath[1].header.subtype =3D GRUB_EFI_END_ENTIRE_DEVICE_PATH_SUBTYP=
-E;
-> -  mempath[1].header.length =3D 0;
-> +  mempath[1].header.length =3D 4;
->=20
-Could you use sizeof ?
+> We snapshot /boot for kernel and initrd, otherwise the rollback would
+> encounter problem of incompatible userland and kernel/kernel modules.
+> And we need the ability to rollback them in terms of usefulness.
 
->    b =3D grub_efi_system_table->boot_services;
->    status =3D b->load_image (0, grub_efi_image_handle,
->=20
->=20
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->=20
+Of course, understood.
+
+core.img is only going to point to one /boot, which may not be the /boot =
+snapshot needed for the kernel and initrd. This will be really confusing =
+for mortal users. They'd be unlikely to figure it out and understand it, =
+without documentation.
+
+If core.img points to the "current" /boot, which it should, that boot =
+has the accumulated knowledge of all snapshots, and any recently updated =
+grub modules. Choosing to boot a snapshot means using a different /boot =
+for kernel/initramfs than what grub is using for its root. I don't off =
+hand see a problem with this because it's literally just two files that =
+grub loads from a different boot subvolume, found with an absolute path =
+to that snapshot. And it also uses rootflags=3Dsubvol=3D to use the =
+matching root snapshot.
+
+A separate issue that's not grub's problem is how to deal with the (now =
+wrong) fstab entries. systemd looks at fstab and generates mount jobs =
+from that; if taught to understand it's booting a snapshot it could =
+second guess parts of the fstab. Based on the name of the currently =
+booting root snapshot, which systemd definitely knows, it could mount =
+that subvol=3D instead of what's in fstab. It can use name substitution =
+to do the same thing with the other subvolume-snapshots that match the =
+root one. Meaning all of the snapshots for a system have the same base =
+(re)naming convention.
 
 
-
---lgAUdLp7lM7qepMgd5RbfNRd46d36HFef
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1
-Comment: Using GnuPG with Icedove - http://www.enigmail.net/
-
-iF4EAREKAAYFAlLMNVcACgkQmBXlbbo5nOvJrwD/VCWmdXQfp1n4Gog8WlSaZ/5t
-yVL8ZMbx3OkcJOGmBqYBAI7+yqefJt+YLlKqu6xvrzHIQXDqYfwecC1mbJ+MmXyi
-=UeNn
------END PGP SIGNATURE-----
-
---lgAUdLp7lM7qepMgd5RbfNRd46d36HFef--
+Chris Murphy=
 
