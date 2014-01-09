@@ -1,60 +1,53 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1W10Bp-0002wr-4b
-	for mharc-grub-devel@gnu.org; Wed, 08 Jan 2014 15:57:25 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:37890)
+	id 1W15wD-00049p-89
+	for mharc-grub-devel@gnu.org; Wed, 08 Jan 2014 22:05:41 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:47001)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <lists@colorremedies.com>) id 1W10Bi-0002wj-1C
-	for grub-devel@gnu.org; Wed, 08 Jan 2014 15:57:23 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1W15w1-00048f-B8
+	for grub-devel@gnu.org; Wed, 08 Jan 2014 22:05:37 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <lists@colorremedies.com>) id 1W10Bc-0004BF-KU
-	for grub-devel@gnu.org; Wed, 08 Jan 2014 15:57:17 -0500
-Received: from [50.115.112.57] (port=34135 helo=slmp-550-94.slc.westdc.net)
+	(envelope-from <arvidjaar@gmail.com>) id 1W15vs-0003lX-Rr
+	for grub-devel@gnu.org; Wed, 08 Jan 2014 22:05:29 -0500
+Received: from mail-lb0-x232.google.com ([2a00:1450:4010:c04::232]:58253)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <lists@colorremedies.com>) id 1W10Bc-0004B5-Bl
-	for grub-devel@gnu.org; Wed, 08 Jan 2014 15:57:12 -0500
-Received: from c-50-183-15-223.hsd1.co.comcast.net ([50.183.15.223]:63550
-	helo=[192.168.1.145])
-	by slmp-550-94.slc.westdc.net with esmtpsa (TLSv1:AES128-SHA:128)
-	(Exim 4.82) (envelope-from <lists@colorremedies.com>)
-	id 1W10BX-004GyG-Is; Wed, 08 Jan 2014 13:57:08 -0700
-Content-Type: text/plain; charset=us-ascii
-Mime-Version: 1.0 (Mac OS X Mail 6.6 \(1510\))
-Subject: Re: booting btrfs
-From: Chris Murphy <lists@colorremedies.com>
-In-Reply-To: <39363BA7-BC57-4731-AD1D-3BD659109E77@colorremedies.com>
-Date: Wed, 8 Jan 2014 13:57:06 -0700
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <BDDEE0D8-FBFD-486F-92CB-3D5CC20A11CF@colorremedies.com>
-References: <52B3376A.7030301@gmail.com>
-	<CAOx4COVPq906xv0WyG1+XFXv+nUP-KnR+TZ2_Eu19O4gV94MMA@mail.gmail.com>
-	<52B4364F.9020900@gmail.com>
-	<CAOx4COXRr1pSO0N9q7kxYRv1WToOxy09Q4z12Km8wKK3Oh-Dbg@mail.gmail.com>
-	<946948C6-BC06-4E4E-A22A-DF6EF86802DE@colorremedies.com>
-	<CAOx4COVrGuoy2eNWqzMDUMPcjehD2NwUp3p_nhnaHDfECG5cYg@mail.gmail.com>
-	<2FA74EFF-1716-4BDA-A8CA-4C63B0682325@colorremedies.com>
-	<20131230101816.GA12355@linux-dsax.tai.apac.novell.com>
-	<52C158EC.1030508@gmail.com>
-	<CAA91j0VfXta+pQGDgOmBEBG=VO0qre--XnfsikY=gBO47eGSXw@mail.gmail.com>
-	<20131231075048.GA16706@linux-dsax.tai.apac.novell.com>
-	<A9A83CCB-3F53-4C15-90D4-6F7B9AD5435B@colorremedies.com>
-	<CAOx4COWjCAWbGyq3=miMArgfq67CF_kAJhbzj_80gB1XWZ1FxA@mail.gmail.com>
-	<39363BA7-BC57-4731-AD1D-3BD659109E77@colorremedies.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-X-Mailer: Apple Mail (2.1510)
-X-AntiAbuse: This header was added to track abuse,
-	please include it with any abuse report
-X-AntiAbuse: Primary Hostname - slmp-550-94.slc.westdc.net
-X-AntiAbuse: Original Domain - gnu.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - colorremedies.com
-X-Get-Message-Sender-Via: slmp-550-94.slc.westdc.net: authenticated_id:
-	whatever@colorremedies.com
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6.x
-X-Received-From: 50.115.112.57
-Cc: Michael Chang <mchang@suse.com>
+	(envelope-from <arvidjaar@gmail.com>) id 1W15vs-0003ke-JQ
+	for grub-devel@gnu.org; Wed, 08 Jan 2014 22:05:20 -0500
+Received: by mail-lb0-f178.google.com with SMTP id c11so1878082lbj.23
+	for <grub-devel@gnu.org>; Wed, 08 Jan 2014 19:05:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=date:from:to:subject:message-id:in-reply-to:references:mime-version
+	:content-type:content-transfer-encoding;
+	bh=700tReNxHMaisCgbfp3dsr+JZhkO2Xdqudolg14aDRw=;
+	b=062/czNC6NhYEQbmdQCIkhQBFJLDOa2k0uhV24b4dnbN+lB1iBWeKay6mqOaSZXfB9
+	8d4bkJIter6QGvVHz/naA42k9F4acTmZe32N6I3OI+mxFnwUgCdia1Xi2npbF3Q+OYd+
+	mZsx6bpcvTr+Uk3vZwmfk6YqbgPyyh1nqEfZl+tEPP3RHVnAJ1EsfD0BabDlzrOZz9Ll
+	p224Ncq9kmkAaBEHvq+0OgU8qNrQx/I1QQSquJpHo49/r4WVRpGaHxI9+KIICiYFe/L1
+	+kHszJp4zRAItL/aphdOonz8ZO9XucUS6MgAjYBln6VvZLX4+Zr0w45ZiisjMEdyg4Sv
+	aY1A==
+X-Received: by 10.152.45.8 with SMTP id i8mr247513lam.12.1389236717814;
+	Wed, 08 Jan 2014 19:05:17 -0800 (PST)
+Received: from opensuse.site (ppp91-76-134-134.pppoe.mtu-net.ru.
+	[91.76.134.134])
+	by mx.google.com with ESMTPSA id xl4sm438151lac.9.2014.01.08.19.05.17
+	for <grub-devel@gnu.org> (version=SSLv3 cipher=RC4-SHA bits=128/128);
+	Wed, 08 Jan 2014 19:05:17 -0800 (PST)
+Date: Thu, 9 Jan 2014 07:05:16 +0400
+From: Andrey Borzenkov <arvidjaar@gmail.com>
+To: grub-devel@gnu.org
+Subject: Re: Request a freeze exception for vlantag feature
+Message-ID: <20140109070516.668ad4ba@opensuse.site>
+In-Reply-To: <20140108185727.GA15022@beren.br.ibm.com>
+References: <20131223113410.Horde.LfYohJir309SuGYCUmW1mHA@imap.linux.ibm.com>
+	<1387818177.918.31.camel@opensuse.site>
+	<20131226172524.GA8868@beren.lan>
+	<20140108185727.GA15022@beren.br.ibm.com>
+X-Mailer: Claws Mail 3.9.2 (GTK+ 2.24.22; x86_64-suse-linux-gnu)
+Mime-Version: 1.0
+Content-Type: text/plain; charset=KOI8-R
+Content-Transfer-Encoding: 8bit
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2a00:1450:4010:c04::232
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -67,65 +60,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 08 Jan 2014 20:57:23 -0000
+X-List-Received-Date: Thu, 09 Jan 2014 03:05:37 -0000
 
+В Wed, 8 Jan 2014 16:57:28 -0200
+Paulo Flabiano Smorigo <pfsmorigo@linux.vnet.ibm.com> пишет:
 
-On Jan 7, 2014, at 10:55 AM, Chris Murphy <lists@colorremedies.com> =
-wrote:
+> +
+> +      inter->vlantag.pcp = vlantag >> 12;
+> +      inter->vlantag.dei = (vlantag >> 11) & 0x1;
+> +      inter->vlantag.vid = vlantag & 0x1fff;
 
->=20
-> On Jan 1, 2014, at 10:17 PM, Michael Chang <mchang@suse.com> wrote:
->>=20
->> We snapshot /boot for kernel and initrd, otherwise the rollback would
->> encounter problem of incompatible userland and kernel/kernel modules.
->> And we need the ability to rollback them in terms of usefulness.
->=20
-> Of course, understood.
->=20
-> core.img is only going to point to one /boot, which may not be the =
-/boot snapshot needed for the kernel and initrd. This will be really =
-confusing for mortal users. They'd be unlikely to figure it out and =
-understand it, without documentation.
->=20
-> If core.img points to the "current" /boot, which it should, that boot =
-has the accumulated knowledge of all snapshots, and any recently updated =
-grub modules. Choosing to boot a snapshot means using a different /boot =
-for kernel/initramfs than what grub is using for its root. I don't off =
-hand see a problem with this because it's literally just two files that =
-grub loads from a different boot subvolume, found with an absolute path =
-to that snapshot. And it also uses rootflags=3Dsubvol=3D to use the =
-matching root snapshot.
->=20
-> A separate issue that's not grub's problem is how to deal with the =
-(now wrong) fstab entries. systemd looks at fstab and generates mount =
-jobs from that; if taught to understand it's booting a snapshot it could =
-second guess parts of the fstab. Based on the name of the currently =
-booting root snapshot, which systemd definitely knows, it could mount =
-that subvol=3D instead of what's in fstab. It can use name substitution =
-to do the same thing with the other subvolume-snapshots that match the =
-root one. Meaning all of the snapshots for a system have the same base =
-(re)naming convention.
+That's 13 bits, not 12, right? And this really looks like
+overengeneering - do you really want to be able to set static VLAN
+priority bits? I do not think it belongs to grub.
 
-Another hiccup. Maybe it's a silly use case. Consider /boot on Btrfs, =
-multiple-device, raid1 data/metadata profile, UEFI Secure Boot. A drive =
-dies, and the system needs to be rebooted before a rebuild occurs.
+> +
+> +  if (grub_strcmp (args[3], "vlan") == 0)
+> +    vlan_pos = 3;
+> +
+> +  if (grub_strcmp (args[4], "vlan") == 0)
+> +    vlan_pos = 4;
 
-This works today with /boot on raid1/10 Btrfs. Yes, I manually have to =
-add a degraded mount option as this isn't automatically done by Btrfs =
-yet. But the GRUB boot part works. Even degraded, the path to grub.cfg =
-is valid. And the file system itself keeps multiple copies so there's no =
-work keeping it current.
+May be it should really start using proper options at this point
+keeping existing three argument form as legacy.
 
-With Secure Boot it's a problem. The signed grubx64.efi has a fixed =
-prefix location, valid on any computer, to search for grub.cfg, which is =
-on the ESP. So now we need to have multiple copies of grub.cfg, somehow =
-synced, on each ESP. Or another solution. If we had a Btrfs =
-subvolumetypeGUID, analogous to the GPT partitiontypeGUID, and specify =
-that as the baked in partuuid for a signed grubx64.efi to search for =
-/boot/grub/grub.cfg.
-
-What do you think? Total edge case?
-
-
-Chris Murphy=
+net_add_addr --if=... --addr=... --mask=... --vlan=... --hw=... card
 
