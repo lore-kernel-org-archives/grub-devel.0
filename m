@@ -1,64 +1,62 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1W1Iwr-0002ij-B1
-	for mharc-grub-devel@gnu.org; Thu, 09 Jan 2014 11:59:13 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:57113)
+	id 1W1LIG-0006Pp-OZ
+	for mharc-grub-devel@gnu.org; Thu, 09 Jan 2014 14:29:28 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:40726)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <pfsmorigo@linux.vnet.ibm.com>) id 1W1Iwh-0002Tz-Su
-	for grub-devel@gnu.org; Thu, 09 Jan 2014 11:59:12 -0500
+	(envelope-from <lists@colorremedies.com>) id 1W1LI8-0006OS-NV
+	for grub-devel@gnu.org; Thu, 09 Jan 2014 14:29:26 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <pfsmorigo@linux.vnet.ibm.com>) id 1W1Iwa-0004Y8-AE
-	for grub-devel@gnu.org; Thu, 09 Jan 2014 11:59:03 -0500
-Received: from e24smtp03.br.ibm.com ([32.104.18.24]:54947)
+	(envelope-from <lists@colorremedies.com>) id 1W1LI3-00023q-9a
+	for grub-devel@gnu.org; Thu, 09 Jan 2014 14:29:20 -0500
+Received: from [50.115.112.57] (port=48526 helo=slmp-550-94.slc.westdc.net)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <pfsmorigo@linux.vnet.ibm.com>) id 1W1IwZ-0004Xt-Vb
-	for grub-devel@gnu.org; Thu, 09 Jan 2014 11:58:56 -0500
-Received: from /spool/local
-	by e24smtp03.br.ibm.com with IBM ESMTP SMTP Gateway: Authorized Use
-	Only! Violators will be prosecuted
-	for <grub-devel@gnu.org> from <pfsmorigo@linux.vnet.ibm.com>;
-	Thu, 9 Jan 2014 14:58:53 -0200
-Received: from d24dlp01.br.ibm.com (9.18.248.204)
-	by e24smtp03.br.ibm.com (10.172.0.139) with IBM ESMTP SMTP Gateway:
-	Authorized Use Only! Violators will be prosecuted; 
-	Thu, 9 Jan 2014 14:58:51 -0200
-Received: from d24relay02.br.ibm.com (d24relay02.br.ibm.com [9.13.184.26])
-	by d24dlp01.br.ibm.com (Postfix) with ESMTP id 592183520064
-	for <grub-devel@gnu.org>; Thu,  9 Jan 2014 11:58:49 -0500 (EST)
-Received: from d24av03.br.ibm.com (d24av03.br.ibm.com [9.8.31.95])
-	by d24relay02.br.ibm.com (8.13.8/8.13.8/NCO v10.0) with ESMTP id
-	s09GwK2749676476
-	for <grub-devel@gnu.org>; Thu, 9 Jan 2014 14:58:21 -0200
-Received: from d24av03.br.ibm.com (localhost [127.0.0.1])
-	by d24av03.br.ibm.com (8.14.4/8.14.4/NCO v10.0 AVout) with ESMTP id
-	s09GwocN021484
-	for <grub-devel@gnu.org>; Thu, 9 Jan 2014 14:58:50 -0200
-Received: from beren.br.ibm.com (beren.br.ibm.com [9.18.239.228] (may be
-	forged))
-	by d24av03.br.ibm.com (8.14.4/8.14.4/NCO v10.0 AVin) with ESMTP id
-	s09Gwgvq021365
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256
-	verify=NO) for <grub-devel@gnu.org>; Thu, 9 Jan 2014 14:58:50 -0200
-Date: Thu, 9 Jan 2014 14:58:42 -0200
-From: Paulo Flabiano Smorigo <pfsmorigo@linux.vnet.ibm.com>
+	(envelope-from <lists@colorremedies.com>) id 1W1LI3-00023H-0w
+	for grub-devel@gnu.org; Thu, 09 Jan 2014 14:29:15 -0500
+Received: from c-50-183-15-223.hsd1.co.comcast.net ([50.183.15.223]:50672
+	helo=[192.168.1.145])
+	by slmp-550-94.slc.westdc.net with esmtpsa (TLSv1:AES128-SHA:128)
+	(Exim 4.82) (envelope-from <lists@colorremedies.com>)
+	id 1W1LHw-003vVf-Cl
+	for grub-devel@gnu.org; Thu, 09 Jan 2014 12:29:08 -0700
+Content-Type: text/plain; charset=us-ascii
+Mime-Version: 1.0 (Mac OS X Mail 6.6 \(1510\))
+Subject: Re: booting btrfs
+From: Chris Murphy <lists@colorremedies.com>
+In-Reply-To: <CAOx4COW75-p-6VSkFjwyywX9vZVnKgbYrqirgFKGWzTVMNbj3g@mail.gmail.com>
+Date: Thu, 9 Jan 2014 12:29:10 -0700
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <CE9CEF37-37BA-42FB-8454-E96060DA899D@colorremedies.com>
+References: <52B3376A.7030301@gmail.com>
+	<CAOx4COVPq906xv0WyG1+XFXv+nUP-KnR+TZ2_Eu19O4gV94MMA@mail.gmail.com>
+	<52B4364F.9020900@gmail.com>
+	<CAOx4COXRr1pSO0N9q7kxYRv1WToOxy09Q4z12Km8wKK3Oh-Dbg@mail.gmail.com>
+	<946948C6-BC06-4E4E-A22A-DF6EF86802DE@colorremedies.com>
+	<CAOx4COVrGuoy2eNWqzMDUMPcjehD2NwUp3p_nhnaHDfECG5cYg@mail.gmail.com>
+	<2FA74EFF-1716-4BDA-A8CA-4C63B0682325@colorremedies.com>
+	<20131230101816.GA12355@linux-dsax.tai.apac.novell.com>
+	<52C158EC.1030508@gmail.com>
+	<CAA91j0VfXta+pQGDgOmBEBG=VO0qre--XnfsikY=gBO47eGSXw@mail.gmail.com>
+	<20131231075048.GA16706@linux-dsax.tai.apac.novell.com>
+	<A9A83CCB-3F53-4C15-90D4-6F7B9AD5435B@colorremedies.com>
+	<CAOx4COWjCAWbGyq3=miMArgfq67CF_kAJhbzj_80gB1XWZ1FxA@mail.gmail.com>
+	<39363BA7-BC57-4731-AD1D-3BD659109E77@colorremedies.com>
+	<BDDEE0D8-FBFD-486F-92CB-3D5CC20A11CF@colorremedies.com>
+	<CAOx4COW75-p-6VSkFjwyywX9vZVnKgbYrqirgFKGWzTVMNbj3g@mail.gmail.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: Request a freeze exception for vlantag feature
-Message-ID: <20140109165841.GA20105@beren.br.ibm.com>
-References: <20131223113410.Horde.LfYohJir309SuGYCUmW1mHA@imap.linux.ibm.com>
-	<1387818177.918.31.camel@opensuse.site>
-	<20131226172524.GA8868@beren.lan>
-	<20140108185727.GA15022@beren.br.ibm.com>
-	<20140109070516.668ad4ba@opensuse.site>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20140109070516.668ad4ba@opensuse.site>
-User-Agent: Mutt/null+5621 (d3096e8796e7) (2012-12-30)
-X-TM-AS-MML: disable
-X-Content-Scanned: Fidelis XPS MAILER
-x-cbid: 14010916-9254-0000-0000-00000EB31F60
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
-X-Received-From: 32.104.18.24
+X-Mailer: Apple Mail (2.1510)
+X-AntiAbuse: This header was added to track abuse,
+	please include it with any abuse report
+X-AntiAbuse: Primary Hostname - slmp-550-94.slc.westdc.net
+X-AntiAbuse: Original Domain - gnu.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - colorremedies.com
+X-Get-Message-Sender-Via: slmp-550-94.slc.westdc.net: authenticated_id:
+	whatever@colorremedies.com
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6.x
+X-Received-From: 50.115.112.57
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -71,111 +69,90 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 09 Jan 2014 16:59:12 -0000
-
-Thu, Jan 09, 2014 at 07:05:16AM +0400, Andrey Borzenkov wrote:
-> В Wed, 8 Jan 2014 16:57:28 -0200
-> Paulo Flabiano Smorigo <pfsmorigo@linux.vnet.ibm.com> пишет:
-> 
-> > +
-> > +      inter->vlantag.pcp = vlantag >> 12;
-> > +      inter->vlantag.dei = (vlantag >> 11) & 0x1;
-> > +      inter->vlantag.vid = vlantag & 0x1fff;
-> 
-> That's 13 bits, not 12, right? And this really looks like
-> overengeneering - do you really want to be able to set static VLAN
-> priority bits? I do not think it belongs to grub.
-> 
-> > +
-> > +  if (grub_strcmp (args[3], "vlan") == 0)
-> > +    vlan_pos = 3;
-> > +
-> > +  if (grub_strcmp (args[4], "vlan") == 0)
-> > +    vlan_pos = 4;
-> 
-
-You're right, thanks. I fixed:
-
-diff --git a/grub-core/net/drivers/ieee1275/ofnet.c b/grub-core/net/drivers/ieee1275/ofnet.c
-index ffcb943..72359c3 100644
---- a/grub-core/net/drivers/ieee1275/ofnet.c
-+++ b/grub-core/net/drivers/ieee1275/ofnet.c
-@@ -213,13 +213,12 @@ grub_ieee1275_parse_bootargs (const char *devpath, char *bootpath,
-       inter = grub_net_add_addr ((*card)->name, *card, &client_addr, &hw_addr,
-                                  flags);
- 
--      inter->vlantag.pcp = vlantag >> 12;
--      inter->vlantag.dei = (vlantag >> 11) & 0x1;
--      inter->vlantag.vid = vlantag & 0x1fff;
-+      inter->vlantag.pcp = vlantag >> 13;
-+      inter->vlantag.dei = (vlantag >> 12) & 0x1;
-+      inter->vlantag.vid = vlantag & 0xfff;
- 
-       grub_net_add_ipv4_local (inter,
-                           __builtin_ctz (~grub_le_to_cpu32 (subnet_mask.ipv4)));
--
-     }
- 
-   if (gateway_addr.ipv4 != 0)
-diff --git a/grub-core/net/ethernet.c b/grub-core/net/ethernet.c
-index ae195bc..7ca14e9 100644
---- a/grub-core/net/ethernet.c
-+++ b/grub-core/net/ethernet.c
-@@ -88,8 +88,8 @@ send_ethernet_packet (struct grub_net_network_level_interface *inf,
-   if (inf->vlantag.vid != 0)
-     {
-       grub_uint32_t vlantag;
--      vlantag = (VLANTAG_IDENTIFIER << 16) + (inf->vlantag.pcp << 12) +
--                (inf->vlantag.dei << 11) + inf->vlantag.vid;
-+      vlantag = (VLANTAG_IDENTIFIER << 16) | (inf->vlantag.pcp << 13) |
-+                (inf->vlantag.dei << 12) | inf->vlantag.vid;
- 
-       /* Move eth type to the right */
-       grub_memcpy ((char *) nb->data + etherhdr_size - 2,
+X-List-Received-Date: Thu, 09 Jan 2014 19:29:26 -0000
 
 
-Virtual lan priority is an option in PowerPC SMS:
+On Jan 9, 2014, at 3:03 AM, Michael Chang <mchang@suse.com> wrote:
 
- PowerPC Firmware
- Version ZM770_024
- SMS 1.7 (c) Copyright IBM Corp. 2000,2008 All rights reserved.
--------------------------------------------------------------------------------
- Advanced Setup: BOOTP
-Interpartition Logical LAN: U9109.RMD.10F037P-V4-C3-T1
+> 2014/1/9 Chris Murphy <lists@colorremedies.com>:
+>>=20
+>> On Jan 7, 2014, at 10:55 AM, Chris Murphy <lists@colorremedies.com> =
+wrote:
+>>=20
+>>>=20
+>>> On Jan 1, 2014, at 10:17 PM, Michael Chang <mchang@suse.com> wrote:
+>>>>=20
+>>>> We snapshot /boot for kernel and initrd, otherwise the rollback =
+would
+>>>> encounter problem of incompatible userland and kernel/kernel =
+modules.
+>>>> And we need the ability to rollback them in terms of usefulness.
+>>>=20
+>>> Of course, understood.
+>>>=20
+>>> core.img is only going to point to one /boot, which may not be the =
+/boot snapshot needed for the kernel and initrd. This will be really =
+confusing for mortal users. They'd be unlikely to figure it out and =
+understand it, without documentation.
+>>>=20
+>>> If core.img points to the "current" /boot, which it should, that =
+boot has the accumulated knowledge of all snapshots, and any recently =
+updated grub modules. Choosing to boot a snapshot means using a =
+different /boot for kernel/initramfs than what grub is using for its =
+root. I don't off hand see a problem with this because it's literally =
+just two files that grub loads from a different boot subvolume, found =
+with an absolute path to that snapshot. And it also uses =
+rootflags=3Dsubvol=3D to use the matching root snapshot.
+>>>=20
+>>> A separate issue that's not grub's problem is how to deal with the =
+(now wrong) fstab entries. systemd looks at fstab and generates mount =
+jobs from that; if taught to understand it's booting a snapshot it could =
+second guess parts of the fstab. Based on the name of the currently =
+booting root snapshot, which systemd definitely knows, it could mount =
+that subvol=3D instead of what's in fstab. It can use name substitution =
+to do the same thing with the other subvolume-snapshots that match the =
+root one. Meaning all of the snapshots for a system have the same base =
+(re)naming convention.
+>>=20
+>> Another hiccup. Maybe it's a silly use case. Consider /boot on Btrfs, =
+multiple-device, raid1 data/metadata profile, UEFI Secure Boot. A drive =
+dies, and the system needs to be rebooted before a rebuild occurs.
+>>=20
+>> This works today with /boot on raid1/10 Btrfs. Yes, I manually have =
+to add a degraded mount option as this isn't automatically done by Btrfs =
+yet. But the GRUB boot part works. Even degraded, the path to grub.cfg =
+is valid. And the file system itself keeps multiple copies so there's no =
+work keeping it current.
+>>=20
+>> With Secure Boot it's a problem. The signed grubx64.efi has a fixed =
+prefix location, valid on any computer, to search for grub.cfg, which is =
+on the ESP. So now we need to have multiple copies of grub.cfg, somehow =
+synced, on each ESP. Or another solution. If we had a Btrfs =
+subvolumetypeGUID, analogous to the GPT partitiontypeGUID, and specify =
+that as the baked in partuuid for a signed grubx64.efi to search for =
+/boot/grub/grub.cfg.
+>=20
+> Isn't search --fs-uuid sufficient for this task? Or I'm afraid that I
+> didn't understand your problem enough.
+>=20
+>  cat <<EOF > /boot/efi/EFI/<DISTRIBUTION>/grub.cfg
+>  search --fs-uuid --set=3Droot `grub-probe --target=3Dfs_uuid =
+/boot/grub`
+>  set prefix=3D(\$root)/boot/grub
+>  configfile \$prefix/grub.cfg
+>  EOF
+>=20
+>  grub-mkconfig -o /boot/grub/grub.cfg
+>=20
+> This way we can avoid calling "grub-mkconfig -o
+> /boot/efi/EFI/<DISTRIBUTION>/grub.cfg" and hopefully can get rid of
+> the problem you have.
 
- 1.   Bootp Retries    5
- 2.   Bootp Blocksize  512
- 3.   TFTP  Retries    5
- 4.   VLAN  Priority   0
- 5.   VLAN  ID         0 (default - not configured)
+Yes I think that will work. Do you agree that a GUI installer =
+permitting, e.g. /boot on Btrfs raid1, should implement this? Or should =
+it be a future feature of grub-mkconfig to figure out, that two =
+grub.cfgs are needed?
 
 
-Maybe we can use the priority and DEI of incoming package as the values for the
-following packages. What do you think?
-
-> May be it should really start using proper options at this point
-> keeping existing three argument form as legacy.
-> 
-> net_add_addr --if=... --addr=... --mask=... --vlan=... --hw=... card
-
-I prefer the current format but we can switch to another if it's more suitable.
-
-Andrey, ping me in IRC so we can talk about it.
-
-> 
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
-
-I ask this patch as a freeze exception. This feature will only add a option for
-vlan tag and will not change the default grub workflow. Can I push the current
-version in master so it can be included in 2.02? Anyone against?
-
-Thanks!
-
---
-Paulo Flabiano Smorigo
-IBM Linux Technology Center
-
+Chris Murphy=
 
