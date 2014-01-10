@@ -1,53 +1,69 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1W1Wqb-0001S3-3t
-	for mharc-grub-devel@gnu.org; Fri, 10 Jan 2014 02:49:41 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:54766)
+	id 1W1gkc-0006Ce-Cy
+	for mharc-grub-devel@gnu.org; Fri, 10 Jan 2014 13:24:10 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:38693)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <tilmann@bubecks.de>) id 1W1WqV-0001Rd-B8
-	for grub-devel@gnu.org; Fri, 10 Jan 2014 02:49:40 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1W1gkR-00060J-S6
+	for grub-devel@gnu.org; Fri, 10 Jan 2014 13:24:08 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <tilmann@bubecks.de>) id 1W1WqQ-00054H-FC
-	for grub-devel@gnu.org; Fri, 10 Jan 2014 02:49:35 -0500
-Received: from mo6-p00-ob.smtp.rzone.de ([2a01:238:20a:202:5300::9]:45582)
+	(envelope-from <arvidjaar@gmail.com>) id 1W1gkD-0003VT-P1
+	for grub-devel@gnu.org; Fri, 10 Jan 2014 13:23:59 -0500
+Received: from mail-la0-x234.google.com ([2a00:1450:4010:c03::234]:52931)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <tilmann@bubecks.de>) id 1W1WqQ-00053G-0F
-	for grub-devel@gnu.org; Fri, 10 Jan 2014 02:49:30 -0500
-DKIM-Signature: v=1; a=rsa-sha1; c=relaxed/relaxed; t=1389340168; l=13633;
-	s=domk; d=bubecks.de;
-	h=Content-Transfer-Encoding:Content-Type:In-Reply-To:References:
-	Subject:To:MIME-Version:From:Date:X-RZG-CLASS-ID:X-RZG-AUTH;
-	bh=QYOho8m1kksgG3m6DFbHOiAmAyY=;
-	b=W5W6fTq65szWrA0zeUtfoPEp5itqHRHyhHW4dMLG8m6PdhS9uHfQj5wsZvC5LsPtq5N
-	3c9WW50Dtz6DgYo0EsmDnmQyFqWR9tXGErc6gHENrPt4rQeMcKBgCvALHoFHFQqYtBCHv
-	MXO4X4g/O9jcKIZ/WerkNtcYDHiAzCJo8wM=
-X-RZG-AUTH: :OGUIeEGmdd9LocaRWNUrTCqIQctGnGgg+eszxi8Zzh68aZhci43fYAKnuMxwetsJ6Q==
-X-RZG-CLASS-ID: mo00
-Received: from brain.bubecks.de (p5B2CEDD4.dip0.t-ipconnect.de [91.44.237.212])
-	by smtp.strato.de (RZmta 32.17 DYNA|AUTH)
-	with (TLSv1:DHE-RSA-AES256-SHA encrypted) ESMTPSA id j00caeq0A7nRAI2 ; 
-	Fri, 10 Jan 2014 08:49:27 +0100 (CET)
-Received: from [192.168.1.100] (fw.wid.reinform.de [10.2.1.254])
-	(using TLSv1 with cipher DHE-RSA-CAMELLIA256-SHA (256/256 bits))
-	(No client certificate requested)
-	by brain.bubecks.de (Postfix) with ESMTPSA id 79FB3884EF
-	for <grub-devel@gnu.org>; Fri, 10 Jan 2014 08:49:26 +0100 (CET)
-Message-ID: <52CFA5FF.7070200@bubecks.de>
-Date: Fri, 10 Jan 2014 08:49:19 +0100
-From: "Dr. Tilmann Bubeck" <tilmann@bubecks.de>
-User-Agent: Mozilla/5.0 (X11; Linux i686;
-	rv:24.0) Gecko/20100101 Thunderbird/24.2.0
-MIME-Version: 1.0
+	(envelope-from <arvidjaar@gmail.com>) id 1W1gkD-0003VH-C3
+	for grub-devel@gnu.org; Fri, 10 Jan 2014 13:23:45 -0500
+Received: by mail-la0-f52.google.com with SMTP id y1so3523689lam.11
+	for <grub-devel@gnu.org>; Fri, 10 Jan 2014 10:23:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=date:from:to:subject:message-id:in-reply-to:references:mime-version
+	:content-type; bh=NeZcYWt/sH6lo6igjf+d+kChdY8Wrkb5ji9eXICCzDc=;
+	b=hiUKFrHcsvcmbNCC72gzPf0VsyGQwWtnC3W8nzwByC0wrrBSVrxTWBRIL+QQKlGr6s
+	I6AE2YOTmTCSS2ptmfPIsYs4J5XaIzi1ilL4szyIx6o/Wy039C+aYElX9CTnwPMEGnTE
+	DHDYB5cXME0GTCutVNcaPy9CZgyRUFonf2uh6bBuiAIUAH4XSi9LWwvCfS98528R1MGk
+	ewb6Z6c/Jp2YPvBBglsdbqq6IvDZpmB4oT9La9mkJbS0wO8GTHNjGrurJ/bYYmOnyqYI
+	0EBMZqQe343da0R9mdLic7atJ9LCat7oX8018No1UKheelKnRy5ey/4+nqeWtTNXtw2e
+	XqXA==
+X-Received: by 10.112.149.70 with SMTP id ty6mr4189868lbb.54.1389378224256;
+	Fri, 10 Jan 2014 10:23:44 -0800 (PST)
+Received: from opensuse.site (ppp91-76-163-241.pppoe.mtu-net.ru.
+	[91.76.163.241])
+	by mx.google.com with ESMTPSA id rb4sm3873096lbb.1.2014.01.10.10.23.42
+	for <grub-devel@gnu.org> (version=SSLv3 cipher=RC4-SHA bits=128/128);
+	Fri, 10 Jan 2014 10:23:43 -0800 (PST)
+Date: Fri, 10 Jan 2014 22:23:38 +0400
+From: Andrey Borzenkov <arvidjaar@gmail.com>
 To: grub-devel@gnu.org
-Subject: Re: [PATCH] Improve ext2 driver to allow embedding of the boot loader
-	code.
-References: <1389301657-8236-1-git-send-email-tilmann@bubecks.de>
-	<52CF282C.4070408@gmail.com>
-In-Reply-To: <52CF282C.4070408@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Subject: Re: booting btrfs
+Message-ID: <20140110222338.02c17964@opensuse.site>
+In-Reply-To: <52B90B83.3090104@gmail.com>
+References: <0C284942-C2D0-4520-93B1-3982E6AA38DF@colorremedies.com>
+	<F443F299-87EC-4862-8662-A95989134A67@colorremedies.com>
+	<525B2D55.8060502@gmail.com>
+	<339EF7EB-F50A-47F6-99BA-F46ABFECCF74@colorremedies.com>
+	<20131014092807.6917958c@opensuse.site>
+	<3D77CF50-285F-42C2-9325-47AC5ACF5FDC@colorremedies.com>
+	<525C4615.5080803@gmail.com>
+	<4B3D9706-740B-49A2-8314-FF3893071A12@colorremedies.com>
+	<20131016065045.51027e72@opensuse.site>
+	<CD46B769-CB60-4513-A082-54325A140E1E@colorremedies.com>
+	<526DB36A.7090201@gmail.com>
+	<20131219201350.289470c7@opensuse.site>
+	<52B3376A.7030301@gmail.com>
+	<CAOx4COVPq906xv0WyG1+XFXv+nUP-KnR+TZ2_Eu19O4gV94MMA@mail.gmail.com>
+	<52B4364F.9020900@gmail.com>
+	<CAOx4COXRr1pSO0N9q7kxYRv1WToOxy09Q4z12Km8wKK3Oh-Dbg@mail.gmail.com>
+	<946948C6-BC06-4E4E-A22A-DF6EF86802DE@colorremedies.com>
+	<CAOx4COVrGuoy2eNWqzMDUMPcjehD2NwUp3p_nhnaHDfECG5cYg@mail.gmail.com>
+	<2FA74EFF-1716-4BDA-A8CA-4C63B0682325@colorremedies.com>
+	<52B90B83.3090104@gmail.com>
+X-Mailer: Claws Mail 3.9.2 (GTK+ 2.24.22; x86_64-suse-linux-gnu)
+Mime-Version: 1.0
+Content-Type: multipart/signed; micalg=PGP-SHA1;
+	boundary="Sig_/waKRYU6S0eXniczWiVJEvsZ";
+	protocol="application/pgp-signature"
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a01:238:20a:202:5300::9
+X-Received-From: 2a00:1450:4010:c03::234
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -60,402 +76,111 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 10 Jan 2014 07:49:40 -0000
+X-List-Received-Date: Fri, 10 Jan 2014 18:24:08 -0000
 
-Vladimir,
+--Sig_/waKRYU6S0eXniczWiVJEvsZ
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-in your last email "Re: Why special linux code in 
-grub2/util/grub-setup.c" from 25.07.2013 23:17 you request the following 
-3 features which I respected in my patch:
+=D0=92 Tue, 24 Dec 2013 05:20:19 +0100
+Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com> =D0=BF=D0=B8=
+=D1=88=D0=B5=D1=82:
 
- > 1) have a way to reserve some space, near the beginning. E.g. IOCTL
- > CREATE_EMBEDDING_ZONE with argument size=5M (number coming from my
- > draft on LVM zones). This has to have synchronous semantics.
- > Blocklist is fixed after this operation.
-
-See ext2:1210 and following.
-
-You are able to create an arbitrary large space (currently setup.c asks 
-for max_nsectors=100 but this can be changed by setup.c without any 
-change in ext2.c). You can also request 5M if you wish.
-
-It is implemented to be synchronous.
-
-The blocklist is fixed and stable and will never change.
-
-The only open issue is "near the beginning". You probably request this 
-because of some BIOS only able to access "near the beginning"? This 
-limitation is really "near the beginning OF THE DISK" and not "near the 
-beginning of the PARTITION". So I think, that any implementation inside 
-a partition can potentially fail, if the partition itself is not near 
-the beginning of the disk". This is something which could only be solved 
-by either putting a partition near the beginning or by using the MBR gap.
-
-My patch allows to use a partition at the beginning (like the btrfs 
-driver did too).
-
-And MBR is not always possible or wanted.
-
- > 2) A way to retrieve its blocklist
-
-Done, see ext2.c function grub_ext2_read_sectorlist
-
- > 3) A way to overwrite parts of its contents in a way that ensures
- > bypassing journal, COW, compression, encryption, hyperspace or any
- > other advanced features.
-
-Done. Existing code in setup.c takes the sectors given by the filesystem 
-driver (ext2 or btrfs) and writes to that sectors. I have not changed 
-anything here.
-
-So please take a second look at the arguments and the implementation. I 
-do think, that embedding into ext2 is a really important feature and I 
-think this is a robust solution.
-
-Thanks!
-  Tilmann
-
-
-
-
-
-Am 09.01.2014 23:52, schrieb Vladimir 'φ-coder/phcoder' Serbinenko:
-> On 09.01.2014 22:07, Dr. Tilmann Bubeck wrote:
->> This patch extends the ext2 driver to allow embedding core.img into the
->> filesystem. This allows the long needed installation of GRUB into a partition
->> without the need to use (unsafe) block lists.
->>
->> It is realized using the ioctl(EXT4_IOC_SWAP_BOOT) introduced into
->> Linux 3.10. This ioctl basically swaps the data blocks of the associated
->> file with the EXT2_BOOT_LOADER_INO inode. After using the ioctl the code
->> of core.img is stored in the BOOT_LOADER incode of the filesystem and it
->> is not accessible to file system tools anymore. This ensures, that the boot
->> code is safe and installation into a partition is possible.
->>
-> I've already commented on this design here: it not only doesn't
-> guarantee any kind of blockstability that we need but guarantees quite
-> the opposite in several scenarios (detailed in previous mails).
->> The patchs needs 0001-Refactor-grub_read_mountinfo-out-of-grub_find_root_d.patch
->> to work correctly.
->>>> Signed-off-by: Dr. Tilmann Bubeck <tilmann@bubecks.de>
->> ---
->>   grub-core/fs/ext2.c | 212 ++++++++++++++++++++++++++++++++++++++++++++++++++--
->>   util/setup.c        |  11 ++-
->>   2 files changed, 215 insertions(+), 8 deletions(-)
->>
->> diff --git a/grub-core/fs/ext2.c b/grub-core/fs/ext2.c
->> index 5f7a2b9..643969e 100644
->> --- a/grub-core/fs/ext2.c
->> +++ b/grub-core/fs/ext2.c
->> @@ -133,6 +133,14 @@ GRUB_MOD_LICENSE ("GPLv3+");
->>
->>   #define EXT4_EXTENTS_FLAG		0x80000
->>
->> +/*
->> + * Special inodes numbers
->> + */
->> +#define EXT2_ROOT_INO            2      /* Root inode */
->> +#define EXT2_BOOT_LOADER_INO     5      /* Boot loader inode */
->> +
->> +#define EXT4_IOC_SWAP_BOOT		_IO('f', 17)
->> +
->>   /* The ext2 superblock.  */
->>   struct grub_ext2_sblock
->>   {
->> @@ -393,10 +401,10 @@ grub_ext4_find_leaf (struct grub_ext2_data *data,
->>   }
->>
->>   static grub_disk_addr_t
->> -grub_ext2_read_block (grub_fshelp_node_t node, grub_disk_addr_t fileblock)
->> +grub_ext2_read_block2 (struct grub_ext2_data *data,
->> +		       struct grub_ext2_inode *inode,
->> +		       grub_disk_addr_t fileblock)
->>   {
->> -  struct grub_ext2_data *data = node->data;
->> -  struct grub_ext2_inode *inode = &node->inode;
->>     unsigned int blksz = EXT2_BLOCK_SIZE (data);
->>     grub_disk_addr_t blksz_quarter = blksz / 4;
->>     int log2_blksz = LOG2_EXT2_BLOCK_SIZE (data);
->> @@ -497,6 +505,12 @@ indirect:
->>     return grub_le_to_cpu32 (indir);
->>   }
->>
->> +static grub_disk_addr_t
->> +grub_ext2_read_block (grub_fshelp_node_t node, grub_disk_addr_t fileblock)
->> +{
->> +  return grub_ext2_read_block2(node->data, &node->inode, fileblock);
->> +}
->> +
->>   /* Read LEN bytes from the file described by DATA starting with byte
->>      POS.  Return the amount of read bytes in READ.  */
->>   static grub_ssize_t
->> @@ -607,12 +621,12 @@ grub_ext2_mount (grub_disk_t disk)
->>     data->disk = disk;
->>
->>     data->diropen.data = data;
->> -  data->diropen.ino = 2;
->> +  data->diropen.ino = EXT2_ROOT_INO;
->>     data->diropen.inode_read = 1;
->>
->>     data->inode = &data->diropen.inode;
->>
->> -  grub_ext2_read_inode (data, 2, data->inode);
->> +  grub_ext2_read_inode (data, EXT2_ROOT_INO, data->inode);
->>     if (grub_errno)
->>       goto fail;
->>
->> @@ -977,6 +991,193 @@ grub_ext2_mtime (grub_device_t device, grub_int32_t *tm)
->>
->>   }
->>
->> +#ifdef GRUB_UTIL
->> +
->> +#include <stdlib.h>
->> +#include <sys/ioctl.h>
->> +#include <include/grub/emu/misc.h>
->> +#include <include/grub/emu/getroot.h>
->> +#include <include/grub/emu/hostfile.h>
->> +
->> +/* Read the addresses of all sectors occupied by the file with the
->> +   given inode from the filesystem.  Return the number of sectors in
->> +   "nsector" and the addresses in "sectors".  "sectors" is allocated
->> +   in this function and must be freed by the caller after usage.
->> +   A sector in sectors has size GRUB_DISK_SECTOR_SIZE. */
->> +static grub_err_t
->> +grub_ext2_read_sectorlist(grub_device_t device,
->> +			 int ino,
->> +			 unsigned int *nsectors,
->> +			 grub_disk_addr_t **sectors)
->> +{
->> +  struct grub_ext2_data *data;
->> +  struct grub_ext2_inode inode;
->> +  grub_off_t size;
->> +  grub_err_t err;
->> +  grub_disk_addr_t fileblock;
->> +  int i;
->> +  grub_disk_addr_t fileblock_count;
->> +  int sectors_per_block;
->> +
->> +  data = grub_ext2_mount (device->disk);
->> +  if (! data) {
->> +    return grub_error (grub_errno, N_("Unable to mount device"));
->> +  }
->> +
->> +  err = grub_ext2_read_inode (data, ino, &inode);
->> +  if (err)
->> +    return grub_error (err, N_("Unable to read inode #%d"), ino);
->> +
->> +  size = grub_le_to_cpu32 (inode.size);
->> +  size |= ((grub_off_t) grub_le_to_cpu32 (inode.size_high)) << 32;
->> +
->> +  fileblock_count = size / EXT2_BLOCK_SIZE(data);
->> +  if ( size % EXT2_BLOCK_SIZE(data) != 0 ) fileblock_count++;
->> +
->> +  sectors_per_block = EXT2_BLOCK_SIZE(data) / GRUB_DISK_SECTOR_SIZE;
->> +  *sectors = grub_malloc (fileblock_count * sectors_per_block
->> +			  * sizeof (**sectors));
->> +  *nsectors = 0;
->> +  for ( fileblock = 0; fileblock < fileblock_count; fileblock++ ) {
->> +    (*sectors)[*nsectors] = grub_ext2_read_block2 (data, &inode, fileblock)
->> +	                    * sectors_per_block;
->> +    for ( i = 1; i < sectors_per_block; i++) {
->> +      (*sectors)[(*nsectors) + i] = (*sectors)[*nsectors] + i;
->> +    }
->> +    (*nsectors) += sectors_per_block;
->> +  }
->> +
->> +  return GRUB_ERR_NONE;
->> +}
->> +
->> +static grub_err_t
->> +grub_ext2_embed (grub_device_t device,
->> +		  unsigned int *nsectors,
->> +		  unsigned int max_nsectors,
->> +		  grub_embed_type_t embed_type,
->> +		  grub_disk_addr_t **sectors)
->> +{
->> +  unsigned i;
->> +  grub_err_t err;
->> +  char *mountpoint;
->> +  struct mountinfo_entry *entries;
->> +  grub_util_fd_t out;
->> +  char *core_name;
->> +  char diskbuffer[GRUB_DISK_SECTOR_SIZE];
->> +  unsigned int nsectors_wanted;
->> +  char *device_name;
->> +  int ioctl_err;
->> +
->> +  if (embed_type != GRUB_EMBED_PCBIOS)
->> +    return grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET,
->> +		       N_("ext2 currently supports only PC-BIOS embedding"));
->> +
->> +  if ( device->disk->partition)
->> +      device_name = grub_xasprintf ("%s,%s", device->disk->name,
->> +			   grub_partition_get_name(device->disk->partition));
->> +  else
->> +      device_name = grub_xasprintf ("%s", device->disk->name);
->> +
->> +  nsectors_wanted = *nsectors;
->> +
->> +  grub_util_info (N_("Embedding %d/%d sectors into ext2 filesystem of %s"),
->> +		 nsectors_wanted, max_nsectors, device_name);
->> +
->> +  /* [1] Check, if the existing boot loader inode exists and has the
->> +         wanted size: */
->> +  err = grub_ext2_read_sectorlist (device, EXT2_BOOT_LOADER_INO,
->> +				   nsectors, sectors);
->> +  if (!err && *nsectors >= nsectors_wanted && *nsectors <= max_nsectors) {
->> +      grub_util_info(N_("Reusing existing boot loader inode"
->> +			" offering %d sectors"),
->> +		   *nsectors);
->> +    grub_free (device_name);
->> +    return GRUB_ERR_NONE;       /* YES! Everything is fine. */
->> +  }
->> +
->> +  /* [2] We have to create a new boot loader inode. */
->> +
->> +  /* [2.1] Check if device is mounted and get mountpoint: */
->> +  mountpoint = NULL;
->> +  entries = grub_read_mountinfo ();
->> +  if ( entries ) {
->> +    for ( i = 0; entries[i].enc_root[0] != 0; i++) {
->> +      char *grub_dev_of_mount;
->> +      grub_errno = GRUB_ERR_NONE;    /* Clear errno set previously */
->> +      grub_dev_of_mount = grub_util_get_grub_dev (entries[i].device);
->> +      if ( grub_dev_of_mount ) {
->> +	if ( grub_strcmp (grub_dev_of_mount, device_name) == 0 ) {
->> +	  mountpoint = grub_strdup (entries[i].enc_path);
->> +	  break;
->> +	}
->> +      }
->> +    }
->> +    free (entries);
->> +  }
->> +
->> +  grub_errno = GRUB_ERR_NONE;    /* Clear errno set previously */
->> +
->> +  if (!mountpoint) {
->> +    /* We were unable to find the mountpoint for the device of the
->> +       filesystem. Maybe it is not mounted? */
->> +    return grub_error (GRUB_ERR_UNKNOWN_DEVICE,
->> +		       N_("We are unable to find the mountpoint of %s"),
->> +		       device_name);
->> +
->> +    /** ToDo: Try to mount the filesystem to a temporary location. */
->> +  }
->> +
->> +  grub_free (device_name);
->> +
->> +  /* [2.2] Create a new (temporary) file, which then gets the boot loader: */
->> +  core_name = grub_util_path_concat (2, mountpoint, ".core.img");
->> +  free (mountpoint);
->> +  out = grub_util_fd_open (core_name, GRUB_UTIL_FD_O_WRONLY
->> +			   | GRUB_UTIL_FD_O_CREATTRUNC);
->> +  if (!GRUB_UTIL_FD_IS_VALID (out)) {
->> +    return grub_error (GRUB_ERR_BAD_FS,
->> +		       N_("cannot create `%s': %s"), core_name,
->> +		       grub_util_fd_strerror ());
->> +  }
->> +  for ( i = 0; i < max_nsectors; i++ ) {
->> +      grub_util_fd_write (out, diskbuffer, GRUB_DISK_SECTOR_SIZE);
->> +  }
->> +  grub_util_fd_sync (out);
->> +
->> +  /* [2.3] Make that file to the new boot loader inode by swapping the
->> +           file of "out" with the boot loader inode: */
->> +  ioctl_err = ioctl (out, EXT4_IOC_SWAP_BOOT);
->> +  if ( ioctl_err ) {
->> +    err = grub_error (GRUB_ERR_BAD_FS,
->> +		      N_("Error in ioctl(EXT4_IOC_SWAP_BOOT);"
->> +			 "you need Linux >= 3.10: %s"),
->> +		      grub_util_fd_strerror ());
->> +    grub_util_fd_close (out);
->> +    grub_util_unlink (core_name);
->> +    return err;
->> +  }
->> +  grub_util_fd_close (out);
->> +
->> +  /* [2.4] Unlink the core file, now containing the previous boot loader. */
->> +  grub_util_unlink (core_name);
->> +
->> +  /* [2.5] Invalidate disk cache and read block list again: */
->> +  grub_disk_cache_invalidate_all ();
->> +
->> +  err = grub_ext2_read_sectorlist (device, EXT2_BOOT_LOADER_INO,
->> +				   nsectors, sectors);
->> +  if ( err ) {
->> +    return grub_error (GRUB_ERR_BAD_FS,
->> +		       N_("unable to read boot loader inode"));
->> +  }
->> +
->> +  grub_util_info (N_("Created new boot loader inode offering %d sectors"),
->> +		     *nsectors);
->> +
->> +  return GRUB_ERR_NONE;
->> +}
->> +#endif
->> +
->>
->>   
->>   static struct grub_fs grub_ext2_fs =
->> @@ -990,6 +1191,7 @@ static struct grub_fs grub_ext2_fs =
->>       .uuid = grub_ext2_uuid,
->>       .mtime = grub_ext2_mtime,
->>   #ifdef GRUB_UTIL
->> +    .embed = grub_ext2_embed,
->>       .reserved_first_sector = 1,
->>       .blocklist_install = 1,
->>   #endif
->> diff --git a/util/setup.c b/util/setup.c
->> index 9fb91a8..3f4a007 100644
->> --- a/util/setup.c
->> +++ b/util/setup.c
->> @@ -509,8 +509,10 @@ SETUP (const char *dir,
->>       if (!err && nsec < core_sectors)
->>         {
->>   	err = grub_error (GRUB_ERR_OUT_OF_RANGE,
->> -			  N_("Your embedding area is unusually small.  "
->> -			     "core.img won't fit in it."));
->> +			  N_("Your embedding area is unusually small "
->> +			     "(only %d sectors). "
->> +			     "core.img won't fit in it (needs %d sectors)."),
->> +			  nsec, core_sectors);
->>         }
->>
->>       if (err)
->> @@ -583,10 +585,13 @@ SETUP (const char *dir,
->>         }
->>
->>       /* Write the core image onto the disk.  */
->> -    for (i = 0; i < nsec; i++)
->> +    for (i = 0; i < nsec; i++) {
->> +	grub_util_info ("writing core.img/%d to sector %" PRIuGRUB_UINT64_T, i,
->> +			sectors[i]);
->>         grub_disk_write (dest_dev->disk, sectors[i], 0,
->>   		       GRUB_DISK_SECTOR_SIZE,
->>   		       core_img + i * GRUB_DISK_SECTOR_SIZE);
->> +    }
->>
->>       grub_free (sectors);
->>
->>
->
->
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
+> On 24.12.2013 04:43, Chris Murphy wrote:
+> > d point. Your snapshot tool could first create a read only snapshot, th=
+en for no space
+> > cost also create a rw snapshot of the read only one, then add the rw sn=
+apshot to the grub.cfg.
+> > The tool could give the user the option to always "revert" the changes =
+caused by booting a snapshot
+> > - this would cause the rw snapshot being deleted and a new rw snapshot =
+created from the read only one.
+> I don't like the idea of constantly modifying grub.cfg.
+> Points to consider:
+> - core of GRUB be it in embedding area or efi executable isn't snapshotta=
+ble
+> - core and modules version have to match.
+> - translations should match originating strings.
+> Three together imply that snapshotting $prefix/$cpu-$platform is useless
+> if not outright harmful. modules should reside either in .efi
+> (mkstandalone way) or in a separate volume, never to be snapshotted.
+> The path to this volume would be baked in core, so default volume
+> changes won't create core/module mismatch.
 >
 
--- 
-Mit freundlichen Gruessen,
-   Tilmann Bubeck
+This is true if we mandate that embedded core image is *the*
+bootloader. But it can simply chainload core.img from $prefix which will
+guarantee that core.img always matches its modules. This would allow
+snapshot $prefix on grub update (or any grub change for that matter) to
+have fallback case if anything goes wrong.
 
-//// dr. tilmann bubeck, it professional & geek
-////
-//// tilmann@bubecks.de    /  http://www.bubecks.de
-//// mobile: 0172-8842972  /  fon: 0711-7227719     /  fax: 0711-7227734
-//// widmaierstr. 58       /  70567 stuttgart       /  germany
+So this is similar to stage1.5, which also in principle could be
+installed once and never changed.
+=20
+> The configuration of master GRUB could have a list of all
+> snapshots/distros/w/e
+
+That exactly means "constantly modifying grub.cfg" on every
+snapshot creation, unless I'm mistaken? :)
+
+>                       (alternatively they could be listed at runtime)
+> and source a grub.cfg from this snapshot (either directly or after user
+> has chosen the submenu) setting some variable to indicate the path to
+> snapshot. This slave grub.cfg would contain only entries.
+>
+
+This is a bit cumbersome today. Snapshot is done from master; and as
+far as I understand from this discussion, most people like to avoid
+special steps to prepare snapshot for booting. Which means that
+snapshot contains exactly the same entries as master. We need to either
+somehow filter entries, or change how grub configuration is generated.
+
+Something like
+
+grub-mkconfig --split
+
+which creates separate configuration file for each script
+in /etc/grub.d allowing master to selectively source (extract entries
+from) only parts of it. Or always generate two different configs -
+"master" and "slave".
+
+BTW 30_os-prober will happily fetch boot entries from every existing
+snapshot, presenting them all with identical names and "merging" all
+boot entries from all snapshots because it generates the same menu id
+(it includes only fs UUID, but no subvolume information).
+
+> Configuration like themes and timeouts would be set on master level.
+> In case of submenu it's possible to change resolution/theme/font and so
+> on but it seems like only waste of time.
+>=20
+
+Another possibility would be to a) snapshot /boot/grub together with the
+rest of / and b) chainload grub from snapshot. Then nothing needs
+changing at all (except some small magic to set BTRFS subvolume at
+runtime). The only problem here is to pass $prefix on chainloaded grub.
+For EFI we get this almost for free, but for other platforms I'm not
+sure. Could we pass this information as parameter when multiboot'ing
+core.img?=20
+
+> Init scripts will take care of creating rw clone of snapshot if necessarr=
+y.
+>=20
+> In this scenario you don't care what the default volume is, and that's
+> the way it should be as single btrfs may contain several distributions
+> but only one can own the default.
+>=20
+
+--Sig_/waKRYU6S0eXniczWiVJEvsZ
+Content-Type: application/pgp-signature; name=signature.asc
+Content-Disposition: attachment; filename=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v2.0.22 (GNU/Linux)
+
+iEYEARECAAYFAlLQOq4ACgkQR6LMutpd94xXAQCfSJoyItKxAbMUO4YjyMefKUB1
+1MQAnivvYYrr3zoCEMpUfHORMLJkBKtH
+=3zq0
+-----END PGP SIGNATURE-----
+
+--Sig_/waKRYU6S0eXniczWiVJEvsZ--
 
