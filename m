@@ -1,66 +1,56 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1W2p51-0004Ql-B8
-	for mharc-grub-devel@gnu.org; Mon, 13 Jan 2014 16:29:55 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:43375)
+	id 1W2pZ5-0006ND-Dx
+	for mharc-grub-devel@gnu.org; Mon, 13 Jan 2014 17:00:59 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:50113)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <tbberry@us.ibm.com>) id 1W2p4t-0004QC-0j
-	for grub-devel@gnu.org; Mon, 13 Jan 2014 16:29:54 -0500
+	(envelope-from <phcoder@gmail.com>) id 1W2pYv-0006FE-MK
+	for grub-devel@gnu.org; Mon, 13 Jan 2014 17:00:58 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <tbberry@us.ibm.com>) id 1W2p4m-0005om-5F
-	for grub-devel@gnu.org; Mon, 13 Jan 2014 16:29:46 -0500
-Received: from e34.co.us.ibm.com ([32.97.110.152]:55950)
+	(envelope-from <phcoder@gmail.com>) id 1W2pYn-0006kC-2v
+	for grub-devel@gnu.org; Mon, 13 Jan 2014 17:00:49 -0500
+Received: from mail-ea0-x230.google.com ([2a00:1450:4013:c01::230]:53052)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <tbberry@us.ibm.com>) id 1W2p4l-0005oW-So
-	for grub-devel@gnu.org; Mon, 13 Jan 2014 16:29:40 -0500
-Received: from /spool/local
-	by e34.co.us.ibm.com with IBM ESMTP SMTP Gateway: Authorized Use Only!
-	Violators will be prosecuted
-	for <grub-devel@gnu.org> from <tbberry@us.ibm.com>;
-	Mon, 13 Jan 2014 14:29:37 -0700
-Received: from d03dlp02.boulder.ibm.com (9.17.202.178)
-	by e34.co.us.ibm.com (192.168.1.134) with IBM ESMTP SMTP Gateway:
-	Authorized Use Only! Violators will be prosecuted; 
-	Mon, 13 Jan 2014 14:29:35 -0700
-Received: from b03cxnp07027.gho.boulder.ibm.com
-	(b03cxnp07027.gho.boulder.ibm.com [9.17.130.14])
-	by d03dlp02.boulder.ibm.com (Postfix) with ESMTP id 7A8923E40026
-	for <grub-devel@gnu.org>; Mon, 13 Jan 2014 14:29:34 -0700 (MST)
-Received: from d03av01.boulder.ibm.com (d03av01.boulder.ibm.com [9.17.195.167])
-	by b03cxnp07027.gho.boulder.ibm.com (8.13.8/8.13.8/NCO v10.0) with
-	ESMTP id s0DLTKbi9961776
-	for <grub-devel@gnu.org>; Mon, 13 Jan 2014 22:29:20 +0100
-Received: from d03av01.boulder.ibm.com (localhost [127.0.0.1])
-	by d03av01.boulder.ibm.com (8.14.4/8.14.4/NCO v10.0 AVout) with ESMTP
-	id s0DLTYxY016036
-	for <grub-devel@gnu.org>; Mon, 13 Jan 2014 14:29:34 -0700
-Received: from d03nm112.boulder.ibm.com (d03nm112.boulder.ibm.com [9.63.33.70])
-	by d03av01.boulder.ibm.com (8.14.4/8.14.4/NCO v10.0 AVin) with ESMTP id
-	s0DLTYYH016024; Mon, 13 Jan 2014 14:29:34 -0700
-In-Reply-To: <20140113125207.GA9599@riva.ucam.org>
-References: <OF558EC96A.626A4FF8-ON87257C5C.00610894-86257C5C.0062CA1C@us.ibm.com>
-	<20140110235252.2e009052@opensuse.site>
-	<20140113125207.GA9599@riva.ucam.org>
-To: Colin Watson <cjwatson@ubuntu.com>
+	(envelope-from <phcoder@gmail.com>) id 1W2pYm-0006k3-RW
+	for grub-devel@gnu.org; Mon, 13 Jan 2014 17:00:40 -0500
+Received: by mail-ea0-f176.google.com with SMTP id h14so3599237eaj.7
+	for <grub-devel@gnu.org>; Mon, 13 Jan 2014 14:00:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type;
+	bh=ZBQyjTO+MuefKnXLgaIWbsebNYQWpaCYeZQbP+mI5/E=;
+	b=tMFujCQ5KM+Ah0PkxLqsS1xZ22/QR3l3KN0oHy8TIysIVdQ8QMTR5kD22wG32hZr0/
+	XtO2MC3BNNXnQ2gyxOhlrvUEwiFeSq2aR8tQRKP35xrnZb1R3ziHXVOBdtmOPxrkz8C5
+	m0BQ8gkXsgA8HUm+cAa9IoB1b8gahTEofJ9QRL8wzvz8uxGK0jW9HyiIG5GYGqE+NmUR
+	K/xtrCu1dY9hQ5GlV/uAbpTV9oHCXJbfxZcYEsx+22ggaqYeWm5py2DEAbqap9jIQzY3
+	ch0+3+hdN3BlmPzvCEAnbuYLKfUc/h/Q+HCE+m3WIHNDggpagzvNdmST2ew3K2d10723
+	TCyQ==
+X-Received: by 10.14.48.74 with SMTP id u50mr12506eeb.107.1389650439518;
+	Mon, 13 Jan 2014 14:00:39 -0800 (PST)
+Received: from [192.168.1.16] (85-188.196-178.cust.bluewin.ch.
+	[178.196.188.85])
+	by mx.google.com with ESMTPSA id a51sm43354693eeh.8.2014.01.13.14.00.37
+	for <grub-devel@gnu.org>
+	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
+	Mon, 13 Jan 2014 14:00:37 -0800 (PST)
+Message-ID: <52D461F6.8000702@gmail.com>
+Date: Mon, 13 Jan 2014 23:00:22 +0100
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:24.0) Gecko/20100101 Icedove/24.2.0
 MIME-Version: 1.0
-Subject: Re: [PATCH] Adding Bi-Endian 32-bit and 64-bit Support to the Grub ELF
-	Parser
-X-KeepSent: ACD1AC8C:F99E47D2-87257C5F:007497A6;
- type=4; name=$KeepSent
-X-Mailer: Lotus Notes Release 8.5.3 September 15, 2011
-Message-ID: <OFACD1AC8C.F99E47D2-ON87257C5F.007497A6-86257C5F.00760FEE@us.ibm.com>
-From: Tomohiro B Berry <tbberry@us.ibm.com>
-Date: Mon, 13 Jan 2014 15:29:28 -0600
-X-MIMETrack: Serialize by Router on D03NM112/03/M/IBM(Release 8.5.3FP2
-	ZX853FP2HF5|February, 2013) at 01/13/2014 14:29:31,
-	Serialize complete at 01/13/2014 14:29:31
-Content-Type: multipart/alternative;
-	boundary="=_alternative 00760FED86257C5F_="
-X-TM-AS-MML: disable
-X-Content-Scanned: Fidelis XPS MAILER
-x-cbid: 14011321-1542-0000-0000-00000530CA07
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
-X-Received-From: 32.97.110.152
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: conflicting types for 'grub_list_push' on MinGW (include loop)
+References: <20140113221705.4fa58f60@opensuse.site>
+	<20140113183341.GA16811@riva.ucam.org>
+In-Reply-To: <20140113183341.GA16811@riva.ucam.org>
+X-Enigmail-Version: 1.6
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="fwgowUQhbUAHo9tVH5JDS5biLeJnfpGWK"
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2a00:1450:4013:c01::230
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -73,122 +63,43 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 13 Jan 2014 21:29:54 -0000
+X-List-Received-Date: Mon, 13 Jan 2014 22:00:58 -0000
 
-This is a multipart message in MIME format.
---=_alternative 00760FED86257C5F_=
-Content-Type: text/plain; charset="KOI8-R"
-Content-Transfer-Encoding: base64
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+--fwgowUQhbUAHo9tVH5JDS5biLeJnfpGWK
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-SGkgQ29saW4sIA0KDQpBZnRlciBzb21lIHRlc3RpbmcsIGl0IHNlZW1zIHRoYXQgR3J1YiBpcyBh
-YmxlIHRvIGJvb3QgdGhlIGtlcm5lbCBqdXN0IA0KZmluZSB3aXRoIGFuIGluaXRyZCB3aXRoIG9u
-bHkgdGhlc2UgY2hhbmdlcy4gIFRoZSBpbml0cmQgaXMgbG9hZGVkIGludG8gDQptZW1vcnkgd2hp
-bGUgc3RpbGwgaW4gQkUgbW9kZSBhbmQgaXQgbG9va3MgbGlrZSB0aGUganVtcCBpcyBoYW5kbGVk
-IGluIHRoZSANCmZpcm13YXJlLCBzbyB0aGUgYWRkcmVzcyBhbmQgc2l6ZSBzdGlsbCBoYXZlIHRv
-IGJlIGluIGJpZyBlbmRpYW4gbW9kZSAoYW5kIA0KaW4gZmFjdCBieXRlIHN3YXBwaW5nIHRoZW0g
-b24gdGhlIGdydWIgc2lkZSBicmVha3MgdGhlIGJvb3QgcHJvY2VzcykuICBTbyANCml0IGxvb2tz
-IGxpa2UgdGhlIGluaXRyZCB3aWxsIG5vdCBiZSBhIHByb2JsZW0gaW4gdGhpcyBjYXNlLiANCg0K
-UmVnYXJkcywNClRvbW8gQmVycnkNCg0KDQoNCkZyb206ICAgQ29saW4gV2F0c29uIDxjandhdHNv
-bkB1YnVudHUuY29tPg0KVG86ICAgICBUaGUgZGV2ZWxvcG1lbnQgb2YgR05VIEdSVUIgPGdydWIt
-ZGV2ZWxAZ251Lm9yZz4sIA0KQ2M6ICAgICBUb21vaGlybyBCIEJlcnJ5L0F1c3Rpbi9JQk1ASUJN
-VVMNCkRhdGU6ICAgMDEvMTMvMjAxNCAwNjo1MiBBTQ0KU3ViamVjdDogICAgICAgIFJlOiBbUEFU
-Q0hdIEFkZGluZyBCaS1FbmRpYW4gMzItYml0IGFuZCA2NC1iaXQgU3VwcG9ydCB0byANCnRoZSBH
-cnViIEVMRiBQYXJzZXINCg0KDQoNCk9uIEZyaSwgSmFuIDEwLCAyMDE0IGF0IDExOjUyOjUyUE0g
-KzA0MDAsIEFuZHJleSBCb3J6ZW5rb3Ygd3JvdGU6DQo+IPcgRnJpLCAxMCBKYW4gMjAxNCAxMTo1
-ODo1OCAtMDYwMA0KPiBUb21vaGlybyBCIEJlcnJ5IDx0YmJlcnJ5QHVzLmlibS5jb20+INDJ28XU
-Og0KPiA+IFRoaXMgcGF0Y2ggYWRkcyBiaS1lbmRpYW4gc3VwcG9ydCBmb3IgYm90aCAzMi1iaXQg
-YW5kIDY0LWJpdCBlbGYgDQpmaWxlcy4gDQo+ID4gDQo+ID4gSXQgY29tcGFyZXMgdGhlIG5hdGl2
-ZSBlbmRpYW5uZXNzIHRvIHRoZSBlbmRpYW5uZXNzIG9mIHRoZSBlbGYgZmlsZSwgDQphbmQgDQo+
-ID4gc3dhcHMgdGhlIGhlYWRlciBieXRlcyBpZiBuZWNlc3NhcnkuICBUaGlzIHdpbGwgYWxsb3cs
-IGZvciBleGFtcGxlLCANCjMyLWJpdCANCj4gPiBCaWcgRW5kaWFuIGdydWIgdG8gbG9hZCBhIDY0
-LWJpdCBMaXR0bGUgRW5kaWFuIGtlcm5lbC4gDQo+IA0KPiBJIHdvbmRlciAtIHdoZW4gYmlnIGVu
-ZGlhbiBncnViIHdpbGwgcGFzcyBib290IHBhcmFtZXRlcnMgdG8gbGl0dGxlDQo+IGVuZGlhbiBr
-ZXJuZWwgLSB3b24ndCB0aGVyZSBiZSBlbmRpYW5uZXNzIG1pc21hdGNoPw0KDQpJIHRoaW5rIHRo
-aXMgaXMgcHJvYmFibHkgbm90IGEgcHJvYmxlbSBmb3IgdGhlIGNhc2UgYXQgaGFuZCAocG93ZXJw
-YyksDQpiZWNhdXNlIGNvbW1hbmQtbGluZSBhcmd1bWVudHMgYXJlIHBhc3NlZCBieSB3YXkgb2Yg
-YW4gSUVFRTEyNzUgcHJvcGVydHkNCnJhdGhlciB0aGFuIHVzaW5nIGEgcG9pbnRlciBpbiBhIHN0
-cnVjdHVyZSBhcyB3ZSBkbyBvbiB4ODYuICBBbmQgdGhlDQprZXJuZWwgZXhwZWN0cyB0byBlbnRl
-ciB0aGUgUFJPTSBpbiAzMi1iaXQgQkUgbW9kZSwgc28gcGFzc2luZyBpdHMNCmFkZHJlc3MgdGhh
-dCB3YXkgcm91bmQgc2hvdWxkIGJlIGZpbmUuDQoNCkhvd2V2ZXIsIFRvbW9oaXJvLCBJIHdvbmRl
-ciBpZiB5b3UgaGF2ZSB0ZXN0ZWQgdGhpcyB3aXRoIGFuIGluaXRyZD8gIEkNCmRvbid0IHNlZSBj
-b2RlIGluIHRoZSBrZXJuZWwgdG8gY29wZSB3aXRoIGEgYnl0ZXN3YXBwZWQgaW5pdHJkIGFkZHJl
-c3MNCmFuZCBzaXplICh0aG91Z2ggSSBjZXJ0YWlubHkgY291bGQgYmUgbWlzc2luZyBzb21ldGhp
-bmcpLg0KDQpJZiB0aGF0IHNpZGUgb2YgdGhpbmdzIGlzIGNvbmZpcm1lZCB0byB3b3JrLCB0aGVu
-IHRoaXMgbG9va3MgbW9zdGx5IGZpbmUNCnRvIG1lLg0KDQpJIHdvbmRlciBpZiBwZXJoYXBzIHdl
-IG91Z2h0IHRvIG9ubHkgZG8gdGhpcyBvbiBhcmNoaXRlY3R1cmVzIHdoZXJlIHdlDQprbm93IHRo
-YXQgdGhlIGtlcm5lbCBjYW4gY29wZSB3aXRoIGJlaW5nIGVudGVyZWQgaW4gdGhlIHdyb25nDQpl
-bmRpYW5uZXNzPyAgSSBkb24ndCBrbm93IC0gbWF5YmUgd2UgZG9uJ3QgbmVlZCB0byB3b3JyeSBh
-cyBvbiBvdGhlcg0KYXJjaGl0ZWN0dXJlcyB0aGUgY2hhbmNlcyBvZiBydW5uaW5nIGFjcm9zcyBh
-IHdyb25nLWVuZGlhbiBrZXJuZWwgYXJlDQpwcmV0dHkgaW5maW5pdGVzaW1hbCBhbnl3YXkuDQoN
-Ci0tIA0KQ29saW4gV2F0c29uICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
-W2Nqd2F0c29uQHVidW50dS5jb21dDQoNCg0KDQo=
---=_alternative 00760FED86257C5F_=
-Content-Type: text/html; charset="KOI8-R"
-Content-Transfer-Encoding: base64
+On 13.01.2014 19:33, Colin Watson wrote:
+> On Mon, Jan 13, 2014 at 10:17:05PM +0400, Andrey Borzenkov wrote:
+>> I'm not sure what to do here. list.h needs misc.h apparently only for
+>> definition of ATTRIBUTE_ERROR which in turn does  not appear to be use=
+d
+>> anywhere else. This is not fatal so may be can be ignored for now, but=
 
-PGZvbnQgc2l6ZT0yIGZhY2U9InNhbnMtc2VyaWYiPkhpIENvbGluLCAmbmJzcDs8YnI+DQo8L2Zv
-bnQ+DQo8YnI+PGZvbnQgc2l6ZT0yIGZhY2U9InNhbnMtc2VyaWYiPkFmdGVyIHNvbWUgdGVzdGlu
-ZywgaXQgc2VlbXMgdGhhdCBHcnViDQppcyBhYmxlIHRvIGJvb3QgdGhlIGtlcm5lbCBqdXN0IGZp
-bmUgd2l0aCBhbiBpbml0cmQgd2l0aCBvbmx5IHRoZXNlIGNoYW5nZXMuDQombmJzcDtUaGUgaW5p
-dHJkIGlzIGxvYWRlZCBpbnRvIG1lbW9yeSB3aGlsZSBzdGlsbCBpbiBCRSBtb2RlIGFuZCBpdCBs
-b29rcw0KbGlrZSB0aGUganVtcCBpcyBoYW5kbGVkIGluIHRoZSBmaXJtd2FyZSwgc28gdGhlIGFk
-ZHJlc3MgYW5kIHNpemUgc3RpbGwNCmhhdmUgdG8gYmUgaW4gYmlnIGVuZGlhbiBtb2RlIChhbmQg
-aW4gZmFjdCBieXRlIHN3YXBwaW5nIHRoZW0gb24gdGhlIGdydWINCnNpZGUgYnJlYWtzIHRoZSBi
-b290IHByb2Nlc3MpLiAmbmJzcDtTbyBpdCBsb29rcyBsaWtlIHRoZSBpbml0cmQgd2lsbCBub3QN
-CmJlIGEgcHJvYmxlbSBpbiB0aGlzIGNhc2UuICZuYnNwOzwvZm9udD4NCjxicj48Zm9udCBzaXpl
-PTIgZmFjZT0ic2Fucy1zZXJpZiI+PGJyPg0KUmVnYXJkcyw8L2ZvbnQ+DQo8YnI+PGZvbnQgc2l6
-ZT0yIGZhY2U9InNhbnMtc2VyaWYiPlRvbW8gQmVycnk8L2ZvbnQ+DQo8YnI+DQo8YnI+DQo8YnI+
-DQo8YnI+PGZvbnQgc2l6ZT0xIGNvbG9yPSM1ZjVmNWYgZmFjZT0ic2Fucy1zZXJpZiI+RnJvbTog
-Jm5ic3A7ICZuYnNwOyAmbmJzcDsNCiZuYnNwOzwvZm9udD48Zm9udCBzaXplPTEgZmFjZT0ic2Fu
-cy1zZXJpZiI+Q29saW4gV2F0c29uICZsdDtjandhdHNvbkB1YnVudHUuY29tJmd0OzwvZm9udD4N
-Cjxicj48Zm9udCBzaXplPTEgY29sb3I9IzVmNWY1ZiBmYWNlPSJzYW5zLXNlcmlmIj5UbzogJm5i
-c3A7ICZuYnNwOyAmbmJzcDsNCiZuYnNwOzwvZm9udD48Zm9udCBzaXplPTEgZmFjZT0ic2Fucy1z
-ZXJpZiI+VGhlIGRldmVsb3BtZW50IG9mDQpHTlUgR1JVQiAmbHQ7Z3J1Yi1kZXZlbEBnbnUub3Jn
-Jmd0OywgPC9mb250Pg0KPGJyPjxmb250IHNpemU9MSBjb2xvcj0jNWY1ZjVmIGZhY2U9InNhbnMt
-c2VyaWYiPkNjOiAmbmJzcDsgJm5ic3A7ICZuYnNwOw0KJm5ic3A7PC9mb250Pjxmb250IHNpemU9
-MSBmYWNlPSJzYW5zLXNlcmlmIj5Ub21vaGlybyBCIEJlcnJ5L0F1c3Rpbi9JQk1ASUJNVVM8L2Zv
-bnQ+DQo8YnI+PGZvbnQgc2l6ZT0xIGNvbG9yPSM1ZjVmNWYgZmFjZT0ic2Fucy1zZXJpZiI+RGF0
-ZTogJm5ic3A7ICZuYnNwOyAmbmJzcDsNCiZuYnNwOzwvZm9udD48Zm9udCBzaXplPTEgZmFjZT0i
-c2Fucy1zZXJpZiI+MDEvMTMvMjAxNCAwNjo1MiBBTTwvZm9udD4NCjxicj48Zm9udCBzaXplPTEg
-Y29sb3I9IzVmNWY1ZiBmYWNlPSJzYW5zLXNlcmlmIj5TdWJqZWN0OiAmbmJzcDsgJm5ic3A7DQom
-bmJzcDsgJm5ic3A7PC9mb250Pjxmb250IHNpemU9MSBmYWNlPSJzYW5zLXNlcmlmIj5SZTogW1BB
-VENIXQ0KQWRkaW5nIEJpLUVuZGlhbiAzMi1iaXQgYW5kIDY0LWJpdCBTdXBwb3J0IHRvIHRoZSBH
-cnViIEVMRiBQYXJzZXI8L2ZvbnQ+DQo8YnI+DQo8aHIgbm9zaGFkZT4NCjxicj4NCjxicj4NCjxi
-cj48dHQ+PGZvbnQgc2l6ZT0yPk9uIEZyaSwgSmFuIDEwLCAyMDE0IGF0IDExOjUyOjUyUE0gKzA0
-MDAsIEFuZHJleSBCb3J6ZW5rb3YNCndyb3RlOjxicj4NCiZndDsg9yBGcmksIDEwIEphbiAyMDE0
-IDExOjU4OjU4IC0wNjAwPGJyPg0KJmd0OyBUb21vaGlybyBCIEJlcnJ5ICZsdDt0YmJlcnJ5QHVz
-LmlibS5jb20mZ3Q7INDJ28XUOjxicj4NCiZndDsgJmd0OyBUaGlzIHBhdGNoIGFkZHMgYmktZW5k
-aWFuIHN1cHBvcnQgZm9yIGJvdGggMzItYml0IGFuZCA2NC1iaXQNCmVsZiBmaWxlcy4gPGJyPg0K
-Jmd0OyAmZ3Q7IDxicj4NCiZndDsgJmd0OyBJdCBjb21wYXJlcyB0aGUgbmF0aXZlIGVuZGlhbm5l
-c3MgdG8gdGhlIGVuZGlhbm5lc3Mgb2YgdGhlIGVsZg0KZmlsZSwgYW5kIDxicj4NCiZndDsgJmd0
-OyBzd2FwcyB0aGUgaGVhZGVyIGJ5dGVzIGlmIG5lY2Vzc2FyeS4gJm5ic3A7VGhpcyB3aWxsIGFs
-bG93LCBmb3INCmV4YW1wbGUsIDMyLWJpdCA8YnI+DQomZ3Q7ICZndDsgQmlnIEVuZGlhbiBncnVi
-IHRvIGxvYWQgYSA2NC1iaXQgTGl0dGxlIEVuZGlhbiBrZXJuZWwuIDxicj4NCiZndDsgPGJyPg0K
-Jmd0OyBJIHdvbmRlciAtIHdoZW4gYmlnIGVuZGlhbiBncnViIHdpbGwgcGFzcyBib290IHBhcmFt
-ZXRlcnMgdG8gbGl0dGxlPGJyPg0KJmd0OyBlbmRpYW4ga2VybmVsIC0gd29uJ3QgdGhlcmUgYmUg
-ZW5kaWFubmVzcyBtaXNtYXRjaD88YnI+DQo8YnI+DQpJIHRoaW5rIHRoaXMgaXMgcHJvYmFibHkg
-bm90IGEgcHJvYmxlbSBmb3IgdGhlIGNhc2UgYXQgaGFuZCAocG93ZXJwYyksPGJyPg0KYmVjYXVz
-ZSBjb21tYW5kLWxpbmUgYXJndW1lbnRzIGFyZSBwYXNzZWQgYnkgd2F5IG9mIGFuIElFRUUxMjc1
-IHByb3BlcnR5PGJyPg0KcmF0aGVyIHRoYW4gdXNpbmcgYSBwb2ludGVyIGluIGEgc3RydWN0dXJl
-IGFzIHdlIGRvIG9uIHg4Ni4gJm5ic3A7QW5kIHRoZTxicj4NCmtlcm5lbCBleHBlY3RzIHRvIGVu
-dGVyIHRoZSBQUk9NIGluIDMyLWJpdCBCRSBtb2RlLCBzbyBwYXNzaW5nIGl0czxicj4NCmFkZHJl
-c3MgdGhhdCB3YXkgcm91bmQgc2hvdWxkIGJlIGZpbmUuPGJyPg0KPGJyPg0KSG93ZXZlciwgVG9t
-b2hpcm8sIEkgd29uZGVyIGlmIHlvdSBoYXZlIHRlc3RlZCB0aGlzIHdpdGggYW4gaW5pdHJkPyAm
-bmJzcDtJPGJyPg0KZG9uJ3Qgc2VlIGNvZGUgaW4gdGhlIGtlcm5lbCB0byBjb3BlIHdpdGggYSBi
-eXRlc3dhcHBlZCBpbml0cmQgYWRkcmVzczxicj4NCmFuZCBzaXplICh0aG91Z2ggSSBjZXJ0YWlu
-bHkgY291bGQgYmUgbWlzc2luZyBzb21ldGhpbmcpLjxicj4NCjxicj4NCklmIHRoYXQgc2lkZSBv
-ZiB0aGluZ3MgaXMgY29uZmlybWVkIHRvIHdvcmssIHRoZW4gdGhpcyBsb29rcyBtb3N0bHkgZmlu
-ZTxicj4NCnRvIG1lLjxicj4NCjxicj4NCkkgd29uZGVyIGlmIHBlcmhhcHMgd2Ugb3VnaHQgdG8g
-b25seSBkbyB0aGlzIG9uIGFyY2hpdGVjdHVyZXMgd2hlcmUgd2U8YnI+DQprbm93IHRoYXQgdGhl
-IGtlcm5lbCBjYW4gY29wZSB3aXRoIGJlaW5nIGVudGVyZWQgaW4gdGhlIHdyb25nPGJyPg0KZW5k
-aWFubmVzcz8gJm5ic3A7SSBkb24ndCBrbm93IC0gbWF5YmUgd2UgZG9uJ3QgbmVlZCB0byB3b3Jy
-eSBhcyBvbiBvdGhlcjxicj4NCmFyY2hpdGVjdHVyZXMgdGhlIGNoYW5jZXMgb2YgcnVubmluZyBh
-Y3Jvc3MgYSB3cm9uZy1lbmRpYW4ga2VybmVsIGFyZTxicj4NCnByZXR0eSBpbmZpbml0ZXNpbWFs
-IGFueXdheS48YnI+DQo8YnI+DQotLSA8YnI+DQpDb2xpbiBXYXRzb24gJm5ic3A7ICZuYnNwOyAm
-bmJzcDsgJm5ic3A7ICZuYnNwOyAmbmJzcDsgJm5ic3A7ICZuYnNwOyAmbmJzcDsNCiZuYnNwOyAm
-bmJzcDsgJm5ic3A7ICZuYnNwOyAmbmJzcDsgJm5ic3A7ICZuYnNwOyAmbmJzcDsgJm5ic3A7ICZu
-YnNwOyBbY2p3YXRzb25AdWJ1bnR1LmNvbV08YnI+DQo8YnI+DQo8L2ZvbnQ+PC90dD4NCjxicj4N
-Cg==
---=_alternative 00760FED86257C5F_=--
+>> still would be nice to clean up.
+>=20
+> Maybe we could instead move grub_strtol into grub-core/kern/misc.c,
+> after which we'd no longer need to include <grub/i18n.h> from
+> <grub/misc.h>?
+>=20
+grub_strtol isn't used in core so shouldn't be in kernel.
 
+
+
+--fwgowUQhbUAHo9tVH5JDS5biLeJnfpGWK
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1
+Comment: Using GnuPG with Icedove - http://www.enigmail.net/
+
+iF4EAREKAAYFAlLUYgQACgkQmBXlbbo5nOsk9wEAqiiaRjAJc11SQSaetAxHXoJN
+a55f6oeruoZiePfqg2IA/AiE2ptvo6HqSNgvDho/bWHK4ShF5oVLtn9bJEmTBCvA
+=IhPJ
+-----END PGP SIGNATURE-----
+
+--fwgowUQhbUAHo9tVH5JDS5biLeJnfpGWK--
 
