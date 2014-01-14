@@ -1,56 +1,51 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1W2pZi-0007N3-Pm
-	for mharc-grub-devel@gnu.org; Mon, 13 Jan 2014 17:01:38 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:50315)
+	id 1W2u4O-0005wl-FX
+	for mharc-grub-devel@gnu.org; Mon, 13 Jan 2014 21:49:36 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:50623)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1W2pZb-0007Ad-4Y
-	for grub-devel@gnu.org; Mon, 13 Jan 2014 17:01:36 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1W2u4E-0005wV-Ot
+	for grub-devel@gnu.org; Mon, 13 Jan 2014 21:49:35 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1W2pZV-0007BI-Un
-	for grub-devel@gnu.org; Mon, 13 Jan 2014 17:01:31 -0500
-Received: from mail-ee0-f54.google.com ([74.125.83.54]:62037)
+	(envelope-from <arvidjaar@gmail.com>) id 1W2u46-0005Gd-Bq
+	for grub-devel@gnu.org; Mon, 13 Jan 2014 21:49:26 -0500
+Received: from mail-la0-x229.google.com ([2a00:1450:4010:c03::229]:63862)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1W2pZV-0007BC-PW
-	for grub-devel@gnu.org; Mon, 13 Jan 2014 17:01:25 -0500
-Received: by mail-ee0-f54.google.com with SMTP id e51so2894919eek.13
-	for <grub-devel@gnu.org>; Mon, 13 Jan 2014 14:00:50 -0800 (PST)
+	(envelope-from <arvidjaar@gmail.com>) id 1W2u46-0005GZ-4W
+	for grub-devel@gnu.org; Mon, 13 Jan 2014 21:49:18 -0500
+Received: by mail-la0-f41.google.com with SMTP id mc6so2053092lab.14
+	for <grub-devel@gnu.org>; Mon, 13 Jan 2014 18:49:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type;
-	bh=NR0dHXmdUvl4xed7hMcqnhbzFhvoVMmqEVvfvtm8PB0=;
-	b=RJvgJ5n2D0zr9MpbH2ZgHbu2YjgpnbvagQPNmWNnLFeX0wJNrmBecxByKpqRNkNQzY
-	+2N5JrisJSADB7ihuYJj3VKBcNfJT62Y+Cuux44SJTGDcWVwIj6uhC0OGNMPXEfFZDec
-	DqKQwq4NQgSwKOc0c3cCr44Uetv9E91I8Eh8laPEzWr19zoQfYEv+cVwVDKQSW7ctA7w
-	Pxkrzf7dKzzBAnMQ924OzHcfjHUC3Cpeyzd4Mrv8C9yRGJ4Dh4evWrnbf36gOdO5NCob
-	UmG++xUr/TzC8Hx3OcHbdoQt+UJE01Q7cUguz8exK6kfboPr0r+M6P9NZkFirghntEqh
-	LtSg==
-X-Received: by 10.15.48.201 with SMTP id h49mr29941647eew.43.1389650450008;
-	Mon, 13 Jan 2014 14:00:50 -0800 (PST)
-Received: from [192.168.1.16] (85-188.196-178.cust.bluewin.ch.
-	[178.196.188.85])
-	by mx.google.com with ESMTPSA id z46sm5248838een.1.2014.01.13.14.00.48
-	for <grub-devel@gnu.org>
-	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Mon, 13 Jan 2014 14:00:48 -0800 (PST)
-Message-ID: <52D4620F.5000805@gmail.com>
-Date: Mon, 13 Jan 2014 23:00:47 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:24.0) Gecko/20100101 Icedove/24.2.0
-MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
+	h=date:from:to:subject:message-id:in-reply-to:references:mime-version
+	:content-type; bh=8zWl6l9oMn2pHnUR1z4JTlTk0NZ2Eg35O6aU5IqKODw=;
+	b=bGZOU0Risn3o9pu13pWQY93KGvE7eXaH9PkUtD8uBNQd9qLEtm+G2mg9Fo//Asii2r
+	rWkQ9zuqI5VW/zlD2iVW6Teu5iIet1AOj3067R/lBx7EEYongj5lGXkn1s0TbUvuvMMv
+	x9Cbg+eHpZTj9w1b0gfcoaji6wZ8eVOSjaSzKDxblCckY4Vo3CoQzn2sAsHAv307TVU0
+	Csew/GxFwgUB+AsjG250pi4grVemtlv3REGqGkOMDY/NzLV2GewbVezYiH7xpE38P8xW
+	b/tjnXfrdty7dxPejSySXRjo+eyfutzqfgKjYr8Co3EKt49e6mLcemmOSKkbr73gFdTX
+	MxKQ==
+X-Received: by 10.152.120.7 with SMTP id ky7mr86158lab.83.1389667756777;
+	Mon, 13 Jan 2014 18:49:16 -0800 (PST)
+Received: from opensuse.site (ppp91-76-163-241.pppoe.mtu-net.ru.
+	[91.76.163.241])
+	by mx.google.com with ESMTPSA id a8sm13625528lae.5.2014.01.13.18.49.15
+	for <grub-devel@gnu.org> (version=SSLv3 cipher=RC4-SHA bits=128/128);
+	Mon, 13 Jan 2014 18:49:16 -0800 (PST)
+Date: Tue, 14 Jan 2014 06:49:12 +0400
+From: Andrey Borzenkov <arvidjaar@gmail.com>
+To: grub-devel@gnu.org
 Subject: Re: conflicting types for 'grub_list_push' on MinGW (include loop)
-References: <20140113221705.4fa58f60@opensuse.site>	<20140113183341.GA16811@riva.ucam.org>
-	<20140113234455.0dfb7b9b@opensuse.site>
-In-Reply-To: <20140113234455.0dfb7b9b@opensuse.site>
-X-Enigmail-Version: 1.6
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="tLvjGLDkO5RWo6qgmkpIM0FlGlQC9BJNs"
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-	[fuzzy]
-X-Received-From: 74.125.83.54
+Message-ID: <20140114064912.57d4c484@opensuse.site>
+In-Reply-To: <52D461F6.8000702@gmail.com>
+References: <20140113221705.4fa58f60@opensuse.site>
+	<20140113183341.GA16811@riva.ucam.org> <52D461F6.8000702@gmail.com>
+X-Mailer: Claws Mail 3.9.2 (GTK+ 2.24.22; x86_64-suse-linux-gnu)
+Mime-Version: 1.0
+Content-Type: multipart/signed; micalg=PGP-SHA1;
+	boundary="Sig_/.r6FoVn5FzDZ7_9hFKsrXmX";
+	protocol="application/pgp-signature"
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2a00:1450:4010:c03::229
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -63,57 +58,54 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 13 Jan 2014 22:01:36 -0000
+X-List-Received-Date: Tue, 14 Jan 2014 02:49:35 -0000
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---tLvjGLDkO5RWo6qgmkpIM0FlGlQC9BJNs
+--Sig_/.r6FoVn5FzDZ7_9hFKsrXmX
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-On 13.01.2014 20:44, Andrey Borzenkov wrote:
-> =D0=92 Mon, 13 Jan 2014 18:33:41 +0000
-> Colin Watson <cjwatson@ubuntu.com> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
->=20
->> On Mon, Jan 13, 2014 at 10:17:05PM +0400, Andrey Borzenkov wrote:
->>> I'm not sure what to do here. list.h needs misc.h apparently only for=
+=D0=92 Mon, 13 Jan 2014 23:00:22 +0100
+Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com> =D0=BF=D0=B8=
+=D1=88=D0=B5=D1=82:
 
->>> definition of ATTRIBUTE_ERROR which in turn does  not appear to be us=
-ed
->>> anywhere else. This is not fatal so may be can be ignored for now, bu=
-t
->>> still would be nice to clean up.
->>
->> Maybe we could instead move grub_strtol into grub-core/kern/misc.c,
->> after which we'd no longer need to include <grub/i18n.h> from
->> <grub/misc.h>?
->>
+> On 13.01.2014 19:33, Colin Watson wrote:
+> > On Mon, Jan 13, 2014 at 10:17:05PM +0400, Andrey Borzenkov wrote:
+> >> I'm not sure what to do here. list.h needs misc.h apparently only for
+> >> definition of ATTRIBUTE_ERROR which in turn does  not appear to be used
+> >> anywhere else. This is not fatal so may be can be ignored for now, but
+> >> still would be nice to clean up.
+> >=20
+> > Maybe we could instead move grub_strtol into grub-core/kern/misc.c,
+> > after which we'd no longer need to include <grub/i18n.h> from
+> > <grub/misc.h>?
+> >=20
+> grub_strtol isn't used in core so shouldn't be in kernel.
 >=20
-> I'd rather move compiler features into separate file (like
-> grub/compiler.h) and include it from misc.h and separately from list.h.=
-
->=20
-This would be a good idea.
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
 >=20
 
+Unless there is some redefinition, it seems to be used almost only in
+core? Is it wrong?
+
+bor@opensuse:~/src/grub> grep -rlw grub_strtol .
+./grub-core/gfxmenu/gui_circular_progress.c
+./grub-core/gfxmenu/gui_list.c
+./grub-core/lib/syslinux_parse.c
+./include/grub/misc.h
+./ChangeLog
+bor@opensuse:~/src/grub>=20
 
 
---tLvjGLDkO5RWo6qgmkpIM0FlGlQC9BJNs
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+--Sig_/.r6FoVn5FzDZ7_9hFKsrXmX
+Content-Type: application/pgp-signature; name=signature.asc
+Content-Disposition: attachment; filename=signature.asc
 
 -----BEGIN PGP SIGNATURE-----
-Version: GnuPG v1
-Comment: Using GnuPG with Icedove - http://www.enigmail.net/
+Version: GnuPG v2.0.22 (GNU/Linux)
 
-iF4EAREKAAYFAlLUYg8ACgkQmBXlbbo5nOuzbgEAonVmvsexJVI40+P+R7Sixcjp
-9wLaYJEEIxb39Kgp89UA/0dRBokfUmDhJuYjcGl6jHt0V/AIwSolHQv4VaDPh1XP
-=1LH/
+iEYEARECAAYFAlLUpagACgkQR6LMutpd94x7iACfYuSybGQIVpRoKD/NkEG9/a08
+DLwAnjtamL/mxlCzIzsJ9xKe6UbskfDY
+=UqGh
 -----END PGP SIGNATURE-----
 
---tLvjGLDkO5RWo6qgmkpIM0FlGlQC9BJNs--
+--Sig_/.r6FoVn5FzDZ7_9hFKsrXmX--
 
