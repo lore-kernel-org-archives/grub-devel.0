@@ -1,53 +1,67 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1W3Uz0-00038K-1T
-	for mharc-grub-devel@gnu.org; Wed, 15 Jan 2014 13:14:30 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:48056)
+	id 1W3WTE-0004kA-DP
+	for mharc-grub-devel@gnu.org; Wed, 15 Jan 2014 14:49:48 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:42887)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1W3Uys-0002xk-N9
-	for grub-devel@gnu.org; Wed, 15 Jan 2014 13:14:28 -0500
+	(envelope-from <tbberry@us.ibm.com>) id 1W3WT3-0004Zc-9f
+	for grub-devel@gnu.org; Wed, 15 Jan 2014 14:49:45 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1W3Uyn-0004O0-3M
-	for grub-devel@gnu.org; Wed, 15 Jan 2014 13:14:22 -0500
-Received: from mail-lb0-x234.google.com ([2a00:1450:4010:c04::234]:51058)
+	(envelope-from <tbberry@us.ibm.com>) id 1W3WSv-0000cM-H8
+	for grub-devel@gnu.org; Wed, 15 Jan 2014 14:49:37 -0500
+Received: from e34.co.us.ibm.com ([32.97.110.152]:60558)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1W3Uym-0004Ni-MW
-	for grub-devel@gnu.org; Wed, 15 Jan 2014 13:14:17 -0500
-Received: by mail-lb0-f180.google.com with SMTP id n15so1055034lbi.39
-	for <grub-devel@gnu.org>; Wed, 15 Jan 2014 10:14:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=date:from:to:subject:message-id:in-reply-to:references:mime-version
-	:content-type; bh=Rx1T4MWiXPIm5TnRirltL773EPEBYBdKFED6CTExj0E=;
-	b=JYeq85/EG5YKQHR1xdE/ni/Nu7kO0ss5DZLRGElxEsiB1CjaibjHUsldczs+MYwIcx
-	47zJTwhB243a0pB6YkLHWar7iY8d9qqGsaaYIMLtVsXATN4l3Tgx+omvDFsylVae6gnU
-	lG0V43ChouRKu4m7j3jZX1KVMNpcVYVQOQb7Sxw+jifumgJgX62CgEPQ4aqgmIJcRnQg
-	8C1CcSS8omoCVgBUkM1sphsTTL2SdXDIXeZSeY6ngAbiuayd4RkNkbooFQihraWNF8/+
-	nrc5UD6p6yTLp/9UWfu6MGKXpio7urOzxVE4Q+SAXurT8lFjEGo/UbCcRaqme9gulBbH
-	wi6Q==
-X-Received: by 10.152.121.73 with SMTP id li9mr2118952lab.47.1389809655100;
-	Wed, 15 Jan 2014 10:14:15 -0800 (PST)
-Received: from opensuse.site (ppp91-76-163-241.pppoe.mtu-net.ru.
-	[91.76.163.241])
-	by mx.google.com with ESMTPSA id s9sm1944037laj.0.2014.01.15.10.14.13
-	for <grub-devel@gnu.org> (version=SSLv3 cipher=RC4-SHA bits=128/128);
-	Wed, 15 Jan 2014 10:14:13 -0800 (PST)
-Date: Wed, 15 Jan 2014 22:14:12 +0400
-From: Andrey Borzenkov <arvidjaar@gmail.com>
-To: grub-devel@gnu.org
-Subject: Re: conflicting types for 'grub_list_push' on MinGW (include loop)
-Message-ID: <20140115221412.721dbd2e@opensuse.site>
-In-Reply-To: <52D4620F.5000805@gmail.com>
-References: <20140113221705.4fa58f60@opensuse.site>
-	<20140113183341.GA16811@riva.ucam.org>
-	<20140113234455.0dfb7b9b@opensuse.site>
-	<52D4620F.5000805@gmail.com>
-X-Mailer: Claws Mail 3.9.2 (GTK+ 2.24.22; x86_64-suse-linux-gnu)
-Mime-Version: 1.0
-Content-Type: multipart/signed; micalg=PGP-SHA1;
-	boundary="Sig_/ZD1w1cZZVHPUWFELbe1jclg";
-	protocol="application/pgp-signature"
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:4010:c04::234
+	(envelope-from <tbberry@us.ibm.com>) id 1W3WSv-0000bO-4Y
+	for grub-devel@gnu.org; Wed, 15 Jan 2014 14:49:29 -0500
+Received: from /spool/local
+	by e34.co.us.ibm.com with IBM ESMTP SMTP Gateway: Authorized Use Only!
+	Violators will be prosecuted
+	for <grub-devel@gnu.org> from <tbberry@us.ibm.com>;
+	Wed, 15 Jan 2014 12:49:27 -0700
+Received: from d03dlp02.boulder.ibm.com (9.17.202.178)
+	by e34.co.us.ibm.com (192.168.1.134) with IBM ESMTP SMTP Gateway:
+	Authorized Use Only! Violators will be prosecuted; 
+	Wed, 15 Jan 2014 12:49:24 -0700
+Received: from b03cxnp08026.gho.boulder.ibm.com
+	(b03cxnp08026.gho.boulder.ibm.com [9.17.130.18])
+	by d03dlp02.boulder.ibm.com (Postfix) with ESMTP id 104A33E40040
+	for <grub-devel@gnu.org>; Wed, 15 Jan 2014 12:49:24 -0700 (MST)
+Received: from d03av06.boulder.ibm.com (d03av06.boulder.ibm.com [9.17.195.245])
+	by b03cxnp08026.gho.boulder.ibm.com (8.13.8/8.13.8/NCO v10.0) with
+	ESMTP id s0FJnCYH5898670
+	for <grub-devel@gnu.org>; Wed, 15 Jan 2014 20:49:12 +0100
+Received: from d03av06.boulder.ibm.com (loopback [127.0.0.1])
+	by d03av06.boulder.ibm.com (8.14.4/8.13.1/NCO v10.0 AVout) with ESMTP
+	id s0FJqdv1001339
+	for <grub-devel@gnu.org>; Wed, 15 Jan 2014 12:52:39 -0700
+Received: from d03nm112.boulder.ibm.com (d03nm112.boulder.ibm.com [9.63.33.70])
+	by d03av06.boulder.ibm.com (8.14.4/8.13.1/NCO v10.0 AVin) with ESMTP id
+	s0FJqdPg001336
+	for <grub-devel@gnu.org>; Wed, 15 Jan 2014 12:52:39 -0700
+In-Reply-To: <CAA91j0UfE0oPSURqcFK8-ngv_zWGV230jKRGhB2wGJP=OiVWWA@mail.gmail.com>
+References: <OF558EC96A.626A4FF8-ON87257C5C.00610894-86257C5C.0062CA1C@us.ibm.com>	<20140110235252.2e009052@opensuse.site>
+	<20140113125207.GA9599@riva.ucam.org>	<OFACD1AC8C.F99E47D2-ON87257C5F.007497A6-86257C5F.00760FEE@us.ibm.com>
+	<CAA91j0UfE0oPSURqcFK8-ngv_zWGV230jKRGhB2wGJP=OiVWWA@mail.gmail.com>
+To: Andrey Borzenkov <arvidjaar@gmail.com>
+MIME-Version: 1.0
+Subject: Re: [PATCH] Adding Bi-Endian 32-bit and 64-bit Support to the Grub ELF
+	Parser
+X-KeepSent: 03B67509:67387844-87257C61:006BCE88;
+ type=4; name=$KeepSent
+X-Mailer: Lotus Notes Release 8.5.3 September 15, 2011
+Message-ID: <OF03B67509.67387844-ON87257C61.006BCE88-86257C61.006CE3C3@us.ibm.com>
+From: Tomohiro B Berry <tbberry@us.ibm.com>
+Date: Wed, 15 Jan 2014 13:49:19 -0600
+X-MIMETrack: Serialize by Router on D03NM112/03/M/IBM(Release 8.5.3FP2
+	ZX853FP2HF5|February, 2013) at 01/15/2014 12:49:20,
+	Serialize complete at 01/15/2014 12:49:20
+Content-Type: multipart/alternative;
+	boundary="=_alternative 006CE3C186257C61_="
+X-TM-AS-MML: disable
+X-Content-Scanned: Fidelis XPS MAILER
+x-cbid: 14011519-1542-0000-0000-000005438C64
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
+X-Received-From: 32.97.110.152
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -60,294 +74,566 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 15 Jan 2014 18:14:28 -0000
+X-List-Received-Date: Wed, 15 Jan 2014 19:49:45 -0000
 
---Sig_/ZD1w1cZZVHPUWFELbe1jclg
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+This is a multipart message in MIME format.
+--=_alternative 006CE3C186257C61_=
+Content-Type: text/plain; charset="US-ASCII"
 
-=D0=92 Mon, 13 Jan 2014 23:00:47 +0100
-Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com> =D0=BF=D0=B8=
-=D1=88=D0=B5=D1=82:
+PowerPC is the only architecture that I know of currently asking for this 
+biendianness, so is it sufficient to include config.h in elf.c and an 
+#ifdef __powerpc__ to the grub_elfXX_byteswap_header function (as shown 
+below)?   That way, it will only perform the byteswap on the powerpc 
+architecture, and continue to fail to load an opposite endian kernel on 
+other architectures when it checks the e_version.  Or is there a better 
+way to do it? 
 
-> On 13.01.2014 20:44, Andrey Borzenkov wrote:
-> >=20
-> > I'd rather move compiler features into separate file (like
-> > grub/compiler.h) and include it from misc.h and separately from list.h.
-> >=20
-> This would be a good idea.
+Tomo
 
-Like below?
-
-From: Andrey Borzenkov <arvidjaar@gmail.com>
-Subject: [PATCH] fix include loop on MinGW due to libintl.h pulling stdio.h
-
-In file included from ./include/grub/dl.h:23:0,
-                 from grub-core/lib/libgcrypt-grub/cipher/rfc2268.c:3:
-./include/grub/list.h:34:18: warning: conflicting types for 'grub_list_push=
-' [en
-abled by default]
- void EXPORT_FUNC(grub_list_push) (grub_list_t *head, grub_list_t item);
-                  ^
-./include/grub/symbol.h:68:25: note: in definition of macro 'EXPORT_FUNC'
- # define EXPORT_FUNC(x) x
-                         ^
-In file included from ./include/grub/fs.h:30:0,
-                 from ./include/grub/file.h:25,
-                 from ./grub-core/lib/posix_wrap/stdio.h:23,
-                 from c:\mingw\include\libintl.h:314,
-                 from ./include/grub/i18n.h:33,
-                 from ./include/grub/misc.h:27,
-                 from ./include/grub/list.h:25,
-                 from ./include/grub/dl.h:28,
-                 from grub-core/lib/libgcrypt-grub/cipher/rfc2268.c:3:
-./include/grub/partition.h:106:3: note: previous implicit declaration of 'g=
-rub_l
-ist_push' was here
-   grub_list_push (GRUB_AS_LIST_P (&grub_partition_map_list),
-   ^
-list.h needs just ATTRIBUTE_ERROR from misc.h; split compiler features
-into separate file grub/compiler.h and include it instead.
-
----
- grub-core/commands/fileXX.c        |  1 +
- grub-core/efiemu/prepare.c         |  1 +
- grub-core/loader/i386/xen_file.c   |  1 +
- grub-core/loader/i386/xen_fileXX.c |  1 +
- grub-core/video/capture.c          |  1 +
- include/grub/command.h             |  1 +
- include/grub/compiler.h            | 51 ++++++++++++++++++++++++++++++++++=
-++++
- include/grub/dl.h                  |  1 +
- include/grub/list.h                |  4 +--
- include/grub/misc.h                | 29 +---------------------
- include/grub/procfs.h              |  1 +
- 11 files changed, 62 insertions(+), 30 deletions(-)
-
-diff --git a/grub-core/commands/fileXX.c b/grub-core/commands/fileXX.c
-index c9857ff..58e1094 100644
---- a/grub-core/commands/fileXX.c
-+++ b/grub-core/commands/fileXX.c
-@@ -18,6 +18,7 @@
-=20
- #include <grub/fileid.h>
- #include <grub/elfload.h>
-+#include <grub/misc.h>
-=20
- #pragma GCC diagnostic ignored "-Wcast-align"
-=20
-diff --git a/grub-core/efiemu/prepare.c b/grub-core/efiemu/prepare.c
-index fb1b25d..84c3368 100644
---- a/grub-core/efiemu/prepare.c
-+++ b/grub-core/efiemu/prepare.c
-@@ -21,6 +21,7 @@
- #include <grub/err.h>
- #include <grub/mm.h>
- #include <grub/types.h>
-+#include <grub/misc.h>
- #include <grub/efiemu/efiemu.h>
- #include <grub/crypto.h>
-=20
-diff --git a/grub-core/loader/i386/xen_file.c b/grub-core/loader/i386/xen_f=
-ile.c
-index ebbf6aa..ff23235 100644
---- a/grub-core/loader/i386/xen_file.c
-+++ b/grub-core/loader/i386/xen_file.c
-@@ -18,6 +18,7 @@
-=20
- #include <grub/xen_file.h>
- #include <grub/i386/linux.h>
-+#include <grub/misc.h>
-=20
- grub_elf_t
- grub_xen_file (grub_file_t file)
-diff --git a/grub-core/loader/i386/xen_fileXX.c b/grub-core/loader/i386/xen=
-_fileXX.c
-index 6df0015..73a5f90 100644
---- a/grub-core/loader/i386/xen_fileXX.c
-+++ b/grub-core/loader/i386/xen_fileXX.c
+diff --git a/grub-core/kern/elf.c b/grub-core/kern/elf.c
+index 5f99c43..2328b8e 100644
+--- a/grub-core/kern/elf.c
++++ b/grub-core/kern/elf.c
 @@ -17,6 +17,7 @@
+  *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
   */
-=20
- #include <grub/xen_file.h>
-+#include <grub/misc.h>
-=20
- static grub_err_t
- parse_xen_guest (grub_elf_t elf, struct grub_xen_file_info *xi,
-diff --git a/grub-core/video/capture.c b/grub-core/video/capture.c
-index 67c8edd..4f83c74 100644
---- a/grub-core/video/capture.c
-+++ b/grub-core/video/capture.c
-@@ -4,6 +4,7 @@
- #include <grub/video.h>
- #include <grub/video_fb.h>
- #include <grub/mm.h>
-+#include <grub/misc.h>
-=20
- static struct
- {
-diff --git a/include/grub/command.h b/include/grub/command.h
-index 8705a63..eee4e84 100644
---- a/include/grub/command.h
-+++ b/include/grub/command.h
-@@ -22,6 +22,7 @@
- #include <grub/symbol.h>
+ 
++#include <config.h>
  #include <grub/err.h>
- #include <grub/list.h>
-+#include <grub/misc.h>
-=20
- typedef enum grub_command_flags
-   {
-diff --git a/include/grub/compiler.h b/include/grub/compiler.h
-new file mode 100644
-index 0000000..3730ef2
---- /dev/null
-+++ b/include/grub/compiler.h
-@@ -0,0 +1,51 @@
-+/* compiler.h - macros for various compiler features */
-+/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2014  Free Software Foundation, Inc.
-+ *
-+ *  GRUB is free software: you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation, either version 3 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  GRUB is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-+ */
-+
-+#ifndef GRUB_COMPILER_HEADER
-+#define GRUB_COMPILER_HEADER	1
-+
-+/* GCC version checking borrowed from glibc. */
-+#if defined(__GNUC__) && defined(__GNUC_MINOR__)
-+#  define GNUC_PREREQ(maj,min) \
-+	((__GNUC__ << 16) + __GNUC_MINOR__ >=3D ((maj) << 16) + (min))
-+#else
-+#  define GNUC_PREREQ(maj,min) 0
-+#endif
-+
-+/* Does this compiler support compile-time error attributes? */
-+#if GNUC_PREREQ(4,3)
-+#  define ATTRIBUTE_ERROR(msg) \
-+	__attribute__ ((__error__ (msg)))
-+#else
-+#  define ATTRIBUTE_ERROR(msg) __attribute__ ((noreturn))
-+#endif
-+
-+#if GNUC_PREREQ(4,4)
-+#  define GNU_PRINTF gnu_printf
-+#else
-+#  define GNU_PRINTF printf
-+#endif
-+
-+#if GNUC_PREREQ(3,4)
-+#  define WARN_UNUSED_RESULT __attribute__ ((warn_unused_result))
-+#else
-+#  define WARN_UNUSED_RESULT
-+#endif
-+
-+#endif /* ! GRUB_COMPILER_HEADER */
-diff --git a/include/grub/dl.h b/include/grub/dl.h
-index d29a899..9562fa6 100644
---- a/include/grub/dl.h
-+++ b/include/grub/dl.h
-@@ -26,6 +26,7 @@
- #include <grub/types.h>
  #include <grub/elf.h>
- #include <grub/list.h>
-+#include <grub/misc.h>
- #endif
-=20
- /*
-diff --git a/include/grub/list.h b/include/grub/list.h
-index edd20ad..d170ff6 100644
---- a/include/grub/list.h
-+++ b/include/grub/list.h
-@@ -21,8 +21,8 @@
- #define GRUB_LIST_HEADER 1
-=20
- #include <grub/symbol.h>
--#include <grub/types.h>
--#include <grub/misc.h>
-+#include <grub/err.h>
-+#include <grub/compiler.h>
-=20
- struct grub_list
+ #include <grub/elfload.h>
+@@ -28,20 +29,45 @@
+ 
+ GRUB_MOD_LICENSE ("GPLv3+");
+ 
++void grub_elf32_byteswap_header (grub_elf_t elf);
++void grub_elf64_byteswap_header (grub_elf_t elf);
++grub_err_t grub_elf32_check_version (grub_elf_t elf);
++grub_err_t grub_elf64_check_version (grub_elf_t elf);
++
+ /* Check if EHDR is a valid ELF header.  */
+ static grub_err_t
+ grub_elf_check_header (grub_elf_t elf)
  {
-diff --git a/include/grub/misc.h b/include/grub/misc.h
-index 2cf74b5..c6cd456 100644
---- a/include/grub/misc.h
-+++ b/include/grub/misc.h
-@@ -25,34 +25,7 @@
- #include <grub/symbol.h>
- #include <grub/err.h>
- #include <grub/i18n.h>
+-  Elf32_Ehdr *e = &elf->ehdr.ehdr32;
++  /* e_ident is the same for both 64-bit and 32-bit */ 
++  Elf32_Ehdr *e = &elf->ehdr.ehdr32; 
+ 
++  /* check if it is an ELF image at all */ 
+   if (e->e_ident[EI_MAG0] != ELFMAG0
+       || e->e_ident[EI_MAG1] != ELFMAG1
+       || e->e_ident[EI_MAG2] != ELFMAG2
+       || e->e_ident[EI_MAG3] != ELFMAG3
+-      || e->e_ident[EI_VERSION] != EV_CURRENT
+-      || e->e_version != EV_CURRENT)
+-    return grub_error (GRUB_ERR_BAD_OS, N_("invalid arch-independent ELF 
+magic"));
 -
--/* GCC version checking borrowed from glibc. */
--#if defined(__GNUC__) && defined(__GNUC_MINOR__)
--#  define GNUC_PREREQ(maj,min) \
--	((__GNUC__ << 16) + __GNUC_MINOR__ >=3D ((maj) << 16) + (min))
--#else
--#  define GNUC_PREREQ(maj,min) 0
--#endif
--
--/* Does this compiler support compile-time error attributes? */
--#if GNUC_PREREQ(4,3)
--#  define ATTRIBUTE_ERROR(msg) \
--	__attribute__ ((__error__ (msg)))
--#else
--#  define ATTRIBUTE_ERROR(msg) __attribute__ ((noreturn))
--#endif
--
--#if GNUC_PREREQ(4,4)
--#  define GNU_PRINTF gnu_printf
--#else
--#  define GNU_PRINTF printf
--#endif
--
--#if GNUC_PREREQ(3,4)
--#  define WARN_UNUSED_RESULT __attribute__ ((warn_unused_result))
--#else
--#  define WARN_UNUSED_RESULT
--#endif
-+#include <grub/compiler.h>
-=20
- #define ALIGN_UP(addr, align) \
- 	((addr + (typeof (addr)) align - 1) & ~((typeof (addr)) align - 1))
-diff --git a/include/grub/procfs.h b/include/grub/procfs.h
-index d393da7..8cc331d 100644
---- a/include/grub/procfs.h
-+++ b/include/grub/procfs.h
-@@ -20,6 +20,7 @@
- #define GRUB_PROCFS_HEADER	1
-=20
- #include <grub/list.h>
-+#include <grub/types.h>
-=20
- struct grub_procfs_entry
- {
---=20
-tg: (0776112..) u/mingw/list.h_include_loop (depends on: master)
++      || e->e_ident[EI_VERSION] != EV_CURRENT)
++    return grub_error (GRUB_ERR_BAD_OS, N_("invalid arch-independent ELF 
+magic")); 
++ 
++  switch (e->e_ident[EI_CLASS])
++    {
++      case ELFCLASS32:
++        if (e->e_ident[EI_DATA] != ELFDATA_NATIVE)
++          grub_elf32_byteswap_header (elf);
++        if (grub_elf32_check_version (elf) != GRUB_ERR_NONE)
++          return grub_errno;
++        break;
++      case ELFCLASS64:
++        if (e->e_ident[EI_DATA] != ELFDATA_NATIVE)
++          grub_elf64_byteswap_header (elf);
++        if (grub_elf64_check_version (elf) != GRUB_ERR_NONE)
++          return grub_errno;
++        break;
++      default:
++        return grub_error (GRUB_ERR_BAD_OS, N_("unrecognized ELF 
+class"));
++        break;
++    }
++ 
+   return GRUB_ERR_NONE;
+ }
+ 
+@@ -127,7 +153,16 @@ grub_elf_open (const char *name)
+ #define grub_elf_is_elfXX grub_elf_is_elf32
+ #define grub_elfXX_load_phdrs grub_elf32_load_phdrs
+ #define ElfXX_Phdr Elf32_Phdr
++#define ElfXX_Ehdr Elf32_Ehdr
+ #define grub_uintXX_t grub_uint32_t
++/* for phdr/ehdr byte swaps */
++#define byte_swap_halfXX grub_swap_bytes16
++#define byte_swap_wordXX grub_swap_bytes32
++#define byte_swap_addrXX grub_swap_bytes32
++#define byte_swap_offXX grub_swap_bytes32
++#define byte_swap_XwordXX byte_swap_wordXX /* the 64-bit phdr uses Xwords 
+and the 32-bit uses words */
++#define grub_elfXX_byteswap_header grub_elf32_byteswap_header
++#define grub_elfXX_check_version grub_elf32_check_version
+ 
+ #include "elfXX.c"
+ 
+@@ -140,7 +175,15 @@ grub_elf_open (const char *name)
+ #undef grub_elf_is_elfXX
+ #undef grub_elfXX_load_phdrs
+ #undef ElfXX_Phdr
++#undef ElfXX_Ehdr
+ #undef grub_uintXX_t
++#undef byte_swap_halfXX
++#undef byte_swap_wordXX
++#undef byte_swap_addrXX
++#undef byte_swap_offXX
++#undef byte_swap_XwordXX
++#undef grub_elfXX_byteswap_header
++#undef grub_elfXX_check_version
+ 
+ 
 
---Sig_/ZD1w1cZZVHPUWFELbe1jclg
-Content-Type: application/pgp-signature; name=signature.asc
-Content-Disposition: attachment; filename=signature.asc
+ /* 64-bit */
+@@ -153,6 +196,16 @@ grub_elf_open (const char *name)
+ #define grub_elf_is_elfXX grub_elf_is_elf64
+ #define grub_elfXX_load_phdrs grub_elf64_load_phdrs
+ #define ElfXX_Phdr Elf64_Phdr
++#define ElfXX_Ehdr Elf64_Ehdr
+ #define grub_uintXX_t grub_uint64_t
++/* for phdr/ehdr byte swaps */
++#define byte_swap_halfXX grub_swap_bytes16
++#define byte_swap_wordXX grub_swap_bytes32
++#define byte_swap_addrXX grub_swap_bytes64
++#define byte_swap_offXX grub_swap_bytes64
++#define byte_swap_XwordXX grub_swap_bytes64
++#define grub_elfXX_byteswap_header grub_elf64_byteswap_header
++#define grub_elfXX_check_version grub_elf64_check_version
+ 
+ #include "elfXX.c"
++
+diff --git a/grub-core/kern/elfXX.c b/grub-core/kern/elfXX.c
+index 2e45449..aabfcdc 100644
+--- a/grub-core/kern/elfXX.c
++++ b/grub-core/kern/elfXX.c
+@@ -154,3 +154,54 @@ grub_elfXX_load (grub_elf_t elf, const char 
+*filename,
+ 
+   return grub_errno;
+ }
++
++void 
++grub_elfXX_byteswap_header (grub_elf_t elf)
++{
++  ElfXX_Ehdr *e = &(elf->ehdr.ehdrXX);
++  ElfXX_Phdr *phdr; 
++
++ /* 
++  *  Swap bytes if the architecture supports bi-endian kernels.
++  *  So far the only architecture asking for it is powerpc. 
++  */
++
++#ifdef __powerpc__
++  e->e_type = byte_swap_halfXX (e->e_type);
++  e->e_machine = byte_swap_halfXX (e->e_machine);
++  e->e_version = byte_swap_wordXX (e->e_version);
++  e->e_entry = byte_swap_addrXX (e->e_entry);
++  e->e_phoff = byte_swap_offXX (e->e_phoff);
++  e->e_shoff = byte_swap_offXX (e->e_shoff);
++  e->e_flags = byte_swap_wordXX (e->e_flags);
++  e->e_ehsize = byte_swap_halfXX (e->e_ehsize); 
++  e->e_phentsize = byte_swap_halfXX (e->e_phentsize); 
++  e->e_phnum = byte_swap_halfXX (e->e_phnum); 
++  e->e_shentsize = byte_swap_halfXX (e->e_shentsize); 
++  e->e_shnum = byte_swap_halfXX (e->e_shnum);
++  e->e_shstrndx = byte_swap_halfXX (e->e_shstrndx);
++
++  FOR_ELFXX_PHDRS (elf,phdr)
++    {
++      phdr->p_type = byte_swap_wordXX (phdr->p_type);
++      phdr->p_flags = byte_swap_wordXX (phdr->p_flags);
++      phdr->p_offset = byte_swap_offXX (phdr->p_offset);
++      phdr->p_vaddr = byte_swap_addrXX (phdr->p_vaddr);
++      phdr->p_paddr = byte_swap_addrXX (phdr->p_paddr);
++      phdr->p_filesz = byte_swap_XwordXX (phdr->p_filesz);
++      phdr->p_memsz = byte_swap_XwordXX (phdr->p_memsz);
++      phdr->p_align = byte_swap_XwordXX (phdr->p_align);
++    } 
++#endif
++
++}
++
++grub_err_t
++grub_elfXX_check_version (grub_elf_t elf)
++{
++  if (elf->ehdr.ehdrXX.e_version != EV_CURRENT)
++    return grub_error (GRUB_ERR_BAD_OS, N_("invalid arch-independent ELF 
+magic"));
++
++  return GRUB_ERR_NONE;
++}
++
+diff --git a/include/grub/elf.h b/include/grub/elf.h
+index 140d24d..d5adf3f 100644
+--- a/include/grub/elf.h
++++ b/include/grub/elf.h
+@@ -56,6 +56,13 @@ typedef grub_uint16_t Elf64_Section;
+ typedef Elf32_Half Elf32_Versym;
+ typedef Elf64_Half Elf64_Versym;
+ 
++/* Define the native endianness */ 
++
++#ifdef GRUB_CPU_WORDS_BIGENDIAN
++#define ELFDATA_NATIVE         ELFDATA2MSB
++#else
++#define ELFDATA_NATIVE         ELFDATA2LSB
++#endif
+ 
+ /* The ELF file header.  This appears at the start of every ELF file.  */
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v2.0.22 (GNU/Linux)
 
-iEYEARECAAYFAlLWz/QACgkQR6LMutpd94whDwCfUC0wpnXGRvAbtxbXlst6Km4X
-IIoAoM2LMkgcuBXg0AIGG+GI9ekWtwLH
-=nJ1v
------END PGP SIGNATURE-----
 
---Sig_/ZD1w1cZZVHPUWFELbe1jclg--
+From:   Andrey Borzenkov <arvidjaar@gmail.com>
+To:     The development of GNU GRUB <grub-devel@gnu.org>, 
+Cc:     Tomohiro B Berry/Austin/IBM@IBMUS
+Date:   01/13/2014 11:36 PM
+Subject:        Re: [PATCH] Adding Bi-Endian 32-bit and 64-bit Support to 
+the Grub ELF Parser
+
+
+
+On Tue, Jan 14, 2014 at 1:29 AM, Tomohiro B Berry <tbberry@us.ibm.com> 
+wrote:
+> Hi Colin,
+>
+> After some testing, it seems that Grub is able to boot the kernel just 
+fine
+> with an initrd with only these changes.  The initrd is loaded into 
+memory
+> while still in BE mode and it looks like the jump is handled in the
+> firmware, so the address and size still have to be in big endian mode 
+(and
+> in fact byte swapping them on the grub side breaks the boot process). So 
+it
+> looks like the initrd will not be a problem in this case.
+>
+
+it would still be good to explicitly restrict it to platforms known to
+support it.
+
+
+
+--=_alternative 006CE3C186257C61_=
+Content-Type: text/html; charset="US-ASCII"
+
+<font size=2 face="sans-serif">PowerPC is the only architecture that I
+know of currently asking for this biendianness, so is it sufficient to
+include config.h in elf.c and an #ifdef __powerpc__ to the grub_elfXX_byteswap_header
+function (as shown below)? &nbsp; That way, it will only perform the byteswap
+on the powerpc architecture, and continue to fail to load an opposite endian
+kernel on other architectures when it checks the e_version. &nbsp;Or is
+there a better way to do it? &nbsp;</font>
+<br>
+<br><font size=2 face="sans-serif">Tomo<br>
+<br>
+diff --git a/grub-core/kern/elf.c b/grub-core/kern/elf.c</font>
+<br><font size=2 face="sans-serif">index 5f99c43..2328b8e 100644</font>
+<br><font size=2 face="sans-serif">--- a/grub-core/kern/elf.c</font>
+<br><font size=2 face="sans-serif">+++ b/grub-core/kern/elf.c</font>
+<br><font size=2 face="sans-serif">@@ -17,6 +17,7 @@</font>
+<br><font size=2 face="sans-serif">&nbsp; * &nbsp;along with GRUB. &nbsp;If
+not, see &lt;</font><a href=http://www.gnu.org/licenses/><font size=2 face="sans-serif">http://www.gnu.org/licenses/</font></a><font size=2 face="sans-serif">&gt;.</font>
+<br><font size=2 face="sans-serif">&nbsp; */</font>
+<br><font size=2 face="sans-serif">&nbsp;</font>
+<br><font size=2 face="sans-serif">+#include &lt;config.h&gt;</font>
+<br><font size=2 face="sans-serif">&nbsp;#include &lt;grub/err.h&gt;</font>
+<br><font size=2 face="sans-serif">&nbsp;#include &lt;grub/elf.h&gt;</font>
+<br><font size=2 face="sans-serif">&nbsp;#include &lt;grub/elfload.h&gt;</font>
+<br><font size=2 face="sans-serif">@@ -28,20 +29,45 @@</font>
+<br><font size=2 face="sans-serif">&nbsp;</font>
+<br><font size=2 face="sans-serif">&nbsp;GRUB_MOD_LICENSE (&quot;GPLv3+&quot;);</font>
+<br><font size=2 face="sans-serif">&nbsp;</font>
+<br><font size=2 face="sans-serif">+void grub_elf32_byteswap_header (grub_elf_t
+elf);</font>
+<br><font size=2 face="sans-serif">+void grub_elf64_byteswap_header (grub_elf_t
+elf);</font>
+<br><font size=2 face="sans-serif">+grub_err_t grub_elf32_check_version
+(grub_elf_t elf);</font>
+<br><font size=2 face="sans-serif">+grub_err_t grub_elf64_check_version
+(grub_elf_t elf);</font>
+<br><font size=2 face="sans-serif">+</font>
+<br><font size=2 face="sans-serif">&nbsp;/* Check if EHDR is a valid ELF
+header. &nbsp;*/</font>
+<br><font size=2 face="sans-serif">&nbsp;static grub_err_t</font>
+<br><font size=2 face="sans-serif">&nbsp;grub_elf_check_header (grub_elf_t
+elf)</font>
+<br><font size=2 face="sans-serif">&nbsp;{</font>
+<br><font size=2 face="sans-serif">- &nbsp;Elf32_Ehdr *e = &amp;elf-&gt;ehdr.ehdr32;</font>
+<br><font size=2 face="sans-serif">+ &nbsp;/* e_ident is the same for both
+64-bit and 32-bit */ </font>
+<br><font size=2 face="sans-serif">+ &nbsp;Elf32_Ehdr *e = &amp;elf-&gt;ehdr.ehdr32;
+&nbsp; &nbsp; &nbsp; &nbsp;</font>
+<br><font size=2 face="sans-serif">&nbsp;</font>
+<br><font size=2 face="sans-serif">+ &nbsp;/* check if it is an ELF image
+at all */ </font>
+<br><font size=2 face="sans-serif">&nbsp; &nbsp;if (e-&gt;e_ident[EI_MAG0]
+!= ELFMAG0</font>
+<br><font size=2 face="sans-serif">&nbsp; &nbsp; &nbsp; &nbsp;|| e-&gt;e_ident[EI_MAG1]
+!= ELFMAG1</font>
+<br><font size=2 face="sans-serif">&nbsp; &nbsp; &nbsp; &nbsp;|| e-&gt;e_ident[EI_MAG2]
+!= ELFMAG2</font>
+<br><font size=2 face="sans-serif">&nbsp; &nbsp; &nbsp; &nbsp;|| e-&gt;e_ident[EI_MAG3]
+!= ELFMAG3</font>
+<br><font size=2 face="sans-serif">- &nbsp; &nbsp; &nbsp;|| e-&gt;e_ident[EI_VERSION]
+!= EV_CURRENT</font>
+<br><font size=2 face="sans-serif">- &nbsp; &nbsp; &nbsp;|| e-&gt;e_version
+!= EV_CURRENT)</font>
+<br><font size=2 face="sans-serif">- &nbsp; &nbsp;return grub_error (GRUB_ERR_BAD_OS,
+N_(&quot;invalid arch-independent ELF magic&quot;));</font>
+<br><font size=2 face="sans-serif">-</font>
+<br><font size=2 face="sans-serif">+ &nbsp; &nbsp; &nbsp;|| e-&gt;e_ident[EI_VERSION]
+!= EV_CURRENT)</font>
+<br><font size=2 face="sans-serif">+ &nbsp; &nbsp;return grub_error (GRUB_ERR_BAD_OS,
+N_(&quot;invalid arch-independent ELF magic&quot;)); &nbsp; &nbsp; &nbsp;
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
+&nbsp;</font>
+<br><font size=2 face="sans-serif">+ &nbsp;</font>
+<br><font size=2 face="sans-serif">+ &nbsp;switch (e-&gt;e_ident[EI_CLASS])</font>
+<br><font size=2 face="sans-serif">+ &nbsp; &nbsp;{</font>
+<br><font size=2 face="sans-serif">+ &nbsp; &nbsp; &nbsp;case ELFCLASS32:</font>
+<br><font size=2 face="sans-serif">+ &nbsp; &nbsp; &nbsp; &nbsp;if (e-&gt;e_ident[EI_DATA]
+!= ELFDATA_NATIVE)</font>
+<br><font size=2 face="sans-serif">+ &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;grub_elf32_byteswap_header
+(elf);</font>
+<br><font size=2 face="sans-serif">+ &nbsp; &nbsp; &nbsp; &nbsp;if (grub_elf32_check_version
+(elf) != GRUB_ERR_NONE)</font>
+<br><font size=2 face="sans-serif">+ &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;return
+grub_errno;</font>
+<br><font size=2 face="sans-serif">+ &nbsp; &nbsp; &nbsp; &nbsp;break;</font>
+<br><font size=2 face="sans-serif">+ &nbsp; &nbsp; &nbsp;case ELFCLASS64:</font>
+<br><font size=2 face="sans-serif">+ &nbsp; &nbsp; &nbsp; &nbsp;if (e-&gt;e_ident[EI_DATA]
+!= ELFDATA_NATIVE)</font>
+<br><font size=2 face="sans-serif">+ &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;grub_elf64_byteswap_header
+(elf);</font>
+<br><font size=2 face="sans-serif">+ &nbsp; &nbsp; &nbsp; &nbsp;if (grub_elf64_check_version
+(elf) != GRUB_ERR_NONE)</font>
+<br><font size=2 face="sans-serif">+ &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;return
+grub_errno;</font>
+<br><font size=2 face="sans-serif">+ &nbsp; &nbsp; &nbsp; &nbsp;break;</font>
+<br><font size=2 face="sans-serif">+ &nbsp; &nbsp; &nbsp;default:</font>
+<br><font size=2 face="sans-serif">+ &nbsp; &nbsp; &nbsp; &nbsp;return
+grub_error (GRUB_ERR_BAD_OS, N_(&quot;unrecognized ELF class&quot;));</font>
+<br><font size=2 face="sans-serif">+ &nbsp; &nbsp; &nbsp; &nbsp;break;</font>
+<br><font size=2 face="sans-serif">+ &nbsp; &nbsp;}</font>
+<br><font size=2 face="sans-serif">+ &nbsp;</font>
+<br><font size=2 face="sans-serif">&nbsp; &nbsp;return GRUB_ERR_NONE;</font>
+<br><font size=2 face="sans-serif">&nbsp;}</font>
+<br><font size=2 face="sans-serif">&nbsp;</font>
+<br><font size=2 face="sans-serif">@@ -127,7 +153,16 @@ grub_elf_open (const
+char *name)</font>
+<br><font size=2 face="sans-serif">&nbsp;#define grub_elf_is_elfXX grub_elf_is_elf32</font>
+<br><font size=2 face="sans-serif">&nbsp;#define grub_elfXX_load_phdrs
+grub_elf32_load_phdrs</font>
+<br><font size=2 face="sans-serif">&nbsp;#define ElfXX_Phdr Elf32_Phdr</font>
+<br><font size=2 face="sans-serif">+#define ElfXX_Ehdr Elf32_Ehdr</font>
+<br><font size=2 face="sans-serif">&nbsp;#define grub_uintXX_t grub_uint32_t</font>
+<br><font size=2 face="sans-serif">+/* for phdr/ehdr byte swaps */</font>
+<br><font size=2 face="sans-serif">+#define byte_swap_halfXX grub_swap_bytes16</font>
+<br><font size=2 face="sans-serif">+#define byte_swap_wordXX grub_swap_bytes32</font>
+<br><font size=2 face="sans-serif">+#define byte_swap_addrXX grub_swap_bytes32</font>
+<br><font size=2 face="sans-serif">+#define byte_swap_offXX grub_swap_bytes32</font>
+<br><font size=2 face="sans-serif">+#define byte_swap_XwordXX byte_swap_wordXX
+/* the 64-bit phdr uses Xwords and the 32-bit uses words */</font>
+<br><font size=2 face="sans-serif">+#define grub_elfXX_byteswap_header
+grub_elf32_byteswap_header</font>
+<br><font size=2 face="sans-serif">+#define grub_elfXX_check_version grub_elf32_check_version</font>
+<br><font size=2 face="sans-serif">&nbsp;</font>
+<br><font size=2 face="sans-serif">&nbsp;#include &quot;elfXX.c&quot;</font>
+<br><font size=2 face="sans-serif">&nbsp;</font>
+<br><font size=2 face="sans-serif">@@ -140,7 +175,15 @@ grub_elf_open (const
+char *name)</font>
+<br><font size=2 face="sans-serif">&nbsp;#undef grub_elf_is_elfXX</font>
+<br><font size=2 face="sans-serif">&nbsp;#undef grub_elfXX_load_phdrs</font>
+<br><font size=2 face="sans-serif">&nbsp;#undef ElfXX_Phdr</font>
+<br><font size=2 face="sans-serif">+#undef ElfXX_Ehdr</font>
+<br><font size=2 face="sans-serif">&nbsp;#undef grub_uintXX_t</font>
+<br><font size=2 face="sans-serif">+#undef byte_swap_halfXX</font>
+<br><font size=2 face="sans-serif">+#undef byte_swap_wordXX</font>
+<br><font size=2 face="sans-serif">+#undef byte_swap_addrXX</font>
+<br><font size=2 face="sans-serif">+#undef byte_swap_offXX</font>
+<br><font size=2 face="sans-serif">+#undef byte_swap_XwordXX</font>
+<br><font size=2 face="sans-serif">+#undef grub_elfXX_byteswap_header</font>
+<br><font size=2 face="sans-serif">+#undef grub_elfXX_check_version</font>
+<br><font size=2 face="sans-serif">&nbsp;</font>
+<br><font size=2 face="sans-serif">&nbsp;</font>
+<br>
+<br><font size=2 face="sans-serif">&nbsp;/* 64-bit */</font>
+<br><font size=2 face="sans-serif">@@ -153,6 +196,16 @@ grub_elf_open (const
+char *name)</font>
+<br><font size=2 face="sans-serif">&nbsp;#define grub_elf_is_elfXX grub_elf_is_elf64</font>
+<br><font size=2 face="sans-serif">&nbsp;#define grub_elfXX_load_phdrs
+grub_elf64_load_phdrs</font>
+<br><font size=2 face="sans-serif">&nbsp;#define ElfXX_Phdr Elf64_Phdr</font>
+<br><font size=2 face="sans-serif">+#define ElfXX_Ehdr Elf64_Ehdr</font>
+<br><font size=2 face="sans-serif">&nbsp;#define grub_uintXX_t grub_uint64_t</font>
+<br><font size=2 face="sans-serif">+/* for phdr/ehdr byte swaps */</font>
+<br><font size=2 face="sans-serif">+#define byte_swap_halfXX grub_swap_bytes16</font>
+<br><font size=2 face="sans-serif">+#define byte_swap_wordXX grub_swap_bytes32</font>
+<br><font size=2 face="sans-serif">+#define byte_swap_addrXX grub_swap_bytes64</font>
+<br><font size=2 face="sans-serif">+#define byte_swap_offXX grub_swap_bytes64</font>
+<br><font size=2 face="sans-serif">+#define byte_swap_XwordXX grub_swap_bytes64</font>
+<br><font size=2 face="sans-serif">+#define grub_elfXX_byteswap_header
+grub_elf64_byteswap_header</font>
+<br><font size=2 face="sans-serif">+#define grub_elfXX_check_version grub_elf64_check_version</font>
+<br><font size=2 face="sans-serif">&nbsp;</font>
+<br><font size=2 face="sans-serif">&nbsp;#include &quot;elfXX.c&quot;</font>
+<br><font size=2 face="sans-serif">+</font>
+<br><font size=2 face="sans-serif">diff --git a/grub-core/kern/elfXX.c
+b/grub-core/kern/elfXX.c</font>
+<br><font size=2 face="sans-serif">index 2e45449..aabfcdc 100644</font>
+<br><font size=2 face="sans-serif">--- a/grub-core/kern/elfXX.c</font>
+<br><font size=2 face="sans-serif">+++ b/grub-core/kern/elfXX.c</font>
+<br><font size=2 face="sans-serif">@@ -154,3 +154,54 @@ grub_elfXX_load
+(grub_elf_t elf, const char *filename,</font>
+<br><font size=2 face="sans-serif">&nbsp;</font>
+<br><font size=2 face="sans-serif">&nbsp; &nbsp;return grub_errno;</font>
+<br><font size=2 face="sans-serif">&nbsp;}</font>
+<br><font size=2 face="sans-serif">+</font>
+<br><font size=2 face="sans-serif">+void </font>
+<br><font size=2 face="sans-serif">+grub_elfXX_byteswap_header (grub_elf_t
+elf)</font>
+<br><font size=2 face="sans-serif">+{</font>
+<br><font size=2 face="sans-serif">+ &nbsp;ElfXX_Ehdr *e = &amp;(elf-&gt;ehdr.ehdrXX);</font>
+<br><font size=2 face="sans-serif">+ &nbsp;ElfXX_Phdr *phdr; &nbsp;</font>
+<br><font size=2 face="sans-serif">+</font>
+<br><font size=2 face="sans-serif">+ /* </font>
+<br><font size=2 face="sans-serif">+ &nbsp;* &nbsp;Swap bytes if the architecture
+supports bi-endian kernels.</font>
+<br><font size=2 face="sans-serif">+ &nbsp;* &nbsp;So far the only architecture
+asking for it is powerpc. </font>
+<br><font size=2 face="sans-serif">+ &nbsp;*/</font>
+<br><font size=2 face="sans-serif">+</font>
+<br><font size=2 face="sans-serif">+#ifdef __powerpc__</font>
+<br><font size=2 face="sans-serif">+ &nbsp;e-&gt;e_type = byte_swap_halfXX
+(e-&gt;e_type);</font>
+<br><font size=2 face="sans-serif">+ &nbsp;e-&gt;e_machine = byte_swap_halfXX
+(e-&gt;e_machine);</font>
+<br><font size=2 face="sans-serif">+ &nbsp;e-&gt;e_version = byte_swap_wordXX
+(e-&gt;e_version);</font>
+<br><font size=2 face="sans-serif">+ &nbsp;e-&gt;e_entry = byte_swap_addrXX
+(e-&gt;e_entry);</font>
+<br><font size=2 face="sans-serif">+ &nbsp;e-&gt;e_phoff = byte_swap_offXX
+(e-&gt;e_phoff);</font>
+<br><font size=2 face="sans-serif">+ &nbsp;e-&gt;e_shoff = byte_swap_offXX
+(e-&gt;e_shoff);</font>
+<br><font size=2 face="sans-serif">+ &nbsp;e-&gt;e_flags = byte_swap_wordXX
+(e-&gt;e_flags);</font>
+<br><font size=2 face="sans-serif">+ &nbsp;e-&gt;e_ehsize = byte_swap_halfXX
+(e-&gt;e_ehsize); &nbsp; </font>
+<br><font size=2 face="sans-serif">+ &nbsp;e-&gt;e_phentsize = byte_swap_halfXX
+(e-&gt;e_phentsize); &nbsp; </font>
+<br><font size=2 face="sans-serif">+ &nbsp;e-&gt;e_phnum = byte_swap_halfXX
+(e-&gt;e_phnum); &nbsp; </font>
+<br><font size=2 face="sans-serif">+ &nbsp;e-&gt;e_shentsize = byte_swap_halfXX
+(e-&gt;e_shentsize); &nbsp; </font>
+<br><font size=2 face="sans-serif">+ &nbsp;e-&gt;e_shnum = byte_swap_halfXX
+(e-&gt;e_shnum);</font>
+<br><font size=2 face="sans-serif">+ &nbsp;e-&gt;e_shstrndx = byte_swap_halfXX
+(e-&gt;e_shstrndx);</font>
+<br><font size=2 face="sans-serif">+</font>
+<br><font size=2 face="sans-serif">+ &nbsp;FOR_ELFXX_PHDRS (elf,phdr)</font>
+<br><font size=2 face="sans-serif">+ &nbsp; &nbsp;{</font>
+<br><font size=2 face="sans-serif">+ &nbsp; &nbsp; &nbsp;phdr-&gt;p_type
+= byte_swap_wordXX (phdr-&gt;p_type);</font>
+<br><font size=2 face="sans-serif">+ &nbsp; &nbsp; &nbsp;phdr-&gt;p_flags
+= byte_swap_wordXX (phdr-&gt;p_flags);</font>
+<br><font size=2 face="sans-serif">+ &nbsp; &nbsp; &nbsp;phdr-&gt;p_offset
+= byte_swap_offXX (phdr-&gt;p_offset);</font>
+<br><font size=2 face="sans-serif">+ &nbsp; &nbsp; &nbsp;phdr-&gt;p_vaddr
+= byte_swap_addrXX (phdr-&gt;p_vaddr);</font>
+<br><font size=2 face="sans-serif">+ &nbsp; &nbsp; &nbsp;phdr-&gt;p_paddr
+= byte_swap_addrXX (phdr-&gt;p_paddr);</font>
+<br><font size=2 face="sans-serif">+ &nbsp; &nbsp; &nbsp;phdr-&gt;p_filesz
+= byte_swap_XwordXX (phdr-&gt;p_filesz);</font>
+<br><font size=2 face="sans-serif">+ &nbsp; &nbsp; &nbsp;phdr-&gt;p_memsz
+= byte_swap_XwordXX (phdr-&gt;p_memsz);</font>
+<br><font size=2 face="sans-serif">+ &nbsp; &nbsp; &nbsp;phdr-&gt;p_align
+= byte_swap_XwordXX (phdr-&gt;p_align);</font>
+<br><font size=2 face="sans-serif">+ &nbsp; &nbsp;} </font>
+<br><font size=2 face="sans-serif">+#endif</font>
+<br><font size=2 face="sans-serif">+</font>
+<br><font size=2 face="sans-serif">+}</font>
+<br><font size=2 face="sans-serif">+</font>
+<br><font size=2 face="sans-serif">+grub_err_t</font>
+<br><font size=2 face="sans-serif">+grub_elfXX_check_version (grub_elf_t
+elf)</font>
+<br><font size=2 face="sans-serif">+{</font>
+<br><font size=2 face="sans-serif">+ &nbsp;if (elf-&gt;ehdr.ehdrXX.e_version
+!= EV_CURRENT)</font>
+<br><font size=2 face="sans-serif">+ &nbsp; &nbsp;return grub_error (GRUB_ERR_BAD_OS,
+N_(&quot;invalid arch-independent ELF magic&quot;));</font>
+<br><font size=2 face="sans-serif">+</font>
+<br><font size=2 face="sans-serif">+ &nbsp;return GRUB_ERR_NONE;</font>
+<br><font size=2 face="sans-serif">+}</font>
+<br><font size=2 face="sans-serif">+</font>
+<br><font size=2 face="sans-serif">diff --git a/include/grub/elf.h b/include/grub/elf.h</font>
+<br><font size=2 face="sans-serif">index 140d24d..d5adf3f 100644</font>
+<br><font size=2 face="sans-serif">--- a/include/grub/elf.h</font>
+<br><font size=2 face="sans-serif">+++ b/include/grub/elf.h</font>
+<br><font size=2 face="sans-serif">@@ -56,6 +56,13 @@ typedef grub_uint16_t
+Elf64_Section;</font>
+<br><font size=2 face="sans-serif">&nbsp;typedef Elf32_Half Elf32_Versym;</font>
+<br><font size=2 face="sans-serif">&nbsp;typedef Elf64_Half Elf64_Versym;</font>
+<br><font size=2 face="sans-serif">&nbsp;</font>
+<br><font size=2 face="sans-serif">+/* Define the native endianness */
+</font>
+<br><font size=2 face="sans-serif">+</font>
+<br><font size=2 face="sans-serif">+#ifdef GRUB_CPU_WORDS_BIGENDIAN</font>
+<br><font size=2 face="sans-serif">+#define ELFDATA_NATIVE &nbsp; &nbsp;
+&nbsp; &nbsp; ELFDATA2MSB</font>
+<br><font size=2 face="sans-serif">+#else</font>
+<br><font size=2 face="sans-serif">+#define ELFDATA_NATIVE &nbsp; &nbsp;
+&nbsp; &nbsp; ELFDATA2LSB</font>
+<br><font size=2 face="sans-serif">+#endif</font>
+<br><font size=2 face="sans-serif">&nbsp;</font>
+<br><font size=2 face="sans-serif">&nbsp;/* The ELF file header. &nbsp;This
+appears at the start of every ELF file. &nbsp;*/</font>
+<br>
+<br>
+<br>
+<br><font size=1 color=#5f5f5f face="sans-serif">From: &nbsp; &nbsp; &nbsp;
+&nbsp;</font><font size=1 face="sans-serif">Andrey Borzenkov &lt;arvidjaar@gmail.com&gt;</font>
+<br><font size=1 color=#5f5f5f face="sans-serif">To: &nbsp; &nbsp; &nbsp;
+&nbsp;</font><font size=1 face="sans-serif">The development of
+GNU GRUB &lt;grub-devel@gnu.org&gt;, </font>
+<br><font size=1 color=#5f5f5f face="sans-serif">Cc: &nbsp; &nbsp; &nbsp;
+&nbsp;</font><font size=1 face="sans-serif">Tomohiro B Berry/Austin/IBM@IBMUS</font>
+<br><font size=1 color=#5f5f5f face="sans-serif">Date: &nbsp; &nbsp; &nbsp;
+&nbsp;</font><font size=1 face="sans-serif">01/13/2014 11:36 PM</font>
+<br><font size=1 color=#5f5f5f face="sans-serif">Subject: &nbsp; &nbsp;
+&nbsp; &nbsp;</font><font size=1 face="sans-serif">Re: [PATCH]
+Adding Bi-Endian 32-bit and 64-bit Support to the Grub ELF Parser</font>
+<br>
+<hr noshade>
+<br>
+<br>
+<br><tt><font size=2>On Tue, Jan 14, 2014 at 1:29 AM, Tomohiro B Berry
+&lt;tbberry@us.ibm.com&gt; wrote:<br>
+&gt; Hi Colin,<br>
+&gt;<br>
+&gt; After some testing, it seems that Grub is able to boot the kernel
+just fine<br>
+&gt; with an initrd with only these changes. &nbsp;The initrd is loaded
+into memory<br>
+&gt; while still in BE mode and it looks like the jump is handled in the<br>
+&gt; firmware, so the address and size still have to be in big endian mode
+(and<br>
+&gt; in fact byte swapping them on the grub side breaks the boot process).
+&nbsp;So it<br>
+&gt; looks like the initrd will not be a problem in this case.<br>
+&gt;<br>
+<br>
+it would still be good to explicitly restrict it to platforms known to<br>
+support it.<br>
+<br>
+</font></tt>
+<br>
+--=_alternative 006CE3C186257C61_=--
+
 
