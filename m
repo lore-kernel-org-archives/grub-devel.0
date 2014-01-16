@@ -1,35 +1,47 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1W3ssY-0004XO-O5
-	for mharc-grub-devel@gnu.org; Thu, 16 Jan 2014 14:45:26 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:34411)
+	id 1W3u75-0006Vc-Bu
+	for mharc-grub-devel@gnu.org; Thu, 16 Jan 2014 16:04:31 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:48785)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <scdbackup@gmx.net>) id 1W3ssN-0004V4-AD
-	for grub-devel@gnu.org; Thu, 16 Jan 2014 14:45:22 -0500
+	(envelope-from <lists@colorremedies.com>) id 1W3u6y-0006KW-4A
+	for grub-devel@gnu.org; Thu, 16 Jan 2014 16:04:29 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <scdbackup@gmx.net>) id 1W3ssG-00072x-1i
-	for grub-devel@gnu.org; Thu, 16 Jan 2014 14:45:15 -0500
-Received: from mout.gmx.net ([212.227.17.22]:58645)
+	(envelope-from <lists@colorremedies.com>) id 1W3u6s-0003n2-Aq
+	for grub-devel@gnu.org; Thu, 16 Jan 2014 16:04:24 -0500
+Received: from [50.115.112.57] (port=57305 helo=slmp-550-94.slc.westdc.net)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <scdbackup@gmx.net>) id 1W3ssF-00072N-PJ
-	for grub-devel@gnu.org; Thu, 16 Jan 2014 14:45:07 -0500
-Received: from scdbackup.webframe.org ([87.167.175.77]) by mail.gmx.com
-	(mrgmx002) with ESMTPSA (Nemesis) id 0LkgEO-1VVv2E28pQ-00aT6V for
-	<grub-devel@gnu.org>; Thu, 16 Jan 2014 20:45:06 +0100
-Date: Thu, 16 Jan 2014 20:43:54 +0100
-From: "Thomas Schmitt" <scdbackup@gmx.net>
-To: grub-devel@gnu.org
-Subject: Re: grub-shell: Pass -no-pad to xorriso when building floppy images
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-References: <20140116231353.7fbde35a@opensuse.site>
-In-Reply-To: <20140116231353.7fbde35a@opensuse.site>
-Message-Id: <27976457337021019265@scdbackup.webframe.org>
-X-Provags-ID: V03:K0:RtwBA9HUvdF8Beis+GR3ApoBmH9sHoQOdsida0bls8grfQnahyS
-	6gSP5xHKliActjS4Cal8fn2PusK8dWyDyO2I6/hOdNgIBokcs7rH9gKh0nDlDRjtJvPTm6O
-	4HentB2ccnFoXYRlk2JNp6lMXJaybD0XAlPsdPfWcc1k0VdIAKXiRimp4aJC5hLDxbk00PO
-	l0WWIp9qVXT4fYhS53pCA==
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
-X-Received-From: 212.227.17.22
+	(envelope-from <lists@colorremedies.com>) id 1W3u6s-0003mR-4F
+	for grub-devel@gnu.org; Thu, 16 Jan 2014 16:04:18 -0500
+Received: from c-50-183-15-223.hsd1.co.comcast.net ([50.183.15.223]:63914
+	helo=[192.168.1.145])
+	by slmp-550-94.slc.westdc.net with esmtpsa (TLSv1:AES128-SHA:128)
+	(Exim 4.82) (envelope-from <lists@colorremedies.com>)
+	id 1W3u6l-002jSp-DN
+	for grub-devel@gnu.org; Thu, 16 Jan 2014 14:04:11 -0700
+Content-Type: text/plain; charset=us-ascii
+Mime-Version: 1.0 (Mac OS X Mail 6.6 \(1510\))
+Subject: Re: [RFC] Allow separate boot block and core.img location?
+From: Chris Murphy <lists@colorremedies.com>
+In-Reply-To: <20131219102816.110960@gmx.com>
+Date: Thu, 16 Jan 2014 14:04:10 -0700
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <19101C22-3012-47D8-BFC2-13E1A87CA6BF@colorremedies.com>
+References: <20131219102816.110960@gmx.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+X-Mailer: Apple Mail (2.1510)
+X-AntiAbuse: This header was added to track abuse,
+	please include it with any abuse report
+X-AntiAbuse: Primary Hostname - slmp-550-94.slc.westdc.net
+X-AntiAbuse: Original Domain - gnu.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - colorremedies.com
+X-Get-Message-Sender-Via: slmp-550-94.slc.westdc.net: authenticated_id:
+	whatever@colorremedies.com
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6.x
+X-Received-From: 50.115.112.57
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -42,34 +54,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 16 Jan 2014 19:45:22 -0000
-
-Hi,
-
-> I think it is enough to say that everything after first "--" is passed
-> onto xorriso. The fact that second "--" will enter native xorriso is
-> documented in xorriso manual; anyone who would like to make use of this
-> feature probably knows it.
-
-This becomes quite confusing by the fact that even before the
-first "--" the non-dashed arguments are interpreted as options
-of xorriso's mkisofs emulation.
-(I understand this from the interaction via ARGP_KEY_ARG
- between util/grub-mkrescue.c and grub-core/gnulib/argp-parse.c)
-
-I would prefer to see a short mentioning that "--" has a special
-meaning for the mkisofs emulation too, and that the first "--"
-will not reach xorriso.
+X-List-Received-Date: Thu, 16 Jan 2014 21:04:30 -0000
 
 
-But again: Is this substantial change of user interface intentional ?
 
-It makes the first "--" mandatory if any of xorriso's dashed
-arguments shall be used. This demand is new and surprising.
+> From: Andrey Borzenkov
+> Sent: 12/16/13 02:36 PM
+> To: grub-devel@gnu.org
+> Subject: [RFC] Allow separate boot block and core.img location?
+> =20
+> There are many users using dual boot with Windows and Linux. In this=20=
+
+> configuration installing grub in MBR unfortunately breaks at least =
+some=20
+> updates of Windows 8 (update fails). And installing grub in partition=20=
+
+> has all sort of known problems with blocklists.=20
+
+Is there a good reason why we don't have a separate partition for =
+core.img? It doesn't seem like it's an OK idea for anything to be using =
+the unallocated MBR gap, it's essentially a free for all. So why not an =
+0xEA partition of 1MB that's the MBR equivalent of the GPT BIOS Boot =
+partition? I don't know if it even necessarily requires use of a primary =
+partition if the boot.img code in the MBR simply points to an LBA to =
+load. If that's the case core.img could be in an extended partition. And =
+once GRUB is running, it doesn't care about primary or extended =
+partitions anyway, right?
 
 
-Have a nice day :)
-
-Thomas
+Chris Murphy
 
 
