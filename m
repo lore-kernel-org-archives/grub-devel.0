@@ -1,38 +1,47 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1W3zaY-0000Wa-Js
-	for mharc-grub-devel@gnu.org; Thu, 16 Jan 2014 21:55:18 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:43795)
+	id 1W41Sn-0000vC-Lb
+	for mharc-grub-devel@gnu.org; Thu, 16 Jan 2014 23:55:25 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:60667)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <cjwatson@ubuntu.com>) id 1W3zaW-0000VV-8s
-	for grub-devel@gnu.org; Thu, 16 Jan 2014 21:55:17 -0500
+	(envelope-from <lists@colorremedies.com>) id 1W41Sf-0000us-Nb
+	for grub-devel@gnu.org; Thu, 16 Jan 2014 23:55:23 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <cjwatson@ubuntu.com>) id 1W3zaT-0001iu-Ts
-	for grub-devel@gnu.org; Thu, 16 Jan 2014 21:55:16 -0500
-Received: from v6.chiark.greenend.org.uk ([2001:ba8:1e3::]:53317
-	helo=chiark.greenend.org.uk) by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <cjwatson@ubuntu.com>) id 1W3zaT-0001io-NX
-	for grub-devel@gnu.org; Thu, 16 Jan 2014 21:55:13 -0500
-Received: from [172.20.153.9] (helo=riva.pelham.vpn.ucam.org)
-	by chiark.greenend.org.uk (Debian Exim 4.72 #1) with esmtps
-	(return-path cjwatson@ubuntu.com) id 1W3zaR-0007GU-H5
-	for grub-devel@gnu.org; Fri, 17 Jan 2014 02:55:12 +0000
-Received: from ns1.pelham.vpn.ucam.org ([172.20.153.2] helo=riva.ucam.org)
-	by riva.pelham.vpn.ucam.org with esmtps
-	(TLS1.2:DHE_RSA_AES_128_CBC_SHA1:128) (Exim 4.80)
-	(envelope-from <cjwatson@ubuntu.com>) id 1W3zaN-0003Dj-4U
-	for grub-devel@gnu.org; Fri, 17 Jan 2014 02:55:07 +0000
-Date: Fri, 17 Jan 2014 02:55:05 +0000
-From: Colin Watson <cjwatson@ubuntu.com>
-To: grub-devel@gnu.org
-Subject: [PATCH] Ignore EPERM when modifying kern.geom.debugflags
-Message-ID: <20140117025505.GQ5883@riva.ucam.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-User-Agent: Mutt/1.5.21 (2010-09-15)
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2001:ba8:1e3::
+	(envelope-from <lists@colorremedies.com>) id 1W41SZ-0007I6-Hj
+	for grub-devel@gnu.org; Thu, 16 Jan 2014 23:55:17 -0500
+Received: from [50.115.112.57] (port=53364 helo=slmp-550-94.slc.westdc.net)
+	by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <lists@colorremedies.com>) id 1W41SZ-0007Hd-80
+	for grub-devel@gnu.org; Thu, 16 Jan 2014 23:55:11 -0500
+Received: from c-50-183-15-223.hsd1.co.comcast.net ([50.183.15.223]:64713
+	helo=[192.168.1.145])
+	by slmp-550-94.slc.westdc.net with esmtpsa (TLSv1:AES128-SHA:128)
+	(Exim 4.82) (envelope-from <lists@colorremedies.com>)
+	id 1W41SW-001nyY-Nb
+	for grub-devel@gnu.org; Thu, 16 Jan 2014 21:55:09 -0700
+From: Chris Murphy <lists@colorremedies.com>
+Content-Type: multipart/alternative;
+	boundary="Apple-Mail=_5F64DF9B-49DA-4ECA-91B9-EB5309EE3F51"
+Message-Id: <A7D5A891-4B6C-41D8-B06B-45BD9388F805@colorremedies.com>
+Mime-Version: 1.0 (Mac OS X Mail 6.6 \(1510\))
+Subject: Re: [RFC] Allow separate boot block and core.img location?
+Date: Thu, 16 Jan 2014 21:55:07 -0700
+References: <20140117021347.232860@gmx.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+In-Reply-To: <20140117021347.232860@gmx.com>
+X-Mailer: Apple Mail (2.1510)
+X-AntiAbuse: This header was added to track abuse,
+	please include it with any abuse report
+X-AntiAbuse: Primary Hostname - slmp-550-94.slc.westdc.net
+X-AntiAbuse: Original Domain - gnu.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - colorremedies.com
+X-Get-Message-Sender-Via: slmp-550-94.slc.westdc.net: authenticated_id:
+	whatever@colorremedies.com
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6.x
+X-Received-From: 50.115.112.57
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -45,42 +54,97 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 17 Jan 2014 02:55:17 -0000
+X-List-Received-Date: Fri, 17 Jan 2014 04:55:24 -0000
 
-Many tests fail when run as a non-root user on FreeBSD.  The failures
-all amount to an inability to open files using grub_util_fd_open,
-because we cannot set the kern.geom.debugflags sysctl.  This sysctl is
-indeed important to allow us to do such things as installing GRUB to the
-MBR, but if we need to do that and can't then we will get an error
-later.  Enforcing it here is unnecessary and prevents otherwise
-perfectly reasonable operations.
----
- grub-core/osdep/freebsd/hostdisk.c | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
 
-diff --git a/grub-core/osdep/freebsd/hostdisk.c b/grub-core/osdep/freebsd/hostdisk.c
-index eb202dc..6145d07 100644
---- a/grub-core/osdep/freebsd/hostdisk.c
-+++ b/grub-core/osdep/freebsd/hostdisk.c
-@@ -102,8 +102,16 @@ grub_util_fd_open (const char *os_dev, int flags)
-   if (! (sysctl_oldflags & 0x10)
-       && sysctlbyname ("kern.geom.debugflags", NULL , 0, &sysctl_flags, sysctl_size))
-     {
--      grub_error (GRUB_ERR_BAD_DEVICE, "cannot set flags of sysctl kern.geom.debugflags");
--      return GRUB_UTIL_FD_INVALID;
-+      if (errno == EPERM)
-+	/* Running as an unprivileged user; don't worry about restoring
-+	   flags, although if we try to write to anything interesting such
-+	   as the MBR then we may fail later.  */
-+	sysctl_oldflags = 0x10;
-+      else
-+	{
-+	  grub_error (GRUB_ERR_BAD_DEVICE, "cannot set flags of sysctl kern.geom.debugflags");
-+	  return GRUB_UTIL_FD_INVALID;
-+	}
-     }
- 
-   ret = open (os_dev, flags, S_IROTH | S_IRGRP | S_IRUSR | S_IWUSR);
--- 
-1.8.5.2
+--Apple-Mail=_5F64DF9B-49DA-4ECA-91B9-EB5309EE3F51
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain;
+	charset=us-ascii
+
+
+On Jan 16, 2014, at 7:13 PM, joe faith <dzrdmwjx@gmx.com> wrote:
+
+> =20
+>>=20
+>> ----- Original Message -----
+>> From: Chris Murphy
+>> Sent: 01/16/14 04:04 PM
+>> To: The development of GNU GRUB
+>> Subject: Re: [RFC] Allow separate boot block and core.img location?
+>> =20
+>> Is there a good reason why we don't have a separate partition for =
+core.img? It doesn't seem like it's an OK idea for anything to be using =
+the unallocated MBR gap, it's essentially a free for all. So why not an =
+0xEA partition of 1MB that's the MBR equivalent of the GPT BIOS Boot =
+partition? I don't know if it even necessarily requires use of a primary =
+partition if the boot.img code in the MBR simply points to an LBA to =
+load. If that's the case core.img could be in an extended partition. And =
+once GRUB is running, it doesn't care about primary or extended =
+partitions anyway, right?=20
+> When using TrueCrypt whole disk encryption, for example, extended =
+partitions are not supported (with WinXP anyway).
+> That leaves you with a maximum of 4 partitions - often not enough to =
+spare one for grub (especially in multi-boot setups).
+
+I must be having a problem counting:
+
+1. GRUB
+2. unencrypted "boot" for Windows/Truecrypt
+3. Truecrypt encrypted "primary" for Windows
+4. extended
+
+
+Chris Murphy=
+
+--Apple-Mail=_5F64DF9B-49DA-4ECA-91B9-EB5309EE3F51
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/html;
+	charset=us-ascii
+
+<html><head><meta http-equiv=3D"Content-Type" content=3D"text/html =
+charset=3Dus-ascii"></head><body style=3D"word-wrap: break-word; =
+-webkit-nbsp-mode: space; -webkit-line-break: after-white-space; =
+"><br><div><div>On Jan 16, 2014, at 7:13 PM, joe faith &lt;<a =
+href=3D"mailto:dzrdmwjx@gmx.com">dzrdmwjx@gmx.com</a>&gt; =
+wrote:</div><br class=3D"Apple-interchange-newline"><blockquote =
+type=3D"cite"><span style=3D"font-family:Verdana"><span =
+style=3D"font-size:12px">&nbsp;<blockquote style=3D"border-left: 1px =
+solid #CCC; padding-left: 5px; margin-left: 5px; margin-bottom: 0px; =
+margin-top: 0px; margin-right: 0px;" type=3D"cite"><div style=3D"margin: =
+0px; padding: 0px; "><span style=3D"font-family:Verdana"><span =
+style=3D"font-size:12px">----- Original Message =
+-----</span></span></div><div style=3D"margin: 0px; padding: 0px; =
+"><span style=3D"font-family:Verdana"><span style=3D"font-size:12px">From:=
+ Chris Murphy</span></span></div><div style=3D"margin: 0px; padding: =
+0px; "><span style=3D"font-family:Verdana"><span =
+style=3D"font-size:12px">Sent: 01/16/14 04:04 PM</span></span></div><div =
+style=3D"margin: 0px; padding: 0px; "><span =
+style=3D"font-family:Verdana"><span style=3D"font-size:12px">To: The =
+development of GNU GRUB</span></span></div><div style=3D"margin: 0px; =
+padding: 0px; "><span style=3D"font-family:Verdana"><span =
+style=3D"font-size:12px">Subject: Re: [RFC] Allow separate boot block =
+and core.img location?</span></span></div>&nbsp;<div><pre =
+style=3D"white-space: pre-wrap; word-wrap: break-word; =
+font-size:11;pre">Is there a good reason why we don't have a separate =
+partition for core.img? It doesn't seem like it's an OK idea for =
+anything to be using the unallocated MBR gap, it's essentially a free =
+for all. So why not an 0xEA partition of 1MB that's the MBR equivalent =
+of the GPT BIOS Boot partition? I don't know if it even necessarily =
+requires use of a primary partition if the boot.img code in the MBR =
+simply points to an LBA to load. If that's the case core.img could be in =
+an extended partition. And once GRUB is running, it doesn't care about =
+primary or extended partitions anyway, right?=20
+</pre></div></blockquote>When using TrueCrypt whole disk encryption, for =
+example, extended partitions are not supported (with WinXP =
+anyway).<br>That leaves you with a maximum of 4 partitions - often not =
+enough to spare one for grub (especially in multi-boot =
+setups).</span></span></blockquote><br></div><div>I must be having a =
+problem counting:</div><div><br></div><div>1. GRUB</div><div>2. =
+unencrypted "boot" for Windows/Truecrypt</div><div>3. Truecrypt =
+encrypted "primary" for Windows</div><div>4. =
+extended</div><div><br></div><div><br></div><div>Chris =
+Murphy</div></body></html>=
+
+--Apple-Mail=_5F64DF9B-49DA-4ECA-91B9-EB5309EE3F51--
 
