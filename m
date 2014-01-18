@@ -1,51 +1,56 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1W4ZRZ-0005Pi-8a
-	for mharc-grub-devel@gnu.org; Sat, 18 Jan 2014 12:12:25 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:52397)
+	id 1W4ZSG-0005v1-2f
+	for mharc-grub-devel@gnu.org; Sat, 18 Jan 2014 12:13:08 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:52493)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1W4ZRP-0005PS-DX
-	for grub-devel@gnu.org; Sat, 18 Jan 2014 12:12:23 -0500
+	(envelope-from <phcoder@gmail.com>) id 1W4ZS5-0005fj-Vg
+	for grub-devel@gnu.org; Sat, 18 Jan 2014 12:13:06 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1W4ZRF-0000Ud-T8
-	for grub-devel@gnu.org; Sat, 18 Jan 2014 12:12:15 -0500
-Received: from mail-la0-x235.google.com ([2a00:1450:4010:c03::235]:56728)
+	(envelope-from <phcoder@gmail.com>) id 1W4ZRx-0000c9-74
+	for grub-devel@gnu.org; Sat, 18 Jan 2014 12:12:57 -0500
+Received: from mail-ee0-x231.google.com ([2a00:1450:4013:c00::231]:44430)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1W4ZRF-0000UT-LC
-	for grub-devel@gnu.org; Sat, 18 Jan 2014 12:12:05 -0500
-Received: by mail-la0-f53.google.com with SMTP id e16so4490557lan.40
-	for <grub-devel@gnu.org>; Sat, 18 Jan 2014 09:12:04 -0800 (PST)
+	(envelope-from <phcoder@gmail.com>) id 1W4ZRx-0000bx-0U
+	for grub-devel@gnu.org; Sat, 18 Jan 2014 12:12:49 -0500
+Received: by mail-ee0-f49.google.com with SMTP id d17so2669033eek.8
+	for <grub-devel@gnu.org>; Sat, 18 Jan 2014 09:12:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=date:from:to:subject:message-id:in-reply-to:references:mime-version
-	:content-type; bh=eO5yn4f/dg1lcSMNBiYPrYmtOrXBELTma+8CVnk/tsw=;
-	b=b+7ODnfSWbPQDyWDKoJCqTkOkYp/CKBwctzFyQyk24J3unMvAdB6NSqyMdjWqGbnle
-	z8L8LpmZLO4wt7P+3/lBX5yNLeOUL4+4Jq7lq9E51gx6y6RBHubuVJFwnsdDIZfasrQw
-	fieHKHBdCBXwN1WsLBBosPwtjPvXGIMMrixNBoob9/5kiAgiUKMbqqnYDnx+STZwYrHg
-	r8cIVyjdListYPd8ggJ0J31yaShYHaAmn3XNWWz06Saj3SjwxP9aTgFjasz5vwflOGwe
-	t46zfAXj+Oh1uFDtcXDRqPqAgWCf0IXVbeCkaRVWq4fc1I+J7Xz0Mat/UdEKPbLadcbm
-	qdiQ==
-X-Received: by 10.152.170.199 with SMTP id ao7mr1584767lac.40.1390065124473;
-	Sat, 18 Jan 2014 09:12:04 -0800 (PST)
-Received: from opensuse.site (ppp91-76-163-241.pppoe.mtu-net.ru.
-	[91.76.163.241])
-	by mx.google.com with ESMTPSA id n13sm9484590lbl.17.2014.01.18.09.12.03
-	for <grub-devel@gnu.org> (version=SSLv3 cipher=RC4-SHA bits=128/128);
-	Sat, 18 Jan 2014 09:12:03 -0800 (PST)
-Date: Sat, 18 Jan 2014 21:12:02 +0400
-From: Andrey Borzenkov <arvidjaar@gmail.com>
-To: grub-devel@gnu.org
-Subject: Re: [PATCH] use MODULE_FILES for genemuinit* instead of MOD_FILES
-Message-ID: <20140118211202.20f09930@opensuse.site>
-In-Reply-To: <52DAB20A.106@gmail.com>
-References: <1390062422-18563-1-git-send-email-arvidjaar@gmail.com>
-	<52DAB20A.106@gmail.com>
-X-Mailer: Claws Mail 3.9.2 (GTK+ 2.24.22; x86_64-suse-linux-gnu)
-Mime-Version: 1.0
-Content-Type: multipart/signed; micalg=PGP-SHA1;
-	boundary="Sig_/D7prFnBVWA0K1Zd0Gw8C9Xr";
-	protocol="application/pgp-signature"
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type;
+	bh=Sv1RsSINIc1wInWR5nOURXcwNG5oz5fA/aVDLyavWYY=;
+	b=v7QwcrgRVTtKUbW8ROyWWrpY1aRhzswFr+96g4r7LC5BzFVVkUGD24o2Ztl2ewB3FA
+	jZh30EJoKluXDSNIoFyMHgNtUHFcErsY3LQCHdj6cZ7r2JGYQOmbgRsEdTEa37HODS/U
+	jD0E9IHZt32IKmhkSJ09y54Cn3Uva8VNcJYTSl/w3SWpLr0Srn23UITwz8OOjLhYcIWj
+	Roh2SNrlNjEGzMjAzkLNOleN59vBTEpWLhFoKF9Km2VHmFftN7JJKBZBtzqoGXPungt9
+	0U8XlGDDrNMIG3zUk9lxQEu7VuacQZ7Vj4TesfJ6DEZ4RdHuZgsOO3/7sWVHf980TimS
+	6joQ==
+X-Received: by 10.14.111.73 with SMTP id v49mr529181eeg.94.1390065168304;
+	Sat, 18 Jan 2014 09:12:48 -0800 (PST)
+Received: from [192.168.1.16] (85-188.196-178.cust.bluewin.ch.
+	[178.196.188.85])
+	by mx.google.com with ESMTPSA id w4sm36781584eef.20.2014.01.18.09.12.47
+	for <grub-devel@gnu.org>
+	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
+	Sat, 18 Jan 2014 09:12:47 -0800 (PST)
+Message-ID: <52DAB60E.7030106@gmail.com>
+Date: Sat, 18 Jan 2014 18:12:46 +0100
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:24.0) Gecko/20100101 Icedove/24.2.0
+MIME-Version: 1.0
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: conflicting types for 'grub_list_push' on MinGW (include loop)
+References: <20140113221705.4fa58f60@opensuse.site>	<20140113183341.GA16811@riva.ucam.org>	<20140113234455.0dfb7b9b@opensuse.site>	<52D4620F.5000805@gmail.com>
+	<20140115221412.721dbd2e@opensuse.site>
+In-Reply-To: <20140115221412.721dbd2e@opensuse.site>
+X-Enigmail-Version: 1.6
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="Lw3fQGVqdNsTHaLdXVP38mnNvcDB3oLwC"
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4010:c03::235
+X-Received-From: 2a00:1450:4013:c00::231
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -58,43 +63,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 18 Jan 2014 17:12:24 -0000
+X-List-Received-Date: Sat, 18 Jan 2014 17:13:06 -0000
 
---Sig_/D7prFnBVWA0K1Zd0Gw8C9Xr
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+--Lw3fQGVqdNsTHaLdXVP38mnNvcDB3oLwC
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-=D0=92 Sat, 18 Jan 2014 17:55:38 +0100
-Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com> =D0=BF=D0=B8=
-=D1=88=D0=B5=D1=82:
+On 15.01.2014 19:14, Andrey Borzenkov wrote:
+> + *  Copyright (C) 2014  Free Software Foundation, Inc.
+please preserve copyright years when copying code around (just copying
+whole string and adding 2104 is fine)
+Otherwise, go ahead.
 
-> On 18.01.2014 17:27, Andrey Borzenkov wrote:
-> >  While on it, pass detected
-> > nm arguments instead of hardcoding them.
-> please make this part a separate patch.
 
-is it OK to commit without this part?
-
-> This would indicate that you
-> support non-portable nm output which in this branch isn't the case. Why
-> do you need it in the first place?
->=20
-
-I do not need it for MinGW case; but it just looks incorrect in general
-case - first we check nm arguments and then ignore it. I agree that
-mixing two patches was wrong on my side.
-
---Sig_/D7prFnBVWA0K1Zd0Gw8C9Xr
-Content-Type: application/pgp-signature; name=signature.asc
-Content-Disposition: attachment; filename=signature.asc
+--Lw3fQGVqdNsTHaLdXVP38mnNvcDB3oLwC
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
-Version: GnuPG v2.0.22 (GNU/Linux)
+Version: GnuPG v1
+Comment: Using GnuPG with Icedove - http://www.enigmail.net/
 
-iEYEARECAAYFAlLateIACgkQR6LMutpd94xOJwCgpltzP8NwuK/4gLqDJFNQ/7aU
-vgcAnRhMThGxybA/zzOSPNbNWo185bmq
-=Y9A+
+iF4EAREKAAYFAlLatg4ACgkQmBXlbbo5nOthfAEAgMSC8c5rSPle6S3yBIN0kmpv
+TlkDihaGjRO7tgdo6McA/3vm6Mukf9IuNvCWZYQf1RYZu8SthHM6LMtrndP8fsaO
+=0Gch
 -----END PGP SIGNATURE-----
 
---Sig_/D7prFnBVWA0K1Zd0Gw8C9Xr--
+--Lw3fQGVqdNsTHaLdXVP38mnNvcDB3oLwC--
 
