@@ -1,55 +1,53 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1W4Xod-0006lz-Og
-	for mharc-grub-devel@gnu.org; Sat, 18 Jan 2014 10:28:07 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:34952)
+	id 1W4YDx-0004Ot-0t
+	for mharc-grub-devel@gnu.org; Sat, 18 Jan 2014 10:54:17 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:38972)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1W4XoT-0006ky-PE
-	for grub-devel@gnu.org; Sat, 18 Jan 2014 10:28:06 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1W4YDm-0004OD-HM
+	for grub-devel@gnu.org; Sat, 18 Jan 2014 10:54:14 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1W4XoI-0005Ht-Eb
-	for grub-devel@gnu.org; Sat, 18 Jan 2014 10:27:57 -0500
-Received: from mail-ea0-x22f.google.com ([2a00:1450:4013:c01::22f]:60226)
+	(envelope-from <arvidjaar@gmail.com>) id 1W4YDe-0003e0-3X
+	for grub-devel@gnu.org; Sat, 18 Jan 2014 10:54:06 -0500
+Received: from mail-la0-x234.google.com ([2a00:1450:4010:c03::234]:60708)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1W4XoI-0005Hm-7Q
-	for grub-devel@gnu.org; Sat, 18 Jan 2014 10:27:46 -0500
-Received: by mail-ea0-f175.google.com with SMTP id z10so2247552ead.6
-	for <grub-devel@gnu.org>; Sat, 18 Jan 2014 07:27:45 -0800 (PST)
+	(envelope-from <arvidjaar@gmail.com>) id 1W4YDd-0003dr-Qx
+	for grub-devel@gnu.org; Sat, 18 Jan 2014 10:53:58 -0500
+Received: by mail-la0-f52.google.com with SMTP id c6so4355300lan.25
+	for <grub-devel@gnu.org>; Sat, 18 Jan 2014 07:53:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type;
-	bh=JI2xR8PnD5s9zTK1FDNo7oizzmA9WwkAZniSJClk3+s=;
-	b=hbEQKXouw/M35hT5f7AvT72JjO8JIDTuNp85vpaJa85+Ee5j8VlQ68C97dJTSXmxnO
-	T481OnT6nKZLYYb06V4/r3hKMYKws3pF4vzA1dulUreLjFIJ8cLo3MDjHbwFcfw+XJhK
-	xIZJz7GnEvr/NYr3oWXD/g//NMp3OmK1tpYFcUxz0zJfE4kyIiremVcJ83qWHaSwyd6N
-	hFw4mQ6Lb3Nk4FfCJlb0lOcWzFGhYrWk9EWbOdkUqtktES5CSKt5RrfLTZ0B7XoFuxfi
-	jbM7Iu03NVwvPnuBZSWhd6egWeL4J3t6U8NeCqw580goVxz96iHoKFn+LapA1w2+yx1u
-	wXFg==
-X-Received: by 10.14.111.73 with SMTP id v49mr201294eeg.94.1390058442832;
-	Sat, 18 Jan 2014 07:20:42 -0800 (PST)
-Received: from [192.168.1.16] (85-188.196-178.cust.bluewin.ch.
-	[178.196.188.85])
-	by mx.google.com with ESMTPSA id 4sm36009342eed.14.2014.01.18.07.20.41
-	for <grub-devel@gnu.org>
-	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Sat, 18 Jan 2014 07:20:41 -0800 (PST)
-Message-ID: <52DA9BC1.1030604@gmail.com>
-Date: Sat, 18 Jan 2014 16:20:33 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:24.0) Gecko/20100101 Icedove/24.2.0
-MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH] Ignore EPERM when modifying kern.geom.debugflags
-References: <20140117025505.GQ5883@riva.ucam.org>
-In-Reply-To: <20140117025505.GQ5883@riva.ucam.org>
-X-Enigmail-Version: 1.6
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="bAgaxIklVSMRSRdcC4Qc0U4ahnqkfNLpF"
+	h=date:from:to:subject:message-id:in-reply-to:references:mime-version
+	:content-type; bh=7qf34cKUt5i0Hm5ZJSMphofJvOFHuS7dcyS7ph9SsCo=;
+	b=np62LbSb+52tZxCMi7ubwVJTtEmLWH8y+mbfjsqir0n2NWmnZRWPJ0MdpGppf5xJJ5
+	i7Ve3s98uvHvI/oGvr3eLuUOhFL0aNfTBmR/8fp6zF9DGBsCslzducnt9Zj8LpnCWJqd
+	RtjP2E+504PnxHY+3S7V00w9JOtGevt2HzMRuIhdXksfR2MDlFqUtWxwE9J/L7lEOtQ8
+	m3tvEPEsWM0UaN+ybhbxST8aEoxfG6ypLLF0JrZdaQ63gCy+0JB1IMj5xrdZhNOvhj7F
+	MOKNVG046i4ml5aMN6UKaBv7SG7ZVzAFD9L+KufyKwebccZ2KiYJt/vWubqmKuH3cwGW
+	rKKA==
+X-Received: by 10.152.116.4 with SMTP id js4mr211068lab.53.1390060436078;
+	Sat, 18 Jan 2014 07:53:56 -0800 (PST)
+Received: from opensuse.site (ppp91-76-163-241.pppoe.mtu-net.ru.
+	[91.76.163.241]) by mx.google.com with ESMTPSA id
+	ld10sm11398888lab.8.2014.01.18.07.53.55 for <grub-devel@gnu.org>
+	(version=SSLv3 cipher=RC4-SHA bits=128/128);
+	Sat, 18 Jan 2014 07:53:55 -0800 (PST)
+Date: Sat, 18 Jan 2014 19:53:51 +0400
+From: Andrey Borzenkov <arvidjaar@gmail.com>
+To: grub-devel@gnu.org
+Subject: Re: [PATCH] Use _W64 to detect MinGW W64-32 instead of
+	_FILE_OFFSET_BITS
+Message-ID: <20140118195352.1f1b49e1@opensuse.site>
+In-Reply-To: <52DA9C2D.3070501@gmail.com>
+References: <1388311800-27081-1-git-send-email-arvidjaar@gmail.com>
+	<1389668746-1117-1-git-send-email-arvidjaar@gmail.com>
+	<52DA9C2D.3070501@gmail.com>
+X-Mailer: Claws Mail 3.9.2 (GTK+ 2.24.22; x86_64-suse-linux-gnu)
+Mime-Version: 1.0
+Content-Type: multipart/signed; micalg=PGP-SHA1;
+	boundary="Sig_/vQxYhrym4MLoll2ZCfUAoHT";
+	protocol="application/pgp-signature"
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4013:c01::22f
+X-Received-From: 2a00:1450:4010:c03::234
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -62,72 +60,38 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 18 Jan 2014 15:28:06 -0000
+X-List-Received-Date: Sat, 18 Jan 2014 15:54:15 -0000
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---bAgaxIklVSMRSRdcC4Qc0U4ahnqkfNLpF
+--Sig_/vQxYhrym4MLoll2ZCfUAoHT
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-go ahead
-On 17.01.2014 03:55, Colin Watson wrote:
-> Many tests fail when run as a non-root user on FreeBSD.  The failures
-> all amount to an inability to open files using grub_util_fd_open,
-> because we cannot set the kern.geom.debugflags sysctl.  This sysctl is
-> indeed important to allow us to do such things as installing GRUB to th=
-e
-> MBR, but if we need to do that and can't then we will get an error
-> later.  Enforcing it here is unnecessary and prevents otherwise
-> perfectly reasonable operations.
-> ---
->  grub-core/osdep/freebsd/hostdisk.c | 12 ++++++++++--
->  1 file changed, 10 insertions(+), 2 deletions(-)
->=20
-> diff --git a/grub-core/osdep/freebsd/hostdisk.c b/grub-core/osdep/freeb=
-sd/hostdisk.c
-> index eb202dc..6145d07 100644
-> --- a/grub-core/osdep/freebsd/hostdisk.c
-> +++ b/grub-core/osdep/freebsd/hostdisk.c
-> @@ -102,8 +102,16 @@ grub_util_fd_open (const char *os_dev, int flags)
->    if (! (sysctl_oldflags & 0x10)
->        && sysctlbyname ("kern.geom.debugflags", NULL , 0, &sysctl_flags=
-, sysctl_size))
->      {
-> -      grub_error (GRUB_ERR_BAD_DEVICE, "cannot set flags of sysctl ker=
-n.geom.debugflags");
-> -      return GRUB_UTIL_FD_INVALID;
-> +      if (errno =3D=3D EPERM)
-> +	/* Running as an unprivileged user; don't worry about restoring
-> +	   flags, although if we try to write to anything interesting such
-> +	   as the MBR then we may fail later.  */
-> +	sysctl_oldflags =3D 0x10;
-> +      else
-> +	{
-> +	  grub_error (GRUB_ERR_BAD_DEVICE, "cannot set flags of sysctl kern.g=
-eom.debugflags");
-> +	  return GRUB_UTIL_FD_INVALID;
-> +	}
->      }
-> =20
->    ret =3D open (os_dev, flags, S_IROTH | S_IRGRP | S_IRUSR | S_IWUSR);=
+=D0=92 Sat, 18 Jan 2014 16:22:21 +0100
+Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com> =D0=BF=D0=B8=
+=D1=88=D0=B5=D1=82:
 
+> On 14.01.2014 04:05, Andrey Borzenkov wrote:
+> > +/* 32 bit on Mingw-w64 already redefines them if _FILE_OFFSET_BITS=3D6=
+4 */
+> Do you mean 64-bit ?
 >=20
 
+No, I mean exactly 32 bit. 'Mingw w64" is project (toolchain) name; it
+can produce both 32 bit and 64 bit programs. 64 bit is already covered
+by __MINGW64__, but in 32 bit case we need to differentiate between
+native MinGW and Mingw w64 building for 32 bit.
 
-
---bAgaxIklVSMRSRdcC4Qc0U4ahnqkfNLpF
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+--Sig_/vQxYhrym4MLoll2ZCfUAoHT
+Content-Type: application/pgp-signature; name=signature.asc
+Content-Disposition: attachment; filename=signature.asc
 
 -----BEGIN PGP SIGNATURE-----
-Version: GnuPG v1
-Comment: Using GnuPG with Icedove - http://www.enigmail.net/
+Version: GnuPG v2.0.22 (GNU/Linux)
 
-iF4EAREKAAYFAlLam8gACgkQmBXlbbo5nOsbcQD/f0yAUXLS3MDU/qrrXjPvTLM1
-1hMSvjd2bWUls6KC9i8A/3F0/AqVLoVpChPQbM5QVlTc5IYoh28Ox/yOZ361guk/
-=hwcK
+iEYEARECAAYFAlLao5IACgkQR6LMutpd94yG4ACghCZGwKClkTdSXUm9Lw+iq4+B
+C28AoJH01ClVf37/n/33LIM1180riWTA
+=gkQS
 -----END PGP SIGNATURE-----
 
---bAgaxIklVSMRSRdcC4Qc0U4ahnqkfNLpF--
+--Sig_/vQxYhrym4MLoll2ZCfUAoHT--
 
