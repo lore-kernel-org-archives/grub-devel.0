@@ -1,56 +1,53 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1W4anx-0002xx-QY
-	for mharc-grub-devel@gnu.org; Sat, 18 Jan 2014 13:39:37 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:44228)
+	id 1W4bA2-0001Dv-Og
+	for mharc-grub-devel@gnu.org; Sat, 18 Jan 2014 14:02:26 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:48936)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1W4anq-0002sF-S9
-	for grub-devel@gnu.org; Sat, 18 Jan 2014 13:39:36 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1W4b9u-0001DQ-AF
+	for grub-devel@gnu.org; Sat, 18 Jan 2014 14:02:25 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1W4anl-0001Oi-Gl
-	for grub-devel@gnu.org; Sat, 18 Jan 2014 13:39:30 -0500
-Received: from mail-ea0-x22f.google.com ([2a00:1450:4013:c01::22f]:47026)
+	(envelope-from <arvidjaar@gmail.com>) id 1W4b9n-0008Ji-N6
+	for grub-devel@gnu.org; Sat, 18 Jan 2014 14:02:18 -0500
+Received: from mail-la0-x230.google.com ([2a00:1450:4010:c03::230]:42391)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1W4anl-0001OY-9p
-	for grub-devel@gnu.org; Sat, 18 Jan 2014 13:39:25 -0500
-Received: by mail-ea0-f175.google.com with SMTP id z10so2312930ead.20
-	for <grub-devel@gnu.org>; Sat, 18 Jan 2014 10:39:24 -0800 (PST)
+	(envelope-from <arvidjaar@gmail.com>) id 1W4b9n-0008Jc-9M
+	for grub-devel@gnu.org; Sat, 18 Jan 2014 14:02:11 -0500
+Received: by mail-la0-f48.google.com with SMTP id er20so4475690lab.21
+	for <grub-devel@gnu.org>; Sat, 18 Jan 2014 11:02:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type;
-	bh=pUBGsl4hS6an7O37WKsIkqMUc4gsPdBqRv1Lzl34dA0=;
-	b=ZpthEOp8tMvzFodzt6DNw3frT4Pez5KSQ7h6n/eGJM6CCFAfaFXtyPRjwuq/o/cEbx
-	+LhDp/ZZPuQlP9Dg8jConicB4tzoyGnRDsS9pDyLGsZetIKNM/NhBzpw7+ZTZMLbrkTn
-	y8MuovaMQo/wbHLwSxiedQoOIsn5qB5MrCRe4Fkr2eaAG+hXo1GxBfwkbgp6YyPB+bJM
-	1raI9WPKFhIGsRadAra3Gv3GyYvPJIoKRAP9R6EdQP5/ZBcCszmpo3DIJ5FJGgFg8IdZ
-	9UuRkcl4iHtBuJRkCtggtrUpXQVBz+gVVN9Hcz4I7d+lNvbCHyi+uKoTB5UcOK+JN5dV
-	fYuQ==
-X-Received: by 10.14.209.129 with SMTP id s1mr9029349eeo.21.1390070364494;
-	Sat, 18 Jan 2014 10:39:24 -0800 (PST)
-Received: from [192.168.1.16] (85-188.196-178.cust.bluewin.ch.
-	[178.196.188.85])
-	by mx.google.com with ESMTPSA id 7sm37330891eee.12.2014.01.18.10.39.23
-	for <grub-devel@gnu.org>
-	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Sat, 18 Jan 2014 10:39:23 -0800 (PST)
-Message-ID: <52DACA5A.9040601@gmail.com>
-Date: Sat, 18 Jan 2014 19:39:22 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:24.0) Gecko/20100101 Icedove/24.2.0
-MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH] fix removal of {cpu,machine} links on mingw/msys
-References: <1388224711-10010-1-git-send-email-arvidjaar@gmail.com>	<52DAC493.7060104@gmail.com>
-	<20140118223213.7027d50d@opensuse.site>
-In-Reply-To: <20140118223213.7027d50d@opensuse.site>
-X-Enigmail-Version: 1.6
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="uB0I7tQlHWWmiv8kcF5rAua6nRLesKjAS"
+	h=date:from:to:subject:message-id:in-reply-to:references:mime-version
+	:content-type; bh=p7lSWTBXtHsB6t59PucprCC2+TAzPyrY6GYDEDjk8fE=;
+	b=XOwKhnsenFn9vPQl8u44Z7tLHC14/4XLhwYd6IQyLCMhBpWuGYk7rzn2SgcxglEZXM
+	rxFC3ePQAwT0nzgU9sH0BySL0sZ3AMduiFbRRy54JCfCMY5cygjzZCThPvkbPGTW94zb
+	e6uFnVSXrK8jeuxMiQ9w8TEQC7eVjR+jIrugMEqbpDZcjbzp5aF4Cw2KGLMnUrov00ec
+	e5h62YBqI4dod857VNBYMzorBSLXHKwiDcDqvdscooi0Um89CrNywB+nnUV+9kLJjv0x
+	qrkGdVH75J3h7JJw2vwAyFkiPiMg70QlZkwkji534y/CciU82GacCbooe8xjlm/iqK5X
+	9k2Q==
+X-Received: by 10.112.139.72 with SMTP id qw8mr5115973lbb.16.1390071730033;
+	Sat, 18 Jan 2014 11:02:10 -0800 (PST)
+Received: from opensuse.site (ppp91-76-163-241.pppoe.mtu-net.ru.
+	[91.76.163.241]) by mx.google.com with ESMTPSA id
+	mq10sm9684126lbb.12.2014.01.18.11.02.09 for <grub-devel@gnu.org>
+	(version=SSLv3 cipher=RC4-SHA bits=128/128);
+	Sat, 18 Jan 2014 11:02:09 -0800 (PST)
+Date: Sat, 18 Jan 2014 23:02:08 +0400
+From: Andrey Borzenkov <arvidjaar@gmail.com>
+To: grub-devel@gnu.org
+Subject: Re: [PATCH v2] fix Mingw W64-32 cross compile failure due to printf
+	redefinition in libintl.h
+Message-ID: <20140118230208.044b1e22@opensuse.site>
+In-Reply-To: <52DAAAD5.5000807@gmail.com>
+References: <1388253611-16848-1-git-send-email-arvidjaar@gmail.com>
+	<1390061390-14156-1-git-send-email-arvidjaar@gmail.com>
+	<52DAAAD5.5000807@gmail.com>
+X-Mailer: Claws Mail 3.9.2 (GTK+ 2.24.22; x86_64-suse-linux-gnu)
+Mime-Version: 1.0
+Content-Type: multipart/signed; micalg=PGP-SHA1;
+	boundary="Sig_/KhVTGD7W+iex1PMSfuK0+h2";
+	protocol="application/pgp-signature"
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4013:c01::22f
+X-Received-From: 2a00:1450:4010:c03::230
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -63,61 +60,155 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 18 Jan 2014 18:39:37 -0000
+X-List-Received-Date: Sat, 18 Jan 2014 19:02:25 -0000
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---uB0I7tQlHWWmiv8kcF5rAua6nRLesKjAS
+--Sig_/KhVTGD7W+iex1PMSfuK0+h2
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-On 18.01.2014 19:32, Andrey Borzenkov wrote:
-> =D0=92 Sat, 18 Jan 2014 19:14:43 +0100
-> Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com> =D0=BF=D0=
-=B8=D1=88=D0=B5=D1=82:
->=20
->> On 28.12.2013 10:58, Andrey Borzenkov wrote:
->>> At least on Windows 2003 using "ln -s dir1 dir2" in msys shell succee=
-ds,
->>> but results in what looks like hard link. Subsequent "rm -f dir2" (e.=
-g.
->>> during second config.status invocation) fails. Check that we also can=
+=D0=92 Sat, 18 Jan 2014 17:24:53 +0100
+Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com> =D0=BF=D0=B8=
+=D1=88=D0=B5=D1=82:
 
->>> remove link to directory.
->>>
->>> Make it more clear in message that we are checking "ln -s".
->>>
->> Is there a way to reliably remove result of such test? We don't want t=
-o
->> leave a weird file after the test behind. Perhaps rm -rf since we know=
+> On 18.01.2014 17:09, Andrey Borzenkov wrote:
+> > In file included from util/misc.c:36:0:
+> > ./include/grub/emu/misc.h:56:1: error: 'libintl_printf' is an unrecogni=
+zed format function type [-Werror=3Dformat=3D]
+> >  char * EXPORT_FUNC(xasprintf) (const char *fmt, ...) __attribute__ ((f=
+ormat (printf, 1, 2))) WARN_UNUSED_RESULT;
+> >  ^
+> > ./include/grub/emu/misc.h:58:1: error: 'libintl_printf' is an unrecogni=
+zed format function type [-Werror=3Dformat=3D]
+> >=20
+> > The reason is libintl.h which redefines printf as libintl_printf. The p=
+roblem
+> > is not present in native MinGW build which avoids redefinition.  Use
+> > (format (__printf__) instead which is valid replacement in GCC.
+> >=20
+> > v2: add grub-core/lib/libgcrypt/src/g10lib.h
+> >=20
+> can we avoid modifying libgcrypt?
 
->> that we test with newly-created directory?
->=20
-> Test does "rm -rf testdir" at the end already and it removes this.
->=20
-Go ahead then.
->=20
->=20
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->=20
+Well, we can do it during import?
 
+From: Andrey Borzenkov <arvidjaar@gmail.com>
+Subject: [PATCH v3] fix Mingw W64-32 cross compile failure due to printf re=
+definition in libintl.h
 
+In file included from util/misc.c:36:0:
+./include/grub/emu/misc.h:56:1: error: 'libintl_printf' is an unrecognized =
+format function type [-Werror=3Dformat=3D]
+ char * EXPORT_FUNC(xasprintf) (const char *fmt, ...) __attribute__ ((forma=
+t (printf, 1, 2))) WARN_UNUSED_RESULT;
+ ^
+./include/grub/emu/misc.h:58:1: error: 'libintl_printf' is an unrecognized =
+format function type [-Werror=3Dformat=3D]
 
---uB0I7tQlHWWmiv8kcF5rAua6nRLesKjAS
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+The reason is libintl.h which redefines printf as libintl_printf. The probl=
+em
+is not present in native MinGW build which avoids redefinition.  Use
+(format (__printf__) instead which is valid replacement in GCC.
+
+v2: add grub-core/lib/libgcrypt/src/g10lib.h
+v3: modify g10lib.h during import
+
+---
+ include/grub/crypto.h   | 2 +-
+ include/grub/emu/misc.h | 8 ++++----
+ include/grub/err.h      | 2 +-
+ util/import_gcry.py     | 6 ++++++
+ 4 files changed, 12 insertions(+), 6 deletions(-)
+
+diff --git a/include/grub/crypto.h b/include/grub/crypto.h
+index ec1b980..a24e89d 100644
+--- a/include/grub/crypto.h
++++ b/include/grub/crypto.h
+@@ -408,7 +408,7 @@ void _gcry_assert_failed (const char *expr, const char =
+*file, int line,
+                           const char *func) __attribute__ ((noreturn));
+=20
+ void _gcry_burn_stack (int bytes);
+-void _gcry_log_error( const char *fmt, ... )  __attribute__ ((format (prin=
+tf, 1, 2)));
++void _gcry_log_error( const char *fmt, ... )  __attribute__ ((format (__pr=
+intf__, 1, 2)));
+=20
+=20
+ #ifdef GRUB_UTIL
+diff --git a/include/grub/emu/misc.h b/include/grub/emu/misc.h
+index dde48c1..a588ba2 100644
+--- a/include/grub/emu/misc.h
++++ b/include/grub/emu/misc.h
+@@ -53,11 +53,11 @@ grub_util_device_is_mapped (const char *dev);
+ void * EXPORT_FUNC(xmalloc) (grub_size_t size) WARN_UNUSED_RESULT;
+ void * EXPORT_FUNC(xrealloc) (void *ptr, grub_size_t size) WARN_UNUSED_RES=
+ULT;
+ char * EXPORT_FUNC(xstrdup) (const char *str) WARN_UNUSED_RESULT;
+-char * EXPORT_FUNC(xasprintf) (const char *fmt, ...) __attribute__ ((forma=
+t (printf, 1, 2))) WARN_UNUSED_RESULT;
++char * EXPORT_FUNC(xasprintf) (const char *fmt, ...) __attribute__ ((forma=
+t (__printf__, 1, 2))) WARN_UNUSED_RESULT;
+=20
+-void EXPORT_FUNC(grub_util_warn) (const char *fmt, ...) __attribute__ ((fo=
+rmat (printf, 1, 2)));
+-void EXPORT_FUNC(grub_util_info) (const char *fmt, ...) __attribute__ ((fo=
+rmat (printf, 1, 2)));
+-void EXPORT_FUNC(grub_util_error) (const char *fmt, ...) __attribute__ ((f=
+ormat (printf, 1, 2), noreturn));
++void EXPORT_FUNC(grub_util_warn) (const char *fmt, ...) __attribute__ ((fo=
+rmat (__printf__, 1, 2)));
++void EXPORT_FUNC(grub_util_info) (const char *fmt, ...) __attribute__ ((fo=
+rmat (__printf__, 1, 2)));
++void EXPORT_FUNC(grub_util_error) (const char *fmt, ...) __attribute__ ((f=
+ormat (__printf__, 1, 2), noreturn));
+=20
+ grub_uint64_t EXPORT_FUNC (grub_util_get_cpu_time_ms) (void);
+=20
+diff --git a/include/grub/err.h b/include/grub/err.h
+index 9896fcc..1590c68 100644
+--- a/include/grub/err.h
++++ b/include/grub/err.h
+@@ -91,6 +91,6 @@ int EXPORT_FUNC(grub_error_pop) (void);
+ void EXPORT_FUNC(grub_print_error) (void);
+ extern int EXPORT_VAR(grub_err_printed_errors);
+ int grub_err_printf (const char *fmt, ...)
+-     __attribute__ ((format (printf, 1, 2)));
++     __attribute__ ((format (__printf__, 1, 2)));
+=20
+ #endif /* ! GRUB_ERR_HEADER */
+diff --git a/util/import_gcry.py b/util/import_gcry.py
+index 63ebb90..a3a903e 100644
+--- a/util/import_gcry.py
++++ b/util/import_gcry.py
+@@ -534,6 +534,12 @@ for src in sorted (os.listdir (os.path.join (indir, "s=
+rc"))):
+         fw.close ()
+         continue
+=20
++    if src =3D=3D "g10lib.h":
++        fw.write (f.read ().replace ("(printf,f,a)", "(__printf__,f,a)").r=
+eplace ("(printf,f,a)", "(__printf__,f,a)"))
++        f.close ()
++        fw.close ()
++        continue
++
+     fw.write (f.read ())
+     f.close ()
+     fw.close ()
+--=20
+tg: (e0a8509..) u/mingw/attribute_printf (depends on: master)
+
+--Sig_/KhVTGD7W+iex1PMSfuK0+h2
+Content-Type: application/pgp-signature; name=signature.asc
+Content-Disposition: attachment; filename=signature.asc
 
 -----BEGIN PGP SIGNATURE-----
-Version: GnuPG v1
-Comment: Using GnuPG with Icedove - http://www.enigmail.net/
+Version: GnuPG v2.0.22 (GNU/Linux)
 
-iF4EAREKAAYFAlLayloACgkQmBXlbbo5nOsYRwD9HYPfCNHjiJo9UDRaobThqS/S
-lVpg7OVYvZHnhMuvwskA+QGv8MGi0KwT+eiGljIatkP1ZveYYE1Ze8mJstQCL9d0
-=xiMf
+iEYEARECAAYFAlLaz7AACgkQR6LMutpd94zg+QCbBeEYJ12eZWF05oJNiWCvtmU2
+E1UAn28WCsFqPlhmYv50IjGyrShbZ/g8
+=ULde
 -----END PGP SIGNATURE-----
 
---uB0I7tQlHWWmiv8kcF5rAua6nRLesKjAS--
+--Sig_/KhVTGD7W+iex1PMSfuK0+h2--
 
