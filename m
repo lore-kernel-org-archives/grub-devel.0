@@ -1,55 +1,55 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1W4bHX-00032b-8W
-	for mharc-grub-devel@gnu.org; Sat, 18 Jan 2014 14:10:11 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:50052)
+	id 1W4h7K-0001wX-VZ
+	for mharc-grub-devel@gnu.org; Sat, 18 Jan 2014 20:24:02 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:46138)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1W4bHN-0002xV-G1
-	for grub-devel@gnu.org; Sat, 18 Jan 2014 14:10:10 -0500
+	(envelope-from <phcoder@gmail.com>) id 1W4h7A-0001uf-Ih
+	for grub-devel@gnu.org; Sat, 18 Jan 2014 20:24:00 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1W4bHF-0001qL-1V
-	for grub-devel@gnu.org; Sat, 18 Jan 2014 14:10:01 -0500
-Received: from mail-lb0-x22e.google.com ([2a00:1450:4010:c04::22e]:65397)
+	(envelope-from <phcoder@gmail.com>) id 1W4h72-00085k-5g
+	for grub-devel@gnu.org; Sat, 18 Jan 2014 20:23:52 -0500
+Received: from mail-ea0-x22b.google.com ([2a00:1450:4013:c01::22b]:60977)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1W4bHE-0001qC-Pe
-	for grub-devel@gnu.org; Sat, 18 Jan 2014 14:09:52 -0500
-Received: by mail-lb0-f174.google.com with SMTP id l4so2278586lbv.19
-	for <grub-devel@gnu.org>; Sat, 18 Jan 2014 11:09:51 -0800 (PST)
+	(envelope-from <phcoder@gmail.com>) id 1W4h71-00085c-UN
+	for grub-devel@gnu.org; Sat, 18 Jan 2014 20:23:44 -0500
+Received: by mail-ea0-f171.google.com with SMTP id h10so2434142eak.30
+	for <grub-devel@gnu.org>; Sat, 18 Jan 2014 17:23:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=date:from:to:subject:message-id:in-reply-to:references:mime-version
-	:content-type; bh=sxUpYveShODSgs5zMKWy0lIWMxBnY5VzWFgzBsaFccY=;
-	b=A2SDq9wd71hDHlp9Vtgh3fK3u0iY1whqYQp7pKx5CU9ofBn7mpwrqP4NmDWMtd28Bu
-	R8ntfkrMvAQYTTIK0h2zgyvDJyeycTl3BVqWkfSGL2snmkl6Zc7i8FgxfsAJ5LaR3ogx
-	J0eFVFczPyfhvgxbmmZ4sNVQD087xY/O+rzqU4NpZ4KNZ/LNlgZc9qKNYjjrxwDnQTOX
-	WaA7CvCvhtuuxEYzvjJe6f22kTc+4u/mUxIwF9XOGuVcOHSI2i1ibS6cHwUv8yIUAcX9
-	GKA/3Lw1oULqEy0wqqea1NlfyPRc6CGCwd14WZIPTNe9cFGWCc8fElo8rUAtlW90H1eB
-	RmOw==
-X-Received: by 10.112.198.36 with SMTP id iz4mr5076089lbc.14.1390072191773;
-	Sat, 18 Jan 2014 11:09:51 -0800 (PST)
-Received: from opensuse.site (ppp91-76-163-241.pppoe.mtu-net.ru.
-	[91.76.163.241])
-	by mx.google.com with ESMTPSA id m3sm6071290lbp.13.2014.01.18.11.09.50
-	for <grub-devel@gnu.org> (version=SSLv3 cipher=RC4-SHA bits=128/128);
-	Sat, 18 Jan 2014 11:09:51 -0800 (PST)
-Date: Sat, 18 Jan 2014 23:09:50 +0400
-From: Andrey Borzenkov <arvidjaar@gmail.com>
-To: grub-devel@gnu.org
-Subject: Re: [PATCH v2] fix Mingw W64-32 cross compile failure due to printf
-	redefinition in libintl.h
-Message-ID: <20140118230950.7d285645@opensuse.site>
-In-Reply-To: <52DAD0F3.9010101@gmail.com>
-References: <1388253611-16848-1-git-send-email-arvidjaar@gmail.com>
-	<1390061390-14156-1-git-send-email-arvidjaar@gmail.com>
-	<52DAAAD5.5000807@gmail.com>
-	<20140118230208.044b1e22@opensuse.site>
-	<52DAD0F3.9010101@gmail.com>
-X-Mailer: Claws Mail 3.9.2 (GTK+ 2.24.22; x86_64-suse-linux-gnu)
-Mime-Version: 1.0
-Content-Type: multipart/signed; micalg=PGP-SHA1;
-	boundary="Sig_/1vZ2ri+UvGWJmz8If=54jZh";
-	protocol="application/pgp-signature"
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type;
+	bh=3KsyxfCnCSvy06rJWIC4YJyF/dZ0XK48tx+/XSfRU18=;
+	b=WBsCYVQU7jI/tSW7O1nfkBDQCqNNVeQU7TQTtcHV7Qm1b/1xL2OnPDHih5pxEU4pbB
+	qaPTVp4iJ+6rsJoO30RNJxT5/Tb+wYKS5/3w1+m7J/9ty+XnZFtpWQTxkSDZUBw/kv59
+	dkac4ZHdK+kkIKqsT+cQK4rDlmzwoxtx57ZKa81njKGWlU8SNByfE+Dgpkt6odR/ScfI
+	tHkwNPAUoi/JWMg5qayYg2SSOyEuetY+M7eer8B0vvl/L6AfRuu8512Efq5VPwbIsl06
+	f8UtIKmYeVAwT4PMDaIu2OvpPlOeoO+vz1I1LvNx7Rlqh5vXYomE+0eelP3WmEcsradr
+	Oi1g==
+X-Received: by 10.14.194.131 with SMTP id m3mr10391735een.2.1390094623005;
+	Sat, 18 Jan 2014 17:23:43 -0800 (PST)
+Received: from [192.168.1.16] (85-188.196-178.cust.bluewin.ch.
+	[178.196.188.85]) by mx.google.com with ESMTPSA id
+	l41sm39610778eep.17.2014.01.18.17.23.41 for <grub-devel@gnu.org>
+	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
+	Sat, 18 Jan 2014 17:23:42 -0800 (PST)
+Message-ID: <52DB291D.5050800@gmail.com>
+Date: Sun, 19 Jan 2014 02:23:41 +0100
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:24.0) Gecko/20100101 Icedove/24.2.0
+MIME-Version: 1.0
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: [PATCH] add GRUB_WINDOWS_DLLS to make windowsdir to allow shipping
+	runtime files
+References: <1390062368-17349-1-git-send-email-arvidjaar@gmail.com>
+In-Reply-To: <1390062368-17349-1-git-send-email-arvidjaar@gmail.com>
+X-Enigmail-Version: 1.6
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="cWQikwBQ3I805QMAx2M6oxIMp2srDKnsd"
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4010:c04::22e
+X-Received-From: 2a00:1450:4013:c01::22b
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -62,36 +62,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 18 Jan 2014 19:10:10 -0000
+X-List-Received-Date: Sun, 19 Jan 2014 01:24:01 -0000
 
---Sig_/1vZ2ri+UvGWJmz8If=54jZh
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+--cWQikwBQ3I805QMAx2M6oxIMp2srDKnsd
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-=D0=92 Sat, 18 Jan 2014 20:07:31 +0100
-Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com> =D0=BF=D0=B8=
-=D1=88=D0=B5=D1=82:
+On 18.01.2014 17:26, Andrey Borzenkov wrote:
+> export GRUB_EXTRA_DLLS=3D"/path/to/liblzma.dll /path/to/libintl.dll"
+> make
+> make windowszip
+Perhaps a better name to indicate that you could use it to add any extra
+files to zip. Perhaps GRUB_WINDOWS_EXTRA_DIST ?
 
-> On 18.01.2014 20:02, Andrey Borzenkov wrote:
-> > +        fw.write (f.read ().replace ("(printf,f,a)", "(__printf__,f,a)=
-").replace ("(printf,f,a)", "(__printf__,f,a)"))
-> Why replace twice?
->=20
 
-Somehow I though they had different number of arguments. Do not know
-why. Sorry.
-
---Sig_/1vZ2ri+UvGWJmz8If=54jZh
-Content-Type: application/pgp-signature; name=signature.asc
-Content-Disposition: attachment; filename=signature.asc
+--cWQikwBQ3I805QMAx2M6oxIMp2srDKnsd
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
-Version: GnuPG v2.0.22 (GNU/Linux)
+Version: GnuPG v1
+Comment: Using GnuPG with Icedove - http://www.enigmail.net/
 
-iEYEARECAAYFAlLa0X4ACgkQR6LMutpd94wOLwCgnkruFl3OzX9Y/NW2LnPFfW7L
-Jn0AoJK2CTIyqx+jaF4TZLEWQgJzhrsY
-=6jol
+iF4EAREKAAYFAlLbKR0ACgkQmBXlbbo5nOsHaAD+J1f1fFjzIwTlOF7/8gamYpzI
+gUHVa3CG2Kwyr7wkTGwBAK2+H/45NnyyOUge4imEDEvak3EQ0FphWVfEgo0waXkW
+=UQot
 -----END PGP SIGNATURE-----
 
---Sig_/1vZ2ri+UvGWJmz8If=54jZh--
+--cWQikwBQ3I805QMAx2M6oxIMp2srDKnsd--
 
