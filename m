@@ -1,55 +1,55 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1W5hdH-0004Mv-BR
-	for mharc-grub-devel@gnu.org; Tue, 21 Jan 2014 15:09:11 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:49916)
+	id 1W5kZD-0003Ys-8H
+	for mharc-grub-devel@gnu.org; Tue, 21 Jan 2014 18:17:11 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:35419)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <tilmann@bubecks.de>) id 1W5hdA-0004M1-IN
-	for grub-devel@gnu.org; Tue, 21 Jan 2014 15:09:09 -0500
+	(envelope-from <phcoder@gmail.com>) id 1W5kZ3-0003YO-83
+	for grub-devel@gnu.org; Tue, 21 Jan 2014 18:17:09 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <tilmann@bubecks.de>) id 1W5hd5-0006KZ-RA
-	for grub-devel@gnu.org; Tue, 21 Jan 2014 15:09:04 -0500
-Received: from mo6-p00-ob.smtp.rzone.de ([2a01:238:20a:202:5300::7]:51957)
+	(envelope-from <phcoder@gmail.com>) id 1W5kYu-0005FN-Rm
+	for grub-devel@gnu.org; Tue, 21 Jan 2014 18:17:01 -0500
+Received: from mail-ee0-x22a.google.com ([2a00:1450:4013:c00::22a]:41902)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <tilmann@bubecks.de>) id 1W5hd5-0006KQ-GX
-	for grub-devel@gnu.org; Tue, 21 Jan 2014 15:08:59 -0500
-DKIM-Signature: v=1; a=rsa-sha1; c=relaxed/relaxed; t=1390334937; l=2858;
-	s=domk; d=bubecks.de;
-	h=Content-Transfer-Encoding:Content-Type:In-Reply-To:References:
-	Subject:To:MIME-Version:From:Date:X-RZG-CLASS-ID:X-RZG-AUTH;
-	bh=M4GJWUaVf2/k65ovag4ndNWvmQI=;
-	b=a9lZI3muO5/FnRytWc6Lo8EiBAVjvgGIF6FgIwZZpSSAcOxm6Dn62KjCiNpAeR5EA5J
-	aJfhETNYlqqnjApSVA9yKWPYe2cMgU5rCEKPK4Ykg14o31p/L+nDcFJKwHvs1zlehcfz1
-	blnK2q+He62xGBsdQ15bpfTxz+6LQBPCORI=
-X-RZG-AUTH: :OGUIeEGmdd9LocaRWNUrTCqIQctGnGgg+eszxi8Zzh68aZhci43fYAKnuM5wedgMpA==
-X-RZG-CLASS-ID: mo00
-Received: from brain.bubecks.de (p5B2CEB7F.dip0.t-ipconnect.de [91.44.235.127])
-	by smtp.strato.de (RZmta 32.17 DYNA|AUTH)
-	with (TLSv1:DHE-RSA-AES256-SHA encrypted) ESMTPSA id I01fd8q0LJtfeoH ; 
-	Tue, 21 Jan 2014 20:55:41 +0100 (CET)
-Received: from [10.2.1.33] (fw.wid.reinform.de [10.2.1.254])
-	(using TLSv1 with cipher DHE-RSA-CAMELLIA256-SHA (256/256 bits))
-	(No client certificate requested)
-	by brain.bubecks.de (Postfix) with ESMTPSA id 75887884D7
-	for <grub-devel@gnu.org>; Tue, 21 Jan 2014 20:55:41 +0100 (CET)
-Message-ID: <52DED0BC.8060902@bubecks.de>
-Date: Tue, 21 Jan 2014 20:55:40 +0100
-From: "Dr. Tilmann Bubeck" <tilmann@bubecks.de>
-User-Agent: Mozilla/5.0 (X11; Linux i686;
-	rv:17.0) Gecko/20130110 Thunderbird/17.0.2
+	(envelope-from <phcoder@gmail.com>) id 1W5kYu-0005FH-KH
+	for grub-devel@gnu.org; Tue, 21 Jan 2014 18:16:52 -0500
+Received: by mail-ee0-f42.google.com with SMTP id e49so4459030eek.29
+	for <grub-devel@gnu.org>; Tue, 21 Jan 2014 15:16:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type;
+	bh=AUg8q2vFrd7jC68iYPczvv3fSALysNZs7zFYxj8m9bc=;
+	b=oflgvtYg8UY0U29LHQ3YgK2YCHPy7wHWrmr5LiGFigqMFRe/VtZQfwofbbz5vjbpNY
+	RfJBCc1MPLad4WcmaoWyQ7iWMx3VQEAy2Ubx7b4goRrvebA6VsDcSOkmCxAJkvoRT8MT
+	Jo2WGT+ODYX8I6xnTAqy90QEZjXkkLXahX3Xq7gzpUfkp/EbeCdE+cZ+QthfJF92Gfl8
+	QQblzMck4mOIoEnFoURl78thnu10nNurrd7FXk7K5RiCpBSr2EDESQ+GSKu65/7h+QBr
+	FZRpUe8KKrBZ7L32BeosnnMsNwrSdKCjUT/khO/luSNXCYLwzsqmAnuud0bbm59eSERx
+	pTDA==
+X-Received: by 10.14.198.195 with SMTP id v43mr21153335een.62.1390346211775;
+	Tue, 21 Jan 2014 15:16:51 -0800 (PST)
+Received: from [192.168.1.16] (85-188.196-178.cust.bluewin.ch.
+	[178.196.188.85]) by mx.google.com with ESMTPSA id
+	z49sm20038737eeo.10.2014.01.21.15.16.50 for <grub-devel@gnu.org>
+	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
+	Tue, 21 Jan 2014 15:16:50 -0800 (PST)
+Message-ID: <52DEFFDC.40607@gmail.com>
+Date: Wed, 22 Jan 2014 00:16:44 +0100
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:24.0) Gecko/20100101 Icedove/24.2.0
 MIME-Version: 1.0
-To: grub-devel@gnu.org
-Subject: Re: [PATCH] Improve ext2 driver to allow embedding of the boot loader
-	code.
-References: <1389301657-8236-1-git-send-email-tilmann@bubecks.de>	<52CF282C.4070408@gmail.com>
-	<52CFA5FF.7070200@bubecks.de>	<52DE2C79.2000507@gmail.com>	<CAA91j0V3rnjgAZFehAppeCS+9JjVvmZb3XRhA0b-foY3j-=hKw@mail.gmail.com>	<52DE30AD.9030301@gmail.com>
-	<CAA91j0WD4KKdUTEJbsi7JGaWqtduakeDuNMwt4gAm74AB6Ho9g@mail.gmail.com>
-	<52DE541E.2090600@gmail.com>
-In-Reply-To: <52DE541E.2090600@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: [PATCH] Improve DejaVuSans detection
+References: <1389528954-24812-1-git-send-email-arvidjaar@gmail.com>	<1390060691-9862-1-git-send-email-arvidjaar@gmail.com>	<52DE25E1.3030006@gmail.com>
+	<20140121201619.0b577a81@opensuse.site>
+In-Reply-To: <20140121201619.0b577a81@opensuse.site>
+X-Enigmail-Version: 1.6
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="8H9pHa0indhReKIjjEPWODhiM4lpFkA1I"
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a01:238:20a:202:5300::7
+X-Received-From: 2a00:1450:4013:c00::22a
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -62,75 +62,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 21 Jan 2014 20:09:09 -0000
+X-List-Received-Date: Tue, 21 Jan 2014 23:17:09 -0000
+
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+--8H9pHa0indhReKIjjEPWODhiM4lpFkA1I
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+On 21.01.2014 17:16, Andrey Borzenkov wrote:
+> Yes, I realized that. The problem is, unifont may be missing (user is
+> free to override it with GRUB_FONT)
+If user overrides our fonts and gets ugly display it's his fault. You
+can assume unifont availability.
 
 
-The allocated space is reused every time on grub-setup execution. It 
-does not change, as long as it is big enough. As Andrew said, by 
-allocating 10 MB in the first run, it will be big enough for the 
-foreseeable future (currently core.img on my system is 30k).
+--8H9pHa0indhReKIjjEPWODhiM4lpFkA1I
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
 
-After issuing the ioctl(EXT4_IOC_SWAP_BOOT) it is not a file anymore. It 
-is only a (reserved) inode with data blocks. There is no filename 
-associated in any directory. So user tools have no way to manipulate the 
-data.
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1
+Comment: Using GnuPG with Icedove - http://www.enigmail.net/
 
-fsck is aware of this and will not change anything or report any error.
+iF4EAREKAAYFAlLe/+IACgkQmBXlbbo5nOv36QD/WWiOnqoqm8eC/trOJmaldv2Z
+zN7zs41ss2AwLb7+qxcA/0lYdylg1E3z2mddRAB8R2YIR1ic+5DHz7/tTZSUlpLf
+=mNgs
+-----END PGP SIGNATURE-----
 
-I do not see, why we need another user space tool for the initial 
-allocation. The initial reservation and subsequent use of the data 
-blocks can be done by grub-setup very easy and is already part of the patch.
-
-
-Tilmann
-
-
-On 01/21/2014 12:03 PM, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
-> On 21.01.2014 09:41, Andrey Borzenkov wrote:
->> On Tue, Jan 21, 2014 at 12:32 PM, Vladimir 'φ-coder/phcoder'
->> Serbinenko <phcoder@gmail.com> wrote:
->>> On 21.01.2014 09:28, Andrey Borzenkov wrote:
->>>> On Tue, Jan 21, 2014 at 12:14 PM, Vladimir 'φ-coder/phcoder'
->>>> Serbinenko <phcoder@gmail.com> wrote:
->>>>> On 10.01.2014 08:49, Dr. Tilmann Bubeck wrote:
->>>>>>
->>>>>> The blocklist is fixed and stable and will never change.
->>>>> What guarantees that it won't change on grub-setup invocation? I'm under
->>>>> impression that it will change on every grub-setup invocation as file
->>>>> gets recreated.
->>>>>
->>>>
->>>> If I read code correctly, it checks current size and if new core.img
->>>> fits, space is reused. So we could effectively make it preallocate
->>>> reasonable size (or even unreasonable - I guess 10MB will be enough
->>>> for foreseeable future) the very first time it is done.
->>>>
->>> It still doesn't solve the problem that during operations file becomes a
->>> normal file and OS is allowed to rearrange the blocks as it sees fit.
->>
->> Would this be acceptable - use external utility to allocate
->> EXT2_BOOT_LOADER_INO space of sufficient size once (outside of grub at
->> all) and allow embedding into extX if this space exists? Do not mess
->> with with it in grub-setup itself?
->>
-> This presents a problem with sync'ing. After this space was reserved it
-> won't appear when using block functions until next sync'ing. This would
-> result in install failure on a new filesystem.
->> We could then speak with ext2 folks to add option to mke2fs/une2fs in
->> the long run it it does not exist yet.
->>
->> _______________________________________________
->> Grub-devel mailing list
->> Grub-devel@gnu.org
->> https://lists.gnu.org/mailman/listinfo/grub-devel
->>
->
->
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->
+--8H9pHa0indhReKIjjEPWODhiM4lpFkA1I--
 
