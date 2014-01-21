@@ -1,55 +1,43 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1W5kZD-0003Ys-8H
-	for mharc-grub-devel@gnu.org; Tue, 21 Jan 2014 18:17:11 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:35419)
+	id 1W5klh-00061W-0Z
+	for mharc-grub-devel@gnu.org; Tue, 21 Jan 2014 18:30:05 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:37563)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1W5kZ3-0003YO-83
-	for grub-devel@gnu.org; Tue, 21 Jan 2014 18:17:09 -0500
+	(envelope-from <cjwatson@ubuntu.com>) id 1W5kle-00060L-Iz
+	for grub-devel@gnu.org; Tue, 21 Jan 2014 18:30:03 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1W5kYu-0005FN-Rm
-	for grub-devel@gnu.org; Tue, 21 Jan 2014 18:17:01 -0500
-Received: from mail-ee0-x22a.google.com ([2a00:1450:4013:c00::22a]:41902)
-	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1W5kYu-0005FH-KH
-	for grub-devel@gnu.org; Tue, 21 Jan 2014 18:16:52 -0500
-Received: by mail-ee0-f42.google.com with SMTP id e49so4459030eek.29
-	for <grub-devel@gnu.org>; Tue, 21 Jan 2014 15:16:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type;
-	bh=AUg8q2vFrd7jC68iYPczvv3fSALysNZs7zFYxj8m9bc=;
-	b=oflgvtYg8UY0U29LHQ3YgK2YCHPy7wHWrmr5LiGFigqMFRe/VtZQfwofbbz5vjbpNY
-	RfJBCc1MPLad4WcmaoWyQ7iWMx3VQEAy2Ubx7b4goRrvebA6VsDcSOkmCxAJkvoRT8MT
-	Jo2WGT+ODYX8I6xnTAqy90QEZjXkkLXahX3Xq7gzpUfkp/EbeCdE+cZ+QthfJF92Gfl8
-	QQblzMck4mOIoEnFoURl78thnu10nNurrd7FXk7K5RiCpBSr2EDESQ+GSKu65/7h+QBr
-	FZRpUe8KKrBZ7L32BeosnnMsNwrSdKCjUT/khO/luSNXCYLwzsqmAnuud0bbm59eSERx
-	pTDA==
-X-Received: by 10.14.198.195 with SMTP id v43mr21153335een.62.1390346211775;
-	Tue, 21 Jan 2014 15:16:51 -0800 (PST)
-Received: from [192.168.1.16] (85-188.196-178.cust.bluewin.ch.
-	[178.196.188.85]) by mx.google.com with ESMTPSA id
-	z49sm20038737eeo.10.2014.01.21.15.16.50 for <grub-devel@gnu.org>
-	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Tue, 21 Jan 2014 15:16:50 -0800 (PST)
-Message-ID: <52DEFFDC.40607@gmail.com>
-Date: Wed, 22 Jan 2014 00:16:44 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:24.0) Gecko/20100101 Icedove/24.2.0
+	(envelope-from <cjwatson@ubuntu.com>) id 1W5kld-0000AH-Cc
+	for grub-devel@gnu.org; Tue, 21 Jan 2014 18:30:02 -0500
+Received: from v6.chiark.greenend.org.uk ([2001:ba8:1e3::]:38759
+	helo=chiark.greenend.org.uk) by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <cjwatson@ubuntu.com>) id 1W5kld-00009x-6K
+	for grub-devel@gnu.org; Tue, 21 Jan 2014 18:30:01 -0500
+Received: from [172.20.153.9] (helo=riva.pelham.vpn.ucam.org)
+	by chiark.greenend.org.uk (Debian Exim 4.72 #1) with esmtps
+	(return-path cjwatson@ubuntu.com) id 1W5klb-0007jx-Rx
+	for grub-devel@gnu.org; Tue, 21 Jan 2014 23:29:59 +0000
+Received: from ns1.pelham.vpn.ucam.org ([172.20.153.2] helo=riva.ucam.org)
+	by riva.pelham.vpn.ucam.org with esmtps
+	(TLS1.2:DHE_RSA_AES_128_CBC_SHA1:128) (Exim 4.80)
+	(envelope-from <cjwatson@ubuntu.com>) id 1W5klb-0006Qe-5Z
+	for grub-devel@gnu.org; Tue, 21 Jan 2014 23:29:59 +0000
+Date: Tue, 21 Jan 2014 23:29:58 +0000
+From: Colin Watson <cjwatson@ubuntu.com>
+To: grub-devel@gnu.org
+Subject: Re: [PATCH] Add linuxefi module
+Message-ID: <20140121232957.GA24596@riva.ucam.org>
+References: <1390260488-18091-1-git-send-email-lkundrak@v3.sk>
+	<20140121202447.66091674@opensuse.site>
+	<52DEA04F.6030002@gmail.com>
 MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH] Improve DejaVuSans detection
-References: <1389528954-24812-1-git-send-email-arvidjaar@gmail.com>	<1390060691-9862-1-git-send-email-arvidjaar@gmail.com>	<52DE25E1.3030006@gmail.com>
-	<20140121201619.0b577a81@opensuse.site>
-In-Reply-To: <20140121201619.0b577a81@opensuse.site>
-X-Enigmail-Version: 1.6
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="8H9pHa0indhReKIjjEPWODhiM4lpFkA1I"
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <52DEA04F.6030002@gmail.com>
+User-Agent: Mutt/1.5.21 (2010-09-15)
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4013:c00::22a
+X-Received-From: 2001:ba8:1e3::
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -62,33 +50,35 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 21 Jan 2014 23:17:09 -0000
+X-List-Received-Date: Tue, 21 Jan 2014 23:30:03 -0000
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---8H9pHa0indhReKIjjEPWODhiM4lpFkA1I
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+On Tue, Jan 21, 2014 at 05:29:03PM +0100, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
+> This part is from RH "Secureboot" patch. Few things are right about that
+> patch. Whatever signature verifications would need to be integrated with
+> signatures framework (I have some scratch in phcoder/file_types)
 
-On 21.01.2014 17:16, Andrey Borzenkov wrote:
-> Yes, I realized that. The problem is, unifont may be missing (user is
-> free to override it with GRUB_FONT)
-If user overrides our fonts and gets ugly display it's his fault. You
-can assume unifont availability.
+The RH SB patch is not ideal from a pure GRUB point of view.  But
+realistically, in order to actually be useful in the (unfortunate) SB
+ecosystem that exists today where Microsoft is the effective root of
+trust on most mass-market hardware, we need to have a non-GPLv3
+component that is what the firmware actually loads directly, it needs to
+be able to do signature checking in order to chain to GRUB, and it's
+unlikely to be helpful for the signature checking to be implemented in
+two places - so the scheme where GRUB calls out to shim seems to be an
+uncomfortable necessity there.
 
+I have no objection to there being some more native mechanism in GRUB
+that works when users take control of their own trust chain; that seems
+entirely consistent with the FSF's goals regarding UEFI.  But I'm having
+trouble seeing how we could make use of it effectively in order to
+bootstrap free operating systems on firmware that only has the Microsoft
+keys in place, which I think is just as important now as the ability to
+run GNU software on proprietary Unixes was back in the 1980s.
 
---8H9pHa0indhReKIjjEPWODhiM4lpFkA1I
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+(Unless, of course, you mean that there ought to be something integrated
+into GRUB's signatures framework that would let it optionally call out
+to shim; that would be an interesting possibility.)
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1
-Comment: Using GnuPG with Icedove - http://www.enigmail.net/
-
-iF4EAREKAAYFAlLe/+IACgkQmBXlbbo5nOv36QD/WWiOnqoqm8eC/trOJmaldv2Z
-zN7zs41ss2AwLb7+qxcA/0lYdylg1E3z2mddRAB8R2YIR1ic+5DHz7/tTZSUlpLf
-=mNgs
------END PGP SIGNATURE-----
-
---8H9pHa0indhReKIjjEPWODhiM4lpFkA1I--
+-- 
+Colin Watson                                       [cjwatson@ubuntu.com]
 
