@@ -1,56 +1,56 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1W5gWh-0005Vf-H3
-	for mharc-grub-devel@gnu.org; Tue, 21 Jan 2014 13:58:19 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:34266)
+	id 1W5grl-0007d6-BA
+	for mharc-grub-devel@gnu.org; Tue, 21 Jan 2014 14:20:05 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:38206)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <matthew.garrett@nebula.com>) id 1W5ei2-0002Vn-Mj
-	for grub-devel@gnu.org; Tue, 21 Jan 2014 12:01:59 -0500
+	(envelope-from <leif.lindholm@linaro.org>) id 1W5grc-0007XM-Ca
+	for grub-devel@gnu.org; Tue, 21 Jan 2014 14:20:03 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <matthew.garrett@nebula.com>) id 1W5ehx-00053G-Ry
-	for grub-devel@gnu.org; Tue, 21 Jan 2014 12:01:54 -0500
-Received: from mail-bl2lp0208.outbound.protection.outlook.com
-	([207.46.163.208]:4121
-	helo=na01-bl2-obe.outbound.protection.outlook.com)
+	(envelope-from <leif.lindholm@linaro.org>) id 1W5grU-0007L3-RP
+	for grub-devel@gnu.org; Tue, 21 Jan 2014 14:19:56 -0500
+Received: from mail-wi0-f181.google.com ([209.85.212.181]:64490)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <matthew.garrett@nebula.com>) id 1W5ehx-00052t-Mw
-	for grub-devel@gnu.org; Tue, 21 Jan 2014 12:01:49 -0500
-Received: from BN1PR05MB423.namprd05.prod.outlook.com (10.141.58.146) by
-	BN1PR05MB424.namprd05.prod.outlook.com (10.141.58.148) with Microsoft
-	SMTP Server (TLS) id 15.0.851.15; Tue, 21 Jan 2014 16:30:14 +0000
-Received: from BN1PR05MB423.namprd05.prod.outlook.com ([169.254.9.214]) by
-	BN1PR05MB423.namprd05.prod.outlook.com ([169.254.9.214]) with mapi id
-	15.00.0851.011; Tue, 21 Jan 2014 16:30:14 +0000
-From: Matthew Garrett <matthew.garrett@nebula.com>
-To: "arvidjaar@gmail.com" <arvidjaar@gmail.com>
+	(envelope-from <leif.lindholm@linaro.org>) id 1W5grU-0007Kz-LL
+	for grub-devel@gnu.org; Tue, 21 Jan 2014 14:19:48 -0500
+Received: by mail-wi0-f181.google.com with SMTP id hi8so4771575wib.14
+	for <grub-devel@gnu.org>; Tue, 21 Jan 2014 11:19:47 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20130820;
+	h=x-gm-message-state:date:from:to:cc:subject:message-id:references
+	:mime-version:content-type:content-disposition:in-reply-to
+	:user-agent;
+	bh=QU9doiabfi41OpIFNNo3ENESI+2mSNfKm/icpWhFSF4=;
+	b=a8fIIh+h/Z0rKKPUM2RLRlc4VJSX2TZ/XipqQC2ZcjBLv9XZ5Xoe8P4U/bUjv11nNS
+	KBD3XUS6T7iSpNrfrm1iWdzn6xy90v6wEzLJB2z3YL7ClF6jTCWAixv2uZks/esshiEU
+	T07xoGmW59+vFC2WwqpQXDlCQ6nAhUYpJPFQ7OsPdGAoDyWikLMygwAmtFNL8U78LkHQ
+	rJpfSJhPHnnq7QF8UNNDyicsv1PpJYNmM80p8I37QgYi5lznZ9lHQ5xVd52WbXOhgY7d
+	E+J7WZR6SHGjg1Bx7H9YP6FLJWsUspmx+6yB+nCquQkOyCwNlYENmDDMjOs7RYKpKQZF
+	Cz/g==
+X-Gm-Message-State: ALoCoQnBSAwQZl1shFfZMWTwY8wfrCx83c0rEWxgNJndtkjfRVeUkJ1mIOHm+yiPd96f01n/GR73
+X-Received: by 10.180.14.10 with SMTP id l10mr15867614wic.6.1390331986908;
+	Tue, 21 Jan 2014 11:19:46 -0800 (PST)
+Received: from bivouac.eciton.net (bivouac.eciton.net. [46.235.226.95])
+	by mx.google.com with ESMTPSA id jw4sm9556304wjc.20.2014.01.21.11.19.45
+	for <multiple recipients>
+	(version=TLSv1.2 cipher=RC4-SHA bits=128/128);
+	Tue, 21 Jan 2014 11:19:46 -0800 (PST)
+Date: Tue, 21 Jan 2014 19:20:30 +0000
+From: Leif Lindholm <leif.lindholm@linaro.org>
+To: The development of GNU GRUB <grub-devel@gnu.org>
 Subject: Re: [PATCH] Add linuxefi module
-Thread-Topic: [PATCH] Add linuxefi module
-Thread-Index: AQHPFjdR6ObpmKCRwkm4NKRFkixJGJqPXiqAgAABhAA=
-Date: Tue, 21 Jan 2014 16:30:13 +0000
-Message-ID: <1390321812.12332.2.camel@x230.lan>
+Message-ID: <20140121192030.GO30907@bivouac.eciton.net>
 References: <1390260488-18091-1-git-send-email-lkundrak@v3.sk>
 	<20140121202447.66091674@opensuse.site>
-In-Reply-To: <20140121202447.66091674@opensuse.site>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-x-originating-ip: [2001:470:1f07:1371:6267:20ff:fec3:2318]
-x-forefront-prvs: 0098BA6C6C
-x-forefront-antispam-report: SFV:NSPM;
-	SFS:(10009001)(6009001)(377424004)(51704005)(24454002)(189002)(199002)(74502001)(74662001)(80022001)(87266001)(56816005)(85306002)(87936001)(81816001)(90146001)(81542001)(85852003)(93516002)(31966008)(74706001)(83072002)(81342001)(86362001)(69226001)(2656002)(19580405001)(74366001)(54356001)(81686001)(47976001)(79102001)(51856001)(77096001)(80976001)(1411001)(19580395003)(83322001)(49866001)(46102001)(50986001)(4396001)(93136001)(47736001)(92566001)(54316002)(47446002)(33646001)(53806001)(65816001)(76786001)(56776001)(92726001)(77982001)(59766001)(76482001)(74876001)(63696002)(36756003)(76796001)(3826001);
-	DIR:OUT; SFP:1101; SCL:1; SRVR:BN1PR05MB424;
-	H:BN1PR05MB423.namprd05.prod.outlook.com;
-	CLIP:2001:470:1f07:1371:6267:20ff:fec3:2318; FPR:;
-	RD:InfoNoRecords; MX:1; A:1; LANG:en; 
-Content-Type: text/plain; charset="utf-8"
-Content-ID: <98F351A550B4DE4DB5413B3D5DEDC9ED@namprd05.prod.outlook.com>
-Content-Transfer-Encoding: base64
+	<1390321812.12332.2.camel@x230.lan>
 MIME-Version: 1.0
-X-OriginatorOrg: nebula.com
-X-detected-operating-system: by eggs.gnu.org: Windows 7 or 8
-X-Received-From: 207.46.163.208
-X-Mailman-Approved-At: Tue, 21 Jan 2014 13:58:16 -0500
-Cc: "grub-devel@gnu.org" <grub-devel@gnu.org>,
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <1390321812.12332.2.camel@x230.lan>
+User-Agent: Mutt/1.5.21 (2010-09-15)
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+	[fuzzy]
+X-Received-From: 209.85.212.181
+Cc: "arvidjaar@gmail.com" <arvidjaar@gmail.com>,
 	"lkundrak@v3.sk" <lkundrak@v3.sk>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
@@ -64,17 +64,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 21 Jan 2014 17:02:00 -0000
+X-List-Received-Date: Tue, 21 Jan 2014 19:20:03 -0000
 
-T24gVHVlLCAyMDE0LTAxLTIxIGF0IDIwOjI0ICswNDAwLCBBbmRyZXkgQm9yemVua292IHdyb3Rl
-Og0KPiDQkiBUdWUsIDIxIEphbiAyMDE0IDAwOjI4OjA4ICswMTAwDQo+IEx1Ym9taXIgUmludGVs
-IDxsa3VuZHJha0B2My5zaz4g0L/QuNGI0LXRgjoNCj4gDQo+ID4gIA0KPiA+ICBtb2R1bGUgPSB7
-DQo+ID4gKyAgbmFtZSA9IGxpbnV4ZWZpOw0KPiA+ICsgIGVmaSA9IGxvYWRlci9pMzg2L2VmaS9s
-aW51eC5jOw0KPiA+ICsgIGVmaSA9IGxpYi9jbWRsaW5lLmM7DQo+ID4gKyAgZW5hYmxlID0gaTM4
-Nl9lZmk7DQo+ID4gKyAgZW5hYmxlID0geDg2XzY0X2VmaTsNCj4gPiArfTsNCj4gPiArDQo+IA0K
-PiBJcyBpdCByZWxldmFudCBmb3IgYXJtNjQtZWZpPyANCg0KTm90IGF0IHRoZSBtb21lbnQgLSBp
-dCBzdGlsbCByZXF1aXJlcyBhcmNoaXRlY3R1cmUtc3BlY2lmaWMga25vd2xlZGdlIG9mDQp0aGUg
-Ym9vdCBwcm90b2NvbCwgYW5kIEkgZG9uJ3QgdGhpbmsgdGhhdCdzIHdlbGwtZGVmaW5lZCBmb3Ig
-YXJtNjQtZWZpDQp5ZXQuDQoNCi0tIA0KTWF0dGhldyBHYXJyZXR0IDxtYXR0aGV3LmdhcnJldHRA
-bmVidWxhLmNvbT4NCg==
+On Tue, Jan 21, 2014 at 04:30:13PM +0000, Matthew Garrett wrote:
+> > Is it relevant for arm64-efi? 
+> 
+> Not at the moment - it still requires architecture-specific knowledge of
+> the boot protocol, and I don't think that's well-defined for arm64-efi
+> yet.
+
+Depends which bit of the boot protocol you mean.
+The kernel interface is pretty well set.
+Where we go with regards to UEFI Secure Boot is an open question.
+
+I did have a look at turning the linuxefi patches into a generic
+variant with architecture-specific hooks where required, but:
+1) I still have hope of not needing the shim solution in the aarch64
+   ecosystem.
+2) I didn't have a gnu-efi port to build the shim with.
+
+/
+    Leif
 
