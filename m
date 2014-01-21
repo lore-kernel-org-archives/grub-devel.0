@@ -1,55 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1W5bmB-0004np-4i
-	for mharc-grub-devel@gnu.org; Tue, 21 Jan 2014 08:53:59 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:36802)
+	id 1W5dCG-0006t1-Me
+	for mharc-grub-devel@gnu.org; Tue, 21 Jan 2014 10:25:00 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:33004)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1W5bm1-0004mf-Dz
-	for grub-devel@gnu.org; Tue, 21 Jan 2014 08:53:58 -0500
+	(envelope-from <sevenbitstech@gmail.com>) id 1W5dCA-0006mD-Ey
+	for grub-devel@gnu.org; Tue, 21 Jan 2014 10:24:58 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1W5blt-0000LE-14
-	for grub-devel@gnu.org; Tue, 21 Jan 2014 08:53:49 -0500
-Received: from mail-ee0-x22b.google.com ([2a00:1450:4013:c00::22b]:41342)
+	(envelope-from <sevenbitstech@gmail.com>) id 1W5dC5-0004l6-B7
+	for grub-devel@gnu.org; Tue, 21 Jan 2014 10:24:54 -0500
+Received: from mail-qe0-x22c.google.com ([2607:f8b0:400d:c02::22c]:54857)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1W5bls-0000L8-Pw
-	for grub-devel@gnu.org; Tue, 21 Jan 2014 08:53:40 -0500
-Received: by mail-ee0-f43.google.com with SMTP id c41so4098117eek.30
-	for <grub-devel@gnu.org>; Tue, 21 Jan 2014 05:53:39 -0800 (PST)
+	(envelope-from <sevenbitstech@gmail.com>) id 1W5dC5-0004l0-3B
+	for grub-devel@gnu.org; Tue, 21 Jan 2014 10:24:49 -0500
+Received: by mail-qe0-f44.google.com with SMTP id 1so7823029qee.31
+	for <grub-devel@gnu.org>; Tue, 21 Jan 2014 07:24:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type;
-	bh=JsNJPTFu3SGRWN41PoRF0XJ6fMI+jiK4c8TBcNnudps=;
-	b=sjPsYJEWb9LEIa5RmZj5H4M2gvDN9IrttIKitPI/7Ym/wWSxrHHvX2UMPwGumfEzvK
-	V0QZhdQwTEcqn+9rSkgeuHfuLbfpBCmH1wrQOcyAJff/qHtDGnPb5xFiflh3UoPW79Vw
-	19F1/w5v8mjsaLviTQ2jflVy811AapiUmBFgUaRoBrhFE+rIKZz5CSLUxvSpZqvY1q8P
-	9Vz0S+Q90e2DsFXATGqzEJGgFeLUacRWg5ZaGqkmpXKRPirq4DvE7C/zKd9oU+e8P1uP
-	BW47Nmf+zoiuVNoFrklrPy4hJ2IZ59zuVURumAzMwhd2/F5dGtZ0wwlGUeZRlura3/1U
-	P/hg==
-X-Received: by 10.14.193.132 with SMTP id k4mr23473949een.55.1390312419883;
-	Tue, 21 Jan 2014 05:53:39 -0800 (PST)
-Received: from [192.168.42.236] (132-236.197-178.cust.bluewin.ch.
-	[178.197.236.132]) by mx.google.com with ESMTPSA id
-	z49sm15059270eeo.10.2014.01.21.05.53.38 for <grub-devel@gnu.org>
+	h=from:content-type:message-id:mime-version:subject:date:references
+	:to:in-reply-to;
+	bh=QvWKReNT6Q0l7MpTr74mNV/EtnImG3hntf1yR9CPyhg=;
+	b=hbJ/Rf8G9kFJbPElRS9VMUUuPFP2gEo0bt27ixc3ZccCkz5OSEIor9r/PYYhKfDcOh
+	+UhmNjAMSSQtslsqHG1g6/1GgJJuwv2z2oUGP5nQaoUNMaIHfybr1pxHbkUtEZkiZA/E
+	Rde4+K1zD+LEBvLUaS+DQfu0iEaZ2BGKzQMtrevFclk5QiBl+GFEOMqPStSi8mBAKK9M
+	bSYWV3E4tiT7JPEPe4RTegRYjQWNwA2hIycd+RkDpIT7fnDJM8ye7t0XYoNDkmH4Galu
+	ZwRTHYGD7uunpxGPT/GzPp0Qf+/CWyExvm5PJhfh2X/0A0vg+a0xEzuHHM/HpAXNQ4j5
+	ykfA==
+X-Received: by 10.224.26.143 with SMTP id e15mr37942749qac.3.1390317888657;
+	Tue, 21 Jan 2014 07:24:48 -0800 (PST)
+Received: from [10.0.0.14] (c-50-169-245-128.hsd1.nh.comcast.net.
+	[50.169.245.128])
+	by mx.google.com with ESMTPSA id z16sm7462843qab.3.2014.01.21.07.24.47
+	for <grub-devel@gnu.org>
 	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Tue, 21 Jan 2014 05:53:38 -0800 (PST)
-Message-ID: <52DE7BE0.8090702@gmail.com>
-Date: Tue, 21 Jan 2014 14:53:36 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:24.0) Gecko/20100101 Icedove/24.2.0
-MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
+	Tue, 21 Jan 2014 07:24:47 -0800 (PST)
+From: SevenBits <sevenbitstech@gmail.com>
+Content-Type: multipart/signed;
+	boundary="Apple-Mail=_67604BE5-BC71-4093-A2C2-58E81E24F5F0";
+	protocol="application/pgp-signature"; micalg=pgp-sha512
+Message-Id: <C0A879AD-B9CD-41EB-BE14-0C6B76A2FD30@gmail.com>
+Mime-Version: 1.0 (Mac OS X Mail 7.1 \(1827\))
 Subject: Re: [PATCH] Add linuxefi module
-References: <1390260488-18091-1-git-send-email-lkundrak@v3.sk>	<CAKCeAn_TnmttA=WZttFcpWgWprYK39YgEeRaRAHewm9p0FBg3g@mail.gmail.com>
+Date: Tue, 21 Jan 2014 10:24:46 -0500
+References: <1390260488-18091-1-git-send-email-lkundrak@v3.sk>
+	<CAKCeAn_TnmttA=WZttFcpWgWprYK39YgEeRaRAHewm9p0FBg3g@mail.gmail.com>
 	<20140121134357.GA11502@riva.ucam.org>
+To: The development of GNU GRUB <grub-devel@gnu.org>
 In-Reply-To: <20140121134357.GA11502@riva.ucam.org>
-X-Enigmail-Version: 1.6
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="SkgphFGF4ili7udoAJBxe0WHDdsAf4Cuj"
+X-Mailer: Apple Mail (2.1827)
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4013:c00::22b
+X-Received-From: 2607:f8b0:400d:c02::22c
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -62,40 +61,92 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 21 Jan 2014 13:53:58 -0000
+X-List-Received-Date: Tue, 21 Jan 2014 15:24:58 -0000
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---SkgphFGF4ili7udoAJBxe0WHDdsAf4Cuj
-Content-Type: text/plain; charset=UTF-8
+
+--Apple-Mail=_67604BE5-BC71-4093-A2C2-58E81E24F5F0
 Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain;
+	charset=windows-1252
 
-On 21.01.2014 14:43, Colin Watson wrote:
+On Jan 21, 2014, at 8:43 AM, Colin Watson <cjwatson@ubuntu.com> wrote:
+
+> On Mon, Jan 20, 2014 at 08:46:48PM -0500, SevenBits wrote:
+>> On Monday, January 20, 2014, Lubomir Rintel <lkundrak@v3.sk> wrote:
+>>> From: Matthew Garrett <matthew.garrett@nebula.com>
+>>>=20
+>>> This adds linuxefi module that provides a way to load Linux kernel
+>>> and RAM disk image via EFI services with linuxefi and initrdefi
+>>> commands, analogous to linux and initrd commands.
+>>=20
+>> Why? What's wrong with the standard linux and initrd commands? They =
+work
+>> just fine under UEFI.
+>=20
+> The background to this is that if conditions permit it's helpful to =
+hand
+> over to the kernel without calling ExitBootServices first, because it
+> allows the kernel to do more of its own quirks handling.  If shim is
+> present then it's used for signature verification first, since UEFI
+> Secure Boot forbids executing unsigned code before ExitBootServices;
+> although this patch is configured such that if shim is missing then no
+> signature check is performed (which is probably reasonable for
+> upstreaming).
+>=20
+> We're carrying this patch in Debian/Ubuntu too, although I had to
+> disable it on i386_efi - I think it failed tests there.  It's a while
+> since I checked, and that patch might be obsolete now.  I also have an
+> additional fairly trivial patch to add more debugging printfs to
+> linuxefi, which I could apply if this is accepted.
+>=20
 > I would be inclined to say that linuxefi should be essentially an
 > internal implementation detail, and that linux should forward to
-> linuxefi if appropriate.=20
-Current 32-bit protocol is very useful on platforms like coreboot.
-Removing its use in GRUB combined with Linux devs like hpa who are
-hostile to coreboot (and blocked introduction of 32-bit interface for
-years until bowing to EFI), I fear that 32-bit entry point might become
-unusable very quickly.
-Speaking of quirk handling, when I asked about mjg details he was very
-vague and details are important.
+> linuxefi if appropriate.  I was never a particular fan of Matthew's
+> approach of adding an entirely new set of commands for it, and we =
+don't
+> expose those in the configuration we generate in the Debian/Ubuntu
+> packaging.
+
+I would leave it separate, but I guess it doesn=92t really matter - let =
+the project managers decide, after all - but I know that I prefer the =
+ability to set my preferences one way or the other on issues like this =
+rather than have the programmers decide for me. If GRUB users, be it end =
+users or Linux distribution vendors, want to boot Linux in the way you =
+describe, then let them with your patch, but I see no reason to force =
+them to by making making it an =93implementation detail=94 when the =
+traditional approach works just fine on UEFI.
+
+>=20
+> --=20
+> Colin Watson                                       =
+[cjwatson@ubuntu.com]
+>=20
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
 
 
-
---SkgphFGF4ili7udoAJBxe0WHDdsAf4Cuj
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+--Apple-Mail=_67604BE5-BC71-4093-A2C2-58E81E24F5F0
+Content-Transfer-Encoding: 7bit
+Content-Disposition: attachment;
+	filename=signature.asc
+Content-Type: application/pgp-signature;
+	name=signature.asc
+Content-Description: Message signed with OpenPGP using GPGMail
 
 -----BEGIN PGP SIGNATURE-----
-Version: GnuPG v1
-Comment: Using GnuPG with Icedove - http://www.enigmail.net/
+Version: GnuPG/MacGPG2 v2.0.20 (Darwin)
+Comment: GPGTools - http://gpgtools.org
 
-iF4EAREKAAYFAlLee+AACgkQmBXlbbo5nOv/hQEAibYxGeIL4IyDk268CAiOj2Id
-heIJu4P24fgKzUZi+SYA/Alwv7r8757hBGjFDDCviaJsoLDyzEoPDL+Kw4EN4ybF
-=6PZg
+iQEcBAEBCgAGBQJS3pE/AAoJEFbRvtGxmFPE/EgH/Az0rC93E0mJU7eRoPIomSxw
+X4V/Jb/bPgG2gcxZYWgk3fV4+g9cRIoW3MLMqj+Ev2HL5e0DzvUfET7lc1Awizjq
+06xGNK4Kk5pILe/IbG/Xmow/RqZXyPabBstG3RcymgoiKbJ5kY4ARhZbbQqOeJp0
+B0glEa2Dnl/cTfkV2TOA1ATCCes78bPFLo5OWF5VVdVHDB5vuDKAL95AeJXu2dMR
+boQ03NHhsh5eGpLoujsQRE+IBoBXZd6PfoW5sEUc+5bC8NyYdd3CY/GGFF64MiKg
+v5VCJFHacsKUVK+2eahkTMLqmshAK3lvGSULDfNDT911H7IeuFNvScItPBdgsn8=
+=hO/G
 -----END PGP SIGNATURE-----
 
---SkgphFGF4ili7udoAJBxe0WHDdsAf4Cuj--
+--Apple-Mail=_67604BE5-BC71-4093-A2C2-58E81E24F5F0--
 
