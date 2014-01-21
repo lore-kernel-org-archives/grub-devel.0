@@ -1,47 +1,57 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1W5feq-0006n6-Gx
-	for mharc-grub-devel@gnu.org; Tue, 21 Jan 2014 13:02:40 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:47551)
+	id 1W5gWh-0005Vf-H3
+	for mharc-grub-devel@gnu.org; Tue, 21 Jan 2014 13:58:19 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:34266)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <lists@colorremedies.com>) id 1W5fei-0006m2-RQ
-	for grub-devel@gnu.org; Tue, 21 Jan 2014 13:02:38 -0500
+	(envelope-from <matthew.garrett@nebula.com>) id 1W5ei2-0002Vn-Mj
+	for grub-devel@gnu.org; Tue, 21 Jan 2014 12:01:59 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <lists@colorremedies.com>) id 1W5fec-0007YZ-Mc
-	for grub-devel@gnu.org; Tue, 21 Jan 2014 13:02:32 -0500
-Received: from [50.115.112.57] (port=41750 helo=slmp-550-94.slc.westdc.net)
+	(envelope-from <matthew.garrett@nebula.com>) id 1W5ehx-00053G-Ry
+	for grub-devel@gnu.org; Tue, 21 Jan 2014 12:01:54 -0500
+Received: from mail-bl2lp0208.outbound.protection.outlook.com
+	([207.46.163.208]:4121
+	helo=na01-bl2-obe.outbound.protection.outlook.com)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <lists@colorremedies.com>) id 1W5fec-0007VJ-Di
-	for grub-devel@gnu.org; Tue, 21 Jan 2014 13:02:26 -0500
-Received: from c-50-183-15-223.hsd1.co.comcast.net ([50.183.15.223]:63009
-	helo=[192.168.1.145])
-	by slmp-550-94.slc.westdc.net with esmtpsa (TLSv1:AES128-SHA:128)
-	(Exim 4.82) (envelope-from <lists@colorremedies.com>)
-	id 1W5feX-0009Fk-Hz
-	for grub-devel@gnu.org; Tue, 21 Jan 2014 11:02:22 -0700
-Content-Type: text/plain; charset=us-ascii
-Mime-Version: 1.0 (Mac OS X Mail 6.6 \(1510\))
-Subject: Re: [RFC] Allow separate boot block and core.img location?
-From: Chris Murphy <lists@colorremedies.com>
-In-Reply-To: <20140117120107.316960@gmx.com>
-Date: Tue, 21 Jan 2014 11:02:20 -0700
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <BA69B461-B885-425D-B596-7F84BD35883C@colorremedies.com>
-References: <20140117120107.316960@gmx.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-X-Mailer: Apple Mail (2.1510)
-X-AntiAbuse: This header was added to track abuse,
-	please include it with any abuse report
-X-AntiAbuse: Primary Hostname - slmp-550-94.slc.westdc.net
-X-AntiAbuse: Original Domain - gnu.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - colorremedies.com
-X-Get-Message-Sender-Via: slmp-550-94.slc.westdc.net: authenticated_id:
-	whatever@colorremedies.com
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6.x
-X-Received-From: 50.115.112.57
+	(envelope-from <matthew.garrett@nebula.com>) id 1W5ehx-00052t-Mw
+	for grub-devel@gnu.org; Tue, 21 Jan 2014 12:01:49 -0500
+Received: from BN1PR05MB423.namprd05.prod.outlook.com (10.141.58.146) by
+	BN1PR05MB424.namprd05.prod.outlook.com (10.141.58.148) with Microsoft
+	SMTP Server (TLS) id 15.0.851.15; Tue, 21 Jan 2014 16:30:14 +0000
+Received: from BN1PR05MB423.namprd05.prod.outlook.com ([169.254.9.214]) by
+	BN1PR05MB423.namprd05.prod.outlook.com ([169.254.9.214]) with mapi id
+	15.00.0851.011; Tue, 21 Jan 2014 16:30:14 +0000
+From: Matthew Garrett <matthew.garrett@nebula.com>
+To: "arvidjaar@gmail.com" <arvidjaar@gmail.com>
+Subject: Re: [PATCH] Add linuxefi module
+Thread-Topic: [PATCH] Add linuxefi module
+Thread-Index: AQHPFjdR6ObpmKCRwkm4NKRFkixJGJqPXiqAgAABhAA=
+Date: Tue, 21 Jan 2014 16:30:13 +0000
+Message-ID: <1390321812.12332.2.camel@x230.lan>
+References: <1390260488-18091-1-git-send-email-lkundrak@v3.sk>
+	<20140121202447.66091674@opensuse.site>
+In-Reply-To: <20140121202447.66091674@opensuse.site>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+x-originating-ip: [2001:470:1f07:1371:6267:20ff:fec3:2318]
+x-forefront-prvs: 0098BA6C6C
+x-forefront-antispam-report: SFV:NSPM;
+	SFS:(10009001)(6009001)(377424004)(51704005)(24454002)(189002)(199002)(74502001)(74662001)(80022001)(87266001)(56816005)(85306002)(87936001)(81816001)(90146001)(81542001)(85852003)(93516002)(31966008)(74706001)(83072002)(81342001)(86362001)(69226001)(2656002)(19580405001)(74366001)(54356001)(81686001)(47976001)(79102001)(51856001)(77096001)(80976001)(1411001)(19580395003)(83322001)(49866001)(46102001)(50986001)(4396001)(93136001)(47736001)(92566001)(54316002)(47446002)(33646001)(53806001)(65816001)(76786001)(56776001)(92726001)(77982001)(59766001)(76482001)(74876001)(63696002)(36756003)(76796001)(3826001);
+	DIR:OUT; SFP:1101; SCL:1; SRVR:BN1PR05MB424;
+	H:BN1PR05MB423.namprd05.prod.outlook.com;
+	CLIP:2001:470:1f07:1371:6267:20ff:fec3:2318; FPR:;
+	RD:InfoNoRecords; MX:1; A:1; LANG:en; 
+Content-Type: text/plain; charset="utf-8"
+Content-ID: <98F351A550B4DE4DB5413B3D5DEDC9ED@namprd05.prod.outlook.com>
+Content-Transfer-Encoding: base64
+MIME-Version: 1.0
+X-OriginatorOrg: nebula.com
+X-detected-operating-system: by eggs.gnu.org: Windows 7 or 8
+X-Received-From: 207.46.163.208
+X-Mailman-Approved-At: Tue, 21 Jan 2014 13:58:16 -0500
+Cc: "grub-devel@gnu.org" <grub-devel@gnu.org>,
+	"lkundrak@v3.sk" <lkundrak@v3.sk>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -54,59 +64,17 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 21 Jan 2014 18:02:39 -0000
+X-List-Received-Date: Tue, 21 Jan 2014 17:02:00 -0000
 
-
-On Jan 17, 2014, at 5:01 AM, joe faith <dzrdmwjx@gmx.com> wrote:
-
-> =20
->>=20
->> ----- Original Message -----
->> From: Chris Murphy
->> Sent: 01/16/14 11:55 PM
->> To: The development of GNU GRUB
->> Subject: Re: [RFC] Allow separate boot block and core.img location?
->> =20
->> I must be having a problem counting:
->> =20
->> 1. GRUB
->> 2. unencrypted "boot" for Windows/Truecrypt
->> 3. Truecrypt encrypted "primary" for Windows
->> 4. extended
->> =20
->> =20
->> Chris Murphy
-> =20
-> Everyone else may not necessaily have the same requirements as you.
-
-No I'm suggesting fairness, that GRUB get its own partition for those =
-layouts that can support it.=20
-
-
-> Some of us might want to have a separate partition for data or even =
-additional OSs.
-
-Nothing I said is incompatible with partition lunacy.
-
-> Also, I think I mentioned earlier that TrueCrypt FDE doesn't allow =
-extended/logical partitions (with XP).
-> =20
-> How about:
-> 1. Unencrypted boot
-> 2. Windows XP (truecrypt)
-> 3. Windows 7 (truecrypt)
-> 4. Linux root
-
-Adding Windows 7 is changing the goal posts. The context was one linux =
-and one Windows with TrueCrypt. So please explain how GRUB can't or =
-shouldn't have its own partition. And also if you can, clarify that =
-TrueCrypt really writes important metadata to the unallocated space in =
-the MBR gap - because that seems like a really ill conceived design.
-
-Also, linux root does not require a primary partition. If you're using =
-GRUB it can even find /boot on something exotic like an XFS formatted =
-LVM2 LV.
-
-
-Chris Murphy=
+T24gVHVlLCAyMDE0LTAxLTIxIGF0IDIwOjI0ICswNDAwLCBBbmRyZXkgQm9yemVua292IHdyb3Rl
+Og0KPiDQkiBUdWUsIDIxIEphbiAyMDE0IDAwOjI4OjA4ICswMTAwDQo+IEx1Ym9taXIgUmludGVs
+IDxsa3VuZHJha0B2My5zaz4g0L/QuNGI0LXRgjoNCj4gDQo+ID4gIA0KPiA+ICBtb2R1bGUgPSB7
+DQo+ID4gKyAgbmFtZSA9IGxpbnV4ZWZpOw0KPiA+ICsgIGVmaSA9IGxvYWRlci9pMzg2L2VmaS9s
+aW51eC5jOw0KPiA+ICsgIGVmaSA9IGxpYi9jbWRsaW5lLmM7DQo+ID4gKyAgZW5hYmxlID0gaTM4
+Nl9lZmk7DQo+ID4gKyAgZW5hYmxlID0geDg2XzY0X2VmaTsNCj4gPiArfTsNCj4gPiArDQo+IA0K
+PiBJcyBpdCByZWxldmFudCBmb3IgYXJtNjQtZWZpPyANCg0KTm90IGF0IHRoZSBtb21lbnQgLSBp
+dCBzdGlsbCByZXF1aXJlcyBhcmNoaXRlY3R1cmUtc3BlY2lmaWMga25vd2xlZGdlIG9mDQp0aGUg
+Ym9vdCBwcm90b2NvbCwgYW5kIEkgZG9uJ3QgdGhpbmsgdGhhdCdzIHdlbGwtZGVmaW5lZCBmb3Ig
+YXJtNjQtZWZpDQp5ZXQuDQoNCi0tIA0KTWF0dGhldyBHYXJyZXR0IDxtYXR0aGV3LmdhcnJldHRA
+bmVidWxhLmNvbT4NCg==
 
