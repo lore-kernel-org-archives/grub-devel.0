@@ -1,55 +1,56 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1W5WUd-0000Ef-M3
-	for mharc-grub-devel@gnu.org; Tue, 21 Jan 2014 03:15:31 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:35679)
+	id 1W5WUe-0000F9-2A
+	for mharc-grub-devel@gnu.org; Tue, 21 Jan 2014 03:15:32 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:35693)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1W5WUT-0008WL-Es
+	(envelope-from <phcoder@gmail.com>) id 1W5WUW-000092-Km
 	for grub-devel@gnu.org; Tue, 21 Jan 2014 03:15:30 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1W5WUK-0006yD-AC
-	for grub-devel@gnu.org; Tue, 21 Jan 2014 03:15:21 -0500
-Received: from mail-ea0-x22c.google.com ([2a00:1450:4013:c01::22c]:55279)
+	(envelope-from <phcoder@gmail.com>) id 1W5WUQ-0006zY-Rx
+	for grub-devel@gnu.org; Tue, 21 Jan 2014 03:15:24 -0500
+Received: from mail-ea0-x235.google.com ([2a00:1450:4013:c01::235]:49794)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1W5WUJ-0006xz-Sy
-	for grub-devel@gnu.org; Tue, 21 Jan 2014 03:15:12 -0500
-Received: by mail-ea0-f172.google.com with SMTP id g15so2987596eak.17
-	for <grub-devel@gnu.org>; Tue, 21 Jan 2014 00:15:11 -0800 (PST)
+	(envelope-from <phcoder@gmail.com>) id 1W5WUQ-0006zS-L7
+	for grub-devel@gnu.org; Tue, 21 Jan 2014 03:15:18 -0500
+Received: by mail-ea0-f181.google.com with SMTP id m10so3594306eaj.12
+	for <grub-devel@gnu.org>; Tue, 21 Jan 2014 00:15:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=message-id:date:from:user-agent:mime-version:to:subject:references
 	:in-reply-to:content-type;
-	bh=wjfqIa/cF8iD+zYU97PtnxcvcPm3IOvq3sdiSGntIUk=;
-	b=STE1Q1Uij6LKS4C0dde9aZ8iTv4bGx5SftFWgvcn30TZYLz2BQylSrfIonQS1VxOej
-	tT2AhCV5ZqlARpMhRr9osIeKamzYVufcp7CQFAicR3n1lWz597GPyzR7EZQn12xVwjXE
-	21nxWf+HFj9fANER5CLolxhvieYVSneVT7akmMBg4eUJdCiP9o4axGm9w+bL6oynhpLj
-	r5N45c3G66AKGTO9VrExH2feXeLmY1PK834d86BLaRWQjFx+/njFpotGq+IzpU+KmXap
-	JSBuuyVC9mp0eY3FTcZx6GYfVJ0GzHbnFR2Wn9DbPmUQMb5f0rWxbssDSKrjjUtLQ0vc
-	WxYw==
-X-Received: by 10.14.87.195 with SMTP id y43mr22026192eee.32.1390292111197;
-	Tue, 21 Jan 2014 00:15:11 -0800 (PST)
+	bh=Wabh8SVlY8ahQMpfvnT6xpePbDD0jV7rJVigwSiL6Dk=;
+	b=CeLTZh+xigiyUWSFkUlLq7GXJJvtJFBh/EZ5tDiWaGxat17JnccQw3N/T5DS2JwoD/
+	GWlVIc6sTCoqZsi+kaS9Ffa6py4EW9EVmLeG5fxzD+tapM84tp9RAmj4pnozDbvWszIt
+	Ti3hPqo1VV30ksbDCSKtCjz4yQL9RUuoNZgeD9ZmpdZeNCn6063dNHAJ1MT/pm29Ilg1
+	AsV382PQBees2ygf6vLxEUVEGP9KbpgVQlKGTeF7baujxqJWJnBfivnwMwH9ODcy+TCs
+	xRVsbGK0zNa/hqN310kigpZEnvobg3muRzXZVD/Ijy1HoeSmDXwJOYoWytmyK8uM9YzG
+	ePOw==
+X-Received: by 10.15.55.193 with SMTP id v41mr73269eew.80.1390292117982;
+	Tue, 21 Jan 2014 00:15:17 -0800 (PST)
 Received: from [192.168.42.236] (83-224.197-178.cust.bluewin.ch.
-	[178.197.224.83])
-	by mx.google.com with ESMTPSA id n7sm11954436eef.5.2014.01.21.00.15.09
-	for <grub-devel@gnu.org>
+	[178.197.224.83]) by mx.google.com with ESMTPSA id
+	o13sm11928433eex.19.2014.01.21.00.15.14 for <grub-devel@gnu.org>
 	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Tue, 21 Jan 2014 00:15:10 -0800 (PST)
-Message-ID: <52DE2084.6090405@gmail.com>
-Date: Tue, 21 Jan 2014 08:23:48 +0100
+	Tue, 21 Jan 2014 00:15:17 -0800 (PST)
+Message-ID: <52DE210C.1080407@gmail.com>
+Date: Tue, 21 Jan 2014 08:26:04 +0100
 From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
 	<phcoder@gmail.com>
 User-Agent: Mozilla/5.0 (X11; Linux x86_64;
 	rv:24.0) Gecko/20100101 Icedove/24.2.0
 MIME-Version: 1.0
-To: grub-devel@gnu.org
-Subject: Re: [PATCH] increase network try interval gradually
-References: <20140120192907.GA18265@beren.lan>
-In-Reply-To: <20140120192907.GA18265@beren.lan>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: [PATCH] add GRUB_WINDOWS_DLLS to make windowsdir to allow shipping
+	runtime files
+References: <1390062368-17349-1-git-send-email-arvidjaar@gmail.com>	<52DB291D.5050800@gmail.com>
+	<20140119081509.1db69b7c@opensuse.site>
+In-Reply-To: <20140119081509.1db69b7c@opensuse.site>
 X-Enigmail-Version: 1.6
 Content-Type: multipart/signed; micalg=pgp-sha512;
 	protocol="application/pgp-signature";
-	boundary="W7tT0ugTihOiQsKfo19K3vUTSAuMxHemd"
+	boundary="VGnx0fKAlGaD4ibAx9mVEf2HNe8h743nV"
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4013:c01::22c
+X-Received-From: 2a00:1450:4013:c01::235
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -65,110 +66,41 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 X-List-Received-Date: Tue, 21 Jan 2014 08:15:30 -0000
 
 This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---W7tT0ugTihOiQsKfo19K3vUTSAuMxHemd
+--VGnx0fKAlGaD4ibAx9mVEf2HNe8h743nV
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-Go ahead for trunk.
-On 20.01.2014 20:29, Paulo Flabiano Smorigo wrote:
-> Hi all,
+On 19.01.2014 05:15, Andrey Borzenkov wrote:
+> =D0=92 Sun, 19 Jan 2014 02:23:41 +0100
+> Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com> =D0=BF=D0=
+=B8=D1=88=D0=B5=D1=82:
 >=20
-> This patch changes GRUB net interval gradually over time to avoid timeo=
-ut
-> problems. I'm currently doing tests in a network with heavy traffic. In=
- this
-> network GRUB fails with the original timeout value.
+>> On 18.01.2014 17:26, Andrey Borzenkov wrote:
+>>> export GRUB_EXTRA_DLLS=3D"/path/to/liblzma.dll /path/to/libintl.dll"
+>>> make
+>>> make windowszip
+>> Perhaps a better name to indicate that you could use it to add any ext=
+ra
+>> files to zip. Perhaps GRUB_WINDOWS_EXTRA_DIST ?
+>>
 >=20
-> ---
->  grub-core/net/arp.c   | 3 ++-
->  grub-core/net/icmp6.c | 3 ++-
->  grub-core/net/net.c   | 5 +++--
->  grub-core/net/tftp.c  | 3 ++-
->  include/grub/net.h    | 1 +
->  5 files changed, 10 insertions(+), 5 deletions(-)
+> I thought about it, but was not sure - *DIST would imply arbitrary
+> file location inside archive and that becomes far too complicated.
+I don't think that just fixing target would be of any issue.
+> But I
+> do not have strong preference.
 >=20
-> diff --git a/grub-core/net/arp.c b/grub-core/net/arp.c
-> index 3076b18..248bd4b 100644
-> --- a/grub-core/net/arp.c
-> +++ b/grub-core/net/arp.c
-> @@ -110,7 +110,8 @@ grub_net_arp_send_request (struct grub_net_network_=
-level_interface *inf,
->  	return GRUB_ERR_NONE;
->        pending_req =3D proto_addr->ipv4;
->        have_pending =3D 0;
-> -      grub_net_poll_cards (GRUB_NET_INTERVAL, &have_pending);
-> +      grub_net_poll_cards (GRUB_NET_INTERVAL + (i * GRUB_NET_INTERVAL_=
-ADDITION),
-> +                           &have_pending);
->        if (grub_net_link_layer_resolve_check (inf, proto_addr))
->  	return GRUB_ERR_NONE;
->        nb.data =3D nbd;
-> diff --git a/grub-core/net/icmp6.c b/grub-core/net/icmp6.c
-> index 2741e6f..bbc9020 100644
-> --- a/grub-core/net/icmp6.c
-> +++ b/grub-core/net/icmp6.c
-> @@ -518,7 +518,8 @@ grub_net_icmp6_send_request (struct grub_net_networ=
-k_level_interface *inf,
->      {
->        if (grub_net_link_layer_resolve_check (inf, proto_addr))
->  	break;
-> -      grub_net_poll_cards (GRUB_NET_INTERVAL, 0);
-> +      grub_net_poll_cards (GRUB_NET_INTERVAL + (i * GRUB_NET_INTERVAL_=
-ADDITION),
-> +                           0);
->        if (grub_net_link_layer_resolve_check (inf, proto_addr))
->  	break;
->        nb->data =3D nbd;
-> diff --git a/grub-core/net/net.c b/grub-core/net/net.c
-> index 8f9d183..683ab28 100644
-> --- a/grub-core/net/net.c
-> +++ b/grub-core/net/net.c
-> @@ -1596,8 +1596,9 @@ grub_net_fs_read_real (grub_file_t file, char *bu=
-f, grub_size_t len)
->        if (!net->eof)
->  	{
->  	  try++;
-> -	  grub_net_poll_cards (GRUB_NET_INTERVAL, &net->stall);
-> -	}
-> +	  grub_net_poll_cards (GRUB_NET_INTERVAL +
-> +                               (try * GRUB_NET_INTERVAL_ADDITION), &ne=
-t->stall);
-> +        }
->        else
->  	return total;
->      }
-> diff --git a/grub-core/net/tftp.c b/grub-core/net/tftp.c
-> index 9c489f1..5173614 100644
-> --- a/grub-core/net/tftp.c
-> +++ b/grub-core/net/tftp.c
-> @@ -398,7 +398,8 @@ tftp_open (struct grub_file *file, const char *file=
-name)
->  	  destroy_pq (data);
->  	  return err;
->  	}
-> -      grub_net_poll_cards (GRUB_NET_INTERVAL, &data->have_oack);
-> +      grub_net_poll_cards (GRUB_NET_INTERVAL + (i * GRUB_NET_INTERVAL_=
-ADDITION),
-> +                           &data->have_oack);
->        if (data->have_oack)
->  	break;
->      }
-> diff --git a/include/grub/net.h b/include/grub/net.h
-> index 843f74f..538baa3 100644
-> --- a/include/grub/net.h
-> +++ b/include/grub/net.h
-> @@ -536,5 +536,6 @@ extern char *grub_net_default_server;
-> =20
->  #define GRUB_NET_TRIES 40
->  #define GRUB_NET_INTERVAL 400
-> +#define GRUB_NET_INTERVAL_ADDITION 20
-> =20
->  #endif /* ! GRUB_NET_HEADER */
+>=20
+>=20
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
 >=20
 
 
 
---W7tT0ugTihOiQsKfo19K3vUTSAuMxHemd
+--VGnx0fKAlGaD4ibAx9mVEf2HNe8h743nV
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="signature.asc"
@@ -177,10 +109,10 @@ Content-Disposition: attachment; filename="signature.asc"
 Version: GnuPG v1
 Comment: Using GnuPG with Icedove - http://www.enigmail.net/
 
-iF4EAREKAAYFAlLeIIQACgkQmBXlbbo5nOvi5QD+P04KXflSu74gKaklFhiL2mCP
-KpTpp/S9WOH51uYXwT8BAITLHkN56LFrD2XhwBH3lTKslZoM6k5yTCLp+Xvh8mez
-=KXx7
+iF4EAREKAAYFAlLeIQwACgkQmBXlbbo5nOs3+gD8C00Nxd/LWLn/NzjvjXGcvyKQ
+nc04fBDOqwn9/LyvGpkA/2ZTO4GvZ8kFmxH8WQXWlUUUvHUqPbA3zg9iIm4jw7E6
+=THRq
 -----END PGP SIGNATURE-----
 
---W7tT0ugTihOiQsKfo19K3vUTSAuMxHemd--
+--VGnx0fKAlGaD4ibAx9mVEf2HNe8h743nV--
 
