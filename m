@@ -1,56 +1,51 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1W75W5-0007MJ-JR
-	for mharc-grub-devel@gnu.org; Sat, 25 Jan 2014 10:51:29 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:40595)
+	id 1W765k-0007fS-PJ
+	for mharc-grub-devel@gnu.org; Sat, 25 Jan 2014 11:28:20 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:45441)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1W75Vw-0007L6-PY
-	for grub-devel@gnu.org; Sat, 25 Jan 2014 10:51:27 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1W765b-0007fF-8Q
+	for grub-devel@gnu.org; Sat, 25 Jan 2014 11:28:19 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1W75Vq-000594-7S
-	for grub-devel@gnu.org; Sat, 25 Jan 2014 10:51:20 -0500
-Received: from mail-la0-x22b.google.com ([2a00:1450:4010:c03::22b]:54885)
+	(envelope-from <arvidjaar@gmail.com>) id 1W765S-0007R1-R7
+	for grub-devel@gnu.org; Sat, 25 Jan 2014 11:28:11 -0500
+Received: from mail-la0-x22a.google.com ([2a00:1450:4010:c03::22a]:63789)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1W75Vp-00058x-Q0
-	for grub-devel@gnu.org; Sat, 25 Jan 2014 10:51:14 -0500
-Received: by mail-la0-f43.google.com with SMTP id pv20so3448412lab.30
-	for <grub-devel@gnu.org>; Sat, 25 Jan 2014 07:51:11 -0800 (PST)
+	(envelope-from <arvidjaar@gmail.com>) id 1W765S-0007Qv-Ie
+	for grub-devel@gnu.org; Sat, 25 Jan 2014 11:28:02 -0500
+Received: by mail-la0-f42.google.com with SMTP id hr13so3459210lab.1
+	for <grub-devel@gnu.org>; Sat, 25 Jan 2014 08:28:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=date:from:to:subject:message-id:in-reply-to:references:mime-version
-	:content-type; bh=u+JviFXqaQWXnzEzDHHmTm3dQlzA63TWVQwivoRhBAY=;
-	b=VFbjF5P/6oDQnaugSfMdXQW9HLK8wSQZDremxnumAJdCd2jlwgeKPekngIrGUpMxS1
-	4WR7GKGWMfotSLKkQLSonmm3LnQaQuJmX1cIZ3Tm2xJIfxU5l+Uel3H93GNagYei5W0g
-	NVGU5mBMGEhqN+Ua3DeQ1tCysxlBUfEkV6OKfJ95xXiAVvVEeRWeMUSBPD3r6TVsOzD9
-	FCiAP+RLAUYEGwtlhfqJKQLZBx7cWYwAnpa2iS9BqJF5bYm9yu4aD+t8gE7PADe1Q3MK
-	NBvZKE+/h+Wq9WCOc2IkMoCDXoPM7xuMvnkehTJGp5Dv0/at+bw7kKin/9BfdUM4gOIZ
-	uwmw==
-X-Received: by 10.152.87.142 with SMTP id ay14mr12268078lab.7.1390665071356;
-	Sat, 25 Jan 2014 07:51:11 -0800 (PST)
+	:content-type; bh=tFJ5Cw8E5W79vxuzieArBCWxeHCAsDROofzWJr85lLE=;
+	b=MiWbeAqbu/bBCz9hO09tLo6J+Kmz+P8nLWfzBtyS1nyKFJ2rV04MXrrYGIOCg3zbAB
+	gK1ldk5Z2IqVhglSBNETK544GS2UpurXwLyjAldom1F6PWmkc90xgzILUaS9GvOQJM3p
+	UWxhdcMailefY4xevnuucVtEy8Um/OPJpcgh8Z8QesIis1mV+CsevH0SlWfnMPJfbST6
+	5qrIDdL2ySZ1Di7BdUGfkNkZBPlCrsVo7klYkTfl7vfgvukE0NNkefu11i4Xn9RCHPPR
+	yn9OYjG5NQQaCXnKprzKfBMPqxyUK9pWOUDLawZ1gx9ZhRb2i2uMk1/DCM/BzMVwyHbF
+	HSaA==
+X-Received: by 10.152.234.139 with SMTP id ue11mr5578379lac.26.1390667281103; 
+	Sat, 25 Jan 2014 08:28:01 -0800 (PST)
 Received: from opensuse.site (ppp91-76-154-95.pppoe.mtu-net.ru. [91.76.154.95])
-	by mx.google.com with ESMTPSA id np10sm5203772lbb.7.2014.01.25.07.51.10
+	by mx.google.com with ESMTPSA id mx3sm5279776lbc.14.2014.01.25.08.28.00
 	for <grub-devel@gnu.org> (version=SSLv3 cipher=RC4-SHA bits=128/128);
-	Sat, 25 Jan 2014 07:51:10 -0800 (PST)
-Date: Sat, 25 Jan 2014 19:51:09 +0400
+	Sat, 25 Jan 2014 08:28:00 -0800 (PST)
+Date: Sat, 25 Jan 2014 20:27:59 +0400
 From: Andrey Borzenkov <arvidjaar@gmail.com>
 To: grub-devel@gnu.org
-Subject: Re: [PATCH v2] fix Mingw W64-32 cross compile failure due to printf
-	redefinition in libintl.h
-Message-ID: <20140125195109.69118cbd@opensuse.site>
-In-Reply-To: <52E2CE49.9000105@gmail.com>
-References: <1388253611-16848-1-git-send-email-arvidjaar@gmail.com>
-	<1390061390-14156-1-git-send-email-arvidjaar@gmail.com>
-	<52DAAAD5.5000807@gmail.com>
-	<20140118230208.044b1e22@opensuse.site>
-	<52DAD0F3.9010101@gmail.com>
-	<20140118230950.7d285645@opensuse.site>
-	<52E2CE49.9000105@gmail.com>
+Subject: Re: grub-shell: Pass -no-pad to xorriso when building floppy images
+Message-ID: <20140125202759.2d950b2d@opensuse.site>
+In-Reply-To: <52DFDFDA.7030703@gmail.com>
+References: <20140116124937.GP5883@riva.ucam.org>
+	<701645057540198427@scdbackup.webframe.org>
+	<20140116145347.GA28616@riva.ucam.org> <52DFDFDA.7030703@gmail.com>
 X-Mailer: Claws Mail 3.9.2 (GTK+ 2.24.22; x86_64-suse-linux-gnu)
 Mime-Version: 1.0
 Content-Type: multipart/signed; micalg=PGP-SHA1;
-	boundary="Sig_/P3W+F4Des4ci+.v7EtAMaCO";
+	boundary="Sig_/p7.s_Dw5WbL_yLIcCXo5P/H";
 	protocol="application/pgp-signature"
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4010:c03::22b
+X-Received-From: 2a00:1450:4010:c03::22a
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -63,150 +58,60 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 25 Jan 2014 15:51:27 -0000
+X-List-Received-Date: Sat, 25 Jan 2014 16:28:19 -0000
 
---Sig_/P3W+F4Des4ci+.v7EtAMaCO
+--Sig_/p7.s_Dw5WbL_yLIcCXo5P/H
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-=D0=92 Fri, 24 Jan 2014 21:34:17 +0100
+=D0=92 Wed, 22 Jan 2014 16:12:26 +0100
 Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com> =D0=BF=D0=B8=
 =D1=88=D0=B5=D1=82:
 
-> On 18.01.2014 20:09, Andrey Borzenkov wrote:
-> > =D0=92 Sat, 18 Jan 2014 20:07:31 +0100
-> > Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com> =D0=BF=
-=D0=B8=D1=88=D0=B5=D1=82:
-> >=20
-> >> On 18.01.2014 20:02, Andrey Borzenkov wrote:
-> >>> +        fw.write (f.read ().replace ("(printf,f,a)", "(__printf__,f,=
-a)").replace ("(printf,f,a)", "(__printf__,f,a)"))
-> >> Why replace twice?
+> On 16.01.2014 15:53, Colin Watson wrote:
+> > On Thu, Jan 16, 2014 at 03:05:44PM +0100, Thomas Schmitt wrote:
+> >> Hi,
 > >>
+> >>> +    mkrescue_args=3D"${mkrescue_args} -- -no-pad"
+> >>
+> >> This "--" is most probably not what you want.
+> > [...]
+> >>   mkrescue_args=3D"${mkrescue_args} -no-pad"
 > >=20
-> > Somehow I though they had different number of arguments. Do not know
-> > why. Sorry.
+> > This doesn't work for me:
 > >=20
-> Can you send fixed patch for me to have a look, and, probably, approve.
+> >   + pkgdatadir=3D. ./grub-mkrescue --output=3D/tmp/tmp.NiHozwqHYv --ove=
+rride-directory=3D./grub-core --rom-directory=3D/tmp/tmp.Z4Kx63yul8 --theme=
+s-directory=3D../../themes --compress=3Dxz --fonts=3D --locales=3D --themes=
+=3D -no-pad /boot/grub/grub.cfg=3D/tmp/tmp.pEYe6QbufK /boot/grub/testcase.c=
+fg=3D/tmp/tmp.8OxC8koxHb
+> >   ./grub-mkrescue: invalid option -- 'n'
+> >   Try 'grub-mkrescue --help' or 'grub-mkrescue --usage' for more inform=
+ation.
+> >=20
+> Hm, that's annoying that xorrisofs has single-dash long parameters.
+> Perhaps we shouldn't use argp for parsing arguments in mkrescue but own,
+> simpler code.
 
 
-From: Andrey Borzenkov <arvidjaar@gmail.com>
-Subject: [PATCH v3] fix Mingw W64-32 cross compile failure due to printf re=
-definition in libintl.h
+TBO I do not think it is worth it. Intermixing native and xorrisofs
+options is probably not a good idea anyway from usability point of
+view. Passing non-option arguments still works as before; and for
+options it is custom to use "--" to disambiguate non-option arguments
+starting with dash (and xorrisofs options are non-option argument for
+grub-mkrescue).
 
-In file included from util/misc.c:36:0:
-./include/grub/emu/misc.h:56:1: error: 'libintl_printf' is an unrecognized =
-format function type [-Werror=3Dformat=3D]
- char * EXPORT_FUNC(xasprintf) (const char *fmt, ...) __attribute__ ((forma=
-t (printf, 1, 2))) WARN_UNUSED_RESULT;
- ^
-./include/grub/emu/misc.h:58:1: error: 'libintl_printf' is an unrecognized =
-format function type [-Werror=3Dformat=3D]
-
-The reason is libintl.h which redefines printf as libintl_printf. The probl=
-em
-is not present in native MinGW build which avoids redefinition.  Use
-(format (__printf__) instead which is valid replacement in GCC.
-
-v2: add grub-core/lib/libgcrypt/src/g10lib.h
-v3: modify g10lib.h during import
-
----
- include/grub/crypto.h   | 2 +-
- include/grub/emu/misc.h | 8 ++++----
- include/grub/err.h      | 2 +-
- util/import_gcry.py     | 6 ++++++
- 4 files changed, 12 insertions(+), 6 deletions(-)
-
-diff --git a/include/grub/crypto.h b/include/grub/crypto.h
-index ec1b980..a24e89d 100644
---- a/include/grub/crypto.h
-+++ b/include/grub/crypto.h
-@@ -408,7 +408,7 @@ void _gcry_assert_failed (const char *expr, const char =
-*file, int line,
-                           const char *func) __attribute__ ((noreturn));
-=20
- void _gcry_burn_stack (int bytes);
--void _gcry_log_error( const char *fmt, ... )  __attribute__ ((format (prin=
-tf, 1, 2)));
-+void _gcry_log_error( const char *fmt, ... )  __attribute__ ((format (__pr=
-intf__, 1, 2)));
-=20
-=20
- #ifdef GRUB_UTIL
-diff --git a/include/grub/emu/misc.h b/include/grub/emu/misc.h
-index dde48c1..a588ba2 100644
---- a/include/grub/emu/misc.h
-+++ b/include/grub/emu/misc.h
-@@ -53,11 +53,11 @@ grub_util_device_is_mapped (const char *dev);
- void * EXPORT_FUNC(xmalloc) (grub_size_t size) WARN_UNUSED_RESULT;
- void * EXPORT_FUNC(xrealloc) (void *ptr, grub_size_t size) WARN_UNUSED_RES=
-ULT;
- char * EXPORT_FUNC(xstrdup) (const char *str) WARN_UNUSED_RESULT;
--char * EXPORT_FUNC(xasprintf) (const char *fmt, ...) __attribute__ ((forma=
-t (printf, 1, 2))) WARN_UNUSED_RESULT;
-+char * EXPORT_FUNC(xasprintf) (const char *fmt, ...) __attribute__ ((forma=
-t (__printf__, 1, 2))) WARN_UNUSED_RESULT;
-=20
--void EXPORT_FUNC(grub_util_warn) (const char *fmt, ...) __attribute__ ((fo=
-rmat (printf, 1, 2)));
--void EXPORT_FUNC(grub_util_info) (const char *fmt, ...) __attribute__ ((fo=
-rmat (printf, 1, 2)));
--void EXPORT_FUNC(grub_util_error) (const char *fmt, ...) __attribute__ ((f=
-ormat (printf, 1, 2), noreturn));
-+void EXPORT_FUNC(grub_util_warn) (const char *fmt, ...) __attribute__ ((fo=
-rmat (__printf__, 1, 2)));
-+void EXPORT_FUNC(grub_util_info) (const char *fmt, ...) __attribute__ ((fo=
-rmat (__printf__, 1, 2)));
-+void EXPORT_FUNC(grub_util_error) (const char *fmt, ...) __attribute__ ((f=
-ormat (__printf__, 1, 2), noreturn));
-=20
- grub_uint64_t EXPORT_FUNC (grub_util_get_cpu_time_ms) (void);
-=20
-diff --git a/include/grub/err.h b/include/grub/err.h
-index 9896fcc..1590c68 100644
---- a/include/grub/err.h
-+++ b/include/grub/err.h
-@@ -91,6 +91,6 @@ int EXPORT_FUNC(grub_error_pop) (void);
- void EXPORT_FUNC(grub_print_error) (void);
- extern int EXPORT_VAR(grub_err_printed_errors);
- int grub_err_printf (const char *fmt, ...)
--     __attribute__ ((format (printf, 1, 2)));
-+     __attribute__ ((format (__printf__, 1, 2)));
-=20
- #endif /* ! GRUB_ERR_HEADER */
-diff --git a/util/import_gcry.py b/util/import_gcry.py
-index 63ebb90..2b3322d 100644
---- a/util/import_gcry.py
-+++ b/util/import_gcry.py
-@@ -534,6 +534,12 @@ for src in sorted (os.listdir (os.path.join (indir, "s=
-rc"))):
-         fw.close ()
-         continue
-=20
-+    if src =3D=3D "g10lib.h":
-+        fw.write (f.read ().replace ("(printf,f,a)", "(__printf__,f,a)"))
-+        f.close ()
-+        fw.close ()
-+        continue
-+
-     fw.write (f.read ())
-     f.close ()
-     fw.close ()
---=20
-tg: (61c8482..) u/mingw/attribute_printf (depends on: master)
-
---Sig_/P3W+F4Des4ci+.v7EtAMaCO
+--Sig_/p7.s_Dw5WbL_yLIcCXo5P/H
 Content-Type: application/pgp-signature; name=signature.asc
 Content-Disposition: attachment; filename=signature.asc
 
 -----BEGIN PGP SIGNATURE-----
 Version: GnuPG v2.0.22 (GNU/Linux)
 
-iEYEARECAAYFAlLj3W0ACgkQR6LMutpd94wiqwCeOje2EJEFwHemubdnlDwmtohx
-BF4An0hxvg+7lRd34U57cYyCPGxzjwCi
-=91xU
+iEYEARECAAYFAlLj5g8ACgkQR6LMutpd94wgrgCcC46iMLOxEzGYDfC4tT67X2WD
+jW8AoLmdP755mszq0UDgeT+10BJJ+azQ
+=ID+M
 -----END PGP SIGNATURE-----
 
---Sig_/P3W+F4Des4ci+.v7EtAMaCO--
+--Sig_/p7.s_Dw5WbL_yLIcCXo5P/H--
 
