@@ -1,45 +1,31 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1W7Ayv-0001sR-6N
-	for mharc-grub-devel@gnu.org; Sat, 25 Jan 2014 16:41:37 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:58130)
+	id 1W7Eix-0008LA-9J
+	for mharc-grub-devel@gnu.org; Sat, 25 Jan 2014 20:41:23 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:33990)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1W7Ayl-0001s6-LE
-	for grub-devel@gnu.org; Sat, 25 Jan 2014 16:41:36 -0500
+	(envelope-from <floppym@gentoo.org>) id 1W7Ein-0008Hj-O5
+	for grub-devel@gnu.org; Sat, 25 Jan 2014 20:41:22 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1W7Ayc-0000A4-WA
-	for grub-devel@gnu.org; Sat, 25 Jan 2014 16:41:27 -0500
-Received: from mail-lb0-x230.google.com ([2a00:1450:4010:c04::230]:64522)
-	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1W7Ayc-0000A0-Of
-	for grub-devel@gnu.org; Sat, 25 Jan 2014 16:41:18 -0500
-Received: by mail-lb0-f176.google.com with SMTP id w7so3456797lbi.21
-	for <grub-devel@gnu.org>; Sat, 25 Jan 2014 13:41:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=from:to:subject:date:message-id;
-	bh=papgvt55hiMj+6/TtOO96R3plGjIhLLXFG4hO/xuwFI=;
-	b=0CVBrFGfRhpQZCHeod5j2NIWK0i0aTedF2oBtEfNbwz0pIvNXt2/HxqNlXzwu5qTJF
-	oW912b67VQc7IBNb4UH+zOEUwD3i/PKj/HZzkwIjFYu7kY6j1c5psY7jnwjxGsECJyEC
-	Lj8CWYlyRtqi5BOlbaWcmgg15tMm0m3fbOyqbsPBYijciWv5EhDMwXbJ4SXVvcwT9EQl
-	2tawFDg8BRnjqjZmye0mKmeaFwcg4Sq6DJNnCsMvLHWKJLDH38nwAS7R5QYwfe/ujiNd
-	PvEpphYD2fbebicueNHihr7CJIqhvCir8Nvc9ds6qtsDRrbRwzYaXQG/E9auPs/HZAoC
-	iX0Q==
-X-Received: by 10.152.161.168 with SMTP id xt8mr75790lab.81.1390686077493;
-	Sat, 25 Jan 2014 13:41:17 -0800 (PST)
-Received: from localhost.localdomain (ppp91-76-154-95.pppoe.mtu-net.ru.
-	[91.76.154.95])
-	by mx.google.com with ESMTPSA id h7sm6120279lbj.1.2014.01.25.13.41.17
-	for <grub-devel@gnu.org>
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Sat, 25 Jan 2014 13:41:17 -0800 (PST)
-From: Andrey Borzenkov <arvidjaar@gmail.com>
+	(envelope-from <floppym@gentoo.org>) id 1W7Eif-0004Gh-B1
+	for grub-devel@gnu.org; Sat, 25 Jan 2014 20:41:13 -0500
+Received: from dev.gentoo.org ([2001:470:ea4a:1:214:c2ff:fe64:b2d3]:48750
+	helo=smtp.gentoo.org) by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <floppym@gentoo.org>) id 1W7Eif-0004Ga-4M
+	for grub-devel@gnu.org; Sat, 25 Jan 2014 20:41:05 -0500
+Received: from naomi.gilbertsystems.net
+	(76-230-137-203.lightspeed.livnmi.sbcglobal.net [76.230.137.203])
+	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested) (Authenticated sender: floppym)
+	by smtp.gentoo.org (Postfix) with ESMTPSA id 125ED33F692
+	for <grub-devel@gnu.org>; Sun, 26 Jan 2014 01:41:02 +0000 (UTC)
+From: Mike Gilbert <floppym@gentoo.org>
 To: grub-devel@gnu.org
-Subject: [PATCH] fix crash in CLI on empty line with continuation
-Date: Sun, 26 Jan 2014 01:41:13 +0400
-Message-Id: <1390686073-25086-1-git-send-email-arvidjaar@gmail.com>
-X-Mailer: git-send-email 1.8.4
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:4010:c04::230
+Subject: [PATCH] grub-install: Improve support for partitioned loop devices.
+Date: Sat, 25 Jan 2014 20:41:00 -0500
+Message-Id: <1390700460-30725-1-git-send-email-floppym@gentoo.org>
+X-Mailer: git-send-email 1.8.5.3
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
+X-Received-From: 2001:470:ea4a:1:214:c2ff:fe64:b2d3
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -52,33 +38,53 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 25 Jan 2014 21:41:36 -0000
+X-List-Received-Date: Sun, 26 Jan 2014 01:41:22 -0000
 
-GRUB would crash when getting the following (without quotes)
-
-"\RETURN
- "RETURN
-
-This results in empty args. OTOH having empty first argument is not really
-a problem (it simply fails to find empty command name).
-
+* grub-core/osdep/linux/getroot.c (grub_util_part_to_disk): Detect
+/dev/loopX as being the parent of /dev/loopXpY.
 ---
- grub-core/script/execute.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ ChangeLog                       |  5 +++++
+ grub-core/osdep/linux/getroot.c | 13 +++++++++++++
+ 2 files changed, 18 insertions(+)
 
-diff --git a/grub-core/script/execute.c b/grub-core/script/execute.c
-index afd5513..6ef12a0 100644
---- a/grub-core/script/execute.c
-+++ b/grub-core/script/execute.c
-@@ -920,7 +920,7 @@ grub_script_execute_cmdline (struct grub_script_cmd *cmd)
-   struct grub_script_argv argv = { 0, 0, 0 };
+diff --git a/ChangeLog b/ChangeLog
+index c93f11f..d5c5c3c 100644
+--- a/ChangeLog
++++ b/ChangeLog
+@@ -1,3 +1,8 @@
++2014-01-26  Mike Gilbert <floppym@gentoo.org>
++	grub-install: Improve support for partitioned loop devices.
++
++	* grub-core/osdep/linux/getroot.c (grub_util_part_to_disk): Detect
++	/dev/loopX as being the parent of /dev/loopXpY.
  
-   /* Lookup the command.  */
--  if (grub_script_arglist_to_argv (cmdline->arglist, &argv) || ! argv.args[0])
-+  if (grub_script_arglist_to_argv (cmdline->arglist, &argv) || ! argv.args)
-     return grub_errno;
+ 2014-01-25  Andrey Borzenkov <arvidjaar@gmail.com>
  
-   invert = 0;
+diff --git a/grub-core/osdep/linux/getroot.c b/grub-core/osdep/linux/getroot.c
+index 772de0a..19581d3 100644
+--- a/grub-core/osdep/linux/getroot.c
++++ b/grub-core/osdep/linux/getroot.c
+@@ -883,6 +883,19 @@ grub_util_part_to_disk (const char *os_dev, struct stat *st,
+ 	  *pp = '\0';
+ 	  return path;
+ 	}
++
++      /* If this is a loop device */
++      if ((strncmp ("loop", p, 4) == 0) && p[4] >= '0' && p[4] <= '9')
++	{
++	  char *pp = p + 4;
++	  while (*pp >= '0' && *pp <= '9')
++	    pp++;
++	  if (*pp == 'p')
++	    *is_part = 1;
++	  /* /dev/loop[0-9]+p[0-9]* */
++	  *pp = '\0';
++	  return path;
++	}
+     }
+ 
+   return path;
 -- 
-tg: (5ae584c..) u/zero_args_crash (depends on: master)
+1.8.5.3
+
 
