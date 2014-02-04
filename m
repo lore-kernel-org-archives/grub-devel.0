@@ -1,33 +1,33 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1WAkh8-0005Yk-Ht
-	for mharc-grub-devel@gnu.org; Tue, 04 Feb 2014 13:26:02 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:48433)
+	id 1WAkxd-0002fH-3l
+	for mharc-grub-devel@gnu.org; Tue, 04 Feb 2014 13:43:05 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:59508)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <pjones@redhat.com>) id 1WAkh0-0005XA-Jx
-	for grub-devel@gnu.org; Tue, 04 Feb 2014 13:26:00 -0500
+	(envelope-from <pjones@redhat.com>) id 1WAkxR-0002UR-Vp
+	for grub-devel@gnu.org; Tue, 04 Feb 2014 13:42:59 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <pjones@redhat.com>) id 1WAkgu-0004l2-9e
-	for grub-devel@gnu.org; Tue, 04 Feb 2014 13:25:54 -0500
-Received: from mx1.redhat.com ([209.132.183.28]:62573)
+	(envelope-from <pjones@redhat.com>) id 1WAkxL-00058A-KW
+	for grub-devel@gnu.org; Tue, 04 Feb 2014 13:42:53 -0500
+Received: from mx1.redhat.com ([209.132.183.28]:40872)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <pjones@redhat.com>) id 1WAkgu-0004kn-0N
-	for grub-devel@gnu.org; Tue, 04 Feb 2014 13:25:48 -0500
-Received: from int-mx10.intmail.prod.int.phx2.redhat.com
-	(int-mx10.intmail.prod.int.phx2.redhat.com [10.5.11.23])
-	by mx1.redhat.com (8.14.4/8.14.4) with ESMTP id s14IPlRv013905
+	(envelope-from <pjones@redhat.com>) id 1WAkxL-000581-Cw
+	for grub-devel@gnu.org; Tue, 04 Feb 2014 13:42:47 -0500
+Received: from int-mx09.intmail.prod.int.phx2.redhat.com
+	(int-mx09.intmail.prod.int.phx2.redhat.com [10.5.11.22])
+	by mx1.redhat.com (8.14.4/8.14.4) with ESMTP id s14Igks9028910
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK)
-	for <grub-devel@gnu.org>; Tue, 4 Feb 2014 13:25:47 -0500
+	for <grub-devel@gnu.org>; Tue, 4 Feb 2014 13:42:46 -0500
 Received: from fenchurch.internal.datastacks.com.com
 	(ovpn-113-94.phx2.redhat.com [10.3.113.94])
-	by int-mx10.intmail.prod.int.phx2.redhat.com (8.14.4/8.14.4) with ESMTP
-	id s14IPk11010443; Tue, 4 Feb 2014 13:25:46 -0500
+	by int-mx09.intmail.prod.int.phx2.redhat.com (8.14.4/8.14.4) with ESMTP
+	id s14IgjxB003374; Tue, 4 Feb 2014 13:42:46 -0500
 From: Peter Jones <pjones@redhat.com>
 To: grub-devel@gnu.org
 Subject: [PATCH] Make CTRL and ALT keys work as expected on EFI systems
-	(version 2).
-Date: Tue,  4 Feb 2014 13:25:43 -0500
-Message-Id: <1391538343-21039-1-git-send-email-pjones@redhat.com>
-X-Scanned-By: MIMEDefang 2.68 on 10.5.11.23
+	(version 3).
+Date: Tue,  4 Feb 2014 13:42:43 -0500
+Message-Id: <1391539363-21205-1-git-send-email-pjones@redhat.com>
+X-Scanned-By: MIMEDefang 2.68 on 10.5.11.22
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
 X-Received-From: 209.132.183.28
 X-BeenThere: grub-devel@gnu.org
@@ -42,25 +42,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 04 Feb 2014 18:26:00 -0000
+X-List-Received-Date: Tue, 04 Feb 2014 18:43:00 -0000
 
-This is version 2.  Changes from version 1:
+This is version 3.
 
+Changes from version 1:
 - handles SHIFT as a modifier
 - handles F11 and F12 keys
 - uses the handle provided by the system table to find our _EX protocol.
 
+Changes from version 2:
+- eliminate duplicate keycode translation.
+
 Signed-off-by: Peter Jones <pjones@redhat.com>
 ---
- grub-core/term/efi/console.c | 104 ++++++++++++++++++++++++++++++++++++++-----
- include/grub/efi/api.h       |  65 ++++++++++++++++++++++++++-
- 2 files changed, 158 insertions(+), 11 deletions(-)
+ grub-core/term/efi/console.c | 115 +++++++++++++++++++++++++++++++++++--------
+ include/grub/efi/api.h       |  65 +++++++++++++++++++++++-
+ 2 files changed, 158 insertions(+), 22 deletions(-)
 
 diff --git a/grub-core/term/efi/console.c b/grub-core/term/efi/console.c
-index a37eb84..2ca3f81 100644
+index a37eb84..95aedb7 100644
 --- a/grub-core/term/efi/console.c
 +++ b/grub-core/term/efi/console.c
-@@ -104,20 +104,17 @@ const unsigned efi_codes[] =
+@@ -104,26 +104,12 @@ const unsigned efi_codes[] =
      GRUB_TERM_KEY_DC, GRUB_TERM_KEY_PPAGE, GRUB_TERM_KEY_NPAGE, GRUB_TERM_KEY_F1,
      GRUB_TERM_KEY_F2, GRUB_TERM_KEY_F3, GRUB_TERM_KEY_F4, GRUB_TERM_KEY_F5,
      GRUB_TERM_KEY_F6, GRUB_TERM_KEY_F7, GRUB_TERM_KEY_F8, GRUB_TERM_KEY_F9,
@@ -68,25 +72,47 @@ index a37eb84..2ca3f81 100644
 +    GRUB_TERM_KEY_F10, GRUB_TERM_KEY_F10, GRUB_TERM_KEY_F11, '\e'
    };
  
- 
+-
  static int
 -grub_console_getkey (struct grub_term_input *term __attribute__ ((unused)))
-+grub_console_getkey_con (struct grub_term_input *term __attribute__ ((unused)))
++grub_efi_translate_key (grub_efi_input_key_t key)
  {
-   grub_efi_simple_input_interface_t *i;
-   grub_efi_input_key_t key;
-   grub_efi_status_t status;
- 
+-  grub_efi_simple_input_interface_t *i;
+-  grub_efi_input_key_t key;
+-  grub_efi_status_t status;
+-
 -  if (grub_efi_is_finished)
 -    return 0;
 -
-   i = grub_efi_system_table->con_in;
-   status = efi_call_2 (i->read_key_stroke, i, &key);
- 
-@@ -142,6 +139,92 @@ grub_console_getkey (struct grub_term_input *term __attribute__ ((unused)))
+-  i = grub_efi_system_table->con_in;
+-  status = efi_call_2 (i->read_key_stroke, i, &key);
+-
+-  if (status != GRUB_EFI_SUCCESS)
+-    return GRUB_TERM_NO_KEY;
+-
+   if (key.scan_code == 0)
+     {
+       /* Some firmware implementations use VT100-style codes against the spec.
+@@ -142,6 +128,92 @@ grub_console_getkey (struct grub_term_input *term __attribute__ ((unused)))
    return GRUB_TERM_NO_KEY;
  }
  
++static int
++grub_console_getkey_con (struct grub_term_input *term __attribute__ ((unused)))
++{
++  grub_efi_simple_input_interface_t *i;
++  grub_efi_input_key_t key;
++  grub_efi_status_t status;
++
++  i = grub_efi_system_table->con_in;
++  status = efi_call_2 (i->read_key_stroke, i, &key);
++
++  if (status != GRUB_EFI_SUCCESS)
++    return GRUB_TERM_NO_KEY;
++
++  return grub_efi_translate_key(key);
++}
++
 +static int
 +grub_console_getkey_ex(struct grub_term_input *term)
 +{
@@ -102,25 +128,9 @@ index a37eb84..2ca3f81 100644
 +  if (status != GRUB_EFI_SUCCESS)
 +    return GRUB_TERM_NO_KEY;
 +
-+  if (key_data.key.scan_code == 0)
-+    {
-+      /* Some firmware implementations use VT100-style codes against the spec.
-+	 This is especially likely if driven by serial.
-+       */
-+      if (key_data.key.unicode_char < 0x20
-+	  && key_data.key.unicode_char != 0
-+	  && key_data.key.unicode_char != '\t'
-+	  && key_data.key.unicode_char != '\b'
-+	  && key_data.key.unicode_char != '\n'
-+	  && key_data.key.unicode_char != '\r')
-+	key = GRUB_TERM_CTRL | (key_data.key.unicode_char - 1 + 'a');
-+      else
-+	key = key_data.key.unicode_char;
-+    }
-+  else if (key_data.key.scan_code < ARRAY_SIZE (efi_codes))
-+    key = efi_codes[key_data.key.scan_code];
++  key = grub_efi_translate_key(key_data.key);
 +
-+  if (key == -1)
++  if (key == GRUB_TERM_NO_KEY)
 +    return GRUB_TERM_NO_KEY;
 +
 +  kss = key_data.key_state.key_shift_state;
@@ -176,7 +186,7 @@ index a37eb84..2ca3f81 100644
  static struct grub_term_coordinate
  grub_console_getwh (struct grub_term_output *term __attribute__ ((unused)))
  {
-@@ -243,7 +326,7 @@ grub_console_setcursor (struct grub_term_output *term __attribute__ ((unused)),
+@@ -243,7 +315,7 @@ grub_console_setcursor (struct grub_term_output *term __attribute__ ((unused)),
  }
  
  static grub_err_t
@@ -185,7 +195,7 @@ index a37eb84..2ca3f81 100644
  {
    grub_efi_set_text_mode (1);
    grub_console_setcursor (term, 1);
-@@ -251,7 +334,7 @@ grub_efi_console_init (struct grub_term_output *term)
+@@ -251,7 +323,7 @@ grub_efi_console_init (struct grub_term_output *term)
  }
  
  static grub_err_t
@@ -194,7 +204,7 @@ index a37eb84..2ca3f81 100644
  {
    grub_console_setcursor (term, 0);
    grub_efi_set_text_mode (0);
-@@ -262,13 +345,14 @@ static struct grub_term_input grub_console_term_input =
+@@ -262,13 +334,14 @@ static struct grub_term_input grub_console_term_input =
    {
      .name = "console",
      .getkey = grub_console_getkey,
@@ -211,7 +221,7 @@ index a37eb84..2ca3f81 100644
      .putchar = grub_console_putchar,
      .getwh = grub_console_getwh,
      .getxy = grub_console_getxy,
-@@ -291,8 +375,8 @@ grub_console_init (void)
+@@ -291,8 +364,8 @@ grub_console_init (void)
        return;
      }
  
