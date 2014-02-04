@@ -1,41 +1,34 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1WAcNL-0003bN-JD
-	for mharc-grub-devel@gnu.org; Tue, 04 Feb 2014 04:33:03 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:60862)
+	id 1WAjR7-0006rz-5b
+	for mharc-grub-devel@gnu.org; Tue, 04 Feb 2014 12:05:25 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:49916)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <grrwlf@gmail.com>) id 1WAcNI-0003a4-9s
-	for grub-devel@gnu.org; Tue, 04 Feb 2014 04:33:01 -0500
+	(envelope-from <pjones@redhat.com>) id 1WAjNF-0000X9-9r
+	for grub-devel@gnu.org; Tue, 04 Feb 2014 12:05:23 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <grrwlf@gmail.com>) id 1WAcNH-0008NE-Hw
-	for grub-devel@gnu.org; Tue, 04 Feb 2014 04:33:00 -0500
-Received: from mail-qa0-x230.google.com ([2607:f8b0:400d:c00::230]:44915)
+	(envelope-from <pjones@redhat.com>) id 1WAitw-0002t4-2B
+	for grub-devel@gnu.org; Tue, 04 Feb 2014 11:33:30 -0500
+Received: from mx1.redhat.com ([209.132.183.28]:12383)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <grrwlf@gmail.com>) id 1WAcNH-0008N9-Cw
-	for grub-devel@gnu.org; Tue, 04 Feb 2014 04:32:59 -0500
-Received: by mail-qa0-f48.google.com with SMTP id f11so11751815qae.7
-	for <grub-devel@gnu.org>; Tue, 04 Feb 2014 01:32:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:date:message-id:subject:from:to:content-type;
-	bh=PDYwDxk92XBTCONqrGWAkPuXhBh0H3sM6IoMcY0pWYI=;
-	b=VN1IZB3SFCOCL0Qr4ZuWYbs2CGiV41MATs9VZyn3Mx2bTjyfsW6f9AHqlJqGqUk9Jw
-	5mUbLp75Z/O3Mtiit1pS7xcZVef0C5oxzoKX2I+bi/Xwzk1RaWUrwtmDCPYTh4KnSvLG
-	9CuOtkqbqH83w0QM3b7RGOfxhwW5SH4/ncHBHrFN5ZxDU8jAjsDoG7NC7tW03XXLzFV5
-	GfBkPDAZhmV0qXJsmaeimH6qSyRBGHNxo5LBxqILpJl23i1sgKs7GPBnJUU2sgfsrj5p
-	x55ddTh8QwnVKmRtEMTeDnEoCgPIy54wSDPD1loC9nm8cXMsGsxStMMRZaSll4mbKH3b
-	QEmQ==
-MIME-Version: 1.0
-X-Received: by 10.140.48.104 with SMTP id n95mr60291257qga.90.1391506378819;
-	Tue, 04 Feb 2014 01:32:58 -0800 (PST)
-Received: by 10.96.114.133 with HTTP; Tue, 4 Feb 2014 01:32:58 -0800 (PST)
-Date: Tue, 4 Feb 2014 13:32:58 +0400
-Message-ID: <CAMOkk_YpQ6rZrjcvko-zmk=2DvHeDZgU09urg_3-TonnTRtotQ@mail.gmail.com>
-Subject: Storing grubenv in nvram
-From: Sergey Mironov <grrwlf@gmail.com>
+	(envelope-from <pjones@redhat.com>) id 1WAitv-0002sv-Pl
+	for grub-devel@gnu.org; Tue, 04 Feb 2014 11:31:07 -0500
+Received: from int-mx12.intmail.prod.int.phx2.redhat.com
+	(int-mx12.intmail.prod.int.phx2.redhat.com [10.5.11.25])
+	by mx1.redhat.com (8.14.4/8.14.4) with ESMTP id s14GV5Fc024100
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK)
+	for <grub-devel@gnu.org>; Tue, 4 Feb 2014 11:31:05 -0500
+Received: from fenchurch.internal.datastacks.com.com
+	(ovpn-113-94.phx2.redhat.com [10.3.113.94])
+	by int-mx12.intmail.prod.int.phx2.redhat.com (8.14.4/8.14.4) with ESMTP
+	id s14GV4Ke007347; Tue, 4 Feb 2014 11:31:05 -0500
+From: Peter Jones <pjones@redhat.com>
 To: grub-devel@gnu.org
-Content-Type: text/plain; charset=ISO-8859-1
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2607:f8b0:400d:c00::230
+Subject: [PATCH] Make CTRL and ALT keys work as expected on EFI systems.
+Date: Tue,  4 Feb 2014 11:30:56 -0500
+Message-Id: <1391531456-19651-1-git-send-email-pjones@redhat.com>
+X-Scanned-By: MIMEDefang 2.68 on 10.5.11.25
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
+X-Received-From: 209.132.183.28
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -48,20 +41,281 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 04 Feb 2014 09:33:01 -0000
+X-List-Received-Date: Tue, 04 Feb 2014 17:05:23 -0000
 
-Hello, list!
+Signed-off-by: Peter Jones <pjones@redhat.com>
+---
+ grub-core/term/efi/console.c | 119 +++++++++++++++++++++++++++++++++++++++----
+ include/grub/efi/api.h       |  65 ++++++++++++++++++++++-
+ 2 files changed, 174 insertions(+), 10 deletions(-)
 
-I want to write a grub.conf which would allow me to keep a
-crash-detection/fallback logic. In order to implement it, I need to
-keep a state, so load_env and save_env are my friends. Unfortunately,
-the storage I am using  is unreliable and I don't want to store the
-bootloader's state in the filesystem. I am thinking about storing it
-in the nvram. AFAIK, mainstream grub doesn't support accessing nvram
-at the moment. But are there any forks which do support it? If no,
-could you please point me to examples of accessing X86-64 nvram chips
-in other projects (I am not afraid of doing some coding) ?
+diff --git a/grub-core/term/efi/console.c b/grub-core/term/efi/console.c
+index a37eb84..8c3b52b 100644
+--- a/grub-core/term/efi/console.c
++++ b/grub-core/term/efi/console.c
+@@ -109,15 +109,12 @@ const unsigned efi_codes[] =
+ 
+ 
+ static int
+-grub_console_getkey (struct grub_term_input *term __attribute__ ((unused)))
++grub_console_getkey_con (struct grub_term_input *term __attribute__ ((unused)))
+ {
+   grub_efi_simple_input_interface_t *i;
+   grub_efi_input_key_t key;
+   grub_efi_status_t status;
+ 
+-  if (grub_efi_is_finished)
+-    return 0;
+-
+   i = grub_efi_system_table->con_in;
+   status = efi_call_2 (i->read_key_stroke, i, &key);
+ 
+@@ -142,6 +139,109 @@ grub_console_getkey (struct grub_term_input *term __attribute__ ((unused)))
+   return GRUB_TERM_NO_KEY;
+ }
+ 
++static int
++grub_console_getkey_ex(struct grub_term_input *term)
++{
++  grub_efi_key_data_t key_data;
++  grub_efi_status_t status;
++  grub_efi_uint32_t kss;
++  int key = -1;
++
++  grub_efi_simple_text_input_ex_interface_t *text_input = term->data;
++
++  status = efi_call_2 (text_input->read_key_stroke, text_input, &key_data);
++
++  if (status != GRUB_EFI_SUCCESS)
++    return GRUB_TERM_NO_KEY;
++
++  if (key_data.key.scan_code == 0)
++    {
++      /* Some firmware implementations use VT100-style codes against the spec.
++	 This is especially likely if driven by serial.
++       */
++      if (key_data.key.unicode_char < 0x20
++	  && key_data.key.unicode_char != 0
++	  && key_data.key.unicode_char != '\t'
++	  && key_data.key.unicode_char != '\b'
++	  && key_data.key.unicode_char != '\n'
++	  && key_data.key.unicode_char != '\r')
++	key = GRUB_TERM_CTRL | (key_data.key.unicode_char - 1 + 'a');
++      else
++	key = key_data.key.unicode_char;
++    }
++  else if (key_data.key.scan_code < ARRAY_SIZE (efi_codes))
++    key = efi_codes[key_data.key.scan_code];
++
++  if (key == -1)
++    return GRUB_TERM_NO_KEY;
++
++  kss = key_data.key_state.key_shift_state;
++  if (kss & GRUB_EFI_SHIFT_STATE_VALID)
++    {
++      if (kss & GRUB_EFI_LEFT_ALT_PRESSED || kss & GRUB_EFI_RIGHT_ALT_PRESSED)
++	key |= GRUB_TERM_ALT;
++      if (kss & GRUB_EFI_LEFT_CONTROL_PRESSED
++	  || kss & GRUB_EFI_RIGHT_CONTROL_PRESSED)
++	key |= GRUB_TERM_CTRL;
++    }
++
++  return key;
++}
++
++static grub_err_t
++grub_efi_console_input_init (struct grub_term_input *term)
++{
++  grub_efi_uintn_t num_handles = 0;
++  grub_efi_handle_t *handles = NULL;
++  grub_efi_handle_t *handle = NULL;
++  grub_efi_guid_t text_input_ex_guid =
++    GRUB_EFI_SIMPLE_TEXT_INPUT_EX_PROTOCOL_GUID;
++  grub_efi_guid_t text_input_guid = GRUB_EFI_SIMPLE_TEXT_INPUT_PROTOCOL_GUID;
++
++  if (grub_efi_is_finished)
++    return 0;
++
++  grub_efi_simple_text_input_ex_interface_t *text_input = term->data;
++  if (text_input)
++    return 0;
++
++  handles = grub_efi_locate_handle (GRUB_EFI_BY_PROTOCOL,
++				    &text_input_ex_guid,
++				    0, &num_handles);
++
++  for (handle = handles; num_handles--; handle++)
++    {
++      grub_efi_simple_input_interface_t *st;
++
++      st = grub_efi_open_protocol(*handle, &text_input_guid,
++				  GRUB_EFI_OPEN_PROTOCOL_GET_PROTOCOL);
++
++      if (st != grub_efi_system_table->con_in)
++	continue;
++      if (st == NULL)
++	continue;
++
++      text_input = grub_efi_open_protocol(*handle, &text_input_ex_guid,
++					  GRUB_EFI_OPEN_PROTOCOL_GET_PROTOCOL);
++      break;
++    }
++    if (text_input)
++      term->data = (void *)text_input;
++    return 0;
++}
++
++static int
++grub_console_getkey (struct grub_term_input *term)
++{
++  if (grub_efi_is_finished)
++    return 0;
++
++  if (term->data)
++    return grub_console_getkey_ex(term);
++  else
++    return grub_console_getkey_con(term);
++}
++
+ static struct grub_term_coordinate
+ grub_console_getwh (struct grub_term_output *term __attribute__ ((unused)))
+ {
+@@ -243,7 +343,7 @@ grub_console_setcursor (struct grub_term_output *term __attribute__ ((unused)),
+ }
+ 
+ static grub_err_t
+-grub_efi_console_init (struct grub_term_output *term)
++grub_efi_console_output_init (struct grub_term_output *term)
+ {
+   grub_efi_set_text_mode (1);
+   grub_console_setcursor (term, 1);
+@@ -251,7 +351,7 @@ grub_efi_console_init (struct grub_term_output *term)
+ }
+ 
+ static grub_err_t
+-grub_efi_console_fini (struct grub_term_output *term)
++grub_efi_console_output_fini (struct grub_term_output *term)
+ {
+   grub_console_setcursor (term, 0);
+   grub_efi_set_text_mode (0);
+@@ -262,13 +362,14 @@ static struct grub_term_input grub_console_term_input =
+   {
+     .name = "console",
+     .getkey = grub_console_getkey,
++    .init = grub_efi_console_input_init,
+   };
+ 
+ static struct grub_term_output grub_console_term_output =
+   {
+     .name = "console",
+-    .init = grub_efi_console_init,
+-    .fini = grub_efi_console_fini,
++    .init = grub_efi_console_output_init,
++    .fini = grub_efi_console_output_fini,
+     .putchar = grub_console_putchar,
+     .getwh = grub_console_getwh,
+     .getxy = grub_console_getxy,
+@@ -291,8 +392,8 @@ grub_console_init (void)
+       return;
+     }
+ 
+-  grub_term_register_input ("console", &grub_console_term_input);
+   grub_term_register_output ("console", &grub_console_term_output);
++  grub_term_register_input ("console", &grub_console_term_input);
+ }
+ 
+ void
+diff --git a/include/grub/efi/api.h b/include/grub/efi/api.h
+index e5dd543..1423403 100644
+--- a/include/grub/efi/api.h
++++ b/include/grub/efi/api.h
+@@ -111,7 +111,7 @@
+     { 0x8e, 0x39, 0x00, 0xa0, 0xc9, 0x69, 0x72, 0x3b } \
+   }
+ 
+-#define EFI_SIMPLE_TEXT_INPUT_EX_PROTOCOL_GUID \
++#define GRUB_EFI_SIMPLE_TEXT_INPUT_EX_PROTOCOL_GUID \
+   { 0xdd9e7534, 0x7762, 0x4698, \
+     { 0x8c, 0x14, 0xf5, 0x85, 0x17, 0xa6, 0x25, 0xaa } \
+   }
+@@ -952,6 +952,32 @@ struct grub_efi_input_key
+ };
+ typedef struct grub_efi_input_key grub_efi_input_key_t;
+ 
++typedef grub_efi_uint8_t grub_efi_key_toggle_state_t;
++struct grub_efi_key_state
++{
++	grub_efi_uint32_t key_shift_state;
++	grub_efi_key_toggle_state_t key_toggle_state;
++};
++typedef struct grub_efi_key_state grub_efi_key_state_t;
++
++#define GRUB_EFI_SHIFT_STATE_VALID     0x80000000
++#define GRUB_EFI_RIGHT_SHIFT_PRESSED   0x00000001
++#define GRUB_EFI_LEFT_SHIFT_PRESSED    0x00000002
++#define GRUB_EFI_RIGHT_CONTROL_PRESSED 0x00000004
++#define GRUB_EFI_LEFT_CONTROL_PRESSED  0x00000008
++#define GRUB_EFI_RIGHT_ALT_PRESSED     0x00000010
++#define GRUB_EFI_LEFT_ALT_PRESSED      0x00000020
++#define GRUB_EFI_RIGHT_LOGO_PRESSED    0x00000040
++#define GRUB_EFI_LEFT_LOGO_PRESSED     0x00000080
++#define GRUB_EFI_MENU_KEY_PRESSED      0x00000100
++#define GRUB_EFI_SYS_REQ_PRESSED       0x00000200
++
++#define GRUB_EFI_TOGGLE_STATE_VALID 0x80
++#define GRUB_EFI_KEY_STATE_EXPOSED  0x40
++#define GRUB_EFI_SCROLL_LOCK_ACTIVE 0x01
++#define GRUB_EFI_NUM_LOCK_ACTIVE    0x02
++#define GRUB_EFI_CAPS_LOCK_ACTIVE   0x04
++
+ struct grub_efi_simple_text_output_mode
+ {
+   grub_efi_int32_t max_mode;
+@@ -1294,6 +1320,43 @@ struct grub_efi_simple_input_interface
+ };
+ typedef struct grub_efi_simple_input_interface grub_efi_simple_input_interface_t;
+ 
++struct grub_efi_key_data {
++	grub_efi_input_key_t key;
++	grub_efi_key_state_t key_state;
++};
++typedef struct grub_efi_key_data grub_efi_key_data_t;
++
++typedef grub_efi_status_t (*grub_efi_key_notify_function_t) (
++	grub_efi_key_data_t *key_data
++	);
++
++struct grub_efi_simple_text_input_ex_interface
++{
++	grub_efi_status_t
++	(*reset) (struct grub_efi_simple_text_input_ex_interface *this,
++		  grub_efi_boolean_t extended_verification);
++
++	grub_efi_status_t
++	(*read_key_stroke) (struct grub_efi_simple_text_input_ex_interface *this,
++			    grub_efi_key_data_t *key_data);
++
++	grub_efi_event_t wait_for_key;
++
++	grub_efi_status_t
++	(*set_state) (struct grub_efi_simple_text_input_ex_interface *this,
++		      grub_efi_key_toggle_state_t *key_toggle_state);
++
++	grub_efi_status_t
++	(*register_key_notify) (struct grub_efi_simple_text_input_ex_interface *this,
++				grub_efi_key_data_t *key_data,
++				grub_efi_key_notify_function_t key_notification_function);
++
++	grub_efi_status_t
++	(*unregister_key_notify) (struct grub_efi_simple_text_input_ex_interface *this,
++				  void *notification_handle);
++};
++typedef struct grub_efi_simple_text_input_ex_interface grub_efi_simple_text_input_ex_interface_t;
++
+ struct grub_efi_simple_text_output_interface
+ {
+   grub_efi_status_t
+-- 
+1.8.5.3
 
-Thanks in advance,
-Sergey
 
