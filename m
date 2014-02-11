@@ -1,49 +1,52 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1WD2xh-0003Wl-6N
-	for mharc-grub-devel@gnu.org; Mon, 10 Feb 2014 21:20:37 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:36396)
+	id 1WDFr2-0003PZ-JG
+	for mharc-grub-devel@gnu.org; Tue, 11 Feb 2014 11:06:36 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:57504)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <joseph.t.mroczek@intel.com>) id 1WD2xY-0003Wb-DX
-	for grub-devel@gnu.org; Mon, 10 Feb 2014 21:20:34 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1WDFqw-0003Oq-Ge
+	for grub-devel@gnu.org; Tue, 11 Feb 2014 11:06:35 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <joseph.t.mroczek@intel.com>) id 1WD2xS-0007hG-DJ
-	for grub-devel@gnu.org; Mon, 10 Feb 2014 21:20:28 -0500
-Received: from mga01.intel.com ([192.55.52.88]:2235)
+	(envelope-from <arvidjaar@gmail.com>) id 1WDFqr-00060m-OB
+	for grub-devel@gnu.org; Tue, 11 Feb 2014 11:06:30 -0500
+Received: from mail-la0-x22b.google.com ([2a00:1450:4010:c03::22b]:49809)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <joseph.t.mroczek@intel.com>) id 1WD2xS-0007hB-4k
-	for grub-devel@gnu.org; Mon, 10 Feb 2014 21:20:22 -0500
-Received: from fmsmga002.fm.intel.com ([10.253.24.26])
-	by fmsmga101.fm.intel.com with ESMTP; 10 Feb 2014 18:20:21 -0800
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="4.95,822,1384329600"; d="scan'208";a="479379034"
-Received: from orsmsx108.amr.corp.intel.com ([10.22.240.6])
-	by fmsmga002.fm.intel.com with ESMTP; 10 Feb 2014 18:20:20 -0800
-Received: from orsmsx154.amr.corp.intel.com (10.22.226.12) by
-	ORSMSX108.amr.corp.intel.com (10.22.240.6) with Microsoft SMTP Server
-	(TLS) id 14.3.123.3; Mon, 10 Feb 2014 18:20:20 -0800
-Received: from orsmsx109.amr.corp.intel.com ([169.254.2.231]) by
-	ORSMSX154.amr.corp.intel.com ([169.254.11.187]) with mapi id
-	14.03.0123.003; Mon, 10 Feb 2014 18:20:20 -0800
-From: "Mroczek, Joseph T" <joseph.t.mroczek@intel.com>
-To: "grub-devel@gnu.org" <grub-devel@gnu.org>
-Subject: [PATCHv2] EFI - PXE - include details from proxy (altserviceboot)
-	offer when available (resend)
-Thread-Topic: [PATCHv2] EFI - PXE - include details from proxy
+	(envelope-from <arvidjaar@gmail.com>) id 1WDFqr-00060N-8A
+	for grub-devel@gnu.org; Tue, 11 Feb 2014 11:06:25 -0500
+Received: by mail-la0-f43.google.com with SMTP id pv20so5989731lab.2
+	for <grub-devel@gnu.org>; Tue, 11 Feb 2014 08:06:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=date:from:to:cc:subject:message-id:in-reply-to:references
+	:mime-version:content-type:content-transfer-encoding;
+	bh=WU6SkmCyASb65ixHvwUVfHFKOJ+ri+vVheI0J/p6Pb8=;
+	b=e8FzPitmt1ahZR1020VTfuemVKducaq4KTiOJgfm0Ky0ObEbZzmC9fRG8JIDjZS2fy
+	RJvRXBrHEuG98ndMBhoR4PaPMADKSxkWDp7xtlWvH1gdOcqZIKG70gdaNTwHxweTy4Wx
+	HnJfW76Ru/8Th88kj39vgVeAmPzKnqY89VEpSq1nWXQezZ08EbRUnj/rWX8YKquq9vvi
+	LHCzGeYZLyd4dw+Sw5PhvQPT4Sw4Y+h5KYrdiq81bFhR4YTkrN5XVrDI+J/ajTggUq0/
+	6pCCt9zYBgCtV8k1PJ6nijAaOR2Yl37en3Prq+y9vCPeGXgK2256OdVf49XPFfXFkAUF
+	eY2w==
+X-Received: by 10.152.6.199 with SMTP id d7mr27477955laa.22.1392134783039;
+	Tue, 11 Feb 2014 08:06:23 -0800 (PST)
+Received: from opensuse.site (ppp91-76-154-95.pppoe.mtu-net.ru. [91.76.154.95])
+	by mx.google.com with ESMTPSA id jf8sm20241786lbc.8.2014.02.11.08.06.22
+	for <multiple recipients>
+	(version=SSLv3 cipher=RC4-SHA bits=128/128);
+	Tue, 11 Feb 2014 08:06:22 -0800 (PST)
+Date: Tue, 11 Feb 2014 20:06:20 +0400
+From: Andrey Borzenkov <arvidjaar@gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: [PATCHv2] EFI - PXE - include details from proxy
 	(altserviceboot) offer when available (resend)
-Thread-Index: Ac8mz88KE3MR+O6YSraOcbyVsesAnQ==
-Date: Tue, 11 Feb 2014 02:20:19 +0000
-Message-ID: <6D165E863E048E4D86C25F15CEA5329787074F32@ORSMSX109.amr.corp.intel.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-x-originating-ip: [10.22.254.139]
-Content-Type: text/plain; charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
-MIME-Version: 1.0
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 192.55.52.88
+Message-ID: <20140211200620.31c3459a@opensuse.site>
+In-Reply-To: <6D165E863E048E4D86C25F15CEA5329787074F32@ORSMSX109.amr.corp.intel.com>
+References: <6D165E863E048E4D86C25F15CEA5329787074F32@ORSMSX109.amr.corp.intel.com>
+X-Mailer: Claws Mail 3.9.2 (GTK+ 2.24.22; x86_64-suse-linux-gnu)
+Mime-Version: 1.0
+Content-Type: text/plain; charset=KOI8-R
+Content-Transfer-Encoding: 8bit
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2a00:1450:4010:c03::22b
+Cc: joseph.t.mroczek@intel.com
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -56,107 +59,93 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 11 Feb 2014 02:20:34 -0000
+X-List-Received-Date: Tue, 11 Feb 2014 16:06:35 -0000
 
-Updated efi api.h with more of pxe mode structure. Definitions from uEFI sp=
-ecification v2.4 errata A.
+÷ Tue, 11 Feb 2014 02:20:19 +0000
+"Mroczek, Joseph T" <joseph.t.mroczek@intel.com> ÐÉÛÅÔ:
 
-I had to update the typedef for grub_efi_ip_address_t, but it did not seem =
-to be used anywhere at this point.
+> Updated efi api.h with more of pxe mode structure. Definitions from uEFI specification v2.4 errata A.
+> 
+> I had to update the typedef for grub_efi_ip_address_t, but it did not seem to be used anywhere at this point.
+> 
+> There is a minor issue that it is still not capturing the file name. It is beyond my skill level to track down exactly why and fix it safely.
+> 
+> Please let me know if there is anything more I can do.
+> 
+> ~joe
+> 
+> diff -Naur grub-2.02~beta2/grub-core/net/drivers/efi/efinet.c grub-2.02~beta2-bug41488-jtm/grub-core/net/drivers/efi/efinet.c
+> --- grub-2.02~beta2/grub-core/net/drivers/efi/efinet.c 2013-12-24 11:29:27.000000000 -0500
+> +++ grub-2.02~beta2-bug41488-jtm/grub-core/net/drivers/efi/efinet.cššššššššššššššš 2014-02-10 20:21:29.342895600 -0500
+> @@ -250,6 +250,12 @@
+> šššššššššššššššššššššššššššššššššššššššššššššššššššššššššššššš šššš&pxe_mode->dhcp_ack,
+> šššššššššššššššššššššššššššššššššššššššššššššššššššššššššššššš ššššsizeof (pxe_mode->dhcp_ack),
+> šššššššššššššššššššššššššššššššššššššššššššššššššššššššššššššš šššš1, device, path);
+> +ššš if (pxe_mode->proxy_offer_received)
 
-There is a minor issue that it is still not capturing the file name. It is =
-beyond my skill level to track down exactly why and fix it safely.
+Should not preceding grub_net_configure_by_dhcp_ack be made conditional
+on pxe_mode->dhcp_ack_received as well?
 
-Please let me know if there is anything more I can do.
-
-~joe
-
-diff -Naur grub-2.02~beta2/grub-core/net/drivers/efi/efinet.c grub-2.02~bet=
-a2-bug41488-jtm/grub-core/net/drivers/efi/efinet.c
---- grub-2.02~beta2/grub-core/net/drivers/efi/efinet.c 2013-12-24 11:29:27.=
-000000000 -0500
-+++ grub-2.02~beta2-bug41488-jtm/grub-core/net/drivers/efi/efinet.c=A0=A0=
-=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 2014-02-10 20:21:29.342895600 -0500
-@@ -250,6 +250,12 @@
-=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=
-=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=
-=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 =A0=A0=A0=A0&pxe_mode->dhcp_ack,
-=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=
-=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=
-=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 =A0=A0=A0=A0sizeof (pxe_mode->dhcp_ack=
-),
-=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=
-=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=
-=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 =A0=A0=A0=A01, device, path);
-+=A0=A0=A0 if (pxe_mode->proxy_offer_received)
-+=A0=A0=A0=A0=A0 grub_net_configure_by_dhcp_ack (card->name, card, 0,
-+=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=
-=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=
-=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 =A0=A0=A0 (struct grub_net_bootp_packet *=
-)
-+=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=
-=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=
-=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 =A0=A0=A0 &pxe_mode->proxy_offer,
-+=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=
-=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=
-=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 =A0=A0=A0 sizeof (pxe_mode->proxy_offer),
-+=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=
-=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=
-=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 =A0=A0=A0 1, device, path);
-=A0=A0=A0=A0 return;
-=A0=A0 }
-}
-diff -Naur grub-2.02~beta2/include/grub/efi/api.h grub-2.02~beta2-bug41488-=
-jtm/include/grub/efi/api.h
---- grub-2.02~beta2/include/grub/efi/api.h=A0=A0=A0=A0=A0=A0=A0=A0 2013-12-=
-24 12:04:54.000000000 -0500
-+++ grub-2.02~beta2-bug41488-jtm/include/grub/efi/api.h=A0=A0=A0=A0=A0=A0=
-=A0 2014-02-10 20:30:32.754895600 -0500
-@@ -526,7 +526,7 @@
-typedef grub_uint8_t grub_efi_mac_address_t[32];
-typedef grub_uint8_t grub_efi_ipv4_address_t[4];
-typedef grub_uint16_t grub_efi_ipv6_address_t[8];
--typedef grub_uint8_t grub_efi_ip_address_t[8] __attribute__ ((aligned(4)))=
-;
-+typedef grub_uint8_t grub_efi_ip_address_t[16] __attribute__ ((aligned(4))=
-);
-typedef grub_efi_uint64_t grub_efi_physical_address_t;
-typedef grub_efi_uint64_t grub_efi_virtual_address_t;
-
-@@ -1342,12 +1342,33 @@
-
-=A0typedef struct grub_efi_pxe_mode
-{
--=A0 grub_uint8_t unused[52];
-+=A0 grub_uint8_t started;
-+=A0 grub_uint8_t ipv6_available;
-+=A0 grub_uint8_t ipv6_supported;
-+=A0 grub_uint8_t using_ipv6;
-+=A0 grub_uint8_t bis_supported;
-+=A0 grub_uint8_t bis_detected;
-+=A0 grub_uint8_t auto_arp;
-+=A0 grub_uint8_t send_guid;
-+=A0 grub_uint8_t dhcp_discover_valid;
-+=A0 grub_uint8_t dhcp_ack_received;
-+=A0 grub_uint8_t proxy_offer_received;
-+=A0 grub_uint8_t pxe_discover_valid;
-+=A0 grub_uint8_t pxe_reply_received;
-+=A0 grub_uint8_t pxe_bis_reply_received;
-+=A0 grub_uint8_t icmp_error_received;
-+=A0 grub_uint8_t tftp_error_received;
-+=A0 grub_uint8_t make_callbacks;
-+=A0 grub_uint8_t ttl;
-+=A0 grub_uint8_t tos;
-+=A0 grub_efi_ip_address_t station_ip;
-+=A0 grub_efi_ip_address_t subnet_mask;
-=A0=A0 grub_efi_pxe_packet_t dhcp_discover;
-=A0=A0 grub_efi_pxe_packet_t dhcp_ack;
-=A0=A0 grub_efi_pxe_packet_t proxy_offer;
-=A0=A0 grub_efi_pxe_packet_t pxe_discover;
-=A0=A0 grub_efi_pxe_packet_t pxe_reply;
-+=A0 grub_efi_pxe_packet_t pxe_bis_reply;
-} grub_efi_pxe_mode_t;
-
-=A0typedef struct grub_efi_pxe
+> +ššššš grub_net_configure_by_dhcp_ack (card->name, card, 0,
+> +šššššššššššššššššššššššššššššššššššššššššššššššššššššššššššš ššš (struct grub_net_bootp_packet *)
+> +šššššššššššššššššššššššššššššššššššššššššššššššššššššššššššš ššš &pxe_mode->proxy_offer,
+> +šššššššššššššššššššššššššššššššššššššššššššššššššššššššššššš ššš sizeof (pxe_mode->proxy_offer),
+> +šššššššššššššššššššššššššššššššššššššššššššššššššššššššššššš ššš 1, device, path);
+> šššš return;
+> šš }
+> }
+> diff -Naur grub-2.02~beta2/include/grub/efi/api.h grub-2.02~beta2-bug41488-jtm/include/grub/efi/api.h
+> --- grub-2.02~beta2/include/grub/efi/api.hšššššššš 2013-12-24 12:04:54.000000000 -0500
+> +++ grub-2.02~beta2-bug41488-jtm/include/grub/efi/api.hššššššš 2014-02-10 20:30:32.754895600 -0500
+> @@ -526,7 +526,7 @@
+> typedef grub_uint8_t grub_efi_mac_address_t[32];
+> typedef grub_uint8_t grub_efi_ipv4_address_t[4];
+> typedef grub_uint16_t grub_efi_ipv6_address_t[8];
+> -typedef grub_uint8_t grub_efi_ip_address_t[8] __attribute__ ((aligned(4)));
+> +typedef grub_uint8_t grub_efi_ip_address_t[16] __attribute__ ((aligned(4)));
+> typedef grub_efi_uint64_t grub_efi_physical_address_t;
+> typedef grub_efi_uint64_t grub_efi_virtual_address_t;
+> 
+> @@ -1342,12 +1342,33 @@
+> 
+> štypedef struct grub_efi_pxe_mode
+> {
+> -š grub_uint8_t unused[52];
+> +š grub_uint8_t started;
+> +š grub_uint8_t ipv6_available;
+> +š grub_uint8_t ipv6_supported;
+> +š grub_uint8_t using_ipv6;
+> +š grub_uint8_t bis_supported;
+> +š grub_uint8_t bis_detected;
+> +š grub_uint8_t auto_arp;
+> +š grub_uint8_t send_guid;
+> +š grub_uint8_t dhcp_discover_valid;
+> +š grub_uint8_t dhcp_ack_received;
+> +š grub_uint8_t proxy_offer_received;
+> +š grub_uint8_t pxe_discover_valid;
+> +š grub_uint8_t pxe_reply_received;
+> +š grub_uint8_t pxe_bis_reply_received;
+> +š grub_uint8_t icmp_error_received;
+> +š grub_uint8_t tftp_error_received;
+> +š grub_uint8_t make_callbacks;
+> +š grub_uint8_t ttl;
+> +š grub_uint8_t tos;
+> +š grub_efi_ip_address_t station_ip;
+> +š grub_efi_ip_address_t subnet_mask;
+> šš grub_efi_pxe_packet_t dhcp_discover;
+> šš grub_efi_pxe_packet_t dhcp_ack;
+> šš grub_efi_pxe_packet_t proxy_offer;
+> šš grub_efi_pxe_packet_t pxe_discover;
+> šš grub_efi_pxe_packet_t pxe_reply;
+> +š grub_efi_pxe_packet_t pxe_bis_reply;
+> } grub_efi_pxe_mode_t;
+> 
+> štypedef struct grub_efi_pxe
+> 
+> 
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
 
 
