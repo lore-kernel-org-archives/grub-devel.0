@@ -1,54 +1,55 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1WDjyy-0005Ve-1s
-	for mharc-grub-devel@gnu.org; Wed, 12 Feb 2014 19:16:48 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:50732)
+	id 1WDqHL-0008Jc-0Y
+	for mharc-grub-devel@gnu.org; Thu, 13 Feb 2014 02:00:11 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:43069)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <sevenbitstech@gmail.com>) id 1WDjyr-0005Un-OT
-	for grub-devel@gnu.org; Wed, 12 Feb 2014 19:16:46 -0500
+	(envelope-from <phcoder@gmail.com>) id 1WDqHD-0008EI-Nk
+	for grub-devel@gnu.org; Thu, 13 Feb 2014 02:00:09 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <sevenbitstech@gmail.com>) id 1WDjyn-0000iY-1H
-	for grub-devel@gnu.org; Wed, 12 Feb 2014 19:16:41 -0500
-Received: from mail-qc0-x22a.google.com ([2607:f8b0:400d:c01::22a]:34666)
+	(envelope-from <phcoder@gmail.com>) id 1WDqH8-0007U9-9Y
+	for grub-devel@gnu.org; Thu, 13 Feb 2014 02:00:03 -0500
+Received: from mail-ea0-x22e.google.com ([2a00:1450:4013:c01::22e]:53280)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <sevenbitstech@gmail.com>) id 1WDjym-0000iS-TL
-	for grub-devel@gnu.org; Wed, 12 Feb 2014 19:16:36 -0500
-Received: by mail-qc0-f170.google.com with SMTP id e9so16808241qcy.15
-	for <grub-devel@gnu.org>; Wed, 12 Feb 2014 16:16:36 -0800 (PST)
+	(envelope-from <phcoder@gmail.com>) id 1WDqH8-0007U3-2C
+	for grub-devel@gnu.org; Thu, 13 Feb 2014 01:59:58 -0500
+Received: by mail-ea0-f174.google.com with SMTP id z10so1566299ead.19
+	for <grub-devel@gnu.org>; Wed, 12 Feb 2014 22:59:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=from:content-type:message-id:mime-version:subject:date:references
-	:to:in-reply-to;
-	bh=/BcRAV4qum2q7DEmb1o2PUiJTBZ6dKOkf+sjvb2vAB4=;
-	b=W6jdME7aZaNEnyGdGlmaJ5hTN5kEY4EIMw0e+tWPYFj3pyAitByewCDgJe0ni3k66C
-	EfGvhew1jbVCE9elxRM91/B3jmi014FDdOcLOr1iIE3p7Z6ufPQ9SRa2Ps02FEQMipk1
-	BtC780wiq5mSI8ZyvtQ9PNlckO31HMlpFTW9EJ0UBvgNgUaPuDe/knxzFst9M2n7x0We
-	LHK/zEthONDu3/s5elephdZvY6Pst4pJnGdWrEx3SF9JY85u5aQpnNgFsK6KJDys3hdT
-	j0SJBbZktH98bg8i9EgWL4e8eTGfEyM8SwvTVQiSRR3oOMzQG++eXMCO7rP1MqhzXMu6
-	Ehqg==
-X-Received: by 10.140.26.240 with SMTP id 103mr42324933qgv.92.1392250595900;
-	Wed, 12 Feb 2014 16:16:35 -0800 (PST)
-Received: from [10.0.1.108] (c-98-216-17-157.hsd1.nh.comcast.net.
-	[98.216.17.157])
-	by mx.google.com with ESMTPSA id w9sm142549qax.3.2014.02.12.16.16.34
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type;
+	bh=J8tfa9RS28YQVUpj9SXk/Ru28Nm143q/b9ALlvCyXLo=;
+	b=JoTOYwV6TuxopToxFl332QNC+BZfjffgnEsl71Plp26FO3XWBXITEm/19J1xPDueHe
+	rqo4jtwfxpVFfXAzAqB/HCy3ZdzgaI3dg/jTF6CBN/mMSu5qsDOOtdQ3lxdhMy8znSDe
+	+rcl5RFZqu3yXZwUJuDgOvGuJDreEtsjq2lLy7tKID5kFR8ueTM77RH7RLQDoBzEu7gw
+	2/qnE+YDHXTrYYqF6SnRP9hiVxjzDVj2Blq+2NgbUfWkkIsL8xVm3bVWWGhV7zudpQYR
+	reK/nYeVphA2IrPwymTGrYJ2eevx0tJZskIh+pF7Nz+AwmtcVFAho3rsSArBrlSOMI/I
+	TlOg==
+X-Received: by 10.15.99.201 with SMTP id bl49mr9301619eeb.53.1392274796688;
+	Wed, 12 Feb 2014 22:59:56 -0800 (PST)
+Received: from [192.168.42.92] (247-236.197-178.cust.bluewin.ch.
+	[178.197.236.247])
+	by mx.google.com with ESMTPSA id g1sm3336317eet.6.2014.02.12.22.59.52
 	for <grub-devel@gnu.org>
 	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Wed, 12 Feb 2014 16:16:35 -0800 (PST)
-From: SevenBits <sevenbitstech@gmail.com>
-Content-Type: multipart/signed;
-	boundary="Apple-Mail=_C3E50959-4363-41E3-AAB0-0ECB1B84FF5A";
-	protocol="application/pgp-signature"; micalg=pgp-sha512
-Message-Id: <1F68B131-2351-4B10-9458-99FDE75B4293@gmail.com>
-Mime-Version: 1.0 (Mac OS X Mail 7.1 \(1827\))
-Subject: Re: troubleshooting boot hang
-Date: Wed, 12 Feb 2014 19:16:32 -0500
-References: <D6154E3D-520D-4955-A7F6-855BE34955C0@colorremedies.com>
-	<CAHh2SOQUR_KK4GUfDC7FGrSD3WZaAX9asS0vbVdd3Oivsqf5bw@mail.gmail.com>
-	<172A8C27-2431-456B-A8F4-2F3885908287@colorremedies.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-In-Reply-To: <172A8C27-2431-456B-A8F4-2F3885908287@colorremedies.com>
-X-Mailer: Apple Mail (2.1827)
+	Wed, 12 Feb 2014 22:59:54 -0800 (PST)
+Message-ID: <52FC6D66.7000902@gmail.com>
+Date: Thu, 13 Feb 2014 07:59:50 +0100
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:24.0) Gecko/20100101 Icedove/24.2.0
+MIME-Version: 1.0
+To: grub-devel@gnu.org
+Subject: Re: Drive not always detected with coreboot and GRUB 2 payload
+References: <1392245158.4489.180.camel@mattotaupa>
+In-Reply-To: <1392245158.4489.180.camel@mattotaupa>
+X-Enigmail-Version: 1.6
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="CQkRRGMrlPPO6SOQxBsJkKLxHjBNVcOtF"
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2607:f8b0:400d:c01::22a
+X-Received-From: 2a00:1450:4013:c01::22e
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -61,76 +62,65 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 13 Feb 2014 00:16:46 -0000
+X-List-Received-Date: Thu, 13 Feb 2014 07:00:09 -0000
 
-
---Apple-Mail=_C3E50959-4363-41E3-AAB0-0ECB1B84FF5A
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+--CQkRRGMrlPPO6SOQxBsJkKLxHjBNVcOtF
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain;
-	charset=windows-1252
 
-On Feb 12, 2014, at 7:13 PM, Chris Murphy <lists@colorremedies.com> =
-wrote:
+On 12.02.2014 23:45, Paul Menzel wrote:
+> Dear GRUB folks,
+>=20
+>=20
+> using the Asus M2V-MX SE with coreboot and GRUB 2 as payload, sometimes=
 
+> the attached hard drive is not detected. I was not able to figure out
+> what the reason is, I just know that I did not experience that problem
+> using SeaBIOS as a payload.
 >=20
-> On Feb 10, 2014, at 3:40 PM, Jordan Uggla <jordan.uggla@gmail.com> =
-wrote:
->=20
->> On Thu, Feb 6, 2014 at 7:56 AM, Chris Murphy =
-<lists@colorremedies.com> wrote:
->>>=20
->>> GRUB 2.00-25 (Fedora 20) booting a 2011 MacbookPro in EFI mode.
->>>=20
->>> About 1 in 4 times, I get a boot hang with a particular kernel =
-entry. I choose the entry in grub, press return, the grub menu goes away =
-and is replaced with a black screen with a white _ and that's it. =
-Nothing.
->>>=20
->>> If I add 'set debug=3Dall' right before the linuxefi line
->>=20
->> Can you reproduce this problem using the "linux" and "initrd" =
-commands
->> rather than "linuxefi" and "initrdefi"?
->=20
-> I haven't tried it. I'm fairly certain it was a bad kernel build or =
-rpm download because it hasn't happened with any kernel before or since; =
-yet it has the same transient occurrence even after reinstalling =
-regardless of Btrfs compression options. If it's useful, I'll try to =
-reproduce with linuxefi/initrdefi and if so, try to reproduce with =
-linux/initrd.
+=46rom dmesg it looks like special driver (sata_via) is used for this. No=
 
-linuxefi is a nonstandard command I believe, added in by a downstream =
-source. It=92s always better to test with standard commands here.
+idea why it wasn't a problem for SeaBIOS.
+> The drive is connecting using the SATA interface but the board does not=
 
+> support AHCI.
+>=20
+> On the GRUB command line interface, entering `ls` the drive is not
+> shown.
+>=20
+> Please find the coreboot log of a boot where the drive was not detected=
+
+> attached.
 >=20
 >=20
-> Chris Murphy
+> Thanks,
+>=20
+> Paul
+>=20
+>=20
+>=20
 > _______________________________________________
-> Help-grub mailing list
-> Help-grub@gnu.org
-> https://lists.gnu.org/mailman/listinfo/help-grub
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+>=20
 
 
---Apple-Mail=_C3E50959-4363-41E3-AAB0-0ECB1B84FF5A
-Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment;
-	filename=signature.asc
-Content-Type: application/pgp-signature;
-	name=signature.asc
-Content-Description: Message signed with OpenPGP using GPGMail
+
+--CQkRRGMrlPPO6SOQxBsJkKLxHjBNVcOtF
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
-Version: GnuPG/MacGPG2 v2.0.20 (Darwin)
-Comment: GPGTools - http://gpgtools.org
+Version: GnuPG v1
+Comment: Using GnuPG with Icedove - http://www.enigmail.net/
 
-iQEcBAEBCgAGBQJS/A7hAAoJEFbRvtGxmFPEGn8H/1phQKKhG/c7pEFNR8NEt+ov
-5gz2aSW1z6odYaQqRFdPDiqjbNCTZqnB6rKFiTvX2OFlpAZM9brsEVXR66F257kH
-sbUrUXLEPqiUAo9B+A12vuLpiuJiGbrAAAyjpdhgorMJLEJQgW/bRboc7/U4G+Kk
-X9lgGKHd/KZnoxJFErksso402PE2bVCTeJTM9OiAjPghhPaXXHZ0mVqM4Xn9Dq9R
-FYavkFCSFOEjDJ9ENCRc4ILoy9VyUBBuEbtmIbN2L3h0pCSgzS0mlX0f7anjwme6
-SSB87Xt+ZSHELtayFigTaj0Ce8wITJzxZAIDt6HKOxS+K50vHuC3aqTTVUZ8FHI=
-=URfq
+iF4EAREKAAYFAlL8bWYACgkQmBXlbbo5nOsI5QD+JMn82pDDKEFnUNH13NcKFkFL
+NCt7GZ9w5Za32+4DHgQBAKbo3qnLPgmBapQupy+9QOXthSH7za85BwosrDcGSCtA
+=kTlI
 -----END PGP SIGNATURE-----
 
---Apple-Mail=_C3E50959-4363-41E3-AAB0-0ECB1B84FF5A--
+--CQkRRGMrlPPO6SOQxBsJkKLxHjBNVcOtF--
 
