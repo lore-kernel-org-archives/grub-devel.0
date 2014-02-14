@@ -1,55 +1,46 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1WDsRB-0006nf-Vw
-	for mharc-grub-devel@gnu.org; Thu, 13 Feb 2014 04:18:30 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:36303)
+	id 1WE89L-000814-FW
+	for mharc-grub-devel@gnu.org; Thu, 13 Feb 2014 21:05:07 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:45771)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1WDsR1-0006Ui-Nf
-	for grub-devel@gnu.org; Thu, 13 Feb 2014 04:18:28 -0500
+	(envelope-from <joseph.t.mroczek@intel.com>) id 1WE89E-0007rA-1E
+	for grub-devel@gnu.org; Thu, 13 Feb 2014 21:05:06 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1WDsQq-0005TA-30
-	for grub-devel@gnu.org; Thu, 13 Feb 2014 04:18:19 -0500
-Received: from mail-ee0-x233.google.com ([2a00:1450:4013:c00::233]:47795)
+	(envelope-from <joseph.t.mroczek@intel.com>) id 1WE898-0001oS-1G
+	for grub-devel@gnu.org; Thu, 13 Feb 2014 21:04:59 -0500
+Received: from mga11.intel.com ([192.55.52.93]:17548)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1WDsQp-0005Sk-PB
-	for grub-devel@gnu.org; Thu, 13 Feb 2014 04:18:07 -0500
-Received: by mail-ee0-f51.google.com with SMTP id b57so4884697eek.10
-	for <grub-devel@gnu.org>; Thu, 13 Feb 2014 01:18:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type;
-	bh=UUdmNkcWUxaMMk5m1xlfIvIzSyQldvPEArXU3ocb/X8=;
-	b=mUuVFAgSWnCxPubrXdrHR8hTxUFNdR7Fc8SfIlKtr62t5l1JuO9oPzmdadRAIM1vt2
-	PJ9Wzw+uWgs+beYzllHhi0f2qAbloIFdzjhX0aamJlmYu3aZzlkIpyD2weGqzyBHxDrl
-	hg8qT5O2sm9bn1nWz6bJXF/R27dmbpB5Isg0bSMhi+jA3d9gcPzKjmfl6vLvpJoaM4gD
-	4dHVVOZGpg5Nlww+U19Fq3Uyw+kS2P7egmkQmmMtHG29CDb2k+rB3dstFlJbjOqg6Zun
-	WTM6OU1ElKfXzUIb+nxuRCa2k+Kao+Ye3zZYaG0630TE9wK8z0Wb3ur8FDP0fWhZA1qO
-	K2pg==
-X-Received: by 10.15.90.203 with SMTP id q51mr707052eez.6.1392283086874;
-	Thu, 13 Feb 2014 01:18:06 -0800 (PST)
-Received: from [10.2.38.147] (public-docking-pat-hg-mapped-0021.ethz.ch.
-	[195.176.110.86])
-	by mx.google.com with ESMTPSA id v6sm4610894eef.2.2014.02.13.01.18.04
-	for <grub-devel@gnu.org>
-	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Thu, 13 Feb 2014 01:18:05 -0800 (PST)
-Message-ID: <52FC8DBD.7080603@gmail.com>
-Date: Thu, 13 Feb 2014 10:17:49 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:24.0) Gecko/20100101 Icedove/24.2.0
-MIME-Version: 1.0
+	(envelope-from <joseph.t.mroczek@intel.com>) id 1WE897-0001nw-HB
+	for grub-devel@gnu.org; Thu, 13 Feb 2014 21:04:53 -0500
+Received: from fmsmga002.fm.intel.com ([10.253.24.26])
+	by fmsmga102.fm.intel.com with ESMTP; 13 Feb 2014 18:04:38 -0800
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="4.95,842,1384329600"; d="scan'208";a="481253247"
+Received: from orsmsx105.amr.corp.intel.com ([10.22.225.132])
+	by fmsmga002.fm.intel.com with ESMTP; 13 Feb 2014 18:04:36 -0800
+Received: from orsmsx109.amr.corp.intel.com ([169.254.2.231]) by
+	ORSMSX105.amr.corp.intel.com ([169.254.4.200]) with mapi id
+	14.03.0123.003; Thu, 13 Feb 2014 18:04:36 -0800
+From: "Mroczek, Joseph T" <joseph.t.mroczek@intel.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: Drive not always detected with coreboot and GRUB 2 payload
-References: <1392245158.4489.180.camel@mattotaupa>
-In-Reply-To: <1392245158.4489.180.camel@mattotaupa>
-X-Enigmail-Version: 1.6
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="wK48V7CtfCoihkHnGER3JEuGQ77XXleAT"
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:4013:c00::233
+Subject: [PATCHv3] EFI - PXE - include details from proxy	(altserviceboot)
+	offer when available - Bug 41488
+Thread-Topic: [PATCHv3] EFI - PXE - include details from proxy
+	(altserviceboot) offer when available - Bug 41488
+Thread-Index: Ac8pKFLh0WEX/u4LRi2Bk4BOdUUIKQ==
+Date: Fri, 14 Feb 2014 02:04:36 +0000
+Message-ID: <6D165E863E048E4D86C25F15CEA532978707724B@ORSMSX109.amr.corp.intel.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+x-originating-ip: [10.22.254.140]
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 192.55.52.93
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -62,34 +53,191 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 13 Feb 2014 09:18:28 -0000
+X-List-Received-Date: Fri, 14 Feb 2014 02:05:06 -0000
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---wK48V7CtfCoihkHnGER3JEuGQ77XXleAT
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Hello:
 
-On 12.02.2014 23:45, Paul Menzel wrote:
-> On the GRUB command line interface, entering `ls` the drive is not
-> shown.
-Could you try repeated "ls"? Perhaps sth is problematic in hotplug logic
-(ATA drives are always handled as hotplugged to avoid waiting fo spinup
-of disks that we don't need)
+Here is an updated patch. The patch now combines data from both packets int=
+o a single source before sending to configure_by_dhcp_ack.
+
+This patch resolved the issues with not configuring, however it seems to ha=
+ve unconvered another issue, where grub uses wrong mac address when attempt=
+ing to communicate with tftp server.
+
+As always, please let me know what I can do to help get this issue resolved=
+.
+
+~joe
 
 
---wK48V7CtfCoihkHnGER3JEuGQ77XXleAT
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1
-Comment: Using GnuPG with Icedove - http://www.enigmail.net/
-
-iF4EAREKAAYFAlL8jcwACgkQmBXlbbo5nOu/QAD/TOnMELIzr3QtOjyGFU+EIlv+
-0lXzB+UNuKEgU+MvYPsA/i8SpJJYKapjpEZjBexksojj/x5oukcguLBVcLrvvgOz
-=8ELR
------END PGP SIGNATURE-----
-
---wK48V7CtfCoihkHnGER3JEuGQ77XXleAT--
+diff -Naur grub-2.02~beta2/grub-core/net/bootp.c grub-2.02~beta2-bug41488-j=
+tm2/grub-core/net/bootp.c
+--- grub-2.02~beta2/grub-core/net/bootp.c	2013-12-24 11:40:31.000000000 -05=
+00
++++ grub-2.02~beta2-bug41488-jtm2/grub-core/net/bootp.c	2014-02-13 17:57:57=
+.402895600 -0500
+@@ -161,6 +161,50 @@
+=20
+ #define OFFSET_OF(x, y) ((grub_size_t)((grub_uint8_t *)((y)->x) - (grub_ui=
+nt8_t *)(y)))
+=20
++void grub_net_merge_dhcp_ack (struct grub_net_bootp_packet *target,
++                              struct grub_net_bootp_packet *source)
++{
++  grub_uint8_t i;
++
++  if (source->opcode)
++    target->opcode =3D source->opcode;
++  if (source->hw_type)
++    target->hw_type =3D source->hw_type;
++  if (source->hw_len)
++    target->hw_len =3D source->hw_len;
++  if (source->gate_hops)
++    target->gate_hops =3D source->gate_hops;
++  if (source->ident)
++    target->ident =3D source->ident;
++  if (source->seconds)
++    target->seconds =3D source->seconds;
++  if (source->flags)
++    target->flags =3D source->flags;
++  if (source->client_ip)
++    target->client_ip =3D source->client_ip;
++  if (source->your_ip)
++    target->your_ip =3D source->your_ip;
++  if (source->server_ip)
++    target->server_ip =3D source->server_ip;
++  if (source->gateway_ip)
++    target->gateway_ip =3D source->gateway_ip;
++  if (source->mac_addr)
++    grub_memcpy (&target->mac_addr, &source->mac_addr, 6);
++  for (i =3D 0 ; i > 64 ; ++i)
++   if (source->server_name[i])
++     {
++       grub_memcpy (&target->server_name, &source->server_name, 64);
++       break;
++     }
++  for (i =3D 0 ; i > 128 ; ++i)
++   if (source->boot_file[i])
++     {
++       grub_memcpy (&target->boot_file, &source->boot_file, 128);
++       break;
++     }
++}
++
++
+ struct grub_net_network_level_interface *
+ grub_net_configure_by_dhcp_ack (const char *name,
+ 				struct grub_net_card *card,
+diff -Naur grub-2.02~beta2/grub-core/net/drivers/efi/efinet.c grub-2.02~bet=
+a2-bug41488-jtm2/grub-core/net/drivers/efi/efinet.c
+--- grub-2.02~beta2/grub-core/net/drivers/efi/efinet.c	2013-12-24 11:29:27.=
+000000000 -0500
++++ grub-2.02~beta2-bug41488-jtm2/grub-core/net/drivers/efi/efinet.c	2014-0=
+2-13 18:06:05.718895600 -0500
+@@ -223,6 +223,7 @@
+ {
+   struct grub_net_card *card;
+   grub_efi_device_path_t *dp;
++  struct grub_net_bootp_packet *combined_bootp =3D NULL;
+=20
+   dp =3D grub_efi_get_device_path (hnd);
+   if (! dp)
+@@ -245,11 +246,22 @@
+     if (! pxe)
+       continue;
+     pxe_mode =3D pxe->mode;
+-    grub_net_configure_by_dhcp_ack (card->name, card, 0,
+-				    (struct grub_net_bootp_packet *)
+-				    &pxe_mode->dhcp_ack,
+-				    sizeof (pxe_mode->dhcp_ack),
+-				    1, device, path);
++    if (pxe_mode->proxy_offer_received)
++      {
++        combined_bootp =3D grub_zalloc (sizeof (*combined_bootp));
++        grub_net_merge_dhcp_ack (combined_bootp, (struct grub_net_bootp_pa=
+cket *) pxe_mode->proxy_offer);
++        grub_net_merge_dhcp_ack (combined_bootp, (struct grub_net_bootp_pa=
+cket *) pxe_mode->dhcp_ack);
++        grub_net_configure_by_dhcp_ack (card->name, card, 0,
++                                        combined_bootp,
++										 sizeof (combined_bootp),
++										 1, device, path);
++      }
++    else
++      grub_net_configure_by_dhcp_ack (card->name, card, 0,
++ 									   (struct grub_net_bootp_packet *)
++									   &pxe_mode->dhcp_ack,
++									   sizeof (pxe_mode->dhcp_ack),
++									   1, device, path);
+     return;
+   }
+ }
+diff -Naur grub-2.02~beta2/include/grub/efi/api.h grub-2.02~beta2-bug41488-=
+jtm2/include/grub/efi/api.h
+--- grub-2.02~beta2/include/grub/efi/api.h	2013-12-24 12:04:54.000000000 -0=
+500
++++ grub-2.02~beta2-bug41488-jtm2/include/grub/efi/api.h	2014-02-13 12:31:0=
+0.026895600 -0500
+@@ -526,7 +526,7 @@
+ typedef grub_uint8_t grub_efi_mac_address_t[32];
+ typedef grub_uint8_t grub_efi_ipv4_address_t[4];
+ typedef grub_uint16_t grub_efi_ipv6_address_t[8];
+-typedef grub_uint8_t grub_efi_ip_address_t[8] __attribute__ ((aligned(4)))=
+;
++typedef grub_uint8_t grub_efi_ip_address_t[16] __attribute__ ((aligned(4))=
+);
+ typedef grub_efi_uint64_t grub_efi_physical_address_t;
+ typedef grub_efi_uint64_t grub_efi_virtual_address_t;
+=20
+@@ -1342,12 +1342,33 @@
+=20
+ typedef struct grub_efi_pxe_mode
+ {
+-  grub_uint8_t unused[52];
++  grub_uint8_t started;
++  grub_uint8_t ipv6_available;
++  grub_uint8_t ipv6_supported;
++  grub_uint8_t using_ipv6;
++  grub_uint8_t bis_supported;
++  grub_uint8_t bis_detected;
++  grub_uint8_t auto_arp;
++  grub_uint8_t send_guid;
++  grub_uint8_t dhcp_discover_valid;
++  grub_uint8_t dhcp_ack_received;
++  grub_uint8_t proxy_offer_received;
++  grub_uint8_t pxe_discover_valid;
++  grub_uint8_t pxe_reply_received;
++  grub_uint8_t pxe_bis_reply_received;
++  grub_uint8_t icmp_error_received;
++  grub_uint8_t tftp_error_received;
++  grub_uint8_t make_callbacks;
++  grub_uint8_t ttl;
++  grub_uint8_t tos;
++  grub_efi_ip_address_t station_ip;
++  grub_efi_ip_address_t subnet_mask;
+   grub_efi_pxe_packet_t dhcp_discover;
+   grub_efi_pxe_packet_t dhcp_ack;
+   grub_efi_pxe_packet_t proxy_offer;
+   grub_efi_pxe_packet_t pxe_discover;
+   grub_efi_pxe_packet_t pxe_reply;
++  grub_efi_pxe_packet_t pxe_bis_reply;
+ } grub_efi_pxe_mode_t;
+=20
+ typedef struct grub_efi_pxe
+diff -Naur grub-2.02~beta2/include/grub/net.h grub-2.02~beta2-bug41488-jtm2=
+/include/grub/net.h
+--- grub-2.02~beta2/include/grub/net.h	2013-12-24 11:40:31.000000000 -0500
++++ grub-2.02~beta2-bug41488-jtm2/include/grub/net.h	2014-02-13 17:54:05.77=
+4895600 -0500
+@@ -436,6 +436,10 @@
+     GRUB_NET_BOOTP_END =3D 0xff
+   };
+=20
++void=20
++grub_net_merge_dhcp_ack (struct grub_net_bootp_packet *target,
++			 struct grub_net_bootp_packet *source);
++
+ struct grub_net_network_level_interface *
+ grub_net_configure_by_dhcp_ack (const char *name,
+ 				struct grub_net_card *card,
 
