@@ -1,46 +1,38 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1WE89L-000814-FW
-	for mharc-grub-devel@gnu.org; Thu, 13 Feb 2014 21:05:07 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:45771)
+	id 1WEgXc-000342-1k
+	for mharc-grub-devel@gnu.org; Sat, 15 Feb 2014 09:48:28 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:40986)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <joseph.t.mroczek@intel.com>) id 1WE89E-0007rA-1E
-	for grub-devel@gnu.org; Thu, 13 Feb 2014 21:05:06 -0500
+	(envelope-from <arbiel.perlacremaz@gmx.fr>) id 1WEgXS-00032C-ET
+	for grub-devel@gnu.org; Sat, 15 Feb 2014 09:48:25 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <joseph.t.mroczek@intel.com>) id 1WE898-0001oS-1G
-	for grub-devel@gnu.org; Thu, 13 Feb 2014 21:04:59 -0500
-Received: from mga11.intel.com ([192.55.52.93]:17548)
+	(envelope-from <arbiel.perlacremaz@gmx.fr>) id 1WEgXJ-0006fS-Tj
+	for grub-devel@gnu.org; Sat, 15 Feb 2014 09:48:18 -0500
+Received: from mout.gmx.net ([212.227.17.22]:52722)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <joseph.t.mroczek@intel.com>) id 1WE897-0001nw-HB
-	for grub-devel@gnu.org; Thu, 13 Feb 2014 21:04:53 -0500
-Received: from fmsmga002.fm.intel.com ([10.253.24.26])
-	by fmsmga102.fm.intel.com with ESMTP; 13 Feb 2014 18:04:38 -0800
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="4.95,842,1384329600"; d="scan'208";a="481253247"
-Received: from orsmsx105.amr.corp.intel.com ([10.22.225.132])
-	by fmsmga002.fm.intel.com with ESMTP; 13 Feb 2014 18:04:36 -0800
-Received: from orsmsx109.amr.corp.intel.com ([169.254.2.231]) by
-	ORSMSX105.amr.corp.intel.com ([169.254.4.200]) with mapi id
-	14.03.0123.003; Thu, 13 Feb 2014 18:04:36 -0800
-From: "Mroczek, Joseph T" <joseph.t.mroczek@intel.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: [PATCHv3] EFI - PXE - include details from proxy	(altserviceboot)
-	offer when available - Bug 41488
-Thread-Topic: [PATCHv3] EFI - PXE - include details from proxy
-	(altserviceboot) offer when available - Bug 41488
-Thread-Index: Ac8pKFLh0WEX/u4LRi2Bk4BOdUUIKQ==
-Date: Fri, 14 Feb 2014 02:04:36 +0000
-Message-ID: <6D165E863E048E4D86C25F15CEA532978707724B@ORSMSX109.amr.corp.intel.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-x-originating-ip: [10.22.254.140]
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+	(envelope-from <arbiel.perlacremaz@gmx.fr>) id 1WEgXJ-0006eU-Jz
+	for grub-devel@gnu.org; Sat, 15 Feb 2014 09:48:09 -0500
+Received: from [192.168.1.1] ([31.34.87.55]) by mail.gmx.com (mrgmx103) with
+	ESMTPSA (Nemesis) id 0LufbI-1VF7kj0os4-00zlBr for <grub-devel@gnu.org>;
+	Sat, 15 Feb 2014 15:48:05 +0100
+Message-ID: <52FF7E23.8030208@gmx.fr>
+Date: Sat, 15 Feb 2014 15:48:03 +0100
+From: "Arbiel (gmx)" <arbiel.perlacremaz@gmx.fr>
+User-Agent: Mozilla/5.0 (X11; Linux i686;
+	rv:24.0) Gecko/20100101 Thunderbird/24.2.0
 MIME-Version: 1.0
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 192.55.52.93
+To: meierfra@ubuntuforums.org
+Subject: Proposal for fixing bootinfoscript when grub v2.00 sits on the MBR
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+X-Provags-ID: V03:K0:P8uNuEtD5jXekwrqErZWtu3KNYr5djReoBRRrn+zRnhAfdC2CpG
+	Ed1t8krmaVCJJllWks06tq4PyY5lN0A1GDfyE1n3RUPXW5Slrf99PT4JTfXV2hm1D3L5zaF
+	/r/mY5q0uzuvNoGEAvCsM3W8NqCeNr+N1SOAmPmzb1qGVHGxb7gFA6Gtu9V9IokJVr9/Mqe
+	tPrGrQaT3hlj1nkKhsEFA==
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
+X-Received-From: 212.227.17.22
+Cc: The development of GNU GRUB <grub-devel@gnu.org>,
+	"yannubuntu@gmail.com" <yannubuntu@gmail.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -53,191 +45,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 14 Feb 2014 02:05:06 -0000
+X-List-Received-Date: Sat, 15 Feb 2014 14:48:25 -0000
 
-Hello:
+Hi
 
-Here is an updated patch. The patch now combines data from both packets int=
-o a single source before sending to configure_by_dhcp_ack.
+Apparently, you are in charge of maintaining bootinfoscript.
 
-This patch resolved the issues with not configuring, however it seems to ha=
-ve unconvered another issue, where grub uses wrong mac address when attempt=
-ing to communicate with tftp server.
+It turns out that the script does not correctly discriminate grub2's
+versions 1.99 and 2.00.
 
-As always, please let me know what I can do to help get this issue resolved=
-.
+To understand why, I've studied the release available for download at
+http://sourceforge.net/p/bootinfoscript/code/ci/master/tree/
+and used by "boot-repair", a boot repairing tool written by YannUbuntu.
 
-~joe
+I found out that the mistake comes from the fact that bootinfoscript
+looks in core.img for a 6-byte value of "d1 e9 df fe ff ff" and, when
+found, looks at the following two bytes for either "66 90" or "8d b6" to
+deduce that grub2's version is 2.00. For any other value, it deduces the
+version to be 1.99, whereas the latter should be deduced only from a "00
+00" value, if the comments inside the script's code are reliable.
 
+I've installed grub2 v2.00 from a Ubuntu distribution and it happens
+that the two bytes following the "d1 e9 df fe ff ff" token hold a third
+value, namely "8d 76". I obviously do not know whether this third value
+is a "good" value to be considered as a grub v2.00 token or if the
+search for "d1 e9 df fe ff ff" should be continued until it reaches a
+"good" "00 00", "66 90" or "8d b6" value into the two following bytes.
 
-diff -Naur grub-2.02~beta2/grub-core/net/bootp.c grub-2.02~beta2-bug41488-j=
-tm2/grub-core/net/bootp.c
---- grub-2.02~beta2/grub-core/net/bootp.c	2013-12-24 11:40:31.000000000 -05=
-00
-+++ grub-2.02~beta2-bug41488-jtm2/grub-core/net/bootp.c	2014-02-13 17:57:57=
-.402895600 -0500
-@@ -161,6 +161,50 @@
-=20
- #define OFFSET_OF(x, y) ((grub_size_t)((grub_uint8_t *)((y)->x) - (grub_ui=
-nt8_t *)(y)))
-=20
-+void grub_net_merge_dhcp_ack (struct grub_net_bootp_packet *target,
-+                              struct grub_net_bootp_packet *source)
-+{
-+  grub_uint8_t i;
-+
-+  if (source->opcode)
-+    target->opcode =3D source->opcode;
-+  if (source->hw_type)
-+    target->hw_type =3D source->hw_type;
-+  if (source->hw_len)
-+    target->hw_len =3D source->hw_len;
-+  if (source->gate_hops)
-+    target->gate_hops =3D source->gate_hops;
-+  if (source->ident)
-+    target->ident =3D source->ident;
-+  if (source->seconds)
-+    target->seconds =3D source->seconds;
-+  if (source->flags)
-+    target->flags =3D source->flags;
-+  if (source->client_ip)
-+    target->client_ip =3D source->client_ip;
-+  if (source->your_ip)
-+    target->your_ip =3D source->your_ip;
-+  if (source->server_ip)
-+    target->server_ip =3D source->server_ip;
-+  if (source->gateway_ip)
-+    target->gateway_ip =3D source->gateway_ip;
-+  if (source->mac_addr)
-+    grub_memcpy (&target->mac_addr, &source->mac_addr, 6);
-+  for (i =3D 0 ; i > 64 ; ++i)
-+   if (source->server_name[i])
-+     {
-+       grub_memcpy (&target->server_name, &source->server_name, 64);
-+       break;
-+     }
-+  for (i =3D 0 ; i > 128 ; ++i)
-+   if (source->boot_file[i])
-+     {
-+       grub_memcpy (&target->boot_file, &source->boot_file, 128);
-+       break;
-+     }
-+}
-+
-+
- struct grub_net_network_level_interface *
- grub_net_configure_by_dhcp_ack (const char *name,
- 				struct grub_net_card *card,
-diff -Naur grub-2.02~beta2/grub-core/net/drivers/efi/efinet.c grub-2.02~bet=
-a2-bug41488-jtm2/grub-core/net/drivers/efi/efinet.c
---- grub-2.02~beta2/grub-core/net/drivers/efi/efinet.c	2013-12-24 11:29:27.=
-000000000 -0500
-+++ grub-2.02~beta2-bug41488-jtm2/grub-core/net/drivers/efi/efinet.c	2014-0=
-2-13 18:06:05.718895600 -0500
-@@ -223,6 +223,7 @@
- {
-   struct grub_net_card *card;
-   grub_efi_device_path_t *dp;
-+  struct grub_net_bootp_packet *combined_bootp =3D NULL;
-=20
-   dp =3D grub_efi_get_device_path (hnd);
-   if (! dp)
-@@ -245,11 +246,22 @@
-     if (! pxe)
-       continue;
-     pxe_mode =3D pxe->mode;
--    grub_net_configure_by_dhcp_ack (card->name, card, 0,
--				    (struct grub_net_bootp_packet *)
--				    &pxe_mode->dhcp_ack,
--				    sizeof (pxe_mode->dhcp_ack),
--				    1, device, path);
-+    if (pxe_mode->proxy_offer_received)
-+      {
-+        combined_bootp =3D grub_zalloc (sizeof (*combined_bootp));
-+        grub_net_merge_dhcp_ack (combined_bootp, (struct grub_net_bootp_pa=
-cket *) pxe_mode->proxy_offer);
-+        grub_net_merge_dhcp_ack (combined_bootp, (struct grub_net_bootp_pa=
-cket *) pxe_mode->dhcp_ack);
-+        grub_net_configure_by_dhcp_ack (card->name, card, 0,
-+                                        combined_bootp,
-+										 sizeof (combined_bootp),
-+										 1, device, path);
-+      }
-+    else
-+      grub_net_configure_by_dhcp_ack (card->name, card, 0,
-+ 									   (struct grub_net_bootp_packet *)
-+									   &pxe_mode->dhcp_ack,
-+									   sizeof (pxe_mode->dhcp_ack),
-+									   1, device, path);
-     return;
-   }
- }
-diff -Naur grub-2.02~beta2/include/grub/efi/api.h grub-2.02~beta2-bug41488-=
-jtm2/include/grub/efi/api.h
---- grub-2.02~beta2/include/grub/efi/api.h	2013-12-24 12:04:54.000000000 -0=
-500
-+++ grub-2.02~beta2-bug41488-jtm2/include/grub/efi/api.h	2014-02-13 12:31:0=
-0.026895600 -0500
-@@ -526,7 +526,7 @@
- typedef grub_uint8_t grub_efi_mac_address_t[32];
- typedef grub_uint8_t grub_efi_ipv4_address_t[4];
- typedef grub_uint16_t grub_efi_ipv6_address_t[8];
--typedef grub_uint8_t grub_efi_ip_address_t[8] __attribute__ ((aligned(4)))=
-;
-+typedef grub_uint8_t grub_efi_ip_address_t[16] __attribute__ ((aligned(4))=
-);
- typedef grub_efi_uint64_t grub_efi_physical_address_t;
- typedef grub_efi_uint64_t grub_efi_virtual_address_t;
-=20
-@@ -1342,12 +1342,33 @@
-=20
- typedef struct grub_efi_pxe_mode
- {
--  grub_uint8_t unused[52];
-+  grub_uint8_t started;
-+  grub_uint8_t ipv6_available;
-+  grub_uint8_t ipv6_supported;
-+  grub_uint8_t using_ipv6;
-+  grub_uint8_t bis_supported;
-+  grub_uint8_t bis_detected;
-+  grub_uint8_t auto_arp;
-+  grub_uint8_t send_guid;
-+  grub_uint8_t dhcp_discover_valid;
-+  grub_uint8_t dhcp_ack_received;
-+  grub_uint8_t proxy_offer_received;
-+  grub_uint8_t pxe_discover_valid;
-+  grub_uint8_t pxe_reply_received;
-+  grub_uint8_t pxe_bis_reply_received;
-+  grub_uint8_t icmp_error_received;
-+  grub_uint8_t tftp_error_received;
-+  grub_uint8_t make_callbacks;
-+  grub_uint8_t ttl;
-+  grub_uint8_t tos;
-+  grub_efi_ip_address_t station_ip;
-+  grub_efi_ip_address_t subnet_mask;
-   grub_efi_pxe_packet_t dhcp_discover;
-   grub_efi_pxe_packet_t dhcp_ack;
-   grub_efi_pxe_packet_t proxy_offer;
-   grub_efi_pxe_packet_t pxe_discover;
-   grub_efi_pxe_packet_t pxe_reply;
-+  grub_efi_pxe_packet_t pxe_bis_reply;
- } grub_efi_pxe_mode_t;
-=20
- typedef struct grub_efi_pxe
-diff -Naur grub-2.02~beta2/include/grub/net.h grub-2.02~beta2-bug41488-jtm2=
-/include/grub/net.h
---- grub-2.02~beta2/include/grub/net.h	2013-12-24 11:40:31.000000000 -0500
-+++ grub-2.02~beta2-bug41488-jtm2/include/grub/net.h	2014-02-13 17:54:05.77=
-4895600 -0500
-@@ -436,6 +436,10 @@
-     GRUB_NET_BOOTP_END =3D 0xff
-   };
-=20
-+void=20
-+grub_net_merge_dhcp_ack (struct grub_net_bootp_packet *target,
-+			 struct grub_net_bootp_packet *source);
-+
- struct grub_net_network_level_interface *
- grub_net_configure_by_dhcp_ack (const char *name,
- 				struct grub_net_card *card,
+Could you please investigate this issue, and possibly update
+bootinfoscript ?
+
+Thank's in advance.
+
+Arbiel
 
