@@ -1,52 +1,45 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1WEhMo-0006Op-7T
-	for mharc-grub-devel@gnu.org; Sat, 15 Feb 2014 10:41:22 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:48478)
+	id 1WEs7w-0002JG-Vt
+	for mharc-grub-devel@gnu.org; Sat, 15 Feb 2014 22:10:44 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:36603)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1WEhMi-0006MD-5b
-	for grub-devel@gnu.org; Sat, 15 Feb 2014 10:41:20 -0500
+	(envelope-from <jacadenac@unal.edu.co>) id 1WElbr-0006jJ-AC
+	for grub-devel@gnu.org; Sat, 15 Feb 2014 15:13:16 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1WEhMb-0004S6-Cr
-	for grub-devel@gnu.org; Sat, 15 Feb 2014 10:41:16 -0500
-Received: from mail-la0-x230.google.com ([2a00:1450:4010:c03::230]:38939)
+	(envelope-from <jacadenac@unal.edu.co>) id 1WElbl-0005G7-W4
+	for grub-devel@gnu.org; Sat, 15 Feb 2014 15:13:11 -0500
+Received: from mail-vc0-f179.google.com ([209.85.220.179]:63841)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1WEhMb-0004Rn-4z
-	for grub-devel@gnu.org; Sat, 15 Feb 2014 10:41:09 -0500
-Received: by mail-la0-f48.google.com with SMTP id mc6so9988375lab.21
-	for <grub-devel@gnu.org>; Sat, 15 Feb 2014 07:41:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=date:from:to:cc:subject:message-id:in-reply-to:references
-	:mime-version:content-type:content-transfer-encoding;
-	bh=Xh7abfz94MTl1QDdwzXY3kofdpuf5WBmKvf+TOgqWyw=;
-	b=B2ksiEWHLZcG0FSwYnOMv13f4zOkRicTfruAZSWN/iuh5lBUzVt3MouHN+EJ/pRGnz
-	j5eUDlao8FqiDsLkUOas66N9E+rJvt6qAhkgWNEj2kIrx3ufsJuCo1hdaiGhSlWhiHrc
-	smwvhl4SDJ0UKp9IVz2oZMIzCxGocwcnefzvul8FDXYXbz0K6QYvFk2Z4tzGqAlde+lO
-	XOay5aBcTo7KP84nIoItWBVcfTEDMpdAmHqk3xAIv6o6P0aXKlEwT22TXbjn4+hvVJLB
-	3ETgxUQ4iaebU8lR0ExDhLylA+lwpYap1Mqt33h1nGhbf8/mUqqv+p8g5hQHRk+VNG6u
-	kteA==
-X-Received: by 10.112.132.102 with SMTP id ot6mr9520171lbb.27.1392478866843;
-	Sat, 15 Feb 2014 07:41:06 -0800 (PST)
-Received: from opensuse.site (ppp91-76-154-95.pppoe.mtu-net.ru. [91.76.154.95])
-	by mx.google.com with ESMTPSA id
-	gb8sm10354686lbc.13.2014.02.15.07.41.05 for <multiple recipients>
-	(version=SSLv3 cipher=RC4-SHA bits=128/128);
-	Sat, 15 Feb 2014 07:41:06 -0800 (PST)
-Date: Sat, 15 Feb 2014 19:41:05 +0400
-From: Andrey Borzenkov <arvidjaar@gmail.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: Proposal for fixing bootinfoscript when grub v2.00 sits on the MBR
-Message-ID: <20140215194105.5016dd09@opensuse.site>
-In-Reply-To: <52FF7E23.8030208@gmx.fr>
-References: <52FF7E23.8030208@gmx.fr>
-X-Mailer: Claws Mail 3.9.2 (GTK+ 2.24.22; x86_64-suse-linux-gnu)
-Mime-Version: 1.0
-Content-Type: text/plain; charset=KOI8-R
-Content-Transfer-Encoding: 8bit
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:4010:c03::230
-Cc: arbiel.perlacremaz@gmx.fr, "yannubuntu@gmail.com" <yannubuntu@gmail.com>,
-	meierfra@ubuntuforums.org
+	(envelope-from <jacadenac@unal.edu.co>) id 1WElbl-0005Ec-Sh
+	for grub-devel@gnu.org; Sat, 15 Feb 2014 15:13:05 -0500
+Received: by mail-vc0-f179.google.com with SMTP id lh14so10200430vcb.24
+	for <grub-devel@gnu.org>; Sat, 15 Feb 2014 12:13:03 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20130820;
+	h=x-gm-message-state:mime-version:date:message-id:subject:from:to
+	:content-type;
+	bh=15QNJ0bLMm1D2LAXekJuwrvXTCe0v5IYBYO6kPFAtrM=;
+	b=h5b0Ik8j6gyjDQ1ygM3xZBgfUOGKwtDWOss8EyH9iRTRJrg3OioxX03N8hE7dHo7fd
+	plLON55dgqhNo4EEQ03DTqGfJBl9jbaPa2epx68pQZwwzgCfhjeHctXwopUy7NQ+hVoW
+	iS6FqYsk2I5fA2KOHI9MKtac92QEcVzxl/U46XEEuMv7Fjf4r2OoLdwvmmIzOh2WM6Ya
+	M6XgbXzuIJzt4jfPBOAqzCAJoU0UpvCN/OFFQMR2bsIvUhSKNlvq9HoZ/qJ62iP09L0g
+	WvF8e0DSw+tpxTRrfUn93+udel82OdIjnX9TpfT4bEkC4HEgeGeCJOssE5PjGp9cwDTn
+	zNTA==
+X-Gm-Message-State: ALoCoQmiLfeyKdHtyE9trT1bD7TxaeTGtNlaCZK0R5VDCW2vBzRd5DBFvTykUkdRHBRkX0uMzKrH
+MIME-Version: 1.0
+X-Received: by 10.52.170.241 with SMTP id ap17mr8843197vdc.13.1392495183475;
+	Sat, 15 Feb 2014 12:13:03 -0800 (PST)
+Received: by 10.58.1.6 with HTTP; Sat, 15 Feb 2014 12:13:03 -0800 (PST)
+Date: Sat, 15 Feb 2014 15:13:03 -0500
+Message-ID: <CAP0tArCJ4HynAs-dstEFasE4AYZs2Om+WtdwEv4VkLDqG9xrSQ@mail.gmail.com>
+Subject: Help me please!
+From: Juan David Alejandro Cadena Cedano <jacadenac@unal.edu.co>
+To: grub-devel@gnu.org
+Content-Type: multipart/alternative; boundary=047d7b33d050c34d3e04f2778cce
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+	[fuzzy]
+X-Received-From: 209.85.220.179
+X-Mailman-Approved-At: Sat, 15 Feb 2014 22:10:44 -0500
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -59,56 +52,100 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 15 Feb 2014 15:41:20 -0000
+X-List-Received-Date: Sat, 15 Feb 2014 20:13:16 -0000
 
-В Sat, 15 Feb 2014 15:48:03 +0100
-"Arbiel (gmx)" <arbiel.perlacremaz@gmx.fr> пишет:
+--047d7b33d050c34d3e04f2778cce
+Content-Type: text/plain; charset=ISO-8859-1
 
-> Hi
-> 
-> Apparently, you are in charge of maintaining bootinfoscript.
-> 
-> It turns out that the script does not correctly discriminate grub2's
-> versions 1.99 and 2.00.
-> 
+Hi!
 
-Botinfoscript is unrelated to grub development.
 
-You can find version with my fixes submitted upstream but never applied
-at https://github.com/arvidjaar/bootinfoscript
+I want to enable usb serial ... as it appears on the page:
+http://www.coreboot.org/GRUB2, but the terminal_output command print it:
 
-It should correctly parse current master as well as offer some sugar on
-top (like parsing embedded prefix or config). I may add listing of
-modules as well.
 
-> To understand why, I've studied the release available for download at
-> http://sourceforge.net/p/bootinfoscript/code/ci/master/tree/
-> and used by "boot-repair", a boot repairing tool written by YannUbuntu.
-> 
-> I found out that the mistake comes from the fact that bootinfoscript
-> looks in core.img for a 6-byte value of "d1 e9 df fe ff ff" and, when
-> found, looks at the following two bytes for either "66 90" or "8d b6" to
-> deduce that grub2's version is 2.00. For any other value, it deduces the
-> version to be 1.99, whereas the latter should be deduced only from a "00
-> 00" value, if the comments inside the script's code are reliable.
-> 
-> I've installed grub2 v2.00 from a Ubuntu distribution and it happens
-> that the two bytes following the "d1 e9 df fe ff ff" token hold a third
-> value, namely "8d 76". I obviously do not know whether this third value
-> is a "good" value to be considered as a grub v2.00 token or if the
-> search for "d1 e9 df fe ff ff" should be continued until it reaches a
-> "good" "00 00", "66 90" or "8d b6" value into the two following bytes.
-> 
-> Could you please investigate this issue, and possibly update
-> bootinfoscript ?
-> 
-> Thank's in advance.
-> 
-> Arbiel
-> 
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
+"Active output Terminals:
 
+vga_text
+
+Available output terminals:
+
+gfxterm spkmodem serial_ * mda_text cbmemc serial audio"
+
+
+
+then ls command print it:
+
+"(usb0) (memdisk)"
+
+
+
+but when I write "serial --speed=115200 --word=8 --parity=no --stop=1 usb0"
+this print it:
+
+"serial port 'usb0' is not found"
+
+
+
+My computer is an Acer c710-2847 and it has a chromium OS, I wanted to add
+the seaBios to install Ubuntu from USB, but I overwrote the flash ROM and
+now my computer will not start, the seaBios not working. Not even shows me
+the options to choose... therefore I can't read the USB. I don't know what
+to do; I don't know how to come back to "Chrome OS" and I can't boot from
+the USB ...the only option is to use the GRUB2 command-line but I don't
+know how to use the serial usb on grub2
+
+I thank you so much
+
+-- 
+*Juan David Alejandro Cadena Cedano*
+
+--047d7b33d050c34d3e04f2778cce
+Content-Type: text/html; charset=ISO-8859-1
+
+<div dir="ltr"><div><p class="MsoNormal"><span lang="EN-US">Hi! </span></p><p class="MsoNormal"><span lang="EN-US"><br></span></p>
+
+<p class="MsoNormal"><span lang="EN-US">I want to
+enable usb serial ... as it appears on the page: <a href="http://www.coreboot.org/GRUB2">http://www.coreboot.org/GRUB2</a>,
+but the terminal_output command print it: </span></p>
+
+<p class="MsoNormal" style="margin-bottom:0.0001pt"><span lang="EN-US"><br></span></p><p class="MsoNormal" style="margin-bottom:0.0001pt"><span lang="EN-US">&quot;Active output Terminals: </span></p>
+
+<p class="MsoNormal" style="margin-bottom:0.0001pt"><span lang="EN-US">vga_text </span></p>
+
+<p class="MsoNormal" style="margin-bottom:0.0001pt"><span lang="EN-US">Available output terminals: </span></p>
+
+<p class="MsoNormal" style="margin-bottom:0.0001pt"><span lang="EN-US">gfxterm spkmodem serial_ * mda_text
+cbmemc serial audio&quot;</span></p>
+
+<p class="MsoNormal"><span lang="EN-US">&nbsp;</span></p>
+
+<p class="MsoNormal"><span lang="EN-US">then ls command
+print it:</span></p>
+
+<p class="MsoNormal"><span lang="EN-US">&quot;(usb0)
+(memdisk)&quot;</span></p>
+
+<p class="MsoNormal"><span lang="EN-US">&nbsp;</span></p>
+
+<p class="MsoNormal"><span lang="EN-US">but when I
+write &quot;serial --speed=115200 --word=8 --parity=no --stop=1
+usb0&quot; this print it:</span></p>
+
+<p class="MsoNormal"><span lang="EN-US">&quot;serial
+port &#39;usb0&#39; is not found&quot;</span></p>
+
+<p class="MsoNormal"><span lang="EN-US">&nbsp;</span></p>
+
+<p class="MsoNormal"><span lang="EN-US">My computer
+is an Acer c710-2847 and it has a chromium OS, I wanted to add the seaBios to
+install Ubuntu from USB, but I overwrote the flash ROM and now my computer will
+not start, the seaBios not working. Not even shows me the options to choose...
+therefore I can&rsquo;t read the USB. I don&rsquo;t know what to do; I don&rsquo;t know how to
+come back to &quot;Chrome OS&quot; and I can&rsquo;t boot from the USB ...the only
+option is to use the GRUB2 command-line but I don&rsquo;t know how to use the serial
+usb on grub2</span></p><div><br></div><div>I thank you so much<br></div><div><br></div>-- <br><div dir="ltr"><i><font face="times new roman, serif">Juan David Alejandro Cadena Cedano</font></i></div>
+</div></div>
+
+--047d7b33d050c34d3e04f2778cce--
 
