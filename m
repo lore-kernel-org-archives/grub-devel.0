@@ -1,48 +1,35 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1WFsgz-0001vK-7G
-	for mharc-grub-devel@gnu.org; Tue, 18 Feb 2014 16:59:05 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:60063)
+	id 1WIPzi-00064g-K7
+	for mharc-grub-devel@gnu.org; Tue, 25 Feb 2014 16:56:54 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:42236)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <joseph.t.mroczek@intel.com>) id 1WFsgs-0001un-Ra
-	for grub-devel@gnu.org; Tue, 18 Feb 2014 16:59:03 -0500
+	(envelope-from <pjones@redhat.com>) id 1WIPza-000626-J6
+	for grub-devel@gnu.org; Tue, 25 Feb 2014 16:56:52 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <joseph.t.mroczek@intel.com>) id 1WFsgo-0001aD-0f
-	for grub-devel@gnu.org; Tue, 18 Feb 2014 16:58:58 -0500
-Received: from mga02.intel.com ([134.134.136.20]:15155)
+	(envelope-from <pjones@redhat.com>) id 1WIPzT-0006sm-1P
+	for grub-devel@gnu.org; Tue, 25 Feb 2014 16:56:46 -0500
+Received: from mx1.redhat.com ([209.132.183.28]:10087)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <joseph.t.mroczek@intel.com>) id 1WFsgn-0001Zo-JH
-	for grub-devel@gnu.org; Tue, 18 Feb 2014 16:58:53 -0500
-Received: from orsmga002.jf.intel.com ([10.7.209.21])
-	by orsmga101.jf.intel.com with ESMTP; 18 Feb 2014 13:58:50 -0800
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="4.97,503,1389772800"; d="scan'208";a="485440117"
-Received: from orsmsx110.amr.corp.intel.com ([10.22.240.8])
-	by orsmga002.jf.intel.com with ESMTP; 18 Feb 2014 13:58:03 -0800
-Received: from orsmsx109.amr.corp.intel.com ([169.254.2.231]) by
-	ORSMSX110.amr.corp.intel.com ([169.254.3.205]) with mapi id
-	14.03.0123.003; Tue, 18 Feb 2014 13:58:03 -0800
-From: "Mroczek, Joseph T" <joseph.t.mroczek@intel.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: RE: [PATCHv3] EFI - PXE - include details from proxy
-	(altserviceboot)	offer when available - Bug 41488
-Thread-Topic: [PATCHv3] EFI - PXE - include details from proxy
-	(altserviceboot)	offer when available - Bug 41488
-Thread-Index: Ac8pKFLh0WEX/u4LRi2Bk4BOdUUIKQDy4lAg
-Date: Tue, 18 Feb 2014 21:58:02 +0000
-Message-ID: <6D165E863E048E4D86C25F15CEA5329787079335@ORSMSX109.amr.corp.intel.com>
-References: <6D165E863E048E4D86C25F15CEA532978707724B@ORSMSX109.amr.corp.intel.com>
-In-Reply-To: <6D165E863E048E4D86C25F15CEA532978707724B@ORSMSX109.amr.corp.intel.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-x-originating-ip: [10.22.254.138]
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
-MIME-Version: 1.0
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 134.134.136.20
+	(envelope-from <pjones@redhat.com>) id 1WIPzS-0006sZ-P6
+	for grub-devel@gnu.org; Tue, 25 Feb 2014 16:56:38 -0500
+Received: from int-mx02.intmail.prod.int.phx2.redhat.com
+	(int-mx02.intmail.prod.int.phx2.redhat.com [10.5.11.12])
+	by mx1.redhat.com (8.14.4/8.14.4) with ESMTP id s1PLuaPC031237
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK)
+	for <grub-devel@gnu.org>; Tue, 25 Feb 2014 16:56:36 -0500
+Received: from fenchurch.internal.datastacks.com.com
+	(ovpn-113-70.phx2.redhat.com [10.3.113.70])
+	by int-mx02.intmail.prod.int.phx2.redhat.com (8.13.8/8.13.8) with ESMTP
+	id s1PLuZd0027202; Tue, 25 Feb 2014 16:56:36 -0500
+From: Peter Jones <pjones@redhat.com>
+To: grub-devel@gnu.org
+Subject: [PATCH] Make CTRL and ALT keys work as expected on EFI systems
+	(version 4).
+Date: Tue, 25 Feb 2014 16:56:32 -0500
+Message-Id: <1393365392-21841-1-git-send-email-pjones@redhat.com>
+X-Scanned-By: MIMEDefang 2.67 on 10.5.11.12
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
+X-Received-From: 209.132.183.28
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -55,213 +42,301 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 18 Feb 2014 21:59:04 -0000
+X-List-Received-Date: Tue, 25 Feb 2014 21:56:52 -0000
 
+This is version 4.
 
+Changes from version 1:
+- handles SHIFT as a modifier
+- handles F11 and F12 keys
+- uses the handle provided by the system table to find our _EX protocol.
 
-> From: Mroczek, Joseph T
-> Sent: Thursday, February 13, 2014 6:05 PM
->=20
-> Hello:
->=20
-> Here is an updated patch. The patch now combines data from both packets
-> into a single source before sending to configure_by_dhcp_ack.
->=20
-> This patch resolved the issues with not configuring, however it seems to
-> have unconvered another issue, where grub uses wrong mac address when
-> attempting to communicate with tftp server.
+Changes from version 2:
+- eliminate duplicate keycode translation.
 
-Root cause of the issue I am experiencing is that when routing to boot serv=
-er netmask is ignored. This is distinct issue from bug 41488.=20
+Changes from version 3:
+- Do not add the shift modifier for any ascii character between space
+  (0x20) and DEL (0x7f); the combination of the modifier and many of the
+  keys causes it not to be recognized at all.  Specifically, if we
+  include the modifier on any querty punctuation character, i.e.
+  anything the string "~!@#$%^&*()_+{}|:\"<>?" represents in C, it stops
+  being recognized whatsoever.
 
-What else can I provide to help drive adoption of this patch?
+Signed-off-by: Peter Jones <pjones@redhat.com>
+---
+ grub-core/term/efi/console.c | 119 +++++++++++++++++++++++++++++++++++--------
+ include/grub/efi/api.h       |  65 ++++++++++++++++++++++-
+ 2 files changed, 162 insertions(+), 22 deletions(-)
 
-~joe
-=20
-> As always, please let me know what I can do to help get this issue resolv=
-ed.
->=20
-> ~joe
->=20
->=20
-> diff -Naur grub-2.02~beta2/grub-core/net/bootp.c grub-2.02~beta2-
-> bug41488-jtm2/grub-core/net/bootp.c
-> --- grub-2.02~beta2/grub-core/net/bootp.c	2013-12-24
-> 11:40:31.000000000 -0500
-> +++ grub-2.02~beta2-bug41488-jtm2/grub-core/net/bootp.c	2014-02-13
-> 17:57:57.402895600 -0500
-> @@ -161,6 +161,50 @@
->=20
->  #define OFFSET_OF(x, y) ((grub_size_t)((grub_uint8_t *)((y)->x) -
-> (grub_uint8_t *)(y)))
->=20
-> +void grub_net_merge_dhcp_ack (struct grub_net_bootp_packet *target,
-> +                              struct grub_net_bootp_packet *source) {
-> +  grub_uint8_t i;
-> +
-> +  if (source->opcode)
-> +    target->opcode =3D source->opcode;
-> +  if (source->hw_type)
-> +    target->hw_type =3D source->hw_type;
-> +  if (source->hw_len)
-> +    target->hw_len =3D source->hw_len;
-> +  if (source->gate_hops)
-> +    target->gate_hops =3D source->gate_hops;
-> +  if (source->ident)
-> +    target->ident =3D source->ident;
-> +  if (source->seconds)
-> +    target->seconds =3D source->seconds;
-> +  if (source->flags)
-> +    target->flags =3D source->flags;
-> +  if (source->client_ip)
-> +    target->client_ip =3D source->client_ip;
-> +  if (source->your_ip)
-> +    target->your_ip =3D source->your_ip;
-> +  if (source->server_ip)
-> +    target->server_ip =3D source->server_ip;
-> +  if (source->gateway_ip)
-> +    target->gateway_ip =3D source->gateway_ip;
-> +  if (source->mac_addr)
-> +    grub_memcpy (&target->mac_addr, &source->mac_addr, 6);
-> +  for (i =3D 0 ; i > 64 ; ++i)
-> +   if (source->server_name[i])
-> +     {
-> +       grub_memcpy (&target->server_name, &source->server_name, 64);
-> +       break;
-> +     }
-> +  for (i =3D 0 ; i > 128 ; ++i)
-> +   if (source->boot_file[i])
-> +     {
-> +       grub_memcpy (&target->boot_file, &source->boot_file, 128);
-> +       break;
-> +     }
-> +}
-> +
-> +
->  struct grub_net_network_level_interface *
-> grub_net_configure_by_dhcp_ack (const char *name,
->  				struct grub_net_card *card,
-> diff -Naur grub-2.02~beta2/grub-core/net/drivers/efi/efinet.c grub-
-> 2.02~beta2-bug41488-jtm2/grub-core/net/drivers/efi/efinet.c
-> --- grub-2.02~beta2/grub-core/net/drivers/efi/efinet.c	2013-12-24
-> 11:29:27.000000000 -0500
-> +++ grub-2.02~beta2-bug41488-jtm2/grub-core/net/drivers/efi/efinet.c
-> 	2014-02-13 18:06:05.718895600 -0500
-> @@ -223,6 +223,7 @@
->  {
->    struct grub_net_card *card;
->    grub_efi_device_path_t *dp;
-> +  struct grub_net_bootp_packet *combined_bootp =3D NULL;
->=20
->    dp =3D grub_efi_get_device_path (hnd);
->    if (! dp)
-> @@ -245,11 +246,22 @@
->      if (! pxe)
->        continue;
->      pxe_mode =3D pxe->mode;
-> -    grub_net_configure_by_dhcp_ack (card->name, card, 0,
-> -				    (struct grub_net_bootp_packet *)
-> -				    &pxe_mode->dhcp_ack,
-> -				    sizeof (pxe_mode->dhcp_ack),
-> -				    1, device, path);
-> +    if (pxe_mode->proxy_offer_received)
-> +      {
-> +        combined_bootp =3D grub_zalloc (sizeof (*combined_bootp));
-> +        grub_net_merge_dhcp_ack (combined_bootp, (struct
-> grub_net_bootp_packet *) pxe_mode->proxy_offer);
-> +        grub_net_merge_dhcp_ack (combined_bootp, (struct
-> grub_net_bootp_packet *) pxe_mode->dhcp_ack);
-> +        grub_net_configure_by_dhcp_ack (card->name, card, 0,
-> +                                        combined_bootp,
-> +
-> 	 sizeof (combined_bootp),
-> +
-> 	 1, device, path);
-> +      }
-> +    else
-> +      grub_net_configure_by_dhcp_ack (card->name, card, 0,
-> +
-> (struct grub_net_bootp_packet *)
-> +
-> &pxe_mode->dhcp_ack,
-> +
-> sizeof (pxe_mode->dhcp_ack),
-> +									   1,
-> device, path);
->      return;
->    }
->  }
-> diff -Naur grub-2.02~beta2/include/grub/efi/api.h grub-2.02~beta2-
-> bug41488-jtm2/include/grub/efi/api.h
-> --- grub-2.02~beta2/include/grub/efi/api.h	2013-12-24
-> 12:04:54.000000000 -0500
-> +++ grub-2.02~beta2-bug41488-jtm2/include/grub/efi/api.h	2014-02-13
-> 12:31:00.026895600 -0500
-> @@ -526,7 +526,7 @@
->  typedef grub_uint8_t grub_efi_mac_address_t[32];  typedef grub_uint8_t
-> grub_efi_ipv4_address_t[4];  typedef grub_uint16_t
-> grub_efi_ipv6_address_t[8]; -typedef grub_uint8_t
-> grub_efi_ip_address_t[8] __attribute__ ((aligned(4)));
-> +typedef grub_uint8_t grub_efi_ip_address_t[16] __attribute__
-> +((aligned(4)));
->  typedef grub_efi_uint64_t grub_efi_physical_address_t;  typedef
-> grub_efi_uint64_t grub_efi_virtual_address_t;
->=20
-> @@ -1342,12 +1342,33 @@
->=20
->  typedef struct grub_efi_pxe_mode
->  {
-> -  grub_uint8_t unused[52];
-> +  grub_uint8_t started;
-> +  grub_uint8_t ipv6_available;
-> +  grub_uint8_t ipv6_supported;
-> +  grub_uint8_t using_ipv6;
-> +  grub_uint8_t bis_supported;
-> +  grub_uint8_t bis_detected;
-> +  grub_uint8_t auto_arp;
-> +  grub_uint8_t send_guid;
-> +  grub_uint8_t dhcp_discover_valid;
-> +  grub_uint8_t dhcp_ack_received;
-> +  grub_uint8_t proxy_offer_received;
-> +  grub_uint8_t pxe_discover_valid;
-> +  grub_uint8_t pxe_reply_received;
-> +  grub_uint8_t pxe_bis_reply_received;
-> +  grub_uint8_t icmp_error_received;
-> +  grub_uint8_t tftp_error_received;
-> +  grub_uint8_t make_callbacks;
-> +  grub_uint8_t ttl;
-> +  grub_uint8_t tos;
-> +  grub_efi_ip_address_t station_ip;
-> +  grub_efi_ip_address_t subnet_mask;
->    grub_efi_pxe_packet_t dhcp_discover;
->    grub_efi_pxe_packet_t dhcp_ack;
->    grub_efi_pxe_packet_t proxy_offer;
->    grub_efi_pxe_packet_t pxe_discover;
->    grub_efi_pxe_packet_t pxe_reply;
-> +  grub_efi_pxe_packet_t pxe_bis_reply;
->  } grub_efi_pxe_mode_t;
->=20
->  typedef struct grub_efi_pxe
-> diff -Naur grub-2.02~beta2/include/grub/net.h grub-2.02~beta2-bug41488-
-> jtm2/include/grub/net.h
-> --- grub-2.02~beta2/include/grub/net.h	2013-12-24
-> 11:40:31.000000000 -0500
-> +++ grub-2.02~beta2-bug41488-jtm2/include/grub/net.h	2014-02-13
-> 17:54:05.774895600 -0500
-> @@ -436,6 +436,10 @@
->      GRUB_NET_BOOTP_END =3D 0xff
->    };
->=20
-> +void
-> +grub_net_merge_dhcp_ack (struct grub_net_bootp_packet *target,
-> +			 struct grub_net_bootp_packet *source);
-> +
->  struct grub_net_network_level_interface *
-> grub_net_configure_by_dhcp_ack (const char *name,
->  				struct grub_net_card *card,
->=20
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
+diff --git a/grub-core/term/efi/console.c b/grub-core/term/efi/console.c
+index a37eb84..71d9445 100644
+--- a/grub-core/term/efi/console.c
++++ b/grub-core/term/efi/console.c
+@@ -104,26 +104,12 @@ const unsigned efi_codes[] =
+     GRUB_TERM_KEY_DC, GRUB_TERM_KEY_PPAGE, GRUB_TERM_KEY_NPAGE, GRUB_TERM_KEY_F1,
+     GRUB_TERM_KEY_F2, GRUB_TERM_KEY_F3, GRUB_TERM_KEY_F4, GRUB_TERM_KEY_F5,
+     GRUB_TERM_KEY_F6, GRUB_TERM_KEY_F7, GRUB_TERM_KEY_F8, GRUB_TERM_KEY_F9,
+-    GRUB_TERM_KEY_F10, 0, 0, '\e'
++    GRUB_TERM_KEY_F10, GRUB_TERM_KEY_F10, GRUB_TERM_KEY_F11, '\e'
+   };
+ 
+-
+ static int
+-grub_console_getkey (struct grub_term_input *term __attribute__ ((unused)))
++grub_efi_translate_key (grub_efi_input_key_t key)
+ {
+-  grub_efi_simple_input_interface_t *i;
+-  grub_efi_input_key_t key;
+-  grub_efi_status_t status;
+-
+-  if (grub_efi_is_finished)
+-    return 0;
+-
+-  i = grub_efi_system_table->con_in;
+-  status = efi_call_2 (i->read_key_stroke, i, &key);
+-
+-  if (status != GRUB_EFI_SUCCESS)
+-    return GRUB_TERM_NO_KEY;
+-
+   if (key.scan_code == 0)
+     {
+       /* Some firmware implementations use VT100-style codes against the spec.
+@@ -139,9 +125,99 @@ grub_console_getkey (struct grub_term_input *term __attribute__ ((unused)))
+   else if (key.scan_code < ARRAY_SIZE (efi_codes))
+     return efi_codes[key.scan_code];
+ 
++  if (key.unicode_char >= 0x20 && key.unicode_char <= 0x7f)
++    return key.unicode_char;
++
+   return GRUB_TERM_NO_KEY;
+ }
+ 
++static int
++grub_console_getkey_con (struct grub_term_input *term __attribute__ ((unused)))
++{
++  grub_efi_simple_input_interface_t *i;
++  grub_efi_input_key_t key;
++  grub_efi_status_t status;
++
++  i = grub_efi_system_table->con_in;
++  status = efi_call_2 (i->read_key_stroke, i, &key);
++
++  if (status != GRUB_EFI_SUCCESS)
++    return GRUB_TERM_NO_KEY;
++
++  return grub_efi_translate_key(key);
++}
++
++static int
++grub_console_getkey_ex(struct grub_term_input *term)
++{
++  grub_efi_key_data_t key_data;
++  grub_efi_status_t status;
++  grub_efi_uint32_t kss;
++  int key = -1;
++
++  grub_efi_simple_text_input_ex_interface_t *text_input = term->data;
++
++  status = efi_call_2 (text_input->read_key_stroke, text_input, &key_data);
++
++  if (status != GRUB_EFI_SUCCESS)
++    return GRUB_TERM_NO_KEY;
++
++  kss = key_data.key_state.key_shift_state;
++  key = grub_efi_translate_key(key_data.key);
++
++  if (key == GRUB_TERM_NO_KEY)
++    return GRUB_TERM_NO_KEY;
++
++  if (kss & GRUB_EFI_SHIFT_STATE_VALID)
++    {
++      if ((kss & GRUB_EFI_LEFT_SHIFT_PRESSED
++	   || kss & GRUB_EFI_RIGHT_SHIFT_PRESSED)
++	  && !(key >= 0x20 && key <= 0x7f))
++	key |= GRUB_TERM_SHIFT;
++      if (kss & GRUB_EFI_LEFT_ALT_PRESSED || kss & GRUB_EFI_RIGHT_ALT_PRESSED)
++	key |= GRUB_TERM_ALT;
++      if (kss & GRUB_EFI_LEFT_CONTROL_PRESSED
++	  || kss & GRUB_EFI_RIGHT_CONTROL_PRESSED)
++	key |= GRUB_TERM_CTRL;
++    }
++
++  return key;
++}
++
++static grub_err_t
++grub_efi_console_input_init (struct grub_term_input *term)
++{
++  grub_efi_guid_t text_input_ex_guid =
++    GRUB_EFI_SIMPLE_TEXT_INPUT_EX_PROTOCOL_GUID;
++
++  if (grub_efi_is_finished)
++    return 0;
++
++  grub_efi_simple_text_input_ex_interface_t *text_input = term->data;
++  if (text_input)
++    return 0;
++
++  text_input = grub_efi_open_protocol(grub_efi_system_table->console_in_handler,
++				      &text_input_ex_guid,
++				      GRUB_EFI_OPEN_PROTOCOL_GET_PROTOCOL);
++  if (text_input)
++    term->data = (void *)text_input;
++
++  return 0;
++}
++
++static int
++grub_console_getkey (struct grub_term_input *term)
++{
++  if (grub_efi_is_finished)
++    return 0;
++
++  if (term->data)
++    return grub_console_getkey_ex(term);
++  else
++    return grub_console_getkey_con(term);
++}
++
+ static struct grub_term_coordinate
+ grub_console_getwh (struct grub_term_output *term __attribute__ ((unused)))
+ {
+@@ -243,7 +319,7 @@ grub_console_setcursor (struct grub_term_output *term __attribute__ ((unused)),
+ }
+ 
+ static grub_err_t
+-grub_efi_console_init (struct grub_term_output *term)
++grub_efi_console_output_init (struct grub_term_output *term)
+ {
+   grub_efi_set_text_mode (1);
+   grub_console_setcursor (term, 1);
+@@ -251,7 +327,7 @@ grub_efi_console_init (struct grub_term_output *term)
+ }
+ 
+ static grub_err_t
+-grub_efi_console_fini (struct grub_term_output *term)
++grub_efi_console_output_fini (struct grub_term_output *term)
+ {
+   grub_console_setcursor (term, 0);
+   grub_efi_set_text_mode (0);
+@@ -262,13 +338,14 @@ static struct grub_term_input grub_console_term_input =
+   {
+     .name = "console",
+     .getkey = grub_console_getkey,
++    .init = grub_efi_console_input_init,
+   };
+ 
+ static struct grub_term_output grub_console_term_output =
+   {
+     .name = "console",
+-    .init = grub_efi_console_init,
+-    .fini = grub_efi_console_fini,
++    .init = grub_efi_console_output_init,
++    .fini = grub_efi_console_output_fini,
+     .putchar = grub_console_putchar,
+     .getwh = grub_console_getwh,
+     .getxy = grub_console_getxy,
+@@ -291,8 +368,8 @@ grub_console_init (void)
+       return;
+     }
+ 
+-  grub_term_register_input ("console", &grub_console_term_input);
+   grub_term_register_output ("console", &grub_console_term_output);
++  grub_term_register_input ("console", &grub_console_term_input);
+ }
+ 
+ void
+diff --git a/include/grub/efi/api.h b/include/grub/efi/api.h
+index e5dd543..1423403 100644
+--- a/include/grub/efi/api.h
++++ b/include/grub/efi/api.h
+@@ -111,7 +111,7 @@
+     { 0x8e, 0x39, 0x00, 0xa0, 0xc9, 0x69, 0x72, 0x3b } \
+   }
+ 
+-#define EFI_SIMPLE_TEXT_INPUT_EX_PROTOCOL_GUID \
++#define GRUB_EFI_SIMPLE_TEXT_INPUT_EX_PROTOCOL_GUID \
+   { 0xdd9e7534, 0x7762, 0x4698, \
+     { 0x8c, 0x14, 0xf5, 0x85, 0x17, 0xa6, 0x25, 0xaa } \
+   }
+@@ -952,6 +952,32 @@ struct grub_efi_input_key
+ };
+ typedef struct grub_efi_input_key grub_efi_input_key_t;
+ 
++typedef grub_efi_uint8_t grub_efi_key_toggle_state_t;
++struct grub_efi_key_state
++{
++	grub_efi_uint32_t key_shift_state;
++	grub_efi_key_toggle_state_t key_toggle_state;
++};
++typedef struct grub_efi_key_state grub_efi_key_state_t;
++
++#define GRUB_EFI_SHIFT_STATE_VALID     0x80000000
++#define GRUB_EFI_RIGHT_SHIFT_PRESSED   0x00000001
++#define GRUB_EFI_LEFT_SHIFT_PRESSED    0x00000002
++#define GRUB_EFI_RIGHT_CONTROL_PRESSED 0x00000004
++#define GRUB_EFI_LEFT_CONTROL_PRESSED  0x00000008
++#define GRUB_EFI_RIGHT_ALT_PRESSED     0x00000010
++#define GRUB_EFI_LEFT_ALT_PRESSED      0x00000020
++#define GRUB_EFI_RIGHT_LOGO_PRESSED    0x00000040
++#define GRUB_EFI_LEFT_LOGO_PRESSED     0x00000080
++#define GRUB_EFI_MENU_KEY_PRESSED      0x00000100
++#define GRUB_EFI_SYS_REQ_PRESSED       0x00000200
++
++#define GRUB_EFI_TOGGLE_STATE_VALID 0x80
++#define GRUB_EFI_KEY_STATE_EXPOSED  0x40
++#define GRUB_EFI_SCROLL_LOCK_ACTIVE 0x01
++#define GRUB_EFI_NUM_LOCK_ACTIVE    0x02
++#define GRUB_EFI_CAPS_LOCK_ACTIVE   0x04
++
+ struct grub_efi_simple_text_output_mode
+ {
+   grub_efi_int32_t max_mode;
+@@ -1294,6 +1320,43 @@ struct grub_efi_simple_input_interface
+ };
+ typedef struct grub_efi_simple_input_interface grub_efi_simple_input_interface_t;
+ 
++struct grub_efi_key_data {
++	grub_efi_input_key_t key;
++	grub_efi_key_state_t key_state;
++};
++typedef struct grub_efi_key_data grub_efi_key_data_t;
++
++typedef grub_efi_status_t (*grub_efi_key_notify_function_t) (
++	grub_efi_key_data_t *key_data
++	);
++
++struct grub_efi_simple_text_input_ex_interface
++{
++	grub_efi_status_t
++	(*reset) (struct grub_efi_simple_text_input_ex_interface *this,
++		  grub_efi_boolean_t extended_verification);
++
++	grub_efi_status_t
++	(*read_key_stroke) (struct grub_efi_simple_text_input_ex_interface *this,
++			    grub_efi_key_data_t *key_data);
++
++	grub_efi_event_t wait_for_key;
++
++	grub_efi_status_t
++	(*set_state) (struct grub_efi_simple_text_input_ex_interface *this,
++		      grub_efi_key_toggle_state_t *key_toggle_state);
++
++	grub_efi_status_t
++	(*register_key_notify) (struct grub_efi_simple_text_input_ex_interface *this,
++				grub_efi_key_data_t *key_data,
++				grub_efi_key_notify_function_t key_notification_function);
++
++	grub_efi_status_t
++	(*unregister_key_notify) (struct grub_efi_simple_text_input_ex_interface *this,
++				  void *notification_handle);
++};
++typedef struct grub_efi_simple_text_input_ex_interface grub_efi_simple_text_input_ex_interface_t;
++
+ struct grub_efi_simple_text_output_interface
+ {
+   grub_efi_status_t
+-- 
+1.8.5.3
+
 
