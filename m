@@ -1,56 +1,56 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1WIjHI-0001o2-Gg
-	for mharc-grub-devel@gnu.org; Wed, 26 Feb 2014 13:32:20 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:42832)
+	id 1WIjHa-0002M3-Bn
+	for mharc-grub-devel@gnu.org; Wed, 26 Feb 2014 13:32:38 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:43072)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <linuxram@us.ibm.com>) id 1WIjH8-0001U4-0c
-	for grub-devel@gnu.org; Wed, 26 Feb 2014 13:32:17 -0500
+	(envelope-from <linuxram@us.ibm.com>) id 1WIjHR-000268-Dn
+	for grub-devel@gnu.org; Wed, 26 Feb 2014 13:32:36 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <linuxram@us.ibm.com>) id 1WIjH0-000199-8W
-	for grub-devel@gnu.org; Wed, 26 Feb 2014 13:32:09 -0500
-Received: from e35.co.us.ibm.com ([32.97.110.153]:57349)
+	(envelope-from <linuxram@us.ibm.com>) id 1WIjHK-0001IZ-CE
+	for grub-devel@gnu.org; Wed, 26 Feb 2014 13:32:29 -0500
+Received: from e34.co.us.ibm.com ([32.97.110.152]:41931)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <linuxram@us.ibm.com>) id 1WIjH0-00018z-1G
-	for grub-devel@gnu.org; Wed, 26 Feb 2014 13:32:02 -0500
+	(envelope-from <linuxram@us.ibm.com>) id 1WIjHK-0001IS-5L
+	for grub-devel@gnu.org; Wed, 26 Feb 2014 13:32:22 -0500
 Received: from /spool/local
-	by e35.co.us.ibm.com with IBM ESMTP SMTP Gateway: Authorized Use Only!
+	by e34.co.us.ibm.com with IBM ESMTP SMTP Gateway: Authorized Use Only!
 	Violators will be prosecuted
 	for <grub-devel@gnu.org> from <linuxram@us.ibm.com>;
-	Wed, 26 Feb 2014 11:32:01 -0700
+	Wed, 26 Feb 2014 11:32:21 -0700
 Received: from d03dlp02.boulder.ibm.com (9.17.202.178)
-	by e35.co.us.ibm.com (192.168.1.135) with IBM ESMTP SMTP Gateway:
+	by e34.co.us.ibm.com (192.168.1.134) with IBM ESMTP SMTP Gateway:
 	Authorized Use Only! Violators will be prosecuted; 
-	Wed, 26 Feb 2014 11:32:00 -0700
-Received: from b03cxnp08027.gho.boulder.ibm.com
-	(b03cxnp08027.gho.boulder.ibm.com [9.17.130.19])
-	by d03dlp02.boulder.ibm.com (Postfix) with ESMTP id 781F83E4003B
-	for <grub-devel@gnu.org>; Wed, 26 Feb 2014 11:31:59 -0700 (MST)
+	Wed, 26 Feb 2014 11:32:19 -0700
+Received: from b03cxnp07028.gho.boulder.ibm.com
+	(b03cxnp07028.gho.boulder.ibm.com [9.17.130.15])
+	by d03dlp02.boulder.ibm.com (Postfix) with ESMTP id C4E4B3E40040
+	for <grub-devel@gnu.org>; Wed, 26 Feb 2014 11:32:18 -0700 (MST)
 Received: from d03av02.boulder.ibm.com (d03av02.boulder.ibm.com [9.17.195.168])
-	by b03cxnp08027.gho.boulder.ibm.com (8.13.8/8.13.8/NCO v10.0) with
-	ESMTP id s1QIVXTt9306488
-	for <grub-devel@gnu.org>; Wed, 26 Feb 2014 19:31:33 +0100
+	by b03cxnp07028.gho.boulder.ibm.com (8.13.8/8.13.8/NCO v10.0) with
+	ESMTP id s1QIVjNp10289506
+	for <grub-devel@gnu.org>; Wed, 26 Feb 2014 19:31:45 +0100
 Received: from d03av02.boulder.ibm.com (localhost [127.0.0.1])
 	by d03av02.boulder.ibm.com (8.14.4/8.14.4/NCO v10.0 AVout) with ESMTP
-	id s1QIVxpu016753
-	for <grub-devel@gnu.org>; Wed, 26 Feb 2014 11:31:59 -0700
+	id s1QIWIQo018232
+	for <grub-devel@gnu.org>; Wed, 26 Feb 2014 11:32:18 -0700
 Received: from ram.oc3035372033.ibm.com.com (sig-9-65-83-23.mts.ibm.com
 	[9.65.83.23])
 	by d03av02.boulder.ibm.com (8.14.4/8.14.4/NCO v10.0 AVin) with ESMTP id
-	s1QIVZLY014663; Wed, 26 Feb 2014 11:31:57 -0700
+	s1QIVZLg014663; Wed, 26 Feb 2014 11:32:16 -0700
 From: Ram Pai <linuxram@us.ibm.com>
 To: grub-devel@gnu.org
-Subject: [RFC PATCH 09/23] Fix warnings when building powerpc linux loader
-	64bit
-Date: Wed, 26 Feb 2014 10:31:08 -0800
-Message-Id: <1393439482-20341-10-git-send-email-linuxram@us.ibm.com>
+Subject: [RFC PATCH 17/23] Use FUNC_START/FUNC_END for powerpc function
+	definitions
+Date: Wed, 26 Feb 2014 10:31:16 -0800
+Message-Id: <1393439482-20341-18-git-send-email-linuxram@us.ibm.com>
 X-Mailer: git-send-email 1.7.1
 In-Reply-To: <1393439482-20341-1-git-send-email-linuxram@us.ibm.com>
 References: <1393439482-20341-1-git-send-email-linuxram@us.ibm.com>
 X-TM-AS-MML: disable
 X-Content-Scanned: Fidelis XPS MAILER
-x-cbid: 14022618-6688-0000-0000-000007007E6D
+x-cbid: 14022618-1542-0000-0000-000006A5610B
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
-X-Received-From: 32.97.110.153
+X-Received-From: 32.97.110.152
 Cc: tlfalcon@linux.vnet.ibm.com, tbberry@us.ibm.com, anton@au1.ibm.com,
 	linuxram@us.ibm.com, tonyb@au1.ibm.com, Anton Blanchard <anton@samba.org>
 X-BeenThere: grub-devel@gnu.org
@@ -65,42 +65,79 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 26 Feb 2014 18:32:17 -0000
+X-List-Received-Date: Wed, 26 Feb 2014 18:32:36 -0000
 
 From: Anton Blanchard <anton@samba.org>
 
-Fix warnings when building powerpc linux loader 64bit
+ Use FUNC_START/FUNC_END for powerpc function definitions
 
 Signed-off-by: Ram Pai <linuxram@us.ibm.com>
-From: Anton Blanchard <anton@samba.org>
+From:    Anton Blanchard <anton@samba.org>
 ---
- grub-core/loader/powerpc/ieee1275/linux.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ grub-core/kern/powerpc/cache.S | 6 ++++--
+ grub-core/lib/powerpc/setjmp.S | 8 +++++---
+ 2 files changed, 9 insertions(+), 5 deletions(-)
 
-diff --git a/grub-core/loader/powerpc/ieee1275/linux.c b/grub-core/loader/powerpc/ieee1275/linux.c
-index 4a14f66..3d6a61e 100644
---- a/grub-core/loader/powerpc/ieee1275/linux.c
-+++ b/grub-core/loader/powerpc/ieee1275/linux.c
-@@ -141,8 +141,8 @@ grub_linux_boot (void)
-   grub_ieee1275_set_property (grub_ieee1275_chosen, "bootargs", linux_args,
- 			      grub_strlen (linux_args) + 1, &actual);
+diff --git a/grub-core/kern/powerpc/cache.S b/grub-core/kern/powerpc/cache.S
+index d85e68d..82f10f8 100644
+--- a/grub-core/kern/powerpc/cache.S
++++ b/grub-core/kern/powerpc/cache.S
+@@ -17,10 +17,12 @@
+  *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
+  */
  
--  grub_dprintf ("loader", "Entry point: 0x%x\n", linux_entry);
--  grub_dprintf ("loader", "Initrd at: 0x%x, size 0x%x\n", initrd_addr,
-+  grub_dprintf ("loader", "Entry point: 0x%lx\n", linux_entry);
-+  grub_dprintf ("loader", "Initrd at: 0x%lx, size 0x%lx\n", initrd_addr,
- 		initrd_size);
-   grub_dprintf ("loader", "Boot arguments: %s\n", linux_args);
-   grub_dprintf ("loader", "Jumping to Linux...\n");
-@@ -360,7 +360,7 @@ grub_cmd_initrd (grub_command_t cmd __attribute__ ((unused)),
-   if (addr == (grub_addr_t) -1)
-      goto fail;
++#include <ppc-asm.h>
++
+ 	.text
  
--  grub_dprintf ("loader", "Loading initrd at 0x%x, size 0x%x\n", addr, size);
-+  grub_dprintf ("loader", "Loading initrd at 0x%lx, size 0x%lx\n", addr, size);
+ 	.align 2
+-	.globl grub_arch_sync_caches
+-grub_arch_sync_caches:
++FUNC_START(grub_arch_sync_caches)
+ #include "cache_flush.S"
+ 	blr
++FUNC_END(grub_arch_sync_caches)
+diff --git a/grub-core/lib/powerpc/setjmp.S b/grub-core/lib/powerpc/setjmp.S
+index 51fcae9..6fdd60e 100644
+--- a/grub-core/lib/powerpc/setjmp.S
++++ b/grub-core/lib/powerpc/setjmp.S
+@@ -18,6 +18,7 @@
  
-   if (grub_initrd_load (&initrd_ctx, argv, (void *) addr))
-     goto fail;
+ #include <grub/symbol.h>
+ #include <grub/dl.h>
++#include <ppc-asm.h>
+ 
+ 	.file	"setjmp.S"
+ 
+@@ -38,7 +39,7 @@ GRUB_MOD_LICENSE "GPLv3+"
+ /*
+  * int grub_setjmp (grub_jmp_buf env)
+  */
+-FUNCTION(grub_setjmp)
++FUNC_START(grub_setjmp)
+ 	STORE	1, 0(3)
+ 	STORE	14, 1*SZ_LONG(3)
+ 	STORE	15, 2*SZ_LONG(3)
+@@ -64,11 +65,12 @@ FUNCTION(grub_setjmp)
+ 	STORE	4, 20*SZ_LONG(3)
+ 	li	3, 0
+ 	blr
++FUNC_END(grub_setjmp)
+ 
+ /*
+  * int grub_longjmp (grub_jmp_buf env, int val)
+  */
+-FUNCTION(grub_longjmp)
++FUNC_START(grub_longjmp)
+ 	LOAD	1, 0(3)
+ 	LOAD	14, 1*SZ_LONG(3)
+ 	LOAD	15, 2*SZ_LONG(3)
+@@ -96,4 +98,4 @@ FUNCTION(grub_longjmp)
+ 	bne	1f
+ 	li	3, 1
+ 1:	blr
+-
++FUNC_END(grub_longjmp)
 -- 
 1.8.5.3
 
