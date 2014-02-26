@@ -1,57 +1,57 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1WIjHm-0002hw-EU
-	for mharc-grub-devel@gnu.org; Wed, 26 Feb 2014 13:32:50 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:43187)
+	id 1WIjHo-0002lF-Qp
+	for mharc-grub-devel@gnu.org; Wed, 26 Feb 2014 13:32:52 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:43197)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <linuxram@us.ibm.com>) id 1WIjHc-0002Pd-IG
-	for grub-devel@gnu.org; Wed, 26 Feb 2014 13:32:48 -0500
+	(envelope-from <linuxram@us.ibm.com>) id 1WIjHd-0002Qv-JG
+	for grub-devel@gnu.org; Wed, 26 Feb 2014 13:32:50 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <linuxram@us.ibm.com>) id 1WIjHT-0001M3-0t
-	for grub-devel@gnu.org; Wed, 26 Feb 2014 13:32:40 -0500
-Received: from e35.co.us.ibm.com ([32.97.110.153]:38835)
+	(envelope-from <linuxram@us.ibm.com>) id 1WIjHU-0001MZ-MA
+	for grub-devel@gnu.org; Wed, 26 Feb 2014 13:32:41 -0500
+Received: from e35.co.us.ibm.com ([32.97.110.153]:38844)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <linuxram@us.ibm.com>) id 1WIjHS-0001Lu-Oy
-	for grub-devel@gnu.org; Wed, 26 Feb 2014 13:32:30 -0500
+	(envelope-from <linuxram@us.ibm.com>) id 1WIjHU-0001MT-FB
+	for grub-devel@gnu.org; Wed, 26 Feb 2014 13:32:32 -0500
 Received: from /spool/local
 	by e35.co.us.ibm.com with IBM ESMTP SMTP Gateway: Authorized Use Only!
 	Violators will be prosecuted
 	for <grub-devel@gnu.org> from <linuxram@us.ibm.com>;
-	Wed, 26 Feb 2014 11:32:30 -0700
+	Wed, 26 Feb 2014 11:32:32 -0700
 Received: from d03dlp01.boulder.ibm.com (9.17.202.177)
 	by e35.co.us.ibm.com (192.168.1.135) with IBM ESMTP SMTP Gateway:
 	Authorized Use Only! Violators will be prosecuted; 
-	Wed, 26 Feb 2014 11:32:28 -0700
-Received: from b03cxnp08026.gho.boulder.ibm.com
-	(b03cxnp08026.gho.boulder.ibm.com [9.17.130.18])
-	by d03dlp01.boulder.ibm.com (Postfix) with ESMTP id 5CDEA1FF003B
-	for <grub-devel@gnu.org>; Wed, 26 Feb 2014 11:32:28 -0700 (MST)
+	Wed, 26 Feb 2014 11:32:31 -0700
+Received: from b03cxnp07028.gho.boulder.ibm.com
+	(b03cxnp07028.gho.boulder.ibm.com [9.17.130.15])
+	by d03dlp01.boulder.ibm.com (Postfix) with ESMTP id BE5EE1FF0049
+	for <grub-devel@gnu.org>; Wed, 26 Feb 2014 11:32:30 -0700 (MST)
 Received: from d03av02.boulder.ibm.com (d03av02.boulder.ibm.com [9.17.195.168])
-	by b03cxnp08026.gho.boulder.ibm.com (8.13.8/8.13.8/NCO v10.0) with
-	ESMTP id s1QIW2Wg10092838
-	for <grub-devel@gnu.org>; Wed, 26 Feb 2014 19:32:02 +0100
+	by b03cxnp07028.gho.boulder.ibm.com (8.13.8/8.13.8/NCO v10.0) with
+	ESMTP id s1QIVvrb8585566
+	for <grub-devel@gnu.org>; Wed, 26 Feb 2014 19:31:57 +0100
 Received: from d03av02.boulder.ibm.com (localhost [127.0.0.1])
 	by d03av02.boulder.ibm.com (8.14.4/8.14.4/NCO v10.0 AVout) with ESMTP
-	id s1QIWRsI018929
-	for <grub-devel@gnu.org>; Wed, 26 Feb 2014 11:32:28 -0700
+	id s1QIWUM7019095
+	for <grub-devel@gnu.org>; Wed, 26 Feb 2014 11:32:30 -0700
 Received: from ram.oc3035372033.ibm.com.com (sig-9-65-83-23.mts.ibm.com
 	[9.65.83.23])
 	by d03av02.boulder.ibm.com (8.14.4/8.14.4/NCO v10.0 AVin) with ESMTP id
-	s1QIVZLk014663; Wed, 26 Feb 2014 11:32:25 -0700
+	s1QIVZLl014663; Wed, 26 Feb 2014 11:32:28 -0700
 From: Ram Pai <linuxram@us.ibm.com>
 To: grub-devel@gnu.org
-Subject: [RFC PATCH 21/23] powerpc64 is not necessarily BigEndian anymore! :)
-Date: Wed, 26 Feb 2014 10:31:20 -0800
-Message-Id: <1393439482-20341-22-git-send-email-linuxram@us.ibm.com>
+Subject: [RFC PATCH 22/23] fix segfaults if initrd 
+Date: Wed, 26 Feb 2014 10:31:21 -0800
+Message-Id: <1393439482-20341-23-git-send-email-linuxram@us.ibm.com>
 X-Mailer: git-send-email 1.7.1
 In-Reply-To: <1393439482-20341-1-git-send-email-linuxram@us.ibm.com>
 References: <1393439482-20341-1-git-send-email-linuxram@us.ibm.com>
 X-TM-AS-MML: disable
 X-Content-Scanned: Fidelis XPS MAILER
-x-cbid: 14022618-6688-0000-0000-000007007F59
+x-cbid: 14022618-6688-0000-0000-000007007F65
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
 X-Received-From: 32.97.110.153
-Cc: tlfalcon@linux.vnet.ibm.com, tbberry@us.ibm.com, anton@au1.ibm.com,
-	linuxram@us.ibm.com, tonyb@au1.ibm.com, Anton Blanchard <anton@samba.org>
+Cc: tonyb@au1.ibm.com, anton@au1.ibm.com, linuxram@us.ibm.com,
+	tlfalcon@linux.vnet.ibm.com, tbberry@us.ibm.com
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -64,45 +64,36 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 26 Feb 2014 18:32:48 -0000
+X-List-Received-Date: Wed, 26 Feb 2014 18:32:51 -0000
 
-From: Anton Blanchard <anton@samba.org>
-
- powerpc64 is not necessarily BigEndian anymore! :)
+ grub segfaults if initrd is specified before specifying
+ the kernel. The problem is the initrd module sees that kernel is not
+ specified and takes the fail path. In the fail path it checks if anything has
+ be malloc'ed. Unfortunately the variable that it looks to check for is a
+ uninitialized stack variable. The stack variable can incorrectly indicate
+ something is malloced, which leads the module to free some unallocated
+ memory. This patch fixes the problem by initializing the stack variable.
 
 Signed-off-by: Ram Pai <linuxram@us.ibm.com>
 ---
- include/grub/powerpc/types.h | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ grub-core/loader/powerpc/ieee1275/linux.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/include/grub/powerpc/types.h b/include/grub/powerpc/types.h
-index 7a2fc6b..ab138d4 100644
---- a/include/grub/powerpc/types.h
-+++ b/include/grub/powerpc/types.h
-@@ -19,7 +19,7 @@
- #ifndef GRUB_TYPES_CPU_HEADER
- #define GRUB_TYPES_CPU_HEADER	1
+diff --git a/grub-core/loader/powerpc/ieee1275/linux.c b/grub-core/loader/powerpc/ieee1275/linux.c
+index 3d6a61e..7f85eab 100644
+--- a/grub-core/loader/powerpc/ieee1275/linux.c
++++ b/grub-core/loader/powerpc/ieee1275/linux.c
+@@ -335,6 +335,10 @@ grub_cmd_initrd (grub_command_t cmd __attribute__ ((unused)),
+   grub_addr_t addr;
+   struct grub_linux_initrd_context initrd_ctx;
  
--#ifdef __powerpc64le__
-+#ifdef __powerpc64__
- /* The size of void *.  */
- #define GRUB_TARGET_SIZEOF_VOID_P	8
- 
-@@ -33,8 +33,12 @@
- #define GRUB_TARGET_SIZEOF_LONG		4
- #endif
- 
--/* powerpc is big-endian.  */
--#define GRUB_TARGET_WORDS_BIGENDIAN	1
-+#ifdef __powerpc64le__
-+#undef GRUB_TARGET_WORDS_BIGENDIAN
-+#else
-+#define GRUB_TARGET_WORDS_BIGENDIAN     1
-+#endif
++  // initialize, otherwise the fail path will try to 
++  // free up data and segfault
++  initrd_ctx.components = NULL; 
 +
- 
- 
- #endif /* ! GRUB_TYPES_CPU_HEADER */
+   if (argc == 0)
+     {
+       grub_error (GRUB_ERR_BAD_ARGUMENT, N_("filename expected"));
 -- 
 1.8.5.3
 
