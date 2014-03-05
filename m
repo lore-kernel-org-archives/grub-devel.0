@@ -1,57 +1,50 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1WIjaA-0002pW-KT
-	for mharc-grub-devel@gnu.org; Wed, 26 Feb 2014 13:51:50 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:50443)
+	id 1WLLxh-0003bg-6A
+	for mharc-grub-devel@gnu.org; Wed, 05 Mar 2014 19:14:57 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:34035)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1WIja3-0002hu-GR
-	for grub-devel@gnu.org; Wed, 26 Feb 2014 13:51:48 -0500
+	(envelope-from <rsb@ttmail.com>) id 1WLGwV-0001cW-1v
+	for grub-devel@gnu.org; Wed, 05 Mar 2014 13:53:31 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1WIjZy-00019T-5D
-	for grub-devel@gnu.org; Wed, 26 Feb 2014 13:51:43 -0500
-Received: from mail-ee0-x22f.google.com ([2a00:1450:4013:c00::22f]:54513)
+	(envelope-from <rsb@ttmail.com>) id 1WLGwM-0005Zd-Uf
+	for grub-devel@gnu.org; Wed, 05 Mar 2014 13:53:22 -0500
+Received: from smtp01.ttnetwebim.com ([93.155.108.162]:53610)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1WIjZx-00019O-Tp
-	for grub-devel@gnu.org; Wed, 26 Feb 2014 13:51:38 -0500
-Received: by mail-ee0-f47.google.com with SMTP id e49so778489eek.20
-	for <grub-devel@gnu.org>; Wed, 26 Feb 2014 10:51:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type;
-	bh=AQuVcnIHeANYmnNVGsSEXqgoZ/7DjkDitt+3xpeBS/4=;
-	b=o7WJmHFETQ5A1GESJUFPbfNdhUIJdrvqF5byfKbmW4Uv+i4KN5UYdAG7T5GCvSu0Ff
-	M4rC4MsuPGOMBLBNVg/5PNjmbOXgsaXjmjC+gbYTdtwA9FFDPaPE223ge8po9vrwdUox
-	Mi7JQmtEwT+A0E2rcE0z3gPz4sZLycM+CJTs19+i5QlV/gOoALEsiCM4RNdOqXe3EX5D
-	o+bzQzAaHmuDBp8Sia5esCEUOznGUB2uInzdm5e69OKyRcEDkfhZH1Iu7C4mXRIQO/SZ
-	+q0oovU1aWak6k3FrPTxEcyQgcocD6MB96ko10ITivW8bxzr3L12KaHEtDUZIhIFevMM
-	VSeQ==
-X-Received: by 10.15.41.140 with SMTP id s12mr8819839eev.4.1393440696629;
-	Wed, 26 Feb 2014 10:51:36 -0800 (PST)
-Received: from [192.168.1.16] (85-188.196-178.cust.bluewin.ch.
-	[178.196.188.85])
-	by mx.google.com with ESMTPSA id m9sm6959689eeh.3.2014.02.26.10.51.34
-	for <grub-devel@gnu.org>
-	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Wed, 26 Feb 2014 10:51:35 -0800 (PST)
-Message-ID: <530E37B6.1040806@gmail.com>
-Date: Wed, 26 Feb 2014 19:51:34 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:24.0) Gecko/20100101 Icedove/24.3.0
+	(envelope-from <rsb@ttmail.com>) id 1WLGwM-0005Yk-M7
+	for grub-devel@gnu.org; Wed, 05 Mar 2014 13:53:14 -0500
+Received: from mail-ve0-f170.google.com ([209.85.128.170])
+	by smtp01.ttnetwebim.com with esmtpsa (TLSv1:RC4-SHA:128)
+	(Exim 4.80.1) (envelope-from <rsb@ttmail.com>) id 1WLGwG-0007Qu-M9
+	for grub-devel@gnu.org; Wed, 05 Mar 2014 20:53:09 +0200
+Received: by mail-ve0-f170.google.com with SMTP id pa12so1514313veb.29
+	for <grub-devel@gnu.org>; Wed, 05 Mar 2014 10:53:05 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20130820;
+	h=x-gm-message-state:mime-version:date:message-id:subject:from:to
+	:content-type;
+	bh=Bs7h5BRhzv1NVBgWKdLvA/fkr9LXuX05gDGlGOhGeKk=;
+	b=ZN3Sxxb12jxtdgTR7kmzhXPv9NOHHcz82KH0w09xeoblh62N+yUryCBopBrPmmVOFE
+	V1km1U41JGKg575Wa/hZWS/dTOt8FURKfxurVnglfMt8VM3r0mC9zcUqYyxEvE9YRp3x
+	K3YGr9E5wSBa5D6wHgGoJIocZDO43L21526wGLBDtlgXzwOVFFETxLtHHuqRySyVToM/
+	LI5X7JljOZPZxDFvLWTIW0je3Kd38Wm0LTskDftMqcz7JqCm1YhbnJ8K723Av9MnaO64
+	aUt3nWwjpNVq3l4Y/bTcirDdzZBiy8XqaGacWLbGlMUFnbfQ6ErYCpCUkOf67FAwBpfb
+	Yr1Q==
+X-Gm-Message-State: ALoCoQmSoqcwAD3Rm43jdhzfsMSjFOelme2mhlghE9JQ0FLhigOR9sgwbqw9ctCqb3hVkfs+UZ11
 MIME-Version: 1.0
-To: grub-devel@gnu.org
-Subject: Re: [PATCH] Make CTRL and ALT keys work as expected on EFI systems
-	(version 5).
-References: <1393366348-22020-1-git-send-email-pjones@redhat.com>
-	<6D165E863E048E4D86C25F15CEA532978707E64B@ORSMSX109.amr.corp.intel.com>
-In-Reply-To: <6D165E863E048E4D86C25F15CEA532978707E64B@ORSMSX109.amr.corp.intel.com>
-X-Enigmail-Version: 1.6
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="NjM0gMgjWdLCruJUcXuaCtWBt1skFQELd"
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:4013:c00::22f
+X-Received: by 10.221.20.199 with SMTP id qp7mr1235341vcb.24.1394045585848;
+	Wed, 05 Mar 2014 10:53:05 -0800 (PST)
+Received: by 10.220.146.145 with HTTP; Wed, 5 Mar 2014 10:53:05 -0800 (PST)
+X-Originating-IP: [83.66.215.190]
+Date: Wed, 5 Mar 2014 20:53:05 +0200
+Message-ID: <CAPSTsksOYYX2xZkAL1hV=D60wcyHYbjQxL07oRh6zjoZfEqfGg@mail.gmail.com>
+Subject: pxe-nfs-loop-iso syntax in grub.cfg
+From: rsb <rsb@ttmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: multipart/alternative; boundary=001a11339e2ef2126f04f3e08755
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 93.155.108.162
+X-Mailman-Approved-At: Wed, 05 Mar 2014 19:14:55 -0500
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -64,80 +57,51 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 26 Feb 2014 18:51:49 -0000
+X-List-Received-Date: Wed, 05 Mar 2014 18:53:31 -0000
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---NjM0gMgjWdLCruJUcXuaCtWBt1skFQELd
-Content-Type: text/plain; charset=UTF-8
+--001a11339e2ef2126f04f3e08755
+Content-Type: text/plain; charset=ISO-8859-1
+
+How do you pass a pxe-nfs-loop-iso syntax in grub.cfg? I'm trying to boot
+iso file (loopback) over pxe. I get far as the grub.cfg menu, but the entry
+below aborts with "no loop disk".  "grub-cli> ls" shows nothing (no pxe
+listing).
+
+insmod loopback
+insmod  gzio
+insmod  iso9660
+menuentry 'Lubuntu 13.04' {
+set root='pxe'
+set isofile="path/file"
+loopback loop (pxe)$isofile
+linux (loop)/casper/vmlinuz boot=casper iso-scan/filename=$isofile
+initrd (loop)/casper/initrd.lz     }
+
+I also think that above entry would be sending the file over tftp and not
+nfs. An alternative menu entry for example that I came accross:
+* linux  (pxe)/gentoo32/mnt/isolinux/gentoo loop=/image.squashfs
+root=/dev/ram0 init=/linuxrc looptype=squashfs
+nfsroot=<IP>:/dist/gentoo32/mnt cdroot=1 real_root=/dev/nfs
+
+--001a11339e2ef2126f04f3e08755
+Content-Type: text/html; charset=ISO-8859-1
 Content-Transfer-Encoding: quoted-printable
 
-On 26.02.2014 03:58, Mroczek, Joseph T wrote:
->> From: Peter Jones
->> Sent: Tuesday, February 25, 2014 2:12 PM
->>
->> This is version 4.
->>
->> Changes from version 1:
->> - handles SHIFT as a modifier
->> - handles F11 and F12 keys
->> - uses the handle provided by the system table to find our _EX protoco=
-l.
->>
->> Changes from version 2:
->> - eliminate duplicate keycode translation.
->>
->> Changes from version 3:
->> - Do not add the shift modifier for any ascii character between space
->>   (0x20) and DEL (0x7f); the combination of the modifier and many of t=
-he
->>   keys causes it not to be recognized at all.  Specifically, if we
->>   include the modifier on any querty punctuation character, i.e.
->>   anything the string "~!@#$%^&*()_+{}|:\"<>?" represents in C, it sto=
-ps
->>   being recognized whatsoever.
->>
->> Changes from version 4:
->> - Always initialize term->data from locate protocol (i.e. make it
->>   unconditional.)
->>
->=20
-> May I ask you to add one further extension. Add caps lock asserted to t=
-he conditions to bring up the menu. If this is not relevant to this patch=
- or you wont add it, let me know and I will see if I can add on after the=
- patch is accepted.
->=20
-Has absolutely nothing to do with this patch.
-> The reason for this is that there are some system that take as long as =
-15 minutes to post. Trying to hit a specific key in a small window (even =
-30s) is difficult. Allowing caps lock to perform the same action as holdi=
-ng shift allows the user to essentially queue the request for the menu. T=
-his behavior is consistent with how syslinux/pxelinux works.=20
->=20
-> Thank you for any consideration you can pay this request.
->=20
-> ~joe
->=20
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->=20
+<div dir=3D"ltr"><div>How do you pass a pxe-nfs-loop-iso syntax in grub.cfg=
+? I&#39;m trying to boot iso file (loopback) over pxe. I get far as the gru=
+b.cfg menu, but the entry below aborts with &quot;no loop disk&quot;.=A0 &q=
+uot;grub-cli&gt; ls&quot; shows nothing (no pxe listing).<br>
+<br>insmod loopback<br>insmod=A0 gzio<br>insmod=A0 iso9660<br>menuentry &#3=
+9;Lubuntu 13.04&#39; {<br>set root=3D&#39;pxe&#39; <br>set isofile=3D&quot;=
+path/file&quot;<br>loopback loop (pxe)$isofile<br>linux (loop)/casper/vmlin=
+uz boot=3Dcasper iso-scan/filename=3D$isofile<br>
+initrd (loop)/casper/initrd.lz=A0=A0=A0=A0 }<br><br> I also think that abov=
+e entry would be sending the file over tftp and not nfs. An alternative men=
+u entry for example that I came accross:<br>* linux=A0 (pxe)/gentoo32/mnt/i=
+solinux/gentoo loop=3D/image.squashfs=20
+root=3D/dev/ram0 init=3D/linuxrc looptype=3Dsquashfs=20
+nfsroot=3D&lt;IP&gt;:/dist/gentoo32/mnt cdroot=3D1 real_root=3D/dev/nfs <br=
+></div></div>
 
-
-
---NjM0gMgjWdLCruJUcXuaCtWBt1skFQELd
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1
-Comment: Using GnuPG with Icedove - http://www.enigmail.net/
-
-iF4EAREKAAYFAlMON7YACgkQmBXlbbo5nOtYrAD/UrxxmOYmL5/7OPUlpVwNWLvH
-NtDIOVqZn/21GmpUUx4A/A5ho5UE3zSQ22907YXHWifrnNn+itNvHvPE/oogxAsk
-=tF3U
------END PGP SIGNATURE-----
-
---NjM0gMgjWdLCruJUcXuaCtWBt1skFQELd--
+--001a11339e2ef2126f04f3e08755--
 
