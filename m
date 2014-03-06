@@ -1,50 +1,48 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1WLLxh-0003bg-6A
-	for mharc-grub-devel@gnu.org; Wed, 05 Mar 2014 19:14:57 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:34035)
+	id 1WLNgH-0005Eu-Ki
+	for mharc-grub-devel@gnu.org; Wed, 05 Mar 2014 21:05:05 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:50321)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <rsb@ttmail.com>) id 1WLGwV-0001cW-1v
-	for grub-devel@gnu.org; Wed, 05 Mar 2014 13:53:31 -0500
+	(envelope-from <joseph.t.mroczek@intel.com>) id 1WLNg8-0005B0-WF
+	for grub-devel@gnu.org; Wed, 05 Mar 2014 21:05:01 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <rsb@ttmail.com>) id 1WLGwM-0005Zd-Uf
-	for grub-devel@gnu.org; Wed, 05 Mar 2014 13:53:22 -0500
-Received: from smtp01.ttnetwebim.com ([93.155.108.162]:53610)
+	(envelope-from <joseph.t.mroczek@intel.com>) id 1WLNg4-0003lE-6I
+	for grub-devel@gnu.org; Wed, 05 Mar 2014 21:04:56 -0500
+Received: from mga09.intel.com ([134.134.136.24]:62462)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <rsb@ttmail.com>) id 1WLGwM-0005Yk-M7
-	for grub-devel@gnu.org; Wed, 05 Mar 2014 13:53:14 -0500
-Received: from mail-ve0-f170.google.com ([209.85.128.170])
-	by smtp01.ttnetwebim.com with esmtpsa (TLSv1:RC4-SHA:128)
-	(Exim 4.80.1) (envelope-from <rsb@ttmail.com>) id 1WLGwG-0007Qu-M9
-	for grub-devel@gnu.org; Wed, 05 Mar 2014 20:53:09 +0200
-Received: by mail-ve0-f170.google.com with SMTP id pa12so1514313veb.29
-	for <grub-devel@gnu.org>; Wed, 05 Mar 2014 10:53:05 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20130820;
-	h=x-gm-message-state:mime-version:date:message-id:subject:from:to
-	:content-type;
-	bh=Bs7h5BRhzv1NVBgWKdLvA/fkr9LXuX05gDGlGOhGeKk=;
-	b=ZN3Sxxb12jxtdgTR7kmzhXPv9NOHHcz82KH0w09xeoblh62N+yUryCBopBrPmmVOFE
-	V1km1U41JGKg575Wa/hZWS/dTOt8FURKfxurVnglfMt8VM3r0mC9zcUqYyxEvE9YRp3x
-	K3YGr9E5wSBa5D6wHgGoJIocZDO43L21526wGLBDtlgXzwOVFFETxLtHHuqRySyVToM/
-	LI5X7JljOZPZxDFvLWTIW0je3Kd38Wm0LTskDftMqcz7JqCm1YhbnJ8K723Av9MnaO64
-	aUt3nWwjpNVq3l4Y/bTcirDdzZBiy8XqaGacWLbGlMUFnbfQ6ErYCpCUkOf67FAwBpfb
-	Yr1Q==
-X-Gm-Message-State: ALoCoQmSoqcwAD3Rm43jdhzfsMSjFOelme2mhlghE9JQ0FLhigOR9sgwbqw9ctCqb3hVkfs+UZ11
-MIME-Version: 1.0
-X-Received: by 10.221.20.199 with SMTP id qp7mr1235341vcb.24.1394045585848;
-	Wed, 05 Mar 2014 10:53:05 -0800 (PST)
-Received: by 10.220.146.145 with HTTP; Wed, 5 Mar 2014 10:53:05 -0800 (PST)
-X-Originating-IP: [83.66.215.190]
-Date: Wed, 5 Mar 2014 20:53:05 +0200
-Message-ID: <CAPSTsksOYYX2xZkAL1hV=D60wcyHYbjQxL07oRh6zjoZfEqfGg@mail.gmail.com>
-Subject: pxe-nfs-loop-iso syntax in grub.cfg
-From: rsb <rsb@ttmail.com>
+	(envelope-from <joseph.t.mroczek@intel.com>) id 1WLNg3-0003lA-KZ
+	for grub-devel@gnu.org; Wed, 05 Mar 2014 21:04:52 -0500
+Received: from orsmga001.jf.intel.com ([10.7.209.18])
+	by orsmga102.jf.intel.com with ESMTP; 05 Mar 2014 18:00:03 -0800
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="4.97,597,1389772800"; d="scan'208";a="467420607"
+Received: from orsmsx104.amr.corp.intel.com ([10.22.225.131])
+	by orsmga001.jf.intel.com with ESMTP; 05 Mar 2014 18:04:14 -0800
+Received: from orsmsx109.amr.corp.intel.com ([169.254.2.231]) by
+	ORSMSX104.amr.corp.intel.com ([169.254.3.105]) with mapi id
+	14.03.0123.003; Wed, 5 Mar 2014 18:04:14 -0800
+From: "Mroczek, Joseph T" <joseph.t.mroczek@intel.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary=001a11339e2ef2126f04f3e08755
+Subject: RE: [PATCHv3] EFI - PXE - include details from proxy
+	(altserviceboot)	offer when available - Bug 41488
+Thread-Topic: [PATCHv3] EFI - PXE - include details from proxy
+	(altserviceboot)	offer when available - Bug 41488
+Thread-Index: Ac8pKFLh0WEX/u4LRi2Bk4BOdUUIKQPt9qBQ
+Date: Thu, 6 Mar 2014 02:04:14 +0000
+Message-ID: <6D165E863E048E4D86C25F15CEA5329787084624@ORSMSX109.amr.corp.intel.com>
+References: <6D165E863E048E4D86C25F15CEA532978707724B@ORSMSX109.amr.corp.intel.com>
+In-Reply-To: <6D165E863E048E4D86C25F15CEA532978707724B@ORSMSX109.amr.corp.intel.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+x-originating-ip: [10.22.254.140]
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 93.155.108.162
-X-Mailman-Approved-At: Wed, 05 Mar 2014 19:14:55 -0500
+X-Received-From: 134.134.136.24
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -57,51 +55,219 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 05 Mar 2014 18:53:31 -0000
+X-List-Received-Date: Thu, 06 Mar 2014 02:05:02 -0000
 
---001a11339e2ef2126f04f3e08755
-Content-Type: text/plain; charset=ISO-8859-1
+Has this patch been accepted into the main tree? It looks like addressing t=
+he gateway issue will require a change in this code.=20
 
-How do you pass a pxe-nfs-loop-iso syntax in grub.cfg? I'm trying to boot
-iso file (loopback) over pxe. I get far as the grub.cfg menu, but the entry
-below aborts with "no loop disk".  "grub-cli> ls" shows nothing (no pxe
-listing).
+Should I do a v4 with the change? Or should I just work that one as a separ=
+ate patch?
 
-insmod loopback
-insmod  gzio
-insmod  iso9660
-menuentry 'Lubuntu 13.04' {
-set root='pxe'
-set isofile="path/file"
-loopback loop (pxe)$isofile
-linux (loop)/casper/vmlinuz boot=casper iso-scan/filename=$isofile
-initrd (loop)/casper/initrd.lz     }
+~joe
 
-I also think that above entry would be sending the file over tftp and not
-nfs. An alternative menu entry for example that I came accross:
-* linux  (pxe)/gentoo32/mnt/isolinux/gentoo loop=/image.squashfs
-root=/dev/ram0 init=/linuxrc looptype=squashfs
-nfsroot=<IP>:/dist/gentoo32/mnt cdroot=1 real_root=/dev/nfs
-
---001a11339e2ef2126f04f3e08755
-Content-Type: text/html; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"ltr"><div>How do you pass a pxe-nfs-loop-iso syntax in grub.cfg=
-? I&#39;m trying to boot iso file (loopback) over pxe. I get far as the gru=
-b.cfg menu, but the entry below aborts with &quot;no loop disk&quot;.=A0 &q=
-uot;grub-cli&gt; ls&quot; shows nothing (no pxe listing).<br>
-<br>insmod loopback<br>insmod=A0 gzio<br>insmod=A0 iso9660<br>menuentry &#3=
-9;Lubuntu 13.04&#39; {<br>set root=3D&#39;pxe&#39; <br>set isofile=3D&quot;=
-path/file&quot;<br>loopback loop (pxe)$isofile<br>linux (loop)/casper/vmlin=
-uz boot=3Dcasper iso-scan/filename=3D$isofile<br>
-initrd (loop)/casper/initrd.lz=A0=A0=A0=A0 }<br><br> I also think that abov=
-e entry would be sending the file over tftp and not nfs. An alternative men=
-u entry for example that I came accross:<br>* linux=A0 (pxe)/gentoo32/mnt/i=
-solinux/gentoo loop=3D/image.squashfs=20
-root=3D/dev/ram0 init=3D/linuxrc looptype=3Dsquashfs=20
-nfsroot=3D&lt;IP&gt;:/dist/gentoo32/mnt cdroot=3D1 real_root=3D/dev/nfs <br=
-></div></div>
-
---001a11339e2ef2126f04f3e08755--
+> -----Original Message-----
+> From: grub-devel-bounces+joseph.t.mroczek=3Dintel.com@gnu.org
+> [mailto:grub-devel-bounces+joseph.t.mroczek=3Dintel.com@gnu.org] On
+> Behalf Of Mroczek, Joseph T
+> Sent: Thursday, February 13, 2014 6:05 PM
+> To: The development of GNU GRUB
+> Subject: [PATCHv3] EFI - PXE - include details from proxy (altserviceboot=
+)
+> offer when available - Bug 41488
+>=20
+> Hello:
+>=20
+> Here is an updated patch. The patch now combines data from both packets
+> into a single source before sending to configure_by_dhcp_ack.
+>=20
+> This patch resolved the issues with not configuring, however it seems to
+> have unconvered another issue, where grub uses wrong mac address when
+> attempting to communicate with tftp server.
+>=20
+> As always, please let me know what I can do to help get this issue resolv=
+ed.
+>=20
+> ~joe
+>=20
+>=20
+> diff -Naur grub-2.02~beta2/grub-core/net/bootp.c grub-2.02~beta2-
+> bug41488-jtm2/grub-core/net/bootp.c
+> --- grub-2.02~beta2/grub-core/net/bootp.c	2013-12-24
+> 11:40:31.000000000 -0500
+> +++ grub-2.02~beta2-bug41488-jtm2/grub-core/net/bootp.c	2014-02-13
+> 17:57:57.402895600 -0500
+> @@ -161,6 +161,50 @@
+>=20
+>  #define OFFSET_OF(x, y) ((grub_size_t)((grub_uint8_t *)((y)->x) -
+> (grub_uint8_t *)(y)))
+>=20
+> +void grub_net_merge_dhcp_ack (struct grub_net_bootp_packet *target,
+> +                              struct grub_net_bootp_packet *source) {
+> +  grub_uint8_t i;
+> +
+> +  if (source->opcode)
+> +    target->opcode =3D source->opcode;
+> +  if (source->hw_type)
+> +    target->hw_type =3D source->hw_type;
+> +  if (source->hw_len)
+> +    target->hw_len =3D source->hw_len;
+> +  if (source->gate_hops)
+> +    target->gate_hops =3D source->gate_hops;
+> +  if (source->ident)
+> +    target->ident =3D source->ident;
+> +  if (source->seconds)
+> +    target->seconds =3D source->seconds;
+> +  if (source->flags)
+> +    target->flags =3D source->flags;
+> +  if (source->client_ip)
+> +    target->client_ip =3D source->client_ip;
+> +  if (source->your_ip)
+> +    target->your_ip =3D source->your_ip;
+> +  if (source->server_ip)
+> +    target->server_ip =3D source->server_ip;
+> +  if (source->gateway_ip)
+> +    target->gateway_ip =3D source->gateway_ip;
+> +  if (source->mac_addr)
+> +    grub_memcpy (&target->mac_addr, &source->mac_addr, 6);
+> +  for (i =3D 0 ; i > 64 ; ++i)
+> +   if (source->server_name[i])
+> +     {
+> +       grub_memcpy (&target->server_name, &source->server_name, 64);
+> +       break;
+> +     }
+> +  for (i =3D 0 ; i > 128 ; ++i)
+> +   if (source->boot_file[i])
+> +     {
+> +       grub_memcpy (&target->boot_file, &source->boot_file, 128);
+> +       break;
+> +     }
+> +}
+> +
+> +
+>  struct grub_net_network_level_interface *
+> grub_net_configure_by_dhcp_ack (const char *name,
+>  				struct grub_net_card *card,
+> diff -Naur grub-2.02~beta2/grub-core/net/drivers/efi/efinet.c grub-
+> 2.02~beta2-bug41488-jtm2/grub-core/net/drivers/efi/efinet.c
+> --- grub-2.02~beta2/grub-core/net/drivers/efi/efinet.c	2013-12-24
+> 11:29:27.000000000 -0500
+> +++ grub-2.02~beta2-bug41488-jtm2/grub-core/net/drivers/efi/efinet.c
+> 	2014-02-13 18:06:05.718895600 -0500
+> @@ -223,6 +223,7 @@
+>  {
+>    struct grub_net_card *card;
+>    grub_efi_device_path_t *dp;
+> +  struct grub_net_bootp_packet *combined_bootp =3D NULL;
+>=20
+>    dp =3D grub_efi_get_device_path (hnd);
+>    if (! dp)
+> @@ -245,11 +246,22 @@
+>      if (! pxe)
+>        continue;
+>      pxe_mode =3D pxe->mode;
+> -    grub_net_configure_by_dhcp_ack (card->name, card, 0,
+> -				    (struct grub_net_bootp_packet *)
+> -				    &pxe_mode->dhcp_ack,
+> -				    sizeof (pxe_mode->dhcp_ack),
+> -				    1, device, path);
+> +    if (pxe_mode->proxy_offer_received)
+> +      {
+> +        combined_bootp =3D grub_zalloc (sizeof (*combined_bootp));
+> +        grub_net_merge_dhcp_ack (combined_bootp, (struct
+> grub_net_bootp_packet *) pxe_mode->proxy_offer);
+> +        grub_net_merge_dhcp_ack (combined_bootp, (struct
+> grub_net_bootp_packet *) pxe_mode->dhcp_ack);
+> +        grub_net_configure_by_dhcp_ack (card->name, card, 0,
+> +                                        combined_bootp,
+> +
+> 	 sizeof (combined_bootp),
+> +
+> 	 1, device, path);
+> +      }
+> +    else
+> +      grub_net_configure_by_dhcp_ack (card->name, card, 0,
+> +
+> (struct grub_net_bootp_packet *)
+> +
+> &pxe_mode->dhcp_ack,
+> +
+> sizeof (pxe_mode->dhcp_ack),
+> +									   1,
+> device, path);
+>      return;
+>    }
+>  }
+> diff -Naur grub-2.02~beta2/include/grub/efi/api.h grub-2.02~beta2-
+> bug41488-jtm2/include/grub/efi/api.h
+> --- grub-2.02~beta2/include/grub/efi/api.h	2013-12-24
+> 12:04:54.000000000 -0500
+> +++ grub-2.02~beta2-bug41488-jtm2/include/grub/efi/api.h	2014-02-13
+> 12:31:00.026895600 -0500
+> @@ -526,7 +526,7 @@
+>  typedef grub_uint8_t grub_efi_mac_address_t[32];  typedef grub_uint8_t
+> grub_efi_ipv4_address_t[4];  typedef grub_uint16_t
+> grub_efi_ipv6_address_t[8]; -typedef grub_uint8_t
+> grub_efi_ip_address_t[8] __attribute__ ((aligned(4)));
+> +typedef grub_uint8_t grub_efi_ip_address_t[16] __attribute__
+> +((aligned(4)));
+>  typedef grub_efi_uint64_t grub_efi_physical_address_t;  typedef
+> grub_efi_uint64_t grub_efi_virtual_address_t;
+>=20
+> @@ -1342,12 +1342,33 @@
+>=20
+>  typedef struct grub_efi_pxe_mode
+>  {
+> -  grub_uint8_t unused[52];
+> +  grub_uint8_t started;
+> +  grub_uint8_t ipv6_available;
+> +  grub_uint8_t ipv6_supported;
+> +  grub_uint8_t using_ipv6;
+> +  grub_uint8_t bis_supported;
+> +  grub_uint8_t bis_detected;
+> +  grub_uint8_t auto_arp;
+> +  grub_uint8_t send_guid;
+> +  grub_uint8_t dhcp_discover_valid;
+> +  grub_uint8_t dhcp_ack_received;
+> +  grub_uint8_t proxy_offer_received;
+> +  grub_uint8_t pxe_discover_valid;
+> +  grub_uint8_t pxe_reply_received;
+> +  grub_uint8_t pxe_bis_reply_received;
+> +  grub_uint8_t icmp_error_received;
+> +  grub_uint8_t tftp_error_received;
+> +  grub_uint8_t make_callbacks;
+> +  grub_uint8_t ttl;
+> +  grub_uint8_t tos;
+> +  grub_efi_ip_address_t station_ip;
+> +  grub_efi_ip_address_t subnet_mask;
+>    grub_efi_pxe_packet_t dhcp_discover;
+>    grub_efi_pxe_packet_t dhcp_ack;
+>    grub_efi_pxe_packet_t proxy_offer;
+>    grub_efi_pxe_packet_t pxe_discover;
+>    grub_efi_pxe_packet_t pxe_reply;
+> +  grub_efi_pxe_packet_t pxe_bis_reply;
+>  } grub_efi_pxe_mode_t;
+>=20
+>  typedef struct grub_efi_pxe
+> diff -Naur grub-2.02~beta2/include/grub/net.h grub-2.02~beta2-bug41488-
+> jtm2/include/grub/net.h
+> --- grub-2.02~beta2/include/grub/net.h	2013-12-24
+> 11:40:31.000000000 -0500
+> +++ grub-2.02~beta2-bug41488-jtm2/include/grub/net.h	2014-02-13
+> 17:54:05.774895600 -0500
+> @@ -436,6 +436,10 @@
+>      GRUB_NET_BOOTP_END =3D 0xff
+>    };
+>=20
+> +void
+> +grub_net_merge_dhcp_ack (struct grub_net_bootp_packet *target,
+> +			 struct grub_net_bootp_packet *source);
+> +
+>  struct grub_net_network_level_interface *
+> grub_net_configure_by_dhcp_ack (const char *name,
+>  				struct grub_net_card *card,
+>=20
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
 
