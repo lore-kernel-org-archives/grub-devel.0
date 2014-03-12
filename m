@@ -1,51 +1,55 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1WNeRu-00057R-FU
-	for mharc-grub-devel@gnu.org; Wed, 12 Mar 2014 04:23:38 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:39744)
+	id 1WNgiW-0003TJ-SB
+	for mharc-grub-devel@gnu.org; Wed, 12 Mar 2014 06:48:56 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:50023)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1WNeRk-00057F-Ig
-	for grub-devel@gnu.org; Wed, 12 Mar 2014 04:23:37 -0400
+	(envelope-from <leif.lindholm@linaro.org>) id 1WNgiP-0003SV-Vd
+	for grub-devel@gnu.org; Wed, 12 Mar 2014 06:48:54 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1WNeRa-0001mX-AL
-	for grub-devel@gnu.org; Wed, 12 Mar 2014 04:23:28 -0400
-Received: from aserp1040.oracle.com ([141.146.126.69]:23973)
+	(envelope-from <leif.lindholm@linaro.org>) id 1WNgiL-0002QF-Ld
+	for grub-devel@gnu.org; Wed, 12 Mar 2014 06:48:49 -0400
+Received: from mail-wi0-f180.google.com ([209.85.212.180]:48056)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1WNeRa-0001mJ-4N
-	for grub-devel@gnu.org; Wed, 12 Mar 2014 04:23:18 -0400
-Received: from ucsinet22.oracle.com (ucsinet22.oracle.com [156.151.31.94])
-	by aserp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
-	ESMTP id s2C8N3wl029773
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK);
-	Wed, 12 Mar 2014 08:23:04 GMT
-Received: from aserz7022.oracle.com (aserz7022.oracle.com [141.146.126.231])
-	by ucsinet22.oracle.com (8.14.5+Sun/8.14.5) with ESMTP id
-	s2C8N118016727
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=NO);
-	Wed, 12 Mar 2014 08:23:02 GMT
-Received: from abhmp0008.oracle.com (abhmp0008.oracle.com [141.146.116.14])
-	by aserz7022.oracle.com (8.14.4+Sun/8.14.4) with ESMTP id
-	s2C8N1v5027032; Wed, 12 Mar 2014 08:23:01 GMT
-Received: from olila.local.net-space.pl (/89.174.63.77)
-	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Wed, 12 Mar 2014 01:23:00 -0700
-Date: Wed, 12 Mar 2014 09:22:55 +0100
-From: Daniel Kiper <daniel.kiper@oracle.com>
-To: phcoder@gmail.com
-Subject: Re: EFI + GRUB2 + Xen - Boot Services issues
-Message-ID: <20140312082255.GK31874@olila.local.net-space.pl>
-References: <20140306192925.GD31874@olila.local.net-space.pl>
+	(envelope-from <leif.lindholm@linaro.org>) id 1WNgiL-0002Pz-FK
+	for grub-devel@gnu.org; Wed, 12 Mar 2014 06:48:45 -0400
+Received: by mail-wi0-f180.google.com with SMTP id hm4so2154420wib.7
+	for <grub-devel@gnu.org>; Wed, 12 Mar 2014 03:48:44 -0700 (PDT)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20130820;
+	h=x-gm-message-state:date:from:to:cc:subject:message-id:references
+	:mime-version:content-type:content-disposition
+	:content-transfer-encoding:in-reply-to:user-agent;
+	bh=npRZ7ZpHNdx9T2zfSEQaBrD02curghNdZF866npJfk0=;
+	b=KelJf1rdTTWZhNzecYBqvXNlZUHi3h/V8Aks7PoASB2LV+rR9s2EMw6cORf1AFcxI9
+	m6qiJTGRZAsGd6J4lRrHtYRjeeVcbeF1Y6ecwfJvWnCHvXw6RsAMnt27lJbdKRUFYSM7
+	dp6PNrol6OB/JyBRqml7TXO3Jj4jl+ijC2kxIKlCMHv34k1R6IO603CeyGnbGE64Wwzx
+	zPVCcvWCZSDKJDzYdTuA6YoYHlRn/pErCwdSx1qwf7AQT9gwePKTzIYjV0jBPM3bmWaQ
+	bxRFBP4iLF97ckn+KMFoND5KzUZ5kmD+1KL5UH+vsLBoTTlzp4c4NrFQDosVdYZuUZbU
+	9uYA==
+X-Gm-Message-State: ALoCoQmlhFmdBntI14sw2AEH0J8fU23BcNvU5WoO7gqWnY8x8euK3QGp+y66QLh6ptdJ3ZVBu2hX
+X-Received: by 10.180.83.137 with SMTP id q9mr7065546wiy.55.1394621324205;
+	Wed, 12 Mar 2014 03:48:44 -0700 (PDT)
+Received: from bivouac.eciton.net ([2a00:1098:0:86:1000:23:0:2])
+	by mx.google.com with ESMTPSA id fo6sm14880549wib.7.2014.03.12.03.48.42
+	for <multiple recipients>
+	(version=TLSv1.2 cipher=RC4-SHA bits=128/128);
+	Wed, 12 Mar 2014 03:48:43 -0700 (PDT)
+Date: Wed, 12 Mar 2014 10:50:59 +0000
+From: Leif Lindholm <leif.lindholm@linaro.org>
+To: =?utf-8?B?5p6X5o+G5paM?= <linbinbin9527@gmail.com>
+Subject: Re: Questions about booting Linux kernel using AARCH64 GRUB
+Message-ID: <20140312105059.GH12169@bivouac.eciton.net>
+References: <CA+iBv_Zt1HfXiSxkunAdJ+ZMQC_g199QREu3vfkXAfsXnooy5A@mail.gmail.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20140306192925.GD31874@olila.local.net-space.pl>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CA+iBv_Zt1HfXiSxkunAdJ+ZMQC_g199QREu3vfkXAfsXnooy5A@mail.gmail.com>
 User-Agent: Mutt/1.5.21 (2010-09-15)
-X-Source-IP: ucsinet22.oracle.com [156.151.31.94]
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
-X-Received-From: 141.146.126.69
-Cc: grub-devel@gnu.org, keir@xen.org, ian.campbell@citrix.com,
-	stefano.stabellini@eu.citrix.com, xen-devel@lists.xen.org,
-	jbeulich@suse.com, ross.philipson@citrix.com,
-	richard.l.maliszewski@intel.com
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+	[fuzzy]
+X-Received-From: 209.85.212.180
+Cc: grub-devel@gnu.org
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -58,43 +62,45 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 12 Mar 2014 08:23:37 -0000
+X-List-Received-Date: Wed, 12 Mar 2014 10:48:54 -0000
 
-Hey,
+Hi Cedric,
 
-On Thu, Mar 06, 2014 at 08:29:25PM +0100, Daniel Kiper wrote:
-> Hi,
->
-> Vladimir, during my work on final multiboot2 protocol support in Xen on
-> EFI platform I stated that GRUB2 patch 0df77d793c0436be656f982d96d4edaea4993f96
-> (Implement multiboot2 EFI BS specification) may not give access to Boot
-> Services as we earlier expected.
->
-> In general above mentioned patch gives a way to prevent ExitBootServices()
-> call in GRUB2 which is good. However, it looks that this is only part of
-> the bigger puzzle. Sadly GRUB2 before jumping into the loaded image switches
-> x86 processor mode to 32-bit and disables PG bit in CR0. This is not native
-> EFI processor mode. Especially it is very painful on 64-bit EFI implementations.
-> Even if you can disable ExitBootServices() call later you are not able to call
-> Boot Services functions without switching processor mode (this is quite simple)
-> and recreating page tables (this could be quite complicated). I do not mention
-> that system table could be unavailable in 32-bit mode because pointer to it
-> is 64-bit and there is no guarantee that it will be placed below 4 GiB. However,
-> worst thing is that there is no access to ImageHandle which is needed to call
-> ExitBootServices(). Hence, I think that if MULTIBOOT2_HEADER_TAG_EFI_BS tag
-> is in force at least GRUB2 loader should not touch processor mode on EFI platform
-> and it should pass pointer to ImageHandle. I am aware that this is very intrusive
-> change and maybe we should consider reverting 0df77d793c0436be656f982d96d4edaea4993f96
-> (Implement multiboot2 EFI BS specification) patch from GRUB2 version 2.02 at this
-> stage of development because there is no guarantee that this change will solve
-> all problems with BS. This way we avoid situation in which new feature is broken
-> from the beginning and we are not able to remove it.
->
-> Additionally, I discovered that BS could be overwritten during relocation because
-> grub_relocator32_boot() is called with last argument (avoid_efi_bootservices)
-> set to 0 even if MULTIBOOT2_HEADER_TAG_EFI_BS tag is in force.
+On Wed, Mar 12, 2014 at 11:00:43AM +0800, 林揆斌 wrote:
+> I got some questions about the routine "grub_linux_boot" in "grub-core/loader/
+> arm64/linux.c"
+> from master branch of this repo: "git://git.savannah.gnu.org/grub.git" and
+> would like your help.
+> The questions are as follows:
+> 
+> 1. From my understanding, this routine uses bootservice->load_image in line 274
+> and bootservice->start_image in line 297 to load/start the Linux kernel (i.e.
+> zImage), is it correct?
+> Or it is actually loading something else?
+> 
+> 2. If question 1 were true, does it mean that the Linux kernel should be in PE
+> format? Because 
+> bootservice->load_image requires the file to be in that format otherwise it
+> will return "UNSUPPORTED", which is the problem I'm facing now.
+> 
+> 3. If question 2 were true, how to solve this problem? Do I have to tweak
+> zImage to PE format?
 
-Ping?
+The answer to all three questions is actually the same:
 
-Daniel
+You are correct that load_image/start_image require a valid EFI
+application.
+
+On (U)EFI platforms, Linux can be compiled with a built-in "stub" loader,
+while at the same time remaining a valid bzImage-zImage/Image. The stub
+loader is a PE/COFF EFI application.
+The Linux configuration option is CONFIG_EFI_STUB.
+
+The support for doing this on arm64 is not yet in mainline Linux, but
+we are hoping it can be merged for 3.15. If you want to use it before
+then, support is in https://git.linaro.org/arm/acpi/leg-kernel.git.
+
+Best Regards,
+
+Leif
 
