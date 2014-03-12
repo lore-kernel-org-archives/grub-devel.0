@@ -1,42 +1,51 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1WNdf0-0007S0-QV
-	for mharc-grub-devel@gnu.org; Wed, 12 Mar 2014 03:33:07 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:38168)
+	id 1WNeRu-00057R-FU
+	for mharc-grub-devel@gnu.org; Wed, 12 Mar 2014 04:23:38 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:39744)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <linbinbin9527@gmail.com>) id 1WNZPS-0004R8-Bi
-	for grub-devel@gnu.org; Tue, 11 Mar 2014 23:00:47 -0400
+	(envelope-from <daniel.kiper@oracle.com>) id 1WNeRk-00057F-Ig
+	for grub-devel@gnu.org; Wed, 12 Mar 2014 04:23:37 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <linbinbin9527@gmail.com>) id 1WNZPR-0004iX-2P
-	for grub-devel@gnu.org; Tue, 11 Mar 2014 23:00:46 -0400
-Received: from mail-ve0-x232.google.com ([2607:f8b0:400c:c01::232]:47505)
+	(envelope-from <daniel.kiper@oracle.com>) id 1WNeRa-0001mX-AL
+	for grub-devel@gnu.org; Wed, 12 Mar 2014 04:23:28 -0400
+Received: from aserp1040.oracle.com ([141.146.126.69]:23973)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <linbinbin9527@gmail.com>) id 1WNZPQ-0004hO-Bc
-	for grub-devel@gnu.org; Tue, 11 Mar 2014 23:00:44 -0400
-Received: by mail-ve0-f178.google.com with SMTP id jw12so9363763veb.23
-	for <grub-devel@gnu.org>; Tue, 11 Mar 2014 20:00:43 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:date:message-id:subject:from:to:content-type;
-	bh=5ZNqzqHXjkN7H0ie2IPa/PzoMkVTw/Mw6rfKaQerSH0=;
-	b=ljQEkTOlIi73f8kWusY23WbHQVXuYNQK/HRCe8H+7fAG1bAQOYUSvNUy4rDrKfXEud
-	wK0g4qU1dQ2hIVF93dA9SsRcYEA5X/AsYK84W641XgtAUTY3+w2mnU1T9czGygpAg0pl
-	P4jJ9XxJFLk24XP6IOCdInBfTpP2a0Gi4hxWmwkxz57hh3H3CZq6qICa6pY2DYtIY4+n
-	X+79yqrE14H5WyxcLJjkINCj+upIhahDQ0I7mJ2taJft6ebnbCEroscjORl7BLKvZBjv
-	f8yDrdDcbdVdH+NQq2iS4/U+9RswtjAv98WceheBF7CTcc+TNGvoRa9wKt6vxcY7AHfl
-	mY1g==
+	(envelope-from <daniel.kiper@oracle.com>) id 1WNeRa-0001mJ-4N
+	for grub-devel@gnu.org; Wed, 12 Mar 2014 04:23:18 -0400
+Received: from ucsinet22.oracle.com (ucsinet22.oracle.com [156.151.31.94])
+	by aserp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
+	ESMTP id s2C8N3wl029773
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK);
+	Wed, 12 Mar 2014 08:23:04 GMT
+Received: from aserz7022.oracle.com (aserz7022.oracle.com [141.146.126.231])
+	by ucsinet22.oracle.com (8.14.5+Sun/8.14.5) with ESMTP id
+	s2C8N118016727
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=NO);
+	Wed, 12 Mar 2014 08:23:02 GMT
+Received: from abhmp0008.oracle.com (abhmp0008.oracle.com [141.146.116.14])
+	by aserz7022.oracle.com (8.14.4+Sun/8.14.4) with ESMTP id
+	s2C8N1v5027032; Wed, 12 Mar 2014 08:23:01 GMT
+Received: from olila.local.net-space.pl (/89.174.63.77)
+	by default (Oracle Beehive Gateway v4.0)
+	with ESMTP ; Wed, 12 Mar 2014 01:23:00 -0700
+Date: Wed, 12 Mar 2014 09:22:55 +0100
+From: Daniel Kiper <daniel.kiper@oracle.com>
+To: phcoder@gmail.com
+Subject: Re: EFI + GRUB2 + Xen - Boot Services issues
+Message-ID: <20140312082255.GK31874@olila.local.net-space.pl>
+References: <20140306192925.GD31874@olila.local.net-space.pl>
 MIME-Version: 1.0
-X-Received: by 10.52.175.166 with SMTP id cb6mr15409577vdc.1.1394593243319;
-	Tue, 11 Mar 2014 20:00:43 -0700 (PDT)
-Received: by 10.58.99.233 with HTTP; Tue, 11 Mar 2014 20:00:43 -0700 (PDT)
-Date: Wed, 12 Mar 2014 11:00:43 +0800
-Message-ID: <CA+iBv_Zt1HfXiSxkunAdJ+ZMQC_g199QREu3vfkXAfsXnooy5A@mail.gmail.com>
-Subject: Questions about booting Linux kernel using AARCH64 GRUB
-From: =?UTF-8?B?5p6X5o+G5paM?= <linbinbin9527@gmail.com>
-To: Leif Lindholm <leif.lindholm@linaro.org>, grub-devel@gnu.org
-Content-Type: multipart/alternative; boundary=bcaec50fdff3dfd56004f4600aea
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2607:f8b0:400c:c01::232
-X-Mailman-Approved-At: Wed, 12 Mar 2014 03:33:04 -0400
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20140306192925.GD31874@olila.local.net-space.pl>
+User-Agent: Mutt/1.5.21 (2010-09-15)
+X-Source-IP: ucsinet22.oracle.com [156.151.31.94]
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
+X-Received-From: 141.146.126.69
+Cc: grub-devel@gnu.org, keir@xen.org, ian.campbell@citrix.com,
+	stefano.stabellini@eu.citrix.com, xen-devel@lists.xen.org,
+	jbeulich@suse.com, ross.philipson@citrix.com,
+	richard.l.maliszewski@intel.com
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -49,70 +58,43 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 12 Mar 2014 03:00:47 -0000
+X-List-Received-Date: Wed, 12 Mar 2014 08:23:37 -0000
 
---bcaec50fdff3dfd56004f4600aea
-Content-Type: text/plain; charset=ISO-8859-1
+Hey,
 
-Dear Leif:
+On Thu, Mar 06, 2014 at 08:29:25PM +0100, Daniel Kiper wrote:
+> Hi,
+>
+> Vladimir, during my work on final multiboot2 protocol support in Xen on
+> EFI platform I stated that GRUB2 patch 0df77d793c0436be656f982d96d4edaea4993f96
+> (Implement multiboot2 EFI BS specification) may not give access to Boot
+> Services as we earlier expected.
+>
+> In general above mentioned patch gives a way to prevent ExitBootServices()
+> call in GRUB2 which is good. However, it looks that this is only part of
+> the bigger puzzle. Sadly GRUB2 before jumping into the loaded image switches
+> x86 processor mode to 32-bit and disables PG bit in CR0. This is not native
+> EFI processor mode. Especially it is very painful on 64-bit EFI implementations.
+> Even if you can disable ExitBootServices() call later you are not able to call
+> Boot Services functions without switching processor mode (this is quite simple)
+> and recreating page tables (this could be quite complicated). I do not mention
+> that system table could be unavailable in 32-bit mode because pointer to it
+> is 64-bit and there is no guarantee that it will be placed below 4 GiB. However,
+> worst thing is that there is no access to ImageHandle which is needed to call
+> ExitBootServices(). Hence, I think that if MULTIBOOT2_HEADER_TAG_EFI_BS tag
+> is in force at least GRUB2 loader should not touch processor mode on EFI platform
+> and it should pass pointer to ImageHandle. I am aware that this is very intrusive
+> change and maybe we should consider reverting 0df77d793c0436be656f982d96d4edaea4993f96
+> (Implement multiboot2 EFI BS specification) patch from GRUB2 version 2.02 at this
+> stage of development because there is no guarantee that this change will solve
+> all problems with BS. This way we avoid situation in which new feature is broken
+> from the beginning and we are not able to remove it.
+>
+> Additionally, I discovered that BS could be overwritten during relocation because
+> grub_relocator32_boot() is called with last argument (avoid_efi_bootservices)
+> set to 0 even if MULTIBOOT2_HEADER_TAG_EFI_BS tag is in force.
 
-I got some questions about the routine "grub_linux_boot" in
-"grub-core/loader/arm64/linux.c"
-from master branch of this repo: "git://git.savannah.gnu.org/grub.git" and
-would like your help.
-The questions are as follows:
+Ping?
 
-1. From my understanding, this routine uses bootservice->load_image in line
-274 and bootservice->start_image in line 297 to load/start the Linux kernel
-(i.e. zImage), is it correct?
-Or it is actually loading something else?
-
-2. If question 1 were true, does it mean that the Linux kernel should be in
-PE format? Because
-bootservice->load_image requires the file to be in that format otherwise it
-will return "UNSUPPORTED", which is the problem I'm facing now.
-
-3. If question 2 were true, how to solve this problem? Do I have to tweak
-zImage to PE format?
-
-
-Best regards and thanks,
-Cedric
-
---bcaec50fdff3dfd56004f4600aea
-Content-Type: text/html; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"ltr"><span style=3D"font-family:arial,sans-serif;font-size:13px=
-">Dear Leif:</span><div style=3D"font-family:arial,sans-serif;font-size:13p=
-x"><br></div><div style=3D"font-family:arial,sans-serif;font-size:13px">I g=
-ot some questions about the routine &quot;grub_linux_boot&quot; in &quot;gr=
-ub-core/loader/arm64/linux.c&quot;</div>
-<div style=3D"font-family:arial,sans-serif;font-size:13px">from master bran=
-ch of this repo: &quot;git://<a href=3D"http://git.savannah.gnu.org/grub.gi=
-t" target=3D"_blank">git.savannah.gnu.org/grub.git</a>&quot; and would like=
- your help.</div>
-<div style=3D"font-family:arial,sans-serif;font-size:13px">The questions ar=
-e as follows:</div><div style=3D"font-family:arial,sans-serif;font-size:13p=
-x"><br></div><div style=3D"font-family:arial,sans-serif;font-size:13px">1. =
-From my understanding, this routine uses bootservice-&gt;load_image in line=
- 274 and bootservice-&gt;start_image in line 297 to load/start the Linux ke=
-rnel (i.e. zImage), is it correct?</div>
-<div style=3D"font-family:arial,sans-serif;font-size:13px">Or it is actuall=
-y loading something else?<br></div><div style=3D"font-family:arial,sans-ser=
-if;font-size:13px"><br></div><div style=3D"font-family:arial,sans-serif;fon=
-t-size:13px">
-2. If question 1 were true, does it mean that the Linux kernel should be in=
- PE format? Because=A0<br>bootservice-&gt;load_image requires the file to b=
-e in that format otherwise it will return &quot;UNSUPPORTED&quot;, which is=
- the problem I&#39;m facing now.<br>
-<br></div><div style=3D"font-family:arial,sans-serif;font-size:13px">3. If =
-question 2 were true, how to solve this problem? Do I have to tweak zImage =
-to PE format?<br><br></div><div style=3D"font-family:arial,sans-serif;font-=
-size:13px">
-<br></div><div style=3D"font-family:arial,sans-serif;font-size:13px">Best r=
-egards and thanks,<br></div><div style=3D"font-family:arial,sans-serif;font=
--size:13px">Cedric</div></div>
-
---bcaec50fdff3dfd56004f4600aea--
+Daniel
 
