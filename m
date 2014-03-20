@@ -1,57 +1,57 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1WQb8O-00012y-VS
-	for mharc-grub-devel@gnu.org; Thu, 20 Mar 2014 07:27:40 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:60228)
+	id 1WQbbH-0002LO-4s
+	for mharc-grub-devel@gnu.org; Thu, 20 Mar 2014 07:57:31 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:36721)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <nikunj@linux.vnet.ibm.com>) id 1WQb8C-0000vZ-QI
-	for grub-devel@gnu.org; Thu, 20 Mar 2014 07:27:38 -0400
+	(envelope-from <daniel.kiper@oracle.com>) id 1WQbb6-0002GX-BP
+	for grub-devel@gnu.org; Thu, 20 Mar 2014 07:57:28 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <nikunj@linux.vnet.ibm.com>) id 1WQb83-0003Xt-JT
-	for grub-devel@gnu.org; Thu, 20 Mar 2014 07:27:28 -0400
-Received: from e28smtp03.in.ibm.com ([122.248.162.3]:56780)
+	(envelope-from <daniel.kiper@oracle.com>) id 1WQbax-0004U6-Ox
+	for grub-devel@gnu.org; Thu, 20 Mar 2014 07:57:20 -0400
+Received: from aserp1040.oracle.com ([141.146.126.69]:37675)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <nikunj@linux.vnet.ibm.com>) id 1WQb82-0003XT-RP
-	for grub-devel@gnu.org; Thu, 20 Mar 2014 07:27:19 -0400
-Received: from /spool/local
-	by e28smtp03.in.ibm.com with IBM ESMTP SMTP Gateway: Authorized Use
-	Only! Violators will be prosecuted
-	for <grub-devel@gnu.org> from <nikunj@linux.vnet.ibm.com>;
-	Thu, 20 Mar 2014 16:57:17 +0530
-Received: from d28dlp01.in.ibm.com (9.184.220.126)
-	by e28smtp03.in.ibm.com (192.168.1.133) with IBM ESMTP SMTP Gateway:
-	Authorized Use Only! Violators will be prosecuted; 
-	Thu, 20 Mar 2014 16:57:15 +0530
-Received: from d28relay04.in.ibm.com (d28relay04.in.ibm.com [9.184.220.61])
-	by d28dlp01.in.ibm.com (Postfix) with ESMTP id 4E031E003F
-	for <grub-devel@gnu.org>; Thu, 20 Mar 2014 17:01:08 +0530 (IST)
-Received: from d28av03.in.ibm.com (d28av03.in.ibm.com [9.184.220.65])
-	by d28relay04.in.ibm.com (8.13.8/8.13.8/NCO v10.0) with ESMTP id
-	s2KBRGwU39845932
-	for <grub-devel@gnu.org>; Thu, 20 Mar 2014 16:57:16 +0530
-Received: from d28av03.in.ibm.com (localhost [127.0.0.1])
-	by d28av03.in.ibm.com (8.14.4/8.14.4/NCO v10.0 AVout) with ESMTP id
-	s2KBRC9Z025274
-	for <grub-devel@gnu.org>; Thu, 20 Mar 2014 16:57:12 +0530
-Received: from abhimanyu.in.ibm.com.vnet.linux.ibm.com (abhimanyu.in.ibm.com
-	[9.124.35.134])
-	by d28av03.in.ibm.com (8.14.4/8.14.4/NCO v10.0 AVin) with ESMTP id
-	s2KBRCcP025267
-	(version=TLSv1/SSLv3 cipher=AES128-GCM-SHA256 bits=128 verify=NO)
-	for <grub-devel@gnu.org>; Thu, 20 Mar 2014 16:57:12 +0530
-From: Nikunj A Dadhania <nikunj@linux.vnet.ibm.com>
-To: grub-devel@gnu.org
-Subject: [PATCH] ieee1275: check for IBM pseries emulated machine
-User-Agent: Notmuch/0.17+27~gae47d61 (http://notmuchmail.org) Emacs/24.3.1
-	(x86_64-redhat-linux-gnu)
-Date: Thu, 20 Mar 2014 16:57:12 +0530
-Message-ID: <871txxw1nz.fsf@abhimanyu.in.ibm.com>
+	(envelope-from <daniel.kiper@oracle.com>) id 1WQbax-0004Tx-Io
+	for grub-devel@gnu.org; Thu, 20 Mar 2014 07:57:11 -0400
+Received: from ucsinet21.oracle.com (ucsinet21.oracle.com [156.151.31.93])
+	by aserp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
+	ESMTP id s2KBuWcP019814
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK);
+	Thu, 20 Mar 2014 11:56:33 GMT
+Received: from aserz7022.oracle.com (aserz7022.oracle.com [141.146.126.231])
+	by ucsinet21.oracle.com (8.14.4+Sun/8.14.4) with ESMTP id
+	s2KBuU10020003
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=NO);
+	Thu, 20 Mar 2014 11:56:31 GMT
+Received: from abhmp0003.oracle.com (abhmp0003.oracle.com [141.146.116.9])
+	by aserz7022.oracle.com (8.14.4+Sun/8.14.4) with ESMTP id
+	s2KBuUQR023339; Thu, 20 Mar 2014 11:56:30 GMT
+Received: from olila.local.net-space.pl (/89.174.63.77)
+	by default (Oracle Beehive Gateway v4.0)
+	with ESMTP ; Thu, 20 Mar 2014 04:56:30 -0700
+Date: Thu, 20 Mar 2014 12:56:24 +0100
+From: Daniel Kiper <daniel.kiper@oracle.com>
+To: "Vladimir =?utf-8?Q?'=CF=86-coder=2Fphcoder'?= Serbinenko"
+	<phcoder@gmail.com>
+Subject: Re: EFI + GRUB2 + Xen - Boot Services issues
+Message-ID: <20140320115624.GK3454@olila.local.net-space.pl>
+References: <20140306192925.GD31874@olila.local.net-space.pl>
+	<20140319094259.GE3454@olila.local.net-space.pl>
+	<53299483.2040505@gmail.com>
 MIME-Version: 1.0
-Content-Type: text/plain
-X-TM-AS-MML: disable
-X-Content-Scanned: Fidelis XPS MAILER
-x-cbid: 14032011-3864-0000-0000-00000D13749E
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <53299483.2040505@gmail.com>
+User-Agent: Mutt/1.5.21 (2010-09-15)
+X-Source-IP: ucsinet21.oracle.com [156.151.31.93]
+Content-Transfer-Encoding: quoted-printable
+X-MIME-Autoconverted: from 8bit to quoted-printable by aserp1040.oracle.com id
+	s2KBuWcP019814
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
-X-Received-From: 122.248.162.3
+X-Received-From: 141.146.126.69
+Cc: grub-devel@gnu.org, keir@xen.org, ian.campbell@citrix.com,
+	stefano.stabellini@eu.citrix.com, xen-devel@lists.xen.org,
+	jbeulich@suse.com, ross.philipson@citrix.com,
+	richard.l.maliszewski@intel.com
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -64,35 +64,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 20 Mar 2014 11:27:39 -0000
+X-List-Received-Date: Thu, 20 Mar 2014 11:57:29 -0000
 
+Hi,
 
-is_qemu is not being set lead to disabling of feature like
-GRUB_IEEE1275_FLAG_HAS_CURSORONOFF. This resulted in cursor not being
-displayed during the grub-menu edit.
+On Wed, Mar 19, 2014 at 08:58:43PM +0800, Vladimir '=CF=86-coder/phcoder'=
+ Serbinenko wrote:
+> On 19.03.2014 17:42, Daniel Kiper wrote:
 
-Signed-off-by: Nikunj A Dadhania <nikunj@linux.vnet.ibm.com>
----
- grub-core/kern/ieee1275/cmain.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+[...]
 
-diff --git a/grub-core/kern/ieee1275/cmain.c b/grub-core/kern/ieee1275/cmain.c
-index d92ae14..3e12e6b 100644
---- a/grub-core/kern/ieee1275/cmain.c
-+++ b/grub-core/kern/ieee1275/cmain.c
-@@ -84,8 +84,10 @@ grub_ieee1275_find_options (void)
- 
-   rc = grub_ieee1275_get_property (root, "model",
- 				   tmp,	sizeof (tmp), 0);
--  if (rc >= 0 && !grub_strcmp (tmp, "Emulated PC"))
-+  if (rc >= 0 && (!grub_strcmp (tmp, "Emulated PC")
-+		  || !grub_strcmp (tmp, "IBM pSeries (emulated by qemu)"))) {
-     is_qemu = 1;
-+  }
- 
-   if (rc >= 0 && grub_strncmp (tmp, "IBM", 3) == 0)
-     grub_ieee1275_set_flag (GRUB_IEEE1275_FLAG_NO_TREE_SCANNING_FOR_DISKS);
--- 
-1.8.3.1
+> > Is there anybody out there?
+> >
+> Sorry, I was travelling. I've seen your mail, just didn't respond to it
 
+No problem.
+
+> yet. In nutshell, I think that even in current form it's still useful t=
+o
+> allow payloads to follow 32-bit path as long as they wish to keep it an=
+d
+> still use BS if they need to. I'll fix clobbering problem. As for long
+> mode entry, it's separate issue, I'm thinking about. There are couple o=
+f
+> problems including where to place the paging tables.
+
+Great... I could wait a bit because I am working on EFI and Xen Linux
+Kernel patches right now. Drop me a line if you need my help.
+
+Daniel
 
