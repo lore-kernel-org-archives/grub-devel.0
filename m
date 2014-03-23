@@ -1,44 +1,45 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1WRrDy-0005Md-21
-	for mharc-grub-devel@gnu.org; Sun, 23 Mar 2014 18:50:38 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:52781)
+	id 1WRrdW-0005XE-So
+	for mharc-grub-devel@gnu.org; Sun, 23 Mar 2014 19:17:02 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:55812)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <piotras@gmail.com>) id 1WRrDu-0005GG-Tn
-	for grub-devel@gnu.org; Sun, 23 Mar 2014 18:50:36 -0400
+	(envelope-from <piotras@gmail.com>) id 1WRrdT-0005R5-9j
+	for grub-devel@gnu.org; Sun, 23 Mar 2014 19:17:00 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <piotras@gmail.com>) id 1WRrDs-0002gv-Lw
-	for grub-devel@gnu.org; Sun, 23 Mar 2014 18:50:34 -0400
-Received: from mail-ie0-x22d.google.com ([2607:f8b0:4001:c03::22d]:45460)
+	(envelope-from <piotras@gmail.com>) id 1WRrdR-0000qL-Jq
+	for grub-devel@gnu.org; Sun, 23 Mar 2014 19:16:59 -0400
+Received: from mail-ie0-x229.google.com ([2607:f8b0:4001:c03::229]:42278)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <piotras@gmail.com>) id 1WRrDs-0002gq-Ez
-	for grub-devel@gnu.org; Sun, 23 Mar 2014 18:50:32 -0400
-Received: by mail-ie0-f173.google.com with SMTP id rl12so4694496iec.32
-	for <grub-devel@gnu.org>; Sun, 23 Mar 2014 15:50:31 -0700 (PDT)
+	(envelope-from <piotras@gmail.com>) id 1WRrdR-0000qE-DU
+	for grub-devel@gnu.org; Sun, 23 Mar 2014 19:16:57 -0400
+Received: by mail-ie0-f169.google.com with SMTP id to1so4700943ieb.14
+	for <grub-devel@gnu.org>; Sun, 23 Mar 2014 16:16:56 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type; bh=xsjTDKXFgfMNstQyhp4MgQsREdXtlC1gRZEcED0mF3w=;
-	b=uAw/zOBtXVIsUI//rWS1ittlv8H+5qzNFRn/nmKzfPhvyk+IG3yDjIRB02DZAXoDI3
-	HwX98SUjW52rNrrpDM7gfd+Ll6c7OsZKxGu4NNAZ/RMSFyLFN9itjxXZLmZgfCYcC4wm
-	FhkGYLz5YTtuf1p3JvdFCQ394r5dkqafer5y9lgZDkRwjhpf0XbA0xSiZ1M79ZY+6QWI
-	wwh1+SdNMJ5P8X3PCYCeKQEywtoLUhSVVeVDfsdopofP8pyE1+VF349uDtrDI9jN/Euw
-	p3WfUhwwzjgv2f12Oo63459Xmk61jarv+sxi52grPnZPpEgQTt9EwfcijpQNVMwW5XZd
-	CZXw==
+	:content-type; bh=IbF5Z4XhGzlZ4RvaUuSUKO92NtxvkGUfOShC6bmi9yw=;
+	b=nxFr0sYxGU3kljawKJWBbKPK/pMQgHqDe/YeV/AvBoG4xxt8BqbNMZxMr4DOjdLN/W
+	r+QMTb1kOGgYYu/ZaeKkMWYEwkrDX+bdKiTUUsNXtyInqdt65CI13rUv4DXloydOnH2S
+	F2BJ4duaUkiJOoljPnwJtxuGMDiQDp+6wtJvEZ8Pi+2y5ix0gGVsF+CJrDJwAQtwibd9
+	NEmkpRYauWonmBLR0LInCZ9+IPG3aIJzGu6L/X84aZxQgZopotkR+QnbndWOC239AHGs
+	zaKcp3WhvQVqKKVdtdsEL60Y9obiIoadzwfEty1ShgwZNQirWgv32BhFhJsANgW2YxLF
+	yJCw==
 MIME-Version: 1.0
-X-Received: by 10.50.87.2 with SMTP id t2mr8311222igz.1.1395615031040; Sun, 23
-	Mar 2014 15:50:31 -0700 (PDT)
-Received: by 10.64.35.33 with HTTP; Sun, 23 Mar 2014 15:50:30 -0700 (PDT)
-In-Reply-To: <532F3150.8020302@gmail.com>
+X-Received: by 10.43.127.200 with SMTP id hb8mr24513icc.80.1395616616603; Sun,
+	23 Mar 2014 16:16:56 -0700 (PDT)
+Received: by 10.64.35.33 with HTTP; Sun, 23 Mar 2014 16:16:56 -0700 (PDT)
+In-Reply-To: <CAFzhf4rLWN7ZmY-tDaPScv+y=jeeDSZZc6zfEn9JufSQN5-ezA@mail.gmail.com>
 References: <1395094513-29201-1-git-send-email-piotras@gmail.com>
 	<532F3150.8020302@gmail.com>
-Date: Sun, 23 Mar 2014 22:50:30 +0000
-Message-ID: <CAFzhf4rLWN7ZmY-tDaPScv+y=jeeDSZZc6zfEn9JufSQN5-ezA@mail.gmail.com>
-Subject: Re: [PATCH] Unable to boot very old Linux kernels
+	<CAFzhf4rLWN7ZmY-tDaPScv+y=jeeDSZZc6zfEn9JufSQN5-ezA@mail.gmail.com>
+Date: Sun, 23 Mar 2014 23:16:56 +0000
+Message-ID: <CAFzhf4o68a2oT4bRaAUH=baJ=wUZT66Bh=5ytEx5t4AhrB=raQ@mail.gmail.com>
+Subject: Fwd: [PATCH] Unable to boot very old Linux kernels
 From: Piotras <piotras@gmail.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary=089e0111b1642b3a2604f54df2d8
+Content-Type: multipart/mixed; boundary=001a11c214deacfdfa04f54e505f
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2607:f8b0:4001:c03::22d
+X-Received-From: 2607:f8b0:4001:c03::229
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -51,11 +52,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 23 Mar 2014 22:50:36 -0000
+X-List-Received-Date: Sun, 23 Mar 2014 23:17:01 -0000
 
---089e0111b1642b3a2604f54df2d8
+--001a11c214deacfdfa04f54e505f
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
+
+Scratch that.
+
+With GRUB_RELOCATOR_PREFERENCE_HIGH, Global Descriptor Table is
+located just before 0xa0000 like we want. I'll test it on live machine
+before sending updated patch.
+
+
+Sorry for confusion,
+
+Piotr
+
+---------- Forwarded message ----------
+From: Piotras <piotras@gmail.com>
+Date: Sun, Mar 23, 2014 at 10:50 PM
+Subject: Re: [PATCH] Unable to boot very old Linux kernels
+To: The development of GNU GRUB <grub-devel@gnu.org>
+
 
 Hi,
 
@@ -191,7 +210,7 @@ or.c
 > https://lists.gnu.org/mailman/listinfo/grub-devel
 >
 
---089e0111b1642b3a2604f54df2d8
+--001a11c214deacfdfa04f54e505f
 Content-Type: text/x-log; charset=US-ASCII; name="relocator.log"
 Content-Disposition: attachment; filename="relocator.log"
 Content-Transfer-Encoding: base64
@@ -260,5 +279,5 @@ MHgxMDAwMDAsIDB4MWE5MDAwCmxpYi9yZWxvY2F0b3IuYzoxNTkyOiBzb3J0ZWQgY2h1bmsgMHgz
 NzZmYTAwMC0+MHgzNzZmYTAwMCwgMHg0N2E0MzAKbGliL3JlbG9jYXRvci5jOjE1OTI6IHNvcnRl
 ZCBjaHVuayAweDNmODU1OWMwLT4weDhjMDAwLCAweDQwMDAKbGliL3JlbG9jYXRvci5jOjE1OTI6
 IHNvcnRlZCBjaHVuayAweDNmZmY3YzIwLT4weDAsIDB4ZDAKCg==
---089e0111b1642b3a2604f54df2d8--
+--001a11c214deacfdfa04f54e505f--
 
