@@ -1,54 +1,44 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1WRnlw-0002TJ-53
-	for mharc-grub-devel@gnu.org; Sun, 23 Mar 2014 15:09:28 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:45080)
+	id 1WRrDy-0005Md-21
+	for mharc-grub-devel@gnu.org; Sun, 23 Mar 2014 18:50:38 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:52781)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1WRnll-0002Ap-9w
-	for grub-devel@gnu.org; Sun, 23 Mar 2014 15:09:25 -0400
+	(envelope-from <piotras@gmail.com>) id 1WRrDu-0005GG-Tn
+	for grub-devel@gnu.org; Sun, 23 Mar 2014 18:50:36 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1WRnlc-00005X-SS
-	for grub-devel@gnu.org; Sun, 23 Mar 2014 15:09:17 -0400
-Received: from mail-ee0-x22a.google.com ([2a00:1450:4013:c00::22a]:53450)
+	(envelope-from <piotras@gmail.com>) id 1WRrDs-0002gv-Lw
+	for grub-devel@gnu.org; Sun, 23 Mar 2014 18:50:34 -0400
+Received: from mail-ie0-x22d.google.com ([2607:f8b0:4001:c03::22d]:45460)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1WRnlc-00005G-Ki
-	for grub-devel@gnu.org; Sun, 23 Mar 2014 15:09:08 -0400
-Received: by mail-ee0-f42.google.com with SMTP id d17so3709644eek.29
-	for <grub-devel@gnu.org>; Sun, 23 Mar 2014 12:09:07 -0700 (PDT)
+	(envelope-from <piotras@gmail.com>) id 1WRrDs-0002gq-Ez
+	for grub-devel@gnu.org; Sun, 23 Mar 2014 18:50:32 -0400
+Received: by mail-ie0-f173.google.com with SMTP id rl12so4694496iec.32
+	for <grub-devel@gnu.org>; Sun, 23 Mar 2014 15:50:31 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type;
-	bh=jjtfLb5ORvjLmzO5WuC9bGEtb7nQIa+ftTQb/e60PH8=;
-	b=jWRU4sWHN+6uOI0pjNADySSeyrumGtmsh38BiD0dtcCMRvq/7mZgWx+bVGjwE/m185
-	YOKCYCwKyGf6gxWNLPJsSG1ss37bIydLE94lAitgpx7vVookBrhted85HcQlHPS7B9c4
-	LlREH3QE+m3VVr2TyYcCs1ytfCvgUXF8iIgrwQHorOmyB0YM2BoB/ljGKabYuQwyD4OR
-	V53VTdpukUdvG9s6SvMdE/wTtRjN2sxG1ZGUAZCn/A5BMFGyg8p1ClObUPg72M1AkPX7
-	7eEru40pQF3sAzdFI734Y4PSZXw09504e6W36jGT9Q4EGMxTVg5vIXLxSYFUHlDj1aFM
-	5jNQ==
-X-Received: by 10.15.31.137 with SMTP id y9mr59598131eeu.12.1395601747414;
-	Sun, 23 Mar 2014 12:09:07 -0700 (PDT)
-Received: from [192.168.1.16] (85-188.196-178.cust.bluewin.ch.
-	[178.196.188.85]) by mx.google.com with ESMTPSA id
-	q49sm27989475eem.34.2014.03.23.12.09.05 for <grub-devel@gnu.org>
-	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Sun, 23 Mar 2014 12:09:06 -0700 (PDT)
-Message-ID: <532F3150.8020302@gmail.com>
-Date: Sun, 23 Mar 2014 20:09:04 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:24.0) Gecko/20100101 Icedove/24.3.0
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type; bh=xsjTDKXFgfMNstQyhp4MgQsREdXtlC1gRZEcED0mF3w=;
+	b=uAw/zOBtXVIsUI//rWS1ittlv8H+5qzNFRn/nmKzfPhvyk+IG3yDjIRB02DZAXoDI3
+	HwX98SUjW52rNrrpDM7gfd+Ll6c7OsZKxGu4NNAZ/RMSFyLFN9itjxXZLmZgfCYcC4wm
+	FhkGYLz5YTtuf1p3JvdFCQ394r5dkqafer5y9lgZDkRwjhpf0XbA0xSiZ1M79ZY+6QWI
+	wwh1+SdNMJ5P8X3PCYCeKQEywtoLUhSVVeVDfsdopofP8pyE1+VF349uDtrDI9jN/Euw
+	p3WfUhwwzjgv2f12Oo63459Xmk61jarv+sxi52grPnZPpEgQTt9EwfcijpQNVMwW5XZd
+	CZXw==
 MIME-Version: 1.0
-To: grub-devel@gnu.org
-Subject: Re: [PATCH] Unable to boot very old Linux kernels
+X-Received: by 10.50.87.2 with SMTP id t2mr8311222igz.1.1395615031040; Sun, 23
+	Mar 2014 15:50:31 -0700 (PDT)
+Received: by 10.64.35.33 with HTTP; Sun, 23 Mar 2014 15:50:30 -0700 (PDT)
+In-Reply-To: <532F3150.8020302@gmail.com>
 References: <1395094513-29201-1-git-send-email-piotras@gmail.com>
-In-Reply-To: <1395094513-29201-1-git-send-email-piotras@gmail.com>
-X-Enigmail-Version: 1.6
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="1SVe8GnRDadtkOwHlfVcVsILWm5bbUob8"
+	<532F3150.8020302@gmail.com>
+Date: Sun, 23 Mar 2014 22:50:30 +0000
+Message-ID: <CAFzhf4rLWN7ZmY-tDaPScv+y=jeeDSZZc6zfEn9JufSQN5-ezA@mail.gmail.com>
+Subject: Re: [PATCH] Unable to boot very old Linux kernels
+From: Piotras <piotras@gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: multipart/mixed; boundary=089e0111b1642b3a2604f54df2d8
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4013:c00::22a
+X-Received-From: 2607:f8b0:4001:c03::22d
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -61,99 +51,214 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 23 Mar 2014 19:09:26 -0000
+X-List-Received-Date: Sun, 23 Mar 2014 22:50:36 -0000
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---1SVe8GnRDadtkOwHlfVcVsILWm5bbUob8
+--089e0111b1642b3a2604f54df2d8
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-On 17.03.2014 23:15, Piotr Krysiuk wrote:
-> Hi,
->=20
-> I occasionally need to boot a very old Linux kernel.
->=20
-> This works fine with old versions of GRUB, from before relocator was
-> introduced. However the kernel cannot be started by recent versions
-> of GRUB - machine simply restarts as soon as GRUB passes control to
-> Linux. As mentioned above this affects very old Linux only, so very
-> few users (if any) would care. But as I have a patch, here it is.
->=20
-> I tracked the issues to code initializing BSS that is used by old
-> Linux kernels. See code following "Clear BSS" on
-> https://git.kernel.org/cgit/linux/kernel/git/stable/linux-stable.git/tr=
-ee/arch/x86_64/boot/compressed/head.S?h=3Dlinux-2.6.17.y#n57
->=20
-> AFAIK old Linux kernels do not provide information allowing boot
-> loader to determine end of BSS. As the consequence, current GRUB
-> may place GPT in the area overlapping with BSS sections of old
-> Linux kernels. The location of GPT was changed at the same time
-> when relocator was added, introducing regression.
->=20
-Top of memory doesn't sound like a right place. Could you try with
+Hi,
 
->    err =3D grub_relocator_alloc_chunk_align (rel, &ch, 0,
->  					  (0xa0000 - RELOCATOR_SIZEOF (32)), ...
-This will put GDT in low memory
+Tested suggested parameters under Qemu, so calling
+grub_relocator_alloc_chunk_align with following:
+  max_addr =3D (0xa0000 - RELOCATOR_SIZEOF (32)) + 1
+  preference =3D GRUB_RELOCATOR_PREFERENCE_LOW
 
-> In order to improve compatibility with these old kernels, we could
-> switch back to old strategy and simply place GPT close to end of
-> physical memory.
->=20
-> Best regards,
->=20
-> Piotr Krysiuk
-> ---
->  ChangeLog                      |    5 +++++
->  grub-core/lib/i386/relocator.c |    2 +-
->  2 files changed, 6 insertions(+), 1 deletion(-)
->=20
-> diff --git a/ChangeLog b/ChangeLog
-> index 770269c..5a91e5e 100644
-> --- a/ChangeLog
-> +++ b/ChangeLog
-> @@ -1,3 +1,8 @@
-> +2014-03-17  Piotr Krysiuk  <piotras@gmail.com>
-> +
-> +	* grub-core/lib/i386/relocator.c: Moved GDT to end of physical memory=
+This fails to allocate from low memory and falls back to top of
+physical memory, ignoring preference. Relevant part of debug log for
+relocator (full log included as attachment):
+  lib/relocator.c:434: trying to allocate in 0x1000-0x9ff31 aligned
+0x10 size 0xd0
+  lib/relocator.c:1411: Adjusted limits from 1000-9ff31 to 0-100000
+  lib/relocator.c:434: trying to allocate in 0x0-0x100000 aligned 0x10 size=
+ 0xd0
+  lib/relocator.c:434: trying to allocate in 0x2a9000-0xffffffff
+aligned 0x1 size 0xd0
+  lib/relocator.c:1186: allocated: 0x3fff7c20+0xd0
 
-> +	to avoid collision with old Linux BSS.
-> +
->  2014-02-28  Vladimir Serbinenko  <phcoder@gmail.com>
-> =20
->  	* include/grub/i386/openbsd_bootarg.h: Add addr and frequency fields.=
-
-> diff --git a/grub-core/lib/i386/relocator.c b/grub-core/lib/i386/reloca=
-tor.c
-> index d2a1b27..523f669 100644
-> --- a/grub-core/lib/i386/relocator.c
-> +++ b/grub-core/lib/i386/relocator.c
-> @@ -84,7 +84,7 @@ grub_relocator32_boot (struct grub_relocator *rel,
->    err =3D grub_relocator_alloc_chunk_align (rel, &ch, 0,
->  					  (0xffffffff - RELOCATOR_SIZEOF (32))
->  					  + 1, RELOCATOR_SIZEOF (32), 16,
-> -					  GRUB_RELOCATOR_PREFERENCE_NONE,
-> +					  GRUB_RELOCATOR_PREFERENCE_HIGH,
->  					  avoid_efi_bootservices);
->    if (err)
->      return err;
->=20
+See malloc_in_range calls in grub_relocator_alloc_chunk_align to see
+why preference is ignored after first failure. Looking at
+malloc_in_range, I don't see any events to explain why allocation in
+range 0x1000..0x9ff31 fails. I can try to debug this later this week.
 
 
+Regards,
 
---1SVe8GnRDadtkOwHlfVcVsILWm5bbUob8
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+Piotr
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1
-Comment: Using GnuPG with Icedove - http://www.enigmail.net/
 
-iF4EAREKAAYFAlMvMVAACgkQmBXlbbo5nOvLFwEAq47DB+bXoIzz1vSzAPBXYkGz
-IMjhiShGXNe6NDVxKMsA/17Vvo11FpPVcFZBWbEYEu/WWFKU1ZBL1ro3MV9/yVv0
-=/hQv
------END PGP SIGNATURE-----
+My code for reference:
 
---1SVe8GnRDadtkOwHlfVcVsILWm5bbUob8--
+diff --git a/grub-core/lib/i386/relocator.c b/grub-core/lib/i386/relocator.=
+c
+index d2a1b27..e9ab529 100644
+--- a/grub-core/lib/i386/relocator.c
++++ b/grub-core/lib/i386/relocator.c
+@@ -82,9 +82,9 @@ grub_relocator32_boot (struct grub_relocator *rel,
+   grub_relocator_chunk_t ch;
+
+   err =3D grub_relocator_alloc_chunk_align (rel, &ch, 0,
+-                                         (0xffffffff - RELOCATOR_SIZEOF (3=
+2))
++                                         (0xa0000 - RELOCATOR_SIZEOF (32))
+                                          + 1, RELOCATOR_SIZEOF (32), 16,
+-                                         GRUB_RELOCATOR_PREFERENCE_NONE,
++                                         GRUB_RELOCATOR_PREFERENCE_LOW,
+                                          avoid_efi_bootservices);
+   if (err)
+     return err;
+
+On Sun, Mar 23, 2014 at 7:09 PM, Vladimir '=CF=86-coder/phcoder' Serbinenko
+<phcoder@gmail.com> wrote:
+> On 17.03.2014 23:15, Piotr Krysiuk wrote:
+>> Hi,
+>>
+>> I occasionally need to boot a very old Linux kernel.
+>>
+>> This works fine with old versions of GRUB, from before relocator was
+>> introduced. However the kernel cannot be started by recent versions
+>> of GRUB - machine simply restarts as soon as GRUB passes control to
+>> Linux. As mentioned above this affects very old Linux only, so very
+>> few users (if any) would care. But as I have a patch, here it is.
+>>
+>> I tracked the issues to code initializing BSS that is used by old
+>> Linux kernels. See code following "Clear BSS" on
+>> https://git.kernel.org/cgit/linux/kernel/git/stable/linux-stable.git/tre=
+e/arch/x86_64/boot/compressed/head.S?h=3Dlinux-2.6.17.y#n57
+>>
+>> AFAIK old Linux kernels do not provide information allowing boot
+>> loader to determine end of BSS. As the consequence, current GRUB
+>> may place GPT in the area overlapping with BSS sections of old
+>> Linux kernels. The location of GPT was changed at the same time
+>> when relocator was added, introducing regression.
+>>
+> Top of memory doesn't sound like a right place. Could you try with
+>
+>>    err =3D grub_relocator_alloc_chunk_align (rel, &ch, 0,
+>>                                         (0xa0000 - RELOCATOR_SIZEOF (32)=
+), ...
+> This will put GDT in low memory
+>
+>> In order to improve compatibility with these old kernels, we could
+>> switch back to old strategy and simply place GPT close to end of
+>> physical memory.
+>>
+>> Best regards,
+>>
+>> Piotr Krysiuk
+>> ---
+>>  ChangeLog                      |    5 +++++
+>>  grub-core/lib/i386/relocator.c |    2 +-
+>>  2 files changed, 6 insertions(+), 1 deletion(-)
+>>
+>> diff --git a/ChangeLog b/ChangeLog
+>> index 770269c..5a91e5e 100644
+>> --- a/ChangeLog
+>> +++ b/ChangeLog
+>> @@ -1,3 +1,8 @@
+>> +2014-03-17  Piotr Krysiuk  <piotras@gmail.com>
+>> +
+>> +     * grub-core/lib/i386/relocator.c: Moved GDT to end of physical mem=
+ory
+>> +     to avoid collision with old Linux BSS.
+>> +
+>>  2014-02-28  Vladimir Serbinenko  <phcoder@gmail.com>
+>>
+>>       * include/grub/i386/openbsd_bootarg.h: Add addr and frequency fiel=
+ds.
+>> diff --git a/grub-core/lib/i386/relocator.c b/grub-core/lib/i386/relocat=
+or.c
+>> index d2a1b27..523f669 100644
+>> --- a/grub-core/lib/i386/relocator.c
+>> +++ b/grub-core/lib/i386/relocator.c
+>> @@ -84,7 +84,7 @@ grub_relocator32_boot (struct grub_relocator *rel,
+>>    err =3D grub_relocator_alloc_chunk_align (rel, &ch, 0,
+>>                                         (0xffffffff - RELOCATOR_SIZEOF (=
+32))
+>>                                         + 1, RELOCATOR_SIZEOF (32), 16,
+>> -                                       GRUB_RELOCATOR_PREFERENCE_NONE,
+>> +                                       GRUB_RELOCATOR_PREFERENCE_HIGH,
+>>                                         avoid_efi_bootservices);
+>>    if (err)
+>>      return err;
+>>
+>
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+>
+
+--089e0111b1642b3a2604f54df2d8
+Content-Type: text/x-log; charset=US-ASCII; name="relocator.log"
+Content-Disposition: attachment; filename="relocator.log"
+Content-Transfer-Encoding: base64
+X-Attachment-Id: f_ht4x59hx1
+
+G1tIG1tKG1sxOzFIc2NyaXB0L2xleGVyLmM6MzIxOiB0b2tlbiAyNTkgdGV4dCBbCl0Kc2NyaXB0
+L2xleGVyLmM6MzIxOiB0b2tlbiAwIHRleHQgW10Kc2NyaXB0L2xleGVyLmM6MzIxOiB0b2tlbiAy
+ODggdGV4dCBbbGludXhdCnNjcmlwdC9sZXhlci5jOjMyMTogdG9rZW4gMjg5IHRleHQgWyhoZDAp
+L3ZtbGludXpdCnNjcmlwdC9sZXhlci5jOjMyMTogdG9rZW4gMjU5IHRleHQgWwpdCnNjcmlwdC9s
+ZXhlci5jOjMyMTogdG9rZW4gMCB0ZXh0IFtdCmxpYi9yZWxvY2F0b3IuYzoxMTU6IHJlbG9jYXRv
+cnNfc2l6ZT03CmxpYi9yZWxvY2F0b3IuYzoxMjM5OiBtaW5fYWRkciA9IDB4MCwgbWF4X2FkZHIg
+PSAweGZmZmZmZmZmLCB0YXJnZXQgPSAweDEwMDAwMApsaWIvcmVsb2NhdG9yLmM6NDM0OiB0cnlp
+bmcgdG8gYWxsb2NhdGUgaW4gMHgxMDAwMDAtMHhmZmZmZmZmZiBhbGlnbmVkIDB4MSBzaXplIDB4
+MWE5MDAwCmxpYi9yZWxvY2F0b3IuYzoxMTg2OiBhbGxvY2F0ZWQ6IDB4MTAwMDAwKzB4MWE5MDAw
+CmxpYi9yZWxvY2F0b3IuYzoxMjc1OiBhbGxvY2F0ZWQgMHgxMDAwMDAvMHgxMDAwMDAKbGliL3Jl
+bG9jYXRvci5jOjEyOTM6IHJlbG9jYXRvcnNfc2l6ZT03CmxpYi9yZWxvY2F0b3IuYzoxMzAxOiBy
+ZWxvY2F0b3JzX3NpemU9NwpsaWIvcmVsb2NhdG9yLmM6MTMwODogY3VyID0gMHgzZmY3MjVjMCwg
+bmV4dCA9IDB4MApsb2FkZXIvaTM4Ni9saW51eC5jOjI1NDogcHJvdF9tb2RlX21lbSA9IDB4MTAw
+MDAwLCBwcm90X21vZGVfdGFyZ2V0ID0gMTAwMDAwLCBwcm90X3NpemUgPSAxYTkwMDAKbG9hZGVy
+L2kzODYvbGludXguYzo4Nzg6IGJ6SW1hZ2UsIHNldHVwPTB4MWMwMCwgc2l6ZT0weDFhODYxNQpz
+Y3JpcHQvbGV4ZXIuYzozMjE6IHRva2VuIDI4OCB0ZXh0IFtpbml0cmRdCnNjcmlwdC9sZXhlci5j
+OjMyMTogdG9rZW4gMjg5IHRleHQgWyhoZDApL2luaXRyZC5nel0Kc2NyaXB0L2xleGVyLmM6MzIx
+OiB0b2tlbiAyNTkgdGV4dCBbCl0Kc2NyaXB0L2xleGVyLmM6MzIxOiB0b2tlbiAwIHRleHQgW10K
+bGliL3JlbG9jYXRvci5jOjEzODU6IGNodW5rcyA9IDB4M2ZmNzI1YzAKbGliL3JlbG9jYXRvci5j
+OjQzNDogdHJ5aW5nIHRvIGFsbG9jYXRlIGluIDB4NWZiMDAwLTB4MzdiNzUwMDAgYWxpZ25lZCAw
+eDEwMDAgc2l6ZSAweDQ3YTQzMApsaWIvcmVsb2NhdG9yLmM6MTE4NjogYWxsb2NhdGVkOiAweDM3
+NmZhMDAwKzB4NDdhNDMwCmxpYi9yZWxvY2F0b3IuYzoxMzk3OiBhbGxvY2F0ZWQgMHgzNzZmYTAw
+MC8weDM3NmZhMDAwCmxpYi9yZWxvY2F0b3IuYzoxMzk4OiBjaHVua3MgPSAweDNmZjcyNWMwCmxv
+YWRlci9pMzg2L2xpbnV4LmM6MTEyNDogSW5pdHJkLCBhZGRyPTB4MzdiNzUwMDAsIHNpemU9MHg0
+N2E0MzAKc2NyaXB0L2xleGVyLmM6MzIxOiB0b2tlbiAyODggdGV4dCBbYm9vdF0Kc2NyaXB0L2xl
+eGVyLmM6MzIxOiB0b2tlbiAyNTkgdGV4dCBbCl0Kc2NyaXB0L2xleGVyLmM6MzIxOiB0b2tlbiAw
+IHRleHQgW10KbG9hZGVyL2kzODYvbGludXguYzo1NzA6IHJlYWxfc2l6ZSA9IDQwMDAsIG1tYXBf
+c2l6ZSA9IDIwMDAKbG9hZGVyL2kzODYvbGludXguYzo0MjQ6IGFkZHIgPSAxMDAwMCwgc2l6ZSA9
+IDgwMDAwLCBuZWVkX3NpemUgPSA0MDAwCmxvYWRlci9pMzg2L2xpbnV4LmM6NTgyOiByZWFsX21v
+ZGVfdGFyZ2V0ID0gOGMwMDAsIHJlYWxfc2l6ZSA9IDQwMDAsIGVmaV9tbWFwX3NpemUgPSAwCmxp
+Yi9yZWxvY2F0b3IuYzoxMjM5OiBtaW5fYWRkciA9IDB4MCwgbWF4X2FkZHIgPSAweDEwMDAwMCwg
+dGFyZ2V0ID0gMHg4YzAwMApsaWIvcmVsb2NhdG9yLmM6NDM0OiB0cnlpbmcgdG8gYWxsb2NhdGUg
+aW4gMHgyYTkwMDAtMHhmZmZmZmZmZiBhbGlnbmVkIDB4MSBzaXplIDB4NDAwMApsaWIvcmVsb2Nh
+dG9yLmM6MTE4NjogYWxsb2NhdGVkOiAweDNmODU1OWMwKzB4NDAwMApsaWIvcmVsb2NhdG9yLmM6
+MTI3NTogYWxsb2NhdGVkIDB4M2Y4NTU5YzAvMHg4YzAwMApsaWIvcmVsb2NhdG9yLmM6MTI5Mzog
+cmVsb2NhdG9yc19zaXplPTcKbGliL3JlbG9jYXRvci5jOjEzMDE6IHJlbG9jYXRvcnNfc2l6ZT0y
+OQpsaWIvcmVsb2NhdG9yLmM6MTMwODogY3VyID0gMHgzZmY3MmFmMCwgbmV4dCA9IDB4M2ZmNzI3
+MDAKbG9hZGVyL2kzODYvbGludXguYzo1OTk6IHJlYWxfbW9kZV9tZW0gPSAweDNmODU1OWMwCmxv
+YWRlci9pMzg2L2xpbnV4LmM6NjA5OiBjb2RlMzJfc3RhcnQgPSAxMDAwMDAKbGliL3JlbG9jYXRv
+ci5jOjEzODU6IGNodW5rcyA9IDB4M2ZmNzJhZjAKbGliL3JlbG9jYXRvci5jOjQzNDogdHJ5aW5n
+IHRvIGFsbG9jYXRlIGluIDB4MTAwMC0weDlmZjMxIGFsaWduZWQgMHgxMCBzaXplIDB4ZDAKbGli
+L3JlbG9jYXRvci5jOjE0MTE6IEFkanVzdGVkIGxpbWl0cyBmcm9tIDEwMDAtOWZmMzEgdG8gMC0x
+MDAwMDAKbGliL3JlbG9jYXRvci5jOjQzNDogdHJ5aW5nIHRvIGFsbG9jYXRlIGluIDB4MC0weDEw
+MDAwMCBhbGlnbmVkIDB4MTAgc2l6ZSAweGQwCmxpYi9yZWxvY2F0b3IuYzo0MzQ6IHRyeWluZyB0
+byBhbGxvY2F0ZSBpbiAweDJhOTAwMC0weGZmZmZmZmZmIGFsaWduZWQgMHgxIHNpemUgMHhkMAps
+aWIvcmVsb2NhdG9yLmM6MTE4NjogYWxsb2NhdGVkOiAweDNmZmY3YzIwKzB4ZDAKbGliL3JlbG9j
+YXRvci5jOjE0NjY6IHJlbG9jYXRvcnNfc2l6ZT0yOQpsaWIvcmVsb2NhdG9yLmM6MTQ3NDogcmVs
+b2NhdG9yc19zaXplPTUxCmxpYi9yZWxvY2F0b3IuYzoxNDgwOiBjdXIgPSAweDNmZjY0NzUwLCBu
+ZXh0ID0gMHgzZmY3MmFmMApncnViX3JlbG9jYXRvcjMyX2Jvb3Q6IGdydWJfcmVsb2NhdG9yX2Fs
+bG9jX2NodW5rX2FsaWduKC4uLiwgR1JVQl9SRUxPQ0FUT1JfUFJFRkVSRU5DRV9MT1csLi4uKSBy
+ZXR1cm5lZCAzZmZmN2MyMApsaWIvcmVsb2NhdG9yLmM6MTUyMTogUHJlcGFyaW5nIHJlbG9jcyAo
+c2l6ZT01MSkKbGliL3JlbG9jYXRvci5jOjQzNDogdHJ5aW5nIHRvIGFsbG9jYXRlIGluIDB4MC0w
+eGZmZmZmZmNkIGFsaWduZWQgMHgxIHNpemUgMHgzMwpsaWIvcmVsb2NhdG9yLmM6MTE4NjogYWxs
+b2NhdGVkOiAweDJhOTAwMCsweDMzCmxpYi9yZWxvY2F0b3IuYzoxNTMzOiBSZWxvY3MgYWxsb2Nh
+dGVkIGF0IDB4MmE5MDAwCmxpYi9yZWxvY2F0b3IuYzoxNTQ4OiBjaHVuayAweDNmZmY3YzIwLT4w
+eDAsIDB4ZDAKbGliL3JlbG9jYXRvci5jOjE1NDg6IGNodW5rIDB4M2Y4NTU5YzAtPjB4OGMwMDAs
+IDB4NDAwMApsaWIvcmVsb2NhdG9yLmM6MTU0ODogY2h1bmsgMHgzNzZmYTAwMC0+MHgzNzZmYTAw
+MCwgMHg0N2E0MzAKbGliL3JlbG9jYXRvci5jOjE1NDg6IGNodW5rIDB4MTAwMDAwLT4weDEwMDAw
+MCwgMHgxYTkwMDAKbGliL3JlbG9jYXRvci5jOjE1OTI6IHNvcnRlZCBjaHVuayAweDEwMDAwMC0+
+MHgxMDAwMDAsIDB4MWE5MDAwCmxpYi9yZWxvY2F0b3IuYzoxNTkyOiBzb3J0ZWQgY2h1bmsgMHgz
+NzZmYTAwMC0+MHgzNzZmYTAwMCwgMHg0N2E0MzAKbGliL3JlbG9jYXRvci5jOjE1OTI6IHNvcnRl
+ZCBjaHVuayAweDNmODU1OWMwLT4weDhjMDAwLCAweDQwMDAKbGliL3JlbG9jYXRvci5jOjE1OTI6
+IHNvcnRlZCBjaHVuayAweDNmZmY3YzIwLT4weDAsIDB4ZDAKCg==
+--089e0111b1642b3a2604f54df2d8--
 
