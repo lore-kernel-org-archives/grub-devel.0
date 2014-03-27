@@ -1,51 +1,32 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1WSTpI-0004ST-AB
-	for mharc-grub-devel@gnu.org; Tue, 25 Mar 2014 12:03:44 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:59430)
+	id 1WTFKE-0005nl-NR
+	for mharc-grub-devel@gnu.org; Thu, 27 Mar 2014 14:46:50 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:56243)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1WSTl8-0005kC-9F
-	for grub-devel@gnu.org; Tue, 25 Mar 2014 12:03:42 -0400
+	(envelope-from <tlfalcon@venice.austin.ibm.com>) id 1WTFK7-0005Zk-1e
+	for grub-devel@gnu.org; Thu, 27 Mar 2014 14:46:49 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1WSTgf-0001LW-Lz
-	for grub-devel@gnu.org; Tue, 25 Mar 2014 11:59:21 -0400
-Received: from mail-la0-x22a.google.com ([2a00:1450:4010:c03::22a]:45147)
+	(envelope-from <tlfalcon@venice.austin.ibm.com>) id 1WTFK1-0008DG-32
+	for grub-devel@gnu.org; Thu, 27 Mar 2014 14:46:42 -0400
+Received: from [32.97.110.56] (port=59403 helo=venice.austin.ibm.com)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1WSTgf-0001LG-CG
-	for grub-devel@gnu.org; Tue, 25 Mar 2014 11:54:49 -0400
-Received: by mail-la0-f42.google.com with SMTP id ec20so531102lab.15
-	for <grub-devel@gnu.org>; Tue, 25 Mar 2014 08:54:47 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=date:from:to:cc:subject:message-id:in-reply-to:references
-	:mime-version:content-type:content-transfer-encoding;
-	bh=gIo/1fru2dMgGBAT1B+caxHubEOkDK9dAw5EcIFmJVg=;
-	b=bsQXonJ110s4b//CvQ+I0VmorbC9HelpdRH7BtJ8pXovMgIptCY80cD7UKenDMF92B
-	OPuBSD5/FAPlJ0b4n1GEM3VyZRxqH4UhlHNG1thQ+ARnLdTrNy1USvyxxCubXpplbaJ+
-	xkKVTLC/R5yDTD2/qUHlGJ/DOVSACLAB5dZ0UXZ1Jq2uYbmzp9+xQVIhLplfr2/rmFYR
-	Ugv9tp5qJtPsOuqQ2jLAwVXlkbs4vtW+Va9c78hXIhEHgk5PeR+OpAKn4brRkoVcvqVD
-	Pd0Lwwm4bftZd6gXloDTy59ERmTbOTWIQB7emMCrJCG67TuiF8Ysjt39JtISplxkBAlR
-	pa4g==
-X-Received: by 10.152.37.137 with SMTP id y9mr49850879laj.8.1395762887541;
-	Tue, 25 Mar 2014 08:54:47 -0700 (PDT)
-Received: from opensuse.site (ppp37-190-15-130.pppoe.spdop.ru. [37.190.15.130])
-	by mx.google.com with ESMTPSA id jm3sm3484042lbc.29.2014.03.25.08.54.46
-	for <multiple recipients>
-	(version=SSLv3 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Tue, 25 Mar 2014 08:54:46 -0700 (PDT)
-Date: Tue, 25 Mar 2014 19:54:46 +0400
-From: Andrey Borzenkov <arvidjaar@gmail.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: grub-probe --target=disk not documented
-Message-ID: <20140325195446.75919054@opensuse.site>
-In-Reply-To: <5331A26D.1060008@ubuntu.com>
-References: <5331A26D.1060008@ubuntu.com>
-X-Mailer: Claws Mail 3.9.2 (GTK+ 2.24.22; x86_64-suse-linux-gnu)
-Mime-Version: 1.0
-Content-Type: text/plain; charset=KOI8-R
-Content-Transfer-Encoding: base64
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:4010:c03::22a
-Cc: psusi@ubuntu.com
+	(envelope-from <tlfalcon@venice.austin.ibm.com>) id 1WTFK0-0008D9-La
+	for grub-devel@gnu.org; Thu, 27 Mar 2014 14:46:37 -0400
+Received: from venice.austin.ibm.com (localhost [127.0.0.1])
+	by venice.austin.ibm.com (8.14.7/8.14.7) with ESMTP id s2RIQWYG039349; 
+	Thu, 27 Mar 2014 14:26:32 -0400
+Received: (from tlfalcon@localhost)
+	by venice.austin.ibm.com (8.14.7/8.14.7/Submit) id s2RIQWFO039348;
+	Thu, 27 Mar 2014 14:26:32 -0400
+From: Thomas Falcon <tlfalcon@linux.vnet.ibm.com>
+To: grub-devel@gnu.org
+Subject: [PATCH] btrfs: fix get_root key comparison failures due to endianness
+Date: Thu, 27 Mar 2014 14:26:30 -0400
+Message-Id: <1395944790-39311-1-git-send-email-tlfalcon@linux.vnet.ibm.com>
+X-Mailer: git-send-email 1.8.3.1
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
+X-Received-From: 32.97.110.56
+Cc: Thomas Falcon <tlfalcon@linux.vnet.ibm.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -58,29 +39,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 25 Mar 2014 16:03:42 -0000
+X-List-Received-Date: Thu, 27 Mar 2014 18:46:49 -0000
 
-LS0tLS1CRUdJTiBQR1AgU0lHTkVEIE1FU1NBR0UtLS0tLQ0KSGFzaDogU0hBMQ0KDQr3IFR1ZSwg
-MjUgTWFyIDIwMTQgMTE6MzY6MTMgLTA0MDANClBoaWxsaXAgU3VzaSA8cHN1c2lAdWJ1bnR1LmNv
-bT4g0MnbxdQ6DQoNCj4gLS0tLS1CRUdJTiBQR1AgU0lHTkVEIE1FU1NBR0UtLS0tLQ0KPiBIYXNo
-OiBTSEExDQo+IA0KPiBJIG5vdGljZWQgdGhhdCAtLXRhcmdldD1kaXNrIGlzIG5vdCBtZW50aW9u
-ZWQgaW4gZWl0aGVyIHRoZSBncnViLXByb2JlDQo+IG1hbiBwYWdlLCBub3IgLS1oZWxwLg0KPiAN
-Cg0KSXQgaXMgaW4gY3VycmVudCBtYXN0ZXIgKG1hbiBwYWdlIGlzIGF1dG9nZW5lcmF0ZWQgZnJv
-bSAtLWhlbHAgb3V0cHV0KS4NCg0KPiBBbHNvIEkgbm90aWNlZCB0aGF0IGl0IGdpdmVzIG5vIG91
-dHB1dCwgb3IgZXJyb3IgZm9yIGx2bSBkaXNrczoNCj4gDQo+IGdydWItcHJvYmUgLS10YXJnZXQ9
-ZGlzayAvDQo+ICNubyBvdXRwdXQgb3IgZXJyb3INCj4gZ3J1Yi1wcm9iZSAtLXRhcmdldD1kZXZp
-Y2UgLw0KPiAvZGV2L21hcHBlci9kZXZzZXJ2LXJvb3QNCj4gZ3J1Yi1wcm9iZSAtLXRhcmdldD1k
-aXNrIC1kIC9kZXYvbWFwcGVyL2RldnNlcnYtcm9vdA0KPiAjbm8gb3V0cHV0IG9yIGVycm9yDQo+
-IGdydWItcHJvYmUgLS10YXJnZXQ9ZGlzayAtZCAvZGV2L21hcHBlci9tZDANCj4gL2Rldi9tZDAN
-Cj4gDQo+IFdoeSBkb2VzIGl0IGFwcGVhciB0byBnaXZlIHRoZSBzYW1lIG91dHB1dCBhcyAtLXRh
-cmdldD1kZXZpY2Ugd2hlbiBydW4NCj4gb24gbWQgb3Igc2QgZGV2aWNlcywgdGhlbiBub3RoaW5n
-IGZvciBsdm0/DQo+IA0KDQpUaGVyZSB3YXMgcXVpdGUgYSBudW1iZXIgb2YgY2hhbmdlcyBpbiBt
-YXN0ZXIgcmVsYXRlZCB0byBkZXZpY2UtbWFwcGVyDQpoYW5kbGluZyBzbyBJIHN1Z2dlc3QgeW91
-IHJldGVzdCB1c2luZyBjdXJyZW50IEhFQUQuDQoNCmJvckBvcGVuc3VzZTp+L2J1aWxkL2dydWI+
-IHN1ZG8gLi9ncnViLXByb2JlIC0tdGFyZ2V0IGRpc2sgLS1kZXZpY2UgL2Rldi9tYXBwZXIvc3lz
-dGVtLXJvb3QNCi9kZXYvbWFwcGVyL3N5c3RlbS1yb290DQpib3JAb3BlbnN1c2U6fi9idWlsZC9n
-cnViPiANCg0KLS0tLS1CRUdJTiBQR1AgU0lHTkFUVVJFLS0tLS0NClZlcnNpb246IEdudVBHIHYy
-LjAuMjIgKEdOVS9MaW51eCkNCg0KaUVZRUFSRUNBQVlGQWxNeHBzWUFDZ2tRUjZMTXV0cGQ5NHdp
-SVFDZ3dLY0djb1A5ZldsbklFekJYKys0SVhwNQ0KakV3QW4yalpmSmx2aWJVTjFxOTRzU1lPSHJv
-UVhnK1kNCj12N2xIDQotLS0tLUVORCBQR1AgU0lHTkFUVVJFLS0tLS0NCg==
+Key in/out value comparison conditional failing in get_root
+due to endianess issues.
+
+Signed-off-by: Thomas Falcon <tlfalcon@linux.vnet.ibm.com>
+---
+ grub-core/fs/btrfs.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/grub-core/fs/btrfs.c b/grub-core/fs/btrfs.c
+index 89666b6..f7b6c15 100644
+--- a/grub-core/fs/btrfs.c
++++ b/grub-core/fs/btrfs.c
+@@ -1201,7 +1201,7 @@ get_root (struct grub_btrfs_data *data, struct grub_btrfs_key *key,
+   struct grub_btrfs_key key_out, key_in;
+   struct grub_btrfs_root_item ri;
+ 
+-  key_in.object_id = GRUB_BTRFS_ROOT_VOL_OBJECTID;
++  key_in.object_id = grub_cpu_to_le64_compile_time (GRUB_BTRFS_ROOT_VOL_OBJECTID);
+   key_in.offset = 0;
+   key_in.type = GRUB_BTRFS_ITEM_TYPE_ROOT_ITEM;
+   err = lower_bound (data, &key_in, &key_out,
+-- 
+1.8.3.1
+
 
