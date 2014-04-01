@@ -1,51 +1,53 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1WV1DJ-0006yz-Ux
-	for mharc-grub-devel@gnu.org; Tue, 01 Apr 2014 12:07:01 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:54219)
+	id 1WV1vH-0004Fv-To
+	for mharc-grub-devel@gnu.org; Tue, 01 Apr 2014 12:52:27 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:34925)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1WV1DC-0006sj-4Z
-	for grub-devel@gnu.org; Tue, 01 Apr 2014 12:06:59 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1WV1v9-0004Ez-8B
+	for grub-devel@gnu.org; Tue, 01 Apr 2014 12:52:26 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1WV1D6-0002mR-Dd
-	for grub-devel@gnu.org; Tue, 01 Apr 2014 12:06:54 -0400
-Received: from mail-la0-x236.google.com ([2a00:1450:4010:c03::236]:46252)
+	(envelope-from <arvidjaar@gmail.com>) id 1WV1v1-0000iq-Vy
+	for grub-devel@gnu.org; Tue, 01 Apr 2014 12:52:19 -0400
+Received: from mail-lb0-x233.google.com ([2a00:1450:4010:c04::233]:44263)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1WV1D6-0002mL-0W
-	for grub-devel@gnu.org; Tue, 01 Apr 2014 12:06:48 -0400
-Received: by mail-la0-f54.google.com with SMTP id mc6so7226299lab.13
-	for <grub-devel@gnu.org>; Tue, 01 Apr 2014 09:06:47 -0700 (PDT)
+	(envelope-from <arvidjaar@gmail.com>) id 1WV1v1-0000iW-O9
+	for grub-devel@gnu.org; Tue, 01 Apr 2014 12:52:11 -0400
+Received: by mail-lb0-f179.google.com with SMTP id p9so7307973lbv.10
+	for <grub-devel@gnu.org>; Tue, 01 Apr 2014 09:52:10 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=date:from:to:cc:subject:message-id:in-reply-to:references
 	:mime-version:content-type:content-transfer-encoding;
-	bh=BiDUc92PDu8L1RVl6MS7wYLTC97mRK5XOy7VYOn4ZRs=;
-	b=rsoEVmX2gmbVSfQYD4dj5E4w8zASOrjQk3X6JOsK7gl5gETA7OwDcX2HSNEa9dCAya
-	VFD7MeRQrM1rfd2HN7Ii6fSKmtsT9/JXqyw1kTX5dnZkDsYFNs5o1ZYx7DLasBBPdLLh
-	hBqPamqYIdMRx5TCq3FbPAK4F+qCsBMshQO7F++brTxECsdvPw3Rtp3yhXLjdyG8uix5
-	kBSCNdpTQuzDtr+KAkUAbkJ2KhMc3znqZV0GAmOyYFvDvfsdc0PirnY4uzTrmU/SqRDg
-	0nIjMlm5H6fAZouqvf6AeVMantEmVaefxmx0nQRUH0ERKQVRhcZr0Jy2m9a85aMvhod9
-	pVfQ==
-X-Received: by 10.112.137.193 with SMTP id qk1mr852098lbb.53.1396368407043;
-	Tue, 01 Apr 2014 09:06:47 -0700 (PDT)
+	bh=2QVnUuVrztJl9OQP9QZfjDy14wlQoi9G1ReJ/4LoNl4=;
+	b=nrpkt41DebNbCuD0Hzks6FXtdqjuGxR2W9n04R2PDnk9JUtkECz44OLSEi+pEwmuPk
+	R+acXEKCRUCfFj7/9SuRbF+LQUt7wUN0rGpRwhrdTS8TUCs5rhsw0k2SrLv8nWawBX+r
+	n8vq5QW8n9+yDeB0vI5fu8cG7AeYBVo90RQ4WyQmAV9Hqj+mFVO3JkESMjDwRgfhMwmE
+	EantLOiIg6zVi2zCqfqQljSjIVhF9W1UwVNGlhbp4jxDk0Lc8vYalf3eaPGxxTFLR857
+	+yNFKyAFxmAmHcliovf3egMeYC7rUEeRq3eSnMYD1WVx5u9oSwpWCclmveXOwZW9tz3c
+	2Fhg==
+X-Received: by 10.152.5.202 with SMTP id u10mr1685933lau.42.1396371130551;
+	Tue, 01 Apr 2014 09:52:10 -0700 (PDT)
 Received: from opensuse.site (ppp37-190-15-130.pppoe.spdop.ru. [37.190.15.130])
-	by mx.google.com with ESMTPSA id
-	lm5sm17475709lac.13.2014.04.01.09.06.45 for <multiple recipients>
+	by mx.google.com with ESMTPSA id g8sm17586688laf.0.2014.04.01.09.52.09
+	for <multiple recipients>
 	(version=SSLv3 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Tue, 01 Apr 2014 09:06:46 -0700 (PDT)
-Date: Tue, 1 Apr 2014 20:06:44 +0400
+	Tue, 01 Apr 2014 09:52:09 -0700 (PDT)
+Date: Tue, 1 Apr 2014 20:52:08 +0400
 From: Andrey Borzenkov <arvidjaar@gmail.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: pvgrub2 and old grub menu.lst
-Message-ID: <20140401200644.0fecf331@opensuse.site>
-In-Reply-To: <20140401074548.GB28903@linux-dsax.tai.apac.novell.com>
-References: <20140401074548.GB28903@linux-dsax.tai.apac.novell.com>
+Subject: Re: [RFC PATCH 03/23] ignore .TOC. symbol
+Message-ID: <20140401205208.4f763214@opensuse.site>
+In-Reply-To: <1393439482-20341-4-git-send-email-linuxram@us.ibm.com>
+References: <1393439482-20341-1-git-send-email-linuxram@us.ibm.com>
+	<1393439482-20341-4-git-send-email-linuxram@us.ibm.com>
 X-Mailer: Claws Mail 3.9.2 (GTK+ 2.24.22; x86_64-suse-linux-gnu)
 Mime-Version: 1.0
 Content-Type: text/plain; charset=KOI8-R
 Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4010:c03::236
-Cc: mchang@suse.com
+X-Received-From: 2a00:1450:4010:c04::233
+Cc: tonyb@au1.ibm.com, anton@au1.ibm.com, linuxram@us.ibm.com,
+	tlfalcon@linux.vnet.ibm.com, tbberry@us.ibm.com
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -58,78 +60,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 01 Apr 2014 16:07:00 -0000
+X-List-Received-Date: Tue, 01 Apr 2014 16:52:26 -0000
 
-В Tue, 1 Apr 2014 15:46:22 +0800
-Michael Chang <mchang@suse.com> пишет:
+В Wed, 26 Feb 2014 10:31:02 -0800
+Ram Pai <linuxram@us.ibm.com> пишет:
 
-> While trying to boot xen pv guest with old grub config (menu.lst),
-> the pvgrub2 loads it's menu successfully, but when you attemp to boot
-> the kernel it failed with the following message. 
+> powerpc64 LE's linker knows how to handle the undefined
+> symbol .TOC. in grub modules. So just ignore that symbol during build.
 > 
->   error: couldn't load file /boot/vmlinuz-3.0.76-0.11-xen.
->   error: you need to load the kernel first.
+> Signed-off-by: Ram Pai <linuxram@us.ibm.com>
+> ---
+>  grub-core/gensyminfo.sh.in | 7 ++++++-
+>  1 file changed, 6 insertions(+), 1 deletion(-)
 > 
->   Press any key to continue..."
-> 
-> The kernel is there and boots fine with pygrub.
-> 
-> After some investigation, it boils down to the menu.lst has explicitly
-> set it's root device to (hd0,1) and therefore the root device is not
-> recognized by pvgrub2.
-> 
-> title Xen -- SUSE Linux Enterprise Server 11 SP3 - 3.0.76-0.11
->   root (hd0,1)
->   kernel /boot/vmlinuz-3.0.76-0.11-xen root=/dev/xvda2 resume=/dev/xvda1
-> splash=silent showopts initrd /boot/initrd-3.0.76-0.11.xen
-> 
-> I'd like to know whether old grub configuration is considered or planned
-> to work with pvgrub2 ? And is it a viable suggestion to have (hdX,Y) a
-> valid xen disk name because it's quite common in some existing configs ?
-> 
+> diff --git a/grub-core/gensyminfo.sh.in b/grub-core/gensyminfo.sh.in
+> index 2e8716b..cad5af3 100644
+> --- a/grub-core/gensyminfo.sh.in
+> +++ b/grub-core/gensyminfo.sh.in
+> @@ -34,4 +34,9 @@ else
+>  fi
+>  
+>  # Print all undefined symbols used by module
+> -@TARGET_NM@ -u @TARGET_NMFLAGS_MINUS_P@ -p $module | sed "s@^\([^ ]*\).*@undefined $modname \1@g"
+> +if test x"@GRUB_TARGET_CPU@" = xpowerpc64le; then
+> +    #ignore the special .TOC. symbol on powerpc64le
+> +    @TARGET_NM@ -u @TARGET_NMFLAGS_MINUS_P@ -p $module | grep -w -v '.TOC.' 
 
-I believe this technically should work; but this needs someone who
-knows how Xen disks is mapped to hd number in legacy grub.
+If I understand it correctly, it should rather be grep -F -w; just in
+case someone adds something like RTOCN?
 
-It would be something like (completely untested)
+> +else
+> +    @TARGET_NM@ -u @TARGET_NMFLAGS_MINUS_P@ -p $module
+> +fi  | sed "s@^\([^ ]*\).*@undefined $modname \1@g"
 
-From: Andrey Borzenkov <arvidjaar@gmail.com>
-Subject: [PATCH] accept also hdX as alias to native Xen disk name
-
-This allows reusing legacy pvgrub menu.lst which is using hdX names.
-
-Suggested-By: Michael Chang <mchang@suse.com>
-
----
- grub-core/disk/xen/xendisk.c | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
-
-diff --git a/grub-core/disk/xen/xendisk.c b/grub-core/disk/xen/xendisk.c
-index 2b11c2a..c6c8ecc 100644
---- a/grub-core/disk/xen/xendisk.c
-+++ b/grub-core/disk/xen/xendisk.c
-@@ -70,9 +70,20 @@ grub_virtdisk_open (const char *name, grub_disk_t disk)
-   grub_uint32_t secsize;
-   char fdir[200];
-   char *buf;
-+  int num = -1;
- 
-+  if (name[0] == 'h' && name[1] == 'd')
-+    {
-+      num = grub_strtoul (hd+2, 0, 10);
-+      if (grub_errno)
-+	{
-+	  grub_errno = 0;
-+	  num = -1;
-+	}
-+    }
-   for (i = 0; i < vdiskcnt; i++)
--    if (grub_strcmp (name, virtdisks[i].fullname) == 0)
-+    if ((num != -1 && virtdisks[i].handle == num) ||
-+	 grub_strcmp (name, virtdisks[i].fullname) == 0)
-       break;
-   if (i == vdiskcnt)
-     return grub_error (GRUB_ERR_UNKNOWN_DEVICE, "not a virtdisk");
--- 
-tg: (4afd010..) e/xen/hdX-compat (depends on: master)
 
