@@ -1,55 +1,51 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1WUwaB-0001oX-VJ
-	for mharc-grub-devel@gnu.org; Tue, 01 Apr 2014 07:10:19 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:52904)
+	id 1WV1DJ-0006yz-Ux
+	for mharc-grub-devel@gnu.org; Tue, 01 Apr 2014 12:07:01 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:54219)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1WUwa9-0001iv-I1
-	for grub-devel@gnu.org; Tue, 01 Apr 2014 07:10:18 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1WV1DC-0006sj-4Z
+	for grub-devel@gnu.org; Tue, 01 Apr 2014 12:06:59 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1WUwa8-0000BJ-I2
-	for grub-devel@gnu.org; Tue, 01 Apr 2014 07:10:17 -0400
-Received: from mail-we0-x236.google.com ([2a00:1450:400c:c03::236]:43017)
+	(envelope-from <arvidjaar@gmail.com>) id 1WV1D6-0002mR-Dd
+	for grub-devel@gnu.org; Tue, 01 Apr 2014 12:06:54 -0400
+Received: from mail-la0-x236.google.com ([2a00:1450:4010:c03::236]:46252)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1WUwa8-00009v-AB
-	for grub-devel@gnu.org; Tue, 01 Apr 2014 07:10:16 -0400
-Received: by mail-we0-f182.google.com with SMTP id p61so6162175wes.13
-	for <grub-devel@gnu.org>; Tue, 01 Apr 2014 04:10:15 -0700 (PDT)
+	(envelope-from <arvidjaar@gmail.com>) id 1WV1D6-0002mL-0W
+	for grub-devel@gnu.org; Tue, 01 Apr 2014 12:06:48 -0400
+Received: by mail-la0-f54.google.com with SMTP id mc6so7226299lab.13
+	for <grub-devel@gnu.org>; Tue, 01 Apr 2014 09:06:47 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type;
-	bh=1EZ3CLmwL+xHzVcePLS972xrDlDjHeuiSfnJ072uuFQ=;
-	b=zLK8PcyVXEWK2rm0JYMxc1qyVaLK2GD3GSc17RJLFWcGOk79zd4S98LME+fVFpuVEO
-	NO2XxRLF4LyTgZ86fPLxSgJy9UF9RLZx547Ir7gS7tKyAVmmkEMPv9Fd8rM0MmiJk9om
-	3jgq/Kc8Wr/pTKASr2Z1Uekyp6vkjaIs3AwU7tyF1B6vhkaJncRH/z2YKWxBMRa7yBh1
-	iSO7LW7Z+7UyFxrlBR0KUbCrrjWoSElhPfZI46nDwcsQqNkE+RVYNbU4PUHAT6hMdgN/
-	3a/vC5l4runvwVugsPVmp0NtwkLAguJhe5GK60KrEZvfWzIgmu45f6xuQtZ8BGjCgYrl
-	k+Sw==
-X-Received: by 10.194.9.8 with SMTP id v8mr13001820wja.53.1396350608339;
-	Tue, 01 Apr 2014 04:10:08 -0700 (PDT)
-Received: from ?IPv6:2620:0:105f:fd00:205:cfff:fea1:262e?
-	([2620:0:105f:fd00:205:cfff:fea1:262e])
-	by mx.google.com with ESMTPSA id 48sm39811742eei.24.2014.04.01.04.10.05
-	for <grub-devel@gnu.org>
-	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Tue, 01 Apr 2014 04:10:06 -0700 (PDT)
-Message-ID: <533A9E80.9030502@gmail.com>
-Date: Tue, 01 Apr 2014 13:09:52 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:24.0) Gecko/20100101 Icedove/24.3.0
-MIME-Version: 1.0
-To: grub-devel@gnu.org
-Subject: Re: Gamepad support, recognition and use as alternative to keyboard
-References: <CAMzboNoVh_aOCzSZ4w7xj9_KmTADHuf8z+=ha7m5C-6pNG8KQA@mail.gmail.com>
-In-Reply-To: <CAMzboNoVh_aOCzSZ4w7xj9_KmTADHuf8z+=ha7m5C-6pNG8KQA@mail.gmail.com>
-X-Enigmail-Version: 1.6
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="M2LEaACva0aoQCfKIGEenx6CSj9UJDGv7"
+	h=date:from:to:cc:subject:message-id:in-reply-to:references
+	:mime-version:content-type:content-transfer-encoding;
+	bh=BiDUc92PDu8L1RVl6MS7wYLTC97mRK5XOy7VYOn4ZRs=;
+	b=rsoEVmX2gmbVSfQYD4dj5E4w8zASOrjQk3X6JOsK7gl5gETA7OwDcX2HSNEa9dCAya
+	VFD7MeRQrM1rfd2HN7Ii6fSKmtsT9/JXqyw1kTX5dnZkDsYFNs5o1ZYx7DLasBBPdLLh
+	hBqPamqYIdMRx5TCq3FbPAK4F+qCsBMshQO7F++brTxECsdvPw3Rtp3yhXLjdyG8uix5
+	kBSCNdpTQuzDtr+KAkUAbkJ2KhMc3znqZV0GAmOyYFvDvfsdc0PirnY4uzTrmU/SqRDg
+	0nIjMlm5H6fAZouqvf6AeVMantEmVaefxmx0nQRUH0ERKQVRhcZr0Jy2m9a85aMvhod9
+	pVfQ==
+X-Received: by 10.112.137.193 with SMTP id qk1mr852098lbb.53.1396368407043;
+	Tue, 01 Apr 2014 09:06:47 -0700 (PDT)
+Received: from opensuse.site (ppp37-190-15-130.pppoe.spdop.ru. [37.190.15.130])
+	by mx.google.com with ESMTPSA id
+	lm5sm17475709lac.13.2014.04.01.09.06.45 for <multiple recipients>
+	(version=SSLv3 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
+	Tue, 01 Apr 2014 09:06:46 -0700 (PDT)
+Date: Tue, 1 Apr 2014 20:06:44 +0400
+From: Andrey Borzenkov <arvidjaar@gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: pvgrub2 and old grub menu.lst
+Message-ID: <20140401200644.0fecf331@opensuse.site>
+In-Reply-To: <20140401074548.GB28903@linux-dsax.tai.apac.novell.com>
+References: <20140401074548.GB28903@linux-dsax.tai.apac.novell.com>
+X-Mailer: Claws Mail 3.9.2 (GTK+ 2.24.22; x86_64-suse-linux-gnu)
+Mime-Version: 1.0
+Content-Type: text/plain; charset=KOI8-R
+Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:400c:c03::236
+X-Received-From: 2a00:1450:4010:c03::236
+Cc: mchang@suse.com
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -62,62 +58,78 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 01 Apr 2014 11:10:18 -0000
+X-List-Received-Date: Tue, 01 Apr 2014 16:07:00 -0000
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---M2LEaACva0aoQCfKIGEenx6CSj9UJDGv7
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+В Tue, 1 Apr 2014 15:46:22 +0800
+Michael Chang <mchang@suse.com> пишет:
 
-On 01.04.2014 01:00, Tom Davies wrote:
-> Hi :)
-> Gamepad support for systems with neither mouse nor keyboard.
->=20
-> Should this be posted as a "feature request" / "wish-list" item using
-> the bug-report system?  Should we just put a tag in square brackets in
-> the subject-line, such as [feature-request]?
->=20
-Doesn't really matter. Unless you provide a patch or someone else picks
-up the item, I don't think this is going to happen. I, and supposedly
-most other devs, don't even have the gamepad.
-> The users-support mailing list recently received a post from someone
-> asking how to set-up grub to work on a system that doesn't have a
-> keyboard and mouse.  It's a gaming machine that might even find it
-> difficult or impossible to add a mouse or keyboard.  Also with the
-> rise of Steam OS it might be that more people start needing Grub on
-> gaming devices.  Is there already an alternative multi-boot
-> boot-loader for them?  Is it likely to be difficult to get Grub2 to
-> detect such an unusual device?  Each game-pad seems very different to
-> me so i wondered if that might be a factor?
->=20
->=20
-> My response was to just tell the original poster to post a bug-report
-> about it and look for another way of doing this in the shorter-term
-> but a couple of us are interested in knowing if that was good advice.
-> Regards from
-> Tom :)
->=20
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->=20
+> While trying to boot xen pv guest with old grub config (menu.lst),
+> the pvgrub2 loads it's menu successfully, but when you attemp to boot
+> the kernel it failed with the following message. 
+> 
+>   error: couldn't load file /boot/vmlinuz-3.0.76-0.11-xen.
+>   error: you need to load the kernel first.
+> 
+>   Press any key to continue..."
+> 
+> The kernel is there and boots fine with pygrub.
+> 
+> After some investigation, it boils down to the menu.lst has explicitly
+> set it's root device to (hd0,1) and therefore the root device is not
+> recognized by pvgrub2.
+> 
+> title Xen -- SUSE Linux Enterprise Server 11 SP3 - 3.0.76-0.11
+>   root (hd0,1)
+>   kernel /boot/vmlinuz-3.0.76-0.11-xen root=/dev/xvda2 resume=/dev/xvda1
+> splash=silent showopts initrd /boot/initrd-3.0.76-0.11.xen
+> 
+> I'd like to know whether old grub configuration is considered or planned
+> to work with pvgrub2 ? And is it a viable suggestion to have (hdX,Y) a
+> valid xen disk name because it's quite common in some existing configs ?
+> 
 
+I believe this technically should work; but this needs someone who
+knows how Xen disks is mapped to hd number in legacy grub.
 
+It would be something like (completely untested)
 
---M2LEaACva0aoQCfKIGEenx6CSj9UJDGv7
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+From: Andrey Borzenkov <arvidjaar@gmail.com>
+Subject: [PATCH] accept also hdX as alias to native Xen disk name
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1
-Comment: Using GnuPG with Icedove - http://www.enigmail.net/
+This allows reusing legacy pvgrub menu.lst which is using hdX names.
 
-iF4EAREKAAYFAlM6no0ACgkQmBXlbbo5nOtgdgD/XtrX8GVY1oIwPSL6UAlNthxe
-+GwW4DzJqEDyj4/EAxYA/2aA8uHh1hRJhRCXIBaInIjeG1ixclhRvQp4sTz0wyjl
-=XefI
------END PGP SIGNATURE-----
+Suggested-By: Michael Chang <mchang@suse.com>
 
---M2LEaACva0aoQCfKIGEenx6CSj9UJDGv7--
+---
+ grub-core/disk/xen/xendisk.c | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
+
+diff --git a/grub-core/disk/xen/xendisk.c b/grub-core/disk/xen/xendisk.c
+index 2b11c2a..c6c8ecc 100644
+--- a/grub-core/disk/xen/xendisk.c
++++ b/grub-core/disk/xen/xendisk.c
+@@ -70,9 +70,20 @@ grub_virtdisk_open (const char *name, grub_disk_t disk)
+   grub_uint32_t secsize;
+   char fdir[200];
+   char *buf;
++  int num = -1;
+ 
++  if (name[0] == 'h' && name[1] == 'd')
++    {
++      num = grub_strtoul (hd+2, 0, 10);
++      if (grub_errno)
++	{
++	  grub_errno = 0;
++	  num = -1;
++	}
++    }
+   for (i = 0; i < vdiskcnt; i++)
+-    if (grub_strcmp (name, virtdisks[i].fullname) == 0)
++    if ((num != -1 && virtdisks[i].handle == num) ||
++	 grub_strcmp (name, virtdisks[i].fullname) == 0)
+       break;
+   if (i == vdiskcnt)
+     return grub_error (GRUB_ERR_UNKNOWN_DEVICE, "not a virtdisk");
+-- 
+tg: (4afd010..) e/xen/hdX-compat (depends on: master)
 
