@@ -1,51 +1,51 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1WV2Dr-0007gQ-V8
-	for mharc-grub-devel@gnu.org; Tue, 01 Apr 2014 13:11:39 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:39091)
+	id 1WV2HP-0002xq-I8
+	for mharc-grub-devel@gnu.org; Tue, 01 Apr 2014 13:15:19 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:39975)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1WV2Dk-0007Nr-OO
-	for grub-devel@gnu.org; Tue, 01 Apr 2014 13:11:38 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1WV2HI-0002qW-1s
+	for grub-devel@gnu.org; Tue, 01 Apr 2014 13:15:17 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1WV2Df-0007tJ-39
-	for grub-devel@gnu.org; Tue, 01 Apr 2014 13:11:32 -0400
-Received: from mail-la0-x22d.google.com ([2a00:1450:4010:c03::22d]:47307)
+	(envelope-from <arvidjaar@gmail.com>) id 1WV2HC-0000iL-8M
+	for grub-devel@gnu.org; Tue, 01 Apr 2014 13:15:11 -0400
+Received: from mail-la0-x235.google.com ([2a00:1450:4010:c03::235]:37226)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1WV2De-0007t4-Qu
-	for grub-devel@gnu.org; Tue, 01 Apr 2014 13:11:27 -0400
-Received: by mail-la0-f45.google.com with SMTP id hr17so7327449lab.32
-	for <grub-devel@gnu.org>; Tue, 01 Apr 2014 10:11:25 -0700 (PDT)
+	(envelope-from <arvidjaar@gmail.com>) id 1WV2HC-0000fZ-1L
+	for grub-devel@gnu.org; Tue, 01 Apr 2014 13:15:06 -0400
+Received: by mail-la0-f53.google.com with SMTP id b8so7161528lan.40
+	for <grub-devel@gnu.org>; Tue, 01 Apr 2014 10:15:05 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=date:from:to:cc:subject:message-id:in-reply-to:references
 	:mime-version:content-type:content-transfer-encoding;
-	bh=0d27Wl528lfOMEekWfrl01GjSISHAB/RPq+nyMkk89A=;
-	b=F+9HOEGV8ACN8jaiCkaZlfOnyJJ8zXc8Ms5EJLWU4fGs4spPXvqkzugXmofI8xi3gz
-	aqKQ54nvRTw/miE55NckOj6zyXVhSRPN4/XbLU+dZUDaG95FayPqMaHsRTUJkjTYlvjD
-	RDFxnDexvwsge25j6ahVYaQWvnD4ZLOaSOg3Jw5vSiRfSJHYZC1y+4OrVfTEy3Jm4gcc
-	Yem+Cbo3pfwJnnsLdqiRqsiZMxKYyB43vXoDmebIQUKDl45LzO596s0kJDc4ITtpdn0B
-	4GCbxr4Jqd0ISELWU+GSq5idg9wmGaaHnljWjH/9RtZwL7sziLKJw43rOIwnA30Y32Eb
-	SDLw==
-X-Received: by 10.152.184.66 with SMTP id es2mr23883357lac.22.1396372285920;
-	Tue, 01 Apr 2014 10:11:25 -0700 (PDT)
+	bh=5cQRgcklopNhnYqqRtWHzyeBMRTjoHvhvMSsGFKoGtM=;
+	b=rWzNvbBhoJw3fTQhqeBAmqdN34bTlAg+K+WGIxb0GdPY/fWROnCkquhplAtHjr32G8
+	fyVv8xIfllxeKxtPYEABg9kPu6qKcIRHKBd3hL4ncxIhqCcSF8qu32kRWeEThb6oBwwe
+	xfHkapVoHExEwbcNyGX/UWJPR/8aRwDU1JEc6hf1kURpgsUDDS0VizLM4P23EfagOOyd
+	qkJTnZ6MJj6LJ9EhF6+YHMKrEcb8/x5PtK30+4W1Knf8Kcy2YRlwKEcxWBM0zwFE+dR2
+	3WIStRS47aJ/zpFhppQsAdQ8cSQ9lT10Uz6ebqH9+1AAc9yS7/WDGalyPUqicT4jCT9d
+	4F/Q==
+X-Received: by 10.152.23.169 with SMTP id n9mr1656829laf.45.1396372505011;
+	Tue, 01 Apr 2014 10:15:05 -0700 (PDT)
 Received: from opensuse.site (ppp37-190-15-130.pppoe.spdop.ru. [37.190.15.130])
-	by mx.google.com with ESMTPSA id
-	v20sm12505495lbi.24.2014.04.01.10.11.24 for <multiple recipients>
+	by mx.google.com with ESMTPSA id d4sm12507405lbr.27.2014.04.01.10.15.03
+	for <multiple recipients>
 	(version=SSLv3 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Tue, 01 Apr 2014 10:11:25 -0700 (PDT)
-Date: Tue, 1 Apr 2014 21:11:23 +0400
+	Tue, 01 Apr 2014 10:15:04 -0700 (PDT)
+Date: Tue, 1 Apr 2014 21:15:03 +0400
 From: Andrey Borzenkov <arvidjaar@gmail.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [RFC PATCH 06/23] Add IEEE1275_ADDR helper
-Message-ID: <20140401211123.18704551@opensuse.site>
-In-Reply-To: <1393439482-20341-7-git-send-email-linuxram@us.ibm.com>
+Subject: Re: [RFC PATCH 08/23] Add powerpc64 types
+Message-ID: <20140401211503.37824ba0@opensuse.site>
+In-Reply-To: <1393439482-20341-9-git-send-email-linuxram@us.ibm.com>
 References: <1393439482-20341-1-git-send-email-linuxram@us.ibm.com>
-	<1393439482-20341-7-git-send-email-linuxram@us.ibm.com>
+	<1393439482-20341-9-git-send-email-linuxram@us.ibm.com>
 X-Mailer: Claws Mail 3.9.2 (GTK+ 2.24.22; x86_64-suse-linux-gnu)
 Mime-Version: 1.0
 Content-Type: text/plain; charset=KOI8-R
 Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4010:c03::22d
+X-Received-From: 2a00:1450:4010:c03::235
 Cc: tlfalcon@linux.vnet.ibm.com, tbberry@us.ibm.com, anton@au1.ibm.com,
 	linuxram@us.ibm.com, tonyb@au1.ibm.com, Anton Blanchard <anton@samba.org>
 X-BeenThere: grub-devel@gnu.org
@@ -60,24 +60,45 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 01 Apr 2014 17:11:38 -0000
+X-List-Received-Date: Tue, 01 Apr 2014 17:15:17 -0000
 
-В Wed, 26 Feb 2014 10:31:05 -0800
+В Wed, 26 Feb 2014 10:31:07 -0800
 Ram Pai <linuxram@us.ibm.com> пишет:
 
 > From: Anton Blanchard <anton@samba.org>
 > 
-> If the target pointer size doesn't match the IEEE1275 cell size, we
-> need to cast twice to avoid a warning.
+>  Add powerpc64 types
 > 
-> >  
-> +#define IEEE1275_ADDR(x)         (grub_uint32_t)(grub_addr_t)(x)
+> Signed-off-by: Ram Pai <linuxram@us.ibm.com>
+> From: Anton Blanchard <anton@samba.org>
+> ---
+>  include/grub/powerpc/types.h | 8 ++++++++
+>  1 file changed, 8 insertions(+)
+> 
+> diff --git a/include/grub/powerpc/types.h b/include/grub/powerpc/types.h
+> index a098ae6..7a2fc6b 100644
+> --- a/include/grub/powerpc/types.h
+> +++ b/include/grub/powerpc/types.h
+> @@ -19,11 +19,19 @@
+>  #ifndef GRUB_TYPES_CPU_HEADER
+>  #define GRUB_TYPES_CPU_HEADER	1
+>  
+> +#ifdef __powerpc64le__
+> +/* The size of void *.  */
+> +#define GRUB_TARGET_SIZEOF_VOID_P	8
 > +
+> +/* The size of long.  */
+> +#define GRUB_TARGET_SIZEOF_LONG		8
+> +#else
+>  /* The size of void *.  */
+>  #define GRUB_TARGET_SIZEOF_VOID_P	4
+>  
+>  /* The size of long.  */
+>  #define GRUB_TARGET_SIZEOF_LONG		4
+> +#endif
+>  
+>  /* powerpc is big-endian.  */
+>  #define GRUB_TARGET_WORDS_BIGENDIAN	1
 
-
-Should not this be conditional on sizeof(grub_ieee1275_cell_t)?
-Otherwise it seems to truncate value on platform where it is 64 bit
-(sparc64)?
-
-Is it possible that pointer does exceed 32 bits?
+This sure can't be right on LE platform?
 
