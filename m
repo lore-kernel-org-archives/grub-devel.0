@@ -1,55 +1,66 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1WVNn6-0000iT-PH
-	for mharc-grub-devel@gnu.org; Wed, 02 Apr 2014 12:13:28 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:56695)
+	id 1WVOZS-0003aW-JJ
+	for mharc-grub-devel@gnu.org; Wed, 02 Apr 2014 13:03:26 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:40884)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1WVNn0-0000hQ-1u
-	for grub-devel@gnu.org; Wed, 02 Apr 2014 12:13:26 -0400
+	(envelope-from <linuxram@us.ibm.com>) id 1WVOZI-0003Zb-Er
+	for grub-devel@gnu.org; Wed, 02 Apr 2014 13:03:24 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1WVNmv-0002kd-8k
-	for grub-devel@gnu.org; Wed, 02 Apr 2014 12:13:21 -0400
-Received: from mail-la0-x232.google.com ([2a00:1450:4010:c03::232]:34660)
+	(envelope-from <linuxram@us.ibm.com>) id 1WVOZ7-0003MY-PH
+	for grub-devel@gnu.org; Wed, 02 Apr 2014 13:03:16 -0400
+Received: from e8.ny.us.ibm.com ([32.97.182.138]:46645)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1WVNmu-0002kO-Sb
-	for grub-devel@gnu.org; Wed, 02 Apr 2014 12:13:17 -0400
-Received: by mail-la0-f50.google.com with SMTP id pv20so353890lab.9
-	for <grub-devel@gnu.org>; Wed, 02 Apr 2014 09:13:15 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=date:from:to:cc:subject:message-id:in-reply-to:references
-	:mime-version:content-type:content-transfer-encoding;
-	bh=4xJtHRDhJAiGXgk5va6htWFrqSRos3YgtNyojYCeAhE=;
-	b=ClypDtCOHIBTPgNo4lcRnyfC7n86w363RiRK9s+kFI28IHtHXfo6aRpNpYDrYyZPBh
-	jrOhJdZOTTAZCQbOmx4fMjnuBYRhNghwrWxDrCt7ZwHkZ2sbvE6tUpbs4EnH/0YqrgDR
-	fFwK7KqaV+S6M+EUsP9ZrGOzLftYIGcys7osiDF5EhqpvOgfVQB4nL7bxYMvdbjgK36d
-	ue3RpYJI6J2nUwI7SFVlNJThP2vGabIx1oUH7GvI7UjgDdyZOYph6z5HfteC7owwtcuF
-	W1KLjoIMzX1FL416XY9EyTAdMjiV4EJLgsKGh7uhoF5bCjR1JdqhOS86OXGSuUIGbEuv
-	z+TA==
-X-Received: by 10.152.29.8 with SMTP id f8mr404382lah.11.1396455195533;
-	Wed, 02 Apr 2014 09:13:15 -0700 (PDT)
-Received: from opensuse.site (ppp37-190-15-130.pppoe.spdop.ru. [37.190.15.130])
-	by mx.google.com with ESMTPSA id dl4sm1673088lbc.4.2014.04.02.09.13.14
-	for <multiple recipients>
-	(version=SSLv3 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Wed, 02 Apr 2014 09:13:14 -0700 (PDT)
-Date: Wed, 2 Apr 2014 20:13:14 +0400
-From: Andrey Borzenkov <arvidjaar@gmail.com>
+	(envelope-from <linuxram@us.ibm.com>) id 1WVOZ7-0003MT-Kk
+	for grub-devel@gnu.org; Wed, 02 Apr 2014 13:03:05 -0400
+Received: from /spool/local
+	by e8.ny.us.ibm.com with IBM ESMTP SMTP Gateway: Authorized Use Only!
+	Violators will be prosecuted
+	for <grub-devel@gnu.org> from <linuxram@us.ibm.com>;
+	Wed, 2 Apr 2014 13:03:04 -0400
+Received: from d01dlp02.pok.ibm.com (9.56.250.167)
+	by e8.ny.us.ibm.com (192.168.1.108) with IBM ESMTP SMTP Gateway:
+	Authorized Use Only! Violators will be prosecuted; 
+	Wed, 2 Apr 2014 13:03:02 -0400
+Received: from b01cxnp22036.gho.pok.ibm.com (b01cxnp22036.gho.pok.ibm.com
+	[9.57.198.26])
+	by d01dlp02.pok.ibm.com (Postfix) with ESMTP id E518C6E8040
+	for <grub-devel@gnu.org>; Wed,  2 Apr 2014 13:02:54 -0400 (EDT)
+Received: from d01av02.pok.ibm.com (d01av02.pok.ibm.com [9.56.224.216])
+	by b01cxnp22036.gho.pok.ibm.com (8.13.8/8.13.8/NCO v10.0) with ESMTP id
+	s32H30QB9699730
+	for <grub-devel@gnu.org>; Wed, 2 Apr 2014 17:03:00 GMT
+Received: from d01av02.pok.ibm.com (localhost [127.0.0.1])
+	by d01av02.pok.ibm.com (8.14.4/8.14.4/NCO v10.0 AVout) with ESMTP id
+	s32H2xTh011121
+	for <grub-devel@gnu.org>; Wed, 2 Apr 2014 13:03:00 -0400
+Received: from ram.oc3035372033.ibm.com (dyn9050019135.mts.ibm.com
+	[9.50.19.135] (may be forged))
+	by d01av02.pok.ibm.com (8.14.4/8.14.4/NCO v10.0 AVin) with ESMTP id
+	s32H2um3010871
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES128-SHA bits=128 verify=NO);
+	Wed, 2 Apr 2014 13:02:59 -0400
+Date: Wed, 2 Apr 2014 10:02:56 -0700
+From: Ram Pai <linuxram@us.ibm.com>
 To: Andrey Borzenkov <arvidjaar@gmail.com>
-Subject: Re: pvgrub2 and old grub menu.lst
-Message-ID: <20140402201314.11f396b2@opensuse.site>
-In-Reply-To: <CAA91j0U3P+EO0ihHTWdMyO9=rG3AEgCBWDLs74V7-u0eFFsHag@mail.gmail.com>
-References: <20140401074548.GB28903@linux-dsax.tai.apac.novell.com>
-	<20140401200644.0fecf331@opensuse.site>
-	<20140402084330.GA6303@linux-dsax.tai.apac.novell.com>
-	<CAA91j0U3P+EO0ihHTWdMyO9=rG3AEgCBWDLs74V7-u0eFFsHag@mail.gmail.com>
-X-Mailer: Claws Mail 3.9.2 (GTK+ 2.24.22; x86_64-suse-linux-gnu)
-Mime-Version: 1.0
-Content-Type: text/plain; charset=KOI8-R
+Subject: Re: [RFC PATCH 08/23] Add powerpc64 types
+Message-ID: <20140402170256.GB29218@ram.oc3035372033.ibm.com>
+References: <1393439482-20341-1-git-send-email-linuxram@us.ibm.com>
+	<1393439482-20341-9-git-send-email-linuxram@us.ibm.com>
+	<20140401211503.37824ba0@opensuse.site>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:4010:c03::232
+In-Reply-To: <20140401211503.37824ba0@opensuse.site>
+User-Agent: Mutt/1.5.20 (2009-12-10)
+X-TM-AS-MML: No
+X-Content-Scanned: Fidelis XPS MAILER
+x-cbid: 14040217-0320-0000-0000-000002D5F236
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
+X-Received-From: 32.97.182.138
 Cc: The development of GNU GRUB <grub-devel@gnu.org>,
-	Michael Chang <mchang@suse.com>
+	tlfalcon@linux.vnet.ibm.com, tbberry@us.ibm.com,
+	anton@au1.ibm.com, tonyb@au1.ibm.com, Anton Blanchard <anton@samba.org>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -62,174 +73,61 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 02 Apr 2014 16:13:27 -0000
+X-List-Received-Date: Wed, 02 Apr 2014 17:03:24 -0000
 
-В Wed, 2 Apr 2014 14:29:50 +0400
-Andrey Borzenkov <arvidjaar@gmail.com> пишет:
-
-> On Wed, Apr 2, 2014 at 12:43 PM, Michael Chang <mchang@suse.com> wrote:
-> > On Tue, Apr 01, 2014 at 08:06:44PM +0400, Andrey Borzenkov wrote:
-> >> В Tue, 1 Apr 2014 15:46:22 +0800
-> >> Michael Chang <mchang@suse.com> пишет:
-> >>
-> >> > While trying to boot xen pv guest with old grub config (menu.lst),
-> >> > the pvgrub2 loads it's menu successfully, but when you attemp to boot
-> >> > the kernel it failed with the following message.
-> >> >
-> >> >   error: couldn't load file /boot/vmlinuz-3.0.76-0.11-xen.
-> >> >   error: you need to load the kernel first.
-> >> >
-> >> >   Press any key to continue..."
-> >> >
-> >> > The kernel is there and boots fine with pygrub.
-> >> >
-> >> > After some investigation, it boils down to the menu.lst has explicitly
-> >> > set it's root device to (hd0,1) and therefore the root device is not
-> >> > recognized by pvgrub2.
-> >> >
-> >> > title Xen -- SUSE Linux Enterprise Server 11 SP3 - 3.0.76-0.11
-> >> >   root (hd0,1)
-> >> >   kernel /boot/vmlinuz-3.0.76-0.11-xen root=/dev/xvda2 resume=/dev/xvda1
-> >> > splash=silent showopts initrd /boot/initrd-3.0.76-0.11.xen
-> >> >
-> >> > I'd like to know whether old grub configuration is considered or planned
-> >> > to work with pvgrub2 ? And is it a viable suggestion to have (hdX,Y) a
-> >> > valid xen disk name because it's quite common in some existing configs ?
-> >> >
-> >>
-> >> I believe this technically should work; but this needs someone who
-> >> knows how Xen disks is mapped to hd number in legacy grub.
-> >>
-> >> It would be something like (completely untested)
-> >
-> > Thank you for the patch. I applied it and tried to test it. The
-> > virtdisks[i].handle never matched with num as it's id of the disk (on
-> > my system it is 51712).
-> >
+On Tue, Apr 01, 2014 at 09:15:03PM +0400, Andrey Borzenkov wrote:
+> п▓ Wed, 26 Feb 2014 10:31:07 -0800
+> Ram Pai <linuxram@us.ibm.com> п©п╦я┬п╣я┌:
 > 
-> As I said, completely untested :)
+> > From: Anton Blanchard <anton@samba.org>
+> > 
+> >  Add powerpc64 types
+> > 
+> > Signed-off-by: Ram Pai <linuxram@us.ibm.com>
+> > From: Anton Blanchard <anton@samba.org>
+> > ---
+> >  include/grub/powerpc/types.h | 8 ++++++++
+> >  1 file changed, 8 insertions(+)
+> > 
+> > diff --git a/include/grub/powerpc/types.h b/include/grub/powerpc/types.h
+> > index a098ae6..7a2fc6b 100644
+> > --- a/include/grub/powerpc/types.h
+> > +++ b/include/grub/powerpc/types.h
+> > @@ -19,11 +19,19 @@
+> >  #ifndef GRUB_TYPES_CPU_HEADER
+> >  #define GRUB_TYPES_CPU_HEADER	1
+> >  
+> > +#ifdef __powerpc64le__
+> > +/* The size of void *.  */
+> > +#define GRUB_TARGET_SIZEOF_VOID_P	8
+> > +
+> > +/* The size of long.  */
+> > +#define GRUB_TARGET_SIZEOF_LONG		8
+> > +#else
+> >  /* The size of void *.  */
+> >  #define GRUB_TARGET_SIZEOF_VOID_P	4
+> >  
+> >  /* The size of long.  */
+> >  #define GRUB_TARGET_SIZEOF_LONG		4
+> > +#endif
+> >  
+> >  /* powerpc is big-endian.  */
+> >  #define GRUB_TARGET_WORDS_BIGENDIAN	1
 > 
-> > Please pardon my ignorant, can num be the index to the virtdisks array
-> > to get the mapped xen disk ?
-> >
-> 
-> pv-grub additionally sorts by handle:
-> http://xenbits.xen.org/gitweb/?p=xen.git;a=blob;f=stubdom/grub/mini-os.c;h=9d4bcc76d5f3e9907889948ee0dcea32e19c185b;hb=HEAD#l73
-> 
-> So to actually map pv-grub hdX we need to do the same.
+> This sure can't be right on LE platform?
 
-Could you test patch below (compile-tested)?
 
-From: Andrey Borzenkov <arvidjaar@gmail.com>
-Subject: [PATCH] accept also hdX as alias to native Xen disk name
+I have it updated later in the patch series. I think
+it is better to merge that patch with this one.
 
-To assign correct disk numbers, sort disks by increasing order of handle
-value.  This allows reusing legacy pv-grub menu.lst which is using hdX names.
 
-Suggested-By: Michael Chang <mchang@suse.com>
+BTW:  I have a new patch series, which simplifies the build,
+and takes out lot of duplication. Will send that out soon.
 
----
- grub-core/disk/xen/xendisk.c | 45 +++++++++++++++++++++++++++++++++++---------
- 1 file changed, 36 insertions(+), 9 deletions(-)
 
-diff --git a/grub-core/disk/xen/xendisk.c b/grub-core/disk/xen/xendisk.c
-index 2b11c2a..b18a923 100644
---- a/grub-core/disk/xen/xendisk.c
-+++ b/grub-core/disk/xen/xendisk.c
-@@ -40,6 +40,7 @@ struct virtdisk
-   grub_xen_evtchn_t evtchn;
-   void *dma_page;
-   grub_xen_grant_t dma_grant;
-+  struct virtdisk *compat_next;
- };
- 
- #define xen_wmb() mb()
-@@ -47,6 +48,7 @@ struct virtdisk
- 
- static struct virtdisk *virtdisks;
- static grub_size_t vdiskcnt;
-+struct virtdisk *compat_head;
- 
- static int
- grub_virtdisk_iterate (grub_disk_dev_iterate_hook_t hook, void *hook_data,
-@@ -66,20 +68,32 @@ grub_virtdisk_iterate (grub_disk_dev_iterate_hook_t hook, void *hook_data,
- static grub_err_t
- grub_virtdisk_open (const char *name, grub_disk_t disk)
- {
--  grub_size_t i;
-+  int i;
-   grub_uint32_t secsize;
-   char fdir[200];
-   char *buf;
-+  int num = -1;
-+  struct virtdisk *vd;
- 
--  for (i = 0; i < vdiskcnt; i++)
--    if (grub_strcmp (name, virtdisks[i].fullname) == 0)
-+  /* For compatibility with pv-grub legacy menu.lst accept hdX as disk name */
-+  if (name[0] == 'h' && name[1] == 'd' && name[2])
-+    {
-+      num = grub_strtoul (name + 2, 0, 10);
-+      if (grub_errno)
-+	{
-+	  grub_errno = 0;
-+	  num = -1;
-+	}
-+    }
-+  for (i = 0, vd = compat_head; vd; vd = vd->compat_next, i++)
-+    if (i == num || grub_strcmp (name, vd->fullname) == 0)
-       break;
--  if (i == vdiskcnt)
-+  if (!vd)
-     return grub_error (GRUB_ERR_UNKNOWN_DEVICE, "not a virtdisk");
--  disk->data = &virtdisks[i];
--  disk->id = i;
-+  disk->data = vd;
-+  disk->id = vd - virtdisks;
- 
--  grub_snprintf (fdir, sizeof (fdir), "%s/sectors", virtdisks[i].backend_dir);
-+  grub_snprintf (fdir, sizeof (fdir), "%s/sectors", vd->backend_dir);
-   buf = grub_xenstore_get_file (fdir, NULL);
-   if (!buf)
-     return grub_errno;
-@@ -87,8 +101,7 @@ grub_virtdisk_open (const char *name, grub_disk_t disk)
-   if (grub_errno)
-     return grub_errno;
- 
--  grub_snprintf (fdir, sizeof (fdir), "%s/sector-size",
--		 virtdisks[i].backend_dir);
-+  grub_snprintf (fdir, sizeof (fdir), "%s/sector-size", vd->backend_dir);
-   buf = grub_xenstore_get_file (fdir, NULL);
-   if (!buf)
-     return grub_errno;
-@@ -264,6 +277,7 @@ fill (const char *dir, void *data)
-   grub_err_t err;
-   void *buf;
-   struct evtchn_alloc_unbound alloc_unbound;
-+  struct virtdisk **prev = &compat_head, *vd = compat_head;
- 
-   /* Shouldn't happen unles some hotplug happened.  */
-   if (vdiskcnt >= *ctr)
-@@ -374,6 +388,19 @@ fill (const char *dir, void *data)
- 
-   virtdisks[vdiskcnt].frontend_dir = grub_strdup (fdir);
- 
-+  /* For compatibility with pv-grub maintain linked list sorted by handle
-+     value in increasing order. This allows mapping of (hdX) disk names
-+     from legacy menu.lst */
-+  while (vd)
-+    {
-+      if (vd->handle > virtdisks[vdiskcnt].handle)
-+	break;
-+      prev = &vd->compat_next;
-+      vd = vd->compat_next;
-+    }
-+  virtdisks[vdiskcnt].compat_next = vd;
-+  *prev = &virtdisks[vdiskcnt];
-+
-   vdiskcnt++;
-   return 0;
- 
+Thanks,
+
 -- 
-tg: (4afd010..) e/xen/hdX-compat (depends on: master)
+Ram Pai
+
 
