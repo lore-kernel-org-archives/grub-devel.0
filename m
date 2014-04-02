@@ -1,57 +1,55 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1WV5LP-0002Ra-8T
-	for mharc-grub-devel@gnu.org; Tue, 01 Apr 2014 16:31:39 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:41790)
+	id 1WVGpN-0003JQ-C9
+	for mharc-grub-devel@gnu.org; Wed, 02 Apr 2014 04:47:21 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:40924)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1WV5LE-0002Qw-Al
-	for grub-devel@gnu.org; Tue, 01 Apr 2014 16:31:37 -0400
+	(envelope-from <mchang.novell@gmail.com>) id 1WVGpG-0003JF-Ce
+	for grub-devel@gnu.org; Wed, 02 Apr 2014 04:47:20 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1WV5CQ-0004Uh-NL
-	for grub-devel@gnu.org; Tue, 01 Apr 2014 16:22:32 -0400
-Received: from mail-wi0-x230.google.com ([2a00:1450:400c:c05::230]:47364)
+	(envelope-from <mchang.novell@gmail.com>) id 1WVGpA-00081K-HC
+	for grub-devel@gnu.org; Wed, 02 Apr 2014 04:47:14 -0400
+Received: from mail-ob0-x22b.google.com ([2607:f8b0:4003:c01::22b]:34117)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1WV5CQ-0004Su-EF
-	for grub-devel@gnu.org; Tue, 01 Apr 2014 16:22:22 -0400
-Received: by mail-wi0-f176.google.com with SMTP id r20so5905586wiv.3
-	for <grub-devel@gnu.org>; Tue, 01 Apr 2014 13:22:21 -0700 (PDT)
+	(envelope-from <mchang.novell@gmail.com>) id 1WVGpA-00080t-2t
+	for grub-devel@gnu.org; Wed, 02 Apr 2014 04:47:08 -0400
+Received: by mail-ob0-f171.google.com with SMTP id wn1so12589088obc.30
+	for <grub-devel@gnu.org>; Wed, 02 Apr 2014 01:47:07 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type;
-	bh=irhWt8S5vesTSLPD0v8xcZTAhShbZPHN7mB+vQzX6O4=;
-	b=huyM+T1EFpLlZOGXXHTESjEFEqZ9XyPvpjfZ9kXP2ZPkxsMetKRATQGSDIp4BAgDVh
-	lU/PdXfNIp6VYPGqFsX0GK8tnSayBD4udXGFdivUm3zlbbq1j8Z55r3cMZKYodI55Qxk
-	Fr/8Wcor9p/XLUCXyNtC35+ANcoh353BRt8K9+eAaxDn50Tf+o3PAL9kuTJgYr6/J0xf
-	IrP2BDb6Vey7Fb+MF+YDWZhqC0/TsQ46spZFiewPflvKaHK4Fi4itHJ3MKDwf+stOFy9
-	cuURNseE6nqNCuds2c8t3pcaB9k40T3wiK1T3tQlyYcGS05Oy8IyCzYJoRbbNXZWc/KN
-	3Hfg==
-X-Received: by 10.180.21.225 with SMTP id y1mr22889035wie.24.1396383741447;
-	Tue, 01 Apr 2014 13:22:21 -0700 (PDT)
-Received: from [192.168.42.119] (60-236.197-178.cust.bluewin.ch.
-	[178.197.236.60])
-	by mx.google.com with ESMTPSA id o4sm42921959eef.20.2014.04.01.13.22.19
-	for <grub-devel@gnu.org>
+	h=sender:date:from:to:cc:subject:message-id:references:mime-version
+	:content-type:content-disposition:content-transfer-encoding
+	:in-reply-to:user-agent;
+	bh=KsDXP00N0yb2S5l/xlXE4MGvIkI6Z6hKDsk8P9bnsOs=;
+	b=jDA4KoXQVHEhkm/V+p2b4k183KrwYJRsI5OYtbN7mOwtEC9w2ZOzfVdXW1NVbPbZDy
+	Fb/KGdgBuJoL8Q2Yn3t1K4BjzI5aXXTQulTeY7hQa1a3+xLVhVL/ss8kvdkD/FFs6wru
+	mSMhlU27qSkVBJvlHVDrjFLWNufy6xz4Ts7INSoneVdUS41cvhiqjTqKmt7WuPg6co7K
+	wahJvT8YPeirPXosSLwo/1YIotam/LRwfP6ySQCYEASuvo2BzJF/gbV+llXWzI/xrN/A
+	b69CtgUhD6ugrAdzOZ+I/zrMaSgivQzAAcjrCgvrMw2L1hOEEspufttBDYPG8syFb6UW
+	6X/g==
+X-Received: by 10.182.241.67 with SMTP id wg3mr33371876obc.16.1396428427230;
+	Wed, 02 Apr 2014 01:47:07 -0700 (PDT)
+Received: from linux-dsax.tai.apac.novell.com ([130.57.30.250])
+	by mx.google.com with ESMTPSA id zm8sm2329310obc.16.2014.04.02.01.47.03
+	for <multiple recipients>
 	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Tue, 01 Apr 2014 13:22:20 -0700 (PDT)
-Message-ID: <533B1FF2.9040503@gmail.com>
-Date: Tue, 01 Apr 2014 22:22:10 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:24.0) Gecko/20100101 Icedove/24.3.0
+	Wed, 02 Apr 2014 01:47:06 -0700 (PDT)
+Sender: =?UTF-8?B?5by15paH6I+v?= <mchang.novell@gmail.com>
+Date: Wed, 2 Apr 2014 16:43:30 +0800
+From: Michael Chang <mchang@suse.com>
+To: Andrey Borzenkov <arvidjaar@gmail.com>
+Subject: Re: pvgrub2 and old grub menu.lst
+Message-ID: <20140402084330.GA6303@linux-dsax.tai.apac.novell.com>
+References: <20140401074548.GB28903@linux-dsax.tai.apac.novell.com>
+	<20140401200644.0fecf331@opensuse.site>
 MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [RFC PATCH 21/23] powerpc64 is not necessarily BigEndian anymore!
-	:)
-References: <1393439482-20341-1-git-send-email-linuxram@us.ibm.com>	<1393439482-20341-22-git-send-email-linuxram@us.ibm.com>
-	<20140401214945.209b4894@opensuse.site>
-In-Reply-To: <20140401214945.209b4894@opensuse.site>
-X-Enigmail-Version: 1.6
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="xIPGpN44nPIQ3K0lNbqBrChPlLtQ6PH6A"
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20140401200644.0fecf331@opensuse.site>
+User-Agent: Mutt/1.5.21 (2010-09-15)
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:400c:c05::230
+X-Received-From: 2607:f8b0:4003:c01::22b
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -64,47 +62,90 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 01 Apr 2014 20:31:37 -0000
+X-List-Received-Date: Wed, 02 Apr 2014 08:47:20 -0000
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---xIPGpN44nPIQ3K0lNbqBrChPlLtQ6PH6A
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+On Tue, Apr 01, 2014 at 08:06:44PM +0400, Andrey Borzenkov wrote:
+> В Tue, 1 Apr 2014 15:46:22 +0800
+> Michael Chang <mchang@suse.com> пишет:
+> 
+> > While trying to boot xen pv guest with old grub config (menu.lst),
+> > the pvgrub2 loads it's menu successfully, but when you attemp to boot
+> > the kernel it failed with the following message. 
+> > 
+> >   error: couldn't load file /boot/vmlinuz-3.0.76-0.11-xen.
+> >   error: you need to load the kernel first.
+> > 
+> >   Press any key to continue..."
+> > 
+> > The kernel is there and boots fine with pygrub.
+> > 
+> > After some investigation, it boils down to the menu.lst has explicitly
+> > set it's root device to (hd0,1) and therefore the root device is not
+> > recognized by pvgrub2.
+> > 
+> > title Xen -- SUSE Linux Enterprise Server 11 SP3 - 3.0.76-0.11
+> >   root (hd0,1)
+> >   kernel /boot/vmlinuz-3.0.76-0.11-xen root=/dev/xvda2 resume=/dev/xvda1
+> > splash=silent showopts initrd /boot/initrd-3.0.76-0.11.xen
+> > 
+> > I'd like to know whether old grub configuration is considered or planned
+> > to work with pvgrub2 ? And is it a viable suggestion to have (hdX,Y) a
+> > valid xen disk name because it's quite common in some existing configs ?
+> > 
+> 
+> I believe this technically should work; but this needs someone who
+> knows how Xen disks is mapped to hd number in legacy grub.
+> 
+> It would be something like (completely untested)
 
+Thank you for the patch. I applied it and tried to test it. The
+virtdisks[i].handle never matched with num as it's id of the disk (on
+my system it is 51712).
 
->=20
-> For the sake of bisectability this really should be moved earlier;
-> otherwise at least patch "fix parameter to firmware calls" would
-> be wrong.
->=20
-Even bigger problem is whether we want to run in LE mode at all. From
-what I understand (correct if I'm wrong) firmware calls remain
-big-endian and you need to switch back and forth between LE and BE when
-doing firmware calls. Byteswapping for the purpose of firmware calls is
-to be avoided as bugs are easy to slip through (in fact the
-byte-swapping isn't complete in proposed patches.
-(correct me if I'm wrong) these new patches cover a subset of already
-supported machines and don't add any user-visible feature and no new
-kernel type (LE kernel can be loaded from BE GRUB).
-Cross-compiling to BE from LE is easy (TARGET_CFLAGS=3D-EL).
-So it looks like this patch series adds a new high-maintenance-cost port
-covering only already supported machines and already supportred features.=
+Please pardon my ignorant, can num be the index to the virtdisks array
+to get the mapped xen disk ?
 
+Thanks,
+Michael
 
-
---xIPGpN44nPIQ3K0lNbqBrChPlLtQ6PH6A
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1
-Comment: Using GnuPG with Icedove - http://www.enigmail.net/
-
-iF4EAREKAAYFAlM7H/oACgkQmBXlbbo5nOsALAD/W31hTnbTbNvd/4Z9XOg7TMs1
-hVEiPmyMJ1GIuK7RAaUA/i3j/1JXZ6Y+3lFbHBrdDX+DGQpSm1CNsc6hZiNkyB5w
-=BoeO
------END PGP SIGNATURE-----
-
---xIPGpN44nPIQ3K0lNbqBrChPlLtQ6PH6A--
+> 
+> From: Andrey Borzenkov <arvidjaar@gmail.com>
+> Subject: [PATCH] accept also hdX as alias to native Xen disk name
+> 
+> This allows reusing legacy pvgrub menu.lst which is using hdX names.
+> 
+> Suggested-By: Michael Chang <mchang@suse.com>
+> 
+> ---
+>  grub-core/disk/xen/xendisk.c | 13 ++++++++++++-
+>  1 file changed, 12 insertions(+), 1 deletion(-)
+> 
+> diff --git a/grub-core/disk/xen/xendisk.c b/grub-core/disk/xen/xendisk.c
+> index 2b11c2a..c6c8ecc 100644
+> --- a/grub-core/disk/xen/xendisk.c
+> +++ b/grub-core/disk/xen/xendisk.c
+> @@ -70,9 +70,20 @@ grub_virtdisk_open (const char *name, grub_disk_t disk)
+>    grub_uint32_t secsize;
+>    char fdir[200];
+>    char *buf;
+> +  int num = -1;
+>  
+> +  if (name[0] == 'h' && name[1] == 'd')
+> +    {
+> +      num = grub_strtoul (hd+2, 0, 10);
+> +      if (grub_errno)
+> +	{
+> +	  grub_errno = 0;
+> +	  num = -1;
+> +	}
+> +    }
+>    for (i = 0; i < vdiskcnt; i++)
+> -    if (grub_strcmp (name, virtdisks[i].fullname) == 0)
+> +    if ((num != -1 && virtdisks[i].handle == num) ||
+> +	 grub_strcmp (name, virtdisks[i].fullname) == 0)
+>        break;
+>    if (i == vdiskcnt)
+>      return grub_error (GRUB_ERR_UNKNOWN_DEVICE, "not a virtdisk");
+> -- 
+> tg: (4afd010..) e/xen/hdX-compat (depends on: master)
 
