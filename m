@@ -1,53 +1,65 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1WVOpi-0006w1-HH
-	for mharc-grub-devel@gnu.org; Wed, 02 Apr 2014 13:20:14 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:45555)
+	id 1WVPHY-0007K5-P2
+	for mharc-grub-devel@gnu.org; Wed, 02 Apr 2014 13:49:00 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:51937)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1WVOpc-0006rg-62
-	for grub-devel@gnu.org; Wed, 02 Apr 2014 13:20:13 -0400
+	(envelope-from <linuxram@us.ibm.com>) id 1WVPHP-0007J2-SA
+	for grub-devel@gnu.org; Wed, 02 Apr 2014 13:48:59 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1WVOpW-0000qw-BK
-	for grub-devel@gnu.org; Wed, 02 Apr 2014 13:20:08 -0400
-Received: from mail-lb0-x234.google.com ([2a00:1450:4010:c04::234]:62552)
+	(envelope-from <linuxram@us.ibm.com>) id 1WVPHI-0005Cg-1M
+	for grub-devel@gnu.org; Wed, 02 Apr 2014 13:48:51 -0400
+Received: from e8.ny.us.ibm.com ([32.97.182.138]:39790)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1WVOpW-0000nF-3C
-	for grub-devel@gnu.org; Wed, 02 Apr 2014 13:20:02 -0400
-Received: by mail-lb0-f180.google.com with SMTP id 10so417333lbg.39
-	for <grub-devel@gnu.org>; Wed, 02 Apr 2014 10:20:00 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=date:from:to:cc:subject:message-id:in-reply-to:references
-	:mime-version:content-type:content-transfer-encoding;
-	bh=fEoKClO4Pr5WktF4ksz5xNtsu3ELzH/21kDY0yqJB/M=;
-	b=r5ZOUp75e0v3EEQKcv1qgZUqS065tQdDMh0svb3stVASLZgqwsX7aalIinCySfmG4o
-	93RrVd6tDxB0QaZDzoZo8gxyd6BXjXxC6jQpuSmBFqeyhuTVbVgcBeFSY4JLPERswHGz
-	8vmTAdlGfNk5zJkfVOvSNCPYR/k4lN46u2CXHdupvOoSlfaGK3QQbUdJouVGG5Jws7i6
-	5fEjyB64ibXEJgpw86I74MYdG+e+TajHGEEjdv3MCU5OMTZUjzmhgOmdM08tIqwS+WCq
-	oeD4Dynj9bG8otp/u3xwKZ24QEBJPrMqEy+jm3BfiiGVi4/PrTQIxymXA5Igef2lKWsi
-	8EtQ==
-X-Received: by 10.112.39.97 with SMTP id o1mr766844lbk.38.1396459200889;
-	Wed, 02 Apr 2014 10:20:00 -0700 (PDT)
-Received: from opensuse.site (ppp37-190-15-130.pppoe.spdop.ru. [37.190.15.130])
-	by mx.google.com with ESMTPSA id oy7sm1773952lbb.16.2014.04.02.10.19.59
-	for <multiple recipients>
-	(version=SSLv3 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Wed, 02 Apr 2014 10:20:00 -0700 (PDT)
-Date: Wed, 2 Apr 2014 21:19:59 +0400
-From: Andrey Borzenkov <arvidjaar@gmail.com>
-To: Ram Pai <linuxram@us.ibm.com>
+	(envelope-from <linuxram@us.ibm.com>) id 1WVPHH-0005CQ-S0
+	for grub-devel@gnu.org; Wed, 02 Apr 2014 13:48:43 -0400
+Received: from /spool/local
+	by e8.ny.us.ibm.com with IBM ESMTP SMTP Gateway: Authorized Use Only!
+	Violators will be prosecuted
+	for <grub-devel@gnu.org> from <linuxram@us.ibm.com>;
+	Wed, 2 Apr 2014 13:48:40 -0400
+Received: from d01dlp01.pok.ibm.com (9.56.250.166)
+	by e8.ny.us.ibm.com (192.168.1.108) with IBM ESMTP SMTP Gateway:
+	Authorized Use Only! Violators will be prosecuted; 
+	Wed, 2 Apr 2014 13:48:39 -0400
+Received: from b01cxnp23033.gho.pok.ibm.com (b01cxnp23033.gho.pok.ibm.com
+	[9.57.198.28])
+	by d01dlp01.pok.ibm.com (Postfix) with ESMTP id DFAFD38C803D
+	for <grub-devel@gnu.org>; Wed,  2 Apr 2014 13:48:38 -0400 (EDT)
+Received: from d01av04.pok.ibm.com (d01av04.pok.ibm.com [9.56.224.64])
+	by b01cxnp23033.gho.pok.ibm.com (8.13.8/8.13.8/NCO v10.0) with ESMTP id
+	s32HmcXW9175408
+	for <grub-devel@gnu.org>; Wed, 2 Apr 2014 17:48:38 GMT
+Received: from d01av04.pok.ibm.com (localhost [127.0.0.1])
+	by d01av04.pok.ibm.com (8.14.4/8.14.4/NCO v10.0 AVout) with ESMTP id
+	s32HmcgR015931
+	for <grub-devel@gnu.org>; Wed, 2 Apr 2014 13:48:38 -0400
+Received: from ram.oc3035372033.ibm.com (dyn9050019135.mts.ibm.com
+	[9.50.19.135] (may be forged))
+	by d01av04.pok.ibm.com (8.14.4/8.14.4/NCO v10.0 AVin) with ESMTP id
+	s32HmZ3w015628
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES128-SHA bits=128 verify=NO);
+	Wed, 2 Apr 2014 13:48:37 -0400
+Date: Wed, 2 Apr 2014 10:48:34 -0700
+From: Ram Pai <linuxram@us.ibm.com>
+To: Andrey Borzenkov <arvidjaar@gmail.com>
 Subject: Re: [RFC PATCH 11/23] Fix powerpc setjmp/longjmp 64bit issues
-Message-ID: <20140402211959.001bb882@opensuse.site>
-In-Reply-To: <20140402170605.GD29218@ram.oc3035372033.ibm.com>
+Message-ID: <20140402174834.GG29218@ram.oc3035372033.ibm.com>
 References: <1393439482-20341-1-git-send-email-linuxram@us.ibm.com>
 	<1393439482-20341-12-git-send-email-linuxram@us.ibm.com>
 	<20140401212719.30c3d1f9@opensuse.site>
 	<20140402170605.GD29218@ram.oc3035372033.ibm.com>
-X-Mailer: Claws Mail 3.9.2 (GTK+ 2.24.22; x86_64-suse-linux-gnu)
-Mime-Version: 1.0
-Content-Type: text/plain; charset=KOI8-R
+	<20140402211959.001bb882@opensuse.site>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:4010:c04::234
+In-Reply-To: <20140402211959.001bb882@opensuse.site>
+User-Agent: Mutt/1.5.20 (2009-12-10)
+X-TM-AS-MML: disable
+X-Content-Scanned: Fidelis XPS MAILER
+x-cbid: 14040217-0320-0000-0000-000002D60B65
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
+X-Received-From: 32.97.182.138
 Cc: The development of GNU GRUB <grub-devel@gnu.org>,
 	tlfalcon@linux.vnet.ibm.com, tbberry@us.ibm.com,
 	anton@au1.ibm.com, tonyb@au1.ibm.com, Anton Blanchard <anton@samba.org>
@@ -63,48 +75,46 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 02 Apr 2014 17:20:13 -0000
+X-List-Received-Date: Wed, 02 Apr 2014 17:48:59 -0000
 
-÷ Wed, 2 Apr 2014 10:06:05 -0700
-Ram Pai <linuxram@us.ibm.com> ÐÉÛÅÔ:
-
-> On Tue, Apr 01, 2014 at 09:27:19PM +0400, Andrey Borzenkov wrote:
-> > ÷ Wed, 26 Feb 2014 10:31:10 -0800
-> > Ram Pai <linuxram@us.ibm.com> ÐÉÛÅÔ:
-> > 
-> > > From: Anton Blanchard <anton@samba.org>
-> > > 
-> > >  Fix powerpc setjmp/longjmp 64bit issues
-> > > 
-> > > Signed-off-by: Ram Pai <linuxram@us.ibm.com>
-> > > From:  Anton Blanchard <anton@samba.org>
-> > > ---
-> > >  grub-core/lib/powerpc/setjmp.S | 94 +++++++++++++++++++++++-------------------
-> > >  1 file changed, 52 insertions(+), 42 deletions(-)
-> > > 
-> > > diff --git a/grub-core/lib/powerpc/setjmp.S b/grub-core/lib/powerpc/setjmp.S
-> > > index 716b563..51fcae9 100644
-> > > --- a/grub-core/lib/powerpc/setjmp.S
-> > > +++ b/grub-core/lib/powerpc/setjmp.S
-> > > @@ -25,33 +25,43 @@ GRUB_MOD_LICENSE "GPLv3+"
-> > >  
-> > >  	.text
-> > >  
-> > > +#if defined( __powerpc64__ ) || defined( __powerpc64le__ )
-> > 
-> > Where is __powerpc64__ defined? Your previous patch adds only
-> > __powerpc64le__ and it does exist in current code as well?
+On Wed, Apr 02, 2014 at 09:19:59PM +0400, Andrey Borzenkov wrote:
+> Ð’ Wed, 2 Apr 2014 10:06:05 -0700
+> Ram Pai <linuxram@us.ibm.com> Ð¿Ð¸ÑˆÐµÑ‚:
 > 
-> It is already defined even prior to this patch series.
-
-Where?
-
-bor@opensuse:~/src/grub> grep -rw __powerpc64__ .
-bor@opensuse:~/src/grub> 
-
-
-> in this
-> patch series i am just adding __powerpc64le__ .
+> > On Tue, Apr 01, 2014 at 09:27:19PM +0400, Andrey Borzenkov wrote:
+> > > Ð’ Wed, 26 Feb 2014 10:31:10 -0800
+> > > Ram Pai <linuxram@us.ibm.com> Ð¿Ð¸ÑˆÐµÑ‚:
+> > > 
+> > > > From: Anton Blanchard <anton@samba.org>
+> > > > 
+> > > >  Fix powerpc setjmp/longjmp 64bit issues
+> > > > 
+> > > > Signed-off-by: Ram Pai <linuxram@us.ibm.com>
+> > > > From:  Anton Blanchard <anton@samba.org>
+> > > > ---
+> > > >  grub-core/lib/powerpc/setjmp.S | 94 +++++++++++++++++++++++-------------------
+> > > >  1 file changed, 52 insertions(+), 42 deletions(-)
+> > > > 
+> > > > diff --git a/grub-core/lib/powerpc/setjmp.S b/grub-core/lib/powerpc/setjmp.S
+> > > > index 716b563..51fcae9 100644
+> > > > --- a/grub-core/lib/powerpc/setjmp.S
+> > > > +++ b/grub-core/lib/powerpc/setjmp.S
+> > > > @@ -25,33 +25,43 @@ GRUB_MOD_LICENSE "GPLv3+"
+> > > >  
+> > > >  	.text
+> > > >  
+> > > > +#if defined( __powerpc64__ ) || defined( __powerpc64le__ )
+> > > 
+> > > Where is __powerpc64__ defined? Your previous patch adds only
+> > > __powerpc64le__ and it does exist in current code as well?
+> > 
+> > It is already defined even prior to this patch series.
 > 
+> Where?
+
+just checked. Looks like it is defined automatically by the compiler automatically when -m64 is
+specified.
+
+RP
 
 
