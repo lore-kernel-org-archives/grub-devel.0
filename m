@@ -1,66 +1,65 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1WVOcS-0007LX-07
-	for mharc-grub-devel@gnu.org; Wed, 02 Apr 2014 13:06:32 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:42357)
+	id 1WVOer-0000c1-Gw
+	for mharc-grub-devel@gnu.org; Wed, 02 Apr 2014 13:09:01 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:43047)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <linuxram@us.ibm.com>) id 1WVOcH-0006rj-0t
-	for grub-devel@gnu.org; Wed, 02 Apr 2014 13:06:28 -0400
+	(envelope-from <linuxram@us.ibm.com>) id 1WVOef-0000aL-PB
+	for grub-devel@gnu.org; Wed, 02 Apr 2014 13:08:59 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <linuxram@us.ibm.com>) id 1WVOc9-0004Yw-5s
-	for grub-devel@gnu.org; Wed, 02 Apr 2014 13:06:20 -0400
-Received: from e8.ny.us.ibm.com ([32.97.182.138]:47343)
+	(envelope-from <linuxram@us.ibm.com>) id 1WVOeW-0005cN-Np
+	for grub-devel@gnu.org; Wed, 02 Apr 2014 13:08:49 -0400
+Received: from e32.co.us.ibm.com ([32.97.110.150]:56867)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <linuxram@us.ibm.com>) id 1WVOc9-0004Yo-0g
-	for grub-devel@gnu.org; Wed, 02 Apr 2014 13:06:13 -0400
+	(envelope-from <linuxram@us.ibm.com>) id 1WVOeW-0005cJ-Fm
+	for grub-devel@gnu.org; Wed, 02 Apr 2014 13:08:40 -0400
 Received: from /spool/local
-	by e8.ny.us.ibm.com with IBM ESMTP SMTP Gateway: Authorized Use Only!
+	by e32.co.us.ibm.com with IBM ESMTP SMTP Gateway: Authorized Use Only!
 	Violators will be prosecuted
 	for <grub-devel@gnu.org> from <linuxram@us.ibm.com>;
-	Wed, 2 Apr 2014 13:06:12 -0400
-Received: from d01dlp01.pok.ibm.com (9.56.250.166)
-	by e8.ny.us.ibm.com (192.168.1.108) with IBM ESMTP SMTP Gateway:
+	Wed, 2 Apr 2014 11:08:39 -0600
+Received: from d03dlp03.boulder.ibm.com (9.17.202.179)
+	by e32.co.us.ibm.com (192.168.1.132) with IBM ESMTP SMTP Gateway:
 	Authorized Use Only! Violators will be prosecuted; 
-	Wed, 2 Apr 2014 13:06:10 -0400
-Received: from b01cxnp22033.gho.pok.ibm.com (b01cxnp22033.gho.pok.ibm.com
-	[9.57.198.23])
-	by d01dlp01.pok.ibm.com (Postfix) with ESMTP id 6282038C8046
-	for <grub-devel@gnu.org>; Wed,  2 Apr 2014 13:06:10 -0400 (EDT)
-Received: from d01av01.pok.ibm.com (d01av01.pok.ibm.com [9.56.224.215])
-	by b01cxnp22033.gho.pok.ibm.com (8.13.8/8.13.8/NCO v10.0) with ESMTP id
-	s32H6A167799144
-	for <grub-devel@gnu.org>; Wed, 2 Apr 2014 17:06:10 GMT
-Received: from d01av01.pok.ibm.com (localhost [127.0.0.1])
-	by d01av01.pok.ibm.com (8.14.4/8.14.4/NCO v10.0 AVout) with ESMTP id
-	s32H69b2018816
-	for <grub-devel@gnu.org>; Wed, 2 Apr 2014 13:06:10 -0400
+	Wed, 2 Apr 2014 11:08:37 -0600
+Received: from b03cxnp08025.gho.boulder.ibm.com
+	(b03cxnp08025.gho.boulder.ibm.com [9.17.130.17])
+	by d03dlp03.boulder.ibm.com (Postfix) with ESMTP id 601FF19D8036
+	for <grub-devel@gnu.org>; Wed,  2 Apr 2014 11:08:33 -0600 (MDT)
+Received: from d03av03.boulder.ibm.com (d03av03.boulder.ibm.com [9.17.195.169])
+	by b03cxnp08025.gho.boulder.ibm.com (8.13.8/8.13.8/NCO v10.0) with
+	ESMTP id s32H8bMV5570856
+	for <grub-devel@gnu.org>; Wed, 2 Apr 2014 19:08:37 +0200
+Received: from d03av03.boulder.ibm.com (localhost [127.0.0.1])
+	by d03av03.boulder.ibm.com (8.14.4/8.14.4/NCO v10.0 AVout) with ESMTP
+	id s32H8aNe008634
+	for <grub-devel@gnu.org>; Wed, 2 Apr 2014 11:08:36 -0600
 Received: from ram.oc3035372033.ibm.com (dyn9050019135.mts.ibm.com
 	[9.50.19.135] (may be forged))
-	by d01av01.pok.ibm.com (8.14.4/8.14.4/NCO v10.0 AVin) with ESMTP id
-	s32H65Kp018563
+	by d03av03.boulder.ibm.com (8.14.4/8.14.4/NCO v10.0 AVin) with ESMTP id
+	s32H8WYd008343
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES128-SHA bits=128 verify=NO);
-	Wed, 2 Apr 2014 13:06:08 -0400
-Date: Wed, 2 Apr 2014 10:06:05 -0700
+	Wed, 2 Apr 2014 11:08:35 -0600
+Date: Wed, 2 Apr 2014 10:08:32 -0700
 From: Ram Pai <linuxram@us.ibm.com>
 To: Andrey Borzenkov <arvidjaar@gmail.com>
-Subject: Re: [RFC PATCH 11/23] Fix powerpc setjmp/longjmp 64bit issues
-Message-ID: <20140402170605.GD29218@ram.oc3035372033.ibm.com>
+Subject: Re: [RFC PATCH 20/23] fix parameter to firmware calls
+Message-ID: <20140402170832.GE29218@ram.oc3035372033.ibm.com>
 References: <1393439482-20341-1-git-send-email-linuxram@us.ibm.com>
-	<1393439482-20341-12-git-send-email-linuxram@us.ibm.com>
-	<20140401212719.30c3d1f9@opensuse.site>
+	<1393439482-20341-21-git-send-email-linuxram@us.ibm.com>
+	<20140401214535.324d3162@opensuse.site>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20140401212719.30c3d1f9@opensuse.site>
+In-Reply-To: <20140401214535.324d3162@opensuse.site>
 User-Agent: Mutt/1.5.20 (2009-12-10)
 X-TM-AS-MML: disable
 X-Content-Scanned: Fidelis XPS MAILER
-x-cbid: 14040217-0320-0000-0000-000002D5F384
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
-X-Received-From: 32.97.182.138
-Cc: The development of GNU GRUB <grub-devel@gnu.org>,
-	tlfalcon@linux.vnet.ibm.com, tbberry@us.ibm.com,
-	anton@au1.ibm.com, tonyb@au1.ibm.com, Anton Blanchard <anton@samba.org>
+x-cbid: 14040217-0928-0000-0000-000000F1C73E
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
+X-Received-From: 32.97.110.150
+Cc: The development of GNU GRUB <grub-devel@gnu.org>, anton@au1.ibm.com,
+	tlfalcon@linux.vnet.ibm.com, tbberry@us.ibm.com, tonyb@au1.ibm.com
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -73,37 +72,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 02 Apr 2014 17:06:29 -0000
+X-List-Received-Date: Wed, 02 Apr 2014 17:08:59 -0000
 
-On Tue, Apr 01, 2014 at 09:27:19PM +0400, Andrey Borzenkov wrote:
-> В Wed, 26 Feb 2014 10:31:10 -0800
+On Tue, Apr 01, 2014 at 09:45:35PM +0400, Andrey Borzenkov wrote:
+> В Wed, 26 Feb 2014 10:31:19 -0800
 > Ram Pai <linuxram@us.ibm.com> пишет:
 > 
-> > From: Anton Blanchard <anton@samba.org>
-> > 
-> >  Fix powerpc setjmp/longjmp 64bit issues
-> > 
-> > Signed-off-by: Ram Pai <linuxram@us.ibm.com>
-> > From:  Anton Blanchard <anton@samba.org>
-> > ---
-> >  grub-core/lib/powerpc/setjmp.S | 94 +++++++++++++++++++++++-------------------
-> >  1 file changed, 52 insertions(+), 42 deletions(-)
-> > 
-> > diff --git a/grub-core/lib/powerpc/setjmp.S b/grub-core/lib/powerpc/setjmp.S
-> > index 716b563..51fcae9 100644
-> > --- a/grub-core/lib/powerpc/setjmp.S
-> > +++ b/grub-core/lib/powerpc/setjmp.S
-> > @@ -25,33 +25,43 @@ GRUB_MOD_LICENSE "GPLv3+"
-> >  
-> >  	.text
-> >  
-> > +#if defined( __powerpc64__ ) || defined( __powerpc64le__ )
+> > -#define IEEE1275_ADDR(x)         (grub_uint32_t)(grub_addr_t)(x)
+> > -
+> > +#define IEEE1275_ADDR(x)         (grub_uint32_t)grub_cpu_to_be32((grub_addr_t)(x))
+> > +#define IEEE1275_VALUE(x)         (grub_uint32_t)grub_cpu_to_be32(x)
 > 
-> Where is __powerpc64__ defined? Your previous patch adds only
-> __powerpc64le__ and it does exist in current code as well?
+> Same question - what about sparc64, is it safe to truncate values there?
 
-It is already defined even prior to this patch series. in this
-patch series i am just adding __powerpc64le__ .
+dont know anything about sparc64. Probably not. 
+
+These macros are used only for the powerpc specific code AFAICT. I will audit and confirm.
+
 
 -- 
 Ram Pai
