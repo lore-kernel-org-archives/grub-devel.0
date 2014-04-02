@@ -1,67 +1,55 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1WVOfO-00010X-NH
-	for mharc-grub-devel@gnu.org; Wed, 02 Apr 2014 13:09:34 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:43181)
+	id 1WVOml-0004Q0-Ou
+	for mharc-grub-devel@gnu.org; Wed, 02 Apr 2014 13:17:11 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:44873)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <linuxram@us.ibm.com>) id 1WVOfF-0000oy-1n
-	for grub-devel@gnu.org; Wed, 02 Apr 2014 13:09:32 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1WVOma-0004Id-Ql
+	for grub-devel@gnu.org; Wed, 02 Apr 2014 13:17:09 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <linuxram@us.ibm.com>) id 1WVOf7-0005ig-7a
-	for grub-devel@gnu.org; Wed, 02 Apr 2014 13:09:24 -0400
-Received: from e31.co.us.ibm.com ([32.97.110.149]:41740)
+	(envelope-from <arvidjaar@gmail.com>) id 1WVOmR-0008Mi-QB
+	for grub-devel@gnu.org; Wed, 02 Apr 2014 13:17:00 -0400
+Received: from mail-la0-x229.google.com ([2a00:1450:4010:c03::229]:43544)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <linuxram@us.ibm.com>) id 1WVOf7-0005iY-00
-	for grub-devel@gnu.org; Wed, 02 Apr 2014 13:09:17 -0400
-Received: from /spool/local
-	by e31.co.us.ibm.com with IBM ESMTP SMTP Gateway: Authorized Use Only!
-	Violators will be prosecuted
-	for <grub-devel@gnu.org> from <linuxram@us.ibm.com>;
-	Wed, 2 Apr 2014 11:09:16 -0600
-Received: from d03dlp01.boulder.ibm.com (9.17.202.177)
-	by e31.co.us.ibm.com (192.168.1.131) with IBM ESMTP SMTP Gateway:
-	Authorized Use Only! Violators will be prosecuted; 
-	Wed, 2 Apr 2014 11:09:14 -0600
-Received: from b03cxnp08025.gho.boulder.ibm.com
-	(b03cxnp08025.gho.boulder.ibm.com [9.17.130.17])
-	by d03dlp01.boulder.ibm.com (Postfix) with ESMTP id A1BAA1FF003D
-	for <grub-devel@gnu.org>; Wed,  2 Apr 2014 11:09:13 -0600 (MDT)
-Received: from d03av06.boulder.ibm.com (d03av06.boulder.ibm.com [9.17.195.245])
-	by b03cxnp08025.gho.boulder.ibm.com (8.13.8/8.13.8/NCO v10.0) with
-	ESMTP id s32H9DB45570964
-	for <grub-devel@gnu.org>; Wed, 2 Apr 2014 19:09:13 +0200
-Received: from d03av06.boulder.ibm.com (loopback [127.0.0.1])
-	by d03av06.boulder.ibm.com (8.14.4/8.13.1/NCO v10.0 AVout) with ESMTP
-	id s32HCsOp022058
-	for <grub-devel@gnu.org>; Wed, 2 Apr 2014 11:12:54 -0600
-Received: from ram.oc3035372033.ibm.com (dyn9050019135.mts.ibm.com
-	[9.50.19.135] (may be forged))
-	by d03av06.boulder.ibm.com (8.14.4/8.13.1/NCO v10.0 AVin) with ESMTP id
-	s32HCoPt021754
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES128-SHA bits=128 verify=NO);
-	Wed, 2 Apr 2014 11:12:52 -0600
-Date: Wed, 2 Apr 2014 10:09:08 -0700
-From: Ram Pai <linuxram@us.ibm.com>
-To: Andrey Borzenkov <arvidjaar@gmail.com>
-Subject: Re: [RFC PATCH 21/23] powerpc64 is not necessarily BigEndian
-	anymore! :)
-Message-ID: <20140402170908.GF29218@ram.oc3035372033.ibm.com>
+	(envelope-from <arvidjaar@gmail.com>) id 1WVOmR-0008MX-IR
+	for grub-devel@gnu.org; Wed, 02 Apr 2014 13:16:51 -0400
+Received: by mail-la0-f41.google.com with SMTP id gl10so425505lab.0
+	for <grub-devel@gnu.org>; Wed, 02 Apr 2014 10:16:50 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=date:from:to:cc:subject:message-id:in-reply-to:references
+	:mime-version:content-type:content-transfer-encoding;
+	bh=zNnJDZ0FW5U9o51N8tDv3LEfLouoTDodB7A939RdAjY=;
+	b=T2QtLhHMshBSpmaYfeTBTLUCCbXde0B8/2DoGM63OLUFtn3i/OUQk/vAs0ozuZx2kU
+	ncmPL46ch2W8ug2kcxqqkruHLCSl9i+LWIKHoO5x2gk6oNq/rdOAmiTop1jARIGE/l2s
+	SbCoa/8m4VGHrkXrgIecZ8u5iBwZ/zBy4UZehACowBmE3ozrbOdux20L4oVg87oQrjnc
+	7xcK0/Pbg+KxaKPL4CmjwChnTXHp5AED3Y9XMyHIow22eQA4XWoCsFE7lmO2/COdmX3t
+	Elj3g2R3+Ybrz54lPowZmVef0s9fKQqxCPxHcKyH8Wig4pRWAUzzJ09kBciWNzXgz+QZ
+	e06g==
+X-Received: by 10.152.19.7 with SMTP id a7mr632056lae.16.1396459010134;
+	Wed, 02 Apr 2014 10:16:50 -0700 (PDT)
+Received: from opensuse.site (ppp37-190-15-130.pppoe.spdop.ru. [37.190.15.130])
+	by mx.google.com with ESMTPSA id x5sm1774549lbk.5.2014.04.02.10.16.49
+	for <multiple recipients>
+	(version=SSLv3 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
+	Wed, 02 Apr 2014 10:16:49 -0700 (PDT)
+Date: Wed, 2 Apr 2014 21:16:48 +0400
+From: Andrey Borzenkov <arvidjaar@gmail.com>
+To: Ram Pai <linuxram@us.ibm.com>
+Subject: Re: [RFC PATCH 20/23] fix parameter to firmware calls
+Message-ID: <20140402211648.5a5b6974@opensuse.site>
+In-Reply-To: <20140402170832.GE29218@ram.oc3035372033.ibm.com>
 References: <1393439482-20341-1-git-send-email-linuxram@us.ibm.com>
-	<1393439482-20341-22-git-send-email-linuxram@us.ibm.com>
-	<20140401214945.209b4894@opensuse.site>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
+	<1393439482-20341-21-git-send-email-linuxram@us.ibm.com>
+	<20140401214535.324d3162@opensuse.site>
+	<20140402170832.GE29218@ram.oc3035372033.ibm.com>
+X-Mailer: Claws Mail 3.9.2 (GTK+ 2.24.22; x86_64-suse-linux-gnu)
+Mime-Version: 1.0
+Content-Type: text/plain; charset=KOI8-R
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20140401214945.209b4894@opensuse.site>
-User-Agent: Mutt/1.5.20 (2009-12-10)
-X-TM-AS-MML: disable
-X-Content-Scanned: Fidelis XPS MAILER
-x-cbid: 14040217-8236-0000-0000-0000013DA7C9
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
-X-Received-From: 32.97.110.149
-Cc: The development of GNU GRUB <grub-devel@gnu.org>,
-	tlfalcon@linux.vnet.ibm.com, tbberry@us.ibm.com,
-	anton@au1.ibm.com, tonyb@au1.ibm.com, Anton Blanchard <anton@samba.org>
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2a00:1450:4010:c03::229
+Cc: The development of GNU GRUB <grub-devel@gnu.org>, anton@au1.ibm.com,
+	tlfalcon@linux.vnet.ibm.com, tbberry@us.ibm.com, tonyb@au1.ibm.com
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -74,55 +62,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 02 Apr 2014 17:09:33 -0000
+X-List-Received-Date: Wed, 02 Apr 2014 17:17:10 -0000
 
-On Tue, Apr 01, 2014 at 09:49:45PM +0400, Andrey Borzenkov wrote:
-> п▓ Wed, 26 Feb 2014 10:31:20 -0800
-> Ram Pai <linuxram@us.ibm.com> п©п╦я┬п╣я┌:
+В Wed, 2 Apr 2014 10:08:32 -0700
+Ram Pai <linuxram@us.ibm.com> пишет:
+
+> On Tue, Apr 01, 2014 at 09:45:35PM +0400, Andrey Borzenkov wrote:
+> > В Wed, 26 Feb 2014 10:31:19 -0800
+> > Ram Pai <linuxram@us.ibm.com> пишет:
+> > 
+> > > -#define IEEE1275_ADDR(x)         (grub_uint32_t)(grub_addr_t)(x)
+> > > -
+> > > +#define IEEE1275_ADDR(x)         (grub_uint32_t)grub_cpu_to_be32((grub_addr_t)(x))
+> > > +#define IEEE1275_VALUE(x)         (grub_uint32_t)grub_cpu_to_be32(x)
+> > 
+> > Same question - what about sparc64, is it safe to truncate values there?
 > 
-> > From: Anton Blanchard <anton@samba.org>
-> > 
-> >  powerpc64 is not necessarily BigEndian anymore! :)
-> > 
-> > Signed-off-by: Ram Pai <linuxram@us.ibm.com>
-> > ---
-> >  include/grub/powerpc/types.h | 10 +++++++---
-> >  1 file changed, 7 insertions(+), 3 deletions(-)
-> > 
-> > diff --git a/include/grub/powerpc/types.h b/include/grub/powerpc/types.h
-> > index 7a2fc6b..ab138d4 100644
-> > --- a/include/grub/powerpc/types.h
-> > +++ b/include/grub/powerpc/types.h
-> > @@ -19,7 +19,7 @@
-> >  #ifndef GRUB_TYPES_CPU_HEADER
-> >  #define GRUB_TYPES_CPU_HEADER	1
-> >  
-> > -#ifdef __powerpc64le__
-> > +#ifdef __powerpc64__
-> >  /* The size of void *.  */
-> >  #define GRUB_TARGET_SIZEOF_VOID_P	8
-> >  
-> > @@ -33,8 +33,12 @@
-> >  #define GRUB_TARGET_SIZEOF_LONG		4
-> >  #endif
-> >  
-> > -/* powerpc is big-endian.  */
-> > -#define GRUB_TARGET_WORDS_BIGENDIAN	1
-> > +#ifdef __powerpc64le__
-> > +#undef GRUB_TARGET_WORDS_BIGENDIAN
-> > +#else
-> > +#define GRUB_TARGET_WORDS_BIGENDIAN     1
-> > +#endif
-> > +
+> dont know anything about sparc64. Probably not. 
 > 
-> For the sake of bisectability this really should be moved earlier;
-> otherwise at least patch "fix parameter to firmware calls" would
-> be wrong.
+> These macros are used only for the powerpc specific code AFAICT.
 
+Files under grub-core/*/ieee1275 are used for ieee1275 platforms, which
+include sparc64 (and actually i385 as well, so you need to check how it
+affects these too)
 
-Yes. will do.
+GROUPS["ieee1275"]   = [ "i386_ieee1275", "sparc64_ieee1275", "powerpc_ieee1275" ]
 
-Thanks for your time and valuable comments!
-RP
+> I will audit and confirm.
+> 
+> 
 
 
