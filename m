@@ -1,43 +1,51 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1WVnoy-0003fc-0Y
-	for mharc-grub-devel@gnu.org; Thu, 03 Apr 2014 16:01:08 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:47792)
+	id 1WVoBK-0003dT-Jf
+	for mharc-grub-devel@gnu.org; Thu, 03 Apr 2014 16:24:14 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:55410)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1WVnoq-0003So-FP
-	for grub-devel@gnu.org; Thu, 03 Apr 2014 16:01:06 -0400
+	(envelope-from <linuxram@us.ibm.com>) id 1WVoBB-0003bC-9X
+	for grub-devel@gnu.org; Thu, 03 Apr 2014 16:24:13 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1WVnok-0005es-4L
-	for grub-devel@gnu.org; Thu, 03 Apr 2014 16:01:00 -0400
-Received: from mail-la0-x232.google.com ([2a00:1450:4010:c03::232]:51897)
+	(envelope-from <linuxram@us.ibm.com>) id 1WVoB3-0006zF-DK
+	for grub-devel@gnu.org; Thu, 03 Apr 2014 16:24:05 -0400
+Received: from e37.co.us.ibm.com ([32.97.110.158]:43496)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1WVnis-0003e4-0y
-	for grub-devel@gnu.org; Thu, 03 Apr 2014 15:54:50 -0400
-Received: by mail-la0-f50.google.com with SMTP id pv20so1772421lab.9
-	for <grub-devel@gnu.org>; Thu, 03 Apr 2014 12:54:48 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=date:from:to:cc:subject:message-id:in-reply-to:references
-	:mime-version:content-type:content-transfer-encoding;
-	bh=acCQL+AlknPrZmuF7DLsVYY+gUf+2NxR3/jbMAMLbZs=;
-	b=N1YV+DUfDjtLvPJuP21xt4wpbQFEdymYMW+2P1WAy6k9VjeRmUOFMnGsUhwezBgWur
-	36ig2dCAUJDXgWBWhu66S4IwF9kKnVzUAsl8Hn1oEBffF2rjSH2pOP1tBvGOFdX1WClh
-	nnMU93AcgzBVZ4U3yvItQ+FhOqbbqQtLBbLTmyji/uyi75lEmKkFWu3WFq9MAKg1pT2x
-	O593ymHhA98USi3zwxNCo1apoBCOm72Y73RVz6PDSDJTwoWhjVC8s3KqSx32ffY6u/Cl
-	e6WAKGX8mf5rjdvhQH4Y52rtyzsi9rNgi1LtNQ9pExqkK9NyJzwBLIJwgt6+fzy7RYm5
-	/GIg==
-X-Received: by 10.152.87.102 with SMTP id w6mr2552387laz.46.1396554888588;
-	Thu, 03 Apr 2014 12:54:48 -0700 (PDT)
-Received: from opensuse.site (ppp37-190-15-130.pppoe.spdop.ru. [37.190.15.130])
-	by mx.google.com with ESMTPSA id tq9sm4174652lbb.10.2014.04.03.12.54.47
-	for <multiple recipients>
-	(version=SSLv3 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Thu, 03 Apr 2014 12:54:47 -0700 (PDT)
-Date: Thu, 3 Apr 2014 23:54:46 +0400
-From: Andrey Borzenkov <arvidjaar@gmail.com>
-To: Ram Pai <linuxram@us.ibm.com>
+	(envelope-from <linuxram@us.ibm.com>) id 1WVoB3-0006zB-6M
+	for grub-devel@gnu.org; Thu, 03 Apr 2014 16:23:57 -0400
+Received: from /spool/local
+	by e37.co.us.ibm.com with IBM ESMTP SMTP Gateway: Authorized Use Only!
+	Violators will be prosecuted
+	for <grub-devel@gnu.org> from <linuxram@us.ibm.com>;
+	Thu, 3 Apr 2014 14:23:56 -0600
+Received: from d03dlp03.boulder.ibm.com (9.17.202.179)
+	by e37.co.us.ibm.com (192.168.1.137) with IBM ESMTP SMTP Gateway:
+	Authorized Use Only! Violators will be prosecuted; 
+	Thu, 3 Apr 2014 14:23:53 -0600
+Received: from b03cxnp07028.gho.boulder.ibm.com
+	(b03cxnp07028.gho.boulder.ibm.com [9.17.130.15])
+	by d03dlp03.boulder.ibm.com (Postfix) with ESMTP id 2B9DF19D804C
+	for <grub-devel@gnu.org>; Thu,  3 Apr 2014 14:23:49 -0600 (MDT)
+Received: from d03av05.boulder.ibm.com (d03av05.boulder.ibm.com [9.17.195.85])
+	by b03cxnp07028.gho.boulder.ibm.com (8.13.8/8.13.8/NCO v10.0) with
+	ESMTP id s33KN4hU2687326
+	for <grub-devel@gnu.org>; Thu, 3 Apr 2014 22:23:04 +0200
+Received: from d03av05.boulder.ibm.com (localhost [127.0.0.1])
+	by d03av05.boulder.ibm.com (8.14.4/8.14.4/NCO v10.0 AVout) with ESMTP
+	id s33KNqq5026953
+	for <grub-devel@gnu.org>; Thu, 3 Apr 2014 14:23:52 -0600
+Received: from ram.oc3035372033.ibm.com (dyn9050019135.mts.ibm.com
+	[9.50.19.135] (may be forged))
+	by d03av05.boulder.ibm.com (8.14.4/8.14.4/NCO v10.0 AVin) with ESMTP id
+	s33KNnQj026752
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES128-SHA bits=128 verify=NO);
+	Thu, 3 Apr 2014 14:23:51 -0600
+Date: Thu, 3 Apr 2014 13:23:48 -0700
+From: Ram Pai <linuxram@us.ibm.com>
+To: "Vladimir =?utf-8?Q?'=CF=86-coder=2Fphcoder'?= Serbinenko"
+	<phcoder@gmail.com>
 Subject: Re: [RFC PATCH 21/23] powerpc64 is not necessarily BigEndian
 	anymore! :)
-Message-ID: <20140403235446.2c69a649@opensuse.site>
-In-Reply-To: <20140403192657.GM29218@ram.oc3035372033.ibm.com>
+Message-ID: <20140403202348.GN29218@ram.oc3035372033.ibm.com>
 References: <1393439482-20341-1-git-send-email-linuxram@us.ibm.com>
 	<1393439482-20341-22-git-send-email-linuxram@us.ibm.com>
 	<20140401214945.209b4894@opensuse.site>
@@ -47,15 +55,20 @@ References: <1393439482-20341-1-git-send-email-linuxram@us.ibm.com>
 	<20140403183705.GK29218@ram.oc3035372033.ibm.com>
 	<20140403230329.06d61900@opensuse.site>
 	<20140403192657.GM29218@ram.oc3035372033.ibm.com>
-X-Mailer: Claws Mail 3.9.2 (GTK+ 2.24.22; x86_64-suse-linux-gnu)
-Mime-Version: 1.0
-Content-Type: text/plain; charset=KOI8-R
+	<533DB9BE.6020908@gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:4010:c03::232
-Cc: The development of GNU GRUB <grub-devel@gnu.org>, pfsmorigo@br.ibm.com,
-	phcoder@gmail.com
+In-Reply-To: <533DB9BE.6020908@gmail.com>
+User-Agent: Mutt/1.5.20 (2009-12-10)
+X-TM-AS-MML: disable
+X-Content-Scanned: Fidelis XPS MAILER
+x-cbid: 14040320-7164-0000-0000-000000CDFBD6
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
+X-Received-From: 32.97.110.158
+Cc: Andrey Borzenkov <arvidjaar@gmail.com>,
+	The development of GNU GRUB <grub-devel@gnu.org>, pfsmorigo@br.ibm.com
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -68,86 +81,50 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 03 Apr 2014 20:01:06 -0000
+X-List-Received-Date: Thu, 03 Apr 2014 20:24:13 -0000
 
-В Thu, 3 Apr 2014 12:26:57 -0700
-Ram Pai <linuxram@us.ibm.com> пишет:
-
-> > > > 
-> > > > > Well. that is the issue.  Various distros have varied support for
-> > > > > cross-compilation (multi-arch support). If the distro does not 
-> > > > > have 32bit BE libraries natively installed (out-of-the-box), they
-> > > > > wont be able to generate a 32bit BE grub loader.
-> > > > 
-> > > > We speak only about target code that runs at boot time. This code does
-> > > > not use any library. 
-> > > 
-> > > I am not a compiler/toolchain expert. But dont we need all the necessary
-> > > tools and libraries in /lib/<arch>-<dist>-linux/ directory for cross
-> > > compilation; even to generate static executables?
-> > > 
-> > > > It only needs compiler support. GRUB does not
-> > > > support anything besides gcc and recently some clang support was added.
-> > > > Do you have real life example of distribution which does not support
-> > > > -mbig gcc option to produce big-endian *code*?
-> > > 
-> > > This is ideally what I want too. But it is not possible
-> > > **out-of-the-box** on any distro for power arch.  I am told
-> > > that debian has a new multi-arch support added which makes this
-> > > work out-of-the-box, but it is still in early stages to work
-> > > seemlessly **out-of-the-box**. I may be wrong.
-> > > 
+On Thu, Apr 03, 2014 at 09:42:54PM +0200, Vladimir 'о├-coder/phcoder' Serbinenko wrote:
+> On 03.04.2014 21:26, Ram Pai wrote:
+> >> > BOOTCFLAGS    := -Wall -Wundef -Wstrict-prototypes -Wno-trigraphs \
+> >> >                  -fno-strict-aliasing -Os -msoft-float -pipe \
+> >> >                  -fomit-frame-pointer -fno-builtin -fPIC -nostdinc \
+> >> >                  -isystem $(shell $(CROSS32CC) -print-file-name=include) \
+> >> >                  -mbig-endian
 > > 
-> > If distribution is capable of building Linux kernel, it should be
-> > capable of compiling 32 bit big-endian code. Linux startup code on
-> > PowerPC is built as 32 bit big-endian:
+> > But that is different though.
+> How so? It's exactly the same thing: compilation of standalone BE using
+> LE compiler.
+> Andrey found a very good argument. And if distro can't compile Linux,
+> it's surely broken.
+> Also powerpc64le is relatively new platform as far as distrros are
+> concerned. I think if big distros show good example, other minor will
+> follow, resulting in more comfortable environment rather than locking
+> ourselves into uncomfortable environments.
+
+Two things:
+
+a) the cross-compilation on 64bit LE to 32bit-BE target has to be
+	working and supported.
+b) distros need to enable (a).
+
+regarding (a) -- is not true currently and i am told that its not in their plans in
+	the near future.
+
+regarding (b) -- can't speak for all the major distros. But none have it currently.
+
+
+> > Yes it is possible to cross compile for
+> > any target on any arch.  But the key is that the environment needs to be
+> > setup to do so.  
 > > 
-> > BOOTCFLAGS    := -Wall -Wundef -Wstrict-prototypes -Wno-trigraphs \
-> >                  -fno-strict-aliasing -Os -msoft-float -pipe \
-> >                  -fomit-frame-pointer -fno-builtin -fPIC -nostdinc \
-> >                  -isystem $(shell $(CROSS32CC) -print-file-name=include) \
-> >                  -mbig-endian
-> 
-> 
-> But that is different though. Yes it is possible to cross compile for
-> any target on any arch.  But the key is that the environment needs to be
-> setup to do so.  
-> 
-> We are talking about generating crosscompiled grub boot loader by an
-> uninitiated/not-so-expert adminstrator. If the distribution makes it
-> easy for that administrator to be able to cross-compile, than life is
-> easy.  But that is not generally the case though.
+> > We are talking about generating crosscompiled grub boot loader by an
+> > uninitiated/not-so-expert adminstrator.
+> It probably amounts to adding -mbig-endian to TARGET_* and using right
+> --target. Both of which can be automated in configure.ac rather than
+> maintaining yet another port.
 
-E-h-h ... could you be more specific? You need exactly the same tool
-set to compile 32 bit big-endian grub as to compile Linux kernel. So
-it follows that generally it is impossible to compile Linux kernel on
-distributions for ppc64le. Is it what you mean?
+Yes, if (a) and (b) line up.
 
->                                                   The administrator has
-> to scramble around to find the right cross-compilation setup installed
-> on her system to achieve the end result.
-> 
+RP
 
-I try to understand what exactly is required beyond what is needed to
-compile Linux kernel? I do not consider need to install a couple of
-RPMs as high burden.
-
-Here is what grub2 on SUSE needs:
-
-%ifarch x86_64 ppc64
-BuildRequires:  gcc-32bit
-BuildRequires:  glibc-32bit
-BuildRequires:  glibc-devel-32bit
-%else
-BuildRequires:  gcc
-BuildRequires:  glibc-devel
-%ifarch s390x
-BuildRequires:  glibc-static
-%endif
-%endif
-
-See https://build.opensuse.org/package/show/Base:System/grub2 for
-details. It simply forces -m32 -big-endian for powerpc. It also includes
-brute-force patche to work around libgcc issue that probably may be
-done differently, but otherwise it is amazingly small change.
 
