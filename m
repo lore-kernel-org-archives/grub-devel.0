@@ -1,65 +1,48 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1WWVde-0000Am-9Q
-	for mharc-grub-devel@gnu.org; Sat, 05 Apr 2014 14:48:22 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:60554)
+	id 1WWedv-0001V3-AT
+	for mharc-grub-devel@gnu.org; Sun, 06 Apr 2014 00:25:15 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:51498)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1WWVdY-0000AQ-1m
-	for grub-devel@gnu.org; Sat, 05 Apr 2014 14:48:21 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1WWedn-0001GX-8T
+	for grub-devel@gnu.org; Sun, 06 Apr 2014 00:25:13 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1WWVdS-0002gD-FA
-	for grub-devel@gnu.org; Sat, 05 Apr 2014 14:48:15 -0400
-Received: from mail-la0-x22a.google.com ([2a00:1450:4010:c03::22a]:44650)
+	(envelope-from <arvidjaar@gmail.com>) id 1WWedh-0004eA-3l
+	for grub-devel@gnu.org; Sun, 06 Apr 2014 00:25:07 -0400
+Received: from mail-la0-x22f.google.com ([2a00:1450:4010:c03::22f]:36425)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1WWVdS-0002g2-5w
-	for grub-devel@gnu.org; Sat, 05 Apr 2014 14:48:10 -0400
-Received: by mail-la0-f42.google.com with SMTP id ec20so3486832lab.15
-	for <grub-devel@gnu.org>; Sat, 05 Apr 2014 11:48:08 -0700 (PDT)
+	(envelope-from <arvidjaar@gmail.com>) id 1WWedg-0004e6-NQ
+	for grub-devel@gnu.org; Sun, 06 Apr 2014 00:25:01 -0400
+Received: by mail-la0-f47.google.com with SMTP id pn19so3697238lab.34
+	for <grub-devel@gnu.org>; Sat, 05 Apr 2014 21:24:59 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=date:from:to:subject:message-id:in-reply-to:references:mime-version
-	:content-type; bh=k/qc3iloBNE2B1Vh7LvEcdMfK6oxhx3teYX9nig0coU=;
-	b=lP52OayKx2vWuPnRb7f280DxrD5NaKZRpUDCYWy3lDo0/o/8jRYs0ioFY8FIbOlSAl
-	lXC0mRrtvC9ZnpY5NoNXK2i5UwrEjMy80icyrJ5eHe9iif8gkTC9kqNyIvELhOH0VmoV
-	HEH8ZtF41WSKSNUfRgCD0HJY0KcDXk5f8W+tSGb1voo0o8KmR2K37HMTnZyOf8EFricn
-	sIbVrvowLaL+RCjTqVGTYMl/BjoJBRPcVCoH0yu+mb4KbbMVeYF+4uflgNqgcnyCGAx5
-	rI5DMG91TgOykJETHpgGuifbvRphqkuTeDjZbR5ZiG03nuLbUQqzg8PQaL+UgPnbPqvq
-	ZTiA==
-X-Received: by 10.112.39.97 with SMTP id o1mr2379402lbk.38.1396723688139;
-	Sat, 05 Apr 2014 11:48:08 -0700 (PDT)
+	h=date:from:to:subject:message-id:mime-version:content-type
+	:content-transfer-encoding;
+	bh=4mI/QbPDg1WlDm2awZof6w84YskAy7SnzrFy/85dSZo=;
+	b=o4HluA2wCf8Ps4JJjk+QQpApAw+e8ClH7tmW4xO3iaRrANKM8ldgjeOm8sI6QU8jKy
+	TMwD4tpcahDT3AEQODGmlgMlUw2pB4ui5njmAAGUch3NSngEX+cCrXKRYms4IOUh73+n
+	Ax6lkhxj8ZNOKna11kcIzTlwfSeVI/BXMjI1BlC/+CvXJHwTlpjXTdNzGCdFjigGFVsX
+	e+WKq5p1WX36ecTvf+bebJqQB7Lxx2iSTZtfoIEWqUNoIvtXW1FSMsQUlBw2p34PoFvE
+	MKjlBB1nuuJ0KIjnZ+pEiQuphxqCVDhYGdCnQmEYh1SCUOZyLqXw3FulyKwVEINEA1kN
+	CWrQ==
+X-Received: by 10.152.19.7 with SMTP id a7mr15675721lae.16.1396758299708;
+	Sat, 05 Apr 2014 21:24:59 -0700 (PDT)
 Received: from opensuse.site (ppp37-190-15-130.pppoe.spdop.ru. [37.190.15.130])
-	by mx.google.com with ESMTPSA id qf1sm8237834lbc.8.2014.04.05.11.48.06
+	by mx.google.com with ESMTPSA id fa8sm8983724lbc.18.2014.04.05.21.24.58
 	for <grub-devel@gnu.org>
 	(version=SSLv3 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Sat, 05 Apr 2014 11:48:06 -0700 (PDT)
-Date: Sat, 5 Apr 2014 22:48:05 +0400
+	Sat, 05 Apr 2014 21:24:58 -0700 (PDT)
+Date: Sun, 6 Apr 2014 08:24:57 +0400
 From: Andrey Borzenkov <arvidjaar@gmail.com>
 To: grub-devel@gnu.org
-Subject: Re: [RFC PATCH 21/23] powerpc64 is not necessarily BigEndian
-	anymore! :)
-Message-ID: <20140405224805.3e1f086b@opensuse.site>
-In-Reply-To: <53404B84.4020509@gmail.com>
-References: <1393439482-20341-1-git-send-email-linuxram@us.ibm.com>
-	<1393439482-20341-22-git-send-email-linuxram@us.ibm.com>
-	<20140401214945.209b4894@opensuse.site>
-	<533B1FF2.9040503@gmail.com>
-	<20140403173336.GA16534@ram.oc3035372033.ibm.com>
-	<20140403215356.1b953172@opensuse.site>
-	<20140403183705.GK29218@ram.oc3035372033.ibm.com>
-	<20140403230329.06d61900@opensuse.site>
-	<20140403192657.GM29218@ram.oc3035372033.ibm.com>
-	<20140403235446.2c69a649@opensuse.site>
-	<533E5320.9070100@gmail.com>
-	<20140404210837.6d9d2b1b@opensuse.site>
-	<5340251A.2010309@gmail.com>
-	<20140405204916.38894747@opensuse.site>
-	<53404B84.4020509@gmail.com>
+Subject: Unable to run grub-mkrescue powerpc ISO in QEMU
+Message-ID: <20140406082457.5c46f78c@opensuse.site>
 X-Mailer: Claws Mail 3.9.2 (GTK+ 2.24.22; x86_64-suse-linux-gnu)
 Mime-Version: 1.0
-Content-Type: multipart/signed; micalg=PGP-SHA1;
-	boundary="Sig_/sk9Fq=D143=fucG1QALlbsF";
-	protocol="application/pgp-signature"
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4010:c03::22a
+X-Received-From: 2a00:1450:4010:c03::22f
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -72,89 +55,122 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 05 Apr 2014 18:48:21 -0000
+X-List-Received-Date: Sun, 06 Apr 2014 04:25:13 -0000
 
---Sig_/sk9Fq=D143=fucG1QALlbsF
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Using "qemu-system-ppc -cdrom /tmp/grub2-ppc.iso -boot d
+-nographic" (-nographic just to capture output) I get
 
-=D0=92 Sat, 05 Apr 2014 20:29:24 +0200
-Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com> =D0=BF=D0=B8=
-=D1=88=D0=B5=D1=82:
+>> =============================================================
+>> OpenBIOS 1.1 [Jul 30 2013 21:44]
+>> Configuration device id QEMU version 1 machine id 2
+>> CPUs: 1
+>> Memory: 128M
+>> UUID: 00000000-0000-0000-0000-000000000000
+>> CPU type PowerPC,750
+Welcome to OpenBIOS v1.1 built on Jul 30 2013 21:44
+Trying cd:,\\:tbxi...
+call-method color!: exception -21 
+call-method color!: exception -21 
+call-method color!: exception -21 
+call-method color!: exception -21 
+call-method color!: exception -21 
+call-method color!: exception -21 
+call-method color!: exception -21 
+call-method color!: exception -21 
+Welcome to GRUB!
 
-> On 05.04.2014 18:49, Andrey Borzenkov wrote:
-> > =D0=92 Sat, 05 Apr 2014 17:45:30 +0200
-> > Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com> =D0=BF=
-=D0=B8=D1=88=D0=B5=D1=82:
-> >=20
-> >> A problem is that restgpr and [al]sh[lr]di3 weren't used by any
-> >> platform.
-> >=20
-> > What do you mean? They are used, but resolved from -lgcc for all
-> > current platforms. Where it breaks is ppc64le where libgcc for BE does
-> > not normally exist. And without -lgcc we get
-> >=20
-> > [  152s] kern/powerpc/kernel_exec-dl.o: In function `grub_arch_dl_reloc=
-ate_symbols':
-> > [  152s] /home/abuild/rpmbuild/BUILD/grub-2.02~beta2/build/grub-core/..=
-/../grub-core/kern/powerpc/dl.c:167: undefined reference to `_restgpr_21_x'
-> > [  152s] disk/ieee1275/kernel_exec-ofdisk.o: In function `grub_ofdisk_c=
-lose':
-> > [  152s] /home/abuild/rpmbuild/BUILD/grub-2.02~beta2/build/grub-core/..=
-/../grub-core/disk/ieee1275/ofdisk.c:448: undefined reference to `_restgpr_=
-29_x'
-> > ...
-> >=20
-> >=20
-> Not on my system. I use GCC 4.7.2. What version do you get this with?
-
-GCC 4.8
-
-> >>           Some other gcc versions probably use them. I'll need to figu=
-re
-> >> out on which platforms.
-> >=20
-> > Just set TARGET_LDFLAGS_STATIC_LIBGCC=3D and TARGET_LIBGCC=3D and try to
-> > compile. If you intend to replace libgcc by internal implementation,
-> > those flags are not needed anyway.
-> >=20
-> >> restgpr is definitely ppc-only.
-> >> [al]sh[lr]di3 I think was for arm.
-> >>>
-> >>>> For ppc only ucmpdi2 was needed actually.
-> >>>
-> >>>
-> >>>
-> >>> _______________________________________________
-> >>> Grub-devel mailing list
-> >>> Grub-devel@gnu.org
-> >>> https://lists.gnu.org/mailman/listinfo/grub-devel
-> >>>
-> >>
-> >>
-> >=20
-> >=20
-> >=20
-> > _______________________________________________
-> > Grub-devel mailing list
-> > Grub-devel@gnu.org
-> > https://lists.gnu.org/mailman/listinfo/grub-devel
-> >=20
->=20
->=20
+call-method block-size: exception -21 
+call-method block-size: exception -21 
+call-method block-size: exception -21 
+call-method block-size: exception -21 
+call-method block-size: exception -21 
+call-method block-size: exception -21 
+call-method block-size: exception -21 
+call-method block-size: exception -21 
+call-method block-size: exception -21 
+call-method block-size: exception -21 
+call-method block-size: exception -21 
 
 
---Sig_/sk9Fq=D143=fucG1QALlbsF
-Content-Type: application/pgp-signature; name=signature.asc
-Content-Disposition: attachment; filename=signature.asc
+Using "qemu-system-ppc64 -M pseries -no-reboot
+-cdrom /tmp/grub2-ppc.iso -boot d -serial file:/dev/stdout -serial
+null" it goes as far as booting from CD, displays Welcome to GRUB and
+crashes:
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v2.0.22 (GNU/Linux)
+>> =============================================================
+>> OpenBIOS 1.1 [Jul 30 2013 21:44]
+>> Configuration device id QEMU version 1 machine id 2
+>> CPUs: 1
+>> Memory: 128M
+>> UUID: 00000000-0000-0000-0000-000000000000
+>> CPU type PowerPC,750
+bor@opensuse:~/src/linux> qemu-system-ppc64 -M pseries -no-reboot -cdrom /tmp/grub2-ppc.iso -boot d -serial file:/dev/stdout -serial null 
+Warning: default mac address being used, creating potential for address conflict
+Warning: Disabling some instructions which are not emulated by TCG (0x0, 0x6)
 
-iEYEARECAAYFAlNAT+UACgkQR6LMutpd94xm/gCgiI8k0SO5hjBRsPDTTKNO+eSK
-gwcAoJfjxryoOA6KR4WKYyVVS8iewE+p
-=lQW7
------END PGP SIGNATURE-----
 
---Sig_/sk9Fq=D143=fucG1QALlbsF--
+SLOF **********************************************************************
+QEMU Starting
+ Build Date = Apr 30 2013 14:04:00
+ FW Version = git-8cfdfc43f4c4c8c8
+ Press "s" to enter Open Firmware.
+
+Populating /vdevice methods
+Populating /vdevice/vty@71000000
+Populating /vdevice/vty@71000001
+Populating /vdevice/nvram@71000002
+
+NVRAM: size=65536, fetch=200E, store=200F
+Populating /vdevice/l-lan@71000003
+Populating /vdevice/v-scsi@71000004
+VSCSI: Initializing
+VSCSI: Looking for devices
+  8200000000000000 CD-ROM   : "QEMU     QEMU CD-ROM      1.6."
+Populating /pci@800000020000000
+ Adapters on 0800000020000000
+                     00 0000 (D) : 1234 1111    qemu vga
+                     00 0800 (D) : 106b 003f    serial bus [ usb-ohci ]
+No NVRAM common partition, re-initializing...
+Installing QEMU fb
+ Scan USB... 
+  USB Keyboard
+  USB Mouse
+No console specified using screen & keyboard
+     
+
+
+  Welcome to Open Firmware
+
+  Copyright (c) 2004, 2011 IBM Corporation All rights reserved.
+  This program and the accompanying materials are made available
+  under the terms of the BSD License available at
+  http://www.opensource.org/licenses/bsd-license.php
+
+
+Trying to load:  from: cdrom ...   Successfully loaded
+ 
+
+( 700 ) Program Exception [ 0 ]
+
+
+    R0 .. R7           R8 .. R15         R16 .. R23         R24 .. R31
+00000000000000b0   0000000000000000   0000000000000000   0000000000000000   
+0000000005d32d50   0000000000000000   0000000000000000   0000000000000000   
+0000000000000000   0000000000000001   0000000000000000   0000000000000000   
+00000000001f4d30   0000000005d32f10   0000000000000000   00000000ffffffff   
+00000000001f4da0   0000000040022028   00000000001f4da0   0000000000000000   
+0000000000000000   0000000000000000   0000000000000000   0000000000000000   
+0000000000000000   0000000000000000   0000000000000000   00000000001f4d30   
+000000000020f8f0   0000000000000000   0000000000000001   000000000020f8f0   
+
+    CR / XER           LR / CTR          SRR0 / SRR1        DAR / DSISR
+        80022028   000000000016a5c8   0000000000169cd0   0000000000000000   
+0000000020000000   0000000000204230   0000000000082000           00000000   
+
+
+2 > 
+
+bor@opensuse:~/src/linux> qemu-system-ppc --version
+QEMU emulator version 1.6.2, Copyright (c) 2003-2008 Fabrice Bellard
+bor@opensuse:~/src/linux> 
 
