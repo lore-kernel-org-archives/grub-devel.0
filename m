@@ -1,44 +1,36 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1WXL9b-0000lS-9K
-	for mharc-grub-devel@gnu.org; Mon, 07 Apr 2014 21:48:47 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:55033)
+	id 1WXRnx-000836-1U
+	for mharc-grub-devel@gnu.org; Tue, 08 Apr 2014 04:54:53 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:39704)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <sevenbitstech@gmail.com>) id 1WXL9X-0000kI-Ii
-	for grub-devel@gnu.org; Mon, 07 Apr 2014 21:48:44 -0400
+	(envelope-from <blusseau@zetam.org>) id 1WXRnp-0007um-Kr
+	for grub-devel@gnu.org; Tue, 08 Apr 2014 04:54:50 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <sevenbitstech@gmail.com>) id 1WXL9W-00064F-78
-	for grub-devel@gnu.org; Mon, 07 Apr 2014 21:48:43 -0400
-Received: from mail-ob0-x22d.google.com ([2607:f8b0:4003:c01::22d]:35558)
+	(envelope-from <blusseau@zetam.org>) id 1WXRnk-0007BO-Rk
+	for grub-devel@gnu.org; Tue, 08 Apr 2014 04:54:45 -0400
+Received: from smtp4-g21.free.fr ([2a01:e0c:1:1599::13]:43922)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <sevenbitstech@gmail.com>) id 1WXL9V-000649-Vs
-	for grub-devel@gnu.org; Mon, 07 Apr 2014 21:48:42 -0400
-Received: by mail-ob0-f173.google.com with SMTP id gq1so294436obb.32
-	for <grub-devel@gnu.org>; Mon, 07 Apr 2014 18:48:41 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type; bh=6MbBhaLnXjklOfD3psfu+/5tYBk6GJBtBDKVYt2yBUk=;
-	b=sSenm81K7R2oDqNhVvtRbzr8FRa1Gh1Uzuby7ubxqFpxo2kgLnw5nPoUpX1o5Yq2bk
-	GFpfbqWu9RFx2VZ3uPUQZUFITMRltVXJNY9kwBrGiajJd5s0l0YmBuDD2jqyMbhvHtw8
-	wE8BE/tiDqxz08BLihKAhaYjdFGy+ZIihGJyXQ1SFh6ym0K24tU3vGQ87oq/J5EbTt1m
-	PS0GpDUdkHcaTiiSaW40/8Ks5wcc8e8gmzZh5s2pGVpzNnbyGoIxH8Dg1fDNSD2Ycyod
-	7iwoBL0R1E4P0c6VxyBoOLJFjL6+PDp0WQnKFdLQBgfX5MAofhV2g23ti9Bgq+Nwq3ZR
-	/UtQ==
-MIME-Version: 1.0
-X-Received: by 10.60.83.234 with SMTP id t10mr788440oey.4.1396921721267; Mon,
-	07 Apr 2014 18:48:41 -0700 (PDT)
-Received: by 10.182.161.116 with HTTP; Mon, 7 Apr 2014 18:48:41 -0700 (PDT)
-In-Reply-To: <11377501.1396921404826.JavaMail.root@mswamui-thinleaf.atl.sa.earthlink.net>
-References: <11377501.1396921404826.JavaMail.root@mswamui-thinleaf.atl.sa.earthlink.net>
-Date: Mon, 7 Apr 2014 21:48:41 -0400
-Message-ID: <CAKCeAn89whnBavfwL+Te4_xk3wCrWoU_4JY5MVKgRNEb3dnLQA@mail.gmail.com>
-Subject: Re: XP, 8.1 and UEFI with grub2?
-From: SevenBits <sevenbitstech@gmail.com>
-To: "coifed48641@mypacks.net" <coifed48641@mypacks.net>, 
-	The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary=089e0116019cf9ab0204f67e2e70
+	(envelope-from <blusseau@zetam.org>) id 1WXRnk-0007Ag-7G
+	for grub-devel@gnu.org; Tue, 08 Apr 2014 04:54:40 -0400
+Received: from [10.43.218.49] (unknown [78.250.3.185])
+	by smtp4-g21.free.fr (Postfix) with ESMTPS id 05FDE4C8173
+	for <grub-devel@gnu.org>; Tue,  8 Apr 2014 10:54:33 +0200 (CEST)
+From: Yves Blusseau <blusseau@zetam.org>
+Content-Type: multipart/signed;
+	boundary="Apple-Mail=_3C4D56B7-664A-480C-B4D5-F0F60793749D";
+	protocol="application/pkcs7-signature"; micalg=sha1
+Message-Id: <8A285E3D-F116-4C77-8075-AC00FBC6C338@zetam.org>
+Mime-Version: 1.0 (Mac OS X Mail 7.2 \(1874\))
+Subject: Re: Patch to compile grub2 with Apple compiler
+Date: Tue, 8 Apr 2014 10:54:26 +0200
+References: <6B5724B7-1255-40AA-8CA7-FF60CA96AB57@zetam.org>
+	<534301C7.9060306@gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+In-Reply-To: <534301C7.9060306@gmail.com>
+X-Mailer: Apple Mail (2.1874)
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2607:f8b0:4003:c01::22d
+X-Received-From: 2a01:e0c:1:1599::13
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -51,131 +43,119 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 08 Apr 2014 01:48:44 -0000
-
---089e0116019cf9ab0204f67e2e70
-Content-Type: text/plain; charset=UTF-8
-
-On Monday, April 7, 2014, <coifed48641@mypacks.net> wrote:
-
-> Grub Gurus
->
-> Perhaps this is good timing for this
-> question.  I hope I am asking it in the right place.  I have been
-> using Ubuntu and XP multiboot for quite some time and using Ubuntu
-> more and XP less.  With support for XP expiring April 8 I would like
-> to stop using it while connected to the internet.  My goal is to
-> multiboot XP, Ubuntu and 8.1 on the same 64 bit new machine.
->
->
->
-> My question is if XP requires legacy
-> BIOS and it is available (?) but 8.1 requires UEFI (?) does this
-> prevent grub2 from accessing the three OSs from a single menu.  Can
-> Grub2 switch between legacy BIOS and UEFI or does this require a
-> process like changing BIOS settings?
+X-List-Received-Date: Tue, 08 Apr 2014 08:54:50 -0000
 
 
-This is determined by your firmware, and not by GRUB. In general, no, this
-isn't possible. On some firmware, you can switch between BIOS and UEFI, but
-this is done by a setting in the options menu and requires a reboot
-typically.
-
-Also, UEFI is required on all *new* PCs running Win 8. It is not a general
-requirement.
-
-
-> The (?)s above mean I do not
-> know if those assumptions are correct.  I suspect Ubuntu is
-> compatible with both and the only problem is between XP and 8.1.
-
-
-Most hardware that can run XP probably can't run Windows 8.1 AFAIK.
-
-
-> I
-> have collected multiboot info from MS on XP and 7 but if I need to
-> purchase new hardware why install a new OS that is already obsolete.
->
-> Any pointers to how the UEFI/legacy
-> works,  hardware compatibility requirements for this to be possible,
-> or related issues would be much appreciated.
->
-> Thanks in advance,  I always enjoy
-> reading the messages in this list.
->
-> Randy
->
-> _______________________________________________
-> Help-grub mailing list
-> Help-grub@gnu.org <javascript:;>
-> https://lists.gnu.org/mailman/listinfo/help-grub
->
-
---089e0116019cf9ab0204f67e2e70
-Content-Type: text/html; charset=UTF-8
+--Apple-Mail=_3C4D56B7-664A-480C-B4D5-F0F60793749D
 Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain;
+	charset=utf-8
 
-On Monday, April 7, 2014,  &lt;<a href=3D"mailto:coifed48641@mypacks.net">c=
-oifed48641@mypacks.net</a>&gt; wrote:<br><blockquote class=3D"gmail_quote" =
-style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">Gru=
-b Gurus<br>
+Hi Vladimir,
 
-<br>
-Perhaps this is good timing for this<br>
-question. =C2=A0I hope I am asking it in the right place. =C2=A0I have been=
-<br>
-using Ubuntu and XP multiboot for quite some time and using Ubuntu<br>
-more and XP less. =C2=A0With support for XP expiring April 8 I would like<b=
-r>
-to stop using it while connected to the internet. =C2=A0My goal is to<br>
-multiboot XP, Ubuntu and 8.1 on the same 64 bit new machine.<br>
-<br>
-<br>
-<br>
-My question is if XP requires legacy<br>
-BIOS and it is available (?) but 8.1 requires UEFI (?) does this<br>
-prevent grub2 from accessing the three OSs from a single menu. =C2=A0Can<br=
->
-Grub2 switch between legacy BIOS and UEFI or does this require a<br>
-process like changing BIOS settings?</blockquote><blockquote class=3D"gmail=
-_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:=
-1ex"></blockquote><div><br></div><div>This is determined by your firmware, =
-and not by GRUB. In general, no, this isn&#39;t possible. On some firmware,=
- you can switch between BIOS and UEFI, but this is done by a setting in the=
- options menu and requires a reboot typically.</div>
-<div><br></div><div>Also, UEFI is required on all *new* PCs running Win 8. =
-It is not a general requirement.</div><div>=C2=A0</div><blockquote class=3D=
-"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding=
--left:1ex">
-The (?)s above mean I do not<br>
-know if those assumptions are correct. =C2=A0I suspect Ubuntu is<br>
-compatible with both and the only problem is between XP and 8.1.</blockquot=
-e><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:=
-1px #ccc solid;padding-left:1ex"></blockquote><div><br></div><div>Most hard=
-ware that can run XP probably can&#39;t run Windows 8.1 AFAIK.</div>
-<div>=C2=A0</div><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8=
-ex;border-left:1px #ccc solid;padding-left:1ex">I<br>
-have collected multiboot info from MS on XP and 7 but if I need to<br>
-purchase new hardware why install a new OS that is already obsolete.<br>
-<br>
-Any pointers to how the UEFI/legacy<br>
-works, =C2=A0hardware compatibility requirements for this to be possible,<b=
-r>
-or related issues would be much appreciated.<br>
-<br>
-Thanks in advance, =C2=A0I always enjoy<br>
-reading the messages in this list.<br>
-<br>
-Randy<br>
-<br>
-_______________________________________________<br>
-Help-grub mailing list<br>
-<a href=3D"javascript:;" onclick=3D"_e(event, &#39;cvml&#39;, &#39;Help-gru=
-b@gnu.org&#39;)">Help-grub@gnu.org</a><br>
-<a href=3D"https://lists.gnu.org/mailman/listinfo/help-grub" target=3D"_bla=
-nk">https://lists.gnu.org/mailman/listinfo/help-grub</a><br>
-</blockquote>
+this patch is needed because the declaration of __bzero must made also =
+for non util AND util compilation: __bzero is used in compilation of =
+grub-core/kern/misc.c (line 546).
 
---089e0116019cf9ab0204f67e2e70--
+Without this patch we have this error: http://pastebin.com/aiPGcte0=20
+So the declaration must be made even if GRUB_UTIL is defined.
+
+Regards,
+Yves
+
+Le 7 avr. 2014 =C3=A0 21:51, Vladimir '=CF=86-coder/phcoder' Serbinenko =
+<phcoder@gmail.com> a =C3=A9crit :
+
+> On 07.04.2014 13:21, Yves Blusseau wrote:
+>> Hi,
+>>=20
+>> this is a patch to allow compilation of grub2 with Apple Compiler
+>>=20
+>>=20
+> Why do you need this patch? __bzero shouldn't need any special =
+tratement
+> in GRUB_UTIL case.
+>>=20
+>>=20
+>>=20
+>> Regards,
+>> Yves Blusseau
+>>=20
+>>=20
+>>=20
+>> _______________________________________________
+>> Grub-devel mailing list
+>> Grub-devel@gnu.org
+>> https://lists.gnu.org/mailman/listinfo/grub-devel
+>>=20
+>=20
+>=20
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+
+
+--Apple-Mail=_3C4D56B7-664A-480C-B4D5-F0F60793749D
+Content-Disposition: attachment;
+	filename=smime.p7s
+Content-Type: application/pkcs7-signature;
+	name=smime.p7s
+Content-Transfer-Encoding: base64
+
+MIAGCSqGSIb3DQEHAqCAMIACAQExCzAJBgUrDgMCGgUAMIAGCSqGSIb3DQEHAQAAoIIHsDCCA70w
+ggKloAMCAQICAQEwCwYJKoZIhvcNAQELMIGRMRwwGgYDVQQDDBNBQyBkZSBZdmVzIEJsdXNzZWF1
+MRYwFAYDVQQKDA1ZdmVzIEJsdXNzZWF1MRgwFgYDVQQIDA9BbHBlcyBNYXJpdGltZXMxCzAJBgNV
+BAYTAkZSMQ8wDQYDVQQHDAZHcmFzc2UxITAfBgkqhkiG9w0BCQEWEmJsdXNzZWF1QHpldGFtLm9y
+ZzAeFw0xMjA0MTQxNzAwNDdaFw0zMjA0MDkxNzAwNDdaMIGRMRwwGgYDVQQDDBNBQyBkZSBZdmVz
+IEJsdXNzZWF1MRYwFAYDVQQKDA1ZdmVzIEJsdXNzZWF1MRgwFgYDVQQIDA9BbHBlcyBNYXJpdGlt
+ZXMxCzAJBgNVBAYTAkZSMQ8wDQYDVQQHDAZHcmFzc2UxITAfBgkqhkiG9w0BCQEWEmJsdXNzZWF1
+QHpldGFtLm9yZzCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAM5OHsuHJcXOtVZ6s0ox
+kducZVTZWJswu0hPujHv8zDIX6vPo/+TIN2UR7MYyfjD0a1qIennHkc7NxPYyOq/dlYoetrMl0KY
+WIbmuUwla2fLWrAGe03g19HdMkQ0xt3NRWNexJQjWpvfW/tfKbToiCv0Kfv8Uf7yilf1gq6xALO6
+JRrSz4K0end9q4hcJXxhl9VG6+BOpVUQL2h3NZMjFzlxtPYtE1DCtvyPp+/axV/WBu89qeiFag0A
+9/BTsTtTtozujNqLQj8cZ01ISUwD8u0yalfJrIPhbYmgHplyb/elxPXydNwcfVH9SnZPGgvZ9xjO
+9jtTKEeQ1GowM36GLg0CAwEAAaMgMB4wDwYDVR0TAQH/BAUwAwEB/zALBgNVHQ8EBAMCAcYwDQYJ
+KoZIhvcNAQELBQADggEBACHv2TFb0kHhLdkh5yDddzWgVupvM+xwDgNFFvBkwbgBK143BnPNsfp2
+Vm+ydgwJAkMLsvVUvrbdlbvvRIqmbTCS5SHCk5k20C0ZjWWKBTsBasvl5NuUxXleehBG1b68Lre9
+xgQRFWoccVGyMLAeDWeIi35vur1pe/nHySsyX1+XWf3ymEEPcsKKJsrqYaSbNciwTkqGstGsqryx
+goOM5kFY+AvHHYREm9LCZTXdbiAARJXyoavbtNlrQk9FlhYXn/wO5hljt2OiZi+YmE/bWeNJCejk
+Kper0dKFYDOHm5kjXVwkJy8FBSwrAkdHQMq+tJZydny42MWK9ih3x/4VPEowggPrMIIDVKADAgEC
+AgEAMA0GCSqGSIb3DQEBBAUAMIGwMQswCQYDVQQGEwJGUjEPMA0GA1UECBMGRnJhbmNlMQ0wCwYD
+VQQHEwRDQUVOMRswGQYDVQQKFBJVbml2ZXJzaXTpIGRlIENBRU4xKTAnBgNVBAsTIFVGUiBkZXMg
+U2NpZW5jZXMgUGhhcm1hY2V1dGlxdWVzMRYwFAYDVQQDEw1ZdmVzIEJMVVNTRUFVMSEwHwYJKoZI
+hvcNAQkBFhJibHVzc2VhdUB6ZXRhbS5vcmcwHhcNMTAwODI2MTEwMjI1WhcNMzAwODIxMTEwMjI1
+WjCBsDELMAkGA1UEBhMCRlIxDzANBgNVBAgTBkZyYW5jZTENMAsGA1UEBxMEQ0FFTjEbMBkGA1UE
+ChQSVW5pdmVyc2l06SBkZSBDQUVOMSkwJwYDVQQLEyBVRlIgZGVzIFNjaWVuY2VzIFBoYXJtYWNl
+dXRpcXVlczEWMBQGA1UEAxMNWXZlcyBCTFVTU0VBVTEhMB8GCSqGSIb3DQEJARYSYmx1c3NlYXVA
+emV0YW0ub3JnMIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCpluwCs2IzMHxenQb0eKp+WNDc
+JdsUtLvC+RApI+Aj8TrjaV8VsWTh8oPNpGwYQ3gCevAmUsUjBjM33whmJ52yDObG0B18+Ok5wzAd
+lo1B1nwV+eNWSxEF9QIlhQ+Js3eJEXItL/9feKVq+oy5ecMmYcRZSQEhfBtrMei85fGwcwIDAQAB
+o4IBETCCAQ0wHQYDVR0OBBYEFCbWu4Kdfow9aWoJCK1gOctzbHEbMIHdBgNVHSMEgdUwgdKAFCbW
+u4Kdfow9aWoJCK1gOctzbHEboYG2pIGzMIGwMQswCQYDVQQGEwJGUjEPMA0GA1UECBMGRnJhbmNl
+MQ0wCwYDVQQHEwRDQUVOMRswGQYDVQQKFBJVbml2ZXJzaXTpIGRlIENBRU4xKTAnBgNVBAsTIFVG
+UiBkZXMgU2NpZW5jZXMgUGhhcm1hY2V1dGlxdWVzMRYwFAYDVQQDEw1ZdmVzIEJMVVNTRUFVMSEw
+HwYJKoZIhvcNAQkBFhJibHVzc2VhdUB6ZXRhbS5vcmeCAQAwDAYDVR0TBAUwAwEB/zANBgkqhkiG
+9w0BAQQFAAOBgQBqJNxrClw5+hu2AB6DfscLXy+y9hHdrg+6GNd/6vt/ngKMdQxbUJa+UQpkiRdK
+JBpjOCRkNNaPuyglxsESDFXQ7DdTs6i9+z+fzEewLbtskoEOCBqxyP2JwV8tkdwvlSnqy7hz7l2C
+w6bsJB6ffJ8bY7+u1nniGRHiGvJCiRmKNTGCA7YwggOyAgEBMIGXMIGRMRwwGgYDVQQDDBNBQyBk
+ZSBZdmVzIEJsdXNzZWF1MRYwFAYDVQQKDA1ZdmVzIEJsdXNzZWF1MRgwFgYDVQQIDA9BbHBlcyBN
+YXJpdGltZXMxCzAJBgNVBAYTAkZSMQ8wDQYDVQQHDAZHcmFzc2UxITAfBgkqhkiG9w0BCQEWEmJs
+dXNzZWF1QHpldGFtLm9yZwIBATAJBgUrDgMCGgUAoIIB8zAYBgkqhkiG9w0BCQMxCwYJKoZIhvcN
+AQcBMBwGCSqGSIb3DQEJBTEPFw0xNDA0MDgwODU0MjdaMCMGCSqGSIb3DQEJBDEWBBQSXbdIQut6
+IvrMf3iER10bPbifuDCBxwYJKwYBBAGCNxAEMYG5MIG2MIGwMQswCQYDVQQGEwJGUjEPMA0GA1UE
+CBMGRnJhbmNlMQ0wCwYDVQQHEwRDQUVOMRswGQYDVQQKFBJVbml2ZXJzaXTpIGRlIENBRU4xKTAn
+BgNVBAsTIFVGUiBkZXMgU2NpZW5jZXMgUGhhcm1hY2V1dGlxdWVzMRYwFAYDVQQDEw1ZdmVzIEJM
+VVNTRUFVMSEwHwYJKoZIhvcNAQkBFhJibHVzc2VhdUB6ZXRhbS5vcmcCAQAwgckGCyqGSIb3DQEJ
+EAILMYG5oIG2MIGwMQswCQYDVQQGEwJGUjEPMA0GA1UECBMGRnJhbmNlMQ0wCwYDVQQHEwRDQUVO
+MRswGQYDVQQKFBJVbml2ZXJzaXTpIGRlIENBRU4xKTAnBgNVBAsTIFVGUiBkZXMgU2NpZW5jZXMg
+UGhhcm1hY2V1dGlxdWVzMRYwFAYDVQQDEw1ZdmVzIEJMVVNTRUFVMSEwHwYJKoZIhvcNAQkBFhJi
+bHVzc2VhdUB6ZXRhbS5vcmcCAQAwDQYJKoZIhvcNAQEBBQAEggEAZPhJxdKxqspWawujmWCXOQgT
+z1ldpp1HzFME78xaTNtw46GYUsp2fJwB92s6uckW3+gLeJnQHIN/eRmYTDNcpXLiZdP3EnEaKC7G
+1vGD6n3MXCekD1PNC23AiHC+W0LG3ivmwRoBZLa5xXT/C/GCoGfoe9iYA6YfORWbzuVkx5AGqbnK
+PDXV6E26mI7JyAq+SfJ+qTZhrXOPlYyJ/fITBMOTd24iiDfCXQShYP+q9dd5FCf35DXDGYJc5CMJ
+NyiVRDaoc2eBj6ZuSIL10Z3PVReWEOBCpjBxE9WFRvQ/sjTuYZltxi8wEYcsUwawI/QJIYsb3s+3
+ktaMMV3joMPz1wAAAAAAAA==
+
+--Apple-Mail=_3C4D56B7-664A-480C-B4D5-F0F60793749D--
 
