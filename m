@@ -1,28 +1,28 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1WYtny-0001Pp-FY
-	for mharc-grub-devel@gnu.org; Sat, 12 Apr 2014 05:00:54 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:54319)
+	id 1WYw6m-0002Ir-68
+	for mharc-grub-devel@gnu.org; Sat, 12 Apr 2014 07:28:28 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:44967)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <blusseau@zetam.org>) id 1WYtnn-0000xb-Ri
-	for grub-devel@gnu.org; Sat, 12 Apr 2014 05:00:52 -0400
+	(envelope-from <blusseau@zetam.org>) id 1WYw6b-0002Ie-V6
+	for grub-devel@gnu.org; Sat, 12 Apr 2014 07:28:26 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <blusseau@zetam.org>) id 1WYtne-0006Fh-QD
-	for grub-devel@gnu.org; Sat, 12 Apr 2014 05:00:43 -0400
-Received: from smtp4-g21.free.fr ([2a01:e0c:1:1599::13]:51666)
+	(envelope-from <blusseau@zetam.org>) id 1WYw6S-0004ha-Ns
+	for grub-devel@gnu.org; Sat, 12 Apr 2014 07:28:17 -0400
+Received: from smtp4-g21.free.fr ([2a01:e0c:1:1599::13]:56769)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <blusseau@zetam.org>) id 1WYtnd-0006FM-OO
-	for grub-devel@gnu.org; Sat, 12 Apr 2014 05:00:34 -0400
+	(envelope-from <blusseau@zetam.org>) id 1WYw6S-0004g2-0H
+	for grub-devel@gnu.org; Sat, 12 Apr 2014 07:28:08 -0400
 Received: from mac-de-yves.private.network (unknown [88.175.100.234])
-	by smtp4-g21.free.fr (Postfix) with ESMTP id 4FD264C80DB
-	for <grub-devel@gnu.org>; Sat, 12 Apr 2014 11:00:25 +0200 (CEST)
+	by smtp4-g21.free.fr (Postfix) with ESMTP id B3F9A4C8037
+	for <grub-devel@gnu.org>; Sat, 12 Apr 2014 13:28:01 +0200 (CEST)
 From: Yves Blusseau <blusseau@zetam.org>
 Content-Type: multipart/signed;
-	boundary="Apple-Mail=_8C56F80E-4377-413F-A5AA-F70189D1ADAC";
+	boundary="Apple-Mail=_97427767-DE03-47A7-9001-9E3F7A8F5BDF";
 	protocol="application/pkcs7-signature"; micalg=sha1
-Message-Id: <E98A2B31-9A26-4F10-B939-671C508FACA9@zetam.org>
+Message-Id: <4B88F6F1-7508-493F-AEFF-38E80FE8100D@zetam.org>
 Mime-Version: 1.0 (Mac OS X Mail 6.6 \(1510\))
 Subject: Re: Patch to compile grub2 with Apple compiler
-Date: Sat, 12 Apr 2014 11:00:22 +0200
+Date: Sat, 12 Apr 2014 13:27:57 +0200
 References: <6B5724B7-1255-40AA-8CA7-FF60CA96AB57@zetam.org>	<534301C7.9060306@gmail.com>	<8A285E3D-F116-4C77-8075-AC00FBC6C338@zetam.org>	<CAEaD8JNS6W=UukDNSVzT5V7vXRfQG39vJRj=9QK6aaZrx2Rf1A@mail.gmail.com>
 	<FFF7D58D-DC50-4427-B47A-DE469974C3C2@zetam.org>
 	<53470B1D.5090908@gmail.com>
@@ -44,35 +44,21 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 12 Apr 2014 09:00:52 -0000
+X-List-Received-Date: Sat, 12 Apr 2014 11:28:27 -0000
 
 
---Apple-Mail=_8C56F80E-4377-413F-A5AA-F70189D1ADAC
+--Apple-Mail=_97427767-DE03-47A7-9001-9E3F7A8F5BDF
 Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain;
-	charset=utf-8
+	charset=windows-1252
 
-
-Le 10 avr. 2014 =C3=A0 23:20, Vladimir '=CF=86-coder/phcoder' Serbinenko =
-<phcoder@gmail.com> a =C3=A9crit :
-
-> On 09.04.2014 13:11, Yves Blusseau wrote:
->> Is this patch ok ?
->> Is yes can i commit it ?
->>=20
-> Did you test it?
-Yes i test it. Compile grub (EFI) on OSX 10.8.5 (Mountain Lion) with =
-Xcode 5.1 and it's working.
-I have needed to copy the boot.efi file manually. I will try to make a =
-patch to correct the problem.
-Also i need to test the "bios" version of grub.
-
-So you can commit the patch.
+The "i386-pc" version built from OSX doesn't work.
+It will only display Grub Loading=85
 
 Regards,
 Yves=
 
---Apple-Mail=_8C56F80E-4377-413F-A5AA-F70189D1ADAC
+--Apple-Mail=_97427767-DE03-47A7-9001-9E3F7A8F5BDF
 Content-Disposition: attachment;
 	filename=smime.p7s
 Content-Type: application/pkcs7-signature;
@@ -100,18 +86,18 @@ AYNyKVDohoUoDuMdyruT94eb+aDqM2CKGu+HSsdPQuG5VfnWG8djfmQ5xedmR3jhweurwYOJ2AL5
 CgwNWXZlcyBCbHVzc2VhdTEYMBYGA1UECAwPQWxwZXMgTWFyaXRpbWVzMQswCQYDVQQGEwJGUjEP
 MA0GA1UEBwwGR3Jhc3NlMSEwHwYJKoZIhvcNAQkBFhJibHVzc2VhdUB6ZXRhbS5vcmcCAQIwCQYF
 Kw4DAhoFAKCCAbUwGAYJKoZIhvcNAQkDMQsGCSqGSIb3DQEHATAcBgkqhkiG9w0BCQUxDxcNMTQw
-NDEyMDkwMDI0WjAjBgkqhkiG9w0BCQQxFgQU1qEj+6JyHLOs00RZnbaYpxxBn8owgagGCSsGAQQB
+NDEyMTEyODAwWjAjBgkqhkiG9w0BCQQxFgQUqta/dYN+tPH7hx4cZn/p3gdpsiUwgagGCSsGAQQB
 gjcQBDGBmjCBlzCBkTEcMBoGA1UEAwwTQUMgZGUgWXZlcyBCbHVzc2VhdTEWMBQGA1UECgwNWXZl
 cyBCbHVzc2VhdTEYMBYGA1UECAwPQWxwZXMgTWFyaXRpbWVzMQswCQYDVQQGEwJGUjEPMA0GA1UE
 BwwGR3Jhc3NlMSEwHwYJKoZIhvcNAQkBFhJibHVzc2VhdUB6ZXRhbS5vcmcCAQIwgaoGCyqGSIb3
 DQEJEAILMYGaoIGXMIGRMRwwGgYDVQQDDBNBQyBkZSBZdmVzIEJsdXNzZWF1MRYwFAYDVQQKDA1Z
 dmVzIEJsdXNzZWF1MRgwFgYDVQQIDA9BbHBlcyBNYXJpdGltZXMxCzAJBgNVBAYTAkZSMQ8wDQYD
 VQQHDAZHcmFzc2UxITAfBgkqhkiG9w0BCQEWEmJsdXNzZWF1QHpldGFtLm9yZwIBAjANBgkqhkiG
-9w0BAQEFAASCAQCpS7FFJDwT19zikQTaeri52xWXrjfFCm5x7DGzt7gIGynnWAnwOb/dnPCEXvtP
-tWElrVHVUSP27xvG1Cy88TZtIfOcDd2MAfhwWYttY9cHCggOrW2kpYy7SPVXG1r6fMUuoisVankM
-92G+x+lHoaKBRnJiRbeaT9CRWVeu0E3NnLcTYB7/K4QXPcyI7mw/S6ayrxTL+HPwG6dVODCSA8rp
-EeeDPAf57+6sxkBta3QtEqMDzQ3lPMv3lu+yt7YL76v43Hwj3YGszuXHpqgOsBoPVJ05crxfwQUJ
-844SbVV3AWcwMtEmxyPi936wlpEH3Mbape8uOc3MkykDjhFTrM//AAAAAAAA
+9w0BAQEFAASCAQC366977qU9rLjn2jhj72l7eTXmS3D9vVHxiPrzcaiEmLqk6FnpGjP2scak66np
+3xidNp+H4JoKQ47109xrnLd6NQGXihC5AZVV8O2hiZDlakQl5rW0RywTMBtO5ADBGxungJgH/Rk9
+/PBPl7b3w6/7PddNgSrspVD7MKyLhAekF9RVtZXc3LICAABi6N4wMsbGtAOLpsDiyiwpKlKt5sOr
+oWPBMC+V6JPv1l/R3AH8aAJqz7bPYXBj9AZUrn3/ViffILa0ejI6vizLe8L76w1ib8xMoXpjvF0z
+JrFrvvjN7+WPhy1rljgZWzKVsU6Z6OBbABOjxxgekRO/6zNytplsAAAAAAAA
 
---Apple-Mail=_8C56F80E-4377-413F-A5AA-F70189D1ADAC--
+--Apple-Mail=_97427767-DE03-47A7-9001-9E3F7A8F5BDF--
 
