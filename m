@@ -1,50 +1,53 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1WcGZz-0003Tp-HL
-	for mharc-grub-devel@gnu.org; Mon, 21 Apr 2014 11:56:23 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:46586)
+	id 1WcIE2-0004it-Ql
+	for mharc-grub-devel@gnu.org; Mon, 21 Apr 2014 13:41:50 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:43780)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <joseph.t.mroczek@intel.com>) id 1WcGZt-0003Sc-Ai
-	for grub-devel@gnu.org; Mon, 21 Apr 2014 11:56:22 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1WcIDw-0004V1-AV
+	for grub-devel@gnu.org; Mon, 21 Apr 2014 13:41:49 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <joseph.t.mroczek@intel.com>) id 1WcGZo-00004r-ET
-	for grub-devel@gnu.org; Mon, 21 Apr 2014 11:56:17 -0400
-Received: from mga03.intel.com ([143.182.124.21]:58111)
+	(envelope-from <arvidjaar@gmail.com>) id 1WcIDr-0000Or-BW
+	for grub-devel@gnu.org; Mon, 21 Apr 2014 13:41:44 -0400
+Received: from mail-la0-x235.google.com ([2a00:1450:4010:c03::235]:47900)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <joseph.t.mroczek@intel.com>) id 1WcGZo-0008WA-7r
-	for grub-devel@gnu.org; Mon, 21 Apr 2014 11:56:12 -0400
-Received: from azsmga001.ch.intel.com ([10.2.17.19])
-	by azsmga101.ch.intel.com with ESMTP; 21 Apr 2014 08:56:09 -0700
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="4.97,896,1389772800"; d="scan'208";a="421585238"
-Received: from orsmsx106.amr.corp.intel.com ([10.22.225.133])
-	by azsmga001.ch.intel.com with ESMTP; 21 Apr 2014 08:56:09 -0700
-Received: from orsmsx114.amr.corp.intel.com (10.22.240.10) by
-	ORSMSX106.amr.corp.intel.com (10.22.225.133) with Microsoft SMTP Server
-	(TLS) id 14.3.123.3; Mon, 21 Apr 2014 08:56:08 -0700
-Received: from orsmsx109.amr.corp.intel.com ([169.254.2.222]) by
-	ORSMSX114.amr.corp.intel.com ([169.254.8.17]) with mapi id
-	14.03.0123.003; Mon, 21 Apr 2014 08:56:09 -0700
-From: "Mroczek, Joseph T" <joseph.t.mroczek@intel.com>
+	(envelope-from <arvidjaar@gmail.com>) id 1WcIDq-0000OR-Pf
+	for grub-devel@gnu.org; Mon, 21 Apr 2014 13:41:39 -0400
+Received: by mail-la0-f53.google.com with SMTP id b8so3432770lan.12
+	for <grub-devel@gnu.org>; Mon, 21 Apr 2014 10:41:37 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=date:from:to:cc:subject:message-id:in-reply-to:references
+	:mime-version:content-type:content-transfer-encoding;
+	bh=B9yIJLM69E/Lbkn6Z11yOrwMxRl0K9Wd5pXbdXjF/cs=;
+	b=kS8XFWcxseSR+/AO/65LdNbXAu/DvX95hZXuinfE5a74gB7w3It/CsnvlRatq+MM5w
+	KZ7ftk9pXA2k3fYLbpeZLc9Vt2qgNc16O4oCHLQWpwHaLKP0EdHkwPir8vsXbxLlvMZU
+	Dm6vVY9pA1O4u9B2hLnCWpi5hClAtbSEFiIHx20RL6zAxrRSBYdCTkuT9+UDveaeTffr
+	GPM64bDbFMf/iFivTkv9fHVpZRW84eg7pxiv6eQ+VaclB86/2RqheKgp7JJFYtLRADqa
+	diHEivdFJg9r9tn4BkOuIXa96ILofVDXhOmNS/DNIoGcqEyhvsE09y8vhU1lMYtbSGjI
+	voYw==
+X-Received: by 10.152.10.72 with SMTP id g8mr1964237lab.50.1398102097050;
+	Mon, 21 Apr 2014 10:41:37 -0700 (PDT)
+Received: from opensuse.site (ppp37-190-15-130.pppoe.spdop.ru. [37.190.15.130])
+	by mx.google.com with ESMTPSA id
+	oy7sm38024266lbb.16.2014.04.21.10.41.35 for <multiple recipients>
+	(version=SSLv3 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
+	Mon, 21 Apr 2014 10:41:35 -0700 (PDT)
+Date: Mon, 21 Apr 2014 21:41:34 +0400
+From: Andrey Borzenkov <arvidjaar@gmail.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: RE: RFC Remove classful causing incorrect routing behavior
-Thread-Topic: RFC Remove classful causing incorrect routing behavior
-Thread-Index: AQHPXXo1NUJ2SFxX90u4lPeTkO+vbQ==
-Date: Mon, 21 Apr 2014 15:56:07 +0000
-Message-ID: <6D165E863E048E4D86C25F15CEA532979766FD0E@ORSMSX109.amr.corp.intel.com>
+Subject: Re: RFC Remove classful causing incorrect routing behavior
+Message-ID: <20140421214134.22a5efdf@opensuse.site>
+In-Reply-To: <6D165E863E048E4D86C25F15CEA532979766FD0E@ORSMSX109.amr.corp.intel.com>
 References: <6D165E863E048E4D86C25F15CEA5329797665E90@ORSMSX109.amr.corp.intel.com>
 	<5353D667.5040600@gmail.com>
-In-Reply-To: <5353D667.5040600@gmail.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-x-originating-ip: [10.22.254.138]
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
-MIME-Version: 1.0
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 143.182.124.21
+	<6D165E863E048E4D86C25F15CEA532979766FD0E@ORSMSX109.amr.corp.intel.com>
+X-Mailer: Claws Mail 3.9.2 (GTK+ 2.24.22; x86_64-suse-linux-gnu)
+Mime-Version: 1.0
+Content-Type: text/plain; charset=KOI8-R
+Content-Transfer-Encoding: 8bit
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2a00:1450:4010:c03::235
+Cc: joseph.t.mroczek@intel.com
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -57,58 +60,108 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 21 Apr 2014 15:56:22 -0000
+X-List-Received-Date: Mon, 21 Apr 2014 17:41:49 -0000
 
-DQoNCj4gRnJvbTogQmVoYWxmIE9mIFZsYWRpbWlyICdmLWNvZGVyL3BoY29kZXInIFNlcmJpbmVu
-a28NCj4gT24gMTkuMDQuMjAxNCAwMjo0OCwgTXJvY3playwgSm9zZXBoIFQgd3JvdGU6DQo+ID4g
-SGVsbG86DQo+ID4NCj4gPiBDdXJyZW50bHksIHRoZSBESENQIGxvZ2ljIGFzc3VtZXMgdGhhdCBp
-ZiBhIGdhdGV3YXkgaXMgcmVjZWl2ZWQgaW4gdGhlIERIQ1ANCj4gcGFja2V0IHRoZSBib290IHNl
-cnZlciBpcyBvbiBhIHJlbW90ZSBuZXR3b3JrLiBHaXZlbiB0aGF0IENJRFIgaXMgbm93IG92ZXIN
-Cj4gMjAgeWVhcnMgb2xkLCBJIHRoaW5rIGl0IGlzIGEgc2FmZSBhc3N1bXB0aW9uIHRoYXQgYSBu
-ZXRtYXNrIHdpbGwgYmUgb2ZmZXJlZCBpbg0KPiBESENQIG9wdGlvbnMuDQo+ID4NCj4gPiBDYW4g
-dGhpcyBiZSByZW1vdmVkPyBPciBpcyB0aGVyZSBzdGlsbCBhIG5lZWQgdG8gY292ZXIgdGhlIGNs
-YXNzZnVsIGNhc2U/DQo+ID4NCj4gUGxlYXNlIGRldGFpbCB0aGUgZmFpbHVyZSBzY2VuYXJpby4N
-Cj4gQ3VycmVudCBjb2RlIGZvbGxvd3Mgc3RhbmRhcmQgYmVoYXZpb3VyIGZvciBQWEUgY2xpZW50
-cyBhbmQgY2hhbmdpbmcgaXQNCj4gd291bGQgYnJlYWsgYW55IGluc3RhbGxhdGlvbiB3aGljaCBy
-ZWxpZXMgb24gaXQuDQoNClRoZSBmYWlsdXJlIHdpbGwgb2NjdXIgaW4gbW9zdCBpZiBub3QgYWxs
-IGNhc2VzIHdoZXJlIHRoZSBESENQIHNlbmRzIGEgZ2F0ZXdheSB3aGVuIHRoZSBib290IHNlcnZl
-ciBpcyBvbiB0aGUgc2FtZSBzdWJuZXQgYXMgdGhlIGNsaWVudCwgd2l0aCB0aGUgYWRkaXRpb25h
-bCBjb25kaXRpb24gdGhhdCB0aGUgZ2F0ZXdheSBhbmQgYm9vdCBzZXJ2ZXIgYXJlIG9uIGRpZmZl
-cmVudCBob3N0cy4gVGhlcmUgbWF5IGJlIHNvbWUgcm91dGVycyB0aGF0IHdpbGwgZm9yd2FyZCB0
-aGUgdHJhZmZpYyBiYWNrIG9uIHRoZSBsb2NhbCBzdWJuZXQsIGJ1dCBtb3N0IHJvdXRlcnMgZG8g
-bm90IGRvIHRoaXMuIFRoZSBuZXQgcmVzdWx0IGlzIGdydWIgZmFpbHMgdG8gY29udGFjdCB0aGUg
-Ym9vdCBzZXJ2ZXIuIEkgYW0gbm90IHN1cmUgd2hhdCB5b3UgbWVhbiBieSBzdGFuZGFyZCBiZWhh
-dmlvci4gTXVsaXRwbGUgSW50ZWwgb3B0aW9uIFJPTXMgKGkzODYgJiBFRkkpLCBicm9hZGNvbSBv
-cHRpb24gUk9NcywgZ1BYRSwgTWljcm9zb2Z0IFdEUywgYW5kIHN5c2xpbnV4L3B4ZWxpbnV4IGFs
-bCByb3V0ZSBwcm9wZXJseSBmb3IgbG9jYWwgYm9vdCBzZXJ2ZXJzIHdoZW4gYm90aCBuZXRtYXNr
-IGFuZCBnYXRld2F5IGFyZSBzZXQuIA0KDQpUaGUgb25seSB1c2UgY2FzZXMgSSBjb3VsZCBzZWUg
-YnJlYWtpbmcgd2l0aCB0aGlzIGNoYW5nZSByZXF1aXJlIHR3byBjb25kaXRpb25zLCBvbmUgb2Yg
-d2hpY2ggSSB3b3VsZCBiZSB2ZXJ5IHN1cnByaXNlZCB0byBzZWUuIFRoZSB0d28gY29uZGl0aW9u
-cyBhcmUgdGhhdCB0aGUgYm9vdCBzZXJ2ZXIgaXMgb24gYSByZW1vdGUgbmV0d29yayAobm90LWNv
-bW1vbiBidXQgZG9lcyBoYXBwZW4pLCBhbmQgdGhlIERIQ1Agc2VydmVyIGRvZXMgbm90IHNlbmQg
-YSBzdWJuZXQgbWFzayBpbiBvcHRpb25zIChyYXJlIHRvIG5vbi1leGlzdGVudC4pIE5vdCBzZW5k
-aW5nIGEgc3VibmV0IG1hc2sgaW4gdGhpcyBkYXkgYW5kIGFnZSBpcyBhcmd1YWJseSBicm9rZW4g
-YmVoYXZpb3IuIA0KDQp+am9lDQoNCg0KPiA+IFRoYW5rIHlvdSBmb3IgYW55IGF0dGVudGlvbiB5
-b3UgY2FuIHBheSB0aGlzIG1hdHRlci4NCj4gPg0KPiA+IH5qb2UNCj4gPg0KPiA+DQo+ID4gZGlm
-ZiAtTmF1ciBncnViLTIuMDJ+YmV0YTIvZ3J1Yi1jb3JlL25ldC9ib290cC5jIGdydWItMi4wMn5i
-ZXRhMi1qdG0tDQo+IGNsZWFuL2dydWItY29yZS9uZXQvYm9vdHAuYw0KPiA+IC0tLSBncnViLTIu
-MDJ+YmV0YTIvZ3J1Yi1jb3JlL25ldC9ib290cC5jCTIwMTMtMTItMjQNCj4gMTE6NDA6MzEuMDAw
-MDAwMDAwIC0wNTAwDQo+ID4gKysrIGdydWItMi4wMn5iZXRhMi1qdG0tY2xlYW4vZ3J1Yi1jb3Jl
-L25ldC9ib290cC5jCTIwMTQtMDQtMTgNCj4gMjA6Mzg6MDUuODU4MjA4NjAwIC0wNDAwDQo+ID4g
-QEAgLTE5MSwxOCArMjI3LDYgQEANCj4gPiAgICBpZiAoYnAtPmdhdGV3YXlfaXApDQo+ID4gICAg
-ICB7DQo+ID4gICAgICAgIGdydWJfbmV0X25ldHdvcmtfbGV2ZWxfbmV0YWRkcmVzc190IHRhcmdl
-dDsNCj4gPiAtICAgICAgZ3J1Yl9uZXRfbmV0d29ya19sZXZlbF9hZGRyZXNzX3QgZ3c7DQo+ID4g
-LSAgICAgIGNoYXIgKnJuYW1lOw0KPiA+IC0NCj4gPiAtICAgICAgdGFyZ2V0LnR5cGUgPSBHUlVC
-X05FVF9ORVRXT1JLX0xFVkVMX1BST1RPQ09MX0lQVjQ7DQo+ID4gLSAgICAgIHRhcmdldC5pcHY0
-LmJhc2UgPSBicC0+c2VydmVyX2lwOw0KPiA+IC0gICAgICB0YXJnZXQuaXB2NC5tYXNrc2l6ZSA9
-IDMyOw0KPiA+IC0gICAgICBndy50eXBlID0gR1JVQl9ORVRfTkVUV09SS19MRVZFTF9QUk9UT0NP
-TF9JUFY0Ow0KPiA+IC0gICAgICBndy5pcHY0ID0gYnAtPmdhdGV3YXlfaXA7DQo+ID4gLSAgICAg
-IHJuYW1lID0gZ3J1Yl94YXNwcmludGYgKCIlczpndyIsIG5hbWUpOw0KPiA+IC0gICAgICBpZiAo
-cm5hbWUpDQo+ID4gLQlncnViX25ldF9hZGRfcm91dGVfZ3cgKHJuYW1lLCB0YXJnZXQsIGd3KTsN
-Cj4gPiAtICAgICAgZ3J1Yl9mcmVlIChybmFtZSk7DQo+ID4NCj4gPiAgICAgICAgdGFyZ2V0LnR5
-cGUgPSBHUlVCX05FVF9ORVRXT1JLX0xFVkVMX1BST1RPQ09MX0lQVjQ7DQo+ID4gICAgICAgIHRh
-cmdldC5pcHY0LmJhc2UgPSBicC0+Z2F0ZXdheV9pcDsNCj4gPg0KPiA+IF9fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fDQo+ID4gR3J1Yi1kZXZlbCBtYWlsaW5n
-IGxpc3QNCj4gPiBHcnViLWRldmVsQGdudS5vcmcNCj4gPiBodHRwczovL2xpc3RzLmdudS5vcmcv
-bWFpbG1hbi9saXN0aW5mby9ncnViLWRldmVsDQo+ID4NCj4gDQoNCg==
+В Mon, 21 Apr 2014 15:56:07 +0000
+"Mroczek, Joseph T" <joseph.t.mroczek@intel.com> пишет:
+
+> 
+> 
+> > From: Behalf Of Vladimir 'f-coder/phcoder' Serbinenko
+> > On 19.04.2014 02:48, Mroczek, Joseph T wrote:
+> > > Hello:
+> > >
+> > > Currently, the DHCP logic assumes that if a gateway is received in the DHCP
+> > packet the boot server is on a remote network. Given that CIDR is now over
+> > 20 years old, I think it is a safe assumption that a netmask will be offered in
+> > DHCP options.
+> > >
+> > > Can this be removed? Or is there still a need to cover the classful case?
+> > >
+> > Please detail the failure scenario.
+> > Current code follows standard behaviour for PXE clients and changing it
+> > would break any installation which relies on it.
+> 
+
+Hmm ... re-reading RFC2131 I ask myself what are conditions when
+*client* is supposed to use gateway_ip at all. According to RFC, giaddr
+is set by DHCP relay when it forwards request from client so server
+knows where to send reply to. DHCP relay then forwards reply on local
+subnet according to standard rules. RFC does not say anything about
+client usage of this field. Actually there is no requirement that DHCP
+relay also functions as normal router.
+
+PXE spec indeed mentions giaddr as possible source for gateway to
+connect to TFTP server, without going into much details how stack
+selects between multiple gateways if present. But grub does not call
+PXE TFTP, right?
+
+> The failure will occur in most if not all cases where the DHCP sends a gateway when the boot server is on the same subnet as the client,
+
+In view of the above, how is it possible? DHCP server is not supposed
+to set this field at all - at the most it simply replies back to relay
+with same value of giaddr it got. If giaddr is set it is already
+indication that server and client are on different subnets.
+
+>  with the additional condition that the gateway and boot server are on
+>  different hosts. There may be some routers that will forward the
+>  traffic back on the local subnet, but most routers do not do this. The
+>  net result is grub fails to contact the boot server. I am not sure
+>  what you mean by standard behavior. Mulitple Intel option ROMs (i386 &
+>  EFI), broadcom option ROMs, gPXE, Microsoft WDS, and syslinux/pxelinux
+>  all route properly for local boot servers when both netmask and
+>  gateway are set. 
+
+> 
+
+
+
+> The only use cases I could see breaking with this change require two conditions, one of which I would be very surprised to see. The two conditions are that the boot server is on a remote network (not-common but does happen), and the DHCP server does not send a subnet mask in options (rare to non-existent.) Not sending a subnet mask in this day and age is arguably broken behavior. 
+> 
+> ~joe
+> 
+> 
+> > > Thank you for any attention you can pay this matter.
+> > >
+> > > ~joe
+> > >
+> > >
+> > > diff -Naur grub-2.02~beta2/grub-core/net/bootp.c grub-2.02~beta2-jtm-
+> > clean/grub-core/net/bootp.c
+> > > --- grub-2.02~beta2/grub-core/net/bootp.c	2013-12-24
+> > 11:40:31.000000000 -0500
+> > > +++ grub-2.02~beta2-jtm-clean/grub-core/net/bootp.c	2014-04-18
+> > 20:38:05.858208600 -0400
+> > > @@ -191,18 +227,6 @@
+> > >    if (bp->gateway_ip)
+> > >      {
+> > >        grub_net_network_level_netaddress_t target;
+> > > -      grub_net_network_level_address_t gw;
+> > > -      char *rname;
+> > > -
+> > > -      target.type = GRUB_NET_NETWORK_LEVEL_PROTOCOL_IPV4;
+> > > -      target.ipv4.base = bp->server_ip;
+> > > -      target.ipv4.masksize = 32;
+> > > -      gw.type = GRUB_NET_NETWORK_LEVEL_PROTOCOL_IPV4;
+> > > -      gw.ipv4 = bp->gateway_ip;
+> > > -      rname = grub_xasprintf ("%s:gw", name);
+> > > -      if (rname)
+> > > -	grub_net_add_route_gw (rname, target, gw);
+> > > -      grub_free (rname);
+> > >
+> > >        target.type = GRUB_NET_NETWORK_LEVEL_PROTOCOL_IPV4;
+> > >        target.ipv4.base = bp->gateway_ip;
+> > >
+> > > _______________________________________________
+> > > Grub-devel mailing list
+> > > Grub-devel@gnu.org
+> > > https://lists.gnu.org/mailman/listinfo/grub-devel
+> > >
+> > 
+> 
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+
 
