@@ -1,55 +1,50 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1WbsWf-0003cR-FD
-	for mharc-grub-devel@gnu.org; Sun, 20 Apr 2014 10:15:21 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:56807)
+	id 1WcGZz-0003Tp-HL
+	for mharc-grub-devel@gnu.org; Mon, 21 Apr 2014 11:56:23 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:46586)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1WbsWY-0003Ys-WF
-	for grub-devel@gnu.org; Sun, 20 Apr 2014 10:15:20 -0400
+	(envelope-from <joseph.t.mroczek@intel.com>) id 1WcGZt-0003Sc-Ai
+	for grub-devel@gnu.org; Mon, 21 Apr 2014 11:56:22 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1WbsWR-0007rf-UL
-	for grub-devel@gnu.org; Sun, 20 Apr 2014 10:15:14 -0400
-Received: from mail-ee0-x233.google.com ([2a00:1450:4013:c00::233]:65282)
+	(envelope-from <joseph.t.mroczek@intel.com>) id 1WcGZo-00004r-ET
+	for grub-devel@gnu.org; Mon, 21 Apr 2014 11:56:17 -0400
+Received: from mga03.intel.com ([143.182.124.21]:58111)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1WbsWR-0007rL-O5
-	for grub-devel@gnu.org; Sun, 20 Apr 2014 10:15:07 -0400
-Received: by mail-ee0-f51.google.com with SMTP id c13so3048290eek.10
-	for <grub-devel@gnu.org>; Sun, 20 Apr 2014 07:15:06 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type;
-	bh=l4TipySy3Fx19fjRQFCDyFPtmydvuk5DslI0HE/6tEk=;
-	b=PCnCXNk6pO/Bj8vXchGSJ+9YfDB0Y0LS9t9RlLPXwLKhbVrs2bOGzX3u1GKpPqifPc
-	aIiouf1824bHHiMBHE7XLG2F42zqIWXWD7Bd8Y01IV+HFHlaFyM6WtYdBJEIWNO1mgoT
-	1VppP1FmKUWfvRpRfQjw05RHR1CLm0cIFvveV95pc4X0ojtPy9O222551hbN9zME2tDK
-	MCuJEKg6OPeLSdEa5UyF4bHth0dvRBa5n2h9Q0VZ7vb5dV/j+f3NxpS7H9LDjfe7OYiu
-	XRKypZJYOwOGEoGGB+Ltt3nxXhSMMR+cyh8mmZ2bDhPC+9BYbF/pBWWCXW8tCItI9QAn
-	TC1g==
-X-Received: by 10.14.194.70 with SMTP id l46mr88759een.95.1398003306853;
-	Sun, 20 Apr 2014 07:15:06 -0700 (PDT)
-Received: from [192.168.42.163] (1-228.197-178.cust.bluewin.ch.
-	[178.197.228.1])
-	by mx.google.com with ESMTPSA id w1sm94948733eel.16.2014.04.20.07.15.05
-	for <grub-devel@gnu.org>
-	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Sun, 20 Apr 2014 07:15:05 -0700 (PDT)
-Message-ID: <5353D667.5040600@gmail.com>
-Date: Sun, 20 Apr 2014 16:15:03 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:24.0) Gecko/20100101 Icedove/24.4.0
-MIME-Version: 1.0
+	(envelope-from <joseph.t.mroczek@intel.com>) id 1WcGZo-0008WA-7r
+	for grub-devel@gnu.org; Mon, 21 Apr 2014 11:56:12 -0400
+Received: from azsmga001.ch.intel.com ([10.2.17.19])
+	by azsmga101.ch.intel.com with ESMTP; 21 Apr 2014 08:56:09 -0700
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="4.97,896,1389772800"; d="scan'208";a="421585238"
+Received: from orsmsx106.amr.corp.intel.com ([10.22.225.133])
+	by azsmga001.ch.intel.com with ESMTP; 21 Apr 2014 08:56:09 -0700
+Received: from orsmsx114.amr.corp.intel.com (10.22.240.10) by
+	ORSMSX106.amr.corp.intel.com (10.22.225.133) with Microsoft SMTP Server
+	(TLS) id 14.3.123.3; Mon, 21 Apr 2014 08:56:08 -0700
+Received: from orsmsx109.amr.corp.intel.com ([169.254.2.222]) by
+	ORSMSX114.amr.corp.intel.com ([169.254.8.17]) with mapi id
+	14.03.0123.003; Mon, 21 Apr 2014 08:56:09 -0700
+From: "Mroczek, Joseph T" <joseph.t.mroczek@intel.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: RFC Remove classful causing incorrect routing behavior
+Subject: RE: RFC Remove classful causing incorrect routing behavior
+Thread-Topic: RFC Remove classful causing incorrect routing behavior
+Thread-Index: AQHPXXo1NUJ2SFxX90u4lPeTkO+vbQ==
+Date: Mon, 21 Apr 2014 15:56:07 +0000
+Message-ID: <6D165E863E048E4D86C25F15CEA532979766FD0E@ORSMSX109.amr.corp.intel.com>
 References: <6D165E863E048E4D86C25F15CEA5329797665E90@ORSMSX109.amr.corp.intel.com>
-In-Reply-To: <6D165E863E048E4D86C25F15CEA5329797665E90@ORSMSX109.amr.corp.intel.com>
-X-Enigmail-Version: 1.6
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="WJ4qWnWVwWuMop1wqoivuGXMDwTB83AA3"
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:4013:c00::233
+	<5353D667.5040600@gmail.com>
+In-Reply-To: <5353D667.5040600@gmail.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+x-originating-ip: [10.22.254.138]
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
+MIME-Version: 1.0
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 143.182.124.21
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -62,79 +57,58 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 20 Apr 2014 14:15:20 -0000
+X-List-Received-Date: Mon, 21 Apr 2014 15:56:22 -0000
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---WJ4qWnWVwWuMop1wqoivuGXMDwTB83AA3
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-
-On 19.04.2014 02:48, Mroczek, Joseph T wrote:
-> Hello:
->=20
-> Currently, the DHCP logic assumes that if a gateway is received in the =
-DHCP packet the boot server is on a remote network. Given that CIDR is no=
-w over 20 years old, I think it is a safe assumption that a netmask will =
-be offered in DHCP options.=20
->=20
-> Can this be removed? Or is there still a need to cover the classful cas=
-e?
->=20
-Please detail the failure scenario.
-Current code follows standard behaviour for PXE clients and changing it
-would break any installation which relies on it.
-> Thank you for any attention you can pay this matter.
->=20
-> ~joe
->=20
->=20
-> diff -Naur grub-2.02~beta2/grub-core/net/bootp.c grub-2.02~beta2-jtm-cl=
-ean/grub-core/net/bootp.c
-> --- grub-2.02~beta2/grub-core/net/bootp.c	2013-12-24 11:40:31.000000000=
- -0500
-> +++ grub-2.02~beta2-jtm-clean/grub-core/net/bootp.c	2014-04-18 20:38:05=
-=2E858208600 -0400
-> @@ -191,18 +227,6 @@
->    if (bp->gateway_ip)
->      {
->        grub_net_network_level_netaddress_t target;
-> -      grub_net_network_level_address_t gw;
-> -      char *rname;
-> -	 =20
-> -      target.type =3D GRUB_NET_NETWORK_LEVEL_PROTOCOL_IPV4;
-> -      target.ipv4.base =3D bp->server_ip;
-> -      target.ipv4.masksize =3D 32;
-> -      gw.type =3D GRUB_NET_NETWORK_LEVEL_PROTOCOL_IPV4;
-> -      gw.ipv4 =3D bp->gateway_ip;
-> -      rname =3D grub_xasprintf ("%s:gw", name);
-> -      if (rname)
-> -	grub_net_add_route_gw (rname, target, gw);
-> -      grub_free (rname);
-> =20
->        target.type =3D GRUB_NET_NETWORK_LEVEL_PROTOCOL_IPV4;
->        target.ipv4.base =3D bp->gateway_ip;
->=20
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->=20
-
-
-
---WJ4qWnWVwWuMop1wqoivuGXMDwTB83AA3
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1
-Comment: Using GnuPG with Icedove - http://www.enigmail.net/
-
-iF4EAREKAAYFAlNT1mcACgkQmBXlbbo5nOsG2AD8DZq5NmHtUbto0ksA6LzN11SE
-j8TuQPuNUInGQKC0ty8A/ipTgOahyPmFJeIE+Ta5oskaAE5WF2CZ9tll/BJ9Bw+h
-=J9SN
------END PGP SIGNATURE-----
-
---WJ4qWnWVwWuMop1wqoivuGXMDwTB83AA3--
+DQoNCj4gRnJvbTogQmVoYWxmIE9mIFZsYWRpbWlyICdmLWNvZGVyL3BoY29kZXInIFNlcmJpbmVu
+a28NCj4gT24gMTkuMDQuMjAxNCAwMjo0OCwgTXJvY3playwgSm9zZXBoIFQgd3JvdGU6DQo+ID4g
+SGVsbG86DQo+ID4NCj4gPiBDdXJyZW50bHksIHRoZSBESENQIGxvZ2ljIGFzc3VtZXMgdGhhdCBp
+ZiBhIGdhdGV3YXkgaXMgcmVjZWl2ZWQgaW4gdGhlIERIQ1ANCj4gcGFja2V0IHRoZSBib290IHNl
+cnZlciBpcyBvbiBhIHJlbW90ZSBuZXR3b3JrLiBHaXZlbiB0aGF0IENJRFIgaXMgbm93IG92ZXIN
+Cj4gMjAgeWVhcnMgb2xkLCBJIHRoaW5rIGl0IGlzIGEgc2FmZSBhc3N1bXB0aW9uIHRoYXQgYSBu
+ZXRtYXNrIHdpbGwgYmUgb2ZmZXJlZCBpbg0KPiBESENQIG9wdGlvbnMuDQo+ID4NCj4gPiBDYW4g
+dGhpcyBiZSByZW1vdmVkPyBPciBpcyB0aGVyZSBzdGlsbCBhIG5lZWQgdG8gY292ZXIgdGhlIGNs
+YXNzZnVsIGNhc2U/DQo+ID4NCj4gUGxlYXNlIGRldGFpbCB0aGUgZmFpbHVyZSBzY2VuYXJpby4N
+Cj4gQ3VycmVudCBjb2RlIGZvbGxvd3Mgc3RhbmRhcmQgYmVoYXZpb3VyIGZvciBQWEUgY2xpZW50
+cyBhbmQgY2hhbmdpbmcgaXQNCj4gd291bGQgYnJlYWsgYW55IGluc3RhbGxhdGlvbiB3aGljaCBy
+ZWxpZXMgb24gaXQuDQoNClRoZSBmYWlsdXJlIHdpbGwgb2NjdXIgaW4gbW9zdCBpZiBub3QgYWxs
+IGNhc2VzIHdoZXJlIHRoZSBESENQIHNlbmRzIGEgZ2F0ZXdheSB3aGVuIHRoZSBib290IHNlcnZl
+ciBpcyBvbiB0aGUgc2FtZSBzdWJuZXQgYXMgdGhlIGNsaWVudCwgd2l0aCB0aGUgYWRkaXRpb25h
+bCBjb25kaXRpb24gdGhhdCB0aGUgZ2F0ZXdheSBhbmQgYm9vdCBzZXJ2ZXIgYXJlIG9uIGRpZmZl
+cmVudCBob3N0cy4gVGhlcmUgbWF5IGJlIHNvbWUgcm91dGVycyB0aGF0IHdpbGwgZm9yd2FyZCB0
+aGUgdHJhZmZpYyBiYWNrIG9uIHRoZSBsb2NhbCBzdWJuZXQsIGJ1dCBtb3N0IHJvdXRlcnMgZG8g
+bm90IGRvIHRoaXMuIFRoZSBuZXQgcmVzdWx0IGlzIGdydWIgZmFpbHMgdG8gY29udGFjdCB0aGUg
+Ym9vdCBzZXJ2ZXIuIEkgYW0gbm90IHN1cmUgd2hhdCB5b3UgbWVhbiBieSBzdGFuZGFyZCBiZWhh
+dmlvci4gTXVsaXRwbGUgSW50ZWwgb3B0aW9uIFJPTXMgKGkzODYgJiBFRkkpLCBicm9hZGNvbSBv
+cHRpb24gUk9NcywgZ1BYRSwgTWljcm9zb2Z0IFdEUywgYW5kIHN5c2xpbnV4L3B4ZWxpbnV4IGFs
+bCByb3V0ZSBwcm9wZXJseSBmb3IgbG9jYWwgYm9vdCBzZXJ2ZXJzIHdoZW4gYm90aCBuZXRtYXNr
+IGFuZCBnYXRld2F5IGFyZSBzZXQuIA0KDQpUaGUgb25seSB1c2UgY2FzZXMgSSBjb3VsZCBzZWUg
+YnJlYWtpbmcgd2l0aCB0aGlzIGNoYW5nZSByZXF1aXJlIHR3byBjb25kaXRpb25zLCBvbmUgb2Yg
+d2hpY2ggSSB3b3VsZCBiZSB2ZXJ5IHN1cnByaXNlZCB0byBzZWUuIFRoZSB0d28gY29uZGl0aW9u
+cyBhcmUgdGhhdCB0aGUgYm9vdCBzZXJ2ZXIgaXMgb24gYSByZW1vdGUgbmV0d29yayAobm90LWNv
+bW1vbiBidXQgZG9lcyBoYXBwZW4pLCBhbmQgdGhlIERIQ1Agc2VydmVyIGRvZXMgbm90IHNlbmQg
+YSBzdWJuZXQgbWFzayBpbiBvcHRpb25zIChyYXJlIHRvIG5vbi1leGlzdGVudC4pIE5vdCBzZW5k
+aW5nIGEgc3VibmV0IG1hc2sgaW4gdGhpcyBkYXkgYW5kIGFnZSBpcyBhcmd1YWJseSBicm9rZW4g
+YmVoYXZpb3IuIA0KDQp+am9lDQoNCg0KPiA+IFRoYW5rIHlvdSBmb3IgYW55IGF0dGVudGlvbiB5
+b3UgY2FuIHBheSB0aGlzIG1hdHRlci4NCj4gPg0KPiA+IH5qb2UNCj4gPg0KPiA+DQo+ID4gZGlm
+ZiAtTmF1ciBncnViLTIuMDJ+YmV0YTIvZ3J1Yi1jb3JlL25ldC9ib290cC5jIGdydWItMi4wMn5i
+ZXRhMi1qdG0tDQo+IGNsZWFuL2dydWItY29yZS9uZXQvYm9vdHAuYw0KPiA+IC0tLSBncnViLTIu
+MDJ+YmV0YTIvZ3J1Yi1jb3JlL25ldC9ib290cC5jCTIwMTMtMTItMjQNCj4gMTE6NDA6MzEuMDAw
+MDAwMDAwIC0wNTAwDQo+ID4gKysrIGdydWItMi4wMn5iZXRhMi1qdG0tY2xlYW4vZ3J1Yi1jb3Jl
+L25ldC9ib290cC5jCTIwMTQtMDQtMTgNCj4gMjA6Mzg6MDUuODU4MjA4NjAwIC0wNDAwDQo+ID4g
+QEAgLTE5MSwxOCArMjI3LDYgQEANCj4gPiAgICBpZiAoYnAtPmdhdGV3YXlfaXApDQo+ID4gICAg
+ICB7DQo+ID4gICAgICAgIGdydWJfbmV0X25ldHdvcmtfbGV2ZWxfbmV0YWRkcmVzc190IHRhcmdl
+dDsNCj4gPiAtICAgICAgZ3J1Yl9uZXRfbmV0d29ya19sZXZlbF9hZGRyZXNzX3QgZ3c7DQo+ID4g
+LSAgICAgIGNoYXIgKnJuYW1lOw0KPiA+IC0NCj4gPiAtICAgICAgdGFyZ2V0LnR5cGUgPSBHUlVC
+X05FVF9ORVRXT1JLX0xFVkVMX1BST1RPQ09MX0lQVjQ7DQo+ID4gLSAgICAgIHRhcmdldC5pcHY0
+LmJhc2UgPSBicC0+c2VydmVyX2lwOw0KPiA+IC0gICAgICB0YXJnZXQuaXB2NC5tYXNrc2l6ZSA9
+IDMyOw0KPiA+IC0gICAgICBndy50eXBlID0gR1JVQl9ORVRfTkVUV09SS19MRVZFTF9QUk9UT0NP
+TF9JUFY0Ow0KPiA+IC0gICAgICBndy5pcHY0ID0gYnAtPmdhdGV3YXlfaXA7DQo+ID4gLSAgICAg
+IHJuYW1lID0gZ3J1Yl94YXNwcmludGYgKCIlczpndyIsIG5hbWUpOw0KPiA+IC0gICAgICBpZiAo
+cm5hbWUpDQo+ID4gLQlncnViX25ldF9hZGRfcm91dGVfZ3cgKHJuYW1lLCB0YXJnZXQsIGd3KTsN
+Cj4gPiAtICAgICAgZ3J1Yl9mcmVlIChybmFtZSk7DQo+ID4NCj4gPiAgICAgICAgdGFyZ2V0LnR5
+cGUgPSBHUlVCX05FVF9ORVRXT1JLX0xFVkVMX1BST1RPQ09MX0lQVjQ7DQo+ID4gICAgICAgIHRh
+cmdldC5pcHY0LmJhc2UgPSBicC0+Z2F0ZXdheV9pcDsNCj4gPg0KPiA+IF9fX19fX19fX19fX19f
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fDQo+ID4gR3J1Yi1kZXZlbCBtYWlsaW5n
+IGxpc3QNCj4gPiBHcnViLWRldmVsQGdudS5vcmcNCj4gPiBodHRwczovL2xpc3RzLmdudS5vcmcv
+bWFpbG1hbi9saXN0aW5mby9ncnViLWRldmVsDQo+ID4NCj4gDQoNCg==
 
