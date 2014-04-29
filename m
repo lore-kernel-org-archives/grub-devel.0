@@ -1,61 +1,55 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1WerKK-0004OC-7n
-	for mharc-grub-devel@gnu.org; Mon, 28 Apr 2014 15:34:56 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:33215)
+	id 1Weva3-0004AE-3q
+	for mharc-grub-devel@gnu.org; Mon, 28 Apr 2014 20:07:27 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:51139)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <linuxram@us.ibm.com>) id 1WerKB-0004FU-2d
-	for grub-devel@gnu.org; Mon, 28 Apr 2014 15:34:54 -0400
+	(envelope-from <joseph.t.mroczek@intel.com>) id 1WevZw-00043M-Bh
+	for grub-devel@gnu.org; Mon, 28 Apr 2014 20:07:25 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <linuxram@us.ibm.com>) id 1WerK2-0001qg-Kr
-	for grub-devel@gnu.org; Mon, 28 Apr 2014 15:34:47 -0400
-Received: from e39.co.us.ibm.com ([32.97.110.160]:54812)
+	(envelope-from <joseph.t.mroczek@intel.com>) id 1WevZq-00050s-Lc
+	for grub-devel@gnu.org; Mon, 28 Apr 2014 20:07:20 -0400
+Received: from mga02.intel.com ([134.134.136.20]:63484)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <linuxram@us.ibm.com>) id 1WerK2-0001qV-8X
-	for grub-devel@gnu.org; Mon, 28 Apr 2014 15:34:38 -0400
-Received: from /spool/local
-	by e39.co.us.ibm.com with IBM ESMTP SMTP Gateway: Authorized Use Only!
-	Violators will be prosecuted
-	for <grub-devel@gnu.org> from <linuxram@us.ibm.com>;
-	Mon, 28 Apr 2014 13:34:36 -0600
-Received: from d03dlp01.boulder.ibm.com (9.17.202.177)
-	by e39.co.us.ibm.com (192.168.1.139) with IBM ESMTP SMTP Gateway:
-	Authorized Use Only! Violators will be prosecuted; 
-	Mon, 28 Apr 2014 13:34:35 -0600
-Received: from b03cxnp08025.gho.boulder.ibm.com
-	(b03cxnp08025.gho.boulder.ibm.com [9.17.130.17])
-	by d03dlp01.boulder.ibm.com (Postfix) with ESMTP id BB0801FF003E
-	for <grub-devel@gnu.org>; Mon, 28 Apr 2014 13:34:34 -0600 (MDT)
-Received: from d03av04.boulder.ibm.com (d03av04.boulder.ibm.com [9.17.195.170])
-	by b03cxnp08025.gho.boulder.ibm.com (8.13.8/8.13.8/NCO v10.0) with
-	ESMTP id s3SJYYGl7471586
-	for <grub-devel@gnu.org>; Mon, 28 Apr 2014 21:34:34 +0200
-Received: from d03av04.boulder.ibm.com (loopback [127.0.0.1])
-	by d03av04.boulder.ibm.com (8.14.4/8.14.4/NCO v10.0 AVout) with ESMTP
-	id s3SJYXfQ001811
-	for <grub-devel@gnu.org>; Mon, 28 Apr 2014 13:34:34 -0600
-Received: from ram.oc3035372033.ibm.com (dyn9050018046.mts.ibm.com
-	[9.50.18.46] (may be forged))
-	by d03av04.boulder.ibm.com (8.14.4/8.14.4/NCO v10.0 AVin) with ESMTP id
-	s3SJYTbs001511
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES128-SHA bits=128 verify=NO);
-	Mon, 28 Apr 2014 13:34:32 -0600
-Date: Mon, 28 Apr 2014 12:34:29 -0700
-From: Ram Pai <linuxram@us.ibm.com>
-To: grub-devel@gnu.org
-Subject: Re: [PATCH 1/1] grub: fix hang in netboot
-Message-ID: <20140428193429.GA23788@ram.oc3035372033.ibm.com>
-References: <20140424220733.GA9786@ram.oc3035372033.ibm.com>
+	(envelope-from <joseph.t.mroczek@intel.com>) id 1WevZq-00050X-FG
+	for grub-devel@gnu.org; Mon, 28 Apr 2014 20:07:14 -0400
+Received: from fmsmga001.fm.intel.com ([10.253.24.23])
+	by orsmga101.jf.intel.com with ESMTP; 28 Apr 2014 17:07:12 -0700
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="4.97,947,1389772800"; d="scan'208";a="522661034"
+Received: from orsmsx107.amr.corp.intel.com ([10.22.240.5])
+	by fmsmga001.fm.intel.com with ESMTP; 28 Apr 2014 17:07:11 -0700
+Received: from orsmsx158.amr.corp.intel.com (10.22.240.20) by
+	ORSMSX107.amr.corp.intel.com (10.22.240.5) with Microsoft SMTP Server
+	(TLS) id 14.3.123.3; Mon, 28 Apr 2014 17:07:11 -0700
+Received: from orsmsx109.amr.corp.intel.com ([169.254.2.222]) by
+	ORSMSX158.amr.corp.intel.com ([169.254.10.148]) with mapi id
+	14.03.0123.003; Mon, 28 Apr 2014 17:07:11 -0700
+From: "Mroczek, Joseph T" <joseph.t.mroczek@intel.com>
+To: Andrey Borzenkov <arvidjaar@gmail.com>
+Subject: RE: RFC Remove classful causing incorrect routing behavior
+Thread-Topic: RFC Remove classful causing incorrect routing behavior
+Thread-Index: AQHPXdOmRSctTKIVMEGkjUjpNLWwlZsnv8tg
+Date: Tue, 29 Apr 2014 00:07:10 +0000
+Message-ID: <6D165E863E048E4D86C25F15CEA532979767C550@ORSMSX109.amr.corp.intel.com>
+References: <6D165E863E048E4D86C25F15CEA5329797665E90@ORSMSX109.amr.corp.intel.com>
+	<5353D667.5040600@gmail.com>
+	<6D165E863E048E4D86C25F15CEA532979766FD0E@ORSMSX109.amr.corp.intel.com>
+	<20140421214134.22a5efdf@opensuse.site>
+	<6D165E863E048E4D86C25F15CEA532979767843D@ORSMSX109.amr.corp.intel.com>
+	<20140422063614.4970abfe@opensuse.site>
+In-Reply-To: <20140422063614.4970abfe@opensuse.site>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+x-originating-ip: [10.22.254.139]
+Content-Type: text/plain; charset="koi8-r"
+Content-Transfer-Encoding: quoted-printable
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20140424220733.GA9786@ram.oc3035372033.ibm.com>
-User-Agent: Mutt/1.5.20 (2009-12-10)
-X-TM-AS-MML: disable
-X-Content-Scanned: Fidelis XPS MAILER
-x-cbid: 14042819-9332-0000-0000-000000A1B7E2
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
-X-Received-From: 32.97.110.160
-Cc: arvidjaar@gmail.com, phcoder@gmail.com, dvaleev@suse.de
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 134.134.136.20
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -68,43 +62,87 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 28 Apr 2014 19:34:55 -0000
+X-List-Received-Date: Tue, 29 Apr 2014 00:07:25 -0000
 
-On Thu, Apr 24, 2014 at 03:07:33PM -0700, Ram Pai wrote:
-> Grub can busy-loop and hang while network booting, if the network has
-> some fair amount of activity. This is because grub's net module sniffs
-> the network for packets, and busy-loops in receive_packets() till it
-> finds network packet of type IP or IPV6.  During this period grub will
-> not respond to any user input, thus hanging up the system.
->     
-> The following patch lets grub to relax every few iterations, so that it
-> can respond to other user inputs.
->     
-> Signed-off-by: Ram Pai <linuxram@us.ibm.com>
-> 
-> diff --git a/grub-core/net/net.c b/grub-core/net/net.c
-> index 0e57e93..4b316fa 100644
-> --- a/grub-2.02~beta2/grub-core/net/net.c
-> +++ b/grub-2.02~beta2/grub-core/net/net.c
-> @@ -1500,10 +1500,11 @@ grub_net_poll_cards_idle_real (void)
->    FOR_NET_CARDS (card)
->    {
->      grub_uint64_t ctime = grub_get_time_ms ();
-> +    int stop_condition = 1;
-> 
->      if (ctime < card->last_poll
->  	|| ctime >= card->last_poll + card->idle_poll_delay_ms)
-> -      receive_packets (card, 0);
-> +      receive_packets (card, &stop_condition);
->    }
->    grub_net_tcp_retransmit ();
->  }
 
-There is a patch by Paulo that fixes the same
-problem.  http://marc.info/?l=grub-devel&m=139175231351317&w=2
-Git commit d99d2f84166b0f60673d5c0714605a153946c0fc.
 
-This patch is not needed, please ignore.
-RP
+> From: Andrey Borzenkov [mailto:arvidjaar@gmail.com]
+> Sent: Monday, April 21, 2014 7:36 PM
+>=20
+> =F7 Tue, 22 Apr 2014 00:13:15 +0000
+> "Mroczek, Joseph T" <joseph.t.mroczek@intel.com> =D0=C9=DB=C5=D4:
+>=20
+> > > From: Andrey Borzenkov [mailto:arvidjaar@gmail.com]
+> > > Sent: Monday, April 21, 2014 10:42 AM
+> > >
+> > > =F7 Mon, 21 Apr 2014 15:56:07 +0000
+> > > "Mroczek, Joseph T" <joseph.t.mroczek@intel.com> =D0=C9=DB=C5=D4:
+> > > >
+> > > > > From: Behalf Of Vladimir 'f-coder/phcoder' Serbinenko On
+> > > > > 19.04.2014 02:48, Mroczek, Joseph T wrote:
+> > > > > > Hello:
+> > > > > >
+> > > > > > Currently, the DHCP logic assumes that if a gateway is
+> > > > > > received in the DHCP
+> > > > > packet the boot server is on a remote network. Given that CIDR
+> > > > > is now over
+> > > > > 20 years old, I think it is a safe assumption that a netmask
+> > > > > will be offered in DHCP options.
+> > > > > >
+> > > > > > Can this be removed? Or is there still a need to cover the clas=
+sful
+> case?
+> > > > > >
+> > > > > Please detail the failure scenario.
+> > > > > Current code follows standard behaviour for PXE clients and
+> > > > > changing it would break any installation which relies on it.
+> > > >
+> > >
+> > > Hmm ... re-reading RFC2131 I ask myself what are conditions when
+> > > *client* is supposed to use gateway_ip at all. According to RFC,
+> > > giaddr is set by DHCP relay when it forwards request from client so
+> > > server knows where to send reply to. DHCP relay then forwards reply
+> > > on local subnet according to standard rules. RFC does not say anythin=
+g
+> about client usage of this field.
+> > > Actually there is no requirement that DHCP relay also functions as
+> > > normal router.
+> >
+> > Use of giaddr as a gateway dates back to RFC951. At that point in time =
+we
+> did not have DHCP options, so this was a way to dynamicially learn the
+> gateway.
+> >
+>=20
+> Oh. Digging further, RFC1542 quite explicitly states the same:
+>=20
+>    A BOOTP client MUST NOT interpret the 'giaddr' field of a BOOTREPLY
+>    message to be the IP address of an IP router.  A BOOTP client SHOULD
+>    completely ignore the contents of the 'giaddr' field in BOOTREPLY
+>    messages.
+>=20
 
+I saw this. I did not remove all of the use of giaddr field because of regr=
+ession concerns.
+
+> > > > The failure will occur in most if not all cases where the DHCP
+> > > > sends a gateway when the boot server is on the same subnet as the
+> > > > client,
+> > >
+> > > In view of the above, how is it possible? DHCP server is not
+> > > supposed to set this field at all - at the most it simply replies
+> > > back to relay with same value of giaddr it got. If giaddr is set it
+> > > is already indication that server and client are on different subnets=
+.
+> >
+> > For my case, DHCP server is on different subnet but boot/TFTP server is=
+ on
+> same as client.
+> >
+>=20
+> I see. I rather agree with your patch, it looks like semantic of giaddr w=
+as
+> settled 20 years ago.
+
+Great. Thanks!
 
