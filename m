@@ -1,32 +1,35 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1WgBuU-0008Dy-Lu
-	for mharc-grub-devel@gnu.org; Fri, 02 May 2014 07:45:46 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:53742)
+	id 1WgCyy-0008KR-Cb
+	for mharc-grub-devel@gnu.org; Fri, 02 May 2014 08:54:28 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:38864)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <blusseau@zetam.org>) id 1WgBuK-00085l-C4
-	for grub-devel@gnu.org; Fri, 02 May 2014 07:45:45 -0400
+	(envelope-from <sreeharsha@totakura.in>) id 1WgCys-0008JK-4d
+	for grub-devel@gnu.org; Fri, 02 May 2014 08:54:26 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <blusseau@zetam.org>) id 1WgBuA-00050m-Pr
-	for grub-devel@gnu.org; Fri, 02 May 2014 07:45:35 -0400
-Received: from smtp4-g21.free.fr ([2a01:e0c:1:1599::13]:19169)
+	(envelope-from <sreeharsha@totakura.in>) id 1WgCyn-0004bI-Ez
+	for grub-devel@gnu.org; Fri, 02 May 2014 08:54:22 -0400
+Received: from mail-out1.informatik.tu-muenchen.de ([131.159.0.8]:53580
+	helo=smtp1.informatik.tu-muenchen.de)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <blusseau@zetam.org>) id 1WgBuA-00050D-Gm
-	for grub-devel@gnu.org; Fri, 02 May 2014 07:45:26 -0400
-Received: from mac-de-yves.private.network (unknown [88.175.100.234])
-	by smtp4-g21.free.fr (Postfix) with ESMTP id 184AC4C80E7
-	for <grub-devel@gnu.org>; Fri,  2 May 2014 13:44:42 +0200 (CEST)
-From: Yves Blusseau <blusseau@zetam.org>
-Content-Type: multipart/mixed;
-	boundary="Apple-Mail=_0AD0D7A3-73EB-4CFD-A90F-2BC2B7CFB029"
-Subject: Add specific functions for Apple Platforms
-Message-Id: <81D768CF-B6FF-469A-A51C-1548A2E0E737@zetam.org>
-Date: Fri, 2 May 2014 13:45:22 +0200
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Mime-Version: 1.0 (Mac OS X Mail 6.6 \(1510\))
-X-Mailer: Apple Mail (2.1510)
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a01:e0c:1:1599::13
+	(envelope-from <sreeharsha@totakura.in>) id 1WgCyn-0004ZZ-8I
+	for grub-devel@gnu.org; Fri, 02 May 2014 08:54:17 -0400
+Received: (Authenticated sender: totakura)
+	by mail.in.tum.de (Postfix) with ESMTPSA id D93B22400F6;
+	Fri,  2 May 2014 14:54:13 +0200 (CEST)
+Message-ID: <53639575.6020109@totakura.in>
+Date: Fri, 02 May 2014 14:54:13 +0200
+From: Sree Harsha Totakura <sreeharsha@totakura.in>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:24.0) Gecko/20100101 Icedove/24.4.0
+MIME-Version: 1.0
+To: grub-devel@gnu.org
+Subject: Why ignore UUID when linux root device is an LV?
+X-Enigmail-Version: 1.6+git0.20140323
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by eggs.gnu.org: Solaris 10
+X-Received-From: 131.159.0.8
+Cc: Colin Watson <cjwatson@ubuntu.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -39,87 +42,48 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 02 May 2014 11:45:45 -0000
+X-List-Received-Date: Fri, 02 May 2014 12:54:26 -0000
 
+Hi,
 
---Apple-Mail=_0AD0D7A3-73EB-4CFD-A90F-2BC2B7CFB029
-Content-Transfer-Encoding: 7bit
-Content-Type: text/plain;
-	charset=us-ascii
+I would like to know why UUID is not used for root device in Linux
+kernel's `root=' parameter when the root device uses LVM.
 
-This patch add specific functions for Apple platforms
+The following is a snippet from util/10_linux.in:
+> if [ "x${GRUB_DEVICE_UUID}" = "x" ] || [ "x${GRUB_DISABLE_LINUX_UUID}" = "xtrue" ] \
+>     || ! test -e "/dev/disk/by-uuid/${GRUB_DEVICE_UUID}" \
+>     || uses_abstraction "${GRUB_DEVICE}" lvm; then
+>   LINUX_ROOT_DEVICE=${GRUB_DEVICE}
+> else
+>   LINUX_ROOT_DEVICE=UUID=${GRUB_DEVICE_UUID}
+> fi
 
+I have a setup where my root device resides on an LV which is created
+from an LUKS encrypted partition.  The kernel's initramfs takes care of
+opening the encrypted partition and exposing the logical volumes.  So, I
+believe the condition `uses_abstraction "${GRUB_DEVICE}" lvm' is not
+required; or am I missing anything?
 
---Apple-Mail=_0AD0D7A3-73EB-4CFD-A90F-2BC2B7CFB029
-Content-Disposition: attachment;
-	filename=specific-apple-platforms-functions.patch
-Content-Type: application/octet-stream;
-	name="specific-apple-platforms-functions.patch"
-Content-Transfer-Encoding: quoted-printable
+From the commit log:
+> commit 507736c87c49712ac618169d17a659bd6c25eecc
+> Author: Colin Watson <cjwatson@ubuntu.com>
+> Date:   Fri Jul 2 12:32:05 2010 +0100
+> 
+>     * util/grub-mkconfig_lib.in (uses_abstraction): New function.
+>     * util/grub.d/10_linux.in: Use it to check for LVM, so that
+>     LVM-on-RAID is handled correctly.
 
-=46rom=20e78fb6da778f542168bf6381ea15cd85d9b4f6d9=20Mon=20Sep=2017=20=
-00:00:00=202001=0AFrom:=20Yves=20Blusseau=20<blusseau@zetam.org>=0ADate:=20=
-Fri,=202=20May=202014=2013:25:36=20+0200=0ASubject:=20[PATCH]=20Add=20=
-specific=20functions=20for=20Apple=20platforms=0A=0A*=20=
-grub-core/osdep/apple/platform.c:=20add=20specific=20functions=0A*=20=
-grub-core/osdep/platform.c:=20likewise=0A---=0A=20ChangeLog=20=20=20=20=20=
-=20=20=20=20=20=20=20=20=20=20=20=20=20=20=20=20=20=20=20|=20=207=20=
-+++++++=0A=20grub-core/osdep/apple/platform.c=20|=2043=20=
-++++++++++++++++++++++++++++++++++++++++=0A=20grub-core/osdep/platform.c=20=
-=20=20=20=20=20=20|=20=202=20++=0A=203=20files=20changed,=2052=20=
-insertions(+)=0A=20create=20mode=20100644=20=
-grub-core/osdep/apple/platform.c=0A=0Adiff=20--git=20a/ChangeLog=20=
-b/ChangeLog=0Aindex=20ba5e205..67ca665=20100644=0A---=20a/ChangeLog=0A=
-+++=20b/ChangeLog=0A@@=20-1,3=20+1,10=20@@=0A+2014-05-02=20=20Yves=20=
-Blusseau=20=20<blusseau@zetam.org>=0A+=0A+=09Add=20specific=20functions=20=
-for=20Apple=20platforms=0A+=0A+=09*=20grub-core/osdep/apple/platform.c:=20=
-add=20specific=20functions=0A+=09*=20grub-core/osdep/platform.c:=20=
-likewise=0A+=0A=202014-04-20=20=20Vladimir=20Serbinenko=20=20=
-<phcoder@gmail.com>=0A=20=0A=20=09*=20grub-core/kern/misc.c=20(__bzero):=20=
-Don't=20compile=20in=20GRUB_UTIL.=0Adiff=20--git=20=
-a/grub-core/osdep/apple/platform.c=20b/grub-core/osdep/apple/platform.c=0A=
-new=20file=20mode=20100644=0Aindex=200000000..00290b8=0A---=20/dev/null=0A=
-+++=20b/grub-core/osdep/apple/platform.c=0A@@=20-0,0=20+1,43=20@@=0A+/*=0A=
-+=20*=20=20GRUB=20=20--=20=20GRand=20Unified=20Bootloader=0A+=20*=20=20=
-Copyright=20(C)=202014=20Free=20Software=20Foundation,=20Inc.=0A+=20*=0A=
-+=20*=20=20GRUB=20is=20free=20software:=20you=20can=20redistribute=20it=20=
-and/or=20modify=0A+=20*=20=20it=20under=20the=20terms=20of=20the=20GNU=20=
-General=20Public=20License=20as=20published=20by=0A+=20*=20=20the=20Free=20=
-Software=20Foundation,=20either=20version=203=20of=20the=20License,=20or=0A=
-+=20*=20=20(at=20your=20option)=20any=20later=20version.=0A+=20*=0A+=20*=20=
-=20GRUB=20is=20distributed=20in=20the=20hope=20that=20it=20will=20be=20=
-useful,=0A+=20*=20=20but=20WITHOUT=20ANY=20WARRANTY;=20without=20even=20=
-the=20implied=20warranty=20of=0A+=20*=20=20MERCHANTABILITY=20or=20=
-FITNESS=20FOR=20A=20PARTICULAR=20PURPOSE.=20=20See=20the=0A+=20*=20=20=
-GNU=20General=20Public=20License=20for=20more=20details.=0A+=20*=0A+=20*=20=
-=20You=20should=20have=20received=20a=20copy=20of=20the=20GNU=20General=20=
-Public=20License=0A+=20*=20=20along=20with=20GRUB.=20=20If=20not,=20see=20=
-<http://www.gnu.org/licenses/>.=0A+=20*/=0A+=0A+#include=20<config.h>=0A=
-+#include=20<grub/util/install.h>=0A+#include=20<string.h>=0A+=0A=
-+#include=20<sys/utsname.h>=0A+=0A+static=20int=0A+is_64_kernel=20(void)=0A=
-+{=0A+=20=20struct=20utsname=20un;=0A+=0A+=20=20if=20(uname=20(&un)=20<=20=
-0)=0A+=20=20=20=20return=200;=0A+=0A+=20=20return=20strcmp=20=
-(un.machine,=20"x86_64")=20=3D=3D=200;=0A+}=0A+=0A+const=20char=20*=0A=
-+grub_install_get_default_x86_platform=20(void)=0A+{=0A+=20=20if=20=
-(is_64_kernel=20())=0A+=20=20=20=20return=20"x86_64-efi";=0A+=20=20else=0A=
-+=20=20=20=20return=20"i386-efi";=0A+}=0Adiff=20--git=20=
-a/grub-core/osdep/platform.c=20b/grub-core/osdep/platform.c=0Aindex=20=
-441d152..bc81b8f=20100644=0A---=20a/grub-core/osdep/platform.c=0A+++=20=
-b/grub-core/osdep/platform.c=0A@@=20-4,6=20+4,8=20@@=0A=20#include=20=
-"windows/platform.c"=0A=20#elif=20defined=20(__MINGW32__)=20||=20defined=20=
-(__CYGWIN__)=20||=20defined=20(__AROS__)=0A=20#include=20=
-"basic/no_platform.c"=0A+#elif=20defined=20(__APPLE__)=0A+#include=20=
-"apple/platform.c"=0A=20#else=0A=20#include=20"basic/platform.c"=0A=20=
-#endif=0A--=20=0A1.8.4=0A=0A=
+I see that this condition is added to address LVM/RAID configurations.
+But, I guess it is similar to LVM/LUKS; is it not?
 
---Apple-Mail=_0AD0D7A3-73EB-4CFD-A90F-2BC2B7CFB029
-Content-Transfer-Encoding: 7bit
-Content-Type: text/plain;
-	charset=us-ascii
-
-
+I tried booting my setup with root devices addressed by UUID and it
+works.  In fact, some initramfs errors about not being to able to find
+volume group are no longer present.  I guess these errors were apparent
+when `root=/dev/mapper/vg0-root' parameter is used as the volume group
+`vg0' is only visible after decrypting the LUKS partition.  When the
+root device is addressed by UUID, the initramfs does not lookout for
+`vg0' before opening LUKS partition.
 
 Regards,
-Yves
---Apple-Mail=_0AD0D7A3-73EB-4CFD-A90F-2BC2B7CFB029--
+Sree
 
