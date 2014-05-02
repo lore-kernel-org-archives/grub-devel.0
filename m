@@ -1,53 +1,48 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Wfu22-0006k8-3Q
-	for mharc-grub-devel@gnu.org; Thu, 01 May 2014 12:40:22 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:48699)
+	id 1Wg14i-0005Ia-76
+	for mharc-grub-devel@gnu.org; Thu, 01 May 2014 20:11:36 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:53684)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1Wfu1r-0006ip-9Z
-	for grub-devel@gnu.org; Thu, 01 May 2014 12:40:20 -0400
+	(envelope-from <joseph.t.mroczek@intel.com>) id 1Wg14a-0005HN-Q0
+	for grub-devel@gnu.org; Thu, 01 May 2014 20:11:35 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1Wfu1g-0001Sy-Pp
-	for grub-devel@gnu.org; Thu, 01 May 2014 12:40:11 -0400
-Received: from mail-la0-x22c.google.com ([2a00:1450:4010:c03::22c]:50792)
+	(envelope-from <joseph.t.mroczek@intel.com>) id 1Wg14U-0006Fr-6r
+	for grub-devel@gnu.org; Thu, 01 May 2014 20:11:28 -0400
+Received: from mga09.intel.com ([134.134.136.24]:18053)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1Wfu1g-0001SS-DJ
-	for grub-devel@gnu.org; Thu, 01 May 2014 12:40:00 -0400
-Received: by mail-la0-f44.google.com with SMTP id hr17so2321249lab.17
-	for <grub-devel@gnu.org>; Thu, 01 May 2014 09:39:59 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=date:from:to:cc:subject:message-id:in-reply-to:references
-	:mime-version:content-type;
-	bh=CxbrObiQDkIK0msdwdlVc9sZEdJa572U+djZimrDfgo=;
-	b=LFTRYfHUv2DYCrl/CMwZTRWEfFLhSsYRrKbIQ33xHhtZGBd3PxktDpiy9AITuBIckc
-	hwzee9xMMfMwgNqDWAC0409WJomY3QOlWVTWsDsdCgt+UqqY9Qn6yqTS5hXS2mtt9u0r
-	AhBjBzZEaerfpNDg7k1yi8gM1FCELc3hnjN3E9wnhDIhJSMuxo+j5Cb4/Z3pdFuK4I0f
-	QUB5T2KsWjyIwkATIxplmoFhlzo1y9oaGT6U2YQi7l8lcWDk6l5Tf04niWVksvEE03K6
-	aJBhgP2coUKssh1a/hUrwrNS9pKdksUkxnW1Kl/QSMfeyZTMfu8bWrtknR3cdffx0cyX
-	xORA==
-X-Received: by 10.112.150.162 with SMTP id uj2mr506162lbb.52.1398962399057;
-	Thu, 01 May 2014 09:39:59 -0700 (PDT)
-Received: from opensuse.site (ppp37-190-15-130.pppoe.spdop.ru. [37.190.15.130])
-	by mx.google.com with ESMTPSA id dl4sm30415412lbc.4.2014.05.01.09.39.57
-	for <multiple recipients>
-	(version=SSLv3 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Thu, 01 May 2014 09:39:57 -0700 (PDT)
-Date: Thu, 1 May 2014 20:39:56 +0400
-From: Andrey Borzenkov <arvidjaar@gmail.com>
+	(envelope-from <joseph.t.mroczek@intel.com>) id 1Wg14T-0006Fh-P9
+	for grub-devel@gnu.org; Thu, 01 May 2014 20:11:22 -0400
+Received: from orsmga002.jf.intel.com ([10.7.209.21])
+	by orsmga102.jf.intel.com with ESMTP; 01 May 2014 17:06:24 -0700
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="4.97,968,1389772800"; 
+	d="diff'?scan'208";a="533406359"
+Received: from orsmsx103.amr.corp.intel.com ([10.22.225.130])
+	by orsmga002.jf.intel.com with ESMTP; 01 May 2014 17:11:08 -0700
+Received: from orsmsx109.amr.corp.intel.com ([169.254.2.222]) by
+	ORSMSX103.amr.corp.intel.com ([169.254.2.198]) with mapi id
+	14.03.0123.003; Thu, 1 May 2014 17:11:07 -0700
+From: "Mroczek, Joseph T" <joseph.t.mroczek@intel.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: Unable to run grub-mkrescue powerpc ISO in QEMU
-Message-ID: <20140501203956.5ca5d660@opensuse.site>
-In-Reply-To: <53412598.8070801@gmail.com>
-References: <20140406082457.5c46f78c@opensuse.site>
-	<53412598.8070801@gmail.com>
-X-Mailer: Claws Mail 3.9.2 (GTK+ 2.24.22; x86_64-suse-linux-gnu)
-Mime-Version: 1.0
-Content-Type: multipart/signed; micalg=PGP-SHA1;
-	boundary="Sig_/RzN+a9k0rZgTWIS+WM84nZX";
-	protocol="application/pgp-signature"
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:4010:c03::22c
-Cc: phcoder@gmail.com
+Subject: RE: RFC Patch [0/2] PXE Add support for proxy DHCP
+Thread-Topic: RFC Patch [0/2] PXE Add support for proxy DHCP
+Thread-Index: Ac9bZgbK/xJMyQNnTDGT+UDzlA/udgBdkMkAAi91/PA=
+Date: Fri, 2 May 2014 00:11:07 +0000
+Message-ID: <6D165E863E048E4D86C25F15CEA532979767E5C2@ORSMSX109.amr.corp.intel.com>
+References: <6D165E863E048E4D86C25F15CEA5329797665DF1@ORSMSX109.amr.corp.intel.com>
+	<5353D436.60007@gmail.com>
+In-Reply-To: <5353D436.60007@gmail.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach: yes
+X-MS-TNEF-Correlator: 
+x-originating-ip: [10.22.254.140]
+Content-Type: multipart/mixed;
+	boundary="_002_6D165E863E048E4D86C25F15CEA532979767E5C2ORSMSX109amrcor_"
+MIME-Version: 1.0
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 134.134.136.24
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -60,126 +55,213 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 01 May 2014 16:40:20 -0000
+X-List-Received-Date: Fri, 02 May 2014 00:11:35 -0000
 
---Sig_/RzN+a9k0rZgTWIS+WM84nZX
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+--_002_6D165E863E048E4D86C25F15CEA532979767E5C2ORSMSX109amrcor_
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 
-=D0=92 Sun, 06 Apr 2014 11:59:52 +0200
-Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com> =D0=BF=D0=B8=
-=D1=88=D0=B5=D1=82:
+PiBGcm9tOiBWbGFkaW1pciAnZi1jb2Rlci9waGNvZGVyJyBTZXJiaW5lbmtvDQo+IFNlbnQ6IFN1
+bmRheSwgQXByaWwgMjAsIDIwMTQgNzowNiBBTQ0KPiANCj4gT24gMTkuMDQuMjAxNCAwMjoyNiwg
+TXJvY3playwgSm9zZXBoIFQgd3JvdGU6DQo+ID4gSGVsbG86DQo+ID4NCj4gPiBDdXJyZW50bHks
+IGdydWIgZG9lcyBub3Qgc3VwcG9ydCBnZXR0aW5nIGJvb3Qgc2VydmVyIGluZm9ybWF0aW9uIGZy
+b20gYQ0KPiBwcm94eSBESENQIHNlcnZlci4gVGhpcyBwYXRjaCBzZXQgYWRkcyB0aGlzIHN1cHBv
+cnQgZm9yIEVGSS4gSWYgdGhlIGFwcHJvYWNoIGlzDQo+IGdvb2QsIEkgd2lsbCBnbyBiYWNrIGFu
+ZCBjcmVhdGUgYSBpMzg2LXBjIHBhdGNoIGFzIHdlbGwuDQo+ID4NCj4gPiBJdCB3b3JrcyBieSBj
+b21iaW5pbmcgdGhlIGNvbnRlbnRzIGZyb20gdGhlIHR3byBESENQIHBhY2tldHMgaW50byBhDQo+
+IHNpbmdsZSBzb3VyY2UuIFRoaXMgc2VlbXMgc2ltcGxlciBhbmQgY2xlYW5lciB0aGFuIHVwZGF0
+aW5nIGFsbCB0aGUgREhDUA0KPiBjb2RlIHRvIHdvcmsgd2l0aCBtdWx0aXBsZSBwYWNrZXRzIGFu
+ZCBqdWdnbGluZyBwcmVjZWRlbmNlIGFjcm9zcyBhbGwgdGhlDQo+IG9wdGlvbnMuDQo+ID4NCj4g
+PiBBbnkgaGVscCBpbiBnZXR0aW5nIHRoaXMgc3VwcG9ydCBpbnRvIGdydWIgd291bGQgYmUgZ3Jl
+YXRseSBhcHByZWNpYXRlZC4NCj4gPg0KPiBXZSBoYXZlIHBhdGNoIGZvciBzaW1pbGFyIHByb2Js
+ZW0gZm9yIGkzODYtcGMgcG9ydCAoYXR0YWNoZWQpLg0KPiBUaGUgbWFpbiBwcm9ibGVtIHdpdGgg
+aXQgaXMgdGhhdCBpdCB3YXNuJ3QgdGVzdGVkLiBJZiB5b3UgY2FuIGNvbmZpcm0gdGhhdCBpdA0K
+PiB3b3JrcyBmb3IgRUZJIGFzIHdlbGwgKGFmdGVyIGFkYXB0YXRpb25zIGZyb20geW91ciBwYXRj
+aCksIHdlIGNvdWxkIGNvbW1pdA0KPiBweGUyLmRpZmYgYW5kIG5lY2Vzc2FycnkgYWRhcHRhdGlv
+bnMgb24gdG9wIG9mIGl0Lg0KPiA+IH5qb2UNCg0KQXR0YWNoZWQgaXMgYW4gdXBkYXRlZCB2ZXJz
+aW9uIG9mIHRoZSBwYXRjaC4gSXQgaXMgYWdhaW5zdCBncnViLTIuMDJ+YmV0YTIuIEkgaGF2ZSB0
+ZXN0ZWQgdGhlIGZvbGxvd2luZyBlbnZpcm9ubWVudHM6IGkzODYtcGMtcHhlLCBpMzg2LWVmaSwg
+YW5kIHg4Nl82NC1lZmkuIEFsbCBuZXR3b3JrIHZhcmlhYmxlcyBleGNlcHQgYm9vdCBmaWxlbmFt
+ZSB3ZXJlIHNldCBwcm9wZXJseSAoZXhwZWN0ZWQpLCBhbmQgSSB3YXMgYWJsZSB0byBjb250aW51
+ZSBib290IG5vcm1hbGx5LiBUaGVyZSBpcyBvbmUgY2F2ZWF0LCBJIGhhZCB0byBhZGQgdGhlIHBh
+dGNoIHRvIGNvcnJlY3Qgcm91dGluZyBiZWhhdmlvciBmb3IgdGhlIGJvb3Qgc2VydmVyIHRoYXQg
+SSBwcmV2aW91c2x5IHByb3Bvc2VkLiBJIGRvbuKAmXQgZmVlbCB0aGF0IGlzIHJlbGV2YW50IHRv
+IHRoZSB2YWxpZGl0eSBvZiB0aGlzIHBhdGNoLiANCg0KUGxlYXNlIGxldCBtZSBrbm93IGlmIHRo
+ZXJlIGlzIGFueXRoaW5nIEkgY2FuIGRvIHRvIGFzc2lzdCB3aXRoIGludGVncmF0aW9uIG9mIHRo
+aXMgc3VwcG9ydC4NCg0KfmpvZQ0KDQoNCg==
 
-> On 06.04.2014 06:24, Andrey Borzenkov wrote:
-> > Using "qemu-system-ppc -cdrom /tmp/grub2-ppc.iso -boot d
-> > -nographic" (-nographic just to capture output) I get
-> >=20
-> CNR with either upstream or phcoder/no-libgcc. Do you put anything in
-> grub.cfg?
+--_002_6D165E863E048E4D86C25F15CEA532979767E5C2ORSMSX109amrcor_
+Content-Type: application/octet-stream; name="pxe2.2.diff"
+Content-Description: pxe2.2.diff
+Content-Disposition: attachment; filename="pxe2.2.diff"; size=9305;
+	creation-date="Fri, 02 May 2014 00:10:06 GMT";
+	modification-date="Fri, 02 May 2014 00:03:13 GMT"
+Content-Transfer-Encoding: base64
 
-grub.cfg is empty. Not sure what exactly changed but using QEMU 2.0 +
-current no-libgcc tip + whatever was changed in build system I now get
-grub prompt but it fails to access devices. Looks like something is
-missing in OBP? Could you show your command line you use to start grub?
+ZGlmZiAtTmF1cmIgZ3J1Yi0yLjAyfmJldGEyL2dydWItY29yZS9uZXQvYm9vdHAuYyBncnViLTIu
+MDJ+YmV0YTItcHhlMi1qdG0vZ3J1Yi1jb3JlL25ldC9ib290cC5jCi0tLSBncnViLTIuMDJ+YmV0
+YTIvZ3J1Yi1jb3JlL25ldC9ib290cC5jCTIwMTMtMTItMjQgMTE6NDA6MzEuMDAwMDAwMDAwIC0w
+NTAwCisrKyBncnViLTIuMDJ+YmV0YTItcHhlMi1qdG0vZ3J1Yi1jb3JlL25ldC9ib290cC5jCTIw
+MTQtMDUtMDEgMjA6MTM6MjYuMzk4MjA4NjAwIC0wNDAwCkBAIC0xNjEsMzMgKzE2MSwxNCBAQAog
+CiAjZGVmaW5lIE9GRlNFVF9PRih4LCB5KSAoKGdydWJfc2l6ZV90KSgoZ3J1Yl91aW50OF90ICop
+KCh5KS0+eCkgLSAoZ3J1Yl91aW50OF90ICopKHkpKSkKIAotc3RydWN0IGdydWJfbmV0X25ldHdv
+cmtfbGV2ZWxfaW50ZXJmYWNlICoKLWdydWJfbmV0X2NvbmZpZ3VyZV9ieV9kaGNwX2FjayAoY29u
+c3QgY2hhciAqbmFtZSwKLQkJCQlzdHJ1Y3QgZ3J1Yl9uZXRfY2FyZCAqY2FyZCwKLQkJCQlncnVi
+X25ldF9pbnRlcmZhY2VfZmxhZ3NfdCBmbGFncywKK3ZvaWQKK2dydWJfbmV0X3Byb2Nlc3NfZGhj
+cF9hY2sgKHN0cnVjdCBncnViX25ldF9uZXR3b3JrX2xldmVsX2ludGVyZmFjZSAqaW50ZXIsCiAJ
+CQkJY29uc3Qgc3RydWN0IGdydWJfbmV0X2Jvb3RwX3BhY2tldCAqYnAsCiAJCQkJZ3J1Yl9zaXpl
+X3Qgc2l6ZSwKIAkJCQlpbnQgaXNfZGVmLCBjaGFyICoqZGV2aWNlLCBjaGFyICoqcGF0aCkKIHsK
+LSAgZ3J1Yl9uZXRfbmV0d29ya19sZXZlbF9hZGRyZXNzX3QgYWRkcjsKLSAgZ3J1Yl9uZXRfbGlu
+a19sZXZlbF9hZGRyZXNzX3QgaHdhZGRyOwotICBzdHJ1Y3QgZ3J1Yl9uZXRfbmV0d29ya19sZXZl
+bF9pbnRlcmZhY2UgKmludGVyOwogICBpbnQgbWFzayA9IC0xOwogCi0gIGFkZHIudHlwZSA9IEdS
+VUJfTkVUX05FVFdPUktfTEVWRUxfUFJPVE9DT0xfSVBWNDsKLSAgYWRkci5pcHY0ID0gYnAtPnlv
+dXJfaXA7Ci0KLSAgaWYgKGRldmljZSkKLSAgICAqZGV2aWNlID0gMDsKLSAgaWYgKHBhdGgpCi0g
+ICAgKnBhdGggPSAwOwotCi0gIGdydWJfbWVtY3B5IChod2FkZHIubWFjLCBicC0+bWFjX2FkZHIs
+Ci0JICAgICAgIGJwLT5od19sZW4gPCBzaXplb2YgKGh3YWRkci5tYWMpID8gYnAtPmh3X2xlbgot
+CSAgICAgICA6IHNpemVvZiAoaHdhZGRyLm1hYykpOwotICBod2FkZHIudHlwZSA9IEdSVUJfTkVU
+X0xJTktfTEVWRUxfUFJPVE9DT0xfRVRIRVJORVQ7Ci0KLSAgaW50ZXIgPSBncnViX25ldF9hZGRf
+YWRkciAobmFtZSwgY2FyZCwgJmFkZHIsICZod2FkZHIsIGZsYWdzKTsKICAgaWYgKGJwLT5nYXRl
+d2F5X2lwKQogICAgIHsKICAgICAgIGdydWJfbmV0X25ldHdvcmtfbGV2ZWxfbmV0YWRkcmVzc190
+IHRhcmdldDsKQEAgLTE5OSw3ICsxODAsNyBAQAogICAgICAgdGFyZ2V0LmlwdjQubWFza3NpemUg
+PSAzMjsKICAgICAgIGd3LnR5cGUgPSBHUlVCX05FVF9ORVRXT1JLX0xFVkVMX1BST1RPQ09MX0lQ
+VjQ7CiAgICAgICBndy5pcHY0ID0gYnAtPmdhdGV3YXlfaXA7Ci0gICAgICBybmFtZSA9IGdydWJf
+eGFzcHJpbnRmICgiJXM6Z3ciLCBuYW1lKTsKKyAgICAgIHJuYW1lID0gZ3J1Yl94YXNwcmludGYg
+KCIlczpndyIsIGludGVyLT5uYW1lKTsKICAgICAgIGlmIChybmFtZSkKIAlncnViX25ldF9hZGRf
+cm91dGVfZ3cgKHJuYW1lLCB0YXJnZXQsIGd3KTsKICAgICAgIGdydWJfZnJlZSAocm5hbWUpOwpA
+QCAtMjA3LDE0ICsxODgsMTIgQEAKICAgICAgIHRhcmdldC50eXBlID0gR1JVQl9ORVRfTkVUV09S
+S19MRVZFTF9QUk9UT0NPTF9JUFY0OwogICAgICAgdGFyZ2V0LmlwdjQuYmFzZSA9IGJwLT5nYXRl
+d2F5X2lwOwogICAgICAgdGFyZ2V0LmlwdjQubWFza3NpemUgPSAzMjsKLSAgICAgIGdydWJfbmV0
+X2FkZF9yb3V0ZSAobmFtZSwgdGFyZ2V0LCBpbnRlcik7CisgICAgICBncnViX25ldF9hZGRfcm91
+dGUgKGludGVyLT5uYW1lLCB0YXJnZXQsIGludGVyKTsKICAgICB9CiAKICAgaWYgKHNpemUgPiBP
+RkZTRVRfT0YgKGJvb3RfZmlsZSwgYnApKQotICAgIHNldF9lbnZfbGltbl9ybyAobmFtZSwgImJv
+b3RfZmlsZSIsIChjaGFyICopIGJwLT5ib290X2ZpbGUsCisgICAgc2V0X2Vudl9saW1uX3JvIChp
+bnRlci0+bmFtZSwgImJvb3RfZmlsZSIsIChjaGFyICopIGJwLT5ib290X2ZpbGUsCiAJCSAgICAg
+c2l6ZW9mIChicC0+Ym9vdF9maWxlKSk7Ci0gIGlmIChpc19kZWYpCi0gICAgZ3J1Yl9uZXRfZGVm
+YXVsdF9zZXJ2ZXIgPSAwOwogICBpZiAoaXNfZGVmICYmICFncnViX25ldF9kZWZhdWx0X3NlcnZl
+ciAmJiBicC0+c2VydmVyX2lwKQogICAgIHsKICAgICAgIGdydWJfbmV0X2RlZmF1bHRfc2VydmVy
+ID0gZ3J1Yl94YXNwcmludGYgKCIlZC4lZC4lZC4lZCIsCkBAIC0yMjUsMTIgKzIwNCw2IEBACiAg
+ICAgICBncnViX3ByaW50X2Vycm9yICgpOwogICAgIH0KIAotICBpZiAoaXNfZGVmKQotICAgIHsK
+LSAgICAgIGdydWJfZW52X3NldCAoIm5ldF9kZWZhdWx0X2ludGVyZmFjZSIsIG5hbWUpOwotICAg
+ICAgZ3J1Yl9lbnZfZXhwb3J0ICgibmV0X2RlZmF1bHRfaW50ZXJmYWNlIik7Ci0gICAgfQotCiAg
+IGlmIChkZXZpY2UgJiYgISpkZXZpY2UgJiYgYnAtPnNlcnZlcl9pcCkKICAgICB7CiAgICAgICAq
+ZGV2aWNlID0gZ3J1Yl94YXNwcmludGYgKCJ0ZnRwLCVkLiVkLiVkLiVkIiwKQEAgLTI0Myw3ICsy
+MTYsNyBAQAogICBpZiAoc2l6ZSA+IE9GRlNFVF9PRiAoc2VydmVyX25hbWUsIGJwKQogICAgICAg
+JiYgYnAtPnNlcnZlcl9uYW1lWzBdKQogICAgIHsKLSAgICAgIHNldF9lbnZfbGltbl9ybyAobmFt
+ZSwgImRoY3Bfc2VydmVyX25hbWUiLCAoY2hhciAqKSBicC0+c2VydmVyX25hbWUsCisgICAgICBz
+ZXRfZW52X2xpbW5fcm8gKGludGVyLT5uYW1lLCAiZGhjcF9zZXJ2ZXJfbmFtZSIsIChjaGFyICop
+IGJwLT5zZXJ2ZXJfbmFtZSwKIAkJICAgICAgIHNpemVvZiAoYnAtPnNlcnZlcl9uYW1lKSk7CiAg
+ICAgICBpZiAoaXNfZGVmICYmICFncnViX25ldF9kZWZhdWx0X3NlcnZlcikKIAl7CkBAIC0yNTcs
+NyArMjMwLDggQEAKIAl9CiAgICAgfQogCi0gIGlmIChzaXplID4gT0ZGU0VUX09GIChib290X2Zp
+bGUsIGJwKSAmJiBwYXRoKQorICBpZiAoc2l6ZSA+IE9GRlNFVF9PRiAoYm9vdF9maWxlLCBicCkg
+JiYgcGF0aCAmJiAhKnBhdGgKKyAgICAgICYmIGJwLT5ib290X2ZpbGVbMF0pCiAgICAgewogICAg
+ICAgKnBhdGggPSBncnViX3N0cm5kdXAgKGJwLT5ib290X2ZpbGUsIHNpemVvZiAoYnAtPmJvb3Rf
+ZmlsZSkpOwogICAgICAgZ3J1Yl9wcmludF9lcnJvciAoKTsKQEAgLTI3Miw4ICsyNDYsNDYgQEAK
+IAl9CiAgICAgfQogICBpZiAoc2l6ZSA+IE9GRlNFVF9PRiAodmVuZG9yLCBicCkpCi0gICAgcGFy
+c2VfZGhjcF92ZW5kb3IgKG5hbWUsICZicC0+dmVuZG9yLCBzaXplIC0gT0ZGU0VUX09GICh2ZW5k
+b3IsIGJwKSwgJm1hc2spOworICAgIHBhcnNlX2RoY3BfdmVuZG9yIChpbnRlci0+bmFtZSwgJmJw
+LT52ZW5kb3IsIHNpemUgLSBPRkZTRVRfT0YgKHZlbmRvciwgYnApLCAmbWFzayk7CiAgIGdydWJf
+bmV0X2FkZF9pcHY0X2xvY2FsIChpbnRlciwgbWFzayk7Cit9CisKKworc3RydWN0IGdydWJfbmV0
+X25ldHdvcmtfbGV2ZWxfaW50ZXJmYWNlICoKK2dydWJfbmV0X2NvbmZpZ3VyZV9ieV9kaGNwX2Fj
+ayAoY29uc3QgY2hhciAqbmFtZSwKKwkJCQlzdHJ1Y3QgZ3J1Yl9uZXRfY2FyZCAqY2FyZCwKKwkJ
+CQlncnViX25ldF9pbnRlcmZhY2VfZmxhZ3NfdCBmbGFncywKKwkJCQljb25zdCBzdHJ1Y3QgZ3J1
+Yl9uZXRfYm9vdHBfcGFja2V0ICpicCwKKwkJCQlncnViX3NpemVfdCBzaXplLAorCQkJCWludCBp
+c19kZWYsIGNoYXIgKipkZXZpY2UsIGNoYXIgKipwYXRoKQoreworICBncnViX25ldF9uZXR3b3Jr
+X2xldmVsX2FkZHJlc3NfdCBhZGRyOworICBncnViX25ldF9saW5rX2xldmVsX2FkZHJlc3NfdCBo
+d2FkZHI7CisgIHN0cnVjdCBncnViX25ldF9uZXR3b3JrX2xldmVsX2ludGVyZmFjZSAqaW50ZXI7
+CisKKyAgYWRkci50eXBlID0gR1JVQl9ORVRfTkVUV09SS19MRVZFTF9QUk9UT0NPTF9JUFY0Owor
+ICBhZGRyLmlwdjQgPSBicC0+eW91cl9pcDsKKworICBpZiAoZGV2aWNlKQorICAgICpkZXZpY2Ug
+PSAwOworICBpZiAocGF0aCkKKyAgICAqcGF0aCA9IDA7CisKKyAgZ3J1Yl9tZW1jcHkgKGh3YWRk
+ci5tYWMsIGJwLT5tYWNfYWRkciwKKwkgICAgICAgYnAtPmh3X2xlbiA8IHNpemVvZiAoaHdhZGRy
+Lm1hYykgPyBicC0+aHdfbGVuCisJICAgICAgIDogc2l6ZW9mIChod2FkZHIubWFjKSk7CisgIGh3
+YWRkci50eXBlID0gR1JVQl9ORVRfTElOS19MRVZFTF9QUk9UT0NPTF9FVEhFUk5FVDsKKworICBp
+bnRlciA9IGdydWJfbmV0X2FkZF9hZGRyIChuYW1lLCBjYXJkLCAmYWRkciwgJmh3YWRkciwgZmxh
+Z3MpOworCisgIGlmIChpc19kZWYpCisgICAgeworICAgICAgZ3J1Yl9lbnZfc2V0ICgibmV0X2Rl
+ZmF1bHRfaW50ZXJmYWNlIiwgbmFtZSk7CisgICAgICBncnViX2Vudl9leHBvcnQgKCJuZXRfZGVm
+YXVsdF9pbnRlcmZhY2UiKTsKKyAgICAgIGdydWJfbmV0X2RlZmF1bHRfc2VydmVyID0gMDsKKyAg
+ICB9CisKKyAgZ3J1Yl9uZXRfcHJvY2Vzc19kaGNwX2FjayAoaW50ZXIsIGJwLCBzaXplLCBpc19k
+ZWYsIGRldmljZSwgcGF0aCk7CiAgIAogICBpbnRlci0+ZGhjcF9hY2sgPSBncnViX21hbGxvYyAo
+c2l6ZSk7CiAgIGlmIChpbnRlci0+ZGhjcF9hY2spCmRpZmYgLU5hdXJiIGdydWItMi4wMn5iZXRh
+Mi9ncnViLWNvcmUvbmV0L2RyaXZlcnMvZWZpL2VmaW5ldC5jIGdydWItMi4wMn5iZXRhMi1weGUy
+LWp0bS9ncnViLWNvcmUvbmV0L2RyaXZlcnMvZWZpL2VmaW5ldC5jCi0tLSBncnViLTIuMDJ+YmV0
+YTIvZ3J1Yi1jb3JlL25ldC9kcml2ZXJzL2VmaS9lZmluZXQuYwkyMDEzLTEyLTI0IDExOjI5OjI3
+LjAwMDAwMDAwMCAtMDUwMAorKysgZ3J1Yi0yLjAyfmJldGEyLXB4ZTItanRtL2dydWItY29yZS9u
+ZXQvZHJpdmVycy9lZmkvZWZpbmV0LmMJMjAxNC0wNS0wMSAxOTo1MDowNi43MzAyMDg2MDAgLTA0
+MDAKQEAgLTIyMyw2ICsyMjMsNyBAQAogewogICBzdHJ1Y3QgZ3J1Yl9uZXRfY2FyZCAqY2FyZDsK
+ICAgZ3J1Yl9lZmlfZGV2aWNlX3BhdGhfdCAqZHA7CisgIHN0cnVjdCBncnViX25ldF9uZXR3b3Jr
+X2xldmVsX2ludGVyZmFjZSAqaW50ZXI7CiAKICAgZHAgPSBncnViX2VmaV9nZXRfZGV2aWNlX3Bh
+dGggKGhuZCk7CiAgIGlmICghIGRwKQpAQCAtMjQ1LDExICsyNDYsMTkgQEAKICAgICBpZiAoISBw
+eGUpCiAgICAgICBjb250aW51ZTsKICAgICBweGVfbW9kZSA9IHB4ZS0+bW9kZTsKLSAgICBncnVi
+X25ldF9jb25maWd1cmVfYnlfZGhjcF9hY2sgKGNhcmQtPm5hbWUsIGNhcmQsIDAsCisgICAgaW50
+ZXIgPSBncnViX25ldF9jb25maWd1cmVfYnlfZGhjcF9hY2sgKGNhcmQtPm5hbWUsIGNhcmQsIDAs
+CiAJCQkJICAgIChzdHJ1Y3QgZ3J1Yl9uZXRfYm9vdHBfcGFja2V0ICopCiAJCQkJICAgICZweGVf
+bW9kZS0+ZGhjcF9hY2ssCiAJCQkJICAgIHNpemVvZiAocHhlX21vZGUtPmRoY3BfYWNrKSwKIAkJ
+CQkgICAgMSwgZGV2aWNlLCBwYXRoKTsKKworICAvKiBCb290IHNlcnZlciBQWEUgb3B0aW9ucyBh
+ZGQgYW5kIG92ZXJyaWRlIGJvb3QgZmlsZS9zZXJ2ZXIgKi8KKyAgIGlmIChweGVfbW9kZS0+cHJv
+eHlfb2ZmZXJfcmVjZWl2ZWQpCisgICAgIGdydWJfbmV0X3Byb2Nlc3NfZGhjcF9hY2sgKGludGVy
+LAorCQkJCShzdHJ1Y3QgZ3J1Yl9uZXRfYm9vdHBfcGFja2V0ICopCisJCQkJJnB4ZV9tb2RlLT5w
+cm94eV9vZmZlciwKKwkJCQlzaXplb2YgKHB4ZV9tb2RlLT5wcm94eV9vZmZlciksCisJCQkJMSwg
+ZGV2aWNlLCBwYXRoKTsKICAgICByZXR1cm47CiAgIH0KIH0KZGlmZiAtTmF1cmIgZ3J1Yi0yLjAy
+fmJldGEyL2dydWItY29yZS9uZXQvZHJpdmVycy9pMzg2L3BjL3B4ZS5jIGdydWItMi4wMn5iZXRh
+Mi1weGUyLWp0bS9ncnViLWNvcmUvbmV0L2RyaXZlcnMvaTM4Ni9wYy9weGUuYwotLS0gZ3J1Yi0y
+LjAyfmJldGEyL2dydWItY29yZS9uZXQvZHJpdmVycy9pMzg2L3BjL3B4ZS5jCTIwMTMtMTItMjQg
+MTE6Mjk6MjcuMDAwMDAwMDAwIC0wNTAwCisrKyBncnViLTIuMDJ+YmV0YTItcHhlMi1qdG0vZ3J1
+Yi1jb3JlL25ldC9kcml2ZXJzL2kzODYvcGMvcHhlLmMJMjAxNC0wNS0wMSAxOTo1MDowNi43MjYy
+MDg2MDAgLTA0MDAKQEAgLTM2MCwxNSArMzYwLDI0IEBACiBncnViX3BjX25ldF9jb25maWdfcmVh
+bCAoY2hhciAqKmRldmljZSwgY2hhciAqKnBhdGgpCiB7CiAgIHN0cnVjdCBncnViX25ldF9ib290
+cF9wYWNrZXQgKmJwOworICBzdHJ1Y3QgZ3J1Yl9uZXRfbmV0d29ya19sZXZlbF9pbnRlcmZhY2Ug
+KmludGVyOwogCiAgIGJwID0gZ3J1Yl9weGVfZ2V0X2NhY2hlZCAoR1JVQl9QWEVOVl9QQUNLRVRf
+VFlQRV9ESENQX0FDSyk7CiAKICAgaWYgKCFicCkKICAgICByZXR1cm47Ci0gIGdydWJfbmV0X2Nv
+bmZpZ3VyZV9ieV9kaGNwX2FjayAoInB4ZSIsICZncnViX3B4ZV9jYXJkLCAwLAorICBpbnRlciA9
+IGdydWJfbmV0X2NvbmZpZ3VyZV9ieV9kaGNwX2FjayAoInB4ZSIsICZncnViX3B4ZV9jYXJkLCAw
+LAogCQkJCSAgYnAsIEdSVUJfUFhFX0JPT1RQX1NJWkUsCiAJCQkJICAxLCBkZXZpY2UsIHBhdGgp
+OwogCisKKyAgLyogQm9vdCBzZXJ2ZXIgUFhFIG9wdGlvbnMgYWRkIGFuZCBvdmVycmlkZSBib290
+IGZpbGUvc2VydmVyICovCisgIGJwID0gZ3J1Yl9weGVfZ2V0X2NhY2hlZCAoR1JVQl9QWEVOVl9Q
+QUNLRVRfVFlQRV9DQUNIRURfUkVQTFkpOworCisKKyAgaWYgKGJwKQorICAgIGdydWJfbmV0X3By
+b2Nlc3NfZGhjcF9hY2sgKGludGVyLCBicCwgR1JVQl9QWEVfQk9PVFBfU0laRSwKKwkJCSAgICAg
+ICAxLCBkZXZpY2UsIHBhdGgpOwogfQogCiBzdGF0aWMgc3RydWN0IGdydWJfcHJlYm9vdCAqZmlu
+aV9obmQ7CmRpZmYgLU5hdXJiIGdydWItMi4wMn5iZXRhMi9pbmNsdWRlL2dydWIvZWZpL2FwaS5o
+IGdydWItMi4wMn5iZXRhMi1weGUyLWp0bS9pbmNsdWRlL2dydWIvZWZpL2FwaS5oCi0tLSBncnVi
+LTIuMDJ+YmV0YTIvaW5jbHVkZS9ncnViL2VmaS9hcGkuaAkyMDEzLTEyLTI0IDEyOjA0OjU0LjAw
+MDAwMDAwMCAtMDUwMAorKysgZ3J1Yi0yLjAyfmJldGEyLXB4ZTItanRtL2luY2x1ZGUvZ3J1Yi9l
+ZmkvYXBpLmgJMjAxNC0wNS0wMSAxOTo1MDowNi43MzAyMDg2MDAgLTA0MDAKQEAgLTUyNiw3ICs1
+MjYsNyBAQAogdHlwZWRlZiBncnViX3VpbnQ4X3QgZ3J1Yl9lZmlfbWFjX2FkZHJlc3NfdFszMl07
+CiB0eXBlZGVmIGdydWJfdWludDhfdCBncnViX2VmaV9pcHY0X2FkZHJlc3NfdFs0XTsKIHR5cGVk
+ZWYgZ3J1Yl91aW50MTZfdCBncnViX2VmaV9pcHY2X2FkZHJlc3NfdFs4XTsKLXR5cGVkZWYgZ3J1
+Yl91aW50OF90IGdydWJfZWZpX2lwX2FkZHJlc3NfdFs4XSBfX2F0dHJpYnV0ZV9fICgoYWxpZ25l
+ZCg0KSkpOwordHlwZWRlZiBncnViX3VpbnQ4X3QgZ3J1Yl9lZmlfaXBfYWRkcmVzc190WzE2XSBf
+X2F0dHJpYnV0ZV9fICgoYWxpZ25lZCg0KSkpOwogdHlwZWRlZiBncnViX2VmaV91aW50NjRfdCBn
+cnViX2VmaV9waHlzaWNhbF9hZGRyZXNzX3Q7CiB0eXBlZGVmIGdydWJfZWZpX3VpbnQ2NF90IGdy
+dWJfZWZpX3ZpcnR1YWxfYWRkcmVzc190OwogCkBAIC0xMzQyLDEyICsxMzQyLDMzIEBACiAKIHR5
+cGVkZWYgc3RydWN0IGdydWJfZWZpX3B4ZV9tb2RlCiB7Ci0gIGdydWJfdWludDhfdCB1bnVzZWRb
+NTJdOworICBncnViX3VpbnQ4X3Qgc3RhcnRlZDsKKyAgZ3J1Yl91aW50OF90IGlwdjZfYXZhaWxh
+YmxlOworICBncnViX3VpbnQ4X3QgaXB2Nl9zdXBwb3J0ZWQ7CisgIGdydWJfdWludDhfdCB1c2lu
+Z19pcHY2OworICBncnViX3VpbnQ4X3QgYmlzX3N1cHBvcnRlZDsKKyAgZ3J1Yl91aW50OF90IGJp
+c19kZXRlY3RlZDsKKyAgZ3J1Yl91aW50OF90IGF1dG9fYXJwOworICBncnViX3VpbnQ4X3Qgc2Vu
+ZF9ndWlkOworICBncnViX3VpbnQ4X3QgZGhjcF9kaXNjb3Zlcl92YWxpZDsKKyAgZ3J1Yl91aW50
+OF90IGRoY3BfYWNrX3JlY2VpdmVkOworICBncnViX3VpbnQ4X3QgcHJveHlfb2ZmZXJfcmVjZWl2
+ZWQ7CisgIGdydWJfdWludDhfdCBweGVfZGlzY292ZXJfdmFsaWQ7CisgIGdydWJfdWludDhfdCBw
+eGVfcmVwbHlfcmVjZWl2ZWQ7CisgIGdydWJfdWludDhfdCBweGVfYmlzX3JlcGx5X3JlY2VpdmVk
+OworICBncnViX3VpbnQ4X3QgaWNtcF9lcnJvcl9yZWNlaXZlZDsKKyAgZ3J1Yl91aW50OF90IHRm
+dHBfZXJyb3JfcmVjZWl2ZWQ7CisgIGdydWJfdWludDhfdCBtYWtlX2NhbGxiYWNrczsKKyAgZ3J1
+Yl91aW50OF90IHR0bDsKKyAgZ3J1Yl91aW50OF90IHRvczsKKyAgZ3J1Yl9lZmlfaXBfYWRkcmVz
+c190IHN0YXRpb25faXA7CisgIGdydWJfZWZpX2lwX2FkZHJlc3NfdCBzdWJuZXRfbWFzazsKICAg
+Z3J1Yl9lZmlfcHhlX3BhY2tldF90IGRoY3BfZGlzY292ZXI7CiAgIGdydWJfZWZpX3B4ZV9wYWNr
+ZXRfdCBkaGNwX2FjazsKICAgZ3J1Yl9lZmlfcHhlX3BhY2tldF90IHByb3h5X29mZmVyOwogICBn
+cnViX2VmaV9weGVfcGFja2V0X3QgcHhlX2Rpc2NvdmVyOwogICBncnViX2VmaV9weGVfcGFja2V0
+X3QgcHhlX3JlcGx5OworICBncnViX2VmaV9weGVfcGFja2V0X3QgcHhlX2Jpc19yZXBseTsKIH0g
+Z3J1Yl9lZmlfcHhlX21vZGVfdDsKIAogdHlwZWRlZiBzdHJ1Y3QgZ3J1Yl9lZmlfcHhlCmRpZmYg
+LU5hdXJiIGdydWItMi4wMn5iZXRhMi9pbmNsdWRlL2dydWIvbmV0LmggZ3J1Yi0yLjAyfmJldGEy
+LXB4ZTItanRtL2luY2x1ZGUvZ3J1Yi9uZXQuaAotLS0gZ3J1Yi0yLjAyfmJldGEyL2luY2x1ZGUv
+Z3J1Yi9uZXQuaAkyMDEzLTEyLTI0IDExOjQwOjMxLjAwMDAwMDAwMCAtMDUwMAorKysgZ3J1Yi0y
+LjAyfmJldGEyLXB4ZTItanRtL2luY2x1ZGUvZ3J1Yi9uZXQuaAkyMDE0LTA1LTAxIDE5OjUwOjA2
+LjcyNjIwODYwMCAtMDQwMApAQCAtNDQ0LDYgKzQ0NCwxMiBAQAogCQkJCWdydWJfc2l6ZV90IHNp
+emUsCiAJCQkJaW50IGlzX2RlZiwgY2hhciAqKmRldmljZSwgY2hhciAqKnBhdGgpOwogCit2b2lk
+CitncnViX25ldF9wcm9jZXNzX2RoY3BfYWNrIChzdHJ1Y3QgZ3J1Yl9uZXRfbmV0d29ya19sZXZl
+bF9pbnRlcmZhY2UgKmludGVyLAorCQkJICAgY29uc3Qgc3RydWN0IGdydWJfbmV0X2Jvb3RwX3Bh
+Y2tldCAqYnAsCisJCQkgICBncnViX3NpemVfdCBzaXplLAorCQkJICAgaW50IGlzX2RlZiwgY2hh
+ciAqKmRldmljZSwgY2hhciAqKnBhdGgpOworCiBncnViX2Vycl90CiBncnViX25ldF9hZGRfaXB2
+NF9sb2NhbCAoc3RydWN0IGdydWJfbmV0X25ldHdvcmtfbGV2ZWxfaW50ZXJmYWNlICppbmYsCiAJ
+CQkgaW50IG1hc2spOwo=
 
-bor@opensuse:~> qemu-system-ppc -cdrom /tmp/grub2-ppc.iso -boot d -hda /dat=
-astore/kvm/btrfs/hda.img -nographic
-Warning: default mac address being used, creating potential for address con=
-flict
-
->> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
->> OpenBIOS 1.1 [Mar 10 2014 08:42]
->> Configuration device id QEMU version 1 machine id 2
->> CPUs: 1
->> Memory: 128M
->> UUID: 00000000-0000-0000-0000-000000000000
->> CPU type PowerPC,750
-Welcome to OpenBIOS v1.1 built on Mar 10 2014 08:42
-Trying cd:,\\:tbxi...
-call-method color!: exception -21=20
->> call-method color! failed with error ffffffdf
-call-method color!: exception -21=20
->> call-method color! failed with error ffffffdf
-call-method color!: exception -21=20
->> call-method color! failed with error ffffffdf
-call-method color!: exception -21=20
->> call-method color! failed with error ffffffdf
-call-method color!: exception -21=20
->> call-method color! failed with error ffffffdf
-call-method color!: exception -21=20
->> call-method color! failed with error ffffffdf
-call-method color!: exception -21=20
->> call-method color! failed with error ffffffdf
-call-method color!: exception -21=20
->> call-method color! failed with error ffffffdf
-Welcome to GRUB!
-
-call-method block-size: exception -21=20
->> call-method block-size failed with error ffffffdf
-call-method block-size: exception -21=20
->> call-method block-size failed with error ffffffdf
-call-method block-size: exception -21=20
->> call-method block-size failed with error ffffffdf
-call-method block-size: exception -21=20
->> call-method block-size failed with error ffffffdf
-call-method block-size: exception -21=20
->> call-method block-size failed with error ffffffdf
-call-method block-size: exception -21=20
->> call-method block-size failed with error ffffffdf
-call-method block-size: exception -21=20
->> call-method block-size failed with error ffffffdf
-call-method block-size: exception -21=20
->> call-method block-size failed with error ffffffdf
-call-method block-size: exception -21=20
->> call-method block-size failed with error ffffffdf
-call-method block-size: exception -21=20
->> call-method block-size failed with error ffffffdf
-call-method block-size: exception -21=20
->> call-method block-size failed with error ffffffdf
-call-method block-size: exception -21=20
->> call-method block-size failed with error ffffffdf
-
-
-
-                          GNU GRUB  version 2.02~beta2
-
-   Minimal BASH-like line editing is supported. For the first word, TAB  =20
-   lists possible command completions. Anywhere else TAB lists possible  =20
-   device or file completions.                                           =20
-
-
-grub> insmod disk
-call-mlshod block-size: exception -21=20
-call-method block-size: exception -21 error ffffffdf
->> call-method block-size failed with error ffffffdf
-(ieee1275/ide0) call-method block-size: exception -21=20
->> call-method block-size failed with error ffffffdf
-(ieee1275//pci@80000000/mac-io@3/ata-1@20000/disk@0) call-method block-size=
-: exception -21=20
->> call-method block-size failed with error ffffffdf
-(ieee1275/
-/pci@80000000/mac-io@3/ata-2@21000/cdrom@0) call-method block-size: excepti=
-on -21=20
->> call-method block-size failed with error ffffffdf
-
-grub>=20
-
-
-
-
---Sig_/RzN+a9k0rZgTWIS+WM84nZX
-Content-Type: application/pgp-signature; name=signature.asc
-Content-Disposition: attachment; filename=signature.asc
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v2.0.22 (GNU/Linux)
-
-iEYEARECAAYFAlNieNwACgkQR6LMutpd94zIRQCfbbCJCvxEP7BrzM6+AYYhHTBN
-b10AoJagSsiM7dHC7mzKztvv6nMSeDHJ
-=J9bN
------END PGP SIGNATURE-----
-
---Sig_/RzN+a9k0rZgTWIS+WM84nZX--
+--_002_6D165E863E048E4D86C25F15CEA532979767E5C2ORSMSX109amrcor_--
 
