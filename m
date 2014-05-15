@@ -1,43 +1,50 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1WkyRW-0004AV-6P
-	for mharc-grub-devel@gnu.org; Thu, 15 May 2014 12:23:38 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:34398)
+	id 1Wl2Ag-0003MD-Cu
+	for mharc-grub-devel@gnu.org; Thu, 15 May 2014 16:22:30 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:45804)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jpacner@redhat.com>) id 1WkyRO-0004AF-CJ
-	for grub-devel@gnu.org; Thu, 15 May 2014 12:23:36 -0400
+	(envelope-from <bruce.dubbs@gmail.com>) id 1Wl2AW-0003LO-0S
+	for grub-devel@gnu.org; Thu, 15 May 2014 16:22:28 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jpacner@redhat.com>) id 1WkyRI-0007lC-8E
-	for grub-devel@gnu.org; Thu, 15 May 2014 12:23:30 -0400
-Received: from mx1.redhat.com ([209.132.183.28]:45810)
+	(envelope-from <bruce.dubbs@gmail.com>) id 1Wl2AL-0000No-Fr
+	for grub-devel@gnu.org; Thu, 15 May 2014 16:22:19 -0400
+Received: from mail-ob0-x233.google.com ([2607:f8b0:4003:c01::233]:50202)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jpacner@redhat.com>) id 1WkyRI-0007l6-0x
-	for grub-devel@gnu.org; Thu, 15 May 2014 12:23:24 -0400
-Received: from int-mx13.intmail.prod.int.phx2.redhat.com
-	(int-mx13.intmail.prod.int.phx2.redhat.com [10.5.11.26])
-	by mx1.redhat.com (8.14.4/8.14.4) with ESMTP id s4FGNLtc027853
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256
-	verify=OK); Thu, 15 May 2014 12:23:21 -0400
-Received: from [10.34.4.148] (unused-4-148.brq.redhat.com [10.34.4.148])
-	by int-mx13.intmail.prod.int.phx2.redhat.com (8.14.4/8.14.4) with ESMTP
-	id s4FGNIeU030574
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES128-SHA bits=128 verify=NO);
-	Thu, 15 May 2014 12:23:20 -0400
-Message-ID: <5374E9F6.8040303@redhat.com>
-Date: Thu, 15 May 2014 18:23:18 +0200
-From: "jpacner@redhat.com" <jpacner@redhat.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:24.0) Gecko/20100101 Thunderbird/24.4.0
+	(envelope-from <bruce.dubbs@gmail.com>) id 1Wl2AL-0000Nb-BQ
+	for grub-devel@gnu.org; Thu, 15 May 2014 16:22:09 -0400
+Received: by mail-ob0-f179.google.com with SMTP id vb8so1896598obc.10
+	for <grub-devel@gnu.org>; Thu, 15 May 2014 13:22:08 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=message-id:date:from:user-agent:mime-version:to:subject
+	:content-type:content-transfer-encoding;
+	bh=23Zl5cZlCEi6NcCTTzv6US7sL8d7XQ84+1epgxlLlSI=;
+	b=FyEuwis8sfamERJkrFxxxxTpO62xgpkKZPyAr3c7XO9uIAlHAOPnJVme0QvB2LRtkz
+	Z0995L0c6Piv+RzGSEDPuh7J+hw1M9nJRVyxPALx0m+I+fhd7/SqiAldTMTscABs/4S+
+	Gsr0pHgqLr1c2jzjqS6Rq60NcG5NLUurTWix/mSf+fxSHChI0p+TBQJR2u3g2o9oGezx
+	0934le94zKiHLA4SUyHeNpt6Dz9nbRuN9g3IEllykuHCoP6rDvzihYyqkhLXy+dTjINn
+	5fzRMl/uKyp/DNwAUCGLHbf2Tg9/3frM5wy9toDi+cE4tZMq3Oi9RaTqZQPuZUwGNjYt
+	Dryw==
+X-Received: by 10.182.117.195 with SMTP id kg3mr12182660obb.17.1400185328003; 
+	Thu, 15 May 2014 13:22:08 -0700 (PDT)
+Received: from [192.168.0.75] (cpe-72-178-123-130.satx.res.rr.com.
+	[72.178.123.130])
+	by mx.google.com with ESMTPSA id kt7sm20369322oeb.8.2014.05.15.13.22.06
+	for <grub-devel@gnu.org>
+	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
+	Thu, 15 May 2014 13:22:06 -0700 (PDT)
+Message-ID: <537521ED.2030301@gmail.com>
+Date: Thu, 15 May 2014 15:22:05 -0500
+From: Bruce Dubbs <bruce.dubbs@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux i686;
+	rv:13.0) Gecko/20120628 Firefox/13.0.1 SeaMonkey/2.10.1
 MIME-Version: 1.0
-To: grub-devel@gnu.org
-Subject: Re: [PATCH] Allow user to choose between path or fs-label instead
-	of UUID
-References: 5058E62E.2070709@catcity.dyndns.org
-Content-Type: multipart/alternative;
-	boundary="------------010609000209000606080002"
-X-Scanned-By: MIMEDefang 2.68 on 10.5.11.26
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
-X-Received-From: 209.132.183.28
-Cc: grub-devl-pma@catcity.dyndns.org
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: What is the status of grub-2.02
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2607:f8b0:4003:c01::233
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -50,44 +57,11 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 15 May 2014 16:23:36 -0000
+X-List-Received-Date: Thu, 15 May 2014 20:22:29 -0000
 
-This is a multi-part message in MIME format.
---------------010609000209000606080002
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
+grub-2.02~beta2 was released in December.  What are the current plans 
+for another beta or a stable release?
 
-Hello everybody,
+   -- Bruce
 
-any progress on this? I'm waiting for this feature already more than one
-and half year, but the patch wasn't included yet. Could you please
-incorporate it to the upstream branch ASAP?
-
-Thanks
-
--- Jan Pacner
-
---------------010609000209000606080002
-Content-Type: text/html; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-
-<html>
-  <head>
-
-    <meta http-equiv="content-type" content="text/html; charset=ISO-8859-1">
-  </head>
-  <body text="#000000" bgcolor="#eeeeee">
-    Hello everybody,<br>
-    <br>
-    any progress on this? I'm waiting for this feature already more than
-    one and half year, but the patch wasn't included yet. Could you
-    please incorporate it to the upstream branch ASAP?<br>
-    <br>
-    Thanks<br>
-    <br>
-    -- Jan Pacner<br>
-  </body>
-</html>
-
---------------010609000209000606080002--
 
