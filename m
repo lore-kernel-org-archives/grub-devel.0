@@ -1,42 +1,32 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Wl4IW-0007uW-PF
-	for mharc-grub-devel@gnu.org; Thu, 15 May 2014 18:38:44 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:43772)
+	id 1Wl4rC-0000iP-RS
+	for mharc-grub-devel@gnu.org; Thu, 15 May 2014 19:14:34 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:55313)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <chipzhang@gmail.com>) id 1Wkvyy-0004ta-4L
-	for grub-devel@gnu.org; Thu, 15 May 2014 09:46:01 -0400
+	(envelope-from <gthomas@mokafive.com>) id 1Wl4r6-0000e9-KM
+	for grub-devel@gnu.org; Thu, 15 May 2014 19:14:32 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <chipzhang@gmail.com>) id 1Wkvyv-00075G-Tp
-	for grub-devel@gnu.org; Thu, 15 May 2014 09:46:00 -0400
-Received: from mail-oa0-x22c.google.com ([2607:f8b0:4003:c02::22c]:38839)
+	(envelope-from <gthomas@mokafive.com>) id 1Wl4r2-0002CE-9j
+	for grub-devel@gnu.org; Thu, 15 May 2014 19:14:28 -0400
+Received: from mx1.mokafive.com ([38.99.58.15]:33460)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <chipzhang@gmail.com>) id 1Wkvyv-00074u-Pz
-	for grub-devel@gnu.org; Thu, 15 May 2014 09:45:57 -0400
-Received: by mail-oa0-f44.google.com with SMTP id o6so1260759oag.3
-	for <grub-devel@gnu.org>; Thu, 15 May 2014 06:45:56 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:from:date:message-id:subject:to:content-type;
-	bh=WPh4BXy4qzUcS9H/CwmRcF5NF/b+idr4EKzUTRfX9EY=;
-	b=wON5th+DnCn10p6i1Er5EEzId/oJuSuLZkgi1qWCSX6rp0Z8xtyJJ8Nw9qOcH4X2MU
-	8kXdAFEtlUJK9WfbeckthiJjptsNtXGB9QZAcwDE1oNo+LYx3+PX2QTtvTQmjdoXI1B7
-	nPOwROnx1XiZ7QcGAXUktL+Gj7YrMHE2r+sdK60YNAGNigmPF9y3CgTKEJFNP0Z6FGqK
-	pC17TtNneNJP1HYVPUxIr3qnL1Ntz5v3tAx5a9VisRkUpTpDEGLZQHdqQXKhfsJcARNG
-	A+GMMoXK8jWLNXQXR3z9dGzEC6fVNgkQbwf0fjgeW+q/lsLOG5eZvHS77zZ/1cTGmQDX
-	Z4Eg==
-X-Received: by 10.60.34.40 with SMTP id w8mr10199680oei.60.1400161556701; Thu,
-	15 May 2014 06:45:56 -0700 (PDT)
+	(envelope-from <gthomas@mokafive.com>) id 1Wl4r1-0002C5-VO
+	for grub-devel@gnu.org; Thu, 15 May 2014 19:14:24 -0400
+Received: from localhost (10.83.71.51) by mail.moka5.com (10.83.66.81) with
+	Microsoft SMTP Server id 8.3.264.0; Thu, 15 May 2014 15:53:51 -0700
+Date: Thu, 15 May 2014 15:53:09 -0700
+From: Geoffrey Thomas <gthomas@mokafive.com>
+X-X-Sender: gthomas@salmon-of-wisdom.skyblue-technologies.com
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: How to use grub2-extra-lua module
+In-Reply-To: <CAD=SU=dGqE2vqKDPnDW0+16ytZDGbtCpWo2ZBDqTRZgx2PkskQ@mail.gmail.com>
+Message-ID: <alpine.DEB.2.02.1405151539330.4174@salmon-of-wisdom.skyblue-technologies.com>
+References: <CAD=SU=dGqE2vqKDPnDW0+16ytZDGbtCpWo2ZBDqTRZgx2PkskQ@mail.gmail.com>
+User-Agent: Alpine 2.02 (DEB 1266 2009-07-14)
 MIME-Version: 1.0
-Received: by 10.76.180.39 with HTTP; Thu, 15 May 2014 06:45:16 -0700 (PDT)
-From: =?UTF-8?B?5byg6amw?= <chipzhang@gmail.com>
-Date: Thu, 15 May 2014 21:45:16 +0800
-Message-ID: <CAD=SU=dGqE2vqKDPnDW0+16ytZDGbtCpWo2ZBDqTRZgx2PkskQ@mail.gmail.com>
-Subject: How to use grub2-extra-lua module
-To: grub-devel@gnu.org
-Content-Type: multipart/alternative; boundary=089e013c6dc637264904f970846c
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2607:f8b0:4003:c02::22c
-X-Mailman-Approved-At: Thu, 15 May 2014 18:38:43 -0400
+Content-Type: multipart/mixed; boundary="1393177415-881053269-1400194389=:4174"
+X-detected-operating-system: by eggs.gnu.org: Windows 7 or 8
+X-Received-From: 38.99.58.15
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -49,80 +39,72 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 15 May 2014 13:46:01 -0000
+X-List-Received-Date: Thu, 15 May 2014 23:14:33 -0000
 
---089e013c6dc637264904f970846c
-Content-Type: text/plain; charset=UTF-8
+--1393177415-881053269-1400194389=:4174
+Content-Type: text/plain; charset="utf-8"; format=flowed
+Content-Transfer-Encoding: QUOTED-PRINTABLE
 
-I googled for grub2-lua, but found very few information on it. I can't find
-an official website for grub2-lua (i.e official stable source code tarball
-download link), except for a git/bzr clone link.
+On Thu, 15 May 2014, =E5=BC=A0=E9=A9=B0 wrote:
 
-Moreover, I can't find any documentation about grub lua. So I don't know
-how to use it.
+> I googled for grub2-lua, but found very few information on it. I can't=20
+> find an official website for grub2-lua (i.e official stable source code=
+=20
+> tarball download link), except for a git/bzr clone link.
+>=20
+> Moreover, I can't find any documentation about grub lua. So I don't know=
+=20
+> how to use it.
+>=20
+> I managed to compile grub2 along with lua module, then I boot into grub=
+=20
+> and type "help lua" to try to get some help info. But it only says that=
+=20
+> I can use command "lua script_file.lua" to execute the lua script. So I=
+=20
+> just want to learn the details on how to use lua module. For example,=20
+> how to execute lua commands in grub.cfg file, how to return the lua=20
+> execution result to the grub.cfg file, and what APIs does grub provide=20
+> to the lua module.
+>=20
+> The reason why I want to use lua module is that I have the need of file=
+=20
+> system operations in grub (i.e. mv, cp, cd, pwd, mkdir, rm, nano=20
+> commands). grub2 itself doesn't provide this functionality. Some posts=20
+> said grub-extra-lua module may provide this feature.
+>=20
+> So I just want to know how to use grub lua module to operate on files=20
+> and directories.
 
-I managed to compile grub2 along with lua module, then I boot into grub and
-type "help lua" to try to get some help info. But it only says that I can
-use command "lua script_file.lua" to execute the lua script. So I just want
-to learn the details on how to use lua module. For example, how to execute
-lua commands in grub.cfg file, how to return the lua execution result to
-the grub.cfg file, and what APIs does grub provide to the lua module.
+Take a look at the grub_lua_lib array at the bottom of grub_lib.h. Those=20
+functions are accessible in the "grub" library. Any GRUB command can be=20
+accessed via grub.run; for instance, grub.run("boot") will boot the loaded=
+=20
+kernel. Many GRUB commands have return values, which are returned from=20
+grub.run.
 
-The reason why I want to use lua module is that I have the need of file
-system operations in grub (i.e. mv, cp, cd, pwd, mkdir, rm, nano commands).
-grub2 itself doesn't provide this functionality. Some posts said
-grub-extra-lua module may provide this feature.
+You can use the grub.file_* functions for opening files. For instance, you=
+=20
+can write local f =3D grub.file_open("/boot/myfile.txt", "r") to get a file=
+=20
+handle, and then call grub.file_getline(f) to read lines from the file.
 
-So I just want to know how to use grub lua module to operate on files and
-directories.
+GRUB generally tries to avoid writing to disks, mostly because safely=20
+writing to disks is much harder than safely reading from them, especially=
+=20
+if an fsck is needed. So you're probably not going to get mv, cp, rm, etc.=
+=20
+If you need to set persistent settings, you may be interested in the=20
+environment block functionality. You can read and write variables via=20
+grub.getenv and grub.setenv, and load and store the enviornment block via=
+=20
+grub.run("load_env") and grub.run("save_env"). See
+http://www.gnu.org/software/grub/manual/html_node/Environment-block.html
+for more details.
 
---089e013c6dc637264904f970846c
-Content-Type: text/html; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"ltr"><p style=3D"margin:0px 0px 1em;padding:0px;border:0px;font=
--size:14px;vertical-align:baseline;clear:both;color:rgb(0,0,0);font-family:=
-Arial,&#39;Liberation Sans&#39;,&#39;DejaVu Sans&#39;,sans-serif;line-heigh=
-t:17.804800033569336px">
-
-I googled for grub2-lua, but found very few information on it. I can&#39;t =
-find an official website for grub2-lua (i.e official stable source code tar=
-ball download link), except for a git/bzr clone link.</p><p style=3D"margin=
-:0px 0px 1em;padding:0px;border:0px;font-size:14px;vertical-align:baseline;=
-clear:both;color:rgb(0,0,0);font-family:Arial,&#39;Liberation Sans&#39;,&#3=
-9;DejaVu Sans&#39;,sans-serif;line-height:17.804800033569336px">
-
-Moreover, I can&#39;t find any documentation about grub lua. So I don&#39;t=
- know how to use it.</p><p style=3D"margin:0px 0px 1em;padding:0px;border:0=
-px;font-size:14px;vertical-align:baseline;clear:both;color:rgb(0,0,0);font-=
-family:Arial,&#39;Liberation Sans&#39;,&#39;DejaVu Sans&#39;,sans-serif;lin=
-e-height:17.804800033569336px">
-
-I managed to compile grub2 along with lua module, then I boot into grub and=
- type &quot;help lua&quot; to try to get some help info. But it only says t=
-hat I can use command &quot;lua script_file.lua&quot; to execute the lua sc=
-ript. So I just want to learn the details on how to use lua module. For exa=
-mple, how to execute lua commands in grub.cfg file, how to return the lua e=
-xecution result to the grub.cfg file, and what APIs does grub provide to th=
-e lua module.</p>
-
-<p style=3D"margin:0px 0px 1em;padding:0px;border:0px;font-size:14px;vertic=
-al-align:baseline;clear:both;color:rgb(0,0,0);font-family:Arial,&#39;Libera=
-tion Sans&#39;,&#39;DejaVu Sans&#39;,sans-serif;line-height:17.804800033569=
-336px">
-
-The reason why I want to use lua module is that I have the need of file sys=
-tem operations in grub (i.e. mv, cp, cd, pwd, mkdir, rm, nano commands). gr=
-ub2 itself doesn&#39;t provide this functionality. Some posts said grub-ext=
-ra-lua module may provide this feature.</p>
-
-<p style=3D"margin:0px 0px 1em;padding:0px;border:0px;font-size:14px;vertic=
-al-align:baseline;clear:both;color:rgb(0,0,0);font-family:Arial,&#39;Libera=
-tion Sans&#39;,&#39;DejaVu Sans&#39;,sans-serif;line-height:17.804800033569=
-336px">
-
-So I just want to know how to use grub lua module to operate on files and d=
-irectories.</p></div>
-
---089e013c6dc637264904f970846c--
+Hope this helps,
+--=20
+Geoffrey Thomas
+gthomas@mokafive.com
+--1393177415-881053269-1400194389=:4174--
 
