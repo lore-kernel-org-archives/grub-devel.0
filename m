@@ -1,32 +1,42 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Wl4rC-0000iP-RS
-	for mharc-grub-devel@gnu.org; Thu, 15 May 2014 19:14:34 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:55313)
+	id 1WlkEm-0007H8-Hb
+	for mharc-grub-devel@gnu.org; Sat, 17 May 2014 15:25:40 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:45443)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <gthomas@mokafive.com>) id 1Wl4r6-0000e9-KM
-	for grub-devel@gnu.org; Thu, 15 May 2014 19:14:32 -0400
+	(envelope-from <rjanakiram7@gmail.com>) id 1WlYzQ-0000eB-0y
+	for grub-devel@gnu.org; Sat, 17 May 2014 03:25:04 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <gthomas@mokafive.com>) id 1Wl4r2-0002CE-9j
-	for grub-devel@gnu.org; Thu, 15 May 2014 19:14:28 -0400
-Received: from mx1.mokafive.com ([38.99.58.15]:33460)
+	(envelope-from <rjanakiram7@gmail.com>) id 1WlYzP-0004sL-C9
+	for grub-devel@gnu.org; Sat, 17 May 2014 03:25:03 -0400
+Received: from mail-ie0-x242.google.com ([2607:f8b0:4001:c03::242]:52950)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <gthomas@mokafive.com>) id 1Wl4r1-0002C5-VO
-	for grub-devel@gnu.org; Thu, 15 May 2014 19:14:24 -0400
-Received: from localhost (10.83.71.51) by mail.moka5.com (10.83.66.81) with
-	Microsoft SMTP Server id 8.3.264.0; Thu, 15 May 2014 15:53:51 -0700
-Date: Thu, 15 May 2014 15:53:09 -0700
-From: Geoffrey Thomas <gthomas@mokafive.com>
-X-X-Sender: gthomas@salmon-of-wisdom.skyblue-technologies.com
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: How to use grub2-extra-lua module
-In-Reply-To: <CAD=SU=dGqE2vqKDPnDW0+16ytZDGbtCpWo2ZBDqTRZgx2PkskQ@mail.gmail.com>
-Message-ID: <alpine.DEB.2.02.1405151539330.4174@salmon-of-wisdom.skyblue-technologies.com>
-References: <CAD=SU=dGqE2vqKDPnDW0+16ytZDGbtCpWo2ZBDqTRZgx2PkskQ@mail.gmail.com>
-User-Agent: Alpine 2.02 (DEB 1266 2009-07-14)
+	(envelope-from <rjanakiram7@gmail.com>) id 1WlYzP-0004r7-7e
+	for grub-devel@gnu.org; Sat, 17 May 2014 03:25:03 -0400
+Received: by mail-ie0-f194.google.com with SMTP id tp5so159041ieb.9
+	for <grub-devel@gnu.org>; Sat, 17 May 2014 00:25:02 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=mime-version:date:message-id:subject:from:to:content-type;
+	bh=f9DQaL/qT431MuTWD+iTLQRsg0aun82/KvljQZZh+XQ=;
+	b=v4RSixfDU0xRUDn2kiWKI+NoJoE/RsHkGwxHQcEU9Vb47KCpYMK3289cOeuuw11XcP
+	5moihKSyGXP4ZMdzhbzC+pcCv99JKoO6Wjf7zHbJbGDQnKuZrJdFZrRupojmfh33p46F
+	AoibUK5EEIw4mqH5ROYQMo7VG1wRhaTBs7KvxN4pnqNbZWh/re4GKIFHwMAiWqIx4XuT
+	NoPehlXXgUlm6VRX7tikGCUZFp88PhckYfm424YfiLvICckfv2pdCe7xmaj5C/vnufTL
+	ugFB+0Ow9FmnkYH5JwHWgBN1D4gzVkAGvJeQtFwcyiO3GcqM3FQcQFTgiOpko37IKM8k
+	IVOg==
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="1393177415-881053269-1400194389=:4174"
-X-detected-operating-system: by eggs.gnu.org: Windows 7 or 8
-X-Received-From: 38.99.58.15
+X-Received: by 10.42.64.131 with SMTP id g3mr20771130ici.15.1400311502143;
+	Sat, 17 May 2014 00:25:02 -0700 (PDT)
+Received: by 10.64.129.6 with HTTP; Sat, 17 May 2014 00:25:02 -0700 (PDT)
+Date: Sat, 17 May 2014 12:55:02 +0530
+Message-ID: <CAExMbRYyjBPKvJBVG9=ckRGFdvhVh0rA297vPcfGEVrDDeC3ew@mail.gmail.com>
+Subject: Grub development
+From: r jan <rjanakiram7@gmail.com>
+To: grub-devel@gnu.org
+Content-Type: multipart/alternative; boundary=90e6ba3fd2e9a906b404f9936ddd
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2607:f8b0:4001:c03::242
+X-Mailman-Approved-At: Sat, 17 May 2014 15:25:39 -0400
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -39,72 +49,18 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 15 May 2014 23:14:33 -0000
+X-List-Received-Date: Sat, 17 May 2014 07:25:04 -0000
 
---1393177415-881053269-1400194389=:4174
-Content-Type: text/plain; charset="utf-8"; format=flowed
-Content-Transfer-Encoding: QUOTED-PRINTABLE
+--90e6ba3fd2e9a906b404f9936ddd
+Content-Type: text/plain; charset=UTF-8
 
-On Thu, 15 May 2014, =E5=BC=A0=E9=A9=B0 wrote:
+I am a student doing project on grub, I am interested in developing grub.
+So please allow me and help me for development of grub. Thankyou
 
-> I googled for grub2-lua, but found very few information on it. I can't=20
-> find an official website for grub2-lua (i.e official stable source code=
-=20
-> tarball download link), except for a git/bzr clone link.
->=20
-> Moreover, I can't find any documentation about grub lua. So I don't know=
-=20
-> how to use it.
->=20
-> I managed to compile grub2 along with lua module, then I boot into grub=
-=20
-> and type "help lua" to try to get some help info. But it only says that=
-=20
-> I can use command "lua script_file.lua" to execute the lua script. So I=
-=20
-> just want to learn the details on how to use lua module. For example,=20
-> how to execute lua commands in grub.cfg file, how to return the lua=20
-> execution result to the grub.cfg file, and what APIs does grub provide=20
-> to the lua module.
->=20
-> The reason why I want to use lua module is that I have the need of file=
-=20
-> system operations in grub (i.e. mv, cp, cd, pwd, mkdir, rm, nano=20
-> commands). grub2 itself doesn't provide this functionality. Some posts=20
-> said grub-extra-lua module may provide this feature.
->=20
-> So I just want to know how to use grub lua module to operate on files=20
-> and directories.
+--90e6ba3fd2e9a906b404f9936ddd
+Content-Type: text/html; charset=UTF-8
 
-Take a look at the grub_lua_lib array at the bottom of grub_lib.h. Those=20
-functions are accessible in the "grub" library. Any GRUB command can be=20
-accessed via grub.run; for instance, grub.run("boot") will boot the loaded=
-=20
-kernel. Many GRUB commands have return values, which are returned from=20
-grub.run.
+<div dir="ltr">I am a student doing project on grub, I am interested in developing grub. So please allow me and help me for development of grub. Thankyou</div>
 
-You can use the grub.file_* functions for opening files. For instance, you=
-=20
-can write local f =3D grub.file_open("/boot/myfile.txt", "r") to get a file=
-=20
-handle, and then call grub.file_getline(f) to read lines from the file.
-
-GRUB generally tries to avoid writing to disks, mostly because safely=20
-writing to disks is much harder than safely reading from them, especially=
-=20
-if an fsck is needed. So you're probably not going to get mv, cp, rm, etc.=
-=20
-If you need to set persistent settings, you may be interested in the=20
-environment block functionality. You can read and write variables via=20
-grub.getenv and grub.setenv, and load and store the enviornment block via=
-=20
-grub.run("load_env") and grub.run("save_env"). See
-http://www.gnu.org/software/grub/manual/html_node/Environment-block.html
-for more details.
-
-Hope this helps,
---=20
-Geoffrey Thomas
-gthomas@mokafive.com
---1393177415-881053269-1400194389=:4174--
+--90e6ba3fd2e9a906b404f9936ddd--
 
