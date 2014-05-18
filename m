@@ -1,50 +1,36 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Wm0zq-0005lI-CN
-	for mharc-grub-devel@gnu.org; Sun, 18 May 2014 09:19:22 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:58365)
+	id 1Wm2JH-0006hr-N7
+	for mharc-grub-devel@gnu.org; Sun, 18 May 2014 10:43:31 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:38968)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <development@efficientek.com>) id 1Wm0zh-0005kX-NY
-	for grub-devel@gnu.org; Sun, 18 May 2014 09:19:21 -0400
+	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1Wm2J9-0006hi-1u
+	for grub-devel@gnu.org; Sun, 18 May 2014 10:43:30 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <development@efficientek.com>) id 1Wm0zW-0000as-Bp
-	for grub-devel@gnu.org; Sun, 18 May 2014 09:19:13 -0400
-Received: from mail-oa0-f47.google.com ([209.85.219.47]:46111)
+	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1Wm2J1-0008Ft-Hl
+	for grub-devel@gnu.org; Sun, 18 May 2014 10:43:22 -0400
+Received: from mail.csclub.uwaterloo.ca ([129.97.134.52]:33851)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <development@efficientek.com>) id 1Wm0zW-0000ac-8E
-	for grub-devel@gnu.org; Sun, 18 May 2014 09:19:02 -0400
-Received: by mail-oa0-f47.google.com with SMTP id i7so5012057oag.20
-	for <grub-devel@gnu.org>; Sun, 18 May 2014 06:19:00 -0700 (PDT)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20130820;
-	h=x-gm-message-state:date:from:to:subject:message-id:mime-version
-	:content-type:content-transfer-encoding;
-	bh=LVFwljjT55ASxjwtxeR66c1+76n7k/nEl9apxvnpSzs=;
-	b=LzSyJNlhVfXguiLXaJj8I3Cx3sGULTQjnel/AseB9i74gkk/oLxncrcvCzBDWVjdp+
-	eBY/EzEZGyrtiyUAadGbUPAVeaYOu1a9t8VQIGDgwAoeShwD5DL0rN0sJbLhmfbPOWbd
-	eMrKYHHR1bZhLXI/7KuH/jASoz8qennZNVdroIrClAhr2Uz312wUmm6JJLWARSB8NeBU
-	Mn9urjKA77cOC/bwr4DuknWxrt7ksaAgW5IviwUC8v2+fkRm12dbCzbYUFZS860Mv+DJ
-	4e+lbESidnsx03RtGFcOvnVGiTn89Y791K2Yz3+rbxLj0b8C5+Dxmoz7dIy8CPJKH8pt
-	gAkA==
-X-Gm-Message-State: ALoCoQkAyGXOQDttH3Fn/YSPll9f+k3Yk3qKzXVkUvFVrEKzm6K6brj5H8Fh+U1J7N2rusS7Myf6
-X-Received: by 10.182.120.5 with SMTP id ky5mr29010011obb.11.1400419140504;
-	Sun, 18 May 2014 06:19:00 -0700 (PDT)
-Received: from crass-Ideapad-Z570 (cpe-70-117-77-21.austin.res.rr.com.
-	[70.117.77.21]) by mx.google.com with ESMTPSA id
-	wy4sm26232441obc.21.2014.05.18.06.18.59 for <grub-devel@gnu.org>
-	(version=TLSv1.2 cipher=RC4-SHA bits=128/128);
-	Sun, 18 May 2014 06:19:00 -0700 (PDT)
-Date: Sun, 18 May 2014 08:18:56 -0500
-From: Glenn Washburn <development@efficientek.com>
+	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1Wm2J1-0008Fm-7j
+	for grub-devel@gnu.org; Sun, 18 May 2014 10:43:15 -0400
+Received: from caffeine.csclub.uwaterloo.ca (caffeine.csclub.uwaterloo.ca
+	[129.97.134.17])
+	by mail.csclub.uwaterloo.ca (Postfix) with SMTP id 9D0C3337B3
+	for <grub-devel@gnu.org>; Sun, 18 May 2014 10:43:12 -0400 (EDT)
+Received: by caffeine.csclub.uwaterloo.ca (sSMTP sendmail emulation);
+	Sun, 18 May 2014 10:43:12 -0400
+From: "Lennart Sorensen" <lsorense@csclub.uwaterloo.ca>
+Date: Sun, 18 May 2014 10:43:12 -0400
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Improper handling of --disk-module argument in grub-install
-Message-ID: <20140518081856.412611ed@crass-Ideapad-Z570>
-X-Mailer: Claws Mail 3.9.3 (GTK+ 2.24.20; x86_64-pc-linux-gnu)
+Subject: Re: How to exit from linux kernel and return to then grub?
+Message-ID: <20140518144312.GJ17765@csclub.uwaterloo.ca>
+References: <CAD=SU=eAHbJ5LP9N7i8PmhYp-PZkkoEr5L1MfPsj2gJNLViwkA@mail.gmail.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-	[fuzzy]
-X-Received-From: 209.85.219.47
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CAD=SU=eAHbJ5LP9N7i8PmhYp-PZkkoEr5L1MfPsj2gJNLViwkA@mail.gmail.com>
+User-Agent: Mutt/1.5.21 (2010-09-15)
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6.x
+X-Received-From: 129.97.134.52
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -57,14 +43,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 18 May 2014 13:19:21 -0000
+X-List-Received-Date: Sun, 18 May 2014 14:43:30 -0000
 
-Currently when using --disk-module=xxx, grub-install will fail with a
-message about disk-module not being a valid option.
+On Sun, May 18, 2014 at 01:33:15PM +0800, Z C wrote:
+> If I boot into a linux kernel using a grub command like "linux /vmlinuz;
+> inirtd /initrd; boot", how do I shutdown linux itself (but do not power off
+> or reboot the computer hardware) and return back to the grub directly?
+> 
+> What I meant is something equivalent to the "exit" command in most shells:
+> If you are within one shell and you enter another shell, then if you want
+> to quit the second shell and return back to the first shell, just simply
+> type exit. All env variables and commands you previous typed in the first
+> shell are completely intact.
+> 
+> Suppose I am now in the grub shell, and then I boot into a tiny linux
+> kernel, say, a busybox shell, then what can I do to exit the second shell
+> (i.e. busybox shell) and return to the first shell (i.e. grub shell)? Of
+> course I can enter the grub shell again by simply rebooting the hardware,
+> but this is not what I want.
 
-To fix this, OPTION_MODULE should be removed from the option enum and
-the remaining references to OPTION_MODULE (only one) should be renamed
-to OPTION_DISK_MODULE.
+Once linux boots, it does not preserve the boot loader in memory (whyever
+would it do that?)
 
-Glenn
+If you want to invent a way to load grub using kexec so you can switch
+back to grub fropm a running linux system, well have fun, but why bother?
+Where is the use?  It is so hard to deal with what the state of all the
+hardware is without doing a reset.
+
+-- 
+Len Sorensen
 
