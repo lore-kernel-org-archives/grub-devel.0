@@ -1,54 +1,55 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1WnMm9-00021S-Vh
-	for mharc-grub-devel@gnu.org; Thu, 22 May 2014 02:46:49 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:54106)
+	id 1WnNTt-0002PV-Bb
+	for mharc-grub-devel@gnu.org; Thu, 22 May 2014 03:32:01 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:41919)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <development@efficientek.com>) id 1WnMm1-0001tF-Ki
-	for grub-devel@gnu.org; Thu, 22 May 2014 02:46:49 -0400
+	(envelope-from <phcoder@gmail.com>) id 1WnNTe-0002L6-SY
+	for grub-devel@gnu.org; Thu, 22 May 2014 03:31:59 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <development@efficientek.com>) id 1WnMls-0000Zo-Dq
-	for grub-devel@gnu.org; Thu, 22 May 2014 02:46:41 -0400
-Received: from mail-ob0-f182.google.com ([209.85.214.182]:53605)
+	(envelope-from <phcoder@gmail.com>) id 1WnNTR-0000t2-NC
+	for grub-devel@gnu.org; Thu, 22 May 2014 03:31:46 -0400
+Received: from mail-ee0-x22c.google.com ([2a00:1450:4013:c00::22c]:44542)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <development@efficientek.com>) id 1WnMls-0000Ze-97
-	for grub-devel@gnu.org; Thu, 22 May 2014 02:46:32 -0400
-Received: by mail-ob0-f182.google.com with SMTP id wn1so3309290obc.13
-	for <grub-devel@gnu.org>; Wed, 21 May 2014 23:46:31 -0700 (PDT)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20130820;
-	h=x-gm-message-state:date:from:to:subject:message-id:in-reply-to
-	:references:mime-version:content-type:content-transfer-encoding;
-	bh=VnStymD3dVsSiOeCjxiHziyCTRNaAcgVsqt8KatIcfQ=;
-	b=XsvM9ox6NLiQrEqD/gOlvnQr61klEhuenS0e668fOEd79NK2c9Gc0uUs9O5hEpYpUH
-	P7aRe0aqhrpnLE6widPnCwBxwtdjsb/soTboRqtQrsDIc/inHc7kXe1ifrfNtfNRoaFl
-	0JAQrVGJsHmUxzLDAuOWxlaFP71TZHeh39+zO675gJ1wWHzd8Ra8OoQZryWviRASokIb
-	M2dmbqUFNW2EXRfOfoMmMwGgTdSiw55x6RXOz1Xv5Qo3m90rMQOeOoaOKDkBmc7YtEBU
-	UP47rQEf4dPnpmacMHh4AbBgBnJUSEj70dcfQBGJ7Jl2t/OgzDq/FT+BcWSrcTKGFjjg
-	fSIw==
-X-Gm-Message-State: ALoCoQk+CEg9hExWzOswlb9i7+I5Tmq5p/UebYqp8g1mohl4l7laRub9ZqfCNZk/gzaGbFh2WefF
-X-Received: by 10.182.33.6 with SMTP id n6mr56323326obi.48.1400741191672;
-	Wed, 21 May 2014 23:46:31 -0700 (PDT)
-Received: from crass-Ideapad-Z570 (cpe-70-117-77-21.austin.res.rr.com.
-	[70.117.77.21])
-	by mx.google.com with ESMTPSA id z8sm67596044oey.5.2014.05.21.23.46.00
+	(envelope-from <phcoder@gmail.com>) id 1WnNTR-0000s5-Dd
+	for grub-devel@gnu.org; Thu, 22 May 2014 03:31:33 -0400
+Received: by mail-ee0-f44.google.com with SMTP id c41so2265915eek.31
+	for <grub-devel@gnu.org>; Thu, 22 May 2014 00:31:32 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type;
+	bh=Bu8I1RgM3+kKk0QPX2YjofYsF9flW9EZddyccSTF6yY=;
+	b=jBZD24JA8bGq7N2CflYvw9mUP8OgDQtZzWIf+xpK7N5qdoaHIPnpVA8R959XxJ/oJ/
+	5dxfQm2kdiDBpQGlZTwKe6Ojgn/V581AD4EpXrYrAE/Qky0wxsAM3WkHW92XQAZERYH4
+	H9lAyPsfQgFgpET23dfKGuri/7ocM3S5Y4T9dJPwekgySuOlJn7UgHTevXK13G/uJO/O
+	y137sAhSIQNs+H4kpfpjZgY0h8fZgQU2gWN1eh/ImYHLVJ+ZZAKjWuQpcovEzPompGZj
+	PIB5d8jQQn5/HiYulD7rKhsNI0FikEtf2bQ65Ou2tSaS30h9eR6pM43UZUICZCqhGq+p
+	Pzog==
+X-Received: by 10.15.76.67 with SMTP id m43mr11087400eey.65.1400743892252;
+	Thu, 22 May 2014 00:31:32 -0700 (PDT)
+Received: from ?IPv6:2620:0:105f:fd00:224:d7ff:fe9b:a0?
+	([2620:0:105f:fd00:224:d7ff:fe9b:a0])
+	by mx.google.com with ESMTPSA id n1sm17660812eey.12.2014.05.22.00.31.30
 	for <grub-devel@gnu.org>
-	(version=TLSv1.2 cipher=RC4-SHA bits=128/128);
-	Wed, 21 May 2014 23:46:01 -0700 (PDT)
-Date: Thu, 22 May 2014 01:45:56 -0500
-From: Glenn Washburn <development@efficientek.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: [PATCH 2/2] Allow user-defined functions to override builtins.
-	[take 2]
-Message-ID: <20140522014556.56fb3df7@crass-Ideapad-Z570>
-In-Reply-To: <20140522014412.1919b6b3@crass-Ideapad-Z570>
-References: <20140522014412.1919b6b3@crass-Ideapad-Z570>
-X-Mailer: Claws Mail 3.9.3 (GTK+ 2.24.20; x86_64-pc-linux-gnu)
+	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
+	Thu, 22 May 2014 00:31:31 -0700 (PDT)
+Message-ID: <537DA7CC.8000507@gmail.com>
+Date: Thu, 22 May 2014 09:31:24 +0200
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:24.0) Gecko/20100101 Icedove/24.4.0
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-	[fuzzy]
-X-Received-From: 209.85.214.182
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: [PATCH] Allow user-defined functions to override builtins.
+References: <20140519013715.1e36d215@crass-Ideapad-Z570>
+In-Reply-To: <20140519013715.1e36d215@crass-Ideapad-Z570>
+X-Enigmail-Version: 1.6
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="3cpWNFms9wXKj71eEtMpR4oAAhJ7uSwuX"
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2a00:1450:4013:c00::22c
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -61,67 +62,44 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 22 May 2014 06:46:49 -0000
+X-List-Received-Date: Thu, 22 May 2014 07:31:59 -0000
 
-This is implements the builtin pseudo-command.
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+--3cpWNFms9wXKj71eEtMpR4oAAhJ7uSwuX
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
----
- grub-core/script/execute.c | 25 +++++++++++++++++++++----
- 1 file changed, 21 insertions(+), 4 deletions(-)
+On 19.05.2014 08:37, Glenn Washburn wrote:
+> Currently, builtin commands take precedence over user-defined
+> functions.  This patch reverses that precedence, so that users can
+> "override" builtin commands.  Builtin commands may be accessed by
+> issuing the command prefixed by an '@' character.
+>=20
+Overriding builtins sounds like a bad idea. For once it creates a
+language which is heavily dependent on context. This gets hairy and
+messy very fast.
+> My motivation for this change is to hook insmod in loaded configfiles
+> which set $prefix to a different location than desired.  If there are
+> any changes needed to help get this functionality included, please let
+> me know.
+>=20
+Could you detail your usercase more? $prefix is the location where
+modules are, why not just set it to right location?
 
-diff --git a/grub-core/script/execute.c b/grub-core/script/execute.c
-index 857f8c6..2dbc17f 100644
---- a/grub-core/script/execute.c
-+++ b/grub-core/script/execute.c
-@@ -917,6 +917,7 @@ grub_script_execute_cmdline (struct grub_script_cmd
-*cmd) int argc;
-   char **args;
-   int invert;
-+  int builtin;
-   struct grub_script_argv argv = { 0, 0, 0 };
- 
-   /* Lookup the command.  */
-@@ -924,6 +925,7 @@ grub_script_execute_cmdline (struct grub_script_cmd
-*cmd) return grub_errno;
- 
-   invert = 0;
-+  builtin = 0;
-   argc = argv.argc - 1;
-   args = argv.args + 1;
-   cmdname = argv.args[0];
-@@ -937,12 +939,27 @@ grub_script_execute_cmdline (struct
-grub_script_cmd *cmd) }
- 
-       invert = 1;
--      argc = argv.argc - 2;
--      args = argv.args + 2;
--      cmdname = argv.args[1];
-+      cmdname = args[0];
-+      argc--;
-+      args++;
-+    }
-+  if (grub_strcmp (cmdname, "builtin") == 0)
-+    {
-+      if (argv.argc < 2 || ! argv.args[1])
-+	{
-+	  grub_script_argv_free (&argv);
-+	  return grub_error (GRUB_ERR_BAD_ARGUMENT,
-+			     N_("no command is specified"));
-+	}
-+
-+      builtin = 1;
-+      cmdname = args[0];
-+      argc--;
-+      args++;
-     }
-   /* Allow user functions to override built in commands. */
--  func = grub_script_function_find (cmdname);
-+  if (! builtin)
-+    func = grub_script_function_find (cmdname);
-   if (! func)
-     {
-       grub_errno = GRUB_ERR_NONE;
--- 
-1.8.3.2
 
+--3cpWNFms9wXKj71eEtMpR4oAAhJ7uSwuX
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1
+Comment: Using GnuPG with Icedove - http://www.enigmail.net/
+
+iF4EAREKAAYFAlN9p9EACgkQmBXlbbo5nOt/EgD+IdFAN5zdl4lZ1vD0iVkV1xUs
+wVb9JGrowYDcDDQLrgcA/2VH5QAwEzu+Il0HjAXYyPToEn1x9QgeuwVJ8nmV/UX2
+=zp7F
+-----END PGP SIGNATURE-----
+
+--3cpWNFms9wXKj71eEtMpR4oAAhJ7uSwuX--
 
