@@ -1,46 +1,49 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1WnTXT-0001Kj-Em
-	for mharc-grub-devel@gnu.org; Thu, 22 May 2014 10:00:07 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:35261)
+	id 1WnVaP-000744-Ss
+	for mharc-grub-devel@gnu.org; Thu, 22 May 2014 12:11:17 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:44051)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <michel.hermier@gmail.com>) id 1WnTXN-0001BN-3R
-	for grub-devel@gnu.org; Thu, 22 May 2014 10:00:05 -0400
+	(envelope-from <daniel.kiper@oracle.com>) id 1WnVaF-0006nv-Vl
+	for grub-devel@gnu.org; Thu, 22 May 2014 12:11:15 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <michel.hermier@gmail.com>) id 1WnTXL-00081j-ER
-	for grub-devel@gnu.org; Thu, 22 May 2014 10:00:01 -0400
-Received: from mail-ob0-x234.google.com ([2607:f8b0:4003:c01::234]:42141)
+	(envelope-from <daniel.kiper@oracle.com>) id 1WnVa7-0006aU-VA
+	for grub-devel@gnu.org; Thu, 22 May 2014 12:11:07 -0400
+Received: from userp1040.oracle.com ([156.151.31.81]:25656)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <michel.hermier@gmail.com>) id 1WnTXL-00081N-8N
-	for grub-devel@gnu.org; Thu, 22 May 2014 09:59:59 -0400
-Received: by mail-ob0-f180.google.com with SMTP id va2so3844901obc.11
-	for <grub-devel@gnu.org>; Thu, 22 May 2014 06:59:58 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type; bh=wk3q5AgUwmn+NVk4LorjyLtmDJMtYLwyRvx6fpX8hCk=;
-	b=brdNN6CGimHLK/NgGyKlBmw5COOPm0FPYt9xoTFNsKrDddOJMxNruo+gq4wR6AZuZj
-	QnboLX+wkxd5krGDlcew742keK0D+9jLNXzzzS8Q/H4Fhk1zievKdakPvBgpq2r/khWm
-	rpOXWa9CIeD3EY+W0mE0/qInmZK59c6uDPLiFfCdZdJqek+0xWYhkkQn2/N17WXy/feQ
-	9rxM5gb7ZuU/rpVtIBRosB21UlQ84Bia1pF/CeK2/yZHkNJgSU30snfUzUP9zSMbdJ41
-	BcILGAT2kMHH7RXaXJtOxSuB8gpfI5/+0+33xOXwtoo5yXnBnNfe2ubJLRFTY8JNhgUH
-	UabQ==
+	(envelope-from <daniel.kiper@oracle.com>) id 1WnVa7-0006aA-ER
+	for grub-devel@gnu.org; Thu, 22 May 2014 12:10:59 -0400
+Received: from acsinet22.oracle.com (acsinet22.oracle.com [141.146.126.238])
+	by userp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
+	ESMTP id s4MGAoih003741
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK);
+	Thu, 22 May 2014 16:10:51 GMT
+Received: from userz7022.oracle.com (userz7022.oracle.com [156.151.31.86])
+	by acsinet22.oracle.com (8.14.4+Sun/8.14.4) with ESMTP id
+	s4MGAnb0001728
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=NO);
+	Thu, 22 May 2014 16:10:50 GMT
+Received: from abhmp0008.oracle.com (abhmp0008.oracle.com [141.146.116.14])
+	by userz7022.oracle.com (8.14.5+Sun/8.14.4) with ESMTP id
+	s4MGAl6w018856; Thu, 22 May 2014 16:10:48 GMT
+Received: from olila.local.net-space.pl (/89.174.63.77)
+	by default (Oracle Beehive Gateway v4.0)
+	with ESMTP ; Thu, 22 May 2014 09:10:46 -0700
+Date: Thu, 22 May 2014 18:10:41 +0200
+From: Daniel Kiper <daniel.kiper@oracle.com>
+To: ian.campbell@citrix.com, jbeulich@suse.com, keir@xen.org,
+	konrad.wilk@oracle.com, phcoder@gmail.com,
+	richard.l.maliszewski@intel.com, ross.philipson@citrix.com,
+	stefano.stabellini@eu.citrix.com, grub-devel@gnu.org,
+	xen-devel@lists.xen.org
+Subject: [Xen Hackathon] EFI + GRUB2 + Xen
+Message-ID: <20140522161041.GG4742@olila.local.net-space.pl>
 MIME-Version: 1.0
-X-Received: by 10.182.22.227 with SMTP id h3mr59644892obf.36.1400767198282;
-	Thu, 22 May 2014 06:59:58 -0700 (PDT)
-Received: by 10.76.183.105 with HTTP; Thu, 22 May 2014 06:59:58 -0700 (PDT)
-Received: by 10.76.183.105 with HTTP; Thu, 22 May 2014 06:59:58 -0700 (PDT)
-In-Reply-To: <20140522014556.56fb3df7@crass-Ideapad-Z570>
-References: <20140522014412.1919b6b3@crass-Ideapad-Z570>
-	<20140522014556.56fb3df7@crass-Ideapad-Z570>
-Date: Thu, 22 May 2014 15:59:58 +0200
-Message-ID: <CAAZ5spCL2e73g1psb=Cf23ysyaOFBKBT2JPP=n4-gDmkfChh3g@mail.gmail.com>
-Subject: Re: [PATCH 2/2] Allow user-defined functions to override builtins.
-	[take 2]
-From: Michel Hermier <michel.hermier@gmail.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary=001a11c2fd6c4458b104f9fd8716
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2607:f8b0:4003:c01::234
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/1.5.21 (2010-09-15)
+X-Source-IP: acsinet22.oracle.com [141.146.126.238]
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
+X-Received-From: 156.151.31.81
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -53,177 +56,110 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 22 May 2014 14:00:05 -0000
+X-List-Received-Date: Thu, 22 May 2014 16:11:16 -0000
 
---001a11c2fd6c4458b104f9fd8716
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Hey,
 
-I don't know the code much, but i think your change looks like a hack.
-I fell missing an internal command registration in main.c, a small function
-to handle the command, and an extra parameter in
-grub_script_execute_cmdline to allow/exclude user defined commands so that
-it can be called from builtin, and a change in the documentation to
-advertise about builtin command.
-Cheers
-Le 22 mai 2014 08:46, "Glenn Washburn" <development@efficientek.com> a
-=C3=A9crit :
+Below you could find some ideas how to solve issues related to EFI + GRUB2 + Xen.
+I would like to discuss them during Xen Hackathon.
 
-> This is implements the builtin pseudo-command.
->
-> ---
->  grub-core/script/execute.c | 25 +++++++++++++++++++++----
->  1 file changed, 21 insertions(+), 4 deletions(-)
->
-> diff --git a/grub-core/script/execute.c b/grub-core/script/execute.c
-> index 857f8c6..2dbc17f 100644
-> --- a/grub-core/script/execute.c
-> +++ b/grub-core/script/execute.c
-> @@ -917,6 +917,7 @@ grub_script_execute_cmdline (struct grub_script_cmd
-> *cmd) int argc;
->    char **args;
->    int invert;
-> +  int builtin;
->    struct grub_script_argv argv =3D { 0, 0, 0 };
->
->    /* Lookup the command.  */
-> @@ -924,6 +925,7 @@ grub_script_execute_cmdline (struct grub_script_cmd
-> *cmd) return grub_errno;
->
->    invert =3D 0;
-> +  builtin =3D 0;
->    argc =3D argv.argc - 1;
->    args =3D argv.args + 1;
->    cmdname =3D argv.args[0];
-> @@ -937,12 +939,27 @@ grub_script_execute_cmdline (struct
-> grub_script_cmd *cmd) }
->
->        invert =3D 1;
-> -      argc =3D argv.argc - 2;
-> -      args =3D argv.args + 2;
-> -      cmdname =3D argv.args[1];
-> +      cmdname =3D args[0];
-> +      argc--;
-> +      args++;
-> +    }
-> +  if (grub_strcmp (cmdname, "builtin") =3D=3D 0)
-> +    {
-> +      if (argv.argc < 2 || ! argv.args[1])
-> +       {
-> +         grub_script_argv_free (&argv);
-> +         return grub_error (GRUB_ERR_BAD_ARGUMENT,
-> +                            N_("no command is specified"));
-> +       }
-> +
-> +      builtin =3D 1;
-> +      cmdname =3D args[0];
-> +      argc--;
-> +      args++;
->      }
->    /* Allow user functions to override built in commands. */
-> -  func =3D grub_script_function_find (cmdname);
-> +  if (! builtin)
-> +    func =3D grub_script_function_find (cmdname);
->    if (! func)
->      {
->        grub_errno =3D GRUB_ERR_NONE;
-> --
-> 1.8.3.2
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->
+Here is the excerpt from "EFI + GRUB2 + Xen - Boot Services issues" thread which
+will paint current picture (http://lists.xen.org/archives/html/xen-devel/2014-03/msg00554.html):
 
---001a11c2fd6c4458b104f9fd8716
-Content-Type: text/html; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+*******************************************************************************
 
-<p dir=3D"ltr">I don&#39;t know the code much, but i think your change look=
-s like a hack.<br>
-I fell missing an internal command registration in main.c, a small function=
- to handle the command, and an extra parameter in grub_script_execute_cmdli=
-ne to allow/exclude user defined commands so that it can be called from bui=
-ltin, and a change in the documentation to advertise about builtin command.=
-<br>
+Hi,
 
-Cheers</p>
-<div class=3D"gmail_quote">Le 22 mai 2014 08:46, &quot;Glenn Washburn&quot;=
- &lt;<a href=3D"mailto:development@efficientek.com">development@efficientek=
-.com</a>&gt; a =C3=A9crit :<br type=3D"attribution"><blockquote class=3D"gm=
-ail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-le=
-ft:1ex">
-This is implements the builtin pseudo-command.<br>
-<br>
----<br>
-=C2=A0grub-core/script/execute.c | 25 +++++++++++++++++++++----<br>
-=C2=A01 file changed, 21 insertions(+), 4 deletions(-)<br>
-<br>
-diff --git a/grub-core/script/execute.c b/grub-core/script/execute.c<br>
-index 857f8c6..2dbc17f 100644<br>
---- a/grub-core/script/execute.c<br>
-+++ b/grub-core/script/execute.c<br>
-@@ -917,6 +917,7 @@ grub_script_execute_cmdline (struct grub_script_cmd<br>
-*cmd) int argc;<br>
-=C2=A0 =C2=A0char **args;<br>
-=C2=A0 =C2=A0int invert;<br>
-+ =C2=A0int builtin;<br>
-=C2=A0 =C2=A0struct grub_script_argv argv =3D { 0, 0, 0 };<br>
-<br>
-=C2=A0 =C2=A0/* Lookup the command. =C2=A0*/<br>
-@@ -924,6 +925,7 @@ grub_script_execute_cmdline (struct grub_script_cmd<br>
-*cmd) return grub_errno;<br>
-<br>
-=C2=A0 =C2=A0invert =3D 0;<br>
-+ =C2=A0builtin =3D 0;<br>
-=C2=A0 =C2=A0argc =3D argv.argc - 1;<br>
-=C2=A0 =C2=A0args =3D argv.args + 1;<br>
-=C2=A0 =C2=A0cmdname =3D argv.args[0];<br>
-@@ -937,12 +939,27 @@ grub_script_execute_cmdline (struct<br>
-grub_script_cmd *cmd) }<br>
-<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0invert =3D 1;<br>
-- =C2=A0 =C2=A0 =C2=A0argc =3D argv.argc - 2;<br>
-- =C2=A0 =C2=A0 =C2=A0args =3D argv.args + 2;<br>
-- =C2=A0 =C2=A0 =C2=A0cmdname =3D argv.args[1];<br>
-+ =C2=A0 =C2=A0 =C2=A0cmdname =3D args[0];<br>
-+ =C2=A0 =C2=A0 =C2=A0argc--;<br>
-+ =C2=A0 =C2=A0 =C2=A0args++;<br>
-+ =C2=A0 =C2=A0}<br>
-+ =C2=A0if (grub_strcmp (cmdname, &quot;builtin&quot;) =3D=3D 0)<br>
-+ =C2=A0 =C2=A0{<br>
-+ =C2=A0 =C2=A0 =C2=A0if (argv.argc &lt; 2 || ! argv.args[1])<br>
-+ =C2=A0 =C2=A0 =C2=A0 {<br>
-+ =C2=A0 =C2=A0 =C2=A0 =C2=A0 grub_script_argv_free (&amp;argv);<br>
-+ =C2=A0 =C2=A0 =C2=A0 =C2=A0 return grub_error (GRUB_ERR_BAD_ARGUMENT,<br>
-+ =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0N_(&quot;no command is specified&quot;));<br>
-+ =C2=A0 =C2=A0 =C2=A0 }<br>
-+<br>
-+ =C2=A0 =C2=A0 =C2=A0builtin =3D 1;<br>
-+ =C2=A0 =C2=A0 =C2=A0cmdname =3D args[0];<br>
-+ =C2=A0 =C2=A0 =C2=A0argc--;<br>
-+ =C2=A0 =C2=A0 =C2=A0args++;<br>
-=C2=A0 =C2=A0 =C2=A0}<br>
-=C2=A0 =C2=A0/* Allow user functions to override built in commands. */<br>
-- =C2=A0func =3D grub_script_function_find (cmdname);<br>
-+ =C2=A0if (! builtin)<br>
-+ =C2=A0 =C2=A0func =3D grub_script_function_find (cmdname);<br>
-=C2=A0 =C2=A0if (! func)<br>
-=C2=A0 =C2=A0 =C2=A0{<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0grub_errno =3D GRUB_ERR_NONE;<br>
---<br>
-1.8.3.2<br>
-<br>
-<br>
-_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br>
-<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" target=3D"_bl=
-ank">https://lists.gnu.org/mailman/listinfo/grub-devel</a><br>
-</blockquote></div>
+Vladimir, during my work on final multiboot2 protocol support in Xen on
+EFI platform I stated that GRUB2 patch 0df77d793c0436be656f982d96d4edaea4993f96
+(Implement multiboot2 EFI BS specification) may not give access to Boot
+Services as we earlier expected.
 
---001a11c2fd6c4458b104f9fd8716--
+In general above mentioned patch gives a way to prevent ExitBootServices()
+call in GRUB2 which is good. However, it looks that this is only part of
+the bigger puzzle. Sadly GRUB2 before jumping into the loaded image switches
+x86 processor mode to 32-bit and disables PG bit in CR0. This is not native
+EFI processor mode. Especially it is very painful on 64-bit EFI implementations.
+Even if you can disable ExitBootServices() call later you are not able to call
+Boot Services functions without switching processor mode (this is quite simple)
+and recreating page tables (this could be quite complicated). I do not mention
+that system table could be unavailable in 32-bit mode because pointer to it
+is 64-bit and there is no guarantee that it will be placed below 4 GiB. However,
+worst thing is that there is no access to ImageHandle which is needed to call
+ExitBootServices(). Hence, I think that if MULTIBOOT2_HEADER_TAG_EFI_BS tag
+is in force at least GRUB2 loader should not touch processor mode on EFI platform
+and it should pass pointer to ImageHandle. I am aware that this is very intrusive
+change and maybe we should consider reverting 0df77d793c0436be656f982d96d4edaea4993f96
+(Implement multiboot2 EFI BS specification) patch from GRUB2 version 2.02 at this
+stage of development because there is no guarantee that this change will solve
+all problems with BS. This way we avoid situation in which new feature is broken
+from the beginning and we are not able to remove it.
+
+Additionally, I discovered that BS could be overwritten during relocation because
+grub_relocator32_boot() is called with last argument (avoid_efi_bootservices)
+set to 0 even if MULTIBOOT2_HEADER_TAG_EFI_BS tag is in force.
+
+Daniel
+
+*******************************************************************************
+
+Right now there is not solution for those issues. So let's think what we can
+do to solve these problems.
+
+What knowledge we need from EFI 64-bit platform to run Xen on it:
+  - EFI tables/functions,
+  - ACPI data,
+  - memory map,
+  - VGA (graphic card) mode,
+  - EDD data,
+  - MBR data.
+
+Does GRUB2 provide above mentioned stuff on EFI 64-bit platform:
+  - EFI tables/functions: YES,
+  - ACPI data: YES,
+  - memory map: YES,
+  - VGA (graphic card) mode: YES as MULTIBOOT2_TAG_TYPE_FRAMEBUFFER tag;
+    it is a chance to use that but it requires more investigation,
+  - EDD data: NO,
+  - MBR data: NO.
+
+How we can get EDD and MBR from EFI 64-bit platform:
+  1. use EFI Boot Services directly from Xen:
+     a. jump into Xen code in multiboot2 protocol 32-bit mode,
+     b. jump into Xen code in EFI 64-bit native platform mode,
+  2. add EDD and MBR tags to multiboot2 protocol specification.
+
+Solution 1a:
+  - no major changes in GRUB2 are required but at least one
+    minor fix should be applied (look above),
+  - jump into Xen code in multiboot2 protocol 32-bit mode,
+  - must switch back to EFI 64-bit native platform mode in Xen
+    (switch processor to 64-bit mode and build identity page tables;
+    former is quite simple but later could be quite difficult
+    because we cannot overwrite EFI code, Xen code and modules
+    code/data),
+  - use EFI Boot Services from Xen to get EDD and MBR,
+  - call ExitBootServices() from Xen code,
+  - execute Xen code as usual.
+
+Solution 1b:
+  - add specification for multiboot2 protocol 64-bit mode;
+    currently only 32-bit mode is specified and implemented,
+  - implement this mode in GRUB2 and Xen,
+  - use EFI calls/data and multiboot2 protocol tags as needed.
+
+Solution 2:
+  - add two new tags to multiboot2 protocol specification
+    which will describe EDD and MBR,
+  - GRUB2 could safely call ExitBootServices(); still there is
+    open question how to use Secure Boot feature in connection
+    with GRUB2; in theory in the future we could use SB stuff
+    or GnuPG detached signatures; look here for more details:
+    http://lists.xen.org/archives/html/xen-devel/2013-10/msg01823.html,
+  - jump into and execute Xen code as usual.
+
+These are rough ideas and I hope that we work out something which
+could be quite quickly implemented.
+
+Daniel
 
