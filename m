@@ -1,49 +1,51 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1WnVaP-000744-Ss
-	for mharc-grub-devel@gnu.org; Thu, 22 May 2014 12:11:17 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:44051)
+	id 1WnWFk-0006iM-R3
+	for mharc-grub-devel@gnu.org; Thu, 22 May 2014 12:54:00 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:58984)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1WnVaF-0006nv-Vl
-	for grub-devel@gnu.org; Thu, 22 May 2014 12:11:15 -0400
+	(envelope-from <joseph.t.mroczek@intel.com>) id 1WnWFc-0006g4-Np
+	for grub-devel@gnu.org; Thu, 22 May 2014 12:53:58 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1WnVa7-0006aU-VA
-	for grub-devel@gnu.org; Thu, 22 May 2014 12:11:07 -0400
-Received: from userp1040.oracle.com ([156.151.31.81]:25656)
+	(envelope-from <joseph.t.mroczek@intel.com>) id 1WnWFW-0005rK-7V
+	for grub-devel@gnu.org; Thu, 22 May 2014 12:53:52 -0400
+Received: from mga01.intel.com ([192.55.52.88]:59301)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1WnVa7-0006aA-ER
-	for grub-devel@gnu.org; Thu, 22 May 2014 12:10:59 -0400
-Received: from acsinet22.oracle.com (acsinet22.oracle.com [141.146.126.238])
-	by userp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
-	ESMTP id s4MGAoih003741
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK);
-	Thu, 22 May 2014 16:10:51 GMT
-Received: from userz7022.oracle.com (userz7022.oracle.com [156.151.31.86])
-	by acsinet22.oracle.com (8.14.4+Sun/8.14.4) with ESMTP id
-	s4MGAnb0001728
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=NO);
-	Thu, 22 May 2014 16:10:50 GMT
-Received: from abhmp0008.oracle.com (abhmp0008.oracle.com [141.146.116.14])
-	by userz7022.oracle.com (8.14.5+Sun/8.14.4) with ESMTP id
-	s4MGAl6w018856; Thu, 22 May 2014 16:10:48 GMT
-Received: from olila.local.net-space.pl (/89.174.63.77)
-	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Thu, 22 May 2014 09:10:46 -0700
-Date: Thu, 22 May 2014 18:10:41 +0200
-From: Daniel Kiper <daniel.kiper@oracle.com>
-To: ian.campbell@citrix.com, jbeulich@suse.com, keir@xen.org,
-	konrad.wilk@oracle.com, phcoder@gmail.com,
-	richard.l.maliszewski@intel.com, ross.philipson@citrix.com,
-	stefano.stabellini@eu.citrix.com, grub-devel@gnu.org,
-	xen-devel@lists.xen.org
-Subject: [Xen Hackathon] EFI + GRUB2 + Xen
-Message-ID: <20140522161041.GG4742@olila.local.net-space.pl>
+	(envelope-from <joseph.t.mroczek@intel.com>) id 1WnWFW-0005qa-2L
+	for grub-devel@gnu.org; Thu, 22 May 2014 12:53:46 -0400
+Received: from fmsmga002.fm.intel.com ([10.253.24.26])
+	by fmsmga101.fm.intel.com with ESMTP; 22 May 2014 09:53:44 -0700
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="4.98,888,1392192000"; d="scan'208";a="543454362"
+Received: from orsmsx101.amr.corp.intel.com ([10.22.225.128])
+	by fmsmga002.fm.intel.com with ESMTP; 22 May 2014 09:53:43 -0700
+Received: from orsmsx112.amr.corp.intel.com (10.22.240.13) by
+	ORSMSX101.amr.corp.intel.com (10.22.225.128) with Microsoft SMTP Server
+	(TLS) id 14.3.123.3; Thu, 22 May 2014 09:53:41 -0700
+Received: from orsmsx109.amr.corp.intel.com ([169.254.2.222]) by
+	ORSMSX112.amr.corp.intel.com ([169.254.12.115]) with mapi id
+	14.03.0123.003; Thu, 22 May 2014 09:53:42 -0700
+From: "Mroczek, Joseph T" <joseph.t.mroczek@intel.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: RE: RFC Patch [0/2] PXE Add support for proxy DHCP
+Thread-Topic: RFC Patch [0/2] PXE Add support for proxy DHCP
+Thread-Index: Ac9bZgbK/xJMyQNnTDGT+UDzlA/udgBdkMkAAi91/PAEENwjgA==
+Date: Thu, 22 May 2014 16:53:41 +0000
+Message-ID: <6D165E863E048E4D86C25F15CEA532979768BCDA@ORSMSX109.amr.corp.intel.com>
+References: <6D165E863E048E4D86C25F15CEA5329797665DF1@ORSMSX109.amr.corp.intel.com>
+	<5353D436.60007@gmail.com>
+	<6D165E863E048E4D86C25F15CEA532979767E5C2@ORSMSX109.amr.corp.intel.com>
+In-Reply-To: <6D165E863E048E4D86C25F15CEA532979767E5C2@ORSMSX109.amr.corp.intel.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+x-originating-ip: [10.22.254.139]
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-User-Agent: Mutt/1.5.21 (2010-09-15)
-X-Source-IP: acsinet22.oracle.com [141.146.126.238]
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
-X-Received-From: 156.151.31.81
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 192.55.52.88
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -56,110 +58,38 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 22 May 2014 16:11:16 -0000
+X-List-Received-Date: Thu, 22 May 2014 16:53:59 -0000
 
-Hey,
-
-Below you could find some ideas how to solve issues related to EFI + GRUB2 + Xen.
-I would like to discuss them during Xen Hackathon.
-
-Here is the excerpt from "EFI + GRUB2 + Xen - Boot Services issues" thread which
-will paint current picture (http://lists.xen.org/archives/html/xen-devel/2014-03/msg00554.html):
-
-*******************************************************************************
-
-Hi,
-
-Vladimir, during my work on final multiboot2 protocol support in Xen on
-EFI platform I stated that GRUB2 patch 0df77d793c0436be656f982d96d4edaea4993f96
-(Implement multiboot2 EFI BS specification) may not give access to Boot
-Services as we earlier expected.
-
-In general above mentioned patch gives a way to prevent ExitBootServices()
-call in GRUB2 which is good. However, it looks that this is only part of
-the bigger puzzle. Sadly GRUB2 before jumping into the loaded image switches
-x86 processor mode to 32-bit and disables PG bit in CR0. This is not native
-EFI processor mode. Especially it is very painful on 64-bit EFI implementations.
-Even if you can disable ExitBootServices() call later you are not able to call
-Boot Services functions without switching processor mode (this is quite simple)
-and recreating page tables (this could be quite complicated). I do not mention
-that system table could be unavailable in 32-bit mode because pointer to it
-is 64-bit and there is no guarantee that it will be placed below 4 GiB. However,
-worst thing is that there is no access to ImageHandle which is needed to call
-ExitBootServices(). Hence, I think that if MULTIBOOT2_HEADER_TAG_EFI_BS tag
-is in force at least GRUB2 loader should not touch processor mode on EFI platform
-and it should pass pointer to ImageHandle. I am aware that this is very intrusive
-change and maybe we should consider reverting 0df77d793c0436be656f982d96d4edaea4993f96
-(Implement multiboot2 EFI BS specification) patch from GRUB2 version 2.02 at this
-stage of development because there is no guarantee that this change will solve
-all problems with BS. This way we avoid situation in which new feature is broken
-from the beginning and we are not able to remove it.
-
-Additionally, I discovered that BS could be overwritten during relocation because
-grub_relocator32_boot() is called with last argument (avoid_efi_bootservices)
-set to 0 even if MULTIBOOT2_HEADER_TAG_EFI_BS tag is in force.
-
-Daniel
-
-*******************************************************************************
-
-Right now there is not solution for those issues. So let's think what we can
-do to solve these problems.
-
-What knowledge we need from EFI 64-bit platform to run Xen on it:
-  - EFI tables/functions,
-  - ACPI data,
-  - memory map,
-  - VGA (graphic card) mode,
-  - EDD data,
-  - MBR data.
-
-Does GRUB2 provide above mentioned stuff on EFI 64-bit platform:
-  - EFI tables/functions: YES,
-  - ACPI data: YES,
-  - memory map: YES,
-  - VGA (graphic card) mode: YES as MULTIBOOT2_TAG_TYPE_FRAMEBUFFER tag;
-    it is a chance to use that but it requires more investigation,
-  - EDD data: NO,
-  - MBR data: NO.
-
-How we can get EDD and MBR from EFI 64-bit platform:
-  1. use EFI Boot Services directly from Xen:
-     a. jump into Xen code in multiboot2 protocol 32-bit mode,
-     b. jump into Xen code in EFI 64-bit native platform mode,
-  2. add EDD and MBR tags to multiboot2 protocol specification.
-
-Solution 1a:
-  - no major changes in GRUB2 are required but at least one
-    minor fix should be applied (look above),
-  - jump into Xen code in multiboot2 protocol 32-bit mode,
-  - must switch back to EFI 64-bit native platform mode in Xen
-    (switch processor to 64-bit mode and build identity page tables;
-    former is quite simple but later could be quite difficult
-    because we cannot overwrite EFI code, Xen code and modules
-    code/data),
-  - use EFI Boot Services from Xen to get EDD and MBR,
-  - call ExitBootServices() from Xen code,
-  - execute Xen code as usual.
-
-Solution 1b:
-  - add specification for multiboot2 protocol 64-bit mode;
-    currently only 32-bit mode is specified and implemented,
-  - implement this mode in GRUB2 and Xen,
-  - use EFI calls/data and multiboot2 protocol tags as needed.
-
-Solution 2:
-  - add two new tags to multiboot2 protocol specification
-    which will describe EDD and MBR,
-  - GRUB2 could safely call ExitBootServices(); still there is
-    open question how to use Secure Boot feature in connection
-    with GRUB2; in theory in the future we could use SB stuff
-    or GnuPG detached signatures; look here for more details:
-    http://lists.xen.org/archives/html/xen-devel/2013-10/msg01823.html,
-  - jump into and execute Xen code as usual.
-
-These are rough ideas and I hope that we work out something which
-could be quite quickly implemented.
-
-Daniel
+PiBGcm9tIE1yb2N6ZWssIEpvc2VwaCBUDQo+IFNlbnQ6IFRodXJzZGF5LCBNYXkgMDEsIDIwMTQg
+NToxMSBQTQ0KPiA+IEZyb206IFZsYWRpbWlyICdmLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28N
+Cj4gPiBTZW50OiBTdW5kYXksIEFwcmlsIDIwLCAyMDE0IDc6MDYgQU0NCj4gPg0KPiA+IE9uIDE5
+LjA0LjIwMTQgMDI6MjYsIE1yb2N6ZWssIEpvc2VwaCBUIHdyb3RlOg0KPiA+ID4gSGVsbG86DQo+
+ID4gPg0KPiA+ID4gQ3VycmVudGx5LCBncnViIGRvZXMgbm90IHN1cHBvcnQgZ2V0dGluZyBib290
+IHNlcnZlciBpbmZvcm1hdGlvbg0KPiA+ID4gZnJvbSBhDQo+ID4gcHJveHkgREhDUCBzZXJ2ZXIu
+IFRoaXMgcGF0Y2ggc2V0IGFkZHMgdGhpcyBzdXBwb3J0IGZvciBFRkkuIElmIHRoZQ0KPiA+IGFw
+cHJvYWNoIGlzIGdvb2QsIEkgd2lsbCBnbyBiYWNrIGFuZCBjcmVhdGUgYSBpMzg2LXBjIHBhdGNo
+IGFzIHdlbGwuDQo+ID4gPg0KPiA+ID4gSXQgd29ya3MgYnkgY29tYmluaW5nIHRoZSBjb250ZW50
+cyBmcm9tIHRoZSB0d28gREhDUCBwYWNrZXRzIGludG8gYQ0KPiA+IHNpbmdsZSBzb3VyY2UuIFRo
+aXMgc2VlbXMgc2ltcGxlciBhbmQgY2xlYW5lciB0aGFuIHVwZGF0aW5nIGFsbCB0aGUNCj4gPiBE
+SENQIGNvZGUgdG8gd29yayB3aXRoIG11bHRpcGxlIHBhY2tldHMgYW5kIGp1Z2dsaW5nIHByZWNl
+ZGVuY2UgYWNyb3NzDQo+ID4gYWxsIHRoZSBvcHRpb25zLg0KPiA+ID4NCj4gPiA+IEFueSBoZWxw
+IGluIGdldHRpbmcgdGhpcyBzdXBwb3J0IGludG8gZ3J1YiB3b3VsZCBiZSBncmVhdGx5IGFwcHJl
+Y2lhdGVkLg0KPiA+ID4NCj4gPiBXZSBoYXZlIHBhdGNoIGZvciBzaW1pbGFyIHByb2JsZW0gZm9y
+IGkzODYtcGMgcG9ydCAoYXR0YWNoZWQpLg0KPiA+IFRoZSBtYWluIHByb2JsZW0gd2l0aCBpdCBp
+cyB0aGF0IGl0IHdhc24ndCB0ZXN0ZWQuIElmIHlvdSBjYW4gY29uZmlybQ0KPiA+IHRoYXQgaXQg
+d29ya3MgZm9yIEVGSSBhcyB3ZWxsIChhZnRlciBhZGFwdGF0aW9ucyBmcm9tIHlvdXIgcGF0Y2gp
+LCB3ZQ0KPiA+IGNvdWxkIGNvbW1pdCBweGUyLmRpZmYgYW5kIG5lY2Vzc2FycnkgYWRhcHRhdGlv
+bnMgb24gdG9wIG9mIGl0Lg0KPiA+ID4gfmpvZQ0KPiANCj4gQXR0YWNoZWQgaXMgYW4gdXBkYXRl
+ZCB2ZXJzaW9uIG9mIHRoZSBwYXRjaC4gSXQgaXMgYWdhaW5zdCBncnViLTIuMDJ+YmV0YTIuIEkN
+Cj4gaGF2ZSB0ZXN0ZWQgdGhlIGZvbGxvd2luZyBlbnZpcm9ubWVudHM6IGkzODYtcGMtcHhlLCBp
+Mzg2LWVmaSwgYW5kIHg4Nl82NC0NCj4gZWZpLiBBbGwgbmV0d29yayB2YXJpYWJsZXMgZXhjZXB0
+IGJvb3QgZmlsZW5hbWUgd2VyZSBzZXQgcHJvcGVybHkNCj4gKGV4cGVjdGVkKSwgYW5kIEkgd2Fz
+IGFibGUgdG8gY29udGludWUgYm9vdCBub3JtYWxseS4gVGhlcmUgaXMgb25lIGNhdmVhdCwgSQ0K
+PiBoYWQgdG8gYWRkIHRoZSBwYXRjaCB0byBjb3JyZWN0IHJvdXRpbmcgYmVoYXZpb3IgZm9yIHRo
+ZSBib290IHNlcnZlciB0aGF0IEkNCj4gcHJldmlvdXNseSBwcm9wb3NlZC4gSSBkb27igJl0IGZl
+ZWwgdGhhdCBpcyByZWxldmFudCB0byB0aGUgdmFsaWRpdHkgb2YgdGhpcyBwYXRjaC4NCj4gDQo+
+IFBsZWFzZSBsZXQgbWUga25vdyBpZiB0aGVyZSBpcyBhbnl0aGluZyBJIGNhbiBkbyB0byBhc3Np
+c3Qgd2l0aCBpbnRlZ3JhdGlvbiBvZg0KPiB0aGlzIHN1cHBvcnQuDQo+DQoNCkkgZG9u4oCZdCBz
+ZWUgdGhpcyBpbiB0aGUgbGlzdCBvZiBjb21taXRzLiBJcyB0aGVyZSBhbnl0aGluZyBJIGNhbiBk
+byB0byBoZWxwIHRoaXMgcGF0Y2ggYWxvbmc/DQoNCn5qb2UNCg0K
 
