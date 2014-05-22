@@ -1,55 +1,46 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1WnNV3-0003Z9-D8
-	for mharc-grub-devel@gnu.org; Thu, 22 May 2014 03:33:13 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:43214)
+	id 1WnTXT-0001Kj-Em
+	for mharc-grub-devel@gnu.org; Thu, 22 May 2014 10:00:07 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:35261)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1WnNV1-0003WD-0G
-	for grub-devel@gnu.org; Thu, 22 May 2014 03:33:12 -0400
+	(envelope-from <michel.hermier@gmail.com>) id 1WnTXN-0001BN-3R
+	for grub-devel@gnu.org; Thu, 22 May 2014 10:00:05 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1WnNUy-0001QK-Ey
-	for grub-devel@gnu.org; Thu, 22 May 2014 03:33:10 -0400
-Received: from mail-ee0-x22f.google.com ([2a00:1450:4013:c00::22f]:54351)
+	(envelope-from <michel.hermier@gmail.com>) id 1WnTXL-00081j-ER
+	for grub-devel@gnu.org; Thu, 22 May 2014 10:00:01 -0400
+Received: from mail-ob0-x234.google.com ([2607:f8b0:4003:c01::234]:42141)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1WnNUy-0001QC-6Z
-	for grub-devel@gnu.org; Thu, 22 May 2014 03:33:08 -0400
-Received: by mail-ee0-f47.google.com with SMTP id c13so2217581eek.6
-	for <grub-devel@gnu.org>; Thu, 22 May 2014 00:33:07 -0700 (PDT)
+	(envelope-from <michel.hermier@gmail.com>) id 1WnTXL-00081N-8N
+	for grub-devel@gnu.org; Thu, 22 May 2014 09:59:59 -0400
+Received: by mail-ob0-f180.google.com with SMTP id va2so3844901obc.11
+	for <grub-devel@gnu.org>; Thu, 22 May 2014 06:59:58 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type;
-	bh=bxuz4Zw36MtYestXBB3dvbQ0jBF61pJowNSI6D8Xg4g=;
-	b=jfU6vzkQlX2+YMSSGwIGQezPGawjuCrKogH3LLKtMU19Up9G18RLL7ECGPX+WGSan7
-	C4RlCW+BeEQjXkPeIw3h0gNbS7/4nd0sFPOlx7pPB+UybUaxhNcNtoMalMJmDqapyjiJ
-	A3HzpIB9X49o+dxdP6TC25pG9ECLoeZMGFcrpMfNwQ83jLoQ8Uw9jaxaIIpzlEg+jGZ4
-	vkVL7E9mLJ1OwRt/fu/w18ref23YOqETEp3PcTN+OQ+t8saf7JjPf76fr/8SNgWX3Iag
-	xytWLsHdGmpy3eUEkKO8N1pEWrx/A6X9ZGwSyzIqLRBd7hoJHDgiRlCjAeFC3+V7BT1/
-	heYg==
-X-Received: by 10.15.56.65 with SMTP id x41mr20604063eew.13.1400743987364;
-	Thu, 22 May 2014 00:33:07 -0700 (PDT)
-Received: from ?IPv6:2620:0:105f:fd00:224:d7ff:fe9b:a0?
-	([2620:0:105f:fd00:224:d7ff:fe9b:a0])
-	by mx.google.com with ESMTPSA id g8sm17678642eep.0.2014.05.22.00.33.05
-	for <grub-devel@gnu.org>
-	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Thu, 22 May 2014 00:33:06 -0700 (PDT)
-Message-ID: <537DA831.6030006@gmail.com>
-Date: Thu, 22 May 2014 09:33:05 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:24.0) Gecko/20100101 Icedove/24.4.0
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type; bh=wk3q5AgUwmn+NVk4LorjyLtmDJMtYLwyRvx6fpX8hCk=;
+	b=brdNN6CGimHLK/NgGyKlBmw5COOPm0FPYt9xoTFNsKrDddOJMxNruo+gq4wR6AZuZj
+	QnboLX+wkxd5krGDlcew742keK0D+9jLNXzzzS8Q/H4Fhk1zievKdakPvBgpq2r/khWm
+	rpOXWa9CIeD3EY+W0mE0/qInmZK59c6uDPLiFfCdZdJqek+0xWYhkkQn2/N17WXy/feQ
+	9rxM5gb7ZuU/rpVtIBRosB21UlQ84Bia1pF/CeK2/yZHkNJgSU30snfUzUP9zSMbdJ41
+	BcILGAT2kMHH7RXaXJtOxSuB8gpfI5/+0+33xOXwtoo5yXnBnNfe2ubJLRFTY8JNhgUH
+	UabQ==
 MIME-Version: 1.0
+X-Received: by 10.182.22.227 with SMTP id h3mr59644892obf.36.1400767198282;
+	Thu, 22 May 2014 06:59:58 -0700 (PDT)
+Received: by 10.76.183.105 with HTTP; Thu, 22 May 2014 06:59:58 -0700 (PDT)
+Received: by 10.76.183.105 with HTTP; Thu, 22 May 2014 06:59:58 -0700 (PDT)
+In-Reply-To: <20140522014556.56fb3df7@crass-Ideapad-Z570>
+References: <20140522014412.1919b6b3@crass-Ideapad-Z570>
+	<20140522014556.56fb3df7@crass-Ideapad-Z570>
+Date: Thu, 22 May 2014 15:59:58 +0200
+Message-ID: <CAAZ5spCL2e73g1psb=Cf23ysyaOFBKBT2JPP=n4-gDmkfChh3g@mail.gmail.com>
+Subject: Re: [PATCH 2/2] Allow user-defined functions to override builtins.
+	[take 2]
+From: Michel Hermier <michel.hermier@gmail.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH 2/2] Add emdedded-config hidden option to grub-install.
-References: <20140519020307.2763ac7d@crass-Ideapad-Z570>
-In-Reply-To: <20140519020307.2763ac7d@crass-Ideapad-Z570>
-X-Enigmail-Version: 1.6
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="WAcv837nKskTh2eXuXwvmskFufe0Pvhgg"
+Content-Type: multipart/alternative; boundary=001a11c2fd6c4458b104f9fd8716
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4013:c00::22f
+X-Received-From: 2607:f8b0:4003:c01::234
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -62,109 +53,177 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 22 May 2014 07:33:12 -0000
+X-List-Received-Date: Thu, 22 May 2014 14:00:05 -0000
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---WAcv837nKskTh2eXuXwvmskFufe0Pvhgg
+--001a11c2fd6c4458b104f9fd8716
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-On 19.05.2014 09:03, Glenn Washburn wrote:
-> One thing to note with this patch is that the supplied embedded config =
+I don't know the code much, but i think your change looks like a hack.
+I fell missing an internal command registration in main.c, a small function
+to handle the command, and an extra parameter in
+grub_script_execute_cmdline to allow/exclude user defined commands so that
+it can be called from builtin, and a change in the documentation to
+advertise about builtin command.
+Cheers
+Le 22 mai 2014 08:46, "Glenn Washburn" <development@efficientek.com> a
+=C3=A9crit :
 
-> file is appended to the normally generated one.  I did this to allow=20
-> the default root and prefix to be generated and subsequently overridden=
-=20
-> if desired.
->=20
-embed config isn't meant to hold user-supplied command. Normal config is
-for this. If you want to change root/prefix, why not just install to the
-location where the desired prefix is?
+> This is implements the builtin pseudo-command.
+>
 > ---
->  util/grub-install.c | 20 +++++++++++++++++++-
->  1 file changed, 19 insertions(+), 1 deletion(-)
->=20
-> diff --git a/util/grub-install.c b/util/grub-install.c
-> index d66030f..85dd3a1 100644
-> --- a/util/grub-install.c
-> +++ b/util/grub-install.c
-> @@ -74,6 +74,7 @@ static char *memdisk =3D NULL;
->  static int have_load_cfg =3D 0;
->  static FILE * load_cfg_f =3D NULL;
->  static char *load_cfg;
-> +static char *embed_cfg =3D NULL;
->  static int install_bootsector =3D 1;
->  static char *label_font;
->  static char *label_color;
-> @@ -100,6 +101,7 @@ enum
->      OPTION_BOOTLOADER_ID,=20
->      OPTION_EFI_DIRECTORY,
->      OPTION_MEMDISK,
-> +    OPTION_EMBED_CFG,
->      OPTION_FONT,
->      OPTION_DEBUG,
->      OPTION_DEBUG_IMAGE,
-> @@ -188,6 +190,11 @@ argp_parser (int key, char *arg, struct argp_state=
- *state)
->        memdisk =3D xstrdup (arg);
->        return 0;
-> =20
-> +    case OPTION_EMBED_CFG:
-> +      free (embed_cfg);
-> +      embed_cfg =3D xstrdup (arg);
-> +      return 0;
-> +
->      case OPTION_DISK_MODULE:
->        free (disk_module);
->        disk_module =3D xstrdup (arg);
-> @@ -264,6 +271,7 @@ static struct argp_option options[] =3D {
->     /* TRANSLATORS: "TARGET" as in "target platform".  */
->     0, N_("install GRUB for TARGET platform [default=3D%s]; available t=
-argets: %s"), 2},
->    {"memdisk", OPTION_MEMDISK, N_("FILE"), OPTION_HIDDEN, 0, 2},
-> +  {"embedded-config", OPTION_EMBED_CFG, N_("FILE"), OPTION_HIDDEN, 0, =
-2},
->    {"grub-setup", OPTION_SETUP, "FILE", OPTION_HIDDEN, 0, 2},
->    {"grub-mkrelpath", OPTION_MKRELPATH, "FILE", OPTION_HIDDEN, 0, 2},
->    {"grub-mkdevicemap", OPTION_MKDEVICEMAP, "FILE", OPTION_HIDDEN, 0, 2=
-},
-> @@ -1586,7 +1594,17 @@ main (int argc, char *argv[])
->      grub_util_error ("%s", _("You've found a bug"));
-> =20
->    if (load_cfg_f)
-> -    fclose (load_cfg_f);
-> +    {
-> +      if (embed_cfg)
-> +        {
-> +          size_t size =3D grub_util_get_image_size(embed_cfg);
-> +          char *embed_cfg_data =3D grub_util_read_image(embed_cfg);
-> +          grub_util_write_image(embed_cfg_data, size, load_cfg_f, load=
-_cfg);
-> +          free(embed_cfg_data);
-> +        }
-> +     =20
-> +      fclose (load_cfg_f);
+>  grub-core/script/execute.c | 25 +++++++++++++++++++++----
+>  1 file changed, 21 insertions(+), 4 deletions(-)
+>
+> diff --git a/grub-core/script/execute.c b/grub-core/script/execute.c
+> index 857f8c6..2dbc17f 100644
+> --- a/grub-core/script/execute.c
+> +++ b/grub-core/script/execute.c
+> @@ -917,6 +917,7 @@ grub_script_execute_cmdline (struct grub_script_cmd
+> *cmd) int argc;
+>    char **args;
+>    int invert;
+> +  int builtin;
+>    struct grub_script_argv argv =3D { 0, 0, 0 };
+>
+>    /* Lookup the command.  */
+> @@ -924,6 +925,7 @@ grub_script_execute_cmdline (struct grub_script_cmd
+> *cmd) return grub_errno;
+>
+>    invert =3D 0;
+> +  builtin =3D 0;
+>    argc =3D argv.argc - 1;
+>    args =3D argv.args + 1;
+>    cmdname =3D argv.args[0];
+> @@ -937,12 +939,27 @@ grub_script_execute_cmdline (struct
+> grub_script_cmd *cmd) }
+>
+>        invert =3D 1;
+> -      argc =3D argv.argc - 2;
+> -      args =3D argv.args + 2;
+> -      cmdname =3D argv.args[1];
+> +      cmdname =3D args[0];
+> +      argc--;
+> +      args++;
 > +    }
-> =20
->    char *imgfile =3D grub_util_path_concat (2, platdir,
->  				       core_name);
->=20
+> +  if (grub_strcmp (cmdname, "builtin") =3D=3D 0)
+> +    {
+> +      if (argv.argc < 2 || ! argv.args[1])
+> +       {
+> +         grub_script_argv_free (&argv);
+> +         return grub_error (GRUB_ERR_BAD_ARGUMENT,
+> +                            N_("no command is specified"));
+> +       }
+> +
+> +      builtin =3D 1;
+> +      cmdname =3D args[0];
+> +      argc--;
+> +      args++;
+>      }
+>    /* Allow user functions to override built in commands. */
+> -  func =3D grub_script_function_find (cmdname);
+> +  if (! builtin)
+> +    func =3D grub_script_function_find (cmdname);
+>    if (! func)
+>      {
+>        grub_errno =3D GRUB_ERR_NONE;
+> --
+> 1.8.3.2
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
+--001a11c2fd6c4458b104f9fd8716
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
+<p dir=3D"ltr">I don&#39;t know the code much, but i think your change look=
+s like a hack.<br>
+I fell missing an internal command registration in main.c, a small function=
+ to handle the command, and an extra parameter in grub_script_execute_cmdli=
+ne to allow/exclude user defined commands so that it can be called from bui=
+ltin, and a change in the documentation to advertise about builtin command.=
+<br>
 
---WAcv837nKskTh2eXuXwvmskFufe0Pvhgg
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+Cheers</p>
+<div class=3D"gmail_quote">Le 22 mai 2014 08:46, &quot;Glenn Washburn&quot;=
+ &lt;<a href=3D"mailto:development@efficientek.com">development@efficientek=
+.com</a>&gt; a =C3=A9crit :<br type=3D"attribution"><blockquote class=3D"gm=
+ail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-le=
+ft:1ex">
+This is implements the builtin pseudo-command.<br>
+<br>
+---<br>
+=C2=A0grub-core/script/execute.c | 25 +++++++++++++++++++++----<br>
+=C2=A01 file changed, 21 insertions(+), 4 deletions(-)<br>
+<br>
+diff --git a/grub-core/script/execute.c b/grub-core/script/execute.c<br>
+index 857f8c6..2dbc17f 100644<br>
+--- a/grub-core/script/execute.c<br>
++++ b/grub-core/script/execute.c<br>
+@@ -917,6 +917,7 @@ grub_script_execute_cmdline (struct grub_script_cmd<br>
+*cmd) int argc;<br>
+=C2=A0 =C2=A0char **args;<br>
+=C2=A0 =C2=A0int invert;<br>
++ =C2=A0int builtin;<br>
+=C2=A0 =C2=A0struct grub_script_argv argv =3D { 0, 0, 0 };<br>
+<br>
+=C2=A0 =C2=A0/* Lookup the command. =C2=A0*/<br>
+@@ -924,6 +925,7 @@ grub_script_execute_cmdline (struct grub_script_cmd<br>
+*cmd) return grub_errno;<br>
+<br>
+=C2=A0 =C2=A0invert =3D 0;<br>
++ =C2=A0builtin =3D 0;<br>
+=C2=A0 =C2=A0argc =3D argv.argc - 1;<br>
+=C2=A0 =C2=A0args =3D argv.args + 1;<br>
+=C2=A0 =C2=A0cmdname =3D argv.args[0];<br>
+@@ -937,12 +939,27 @@ grub_script_execute_cmdline (struct<br>
+grub_script_cmd *cmd) }<br>
+<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0invert =3D 1;<br>
+- =C2=A0 =C2=A0 =C2=A0argc =3D argv.argc - 2;<br>
+- =C2=A0 =C2=A0 =C2=A0args =3D argv.args + 2;<br>
+- =C2=A0 =C2=A0 =C2=A0cmdname =3D argv.args[1];<br>
++ =C2=A0 =C2=A0 =C2=A0cmdname =3D args[0];<br>
++ =C2=A0 =C2=A0 =C2=A0argc--;<br>
++ =C2=A0 =C2=A0 =C2=A0args++;<br>
++ =C2=A0 =C2=A0}<br>
++ =C2=A0if (grub_strcmp (cmdname, &quot;builtin&quot;) =3D=3D 0)<br>
++ =C2=A0 =C2=A0{<br>
++ =C2=A0 =C2=A0 =C2=A0if (argv.argc &lt; 2 || ! argv.args[1])<br>
++ =C2=A0 =C2=A0 =C2=A0 {<br>
++ =C2=A0 =C2=A0 =C2=A0 =C2=A0 grub_script_argv_free (&amp;argv);<br>
++ =C2=A0 =C2=A0 =C2=A0 =C2=A0 return grub_error (GRUB_ERR_BAD_ARGUMENT,<br>
++ =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0N_(&quot;no command is specified&quot;));<br>
++ =C2=A0 =C2=A0 =C2=A0 }<br>
++<br>
++ =C2=A0 =C2=A0 =C2=A0builtin =3D 1;<br>
++ =C2=A0 =C2=A0 =C2=A0cmdname =3D args[0];<br>
++ =C2=A0 =C2=A0 =C2=A0argc--;<br>
++ =C2=A0 =C2=A0 =C2=A0args++;<br>
+=C2=A0 =C2=A0 =C2=A0}<br>
+=C2=A0 =C2=A0/* Allow user functions to override built in commands. */<br>
+- =C2=A0func =3D grub_script_function_find (cmdname);<br>
++ =C2=A0if (! builtin)<br>
++ =C2=A0 =C2=A0func =3D grub_script_function_find (cmdname);<br>
+=C2=A0 =C2=A0if (! func)<br>
+=C2=A0 =C2=A0 =C2=A0{<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0grub_errno =3D GRUB_ERR_NONE;<br>
+--<br>
+1.8.3.2<br>
+<br>
+<br>
+_______________________________________________<br>
+Grub-devel mailing list<br>
+<a href=3D"mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br>
+<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" target=3D"_bl=
+ank">https://lists.gnu.org/mailman/listinfo/grub-devel</a><br>
+</blockquote></div>
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1
-Comment: Using GnuPG with Icedove - http://www.enigmail.net/
-
-iF4EAREKAAYFAlN9qDEACgkQmBXlbbo5nOvaywEAmgP2RsEcVwXDR/B82TKGVz0R
-AINnSyd5PVTmoVq5RLsA+wcix/sTBKW6X3zKPGdlW7tBosh2N8k+NL4Vzn5KlQMC
-=tdhv
------END PGP SIGNATURE-----
-
---WAcv837nKskTh2eXuXwvmskFufe0Pvhgg--
+--001a11c2fd6c4458b104f9fd8716--
 
