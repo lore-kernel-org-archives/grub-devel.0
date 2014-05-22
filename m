@@ -1,55 +1,55 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1WnNTt-0002PV-Bb
-	for mharc-grub-devel@gnu.org; Thu, 22 May 2014 03:32:01 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:41919)
+	id 1WnNV3-0003Z9-D8
+	for mharc-grub-devel@gnu.org; Thu, 22 May 2014 03:33:13 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:43214)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1WnNTe-0002L6-SY
-	for grub-devel@gnu.org; Thu, 22 May 2014 03:31:59 -0400
+	(envelope-from <phcoder@gmail.com>) id 1WnNV1-0003WD-0G
+	for grub-devel@gnu.org; Thu, 22 May 2014 03:33:12 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1WnNTR-0000t2-NC
-	for grub-devel@gnu.org; Thu, 22 May 2014 03:31:46 -0400
-Received: from mail-ee0-x22c.google.com ([2a00:1450:4013:c00::22c]:44542)
+	(envelope-from <phcoder@gmail.com>) id 1WnNUy-0001QK-Ey
+	for grub-devel@gnu.org; Thu, 22 May 2014 03:33:10 -0400
+Received: from mail-ee0-x22f.google.com ([2a00:1450:4013:c00::22f]:54351)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1WnNTR-0000s5-Dd
-	for grub-devel@gnu.org; Thu, 22 May 2014 03:31:33 -0400
-Received: by mail-ee0-f44.google.com with SMTP id c41so2265915eek.31
-	for <grub-devel@gnu.org>; Thu, 22 May 2014 00:31:32 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1WnNUy-0001QC-6Z
+	for grub-devel@gnu.org; Thu, 22 May 2014 03:33:08 -0400
+Received: by mail-ee0-f47.google.com with SMTP id c13so2217581eek.6
+	for <grub-devel@gnu.org>; Thu, 22 May 2014 00:33:07 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=message-id:date:from:user-agent:mime-version:to:subject:references
 	:in-reply-to:content-type;
-	bh=Bu8I1RgM3+kKk0QPX2YjofYsF9flW9EZddyccSTF6yY=;
-	b=jBZD24JA8bGq7N2CflYvw9mUP8OgDQtZzWIf+xpK7N5qdoaHIPnpVA8R959XxJ/oJ/
-	5dxfQm2kdiDBpQGlZTwKe6Ojgn/V581AD4EpXrYrAE/Qky0wxsAM3WkHW92XQAZERYH4
-	H9lAyPsfQgFgpET23dfKGuri/7ocM3S5Y4T9dJPwekgySuOlJn7UgHTevXK13G/uJO/O
-	y137sAhSIQNs+H4kpfpjZgY0h8fZgQU2gWN1eh/ImYHLVJ+ZZAKjWuQpcovEzPompGZj
-	PIB5d8jQQn5/HiYulD7rKhsNI0FikEtf2bQ65Ou2tSaS30h9eR6pM43UZUICZCqhGq+p
-	Pzog==
-X-Received: by 10.15.76.67 with SMTP id m43mr11087400eey.65.1400743892252;
-	Thu, 22 May 2014 00:31:32 -0700 (PDT)
+	bh=bxuz4Zw36MtYestXBB3dvbQ0jBF61pJowNSI6D8Xg4g=;
+	b=jfU6vzkQlX2+YMSSGwIGQezPGawjuCrKogH3LLKtMU19Up9G18RLL7ECGPX+WGSan7
+	C4RlCW+BeEQjXkPeIw3h0gNbS7/4nd0sFPOlx7pPB+UybUaxhNcNtoMalMJmDqapyjiJ
+	A3HzpIB9X49o+dxdP6TC25pG9ECLoeZMGFcrpMfNwQ83jLoQ8Uw9jaxaIIpzlEg+jGZ4
+	vkVL7E9mLJ1OwRt/fu/w18ref23YOqETEp3PcTN+OQ+t8saf7JjPf76fr/8SNgWX3Iag
+	xytWLsHdGmpy3eUEkKO8N1pEWrx/A6X9ZGwSyzIqLRBd7hoJHDgiRlCjAeFC3+V7BT1/
+	heYg==
+X-Received: by 10.15.56.65 with SMTP id x41mr20604063eew.13.1400743987364;
+	Thu, 22 May 2014 00:33:07 -0700 (PDT)
 Received: from ?IPv6:2620:0:105f:fd00:224:d7ff:fe9b:a0?
 	([2620:0:105f:fd00:224:d7ff:fe9b:a0])
-	by mx.google.com with ESMTPSA id n1sm17660812eey.12.2014.05.22.00.31.30
+	by mx.google.com with ESMTPSA id g8sm17678642eep.0.2014.05.22.00.33.05
 	for <grub-devel@gnu.org>
 	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Thu, 22 May 2014 00:31:31 -0700 (PDT)
-Message-ID: <537DA7CC.8000507@gmail.com>
-Date: Thu, 22 May 2014 09:31:24 +0200
+	Thu, 22 May 2014 00:33:06 -0700 (PDT)
+Message-ID: <537DA831.6030006@gmail.com>
+Date: Thu, 22 May 2014 09:33:05 +0200
 From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
 	<phcoder@gmail.com>
 User-Agent: Mozilla/5.0 (X11; Linux x86_64;
 	rv:24.0) Gecko/20100101 Icedove/24.4.0
 MIME-Version: 1.0
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH] Allow user-defined functions to override builtins.
-References: <20140519013715.1e36d215@crass-Ideapad-Z570>
-In-Reply-To: <20140519013715.1e36d215@crass-Ideapad-Z570>
+Subject: Re: [PATCH 2/2] Add emdedded-config hidden option to grub-install.
+References: <20140519020307.2763ac7d@crass-Ideapad-Z570>
+In-Reply-To: <20140519020307.2763ac7d@crass-Ideapad-Z570>
 X-Enigmail-Version: 1.6
 Content-Type: multipart/signed; micalg=pgp-sha512;
 	protocol="application/pgp-signature";
-	boundary="3cpWNFms9wXKj71eEtMpR4oAAhJ7uSwuX"
+	boundary="WAcv837nKskTh2eXuXwvmskFufe0Pvhgg"
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4013:c00::22c
+X-Received-From: 2a00:1450:4013:c00::22f
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -62,32 +62,97 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 22 May 2014 07:31:59 -0000
+X-List-Received-Date: Thu, 22 May 2014 07:33:12 -0000
 
 This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---3cpWNFms9wXKj71eEtMpR4oAAhJ7uSwuX
+--WAcv837nKskTh2eXuXwvmskFufe0Pvhgg
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-On 19.05.2014 08:37, Glenn Washburn wrote:
-> Currently, builtin commands take precedence over user-defined
-> functions.  This patch reverses that precedence, so that users can
-> "override" builtin commands.  Builtin commands may be accessed by
-> issuing the command prefixed by an '@' character.
+On 19.05.2014 09:03, Glenn Washburn wrote:
+> One thing to note with this patch is that the supplied embedded config =
+
+> file is appended to the normally generated one.  I did this to allow=20
+> the default root and prefix to be generated and subsequently overridden=
+=20
+> if desired.
 >=20
-Overriding builtins sounds like a bad idea. For once it creates a
-language which is heavily dependent on context. This gets hairy and
-messy very fast.
-> My motivation for this change is to hook insmod in loaded configfiles
-> which set $prefix to a different location than desired.  If there are
-> any changes needed to help get this functionality included, please let
-> me know.
+embed config isn't meant to hold user-supplied command. Normal config is
+for this. If you want to change root/prefix, why not just install to the
+location where the desired prefix is?
+> ---
+>  util/grub-install.c | 20 +++++++++++++++++++-
+>  1 file changed, 19 insertions(+), 1 deletion(-)
 >=20
-Could you detail your usercase more? $prefix is the location where
-modules are, why not just set it to right location?
+> diff --git a/util/grub-install.c b/util/grub-install.c
+> index d66030f..85dd3a1 100644
+> --- a/util/grub-install.c
+> +++ b/util/grub-install.c
+> @@ -74,6 +74,7 @@ static char *memdisk =3D NULL;
+>  static int have_load_cfg =3D 0;
+>  static FILE * load_cfg_f =3D NULL;
+>  static char *load_cfg;
+> +static char *embed_cfg =3D NULL;
+>  static int install_bootsector =3D 1;
+>  static char *label_font;
+>  static char *label_color;
+> @@ -100,6 +101,7 @@ enum
+>      OPTION_BOOTLOADER_ID,=20
+>      OPTION_EFI_DIRECTORY,
+>      OPTION_MEMDISK,
+> +    OPTION_EMBED_CFG,
+>      OPTION_FONT,
+>      OPTION_DEBUG,
+>      OPTION_DEBUG_IMAGE,
+> @@ -188,6 +190,11 @@ argp_parser (int key, char *arg, struct argp_state=
+ *state)
+>        memdisk =3D xstrdup (arg);
+>        return 0;
+> =20
+> +    case OPTION_EMBED_CFG:
+> +      free (embed_cfg);
+> +      embed_cfg =3D xstrdup (arg);
+> +      return 0;
+> +
+>      case OPTION_DISK_MODULE:
+>        free (disk_module);
+>        disk_module =3D xstrdup (arg);
+> @@ -264,6 +271,7 @@ static struct argp_option options[] =3D {
+>     /* TRANSLATORS: "TARGET" as in "target platform".  */
+>     0, N_("install GRUB for TARGET platform [default=3D%s]; available t=
+argets: %s"), 2},
+>    {"memdisk", OPTION_MEMDISK, N_("FILE"), OPTION_HIDDEN, 0, 2},
+> +  {"embedded-config", OPTION_EMBED_CFG, N_("FILE"), OPTION_HIDDEN, 0, =
+2},
+>    {"grub-setup", OPTION_SETUP, "FILE", OPTION_HIDDEN, 0, 2},
+>    {"grub-mkrelpath", OPTION_MKRELPATH, "FILE", OPTION_HIDDEN, 0, 2},
+>    {"grub-mkdevicemap", OPTION_MKDEVICEMAP, "FILE", OPTION_HIDDEN, 0, 2=
+},
+> @@ -1586,7 +1594,17 @@ main (int argc, char *argv[])
+>      grub_util_error ("%s", _("You've found a bug"));
+> =20
+>    if (load_cfg_f)
+> -    fclose (load_cfg_f);
+> +    {
+> +      if (embed_cfg)
+> +        {
+> +          size_t size =3D grub_util_get_image_size(embed_cfg);
+> +          char *embed_cfg_data =3D grub_util_read_image(embed_cfg);
+> +          grub_util_write_image(embed_cfg_data, size, load_cfg_f, load=
+_cfg);
+> +          free(embed_cfg_data);
+> +        }
+> +     =20
+> +      fclose (load_cfg_f);
+> +    }
+> =20
+>    char *imgfile =3D grub_util_path_concat (2, platdir,
+>  				       core_name);
+>=20
 
 
---3cpWNFms9wXKj71eEtMpR4oAAhJ7uSwuX
+
+--WAcv837nKskTh2eXuXwvmskFufe0Pvhgg
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="signature.asc"
@@ -96,10 +161,10 @@ Content-Disposition: attachment; filename="signature.asc"
 Version: GnuPG v1
 Comment: Using GnuPG with Icedove - http://www.enigmail.net/
 
-iF4EAREKAAYFAlN9p9EACgkQmBXlbbo5nOt/EgD+IdFAN5zdl4lZ1vD0iVkV1xUs
-wVb9JGrowYDcDDQLrgcA/2VH5QAwEzu+Il0HjAXYyPToEn1x9QgeuwVJ8nmV/UX2
-=zp7F
+iF4EAREKAAYFAlN9qDEACgkQmBXlbbo5nOvaywEAmgP2RsEcVwXDR/B82TKGVz0R
+AINnSyd5PVTmoVq5RLsA+wcix/sTBKW6X3zKPGdlW7tBosh2N8k+NL4Vzn5KlQMC
+=tdhv
 -----END PGP SIGNATURE-----
 
---3cpWNFms9wXKj71eEtMpR4oAAhJ7uSwuX--
+--WAcv837nKskTh2eXuXwvmskFufe0Pvhgg--
 
