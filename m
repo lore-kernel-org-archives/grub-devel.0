@@ -1,56 +1,40 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1WpB33-0001IT-M1
-	for mharc-grub-devel@gnu.org; Tue, 27 May 2014 02:39:45 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:50201)
+	id 1WpCYy-000301-0Z
+	for mharc-grub-devel@gnu.org; Tue, 27 May 2014 04:16:48 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:40127)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <development@efficientek.com>) id 1WpB2x-00019Q-1N
-	for grub-devel@gnu.org; Tue, 27 May 2014 02:39:44 -0400
+	(envelope-from <goswin-v-b@web.de>) id 1WpCYq-0002nB-Mc
+	for grub-devel@gnu.org; Tue, 27 May 2014 04:16:46 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <development@efficientek.com>) id 1WpB2s-0003fJ-09
-	for grub-devel@gnu.org; Tue, 27 May 2014 02:39:38 -0400
-Received: from mail-oa0-f52.google.com ([209.85.219.52]:44765)
+	(envelope-from <goswin-v-b@web.de>) id 1WpCYk-0000sA-Jj
+	for grub-devel@gnu.org; Tue, 27 May 2014 04:16:40 -0400
+Received: from mout.web.de ([212.227.15.4]:49814)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <development@efficientek.com>) id 1WpB2r-0003fE-Rq
-	for grub-devel@gnu.org; Tue, 27 May 2014 02:39:33 -0400
-Received: by mail-oa0-f52.google.com with SMTP id eb12so8949076oac.25
-	for <grub-devel@gnu.org>; Mon, 26 May 2014 23:39:33 -0700 (PDT)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20130820;
-	h=x-gm-message-state:date:from:to:subject:message-id:in-reply-to
-	:references:mime-version:content-type:content-transfer-encoding;
-	bh=0RR97UP6pSspc5ogG1tR4dFesXd7OCHdIh014SBx+2M=;
-	b=DMMLgV9KBNm74x7yze5f3fypRIb3eHuOwLpgqUVUZMbnq4nh5w+rbzh5UnTms4K2E9
-	ifmwqWApcULJ8Xhn6+ibbO+XT2uO/1NpaRNI2gdOWkwZjp3ER5xKGHBuXwNu++2gaP6v
-	SLIi1Xs5IXDz/QWwy9EXYEDTwDN32lcNHhuqxRkqPJBBiXxraCvPeq+AKxoOl9pOg8pz
-	oRPoF9WpHfcqtnmGONRTAoVK3WiLthfHDnMERzU36HRK2qY2v1233PyROFyJByWrtPPv
-	z35gO3OoSMOCR1o/mWvD7KF2oJ+BwywDxH7dGKf+lUrWOqEVuJohIYUdn5ur23OjjB/T
-	RoWA==
-X-Gm-Message-State: ALoCoQlZVHoZCwhV3o2MKVTmfJZbXXXitVVeFsx1Mrwhgt8eql1zgbZ6T8QB7wijOp9hGXaZttEw
-X-Received: by 10.60.54.228 with SMTP id m4mr29829711oep.29.1401172773057;
-	Mon, 26 May 2014 23:39:33 -0700 (PDT)
-Received: from crass-Ideapad-Z570 (cpe-70-117-77-21.austin.res.rr.com.
-	[70.117.77.21])
-	by mx.google.com with ESMTPSA id ld8sm26890985obb.9.2014.05.26.23.39.32
-	for <grub-devel@gnu.org>
-	(version=TLSv1.2 cipher=RC4-SHA bits=128/128);
-	Mon, 26 May 2014 23:39:32 -0700 (PDT)
-Date: Tue, 27 May 2014 01:39:29 -0500
-From: Glenn Washburn <development@efficientek.com>
+	(envelope-from <goswin-v-b@web.de>) id 1WpCYk-0000p1-B3
+	for grub-devel@gnu.org; Tue, 27 May 2014 04:16:34 -0400
+Received: from frosties.localnet ([78.43.112.61]) by smtp.web.de (mrweb003)
+	with ESMTPSA (Nemesis) id 0MBTD4-1WxUYy2mQg-00AU0n for
+	<grub-devel@gnu.org>; Tue, 27 May 2014 10:16:30 +0200
+Received: from mrvn by frosties.localnet with local (Exim 4.82)
+	(envelope-from <goswin-v-b@web.de>) id 1WpCYe-000427-Vh
+	for grub-devel@gnu.org; Tue, 27 May 2014 10:16:29 +0200
+Date: Tue, 27 May 2014 10:16:28 +0200
+From: Goswin von Brederlow <goswin-v-b@web.de>
 To: grub-devel@gnu.org
-Subject: Re: [PATCH 2/2] Allow user-defined functions to override builtins.
-	[take 2]
-Message-ID: <20140527013929.6a85023a@crass-Ideapad-Z570>
-In-Reply-To: <CAAZ5spCL2e73g1psb=Cf23ysyaOFBKBT2JPP=n4-gDmkfChh3g@mail.gmail.com>
-References: <20140522014412.1919b6b3@crass-Ideapad-Z570>
-	<20140522014556.56fb3df7@crass-Ideapad-Z570>
-	<CAAZ5spCL2e73g1psb=Cf23ysyaOFBKBT2JPP=n4-gDmkfChh3g@mail.gmail.com>
-X-Mailer: Claws Mail 3.9.3 (GTK+ 2.24.20; x86_64-pc-linux-gnu)
+Subject: Re: [Xen Hackathon] EFI + GRUB2 + Xen
+Message-ID: <20140527081628.GB14598@frosties>
+References: <20140522161041.GG4742@olila.local.net-space.pl>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-	[fuzzy]
-X-Received-From: 209.85.219.52
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20140522161041.GG4742@olila.local.net-space.pl>
+User-Agent: Mutt/1.5.23 (2014-03-12)
+X-Provags-ID: V03:K0:emWFNRuRr4q8iS/U2OTSzhIPRa56o4BSgSZuWECpbb5S8FAxRj1
+	Atjn+c+Brn+s0NHDwJXWIi/Y8gSMYEjHRtN+oacKG8Ey0Z9YIBADoJbsMgFZ3GErp3IWlQj
+	EIEU5lzIcWLVbiHP4BvkIJ00cGNgLTryK4T7O6i1DiWZTH0LbL+XSm6w8S+bqXpu6SXi/cs
+	nEl8WLEhwQ/MHymRzct2Q==
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic]
+X-Received-From: 212.227.15.4
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -63,98 +47,154 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 27 May 2014 06:39:44 -0000
+X-List-Received-Date: Tue, 27 May 2014 08:16:47 -0000
 
-I agree that a documentation change would make this patch better.
-However, I don't see it as a hack.  Essentially I've made "builtin" a
-contruct of the language, rather than a true command.  I don't see the
-need to make it a true command.  I see two reasons why you might want
-to do that.
+On Thu, May 22, 2014 at 06:10:41PM +0200, Daniel Kiper wrote:
+> Hey,
+> 
+> Below you could find some ideas how to solve issues related to EFI + GRUB2 + Xen.
+> I would like to discuss them during Xen Hackathon.
+> 
+> Here is the excerpt from "EFI + GRUB2 + Xen - Boot Services issues" thread which
+> will paint current picture (http://lists.xen.org/archives/html/xen-devel/2014-03/msg00554.html):
+> 
+> *******************************************************************************
+> 
+> Hi,
+> 
+> Vladimir, during my work on final multiboot2 protocol support in Xen on
+> EFI platform I stated that GRUB2 patch 0df77d793c0436be656f982d96d4edaea4993f96
+> (Implement multiboot2 EFI BS specification) may not give access to Boot
+> Services as we earlier expected.
+> 
+> In general above mentioned patch gives a way to prevent ExitBootServices()
+> call in GRUB2 which is good. However, it looks that this is only part of
+> the bigger puzzle. Sadly GRUB2 before jumping into the loaded image switches
+> x86 processor mode to 32-bit and disables PG bit in CR0. This is not native
+> EFI processor mode. Especially it is very painful on 64-bit EFI implementations.
+> Even if you can disable ExitBootServices() call later you are not able to call
+> Boot Services functions without switching processor mode (this is quite simple)
+> and recreating page tables (this could be quite complicated). I do not mention
+> that system table could be unavailable in 32-bit mode because pointer to it
+> is 64-bit and there is no guarantee that it will be placed below 4 GiB. However,
+> worst thing is that there is no access to ImageHandle which is needed to call
+> ExitBootServices(). Hence, I think that if MULTIBOOT2_HEADER_TAG_EFI_BS tag
+> is in force at least GRUB2 loader should not touch processor mode on EFI platform
+> and it should pass pointer to ImageHandle. I am aware that this is very intrusive
+> change and maybe we should consider reverting 0df77d793c0436be656f982d96d4edaea4993f96
+> (Implement multiboot2 EFI BS specification) patch from GRUB2 version 2.02 at this
+> stage of development because there is no guarantee that this change will solve
+> all problems with BS. This way we avoid situation in which new feature is broken
+> from the beginning and we are not able to remove it.
+> 
+> Additionally, I discovered that BS could be overwritten during relocation because
+> grub_relocator32_boot() is called with last argument (avoid_efi_bootservices)
+> set to 0 even if MULTIBOOT2_HEADER_TAG_EFI_BS tag is in force.
+> 
+> Daniel
+> 
+> *******************************************************************************
+> 
+> Right now there is not solution for those issues. So let's think what we can
+> do to solve these problems.
+> 
+> What knowledge we need from EFI 64-bit platform to run Xen on it:
+>   - EFI tables/functions,
+>   - ACPI data,
+>   - memory map,
+>   - VGA (graphic card) mode,
+>   - EDD data,
+>   - MBR data.
+> 
+> Does GRUB2 provide above mentioned stuff on EFI 64-bit platform:
+>   - EFI tables/functions: YES,
+>   - ACPI data: YES,
+>   - memory map: YES,
+>   - VGA (graphic card) mode: YES as MULTIBOOT2_TAG_TYPE_FRAMEBUFFER tag;
+>     it is a chance to use that but it requires more investigation,
+>   - EDD data: NO,
+>   - MBR data: NO.
 
-1. You want to hook/override the builtin command.  Why should this be
-allowed when it should just be running the builtin and nothing else?
+Is there a MULTIBOOT2_TAG_TYPE_EFI that contains EFI infos? That
+should be created or extended to contain all the infos.
+ 
+> How we can get EDD and MBR from EFI 64-bit platform:
+>   1. use EFI Boot Services directly from Xen:
+>      a. jump into Xen code in multiboot2 protocol 32-bit mode,
+>      b. jump into Xen code in EFI 64-bit native platform mode,
+>   2. add EDD and MBR tags to multiboot2 protocol specification.
+> 
+> Solution 1a:
+>   - no major changes in GRUB2 are required but at least one
+>     minor fix should be applied (look above),
+>   - jump into Xen code in multiboot2 protocol 32-bit mode,
+>   - must switch back to EFI 64-bit native platform mode in Xen
+>     (switch processor to 64-bit mode and build identity page tables;
+>     former is quite simple but later could be quite difficult
+>     because we cannot overwrite EFI code, Xen code and modules
+>     code/data),
 
-2. You want to make builtin a module that you can choose not to load,
-so as not to have the builtin functionality.  What's the point?
+If EFI garantied to run with identity mapping? I.e. is creating
+identity mapping enough or does one have to restore the original page
+tables?
 
-On Thu, 22 May 2014 15:59:58 +0200
-Michel Hermier <michel.hermier@gmail.com> wrote:
+Building the page tables is simple if they are included in the rodata,
+data or bss section. Don't dynamically allocate them. That way nothing
+can get overwritten by accident.
 
-> I don't know the code much, but i think your change looks like a hack.
-> I fell missing an internal command registration in main.c, a small
-> function to handle the command, and an extra parameter in
-> grub_script_execute_cmdline to allow/exclude user defined commands so
-> that it can be called from builtin, and a change in the documentation
-> to advertise about builtin command.
-> Cheers
-> Le 22 mai 2014 08:46, "Glenn Washburn" <development@efficientek.com> a
-> =C3=A9crit :
->=20
-> > This is implements the builtin pseudo-command.
-> >
-> > ---
-> >  grub-core/script/execute.c | 25 +++++++++++++++++++++----
-> >  1 file changed, 21 insertions(+), 4 deletions(-)
-> >
-> > diff --git a/grub-core/script/execute.c b/grub-core/script/execute.c
-> > index 857f8c6..2dbc17f 100644
-> > --- a/grub-core/script/execute.c
-> > +++ b/grub-core/script/execute.c
-> > @@ -917,6 +917,7 @@ grub_script_execute_cmdline (struct
-> > grub_script_cmd *cmd) int argc;
-> >    char **args;
-> >    int invert;
-> > +  int builtin;
-> >    struct grub_script_argv argv =3D { 0, 0, 0 };
-> >
-> >    /* Lookup the command.  */
-> > @@ -924,6 +925,7 @@ grub_script_execute_cmdline (struct
-> > grub_script_cmd *cmd) return grub_errno;
-> >
-> >    invert =3D 0;
-> > +  builtin =3D 0;
-> >    argc =3D argv.argc - 1;
-> >    args =3D argv.args + 1;
-> >    cmdname =3D argv.args[0];
-> > @@ -937,12 +939,27 @@ grub_script_execute_cmdline (struct
-> > grub_script_cmd *cmd) }
-> >
-> >        invert =3D 1;
-> > -      argc =3D argv.argc - 2;
-> > -      args =3D argv.args + 2;
-> > -      cmdname =3D argv.args[1];
-> > +      cmdname =3D args[0];
-> > +      argc--;
-> > +      args++;
-> > +    }
-> > +  if (grub_strcmp (cmdname, "builtin") =3D=3D 0)
-> > +    {
-> > +      if (argv.argc < 2 || ! argv.args[1])
-> > +       {
-> > +         grub_script_argv_free (&argv);
-> > +         return grub_error (GRUB_ERR_BAD_ARGUMENT,
-> > +                            N_("no command is specified"));
-> > +       }
-> > +
-> > +      builtin =3D 1;
-> > +      cmdname =3D args[0];
-> > +      argc--;
-> > +      args++;
-> >      }
-> >    /* Allow user functions to override built in commands. */
-> > -  func =3D grub_script_function_find (cmdname);
-> > +  if (! builtin)
-> > +    func =3D grub_script_function_find (cmdname);
-> >    if (! func)
-> >      {
-> >        grub_errno =3D GRUB_ERR_NONE;
-> > --
-> > 1.8.3.2
-> >
-> >
-> > _______________________________________________
-> > Grub-devel mailing list
-> > Grub-devel@gnu.org
-> > https://lists.gnu.org/mailman/listinfo/grub-devel
-> >
+Also couldn't grubs memory map point out regions with valuable data in
+them?
+
+>   - use EFI Boot Services from Xen to get EDD and MBR,
+>   - call ExitBootServices() from Xen code,
+>   - execute Xen code as usual.
+> 
+> Solution 1b:
+>   - add specification for multiboot2 protocol 64-bit mode;
+>     currently only 32-bit mode is specified and implemented,
+>   - implement this mode in GRUB2 and Xen,
+>   - use EFI calls/data and multiboot2 protocol tags as needed.
+
+Years ago I proposed a patch to the multiboot2 specs to include AMD64
+as additional architecture that would switch to 64bit before calling
+the kernel and would understand 64bit elf format. Unfortunately nobody
+cared enough to include it.
+
+But maybe now someone does since it would solve (part of) the EFI
+problem.
+
+In the Multiboot header the "architecture" field should say '8' (the
+next free one) saying 64-bit (long) mode of i386 aka amd64/x86_64.
+
+Secondly I would add a new mbi_tag_types in the Multiboot information
+request for efi_support. If present GRUB will add the EFI information
+to the mbi and leave boot services open. If flags 'optional' is set to
+'0' then GRUB must fail if not booting from EFI (usual not-optional
+behaviour). If EFI information is not specifically requested then GRUB
+will close EFI boot services and not pass EFI information along.
+
+> Solution 2:
+>   - add two new tags to multiboot2 protocol specification
+>     which will describe EDD and MBR,
+>   - GRUB2 could safely call ExitBootServices(); still there is
+
+I'm not too familiar with EFI but can you get the boot services back
+once they are exited? A kernel (maybe not xen) might need them.
+
+>     open question how to use Secure Boot feature in connection
+>     with GRUB2; in theory in the future we could use SB stuff
+>     or GnuPG detached signatures; look here for more details:
+>     http://lists.xen.org/archives/html/xen-devel/2013-10/msg01823.html,
+>   - jump into and execute Xen code as usual.
+> 
+> These are rough ideas and I hope that we work out something which
+> could be quite quickly implemented.
+> 
+> Daniel
+
+I hope you will come up with a solution for 64bit support that works
+for non-EFI and non-xen systems too.
+
+MfG
+	Goswin
 
