@@ -1,58 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1WpAru-0005ii-W0
-	for mharc-grub-devel@gnu.org; Tue, 27 May 2014 02:28:14 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:48503)
+	id 1WpAwL-0007d3-MF
+	for mharc-grub-devel@gnu.org; Tue, 27 May 2014 02:32:49 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:49323)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <development@efficientek.com>) id 1WpArm-0005he-Jz
-	for grub-devel@gnu.org; Tue, 27 May 2014 02:28:14 -0400
+	(envelope-from <development@efficientek.com>) id 1WpAwC-0007cQ-0q
+	for grub-devel@gnu.org; Tue, 27 May 2014 02:32:47 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <development@efficientek.com>) id 1WpArf-0000QH-55
-	for grub-devel@gnu.org; Tue, 27 May 2014 02:28:06 -0400
-Received: from mail-ob0-f182.google.com ([209.85.214.182]:58410)
+	(envelope-from <development@efficientek.com>) id 1WpAw4-0001ua-Dh
+	for grub-devel@gnu.org; Tue, 27 May 2014 02:32:39 -0400
+Received: from mail-ob0-f177.google.com ([209.85.214.177]:48600)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <development@efficientek.com>) id 1WpAre-0000Q2-Vl
-	for grub-devel@gnu.org; Tue, 27 May 2014 02:27:59 -0400
-Received: by mail-ob0-f182.google.com with SMTP id wn1so8785949obc.13
-	for <grub-devel@gnu.org>; Mon, 26 May 2014 23:27:57 -0700 (PDT)
+	(envelope-from <development@efficientek.com>) id 1WpAw4-0001uW-7a
+	for grub-devel@gnu.org; Tue, 27 May 2014 02:32:32 -0400
+Received: by mail-ob0-f177.google.com with SMTP id wp4so8619133obc.36
+	for <grub-devel@gnu.org>; Mon, 26 May 2014 23:32:31 -0700 (PDT)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20130820;
-	h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
+	h=x-gm-message-state:date:from:to:subject:message-id:in-reply-to
 	:references:mime-version:content-type;
-	bh=tS4D9LsuPTV9Bj2qDDuWPRUJuj2PIofhGBkH8969Ouw=;
-	b=EQ8aZdpM/lIZWkkXoOLL9JWMnhmLkwPsN1IKqmkJuM8V5kJyaPfGh8KVwaMWjhDQNX
-	SonZTqmuqM/r84XR9gy/tvt/Bjd8XGVOCOqxHpC/z9L9/CiNXW44SNJOwlLxBX5zSFNk
-	CSlzEPJ9WBRPoJn4ot7ZhTV1cLhDPudy6CgAb7yyCIwGopA/93C9UXgv9H1LpawIv5yW
-	r/OixUGSxbby4mHZNTGjpywe5rIKtjheolyAUueqsm4VEP20bk1N1zQqDT9Or2egnBWk
-	XVg9nsm502saTzt5s3oi0sB/hOFr2ChXKrp3zljWmEDy2818qYB7p5YMW8unj66dPs4T
-	Xt7A==
-X-Gm-Message-State: ALoCoQnHD/qU2FM2D8CAk7sJXnCdkUJF1jfievwXH3KobLx1uLOxGrvk6kdS6vrMJCgKyU7Ygq8p
-X-Received: by 10.182.76.38 with SMTP id h6mr30206475obw.8.1401172077357;
-	Mon, 26 May 2014 23:27:57 -0700 (PDT)
+	bh=i2mgQJpbl1Tal43RW+/rLbcwSWg/PJo3cNVHfjCRseI=;
+	b=DOfZOdX/7RVduWb/i4c54pKN5DFmX6V5nelHOWQefMVYBOkdxq5yZ1rTUpY1EfLXFY
+	8G6GwC1OceaKFbVAnpCrXhAcrqQio5r8L2EB6l4eHeIvKXON5PfvaQynZJ3m9G0vk9lb
+	vXEOLcA6FGhgZoYR1nvgsfKO22BMZZbs59xOb1bra3gFEA49l9J/0Xuwd0U/IIWEVxxw
+	KZQFrgenuRSTJL7XHjmRfXmPgJJS3S/WBKfaiAWAXOKdVnYGEiVoVAZc8JH63kdiS6hJ
+	SVt4StJR8sD1IMSb//6pvAGMRYi4yjet9+9uTt8aUTPVx84WxEP0MrSJP4HvvuK3dAvQ
+	3JAg==
+X-Gm-Message-State: ALoCoQmFBE/vGJ22We/JGtiRJ/LK2KssmAsXQoxe8NduWbKIFUO91pfNBlVcK6nA4H+pQOVA0Bdm
+X-Received: by 10.182.126.137 with SMTP id my9mr30280069obb.61.1401172351432; 
+	Mon, 26 May 2014 23:32:31 -0700 (PDT)
 Received: from crass-Ideapad-Z570 (cpe-70-117-77-21.austin.res.rr.com.
 	[70.117.77.21]) by mx.google.com with ESMTPSA id
-	u16sm26829613obt.23.2014.05.26.23.27.56 for <multiple recipients>
+	ny5sm26847203obb.21.2014.05.26.23.32.30 for <grub-devel@gnu.org>
 	(version=TLSv1.2 cipher=RC4-SHA bits=128/128);
-	Mon, 26 May 2014 23:27:56 -0700 (PDT)
-Date: Tue, 27 May 2014 01:27:47 -0500
+	Mon, 26 May 2014 23:32:30 -0700 (PDT)
+Date: Tue, 27 May 2014 01:32:22 -0500
 From: Glenn Washburn <development@efficientek.com>
-To: Vladimir =?UTF-8?B?J8+GLWNvZGVyL3BoY29kZXIn?= Serbinenko
-	<phcoder@gmail.com>
-Subject: Re: [PATCH] Allow user-defined functions to override builtins.
-Message-ID: <20140527012747.1ee715ab@crass-Ideapad-Z570>
-In-Reply-To: <53815D83.8080703@gmail.com>
-References: <20140519013715.1e36d215@crass-Ideapad-Z570>
-	<537DA7CC.8000507@gmail.com>
-	<20140524024734.1c602c5b@crass-Ideapad-Z570>
-	<53815D83.8080703@gmail.com>
+To: grub-devel@gnu.org
+Subject: Re: [PATCH 2/2] Add emdedded-config hidden option to grub-install.
+Message-ID: <20140527013222.1caa4c9f@crass-Ideapad-Z570>
+In-Reply-To: <537DA831.6030006@gmail.com>
+References: <20140519020307.2763ac7d@crass-Ideapad-Z570>
+	<537DA831.6030006@gmail.com>
 X-Mailer: Claws Mail 3.9.3 (GTK+ 2.24.20; x86_64-pc-linux-gnu)
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha1;
-	boundary="Sig_/E4cBUp/FJqGbCoHrR9=Np_Y";
+	boundary="Sig_/UAAUv6yCK.j78i/0XdwbL+O";
 	protocol="application/pgp-signature"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 	[fuzzy]
-X-Received-From: 209.85.214.182
-Cc: The development of GRUB 2 <grub-devel@gnu.org>
+X-Received-From: 209.85.214.177
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -65,62 +61,116 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 27 May 2014 06:28:14 -0000
+X-List-Received-Date: Tue, 27 May 2014 06:32:47 -0000
 
---Sig_/E4cBUp/FJqGbCoHrR9=Np_Y
+--Sig_/UAAUv6yCK.j78i/0XdwbL+O
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-On Sun, 25 May 2014 05:03:31 +0200
+On Thu, 22 May 2014 09:33:05 +0200
 Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com> wrote:
 
-> On 24.05.2014 09:47, Glenn Washburn wrote:
-> > But the prefix variable is used for other things in the loaded
-> > config file.  So if I change the prefix to be that of the running
-> > grub to load the correct modules, other parts of the config will
-> > break (for instance, loading fonts or locales).
-> Localesneed to come from folder matching running GRUB, otherwise
-> you'll get string mismatches. Fonts typically come from themes or is
-> unifont.
+> On 19.05.2014 09:03, Glenn Washburn wrote:
+> > One thing to note with this patch is that the supplied embedded
+> > config file is appended to the normally generated one.  I did this
+> > to allow the default root and prefix to be generated and
+> > subsequently overridden if desired.
+> >=20
+> embed config isn't meant to hold user-supplied command. Normal config
+> is for this. If you want to change root/prefix, why not just install
+> to the location where the desired prefix is?
+
+This is currently needed to set the root to (memdisk) when supplying a
+memdisk.  But I generally like the flexibility it offers.  I've made
+this a hidden command, so that the average user isn't confused by it,
+but available if the user really wants to use it.  It also give
+grub-install a capability that it previously had, when it was a shell
+script.
+
+> > ---
+> >  util/grub-install.c | 20 +++++++++++++++++++-
+> >  1 file changed, 19 insertions(+), 1 deletion(-)
+> >=20
+> > diff --git a/util/grub-install.c b/util/grub-install.c
+> > index d66030f..85dd3a1 100644
+> > --- a/util/grub-install.c
+> > +++ b/util/grub-install.c
+> > @@ -74,6 +74,7 @@ static char *memdisk =3D NULL;
+> >  static int have_load_cfg =3D 0;
+> >  static FILE * load_cfg_f =3D NULL;
+> >  static char *load_cfg;
+> > +static char *embed_cfg =3D NULL;
+> >  static int install_bootsector =3D 1;
+> >  static char *label_font;
+> >  static char *label_color;
+> > @@ -100,6 +101,7 @@ enum
+> >      OPTION_BOOTLOADER_ID,=20
+> >      OPTION_EFI_DIRECTORY,
+> >      OPTION_MEMDISK,
+> > +    OPTION_EMBED_CFG,
+> >      OPTION_FONT,
+> >      OPTION_DEBUG,
+> >      OPTION_DEBUG_IMAGE,
+> > @@ -188,6 +190,11 @@ argp_parser (int key, char *arg, struct
+> > argp_state *state) memdisk =3D xstrdup (arg);
+> >        return 0;
+> > =20
+> > +    case OPTION_EMBED_CFG:
+> > +      free (embed_cfg);
+> > +      embed_cfg =3D xstrdup (arg);
+> > +      return 0;
+> > +
+> >      case OPTION_DISK_MODULE:
+> >        free (disk_module);
+> >        disk_module =3D xstrdup (arg);
+> > @@ -264,6 +271,7 @@ static struct argp_option options[] =3D {
+> >     /* TRANSLATORS: "TARGET" as in "target platform".  */
+> >     0, N_("install GRUB for TARGET platform [default=3D%s]; available
+> > targets: %s"), 2}, {"memdisk", OPTION_MEMDISK, N_("FILE"),
+> > OPTION_HIDDEN, 0, 2},
+> > +  {"embedded-config", OPTION_EMBED_CFG, N_("FILE"), OPTION_HIDDEN,
+> > 0, 2}, {"grub-setup", OPTION_SETUP, "FILE", OPTION_HIDDEN, 0, 2},
+> >    {"grub-mkrelpath", OPTION_MKRELPATH, "FILE", OPTION_HIDDEN, 0,
+> > 2}, {"grub-mkdevicemap", OPTION_MKDEVICEMAP, "FILE", OPTION_HIDDEN,
+> > 0, 2}, @@ -1586,7 +1594,17 @@ main (int argc, char *argv[])
+> >      grub_util_error ("%s", _("You've found a bug"));
+> > =20
+> >    if (load_cfg_f)
+> > -    fclose (load_cfg_f);
+> > +    {
+> > +      if (embed_cfg)
+> > +        {
+> > +          size_t size =3D grub_util_get_image_size(embed_cfg);
+> > +          char *embed_cfg_data =3D grub_util_read_image(embed_cfg);
+> > +          grub_util_write_image(embed_cfg_data, size, load_cfg_f,
+> > load_cfg);
+> > +          free(embed_cfg_data);
+> > +        }
+> > +     =20
+> > +      fclose (load_cfg_f);
+> > +    }
+> > =20
+> >    char *imgfile =3D grub_util_path_concat (2, platdir,
+> >  				       core_name);
+> >=20
 >=20
-> Additionally your approach doesn't solve the problem in the first
-> place. insmod is just one of possible ways to load modules. For
-> various autoloads there is no command to hook.
+>=20
 
-I'm not sure of a good solution to the locale problem, but I don't
-think I've run in to it (I use english, which I don't think needs
-them).  So ignore my comment about locales.
-
-As far as module auto-loading, please correct me if I'm wrong, but I
-think auto-loading mostly happens when resolving dependencies when
-loading another module.  I have seen, for instance, the "help loadfont"
-command auto-load the font modules, but in what other situations does
-modules auto-loading occur?
-
-In my case, I think things generally work because auto-loading is
-happening as a reaction to an explicit load from insmod.  In this
-context things will work as desired because the changed prefix set in
-the insmod hook will be used.
-
-Michel also had a good use for it, which is to provide cheap builtin
-trace/logging.  I expect as grub gets more powerful more uses not
-thought of will crop up.
-
---Sig_/E4cBUp/FJqGbCoHrR9=Np_Y
+--Sig_/UAAUv6yCK.j78i/0XdwbL+O
 Content-Type: application/pgp-signature; name=signature.asc
 Content-Disposition: attachment; filename=signature.asc
 
 -----BEGIN PGP SIGNATURE-----
 Version: GnuPG v1.4.14 (GNU/Linux)
 
-iQEcBAEBAgAGBQJThDBjAAoJEEPj94mUXoYs9z4IAIbuYkKBW3rMyff93H5IRK9n
-qvru2bbqHfncjCMWksANeEdyQiovDsxgjO4A9rKlB4pKSNJNac3rQUnV9XwNPUHB
-MQxCmQ7C1aulSpJFMDPdICRUWXjks/6FUWPKssM+E4pB9UDam42kwih6L6zeADK2
-4a2XmJDMGMa93R/gIz7juv4Azcf8LOr/hhcr014j8IiKLXc4nQR7zRfZJiatTFml
-hlg1qx2ct599/zyedhoe7JfqUwlwkSTY9vrXTyf6VvVIrYC40/lGk7xUJsQtjotQ
-7+qdJIymn6DFSqSI6q7jOnfUwk6vB3irXCelhSLWzouck72A6vGiJu9Qaxsy05c=
-=zgx2
+iQEcBAEBAgAGBQJThDF2AAoJEEPj94mUXoYsbCIH/22LcR9ucC7NjuARBSFJJyAh
+fWa1KIHQ41ilke0W5+bPdBM2naSdcshyiSZXxiEuEzmxyF4SKs+dTzkaBKP6w96O
+qM37ZZYG4gE9RNG2xxeL1N2Vd3teLlM4wPbJ11ovf7pWSG5Ykl6S5+wa6mgozkjM
+2k7Jub525QQDc/z7xB1lu21IgbpWpNNzEQ799IayqsI1/Xkrvjw3Nt4W+sFHhXyN
+V/6hNqUIH8pEKQAWzJ0GnYF9ASLU7MTD16RqyR0PDLjYRXN02bDKampOj9kBQXqT
+XS70UFTkmryqsmWz0qe7oeuHIJ6vMhQsphkSiksAbFo0G7uB7uwHoEpbusGjCHY=
+=MH7a
 -----END PGP SIGNATURE-----
 
---Sig_/E4cBUp/FJqGbCoHrR9=Np_Y--
+--Sig_/UAAUv6yCK.j78i/0XdwbL+O--
 
