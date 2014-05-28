@@ -1,43 +1,48 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1WpDqL-0003iL-6B
-	for mharc-grub-devel@gnu.org; Tue, 27 May 2014 05:38:49 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:60238)
+	id 1WpdZL-00047v-BQ
+	for mharc-grub-devel@gnu.org; Wed, 28 May 2014 09:06:59 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:52871)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jpacner@redhat.com>) id 1WpDqD-0003iB-DN
-	for grub-devel@gnu.org; Tue, 27 May 2014 05:38:47 -0400
+	(envelope-from <trevor.woerner@linaro.org>) id 1WpdZD-0003wM-7w
+	for grub-devel@gnu.org; Wed, 28 May 2014 09:06:57 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jpacner@redhat.com>) id 1WpDq4-00053t-R8
-	for grub-devel@gnu.org; Tue, 27 May 2014 05:38:41 -0400
-Received: from mx1.redhat.com ([209.132.183.28]:25331)
+	(envelope-from <trevor.woerner@linaro.org>) id 1WpdZ4-0001rB-Lz
+	for grub-devel@gnu.org; Wed, 28 May 2014 09:06:51 -0400
+Received: from mail-ie0-f170.google.com ([209.85.223.170]:60237)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jpacner@redhat.com>) id 1WpDq4-00053n-Ix
-	for grub-devel@gnu.org; Tue, 27 May 2014 05:38:32 -0400
-Received: from int-mx13.intmail.prod.int.phx2.redhat.com
-	(int-mx13.intmail.prod.int.phx2.redhat.com [10.5.11.26])
-	by mx1.redhat.com (8.14.4/8.14.4) with ESMTP id s4R9cV6R025206
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256
-	verify=OK) for <grub-devel@gnu.org>; Tue, 27 May 2014 05:38:31 -0400
-Received: from [10.34.4.148] (unused-4-148.brq.redhat.com [10.34.4.148])
-	by int-mx13.intmail.prod.int.phx2.redhat.com (8.14.4/8.14.4) with ESMTP
-	id s4R9cTht017495
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES128-SHA bits=128 verify=NO)
-	for <grub-devel@gnu.org>; Tue, 27 May 2014 05:38:30 -0400
-Message-ID: <53845D15.1020408@redhat.com>
-Date: Tue, 27 May 2014 11:38:29 +0200
-From: "jpacner@redhat.com" <jpacner@redhat.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:24.0) Gecko/20100101 Thunderbird/24.4.0
-MIME-Version: 1.0
+	(envelope-from <trevor.woerner@linaro.org>) id 1WpdZ4-0001r0-Hv
+	for grub-devel@gnu.org; Wed, 28 May 2014 09:06:42 -0400
+Received: by mail-ie0-f170.google.com with SMTP id at1so10313426iec.29
+	for <grub-devel@gnu.org>; Wed, 28 May 2014 06:06:41 -0700 (PDT)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20130820;
+	h=x-gm-message-state:from:to:cc:subject:date:message-id;
+	bh=gkkzB5ksOdCe+IzBAjq3dr/v8Vtkt7+f4QzG3gsIt3E=;
+	b=dDcMMIT0kJ/PYvrD8OHlr9fYu3u0fymG00NdTmlvfX32pHidxZc84Z+cXPMOHP5/3c
+	3ukmZiWg1Q6dtcPmDSEtN8VkO88nSM2kq48VJoE06/Zz/gwwb11+ZbtHAQpoSFthg67C
+	CjqAeYHvttMxjSHYK3ARUq5WOE62EoC2c/17RDf4/eujBuy+ZNV0wp5Uoss2lIGPOZOd
+	auilcQZlKWwnjz2z45iUz2zOn3iMvVLrYf4W/8i6S9GQxl/0ELkPcfdOrDoagKyGeMvy
+	L0EzXe8m2ckBYd4EznBe0O9ItXvGroqwpu3QCM3C/U4G8G7VB6WYfkKnLXE6iVzZeVEH
+	jCvA==
+X-Gm-Message-State: ALoCoQnzKwtcyJl4kTWy5BJ/dOO3a09mvxIgFIR4BhKM6fa5sZxGlGhJFPcVqrsdqBqe9vn+S3/E
+X-Received: by 10.42.27.147 with SMTP id j19mr10601836icc.81.1401282401766;
+	Wed, 28 May 2014 06:06:41 -0700 (PDT)
+Received: from openSUSE-i7.site (69-165-220-158.dsl.teksavvy.com.
+	[69.165.220.158])
+	by mx.google.com with ESMTPSA id ri2sm15724384igc.1.2014.05.28.06.06.40
+	for <multiple recipients>
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Wed, 28 May 2014 06:06:41 -0700 (PDT)
+From: Trevor Woerner <trevor.woerner@linaro.org>
 To: grub-devel@gnu.org
-Subject: Re: [PATCH] Allow user to choose between path or fs-label instead
-	of UUID
-References: 5058E62E.2070709@catcity.dyndns.org <5374E9F6.8040303@redhat.com>
-In-Reply-To: <5374E9F6.8040303@redhat.com>
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-X-Scanned-By: MIMEDefang 2.68 on 10.5.11.26
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
-X-Received-From: 209.132.183.28
+Subject: [PATCH] util/grub-gen-asciih: fix build warning->error
+Date: Wed, 28 May 2014 09:06:22 -0400
+Message-Id: <1401282382-9806-1-git-send-email-trevor.woerner@linaro.org>
+X-Mailer: git-send-email 1.9.0
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+	[fuzzy]
+X-Received-From: 209.85.223.170
+Cc: patches@linaro.org
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -50,14 +55,45 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 27 May 2014 09:38:47 -0000
+X-List-Received-Date: Wed, 28 May 2014 13:06:57 -0000
 
-Anyone interested?
+Using a GCC 4.8.1 cross-compiler for ARM a "may be used uninitialized in this
+function" warning is generated which is converted to an error via -Werror.
+This patch eliminates the warning by initializing the structure then checking
+it has been filled in correctly after calling add_glyph().
 
-The patch is quite short and doesn't break anything. Is there anything I
-can do to fasten the process of incorporation?
+Signed-off-by: Trevor Woerner <trevor.woerner@linaro.org>
+---
+ util/grub-gen-asciih.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-Kind regards,
+diff --git a/util/grub-gen-asciih.c b/util/grub-gen-asciih.c
+index e01447a..c143afd 100644
+--- a/util/grub-gen-asciih.c
++++ b/util/grub-gen-asciih.c
+@@ -131,6 +131,8 @@ write_font_ascii_bitmap (FILE *file, FT_Face face)
+   struct grub_glyph_info glyph;
+   int char_code;
+ 
++  memset (&glyph, 0, sizeof(glyph));
++
+   fprintf (file, "/* THIS CHUNK OF BYTES IS AUTOMATICALLY GENERATED */\n");
+   fprintf (file, "unsigned char ascii_bitmaps[] =\n");
+   fprintf (file, "{\n");
+@@ -144,6 +146,12 @@ write_font_ascii_bitmap (FILE *file, FT_Face face)
+ 	return;
+       add_glyph (glyph_idx, face, char_code, &glyph);
+ 
++      if (glyph.bitmap == 0)
++        {
++          fprintf (stderr, "grub-gen-asciih: add_glyph not successful");
++          exit (1);
++        }
++
+       if (glyph.width == 8 && glyph.height == 16
+ 	  && glyph.x_ofs == 0 && glyph.y_ofs == 0)
+ 	{
+-- 
+1.9.0
 
--- Jan Pacner
 
