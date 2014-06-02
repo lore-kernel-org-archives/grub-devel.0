@@ -1,49 +1,71 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1WrVzS-0002Lm-09
-	for mharc-grub-devel@gnu.org; Mon, 02 Jun 2014 13:25:42 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:34971)
+	id 1WrW9n-0007nz-7m
+	for mharc-grub-devel@gnu.org; Mon, 02 Jun 2014 13:36:23 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:39486)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1WrVzH-0002Jc-Nz
-	for grub-devel@gnu.org; Mon, 02 Jun 2014 13:25:39 -0400
+	(envelope-from <zaphod@berentweb.com>) id 1WrW9e-0007lW-Gl
+	for grub-devel@gnu.org; Mon, 02 Jun 2014 13:36:21 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1WrVz9-0007gY-M9
-	for grub-devel@gnu.org; Mon, 02 Jun 2014 13:25:31 -0400
-Received: from userp1040.oracle.com ([156.151.31.81]:48197)
+	(envelope-from <zaphod@berentweb.com>) id 1WrW9X-0003kN-6y
+	for grub-devel@gnu.org; Mon, 02 Jun 2014 13:36:14 -0400
+Received: from mail-vc0-x232.google.com ([2607:f8b0:400c:c03::232]:50717)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1WrVz9-0007g9-FL
-	for grub-devel@gnu.org; Mon, 02 Jun 2014 13:25:23 -0400
-Received: from ucsinet22.oracle.com (ucsinet22.oracle.com [156.151.31.94])
-	by userp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
-	ESMTP id s52HPFlK016618
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK);
-	Mon, 2 Jun 2014 17:25:16 GMT
-Received: from aserz7021.oracle.com (aserz7021.oracle.com [141.146.126.230])
-	by ucsinet22.oracle.com (8.14.5+Sun/8.14.5) with ESMTP id
-	s52HPEAw020743
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=NO);
-	Mon, 2 Jun 2014 17:25:14 GMT
-Received: from abhmp0013.oracle.com (abhmp0013.oracle.com [141.146.116.19])
-	by aserz7021.oracle.com (8.14.4+Sun/8.14.4) with ESMTP id
-	s52HPDax002974; Mon, 2 Jun 2014 17:25:13 GMT
-Received: from olila.local.net-space.pl (/89.174.63.77)
-	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Mon, 02 Jun 2014 10:25:13 -0700
-Date: Mon, 2 Jun 2014 19:25:07 +0200
-From: Daniel Kiper <daniel.kiper@oracle.com>
-To: ian.campbell@citrix.com, jbeulich@suse.com, keir@xen.org,
-	konrad.wilk@oracle.com, phcoder@gmail.com,
-	richard.l.maliszewski@intel.com, ross.philipson@citrix.com,
-	stefano.stabellini@eu.citrix.com, grub-devel@gnu.org,
-	xen-devel@lists.xen.org
-Subject: [Xen Hackathon] EFI + GRUB2 + Xen - minutes
-Message-ID: <20140602172507.GU3500@olila.local.net-space.pl>
+	(envelope-from <zaphod@berentweb.com>) id 1WrW9X-0003kF-0F
+	for grub-devel@gnu.org; Mon, 02 Jun 2014 13:36:07 -0400
+Received: by mail-vc0-f178.google.com with SMTP id hy4so1763254vcb.37
+	for <grub-devel@gnu.org>; Mon, 02 Jun 2014 10:36:06 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=berentweb.com; s=google;
+	h=mime-version:reply-to:in-reply-to:references:date:message-id
+	:subject:from:to:cc:content-type;
+	bh=B4rrUidxj7b+ihKNfafv9iHX54hmQVJ0hToYyD4yEw0=;
+	b=Pnfm8kwweVnB7atOL91miDJa9EJEo4ycdGtM9N/HM7VZsHEcTWKFaxg3C015Bjh0AG
+	crKD60lVo5R9huyMr4k5x8nBvCODRkNbWaRLoAr/7+egjnS3Wp5adCy+MapJw5qlydVE
+	MOOJC1o6WthlY4rFXkUt8JT7dhrhR14RKi2ew=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20130820;
+	h=x-gm-message-state:mime-version:reply-to:in-reply-to:references
+	:date:message-id:subject:from:to:cc:content-type;
+	bh=B4rrUidxj7b+ihKNfafv9iHX54hmQVJ0hToYyD4yEw0=;
+	b=U3/bonOxhzo07Ei354DVSm1cWLadHe0EcUdt9fbHB3IlOBuaVK8e854VzXYVz3widF
+	aKZ2wQTPUxwmjRZi+6+YbqakudpsdJAzKWVj3IOiuMWckmslc0pgRaUSIFg74yLyUqWG
+	uE/sL84wEZdeFptmVIAhf+6D3lLQCo6GjxS4ST4G+Ym/61dIUFBdXmGEYGq0qXOHJIRv
+	caYShduNkuZlqi4d3G57kQkAKpQGnP3Kt439vHdD7Fnfcfl3qHVDh4y638ORe+cZbpiM
+	es9TO7+0n6DlQ7VpUIO8BP0XEZuuoppnkhohxylNqnpf/uI57IUIR2OEW5dVZxCupwy+
+	zcgw==
+X-Gm-Message-State: ALoCoQk6RJu+bPffvYLu4rJQPdVG+vc1yMOjXRO+ABAPTl2WXAir0sP2sbDPNeivCiMjhWgCD0NK
+X-Received: by 10.58.160.134 with SMTP id xk6mr1952901veb.64.1401730565981;
+	Mon, 02 Jun 2014 10:36:05 -0700 (PDT)
+Received: from mail-vc0-f177.google.com (mail-vc0-f177.google.com
+	[209.85.220.177])
+	by mx.google.com with ESMTPSA id k16sm9031833vdg.3.2014.06.02.10.36.05
+	for <grub-devel@gnu.org>
+	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
+	Mon, 02 Jun 2014 10:36:05 -0700 (PDT)
+Received: by mail-vc0-f177.google.com with SMTP id hy4so2512312vcb.8
+	for <grub-devel@gnu.org>; Mon, 02 Jun 2014 10:36:05 -0700 (PDT)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-User-Agent: Mutt/1.5.21 (2010-09-15)
-X-Source-IP: ucsinet22.oracle.com [156.151.31.94]
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
-X-Received-From: 156.151.31.81
+X-Received: by 10.220.106.7 with SMTP id v7mr2138017vco.46.1401730565450; Mon,
+	02 Jun 2014 10:36:05 -0700 (PDT)
+Received: by 10.221.57.5 with HTTP; Mon, 2 Jun 2014 10:36:05 -0700 (PDT)
+X-Originating-IP: [83.66.220.90]
+In-Reply-To: <20140602195031.5cdd6497@opensuse.site>
+References: <CAPSTsks1k2vCP5Nq6doz5_cRV4H2_MRXi30PDNiOHDrQLDiHJg@mail.gmail.com>
+	<20140602091519.11933ca5@opensuse.site>
+	<CAPSTsks08ZpatiVm9Xvf67CdrV=MekR-pwC2K0e9p-rxPKfm7g@mail.gmail.com>
+	<C84542C2-3C58-4D75-8B8F-C9AF895FB394@gmail.com>
+	<CAPSTskukWX7kYMMXj+fdb5xKHbN3ZC+jXvJE4QqHNF==HjU6ug@mail.gmail.com>
+	<20140602195031.5cdd6497@opensuse.site>
+Date: Mon, 2 Jun 2014 20:36:05 +0300
+Message-ID: <CAPSTskvHJx-ArBDuiSMit3WYmMB1hgN8uQwpYetaxP16jzC4Yg@mail.gmail.com>
+Subject: Re: PXE boot over NFS please
+From: Beeblebrox <zaphod@berentweb.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: multipart/alternative; boundary=047d7b3432366cc60504faddd4f9
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2607:f8b0:400c:c03::232
+Cc: Andrey Borzenkov <arvidjaar@gmail.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -56,139 +78,71 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 02 Jun 2014 17:25:40 -0000
+X-List-Received-Date: Mon, 02 Jun 2014 17:36:21 -0000
 
-Hi,
+--047d7b3432366cc60504faddd4f9
+Content-Type: text/plain; charset=UTF-8
 
-Below you could find minutes taken by Konrad (thanks!) during
-EFI + GRUB2 + Xen session which happened on Xen Hackathon.
-I made some minor fixes/cleanups. Session was led by me.
+>
+> set root=http,192.168.2.1
+> loopback loop0 ($root)/tftp/$isofile
+>
 
-Here you could find detailed description of the problem:
-http://lists.xen.org/archives/html/xen-devel/2014-05/msg02928.html
+Thank you - that was very useful and solves the iso-boot problem.
 
-*******************************************************************************
+I must also boot FreeBSD on NFS via TFTP (not HTTP), but this won't work:
+menuentry 'FreeBSD chainload BTX' {
+   kfreebsd      boot/loader  }
 
-EFI support written by Jan - but there is a requirement for GRUB2 loader
-instead of loading an Xen EFI binary.
+It's probably because this is a PXE setup and not HDD. If one wishes to
+chainload to FreeBSD's BTX, I think one would have to actually call
+boot/pxeboot in order to allow BTX to become aware of the PXE structure.
 
-Working prototype exists but before we venture in that, lets start
-with questions.
+That means we are left with direct-boot. What are the necessary additions /
+modifications for below? "192.168.2.1:/data/amd64" is the NFS export which
+will be mounted as root. TFTP path is "/boot", so any & all files under
+that folder are visible.
 
-What Xen needs from an EFI platform: EFI T/F (tables/functions), ACPI, MMAP
-(EFI memory map), VGA, EDD, MBR.
+menuentry 'FreeBSD over TFTP & root on NFS' --class freebsd --class bsd
+--class os {
+   set kFreeBSD.vfs.root.mountfrom="nfs:192.168.2.1:/data/amd64"
+   set kFreeBSD.vfs.root.mountfrom.options="ro"
+   kfreebsd $path/kernel
+   kfreebsd_loadenv $path/device.hints   }
 
-If you run Xen EFI on the platform it has all of that directly. However
-GRUB2 it calls ExitBootServices which means you cannot get EDD or MBR
-information. That is one problem.
+Thanks & Regards.
 
-Transition from GRUB2 -> Xen is 32-bit mode which is strictly specified
-in the multiboot spec (and the source code). The EFI T/F are 64-bit mode
-so this pointer might not be accessible - it is now, but might not be
-in the future. GRUB2 drops to 32-bit because multiboot requires even though
-EFI platform calls GRUB2 in 64-bit mode.
+--047d7b3432366cc60504faddd4f9
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-The reason this is a problem, is that to get EDD/MBR you must switch
-to 64-bit mode - and must create new pagetables without over-writting any
-existing ones.
+<div dir=3D"ltr"><div class=3D"gmail_extra"><div class=3D"gmail_quote"><blo=
+ckquote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left=
+-width:1px;border-left-color:rgb(204,204,204);border-left-style:solid;paddi=
+ng-left:1ex">
+<div class=3D"">set root=3Dhttp,192.168.2.1<br></div>
+<div class=3D"">loopback loop0 ($root)/tftp/$isofile</div></blockquote><div=
+>=C2=A0</div><div><div>Thank you - that was very useful and solves the iso-=
+boot problem.</div><div><br></div><div>I must also boot FreeBSD on NFS via =
+TFTP (not HTTP), but this won&#39;t work:</div>
+<div>menuentry &#39;FreeBSD chainload BTX&#39; {</div><div>=C2=A0 =C2=A0kfr=
+eebsd =C2=A0 =C2=A0 =C2=A0boot/loader =C2=A0}</div><div><br></div><div>It&#=
+39;s probably because this is a PXE setup and not HDD. If one wishes to cha=
+inload to FreeBSD&#39;s BTX, I think one would have to actually call boot/p=
+xeboot in order to allow BTX to become aware of the PXE structure.</div>
+<div><br></div><div>That means we are left with direct-boot. What are the n=
+ecessary additions / modifications for below? &quot;192.168.2.1:/data/amd64=
+&quot; is the NFS export which will be mounted as root. TFTP path is &quot;=
+/boot&quot;, so any &amp; all files under that folder are visible.=C2=A0</d=
+iv>
+<div><br></div><div>menuentry &#39;FreeBSD over TFTP &amp; root on NFS&#39;=
+ --class freebsd --class bsd --class os {</div><div>=C2=A0 =C2=A0set kFreeB=
+SD.vfs.root.mountfrom=3D&quot;nfs:192.168.2.1:/data/amd64&quot;</div><div>=
+=C2=A0 =C2=A0set kFreeBSD.vfs.root.mountfrom.options=3D&quot;ro&quot;</div>
+<div>=C2=A0 =C2=A0kfreebsd $path/kernel</div><div>=C2=A0 =C2=A0kfreebsd_loa=
+denv $path/device.hints =C2=A0 }</div><div><br></div><div>Thanks &amp; Rega=
+rds.</div></div><div><br></div></div>
+</div></div>
 
-The EFI memory map in GRUB2 has the reserved and runtime memory
-map and the separation (loader data, boot data). Passed in through GRUB2
-stock EFI via multiboot2 protocol - which can solve the rebuilding the
-Xen pagetables.
-
-EFI application - everything would need to done before start_xen.
-In this situation (where we don't have the EFI T/F) we need to create
-the identity pagetables for EFI. Low half is needed for the 1-1 page-tables.
-With the EFI you can do it at the same time - low half for 1-1 page
-tables and the high memory for the rest. This is solution 1a in Daniel's
-email.
-
-Solution 2, would be to extend the multiboot2, but the maintainer is
-not responsive.
-
-Or GRUB2 before passing ExitBootServices would require EDD and MBR
-to extend the mulitboot. But that has the danger that anything there
-is something in the future we would need to extend it.
-
-If you use 'linuxefi', then everything is OK. If you use 'linux'
-then ExitBootServices is. But we can't use it because it can only
-do use one payload (initrd).
-
-Things we need:
- - Don't call ExitBootServices (done)
- - Flag for launching in 64-bit mode. We can work with the 32-bit and recreate the
-   pagetables.
- - Flag for entertain in standard EFI calling method.
- - Flag for separate entry point (ImageHandler).
-
-However we cannot call ExitBootServices from Xen because ImageHandler
-is not passed.
-
-What we need is to combine multiboot2 and EFI.
-
-SecureBoot - the shim can only sit between two EFI images (shim is
-an EFI image). What the shim calls must be EFI image too.
-
-We don't know the constraint of what the GRUB2 has to call EFI with
-SecureBoot enabled. We can move multiboot header as it does not have to
-be in the 512 bytes.
-
-New multiboot2-EFI which looks like EFI and can do extra things - pass
-in the parameters. But the shim does not know the multiboot2-EFI protocol.
-
-If this protocol is installed in the shim.
-
-GRUB2 calls the EFI with the multiboot2 protocol.
-
-The SecureBoot requires each party to verify the next executable. Meaning
-GRUB2 needs to verify xen.gz. Xen.gz needs to verify kernel.gz, etc.
-
-GRUB2 is the first on the chain. Load shim, Xen, dom0, initrd, microcode.
-
-In the distro acceptance we don't want to diverge.
-
-The multiboot2 would be passed on the EFI. Only the ImageHandler and system
-tables get passed. Can each system table be expanded - yes.
-
-Xen's job to check the kernel. The multiboot protocol checks. The multiboot2
-has to do it.
-
-EFI -> shim -> grub -> calls back to shim to validate -> calls Linux
-
-In this scenario we can use the shim. We need ImageHandler.
-
----
-We would to need to detect whether we are loaded via EFI or
-multiboot2.
---
-
-Ian suggested flags. We need GRUB2 to call with standard EFI (as specified).
-Call that efi_entry point in the multboot2 as an normal EFI application.
-(Xen.EFI?)
-
-Can't do with xen.gz because SecureBoot won't work in there.
-
-And Xen can look in its multiboot2 header to figure this out?
-And the extra flag and the offset (handover).
-
-Codewise the EFI code needs to be split.
-
-ImageHandler is only needed for ExitBootServices.
-
-We want the same prototype - efi_main. The code (EFI Xen code)
-would check the multiboot structure if it has been modified.
-
-This has the benefit that we can interrogate the EFI system table
-to interrogate this.
---
-
-Xen already has the signature checking of its payload!
-
-*******************************************************************************
-
-I am going to prepare solution based on above findings
-and post relevant patches for GRUB2 and Xen.
-
-Daniel
+--047d7b3432366cc60504faddd4f9--
 
