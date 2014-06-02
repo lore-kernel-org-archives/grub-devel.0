@@ -1,69 +1,52 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1WrTwo-0005wY-CS
-	for mharc-grub-devel@gnu.org; Mon, 02 Jun 2014 11:14:50 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:49294)
+	id 1WrUEz-0000XK-1X
+	for mharc-grub-devel@gnu.org; Mon, 02 Jun 2014 11:33:37 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:54158)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <zaphod@berentweb.com>) id 1WrTwe-0005jS-MZ
-	for grub-devel@gnu.org; Mon, 02 Jun 2014 11:14:47 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1WrUEq-0000MO-W1
+	for grub-devel@gnu.org; Mon, 02 Jun 2014 11:33:34 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <zaphod@berentweb.com>) id 1WrTwX-0006P9-Ct
-	for grub-devel@gnu.org; Mon, 02 Jun 2014 11:14:40 -0400
-Received: from mail-vc0-x22c.google.com ([2607:f8b0:400c:c03::22c]:59256)
+	(envelope-from <arvidjaar@gmail.com>) id 1WrUEl-0004il-CU
+	for grub-devel@gnu.org; Mon, 02 Jun 2014 11:33:28 -0400
+Received: from mail-lb0-x236.google.com ([2a00:1450:4010:c04::236]:41629)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <zaphod@berentweb.com>) id 1WrTwX-0006P4-6x
-	for grub-devel@gnu.org; Mon, 02 Jun 2014 11:14:33 -0400
-Received: by mail-vc0-f172.google.com with SMTP id lf12so5085058vcb.17
-	for <grub-devel@gnu.org>; Mon, 02 Jun 2014 08:14:32 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=berentweb.com; s=google;
-	h=mime-version:reply-to:in-reply-to:references:date:message-id
-	:subject:from:to:cc:content-type;
-	bh=KwMuU2l1pulZgl2B08kAptx+TWQqocNMhjbVvlBKN6s=;
-	b=Y7i8eSQbA72/FR31PhvCD1lE8JtHDBjfw59ebwqAlNntlOF6Oijnn6fympI5DNMYwh
-	kq5mfCDtntNLPpjbv33GjOrrnv1UHOlD9dzzCZaCJpRz9znumjO48h+C89jrLgXyBRKl
-	TarOM9M84H5kR/Pl50puQSRg0vheM1J36a97g=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20130820;
-	h=x-gm-message-state:mime-version:reply-to:in-reply-to:references
-	:date:message-id:subject:from:to:cc:content-type;
-	bh=KwMuU2l1pulZgl2B08kAptx+TWQqocNMhjbVvlBKN6s=;
-	b=NnmhP88rzIJXlulRyLEQDhbKFm0IclY54aq9RANAAa4cjgbbbSeNsiyM/GOc3wIwT4
-	Ht/GYSQ9QRxB5Z5EyqJilXoDH1vW8J1IknhbMNoN+ldtRBfJ+M+cGY9kE2ervoludtDU
-	vz+SWn/+z7i6FmQQaeiqwQFuAkhY1sAGHWv/I8gxTJfJd2fPUBKu2M9fpAJ/nMg2nCu1
-	CTcSa2dh0mS26+x6PrXdXCFJY71SeWMhv3G5LjA5COGV1DJ0WZS0YfPkpvq9ytuVN3rR
-	yMHWME7B65cXgwmdnU3UmNslMkUP4PrvxW6QE9GiQgxIYc9pI5mDmk/wURcKAW7aGKBZ
-	7Vfw==
-X-Gm-Message-State: ALoCoQlYwSDA9+ChHvti4/fGXnUA5r6ld4VQ0gZV8RBJ2hG4Dv+O4t/hANnzmitE7e6bMr2218i+
-X-Received: by 10.52.12.129 with SMTP id y1mr1070578vdb.59.1401722072530;
-	Mon, 02 Jun 2014 08:14:32 -0700 (PDT)
-Received: from mail-vc0-f179.google.com (mail-vc0-f179.google.com
-	[209.85.220.179])
-	by mx.google.com with ESMTPSA id j8sm14220434vet.7.2014.06.02.08.14.32
-	for <grub-devel@gnu.org>
-	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Mon, 02 Jun 2014 08:14:32 -0700 (PDT)
-Received: by mail-vc0-f179.google.com with SMTP id ij19so788772vcb.10
-	for <grub-devel@gnu.org>; Mon, 02 Jun 2014 08:14:32 -0700 (PDT)
-MIME-Version: 1.0
-X-Received: by 10.52.244.84 with SMTP id xe20mr9338571vdc.3.1401722072001;
-	Mon, 02 Jun 2014 08:14:32 -0700 (PDT)
-Received: by 10.221.57.5 with HTTP; Mon, 2 Jun 2014 08:14:31 -0700 (PDT)
-X-Originating-IP: [83.66.220.90]
-In-Reply-To: <C84542C2-3C58-4D75-8B8F-C9AF895FB394@gmail.com>
-References: <CAPSTsks1k2vCP5Nq6doz5_cRV4H2_MRXi30PDNiOHDrQLDiHJg@mail.gmail.com>
-	<20140602091519.11933ca5@opensuse.site>
-	<CAPSTsks08ZpatiVm9Xvf67CdrV=MekR-pwC2K0e9p-rxPKfm7g@mail.gmail.com>
-	<C84542C2-3C58-4D75-8B8F-C9AF895FB394@gmail.com>
-Date: Mon, 2 Jun 2014 18:14:31 +0300
-Message-ID: <CAPSTskukWX7kYMMXj+fdb5xKHbN3ZC+jXvJE4QqHNF==HjU6ug@mail.gmail.com>
-Subject: Re: PXE boot over NFS please
-From: Beeblebrox <zaphod@berentweb.com>
+	(envelope-from <arvidjaar@gmail.com>) id 1WrUEl-0004iN-3w
+	for grub-devel@gnu.org; Mon, 02 Jun 2014 11:33:23 -0400
+Received: by mail-lb0-f182.google.com with SMTP id z11so2689478lbi.27
+	for <grub-devel@gnu.org>; Mon, 02 Jun 2014 08:33:22 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=date:from:to:cc:subject:message-id:in-reply-to:references
+	:mime-version:content-type:content-transfer-encoding;
+	bh=SqZxChEXHshPrRLDntaKdKNh8RKo9YEKterNUnu14TI=;
+	b=yi0TeOhGaDBsLyhp8W5Vwa+Uf4jNIcGVoU/CTxqA4epmKxaubljWaCweBepDjb66Jy
+	Wwl95HpL88OYWi4f4NWEQKRKB8hZ8HOWi9+YyTv4t+zppn01NQMZU44heMX4N8A2koME
+	6bX+ISOlzk+J9cRLc4oyR0qWTdJQS0x0WS7WqU4ZQH14QDhhAjkmpUgXz/IvBeKnyLrK
+	hMNXYuhRCjpEN81teVyL2N4hmvtgFYMjG4I5fLO7jEAXMlN/ooJtBAkUPzLAMLXfulm1
+	3wUYCk8oFlMqEY5xgC6W/xv9PMxMpWD3M+cAW2n6F7YrhKgkVjXV658Hpc4++cVtb49N
+	nt1w==
+X-Received: by 10.112.185.105 with SMTP id fb9mr2492223lbc.72.1401723201979;
+	Mon, 02 Jun 2014 08:33:21 -0700 (PDT)
+Received: from opensuse.site (ppp37-190-15-130.pppoe.spdop.ru. [37.190.15.130])
+	by mx.google.com with ESMTPSA id
+	zn1sm13194034lbb.17.2014.06.02.08.33.20 for <multiple recipients>
+	(version=SSLv3 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
+	Mon, 02 Jun 2014 08:33:21 -0700 (PDT)
+Date: Mon, 2 Jun 2014 19:33:20 +0400
+From: Andrey Borzenkov <arvidjaar@gmail.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary=001a11c24e182d1dda04fadbda8c
+Subject: Re: Why ignore UUID when linux root device is an LV?
+Message-ID: <20140602193320.43da908a@opensuse.site>
+In-Reply-To: <20140502142330.GC7028@riva.ucam.org>
+References: <53639575.6020109@totakura.in>
+	<20140502142330.GC7028@riva.ucam.org>
+X-Mailer: Claws Mail 3.9.2 (GTK+ 2.24.22; x86_64-suse-linux-gnu)
+Mime-Version: 1.0
+Content-Type: text/plain; charset=KOI8-R
+Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2607:f8b0:400c:c03::22c
-Cc: Andrey Borzenkov <arvidjaar@gmail.com>
+X-Received-From: 2a00:1450:4010:c04::236
+Cc: Sree Harsha Totakura <sreeharsha@totakura.in>, cjwatson@ubuntu.com
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -76,115 +59,51 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 02 Jun 2014 15:14:48 -0000
+X-List-Received-Date: Mon, 02 Jun 2014 15:33:34 -0000
 
---001a11c24e182d1dda04fadbda8c
-Content-Type: text/plain; charset=UTF-8
+В Fri, 2 May 2014 15:23:30 +0100
+Colin Watson <cjwatson@ubuntu.com> пишет:
 
-Hello.
-It seems I misunderstood the article I had referenced. I emailed the author
-of that article for clarification and his response (partially) is below. My
-apologies to the members of the list for this mistake I have made.
+> On Fri, May 02, 2014 at 02:54:13PM +0200, Sree Harsha Totakura wrote:
+> > I would like to know why UUID is not used for root device in Linux
+> > kernel's `root=' parameter when the root device uses LVM.
+> 
+> Filesystem UUIDs on LVM aren't necessarily unique in the presence of
+> snapshots; and not all initramfses cope with root=UUID=* in any event,
+> for instance:
+> 
+>   https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=612402
+> 
+> Every time this breaks in GRUB and we end up using UUIDs on LVM again, I
+> get a slew of Debian bug reports until I figure it out and fix it.
+> 
 
-"Actually, the kernel there is being loaded by TFTP, although HTTP can also
-be used.
-   label xubuntu
-   #define XUDIR HTTPURL/images/xubuntu/casper
-   menu label XUbuntu
-   kernel XUDIR/vmlinuz
-   append boot=casper netboot=nfs nfsroot=NFSROOT/images/xubuntu
-   initrd XUDIR/initrd.lz
+Note Debian Bug#747653 which results exactly from this behavior - btrfs
+which spans multiple LVM volumes; grub hits LVM and does not use UUID
+which results in passing multiple devices as root= argument.
 
-The "kernel" line uses HTTPURL, which is just the path to the kernel file
-on the web server.  The appended options tell that kernel to use the NFS
-filesystem, which provides access to the rest of the XUbuntu install CD
-files.
 
-This section serves as an example of network-mounting the filesystem,
-rather than copying an image of a filesystem into memory on the target
-computer and running it from there.  It starts faster because the image
-does not have to be copied, and can run on computers with less RAM because
-the whole filesystem does not occupy memory."
+> The LVM device names themselves are sufficiently stable that there
+> should be no need to introduce additional layers of complexity by using
+> filesystem UUIDs.  In general we only need them in cases where the
+> device names are not stable.
+> 
+> > >From the commit log:
+> > > commit 507736c87c49712ac618169d17a659bd6c25eecc
+> > > Author: Colin Watson <cjwatson@ubuntu.com>
+> > > Date:   Fri Jul 2 12:32:05 2010 +0100
+> > > 
+> > >     * util/grub-mkconfig_lib.in (uses_abstraction): New function.
+> > >     * util/grub.d/10_linux.in: Use it to check for LVM, so that
+> > >     LVM-on-RAID is handled correctly.
+> > 
+> > I see that this condition is added to address LVM/RAID configurations.
+> > But, I guess it is similar to LVM/LUKS; is it not?
+> 
+> I'm not sure, but perhaps GRUB_ENABLE_CRYPTODISK=y would help
+> grub-mkconfig notice this?
+> 
+> Regards,
+> 
 
-Grub already supports HTTP. Did you try it?
->
-
-Not yet. I was planning on getting around to that, but I had wanted to
-clarify the "NFS option" first. Can you advise what the syntax is for HTTP
-booting the kernel with loopback? Like this for example?
-
-menuentry 'Ubuntu 13.04.iso' {
-  set root='http://192.168.2.1/tftp'
-  set isofile="ubuntu-13.04.iso"
-  loopback loop http://192.168.2.1/tftp/$isofile
-  linux (loop)/casper/vmlinuz boot=casper iso-scan/filename=$isofile
-noprompt noeject
-  initrd (loop)/casper/initrd.lz    }
-
-Regards.
-
---001a11c24e182d1dda04fadbda8c
-Content-Type: text/html; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"ltr"><div class=3D"gmail_extra"><div class=3D"gmail_quote"><div=
-><span style=3D"font-family:arial,sans-serif;font-size:13px">Hello.</span><=
-/div><div><span style=3D"font-family:arial,sans-serif;font-size:13px">It se=
-ems I misunderstood the article I had referenced. I emailed the author of t=
-hat article for clarification and his response (partially) is below.=C2=A0<=
-/span>My apologies to the members of the list for this mistake I have made.=
-<br>
-</div><div><span style=3D"font-family:arial,sans-serif;font-size:13px"><br>=
-</span></div><div><span style=3D"font-family:arial,sans-serif;font-size:13p=
-x">&quot;Actually, the kernel there is being loaded by TFTP, although HTTP =
-can also be used.</span></div>
-<div><span style=3D"font-family:arial,sans-serif;font-size:13px">=C2=A0 =C2=
-=A0label xubuntu</span><br style=3D"font-family:arial,sans-serif;font-size:=
-13px"></div><div><span style=3D"font-family:arial,sans-serif;font-size:13px=
-">=C2=A0 =C2=A0#define XUDIR HTTPURL/images/xubuntu/casper</span><br style=
-=3D"font-family:arial,sans-serif;font-size:13px">
-<span style=3D"font-family:arial,sans-serif;font-size:13px">=C2=A0 =C2=A0me=
-nu label XUbuntu</span><br style=3D"font-family:arial,sans-serif;font-size:=
-13px"><span style=3D"font-family:arial,sans-serif;font-size:13px">=C2=A0 =
-=C2=A0kernel XUDIR/vmlinuz</span><br style=3D"font-family:arial,sans-serif;=
-font-size:13px">
-<span style=3D"font-family:arial,sans-serif;font-size:13px">=C2=A0 =C2=A0ap=
-pend boot=3Dcasper netboot=3Dnfs nfsroot=3DNFSROOT/images/xubuntu</span><br=
- style=3D"font-family:arial,sans-serif;font-size:13px"><span style=3D"font-=
-family:arial,sans-serif;font-size:13px">=C2=A0 =C2=A0initrd XUDIR/initrd.lz=
-</span><br style=3D"font-family:arial,sans-serif;font-size:13px">
-<br style=3D"font-family:arial,sans-serif;font-size:13px"><span style=3D"fo=
-nt-family:arial,sans-serif;font-size:13px">The &quot;kernel&quot; line uses=
- HTTPURL, which is just the path to the kernel file on the web server. =C2=
-=A0The appended options tell that kernel to use the NFS filesystem, which p=
-rovides access to the rest of the XUbuntu install CD files.</span><br style=
-=3D"font-family:arial,sans-serif;font-size:13px">
-<br style=3D"font-family:arial,sans-serif;font-size:13px"><span style=3D"fo=
-nt-family:arial,sans-serif;font-size:13px">This section serves as an exampl=
-e of network-mounting the filesystem, rather than copying an image of a fil=
-esystem into memory on the target computer and running it from there. =C2=
-=A0It starts faster because the image does not have to be copied, and can r=
-un on computers with less RAM because the whole filesystem does not occupy =
-memory.&quot;</span><br>
-</div><div><br></div><blockquote class=3D"gmail_quote" style=3D"margin:0px =
-0px 0px 0.8ex;border-left-width:1px;border-left-color:rgb(204,204,204);bord=
-er-left-style:solid;padding-left:1ex"><div>Grub already supports HTTP. Did =
-you try it?</div>
-
-</blockquote><div><br></div><div>Not yet. I was planning on getting around =
-to that, but I had wanted to clarify the &quot;NFS option&quot; first. Can =
-you advise what the syntax is for HTTP booting the kernel with loopback? Li=
-ke this for example?</div>
-<div><br></div><div><div>menuentry &#39;Ubuntu 13.04.iso&#39; {</div><div>=
-=C2=A0 set root=3D&#39;<a href=3D"http://192.168.2.1/tftp">http://192.168.2=
-.1/tftp</a>&#39;</div><div>=C2=A0 set isofile=3D&quot;ubuntu-13.04.iso&quot=
-;</div><div>=C2=A0 loopback loop <a href=3D"http://192.168.2.1/tftp/$isofil=
-e">http://192.168.2.1/tftp/$isofile</a></div>
-<div>=C2=A0 linux (loop)/casper/vmlinuz boot=3Dcasper iso-scan/filename=3D$=
-isofile noprompt noeject</div><div>=C2=A0 initrd (loop)/casper/initrd.lz =
-=C2=A0 =C2=A0}</div></div><div><br></div><div>Regards.</div><div><br></div>=
-</div>
-</div></div>
-
---001a11c24e182d1dda04fadbda8c--
 
