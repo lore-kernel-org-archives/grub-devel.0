@@ -1,51 +1,34 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1WrUgZ-0006A0-Rx
-	for mharc-grub-devel@gnu.org; Mon, 02 Jun 2014 12:02:07 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:40653)
+	id 1Wrp7U-0000qr-3R
+	for mharc-grub-devel@gnu.org; Tue, 03 Jun 2014 09:51:16 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:51934)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1WrTRw-0004hr-R7
-	for grub-devel@gnu.org; Mon, 02 Jun 2014 10:43:01 -0400
+	(envelope-from <grub-dev@prpcompany.com>) id 1Wrp7L-0000fP-4P
+	for grub-devel@gnu.org; Tue, 03 Jun 2014 09:51:14 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1WrTRr-0002gb-SY
-	for grub-devel@gnu.org; Mon, 02 Jun 2014 10:42:56 -0400
-Received: from mail-la0-x22b.google.com ([2a00:1450:4010:c03::22b]:36702)
-	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1WrTRr-0002fE-KU
-	for grub-devel@gnu.org; Mon, 02 Jun 2014 10:42:51 -0400
-Received: by mail-la0-f43.google.com with SMTP id mc6so2644315lab.16
-	for <grub-devel@gnu.org>; Mon, 02 Jun 2014 07:42:50 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=date:from:to:cc:subject:message-id:in-reply-to:references
-	:mime-version:content-type:content-transfer-encoding;
-	bh=GLbvmzuHeXlgF6FPnMUN1tHa06vVjzFLTkN6wpXv42Q=;
-	b=0Lggk72f8jbMe617sNXhRH7b/Tzgz/8j700HFPFEW3fwAoXJAk0mfY3GjKTle2HVhF
-	zKl+J7B7wKW1I72Sk3Tsp3IS5AS5djsohlPBmETFcItT4jOwNQ46KLB0tMk30XDchc08
-	BftueCl92uxsTMbTwiBseqo/7Lbd7XxmJjYUzIbybDYK2MB1v6UcMXPfQDrnlrjB7bnE
-	HHNu4CDl6SMPsLx/33wnIinDGmuojjeUSuk/J02N1YAAHVvpMI4iDgsak6ovkUocbpVj
-	PXeQ+uAjd6STllrhrzdadrevVxSHPAjnDZyqwM+RIIRgW+eZWoTNXhSGp9zzZ9F5UwgJ
-	kT/A==
-X-Received: by 10.152.246.11 with SMTP id xs11mr2140662lac.73.1401720170528;
-	Mon, 02 Jun 2014 07:42:50 -0700 (PDT)
-Received: from opensuse.site (ppp37-190-15-130.pppoe.spdop.ru. [37.190.15.130])
-	by mx.google.com with ESMTPSA id
-	qx6sm13076087lbb.23.2014.06.02.07.42.49 for <multiple recipients>
-	(version=SSLv3 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Mon, 02 Jun 2014 07:42:49 -0700 (PDT)
-Date: Mon, 2 Jun 2014 18:42:48 +0400
-From: Andrey Borzenkov <arvidjaar@gmail.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH 1/2] Add hidden memdisk option to grub-install.
-Message-ID: <20140602184248.1f4baa87@opensuse.site>
-In-Reply-To: <20140519015749.05c3cc77@crass-Ideapad-Z570>
-References: <20140519015749.05c3cc77@crass-Ideapad-Z570>
-X-Mailer: Claws Mail 3.9.2 (GTK+ 2.24.22; x86_64-suse-linux-gnu)
-Mime-Version: 1.0
-Content-Type: text/plain; charset=KOI8-R
-Content-Transfer-Encoding: 8bit
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:4010:c03::22b
-Cc: development@efficientek.com
+	(envelope-from <grub-dev@prpcompany.com>) id 1Wrp7A-0001YG-Cw
+	for grub-devel@gnu.org; Tue, 03 Jun 2014 09:51:07 -0400
+Received: from p3plsmtpa09-02.prod.phx3.secureserver.net
+	([173.201.193.231]:49004) by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <grub-dev@prpcompany.com>) id 1Wrp79-0001Y8-Ug
+	for grub-devel@gnu.org; Tue, 03 Jun 2014 09:50:56 -0400
+Received: from [192.168.1.110] ([73.50.64.254])
+	by p3plsmtpa09-02.prod.phx3.secureserver.net with 
+	id 9pqt1o0045V8ETM01pqtY4; Tue, 03 Jun 2014 06:50:54 -0700
+X-Sender: john@prpcompany.com
+Message-ID: <538DD2B4.90606@prpcompany.com>
+Date: Tue, 03 Jun 2014 09:50:44 -0400
+From: John Hupp <grub-dev@prpcompany.com>
+User-Agent: Mozilla/5.0 (Windows NT 6.0; WOW64;
+	rv:24.0) Gecko/20100101 Thunderbird/24.5.0
+MIME-Version: 1.0
+To: grub-devel@gnu.org
+Subject: Size,
+	scaling and cropping of terminal box background in grub 2.02~beta2-9
+Content-Type: multipart/alternative;
+	boundary="------------080702020009050208020301"
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6.x
+X-Received-From: 173.201.193.231
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -58,13 +41,77 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 02 Jun 2014 16:02:06 -0000
+X-List-Received-Date: Tue, 03 Jun 2014 13:51:14 -0000
 
-В Mon, 19 May 2014 01:57:49 -0500
-Glenn Washburn <development@efficientek.com> пишет:
+This is a multi-part message in MIME format.
+--------------080702020009050208020301
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
 
-> I have a set of scripts that I've been using with the old shell script grub-install that creates its own memdisk and embedded config.  Those options are not available at present (I suspect partly intentionally).  With this in mind, I've added these options to grub-install, but left them as hidden options.  I'm not opposed to making them visible either.
+In Towheed Mohammed's Definitive Guide To Theming GRUB 2, written for 
+the stable release, he wrote concerning the terminal box background image:
 
-How exactly is it different from grub-mkstandalone? You can also add
-custom config to it.
+    The image is scaled to the screen's dimensions as set by the
+    GRUB_GFXMODE variable. It is then cropped to fit within the center
+    slice of the terminal window.
+    ...
+    The center slice is set to 70% of the screen size and is centered on
+    the screen. The upper left corner of the image maps to the upper
+    left corner of the slice.
+
+If that was true for the stable release, it is no longer true for the 
+beta that shipped with Ubuntu 14.04 LTS.
+
+With the boot menu top = 20%, I would have expected the top of the menu 
+to be covered (with 5% to spare), but the first menu item was still 
+visible. And since my boot menu and progress bar both have left = 14% 
+and width = 72%, I would have expected the term box NOT to cover the 
+sides of those, but it did. The scaling and cropping information 
+likewise seems not to apply. For instance, even after explicitly setting 
+grub_gfxmode='1024x768', the resulting terminal box is not 70% of that 
+size (e.g. 717x538), but something much less.
+
+As far as I can tell, the image is still centered, but can anyone supply 
+current information on the size, scaling and cropping of the image?
+
+--------------080702020009050208020301
+Content-Type: text/html; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+
+<html>
+  <head>
+
+    <meta http-equiv="content-type" content="text/html; charset=ISO-8859-1">
+  </head>
+  <body bgcolor="#FFFFFF" text="#000000">
+    In Towheed Mohammed's Definitive Guide To Theming GRUB 2, written
+    for the stable release, he wrote concerning the terminal box
+    background image:<br>
+    <blockquote>The image is scaled to the screen's dimensions as set by
+      the GRUB_GFXMODE variable. It is then cropped to fit within the
+      center slice of the terminal window.<br>
+      ...<br>
+      The center slice is set to 70% of the screen size and is centered
+      on the screen. The upper left corner of the image maps to the
+      upper left corner of the slice.<br>
+    </blockquote>
+    If that was true for the stable release, it is no longer true for
+    the beta that shipped with Ubuntu 14.04 LTS.<br>
+    <br>
+    With the boot menu top = 20%, I would have expected the top of the
+    menu to be covered (with 5% to spare), but the first menu item was
+    still visible. And since my boot menu and progress bar both have
+    left = 14% and width = 72%, I would have expected the term box NOT
+    to cover the sides of those, but it did. The scaling and cropping
+    information likewise seems not to apply. For instance, even after
+    explicitly setting grub_gfxmode='1024x768', the resulting terminal
+    box is not 70% of that size (e.g. 717x538), but something much less.<br>
+    <br>
+    As far as I can tell, the image is still centered, but can anyone
+    supply current information on the size, scaling and cropping of the
+    image?<br>
+  </body>
+</html>
+
+--------------080702020009050208020301--
 
