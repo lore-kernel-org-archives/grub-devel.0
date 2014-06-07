@@ -1,41 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1WtAzh-0004of-JF
-	for mharc-grub-devel@gnu.org; Sat, 07 Jun 2014 03:24:49 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:52880)
+	id 1WtB8Q-00078o-5n
+	for mharc-grub-devel@gnu.org; Sat, 07 Jun 2014 03:33:50 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:54988)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1WtAza-0004nv-E0
-	for grub-devel@gnu.org; Sat, 07 Jun 2014 03:24:48 -0400
+	(envelope-from <zaphod@berentweb.com>) id 1WtB8G-00078I-FR
+	for grub-devel@gnu.org; Sat, 07 Jun 2014 03:33:47 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1WtAzU-0003JR-Fd
-	for grub-devel@gnu.org; Sat, 07 Jun 2014 03:24:42 -0400
-Received: from mail-la0-x22a.google.com ([2a00:1450:4010:c03::22a]:40552)
+	(envelope-from <zaphod@berentweb.com>) id 1WtB87-0000Tk-2B
+	for grub-devel@gnu.org; Sat, 07 Jun 2014 03:33:40 -0400
+Received: from mail-vc0-x22f.google.com ([2607:f8b0:400c:c03::22f]:54577)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1WtAzU-0003Io-7L
-	for grub-devel@gnu.org; Sat, 07 Jun 2014 03:24:36 -0400
-Received: by mail-la0-f42.google.com with SMTP id el20so2072203lab.29
-	for <grub-devel@gnu.org>; Sat, 07 Jun 2014 00:24:35 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=date:from:to:cc:subject:message-id:in-reply-to:references
-	:mime-version:content-type:content-transfer-encoding;
-	bh=vYZH3WRaulW+jot1/7r8z7I+/OfCwLNZF5NLkfYaGe4=;
-	b=v6/v3DyOaxOnZSjCIeoE8FrXX5tHPuOBpE8oglws9ZkKDgY3mm80t+uyDkFGyDHZXs
-	XeuWH8hwCbMAXki41NsClu031dvLzj/bsXTIKHP91GWKnhyDWk5h8CVeNjjAUxsOwZhp
-	wc4vb3DjIZ3Rt/vVWrsxo8+7OnkmR1jkEqcHQ2k7xS76b5t3C9te19mRoamMU5SE7RdC
-	ZiLny522MCM7X+4O0czC4xIg0KQ3NXoJdQcWnNHQZFaQmRDynajXvsf9aFtk5VF+bGPi
-	Wtcuq5punBzyXNWIojJ+QRiqn8HUxKeSnAkMfelLojp529iCkRah9hD64b8GNo7SELNm
-	ZyjA==
-X-Received: by 10.152.28.99 with SMTP id a3mr7648586lah.22.1402125875182;
-	Sat, 07 Jun 2014 00:24:35 -0700 (PDT)
-Received: from opensuse.site (ppp37-190-15-130.pppoe.spdop.ru. [37.190.15.130])
-	by mx.google.com with ESMTPSA id
-	vq4sm11215936lbb.14.2014.06.07.00.24.34 for <multiple recipients>
-	(version=SSLv3 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Sat, 07 Jun 2014 00:24:34 -0700 (PDT)
-Date: Sat, 7 Jun 2014 11:24:32 +0400
-From: Andrey Borzenkov <arvidjaar@gmail.com>
-To: zaphod@berentweb.com
-Subject: Re: PXE boot over NFS please
-Message-ID: <20140607112432.4b230759@opensuse.site>
+	(envelope-from <zaphod@berentweb.com>) id 1WtB86-0000TP-TF
+	for grub-devel@gnu.org; Sat, 07 Jun 2014 03:33:30 -0400
+Received: by mail-vc0-f175.google.com with SMTP id lc6so4236927vcb.6
+	for <grub-devel@gnu.org>; Sat, 07 Jun 2014 00:33:30 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=berentweb.com; s=google;
+	h=mime-version:reply-to:in-reply-to:references:date:message-id
+	:subject:from:to:cc:content-type;
+	bh=XlqwD2o04TQdSwN8v57aAqhnxH+ABn+Wc8ExA2x0VTI=;
+	b=bJtevUWemXxKLfjXsJbqoIFbo0KVvY37vbDTNPhv1mrJqeU3Vj0GGLsGEpjoSVRXjT
+	8RPNuTRU/nHI3FYulOpun/hY2ffDp7yTzK/nxDfXRSG8KmLc8puZomL2pLcPDzcWoWgr
+	Or+M/3uGj/wFqxxyhop2up2d2HGt+r8ZipCok=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20130820;
+	h=x-gm-message-state:mime-version:reply-to:in-reply-to:references
+	:date:message-id:subject:from:to:cc:content-type;
+	bh=XlqwD2o04TQdSwN8v57aAqhnxH+ABn+Wc8ExA2x0VTI=;
+	b=GmKpkdCg05RiH5ELNJsnJylB3NGgUqfuJyLx7LBfRqGv5d6dqUBbaZLowEk1KtZl56
+	uf4H0WTPLkqotboMeQNtS+1I96LSGc0GEP4dmp+K0SWKA6r47hkWEUapbsmCuGqBU6pr
+	kPbztGLEeVlk200OR4NxZb0jUDK+DvAkp3mU1tsavKY+774wbfX/9dxGgyUrVQa/V5T7
+	7tiYScxjIJCyXs+/D+LE0ADdyezWswTR3V5OzzSbq4+ZwvgljZcKNAbipHn0e0PAzzvq
+	kigUHIKFacgqazuMcw1MHEFFd2Zn0gmjJRvaloMJzaqgJ+7KMEoyBhXkGeYjymAK9nV7
+	sXhQ==
+X-Gm-Message-State: ALoCoQkJ3Zi4t8bfYv1Xqfh0e8CwwX6zVU592kCMeWJx6CVmuGWd9eDZc8WIvd4DR5JNOxiagbO2
+X-Received: by 10.221.20.199 with SMTP id qp7mr11441475vcb.24.1402126410283;
+	Sat, 07 Jun 2014 00:33:30 -0700 (PDT)
+Received: from mail-vc0-f170.google.com (mail-vc0-f170.google.com
+	[209.85.220.170])
+	by mx.google.com with ESMTPSA id xl1sm7774311vec.6.2014.06.07.00.33.29
+	for <grub-devel@gnu.org>
+	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
+	Sat, 07 Jun 2014 00:33:29 -0700 (PDT)
+Received: by mail-vc0-f170.google.com with SMTP id lc6so4281632vcb.1
+	for <grub-devel@gnu.org>; Sat, 07 Jun 2014 00:33:29 -0700 (PDT)
+MIME-Version: 1.0
+X-Received: by 10.58.246.132 with SMTP id xw4mr11678900vec.2.1402126409767;
+	Sat, 07 Jun 2014 00:33:29 -0700 (PDT)
+Received: by 10.221.57.5 with HTTP; Sat, 7 Jun 2014 00:33:29 -0700 (PDT)
+X-Originating-IP: [83.66.218.11]
 In-Reply-To: <CAPSTsktxqXEOmH_BB1gfX7gsZ4cqg6dP+7C66567X1U--NCkLQ@mail.gmail.com>
 References: <CAPSTsks1k2vCP5Nq6doz5_cRV4H2_MRXi30PDNiOHDrQLDiHJg@mail.gmail.com>
 	<20140602091519.11933ca5@opensuse.site>
@@ -47,14 +60,16 @@ References: <CAPSTsks1k2vCP5Nq6doz5_cRV4H2_MRXi30PDNiOHDrQLDiHJg@mail.gmail.com>
 	<CAPSTsksFBbKSKn4a+akDzmMTvpyLt_pBXop4YsvTyQGGrbhNpw@mail.gmail.com>
 	<20140607085931.6e540749@opensuse.site>
 	<CAPSTsktxqXEOmH_BB1gfX7gsZ4cqg6dP+7C66567X1U--NCkLQ@mail.gmail.com>
-X-Mailer: Claws Mail 3.9.2 (GTK+ 2.24.22; x86_64-suse-linux-gnu)
-Mime-Version: 1.0
-Content-Type: text/plain; charset=KOI8-R
-Content-Transfer-Encoding: 8bit
+Date: Sat, 7 Jun 2014 10:33:29 +0300
+Message-ID: <CAPSTskvV_=Af-gkzQ+DbCs81ZdUfnWZtgkN3xkb3M_gZ7Sn9Yw@mail.gmail.com>
+Subject: Re: PXE boot over NFS please
+From: Beeblebrox <zaphod@berentweb.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: multipart/alternative; boundary=047d7bd8fe9495b1a604fb39fe33
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4010:c03::22a
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
+X-Received-From: 2607:f8b0:400c:c03::22f
+Cc: Andrey Borzenkov <arvidjaar@gmail.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -67,40 +82,45 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 07 Jun 2014 07:24:48 -0000
+X-List-Received-Date: Sat, 07 Jun 2014 07:33:48 -0000
 
-В Sat, 7 Jun 2014 09:15:51 +0300
-Beeblebrox <zaphod@berentweb.com> пишет:
+--047d7bd8fe9495b1a604fb39fe33
+Content-Type: text/plain; charset=UTF-8
 
-> >
-> > Did you try pxechainloader instead? It should leave working PXE
-> > environment.
-> >
-> 
-> Ah, very interesting. I have that file in the grub folder, but how / where
-> is it invoked from? dhcp.conf has:
-> {next-server 192.168.2.1;
-> filename "grub/i386-pc/core.0";}
-> You are NOT suggesting modification to this I presume?
-> 
-> Therefore I should place it in grub.cfg? The below example did not work
-> either unfortunately. It gets to the BTX loader but no PXE devices are
-> available (same as before)
-> menuentry 'FreeBSD amd64' --class freebsd --class bsd --class os {
-> insmod pxe
+I was just preparing this email when yours arrived.
+The example below does not work either - client just reboots.
+The module in my grub/i386-pc folder is named pxechain, so I have corrected
+the insmod to that.
 
-It should already be present in a grub core image built for PXE.
+menuentry 'FreeBSD amd64' --class freebsd --class bsd --class os {
+insmod pxechain
+pxechainloader (pxeboot NOR loader)   }
 
-> insmod pxechainloader
+Same result from grub command line:
+grub> pxechainloader pxeboot
+grub> boot
+<REBOOTS>
+My TFTP root is /boot, so pxeboot file and grub folder reside in the TFTP
+root.
+Regards.
 
-This by itself does nothing; pxechainloader is a command. This is
-mostly the same as using chainloader but keeping PXE stack alive.
+--047d7bd8fe9495b1a604fb39fe33
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-> kfreebsd loader
-> kfreebsd_loadenv device.hints    }
-> 
+<div dir=3D"ltr"><div class=3D"gmail_extra"><div>I was just preparing this =
+email when yours arrived.</div><div>The example below does not work either =
+- client just reboots.</div><div>The module in my grub/i386-pc folder is na=
+med pxechain, so I have corrected the insmod to that.</div>
+<div><br></div><div><div>menuentry &#39;FreeBSD amd64&#39; --class freebsd =
+--class bsd --class os {</div>
+<div>insmod pxechain<br></div><div>pxechainloader (pxeboot NOR loader) =C2=
+=A0 }</div></div><div><br></div><div>Same result from grub command line:</d=
+iv><div>grub&gt; pxechainloader pxeboot</div><div>grub&gt; boot</div><div>&=
+lt;REBOOTS&gt;</div>
+<div>My TFTP root is /boot, so pxeboot file and grub folder reside in the T=
+FTP root.</div><div>Regards.</div>
+</div></div>
 
-What I mean, use "pxechainloader /your/freebsd/PXE-aware/bootloader".
-Probably "pxechainloader ${path_to}/boot/pxeboot". I do not know how
-*BSD bootloaders work, sorry.
+--047d7bd8fe9495b1a604fb39fe33--
 
