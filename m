@@ -1,51 +1,61 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1WtVYe-00010J-KN
-	for mharc-grub-devel@gnu.org; Sun, 08 Jun 2014 01:22:16 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:33674)
+	id 1WtVZx-0001Gu-VV
+	for mharc-grub-devel@gnu.org; Sun, 08 Jun 2014 01:23:37 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:33809)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1WtVYX-0000yN-I9
-	for grub-devel@gnu.org; Sun, 08 Jun 2014 01:22:15 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1WtVZq-0001GV-Vt
+	for grub-devel@gnu.org; Sun, 08 Jun 2014 01:23:36 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1WtVYR-0004U3-I7
-	for grub-devel@gnu.org; Sun, 08 Jun 2014 01:22:09 -0400
-Received: from mail-lb0-x229.google.com ([2a00:1450:4010:c04::229]:33351)
+	(envelope-from <arvidjaar@gmail.com>) id 1WtVZl-0004hh-0T
+	for grub-devel@gnu.org; Sun, 08 Jun 2014 01:23:30 -0400
+Received: from mail-la0-x232.google.com ([2a00:1450:4010:c03::232]:38744)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1WtVYR-0004Tr-AC
-	for grub-devel@gnu.org; Sun, 08 Jun 2014 01:22:03 -0400
-Received: by mail-lb0-f169.google.com with SMTP id s7so2415642lbd.28
-	for <grub-devel@gnu.org>; Sat, 07 Jun 2014 22:22:01 -0700 (PDT)
+	(envelope-from <arvidjaar@gmail.com>) id 1WtVZk-0004hb-Om
+	for grub-devel@gnu.org; Sun, 08 Jun 2014 01:23:24 -0400
+Received: by mail-la0-f50.google.com with SMTP id b8so2383189lan.37
+	for <grub-devel@gnu.org>; Sat, 07 Jun 2014 22:23:23 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=date:from:to:cc:subject:message-id:in-reply-to:references
 	:mime-version:content-type:content-transfer-encoding;
-	bh=GThnRzTJ4425QXdAOvXTDRXp4paLCJnTOyptjkQFxNM=;
-	b=fAd/+71NAGZb4aGuGA0c9pIC0vHG7BeuH+qKFggP7lYWhaO4hZ9xQsOdqRJ6XL3m3A
-	aUQ65igkNRzNnBbGlkdsX8nmp/yLSPTuuhRSXVbwtvjXH7X5OCl6+OLGgH13XiyOM8N9
-	g5lSBcg3wJ4nRYAOFCvsRy5GNvmWOPEHjKPe4Nq2I1JDt2LrFLGOkh1sGATN0I6HliPt
-	w6wny2RDxwMK1LAzRmlpoFzP0t8n+nHVqMndurwx4oH+ZbLtbFNZPyu2M+XmGqKCOZoT
-	bVl5UWHRMPu/AZAcCNc923kdGOFvsxJE/DiePniyv2/m5aucc+hSr2zFoBjyS+gXdYbO
-	WYDQ==
-X-Received: by 10.152.9.8 with SMTP id v8mr11643154laa.36.1402204921794;
-	Sat, 07 Jun 2014 22:22:01 -0700 (PDT)
+	bh=aCdE6o1tbfzH/mWBrauP1GhrQaCVS0AEARGd5v91rJw=;
+	b=NCN3ZtHnaW4uheo5rZwYkKFUByYWxDx9ASmNoJONGxUZf0xKO/Fh86u5yAxaML34sZ
+	be+gNfV8zBEb0qFBJ3/bwlsLZEFjvmj+j0B6EQItm5yD9HHCjeTzfvLDTn821Xyb9e2C
+	qUBDynfbk9OYHwfbC0hSXXsGY2RNzaJQkKZqlWG3txEw5Tgylrqk6R/PYWto3Ya7i2Kz
+	Wmtm6f5DEUTeWc2mmv65dQ0DXVEYakmh8nAJoTv44LQatp9Q/A7eO7+Fysoa205tkiiy
+	I4ZK6mFecVMgINiqhPBKm1JlS4Hwb6GW4egXx1m9c117BeJM85qpOh+bKPlTQb0GHc1O
+	fPaw==
+X-Received: by 10.152.6.37 with SMTP id x5mr11517941lax.15.1402205003745;
+	Sat, 07 Jun 2014 22:23:23 -0700 (PDT)
 Received: from opensuse.site (ppp37-190-15-130.pppoe.spdop.ru. [37.190.15.130])
-	by mx.google.com with ESMTPSA id lc3sm12058121lab.7.2014.06.07.22.22.00
+	by mx.google.com with ESMTPSA id lc3sm12060560lab.7.2014.06.07.22.23.22
 	for <multiple recipients>
 	(version=SSLv3 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Sat, 07 Jun 2014 22:22:01 -0700 (PDT)
-Date: Sun, 8 Jun 2014 09:22:00 +0400
+	Sat, 07 Jun 2014 22:23:23 -0700 (PDT)
+Date: Sun, 8 Jun 2014 09:23:22 +0400
 From: Andrey Borzenkov <arvidjaar@gmail.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: PXE-Grub has no menu - File not found
-Message-ID: <20140608092200.55f3c290@opensuse.site>
-In-Reply-To: <CAPSTsksdDeQd9MCvZkorguiZifdy0CL3Bnisp=rxN87uO=Fp8g@mail.gmail.com>
-References: <CAPSTsksdDeQd9MCvZkorguiZifdy0CL3Bnisp=rxN87uO=Fp8g@mail.gmail.com>
+To: zaphod@berentweb.com
+Subject: Re: PXE boot over NFS please
+Message-ID: <20140608092322.047a6c3e@opensuse.site>
+In-Reply-To: <CAPSTskvV_=Af-gkzQ+DbCs81ZdUfnWZtgkN3xkb3M_gZ7Sn9Yw@mail.gmail.com>
+References: <CAPSTsks1k2vCP5Nq6doz5_cRV4H2_MRXi30PDNiOHDrQLDiHJg@mail.gmail.com>
+	<20140602091519.11933ca5@opensuse.site>
+	<CAPSTsks08ZpatiVm9Xvf67CdrV=MekR-pwC2K0e9p-rxPKfm7g@mail.gmail.com>
+	<C84542C2-3C58-4D75-8B8F-C9AF895FB394@gmail.com>
+	<CAPSTskukWX7kYMMXj+fdb5xKHbN3ZC+jXvJE4QqHNF==HjU6ug@mail.gmail.com>
+	<20140602195031.5cdd6497@opensuse.site>
+	<CAPSTskvHJx-ArBDuiSMit3WYmMB1hgN8uQwpYetaxP16jzC4Yg@mail.gmail.com>
+	<CAPSTsksFBbKSKn4a+akDzmMTvpyLt_pBXop4YsvTyQGGrbhNpw@mail.gmail.com>
+	<20140607085931.6e540749@opensuse.site>
+	<CAPSTsktxqXEOmH_BB1gfX7gsZ4cqg6dP+7C66567X1U--NCkLQ@mail.gmail.com>
+	<CAPSTskvV_=Af-gkzQ+DbCs81ZdUfnWZtgkN3xkb3M_gZ7Sn9Yw@mail.gmail.com>
 X-Mailer: Claws Mail 3.9.2 (GTK+ 2.24.22; x86_64-suse-linux-gnu)
 Mime-Version: 1.0
 Content-Type: text/plain; charset=KOI8-R
 Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4010:c04::229
-Cc: zaphod@berentweb.com
+X-Received-From: 2a00:1450:4010:c03::232
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -58,35 +68,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 08 Jun 2014 05:22:15 -0000
+X-List-Received-Date: Sun, 08 Jun 2014 05:23:37 -0000
 
-В Sat, 7 Jun 2014 21:11:04 +0300
+В Sat, 7 Jun 2014 10:33:29 +0300
 Beeblebrox <zaphod@berentweb.com> пишет:
 
-> I just updated my git repo (git log shows Apr 20 16:12:41), then
-> re-compiled and reinstalled Grub. I then cd'ed to my TFTP root and ran
-> "grub-mknetdir --net-directory=./" This completed without problem and
-> displayed message to "direct TFTP to core.0" with correct path.
+> I was just preparing this email when yours arrived.
+> The example below does not work either - client just reboots.
+> The module in my grub/i386-pc folder is named pxechain, so I have corrected
+> the insmod to that.
 > 
-> PXE Booting process now fails as:
-> Client gets IP address,
-> "Welcome to GRUB" message displayed, then
+> menuentry 'FreeBSD amd64' --class freebsd --class bsd --class os {
+> insmod pxechain
+> pxechainloader (pxeboot NOR loader)   }
 > 
-> "error: file not found.
-> Entering rescue mode...
-> grub rescue> "
-> 
-> TFTP log shows:
->  tftp: client does not accept options
-> RRQ from 192.168.2.34 filename grub/i386-pc/core.0
-> RRQ from 192.168.2.34 filename /boot/grub/i386-pc/normal.mod
-> 
-> $tftproot/boot/grub/i386-pc/grub.cfg has
-> source boot/grub/grub.cfg
-> 
-> What did this break?
+> Same result from grub command line:
+> grub> pxechainloader pxeboot
+> grub> boot
+> <REBOOTS>
 
-Hard to tell without knowing what previous version was. I'm afraid in
-this case your only possibility is to bisect (man git-bisect) to find
-commit that broke things.
+Yes, somebody reported this as well (January may be). Care to open bug
+report for this?
+
+> My TFTP root is /boot, so pxeboot file and grub folder reside in the TFTP
+> root.
+> Regards.
+
 
