@@ -1,50 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1WvU7R-0007lu-Jq
-	for mharc-grub-devel@gnu.org; Fri, 13 Jun 2014 12:14:21 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:52589)
+	id 1WyWee-0005bW-Ck
+	for mharc-grub-devel@gnu.org; Sat, 21 Jun 2014 21:33:12 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:54746)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <gczarcinski@gmail.com>) id 1WvU7H-0007km-02
-	for grub-devel@gnu.org; Fri, 13 Jun 2014 12:14:20 -0400
+	(envelope-from <phcoder@gmail.com>) id 1WyWeX-0005aQ-CQ
+	for grub-devel@gnu.org; Sat, 21 Jun 2014 21:33:10 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <gczarcinski@gmail.com>) id 1WvU77-0000zk-RU
-	for grub-devel@gnu.org; Fri, 13 Jun 2014 12:14:10 -0400
-Received: from mail-qc0-x235.google.com ([2607:f8b0:400d:c01::235]:56447)
+	(envelope-from <phcoder@gmail.com>) id 1WyWeR-0004YU-UJ
+	for grub-devel@gnu.org; Sat, 21 Jun 2014 21:33:05 -0400
+Received: from mail-lb0-x22e.google.com ([2a00:1450:4010:c04::22e]:56405)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <gczarcinski@gmail.com>) id 1WvU77-0000zf-Le
-	for grub-devel@gnu.org; Fri, 13 Jun 2014 12:14:01 -0400
-Received: by mail-qc0-f181.google.com with SMTP id x13so4214203qcv.40
-	for <grub-devel@gnu.org>; Fri, 13 Jun 2014 09:14:01 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1WyWeR-0004YF-Kf
+	for grub-devel@gnu.org; Sat, 21 Jun 2014 21:32:59 -0400
+Received: by mail-lb0-f174.google.com with SMTP id u10so3185891lbd.5
+	for <grub-devel@gnu.org>; Sat, 21 Jun 2014 18:32:57 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject
-	:content-type:content-transfer-encoding;
-	bh=NGKLQur+vbXRaxLnh6UBz63UYpCPvxECXw8SXoRI/Qw=;
-	b=F+8eCVVV0AL5U/OQg/SpCibf0/Tj7q3A7IygSSXDYJKkU//yDfL7XTQorxOPQj4rf6
-	7wXXjVE+tBFhI1lGLdXyIADSj16Nr8r8PXgyxM7ozfFBQYAtIk9SeUZIJ26DKeF1/323
-	icySY8htNW8YsrngxtM4ZzgdsVO+7n9iV55DKXHWphdXrNe3dndKOPWYMmNI3HyMS4UP
-	XUYhu3LS8dRhQYy9S4A9DBpyxoUNW85UHTavKoC2iueyDwR3Yf79LziIqSlfVmaIdnL7
-	fguyIt36tStU1X6osCOUi9DhbOo6hvog6601vPQQBnild65Ro+EngxFXQs67SVmDCydI
-	0LGA==
-X-Received: by 10.140.41.75 with SMTP id y69mr4880374qgy.34.1402676041339;
-	Fri, 13 Jun 2014 09:14:01 -0700 (PDT)
-Received: from [192.168.18.176] (cpe-174-106-197-222.ec.res.rr.com.
-	[174.106.197.222])
-	by mx.google.com with ESMTPSA id g4sm7192438qay.6.2014.06.13.09.14.00
-	for <multiple recipients>
-	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Fri, 13 Jun 2014 09:14:01 -0700 (PDT)
-Message-ID: <539B2348.80902@gmail.com>
-Date: Fri, 13 Jun 2014 12:14:00 -0400
-From: Gene Czarcinski <gczarcinski@gmail.com>
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type;
+	bh=ta2It5ogMEl2gYPC+0dqtGiqGjQKGMehiMIlAilmN18=;
+	b=VAo37PSAcYnH9TS5iuPyXvDSIMswwGtDucBpvI8GcyPWASTh/VO2BNrlv3Q1NpBsmW
+	1ggrKJ/vSgNtWE/NjTpAmMsoOpf6NEzQlTcK/UtzB7XHnlY2DUKBi+JxM43Xd/pczlhR
+	3RossYoi86oMiRtHItCPNN3x3GRjoq+mnRXaL2imni4fxmIvbninCYfqcXVa/XHMkPUN
+	qz1MdkrOOGeJA0xvTIKUh2Jer4lYPB28P9vU2agwOvcWd1kfWCe/H9mc9uX0WxlGYWNJ
+	SZ6LdRdRjE2aZKA3f8X6g93bnOapZVGh7Dvzdv8vL71ef97WcnFpWNH4agCrWqRr2RgQ
+	PJfA==
+X-Received: by 10.112.149.102 with SMTP id tz6mr9443561lbb.27.1403400777725;
+	Sat, 21 Jun 2014 18:32:57 -0700 (PDT)
+Received: from [10.150.23.44] ([195.96.78.12])
+	by mx.google.com with ESMTPSA id mv4sm1769526lbc.11.2014.06.21.18.32.52
+	for <grub-devel@gnu.org>
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Sat, 21 Jun 2014 18:32:56 -0700 (PDT)
+Message-ID: <53A5CE93.40703@gmail.com>
+Date: Sat, 21 Jun 2014 20:27:31 +0200
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
 User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:24.0) Gecko/20100101 Thunderbird/24.5.0
+	rv:30.0) Gecko/20100101 Icedove/30.0
 MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Subject: multi-boot
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: [PATCH] util/grub-gen-asciih: fix build warning->error
+References: <1401282382-9806-1-git-send-email-trevor.woerner@linaro.org>
+In-Reply-To: <1401282382-9806-1-git-send-email-trevor.woerner@linaro.org>
+X-Enigmail-Version: 1.6+git0.20140323
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="dJFs6duE019ljstmxWtBe0U95tQprCmSa"
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2607:f8b0:400d:c01::235
+X-Received-From: 2a00:1450:4010:c04::22e
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -57,32 +61,74 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 13 Jun 2014 16:14:20 -0000
+X-List-Received-Date: Sun, 22 Jun 2014 01:33:11 -0000
 
-In second 5.3 of the GNU GRUB 2.00 manual, there is a statement 
-"Currently autogenerating config files for multi-boot environments 
-depends on os-prober and has several shortcomings."
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+--dJFs6duE019ljstmxWtBe0U95tQprCmSa
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-I agree. Os-prober and the way it works with 30_os-prober is fragile at 
-best and sometimes produces incorrect configurations.
+On 28.05.2014 15:06, Trevor Woerner wrote:
+> Using a GCC 4.8.1 cross-compiler for ARM a "may be used uninitialized i=
+n this
+> function" warning is generated which is converted to an error via -Werr=
+or.
+> This patch eliminates the warning by initializing the structure then ch=
+ecking
+> it has been filled in correctly after calling add_glyph().
+>=20
+Fixed few problems and applied, thanks.
+> Signed-off-by: Trevor Woerner <trevor.woerner@linaro.org>
+> ---
+>  util/grub-gen-asciih.c | 8 ++++++++
+>  1 file changed, 8 insertions(+)
+>=20
+> diff --git a/util/grub-gen-asciih.c b/util/grub-gen-asciih.c
+> index e01447a..c143afd 100644
+> --- a/util/grub-gen-asciih.c
+> +++ b/util/grub-gen-asciih.c
+> @@ -131,6 +131,8 @@ write_font_ascii_bitmap (FILE *file, FT_Face face)
+>    struct grub_glyph_info glyph;
+>    int char_code;
+> =20
+> +  memset (&glyph, 0, sizeof(glyph));
+> +
+>    fprintf (file, "/* THIS CHUNK OF BYTES IS AUTOMATICALLY GENERATED */=
+\n");
+>    fprintf (file, "unsigned char ascii_bitmaps[] =3D\n");
+>    fprintf (file, "{\n");
+> @@ -144,6 +146,12 @@ write_font_ascii_bitmap (FILE *file, FT_Face face)=
 
-Personally, I use a variation of the manually configured option 
-described in section 5.3:  I install a very small system and then use 
-/etc/grub.d/40_custom to provide my multi-boot options ... mostly by 
-chainloading configfile.
+>  	return;
+>        add_glyph (glyph_idx, face, char_code, &glyph);
+> =20
+> +      if (glyph.bitmap =3D=3D 0)
+> +        {
+> +          fprintf (stderr, "grub-gen-asciih: add_glyph not successful"=
+);
+> +          exit (1);
+> +        }
+> +
+>        if (glyph.width =3D=3D 8 && glyph.height =3D=3D 16
+>  	  && glyph.x_ofs =3D=3D 0 && glyph.y_ofs =3D=3D 0)
+>  	{
+>=20
 
-In section 5.3, there is also mention of "fixing it is scheduled for the 
-next release" and "it" refers to os-prober.  OK, what is the story? Is 
-anything being done to improve easy configuration for multi-boot?
 
-Just what is the status of using/depending-on os-prober?
 
-Some distributions such as SUSE, Fedora, RHEL, Ubuntu (?) believe that 
-users want some type of auto-config which enables them to bootup their 
-old systems when a new install replaces the MBR and points to this newly 
-install system.
+--dJFs6duE019ljstmxWtBe0U95tQprCmSa
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
 
-Comments?
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1
+Comment: Using GnuPG with Icedove - http://www.enigmail.net/
 
-Gene
+iF4EAREKAAYFAlOlzpMACgkQmBXlbbo5nOvXngD/WVhU3m9xu9/5pInbXQHNnQWf
+W2QGQNNfstqzosUcnKoA/imrVXh0/YRbZofhtsv1gww9xB3TYnOu7t4cjRdgx0ZO
+=DS7f
+-----END PGP SIGNATURE-----
+
+--dJFs6duE019ljstmxWtBe0U95tQprCmSa--
 
