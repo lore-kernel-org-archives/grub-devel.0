@@ -1,61 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1WzSV7-0004sJ-SD
-	for mharc-grub-devel@gnu.org; Tue, 24 Jun 2014 11:19:13 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:36998)
+	id 1WzUt6-00043l-RR
+	for mharc-grub-devel@gnu.org; Tue, 24 Jun 2014 13:52:08 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:33604)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <zaphod@berentweb.com>) id 1WzSV0-0004of-2d
-	for grub-devel@gnu.org; Tue, 24 Jun 2014 11:19:11 -0400
+	(envelope-from <phcoder@gmail.com>) id 1WzUsy-0003wP-EB
+	for grub-devel@gnu.org; Tue, 24 Jun 2014 13:52:06 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <zaphod@berentweb.com>) id 1WzSUt-000286-FX
-	for grub-devel@gnu.org; Tue, 24 Jun 2014 11:19:06 -0400
-Received: from mail-wg0-x230.google.com ([2a00:1450:400c:c00::230]:58572)
+	(envelope-from <phcoder@gmail.com>) id 1WzUss-0007MJ-Sk
+	for grub-devel@gnu.org; Tue, 24 Jun 2014 13:52:00 -0400
+Received: from mail-lb0-x229.google.com ([2a00:1450:4010:c04::229]:55767)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <zaphod@berentweb.com>) id 1WzSUt-00027m-6h
-	for grub-devel@gnu.org; Tue, 24 Jun 2014 11:18:59 -0400
-Received: by mail-wg0-f48.google.com with SMTP id n12so509228wgh.19
-	for <grub-devel@gnu.org>; Tue, 24 Jun 2014 08:18:56 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=berentweb.com; s=google;
-	h=date:from:to:subject:message-id:in-reply-to:references:mime-version
-	:content-type:content-transfer-encoding;
-	bh=1DmhuzaSQ9UZV89uCMkAOwDcANVzvHrDl+tare9ivHY=;
-	b=J+5Jgy3rRHgj6Rd6HVbk6bjr4Y7HH0xgw98VCz5A/74bQJSDnjM6sQ/SkmCpOOfAeU
-	/BWsuWZ+d1RWUMqXKSsV25Kuc1kViO6Wdxg3KQiyG41/htyjm15LwUGvLq8+7D/HH60s
-	CJnqe0g/mAN8pCUjzx4C7rzsY/OgRK5bJsi3E=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20130820;
-	h=x-gm-message-state:date:from:to:subject:message-id:in-reply-to
-	:references:mime-version:content-type:content-transfer-encoding;
-	bh=1DmhuzaSQ9UZV89uCMkAOwDcANVzvHrDl+tare9ivHY=;
-	b=KACCDEdNk3W0rnXcsg62wHTjqVF1sVUeuMSfYtTHlJbPmYKGWLQ8ZKrKQqcU+Dw1i/
-	MDfI7fWbshUmm5Ws4Oj5RiUtdjicwQzd7ES3WPapH4Kuj8te1NgUKKl+5NLoBDuoozvl
-	XHzpIQdWer9R083rInB/XOvYxovPXSEiG7bZHC17TCxCxiz8keHFOiY2nJms73jucXmM
-	CYpxQlAOkineLxF+DdrQbczM465PZwXrpb38EwJD1uoNwNpQHs+yFADvKX+t8Ip927/S
-	//FPc4zoI+hHNCP2bdLolx5luV5yuZSvH+t7yrMXCrmMo+Tan/W+rgJrEtOpGpDd/rIP
-	Achw==
-X-Gm-Message-State: ALoCoQlG8AFPIhZzskcMmPjVgnqYU5CMBIJL1fYC7ZDQsWXuerrJ0iLs4hvNs6NkPBEFtKfud7r9
-X-Received: by 10.194.60.110 with SMTP id g14mr2047166wjr.101.1403623136102;
-	Tue, 24 Jun 2014 08:18:56 -0700 (PDT)
-Received: from rsbsd.rsb ([83.66.223.12]) by mx.google.com with ESMTPSA id
-	do5sm44039286wib.16.2014.06.24.08.18.54 for <grub-devel@gnu.org>
-	(version=TLSv1.2 cipher=RC4-SHA bits=128/128);
-	Tue, 24 Jun 2014 08:18:55 -0700 (PDT)
-Date: Tue, 24 Jun 2014 18:19:00 +0300
-From: Beeblebrox <zaphod@berentweb.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: PXE-Grub has no menu - File not found
-Message-ID: <20140624181900.10517d67@rsbsd.rsb>
-In-Reply-To: <20140623223943.15d2a963@rsbsd.rsb>
-References: <CAPSTsksdDeQd9MCvZkorguiZifdy0CL3Bnisp=rxN87uO=Fp8g@mail.gmail.com>
-	<20140608092200.55f3c290@opensuse.site>
-	<CAPSTsksFgcqFepLAzw0HRd2GYHcZK9Jcf8w80Woh64d26dQpVQ@mail.gmail.com>
-	<20140623223943.15d2a963@rsbsd.rsb>
+	(envelope-from <phcoder@gmail.com>) id 1WzUss-0007M0-FW
+	for grub-devel@gnu.org; Tue, 24 Jun 2014 13:51:54 -0400
+Received: by mail-lb0-f169.google.com with SMTP id l4so960656lbv.14
+	for <grub-devel@gnu.org>; Tue, 24 Jun 2014 10:51:53 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type;
+	bh=+QwzoA6/y0jipv6uNqHhXsD1TjDhDkiEMQpg4/9x2m0=;
+	b=kkWuubFf/V+vIrEfwz5+BdfJSptrLwkG0ApeU2YmXyJZuhWh1JU2IapKHEN5E/zFvc
+	VTlomStRABeaQuACwUQQ/uByukAyLyS0vog5RKFqeIwgrvY1qF6dQanMp9ieVoU5S/G1
+	iJxDI+RFK3Xfo9UlCU8e8LQzjCir4EtW8QKM7YxZv+7R9ja5pmgEF6Z2tKgfoQyLSUXo
+	Hj1k1qlz5yfaW7/QvEFIueLcrr5nvueC5FmkZeG/Lm3/hqq5Pd680L3PLWUh5FYwcjvc
+	Tl6HhjKOo14dtWKjddKFCVAcgrKwzuK28NqnwTTFl7mByN/jgqjSEHApIdSwpwweBIzX
+	YS/g==
+X-Received: by 10.153.4.42 with SMTP id cb10mr1649756lad.83.1403632312874;
+	Tue, 24 Jun 2014 10:51:52 -0700 (PDT)
+Received: from [10.2.2.145] ([212.49.112.213])
+	by mx.google.com with ESMTPSA id dn8sm395526lac.31.2014.06.24.10.51.34
+	for <grub-devel@gnu.org>
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Tue, 24 Jun 2014 10:51:51 -0700 (PDT)
+Message-ID: <53A9BA8B.1000805@gmail.com>
+Date: Tue, 24 Jun 2014 23:51:07 +0600
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:30.0) Gecko/20100101 Icedove/30.0
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: [PATCH] Add specific functions for Apple Platforms
+References: <A5F6A59C-980B-4470-980F-A2FF3EBFFD0B@zetam.org>
+In-Reply-To: <A5F6A59C-980B-4470-980F-A2FF3EBFFD0B@zetam.org>
+X-Enigmail-Version: 1.6+git0.20140323
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="MFsaPeBG0wBmVh8WbSlE5wgcKmiPmg40i"
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:400c:c00::230
+X-Received-From: 2a00:1450:4010:c04::229
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -68,20 +61,52 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 24 Jun 2014 15:19:12 -0000
+X-List-Received-Date: Tue, 24 Jun 2014 17:52:07 -0000
 
-Is it possible my findings below show that PXE booting on grub2 (trunk)
-when compiled and running on FreeBSD is broken?
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+--MFsaPeBG0wBmVh8WbSlE5wgcKmiPmg40i
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-* When isc-dhcpd.conf has "grub/i386-pc/core.0" as filename, wireshark
-  shows abort due to "file not found: grub/i386-pc/normal.mod".
-* From linux laptop, "tfpt 192.168.2.1" then
-"tftp> get grub/i386-pc/normal.mod" =3D>=20
-file downloads without problem. Also, any other file in the (-s) path of tf=
-tp server gets downloaded.
-* When isc-dhcpd.conf has "pxeboot" as filename (the BTX equivalent of
-  core.0), BTX menu gets displayed, allowing next step for boot.
+On 22.06.2014 12:48, Yves Blusseau wrote:
+> This patch add specific functions for Apple platforms
+>=20
+>=20
+>=20
+>=20
+>=20
+> Can i commit it ?
+>=20
+No. It's wrong. It assumes that kernel architecture matches EFI
+architecture. On LInux it's no problem to assume it as Linux already has
+the same assumption. OSX doesn't. Also you don't detect Darwin booted on
+i386-pc or OSX booted though bootcamp (weird decision but possible).
+> Regards,
+> Yves
+>=20
+>=20
+>=20
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+>=20
 
---=20
-FreeBSD_amd64_11-Current_RadeonKMS
+
+
+--MFsaPeBG0wBmVh8WbSlE5wgcKmiPmg40i
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1
+Comment: Using GnuPG with Icedove - http://www.enigmail.net/
+
+iF4EAREKAAYFAlOpuosACgkQmBXlbbo5nOsLiQD+PezkI/K3O7NDULekoV1E8Sto
+oiVZU8UMIC39Nqydo9QA/00JjnbsrYZj+RJ2LuShqDS33I79Gu9mm1DgadzPhVA+
+=lxqV
+-----END PGP SIGNATURE-----
+
+--MFsaPeBG0wBmVh8WbSlE5wgcKmiPmg40i--
 
