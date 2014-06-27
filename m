@@ -1,57 +1,41 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1X0Yhf-0007gE-Av
-	for mharc-grub-devel@gnu.org; Fri, 27 Jun 2014 12:08:43 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:55578)
+	id 1X0el0-0000HR-KQ
+	for mharc-grub-devel@gnu.org; Fri, 27 Jun 2014 18:36:34 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:49332)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1X0YhX-0007dv-8L
-	for grub-devel@gnu.org; Fri, 27 Jun 2014 12:08:41 -0400
+	(envelope-from <weweng@gmail.com>) id 1X0eky-0000Gb-Sp
+	for grub-devel@gnu.org; Fri, 27 Jun 2014 18:36:33 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1X0YhR-0004iK-AN
-	for grub-devel@gnu.org; Fri, 27 Jun 2014 12:08:35 -0400
-Received: from mail-la0-x236.google.com ([2a00:1450:4010:c03::236]:50881)
+	(envelope-from <weweng@gmail.com>) id 1X0eky-0001y9-53
+	for grub-devel@gnu.org; Fri, 27 Jun 2014 18:36:32 -0400
+Received: from mail-yh0-x232.google.com ([2607:f8b0:4002:c01::232]:64562)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1X0YhR-0004iC-21
-	for grub-devel@gnu.org; Fri, 27 Jun 2014 12:08:29 -0400
-Received: by mail-la0-f54.google.com with SMTP id mc6so3056102lab.41
-	for <grub-devel@gnu.org>; Fri, 27 Jun 2014 09:08:28 -0700 (PDT)
+	(envelope-from <weweng@gmail.com>) id 1X0eky-0001y3-12
+	for grub-devel@gnu.org; Fri, 27 Jun 2014 18:36:32 -0400
+Received: by mail-yh0-f50.google.com with SMTP id t59so3501841yho.37
+	for <grub-devel@gnu.org>; Fri, 27 Jun 2014 15:36:31 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=date:from:to:cc:subject:message-id:in-reply-to:references
-	:mime-version:content-type:content-transfer-encoding;
-	bh=CxInW+RYBeID9/OKU/yCiLfPfTEQfNnUfW4+j9R/rtc=;
-	b=iUbt1UWr7SJW1I91EEJqUfiM10WvDpzNoPnYFfwSejrQN/q8ADoaUle3FHTCLxnjpF
-	YCYq/pIrWoDDyU9Loc0m0EeUPNR3sMNpjNPhmI9SKwJ70WQd+4UQ7FRr9q8yaM/LX83T
-	wmX3ADpsnKjiMbuJ9afBWDgdKVgoDkAncBJrAjPPt6LZmzwmJ6C9kybv/BfkWzxSMZl4
-	tO5qcYkRTJjM3fbTa/w52V039UshBZuT3zUNTSHD9a5LV83oFI+agAXAWDlcPLfbqSMq
-	Tpq8NHRxSYJVjfnR0vwZdo4w8RR0/YSCRVmSYKKxKjskb096Xiy4hwM9/l4iS8sY3NQM
-	PmBg==
-X-Received: by 10.152.42.172 with SMTP id p12mr17007342lal.5.1403885307984;
-	Fri, 27 Jun 2014 09:08:27 -0700 (PDT)
-Received: from opensuse.site (ppp94-29-76-101.pppoe.spdop.ru. [94.29.76.101])
-	by mx.google.com with ESMTPSA id
-	v15sm4590823laz.45.2014.06.27.09.08.27 for <multiple recipients>
-	(version=SSLv3 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Fri, 27 Jun 2014 09:08:27 -0700 (PDT)
-Date: Fri, 27 Jun 2014 20:08:26 +0400
-From: Andrey Borzenkov <arvidjaar@gmail.com>
-To: Beeblebrox <zaphod@berentweb.com>
-Subject: Re: PXE-Grub has no menu - File not found
-Message-ID: <20140627200826.6b9ab414@opensuse.site>
-In-Reply-To: <20140627092605.38ea0961@rsbsd.rsb>
-References: <CAPSTsksdDeQd9MCvZkorguiZifdy0CL3Bnisp=rxN87uO=Fp8g@mail.gmail.com>
-	<20140608092200.55f3c290@opensuse.site>
-	<CAPSTsksFgcqFepLAzw0HRd2GYHcZK9Jcf8w80Woh64d26dQpVQ@mail.gmail.com>
-	<20140623223943.15d2a963@rsbsd.rsb>
-	<20140624181900.10517d67@rsbsd.rsb>
-	<20140626195851.70df3c79@opensuse.site>
-	<20140627092605.38ea0961@rsbsd.rsb>
-X-Mailer: Claws Mail 3.9.2 (GTK+ 2.24.22; x86_64-suse-linux-gnu)
-Mime-Version: 1.0
-Content-Type: text/plain; charset=KOI8-R
-Content-Transfer-Encoding: 8bit
+	h=mime-version:date:message-id:subject:from:to:content-type;
+	bh=gGMceaMx+ArEpT4sJVFRwPjKKgCWtYJ4eAWzP/3z6pI=;
+	b=D5jNmvR/EX5vw2MkxoQ88ZZ36SvaNpu8+WMImIy9KE2Ky1IKRgHJ/JdqrZ+4MZRJvB
+	f0mgkguEuAzbBe8bSL3Ds4DcJy7YsqCeH8+t+HFVZrfml82Y+Dcizst3wXk+gBaBUQ6A
+	nm5I32+7sdU2dNyZyJQE5JVZMtV4eooy0ct53HKHuPm4reyOmyIv32L8FVMXYVABD1LS
+	XaJqysJ4QvDSgSSgA+rfZ2GaJv8HQWf4mIaXMwHcsVG9yYGDZU8E589Tq3rnr2HqO01d
+	boVvxa7fuSOUcduxMIZ83lqejWpYa+tCOgiaPMZkSc05tzJMAMvpAHwCNvJk2CaOG5aU
+	IK7Q==
+MIME-Version: 1.0
+X-Received: by 10.236.46.5 with SMTP id q5mr36337740yhb.21.1403908591055; Fri,
+	27 Jun 2014 15:36:31 -0700 (PDT)
+Received: by 10.170.99.2 with HTTP; Fri, 27 Jun 2014 15:36:31 -0700 (PDT)
+Date: Fri, 27 Jun 2014 15:36:31 -0700
+Message-ID: <CAL6_ogBF8tmbGzchH_vKw-Tpt2mO0jnKqu3NfgTz_dpBzJZ-9A@mail.gmail.com>
+Subject: GRUB 2 design document
+From: Wenwei Weng <weweng@gmail.com>
+To: grub-devel@gnu.org
+Content-Type: multipart/alternative; boundary=047d7b5d8391ddfd0804fcd8f043
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4010:c03::236
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
+X-Received-From: 2607:f8b0:4002:c01::232
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -64,38 +48,19 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 27 Jun 2014 16:08:41 -0000
+X-List-Received-Date: Fri, 27 Jun 2014 22:36:33 -0000
 
-В Fri, 27 Jun 2014 09:26:05 +0300
-Beeblebrox <zaphod@berentweb.com> пишет:
+--047d7b5d8391ddfd0804fcd8f043
+Content-Type: text/plain; charset=UTF-8
 
-> 
-> > How did you create your netboot directory and grub image? Your grub
-> > requests /boot/grub/i386-pc/normal.mod, *NOT* grub/i386-pc/normal.mod.
-> > It has wrong prefix.
-> 
-> my tftp & dhcp are running in a jail (consider it like a VM) and the
-> jail(VM)'s root (data/amd64) is NFS exported so that it can be mounted
-> as " / ro ".
-> 
-> My settings for tftp & dhcp:
-> tftp: -s /boot
-> dhcp for Grub: filename "grub/i386-pc/core.0";
-> dhcp for btx: filename "pxeboot";
-> 
-> As far as boot sequence goes, the tftp + dhcp combined path as
-> "/boot/grub/i386-pc/core.0" should be correct?
+hello, I'm new to GRUB 2. Since this is re-design totally from scratch, I
+wonder where can I find design/architecture document for me to understand
+the whole context. Thanks. Wenwei
 
-This path should be accessible by your tftp server. It is unlikely that
-both paths are correct.
- 
->                                               Netboot dir made as:
-> cd /data/amd64 && grub-mknetdir --net-directory=./
-> 
+--047d7b5d8391ddfd0804fcd8f043
+Content-Type: text/html; charset=UTF-8
 
-How /data/amd64 is related to /boot which is your tftp root?
+<div dir="ltr">hello, I&#39;m new to GRUB 2. Since this is re-design totally from scratch, I wonder where can I find design/architecture document for me to understand the whole context. Thanks. Wenwei</div>
 
-grub-mknetdir should have printed exact instructions how you need to
-configure your boot server; but it assumes that --net-directory points
-to your tftp server root.
+--047d7b5d8391ddfd0804fcd8f043--
 
