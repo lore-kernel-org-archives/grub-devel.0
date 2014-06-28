@@ -1,41 +1,51 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1X0el0-0000HR-KQ
-	for mharc-grub-devel@gnu.org; Fri, 27 Jun 2014 18:36:34 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:49332)
+	id 1X0grS-0003CZ-7O
+	for mharc-grub-devel@gnu.org; Fri, 27 Jun 2014 20:51:22 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:38149)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <weweng@gmail.com>) id 1X0eky-0000Gb-Sp
-	for grub-devel@gnu.org; Fri, 27 Jun 2014 18:36:33 -0400
+	(envelope-from <sevenbitstech@gmail.com>) id 1X0grL-0003Bz-T2
+	for grub-devel@gnu.org; Fri, 27 Jun 2014 20:51:21 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <weweng@gmail.com>) id 1X0eky-0001y9-53
-	for grub-devel@gnu.org; Fri, 27 Jun 2014 18:36:32 -0400
-Received: from mail-yh0-x232.google.com ([2607:f8b0:4002:c01::232]:64562)
+	(envelope-from <sevenbitstech@gmail.com>) id 1X0grF-0006dS-Fo
+	for grub-devel@gnu.org; Fri, 27 Jun 2014 20:51:15 -0400
+Received: from mail-qg0-x22d.google.com ([2607:f8b0:400d:c04::22d]:45285)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <weweng@gmail.com>) id 1X0eky-0001y3-12
-	for grub-devel@gnu.org; Fri, 27 Jun 2014 18:36:32 -0400
-Received: by mail-yh0-f50.google.com with SMTP id t59so3501841yho.37
-	for <grub-devel@gnu.org>; Fri, 27 Jun 2014 15:36:31 -0700 (PDT)
+	(envelope-from <sevenbitstech@gmail.com>) id 1X0grF-0006dM-Am
+	for grub-devel@gnu.org; Fri, 27 Jun 2014 20:51:09 -0400
+Received: by mail-qg0-f45.google.com with SMTP id a108so112101qge.4
+	for <grub-devel@gnu.org>; Fri, 27 Jun 2014 17:51:08 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:date:message-id:subject:from:to:content-type;
-	bh=gGMceaMx+ArEpT4sJVFRwPjKKgCWtYJ4eAWzP/3z6pI=;
-	b=D5jNmvR/EX5vw2MkxoQ88ZZ36SvaNpu8+WMImIy9KE2Ky1IKRgHJ/JdqrZ+4MZRJvB
-	f0mgkguEuAzbBe8bSL3Ds4DcJy7YsqCeH8+t+HFVZrfml82Y+Dcizst3wXk+gBaBUQ6A
-	nm5I32+7sdU2dNyZyJQE5JVZMtV4eooy0ct53HKHuPm4reyOmyIv32L8FVMXYVABD1LS
-	XaJqysJ4QvDSgSSgA+rfZ2GaJv8HQWf4mIaXMwHcsVG9yYGDZU8E589Tq3rnr2HqO01d
-	boVvxa7fuSOUcduxMIZ83lqejWpYa+tCOgiaPMZkSc05tzJMAMvpAHwCNvJk2CaOG5aU
-	IK7Q==
-MIME-Version: 1.0
-X-Received: by 10.236.46.5 with SMTP id q5mr36337740yhb.21.1403908591055; Fri,
-	27 Jun 2014 15:36:31 -0700 (PDT)
-Received: by 10.170.99.2 with HTTP; Fri, 27 Jun 2014 15:36:31 -0700 (PDT)
-Date: Fri, 27 Jun 2014 15:36:31 -0700
-Message-ID: <CAL6_ogBF8tmbGzchH_vKw-Tpt2mO0jnKqu3NfgTz_dpBzJZ-9A@mail.gmail.com>
-Subject: GRUB 2 design document
-From: Wenwei Weng <weweng@gmail.com>
-To: grub-devel@gnu.org
-Content-Type: multipart/alternative; boundary=047d7b5d8391ddfd0804fcd8f043
+	h=from:content-type:message-id:mime-version:subject:date:references
+	:to:in-reply-to;
+	bh=9QhNtXjaChyEWz2h4frBGAVVsUgTrw1HAYk0aynQzv4=;
+	b=H5EGHEqaVRxb/wvSEW1H5TS9znDd+Z/um1HlxY9WefXw5mdnZyYqPr1uBssDeNJ0lo
+	6cOyU8CFwjgKHONzL7Zf0xBqL5iLwST58LNVOJz7xj0Vii6PkyznF12WARH8X+Q2NmkL
+	EoOz5NIkd+ivDxm5EyTozWB35ePuoi0uSIxEXFPBs6jH7Me+h3IaISgE4AFuqTctJ6M4
+	3qcRbq0k9EU7iasfp8YJxQ/fQUhmIppBmH9APmiiLfEyGV8F4ckaSmS/65qt7iCWp61B
+	gBo5pecl8LFnkRGqykkpnqT5v0OY8scmVQnXxV+ag8R7aBpRLcH1wafKmVJJQsfYbr0y
+	tBCQ==
+X-Received: by 10.140.40.163 with SMTP id x32mr36509850qgx.20.1403916668569;
+	Fri, 27 Jun 2014 17:51:08 -0700 (PDT)
+Received: from [10.0.0.7] (c-76-119-159-108.hsd1.nh.comcast.net.
+	[76.119.159.108]) by mx.google.com with ESMTPSA id
+	q12sm19028534qad.40.2014.06.27.17.51.07 for <grub-devel@gnu.org>
+	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
+	Fri, 27 Jun 2014 17:51:07 -0700 (PDT)
+From: SevenBits <sevenbitstech@gmail.com>
+Content-Type: multipart/signed;
+	boundary="Apple-Mail=_41D433F3-ED91-40FD-92E7-42D1D27870CB";
+	protocol="application/pgp-signature"; micalg=pgp-sha512
+Message-Id: <97B7F0D0-CD04-47EA-915A-8C8D03272CFD@gmail.com>
+Mime-Version: 1.0 (Mac OS X Mail 7.3 \(1878.2\))
+Subject: Re: GRUB 2 design document
+Date: Fri, 27 Jun 2014 20:51:05 -0400
+References: <CAL6_ogBF8tmbGzchH_vKw-Tpt2mO0jnKqu3NfgTz_dpBzJZ-9A@mail.gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+In-Reply-To: <CAL6_ogBF8tmbGzchH_vKw-Tpt2mO0jnKqu3NfgTz_dpBzJZ-9A@mail.gmail.com>
+X-Mailer: Apple Mail (2.1878.2)
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2607:f8b0:4002:c01::232
+X-Received-From: 2607:f8b0:400d:c04::22d
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -48,19 +58,48 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 27 Jun 2014 22:36:33 -0000
+X-List-Received-Date: Sat, 28 Jun 2014 00:51:21 -0000
 
---047d7b5d8391ddfd0804fcd8f043
-Content-Type: text/plain; charset=UTF-8
 
-hello, I'm new to GRUB 2. Since this is re-design totally from scratch, I
-wonder where can I find design/architecture document for me to understand
-the whole context. Thanks. Wenwei
+--Apple-Mail=_41D433F3-ED91-40FD-92E7-42D1D27870CB
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain;
+	charset=windows-1252
 
---047d7b5d8391ddfd0804fcd8f043
-Content-Type: text/html; charset=UTF-8
+On Jun 27, 2014, at 6:36 PM, Wenwei Weng <weweng@gmail.com> wrote:
 
-<div dir="ltr">hello, I&#39;m new to GRUB 2. Since this is re-design totally from scratch, I wonder where can I find design/architecture document for me to understand the whole context. Thanks. Wenwei</div>
+> hello, I'm new to GRUB 2. Since this is re-design totally from =
+scratch, I wonder where can I find design/architecture document for me =
+to understand the whole context. Thanks. Wenwei
 
---047d7b5d8391ddfd0804fcd8f043--
+I don=92t know if there is one, unfortunately. What do you want to know?
+
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+
+
+--Apple-Mail=_41D433F3-ED91-40FD-92E7-42D1D27870CB
+Content-Transfer-Encoding: 7bit
+Content-Disposition: attachment;
+	filename=signature.asc
+Content-Type: application/pgp-signature;
+	name=signature.asc
+Content-Description: Message signed with OpenPGP using GPGMail
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG/MacGPG2 v2.0.20 (Darwin)
+Comment: GPGTools - http://gpgtools.org
+
+iQEcBAEBCgAGBQJTrhF6AAoJEFbRvtGxmFPE73YH/R2aCkqWnYN2tGYitim+XG3c
+YWHAKX9fGYRWtC8xpQzmZ7fOTkNh9ZyC6+6NszqA8a1H2hRXHTKsqpm1s10WwP9t
+x82+TCAKAWBDJ9g8qi9BP3BPCar0pvxTVCrHx227Zoa+DS6Z6ASOMtnGjLYMPU8s
+IcBd/d3t8FhBtd4hfrFocvw//lDlSR/lXuKmnpycSvXqOnbbd/MZi4q6FhfLyrJg
+eqx5yS9n/Ng4iYpQ7zD9ipE+EI1bOyvsOt29hYkGBDpdIXPC02ZK0SODDqx2TrJE
+lN2dcMgaqCBC/RjPfFD/+uSj9qFaULbFcKErK5+OxbdlxqAGjESs3PisdQpW74Y=
+=3oLo
+-----END PGP SIGNATURE-----
+
+--Apple-Mail=_41D433F3-ED91-40FD-92E7-42D1D27870CB--
 
