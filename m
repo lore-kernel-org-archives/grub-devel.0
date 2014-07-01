@@ -1,51 +1,47 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1X20lN-0006Ic-FO
-	for mharc-grub-devel@gnu.org; Tue, 01 Jul 2014 12:18:33 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:41156)
+	id 1X21PU-0001XG-54
+	for mharc-grub-devel@gnu.org; Tue, 01 Jul 2014 13:00:00 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:53359)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1X20lF-0006HP-Mr
-	for grub-devel@gnu.org; Tue, 01 Jul 2014 12:18:31 -0400
+	(envelope-from <john.haxby@oracle.com>) id 1X21PJ-0001VB-HJ
+	for grub-devel@gnu.org; Tue, 01 Jul 2014 12:59:58 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1X20l9-0003Gz-Ve
-	for grub-devel@gnu.org; Tue, 01 Jul 2014 12:18:25 -0400
-Received: from mail-lb0-x22e.google.com ([2a00:1450:4010:c04::22e]:49512)
+	(envelope-from <john.haxby@oracle.com>) id 1X21PA-0007VL-Qk
+	for grub-devel@gnu.org; Tue, 01 Jul 2014 12:59:49 -0400
+Received: from userp1040.oracle.com ([156.151.31.81]:17137)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1X20l9-0003GA-Nb
-	for grub-devel@gnu.org; Tue, 01 Jul 2014 12:18:19 -0400
-Received: by mail-lb0-f174.google.com with SMTP id u10so7162483lbd.33
-	for <grub-devel@gnu.org>; Tue, 01 Jul 2014 09:18:17 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=date:from:to:cc:subject:message-id:in-reply-to:references
-	:mime-version:content-type:content-transfer-encoding;
-	bh=CyJfln8KCfPmZyXaf5JNw6fg9iDihkFGWrf96UbBsSs=;
-	b=fS/f38Hs8stoPwWiLFsSfJdxeauJ1c+Ab5vyC+vf/DEVTGar7mitMWi0UY0FFSQoQE
-	dC8pKI+IqeK5IYoK7YhQaivD9bR6sC3ckdZo0zxTmendvjBp5mUPSmswKA5z8z2DEvqx
-	F7kGTMW+W2f1Q2i+0xg94f/qDM1j2n3I/ZGaWXrsdE49ir2QPLbaod1MlPCmAC8Rs2Jf
-	pYYNDKk9Pv401J1g3yj7PepCENMrszIYVG8KjWjvSAMmVOSQIrOLY5ImKTusdmxbTJHH
-	dxOR8LmRf3cNG36YsTxwNGSXtXLivAG7rGFqugVqqA+LHn/I3jcXHJw1aWk8/zn4dNpQ
-	y69A==
-X-Received: by 10.112.180.225 with SMTP id dr1mr7646159lbc.51.1404231497627;
-	Tue, 01 Jul 2014 09:18:17 -0700 (PDT)
-Received: from opensuse.site (ppp94-29-76-101.pppoe.spdop.ru. [94.29.76.101])
-	by mx.google.com with ESMTPSA id
-	e8sm16773069lbo.10.2014.07.01.09.18.16 for <multiple recipients>
-	(version=SSLv3 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Tue, 01 Jul 2014 09:18:16 -0700 (PDT)
-Date: Tue, 1 Jul 2014 20:18:14 +0400
-From: Andrey Borzenkov <arvidjaar@gmail.com>
+	(envelope-from <john.haxby@oracle.com>) id 1X21PA-0007VF-Ji
+	for grub-devel@gnu.org; Tue, 01 Jul 2014 12:59:40 -0400
+Received: from acsinet22.oracle.com (acsinet22.oracle.com [141.146.126.238])
+	by userp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
+	ESMTP id s61Gxb8G013492
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK)
+	for <grub-devel@gnu.org>; Tue, 1 Jul 2014 16:59:39 GMT
+Received: from aserz7022.oracle.com (aserz7022.oracle.com [141.146.126.231])
+	by acsinet22.oracle.com (8.14.4+Sun/8.14.4) with ESMTP id
+	s61Gxbn5006094
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=NO)
+	for <grub-devel@gnu.org>; Tue, 1 Jul 2014 16:59:37 GMT
+Received: from abhmp0008.oracle.com (abhmp0008.oracle.com [141.146.116.14])
+	by aserz7022.oracle.com (8.14.4+Sun/8.14.4) with ESMTP id
+	s61GxbpL006087 for <grub-devel@gnu.org>; Tue, 1 Jul 2014 16:59:37 GMT
+Received: from sheep.uk.oracle.com (/10.167.241.51)
+	by default (Oracle Beehive Gateway v4.0)
+	with ESMTP ; Tue, 01 Jul 2014 09:59:37 -0700
+Message-ID: <53B2E8F7.2000405@oracle.com>
+Date: Tue, 01 Jul 2014 17:59:35 +0100
+From: John Haxby <john.haxby@oracle.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:24.0) Gecko/20100101 Thunderbird/24.6.0
+MIME-Version: 1.0
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: Loading a 32 bit kernel from 64 bit grub-xen
-Message-ID: <20140701201814.6234200d@opensuse.site>
-In-Reply-To: <53B2DC70.1040109@ubuntu.com>
-References: <53B2DC70.1040109@ubuntu.com>
-X-Mailer: Claws Mail 3.9.2 (GTK+ 2.24.22; x86_64-suse-linux-gnu)
-Mime-Version: 1.0
-Content-Type: text/plain; charset=KOI8-R
-Content-Transfer-Encoding: base64
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:4010:c04::22e
-Cc: psusi@ubuntu.com
+Subject: Odd problem with submenus
+X-Enigmail-Version: 1.6
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+X-Source-IP: acsinet22.oracle.com [141.146.126.238]
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
+X-Received-From: 156.151.31.81
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -58,24 +54,52 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 01 Jul 2014 16:18:31 -0000
+X-List-Received-Date: Tue, 01 Jul 2014 16:59:58 -0000
 
-LS0tLS1CRUdJTiBQR1AgU0lHTkVEIE1FU1NBR0UtLS0tLQ0KSGFzaDogU0hBMQ0KDQr3IFR1ZSwg
-MDEgSnVsIDIwMTQgMTI6MDY6MDggLTA0MDANClBoaWxsaXAgU3VzaSA8cHN1c2lAdWJ1bnR1LmNv
-bT4g0MnbxdQ6DQoNCj4gLS0tLS1CRUdJTiBQR1AgU0lHTkVEIE1FU1NBR0UtLS0tLQ0KPiBIYXNo
-OiBTSEExDQo+IA0KPiBJIGhhdmUgYmVlbiB0cnlpbmcgdG8gZml4IGdydWIgdG8gbG9hZCBhIDMy
-IGJpdCBrZXJuZWwgZnJvbSB0aGUgNjQgYml0DQo+IHhlbiBidWlsZC4gIEFmdGVyIGZpeGluZyB1
-cCBvbmUgb3IgdHdvIG1pbm9yIGlzc3VlcyB3aXRoIHRoZSBlbGYNCj4gbG9hZGVyLCBJIGJlbGll
-dmUgSSBub3cgaGF2ZSBpdCB0byB0aGUgcG9pbnQgd2hlcmUgaXQganVtcHMgY29ycmVjdGx5DQo+
-IHRvIHRoZSAzMiBiaXQga2VybmVsIGFuZCBpdCBjcmFzaGVzIHRoZXJlLCBzaW5jZSBpdCBpcyAz
-MiBiaXQgY29kZQ0KPiBzdGlsbCBleGVjdXRpbmcgb24gYSBjcHUgaW4gNjQgYml0IG1vZGUuICBU
-aGUgcXVlc3Rpb24gaXMgaG93IHRvDQo+IHJldHVybiB0aGUgY3B1IHRvIDMyIGJpdCBtb2RlICp1
-bmRlciB4ZW4qPw0KPiANCg0KSUlSQyBpdCB3YXMgYWxyZWFkeSBkaXNjdXNzZWQgbm90IGxvbmcg
-YWdvIGFuZCBpdCBzZWVtcyB0byBiZSBYZW4NCmxpbWl0YXRpb24uIFlvdSBwcm9iYWJseSBuZWVk
-IHRvIGFzayBvbiB4ZW4tZGV2ZWwgdG8gYmUgc3VyZS4NCg0KSXMgaXQgbm90IG1vcmUgc2ltcGxl
-IHRvIHVzZSAzMiBiaXQgZ3J1YiB3aXRoIDMyIGJpdCBrZXJuZWwgdG8gc3RhcnQNCndpdGg/IA0K
-LS0tLS1CRUdJTiBQR1AgU0lHTkFUVVJFLS0tLS0NClZlcnNpb246IEdudVBHIHYyLjAuMjIgKEdO
-VS9MaW51eCkNCg0KaUVZRUFSRUNBQVlGQWxPeTMwWUFDZ2tRUjZMTXV0cGQ5NHhtMkFDZlVsMUJD
-RktnRHpMMytFM2QyMmltSXJwcw0KQlk4QW4yNkltUGFrZ0dQQmpRK1M1Y1pTUzhJMTl6dTUNCj10
-RWhPDQotLS0tLUVORCBQR1AgU0lHTkFUVVJFLS0tLS0NCg==
+Hello,
+
+I have a warning generated by grub2-mkconfig that shows up on various
+systems that I'm not sure what to do about.  Well, I know I can ignore
+it, but I'm not sure what do do about not getting the warning in the
+first place.
+
+On this machine here, I have
+
+menuentry 'Fedora, with Linux 3.14.9-200.fc20.x86_64' --class ...
+
+and grub2-set-default 'Fedora, with ...' is OK, but then
+
+and I also have GRUB_DISABLE_SUBMENU=true i /etc/default/grub, so
+
+$ grub2-mkconfig -o /boot/grub2/grub.cfg
+...
+Warning: Please don't use old title `Fedora, with Linux
+3.14.9-200.fc20.x86_64' for GRUB_DEFAULT, use `Advanced options for
+Fedora>Fedora, with Linux 3.14.9-200.fc20.x86_64' (for versions before
+2.00) or
+`gnulinux-advanced-d87b5f54-5bfb-45bd-b300-f4b1db6d5dfb>gnulinux-3.14.9-200.fc20.x86_64-advanced-d87b5f54-5bfb-45bd-b300-f4b1db6d5dfb'
+(for 2.00 or later)
+
+Exhorting me to use a submenu default when there are no submenus is
+clearly wrong, so in /etc/grub.d/10_linux (and the other
+platform-specific files) there's:
+
+>       if [ x"$title" = x"$GRUB_ACTUAL_DEFAULT" ] || [ x"Previous Linux versions>$title" = x"$GRUB_ACTUAL_DEFAULT" ]; then
+>           replacement_title="$(echo "Advanced options for ${OS}" | sed 's,>,>>,g')>$(echo "$title" | sed 's,>,>>,g')"
+>           quoted="$(echo "$GRUB_ACTUAL_DEFAULT" | grub_quote)"
+>           title_correction_code="${title_correction_code}if [ \"x\$default\" = '$quoted' ]; then default='$(echo "$replacement_title" | grub_quote)'; fi;"
+>           grub_warn "$(gettext_printf "Please don't use old title \`%s' for GRUB_DEFAULT, use \`%s' (for versions before 2.00) or \`%s' (for 2.00 or later)" "$GRUB_ACTUAL_DEFAULT" "$replacement_title" "gnulinux-advanced-$boot_device_id>gnulinux-$version-$type-$boot_device_id")"
+>       fi
+
+It's easy enough to add a test for GRUB_DISABLE_SUBMENU here but I'm at
+a loss to know why this clause is needed at all.  I know it means that
+if I have submenus enabled then I can just set the default to be the
+title of a submenu and not worry about the "Advanced options ..." bit,
+but it looks to me as though it was just a transition thing which is
+really no longer needed.
+
+Is this really no longer needed or am I missing something?  I'm happy to
+submit a patch either way.
+
+jch
 
