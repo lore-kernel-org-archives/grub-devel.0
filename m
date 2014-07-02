@@ -1,46 +1,57 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1X2Gp3-0003vO-B3
-	for mharc-grub-devel@gnu.org; Wed, 02 Jul 2014 05:27:25 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:49450)
+	id 1X2H89-0006NK-F6
+	for mharc-grub-devel@gnu.org; Wed, 02 Jul 2014 05:47:09 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:54250)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <Ian.Campbell@citrix.com>) id 1X2Gov-0003i2-I8
-	for grub-devel@gnu.org; Wed, 02 Jul 2014 05:27:23 -0400
+	(envelope-from <zaphod@berentweb.com>) id 1X2H81-0006Bv-Nd
+	for grub-devel@gnu.org; Wed, 02 Jul 2014 05:47:07 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <Ian.Campbell@citrix.com>) id 1X2Gop-0005lq-I7
-	for grub-devel@gnu.org; Wed, 02 Jul 2014 05:27:17 -0400
-Received: from smtp.citrix.com ([66.165.176.89]:40400)
+	(envelope-from <zaphod@berentweb.com>) id 1X2H7t-0003EF-HZ
+	for grub-devel@gnu.org; Wed, 02 Jul 2014 05:47:01 -0400
+Received: from mail-we0-x22a.google.com ([2a00:1450:400c:c03::22a]:46627)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <Ian.Campbell@citrix.com>) id 1X2Gop-0005lm-74
-	for grub-devel@gnu.org; Wed, 02 Jul 2014 05:27:11 -0400
-X-IronPort-AV: E=Sophos;i="5.01,587,1400025600"; d="scan'208";a="149193325"
-Received: from accessns.citrite.net (HELO FTLPEX01CL01.citrite.net)
-	([10.9.154.239])
-	by FTLPIPO01.CITRIX.COM with ESMTP; 02 Jul 2014 09:27:10 +0000
-Received: from kazak.uk.xensource.com (10.80.2.80) by FTLPEX01CL01.citrite.net
-	(10.13.107.78) with Microsoft SMTP Server id 14.3.181.6;
-	Wed, 2 Jul 2014 05:27:10 -0400
-Message-ID: <1404293228.18330.4.camel@kazak.uk.xensource.com>
-Subject: Re: [Xen-devel] Loading a 32 bit kernel from 64 bit grub-xen
-From: Ian Campbell <Ian.Campbell@citrix.com>
-To: Jan Beulich <JBeulich@suse.com>
-Date: Wed, 2 Jul 2014 10:27:08 +0100
-In-Reply-To: <53B3E079020000780001F56C@mail.emea.novell.com>
-References: <53B2DC70.1040109@ubuntu.com>
-	<20140701201814.6234200d@opensuse.site> <53B2FDAE.7030506@ubuntu.com>
-	<53B3E079020000780001F56C@mail.emea.novell.com>
-Organization: Citrix Systems, Inc.
-Content-Type: text/plain; charset="UTF-8"
-X-Mailer: Evolution 3.12.2-1 
+	(envelope-from <zaphod@berentweb.com>) id 1X2H7t-0003CW-9s
+	for grub-devel@gnu.org; Wed, 02 Jul 2014 05:46:53 -0400
+Received: by mail-we0-f170.google.com with SMTP id w61so10923203wes.29
+	for <grub-devel@gnu.org>; Wed, 02 Jul 2014 02:46:52 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=berentweb.com; s=google;
+	h=date:from:to:subject:message-id:mime-version:content-type
+	:content-transfer-encoding;
+	bh=25Lb1drK4dh/3gUM/Y3vKSSV5gO5a1pQwVUvrzPq+iY=;
+	b=UjIxepvWllrPfRZqV5s+tgDdPGw7Zuk7ByGGL9JI1gJ8L9gEk0uFfIW5ZWLqxHbqp+
+	gS3fS0RlK5mNGZba5qEzL6d1Y35ZKQsNbGucPFCWpZ/U9oPd12KnnJSd38297dsqLzvU
+	kBOOLKa/JKYJM3+wHElp3VRV6CGQgrUFC4rVU=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20130820;
+	h=x-gm-message-state:date:from:to:subject:message-id:mime-version
+	:content-type:content-transfer-encoding;
+	bh=25Lb1drK4dh/3gUM/Y3vKSSV5gO5a1pQwVUvrzPq+iY=;
+	b=AtU02+xlPz8TREERF3ghs6uMSLJZvSUMvmIDaJ4whuz3LJgvsEnuTL9vOGyyNqYqTk
+	/wj8szzC1f5HwY0iZA2/weY7uuFvbTKr/pXJSs+VacrhHClg4940k7W4ekiW69i9adGg
+	BRyrp5HwXN6/bceD8vr6SZZsacKwkmgvDoJPXw9otttVWuJEY/dpinX7abMZqvEeoww2
+	QOtdenbd4gJbRpTs69+PHlP8l06/VdxJjxuTduW+SlrOirFxZuXX9Ou4tlHGRcb2X+C5
+	iXFC1rNINuh7oaClGcyU1a5f5BK4Z80kz9UsGz8haPTUTYOT088VkLN92BJPWwhJqAPu
+	lysQ==
+X-Gm-Message-State: ALoCoQkPMhMezF/hJ5V/SdlLASdpczRn1GcKJOR0yf8YavpW3qPAZ8AfDC3JoK8nR33nvlDQ64SH
+X-Received: by 10.194.185.238 with SMTP id ff14mr35662054wjc.9.1404294412219; 
+	Wed, 02 Jul 2014 02:46:52 -0700 (PDT)
+Received: from rsbsd.rsb ([83.66.211.146])
+	by mx.google.com with ESMTPSA id o9sm6630812wib.22.2014.07.02.02.46.50
+	for <grub-devel@gnu.org>
+	(version=TLSv1.2 cipher=RC4-SHA bits=128/128);
+	Wed, 02 Jul 2014 02:46:51 -0700 (PDT)
+Date: Wed, 2 Jul 2014 12:46:50 +0300
+From: Beeblebrox <zaphod@berentweb.com>
+To: grub-devel@gnu.org
+Subject: Chainloadig from grub2 to isolinux
+Message-ID: <20140702124650.683dd1a1@rsbsd.rsb>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Originating-IP: [10.80.2.80]
-X-DLP: MIA2
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 66.165.176.89
-Cc: Phillip Susi <psusi@ubuntu.com>, Andrey Borzenkov <arvidjaar@gmail.com>,
-	Daniel Kiper <daniel.kiper@oracle.com>, xen-devel@lists.xen.org,
-	The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2a00:1450:400c:c03::22a
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -53,57 +64,19 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 02 Jul 2014 09:27:23 -0000
+X-List-Received-Date: Wed, 02 Jul 2014 09:47:07 -0000
 
-On Wed, 2014-07-02 at 09:35 +0100, Jan Beulich wrote:
-> >>> On 01.07.14 at 20:27, <psusi@ubuntu.com> wrote:
-> > -----BEGIN PGP SIGNED MESSAGE-----
-> > Hash: SHA1
-> > 
-> > On 7/1/2014 12:18 PM, Andrey Borzenkov wrote:
-> >> В Tue, 01 Jul 2014 12:06:08 -0400 Phillip Susi <psusi@ubuntu.com>
-> >> пишет:
-> >> 
-> >>> -----BEGIN PGP SIGNED MESSAGE----- Hash: SHA1
-> >> 
-> >>> I have been trying to fix grub to load a 32 bit kernel from the
-> >>> 64 bit xen build.  After fixing up one or two minor issues with
-> >>> the elf loader, I believe I now have it to the point where it
-> >>> jumps correctly to the 32 bit kernel and it crashes there, since
-> >>> it is 32 bit code still executing on a cpu in 64 bit mode.  The
-> >>> question is how to return the cpu to 32 bit mode *under xen*?
-> >> 
-> >> 
-> >> IIRC it was already discussed not long ago and it seems to be Xen 
-> >> limitation. You probably need to ask on xen-devel to be sure.
-> >> 
-> >> Is it not more simple to use 32 bit grub with 32 bit kernel to
-> >> start with?
-> > 
-> > The problem with that is that you have to know in advance which kernel
-> > you are going to boot.  That makes configuring virtual hosts harder;
-> > they just want one grub image they can use to chainload whatever the
-> > guest wants to install in their domain.
-> > 
-> > Also there must be a way to do this otherwise a 64 bit kernel running
-> > under xen wouldn't be able to execute a 32 bit binary.  I suppose I'll
-> > Cc xen-devel.
-> 
-> Perhaps there's some confusion about what "kernel" here means:
-> The thing that's the kernel from GrUB's perspective is the hypervisor,
-> i.e. xen.gz or xen.efi. While the former expects to be entered in 32-bit
-> mode, on the Xen side we all agree that this isn't the way things
-> should work under UEFI; Daniel already proposed how to handle this
-> case (Xen should be entered in 64-bit mode, with ExitBootServices()
-> not having got called yet).
-> 
-> The thing that you'd traditionally call kernel (e.g. Linux) can be 32-
-> or 64-bit irrespective of GrUB's bitness: Xen knows how to load either
-> (both for Dom0 and, likely irrelevant here, DomU).
+Is there a method to chainload from grub2 -> grub_older
+and grub2 -> isolinux?
 
-Actually, I read Philips message as refering to launching a domU kernel
-from a PV grub-xen, not a dom0 thing.
+Most live-cd's use an isolinux configuration with many menu items
+embedded in the isolinux layer.
 
-Ian
+Instead of spending time trying to guess at these, a chainload boot
+would be most helpful.
 
+Thanks and Regards.
+
+--=20
+FreeBSD_amd64_11-Current_RadeonKMS
 
