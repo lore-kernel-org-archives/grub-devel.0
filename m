@@ -1,34 +1,65 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1X2DIu-0001dV-O7
-	for mharc-grub-devel@gnu.org; Wed, 02 Jul 2014 01:42:00 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:58745)
+	id 1X2DzT-0008Oa-Da
+	for mharc-grub-devel@gnu.org; Wed, 02 Jul 2014 02:25:59 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:36719)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jjin_750629@hotmail.com>) id 1X2DIl-0001dL-TC
-	for grub-devel@gnu.org; Wed, 02 Jul 2014 01:41:59 -0400
+	(envelope-from <zaphod@berentweb.com>) id 1X2DzM-0008OK-PV
+	for grub-devel@gnu.org; Wed, 02 Jul 2014 02:25:58 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jjin_750629@hotmail.com>) id 1X2DIe-0006rZ-Dg
-	for grub-devel@gnu.org; Wed, 02 Jul 2014 01:41:51 -0400
-Received: from blu004-omc3s23.hotmail.com ([65.55.116.98]:54474)
+	(envelope-from <zaphod@berentweb.com>) id 1X2DzG-0002Pl-Qy
+	for grub-devel@gnu.org; Wed, 02 Jul 2014 02:25:52 -0400
+Received: from mail-wg0-x22e.google.com ([2a00:1450:400c:c00::22e]:51294)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jjin_750629@hotmail.com>) id 1X2DIe-0006rQ-9S
-	for grub-devel@gnu.org; Wed, 02 Jul 2014 01:41:44 -0400
-Received: from BLU180-W26 ([65.55.116.72]) by BLU004-OMC3S23.hotmail.com with
-	Microsoft SMTPSVC(7.5.7601.22712); Tue, 1 Jul 2014 22:41:43 -0700
-X-TMN: [ho/k22V+Wa7rcI3yIz+pEyoa75NHDTm0]
-X-Originating-Email: [jjin_750629@hotmail.com]
-Message-ID: <BLU180-W261B0E85996F6A009A607398060@phx.gbl>
-Content-Type: multipart/alternative;
-	boundary="_06fce013-1814-45b2-894e-95d951f4fa94_"
-From: JinJing <jjin_750629@hotmail.com>
-To: "grub-devel@gnu.org" <grub-devel@gnu.org>
-Subject: touch support in Grub2
-Date: Wed, 2 Jul 2014 05:41:43 +0000
-Importance: Normal
+	(envelope-from <zaphod@berentweb.com>) id 1X2DzG-0002PQ-J4
+	for grub-devel@gnu.org; Wed, 02 Jul 2014 02:25:46 -0400
+Received: by mail-wg0-f46.google.com with SMTP id y10so10662537wgg.17
+	for <grub-devel@gnu.org>; Tue, 01 Jul 2014 23:25:45 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=berentweb.com; s=google;
+	h=date:from:cc:subject:message-id:in-reply-to:references:mime-version
+	:content-type:content-transfer-encoding;
+	bh=37oSwg4vtOrP1CpW9iWKRszGY7JIA22rnConwIM0vQw=;
+	b=Nejq6xcy4vPobjHCr1ks3qN5KA1ooeKjj/EHOkLwt8Wt+5Ar4SXcGNPdu//P9b3Cz8
+	gtB9FX/8J6hDYW/k0sFgj3zyQL9Jq6mXP/Po5i15O+mQb6AZNlvAZGgKS7NEeBbQxsFN
+	tH92lMGKKHI3wDKC9BKvpHyaBMb5qnNch7eyg=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20130820;
+	h=x-gm-message-state:date:from:cc:subject:message-id:in-reply-to
+	:references:mime-version:content-type:content-transfer-encoding;
+	bh=37oSwg4vtOrP1CpW9iWKRszGY7JIA22rnConwIM0vQw=;
+	b=S5keLXBmXZxcfeur4QpRh5b2rKZZq34gmz1CgsD0OYN1Wbc9zhRgwjXsp5MgVFPSCi
+	iOJFgCcBAMWx4XQ3ux3DklZiE8BOOS1Y2zGUM2jx+wbdMAGB2yGNRqObgsMLNTqFbNJ5
+	DdC5j1mJ0Et+tKUqzCs7MZJuZOzrds4+DvhLgAhhfjJ1n1jVlsJ6gcHsgJNXYQeEyt0U
+	wMQmUtfCKZ54SQF+74e9dsoHkBvN9SPzIOp5g9onZpDJbme2mlbFCmSsZMvLtEZmLMTq
+	N4bnxX6Hu3PqBfxtCVzwYJAmBmCg2Ntg0Ajb0E+YXq8wF4kMu4xChlRtD0QLWyMPuQPZ
+	58uw==
+X-Gm-Message-State: ALoCoQlIlDyW8yx4EikvCO0uByXWZdhnE2UpPG+rZ6Co/bQFxynaZUfVyKiFR5KbxfSlm6o/m93U
+X-Received: by 10.180.92.138 with SMTP id cm10mr2262798wib.36.1404282345359;
+	Tue, 01 Jul 2014 23:25:45 -0700 (PDT)
+Received: from rsbsd.rsb ([83.66.210.81]) by mx.google.com with ESMTPSA id
+	bx2sm52897360wjb.47.2014.07.01.23.25.20 for <grub-devel@gnu.org>
+	(version=TLSv1.2 cipher=RC4-SHA bits=128/128);
+	Tue, 01 Jul 2014 23:25:44 -0700 (PDT)
+Date: Wed, 2 Jul 2014 09:24:15 +0300
+From: Beeblebrox <zaphod@berentweb.com>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: PXE-Grub has no menu - File not found
+Message-ID: <20140702092415.0887d2ca@rsbsd.rsb>
+In-Reply-To: <20140627200826.6b9ab414@opensuse.site>
+References: <CAPSTsksdDeQd9MCvZkorguiZifdy0CL3Bnisp=rxN87uO=Fp8g@mail.gmail.com>
+	<20140608092200.55f3c290@opensuse.site>
+	<CAPSTsksFgcqFepLAzw0HRd2GYHcZK9Jcf8w80Woh64d26dQpVQ@mail.gmail.com>
+	<20140623223943.15d2a963@rsbsd.rsb>
+	<20140624181900.10517d67@rsbsd.rsb>
+	<20140626195851.70df3c79@opensuse.site>
+	<20140627092605.38ea0961@rsbsd.rsb>
+	<20140627200826.6b9ab414@opensuse.site>
 MIME-Version: 1.0
-X-OriginalArrivalTime: 02 Jul 2014 05:41:43.0696 (UTC)
-	FILETIME=[4E48F900:01CF95B8]
-X-detected-operating-system: by eggs.gnu.org: Windows 7 or 8 [fuzzy]
-X-Received-From: 65.55.116.98
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2a00:1450:400c:c00::22e
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -41,32 +72,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 02 Jul 2014 05:41:59 -0000
+X-List-Received-Date: Wed, 02 Jul 2014 06:25:58 -0000
 
---_06fce013-1814-45b2-894e-95d951f4fa94_
-Content-Type: text/plain; charset="gb2312"
-Content-Transfer-Encoding: base64
+I solved the problems and I just wanted to update the thread on how it
+was done.
 
-SGksIG15IGRlYXIgZnJpZW5kcw0KDQpJIGFtIHdvbmRlcmluZyB3aGV0aGVyIGl0J3MgcG9zc2li
-bGUgdG8gYWRkIHRvdWNoIHN1cHBvcnQgaW5zaWRlIEdydWIgMiB0byBsZXQgDQpjdXN0b21lciBz
-ZWxlY3QgT1MgdmlhIHRvdWNoIHNjcmVlbj8gSW4gY3VycmVudCB2ZXJzaW9uLCB3aGljaCBwYXJ0
-IG9mIEdydWIgc291cmNlIGNvZGUgaGFuZGxlDQp0aGUga2V5Ym9hcmQgZXZlbnQ/IEkgY2FuJ3Qg
-ZmluZCBpdCBpbiB0aGUgZ2Z4bWVudSBkaXJlY3RvcnkuDQoNClRoYW5rcw0KIAkJIAkgICAJCSAg
+1. With my folder dhcp/tftp structure, the way to issue the mknetdir is
+by including the "sub-directory" flag. This works:
+cd /jail_or_vm/root/folder && grub-mknetdir --net-directory=3D./boot
+--subdir=3Dgrub
 
---_06fce013-1814-45b2-894e-95d951f4fa94_
-Content-Type: text/html; charset="gb2312"
-Content-Transfer-Encoding: base64
+2.  For direct-booting FreeBSD from Grub (without BTX chainload), the
+FreeBSD kernel must be build with BOOTP options. This is because BTX
+apparently natively includes this code while Grub does not. Rebuild
+kernel after enabling:
 
-PGh0bWw+DQo8aGVhZD4NCjxzdHlsZT48IS0tDQouaG1tZXNzYWdlIFANCnsNCm1hcmdpbjowcHg7
-DQpwYWRkaW5nOjBweA0KfQ0KYm9keS5obW1lc3NhZ2UNCnsNCmZvbnQtc2l6ZTogMTJwdDsNCmZv
-bnQtZmFtaWx5Os6iyO3RxbraDQp9DQotLT48L3N0eWxlPjwvaGVhZD4NCjxib2R5IGNsYXNzPSdo
-bW1lc3NhZ2UnPjxkaXYgZGlyPSdsdHInPkhpLCBteSBkZWFyIGZyaWVuZHM8YnI+PGJyPkkgYW0g
-d29uZGVyaW5nIHdoZXRoZXIgaXQncyBwb3NzaWJsZSB0byBhZGQgdG91Y2ggc3VwcG9ydCBpbnNp
-ZGUgR3J1YiAyIHRvIGxldCA8YnI+Y3VzdG9tZXIgc2VsZWN0IE9TIHZpYSB0b3VjaCBzY3JlZW4/
-IEluIGN1cnJlbnQgdmVyc2lvbiwgd2hpY2ggcGFydCBvZiBHcnViIHNvdXJjZSBjb2RlIGhhbmRs
-ZTxicj50aGUga2V5Ym9hcmQgZXZlbnQ/IEkgY2FuJ3QgZmluZCBpdCBpbiB0aGUgZ2Z4bWVudSBk
-aXJlY3RvcnkuPGJyPjxicj5UaGFua3M8YnI+IAkJIAkgICAJCSAgPC9kaXY+PC9ib2R5Pg0KPC9o
-dG1sPg==
+options	BOOTP		# Needed for non-btx PXE
+options	BOOTP_NFSROOT	# Needed for non-btx PXE
 
---_06fce013-1814-45b2-894e-95d951f4fa94_--
+Regards.
 
