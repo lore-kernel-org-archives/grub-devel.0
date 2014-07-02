@@ -1,65 +1,37 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1X2DzT-0008Oa-Da
-	for mharc-grub-devel@gnu.org; Wed, 02 Jul 2014 02:25:59 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:36719)
+	id 1X2G1N-0005TH-UB
+	for mharc-grub-devel@gnu.org; Wed, 02 Jul 2014 04:36:05 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:36814)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <zaphod@berentweb.com>) id 1X2DzM-0008OK-PV
-	for grub-devel@gnu.org; Wed, 02 Jul 2014 02:25:58 -0400
+	(envelope-from <JBeulich@suse.com>) id 1X2G1D-0005ME-FZ
+	for grub-devel@gnu.org; Wed, 02 Jul 2014 04:36:01 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <zaphod@berentweb.com>) id 1X2DzG-0002Pl-Qy
-	for grub-devel@gnu.org; Wed, 02 Jul 2014 02:25:52 -0400
-Received: from mail-wg0-x22e.google.com ([2a00:1450:400c:c00::22e]:51294)
+	(envelope-from <JBeulich@suse.com>) id 1X2G17-0004tA-Mt
+	for grub-devel@gnu.org; Wed, 02 Jul 2014 04:35:55 -0400
+Received: from mail.emea.novell.com ([130.57.118.101]:38139)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <zaphod@berentweb.com>) id 1X2DzG-0002PQ-J4
-	for grub-devel@gnu.org; Wed, 02 Jul 2014 02:25:46 -0400
-Received: by mail-wg0-f46.google.com with SMTP id y10so10662537wgg.17
-	for <grub-devel@gnu.org>; Tue, 01 Jul 2014 23:25:45 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=berentweb.com; s=google;
-	h=date:from:cc:subject:message-id:in-reply-to:references:mime-version
-	:content-type:content-transfer-encoding;
-	bh=37oSwg4vtOrP1CpW9iWKRszGY7JIA22rnConwIM0vQw=;
-	b=Nejq6xcy4vPobjHCr1ks3qN5KA1ooeKjj/EHOkLwt8Wt+5Ar4SXcGNPdu//P9b3Cz8
-	gtB9FX/8J6hDYW/k0sFgj3zyQL9Jq6mXP/Po5i15O+mQb6AZNlvAZGgKS7NEeBbQxsFN
-	tH92lMGKKHI3wDKC9BKvpHyaBMb5qnNch7eyg=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20130820;
-	h=x-gm-message-state:date:from:cc:subject:message-id:in-reply-to
-	:references:mime-version:content-type:content-transfer-encoding;
-	bh=37oSwg4vtOrP1CpW9iWKRszGY7JIA22rnConwIM0vQw=;
-	b=S5keLXBmXZxcfeur4QpRh5b2rKZZq34gmz1CgsD0OYN1Wbc9zhRgwjXsp5MgVFPSCi
-	iOJFgCcBAMWx4XQ3ux3DklZiE8BOOS1Y2zGUM2jx+wbdMAGB2yGNRqObgsMLNTqFbNJ5
-	DdC5j1mJ0Et+tKUqzCs7MZJuZOzrds4+DvhLgAhhfjJ1n1jVlsJ6gcHsgJNXYQeEyt0U
-	wMQmUtfCKZ54SQF+74e9dsoHkBvN9SPzIOp5g9onZpDJbme2mlbFCmSsZMvLtEZmLMTq
-	N4bnxX6Hu3PqBfxtCVzwYJAmBmCg2Ntg0Ajb0E+YXq8wF4kMu4xChlRtD0QLWyMPuQPZ
-	58uw==
-X-Gm-Message-State: ALoCoQlIlDyW8yx4EikvCO0uByXWZdhnE2UpPG+rZ6Co/bQFxynaZUfVyKiFR5KbxfSlm6o/m93U
-X-Received: by 10.180.92.138 with SMTP id cm10mr2262798wib.36.1404282345359;
-	Tue, 01 Jul 2014 23:25:45 -0700 (PDT)
-Received: from rsbsd.rsb ([83.66.210.81]) by mx.google.com with ESMTPSA id
-	bx2sm52897360wjb.47.2014.07.01.23.25.20 for <grub-devel@gnu.org>
-	(version=TLSv1.2 cipher=RC4-SHA bits=128/128);
-	Tue, 01 Jul 2014 23:25:44 -0700 (PDT)
-Date: Wed, 2 Jul 2014 09:24:15 +0300
-From: Beeblebrox <zaphod@berentweb.com>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: PXE-Grub has no menu - File not found
-Message-ID: <20140702092415.0887d2ca@rsbsd.rsb>
-In-Reply-To: <20140627200826.6b9ab414@opensuse.site>
-References: <CAPSTsksdDeQd9MCvZkorguiZifdy0CL3Bnisp=rxN87uO=Fp8g@mail.gmail.com>
-	<20140608092200.55f3c290@opensuse.site>
-	<CAPSTsksFgcqFepLAzw0HRd2GYHcZK9Jcf8w80Woh64d26dQpVQ@mail.gmail.com>
-	<20140623223943.15d2a963@rsbsd.rsb>
-	<20140624181900.10517d67@rsbsd.rsb>
-	<20140626195851.70df3c79@opensuse.site>
-	<20140627092605.38ea0961@rsbsd.rsb>
-	<20140627200826.6b9ab414@opensuse.site>
-MIME-Version: 1.0
+	(envelope-from <JBeulich@suse.com>) id 1X2G17-0004s8-F5
+	for grub-devel@gnu.org; Wed, 02 Jul 2014 04:35:49 -0400
+Received: from EMEA1-MTA by mail.emea.novell.com
+	with Novell_GroupWise; Wed, 02 Jul 2014 09:35:39 +0100
+Message-Id: <53B3E079020000780001F56C@mail.emea.novell.com>
+X-Mailer: Novell GroupWise Internet Agent 14.0.0 
+Date: Wed, 02 Jul 2014 09:35:37 +0100
+From: "Jan Beulich" <JBeulich@suse.com>
+To: "Phillip Susi" <psusi@ubuntu.com>
+Subject: Re: [Xen-devel] Loading a 32 bit kernel from 64 bit grub-xen
+References: <53B2DC70.1040109@ubuntu.com>
+	<20140701201814.6234200d@opensuse.site> <53B2FDAE.7030506@ubuntu.com>
+In-Reply-To: <53B2FDAE.7030506@ubuntu.com>
+Mime-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:400c:c00::22e
+Content-Disposition: inline
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
+X-Received-From: 130.57.118.101
+Cc: Andrey Borzenkov <arvidjaar@gmail.com>,
+	The development of GNU GRUB <grub-devel@gnu.org>,
+	Daniel Kiper <daniel.kiper@oracle.com>, xen-devel@lists.xen.org
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -72,23 +44,54 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 02 Jul 2014 06:25:58 -0000
+X-List-Received-Date: Wed, 02 Jul 2014 08:36:01 -0000
 
-I solved the problems and I just wanted to update the thread on how it
-was done.
+>>> On 01.07.14 at 20:27, <psusi=40ubuntu.com> wrote:
+> -----BEGIN PGP SIGNED MESSAGE-----
+> Hash: SHA1
+>=20
+> On 7/1/2014 12:18 PM, Andrey Borzenkov wrote:
+>> =D0=92 Tue, 01 Jul 2014 12:06:08 -0400 Phillip Susi <psusi=40ubuntu.com>=
 
-1. With my folder dhcp/tftp structure, the way to issue the mknetdir is
-by including the "sub-directory" flag. This works:
-cd /jail_or_vm/root/folder && grub-mknetdir --net-directory=3D./boot
---subdir=3Dgrub
+>> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
+>>=20
+>>> -----BEGIN PGP SIGNED MESSAGE----- Hash: SHA1
+>>=20
+>>> I have been trying to fix grub to load a 32 bit kernel from the
+>>> 64 bit xen build.  After fixing up one or two minor issues with
+>>> the elf loader, I believe I now have it to the point where it
+>>> jumps correctly to the 32 bit kernel and it crashes there, since
+>>> it is 32 bit code still executing on a cpu in 64 bit mode.  The
+>>> question is how to return the cpu to 32 bit mode *under xen*?
+>>=20
+>>=20
+>> IIRC it was already discussed not long ago and it seems to be Xen=20
+>> limitation. You probably need to ask on xen-devel to be sure.
+>>=20
+>> Is it not more simple to use 32 bit grub with 32 bit kernel to
+>> start with?
+>=20
+> The problem with that is that you have to know in advance which kernel
+> you are going to boot.  That makes configuring virtual hosts harder;
+> they just want one grub image they can use to chainload whatever the
+> guest wants to install in their domain.
+>=20
+> Also there must be a way to do this otherwise a 64 bit kernel running
+> under xen wouldn=27t be able to execute a 32 bit binary.  I suppose =
+I=27ll
+> Cc xen-devel.
 
-2.  For direct-booting FreeBSD from Grub (without BTX chainload), the
-FreeBSD kernel must be build with BOOTP options. This is because BTX
-apparently natively includes this code while Grub does not. Rebuild
-kernel after enabling:
+Perhaps there=27s some confusion about what =22kernel=22 here means:
+The thing that=27s the kernel from GrUB=27s perspective is the hypervisor,
+i.e. xen.gz or xen.efi. While the former expects to be entered in 32-bit
+mode, on the Xen side we all agree that this isn=27t the way things
+should work under UEFI; Daniel already proposed how to handle this
+case (Xen should be entered in 64-bit mode, with ExitBootServices()
+not having got called yet).
 
-options	BOOTP		# Needed for non-btx PXE
-options	BOOTP_NFSROOT	# Needed for non-btx PXE
+The thing that you=27d traditionally call kernel (e.g. Linux) can be 32-
+or 64-bit irrespective of GrUB=27s bitness: Xen knows how to load either
+(both for Dom0 and, likely irrelevant here, DomU).
 
-Regards.
+Jan
 
