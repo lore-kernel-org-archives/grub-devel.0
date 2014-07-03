@@ -1,52 +1,43 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1X2Om4-0006A7-1B
-	for mharc-grub-devel@gnu.org; Wed, 02 Jul 2014 13:56:52 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:41052)
+	id 1X2W35-0006p8-W0
+	for mharc-grub-devel@gnu.org; Wed, 02 Jul 2014 21:42:55 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:44512)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1X2Olv-00069L-Gb
-	for grub-devel@gnu.org; Wed, 02 Jul 2014 13:56:50 -0400
+	(envelope-from <xmen03@gmail.com>) id 1X2W34-0006oq-3r
+	for grub-devel@gnu.org; Wed, 02 Jul 2014 21:42:55 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1X2Olf-0002Yk-0J
-	for grub-devel@gnu.org; Wed, 02 Jul 2014 13:56:43 -0400
-Received: from mail-la0-x231.google.com ([2a00:1450:4010:c03::231]:65515)
+	(envelope-from <xmen03@gmail.com>) id 1X2W33-0007Gy-0c
+	for grub-devel@gnu.org; Wed, 02 Jul 2014 21:42:54 -0400
+Received: from mail-oa0-x22f.google.com ([2607:f8b0:4003:c02::22f]:60993)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1X2Ole-0002Xo-Pa
-	for grub-devel@gnu.org; Wed, 02 Jul 2014 13:56:26 -0400
-Received: by mail-la0-f49.google.com with SMTP id gf5so7179575lab.22
-	for <grub-devel@gnu.org>; Wed, 02 Jul 2014 10:56:25 -0700 (PDT)
+	(envelope-from <xmen03@gmail.com>) id 1X2W32-0007Fc-ST
+	for grub-devel@gnu.org; Wed, 02 Jul 2014 21:42:52 -0400
+Received: by mail-oa0-f47.google.com with SMTP id n16so13278197oag.34
+	for <grub-devel@gnu.org>; Wed, 02 Jul 2014 18:42:52 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=date:from:to:cc:subject:message-id:in-reply-to:references
-	:mime-version:content-type;
-	bh=mEZrV3ZJY1rmwsdL6bFxfsxU58o/iI62fLLIlmL/aao=;
-	b=PwkvTR8zKwjjixdiCrrAzZ5jvsg7meyFAhjPNJQbTD3xNdnNxKolynkaWqLUywQJoc
-	RS6hcoOiotOyEqoBDm62UN454IjoJ70omk0qTgR5W/80G44A0OG3E6C5D6MIrk06SJD9
-	9YeOwzvaNfN4i3zZxCZQsz2EI50Qy6Lgb2LY7fRXy8bfmr0ltd80uU+41M5SQD0povh+
-	KzWsta8PBnaceRxI4XT0KZnL6/gP9HYq7IqChT5dnIlNZBBhol9b54cYQzXe2/u94HnJ
-	zAwX2mbxKYiW5WT9G9K2n8CM6xaoSEuh9tzZ7FPnUCaFl8cViO0Fex4xiSjg7Z9uL1KE
-	mCnw==
-X-Received: by 10.112.171.167 with SMTP id av7mr41014lbc.97.1404323785567;
-	Wed, 02 Jul 2014 10:56:25 -0700 (PDT)
-Received: from opensuse.site (ppp94-29-76-101.pppoe.spdop.ru. [94.29.76.101])
-	by mx.google.com with ESMTPSA id
-	w7sm12165975laj.9.2014.07.02.10.56.24 for <multiple recipients>
-	(version=SSLv3 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Wed, 02 Jul 2014 10:56:24 -0700 (PDT)
-Date: Wed, 2 Jul 2014 21:56:20 +0400
-From: Andrey Borzenkov <arvidjaar@gmail.com>
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type; bh=y2s1QnyAEnayi8VEAO2iWxaJZ2c2floOPzLYbEI8onU=;
+	b=RLZYCVujpty26yFY90eNlASyH0Vcq4DTu63uxdc6NqA47oyJjqgrTig1qAvXZsPhSO
+	opNzd3KN6/ItYn6qOHqYFKSWtJ2ZZiYr1n91I/tvzCC0K7+dEShsUxLeeLwfr/ecU+bk
+	bLPIbt+SUfeg4eDpM2cp2AaGRDGJsUOQj3U6I7rCZbEt6Iw8CjbUCOAL+KL41oMOFDEI
+	3fDgZdoWF1mfCw5404MYvS86kOT6o4mkUC8OwHY0y84CDKbtdO1tqVtAEVjrsgqH9URx
+	bxEk5J73fTM91d09Qv3j20umxt87BLUzu4T5SnnqI4eMrrgeM7gTqtH6/SkHQKNAdgUc
+	gwdg==
+MIME-Version: 1.0
+X-Received: by 10.182.96.71 with SMTP id dq7mr1513826obb.42.1404351771924;
+	Wed, 02 Jul 2014 18:42:51 -0700 (PDT)
+Received: by 10.182.47.166 with HTTP; Wed, 2 Jul 2014 18:42:51 -0700 (PDT)
+In-Reply-To: <BLU180-W261B0E85996F6A009A607398060@phx.gbl>
+References: <BLU180-W261B0E85996F6A009A607398060@phx.gbl>
+Date: Thu, 3 Jul 2014 09:42:51 +0800
+Message-ID: <CALOp9KtJdL=9+87mqaJ+Wyj7Moh0Aa-34AX15YFg-XSMSEN6ng@mail.gmail.com>
+Subject: Re: touch support in Grub2
+From: Fino Meng <xmen03@gmail.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH] Fix ACPI halt for certain DSDTs
-Message-ID: <20140702215620.1d67dd4c@opensuse.site>
-In-Reply-To: <3DE0DB36-391C-4CC0-8285-7CFDC56287EC@unimplemented.org>
-References: <3DE0DB36-391C-4CC0-8285-7CFDC56287EC@unimplemented.org>
-X-Mailer: Claws Mail 3.9.2 (GTK+ 2.24.22; x86_64-suse-linux-gnu)
-Mime-Version: 1.0
-Content-Type: multipart/signed; micalg=PGP-SHA1;
-	boundary="Sig_/TtP40UmOuucCnt3_BzDR+2/";
-	protocol="application/pgp-signature"
+Content-Type: multipart/alternative; boundary=001a11c328f48160ca04fd402071
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4010:c03::231
-Cc: valentin@unimplemented.org
+X-Received-From: 2607:f8b0:4003:c02::22f
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -59,69 +50,63 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 02 Jul 2014 17:56:50 -0000
+X-List-Received-Date: Thu, 03 Jul 2014 01:42:55 -0000
 
---Sig_/TtP40UmOuucCnt3_BzDR+2/
+--001a11c328f48160ca04fd402071
 Content-Type: text/plain; charset=UTF-8
+
+no interrupt,
+
+u can polling the touch IC's registers, should work.
+
+BR/fino
+
+
+On Wed, Jul 2, 2014 at 1:41 PM, JinJing <jjin_750629@hotmail.com> wrote:
+
+> Hi, my dear friends
+>
+> I am wondering whether it's possible to add touch support inside Grub 2 to
+> let
+> customer select OS via touch screen? In current version, which part of
+> Grub source code handle
+> the keyboard event? I can't find it in the gfxmenu directory.
+>
+> Thanks
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+>
+>
+
+--001a11c328f48160ca04fd402071
+Content-Type: text/html; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-=D0=92 Tue, 1 Jul 2014 01:55:22 +0200
-Valentin Dornauer <valentin@unimplemented.org> =D0=BF=D0=B8=D1=88=D0=B5=D1=
-=82:
+<div dir=3D"ltr"><div>no interrupt,<br><br></div><div>u can polling the tou=
+ch IC&#39;s registers, should work.<br><br></div><div>BR/fino<br></div></di=
+v><div class=3D"gmail_extra"><br><br><div class=3D"gmail_quote">On Wed, Jul=
+ 2, 2014 at 1:41 PM, JinJing <span dir=3D"ltr">&lt;<a href=3D"mailto:jjin_7=
+50629@hotmail.com" target=3D"_blank">jjin_750629@hotmail.com</a>&gt;</span>=
+ wrote:<br>
+<blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1p=
+x #ccc solid;padding-left:1ex">
 
-> Hello!
->=20
-> GRUB2 currently seems to be unable to shut down my Fujitsu Lifebook
-> E744 laptop using ACPI. After some debugging, I nailed the problem
-> down to two problems within GRUB=E2=80=99s =E2=80=98acpihalt=E2=80=99 com=
-mand. Please see
-> the attached patch for my solution.
->=20
 
-See below
+<div><div dir=3D"ltr">Hi, my dear friends<br><br>I am wondering whether it&=
+#39;s possible to add touch support inside Grub 2 to let <br>customer selec=
+t OS via touch screen? In current version, which part of Grub source code h=
+andle<br>
+the keyboard event? I can&#39;t find it in the gfxmenu directory.<br><br>Th=
+anks<br> 		 	   		  </div></div>
+<br>_______________________________________________<br>
+Grub-devel mailing list<br>
+<a href=3D"mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br>
+<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" target=3D"_bl=
+ank">https://lists.gnu.org/mailman/listinfo/grub-devel</a><br>
+<br></blockquote></div><br></div>
 
-> +	in skip_ext_op(), correctly parse OpRegionOp (TermArgs aren't always
-> +	simply strings!); add function to skip TermArgs.
-
-It does not really parse every possible value of Type2Opcode, so commit
-message should probably reflect it.
-
-> +    case GRUB_ACPI_OPCODE_ADD:
-> +    case GRUB_ACPI_OPCODE_CONCAT:
-> +    case GRUB_ACPI_OPCODE_SUBTRACT:
-> +    case GRUB_ACPI_OPCODE_MULTIPLY:
-> ...
-
-Sort by name?
-
-> +      if (add =3D=3D 0)
-> +        return 0;
-
-You use if (!add) in another places. Let's be consistent :)
-
->      GRUB_ACPI_OPCODE_NAME =3D 8, GRUB_ACPI_OPCODE_BYTE_CONST =3D 0x0a,
-> +    GRUB_ACPI_OPCODE_ALIAS =3D 0x06,
-
-Looks like list is ordered by opcode value, so it should go between
-GRUB_ACPI_OPCODE_NAME and GRUB_ACPI_OPCODE_BYTE_CONST. Same also next hunk.
-
-> +    GRUB_ACPI_OPCODE_CONCATRES =3D 0x80,
-
-In my copy of ACPI spec ConcatRes has opcode 0x84.
-
-Otherwise looks good. Vladimir, is it OK to commit?
-
---Sig_/TtP40UmOuucCnt3_BzDR+2/
-Content-Type: application/pgp-signature; name=signature.asc
-Content-Disposition: attachment; filename=signature.asc
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v2.0.22 (GNU/Linux)
-
-iEYEARECAAYFAlO0R8cACgkQR6LMutpd94y+jACfdUXLZxtW3CiqOjXAxK+ZoHON
-lccAoL+MqYf1cA+XBksdBMbWR+MBH6xs
-=8kGm
------END PGP SIGNATURE-----
-
---Sig_/TtP40UmOuucCnt3_BzDR+2/--
+--001a11c328f48160ca04fd402071--
 
