@@ -1,56 +1,59 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1X5Poq-0000w0-TJ
-	for mharc-grub-devel@gnu.org; Thu, 10 Jul 2014 21:40:12 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:40741)
+	id 1X5hje-0001Si-Ng
+	for mharc-grub-devel@gnu.org; Fri, 11 Jul 2014 16:48:02 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:32871)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1X4dmg-00069x-KL
-	for grub-devel@gnu.org; Tue, 08 Jul 2014 18:22:47 -0400
+	(envelope-from <linuxram@us.ibm.com>) id 1X5hjT-0001R9-L1
+	for grub-devel@gnu.org; Fri, 11 Jul 2014 16:48:00 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1X4dmf-0007Yl-Ab
-	for grub-devel@gnu.org; Tue, 08 Jul 2014 18:22:46 -0400
-Received: from mail-we0-x232.google.com ([2a00:1450:400c:c03::232]:49338)
+	(envelope-from <linuxram@us.ibm.com>) id 1X5hjK-0005g4-Iw
+	for grub-devel@gnu.org; Fri, 11 Jul 2014 16:47:51 -0400
+Received: from e9.ny.us.ibm.com ([32.97.182.139]:57003)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1X4dmf-0007YY-3K
-	for grub-devel@gnu.org; Tue, 08 Jul 2014 18:22:45 -0400
-Received: by mail-we0-f178.google.com with SMTP id x48so6572854wes.37
-	for <grub-devel@gnu.org>; Tue, 08 Jul 2014 15:22:43 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type;
-	bh=Vn0a59ncTpmDvXQ/fVUblItpKzwE9h3oGjDMcs1mF0E=;
-	b=KeLiJEKeBV2H47qZC5QeDoeOLHsm5XjUp8AdXX1BTxuq0SKEPw5Th/FZK5xqitm+k1
-	gzRqVmAaQ6KnQax/qE/ReWi0fHjtxbQp+M5vVvoP27oRd0amkWjJmZp33kE5VzyG8JbU
-	bSZbYf1pia0KK0TVaenliDEvo3OWNUPZkp8vKHaTxYCows5r0IPhx8ucE77LQ2npNp82
-	zNJ8bae8Vp7bPW+pYDpToQkAC5J8mwWMM14tpnMlCeOOdVAmVDIqi8xoEr6CyRW6VV4J
-	CgNHTBgZqsot9TkIW0C/KfkP8AXLizMAaVbAnCTW7sKYleCW3hgAAWO5QJNebjCoMk5u
-	mImA==
-X-Received: by 10.194.236.132 with SMTP id uu4mr42426811wjc.54.1404858163633; 
-	Tue, 08 Jul 2014 15:22:43 -0700 (PDT)
-Received: from ?IPv6:2a02:1205:34e1:3c90:e9b:13ff:fed2:78a7?
-	([2a02:1205:34e1:3c90:e9b:13ff:fed2:78a7])
-	by mx.google.com with ESMTPSA id
-	fb15sm11805240wid.23.2014.07.08.15.22.42 for <grub-devel@gnu.org>
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Tue, 08 Jul 2014 15:22:42 -0700 (PDT)
-Message-ID: <53BC6F31.2020302@gmail.com>
-Date: Wed, 09 Jul 2014 00:22:41 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:30.0) Gecko/20100101 Icedove/30.0
+	(envelope-from <linuxram@us.ibm.com>) id 1X5hjK-0005cK-FH
+	for grub-devel@gnu.org; Fri, 11 Jul 2014 16:47:42 -0400
+Received: from /spool/local
+	by e9.ny.us.ibm.com with IBM ESMTP SMTP Gateway: Authorized Use Only!
+	Violators will be prosecuted
+	for <grub-devel@gnu.org> from <linuxram@us.ibm.com>;
+	Fri, 11 Jul 2014 16:47:40 -0400
+Received: from d01dlp01.pok.ibm.com (9.56.250.166)
+	by e9.ny.us.ibm.com (192.168.1.109) with IBM ESMTP SMTP Gateway:
+	Authorized Use Only! Violators will be prosecuted; 
+	Fri, 11 Jul 2014 16:47:38 -0400
+Received: from b01cxnp22035.gho.pok.ibm.com (b01cxnp22035.gho.pok.ibm.com
+	[9.57.198.25])
+	by d01dlp01.pok.ibm.com (Postfix) with ESMTP id 79A4A38C803D
+	for <grub-devel@gnu.org>; Fri, 11 Jul 2014 16:47:37 -0400 (EDT)
+Received: from d01av02.pok.ibm.com (d01av02.pok.ibm.com [9.56.224.216])
+	by b01cxnp22035.gho.pok.ibm.com (8.13.8/8.13.8/NCO v10.0) with ESMTP id
+	s6BKlbBg60948658
+	for <grub-devel@gnu.org>; Fri, 11 Jul 2014 20:47:37 GMT
+Received: from d01av02.pok.ibm.com (localhost [127.0.0.1])
+	by d01av02.pok.ibm.com (8.14.4/8.14.4/NCO v10.0 AVout) with ESMTP id
+	s6BKlaMN022964
+	for <grub-devel@gnu.org>; Fri, 11 Jul 2014 16:47:36 -0400
+Received: from ram.oc3035372033.ibm.com ([9.50.18.93])
+	by d01av02.pok.ibm.com (8.14.4/8.14.4/NCO v10.0 AVin) with ESMTP id
+	s6BKlXTP022732
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES128-SHA bits=128 verify=NO);
+	Fri, 11 Jul 2014 16:47:36 -0400
+Date: Fri, 11 Jul 2014 13:47:33 -0700
+From: Ram Pai <linuxram@us.ibm.com>
+To: grub-devel@gnu.org
+Subject: [RFC PATCH 1/1] PPC64: Release memory before exiting
+Message-ID: <20140711204733.GA27246@ram.oc3035372033.ibm.com>
 MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: Chainloadig from grub2 to isolinux
-References: <20140702124650.683dd1a1@rsbsd.rsb>	<20140702163755.50be186b@rsbsd.rsb>	<20140702175254.5bc1b2ab@rsbsd.rsb>
-	<20140708163941.1ae7c9ce@rsbsd.rsb>
-In-Reply-To: <20140708163941.1ae7c9ce@rsbsd.rsb>
-X-Enigmail-Version: 1.6+git0.20140323
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="APPQI5Tvl6ijU6apasurusuj9xPhcNiam"
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:400c:c03::232
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/1.5.20 (2009-12-10)
+X-TM-AS-MML: disable
+X-Content-Scanned: Fidelis XPS MAILER
+x-cbid: 14071120-7182-0000-0000-00000B1A578F
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
+X-Received-From: 32.97.182.139
+Cc: Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>,
+	Paulo Flabiano Smorigo <pfsmorigo@linux.vnet.ibm.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -63,69 +66,115 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 11 Jul 2014 01:40:10 -0000
+X-List-Received-Date: Fri, 11 Jul 2014 20:48:01 -0000
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---APPQI5Tvl6ijU6apasurusuj9xPhcNiam
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Grub fails to load on ppc64 architecture with the following message..
 
-On 08.07.2014 15:39, Raif S. Berent wrote:
-> Not to beat a dead horse, but I'd like to clarify a few issues that
-> seem to be not working.
->=20
-You're confused as to what GRUB's responsibility is.
-> 1. I compiled and installed Grub_trunk on an old laptop, then copied
-> the debian.iso to a folder under (hd0,gpt*). Modified the grub.cfg and
-> tried to use "syslinux_configfile -i (loop)/isolinux/isolinux.cfg -r
-> (loop)" I got the exact same result as PXE booting (No CD-ROM). From
-> what I can tell, debian needs the loopback module from the iso loaded
-> and the iso to be loop-mounted as a second device in order to get this
-> working (have not asked the debian folk).
-Debian can't access GRUB's loopback. It has to find iso itself using
-special parameters. Use /boot/grub/loopback.cfg for those. Don't forget
-to set and export iso_path.
->=20
-> 2. Most Debian-based iso's fail to properly boot with loopback over
-> PXE, including the likes of GParted and Inquisitor. They mostly fail
-> with kernel panic: can't mount root.
->=20
-Ditto.
+"Trying to load:  from: /vdevice/v-scsi@71000003/disk@8000000000000000
+...
+Claim: e50ea00 700000 e619b18 0 -1 4000 200000 23a88 200000 23a88 0
+Memory for ELF file is already in use! "
 
-> 3. MEMDISK: There were several programs I can boot from my USB setup by=
+This is caused if a earlier instance of grub exited without releasing
+memory. This problem is seen when grub is booted from some device;
+either disk or cdrom or network, and then exited followed by boot from
+another device.
 
-> including syslinux memdisk. These now fail due to memdisk error - for
-> example (<...> means options I have tried): menuentry "HDT: hardware
-> diagnostics tool" { set root=3D"http,192.168.2.100" set
-> memfile=3D"/pub/tftp/rescue/rscd/memdisk" set
-> isofile=3D"/pub/tftp/rescue/rscd/hdt.img" linux16  ($root)$memfile
-> <keeppxe floppy raw safeint> initrd16 ($root)$isofile	}
-> With PXE, memdisk may need to be replaced with gpxelinux.0, but that
-> will require using Grub's broken pxechain. Is there a better way to do
-> this? syslinux apparently can also use memdisk for iso booting KERNEL
-> memdisk  \  APPEND iso initrd=3Dhttp://192.168.2.100/path/isofile.iso
->=20
-memdisk isn't good idea for anything over few MiB or anything that uses
-own drivers. Again Linux will not be able to access this memdisk.
-> 4. I think it would be a great idea if known grub.cfg entries could be
-> listed in the official Grub-wiki.=20
-Nobody volunteered to host an "official wiki".
+The following patch releases memory allocated to grub by
+SLOF/Openfirmware before exiting.
 
+Signed-off-by: Ram Pai <linuxram@us.ibm.com>
+---
+ grub-core/kern/ieee1275/init.c   |  1 +
+ grub-core/kern/ieee1275/openfw.c | 29 +++++++++++++++++++++++++++++
+ include/grub/ieee1275/ieee1275.h |  7 +++++++
+ 3 files changed, 37 insertions(+)
 
+diff --git a/grub-core/kern/ieee1275/init.c b/grub-core/kern/ieee1275/init.c
+index d5bd74d..5f9f170 100644
+--- a/grub-core/kern/ieee1275/init.c
++++ b/grub-core/kern/ieee1275/init.c
+@@ -62,6 +62,7 @@ grub_addr_t grub_ieee1275_original_stack;
+ void
+ grub_exit (void)
+ {
++  grub_releasemap();
+   grub_ieee1275_exit ();
+ }
+ 
+diff --git a/grub-core/kern/ieee1275/openfw.c b/grub-core/kern/ieee1275/openfw.c
+index ced8e3f..339fa45 100644
+--- a/grub-core/kern/ieee1275/openfw.c
++++ b/grub-core/kern/ieee1275/openfw.c
+@@ -302,6 +302,34 @@ grub_ieee1275_map (grub_addr_t phys, grub_addr_t virt, grub_size_t size,
+   return IEEE1275_VALUE(args.catch_result);
+ }
+ 
++/* Preallocate IEEE1275_MAX_MAP_RESOURCE map tracks to track the
++ * map regions allocated to us by the firmware. Cannot
++ * dynamically allocate them, since the heap is not set
++ * yet.
++ */
++struct grub_map_track  grub_map_track[IEEE1275_MAX_MAP_RESOURCE];
++int grub_map_track_index=0;
++
++void
++grub_releasemap ()
++{
++  int i=0;
++  for (i=grub_map_track_index-1; i >= 0; i--)
++   grub_ieee1275_release(grub_map_track[i].addr, grub_map_track[i].size);
++  grub_map_track_index = 0;
++  return;
++}
++
++static void
++grub_track_map (grub_addr_t addr, grub_size_t size)
++{
++  if (grub_map_track_index >= IEEE1275_MAX_MAP_RESOURCE)
++   return;
++  grub_map_track[grub_map_track_index].addr = addr;
++  grub_map_track[grub_map_track_index++].size = size;
++  return;
++}
++
+ grub_err_t
+ grub_claimmap (grub_addr_t addr, grub_size_t size)
+ {
+@@ -317,6 +345,7 @@ grub_claimmap (grub_addr_t addr, grub_size_t size)
+       return grub_errno;
+     }
+ 
++  grub_track_map (addr, size);
+   return GRUB_ERR_NONE;
+ }
+ 
+diff --git a/include/grub/ieee1275/ieee1275.h b/include/grub/ieee1275/ieee1275.h
+index be0c235..254c05c 100644
+--- a/include/grub/ieee1275/ieee1275.h
++++ b/include/grub/ieee1275/ieee1275.h
+@@ -30,6 +30,12 @@ struct grub_ieee1275_mem_region
+   unsigned int size;
+ };
+ 
++#define IEEE1275_MAX_MAP_RESOURCE 256
++struct grub_map_track {
++  grub_addr_t addr;
++  grub_size_t size;
++};
++
+ #define IEEE1275_MAX_PROP_LEN	8192
+ #define IEEE1275_MAX_PATH_LEN	256
+ 
+@@ -215,6 +221,7 @@ int EXPORT_FUNC(grub_ieee1275_milliseconds) (grub_uint32_t *msecs);
+ 
+ 
+ grub_err_t EXPORT_FUNC(grub_claimmap) (grub_addr_t addr, grub_size_t size);
++void EXPORT_FUNC(grub_releasemap) (void);
+ 
+ int
+ EXPORT_FUNC(grub_ieee1275_map) (grub_addr_t phys, grub_addr_t virt,
+-- 
+1.8.3.1
 
---APPQI5Tvl6ijU6apasurusuj9xPhcNiam
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1
-Comment: Using GnuPG with Icedove - http://www.enigmail.net/
-
-iF4EAREKAAYFAlO8bzEACgkQmBXlbbo5nOvoYwD9GTi5PRA8Wg06P+RteohfUozv
-7B2fDb8tLXotrYKcOp4A/jb399zYHJU/OkDNw/g9YV6WqPR8wnTTQQgGmuUjJQuT
-=DjOT
------END PGP SIGNATURE-----
-
---APPQI5Tvl6ijU6apasurusuj9xPhcNiam--
 
