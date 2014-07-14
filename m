@@ -1,43 +1,34 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1X6ezR-0005f7-AI
-	for mharc-grub-devel@gnu.org; Mon, 14 Jul 2014 08:04:17 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:59393)
+	id 1X6i4e-0003Nw-34
+	for mharc-grub-devel@gnu.org; Mon, 14 Jul 2014 11:21:52 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:33247)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <cjwatson@ubuntu.com>) id 1X6ezJ-0005dZ-Td
-	for grub-devel@gnu.org; Mon, 14 Jul 2014 08:04:15 -0400
+	(envelope-from <jack@suse.cz>) id 1X6i4V-0003Ie-Lc
+	for grub-devel@gnu.org; Mon, 14 Jul 2014 11:21:50 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <cjwatson@ubuntu.com>) id 1X6ezE-0002vT-4L
-	for grub-devel@gnu.org; Mon, 14 Jul 2014 08:04:09 -0400
-Received: from b.b.painless.aa.net.uk ([81.187.30.62]:47597)
-	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <cjwatson@ubuntu.com>) id 1X6ezD-0002uN-US
-	for grub-devel@gnu.org; Mon, 14 Jul 2014 08:04:04 -0400
-Received: from
-	3.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.4.1.b.e.2.f.f.b.0.b.8.0.1.0.0.2.ip6.arpa
-	([2001:8b0:bff2:eb14::3] helo=riva.pelham.vpn.ucam.org)
-	by b.painless.aa.net.uk with esmtps (TLSv1:AES128-SHA:128)
-	(Exim 4.72) (envelope-from <cjwatson@ubuntu.com>) id 1X6ez5-00035r-FE
-	for grub-devel@gnu.org; Mon, 14 Jul 2014 13:04:01 +0100
-Received: from ns1.pelham.vpn.ucam.org ([172.20.153.2] helo=riva.ucam.org)
-	by riva.pelham.vpn.ucam.org with esmtps
-	(TLS1.2:DHE_RSA_AES_128_CBC_SHA1:128) (Exim 4.80)
-	(envelope-from <cjwatson@ubuntu.com>) id 1X6ez4-0008RV-Oo
-	for grub-devel@gnu.org; Mon, 14 Jul 2014 13:03:54 +0100
-Date: Mon, 14 Jul 2014 13:03:53 +0100
-From: Colin Watson <cjwatson@ubuntu.com>
+	(envelope-from <jack@suse.cz>) id 1X6i4O-00085P-Hy
+	for grub-devel@gnu.org; Mon, 14 Jul 2014 11:21:43 -0400
+Received: from cantor2.suse.de ([195.135.220.15]:44319 helo=mx2.suse.de)
+	by eggs.gnu.org with esmtp (Exim 4.71) (envelope-from <jack@suse.cz>)
+	id 1X6i4O-00084T-CB
+	for grub-devel@gnu.org; Mon, 14 Jul 2014 11:21:36 -0400
+Received: from relay2.suse.de (charybdis-ext.suse.de [195.135.220.254])
+	by mx2.suse.de (Postfix) with ESMTP id EFDA7AC9E
+	for <grub-devel@gnu.org>; Mon, 14 Jul 2014 15:21:34 +0000 (UTC)
+Received: by quack.suse.cz (Postfix, from userid 1000)
+	id 70BBB80D19; Mon, 14 Jul 2014 17:21:33 +0200 (CEST)
+From: Jan Kara <jack@suse.cz>
 To: grub-devel@gnu.org
-Subject: Re: Environment block and LVM
-Message-ID: <20140714120353.GA32372@riva.ucam.org>
-References: <1144594563.117221.1405322508517.JavaMail.zimbra@opinsys.fi>
-	<616962202.117314.1405325936382.JavaMail.zimbra@opinsys.fi>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <616962202.117314.1405325936382.JavaMail.zimbra@opinsys.fi>
-User-Agent: Mutt/1.5.21 (2010-09-15)
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6.x
-X-Received-From: 81.187.30.62
+Subject: [PATCH 1/4] xfs: Add helper for inode size
+Date: Mon, 14 Jul 2014 17:21:28 +0200
+Message-Id: <1405351291-24767-2-git-send-email-jack@suse.cz>
+X-Mailer: git-send-email 1.8.1.4
+In-Reply-To: <1405351291-24767-1-git-send-email-jack@suse.cz>
+References: <1405351291-24767-1-git-send-email-jack@suse.cz>
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x (no
+	timestamps) [generic]
+X-Received-From: 195.135.220.15
+Cc: Jan Kara <jack@suse.cz>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -50,43 +41,77 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 14 Jul 2014 12:04:15 -0000
+X-List-Received-Date: Mon, 14 Jul 2014 15:21:50 -0000
 
-On Mon, Jul 14, 2014 at 08:18:56AM +0000, Tuomas Räsänen wrote:
-> The GRUB manual says:
-> > For safety reasons, this storage is only available when installed on a
-> > plain disk (no LVM or RAID), using a non-checksumming filesystem (no
-> > ZFS), and using BIOS or EFI functions (no ATA, USB or IEEE1275).
-> 
-> However, in our systems, load_env seems to load the environment block
-> from LVM without any problems. On the other hand, save_env fails.
-> 
-> Is load_env + LVM now supported or is there something weird going on and
-> it works by accident?
+Signed-off-by: Jan Kara <jack@suse.cz>
+---
+ grub-core/fs/xfs.c | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
 
-This section of the manual is referring to the whole feature, including
-saving.  It's true that load_env will work as long as GRUB is able to
-understand the device and filesystem; but save_env has the constraints
-above.
-
-At least on checksumming filesystems and on RAID, the main reason for
-not supporting this is that we have to be rather conservative about what
-writes we do to avoid breaking things.  save_env is a very useful
-feature, but it's not actually required to boot the system and so we
-should only support it where it's safe.
-
-In some other environments, the main reason we don't support this is
-simply that it's a non-trivial amount of code that we haven't written
-yet and that isn't needed for anything else.
-
-I suspect that LVM falls into the second category rather than the first,
-but Vladimir might overrule me.  If we did implement this, we would need
-to be careful to ensure that the code is structured to make it very
-difficult to make the mistake of writing to the wrong part of the disk
-and to put suitable automatic tests in place, since we can't expect the
-writing paths in GRUB to be exercised as frequently as the reading
-paths.
-
+diff --git a/grub-core/fs/xfs.c b/grub-core/fs/xfs.c
+index 16ffd3f1ebd9..a2fc942707c1 100644
+--- a/grub-core/fs/xfs.c
++++ b/grub-core/fs/xfs.c
+@@ -255,6 +255,11 @@ grub_xfs_inode_offset (struct grub_xfs_data *data,
+ 	  data->sblock.log2_inode);
+ }
+ 
++static inline int
++grub_xfs_inode_size(struct grub_xfs_data *data)
++{
++	return 1 << data->sblock.log2_inode;
++}
+ 
+ static grub_err_t
+ grub_xfs_read_inode (struct grub_xfs_data *data, grub_uint64_t ino,
+@@ -264,8 +269,8 @@ grub_xfs_read_inode (struct grub_xfs_data *data, grub_uint64_t ino,
+   int offset = grub_xfs_inode_offset (data, ino);
+ 
+   /* Read the inode.  */
+-  if (grub_disk_read (data->disk, block, offset,
+-		      1 << data->sblock.log2_inode, inode))
++  if (grub_disk_read (data->disk, block, offset, grub_xfs_inode_size(data),
++		      inode))
+     return grub_errno;
+ 
+   if (grub_strncmp ((char *) inode->magic, "IN", 2))
+@@ -297,7 +302,7 @@ grub_xfs_read_block (grub_fshelp_node_t node, grub_disk_addr_t fileblock)
+       if (node->inode.fork_offset)
+ 	recoffset = (node->inode.fork_offset - 1) / 2;
+       else
+-	recoffset = ((1 << node->data->sblock.log2_inode)
++	recoffset = (grub_xfs_inode_size(node->data)
+ 		     - ((char *) &node->inode.data.btree.keys
+ 			- (char *) &node->inode))
+ 	  / (2 * sizeof (grub_uint64_t));
+@@ -458,7 +463,7 @@ static int iterate_dir_call_hook (grub_uint64_t ino, const char *filename,
+ 
+   fdiro = grub_malloc (sizeof (struct grub_fshelp_node)
+ 		       - sizeof (struct grub_xfs_inode)
+-		       + (1 << ctx->diro->data->sblock.log2_inode) + 1);
++		       + grub_xfs_inode_size(ctx->diro->data) + 1);
+   if (!fdiro)
+     {
+       grub_print_error ();
+@@ -684,7 +689,7 @@ grub_xfs_mount (grub_disk_t disk)
+   data = grub_realloc (data,
+ 		       sizeof (struct grub_xfs_data)
+ 		       - sizeof (struct grub_xfs_inode)
+-		       + (1 << data->sblock.log2_inode) + 1);
++		       + grub_xfs_inode_size(data) + 1);
+ 
+   if (! data)
+     goto fail;
+@@ -802,7 +807,7 @@ grub_xfs_open (struct grub_file *file, const char *name)
+       grub_memcpy (&data->diropen, fdiro,
+ 		   sizeof (struct grub_fshelp_node)
+ 		   - sizeof (struct grub_xfs_inode)
+-		   + (1 << data->sblock.log2_inode));
++		   + grub_xfs_inode_size(data));
+       grub_free (fdiro);
+     }
+ 
 -- 
-Colin Watson                                       [cjwatson@ubuntu.com]
+1.8.1.4
+
 
