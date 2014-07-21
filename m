@@ -1,56 +1,55 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1X9LKs-0007hu-RF
-	for mharc-grub-devel@gnu.org; Mon, 21 Jul 2014 17:41:30 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:60378)
+	id 1X9LLa-00086W-BN
+	for mharc-grub-devel@gnu.org; Mon, 21 Jul 2014 17:42:14 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:60547)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1X9LKo-0007gj-ST
-	for grub-devel@gnu.org; Mon, 21 Jul 2014 17:41:27 -0400
+	(envelope-from <phcoder@gmail.com>) id 1X9LLY-000869-7l
+	for grub-devel@gnu.org; Mon, 21 Jul 2014 17:42:13 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1X9LKo-0004Xm-2e
-	for grub-devel@gnu.org; Mon, 21 Jul 2014 17:41:26 -0400
-Received: from mail-wi0-x22e.google.com ([2a00:1450:400c:c05::22e]:32793)
+	(envelope-from <phcoder@gmail.com>) id 1X9LLX-00057O-Gg
+	for grub-devel@gnu.org; Mon, 21 Jul 2014 17:42:12 -0400
+Received: from mail-wi0-x22d.google.com ([2a00:1450:400c:c05::22d]:64765)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1X9LKn-0004Xi-R7
-	for grub-devel@gnu.org; Mon, 21 Jul 2014 17:41:26 -0400
-Received: by mail-wi0-f174.google.com with SMTP id d1so4877575wiv.13
-	for <grub-devel@gnu.org>; Mon, 21 Jul 2014 14:41:25 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1X9LLX-00055R-AW
+	for grub-devel@gnu.org; Mon, 21 Jul 2014 17:42:11 -0400
+Received: by mail-wi0-f173.google.com with SMTP id f8so4921611wiw.12
+	for <grub-devel@gnu.org>; Mon, 21 Jul 2014 14:42:10 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=message-id:date:from:user-agent:mime-version:to:subject:references
 	:in-reply-to:content-type;
-	bh=ikFPFn0MJO/XOnevu8IYVWWSxGQbxybZ51Dg7VnIXxQ=;
-	b=spO/5KrUyJgHbnQXxjiZAiBTRm1VfGAdoKlfpCnXwMBrszwbWD0Jx0LRwgRKtamM+P
-	EFlGUx20q0JgatvD0lrBeTdVXt+Ycfhzhb0UuFzUMK9AUMl1sqwHsQ5vCHttWQZEsdpT
-	0c8530We302YaDDvYAX37cDxoyTnMj1OrCGeQaaANFC/XGe2G4i+0ax5wzm7wBOB0h03
-	oX7jIuNzDIimJKFgeHNtyddfwHCCXBKEXFWPFkdlOpXRvpdBMwpAIqJpAiDZwkKtFCyx
-	i+FzEcq8qLq+PvKAFOtaN7v0aKutiZjpTulqk3Z5C7F/cbsagV38kJlfJVAXiQLSnwVz
-	qU/w==
-X-Received: by 10.180.79.202 with SMTP id l10mr8207138wix.18.1405978884928;
-	Mon, 21 Jul 2014 14:41:24 -0700 (PDT)
+	bh=3XmBgevmy+FT+1qe8+almfJOQSsgRDUB4ubFPa31QEU=;
+	b=zjDmvqv3btfYmiHKznBItXaKusl1FFefUcokghicZQ5lGpuJT4vbiRtJlpzG7Q4WGh
+	VWWq3PFeXDeCPWfZ6RrerFN2nKad4cZ864TpAuUfYNMfgunBT6b/4GqKmKurRQtVix6h
+	A3zwBJuc7lADGzKnBx+ZfVEkYBBgDkIk8C+VNmd5amSfhvDAUfGKJrEVIe+zezrdTB8v
+	sAc5b/LzE6UiqJBj4XEaM3c/VfNqIURmNTXN2181aFLFCrNMtmUR5wXTWKU/6aiFUcXu
+	mt3wFToTi5e8kg4mw6nrHcty6icm+/XH+wz9imUs3kk4O9Pp0wXsVYBAI4SXZqIbtICc
+	EtTg==
+X-Received: by 10.180.212.113 with SMTP id nj17mr8315731wic.46.1405978930284; 
+	Mon, 21 Jul 2014 14:42:10 -0700 (PDT)
 Received: from ?IPv6:2a02:1205:34e1:3c90:21d:9fff:fe65:281c?
 	([2a02:1205:34e1:3c90:21d:9fff:fe65:281c])
-	by mx.google.com with ESMTPSA id d4sm46233233wiy.13.2014.07.21.14.41.23
-	for <multiple recipients>
+	by mx.google.com with ESMTPSA id
+	mv3sm46194211wic.21.2014.07.21.14.42.08 for <grub-devel@gnu.org>
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Mon, 21 Jul 2014 14:41:23 -0700 (PDT)
-Message-ID: <53CD88F6.602@gmail.com>
-Date: Mon, 21 Jul 2014 23:41:10 +0200
+	Mon, 21 Jul 2014 14:42:09 -0700 (PDT)
+Message-ID: <53CD892F.1080003@gmail.com>
+Date: Mon, 21 Jul 2014 23:42:07 +0200
 From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
 	<phcoder@gmail.com>
 User-Agent: Mozilla/5.0 (X11; Linux x86_64;
 	rv:31.0) Gecko/20100101 Icedove/31.0
 MIME-Version: 1.0
-To: Ben Hildred <42656e@gmail.com>, 
-	The development of GNU GRUB <grub-devel@gnu.org>, rsb@berentweb.com
-Subject: Re: Chainloadig from grub2 to isolinux
-References: <20140702124650.683dd1a1@rsbsd.rsb>	<20140702163755.50be186b@rsbsd.rsb>	<20140702175254.5bc1b2ab@rsbsd.rsb>	<53CD678D.6090704@gmail.com>
-	<CAKcyEGq9fJDEU5B=JBRJghQ5yF_YH-j9GPdhjLyjT0DETi9L5w@mail.gmail.com>
-In-Reply-To: <CAKcyEGq9fJDEU5B=JBRJghQ5yF_YH-j9GPdhjLyjT0DETi9L5w@mail.gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: [PATCH 0/4] Support for XFS v5 superblock
+References: <1405351291-24767-1-git-send-email-jack@suse.cz>
+	<20140721173121.GA13396@quack.suse.cz>
+In-Reply-To: <20140721173121.GA13396@quack.suse.cz>
 Content-Type: multipart/signed; micalg=pgp-sha512;
 	protocol="application/pgp-signature";
-	boundary="tV2gJEIuiSgKOBXNiUOLbFgHTtulwXKfr"
+	boundary="jUieWO6qFLPO5ewFJqIhKj1bEtoRK1k1E"
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:400c:c05::22e
+X-Received-From: 2a00:1450:400c:c05::22d
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -63,33 +62,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 21 Jul 2014 21:41:27 -0000
+X-List-Received-Date: Mon, 21 Jul 2014 21:42:13 -0000
 
 This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---tV2gJEIuiSgKOBXNiUOLbFgHTtulwXKfr
+--jUieWO6qFLPO5ewFJqIhKj1bEtoRK1k1E
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-On 21.07.2014 23:37, Ben Hildred wrote:
->     Debian has no support of booting over image on a network server. It=
-'s a
->     problem with initrd scripts, not GRUB
+On 21.07.2014 19:31, Jan Kara wrote:
+> On Mon 14-07-14 17:21:27, Jan Kara wrote:
+>>
+>>   Hello,
+>>
+>>   XFS has recently added some on disk format changes which break booti=
+ng
+>> from XFS partition using grub (grub is unable to read the filesystem).=
+
+>> This patch set implements support for the new XFS on disk format.
+>   Ping? Anyone cares about the patches?
 >=20
-> This is not entirely true (actually almost entirely wrong). Debain has
-> no provisions for booting iso images from a server. The netboot images
-> work just fine. (including live images)
-I specifically meant booting iso images from server. That's what
-original reporter tried to do.
+I'll go over the patches this weekend.
+> 								Honza
 >=20
-> --=20
-> --
-> Ben Hildred
-> Automation Support Services
-> 303 815 6721
 
 
 
---tV2gJEIuiSgKOBXNiUOLbFgHTtulwXKfr
+--jUieWO6qFLPO5ewFJqIhKj1bEtoRK1k1E
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="signature.asc"
@@ -97,10 +95,10 @@ Content-Disposition: attachment; filename="signature.asc"
 -----BEGIN PGP SIGNATURE-----
 Version: GnuPG v1
 
-iF4EAREKAAYFAlPNiQIACgkQmBXlbbo5nOuwIwD9EuFWzsynjLYTDm84wSmKIInf
-xLZGSf5mFXVhYF5jb78A/RDYS2D/jV4QuoTIoQ4BmPif7nBHmmN/Lu6KRsSXxDtp
-=BVbt
+iF4EAREKAAYFAlPNiS8ACgkQmBXlbbo5nOuFPAD9GoRDU0HR5OwL1ukTSYJ1xjEg
+XTDWXkQw/pYotldYRS0BAIwPj42FSgvsu+wKIL0HXu/ZNmyEqQabH28I+UFzvgbl
+=FvGm
 -----END PGP SIGNATURE-----
 
---tV2gJEIuiSgKOBXNiUOLbFgHTtulwXKfr--
+--jUieWO6qFLPO5ewFJqIhKj1bEtoRK1k1E--
 
