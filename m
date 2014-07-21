@@ -1,54 +1,46 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1X9J6k-0001bb-6N
-	for mharc-grub-devel@gnu.org; Mon, 21 Jul 2014 15:18:46 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:33298)
+	id 1X9LHB-0007As-0O
+	for mharc-grub-devel@gnu.org; Mon, 21 Jul 2014 17:37:41 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:59799)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1X9J6i-0001bI-2P
-	for grub-devel@gnu.org; Mon, 21 Jul 2014 15:18:45 -0400
+	(envelope-from <42656e@gmail.com>) id 1X9LH8-0007Aj-CV
+	for grub-devel@gnu.org; Mon, 21 Jul 2014 17:37:39 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1X9J6f-0002iq-4E
-	for grub-devel@gnu.org; Mon, 21 Jul 2014 15:18:43 -0400
-Received: from mail-wi0-x22a.google.com ([2a00:1450:400c:c05::22a]:35812)
+	(envelope-from <42656e@gmail.com>) id 1X9LH7-0003gG-IA
+	for grub-devel@gnu.org; Mon, 21 Jul 2014 17:37:38 -0400
+Received: from mail-vc0-x235.google.com ([2607:f8b0:400c:c03::235]:37031)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1X9J6e-0002iS-Tc
-	for grub-devel@gnu.org; Mon, 21 Jul 2014 15:18:41 -0400
-Received: by mail-wi0-f170.google.com with SMTP id f8so4775688wiw.5
-	for <grub-devel@gnu.org>; Mon, 21 Jul 2014 12:18:39 -0700 (PDT)
+	(envelope-from <42656e@gmail.com>) id 1X9LH7-0003gA-Dp
+	for grub-devel@gnu.org; Mon, 21 Jul 2014 17:37:37 -0400
+Received: by mail-vc0-f181.google.com with SMTP id lf12so13278645vcb.40
+	for <grub-devel@gnu.org>; Mon, 21 Jul 2014 14:37:36 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type:content-transfer-encoding;
-	bh=y9FeBQGuEGJTeYYDov5TTeHICl4qkz5vKkOPKpmZyN4=;
-	b=JoIG2pHSa5S3ise0S8z56wzWUV9cMX0aNljqKRdcqGGpEiVuDP6npQaTbX5PJqmiJe
-	223VTdHAJnJuUj9YBwdDEko1PSqNgbESedxpG2rgyWJJvyXs2hplpGcZVCj1mquZ+QJ/
-	Cz2495d8xV+Fhtxqi6ZQbhqdpg1MfIV3vS9o81pJGYXwVRjfpYTTsQ+XHfum8fX89IGw
-	gTE6Svw1MItpdtX09yvX7mvJ6BMLBLdNhnNrERP95fgiFhzQ3RJS2CfqKb6BqEHgU748
-	ls06Hj+nbg3IBUK/YmN0P4GW/z05C4CkRt3NwVecBtbd3WwCo8oEcXXAHfSuyFw/9IiK
-	eZww==
-X-Received: by 10.194.143.49 with SMTP id sb17mr25688773wjb.25.1405970319674; 
-	Mon, 21 Jul 2014 12:18:39 -0700 (PDT)
-Received: from ?IPv6:2a02:1205:34e1:3c90:21d:9fff:fe65:281c?
-	([2a02:1205:34e1:3c90:21d:9fff:fe65:281c])
-	by mx.google.com with ESMTPSA id gq4sm45065896wib.8.2014.07.21.12.18.38
-	for <grub-devel@gnu.org>
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Mon, 21 Jul 2014 12:18:38 -0700 (PDT)
-Message-ID: <53CD678D.6090704@gmail.com>
-Date: Mon, 21 Jul 2014 21:18:37 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:31.0) Gecko/20100101 Icedove/31.0
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type; bh=Mcr/MqEjIuxk8khYWiyqSqlMUL6h8Uov4zF1XkX3xHM=;
+	b=B+siGQVOXD4zujDBUOEFrWqQGFWGRsLxSPG93ran7FqZKvdRI/g5PNAUFE0iDnL/IW
+	Y+3dghVLS1ltPA89PVjPIsK1N0F5r5pgKDv9wMe/G1u33qWqnyWpYl4e2Ym6gZ2CzoJ1
+	7nk7V32CvPQKMd1tgAkBw2CdwPxyp4QIlG678qfX8Gc2ZNxF5e5tKgyoFp+in+wFfx71
+	7fqvCGI5+J4QdabUPcR3sxtt7Wlkq9qUSLLt5kGibX4/TgkwB4jtLkkST16tFceR4TKw
+	geX6r0wLhMAeSOxRH8aqZQE9cWWoYE3fxkJ4mE87CQAaA4+DBpCxzkLH5lmUT6ATSElw
+	GLUg==
 MIME-Version: 1.0
-To: grub-devel@gnu.org
+X-Received: by 10.220.250.203 with SMTP id mp11mr33754104vcb.2.1405978656697; 
+	Mon, 21 Jul 2014 14:37:36 -0700 (PDT)
+Received: by 10.220.155.72 with HTTP; Mon, 21 Jul 2014 14:37:36 -0700 (PDT)
+In-Reply-To: <53CD678D.6090704@gmail.com>
+References: <20140702124650.683dd1a1@rsbsd.rsb>
+	<20140702163755.50be186b@rsbsd.rsb>
+	<20140702175254.5bc1b2ab@rsbsd.rsb> <53CD678D.6090704@gmail.com>
+Date: Mon, 21 Jul 2014 15:37:36 -0600
+Message-ID: <CAKcyEGq9fJDEU5B=JBRJghQ5yF_YH-j9GPdhjLyjT0DETi9L5w@mail.gmail.com>
 Subject: Re: Chainloadig from grub2 to isolinux
-References: <20140702124650.683dd1a1@rsbsd.rsb>	<20140702163755.50be186b@rsbsd.rsb>
-	<20140702175254.5bc1b2ab@rsbsd.rsb>
-In-Reply-To: <20140702175254.5bc1b2ab@rsbsd.rsb>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
+From: Ben Hildred <42656e@gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>, phcoder@gmail.com,
+	rsb@berentweb.com
+Content-Type: multipart/alternative; boundary=089e013d050264f05504febaeac0
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:400c:c05::22a
+X-Received-From: 2607:f8b0:400c:c03::235
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -61,32 +53,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 21 Jul 2014 19:18:45 -0000
+X-List-Received-Date: Mon, 21 Jul 2014 21:37:40 -0000
 
-On 02.07.2014 16:52, Beeblebrox wrote:
-> I got it partially working. The background image changes to Debian, but
-> it displays "press any key to continue.." then drops back to the main
-> Grub menu. So what am I doing wrong here?
-> 
-> menuentry "Debian-Jesse-i386-lxde" --class gnu-linux --class gnu
-> --class os { 
->   set thtp="http,192.168.2.100"
->   set isofile=($thtp)"/pub/tftp/debian/debian-testing-i386-lxde-CD-1.iso"
->   search --set=root --file $isofile
->   loopback loop $isofile
->   set root=(loop)
->   syslinux_configfile -i (loop)/isolinux/isolinux.cfg -r (loop)
->   #linux (loop)/install.386/vmlinuz
->   #initrd (loop)/install.386/initrd.gz  }
-> 
-Debian has no support of booting over image on a network server. It's a
-problem with initrd scripts, not GRUB
-> Thanks a lot & Regards.
-> 
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
-> 
+--089e013d050264f05504febaeac0
+Content-Type: text/plain; charset=UTF-8
 
+>
+> Debian has no support of booting over image on a network server. It's a
+> problem with initrd scripts, not GRUB
+>
+This is not entirely true (actually almost entirely wrong). Debain has no
+provisions for booting iso images from a server. The netboot images work
+just fine. (including live images)
+
+
+-- 
+--
+Ben Hildred
+Automation Support Services
+303 815 6721
+
+--089e013d050264f05504febaeac0
+Content-Type: text/html; charset=UTF-8
+
+<div dir="ltr"><div class="gmail_extra"><div class="gmail_quote"><blockquote class="gmail_quote" style="margin:0px 0px 0px 0.8ex;border-left-width:1px;border-left-color:rgb(204,204,204);border-left-style:solid;padding-left:1ex">
+<div class="">Debian has no support of booting over image on a network server. It&#39;s a<br></div>
+problem with initrd scripts, not GRUB<br></blockquote>This is not entirely true (actually almost entirely wrong). Debain has no provisions for booting iso images from a server. The netboot images work just fine. (including live images)<div>
+<br></div></div><div><br></div>-- <br><div>--</div><div><div>Ben Hildred</div><div>Automation Support Services</div></div><div>303 815 6721</div>
+</div></div>
+
+--089e013d050264f05504febaeac0--
 
