@@ -1,56 +1,49 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1X9Lz5-0002Kp-8Y
-	for mharc-grub-devel@gnu.org; Mon, 21 Jul 2014 18:23:03 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:40614)
+	id 1X9Rcp-00064S-Oa
+	for mharc-grub-devel@gnu.org; Tue, 22 Jul 2014 00:24:27 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:38012)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1X9Lz2-0002KO-Jo
-	for grub-devel@gnu.org; Mon, 21 Jul 2014 18:23:01 -0400
+	(envelope-from <42656e@gmail.com>) id 1X9Rcn-00064G-0x
+	for grub-devel@gnu.org; Tue, 22 Jul 2014 00:24:25 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1X9Lyz-0001VJ-9l
-	for grub-devel@gnu.org; Mon, 21 Jul 2014 18:23:00 -0400
-Received: from mail-wg0-x22a.google.com ([2a00:1450:400c:c00::22a]:33883)
+	(envelope-from <42656e@gmail.com>) id 1X9Rcl-000517-W7
+	for grub-devel@gnu.org; Tue, 22 Jul 2014 00:24:24 -0400
+Received: from mail-vc0-x22f.google.com ([2607:f8b0:400c:c03::22f]:33345)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1X9Lyz-0001VD-2L
-	for grub-devel@gnu.org; Mon, 21 Jul 2014 18:22:57 -0400
-Received: by mail-wg0-f42.google.com with SMTP id l18so6972513wgh.13
-	for <grub-devel@gnu.org>; Mon, 21 Jul 2014 15:22:56 -0700 (PDT)
+	(envelope-from <42656e@gmail.com>) id 1X9Rcl-000511-Qw
+	for grub-devel@gnu.org; Tue, 22 Jul 2014 00:24:23 -0400
+Received: by mail-vc0-f175.google.com with SMTP id hu12so13751798vcb.20
+	for <grub-devel@gnu.org>; Mon, 21 Jul 2014 21:24:23 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type;
-	bh=EG/jUhKiaXHryeZ0iEd6lcg14/NgVnoRAnvupLwwAoM=;
-	b=WsNMIHMzP/1oArTsdg9Q6PDcGZlLICNm6FDdCK54NH4MaKuF6HCE4iCVwZvlIWhfjP
-	Advg0kVEdA+zKkm15jNVGfYjMpz+XoDqiHDexZhhlcHjZvzWVq2KEurk2LdFZ2+FTv9V
-	NZf2oKKGvLIvv9l1Tr+gnfDMkrdhhJioJctNPQTQCbXFE0jVNfpqYGX23kw2Diuu4fBx
-	/r9Gwiz3Co8KCjXFfgsFHRMkTnkY+n5+cosjbUtV1oOqbu8Cy9V0AC9gN2Jz8TwwLjMd
-	qvoR+AG4325JcaRB7okm27PALFOdoKfc6XtH0xnpm4KRjopvhFsselGahFfSxrmkCFdK
-	4BQw==
-X-Received: by 10.180.182.67 with SMTP id ec3mr8624607wic.21.1405981375975;
-	Mon, 21 Jul 2014 15:22:55 -0700 (PDT)
-Received: from ?IPv6:2a02:1205:34e1:3c90:21d:9fff:fe65:281c?
-	([2a02:1205:34e1:3c90:21d:9fff:fe65:281c])
-	by mx.google.com with ESMTPSA id
-	ft17sm40745247wjc.14.2014.07.21.15.22.54 for <grub-devel@gnu.org>
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Mon, 21 Jul 2014 15:22:55 -0700 (PDT)
-Message-ID: <53CD92BD.1040309@gmail.com>
-Date: Tue, 22 Jul 2014 00:22:53 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:31.0) Gecko/20100101 Icedove/31.0
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:cc:content-type;
+	bh=p5n0IPcd0izw3TJlxXAju7yKvRo7VBF9Y/C7S0j208M=;
+	b=HeezxrQx4dsVCBEHfMHoyJHwccHTHdcFl5EH1NfJSA9srpnJGDIBFogccqDoDjtloF
+	6wc7lopaXxV22SqIDbesmV32Dmhao1WjSHl+kM2T1pI1OK7hJPmI96fPnm34f1hOb1tS
+	abvWWeBfAdbJrNpLwa9OKOx80uq19r/opKQNE9wjILCHNW/EmWIGbIJ5t/0FPervCChU
+	vlTkRl/O9JlZxGJXbMyiFIB3jSWQjKarBADJOFLwduRzr9Haqh9tSK6JhkBpTaZXYBeB
+	V5jDa1CuJy1XD0bUfPmsb+HFsAY0n9oTxh9jvfJU4Lt7pgMeFtUE3aFHOGVAH41K93jy
+	CXwQ==
 MIME-Version: 1.0
-To: grub-devel@gnu.org
-Subject: Re: Chainloadig from grub2 to isolinux
-References: <20140702124650.683dd1a1@rsbsd.rsb>	<20140702163755.50be186b@rsbsd.rsb>	<20140702175254.5bc1b2ab@rsbsd.rsb>
-	<53CD678D.6090704@gmail.com>	<CAKcyEGq9fJDEU5B=JBRJghQ5yF_YH-j9GPdhjLyjT0DETi9L5w@mail.gmail.com>
-	<20140722005525.0872c093@rsbsd.rsb>
+X-Received: by 10.52.146.17 with SMTP id sy17mr30576605vdb.29.1406003063253;
+	Mon, 21 Jul 2014 21:24:23 -0700 (PDT)
+Received: by 10.220.155.72 with HTTP; Mon, 21 Jul 2014 21:24:23 -0700 (PDT)
 In-Reply-To: <20140722005525.0872c093@rsbsd.rsb>
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="9Us8nevVMenAi6oiSP9BUnNxrPBab0oBI"
+References: <20140702124650.683dd1a1@rsbsd.rsb>
+	<20140702163755.50be186b@rsbsd.rsb>
+	<20140702175254.5bc1b2ab@rsbsd.rsb> <53CD678D.6090704@gmail.com>
+	<CAKcyEGq9fJDEU5B=JBRJghQ5yF_YH-j9GPdhjLyjT0DETi9L5w@mail.gmail.com>
+	<20140722005525.0872c093@rsbsd.rsb>
+Date: Mon, 21 Jul 2014 22:24:23 -0600
+Message-ID: <CAKcyEGq4SCY+FgRkiOKXgEy4-4YOcf2SwojQgZZJ21hdeoxEVQ@mail.gmail.com>
+Subject: Re: Chainloadig from grub2 to isolinux
+From: Ben Hildred <42656e@gmail.com>
+To: "Raif S. Berent" <rsb@berentweb.com>
+Content-Type: multipart/alternative; boundary=bcaec52d598723712804fec099fc
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:400c:c00::22a
+X-Received-From: 2607:f8b0:400c:c03::22f
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -63,60 +56,71 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 21 Jul 2014 22:23:01 -0000
+X-List-Received-Date: Tue, 22 Jul 2014 04:24:26 -0000
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---9Us8nevVMenAi6oiSP9BUnNxrPBab0oBI
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+--bcaec52d598723712804fec099fc
+Content-Type: text/plain; charset=UTF-8
 
-On 21.07.2014 23:55, Raif S. Berent wrote:
->> Debian has no provisions for booting iso images from a server.=20
-> The regular live iso also fails to boot from HDD with loopback. As
-> posted somewhere along the thread, it seems that debian's loopback
-> kernel module must be extracted and placed on the HDD. Then one must
-> interrupt the install, drop to a shell, load debian's loopback module,
-> mount the debian iso with loopback and exit the shell. Only then will
-> the iso-loopback install work.
->=20
-> I'm not claiming to be correct - it's just what I read and the iso
-> file's behavior seems to support the theory.
->=20
-Most of the thread arises from misunderstanding of bootloader and initrd
-role. It created loads of wrong statements.
-There is no sane way to use isolinux cfg from iso simply because it's
-not designed to handle iso scenario, only real CD one. If you use
-loopback.cfg as intended it will all work.
->> The netboot images work just fine. (including live images)
+On Mon, Jul 21, 2014 at 3:55 PM, Raif S. Berent <rsb@berentweb.com> wrote:
+
+> <snip>
+> > The netboot images work just fine. (including live images)
 > Yes, but this is a "minimal image" as I understand and additional
 > binaries (for example if you want an lxde desktop) will be downloaded.
 > That's fine for a single install, but requires re-download of same
 > packages should one aim to install on several systems.
->=20
-> If there is one, I have not come across a desktop (gnome/kde/lxde) live=
+>
+> yes,but a local repo takes care of that. (and that repo can be the
+contents of the cd)
 
+
+> If there is one, I have not come across a desktop (gnome/kde/lxde) live
 > image+netboot iso file in the repository.
->=20
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->=20
+>
+you are right that there are no live+netboot/install images (iso or other),
+but since grub has great menu capability, you can offer either netinstall
+or live (which can be created from any iso created by debian live by
+extracting the kernel, initrd, cmdline and rootfs (I have done it with a
+gparted iso))
 
 
+-- 
+--
+Ben Hildred
+Automation Support Services
+303 815 6721
 
---9Us8nevVMenAi6oiSP9BUnNxrPBab0oBI
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+--bcaec52d598723712804fec099fc
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1
+<div dir=3D"ltr"><br><div class=3D"gmail_extra"><br><br><div class=3D"gmail=
+_quote">On Mon, Jul 21, 2014 at 3:55 PM, Raif S. Berent <span dir=3D"ltr">&=
+lt;<a href=3D"mailto:rsb@berentweb.com" target=3D"_blank">rsb@berentweb.com=
+</a>&gt;</span> wrote:<br>
+<blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1p=
+x #ccc solid;padding-left:1ex"><div class=3D"">&lt;snip&gt;<br>
+&gt; The netboot images work just fine. (including live images)<br>
+</div>Yes, but this is a &quot;minimal image&quot; as I understand and addi=
+tional<br>
+binaries (for example if you want an lxde desktop) will be downloaded.<br>
+That&#39;s fine for a single install, but requires re-download of same<br>
+packages should one aim to install on several systems.<br>
+<br></blockquote><div>yes,but a local repo takes care of that. (and that re=
+po can be the contents of the cd)</div><div>=C2=A0</div><blockquote class=
+=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padd=
+ing-left:1ex">
 
-iF4EAREKAAYFAlPNkr0ACgkQmBXlbbo5nOucRQD/fSjo5SgKpGzl2fpsgH32n0aZ
-/dYVKISDw+biu2zT+/kA/jssrCVz7Kg5lIwub1q8HH8IInou7UZUP5AFHijqtoYq
-=Hgs+
------END PGP SIGNATURE-----
+If there is one, I have not come across a desktop (gnome/kde/lxde) live<br>
+image+netboot iso file in the repository.<br>
+</blockquote></div>you are right that there are no live+netboot/install ima=
+ges (iso or other), but since grub has great menu capability, you can offer=
+ either netinstall or live (which can be created from any iso created by de=
+bian live by extracting the kernel, initrd, cmdline and rootfs (I have done=
+ it with a gparted iso))<br>
+<br clear=3D"all"><div><br></div>-- <br><div>--</div><div><div>Ben Hildred<=
+/div><div>Automation Support Services</div></div><div>303 815 6721</div>
+</div></div>
 
---9Us8nevVMenAi6oiSP9BUnNxrPBab0oBI--
+--bcaec52d598723712804fec099fc--
 
