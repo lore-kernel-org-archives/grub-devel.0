@@ -1,54 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1XAnCd-0007Jt-24
-	for mharc-grub-devel@gnu.org; Fri, 25 Jul 2014 17:38:59 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:41646)
+	id 1XAnDN-0000Jx-LO
+	for mharc-grub-devel@gnu.org; Fri, 25 Jul 2014 17:39:45 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:41823)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1XAnCY-0007Aq-5e
-	for grub-devel@gnu.org; Fri, 25 Jul 2014 17:38:55 -0400
+	(envelope-from <phcoder@gmail.com>) id 1XAnDK-0000DK-18
+	for grub-devel@gnu.org; Fri, 25 Jul 2014 17:39:43 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1XAnCX-0001ic-1z
-	for grub-devel@gnu.org; Fri, 25 Jul 2014 17:38:54 -0400
-Received: from mail-we0-x233.google.com ([2a00:1450:400c:c03::233]:49098)
+	(envelope-from <phcoder@gmail.com>) id 1XAnDI-0001wA-Ow
+	for grub-devel@gnu.org; Fri, 25 Jul 2014 17:39:41 -0400
+Received: from mail-wi0-x233.google.com ([2a00:1450:400c:c05::233]:50298)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1XAnCW-0001iE-OU
-	for grub-devel@gnu.org; Fri, 25 Jul 2014 17:38:52 -0400
-Received: by mail-we0-f179.google.com with SMTP id u57so4859687wes.38
-	for <grub-devel@gnu.org>; Fri, 25 Jul 2014 14:38:51 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1XAnDI-0001w1-Hz
+	for grub-devel@gnu.org; Fri, 25 Jul 2014 17:39:40 -0400
+Received: by mail-wi0-f179.google.com with SMTP id f8so1650589wiw.0
+	for <grub-devel@gnu.org>; Fri, 25 Jul 2014 14:39:39 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=message-id:date:from:user-agent:mime-version:to:subject:references
 	:in-reply-to:content-type;
-	bh=75I5tsA74G/RYFQ9KJ5xkchsuI7BV/TRXUULSlGkX/k=;
-	b=xJO6hazNC0dTiil6jcFx+6p+mS5sI37kjGjdmzYcqwVXGFi68kEk+dHcSZs6PZMytW
-	icrC6F7QNud53dII+MbyF5d9B5JvRZb5NujGPR/bADjPorIibfChTY7sUP0uFr4OoPWo
-	WSov7S0cFjWh8Ay7Z3tHva/fooDv1WXYD07jSGWNLCauRjgpVabpcN+VqzGbwQOZGlMx
-	Aoup36XFszRMPbgSNLA0bT1yOXAG67xBQGlLZ0XiKrm8nGMzTD4pmTFgR6LbDGDvM+ev
-	cQVYUnXQki6pGfqB03YlB65RvjmitFvJcTIHOwyBK2NRAsNFZedJCWqZkNw/hX0YNIFR
-	FJUA==
-X-Received: by 10.180.183.131 with SMTP id em3mr8786112wic.56.1406324331646;
-	Fri, 25 Jul 2014 14:38:51 -0700 (PDT)
+	bh=xpnwbQq8xqrfj4stVkkuNJcpa0732Z0eAvAItmAY3UQ=;
+	b=1J6o9RQZZnvZI/rukh2WxxX9vGzM8SNYzF10judesyhqfo36kU+LR3vVAcV4Q68gpd
+	ArS5bpmr17BNLPzu6rsh8pvgrqZoa1WxWu+zB/Kf7gP5tifqFcELfLA2Lapa+4qjr/7E
+	13Ss0yNLgPxHVWbUf+iXKC6mc/BAmWl/JOuGqNa5NCEBhbY9MblApmPltlUHsSKHBYsV
+	pBWBK5+tfMULPcfPRQdmdLSSWKSUHfDrqWx3QgFCUAZBbnZCuHXSHIntzR7XMSRVSJUt
+	2v+TwUXvodWF1wldRcEOAhrPjQayFQ8ydWM3sk+pezElUwQC7a/Zlai78pRap1U4h/9C
+	Fn5w==
+X-Received: by 10.180.14.162 with SMTP id q2mr8828916wic.29.1406324379690;
+	Fri, 25 Jul 2014 14:39:39 -0700 (PDT)
 Received: from ?IPv6:2a02:1205:501d:7d90:3e77:e6ff:feb1:aba3?
 	([2a02:1205:501d:7d90:3e77:e6ff:feb1:aba3])
-	by mx.google.com with ESMTPSA id h3sm28585847wjn.10.2014.07.25.14.38.50
-	for <grub-devel@gnu.org>
+	by mx.google.com with ESMTPSA id
+	ed15sm10630958wic.9.2014.07.25.14.39.37 for <grub-devel@gnu.org>
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Fri, 25 Jul 2014 14:38:50 -0700 (PDT)
-Message-ID: <53D2CE5A.2040102@gmail.com>
-Date: Fri, 25 Jul 2014 23:38:34 +0200
+	Fri, 25 Jul 2014 14:39:38 -0700 (PDT)
+Message-ID: <53D2CE98.9070702@gmail.com>
+Date: Fri, 25 Jul 2014 23:39:36 +0200
 From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
 	<phcoder@gmail.com>
 User-Agent: Mozilla/5.0 (X11; Linux x86_64;
 	rv:31.0) Gecko/20100101 Icedove/31.0
 MIME-Version: 1.0
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH] fix PXE transmit failure if P_UNKNOWN is not supported
-References: <1406303622-31501-1-git-send-email-arvidjaar@gmail.com>
-In-Reply-To: <1406303622-31501-1-git-send-email-arvidjaar@gmail.com>
+Subject: Re: [PATCH] Do not use inline in argp.h on FreeBSD
+References: <1406302104-30958-1-git-send-email-arvidjaar@gmail.com>
+In-Reply-To: <1406302104-30958-1-git-send-email-arvidjaar@gmail.com>
 Content-Type: multipart/signed; micalg=pgp-sha512;
 	protocol="application/pgp-signature";
-	boundary="8mAQ79hnxGTwI04SHN5cQdi2OfWkO1XHF"
+	boundary="X1aXd6COtxN8bXTc6N7DvTt74f2DUp2Ji"
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:400c:c03::233
+X-Received-From: 2a00:1450:400c:c05::233
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -61,131 +61,80 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 25 Jul 2014 21:38:55 -0000
+X-List-Received-Date: Fri, 25 Jul 2014 21:39:43 -0000
 
 This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---8mAQ79hnxGTwI04SHN5cQdi2OfWkO1XHF
+--X1aXd6COtxN8bXTc6N7DvTt74f2DUp2Ji
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-On 25.07.2014 17:53, Andrey Borzenkov wrote:
-> Some PXE stacks do not support P_UNKNOWN in UNDI TRANSMIT; nothing is
-> sent at all. So strip Ethernet header for known frame types and let PXE=
-
-> stack add it.
+On 25.07.2014 17:28, Andrey Borzenkov wrote:
+> This fixes this error:
 >=20
-If I'm reading this patch correctly it discards several fields of the
-packet and i.a. kills vlan fields. Such low in the stack it should
-replace the header only in the case of perfect match. It will be perfect
-match in 99% of configs but we shouldn0t break configs on unaffected
-machines.
-> PXE implementation that fail is e.g.
+> In file included from util/grub-mkimage.c:54:0:
+> ./grub-core/gnulib/argp.h:627:49: error: '__sbistype' is static but
+> used in inline function '_option_is_short' which is not static
+> [-Werror] cc1: all warnings being treated as errors gmake[2]: ***
+> [util/grub_mkimage-grub-mkimage.o] Error 1
 >=20
-> 64bit_foxconn with PXE-2.0 (build 082) NIC: SIS900 PXE
-> BootROM v1.09 Hook Int19
+Did you contatc gnulib? Can we just silence this warning?
+> Treat FreeBSD similar to Apple and do not try inlines. It currently
+> does it for GCC only, as this is what had been tested.
 >=20
 > Reported-By: Beeblebrox <zaphod@berentweb.com>
 > Tested-By: Beeblebrox <zaphod@berentweb.com>
+> Signed-off-by: Andrey Borzenkov <arvidjaar@gmail.com>
 >=20
 > ---
->  grub-core/net/drivers/i386/pc/pxe.c | 46 +++++++++++++++++++++++++++++=
-+++++---
->  1 file changed, 43 insertions(+), 3 deletions(-)
+>  m4/extern-inline.m4 | 10 +++++++---
+>  1 file changed, 7 insertions(+), 3 deletions(-)
 >=20
-> diff --git a/grub-core/net/drivers/i386/pc/pxe.c b/grub-core/net/driver=
-s/i386/pc/pxe.c
-> index e8c0b22..3d78bdd 100644
-> --- a/grub-core/net/drivers/i386/pc/pxe.c
-> +++ b/grub-core/net/drivers/i386/pc/pxe.c
-> @@ -25,6 +25,7 @@
->  #include <grub/env.h>
->  #include <grub/i18n.h>
->  #include <grub/loader.h>
-> +#include <grub/net/ethernet.h>
-> =20
->  #include <grub/machine/pxe.h>
->  #include <grub/machine/int.h>
-> @@ -38,6 +39,11 @@ GRUB_MOD_LICENSE ("GPLv3+");
->  #define SEGOFS(x)	((SEGMENT(x) << 16) + OFFSET(x))
->  #define LINEAR(x)	(void *) ((((x) >> 16) << 4) + ((x) & 0xFFFF))
-> =20
-> +#define P_UNKNOWN	0
-> +#define P_IP		1
-> +#define P_ARP		2
-> +#define P_RARP		3
+> diff --git a/m4/extern-inline.m4 b/m4/extern-inline.m4
+> index 240150e..009b928 100644
+> --- a/m4/extern-inline.m4
+> +++ b/m4/extern-inline.m4
+> @@ -24,7 +24,10 @@ AC_DEFUN([gl_EXTERN_INLINE],
+>     <http://lists.gnu.org/archive/html/bug-gnulib/2012-12/msg00023.html=
+>.
+>     OS X 10.9 has a macro __header_inline indicating the bug is fixed f=
+or C and
+>     for clang but remains for g++; see <http://trac.macports.org/ticket=
+/41033>.
+> -   Perhaps Apple will fix this some day.  */
+> +   Perhaps Apple will fix this some day.
 > +
->  struct grub_pxe_undi_open
->  {
->    grub_uint16_t status;
-> @@ -256,22 +262,56 @@ grub_pxe_send (struct grub_net_card *dev __attrib=
-ute__ ((unused)),
->    struct grub_pxe_undi_transmit *trans;
->    struct grub_pxe_undi_tbd *tbd;
->    char *buf;
-> +  grub_uint8_t *dst;
-> +  grub_uint16_t type;
-> =20
->    trans =3D (void *) GRUB_MEMORY_MACHINE_SCRATCH_ADDR;
->    grub_memset (trans, 0, sizeof (*trans));
-> +  dst =3D (void *) (GRUB_MEMORY_MACHINE_SCRATCH_ADDR + 128 - 6);
-> +  /* First 6 bytes are destination address */
-> +  grub_memcpy (dst, pack->data, 6);
-> +
-> +  /* Some PXE stacks do not support P_UNKNOWN. So strip Ethernet
-> +     header for known protocols and let PXE implementation add it */
-> +  grub_memcpy (&type, pack->data + 12, 2);
-> +  switch (type)
-> +    {
-> +    case grub_cpu_to_be16_compile_time (GRUB_NET_ETHERTYPE_IP):
-> +      trans->protocol =3D P_IP;
-> +      break;
-> +    case grub_cpu_to_be16_compile_time (GRUB_NET_ETHERTYPE_ARP):
-> +      trans->protocol =3D P_ARP;
-> +      break;
-> +    /* grub does not use RARP */
-> +    default:
-> +      trans->protocol =3D P_UNKNOWN;
-> +      break;
-> +    }
-> +  if (trans->protocol)
-> +    {
-> +      grub_err_t err;
-> +
-> +      err =3D grub_netbuff_pull (pack, 14);
-> +      if (err)
-> +	return err;
-> +      if (dst[0] =3D=3D 0xff && dst[1] =3D=3D 0xff && dst[2] =3D=3D 0x=
-ff &&
-> +	  dst[3] =3D=3D 0xff && dst[4] =3D=3D 0xff && dst[5] =3D=3D 0xff)
-> +	trans->xmitflag =3D 1;
-> +      else
-> +	trans->dest =3D SEGOFS ((grub_addr_t) dst);
-> +    }
-> +   =20
->    tbd =3D (void *) (GRUB_MEMORY_MACHINE_SCRATCH_ADDR + 128);
->    grub_memset (tbd, 0, sizeof (*tbd));
->    buf =3D (void *) (GRUB_MEMORY_MACHINE_SCRATCH_ADDR + 256);
->    grub_memcpy (buf, pack->data, pack->tail - pack->data);
-> -
->    trans->tbd =3D SEGOFS ((grub_addr_t) tbd);
-> -  trans->protocol =3D 0;
->    tbd->len =3D pack->tail - pack->data;
->    tbd->buf =3D SEGOFS ((grub_addr_t) buf);
-> =20
->    grub_pxe_call (GRUB_PXENV_UNDI_TRANSMIT, trans, pxe_rm_entry);
->    if (trans->status)
-> -    return grub_error (GRUB_ERR_IO, N_("couldn't send network packet")=
-);
-> +    return grub_error (GRUB_ERR_IO, N_("couldn't send network packet, =
-PXE status: 0x%04x"), trans->status);
->    return 0;
->  }
-> =20
+> +   Suppress use of inlines on FreeBSD with GCC similar to Apple. It fa=
+ils to
+> +   compile arpg.h due to static inlines in ctype.h  */
+>  #if (defined __APPLE__ \
+>       && (defined __header_inline \
+>           ? (defined __cplusplus && defined __GNUC_STDC_INLINE__ \
+> @@ -36,7 +39,8 @@ AC_DEFUN([gl_EXTERN_INLINE],
+>  # define _GL_EXTERN_INLINE_APPLE_BUG
+>  #endif
+>  #if ((__GNUC__ \
+> -      ? defined __GNUC_STDC_INLINE__ && __GNUC_STDC_INLINE__ \
+> +      ? (defined __GNUC_STDC_INLINE__ && __GNUC_STDC_INLINE__) \
+> +         && !defined __FreeBSD__ \
+>        : (199901L <=3D __STDC_VERSION__ \
+>           && !defined __HP_cc \
+>           && !(defined __SUNPRO_C && __STDC__))) \
+> @@ -45,7 +49,7 @@ AC_DEFUN([gl_EXTERN_INLINE],
+>  # define _GL_EXTERN_INLINE extern inline
+>  # define _GL_EXTERN_INLINE_IN_USE
+>  #elif (2 < __GNUC__ + (7 <=3D __GNUC_MINOR__) && !defined __STRICT_ANS=
+I__ \
+> -       && !defined _GL_EXTERN_INLINE_APPLE_BUG)
+> +       && !defined _GL_EXTERN_INLINE_APPLE_BUG && !defined __FreeBSD__=
+)
+>  # if defined __GNUC_GNU_INLINE__ && __GNUC_GNU_INLINE__
+>     /* __gnu_inline__ suppresses a GCC 4.2 diagnostic.  */
+>  #  define _GL_INLINE extern inline __attribute__ ((__gnu_inline__))
 >=20
 
 
 
---8mAQ79hnxGTwI04SHN5cQdi2OfWkO1XHF
+--X1aXd6COtxN8bXTc6N7DvTt74f2DUp2Ji
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="signature.asc"
@@ -193,10 +142,10 @@ Content-Disposition: attachment; filename="signature.asc"
 -----BEGIN PGP SIGNATURE-----
 Version: GnuPG v1
 
-iF4EAREKAAYFAlPSzmkACgkQmBXlbbo5nOuHzAD/eqLSwoaAq8YP+wWMta4EDvRu
-s8yTA2BIr6LHbGMQZdIBAIY0Iod0hBHdxzwZ7gTknky3qzeAtM31xW6iMZxXNaTh
-=Vbfn
+iF4EAREKAAYFAlPSzpgACgkQmBXlbbo5nOv6aAD/UuDrpDXVlEigyZxp29OAp2H4
+ci5+ZiHGGYBXWnPL2jwA+gKOG9QBTBTxhdOXEFk6OVrWjjN+Vy9wqC7BTmn0kdgO
+=HDiE
 -----END PGP SIGNATURE-----
 
---8mAQ79hnxGTwI04SHN5cQdi2OfWkO1XHF--
+--X1aXd6COtxN8bXTc6N7DvTt74f2DUp2Ji--
 
