@@ -1,55 +1,45 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1XAQhs-0000Wn-1q
-	for mharc-grub-devel@gnu.org; Thu, 24 Jul 2014 17:37:44 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:54821)
+	id 1XAhQb-0005lr-KE
+	for mharc-grub-devel@gnu.org; Fri, 25 Jul 2014 11:29:01 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:55725)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1XAQhq-0000Tg-8J
-	for grub-devel@gnu.org; Thu, 24 Jul 2014 17:37:43 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1XAhQT-0005k2-JL
+	for grub-devel@gnu.org; Fri, 25 Jul 2014 11:28:59 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1XAQhp-0003Dh-JV
-	for grub-devel@gnu.org; Thu, 24 Jul 2014 17:37:42 -0400
-Received: from mail-we0-x229.google.com ([2a00:1450:400c:c03::229]:38582)
+	(envelope-from <arvidjaar@gmail.com>) id 1XAhQP-0005jQ-9x
+	for grub-devel@gnu.org; Fri, 25 Jul 2014 11:28:53 -0400
+Received: from mail-la0-x22a.google.com ([2a00:1450:4010:c03::22a]:57183)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1XAQhp-0003DV-Dh
-	for grub-devel@gnu.org; Thu, 24 Jul 2014 17:37:41 -0400
-Received: by mail-we0-f169.google.com with SMTP id u56so3324157wes.14
-	for <grub-devel@gnu.org>; Thu, 24 Jul 2014 14:37:40 -0700 (PDT)
+	(envelope-from <arvidjaar@gmail.com>)
+	id 1XAhQG-0005ii-Ey; Fri, 25 Jul 2014 11:28:40 -0400
+Received: by mail-la0-f42.google.com with SMTP id pv20so3220350lab.15
+	for <multiple recipients>; Fri, 25 Jul 2014 08:28:38 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type;
-	bh=BJg8GyUvNUnfk64Y4PspN4C1/uK07nqqcQ22aPZwf6g=;
-	b=n+B9o23y2CZ8SfdyudYd4R7qiPQHLmEYL21/g8AYltyVwE2oIPkKGHnNbPN85g2Hye
-	MMhXX706XITPC7WqWBc3C9Q/liVa/U+u8YRmXjckQ6MBZU/JY8KfvxT3u6NPB0VfdcrG
-	cD1lweSCzkgRg73u24Z8dZr+R9KoRX/Ci6OZv6cTr5mqBOQRUxojw5I0jmnMRfJDqXje
-	gZ3GYu/urJrYQYBxCqdj4h48AvtXbVZ5ZeFp6XTVhMA78sNuGTT0kUgumi9CZE6zA68C
-	UaI9+peeqsxGW2BRIqYxgxQ+X4JIxSLCH9lTvv0PYwp/LdNXiiZIwHFaOV2BDbHF3JJZ
-	rsTA==
-X-Received: by 10.194.238.231 with SMTP id vn7mr15495402wjc.99.1406237860603; 
-	Thu, 24 Jul 2014 14:37:40 -0700 (PDT)
-Received: from ?IPv6:2a02:1205:34e1:3c90:3e77:e6ff:feb1:aba3?
-	([2a02:1205:34e1:3c90:3e77:e6ff:feb1:aba3])
-	by mx.google.com with ESMTPSA id fs3sm33152wic.20.2014.07.24.14.37.37
-	for <grub-devel@gnu.org>
+	h=from:to:cc:subject:date:message-id;
+	bh=9b5SVauwdaZilg8CC/6lxdp8kDr8uSsMiFpKhFFfjJs=;
+	b=q50vD0KQf7UhcbekeY3i/5681iqcvcaVMwBRh7qGfOB2xUGP2vNGVc9nvUgDYJ821P
+	6nguIdMQxTWqjeNzlNuY9WvBoVLMC/5IeoJpP8XI94oK0VTCJePc+jBZcmSjXjmDV1vP
+	LUR9+PoTstFgqo5YewkLab1jTXBq0B5cuSoBkjAZapF7uXG/dCZUnAzkNd0kHDj/aoq2
+	7P/nQXbS4rG50hBKyc6pc3Naz2eteIxqzSkjpRo59SSS55ykBdw47TWK6eJq4b8n2uj0
+	JZ0TEe6+90PQlqtB6Ls1iH974QFA9vvpa90HpfuCh2B5d70gwPlFIqqgEdgWn9BDVq2R
+	FuQA==
+X-Received: by 10.152.25.229 with SMTP id f5mr2980948lag.87.1406302118180;
+	Fri, 25 Jul 2014 08:28:38 -0700 (PDT)
+Received: from localhost.localdomain (ppp94-29-76-101.pppoe.spdop.ru.
+	[94.29.76.101]) by mx.google.com with ESMTPSA id
+	ec17sm16065760lbb.24.2014.07.25.08.28.37 for <multiple recipients>
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Thu, 24 Jul 2014 14:37:38 -0700 (PDT)
-Message-ID: <53CF6809.7000309@gmail.com>
-Date: Wed, 23 Jul 2014 09:45:13 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:31.0) Gecko/20100101 Icedove/31.0
-MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: Passing two arguments to `terminal_*` both fail to load if the
-	first one fails
-References: <1392245636.4489.184.camel@mattotaupa>
-In-Reply-To: <1392245636.4489.184.camel@mattotaupa>
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="83kR1pkXrgjS6V8i9JT73HUKRXd0hAHas"
+	Fri, 25 Jul 2014 08:28:37 -0700 (PDT)
+From: Andrey Borzenkov <arvidjaar@gmail.com>
+To: bug-gnulib@gnu.org
+Subject: [PATCH] Do not use inline in argp.h on FreeBSD
+Date: Fri, 25 Jul 2014 19:28:24 +0400
+Message-Id: <1406302104-30958-1-git-send-email-arvidjaar@gmail.com>
+X-Mailer: git-send-email 1.8.4.5
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:400c:c03::229
+X-Received-From: 2a00:1450:4010:c03::22a
+Cc: grub-devel@gnu.org, zaphod@berentweb.com
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -62,31 +52,62 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 24 Jul 2014 21:37:43 -0000
+X-List-Received-Date: Fri, 25 Jul 2014 15:28:59 -0000
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---83kR1pkXrgjS6V8i9JT73HUKRXd0hAHas
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+This fixes this error:
 
-On 12.02.2014 23:53, Paul Menzel wrote:
->         terminal_input console serial
->         terminal_output console serial
-There is no "console" in coreboot.
+In file included from util/grub-mkimage.c:54:0:
+./grub-core/gnulib/argp.h:627:49: error: '__sbistype' is static but
+used in inline function '_option_is_short' which is not static
+[-Werror] cc1: all warnings being treated as errors gmake[2]: ***
+[util/grub_mkimage-grub-mkimage.o] Error 1
 
+Treat FreeBSD similar to Apple and do not try inlines. It currently
+does it for GCC only, as this is what had been tested.
 
---83kR1pkXrgjS6V8i9JT73HUKRXd0hAHas
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+Reported-By: Beeblebrox <zaphod@berentweb.com>
+Tested-By: Beeblebrox <zaphod@berentweb.com>
+Signed-off-by: Andrey Borzenkov <arvidjaar@gmail.com>
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1
+---
+ m4/extern-inline.m4 | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-iF4EAREKAAYFAlPPaAkACgkQmBXlbbo5nOuTYAEAgf9KqmGkbul6EDgWsSLDSc5K
-pYRwMMNOrpx/dB3McnoA/Rjcg2ryaqgkGFanjSZ9ugP0h2UWJD/iZoXOimL/gOeS
-=BXnH
------END PGP SIGNATURE-----
-
---83kR1pkXrgjS6V8i9JT73HUKRXd0hAHas--
+diff --git a/m4/extern-inline.m4 b/m4/extern-inline.m4
+index 240150e..009b928 100644
+--- a/m4/extern-inline.m4
++++ b/m4/extern-inline.m4
+@@ -24,7 +24,10 @@ AC_DEFUN([gl_EXTERN_INLINE],
+    <http://lists.gnu.org/archive/html/bug-gnulib/2012-12/msg00023.html>.
+    OS X 10.9 has a macro __header_inline indicating the bug is fixed for C and
+    for clang but remains for g++; see <http://trac.macports.org/ticket/41033>.
+-   Perhaps Apple will fix this some day.  */
++   Perhaps Apple will fix this some day.
++
++   Suppress use of inlines on FreeBSD with GCC similar to Apple. It fails to
++   compile arpg.h due to static inlines in ctype.h  */
+ #if (defined __APPLE__ \
+      && (defined __header_inline \
+          ? (defined __cplusplus && defined __GNUC_STDC_INLINE__ \
+@@ -36,7 +39,8 @@ AC_DEFUN([gl_EXTERN_INLINE],
+ # define _GL_EXTERN_INLINE_APPLE_BUG
+ #endif
+ #if ((__GNUC__ \
+-      ? defined __GNUC_STDC_INLINE__ && __GNUC_STDC_INLINE__ \
++      ? (defined __GNUC_STDC_INLINE__ && __GNUC_STDC_INLINE__) \
++         && !defined __FreeBSD__ \
+       : (199901L <= __STDC_VERSION__ \
+          && !defined __HP_cc \
+          && !(defined __SUNPRO_C && __STDC__))) \
+@@ -45,7 +49,7 @@ AC_DEFUN([gl_EXTERN_INLINE],
+ # define _GL_EXTERN_INLINE extern inline
+ # define _GL_EXTERN_INLINE_IN_USE
+ #elif (2 < __GNUC__ + (7 <= __GNUC_MINOR__) && !defined __STRICT_ANSI__ \
+-       && !defined _GL_EXTERN_INLINE_APPLE_BUG)
++       && !defined _GL_EXTERN_INLINE_APPLE_BUG && !defined __FreeBSD__)
+ # if defined __GNUC_GNU_INLINE__ && __GNUC_GNU_INLINE__
+    /* __gnu_inline__ suppresses a GCC 4.2 diagnostic.  */
+ #  define _GL_INLINE extern inline __attribute__ ((__gnu_inline__))
+-- 
+tg: (5acee27..) FreeBSD-ctype.h (depends on: master)
 
