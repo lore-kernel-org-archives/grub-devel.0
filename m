@@ -1,52 +1,52 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1XAt4x-0004Et-Hc
-	for mharc-grub-devel@gnu.org; Fri, 25 Jul 2014 23:55:27 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:37623)
+	id 1XAt8U-0004fd-1p
+	for mharc-grub-devel@gnu.org; Fri, 25 Jul 2014 23:59:06 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:37952)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1XAt4m-00047A-I7
-	for grub-devel@gnu.org; Fri, 25 Jul 2014 23:55:25 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1XAt8N-0004eu-Hf
+	for grub-devel@gnu.org; Fri, 25 Jul 2014 23:59:03 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1XAt4d-0005Pn-GG
-	for grub-devel@gnu.org; Fri, 25 Jul 2014 23:55:16 -0400
-Received: from mail-la0-x22f.google.com ([2a00:1450:4010:c03::22f]:42571)
+	(envelope-from <arvidjaar@gmail.com>) id 1XAt8J-0006QM-6W
+	for grub-devel@gnu.org; Fri, 25 Jul 2014 23:58:59 -0400
+Received: from mail-lb0-x236.google.com ([2a00:1450:4010:c04::236]:38395)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1XAt4d-0005N1-7V
-	for grub-devel@gnu.org; Fri, 25 Jul 2014 23:55:07 -0400
-Received: by mail-la0-f47.google.com with SMTP id mc6so3619605lab.6
-	for <grub-devel@gnu.org>; Fri, 25 Jul 2014 20:55:05 -0700 (PDT)
+	(envelope-from <arvidjaar@gmail.com>) id 1XAt8I-0006QG-Ps
+	for grub-devel@gnu.org; Fri, 25 Jul 2014 23:58:55 -0400
+Received: by mail-lb0-f182.google.com with SMTP id z11so3915296lbi.41
+	for <grub-devel@gnu.org>; Fri, 25 Jul 2014 20:58:53 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=date:from:to:cc:subject:message-id:in-reply-to:references
 	:mime-version:content-type;
-	bh=6I0kIqteCBJ1v8VdrV2V3Mpuy6evp/wC9E73Yv1URg0=;
-	b=ha431DbyLZja6CIQXJ8DphwdH8bNpS/oykS8CyYqolTA7ZXNWB08tEWWpD/TXa0R12
-	gbgMmdDnq19773gEFDpOAwsiN4JOsexvE+R/YVVKE4HwZgxZFmQVWAES9325x1zY62/r
-	Qe0jUWSKc3rCB3S2tX7VYAWN+nXHSfKcwUVNaViHq9FHERs+yJb9MDldRqrej57pyDwl
-	b+CS53z8T8kdOO213N1hMcF5BSxVeMtjG8FPYvGiCfCU7OVKaqTVMT8PGaioIc4SSblT
-	y6C8dOzZjIIGvv++r9RW7XhjWvB8xa9XCt8YGnqWgY2YU1rejTXJ2pafWcB4FcrHoAjg
-	29rw==
-X-Received: by 10.112.181.74 with SMTP id du10mr19344947lbc.40.1406346905813; 
-	Fri, 25 Jul 2014 20:55:05 -0700 (PDT)
+	bh=3J2KDR4Ubhk9ZPtsh7PF1OIitSYkJAps1o9klKD0/Yg=;
+	b=AV5QoH1YS8STPPi5gfmjJZwh1bt1I2O9xIxoqGmLK+hWAI5IPEgU7k9dJyciyEjh5Q
+	BZE7smlFQsWzB6YN6fLhwayUM8H68MVFLnyYxAFBbLZuGF7+mnVmCGIkqPV9BFDskDMp
+	TptkC3tRVHtNg9Df7HAxABh2zMV6DfUekbdm8yYF9gQfl+MLL3SpGt7/vf+JuKaRlihE
+	J2TYlxOI3WXDb1D3kIQxT09icvcAlRdNkreME108CgmFbUVqJNYYtrpE1raDFqiGKpQ6
+	o+qlJxYbU7lm2CsZfVn/IkoVcP/11zfGhejU6qUtaM7UYbs3z9eNOZxtwSiQaFDUFpv/
+	/FHw==
+X-Received: by 10.152.204.74 with SMTP id kw10mr15578073lac.63.1406347133481; 
+	Fri, 25 Jul 2014 20:58:53 -0700 (PDT)
 Received: from opensuse.site (ppp94-29-76-101.pppoe.spdop.ru. [94.29.76.101])
-	by mx.google.com with ESMTPSA id
-	kj8sm19123792lbc.10.2014.07.25.20.55.04 for <multiple recipients>
+	by mx.google.com with ESMTPSA id c7sm7955507laf.2.2014.07.25.20.58.52
+	for <multiple recipients>
 	(version=SSLv3 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Fri, 25 Jul 2014 20:55:04 -0700 (PDT)
-Date: Sat, 26 Jul 2014 07:55:03 +0400
+	Fri, 25 Jul 2014 20:58:52 -0700 (PDT)
+Date: Sat, 26 Jul 2014 07:58:51 +0400
 From: Andrey Borzenkov <arvidjaar@gmail.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH] fix PXE transmit failure if P_UNKNOWN is not supported
-Message-ID: <20140726075503.38bd2db7@opensuse.site>
-In-Reply-To: <53D2CE5A.2040102@gmail.com>
-References: <1406303622-31501-1-git-send-email-arvidjaar@gmail.com>
-	<53D2CE5A.2040102@gmail.com>
+Subject: Re: [PATCH] Do not use inline in argp.h on FreeBSD
+Message-ID: <20140726075851.53c47cca@opensuse.site>
+In-Reply-To: <53D2CE98.9070702@gmail.com>
+References: <1406302104-30958-1-git-send-email-arvidjaar@gmail.com>
+	<53D2CE98.9070702@gmail.com>
 X-Mailer: Claws Mail 3.9.2 (GTK+ 2.24.22; x86_64-suse-linux-gnu)
 Mime-Version: 1.0
 Content-Type: multipart/signed; micalg=PGP-SHA1;
-	boundary="Sig_/OiKhDtC.G/w_xgCvzCUAagF";
+	boundary="Sig_/tEMX8snF44Cor2ryd2pnbaj";
 	protocol="application/pgp-signature"
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4010:c03::22f
+X-Received-From: 2a00:1450:4010:c04::236
 Cc: phcoder@gmail.com
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
@@ -60,45 +60,103 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 26 Jul 2014 03:55:25 -0000
+X-List-Received-Date: Sat, 26 Jul 2014 03:59:03 -0000
 
---Sig_/OiKhDtC.G/w_xgCvzCUAagF
+--Sig_/tEMX8snF44Cor2ryd2pnbaj
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-=D0=92 Fri, 25 Jul 2014 23:38:34 +0200
+=D0=92 Fri, 25 Jul 2014 23:39:36 +0200
 Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com> =D0=BF=D0=B8=
 =D1=88=D0=B5=D1=82:
 
-> On 25.07.2014 17:53, Andrey Borzenkov wrote:
-> > Some PXE stacks do not support P_UNKNOWN in UNDI TRANSMIT; nothing is
-> > sent at all. So strip Ethernet header for known frame types and let PXE
-> > stack add it.
+> On 25.07.2014 17:28, Andrey Borzenkov wrote:
+> > This fixes this error:
 > >=20
-> If I'm reading this patch correctly it discards several fields of the
-> packet and i.a. kills vlan fields.
+> > In file included from util/grub-mkimage.c:54:0:
+> > ./grub-core/gnulib/argp.h:627:49: error: '__sbistype' is static but
+> > used in inline function '_option_is_short' which is not static
+> > [-Werror] cc1: all warnings being treated as errors gmake[2]: ***
+> > [util/grub_mkimage-grub-mkimage.o] Error 1
+> >=20
+> Did you contatc gnulib?=20
 
-No, it does not. It discards Ethernet headers only when packet type is
-IP or ARP. VLAN packet will have different type and will be passed
-through as happens currently.
+Yes, this was sent to gnulib list :)
+
+>                         Can we just silence this warning?
+
+Apparently not for this particular case, and this warning is real, it
+should not be simply ignored. Unfortunately, while FreeBSD allows to
+disable "static inline" in _ctype.h it breaks compilation due to
+different FreeBSD bug, so this looks like the only workaround.=20
+
+> > Treat FreeBSD similar to Apple and do not try inlines. It currently
+> > does it for GCC only, as this is what had been tested.
+> >=20
+> > Reported-By: Beeblebrox <zaphod@berentweb.com>
+> > Tested-By: Beeblebrox <zaphod@berentweb.com>
+> > Signed-off-by: Andrey Borzenkov <arvidjaar@gmail.com>
+> >=20
+> > ---
+> >  m4/extern-inline.m4 | 10 +++++++---
+> >  1 file changed, 7 insertions(+), 3 deletions(-)
+> >=20
+> > diff --git a/m4/extern-inline.m4 b/m4/extern-inline.m4
+> > index 240150e..009b928 100644
+> > --- a/m4/extern-inline.m4
+> > +++ b/m4/extern-inline.m4
+> > @@ -24,7 +24,10 @@ AC_DEFUN([gl_EXTERN_INLINE],
+> >     <http://lists.gnu.org/archive/html/bug-gnulib/2012-12/msg00023.html=
+>.
+> >     OS X 10.9 has a macro __header_inline indicating the bug is fixed f=
+or C and
+> >     for clang but remains for g++; see <http://trac.macports.org/ticket=
+/41033>.
+> > -   Perhaps Apple will fix this some day.  */
+> > +   Perhaps Apple will fix this some day.
+> > +
+> > +   Suppress use of inlines on FreeBSD with GCC similar to Apple. It fa=
+ils to
+> > +   compile arpg.h due to static inlines in ctype.h  */
+> >  #if (defined __APPLE__ \
+> >       && (defined __header_inline \
+> >           ? (defined __cplusplus && defined __GNUC_STDC_INLINE__ \
+> > @@ -36,7 +39,8 @@ AC_DEFUN([gl_EXTERN_INLINE],
+> >  # define _GL_EXTERN_INLINE_APPLE_BUG
+> >  #endif
+> >  #if ((__GNUC__ \
+> > -      ? defined __GNUC_STDC_INLINE__ && __GNUC_STDC_INLINE__ \
+> > +      ? (defined __GNUC_STDC_INLINE__ && __GNUC_STDC_INLINE__) \
+> > +         && !defined __FreeBSD__ \
+> >        : (199901L <=3D __STDC_VERSION__ \
+> >           && !defined __HP_cc \
+> >           && !(defined __SUNPRO_C && __STDC__))) \
+> > @@ -45,7 +49,7 @@ AC_DEFUN([gl_EXTERN_INLINE],
+> >  # define _GL_EXTERN_INLINE extern inline
+> >  # define _GL_EXTERN_INLINE_IN_USE
+> >  #elif (2 < __GNUC__ + (7 <=3D __GNUC_MINOR__) && !defined __STRICT_ANS=
+I__ \
+> > -       && !defined _GL_EXTERN_INLINE_APPLE_BUG)
+> > +       && !defined _GL_EXTERN_INLINE_APPLE_BUG && !defined __FreeBSD__)
+> >  # if defined __GNUC_GNU_INLINE__ && __GNUC_GNU_INLINE__
+> >     /* __gnu_inline__ suppresses a GCC 4.2 diagnostic.  */
+> >  #  define _GL_INLINE extern inline __attribute__ ((__gnu_inline__))
+> >=20
+>=20
+>=20
 
 
->                                    Such low in the stack it should
-> replace the header only in the case of perfect match. It will be perfect
-> match in 99% of configs but we shouldn0t break configs on unaffected
-> machines.
-
---Sig_/OiKhDtC.G/w_xgCvzCUAagF
+--Sig_/tEMX8snF44Cor2ryd2pnbaj
 Content-Type: application/pgp-signature; name=signature.asc
 Content-Disposition: attachment; filename=signature.asc
 
 -----BEGIN PGP SIGNATURE-----
 Version: GnuPG v2.0.22 (GNU/Linux)
 
-iEYEARECAAYFAlPTJpcACgkQR6LMutpd94zEUgCeON2LNtibJ/tApWg2OU8Zkxv6
-yikAni3SJ1wLQLKfFHy7yzOYJ9X8x9qT
-=7N9M
+iEYEARECAAYFAlPTJ3sACgkQR6LMutpd94yNTQCgieh5nbo1UMChtD69VG59M8FG
+KOUAniNKQhMeywqfzdZspg6+oOx4hEzx
+=XRdx
 -----END PGP SIGNATURE-----
 
---Sig_/OiKhDtC.G/w_xgCvzCUAagF--
+--Sig_/tEMX8snF44Cor2ryd2pnbaj--
 
