@@ -1,55 +1,56 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1XDEwX-00009N-Te
-	for mharc-grub-devel@gnu.org; Fri, 01 Aug 2014 11:40:29 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:44210)
+	id 1XDEzJ-00048l-81
+	for mharc-grub-devel@gnu.org; Fri, 01 Aug 2014 11:43:21 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:45498)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1XDEwR-0008Qm-Ju
-	for grub-devel@gnu.org; Fri, 01 Aug 2014 11:40:27 -0400
+	(envelope-from <phcoder@gmail.com>) id 1XDEzC-00043v-Vs
+	for grub-devel@gnu.org; Fri, 01 Aug 2014 11:43:19 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1XDEwM-0000jO-Bb
-	for grub-devel@gnu.org; Fri, 01 Aug 2014 11:40:23 -0400
-Received: from mail-wg0-x22d.google.com ([2a00:1450:400c:c00::22d]:38603)
+	(envelope-from <phcoder@gmail.com>) id 1XDEz7-00024p-BM
+	for grub-devel@gnu.org; Fri, 01 Aug 2014 11:43:14 -0400
+Received: from mail-wi0-x22c.google.com ([2a00:1450:400c:c05::22c]:49744)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1XDEwM-0000j8-0h
-	for grub-devel@gnu.org; Fri, 01 Aug 2014 11:40:18 -0400
-Received: by mail-wg0-f45.google.com with SMTP id x12so4481444wgg.28
-	for <grub-devel@gnu.org>; Fri, 01 Aug 2014 08:40:16 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1XDEz6-00024j-W8
+	for grub-devel@gnu.org; Fri, 01 Aug 2014 11:43:09 -0400
+Received: by mail-wi0-f172.google.com with SMTP id n3so1611905wiv.5
+	for <grub-devel@gnu.org>; Fri, 01 Aug 2014 08:43:08 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=message-id:date:from:user-agent:mime-version:to:subject:references
 	:in-reply-to:content-type;
-	bh=iAb+1AdlMC6TE1ln1zhqE41YXLxh3MzeLATl8EZsrzQ=;
-	b=FE8B0ol0LA8po0wpbpGpblLqpv4czt9ziQYyUnPlL7xkL7KJKqoWKegEW3pA3AzBz1
-	WameUwgMv4NJEb5+4nXlcSCKVP7OrDxnDBgBy74CMlkk2J0jXVQxLXHx2iIvyolcyctx
-	RYWjpCsAvxlJ7cmJ+eW8eo0tNwIM/XC23O53lLLIcuiN+H0bcSVA4QAUrTYdf9p7rS/N
-	QkfUdrEfzMYyhg0keV8iWZky2XQ44APOQE1uHDgK1tXExrXCvTXQ4a3rEvcQPvmeIp1q
-	+Wlop5sm7oBnKcCXvoB99exQ+be081DBBSltIcZjJ5ukKttCM+cswNSG5dpprV7dxcG3
-	7YMQ==
-X-Received: by 10.180.221.133 with SMTP id qe5mr7883823wic.17.1406907616483;
-	Fri, 01 Aug 2014 08:40:16 -0700 (PDT)
+	bh=8pI5avUnc+aT8cxh6D2NlJMpvCBKNcSc0cmW+rgq/+c=;
+	b=XGk01gxvBmZQ6sE2zOEJfziVAnTFuuuMK8g4Ej/PHCfD3UicNhO3t23FM8PUVZHDLN
+	dz5aSpqXfhxQAW9+UCAcot3jj4PJNq+uXtvs1kW7j5BtDHlsljiZwoBN1MHGF5jB8iyo
+	Ag69I7i9X80n1ihefbazcsxp0s3Jo70Nt8YI5+BYTerQ6x/MdEqsR4WmfNFikHiT/Dgl
+	exnCuQBnfXJdBbwKn7gh2unr8NPOmN2Q7UOGf58XrxmLlaugOs6IcOw6MNzjJGpnC428
+	RtrUjEStb4KSdG0jcaAF3BxNGTId8X7DT3GY2AdYdJlNBjkiwL2bglyqENFPtf0W8YRG
+	j3ew==
+X-Received: by 10.180.212.113 with SMTP id nj17mr8050029wic.46.1406907788072; 
+	Fri, 01 Aug 2014 08:43:08 -0700 (PDT)
 Received: from [192.168.42.61] (167-224.197-178.cust.bluewin.ch.
 	[178.197.224.167])
-	by mx.google.com with ESMTPSA id n2sm21689201wjf.40.2014.08.01.08.40.12
+	by mx.google.com with ESMTPSA id p3sm21735025wjw.13.2014.08.01.08.43.05
 	for <grub-devel@gnu.org>
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Fri, 01 Aug 2014 08:40:15 -0700 (PDT)
-Message-ID: <53DBB4D4.3090508@gmail.com>
-Date: Fri, 01 Aug 2014 17:40:04 +0200
+	Fri, 01 Aug 2014 08:43:06 -0700 (PDT)
+Message-ID: <53DBB587.6030400@gmail.com>
+Date: Fri, 01 Aug 2014 17:43:03 +0200
 From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
 	<phcoder@gmail.com>
 User-Agent: Mozilla/5.0 (X11; Linux x86_64;
 	rv:31.0) Gecko/20100101 Icedove/31.0
 MIME-Version: 1.0
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [RFC PATCH] configure check for ld's --no-relax flag
-References: <1406895356-28090-1-git-send-email-stanislav.kholmanskikh@oracle.com>
-	<20140801193559.61fe4363@opensuse.site>
-In-Reply-To: <20140801193559.61fe4363@opensuse.site>
+Subject: Re: Bug#747653: grub2-common: update-grub adds both devices and a
+	line feed for BTRFS RAID 1 setup
+References: <20140510185334.5756.69796.reportbug@merkaba.lichtvoll>	<20140602193922.18d3a188@opensuse.site>
+	<2778652.fHLsI35Otd@merkaba>
+In-Reply-To: <2778652.fHLsI35Otd@merkaba>
 Content-Type: multipart/signed; micalg=pgp-sha512;
 	protocol="application/pgp-signature";
-	boundary="g6RPpsDTlmOdsQ8F3W1f63uwmPh6FOUvA"
+	boundary="ifvGrqOGiAM5DXiMmIFnlOxOiGpIfqRaw"
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:400c:c00::22d
+X-Received-From: 2a00:1450:400c:c05::22c
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -62,105 +63,123 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 01 Aug 2014 15:40:28 -0000
+X-List-Received-Date: Fri, 01 Aug 2014 15:43:19 -0000
 
 This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---g6RPpsDTlmOdsQ8F3W1f63uwmPh6FOUvA
+--ifvGrqOGiAM5DXiMmIFnlOxOiGpIfqRaw
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-On 01.08.2014 17:35, Andrey Borzenkov wrote:
-> =D0=92 Fri,  1 Aug 2014 16:15:56 +0400
-> Stanislav Kholmanskikh <stanislav.kholmanskikh@oracle.com> =D0=BF=D0=B8=
-=D1=88=D0=B5=D1=82:
->=20
->> Early versions of binutils doesn't support --no-relax flag, so
->> commit 063f2a04d158ec1b275a925dfbae74b124708cde prevents building
->> with such versions.
+On 29.07.2014 15:12, Martin Steigerwald wrote:
+> Am Montag, 2. Juni 2014, 19:39:22 schrieb Andrey Borzenkov:
+>> =D0=92 Sat, 10 May 2014 20:53:34 +0200
 >>
->> Signed-off-by: Stanislav Kholmanskikh <stanislav.kholmanskikh@oracle.c=
-om>
->> ---
->>  conf/Makefile.common |    8 ++++++++
->>  configure.ac         |   10 ++++++++++
->>  2 files changed, 18 insertions(+), 0 deletions(-)
+>> Martin Steigerwald <Martin@Lichtvoll.de> =D0=BF=D0=B8=D1=88=D0=B5=D1=82=
+:
+>>> Package: grub2-common
+>>> Version: 2.02~beta2-10
+>>> Severity: normal
+>>>
+>>> Dear Maintainer,
+>>>
+>>> I am booting my Debian system via a BTRFS RAID 1 which spans a logica=
+l
+>>> volume on a Crucial MSATA and Intel SATA SSD each.
+>>>
+>>> After running update-grub I am getting this in /boot/grub/grub.cfg:
+>>>                 echo    'Linux 3.15.0-rc5-tp520 wird geladen =E2=80=A6=
+'
+>>>                 linux   /vmlinuz-3.15.0-rc5-tp520
+>>>                 root=3D/dev/mapper/sata-debian
+>>>        =20
+>>>         /dev/mapper/msata-debian ro rootflags=3Dsubvol=3Ddebian=20
+>>>         init=3D/bin/systemd resume=3D/dev/mapper/sata-swap>        =20
+>>>                 echo    'Initiale Ramdisk wird geladen =E2=80=A6'
+>>>                 initrd  /initrd.img-3.15.0-rc5-tp520
+>>>
+>>> update-grub basically adds both devices of the BTRFS RAID 1 device
+>>> separated by a line feed. For mounting BTRFS RAID 1 tough one of them=
+
+>>> is enough, once btrfs device scan is run, for which I currently use a=
+n
+>>> script for initramfs-tools as a work-around as it didn=C2=B4t work ou=
+t of
+>>> the box on my last tests[1].
+>>>
+>>> This behaviour is due to grub-probe which is called by grub-mkconfig
+>>> at line 139
+>>>
+>>> 138 # Device containing our userland.  Typically used for root=3D par=
+ameter.
+>>> 139 GRUB_DEVICE=3D"`${grub_probe} --target=3Ddevice /`"
+>>> 140 GRUB_DEVICE_UUID=3D"`${grub_probe} --device ${GRUB_DEVICE}
+>>> --target=3Dfs_uuid 2> /dev/null`" || true
+>>>
+>>> which is called by update-grub returns both devices with a
+>>> linefeed:
+>>>
+>>> merkaba:~> grub-probe --target=3Ddevice /
+>>> /dev/mapper/sata-debian
+>>> /dev/mapper/msata-debian
+>>>
+>>> grub-probe is an ELF binary.
+>>>
+>>> The following little change workarounds the issue for me:
+>>>
+>>> merkaba:~> diff -u /usr/sbin/grub-mkconfig.dist /usr/sbin/grub-mkconf=
+ig
+>>> --- /usr/sbin/grub-mkconfig.dist        2014-05-08 14:35:25.000000000=
+
+>>> +0200
+>>> +++ /usr/sbin/grub-mkconfig     2014-05-10 20:46:00.380096263 +0200
+>>> @@ -136,7 +136,7 @@
+>>>
+>>>  fi
+>>> =20
+>>>  # Device containing our userland.  Typically used for root=3D parame=
+ter.
+>>>
+>>> -GRUB_DEVICE=3D"`${grub_probe} --target=3Ddevice /`"
+>>> +GRUB_DEVICE=3D"`${grub_probe} --target=3Ddevice / | head -1`"
+>>>
+>>>  GRUB_DEVICE_UUID=3D"`${grub_probe} --device ${GRUB_DEVICE} --target=3D=
+fs_uuid
+>>>  2> /dev/null`" || true
+>>> =20
+>>>  # Device containing our /boot partition.  Usually the same as
+>>>  GRUB_DEVICE.
+>>>
+>>> But I suppose the real fix is to be made in the binary grub-probe.
 >>
->> diff --git a/conf/Makefile.common b/conf/Makefile.common
->> index e4c301f..5bda66f 100644
->> --- a/conf/Makefile.common
->> +++ b/conf/Makefile.common
->> @@ -8,11 +8,19 @@ unexport LC_ALL
->>  # Platform specific options
->>  if COND_sparc64_ieee1275
->>    CFLAGS_PLATFORM +=3D -mno-app-regs
->> +if COND_LD_SUPPORTS_NO_RELAX
->>    LDFLAGS_PLATFORM =3D -Wl,-melf64_sparc -Wl,--no-relax
->> +else
->> +  LDFLAGS_PLATFORM =3D -Wl,-melf64_sparc -mno-relax
->> +endif
+>> No, grub-probe is correct; grub needs to know all devices so it can
+>> have full information which drivers it requires to access them.
+>>
+>> See also
+>> https://lists.gnu.org/archive/html/grub-devel/2014-05/msg00005.html
+>>
+>> I suggest you discuss it with Colin, but for now I tend to think, fix
+>> should go into 10_linux. May be always use UUID for btrfs.
+>>
+>> But this sounds like new can of worms :(
 >=20
-> TBO I think commit should simply be reverted. "Uniformity" is rather
-> poor excuse for breaking existing systems.=20
+> Any oppinions here on how to take this forward?
 >=20
-This commit is needed for clang to compile for sparc64. Given that
-sparc64 clang still doesn't really work I'm ok with reverting, at least
-for now.
->>  endif
->>  if COND_sparc64_emu
->>    CFLAGS_PLATFORM +=3D -mno-app-regs
->> +if COND_LD_SUPPORTS_NO_RELAX
->>    LDFLAGS_PLATFORM =3D -Wl,--no-relax
->> +else
->> +  LDFLAGS_PLATFORM =3D -mno-relax
->> +endif
->>  endif
->>  if COND_arm
->>  if !COND_emu
->> diff --git a/configure.ac b/configure.ac
->> index 8888c2f..282fded 100644
->> --- a/configure.ac
->> +++ b/configure.ac
->> @@ -516,6 +516,14 @@ fi
->> =20
->>  TARGET_CC_VERSION=3D"$(LC_ALL=3DC $TARGET_CC --version | head -n1)"
->> =20
->> +AC_CACHE_CHECK([if the target C compiler supports -Wl,--no-relax], [g=
-rub_cv_target_cc_wl_no_relax_flag], [
->> +  LDFLAGS=3D"$TARGET_LDFLAGS -nostdlib -static"
->> +
->> +  AC_LINK_IFELSE([AC_LANG_PROGRAM([[
->> +int main(void) { return 0; }
->> +]])], [grub_cv_target_cc_wl_no_relax_flag=3Dyes], [grub_cv_target_cc_=
-wl_no_relax_flag=3Dno])
->> +])
->> +
->>  AC_CACHE_CHECK([which extra warnings work], [grub_cv_target_cc_w_extr=
-a_flags], [
->>    LDFLAGS=3D"$TARGET_LDFLAGS -nostdlib -static"
->> =20
->> @@ -1708,6 +1716,8 @@ AM_CONDITIONAL([COND_ENABLE_BOOT_TIME_STATS], [t=
-est x$BOOT_TIME_STATS =3D x1])
->> =20
->>  AM_CONDITIONAL([COND_HAVE_CXX], [test x$HAVE_CXX =3D xyes])
->> =20
->> +AM_CONDITIONAL([COND_LD_SUPPORTS_NO_RELAX], [test x$grub_cv_target_cc=
-_wl_no_relax_flag =3D xyes])
->> +
->>  AM_CONDITIONAL([COND_HAVE_ASM_USCORE], [test x$HAVE_ASM_USCORE =3D x1=
-])
->>  AM_CONDITIONAL([COND_STARFIELD], [test "x$starfield_excuse" =3D x])
->>  AM_CONDITIONAL([COND_HAVE_EXEC], [test "x$have_exec" =3D xy])
+While changing grub-probe isn't agood idea: it's GRUB internal tool, we
+could filter and leave only one device but I don't think it makes any
+sense as multidevice btrfs needs uuid uniqueness in any case. Why didn't
+UUID code path kick in?
+> I just applied my patch from above again after a GRUB update.
 >=20
+> Colin?
 >=20
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
+> Andrey, what new kind of worms have you in mind? :)
+>=20
+> Ciao,
 >=20
 
 
 
---g6RPpsDTlmOdsQ8F3W1f63uwmPh6FOUvA
+--ifvGrqOGiAM5DXiMmIFnlOxOiGpIfqRaw
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="signature.asc"
@@ -168,10 +187,10 @@ Content-Disposition: attachment; filename="signature.asc"
 -----BEGIN PGP SIGNATURE-----
 Version: GnuPG v1
 
-iF4EAREKAAYFAlPbtNkACgkQmBXlbbo5nOvgZAD9HSvterm++n89PQdl/fceV0+/
-gUQtXjRSaOPVCYWTGIkA/1qFWUnba/Cp7pjqghDgL3mOHSjGSu2ZOyHDBN8UdkAG
-=E3wD
+iF4EAREKAAYFAlPbtYcACgkQmBXlbbo5nOvOGAD+Jwq+5kYAwbEeW9HyL4HV5bye
+2FDsbE9a40F3ha1H8VoA/AhJMdI+2kLl2pM3Gic2xvsrXEFQMpj2+u2LoNqmwOMh
+=68oO
 -----END PGP SIGNATURE-----
 
---g6RPpsDTlmOdsQ8F3W1f63uwmPh6FOUvA--
+--ifvGrqOGiAM5DXiMmIFnlOxOiGpIfqRaw--
 
