@@ -1,54 +1,51 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1XEC1d-0004RK-23
-	for mharc-grub-devel@gnu.org; Mon, 04 Aug 2014 02:45:41 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:53423)
+	id 1XEJYX-0005Ec-Fg
+	for mharc-grub-devel@gnu.org; Mon, 04 Aug 2014 10:48:09 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:60133)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <stanislav.kholmanskikh@oracle.com>)
-	id 1XEC1V-0004QP-PQ
-	for grub-devel@gnu.org; Mon, 04 Aug 2014 02:45:39 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1XEJYN-0005E4-0I
+	for grub-devel@gnu.org; Mon, 04 Aug 2014 10:48:08 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <stanislav.kholmanskikh@oracle.com>)
-	id 1XEC1P-000144-T3
-	for grub-devel@gnu.org; Mon, 04 Aug 2014 02:45:33 -0400
-Received: from userp1040.oracle.com ([156.151.31.81]:33097)
+	(envelope-from <arvidjaar@gmail.com>) id 1XEJYD-0005al-VW
+	for grub-devel@gnu.org; Mon, 04 Aug 2014 10:47:58 -0400
+Received: from mail-lb0-x236.google.com ([2a00:1450:4010:c04::236]:54892)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <stanislav.kholmanskikh@oracle.com>)
-	id 1XEC1P-00013z-LK
-	for grub-devel@gnu.org; Mon, 04 Aug 2014 02:45:27 -0400
-Received: from ucsinet21.oracle.com (ucsinet21.oracle.com [156.151.31.93])
-	by userp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
-	ESMTP id s746jP44032101
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK)
-	for <grub-devel@gnu.org>; Mon, 4 Aug 2014 06:45:26 GMT
-Received: from aserz7022.oracle.com (aserz7022.oracle.com [141.146.126.231])
-	by ucsinet21.oracle.com (8.14.4+Sun/8.14.4) with ESMTP id
-	s746jO0H004235
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=NO)
-	for <grub-devel@gnu.org>; Mon, 4 Aug 2014 06:45:25 GMT
-Received: from abhmp0014.oracle.com (abhmp0014.oracle.com [141.146.116.20])
-	by aserz7022.oracle.com (8.14.4+Sun/8.14.4) with ESMTP id
-	s746jOK3004936 for <grub-devel@gnu.org>; Mon, 4 Aug 2014 06:45:24 GMT
-Received: from [10.162.81.211] (/10.162.81.211)
-	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Sun, 03 Aug 2014 23:45:24 -0700
-Message-ID: <53DF2C02.4030607@oracle.com>
-Date: Mon, 04 Aug 2014 10:45:22 +0400
-From: Stanislav Kholmanskikh <stanislav.kholmanskikh@oracle.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:24.0) Gecko/20100101 Thunderbird/24.6.0
-MIME-Version: 1.0
+	(envelope-from <arvidjaar@gmail.com>) id 1XEJYD-0005aP-NE
+	for grub-devel@gnu.org; Mon, 04 Aug 2014 10:47:49 -0400
+Received: by mail-lb0-f182.google.com with SMTP id z11so5525952lbi.13
+	for <grub-devel@gnu.org>; Mon, 04 Aug 2014 07:47:48 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=date:from:to:cc:subject:message-id:in-reply-to:references
+	:mime-version:content-type:content-transfer-encoding;
+	bh=yaNYHOVAqRRXaa8iJlbJDLLQHv0ye/xzmLMTS97uqJ0=;
+	b=OJ7UYkpv387gOIq4NRsjkqHS2XfHI9cerlqt/8+Y+WagJ9lMUTpMtG1b5atmiqJbKI
+	4HNTZPcHLt/tceDcTdv3/zrelJoxcju8hZ2X91JCKJ67SKaMTD2BvrgnlRHuwV5NEHg/
+	JPPa/FPWLPuPi25KlCvgn9ONI3FIgE5oPplUGYTvnqcIeFEGQOxqLmnwXCMaKsoBUvuP
+	jVY5xJJe3L/EN5LtXaZU91BKwTZ/8z+LJU+JdOylDzcq6sGLRg6BUmNkY2y0SArdApaI
+	KnmkiMBlXMCbKeGuHKwT19tD2/nbyscFJ0FPx68JjTPZ4Reoyie8P14PdmYqEhE1rKTH
+	A1cg==
+X-Received: by 10.112.48.103 with SMTP id k7mr23403308lbn.32.1407163668431;
+	Mon, 04 Aug 2014 07:47:48 -0700 (PDT)
+Received: from opensuse.site (ppp94-29-76-101.pppoe.spdop.ru. [94.29.76.101])
+	by mx.google.com with ESMTPSA id
+	bc17sm9849798lab.24.2014.08.04.07.47.47 for <multiple recipients>
+	(version=SSLv3 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
+	Mon, 04 Aug 2014 07:47:47 -0700 (PDT)
+Date: Mon, 4 Aug 2014 18:47:47 +0400
+From: Andrey Borzenkov <arvidjaar@gmail.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [RFC PATCH] configure check for ld's --no-relax flag
-References: <1406895356-28090-1-git-send-email-stanislav.kholmanskikh@oracle.com>	<20140801193559.61fe4363@opensuse.site>
-	<53DBB4D4.3090508@gmail.com>
-In-Reply-To: <53DBB4D4.3090508@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-X-Source-IP: ucsinet21.oracle.com [156.151.31.93]
-Content-Transfer-Encoding: quoted-printable
-X-MIME-Autoconverted: from 8bit to quoted-printable by userp1040.oracle.com id
-	s746jP44032101
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
-X-Received-From: 156.151.31.81
+Subject: Re: Developer community
+Message-ID: <20140804184747.6ffbc955@opensuse.site>
+In-Reply-To: <CAAAs0h6z=t4yQKSJF6ccsFW8bDCUwT+Sg6zw5N2qSzx5FzJw-A@mail.gmail.com>
+References: <CAAAs0h6z=t4yQKSJF6ccsFW8bDCUwT+Sg6zw5N2qSzx5FzJw-A@mail.gmail.com>
+X-Mailer: Claws Mail 3.9.2 (GTK+ 2.24.22; x86_64-suse-linux-gnu)
+Mime-Version: 1.0
+Content-Type: text/plain; charset=KOI8-R
+Content-Transfer-Encoding: 8bit
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2a00:1450:4010:c04::236
+Cc: vangiex.rr@gmail.com
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -61,116 +58,19 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 04 Aug 2014 06:45:39 -0000
+X-List-Received-Date: Mon, 04 Aug 2014 14:48:08 -0000
 
-Hi!
+В Sun, 3 Aug 2014 22:35:17 +0530
+Rahul Rathi <vangiex.rr@gmail.com> пишет:
 
-On 08/01/2014 07:40 PM, Vladimir '=CF=86-coder/phcoder' Serbinenko wrote:
-> On 01.08.2014 17:35, Andrey Borzenkov wrote:
->> =D0=92 Fri,  1 Aug 2014 16:15:56 +0400
->> Stanislav Kholmanskikh <stanislav.kholmanskikh@oracle.com> =D0=BF=D0=B8=
-=D1=88=D0=B5=D1=82:
->>
->>> Early versions of binutils doesn't support --no-relax flag, so
->>> commit 063f2a04d158ec1b275a925dfbae74b124708cde prevents building
->>> with such versions.
->>>
->>> Signed-off-by: Stanislav Kholmanskikh <stanislav.kholmanskikh@oracle.=
-com>
->>> ---
->>>   conf/Makefile.common |    8 ++++++++
->>>   configure.ac         |   10 ++++++++++
->>>   2 files changed, 18 insertions(+), 0 deletions(-)
->>>
->>> diff --git a/conf/Makefile.common b/conf/Makefile.common
->>> index e4c301f..5bda66f 100644
->>> --- a/conf/Makefile.common
->>> +++ b/conf/Makefile.common
->>> @@ -8,11 +8,19 @@ unexport LC_ALL
->>>   # Platform specific options
->>>   if COND_sparc64_ieee1275
->>>     CFLAGS_PLATFORM +=3D -mno-app-regs
->>> +if COND_LD_SUPPORTS_NO_RELAX
->>>     LDFLAGS_PLATFORM =3D -Wl,-melf64_sparc -Wl,--no-relax
->>> +else
->>> +  LDFLAGS_PLATFORM =3D -Wl,-melf64_sparc -mno-relax
->>> +endif
->>
->> TBO I think commit should simply be reverted. "Uniformity" is rather
->> poor excuse for breaking existing systems.
->>
-> This commit is needed for clang to compile for sparc64. Given that
-> sparc64 clang still doesn't really work I'm ok with reverting, at least
-> for now.
+> Respected sir
+> 
+> I would love to participate in development of grub loader .
+> 
+> As I am a new to this kinfly send me the development process documentation .
+> 
+> Thanking you
 
-But, it this case, maybe it would be better to consider=20
-reviewing/applying this patch? Just to not return to this issue after=20
-some time?
-
-Andrey, Vladimir, what do you think?
-
-Thanks.
-
-
->>>   endif
->>>   if COND_sparc64_emu
->>>     CFLAGS_PLATFORM +=3D -mno-app-regs
->>> +if COND_LD_SUPPORTS_NO_RELAX
->>>     LDFLAGS_PLATFORM =3D -Wl,--no-relax
->>> +else
->>> +  LDFLAGS_PLATFORM =3D -mno-relax
->>> +endif
->>>   endif
->>>   if COND_arm
->>>   if !COND_emu
->>> diff --git a/configure.ac b/configure.ac
->>> index 8888c2f..282fded 100644
->>> --- a/configure.ac
->>> +++ b/configure.ac
->>> @@ -516,6 +516,14 @@ fi
->>>
->>>   TARGET_CC_VERSION=3D"$(LC_ALL=3DC $TARGET_CC --version | head -n1)"
->>>
->>> +AC_CACHE_CHECK([if the target C compiler supports -Wl,--no-relax], [=
-grub_cv_target_cc_wl_no_relax_flag], [
->>> +  LDFLAGS=3D"$TARGET_LDFLAGS -nostdlib -static"
->>> +
->>> +  AC_LINK_IFELSE([AC_LANG_PROGRAM([[
->>> +int main(void) { return 0; }
->>> +]])], [grub_cv_target_cc_wl_no_relax_flag=3Dyes], [grub_cv_target_cc=
-_wl_no_relax_flag=3Dno])
->>> +])
->>> +
->>>   AC_CACHE_CHECK([which extra warnings work], [grub_cv_target_cc_w_ex=
-tra_flags], [
->>>     LDFLAGS=3D"$TARGET_LDFLAGS -nostdlib -static"
->>>
->>> @@ -1708,6 +1716,8 @@ AM_CONDITIONAL([COND_ENABLE_BOOT_TIME_STATS], [=
-test x$BOOT_TIME_STATS =3D x1])
->>>
->>>   AM_CONDITIONAL([COND_HAVE_CXX], [test x$HAVE_CXX =3D xyes])
->>>
->>> +AM_CONDITIONAL([COND_LD_SUPPORTS_NO_RELAX], [test x$grub_cv_target_c=
-c_wl_no_relax_flag =3D xyes])
->>> +
->>>   AM_CONDITIONAL([COND_HAVE_ASM_USCORE], [test x$HAVE_ASM_USCORE =3D =
-x1])
->>>   AM_CONDITIONAL([COND_STARFIELD], [test "x$starfield_excuse" =3D x])
->>>   AM_CONDITIONAL([COND_HAVE_EXEC], [test "x$have_exec" =3D xy])
->>
->>
->> _______________________________________________
->> Grub-devel mailing list
->> Grub-devel@gnu.org
->> https://lists.gnu.org/mailman/listinfo/grub-devel
->>
->
->
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->
+I do not think there any formal process exists. You participate in this
+list and send patches ... that's it.
 
