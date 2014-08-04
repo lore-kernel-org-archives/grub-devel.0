@@ -1,53 +1,44 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1XEJeA-0005vL-RO
-	for mharc-grub-devel@gnu.org; Mon, 04 Aug 2014 10:53:58 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:33363)
+	id 1XEPBV-0008EU-CF
+	for mharc-grub-devel@gnu.org; Mon, 04 Aug 2014 16:48:45 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:37022)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1XEJe5-0005v0-9N
-	for grub-devel@gnu.org; Mon, 04 Aug 2014 10:53:57 -0400
+	(envelope-from <eggert@cs.ucla.edu>) id 1XENC7-0003Re-Rl
+	for grub-devel@gnu.org; Mon, 04 Aug 2014 14:41:20 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1XEJe0-0007bg-Jq
-	for grub-devel@gnu.org; Mon, 04 Aug 2014 10:53:53 -0400
-Received: from mail-la0-x233.google.com ([2a00:1450:4010:c03::233]:58521)
+	(envelope-from <eggert@cs.ucla.edu>) id 1XENC3-0007dP-Be
+	for grub-devel@gnu.org; Mon, 04 Aug 2014 14:41:15 -0400
+Received: from smtp.cs.ucla.edu ([131.179.128.62]:45440)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1XEJe0-0007bB-BQ
-	for grub-devel@gnu.org; Mon, 04 Aug 2014 10:53:48 -0400
-Received: by mail-la0-f51.google.com with SMTP id pn19so5378264lab.24
-	for <grub-devel@gnu.org>; Mon, 04 Aug 2014 07:53:47 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=date:from:to:cc:subject:message-id:in-reply-to:references
-	:mime-version:content-type:content-transfer-encoding;
-	bh=TzXKFexyivGfatPmMsrDfn9hcrGLQTeiV1vMSWhfqZ8=;
-	b=ZIZmoFWIuPgJvApI4CSQsNPx5Ty4iDuADfJY4CpHUr3zBczWn4bCz/XKbOufEkq3sm
-	cdmwGUb8gXi6M6ULilKf/lZ6wwaE4dDaxAOVD+jDUm3ATHmwM7m5oYBEPN7xh1b9d2cU
-	yuAV83+Rn5/on5xkKwbXgF/3DlsNrnXfjCvWMNFxMEhM1p/HjH9UFOLgnF7S6u24k0Km
-	OS6p9CWPHJobfgrg/g1qEMBwXBf352v8OcuITDjK85g74OL9SWHWrC/HWJgxdPXPed8y
-	jDOLoppHLeQ/ioAu8/H3VsBX/LRa7T5SuPCmF2xvmosKpl4Vn6FLqFcixkMBSeWeQtGb
-	nwlA==
-X-Received: by 10.112.119.142 with SMTP id ku14mr22964054lbb.34.1407164027102; 
-	Mon, 04 Aug 2014 07:53:47 -0700 (PDT)
-Received: from opensuse.site (ppp94-29-76-101.pppoe.spdop.ru. [94.29.76.101])
-	by mx.google.com with ESMTPSA id
-	qh2sm27964214lbc.48.2014.08.04.07.53.46 for <multiple recipients>
-	(version=SSLv3 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Mon, 04 Aug 2014 07:53:46 -0700 (PDT)
-Date: Mon, 4 Aug 2014 18:53:46 +0400
-From: Andrey Borzenkov <arvidjaar@gmail.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [RFC PATCH] configure check for ld's --no-relax flag
-Message-ID: <20140804185346.22e2f581@opensuse.site>
-In-Reply-To: <53DF2C02.4030607@oracle.com>
-References: <1406895356-28090-1-git-send-email-stanislav.kholmanskikh@oracle.com>
-	<20140801193559.61fe4363@opensuse.site>
-	<53DBB4D4.3090508@gmail.com> <53DF2C02.4030607@oracle.com>
-X-Mailer: Claws Mail 3.9.2 (GTK+ 2.24.22; x86_64-suse-linux-gnu)
-Mime-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:4010:c03::233
-Cc: stanislav.kholmanskikh@oracle.com
+	(envelope-from <eggert@cs.ucla.edu>)
+	id 1XENBt-0007bV-2v; Mon, 04 Aug 2014 14:41:01 -0400
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by smtp.cs.ucla.edu (Postfix) with ESMTP id 7CD0139E8015;
+	Mon,  4 Aug 2014 11:40:59 -0700 (PDT)
+X-Virus-Scanned: amavisd-new at smtp.cs.ucla.edu
+Received: from smtp.cs.ucla.edu ([127.0.0.1])
+	by localhost (smtp.cs.ucla.edu [127.0.0.1]) (amavisd-new, port 10024)
+	with ESMTP id yn2QG7FfJKU7; Mon,  4 Aug 2014 11:40:57 -0700 (PDT)
+Received: from [192.168.1.9] (pool-71-177-17-123.lsanca.dsl-w.verizon.net
+	[71.177.17.123])
+	by smtp.cs.ucla.edu (Postfix) with ESMTPSA id C079AA6000C;
+	Mon,  4 Aug 2014 11:40:56 -0700 (PDT)
+Message-ID: <53DFD3B8.8060902@cs.ucla.edu>
+Date: Mon, 04 Aug 2014 11:40:56 -0700
+From: Paul Eggert <eggert@cs.ucla.edu>
+Organization: UCLA Computer Science Department
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:31.0) Gecko/20100101 Thunderbird/31.0
+MIME-Version: 1.0
+To: Andrey Borzenkov <arvidjaar@gmail.com>, bug-gnulib@gnu.org
+Subject: Re: [PATCH] Do not use inline in argp.h on FreeBSD
+References: <1406302104-30958-1-git-send-email-arvidjaar@gmail.com>
+In-Reply-To: <1406302104-30958-1-git-send-email-arvidjaar@gmail.com>
+Content-Type: multipart/mixed; boundary="------------070705000302050504040602"
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6.x
+X-Received-From: 131.179.128.62
+X-Mailman-Approved-At: Mon, 04 Aug 2014 16:48:44 -0400
+Cc: grub-devel@gnu.org, zaphod@berentweb.com
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -60,61 +51,110 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 04 Aug 2014 14:53:57 -0000
+X-List-Received-Date: Mon, 04 Aug 2014 18:41:20 -0000
 
-=D0=92 Mon, 04 Aug 2014 10:45:22 +0400
-Stanislav Kholmanskikh <stanislav.kholmanskikh@oracle.com> =D0=BF=D0=B8=D1=
-=88=D0=B5=D1=82:
+This is a multi-part message in MIME format.
+--------------070705000302050504040602
+Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-> Hi!
->=20
-> On 08/01/2014 07:40 PM, Vladimir '=CF=86-coder/phcoder' Serbinenko wrote:
-> > On 01.08.2014 17:35, Andrey Borzenkov wrote:
-> >> =D0=92 Fri,  1 Aug 2014 16:15:56 +0400
-> >> Stanislav Kholmanskikh <stanislav.kholmanskikh@oracle.com> =D0=BF=D0=
-=B8=D1=88=D0=B5=D1=82:
-> >>
-> >>> Early versions of binutils doesn't support --no-relax flag, so
-> >>> commit 063f2a04d158ec1b275a925dfbae74b124708cde prevents building
-> >>> with such versions.
-> >>>
-> >>> Signed-off-by: Stanislav Kholmanskikh <stanislav.kholmanskikh@oracle.=
-com>
-> >>> ---
-> >>>   conf/Makefile.common |    8 ++++++++
-> >>>   configure.ac         |   10 ++++++++++
-> >>>   2 files changed, 18 insertions(+), 0 deletions(-)
-> >>>
-> >>> diff --git a/conf/Makefile.common b/conf/Makefile.common
-> >>> index e4c301f..5bda66f 100644
-> >>> --- a/conf/Makefile.common
-> >>> +++ b/conf/Makefile.common
-> >>> @@ -8,11 +8,19 @@ unexport LC_ALL
-> >>>   # Platform specific options
-> >>>   if COND_sparc64_ieee1275
-> >>>     CFLAGS_PLATFORM +=3D -mno-app-regs
-> >>> +if COND_LD_SUPPORTS_NO_RELAX
-> >>>     LDFLAGS_PLATFORM =3D -Wl,-melf64_sparc -Wl,--no-relax
-> >>> +else
-> >>> +  LDFLAGS_PLATFORM =3D -Wl,-melf64_sparc -mno-relax
-> >>> +endif
-> >>
-> >> TBO I think commit should simply be reverted. "Uniformity" is rather
-> >> poor excuse for breaking existing systems.
-> >>
-> > This commit is needed for clang to compile for sparc64. Given that
-> > sparc64 clang still doesn't really work I'm ok with reverting, at least
-> > for now.
->=20
-> But, it this case, maybe it would be better to consider=20
-> reviewing/applying this patch? Just to not return to this issue after=20
-> some time?
->=20
-> Andrey, Vladimir, what do you think?
->=20
+Thanks for the heads-up.  I installed the attached patch into the gnulib 
+master.  It differs from your patch but should do the job.  Please give 
+it a try.
 
-Yes, commit message was pretty confusing. This leaves the question,
-whether combination of clang and binutils that do not support
--Wl,--no-relax exists though :) Otherwise I agree, we should use this
-patch.
+--------------070705000302050504040602
+Content-Type: text/plain; charset=UTF-8;
+ name="0001-extern-inline-port-to-FreeBSD-DragonFly.patch"
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment;
+ filename="0001-extern-inline-port-to-FreeBSD-DragonFly.patch"
+
+RnJvbSA2YTM5NDhiODdkNmRmMzYyMDdkZjY4NWU3MjZlZDFlOTcyYTAxZDI4IE1vbiBTZXAg
+MTcgMDA6MDA6MDAgMjAwMQpGcm9tOiBQYXVsIEVnZ2VydCA8ZWdnZXJ0QGNzLnVjbGEuZWR1
+PgpEYXRlOiBNb24sIDQgQXVnIDIwMTQgMTE6MzA6MzMgLTA3MDAKU3ViamVjdDogW1BBVENI
+XSBleHRlcm4taW5saW5lOiBwb3J0IHRvIEZyZWVCU0QsIERyYWdvbkZseQoKKiBtNC9leHRl
+cm4taW5saW5lLm00IChnbF9FWFRFUk5fSU5MSU5FKTogQWxzbyBhc3N1bWUgdGhlIGJ1Zwpp
+cyBwcmVzZW50IGlmIGVpdGhlciBfX0RyYWdvbkZseV9fIG9yIF9fRnJlZUJTRF9fIGlzIGRl
+ZmluZWQuCkZyZWVCU0QgcHJvYmxlbSByZXBvcnRlZCBieSBBbmRyZXkgQm9yemVua292IGlu
+OgpodHRwOi8vbGlzdHMuZ251Lm9yZy9hcmNoaXZlL2h0bWwvYnVnLWdudWxpYi8yMDE0LTA3
+L21zZzAwMTA0Lmh0bWwKQWxzbywgd29ycnkgYWJvdXQgX19BUFBMRV9fIG9ubHkgaWYgX19N
+QUNIX18gaXMgYWxzbyBkZWZpbmVkLAphcyB0aGlzIGlzIG1vcmUgY29uc2lzdGVudCB3aXRo
+IHRoZSByZXN0IG9mIGdudWxpYi4KKF9HTF9FWFRFUk5fSU5MSU5FX1NUREhFQURFUl9CVUcp
+OiBSZW5hbWUgdGhpcyBpbnRlcm5hbCBtYWNybyBmcm9tCl9HTF9FWFRFUk5fSU5MSU5FX0FQ
+UExFX0JVRywgc2luY2UgdGhlIGJ1ZyBpcyBub3QgbGltaXRlZCB0byBBcHBsZS4KLS0tCiBD
+aGFuZ2VMb2cgICAgICAgICAgIHwgMTIgKysrKysrKysrKysrCiBtNC9leHRlcm4taW5saW5l
+Lm00IHwgMzEgKysrKysrKysrKysrKysrKysrKysrKystLS0tLS0tLQogMiBmaWxlcyBjaGFu
+Z2VkLCAzNSBpbnNlcnRpb25zKCspLCA4IGRlbGV0aW9ucygtKQoKZGlmZiAtLWdpdCBhL0No
+YW5nZUxvZyBiL0NoYW5nZUxvZwppbmRleCA1OWNlM2RjLi5iZGY3NDNhIDEwMDY0NAotLS0g
+YS9DaGFuZ2VMb2cKKysrIGIvQ2hhbmdlTG9nCkBAIC0xLDMgKzEsMTUgQEAKKzIwMTQtMDgt
+MDQgIFBhdWwgRWdnZXJ0ICA8ZWdnZXJ0QGNzLnVjbGEuZWR1PgorCisJZXh0ZXJuLWlubGlu
+ZTogcG9ydCB0byBGcmVlQlNELCBEcmFnb25GbHkKKwkqIG00L2V4dGVybi1pbmxpbmUubTQg
+KGdsX0VYVEVSTl9JTkxJTkUpOiBBbHNvIGFzc3VtZSB0aGUgYnVnCisJaXMgcHJlc2VudCBp
+ZiBlaXRoZXIgX19EcmFnb25GbHlfXyBvciBfX0ZyZWVCU0RfXyBpcyBkZWZpbmVkLgorCUZy
+ZWVCU0QgcHJvYmxlbSByZXBvcnRlZCBieSBBbmRyZXkgQm9yemVua292IGluOgorCWh0dHA6
+Ly9saXN0cy5nbnUub3JnL2FyY2hpdmUvaHRtbC9idWctZ251bGliLzIwMTQtMDcvbXNnMDAx
+MDQuaHRtbAorCUFsc28sIHdvcnJ5IGFib3V0IF9fQVBQTEVfXyBvbmx5IGlmIF9fTUFDSF9f
+IGlzIGFsc28gZGVmaW5lZCwKKwlhcyB0aGlzIGlzIG1vcmUgY29uc2lzdGVudCB3aXRoIHRo
+ZSByZXN0IG9mIGdudWxpYi4KKwkoX0dMX0VYVEVSTl9JTkxJTkVfU1RESEVBREVSX0JVRyk6
+IFJlbmFtZSB0aGlzIGludGVybmFsIG1hY3JvIGZyb20KKwlfR0xfRVhURVJOX0lOTElORV9B
+UFBMRV9CVUcsIHNpbmNlIHRoZSBidWcgaXMgbm90IGxpbWl0ZWQgdG8gQXBwbGUuCisKIDIw
+MTQtMDgtMDEgIFNpZGRoZXNoIFBveWFyZWthciAgPHNpZGRoZXNoQHJlZGhhdC5jb20+CiAK
+IAlyZWdleDogTWFrZSAjaWYvI2lmZGVmIHVzYWdlIGNvbnNpc3RlbnQgZm9yIERFQlVHCmRp
+ZmYgLS1naXQgYS9tNC9leHRlcm4taW5saW5lLm00IGIvbTQvZXh0ZXJuLWlubGluZS5tNApp
+bmRleCAyNDAxNTBlLi43ZjFiYjM5IDEwMDY0NAotLS0gYS9tNC9leHRlcm4taW5saW5lLm00
+CisrKyBiL200L2V4dGVybi1pbmxpbmUubTQKQEAgLTE5LDEzICsxOSwyOCBAQCBBQ19ERUZV
+TihbZ2xfRVhURVJOX0lOTElORV0sCiAgICAncmVmZXJlbmNlIHRvIHN0YXRpYyBpZGVudGlm
+aWVyICJmIiBpbiBleHRlcm4gaW5saW5lIGZ1bmN0aW9uJy4KICAgIFRoaXMgYnVnIHdhcyBv
+YnNlcnZlZCB3aXRoIFN1biBDIDUuMTIgU3VuT1NfaTM4NiAyMDExLzExLzE2LgogCi0gICBT
+dXBwcmVzcyB0aGUgdXNlIG9mIGV4dGVybiBpbmxpbmUgb24gcHJvYmxlbWF0aWMgQXBwbGUg
+Y29uZmlndXJhdGlvbnMuCi0gICBPUyBYIDEwLjggYW5kIGVhcmxpZXIgbWlzaGFuZGxlIGl0
+OyBzZWUsIGUuZy4sCi0gICA8aHR0cDovL2xpc3RzLmdudS5vcmcvYXJjaGl2ZS9odG1sL2J1
+Zy1nbnVsaWIvMjAxMi0xMi9tc2cwMDAyMy5odG1sPi4KKyAgIFN1cHByZXNzIGV4dGVybiBp
+bmxpbmUgKHdpdGggb3Igd2l0aG91dCBfX2F0dHJpYnV0ZV9fICgoX19nbnVfaW5saW5lX18p
+KSkKKyAgIG9uIGNvbmZpZ3VyYXRpb25zIHRoYXQgbWlzdGFrZW5seSB1c2UgJ3N0YXRpYyBp
+bmxpbmUnIHRvIGltcGxlbWVudAorICAgZnVuY3Rpb25zIG9yIG1hY3JvcyBpbiBzdGFuZGFy
+ZCBDIGhlYWRlcnMgbGlrZSA8Y3R5cGUuaD4uICBGb3IgZXhhbXBsZSwKKyAgIGlmIGlzZGln
+aXQgaXMgbWlzdGFrZW5seSBpbXBsZW1lbnRlZCB2aWEgYSBzdGF0aWMgaW5saW5lIGZ1bmN0
+aW9uLAorICAgYSBwcm9ncmFtIGNvbnRhaW5pbmcgYW4gZXh0ZXJuIGlubGluZSBmdW5jdGlv
+biB0aGF0IGNhbGxzIGlzZGlnaXQKKyAgIG1heSBub3Qgd29yayBzaW5jZSB0aGUgQyBzdGFu
+ZGFyZCBwcm9oaWJpdHMgZXh0ZXJuIGlubGluZSBmdW5jdGlvbnMKKyAgIGZyb20gY2FsbGlu
+ZyBzdGF0aWMgZnVuY3Rpb25zLiAgVGhpcyBidWcgaXMga25vd24gdG8gb2NjdXIgb246CisK
+KyAgICAgT1MgWCAxMC44IGFuZCBlYXJsaWVyOyBzZWU6CisgICAgIGh0dHA6Ly9saXN0cy5n
+bnUub3JnL2FyY2hpdmUvaHRtbC9idWctZ251bGliLzIwMTItMTIvbXNnMDAwMjMuaHRtbAor
+CisgICAgIERyYWdvbkZseTsgc2VlCisgICAgIGh0dHA6Ly9tdXNjbGVzLmRyYWdvbmZseWJz
+ZC5vcmcvYnVsay9ibGVlZGluZy1lZGdlLXBvdGVudGlhbC9sYXRlc3QtcGVyLXBrZy9haC10
+dHktMC4zLjEyLmxvZworCisgICAgIEZyZWVCU0Q7IHNlZToKKyAgICAgaHR0cDovL2xpc3Rz
+LmdudS5vcmcvYXJjaGl2ZS9odG1sL2J1Zy1nbnVsaWIvMjAxNC0wNy9tc2cwMDEwNC5odG1s
+CisKICAgIE9TIFggMTAuOSBoYXMgYSBtYWNybyBfX2hlYWRlcl9pbmxpbmUgaW5kaWNhdGlu
+ZyB0aGUgYnVnIGlzIGZpeGVkIGZvciBDIGFuZAogICAgZm9yIGNsYW5nIGJ1dCByZW1haW5z
+IGZvciBnKys7IHNlZSA8aHR0cDovL3RyYWMubWFjcG9ydHMub3JnL3RpY2tldC80MTAzMz4u
+Ci0gICBQZXJoYXBzIEFwcGxlIHdpbGwgZml4IHRoaXMgc29tZSBkYXkuICAqLwotI2lmIChk
+ZWZpbmVkIF9fQVBQTEVfXyBcCisgICBBc3N1bWUgRHJhZ29uRmx5IGFuZCBGcmVlQlNEIHdp
+bGwgYmUgc2ltaWxhci4gICovCisjaWYgKCgoZGVmaW5lZCBfX0FQUExFX18gJiYgZGVmaW5l
+ZCBfX01BQ0hfXykgXAorICAgICAgfHwgZGVmaW5lZCBfX0RyYWdvbkZseV9fIHx8IGRlZmlu
+ZWQgX19GcmVlQlNEX18pIFwKICAgICAgJiYgKGRlZmluZWQgX19oZWFkZXJfaW5saW5lIFwK
+ICAgICAgICAgID8gKGRlZmluZWQgX19jcGx1c3BsdXMgJiYgZGVmaW5lZCBfX0dOVUNfU1RE
+Q19JTkxJTkVfXyBcCiAgICAgICAgICAgICAmJiAhIGRlZmluZWQgX19jbGFuZ19fKSBcCkBA
+IC0zMywxOSArNDgsMTkgQEAgQUNfREVGVU4oW2dsX0VYVEVSTl9JTkxJTkVdLAogICAgICAg
+ICAgICAgICYmIChkZWZpbmVkIF9fR05VQ19fIHx8IGRlZmluZWQgX19jcGx1c3BsdXMpKSBc
+CiAgICAgICAgICAgICB8fCAoZGVmaW5lZCBfRk9SVElGWV9TT1VSQ0UgJiYgMCA8IF9GT1JU
+SUZZX1NPVVJDRSBcCiAgICAgICAgICAgICAgICAgJiYgZGVmaW5lZCBfX0dOVUNfXyAmJiAh
+IGRlZmluZWQgX19jcGx1c3BsdXMpKSkpCi0jIGRlZmluZSBfR0xfRVhURVJOX0lOTElORV9B
+UFBMRV9CVUcKKyMgZGVmaW5lIF9HTF9FWFRFUk5fSU5MSU5FX1NUREhFQURFUl9CVUcKICNl
+bmRpZgogI2lmICgoX19HTlVDX18gXAogICAgICAgPyBkZWZpbmVkIF9fR05VQ19TVERDX0lO
+TElORV9fICYmIF9fR05VQ19TVERDX0lOTElORV9fIFwKICAgICAgIDogKDE5OTkwMUwgPD0g
+X19TVERDX1ZFUlNJT05fXyBcCiAgICAgICAgICAmJiAhZGVmaW5lZCBfX0hQX2NjIFwKICAg
+ICAgICAgICYmICEoZGVmaW5lZCBfX1NVTlBST19DICYmIF9fU1REQ19fKSkpIFwKLSAgICAg
+JiYgIWRlZmluZWQgX0dMX0VYVEVSTl9JTkxJTkVfQVBQTEVfQlVHKQorICAgICAmJiAhZGVm
+aW5lZCBfR0xfRVhURVJOX0lOTElORV9TVERIRUFERVJfQlVHKQogIyBkZWZpbmUgX0dMX0lO
+TElORSBpbmxpbmUKICMgZGVmaW5lIF9HTF9FWFRFUk5fSU5MSU5FIGV4dGVybiBpbmxpbmUK
+ICMgZGVmaW5lIF9HTF9FWFRFUk5fSU5MSU5FX0lOX1VTRQogI2VsaWYgKDIgPCBfX0dOVUNf
+XyArICg3IDw9IF9fR05VQ19NSU5PUl9fKSAmJiAhZGVmaW5lZCBfX1NUUklDVF9BTlNJX18g
+XAotICAgICAgICYmICFkZWZpbmVkIF9HTF9FWFRFUk5fSU5MSU5FX0FQUExFX0JVRykKKyAg
+ICAgICAmJiAhZGVmaW5lZCBfR0xfRVhURVJOX0lOTElORV9TVERIRUFERVJfQlVHKQogIyBp
+ZiBkZWZpbmVkIF9fR05VQ19HTlVfSU5MSU5FX18gJiYgX19HTlVDX0dOVV9JTkxJTkVfXwog
+ICAgLyogX19nbnVfaW5saW5lX18gc3VwcHJlc3NlcyBhIEdDQyA0LjIgZGlhZ25vc3RpYy4g
+ICovCiAjICBkZWZpbmUgX0dMX0lOTElORSBleHRlcm4gaW5saW5lIF9fYXR0cmlidXRlX18g
+KChfX2dudV9pbmxpbmVfXykpCi0tIAoxLjkuMwoK
+--------------070705000302050504040602--
 
