@@ -1,52 +1,62 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1XHz3C-0003Nr-Jy
-	for mharc-grub-devel@gnu.org; Thu, 14 Aug 2014 13:42:58 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:44719)
+	id 1XIAKU-0008Ox-C9
+	for mharc-grub-devel@gnu.org; Fri, 15 Aug 2014 01:45:34 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:51359)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1XHz34-0003Nj-Q0
-	for grub-devel@gnu.org; Thu, 14 Aug 2014 13:42:56 -0400
+	(envelope-from <zaphod@berentweb.com>) id 1XIAKM-0008Oj-Ky
+	for grub-devel@gnu.org; Fri, 15 Aug 2014 01:45:32 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1XHz2y-0005vs-Qq
-	for grub-devel@gnu.org; Thu, 14 Aug 2014 13:42:50 -0400
-Received: from mail-lb0-x22b.google.com ([2a00:1450:4010:c04::22b]:61548)
+	(envelope-from <zaphod@berentweb.com>) id 1XIAKG-00078x-Lp
+	for grub-devel@gnu.org; Fri, 15 Aug 2014 01:45:26 -0400
+Received: from mail-wg0-x229.google.com ([2a00:1450:400c:c00::229]:42704)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1XHz2y-0005vk-Iu
-	for grub-devel@gnu.org; Thu, 14 Aug 2014 13:42:44 -0400
-Received: by mail-lb0-f171.google.com with SMTP id l4so1121050lbv.2
-	for <grub-devel@gnu.org>; Thu, 14 Aug 2014 10:42:43 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	(envelope-from <zaphod@berentweb.com>) id 1XIAKG-00078t-De
+	for grub-devel@gnu.org; Fri, 15 Aug 2014 01:45:20 -0400
+Received: by mail-wg0-f41.google.com with SMTP id z12so1976965wgg.24
+	for <grub-devel@gnu.org>; Thu, 14 Aug 2014 22:45:19 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=berentweb.com; s=google;
 	h=date:from:to:cc:subject:message-id:in-reply-to:references
 	:mime-version:content-type:content-transfer-encoding;
-	bh=a8hFZgZWF2bXvrBM7PNRFtGFq4d5T2YNTcRrwbrF0TA=;
-	b=iXEH3Nr1xegxkCZM2tULC9r6UDmo/iZ71Z+jdR++Pi8Es7F0s9EUz/LZjtRhyEoLro
-	PzOeLus2jJRBFHEGntwsnXcsqi44WGxa1WuQLXpVtwHv1j8V/m4Awnh+snzFU/qwr06Z
-	LAM20b6RXHx5Le+A2iJgRLwfwa1LPb7xHQGEoYPHpFl9c0Om9rNrA4LFVffZmONrQj6Q
-	IIEINYHIK9xGRjOa8bs0QeHBjksaDNMokJIZdhTd8f49y1f+dBpZtIjL9tljx69LhZCD
-	RLWJJ/yFrpKgnJHR657LRNw0+LItb9KQdTay+dFKE54F7sme3DMzvLrhY9w9wWS936wd
-	5vdw==
-X-Received: by 10.152.121.98 with SMTP id lj2mr4982202lab.93.1408038163409;
-	Thu, 14 Aug 2014 10:42:43 -0700 (PDT)
-Received: from opensuse.site (ppp94-29-76-101.pppoe.spdop.ru. [94.29.76.101])
-	by mx.google.com with ESMTPSA id
-	bz10sm5210472lbb.10.2014.08.14.10.42.42 for <multiple recipients>
-	(version=SSLv3 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Thu, 14 Aug 2014 10:42:42 -0700 (PDT)
-Date: Thu, 14 Aug 2014 21:42:41 +0400
-From: Andrei Borzenkov <arvidjaar@gmail.com>
-To: Beeblebrox <zaphod@berentweb.com>
+	bh=tJD8zGM0cNv7LFq2kIcNx8EPVUvDPI2yRlcR3v3711I=;
+	b=Tk1nRZPnaFFhOJaWNp0vSDzC+No3R1uPiS93sgrQu/XYskcC9IrLKft5k84+jcPKkV
+	GJYAHyzTqFFiZpxutj0594qnsH5mYUXH6bG3idt+Cqpb9Ae9198IlawAggcQ8Rbdjm6A
+	eFFOngpu/doxHbRJWowIeoskNR9gmgeBl2UWM=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20130820;
+	h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
+	:references:mime-version:content-type:content-transfer-encoding;
+	bh=tJD8zGM0cNv7LFq2kIcNx8EPVUvDPI2yRlcR3v3711I=;
+	b=EAO6vfR8djl8g24J8AjG/fWuKVtvlu08G7eoZ3jf8+GKvLR7HTNXlXJvQZro7Uy5wO
+	GhrTB+KQMYuhZL/e9Sc/b2CXKnYAdEuksZ47hf25MHsOToGA9R2RQnLkfdag/vuS05D6
+	zTncBHxP0PcZcfU/GyZ8SfASi3fy4GUIx67nq6ryEgbe5IDxOX7bZHi3eVsm4fdnZl6k
+	yJ0/+wWp5P0WEZOb880YQ3dXScqou5wWpDJePqs6h38qsO0Tm673GPTEacaBkz7srOXa
+	jDo2PD2vSiQ1aH6Ngi0mV6skxrp/+uUjQbukS3jX33Z9DulfKy9lQ/nVs5ECNxs8DmH9
+	+pFw==
+X-Gm-Message-State: ALoCoQn16wJcGfuFG4i+/xmIQs9KAFKBS46iqd0ZTagwpzsuyALD+pA1+A5bkkLMbETqCtyCsK/8
+X-Received: by 10.180.37.241 with SMTP id b17mr18021703wik.70.1408081519204;
+	Thu, 14 Aug 2014 22:45:19 -0700 (PDT)
+Received: from rsbsd.rsb ([83.66.210.160])
+	by mx.google.com with ESMTPSA id m5sm3389665wiz.19.2014.08.14.22.45.17
+	for <multiple recipients>
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Thu, 14 Aug 2014 22:45:18 -0700 (PDT)
+Date: Fri, 15 Aug 2014 08:45:06 +0300
+From: Beeblebrox <zaphod@berentweb.com>
+To: Andrei Borzenkov <arvidjaar@gmail.com>
 Subject: Re: Two grub problems on FreeBSD
-Message-ID: <20140814214241.49788fc9@opensuse.site>
-In-Reply-To: <20140814203515.6bf3717a@rsbsd.rsb>
+Message-ID: <20140815084506.066317d5@rsbsd.rsb>
+In-Reply-To: <20140814214241.49788fc9@opensuse.site>
 References: <20140814161724.1e376c65@rsbsd.rsb>
 	<20140814210444.7bf9a68f@opensuse.site>
 	<20140814203515.6bf3717a@rsbsd.rsb>
-X-Mailer: Claws Mail 3.9.2 (GTK+ 2.24.22; x86_64-suse-linux-gnu)
-Mime-Version: 1.0
-Content-Type: text/plain; charset=KOI8-R
-Content-Transfer-Encoding: 8bit
+	<20140814214241.49788fc9@opensuse.site>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4010:c04::22b
+X-Received-From: 2a00:1450:400c:c00::229
 Cc: The development of GNU GRUB <grub-devel@gnu.org>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
@@ -60,29 +70,22 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 14 Aug 2014 17:42:57 -0000
+X-List-Received-Date: Fri, 15 Aug 2014 05:45:32 -0000
 
-В Thu, 14 Aug 2014 20:35:15 +0300
-Beeblebrox <zaphod@berentweb.com> пишет:
 
-> 
-> > Fixed but how did you manage to not have grub-probe?
-> Sorry, what?
+> So please try to bisect grub to find which commit broke it. The last
+> commit related to zfs was Wed Dec 18 23:39:49 2013 so it must be
+> something else (or something changed in your environment - compiler,
+> linker ...)
 
-The only place where this error happens is when grub-probe is not found.
+That's not the issue - the commit that "broke it" was a zpool upgrade some =
+3-4 moths ago. Since then, there has been a second zpool upgrade as well. T=
+his means the grub code is two versions behind the latest zfs version on Fr=
+eeBSD's head.
 
-> Did you mean gnu_gettext? (it's installed)
->  
-> > > 2. grub no longer recognizes latest version of zfs file systems
-> > > # grub-probe -d dev/ada1p1 =>
-> > > grub-probe: error: unknown filesystem.
-> 
-> > Do you mean - it recognized it before but does not recognize now? When
-> > was this "before" then?
-> Yes, that's what I mean. "Before" was about 3-4 months ago.
+It's not grub code that broke, it's zfs code that moved ahead... grub-probe=
+ could no longer detect the fs after my upgrade of the zpool.
 
-So please try to bisect grub to find which commit broke it. The last
-commit related to zfs was Wed Dec 18 23:39:49 2013 so it must be
-something else (or something changed in your environment - compiler,
-linker ...)
+--=20
+FreeBSD_amd64_11-Current_RadeonKMS
 
