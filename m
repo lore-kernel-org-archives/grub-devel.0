@@ -1,55 +1,32 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1XIJDD-0000X4-Ij
-	for mharc-grub-devel@gnu.org; Fri, 15 Aug 2014 11:14:39 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:57631)
+	id 1XJs22-0006t2-CR
+	for mharc-grub-devel@gnu.org; Tue, 19 Aug 2014 18:37:34 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:58303)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1XIJD6-0000WD-IB
-	for grub-devel@gnu.org; Fri, 15 Aug 2014 11:14:37 -0400
+	(envelope-from <valentin@unimplemented.org>) id 1XJs1v-0006sM-Tp
+	for grub-devel@gnu.org; Tue, 19 Aug 2014 18:37:32 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1XIJD1-0005D4-IU
-	for grub-devel@gnu.org; Fri, 15 Aug 2014 11:14:32 -0400
-Received: from mail-lb0-x243.google.com ([2a00:1450:4010:c04::243]:64610)
+	(envelope-from <valentin@unimplemented.org>) id 1XJs1r-0004GE-A1
+	for grub-devel@gnu.org; Tue, 19 Aug 2014 18:37:27 -0400
+Received: from r12.unimplemented.org ([141.0.20.126]:38994)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1XIJD1-0005D0-B6
-	for grub-devel@gnu.org; Fri, 15 Aug 2014 11:14:27 -0400
-Received: by mail-lb0-f195.google.com with SMTP id z11so666581lbi.10
-	for <grub-devel@gnu.org>; Fri, 15 Aug 2014 08:14:26 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=date:from:to:cc:subject:message-id:in-reply-to:references
-	:mime-version:content-type:content-transfer-encoding;
-	bh=yRNiCXpzbp0kOCYJJ/D2txDiseP5ONumeuIUzPjfQlE=;
-	b=DILDgwzxKHONkkdobUUB2CmG11Wy3tdz/aDz3+r16ijx5LceLY6/zY7tCiWQOvF/8D
-	XAlA3sb8VtaBfy+GWmblkmukbR6K9fFqqguX0DIki3ClHCkzVQOxCorJ8CcnS+Y8Xlup
-	j7W2V7AayJ17Y3Sp8TjjkkbC7SW9ku1kJM3GZi+DXNm7p9OiV2KeI0izoL/FOpID6aB+
-	xuyKhF/tIIzknA+hMNvzSp/noO8nfhBx5qSu12HZimA0gxtDcYrRDZMEzUqAGLkpswn8
-	g/fsOUzCoCjyRXCj2T4r5I0cDDM6AtRUyZHnxOE1HnIGJbX366mgXICfhrtKCZB2g4UR
-	MMkA==
-X-Received: by 10.152.203.232 with SMTP id kt8mr12433609lac.27.1408115665945; 
-	Fri, 15 Aug 2014 08:14:25 -0700 (PDT)
-Received: from opensuse.site (ppp94-29-76-101.pppoe.spdop.ru. [94.29.76.101])
-	by mx.google.com with ESMTPSA id
-	f2sm13140679lbo.2.2014.08.15.08.14.25 for <multiple recipients>
-	(version=SSLv3 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Fri, 15 Aug 2014 08:14:25 -0700 (PDT)
-Date: Fri, 15 Aug 2014 19:14:24 +0400
-From: Andrei Borzenkov <arvidjaar@gmail.com>
-To: Beeblebrox <zaphod@berentweb.com>
-Subject: Re: Two grub problems on FreeBSD
-Message-ID: <20140815191424.760a1231@opensuse.site>
-In-Reply-To: <20140815084506.066317d5@rsbsd.rsb>
-References: <20140814161724.1e376c65@rsbsd.rsb>
-	<20140814210444.7bf9a68f@opensuse.site>
-	<20140814203515.6bf3717a@rsbsd.rsb>
-	<20140814214241.49788fc9@opensuse.site>
-	<20140815084506.066317d5@rsbsd.rsb>
-X-Mailer: Claws Mail 3.9.2 (GTK+ 2.24.22; x86_64-suse-linux-gnu)
-Mime-Version: 1.0
-Content-Type: text/plain; charset=KOI8-R
-Content-Transfer-Encoding: 8bit
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:4010:c04::243
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
+	(envelope-from <valentin@unimplemented.org>) id 1XJs1r-0004Fk-3Y
+	for grub-devel@gnu.org; Tue, 19 Aug 2014 18:37:23 -0400
+Content-Type: text/plain; charset=windows-1252
+Mime-Version: 1.0 (Mac OS X Mail 7.3 \(1878.6\))
+Subject: Re: [PATCH] Fix ACPI halt for certain DSDTs
+From: Valentin Dornauer <valentin@unimplemented.org>
+In-Reply-To: <2BBD5AEB-2337-4C89-8ADF-B92BDBD11CBF@unimplemented.org>
+Date: Wed, 20 Aug 2014 00:30:13 +0200
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <CFA9E243-2F0B-469C-96C7-982B9CDDAD6E@unimplemented.org>
+References: <3DE0DB36-391C-4CC0-8285-7CFDC56287EC@unimplemented.org>
+	<20140702215620.1d67dd4c@opensuse.site>
+	<2BBD5AEB-2337-4C89-8ADF-B92BDBD11CBF@unimplemented.org>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
+X-Received-From: 141.0.20.126
+Cc: Andrey Borzenkov <arvidjaar@gmail.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -62,22 +39,72 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 15 Aug 2014 15:14:37 -0000
+X-List-Received-Date: Tue, 19 Aug 2014 22:37:32 -0000
 
-В Fri, 15 Aug 2014 08:45:06 +0300
-Beeblebrox <zaphod@berentweb.com> пишет:
+Hello GRUB people,
+any news on this patch? I=92d be glad to clarify any open issues.
 
-> 
-> > So please try to bisect grub to find which commit broke it. The last
-> > commit related to zfs was Wed Dec 18 23:39:49 2013 so it must be
-> > something else (or something changed in your environment - compiler,
-> > linker ...)
-> 
-> That's not the issue - the commit that "broke it" was a zpool upgrade some 3-4 moths ago. Since then, there has been a second zpool upgrade as well. This means the grub code is two versions behind the latest zfs version on FreeBSD's head.
-> 
-> It's not grub code that broke, it's zfs code that moved ahead... grub-probe could no longer detect the fs after my upgrade of the zpool.
-> 
+Thanks!
+Valentin
 
-I suggest you contact directly Massimo Maggi <me@massimo-maggi.eu> who
-did ZFS patches recently.
+On 3 Jul 2014, at 16:00, Valentin Dornauer <valentin@unimplemented.org> =
+wrote:
+
+> Thanks for the review, Andrey.
+>=20
+> On 2 Jul 2014, at 19:56, Andrey Borzenkov <arvidjaar@gmail.com> wrote:
+>>> +	in skip_ext_op(), correctly parse OpRegionOp (TermArgs aren't =
+always
+>>> +	simply strings!); add function to skip TermArgs.
+>>=20
+>> It does not really parse every possible value of Type2Opcode, so =
+commit
+>> message should probably reflect it.
+> Done, I hope it=92s clearer now.
+>=20
+>>=20
+>>> +    case GRUB_ACPI_OPCODE_ADD:
+>>> +    case GRUB_ACPI_OPCODE_CONCAT:
+>>> +    case GRUB_ACPI_OPCODE_SUBTRACT:
+>>> +    case GRUB_ACPI_OPCODE_MULTIPLY:
+>>> ...
+>>=20
+>> Sort by name?
+> Done.
+>=20
+>>=20
+>>> +      if (add =3D=3D 0)
+>>> +        return 0;
+>>=20
+>> You use if (!add) in another places. Let's be consistent :)
+> Right, done.
+>=20
+>>=20
+>>>    GRUB_ACPI_OPCODE_NAME =3D 8, GRUB_ACPI_OPCODE_BYTE_CONST =3D =
+0x0a,
+>>> +    GRUB_ACPI_OPCODE_ALIAS =3D 0x06,
+>>=20
+>> Looks like list is ordered by opcode value, so it should go between
+>> GRUB_ACPI_OPCODE_NAME and GRUB_ACPI_OPCODE_BYTE_CONST. Same also next =
+hunk.
+> Done.
+>=20
+>>=20
+>>> +    GRUB_ACPI_OPCODE_CONCATRES =3D 0x80,
+>>=20
+>> In my copy of ACPI spec ConcatRes has opcode 0x84.
+> Good catch, don=92t know how that slipped through. While verifying the =
+other opcodes
+> I stumbled upon some additional opcodes with the same operands: ModOp, =
+IndexOp,
+> ToStringOp. I also included them in the new patch set.
+>=20
+> - Valentin
+>=20
+> <0001-Fix-ACPI-halt-for-certain-DSDTs.patch>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+
 
