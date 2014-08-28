@@ -1,51 +1,32 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1XN1xl-0006bs-Q9
-	for mharc-grub-devel@gnu.org; Thu, 28 Aug 2014 11:50:13 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:53737)
+	id 1XN6DI-0000DP-I9
+	for mharc-grub-devel@gnu.org; Thu, 28 Aug 2014 16:22:32 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:48601)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1XN1xa-0006V0-S1
-	for grub-devel@gnu.org; Thu, 28 Aug 2014 11:50:11 -0400
+	(envelope-from <pfsmorigo@beren>) id 1XN6DB-0000CW-NO
+	for grub-devel@gnu.org; Thu, 28 Aug 2014 16:22:30 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1XN1xR-0008Lo-R8
-	for grub-devel@gnu.org; Thu, 28 Aug 2014 11:50:02 -0400
-Received: from mail-lb0-x22e.google.com ([2a00:1450:4010:c04::22e]:61578)
+	(envelope-from <pfsmorigo@beren>) id 1XN6D7-000815-7u
+	for grub-devel@gnu.org; Thu, 28 Aug 2014 16:22:25 -0400
+Received: from [177.91.79.176] (port=45700 helo=beren)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1XN1xR-0008Le-Ja
-	for grub-devel@gnu.org; Thu, 28 Aug 2014 11:49:53 -0400
-Received: by mail-lb0-f174.google.com with SMTP id p9so1129143lbv.5
-	for <grub-devel@gnu.org>; Thu, 28 Aug 2014 08:49:52 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=date:from:to:cc:subject:message-id:in-reply-to:references
-	:mime-version:content-type:content-transfer-encoding;
-	bh=PbUwEzygJysYPSDgQgG6EbRwwRGlmmw5inRvvC5XqLc=;
-	b=Loh/PWcYbVxlgNsE2x+V89rbIYoYsH04rLFXrVQtVxR3kLUT/fSGXF30vJPsPEWqTv
-	CXDjapcapOx/u6MQ0MB5RIfAf5F9PSGWbsi17+GlIWMCQeB8lBGoA2/4Rt/Oj3z/MpoV
-	yjTtQ1Ua1WZGm2j3sDcLBviPGlvPyWrjhtYb9DSbwBXIxtT4R5gDMxMX4LoUFvvUBn+K
-	xciRS2zet+EMZXTa1ZqpSJD+e1VOSHJOhUHOE78E3lR/1Vco69yPP5qDV+67bPLX7W7D
-	TebTv/JcTPrY6qlneNjCcoI/NzSXQvjoCDJnncB6rrD+Ox82C/VxrSkDNVWOTmWVGuXo
-	bEIw==
-X-Received: by 10.152.27.134 with SMTP id t6mr5346979lag.56.1409240992191;
-	Thu, 28 Aug 2014 08:49:52 -0700 (PDT)
-Received: from opensuse.site ([37.190.69.201])
-	by mx.google.com with ESMTPSA id ai1sm6543312lbd.12.2014.08.28.08.49.50
-	for <multiple recipients>
-	(version=SSLv3 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Thu, 28 Aug 2014 08:49:51 -0700 (PDT)
-Date: Thu, 28 Aug 2014 19:49:47 +0400
-From: Andrei Borzenkov <arvidjaar@gmail.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: does grub understand LVM raid1 layouts?
-Message-ID: <20140828194947.491c71c4@opensuse.site>
-In-Reply-To: <CAB=GcTL+=4NWTxBw1Tq_tLVmFA-zf0O20tPdwkeS4PY_S-=e4Q@mail.gmail.com>
-References: <CAB=GcTL+=4NWTxBw1Tq_tLVmFA-zf0O20tPdwkeS4PY_S-=e4Q@mail.gmail.com>
-X-Mailer: Claws Mail 3.9.2 (GTK+ 2.24.22; x86_64-suse-linux-gnu)
-Mime-Version: 1.0
-Content-Type: text/plain; charset=KOI8-R
-Content-Transfer-Encoding: 8bit
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:4010:c04::22e
-Cc: buffer.g.overflow@gmail.com
+	(envelope-from <pfsmorigo@beren>) id 1XN6D6-000807-6z
+	for grub-devel@gnu.org; Thu, 28 Aug 2014 16:22:21 -0400
+Received: from beren (localhost.localdomain [127.0.0.1])
+	by beren (8.14.7/8.14.7) with ESMTP id s7SJvDDx004132;
+	Thu, 28 Aug 2014 16:57:14 -0300
+Received: (from pfsmorigo@localhost)
+	by beren (8.14.7/8.14.7/Submit) id s7SJvC4O003336;
+	Thu, 28 Aug 2014 16:57:12 -0300
+From: Paulo Flabiano Smorigo <pfsmorigo@linux.vnet.ibm.com>
+To: grub-devel@gnu.org
+Subject: [RFC PATCH 0/3] grub powerpc64 little-endian enablement
+Date: Thu, 28 Aug 2014 16:56:02 -0300
+Message-Id: <1409255765-3209-1-git-send-email-pfsmorigo@linux.vnet.ibm.com>
+X-Mailer: git-send-email 1.8.1.4
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 177.91.79.176
+Cc: Paulo Flabiano Smorigo <pfsmorigo@br.ibm.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -58,35 +39,61 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 28 Aug 2014 15:50:12 -0000
+X-List-Received-Date: Thu, 28 Aug 2014 20:22:30 -0000
 
-В Thu, 28 Aug 2014 14:31:30 +0100
-Bayard Bell <buffer.g.overflow@gmail.com> пишет:
+From: Paulo Flabiano Smorigo <pfsmorigo@br.ibm.com>
 
-> In moving my boot device to mirrored LVM under Debian jessie, I ended up
-> unable to boot. I thought my problem was that I failed to run install-grub
-> after adding GRUB_PRELOAD_MODULES=lvm to /etc/default/grub, but when I
-> finally sorted out a working PXE image for rescue, I found that I was
-> unable to install while mirrored. That appears to be in part because Debian
-> has taken upgrades to LVM2 that change the default mirroring layout from
-> "mirror" to "raid1" (mirror_segtype_default = "raid1" in /etc/lvm/lvm.conf;
-> the lvm pages are also clear on this distinction and the defaults), which
-> results in an inability to successfully probe /boot/grub, which breaks
-> grub-install. The clearest indication I could find of this as likely root
-> cause was a debug message from grub-probe "Unknown LVM format raid1".
-> Looking at the source head, it appears that there's first a check for raidX
-> in lines 580-583 of grub-core/disk/lvm.c but that the subsequent switch at
-> lines 587-600 provides for raid[456] but not raid1, which isn't defined in
-> include/grub/diskfilter.h.
-> 
+Hi,
 
-Is there functional difference (to the extent grub is using it) between
-mirror and raid1 in LVM? If not, just use GRUB_DISKFILTER_MIRROR in
-this case.
+At the beginning of the year we provide a patchset that enabled GRUB for
+little-endian PowerPC. Our approach at the time was to build GRUB itself and
+its tools in 64-bit little-endian. One of the reasons of build in 64-bit is
+to avoid 32-bit dependencies in the distro and build a system entirely 64-bit.
 
-> I'm looking at doing a bit more debug to confirm this before assessing fix
-> options, but am I on the right track thus far?
-> 
+This patchset was not welcomed at the time because it would bring a
+high-maintainance-cost, without real gain since it could just be cross-compiled.
 
-Yes. Patch is appreciated.
+After that, Brent Baude, Vladmir (phcoder) and I started to work in a solution
+that would cross-compile but without 32-bit dependencies. This patchset is the
+result of this new approach. It's based on the work of Brent Baude, Vladimir
+(phcoder), and Tomohiro.
+
+It can be devided in two parts:
+
+  1) Skip libgcc dependency just for ppc64el (patch 1 and 2);
+  2) Check elf endianess and byteswap if necessary (patch 3);
+
+The result is GRUB itself in 32-bit BE and its tools in 64-bit LE. This solution
+satisfies the needs of the distros. I tested it in three different distros, in
+both endianess and it's fine.
+
+If thoses patches were accepted we will have an official solution. Nowadays,
+distros are taking diffrent approachs. Some of then are using the original
+solutions and others are using cross-compiler.
+
+--
+Paulo Flabiano Smorigo
+IBM Linux Technology Center
+
+
+Paulo Flabiano Smorigo (3):
+  Add powerpc little-endian (ppc64le) flags
+  Files reorganization and include some libgcc fuctions
+  Suport for bi-endianess in elf file
+
+ configure.ac                         |  17 ++++-
+ grub-core/Makefile.am                |   2 +
+ grub-core/Makefile.core.def          |   1 +
+ grub-core/kern/elf.c                 |  60 +++++++++++++++-
+ grub-core/kern/elfXX.c               |  73 ++++++++++++++++++++
+ grub-core/kern/misc.c                | 107 ++++++++++++++++++++++++++++
+ grub-core/kern/powerpc/compiler-rt.S | 130 +++++++++++++++++++++++++++++++++++
+ include/grub/compiler.h              |  61 ++++++++++++++++
+ include/grub/libgcc.h                |  67 ------------------
+ 9 files changed, 447 insertions(+), 71 deletions(-)
+ create mode 100644 grub-core/kern/powerpc/compiler-rt.S
+
+-- 
+1.8.1.4
+
 
