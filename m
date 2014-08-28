@@ -1,46 +1,41 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1XMC2S-0005uV-M5
-	for mharc-grub-devel@gnu.org; Tue, 26 Aug 2014 04:23:36 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:43764)
+	id 1XMzni-0004uq-Hg
+	for mharc-grub-devel@gnu.org; Thu, 28 Aug 2014 09:31:42 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:51744)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1XMC2Q-0005uP-GW
-	for grub-devel@gnu.org; Tue, 26 Aug 2014 04:23:35 -0400
+	(envelope-from <buffer.g.overflow@gmail.com>) id 1XMznc-0004uB-KG
+	for grub-devel@gnu.org; Thu, 28 Aug 2014 09:31:41 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1XMC2P-0000M3-8q
-	for grub-devel@gnu.org; Tue, 26 Aug 2014 04:23:34 -0400
-Received: from mail-lb0-x22f.google.com ([2a00:1450:4010:c04::22f]:41781)
+	(envelope-from <buffer.g.overflow@gmail.com>) id 1XMznX-0006PW-Ra
+	for grub-devel@gnu.org; Thu, 28 Aug 2014 09:31:36 -0400
+Received: from mail-ob0-x233.google.com ([2607:f8b0:4003:c01::233]:56440)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1XMC2P-0000Ls-15
-	for grub-devel@gnu.org; Tue, 26 Aug 2014 04:23:33 -0400
-Received: by mail-lb0-f175.google.com with SMTP id c11so940117lbj.20
-	for <grub-devel@gnu.org>; Tue, 26 Aug 2014 01:23:32 -0700 (PDT)
+	(envelope-from <buffer.g.overflow@gmail.com>) id 1XMznX-0006PO-Nf
+	for grub-devel@gnu.org; Thu, 28 Aug 2014 09:31:31 -0400
+Received: by mail-ob0-f179.google.com with SMTP id uz6so594292obc.24
+	for <grub-devel@gnu.org>; Thu, 28 Aug 2014 06:31:30 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	bh=DR/hBcRW3dkHZ319vcLGa3Kv+YF1MQa8nrRTLRomzT4=;
-	b=RN1gOUb7vZHpQNo7K9j96kZmh09F38VsXKtTgEbW+d0kIviex1HXRtd708gYycnjKi
-	BSfVpyY+Pntu9WU+mAdHxLVtzTfk1aDCMFAxwz1K943RUrIgIXbXW4AOc5J/Hs7ChJoR
-	rqib/ryoaXYtwpcKjB1G5IUn+54tfCb13kcSc0kAu4ncrBMY8Ne63jW2ChISkPYE6J8/
-	vaJ1Q6QEYmcEy9ACON8ffK9AgLYvACssUiJpO3kMJ5wTS6lM0/LEsjvyMDBvNKN6CS+t
-	WXMo0FyIgRNDcF40eHsj/Z7PKhY1KOoQaz8assXAcvbqEfAsYCTs6QE+hPttJqX9jfpR
-	IPKg==
+	h=mime-version:date:message-id:subject:from:to:content-type;
+	bh=d6Cc3Pqbwo9WPwLtTkYMvL3rdDA5XcMXXtB6VINgKjY=;
+	b=wvbhVLfuIa4aTv/d9pjtjRuw7dAbr6MFHx2EfQolbdMz50Jg9ZacOm7o6IiruRMnDz
+	eGRqOTbGs1rjjSuAWWRV9RPCXktwBTRE2INXaQEHb7lclM6vfRqNYqfk/oQnNJt7Leb9
+	uFaIYgGRRSUPFxufge1qGui76IXFliYbWEXFPOrn5Md04h7YeY1aUZetBczvNA4E7ksQ
+	qSnmKTVFW/uG1nrcILMChgwJkXyNNFETvF54yofxgf5ut2tG8u2D/PQKeRMXxs4oYmoq
+	OezR8tuYgJMQBltcUWxFHYiak4GW86kFqFIqwREzVglHWt9/d5WRKspKB8k22yoHrS4s
+	BgcA==
 MIME-Version: 1.0
-X-Received: by 10.152.9.170 with SMTP id a10mr12917400lab.79.1409041412037;
-	Tue, 26 Aug 2014 01:23:32 -0700 (PDT)
-Received: by 10.112.123.212 with HTTP; Tue, 26 Aug 2014 01:23:31 -0700 (PDT)
-In-Reply-To: <CAA91j0VwwNrjc4Tjzyx=NUqyXU0-AJge_FEeLiPMWk4auy2utw@mail.gmail.com>
-References: <20140825222907.GA22063@riva.ucam.org>
-	<CAA91j0VwwNrjc4Tjzyx=NUqyXU0-AJge_FEeLiPMWk4auy2utw@mail.gmail.com>
-Date: Tue, 26 Aug 2014 12:23:31 +0400
-Message-ID: <CAA91j0Xg2SmzjKctNXZ7B6objYqM49L8RVp0FLerL+ix1Nji=g@mail.gmail.com>
-Subject: Re: mips-arc build failure on xz_decompress.img
-From: Andrei Borzenkov <arvidjaar@gmail.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+X-Received: by 10.182.38.138 with SMTP id g10mr3549708obk.21.1409232690771;
+	Thu, 28 Aug 2014 06:31:30 -0700 (PDT)
+Received: by 10.76.35.195 with HTTP; Thu, 28 Aug 2014 06:31:30 -0700 (PDT)
+Date: Thu, 28 Aug 2014 14:31:30 +0100
+Message-ID: <CAB=GcTL+=4NWTxBw1Tq_tLVmFA-zf0O20tPdwkeS4PY_S-=e4Q@mail.gmail.com>
+Subject: does grub understand LVM raid1 layouts?
+From: Bayard Bell <buffer.g.overflow@gmail.com>
+To: grub-devel@gnu.org
+Content-Type: multipart/alternative; boundary=001a11c2ec5af07d700501b08de6
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4010:c04::22f
+X-Received-From: 2607:f8b0:4003:c01::233
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -53,48 +48,56 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 26 Aug 2014 08:23:35 -0000
+X-List-Received-Date: Thu, 28 Aug 2014 13:31:41 -0000
 
-On Tue, Aug 26, 2014 at 8:52 AM, Andrei Borzenkov <arvidjaar@gmail.com> wro=
-te:
-> On Tue, Aug 26, 2014 at 2:29 AM, Colin Watson <cjwatson@ubuntu.com> wrote=
-:
->> I tried to enable the mips-arc platform in Debian.  When test-building,
->> I first ran into a GCC uninitialised warning (promoted to an error by
->> -Werror), which I fixed in
->> http://git.savannah.gnu.org/gitweb/?p=3Dgrub.git;a=3Dcommitdiff;h=3D1de3=
-a48098053aaebd35232bd73e3ce3f3fdf51c.
->> Following that, I get:
->>
->>   if test x0 =3D x1; then   ../grub-macho2img xz_decompress.image xz_dec=
-ompress.img; else   objcopy  -O binary  --strip-unneeded -R .note -R .comme=
-nt -R .note.gnu.build-id -R .reginfo -R .rel.dyn -R .note.gnu.gold-version =
-xz_decompress.image xz_decompress.img; fi
->>   BFD: Warning: Writing section `.text' to huge (ie negative) file offse=
-t 0x87cfff48.
->>   BFD: Warning: Writing section `.rodata' to huge (ie negative) file off=
-set 0x87d027b8.
->>   BFD: Warning: Writing section `.data.rel.ro' to huge (ie negative) fil=
-e offset 0x87d02834.
->>   BFD: Warning: Writing section `.data' to huge (ie negative) file offse=
-t 0x87d02898.
->>   BFD: Warning: Writing section `.got' to huge (ie negative) file offset=
- 0x87d028a8.
->>   objcopy:xz_decompress.img[.text]: File truncated
->>   Makefile:41738: recipe for target 'xz_decompress.img' failed
->>   make[5]: *** [xz_decompress.img] Error 1
->>
->> Any idea what's going on here?  Let me know if I need to provide more
->> information.
->>
->
->
-> Looks similar to
-> http://www.linux-mips.org/archives/linux-mips/2006-06/msg00028.html.
+--001a11c2ec5af07d700501b08de6
+Content-Type: text/plain; charset=UTF-8
 
-To be more precise - Makefile is using
--Wl,-Ttext,$(TARGET_DECOMPRESSOR_LINK_ADDR) with
-TARGET_DECOMPRESSOR_LINK_ADDR=3D0x88100000 for MIPS. It may need to
-explicitly specify start address for other sections as well, somewhere
-near 0x88100000.
+In moving my boot device to mirrored LVM under Debian jessie, I ended up
+unable to boot. I thought my problem was that I failed to run install-grub
+after adding GRUB_PRELOAD_MODULES=lvm to /etc/default/grub, but when I
+finally sorted out a working PXE image for rescue, I found that I was
+unable to install while mirrored. That appears to be in part because Debian
+has taken upgrades to LVM2 that change the default mirroring layout from
+"mirror" to "raid1" (mirror_segtype_default = "raid1" in /etc/lvm/lvm.conf;
+the lvm pages are also clear on this distinction and the defaults), which
+results in an inability to successfully probe /boot/grub, which breaks
+grub-install. The clearest indication I could find of this as likely root
+cause was a debug message from grub-probe "Unknown LVM format raid1".
+Looking at the source head, it appears that there's first a check for raidX
+in lines 580-583 of grub-core/disk/lvm.c but that the subsequent switch at
+lines 587-600 provides for raid[456] but not raid1, which isn't defined in
+include/grub/diskfilter.h.
+
+I'm looking at doing a bit more debug to confirm this before assessing fix
+options, but am I on the right track thus far?
+
+Cheers,
+Bayard
+
+--001a11c2ec5af07d700501b08de6
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr">In moving my boot device to mirrored LVM under Debian jess=
+ie, I ended up unable to boot. I thought my problem was that I failed to ru=
+n install-grub after adding GRUB_PRELOAD_MODULES=3Dlvm to /etc/default/grub=
+, but when I finally sorted out a working PXE image for rescue, I found tha=
+t I was unable to install while mirrored. That appears to be in part becaus=
+e Debian has taken upgrades to LVM2 that change the default mirroring layou=
+t from &quot;mirror&quot; to &quot;raid1&quot; (mirror_segtype_default =3D =
+&quot;raid1&quot; in /etc/lvm/lvm.conf; the lvm pages are also clear on thi=
+s distinction and the defaults), which results in an inability to successfu=
+lly probe /boot/grub, which breaks grub-install. The clearest indication I =
+could find of this as likely root cause was a debug message from grub-probe=
+ &quot;Unknown LVM format raid1&quot;. Looking at the source head, it appea=
+rs that there&#39;s first a check for raidX in lines 580-583 of grub-core/d=
+isk/lvm.c but that the subsequent switch at lines 587-600 provides for raid=
+[456] but not raid1, which isn&#39;t defined in include/grub/diskfilter.h.<=
+div>
+<br></div><div>I&#39;m looking at doing a bit more debug to confirm this be=
+fore assessing fix options, but am I on the right track thus far?</div><div=
+><br></div><div>Cheers,</div><div>Bayard</div></div>
+
+--001a11c2ec5af07d700501b08de6--
 
