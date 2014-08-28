@@ -1,32 +1,34 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1XN6DI-0000DP-I9
-	for mharc-grub-devel@gnu.org; Thu, 28 Aug 2014 16:22:32 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:48601)
+	id 1XN6DK-0000GK-PV
+	for mharc-grub-devel@gnu.org; Thu, 28 Aug 2014 16:22:34 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:48623)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <pfsmorigo@beren>) id 1XN6DB-0000CW-NO
-	for grub-devel@gnu.org; Thu, 28 Aug 2014 16:22:30 -0400
+	(envelope-from <pfsmorigo@beren>) id 1XN6DD-0000CX-GW
+	for grub-devel@gnu.org; Thu, 28 Aug 2014 16:22:31 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <pfsmorigo@beren>) id 1XN6D7-000815-7u
-	for grub-devel@gnu.org; Thu, 28 Aug 2014 16:22:25 -0400
+	(envelope-from <pfsmorigo@beren>) id 1XN6D7-00081C-Un
+	for grub-devel@gnu.org; Thu, 28 Aug 2014 16:22:27 -0400
 Received: from [177.91.79.176] (port=45700 helo=beren)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <pfsmorigo@beren>) id 1XN6D6-000807-6z
+	(envelope-from <pfsmorigo@beren>) id 1XN6D7-000807-LQ
 	for grub-devel@gnu.org; Thu, 28 Aug 2014 16:22:21 -0400
 Received: from beren (localhost.localdomain [127.0.0.1])
-	by beren (8.14.7/8.14.7) with ESMTP id s7SJvDDx004132;
-	Thu, 28 Aug 2014 16:57:14 -0300
+	by beren (8.14.7/8.14.7) with ESMTP id s7SJwL99005008;
+	Thu, 28 Aug 2014 16:58:21 -0300
 Received: (from pfsmorigo@localhost)
-	by beren (8.14.7/8.14.7/Submit) id s7SJvC4O003336;
-	Thu, 28 Aug 2014 16:57:12 -0300
+	by beren (8.14.7/8.14.7/Submit) id s7SJwKuf004218;
+	Thu, 28 Aug 2014 16:58:20 -0300
 From: Paulo Flabiano Smorigo <pfsmorigo@linux.vnet.ibm.com>
 To: grub-devel@gnu.org
-Subject: [RFC PATCH 0/3] grub powerpc64 little-endian enablement
-Date: Thu, 28 Aug 2014 16:56:02 -0300
-Message-Id: <1409255765-3209-1-git-send-email-pfsmorigo@linux.vnet.ibm.com>
+Subject: [RFC PATCH 1/3] Add powerpc little-endian (ppc64le) flags
+Date: Thu, 28 Aug 2014 16:56:03 -0300
+Message-Id: <1409255765-3209-2-git-send-email-pfsmorigo@linux.vnet.ibm.com>
 X-Mailer: git-send-email 1.8.1.4
+In-Reply-To: <1409255765-3209-1-git-send-email-pfsmorigo@linux.vnet.ibm.com>
+References: <1409255765-3209-1-git-send-email-pfsmorigo@linux.vnet.ibm.com>
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 X-Received-From: 177.91.79.176
-Cc: Paulo Flabiano Smorigo <pfsmorigo@br.ibm.com>
+Cc: Paulo Flabiano Smorigo <pfsmorigo@linux.vnet.ibm.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -39,60 +41,96 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 28 Aug 2014 20:22:30 -0000
+X-List-Received-Date: Thu, 28 Aug 2014 20:22:32 -0000
 
-From: Paulo Flabiano Smorigo <pfsmorigo@br.ibm.com>
+libgcc dependency was removed *just* for this target because
+the distros that use ppc64el doesn't have 32-bit support on it.
 
-Hi,
+* configure.ac: Add targets for powerpc64el and skip libgcc.
+* Makefile.am: Likewise.
+---
+ configure.ac          | 17 +++++++++++++++--
+ grub-core/Makefile.am |  2 ++
+ 2 files changed, 17 insertions(+), 2 deletions(-)
 
-At the beginning of the year we provide a patchset that enabled GRUB for
-little-endian PowerPC. Our approach at the time was to build GRUB itself and
-its tools in 64-bit little-endian. One of the reasons of build in 64-bit is
-to avoid 32-bit dependencies in the distro and build a system entirely 64-bit.
-
-This patchset was not welcomed at the time because it would bring a
-high-maintainance-cost, without real gain since it could just be cross-compiled.
-
-After that, Brent Baude, Vladmir (phcoder) and I started to work in a solution
-that would cross-compile but without 32-bit dependencies. This patchset is the
-result of this new approach. It's based on the work of Brent Baude, Vladimir
-(phcoder), and Tomohiro.
-
-It can be devided in two parts:
-
-  1) Skip libgcc dependency just for ppc64el (patch 1 and 2);
-  2) Check elf endianess and byteswap if necessary (patch 3);
-
-The result is GRUB itself in 32-bit BE and its tools in 64-bit LE. This solution
-satisfies the needs of the distros. I tested it in three different distros, in
-both endianess and it's fine.
-
-If thoses patches were accepted we will have an official solution. Nowadays,
-distros are taking diffrent approachs. Some of then are using the original
-solutions and others are using cross-compiler.
-
---
-Paulo Flabiano Smorigo
-IBM Linux Technology Center
-
-
-Paulo Flabiano Smorigo (3):
-  Add powerpc little-endian (ppc64le) flags
-  Files reorganization and include some libgcc fuctions
-  Suport for bi-endianess in elf file
-
- configure.ac                         |  17 ++++-
- grub-core/Makefile.am                |   2 +
- grub-core/Makefile.core.def          |   1 +
- grub-core/kern/elf.c                 |  60 +++++++++++++++-
- grub-core/kern/elfXX.c               |  73 ++++++++++++++++++++
- grub-core/kern/misc.c                | 107 ++++++++++++++++++++++++++++
- grub-core/kern/powerpc/compiler-rt.S | 130 +++++++++++++++++++++++++++++++++++
- include/grub/compiler.h              |  61 ++++++++++++++++
- include/grub/libgcc.h                |  67 ------------------
- 9 files changed, 447 insertions(+), 71 deletions(-)
- create mode 100644 grub-core/kern/powerpc/compiler-rt.S
-
+diff --git a/configure.ac b/configure.ac
+index 8888c2f..1364c8b 100644
+--- a/configure.ac
++++ b/configure.ac
+@@ -119,6 +119,7 @@ if test "x$with_platform" = x; then
+     x86_64-*) platform=pc ;;
+     powerpc-*) platform=ieee1275 ;;
+     powerpc64-*) platform=ieee1275 ;;
++    powerpc64le-*) platform=ieee1275 ;;
+     sparc64-*) platform=ieee1275 ;;
+     mipsel-*) platform=loongson ;;
+     mips-*) platform=arc ;;
+@@ -137,6 +138,7 @@ case "$target_cpu"-"$platform" in
+   x86_64-xen) ;;
+   x86_64-*) target_cpu=i386 ;;
+   powerpc64-ieee1275) target_cpu=powerpc ;;
++  powerpc64le-ieee1275) target_cpu=powerpc ;;
+ esac
+ 
+ # Check if the platform is supported, make final adjustments.
+@@ -581,6 +583,13 @@ if test "x$target_cpu" = xi386 && test "x$platform" != xemu; then
+   TARGET_CFLAGS="$TARGET_CFLAGS -march=i386"
+ fi
+ 
++if test x$target_cpu = xpowerpc && test x$ac_cv_c_bigendian = xno; then
++	LD_FORCE_LE=1
++	TARGET_CFLAGS="$TARGET_CFLAGS -mbig-endian -DNO_LIBGCC=1"
++	TARGET_CCASFLAGS="$TARGET_CCASFLAGS -mbig-endian"
++	TARGET_LDFLAGS="$TARGET_LDFLAGS -static -mbig-endian"
++fi
++
+ if test "x$target_m32" = x1; then
+   # Force 32-bit mode.
+   TARGET_CFLAGS="$TARGET_CFLAGS -m32"
+@@ -1024,7 +1033,8 @@ else
+ CFLAGS="$TARGET_CFLAGS -nostdlib -Wno-error"
+ fi
+ CPPFLAGS="$TARGET_CPPFLAGS"
+-if test x$target_cpu = xi386 || test x$target_cpu = xx86_64 || test "x$grub_cv_cc_target_clang" = xyes ; then
++if test x$target_cpu = xi386 || test x$target_cpu = xx86_64 || test "x$grub_cv_cc_target_clang" = xyes \
++	|| ( test x$target_cpu = xpowerpc && test x$ac_cv_c_bigendian = xno ); then
+ TARGET_LIBGCC=
+ else
+ TARGET_LIBGCC=-lgcc
+@@ -1608,7 +1618,9 @@ if test x"$enable_werror" != xno ; then
+   HOST_CFLAGS="$HOST_CFLAGS -Werror"
+ fi
+ 
+-if test "x$grub_cv_cc_target_clang" = xno; then
++# if not clang or power LE, use static libgcc
++if test "x$grub_cv_cc_target_clang" = xno \
++   || ! ( test x$target_cpu = xpowerpc && test x$ac_cv_c_bigendian = xno ); then
+    TARGET_LDFLAGS_STATIC_LIBGCC="-static-libgcc"
+ else
+    TARGET_LDFLAGS_STATIC_LIBGCC=
+@@ -1671,6 +1683,7 @@ AM_CONDITIONAL([COND_mips_arc], [test "(" x$target_cpu = xmips -o x$target_cpu =
+ AM_CONDITIONAL([COND_sparc64_ieee1275], [test x$target_cpu = xsparc64 -a x$platform = xieee1275])
+ AM_CONDITIONAL([COND_sparc64_emu], [test x$target_cpu = xsparc64 -a x$platform = xemu])
+ AM_CONDITIONAL([COND_powerpc_ieee1275], [test x$target_cpu = xpowerpc -a x$platform = xieee1275])
++AM_CONDITIONAL([COND_powerpc_le], [test x$target_cpu = xpowerpc -a x$ac_cv_c_bigendian = xno])
+ AM_CONDITIONAL([COND_mips], [test x$target_cpu = xmips -o x$target_cpu = xmipsel])
+ AM_CONDITIONAL([COND_mipsel], [test x$target_cpu = xmipsel])
+ AM_CONDITIONAL([COND_mipseb], [test x$target_cpu = xmips])
+diff --git a/grub-core/Makefile.am b/grub-core/Makefile.am
+index 5c087c8..cb7fd9f 100644
+--- a/grub-core/Makefile.am
++++ b/grub-core/Makefile.am
+@@ -84,8 +84,10 @@ KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/time.h
+ KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/mm_private.h
+ KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/net.h
+ if !COND_clang
++if !COND_powerpc_le
+ KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/libgcc.h
+ endif
++endif
+ KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/memory.h
+ 
+ if COND_i386_pc
 -- 
 1.8.1.4
 
