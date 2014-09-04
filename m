@@ -1,45 +1,35 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1XP5fS-0005pu-Ii
-	for mharc-grub-devel@gnu.org; Wed, 03 Sep 2014 04:11:50 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:59601)
+	id 1XPZ6B-0001qQ-W0
+	for mharc-grub-devel@gnu.org; Thu, 04 Sep 2014 11:37:24 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:42706)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <raj.khem@gmail.com>) id 1XP5fI-0005oZ-5U
-	for grub-devel@gnu.org; Wed, 03 Sep 2014 04:11:49 -0400
+	(envelope-from <pjones@redhat.com>) id 1XPZ64-0001eF-6n
+	for grub-devel@gnu.org; Thu, 04 Sep 2014 11:37:22 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <raj.khem@gmail.com>) id 1XP5f9-0001b5-0z
-	for grub-devel@gnu.org; Wed, 03 Sep 2014 04:11:40 -0400
-Received: from mail-pd0-x22e.google.com ([2607:f8b0:400e:c02::22e]:35321)
+	(envelope-from <pjones@redhat.com>) id 1XPZ5y-0001y1-2j
+	for grub-devel@gnu.org; Thu, 04 Sep 2014 11:37:16 -0400
+Received: from mx1.redhat.com ([209.132.183.28]:62289)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <raj.khem@gmail.com>) id 1XP5f8-0001ai-Px
-	for grub-devel@gnu.org; Wed, 03 Sep 2014 04:11:30 -0400
-Received: by mail-pd0-f174.google.com with SMTP id ft15so10471837pdb.5
-	for <grub-devel@gnu.org>; Wed, 03 Sep 2014 01:11:25 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=from:to:cc:subject:date:message-id;
-	bh=74t0pCqfa88grR5JgUTFL4bWWr9rHwlisl/6MzjGsyo=;
-	b=aNZyckhhbYLUXqxYrlzjbLw0fISAaJA0xcDgQDhxrkeTBAI2XNFjmoY4G7eiTb+oh+
-	ay/kqoRM88Q9QNTLnfzjLvMobA6IK0jLRPVnXYjTL4U6nKR0YaBzCCYoI/3igdAQdUXg
-	UnBKE9pTvQohnwFkgJlQuTr3xb2tiJWcQSzmV050AH0eUkkuNskRftSMzFaj/gs4+NUS
-	i7EJLTqG+gojznDHQJHXu3ERKVK5n8cYJahb0vezlJFyRmlcLP+xoylQaU/xzCbpFjY5
-	IgshMJVqQ8r2lvmaiW8zmdwKkcONZ62PnrE208jwlfP3nTgiCNuToCdrNIJGCUWmw2jE
-	1mgw==
-X-Received: by 10.66.190.169 with SMTP id gr9mr53795242pac.3.1409731884348;
-	Wed, 03 Sep 2014 01:11:24 -0700 (PDT)
-Received: from haswell.localdomain (c-98-207-177-218.hsd1.ca.comcast.net.
-	[98.207.177.218]) by mx.google.com with ESMTPSA id
-	yp10sm17316958pac.18.2014.09.03.01.11.23 for <multiple recipients>
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-SHA bits=128/128);
-	Wed, 03 Sep 2014 01:11:23 -0700 (PDT)
-From: Khem Raj <raj.khem@gmail.com>
+	(envelope-from <pjones@redhat.com>) id 1XPZ5x-0001xq-Rv
+	for grub-devel@gnu.org; Thu, 04 Sep 2014 11:37:10 -0400
+Received: from int-mx09.intmail.prod.int.phx2.redhat.com
+	(int-mx09.intmail.prod.int.phx2.redhat.com [10.5.11.22])
+	by mx1.redhat.com (8.14.4/8.14.4) with ESMTP id s84Fb84V030827
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256
+	verify=FAIL) for <grub-devel@gnu.org>; Thu, 4 Sep 2014 11:37:08 -0400
+Received: from fenchurch.internal.datastacks.com.com
+	(ovpn-113-152.phx2.redhat.com [10.3.113.152])
+	by int-mx09.intmail.prod.int.phx2.redhat.com (8.14.4/8.14.4) with ESMTP
+	id s84Fb7iv014651
+	for <grub-devel@gnu.org>; Thu, 4 Sep 2014 11:37:07 -0400
+From: Peter Jones <pjones@redhat.com>
 To: grub-devel@gnu.org
-Subject: [PATCH V2] Fix build with glibc 2.20
-Date: Wed,  3 Sep 2014 01:15:08 -0700
-Message-Id: <1409732108-24146-1-git-send-email-raj.khem@gmail.com>
-X-Mailer: git-send-email 2.1.0
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2607:f8b0:400e:c02::22e
-Cc: Khem Raj <raj.khem@gmail.com>
+Subject: [PATCH 0/2] Allow editenv to follow symlinks to find/make grubenv
+Date: Thu,  4 Sep 2014 11:36:53 -0400
+Message-Id: <1409845015-16778-1-git-send-email-pjones@redhat.com>
+X-Scanned-By: MIMEDefang 2.68 on 10.5.11.22
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
+X-Received-From: 209.132.183.28
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -52,35 +42,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 03 Sep 2014 08:11:49 -0000
+X-List-Received-Date: Thu, 04 Sep 2014 15:37:22 -0000
 
-* grub-core/kern/emu/hostfs.c: squahes below warning
-  warning: #warning "_BSD_SOURCE and _SVID_SOURCE are deprecated, use _DEFAULT_SOURCE"
+Hi,
+This is a patch series to allow grub-editenv and related utilities to
+follow symbolic links when finding its config file.  This allows, for
+example, the ability to have two builds of grub for different platforms
+that have different prefixes set, but still use the same userland grub
+utilities.
 
-Signed-off-by: Khem Raj <raj.khem@gmail.com>
+For example, in our EFI builds we'll typically have prefix set as
+/EFI/fedora (on the EFI System Partition), but when you install on a BIOS
+machine it'll be /boot/grub2 (which may or may not be its own mountpoint.)
 
-Upstream-Status: Submitted
----
- grub-core/kern/emu/hostfs.c | 4 ++++
- 1 file changed, 4 insertions(+)
+With this patch, on EFI machines we can make /boot/grub2/grubenv a symlink
+to /boot/efi/EFI/fedora/grubenv , and the same copy of grub-set-default will
+work on both kinds of systems.
 
-diff --git a/grub-core/kern/emu/hostfs.c b/grub-core/kern/emu/hostfs.c
-index 7e725f6..823116d 100644
---- a/grub-core/kern/emu/hostfs.c
-+++ b/grub-core/kern/emu/hostfs.c
-@@ -19,7 +19,11 @@
- 
- #include <config-util.h>
- 
-+/* Legacy feature macro.*/
- #define _BSD_SOURCE
-+/* New feature macro that provides everything _BSD_SOURCE and
-+ *    _SVID_SOURCE provided and possibly more.  */
-+#define _DEFAULT_SOURCE
- #include <grub/fs.h>
- #include <grub/file.h>
- #include <grub/disk.h>
--- 
-2.1.0
+Note: I'm not entirely sure I've done the gnulib parts of the first patch
+the preferred way, but they do appear to be functional.  I wound up using
+"gnulib-tool --import --dir=. --lib=libgnu --source-base=grub-core/gnulib --m4-base=m4 --doc-base=doc --tests-base=tests --aux-dir=build-aux --no-conditional-dependencies --no-libtool --macro-prefix=gl --no-vc-files argp error fnmatch getdelim getline gettext progname readlink regex"
+and then only adding in the parts directly related to readlink().
 
 
