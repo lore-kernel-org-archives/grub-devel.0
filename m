@@ -1,44 +1,39 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1XQiHd-00011w-A7
-	for mharc-grub-devel@gnu.org; Sun, 07 Sep 2014 15:37:57 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:39000)
+	id 1XQnf4-0000ZJ-KM
+	for mharc-grub-devel@gnu.org; Sun, 07 Sep 2014 21:22:30 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:41562)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <doug@doug-brunner.com>) id 1XQiHX-00010v-2H
-	for grub-devel@gnu.org; Sun, 07 Sep 2014 15:37:56 -0400
+	(envelope-from <cjwatson@ubuntu.com>) id 1XQney-0000Yq-C5
+	for grub-devel@gnu.org; Sun, 07 Sep 2014 21:22:28 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <doug@doug-brunner.com>) id 1XQiHR-0004zJ-UA
-	for grub-devel@gnu.org; Sun, 07 Sep 2014 15:37:51 -0400
-Received: from mail.doug-brunner.com ([54.187.162.22]:33082)
+	(envelope-from <cjwatson@ubuntu.com>) id 1XQneu-0002nk-4Y
+	for grub-devel@gnu.org; Sun, 07 Sep 2014 21:22:24 -0400
+Received: from b.b.painless.aa.net.uk ([81.187.30.62]:36926)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <doug@doug-brunner.com>) id 1XQiHR-0004wa-KI
-	for grub-devel@gnu.org; Sun, 07 Sep 2014 15:37:45 -0400
-Received: from [192.168.1.5] (24-205-76-133.dhcp.psdn.ca.charter.com
-	[24.205.76.133])
-	(using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128 bits))
-	(Client did not present a certificate)
-	(Authenticated sender: doug@doug-brunner.com)
-	by mail.doug-brunner.com (Postfix) with ESMTPSA id 4793F83C4A
-	for <grub-devel@gnu.org>; Sun,  7 Sep 2014 19:37:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=doug-brunner.com;
-	s=mail; t=1410118646;
-	bh=IwP9bIJZscF1xjW6N58nMECUJC9Zq6ijD639rCLtv5c=;
-	h=Date:From:To:Subject:From;
-	b=bD2weUXb8OHk4NTzmS2y/kC3p3GuCN6PFxZruPX3GF8iK41iFaC6dCDPvwLSq2IBU
-	wEeNJB4FDE1YUFEUAWYAg5pNKl+183vG5nGw6Uc6B6kNscICVYGrAoWDKbxxgdac6D
-	NIt8DGDl7o8MUGOZ+tInauFE5K+r4Wy76VngYch8=
-Message-ID: <540CB400.2060004@doug-brunner.com>
-Date: Sun, 07 Sep 2014 12:37:36 -0700
-From: Doug Brunner <doug@doug-brunner.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:31.0) Gecko/20100101 Thunderbird/31.0
-MIME-Version: 1.0
+	(envelope-from <cjwatson@ubuntu.com>) id 1XQnet-0002nf-SR
+	for grub-devel@gnu.org; Sun, 07 Sep 2014 21:22:20 -0400
+Received: from
+	3.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.4.1.b.e.2.f.f.b.0.b.8.0.1.0.0.2.ip6.arpa
+	([2001:8b0:bff2:eb14::3] helo=riva.pelham.vpn.ucam.org)
+	by b.painless.aa.net.uk with esmtps (TLSv1:AES128-SHA:128)
+	(Exim 4.72) (envelope-from <cjwatson@ubuntu.com>) id 1XQnej-000494-1r
+	for grub-devel@gnu.org; Mon, 08 Sep 2014 02:22:17 +0100
+Received: from ns1.pelham.vpn.ucam.org ([172.20.153.2] helo=riva.ucam.org)
+	by riva.pelham.vpn.ucam.org with esmtps
+	(TLS1.2:DHE_RSA_AES_128_CBC_SHA1:128) (Exim 4.80)
+	(envelope-from <cjwatson@ubuntu.com>) id 1XQneh-0002IA-5f
+	for grub-devel@gnu.org; Mon, 08 Sep 2014 02:22:07 +0100
+Date: Mon, 8 Sep 2014 02:22:06 +0100
+From: Colin Watson <cjwatson@ubuntu.com>
 To: grub-devel@gnu.org
-Subject: [PATCH] Add config option to prefer Linux kernel versions by substring
-	match
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 54.187.162.22
+Subject: [PATCH] Add a new "none" platform that only builds utilities
+Message-ID: <20140908012205.GE5681@riva.ucam.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/1.5.21 (2010-09-15)
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6.x
+X-Received-From: 81.187.30.62
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -51,100 +46,196 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 07 Sep 2014 19:37:56 -0000
+X-List-Received-Date: Mon, 08 Sep 2014 01:22:28 -0000
 
-Hi all,
+This makes it possible to build generally-useful utilities such as
+grub-mount even if the rest of GRUB has not been ported to the target
+CPU.
 
-First time submitting - please let me know if I'm doing anything wrong.
-
-This patch adds an option, GRUB_LINUX_PREF_VERSION_SUBSTR, that can be se=
-t to prioritize Linux kernels containing a
-given substring. This takes precedence over version ordering, so if you h=
-ave 3.14.1-generic, 3.14.2-generic,
-3.8.13-fnord1, and 3.8.13-fnord2 and the substring is 'fnord', the order =
-is:
-3.8.13-fnord2
-3.8.13-fnord1
-3.14.2-generic
-3.14.1-generic
-
-Rationale: I and others, (see e.g. http://askubuntu.com/questions/216398/=
-set-older-kernel-as-default-grub-entry) needed
-to change the Linux kernel version GRUB sets as default. The process is e=
-rror-prone: you have to figure out where in the
-GRUB menu it will appear, then enter that in /etc/default/grub, and if th=
-e menu position changes due to new kernels
-added to the system you have to do it all over again. I had older kernels=
- with a distinctive local version naming scheme
-that I wanted preferred over the stock kernels, but it could also be used=
- to specify a particular kernel version.
-
-* util/grub-mkconfig.in: Add export of GRUB_LINUX_PREF_VERSION_SUBSTR
-* util/grub.d/10_linux.in: Handle GRUB_LINUX_PREF_VERSION_SUBSTR when add=
-ing kernels
-
-Signed-off-by: Doug Brunner <doug@doug-brunner.com>
+* configure.ac: Add "none" platform.  Default to it for unsupported
+CPUs rather than stopping with a fatal error.  Don't downgrade
+x86_64-none to i386.  Define COND_real_platform Automake conditional
+if the platform is anything other than "none".  Don't do any include
+directory linking for "none".
+* Makefile.am: Skip building grub-core and all bootcheck targets if
+!COND_real_platform.
+* include/grub/time.h: Don't include <grub/cpu/time.h> if GRUB_UTIL
+is defined.
 ---
- util/grub-mkconfig.in   |  3 ++-
- util/grub.d/10_linux.in | 22 ++++++++++++++++++----
- 2 files changed, 20 insertions(+), 5 deletions(-)
+ ChangeLog           | 14 ++++++++++++++
+ Makefile.am         | 14 +++++++++++---
+ configure.ac        | 46 +++++++++++++++++++++++++++++-----------------
+ include/grub/time.h |  2 +-
+ 4 files changed, 55 insertions(+), 21 deletions(-)
 
-diff --git a/util/grub-mkconfig.in b/util/grub-mkconfig.in
-index d1fae49..9a3a3e9 100644
---- a/util/grub-mkconfig.in
-+++ b/util/grub-mkconfig.in
-@@ -224,7 +224,8 @@ export GRUB_DEFAULT \
-   GRUB_ENABLE_CRYPTODISK \
-   GRUB_BADRAM \
-   GRUB_OS_PROBER_SKIP_LIST \
--  GRUB_DISABLE_SUBMENU
-+  GRUB_DISABLE_SUBMENU \
-+  GRUB_LINUX_PREF_VERSION_SUBSTR
-=20
- if test "x${grub_cfg}" !=3D "x"; then
-   rm -f "${grub_cfg}.new"
-diff --git a/util/grub.d/10_linux.in b/util/grub.d/10_linux.in
-index d2e2a8f..0c447f6 100644
---- a/util/grub.d/10_linux.in
-+++ b/util/grub.d/10_linux.in
-@@ -173,9 +173,25 @@ title_correction_code=3D
- # yet, so it's empty. In a submenu it will be equal to '\t' (one tab).
- submenu_indentation=3D""
-=20
-+pref_list=3D""
-+non_pref_list=3D""
-+for entry in $list; do
-+  if [[ "$entry" =3D=3D *$GRUB_LINUX_PREF_VERSION_SUBSTR* ]]; then
-+    pref_list=3D"$pref_list $entry"
-+  else
-+    non_pref_list=3D"$non_pref_list $entry"
-+  fi
-+done
+diff --git a/ChangeLog b/ChangeLog
+index 572ee50..8d86b3f 100644
+--- a/ChangeLog
++++ b/ChangeLog
+@@ -1,3 +1,17 @@
++2014-09-08  Colin Watson  <cjwatson@ubuntu.com>
 +
- is_top_level=3Dtrue
--while [ "x$list" !=3D "x" ] ; do
--  linux=3D`version_find_latest $list`
-+while [ "x$pref_list$non_pref_list" !=3D "x" ] ; do
-+  if [ "x$pref_list" !=3D "x" ]; then
-+    linux=3D`version_find_latest $pref_list`
-+    pref_list=3D`echo $pref_list | tr ' ' '\n' | fgrep -vx "$linux" | tr=
- '\n' ' '`
-+  else
-+    linux=3D`version_find_latest $non_pref_list`
-+    non_pref_list=3D`echo $non_pref_list | tr ' ' '\n' | fgrep -vx "$lin=
-ux" | tr '\n' ' '`
-+  fi
-   gettext_printf "Found linux image: %s\n" "$linux" >&2
-   basename=3D`basename $linux`
-   dirname=3D`dirname $linux`
-@@ -240,8 +256,6 @@ while [ "x$list" !=3D "x" ] ; do
-     linux_entry "${OS}" "${version}" recovery \
-                 "single ${GRUB_CMDLINE_LINUX}"
-   fi
++	Add a new "none" platform that only builds utilities
++
++	* configure.ac: Add "none" platform.  Default to it for unsupported
++	CPUs rather than stopping with a fatal error.  Don't downgrade
++	x86_64-none to i386.  Define COND_real_platform Automake conditional
++	if the platform is anything other than "none".  Don't do any include
++	directory linking for "none".
++	* Makefile.am: Skip building grub-core and all bootcheck targets if
++	!COND_real_platform.
++	* include/grub/time.h: Don't include <grub/cpu/time.h> if GRUB_UTIL
++	is defined.
++
+ 2014-09-07  Colin Watson  <cjwatson@ubuntu.com>
+ 
+ 	Support grub-emu on x32 (ILP32 but with x86-64 instruction set)
+diff --git a/Makefile.am b/Makefile.am
+index f02ae0a..cc537a2 100644
+--- a/Makefile.am
++++ b/Makefile.am
+@@ -1,7 +1,11 @@
+ AUTOMAKE_OPTIONS = subdir-objects -Wno-portability
+ 
+ DEPDIR = .deps-util
+-SUBDIRS = grub-core/gnulib . grub-core po docs util/bash-completion.d
++SUBDIRS = grub-core/gnulib .
++if COND_real_platform
++SUBDIRS += grub-core
++endif
++SUBDIRS += po docs util/bash-completion.d
+ 
+ include $(top_srcdir)/conf/Makefile.common
+ include $(top_srcdir)/conf/Makefile.extra-dist
+@@ -132,6 +136,8 @@ nodist_platform_HEADERS = config.h
+ pkgdata_DATA += grub-mkconfig_lib
+ 
+ 
++if COND_real_platform
++
+ if COND_i386_coreboot
+ QEMU32=qemu-system-i386
+ endif
+@@ -383,8 +389,6 @@ if COND_powerpc_ieee1275
+ BOOTCHECKS = bootcheck-linux-ppc
+ endif
+ 
+-EXTRA_DIST += grub-core/tests/boot/kbsd.init-i386.S grub-core/tests/boot/kbsd.init-x86_64.S grub-core/tests/boot/kbsd.spec.txt grub-core/tests/boot/kernel-8086.S grub-core/tests/boot/kernel-i386.S grub-core/tests/boot/kfreebsd-aout.cfg grub-core/tests/boot/kfreebsd.cfg grub-core/tests/boot/kfreebsd.init-i386.S grub-core/tests/boot/kfreebsd.init-x86_64.S grub-core/tests/boot/knetbsd.cfg grub-core/tests/boot/kopenbsd.cfg grub-core/tests/boot/kopenbsdlabel.txt grub-core/tests/boot/linux16.cfg grub-core/tests/boot/linux.cfg grub-core/tests/boot/linux.init-i386.S grub-core/tests/boot/linux.init-mips.S grub-core/tests/boot/linux.init-ppc.S grub-core/tests/boot/linux.init-x86_64.S grub-core/tests/boot/linux-ppc.cfg grub-core/tests/boot/multiboot2.cfg grub-core/tests/boot/multiboot.cfg grub-core/tests/boot/ntldr.cfg grub-core/tests/boot/pc-chainloader.cfg grub-core/tests/boot/qemu-shutdown-x86.S
 -
--  list=3D`echo $list | tr ' ' '\n' | fgrep -vx "$linux" | tr '\n' ' '`
- done
-=20
- # If at least one kernel was found, then we need to
-
+ .PHONY: bootcheck-linux-i386 bootcheck-linux-x86_64 \
+        bootcheck-kfreebsd-i386 bootcheck-kfreebsd-x86_64 \
+        bootcheck-knetbsd-i386 bootcheck-knetbsd-x86_64 \
+@@ -402,6 +406,10 @@ default_payload.elf: grub-mkstandalone grub-mkimage
+ 	pkgdatadir=. ./grub-mkstandalone --grub-mkimage=./grub-mkimage -O i386-coreboot -o $@ --modules='ahci pata ehci uhci ohci usb_keyboard usbms part_msdos xfs ext2 fat at_keyboard part_gpt usbserial_usbdebug cbfs' --install-modules='ls linux search configfile normal cbtime cbls memrw iorw minicmd lsmmap lspci halt reboot hexdump pcidump regexp setpci lsacpi chain test serial multiboot cbmemc linux16 gzio echo help' --fonts= --themes= --locales= -d grub-core/ /boot/grub/grub.cfg=$(srcdir)/coreboot.cfg
+ endif
+ 
++endif
++
++EXTRA_DIST += grub-core/tests/boot/kbsd.init-i386.S grub-core/tests/boot/kbsd.init-x86_64.S grub-core/tests/boot/kbsd.spec.txt grub-core/tests/boot/kernel-8086.S grub-core/tests/boot/kernel-i386.S grub-core/tests/boot/kfreebsd-aout.cfg grub-core/tests/boot/kfreebsd.cfg grub-core/tests/boot/kfreebsd.init-i386.S grub-core/tests/boot/kfreebsd.init-x86_64.S grub-core/tests/boot/knetbsd.cfg grub-core/tests/boot/kopenbsd.cfg grub-core/tests/boot/kopenbsdlabel.txt grub-core/tests/boot/linux16.cfg grub-core/tests/boot/linux.cfg grub-core/tests/boot/linux.init-i386.S grub-core/tests/boot/linux.init-mips.S grub-core/tests/boot/linux.init-ppc.S grub-core/tests/boot/linux.init-x86_64.S grub-core/tests/boot/linux-ppc.cfg grub-core/tests/boot/multiboot2.cfg grub-core/tests/boot/multiboot.cfg grub-core/tests/boot/ntldr.cfg grub-core/tests/boot/pc-chainloader.cfg grub-core/tests/boot/qemu-shutdown-x86.S
++
+ windowsdir=$(top_builddir)/$(PACKAGE)-$(VERSION)-for-windows
+ windowsdir: $(PROGRAMS) $(starfield_DATA) $(platform_DATA)
+ 	test -d $(windowsdir) && rm -rf $(windowsdir) || true
+diff --git a/configure.ac b/configure.ac
+index 8662bac..fdf0fdc 100644
+--- a/configure.ac
++++ b/configure.ac
+@@ -125,7 +125,10 @@ if test "x$with_platform" = x; then
+     ia64-*) platform=efi ;;
+     arm-*) platform=uboot ;;
+     arm64-*) platform=efi ;;
+-    *) AC_MSG_ERROR([unsupported CPU: "$target_cpu"]) ;;
++    *)
++      AC_MSG_WARN([unsupported CPU: "$target_cpu" - only building utilities])
++      platform=none
++      ;;
+   esac
+ else
+   platform="$with_platform"
+@@ -135,6 +138,7 @@ case "$target_cpu"-"$platform" in
+   x86_64-efi) ;;
+   x86_64-emu) ;;
+   x86_64-xen) ;;
++  x86_64-none) ;;
+   x86_64-*) target_cpu=i386 ;;
+   powerpc64-ieee1275) target_cpu=powerpc ;;
+ esac
+@@ -167,6 +171,7 @@ case "$target_cpu"-"$platform" in
+   arm-efi) ;;
+   arm64-efi) ;;
+   *-emu) ;;
++  *-none) ;;
+   *) AC_MSG_ERROR([platform "$platform" is not supported for target CPU "$target_cpu"]) ;;
+ esac
+ 
+@@ -1653,6 +1658,7 @@ AC_SUBST(BUILD_LIBM)
+ # Automake conditionals
+ #
+ 
++AM_CONDITIONAL([COND_real_platform], [test x$platform != xnone])
+ AM_CONDITIONAL([COND_emu], [test x$platform = xemu])
+ AM_CONDITIONAL([COND_clang], [test x$grub_cv_cc_target_clang = xyes])
+ AM_CONDITIONAL([COND_i386_pc], [test x$target_cpu = xi386 -a x$platform = xpc])
+@@ -1726,24 +1732,30 @@ AC_DEFINE_UNQUOTED(GRUB_SYSCONFDIR, "$grub_sysconfdir", [Configuration dir])
+ 
+ 
+ # Output files.
+-cpudir="${target_cpu}"
+-if test x${cpudir} = xmipsel; then
+-  cpudir=mips;
+-fi
+-grub_CHECK_LINK_DIR
+-if test x"$link_dir" = xyes ; then
+-  AC_CONFIG_LINKS([include/grub/cpu:include/grub/$cpudir])
+-  if test "$platform" != emu ; then
+-    AC_CONFIG_LINKS([include/grub/machine:include/grub/$cpudir/$platform])
++if test "$platform" != none; then
++  cpudir="${target_cpu}"
++  if test x${cpudir} = xmipsel; then
++    cpudir=mips;
+   fi
+-else
+-  mkdir -p include/grub 2>/dev/null
+-  rm -rf include/grub/cpu
+-  cp -rp $srcdir/include/grub/$cpudir include/grub/cpu 2>/dev/null
+-  if test "$platform" != emu ; then
+-    rm -rf include/grub/machine
+-    cp -rp $srcdir/include/grub/$cpudir/$platform include/grub/machine 2>/dev/null
++  grub_CHECK_LINK_DIR
++  if test x"$link_dir" = xyes ; then
++    AC_CONFIG_LINKS([include/grub/cpu:include/grub/$cpudir])
++    if test "$platform" != emu ; then
++      AC_CONFIG_LINKS([include/grub/machine:include/grub/$cpudir/$platform])
++    fi
++  else
++    mkdir -p include/grub 2>/dev/null
++    rm -rf include/grub/cpu
++    cp -rp $srcdir/include/grub/$cpudir include/grub/cpu 2>/dev/null
++    if test "$platform" != emu ; then
++      rm -rf include/grub/machine
++      cp -rp $srcdir/include/grub/$cpudir/$platform include/grub/machine 2>/dev/null
++    fi
+   fi
++else
++  # Just enough to stop the compiler failing with -I$(srcdir)/include.
++  mkdir -p include 2>/dev/null
++  rm -rf include/grub
+ fi
+ 
+ AC_CONFIG_FILES([Makefile])
+diff --git a/include/grub/time.h b/include/grub/time.h
+index 64ac99a..c919c1f 100644
+--- a/include/grub/time.h
++++ b/include/grub/time.h
+@@ -21,7 +21,7 @@
+ 
+ #include <grub/types.h>
+ #include <grub/symbol.h>
+-#ifndef GRUB_MACHINE_EMU
++#if !defined(GRUB_MACHINE_EMU) && !defined(GRUB_UTIL)
+ #include <grub/cpu/time.h>
+ #else
+ static inline void
+-- 
+1.9.1
 
