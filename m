@@ -1,44 +1,41 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1XQwHI-0008J6-22
-	for mharc-grub-devel@gnu.org; Mon, 08 Sep 2014 06:34:32 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:35314)
+	id 1XR419-0004wI-SL
+	for mharc-grub-devel@gnu.org; Mon, 08 Sep 2014 14:50:23 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:47983)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <cjwatson@ubuntu.com>) id 1XQwHE-0008IM-Ic
-	for grub-devel@gnu.org; Mon, 08 Sep 2014 06:34:29 -0400
+	(envelope-from <sigmaepsilon92@gmail.com>) id 1XR418-0004wC-Ey
+	for grub-devel@gnu.org; Mon, 08 Sep 2014 14:50:23 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <cjwatson@ubuntu.com>) id 1XQwH9-0001dH-2Q
-	for grub-devel@gnu.org; Mon, 08 Sep 2014 06:34:28 -0400
-Received: from b.painless.aa.net.uk ([2001:8b0:0:30::51bb:1e34]:37865
-	helo=b.b.painless.aa.net.uk) by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <cjwatson@ubuntu.com>) id 1XQwH8-0001cx-Ti
-	for grub-devel@gnu.org; Mon, 08 Sep 2014 06:34:23 -0400
-Received: from
-	3.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.4.1.b.e.2.f.f.b.0.b.8.0.1.0.0.2.ip6.arpa
-	([2001:8b0:bff2:eb14::3] helo=riva.pelham.vpn.ucam.org)
-	by b.painless.aa.net.uk with esmtps (TLSv1:AES128-SHA:128)
-	(Exim 4.72) (envelope-from <cjwatson@ubuntu.com>)
-	id 1XQwGy-0002gK-04; Mon, 08 Sep 2014 11:34:19 +0100
-Received: from ns1.pelham.vpn.ucam.org ([172.20.153.2] helo=riva.ucam.org)
-	by riva.pelham.vpn.ucam.org with esmtps
-	(TLS1.2:DHE_RSA_AES_128_CBC_SHA1:128) (Exim 4.80)
-	(envelope-from <cjwatson@ubuntu.com>)
-	id 1XQwGw-0004PS-Qc; Mon, 08 Sep 2014 11:34:10 +0100
-Date: Mon, 8 Sep 2014 11:34:09 +0100
-From: Colin Watson <cjwatson@ubuntu.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH] Fix incorrect address reference in btrfs
-Message-ID: <20140908103409.GA9570@riva.ucam.org>
-References: <1408011465-25794-1-git-send-email-mchang@suse.com>
-	<20140814105000.GA26305@linux-dsax.tai.apac.novell.com>
+	(envelope-from <sigmaepsilon92@gmail.com>) id 1XR417-0005YU-Mi
+	for grub-devel@gnu.org; Mon, 08 Sep 2014 14:50:22 -0400
+Received: from mail-wi0-x233.google.com ([2a00:1450:400c:c05::233]:52390)
+	by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <sigmaepsilon92@gmail.com>) id 1XR417-0005Wy-EQ
+	for grub-devel@gnu.org; Mon, 08 Sep 2014 14:50:21 -0400
+Received: by mail-wi0-f179.google.com with SMTP id q5so3218042wiv.6
+	for <grub-devel@gnu.org>; Mon, 08 Sep 2014 11:50:19 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=mime-version:date:message-id:subject:from:to:content-type;
+	bh=rWxsyhOVuD747i+Lx4rOYvQ+scGpSWkqbskS1pUwMuY=;
+	b=aklMFzrNwM5aYtjGfVisLiH4JKkLvBPfucWpwfMj1asA9Ll8fqf5L1nYi1e4tx7vL6
+	AGy8GWgE1T88uuHlVk/dQlE1r2GGFmE7nZQPVO9teAzkyKEqVQpQ4c9HBTwrR7G5etZj
+	/YYnzwsFpefnU8pQ5fCvA3sgp38QeqNrVLOQJ2qh0MzhNWRfq54K+vh5yH17GaRUInjh
+	gNN1vgtczcsVU2jcK0xhjipN7uJzcbl+ZM8FJxR+emWc7+17hOOYdRyQWxS8jW21IW8+
+	BdbsmNwCeYgA0B4i7BTLFo3992FDEGYUD3G3wOEYhDfTa4VCc1nUYFQ3QEzhnPrXMIU3
+	3vqQ==
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20140814105000.GA26305@linux-dsax.tai.apac.novell.com>
-User-Agent: Mutt/1.5.21 (2010-09-15)
+X-Received: by 10.180.83.198 with SMTP id s6mr24975368wiy.83.1410202219004;
+	Mon, 08 Sep 2014 11:50:19 -0700 (PDT)
+Received: by 10.194.9.162 with HTTP; Mon, 8 Sep 2014 11:50:18 -0700 (PDT)
+Date: Mon, 8 Sep 2014 20:50:18 +0200
+Message-ID: <CAN9vWDJwL5n2U3RggX+RbQHmcdkhKpH6d34x35MetyMTuOsOiA@mail.gmail.com>
+Subject: lzmaio
+From: Michael Zimmermann <sigmaepsilon92@gmail.com>
+To: grub-devel@gnu.org
+Content-Type: multipart/alternative; boundary=f46d0442726c5349570502924ac8
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2001:8b0:0:30::51bb:1e34
-Cc: Takashi Iwai <tiwai@suse.de>, Jeff Mahoney <jeffm@suse.com>
+X-Received-From: 2a00:1450:400c:c05::233
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -51,23 +48,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 08 Sep 2014 10:34:30 -0000
+X-List-Received-Date: Mon, 08 Sep 2014 18:50:23 -0000
 
-On Thu, Aug 14, 2014 at 06:50:00PM +0800, Michael Chang wrote:
-> On Thu, Aug 14, 2014 at 06:17:45PM +0800, Michael Chang wrote:
-> > We encountered a weird random kernel initrd unpacking error on btrfs
-> > and finally found it was caused by incorrect address reference in range
-> > check for type GRUB_BTRFS_EXTENT_REGULAR and the entire result is
-> > unpredictable.
-> > 
-> > This is a quick fix to make the address reference to the
-> > grub_btrfs_entent_data structure correctly, not the pointer variable
-> > to it.
-> > 
-> > Any suggestions to this patch is welcome.
+--f46d0442726c5349570502924ac8
+Content-Type: text/plain; charset=UTF-8
 
-Looks good to me, thanks.  Added a ChangeLog entry and pushed to master.
+I need a lzmaio decompression module and I'd like to know if there is sbd.
+who is able to create this in a short time(the lzma lib maintainer?).
+If not I'll write it myself, ofc.
 
--- 
-Colin Watson                                       [cjwatson@ubuntu.com]
+--f46d0442726c5349570502924ac8
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><div>I need a lzmaio decompression module and I&#39;d like=
+ to know if there is sbd. who is able to create this in a short time(the lz=
+ma lib maintainer?).=C2=A0<br></div><div>If not I&#39;ll write it myself, o=
+fc.</div></div>
+
+--f46d0442726c5349570502924ac8--
 
