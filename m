@@ -1,41 +1,48 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1XRmbq-0007CO-Rs
-	for mharc-grub-devel@gnu.org; Wed, 10 Sep 2014 14:27:14 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:48787)
+	id 1XRmvS-0006cN-3T
+	for mharc-grub-devel@gnu.org; Wed, 10 Sep 2014 14:47:30 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:38335)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <Sajeesh.Kochunny@Emulex.Com>) id 1XRiBv-0001Vt-FW
-	for grub-devel@gnu.org; Wed, 10 Sep 2014 09:44:18 -0400
+	(envelope-from <seth.goldberg@oracle.com>) id 1XRmvJ-0006bw-Mf
+	for grub-devel@gnu.org; Wed, 10 Sep 2014 14:47:28 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <Sajeesh.Kochunny@Emulex.Com>) id 1XRiBn-0000b8-Qn
-	for grub-devel@gnu.org; Wed, 10 Sep 2014 09:44:11 -0400
-Received: from cmexedge2.ext.emulex.com ([138.239.224.100]:55596)
+	(envelope-from <seth.goldberg@oracle.com>) id 1XRmvC-0004Je-VP
+	for grub-devel@gnu.org; Wed, 10 Sep 2014 14:47:21 -0400
+Received: from userp1040.oracle.com ([156.151.31.81]:48240)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <Sajeesh.Kochunny@Emulex.Com>) id 1XRiBn-0000aq-It
-	for grub-devel@gnu.org; Wed, 10 Sep 2014 09:44:03 -0400
-Received: from CMEXHTCAS2.ad.emulex.com (138.239.115.218) by
-	CMEXEDGE2.ext.emulex.com (138.239.224.100) with Microsoft SMTP Server
-	(TLS) id 14.3.174.1; Wed, 10 Sep 2014 06:13:14 -0700
-Received: from CMEXMB1.ad.emulex.com ([169.254.1.13]) by
-	CMEXHTCAS2.ad.emulex.com ([2002:8aef:73da::8aef:73da]) with mapi id
-	14.03.0174.001; Wed, 10 Sep 2014 06:13:04 -0700
-From: Sajeesh Kochunny <Sajeesh.Kochunny@Emulex.Com>
-To: "grub-devel@gnu.org" <grub-devel@gnu.org>
-Subject: Grub2 queries link status using GetStatus API quite often
-Thread-Topic: Grub2 queries link status using GetStatus API quite often
-Thread-Index: Ac/M+PIdIh4tm5m1TXqWRncm81Qw2g==
-Date: Wed, 10 Sep 2014 13:13:04 +0000
-Message-ID: <49178FDCAE65D7429FD7FE232DCBE3CB301EEE11@CMEXMB1.ad.emulex.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-x-originating-ip: [10.226.252.20]
+	(envelope-from <seth.goldberg@oracle.com>) id 1XRmvC-0004JO-On
+	for grub-devel@gnu.org; Wed, 10 Sep 2014 14:47:14 -0400
+Received: from acsinet21.oracle.com (acsinet21.oracle.com [141.146.126.237])
+	by userp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
+	ESMTP id s8AIlCC3021562
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK)
+	for <grub-devel@gnu.org>; Wed, 10 Sep 2014 18:47:13 GMT
+Received: from userz7021.oracle.com (userz7021.oracle.com [156.151.31.85])
+	by acsinet21.oracle.com (8.14.4+Sun/8.14.4) with ESMTP id
+	s8AIlBI9025711
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=FAIL)
+	for <grub-devel@gnu.org>; Wed, 10 Sep 2014 18:47:12 GMT
+Received: from abhmp0005.oracle.com (abhmp0005.oracle.com [141.146.116.11])
+	by userz7021.oracle.com (8.14.4+Sun/8.14.4) with ESMTP id
+	s8AIlAUo025261
+	for <grub-devel@gnu.org>; Wed, 10 Sep 2014 18:47:11 GMT
+Received: from dhcp-whq-twvpn-2-vpnpool-10-159-177-84.vpn.oracle.com
+	(/10.159.177.84) by default (Oracle Beehive Gateway v4.0)
+	with ESMTP ; Wed, 10 Sep 2014 11:47:10 -0700
+From: Seth Goldberg <seth.goldberg@oracle.com>
 Content-Type: multipart/alternative;
-	boundary="_000_49178FDCAE65D7429FD7FE232DCBE3CB301EEE11CMEXMB1ademulex_"
-MIME-Version: 1.0
-X-detected-operating-system: by eggs.gnu.org: Windows 7 or 8
-X-Received-From: 138.239.224.100
-X-Mailman-Approved-At: Wed, 10 Sep 2014 14:27:14 -0400
+	boundary="Apple-Mail=_EFDBC01D-A450-4447-BDD7-7FF4C149061C"
+Message-Id: <4DB08B44-9706-430D-9BA4-F4F580D7D26D@oracle.com>
+Mime-Version: 1.0 (Mac OS X Mail 7.3 \(1878.6\))
+Subject: Re: Grub2 queries link status using GetStatus API quite often
+Date: Wed, 10 Sep 2014 11:47:07 -0700
+References: <49178FDCAE65D7429FD7FE232DCBE3CB301EEE11@CMEXMB1.ad.emulex.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+In-Reply-To: <49178FDCAE65D7429FD7FE232DCBE3CB301EEE11@CMEXMB1.ad.emulex.com>
+X-Mailer: Apple Mail (2.1878.6)
+X-Source-IP: acsinet21.oracle.com [141.146.126.237]
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
+X-Received-From: 156.151.31.81
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -48,91 +55,91 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 10 Sep 2014 13:44:19 -0000
+X-List-Received-Date: Wed, 10 Sep 2014 18:47:28 -0000
 
---_000_49178FDCAE65D7429FD7FE232DCBE3CB301EEE11CMEXMB1ademulex_
-Content-Type: text/plain; charset="us-ascii"
+
+--Apple-Mail=_EFDBC01D-A450-4447-BDD7-7FF4C149061C
 Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain;
+	charset=windows-1252
 
-Hello,
 
-Recently we have an issue where is link status Is queried very often which =
-is slowing down the PXE boot process.  grub2 is querying link status freque=
-ntly using GetStatus API.
-Can you please confirm under what conditions link status gets queried ??
+On Sep 10, 2014, at 6:13 AM, Sajeesh Kochunny =
+<Sajeesh.Kochunny@Emulex.Com> wrote:
 
-Thanks,
-Sajeesh.
+> Hello,
+> =20
+> Recently we have an issue where is link status Is queried very often =
+which is slowing down the PXE boot process.  grub2 is querying link =
+status frequently using GetStatus API.
+> Can you please confirm under what conditions link status gets queried =
+??
+> =20
+> Thanks,
+> Sajeesh.
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
 
---_000_49178FDCAE65D7429FD7FE232DCBE3CB301EEE11CMEXMB1ademulex_
-Content-Type: text/html; charset="us-ascii"
+
+ GRUB2 source is here: =
+http://git.savannah.gnu.org/gitweb/?p=3Dgrub.git;a=3Dsummary
+
+ GRUB2 polls the transmit status continuously after packets have been =
+sent (see efinet.c).
+
+ =97S=
+
+--Apple-Mail=_EFDBC01D-A450-4447-BDD7-7FF4C149061C
 Content-Transfer-Encoding: quoted-printable
+Content-Type: text/html;
+	charset=windows-1252
 
-<html xmlns:v=3D"urn:schemas-microsoft-com:vml" xmlns:o=3D"urn:schemas-micr=
-osoft-com:office:office" xmlns:w=3D"urn:schemas-microsoft-com:office:word" =
-xmlns:m=3D"http://schemas.microsoft.com/office/2004/12/omml" xmlns=3D"http:=
-//www.w3.org/TR/REC-html40">
-<head>
-<meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Dus-ascii"=
->
-<meta name=3D"Generator" content=3D"Microsoft Word 14 (filtered medium)">
-<style><!--
-/* Font Definitions */
-@font-face
-	{font-family:"Cambria Math";
-	panose-1:2 4 5 3 5 4 6 3 2 4;}
-@font-face
-	{font-family:Calibri;
-	panose-1:2 15 5 2 2 2 4 3 2 4;}
-/* Style Definitions */
-p.MsoNormal, li.MsoNormal, div.MsoNormal
-	{margin:0in;
-	margin-bottom:.0001pt;
-	font-size:11.0pt;
-	font-family:"Calibri","sans-serif";}
-a:link, span.MsoHyperlink
-	{mso-style-priority:99;
-	color:blue;
-	text-decoration:underline;}
-a:visited, span.MsoHyperlinkFollowed
-	{mso-style-priority:99;
-	color:purple;
-	text-decoration:underline;}
-span.EmailStyle17
-	{mso-style-type:personal-compose;
-	font-family:"Calibri","sans-serif";
-	color:windowtext;}
-.MsoChpDefault
-	{mso-style-type:export-only;
-	font-family:"Calibri","sans-serif";}
-@page WordSection1
-	{size:8.5in 11.0in;
-	margin:1.0in 1.0in 1.0in 1.0in;}
-div.WordSection1
-	{page:WordSection1;}
---></style><!--[if gte mso 9]><xml>
-<o:shapedefaults v:ext=3D"edit" spidmax=3D"1026" />
-</xml><![endif]--><!--[if gte mso 9]><xml>
-<o:shapelayout v:ext=3D"edit">
-<o:idmap v:ext=3D"edit" data=3D"1" />
-</o:shapelayout></xml><![endif]-->
-</head>
-<body lang=3D"EN-US" link=3D"blue" vlink=3D"purple">
-<div class=3D"WordSection1">
-<p class=3D"MsoNormal">Hello,<o:p></o:p></p>
-<p class=3D"MsoNormal"><o:p>&nbsp;</o:p></p>
-<p class=3D"MsoNormal">Recently we have an issue where is link status Is qu=
-eried very often which is slowing down the PXE boot process. &nbsp;grub2 is=
- querying link status frequently using GetStatus API.
-<o:p></o:p></p>
-<p class=3D"MsoNormal">Can you please confirm under what conditions link st=
-atus gets queried ??<o:p></o:p></p>
-<p class=3D"MsoNormal"><o:p>&nbsp;</o:p></p>
-<p class=3D"MsoNormal">Thanks,<o:p></o:p></p>
-<p class=3D"MsoNormal">Sajeesh.<o:p></o:p></p>
-</div>
-</body>
-</html>
+<html><head><meta http-equiv=3D"Content-Type" content=3D"text/html =
+charset=3Dwindows-1252"></head><body style=3D"word-wrap: break-word; =
+-webkit-nbsp-mode: space; -webkit-line-break: =
+after-white-space;"><br><div><div>On Sep 10, 2014, at 6:13 AM, Sajeesh =
+Kochunny &lt;<a =
+href=3D"mailto:Sajeesh.Kochunny@Emulex.Com">Sajeesh.Kochunny@Emulex.Com</a=
+>&gt; wrote:</div><br class=3D"Apple-interchange-newline"><blockquote =
+type=3D"cite"><div lang=3D"EN-US" link=3D"blue" vlink=3D"purple" =
+style=3D"font-family: Helvetica; font-size: 12px; font-style: normal; =
+font-variant: normal; font-weight: normal; letter-spacing: normal; =
+line-height: normal; orphans: auto; text-align: start; text-indent: 0px; =
+text-transform: none; white-space: normal; widows: auto; word-spacing: =
+0px; -webkit-text-stroke-width: 0px;"><div class=3D"WordSection1" =
+style=3D"page: WordSection1;"><div style=3D"margin: 0in 0in 0.0001pt; =
+font-size: 11pt; font-family: Calibri, =
+sans-serif;">Hello,<o:p></o:p></div><div style=3D"margin: 0in 0in =
+0.0001pt; font-size: 11pt; font-family: Calibri, =
+sans-serif;"><o:p>&nbsp;</o:p></div><div style=3D"margin: 0in 0in =
+0.0001pt; font-size: 11pt; font-family: Calibri, sans-serif;">Recently =
+we have an issue where is link status Is queried very often which is =
+slowing down the PXE boot process. &nbsp;grub2 is querying link status =
+frequently using GetStatus API.<o:p></o:p></div><div style=3D"margin: =
+0in 0in 0.0001pt; font-size: 11pt; font-family: Calibri, =
+sans-serif;">Can you please confirm under what conditions link status =
+gets queried ??<o:p></o:p></div><div style=3D"margin: 0in 0in 0.0001pt; =
+font-size: 11pt; font-family: Calibri, =
+sans-serif;"><o:p>&nbsp;</o:p></div><div style=3D"margin: 0in 0in =
+0.0001pt; font-size: 11pt; font-family: Calibri, =
+sans-serif;">Thanks,<o:p></o:p></div><div style=3D"margin: 0in 0in =
+0.0001pt; font-size: 11pt; font-family: Calibri, =
+sans-serif;">Sajeesh.<o:p></o:p></div></div>______________________________=
+_________________<br>Grub-devel mailing list<br><a =
+href=3D"mailto:Grub-devel@gnu.org" style=3D"color: purple; =
+text-decoration: underline;">Grub-devel@gnu.org</a><br><a =
+href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" style=3D"color:=
+ purple; text-decoration: =
+underline;">https://lists.gnu.org/mailman/listinfo/grub-devel</a></div></b=
+lockquote></div><br><div><br></div><div>&nbsp;GRUB2 source is =
+here:&nbsp;<a =
+href=3D"http://git.savannah.gnu.org/gitweb/?p=3Dgrub.git;a=3Dsummary">http=
+://git.savannah.gnu.org/gitweb/?p=3Dgrub.git;a=3Dsummary</a></div><div><br=
+></div><div>&nbsp;GRUB2 polls the transmit status continuously after =
+packets have been sent (see =
+efinet.c).</div><div><br></div><div>&nbsp;=97S</div></body></html>=
 
---_000_49178FDCAE65D7429FD7FE232DCBE3CB301EEE11CMEXMB1ademulex_--
+--Apple-Mail=_EFDBC01D-A450-4447-BDD7-7FF4C149061C--
 
