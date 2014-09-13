@@ -1,48 +1,52 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1XSp9D-00049X-EE
-	for mharc-grub-devel@gnu.org; Sat, 13 Sep 2014 11:21:59 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:59398)
+	id 1XSplj-0002ps-SS
+	for mharc-grub-devel@gnu.org; Sat, 13 Sep 2014 12:01:47 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:41069)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1XSp95-00047R-WF
-	for grub-devel@gnu.org; Sat, 13 Sep 2014 11:21:57 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1XSplc-0002dw-UD
+	for grub-devel@gnu.org; Sat, 13 Sep 2014 12:01:46 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1XSp90-00084V-Av
-	for grub-devel@gnu.org; Sat, 13 Sep 2014 11:21:51 -0400
-Received: from mail-la0-x22a.google.com ([2a00:1450:4010:c03::22a]:41971)
+	(envelope-from <arvidjaar@gmail.com>) id 1XSplV-0004Wh-Oz
+	for grub-devel@gnu.org; Sat, 13 Sep 2014 12:01:40 -0400
+Received: from mail-lb0-x231.google.com ([2a00:1450:4010:c04::231]:36848)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1XSp90-00084K-3V
-	for grub-devel@gnu.org; Sat, 13 Sep 2014 11:21:46 -0400
-Received: by mail-la0-f42.google.com with SMTP id hz20so2589770lab.29
-	for <grub-devel@gnu.org>; Sat, 13 Sep 2014 08:21:44 -0700 (PDT)
+	(envelope-from <arvidjaar@gmail.com>) id 1XSplV-0004WT-IN
+	for grub-devel@gnu.org; Sat, 13 Sep 2014 12:01:33 -0400
+Received: by mail-lb0-f177.google.com with SMTP id l4so2440043lbv.22
+	for <grub-devel@gnu.org>; Sat, 13 Sep 2014 09:01:32 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=date:from:to:subject:message-id:mime-version:content-type
-	:content-transfer-encoding;
-	bh=i9Fg+2Rcz2QTAfEQoPeQTQHwFpMO52/6ccF9Q01EAmE=;
-	b=yzqbJH60XZrTITa86eb9HsZAbgj+MqPKHHWhfeHDvHgS7R/2BL9Q4EHFdo4eO4ztDP
-	3Ol+AgMqb37cAxkpCfFOTsv2o8/JrzHPnQ1BtbUXWNTm/dSiYvOMgo7hmxxJaHzjY1dw
-	H2Lg0BhtvnxbZhq0BoRewBH89/dfajXMuQDyaezk27QbOVxD82KRW4jGP0wXeddbolyV
-	swk72Yno3kKTln4FyRIkQfvIEoKdK0xuNngwAIk2NUjL7LKXI1gT3gbB3gXmLKqfg8Gb
-	kW4JRH/Lt2YcmHzxEhAAdCJxfk/6hUCexq7AUG60ZU5KQ9CGqRLjde8urbHfQ5yYEtBl
-	af1Q==
-X-Received: by 10.112.24.104 with SMTP id t8mr16048255lbf.46.1410621704786;
-	Sat, 13 Sep 2014 08:21:44 -0700 (PDT)
+	h=date:from:to:cc:subject:message-id:in-reply-to:references
+	:mime-version:content-type:content-transfer-encoding;
+	bh=vHpIUYFm/auSvxJHQwlrYkgIoDs5rpNefkDqIzxkD98=;
+	b=a6yxV+eg1qEGv4fDWrl1QBlaQKX9qCySoVVQaUAhd1MJIbPQ1D2vcp4C8xueKpqGbv
+	HCgPkTCUNom83oYjHWlNrl00HBrK2V18QUUiK5Rtzu1ahhAlikBW5LywuYLBQBrCnniO
+	oW8Vo8zD1rHY8+lOjLJ/s+p6HpFIdNjEmklqbQfHa3N6QsE8v1h5R7ITXcSgmZsoqrgj
+	qYldInUU9lepZF+e4ZlveUSSLSd7tjY3uuAr/uXlALvCeoWf22G62lhnnL0DG9bW6eiq
+	yNYJen9CZDysLRJS76DlmV4bGBYUmS9mfULkpazswhmN9HOqQJWCQsdaJXt+/zvvtL3O
+	ks/Q==
+X-Received: by 10.152.116.80 with SMTP id ju16mr16696786lab.73.1410624092375; 
+	Sat, 13 Sep 2014 09:01:32 -0700 (PDT)
 Received: from opensuse.site ([37.190.69.201])
-	by mx.google.com with ESMTPSA id qr9sm2432468lbb.11.2014.09.13.08.21.43
+	by mx.google.com with ESMTPSA id r1sm2316071lae.33.2014.09.13.09.01.30
 	for <multiple recipients>
 	(version=SSLv3 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Sat, 13 Sep 2014 08:21:43 -0700 (PDT)
-Date: Sat, 13 Sep 2014 19:21:43 +0400
+	Sat, 13 Sep 2014 09:01:31 -0700 (PDT)
+Date: Sat, 13 Sep 2014 20:01:28 +0400
 From: Andrei Borzenkov <arvidjaar@gmail.com>
-To: cjwatson@ubuntu.com, grub-devel@gnu.org
-Subject: Re: Support grub-emu on x32 (ILP32 but with x86-64 instruction set)
-Message-ID: <20140913192143.16bb3551@opensuse.site>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: [PATCH] Add config option to prefer Linux kernel versions by
+	substring match
+Message-ID: <20140913200128.1f0f384a@opensuse.site>
+In-Reply-To: <540CB400.2060004@doug-brunner.com>
+References: <540CB400.2060004@doug-brunner.com>
 X-Mailer: Claws Mail 3.9.2 (GTK+ 2.24.22; x86_64-suse-linux-gnu)
 Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=KOI8-R
+Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4010:c03::22a
+X-Received-From: 2a00:1450:4010:c04::231
+Cc: doug@doug-brunner.com
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -55,14 +59,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 13 Sep 2014 15:21:57 -0000
+X-List-Received-Date: Sat, 13 Sep 2014 16:01:47 -0000
 
->     * configure.ac: Remove -m64 from checks for -mcmodel=large and
->     -mno-red-zone.  These are always either unnecessary (x86_64-emu) or
->     already in TARGET_CFLAGS at this point, and they produce incorrect
->     results when building for x32.
+В Sun, 07 Sep 2014 12:37:36 -0700
+Doug Brunner <doug@doug-brunner.com> пишет:
 
-This was added to match what grub-core/Makefile.am actually uses. So
-basically either Makefile.am needs fixing as well or your patch does
-not fix the actual problem - meaning efiemu64.o will fail to compile.
+> Hi all,
+> 
+> First time submitting - please let me know if I'm doing anything wrong.
+> 
+> This patch adds an option, GRUB_LINUX_PREF_VERSION_SUBSTR, that can be set to prioritize Linux kernels containing a
+> given substring. This takes precedence over version ordering, so if you have 3.14.1-generic, 3.14.2-generic,
+> 3.8.13-fnord1, and 3.8.13-fnord2 and the substring is 'fnord', the order is:
+> 3.8.13-fnord2
+> 3.8.13-fnord1
+> 3.14.2-generic
+> 3.14.1-generic
+> 
+
+You can simply disable default 10_linux script and use your own that
+does whatever ordering you prefer. This is too specific for upstream
+distribution. But it really seems like we need some additional layer on
+top of raw grub script that allows manual reordering of entries among
+others.
+
+> +  if [[ "$entry" == *$GRUB_LINUX_PREF_VERSION_SUBSTR* ]]; then
+
+No, grub scripts do not require bash, so this is not going to work.
+
 
