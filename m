@@ -1,59 +1,45 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1XUNLb-0007ER-0t
-	for mharc-grub-devel@gnu.org; Wed, 17 Sep 2014 18:05:11 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:57582)
+	id 1XUXe8-0000fV-GC
+	for mharc-grub-devel@gnu.org; Thu, 18 Sep 2014 05:05:00 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:44027)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <pfsmorigo@linux.vnet.ibm.com>) id 1XUNLT-00079q-8P
-	for grub-devel@gnu.org; Wed, 17 Sep 2014 18:05:09 -0400
+	(envelope-from <mchang.novell@gmail.com>) id 1XUXe0-0000e3-5S
+	for grub-devel@gnu.org; Thu, 18 Sep 2014 05:04:58 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <pfsmorigo@linux.vnet.ibm.com>) id 1XUNLM-00022i-R7
-	for grub-devel@gnu.org; Wed, 17 Sep 2014 18:05:03 -0400
-Received: from e24smtp02.br.ibm.com ([32.104.18.86]:56469)
+	(envelope-from <mchang.novell@gmail.com>) id 1XUXdt-0002bS-5x
+	for grub-devel@gnu.org; Thu, 18 Sep 2014 05:04:52 -0400
+Received: from mail-wi0-x230.google.com ([2a00:1450:400c:c05::230]:45201)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <pfsmorigo@linux.vnet.ibm.com>) id 1XUNLM-00022H-GK
-	for grub-devel@gnu.org; Wed, 17 Sep 2014 18:04:56 -0400
-Received: from /spool/local
-	by e24smtp02.br.ibm.com with IBM ESMTP SMTP Gateway: Authorized Use
-	Only! Violators will be prosecuted
-	for <grub-devel@gnu.org> from <pfsmorigo@linux.vnet.ibm.com>;
-	Wed, 17 Sep 2014 19:04:50 -0300
-Received: from d24dlp02.br.ibm.com (9.18.248.206)
-	by e24smtp02.br.ibm.com (10.172.0.142) with IBM ESMTP SMTP Gateway:
-	Authorized Use Only! Violators will be prosecuted; 
-	Wed, 17 Sep 2014 19:04:49 -0300
-Received: from d24relay03.br.ibm.com (d24relay03.br.ibm.com [9.13.184.25])
-	by d24dlp02.br.ibm.com (Postfix) with ESMTP id 4C6D41DC0027
-	for <grub-devel@gnu.org>; Wed, 17 Sep 2014 18:04:47 -0400 (EDT)
-Received: from d24av02.br.ibm.com (d24av02.br.ibm.com [9.8.31.93])
-	by d24relay03.br.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
-	s8HM3pBv22282318
-	for <grub-devel@gnu.org>; Wed, 17 Sep 2014 19:03:52 -0300
-Received: from d24av02.br.ibm.com (localhost [127.0.0.1])
-	by d24av02.br.ibm.com (8.14.4/8.14.4/NCO v10.0 AVout) with ESMTP id
-	s8HM4lJV023528
-	for <grub-devel@gnu.org>; Wed, 17 Sep 2014 19:04:47 -0300
-Received: from beren.chocolate ([9.78.142.247])
-	by d24av02.br.ibm.com (8.14.4/8.14.4/NCO v10.0 AVin) with ESMTP id
-	s8HM4jBD023473
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256
-	verify=NO); Wed, 17 Sep 2014 19:04:47 -0300
-Date: Wed, 17 Sep 2014 19:04:44 -0300
-From: Paulo Flabiano Smorigo <pfsmorigo@linux.vnet.ibm.com>
+	(envelope-from <mchang.novell@gmail.com>) id 1XUXds-0002aM-VN
+	for grub-devel@gnu.org; Thu, 18 Sep 2014 05:04:45 -0400
+Received: by mail-wi0-f176.google.com with SMTP id ex7so2670393wid.3
+	for <grub-devel@gnu.org>; Thu, 18 Sep 2014 02:04:38 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=sender:from:to:subject:date:message-id;
+	bh=SvbE/zowy91aEExAMrdFzhYAXG0tbFBM1TUk5lh3ewc=;
+	b=G2OmLLTKgRnM5OKgHD1uRG+Yq5uZikMog9pLhLc2b2hJxAe2G07TNPWUN8ApsvKFQW
+	hb5L0haafrXoWlhifX6dvAofTZS6TIsfTR4iIt8gqbsDqg3kS8omWRYE2sDhgIsnxBuB
+	Znas5tuoU8d5CpuexRptA1lKbv5/AkUMA7TSvc3DKe2G2V5u3bIGQT7eyOr8+axCKEC9
+	wzfp/8se4h57ybF1YMmFCYBiu9uHr/09RMJzNjiv8oR9QsTOAGAr10XlcZbYc0COSzTy
+	B8IPbsaIyVzkLTkO3LDIQwvbgRvxkRAJGvQg5ahIZV3+W89FeivpFlxMY/YUsjkfvFBK
+	K0XA==
+X-Received: by 10.180.184.20 with SMTP id eq20mr45681780wic.61.1411031078654; 
+	Thu, 18 Sep 2014 02:04:38 -0700 (PDT)
+Received: from localhost.localdomain ([130.57.30.250])
+	by mx.google.com with ESMTPSA id a5sm4905455wjy.20.2014.09.18.02.04.35
+	for <grub-devel@gnu.org>
+	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
+	Thu, 18 Sep 2014 02:04:37 -0700 (PDT)
+Sender: =?UTF-8?B?5by15paH6I+v?= <mchang.novell@gmail.com>
+From: Michael Chang <mchang@suse.com>
 To: grub-devel@gnu.org
-Subject: Re: [RFC PATCH 1/3] Add powerpc little-endian (ppc64le) flags
-Message-ID: <20140917220444.GA8777@beren.chocolate>
-References: <1409255765-3209-1-git-send-email-pfsmorigo@linux.vnet.ibm.com>
-	<1409255765-3209-2-git-send-email-pfsmorigo@linux.vnet.ibm.com>
-MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="2fHTh5uZTiUOsy+g"
-Content-Disposition: inline
-In-Reply-To: <1409255765-3209-2-git-send-email-pfsmorigo@linux.vnet.ibm.com>
-User-Agent: Mutt/1.5.22.1 (2013-10-16)
-X-TM-AS-MML: disable
-X-Content-Scanned: Fidelis XPS MAILER
-x-cbid: 14091722-0005-0000-0000-0000008AD6EE
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
-X-Received-From: 32.104.18.86
+Subject: [PATCH] fix booting xenlinux kerenl error not on a xen domain
+Date: Thu, 18 Sep 2014 16:58:36 +0800
+Message-Id: <1411030716-31503-1-git-send-email-mchang@suse.com>
+X-Mailer: git-send-email 1.7.3.4
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2a00:1450:400c:c05::230
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -66,171 +52,65 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 17 Sep 2014 22:05:10 -0000
+X-List-Received-Date: Thu, 18 Sep 2014 09:04:59 -0000
 
+There are two types of xen enabled kernel in linux, one is called
+xenlinux which is older and can only boot on xen domain but not on any
+real hardware without xen hypervisor. The other is called pvops which
+can boot on xen domain as well as real hardware.
 
---2fHTh5uZTiUOsy+g
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+This patch is to prevent booting xenlinux kernel on real hardware by
+filtering it out from boot menu. If not the error will show up when
+attempting to boot it.
 
-Thu, Aug 28, 2014 at 04:56:03PM -0300, Paulo Flabiano Smorigo wrote:
-> libgcc dependency was removed *just* for this target because
-> the distros that use ppc64el doesn't have 32-bit support on it.
-> 
-> * configure.ac: Add targets for powerpc64el and skip libgcc.
-> * Makefile.am: Likewise.
-> ---
->  configure.ac          | 17 +++++++++++++++--
->  grub-core/Makefile.am |  2 ++
->  2 files changed, 17 insertions(+), 2 deletions(-)
-> 
-> diff --git a/configure.ac b/configure.ac
-> index 8888c2f..1364c8b 100644
-> --- a/configure.ac
-> +++ b/configure.ac
-> @@ -119,6 +119,7 @@ if test "x$with_platform" = x; then
->      x86_64-*) platform=pc ;;
->      powerpc-*) platform=ieee1275 ;;
->      powerpc64-*) platform=ieee1275 ;;
-> +    powerpc64le-*) platform=ieee1275 ;;
->      sparc64-*) platform=ieee1275 ;;
->      mipsel-*) platform=loongson ;;
->      mips-*) platform=arc ;;
-> @@ -137,6 +138,7 @@ case "$target_cpu"-"$platform" in
->    x86_64-xen) ;;
->    x86_64-*) target_cpu=i386 ;;
->    powerpc64-ieee1275) target_cpu=powerpc ;;
-> +  powerpc64le-ieee1275) target_cpu=powerpc ;;
->  esac
-> 
->  # Check if the platform is supported, make final adjustments.
-> @@ -581,6 +583,13 @@ if test "x$target_cpu" = xi386 && test "x$platform" != xemu; then
->    TARGET_CFLAGS="$TARGET_CFLAGS -march=i386"
->  fi
-> 
-> +if test x$target_cpu = xpowerpc && test x$ac_cv_c_bigendian = xno; then
-> +	LD_FORCE_LE=1
-> +	TARGET_CFLAGS="$TARGET_CFLAGS -mbig-endian -DNO_LIBGCC=1"
-> +	TARGET_CCASFLAGS="$TARGET_CCASFLAGS -mbig-endian"
-> +	TARGET_LDFLAGS="$TARGET_LDFLAGS -static -mbig-endian"
-> +fi
-> +
->  if test "x$target_m32" = x1; then
->    # Force 32-bit mode.
->    TARGET_CFLAGS="$TARGET_CFLAGS -m32"
-> @@ -1024,7 +1033,8 @@ else
->  CFLAGS="$TARGET_CFLAGS -nostdlib -Wno-error"
->  fi
->  CPPFLAGS="$TARGET_CPPFLAGS"
-> -if test x$target_cpu = xi386 || test x$target_cpu = xx86_64 || test "x$grub_cv_cc_target_clang" = xyes ; then
-> +if test x$target_cpu = xi386 || test x$target_cpu = xx86_64 || test "x$grub_cv_cc_target_clang" = xyes \
-> +	|| ( test x$target_cpu = xpowerpc && test x$ac_cv_c_bigendian = xno ); then
->  TARGET_LIBGCC=
->  else
->  TARGET_LIBGCC=-lgcc
-> @@ -1608,7 +1618,9 @@ if test x"$enable_werror" != xno ; then
->    HOST_CFLAGS="$HOST_CFLAGS -Werror"
->  fi
-> 
-> -if test "x$grub_cv_cc_target_clang" = xno; then
-> +# if not clang or power LE, use static libgcc
-> +if test "x$grub_cv_cc_target_clang" = xno \
-> +   || ! ( test x$target_cpu = xpowerpc && test x$ac_cv_c_bigendian = xno ); then
->     TARGET_LDFLAGS_STATIC_LIBGCC="-static-libgcc"
->  else
->     TARGET_LDFLAGS_STATIC_LIBGCC=
-> @@ -1671,6 +1683,7 @@ AM_CONDITIONAL([COND_mips_arc], [test "(" x$target_cpu = xmips -o x$target_cpu =
->  AM_CONDITIONAL([COND_sparc64_ieee1275], [test x$target_cpu = xsparc64 -a x$platform = xieee1275])
->  AM_CONDITIONAL([COND_sparc64_emu], [test x$target_cpu = xsparc64 -a x$platform = xemu])
->  AM_CONDITIONAL([COND_powerpc_ieee1275], [test x$target_cpu = xpowerpc -a x$platform = xieee1275])
-> +AM_CONDITIONAL([COND_powerpc_le], [test x$target_cpu = xpowerpc -a x$ac_cv_c_bigendian = xno])
->  AM_CONDITIONAL([COND_mips], [test x$target_cpu = xmips -o x$target_cpu = xmipsel])
->  AM_CONDITIONAL([COND_mipsel], [test x$target_cpu = xmipsel])
->  AM_CONDITIONAL([COND_mipseb], [test x$target_cpu = xmips])
-> diff --git a/grub-core/Makefile.am b/grub-core/Makefile.am
-> index 5c087c8..cb7fd9f 100644
-> --- a/grub-core/Makefile.am
-> +++ b/grub-core/Makefile.am
-> @@ -84,8 +84,10 @@ KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/time.h
->  KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/mm_private.h
->  KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/net.h
->  if !COND_clang
-> +if !COND_powerpc_le
->  KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/libgcc.h
->  endif
-> +endif
->  KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/memory.h
-> 
->  if COND_i386_pc
-> -- 
-> 1.8.1.4
-> 
-> 
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
-> 
+"Loading Linux xen ..."
+error: invalid magic number
+Loading initial ramdisk
+error: you need to load the kernel first"
 
-I just moved some part of this patch to the second one. Now this patch
-only add the target and all libgcc stuff is in the second one.
-
--- 
-Paulo Flabiano Smorigo
-IBM Linux Technology Center
-
---2fHTh5uZTiUOsy+g
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: attachment; filename="0001-Add-powerpc-little-endian-ppc64le-flags.patch"
-
-From 7a2e287e6ed00476c6760797541c3aff49dbeb40 Mon Sep 17 00:00:00 2001
-From: Paulo Flabiano Smorigo <pfsmorigo@linux.vnet.ibm.com>
-Date: Wed, 17 Sep 2014 14:42:40 -0300
-Subject: [PATCH 1/2] Add powerpc little-endian (ppc64le) flags
-
-* configure.ac: Add target for ppc64le (ppc64el).
+This patch achieves it by checking the host type, then disable xenlinux
+kernel from booting on hosts that is not xen pv domU, and meanwhile
+allow xen pvops kernel to boot.
 ---
- configure.ac | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ util/grub.d/10_linux.in |   24 ++++++++++++++++++++++++
+ 1 files changed, 24 insertions(+), 0 deletions(-)
 
-diff --git a/configure.ac b/configure.ac
-index 8662bac..25193de 100644
---- a/configure.ac
-+++ b/configure.ac
-@@ -119,6 +119,7 @@ if test "x$with_platform" = x; then
-     x86_64-*) platform=pc ;;
-     powerpc-*) platform=ieee1275 ;;
-     powerpc64-*) platform=ieee1275 ;;
-+    powerpc64le-*) platform=ieee1275 ;;
-     sparc64-*) platform=ieee1275 ;;
-     mipsel-*) platform=loongson ;;
-     mips-*) platform=arc ;;
-@@ -137,6 +138,7 @@ case "$target_cpu"-"$platform" in
-   x86_64-xen) ;;
-   x86_64-*) target_cpu=i386 ;;
-   powerpc64-ieee1275) target_cpu=powerpc ;;
-+  powerpc64le-ieee1275) target_cpu=powerpc ;;
- esac
+diff --git a/util/grub.d/10_linux.in b/util/grub.d/10_linux.in
+index d2e2a8f..b055ccc 100644
+--- a/util/grub.d/10_linux.in
++++ b/util/grub.d/10_linux.in
+@@ -207,6 +207,30 @@ while [ "x$list" != "x" ] ; do
+     fi
+   done
  
- # Check if the platform is supported, make final adjustments.
-@@ -581,6 +583,13 @@ if test "x$target_cpu" = xi386 && test "x$platform" != xemu; then
-   TARGET_CFLAGS="$TARGET_CFLAGS -march=i386"
- fi
- 
-+if test x$target_cpu = xpowerpc && test x$ac_cv_c_bigendian = xno; then
-+	#LD_FORCE_LE=1
-+	TARGET_CFLAGS="$TARGET_CFLAGS -mbig-endian"
-+	TARGET_CCASFLAGS="$TARGET_CCASFLAGS -mbig-endian"
-+	TARGET_LDFLAGS="$TARGET_LDFLAGS -static -mbig-endian"
-+fi
++  # check if host is xen pv domU
++  if [ ! -e /proc/xen/xsd_port -a -e /proc/xen ]; then
++    dmi=/sys/class/dmi/id
++    if [ -r "${dmi}/product_name" -a -r "${dmi}/sys_vendor" ]; then
++      product_name=`cat ${dmi}/product_name`
++      sys_vendor=`cat ${dmi}/sys_vendor`
++      if test "${sys_vendor}" = "Xen" -a "${product_name}" = "HVM domU"; then
++	# host is xen HVM guest
++	xen_pv_domU=false
++      fi
++    fi
++  else
++    xen_pv_domU=false
++  fi
 +
- if test "x$target_m32" = x1; then
-   # Force 32-bit mode.
-   TARGET_CFLAGS="$TARGET_CFLAGS -m32"
++  if test "$xen_pv_domU" = "false" ; then
++    # prevent xen kernel without pv_opt support from booting
++    if (grep -qx "CONFIG_XEN=y" "${config}" 2> /dev/null && ! grep -qx "CONFIG_PARAVIRT=y" "${config}" 2> /dev/null); then
++      echo "Skip xenlinux kernel $linux" >&2
++      list=`echo $list | tr ' ' '\n' | grep -vx $linux | tr '\n' ' '`
++      continue
++    fi
++  fi
++
+   initramfs=
+   if test -n "${config}" ; then
+       initramfs=`grep CONFIG_INITRAMFS_SOURCE= "${config}" | cut -f2 -d= | tr -d \"`
 -- 
-1.8.4.2
-
-
---2fHTh5uZTiUOsy+g--
+1.7.3.4
 
 
