@@ -1,45 +1,44 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1XUymq-0004Fr-PN
-	for mharc-grub-devel@gnu.org; Fri, 19 Sep 2014 10:03:48 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:36287)
+	id 1XV6VE-0003Tr-3d
+	for mharc-grub-devel@gnu.org; Fri, 19 Sep 2014 18:18:08 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:39627)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <cjwatson@ubuntu.com>) id 1XUyml-0004Fa-9x
-	for grub-devel@gnu.org; Fri, 19 Sep 2014 10:03:48 -0400
+	(envelope-from <mattroisang@gmail.com>) id 1XV6VC-0003Td-1o
+	for grub-devel@gnu.org; Fri, 19 Sep 2014 18:18:07 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <cjwatson@ubuntu.com>) id 1XUymg-00058C-1g
-	for grub-devel@gnu.org; Fri, 19 Sep 2014 10:03:43 -0400
-Received: from b.a.painless.aa.net.uk ([81.187.30.65]:39675)
+	(envelope-from <mattroisang@gmail.com>) id 1XV6V7-0001Lk-B2
+	for grub-devel@gnu.org; Fri, 19 Sep 2014 18:18:05 -0400
+Received: from mail-oi0-x22d.google.com ([2607:f8b0:4003:c06::22d]:54869)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <cjwatson@ubuntu.com>) id 1XUymf-00057C-TO
-	for grub-devel@gnu.org; Fri, 19 Sep 2014 10:03:38 -0400
-Received: from
-	3.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.4.1.b.e.2.f.f.b.0.b.8.0.1.0.0.2.ip6.arpa
-	([2001:8b0:bff2:eb14::3] helo=riva.pelham.vpn.ucam.org)
-	by a.painless.aa.net.uk with esmtps (TLSv1:AES128-SHA:128)
-	(Exim 4.77) (envelope-from <cjwatson@ubuntu.com>) id 1XUymN-000880-Uf
-	for grub-devel@gnu.org; Fri, 19 Sep 2014 15:03:26 +0100
-Received: from ns1.pelham.vpn.ucam.org ([172.20.153.2] helo=riva.ucam.org)
-	by riva.pelham.vpn.ucam.org with esmtps
-	(TLS1.2:DHE_RSA_AES_128_CBC_SHA1:128) (Exim 4.80)
-	(envelope-from <cjwatson@ubuntu.com>) id 1XUymM-0004Ft-VN
-	for grub-devel@gnu.org; Fri, 19 Sep 2014 15:03:19 +0100
-Date: Fri, 19 Sep 2014 15:03:17 +0100
-From: Colin Watson <cjwatson@ubuntu.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [RFC PATCH 2/3] Files reorganization and include some libgcc
-	fuctions
-Message-ID: <20140919140317.GB9774@riva.ucam.org>
-References: <1409255765-3209-1-git-send-email-pfsmorigo@linux.vnet.ibm.com>
-	<1409255765-3209-3-git-send-email-pfsmorigo@linux.vnet.ibm.com>
-	<20140908021620.GA9140@riva.ucam.org>
-	<20140917214336.GA13292@beren.chocolate>
+	(envelope-from <mattroisang@gmail.com>) id 1XV6V7-0001Ju-5P
+	for grub-devel@gnu.org; Fri, 19 Sep 2014 18:18:01 -0400
+Received: by mail-oi0-f45.google.com with SMTP id g201so1013564oib.18
+	for <grub-devel@gnu.org>; Fri, 19 Sep 2014 15:17:55 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type; bh=6Zb4FMg0Aa4o2TQMlM3QP3AaJF009xj4Vd6z1EG7z9c=;
+	b=UZtFSGddvPR9tydpNkzkKe1syzHobrh5XE2lL7uc8sl+9V52eYtM38xSYeecx7P8uh
+	pLYyYoRkyGAEfYhn3kuZO4mScfSmM3VzE7wtKpL3Gsf+TlrWJ9EV887RFhcNS1mbLai4
+	qMBQlAWmZ0vE++GYYUYLnROucGHqCWlRn6/xyBgYG3U8/3wwmHsotzfj3rptXuLszfUH
+	WjBTBFsGDVGVZf6XBUiOMXb5QHwSrR3lQLOnLDPn4d57Ik1iA/UyYjoGZfENCT80A/1k
+	TaoX4DI0EgeQuXpsH8DVDTRmlyT0v6Em4JKOs7muVg3VqGyTEdPPtmndynHDDMdILCXz
+	otcw==
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20140917214336.GA13292@beren.chocolate>
-User-Agent: Mutt/1.5.21 (2010-09-15)
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6.x
-X-Received-From: 81.187.30.65
+X-Received: by 10.60.160.74 with SMTP id xi10mr279908oeb.56.1411165075038;
+	Fri, 19 Sep 2014 15:17:55 -0700 (PDT)
+Received: by 10.182.10.101 with HTTP; Fri, 19 Sep 2014 15:17:54 -0700 (PDT)
+In-Reply-To: <5404C175.3090601@gmail.com>
+References: <CAA0a8nXUjyAYqiTneyzm=bE7iuxv5ytY6uTqR9fRs3Yw_0pHhQ@mail.gmail.com>
+	<5404C175.3090601@gmail.com>
+Date: Fri, 19 Sep 2014 15:17:54 -0700
+Message-ID: <CAA0a8nWg0tHgs=MBwbnsVRCc+HnOAan9SGhBX4=Q-KkwJs-v-A@mail.gmail.com>
+Subject: Re: Has anyone integrate openSSL into GRUB?
+From: Mat Troi <mattroisang@gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: multipart/alternative; boundary=089e0117697d046601050372799b
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2607:f8b0:4003:c06::22d
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -52,26 +51,89 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 19 Sep 2014 14:03:48 -0000
+X-List-Received-Date: Fri, 19 Sep 2014 22:18:07 -0000
 
-On Wed, Sep 17, 2014 at 06:43:44PM -0300, Paulo Flabiano Smorigo wrote:
-> Colin, I changed the patches following your suggestions and making it
-> more likely to the no-libgcc branch from Vladimir. In this branch,
-> phcoder added compiler-rt.{c,h,S} with the necessary code in it.
-> 
-> My approach is very minimalist and only for powerpc. I tried to avoid
-> change the behavior for other architecture since we are in code freeze.
-> 
-> In the future we can think in spread this approach for all archs and use
-> all implementation that phcoder is doing in the no-libgcc branch.
+--089e0117697d046601050372799b
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-Thanks, this looks much better now.  I don't feel comfortable pushing it
-to master without Vladimir's signoff, but I'll apply this and patch 1/3
-to Debian for the time being so that we can get rid of the
-build-dependency on a cross-compiler.
+Thank you for bringing up the licensing issue.  It would have been a waste
+of time developing it and then can't use it.  I think our group is going to
+pursue the gnuTLS route.  If anyone has experienced in integrating gnuTLS
+or any other library into GRUB2, please let me know.  Thanks.
 
-Cheers,
+On Mon, Sep 1, 2014 at 11:56 AM, Vladimir '=CF=86-coder/phcoder' Serbinenko=
+ <
+phcoder@gmail.com> wrote:
 
--- 
-Colin Watson                                       [cjwatson@ubuntu.com]
+> On 30.08.2014 00:55, Mat Troi wrote:
+> > Hi,
+> >
+> > Just wondering if anyone has tried to integrate openSSL into GRUB?
+> >
+> It's possible to integrate GnuTLS in GRUB. It may even appear to work.
+> But without good entropy source SSL/TLS is as good as xoring with
+> 49686176656e6f6964656161626f757463727970746f
+> > Thanks,
+> > Matt
+> >
+> >
+> > _______________________________________________
+> > Grub-devel mailing list
+> > Grub-devel@gnu.org
+> > https://lists.gnu.org/mailman/listinfo/grub-devel
+> >
+>
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+>
+>
+
+--089e0117697d046601050372799b
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr">Thank you for bringing up the licensing issue.=C2=A0 It wo=
+uld have been a waste of time developing it and then can&#39;t use it.=C2=
+=A0 I think our group is going to pursue the gnuTLS route.=C2=A0 If anyone =
+has experienced in integrating gnuTLS or any other library into GRUB2, plea=
+se let me know.=C2=A0 Thanks.<br></div><div class=3D"gmail_extra"><br><div =
+class=3D"gmail_quote">On Mon, Sep 1, 2014 at 11:56 AM, Vladimir &#39;=CF=86=
+-coder/phcoder&#39; Serbinenko <span dir=3D"ltr">&lt;<a href=3D"mailto:phco=
+der@gmail.com" target=3D"_blank">phcoder@gmail.com</a>&gt;</span> wrote:<br=
+><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1=
+px #ccc solid;padding-left:1ex"><span class=3D"">On 30.08.2014 00:55, Mat T=
+roi wrote:<br>
+&gt; Hi,<br>
+&gt;<br>
+&gt; Just wondering if anyone has tried to integrate openSSL into GRUB?<br>
+&gt;<br>
+</span>It&#39;s possible to integrate GnuTLS in GRUB. It may even appear to=
+ work.<br>
+But without good entropy source SSL/TLS is as good as xoring with<br>
+49686176656e6f6964656161626f757463727970746f<br>
+&gt; Thanks,<br>
+&gt; Matt<br>
+<div class=3D"HOEnZb"><div class=3D"h5">&gt;<br>
+&gt;<br>
+&gt; _______________________________________________<br>
+&gt; Grub-devel mailing list<br>
+&gt; <a href=3D"mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br>
+&gt; <a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" target=
+=3D"_blank">https://lists.gnu.org/mailman/listinfo/grub-devel</a><br>
+&gt;<br>
+<br>
+<br>
+</div></div><br>_______________________________________________<br>
+Grub-devel mailing list<br>
+<a href=3D"mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br>
+<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" target=3D"_bl=
+ank">https://lists.gnu.org/mailman/listinfo/grub-devel</a><br>
+<br></blockquote></div><br></div>
+
+--089e0117697d046601050372799b--
 
