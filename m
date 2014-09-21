@@ -1,51 +1,55 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1XViKT-0007WM-Ia
-	for mharc-grub-devel@gnu.org; Sun, 21 Sep 2014 10:41:33 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:50778)
+	id 1XVj07-0004it-KH
+	for mharc-grub-devel@gnu.org; Sun, 21 Sep 2014 11:24:35 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:55677)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1XViKM-0007Mu-4d
-	for grub-devel@gnu.org; Sun, 21 Sep 2014 10:41:31 -0400
+	(envelope-from <phcoder@gmail.com>) id 1XVj01-0004hu-7Z
+	for grub-devel@gnu.org; Sun, 21 Sep 2014 11:24:34 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1XViKG-0005Mh-Kt
-	for grub-devel@gnu.org; Sun, 21 Sep 2014 10:41:26 -0400
-Received: from mail-lb0-x22e.google.com ([2a00:1450:4010:c04::22e]:55111)
+	(envelope-from <phcoder@gmail.com>) id 1XVizv-0005KV-OD
+	for grub-devel@gnu.org; Sun, 21 Sep 2014 11:24:29 -0400
+Received: from mail-we0-x235.google.com ([2a00:1450:400c:c03::235]:54255)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1XViKG-0005MW-Ea
-	for grub-devel@gnu.org; Sun, 21 Sep 2014 10:41:20 -0400
-Received: by mail-lb0-f174.google.com with SMTP id l4so5352459lbv.5
-	for <grub-devel@gnu.org>; Sun, 21 Sep 2014 07:41:14 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1XVizv-0005JG-Hu
+	for grub-devel@gnu.org; Sun, 21 Sep 2014 11:24:23 -0400
+Received: by mail-we0-f181.google.com with SMTP id q59so1770065wes.12
+	for <grub-devel@gnu.org>; Sun, 21 Sep 2014 08:24:17 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=date:from:to:cc:subject:message-id:in-reply-to:references
-	:mime-version:content-type:content-transfer-encoding;
-	bh=nKODwaFGMtMf/uqarWt6j8ZhPUTNhMsntCxIddhNy+A=;
-	b=C2HhDiAVp6Mqag8p0elhOqCze4r5alyU0Mfqoecj1h48IVAx4u2xFMNzBkH422/YHB
-	6edNVHvltuL/QbZ3Md5SezlbSeAPA7sQ+lclXrwsWw752mS0VI1pSIPjuqr5bu7PjdC0
-	HFB/9epkdqQbs/l1ENVh9Z8fkFYrE2y3eTlMnGeC894zWDAdE5hXt4JDl6THjtiFSane
-	RwYQlTx0e55p6C8238T8gjs28szlZKjHCUcPgeJNaekqyxRTIQ1kPSmkcBmhuOhkudcl
-	ZQJ1164V1fAJCWNvoSXAN/eS86msDod0AoCYJcIs8gmY6a5vNfZgwtY8AocKJcv5dvz3
-	y+bA==
-X-Received: by 10.112.130.41 with SMTP id ob9mr18511398lbb.12.1411310474198;
-	Sun, 21 Sep 2014 07:41:14 -0700 (PDT)
-Received: from opensuse.site (ppp94-29-94-89.pppoe.spdop.ru. [94.29.94.89])
-	by mx.google.com with ESMTPSA id pr7sm2741243lbc.18.2014.09.21.07.41.02
-	for <multiple recipients>
-	(version=SSLv3 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Sun, 21 Sep 2014 07:41:13 -0700 (PDT)
-Date: Sun, 21 Sep 2014 18:41:01 +0400
-From: Andrei Borzenkov <arvidjaar@gmail.com>
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type;
+	bh=QMArFFXY/Zy48fq3RUNgidLP1ID6PvzwYaQ98kB0KPA=;
+	b=Jqb1HZDVIhWxX6YQjCQwcOM31SMkeykjmcGvB+2+JBHYzUcRm7BrOhSF8DcwD+Rw9G
+	EnwuIJB96GXsgd+MwSnUVn6Emn/hwulF12bkzC+eGbhU7TB3lPRDqa0KuC24nk+J4XD2
+	yGvcv9L7U5hqhMzi2X4aXjFyRKy8YqE6sVKxLJqNd9+2oC5yNN5hTaCY8CGn/0M30hdg
+	5Sec7ErPy09bwcpJz0BKi5kH87n1QQcgiLc65J9aiu7vKLuUw3YmEf99lHcFlEUiEaP/
+	1OOW45OVyp0I1qkz+ntdwin9THzCoIdyEPEO4PGp58yJhEr14x+Cu70Z+M1rqNL9OYE9
+	ko0A==
+X-Received: by 10.180.186.230 with SMTP id fn6mr9793041wic.44.1411313057249;
+	Sun, 21 Sep 2014 08:24:17 -0700 (PDT)
+Received: from [192.168.42.4] (160-228.197-178.cust.bluewin.ch.
+	[178.197.228.160])
+	by mx.google.com with ESMTPSA id uk7sm9188684wjc.34.2014.09.21.08.24.14
+	for <grub-devel@gnu.org>
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Sun, 21 Sep 2014 08:24:16 -0700 (PDT)
+Message-ID: <541EED9B.4090103@gmail.com>
+Date: Sun, 21 Sep 2014 17:24:11 +0200
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:31.0) Gecko/20100101 Icedove/31.0
+MIME-Version: 1.0
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: Probing misjudges ext2 partition as fat.
-Message-ID: <20140921184101.07319546@opensuse.site>
-In-Reply-To: <541EB089.8020408@famsik.de>
-References: <541EB089.8020408@famsik.de>
-X-Mailer: Claws Mail 3.9.2 (GTK+ 2.24.23; x86_64-suse-linux-gnu)
-Mime-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Subject: Re: Has anyone integrate openSSL into GRUB?
+References: <CAA0a8nXUjyAYqiTneyzm=bE7iuxv5ytY6uTqR9fRs3Yw_0pHhQ@mail.gmail.com>	<5404C175.3090601@gmail.com>
+	<CAA0a8nWg0tHgs=MBwbnsVRCc+HnOAan9SGhBX4=Q-KkwJs-v-A@mail.gmail.com>
+In-Reply-To: <CAA0a8nWg0tHgs=MBwbnsVRCc+HnOAan9SGhBX4=Q-KkwJs-v-A@mail.gmail.com>
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="G5OCpqdCEXkD9bU90E98P8ls6fxaKa03X"
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4010:c04::22e
-Cc: gkdneu@famsik.de
+X-Received-From: 2a00:1450:400c:c03::235
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -58,27 +62,80 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 21 Sep 2014 14:41:31 -0000
+X-List-Received-Date: Sun, 21 Sep 2014 15:24:34 -0000
 
-=D0=92 Sun, 21 Sep 2014 13:03:37 +0200
-Andreas Kr=C3=BCger <gkdneu@famsik.de> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+--G5OCpqdCEXkD9bU90E98P8ls6fxaKa03X
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-> Hello, grub developers,
+On 20.09.2014 00:17, Mat Troi wrote:
+> Thank you for bringing up the licensing issue.  It would have been a
+> waste of time developing it and then can't use it.  I think our group i=
+s
+> going to pursue the gnuTLS route.  If anyone has experienced in
+> integrating gnuTLS or any other library into GRUB2, please let me know.=
+=20
+> Thanks.
+As I said, unless you can propose and implement good entropy gathering
+and PRNG design for GRUB I strongly oppose integrating gnutls as it
+doesn't do any protection in this setup and only gives false sense of
+security.
 >=20
-> my problem summary (lots of details follow below):
+> On Mon, Sep 1, 2014 at 11:56 AM, Vladimir '=CF=86-coder/phcoder' Serbin=
+enko
+> <phcoder@gmail.com <mailto:phcoder@gmail.com>> wrote:
 >=20
-> My /boot file system lives on partition /dev/sda1.  This was an ext2
-> or ext4 file system (not entirely sure).  When doing some grub-install
-> work, this was wrongly recognized as fat.
+>     On 30.08.2014 00:55, Mat Troi wrote:
+>     > Hi,
+>     >
+>     > Just wondering if anyone has tried to integrate openSSL into GRUB=
+?
+>     >
+>     It's possible to integrate GnuTLS in GRUB. It may even appear to wo=
+rk.
+>     But without good entropy source SSL/TLS is as good as xoring with
+>     49686176656e6f6964656161626f757463727970746f
+>     > Thanks,
+>     > Matt
+>     >
+>     >
+>     > _______________________________________________
+>     > Grub-devel mailing list
+>     > Grub-devel@gnu.org <mailto:Grub-devel@gnu.org>
+>     > https://lists.gnu.org/mailman/listinfo/grub-devel
+>     >
 >=20
-> This resulted in a system that could no longer boot from hard drive.
 >=20
-> What helped in the end: Copying the files of /boot, umounting,
-> overwriting the start of /dev/sda1 with zeros, mke2fs -t ext2
-> /dev/sda1, mounting, copying the files back to /boot and running
-> grub-install again.
+>=20
+>     _______________________________________________
+>     Grub-devel mailing list
+>     Grub-devel@gnu.org <mailto:Grub-devel@gnu.org>
+>     https://lists.gnu.org/mailman/listinfo/grub-devel
+>=20
+>=20
+>=20
+>=20
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
 >=20
 
-Unfortunately you destroyed any possibility to investigate it further.
-You should at least have saved beginning of partition.
+
+
+--G5OCpqdCEXkD9bU90E98P8ls6fxaKa03X
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1
+
+iF4EAREKAAYFAlQe7ZsACgkQmBXlbbo5nOubkwD8COhCN1wsiUNT4c3zMw6TFTZX
+FkiVjlSOQkjGmGyOkfwA/0gCNrKBR32hRf3oIEPovn18bd+oOiMa+JG/cLyO7V8A
+=A/Ti
+-----END PGP SIGNATURE-----
+
+--G5OCpqdCEXkD9bU90E98P8ls6fxaKa03X--
 
