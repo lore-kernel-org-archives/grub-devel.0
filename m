@@ -1,44 +1,51 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1XV6VE-0003Tr-3d
-	for mharc-grub-devel@gnu.org; Fri, 19 Sep 2014 18:18:08 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:39627)
+	id 1XVaob-0000AS-Eb
+	for mharc-grub-devel@gnu.org; Sun, 21 Sep 2014 02:40:09 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:50938)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <mattroisang@gmail.com>) id 1XV6VC-0003Td-1o
-	for grub-devel@gnu.org; Fri, 19 Sep 2014 18:18:07 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1XVaoQ-00006P-MV
+	for grub-devel@gnu.org; Sun, 21 Sep 2014 02:40:07 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <mattroisang@gmail.com>) id 1XV6V7-0001Lk-B2
-	for grub-devel@gnu.org; Fri, 19 Sep 2014 18:18:05 -0400
-Received: from mail-oi0-x22d.google.com ([2607:f8b0:4003:c06::22d]:54869)
+	(envelope-from <arvidjaar@gmail.com>) id 1XVaoH-0005uQ-Lw
+	for grub-devel@gnu.org; Sun, 21 Sep 2014 02:39:58 -0400
+Received: from mail-lb0-x22b.google.com ([2a00:1450:4010:c04::22b]:58867)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <mattroisang@gmail.com>) id 1XV6V7-0001Ju-5P
-	for grub-devel@gnu.org; Fri, 19 Sep 2014 18:18:01 -0400
-Received: by mail-oi0-f45.google.com with SMTP id g201so1013564oib.18
-	for <grub-devel@gnu.org>; Fri, 19 Sep 2014 15:17:55 -0700 (PDT)
+	(envelope-from <arvidjaar@gmail.com>) id 1XVaoH-0005uC-EL
+	for grub-devel@gnu.org; Sun, 21 Sep 2014 02:39:49 -0400
+Received: by mail-lb0-f171.google.com with SMTP id l4so5178541lbv.30
+	for <grub-devel@gnu.org>; Sat, 20 Sep 2014 23:39:43 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type; bh=6Zb4FMg0Aa4o2TQMlM3QP3AaJF009xj4Vd6z1EG7z9c=;
-	b=UZtFSGddvPR9tydpNkzkKe1syzHobrh5XE2lL7uc8sl+9V52eYtM38xSYeecx7P8uh
-	pLYyYoRkyGAEfYhn3kuZO4mScfSmM3VzE7wtKpL3Gsf+TlrWJ9EV887RFhcNS1mbLai4
-	qMBQlAWmZ0vE++GYYUYLnROucGHqCWlRn6/xyBgYG3U8/3wwmHsotzfj3rptXuLszfUH
-	WjBTBFsGDVGVZf6XBUiOMXb5QHwSrR3lQLOnLDPn4d57Ik1iA/UyYjoGZfENCT80A/1k
-	TaoX4DI0EgeQuXpsH8DVDTRmlyT0v6Em4JKOs7muVg3VqGyTEdPPtmndynHDDMdILCXz
-	otcw==
-MIME-Version: 1.0
-X-Received: by 10.60.160.74 with SMTP id xi10mr279908oeb.56.1411165075038;
-	Fri, 19 Sep 2014 15:17:55 -0700 (PDT)
-Received: by 10.182.10.101 with HTTP; Fri, 19 Sep 2014 15:17:54 -0700 (PDT)
-In-Reply-To: <5404C175.3090601@gmail.com>
-References: <CAA0a8nXUjyAYqiTneyzm=bE7iuxv5ytY6uTqR9fRs3Yw_0pHhQ@mail.gmail.com>
-	<5404C175.3090601@gmail.com>
-Date: Fri, 19 Sep 2014 15:17:54 -0700
-Message-ID: <CAA0a8nWg0tHgs=MBwbnsVRCc+HnOAan9SGhBX4=Q-KkwJs-v-A@mail.gmail.com>
-Subject: Re: Has anyone integrate openSSL into GRUB?
-From: Mat Troi <mattroisang@gmail.com>
+	h=date:from:to:cc:subject:message-id:in-reply-to:references
+	:mime-version:content-type:content-transfer-encoding;
+	bh=YQVJc08BcjX4YPJcnAj4oGMLwNyMvb/mf8u7RbVPJPc=;
+	b=r9t8OxdUYQbCIEKKEVrlyUCMj2mWTyxJ39vw3FKWEJKPSEOaEzi1TUG/eH1j8y1Dvk
+	yS2wvIjxdd5jKD1i5TkKbbJ59XK2xzOEHJYv6AahDTjz3xERCKADPVbxru2xyrIQ2Hdm
+	T0Kl0VI/N1j9PC49F8kV6Aa+fECweSdL1YMW7XZr11KnbFy+HrA8J6lp7mCa3xbsmIL8
+	HpvLW8DWDNxs4qibgBOlGEa4frpAMnB1wgwXl2v6Pz06lI3vHwFg/5wX7Cd7BWNHcuhI
+	OeCBK/v1H21G8YA+F1QqkO+dxs7jWxSnW6GCSn2dhF0sRtkD8qVWoAtoZYc6z8mUjHUf
+	rFjw==
+X-Received: by 10.152.87.170 with SMTP id az10mr17579635lab.20.1411281582973; 
+	Sat, 20 Sep 2014 23:39:42 -0700 (PDT)
+Received: from opensuse.site (ppp94-29-94-89.pppoe.spdop.ru. [94.29.94.89])
+	by mx.google.com with ESMTPSA id mn4sm2360249lbb.4.2014.09.20.23.39.41
+	for <multiple recipients>
+	(version=SSLv3 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
+	Sat, 20 Sep 2014 23:39:42 -0700 (PDT)
+Date: Sun, 21 Sep 2014 10:39:40 +0400
+From: Andrei Borzenkov <arvidjaar@gmail.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary=089e0117697d046601050372799b
+Subject: Re: [PATCH] Initialized initrd_ctx so we don't free a random
+	pointer from the stack.
+Message-ID: <20140921103940.6d9858e4@opensuse.site>
+In-Reply-To: <1410985811-17520-1-git-send-email-pjones@redhat.com>
+References: <1410985811-17520-1-git-send-email-pjones@redhat.com>
+X-Mailer: Claws Mail 3.9.2 (GTK+ 2.24.23; x86_64-suse-linux-gnu)
+Mime-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2607:f8b0:4003:c06::22d
+X-Received-From: 2a00:1450:4010:c04::22b
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -51,89 +58,22 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 19 Sep 2014 22:18:07 -0000
+X-List-Received-Date: Sun, 21 Sep 2014 06:40:07 -0000
 
---089e0117697d046601050372799b
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+=D0=92 Wed, 17 Sep 2014 16:30:11 -0400
+Peter Jones <pjones@redhat.com> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
 
-Thank you for bringing up the licensing issue.  It would have been a waste
-of time developing it and then can't use it.  I think our group is going to
-pursue the gnuTLS route.  If anyone has experienced in integrating gnuTLS
-or any other library into GRUB2, please let me know.  Thanks.
+> Currently, if "linux" fails, the "goto fail;" in grub_cmd_initrd sends us
+> into grub_initrd_close() without grub_initrd_init() being called, and thus
+> it never clears initrd_ctx->components.  grub_initrd_close() then frees t=
+hat
+> address, which is stale data from the stack.  If the stack happens to hav=
+e a
+> stale *address* there that matches a recent allocation, then you'll get a
+> double free later.
+>=20
+> So initialize the memory up front.
+>=20
 
-On Mon, Sep 1, 2014 at 11:56 AM, Vladimir '=CF=86-coder/phcoder' Serbinenko=
- <
-phcoder@gmail.com> wrote:
-
-> On 30.08.2014 00:55, Mat Troi wrote:
-> > Hi,
-> >
-> > Just wondering if anyone has tried to integrate openSSL into GRUB?
-> >
-> It's possible to integrate GnuTLS in GRUB. It may even appear to work.
-> But without good entropy source SSL/TLS is as good as xoring with
-> 49686176656e6f6964656161626f757463727970746f
-> > Thanks,
-> > Matt
-> >
-> >
-> > _______________________________________________
-> > Grub-devel mailing list
-> > Grub-devel@gnu.org
-> > https://lists.gnu.org/mailman/listinfo/grub-devel
-> >
->
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->
->
-
---089e0117697d046601050372799b
-Content-Type: text/html; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"ltr">Thank you for bringing up the licensing issue.=C2=A0 It wo=
-uld have been a waste of time developing it and then can&#39;t use it.=C2=
-=A0 I think our group is going to pursue the gnuTLS route.=C2=A0 If anyone =
-has experienced in integrating gnuTLS or any other library into GRUB2, plea=
-se let me know.=C2=A0 Thanks.<br></div><div class=3D"gmail_extra"><br><div =
-class=3D"gmail_quote">On Mon, Sep 1, 2014 at 11:56 AM, Vladimir &#39;=CF=86=
--coder/phcoder&#39; Serbinenko <span dir=3D"ltr">&lt;<a href=3D"mailto:phco=
-der@gmail.com" target=3D"_blank">phcoder@gmail.com</a>&gt;</span> wrote:<br=
-><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1=
-px #ccc solid;padding-left:1ex"><span class=3D"">On 30.08.2014 00:55, Mat T=
-roi wrote:<br>
-&gt; Hi,<br>
-&gt;<br>
-&gt; Just wondering if anyone has tried to integrate openSSL into GRUB?<br>
-&gt;<br>
-</span>It&#39;s possible to integrate GnuTLS in GRUB. It may even appear to=
- work.<br>
-But without good entropy source SSL/TLS is as good as xoring with<br>
-49686176656e6f6964656161626f757463727970746f<br>
-&gt; Thanks,<br>
-&gt; Matt<br>
-<div class=3D"HOEnZb"><div class=3D"h5">&gt;<br>
-&gt;<br>
-&gt; _______________________________________________<br>
-&gt; Grub-devel mailing list<br>
-&gt; <a href=3D"mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br>
-&gt; <a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" target=
-=3D"_blank">https://lists.gnu.org/mailman/listinfo/grub-devel</a><br>
-&gt;<br>
-<br>
-<br>
-</div></div><br>_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br>
-<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" target=3D"_bl=
-ank">https://lists.gnu.org/mailman/listinfo/grub-devel</a><br>
-<br></blockquote></div><br></div>
-
---089e0117697d046601050372799b--
+Pushed.
 
