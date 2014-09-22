@@ -1,55 +1,58 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1XWCkC-0005GA-DN
-	for mharc-grub-devel@gnu.org; Mon, 22 Sep 2014 19:10:08 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:39985)
+	id 1XWDMi-00089A-6V
+	for mharc-grub-devel@gnu.org; Mon, 22 Sep 2014 19:49:56 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:47166)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1XWCkA-0005De-6e
-	for grub-devel@gnu.org; Mon, 22 Sep 2014 19:10:07 -0400
+	(envelope-from <michael.marineau@coreos.com>) id 1XWDMg-000894-4C
+	for grub-devel@gnu.org; Mon, 22 Sep 2014 19:49:55 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1XWCk9-0004Tz-73
-	for grub-devel@gnu.org; Mon, 22 Sep 2014 19:10:06 -0400
-Received: from mail-we0-x236.google.com ([2a00:1450:400c:c03::236]:59471)
+	(envelope-from <michael.marineau@coreos.com>) id 1XWDMe-0005Yg-S1
+	for grub-devel@gnu.org; Mon, 22 Sep 2014 19:49:54 -0400
+Received: from mail-wi0-x22f.google.com ([2a00:1450:400c:c05::22f]:51586)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1XWCk9-0004K4-1E
-	for grub-devel@gnu.org; Mon, 22 Sep 2014 19:10:05 -0400
-Received: by mail-we0-f182.google.com with SMTP id u57so1825150wes.27
-	for <grub-devel@gnu.org>; Mon, 22 Sep 2014 16:09:59 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type;
-	bh=n0eNzLpj4cMQgpCHcGL8x6DslKCz8lVpfpB0mBg+6SA=;
-	b=GYGWbZ0J2GA9HRWhZOyb3tAt/r9L0C/GFmOaDWfMHXr8WE9/ut+AzERO4XRc6dVWi1
-	NPvFzuL1ivcLHcOgVi9C53hrBQs01hh81oqyWLx8juXq4gkcu9cRJ8aegneR+oHOhn2G
-	jOgPnbMBAtMQz3BABGjr0HT+BlRtCeTF2djKUmbUAHuZOFcVS1aXFkzBi2l1SXoUeSbG
-	/v1Qgkslu2aDXWJVnlBGeonalr30f2dob3tpBGcXX2m1bm9xD2NQ6bDZv9JjJ4rW7CXn
-	xWOTj3fe9W7LWm0cNniwSNXUeOWBmxVquR8nYIGQCtEd7xdrmyC9aG/qHiXYjb+/csE4
-	n1+A==
-X-Received: by 10.194.60.240 with SMTP id k16mr5949231wjr.109.1411427399327;
-	Mon, 22 Sep 2014 16:09:59 -0700 (PDT)
-Received: from ?IPv6:2a02:1205:501d:9350:863a:4bff:fe50:abc4?
-	([2a02:1205:501d:9350:863a:4bff:fe50:abc4])
-	by mx.google.com with ESMTPSA id
-	ic8sm13823878wjb.25.2014.09.22.16.09.56 for <grub-devel@gnu.org>
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Mon, 22 Sep 2014 16:09:56 -0700 (PDT)
-Message-ID: <5420AC43.7060303@gmail.com>
-Date: Tue, 23 Sep 2014 01:09:55 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:31.0) Gecko/20100101 Icedove/31.0
+	(envelope-from <michael.marineau@coreos.com>) id 1XWDMe-0005YH-LD
+	for grub-devel@gnu.org; Mon, 22 Sep 2014 19:49:52 -0400
+Received: by mail-wi0-f175.google.com with SMTP id r20so3894339wiv.2
+	for <grub-devel@gnu.org>; Mon, 22 Sep 2014 16:49:46 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=coreos.com; s=google;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	bh=NBvpiZ3dWUU8GRJDeGo752SpgmVth+eRSjVi2JJ45Hw=;
+	b=jyJLafh9XcrzX0HAedVPZWGz4eWw0dwIKOF+NiA5KxMpVGjOQpLZ5lpLlEOz0g14Ds
+	fBH1fluTGjmrcJpxg/pxajpdF9ympefcEeRCA7c9/UqZ/6WZwVt1XVUu3EAH/ST2h8Jh
+	KVnVMekuHpuIZm+Jq2H3t1RZYzQdMvHxMLR94=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20130820;
+	h=x-gm-message-state:mime-version:in-reply-to:references:date
+	:message-id:subject:from:to:content-type:content-transfer-encoding;
+	bh=NBvpiZ3dWUU8GRJDeGo752SpgmVth+eRSjVi2JJ45Hw=;
+	b=gSxdUGR0U4ONl5hVS4s9CEFfeHtTZ5ydH8STOhCfakmZn0vQRmSoU9f5boRKcKplwL
+	tFilw8bpgJg4Y/1MC8+GdeJLCdk/m4T12ENnvg3Q/mu9oh2xpsV1nCdnvgiUcJ6S8MP+
+	Al8ESk9VwWbOEOR4TxHs2Hv40mXvDHpBXibEytnh02eD6Cvf8txxj4gFeyZIbVzRXFUk
+	MrGVLM0mpFzeaHvEKaHaaZ5Qy/T2t25YakPTGobK9E7yz3r50QW6SRqjGuVd2YOEQKfB
+	E/ikf2IKTKNd+CpprJ3vuVYwlTiM+qFI+Hg09D9RfMqJ2/gzhfxo8SgBZNBodOQqMUU+
+	iiCQ==
+X-Gm-Message-State: ALoCoQkNjHORTWWrIQ5QzgGY0+V56Gwnipk/6eNmnCsWh6Bel4a9dsKhJngUgQmdBOCEj58MC8D6
 MIME-Version: 1.0
+X-Received: by 10.180.208.13 with SMTP id ma13mr18559977wic.53.1411429786626; 
+	Mon, 22 Sep 2014 16:49:46 -0700 (PDT)
+Received: by 10.194.16.38 with HTTP; Mon, 22 Sep 2014 16:49:46 -0700 (PDT)
+In-Reply-To: <5420AB89.9070204@gmail.com>
+References: <1411412346-4003-1-git-send-email-michael.marineau@coreos.com>
+	<20140922231957.18ebb350@opensuse.site>
+	<CAGr1u3tXADU3ehWZTtUN42CLGYno4rAp1t9rYs8rT+ohsBf_KQ@mail.gmail.com>
+	<5420AB89.9070204@gmail.com>
+Date: Mon, 22 Sep 2014 16:49:46 -0700
+Message-ID: <CAGr1u3tLFBCPbsU_4R2iDA9W=AvHibDRg5Q9PNDDJ70U=Ov+Wg@mail.gmail.com>
+Subject: Re: [RFC PATCH] Add new partition type API and convert GPT type
+	checks.
+From: Michael Marineau <michael.marineau@coreos.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: Having the configuration file embedded into core.img look for
-	the grub partition by its label
-References: <54208B55.7060100@gmx.fr>
-In-Reply-To: <54208B55.7060100@gmx.fr>
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="lfWtIc00IE6VOw3sVSsH7OOS9iQnsixOf"
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:400c:c03::236
+X-Received-From: 2a00:1450:400c:c05::22f
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -62,71 +65,41 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 22 Sep 2014 23:10:07 -0000
+X-List-Received-Date: Mon, 22 Sep 2014 23:49:55 -0000
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---lfWtIc00IE6VOw3sVSsH7OOS9iQnsixOf
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+On Mon, Sep 22, 2014 at 4:06 PM, Vladimir '=CF=86-coder/phcoder' Serbinenko
+<phcoder@gmail.com> wrote:
+> On 22.09.2014 22:03, Michael Marineau wrote:
+>> that is what I need to make use of and copying the code to re-read the
+>> type field yet again felt silly. My final goal is actually a module
+>> that will search for two partitions of the same type and select
+>> between them based on some other metadata. Since searching by
+>> partition type is already a common task in the grub code base
+>> providing an API to do so seemed like a good starting point. Others
+>> will likely find extending this to support label and uuid more useful.
+>> For example with GPT the Linux kernel can use
+>> "root=3DPARTUUID=3D<someuuid>" directly, unlike LABEL=3D or UUID=3D whic=
+h must
+>> be implemented in an initrd.
+> Using partition type has proven to be unrelaiable in the past and grub2
+> uses as little of it as possible. Why can't your goals be achieved with
+> FS UUIDs?
 
-On 22.09.2014 22:49, Arbiel Perlacremaz wrote:
-> Hi
->=20
-> A way I'm using to avoid any Window's reinstallation to overwrite GRUB
-> in a multiboot environment is to install the later on the MBR of a USB
-> key. That way, when booting with no key pluged, the PC boots into
-> Windows and when booting with the key pluged, the PC boots according to=
+I'm working on CoreOS which updates /usr via read-only filesystem
+images, switching between using two different partitions in an A/B
+setup. The UUID in the filesystem is set when the image is created and
+has nothing to do with which of the two coppies of the filesystem I
+want to boot. That information is instead in the partition table, both
+/usr partitions have the same special type and a set of flags that
+determine which of the two to try next. It is based on the scheme
+ChromeOS uses except we only have /usr instead of root and kernel
+partitions.
 
-> the choice of the user in the grub menu's.
->=20
-> I do locate the grub.cfg file in a partition of the internal hard drive=
-=2E
-> In such a situation, grub-install embeddes a config file which reads
-> something like
->=20
->     search.fs_uuid 367C9BBD7C9B75F9 root hd0,msdos1
->     set prefix=3D($root)'/'
->=20
-> This is great.
->=20
-> However, any undesired modification by any piece of software of the
-> partition's uuid will prevent GRUB to find it and lead to a boot
-> failure. As the Windows partition is less prone to such modifications a=
-s
-> Linux partitions, I do locate the grub.cfg file in that Windows
-> partition. However it would be more straightforward to locate the file
-> into a Linux partition, and to have grub search this partition by its l=
-abel.
->=20
-> How could this be done ? If this can't presently be done, can it be
-> included in a future grub release ?
-use --boot-directory to place all files on usb stick and make it load
-any other grub.cfg you might want.
->=20
-> Regards
->=20
-> Arbiel
->=20
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->=20
+http://www.chromium.org/chromium-os/chromiumos-design-docs/disk-format#TOC-=
+Selecting-the-kernel
 
-
-
---lfWtIc00IE6VOw3sVSsH7OOS9iQnsixOf
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1
-
-iF4EAREKAAYFAlQgrEMACgkQmBXlbbo5nOvgHgD/XhsNR4DgQ//OSs2W1jgjJrxs
-Q/+/7bLaO7Xi+K58d2oA/RuGsihyJMvxeHYisU1ArXDfe7J0S1nPKOy+Vc5IFjar
-=pV3W
------END PGP SIGNATURE-----
-
---lfWtIc00IE6VOw3sVSsH7OOS9iQnsixOf--
+Right now we implement this logic in an initrd and launch the final
+kernel (which must match the /usr partition) via kexec. Instead I'm
+moving that into a grub module because kexec does not work on many
+platforms.
 
