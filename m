@@ -1,59 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1XWDv5-0007O5-HW
-	for mharc-grub-devel@gnu.org; Mon, 22 Sep 2014 20:25:27 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:53891)
+	id 1XWK3M-0000Z3-9A
+	for mharc-grub-devel@gnu.org; Tue, 23 Sep 2014 02:58:24 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:55278)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <michael.marineau@coreos.com>) id 1XWDv2-0007Nq-Gq
-	for grub-devel@gnu.org; Mon, 22 Sep 2014 20:25:25 -0400
+	(envelope-from <mchang.novell@gmail.com>) id 1XWK3F-0000Xx-Eh
+	for grub-devel@gnu.org; Tue, 23 Sep 2014 02:58:22 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <michael.marineau@coreos.com>) id 1XWDv1-0006LC-Mn
-	for grub-devel@gnu.org; Mon, 22 Sep 2014 20:25:24 -0400
-Received: from mail-wi0-x230.google.com ([2a00:1450:400c:c05::230]:41745)
+	(envelope-from <mchang.novell@gmail.com>) id 1XWK3A-0003rc-DY
+	for grub-devel@gnu.org; Tue, 23 Sep 2014 02:58:17 -0400
+Received: from mail-wg0-x22f.google.com ([2a00:1450:400c:c00::22f]:57858)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <michael.marineau@coreos.com>) id 1XWDv1-0006KG-7v
-	for grub-devel@gnu.org; Mon, 22 Sep 2014 20:25:23 -0400
-Received: by mail-wi0-f176.google.com with SMTP id fb4so3908321wid.15
-	for <grub-devel@gnu.org>; Mon, 22 Sep 2014 17:25:17 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=coreos.com; s=google;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:cc:content-type:content-transfer-encoding;
-	bh=T2GuLSg3OtutTtMnEOTtBZcaejTX1a/JH/iJ3AhxGo0=;
-	b=lMWMw4+bVwJ/dy0r64e2cAuIV+SqYvqfwKl7vHQqwqbcq3ieQFv6BZmVqD9ce1qAPn
-	QdKMZslNMor89tDKz3yT9JOFko53MuhLwZ5/WXsJYOlYo/DNDW3M+n9WgBUM3H29Odn0
-	oaDJyDfR7HtT7Anh3WtELuzibZQjbLzfvf0Ms=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20130820;
-	h=x-gm-message-state:mime-version:in-reply-to:references:date
-	:message-id:subject:from:to:cc:content-type
-	:content-transfer-encoding;
-	bh=T2GuLSg3OtutTtMnEOTtBZcaejTX1a/JH/iJ3AhxGo0=;
-	b=eOvSmddYRA+33f6Av07KA/Eob9SBWhn/1AbfSgW0syWd9+ZdpRE3yIBzCpQI1CnEx+
-	EHWPtsBcKaSY1QCLXSNhiy5bxXFqvO68vFPvZnNPLLFGFqaWhVmSbdKxRypSrE9HLMVW
-	SRTfeExLnEdE3TwgxKWAlCXgUbsGIayH44JBQTaso5RbtgTithkGR2M00lY3T+teUY4c
-	Hghn8fNO52fzlj3GIyNN0liIYff2r7YH2M/0Us1+qZy7f5Y0S8w1umawGjWHrOptLwnc
-	uc1nehAkGueb0ahUkVh7DqPF253ZkpCrrQgQJH1RkNQpuOX3BUt8+YpK/PXuX37fvLN6
-	2Aog==
-X-Gm-Message-State: ALoCoQk3iuAbQZFBI1McrQ3lvzLMwMDSfn+mUKjRKlopfT+nArjCqFUORJXB9m/QzJx/ApQP6kw/
+	(envelope-from <mchang.novell@gmail.com>) id 1XWK3A-0003qs-62
+	for grub-devel@gnu.org; Tue, 23 Sep 2014 02:58:12 -0400
+Received: by mail-wg0-f47.google.com with SMTP id y10so4085567wgg.18
+	for <grub-devel@gnu.org>; Mon, 22 Sep 2014 23:58:06 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=sender:date:from:to:subject:message-id:references:mime-version
+	:content-type:content-disposition:content-transfer-encoding
+	:in-reply-to:user-agent;
+	bh=WQh2h7LSkfyxtF3tk/xgikBlxu1NvTEX6xn9E/U2uzY=;
+	b=kCUpuco3BLZAx7JbZct3ipZIuCzvn61ddoCKYq5IIsvphspTWeaq9QyCXtG/mrKl1K
+	svo/Vurl4NGh3VuVnnvJUCxJKu8IHMAOIzQJvSWwLgzcpMOSPfdLwMajucP7DPQhdLOf
+	EQGiBzrvypzSXkkqRxF9HGLnnlUAREwMHWVwaznAW2LcOS3HkHdt8Qn2hzHxqaIcXjj8
+	jwOQyAONo1OFSeuOA7hRQA3jzJnrIBTfaG8nwIlJo2aJ0KkOAZWMdtf51F4kX+Ps3a8g
+	yWrfDx/8OR78cKi5FW4aAwKmlxWrXzHBr1ZlPL98bl0W8YVSdfIDAZEXJldPVVBihFNA
+	G7ww==
+X-Received: by 10.180.107.100 with SMTP id hb4mr848609wib.59.1411455485902;
+	Mon, 22 Sep 2014 23:58:05 -0700 (PDT)
+Received: from linux-dsax.tai.apac.novell.com ([130.57.30.250])
+	by mx.google.com with ESMTPSA id hh7sm4534125wjb.34.2014.09.22.23.58.02
+	for <grub-devel@gnu.org>
+	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
+	Mon, 22 Sep 2014 23:58:04 -0700 (PDT)
+Sender: =?UTF-8?B?5by15paH6I+v?= <mchang.novell@gmail.com>
+Date: Tue, 23 Sep 2014 14:52:03 +0800
+From: Michael Chang <mchang@suse.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: [PATCH] fix booting xenlinux kerenl error not on a xen domain
+Message-ID: <20140923065202.GA23913@linux-dsax.tai.apac.novell.com>
+References: <1411030716-31503-1-git-send-email-mchang@suse.com>
+	<541EEE46.2090500@gmail.com>
 MIME-Version: 1.0
-X-Received: by 10.180.10.137 with SMTP id i9mr18666480wib.53.1411431917261;
-	Mon, 22 Sep 2014 17:25:17 -0700 (PDT)
-Received: by 10.194.16.38 with HTTP; Mon, 22 Sep 2014 17:25:17 -0700 (PDT)
-In-Reply-To: <5420AB11.5080002@gmail.com>
-References: <1411412346-4003-1-git-send-email-michael.marineau@coreos.com>
-	<5420AB11.5080002@gmail.com>
-Date: Mon, 22 Sep 2014 17:25:17 -0700
-Message-ID: <CAGr1u3ub+HYmKuVD6udWvQw=m4QrMLTQEE5Xdj_WGuBPJAj8EA@mail.gmail.com>
-Subject: Re: [RFC PATCH] Add new partition type API and convert GPT type
-	checks.
-From: Michael Marineau <michael.marineau@coreos.com>
-To: =?UTF-8?Q?Vladimir_=27=CF=86=2Dcoder=2Fphcoder=27_Serbinenko?=
-	<phcoder@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <541EEE46.2090500@gmail.com>
+User-Agent: Mutt/1.5.21 (2010-09-15)
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:400c:c05::230
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
+X-Received-From: 2a00:1450:400c:c00::22f
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -66,32 +61,86 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 23 Sep 2014 00:25:25 -0000
+X-List-Received-Date: Tue, 23 Sep 2014 06:58:22 -0000
 
-On Mon, Sep 22, 2014 at 4:04 PM, Vladimir '=CF=86-coder/phcoder' Serbinenko
-<phcoder@gmail.com> wrote:
-> On 22.09.2014 20:59, Michael Marineau wrote:
->> This introduces a new type() function for partmaps modeled after the
->> label() and uuid() functions for filesystems. A likely future extension
->> will be support partition labels and uuids as well. This is in
->> preparation for adding more functionality like a search.part_type
->> command.
->>
->> The msdos partition code is only partially converted for now, I'm not
->> sure about the preferred way to do this. Re-reading a msdos partition
->> table is not as easy as re-reading gpt is. One option would be to turn
->> 'msdostype' into a union or data pointer that partmap modules can stash
->> extra info in. That would also allow gpt to avoid re-reading. Being new
->> to grub, are there memory usage concerns I should be aware of here?
-> Please provide a usecase. Every new feature needs a usecase. This patch
-> increases core size and will not go in without a damn good usecase and
-> justification why it needs to be done in core.
+On Sun, Sep 21, 2014 at 05:27:02PM +0200, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
+> On 18.09.2014 10:58, Michael Chang wrote:
+> > There are two types of xen enabled kernel in linux, one is called
+> > xenlinux which is older and can only boot on xen domain but not on any
+> > real hardware without xen hypervisor. The other is called pvops which
+> > can boot on xen domain as well as real hardware.
+> > 
+> > This patch is to prevent booting xenlinux kernel on real hardware by
+> > filtering it out from boot menu. If not the error will show up when
+> > attempting to boot it.
+> > 
+> > "Loading Linux xen ..."
+> > error: invalid magic number
+> > Loading initial ramdisk
+> > error: you need to load the kernel first"
+> > 
+> > This patch achieves it by checking the host type, then disable xenlinux
+> > kernel from booting on hosts that is not xen pv domU, and meanwhile
+> > allow xen pvops kernel to boot.
+> > ---
+> >  util/grub.d/10_linux.in |   24 ++++++++++++++++++++++++
+> >  1 files changed, 24 insertions(+), 0 deletions(-)
+> > 
+> > diff --git a/util/grub.d/10_linux.in b/util/grub.d/10_linux.in
+> > index d2e2a8f..b055ccc 100644
+> > --- a/util/grub.d/10_linux.in
+> > +++ b/util/grub.d/10_linux.in
+> > @@ -207,6 +207,30 @@ while [ "x$list" != "x" ] ; do
+> >      fi
+> >    done
+> >  
+> > +  # check if host is xen pv domU
+> > +  if [ ! -e /proc/xen/xsd_port -a -e /proc/xen ]; then
+> > +    dmi=/sys/class/dmi/id
+> > +    if [ -r "${dmi}/product_name" -a -r "${dmi}/sys_vendor" ]; then
+> > +      product_name=`cat ${dmi}/product_name`
+> > +      sys_vendor=`cat ${dmi}/sys_vendor`
+> > +      if test "${sys_vendor}" = "Xen" -a "${product_name}" = "HVM domU"; then
+> > +	# host is xen HVM guest
+> > +	xen_pv_domU=false
+> > +      fi
+> > +    fi
+> > +  else
+> > +    xen_pv_domU=false
+> > +  fi
+> > +
+> Please don't determine system type at config file generation. Think of
+> e.g. systems that can be bootable in either configuration. Use $grub_cpu
+> and $grub_platofem runtime variables.
 
-In reality I don't need to put anything into core, everything I need
-can happily live in a brand new self-contained module. Since I need to
-look up partitions by type it looked like a good opportunity to
-consolidate the existing duplicated code for looking up GPT types into
-a common API. If you have an alternate suggestion for cleaning up that
-duplication I'm all ears, that's why I posted this early patch for
-comments. :)
+The question is the config could be loaded by pygrub. It's unclear to me
+in this case whether $grub_platform runtime variable will be set or not. 
+
+> > +  if test "$xen_pv_domU" = "false" ; then
+> > +    # prevent xen kernel without pv_opt support from booting
+> > +    if (grep -qx "CONFIG_XEN=y" "${config}" 2> /dev/null && ! grep -qx "CONFIG_PARAVIRT=y" "${config}" 2> /dev/null); then
+> We're moving away from grepping in $config. Can you see if it can be
+> integrated with grub_file?
+
+Thanks for pointing me this, I'll try integrating the check into
+grub-file utility.
+
+regards,
+Michael
+
+> > +      echo "Skip xenlinux kernel $linux" >&2
+> > +      list=`echo $list | tr ' ' '\n' | grep -vx $linux | tr '\n' ' '`
+> > +      continue
+> > +    fi
+> > +  fi
+> > +
+> >    initramfs=
+> >    if test -n "${config}" ; then
+> >        initramfs=`grep CONFIG_INITRAMFS_SOURCE= "${config}" | cut -f2 -d= | tr -d \"`
+> > -- 1.7.3.4 _______________________________________________ Grub-devel
+> > mailing list Grub-devel@gnu.org
+> > https://lists.gnu.org/mailman/listinfo/grub-devel
+> > 
+> 
+> 
 
