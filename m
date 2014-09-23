@@ -1,46 +1,53 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1XWSLl-00061E-W5
-	for mharc-grub-devel@gnu.org; Tue, 23 Sep 2014 11:49:58 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:35953)
+	id 1XWT6B-00060E-3T
+	for mharc-grub-devel@gnu.org; Tue, 23 Sep 2014 12:37:55 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:47456)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <cjwatson@ubuntu.com>) id 1XWSLe-0005w0-OJ
-	for grub-devel@gnu.org; Tue, 23 Sep 2014 11:49:56 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1XWT65-0005rW-5S
+	for grub-devel@gnu.org; Tue, 23 Sep 2014 12:37:53 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <cjwatson@ubuntu.com>) id 1XWSLd-0002af-5r
-	for grub-devel@gnu.org; Tue, 23 Sep 2014 11:49:50 -0400
-Received: from b.painless.aa.net.uk ([2001:8b0:0:30::51bb:1e34]:33686
-	helo=b.b.painless.aa.net.uk) by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <cjwatson@ubuntu.com>) id 1XWSLc-0002aE-St
-	for grub-devel@gnu.org; Tue, 23 Sep 2014 11:49:49 -0400
-Received: from
-	3.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.4.1.b.e.2.f.f.b.0.b.8.0.1.0.0.2.ip6.arpa
-	([2001:8b0:bff2:eb14::3] helo=riva.pelham.vpn.ucam.org)
-	by b.painless.aa.net.uk with esmtps (TLSv1:AES128-SHA:128)
-	(Exim 4.72) (envelope-from <cjwatson@ubuntu.com>) id 1XWSLP-0007YE-Qm
-	for grub-devel@gnu.org; Tue, 23 Sep 2014 16:49:41 +0100
-Received: from ns1.pelham.vpn.ucam.org ([172.20.153.2] helo=riva.ucam.org)
-	by riva.pelham.vpn.ucam.org with esmtps
-	(TLS1.2:DHE_RSA_AES_128_CBC_SHA1:128) (Exim 4.80)
-	(envelope-from <cjwatson@ubuntu.com>) id 1XWSLP-0000GS-2D
-	for grub-devel@gnu.org; Tue, 23 Sep 2014 16:49:35 +0100
-Date: Tue, 23 Sep 2014 16:49:33 +0100
-From: Colin Watson <cjwatson@ubuntu.com>
-To: grub-devel@gnu.org
-Subject: Re: mips-arc build failure on xz_decompress.img
-Message-ID: <20140923154933.GA850@riva.ucam.org>
-References: <20140825222907.GA22063@riva.ucam.org>
-	<CAA91j0VwwNrjc4Tjzyx=NUqyXU0-AJge_FEeLiPMWk4auy2utw@mail.gmail.com>
-	<CAA91j0Xg2SmzjKctNXZ7B6objYqM49L8RVp0FLerL+ix1Nji=g@mail.gmail.com>
-	<541EF452.7090000@gmail.com>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <541EF452.7090000@gmail.com>
-User-Agent: Mutt/1.5.21 (2010-09-15)
+	(envelope-from <arvidjaar@gmail.com>) id 1XWT60-00071n-A4
+	for grub-devel@gnu.org; Tue, 23 Sep 2014 12:37:49 -0400
+Received: from mail-lb0-x22e.google.com ([2a00:1450:4010:c04::22e]:56188)
+	by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <arvidjaar@gmail.com>) id 1XWT60-000715-13
+	for grub-devel@gnu.org; Tue, 23 Sep 2014 12:37:44 -0400
+Received: by mail-lb0-f174.google.com with SMTP id l4so9084037lbv.19
+	for <grub-devel@gnu.org>; Tue, 23 Sep 2014 09:37:37 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=date:from:to:cc:subject:message-id:in-reply-to:references
+	:mime-version:content-type:content-transfer-encoding;
+	bh=g4lqyVe18Uv7pMlUbiQVqDVCXNun7jIcuvsx2E+OZVA=;
+	b=Voq43De7IABCL+vmanr7/MsehKCSvsEZEqZu7En0816/JnwtQZnQa1O3AfHSaXhIqm
+	plF7N74tzN2ITurhJ6wrMVkXFEMjvpUv4OKfEJuMemAvmlEpw5LpkhNtAM12+IzVFNtC
+	PB7BbbaLu6d45ztOipu2M8rHE7VKuzUg2FqBePH21A1XQHozAxBWkALu2j8EA3WUp7ZQ
+	sc5giWVGiFvhy6RkvVARYaeXojPxRGne2ZevSx1f50PdaqwD4dyM8mfPYRj2DFTsxUKM
+	s79wvG1kLzmarUQBk0I7Rh1PkCvvGbZoAFK2VWX/DiPaNmpZcChLxOmzgzelXvpbA46p
+	XG0w==
+X-Received: by 10.112.200.134 with SMTP id js6mr872805lbc.0.1411490257862;
+	Tue, 23 Sep 2014 09:37:37 -0700 (PDT)
+Received: from opensuse.site (ppp94-29-94-89.pppoe.spdop.ru. [94.29.94.89])
+	by mx.google.com with ESMTPSA id mn4sm4972598lbb.4.2014.09.23.09.37.36
+	for <multiple recipients>
+	(version=SSLv3 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
+	Tue, 23 Sep 2014 09:37:37 -0700 (PDT)
+Date: Tue, 23 Sep 2014 20:37:34 +0400
+From: Andrei Borzenkov <arvidjaar@gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: Having the configuration file embedded into core.img look for
+	the grub partition by its label
+Message-ID: <20140923203734.1bf0eaca@opensuse.site>
+In-Reply-To: <54212B29.80907@gmx.fr>
+References: <54208B55.7060100@gmx.fr> <5420AC43.7060303@gmail.com>
+	<54212B29.80907@gmx.fr>
+X-Mailer: Claws Mail 3.9.2 (GTK+ 2.24.23; x86_64-suse-linux-gnu)
+Mime-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2001:8b0:0:30::51bb:1e34
+X-Received-From: 2a00:1450:4010:c04::22e
+Cc: arbiel.perlacremaz@gmx.fr
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -53,77 +60,81 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 23 Sep 2014 15:49:56 -0000
+X-List-Received-Date: Tue, 23 Sep 2014 16:37:53 -0000
 
-On Sun, Sep 21, 2014 at 05:52:50PM +0200, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
-> @Colin: do you have intermediate files? We should probably strip those
-> extra sections.
+=D0=92 Tue, 23 Sep 2014 10:11:21 +0200
+Arbiel Perlacremaz <arbiel.perlacremaz@gmx.fr> =D0=BF=D0=B8=D1=88=D0=B5=D1=
+=82:
 
-Right, I'm seeing the same thing on mipsel now, so it looks like a
-change introduced by new binutils.  I've attached xz_decompress.image.
-"objdump -h" from a build on Debian wheezy looks like this:
+> Having the grub directory on the external device is not what I'm looking
+> for.
+>=20
+> I indeed use several external devices and I've installed GRUB on each of
+> them so that it is always available, whatsoever my configuration is. To
+> avoid confusion when updating GRUB, all my fstab files mount a unique
+> directory, always the same, on /boot/grub. This is the reason why I want
+> GRUB on my hard drive.
+>=20
 
-obj/grub-yeeloong/grub-core/xz_decompress.image:     file format elf32-tradlittlemips
+Well, use grub-mkimage then; you are completely free in adding your own
+embedded config file.
 
-Sections:
-Idx Name          Size      VMA       LMA       File off  Algn
-  0 .text         00002ab0  80100000  80100000  000000b0  2**4
-                  CONTENTS, ALLOC, LOAD, CODE
-  1 .reginfo      00000018  00400094  00400094  00000094  2**2
-                  CONTENTS, ALLOC, LOAD, READONLY, DATA, LINK_ONCE_SAME_SIZE
-  2 .rodata       000000dc  80102ab0  80102ab0  00002b60  2**4
-                  CONTENTS, ALLOC, LOAD, READONLY, DATA
-  3 .data         00000010  80102b90  80102b90  00002c40  2**4
-                  CONTENTS, ALLOC, LOAD, DATA
-  4 .sbss         00000004  80102ba0  80102ba0  00002c50  2**2
-                  ALLOC
-  5 .bss          00007408  80102bb0  80102bb0  00002c50  2**4
-                  ALLOC
-  6 .comment      0000001c  00000000  00000000  00002c50  2**0
-                  CONTENTS, READONLY
-  7 .pdr          000002e0  00000000  00000000  00002c6c  2**2
-                  CONTENTS, READONLY
-  8 .gnu.attributes 00000010  00000000  00000000  00002f4c  2**0
-                  CONTENTS, READONLY
-  9 .mdebug.abi32 00000000  00000000  00000000  00002f5c  2**0
-                  CONTENTS, READONLY
+>=20
+> Le 23/09/2014 01:09, Vladimir '=CF=86-coder/phcoder' Serbinenko a =C3=A9c=
+rit :
+> > On 22.09.2014 22:49, Arbiel Perlacremaz wrote:
+> >> Hi
+> >>
+> >> A way I'm using to avoid any Window's reinstallation to overwrite GRUB
+> >> in a multiboot environment is to install the later on the MBR of a USB
+> >> key. That way, when booting with no key pluged, the PC boots into
+> >> Windows and when booting with the key pluged, the PC boots according to
+> >> the choice of the user in the grub menu's.
+> >>
+> >> I do locate the grub.cfg file in a partition of the internal hard driv=
+e.
+> >> In such a situation, grub-install embeddes a config file which reads
+> >> something like
+> >>
+> >>     search.fs_uuid 367C9BBD7C9B75F9 root hd0,msdos1
+> >>     set prefix=3D($root)'/'
+> >>
+> >> This is great.
+> >>
+> >> However, any undesired modification by any piece of software of the
+> >> partition's uuid will prevent GRUB to find it and lead to a boot
+> >> failure. As the Windows partition is less prone to such modifications =
+as
+> >> Linux partitions, I do locate the grub.cfg file in that Windows
+> >> partition. However it would be more straightforward to locate the file
+> >> into a Linux partition, and to have grub search this partition by its =
+label.
+> >>
+> >> How could this be done ? If this can't presently be done, can it be
+> >> included in a future grub release ?
+> > use --boot-directory to place all files on usb stick and make it load
+> > any other grub.cfg you might want.
+> >> Regards
+> >>
+> >> Arbiel
+> >>
+> >> _______________________________________________
+> >> Grub-devel mailing list
+> >> Grub-devel@gnu.org
+> >> https://lists.gnu.org/mailman/listinfo/grub-devel
+> >>
+> >
+> >
+> >
+> > _______________________________________________
+> > Grub-devel mailing list
+> > Grub-devel@gnu.org
+> > https://lists.gnu.org/mailman/listinfo/grub-devel
+>=20
+>=20
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
 
-And "objdump -h" from a build on Debian jessie looks like this:
-
-obj/grub-yeeloong/grub-core/xz_decompress.image:     file format elf32-tradlittlemips
-
-Sections:
-Idx Name          Size      VMA       LMA       File off  Algn
-  0 .text         00002af0  80100000  80100000  000000f0  2**4
-                  CONTENTS, ALLOC, LOAD, CODE
-  1 .MIPS.abiflags 00000018  004000b8  004000b8  000000b8  2**3
-                  CONTENTS, ALLOC, LOAD, READONLY, DATA, LINK_ONCE_SAME_SIZE
-  2 .reginfo      00000018  004000d0  004000d0  000000d0  2**2
-                  CONTENTS, ALLOC, LOAD, READONLY, DATA, LINK_ONCE_SAME_SIZE
-  3 .rodata       0000007c  80102af0  80102af0  00002be0  2**4
-                  CONTENTS, ALLOC, LOAD, READONLY, DATA
-  4 .data.rel.ro  00000058  80102b6c  80102b6c  00002c5c  2**2
-                  CONTENTS, ALLOC, LOAD, DATA
-  5 .data         00000010  80102bd0  80102bd0  00002cc0  2**4
-                  CONTENTS, ALLOC, LOAD, DATA
-  6 .got          00000044  80102be0  80102be0  00002cd0  2**4
-                  CONTENTS, ALLOC, LOAD, DATA
-  7 .sbss         00000004  80102c24  80102c24  00002d14  2**2
-                  ALLOC
-  8 .bss          00007408  80102c30  80102c30  00002d14  2**4
-                  ALLOC
-  9 .comment      0000001d  00000000  00000000  00002d14  2**0
-                  CONTENTS, READONLY
- 10 .pdr          000002e0  00000000  00000000  00002d34  2**2
-                  CONTENTS, READONLY
- 11 .gnu.attributes 00000010  00000000  00000000  00003014  2**0
-                  CONTENTS, READONLY
- 12 .mdebug.abi32 00000000  00000000  00000000  00003024  2**0
-                  CONTENTS, READONLY
-
-"-R .MIPS.abiflags" seems to fix things; does that need to be added
-anywhere other than gentpl.py:image?
-
--- 
-Colin Watson                                       [cjwatson@ubuntu.com]
 
