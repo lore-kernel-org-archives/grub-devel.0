@@ -1,34 +1,43 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1XWLE0-0004n0-K4
-	for mharc-grub-devel@gnu.org; Tue, 23 Sep 2014 04:13:28 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:40865)
+	id 1XWNwl-0007Nj-N8
+	for mharc-grub-devel@gnu.org; Tue, 23 Sep 2014 07:07:51 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:53297)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <scdbackup@gmx.net>) id 1XWLDu-0004df-4z
-	for grub-devel@gnu.org; Tue, 23 Sep 2014 04:13:27 -0400
+	(envelope-from <cjwatson@ubuntu.com>) id 1XWNwi-0007NB-Mc
+	for grub-devel@gnu.org; Tue, 23 Sep 2014 07:07:49 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <scdbackup@gmx.net>) id 1XWLDn-0005eI-UX
-	for grub-devel@gnu.org; Tue, 23 Sep 2014 04:13:21 -0400
-Received: from mout.gmx.net ([212.227.17.21]:64583)
-	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <scdbackup@gmx.net>) id 1XWLDn-0005dW-Lk
-	for grub-devel@gnu.org; Tue, 23 Sep 2014 04:13:15 -0400
-Received: from scdbackup.webframe.org ([87.167.165.221]) by mail.gmx.com
-	(mrgmx101) with ESMTPSA (Nemesis) id 0MW8PN-1XlVWu0cK9-00XJxh for
-	<grub-devel@gnu.org>; Tue, 23 Sep 2014 10:13:09 +0200
-Date: Tue, 23 Sep 2014 10:12:12 +0200
-From: "Thomas Schmitt" <scdbackup@gmx.net>
+	(envelope-from <cjwatson@ubuntu.com>) id 1XWNwh-00020o-J6
+	for grub-devel@gnu.org; Tue, 23 Sep 2014 07:07:48 -0400
+Received: from a.painless.aa.net.uk ([2001:8b0:0:30::51bb:1e33]:41201
+	helo=b.a.painless.aa.net.uk) by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <cjwatson@ubuntu.com>) id 1XWNwh-0001zv-Ci
+	for grub-devel@gnu.org; Tue, 23 Sep 2014 07:07:47 -0400
+Received: from
+	3.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.4.1.b.e.2.f.f.b.0.b.8.0.1.0.0.2.ip6.arpa
+	([2001:8b0:bff2:eb14::3] helo=riva.pelham.vpn.ucam.org)
+	by a.painless.aa.net.uk with esmtps (TLSv1:AES128-SHA:128)
+	(Exim 4.77) (envelope-from <cjwatson@ubuntu.com>) id 1XWNwT-0004zS-Pf
+	for grub-devel@gnu.org; Tue, 23 Sep 2014 12:07:40 +0100
+Received: from ns1.pelham.vpn.ucam.org ([172.20.153.2] helo=riva.ucam.org)
+	by riva.pelham.vpn.ucam.org with esmtps
+	(TLS1.2:DHE_RSA_AES_128_CBC_SHA1:128) (Exim 4.80)
+	(envelope-from <cjwatson@ubuntu.com>) id 1XWNwS-0000YE-Rt
+	for grub-devel@gnu.org; Tue, 23 Sep 2014 12:07:32 +0100
+Date: Tue, 23 Sep 2014 12:07:31 +0100
+From: Colin Watson <cjwatson@ubuntu.com>
 To: grub-devel@gnu.org
-Subject: About the CLI of both grub-mkrescue versions
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Message-Id: <31041545521760249029@scdbackup.webframe.org>
-X-Provags-ID: V03:K0:n/Fz56Cqg9ByBnME0wTqGDeCT2mbhHKxYHwI5jD9nOEt4SoZsLz
-	I2l8dBV6R8IBSpW8ATm6Gt7ZTVBVNidsKqzzeoWz9txEtji3815LIsmkyu3nupSGwsGtyJD
-	owQGs8i2mM1Sb/YheDpDdyW/3U4AmBkNVG8CNAbtvMNxpZwIQvuLFhh1dLOmP9xJu7VGZ8z
-	I7CXXFDpXBg9r9YgyijrA==
-X-UI-Out-Filterresults: notjunk:1;
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic]
-X-Received-From: 212.227.17.21
+Subject: Re: [PATCH] Add a new "none" platform that only builds utilities
+Message-ID: <20140923110731.GA375@riva.ucam.org>
+References: <20140908012205.GE5681@riva.ucam.org> <541EF5AC.7090905@gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <541EF5AC.7090905@gmail.com>
+User-Agent: Mutt/1.5.21 (2010-09-15)
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2001:8b0:0:30::51bb:1e33
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -41,46 +50,13 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 23 Sep 2014 08:13:28 -0000
+X-List-Received-Date: Tue, 23 Sep 2014 11:07:50 -0000
 
-Hi,
+On Sun, Sep 21, 2014 at 05:58:36PM +0200, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
+> Go ahead.
 
-i recently advertised grub-mkrescue as replacement of
-script snippets for creating ISO images with legacy GRUB.
+Pushed to master, thanks.
 
-But it is not very appealing to the audience if i have
-to mention the different interpretation of argument "--"
-by the shell script of GRUB-2.00 and by the C program
-of the git master branch.
-
-The C program demands "--" before any custom options for
-xorriso -as mkisofs are accepted. Omitting it lets argp_parser()
-return ARGP_ERR_UNKNOWN rather than adding the mkisofs option
-to the xorriso argument list.
-The shell script forwards "--" to xorriso -as mkisofs,
-where it ends the mkisofs emulation. Afterwards, the additional
-mkisofs options are not understood by xorriso.
-
-We discussed this a while ago in the thread following
-  http://lists.gnu.org/archive/html/grub-devel/2014-01/msg00074.html
-There was no conclusion.
-
-
-If this CLI change shall persist, then there needs to be
-some indication for scripts, whether the "--" is mandatory or
-harmful.
-Further, the documentation of grub-mkrescue needs to be updated.
-Including the help text in the C code, which currently describes
-the behavior of the shell script.
-
-In my personal view, it would be better to keep the behavior of
-GRUB-2.00. E.g. by replacing in grub-mkrescue.c line 229
-    return ARGP_ERR_UNKNOWN;
-by a call of xorriso_push() ... i guess ...
-
-
-Have a nice day :)
-
-Thomas
-
+-- 
+Colin Watson                                       [cjwatson@ubuntu.com]
 
