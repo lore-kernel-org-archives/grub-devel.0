@@ -1,32 +1,56 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1XXHaF-0004iz-Ks
-	for mharc-grub-devel@gnu.org; Thu, 25 Sep 2014 18:32:19 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:45719)
+	id 1XXHc4-0005DM-0L
+	for mharc-grub-devel@gnu.org; Thu, 25 Sep 2014 18:34:12 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:47085)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <pfsmorigo@beren>) id 1XXHa9-0004gO-7Q
-	for grub-devel@gnu.org; Thu, 25 Sep 2014 18:32:18 -0400
+	(envelope-from <pfsmorigo@linux.vnet.ibm.com>) id 1XXHbu-0005DB-P9
+	for grub-devel@gnu.org; Thu, 25 Sep 2014 18:34:10 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <pfsmorigo@beren>) id 1XXHa1-0001Ho-5L
-	for grub-devel@gnu.org; Thu, 25 Sep 2014 18:32:13 -0400
-Received: from 177-91-79-176.rev.netcorporativa.com.br ([177.91.79.176]:40314
-	helo=beren) by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <pfsmorigo@beren>) id 1XXHa0-0001Gd-Sh
-	for grub-devel@gnu.org; Thu, 25 Sep 2014 18:32:05 -0400
-Received: from beren (localhost.localdomain [127.0.0.1])
-	by beren (8.14.7/8.14.7) with ESMTP id s8PLT7Sh001445;
-	Thu, 25 Sep 2014 18:29:07 -0300
-Received: (from pfsmorigo@localhost)
-	by beren (8.14.7/8.14.7/Submit) id s8PLT5Px000556;
-	Thu, 25 Sep 2014 18:29:05 -0300
+	(envelope-from <pfsmorigo@linux.vnet.ibm.com>) id 1XXHbm-000210-UE
+	for grub-devel@gnu.org; Thu, 25 Sep 2014 18:34:02 -0400
+Received: from e24smtp01.br.ibm.com ([32.104.18.85]:33505)
+	by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <pfsmorigo@linux.vnet.ibm.com>) id 1XXHbm-00020D-I1
+	for grub-devel@gnu.org; Thu, 25 Sep 2014 18:33:54 -0400
+Received: from /spool/local
+	by e24smtp01.br.ibm.com with IBM ESMTP SMTP Gateway: Authorized Use
+	Only! Violators will be prosecuted
+	for <grub-devel@gnu.org> from <pfsmorigo@linux.vnet.ibm.com>;
+	Thu, 25 Sep 2014 19:33:46 -0300
+Received: from d24dlp01.br.ibm.com (9.18.248.204)
+	by e24smtp01.br.ibm.com (10.172.0.143) with IBM ESMTP SMTP Gateway:
+	Authorized Use Only! Violators will be prosecuted; 
+	Thu, 25 Sep 2014 19:33:44 -0300
+Received: from d24relay02.br.ibm.com (d24relay02.br.ibm.com [9.13.184.26])
+	by d24dlp01.br.ibm.com (Postfix) with ESMTP id 5E8F93520050
+	for <grub-devel@gnu.org>; Thu, 25 Sep 2014 18:33:35 -0400 (EDT)
+Received: from d24av05.br.ibm.com (d24av05.br.ibm.com [9.18.232.44])
+	by d24relay02.br.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
+	s8PMWVFB25690142
+	for <grub-devel@gnu.org>; Thu, 25 Sep 2014 19:32:31 -0300
+Received: from d24av05.br.ibm.com (localhost [127.0.0.1])
+	by d24av05.br.ibm.com (8.14.4/8.14.4/NCO v10.0 AVout) with ESMTP id
+	s8PMXeYl015366
+	for <grub-devel@gnu.org>; Thu, 25 Sep 2014 18:33:41 -0400
+Received: from beren.chocolate ([9.78.131.143])
+	by d24av05.br.ibm.com (8.14.4/8.14.4/NCO v10.0 AVin) with ESMTP id
+	s8PMXc45015054
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256
+	verify=NO); Thu, 25 Sep 2014 18:33:40 -0400
+Date: Thu, 25 Sep 2014 19:33:39 -0300
 From: Paulo Flabiano Smorigo <pfsmorigo@linux.vnet.ibm.com>
 To: grub-devel@gnu.org
 Subject: [PATCH] Disable VSX instruction
-Date: Thu, 25 Sep 2014 18:28:01 -0300
-Message-Id: <1411680481-24782-1-git-send-email-pfsmorigo@linux.vnet.ibm.com>
-X-Mailer: git-send-email 1.8.1.4
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 177.91.79.176
-Cc: Paulo Flabiano Smorigo <pfsmorigo@linux.vnet.ibm.com>
+Message-ID: <20140925223336.GA24386@beren.chocolate>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/1.5.22.1 (2013-10-16)
+X-TM-AS-MML: disable
+X-Content-Scanned: Fidelis XPS MAILER
+x-cbid: 14092522-1524-0000-0000-000000985977
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
+X-Received-From: 32.104.18.85
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -39,11 +63,13 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 25 Sep 2014 22:32:18 -0000
+X-List-Received-Date: Thu, 25 Sep 2014 22:34:10 -0000
 
 VSX bit is enabled by default for Power7 and Power8 CPU models,
 so we need to disable them in order to avoid instruction exceptions.
 Kernel will activate it when necessary.
+
+* grub-core/kern/powerpc/ieee1275/startup.S: Disable VSX.
 
 Also-By: Adhemerval Zanella <azanella@linux.vnet.ibm.com>
 ---
@@ -88,7 +114,7 @@ index 21c884b..c4621a6 100644
  _start:
 + _start:
 +
-+    /* Disable VSX interrupt instruction */
++    /* Disable VSX instruction */
 +	mfmsr  0
 +	oris   0,0,MSR_VSX
 +	mtmsrd 0
@@ -99,5 +125,10 @@ index 21c884b..c4621a6 100644
  
 -- 
 1.8.1.4
+
+
+-- 
+Paulo Flabiano Smorigo
+IBM Linux Technology Center
 
 
