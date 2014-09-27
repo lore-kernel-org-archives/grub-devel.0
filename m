@@ -1,42 +1,50 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1XXyMU-0001a0-UN
-	for mharc-grub-devel@gnu.org; Sat, 27 Sep 2014 16:12:58 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:37354)
+	id 1XXycE-0004tS-3T
+	for mharc-grub-devel@gnu.org; Sat, 27 Sep 2014 16:29:14 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:39545)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arbiel.perlacremaz@gmx.fr>) id 1XXyMN-0001Yo-IZ
-	for grub-devel@gnu.org; Sat, 27 Sep 2014 16:12:56 -0400
+	(envelope-from <bruce.dubbs@gmail.com>) id 1XXyc6-0004tA-Jx
+	for grub-devel@gnu.org; Sat, 27 Sep 2014 16:29:12 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arbiel.perlacremaz@gmx.fr>) id 1XXyMI-0006g1-Bf
-	for grub-devel@gnu.org; Sat, 27 Sep 2014 16:12:51 -0400
-Received: from mout.gmx.net ([212.227.17.21]:54300)
+	(envelope-from <bruce.dubbs@gmail.com>) id 1XXyc0-0001vR-H4
+	for grub-devel@gnu.org; Sat, 27 Sep 2014 16:29:06 -0400
+Received: from mail-ob0-x229.google.com ([2607:f8b0:4003:c01::229]:50867)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arbiel.perlacremaz@gmx.fr>) id 1XXyMI-0006ft-1F
-	for grub-devel@gnu.org; Sat, 27 Sep 2014 16:12:46 -0400
-Received: from [192.168.1.13] ([31.34.87.55]) by mail.gmx.com (mrgmx101) with
-	ESMTPSA (Nemesis) id 0M4ScS-1YUSXR2q4a-00yfYz;
-	Sat, 27 Sep 2014 22:00:05 +0200
-Message-ID: <54271744.3000809@gmx.fr>
-Date: Sat, 27 Sep 2014 22:00:04 +0200
-From: Arbiel Perlacremaz <arbiel.perlacremaz@gmx.fr>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:31.0) Gecko/20100101 Thunderbird/31.1.2
+	(envelope-from <bruce.dubbs@gmail.com>) id 1XXyc0-0001v6-Ag
+	for grub-devel@gnu.org; Sat, 27 Sep 2014 16:29:00 -0400
+Received: by mail-ob0-f169.google.com with SMTP id uz6so1442034obc.28
+	for <grub-devel@gnu.org>; Sat, 27 Sep 2014 13:28:54 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=message-id:date:from:user-agent:mime-version:to:subject
+	:content-type:content-transfer-encoding;
+	bh=AQpSz8l2dg1vlgRp11NCMdOzpeLpTQ4RD1jR8h53sXc=;
+	b=CIQcdXj03pYi2AQABeUzW/ZYS/bWryBxMZ52Q7AgCsBeSVaUatnEhcZ7l903MBobxC
+	dbC+b5x0SJ8BTE3tL0GAOPaEHyrKMTN7SiVC5GIROuejSGrFxF8+GNyCalUt644NGEtc
+	pFfRKDBg65vKVemQ9e0AgL+djmgeIDUVW8SMEAxyP/72JD6mF5GmUmo0M0Birs8qcbl+
+	KopFbB4gvn7B7028fWLunQkwnGyx6ktDilmP/lnT6DjbBmiT5ev7iKY1Ec4N6oPwq1ZW
+	9Lqa4gdpymzOm86ql6ex3ADKPE8WS9YY9KqByg/my13t2bB8vfYDhIKxaM1TScJyk3Hi
+	FCRA==
+X-Received: by 10.60.147.130 with SMTP id tk2mr30802850oeb.68.1411849734314;
+	Sat, 27 Sep 2014 13:28:54 -0700 (PDT)
+Received: from [192.168.0.75] (cpe-72-178-123-130.satx.res.rr.com.
+	[72.178.123.130])
+	by mx.google.com with ESMTPSA id 2sm5186077obq.29.2014.09.27.13.28.53
+	for <grub-devel@gnu.org>
+	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
+	Sat, 27 Sep 2014 13:28:53 -0700 (PDT)
+Message-ID: <54271E05.9080702@gmail.com>
+Date: Sat, 27 Sep 2014 15:28:53 -0500
+From: Bruce Dubbs <bruce.dubbs@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux i686;
+	rv:13.0) Gecko/20120628 Firefox/13.0.1 SeaMonkey/2.10.1
 MIME-Version: 1.0
-To: Andrei Borzenkov <arvidjaar@gmail.com>, 
-	The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: Having the configuration file embedded into core.img look for
-	the grub partition by its label
-References: <54208B55.7060100@gmx.fr>	<5420AC43.7060303@gmail.com>	<54212B29.80907@gmx.fr>
-	<20140923203734.1bf0eaca@opensuse.site>
-In-Reply-To: <20140923203734.1bf0eaca@opensuse.site>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
-X-Provags-ID: V03:K0:a8/XaHIT3UCB6MN5PHL4qMebIY509YAjNLb8mf740riNcGwZJEW
-	nMVKUZ9i15F8JRJdPL0gB3XXHTduUfT12R/vT5s7aZUZY9aEPWDxcJYfpgeZtNUoAPvhhy6
-	qTOdW9yAXQlhI3Y53ffg9CKmk7GTGVrJYhxM4+s7bYDtAyIDhrMaYe6QtEHexM/AICpAD4E
-	gc28pFXHpo+W3eVsAixtA==
-X-UI-Out-Filterresults: notjunk:1;
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic]
-X-Received-From: 212.227.17.21
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: grub-2.02-beta
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2607:f8b0:4003:c01::229
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -49,103 +57,11 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 27 Sep 2014 20:12:56 -0000
+X-List-Received-Date: Sat, 27 Sep 2014 20:29:12 -0000
 
+I believe the grub-2.02-beta was announced last December.  Are there any 
+plans to do a "stable" release any time soon?
 
-Le 23/09/2014 18:37, Andrei Borzenkov a écrit :
-> В Tue, 23 Sep 2014 10:11:21 +0200
-> Arbiel Perlacremaz <arbiel.perlacremaz@gmx.fr> пишет:
->
->> Having the grub directory on the external device is not what I'm looking
->> for.
->>
->> I indeed use several external devices and I've installed GRUB on each of
->> them so that it is always available, whatsoever my configuration is. To
->> avoid confusion when updating GRUB, all my fstab files mount a unique
->> directory, always the same, on /boot/grub. This is the reason why I want
->> GRUB on my hard drive.
->>
-> Well, use grub-mkimage then; you are completely free in adding your own
-> embedded config file.
->
-In using Ubuntu 14.04 LTS, I don't know which grub version I'm presently
-using, as the -v parameter don't mean "print the version information"
-any longer, but "print verbose messages".
-In reviewing grub-install parameters, I did not find any one allowing
-for the incorporating a user-generated grub image. Nor don't I know how
-to use grub-mkimage to generate such an image. However, I tried the
---force-file-id parameter and as a result of this, I got what I am
-looking for.
-
-bootinfoscript outputs the following
-
-============================= Boot Info Summary:
-===============================
-
- => Windows 7/8/2012 is installed in the MBR of /dev/sda.
- => Grub2 (v2.00) is installed in the MBR of /dev/sdb and looks at
-sector 1 of
-    the same hard drive for core.img. core.img is at this location and
-looks
-    for / and uses an embedded config file:
-   
-   
----------------------------------------------------------------------------
-    search.file /uuid/2nk2euatog5bddbaf30io4hb root hd0,msdos2
-    set prefix=($root)'/'
-    
-It's even better than what I expected as a user probably never will
-change the names of this grub-install generated directory and file .
->> Le 23/09/2014 01:09, Vladimir 'φ-coder/phcoder' Serbinenko a écrit :
->>> On 22.09.2014 22:49, Arbiel Perlacremaz wrote:
->>>> Hi
->>>>
->>>> A way I'm using to avoid any Window's reinstallation to overwrite GRUB
->>>> in a multiboot environment is to install the later on the MBR of a USB
->>>> key. That way, when booting with no key pluged, the PC boots into
->>>> Windows and when booting with the key pluged, the PC boots according to
->>>> the choice of the user in the grub menu's.
->>>>
->>>> I do locate the grub.cfg file in a partition of the internal hard drive.
->>>> In such a situation, grub-install embeddes a config file which reads
->>>> something like
->>>>
->>>>     search.fs_uuid 367C9BBD7C9B75F9 root hd0,msdos1
->>>>     set prefix=($root)'/'
->>>>
->>>> This is great.
->>>>
->>>> However, any undesired modification by any piece of software of the
->>>> partition's uuid will prevent GRUB to find it and lead to a boot
->>>> failure. As the Windows partition is less prone to such modifications as
->>>> Linux partitions, I do locate the grub.cfg file in that Windows
->>>> partition. However it would be more straightforward to locate the file
->>>> into a Linux partition, and to have grub search this partition by its label.
->>>>
->>>> How could this be done ? If this can't presently be done, can it be
->>>> included in a future grub release ?
->>> use --boot-directory to place all files on usb stick and make it load
->>> any other grub.cfg you might want.
->>>> Regards
->>>>
->>>> Arbiel
->>>>
->>>> _______________________________________________
->>>> Grub-devel mailing list
->>>> Grub-devel@gnu.org
->>>> https://lists.gnu.org/mailman/listinfo/grub-devel
->>>>
->>>
->>>
->>> _______________________________________________
->>> Grub-devel mailing list
->>> Grub-devel@gnu.org
->>> https://lists.gnu.org/mailman/listinfo/grub-devel
->>
->> _______________________________________________
->> Grub-devel mailing list
->> Grub-devel@gnu.org
->> https://lists.gnu.org/mailman/listinfo/grub-devel
->
-
+   -- Bruce Dubbs
+      linuxfromscratch.org
 
