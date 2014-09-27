@@ -1,51 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1XXlIo-0003v5-7T
-	for mharc-grub-devel@gnu.org; Sat, 27 Sep 2014 02:16:18 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:35858)
+	id 1XXlTA-0005bB-TZ
+	for mharc-grub-devel@gnu.org; Sat, 27 Sep 2014 02:27:00 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:36875)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1XXlIh-0003uy-RY
-	for grub-devel@gnu.org; Sat, 27 Sep 2014 02:16:16 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1XXlT0-0005b3-Pi
+	for grub-devel@gnu.org; Sat, 27 Sep 2014 02:26:59 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1XXlIc-00042U-NU
-	for grub-devel@gnu.org; Sat, 27 Sep 2014 02:16:11 -0400
-Received: from mail-lb0-x229.google.com ([2a00:1450:4010:c04::229]:46666)
+	(envelope-from <arvidjaar@gmail.com>) id 1XXlSr-00068H-NB
+	for grub-devel@gnu.org; Sat, 27 Sep 2014 02:26:50 -0400
+Received: from mail-la0-x232.google.com ([2a00:1450:4010:c03::232]:60121)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1XXlIc-000429-Fa
-	for grub-devel@gnu.org; Sat, 27 Sep 2014 02:16:06 -0400
-Received: by mail-lb0-f169.google.com with SMTP id u10so2146513lbd.0
-	for <grub-devel@gnu.org>; Fri, 26 Sep 2014 23:16:00 -0700 (PDT)
+	(envelope-from <arvidjaar@gmail.com>) id 1XXlSr-000685-F9
+	for grub-devel@gnu.org; Sat, 27 Sep 2014 02:26:41 -0400
+Received: by mail-la0-f50.google.com with SMTP id s18so156139lam.23
+	for <grub-devel@gnu.org>; Fri, 26 Sep 2014 23:26:35 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=date:from:to:cc:subject:message-id:in-reply-to:references
-	:mime-version:content-type:content-transfer-encoding;
-	bh=5/KvJq/Fx5YlT/dE2mbX6AXyjeYFxceH/kpgdG6V5jo=;
-	b=W2pcUD0i2tRwpsmQBNZ5FUCgInAkTBHEgdKmCPIn7dQL4qZo1m5DelcDYd074Yu4Pg
-	mHsNjk3HQuupXKi4eOW6srvyXd9MPi2LTjGUIq+9wlmAQmSB/r715l/Yqup6ZT1hjhlq
-	IY9HDq7f6cmZj2AfGZHhXQ4iu4SRBi7gOon7dJzYRRhNZB/kv6SUdXjT+31OPZR9tJUn
-	czRn/e2oxh7fCC5JKLmAHkQaFaf8oX+baHGfY8DzfOvzo9sTQq2QsUDsi4I0NUMRqMOi
-	NfLJYSEA21TcuKeDs7Pcev4G8H9TW49VRc9oJsU7Al7nCEf1299Xt+BMbB2kzC6+bgNW
-	f4Nw==
-X-Received: by 10.112.35.201 with SMTP id k9mr19668673lbj.88.1411798560116;
-	Fri, 26 Sep 2014 23:16:00 -0700 (PDT)
+	:mime-version:content-type;
+	bh=nZmV2t76cq/H6tLjmPxu1Mnl5+xsNyQEAGkrDe4wB1g=;
+	b=JR115bkd1enh4YBaqBv/Wpy2AL668nh/xA7XFa4GdstyuM80C8oPdZ/kfSW6RpjTvn
+	DNbO9iRfM969A7XdRPkonpTDHBLRUAKd/Y8hopVmISm3I/Kdk49SCOHLws4Jn4d0ctF5
+	/sSHx7yJovebwUWPd7KtCMdLSOJAEJKF/ESb6nqBlxkFGrSov6cv1xg54L2x9LfcHl2q
+	vyLQL6OmwAigWiZjhPpkWFpR21r26dFDfhsJ83dJXZEYystMULRDyUo9mRqVdSb3MnqN
+	ZeH6Am9kUf6+uXg51rdufs48rDFfL3ftZhPX2XoK5Yoao8P0PhupuHZVVOHEpw1pzPEQ
+	0ucw==
+X-Received: by 10.152.88.97 with SMTP id bf1mr24954915lab.58.1411799195481;
+	Fri, 26 Sep 2014 23:26:35 -0700 (PDT)
 Received: from opensuse.site (ppp94-29-94-89.pppoe.spdop.ru. [94.29.94.89])
-	by mx.google.com with ESMTPSA id wj8sm2598344lbb.34.2014.09.26.23.15.58
-	for <multiple recipients>
+	by mx.google.com with ESMTPSA id
+	jp17sm2590824lab.18.2014.09.26.23.26.33 for <multiple recipients>
 	(version=SSLv3 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Fri, 26 Sep 2014 23:15:59 -0700 (PDT)
-Date: Sat, 27 Sep 2014 10:15:57 +0400
+	Fri, 26 Sep 2014 23:26:34 -0700 (PDT)
+Date: Sat, 27 Sep 2014 10:26:32 +0400
 From: Andrei Borzenkov <arvidjaar@gmail.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: Question about GRUB/GELI support
-Message-ID: <20140927101557.0d21df61@opensuse.site>
-In-Reply-To: <54259E48.4040502@pcbsd.org>
-References: <54259E48.4040502@pcbsd.org>
+To: Andrey Borzenkov <arvidjaar@gmail.com>
+Subject: Re: [PATCH] fix PXE transmit failure if P_UNKNOWN is not supported
+Message-ID: <20140927102632.16d446d1@opensuse.site>
+In-Reply-To: <20140726075503.38bd2db7@opensuse.site>
+References: <1406303622-31501-1-git-send-email-arvidjaar@gmail.com>
+	<53D2CE5A.2040102@gmail.com>
+	<20140726075503.38bd2db7@opensuse.site>
 X-Mailer: Claws Mail 3.9.2 (GTK+ 2.24.23; x86_64-suse-linux-gnu)
 Mime-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: multipart/signed; micalg=PGP-SHA1;
+	boundary="Sig_/TioRYVVyZ7tdAv7K6dRh4mH";
+	protocol="application/pgp-signature"
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4010:c04::229
-Cc: kris@pcbsd.org
+X-Received-From: 2a00:1450:4010:c03::232
+Cc: The development of GNU GRUB <grub-devel@gnu.org>, phcoder@gmail.com
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -58,61 +61,57 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 27 Sep 2014 06:16:16 -0000
+X-List-Received-Date: Sat, 27 Sep 2014 06:26:59 -0000
 
-=D0=92 Fri, 26 Sep 2014 13:11:36 -0400
-Kris Moore <kris@pcbsd.org> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
+--Sig_/TioRYVVyZ7tdAv7K6dRh4mH
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
+=D0=92 Sat, 26 Jul 2014 07:55:03 +0400
+Andrey Borzenkov <arvidjaar@gmail.com> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
+
+> =D0=92 Fri, 25 Jul 2014 23:38:34 +0200
+> Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com> =D0=BF=D0=
+=B8=D1=88=D0=B5=D1=82:
 >=20
-> Hey, quick question about GRUB's support for GELI. We are using it to
-> boot Free/PC-BSD with GELI v5, and it works great there. However FreeBSD
-> updated their geli implementation very slightly to v7, which only
-> changes which part of the master key is used for encrypt / decrypt.
+> > On 25.07.2014 17:53, Andrey Borzenkov wrote:
+> > > Some PXE stacks do not support P_UNKNOWN in UNDI TRANSMIT; nothing is
+> > > sent at all. So strip Ethernet header for known frame types and let P=
+XE
+> > > stack add it.
+> > >=20
+> > If I'm reading this patch correctly it discards several fields of the
+> > packet and i.a. kills vlan fields.
 >=20
-> https://github.com/freebsd/freebsd/commit/38de8ef1dd0e468ff1e3ec1c431f465=
-e270beba3
->=20
-> I think the line in GRUB that needs tweaking is on or around 440 of
-> grub-core/disk/geli.c, where it calls grub_crypto_pbkdf2 (dev->hash.....
-
-It would be too simple ... :) It just unlocks master key itself, while
-patch makes GELI to use derived key during encryption (and I presume
-decryption).
-
-> I'm having trouble figuring out which part of that would be the
-> equivalent of Freebsd's mkey -> ekey change, or if that data is even
-> exposed in GRUB's version. Any tips or pointers?
->=20
-
-You need to change which key is used for decryption after
-
-      /* Set the master key.  */
-      if (!dev->rekey)
-        {
-...
-
-Now, after cursory browsing of FreeBSD code, grub geli seems to lack
-quite a number of flags, each one apparently changing how keys are
-computed. I do not know enough about GELI to decide whether they are
-important to support or not. But I tried to understand where
-sc->sc_ekey comes from in case of G_ELI_FLAG_SINGLE_KEY not set, and failed=
- :)
-
-Also it seems that sc->sc_ekey is computed differently depending on
-whether G_ELI_FLAG_AUTH is set or not (if it is not set, ekey is
-apparently just a copy of mkey sans IV).
-
-> I'm also doing some other patches to GRUB so we can pass the GELI key as
-> a variable to the kernel, skipping the prompting at mount-root. That
-> seems to work well, but I wanted to see if I could knock out both fixes
-> at the same time. Once its done, I'll be happy to forward the patch for
-> upstream inclusion.
+> No, it does not. It discards Ethernet headers only when packet type is
+> IP or ARP. VLAN packet will have different type and will be passed
+> through as happens currently.
 >=20
 
-It's up to you but I do not see any reason to wait as long as two
-patches address independent problems.
+Ping? It fixes real problem in the wild and this exact approach is used
+by other PXE stacks, so it is not as it is completely untested.
 
-> Thanks!
+If this is not acceptable - any idea how this problem can be fixed
+short of maintaining explicit black lists?
+
 >=20
+> >                                    Such low in the stack it should
+> > replace the header only in the case of perfect match. It will be perfect
+> > match in 99% of configs but we shouldn0t break configs on unaffected
+> > machines.
 
+
+--Sig_/TioRYVVyZ7tdAv7K6dRh4mH
+Content-Type: application/pgp-signature; name=signature.asc
+Content-Disposition: attachment; filename=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v2.0.22 (GNU/Linux)
+
+iEYEARECAAYFAlQmWJgACgkQR6LMutpd94wRVwCgzYwdTujtGoE52ZA8lccV3uez
+AgAAnjhI5N9AxYi0L3X4C1ygNf4qqRT8
+=+taV
+-----END PGP SIGNATURE-----
+
+--Sig_/TioRYVVyZ7tdAv7K6dRh4mH--
 
