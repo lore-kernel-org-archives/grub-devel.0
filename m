@@ -1,51 +1,36 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1XYHAp-0001GX-6W
-	for mharc-grub-devel@gnu.org; Sun, 28 Sep 2014 12:18:11 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:37527)
+	id 1XYHjl-0000xr-CB
+	for mharc-grub-devel@gnu.org; Sun, 28 Sep 2014 12:54:17 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:41314)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1XYHAi-0001GB-ER
-	for grub-devel@gnu.org; Sun, 28 Sep 2014 12:18:09 -0400
+	(envelope-from <scdbackup@gmx.net>) id 1XYHjc-0000xF-LI
+	for grub-devel@gnu.org; Sun, 28 Sep 2014 12:54:16 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1XYHAc-0008Il-VY
-	for grub-devel@gnu.org; Sun, 28 Sep 2014 12:18:04 -0400
-Received: from mail-lb0-x22e.google.com ([2a00:1450:4010:c04::22e]:55037)
+	(envelope-from <scdbackup@gmx.net>) id 1XYHjU-0006tV-Qe
+	for grub-devel@gnu.org; Sun, 28 Sep 2014 12:54:08 -0400
+Received: from mout.gmx.net ([212.227.15.18]:52570)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1XYHAc-0008IV-No
-	for grub-devel@gnu.org; Sun, 28 Sep 2014 12:17:58 -0400
-Received: by mail-lb0-f174.google.com with SMTP id l4so16850300lbv.33
-	for <grub-devel@gnu.org>; Sun, 28 Sep 2014 09:17:52 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=date:from:to:cc:subject:message-id:in-reply-to:references
-	:mime-version:content-type:content-transfer-encoding;
-	bh=TQS7xKGADV4seTQ9gVS2uEYJhXKl5k2L6j17kj4Y8V8=;
-	b=thqPCE72/eYot/tKspCb8nAvm98h/Le0S4ij/lwURFc5ao0sFqNhJBy04wpGfU00fm
-	3Y8aqvUTkexYaH0VGHClAqauwqA200CiJL02W0CdgW9dt63d4PJvCvjkXc6yEueWOOAf
-	HeoX7myKKmeBUanT07p3UjKbJbbKXSUMFe+h8iUQn9b1ZhNZrGm8kjvespT8o+QR+G88
-	w2u2EK5hCrtGnuMcppW60IXCYCckn+2WDJDY7wY/ADs+LserqmBm0M1ij9dkiRulhNO6
-	bkKfumbpLHt7j/chisL7kbNy38D21SMRk51k0xxQUD9yRjPq9hvxJm9OVWSgwrgD2g0E
-	u69w==
-X-Received: by 10.112.52.68 with SMTP id r4mr32201834lbo.31.1411921072309;
-	Sun, 28 Sep 2014 09:17:52 -0700 (PDT)
-Received: from opensuse.site (ppp94-29-94-89.pppoe.spdop.ru. [94.29.94.89])
-	by mx.google.com with ESMTPSA id s1sm3924303laj.12.2014.09.28.09.17.50
-	for <multiple recipients>
-	(version=SSLv3 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Sun, 28 Sep 2014 09:17:51 -0700 (PDT)
-Date: Sun, 28 Sep 2014 20:17:49 +0400
-From: Andrei Borzenkov <arvidjaar@gmail.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
+	(envelope-from <scdbackup@gmx.net>) id 1XYHjU-0006sL-Gs
+	for grub-devel@gnu.org; Sun, 28 Sep 2014 12:54:00 -0400
+Received: from scdbackup.webframe.org ([87.167.145.87]) by mail.gmx.com
+	(mrgmx001) with ESMTPSA (Nemesis) id 0Lb5nF-1Xwqu83aLR-00kk8X for
+	<grub-devel@gnu.org>; Sun, 28 Sep 2014 18:53:53 +0200
+Date: Sun, 28 Sep 2014 18:52:55 +0200
+From: "Thomas Schmitt" <scdbackup@gmx.net>
+To: grub-devel@gnu.org
 Subject: Re: About the CLI of both grub-mkrescue versions
-Message-ID: <20140928201749.3b92c870@opensuse.site>
-In-Reply-To: <31041545521760249029@scdbackup.webframe.org>
-References: <31041545521760249029@scdbackup.webframe.org>
-X-Mailer: Claws Mail 3.9.2 (GTK+ 2.24.23; x86_64-suse-linux-gnu)
-Mime-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:4010:c04::22e
-Cc: scdbackup@gmx.net
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+References: <20140928201749.3b92c870@opensuse.site>
+In-Reply-To: <20140928201749.3b92c870@opensuse.site>
+Message-Id: <18490546117595467817@scdbackup.webframe.org>
+X-Provags-ID: V03:K0:0dz7LKYdOh3jjTYlsK6ld0jXXO2F7WHEi01Be4qqq2A5HnQvER/
+	dXBHWwYKb+ZDMPFoSO3voBkhqutYBOpTq7QfQoecmgGFcG2XMJMRcagryCFMnWoOdHqM8r/
+	QwqZ3Z6QRHt6e/YRDLrlC2dUvdJnnT0ODUDqOjQv7nsPqQafav/5NkPVVLAdva//SX+cgrG
+	Z3Wwwc8sedZszhYPVJ/Xw==
+X-UI-Out-Filterresults: notjunk:1;
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic]
+X-Received-From: 212.227.15.18
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -58,56 +43,60 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 28 Sep 2014 16:18:10 -0000
+X-List-Received-Date: Sun, 28 Sep 2014 16:54:16 -0000
 
-=D0=92 Tue, 23 Sep 2014 10:12:12 +0200
-"Thomas Schmitt" <scdbackup@gmx.net> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
+Hi,
 
-> Hi,
->=20
-> i recently advertised grub-mkrescue as replacement of
-> script snippets for creating ISO images with legacy GRUB.
->=20
-> But it is not very appealing to the audience if i have
-> to mention the different interpretation of argument "--"
-> by the shell script of GRUB-2.00 and by the C program
-> of the git master branch.
->=20
-> The C program demands "--" before any custom options for
-> xorriso -as mkisofs are accepted. Omitting it lets argp_parser()
-> return ARGP_ERR_UNKNOWN rather than adding the mkisofs option
-> to the xorriso argument list.
-> The shell script forwards "--" to xorriso -as mkisofs,
-> where it ends the mkisofs emulation. Afterwards, the additional
-> mkisofs options are not understood by xorriso.
->=20
-> We discussed this a while ago in the thread following
->   http://lists.gnu.org/archive/html/grub-devel/2014-01/msg00074.html
-> There was no conclusion.
->=20
->=20
-> If this CLI change shall persist, then there needs to be
-> some indication for scripts, whether the "--" is mandatory or
-> harmful.
-> Further, the documentation of grub-mkrescue needs to be updated.
+Andrei Borzenkov wrote:
 
-Care to send a patch for both help output and documentation?
+> Care to send a patch for both help output and documentation?
 
-> Including the help text in the C code, which currently describes
-> the behavior of the shell script.
->=20
-> In my personal view, it would be better to keep the behavior of
-> GRUB-2.00. E.g. by replacing in grub-mkrescue.c line 229
->     return ARGP_ERR_UNKNOWN;
-> by a call of xorriso_push() ... i guess ...
->=20
+First one should decide whether the incompatible CLI change
+is really intentional.
+
+If the change is intentional, there should be some assistance
+to those people who based their scripts on the old behavior.
+A decision would be needed about the desired grade of assistance.
 
 
-It won't work. Unknown options are detected before user parser is
-called; user parser never sees them. So either you reimplement argument
-processing or you have to bite the bullet and accept that behavior is
-now conforms to standard one ...=20
+me:
+> > In my personal view, it would be better to keep the behavior of
+> > GRUB-2.00. E.g. by replacing in grub-mkrescue.c line 229
+> >     return ARGP_ERR_UNKNOWN;
+> > by a call of xorriso_push() ... i guess ...
 
-Or you can raise this issue on gnulib list, whether they can consider
-implementing this (passing unknown options through to user parser).
+Andrei Borzenkov wrote:
+> It won't work. Unknown options are detected before user parser is
+> called; user parser never sees them.
+
+I see.
+If the change is not intentional, then an own parser would be
+needed. More or less what the shell code of old grub-mkrescue
+does. Not an overly demanding task.
+
+
+Don't get me wrong. I will support what gets decided.
+If new features are needed in xorriso: no problem, just ask
+for them.
+
+Nevertheless, the current state of the change is inconsistent.
+Implementation and documentation contradict. The most recent
+statement known to me from Vladimir indicated that he was still
+undecided, back then.
+
+I posted here because i encountered a legacy script which
+equips a Linux distro by either GRUB-legacy or by ISOLINUX 4.
+The ISOLINUX part is easy to update to version 5 or 6. Just
+one more file to copy into the /isolinux directory.
+
+The legacy GRUB part needs a total re-implementation on base
+of grub-mkrescue. This is already quite an obstacle.
+But telling people that this work will have to be adapted
+in the foreseeable future to an incomptible CLI change ...
+
+
+Have a nice day :)
+
+Thomas
+
 
