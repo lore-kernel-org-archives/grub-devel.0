@@ -1,50 +1,50 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1XXycE-0004tS-3T
-	for mharc-grub-devel@gnu.org; Sat, 27 Sep 2014 16:29:14 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:39545)
+	id 1XY7fZ-0002jJ-DI
+	for mharc-grub-devel@gnu.org; Sun, 28 Sep 2014 02:09:17 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:43327)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <bruce.dubbs@gmail.com>) id 1XXyc6-0004tA-Jx
-	for grub-devel@gnu.org; Sat, 27 Sep 2014 16:29:12 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1XY7fP-0002iJ-9G
+	for grub-devel@gnu.org; Sun, 28 Sep 2014 02:09:16 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <bruce.dubbs@gmail.com>) id 1XXyc0-0001vR-H4
-	for grub-devel@gnu.org; Sat, 27 Sep 2014 16:29:06 -0400
-Received: from mail-ob0-x229.google.com ([2607:f8b0:4003:c01::229]:50867)
+	(envelope-from <arvidjaar@gmail.com>) id 1XY7fG-00043z-3f
+	for grub-devel@gnu.org; Sun, 28 Sep 2014 02:09:07 -0400
+Received: from mail-lb0-x236.google.com ([2a00:1450:4010:c04::236]:65459)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <bruce.dubbs@gmail.com>) id 1XXyc0-0001v6-Ag
-	for grub-devel@gnu.org; Sat, 27 Sep 2014 16:29:00 -0400
-Received: by mail-ob0-f169.google.com with SMTP id uz6so1442034obc.28
-	for <grub-devel@gnu.org>; Sat, 27 Sep 2014 13:28:54 -0700 (PDT)
+	(envelope-from <arvidjaar@gmail.com>) id 1XY7fF-00043o-RF
+	for grub-devel@gnu.org; Sun, 28 Sep 2014 02:08:58 -0400
+Received: by mail-lb0-f182.google.com with SMTP id z11so4669143lbi.27
+	for <grub-devel@gnu.org>; Sat, 27 Sep 2014 23:08:51 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject
+	h=date:from:to:subject:message-id:in-reply-to:references:mime-version
 	:content-type:content-transfer-encoding;
-	bh=AQpSz8l2dg1vlgRp11NCMdOzpeLpTQ4RD1jR8h53sXc=;
-	b=CIQcdXj03pYi2AQABeUzW/ZYS/bWryBxMZ52Q7AgCsBeSVaUatnEhcZ7l903MBobxC
-	dbC+b5x0SJ8BTE3tL0GAOPaEHyrKMTN7SiVC5GIROuejSGrFxF8+GNyCalUt644NGEtc
-	pFfRKDBg65vKVemQ9e0AgL+djmgeIDUVW8SMEAxyP/72JD6mF5GmUmo0M0Birs8qcbl+
-	KopFbB4gvn7B7028fWLunQkwnGyx6ktDilmP/lnT6DjbBmiT5ev7iKY1Ec4N6oPwq1ZW
-	9Lqa4gdpymzOm86ql6ex3ADKPE8WS9YY9KqByg/my13t2bB8vfYDhIKxaM1TScJyk3Hi
-	FCRA==
-X-Received: by 10.60.147.130 with SMTP id tk2mr30802850oeb.68.1411849734314;
-	Sat, 27 Sep 2014 13:28:54 -0700 (PDT)
-Received: from [192.168.0.75] (cpe-72-178-123-130.satx.res.rr.com.
-	[72.178.123.130])
-	by mx.google.com with ESMTPSA id 2sm5186077obq.29.2014.09.27.13.28.53
+	bh=Jl2UQPAJMlly10axVZY7l4jyMOjBivsbwJTx1j69D6w=;
+	b=pH5SWB+QdeCclbtLvorTIK6hiY6kXfnWSgt6bSfm/un6GXe3ZxyDPJvtYpy6r5eNld
+	fZozJUOqDDaV/8nrnZOOf7tOZ9BGNM2YU79D1TNZG1cE/PT2ZyF+4oC68QG4Tku5rNQ9
+	/dvct4dwIexUhucGreANb2Vz2jrkXoxdfqHfzLFV/ijlbH26C9lXPd+TwG3m8GDdRRNc
+	HwwrjQExZPoPcKChbfxQSJ8UFVAx3ld3JsWM3xOtG+PsNsT5mGgqpA7zNeXFnWCuJ2xY
+	4a5yfeMh3OBb38wcKsEhwu8i8TgvUm+LKT8DICIcAaoFAJWO2ZbI1lKp0t/t0GI8bLcX
+	0V8w==
+X-Received: by 10.152.203.167 with SMTP id kr7mr31211177lac.9.1411884531599;
+	Sat, 27 Sep 2014 23:08:51 -0700 (PDT)
+Received: from opensuse.site (ppp94-29-94-89.pppoe.spdop.ru. [94.29.94.89])
+	by mx.google.com with ESMTPSA id f6sm1287535lbh.10.2014.09.27.23.08.50
 	for <grub-devel@gnu.org>
-	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Sat, 27 Sep 2014 13:28:53 -0700 (PDT)
-Message-ID: <54271E05.9080702@gmail.com>
-Date: Sat, 27 Sep 2014 15:28:53 -0500
-From: Bruce Dubbs <bruce.dubbs@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux i686;
-	rv:13.0) Gecko/20120628 Firefox/13.0.1 SeaMonkey/2.10.1
-MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: grub-2.02-beta
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+	(version=SSLv3 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
+	Sat, 27 Sep 2014 23:08:50 -0700 (PDT)
+Date: Sun, 28 Sep 2014 10:08:49 +0400
+From: Andrei Borzenkov <arvidjaar@gmail.com>
+To: grub-devel@gnu.org
+Subject: Re: btrfs on Big Endian systems - anyone?
+Message-ID: <20140928100849.5eb90d28@opensuse.site>
+In-Reply-To: <20140927094820.59f68723@opensuse.site>
+References: <20140927094820.59f68723@opensuse.site>
+X-Mailer: Claws Mail 3.9.2 (GTK+ 2.24.23; x86_64-suse-linux-gnu)
+Mime-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2607:f8b0:4003:c01::229
+X-Received-From: 2a00:1450:4010:c04::236
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -57,11 +57,19 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 27 Sep 2014 20:29:12 -0000
+X-List-Received-Date: Sun, 28 Sep 2014 06:09:16 -0000
 
-I believe the grub-2.02-beta was announced last December.  Are there any 
-plans to do a "stable" release any time soon?
+=D0=92 Sat, 27 Sep 2014 09:48:20 +0400
+Andrei Borzenkov <arvidjaar@gmail.com> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
 
-   -- Bruce Dubbs
-      linuxfromscratch.org
+> I am not able to access btrfs on PowerPC. I did not test all of them,
+> but other filesystems I tried are OK. Looking at platforms, PPC seems
+> to be the only BE platform widely used for Linux; there are SPARC and
+> MIPS but I doubt they use btrfs often.
+>=20
+> It sounds like missing endian conversion somewhere; any idea how it can
+> be found without learning btrfs by heart? :)
+
+Forget it. It is already fixed in GIT, just that our sources missed
+this patch. Sorry for the noise.
 
