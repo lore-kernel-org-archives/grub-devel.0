@@ -1,36 +1,36 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1XYHjl-0000xr-CB
-	for mharc-grub-devel@gnu.org; Sun, 28 Sep 2014 12:54:17 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:41314)
+	id 1XYJER-0000Oj-Fz
+	for mharc-grub-devel@gnu.org; Sun, 28 Sep 2014 14:30:03 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:55186)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <scdbackup@gmx.net>) id 1XYHjc-0000xF-LI
-	for grub-devel@gnu.org; Sun, 28 Sep 2014 12:54:16 -0400
+	(envelope-from <scdbackup@gmx.net>) id 1XYJEJ-0000NF-2u
+	for grub-devel@gnu.org; Sun, 28 Sep 2014 14:30:02 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <scdbackup@gmx.net>) id 1XYHjU-0006tV-Qe
-	for grub-devel@gnu.org; Sun, 28 Sep 2014 12:54:08 -0400
-Received: from mout.gmx.net ([212.227.15.18]:52570)
+	(envelope-from <scdbackup@gmx.net>) id 1XYJED-0002st-JN
+	for grub-devel@gnu.org; Sun, 28 Sep 2014 14:29:55 -0400
+Received: from mout.gmx.net ([212.227.17.22]:54734)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <scdbackup@gmx.net>) id 1XYHjU-0006sL-Gs
-	for grub-devel@gnu.org; Sun, 28 Sep 2014 12:54:00 -0400
+	(envelope-from <scdbackup@gmx.net>) id 1XYJED-0002rq-1a
+	for grub-devel@gnu.org; Sun, 28 Sep 2014 14:29:49 -0400
 Received: from scdbackup.webframe.org ([87.167.145.87]) by mail.gmx.com
-	(mrgmx001) with ESMTPSA (Nemesis) id 0Lb5nF-1Xwqu83aLR-00kk8X for
-	<grub-devel@gnu.org>; Sun, 28 Sep 2014 18:53:53 +0200
-Date: Sun, 28 Sep 2014 18:52:55 +0200
+	(mrgmx103) with ESMTPSA (Nemesis) id 0LuP19-1YIKqR3TAV-011mKZ for
+	<grub-devel@gnu.org>; Sun, 28 Sep 2014 20:29:40 +0200
+Date: Sun, 28 Sep 2014 20:28:42 +0200
 From: "Thomas Schmitt" <scdbackup@gmx.net>
 To: grub-devel@gnu.org
 Subject: Re: About the CLI of both grub-mkrescue versions
 Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
-References: <20140928201749.3b92c870@opensuse.site>
-In-Reply-To: <20140928201749.3b92c870@opensuse.site>
-Message-Id: <18490546117595467817@scdbackup.webframe.org>
-X-Provags-ID: V03:K0:0dz7LKYdOh3jjTYlsK6ld0jXXO2F7WHEi01Be4qqq2A5HnQvER/
-	dXBHWwYKb+ZDMPFoSO3voBkhqutYBOpTq7QfQoecmgGFcG2XMJMRcagryCFMnWoOdHqM8r/
-	QwqZ3Z6QRHt6e/YRDLrlC2dUvdJnnT0ODUDqOjQv7nsPqQafav/5NkPVVLAdva//SX+cgrG
-	Z3Wwwc8sedZszhYPVJ/Xw==
+References: <18490546117595467817@scdbackup.webframe.org>
+In-Reply-To: <18490546117595467817@scdbackup.webframe.org>
+Message-Id: <12011546142310303634@scdbackup.webframe.org>
+X-Provags-ID: V03:K0:UdVjWbx9YScec9Jhxxq4ltCwyBOYxDMdyR6CWOrny731nP6C0Vl
+	8/AXhzJpdr6oFkszH+Wd/+ewZDhytOWQC0g0nkuZ+SIolPWbWtOYGxRVxqQoADtcLWbMQwK
+	5pfuNvh1qnXL30FSfZOGQ2K4xr+Ic27xznOfh0JWvrzCNBNlyI9Hcx31wCcDjunBC5jaOeJ
+	HWIetLuSvxy9mPWDfEBBA==
 X-UI-Out-Filterresults: notjunk:1;
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic]
-X-Received-From: 212.227.15.18
+X-Received-From: 212.227.17.22
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -43,56 +43,46 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 28 Sep 2014 16:54:16 -0000
+X-List-Received-Date: Sun, 28 Sep 2014 18:30:02 -0000
 
 Hi,
 
-Andrei Borzenkov wrote:
+how about this:
 
-> Care to send a patch for both help output and documentation?
+-----------------------------------------------------------------
 
-First one should decide whether the incompatible CLI change
-is really intentional.
+The C program gets renamed to grub-mkiso.c. The binary gets
+installed under two names: grub-mkiso and grub-mkrescue.
 
-If the change is intentional, there should be some assistance
-to those people who based their scripts on the old behavior.
-A decision would be needed about the desired grade of assistance.
+If started as "grub-mkiso" the program implements the change in
+the CLI. I.e. "--" marks the start of xorriso -as mkisofs options.
 
+If started as "grub-mkrescue", an own argument parser implements
+the old behavior of the grub-mkrescue(.in) script. I.e. unknown
+arguments are used as xorriso -as mkisofs options. The unknown
+argument "--" then causes xorriso -as mkisofs emulation to end.
 
-me:
-> > In my personal view, it would be better to keep the behavior of
-> > GRUB-2.00. E.g. by replacing in grub-mkrescue.c line 229
-> >     return ARGP_ERR_UNKNOWN;
-> > by a call of xorriso_push() ... i guess ...
+-----------------------------------------------------------------
 
-Andrei Borzenkov wrote:
-> It won't work. Unknown options are detected before user parser is
-> called; user parser never sees them.
+This would avoid to bother scripting users of grub-mkrescue
+or maintainers of things like
+  http://www.unix.com/man-page/linux/1/GRUB-MKRESCUE/
 
-I see.
-If the change is not intentional, then an own parser would be
-needed. More or less what the shell code of old grub-mkrescue
-does. Not an overly demanding task.
+The name grub-mkiso would be well appropriate because the program
+produces GRUB2 bootable ISO images not only for rescue systems,
+but also for system distributions and live CDs.
 
+Needed would be:
+- Legacy parser in the C program compatible to old grub-mkrescue.in
+- New help text in C program to reflect grub-mkiso CLI.
+- Old help text in C program gets triggered by the legacy parser.
+  It should mention that there is also the more modern grub-mkiso.
+- Update docs/grub.texi, describing grub-mkiso and mentioning that
+  grub-mkrescue is outdated.
 
-Don't get me wrong. I will support what gets decided.
-If new features are needed in xorriso: no problem, just ask
-for them.
-
-Nevertheless, the current state of the change is inconsistent.
-Implementation and documentation contradict. The most recent
-statement known to me from Vladimir indicated that he was still
-undecided, back then.
-
-I posted here because i encountered a legacy script which
-equips a Linux distro by either GRUB-legacy or by ISOLINUX 4.
-The ISOLINUX part is easy to update to version 5 or 6. Just
-one more file to copy into the /isolinux directory.
-
-The legacy GRUB part needs a total re-implementation on base
-of grub-mkrescue. This is already quite an obstacle.
-But telling people that this work will have to be adapted
-in the foreseeable future to an incomptible CLI change ...
+Except the legacy parser, all these tasks have to be addressed
+anyway, in order to reflect the current change from grub-mkrescue.in
+to grub-mkrescue.c.
 
 
 Have a nice day :)
