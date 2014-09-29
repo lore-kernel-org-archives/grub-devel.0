@@ -1,62 +1,44 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1XYZqj-0006Jb-D2
-	for mharc-grub-devel@gnu.org; Mon, 29 Sep 2014 08:14:41 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:45917)
+	id 1XYejQ-0002r7-2S
+	for mharc-grub-devel@gnu.org; Mon, 29 Sep 2014 13:27:28 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:35547)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <pfsmorigo@linux.vnet.ibm.com>) id 1XYZqa-0006GU-AK
-	for grub-devel@gnu.org; Mon, 29 Sep 2014 08:14:39 -0400
+	(envelope-from <sigmaepsilon92@gmail.com>) id 1XYej8-0002W8-5B
+	for grub-devel@gnu.org; Mon, 29 Sep 2014 13:27:26 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <pfsmorigo@linux.vnet.ibm.com>) id 1XYZqT-00078c-EE
-	for grub-devel@gnu.org; Mon, 29 Sep 2014 08:14:32 -0400
-Received: from e24smtp05.br.ibm.com ([32.104.18.26]:45553)
+	(envelope-from <sigmaepsilon92@gmail.com>) id 1XYeip-0001by-OQ
+	for grub-devel@gnu.org; Mon, 29 Sep 2014 13:27:10 -0400
+Received: from mail-wi0-x231.google.com ([2a00:1450:400c:c05::231]:49531)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <pfsmorigo@linux.vnet.ibm.com>) id 1XYZqT-00076L-1o
-	for grub-devel@gnu.org; Mon, 29 Sep 2014 08:14:25 -0400
-Received: from /spool/local
-	by e24smtp05.br.ibm.com with IBM ESMTP SMTP Gateway: Authorized Use
-	Only! Violators will be prosecuted
-	for <grub-devel@gnu.org> from <pfsmorigo@linux.vnet.ibm.com>;
-	Mon, 29 Sep 2014 09:14:16 -0300
-Received: from d24dlp01.br.ibm.com (9.18.248.204)
-	by e24smtp05.br.ibm.com (10.172.0.141) with IBM ESMTP SMTP Gateway:
-	Authorized Use Only! Violators will be prosecuted; 
-	Mon, 29 Sep 2014 09:14:15 -0300
-Received: from d24relay01.br.ibm.com (d24relay01.br.ibm.com [9.8.31.16])
-	by d24dlp01.br.ibm.com (Postfix) with ESMTP id B97C43520050
-	for <grub-devel@gnu.org>; Mon, 29 Sep 2014 08:14:06 -0400 (EDT)
-Received: from d24av01.br.ibm.com (d24av01.br.ibm.com [9.8.31.91])
-	by d24relay01.br.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
-	s8TCEeDh4735094
-	for <grub-devel@gnu.org>; Mon, 29 Sep 2014 09:14:40 -0300
-Received: from d24av01.br.ibm.com (localhost [127.0.0.1])
-	by d24av01.br.ibm.com (8.14.4/8.14.4/NCO v10.0 AVout) with ESMTP id
-	s8TCEDCW021333
-	for <grub-devel@gnu.org>; Mon, 29 Sep 2014 09:14:13 -0300
-Received: from beren.chocolate ([9.18.202.60])
-	by d24av01.br.ibm.com (8.14.4/8.14.4/NCO v10.0 AVin) with ESMTP id
-	s8TCECO4021183
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256
-	verify=NO); Mon, 29 Sep 2014 09:14:13 -0300
-Date: Mon, 29 Sep 2014 09:14:12 -0300
-From: Paulo Flabiano Smorigo <pfsmorigo@linux.vnet.ibm.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH] Disable VSX instruction
-Message-ID: <20140929121412.GA21894@beren.chocolate>
-References: <20140925223336.GA24386@beren.chocolate>
-	<20140926101400.GA14239@riva.ucam.org>
-	<20140926135202.GA17853@beren.chocolate>
-	<20140927084140.74d71229@opensuse.site>
+	(envelope-from <sigmaepsilon92@gmail.com>) id 1XYeip-0001Z7-Hr
+	for grub-devel@gnu.org; Mon, 29 Sep 2014 13:26:51 -0400
+Received: by mail-wi0-f177.google.com with SMTP id cc10so1607480wib.16
+	for <grub-devel@gnu.org>; Mon, 29 Sep 2014 10:26:45 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type; bh=gLUWebTfwf91wMIyvP/JINGfv/bGmyJqF80oi3VLv7Y=;
+	b=oZW/VDGicBwypN80ungIKKbsXUnGLjUZwz4Jo8s7GHyYYwO/wNRmGwJ3u3a+iqpMfJ
+	SzMLGabpay6J9hEeACD4S+Ldc3p88OHyrBiZhZGC7xHCf9hkiIbCOK6ZSouvMe+IebYE
+	tsmyaOhG849q5Md4pxXUljszYCBTwuPqd67CzfB9iRkm9DeGFFSRsmJN6uhYVIQeoRZz
+	iweF6JzSTjVX+6I4xvmjq808mpt3DJHRg9K4HpGelrAr+pllfUMVHRX3jd6D/+08nqne
+	bRI06gzbdepyQqVaWmmzjM8/L58bj2BGuWcvSbE+EbKwmFPgtsPmPD6N3lVqdB9TtGOC
+	woQA==
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20140927084140.74d71229@opensuse.site>
-User-Agent: Mutt/1.5.22.1 (2013-10-16)
-X-TM-AS-MML: disable
-X-Content-Scanned: Fidelis XPS MAILER
-x-cbid: 14092912-1798-0000-0000-0000009866CA
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
-X-Received-From: 32.104.18.26
+X-Received: by 10.194.157.230 with SMTP id wp6mr29062969wjb.15.1412011207202; 
+	Mon, 29 Sep 2014 10:20:07 -0700 (PDT)
+Received: by 10.194.192.132 with HTTP; Mon, 29 Sep 2014 10:20:07 -0700 (PDT)
+In-Reply-To: <20140929110401.GA10711@riva.ucam.org>
+References: <CAN9vWD+Trv9D3VAQzBUPo-6XqmQEY5==+y2hZ64BgfXyB4UT0A@mail.gmail.com>
+	<20140929110401.GA10711@riva.ucam.org>
+Date: Mon, 29 Sep 2014 19:20:07 +0200
+Message-ID: <CAN9vWD+VbyKV_Qi609W+0QZ_aXS6p55xeHJ+uEq011Aaht5LSQ@mail.gmail.com>
+Subject: Re: get partition by name
+From: Michael Zimmermann <sigmaepsilon92@gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: multipart/alternative; boundary=089e013c64686c9c7b0504377ab8
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2a00:1450:400c:c05::231
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -69,58 +51,80 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 29 Sep 2014 12:14:39 -0000
+X-List-Received-Date: Mon, 29 Sep 2014 17:27:26 -0000
 
-Sat, Sep 27, 2014 at 08:41:40AM +0400, Andrei Borzenkov wrote:
-> В Fri, 26 Sep 2014 10:52:02 -0300
-> Paulo Flabiano Smorigo <pfsmorigo@linux.vnet.ibm.com> пишет:
-> 
-> > Fri, Sep 26, 2014 at 11:14:00AM +0100, Colin Watson wrote:
-> > > On Thu, Sep 25, 2014 at 07:33:39PM -0300, Paulo Flabiano Smorigo wrote:
-> > > > @@ -28,6 +30,14 @@
-> > > >  	.globl	start, _start
-> > > >  start:
-> > > >  _start:
-> > > > + _start:
-> > > > +
-> > > > +    /* Disable VSX instruction */
-> > > 
-> > > Isn't the second _start: label here redundant?
-> > 
-> > yes, sorry. I will remove it from the patch.
-> > 
-> 
-> Is it still needs? I tested "Add flags for powerpc in order to avoid
-> exceptions" and it works, so I assume this patch is obsolete?
+--089e013c64686c9c7b0504377ab8
+Content-Type: text/plain; charset=UTF-8
 
-Friday we discovered that this asm stills enables vsx so we think that the
-flags are the right way to do it.
+as it seems this commands looks for some filesystem specific label only.
+What I need is the partition name set in the GPT/MBR partition table.
 
-I talked with some toolchain experts and add two more flags that can
-cause the problem as well.
+On Mon, Sep 29, 2014 at 1:04 PM, Colin Watson <cjwatson@ubuntu.com> wrote:
 
-> 
-> > Tks!
-> > 
-> > > 
-> > > -- 
-> > > Colin Watson                                       [cjwatson@ubuntu.com]
-> > > 
-> > > _______________________________________________
-> > > Grub-devel mailing list
-> > > Grub-devel@gnu.org
-> > > https://lists.gnu.org/mailman/listinfo/grub-devel
-> > > 
-> > 
-> 
-> 
+> On Mon, Sep 29, 2014 at 10:25:51AM +0200, Michael Zimmermann wrote:
+> > currently GRUB allows selecting partitions by the partition number only -
+> > like (hd0,11).
+> > Sometimes - especially for embedded systems it would be useful to be able
+> > to select them by the name define in the partition table. like:
+> (hd0,boot)
+> > or (hd0,rootfs).
+> >
+> > Are they any plans(or existing features which I missed) for this?
+>
+> Use the "search" command.
+>
+>   https://www.gnu.org/software/grub/manual/grub.html#search
+>
+> --
+> Colin Watson                                       [cjwatson@ubuntu.com]
+>
 > _______________________________________________
 > Grub-devel mailing list
 > Grub-devel@gnu.org
 > https://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
--- 
-Paulo Flabiano Smorigo
-IBM Linux Technology Center
+--089e013c64686c9c7b0504377ab8
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
+<div dir=3D"ltr">as it seems this commands looks for some filesystem specif=
+ic label only. What I need is the partition name set in the GPT/MBR partiti=
+on table.</div><div class=3D"gmail_extra"><br><div class=3D"gmail_quote">On=
+ Mon, Sep 29, 2014 at 1:04 PM, Colin Watson <span dir=3D"ltr">&lt;<a href=
+=3D"mailto:cjwatson@ubuntu.com" target=3D"_blank">cjwatson@ubuntu.com</a>&g=
+t;</span> wrote:<br><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0=
+ .8ex;border-left:1px #ccc solid;padding-left:1ex"><div class=3D"HOEnZb"><d=
+iv class=3D"h5">On Mon, Sep 29, 2014 at 10:25:51AM +0200, Michael Zimmerman=
+n wrote:<br>
+&gt; currently GRUB allows selecting partitions by the partition number onl=
+y -<br>
+&gt; like (hd0,11).<br>
+&gt; Sometimes - especially for embedded systems it would be useful to be a=
+ble<br>
+&gt; to select them by the name define in the partition table. like: (hd0,b=
+oot)<br>
+&gt; or (hd0,rootfs).<br>
+&gt;<br>
+&gt; Are they any plans(or existing features which I missed) for this?<br>
+<br>
+</div></div>Use the &quot;search&quot; command.<br>
+<br>
+=C2=A0 <a href=3D"https://www.gnu.org/software/grub/manual/grub.html#search=
+" target=3D"_blank">https://www.gnu.org/software/grub/manual/grub.html#sear=
+ch</a><br>
+<span class=3D"HOEnZb"><font color=3D"#888888"><br>
+--<br>
+Colin Watson=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0[<a href=3D"mailto:cjwatson@ubuntu.com">cjwatson@ubuntu.com</a>]<br>
+<br>
+_______________________________________________<br>
+Grub-devel mailing list<br>
+<a href=3D"mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br>
+<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" target=3D"_bl=
+ank">https://lists.gnu.org/mailman/listinfo/grub-devel</a><br>
+</font></span></blockquote></div><br></div>
+
+--089e013c64686c9c7b0504377ab8--
 
