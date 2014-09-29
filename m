@@ -1,41 +1,42 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1XYWHR-0000xV-Kh
-	for mharc-grub-devel@gnu.org; Mon, 29 Sep 2014 04:26:01 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:33738)
+	id 1XYYkh-0007zI-LW
+	for mharc-grub-devel@gnu.org; Mon, 29 Sep 2014 07:04:23 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:34526)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <sigmaepsilon92@gmail.com>) id 1XYWHO-0000tp-SS
-	for grub-devel@gnu.org; Mon, 29 Sep 2014 04:25:59 -0400
+	(envelope-from <cjwatson@ubuntu.com>) id 1XYYke-0007yJ-Ql
+	for grub-devel@gnu.org; Mon, 29 Sep 2014 07:04:21 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <sigmaepsilon92@gmail.com>) id 1XYWHO-0007ql-7T
-	for grub-devel@gnu.org; Mon, 29 Sep 2014 04:25:58 -0400
-Received: from mail-wi0-x231.google.com ([2a00:1450:400c:c05::231]:33021)
-	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <sigmaepsilon92@gmail.com>) id 1XYWHO-0007qJ-0m
-	for grub-devel@gnu.org; Mon, 29 Sep 2014 04:25:58 -0400
-Received: by mail-wi0-f177.google.com with SMTP id cc10so401933wib.16
-	for <grub-devel@gnu.org>; Mon, 29 Sep 2014 01:25:51 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:date:message-id:subject:from:to:content-type;
-	bh=aKo88X+DNZ/mY+7Vafg9zXQ/y1iaT9TGhdVVpNb2HTM=;
-	b=dwp0liSmvxKdOzy2jp72KJJ89N7hOEmhFTC0t0Msqx0A2zYbc6/zjQqC6rKMMGuSCl
-	9SxkL1o5VcFqaZax297Sa7ncmw5N5+pyQNYDSuWBKDsSPONc3eiXTigbRriA9X2qA/lg
-	x+gs2/pkD/VunNeC01prdv5uazm7FrK+iIoZvL190gWsWR/DqPwYzMBuZo561oI4H9LJ
-	yiEv9nEscMU3MjOOHrhAdchreXIzxhWzmwxpeg3XgeevGtc/JhijtBiZS9RV6bRnRUa5
-	zarU+JRkQgaLgS5m8X3dYRITyuzp+lWYDjMb6RVgwEFpEVu9hrN/UPI+dUfFP0UQPWf/
-	zw/w==
-MIME-Version: 1.0
-X-Received: by 10.180.83.195 with SMTP id s3mr65674392wiy.12.1411979151645;
-	Mon, 29 Sep 2014 01:25:51 -0700 (PDT)
-Received: by 10.194.192.132 with HTTP; Mon, 29 Sep 2014 01:25:51 -0700 (PDT)
-Date: Mon, 29 Sep 2014 10:25:51 +0200
-Message-ID: <CAN9vWD+Trv9D3VAQzBUPo-6XqmQEY5==+y2hZ64BgfXyB4UT0A@mail.gmail.com>
-Subject: get partition by name
-From: Michael Zimmermann <sigmaepsilon92@gmail.com>
+	(envelope-from <cjwatson@ubuntu.com>) id 1XYYkd-0005mD-P1
+	for grub-devel@gnu.org; Mon, 29 Sep 2014 07:04:20 -0400
+Received: from a.painless.aa.net.uk ([2001:8b0:0:30::51bb:1e33]:33575
+	helo=b.a.painless.aa.net.uk) by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <cjwatson@ubuntu.com>) id 1XYYkd-0005lg-J6
+	for grub-devel@gnu.org; Mon, 29 Sep 2014 07:04:19 -0400
+Received: from
+	3.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.4.1.b.e.2.f.f.b.0.b.8.0.1.0.0.2.ip6.arpa
+	([2001:8b0:bff2:eb14::3] helo=riva.pelham.vpn.ucam.org)
+	by a.painless.aa.net.uk with esmtps (TLSv1:AES128-SHA:128)
+	(Exim 4.77) (envelope-from <cjwatson@ubuntu.com>) id 1XYYkN-0000tq-Lc
+	for grub-devel@gnu.org; Mon, 29 Sep 2014 12:04:13 +0100
+Received: from ns1.pelham.vpn.ucam.org ([172.20.153.2] helo=riva.ucam.org)
+	by riva.pelham.vpn.ucam.org with esmtps
+	(TLS1.2:DHE_RSA_AES_128_CBC_SHA1:128) (Exim 4.80)
+	(envelope-from <cjwatson@ubuntu.com>) id 1XYYkM-0002mt-Hx
+	for grub-devel@gnu.org; Mon, 29 Sep 2014 12:04:02 +0100
+Date: Mon, 29 Sep 2014 12:04:01 +0100
+From: Colin Watson <cjwatson@ubuntu.com>
 To: grub-devel@gnu.org
-Content-Type: multipart/alternative; boundary=f46d04428d1cc3a0b0050430035c
+Subject: Re: get partition by name
+Message-ID: <20140929110401.GA10711@riva.ucam.org>
+References: <CAN9vWD+Trv9D3VAQzBUPo-6XqmQEY5==+y2hZ64BgfXyB4UT0A@mail.gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CAN9vWD+Trv9D3VAQzBUPo-6XqmQEY5==+y2hZ64BgfXyB4UT0A@mail.gmail.com>
+User-Agent: Mutt/1.5.21 (2010-09-15)
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:400c:c05::231
+X-Received-From: 2001:8b0:0:30::51bb:1e33
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -48,35 +49,21 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 29 Sep 2014 08:25:59 -0000
+X-List-Received-Date: Mon, 29 Sep 2014 11:04:22 -0000
 
---f46d04428d1cc3a0b0050430035c
-Content-Type: text/plain; charset=UTF-8
+On Mon, Sep 29, 2014 at 10:25:51AM +0200, Michael Zimmermann wrote:
+> currently GRUB allows selecting partitions by the partition number only -
+> like (hd0,11).
+> Sometimes - especially for embedded systems it would be useful to be able
+> to select them by the name define in the partition table. like: (hd0,boot)
+> or (hd0,rootfs).
+> 
+> Are they any plans(or existing features which I missed) for this?
 
-Hi,
+Use the "search" command.
 
-currently GRUB allows selecting partitions by the partition number only -
-like (hd0,11).
-Sometimes - especially for embedded systems it would be useful to be able
-to select them by the name define in the partition table. like: (hd0,boot)
-or (hd0,rootfs).
+  https://www.gnu.org/software/grub/manual/grub.html#search
 
-Are they any plans(or existing features which I missed) for this?
-
-Regards
-Michael
-
---f46d04428d1cc3a0b0050430035c
-Content-Type: text/html; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"ltr">Hi,<div><br></div><div>currently GRUB allows selecting par=
-titions by the partition number only - like (hd0,11).</div><div>Sometimes -=
- especially for embedded systems it would be useful to be able to select th=
-em by the name define in the partition table. like: (hd0,boot) or (hd0,root=
-fs).</div><div><br></div><div>Are they any plans(or existing features which=
- I missed) for this?</div><div><br></div><div>Regards</div><div>Michael</di=
-v></div>
-
---f46d04428d1cc3a0b0050430035c--
+-- 
+Colin Watson                                       [cjwatson@ubuntu.com]
 
