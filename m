@@ -1,36 +1,41 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1XYV55-0003Ll-Tw
-	for mharc-grub-devel@gnu.org; Mon, 29 Sep 2014 03:09:11 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:47765)
+	id 1XYWHR-0000xV-Kh
+	for mharc-grub-devel@gnu.org; Mon, 29 Sep 2014 04:26:01 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:33738)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <scdbackup@gmx.net>) id 1XYV4w-0003KO-GD
-	for grub-devel@gnu.org; Mon, 29 Sep 2014 03:09:08 -0400
+	(envelope-from <sigmaepsilon92@gmail.com>) id 1XYWHO-0000tp-SS
+	for grub-devel@gnu.org; Mon, 29 Sep 2014 04:25:59 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <scdbackup@gmx.net>) id 1XYV4q-0006R3-Ng
-	for grub-devel@gnu.org; Mon, 29 Sep 2014 03:09:02 -0400
-Received: from mout.gmx.net ([212.227.15.18]:50690)
+	(envelope-from <sigmaepsilon92@gmail.com>) id 1XYWHO-0007ql-7T
+	for grub-devel@gnu.org; Mon, 29 Sep 2014 04:25:58 -0400
+Received: from mail-wi0-x231.google.com ([2a00:1450:400c:c05::231]:33021)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <scdbackup@gmx.net>) id 1XYV4q-0006Ql-CX
-	for grub-devel@gnu.org; Mon, 29 Sep 2014 03:08:56 -0400
-Received: from scdbackup.webframe.org ([87.167.175.229]) by mail.gmx.com
-	(mrgmx001) with ESMTPSA (Nemesis) id 0MXq3L-1XnBxN1xln-00Wlyd for
-	<grub-devel@gnu.org>; Mon, 29 Sep 2014 09:08:50 +0200
-Date: Mon, 29 Sep 2014 09:07:51 +0200
-From: "Thomas Schmitt" <scdbackup@gmx.net>
+	(envelope-from <sigmaepsilon92@gmail.com>) id 1XYWHO-0007qJ-0m
+	for grub-devel@gnu.org; Mon, 29 Sep 2014 04:25:58 -0400
+Received: by mail-wi0-f177.google.com with SMTP id cc10so401933wib.16
+	for <grub-devel@gnu.org>; Mon, 29 Sep 2014 01:25:51 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=mime-version:date:message-id:subject:from:to:content-type;
+	bh=aKo88X+DNZ/mY+7Vafg9zXQ/y1iaT9TGhdVVpNb2HTM=;
+	b=dwp0liSmvxKdOzy2jp72KJJ89N7hOEmhFTC0t0Msqx0A2zYbc6/zjQqC6rKMMGuSCl
+	9SxkL1o5VcFqaZax297Sa7ncmw5N5+pyQNYDSuWBKDsSPONc3eiXTigbRriA9X2qA/lg
+	x+gs2/pkD/VunNeC01prdv5uazm7FrK+iIoZvL190gWsWR/DqPwYzMBuZo561oI4H9LJ
+	yiEv9nEscMU3MjOOHrhAdchreXIzxhWzmwxpeg3XgeevGtc/JhijtBiZS9RV6bRnRUa5
+	zarU+JRkQgaLgS5m8X3dYRITyuzp+lWYDjMb6RVgwEFpEVu9hrN/UPI+dUfFP0UQPWf/
+	zw/w==
+MIME-Version: 1.0
+X-Received: by 10.180.83.195 with SMTP id s3mr65674392wiy.12.1411979151645;
+	Mon, 29 Sep 2014 01:25:51 -0700 (PDT)
+Received: by 10.194.192.132 with HTTP; Mon, 29 Sep 2014 01:25:51 -0700 (PDT)
+Date: Mon, 29 Sep 2014 10:25:51 +0200
+Message-ID: <CAN9vWD+Trv9D3VAQzBUPo-6XqmQEY5==+y2hZ64BgfXyB4UT0A@mail.gmail.com>
+Subject: get partition by name
+From: Michael Zimmermann <sigmaepsilon92@gmail.com>
 To: grub-devel@gnu.org
-Subject: Re: About the CLI of both grub-mkrescue versions
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-References: <CAA91j0X=x8D-nA83E=qTNh16fGxJFAjbG-EBU=u=eynpxXU5yA@mail.gmail.com>
-In-Reply-To: <CAA91j0X=x8D-nA83E=qTNh16fGxJFAjbG-EBU=u=eynpxXU5yA@mail.gmail.com>
-Message-Id: <26976546057851911994@scdbackup.webframe.org>
-X-Provags-ID: V03:K0:yd+HVrr9dsh0j+BjB+7KmqxFcnzXIP0hX7713IdcPcnOuF67Vl1
-	cQTGZx7uIvrVPlh/M1k7fkLElyXgYJAnjmSll7LOxcS7G+MCGPbg1rOQyOslrcYeJ2UlISs
-	W6qUkeeyLcgHw2+dzI20PDwV2xFBUL4N+1LAekJuimEkL8CJ3Lmq7a87gJuxqFpBBY7nRIG
-	bHuBrGbQx/W2Y7lj9t/DA==
-X-UI-Out-Filterresults: notjunk:1;
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic]
-X-Received-From: 212.227.15.18
+Content-Type: multipart/alternative; boundary=f46d04428d1cc3a0b0050430035c
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2a00:1450:400c:c05::231
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -43,61 +48,35 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 29 Sep 2014 07:09:08 -0000
+X-List-Received-Date: Mon, 29 Sep 2014 08:25:59 -0000
+
+--f46d04428d1cc3a0b0050430035c
+Content-Type: text/plain; charset=UTF-8
 
 Hi,
 
-me:
-> > grub-mkiso.c
+currently GRUB allows selecting partitions by the partition number only -
+like (hd0,11).
+Sometimes - especially for embedded systems it would be useful to be able
+to select them by the name define in the partition table. like: (hd0,boot)
+or (hd0,rootfs).
 
-Andrei Borzenkov:
-> What's the point of having to maintain two versions instead of one?
+Are they any plans(or existing features which I missed) for this?
 
-Well, as stated:
+Regards
+Michael
 
-> > This would avoid to bother scripting users of grub-mkrescue
-> > or maintainers of things like
-> >   http://www.unix.com/man-page/linux/1/GRUB-MKRESCUE/
+--f46d04428d1cc3a0b0050430035c
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-Besides sabotageing scripts which use old grub-mkrescue,
-the current state of grub-mkrescue.c also makes it hard to
-write scripts which work with both, GRUB 2.00 and 2.02.
+<div dir=3D"ltr">Hi,<div><br></div><div>currently GRUB allows selecting par=
+titions by the partition number only - like (hd0,11).</div><div>Sometimes -=
+ especially for embedded systems it would be useful to be able to select th=
+em by the name define in the partition table. like: (hd0,boot) or (hd0,root=
+fs).</div><div><br></div><div>Are they any plans(or existing features which=
+ I missed) for this?</div><div><br></div><div>Regards</div><div>Michael</di=
+v></div>
 
-The documentation of the current state of grub-mkrescue.c
-would have to be something like:
-
-"Find out what version of grub-mkrescue you are running.
- If it is the new one of GRUB 2.02 or later, then use
- argument "--" between its own arguments and the arguments
- by which you announce your payload files to xorriso.
- If it is the old one, then do not use argument "--" unless you
- want xorriso to end its mkisofs emulation and thus to demand
- native xorriso commands as further input."
-
-With my proposal it would rather be:
-
-"grub-mkrescue is frozen and will not be augmented by new
- features. The new program grub-mkiso takes the same options
- as grub-mkrescue plus some more.
- The main difference between both is that you have to
- separate the grub-mkiso options from the xorriso -as mkisofs
- options by a double dash "--", which will not be forwarded
- to xorriso."
-
-The compatibility mode will not need permanent maintainance.
-It will rather be an alternative way to override the defaults
-of some of the global variables in grub-mkrescue.c. Once the
-legacy parser function is written, it can stay as it is.
-Only if the variable names or meanings change, this has to be
-reflected in the legacy parser function.
-
-The other tasks which i mentioned, have to be addressed anyway,
-because currently the documentation of grub-mkrescue is
-flatly wrong in the program and in the .texi file.
-
-
-Have a nice day :)
-
-Thomas
-
+--f46d04428d1cc3a0b0050430035c--
 
