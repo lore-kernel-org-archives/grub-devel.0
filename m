@@ -1,53 +1,36 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1XYfia-00066G-RD
-	for mharc-grub-devel@gnu.org; Mon, 29 Sep 2014 14:30:40 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:41825)
+	id 1XZEIs-0008WU-RV
+	for mharc-grub-devel@gnu.org; Wed, 01 Oct 2014 03:26:26 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:41795)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1XYfiT-0005rB-2X
-	for grub-devel@gnu.org; Mon, 29 Sep 2014 14:30:38 -0400
+	(envelope-from <scdbackup@gmx.net>) id 1XZEIl-0008VF-T1
+	for grub-devel@gnu.org; Wed, 01 Oct 2014 03:26:25 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1XYfiL-0008Ry-BA
-	for grub-devel@gnu.org; Mon, 29 Sep 2014 14:30:33 -0400
-Received: from mail-la0-x22d.google.com ([2a00:1450:4010:c03::22d]:58075)
+	(envelope-from <scdbackup@gmx.net>) id 1XZEIg-0007cO-IG
+	for grub-devel@gnu.org; Wed, 01 Oct 2014 03:26:19 -0400
+Received: from mout.gmx.net ([212.227.15.15]:53172)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1XYfiL-0008Q1-3I
-	for grub-devel@gnu.org; Mon, 29 Sep 2014 14:30:25 -0400
-Received: by mail-la0-f45.google.com with SMTP id q1so7021555lam.32
-	for <grub-devel@gnu.org>; Mon, 29 Sep 2014 11:30:18 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=date:from:to:cc:subject:message-id:in-reply-to:references
-	:mime-version:content-type:content-transfer-encoding;
-	bh=WcnslJpmFW2kMW7BH3pzj4yFCPKf4lWlIACU8pnf8is=;
-	b=ocKiOKLvaCHWMmcoOgVT7tPHqsTvaJnJRN0dobegySAw6MO4wvkNygiJoP5l4w6UEI
-	TEQ4emplk0cd0ezQs71R0rMoQiv0I+YIYrrNX4Wrlt3EO0sF1tZ3jyVQ3B+LlGFPOwgT
-	LKawZe/WyjOzFA4u9TQnycDQxZe//DkdIVG3dGX4C9FybCUEFa1tdLquXEogDazl3Dm3
-	KuFT0Ug3EmtTmVYy4tuzt6+ZFxo9J2RhklWbiHNL5MYHI5e4eU3eYqIhBu24wXVvUPJ5
-	9ikGC/OxXQC/5qoRnuviT3UvkDa1GMV8ivbfzEO5LXKS0zclO0YTzrFcGmqTtVThn73W
-	FJVA==
-X-Received: by 10.112.44.129 with SMTP id e1mr39397783lbm.78.1412015418835;
-	Mon, 29 Sep 2014 11:30:18 -0700 (PDT)
-Received: from opensuse.site (ppp94-29-94-89.pppoe.spdop.ru. [94.29.94.89])
-	by mx.google.com with ESMTPSA id bc1sm5134413lab.40.2014.09.29.11.30.17
-	for <multiple recipients>
-	(version=SSLv3 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Mon, 29 Sep 2014 11:30:18 -0700 (PDT)
-Date: Mon, 29 Sep 2014 22:30:16 +0400
-From: Andrei Borzenkov <arvidjaar@gmail.com>
-To: pfsmorigo@linux.vnet.ibm.com
-Subject: Re: [PATCH] Add flags for powerpc in order to avoid exceptions
-Message-ID: <20140929223016.1ebb5d7b@opensuse.site>
-In-Reply-To: <20140927090653.062225be@opensuse.site>
-References: <20140926192936.GA30134@beren.chocolate>
-	<20140927090653.062225be@opensuse.site>
-X-Mailer: Claws Mail 3.9.2 (GTK+ 2.24.23; x86_64-suse-linux-gnu)
-Mime-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:4010:c03::22d
-Cc: The development of GNU GRUB <grub-devel@gnu.org>,
-	azanella@linux.vnet.ibm.com
+	(envelope-from <scdbackup@gmx.net>) id 1XZEIg-0007cG-7u
+	for grub-devel@gnu.org; Wed, 01 Oct 2014 03:26:14 -0400
+Received: from scdbackup.webframe.org ([87.167.169.157]) by mail.gmx.com
+	(mrgmx001) with ESMTPSA (Nemesis) id 0M9sa0-1XOBgq0W2i-00B8Cj for
+	<grub-devel@gnu.org>; Wed, 01 Oct 2014 09:26:12 +0200
+Date: Wed, 01 Oct 2014 09:25:12 +0200
+From: "Thomas Schmitt" <scdbackup@gmx.net>
+To: grub-devel@gnu.org
+Subject: Re: About the CLI of both grub-mkrescue versions
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+References: <26976546057851911994@scdbackup.webframe.org>
+In-Reply-To: <26976546057851911994@scdbackup.webframe.org>
+Message-Id: <1495546211684188288@scdbackup.webframe.org>
+X-Provags-ID: V03:K0:YQWsvIGaXrtfJaDYBQU6UhSYNQ5SYyLVQQeKKfcV83b5fjXl3XX
+	e00zOnH+THbrtNxP41gCcgQB+0rvvf3v5S7eqKYI1MdO4DwBFbt4dpPb6CW+ntm08HXeZGx
+	fmKbHXsok19BopC9oauvLwNkvQzttlAAOAy08/X8y7u64s0C2taZ9m+EMsCkcE14/jJZYjb
+	SVSfIJgao4goD1vMQ2//Q==
+X-UI-Out-Filterresults: notjunk:1;
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic]
+X-Received-From: 212.227.15.15
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -60,71 +43,243 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 29 Sep 2014 18:30:38 -0000
+X-List-Received-Date: Wed, 01 Oct 2014 07:26:25 -0000
 
-=D0=92 Sat, 27 Sep 2014 09:06:53 +0400
-Andrei Borzenkov <arvidjaar@gmail.com> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
+Hi,
 
-> =D0=92 Fri, 26 Sep 2014 16:29:40 -0300
-> Paulo Flabiano Smorigo <pfsmorigo@linux.vnet.ibm.com> =D0=BF=D0=B8=D1=88=
-=D0=B5=D1=82:
->=20
-> > * conf/Makefile.common [COND_powerpc_ieee1275] (CFLAGS_PLATFORM): Add
-> > -msoft-float -mno-vsx -mno-altivec.
-> >=20
-> > Also-By: Adhemerval Zanella <azanella@linux.vnet.ibm.com>
-> > ---
-> >  ChangeLog            | 7 +++++++
-> >  conf/Makefile.common | 3 +++
-> >  2 files changed, 10 insertions(+)
-> >=20
-> > diff --git a/ChangeLog b/ChangeLog
-> > index 192e8bc..40eb90c 100644
-> > --- a/ChangeLog
-> > +++ b/ChangeLog
-> > @@ -1,3 +1,10 @@
-> > +2014-09-26  Paulo Flabiano Smorigo  <pfsmorigo@linux.vnet.ibm.com>
-> > +
-> > +	Add flags for powerpc in order to avoid exceptions
-> > +
-> > +	* conf/Makefile.common [COND_powerpc_ieee1275] (CFLAGS_PLATFORM): Add
-> > +	-msoft-float -mno-vsx -mno-altivec.
-> > +
-> >  2014-09-25  Colin Watson  <cjwatson@ubuntu.com>
-> > =20
-> >  	Fix in-tree --platform=3Dnone
-> > diff --git a/conf/Makefile.common b/conf/Makefile.common
-> > index 51fbaf9..57c491a 100644
-> > --- a/conf/Makefile.common
-> > +++ b/conf/Makefile.common
-> > @@ -22,6 +22,9 @@ endif
-> >  if COND_arm64
-> >    CFLAGS_PLATFORM +=3D -mcmodel=3Dlarge
-> >  endif
-> > +if COND_powerpc_ieee1275
-> > +  CFLAGS_PLATFORM +=3D -msoft-float -mno-vsx -mno-altivec
-> > +endif
-> > =20
-> >  #FIXME: discover and check XEN headers
-> >  CPPFLAGS_XEN =3D -I/usr/include
->=20
-> Thank you! I confirm that this patch works and does not break grub on
-> earlier CPU :)
->=20
-> There are still differences in generated code, so we probably need to
-> tune some more flags.
+to substantiate my proposal of renaming young grub-mkrescue.c to
+grub-mkiso.c and to add a built-in emulation of grub-mkrescue(.in),
+here the necessary code which i tested standalone with valgrind.
 
-I looked at compiler options for PowerPC and I think instead of trying
-to catch individual flags which may change with every release we should
-simply force the most common platform by
+The decision which parser to use would be made in main():
 
-+if COND_powerpc_ieee1275
-+  CFLAGS_PLATFORM +=3D -mcpu=3Dpowerpc -mtune=3Dpowerpc
-+endif
+--------------------------------------------------------------
+
+  char *cpt;
+  ...
+  /* Get leaf name of argv[0] */
+  for (cpt = argv[0] + strlen (argv[0]) - 1; cpt >= argv[0]; cpt--)
+    if (*cpt == '/')
+      break;
+  cpt++;
+  if (strcmp (cpt, "grub-mkrescue") == 0)
+    {
+      arg_parser_mkrescue (argc, argv);
+    }
+  else
+    {
+      argp_parse (&argp, argc, argv, 0, 0, 0);
+    }
+
+--------------------------------------------------------------
+
+The help text is derived from grub-mkrescue.in of GRUB 2.00.
+
+--------------------------------------------------------------
+
+static void
+printc (char *line)
+{
+  printf ("%s\n", line);
+}
+
+static void
+print_mkrescue_help (char *prog_name)
+{
+  printf ("%s %s %s\n", _("Usage:"), prog_name, _("[OPTION] SOURCE..."));
+  printc (_("Make GRUB CD-ROM, disk, pendrive and floppy bootable image."));
+  printc (_("-h, --help"));
+  printc (_("        print this message and exit"));
+  printc (_("-v, --version"));
+  printc (_("        print the version information and exit"));
+  printc (_("-o, --output=FILE"));
+  printc (_("        save output in FILE [required]"));
+  printc (_("--rom-directory=DIR"));
+  printc (_("        save ROM images in DIR [optional]"));
+  printc (_("--xorriso=FILE"));
+  printc (_("        use FILE as xorriso [optional]"));
+  printc (_("Not supported any more are:"));
+  printc (_("        --modules , --grub-mkimage , --override-directory"));
+  printc (_("Other arguments get forwarded to xorriso -as mkisofs"));
+  printc (_("emulation."));
+  printc ("");
+  printf ("%s %s\n", prog_name, _("generates a bootable rescue image"));
+  printc (_("with specified source files, source directories, or mkisofs"));
+  printc (_("options listed by the output of `xorriso -as mkisofs -help'"));
+  printc ("");
+  printc (_("Note: Do not use option \"--\" unless you want to submit"));
+  printc (_("      native xorriso commands instead of file paths or"));
+  printc (_("      mkisofs options. See man xorrisofs and man xorriso."));
+  printc ("");
+  printc (_("Report bugs to <bug-grub@gnu.org>."));
+  printc (_("Mail xorriso support requests to <bug-xorriso@gnu.org>."));
+  printc ("");
+  printc (_("This is program grub-mkiso emulating the option"));
+  printc (_("interpretation of legacy program grub-mkrescue."));
+  printc (_("grub-mkiso in its native mode has more advanced options."));
+  printc (_("But that mode demands to separate grub-mkiso options"));
+  printc (_("and xorriso options by a double dash \"--\", which xorriso"));
+  printc (_("will not get to see."));
+}
+
+--------------------------------------------------------------
+
+The parser function implements the promised options and collects
+the xorriso -as mkisofs options into the same char pointer array
+as does the existing parser in the C program.
+In particular it sets the values of these variables:
+
+static char *rom_directory;
+static int xorriso_tail_argc;
+static int xorriso_tail_arg_alloc;
+static char **xorriso_tail_argv;
+static char *output_image;
+static char *xorriso;
+
+--------------------------------------------------------------
+
+static void
+arg_parser_mkrescue (int argc, char *argv[])
+{
+  int i;
+
+  for (i = 1; i < argc; i++)
+    {
+      if (strcmp (argv[i], "-h") == 0 || strcmp (argv[i], "--help") == 0)
+        {
+          print_mkrescue_help (argv[0]);
+          exit (0);
+        }
+      else if (strcmp (argv[i], "-v") == 0
+               || strcmp (argv[i], "--version") == 0)
+        {
+          printf ("%s %s %s\n", argv[0], PACKAGE_NAME, PACKAGE_VERSION);
+          exit (0);
+        }
+      else if (strcmp (argv[i], "--modules") == 0)
+        {
+          grub_util_error (_("Option --modules is not supported any more"));
+        }
+      else if (strncmp (argv[i], "--modules=", 10) == 0)
+        {
+          grub_util_error (_("Option --modules= is not supported any more"));
+        }
+      else if (strcmp (argv[i], "-o") == 0
+               || strcmp (argv[i], "--output") == 0)
+        {
+          if (i == argc - 1)
+            grub_util_error (_("option requires an argument -- `%s'"),
+                             argv[i]);
+          i++;
+          free (output_image);
+          output_image = xstrdup (argv[i]);
+        }
+      else if (strncmp (argv[i], "--output=", 9) == 0)
+        {
+          free (output_image);
+          output_image = xstrdup (argv[i] + 9);
+        }
+      else if (strcmp (argv[i], "--rom-directory") == 0)
+        {
+          if (i == argc - 1)
+            grub_util_error (_("option requires an argument -- `%s'"),
+                             argv[i]);
+          i++;
+          free (rom_directory);
+          rom_directory = xstrdup (argv[i]);
+        }
+      else if (strncmp (argv[i], "--rom-directory=", 16) == 0)
+        {
+          free (rom_directory);
+          rom_directory = xstrdup (argv[i] + 16);
+        }
+      else if (strcmp (argv[i], "--override-directory") == 0)
+        {
+          grub_util_error(
+                   _("Option --override-directory is not supported any more"));
+        }
+      else if (strncmp (argv[i], "--override-directory=", 21) == 0)
+        {
+          grub_util_error(
+                  _("Option --override-directory= is not supported any more"));
+        }
+      else if (strcmp (argv[i], "--xorriso") == 0)
+        {
+          if (i == argc - 1)
+            grub_util_error (_("option requires an argument -- `%s'"),
+                             argv[i]);
+          i++;
+          free (xorriso);
+          xorriso = xstrdup (argv[i]);
+        }
+      else if (strncmp (argv[i], "--xorriso=", 10) == 0)
+        {
+          free (xorriso);
+          xorriso = xstrdup (argv[i] + 10);
+        }
+      else
+        {
+          if (xorriso_tail_arg_alloc <= xorriso_tail_argc)
+            {
+              xorriso_tail_arg_alloc = 2 * (4 + xorriso_tail_argc);
+              xorriso_tail_argv = xrealloc (xorriso_tail_argv,
+                                      sizeof (xorriso_tail_argv[0])
+                                      * xorriso_tail_arg_alloc);
+            }
+          xorriso_tail_argv[xorriso_tail_argc++] = xstrdup (argv[i]);
+        }
+    }
+}
+
+--------------------------------------------------------------
+
+There remains the incompatibility that i could not find
+equivalents of the following grub-mkrescue.in features:
+
+  --modules=MODULES
+          pre-load specified modules MODULES
+  --grub-mkimage=FILE
+          use FILE as grub-mkimage
+  --override-directory
+          "Intentionally undocumented"
+
+--------------------------------------------------------------
+
+The valgrind test was made with a mock-up of grub-mkiso.c
+consisting of some copied util/grub-*.c functions and a main()
+which prints the content of the variables after parsing.
+
+  ln -s grub-mkiso grub-mkrescue
+  valgrind ./grub-mkrescue -o output.iso -J --rom-directory=./ROMDIR -P YET_ANOTHER_OS.ORG --md5 --emul-toc ./my_os_payload --xorriso="$HOME"/xorriso-1.3.8/xorriso/xorriso
+
+yielded:
+
+  output_image=           'output.iso'
+  rom_directory=          './ROMDIR'
+  xorriso=                '/home/thomas/xorriso-1.3.8/xorriso/xorriso'
+  xorriso_tail_arg_alloc= 8
+  xorriso_tail_argc=      6
+  xorriso_tail_argv[ 0]= '-J'
+  xorriso_tail_argv[ 1]= '-P'
+  xorriso_tail_argv[ 2]= 'YET_ANOTHER_OS.ORG'
+  xorriso_tail_argv[ 3]= '--md5'
+  xorriso_tail_argv[ 4]= '--emul-toc'
+  xorriso_tail_argv[ 5]= './my_os_payload'
+  ==9810== 
+  ==9810== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 2 from 1)
+  ...
+  ==9810== LEAK SUMMARY:
+  ==9810==    definitely lost: 0 bytes in 0 blocks.
+  ==9810==      possibly lost: 0 bytes in 0 blocks.
+  ==9810==    still reachable: 185 bytes in 10 blocks.
+  ==9810==         suppressed: 0 bytes in 0 blocks.
+
+The memory leaks are caused by allocated storage of global
+variables.
 
 
-This makes sure result is identical on every platform and provides most
-generic code that is expected to run on every(?) system.
+Have a nice day :)
 
-WDYT?
+Thomas
+
 
