@@ -1,61 +1,42 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Xc0op-0002Dt-4V
-	for mharc-grub-devel@gnu.org; Wed, 08 Oct 2014 19:38:55 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:37786)
+	id 1Xc4fB-0006fD-Q7
+	for mharc-grub-devel@gnu.org; Wed, 08 Oct 2014 23:45:13 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:36936)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <pfsmorigo@linux.vnet.ibm.com>) id 1Xc0of-0002C3-Sr
-	for grub-devel@gnu.org; Wed, 08 Oct 2014 19:38:52 -0400
+	(envelope-from <madeline.dor@gmail.com>) id 1Xc0hf-0001H4-1C
+	for grub-devel@gnu.org; Wed, 08 Oct 2014 19:31:31 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <pfsmorigo@linux.vnet.ibm.com>) id 1Xc0oY-0000n2-V5
-	for grub-devel@gnu.org; Wed, 08 Oct 2014 19:38:45 -0400
-Received: from e24smtp02.br.ibm.com ([32.104.18.86]:54325)
+	(envelope-from <madeline.dor@gmail.com>) id 1Xc0he-00079D-7Q
+	for grub-devel@gnu.org; Wed, 08 Oct 2014 19:31:30 -0400
+Received: from mail-qg0-x229.google.com ([2607:f8b0:400d:c04::229]:58936)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <pfsmorigo@linux.vnet.ibm.com>) id 1Xc0oY-0000mj-Jb
-	for grub-devel@gnu.org; Wed, 08 Oct 2014 19:38:38 -0400
-Received: from /spool/local
-	by e24smtp02.br.ibm.com with IBM ESMTP SMTP Gateway: Authorized Use
-	Only! Violators will be prosecuted
-	for <grub-devel@gnu.org> from <pfsmorigo@linux.vnet.ibm.com>;
-	Wed, 8 Oct 2014 20:38:35 -0300
-Received: from d24dlp02.br.ibm.com (9.18.248.206)
-	by e24smtp02.br.ibm.com (10.172.0.142) with IBM ESMTP SMTP Gateway:
-	Authorized Use Only! Violators will be prosecuted; 
-	Wed, 8 Oct 2014 20:38:34 -0300
-Received: from d24relay03.br.ibm.com (d24relay03.br.ibm.com [9.13.184.25])
-	by d24dlp02.br.ibm.com (Postfix) with ESMTP id 6AADA1DC0051
-	for <grub-devel@gnu.org>; Wed,  8 Oct 2014 19:38:32 -0400 (EDT)
-Received: from d24av01.br.ibm.com (d24av01.br.ibm.com [9.8.31.91])
-	by d24relay03.br.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
-	s98NbVJv58523826
-	for <grub-devel@gnu.org>; Wed, 8 Oct 2014 20:37:32 -0300
-Received: from d24av01.br.ibm.com (localhost [127.0.0.1])
-	by d24av01.br.ibm.com (8.14.4/8.14.4/NCO v10.0 AVout) with ESMTP id
-	s98NcWFS024326
-	for <grub-devel@gnu.org>; Wed, 8 Oct 2014 20:38:32 -0300
-Received: from beren.chocolate ([9.8.13.104])
-	by d24av01.br.ibm.com (8.14.4/8.14.4/NCO v10.0 AVin) with ESMTP id
-	s98NcTQr024235
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256
-	verify=NO); Wed, 8 Oct 2014 20:38:31 -0300
-Date: Wed, 8 Oct 2014 20:38:29 -0300
-From: Paulo Flabiano Smorigo <pfsmorigo@linux.vnet.ibm.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH] Add flags for powerpc in order to avoid exceptions
-Message-ID: <20141008233827.GA7716@beren.chocolate>
-References: <20140926192936.GA30134@beren.chocolate>
-	<20140927090653.062225be@opensuse.site>
-	<20140929223016.1ebb5d7b@opensuse.site>
+	(envelope-from <madeline.dor@gmail.com>) id 1Xc0he-00078p-0c
+	for grub-devel@gnu.org; Wed, 08 Oct 2014 19:31:30 -0400
+Received: by mail-qg0-f41.google.com with SMTP id f51so103476qge.28
+	for <grub-devel@gnu.org>; Wed, 08 Oct 2014 16:31:28 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=mime-version:date:message-id:subject:from:to:content-type;
+	bh=5+zHf7zOBWHa/49UBqsgAvKbOUwXHedgtuT2vgcKJ4g=;
+	b=LbnjUw3I08z6L0C6AhnfftmW4dReqWDQbuXG+kfNyUHLsc285pq1I1zWdndYfJwZlT
+	B6o9ohRPDNx+ZR1PGSXolV7JXT+sbHrZ286mL8p3cdimfrW44ElULyT158sf3PP+3C4P
+	YaHSPq3SAc/FKCTxyNTJ071/j6P92kIz7A9QuId+xmNfWGgT/dUe3BEV7oQeSSoEHFdH
+	eZJgYeAbTIsy1+7z+gwm+ykcT5b6AgHRuMubPt3C2Xq/eCJcVNjaFnZJ6AauQyQaM4MT
+	SOSHQhRCKrougBASPpUPpKuKEkP0IdJ/9plQBSglhEj9fTksmMAzNEqTU6JWd/pDhYRa
+	0vAQ==
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20140929223016.1ebb5d7b@opensuse.site>
-User-Agent: Mutt/1.5.22.1 (2013-10-16)
-X-TM-AS-MML: disable
-X-Content-Scanned: Fidelis XPS MAILER
-x-cbid: 14100823-0005-0000-0000-000000B9295A
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
-X-Received-From: 32.104.18.86
+X-Received: by 10.224.80.10 with SMTP id r10mr18195652qak.24.1412811088168;
+	Wed, 08 Oct 2014 16:31:28 -0700 (PDT)
+Received: by 10.140.93.53 with HTTP; Wed, 8 Oct 2014 16:31:28 -0700 (PDT)
+Date: Wed, 8 Oct 2014 16:31:28 -0700
+Message-ID: <CALZkKAZZgiHPoiS7Sbq_wmPA1R=m52T2HyMjLOSOxOnjDejuPw@mail.gmail.com>
+Subject: How to statically linked a library to GRUB2?
+From: Madeline Dor <madeline.dor@gmail.com>
+To: grub-devel@gnu.org
+Content-Type: multipart/alternative; boundary=001a11c2dba80b8dae0504f1b7b5
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2607:f8b0:400d:c04::229
+X-Mailman-Approved-At: Wed, 08 Oct 2014 23:45:11 -0400
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -68,105 +49,54 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 08 Oct 2014 23:38:53 -0000
+X-List-Received-Date: Wed, 08 Oct 2014 23:31:32 -0000
 
-Mon, Sep 29, 2014 at 10:30:16PM +0400, Andrei Borzenkov wrote:
-> В Sat, 27 Sep 2014 09:06:53 +0400
-> Andrei Borzenkov <arvidjaar@gmail.com> пишет:
-> 
-> > В Fri, 26 Sep 2014 16:29:40 -0300
-> > Paulo Flabiano Smorigo <pfsmorigo@linux.vnet.ibm.com> пишет:
-> > 
-> > > * conf/Makefile.common [COND_powerpc_ieee1275] (CFLAGS_PLATFORM): Add
-> > > -msoft-float -mno-vsx -mno-altivec.
-> > > 
-> > > Also-By: Adhemerval Zanella <azanella@linux.vnet.ibm.com>
-> > > ---
-> > >  ChangeLog            | 7 +++++++
-> > >  conf/Makefile.common | 3 +++
-> > >  2 files changed, 10 insertions(+)
-> > > 
-> > > diff --git a/ChangeLog b/ChangeLog
-> > > index 192e8bc..40eb90c 100644
-> > > --- a/ChangeLog
-> > > +++ b/ChangeLog
-> > > @@ -1,3 +1,10 @@
-> > > +2014-09-26  Paulo Flabiano Smorigo  <pfsmorigo@linux.vnet.ibm.com>
-> > > +
-> > > +	Add flags for powerpc in order to avoid exceptions
-> > > +
-> > > +	* conf/Makefile.common [COND_powerpc_ieee1275] (CFLAGS_PLATFORM): Add
-> > > +	-msoft-float -mno-vsx -mno-altivec.
-> > > +
-> > >  2014-09-25  Colin Watson  <cjwatson@ubuntu.com>
-> > >  
-> > >  	Fix in-tree --platform=none
-> > > diff --git a/conf/Makefile.common b/conf/Makefile.common
-> > > index 51fbaf9..57c491a 100644
-> > > --- a/conf/Makefile.common
-> > > +++ b/conf/Makefile.common
-> > > @@ -22,6 +22,9 @@ endif
-> > >  if COND_arm64
-> > >    CFLAGS_PLATFORM += -mcmodel=large
-> > >  endif
-> > > +if COND_powerpc_ieee1275
-> > > +  CFLAGS_PLATFORM += -msoft-float -mno-vsx -mno-altivec
-> > > +endif
-> > >  
-> > >  #FIXME: discover and check XEN headers
-> > >  CPPFLAGS_XEN = -I/usr/include
-> > 
-> > Thank you! I confirm that this patch works and does not break grub on
-> > earlier CPU :)
-> > 
-> > There are still differences in generated code, so we probably need to
-> > tune some more flags.
-> 
-> I looked at compiler options for PowerPC and I think instead of trying
-> to catch individual flags which may change with every release we should
-> simply force the most common platform by
-> 
-> +if COND_powerpc_ieee1275
-> +  CFLAGS_PLATFORM += -mcpu=powerpc -mtune=powerpc
-> +endif
-> 
-> 
-> This makes sure result is identical on every platform and provides most
-> generic code that is expected to run on every(?) system.
-> 
-> WDYT?
+--001a11c2dba80b8dae0504f1b7b5
+Content-Type: text/plain; charset=UTF-8
 
-Hi Andrei,
+Hi experts,
 
-Sorry to take so long to answer your question.
+I am new to GRUB2 and I have a library (libuser.a) that I would like to
+statically linked to GRUB2.  Is this possible?
 
-After an internal discussion with some toolchain experts we found out
-that your approach is good. It works and it's more generic but we think
-that we should change it a little bit:
+I have looked at grub2/grub-core's Makefile.core.def and I saw:
 
- * skip -mtune, not really necessary
- * add "-msoft-float" to be completly safe.
+module = {
+    name = regexp;
+    common = commands/regexp.c;
+    common = commands/wildcard.c
+    ldadd = libgnulib.a;
+    cflags = '$(CFLAGS_POSIX) $(CFLAGS_GNULIB)';
+    cppflags = '$(CPPFLAGS_POSIX) $(CPPFLAGS_GNULIB)'
+};
 
-Something like:
+What does ldadd do? Where does libgnulib.a live? I tried to search for
+libgnulib.a in the grub directory but I couldn't find it. I also tried to
+search online but couldn't find any info.
 
-+if COND_powerpc_ieee1275
-+  CFLAGS_PLATFORM += -mcpu=powerpc -msoft-float
-+endif
+Thanks.
 
-This approach is similar to what the linux kernel do.
+--001a11c2dba80b8dae0504f1b7b5
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-In addition, they recomend to set FP MSR value to zero as well.
+<div dir=3D"ltr"><div>Hi experts,<br><br></div>I am new to GRUB2 and I have=
+ a library (libuser.a) that I would like to statically linked to GRUB2.=C2=
+=A0 Is this possible?<br><br>I have looked at  grub2/grub-core&#39;s Makefi=
+le.core.def and I saw:<br><pre><code>module =3D {
+    name =3D regexp;
+    common =3D commands/regexp.c;
+    common =3D commands/wildcard.c
+    ldadd =3D libgnulib.a;
+    cflags =3D &#39;$(CFLAGS_POSIX) $(CFLAGS_GNULIB)&#39;;
+    cppflags =3D &#39;$(CPPFLAGS_POSIX) $(CPPFLAGS_GNULIB)&#39;
+};</code></pre><p>What does ldadd do?  Where does libgnulib.a live? I tried=
+ to search=20
+for libgnulib.a in the grub directory but I couldn&#39;t find it.  I also=
+=20
+tried to search online but couldn&#39;t find any info.</p>
 
-Andrei, Vladimir, agree?
+<p>Thanks.<br></p></div>
 
-> 
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
-
--- 
-Paulo Flabiano Smorigo
-IBM Linux Technology Center
-
+--001a11c2dba80b8dae0504f1b7b5--
 
