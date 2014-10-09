@@ -1,42 +1,41 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Xc4fB-0006fD-Q7
-	for mharc-grub-devel@gnu.org; Wed, 08 Oct 2014 23:45:13 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:36936)
+	id 1Xc9H9-0001ZA-J2
+	for mharc-grub-devel@gnu.org; Thu, 09 Oct 2014 04:40:43 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:41143)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <madeline.dor@gmail.com>) id 1Xc0hf-0001H4-1C
-	for grub-devel@gnu.org; Wed, 08 Oct 2014 19:31:31 -0400
+	(envelope-from <alexzoidbergnikitenko@gmail.com>) id 1Xc9H6-0001Ys-Ka
+	for grub-devel@gnu.org; Thu, 09 Oct 2014 04:40:42 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <madeline.dor@gmail.com>) id 1Xc0he-00079D-7Q
-	for grub-devel@gnu.org; Wed, 08 Oct 2014 19:31:30 -0400
-Received: from mail-qg0-x229.google.com ([2607:f8b0:400d:c04::229]:58936)
+	(envelope-from <alexzoidbergnikitenko@gmail.com>) id 1Xc9H4-0003n4-IV
+	for grub-devel@gnu.org; Thu, 09 Oct 2014 04:40:40 -0400
+Received: from mail-wi0-x234.google.com ([2a00:1450:400c:c05::234]:33766)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <madeline.dor@gmail.com>) id 1Xc0he-00078p-0c
-	for grub-devel@gnu.org; Wed, 08 Oct 2014 19:31:30 -0400
-Received: by mail-qg0-f41.google.com with SMTP id f51so103476qge.28
-	for <grub-devel@gnu.org>; Wed, 08 Oct 2014 16:31:28 -0700 (PDT)
+	(envelope-from <alexzoidbergnikitenko@gmail.com>) id 1Xc9H4-0003mz-8G
+	for grub-devel@gnu.org; Thu, 09 Oct 2014 04:40:38 -0400
+Received: by mail-wi0-f180.google.com with SMTP id em10so1079296wid.1
+	for <grub-devel@gnu.org>; Thu, 09 Oct 2014 01:40:36 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=mime-version:date:message-id:subject:from:to:content-type;
-	bh=5+zHf7zOBWHa/49UBqsgAvKbOUwXHedgtuT2vgcKJ4g=;
-	b=LbnjUw3I08z6L0C6AhnfftmW4dReqWDQbuXG+kfNyUHLsc285pq1I1zWdndYfJwZlT
-	B6o9ohRPDNx+ZR1PGSXolV7JXT+sbHrZ286mL8p3cdimfrW44ElULyT158sf3PP+3C4P
-	YaHSPq3SAc/FKCTxyNTJ071/j6P92kIz7A9QuId+xmNfWGgT/dUe3BEV7oQeSSoEHFdH
-	eZJgYeAbTIsy1+7z+gwm+ykcT5b6AgHRuMubPt3C2Xq/eCJcVNjaFnZJ6AauQyQaM4MT
-	SOSHQhRCKrougBASPpUPpKuKEkP0IdJ/9plQBSglhEj9fTksmMAzNEqTU6JWd/pDhYRa
-	0vAQ==
+	bh=s6yP6Z2Oa8QmS5/xp5NjEBq7lb/SKiAdAOMRmZbI0AU=;
+	b=fMQCD5Gg5N8aR5XXwDSOMEEv597+nxJK/k+lZIZoZLpdN9hPjHqw4upNZe9tBjmYh3
+	DRq7HyYjUMKPVEFTGBTsr7GSRUWln+Zc17iB/uiW+QRy4cWe6e1aiq3CkcTWsvhcRmD1
+	OfEqEmI73WHM/6sOXOAHy2oU/B4Jda0K71Q8BkshteT5citzdc5WmkBYKWNu6EDN0Mef
+	kjIiqz6u76CfImS/lQoKutUWPC7n8hFfPHU1w5AzgJFTy9ugcrg23/ZX8hNLifekkAn1
+	YOTo3Cuu1C/KnQVYSyDxuJoSHAw4cvyIW6riACnbTPfCc7DzG+7Z/mg+ol0cjp84dutP
+	4b6Q==
 MIME-Version: 1.0
-X-Received: by 10.224.80.10 with SMTP id r10mr18195652qak.24.1412811088168;
-	Wed, 08 Oct 2014 16:31:28 -0700 (PDT)
-Received: by 10.140.93.53 with HTTP; Wed, 8 Oct 2014 16:31:28 -0700 (PDT)
-Date: Wed, 8 Oct 2014 16:31:28 -0700
-Message-ID: <CALZkKAZZgiHPoiS7Sbq_wmPA1R=m52T2HyMjLOSOxOnjDejuPw@mail.gmail.com>
-Subject: How to statically linked a library to GRUB2?
-From: Madeline Dor <madeline.dor@gmail.com>
+X-Received: by 10.180.210.239 with SMTP id mx15mr39160570wic.29.1412844036866; 
+	Thu, 09 Oct 2014 01:40:36 -0700 (PDT)
+Received: by 10.180.184.228 with HTTP; Thu, 9 Oct 2014 01:40:36 -0700 (PDT)
+Date: Thu, 9 Oct 2014 11:40:36 +0300
+Message-ID: <CAJp2OCM8Dgm_SHsHSeq6iZd2cQ4fBjh13bgkWBZXo4nTCRFNUw@mail.gmail.com>
+Subject: Openwrt x86_64 grub2 fallback feature
+From: Alex Nikitenko <alexzoidbergnikitenko@gmail.com>
 To: grub-devel@gnu.org
-Content-Type: multipart/alternative; boundary=001a11c2dba80b8dae0504f1b7b5
+Content-Type: multipart/alternative; boundary=001a11c32db2f0c7f10504f962c9
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2607:f8b0:400d:c04::229
-X-Mailman-Approved-At: Wed, 08 Oct 2014 23:45:11 -0400
+X-Received-From: 2a00:1450:400c:c05::234
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -49,54 +48,99 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 08 Oct 2014 23:31:32 -0000
+X-List-Received-Date: Thu, 09 Oct 2014 08:40:42 -0000
 
---001a11c2dba80b8dae0504f1b7b5
+--001a11c32db2f0c7f10504f962c9
 Content-Type: text/plain; charset=UTF-8
 
-Hi experts,
+Hello.
 
-I am new to GRUB2 and I have a library (libuser.a) that I would like to
-statically linked to GRUB2.  Is this possible?
+I was trying to bring up GRUB fallback feature on x86_64 based OpenWRT
+build.
+I used this article as a reference.
+http://www.linuxscrew.com/2012/04/24/grub-fallback-boot-good-kernel-if-new-one-crashes/
+It's for Fedora, but I hope, that I can do something similar for openwrt.
 
-I have looked at grub2/grub-core's Makefile.core.def and I saw:
+Here's my config:
 
-module = {
-    name = regexp;
-    common = commands/regexp.c;
-    common = commands/wildcard.c
-    ldadd = libgnulib.a;
-    cflags = '$(CFLAGS_POSIX) $(CFLAGS_GNULIB)';
-    cppflags = '$(CPPFLAGS_POSIX) $(CPPFLAGS_GNULIB)'
-};
+serial --unit=0 --speed=38400 --word=8 --parity=no --stop=1
+terminal_input console serial; terminal_output console serial
 
-What does ldadd do? Where does libgnulib.a live? I tried to search for
-libgnulib.a in the grub directory but I couldn't find it. I also tried to
-search online but couldn't find any info.
 
-Thanks.
+set default="saved"
+set timeout="5"
+set root='(hd0,msdos1)'
+set fallback="0 1"
 
---001a11c2dba80b8dae0504f1b7b5
+menuentry "OpenWrt" {
+        linux /boot/vmlinuz root=/dev/sda2 rootfstype=ext4 rootwait
+console=tty0 console=ttyS0,38400n8 noinitrd
+        savedefault fallback
+}
+
+menuentry "OpenWrt-backup" {
+        linux /boot/vmlinuz-backup root=/dev/sda3 rootfstype=ext4 rootwait
+console=tty0 console=ttyS0,38400n8 noinitrd
+        savedefault fallback
+}
+
+menuentry "OpenWrt (failsafe)" {
+        linux /boot/vmlinuz failsafe=true root=/dev/sda2 rootfstype=ext4
+rootwait console=tty0 console=ttyS0,38400n8 noinitrd
+}
+
+But, when I try to boot  openwrt with this config I get message, that
+command is not recognized.
+
+Booting `OpenWrt'
+error: can't find command `savedefault'.
+Press any key to continue...
+
+I believe, that in order to make fallback feature work, I need loadenv
+module enabled. I enabled it, but it didn't help.
+I also found an information, that I might be getting troubles with
+savedefault because my kernel and rootfs are stored on 4GB USB stick. Is
+this a problem?
+Can I reconfigure a grub somehow in order to have this feature?
+
+Thanks,
+Alex
+
+--001a11c32db2f0c7f10504f962c9
 Content-Type: text/html; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-<div dir=3D"ltr"><div>Hi experts,<br><br></div>I am new to GRUB2 and I have=
- a library (libuser.a) that I would like to statically linked to GRUB2.=C2=
-=A0 Is this possible?<br><br>I have looked at  grub2/grub-core&#39;s Makefi=
-le.core.def and I saw:<br><pre><code>module =3D {
-    name =3D regexp;
-    common =3D commands/regexp.c;
-    common =3D commands/wildcard.c
-    ldadd =3D libgnulib.a;
-    cflags =3D &#39;$(CFLAGS_POSIX) $(CFLAGS_GNULIB)&#39;;
-    cppflags =3D &#39;$(CPPFLAGS_POSIX) $(CPPFLAGS_GNULIB)&#39;
-};</code></pre><p>What does ldadd do?  Where does libgnulib.a live? I tried=
- to search=20
-for libgnulib.a in the grub directory but I couldn&#39;t find it.  I also=
-=20
-tried to search online but couldn&#39;t find any info.</p>
+<div dir=3D"ltr"><div><div><div><div>Hello.<br><br></div>I was trying to br=
+ing up GRUB fallback feature on x86_64 based OpenWRT build.<br></div>I used=
+ this article as a reference. <a href=3D"http://www.linuxscrew.com/2012/04/=
+24/grub-fallback-boot-good-kernel-if-new-one-crashes/" target=3D"_blank">ht=
+tp://www.linuxscrew.com/2012/04/24/grub-fallback-boot-good-kernel-if-new-on=
+e-crashes/</a><br></div>It&#39;s for Fedora, but I hope, that I can do some=
+thing similar for openwrt. <br><br></div>Here&#39;s my config:<br><br><span=
+ style=3D"color:rgb(0,0,255)">serial --unit=3D0 --speed=3D38400 --word=3D8 =
+--parity=3Dno --stop=3D1<br>terminal_input console serial; terminal_output =
+console serial<br><br><br>set default=3D&quot;saved&quot;<br>set timeout=3D=
+&quot;5&quot;<br>set root=3D&#39;(hd0,msdos1)&#39;<br>set fallback=3D&quot;=
+0 1&quot;<br><br>menuentry &quot;OpenWrt&quot; {<br>=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0 linux /boot/vmlinuz root=3D/dev/sda2 rootfstype=3Dext=
+4 rootwait console=3Dtty0 console=3DttyS0,38400n8 noinitrd<br>=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 savedefault fallback<br>}<br><br>menuentry &=
+quot;OpenWrt-backup&quot; {<br>=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 l=
+inux /boot/vmlinuz-backup root=3D/dev/sda3 rootfstype=3Dext4 rootwait conso=
+le=3Dtty0 console=3DttyS0,38400n8 noinitrd<br>=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0 savedefault fallback<br>}<br><br>menuentry &quot;OpenWrt (f=
+ailsafe)&quot; {<br>=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 linux /boot/=
+vmlinuz failsafe=3Dtrue root=3D/dev/sda2 rootfstype=3Dext4 rootwait console=
+=3Dtty0 console=3DttyS0,38400n8 noinitrd<br>}</span><br><br><div>But, when =
+I try to boot=C2=A0 openwrt with this config I get message, that command is=
+ not recognized. <br><br><span style=3D"color:rgb(0,0,255)">Booting `OpenWr=
+t&#39;<br>error: can&#39;t find command `savedefault&#39;.<br>Press any key=
+ to continue...</span><br><br>I believe, that in order to make fallback fea=
+ture work, I need loadenv module enabled. I enabled it, but it didn&#39;t h=
+elp.<br>I also found an information, that I might be getting troubles with =
+savedefault because my kernel and rootfs are stored on 4GB USB stick. Is th=
+is a problem?<br>Can I reconfigure a grub somehow in order to have this fea=
+ture?<br></div><div><br></div><div>Thanks,<br></div>Alex</div>
 
-<p>Thanks.<br></p></div>
-
---001a11c2dba80b8dae0504f1b7b5--
+--001a11c32db2f0c7f10504f962c9--
 
