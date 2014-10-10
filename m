@@ -1,44 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1XcFU0-0005K9-Ph
-	for mharc-grub-devel@gnu.org; Thu, 09 Oct 2014 11:18:24 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:39268)
+	id 1XcdIE-0007C6-CX
+	for mharc-grub-devel@gnu.org; Fri, 10 Oct 2014 12:43:50 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:44676)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <alexzoidbergnikitenko@gmail.com>) id 1XcFTx-0005K2-0g
-	for grub-devel@gnu.org; Thu, 09 Oct 2014 11:18:22 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1XcdI7-0007Al-FP
+	for grub-devel@gnu.org; Fri, 10 Oct 2014 12:43:49 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <alexzoidbergnikitenko@gmail.com>) id 1XcFTq-0000Lg-MV
-	for grub-devel@gnu.org; Thu, 09 Oct 2014 11:18:20 -0400
-Received: from mail-wg0-x232.google.com ([2a00:1450:400c:c00::232]:48867)
+	(envelope-from <arvidjaar@gmail.com>) id 1XcdI1-0004XK-N8
+	for grub-devel@gnu.org; Fri, 10 Oct 2014 12:43:43 -0400
+Received: from mail-la0-x22c.google.com ([2a00:1450:4010:c03::22c]:51789)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <alexzoidbergnikitenko@gmail.com>) id 1XcFTq-0000LY-Ai
-	for grub-devel@gnu.org; Thu, 09 Oct 2014 11:18:14 -0400
-Received: by mail-wg0-f50.google.com with SMTP id a1so1600945wgh.9
-	for <grub-devel@gnu.org>; Thu, 09 Oct 2014 08:18:13 -0700 (PDT)
+	(envelope-from <arvidjaar@gmail.com>) id 1XcdI1-0004X0-Bn
+	for grub-devel@gnu.org; Fri, 10 Oct 2014 12:43:37 -0400
+Received: by mail-la0-f44.google.com with SMTP id hs14so3631461lab.3
+	for <grub-devel@gnu.org>; Fri, 10 Oct 2014 09:43:35 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type; bh=7CcBZVLWaCHAG9IpUPkAVikahG+LZJ/0FUTTErIOkOo=;
-	b=u8d88NH7ybg+sGe63UJE6qx5mytSN9c1YB04fmnLmXaUc98PJOZ35aYkfG42RTk2xV
-	KP/KSAt8AFc3cH+xMkfFHrZJpNgDb8wDMnnZn19cyS/kuiKQhEm0bAarVgjtQAyPathA
-	mQu2FtBW/vDe6cEWocci3Wanutz+Q7SOtqI/2RKSlaSVY9ABB886oTJV1PJ/53FoQYfM
-	HKUY932P8l5g/5Js5tlCRHQ5MT06NZjmp5dU9TDkmwxVjiFxYdmCBazjAcjX+RfNQVEi
-	BKqBbHQrS7pYFHjknA4N0WGN9bE9Yf28LvGcgjX3Ttv6deZlbJBX4SPdvaB7tgsGN7cD
-	lfdA==
-MIME-Version: 1.0
-X-Received: by 10.180.83.134 with SMTP id q6mr42039767wiy.12.1412867893565;
-	Thu, 09 Oct 2014 08:18:13 -0700 (PDT)
-Received: by 10.180.184.228 with HTTP; Thu, 9 Oct 2014 08:18:13 -0700 (PDT)
-In-Reply-To: <CAA91j0UPczeqmH1jKqZuq_KR6N8--VfMPgYauD_j+ryOvLsMgw@mail.gmail.com>
-References: <CAJp2OCM8Dgm_SHsHSeq6iZd2cQ4fBjh13bgkWBZXo4nTCRFNUw@mail.gmail.com>
-	<CAA91j0UPczeqmH1jKqZuq_KR6N8--VfMPgYauD_j+ryOvLsMgw@mail.gmail.com>
-Date: Thu, 9 Oct 2014 18:18:13 +0300
-Message-ID: <CAJp2OCM=EF_JNsNwSi4N88a1eJ4TS7OFhiDPNHjV6KN5Y5vQ6w@mail.gmail.com>
-Subject: Re: Openwrt x86_64 grub2 fallback feature
-From: Alex Nikitenko <alexzoidbergnikitenko@gmail.com>
+	h=date:from:to:cc:subject:message-id:in-reply-to:references
+	:mime-version:content-type:content-transfer-encoding;
+	bh=V/XaoAt0vCACKhTNP27guWmGjQd/JB+ykHxk3sBZrIw=;
+	b=qz1a3pNkR4hzaOlI3mf9p++0tEmBuyhzUYYKaM3zR3VQy8/qDMsC1CEYUyl7V0NpWT
+	2RY/g0Bzcn70qejXiEIcIPT2y6jT3ri4YbLiP/uyvxVvKguomAbr9UnCISLq0AmUWO+o
+	GrBeGXnHuAtU6he1kZHy+cM+fETvxpoQluP5IERrrzSrbg44Aa8q28/NWq+6FW27U3Ps
+	jYkQzhZyAfDuR3sucoxs25YodWZfOfib7iiwTHPrUVUxP22ehhqTDATgTN04umbW7Okl
+	SvDsUSu4hwtVvyTBNNfz4q23ljj18IEi7FAPBoVoF51K+cPFUJMQSoDFMrciY4Kj1wJR
+	3x+Q==
+X-Received: by 10.112.72.38 with SMTP id a6mr5929588lbv.65.1412959415837;
+	Fri, 10 Oct 2014 09:43:35 -0700 (PDT)
+Received: from opensuse.site (ppp94-29-94-89.pppoe.spdop.ru. [94.29.94.89])
+	by mx.google.com with ESMTPSA id 2sm1957614lai.36.2014.10.10.09.43.34
+	for <multiple recipients>
+	(version=SSLv3 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
+	Fri, 10 Oct 2014 09:43:34 -0700 (PDT)
+Date: Fri, 10 Oct 2014 20:43:33 +0400
+From: Andrei Borzenkov <arvidjaar@gmail.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary=f46d04440192e91fc60504fef017
+Subject: Re: [PATCH] Add flags for powerpc in order to avoid exceptions
+Message-ID: <20141010204333.6e9aa851@opensuse.site>
+In-Reply-To: <20141008233827.GA7716@beren.chocolate>
+References: <20140926192936.GA30134@beren.chocolate>
+	<20140927090653.062225be@opensuse.site>
+	<20140929223016.1ebb5d7b@opensuse.site>
+	<20141008233827.GA7716@beren.chocolate>
+X-Mailer: Claws Mail 3.9.2 (GTK+ 2.24.23; x86_64-suse-linux-gnu)
+Mime-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:400c:c00::232
+X-Received-From: 2a00:1450:4010:c03::22c
+Cc: pfsmorigo@linux.vnet.ibm.com
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -51,198 +61,118 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 09 Oct 2014 15:18:23 -0000
+X-List-Received-Date: Fri, 10 Oct 2014 16:43:49 -0000
 
---f46d04440192e91fc60504fef017
-Content-Type: text/plain; charset=UTF-8
+=D0=92 Wed, 8 Oct 2014 20:38:29 -0300
+Paulo Flabiano Smorigo <pfsmorigo@linux.vnet.ibm.com> =D0=BF=D0=B8=D1=88=D0=
+=B5=D1=82:
 
-Hello, Andrei.
+> Mon, Sep 29, 2014 at 10:30:16PM +0400, Andrei Borzenkov wrote:
+> > =D0=92 Sat, 27 Sep 2014 09:06:53 +0400
+> > Andrei Borzenkov <arvidjaar@gmail.com> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
+> >=20
+> > > =D0=92 Fri, 26 Sep 2014 16:29:40 -0300
+> > > Paulo Flabiano Smorigo <pfsmorigo@linux.vnet.ibm.com> =D0=BF=D0=B8=D1=
+=88=D0=B5=D1=82:
+> > >=20
+> > > > * conf/Makefile.common [COND_powerpc_ieee1275] (CFLAGS_PLATFORM): A=
+dd
+> > > > -msoft-float -mno-vsx -mno-altivec.
+> > > >=20
+> > > > Also-By: Adhemerval Zanella <azanella@linux.vnet.ibm.com>
+> > > > ---
+> > > >  ChangeLog            | 7 +++++++
+> > > >  conf/Makefile.common | 3 +++
+> > > >  2 files changed, 10 insertions(+)
+> > > >=20
+> > > > diff --git a/ChangeLog b/ChangeLog
+> > > > index 192e8bc..40eb90c 100644
+> > > > --- a/ChangeLog
+> > > > +++ b/ChangeLog
+> > > > @@ -1,3 +1,10 @@
+> > > > +2014-09-26  Paulo Flabiano Smorigo  <pfsmorigo@linux.vnet.ibm.com>
+> > > > +
+> > > > +	Add flags for powerpc in order to avoid exceptions
+> > > > +
+> > > > +	* conf/Makefile.common [COND_powerpc_ieee1275] (CFLAGS_PLATFORM):=
+ Add
+> > > > +	-msoft-float -mno-vsx -mno-altivec.
+> > > > +
+> > > >  2014-09-25  Colin Watson  <cjwatson@ubuntu.com>
+> > > > =20
+> > > >  	Fix in-tree --platform=3Dnone
+> > > > diff --git a/conf/Makefile.common b/conf/Makefile.common
+> > > > index 51fbaf9..57c491a 100644
+> > > > --- a/conf/Makefile.common
+> > > > +++ b/conf/Makefile.common
+> > > > @@ -22,6 +22,9 @@ endif
+> > > >  if COND_arm64
+> > > >    CFLAGS_PLATFORM +=3D -mcmodel=3Dlarge
+> > > >  endif
+> > > > +if COND_powerpc_ieee1275
+> > > > +  CFLAGS_PLATFORM +=3D -msoft-float -mno-vsx -mno-altivec
+> > > > +endif
+> > > > =20
+> > > >  #FIXME: discover and check XEN headers
+> > > >  CPPFLAGS_XEN =3D -I/usr/include
+> > >=20
+> > > Thank you! I confirm that this patch works and does not break grub on
+> > > earlier CPU :)
+> > >=20
+> > > There are still differences in generated code, so we probably need to
+> > > tune some more flags.
+> >=20
+> > I looked at compiler options for PowerPC and I think instead of trying
+> > to catch individual flags which may change with every release we should
+> > simply force the most common platform by
+> >=20
+> > +if COND_powerpc_ieee1275
+> > +  CFLAGS_PLATFORM +=3D -mcpu=3Dpowerpc -mtune=3Dpowerpc
+> > +endif
+> >=20
+> >=20
+> > This makes sure result is identical on every platform and provides most
+> > generic code that is expected to run on every(?) system.
+> >=20
+> > WDYT?
+>=20
+> Hi Andrei,
+>=20
+> Sorry to take so long to answer your question.
+>=20
+> After an internal discussion with some toolchain experts we found out
+> that your approach is good. It works and it's more generic but we think
+> that we should change it a little bit:
+>=20
+>  * skip -mtune, not really necessary
 
-Thank you for you fast reply. I was able to copy this function to grub.cfg.
-It worked for me with save_env.
+Fine if you say so.
 
-Thanks a lot.
-Alex
+>  * add "-msoft-float" to be completly safe.
+>=20
+
+Is it really necessary? I do not think grub is using floating point
+anywhere.
+
+> Something like:
+>=20
+> +if COND_powerpc_ieee1275
+> +  CFLAGS_PLATFORM +=3D -mcpu=3Dpowerpc -msoft-float
+> +endif
+>=20
+
+Should not we also add -mbig-endian here, and not in configure? This is
+really something we always use, not something we need to detect
+dynamically.
+
+> This approach is similar to what the linux kernel do.
+>=20
+> In addition, they recomend to set FP MSR value to zero as well.
+>=20
+> Andrei, Vladimir, agree?
+>=20
 
 
-
-
-
-2014-10-09 12:02 GMT+03:00 Andrei Borzenkov <arvidjaar@gmail.com>:
-
-> On Thu, Oct 9, 2014 at 12:40 PM, Alex Nikitenko
-> <alexzoidbergnikitenko@gmail.com> wrote:
-> > Hello.
-> >
-> > I was trying to bring up GRUB fallback feature on x86_64 based OpenWRT
-> > build.
-> > I used this article as a reference.
-> >
-> http://www.linuxscrew.com/2012/04/24/grub-fallback-boot-good-kernel-if-new-one-crashes/
-> > It's for Fedora, but I hope, that I can do something similar for openwrt.
-> >
-> > Here's my config:
-> >
-> > serial --unit=0 --speed=38400 --word=8 --parity=no --stop=1
-> > terminal_input console serial; terminal_output console serial
-> >
-> >
-> > set default="saved"
-> > set timeout="5"
-> > set root='(hd0,msdos1)'
-> > set fallback="0 1"
-> >
-> > menuentry "OpenWrt" {
-> >         linux /boot/vmlinuz root=/dev/sda2 rootfstype=ext4 rootwait
-> > console=tty0 console=ttyS0,38400n8 noinitrd
-> >         savedefault fallback
-> > }
-> >
-> > menuentry "OpenWrt-backup" {
-> >         linux /boot/vmlinuz-backup root=/dev/sda3 rootfstype=ext4
-> rootwait
-> > console=tty0 console=ttyS0,38400n8 noinitrd
-> >         savedefault fallback
-> > }
-> >
-> > menuentry "OpenWrt (failsafe)" {
-> >         linux /boot/vmlinuz failsafe=true root=/dev/sda2 rootfstype=ext4
-> > rootwait console=tty0 console=ttyS0,38400n8 noinitrd
-> > }
-> >
-> > But, when I try to boot  openwrt with this config I get message, that
-> > command is not recognized.
-> >
-> > Booting `OpenWrt'
-> > error: can't find command `savedefault'.
->
-> savedefault is function defined in /etc/grub.d/00_header which is used
-> by grub-mkconfig. If you do not use grub-mkconfig, you need to simply
-> use save_env explicitly or copy function in your grub.cfg.
->
-> > Press any key to continue...
-> >
-> > I believe, that in order to make fallback feature work, I need loadenv
-> > module enabled. I enabled it, but it didn't help.
-> > I also found an information, that I might be getting troubles with
-> > savedefault because my kernel and rootfs are stored on 4GB USB stick. Is
-> > this a problem?
-> > Can I reconfigure a grub somehow in order to have this feature?
-> >
-> > Thanks,
-> > Alex
-> >
-> > _______________________________________________
-> > Grub-devel mailing list
-> > Grub-devel@gnu.org
-> > https://lists.gnu.org/mailman/listinfo/grub-devel
-> >
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->
-
---f46d04440192e91fc60504fef017
-Content-Type: text/html; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"ltr"><div><div><div><div>Hello, Andrei.<br><br></div>Thank you =
-for you fast reply. I was able to copy this function to grub.cfg. It worked=
- for me with save_env.<br><br></div><div>Thanks a lot.<br>Alex<br></div><di=
-v><br><br><br></div></div></div><div><br></div></div><div class=3D"gmail_ex=
-tra"><br><div class=3D"gmail_quote">2014-10-09 12:02 GMT+03:00 Andrei Borze=
-nkov <span dir=3D"ltr">&lt;<a href=3D"mailto:arvidjaar@gmail.com" target=3D=
-"_blank">arvidjaar@gmail.com</a>&gt;</span>:<br><blockquote class=3D"gmail_=
-quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1=
-ex"><div class=3D"HOEnZb"><div class=3D"h5">On Thu, Oct 9, 2014 at 12:40 PM=
-, Alex Nikitenko<br>
-&lt;<a href=3D"mailto:alexzoidbergnikitenko@gmail.com">alexzoidbergnikitenk=
-o@gmail.com</a>&gt; wrote:<br>
-&gt; Hello.<br>
-&gt;<br>
-&gt; I was trying to bring up GRUB fallback feature on x86_64 based OpenWRT=
-<br>
-&gt; build.<br>
-&gt; I used this article as a reference.<br>
-&gt; <a href=3D"http://www.linuxscrew.com/2012/04/24/grub-fallback-boot-goo=
-d-kernel-if-new-one-crashes/" target=3D"_blank">http://www.linuxscrew.com/2=
-012/04/24/grub-fallback-boot-good-kernel-if-new-one-crashes/</a><br>
-&gt; It&#39;s for Fedora, but I hope, that I can do something similar for o=
-penwrt.<br>
-&gt;<br>
-&gt; Here&#39;s my config:<br>
-&gt;<br>
-&gt; serial --unit=3D0 --speed=3D38400 --word=3D8 --parity=3Dno --stop=3D1<=
-br>
-&gt; terminal_input console serial; terminal_output console serial<br>
-&gt;<br>
-&gt;<br>
-&gt; set default=3D&quot;saved&quot;<br>
-&gt; set timeout=3D&quot;5&quot;<br>
-&gt; set root=3D&#39;(hd0,msdos1)&#39;<br>
-&gt; set fallback=3D&quot;0 1&quot;<br>
-&gt;<br>
-&gt; menuentry &quot;OpenWrt&quot; {<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0linux /boot/vmlinuz root=3D/dev/sda2 =
-rootfstype=3Dext4 rootwait<br>
-&gt; console=3Dtty0 console=3DttyS0,38400n8 noinitrd<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0savedefault fallback<br>
-&gt; }<br>
-&gt;<br>
-&gt; menuentry &quot;OpenWrt-backup&quot; {<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0linux /boot/vmlinuz-backup root=3D/de=
-v/sda3 rootfstype=3Dext4 rootwait<br>
-&gt; console=3Dtty0 console=3DttyS0,38400n8 noinitrd<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0savedefault fallback<br>
-&gt; }<br>
-&gt;<br>
-&gt; menuentry &quot;OpenWrt (failsafe)&quot; {<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0linux /boot/vmlinuz failsafe=3Dtrue r=
-oot=3D/dev/sda2 rootfstype=3Dext4<br>
-&gt; rootwait console=3Dtty0 console=3DttyS0,38400n8 noinitrd<br>
-&gt; }<br>
-&gt;<br>
-&gt; But, when I try to boot=C2=A0 openwrt with this config I get message, =
-that<br>
-&gt; command is not recognized.<br>
-&gt;<br>
-&gt; Booting `OpenWrt&#39;<br>
-&gt; error: can&#39;t find command `savedefault&#39;.<br>
-<br>
-</div></div>savedefault is function defined in /etc/grub.d/00_header which =
-is used<br>
-by grub-mkconfig. If you do not use grub-mkconfig, you need to simply<br>
-use save_env explicitly or copy function in your grub.cfg.<br>
-<span class=3D""><br>
-&gt; Press any key to continue...<br>
-&gt;<br>
-&gt; I believe, that in order to make fallback feature work, I need loadenv=
-<br>
-&gt; module enabled. I enabled it, but it didn&#39;t help.<br>
-&gt; I also found an information, that I might be getting troubles with<br>
-&gt; savedefault because my kernel and rootfs are stored on 4GB USB stick. =
-Is<br>
-&gt; this a problem?<br>
-&gt; Can I reconfigure a grub somehow in order to have this feature?<br>
-&gt;<br>
-&gt; Thanks,<br>
-&gt; Alex<br>
-&gt;<br>
-</span>&gt; _______________________________________________<br>
-&gt; Grub-devel mailing list<br>
-&gt; <a href=3D"mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br>
-&gt; <a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" target=
-=3D"_blank">https://lists.gnu.org/mailman/listinfo/grub-devel</a><br>
-&gt;<br>
-<br>
-_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br>
-<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" target=3D"_bl=
-ank">https://lists.gnu.org/mailman/listinfo/grub-devel</a><br>
-</blockquote></div><br></div>
-
---f46d04440192e91fc60504fef017--
+Could you resend your patches as discussed and rebased to git master,
+so they are easier to review and comment?
 
