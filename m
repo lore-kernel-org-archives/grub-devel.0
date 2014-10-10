@@ -1,37 +1,43 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1XcgqO-0000K1-BA
-	for mharc-grub-devel@gnu.org; Fri, 10 Oct 2014 16:31:20 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:34143)
+	id 1XchfF-0005OM-KH
+	for mharc-grub-devel@gnu.org; Fri, 10 Oct 2014 17:23:53 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:43754)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <scdbackup@gmx.net>) id 1XcgqF-0000EU-2Q
-	for grub-devel@gnu.org; Fri, 10 Oct 2014 16:31:18 -0400
+	(envelope-from <cjwatson@ubuntu.com>) id 1XchfD-0005OB-8A
+	for grub-devel@gnu.org; Fri, 10 Oct 2014 17:23:52 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <scdbackup@gmx.net>) id 1Xcgq7-0002tz-IE
-	for grub-devel@gnu.org; Fri, 10 Oct 2014 16:31:10 -0400
-Received: from mout.gmx.net ([212.227.15.18]:65527)
+	(envelope-from <cjwatson@ubuntu.com>) id 1XchfC-0002AJ-8P
+	for grub-devel@gnu.org; Fri, 10 Oct 2014 17:23:51 -0400
+Received: from b.painless.aa.net.uk ([2001:8b0:0:30::51bb:1e34]:59548
+	helo=auth.b.painless.aa.net.uk)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <scdbackup@gmx.net>) id 1Xcgq7-0002tT-8u
-	for grub-devel@gnu.org; Fri, 10 Oct 2014 16:31:03 -0400
-Received: from scdbackup.webframe.org ([87.167.171.43]) by mail.gmx.com
-	(mrgmx002) with ESMTPSA (Nemesis) id 0M6jMS-1YQHI12qXM-00wU5x;
-	Fri, 10 Oct 2014 22:31:01 +0200
-Date: Fri, 10 Oct 2014 22:29:58 +0200
-From: "Thomas Schmitt" <scdbackup@gmx.net>
-To: grub-devel@gnu.org
-Subject: Re: About the CLI of both grub-mkrescue versions
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-References: <20141010221904.4a602eff@opensuse.site>
-In-Reply-To: <20141010221904.4a602eff@opensuse.site>
-Message-Id: <29560547187450858316@scdbackup.webframe.org>
-X-Provags-ID: V03:K0:4H9Aj3syrss3+rPLt7TNq0B7nuFkRK6yDJa3PoYR0ynSJvur01J
-	X64iFQlUZipfQzZYwjBj/1j21hNHhFdXjVWTgkodlTpO0mz5EosuvHnMCjvEMx8dD7NaXlw
-	O9poGyuWXYPJiy+49o6BtkwXscW8J6Cim7n1ZLNeln27f60ReezLBiJv/epS4c7MBk7ida4
-	6WUcmi/BMTZF31GggeoUQ==
-X-UI-Out-Filterresults: notjunk:1;
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic]
-X-Received-From: 212.227.15.18
-Cc: arvidjaar@gmail.com
+	(envelope-from <cjwatson@ubuntu.com>) id 1XchfC-00029p-3F
+	for grub-devel@gnu.org; Fri, 10 Oct 2014 17:23:50 -0400
+Received: from
+	3.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.4.1.b.e.2.f.f.b.0.b.8.0.1.0.0.2.ip6.arpa
+	([2001:8b0:bff2:eb14::3] helo=riva.pelham.vpn.ucam.org)
+	by b.painless.aa.net.uk with esmtps (TLSv1:AES128-SHA:128)
+	(Exim 4.72) (envelope-from <cjwatson@ubuntu.com>) id 1Xchf9-0005FR-UH
+	for grub-devel@gnu.org; Fri, 10 Oct 2014 22:23:48 +0100
+Received: from ns1.pelham.vpn.ucam.org ([172.20.153.2] helo=riva.ucam.org)
+	by riva.pelham.vpn.ucam.org with esmtps
+	(TLS1.2:DHE_RSA_AES_128_CBC_SHA1:128) (Exim 4.80)
+	(envelope-from <cjwatson@ubuntu.com>) id 1Xchf9-000680-5g
+	for grub-devel@gnu.org; Fri, 10 Oct 2014 22:23:47 +0100
+Date: Fri, 10 Oct 2014 22:23:46 +0100
+From: Colin Watson <cjwatson@ubuntu.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: How can I submit patch for bug #42944 ?
+Message-ID: <20141010212345.GA23552@riva.ucam.org>
+References: <1695065850.111988.1412959479763.JavaMail.yahoo@jws100192.mail.ne1.yahoo.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <1695065850.111988.1412959479763.JavaMail.yahoo@jws100192.mail.ne1.yahoo.com>
+User-Agent: Mutt/1.5.21 (2010-09-15)
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2001:8b0:0:30::51bb:1e34
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -44,55 +50,15 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 10 Oct 2014 20:31:18 -0000
+X-List-Received-Date: Fri, 10 Oct 2014 21:23:52 -0000
 
-Hi,
+On Fri, Oct 10, 2014 at 04:44:39PM +0000, Rigoberto Corujo wrote:
+> I attached a patch to bug #42944 and would like to know how I would go about getting it committed to the source tree?
+> https://savannah.gnu.org/bugs/?42944
 
-> Well, below is much more simple patch which is reusing argp
-> infrastructure. The only problem - it needs small patch for gnulib
-> otherwise --help does not work. IMHO this is a bug in gnulib. If you
-> convince them to fix it ...
+I'd suggest attaching the patch to a mail here (not encased in a zip
+file).  It's usually easier to get public review that way.
 
-Me ? I cannot even convince you or Vladimir :))
-
-I understand that you propose a single interpretation mode
-which shall be compatible with grub-mkrescue(.in) from
-GRUB 2.00.
-In the first thread about this topic, the wish was issued to
-make the ISO producer behave like other GRUB tools.
-Does any of them use ARGP_NO_ERRS ?
-
-My proposal tries to keep old scripts runnable, while not
-hampering the transition to the common interpretation style.
-It also complains about now unsupported options of grub-mkrescue(.in),
-wheras your poposal forwards them to xorriso. (If i get it right.)
-
-
-> I do not say that I particular like it, but looks better than
-> reimplement parser from scratch.
-
-At least it addresses my concerns about compatibility for
-scripts.
-
-If it gets implemented, then it should catch old options
-  -v
-  --version
-  --modules
-  --modules= 
-  --override-directory
-  --override-directory=
-
-My proposal for -vi and --version was:
-        {
-          printf ("%s %s %s\n", argv[0], PACKAGE_NAME, PACKAGE_VERSION);
-          exit (0);
-        }
-The others just issue an error message and exit, as i do not
-know whether they would make sense in grub-mkrescue.c.
-
-
-Have a nice day :)
-
-Thomas
-
+-- 
+Colin Watson                                       [cjwatson@ubuntu.com]
 
