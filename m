@@ -1,45 +1,56 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Xduth-0001on-VY
-	for mharc-grub-devel@gnu.org; Tue, 14 Oct 2014 01:43:49 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:59678)
+	id 1Xe04A-000635-0H
+	for mharc-grub-devel@gnu.org; Tue, 14 Oct 2014 07:14:58 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:39570)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <bryanhundven@gmail.com>) id 1Xdutf-0001of-Jx
-	for grub-devel@gnu.org; Tue, 14 Oct 2014 01:43:48 -0400
+	(envelope-from <zaphod@berentweb.com>) id 1Xe042-00062u-RI
+	for grub-devel@gnu.org; Tue, 14 Oct 2014 07:14:56 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <bryanhundven@gmail.com>) id 1Xdute-00032J-7n
-	for grub-devel@gnu.org; Tue, 14 Oct 2014 01:43:47 -0400
-Received: from mail-qg0-x230.google.com ([2607:f8b0:400d:c04::230]:35136)
+	(envelope-from <zaphod@berentweb.com>) id 1Xe03w-0005IM-Oe
+	for grub-devel@gnu.org; Tue, 14 Oct 2014 07:14:50 -0400
+Received: from mail-wg0-x22c.google.com ([2a00:1450:400c:c00::22c]:51547)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <bryanhundven@gmail.com>) id 1Xdute-00032B-3d
-	for grub-devel@gnu.org; Tue, 14 Oct 2014 01:43:46 -0400
-Received: by mail-qg0-f48.google.com with SMTP id i50so7942306qgf.35
-	for <grub-devel@gnu.org>; Mon, 13 Oct 2014 22:43:43 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type; bh=8UdimEKkiyeMLuXwgy8dj9zIzZskjX7lN6NbdLfdPxI=;
-	b=XOW7TMKV1PPKChybInaLK3IQvvZUke1vsdhd0o8iPGyiBeNuercoQGJ+C9AqTAVqkf
-	IuBldrlkd5AkHTEXnt3FArBfRz2UYpCi6oWKxfjA0ark75rINJfqWyWUqDoNj0jwIHL7
-	godFFbCtBSVChFQ1JtVw5kguniPQTlaHrD9g4ASmR/GNufB0K36HWSOPMSFybIpTPe1V
-	MqjKCqhyjjln9YCoCHpA3CvvWbbh4rb0yv9vdwZkD0QEyxUk3vgZrem5z1SZVR4S5vVS
-	5zfk4P7BOdNztuX5rFi8XrAYRQWYkwMj6v/wRdHIuikYL5TcJQ164oGiaeAHuFM8T+CV
-	Wkjg==
+	(envelope-from <zaphod@berentweb.com>) id 1Xe03w-0005I0-GS
+	for grub-devel@gnu.org; Tue, 14 Oct 2014 07:14:44 -0400
+Received: by mail-wg0-f44.google.com with SMTP id y10so10642834wgg.27
+	for <grub-devel@gnu.org>; Tue, 14 Oct 2014 04:14:41 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=berentweb.com; s=google;
+	h=date:from:to:subject:message-id:mime-version:content-type
+	:content-transfer-encoding;
+	bh=REYEABqcniCXwYFAuCyUnyrYdFnlJZ7QqK6yi3SI0wU=;
+	b=UdeDm68dT/gZ/TQCfoDNcT1qq15ZRWhsplLhqpfJvTHa4KnaIxKwulLEgSwTVKup1h
+	nPz3X4HhxUKEW/5G/4AhD4DG8l0lLyYigH9EydMBWyNXm594viI+AesYMIZ7PgIWIFaJ
+	uy7UENWdqTPuYdmUxaeJE7OVLEHZAenSN7u2g=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20130820;
+	h=x-gm-message-state:date:from:to:subject:message-id:mime-version
+	:content-type:content-transfer-encoding;
+	bh=REYEABqcniCXwYFAuCyUnyrYdFnlJZ7QqK6yi3SI0wU=;
+	b=VkVq6IfdA/TXF9c7BXROLU4/gmAFroGwqbWkqrFCBDGif88Uuo7YNX51UODvei25me
+	jZML/nyjkZwNQQoKRxbwm6mfBn8naTRFbX1Xq3KZANbWpiGPMSOPSDEZB8/MyDOA/0SK
+	T3EOp+KAvocVryhPrZQ4DSeL21W5r69g/+FUM9vqxQHCcVWrdyxLtgl0T6u1jmNl41D+
+	96kkSVgKJlHWyRDPRCGLbpQW4OAyYJ8jkCXaM6j80te3kGrhE6gytKZL2UfhV8R7sNrL
+	nGVrwYJhUNtomZwyvBkvVQI+UywEszuWt5+jeHdBqVQyOF8Amg50GqoSQ2sOj1H6Q2Mt
+	5oTA==
+X-Gm-Message-State: ALoCoQkZvAewJ5crD/1Y/n1xy6mW4LAUQELtSSdGGyTTZL8igGfDIc8MhXY+kIvf5RJBsEEf7eyV
+X-Received: by 10.180.93.37 with SMTP id cr5mr4860508wib.76.1413285281006;
+	Tue, 14 Oct 2014 04:14:41 -0700 (PDT)
+Received: from rsbsd.rsb ([83.66.218.110]) by mx.google.com with ESMTPSA id
+	bc5sm17871796wjb.14.2014.10.14.04.14.39 for <grub-devel@gnu.org>
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Tue, 14 Oct 2014 04:14:40 -0700 (PDT)
+Date: Tue, 14 Oct 2014 14:14:43 +0300
+From: Beeblebrox <zaphod@berentweb.com>
+To: grub-devel <grub-devel@gnu.org>
+Subject: grub-core compile error on FreeBSD
+Message-ID: <20141014141443.10bac3ac@rsbsd.rsb>
 MIME-Version: 1.0
-X-Received: by 10.224.67.136 with SMTP id r8mr5781609qai.24.1413265423309;
-	Mon, 13 Oct 2014 22:43:43 -0700 (PDT)
-Received: by 10.140.89.146 with HTTP; Mon, 13 Oct 2014 22:43:43 -0700 (PDT)
-In-Reply-To: <CAA91j0VcpHPy5XuBZUkz0dcTT+YTPiCtk12NSiBLeTwzo++shQ@mail.gmail.com>
-References: <543C8E49.9000303@gluglug.org.uk>
-	<CAA91j0VcpHPy5XuBZUkz0dcTT+YTPiCtk12NSiBLeTwzo++shQ@mail.gmail.com>
-Date: Mon, 13 Oct 2014 22:43:43 -0700
-Message-ID: <CAJ+oik08VFYU5wJS7VMkMNovL9rTzB+8hxtq3i1=b+oChEjJPA@mail.gmail.com>
-Subject: Re: build issue with 631a820: missing initialiser
-	[-Werror=missing-field-initializers]
-From: Bryan Hundven <bryanhundven@gmail.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2607:f8b0:400d:c04::230
+X-Received-From: 2a00:1450:400c:c00::22c
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -52,69 +63,53 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 14 Oct 2014 05:43:48 -0000
+X-List-Received-Date: Tue, 14 Oct 2014 11:14:57 -0000
 
-On Mon, Oct 13, 2014 at 10:33 PM, Andrei Borzenkov <arvidjaar@gmail.com> wrote:
-> On Tue, Oct 14, 2014 at 6:45 AM, The Gluglug <info@gluglug.org.uk> wrote:
->> -----BEGIN PGP SIGNED MESSAGE-----
->> Hash: SHA1
->>
->> Here is how I try to build GRUB (to be used as a coreboot payload):
->>
->> git clone git://git.savannah.gnu.org/grub.git
->> cd grub
->> ./autogen.sh
->> ./configure --with-platform=coreboot
->> make
->>
->> Usually this works, but recently I get this error:
->>
->> loader/i386/pc/linux.c: In function 'grub_cmd_initrd':
->> loader/i386/pc/linux.c:391:10: error: missing initialiser
->> [-Werror=missing-field-initializers]
->> loader/i386/pc/linux.c:391:10: error: (near initialisation for
->> 'initrd_ctx.components') [-Werror=missing-field-initializers]
->
-> Hmm ... it builds fine here, with gcc 4.8. What compiler and version?
+Git repo is at latest head. compile fails due to "missing field 'components=
+' initializer":
 
-Also builds fine for me:
-gcc (Debian 4.9.1-16) 4.9.1
-
--Bryan
-
->> cc1: all warnings being treated as errors
->> make[3]: *** [loader/i386/pc/linux16_module-linux.o] Error 1
->> make[3]: Leaving directory `/home/user/libreboot/grub/grub-core'
->> make[2]: *** [all] Error 2
->> make[2]: Leaving directory `/home/user/libreboot/grub/grub-core'
->> make[1]: *** [all-recursive] Error 1
->> make[1]: Leaving directory `/home/user/libreboot/grub'
->> make: *** [all] Error 2
->>
->> I tracked it down to commit 631a82003851ca68bfaf87e12be5c94e14cd2a91.
->> Short of reverting the commit, what is the best way to go about
->> solving this issue?
->>
->>
->> -----BEGIN PGP SIGNATURE-----
->> Version: GnuPG v1.4.11 (GNU/Linux)
->>
->> iQEcBAEBAgAGBQJUPI5IAAoJEP9Ft0z50c+Ug64IAMeQEmnQcj82JEBllTh1rAs7
->> 2YT39SxdzUmQK2LG5Lq6yv7Soh3hgVhObHhokGrs8lEgzV4jVELkPnzIrLFG/Mqk
->> akOXQSUlM8ra7ZNwTW5ThlDETqQjkj98T2yL2sDXClBCm/u9FFzN6eybcM0jUIfd
->> pa8rW53B4snG5DOmcmjvo5VQX1Gr7WPYUGPiSuqfqlqePhsiUkea6jzMmkTwhukW
->> oqeyFmNrZ3VIzobhy/4wKmD104/IzLeyaaMBlWOLl4qc9/HSLJhR5i62BaqC2GAS
->> jEjDfO0uvrE7C24St902lBezCPxyB11lhZEU18uy/KA1BY08C2Ie0qmHPmvaGls=
->> =mk/h
->> -----END PGP SIGNATURE-----
->>
->> _______________________________________________
->> Grub-devel mailing list
->> Grub-devel@gnu.org
->> https://lists.gnu.org/mailman/listinfo/grub-devel
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
+gmake[2]: Entering directory '/asp/git/grub/grub-core'
+gmake  all-am
+gmake[3]: Entering directory '/asp/git/grub/grub-core'
+cc -DHAVE_CONFIG_H -I. -I..  -Wall -W -I../include -I../include  -DGRUB_MAC=
+HINE_PCBIOS=3D1 -DGRUB_MACHINE=3DI386_PC -m32 -nostdinc -isystem /usr/lib/i=
+nclude -DGRUB_FILE=3D\"loader/i386/pc/linux.c\" -I. -I. -I.. -I.. -I../incl=
+ude -I../include -I../grub-core/lib/libgcrypt-grub/src/     -Os -Wall -W -W=
+shadow -Wpointer-arith -Wundef -Wchar-subscripts -Wcomment -Wdeprecated-dec=
+larations -Wdisabled-optimization -Wdiv-by-zero -Wfloat-equal -Wformat-extr=
+a-args -Wformat-security -Wformat-y2k -Wimplicit -Wimplicit-function-declar=
+ation -Wimplicit-int -Wmain -Wmissing-braces -Wmissing-format-attribute -Wm=
+ultichar -Wparentheses -Wreturn-type -Wsequence-point -Wshadow -Wsign-compa=
+re
+-Wswitch -Wtrigraphs -Wunknown-pragmas -Wunused -Wunused-function -Wunused-=
+label -Wunused-parameter -Wunused-value  -Wunused-variable -Wwrite-strings =
+-Wnested-externs -Wstrict-prototypes -g -Wredundant-decls -Wmissing-prototy=
+pes -Wmissing-declarations
+ -Wextra -Wattributes -Wendif-labels -Winit-self -Wint-to-pointer-cast -Win=
+valid-pch -Wmissing-field-initializers -Wnonnull -Woverflow -Wvla -Wpointer=
+-to-int-cast -Wstrict-aliasing -Wvariadic-macros -Wvolatile-register-var -W=
+pointer-sign -Wmissing-include-dirs -Wmissing-prototypes -Wmissing-declarat=
+ions -Wformat=3D2 -march=3Di386 -m32 -freg-struct-return -mno-mmx -mno-sse =
+-mno-sse2 -mno-3dnow -fno-dwarf2-cfi-asm -fno-asynchronous-unwind-tables -f=
+no-stack-protector -Werror     -ffreestanding   -MT loader/i386/pc/linux16_=
+module-linux.o -MD -MP -MF loader/i386/pc/.deps-core/linux16_module-linux.T=
+po -c -o loader/i386/pc/linux16_module-linux.o `test -f 'loader/i386/pc/lin=
+ux.c' || echo './'`loader/i386/pc/linux.c
+loader/i386/pc/linux.c:391:54: error: missing field 'components' initializer
+      [-Werror,-Wmissing-field-initializers]
+  struct grub_linux_initrd_context initrd_ctx =3D { 0, };
+                                                     ^
+1 error generated.
+Makefile:33097: recipe for target 'loader/i386/pc/linux16_module-linux.o' f=
+ailed
+gmake[3]: *** [loader/i386/pc/linux16_module-linux.o] Error 1
+gmake[3]: Leaving directory '/asp/git/grub/grub-core'
+Makefile:22888: recipe for target 'all' failed
+gmake[2]: *** [all] Error 2
+gmake[2]: Leaving directory '/asp/git/grub/grub-core'
+Makefile:11537: recipe for target 'all-recursive' failed
+gmake[1]: *** [all-recursive] Error 1
+gmake[1]: Leaving directory '/asp/git/grub'
+Makefile:3933: recipe for target 'all' failed
+gmake: *** [all] Error 2
 
