@@ -1,52 +1,62 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Xe50W-0006GN-9L
-	for mharc-grub-devel@gnu.org; Tue, 14 Oct 2014 12:31:32 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:49141)
+	id 1Xe6oJ-0001tD-TZ
+	for mharc-grub-devel@gnu.org; Tue, 14 Oct 2014 14:27:03 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:44995)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1Xe50P-0006G8-A4
-	for grub-devel@gnu.org; Tue, 14 Oct 2014 12:31:31 -0400
+	(envelope-from <zaphod@berentweb.com>) id 1Xe6oC-0001sJ-84
+	for grub-devel@gnu.org; Tue, 14 Oct 2014 14:27:02 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1Xe50J-0003VU-Aq
-	for grub-devel@gnu.org; Tue, 14 Oct 2014 12:31:25 -0400
-Received: from mail-la0-x235.google.com ([2a00:1450:4010:c03::235]:52819)
+	(envelope-from <zaphod@berentweb.com>) id 1Xe6o6-00028d-5x
+	for grub-devel@gnu.org; Tue, 14 Oct 2014 14:26:56 -0400
+Received: from mail-wi0-x233.google.com ([2a00:1450:400c:c05::233]:62936)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1Xe50J-0003VK-2f
-	for grub-devel@gnu.org; Tue, 14 Oct 2014 12:31:19 -0400
-Received: by mail-la0-f53.google.com with SMTP id gq15so8742202lab.26
-	for <grub-devel@gnu.org>; Tue, 14 Oct 2014 09:31:18 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	(envelope-from <zaphod@berentweb.com>) id 1Xe6o5-00028M-Vd
+	for grub-devel@gnu.org; Tue, 14 Oct 2014 14:26:50 -0400
+Received: by mail-wi0-f179.google.com with SMTP id d1so11009397wiv.12
+	for <grub-devel@gnu.org>; Tue, 14 Oct 2014 11:26:49 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=berentweb.com; s=google;
 	h=date:from:to:cc:subject:message-id:in-reply-to:references
 	:mime-version:content-type:content-transfer-encoding;
-	bh=hl1eNHo0z+nrkipZ7Fwq7axR9yx0RT/lWZt1rD6USn8=;
-	b=tkgklSuggJOgpPlgmPSfHKachPY7Wsq30EnqC19pLad8r+eRI7M0tLfReh4GDDZT+l
-	m7LVMzaUZIB9Hpg7IjhnaanJyrSTrH4wH7UszcwrC8e8MsC+7CXi3j1VJ+ee+Y2IfMjp
-	KbhPKXSnA9dxFvA8YR1Q0BdYxSjWJfLVviytWPHejPxiBVNEZcC9tUjrxQpuCcrxyz8B
-	m2pnE56ZzmlMOs9zt3IGZj7cVj2cSHMqPv6nYZH65e8/BLRBUYNYh9ON/AGiV1zuHZ13
-	87CqeHv271REAmP4z23d/Ype6iHQkzqFgFqdRIk5rPcPd0xDMD+ydy5+m1eCZudG7jfY
-	5zMg==
-X-Received: by 10.152.30.33 with SMTP id p1mr6415651lah.78.1413304277832;
-	Tue, 14 Oct 2014 09:31:17 -0700 (PDT)
-Received: from opensuse.site (ppp91-76-139-38.pppoe.mtu-net.ru. [91.76.139.38])
-	by mx.google.com with ESMTPSA id c6sm5763218lbd.25.2014.10.14.09.31.15
+	bh=SrnqDJqaZuTyoESyMzMXtNLQzoLsUK3pdCd92wWy5vI=;
+	b=DGEhhDPj2evgF/kv8y3R7od9k7ZlnKmxQInaM8q44vUxw5kr4Yynw9NqS2GYDEqFIS
+	DiBAc2WfdDzTP/WRIWjf6QEnA+lWY2HkySL7cMp1+QZ40TQlacRLHbBgJVrpxDYeGwvx
+	IgSiyGvbcepfBhWubVJPO+MeW1TuZCIP4zZ5o=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20130820;
+	h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
+	:references:mime-version:content-type:content-transfer-encoding;
+	bh=SrnqDJqaZuTyoESyMzMXtNLQzoLsUK3pdCd92wWy5vI=;
+	b=Xe82CiOoFhWXdRPx66UsOASpEfvpMBIEaAOlHvf86tJ8iVMuGOyg9AE9chLDLZQm+G
+	VHxH3vDQPzlhPf/NA3ECKfHACiIgzhNBN7w2qQSm52RKxQOLuxo7/lbHywytzlwAktfZ
+	hT9QTQVtzKcXRGPx9XLHSj2OxvJzTjXUbSpaYbUFBWGOyXeI54LWVXRfdW36XI/payU0
+	RpkrtUeVohI6Xaodfqc/SUVIlrOijH+dj2aIXwFQuseT5IFL7eppbiF8kJYLKYymIYcU
+	bUNBccdHKtV615vVwcW5fTtV77bu2uwDjLYBUhOzCsipi4oGFgAGh2bkmmatkbUf0Qd9
+	TsEg==
+X-Gm-Message-State: ALoCoQkQCSQyLfFjj+EeTXms+8/UzIcMIPvbZYtUsSsfx7SC9WC1fRGZzIsgU4+huAn+UYQweToD
+X-Received: by 10.180.19.40 with SMTP id b8mr7342677wie.5.1413311208940;
+	Tue, 14 Oct 2014 11:26:48 -0700 (PDT)
+Received: from rsbsd.rsb ([83.66.218.110])
+	by mx.google.com with ESMTPSA id k2sm16581620wiz.18.2014.10.14.11.26.46
 	for <multiple recipients>
-	(version=SSLv3 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Tue, 14 Oct 2014 09:31:17 -0700 (PDT)
-Date: Tue, 14 Oct 2014 20:31:13 +0400
-From: Andrei Borzenkov <arvidjaar@gmail.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Tue, 14 Oct 2014 11:26:47 -0700 (PDT)
+Date: Tue, 14 Oct 2014 21:26:50 +0300
+From: Beeblebrox <zaphod@berentweb.com>
+To: Andrei Borzenkov <arvidjaar@gmail.com>
 Subject: Re: grub-core compile error on FreeBSD
-Message-ID: <20141014203113.438fadd3@opensuse.site>
-In-Reply-To: <20141014185959.050db631@rsbsd.rsb>
+Message-ID: <20141014212650.07a4fb7e@rsbsd.rsb>
+In-Reply-To: <20141014203113.438fadd3@opensuse.site>
 References: <20141014141443.10bac3ac@rsbsd.rsb>
 	<20141014185959.050db631@rsbsd.rsb>
-X-Mailer: Claws Mail 3.9.2 (GTK+ 2.24.23; x86_64-suse-linux-gnu)
-Mime-Version: 1.0
+	<20141014203113.438fadd3@opensuse.site>
+MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4010:c03::235
-Cc: zaphod@berentweb.com
+X-Received-From: 2a00:1450:400c:c05::233
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -59,64 +69,13 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 14 Oct 2014 16:31:31 -0000
+X-List-Received-Date: Tue, 14 Oct 2014 18:27:02 -0000
 
-=D0=92 Tue, 14 Oct 2014 18:59:59 +0300
-Beeblebrox <zaphod@berentweb.com> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
+Hi Andrey,
+> Could you test current master, it should fix it.
 
-> > And your compiler and version is ... ?
->=20
-> What I posted previously was from (clang version 3.4.1)
->=20
+Compiles & installs very nicely now.
+Used clang compiler (did not invoke USE_GCC=3Dany)
 
-Could you test current master, it should fix it.
-
-> When I use gcc (gcc version 4.8.3) by invoking "USE_GCC=3Dany", the error=
- is:
->=20
-> gcc -DHAVE_CONFIG_H -I. -I..  -Wall -W -I../include -I../include  -DGRUB_=
-MACHINE_PCBIOS=3D1 -DGRUB_MACHINE=3DI386_PC -m32 -DGRUB_FILE=3D\"net/http.c=
-\" -I. -I. -I.. -I.. -I../include -I../include -I../grub-core/lib/libgcrypt=
--grub/src/     -Os -Wall -W -Wshadow -Wpointer-arith -Wundef -Wchar-subscri=
-pts -Wcomment -Wdeprecated-declarations -Wdisabled-optimization -Wdiv-by-ze=
-ro -Wfloat-equal -Wformat-extra-args -Wformat-security -Wformat-y2k -Wimpli=
-cit -Wimplicit-function-declaration -Wimplicit-int -Wmain -Wmissing-braces =
--Wmissing-format-attribute -Wmultichar -Wparentheses -Wreturn-type -Wsequen=
-ce-point -Wshadow -Wsign-compare -Wswitch -Wtrigraphs -Wunknown-pragmas -Wu=
-nused -Wunused-function -Wunused-label -Wunused-parameter -Wunused-value  -=
-Wunused-variable -Wwrite-strings -Wnested-externs -Wstrict-prototypes -g -W=
-redundant-decls -Wmissing-prototypes -Wmissing-declarations  -Wextra -Wattr=
-ibutes -Wendif-labels -Winit-self -Wint-to-pointer-cast -Winvalid-pch -Wmis=
-sing-field-initializers -Wnonnull -Woverflow -Wvla -Wpointer-to-int-cast
-> -Wstrict-aliasing -Wvariadic-macros -Wvolatile-register-var -Wpointer-sig=
-n -Wmissing-prototypes -Wmissing-declarations -Wformat=3D2 -march=3Di386 -m=
-32 -mrtd -mregparm=3D3 -falign-jumps=3D1 -falign-loops=3D1 -falign-function=
-s=3D1 -freg-struct-return -mno-mmx -mno-sse -mno-sse2 -mno-3dnow -fno-dwarf=
-2-cfi-asm -fno-asynchronous-unwind-tables -Qn -fno-stack-protector -Wtrampo=
-lines -Werror     -ffreestanding   -MT
-> net/http_module-http.o -MD -MP -MF net/.deps-core/http_module-http.Tpo -c=
- -o net/http_module-http.o `test -f 'net/http.c' || echo './'`net/http.c
-> In file included from ../include/grub/misc.h:24:0,
->                  from net/http.c:19:
-> ../include/grub/types.h:22:20: fatal error: config.h: No such file or dir=
-ectory
->  #include <config.h>
->                     ^
-> compilation terminated.
-
-Please test with clean build directory.
-
-> Makefile:30997: recipe for target 'net/http_module-http.o' failed
-> gmake[3]: *** [net/http_module-http.o] Error 1
-> gmake[3]: Leaving directory '/asp/git/grub/grub-core'
-> Makefile:22888: recipe for target 'all' failed
-> gmake[2]: *** [all] Error 2
-> gmake[2]: Leaving directory '/asp/git/grub/grub-core'
-> Makefile:11537: recipe for target 'all-recursive' failed
-> gmake[1]: *** [all-recursive] Error 1
-> gmake[1]: Leaving directory '/asp/git/grub'
-> Makefile:3933: recipe for target 'all' failed
-> gmake: *** [all] Error 2
->=20
-
+Thanks & regards.
 
