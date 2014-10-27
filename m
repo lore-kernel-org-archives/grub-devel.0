@@ -1,51 +1,51 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Xiav4-0000Hq-1s
-	for mharc-grub-devel@gnu.org; Sun, 26 Oct 2014 23:24:34 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:41278)
+	id 1XibZj-0008BF-AU
+	for mharc-grub-devel@gnu.org; Mon, 27 Oct 2014 00:06:35 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:46053)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1Xiauy-0000Fp-7i
-	for grub-devel@gnu.org; Sun, 26 Oct 2014 23:24:32 -0400
+	(envelope-from <lists@colorremedies.com>) id 1XibZb-0008AD-Vd
+	for grub-devel@gnu.org; Mon, 27 Oct 2014 00:06:33 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1Xiaut-00024y-Gh
-	for grub-devel@gnu.org; Sun, 26 Oct 2014 23:24:28 -0400
-Received: from mail-la0-x22d.google.com ([2a00:1450:4010:c03::22d]:53435)
+	(envelope-from <lists@colorremedies.com>) id 1XibZV-0006Dq-UA
+	for grub-devel@gnu.org; Mon, 27 Oct 2014 00:06:27 -0400
+Received: from [50.115.112.57] (port=45428 helo=slmp-550-94.slc.westdc.net)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1Xiaut-00024m-8l
-	for grub-devel@gnu.org; Sun, 26 Oct 2014 23:24:23 -0400
-Received: by mail-la0-f45.google.com with SMTP id gm9so3617712lab.4
-	for <grub-devel@gnu.org>; Sun, 26 Oct 2014 20:24:22 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=date:from:to:cc:subject:message-id:in-reply-to:references
-	:mime-version:content-type:content-transfer-encoding;
-	bh=4fPdcsOFpohuLjQakaqsmYIUcDS7XemH3lMGsj7v27U=;
-	b=JIihPeZ2BFbi/gyUg1hj3pDt9JvZKPOxgSQAWukyPAYgEifOvnUmsIR/vqrt1hkRsu
-	AS+H4UqQT4L+bAFlSDRRKShTCGj0/P13c8Q57nOr3iBAhVmKdnl3iZiLstvLEJDOjxJq
-	Hz3h7zHQ8bSyd0c06175ihB8G3O5Tq7527J+eW/oy2+WTOcVcg/dq+aZ8SUP0Nent12X
-	dG4EH7orwkXB2OqNXuZtZU8HAFocjrtKjT1X091qbyhb7kkDg9rxFjmwCoS/HgXm9/zu
-	3cn3c1hOcsm71uXMDiZSmFNm85+cUmBywPcWIby76qHyD4xQed1VOAyeZ8h2+GkjOJtB
-	yMpg==
-X-Received: by 10.152.216.200 with SMTP id os8mr6425822lac.85.1414380261848;
-	Sun, 26 Oct 2014 20:24:21 -0700 (PDT)
-Received: from opensuse.site (ppp91-76-139-38.pppoe.mtu-net.ru. [91.76.139.38])
-	by mx.google.com with ESMTPSA id ya10sm4486295lbb.6.2014.10.26.20.24.20
-	for <multiple recipients>
-	(version=SSLv3 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Sun, 26 Oct 2014 20:24:21 -0700 (PDT)
-Date: Mon, 27 Oct 2014 06:24:19 +0300
-From: Andrei Borzenkov <arvidjaar@gmail.com>
-To: Chris Murphy <lists@colorremedies.com>
-Subject: Re: building grub2 on a Mac, possible bug
-Message-ID: <20141027062419.26221a73@opensuse.site>
-In-Reply-To: <F68DA301-E98C-48C7-BA53-4FB56B1801B2@colorremedies.com>
-References: <F68DA301-E98C-48C7-BA53-4FB56B1801B2@colorremedies.com>
-X-Mailer: Claws Mail 3.10.1 (GTK+ 2.24.23; x86_64-suse-linux-gnu)
-MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+	(envelope-from <lists@colorremedies.com>) id 1XibZV-0006Dm-OS
+	for grub-devel@gnu.org; Mon, 27 Oct 2014 00:06:21 -0400
+Received: from c-75-70-18-61.hsd1.co.comcast.net ([75.70.18.61]:49274
+	helo=[192.168.1.126])
+	by slmp-550-94.slc.westdc.net with esmtpsa (TLSv1:RC4-SHA:128)
+	(Exim 4.82) (envelope-from <lists@colorremedies.com>)
+	id 1XibZU-000Cx8-DV
+	for grub-devel@gnu.org; Sun, 26 Oct 2014 22:06:20 -0600
+Content-Type: text/plain; charset=us-ascii
+Mime-Version: 1.0 (Mac OS X Mail 6.6 \(1510\))
+Subject: Re: GRUB booting Mac OS X (xnu)
+From: Chris Murphy <lists@colorremedies.com>
+In-Reply-To: <A86CFE4B-B909-4C7F-A85B-A844C5844BC8@colorremedies.com>
+Date: Sun, 26 Oct 2014 22:06:19 -0600
 Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:4010:c03::22d
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
+Message-Id: <316FFE5F-DCA3-49F3-BE9F-82E57514DA55@colorremedies.com>
+References: <23F75FF8-A1AA-4BE0-9CB6-1AC8C7F78CD3@colorremedies.com>
+	<CAKCeAn80Td8z4jCaCYVei9GX0OgChfkKSO3eg6VpRA1-OzCC4w@mail.gmail.com>
+	<B84E13ED-CAA6-42B3-97D1-E3A68A65CCC9@colorremedies.com>
+	<20141026095305.6a6adea9@opensuse.site>
+	<A86CFE4B-B909-4C7F-A85B-A844C5844BC8@colorremedies.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+X-Mailer: Apple Mail (2.1510)
+X-AntiAbuse: This header was added to track abuse,
+	please include it with any abuse report
+X-AntiAbuse: Primary Hostname - slmp-550-94.slc.westdc.net
+X-AntiAbuse: Original Domain - gnu.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - colorremedies.com
+X-Get-Message-Sender-Via: slmp-550-94.slc.westdc.net: authenticated_id:
+	whatever@colorremedies.com
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6.x
+X-Received-From: 50.115.112.57
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -58,55 +58,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 27 Oct 2014 03:24:33 -0000
+X-List-Received-Date: Mon, 27 Oct 2014 04:06:34 -0000
 
-=D0=92 Sun, 26 Oct 2014 21:00:18 -0600
-Chris Murphy <lists@colorremedies.com> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
+OK I've got this working. The problem was user error. Explicitly setting =
+root is necessary, and I've updated the bug.
+https://savannah.gnu.org/bugs/index.php?42954
 
-> This is on a macbookpro9,2, running Fedora 20, and I've git cloned from g=
-it://git.savannah.gnu.org/grub.git and I'm in master branch.
->=20
-> $ ./configure
-> checking build system type... x86_64-unknown-linux-gnu
-> checking host system type... x86_64-unknown-linux-gnu
-> checking target system type=E2=80=A6 x86_64-unknown-linux-gnu
->=20
+So the approach of chainloading Apple's boot.efi is valid. What's needed =
+is to consider Recovery HD (Apple Boot partitiontype GUID) to be the =
+partition searched by os-prober, figure out its UUID so that set root =
+can be done by UUID.
 
-This is normal; I get the same on openSUSE and IIRC it had always been
-the case.
+The Apple Boot [1] is used by OS X 10.7 through 10.10, so it's a good =
+start point to search for OS X since it won't be anywhere else.
 
-> The unknown seems suspicious. And at the end I see "GRUB2 will be compile=
-d with following components:
-> Platform: i386-pc" which is also wrong.=20
->=20
+Going forward, any conventional HFS+ partition [2] isn't going to be OS =
+X, but instead will be any distribution using mactel boot, since putting =
+grubx64.efi on the FAT32 ESP is *not* picked up by Apple's firmware as a =
+legit bootloader. Only if there is an NVRAM entry for it, and =
+bootcurrent has it listed first, can it be used. By putting grubx64.efi =
+on hfsplus, and tricking the firmware into thinking it's an OS X =
+bootloader, we get a prettier user friendly linux boot experience on =
+Macs.
 
-Well ... short of checking for /sys/firmware/efi, how can we know we
-may need efi build?
 
-> If I use --with-platform=3Defi, then at the end I get "GRUB2 will be comp=
-iled with following components:
-> Platform: x86_64-efi" which is correct.
->=20
-> In the configure file I see this:
-> # Guess the platform if not specified.
-> if test "x$with_platform" =3D x; then
->   case "$target_cpu"-"$target_vendor" in
->     i386-apple) platform=3Defi ;;
->     i386-*) platform=3Dpc ;;
->     x86_64-apple) platform=3Defi ;;
->=20
-> I guess $target_vendor isn't getting set to apple and therefore platform =
-doesn't get set to efi.
+[1] partitiontype GUID 426F6F74-0000-11AA-AA11-00306543ECAC
+[2] partitiontype GUID 48465300-0000-11AA-AA11-00306543ECAC
 
-You are running Linux, not OS X here, so $target_vendore cannot be
-apple. It refers to OS vendor, not underlying hardware vendor.
 
->=20
->=20
-> Chris Murphy
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
-
+Chris Murphy=
 
