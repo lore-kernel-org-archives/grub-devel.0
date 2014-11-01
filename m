@@ -1,47 +1,53 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1XkGa3-0004CV-4s
-	for mharc-grub-devel@gnu.org; Fri, 31 Oct 2014 14:05:47 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:60838)
+	id 1XkZhI-00081d-Ty
+	for mharc-grub-devel@gnu.org; Sat, 01 Nov 2014 10:30:33 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:33716)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <mattroisang@gmail.com>) id 1XkGa0-00045x-7L
-	for grub-devel@gnu.org; Fri, 31 Oct 2014 14:05:45 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1XkZhB-00081R-In
+	for grub-devel@gnu.org; Sat, 01 Nov 2014 10:30:31 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <mattroisang@gmail.com>) id 1XkGZz-0005cg-BE
-	for grub-devel@gnu.org; Fri, 31 Oct 2014 14:05:44 -0400
-Received: from mail-oi0-x22b.google.com ([2607:f8b0:4003:c06::22b]:64135)
+	(envelope-from <arvidjaar@gmail.com>) id 1XkZh4-0007mO-U7
+	for grub-devel@gnu.org; Sat, 01 Nov 2014 10:30:25 -0400
+Received: from mail-la0-x22a.google.com ([2a00:1450:4010:c03::22a]:52262)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <mattroisang@gmail.com>) id 1XkGZz-0005cY-7e
-	for grub-devel@gnu.org; Fri, 31 Oct 2014 14:05:43 -0400
-Received: by mail-oi0-f43.google.com with SMTP id e131so6066406oig.30
-	for <grub-devel@gnu.org>; Fri, 31 Oct 2014 11:05:42 -0700 (PDT)
+	(envelope-from <arvidjaar@gmail.com>) id 1XkZh4-0007mK-Iw
+	for grub-devel@gnu.org; Sat, 01 Nov 2014 10:30:18 -0400
+Received: by mail-la0-f42.google.com with SMTP id gq15so7671639lab.1
+	for <grub-devel@gnu.org>; Sat, 01 Nov 2014 07:30:16 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:cc:content-type;
-	bh=uw0cxJ1c440JLmgSNrZpEULaCpgerR5KIPgvGfcJ8zc=;
-	b=LQhY1aPy0ylSHhtGVcFz78nTqN3fddqhDAInqgN/oXYEgUZaa+crR81EWfNuJuyJe5
-	figVRu5WmLWs/OiA1GRw+uVPspwS84k2ZLvwdmPiptEDk9awCEoC3tRWueWawlbFx7fB
-	n1ZeJ/sNQefKLCa/mPrP2Y0QSdJZCxUncPHHy6TXRhUkeglrs19m2h/TMRldt6RKoCGR
-	UKwEhY2Qs5d5EkFbQ4QGUie3en3qqQKnRpMb8BE18Vxba93WjSl6CurbY+5+RqCAfb+Y
-	dRtN38cWq7h1Zkl/kotVCgV6UlknzhL9ZdP8leNlKG6kmZp5L2HvTGONtMEXIEVBI7KB
-	ZpvQ==
+	h=date:from:to:cc:subject:message-id:in-reply-to:references
+	:mime-version:content-type:content-transfer-encoding;
+	bh=Gb6Sk9/3MVOTnu6VMsbbUubo0Kyd9agdPe9NJ7zfhs4=;
+	b=RigqQ8iNYVEWCEkjOYifB8xAGTxaK9ydGTQq3YOtOvccHdkb2oCdeZx+OAnBD38KSK
+	dq7pnjcr5xvRplWh4Q1B+LTXSZ6ILfZKrKkr3ZlXeb+7qH7t9c8VCduZ6YJ8+m79wBtz
+	op6k2SFR4WERVvtgW8eAiq7keLp0pT1PgJIDVSIm4wTla/Wfgpf/MB9Sy8POO4Fy5u8B
+	LacJ9INbWSIbA10C/g6PHE7DXLzWW2ZEZ/kWHoxE689vUDt9mltjvDW8LDhbIDRF5dnW
+	q4piSlQi9/y4FXXzL16AY6tvepixdyFE5QDkijWzSAehymlWQDXKukXmQHGsRBL32vOg
+	1+dg==
+X-Received: by 10.152.88.105 with SMTP id bf9mr34381156lab.30.1414852216768;
+	Sat, 01 Nov 2014 07:30:16 -0700 (PDT)
+Received: from opensuse.site (ppp91-76-139-38.pppoe.mtu-net.ru. [91.76.139.38])
+	by mx.google.com with ESMTPSA id n4sm5680098lah.2.2014.11.01.07.30.14
+	for <multiple recipients>
+	(version=SSLv3 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
+	Sat, 01 Nov 2014 07:30:15 -0700 (PDT)
+Date: Sat, 1 Nov 2014 17:30:13 +0300
+From: Andrei Borzenkov <arvidjaar@gmail.com>
+To: Beeblebrox <zaphod@berentweb.com>
+Subject: Re: Grub kfreebsd with pxe & nfs
+Message-ID: <20141101173013.0b9a3405@opensuse.site>
+In-Reply-To: <20141026211938.4a709655@rsbsd.rsb>
+References: <20141026200300.70fc4099@rsbsd.rsb>
+	<20141026212444.79c1757e@opensuse.site>
+	<20141026211938.4a709655@rsbsd.rsb>
+X-Mailer: Claws Mail 3.10.1 (GTK+ 2.24.23; x86_64-suse-linux-gnu)
 MIME-Version: 1.0
-X-Received: by 10.202.96.10 with SMTP id u10mr20534299oib.28.1414778742072;
-	Fri, 31 Oct 2014 11:05:42 -0700 (PDT)
-Received: by 10.182.171.74 with HTTP; Fri, 31 Oct 2014 11:05:42 -0700 (PDT)
-In-Reply-To: <20141029213053.026b265d@opensuse.site>
-References: <CAA0a8nUr9fVxDR4jK3o-5H5yrtt1UKCmV39iLnB86SDQQAmfSw@mail.gmail.com>
-	<20141029213053.026b265d@opensuse.site>
-Date: Fri, 31 Oct 2014 11:05:42 -0700
-Message-ID: <CAA0a8nV+gagsCPU97OSGgvjzPLq9Ud-J1UWuWoByr8OwWkO1qw@mail.gmail.com>
-Subject: Re: Error when building module with efi's "grub_efi_get_variable"
-	function
-From: Mat Troi <mattroisang@gmail.com>
-To: Andrei Borzenkov <arvidjaar@gmail.com>
-Content-Type: multipart/alternative; boundary=001a113d5cca5b6cb10506bbd87c
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2607:f8b0:4003:c06::22b
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
+X-Received-From: 2a00:1450:4010:c03::22a
+Cc: grub-devel <grub-devel@gnu.org>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -54,129 +60,48 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 31 Oct 2014 18:05:45 -0000
+X-List-Received-Date: Sat, 01 Nov 2014 14:30:31 -0000
 
---001a113d5cca5b6cb10506bbd87c
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+=D0=92 Sun, 26 Oct 2014 21:19:38 +0200
+Beeblebrox <zaphod@berentweb.com> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
 
-Yes.   It works now by adding 'enable=3Defi' to Makefile.core.def and rerun
-autogen.sh
-module =3D {
-  name =3D mymod;
-  common =3D net/mymod.c;
-  enable =3D efi;
-};
+>=20
+> > > * First is, code snippet to get mount_root to use NFS V3 instead of
+> > > V2. grub.cfg code should be as below, but does not work
+>=20
+> > This should be kFreeBSD....=20
+> Still does not work with=20
+> {set kFreeBSD.boot.nfsroot.options=3D"nfsv3"}
+> mount_root this time does not hang, but resulting mounted root is still V2
+>=20
+> * grub.cfg does not accept kFreeBSD for all parameters, and needs mixed s=
+yntax. Example:
+> menuentry 'FreeBSD 11_amd64' {
+>    kfreebsd kernel/kernel
+> # NOT kFreeBSD kernel/kernel
 
-On Wed, Oct 29, 2014 at 11:30 AM, Andrei Borzenkov <arvidjaar@gmail.com>
-wrote:
+kfreebsd is not parameter, it is command. kFreeBSD. is variable name
+prefix.
 
-> =D0=92 Tue, 28 Oct 2014 18:43:52 -0700
-> Mat Troi <mattroisang@gmail.com> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
->
-> > Hi,
-> >
-> > This is my Makefile.core.def:
-> > ...
-> > ...
-> > module =3D {
-> >   name =3D mymod;
-> >   common =3D net/mymod.c;
-> > };
-> > ...
-> > ...
-> >
-> > When I tried to build I get:
-> > mv syminfo.lst.new syminfo.lst
-> > cat syminfo.lst | sort | gawk -f
-> > /build/boot_project/src/grub/grub2/grub-core/genmoddep.awk >
-> > moddep.lst || (rm -f moddep.lst; exit 1)
-> > grub_efi_get_variable in mymod is not defined
-> > make[5]: *** [moddep.lst] Error 1
-> >
-> > mymod.c has "#include <grub/efi/efi.h>" and tries to use
-> > "grub_efi_get_variable" function.  I see that in syminfo.lst
-> > > more syminfo.lst
-> > ...
-> > undefined mymod grub_efi_get_variable
-> > ...
-> >
-> > Can someone shed a light on the error and how to fix?
-> >
->
-> Do you build for EFI platform?
->
-> > Thanks,
-> > Matt
-> >
-> > _______________________________________________
-> > Grub-devel mailing list
-> > Grub-devel@gnu.org
-> > https://lists.gnu.org/mailman/listinfo/grub-devel
->
->
+>    set FreeBSD.acpi_load=3DYES
+>    kfreebsd_loadenv device.hints
+> # NOT kFreeBSD_loadenv device.hints
+>    kfreebsd_module kernel/if_sis.ko
+> # NOT kFreeBSD_module kernel/if_sis.ko
+>=20
+> * I disabled these 3 params:
+>    # set kFreeBSD.vfs.root.mountfrom=3D"nfs:192.168.2.1:/data/amd64"
+>    # set kFreeBSD.vfs.root.mountfrom.options=3D"ro"
+>    # set kFreeBSD.boot.nfsroot.options=3D"nfsv3"
+> And saw that FreeBSD boots normally through grub. This means that the {se=
+t kFreeBSD.*} settings are very likely being ignored as boot settings.
 
---001a113d5cca5b6cb10506bbd87c
-Content-Type: text/html; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+It is possible to verify that those variables are actually passed from
+grub to kernel?  =20
 
-<div dir=3D"ltr"><div>Yes.=C2=A0=C2=A0 It works now by adding &#39;enable=
-=3Defi&#39; to Makefile.core.def and rerun autogen.sh<br>module =3D {<br>
-=C2=A0 name =3D mymod;<br>
-=C2=A0 common =3D net/mymod.c;<br></div>=C2=A0 enable =3D efi;<br><div>
-};<br></div></div><div class=3D"gmail_extra"><br><div class=3D"gmail_quote"=
->On Wed, Oct 29, 2014 at 11:30 AM, Andrei Borzenkov <span dir=3D"ltr">&lt;<=
-a href=3D"mailto:arvidjaar@gmail.com" target=3D"_blank">arvidjaar@gmail.com=
-</a>&gt;</span> wrote:<br><blockquote class=3D"gmail_quote" style=3D"margin=
-:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">=D0=92 Tue, 28 Oct=
- 2014 18:43:52 -0700<br>
-Mat Troi &lt;<a href=3D"mailto:mattroisang@gmail.com">mattroisang@gmail.com=
-</a>&gt; =D0=BF=D0=B8=D1=88=D0=B5=D1=82:<br>
-<div><div class=3D"h5"><br>
-&gt; Hi,<br>
-&gt;<br>
-&gt; This is my Makefile.core.def:<br>
-&gt; ...<br>
-&gt; ...<br>
-&gt; module =3D {<br>
-&gt;=C2=A0 =C2=A0name =3D mymod;<br>
-&gt;=C2=A0 =C2=A0common =3D net/mymod.c;<br>
-&gt; };<br>
-&gt; ...<br>
-&gt; ...<br>
-&gt;<br>
-&gt; When I tried to build I get:<br>
-&gt; mv syminfo.lst.new syminfo.lst<br>
-&gt; cat syminfo.lst | sort | gawk -f<br>
-&gt; /build/boot_project/src/grub/grub2/grub-core/genmoddep.awk &gt;<br>
-&gt; moddep.lst || (rm -f moddep.lst; exit 1)<br>
-&gt; grub_efi_get_variable in mymod is not defined<br>
-&gt; make[5]: *** [moddep.lst] Error 1<br>
-&gt;<br>
-&gt; mymod.c has &quot;#include &lt;grub/efi/efi.h&gt;&quot; and tries to u=
-se<br>
-&gt; &quot;grub_efi_get_variable&quot; function.=C2=A0 I see that in syminf=
-o.lst<br>
-&gt; &gt; more syminfo.lst<br>
-&gt; ...<br>
-&gt; undefined mymod grub_efi_get_variable<br>
-&gt; ...<br>
-&gt;<br>
-&gt; Can someone shed a light on the error and how to fix?<br>
-&gt;<br>
-<br>
-</div></div>Do you build for EFI platform?<br>
-<br>
-&gt; Thanks,<br>
-&gt; Matt<br>
-&gt;<br>
-&gt; _______________________________________________<br>
-&gt; Grub-devel mailing list<br>
-&gt; <a href=3D"mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br>
-&gt; <a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" target=
-=3D"_blank">https://lists.gnu.org/mailman/listinfo/grub-devel</a><br>
-<br>
-</blockquote></div><br></div>
+> The mount_root is successful because FreeBSD executes what is passed
+ from dhcp.
+>=20
+> Regards.
 
---001a113d5cca5b6cb10506bbd87c--
 
