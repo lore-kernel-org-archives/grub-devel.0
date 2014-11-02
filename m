@@ -1,34 +1,35 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Xl3NB-0005d9-Cn
-	for mharc-grub-devel@gnu.org; Sun, 02 Nov 2014 17:11:45 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:45153)
+	id 1Xl3V9-000148-78
+	for mharc-grub-devel@gnu.org; Sun, 02 Nov 2014 17:19:59 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:46304)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <lists@colorremedies.com>) id 1Xl3N4-0005Tu-3O
-	for grub-devel@gnu.org; Sun, 02 Nov 2014 17:11:43 -0500
+	(envelope-from <lists@colorremedies.com>) id 1Xl3V1-0000xx-RL
+	for grub-devel@gnu.org; Sun, 02 Nov 2014 17:19:57 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <lists@colorremedies.com>) id 1Xl3My-0003Mn-Os
-	for grub-devel@gnu.org; Sun, 02 Nov 2014 17:11:38 -0500
-Received: from [50.115.112.57] (port=47492 helo=slmp-550-94.slc.westdc.net)
+	(envelope-from <lists@colorremedies.com>) id 1Xl3Uv-00068A-O5
+	for grub-devel@gnu.org; Sun, 02 Nov 2014 17:19:51 -0500
+Received: from [50.115.112.57] (port=55691 helo=slmp-550-94.slc.westdc.net)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <lists@colorremedies.com>) id 1Xl3My-0003Mf-EH
-	for grub-devel@gnu.org; Sun, 02 Nov 2014 17:11:32 -0500
-Received: from c-75-70-18-61.hsd1.co.comcast.net ([75.70.18.61]:57144
+	(envelope-from <lists@colorremedies.com>) id 1Xl3Uv-00067z-EZ
+	for grub-devel@gnu.org; Sun, 02 Nov 2014 17:19:45 -0500
+Received: from c-75-70-18-61.hsd1.co.comcast.net ([75.70.18.61]:57249
 	helo=[192.168.1.126])
 	by slmp-550-94.slc.westdc.net with esmtpsa (TLSv1:RC4-SHA:128)
 	(Exim 4.82) (envelope-from <lists@colorremedies.com>)
-	id 1Xl3Mw-004Lbv-3u
-	for grub-devel@gnu.org; Sun, 02 Nov 2014 15:11:30 -0700
+	id 1Xl3Uu-004OTY-10
+	for grub-devel@gnu.org; Sun, 02 Nov 2014 15:19:44 -0700
 Content-Type: text/plain; charset=utf-8
 Mime-Version: 1.0 (Mac OS X Mail 6.6 \(1510\))
 Subject: Re: workaround install boot on btrfs with windows partition scheme
 From: Chris Murphy <lists@colorremedies.com>
-In-Reply-To: <20141102082707.68748fa5@opensuse.site>
-Date: Sun, 2 Nov 2014 15:11:29 -0700
+In-Reply-To: <20141102083701.56e93821@opensuse.site>
+Date: Sun, 2 Nov 2014 15:19:43 -0700
 Content-Transfer-Encoding: quoted-printable
-Message-Id: <DD4A730D-68A2-4CD3-A517-413C41223CDC@colorremedies.com>
+Message-Id: <A310868A-0177-4B8D-B6C6-28B6D3360749@colorremedies.com>
 References: <20141030083243.GA7083@linux-dsax.tai.apac.novell.com>
-	<B21EE1B5-F8EC-4344-80B8-97DFD298DC5C@colorremedies.com>
-	<20141102082707.68748fa5@opensuse.site>
+	<CAA91j0UzByopA2oimUwba=bcuOcU47XHq1Leb8+CvbYTvWK5Fg@mail.gmail.com>
+	<128E41CD-F94A-4CAF-A90E-C6F007AFE28A@colorremedies.com>
+	<20141102083701.56e93821@opensuse.site>
 To: The development of GNU GRUB <grub-devel@gnu.org>
 X-Mailer: Apple Mail (2.1510)
 X-AntiAbuse: This header was added to track abuse,
@@ -56,47 +57,77 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 02 Nov 2014 22:11:43 -0000
+X-List-Received-Date: Sun, 02 Nov 2014 22:19:57 -0000
 
 
-On Nov 1, 2014, at 11:27 PM, Andrei Borzenkov <arvidjaar@gmail.com> =
+On Nov 1, 2014, at 11:37 PM, Andrei Borzenkov <arvidjaar@gmail.com> =
 wrote:
 
-> =D0=92 Sat, 1 Nov 2014 14:35:57 -0600
+> =D0=92 Sat, 1 Nov 2014 19:34:56 -0600
 > Chris Murphy <lists@colorremedies.com> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
+>=20
 >>=20
->> Why not have a dedicated partition with MBR type code for core.img, =
-equivalent to BIOSBoot currently used on GPT? freedesktop.org has a =
-proposal to use type code 0xEA for this purpose (in part). The boot.img =
-code in the MBR can arbitrarily jump to any LBA, so 0xEA doesn't need to =
-be a primary partition does it?
+>> On Oct 30, 2014, at 6:42 AM, Andrei Borzenkov <arvidjaar@gmail.com> =
+wrote:
+>>>=20
+>>> I still believe this is more flexible; in particular, /boot/grub on
+>>> btrfs has problems with unwritable grubenv (quite a few people are =
+hit
+>>> by this now, when openSUSE defaults to single btrfs partition) so
+>>> having separate /boot as ext2 makes sense.
+>>=20
+>> Hmm, interesting. What's the nature of this problem with grubenv on =
+btrfs? Is the current grubenv code expecting the file to be contiguous, =
+and due to COW on btrfs it ends up not being contiguous? Does setting =
+xattr +C on grubenv fix the problem?
 >>=20
 >=20
-> It is rarely needed in simple cases; in complicated cases (btrfs or
-> LVM) we already have space dedicated for core.img. It seems more
-> logical to use this space.
+> btrfs code does not execute hooks so block list collection always =
+gives
+> empty block list and file size 0. That's unfortunate, because it also
+> means e.g. progress display is not possible.
+>=20
+> btrfs data is checksummed so overwriting it would involve recomputing
+> checksums and replacing them. It is not possible to do in place =
+because
+> checksums are checksummed themselves ... you get the idea.
+>=20
+> btrfs can be on multiple devices so we cannot even expect grubenv to =
+be
+> located on single disk; and blocklists simply do not support it.
+>=20
+> btrfs can be compressed so you cannot even expect that new data will
+> fit into existing space.
 
-Well actually it isn't rare in simple cases. The most common case on =
-Linux is booting from ext which grub won't embed to either without =
---force. So we have to have core.img embedded somewhere else. UEFI it's =
-a fixed location. BIOS+GPT it's a fixed location. Only on MBR is it in =
-an unreserved location or forcibly embedded - that's really  where the =
-problem is. It seems a lot simpler to constrain the MBR options down to =
-only a reserved partition just like elsewhere where it's now much =
-simpler because it can only properly go in one location.
-
-
-> Also you still need to tell grub-setup to use this special partition =
-at
-> which point why not extend it to support arbitrary location for
-> core.img? It could be made check partition type and not refuse to
-> install on raw partition for special 0xEA type then as a bonus.
-
-I never tell grub-setup to use BIOSboot partition type. It always just =
-finds it automatically.
+All the more reason for it to go in its own partition, rather than in =
+some tiny area, or multiple tiny areas in filesystems. It's taken years =
+to coordinate these things.
 
 
+>=20
+>> Having separate /boot on ext was fine as a short/medium term work =
+around, but /boot on btrfs has use case benefits so it really needs to =
+work eventually.
+>>=20
+>=20
+> So far nobody suggested solution for grubenv on unwritable location.
+> Not to mention implementation =E2=80=A6
 
-Chris Murphy
+Put grubenv on 0xEA/BIOSboot as well. It's GRUB's partition it can put =
+anything it wants there, exactly where it expects to always find it. No =
+coordination with filesystem groups required. I don't see any of the =
+fundamental behaviors about Btrfs you're referring to changing anytime =
+soon because it's simply how the fs works, they aren't bugs. So either =
+GRUB gets its own partition with exclusive domain, or it continues to be =
+hobbled by filesystem dependencies like needing to be forced installed =
+on ext, can't be installed at all to XFS, and barely fits in 64KB on the =
+Btrfs pad.
 
+It's not like there's a shortage of partitions. And for future proofing =
+this, enable GRUB to use more than one such partition. So if there's a =
+1MB 0xEA/BIOSboot and one day more space is needed, just add another =
+one.
+
+
+Chris Murphy=
 
