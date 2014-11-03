@@ -1,51 +1,51 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1XlL3a-0001MC-8T
-	for mharc-grub-devel@gnu.org; Mon, 03 Nov 2014 12:04:42 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:34887)
+	id 1XlMzb-0000NR-5g
+	for mharc-grub-devel@gnu.org; Mon, 03 Nov 2014 14:08:43 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:32820)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1XlL3T-0001JA-7b
-	for grub-devel@gnu.org; Mon, 03 Nov 2014 12:04:40 -0500
+	(envelope-from <lists@colorremedies.com>) id 1XlMzT-0000Km-Pi
+	for grub-devel@gnu.org; Mon, 03 Nov 2014 14:08:41 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1XlL3N-0001tO-Hi
-	for grub-devel@gnu.org; Mon, 03 Nov 2014 12:04:35 -0500
-Received: from mail-lb0-x230.google.com ([2a00:1450:4010:c04::230]:34786)
+	(envelope-from <lists@colorremedies.com>) id 1XlMzN-00076e-FS
+	for grub-devel@gnu.org; Mon, 03 Nov 2014 14:08:35 -0500
+Received: from [50.115.112.57] (port=52013 helo=slmp-550-94.slc.westdc.net)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1XlL3N-0001tA-75
-	for grub-devel@gnu.org; Mon, 03 Nov 2014 12:04:29 -0500
-Received: by mail-lb0-f176.google.com with SMTP id z11so7491931lbi.7
-	for <grub-devel@gnu.org>; Mon, 03 Nov 2014 09:04:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=date:from:to:cc:subject:message-id:in-reply-to:references
-	:mime-version:content-type:content-transfer-encoding;
-	bh=yB4wYB6sOFHElJM48+u4Pm4fSEcyPdVLD+rGXEEVo1o=;
-	b=Kimn5AE/vVeanoNRVvrvOCbgkUnJ7Zy4BHUKas/uNOhtFsWj3kzhF8hiDi58ztQFGN
-	2o65ytis6vxp5MYQwXkQA5BozbDI3C3b8OjIWK9NfcwWYI226p66gRcXMV2LzrsF7A5z
-	JoDxUs+xYACG5znvIY6v7nqXOIv+z83Ong4loEwRePNRgXjEZNYufJvGasUZFPs+0j4M
-	NlOPuyfqeVgBG6uvmE/ozJRmenpjG5DxLbokks+KZyYCXWjwV+9pm4l8yjEAkE9R0hbr
-	r8xEjrT7NNuWKtvuLuZvLesgrxdQozPiT3YMAv9HG/Fs67u7pw0ozOxKzV571iVA1/Nh
-	0/oQ==
-X-Received: by 10.152.43.77 with SMTP id u13mr5189478lal.98.1415034267662;
-	Mon, 03 Nov 2014 09:04:27 -0800 (PST)
-Received: from opensuse.site (ppp91-76-139-38.pppoe.mtu-net.ru. [91.76.139.38])
-	by mx.google.com with ESMTPSA id m3sm107978laa.10.2014.11.03.09.04.26
-	for <multiple recipients>
-	(version=SSLv3 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Mon, 03 Nov 2014 09:04:26 -0800 (PST)
-Date: Mon, 3 Nov 2014 20:04:25 +0300
-From: Andrei Borzenkov <arvidjaar@gmail.com>
-To: Michael Chang <mchang@suse.com>
-Subject: Re: [PATCH] icmp6 fix no respond to neighbor solicit message
-Message-ID: <20141103200425.0a4f5e2f@opensuse.site>
-In-Reply-To: <1415003265-13848-1-git-send-email-mchang@suse.com>
-References: <1415003265-13848-1-git-send-email-mchang@suse.com>
-X-Mailer: Claws Mail 3.10.1 (GTK+ 2.24.23; x86_64-suse-linux-gnu)
-MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+	(envelope-from <lists@colorremedies.com>) id 1XlMzN-00075E-7S
+	for grub-devel@gnu.org; Mon, 03 Nov 2014 14:08:29 -0500
+Received: from c-75-70-18-61.hsd1.co.comcast.net ([75.70.18.61]:55727
+	helo=[192.168.1.126])
+	by slmp-550-94.slc.westdc.net with esmtpsa (TLSv1:RC4-SHA:128)
+	(Exim 4.82) (envelope-from <lists@colorremedies.com>)
+	id 1XlMzH-003X9z-29
+	for grub-devel@gnu.org; Mon, 03 Nov 2014 12:08:24 -0700
+Content-Type: text/plain; charset=utf-8
+Mime-Version: 1.0 (Mac OS X Mail 6.6 \(1510\))
+Subject: Re: workaround install boot on btrfs with windows partition scheme
+From: Chris Murphy <lists@colorremedies.com>
+In-Reply-To: <20141103083158.6cff503b@opensuse.site>
+Date: Mon, 3 Nov 2014 12:08:22 -0700
 Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:4010:c04::230
-Cc: grub-devel@gnu.org
+Message-Id: <3A7210EA-CA53-4078-BDD2-FCC6618B2EAC@colorremedies.com>
+References: <20141030083243.GA7083@linux-dsax.tai.apac.novell.com>
+	<B21EE1B5-F8EC-4344-80B8-97DFD298DC5C@colorremedies.com>
+	<20141102082707.68748fa5@opensuse.site>
+	<DD4A730D-68A2-4CD3-A517-413C41223CDC@colorremedies.com>
+	<20141103083158.6cff503b@opensuse.site>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+X-Mailer: Apple Mail (2.1510)
+X-AntiAbuse: This header was added to track abuse,
+	please include it with any abuse report
+X-AntiAbuse: Primary Hostname - slmp-550-94.slc.westdc.net
+X-AntiAbuse: Original Domain - gnu.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - colorremedies.com
+X-Get-Message-Sender-Via: slmp-550-94.slc.westdc.net: authenticated_id:
+	whatever@colorremedies.com
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6.x
+X-Received-From: 50.115.112.57
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -58,34 +58,85 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 03 Nov 2014 17:04:41 -0000
+X-List-Received-Date: Mon, 03 Nov 2014 19:08:41 -0000
 
-=D0=92 Mon,  3 Nov 2014 16:27:45 +0800
-Michael Chang <mchang@suse.com> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
 
-> The structure size used in grub_netbuff_pull to get the pointer to
-> option header is apparently wrong, which leads to subsequent range check
-> failed and therefore not responding to any neighbor solicit message in my
-> testing.
+On Nov 2, 2014, at 10:31 PM, Andrei Borzenkov <arvidjaar@gmail.com> =
+wrote:
 
-pushed
-
-> ---
->  grub-core/net/icmp6.c |    2 +-
->  1 files changed, 1 insertions(+), 1 deletions(-)
+> =D0=92 Sun, 2 Nov 2014 15:11:29 -0700
+> Chris Murphy <lists@colorremedies.com> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
 >=20
-> diff --git a/grub-core/net/icmp6.c b/grub-core/net/icmp6.c
-> index bbc9020..796d549 100644
-> --- a/grub-core/net/icmp6.c
-> +++ b/grub-core/net/icmp6.c
-> @@ -205,7 +205,7 @@ grub_net_recv_icmp6_packet (struct grub_net_buff *nb,
->  	if (ttl !=3D 0xff)
->  	  break;
->  	nbh =3D (struct neighbour_solicit *) nb->data;
-> -	err =3D grub_netbuff_pull (nb, sizeof (struct router_adv));
-> +	err =3D grub_netbuff_pull (nb, sizeof (*nbh));
->  	if (err)
->  	  {
->  	    grub_netbuff_free (nb);
+>>=20
+>> On Nov 1, 2014, at 11:27 PM, Andrei Borzenkov <arvidjaar@gmail.com> =
+wrote:
+>>=20
+>>> =D0=92 Sat, 1 Nov 2014 14:35:57 -0600
+>>> Chris Murphy <lists@colorremedies.com> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:=
 
+>>>>=20
+>>>> Why not have a dedicated partition with MBR type code for core.img, =
+equivalent to BIOSBoot currently used on GPT? freedesktop.org has a =
+proposal to use type code 0xEA for this purpose (in part). The boot.img =
+code in the MBR can arbitrarily jump to any LBA, so 0xEA doesn't need to =
+be a primary partition does it?
+>>>>=20
+>>>=20
+>>> It is rarely needed in simple cases; in complicated cases (btrfs or
+>>> LVM) we already have space dedicated for core.img. It seems more
+>>> logical to use this space.
+>>=20
+>> Well actually it isn't rare in simple cases. The most common case on =
+Linux is booting from ext which grub won't embed to either without =
+--force.xz_dec_lzma2
+>=20
+> We are discussing installation in MBR here, not in partition.=20
+
+The point is that GRUB has difficulty even in the simple case because it =
+either can't fit in the MBR gap, or something else could just as =
+legitimately use the MBR gap. Right now the fallback depends on a =
+complex matrix depending on the file system being used rather than the =
+primary use case rarely depending on fallback because it's a sure thing =
+and consistent regardless of file system used.
+
+
+
+>=20
+>> So we have to have core.img embedded somewhere else. UEFI it's a =
+fixed
+> location. BIOS+GPT it's a fixed location. Only on MBR is it in an
+> unreserved location or forcibly embedded - that's really  where the
+> problem is. It seems a lot simpler to constrain the MBR options down
+> to only a reserved partition just like elsewhere where it's now much
+> simpler because it can only properly go in one location.
+>>=20
+>>=20
+>>> Also you still need to tell grub-setup to use this special partition =
+at
+>>> which point why not extend it to support arbitrary location for
+>>> core.img? It could be made check partition type and not refuse to
+>>> install on raw partition for special 0xEA type then as a bonus.
+>>=20
+>> I never tell grub-setup to use BIOSboot partition type. It always =
+just finds it automatically.
+>>=20
+>=20
+> I do not really trust anyone respect partition types on MBR to be
+> honest. So I would rather avoid blindly overwriting anything without
+> explicit user's consent.
+
+These two things are orthogonal. Relying on the user to know even basic =
+things about how computers boot, is unreasonable. They don't understand =
+such things, they never will, and expecting them to is simply out of =
+scope.
+
+If you don't trust others to respect partition types, then how do you =
+trust them to respect non-partitioned regions like the MBR gap? The =
+concept works quite well on UEFI and BIOS+GPT, I don't see why it should =
+be any different on MBR, except for the small problem that we don't have =
+as many type codes available. But certainly even that problem is more =
+reliable than nothing at all.
+
+
+Chris Murphy=
 
