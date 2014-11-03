@@ -1,36 +1,37 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1XlMzb-0000NR-5g
-	for mharc-grub-devel@gnu.org; Mon, 03 Nov 2014 14:08:43 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:32820)
+	id 1XlNQd-0000vU-Gr
+	for mharc-grub-devel@gnu.org; Mon, 03 Nov 2014 14:36:39 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:39298)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <lists@colorremedies.com>) id 1XlMzT-0000Km-Pi
-	for grub-devel@gnu.org; Mon, 03 Nov 2014 14:08:41 -0500
+	(envelope-from <lists@colorremedies.com>) id 1XlNQU-0000pw-VC
+	for grub-devel@gnu.org; Mon, 03 Nov 2014 14:36:36 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <lists@colorremedies.com>) id 1XlMzN-00076e-FS
-	for grub-devel@gnu.org; Mon, 03 Nov 2014 14:08:35 -0500
-Received: from [50.115.112.57] (port=52013 helo=slmp-550-94.slc.westdc.net)
+	(envelope-from <lists@colorremedies.com>) id 1XlNQO-00015K-Tp
+	for grub-devel@gnu.org; Mon, 03 Nov 2014 14:36:30 -0500
+Received: from [50.115.112.57] (port=60645 helo=slmp-550-94.slc.westdc.net)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <lists@colorremedies.com>) id 1XlMzN-00075E-7S
-	for grub-devel@gnu.org; Mon, 03 Nov 2014 14:08:29 -0500
-Received: from c-75-70-18-61.hsd1.co.comcast.net ([75.70.18.61]:55727
+	(envelope-from <lists@colorremedies.com>) id 1XlNQO-000154-KO
+	for grub-devel@gnu.org; Mon, 03 Nov 2014 14:36:24 -0500
+Received: from c-75-70-18-61.hsd1.co.comcast.net ([75.70.18.61]:56092
 	helo=[192.168.1.126])
 	by slmp-550-94.slc.westdc.net with esmtpsa (TLSv1:RC4-SHA:128)
 	(Exim 4.82) (envelope-from <lists@colorremedies.com>)
-	id 1XlMzH-003X9z-29
-	for grub-devel@gnu.org; Mon, 03 Nov 2014 12:08:24 -0700
+	id 1XlNQN-003mTP-CM
+	for grub-devel@gnu.org; Mon, 03 Nov 2014 12:36:23 -0700
 Content-Type: text/plain; charset=utf-8
 Mime-Version: 1.0 (Mac OS X Mail 6.6 \(1510\))
 Subject: Re: workaround install boot on btrfs with windows partition scheme
 From: Chris Murphy <lists@colorremedies.com>
-In-Reply-To: <20141103083158.6cff503b@opensuse.site>
-Date: Mon, 3 Nov 2014 12:08:22 -0700
+In-Reply-To: <20141103083637.09a9ec80@opensuse.site>
+Date: Mon, 3 Nov 2014 12:36:24 -0700
 Content-Transfer-Encoding: quoted-printable
-Message-Id: <3A7210EA-CA53-4078-BDD2-FCC6618B2EAC@colorremedies.com>
+Message-Id: <1D5B0DD1-84FC-40CF-AC86-24157DB502BF@colorremedies.com>
 References: <20141030083243.GA7083@linux-dsax.tai.apac.novell.com>
-	<B21EE1B5-F8EC-4344-80B8-97DFD298DC5C@colorremedies.com>
-	<20141102082707.68748fa5@opensuse.site>
-	<DD4A730D-68A2-4CD3-A517-413C41223CDC@colorremedies.com>
-	<20141103083158.6cff503b@opensuse.site>
+	<CAA91j0UzByopA2oimUwba=bcuOcU47XHq1Leb8+CvbYTvWK5Fg@mail.gmail.com>
+	<128E41CD-F94A-4CAF-A90E-C6F007AFE28A@colorremedies.com>
+	<20141102083701.56e93821@opensuse.site>
+	<A310868A-0177-4B8D-B6C6-28B6D3360749@colorremedies.com>
+	<20141103083637.09a9ec80@opensuse.site>
 To: The development of GNU GRUB <grub-devel@gnu.org>
 X-Mailer: Apple Mail (2.1510)
 X-AntiAbuse: This header was added to track abuse,
@@ -58,85 +59,67 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 03 Nov 2014 19:08:41 -0000
+X-List-Received-Date: Mon, 03 Nov 2014 19:36:37 -0000
 
 
-On Nov 2, 2014, at 10:31 PM, Andrei Borzenkov <arvidjaar@gmail.com> =
+On Nov 2, 2014, at 10:36 PM, Andrei Borzenkov <arvidjaar@gmail.com> =
 wrote:
 
-> =D0=92 Sun, 2 Nov 2014 15:11:29 -0700
+> =D0=92 Sun, 2 Nov 2014 15:19:43 -0700
 > Chris Murphy <lists@colorremedies.com> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
 >=20
 >>=20
->> On Nov 1, 2014, at 11:27 PM, Andrei Borzenkov <arvidjaar@gmail.com> =
+>> On Nov 1, 2014, at 11:37 PM, Andrei Borzenkov <arvidjaar@gmail.com> =
 wrote:
->>=20
->>> =D0=92 Sat, 1 Nov 2014 14:35:57 -0600
->>> Chris Murphy <lists@colorremedies.com> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:=
-
->>>>=20
->>>> Why not have a dedicated partition with MBR type code for core.img, =
-equivalent to BIOSBoot currently used on GPT? freedesktop.org has a =
-proposal to use type code 0xEA for this purpose (in part). The boot.img =
-code in the MBR can arbitrarily jump to any LBA, so 0xEA doesn't need to =
-be a primary partition does it?
->>>>=20
 >>>=20
->>> It is rarely needed in simple cases; in complicated cases (btrfs or
->>> LVM) we already have space dedicated for core.img. It seems more
->>> logical to use this space.
+>>> So far nobody suggested solution for grubenv on unwritable location.
+>>> Not to mention implementation =E2=80=A6
 >>=20
->> Well actually it isn't rare in simple cases. The most common case on =
-Linux is booting from ext which grub won't embed to either without =
---force.xz_dec_lzma2
+>> Put grubenv on 0xEA/BIOSboot as well.=20
 >=20
-> We are discussing installation in MBR here, not in partition.=20
+> Please provide scheme how grub can reliably identify which of multiple
+> grub partitions on multiple disks is *the* partition where grubenv is
+> located.=20
 
-The point is that GRUB has difficulty even in the simple case because it =
-either can't fit in the MBR gap, or something else could just as =
-legitimately use the MBR gap. Right now the fallback depends on a =
-complex matrix depending on the file system being used rather than the =
-primary use case rarely depending on fallback because it's a sure thing =
-and consistent regardless of file system used.
-
-
+Why would the policy be any different than it is now? This isn't a new =
+problem, we already have multiple MBR gaps and hence multiple core.img =
+instances. There is no real change other than explicitly defining a =
+suitably sized partition for GRUB's things to go in, rather than =
+depending on an unreliable location, i.e. the MBR gap which often is =
+either too small or could just as likely be used by something else since =
+it's not reserved space for anyone.
 
 >=20
->> So we have to have core.img embedded somewhere else. UEFI it's a =
-fixed
-> location. BIOS+GPT it's a fixed location. Only on MBR is it in an
-> unreserved location or forcibly embedded - that's really  where the
-> problem is. It seems a lot simpler to constrain the MBR options down
-> to only a reserved partition just like elsewhere where it's now much
-> simpler because it can only properly go in one location.
->>=20
->>=20
->>> Also you still need to tell grub-setup to use this special partition =
-at
->>> which point why not extend it to support arbitrary location for
->>> core.img? It could be made check partition type and not refuse to
->>> install on raw partition for special 0xEA type then as a bonus.
->>=20
->> I never tell grub-setup to use BIOSboot partition type. It always =
-just finds it automatically.
->>=20
+> And it still should work when embedding bootloader in partition. Both
+> with and without blocklists.
+
+I'm not asking for any one else's workflow to become broken. I'm saying =
+the primary workflow should be, primary, as in, consistent regardless of =
+the file system used.
+
 >=20
-> I do not really trust anyone respect partition types on MBR to be
-> honest. So I would rather avoid blindly overwriting anything without
-> explicit user's consent.
+>> It's GRUB's partition it can put anything it wants there, exactly =
+where
+> it expects to always find it. No coordination with filesystem groups
+> required. I don't see any of the fundamental behaviors about Btrfs
+> you're referring to changing anytime soon because it's simply how the
+> fs works, they aren't bugs. So either GRUB gets its own partition with
+> exclusive domain, or it continues to be hobbled by filesystem
+> dependencies like needing to be forced installed on ext, can't be
+> installed at all to XFS, and barely fits in 64KB on the Btrfs pad.
+>>=20
+>> It's not like there's a shortage of partitions.
+>=20
+> There is in real life.
 
-These two things are orthogonal. Relying on the user to know even basic =
-things about how computers boot, is unreasonable. They don't understand =
-such things, they never will, and expecting them to is simply out of =
-scope.
-
-If you don't trust others to respect partition types, then how do you =
-trust them to respect non-partitioned regions like the MBR gap? The =
-concept works quite well on UEFI and BIOS+GPT, I don't see why it should =
-be any different on MBR, except for the small problem that we don't have =
-as many type codes available. But certainly even that problem is more =
-reliable than nothing at all.
+Not really. There's a shortage of primary partitions on MBR but *if* =
+GRUB boot.img is permitted on the MBR, which is the default use case, =
+then primary partitions aren't needed for core.img+grubenv+grub.cfg, =
+those can go on an extended partition. And then even if Linux /boot is =
+corrupt, I could still get a working GRUB menu that will permit me to =
+boot e.g. Windows on the same disk. Right now this fails.
 
 
-Chris Murphy=
+Chris Murphy
+
 
