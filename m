@@ -1,49 +1,57 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1XlNrr-0001gG-Cc
-	for mharc-grub-devel@gnu.org; Mon, 03 Nov 2014 15:04:47 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:45774)
+	id 1XlOGM-0002NL-R9
+	for mharc-grub-devel@gnu.org; Mon, 03 Nov 2014 15:30:06 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:52243)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <lists@colorremedies.com>) id 1XlNrj-0001P1-4Y
-	for grub-devel@gnu.org; Mon, 03 Nov 2014 15:04:44 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1XlOGH-0002Kg-2a
+	for grub-devel@gnu.org; Mon, 03 Nov 2014 15:30:05 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <lists@colorremedies.com>) id 1XlNrd-0002kg-Kr
-	for grub-devel@gnu.org; Mon, 03 Nov 2014 15:04:39 -0500
-Received: from [50.115.112.57] (port=43932 helo=slmp-550-94.slc.westdc.net)
+	(envelope-from <arvidjaar@gmail.com>) id 1XlOGC-0002Uh-C2
+	for grub-devel@gnu.org; Mon, 03 Nov 2014 15:30:01 -0500
+Received: from mail-lb0-x236.google.com ([2a00:1450:4010:c04::236]:60833)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <lists@colorremedies.com>) id 1XlNrd-0002kU-D7
-	for grub-devel@gnu.org; Mon, 03 Nov 2014 15:04:33 -0500
-Received: from c-75-70-18-61.hsd1.co.comcast.net ([75.70.18.61]:56447
-	helo=[192.168.1.126])
-	by slmp-550-94.slc.westdc.net with esmtpsa (TLSv1:RC4-SHA:128)
-	(Exim 4.82) (envelope-from <lists@colorremedies.com>)
-	id 1XlNrc-0041wD-5G
-	for grub-devel@gnu.org; Mon, 03 Nov 2014 13:04:32 -0700
-Content-Type: text/plain; charset=us-ascii
-Mime-Version: 1.0 (Mac OS X Mail 6.6 \(1510\))
+	(envelope-from <arvidjaar@gmail.com>) id 1XlOGC-0002Ua-1i
+	for grub-devel@gnu.org; Mon, 03 Nov 2014 15:29:56 -0500
+Received: by mail-lb0-f182.google.com with SMTP id f15so10841498lbj.41
+	for <grub-devel@gnu.org>; Mon, 03 Nov 2014 12:29:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=date:from:to:cc:subject:message-id:in-reply-to:references
+	:mime-version:content-type:content-transfer-encoding;
+	bh=ZlaOvQGyCjr8rTCMyH0v6n4B16SmcR7Qd73kQbc+ebI=;
+	b=gwZYRtu8MJjGvaI2XOUQ+vnYjrBsdngJe7y+TCG6eyKnBg0isR8ZvamZ5kY7WLlb89
+	koPd1rQvpvbV3A9RnxrHcB9aWLegOwq3MDVPMK7iFjSayaz7okJWctNT6tUqsPFOKiZH
+	1N5SJW9NlOCaFSBAPNys6k162lyo0rRqUcD4CfUhu8CyP5lgZImo0lR/PB5j0vmgiNwI
+	qnOG68JMy6j+Ol81J+vsMyxsFHZLzuv3au8LiambIokwncrGev3n/d5bcWTf48J/WNY6
+	UgBCC1jJ05Bf+eAnbS4jm7XMl072q+qGSGfanoUSxrE+JZaotzDTsJZAWuDytWzr0pQ5
+	HFqw==
+X-Received: by 10.112.130.41 with SMTP id ob9mr52834169lbb.74.1415046594327;
+	Mon, 03 Nov 2014 12:29:54 -0800 (PST)
+Received: from opensuse.site (ppp91-76-139-38.pppoe.mtu-net.ru. [91.76.139.38])
+	by mx.google.com with ESMTPSA id k7sm8354132lak.22.2014.11.03.12.29.53
+	for <multiple recipients>
+	(version=SSLv3 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
+	Mon, 03 Nov 2014 12:29:53 -0800 (PST)
+Date: Mon, 3 Nov 2014 23:29:51 +0300
+From: Andrei Borzenkov <arvidjaar@gmail.com>
+To: Chris Murphy <lists@colorremedies.com>
 Subject: Re: workaround install boot on btrfs with windows partition scheme
-From: Chris Murphy <lists@colorremedies.com>
-In-Reply-To: <20141103041713.GB7083@linux-dsax.tai.apac.novell.com>
-Date: Mon, 3 Nov 2014 13:04:33 -0700
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <5FCF50EB-DB19-4864-A876-718A04131FC2@colorremedies.com>
+Message-ID: <20141103232951.0cd1b111@opensuse.site>
+In-Reply-To: <1D5B0DD1-84FC-40CF-AC86-24157DB502BF@colorremedies.com>
 References: <20141030083243.GA7083@linux-dsax.tai.apac.novell.com>
 	<CAA91j0UzByopA2oimUwba=bcuOcU47XHq1Leb8+CvbYTvWK5Fg@mail.gmail.com>
-	<20141103041713.GB7083@linux-dsax.tai.apac.novell.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-X-Mailer: Apple Mail (2.1510)
-X-AntiAbuse: This header was added to track abuse,
-	please include it with any abuse report
-X-AntiAbuse: Primary Hostname - slmp-550-94.slc.westdc.net
-X-AntiAbuse: Original Domain - gnu.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - colorremedies.com
-X-Get-Message-Sender-Via: slmp-550-94.slc.westdc.net: authenticated_id:
-	whatever@colorremedies.com
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6.x
-X-Received-From: 50.115.112.57
+	<128E41CD-F94A-4CAF-A90E-C6F007AFE28A@colorremedies.com>
+	<20141102083701.56e93821@opensuse.site>
+	<A310868A-0177-4B8D-B6C6-28B6D3360749@colorremedies.com>
+	<20141103083637.09a9ec80@opensuse.site>
+	<1D5B0DD1-84FC-40CF-AC86-24157DB502BF@colorremedies.com>
+X-Mailer: Claws Mail 3.10.1 (GTK+ 2.24.23; x86_64-suse-linux-gnu)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2a00:1450:4010:c04::236
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -56,102 +64,86 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 03 Nov 2014 20:04:44 -0000
+X-List-Received-Date: Mon, 03 Nov 2014 20:30:05 -0000
 
-
-On Nov 2, 2014, at 9:17 PM, Michael Chang <mchang@suse.com> wrote:
-
-> On Thu, Oct 30, 2014 at 03:42:29PM +0300, Andrei Borzenkov wrote:
->> On Thu, Oct 30, 2014 at 11:32 AM, Michael Chang <mchang@suse.com> =
-wrote:
->>> Many shipped Windows created it's first partition aligned in 63
->>> (cylinder) and therefore can't offer enough room for core.img. Even
->>> worse the partitions has been created as logical.
->>>=20
->>>> sudo /sbin/fdisk -l
->>> Disk /dev/sda: 64.4 GB, 64424509440 bytes, 125829120 sectors
->>> Units =3D sectors of 1 * 512 =3D 512 bytes
->>> Sector size (logical/physical): 512 bytes / 512 bytes
->>> I/O size (minimum/optimal): 512 bytes / 512 bytes
->>> Disk label type: dos
->>> Disk identifier: 0x0001c622
->>>=20
->>>   Device Boot      Start         End      Blocks   Id  System
->>>   /dev/sda1              63     2056319     1028128+   b  W95 FAT32
->>>   /dev/sda2   *     2058240   125829119    61885440    f  W95 Ext'd
->>>   (LBA)
->>>   /dev/sda5         2060288     5302271     1620992   82  Linux swap =
-/
->>>   Solaris
->>>   /dev/sda6         5304320    47247359    20971520   83  Linux
->>>   /dev/sda7        47249408   125804543    39277568   83  Linux
->>>=20
->>> This leaves us currently no option to succeed in installation if =
-boot is
->>> on btrfs, or any other filesystems that block lists can't be used =
-and
->>> core.img must be embedded in order to be reliably addressed.
->>>=20
->>> The attached patch try to workaround this scenario by placing the =
-core.img
->>> in filesystem's (btrfs) bootloader embedding area if available to =
-overcome
->>> the too small MBR gap which gets loaded by boot.img placed in MBR.
->>>=20
->>> Please kindly review the patch or suggests for how to fix this =
-scenario
->>> sanely.
->>>=20
->>=20
->> Well, I suggested something similar a way back
->>=20
->> http://marc.info/?t=3D139175229300004&r=3D1&w=3D2
->=20
-> Thanks.
->=20
->>=20
->> I still believe this is more flexible; in particular, /boot/grub on
->> btrfs has problems with unwritable grubenv (quite a few people are =
-hit
->> by this now, when openSUSE defaults to single btrfs partition) so
->> having separate /boot as ext2 makes sense.
->=20
-> But we can't constrain people from creating this setup if it makes =
-sense
-> to them. For example they want to manage important kernel updates via
-> btrfs snapshots, etc.
-
-Well, Btrfs raid1 might make sense for some of them but opensuse will =
-constrain people from multiple device btrfs. So you can just disallow =
-them from /boot on Btrfs by default, and make /boot on ext bigger than =
-500MB so it can accumulate more kernels.
-
-When it comes to booting multiple tree OS's, I prefer the design and =
-capabilities of OStree, even though it's not particularly Btrfs aware or =
-optimized yet. At least it's very aware of both the tree states, and =
-totally manages the bootloader configuration when changing trees (e.g. =
-rollback) via bootloaderspec drop in scripts.
+=D0=92 Mon, 3 Nov 2014 12:36:24 -0700
+Chris Murphy <lists@colorremedies.com> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
 
 >=20
->>=20
->> Your approach looks too special cased for default (open)SUSE =
-configuration.
+> On Nov 2, 2014, at 10:36 PM, Andrei Borzenkov <arvidjaar@gmail.com> wrote:
 >=20
-> The idea is basically treating the filesystem bootloader location as a
-> fallback install to the (preferred) mbr gaps, just like the blocklist
-> install will be used when embedding is not possible and core.img is
-> placed on filesystem.
+> > =D0=92 Sun, 2 Nov 2014 15:19:43 -0700
+> > Chris Murphy <lists@colorremedies.com> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
+> >=20
+> >>=20
+> >> On Nov 1, 2014, at 11:37 PM, Andrei Borzenkov <arvidjaar@gmail.com> wr=
+ote:
+> >>>=20
+> >>> So far nobody suggested solution for grubenv on unwritable location.
+> >>> Not to mention implementation =E2=80=A6
+> >>=20
+> >> Put grubenv on 0xEA/BIOSboot as well.=20
+> >=20
+> > Please provide scheme how grub can reliably identify which of multiple
+> > grub partitions on multiple disks is *the* partition where grubenv is
+> > located.=20
+>=20
+> Why would the policy be any different than it is now? This isn't a new pr=
+oblem, we already have multiple MBR gaps and hence multiple core.img instan=
+ces.
 
-OK fine, but this just adds to the already complicated matrix of GRUB =
-MBR installations, to have yet another fallback for yet another special =
-case. This proves the primary case is broken that so many fallback =
-methods are even necessary. Already the ESP and BIOSboot workflows are =
-vastly more reliable, and completely consistent regardless of the =
-filesystems being used. It's the MBR gap workflow that's busted. If the =
-primary use case is fixed, most use cases will inherit the benefit with =
-no additional work or testing.
+Exactly. We have multiple core.img but single location for grub state
+and configuration information. It does not matter which core.img is
+loaded as long as they all refer to the same /boot/grub. How can
+multiple core.img refer to the same 0xEA partition to be sure they read
+(and write!) the same grubenv?
 
+> There is no real change other than explicitly defining a suitably
+ sized partition for GRUB's things to go in, rather than depending on
+ an unreliable location, i.e. the MBR gap which often is either too
+ small or could just as likely be used by something else since it's not
+ reserved space for anyone.
+>=20
+> >=20
+> > And it still should work when embedding bootloader in partition. Both
+> > with and without blocklists.
+>=20
+> I'm not asking for any one else's workflow to become broken. I'm saying t=
+he primary workflow should be, primary, as in, consistent regardless of the=
+ file system used.
 
-Chris Murphy
+Please explain how grub should know when to access /boot/grub/grubenv
+and when to access 0xEA partition.
+
+>=20
+> >=20
+> >> It's GRUB's partition it can put anything it wants there, exactly where
+> > it expects to always find it. No coordination with filesystem groups
+> > required. I don't see any of the fundamental behaviors about Btrfs
+> > you're referring to changing anytime soon because it's simply how the
+> > fs works, they aren't bugs. So either GRUB gets its own partition with
+> > exclusive domain, or it continues to be hobbled by filesystem
+> > dependencies like needing to be forced installed on ext, can't be
+> > installed at all to XFS, and barely fits in 64KB on the Btrfs pad.
+> >>=20
+> >> It's not like there's a shortage of partitions.
+> >=20
+> > There is in real life.
+>=20
+> Not really. There's a shortage of primary partitions on MBR but *if* GRUB=
+ boot.img is permitted on the MBR, which is the default use case, then prim=
+ary partitions aren't needed for core.img+grubenv+grub.cfg, those can go on=
+ an extended partition. And then even if Linux /boot is corrupt, I could st=
+ill get a working GRUB menu that will permit me to boot e.g. Windows on the=
+ same disk. Right now this fails.
+>=20
+>=20
+> Chris Murphy
+>=20
+>=20
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
 
 
