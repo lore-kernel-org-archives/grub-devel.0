@@ -1,41 +1,36 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1XlXtb-0007jE-D2
-	for mharc-grub-devel@gnu.org; Tue, 04 Nov 2014 01:47:15 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:35884)
+	id 1Xlijl-0003w0-AS
+	for mharc-grub-devel@gnu.org; Tue, 04 Nov 2014 13:21:49 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:49921)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <lists@colorremedies.com>) id 1XlXtU-0007hv-6f
-	for grub-devel@gnu.org; Tue, 04 Nov 2014 01:47:14 -0500
+	(envelope-from <lists@colorremedies.com>) id 1Xlijd-0003u1-Hv
+	for grub-devel@gnu.org; Tue, 04 Nov 2014 13:21:47 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <lists@colorremedies.com>) id 1XlXtO-0006s5-2s
-	for grub-devel@gnu.org; Tue, 04 Nov 2014 01:47:08 -0500
-Received: from [50.115.112.57] (port=45237 helo=slmp-550-94.slc.westdc.net)
+	(envelope-from <lists@colorremedies.com>) id 1XlijX-0003RM-CA
+	for grub-devel@gnu.org; Tue, 04 Nov 2014 13:21:41 -0500
+Received: from [50.115.112.57] (port=38288 helo=slmp-550-94.slc.westdc.net)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <lists@colorremedies.com>) id 1XlXtN-0006rv-OY
-	for grub-devel@gnu.org; Tue, 04 Nov 2014 01:47:02 -0500
-Received: from c-75-70-18-61.hsd1.co.comcast.net ([75.70.18.61]:49925
+	(envelope-from <lists@colorremedies.com>) id 1XlijX-0003RI-40
+	for grub-devel@gnu.org; Tue, 04 Nov 2014 13:21:35 -0500
+Received: from c-75-70-18-61.hsd1.co.comcast.net ([75.70.18.61]:52913
 	helo=[192.168.1.126])
 	by slmp-550-94.slc.westdc.net with esmtpsa (TLSv1:RC4-SHA:128)
 	(Exim 4.82) (envelope-from <lists@colorremedies.com>)
-	id 1XlXtL-0044dw-9L
-	for grub-devel@gnu.org; Mon, 03 Nov 2014 23:46:59 -0700
-Content-Type: text/plain; charset=utf-8
+	id 1XlijV-003Yiz-MR
+	for grub-devel@gnu.org; Tue, 04 Nov 2014 11:21:33 -0700
+Content-Type: text/plain; charset=iso-8859-1
 Mime-Version: 1.0 (Mac OS X Mail 6.6 \(1510\))
 Subject: Re: workaround install boot on btrfs with windows partition scheme
 From: Chris Murphy <lists@colorremedies.com>
-In-Reply-To: <20141104085010.20a1a04a@opensuse.site>
-Date: Mon, 3 Nov 2014 23:46:58 -0700
+In-Reply-To: <20141104045030.GC14061@linux-dsax.tai.apac.novell.com>
+Date: Tue, 4 Nov 2014 11:21:32 -0700
 Content-Transfer-Encoding: quoted-printable
-Message-Id: <AAA3B49C-78FD-4D38-8CE4-E6E85D9D084F@colorremedies.com>
+Message-Id: <E384699E-718F-43B3-B996-ECF9C4B082ED@colorremedies.com>
 References: <20141030083243.GA7083@linux-dsax.tai.apac.novell.com>
 	<CAA91j0UzByopA2oimUwba=bcuOcU47XHq1Leb8+CvbYTvWK5Fg@mail.gmail.com>
-	<128E41CD-F94A-4CAF-A90E-C6F007AFE28A@colorremedies.com>
-	<20141102083701.56e93821@opensuse.site>
-	<A310868A-0177-4B8D-B6C6-28B6D3360749@colorremedies.com>
-	<20141103083637.09a9ec80@opensuse.site>
-	<1D5B0DD1-84FC-40CF-AC86-24157DB502BF@colorremedies.com>
-	<20141103232951.0cd1b111@opensuse.site>
-	<783F70DC-0992-4337-859B-82963BB48838@colorremedies.com>
-	<20141104085010.20a1a04a@opensuse.site>
+	<20141103041713.GB7083@linux-dsax.tai.apac.novell.com>
+	<5FCF50EB-DB19-4864-A876-718A04131FC2@colorremedies.com>
+	<20141104045030.GC14061@linux-dsax.tai.apac.novell.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
 X-Mailer: Apple Mail (2.1510)
 X-AntiAbuse: This header was added to track abuse,
@@ -63,177 +58,127 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 04 Nov 2014 06:47:14 -0000
+X-List-Received-Date: Tue, 04 Nov 2014 18:21:47 -0000
 
 
-On Nov 3, 2014, at 10:50 PM, Andrei Borzenkov <arvidjaar@gmail.com> =
-wrote:
+On Nov 3, 2014, at 9:50 PM, Michael Chang <mchang@suse.com> wrote:
 
-> =D0=92 Mon, 3 Nov 2014 14:05:24 -0700
-> Chris Murphy <lists@colorremedies.com> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
+> On Mon, Nov 03, 2014 at 01:04:33PM -0700, Chris Murphy wrote:
+>>=20
+>> Well, Btrfs raid1 might make sense for some of them but opensuse will =
+constrain people from multiple device btrfs. So you can just disallow =
+them from /boot on Btrfs by default, and make /boot on ext bigger than =
+500MB so it can accumulate more kernels.
 >=20
->>=20
->> On Nov 3, 2014, at 1:29 PM, Andrei Borzenkov <arvidjaar@gmail.com> =
-wrote:
->>=20
->>> =D0=92 Mon, 3 Nov 2014 12:36:24 -0700
->>> Chris Murphy <lists@colorremedies.com> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:=
-
->>>=20
->>>>=20
->>>> On Nov 2, 2014, at 10:36 PM, Andrei Borzenkov <arvidjaar@gmail.com> =
-wrote:
->>>>=20
->>>>> =D0=92 Sun, 2 Nov 2014 15:19:43 -0700
->>>>> Chris Murphy <lists@colorremedies.com> =D0=BF=D0=B8=D1=88=D0=B5=D1=82=
-:
->>>>>=20
->>>>>>=20
->>>>>> On Nov 1, 2014, at 11:37 PM, Andrei Borzenkov =
-<arvidjaar@gmail.com> wrote:
->>>>>>>=20
->>>>>>> So far nobody suggested solution for grubenv on unwritable =
-location.
->>>>>>> Not to mention implementation =E2=80=A6
->>>>>>=20
->>>>>> Put grubenv on 0xEA/BIOSboot as well.=20
->>>>>=20
->>>>> Please provide scheme how grub can reliably identify which of =
-multiple
->>>>> grub partitions on multiple disks is *the* partition where grubenv =
-is
->>>>> located.=20
->>>>=20
->>>> Why would the policy be any different than it is now? This isn't a =
-new problem, we already have multiple MBR gaps and hence multiple =
-core.img instances.
->>>=20
->>> Exactly. We have multiple core.img but single location for grub =
-state
->>> and configuration information. It does not matter which core.img is
->>> loaded as long as they all refer to the same /boot/grub.
->>=20
->> Which is fragile, BTW, because if Linux /boot becomes corrupt, now I =
-don't even get a GRUB menu and can't boot any other OS on the same =
-system, e.g. Windows or a 2nd Linux instance. GRUB as installed to a =
-device should be completely self contained, it means fewer single points =
-of failure.
+> On the other hand we do not want to maintain the nightmare of =
+proposing
+> different disk partitioning for different bootloader/filesystem
+> combinations. The most significant advantage of grub is it able to
+> provide unified setups for as many file systems it supports as well as
+> the cpu-firmware architectures.
 >=20
-> It is self contained if you treat /boot/grub as bootloader partition.
-> You are free to create separate filesystem for it and keep it =
-unmounted
-> by default.
+> The principle is grub can support booting btrfs directly, then =
+separate
+> /boot will not be considered. We don't want to revive it because of =
+this
+> particular case.
 
-Sure but no distro actually does this, and we're all making an even =
-worse mistake with /boot/efi being persistently mounted for no good =
-reason also.
-
+Yeah I understand and agree with this. It really needs to work for =
+Btrfs.=20
 
 >=20
 >>=20
->>=20
->>> How can
->>> multiple core.img refer to the same 0xEA partition to be sure they =
-read
->>> (and write!) the same grubenv?
->>=20
->> There's no assurance they do this now. Multiple core.img can have =
-multiple roots on multiple devices, so each may point to different =
-grubenv anyway. We can't be sure they all point to the same grubenv in =
-any case.
->>=20
->> HOWEVER, I understand the confusion, it's my fault. 0xEA proposed by =
-Bootloaderspec is FAT32 to be used for Linux /boot and shared. That has =
-all sorts of problems that aren't relevant in this thread, but it's not =
-the equivalent of BIOSboot on GPT, which is an unformatted partition.
->>=20
->> I'm suggesting an MBR partition type, equivalent to the BIOSboot =
-partition, for embedding core.img instead of the MBR gap, so that there =
-is always a reliable location for GRUB. If devs want it FAT32 like on =
-UEFI, fine. If you want it unformatted like BIOSboot, fine. I have =
-nothing to say about that. I just want to see the primary use case for =
-installing GRUB on MBR partition drives to actually be the primary use =
-case, rather than seemingly always having to fallback on special cases.
->>=20
->> For example on Fedora, since the installer change, they no longer use =
-grub-install --force to install GRUB to ext4 /boot and this has really =
-made a lot of users angry and most of them refuse to learn how to =
-install it manually instead they claim to have moved to different =
-distributions that still use --force by default.=20
->>=20
->> For example, opensuse's GUI installer still uses --force by default, =
-which by definition is a special case. Their *default* most common case, =
-is now using a workflow explicitly not recommended by GRUB upstream. And =
-the reason why is because the simple case, installing to MBR gap, is =
-unreliable. It has been for a very long time.
->>=20
->>=20
->>=20
->>>=20
->>>> There is no real change other than explicitly defining a suitably
->>> sized partition for GRUB's things to go in, rather than depending on
->>> an unreliable location, i.e. the MBR gap which often is either too
->>> small or could just as likely be used by something else since it's =
-not
->>> reserved space for anyone.
->>>>=20
->>>>>=20
->>>>> And it still should work when embedding bootloader in partition. =
-Both
->>>>> with and without blocklists.
->>>>=20
->>>> I'm not asking for any one else's workflow to become broken. I'm =
-saying the primary workflow should be, primary, as in, consistent =
-regardless of the file system used.
->>>=20
->>> Please explain how grub should know when to access =
-/boot/grub/grubenv
->>> and when to access 0xEA partition.
->>=20
->> Move core.img+grubenv+grub.cfg to the same partition. Do this for =
-UEFI's ESP, and BIOSBoot, and a suitable explicit partition as =
-replacement for MBR gap.
->>=20
+>> When it comes to booting multiple tree OS's, I prefer the design and =
+capabilities of OStree, even though it's not particularly Btrfs aware or =
+optimized yet. At least it's very aware of both the tree states, and =
+totally manages the bootloader configuration when changing trees (e.g. =
+rollback) via bootloaderspec drop in scripts.
 >=20
-> How do you edit grub.cfg which is now in raw partition?
+> It sounds to me that OSTree is a general way to manage your versioned
+> system binaries exported from build server. Out of my curious why it =
+has
+> anything to do with btrfs? Anyway many thanks for pointing me to this
+> cool project. :)
 
-# DO NOT EDIT THIS FILE
-#
-# It is automatically generated by grub2-mkconfig using templates
+There are now several ways of having snapshottable and bootable =
+filesystems. Do we want to maintain the nightmare of proposing different =
+ways for booting each of them, or come up with a common scheme?  OSTree =
+could be a model for a common scheme, even if it's not a specific =
+solution in every case.
 
-It's explicitly not user domain. Arguably 3rd party tools shouldn't be =
-editing it either.
+I'm convinced though, without agreement, the distros will inevitably =
+arrive at totally incompatible schemes far worse than what we've seen up =
+to this point. They're not quite openly hostile to each other, but =
+they're certainly not friendly when it comes to preserving bootability =
+for multiple Linux installations. For example even without considering =
+snapshots, Fedora and openSUSE use completely different ondisk layouts =
+and fs assembly at boot time, and this necessarily affects how each OS =
+is discovered and booted were they to both be on one system at the same =
+time sharing one bootloader as on BIOS/MBR.
 
-Instead there should be a simple drop in script format to inform GRUB =
-how to boot other OS's, or trees, on the system. Then grub.cfg doesn't =
-need to be edited by either user or distribution, let alone shared among =
-multiple distributions (which is really quite an ugly mess). But still =
-permits distributions to modify GRUB menu entries by creating/managing =
-distro specific boot scripts. Very simple ones. This is probably the =
-most useful aspect of Bootloaderspec.
+Meanwhile OSTree is agnostic to the underlying storage technology used, =
+while desiring future leveraging of those technologies as optimizations =
+(rather than as dependencies). It also now works on BIOS and UEFI =
+systems. It uses Bootloaderspec [1] drop in scripts rather than =
+modifying grub.cfg. And big bonus (although it's the project's raison =
+d'=EAtre) is all software updates are always atomic: the tree being =
+modified is not the currently active tree so libraries aren't being =
+yanked out from under any process. So as a rather young project it's =
+getting a lot of things right. Its philosophy is what I think makes it =
+relevant to Btrfs booting even if not the present state of the code.
 
 
->=20
->> This is also easier to replicate across multiple disks, for raid1/5/6 =
-booting.
 >>=20
+>> OK fine, but this just adds to the already complicated matrix of GRUB =
+MBR installations, to have yet another fallback for yet another special =
+case. This proves the primary case is broken that so many fallback =
+methods are even necessary. Already the ESP and BIOSboot workflows are =
+vastly more reliable, and completely consistent regardless of the =
+filesystems being used. It's the MBR gap workflow that's busted. If the =
+primary use case is fixed, most use cases will inherit the benefit with =
+no additional work or testing.
 >=20
-> Which of replica across multiple disks holds *the* authoritative copy
-> of grubenv and grub.cfg?
+> We like BIOSboot on GPT, because we know it's value to the bootloader.
+> But most people just don't realize it and complain grub will require
+> additioanal partition to work, which is not for leagcy-grub.
+>=20
+> The same thing on msdos could be even worse as there's no spec for it.
+> The biggest challenge is even not any technical stuff but people has
+> got used to it for years. Not always the good solution will win.
 
-Well in a perfect world they'd all be identical, made so at grub-install =
-and mkconfig time, so it wouldn't matter. This envisions agreement to =
-follow a spec, including shared space for bootloader configuration drop =
-in scripts. No one is touching the grub.cfg, or anyone else's scripts. =
-Each distro manages their own scripts.
+Sadly true. But I still think that change is completely fair game when =
+it accommodates and streamlines the most common use cases, while =
+permitting the edge cases.
 
-In reality, each device could have a core.img and grubenv produced by a =
-distro specific GRUB, in which case it's up to the BIOS and whether the =
-grub.cfg it effectively causes to load was created to include awareness =
-of other OS's on the system. It's no different than now except the =
-grubenv is co-located with core.img so that it's ensured to be in a =
-reliable read/write location. Plus grubenv isn't user domain either, =
-we're supposed to use grub-editenv not directly edit the file.
+And as for no spec:
+
+a. Let's make one. Bootloaderspec is weak in this area, and is sorta =
+begging for clarity.
+b. There's no spec for BIOS+GPT either, yet in effect that combination =
+requires BIOSboot or grub-install fails.
+
+The reason we can get away without a spec for BIOS+GPT is because the =
+constraint essentially requires one workaround where as on MBR it's very =
+loosy goosy, there are 10 ways to solve one problem because of the lack =
+of constraint. So what it takes to solve this on BIOS+MBR is commitment, =
+so I'm perfectly OK with a written spec.
+
+
+> That is I think BIOSboot for msdos makes sense, but better use it as a
+> (yet another) fallback location for mbr gap not a replacement.
+
+It's not a hill I'm willing to die on, but I don't agree. There's =
+essentially no downside except some hypothetical vocal complainers. =
+Default grub-install command should work on MBR disks with the most =
+common layouts and certainly partition 1 beginning at LBA 63 is very =
+common, yet it's treated as an exception requiring fallback. Only =
+because many distributions use --force by default have users not =
+complained a lot more about this. The right way to solve this for Btrfs =
+is not a Btrfs exception, and an XFS exception, and an LVM exception. =
+All three of those (common or increasingly so) cases are solved =
+singularly with BIOSBoot. It's just a matter of committing to a broad =
+solution rather than more fallbacks.
+
 
 
 Chris Murphy
