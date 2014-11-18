@@ -1,46 +1,39 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1XqgRO-0006zd-7Z
-	for mharc-grub-devel@gnu.org; Tue, 18 Nov 2014 05:55:22 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:37018)
+	id 1XqqR0-0004eo-Tm
+	for mharc-grub-devel@gnu.org; Tue, 18 Nov 2014 16:35:39 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:49550)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <gcbgd-grub-devel@m.gmane.org>) id 1XqgRG-0006yc-6X
-	for grub-devel@gnu.org; Tue, 18 Nov 2014 05:55:20 -0500
+	(envelope-from <jon-z@gmx.de>) id 1XqkMD-0004UI-6T
+	for grub-devel@gnu.org; Tue, 18 Nov 2014 10:06:24 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <gcbgd-grub-devel@m.gmane.org>) id 1XqgRA-0002Cz-3Y
-	for grub-devel@gnu.org; Tue, 18 Nov 2014 05:55:14 -0500
-Received: from plane.gmane.org ([80.91.229.3]:38820)
-	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <gcbgd-grub-devel@m.gmane.org>) id 1XqgR9-0002Ab-UK
-	for grub-devel@gnu.org; Tue, 18 Nov 2014 05:55:08 -0500
-Received: from list by plane.gmane.org with local (Exim 4.69)
-	(envelope-from <gcbgd-grub-devel@m.gmane.org>) id 1XqgR5-0003ZH-Bz
-	for grub-devel@gnu.org; Tue, 18 Nov 2014 11:55:03 +0100
-Received: from abts-kk-static-143.97.166.122.airtelbroadband.in
-	([abts-kk-static-143.97.166.122.airtelbroadband.in])
-	by main.gmane.org with esmtp (Gmexim 0.1 (Debian))
-	id 1AlnuQ-0007hv-00
-	for <grub-devel@gnu.org>; Tue, 18 Nov 2014 11:55:03 +0100
-Received: from rao.subba.venkata by
-	abts-kk-static-143.97.166.122.airtelbroadband.in with local
-	(Gmexim 0.1 (Debian)) id 1AlnuQ-0007hv-00
-	for <grub-devel@gnu.org>; Tue, 18 Nov 2014 11:55:03 +0100
-X-Injected-Via-Gmane: http://gmane.org/
+	(envelope-from <jon-z@gmx.de>) id 1XqkM5-0005wA-Cm
+	for grub-devel@gnu.org; Tue, 18 Nov 2014 10:06:17 -0500
+Received: from mout.gmx.net ([212.227.17.21]:58098)
+	by eggs.gnu.org with esmtp (Exim 4.71) (envelope-from <jon-z@gmx.de>)
+	id 1XqkM4-0005ty-WC
+	for grub-devel@gnu.org; Tue, 18 Nov 2014 10:06:09 -0500
+Received: from [92.228.249.167] by 3capp-gmx-bs69.server.lan (via HTTP);
+	Tue, 18 Nov 2014 16:06:04 +0100
+MIME-Version: 1.0
+Message-ID: <trinity-3f3a394e-7d3c-40e5-8786-06629e926450-1416323164165@3capp-gmx-bs69>
+From: "Michael Heng" <jon-z@gmx.de>
 To: grub-devel@gnu.org
-From: Venkata Subbarao <rao.subba.venkata@gmail.com>
-Subject: Switching to another boot device on failure
-Date: Tue, 18 Nov 2014 10:51:00 +0000 (UTC)
-Message-ID: <loom.20141118T114635-457@post.gmane.org>
-Mime-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
-X-Complaints-To: usenet@ger.gmane.org
-X-Gmane-NNTP-Posting-Host: sea.gmane.org
-User-Agent: Loom/3.14 (http://gmane.org/)
-X-Loom-IP: 122.166.97.143 (Mozilla/5.0 (X11; Linux x86_64;
-	rv:31.0) Gecko/20100101 Firefox/31.0)
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 80.91.229.3
+Subject: IDE compilation
+Content-Type: text/html; charset=UTF-8
+Date: Tue, 18 Nov 2014 16:06:04 +0100
+Importance: normal
+Sensitivity: Normal
+X-Priority: 3
+X-Provags-ID: V03:K0:yQ26BLkGjh5KJeaFG9RCo1mAkPKv6Oi/62ioeg+5RDS
+	xslJ4OUWqVXQnC2pXWTsZBXHKuLmizSbVrUgXKCn/I0O2SpbiP
+	Ulq3cJQ3O4NX6yUhxOESkZtHFaspUbe6wiW1f4az/PXz9unVsh
+	F6/+D0q7yddUWnja6lN358Qsro1buZedbCabgP0hSp3Zx8Byn3
+	qrRZrGgNn8cSjEsJlm+FcmpgEQazez4PIAup/Play77+Y5U/Bs
+	n2ikJ5T7j71kGPHDGsdpjElhxS1NEGQAV6QNjRmj+s1tkkgKJc Gt0F2o=
+X-UI-Out-Filterresults: notjunk:1;
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic]
+X-Received-From: 212.227.17.21
+X-Mailman-Approved-At: Tue, 18 Nov 2014 16:35:36 -0500
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -53,22 +46,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 18 Nov 2014 10:55:20 -0000
+X-List-Received-Date: Tue, 18 Nov 2014 15:06:25 -0000
 
-Hi All,
+<html><head></head><body><div style="font-family: Verdana;font-size: 12.0px;"><div>
+<div style="font-family: Verdana;font-size: 12.0px;">
+<div>Hello,</div>
 
-I am working on a task on XUbuntu OS in which due to any reason if booting
-fails I would like to switch to another boot device by zeroing the MBR of
-current boot disk. Is this possible ?
+<div>&nbsp;</div>
 
-For example instead of showing following prompt, I would like to zero out
-the MBR so that the BIOS can select next boot device upon reset.
+<div>I want to know what a IDE do you all use? I just have download the grub 2 project. Can you advise me how to setting up eclipse to import as a project, how can I debug it?</div>
 
-error: no such partition
-grub rescue>
+<div>&nbsp;</div>
 
+<div>Kindly regards</div>
 
-Thanks in advance,
-Venkata Subbarao
+<div>&nbsp;</div>
 
+<div>&nbsp;</div>
+
+<div>Michael</div>
+</div>
+</div></div></body></html>
 
