@@ -1,42 +1,51 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Xr8Wo-00077n-9R
-	for mharc-grub-devel@gnu.org; Wed, 19 Nov 2014 11:54:50 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:49121)
+	id 1Xr8li-0007rW-Kb
+	for mharc-grub-devel@gnu.org; Wed, 19 Nov 2014 12:10:14 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:53096)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <aperry@snowmoose.com>) id 1Xr8Wf-0006wQ-70
-	for grub-devel@gnu.org; Wed, 19 Nov 2014 11:54:49 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1Xr8lc-0007pq-UL
+	for grub-devel@gnu.org; Wed, 19 Nov 2014 12:10:13 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <aperry@snowmoose.com>) id 1Xr8WX-0003UP-1I
-	for grub-devel@gnu.org; Wed, 19 Nov 2014 11:54:41 -0500
-Received: from outbound-relay.guardedhost.com ([216.239.133.251]:9868)
+	(envelope-from <arvidjaar@gmail.com>) id 1Xr8lX-0000nq-K2
+	for grub-devel@gnu.org; Wed, 19 Nov 2014 12:10:08 -0500
+Received: from mail-la0-x232.google.com ([2a00:1450:4010:c03::232]:42530)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <aperry@snowmoose.com>) id 1Xr8WW-0003Tz-SF
-	for grub-devel@gnu.org; Wed, 19 Nov 2014 11:54:32 -0500
-Received: from relay.omnis.com (ten-mx01.omnis.com [216.239.133.141])
-	by outbound-relay.guardedhost.com (Postfix) with ESMTP id
-	3jjVVV0nZrz3y9Z
-	for <grub-devel@gnu.org>; Wed, 19 Nov 2014 16:54:26 +0000 (GMT)
-Received: from [192.168.0.46] (174-21-146-214.tukw.qwest.net [174.21.146.214])
-	(Authenticated sender: aperry@snowmoose.com)
-	by relay.omnis.com (Postfix) with ESMTPSA id 3jjVVT2ScZzybT
-	for <grub-devel@gnu.org>; Wed, 19 Nov 2014 16:54:25 +0000 (GMT)
-From: Alan Perry <aperry@snowmoose.com>
-Content-Type: text/plain;
-	charset=us-ascii
+	(envelope-from <arvidjaar@gmail.com>) id 1Xr8lX-0000mz-98
+	for grub-devel@gnu.org; Wed, 19 Nov 2014 12:10:03 -0500
+Received: by mail-la0-f50.google.com with SMTP id pv20so878337lab.37
+	for <grub-devel@gnu.org>; Wed, 19 Nov 2014 09:10:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=date:from:to:cc:subject:message-id:in-reply-to:references
+	:mime-version:content-type:content-transfer-encoding;
+	bh=53b4l2IkmL7xtLudoB8iljk7tgQ1YtGGQH/9UZc96Jk=;
+	b=g3tkDbrzRtxEnTap6s3TJY9G0erPPLt5av7CHhBJPD9t9UwR/X98kRCPrBxLjQHSl6
+	U4/39NWcIs6tH/yt4JWWP2Ry/g7DLvI1bOjV+Y+T3k/W06YrobRqRiiV4XVR3w2TgmUu
+	4/G2c7Uelq0cinuBLm3rJ5cz4IyQ9iPI3oxvk78z7CPp4vV0IxOWRWKkt8vNEWEVOW7h
+	mV9dmPn78+4GSn0806TrNk/5wmaNqz0+nVWgGjvhcuMaWUEiUJaRnr7Yg7TpG5MrwE7T
+	DY3np1rittRiZwGXIIt0PCWXVdWqjnMa53xSvqNDsl/f9Mrt03JyXd1FwvvmgACl/Be3
+	4yCw==
+X-Received: by 10.112.42.198 with SMTP id q6mr6415839lbl.69.1416417002125;
+	Wed, 19 Nov 2014 09:10:02 -0800 (PST)
+Received: from opensuse.site (ppp91-76-139-38.pppoe.mtu-net.ru. [91.76.139.38])
+	by mx.google.com with ESMTPSA id ec9sm568567lbc.34.2014.11.19.09.10.00
+	for <multiple recipients>
+	(version=SSLv3 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
+	Wed, 19 Nov 2014 09:10:01 -0800 (PST)
+Date: Wed, 19 Nov 2014 20:09:59 +0300
+From: Andrei Borzenkov <arvidjaar@gmail.com>
+To: Alan Perry <aperry@snowmoose.com>
+Subject: Re: HTTP with other ports
+Message-ID: <20141119200959.5c1c05db@opensuse.site>
+In-Reply-To: <E6FB7321-6988-4F71-9278-597AB16DF483@snowmoose.com>
+References: <E6FB7321-6988-4F71-9278-597AB16DF483@snowmoose.com>
+X-Mailer: Claws Mail 3.10.1 (GTK+ 2.24.24; x86_64-suse-linux-gnu)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
-Mime-Version: 1.0 (1.0)
-Subject: HTTP with other ports
-Message-Id: <E6FB7321-6988-4F71-9278-597AB16DF483@snowmoose.com>
-Date: Wed, 19 Nov 2014 08:54:24 -0800
-To: "grub-devel@gnu.org" <grub-devel@gnu.org>
-X-Mailer: iPhone Mail (11D257)
-X-Virus-Scanned: clamav-milter 0.98.4 at ten-mx01.omnis.com
-X-Virus-Status: Clean
-X-AntiAbuse: This header was added to track abuse,
-	please include it with any abuse report
-X-AntiAbuse-Id: 657803fc-160c-4397-9006-d7e3d43ae481
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
-X-Received-From: 216.239.133.251
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2a00:1450:4010:c03::232
+Cc: "grub-devel@gnu.org" <grub-devel@gnu.org>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -49,20 +58,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 19 Nov 2014 16:54:49 -0000
+X-List-Received-Date: Wed, 19 Nov 2014 17:10:13 -0000
 
-Has anyone come up with a general way to change the port number in the http m=
-odule? Right now it is hard coded to be 80, but it is very common to do HTTP=
- over another port number.
+=D0=92 Wed, 19 Nov 2014 08:54:24 -0800
+Alan Perry <aperry@snowmoose.com> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
 
-I was thinking about extending the device name syntax for network devices an=
-d/or adding a 'default port' (with a command to set it) to go with default s=
-erver. I did an implementation that works for my needs but don't think it is=
- a good general purpose implementation.
+> Has anyone come up with a general way to change the port number in the ht=
+tp module? Right now it is hard coded to be 80, but it is very common to do=
+ HTTP over another port number.
+>=20
+> I was thinking about extending the device name syntax for network devices=
+=20
 
-Has anyone else done work here or have ideas for using alternate port number=
-s with HTTP?
+Does protocol,server:port conflict with anything? (http,server:1234)/foo
 
-alan
+> and/or adding a 'default port' (with a command to set it) to go with
+default server. I did an implementation that works for my needs but
+don't think it is a good general purpose implementation.
+>=20
+> Has anyone else done work here or have ideas for using alternate port num=
+bers with HTTP?
+>=20
+> alan
+>=20
+>=20
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
 
 
