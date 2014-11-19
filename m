@@ -1,53 +1,47 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Xr9uI-00039q-Eu
-	for mharc-grub-devel@gnu.org; Wed, 19 Nov 2014 13:23:10 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:42431)
+	id 1XrCii-0007EZ-Du
+	for mharc-grub-devel@gnu.org; Wed, 19 Nov 2014 16:23:24 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:54971)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1Xr9uB-00038s-B8
-	for grub-devel@gnu.org; Wed, 19 Nov 2014 13:23:08 -0500
+	(envelope-from <aperry@snowmoose.com>) id 1XrCiZ-0007D9-MR
+	for grub-devel@gnu.org; Wed, 19 Nov 2014 16:23:22 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1Xr9u6-0000R0-JW
-	for grub-devel@gnu.org; Wed, 19 Nov 2014 13:23:03 -0500
-Received: from mail-la0-x22a.google.com ([2a00:1450:4010:c03::22a]:37689)
+	(envelope-from <aperry@snowmoose.com>) id 1XrCiS-0000GG-DU
+	for grub-devel@gnu.org; Wed, 19 Nov 2014 16:23:15 -0500
+Received: from outbound-relay.guardedhost.com ([2607:fe90:1:1::51]:53739)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1Xr9u6-0000Qh-8b
-	for grub-devel@gnu.org; Wed, 19 Nov 2014 13:22:58 -0500
-Received: by mail-la0-f42.google.com with SMTP id s18so1020409lam.29
-	for <grub-devel@gnu.org>; Wed, 19 Nov 2014 10:22:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=date:from:to:cc:subject:message-id:in-reply-to:references
-	:mime-version:content-type:content-transfer-encoding;
-	bh=YoE2kNyZ8bs+0YKqzE0VbkhvMBO6Lr+yQ3fn6zfeIw0=;
-	b=TvaPT+forvum2OVxG6amLYArEQFmPyBuzV238vZJiOYMFbETbUrsbxp2xH0Ww4m9Jw
-	pH4aO2srlMt9fb0MkJRWGuBXbRuGpKgnWTJdvAN2Ypyb+Mm/bLEnD9HRTZNwBBVYT7H2
-	DF70SM3C2h98YjLg4ZhdmCAhDMQ+E39Rr86BdyAHWKlUktAfeQabnwgYBX95YSBtG/k/
-	T/ZywKwuPoIMYmbva7CnRLsrLzF6dC+wJfjy5lEwbR0cez9wsR/Ne0p7j6a5NGKcnKTn
-	gcK0iW5h1qFodHVybfrVk/+CQjZA9KleGxPYN5osnTHP1cGt80m/6PTeUcMqXwpnM5NV
-	PSOw==
-X-Received: by 10.152.44.197 with SMTP id g5mr44622427lam.4.1416421377066;
-	Wed, 19 Nov 2014 10:22:57 -0800 (PST)
-Received: from opensuse.site (ppp91-76-139-38.pppoe.mtu-net.ru. [91.76.139.38])
-	by mx.google.com with ESMTPSA id lu5sm754lac.0.2014.11.19.10.22.55
-	for <multiple recipients>
-	(version=SSLv3 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Wed, 19 Nov 2014 10:22:56 -0800 (PST)
-Date: Wed, 19 Nov 2014 21:22:54 +0300
-From: Andrei Borzenkov <arvidjaar@gmail.com>
-To: Alan Perry <aperry@snowmoose.com>
-Subject: Re: HTTP with other ports
-Message-ID: <20141119212254.28eea889@opensuse.site>
-In-Reply-To: <546CD2E4.60305@snowmoose.com>
-References: <E6FB7321-6988-4F71-9278-597AB16DF483@snowmoose.com>
-	<20141119200959.5c1c05db@opensuse.site>
-	<546CD2E4.60305@snowmoose.com>
-X-Mailer: Claws Mail 3.10.1 (GTK+ 2.24.24; x86_64-suse-linux-gnu)
+	(envelope-from <aperry@snowmoose.com>) id 1XrCiS-0000G5-71
+	for grub-devel@gnu.org; Wed, 19 Nov 2014 16:23:08 -0500
+Received: from relay.omnis.com (ten-mx02.omnis.com [216.239.133.142])
+	by outbound-relay.guardedhost.com (Postfix) with ESMTP id
+	3jjcSW1FK3z40KV
+	for <grub-devel@gnu.org>; Wed, 19 Nov 2014 21:23:06 +0000 (GMT)
+Received: from alan-perrys-macbook-pro.local (174-21-146-214.tukw.qwest.net
+	[174.21.146.214]) (Authenticated sender: aperry@snowmoose.com)
+	by relay.omnis.com (Postfix) with ESMTPA id 3jjcSV0VzpzyRM
+	for <grub-devel@gnu.org>; Wed, 19 Nov 2014 21:23:05 +0000 (GMT)
+Message-ID: <546D0A39.4010902@snowmoose.com>
+Date: Wed, 19 Nov 2014 13:23:05 -0800
+From: Alan Perry <aperry@snowmoose.com>
+Organization: Snowmoose Software
+User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10.9;
+	rv:24.0) Gecko/20100101 Thunderbird/24.6.0
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+To: grub-devel@gnu.org
+Subject: Re: HTTP with other ports
+References: <E6FB7321-6988-4F71-9278-597AB16DF483@snowmoose.com>	<20141119200959.5c1c05db@opensuse.site>	<546CD2E4.60305@snowmoose.com>
+	<20141119212254.28eea889@opensuse.site>
+In-Reply-To: <20141119212254.28eea889@opensuse.site>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+X-Virus-Scanned: clamav-milter 0.98.4 at ten-mx02.omnis.com
+X-Virus-Status: Clean
+X-AntiAbuse: This header was added to track abuse,
+	please include it with any abuse report
+X-AntiAbuse-Id: 656a8df7-c9fa-47a8-8aa1-c7f49fa20cbe
 Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4010:c03::22a
-Cc: grub-devel@gnu.org
+X-Received-From: 2607:fe90:1:1::51
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -60,77 +54,67 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 19 Nov 2014 18:23:08 -0000
+X-List-Received-Date: Wed, 19 Nov 2014 21:23:23 -0000
 
-=D0=92 Wed, 19 Nov 2014 09:27:00 -0800
-Alan Perry <aperry@snowmoose.com> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
+On 11/19/14, 10:22 AM, Andrei Borzenkov wrote:
+> =D0=92 Wed, 19 Nov 2014 09:27:00 -0800
+> Alan Perry <aperry@snowmoose.com> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
+>
+>> On 11/19/14, 9:09 AM, Andrei Borzenkov wrote:
+>>> =D0=92 Wed, 19 Nov 2014 08:54:24 -0800
+>>> Alan Perry <aperry@snowmoose.com> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
+>>>
+>>>> Has anyone come up with a general way to change the port number in t=
+he http module? Right now it is hard coded to be 80, but it is very commo=
+n to do HTTP over another port number.
+>>>>
+>>>> I was thinking about extending the device name syntax for network de=
+vices
+>>> Does protocol,server:port conflict with anything? (http,server:1234)/=
+foo
+>> I separated the server from the port with a comma
+> Do you have implementation? Then send a patch for review.
 
-> On 11/19/14, 9:09 AM, Andrei Borzenkov wrote:
-> > =D0=92 Wed, 19 Nov 2014 08:54:24 -0800
-> > Alan Perry <aperry@snowmoose.com> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
-> >
-> >> Has anyone come up with a general way to change the port number in the=
- http module? Right now it is hard coded to be 80, but it is very common to=
- do HTTP over another port number.
-> >>
-> >> I was thinking about extending the device name syntax for network devi=
-ces
-> > Does protocol,server:port conflict with anything? (http,server:1234)/foo
->=20
-> I separated the server from the port with a comma
+It is more like prototype code and I need to clean it up.
 
-Do you have implementation? Then send a patch for review.
+>
+>>                                                    because that is how
+>> the protocol is separated from server.  I don't think either syntax
+>> conflicts with anything else,
+> Actually ':' does conflict with IPv6.
+>
+>>                                but I haven't been working with enough
+>> different parts of GRUB2 to really know.
+>>
+>> In my previous note, I mentioned a command for setting the default
+>> server, but I was really talking about the net_default_server env
+>> variable. Thinking about it, an alternate default port doesn't make
+>> sense because you really need to know its protocol as well.  Maybe a
+>> default protocol or protocol/port env variable that includes both allo=
+ws
+>> the alternate port for the protocol to be specified?
+>>
+> Does not
+>
+> set root=3Dprotocol,server,[?port]
+>
+> do exactly that?
 
->                                                   because that is how=20
-> the protocol is separated from server.  I don't think either syntax=20
-> conflicts with anything else,
+Yes, it can be done that way.  But I was wondering if there needs to be=20
+an protocol/port variant of net_default_server.  Or do I not understand=20
+the intended use of net_default_server?
 
-Actually ':' does conflict with IPv6.
+alan
 
->                               but I haven't been working with enough=20
-> different parts of GRUB2 to really know.
->=20
-> In my previous note, I mentioned a command for setting the default=20
-> server, but I was really talking about the net_default_server env=20
-> variable. Thinking about it, an alternate default port doesn't make=20
-> sense because you really need to know its protocol as well.  Maybe a=20
-> default protocol or protocol/port env variable that includes both allows=
-=20
-> the alternate port for the protocol to be specified?
->=20
-
-Does not
-
-set root=3Dprotocol,server,[?port]
-
-do exactly that?
-
-> alan
->=20
-> >
-> >> and/or adding a 'default port' (with a command to set it) to go with
-> > default server. I did an implementation that works for my needs but
-> > don't think it is a good general purpose implementation.
-> >> Has anyone else done work here or have ideas for using alternate port =
-numbers with HTTP?
-> >>
-> >> alan
-> >>
-> >>
-> >> _______________________________________________
-> >> Grub-devel mailing list
-> >> Grub-devel@gnu.org
-> >> https://lists.gnu.org/mailman/listinfo/grub-devel
-> >
-> > _______________________________________________
-> > Grub-devel mailing list
-> > Grub-devel@gnu.org
-> > https://lists.gnu.org/mailman/listinfo/grub-devel
->=20
->=20
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
+>
+>>>> and/or adding a 'default port' (with a command to set it) to go with
+>>> default server. I did an implementation that works for my needs but
+>>> don't think it is a good general purpose implementation.
+>>>> Has anyone else done work here or have ideas for using alternate por=
+t numbers with HTTP?
+>>>>
+>>>> alan
+>>>>
+>>>>
 
 
