@@ -1,40 +1,48 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1XruEP-0004F3-TV
-	for mharc-grub-devel@gnu.org; Fri, 21 Nov 2014 14:51:01 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:39314)
+	id 1XrvPX-0004DU-Is
+	for mharc-grub-devel@gnu.org; Fri, 21 Nov 2014 16:06:35 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:54849)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daggs@gmx.com>) id 1XruEH-00046R-Et
-	for grub-devel@gnu.org; Fri, 21 Nov 2014 14:51:00 -0500
+	(envelope-from <zub.272@gmail.com>) id 1XrvPU-0004A2-0V
+	for grub-devel@gnu.org; Fri, 21 Nov 2014 16:06:32 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <daggs@gmx.com>) id 1XruE9-0005Uq-IF
-	for grub-devel@gnu.org; Fri, 21 Nov 2014 14:50:52 -0500
-Received: from mout.gmx.net ([212.227.15.18]:55035)
+	(envelope-from <zub.272@gmail.com>) id 1XrvPT-0004Co-1L
+	for grub-devel@gnu.org; Fri, 21 Nov 2014 16:06:31 -0500
+Received: from mail-wi0-x234.google.com ([2a00:1450:400c:c05::234]:42722)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daggs@gmx.com>) id 1XruE9-0005UU-7d
-	for grub-devel@gnu.org; Fri, 21 Nov 2014 14:50:45 -0500
-Received: from [109.67.171.137] by 3capp-mailcom-bs06.server.lan (via HTTP);
-	Fri, 21 Nov 2014 20:50:42 +0100
-MIME-Version: 1.0
-Message-ID: <trinity-a0867f65-8551-4485-b281-e893bfed01fc-1416599442421@3capp-mailcom-bs06>
-From: daggs <daggs@gmx.com>
+	(envelope-from <zub.272@gmail.com>) id 1XrvPS-0004Cc-QP
+	for grub-devel@gnu.org; Fri, 21 Nov 2014 16:06:30 -0500
+Received: by mail-wi0-f180.google.com with SMTP id n3so502245wiv.7
+	for <grub-devel@gnu.org>; Fri, 21 Nov 2014 13:06:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=from:date:subject:to:message-id;
+	bh=Z7eZO9mq5rngp6N7wOD+KkDd4IgDDt7/5KSrDA+NFNw=;
+	b=uM4ScjgXP3ezQsU/LC43Bvp8q3ERprXe2ss3ngbDlIDtGWTFh8mqwR5/HKd8qOOb8P
+	RVR3AdXt4CU73lKbR7kvupFL7dLjZzpTau1QOtxyRzhdx91N/qhAxQfc47yfPrtoUCn9
+	D0n8az5IcyuYkZ4aSvAQ6p/gxRdoF8r9DATWEk+N2prJPBmIbnSUyxBb9xsVfVb8rNEE
+	hVXkQjD0rT3LFt0gBR4Au8h5UIauePr4usAn7ejHOUCBLGwWkqeVG6bP1em6LefK+qe7
+	RyOTFhtD0qm3CBvCn3skiIBAQ7cb4RvVn+xIK4FCXTY2pYf0WQIbsKkxcA82IMDHvBgY
+	4+aQ==
+X-Received: by 10.194.184.199 with SMTP id ew7mr11549991wjc.85.1416603990113; 
+	Fri, 21 Nov 2014 13:06:30 -0800 (PST)
+Received: from humel ([2002:59b0:dbd::1])
+	by mx.google.com with ESMTPSA id ga1sm674491wib.1.2014.11.21.13.06.29
+	for <grub-devel@gnu.org>
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Fri, 21 Nov 2014 13:06:29 -0800 (PST)
+Received: from zub by humel with local (Exim 4.84)
+	(envelope-from <f1d84b1e28fb1826708d7e2d53e64250100a96a4@zub.t05.sg>)
+	id 1XrvPQ-0003ij-5U
+	for grub-devel@gnu.org; Fri, 21 Nov 2014 22:06:28 +0100
+From: David Kozub <zub.272@gmail.com>
+Date: Thu, 20 Nov 2014 21:53:14 +0100
+Subject: [PATCH] grub-core/kern/arm/misc.S: fix unaligned grub_uint64_t local
+	variable
 To: grub-devel@gnu.org
-Subject: [PATCH] force lfs for posix systems.
-Content-Type: multipart/mixed;
-	boundary=rekcebs-3cf78e89-b5ce-4eea-b184-8a7b0b920139
-Date: Fri, 21 Nov 2014 20:50:42 +0100
-Importance: normal
-Sensitivity: Normal
-X-Priority: 3
-X-Provags-ID: V03:K0:wSHISAs9798TiX3qQRn3hx0OgTNaS2qwL0ItXpLgzWC
-	fSqtfyEswBSOBg94M17FIAniQlZGmUEYQZsNdJWYyTyZXx6FPk
-	4tdskMG969YWfrlrPdpfjLKm0yxXTH6wNLIkwOo2a5mvAZ44yt
-	H28i0OvWxhMEcSgFk56hX9CypittGwhJFR0+F3agtxkhlBbkkf
-	w7MTtGhj2YmWGzj7p5XIcA1P3pTzC7O8StUXo3QDS6coFy5dTD
-	bh2EHZ3c4ebRn9pfn92F+QnqiKCMBcatPEiTaNuBmWVkBAQn//
-	pEYchSeoQplv9P8LzFh2qNamA+s
-X-UI-Out-Filterresults: notjunk:1;
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic]
-X-Received-From: 212.227.15.18
+Message-Id: <E1XrvPQ-0003ij-5U@humel>
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2a00:1450:400c:c05::234
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -47,71 +55,65 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 21 Nov 2014 19:51:01 -0000
+X-List-Received-Date: Fri, 21 Nov 2014 21:06:33 -0000
 
---rekcebs-3cf78e89-b5ce-4eea-b184-8a7b0b920139
-Content-Type: text/plain; charset=UTF-8
+The unaligned local in __aeabi_uidivmod leads to a store to a 64bit
+value at an address that is not divisible by 8 (in grub_divmod64).
+The compiler most likely generates a STRD instruction to store it and
+this causes an exception.
 
-Greetings,
+Fixes Savannah bug #43632.
 
-I'd like to propose the following patch which allows grub to compiled against musl libc.
-the chance that someone will try to compile new grub in glibc-2.1 and below is pretty slim.
+This includes improvements done by Leif Lindholm.
+---
+ ChangeLog                 |  6 ++++++
+ grub-core/kern/arm/misc.S | 14 +++++++-------
+ 2 files changed, 13 insertions(+), 7 deletions(-)
 
-it was tested on grub-2.02_beta2.
-
-Thanks.
---rekcebs-3cf78e89-b5ce-4eea-b184-8a7b0b920139
-Content-Type: text/x-patch
-Content-Disposition: attachment;
- filename=0010-force_lfs_for_posix_systems.patch
-
---- a/grub-core/osdep/unix/hostdisk.c	2014-11-21 19:07:33.780000000 +0000
-+++ b/grub-core/osdep/unix/hostdisk.c	2014-11-21 19:10:48.690000000 +0000
-@@ -48,11 +48,6 @@
- #ifdef __linux__
- # include <sys/ioctl.h>         /* ioctl */
- # include <sys/mount.h>
--# if !defined(__GLIBC__) || \
--        ((__GLIBC__ < 2) || ((__GLIBC__ == 2) && (__GLIBC_MINOR__ < 1)))
--/* Maybe libc doesn't have large file support.  */
--#  include <linux/unistd.h>     /* _llseek */
--# endif /* (GLIBC < 2) || ((__GLIBC__ == 2) && (__GLIBC_MINOR < 1)) */
- #endif /* __linux__ */
+diff --git a/ChangeLog b/ChangeLog
+index 6fbec06..8728c04 100644
+--- a/ChangeLog
++++ b/ChangeLog
+@@ -1,3 +1,9 @@
++2014-11-21  David Kozub  <zub.272@gmail.com>
++
++	* grub-core/kern/arm/misc.S: fix unaligned 64bit local variable
++	in __aeabi_uidivmod
++	Fixes Savannah bug #43632.
++
+ 2014-11-20  Andrei Borzenkov  <arvidjaar@gmail.com>
  
- grub_uint64_t
-@@ -79,24 +74,6 @@ grub_util_get_fd_size (grub_util_fd_t fd
-   return st.st_size;
- }
+ 	* tests/util/grub-fs-tester.in: Consistently print output
+diff --git a/grub-core/kern/arm/misc.S b/grub-core/kern/arm/misc.S
+index 8943cc3..16b6f8e 100644
+--- a/grub-core/kern/arm/misc.S
++++ b/grub-core/kern/arm/misc.S
+@@ -60,17 +60,17 @@ FUNCTION(__aeabi_lmul)
  
--#if defined(__linux__) && (!defined(__GLIBC__) || \
--        ((__GLIBC__ < 2) || ((__GLIBC__ == 2) && (__GLIBC_MINOR__ < 1))))
--  /* Maybe libc doesn't have large file support.  */
--int
--grub_util_fd_seek (grub_util_fd_t fd, grub_uint64_t off)
--{
--  loff_t offset, result;
--  static int _llseek (uint filedes, ulong hi, ulong lo,
--		      loff_t *res, uint wh);
--  _syscall5 (int, _llseek, uint, filedes, ulong, hi, ulong, lo,
--	     loff_t *, res, uint, wh);
--
--  offset = (loff_t) off;
--  if (_llseek (fd, offset >> 32, offset & 0xffffffff, &result, SEEK_SET))
--    return -1;
--  return GRUB_ERR_NONE;
--}
--#else
- int
- grub_util_fd_seek (grub_util_fd_t fd, grub_uint64_t off)
- {
-@@ -107,8 +84,6 @@ grub_util_fd_seek (grub_util_fd_t fd, gr
+ 	.macro division parent
  
-   return 0;
- }
--#endif
--
+-        stmfd   sp!, {lr}
+-        sub     sp, sp, #12
++        sub     sp, sp, #8      @ Allocate naturally aligned 64-bit space
++        stmfd   sp!, {r3,lr}    @ Dummy r3 to maintain stack alignment
++        add     r3, sp, #8      @ Set r3 to address of 64-bit space
++        str     r3, [sp]        @ Stack parameter, pointer to 64-bit space
+         mov     r2, r1
+-        add     r1, sp, #4
+-        str     r1, [sp, #0]
+         mov     r1, #0
+         mov     r3, #0
+         bl      \parent
+-	ldr     r1, [sp, #4]
+-        add     sp, sp, #12
+-        ldmfd   sp!, {lr}
++        ldr     r1, [sp, #8]    @ Extract remainder
++        ldmfd   sp!, {r3,lr}    @ Pop into an unused arg/scratch register
++        add     sp, sp, #8
+         bx      lr
+ 	.endm
  
- /* Read LEN bytes from FD in BUF. Return less than or equal to zero if an
-    error occurs, otherwise return LEN.  */
---rekcebs-3cf78e89-b5ce-4eea-b184-8a7b0b920139--
+-- 
+2.1.1
+
 
