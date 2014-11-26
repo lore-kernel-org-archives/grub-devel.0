@@ -1,55 +1,37 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1XtEXd-00051W-KJ
-	for mharc-grub-devel@gnu.org; Tue, 25 Nov 2014 06:44:21 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:44152)
+	id 1XtcdW-0008TZ-NC
+	for mharc-grub-devel@gnu.org; Wed, 26 Nov 2014 08:28:02 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:58997)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1XtEXO-00050M-Ph
-	for grub-devel@gnu.org; Tue, 25 Nov 2014 06:44:11 -0500
+	(envelope-from <lersek@redhat.com>) id 1XtYRl-0007i1-Dr
+	for grub-devel@gnu.org; Wed, 26 Nov 2014 03:59:43 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1XtEXJ-0006P5-W6
-	for grub-devel@gnu.org; Tue, 25 Nov 2014 06:44:06 -0500
-Received: from mail-wi0-f180.google.com ([209.85.212.180]:34000)
+	(envelope-from <lersek@redhat.com>) id 1XtYRf-0003DI-9D
+	for grub-devel@gnu.org; Wed, 26 Nov 2014 03:59:37 -0500
+Received: from mx1.redhat.com ([209.132.183.28]:58025)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1XtEXJ-0006Ov-Pw
-	for grub-devel@gnu.org; Tue, 25 Nov 2014 06:44:01 -0500
-Received: by mail-wi0-f180.google.com with SMTP id n3so1132271wiv.1
-	for <grub-devel@gnu.org>; Tue, 25 Nov 2014 03:44:00 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20130820;
-	h=x-gm-message-state:date:from:to:subject:message-id:references
-	:mime-version:content-type:content-disposition:in-reply-to
-	:user-agent;
-	bh=tzfEFcb/XbXV+T1j9PVx8nhXNtACiloXfCiZdkeAUMo=;
-	b=loN0hX6MGC7v+X+T3x4Mdxjd81g6Xnjx+RfXxyD6prS5ASA/8K+Q5hi6RaPYTJO6D3
-	unDv/JYpnnefkO9/pun/F4fjwK+fBIzMwPEkvLirBDiNbtFKu3xZTCvMcgTwaBM7mfx3
-	oWJNsBl33IUzFbgtFVFhaEXvDPSk0A1Ah2TwwMRnihuyS0wIVmgjIxEvY0r3LN//EJsg
-	GjLMTbgApC9ISfQuBpr1z61mAmcEgBzlgwe9Cw/hAv1XOi8KGQU7MiaN5T/lTUvaY35q
-	kzspYzLw3lFGBcwkF0/OYKQG9DNnKDMPafUYIwm1sHixolqmED8uBBNs3yHBF9G6XUsY
-	U9Eg==
-X-Gm-Message-State: ALoCoQl7PnkJO/J9zpbjoSZ1D7QRHqABZWA2pAFeTtp0EYApoWQCJLzu8B0RJsh9+kayN3k5lrzG
-X-Received: by 10.180.80.133 with SMTP id r5mr30197114wix.20.1416915840790;
-	Tue, 25 Nov 2014 03:44:00 -0800 (PST)
-Received: from bivouac.eciton.net (bivouac.eciton.net.
-	[2a00:1098:0:86:1000:23:0:2])
-	by mx.google.com with ESMTPSA id d2sm1527566wjs.32.2014.11.25.03.43.59
-	for <grub-devel@gnu.org>
-	(version=TLSv1.2 cipher=RC4-SHA bits=128/128);
-	Tue, 25 Nov 2014 03:43:59 -0800 (PST)
-Date: Tue, 25 Nov 2014 11:43:57 +0000
-From: Leif Lindholm <leif.lindholm@linaro.org>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH] grub-core/kern/arm/misc.S: fix unaligned grub_uint64_t
-	local variable
-Message-ID: <20141125114357.GD2361@bivouac.eciton.net>
-References: <E1XrvPQ-0003ij-5U@humel>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <E1XrvPQ-0003ij-5U@humel>
-User-Agent: Mutt/1.5.21 (2010-09-15)
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-	[fuzzy]
-X-Received-From: 209.85.212.180
+	(envelope-from <lersek@redhat.com>) id 1XtYRf-0003DE-1s
+	for grub-devel@gnu.org; Wed, 26 Nov 2014 03:59:31 -0500
+Received: from int-mx09.intmail.prod.int.phx2.redhat.com
+	(int-mx09.intmail.prod.int.phx2.redhat.com [10.5.11.22])
+	by mx1.redhat.com (8.14.4/8.14.4) with ESMTP id sAQ8xTVv021779
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256
+	verify=FAIL); Wed, 26 Nov 2014 03:59:29 -0500
+Received: from lacos-laptop-7.usersys.redhat.com (ovpn-116-63.ams2.redhat.com
+	[10.36.116.63])
+	by int-mx09.intmail.prod.int.phx2.redhat.com (8.14.4/8.14.4) with ESMTP
+	id sAQ8xP8t002343; Wed, 26 Nov 2014 03:59:26 -0500
+From: Laszlo Ersek <lersek@redhat.com>
+To: grub-devel@gnu.org, vkuznets@redhat.com, decui@microsoft.com,
+	pjones@redhat.com, lersek@redhat.com
+Subject: [PATCH] calibrate_tsc(): use the Stall() EFI boot service on
+	GRUB_MACHINE_EFI
+Date: Wed, 26 Nov 2014 09:59:21 +0100
+Message-Id: <1416992361-4167-1-git-send-email-lersek@redhat.com>
+X-Scanned-By: MIMEDefang 2.68 on 10.5.11.22
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
+X-Received-From: 209.132.183.28
+X-Mailman-Approved-At: Wed, 26 Nov 2014 08:28:01 -0500
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -62,76 +44,77 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 25 Nov 2014 11:44:19 -0000
+X-List-Received-Date: Wed, 26 Nov 2014 08:59:43 -0000
 
-On Thu, Nov 20, 2014 at 09:53:14PM +0100, David Kozub wrote:
-> The unaligned local in __aeabi_uidivmod leads to a store to a 64bit
-> value at an address that is not divisible by 8 (in grub_divmod64).
-> The compiler most likely generates a STRD instruction to store it and
-> this causes an exception.
-> 
-> Fixes Savannah bug #43632.
+HyperV Gen2 virtual machines have no PIT; guest code should rely on UEFI
+services instead.
 
-I agree with this patch - am I OK to push?
+RHBZ: https://bugzilla.redhat.com/show_bug.cgi?id=1150698
+RHBZ: https://bugzilla.redhat.com/show_bug.cgi?id=1160128
+Signed-off-by: Laszlo Ersek <lersek@redhat.com>
+---
 
-/
-    Leif
+Notes:
+    Please note that I'm not subscribed to the list.
+
+ grub-core/kern/i386/tsc.c | 20 ++++++++++++++++----
+ 1 file changed, 16 insertions(+), 4 deletions(-)
+
+diff --git a/grub-core/kern/i386/tsc.c b/grub-core/kern/i386/tsc.c
+index 3a4cae6..e499648 100644
+--- a/grub-core/kern/i386/tsc.c
++++ b/grub-core/kern/i386/tsc.c
+@@ -26,9 +26,14 @@
+ #include <grub/i386/tsc.h>
+ #include <grub/i386/cpuid.h>
+ #ifdef GRUB_MACHINE_XEN
+-#include <grub/xen.h>
++# include <grub/xen.h>
+ #else
+-#include <grub/i386/pit.h>
++# ifdef GRUB_MACHINE_EFI
++#  include <grub/efi/efi.h>
++#  include <grub/efi/api.h>
++# else
++#  include <grub/i386/pit.h>
++# endif
+ #endif
+ #include <grub/cpu/io.h>
  
-> This includes improvements done by Leif Lindholm.
-> ---
->  ChangeLog                 |  6 ++++++
->  grub-core/kern/arm/misc.S | 14 +++++++-------
->  2 files changed, 13 insertions(+), 7 deletions(-)
-> 
-> diff --git a/ChangeLog b/ChangeLog
-> index 6fbec06..8728c04 100644
-> --- a/ChangeLog
-> +++ b/ChangeLog
-> @@ -1,3 +1,9 @@
-> +2014-11-21  David Kozub  <zub.272@gmail.com>
-> +
-> +	* grub-core/kern/arm/misc.S: fix unaligned 64bit local variable
-> +	in __aeabi_uidivmod
-> +	Fixes Savannah bug #43632.
-> +
->  2014-11-20  Andrei Borzenkov  <arvidjaar@gmail.com>
->  
->  	* tests/util/grub-fs-tester.in: Consistently print output
-> diff --git a/grub-core/kern/arm/misc.S b/grub-core/kern/arm/misc.S
-> index 8943cc3..16b6f8e 100644
-> --- a/grub-core/kern/arm/misc.S
-> +++ b/grub-core/kern/arm/misc.S
-> @@ -60,17 +60,17 @@ FUNCTION(__aeabi_lmul)
->  
->  	.macro division parent
->  
-> -        stmfd   sp!, {lr}
-> -        sub     sp, sp, #12
-> +        sub     sp, sp, #8      @ Allocate naturally aligned 64-bit space
-> +        stmfd   sp!, {r3,lr}    @ Dummy r3 to maintain stack alignment
-> +        add     r3, sp, #8      @ Set r3 to address of 64-bit space
-> +        str     r3, [sp]        @ Stack parameter, pointer to 64-bit space
->          mov     r2, r1
-> -        add     r1, sp, #4
-> -        str     r1, [sp, #0]
->          mov     r1, #0
->          mov     r3, #0
->          bl      \parent
-> -	ldr     r1, [sp, #4]
-> -        add     sp, sp, #12
-> -        ldmfd   sp!, {lr}
-> +        ldr     r1, [sp, #8]    @ Extract remainder
-> +        ldmfd   sp!, {r3,lr}    @ Pop into an unused arg/scratch register
-> +        add     sp, sp, #8
->          bx      lr
->  	.endm
->  
-> -- 
-> 2.1.1
-> 
-> 
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
+@@ -72,8 +77,14 @@ grub_cpu_is_tsc_supported (void)
+ #ifndef GRUB_MACHINE_XEN
+ 
+ static void
+-grub_pit_wait (grub_uint16_t tics)
++grub_stall (grub_uint16_t tics)
+ {
++# ifdef GRUB_MACHINE_EFI
++  grub_uint64_t microseconds;
++
++  microseconds = (grub_uint64_t)tics * 1000 * 1000 * 3 / 3579545;
++  efi_call_1 (grub_efi_system_table->boot_services->stall, microseconds);
++# else
+   /* Disable timer2 gate and speaker.  */
+   grub_outb (grub_inb (GRUB_PIT_SPEAKER_PORT)
+ 	     & ~ (GRUB_PIT_SPK_DATA | GRUB_PIT_SPK_TMR2),
+@@ -97,6 +108,7 @@ grub_pit_wait (grub_uint16_t tics)
+   grub_outb (grub_inb (GRUB_PIT_SPEAKER_PORT)
+ 	     & ~ (GRUB_PIT_SPK_DATA | GRUB_PIT_SPK_TMR2),
+              GRUB_PIT_SPEAKER_PORT);
++# endif
+ }
+ #endif
+ 
+@@ -119,7 +131,7 @@ calibrate_tsc (void)
+   grub_uint64_t end_tsc;
+ 
+   tsc_boot_time = grub_get_tsc ();
+-  grub_pit_wait (0xffff);
++  grub_stall (0xffff);
+   end_tsc = grub_get_tsc ();
+ 
+   grub_tsc_rate = grub_divmod64 ((55ULL << 32), end_tsc - tsc_boot_time, 0);
+-- 
+1.8.3.1
+
 
