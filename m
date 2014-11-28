@@ -1,52 +1,39 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1XuPGN-00051x-Jb
-	for mharc-grub-devel@gnu.org; Fri, 28 Nov 2014 12:23:23 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:52613)
+	id 1XuPJ5-0005zA-FJ
+	for mharc-grub-devel@gnu.org; Fri, 28 Nov 2014 12:26:11 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:54503)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1XuPGG-00050M-F3
-	for grub-devel@gnu.org; Fri, 28 Nov 2014 12:23:22 -0500
+	(envelope-from <ijc@hellion.org.uk>) id 1XuPIy-0005ui-AR
+	for grub-devel@gnu.org; Fri, 28 Nov 2014 12:26:10 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1XuPGA-0003xG-IN
-	for grub-devel@gnu.org; Fri, 28 Nov 2014 12:23:16 -0500
-Received: from mail-la0-x22d.google.com ([2a00:1450:4010:c03::22d]:51270)
-	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1XuPGA-0003x3-Ak
-	for grub-devel@gnu.org; Fri, 28 Nov 2014 12:23:10 -0500
-Received: by mail-la0-f45.google.com with SMTP id gq15so6030095lab.18
-	for <grub-devel@gnu.org>; Fri, 28 Nov 2014 09:23:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=date:from:to:cc:subject:message-id:in-reply-to:references
-	:mime-version:content-type:content-transfer-encoding;
-	bh=zpHevK750aq+VHAkO0sPBL5Ykq8qAqX/e6yVhDI43Wg=;
-	b=TIzkwxAX3g6Ff82iDWQoGBPtWLrj8pwXc3UDq2cQGY7Nx5Zx1s/ap7wZoKM4sKtlLw
-	f9OxG54Ix3doN2nk5Dc2uoBLdaGAJkp8gNJnKz292naAlIiyl4WzDw76WpoXm2vKcZQz
-	XR3NFaiar02Pd0vFREHmudVVOOn+Oy8Oy6O0u4vqC0zXvuNOlF/tbR1vrtuzqF/1+epR
-	hVFCQNhctI6zFr6wHHFO19E+lzWaUVlVwrA96ooAdpx5v2+3YtKZP3RBu53EebVhtVYN
-	AQkcLi5PSbHPyRVXiXaaZFagrSFuadcgFGK4210R1u9I/ounwXTBomApxVpH9sA1s6gi
-	s4lg==
-X-Received: by 10.152.2.41 with SMTP id 9mr43934519lar.47.1417195389606;
-	Fri, 28 Nov 2014 09:23:09 -0800 (PST)
-Received: from opensuse.site (ppp91-76-149-193.pppoe.mtu-net.ru.
-	[91.76.149.193])
-	by mx.google.com with ESMTPSA id xh2sm2745849lbb.7.2014.11.28.09.23.08
-	for <multiple recipients>
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Fri, 28 Nov 2014 09:23:08 -0800 (PST)
-Date: Fri, 28 Nov 2014 20:23:07 +0300
-From: Andrei Borzenkov <arvidjaar@gmail.com>
-To: Michael Chang <mchang@suse.com>
-Subject: Re: [PATCH] send router solicitation for ipv6 address autoconf v2
-Message-ID: <20141128202307.2110d2a8@opensuse.site>
-In-Reply-To: <1416297788-10783-1-git-send-email-mchang@suse.com>
-References: <1416297788-10783-1-git-send-email-mchang@suse.com>
-X-Mailer: Claws Mail 3.11.0 (GTK+ 2.24.25; x86_64-suse-linux-gnu)
-MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+	(envelope-from <ijc@hellion.org.uk>) id 1XuPIs-0005dM-Kp
+	for grub-devel@gnu.org; Fri, 28 Nov 2014 12:26:04 -0500
+Received: from [2001:41c8:1:628a::89] (port=41020
+	helo=benson.vm.bytemark.co.uk) by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <ijc@hellion.org.uk>) id 1XuPIs-0005cn-FN
+	for grub-devel@gnu.org; Fri, 28 Nov 2014 12:25:58 -0500
+Received: from [185.25.64.249] (helo=kazak)
+	by benson.vm.bytemark.co.uk with esmtpsa
+	(TLS1.0:RSA_AES_128_CBC_SHA1:16) (Exim 4.72)
+	(envelope-from <ijc@hellion.org.uk>)
+	id 1XuPIr-00036z-5Z; Fri, 28 Nov 2014 17:25:57 +0000
+Message-ID: <1417195555.23604.69.camel@hellion.org.uk>
+Subject: Re: [PATCH] grub-install: Include all decompressor modules in pvxen
+	core image.
+From: Ian Campbell <ijc@hellion.org.uk>
+To: Andrei Borzenkov <arvidjaar@gmail.com>
+Date: Fri, 28 Nov 2014 17:25:55 +0000
+In-Reply-To: <20141128200952.31d2c6be@opensuse.site>
+References: <1417163614-22703-1-git-send-email-ijc@hellion.org.uk>
+	<20141128200952.31d2c6be@opensuse.site>
+Content-Type: text/plain; charset="UTF-8"
+X-Mailer: Evolution 3.12.7-1 
+Mime-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4010:c03::22d
-Cc: grub-devel@gnu.org
+X-Received-From: 2001:41c8:1:628a::89
+Cc: 755256@bugs.debian.org, grub-devel@gnu.org
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -59,24 +46,76 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 28 Nov 2014 17:23:22 -0000
+X-List-Received-Date: Fri, 28 Nov 2014 17:26:10 -0000
 
-=D0=92 Tue, 18 Nov 2014 16:03:08 +0800
-Michael Chang <mchang@suse.com> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
-
-> Many routers have long router advertisment interval configured by
-> default. The Neighbor Discovery protocol (RFC4861) has defined default
-> MaxRtrAdvInterval value as 600 seconds and
-> MinRtrAdvInterval as 0.33*MaxRtrAdvInterval. This makes
-> net_ipv6_autoconf fails more often than not as currently it passively
-> listens the RA message to perfom address autoconfiguration.
+On Fri, 2014-11-28 at 20:09 +0300, Andrei Borzenkov wrote:
+> =D0=92 Fri, 28 Nov 2014 08:33:34 +0000
+> Ian Campbell <ijc@hellion.org.uk> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
 >=20
-> This patch tries to send router solicitation to overcome the problem of
-> long RA interval.
+> > From: Ian Campbell <ijc@debian.org>
+> >=20
+> > This avoids needing to update all the native update-grub stanzas to als=
+o probe
+> > for and arrange to load the relevant decompressor, which would be waste=
+ful on
+> > native boots.
+> >=20
 >=20
-> v2:
-> use cpu_to_be macro for network byte order conversion
-> add missing error handling
+> Could you give some more details why you need it?
 
-pushed
+In order to boot a Linux kernel under Xen grub needs to extract the ELF
+file from the bzImage payload, which is compressed.
+
+The compression algo is a kernel compile time option, gz and xz are the
+most probably ones today.
+
+> > +push_all_decompressor_modules(void)
+> > +{
+> > +  grub_install_push_module ("gzio");
+> > +  grub_install_push_module ("xzio");
+> > +  grub_install_push_module ("lzopio");
+> > +}
+> > +
+>=20
+> It is not enough. Some of them need another modules that are autoloaded
+> by normal.
+
+autoloading should work, I think.
+
+But if not -- how can one determine which modules are required and/or
+arrange for them to be added automatically?
+
+>=20
+> > +static void
+> >  probe_mods (grub_disk_t disk)
+> >  {
+> >    grub_partition_t part;
+> > @@ -1228,6 +1236,23 @@ main (int argc, char *argv[])
+> >  	}
+> >      }
+> > =20
+> > +
+> > +  switch (platform)
+> > +    {
+> > +    case GRUB_INSTALL_PLATFORM_I386_XEN:
+> > +    case GRUB_INSTALL_PLATFORM_X86_64_XEN:
+> > +      /* When booting a Xen PV kernel grub may need to decompress the
+> > +       * kernel which may use a variety of algorithmns. Since we try
+> > +       * to reuse the native grub.cfg files rather than trying to
+> > +       * insmod the relevant decompressors on the fly we build them
+> > +       * into the core image. This means we avoid needlessly loading
+> > +       * modules on native. */
+> > +      push_all_decompressor_modules();
+> > +      break;
+> > +    default:
+> > +      break;
+> > +    }
+> > +
+> >    grub_install_copy_files (grub_install_source_directory,
+> >  			   grubdir, platform);
+> > =20
+>=20
+>=20
+
+
 
