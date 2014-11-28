@@ -1,53 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1XuSXg-0005N1-KC
-	for mharc-grub-devel@gnu.org; Fri, 28 Nov 2014 15:53:28 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:58853)
+	id 1XuSXk-0005Td-4r
+	for mharc-grub-devel@gnu.org; Fri, 28 Nov 2014 15:53:32 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:58915)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1XuSXX-0005Dh-BQ
-	for grub-devel@gnu.org; Fri, 28 Nov 2014 15:53:25 -0500
+	(envelope-from <phcoder@gmail.com>) id 1XuSXd-0005Gu-Eu
+	for grub-devel@gnu.org; Fri, 28 Nov 2014 15:53:29 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1XuSXQ-0004SZ-CD
-	for grub-devel@gnu.org; Fri, 28 Nov 2014 15:53:19 -0500
-Received: from mail-wg0-x233.google.com ([2a00:1450:400c:c00::233]:33311)
+	(envelope-from <phcoder@gmail.com>) id 1XuSXY-0004UY-Oc
+	for grub-devel@gnu.org; Fri, 28 Nov 2014 15:53:25 -0500
+Received: from mail-wg0-x22c.google.com ([2a00:1450:400c:c00::22c]:53919)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1XuSXQ-0004SQ-5E
-	for grub-devel@gnu.org; Fri, 28 Nov 2014 15:53:12 -0500
-Received: by mail-wg0-f51.google.com with SMTP id k14so9539221wgh.24
-	for <grub-devel@gnu.org>; Fri, 28 Nov 2014 12:53:11 -0800 (PST)
+	(envelope-from <phcoder@gmail.com>) id 1XuSXY-0004UM-HR
+	for grub-devel@gnu.org; Fri, 28 Nov 2014 15:53:20 -0500
+Received: by mail-wg0-f44.google.com with SMTP id b13so9765814wgh.31
+	for <grub-devel@gnu.org>; Fri, 28 Nov 2014 12:53:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=message-id:date:from:user-agent:mime-version:to:subject:references
 	:in-reply-to:content-type;
-	bh=cOXDrbkenoPUVBrV1ASY1NFdpCSMbWyxFxSTZBNosF4=;
-	b=KyZhDVRQUgSCft779lq0weya56vgOPQvsbxLYHisRrCv1PGZbbuRBoOJP6i73qHPvt
-	a1wpkcP5bSwknGp48AHkzqPWCVAU8sikuiPKATkzmyEttDAQEyr6ZqhwtvqnfIelmV0N
-	j2u0JXLFuNG1/2wjO+KhLAI3/LeGN+JzDuX9yTk7lhc9z2+XBjhFf+1rOCKY3hkzbVxt
-	SsM/HghU3qzM4yhjc3GdHc0BKZjl+3eLwcZvsAaLzOE26BhzbxkWjIuzyY9F2K1sVtGe
-	HGdKE7V937I93rPKqLdoYD6M+3XAlQsePB3Lh+gc4EHeQC8ZsBOfMsZOWn4EcBqToqbr
-	jTCQ==
-X-Received: by 10.180.96.41 with SMTP id dp9mr55106883wib.13.1417207991517;
-	Fri, 28 Nov 2014 12:53:11 -0800 (PST)
+	bh=ytma+4ChvQRoDkpdadbcz/l4Heq6FKNExgk+Fy0e85I=;
+	b=ytJqZ/PetlQJ9rkSOI0Zhv3BG3pYmrz6vgHFNc8K22glC1XDonGPZOi3cJsKwaslLc
+	ldprmR20Ku9/EV9NdHfuyatqtaXsF2UfAaDoe1vMZpY71K+zir12CUvpI6nUjzhwJoI6
+	1E4C0LVD3RwmeD+sWQVCIyb3oKXP5+i+6rP5d8OJEIUKUv80ce6RSjCCGj1+x7KjhLOy
+	IW14Ts107Tvb7FOLjNwJBIkZREK2J+oP/IQW8qsozQKx/BfeUfTeaR1VDTIs/1DrjqOR
+	YTol8smHG3Qbs4XG+3+PmH1yXrCdfKkTgwZcdaPONCScbaSSaVqDEXsqzB5RgB13pmy0
+	uhaA==
+X-Received: by 10.194.77.233 with SMTP id v9mr71113991wjw.24.1417207999889;
+	Fri, 28 Nov 2014 12:53:19 -0800 (PST)
 Received: from [10.222.38.128] ([212.213.198.101])
-	by mx.google.com with ESMTPSA id vm8sm16491936wjc.6.2014.11.28.12.53.10
+	by mx.google.com with ESMTPSA id hn2sm16494519wjc.5.2014.11.28.12.53.18
 	for <grub-devel@gnu.org>
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Fri, 28 Nov 2014 12:53:10 -0800 (PST)
-Message-ID: <5478CA6D.9020904@gmail.com>
-Date: Fri, 28 Nov 2014 21:18:05 +0200
+	Fri, 28 Nov 2014 12:53:19 -0800 (PST)
+Message-ID: <5478CEA3.4060108@gmail.com>
+Date: Fri, 28 Nov 2014 21:36:03 +0200
 From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
 	<phcoder@gmail.com>
 User-Agent: Mozilla/5.0 (X11; Linux x86_64;
 	rv:31.0) Gecko/20100101 Icedove/31.2.0
 MIME-Version: 1.0
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: grub-core/osdep/unix/hostdisk.c: remove support for ancient glibc
-References: <20141121200040.GA4858@euler>
-In-Reply-To: <20141121200040.GA4858@euler>
+Subject: Re: Patch to support GELI passphrase passthrough
+References: <5447E580.1010409@pcbsd.org>	<20141022214724.19df0c1f@opensuse.site>	<5447EE4F.5010002@pcbsd.org>
+	<544E5D16.2070306@pcbsd.org>
+In-Reply-To: <544E5D16.2070306@pcbsd.org>
 Content-Type: multipart/signed; micalg=pgp-sha512;
 	protocol="application/pgp-signature";
-	boundary="89AoUW4wtEQ4pbjdnTdEcjcdX6KFdmVg6"
+	boundary="cR2MTExHheD2IXa1caOutf4rwhU9t1TWK"
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:400c:c00::233
+X-Received-From: 2a00:1450:400c:c00::22c
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -60,93 +61,98 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 28 Nov 2014 20:53:26 -0000
+X-List-Received-Date: Fri, 28 Nov 2014 20:53:30 -0000
 
 This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---89AoUW4wtEQ4pbjdnTdEcjcdX6KFdmVg6
+--cR2MTExHheD2IXa1caOutf4rwhU9t1TWK
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-On 21.11.2014 22:00, Felix Janda wrote:
-> Hello,
+On 27.10.2014 16:56, Kris Moore wrote:
+> On 10/22/2014 13:50, Kris Moore wrote:
+>> On 10/22/2014 13:47, Andrei Borzenkov wrote:
+>>> =D0=92 Wed, 22 Oct 2014 13:12:32 -0400
+>>> Kris Moore <kris@pcbsd.org> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
+>>>
+>>>> Hey, just a small patch to submit today. If you rather I send this t=
+o
+>>>> the bug tracker then I can do that also.
+>>>>
+>>>> This patch allows exporting the FreeBSD GELI passphrase to the kerne=
+l
+>>>> environment, which we will be doing in PC-BSD to avoid prompting for=
+ the
+>>>> passphrase a second time at bootup.
+>>>>
+>>>>    if (!grub_password_get (passphrase, MAX_PASSPHRASE))
+>>>>      return grub_error (GRUB_ERR_BAD_ARGUMENT, "Passphrase not suppl=
+ied");
+>>>> =20
+>>>> +  /* Set the GELI passphrase to GRUB env, for passing to FreeBSD ke=
+rnel */
+>>>> +  grub_env_set ("gelipassphrase", passphrase);
+>>>> +
+>>> If I read BSD loader correctly, this should be kFreeBSD.gelipassphras=
+e.
+>>> Is geli freebsd-specific?
+>>>
+>>>>    /* Calculate the PBKDF2 of the user supplied passphrase.  */
+>>>>    if (grub_le_to_cpu32 (header.niter) !=3D 0)
+>>>>      {
+>>> It sounds more logical to export it after it has been verified?
+>>>
+>>> I tried to find out about this "gelipassphrase" kernel variable but d=
+id
+>>> not find anything. Is it already used anywhere?
+>>>
+>>>> Let me know if you have any suggestions or need any changes. I'm
+>>>> currently hacking on support for EFI framebuffer settings to be pass=
+ed
+>>>> to FreeBSD kernel as well, will send patches once I get things worki=
+ng
+>>>> there.
+>>>>
+>>> _______________________________________________
+>>> Grub-devel mailing list
+>>> Grub-devel@gnu.org
+>>> https://lists.gnu.org/mailman/listinfo/grub-devel
+>> Well, this patch just makes the variable available to grub.cfg file,
+>> then we do some stuff there like this:
+>>
+>> set kFreeBSD.kern.geom.eli.passphrase=3D<passphrase>
+>>
+>> The patch for support in FreeBSD should be in HEAD soon, but here it i=
+s
+>> if you want to take a look:
+>>
+>> https://github.com/pcbsd/freebsd/commit/79f4efcf6a7d4268781adc227d76ed=
+9f7f0b685d
+>>
 >=20
-> the file grub-core/osdep/unix/hostdisk.c has special code for glibc<2.1=
-,
-> which gets also pulled in for other libcs (such as musl libc) and makes=
+> Any further thoughts on this patch? The FreeBSD integration hit HEAD a
+> few days back.
+>=20
+> https://github.com/freebsd/freebsd/commit/bdb0ac02b9fd8f331fa70c8a4c294=
+95b7ee43293
+>=20
+> The reason I don't export the variable directly is so that when GRUB is=
 
-> compilation fail for them because the code uses glibc internals. The
-> easiest way to fix is just to remove the code as the below patch does.
+> used to boot older versions of FreeBSD we don't set that variable, wher=
+e
+> it isn't cleared from kernel memory. I would rather users enable it in
+> their grub.cfg manually, just so they know what it is doing.
 >=20
-Don't assume that nobody will try to compile with ancient glibc. If you
-want to raise the supported version for glibc you need to add a
-configure check for presence of long offsets to configure and fail it if
-it's not available. It should also be documented in INSTALL.
-> --Felix
+How do you propose to handle the case of multiple geli disks? Perhaps it
+makes more sense to add a command line flag to cryptomount to save
+passphrase? Or to have the name of variable derived from UUID and/or
+disk name (both can coexist)
 >=20
-> diff -ur a/grub-2.02~beta2/grub-core/osdep/unix/hostdisk.c b/grub-2.02~=
-beta2/grub-core/osdep/unix/hostdisk.c
-> --- a/grub-2.02~beta2/grub-core/osdep/unix/hostdisk.c
-> +++ b/grub-2.02~beta2/grub-core/osdep/unix/hostdisk.c
-> @@ -48,11 +48,6 @@
->  #ifdef __linux__
->  # include <sys/ioctl.h>         /* ioctl */
->  # include <sys/mount.h>
-> -# if !defined(__GLIBC__) || \
-> -        ((__GLIBC__ < 2) || ((__GLIBC__ =3D=3D 2) && (__GLIBC_MINOR__ =
-< 1)))
-> -/* Maybe libc doesn't have large file support.  */
-> -#  include <linux/unistd.h>     /* _llseek */
-> -# endif /* (GLIBC < 2) || ((__GLIBC__ =3D=3D 2) && (__GLIBC_MINOR < 1)=
-) */
->  #endif /* __linux__ */
-> =20
->  grub_uint64_t
-> @@ -79,24 +74,6 @@
->    return st.st_size;
->  }
-> =20
-> -#if defined(__linux__) && (!defined(__GLIBC__) || \
-> -        ((__GLIBC__ < 2) || ((__GLIBC__ =3D=3D 2) && (__GLIBC_MINOR__ =
-< 1))))
-> -  /* Maybe libc doesn't have large file support.  */
-> -int
-> -grub_util_fd_seek (grub_util_fd_t fd, grub_uint64_t off)
-> -{
-> -  loff_t offset, result;
-> -  static int _llseek (uint filedes, ulong hi, ulong lo,
-> -		      loff_t *res, uint wh);
-> -  _syscall5 (int, _llseek, uint, filedes, ulong, hi, ulong, lo,
-> -	     loff_t *, res, uint, wh);
-> -
-> -  offset =3D (loff_t) off;
-> -  if (_llseek (fd, offset >> 32, offset & 0xffffffff, &result, SEEK_SE=
-T))
-> -    return -1;
-> -  return GRUB_ERR_NONE;
-> -}
-> -#else
->  int
->  grub_util_fd_seek (grub_util_fd_t fd, grub_uint64_t off)
->  {
-> @@ -107,7 +84,6 @@
-> =20
->    return 0;
->  }
-> -#endif
-> =20
-> =20
->  /* Read LEN bytes from FD in BUF. Return less than or equal to zero if=
- an
 >=20
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
 >=20
 
 
 
---89AoUW4wtEQ4pbjdnTdEcjcdX6KFdmVg6
+--cR2MTExHheD2IXa1caOutf4rwhU9t1TWK
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="signature.asc"
@@ -154,10 +160,10 @@ Content-Disposition: attachment; filename="signature.asc"
 -----BEGIN PGP SIGNATURE-----
 Version: GnuPG v1
 
-iF4EAREKAAYFAlR4ym0ACgkQmBXlbbo5nOvRGwD/fGyGazr0yl+m5cpjJRK+UHGU
-Iv9m9ixasHtkgN32v0sBAKYULROQcklQL569tnUThuDGKJFgU0Y8JLk/Uua8FC7j
-=2mkS
+iF4EAREKAAYFAlR4zqMACgkQmBXlbbo5nOvqcwD9FIbkWRK3Pu9fDqmncSnzqjT9
+qA59ItbOTKtaO2y/XzUA/iMff/zcm/iccvv9hD8eKzkR952oQzQUEzoyqY0C0yo6
+=/z1w
 -----END PGP SIGNATURE-----
 
---89AoUW4wtEQ4pbjdnTdEcjcdX6KFdmVg6--
+--cR2MTExHheD2IXa1caOutf4rwhU9t1TWK--
 
