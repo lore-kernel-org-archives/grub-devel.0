@@ -1,36 +1,42 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1XufiB-0001Gn-Ad
-	for mharc-grub-devel@gnu.org; Sat, 29 Nov 2014 05:57:11 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:58479)
+	id 1XuiX1-0003Ux-38
+	for mharc-grub-devel@gnu.org; Sat, 29 Nov 2014 08:57:51 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:44524)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <scdbackup@gmx.net>) id 1Xufi3-0001Ga-3i
-	for grub-devel@gnu.org; Sat, 29 Nov 2014 05:57:09 -0500
+	(envelope-from <kuleshovmail@gmail.com>) id 1XuhuJ-00030V-17
+	for grub-devel@gnu.org; Sat, 29 Nov 2014 08:17:51 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <scdbackup@gmx.net>) id 1Xufhw-0008Ks-BH
-	for grub-devel@gnu.org; Sat, 29 Nov 2014 05:57:03 -0500
-Received: from mout.gmx.net ([212.227.15.15]:61300)
+	(envelope-from <kuleshovmail@gmail.com>) id 1XuhuI-0004Nf-7G
+	for grub-devel@gnu.org; Sat, 29 Nov 2014 08:17:50 -0500
+Received: from mail-ob0-x22b.google.com ([2607:f8b0:4003:c01::22b]:57285)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <scdbackup@gmx.net>) id 1Xufhw-0008Kk-1J
-	for grub-devel@gnu.org; Sat, 29 Nov 2014 05:56:56 -0500
-Received: from scdbackup.webframe.org ([93.221.135.156]) by mail.gmx.com
-	(mrgmx003) with ESMTPSA (Nemesis) id 0Mgc0l-1Xa80n3fWB-00O1xe for
-	<grub-devel@gnu.org>; Sat, 29 Nov 2014 11:56:55 +0100
-Date: Sat, 29 Nov 2014 11:55:30 +0100
-From: "Thomas Schmitt" <scdbackup@gmx.net>
+	(envelope-from <kuleshovmail@gmail.com>) id 1XuhuI-0004NP-2K
+	for grub-devel@gnu.org; Sat, 29 Nov 2014 08:17:50 -0500
+Received: by mail-ob0-f171.google.com with SMTP id uz6so6085630obc.30
+	for <grub-devel@gnu.org>; Sat, 29 Nov 2014 05:17:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=mime-version:date:message-id:subject:from:to:content-type;
+	bh=Eo6ddwNx4yufCq+a18kYQcr2fIsoW88n+2UQySoGpTY=;
+	b=qASsQy4VKHgCLG+Mxe31NzMoXfXIbSsrXqaOdsjr6d8VFU9zrjfYPj73A6m2lIAUyn
+	Iy5ASDIo608N1lnahfzEgTr4qBy9roC+dzKC6dPR0DOUSnoxL/AyE09euxT7R7r1Oqxl
+	mCfN7PywWedy8r2gWc3QhGpJa3/EtDf+sT9b684Pl9fDGrU93/CK85bOUgzbaCN6dzuF
+	S4iBv4EoBmN5aNhAYvz/aw5xGf8Utq+Cn9Xjb6plp2DsMPMwkCDbGtqS9HzyZUyTQXy8
+	vuM/oJCVYrJ5vOAoJsqg90bVsLsiNai1qpEO7PGGb3wTgU3XvZTZy6YeWhzAlkgA2vsR
+	A3sA==
+MIME-Version: 1.0
+X-Received: by 10.60.94.73 with SMTP id da9mr30722691oeb.10.1417267069298;
+	Sat, 29 Nov 2014 05:17:49 -0800 (PST)
+Received: by 10.182.26.42 with HTTP; Sat, 29 Nov 2014 05:17:49 -0800 (PST)
+Date: Sat, 29 Nov 2014 19:17:49 +0600
+Message-ID: <CANCZXo51eE6BWHS-7DKKZWtzLLHrWW=wAN2rAN3apFw_4hZqcA@mail.gmail.com>
+Subject: Where grub finishes to work and jump to operating system
+From: Alexander Kuleshov <kuleshovmail@gmail.com>
 To: grub-devel@gnu.org
-Subject: Re: About the CLI of both grub-mkrescue versions
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-References: <20141129083827.2832cebc@opensuse.site>
-In-Reply-To: <20141129083827.2832cebc@opensuse.site>
-Message-Id: <23046551324958644087@scdbackup.webframe.org>
-X-Provags-ID: V03:K0:ZVCUZnszplN196RX+5YCCUPkHf6hbIlFFIxBLsRm4upS1IlmnNR
-	OxF/1x0ZQ0HBT414C0zWZM6onUuDkaG7fGnXyqQg7tsdRuMd3vRCRhDwpXgQ6myjkVTzEaB
-	haLbwB4ItOl4tS/9R+IpfoKSDl0OqJoGi1PpNmFduF64eZtQSovcpMsS8m7vJVfynGUJwsI
-	98QUxXZU/hAX59h2CdsBg==
-X-UI-Out-Filterresults: notjunk:1;
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic]
-X-Received-From: 212.227.15.15
+Content-Type: text/plain; charset=UTF-8
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2607:f8b0:4003:c01::22b
+X-Mailman-Approved-At: Sat, 29 Nov 2014 08:57:49 -0500
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -43,51 +49,13 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 29 Nov 2014 10:57:09 -0000
+X-List-Received-Date: Sat, 29 Nov 2014 13:17:51 -0000
 
-Hi,
+Hello All,
 
-Vladimir Serbinenko:
-> I think that old parser is better. The only reason the change happened
-> is that it's a bug that sneaked in during migration to C. It should be
-> fixed.
+I'm reading grub2 source code and trying to understand where it jumps
+to linux code? Is it grub_relocator32_boot/grub_relocator16_boot or
+something else?
 
-Andrei Borzenkov:
-> [...] Nor do I actually like "pass anything you
-> do not understand" - it has potential to break if grub-mkrescue gets
-> new options. 
-
-I agree that it is a bug to make incompatible changes to the
-grub-mkirescue CLI. But i also agree that this CLI is sub-optimal
-in respect to future compatibility. It's just that i do not deem
-sub-optimality a valid excuse for breaking interfaces.
-
-Therefore my proposal to freeze grub-mkrescue CLI and to have
-a new CLI with a new program name, while maintaining a common
-backend for both CLI parsers.
-
-
-> It is near to impossible to emulate old behavior using argp
-
-What would be the advantage of using argp for the old CLI ?
-The C version of the old CLI has the goal to be as compatible
-as possible. It is straightforward to translate the shell code
-of grub-mkrescue.in into equivalent C code.
-
--------------------------------------------------------------
-
-Regardless which parser implementation gets chosen, there remains
-the problem of the not yet implemented options from grub-mkrescue.in:
-
-> >   printc (_("Not supported any more are:"));
-> >   printc (_("        --modules , --grub-mkimage , --override-directory"));
-
-Are their use cases obsolete ?
-Shall their valid use cases be covered by other tools ?
-
-
-Have a nice day :)
-
-Thomas
-
+Thank you.
 
