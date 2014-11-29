@@ -1,50 +1,45 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1XukYc-000826-PP
-	for mharc-grub-devel@gnu.org; Sat, 29 Nov 2014 11:07:38 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:39147)
+	id 1XukhU-0000a5-4u
+	for mharc-grub-devel@gnu.org; Sat, 29 Nov 2014 11:16:48 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:40206)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1XukYW-00081g-8H
-	for grub-devel@gnu.org; Sat, 29 Nov 2014 11:07:37 -0500
+	(envelope-from <hellismyhouse@gmail.com>) id 1XukhN-0000Q4-8E
+	for grub-devel@gnu.org; Sat, 29 Nov 2014 11:16:46 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1XukYQ-00036r-Cv
-	for grub-devel@gnu.org; Sat, 29 Nov 2014 11:07:32 -0500
-Received: from mail-la0-x229.google.com ([2a00:1450:4010:c03::229]:43305)
+	(envelope-from <hellismyhouse@gmail.com>) id 1XukhI-0007kJ-5o
+	for grub-devel@gnu.org; Sat, 29 Nov 2014 11:16:41 -0500
+Received: from mail-yh0-f48.google.com ([209.85.213.48]:51069)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1XukYQ-00036g-4n
-	for grub-devel@gnu.org; Sat, 29 Nov 2014 11:07:26 -0500
-Received: by mail-la0-f41.google.com with SMTP id hv19so2218929lab.14
-	for <grub-devel@gnu.org>; Sat, 29 Nov 2014 08:07:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=date:from:to:cc:subject:message-id:in-reply-to:references
-	:mime-version:content-type:content-transfer-encoding;
-	bh=Tdz5X/unP5ZbDtJ07ZYv7vLelijkVZv4mL7aq13Q9mY=;
-	b=k+hV8e/W9ZyzpZJ1t8XzJbmETvi04NG+gEU4hc4WYk5kGDiaOkHZ8SuYHdXiDvQ/ef
-	h8fiPxH0mbl2Q0gTyzE1Cj1e+esx8jvp+J6ZWOUd3t5Phspg1nfhveYl2QGnSpXPzWqk
-	lTeKJ+DLEHKQeNFFAXn8ARjyQ0n/WPynaFnkZpW89povOZSEZz/zrN5BCfYk0PfitLYx
-	9BP5Lu4WxIlAiEpcAwehtRE/mqk0k/o1cE5mG/xeOFAqHgQglwFEHPB7E3x/s4eG+xM1
-	XvzNxQIxDjunr+xO9sSNT4wqzvYFUQnG495knemzJ5lUWl23Qr2bmY/F0fAztyv+HOUD
-	9bgA==
-X-Received: by 10.152.29.41 with SMTP id g9mr13859062lah.32.1417277245372;
-	Sat, 29 Nov 2014 08:07:25 -0800 (PST)
-Received: from opensuse.site (ppp91-76-15-25.pppoe.mtu-net.ru. [91.76.15.25])
-	by mx.google.com with ESMTPSA id
-	ba19sm1090703lab.23.2014.11.29.08.07.24 for <multiple recipients>
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Sat, 29 Nov 2014 08:07:24 -0800 (PST)
-Date: Sat, 29 Nov 2014 19:07:22 +0300
-From: Andrei Borzenkov <arvidjaar@gmail.com>
-To: Alexander Kuleshov <kuleshovmail@gmail.com>
-Subject: Re: Where grub finishes to work and jump to operating system
-Message-ID: <20141129190722.221072d5@opensuse.site>
-In-Reply-To: <CANCZXo51eE6BWHS-7DKKZWtzLLHrWW=wAN2rAN3apFw_4hZqcA@mail.gmail.com>
-References: <CANCZXo51eE6BWHS-7DKKZWtzLLHrWW=wAN2rAN3apFw_4hZqcA@mail.gmail.com>
-X-Mailer: Claws Mail 3.11.0 (GTK+ 2.24.25; x86_64-suse-linux-gnu)
+	(envelope-from <hellismyhouse@gmail.com>) id 1XukhI-0007jm-1c
+	for grub-devel@gnu.org; Sat, 29 Nov 2014 11:16:36 -0500
+Received: by mail-yh0-f48.google.com with SMTP id i57so3713774yha.7
+	for <grub-devel@gnu.org>; Sat, 29 Nov 2014 08:16:35 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20130820;
+	h=mime-version:references:from:date:message-id:subject:to:cc
+	:content-type;
+	bh=MI8JEhm/54wccYaTbztIsDSW2leqBTJs63RUkze7S8U=;
+	b=YwXawpaI7pJfvD+ZPcQKzqMC8w8NqGRFJEuyGRXTXsUnnvPBDq21u+mxoF9VOWGEO+
+	lMiNPtaT529ao68ynA17Pt9ntI+1jvQLvVMUVwoHiU+rP802lgGaJEnFRRoBQLlb+oVc
+	pqP4ABAjockmxWWoABw0bapfp8osY9cy5ZQZ9fd05fQDz9hZW5ia9A+BAxCZlEJOLlsk
+	hjWCAoCvasRcvLWxupIkG0ND8Dhkhh3bJpdfASJJn5BGfgP98/Aqk1vEjH7lOVLjODp0
+	zI+wWhmFpyy05vLoT/a1rELGg/gDGIddw5R+K6Qby8fY90PUaev8LyNCDZM3URla711I
+	G0ig==
+X-Received: by 10.236.32.40 with SMTP id n28mr49753194yha.16.1417277795528;
+	Sat, 29 Nov 2014 08:16:35 -0800 (PST)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:4010:c03::229
+References: <CAODAU+pn9LOJV=j+QmgqzytZY8wmWxRQwJ_y1ToV_3bQnSO5iA@mail.gmail.com>
+	<20141129190329.64cdf9c5@opensuse.site>
+From: Brugnara Daniele <daniele@brugnara.me>
+Date: Sat, 29 Nov 2014 16:16:35 +0000
+Message-ID: <CAODAU+rqCyskunMaO7isRZxpa4iw0PTspvLULvz=1PrHswyCtA@mail.gmail.com>
+Subject: Re: Remotely choose a menu entry
+To: Andrei Borzenkov <arvidjaar@gmail.com>,
+	Brugnara Daniele <daniele@brugnara.me>
+Content-Type: multipart/alternative; boundary=001a11c1b7328cf725050901b380
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+	[fuzzy]
+X-Received-From: 209.85.213.48
 Cc: grub-devel@gnu.org
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
@@ -58,25 +53,123 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 29 Nov 2014 16:07:37 -0000
+X-List-Received-Date: Sat, 29 Nov 2014 16:16:46 -0000
 
-=D0=92 Sat, 29 Nov 2014 19:17:49 +0600
-Alexander Kuleshov <kuleshovmail@gmail.com> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
+--001a11c1b7328cf725050901b380
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-> Hello All,
->=20
-> I'm reading grub2 source code and trying to understand where it jumps
-> to linux code? Is it grub_relocator32_boot/grub_relocator16_boot or
-> something else?
->=20
+I am thinking about a secret key known from both sender and receiver and
+encode/decode the packet using this, a strong algorithm, of course.
 
-For i386 - yes.
+Il giorno Sab 29 Nov 2014 17:03 Andrei Borzenkov <arvidjaar@gmail.com> ha
+scritto:
 
-> Thank you.
->=20
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
+> =D0=92 Sat, 29 Nov 2014 01:10:28 +0000
+> Brugnara Daniele <daniele@brugnara.me> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
+>
+> > Hi all.
+> >
+> > I'm thinking about a system that boots with a wol packet. Who sends thi=
+s
+> > packet in 99% of cases, is far away from that computer and it could be
+> > useful to boot into a different system instead of the default one.
+> (please
+> > keep in mind that changing the default option in grub is not a option f=
+or
+> > this specific use case)
+> >
+> > If a wol can be delivered successfully, an UDP packet containing simple
+> > datas should be enough to achieve this.
+> >
+> > Something like this:
+> >
+> > - MAC: the destination device mac address
+> > - choice: a number (can be empty)
+> > - commandLine: a full commandline (a choice or this..)
+> > - more? I don't know for now..
+> >
+> > This option should be enabled in the grub.conf by the user.
+> >
+> > What do you think about? Could this be useful? Am I missing something,
+> like
+> > a tool that does this automagically?
+> >
+>
+> Yes, it could probably be implemented as a command that loops listening
+> for magic packet and then sets default menu option. Of course, you
+> would need to consider security aspects (who is allowed to send
+> packet, how it is authenticated etc).
+>
+> > I've read about an eth-to-serial but it's not what I want.
+> > PXE or bootp is not an option here. I don't want to manage another
+> > server...
+> >
+> > Thanks for your time.
+> >
+> > Daniele.
+>
+>
 
+--001a11c1b7328cf725050901b380
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+I am thinking about a secret key known from both sender and receiver and en=
+code/decode the packet using this, a strong algorithm, of course. <br><br><=
+div class=3D"gmail_quote">Il giorno Sab 29 Nov 2014 17:03=C2=A0Andrei Borze=
+nkov &lt;<a href=3D"mailto:arvidjaar@gmail.com">arvidjaar@gmail.com</a>&gt;=
+ ha scritto:<br><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8e=
+x;border-left:1px #ccc solid;padding-left:1ex">=D0=92 Sat, 29 Nov 2014 01:1=
+0:28 +0000<br>
+Brugnara Daniele &lt;<a href=3D"mailto:daniele@brugnara.me" target=3D"_blan=
+k">daniele@brugnara.me</a>&gt; =D0=BF=D0=B8=D1=88=D0=B5=D1=82:<br>
+<br>
+&gt; Hi all.<br>
+&gt;<br>
+&gt; I&#39;m thinking about a system that boots with a wol packet. Who send=
+s this<br>
+&gt; packet in 99% of cases, is far away from that computer and it could be=
+<br>
+&gt; useful to boot into a different system instead of the default one. (pl=
+ease<br>
+&gt; keep in mind that changing the default option in grub is not a option =
+for<br>
+&gt; this specific use case)<br>
+&gt;<br>
+&gt; If a wol can be delivered successfully, an UDP packet containing simpl=
+e<br>
+&gt; datas should be enough to achieve this.<br>
+&gt;<br>
+&gt; Something like this:<br>
+&gt;<br>
+&gt; - MAC: the destination device mac address<br>
+&gt; - choice: a number (can be empty)<br>
+&gt; - commandLine: a full commandline (a choice or this..)<br>
+&gt; - more? I don&#39;t know for now..<br>
+&gt;<br>
+&gt; This option should be enabled in the grub.conf by the user.<br>
+&gt;<br>
+&gt; What do you think about? Could this be useful? Am I missing something,=
+ like<br>
+&gt; a tool that does this automagically?<br>
+&gt;<br>
+<br>
+Yes, it could probably be implemented as a command that loops listening<br>
+for magic packet and then sets default menu option. Of course, you<br>
+would need to consider security aspects (who is allowed to send<br>
+packet, how it is authenticated etc).<br>
+<br>
+&gt; I&#39;ve read about an eth-to-serial but it&#39;s not what I want.<br>
+&gt; PXE or bootp is not an option here. I don&#39;t want to manage another=
+<br>
+&gt; server...<br>
+&gt;<br>
+&gt; Thanks for your time.<br>
+&gt;<br>
+&gt; Daniele.<br>
+<br>
+</blockquote></div>
+
+--001a11c1b7328cf725050901b380--
 
