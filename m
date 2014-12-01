@@ -1,66 +1,43 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1XvPCa-0003q2-Rd
-	for mharc-grub-devel@gnu.org; Mon, 01 Dec 2014 06:31:36 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:38362)
+	id 1XvPhk-0008NL-Pm
+	for mharc-grub-devel@gnu.org; Mon, 01 Dec 2014 07:03:48 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:44690)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <Parmeshwr_Prasad@dell.com>) id 1XvPCV-0003pG-6K
-	for grub-devel@gnu.org; Mon, 01 Dec 2014 06:31:35 -0500
+	(envelope-from <hellismyhouse@gmail.com>) id 1XvPhh-0008Ly-6t
+	for grub-devel@gnu.org; Mon, 01 Dec 2014 07:03:46 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <Parmeshwr_Prasad@dell.com>) id 1XvPCQ-0003VR-OD
-	for grub-devel@gnu.org; Mon, 01 Dec 2014 06:31:31 -0500
-Received: from ausxipps301.us.dell.com ([143.166.148.223]:44257)
+	(envelope-from <hellismyhouse@gmail.com>) id 1XvPhg-0008Iz-6c
+	for grub-devel@gnu.org; Mon, 01 Dec 2014 07:03:45 -0500
+Received: from mail-yk0-x233.google.com ([2607:f8b0:4002:c07::233]:33080)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <Parmeshwr_Prasad@dell.com>) id 1XvPCQ-0003Uy-EZ
-	for grub-devel@gnu.org; Mon, 01 Dec 2014 06:31:26 -0500
-DomainKey-Signature: s=smtpout; d=dell.com; c=nofws; q=dns;
-	h=X-LoopCount0:X-IronPort-AV:From:To:CC:Date:Subject:
-	Thread-Topic:Thread-Index:Message-ID:References:
-	In-Reply-To:Accept-Language:Content-Language:
-	X-MS-Has-Attach:X-MS-TNEF-Correlator:acceptlanguage:
-	Content-Type:Content-Transfer-Encoding:MIME-Version:
-	Return-Path;
-	b=X3dttQw4h1A9saDuAL1xIq5+eMmDlj+em80Na+17y7kv6oy9tjF80oTy
-	5ckLAaAuqdOFO/cHrIlNBj7uPw6dGsT3s3ExMAv0DUD65BxAFsE5PoFN1
-	Rm0W1gRgc37ZVQS4KRRiiOh+mG9dXYkZ2wz7k8YdEOHpkucoFnzDQitoM
-	0=;
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
-	d=dell.com; i=@dell.com; q=dns/txt; s=smtpout;
-	t=1417433486; x=1448969486;
-	h=from:to:cc:date:subject:message-id:references:
-	in-reply-to:content-transfer-encoding:mime-version;
-	bh=pSBqB/g18+cqfRhuoJZj7qGdfmWe/W4HhWFLzVsZ2Mc=;
-	b=CZt1ge+oAg8beLdi3tOGc1ssIkYKlnywesye3wIXrMECr0Tur4MDjJrQ
-	1UhUK1Pl7DCVmLkzAVo0kfCsT2JBBGkP7xnHktDasSDW7waXNNMtxLzft
-	vn/pPJ2x1Vk24QkX2EVOVjVAJbijTKMFXQGwXLCOT/Tng+hKgIf1FJKrJ g=;
-X-LoopCount0: from 10.170.28.39
-X-IronPort-AV: E=Sophos;i="5.07,493,1413262800"; d="scan'208";a="594536117"
-From: <Parmeshwr_Prasad@Dell.com>
-To: <arvidjaar@gmail.com>
-Date: Mon, 1 Dec 2014 17:00:55 +0530
-Subject: RE: Remotely choose a menu entry
-Thread-Topic: Remotely choose a menu entry
-Thread-Index: AdANWhqSW/Yq8sM+SWS02S8FIch/3gAABwvQ
-Message-ID: <EAEC0BCD44614F499E7CCE37C3B71F113793ECFD22@BLRX7MCDC202.AMER.DELL.COM>
-References: <CAODAU+pn9LOJV=j+QmgqzytZY8wmWxRQwJ_y1ToV_3bQnSO5iA@mail.gmail.com>
-	<20141129190329.64cdf9c5@opensuse.site>
-	<CAODAU+rqCyskunMaO7isRZxpa4iw0PTspvLULvz=1PrHswyCtA@mail.gmail.com>
-	<EAEC0BCD44614F499E7CCE37C3B71F113793ECFC8F@BLRX7MCDC202.AMER.DELL.COM>
-	<CAA91j0Wpi5-1J8oE5u1q0kgfeP2=aOW4-iYcmYZZ_H8PuZqHcQ@mail.gmail.com>
-	<EAEC0BCD44614F499E7CCE37C3B71F113793ECFCF6@BLRX7MCDC202.AMER.DELL.COM>
-	<CAA91j0UnC9Z9YROiuEsWVK9i5HjUwWyvH0tuvWA+vtcq+i4LBQ@mail.gmail.com>
-In-Reply-To: <CAA91j0UnC9Z9YROiuEsWVK9i5HjUwWyvH0tuvWA+vtcq+i4LBQ@mail.gmail.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-acceptlanguage: en-US
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+	(envelope-from <hellismyhouse@gmail.com>) id 1XvPhg-0008IJ-1s
+	for grub-devel@gnu.org; Mon, 01 Dec 2014 07:03:44 -0500
+Received: by mail-yk0-f179.google.com with SMTP id 19so4624262ykq.24
+	for <grub-devel@gnu.org>; Mon, 01 Dec 2014 04:03:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=mime-version:sender:date:message-id:subject:from:to:content-type;
+	bh=sxN2mzhpOQy2WLWAI+IV3XgwV7bCQ2MBo0ugEwdXvB0=;
+	b=WeeNwrKyZwjID+jJFIJsg7ptj6T8ewg6/aBOtWWipQWM6Z6CnykndkTO9ZoUMt/SBT
+	8CuhNkJskSvn9J3qpoEh66vIddVEwA2THnDBA2zRAw9kEtphdYJ2C+bzk5ANo1sQzlBc
+	qTbYswvQecfJDAkRZ06YVKAcNTbDuqC4U+/w2Zdt7u7h7oC3CzM+60Kjn2RLXKKnXHbW
+	zttHdvb9Huk1dMG4hvG8l8Joz1egIWpKb7XwR0YfilEJk9hW55LckNOZ9WJjZ72C1ZG+
+	OejYp2eZD+T4xUt9JqrMj1pne2yZ9OUy161MyLWa59IHgqONI+m1zPht3gKuSSV4FC4q
+	YxIQ==
 MIME-Version: 1.0
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 143.166.148.223
-Cc: grub-devel@gnu.org
+X-Received: by 10.170.211.10 with SMTP id c10mr26135208ykf.40.1417435422063;
+	Mon, 01 Dec 2014 04:03:42 -0800 (PST)
+Sender: hellismyhouse@gmail.com
+Received: by 10.170.54.78 with HTTP; Mon, 1 Dec 2014 04:03:42 -0800 (PST)
+Date: Mon, 1 Dec 2014 13:03:42 +0100
+X-Google-Sender-Auth: 5TsPcv7yrwtSzqUqnJraHi3jqkE
+Message-ID: <CAODAU+rr5TW+Gomf9s2YVxCVa32wyoAGd+pzP3cTSj7wcfhAJQ@mail.gmail.com>
+Subject: RE: Remotely choose a menu entry
+From: Brugnara Daniele <daniele@brugnara.me>
+To: Parmeshwr_Prasad@Dell.com, grub-devel@gnu.org
+Content-Type: multipart/alternative; boundary=001a1139f69ad30292050926666c
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2607:f8b0:4002:c07::233
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -73,62 +50,77 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 01 Dec 2014 11:31:35 -0000
+X-List-Received-Date: Mon, 01 Dec 2014 12:03:46 -0000
 
-SXQgaXMgbXVsdGljYXN0IGJ1dCBiZXN0IHBlcnNvbiB3aWxsIGJlIERhbmllbGUgOikNCg0KDQot
-LS0tLU9yaWdpbmFsIE1lc3NhZ2UtLS0tLQ0KRnJvbTogQW5kcmVpIEJvcnplbmtvdiBbbWFpbHRv
-OmFydmlkamFhckBnbWFpbC5jb21dIA0KU2VudDogTW9uZGF5LCBEZWNlbWJlciAwMSwgMjAxNCA0
-OjU5IFBNDQpUbzogUHJhc2FkLCBQYXJtZXNod3INCkNjOiBUaGUgZGV2ZWxvcG1lbnQgb2YgR05V
-IEdSVUINClN1YmplY3Q6IFJlOiBSZW1vdGVseSBjaG9vc2UgYSBtZW51IGVudHJ5DQoNCk9uIE1v
-biwgRGVjIDEsIDIwMTQgYXQgMTo0MyBQTSwgIDxQYXJtZXNod3JfUHJhc2FkQGRlbGwuY29tPiB3
-cm90ZToNCj4NCj4gSWYgeW91IHdhbnRlZCBzeXN0ZW0gdG8gYm9vdCB3aXRoIHdvbCBwYWNrYWdl
-IHRoZW4gaXQgc2hvdWxkIGdldCBrZXJuZWwgYW5kIGluaXRyZCBmcm9tIHNvbWV3aGVyZS4NCj4g
-V2hhdCBpcyB5b3VyIGZpbmFsIGdvYWw/IEhvdyB5b3Ugd2lsbCBnZXQgYWxsIHJlcXVpcmVkIGJp
-bmFyaWVzID8NCj4NCg0KQXJlIHlvdSBhc2tpbmcgbWU/IEknbSBub3QgYSB0b3BpYyBzdGFydGVy
-Lg0KDQo+IFJlZ2FyZHMNCj4gUGFybWVzaHdyDQo+DQo+IC0tLS0tT3JpZ2luYWwgTWVzc2FnZS0t
-LS0tDQo+IEZyb206IEFuZHJlaSBCb3J6ZW5rb3YgW21haWx0bzphcnZpZGphYXJAZ21haWwuY29t
-XQ0KPiBTZW50OiBNb25kYXksIERlY2VtYmVyIDAxLCAyMDE0IDQ6MDggUE0NCj4gVG86IFByYXNh
-ZCwgUGFybWVzaHdyDQo+IENjOiBUaGUgZGV2ZWxvcG1lbnQgb2YgR05VIEdSVUINCj4gU3ViamVj
-dDogUmU6IFJlbW90ZWx5IGNob29zZSBhIG1lbnUgZW50cnkNCj4NCj4gT24gTW9uLCBEZWMgMSwg
-MjAxNCBhdCAxMToxOSBBTSwgIDxQYXJtZXNod3JfUHJhc2FkQGRlbGwuY29tPiB3cm90ZToNCj4+
-IElzIHlvdXIgaWRlYSBpcyB0byBzZW5kIGtlcm5lbCtncnViK2luaXRyYW1mcyB0aHJvdWdoIG1h
-Z2ljIHBhY2tldCA/DQo+DQo+IE5vLg0KPg0KPj4NCj4+IGlmIHllcyB0aGVuIGxvdCBvZiB3b2wg
-ZGVzaWduIHNob3VsZCBjaGFuZ2UgZmlyc3QuDQo+Pg0KPj4NCj4+DQo+PiBSZWdhcmRzDQo+Pg0K
-Pj4gUGFybWVzaHdyDQo+Pg0KPj4NCj4+DQo+PiBGcm9tOiBncnViLWRldmVsLWJvdW5jZXMrcGFy
-bWVzaHdyX3ByYXNhZD1kZWxsLmNvbUBnbnUub3JnDQo+PiBbbWFpbHRvOmdydWItZGV2ZWwtYm91
-bmNlcytwYXJtZXNod3JfcHJhc2FkPWRlbGwuY29tQGdudS5vcmddIE9uIA0KPj4gQmVoYWxmIE9m
-IEJydWduYXJhIERhbmllbGUNCj4+IFNlbnQ6IFNhdHVyZGF5LCBOb3ZlbWJlciAyOSwgMjAxNCA5
-OjQ3IFBNDQo+PiBUbzogQW5kcmVpIEJvcnplbmtvdjsgQnJ1Z25hcmEgRGFuaWVsZQ0KPj4gQ2M6
-IGdydWItZGV2ZWxAZ251Lm9yZw0KPj4gU3ViamVjdDogUmU6IFJlbW90ZWx5IGNob29zZSBhIG1l
-bnUgZW50cnkNCj4+DQo+Pg0KPj4NCj4+IEkgYW0gdGhpbmtpbmcgYWJvdXQgYSBzZWNyZXQga2V5
-IGtub3duIGZyb20gYm90aCBzZW5kZXIgYW5kIHJlY2VpdmVyIA0KPj4gYW5kIGVuY29kZS9kZWNv
-ZGUgdGhlIHBhY2tldCB1c2luZyB0aGlzLCBhIHN0cm9uZyBhbGdvcml0aG0sIG9mIGNvdXJzZS4N
-Cj4+DQo+PiBJbCBnaW9ybm8gU2FiIDI5IE5vdiAyMDE0IDE3OjAzIEFuZHJlaSBCb3J6ZW5rb3Yg
-DQo+PiA8YXJ2aWRqYWFyQGdtYWlsLmNvbT4gaGENCj4+IHNjcml0dG86DQo+Pg0KPj4g0JIgU2F0
-LCAyOSBOb3YgMjAxNCAwMToxMDoyOCArMDAwMA0KPj4gQnJ1Z25hcmEgRGFuaWVsZSA8ZGFuaWVs
-ZUBicnVnbmFyYS5tZT4g0L/QuNGI0LXRgjoNCj4+DQo+Pj4gSGkgYWxsLg0KPj4+DQo+Pj4gSSdt
-IHRoaW5raW5nIGFib3V0IGEgc3lzdGVtIHRoYXQgYm9vdHMgd2l0aCBhIHdvbCBwYWNrZXQuIFdo
-byBzZW5kcyANCj4+PiB0aGlzIHBhY2tldCBpbiA5OSUgb2YgY2FzZXMsIGlzIGZhciBhd2F5IGZy
-b20gdGhhdCBjb21wdXRlciBhbmQgaXQgDQo+Pj4gY291bGQgYmUgdXNlZnVsIHRvIGJvb3QgaW50
-byBhIGRpZmZlcmVudCBzeXN0ZW0gaW5zdGVhZCBvZiB0aGUgDQo+Pj4gZGVmYXVsdCBvbmUuIChw
-bGVhc2Uga2VlcCBpbiBtaW5kIHRoYXQgY2hhbmdpbmcgdGhlIGRlZmF1bHQgb3B0aW9uIA0KPj4+
-IGluIGdydWIgaXMgbm90IGEgb3B0aW9uIGZvciB0aGlzIHNwZWNpZmljIHVzZSBjYXNlKQ0KPj4+
-DQo+Pj4gSWYgYSB3b2wgY2FuIGJlIGRlbGl2ZXJlZCBzdWNjZXNzZnVsbHksIGFuIFVEUCBwYWNr
-ZXQgY29udGFpbmluZyANCj4+PiBzaW1wbGUgZGF0YXMgc2hvdWxkIGJlIGVub3VnaCB0byBhY2hp
-ZXZlIHRoaXMuDQo+Pj4NCj4+PiBTb21ldGhpbmcgbGlrZSB0aGlzOg0KPj4+DQo+Pj4gLSBNQUM6
-IHRoZSBkZXN0aW5hdGlvbiBkZXZpY2UgbWFjIGFkZHJlc3MNCj4+PiAtIGNob2ljZTogYSBudW1i
-ZXIgKGNhbiBiZSBlbXB0eSkNCj4+PiAtIGNvbW1hbmRMaW5lOiBhIGZ1bGwgY29tbWFuZGxpbmUg
-KGEgY2hvaWNlIG9yIHRoaXMuLikNCj4+PiAtIG1vcmU/IEkgZG9uJ3Qga25vdyBmb3Igbm93Li4N
-Cj4+Pg0KPj4+IFRoaXMgb3B0aW9uIHNob3VsZCBiZSBlbmFibGVkIGluIHRoZSBncnViLmNvbmYg
-YnkgdGhlIHVzZXIuDQo+Pj4NCj4+PiBXaGF0IGRvIHlvdSB0aGluayBhYm91dD8gQ291bGQgdGhp
-cyBiZSB1c2VmdWw/IEFtIEkgbWlzc2luZyANCj4+PiBzb21ldGhpbmcsIGxpa2UgYSB0b29sIHRo
-YXQgZG9lcyB0aGlzIGF1dG9tYWdpY2FsbHk/DQo+Pj4NCj4+DQo+PiBZZXMsIGl0IGNvdWxkIHBy
-b2JhYmx5IGJlIGltcGxlbWVudGVkIGFzIGEgY29tbWFuZCB0aGF0IGxvb3BzIA0KPj4gbGlzdGVu
-aW5nIGZvciBtYWdpYyBwYWNrZXQgYW5kIHRoZW4gc2V0cyBkZWZhdWx0IG1lbnUgb3B0aW9uLiBP
-ZiANCj4+IGNvdXJzZSwgeW91IHdvdWxkIG5lZWQgdG8gY29uc2lkZXIgc2VjdXJpdHkgYXNwZWN0
-cyAod2hvIGlzIGFsbG93ZWQgDQo+PiB0byBzZW5kIHBhY2tldCwgaG93IGl0IGlzIGF1dGhlbnRp
-Y2F0ZWQgZXRjKS4NCj4+DQo+Pj4gSSd2ZSByZWFkIGFib3V0IGFuIGV0aC10by1zZXJpYWwgYnV0
-IGl0J3Mgbm90IHdoYXQgSSB3YW50Lg0KPj4+IFBYRSBvciBib290cCBpcyBub3QgYW4gb3B0aW9u
-IGhlcmUuIEkgZG9uJ3Qgd2FudCB0byBtYW5hZ2UgYW5vdGhlciANCj4+PiBzZXJ2ZXIuLi4NCj4+
-Pg0KPj4+IFRoYW5rcyBmb3IgeW91ciB0aW1lLg0KPj4+DQo+Pj4gRGFuaWVsZS4NCg==
+--001a1139f69ad30292050926666c
+Content-Type: text/plain; charset=ISO-8859-1
+
+You have simply misunderstood me. I'm trying to explain deeply :)
+
+When grub starts, it asks for a choice, lets take this, as an example:
+
+1) Linux
+2) Linux (mem test ecc)
+3) Windows 7
+4) Windows Server 2000
+
+I want grub to listen for an encrypted UDP packet that emulate an human
+choice.
+
+Continuing the example:
+
+1) send a WOL to aa:bb:cc:dd:ee:ff
+2) start an UDP loop to the same mac address, to start the 3rd grub menu'
+choice (in this example, windows 7)
+3) when grub receive that UDP packet, successfully decrypts it and it is
+sure that this packet is trusted (rsa or what you want), selects that menu
+choice
+4) grub boots the selected item.
+
+No files are passed in any way. I'm telling GRUB to boot a specific and
+preconfigured entry.
+
+In the UDP packet, I'm thinking to insert a grub command line. This is very
+similar to pressing E when grub asks what to do at boot.
+
+I'm not sure of why you have wrote about kernel files. I never wrote about
+sending files because this should be done by a PXE or bootp but this is NOT
+my goal.
+
+Another very useful thing, should be that GRUB sends an encrypted UDP
+packet with his menu configuration in order to do a reasonable choice from
+a third party application.
+
+Many thanks for your time.
+
+Daniele.
+
+--001a1139f69ad30292050926666c
+Content-Type: text/html; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr">You have simply misunderstood me. I&#39;m trying to explai=
+n deeply :)<div><br></div><div>When grub starts, it asks for a choice, lets=
+ take this, as an example:</div><div><br></div><div>1) Linux</div><div>2) L=
+inux (mem test ecc)</div><div>3) Windows 7</div><div>4) Windows Server 2000=
+</div><div><br></div><div>I want grub to listen for an encrypted UDP packet=
+ that emulate an human choice.</div><div><br></div><div>Continuing the exam=
+ple:</div><div><br></div><div>1) send a WOL to aa:bb:cc:dd:ee:ff</div><div>=
+2) start an UDP loop to the same mac address, to start the 3rd grub menu&#3=
+9; choice (in this example, windows 7)</div><div>3) when grub receive that =
+UDP packet, successfully decrypts it and it is sure that this packet is tru=
+sted (rsa or what you want), selects that menu choice</div><div>4) grub boo=
+ts the selected item.</div><div><br></div><div>No files are passed in any w=
+ay. I&#39;m telling GRUB to boot a specific and preconfigured entry.=A0</di=
+v><div><br></div><div>In the UDP packet, I&#39;m thinking to insert a grub =
+command line. This is very similar to pressing E when grub asks what to do =
+at boot.</div><div><br></div><div>I&#39;m not sure of why you have wrote ab=
+out kernel files. I never wrote about sending files because this should be =
+done by a PXE or bootp but this is NOT my goal.</div><div><br></div><div>An=
+other very useful thing, should be that GRUB sends an encrypted UDP packet =
+with his menu configuration in order to do a reasonable choice from a third=
+ party application.</div><div><br></div><div>Many thanks for your time.</di=
+v><div><br></div><div>Daniele.</div><div><br></div><div><br></div></div>
+
+--001a1139f69ad30292050926666c--
 
