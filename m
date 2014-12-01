@@ -1,61 +1,49 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1XvMDc-0002mL-MT
-	for mharc-grub-devel@gnu.org; Mon, 01 Dec 2014 03:20:28 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:34208)
+	id 1XvOMV-0003wo-MY
+	for mharc-grub-devel@gnu.org; Mon, 01 Dec 2014 05:37:47 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:58611)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <Parmeshwr_Prasad@dell.com>) id 1XvMDU-0002lD-Ni
-	for grub-devel@gnu.org; Mon, 01 Dec 2014 03:20:26 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1XvOMS-0003wT-Hg
+	for grub-devel@gnu.org; Mon, 01 Dec 2014 05:37:45 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <Parmeshwr_Prasad@dell.com>) id 1XvMDP-0003Uj-CZ
-	for grub-devel@gnu.org; Mon, 01 Dec 2014 03:20:20 -0500
-Received: from ausxipps301.us.dell.com ([143.166.148.223]:27441)
+	(envelope-from <arvidjaar@gmail.com>) id 1XvOMR-0001CH-8d
+	for grub-devel@gnu.org; Mon, 01 Dec 2014 05:37:44 -0500
+Received: from mail-qc0-x233.google.com ([2607:f8b0:400d:c01::233]:62736)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <Parmeshwr_Prasad@dell.com>) id 1XvMDP-0003UY-0T
-	for grub-devel@gnu.org; Mon, 01 Dec 2014 03:20:15 -0500
-DomainKey-Signature: s=smtpout; d=dell.com; c=nofws; q=dns;
-	h=X-LoopCount0:X-IronPort-AV:From:To:Date:Subject:
-	Thread-Topic:Thread-Index:Message-ID:References:
-	In-Reply-To:Accept-Language:Content-Language:
-	X-MS-Has-Attach:X-MS-TNEF-Correlator:acceptlanguage:
-	Content-Type:MIME-Version:Return-Path;
-	b=0xtSOmvwukPcuEr3oxw8UqNdAm/ORcV3daRlk2Ll7a9KsdTyQszaImoq
-	qMS2PdG23wGnTMwcciKsaEsupGUtdAWOyiljzIY5bgwcnwDrGLVz6xWcz
-	WyrVQ4yT54vhYBUyCt+z0gTw+VCoK6BZsr7bHIjFKdqaDxpUP9RKznkQP
-	w=;
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
-	d=dell.com; i=@dell.com; q=dns/txt; s=smtpout;
-	t=1417422015; x=1448958015;
-	h=from:to:date:subject:message-id:references:in-reply-to:
-	mime-version:content-transfer-encoding;
-	bh=5wfSkbOcVAOlK6FdkLQ1rkiAjFqRpvp7YBk4APxKnoY=;
-	b=uOT93nHFAgBy1FLQGMxproC6WUHHXYQQVdrlcM+OCkWUtsoLVyhfAj7d
-	tGhndsAhoI1+uWlL7/bTA87GhFf5qBCCPHHWNEuVtqKZO2COsNdqjituf
-	D31UAqN/5EnazmlJIi1DddPBYpdO86nfwLaHLtKEq8ErL9qFe8qEKUnN0 4=;
-X-LoopCount0: from 10.170.28.41
-X-IronPort-AV: E=Sophos;i="5.07,492,1413262800"; 
-	d="scan'208,217";a="594479010"
-From: <Parmeshwr_Prasad@Dell.com>
-To: <grub-devel@gnu.org>, <arvidjaar@gmail.com>
-Date: Mon, 1 Dec 2014 13:49:56 +0530
-Subject: RE: Remotely choose a menu entry
-Thread-Topic: Remotely choose a menu entry
-Thread-Index: AdAL7+jh+n1fN9+ZRRKgCL2WIGZx6wBT1Dew
-Message-ID: <EAEC0BCD44614F499E7CCE37C3B71F113793ECFC8F@BLRX7MCDC202.AMER.DELL.COM>
+	(envelope-from <arvidjaar@gmail.com>) id 1XvOMR-0001CA-3v
+	for grub-devel@gnu.org; Mon, 01 Dec 2014 05:37:43 -0500
+Received: by mail-qc0-f179.google.com with SMTP id c9so7243258qcz.24
+	for <grub-devel@gnu.org>; Mon, 01 Dec 2014 02:37:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:cc:content-type:content-transfer-encoding;
+	bh=bGq/JqUIsVaSYvt2QjB9FP79o4GepHvQeHCSmB68UEE=;
+	b=ZIls1Pj0ur6lep8Y5wUJMtsTaFl1a+dc2iP3WWbQrrYZw1Jb3r8nDiuH2uTNGrh8hl
+	o04EkRwpfN+qlEmbzz5q4uB4skUB9txRigAXr6iu6NcywA4c7JWslH91qyfcp0R03+CF
+	CnrpEHtqxDbkewkbEXIJEG3W2rGyyToWDduRVB2Ijs+FpUmPIYvgfab/bvPjVSlJraxQ
+	+Gnfz+RqrAFbSXplz9KkccXDfl6cQy7z9IRw3vDSmBz2q+eOjJBX18DAi4eoyX0UpoVM
+	3kwrTSRCL33vrE+Ig+LL3C+J0fF0tj5ZgTYaz3IFqi8kp8iktT4OHRSclNnAXAq2qXab
+	JuWQ==
+MIME-Version: 1.0
+X-Received: by 10.140.94.117 with SMTP id f108mr83902330qge.50.1417430261473; 
+	Mon, 01 Dec 2014 02:37:41 -0800 (PST)
+Received: by 10.140.225.197 with HTTP; Mon, 1 Dec 2014 02:37:41 -0800 (PST)
+In-Reply-To: <EAEC0BCD44614F499E7CCE37C3B71F113793ECFC8F@BLRX7MCDC202.AMER.DELL.COM>
 References: <CAODAU+pn9LOJV=j+QmgqzytZY8wmWxRQwJ_y1ToV_3bQnSO5iA@mail.gmail.com>
 	<20141129190329.64cdf9c5@opensuse.site>
 	<CAODAU+rqCyskunMaO7isRZxpa4iw0PTspvLULvz=1PrHswyCtA@mail.gmail.com>
-In-Reply-To: <CAODAU+rqCyskunMaO7isRZxpa4iw0PTspvLULvz=1PrHswyCtA@mail.gmail.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-acceptlanguage: en-US
-Content-Type: multipart/alternative;
-	boundary="_000_EAEC0BCD44614F499E7CCE37C3B71F113793ECFC8FBLRX7MCDC202A_"
-MIME-Version: 1.0
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 143.166.148.223
+	<EAEC0BCD44614F499E7CCE37C3B71F113793ECFC8F@BLRX7MCDC202.AMER.DELL.COM>
+Date: Mon, 1 Dec 2014 13:37:41 +0300
+Message-ID: <CAA91j0Wpi5-1J8oE5u1q0kgfeP2=aOW4-iYcmYZZ_H8PuZqHcQ@mail.gmail.com>
+Subject: Re: Remotely choose a menu entry
+From: Andrei Borzenkov <arvidjaar@gmail.com>
+To: Parmeshwr_Prasad@dell.com
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2607:f8b0:400d:c01::233
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -68,146 +56,82 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 01 Dec 2014 08:20:27 -0000
+X-List-Received-Date: Mon, 01 Dec 2014 10:37:45 -0000
 
---_000_EAEC0BCD44614F499E7CCE37C3B71F113793ECFC8FBLRX7MCDC202A_
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+On Mon, Dec 1, 2014 at 11:19 AM,  <Parmeshwr_Prasad@dell.com> wrote:
+> Is your idea is to send kernel+grub+initramfs through magic packet ?
 
-SXMgeW91ciBpZGVhIGlzIHRvIHNlbmQga2VybmVsK2dydWIraW5pdHJhbWZzIHRocm91Z2ggbWFn
-aWMgcGFja2V0ID8gaWYgeWVzIHRoZW4gbG90IG9mIHdvbCBkZXNpZ24gc2hvdWxkIGNoYW5nZSBm
-aXJzdC4NCg0KUmVnYXJkcw0KUGFybWVzaHdyDQoNCkZyb206IGdydWItZGV2ZWwtYm91bmNlcytw
-YXJtZXNod3JfcHJhc2FkPWRlbGwuY29tQGdudS5vcmcgW21haWx0bzpncnViLWRldmVsLWJvdW5j
-ZXMrcGFybWVzaHdyX3ByYXNhZD1kZWxsLmNvbUBnbnUub3JnXSBPbiBCZWhhbGYgT2YgQnJ1Z25h
-cmEgRGFuaWVsZQ0KU2VudDogU2F0dXJkYXksIE5vdmVtYmVyIDI5LCAyMDE0IDk6NDcgUE0NClRv
-OiBBbmRyZWkgQm9yemVua292OyBCcnVnbmFyYSBEYW5pZWxlDQpDYzogZ3J1Yi1kZXZlbEBnbnUu
-b3JnDQpTdWJqZWN0OiBSZTogUmVtb3RlbHkgY2hvb3NlIGEgbWVudSBlbnRyeQ0KDQpJIGFtIHRo
-aW5raW5nIGFib3V0IGEgc2VjcmV0IGtleSBrbm93biBmcm9tIGJvdGggc2VuZGVyIGFuZCByZWNl
-aXZlciBhbmQgZW5jb2RlL2RlY29kZSB0aGUgcGFja2V0IHVzaW5nIHRoaXMsIGEgc3Ryb25nIGFs
-Z29yaXRobSwgb2YgY291cnNlLg0KSWwgZ2lvcm5vIFNhYiAyOSBOb3YgMjAxNCAxNzowMyBBbmRy
-ZWkgQm9yemVua292IDxhcnZpZGphYXJAZ21haWwuY29tPG1haWx0bzphcnZpZGphYXJAZ21haWwu
-Y29tPj4gaGEgc2NyaXR0bzoNCtCSIFNhdCwgMjkgTm92IDIwMTQgMDE6MTA6MjggKzAwMDANCkJy
-dWduYXJhIERhbmllbGUgPGRhbmllbGVAYnJ1Z25hcmEubWU8bWFpbHRvOmRhbmllbGVAYnJ1Z25h
-cmEubWU+PiDQv9C40YjQtdGCOg0KDQo+IEhpIGFsbC4NCj4NCj4gSSdtIHRoaW5raW5nIGFib3V0
-IGEgc3lzdGVtIHRoYXQgYm9vdHMgd2l0aCBhIHdvbCBwYWNrZXQuIFdobyBzZW5kcyB0aGlzDQo+
-IHBhY2tldCBpbiA5OSUgb2YgY2FzZXMsIGlzIGZhciBhd2F5IGZyb20gdGhhdCBjb21wdXRlciBh
-bmQgaXQgY291bGQgYmUNCj4gdXNlZnVsIHRvIGJvb3QgaW50byBhIGRpZmZlcmVudCBzeXN0ZW0g
-aW5zdGVhZCBvZiB0aGUgZGVmYXVsdCBvbmUuIChwbGVhc2UNCj4ga2VlcCBpbiBtaW5kIHRoYXQg
-Y2hhbmdpbmcgdGhlIGRlZmF1bHQgb3B0aW9uIGluIGdydWIgaXMgbm90IGEgb3B0aW9uIGZvcg0K
-PiB0aGlzIHNwZWNpZmljIHVzZSBjYXNlKQ0KPg0KPiBJZiBhIHdvbCBjYW4gYmUgZGVsaXZlcmVk
-IHN1Y2Nlc3NmdWxseSwgYW4gVURQIHBhY2tldCBjb250YWluaW5nIHNpbXBsZQ0KPiBkYXRhcyBz
-aG91bGQgYmUgZW5vdWdoIHRvIGFjaGlldmUgdGhpcy4NCj4NCj4gU29tZXRoaW5nIGxpa2UgdGhp
-czoNCj4NCj4gLSBNQUM6IHRoZSBkZXN0aW5hdGlvbiBkZXZpY2UgbWFjIGFkZHJlc3MNCj4gLSBj
-aG9pY2U6IGEgbnVtYmVyIChjYW4gYmUgZW1wdHkpDQo+IC0gY29tbWFuZExpbmU6IGEgZnVsbCBj
-b21tYW5kbGluZSAoYSBjaG9pY2Ugb3IgdGhpcy4uKQ0KPiAtIG1vcmU/IEkgZG9uJ3Qga25vdyBm
-b3Igbm93Li4NCj4NCj4gVGhpcyBvcHRpb24gc2hvdWxkIGJlIGVuYWJsZWQgaW4gdGhlIGdydWIu
-Y29uZiBieSB0aGUgdXNlci4NCj4NCj4gV2hhdCBkbyB5b3UgdGhpbmsgYWJvdXQ/IENvdWxkIHRo
-aXMgYmUgdXNlZnVsPyBBbSBJIG1pc3Npbmcgc29tZXRoaW5nLCBsaWtlDQo+IGEgdG9vbCB0aGF0
-IGRvZXMgdGhpcyBhdXRvbWFnaWNhbGx5Pw0KPg0KDQpZZXMsIGl0IGNvdWxkIHByb2JhYmx5IGJl
-IGltcGxlbWVudGVkIGFzIGEgY29tbWFuZCB0aGF0IGxvb3BzIGxpc3RlbmluZw0KZm9yIG1hZ2lj
-IHBhY2tldCBhbmQgdGhlbiBzZXRzIGRlZmF1bHQgbWVudSBvcHRpb24uIE9mIGNvdXJzZSwgeW91
-DQp3b3VsZCBuZWVkIHRvIGNvbnNpZGVyIHNlY3VyaXR5IGFzcGVjdHMgKHdobyBpcyBhbGxvd2Vk
-IHRvIHNlbmQNCnBhY2tldCwgaG93IGl0IGlzIGF1dGhlbnRpY2F0ZWQgZXRjKS4NCg0KPiBJJ3Zl
-IHJlYWQgYWJvdXQgYW4gZXRoLXRvLXNlcmlhbCBidXQgaXQncyBub3Qgd2hhdCBJIHdhbnQuDQo+
-IFBYRSBvciBib290cCBpcyBub3QgYW4gb3B0aW9uIGhlcmUuIEkgZG9uJ3Qgd2FudCB0byBtYW5h
-Z2UgYW5vdGhlcg0KPiBzZXJ2ZXIuLi4NCj4NCj4gVGhhbmtzIGZvciB5b3VyIHRpbWUuDQo+DQo+
-IERhbmllbGUuDQo=
+No.
 
---_000_EAEC0BCD44614F499E7CCE37C3B71F113793ECFC8FBLRX7MCDC202A_
-Content-Type: text/html; charset="utf-8"
-Content-Transfer-Encoding: base64
-
-PGh0bWwgeG1sbnM6dj0idXJuOnNjaGVtYXMtbWljcm9zb2Z0LWNvbTp2bWwiIHhtbG5zOm89InVy
-bjpzY2hlbWFzLW1pY3Jvc29mdC1jb206b2ZmaWNlOm9mZmljZSIgeG1sbnM6dz0idXJuOnNjaGVt
-YXMtbWljcm9zb2Z0LWNvbTpvZmZpY2U6d29yZCIgeG1sbnM6bT0iaHR0cDovL3NjaGVtYXMubWlj
-cm9zb2Z0LmNvbS9vZmZpY2UvMjAwNC8xMi9vbW1sIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcv
-VFIvUkVDLWh0bWw0MCI+PGhlYWQ+PG1ldGEgaHR0cC1lcXVpdj1Db250ZW50LVR5cGUgY29udGVu
-dD0idGV4dC9odG1sOyBjaGFyc2V0PXV0Zi04Ij48bWV0YSBuYW1lPUdlbmVyYXRvciBjb250ZW50
-PSJNaWNyb3NvZnQgV29yZCAxNCAoZmlsdGVyZWQgbWVkaXVtKSI+PHN0eWxlPjwhLS0NCi8qIEZv
-bnQgRGVmaW5pdGlvbnMgKi8NCkBmb250LWZhY2UNCgl7Zm9udC1mYW1pbHk6U2ltU3VuOw0KCXBh
-bm9zZS0xOjIgMSA2IDAgMyAxIDEgMSAxIDE7fQ0KQGZvbnQtZmFjZQ0KCXtmb250LWZhbWlseTpT
-aW1TdW47DQoJcGFub3NlLTE6MiAxIDYgMCAzIDEgMSAxIDEgMTt9DQpAZm9udC1mYWNlDQoJe2Zv
-bnQtZmFtaWx5OkNhbGlicmk7DQoJcGFub3NlLTE6MiAxNSA1IDIgMiAyIDQgMyAyIDQ7fQ0KQGZv
-bnQtZmFjZQ0KCXtmb250LWZhbWlseTpUYWhvbWE7DQoJcGFub3NlLTE6MiAxMSA2IDQgMyA1IDQg
-NCAyIDQ7fQ0KQGZvbnQtZmFjZQ0KCXtmb250LWZhbWlseToiXEBTaW1TdW4iOw0KCXBhbm9zZS0x
-OjIgMSA2IDAgMyAxIDEgMSAxIDE7fQ0KLyogU3R5bGUgRGVmaW5pdGlvbnMgKi8NCnAuTXNvTm9y
-bWFsLCBsaS5Nc29Ob3JtYWwsIGRpdi5Nc29Ob3JtYWwNCgl7bWFyZ2luOjBpbjsNCgltYXJnaW4t
-Ym90dG9tOi4wMDAxcHQ7DQoJZm9udC1zaXplOjEyLjBwdDsNCglmb250LWZhbWlseToiVGltZXMg
-TmV3IFJvbWFuIiwic2VyaWYiO30NCmE6bGluaywgc3Bhbi5Nc29IeXBlcmxpbmsNCgl7bXNvLXN0
-eWxlLXByaW9yaXR5Ojk5Ow0KCWNvbG9yOmJsdWU7DQoJdGV4dC1kZWNvcmF0aW9uOnVuZGVybGlu
-ZTt9DQphOnZpc2l0ZWQsIHNwYW4uTXNvSHlwZXJsaW5rRm9sbG93ZWQNCgl7bXNvLXN0eWxlLXBy
-aW9yaXR5Ojk5Ow0KCWNvbG9yOnB1cnBsZTsNCgl0ZXh0LWRlY29yYXRpb246dW5kZXJsaW5lO30N
-CnNwYW4uRW1haWxTdHlsZTE3DQoJe21zby1zdHlsZS10eXBlOnBlcnNvbmFsLXJlcGx5Ow0KCWZv
-bnQtZmFtaWx5OiJDYWxpYnJpIiwic2Fucy1zZXJpZiI7DQoJY29sb3I6IzFGNDk3RDt9DQouTXNv
-Q2hwRGVmYXVsdA0KCXttc28tc3R5bGUtdHlwZTpleHBvcnQtb25seTsNCglmb250LWZhbWlseToi
-Q2FsaWJyaSIsInNhbnMtc2VyaWYiO30NCkBwYWdlIFdvcmRTZWN0aW9uMQ0KCXtzaXplOjguNWlu
-IDExLjBpbjsNCgltYXJnaW46MS4waW4gMS4waW4gMS4waW4gMS4waW47fQ0KZGl2LldvcmRTZWN0
-aW9uMQ0KCXtwYWdlOldvcmRTZWN0aW9uMTt9DQotLT48L3N0eWxlPjwhLS1baWYgZ3RlIG1zbyA5
-XT48eG1sPg0KPG86c2hhcGVkZWZhdWx0cyB2OmV4dD0iZWRpdCIgc3BpZG1heD0iMTAyNiIgLz4N
-CjwveG1sPjwhW2VuZGlmXS0tPjwhLS1baWYgZ3RlIG1zbyA5XT48eG1sPg0KPG86c2hhcGVsYXlv
-dXQgdjpleHQ9ImVkaXQiPg0KPG86aWRtYXAgdjpleHQ9ImVkaXQiIGRhdGE9IjEiIC8+DQo8L286
-c2hhcGVsYXlvdXQ+PC94bWw+PCFbZW5kaWZdLS0+PC9oZWFkPjxib2R5IGxhbmc9RU4tVVMgbGlu
-az1ibHVlIHZsaW5rPXB1cnBsZT48ZGl2IGNsYXNzPVdvcmRTZWN0aW9uMT48cCBjbGFzcz1Nc29O
-b3JtYWw+PHNwYW4gc3R5bGU9J2ZvbnQtc2l6ZToxMS4wcHQ7Zm9udC1mYW1pbHk6IkNhbGlicmki
-LCJzYW5zLXNlcmlmIjtjb2xvcjojMUY0OTdEJz5JcyB5b3VyIGlkZWEgaXMgdG8gc2VuZCBrZXJu
-ZWwrZ3J1Yitpbml0cmFtZnMgdGhyb3VnaCBtYWdpYyBwYWNrZXQgPyBpZiB5ZXMgdGhlbiBsb3Qg
-b2Ygd29sIGRlc2lnbiBzaG91bGQgY2hhbmdlIGZpcnN0LjxvOnA+PC9vOnA+PC9zcGFuPjwvcD48
-cCBjbGFzcz1Nc29Ob3JtYWw+PHNwYW4gc3R5bGU9J2ZvbnQtc2l6ZToxMS4wcHQ7Zm9udC1mYW1p
-bHk6IkNhbGlicmkiLCJzYW5zLXNlcmlmIjtjb2xvcjojMUY0OTdEJz48bzpwPiZuYnNwOzwvbzpw
-Pjwvc3Bhbj48L3A+PHAgY2xhc3M9TXNvTm9ybWFsPjxzcGFuIHN0eWxlPSdmb250LXNpemU6MTEu
-MHB0O2ZvbnQtZmFtaWx5OiJDYWxpYnJpIiwic2Fucy1zZXJpZiI7Y29sb3I6IzFGNDk3RCc+UmVn
-YXJkczxvOnA+PC9vOnA+PC9zcGFuPjwvcD48cCBjbGFzcz1Nc29Ob3JtYWw+PHNwYW4gc3R5bGU9
-J2ZvbnQtc2l6ZToxMS4wcHQ7Zm9udC1mYW1pbHk6IkNhbGlicmkiLCJzYW5zLXNlcmlmIjtjb2xv
-cjojMUY0OTdEJz5QYXJtZXNod3I8bzpwPjwvbzpwPjwvc3Bhbj48L3A+PHAgY2xhc3M9TXNvTm9y
-bWFsPjxzcGFuIHN0eWxlPSdmb250LXNpemU6MTEuMHB0O2ZvbnQtZmFtaWx5OiJDYWxpYnJpIiwi
-c2Fucy1zZXJpZiI7Y29sb3I6IzFGNDk3RCc+PG86cD4mbmJzcDs8L286cD48L3NwYW4+PC9wPjxw
-IGNsYXNzPU1zb05vcm1hbD48Yj48c3BhbiBzdHlsZT0nZm9udC1zaXplOjEwLjBwdDtmb250LWZh
-bWlseToiVGFob21hIiwic2Fucy1zZXJpZiInPkZyb206PC9zcGFuPjwvYj48c3BhbiBzdHlsZT0n
-Zm9udC1zaXplOjEwLjBwdDtmb250LWZhbWlseToiVGFob21hIiwic2Fucy1zZXJpZiInPiBncnVi
-LWRldmVsLWJvdW5jZXMrcGFybWVzaHdyX3ByYXNhZD1kZWxsLmNvbUBnbnUub3JnIFttYWlsdG86
-Z3J1Yi1kZXZlbC1ib3VuY2VzK3Bhcm1lc2h3cl9wcmFzYWQ9ZGVsbC5jb21AZ251Lm9yZ10gPGI+
-T24gQmVoYWxmIE9mIDwvYj5CcnVnbmFyYSBEYW5pZWxlPGJyPjxiPlNlbnQ6PC9iPiBTYXR1cmRh
-eSwgTm92ZW1iZXIgMjksIDIwMTQgOTo0NyBQTTxicj48Yj5Ubzo8L2I+IEFuZHJlaSBCb3J6ZW5r
-b3Y7IEJydWduYXJhIERhbmllbGU8YnI+PGI+Q2M6PC9iPiBncnViLWRldmVsQGdudS5vcmc8YnI+
-PGI+U3ViamVjdDo8L2I+IFJlOiBSZW1vdGVseSBjaG9vc2UgYSBtZW51IGVudHJ5PG86cD48L286
-cD48L3NwYW4+PC9wPjxwIGNsYXNzPU1zb05vcm1hbD48bzpwPiZuYnNwOzwvbzpwPjwvcD48cCBj
-bGFzcz1Nc29Ob3JtYWwgc3R5bGU9J21hcmdpbi1ib3R0b206MTIuMHB0Jz5JIGFtIHRoaW5raW5n
-IGFib3V0IGEgc2VjcmV0IGtleSBrbm93biBmcm9tIGJvdGggc2VuZGVyIGFuZCByZWNlaXZlciBh
-bmQgZW5jb2RlL2RlY29kZSB0aGUgcGFja2V0IHVzaW5nIHRoaXMsIGEgc3Ryb25nIGFsZ29yaXRo
-bSwgb2YgY291cnNlLiA8bzpwPjwvbzpwPjwvcD48ZGl2PjxwIGNsYXNzPU1zb05vcm1hbD5JbCBn
-aW9ybm8gU2FiIDI5IE5vdiAyMDE0IDE3OjAzJm5ic3A7QW5kcmVpIEJvcnplbmtvdiAmbHQ7PGEg
-aHJlZj0ibWFpbHRvOmFydmlkamFhckBnbWFpbC5jb20iPmFydmlkamFhckBnbWFpbC5jb208L2E+
-Jmd0OyBoYSBzY3JpdHRvOjxvOnA+PC9vOnA+PC9wPjxwIGNsYXNzPU1zb05vcm1hbCBzdHlsZT0n
-bWFyZ2luLWJvdHRvbToxMi4wcHQnPtCSIFNhdCwgMjkgTm92IDIwMTQgMDE6MTA6MjggKzAwMDA8
-YnI+QnJ1Z25hcmEgRGFuaWVsZSAmbHQ7PGEgaHJlZj0ibWFpbHRvOmRhbmllbGVAYnJ1Z25hcmEu
-bWUiIHRhcmdldD0iX2JsYW5rIj5kYW5pZWxlQGJydWduYXJhLm1lPC9hPiZndDsg0L/QuNGI0LXR
-gjo8YnI+PGJyPiZndDsgSGkgYWxsLjxicj4mZ3Q7PGJyPiZndDsgSSdtIHRoaW5raW5nIGFib3V0
-IGEgc3lzdGVtIHRoYXQgYm9vdHMgd2l0aCBhIHdvbCBwYWNrZXQuIFdobyBzZW5kcyB0aGlzPGJy
-PiZndDsgcGFja2V0IGluIDk5JSBvZiBjYXNlcywgaXMgZmFyIGF3YXkgZnJvbSB0aGF0IGNvbXB1
-dGVyIGFuZCBpdCBjb3VsZCBiZTxicj4mZ3Q7IHVzZWZ1bCB0byBib290IGludG8gYSBkaWZmZXJl
-bnQgc3lzdGVtIGluc3RlYWQgb2YgdGhlIGRlZmF1bHQgb25lLiAocGxlYXNlPGJyPiZndDsga2Vl
-cCBpbiBtaW5kIHRoYXQgY2hhbmdpbmcgdGhlIGRlZmF1bHQgb3B0aW9uIGluIGdydWIgaXMgbm90
-IGEgb3B0aW9uIGZvcjxicj4mZ3Q7IHRoaXMgc3BlY2lmaWMgdXNlIGNhc2UpPGJyPiZndDs8YnI+
-Jmd0OyBJZiBhIHdvbCBjYW4gYmUgZGVsaXZlcmVkIHN1Y2Nlc3NmdWxseSwgYW4gVURQIHBhY2tl
-dCBjb250YWluaW5nIHNpbXBsZTxicj4mZ3Q7IGRhdGFzIHNob3VsZCBiZSBlbm91Z2ggdG8gYWNo
-aWV2ZSB0aGlzLjxicj4mZ3Q7PGJyPiZndDsgU29tZXRoaW5nIGxpa2UgdGhpczo8YnI+Jmd0Ozxi
-cj4mZ3Q7IC0gTUFDOiB0aGUgZGVzdGluYXRpb24gZGV2aWNlIG1hYyBhZGRyZXNzPGJyPiZndDsg
-LSBjaG9pY2U6IGEgbnVtYmVyIChjYW4gYmUgZW1wdHkpPGJyPiZndDsgLSBjb21tYW5kTGluZTog
-YSBmdWxsIGNvbW1hbmRsaW5lIChhIGNob2ljZSBvciB0aGlzLi4pPGJyPiZndDsgLSBtb3JlPyBJ
-IGRvbid0IGtub3cgZm9yIG5vdy4uPGJyPiZndDs8YnI+Jmd0OyBUaGlzIG9wdGlvbiBzaG91bGQg
-YmUgZW5hYmxlZCBpbiB0aGUgZ3J1Yi5jb25mIGJ5IHRoZSB1c2VyLjxicj4mZ3Q7PGJyPiZndDsg
-V2hhdCBkbyB5b3UgdGhpbmsgYWJvdXQ/IENvdWxkIHRoaXMgYmUgdXNlZnVsPyBBbSBJIG1pc3Np
-bmcgc29tZXRoaW5nLCBsaWtlPGJyPiZndDsgYSB0b29sIHRoYXQgZG9lcyB0aGlzIGF1dG9tYWdp
-Y2FsbHk/PGJyPiZndDs8YnI+PGJyPlllcywgaXQgY291bGQgcHJvYmFibHkgYmUgaW1wbGVtZW50
-ZWQgYXMgYSBjb21tYW5kIHRoYXQgbG9vcHMgbGlzdGVuaW5nPGJyPmZvciBtYWdpYyBwYWNrZXQg
-YW5kIHRoZW4gc2V0cyBkZWZhdWx0IG1lbnUgb3B0aW9uLiBPZiBjb3Vyc2UsIHlvdTxicj53b3Vs
-ZCBuZWVkIHRvIGNvbnNpZGVyIHNlY3VyaXR5IGFzcGVjdHMgKHdobyBpcyBhbGxvd2VkIHRvIHNl
-bmQ8YnI+cGFja2V0LCBob3cgaXQgaXMgYXV0aGVudGljYXRlZCBldGMpLjxicj48YnI+Jmd0OyBJ
-J3ZlIHJlYWQgYWJvdXQgYW4gZXRoLXRvLXNlcmlhbCBidXQgaXQncyBub3Qgd2hhdCBJIHdhbnQu
-PGJyPiZndDsgUFhFIG9yIGJvb3RwIGlzIG5vdCBhbiBvcHRpb24gaGVyZS4gSSBkb24ndCB3YW50
-IHRvIG1hbmFnZSBhbm90aGVyPGJyPiZndDsgc2VydmVyLi4uPGJyPiZndDs8YnI+Jmd0OyBUaGFu
-a3MgZm9yIHlvdXIgdGltZS48YnI+Jmd0Ozxicj4mZ3Q7IERhbmllbGUuPG86cD48L286cD48L3A+
-PC9kaXY+PC9kaXY+PC9ib2R5PjwvaHRtbD4=
-
---_000_EAEC0BCD44614F499E7CCE37C3B71F113793ECFC8FBLRX7MCDC202A_--
+>                                                                          =
+                            if yes
+> then lot of wol design should change first.
+>
+>
+>
+> Regards
+>
+> Parmeshwr
+>
+>
+>
+> From: grub-devel-bounces+parmeshwr_prasad=3Ddell.com@gnu.org
+> [mailto:grub-devel-bounces+parmeshwr_prasad=3Ddell.com@gnu.org] On Behalf=
+ Of
+> Brugnara Daniele
+> Sent: Saturday, November 29, 2014 9:47 PM
+> To: Andrei Borzenkov; Brugnara Daniele
+> Cc: grub-devel@gnu.org
+> Subject: Re: Remotely choose a menu entry
+>
+>
+>
+> I am thinking about a secret key known from both sender and receiver and
+> encode/decode the packet using this, a strong algorithm, of course.
+>
+> Il giorno Sab 29 Nov 2014 17:03 Andrei Borzenkov <arvidjaar@gmail.com> ha
+> scritto:
+>
+> =D0=92 Sat, 29 Nov 2014 01:10:28 +0000
+> Brugnara Daniele <daniele@brugnara.me> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
+>
+>> Hi all.
+>>
+>> I'm thinking about a system that boots with a wol packet. Who sends this
+>> packet in 99% of cases, is far away from that computer and it could be
+>> useful to boot into a different system instead of the default one. (plea=
+se
+>> keep in mind that changing the default option in grub is not a option fo=
+r
+>> this specific use case)
+>>
+>> If a wol can be delivered successfully, an UDP packet containing simple
+>> datas should be enough to achieve this.
+>>
+>> Something like this:
+>>
+>> - MAC: the destination device mac address
+>> - choice: a number (can be empty)
+>> - commandLine: a full commandline (a choice or this..)
+>> - more? I don't know for now..
+>>
+>> This option should be enabled in the grub.conf by the user.
+>>
+>> What do you think about? Could this be useful? Am I missing something,
+>> like
+>> a tool that does this automagically?
+>>
+>
+> Yes, it could probably be implemented as a command that loops listening
+> for magic packet and then sets default menu option. Of course, you
+> would need to consider security aspects (who is allowed to send
+> packet, how it is authenticated etc).
+>
+>> I've read about an eth-to-serial but it's not what I want.
+>> PXE or bootp is not an option here. I don't want to manage another
+>> server...
+>>
+>> Thanks for your time.
+>>
+>> Daniele.
 
