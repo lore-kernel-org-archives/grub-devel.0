@@ -1,57 +1,61 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1XvaAZ-0005rd-OZ
-	for mharc-grub-devel@gnu.org; Mon, 01 Dec 2014 18:14:15 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:47929)
+	id 1XvgrE-0008Hy-4Y
+	for mharc-grub-devel@gnu.org; Tue, 02 Dec 2014 01:22:44 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:37988)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1XvaAW-0005rG-9T
-	for grub-devel@gnu.org; Mon, 01 Dec 2014 18:14:13 -0500
+	(envelope-from <Parmeshwr_Prasad@dell.com>) id 1Xvgr7-0008HH-GO
+	for grub-devel@gnu.org; Tue, 02 Dec 2014 01:22:42 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1XvaAV-00064s-64
-	for grub-devel@gnu.org; Mon, 01 Dec 2014 18:14:12 -0500
-Received: from mail-wg0-x236.google.com ([2a00:1450:400c:c00::236]:55677)
+	(envelope-from <Parmeshwr_Prasad@dell.com>) id 1Xvgr2-0003ki-Vq
+	for grub-devel@gnu.org; Tue, 02 Dec 2014 01:22:37 -0500
+Received: from ausxipps310.us.dell.com ([143.166.148.211]:51372)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1XvaAU-00064i-VR
-	for grub-devel@gnu.org; Mon, 01 Dec 2014 18:14:11 -0500
-Received: by mail-wg0-f54.google.com with SMTP id l2so15587844wgh.41
-	for <grub-devel@gnu.org>; Mon, 01 Dec 2014 15:14:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type;
-	bh=TvWYBSwQAL+IiAiuqUHv/gBVCt7wqOnZw2/LPFa/hx4=;
-	b=cvl82WmDZ2MVfJ8+OQKrTcM8C6zo/XDRquGgEP2xzGg7dVqI3Fmtc/BW0tyd7Z0APQ
-	qYRGtyZ2yq7S/1G5Xxw1maOefEEiNi0W5fBKMcrP0PbMy1O8x+0qRDvRHNzu5cO7OYv4
-	gx3Wki30L/Bhp1DyG6LOR+CYgbzdWyJNfLqaGRemRE3+7oaxP6qyQ4OnuNN54SmUC6Ys
-	55knMlZ6m54v1hBtj1y5jT1ss2hZ2ZkbYvS0dhwt4cqLgkyn3XMRLZHyzZ76ADJZUx5o
-	PdSU19N5O3WV823GO0YT63mzCRBhrzJ/UJq8+gHzjdgVYbdMFafi0cewqe+LB5WnqCu3
-	iPvw==
-X-Received: by 10.194.77.142 with SMTP id s14mr99841416wjw.94.1417475649703;
-	Mon, 01 Dec 2014 15:14:09 -0800 (PST)
-Received: from ?IPv6:2a02:1205:501d:9210:863a:4bff:fe50:abc4?
-	([2a02:1205:501d:9210:863a:4bff:fe50:abc4])
-	by mx.google.com with ESMTPSA id jp3sm43984395wid.9.2014.12.01.15.14.08
-	for <multiple recipients>
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Mon, 01 Dec 2014 15:14:08 -0800 (PST)
-Message-ID: <547CF631.9000902@gmail.com>
-Date: Tue, 02 Dec 2014 00:13:53 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:31.0) Gecko/20100101 Icedove/31.2.0
-MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>, 
-	Andrei Borzenkov <arvidjaar@gmail.com>,
-	Brugnara Daniele <daniele@brugnara.me>
-Subject: Re: Remotely choose a menu entry
-References: <CAODAU+pn9LOJV=j+QmgqzytZY8wmWxRQwJ_y1ToV_3bQnSO5iA@mail.gmail.com>	<20141129190329.64cdf9c5@opensuse.site>
+	(envelope-from <Parmeshwr_Prasad@dell.com>) id 1Xvgr2-0003j3-Hj
+	for grub-devel@gnu.org; Tue, 02 Dec 2014 01:22:32 -0500
+DomainKey-Signature: s=smtpout; d=dell.com; c=nofws; q=dns;
+	h=X-LoopCount0:X-IronPort-AV:From:To:Date:Subject:
+	Thread-Topic:Thread-Index:Message-ID:References:
+	In-Reply-To:Accept-Language:Content-Language:
+	X-MS-Has-Attach:acceptlanguage:Content-Type:
+	Content-Transfer-Encoding:MIME-Version:Return-Path;
+	b=bYfv9OZvMvmTFDvmCw80wnQHPsJtoUo+lvU7NlPalQugQmCQPsLC1ag4
+	yU6pIxqZM+r1VlbV+TGih9a0lETFkK8kpas9kRH8R6jjweH2mnFhyr5B3
+	5AoVWGTjExvBJaJByVz8UXDtxoxASAgKnyzwStl2X6EiQlew2FpTSx2gu
+	I=;
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
+	d=dell.com; i=@dell.com; q=dns/txt; s=smtpout;
+	t=1417501352; x=1449037352;
+	h=from:to:date:subject:message-id:references:in-reply-to:
+	content-transfer-encoding:mime-version;
+	bh=pHk9i+OlBUzSya+p+8RawhDapX22qSbXvVPanCf8Cdk=;
+	b=vPux9tiAuUtqkPrtPT+PUThitbz+8wrymkgllxeCcTGvYTRyzSswi6GB
+	5vg52MhX9OezjfQqsqF546rpzGMGHTv76E4MkbLnL0g0TsJ8d5PzzncfJ
+	OorFZpsovu5/3GkvSM895XyiPbSJPB2wPMx3E2uyWksg8sk4ee1vhIKM9 M=;
+X-LoopCount0: from 10.170.28.41
+X-IronPort-AV: E=Sophos;i="5.07,498,1413262800"; d="scan'208";a="110727388"
+From: <Parmeshwr_Prasad@Dell.com>
+To: <grub-devel@gnu.org>, <arvidjaar@gmail.com>, <daniele@brugnara.me>
+Date: Tue, 2 Dec 2014 11:52:09 +0530
+Subject: RE: Remotely choose a menu entry
+Thread-Topic: Remotely choose a menu entry
+Thread-Index: AdANvJvHg73mmpIzQHGi6+dp/NdCRQAO4QXQ
+Message-ID: <EAEC0BCD44614F499E7CCE37C3B71F113793ECFECA@BLRX7MCDC202.AMER.DELL.COM>
+References: <CAODAU+pn9LOJV=j+QmgqzytZY8wmWxRQwJ_y1ToV_3bQnSO5iA@mail.gmail.com>
+	<20141129190329.64cdf9c5@opensuse.site>
 	<CAODAU+rqCyskunMaO7isRZxpa4iw0PTspvLULvz=1PrHswyCtA@mail.gmail.com>
-In-Reply-To: <CAODAU+rqCyskunMaO7isRZxpa4iw0PTspvLULvz=1PrHswyCtA@mail.gmail.com>
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="e0ixsf3v8rsEjs4hG75gdrr19gKmq78FB"
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:400c:c00::236
+	<547CF631.9000902@gmail.com>
+In-Reply-To: <547CF631.9000902@gmail.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+acceptlanguage: en-US
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
+MIME-Version: 1.0
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 143.166.148.211
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -64,101 +68,61 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 01 Dec 2014 23:14:13 -0000
+X-List-Received-Date: Tue, 02 Dec 2014 06:22:42 -0000
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---e0ixsf3v8rsEjs4hG75gdrr19gKmq78FB
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-
-On 29.11.2014 17:16, Brugnara Daniele wrote:
-> I am thinking about a secret key known from both sender and receiver an=
-d
-> encode/decode the packet using this, a strong algorithm, of course.
->=20
-Crypto doesn't work this way. By using weak algorithm your security is
-broken but if youre only difference from weak system is a strong
-algorithm, your security is probably still nil.
-decryption doesn't guarantee integrity. For integrity check you need
-MACs or signatures. But even this won't help you for your case. Think of
-someone saving traffic for the choice of entry X and then simply
-replaying it. It will be valid for entry X.
-> Il giorno Sab 29 Nov 2014 17:03 Andrei Borzenkov <arvidjaar@gmail.com
-> <mailto:arvidjaar@gmail.com>> ha scritto:
->=20
->     =D0=92 Sat, 29 Nov 2014 01:10:28 +0000
->     Brugnara Daniele <daniele@brugnara.me <mailto:daniele@brugnara.me>>=
-
->     =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
->=20
->     > Hi all.
->     >
->     > I'm thinking about a system that boots with a wol packet. Who
->     sends this
->     > packet in 99% of cases, is far away from that computer and it cou=
-ld be
->     > useful to boot into a different system instead of the default one=
-=2E
->     (please
->     > keep in mind that changing the default option in grub is not a
->     option for
->     > this specific use case)
->     >
->     > If a wol can be delivered successfully, an UDP packet containing
->     simple
->     > datas should be enough to achieve this.
->     >
->     > Something like this:
->     >
->     > - MAC: the destination device mac address
->     > - choice: a number (can be empty)
->     > - commandLine: a full commandline (a choice or this..)
->     > - more? I don't know for now..
->     >
->     > This option should be enabled in the grub.conf by the user.
->     >
->     > What do you think about? Could this be useful? Am I missing
->     something, like
->     > a tool that does this automagically?
->     >
->=20
->     Yes, it could probably be implemented as a command that loops liste=
-ning
->     for magic packet and then sets default menu option. Of course, you
->     would need to consider security aspects (who is allowed to send
->     packet, how it is authenticated etc).
->=20
->     > I've read about an eth-to-serial but it's not what I want.
->     > PXE or bootp is not an option here. I don't want to manage anothe=
-r
->     > server...
->     >
->     > Thanks for your time.
->     >
->     > Daniele.
->=20
->=20
->=20
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->=20
-
-
-
---e0ixsf3v8rsEjs4hG75gdrr19gKmq78FB
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1
-
-iF4EAREKAAYFAlR89j8ACgkQmBXlbbo5nOv3QQD7Bc263/Psv50A/H2fJFlNI2KH
-Wn7/yXafc4x5wNsRgB4A/0eTzIPnDqNTgAvlwX+9kksPE/TZHgF3wFPA6rEr/SE+
-=YoI0
------END PGP SIGNATURE-----
-
---e0ixsf3v8rsEjs4hG75gdrr19gKmq78FB--
+SGkgRGFuaWVsZSwNCg0KSSB3aWxsIGJlIGludGVyZXN0ZWQgdG8gZGV2ZWxvcCB0aGlzIGZlYXR1
+cmUuIFBsZWFzZSBsZXQgbWUga25vdyBpZiBJIGNhbiBjb250cmlidXRlIGludG8gdGhpcy4NCg0K
+LVBhcm1lc2h3cg0KDQotLS0tLU9yaWdpbmFsIE1lc3NhZ2UtLS0tLQ0KRnJvbTogZ3J1Yi1kZXZl
+bC1ib3VuY2VzK3Bhcm1lc2h3cl9wcmFzYWQ9ZGVsbC5jb21AZ251Lm9yZyBbbWFpbHRvOmdydWIt
+ZGV2ZWwtYm91bmNlcytwYXJtZXNod3JfcHJhc2FkPWRlbGwuY29tQGdudS5vcmddIE9uIEJlaGFs
+ZiBPZiBWbGFkaW1pciAnZi1jb2Rlci9waGNvZGVyJyBTZXJiaW5lbmtvDQpTZW50OiBUdWVzZGF5
+LCBEZWNlbWJlciAwMiwgMjAxNCA0OjQ0IEFNDQpUbzogVGhlIGRldmVsb3BtZW50IG9mIEdOVSBH
+UlVCOyBBbmRyZWkgQm9yemVua292OyBCcnVnbmFyYSBEYW5pZWxlDQpTdWJqZWN0OiBSZTogUmVt
+b3RlbHkgY2hvb3NlIGEgbWVudSBlbnRyeQ0KDQpPbiAyOS4xMS4yMDE0IDE3OjE2LCBCcnVnbmFy
+YSBEYW5pZWxlIHdyb3RlOg0KPiBJIGFtIHRoaW5raW5nIGFib3V0IGEgc2VjcmV0IGtleSBrbm93
+biBmcm9tIGJvdGggc2VuZGVyIGFuZCByZWNlaXZlciANCj4gYW5kIGVuY29kZS9kZWNvZGUgdGhl
+IHBhY2tldCB1c2luZyB0aGlzLCBhIHN0cm9uZyBhbGdvcml0aG0sIG9mIGNvdXJzZS4NCj4gDQpD
+cnlwdG8gZG9lc24ndCB3b3JrIHRoaXMgd2F5LiBCeSB1c2luZyB3ZWFrIGFsZ29yaXRobSB5b3Vy
+IHNlY3VyaXR5IGlzIGJyb2tlbiBidXQgaWYgeW91cmUgb25seSBkaWZmZXJlbmNlIGZyb20gd2Vh
+ayBzeXN0ZW0gaXMgYSBzdHJvbmcgYWxnb3JpdGhtLCB5b3VyIHNlY3VyaXR5IGlzIHByb2JhYmx5
+IHN0aWxsIG5pbC4NCmRlY3J5cHRpb24gZG9lc24ndCBndWFyYW50ZWUgaW50ZWdyaXR5LiBGb3Ig
+aW50ZWdyaXR5IGNoZWNrIHlvdSBuZWVkIE1BQ3Mgb3Igc2lnbmF0dXJlcy4gQnV0IGV2ZW4gdGhp
+cyB3b24ndCBoZWxwIHlvdSBmb3IgeW91ciBjYXNlLiBUaGluayBvZiBzb21lb25lIHNhdmluZyB0
+cmFmZmljIGZvciB0aGUgY2hvaWNlIG9mIGVudHJ5IFggYW5kIHRoZW4gc2ltcGx5IHJlcGxheWlu
+ZyBpdC4gSXQgd2lsbCBiZSB2YWxpZCBmb3IgZW50cnkgWC4NCj4gSWwgZ2lvcm5vIFNhYiAyOSBO
+b3YgMjAxNCAxNzowMyBBbmRyZWkgQm9yemVua292IDxhcnZpZGphYXJAZ21haWwuY29tIA0KPiA8
+bWFpbHRvOmFydmlkamFhckBnbWFpbC5jb20+PiBoYSBzY3JpdHRvOg0KPiANCj4gICAgINCSIFNh
+dCwgMjkgTm92IDIwMTQgMDE6MTA6MjggKzAwMDANCj4gICAgIEJydWduYXJhIERhbmllbGUgPGRh
+bmllbGVAYnJ1Z25hcmEubWUgPG1haWx0bzpkYW5pZWxlQGJydWduYXJhLm1lPj4NCj4gICAgINC/
+0LjRiNC10YI6DQo+IA0KPiAgICAgPiBIaSBhbGwuDQo+ICAgICA+DQo+ICAgICA+IEknbSB0aGlu
+a2luZyBhYm91dCBhIHN5c3RlbSB0aGF0IGJvb3RzIHdpdGggYSB3b2wgcGFja2V0LiBXaG8NCj4g
+ICAgIHNlbmRzIHRoaXMNCj4gICAgID4gcGFja2V0IGluIDk5JSBvZiBjYXNlcywgaXMgZmFyIGF3
+YXkgZnJvbSB0aGF0IGNvbXB1dGVyIGFuZCBpdCBjb3VsZCBiZQ0KPiAgICAgPiB1c2VmdWwgdG8g
+Ym9vdCBpbnRvIGEgZGlmZmVyZW50IHN5c3RlbSBpbnN0ZWFkIG9mIHRoZSBkZWZhdWx0IG9uZS4N
+Cj4gICAgIChwbGVhc2UNCj4gICAgID4ga2VlcCBpbiBtaW5kIHRoYXQgY2hhbmdpbmcgdGhlIGRl
+ZmF1bHQgb3B0aW9uIGluIGdydWIgaXMgbm90IGENCj4gICAgIG9wdGlvbiBmb3INCj4gICAgID4g
+dGhpcyBzcGVjaWZpYyB1c2UgY2FzZSkNCj4gICAgID4NCj4gICAgID4gSWYgYSB3b2wgY2FuIGJl
+IGRlbGl2ZXJlZCBzdWNjZXNzZnVsbHksIGFuIFVEUCBwYWNrZXQgY29udGFpbmluZw0KPiAgICAg
+c2ltcGxlDQo+ICAgICA+IGRhdGFzIHNob3VsZCBiZSBlbm91Z2ggdG8gYWNoaWV2ZSB0aGlzLg0K
+PiAgICAgPg0KPiAgICAgPiBTb21ldGhpbmcgbGlrZSB0aGlzOg0KPiAgICAgPg0KPiAgICAgPiAt
+IE1BQzogdGhlIGRlc3RpbmF0aW9uIGRldmljZSBtYWMgYWRkcmVzcw0KPiAgICAgPiAtIGNob2lj
+ZTogYSBudW1iZXIgKGNhbiBiZSBlbXB0eSkNCj4gICAgID4gLSBjb21tYW5kTGluZTogYSBmdWxs
+IGNvbW1hbmRsaW5lIChhIGNob2ljZSBvciB0aGlzLi4pDQo+ICAgICA+IC0gbW9yZT8gSSBkb24n
+dCBrbm93IGZvciBub3cuLg0KPiAgICAgPg0KPiAgICAgPiBUaGlzIG9wdGlvbiBzaG91bGQgYmUg
+ZW5hYmxlZCBpbiB0aGUgZ3J1Yi5jb25mIGJ5IHRoZSB1c2VyLg0KPiAgICAgPg0KPiAgICAgPiBX
+aGF0IGRvIHlvdSB0aGluayBhYm91dD8gQ291bGQgdGhpcyBiZSB1c2VmdWw/IEFtIEkgbWlzc2lu
+Zw0KPiAgICAgc29tZXRoaW5nLCBsaWtlDQo+ICAgICA+IGEgdG9vbCB0aGF0IGRvZXMgdGhpcyBh
+dXRvbWFnaWNhbGx5Pw0KPiAgICAgPg0KPiANCj4gICAgIFllcywgaXQgY291bGQgcHJvYmFibHkg
+YmUgaW1wbGVtZW50ZWQgYXMgYSBjb21tYW5kIHRoYXQgbG9vcHMgbGlzdGVuaW5nDQo+ICAgICBm
+b3IgbWFnaWMgcGFja2V0IGFuZCB0aGVuIHNldHMgZGVmYXVsdCBtZW51IG9wdGlvbi4gT2YgY291
+cnNlLCB5b3UNCj4gICAgIHdvdWxkIG5lZWQgdG8gY29uc2lkZXIgc2VjdXJpdHkgYXNwZWN0cyAo
+d2hvIGlzIGFsbG93ZWQgdG8gc2VuZA0KPiAgICAgcGFja2V0LCBob3cgaXQgaXMgYXV0aGVudGlj
+YXRlZCBldGMpLg0KPiANCj4gICAgID4gSSd2ZSByZWFkIGFib3V0IGFuIGV0aC10by1zZXJpYWwg
+YnV0IGl0J3Mgbm90IHdoYXQgSSB3YW50Lg0KPiAgICAgPiBQWEUgb3IgYm9vdHAgaXMgbm90IGFu
+IG9wdGlvbiBoZXJlLiBJIGRvbid0IHdhbnQgdG8gbWFuYWdlIGFub3RoZXINCj4gICAgID4gc2Vy
+dmVyLi4uDQo+ICAgICA+DQo+ICAgICA+IFRoYW5rcyBmb3IgeW91ciB0aW1lLg0KPiAgICAgPg0K
+PiAgICAgPiBEYW5pZWxlLg0KPiANCj4gDQo+IA0KPiBfX19fX19fX19fX19fX19fX19fX19fX19f
+X19fX19fX19fX19fX19fX19fX19fXw0KPiBHcnViLWRldmVsIG1haWxpbmcgbGlzdA0KPiBHcnVi
+LWRldmVsQGdudS5vcmcNCj4gaHR0cHM6Ly9saXN0cy5nbnUub3JnL21haWxtYW4vbGlzdGluZm8v
+Z3J1Yi1kZXZlbA0KPiANCg0KDQo=
 
