@@ -1,51 +1,55 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1XwEH2-0005vJ-WE
-	for mharc-grub-devel@gnu.org; Wed, 03 Dec 2014 13:03:37 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:47878)
+	id 1XwF9c-0002Bj-Ml
+	for mharc-grub-devel@gnu.org; Wed, 03 Dec 2014 14:00:00 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:35757)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <aperry@snowmoose.com>) id 1XwEGu-0005uv-In
-	for grub-devel@gnu.org; Wed, 03 Dec 2014 13:03:35 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1XwF9U-0002B4-Qw
+	for grub-devel@gnu.org; Wed, 03 Dec 2014 13:59:58 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <aperry@snowmoose.com>) id 1XwEGn-0000Ax-8k
-	for grub-devel@gnu.org; Wed, 03 Dec 2014 13:03:28 -0500
-Received: from outbound-relay.guardedhost.com ([2607:fe90:1:1::51]:4745)
+	(envelope-from <arvidjaar@gmail.com>) id 1XwF9P-0004T7-CD
+	for grub-devel@gnu.org; Wed, 03 Dec 2014 13:59:52 -0500
+Received: from mail-lb0-x232.google.com ([2a00:1450:4010:c04::232]:55846)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <aperry@snowmoose.com>) id 1XwEGn-0000A3-12
-	for grub-devel@gnu.org; Wed, 03 Dec 2014 13:03:21 -0500
-Received: from relay.omnis.com (ten-mx02.omnis.com [216.239.133.142])
-	by outbound-relay.guardedhost.com (Postfix) with ESMTP id
-	3jt7MS2JB8z3yTP; Wed,  3 Dec 2014 18:03:16 +0000 (GMT)
-Received: from [10.60.51.62] (mobile-166-171-251-075.mycingular.net
-	[166.171.251.75]) (Authenticated sender: aperry@snowmoose.com)
-	by relay.omnis.com (Postfix) with ESMTPSA id 3jt7MQ3X1Czyn8;
-	Wed,  3 Dec 2014 18:03:14 +0000 (GMT)
-Content-Type: text/plain;
-	charset=us-ascii
-Mime-Version: 1.0 (1.0)
-Subject: Re: Autopilot, a module for remotely doing things
-From: Alan Perry <aperry@snowmoose.com>
-X-Mailer: iPhone Mail (11D257)
-In-Reply-To: <CAODAU+qMbqkeK3qZSHqH8jQ7yfAps3KwbQSWtEBbypu=O-19LQ@mail.gmail.com>
-Date: Wed, 3 Dec 2014 10:03:10 -0800
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <CF1979BC-8B07-46FF-B718-36FF3C6D7CDA@snowmoose.com>
-References: <CAODAU+pn9LOJV=j+QmgqzytZY8wmWxRQwJ_y1ToV_3bQnSO5iA@mail.gmail.com>
-	<CAODAU+rMwEDi8w9M0GWEs9gf41hWrFSQsqYmv1LW-hON-xdQdg@mail.gmail.com>
-	<CAA91j0WGnEXuMYePjNXr9pFGwxdvjewTFYZhHUkfYGBfwiKuNA@mail.gmail.com>
-	<CAODAU+r4jxMv_CVgG+muyFqMZLkdSgr46L6gJgOr9zy1mcMgTw@mail.gmail.com>
-	<CAA91j0XCUF62U0bBb2+Ki_jN73Hq87WhE=VXZRMdA-aiMXRJQQ@mail.gmail.com>
-	<CAODAU+qMbqkeK3qZSHqH8jQ7yfAps3KwbQSWtEBbypu=O-19LQ@mail.gmail.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-X-Virus-Scanned: clamav-milter 0.98.4 at ten-mx02.omnis.com
-X-Virus-Status: Clean
-X-AntiAbuse: This header was added to track abuse,
-	please include it with any abuse report
-X-AntiAbuse-Id: 2b081dd1-fd29-40b6-8ff2-5caa5741f966
+	(envelope-from <arvidjaar@gmail.com>) id 1XwF9P-0004Sv-0z
+	for grub-devel@gnu.org; Wed, 03 Dec 2014 13:59:47 -0500
+Received: by mail-lb0-f178.google.com with SMTP id f15so13882059lbj.23
+	for <grub-devel@gnu.org>; Wed, 03 Dec 2014 10:59:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=date:from:to:cc:subject:message-id:in-reply-to:references
+	:mime-version:content-type;
+	bh=HdD80+Liu2+7UfPUnU8pdiGNfd9wk1qPRtuV2vNWJCs=;
+	b=ZIOV4IhSahS1TThNhD31csrBfPTrDexjC9jBz/48QYg/j0my/+P8RW3jS1E0Sms9iu
+	aCxylCf6p3GfyHfcDZEC+vw/8bo55Hb8C2x19I0Bk77rFqW/2nGPer+aCUg39MleXQ+v
+	WepozwbjSa8Axl1J744OYY85g2JFiBhOCrlmQMhL1AiMvyy5oYhaJLYGKyM2f0+v6DLi
+	9/Ta7Yv2ZPROD23zwpwOZ7zxVtIZjsdEALva3oew0KeP4ZnX8yGYPl6fPwDXnX5NOnA/
+	UIFXo3NS3BDGbGi2BFItQKAexjGXn5WscBOMWytRrM0yYy1/cFbKPH0UV2hcC/fiDQFz
+	amBg==
+X-Received: by 10.152.21.167 with SMTP id w7mr5772140lae.70.1417633185054;
+	Wed, 03 Dec 2014 10:59:45 -0800 (PST)
+Received: from opensuse.site (ppp91-76-15-25.pppoe.mtu-net.ru. [91.76.15.25])
+	by mx.google.com with ESMTPSA id
+	wv5sm1403325lbb.20.2014.12.03.10.59.43 for <multiple recipients>
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Wed, 03 Dec 2014 10:59:44 -0800 (PST)
+Date: Wed, 3 Dec 2014 21:59:42 +0300
+From: Andrei Borzenkov <arvidjaar@gmail.com>
+To: Vladimir =?UTF-8?B?J8+GLWNvZGVyL3BoY29kZXIn?= Serbinenko
+	<phcoder@gmail.com>
+Subject: Re: [PATCH] calibrate_tsc(): use the Stall() EFI boot service on
+	GRUB_MACHINE_EFI
+Message-ID: <20141203215942.38e0ecc4@opensuse.site>
+In-Reply-To: <5478CC2A.30505@gmail.com>
+References: <1416992361-4167-1-git-send-email-lersek@redhat.com>
+	<5478CC2A.30505@gmail.com>
+X-Mailer: Claws Mail 3.11.0 (GTK+ 2.24.25; x86_64-suse-linux-gnu)
+MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha1;
+	boundary="Sig_/+ZFgP_Gn0xLDfr7N/0cMl8p";
+	protocol="application/pgp-signature"
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2607:fe90:1:1::51
-Cc: Andrei Borzenkov <arvidjaar@gmail.com>,
-	Brugnara Daniele <daniele@brugnara.me>
+X-Received-From: 2a00:1450:4010:c04::232
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -58,28 +62,109 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 03 Dec 2014 18:03:36 -0000
+X-List-Received-Date: Wed, 03 Dec 2014 18:59:58 -0000
 
+--Sig_/+ZFgP_Gn0xLDfr7N/0cMl8p
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
+=D0=92 Fri, 28 Nov 2014 21:25:30 +0200
+Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com> =D0=BF=D0=B8=
+=D1=88=D0=B5=D1=82:
 
-> On Dec 3, 2014, at 9:00 AM, Brugnara Daniele <daniele@brugnara.me> wrote:
+> On 26.11.2014 10:59, Laszlo Ersek wrote:
+> > HyperV Gen2 virtual machines have no PIT; guest code should rely on UEFI
+> > services instead.
+> >=20
+> > RHBZ: https://bugzilla.redhat.com/show_bug.cgi?id=3D1150698
+> > RHBZ: https://bugzilla.redhat.com/show_bug.cgi?id=3D1160128
+> > Signed-off-by: Laszlo Ersek <lersek@redhat.com>
+> I don't like to be using any additional EFI function. I prefer to use
+> pmtimer as I did in my other patch. Is pmtimer available on hyperv?
+
+It was tested on Hyper-V v2 in https://savannah.gnu.org/bugs/?42944. I
+have no idea if it is available on Hyper-V v1.
+
+> > ---
+> >=20
+> > Notes:
+> >     Please note that I'm not subscribed to the list.
+> >=20
+> >  grub-core/kern/i386/tsc.c | 20 ++++++++++++++++----
+> >  1 file changed, 16 insertions(+), 4 deletions(-)
+> >=20
+> > diff --git a/grub-core/kern/i386/tsc.c b/grub-core/kern/i386/tsc.c
+> > index 3a4cae6..e499648 100644
+> > --- a/grub-core/kern/i386/tsc.c
+> > +++ b/grub-core/kern/i386/tsc.c
+> > @@ -26,9 +26,14 @@
+> >  #include <grub/i386/tsc.h>
+> >  #include <grub/i386/cpuid.h>
+> >  #ifdef GRUB_MACHINE_XEN
+> > -#include <grub/xen.h>
+> > +# include <grub/xen.h>
+> >  #else
+> > -#include <grub/i386/pit.h>
+> > +# ifdef GRUB_MACHINE_EFI
+> > +#  include <grub/efi/efi.h>
+> > +#  include <grub/efi/api.h>
+> > +# else
+> > +#  include <grub/i386/pit.h>
+> > +# endif
+> >  #endif
+> >  #include <grub/cpu/io.h>
+> > =20
+> > @@ -72,8 +77,14 @@ grub_cpu_is_tsc_supported (void)
+> >  #ifndef GRUB_MACHINE_XEN
+> > =20
+> >  static void
+> > -grub_pit_wait (grub_uint16_t tics)
+> > +grub_stall (grub_uint16_t tics)
+> >  {
+> > +# ifdef GRUB_MACHINE_EFI
+> > +  grub_uint64_t microseconds;
+> > +
+> > +  microseconds =3D (grub_uint64_t)tics * 1000 * 1000 * 3 / 3579545;
+> > +  efi_call_1 (grub_efi_system_table->boot_services->stall, microsecond=
+s);
+> > +# else
+> >    /* Disable timer2 gate and speaker.  */
+> >    grub_outb (grub_inb (GRUB_PIT_SPEAKER_PORT)
+> >  	     & ~ (GRUB_PIT_SPK_DATA | GRUB_PIT_SPK_TMR2),
+> > @@ -97,6 +108,7 @@ grub_pit_wait (grub_uint16_t tics)
+> >    grub_outb (grub_inb (GRUB_PIT_SPEAKER_PORT)
+> >  	     & ~ (GRUB_PIT_SPK_DATA | GRUB_PIT_SPK_TMR2),
+> >               GRUB_PIT_SPEAKER_PORT);
+> > +# endif
+> >  }
+> >  #endif
+> > =20
+> > @@ -119,7 +131,7 @@ calibrate_tsc (void)
+> >    grub_uint64_t end_tsc;
+> > =20
+> >    tsc_boot_time =3D grub_get_tsc ();
+> > -  grub_pit_wait (0xffff);
+> > +  grub_stall (0xffff);
+> >    end_tsc =3D grub_get_tsc ();
+> > =20
+> >    grub_tsc_rate =3D grub_divmod64 ((55ULL << 32), end_tsc - tsc_boot_t=
+ime, 0);
+> >=20
 >=20
-> source (http,http://192.168.1.70:1273)/
-> source (http:http://192.168.1.70:1273)/
-> source (http,192.168.1.70,1273)/
-> source (http:192.168.1.70:1273:/)
-> [...]
->=20
 >=20
 
-The syntax for a net device is (<protocol>, <server>).  <protocol> in your c=
-ase would be 'http'.  <server> would be 192.168.1.170. The http module is ha=
-rd-coded to use port 80.
 
-I am in the process of extending the syntax to allow the port to be specifie=
-d (with syntax (<protocol>, <server>, <port>)). Working through a bug in my c=
-ode.
+--Sig_/+ZFgP_Gn0xLDfr7N/0cMl8p
+Content-Type: application/pgp-signature
+Content-Description: OpenPGP digital signature
 
-alan
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v2
 
+iEYEARECAAYFAlR/XZ4ACgkQR6LMutpd94w+VgCg0/YKcKonjQPMZr5pL5DIrUnP
+q9gAoJMDjOdW7Ymz4lIBfTlua2ko4soo
+=OHSL
+-----END PGP SIGNATURE-----
+
+--Sig_/+ZFgP_Gn0xLDfr7N/0cMl8p--
 
