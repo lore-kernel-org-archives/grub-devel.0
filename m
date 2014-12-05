@@ -1,48 +1,41 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1XwutZ-0007AO-G9
-	for mharc-grub-devel@gnu.org; Fri, 05 Dec 2014 10:34:13 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:36338)
+	id 1Xwx2R-0005ox-02
+	for mharc-grub-devel@gnu.org; Fri, 05 Dec 2014 12:51:31 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:42404)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1XwutO-0006zN-4n
-	for grub-devel@gnu.org; Fri, 05 Dec 2014 10:34:11 -0500
+	(envelope-from <felix.janda@posteo.de>) id 1Xwx2K-0005gn-7Q
+	for grub-devel@gnu.org; Fri, 05 Dec 2014 12:51:30 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1XwutF-0001MH-57
-	for grub-devel@gnu.org; Fri, 05 Dec 2014 10:34:02 -0500
-Received: from mail-lb0-x22c.google.com ([2a00:1450:4010:c04::22c]:60849)
+	(envelope-from <felix.janda@posteo.de>) id 1Xwx2B-0006c7-ID
+	for grub-devel@gnu.org; Fri, 05 Dec 2014 12:51:24 -0500
+Received: from mx02.posteo.de ([89.146.194.165]:34537)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1XwutE-0001M8-Rh
-	for grub-devel@gnu.org; Fri, 05 Dec 2014 10:33:53 -0500
-Received: by mail-lb0-f172.google.com with SMTP id u10so739617lbd.17
-	for <grub-devel@gnu.org>; Fri, 05 Dec 2014 07:33:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=date:from:to:subject:message-id:mime-version:content-type
-	:content-transfer-encoding;
-	bh=eXS0/CKZWG6JlpE4RCFyErDEyGXsyJvxvYGwR9cJZ3c=;
-	b=RTQxQ7M4md+Bmdc4bMwNfR0Y1EGA9E2b/X+npgqam7ASnwT0y68MTX87hINjjP+p+H
-	JUa9wzSKIKKXVYlqtoq2RU4O4A1MbenFvm2EKxml0Zik9IKDX3JSEPcU5X7UTkZARRNl
-	am4IjXAonyChd6opN1pJJnpmCeSFggKwllgSDf6wB0cPlxygmbqNjReXtdlnXBAXqdNG
-	lAx6OTa1vg36tCNehahXJc0WwFIFYwGSoWs2CiFzP74r1ZHCWF0UDYglq0dbxdW7sZJL
-	6anBaOE+vLVylw40qqiNws0TEYxBg4TaAZB2vGls6NZF+JvHFv7xIffIlALvhkO3tS5w
-	o92A==
-X-Received: by 10.152.43.52 with SMTP id t20mr3584995lal.64.1417793631715;
-	Fri, 05 Dec 2014 07:33:51 -0800 (PST)
-Received: from opensuse.site (ppp91-76-15-25.pppoe.mtu-net.ru. [91.76.15.25])
-	by mx.google.com with ESMTPSA id
-	wn9sm6422389lbb.6.2014.12.05.07.33.50 for <grub-devel@gnu.org>
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Fri, 05 Dec 2014 07:33:50 -0800 (PST)
-Date: Fri, 5 Dec 2014 18:33:49 +0300
-From: Andrei Borzenkov <arvidjaar@gmail.com>
-To: grub-devel@gnu.org
-Subject: grub_func_test (video checksums tests)
-Message-ID: <20141205183349.293657c0@opensuse.site>
-X-Mailer: Claws Mail 3.11.0 (GTK+ 2.24.25; x86_64-suse-linux-gnu)
+	(envelope-from <felix.janda@posteo.de>) id 1Xwx2B-0006bn-DS
+	for grub-devel@gnu.org; Fri, 05 Dec 2014 12:51:15 -0500
+Received: from dovecot03.posteo.de (unknown [185.67.36.28])
+	by mx02.posteo.de (Postfix) with ESMTPS id 8DB1F25ACC2D;
+	Fri,  5 Dec 2014 18:51:14 +0100 (CET)
+Received: from mail.posteo.de (localhost [127.0.0.1])
+	by dovecot03.posteo.de (Postfix) with ESMTPSA id 3jvM0J4kcHz5vND;
+	Fri,  5 Dec 2014 18:50:56 +0100 (CET)
+Date: Fri, 5 Dec 2014 18:50:16 +0100
+From: Felix Janda <felix.janda@posteo.de>
+To: Andrei Borzenkov <arvidjaar@gmail.com>
+Subject: Re: grub-core/osdep/unix/hostdisk.c: remove support for ancient glibc
+Message-ID: <20141205175016.GA6022@euler>
+References: <20141121200040.GA4858@euler> <5478CA6D.9020904@gmail.com>
+	<20141204222109.GA30539@euler>
+	<20141205145229.7bc61b61@opensuse.site>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:4010:c04::22c
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20141205145229.7bc61b61@opensuse.site>
+User-Agent: Mutt/1.5.22 (2013-10-16)
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 89.146.194.165
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -55,13 +48,54 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 05 Dec 2014 15:34:11 -0000
+X-List-Received-Date: Fri, 05 Dec 2014 17:51:30 -0000
 
-If I understand it correctly, it computes checksums of each frame on
-gfxterm. But will not screen content depend on QEMU version, font
-source used to create unifont and probably other? I.e. - how useful is
-it to be included in distribution?
+Andrei Borzenkov wrote:
+> =D0=92 Thu, 4 Dec 2014 23:21:09 +0100
+> Felix Janda <felix.janda@posteo.de> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
+[..]
+> > Another solution I would be happy with, is to change the conditions
+> >=20
+> > # if !defined(__GLIBC__) || \
+> >         ((__GLIBC__ < 2) || ((__GLIBC__ =3D=3D 2) && (__GLIBC_MINOR__=
+ < 1)))
+> >=20
+> > to
+> >=20
+> > # ((__GLIBC__ < 2) || ((__GLIBC__ =3D=3D 2) && (__GLIBC_MINOR__ < 1))=
+)
+> >=20
+>=20
+> This will likely result in build error if __GLIBC__ is undefined.
 
-I ask because it fails for me and I'm not sure whether it's worth to
-refresh checksums.h or simply ignore it. 
+Right, the condition is wrong if __GLIBC__ is undefined. How about
+the below patch?
+
+Felix
+
+--- a/grub-2.02~beta2/grub-core/osdep/unix/hostdisk.c
++++ b/grub-2.02~beta2/grub-core/osdep/unix/hostdisk.c
+@@ -48,7 +48,7 @@
+ #ifdef __linux__
+ # include <sys/ioctl.h>         /* ioctl */
+ # include <sys/mount.h>
+-# if !defined(__GLIBC__) || \
++# if defined(__GLIBC__) && \
+         ((__GLIBC__ < 2) || ((__GLIBC__ =3D=3D 2) && (__GLIBC_MINOR__ < =
+1)))
+ /* Maybe libc doesn't have large file support.  */
+ #  include <linux/unistd.h>     /* _llseek */
+@@ -79,8 +79,8 @@
+   return st.st_size;
+ }
+=20
+-#if defined(__linux__) && (!defined(__GLIBC__) || \
+-        ((__GLIBC__ < 2) || ((__GLIBC__ =3D=3D 2) && (__GLIBC_MINOR__ < =
+1))))
++#if defined(__linux__) && defined(__GLIBC__) && \
++        ((__GLIBC__ < 2) || ((__GLIBC__ =3D=3D 2) && (__GLIBC_MINOR__ < =
+1)))
+   /* Maybe libc doesn't have large file support.  */
+ int
+ grub_util_fd_seek (grub_util_fd_t fd, grub_uint64_t off)
 
