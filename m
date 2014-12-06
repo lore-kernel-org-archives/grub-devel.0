@@ -1,51 +1,38 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Xx9Lc-0005uI-6X
-	for mharc-grub-devel@gnu.org; Sat, 06 Dec 2014 02:00:08 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:54812)
+	id 1XxD78-0007Q3-TJ
+	for mharc-grub-devel@gnu.org; Sat, 06 Dec 2014 06:01:26 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:45462)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1Xx9LV-0005r2-2N
-	for grub-devel@gnu.org; Sat, 06 Dec 2014 02:00:06 -0500
+	(envelope-from <Martin@lichtvoll.de>) id 1XxD72-0007OK-6c
+	for grub-devel@gnu.org; Sat, 06 Dec 2014 06:01:25 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1Xx9LP-00051Z-R7
-	for grub-devel@gnu.org; Sat, 06 Dec 2014 02:00:01 -0500
-Received: from mail-lb0-x22f.google.com ([2a00:1450:4010:c04::22f]:46404)
-	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1Xx9LP-000511-EZ
-	for grub-devel@gnu.org; Sat, 06 Dec 2014 01:59:55 -0500
-Received: by mail-lb0-f175.google.com with SMTP id u10so1571106lbd.20
-	for <grub-devel@gnu.org>; Fri, 05 Dec 2014 22:59:53 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=date:from:to:cc:subject:message-id:in-reply-to:references
-	:mime-version:content-type:content-transfer-encoding;
-	bh=/WV4xRPdlEXXh9Nb0oTChMfLExwfcB5K9dq5uyI+yiI=;
-	b=YX6Z4KR5lCPzb5PPO3mjIvbcJHhOHFCUGk0d+pUAyO9wzKEjbWbUdaDqkHfVFIQ/90
-	ge4megheicC9DpzXHpyBpox7ESIYdvrRUEAR0p9Sl9l9SGeksCzaDRsB8ci6ZJwrJ6aZ
-	jKSThadKYj7IZsBweugi1i7w3Zbpfx1h3K7JyI+L5Z1OsqjTA2xXMYoMVnXl/DqxSehB
-	IarmHMzKWmJDrHfKbQJ1Z5Rs4WeWUaX7SGrk+I8E5LN6t5Yx/b3z9FWZrkP1btZLFemA
-	rZpZbdJvI1D0vgyuSETdY7h9seY7620VAfeBRsq1hoCBJeVdJHKJzE4Um1s+62V0pLbZ
-	stHQ==
-X-Received: by 10.152.121.65 with SMTP id li1mr6310799lab.17.1417849193616;
-	Fri, 05 Dec 2014 22:59:53 -0800 (PST)
-Received: from opensuse.site (ppp91-76-15-25.pppoe.mtu-net.ru. [91.76.15.25])
-	by mx.google.com with ESMTPSA id
-	g2sm8958972lbd.35.2014.12.05.22.59.52 for <multiple recipients>
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Fri, 05 Dec 2014 22:59:52 -0800 (PST)
-Date: Sat, 6 Dec 2014 09:59:51 +0300
-From: Andrei Borzenkov <arvidjaar@gmail.com>
-To: Mike Gilbert <floppym@gentoo.org>
-Subject: Re: [PATCH] bash-completion: Remove obsolete usage of 'have' function
-Message-ID: <20141206095951.269bdf8c@opensuse.site>
-In-Reply-To: <1417836143-14836-1-git-send-email-floppym@gentoo.org>
-References: <1417836143-14836-1-git-send-email-floppym@gentoo.org>
-X-Mailer: Claws Mail 3.11.0 (GTK+ 2.24.25; x86_64-suse-linux-gnu)
+	(envelope-from <Martin@lichtvoll.de>) id 1XxD6w-000854-PJ
+	for grub-devel@gnu.org; Sat, 06 Dec 2014 06:01:20 -0500
+Received: from mondschein.lichtvoll.de ([194.150.191.11]:50311
+	helo=mail.lichtvoll.de) by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <Martin@lichtvoll.de>) id 1XxD6w-00084i-CV
+	for grub-devel@gnu.org; Sat, 06 Dec 2014 06:01:14 -0500
+Received: from merkaba.localnet (ppp-88-217-112-49.dynamic.mnet-online.de
+	[88.217.112.49])
+	by mail.lichtvoll.de (Postfix) with ESMTPSA id 0B4E1222;
+	Sat,  6 Dec 2014 12:01:12 +0100 (CET)
+From: Martin Steigerwald <Martin@lichtvoll.de>
+To: Andrey Borzenkov <arvidjaar@gmail.com>
+Subject: Re: Bug#747653: grub2-common: update-grub adds both devices and a
+	line feed for BTRFS RAID 1 setup
+Date: Sat, 06 Dec 2014 12:01:11 +0100
+Message-ID: <16494259.4vNOI0uB2Y@merkaba>
+User-Agent: KMail/4.14.2 (Linux/3.18.0-rc7-tp520; KDE/4.14.2; x86_64; ; )
+In-Reply-To: <20140602193922.18d3a188@opensuse.site>
+References: <20140510185334.5756.69796.reportbug@merkaba.lichtvoll>
+	<20140602193922.18d3a188@opensuse.site>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:4010:c04::22f
-Cc: grub-devel@gnu.org
+Content-Type: text/plain; charset="utf-8"
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 194.150.191.11
+Cc: Debian Bug Tracking System <submit@bugs.debian.org>,
+	The development of GNU GRUB <grub-devel@gnu.org>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -58,189 +45,159 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 06 Dec 2014 07:00:06 -0000
+X-List-Received-Date: Sat, 06 Dec 2014 11:01:25 -0000
 
-=D0=92 Fri,  5 Dec 2014 22:22:23 -0500
-Mike Gilbert <floppym@gentoo.org> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
-
-> Recent versions of bash-completion do not provide the 'have' function.
-
-It still does as of today GIT.
-
-> To keep things simple, this patch just removes it completely.
-
-No, that is not what was intended when 'have' was deprecated. You should
-put completion for each command in separate function which is then
-autoloaded on demand.
-
-> ---
->  ChangeLog                                      |  4 ++
->  util/bash-completion.d/grub-completion.bash.in | 66 +++++---------------=
-------
->  2 files changed, 17 insertions(+), 53 deletions(-)
+Am Montag, 2. Juni 2014, 19:39:22 schrieb Andrey Borzenkov:
+> =D0=92 Sat, 10 May 2014 20:53:34 +0200
 >=20
-> diff --git a/ChangeLog b/ChangeLog
-> index a9ed5aa..3554467 100644
-> --- a/ChangeLog
-> +++ b/ChangeLog
-> @@ -1,3 +1,7 @@
-> +2014-12-05  Mike Gilbert  <floppym@gentoo.org>
-> +	* util/bash-completion.d/grub-completion.bash.in: Remove references to
-> +	'have' function.
-> +
->  2014-12-05  Andrei Borzenkov  <arvidjaar@gmail.com>
-> =20
->  	* tests/util/grub-shell.in: Support --files also for netboot.
-> diff --git a/util/bash-completion.d/grub-completion.bash.in b/util/bash-c=
-ompletion.d/grub-completion.bash.in
-> index 44bf135..2b98004 100644
-> --- a/util/bash-completion.d/grub-completion.bash.in
-> +++ b/util/bash-completion.d/grub-completion.bash.in
-> @@ -165,15 +165,8 @@ _grub_set_entry () {
->      fi
->  }
-> =20
-> -__grub_set_default_program=3D"@grub_set_default@"
-> -have ${__grub_set_default_program} && \
-> -    complete -F _grub_set_entry -o filenames ${__grub_set_default_progra=
-m}
-> -unset __grub_set_default_program
-> -
-> -__grub_reboot_program=3D"@grub_reboot@"
-> -have ${__grub_reboot_program} && \
-> - complete -F _grub_set_entry -o filenames ${__grub_reboot_program}
-> -unset __grub_reboot_program
-> +complete -F _grub_set_entry -o filenames @grub_set_default@
-> +complete -F _grub_set_entry -o filenames @grub_reboot@
-> =20
-> =20
->  #
-> @@ -197,10 +190,7 @@ _grub_editenv () {
->                  create list set unset"
->  }
-> =20
-> -__grub_editenv_program=3D"@grub_editenv@"
-> -have ${__grub_editenv_program} && \
-> - complete -F _grub_editenv -o filenames ${__grub_editenv_program}
-> -unset __grub_editenv_program
-> +complete -F _grub_editenv -o filenames @grub_editenv@
-> =20
-> =20
->  #
-> @@ -218,10 +208,7 @@ _grub_mkconfig () {
->          _filedir
->      fi
->  }
-> -__grub_mkconfig_program=3D"@grub_mkconfig@"
-> -have ${__grub_mkconfig_program} && \
-> - complete -F _grub_mkconfig -o filenames ${__grub_mkconfig_program}
-> -unset __grub_mkconfig_program
-> +complete -F _grub_mkconfig -o filenames @grub_mkconfig@
-> =20
-> =20
->  #
-> @@ -253,15 +240,8 @@ _grub_setup () {
->      fi
->  }
-> =20
-> -__grub_bios_setup_program=3D"@grub_bios_setup@"
-> -have ${__grub_bios_setup_program} && \
-> - complete -F _grub_setup -o filenames ${__grub_bios_setup_program}
-> -unset __grub_bios_setup_program
-> -
-> -__grub_sparc64_setup_program=3D"@grub_sparc64_setup@"
-> -have ${__grub_sparc64_setup_program} && \
-> - complete -F _grub_setup -o filenames ${__grub_sparc64_setup_program}
-> -unset __grub_sparc64_setup_program
-> +complete -F _grub_setup -o filenames @grub_bios_setup@
-> +complete -F _grub_setup -o filenames @grub_sparc64_setup@
-> =20
-> =20
->  #
-> @@ -304,10 +284,7 @@ _grub_install () {
->          _filedir
->      fi
->  }
-> -__grub_install_program=3D"@grub_install@"
-> -have ${__grub_install_program} && \
-> - complete -F _grub_install -o filenames ${__grub_install_program}
-> -unset __grub_install_program
-> +complete -F _grub_install -o filenames @grub_install@
-> =20
-> =20
->  #
-> @@ -326,10 +303,7 @@ _grub_mkfont () {
->          _filedir
->      fi
->  }
-> -__grub_mkfont_program=3D"@grub_mkfont@"
-> -have ${__grub_mkfont_program} && \
-> - complete -F _grub_mkfont -o filenames ${__grub_mkfont_program}
-> -unset __grub_mkfont_program
-> +complete -F _grub_mkfont -o filenames @grub_mkfont@
-> =20
-> =20
->  #
-> @@ -357,10 +331,7 @@ _grub_mkrescue () {
->          _filedir
->      fi
->  }
-> -__grub_mkrescue_program=3D"@grub_mkrescue@"
-> -have ${__grub_mkrescue_program} && \
-> - complete -F _grub_mkrescue -o filenames ${__grub_mkrescue_program}
-> -unset __grub_mkrescue_program
-> +complete -F _grub_mkrescue -o filenames @grub_mkrescue@
-> =20
-> =20
->  #
-> @@ -399,10 +370,7 @@ _grub_mkimage () {
->          _filedir
->      fi
->  }
-> -__grub_mkimage_program=3D"@grub_mkimage@"
-> -have ${__grub_mkimage_program} && \
-> - complete -F _grub_mkimage -o filenames ${__grub_mkimage_program}
-> -unset __grub_mkimage_program
-> +complete -F _grub_mkimage -o filenames @grub_mkimage@
-> =20
-> =20
->  #
-> @@ -421,10 +389,7 @@ _grub_mkpasswd_pbkdf2 () {
->          _filedir
->      fi
->  }
-> -__grub_mkpasswd_pbkdf2_program=3D"@grub_mkpasswd_pbkdf2@"
-> -have ${__grub_mkpasswd_pbkdf2_program} && \
-> - complete -F _grub_mkpasswd_pbkdf2 -o filenames ${__grub_mkpasswd_pbkdf2=
-_program}
-> -unset __grub_mkpasswd_pbkdf2_program
-> +complete -F _grub_mkpasswd_pbkdf2 -o filenames @grub_mkpasswd_pbkdf2@
-> =20
-> =20
->  #
-> @@ -459,10 +424,7 @@ _grub_probe () {
->          _filedir
->      fi
->  }
-> -__grub_probe_program=3D"@grub_probe@"
-> -have ${__grub_probe_program} && \
-> - complete -F _grub_probe -o filenames ${__grub_probe_program}
-> -unset __grub_probe_program
-> +complete -F _grub_probe -o filenames @grub_probe@
-> =20
-> =20
->  #
-> @@ -481,9 +443,7 @@ _grub_script_check () {
->          _filedir
->      fi
->  }
-> -__grub_script_check_program=3D"@grub_script_check@"
-> -have ${__grub_script_check_program} && \
-> - complete -F _grub_script_check -o filenames ${__grub_script_check_progr=
-am}
-> +complete -F _grub_script_check -o filenames @grub_script_check@
-> =20
-> =20
->  # Local variables:
+> Martin Steigerwald <Martin@Lichtvoll.de> =D0=BF=D0=B8=D1=88=D0=B5=D1=82=
+:
+> > Package: grub2-common
+> > Version: 2.02~beta2-10
+> > Severity: normal
+> >=20
+> > Dear Maintainer,
+> >=20
+> > I am booting my Debian system via a BTRFS RAID 1 which spans a logi=
+cal
+> > volume on a Crucial MSATA and Intel SATA SSD each.
+> >=20
+> > After running update-grub I am getting this in /boot/grub/grub.cfg:=
 
+> >                 echo    'Linux 3.15.0-rc5-tp520 wird geladen =E2=80=
+=A6'
+> >                 linux   /vmlinuz-3.15.0-rc5-tp520
+> >                 root=3D/dev/mapper/sata-debian
+> >        =20
+> >         /dev/mapper/msata-debian ro rootflags=3Dsubvol=3Ddebian=20
+> >         init=3D/bin/systemd resume=3D/dev/mapper/sata-swap>        =
+=20
+> >                 echo    'Initiale Ramdisk wird geladen =E2=80=A6'
+> >                 initrd  /initrd.img-3.15.0-rc5-tp520
+> >=20
+> > update-grub basically adds both devices of the BTRFS RAID 1 device
+> > separated by a line feed. For mounting BTRFS RAID 1 tough one of th=
+em
+> > is enough, once btrfs device scan is run, for which I currently use=
+ an
+> > script for initramfs-tools as a work-around as it didn=C2=B4t work =
+out of
+> > the box on my last tests[1].
+> >=20
+> > This behaviour is due to grub-probe which is called by grub-mkconfi=
+g
+> > at line 139
+> >=20
+> > 138 # Device containing our userland.  Typically used for root=3D p=
+arameter.
+> > 139 GRUB_DEVICE=3D"`${grub_probe} --target=3Ddevice /`"
+> > 140 GRUB_DEVICE_UUID=3D"`${grub_probe} --device ${GRUB_DEVICE}
+> > --target=3Dfs_uuid 2> /dev/null`" || true
+> >=20
+> > which is called by update-grub returns both devices with a
+> > linefeed:
+> >=20
+> > merkaba:~> grub-probe --target=3Ddevice /
+> > /dev/mapper/sata-debian
+> > /dev/mapper/msata-debian
+> >=20
+> > grub-probe is an ELF binary.
+> >=20
+> > The following little change workarounds the issue for me:
+> >=20
+> > merkaba:~> diff -u /usr/sbin/grub-mkconfig.dist /usr/sbin/grub-mkco=
+nfig
+> > --- /usr/sbin/grub-mkconfig.dist        2014-05-08 14:35:25.0000000=
+00
+> > +0200
+> > +++ /usr/sbin/grub-mkconfig     2014-05-10 20:46:00.380096263 +0200=
+
+> > @@ -136,7 +136,7 @@
+> >=20
+> >  fi
+> > =20
+> >  # Device containing our userland.  Typically used for root=3D para=
+meter.
+> >=20
+> > -GRUB_DEVICE=3D"`${grub_probe} --target=3Ddevice /`"
+> > +GRUB_DEVICE=3D"`${grub_probe} --target=3Ddevice / | head -1`"
+> >=20
+> >  GRUB_DEVICE_UUID=3D"`${grub_probe} --device ${GRUB_DEVICE} --targe=
+t=3Dfs_uuid
+> >  2> /dev/null`" || true
+> > =20
+> >  # Device containing our /boot partition.  Usually the same as
+> >  GRUB_DEVICE.
+> >=20
+> > But I suppose the real fix is to be made in the binary grub-probe.
+>=20
+> No, grub-probe is correct; grub needs to know all devices so it can
+> have full information which drivers it requires to access them.
+>=20
+> See also
+> https://lists.gnu.org/archive/html/grub-devel/2014-05/msg00005.html
+>=20
+> I suggest you discuss it with Colin, but for now I tend to think, fix=
+
+> should go into 10_linux. May be always use UUID for btrfs.
+>=20
+> But this sounds like new can of worms :(
+
+Any way on how to proceed on this one?
+
+I applied
+
+merkaba:/usr/sbin> diff -u grub-mkconfig.dist grub-mkconfig
+--- grub-mkconfig.dist  2014-05-08 14:35:25.000000000 +0200
++++ grub-mkconfig       2014-05-10 20:46:00.380096263 +0200
+@@ -136,7 +136,7 @@
+ fi
+=20
+ # Device containing our userland.  Typically used for root=3D paramete=
+r.
+-GRUB_DEVICE=3D"`${grub_probe} --target=3Ddevice /`"
++GRUB_DEVICE=3D"`${grub_probe} --target=3Ddevice / | head -1`"
+ GRUB_DEVICE_UUID=3D"`${grub_probe} --device ${GRUB_DEVICE} --target=3D=
+fs_uuid 2> /dev/null`" || true
+=20
+ # Device containing our /boot partition.  Usually the same as GRUB_DEV=
+ICE
+
+for a dozen of times meanwhile.
+
+It works for me. I understand that it may not work if the first drive i=
+s
+not on LVM, while the second is, as I bet grub would not load LVM drive=
+r
+then. Anyway I still boot of a small Ext4 /boot.
+
+Well I dpkg-diverted the file for now, but this way I risk breakage on
+upgrades as changes to the file are not automatically applied.
+
+Maybe above can just to into 10_linux, *just* for the root=3D kernel co=
+mmand
+line.
+
+Or=E2=80=A6 it could additional devices on kernel command line in that =
+BTRFS syntax, for
+non initrd users, but that might break as well as between update-grub a=
+nd
+boot may be changes of device paths.
+
+So either just supplying the first device on kernel command line or the=
+ UUID
+sounds reasonable to me. Either way BTRFS will require a btrfs device s=
+can
+call in initrd, but unless you do add the devices manually on kernel co=
+mmand
+line thats just how it is. This is discussed currently in=E2=80=A6 hmmm=
+, I thought
+there was a discussion on BTRFS mailing list, but I do not find it at t=
+he
+moment.
+
+Ciao,
+--=20
+Martin 'Helios' Steigerwald - http://www.Lichtvoll.de
+GPG: 03B0 0D6C 0040 0710 4AFA  B82F 991B EAAC A599 84C7
 
