@@ -1,48 +1,47 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Xxfjs-0000V2-RV
-	for mharc-grub-devel@gnu.org; Sun, 07 Dec 2014 12:35:20 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:57747)
+	id 1XxgWI-0002aV-DO
+	for mharc-grub-devel@gnu.org; Sun, 07 Dec 2014 13:25:22 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:38543)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1Xxfjh-0000TQ-H1
-	for grub-devel@gnu.org; Sun, 07 Dec 2014 12:35:18 -0500
+	(envelope-from <gcbgd-grub-devel@m.gmane.org>) id 1XxgW8-0002Zc-N3
+	for grub-devel@gnu.org; Sun, 07 Dec 2014 13:25:20 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1XxfjY-0007sf-Gs
-	for grub-devel@gnu.org; Sun, 07 Dec 2014 12:35:09 -0500
-Received: from mail-lb0-x235.google.com ([2a00:1450:4010:c04::235]:42935)
+	(envelope-from <gcbgd-grub-devel@m.gmane.org>) id 1XxgW1-0007yV-7C
+	for grub-devel@gnu.org; Sun, 07 Dec 2014 13:25:12 -0500
+Received: from plane.gmane.org ([80.91.229.3]:56898)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1XxfjY-0007sb-9E
-	for grub-devel@gnu.org; Sun, 07 Dec 2014 12:35:00 -0500
-Received: by mail-lb0-f181.google.com with SMTP id l4so2794344lbv.12
-	for <grub-devel@gnu.org>; Sun, 07 Dec 2014 09:34:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=date:from:to:subject:message-id:mime-version:content-type
-	:content-transfer-encoding;
-	bh=BDw9BFYy6nbZX46X58r0vpK+rdlm4sYsR5mpmZVb6M4=;
-	b=CduqOUPhs8BdhJNc/NrtOWMy5RhlaFfAJUFWrueMiPPBPYMDn8JgjZ/Y9ggUq1fS3a
-	qWUj/zYMk5JZ0KA2qsTHZ8NEQBnlkr3ge4MZGwB9djvmqQvvFgKXCKyLt3QfkPHxPrJ9
-	MjzqAniGeAxMcAmQ09nx7VopbxtQu5tqpUvKC1jk7pJ5nJcFhqWGXt0dbs3y8l0rWEUX
-	TomwHQ0qk8O7T/qnT+DdEL9o3Yx7ukHgiiE1nmuDvcIZFXAjOHg046MZqtDNOZoqhlHO
-	gHKb2R+xFPQjFPKrsUWfPFNLKKa7XzdoqNXihf0we7V6APmbQHUspDJ9AK7vs63ycwdu
-	TrEw==
-X-Received: by 10.152.228.164 with SMTP id sj4mr12137314lac.98.1417973699418; 
-	Sun, 07 Dec 2014 09:34:59 -0800 (PST)
-Received: from opensuse.site (ppp91-76-15-25.pppoe.mtu-net.ru. [91.76.15.25])
-	by mx.google.com with ESMTPSA id
-	be9sm5813785lbc.30.2014.12.07.09.34.58 for <grub-devel@gnu.org>
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Sun, 07 Dec 2014 09:34:58 -0800 (PST)
-Date: Sun, 7 Dec 2014 20:34:57 +0300
-From: Andrei Borzenkov <arvidjaar@gmail.com>
+	(envelope-from <gcbgd-grub-devel@m.gmane.org>) id 1XxgW1-0007qd-0M
+	for grub-devel@gnu.org; Sun, 07 Dec 2014 13:25:05 -0500
+Received: from list by plane.gmane.org with local (Exim 4.69)
+	(envelope-from <gcbgd-grub-devel@m.gmane.org>) id 1XxgVy-0002pU-QB
+	for grub-devel@gnu.org; Sun, 07 Dec 2014 19:25:02 +0100
+Received: from ip-178-200-226-231.hsi07.unitymediagroup.de ([178.200.226.231])
+	by main.gmane.org with esmtp (Gmexim 0.1 (Debian))
+	id 1AlnuQ-0007hv-00
+	for <grub-devel@gnu.org>; Sun, 07 Dec 2014 19:25:02 +0100
+Received: from jlec by ip-178-200-226-231.hsi07.unitymediagroup.de with local
+	(Gmexim 0.1 (Debian)) id 1AlnuQ-0007hv-00
+	for <grub-devel@gnu.org>; Sun, 07 Dec 2014 19:25:02 +0100
+X-Injected-Via-Gmane: http://gmane.org/
 To: grub-devel@gnu.org
-Subject: gnulib update policy
-Message-ID: <20141207203457.04a30cc0@opensuse.site>
-X-Mailer: Claws Mail 3.11.0 (GTK+ 2.24.25; x86_64-suse-linux-gnu)
-MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:4010:c04::235
+From: Justin <jlec@gentoo.org>
+Subject: Re: [PATCH] bash-completion: Remove obsolete usage of 'have' function
+Date: Sun, 7 Dec 2014 18:23:13 +0000 (UTC)
+Message-ID: <loom.20141207T191218-814@post.gmane.org>
+References: <1417836143-14836-1-git-send-email-floppym@gentoo.org>
+	<20141206095951.269bdf8c@opensuse.site>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+X-Complaints-To: usenet@ger.gmane.org
+X-Gmane-NNTP-Posting-Host: sea.gmane.org
+User-Agent: Loom/3.14 (http://gmane.org/)
+X-Loom-IP: 178.200.226.231 (Mozilla/5.0 (Macintosh;
+	Intel Mac OS X 10_10_1) AppleWebKit/537.36 (KHTML, like Gecko)
+	Chrome/41.0.2241.0 Safari/537.36)
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 80.91.229.3
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -55,10 +54,46 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 07 Dec 2014 17:35:18 -0000
+X-List-Received-Date: Sun, 07 Dec 2014 18:25:20 -0000
 
-I have two pending patches for gnulib; each one is included upstream.
-What is the policy in this case - update individual files, add patches
-to be applied at autogen step or update from upstream (latter I'd
-rather avoid at this stage)?
+Andrei Borzenkov <arvidjaar <at> gmail.com> writes:
+
+>
+> В Fri,  5 Dec 2014 22:22:23 -0500
+> Mike Gilbert <floppym <at> gentoo.org> пишет:
+>
+> > Recent versions of bash-completion do not provide the 'have' function.
+>
+> It still does as of today GIT.
+>
+
+
+# Backwards compatibility for compat completions that use have().
+# @deprecated should no longer be used; generally not needed with dynamically
+#             loaded completions, and _have is suitable for runtime use.
+have()
+{
+    unset -v have
+    _have  && have=yes
+}
+
+All major Linux distributions are using bash-completion version which support
+dynamically loaded completions. Therefor we should cleanup shipped
+bash-completions.
+
+> > To keep things simple, this patch just removes it completely.
+>
+> No, that is not what was intended when 'have' was deprecated. You should
+> put completion for each command in separate function which is then
+> autoloaded on demand.
+
+It was intended that you have one file (or a symlink) with the name of the
+command which will be completed. That means dropping all have and pointing
+symlinks with all support completions will fix it.
+
+Or how would you update to recent bash-completion?
+
+
+Justin
+
 
