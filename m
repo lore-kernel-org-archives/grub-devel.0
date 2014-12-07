@@ -1,51 +1,56 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1XxfCM-0001Gw-G0
-	for mharc-grub-devel@gnu.org; Sun, 07 Dec 2014 12:00:42 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:53339)
+	id 1XxfHc-0004PD-9B
+	for mharc-grub-devel@gnu.org; Sun, 07 Dec 2014 12:06:08 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:54693)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1XxfCE-0001CD-Fa
-	for grub-devel@gnu.org; Sun, 07 Dec 2014 12:00:39 -0500
+	(envelope-from <phcoder@gmail.com>) id 1XxfHW-0004P5-Eg
+	for grub-devel@gnu.org; Sun, 07 Dec 2014 12:06:07 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1XxfC8-0004Fj-Un
-	for grub-devel@gnu.org; Sun, 07 Dec 2014 12:00:34 -0500
-Received: from mail-lb0-x22e.google.com ([2a00:1450:4010:c04::22e]:46755)
+	(envelope-from <phcoder@gmail.com>) id 1XxfHR-0006Vw-R8
+	for grub-devel@gnu.org; Sun, 07 Dec 2014 12:06:02 -0500
+Received: from mail-wg0-x236.google.com ([2a00:1450:400c:c00::236]:55810)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1XxfC8-0004FH-Nw
-	for grub-devel@gnu.org; Sun, 07 Dec 2014 12:00:28 -0500
-Received: by mail-lb0-f174.google.com with SMTP id 10so1122695lbg.5
-	for <grub-devel@gnu.org>; Sun, 07 Dec 2014 09:00:27 -0800 (PST)
+	(envelope-from <phcoder@gmail.com>) id 1XxfHR-0006Vd-Dc
+	for grub-devel@gnu.org; Sun, 07 Dec 2014 12:05:57 -0500
+Received: by mail-wg0-f54.google.com with SMTP id l2so4519109wgh.13
+	for <grub-devel@gnu.org>; Sun, 07 Dec 2014 09:05:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=date:from:to:subject:message-id:in-reply-to:references:mime-version
-	:content-type; bh=exBJRFY9BorkxYFxO9fQIaImOd4lCB2J+BimC1Zq2u4=;
-	b=WEw/WpWAxOvsjqGnFGSumlb2iLfYoAUl/aTvVWpK8ry6aXX3Fn0AaLeP3Zz9WasGRD
-	wdNXn3uCNs8+/MkYeqoLv65vKdXK7q4NI4wnub69OK2VgNw0rBkhcUsvPYf86V3wYaNe
-	ts8PN0/0yVlwiQtDFFEsfabSRSfZeTmyM12tQjWSaVQWj9gbB6QVo2BUamjRvgcRb6wj
-	XKTD/hCicHyAGanXmjaW1EH3iXVlOTv9wbdZLtnXwKMnK5UiCFpX3WJ2JgvGvIHdXJI2
-	ddnaJo0yfCrdpjlSH3WYRic7QssnQuzkud0lLcdH5vcoc9KcSRgxTT3glgaYwiTiDE7k
-	xENA==
-X-Received: by 10.112.159.129 with SMTP id xc1mr12616475lbb.24.1417971626966; 
-	Sun, 07 Dec 2014 09:00:26 -0800 (PST)
-Received: from opensuse.site (ppp91-76-15-25.pppoe.mtu-net.ru. [91.76.15.25])
-	by mx.google.com with ESMTPSA id
-	vr7sm10095134lbb.21.2014.12.07.09.00.25 for <grub-devel@gnu.org>
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type;
+	bh=lYpPqSe405ysMt6u+kojWKZOYfd6HTfALgyIAwiLmqo=;
+	b=ahSncBFEtBEXYSLKu7MyCZbReH7NaI7XfaDaY+wKlgohZ+SGCUQO0bbx25qH9mn+eB
+	onUuRkgJjNefexZhuzWnupbKLdSX2DH0XUkzpriw8L79ZHFmUqC5vXAdeYwWe+IsLtYu
+	nB5G/mC2emYNAgduvuC2WVSxzS6mwUc7dkOhdwMouZ9BSSKAA8DI0c+huNHHQXPrpo8P
+	5xb9IjZxT77YDralryV9GXHg5iJl3MR96HL9Q/hcWIYOH6sMuL9JONsrWRHFI7/WJ2Ct
+	fLupCWrkgJkw9x5uesDQ2n4dmFSY2io2nh8PLrMzkzDs0dFnH19agPlUmlQe0uv7WccQ
+	1TlA==
+X-Received: by 10.194.185.115 with SMTP id fb19mr39588048wjc.121.1417971956815;
+	Sun, 07 Dec 2014 09:05:56 -0800 (PST)
+Received: from [192.168.42.216] (130-226.197-178.cust.bluewin.ch.
+	[178.197.226.130])
+	by mx.google.com with ESMTPSA id h8sm6439326wiy.17.2014.12.07.09.05.55
+	for <grub-devel@gnu.org>
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Sun, 07 Dec 2014 09:00:26 -0800 (PST)
-Date: Sun, 7 Dec 2014 20:00:21 +0300
-From: Andrei Borzenkov <arvidjaar@gmail.com>
-To: grub-devel@gnu.org
-Subject: Re: grub_func_test (video checksums tests)
-Message-ID: <20141207200021.28fa94a3@opensuse.site>
-In-Reply-To: <5484811C.9040707@gmail.com>
-References: <20141205183349.293657c0@opensuse.site>
-	<5484811C.9040707@gmail.com>
-X-Mailer: Claws Mail 3.11.0 (GTK+ 2.24.25; x86_64-suse-linux-gnu)
+	Sun, 07 Dec 2014 09:05:55 -0800 (PST)
+Message-ID: <548488D7.7080008@gmail.com>
+Date: Sun, 07 Dec 2014 18:05:27 +0100
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:31.0) Gecko/20100101 Icedove/31.2.0
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha1;
-	boundary="Sig_/=Ll6x76h6vXmOVEtMP+jcc4";
-	protocol="application/pgp-signature"
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: [PATCH] grub-core/kern/arm/misc.S: fix unaligned grub_uint64_t
+	local variable
+References: <E1XrvPQ-0003ij-5U@humel>	<20141125114357.GD2361@bivouac.eciton.net>
+	<20141127172521.2d8992bd@opensuse.site>
+In-Reply-To: <20141127172521.2d8992bd@opensuse.site>
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="372OjPAjkxBhDgdEBqMu5oLo4vregp3S7"
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4010:c04::22e
+X-Received-From: 2a00:1450:400c:c00::236
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -58,56 +63,124 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 07 Dec 2014 17:00:40 -0000
+X-List-Received-Date: Sun, 07 Dec 2014 17:06:07 -0000
 
---Sig_/=Ll6x76h6vXmOVEtMP+jcc4
-Content-Type: text/plain; charset=UTF-8
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+--372OjPAjkxBhDgdEBqMu5oLo4vregp3S7
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-=D0=92 Sun, 07 Dec 2014 17:32:28 +0100
-Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com> =D0=BF=D0=B8=
-=D1=88=D0=B5=D1=82:
+Please commit and push.
+On 27.11.2014 15:25, Andrei Borzenkov wrote:
+> =D0=92 Tue, 25 Nov 2014 11:43:57 +0000
+> Leif Lindholm <leif.lindholm@linaro.org> =D0=BF=D0=B8=D1=88=D0=B5=D1=82=
+:
+>=20
+>> On Thu, Nov 20, 2014 at 09:53:14PM +0100, David Kozub wrote:
+>>> The unaligned local in __aeabi_uidivmod leads to a store to a 64bit
+>>> value at an address that is not divisible by 8 (in grub_divmod64).
+>>> The compiler most likely generates a STRD instruction to store it and=
 
-> On 05.12.2014 16:33, Andrei Borzenkov wrote:
-> > If I understand it correctly, it computes checksums of each frame on
-> > gfxterm. But will not screen content depend on QEMU version, font
-> > source used to create unifont and probably other? I.e. - how useful is
-> > it to be included in distribution?
-> >=20
-> It doesn't depend on qemu version. But unfortunately it depends on the
-> font. Can we somehow pin the font used?
-
-It does use unifont, but probably different version. I have
-
-Name        : gnu-unifont-bitmap-fonts
-Version     : 20080123
-
-The only way to make sure is probably to ship unifont as part of grub
-if possible.
-
-> > I ask because it fails for me and I'm not sure whether it's worth to
-> > refresh checksums.h or simply ignore it.=20
-> >=20
-> > _______________________________________________
-> > Grub-devel mailing list
-> > Grub-devel@gnu.org
-> > https://lists.gnu.org/mailman/listinfo/grub-devel
-> >=20
+>>> this causes an exception.
+>>>
+>>> Fixes Savannah bug #43632.
+>>
+>> I agree with this patch - am I OK to push?
+>=20
+> Yes, you are the best expert here.
+>=20
+>>
+>> /
+>>     Leif
+>> =20
+>>> This includes improvements done by Leif Lindholm.
+>>> ---
+>>>  ChangeLog                 |  6 ++++++
+>>>  grub-core/kern/arm/misc.S | 14 +++++++-------
+>>>  2 files changed, 13 insertions(+), 7 deletions(-)
+>>>
+>>> diff --git a/ChangeLog b/ChangeLog
+>>> index 6fbec06..8728c04 100644
+>>> --- a/ChangeLog
+>>> +++ b/ChangeLog
+>>> @@ -1,3 +1,9 @@
+>>> +2014-11-21  David Kozub  <zub.272@gmail.com>
+>>> +
+>>> +	* grub-core/kern/arm/misc.S: fix unaligned 64bit local variable
+>>> +	in __aeabi_uidivmod
+>>> +	Fixes Savannah bug #43632.
+>>> +
+>>>  2014-11-20  Andrei Borzenkov  <arvidjaar@gmail.com>
+>>> =20
+>>>  	* tests/util/grub-fs-tester.in: Consistently print output
+>>> diff --git a/grub-core/kern/arm/misc.S b/grub-core/kern/arm/misc.S
+>>> index 8943cc3..16b6f8e 100644
+>>> --- a/grub-core/kern/arm/misc.S
+>>> +++ b/grub-core/kern/arm/misc.S
+>>> @@ -60,17 +60,17 @@ FUNCTION(__aeabi_lmul)
+>>> =20
+>>>  	.macro division parent
+>>> =20
+>>> -        stmfd   sp!, {lr}
+>>> -        sub     sp, sp, #12
+>>> +        sub     sp, sp, #8      @ Allocate naturally aligned 64-bit =
+space
+>>> +        stmfd   sp!, {r3,lr}    @ Dummy r3 to maintain stack alignme=
+nt
+>>> +        add     r3, sp, #8      @ Set r3 to address of 64-bit space
+>>> +        str     r3, [sp]        @ Stack parameter, pointer to 64-bit=
+ space
+>>>          mov     r2, r1
+>>> -        add     r1, sp, #4
+>>> -        str     r1, [sp, #0]
+>>>          mov     r1, #0
+>>>          mov     r3, #0
+>>>          bl      \parent
+>>> -	ldr     r1, [sp, #4]
+>>> -        add     sp, sp, #12
+>>> -        ldmfd   sp!, {lr}
+>>> +        ldr     r1, [sp, #8]    @ Extract remainder
+>>> +        ldmfd   sp!, {r3,lr}    @ Pop into an unused arg/scratch reg=
+ister
+>>> +        add     sp, sp, #8
+>>>          bx      lr
+>>>  	.endm
+>>> =20
+>>> --=20
+>>> 2.1.1
+>>>
+>>>
+>>> _______________________________________________
+>>> Grub-devel mailing list
+>>> Grub-devel@gnu.org
+>>> https://lists.gnu.org/mailman/listinfo/grub-devel
+>>
+>> _______________________________________________
+>> Grub-devel mailing list
+>> Grub-devel@gnu.org
+>> https://lists.gnu.org/mailman/listinfo/grub-devel
 >=20
 >=20
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+>=20
 
 
---Sig_/=Ll6x76h6vXmOVEtMP+jcc4
-Content-Type: application/pgp-signature
+
+--372OjPAjkxBhDgdEBqMu5oLo4vregp3S7
+Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
-Version: GnuPG v2
+Version: GnuPG v1
 
-iEYEARECAAYFAlSEh6gACgkQR6LMutpd94wtJwCbBgifn6C+qYWv/PLQlfjbVAGc
-vPsAnjvY+pFwDHtq2FF3whUbEvejljKH
-=HdTq
+iF4EAREKAAYFAlSEiNcACgkQmBXlbbo5nOtpLwD+Nr2yjvOluaSSLDa6VU0JkquX
+Y5rqTxxGipD6f55FQHYA/j3nhYJE0uellANyjJTmh0YpE6vkCgpQLpxlPcyBQOPN
+=mcA5
 -----END PGP SIGNATURE-----
 
---Sig_/=Ll6x76h6vXmOVEtMP+jcc4--
+--372OjPAjkxBhDgdEBqMu5oLo4vregp3S7--
 
