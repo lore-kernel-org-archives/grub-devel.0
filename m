@@ -1,50 +1,36 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1XyPX7-0004v6-Uh
-	for mharc-grub-devel@gnu.org; Tue, 09 Dec 2014 13:29:13 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:55216)
+	id 1XyTOY-0005ds-KP
+	for mharc-grub-devel@gnu.org; Tue, 09 Dec 2014 17:36:38 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:51838)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1XyPX0-0004sy-Sl
-	for grub-devel@gnu.org; Tue, 09 Dec 2014 13:29:11 -0500
+	(envelope-from <zen25000@zen.co.uk>) id 1XyTOR-0005d5-Ku
+	for grub-devel@gnu.org; Tue, 09 Dec 2014 17:36:37 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1XyPWv-00040f-4s
-	for grub-devel@gnu.org; Tue, 09 Dec 2014 13:29:06 -0500
-Received: from mail-la0-x230.google.com ([2a00:1450:4010:c03::230]:61419)
+	(envelope-from <zen25000@zen.co.uk>) id 1XyTOM-0008Sm-8i
+	for grub-devel@gnu.org; Tue, 09 Dec 2014 17:36:31 -0500
+Received: from rgout0401.bt.lon5.cpcloud.co.uk ([65.20.0.214]:32727)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1XyPWu-00040L-Rc
-	for grub-devel@gnu.org; Tue, 09 Dec 2014 13:29:01 -0500
-Received: by mail-la0-f48.google.com with SMTP id gf13so1020129lab.21
-	for <grub-devel@gnu.org>; Tue, 09 Dec 2014 10:29:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=date:from:to:cc:subject:message-id:in-reply-to:references
-	:mime-version:content-type:content-transfer-encoding;
-	bh=5bsZhMjuzorPL2jDXHpvlpLpISzTwRVG1ZUz7Ee7Kac=;
-	b=robUEyavndB2gtHgMdBO/+RUn2rxBe5GDK01ap4jGLPxs6YLUsz3j1EeIMR6YmIyPu
-	u5k/H+e9SMa98fkO42G3dootipRkmdD+I3/3MAcsryGDsjRdJz3tZcsX6x+P/UP2TyH6
-	KRM4hZSL+QKQmG2RYC7j10ldaxY2q9klrgCOn1r2Ub/Dvyj2j4s2P5r7VrJm70AvHhb1
-	ev3FSzmwcDJ6GRwgU8kJ6QrPMGuCF4VUjZpLZJaNL1yNsXkzPDVwjysdank3OAUzwMsp
-	xfSt3SocVdQv7oxHmhiJ/SPpWb8s5O8YvwoBYxbLNFAZ6cGy0dSz3h/lpQ6JFQxF5met
-	1Ppg==
-X-Received: by 10.152.206.67 with SMTP id lm3mr23252908lac.16.1418149740052;
-	Tue, 09 Dec 2014 10:29:00 -0800 (PST)
-Received: from opensuse.site (ppp91-76-15-25.pppoe.mtu-net.ru. [91.76.15.25])
-	by mx.google.com with ESMTPSA id
-	nb7sm553905lbb.43.2014.12.09.10.28.58 for <multiple recipients>
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Tue, 09 Dec 2014 10:28:59 -0800 (PST)
-Date: Tue, 9 Dec 2014 21:28:57 +0300
-From: Andrei Borzenkov <arvidjaar@gmail.com>
-To: Guillermo Amaral <g@maral.me>
-Subject: Re: Implementing ATA unlock in Grub hdparm
-Message-ID: <20141209212857.7d4303c2@opensuse.site>
-In-Reply-To: <20141208191701.GA32180@enterprise.localdomain>
-References: <20141208191701.GA32180@enterprise.localdomain>
-X-Mailer: Claws Mail 3.11.0 (GTK+ 2.24.25; x86_64-suse-linux-gnu)
+	(envelope-from <zen25000@zen.co.uk>) id 1XyTOM-0008Se-1V
+	for grub-devel@gnu.org; Tue, 09 Dec 2014 17:36:26 -0500
+Received: from [192.168.1.65] (86.179.2.29) by rgout04.bt.lon5.cpcloud.co.uk
+	(8.6.122.06) (authenticated as ashton.models@btinternet.com)
+	id 547ADEBD013F0D06; Tue, 9 Dec 2014 22:36:18 +0000
+Message-ID: <54877968.8030508@zen.co.uk>
+Date: Tue, 09 Dec 2014 22:36:24 +0000
+From: Barry Jackson <zen25000@zen.co.uk>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:31.0) Gecko/20100101 Thunderbird/31.3.0
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:4010:c03::230
+To: Andrei Borzenkov <arvidjaar@gmail.com>
+Subject: Re: Query about GRUB_ENABLE_CRYPTODISK
+References: <5486EC88.1010908@zen.co.uk>
+	<20141209212740.4d1f3ded@opensuse.site>
+In-Reply-To: <20141209212740.4d1f3ded@opensuse.site>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: Quoted-Printable
+X-detected-operating-system: by eggs.gnu.org: Windows NT kernel [generic]
+	[fuzzy]
+X-Received-From: 65.20.0.214
 Cc: grub-devel@gnu.org
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
@@ -58,29 +44,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 09 Dec 2014 18:29:12 -0000
+X-List-Received-Date: Tue, 09 Dec 2014 22:36:37 -0000
 
-=D0=92 Mon, 8 Dec 2014 11:17:01 -0800
-Guillermo Amaral <g@maral.me> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
+On 09/12/14 18:27, Andrei Borzenkov wrote:
+> =D0=92 Tue, 09 Dec 2014 12:35:20 +0000
+> Barry Jackson <zen25000@zen.co.uk> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
+>
+>> Hello,
+>> In Mageia it has been proposed that GRUB_ENABLE_CRYPTODISK=3Dy be made=
+ the
+>> default setting in /etc/default/grub for all installations, whether th=
+ey
+>> use encryption or not.
+>
+> The discussion happens every now and then.
+>
+> http://lists.gnu.org/archive/html/grub-devel/2013-12/msg00112.html
 
-> Hi guys,
->=20
-> I've got some free time on my hands and I was thinking of adding ATA
-> unlock support in grub's hdparm implementation.
->=20
-> I wanted to see if somebody was actively working on this, or if somebody
-> would be opposed to it being implemented.
->=20
+OK, thanks for the link.
 
-I do not remember anything posted here in the last couple of years.
+In the case of Mageia the default installation puts everything required=20
+by grub under /boot, so AFAICT this should not cause a problem.
 
-> My main reason for wanting this feature is to give unlock support to
-> systems that don't support it through the BIOS. My laptop for example
-> (an HP DV7-somethingorother) has no such support, so I'm forced to use a
-> custom initrd to unlock and freeze my drives.
->=20
-> Cheers,
-> G
->=20
+Am I correct Andrei in thinking that you originally packaged grub2 for=20
+Mandriva? (There is/was a comment with "(bor)" in the spec which made me=20
+wonder) :)
 
+Regards,
+Barry
 
