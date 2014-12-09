@@ -1,50 +1,50 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1XyPVq-0004S6-Ef
-	for mharc-grub-devel@gnu.org; Tue, 09 Dec 2014 13:27:54 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:54998)
+	id 1XyPX7-0004v6-Uh
+	for mharc-grub-devel@gnu.org; Tue, 09 Dec 2014 13:29:13 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:55216)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1XyPVk-0004RZ-1G
-	for grub-devel@gnu.org; Tue, 09 Dec 2014 13:27:52 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1XyPX0-0004sy-Sl
+	for grub-devel@gnu.org; Tue, 09 Dec 2014 13:29:11 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1XyPVf-0003cW-LD
-	for grub-devel@gnu.org; Tue, 09 Dec 2014 13:27:47 -0500
-Received: from mail-la0-x22e.google.com ([2a00:1450:4010:c03::22e]:34611)
+	(envelope-from <arvidjaar@gmail.com>) id 1XyPWv-00040f-4s
+	for grub-devel@gnu.org; Tue, 09 Dec 2014 13:29:06 -0500
+Received: from mail-la0-x230.google.com ([2a00:1450:4010:c03::230]:61419)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1XyPVf-0003cQ-Dg
-	for grub-devel@gnu.org; Tue, 09 Dec 2014 13:27:43 -0500
-Received: by mail-la0-f46.google.com with SMTP id q1so1036916lam.5
-	for <grub-devel@gnu.org>; Tue, 09 Dec 2014 10:27:42 -0800 (PST)
+	(envelope-from <arvidjaar@gmail.com>) id 1XyPWu-00040L-Rc
+	for grub-devel@gnu.org; Tue, 09 Dec 2014 13:29:01 -0500
+Received: by mail-la0-f48.google.com with SMTP id gf13so1020129lab.21
+	for <grub-devel@gnu.org>; Tue, 09 Dec 2014 10:29:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=date:from:to:cc:subject:message-id:in-reply-to:references
 	:mime-version:content-type:content-transfer-encoding;
-	bh=oSNjwa4pjS8IvZ+R7fVC1At6EnM6TY/VcF819MjAuQk=;
-	b=XMrlfg0PGVXrYIhKNRHFMHdwbtSEARmBfPga85kQMkWvDRzAUam0mxzRf6PBtkSfGo
-	Tz+Wjj4RRs1VdYIVpmy7UbW1zOHzpLBn4cvgcXGMAN4Y7DjStyseQgeLAph4mljW5UTP
-	eaZSq0Mu0MEuQjcwGces4v9ASGCfejiTibXz2YQkEdNIOyOiH71MVodFbArOOpKS1Uty
-	RXSF1R63kJXzXB7jse/0euvcwYjC52OwIhueWS5QgOM+qwyuEjarBf8Ha2clU71sxx8c
-	xabPZ2086R1r+XLiJ4V17m4IgIdz+jIF2jkezcH8hQANZqWmH12FeTc0orHtVbyP3/Gg
-	yAxQ==
-X-Received: by 10.153.11.170 with SMTP id ej10mr1039832lad.24.1418149662689;
-	Tue, 09 Dec 2014 10:27:42 -0800 (PST)
+	bh=5bsZhMjuzorPL2jDXHpvlpLpISzTwRVG1ZUz7Ee7Kac=;
+	b=robUEyavndB2gtHgMdBO/+RUn2rxBe5GDK01ap4jGLPxs6YLUsz3j1EeIMR6YmIyPu
+	u5k/H+e9SMa98fkO42G3dootipRkmdD+I3/3MAcsryGDsjRdJz3tZcsX6x+P/UP2TyH6
+	KRM4hZSL+QKQmG2RYC7j10ldaxY2q9klrgCOn1r2Ub/Dvyj2j4s2P5r7VrJm70AvHhb1
+	ev3FSzmwcDJ6GRwgU8kJ6QrPMGuCF4VUjZpLZJaNL1yNsXkzPDVwjysdank3OAUzwMsp
+	xfSt3SocVdQv7oxHmhiJ/SPpWb8s5O8YvwoBYxbLNFAZ6cGy0dSz3h/lpQ6JFQxF5met
+	1Ppg==
+X-Received: by 10.152.206.67 with SMTP id lm3mr23252908lac.16.1418149740052;
+	Tue, 09 Dec 2014 10:29:00 -0800 (PST)
 Received: from opensuse.site (ppp91-76-15-25.pppoe.mtu-net.ru. [91.76.15.25])
-	by mx.google.com with ESMTPSA id w3sm40403law.36.2014.12.09.10.27.41
-	for <multiple recipients>
+	by mx.google.com with ESMTPSA id
+	nb7sm553905lbb.43.2014.12.09.10.28.58 for <multiple recipients>
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Tue, 09 Dec 2014 10:27:41 -0800 (PST)
-Date: Tue, 9 Dec 2014 21:27:40 +0300
+	Tue, 09 Dec 2014 10:28:59 -0800 (PST)
+Date: Tue, 9 Dec 2014 21:28:57 +0300
 From: Andrei Borzenkov <arvidjaar@gmail.com>
-To: Barry Jackson <zen25000@zen.co.uk>
-Subject: Re: Query about GRUB_ENABLE_CRYPTODISK
-Message-ID: <20141209212740.4d1f3ded@opensuse.site>
-In-Reply-To: <5486EC88.1010908@zen.co.uk>
-References: <5486EC88.1010908@zen.co.uk>
+To: Guillermo Amaral <g@maral.me>
+Subject: Re: Implementing ATA unlock in Grub hdparm
+Message-ID: <20141209212857.7d4303c2@opensuse.site>
+In-Reply-To: <20141208191701.GA32180@enterprise.localdomain>
+References: <20141208191701.GA32180@enterprise.localdomain>
 X-Mailer: Claws Mail 3.11.0 (GTK+ 2.24.25; x86_64-suse-linux-gnu)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4010:c03::22e
+X-Received-From: 2a00:1450:4010:c03::230
 Cc: grub-devel@gnu.org
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
@@ -58,39 +58,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 09 Dec 2014 18:27:52 -0000
+X-List-Received-Date: Tue, 09 Dec 2014 18:29:12 -0000
 
-=D0=92 Tue, 09 Dec 2014 12:35:20 +0000
-Barry Jackson <zen25000@zen.co.uk> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
+=D0=92 Mon, 8 Dec 2014 11:17:01 -0800
+Guillermo Amaral <g@maral.me> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
 
-> Hello,
-> In Mageia it has been proposed that GRUB_ENABLE_CRYPTODISK=3Dy be made th=
-e=20
-> default setting in /etc/default/grub for all installations, whether they=
-=20
-> use encryption or not.
+> Hi guys,
+>=20
+> I've got some free time on my hands and I was thinking of adding ATA
+> unlock support in grub's hdparm implementation.
+>=20
+> I wanted to see if somebody was actively working on this, or if somebody
+> would be opposed to it being implemented.
+>=20
 
-The discussion happens every now and then.
+I do not remember anything posted here in the last couple of years.
 
-http://lists.gnu.org/archive/html/grub-devel/2013-12/msg00112.html
-
-> The bug report is here:
+> My main reason for wanting this feature is to give unlock support to
+> systems that don't support it through the BIOS. My laptop for example
+> (an HP DV7-somethingorother) has no such support, so I'm forced to use a
+> custom initrd to unlock and freeze my drives.
 >=20
-> https://bugs.mageia.org/show_bug.cgi?id=3D14741
+> Cheers,
+> G
 >=20
-> I already had a useful reply on IRC from Jordan (copied in report) who=20
-> suggested asking here as well in case this raises other issues.
->=20
-> This is fairly urgent as we are in version freeze for the next release=20
-> of the distro.
->=20
-> Any comments would be appreciated.
->=20
-> Barry
->=20
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
 
 
