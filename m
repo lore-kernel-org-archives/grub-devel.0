@@ -1,55 +1,51 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1XyoBy-00083n-6P
-	for mharc-grub-devel@gnu.org; Wed, 10 Dec 2014 15:49:02 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:49055)
+	id 1Xz62F-0005Rv-U5
+	for mharc-grub-devel@gnu.org; Thu, 11 Dec 2014 10:52:11 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:55381)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <zen25000@zen.co.uk>) id 1XyoBo-00080o-Ns
-	for grub-devel@gnu.org; Wed, 10 Dec 2014 15:48:59 -0500
+	(envelope-from <leif.lindholm@linaro.org>) id 1Xz627-0005Eu-E0
+	for grub-devel@gnu.org; Thu, 11 Dec 2014 10:52:09 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <zen25000@zen.co.uk>) id 1XyoBi-0003tD-1j
-	for grub-devel@gnu.org; Wed, 10 Dec 2014 15:48:52 -0500
-Received: from rgout01.bt.lon5.cpcloud.co.uk ([65.20.0.178]:46173)
+	(envelope-from <leif.lindholm@linaro.org>) id 1Xz621-0005tz-9z
+	for grub-devel@gnu.org; Thu, 11 Dec 2014 10:52:03 -0500
+Received: from mail-ie0-f171.google.com ([209.85.223.171]:59214)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <zen25000@zen.co.uk>) id 1XyoBh-0003sq-QU
-	for grub-devel@gnu.org; Wed, 10 Dec 2014 15:48:45 -0500
-X-CTCH-RefID: str=0001.0A090202.5488B1AC.001C, ss=1, re=0.001, recu=0.000,
-	reip=0.000, cl=1, cld=1, fgs=0
-X-Junkmail-Premium-Raw: score=27/50, refid=2.7.2:2014.12.7.160622:17:27.888,
-	ip=86.179.2.29, rules=__MOZILLA_MSGID, 
-	__HAS_MSGID, __SANE_MSGID, __HAS_FROM, __HAS_REPLYTO, __USER_AGENT,
-	__MOZILLA_USER_AGENT, __MIME_VERSION, __TO_MALFORMED_2,
-	__BOUNCE_CHALLENGE_SUBJ, __BOUNCE_NDR_SUBJ_EXEMPT, __REFERENCES,
-	__IN_REP_TO, 
-	__CT, __CT_TEXT_PLAIN, __CTE, __REPLYTO_SAMEAS_FROM_ADDY,
-	__REPLYTO_SAMEAS_FROM_ACC, __REPLYTO_SAMEAS_FROM_DOMAIN, __ANY_URI,
-	__FRAUD_BODY_WEBMAIL, __URI_NO_WWW, __URI_NO_PATH, __SUBJ_ALPHA_NEGATE, 
-	__FORWARDED_MSG, BODYTEXTP_SIZE_3000_LESS, BODY_SIZE_800_899,
-	__MIME_TEXT_ONLY, RDNS_GENERIC_POOLED, __URI_NS,
-	SXL_IP_DYNAMIC[29.2.179.86.fur], HTML_00_01, HTML_00_10,
-	BODY_SIZE_5000_LESS, 
-	RDNS_SUSP_GENERIC, BODY_SIZE_1000_LESS, RDNS_SUSP, BODY_SIZE_2000_LESS, 
-	__FRAUD_WEBMAIL, BODY_SIZE_7000_LESS, REFERENCES
-X-CTCH-Spam: Unknown
-Received: from [192.168.1.65] (86.179.2.29) by rgout01.bt.lon5.cpcloud.co.uk
-	(8.6.122.06) (authenticated as ashton.models@btinternet.com)
-	id 54822EC7009BE9CF; Wed, 10 Dec 2014 20:48:43 +0000
-Message-ID: <5488B1AB.6070201@zen.co.uk>
-Date: Wed, 10 Dec 2014 20:48:43 +0000
-From: Barry Jackson <zen25000@zen.co.uk>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:31.0) Gecko/20100101 Thunderbird/31.3.0
+	(envelope-from <leif.lindholm@linaro.org>) id 1Xz621-0005tn-6T
+	for grub-devel@gnu.org; Thu, 11 Dec 2014 10:51:57 -0500
+Received: by mail-ie0-f171.google.com with SMTP id rl12so5000098iec.2
+	for <grub-devel@gnu.org>; Thu, 11 Dec 2014 07:51:56 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20130820;
+	h=x-gm-message-state:mime-version:in-reply-to:references:date
+	:message-id:subject:from:to:content-type:content-transfer-encoding;
+	bh=MvI/Gvw96pQF3FCoruadxTqx8m1XWPJ71jjVEvZhWEw=;
+	b=RekW7cVYHkc56ucpkU6d+P1S14d1W0eCOoE8DDWi4F2C7RqlWFsw69GEyEzYm3weX3
+	2LmA0j0RzsgXeYgHq572nArQMu8vmqambqVYQAu7qgidEYBjyvnkt/iSJDZkeOhSb8ZR
+	SSRO93ZydwIH/lIScBpPLahWOAyn9h5Ho/FVTh4JFfb4ERFzNH/2ysVBq8AGQCm8iiN7
+	br76tVgy5GufROAlF+HUfAJivtfPreH4HnlPzWsaeRbUfWs/98X4vBleMPgp3zQQ6Ab5
+	Qktp6eueT/YaKucG/185rYsohRAhh304U1jxeWsM0gRHdtaRm2w9A8FrOFwTWHpFWtsJ
+	RM4w==
+X-Gm-Message-State: ALoCoQnRqGKDG/QPglfuZlAK6TYMZRM7922BOY4bkIaI2gRj5iYkbdbz3eeie3SjQsBESJD4IrBy
 MIME-Version: 1.0
-To: Andrei Borzenkov <arvidjaar@gmail.com>
-Subject: Re: Query about GRUB_ENABLE_CRYPTODISK
-References: <5486EC88.1010908@zen.co.uk>	<20141209212740.4d1f3ded@opensuse.site>	<54877968.8030508@zen.co.uk>	<54878575.6090501@zen.co.uk>
-	<20141210062558.15524434@opensuse.site>
-In-Reply-To: <20141210062558.15524434@opensuse.site>
-Content-Type: text/plain; charset=windows-1252; format=flowed
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by eggs.gnu.org: Windows NT kernel [generic]
+X-Received: by 10.107.9.96 with SMTP id j93mr10154209ioi.83.1418313116068;
+	Thu, 11 Dec 2014 07:51:56 -0800 (PST)
+Received: by 10.64.101.72 with HTTP; Thu, 11 Dec 2014 07:51:56 -0800 (PST)
+In-Reply-To: <548488D7.7080008@gmail.com>
+References: <E1XrvPQ-0003ij-5U@humel>
+	<20141125114357.GD2361@bivouac.eciton.net>
+	<20141127172521.2d8992bd@opensuse.site>
+	<548488D7.7080008@gmail.com>
+Date: Thu, 11 Dec 2014 15:51:56 +0000
+Message-ID: <CAF7UmSyV8Z=nqYW6YHEm0+QJa+1jOFMLsd5nrfq03WkOZcABFg@mail.gmail.com>
+Subject: Re: [PATCH] grub-core/kern/arm/misc.S: fix unaligned grub_uint64_t
+	local variable
+From: Leif Lindholm <leif.lindholm@linaro.org>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 	[fuzzy]
-X-Received-From: 65.20.0.178
-Cc: grub-devel@gnu.org
+X-Received-From: 209.85.223.171
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -62,37 +58,15 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 10 Dec 2014 20:48:59 -0000
+X-List-Received-Date: Thu, 11 Dec 2014 15:52:10 -0000
 
-On 10/12/14 03:25, Andrei Borzenkov wrote:
+On 7 December 2014 at 17:05, Vladimir '=CF=86-coder/phcoder' Serbinenko
+<phcoder@gmail.com> wrote:
+> Please commit and push.
 
->
-> Does patch below help?
->
-> From: Andrei Borzenkov <arvidjaar@gmail.com>
-> Subject: [PATCH] do not emit cryptomount without crypto UUID
->
-> ---
->   util/grub-mkconfig_lib.in | 2 +-
->   1 file changed, 1 insertion(+), 1 deletion(-)
->
-> diff --git a/util/grub-mkconfig_lib.in b/util/grub-mkconfig_lib.in
-> index 29ef865..60b31ca 100644
-> --- a/util/grub-mkconfig_lib.in
-> +++ b/util/grub-mkconfig_lib.in
-> @@ -145,7 +145,7 @@ prepare_grub_to_access_device ()
->     done
->
->     if [ x$GRUB_ENABLE_CRYPTODISK = xy ]; then
-> -      for uuid in "`"${grub_probe}" --device $@ --target=cryptodisk_uuid`"; do
-> +      for uuid in `"${grub_probe}" --device $@ --target=cryptodisk_uuid`; do
->   	  echo "cryptomount -u $uuid"
->         done
->     fi
->
+Apologies, I've been on holiday and then knocked down with a bad cold,
+but I notice Andrei has now committed this - thanks!
 
-Yes that fixes it. Thanks :)
-
-
-
+/
+    Leif
 
