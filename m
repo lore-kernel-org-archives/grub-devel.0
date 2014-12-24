@@ -1,51 +1,41 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Y23wu-00079r-FE
-	for mharc-grub-devel@gnu.org; Fri, 19 Dec 2014 15:14:56 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:57506)
+	id 1Y3r9o-0002V9-Md
+	for mharc-grub-devel@gnu.org; Wed, 24 Dec 2014 13:59:40 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:45261)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1Y23wk-00078m-Ej
-	for grub-devel@gnu.org; Fri, 19 Dec 2014 15:14:55 -0500
+	(envelope-from <kuleshovmail@gmail.com>) id 1Y3r9m-0002V2-Ru
+	for grub-devel@gnu.org; Wed, 24 Dec 2014 13:59:39 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1Y23wb-0005ct-Na
-	for grub-devel@gnu.org; Fri, 19 Dec 2014 15:14:46 -0500
-Received: from aserp1040.oracle.com ([141.146.126.69]:17274)
+	(envelope-from <kuleshovmail@gmail.com>) id 1Y3r9l-0003pl-Vo
+	for grub-devel@gnu.org; Wed, 24 Dec 2014 13:59:38 -0500
+Received: from mail-oi0-x236.google.com ([2607:f8b0:4003:c06::236]:64998)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1Y23wb-0005Zt-I3
-	for grub-devel@gnu.org; Fri, 19 Dec 2014 15:14:37 -0500
-Received: from ucsinet22.oracle.com (ucsinet22.oracle.com [156.151.31.94])
-	by aserp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
-	ESMTP id sBJKET4K021860
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK);
-	Fri, 19 Dec 2014 20:14:29 GMT
-Received: from aserz7022.oracle.com (aserz7022.oracle.com [141.146.126.231])
-	by ucsinet22.oracle.com (8.14.5+Sun/8.14.5) with ESMTP id
-	sBJKERVx028907
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=FAIL);
-	Fri, 19 Dec 2014 20:14:28 GMT
-Received: from abhmp0012.oracle.com (abhmp0012.oracle.com [141.146.116.18])
-	by aserz7022.oracle.com (8.14.4+Sun/8.14.4) with ESMTP id
-	sBJKERr3027703; Fri, 19 Dec 2014 20:14:27 GMT
-Received: from olila.local.net-space.pl (/89.174.63.77)
-	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Fri, 19 Dec 2014 12:14:26 -0800
-Date: Fri, 19 Dec 2014 21:14:19 +0100
-From: Daniel Kiper <daniel.kiper@oracle.com>
-To: grub-devel@gnu.org, xen-devel@lists.xenproject.org
-Subject: EFI + GRUB2 + Xen - WIP
-Message-ID: <20141219201419.GB30166@olila.local.net-space.pl>
+	(envelope-from <kuleshovmail@gmail.com>) id 1Y3r9l-0003pW-RX
+	for grub-devel@gnu.org; Wed, 24 Dec 2014 13:59:37 -0500
+Received: by mail-oi0-f54.google.com with SMTP id u20so18329283oif.13
+	for <grub-devel@gnu.org>; Wed, 24 Dec 2014 10:59:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=mime-version:date:message-id:subject:from:to:content-type;
+	bh=f/QwVJu54igiNnb+2W3r8PzuW4ci52ZRwJIRR7rRhn8=;
+	b=Zd7ddNl4sf2l9ZO7mIb1CvxAs0ZXMDTLkowTZHJBNEJG8GqObkV7TagF9w9yhOWAUf
+	gJoRsYgC1VuT2/Ejl+SfUyHmjYtCnJ93OvBeE/Wg18DaEQHNd+aJEiY4R0oE7cW7O/YF
+	uUAfAsT70sJAKXCwd68R7HMwc2ciXaz6nBwIaQwaUcV5tm5Lfz+p3aN1hL2NinB65a/F
+	9UVTpU37GFNMXSgNJfjbsViukaiuX9pxOpXF1LqI+p3Gt/w4T7iNMqD3DKuNJMjVppSv
+	8QGMfZ9bDTrzEig2Zy7ChOnbi/ELeU1wa+k7yUdJ1+BXUvfiWh5m3hW+rvlanzxmoGfE
+	dyvg==
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-User-Agent: Mutt/1.5.21 (2010-09-15)
-X-Source-IP: ucsinet22.oracle.com [156.151.31.94]
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
-X-Received-From: 141.146.126.69
-Cc: jgross@suse.com, keir@xen.org, ian.campbell@citrix.com,
-	andrew.cooper3@citrix.com, stefano.stabellini@eu.citrix.com,
-	ross.philipson@citrix.com, roy.franz@linaro.org,
-	ning.sun@intel.com, david.vrabel@citrix.com, jbeulich@suse.com,
-	phcoder@gmail.com, qiaowei.ren@intel.com,
-	richard.l.maliszewski@intel.com, gang.wei@intel.com, fu.wei@linaro.org
+X-Received: by 10.60.175.195 with SMTP id cc3mr17256378oec.10.1419447576528;
+	Wed, 24 Dec 2014 10:59:36 -0800 (PST)
+Received: by 10.182.26.42 with HTTP; Wed, 24 Dec 2014 10:59:36 -0800 (PST)
+Date: Thu, 25 Dec 2014 00:59:36 +0600
+Message-ID: <CANCZXo6SFnfEguuojV2YvzRVnGwDdBj4FpB5hMwkea-+GA+KNw@mail.gmail.com>
+Subject: esp register value after jump to linux
+From: Alexander Kuleshov <kuleshovmail@gmail.com>
+To: grub-devel@gnu.org
+Content-Type: text/plain; charset=UTF-8
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2607:f8b0:4003:c06::236
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -58,20 +48,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 19 Dec 2014 20:14:55 -0000
+X-List-Received-Date: Wed, 24 Dec 2014 18:59:39 -0000
 
-Hi all,
+Hello all,
 
-I was going to send EFI + GRUB2 + Xen upstream patches based on my
-internal work for Xen 4.3.1 last week. Sadly, I was killing various
-bugs surfacing on various machines in unexpected places in this almost
-fully featured solution. This means I was not able to do that as I
-planned. Additionally, I am on holiday until Christmas. So, I hope
-that I will be able to release first version of EFI + GRUB2 + Xen
-upstream patch series at the beginning of next year. However, if you
-wish to take a look at our internal version, which have most ideas set
-in stone (e.g. I am going to post GRUB2 patches almost without any
-changes), please drop me a line.
+I see that grub setups registers before jump to linux kernel at
+grub/grub-core/loader/i386/pc/linux.c:
 
-Daniel
+grub_linux16_boot (void)
+
+{
+
+  ...
+
+  state.gs = state.fs = state.es = state.Tds = state.ss = segment;
+
+  state.sp = GRUB_LINUX_SETUP_STACK;
+
+  state.cs = segment + 0x20;
+
+  state.ip = 0;
+
+  ...
+
+}
+
+I see in gdb that: ss, ds, and other segment registers are 0x1000, and
+cs is 0x1020. It is good. But why esp is 0xf7f4? I see that
+GRUB_LINUX_SETUP_STACK is 0x9000.
+
+Thank you.
 
