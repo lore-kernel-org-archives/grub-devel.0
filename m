@@ -1,41 +1,39 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Y3r9o-0002V9-Md
-	for mharc-grub-devel@gnu.org; Wed, 24 Dec 2014 13:59:40 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:45261)
+	id 1Y4SZ4-0006Df-5K
+	for mharc-grub-devel@gnu.org; Fri, 26 Dec 2014 05:56:14 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:60817)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <kuleshovmail@gmail.com>) id 1Y3r9m-0002V2-Ru
-	for grub-devel@gnu.org; Wed, 24 Dec 2014 13:59:39 -0500
+	(envelope-from <paulepanter@users.sourceforge.net>)
+	id 1Y4SZ2-0006DW-HK
+	for grub-devel@gnu.org; Fri, 26 Dec 2014 05:56:13 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <kuleshovmail@gmail.com>) id 1Y3r9l-0003pl-Vo
-	for grub-devel@gnu.org; Wed, 24 Dec 2014 13:59:38 -0500
-Received: from mail-oi0-x236.google.com ([2607:f8b0:4003:c06::236]:64998)
+	(envelope-from <paulepanter@users.sourceforge.net>)
+	id 1Y4SYz-0005OP-CH
+	for grub-devel@gnu.org; Fri, 26 Dec 2014 05:56:12 -0500
+Received: from mail.gw90.de ([2a01:4f8:100:7463::3]:43673)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <kuleshovmail@gmail.com>) id 1Y3r9l-0003pW-RX
-	for grub-devel@gnu.org; Wed, 24 Dec 2014 13:59:37 -0500
-Received: by mail-oi0-f54.google.com with SMTP id u20so18329283oif.13
-	for <grub-devel@gnu.org>; Wed, 24 Dec 2014 10:59:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:date:message-id:subject:from:to:content-type;
-	bh=f/QwVJu54igiNnb+2W3r8PzuW4ci52ZRwJIRR7rRhn8=;
-	b=Zd7ddNl4sf2l9ZO7mIb1CvxAs0ZXMDTLkowTZHJBNEJG8GqObkV7TagF9w9yhOWAUf
-	gJoRsYgC1VuT2/Ejl+SfUyHmjYtCnJ93OvBeE/Wg18DaEQHNd+aJEiY4R0oE7cW7O/YF
-	uUAfAsT70sJAKXCwd68R7HMwc2ciXaz6nBwIaQwaUcV5tm5Lfz+p3aN1hL2NinB65a/F
-	9UVTpU37GFNMXSgNJfjbsViukaiuX9pxOpXF1LqI+p3Gt/w4T7iNMqD3DKuNJMjVppSv
-	8QGMfZ9bDTrzEig2Zy7ChOnbi/ELeU1wa+k7yUdJ1+BXUvfiWh5m3hW+rvlanzxmoGfE
-	dyvg==
-MIME-Version: 1.0
-X-Received: by 10.60.175.195 with SMTP id cc3mr17256378oec.10.1419447576528;
-	Wed, 24 Dec 2014 10:59:36 -0800 (PST)
-Received: by 10.182.26.42 with HTTP; Wed, 24 Dec 2014 10:59:36 -0800 (PST)
-Date: Thu, 25 Dec 2014 00:59:36 +0600
-Message-ID: <CANCZXo6SFnfEguuojV2YvzRVnGwDdBj4FpB5hMwkea-+GA+KNw@mail.gmail.com>
-Subject: esp register value after jump to linux
-From: Alexander Kuleshov <kuleshovmail@gmail.com>
+	(envelope-from <paulepanter@users.sourceforge.net>)
+	id 1Y4SYz-0005OL-5S
+	for grub-devel@gnu.org; Fri, 26 Dec 2014 05:56:09 -0500
+Received: from [37.120.60.217] (helo=mattotaupa)
+	by mail.gw90.de with esmtpsa (TLS1.2:RSA_AES_128_CBC_SHA1:128)
+	(Exim 4.80) (envelope-from <paulepanter@users.sourceforge.net>)
+	id 1Y4S3a-0003j1-IQ
+	for grub-devel@gnu.org; Fri, 26 Dec 2014 10:23:42 +0000
+Message-ID: <1419589404.4038.1.camel@users.sourceforge.net>
+Subject: Building GRUB fails with `In function `do_setkey' undefined
+	reference to `fips_mode'`
+From: Paul Menzel <paulepanter@users.sourceforge.net>
 To: grub-devel@gnu.org
-Content-Type: text/plain; charset=UTF-8
+Date: Fri, 26 Dec 2014 11:23:24 +0100
+Content-Type: multipart/signed; micalg="pgp-sha1";
+	protocol="application/pgp-signature"; 
+	boundary="=-Uy72N6VfO4MZyAISnhQX"
+X-Mailer: Evolution 3.12.9-1 
+Mime-Version: 1.0
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2607:f8b0:4003:c06::236
+X-Received-From: 2a01:4f8:100:7463::3
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -48,34 +46,85 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 24 Dec 2014 18:59:39 -0000
+X-List-Received-Date: Fri, 26 Dec 2014 10:56:13 -0000
 
-Hello all,
 
-I see that grub setups registers before jump to linux kernel at
-grub/grub-core/loader/i386/pc/linux.c:
+--=-Uy72N6VfO4MZyAISnhQX
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-grub_linux16_boot (void)
+Dear GRUB folks,
 
-{
 
-  ...
+with latest master
 
-  state.gs = state.fs = state.es = state.Tds = state.ss = segment;
+        $ git describe
+        grub-2.02-beta2-137-gbac5d1a
 
-  state.sp = GRUB_LINUX_SETUP_STACK;
+building GRUB as a coreboot payload fails on Debian Sid/unstable.
 
-  state.cs = segment + 0x20;
+        $ make clean
+        $ ./configure --with-platform=3Dcoreboot
+        $ make
+        [=E2=80=A6]
+        mv -f .deps-util/grub_fstest-grub_fstest_init.Tpo .deps-util/grub_f=
+stest-grub_fstest_init.Po
+        gcc -Wall -W -Wshadow -Wpointer-arith -Wundef -Wchar-subscripts -Wc=
+omment -Wdeprecated-declarations -Wdisabled-optimization -Wdiv-by-zero -W
+        float-equal -Wformat-extra-args -Wformat-security -Wformat-y2k -Wim=
+plicit -Wimplicit-function-declaration -Wimplicit-int -Wmain -Wmissing-br
+        aces -Wmissing-format-attribute -Wmultichar -Wparentheses -Wreturn-=
+type -Wsequence-point -Wshadow -Wsign-compare -Wswitch -Wtrigraphs -Wunkn
+        own-pragmas -Wunused -Wunused-function -Wunused-label -Wunused-para=
+meter -Wunused-value  -Wunused-variable -Wwrite-strings -Wnested-externs
+        -Wstrict-prototypes -Wcast-align  -Wextra -Wattributes -Wendif-labe=
+ls -Winit-self -Wint-to-pointer-cast -Winvalid-pch -Wmissing-field-initia
+        lizers -Wnonnull -Woverflow -Wvla -Wpointer-to-int-cast -Wstrict-al=
+iasing -Wvariadic-macros -Wvolatile-register-var -Wpointer-sign -Wmissing
+        -include-dirs -Wmissing-prototypes -Wmissing-declarations -Wformat=
+=3D2 -Werror -Wno-undef -Wno-sign-compare -Wno-unused -Wno-unused-parameter
+        -Wno-redundant-decls -Wno-unreachable-code -Wno-conversion       -o=
+ grub-fstest util/grub_fstest-grub-fstest.o grub-core/kern/emu/grub_fstes
+        t-hostfs.o grub-core/disk/grub_fstest-host.o grub-core/osdep/grub_f=
+stest-init.o grub_fstest-grub_fstest_init.o libgrubmods.a libgrubgcry.a l
+        ibgrubkern.a grub-core/gnulib/libgnu.a
+        libgrubgcry.a(libgrubgcry_a-rijndael.o): In function `do_setkey':
+        rijndael.c:(.text+0x51): undefined reference to `fips_mode'
+        libgrubgcry.a(libgrubgcry_a-des.o): In function `des_setkey':
+        des.c:(.text+0x542): undefined reference to `fips_mode'
+        libgrubgcry.a(libgrubgcry_a-des.o): In function `tripledes_set3keys=
+':
+        des.c:(.text+0x1410): undefined reference to `fips_mode'
+        collect2: error: ld returned 1 exit status
+        Makefile:4962: recipe for target 'grub-fstest' failed
+        make[2]: *** [grub-fstest] Error 1
+        make[2]: Leaving directory '/home/paul/src/grub'
+        Makefile:11522: recipe for target 'all-recursive' failed
+        make[1]: *** [all-recursive] Error 1
+        make[1]: Leaving directory '/home/paul/src/grub'
+        Makefile:3936: recipe for target 'all' failed
+        make: *** [all] Error 2
 
-  state.ip = 0;
 
-  ...
+Thanks,
 
-}
+Paul
 
-I see in gdb that: ss, ds, and other segment registers are 0x1000, and
-cs is 0x1020. It is good. But why esp is 0xf7f4? I see that
-GRUB_LINUX_SETUP_STACK is 0x9000.
 
-Thank you.
+
+--=-Uy72N6VfO4MZyAISnhQX
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: This is a digitally signed message part
+Content-Transfer-Encoding: 7bit
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v2
+
+iEYEABECAAYFAlSdNykACgkQPX1aK2wOHVj9lgCfX20OHZCLM0QPl9QJyXRkYOg/
+07cAnjQ13LgLoWmkOzga0VhrfYpbv9Ep
+=zsYr
+-----END PGP SIGNATURE-----
+
+--=-Uy72N6VfO4MZyAISnhQX--
+
 
