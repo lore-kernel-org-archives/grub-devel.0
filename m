@@ -1,51 +1,41 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Y4ZjH-0000jQ-Va
-	for mharc-grub-devel@gnu.org; Fri, 26 Dec 2014 13:35:15 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:41555)
+	id 1Y5Bxh-0002Sc-P3
+	for mharc-grub-devel@gnu.org; Sun, 28 Dec 2014 06:24:41 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:45113)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1Y4ZjG-0000jK-47
-	for grub-devel@gnu.org; Fri, 26 Dec 2014 13:35:14 -0500
+	(envelope-from <andrew.p.clausen@gmail.com>) id 1Y5Bxf-0002SS-Gn
+	for grub-devel@gnu.org; Sun, 28 Dec 2014 06:24:40 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1Y4ZjC-0008Po-TA
-	for grub-devel@gnu.org; Fri, 26 Dec 2014 13:35:14 -0500
-Received: from mail-lb0-x229.google.com ([2a00:1450:4010:c04::229]:37685)
+	(envelope-from <andrew.p.clausen@gmail.com>) id 1Y5Bxe-0001Fe-9r
+	for grub-devel@gnu.org; Sun, 28 Dec 2014 06:24:39 -0500
+Received: from mail-ob0-x22a.google.com ([2607:f8b0:4003:c01::22a]:43802)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1Y4ZjC-0008Pg-Kr
-	for grub-devel@gnu.org; Fri, 26 Dec 2014 13:35:10 -0500
-Received: by mail-lb0-f169.google.com with SMTP id p9so8785174lbv.14
-	for <grub-devel@gnu.org>; Fri, 26 Dec 2014 10:35:09 -0800 (PST)
+	(envelope-from <andrew.p.clausen@gmail.com>) id 1Y5Bxe-0001FY-58
+	for grub-devel@gnu.org; Sun, 28 Dec 2014 06:24:38 -0500
+Received: by mail-ob0-f170.google.com with SMTP id wp18so38432896obc.1
+	for <grub-devel@gnu.org>; Sun, 28 Dec 2014 03:24:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=date:from:to:cc:subject:message-id:in-reply-to:references
-	:mime-version:content-type:content-transfer-encoding;
-	bh=2ILkcHtb83se0zAYldB4F+CX+Y8CpVJ5epN6LrwCnz8=;
-	b=VLYEQ/cQ4+c6fwIBn2ehBcU4OpPWyHe9MSHUSICi4OPF1ko8a7jNxQhnVSqeZRAS8V
-	QwMCtvBTFo5EdSdCCPtyyvP94mBqLL8DeAWHc5OeePMc7XVY4weoXXMRpOOkQK8TCqQI
-	bebCJYz8/HkgoDfjjOzxb9qzlLnaJalbyVwSBboP31UCk9hEsMJQRZLT9nHWgydu8qwb
-	s8ciyoPp6DPBIbBGcEv6PO5yADUnu0dD6/Fh9embVo3x0E+8Qp6kYGe9C6x3BBsW1ldp
-	jx5x3h5R4pptwMACG1OivjgFN92gBLLk5Ntd1POYX83gS7SuRMs1nY9Gvp5P+2Utv2is
-	biSw==
-X-Received: by 10.152.22.199 with SMTP id g7mr44892171laf.23.1419618909702;
-	Fri, 26 Dec 2014 10:35:09 -0800 (PST)
-Received: from opensuse.site (ppp91-76-14-38.pppoe.mtu-net.ru. [91.76.14.38])
-	by mx.google.com with ESMTPSA id
-	10sm8073767lar.24.2014.12.26.10.35.07
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Fri, 26 Dec 2014 10:35:08 -0800 (PST)
-Date: Fri, 26 Dec 2014 21:35:06 +0300
-From: Andrei Borzenkov <arvidjaar@gmail.com>
-To: Alexander Kuleshov <kuleshovmail@gmail.com>
-Subject: Re: esp register value after jump to linux
-Message-ID: <20141226213506.79b1cd4b@opensuse.site>
-In-Reply-To: <CANCZXo6SFnfEguuojV2YvzRVnGwDdBj4FpB5hMwkea-+GA+KNw@mail.gmail.com>
-References: <CANCZXo6SFnfEguuojV2YvzRVnGwDdBj4FpB5hMwkea-+GA+KNw@mail.gmail.com>
-X-Mailer: Claws Mail 3.11.0 (GTK+ 2.24.25; x86_64-suse-linux-gnu)
+	h=mime-version:date:message-id:subject:from:to:content-type;
+	bh=PjcJTzEN5QbAE3Qet15LrRJGNjqq4Jx03m6PeTsFDuo=;
+	b=cHJwrGpRcECzE/As9v5IFPN2+D2tniYENqkbNIF9wwp8Q5EdMfLmojrvD6A/NQc91l
+	NqsKPEIfduCclf8lBZXl9h258z5v5i3fPbnn3g1sQxEsuJ5YZmn+RB4wC2z7olTutulX
+	z9qZjfuBxXe/lZdp7upCuZNHz4VAP/SZeMOY/m9I92LAyFPGrr+UagvTMyXS1bhkF2F6
+	gbVWot3BYPtZnADdYMz1au6okPGja1UeSrAnbS7IYdM+sRKJSG7bbVcWx6MGFjEvY1n4
+	k2+lS85Qiha+3ZzZPRSDvE+nrMHhwsJkEA4ikkf5g1Vf4VGxe1ub+twum08axkcj2jpC
+	hE4w==
 MIME-Version: 1.0
+X-Received: by 10.182.200.135 with SMTP id js7mr29664557obc.71.1419765877647; 
+	Sun, 28 Dec 2014 03:24:37 -0800 (PST)
+Received: by 10.202.231.19 with HTTP; Sun, 28 Dec 2014 03:24:37 -0800 (PST)
+Date: Sun, 28 Dec 2014 11:24:37 +0000
+Message-ID: <CAAXZBWL+MekO+4VoFHiDDseKGxefpwdPd=Wdyn=Ath6peNbBsg@mail.gmail.com>
+Subject: Deterministic grub-mkimage
+From: Andrew Clausen <andrew.p.clausen@gmail.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4010:c04::229
-Cc: grub-devel@gnu.org
+X-Received-From: 2607:f8b0:4003:c01::22a
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -58,40 +48,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 26 Dec 2014 18:35:15 -0000
+X-List-Received-Date: Sun, 28 Dec 2014 11:24:40 -0000
 
-=D0=92 Thu, 25 Dec 2014 00:59:36 +0600
-Alexander Kuleshov <kuleshovmail@gmail.com> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
+Hi all,
 
-> Hello all,
->=20
-> I see that grub setups registers before jump to linux kernel at
-> grub/grub-core/loader/i386/pc/linux.c:
->=20
-> grub_linux16_boot (void)
->=20
-> {
->=20
->   ...
->=20
->   state.gs =3D state.fs =3D state.es =3D state.Tds =3D state.ss =3D segme=
-nt;
->=20
->   state.sp =3D GRUB_LINUX_SETUP_STACK;
->=20
->   state.cs =3D segment + 0x20;
->=20
->   state.ip =3D 0;
->=20
->   ...
->=20
-> }
->=20
-> I see in gdb that: ss, ds, and other segment registers are 0x1000, and
-> cs is 0x1020. It is good. But why esp is 0xf7f4? I see that
-> GRUB_LINUX_SETUP_STACK is 0x9000.
->=20
+Deterministic software builds are helpful for spotting and preventing
+malicious modifications such as inserting back-doors.
 
-It is absolutely unclear at which point, where and how you get content
-of ESP.
+At the moment, grub builds are mostly deterministic.  However,
+grub-mkimage does not deterministically build EFI binaries.  This is
+because the PE/COFF headers include timestamps.  This is a widespread
+problem in the Windows world -- see for example a discussion of
+deterministically building TrueCrypt. [1]
+
+One solution would be to:
+ * build deterministically by default by using a constant timestamp, and
+ * add a --with-timestamps option (disabled by default), which would
+enable honest timestamps.
+
+What do you think?  Are you accepting patches?
+
+Cheers,
+Andrew
+
+[1] https://madiba.encs.concordia.ca/~x_decarn/truecrypt-binaries-analysis/
 
