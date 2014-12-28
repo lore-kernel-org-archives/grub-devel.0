@@ -1,41 +1,41 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Y5Bxh-0002Sc-P3
-	for mharc-grub-devel@gnu.org; Sun, 28 Dec 2014 06:24:41 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:45113)
+	id 1Y5DjN-0000aj-KT
+	for mharc-grub-devel@gnu.org; Sun, 28 Dec 2014 08:18:01 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:32788)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <andrew.p.clausen@gmail.com>) id 1Y5Bxf-0002SS-Gn
-	for grub-devel@gnu.org; Sun, 28 Dec 2014 06:24:40 -0500
+	(envelope-from <sigmaepsilon92@gmail.com>) id 1Y5DjL-0000ad-FF
+	for grub-devel@gnu.org; Sun, 28 Dec 2014 08:18:00 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <andrew.p.clausen@gmail.com>) id 1Y5Bxe-0001Fe-9r
-	for grub-devel@gnu.org; Sun, 28 Dec 2014 06:24:39 -0500
-Received: from mail-ob0-x22a.google.com ([2607:f8b0:4003:c01::22a]:43802)
+	(envelope-from <sigmaepsilon92@gmail.com>) id 1Y5DjK-0007HM-Kc
+	for grub-devel@gnu.org; Sun, 28 Dec 2014 08:17:59 -0500
+Received: from mail-wg0-x235.google.com ([2a00:1450:400c:c00::235]:46032)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <andrew.p.clausen@gmail.com>) id 1Y5Bxe-0001FY-58
-	for grub-devel@gnu.org; Sun, 28 Dec 2014 06:24:38 -0500
-Received: by mail-ob0-f170.google.com with SMTP id wp18so38432896obc.1
-	for <grub-devel@gnu.org>; Sun, 28 Dec 2014 03:24:37 -0800 (PST)
+	(envelope-from <sigmaepsilon92@gmail.com>) id 1Y5DjK-0007Gm-Dq
+	for grub-devel@gnu.org; Sun, 28 Dec 2014 08:17:58 -0500
+Received: by mail-wg0-f53.google.com with SMTP id l18so17260109wgh.12
+	for <grub-devel@gnu.org>; Sun, 28 Dec 2014 05:17:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=mime-version:date:message-id:subject:from:to:content-type;
-	bh=PjcJTzEN5QbAE3Qet15LrRJGNjqq4Jx03m6PeTsFDuo=;
-	b=cHJwrGpRcECzE/As9v5IFPN2+D2tniYENqkbNIF9wwp8Q5EdMfLmojrvD6A/NQc91l
-	NqsKPEIfduCclf8lBZXl9h258z5v5i3fPbnn3g1sQxEsuJ5YZmn+RB4wC2z7olTutulX
-	z9qZjfuBxXe/lZdp7upCuZNHz4VAP/SZeMOY/m9I92LAyFPGrr+UagvTMyXS1bhkF2F6
-	gbVWot3BYPtZnADdYMz1au6okPGja1UeSrAnbS7IYdM+sRKJSG7bbVcWx6MGFjEvY1n4
-	k2+lS85Qiha+3ZzZPRSDvE+nrMHhwsJkEA4ikkf5g1Vf4VGxe1ub+twum08axkcj2jpC
-	hE4w==
+	bh=risEp8IGxmEfqvXqCVOK99810SdFJDSjiSVsN+XcAGc=;
+	b=ppFStoeBFvSpU3PzF4Qds8tb6AcuTVo4z7wetWFrCDsGGlFHuxhBTGvjEOv5PB3LTZ
+	J5NQx+U8DB9ciYsUYBYaLWjjN5mj8CTJCquC9gnYGyS2PPGWnifigzGc8n6Xv5NHfcNm
+	BRMRifiBlfPcLp3u5vGzOwE+Yp48BVxp2Lr0jyvJHDrm+Sc+QsHIsJjHeIztStthufdP
+	tU6MPeykxoxdUFPcB8uRl3JFyDbsRwOxdjAQyXG4H7om/9yfu2yC2Tnu64vgSsRiv6b3
+	Fa5fvMbQAvd5vlCd5lemif+Ga7J05MTdK3vgRp9MieqFlbGKV4rH+ss3zzePjeKOx56+
+	/CcA==
 MIME-Version: 1.0
-X-Received: by 10.182.200.135 with SMTP id js7mr29664557obc.71.1419765877647; 
-	Sun, 28 Dec 2014 03:24:37 -0800 (PST)
-Received: by 10.202.231.19 with HTTP; Sun, 28 Dec 2014 03:24:37 -0800 (PST)
-Date: Sun, 28 Dec 2014 11:24:37 +0000
-Message-ID: <CAAXZBWL+MekO+4VoFHiDDseKGxefpwdPd=Wdyn=Ath6peNbBsg@mail.gmail.com>
-Subject: Deterministic grub-mkimage
-From: Andrew Clausen <andrew.p.clausen@gmail.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
+X-Received: by 10.180.8.202 with SMTP id t10mr87871171wia.15.1419772677065;
+	Sun, 28 Dec 2014 05:17:57 -0800 (PST)
+Received: by 10.194.205.193 with HTTP; Sun, 28 Dec 2014 05:17:57 -0800 (PST)
+Date: Sun, 28 Dec 2014 14:17:57 +0100
+Message-ID: <CAN9vWDJbqphshwt88tigOiSwM_crVbC7PawicE1KoXiWRK7fGg@mail.gmail.com>
+Subject: GRUB test environment
+From: Michael Zimmermann <sigmaepsilon92@gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: multipart/alternative; boundary=bcaec550ac88141347050b469631
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2607:f8b0:4003:c01::22a
+X-Received-From: 2a00:1450:400c:c00::235
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -48,28 +48,19 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 28 Dec 2014 11:24:40 -0000
+X-List-Received-Date: Sun, 28 Dec 2014 13:18:00 -0000
 
-Hi all,
+--bcaec550ac88141347050b469631
+Content-Type: text/plain; charset=UTF-8
 
-Deterministic software builds are helpful for spotting and preventing
-malicious modifications such as inserting back-doors.
+What's the best way to easily test non arch specific changes to GRUB?
+The qemu tutorial usually are about booting linux and executing the grub
+installer which is not what u want when u need to test changes very often.
 
-At the moment, grub builds are mostly deterministic.  However,
-grub-mkimage does not deterministically build EFI binaries.  This is
-because the PE/COFF headers include timestamps.  This is a widespread
-problem in the Windows world -- see for example a discussion of
-deterministically building TrueCrypt. [1]
+--bcaec550ac88141347050b469631
+Content-Type: text/html; charset=UTF-8
 
-One solution would be to:
- * build deterministically by default by using a constant timestamp, and
- * add a --with-timestamps option (disabled by default), which would
-enable honest timestamps.
+<div dir="ltr">What&#39;s the best way to easily test non arch specific changes to GRUB?<div>The qemu tutorial usually are about booting linux and executing the grub installer which is not what u want when u need to test changes very often.</div></div>
 
-What do you think?  Are you accepting patches?
-
-Cheers,
-Andrew
-
-[1] https://madiba.encs.concordia.ca/~x_decarn/truecrypt-binaries-analysis/
+--bcaec550ac88141347050b469631--
 
