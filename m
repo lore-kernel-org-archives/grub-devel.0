@@ -1,42 +1,44 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Y5Xgu-0004PV-Og
-	for mharc-grub-devel@gnu.org; Mon, 29 Dec 2014 05:36:48 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:51196)
+	id 1Y5YBH-0006B6-Ji
+	for mharc-grub-devel@gnu.org; Mon, 29 Dec 2014 06:08:11 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:55465)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <paulepanter@users.sourceforge.net>)
-	id 1Y5Xgs-0004Ny-7o
-	for grub-devel@gnu.org; Mon, 29 Dec 2014 05:36:47 -0500
+	(envelope-from <andrew.p.clausen@gmail.com>) id 1Y5YBE-0006Ac-R4
+	for grub-devel@gnu.org; Mon, 29 Dec 2014 06:08:09 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <paulepanter@users.sourceforge.net>)
-	id 1Y5Xgp-00034Y-0u
-	for grub-devel@gnu.org; Mon, 29 Dec 2014 05:36:46 -0500
-Received: from mail.gw90.de ([2a01:4f8:100:7463::3]:51047)
+	(envelope-from <andrew.p.clausen@gmail.com>) id 1Y5YBE-0007gO-0J
+	for grub-devel@gnu.org; Mon, 29 Dec 2014 06:08:08 -0500
+Received: from mail-ob0-x236.google.com ([2607:f8b0:4003:c01::236]:33346)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <paulepanter@users.sourceforge.net>)
-	id 1Y5Xgo-00033p-Nf
-	for grub-devel@gnu.org; Mon, 29 Dec 2014 05:36:42 -0500
-Received: from [37.120.60.217] (helo=mattotaupa)
-	by mail.gw90.de with esmtpsa (TLS1.2:RSA_AES_128_CBC_SHA1:128)
-	(Exim 4.80) (envelope-from <paulepanter@users.sourceforge.net>)
-	id 1Y5Xgi-00017h-TY
-	for grub-devel@gnu.org; Mon, 29 Dec 2014 10:36:37 +0000
-Message-ID: <1419849384.3406.80.camel@users.sourceforge.net>
-Subject: Re: Building GRUB fails with `In function `do_setkey' undefined
-	reference to `fips_mode'`
-From: Paul Menzel <paulepanter@users.sourceforge.net>
-To: grub-devel@gnu.org
-Date: Mon, 29 Dec 2014 11:36:24 +0100
-In-Reply-To: <20141226205905.31a6c9d0@opensuse.site>
-References: <1419589404.4038.1.camel@users.sourceforge.net>
-	<20141226205905.31a6c9d0@opensuse.site>
-Content-Type: multipart/signed; micalg="pgp-sha1";
-	protocol="application/pgp-signature"; 
-	boundary="=-VYoh5KRtXp59rC5P9qrU"
-X-Mailer: Evolution 3.12.9-1 
-Mime-Version: 1.0
+	(envelope-from <andrew.p.clausen@gmail.com>) id 1Y5YBD-0007gC-RH
+	for grub-devel@gnu.org; Mon, 29 Dec 2014 06:08:07 -0500
+Received: by mail-ob0-f182.google.com with SMTP id wo20so40666716obc.13
+	for <grub-devel@gnu.org>; Mon, 29 Dec 2014 03:08:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type; bh=o4MVh04oRnXt01Hc6+ZuHbC7MAk+dwgx1PD++pB5MBQ=;
+	b=IpwajVyxBC3CNJQB3LE/15Z39/9WrxJI0f2rNk8B5gctT47J1NvT9rjg3qRSYNlk3V
+	S+LIg7H5Y/GelJ0qhrwFRueeTlkX8x5ew9M7QHxGgFOvuwqZ8mxajZETl98drrCSmH4C
+	Ltp6qu8DqGC8/o2taBBJ5HHvwI/8j7TYJAmsZHhkw4r4CpzZ3MEV/MPdpOKXkXxaRRAr
+	zKxND82ouDv75p2/Nte+uDCe7BXu16Xc70AqZkkmyKm+3/SXi1V0FkpPW3sPqzshjmss
+	BqvXTSoew6V2aHS8Y5hW4ka2iFDtN4LrGu/nPAdg5NUmGLLyamSUQgroSYHZgjw0G+nE
+	VJKw==
+MIME-Version: 1.0
+X-Received: by 10.202.216.9 with SMTP id p9mr4772143oig.94.1419851287121; Mon,
+	29 Dec 2014 03:08:07 -0800 (PST)
+Received: by 10.202.231.19 with HTTP; Mon, 29 Dec 2014 03:08:07 -0800 (PST)
+In-Reply-To: <CADtfRCWfOPbuFv69Dmj=G86Tauaa3z6CwhO+J3oLm8HpyXuVkg@mail.gmail.com>
+References: <CAAXZBWL+MekO+4VoFHiDDseKGxefpwdPd=Wdyn=Ath6peNbBsg@mail.gmail.com>
+	<CADtfRCWfOPbuFv69Dmj=G86Tauaa3z6CwhO+J3oLm8HpyXuVkg@mail.gmail.com>
+Date: Mon, 29 Dec 2014 11:08:07 +0000
+Message-ID: <CAAXZBWJTjoh7iQD-7AgNAxSMxLbzeMhposW9A5Dup2nZKy1nQw@mail.gmail.com>
+Subject: Re: Deterministic grub-mkimage
+From: Andrew Clausen <andrew.p.clausen@gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset=UTF-8
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a01:4f8:100:7463::3
+X-Received-From: 2607:f8b0:4003:c01::236
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -49,108 +51,48 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 29 Dec 2014 10:36:47 -0000
+X-List-Received-Date: Mon, 29 Dec 2014 11:08:09 -0000
 
+Hi Jonathan,
 
---=-VYoh5KRtXp59rC5P9qrU
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+On 29 December 2014 at 06:29, Jonathan McCune <jonmccune@google.com> wrote:
+>> One solution would be to:
+>>  * build deterministically by default by using a constant timestamp, and
+>
+> I think doing this by default would be a poor choice, as most of the time
+> during development it is very useful to easily identify which version /
+> build / experiment / etc is in use.
 
-Am Freitag, den 26.12.2014, 20:59 +0300 schrieb Andrei Borzenkov:
-> =D0=92 Fri, 26 Dec 2014 11:23:24 +0100 Paul Menzel =D0=BF=D0=B8=D1=88=D0=
-=B5=D1=82:
+I agree that during development, timestamps might be useful.  Although
+I've never found them particularly helpful myself -- they aren't as
+easy as, say, having a text file sitting in the same directory saying
+which git commit it is.  In fact, including the git commit somewhere
+in the binary would be both more helpful and deterministic.  (I am
+happy to supply a patch for this.)  Have you ever used time stamps?
 
-> > with latest master
-> >=20
-> >         $ git describe
-> >         grub-2.02-beta2-137-gbac5d1a
-> >=20
-> > building GRUB as a coreboot payload fails on Debian Sid/unstable.
-> >=20
-> >         $ make clean
-> >         $ ./configure --with-platform=3Dcoreboot
-> >         $ make
-> >         [=E2=80=A6]
-> >         mv -f .deps-util/grub_fstest-grub_fstest_init.Tpo .deps-util/gr=
-ub_fstest-grub_fstest_init.Po
-> >         gcc -Wall -W -Wshadow -Wpointer-arith -Wundef -Wchar-subscripts=
- -Wcomment -Wdeprecated-declarations -Wdisabled-optimization -Wdiv-by-zero =
--W
-> >         float-equal -Wformat-extra-args -Wformat-security -Wformat-y2k =
--Wimplicit -Wimplicit-function-declaration -Wimplicit-int -Wmain -Wmissing-=
-br
-> >         aces -Wmissing-format-attribute -Wmultichar -Wparentheses -Wret=
-urn-type -Wsequence-point -Wshadow -Wsign-compare -Wswitch -Wtrigraphs -Wun=
-kn
-> >         own-pragmas -Wunused -Wunused-function -Wunused-label -Wunused-=
-parameter -Wunused-value  -Wunused-variable -Wwrite-strings -Wnested-extern=
-s
-> >         -Wstrict-prototypes -Wcast-align  -Wextra -Wattributes -Wendif-=
-labels -Winit-self -Wint-to-pointer-cast -Winvalid-pch -Wmissing-field-init=
-ia
-> >         lizers -Wnonnull -Woverflow -Wvla -Wpointer-to-int-cast -Wstric=
-t-aliasing -Wvariadic-macros -Wvolatile-register-var -Wpointer-sign -Wmissi=
-ng
-> >         -include-dirs -Wmissing-prototypes -Wmissing-declarations -Wfor=
-mat=3D2 -Werror -Wno-undef -Wno-sign-compare -Wno-unused -Wno-unused-parame=
-ter
-> >         -Wno-redundant-decls -Wno-unreachable-code -Wno-conversion     =
-  -o grub-fstest util/grub_fstest-grub-fstest.o grub-core/kern/emu/grub_fst=
-es
-> >         t-hostfs.o grub-core/disk/grub_fstest-host.o grub-core/osdep/gr=
-ub_fstest-init.o grub_fstest-grub_fstest_init.o libgrubmods.a libgrubgcry.a=
- l
-> >         ibgrubkern.a grub-core/gnulib/libgnu.a
-> >         libgrubgcry.a(libgrubgcry_a-rijndael.o): In function `do_setkey=
-':
-> >         rijndael.c:(.text+0x51): undefined reference to `fips_mode'
->=20
-> Works here. Looks like fips_mode is (re-)defined in some header on
-> your system. Could you find out where?=20
+>>  * add a --with-timestamps option (disabled by default), which would
+>> enable honest timestamps.
+>>
+>> What do you think?  Are you accepting patches?
+>
+> The availability of a flag to explicitly set a specific timestamp for the
+> purpose of reproducing a build, seems sane to me. I don't think I would
+> enable it by default.
 
-Sorry, I was not able to find that out. Cloning the repository on the
-same system again and running
+Sorry to be stubborn on this point, but I think it's quite important.
+If most people are using deterministic builds, then it becomes much
+easier for people to audit against each other's computers.  At the
+moment, when I do audits with Grub, I have to ask my
+colleagues/friends to zero out the timestamp.  It makes the
+conversation longer, which makes me feel reluctant to inconvenience
+them.  So I end up doing a less thorough audit.  This kind of audit
+scenario arises frequently (or at least, it ought to) in work with
+NGOs, journalists, law firms, etc.
 
-        $ ./autogen.sh
-        $ ./configure --with-platform=3Dcoreboot
-        $ make
+Bottom line: I think there is an important social benefit to dropping
+timestamps by default.  I'm not convinced timestamps are used much by
+developers, and there are better alternatives such as git-commits.
 
-it worked fine too. So, maybe I=E2=80=99m missing when I need to run
-`./autogen.sh` and not only `make clean`. Are there some guidelines?
-
-> >         libgrubgcry.a(libgrubgcry_a-des.o): In function `des_setkey':
-> >         des.c:(.text+0x542): undefined reference to `fips_mode'
-> >         libgrubgcry.a(libgrubgcry_a-des.o): In function `tripledes_set3=
-keys':
-> >         des.c:(.text+0x1410): undefined reference to `fips_mode'
-> >         collect2: error: ld returned 1 exit status
-> >         Makefile:4962: recipe for target 'grub-fstest' failed
-> >         make[2]: *** [grub-fstest] Error 1
-> >         make[2]: Leaving directory '/home/paul/src/grub'
-> >         Makefile:11522: recipe for target 'all-recursive' failed
-> >         make[1]: *** [all-recursive] Error 1
-> >         make[1]: Leaving directory '/home/paul/src/grub'
-> >         Makefile:3936: recipe for target 'all' failed
-> >         make: *** [all] Error 2
-
-
-Thanks,
-
-Paul
-
---=-VYoh5KRtXp59rC5P9qrU
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: This is a digitally signed message part
-Content-Transfer-Encoding: 7bit
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v2
-
-iEYEABECAAYFAlShLq8ACgkQPX1aK2wOHVigzwCdFcpjCFrSswBQsv9lzuWwj3cd
-rnsAn3Vi32NkCvj88sZRtby7ttWT0cOj
-=rqGx
------END PGP SIGNATURE-----
-
---=-VYoh5KRtXp59rC5P9qrU--
-
+Cheers,
+Andrew
 
