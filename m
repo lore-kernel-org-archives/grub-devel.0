@@ -1,55 +1,42 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Y5Tq0-0003BR-2N
-	for mharc-grub-devel@gnu.org; Mon, 29 Dec 2014 01:29:56 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:46635)
+	id 1Y5Xgu-0004PV-Og
+	for mharc-grub-devel@gnu.org; Mon, 29 Dec 2014 05:36:48 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:51196)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jonmccune@google.com>) id 1Y5Tpx-0003BK-J8
-	for grub-devel@gnu.org; Mon, 29 Dec 2014 01:29:54 -0500
+	(envelope-from <paulepanter@users.sourceforge.net>)
+	id 1Y5Xgs-0004Ny-7o
+	for grub-devel@gnu.org; Mon, 29 Dec 2014 05:36:47 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jonmccune@google.com>) id 1Y5Tpv-00065j-Uu
-	for grub-devel@gnu.org; Mon, 29 Dec 2014 01:29:53 -0500
-Received: from mail-ig0-x236.google.com ([2607:f8b0:4001:c05::236]:51218)
+	(envelope-from <paulepanter@users.sourceforge.net>)
+	id 1Y5Xgp-00034Y-0u
+	for grub-devel@gnu.org; Mon, 29 Dec 2014 05:36:46 -0500
+Received: from mail.gw90.de ([2a01:4f8:100:7463::3]:51047)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jonmccune@google.com>) id 1Y5Tpv-00065U-OK
-	for grub-devel@gnu.org; Mon, 29 Dec 2014 01:29:51 -0500
-Received: by mail-ig0-f182.google.com with SMTP id hn15so10960427igb.9
-	for <grub-devel@gnu.org>; Sun, 28 Dec 2014 22:29:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=20120113;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type; bh=RsB0lIhVMa4QoJ91DcIrHB67ONLDT85DY4iUIK2LGdg=;
-	b=WURhxcJ7uyNPWJMrdwR6stIXoheEwaf5glnEdDs4Eww4TNbvChvPJ8CReWLiUrPf3C
-	62EGUjY+3wKW5UGQhPU2ahFUGJCJBsl5iizLeUuPsBGUH/APv3AA1C33iZn6L4oCjF3D
-	GSnFiQY6QC4vUwOvfF4YlwPNjRfnGTkqARrcpMM/jVMVKjFXHEmEV5xbeTrklnSzhfoJ
-	IedLlfE9FFjTNP8LvSNQnUyTD/rlZU4RouyBimgjG6IwLgJdQNKyTXc6RJOFcOlKkzKr
-	RH2D7ZuxaThi0t0Sea4vz2PbT7NdTYMs4l1slfHEYWSwCQ0AWyuT4H1nQzGxRgXLER3N
-	5+ag==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20130820;
-	h=x-gm-message-state:mime-version:in-reply-to:references:date
-	:message-id:subject:from:to:content-type;
-	bh=RsB0lIhVMa4QoJ91DcIrHB67ONLDT85DY4iUIK2LGdg=;
-	b=OuuTvaT5VewVmlS6Ra3NLKA0jATFb3DfTugI/Q1f6LsgapbCvoa106dbu+at0b0thE
-	83wLsoTc0N7LeoRN2V5d+CCt6WcKuxN2gR7IDNu5buOYMoe0MJs78dj0a4zM7VCF5cQB
-	ttodUK3Yvq5F758j5+/gVTDjyJqv8njQMaG7AFbub/iTCPGO2sEGXIiNtuQlb5DpWgGG
-	SfOxwbWehNdfySv92ph6krwMNI1QXU8AHqBmtNf2rxeuPWiL6I3s6DJUp0TOGqG6/QuD
-	Wo+Ue8TrDLT5FKfwkD/nYkWlJLFEY/lO7G52sRvvXg/DPXodwTtFDy3YsZ4veVguxyyn
-	J1kw==
-X-Gm-Message-State: ALoCoQk9WFVdzJwxYX0f1FpnLP5EvORPnhEQcZpPA+X3+3P3T5gEGaeBrvBAYzoLZ40fLE7cAmbE
-MIME-Version: 1.0
-X-Received: by 10.42.44.197 with SMTP id c5mr12086263icf.35.1419834590468;
-	Sun, 28 Dec 2014 22:29:50 -0800 (PST)
-Received: by 10.64.32.132 with HTTP; Sun, 28 Dec 2014 22:29:50 -0800 (PST)
-In-Reply-To: <CAAXZBWL+MekO+4VoFHiDDseKGxefpwdPd=Wdyn=Ath6peNbBsg@mail.gmail.com>
-References: <CAAXZBWL+MekO+4VoFHiDDseKGxefpwdPd=Wdyn=Ath6peNbBsg@mail.gmail.com>
-Date: Sun, 28 Dec 2014 22:29:50 -0800
-Message-ID: <CADtfRCWfOPbuFv69Dmj=G86Tauaa3z6CwhO+J3oLm8HpyXuVkg@mail.gmail.com>
-Subject: Re: Deterministic grub-mkimage
-From: Jonathan McCune <jonmccune@google.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary=bcaec51968cf67d359050b5500ef
+	(envelope-from <paulepanter@users.sourceforge.net>)
+	id 1Y5Xgo-00033p-Nf
+	for grub-devel@gnu.org; Mon, 29 Dec 2014 05:36:42 -0500
+Received: from [37.120.60.217] (helo=mattotaupa)
+	by mail.gw90.de with esmtpsa (TLS1.2:RSA_AES_128_CBC_SHA1:128)
+	(Exim 4.80) (envelope-from <paulepanter@users.sourceforge.net>)
+	id 1Y5Xgi-00017h-TY
+	for grub-devel@gnu.org; Mon, 29 Dec 2014 10:36:37 +0000
+Message-ID: <1419849384.3406.80.camel@users.sourceforge.net>
+Subject: Re: Building GRUB fails with `In function `do_setkey' undefined
+	reference to `fips_mode'`
+From: Paul Menzel <paulepanter@users.sourceforge.net>
+To: grub-devel@gnu.org
+Date: Mon, 29 Dec 2014 11:36:24 +0100
+In-Reply-To: <20141226205905.31a6c9d0@opensuse.site>
+References: <1419589404.4038.1.camel@users.sourceforge.net>
+	<20141226205905.31a6c9d0@opensuse.site>
+Content-Type: multipart/signed; micalg="pgp-sha1";
+	protocol="application/pgp-signature"; 
+	boundary="=-VYoh5KRtXp59rC5P9qrU"
+X-Mailer: Evolution 3.12.9-1 
+Mime-Version: 1.0
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2607:f8b0:4001:c05::236
+X-Received-From: 2a01:4f8:100:7463::3
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -62,122 +49,108 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 29 Dec 2014 06:29:55 -0000
-
---bcaec51968cf67d359050b5500ef
-Content-Type: text/plain; charset=UTF-8
-
-On Sun, Dec 28, 2014 at 3:24 AM, Andrew Clausen <andrew.p.clausen@gmail.com>
-wrote:
-
-> Hi all,
->
-> Deterministic software builds are helpful for spotting and preventing
-> malicious modifications such as inserting back-doors.
->
-
-Agree.
+X-List-Received-Date: Mon, 29 Dec 2014 10:36:47 -0000
 
 
-> At the moment, grub builds are mostly deterministic.  However,
-> grub-mkimage does not deterministically build EFI binaries.  This is
-> because the PE/COFF headers include timestamps.  This is a widespread
-> problem in the Windows world -- see for example a discussion of
-> deterministically building TrueCrypt. [1]
->
-> One solution would be to:
->  * build deterministically by default by using a constant timestamp, and
->
-
-I think doing this by default would be a poor choice, as most of the time
-during development it is very useful to easily identify which version /
-build / experiment / etc is in use.
-
- * add a --with-timestamps option (disabled by default), which would
-> enable honest timestamps.
->
-> What do you think?  Are you accepting patches?
->
->
-The availability of a flag to explicitly set a specific timestamp for the
-purpose of reproducing a build, seems sane to me. I don't think I would
-enable it by default.
-
-/$0.02
--Jon
-
-
-
-
-> Cheers,
-> Andrew
->
-> [1]
-> https://madiba.encs.concordia.ca/~x_decarn/truecrypt-binaries-analysis/
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->
-
---bcaec51968cf67d359050b5500ef
-Content-Type: text/html; charset=UTF-8
+--=-VYoh5KRtXp59rC5P9qrU
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-<div dir=3D"ltr"><div class=3D"gmail_extra"><div class=3D"gmail_quote">On S=
-un, Dec 28, 2014 at 3:24 AM, Andrew Clausen <span dir=3D"ltr">&lt;<a href=
-=3D"mailto:andrew.p.clausen@gmail.com" target=3D"_blank">andrew.p.clausen@g=
-mail.com</a>&gt;</span> wrote:<br><blockquote class=3D"gmail_quote" style=
-=3D"margin:0px 0px 0px 0.8ex;border-left-width:1px;border-left-color:rgb(20=
-4,204,204);border-left-style:solid;padding-left:1ex">Hi all,<br>
-<br>
-Deterministic software builds are helpful for spotting and preventing<br>
-malicious modifications such as inserting back-doors.<br></blockquote><div>=
-<br></div><div>Agree.</div><div>=C2=A0</div><blockquote class=3D"gmail_quot=
-e" style=3D"margin:0px 0px 0px 0.8ex;border-left-width:1px;border-left-colo=
-r:rgb(204,204,204);border-left-style:solid;padding-left:1ex">
-At the moment, grub builds are mostly deterministic.=C2=A0 However,<br>
-grub-mkimage does not deterministically build EFI binaries.=C2=A0 This is<b=
-r>
-because the PE/COFF headers include timestamps.=C2=A0 This is a widespread<=
-br>
-problem in the Windows world -- see for example a discussion of<br>
-deterministically building TrueCrypt. [1]<br>
-<br>
-One solution would be to:<br>
-=C2=A0* build deterministically by default by using a constant timestamp, a=
-nd<br></blockquote><div><br></div><div>I think doing this by default would =
-be a poor choice, as most of the time during development it is very useful =
-to easily identify which version / build / experiment / etc is in use.</div=
-><div><br></div><blockquote class=3D"gmail_quote" style=3D"margin:0px 0px 0=
-px 0.8ex;border-left-width:1px;border-left-color:rgb(204,204,204);border-le=
-ft-style:solid;padding-left:1ex">
-=C2=A0* add a --with-timestamps option (disabled by default), which would<b=
-r>
-enable honest timestamps.<br>
-<br>
-What do you think?=C2=A0 Are you accepting patches?<br>
-<br></blockquote><div><br></div><div>The availability of a flag to explicit=
-ly set a specific timestamp for the purpose of reproducing a build, seems s=
-ane to me. I don&#39;t think I would enable it by default.<br></div><div><b=
-r></div><div>/$0.02<br></div><div>-Jon</div><div><br></div><div><br></div><=
-div>=C2=A0</div><blockquote class=3D"gmail_quote" style=3D"margin:0px 0px 0=
-px 0.8ex;border-left-width:1px;border-left-color:rgb(204,204,204);border-le=
-ft-style:solid;padding-left:1ex">
-Cheers,<br>
-Andrew<br>
-<br>
-[1] <a href=3D"https://madiba.encs.concordia.ca/~x_decarn/truecrypt-binarie=
-s-analysis/" target=3D"_blank">https://madiba.encs.concordia.ca/~x_decarn/t=
-ruecrypt-binaries-analysis/</a><br>
-<br>
-_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br>
-<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" target=3D"_bl=
-ank">https://lists.gnu.org/mailman/listinfo/grub-devel</a><br>
-</blockquote></div><br></div></div>
+Am Freitag, den 26.12.2014, 20:59 +0300 schrieb Andrei Borzenkov:
+> =D0=92 Fri, 26 Dec 2014 11:23:24 +0100 Paul Menzel =D0=BF=D0=B8=D1=88=D0=
+=B5=D1=82:
 
---bcaec51968cf67d359050b5500ef--
+> > with latest master
+> >=20
+> >         $ git describe
+> >         grub-2.02-beta2-137-gbac5d1a
+> >=20
+> > building GRUB as a coreboot payload fails on Debian Sid/unstable.
+> >=20
+> >         $ make clean
+> >         $ ./configure --with-platform=3Dcoreboot
+> >         $ make
+> >         [=E2=80=A6]
+> >         mv -f .deps-util/grub_fstest-grub_fstest_init.Tpo .deps-util/gr=
+ub_fstest-grub_fstest_init.Po
+> >         gcc -Wall -W -Wshadow -Wpointer-arith -Wundef -Wchar-subscripts=
+ -Wcomment -Wdeprecated-declarations -Wdisabled-optimization -Wdiv-by-zero =
+-W
+> >         float-equal -Wformat-extra-args -Wformat-security -Wformat-y2k =
+-Wimplicit -Wimplicit-function-declaration -Wimplicit-int -Wmain -Wmissing-=
+br
+> >         aces -Wmissing-format-attribute -Wmultichar -Wparentheses -Wret=
+urn-type -Wsequence-point -Wshadow -Wsign-compare -Wswitch -Wtrigraphs -Wun=
+kn
+> >         own-pragmas -Wunused -Wunused-function -Wunused-label -Wunused-=
+parameter -Wunused-value  -Wunused-variable -Wwrite-strings -Wnested-extern=
+s
+> >         -Wstrict-prototypes -Wcast-align  -Wextra -Wattributes -Wendif-=
+labels -Winit-self -Wint-to-pointer-cast -Winvalid-pch -Wmissing-field-init=
+ia
+> >         lizers -Wnonnull -Woverflow -Wvla -Wpointer-to-int-cast -Wstric=
+t-aliasing -Wvariadic-macros -Wvolatile-register-var -Wpointer-sign -Wmissi=
+ng
+> >         -include-dirs -Wmissing-prototypes -Wmissing-declarations -Wfor=
+mat=3D2 -Werror -Wno-undef -Wno-sign-compare -Wno-unused -Wno-unused-parame=
+ter
+> >         -Wno-redundant-decls -Wno-unreachable-code -Wno-conversion     =
+  -o grub-fstest util/grub_fstest-grub-fstest.o grub-core/kern/emu/grub_fst=
+es
+> >         t-hostfs.o grub-core/disk/grub_fstest-host.o grub-core/osdep/gr=
+ub_fstest-init.o grub_fstest-grub_fstest_init.o libgrubmods.a libgrubgcry.a=
+ l
+> >         ibgrubkern.a grub-core/gnulib/libgnu.a
+> >         libgrubgcry.a(libgrubgcry_a-rijndael.o): In function `do_setkey=
+':
+> >         rijndael.c:(.text+0x51): undefined reference to `fips_mode'
+>=20
+> Works here. Looks like fips_mode is (re-)defined in some header on
+> your system. Could you find out where?=20
+
+Sorry, I was not able to find that out. Cloning the repository on the
+same system again and running
+
+        $ ./autogen.sh
+        $ ./configure --with-platform=3Dcoreboot
+        $ make
+
+it worked fine too. So, maybe I=E2=80=99m missing when I need to run
+`./autogen.sh` and not only `make clean`. Are there some guidelines?
+
+> >         libgrubgcry.a(libgrubgcry_a-des.o): In function `des_setkey':
+> >         des.c:(.text+0x542): undefined reference to `fips_mode'
+> >         libgrubgcry.a(libgrubgcry_a-des.o): In function `tripledes_set3=
+keys':
+> >         des.c:(.text+0x1410): undefined reference to `fips_mode'
+> >         collect2: error: ld returned 1 exit status
+> >         Makefile:4962: recipe for target 'grub-fstest' failed
+> >         make[2]: *** [grub-fstest] Error 1
+> >         make[2]: Leaving directory '/home/paul/src/grub'
+> >         Makefile:11522: recipe for target 'all-recursive' failed
+> >         make[1]: *** [all-recursive] Error 1
+> >         make[1]: Leaving directory '/home/paul/src/grub'
+> >         Makefile:3936: recipe for target 'all' failed
+> >         make: *** [all] Error 2
+
+
+Thanks,
+
+Paul
+
+--=-VYoh5KRtXp59rC5P9qrU
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: This is a digitally signed message part
+Content-Transfer-Encoding: 7bit
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v2
+
+iEYEABECAAYFAlShLq8ACgkQPX1aK2wOHVigzwCdFcpjCFrSswBQsv9lzuWwj3cd
+rnsAn3Vi32NkCvj88sZRtby7ttWT0cOj
+=rqGx
+-----END PGP SIGNATURE-----
+
+--=-VYoh5KRtXp59rC5P9qrU--
+
 
