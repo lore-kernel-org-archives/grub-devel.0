@@ -1,37 +1,52 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Y9G6l-0001fH-Mf
-	for mharc-grub-devel@gnu.org; Thu, 08 Jan 2015 11:38:51 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:41285)
+	id 1Y9cTI-0006UO-Oc
+	for mharc-grub-devel@gnu.org; Fri, 09 Jan 2015 11:31:37 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:54799)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <Ian.Campbell@citrix.com>) id 1Y9G6f-0001a9-RT
-	for grub-devel@gnu.org; Thu, 08 Jan 2015 11:38:50 -0500
+	(envelope-from <kris@pcbsd.org>) id 1Y9cTG-0006Q0-I2
+	for grub-devel@gnu.org; Fri, 09 Jan 2015 11:31:35 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <Ian.Campbell@citrix.com>) id 1Y9G6b-0000YW-HP
-	for grub-devel@gnu.org; Thu, 08 Jan 2015 11:38:45 -0500
-Received: from smtp02.citrix.com ([66.165.176.63]:51021)
-	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <Ian.Campbell@citrix.com>) id 1Y9G6b-0000YP-D0
-	for grub-devel@gnu.org; Thu, 08 Jan 2015 11:38:41 -0500
-X-IronPort-AV: E=Sophos;i="5.07,723,1413244800"; d="scan'208";a="213433790"
-Message-ID: <1420735118.19787.111.camel@citrix.com>
-Subject: Re: [PATCH 0/5]arm64: Add multiboot support (via fdt) for Xen boot
-From: Ian Campbell <Ian.Campbell@citrix.com>
-To: Fu Wei <fu.wei@linaro.org>
-Date: Thu, 8 Jan 2015 16:38:38 +0000
-In-Reply-To: <54931519.50905@linaro.org>
-References: <54931519.50905@linaro.org>
-Organization: Citrix Systems, Inc.
-Content-Type: text/plain; charset="UTF-8"
-X-Mailer: Evolution 3.12.9-1 
+	(envelope-from <kris@pcbsd.org>) id 1Y9cTC-00026P-FW
+	for grub-devel@gnu.org; Fri, 09 Jan 2015 11:31:34 -0500
+Received: from mail.ixsystems.com ([69.198.165.135]:64170
+	helo=barracuda.ixsystems.com) by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <kris@pcbsd.org>) id 1Y9cTC-00026C-9T
+	for grub-devel@gnu.org; Fri, 09 Jan 2015 11:31:30 -0500
+X-ASG-Debug-ID: 1420821086-08ca04359c03030002-Td4drV
+Received: from [192.168.0.51] (75-130-56-30.static.kgpt.tn.charter.com
+	[75.130.56.30]) by barracuda.ixsystems.com with ESMTP id
+	ZuioAUSyYBnumlXk (version=TLSv1.2
+	cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NO) for
+	<grub-devel@gnu.org>; Fri, 09 Jan 2015 08:31:27 -0800 (PST)
+X-Barracuda-Envelope-From: kris@pcbsd.org
+X-Barracuda-AUTH-User: kris@pcbsd.org
+X-Barracuda-Apparent-Source-IP: 75.130.56.30
+Message-ID: <54B0025E.4020407@pcbsd.org>
+Date: Fri, 09 Jan 2015 11:31:26 -0500
+From: Kris Moore <kris@pcbsd.org>
+User-Agent: Mozilla/5.0 (X11; FreeBSD amd64;
+	rv:31.0) Gecko/20100101 Thunderbird/31.3.0
 MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-X-DLP: MIA1
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 66.165.176.63
-Cc: Roy Franz <roy.franz@linaro.org>, grub-devel@gnu.org,
-	linaro-uefi <linaro-uefi@lists.linaro.org>,
-	Leif Lindholm <leif.lindholm@linaro.org>, Jon Masters <jcm@redhat.com>
+To: grub-devel@gnu.org
+Subject: Patch to fix kldstat(2) / dtrace when booting FreeBSD
+Content-Type: multipart/mixed; boundary="------------060307020700090901010309"
+X-ASG-Orig-Subj: Patch to fix kldstat(2) / dtrace when booting FreeBSD
+X-Barracuda-Connect: 75-130-56-30.static.kgpt.tn.charter.com[75.130.56.30]
+X-Barracuda-Start-Time: 1420821087
+X-Barracuda-Encrypted: ECDHE-RSA-AES128-GCM-SHA256
+X-Barracuda-URL: https://10.2.0.41:443/cgi-mod/mark.cgi
+X-Virus-Scanned: by bsmtpd at ixsystems.com
+X-Barracuda-BRTS-Status: 1
+X-Barracuda-Spam-Score: 0.00
+X-Barracuda-Spam-Status: No, SCORE=0.00 using global scores of TAG_LEVEL=1000.0
+	QUARANTINE_LEVEL=1000.0 KILL_LEVEL=8.0 tests=
+X-Barracuda-Spam-Report: Code version 3.2, rules version 3.2.3.14129
+	Rule breakdown below
+	pts rule name              description
+	---- ----------------------
+	--------------------------------------------------
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
+X-Received-From: 69.198.165.135
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -44,45 +59,56 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 08 Jan 2015 16:38:50 -0000
+X-List-Received-Date: Fri, 09 Jan 2015 16:31:35 -0000
 
-On Fri, 2014-12-19 at 01:55 +0800, Fu Wei wrote:
-> Signed-off-by: Fu Wei <fu.wei@linaro.org>
-> Reviewed-by: Leif Lindholm <leif.lindholm@linaro.org>
+This is a multi-part message in MIME format.
+--------------060307020700090901010309
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 7bit
 
-I've tested the code at
-git://git.linaro.org/people/fu.wei/grub.git#multiboot_xen_support_upstream_v4.0
-which I believe is the same as this posting on an AMD Seattle system
-with a 40_custom containing:
 
-        menuentry 'Baremetal' {
-        	insmod gzio
-        	insmod part_msdos
-        	insmod ext2
-        	set root='hd0,msdos2'
-        	search --no-floppy --fs-uuid --set=root d4178d5c-96a8-46ee-a304-0d87baa545cd
-        	linux /boot/vmlinuz console=ttyAMA0,115200n8 earlycon=pl011,0xe1010000 root=/dev/sda2 rootwait
-        }
-        menuentry 'Xen' {
-        	insmod gzio
-        	insmod part_msdos
-        	insmod ext2
-        	set root='hd0,msdos2'
-        	search --no-floppy --fs-uuid --set=root d4178d5c-96a8-46ee-a304-0d87baa545cd
-        	multiboot /boot/xen no-bootscrub console=dtuart conswitch=x dtuart=/smb/serial@e1010000 noreboot sync_console dom0_mem=256M dom0_max_vcpus=1
-        	module /boot/vmlinuz-xen console=hvc0 earlycon=pl011,0xe1010000 root=/dev/sda2 rootwait
-        }
+The following patch fixes an important issue when booting FreeBSD.
+FreeBSD's kldstat(2) function expects that the full pathname will be
+provided to kernel / modules. The current GRUB was striping this out and
+only leaving the filename itself. This broke dtrace and other things
+which used the full pathname to locate the kernel or modules on disk.
 
-(my system is too confused for 10_linux or 20_linux_xen right now, but I
-believe this is representative of what they would emit)
+The attached patch fixes this behavior.
 
-The result was that I could boot both Baremetal and Xen via grub. So:
+-- 
+Kris Moore
+PC-BSD Software
+iXsystems
 
-Tested-by: Ian Campbell <ian.campbell@citrix.com>
 
-I've not looked at the code (although I did review several older
-iterations), would it be useful to the grub maintainers for me to do so?
+--------------060307020700090901010309
+Content-Type: text/x-csrc;
+ name="patch-grub-core_loader_i386_bsd.c"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: attachment;
+ filename="patch-grub-core_loader_i386_bsd.c"
 
-Ian.
+diff --git a/grub-core/loader/i386/bsd.c b/grub-core/loader/i386/bsd.c
+index 8f691e0..fb47969 100644
+--- a/grub-core/loader/i386/bsd.c
++++ b/grub-core/loader/i386/bsd.c
+@@ -415,11 +415,15 @@ grub_freebsd_add_meta_module (const char *filename, const char *type,
+ 			      grub_addr_t addr, grub_uint32_t size)
+ {
+   const char *name;
+-  name = grub_strrchr (filename, '/');
++ /* Don't strip the full path, some FreeBSD functionality, such
++  * as kldstat(2) / dtrace, rely on this. Instead we only need to remove
++  * any ZFS dataset information first. */
++  name = grub_strrchr (filename, '@');
+   if (name)
+     name++;
+   else
+     name = filename;
++
+   if (grub_strcmp (type, "/boot/zfs/zpool.cache") == 0)
+     name = "/boot/zfs/zpool.cache";
+ 
 
+--------------060307020700090901010309--
 
