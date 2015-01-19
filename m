@@ -1,39 +1,52 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1YD5tv-0004qH-O8
-	for mharc-grub-devel@gnu.org; Mon, 19 Jan 2015 01:33:27 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:49117)
+	id 1YDGzS-0000iV-Q4
+	for mharc-grub-devel@gnu.org; Mon, 19 Jan 2015 13:23:54 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:38011)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <oliva@gnu.org>) id 1YD5ts-0004q7-Ol
-	for grub-devel@gnu.org; Mon, 19 Jan 2015 01:33:25 -0500
+	(envelope-from <kris@pcbsd.org>) id 1YDGzQ-0000dI-4y
+	for grub-devel@gnu.org; Mon, 19 Jan 2015 13:23:53 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <oliva@gnu.org>) id 1YD5tr-0005Xt-Ke
-	for grub-devel@gnu.org; Mon, 19 Jan 2015 01:33:24 -0500
-Received: from linux-libre.fsfla.org ([208.118.235.54]:57209)
-	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <oliva@gnu.org>) id 1YD5tr-0005Xn-Gt
-	for grub-devel@gnu.org; Mon, 19 Jan 2015 01:33:23 -0500
-Received: from freie.home (home.lxoliva.fsfla.org [172.31.160.22])
-	by linux-libre.fsfla.org (8.14.4/8.14.4/Debian-4.1ubuntu1) with ESMTP
-	id t0J6XIV4002469; Mon, 19 Jan 2015 06:33:20 GMT
-Received: from livre.home (livre.home [172.31.160.2])
-	by freie.home (8.14.8/8.14.8) with ESMTP id t0J6XC2k031116;
-	Mon, 19 Jan 2015 04:33:12 -0200
-From: Alexandre Oliva <oliva@gnu.org>
-To: Andrei Borzenkov <arvidjaar@gmail.com>
-Subject: Re: enable cryptomount to read passphrase from file
-Organization: Free thinker, not speaking for the GNU Project
-References: <orfvb8kbpy.fsf@livre.home> <20150118175719.5ddabee5@opensuse.site>
-Errors-To: aoliva@lxoliva.fsfla.org
-Date: Mon, 19 Jan 2015 04:33:12 -0200
-In-Reply-To: <20150118175719.5ddabee5@opensuse.site> (Andrei Borzenkov's
-	message of "Sun, 18 Jan 2015 17:57:19 +0300")
-Message-ID: <orwq4je0uv.fsf@livre.home>
-User-Agent: Gnus/5.13 (Gnus v5.13) Emacs/24.3 (gnu/linux)
+	(envelope-from <kris@pcbsd.org>) id 1YDGzM-0008Jk-4C
+	for grub-devel@gnu.org; Mon, 19 Jan 2015 13:23:52 -0500
+Received: from mail.ixsystems.com ([69.198.165.135]:53175
+	helo=barracuda.ixsystems.com) by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <kris@pcbsd.org>) id 1YDGzL-0008Jf-Rr
+	for grub-devel@gnu.org; Mon, 19 Jan 2015 13:23:48 -0500
+X-ASG-Debug-ID: 1421691824-08ca0411b201510002-Td4drV
+Received: from [192.168.0.51] (75-130-56-30.static.kgpt.tn.charter.com
+	[75.130.56.30]) by barracuda.ixsystems.com with ESMTP id
+	PVEUsazmGcKbQkJS (version=TLSv1.2
+	cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NO) for
+	<grub-devel@gnu.org>; Mon, 19 Jan 2015 10:23:45 -0800 (PST)
+X-Barracuda-Envelope-From: kris@pcbsd.org
+X-Barracuda-AUTH-User: kris@pcbsd.org
+X-Barracuda-Apparent-Source-IP: 75.130.56.30
+Message-ID: <54BD4BB0.9050108@pcbsd.org>
+Date: Mon, 19 Jan 2015 13:23:44 -0500
+From: Kris Moore <kris@pcbsd.org>
+User-Agent: Mozilla/5.0 (X11; FreeBSD amd64;
+	rv:31.0) Gecko/20100101 Thunderbird/31.4.0
 MIME-Version: 1.0
-Content-Type: text/plain
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 208.118.235.54
-Cc: grub-devel@gnu.org, John Lane <grub@jelmail.com>
+To: grub-devel@gnu.org
+Subject: Patch for GELI v7 support
+Content-Type: multipart/mixed; boundary="------------000700090507040105040903"
+X-ASG-Orig-Subj: Patch for GELI v7 support
+X-Barracuda-Connect: 75-130-56-30.static.kgpt.tn.charter.com[75.130.56.30]
+X-Barracuda-Start-Time: 1421691825
+X-Barracuda-Encrypted: ECDHE-RSA-AES128-GCM-SHA256
+X-Barracuda-URL: https://10.2.0.41:443/cgi-mod/mark.cgi
+X-Virus-Scanned: by bsmtpd at ixsystems.com
+X-Barracuda-BRTS-Status: 1
+X-Barracuda-Spam-Score: 0.00
+X-Barracuda-Spam-Status: No, SCORE=0.00 using global scores of TAG_LEVEL=1000.0
+	QUARANTINE_LEVEL=1000.0 KILL_LEVEL=8.0 tests=
+X-Barracuda-Spam-Report: Code version 3.2, rules version 3.2.3.14430
+	Rule breakdown below
+	pts rule name              description
+	---- ----------------------
+	--------------------------------------------------
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
+X-Received-From: 69.198.165.135
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -46,57 +59,100 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 19 Jan 2015 06:33:26 -0000
+X-List-Received-Date: Mon, 19 Jan 2015 18:23:53 -0000
 
-On Jan 18, 2015, Andrei Borzenkov <arvidjaar@gmail.com> wrote:
+This is a multi-part message in MIME format.
+--------------000700090507040105040903
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 7bit
 
-> I suggest you cooperate with John for this; he has a set of patches to
-> support it as well. See also http://grub.johnlane.ie/.
 
-Nice, for some reason I didn't find his patchset in my web searches.  I
-ended up using his code to update the crypto modules in libreboot on my
-x60, and a slight variant of mine to update them for use along with BLAG
-200k's grub on other machines that are not yet running a Free BIOS.  If
-there's interest, I can post my updated patches here, but I'd be just as
-happy if John's patchset made it.
+GRUB's GELI support currently only supports up to v5, but FreeBSD has
+updated to v7. The following patch updates GELI in GRUB to support v7,
+along with the legacy v6 and below.
 
-> Just pass in passphrase+len. Do not expect anything about content of
-> passphrase file at all.
-
-Done.
-
-> You can always unlock encrypted filesystem manually, right?
-
-As long as grub isn't hosed ;-) In some of my attempts earlier today, it
-was.  Fortunately I'd saved a working grub on a pen drive, and so
-bringing the machine back to a working condition wasn't too hard.
-
-> Hmm ... I'm not sure whether we should fallback to asking user. The whole
-> point of using keyfile is to avoid user interaction in the first place,
-> right?
-
-Well, sort of.  My goal was to let the machine boot up with a pen drive
-or entering the key manually, so the fallback made sense.  I can get
-this effect by just trying with --keyfile first, and without it
-afterwards.
-
->> +	  else if ((grub_size_t)size >= sizeof (buf))
-
-> Can it be larger than sizeof(buf)?
-
-No, but it doesn't hurt to play safe, does it?
-
-> Is it prohibited to have new line or carriage return in passphrase file?
-
-That was one bit I was uncertain about.  Keyboard-entered ones certainly
-can't, but there's no reason I can think of to actually exclude them
-from files.  I was concerned, however, about someone writing a
-passphrase normally entered by hand to a file with a trailing newline.
-That wouldn't work.  The file should not have the trailing newline.
+By the way, I've sent in a number of these patches now. Is there a
+better place / way to submit patches?
 
 -- 
-Alexandre Oliva, freedom fighter    http://FSFLA.org/~lxoliva/
-You must be the change you wish to see in the world. -- Gandhi
-Be Free! -- http://FSFLA.org/   FSF Latin America board member
-Free Software Evangelist|Red Hat Brasil GNU Toolchain Engineer
+Kris Moore
+PC-BSD Software
+iXsystems
+
+
+--------------000700090507040105040903
+Content-Type: text/x-csrc;
+ name="patch-grub-core_disk_geli.c"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: attachment;
+ filename="patch-grub-core_disk_geli.c"
+
+--- grub-core/disk/geli.c.orig	2014-12-30 11:08:32.000000000 -0500
++++ grub-core/disk/geli.c	2015-01-13 13:42:46.758595608 -0500
+@@ -225,7 +225,7 @@
+ 
+   /* Look for GELI magic sequence.  */
+   if (grub_memcmp (header->magic, GELI_MAGIC, sizeof (GELI_MAGIC))
+-      || grub_le_to_cpu32 (header->version) > 5
++      || grub_le_to_cpu32 (header->version) > 7
+       || grub_le_to_cpu32 (header->version) < 1)
+     grub_util_error ("%s", _("wrong ELI magic or version"));
+ 
+@@ -265,7 +265,7 @@
+ 
+   /* Look for GELI magic sequence.  */
+   if (grub_memcmp (header.magic, GELI_MAGIC, sizeof (GELI_MAGIC))
+-      || grub_le_to_cpu32 (header.version) > 5
++      || grub_le_to_cpu32 (header.version) > 7
+       || grub_le_to_cpu32 (header.version) < 1)
+     {
+       grub_dprintf ("geli", "wrong magic %02x\n", header.magic[0]);
+@@ -401,6 +401,7 @@
+   grub_uint8_t geomkey[GRUB_CRYPTO_MAX_MDLEN];
+   grub_uint8_t verify_key[GRUB_CRYPTO_MAX_MDLEN];
+   grub_uint8_t zero[GRUB_CRYPTO_MAX_CIPHER_BLOCKSIZE];
++  grub_uint8_t geli_cipher_key[64];
+   char passphrase[MAX_PASSPHRASE] = "";
+   unsigned i;
+   gcry_err_code_t gcry_err;
+@@ -524,6 +528,19 @@
+ 	continue;
+       grub_printf_ (N_("Slot %d opened\n"), i);
+ 
++      if (grub_le_to_cpu32 (header.version) >= 7)
++        {
++          /* GELI >=7 uses the cipher_key */
++	  grub_memcpy (geli_cipher_key, candidate_key.cipher_key,
++		sizeof (candidate_key.cipher_key));
++        }
++      else
++        {
++          /* GELI <=6 uses the iv_key */
++	  grub_memcpy (geli_cipher_key, candidate_key.iv_key,
++		sizeof (candidate_key.iv_key));
++        }
++
+       /* Set the master key.  */
+       if (!dev->rekey)
+ 	{
+@@ -540,13 +557,13 @@
+ 	  grub_size_t real_keysize = keysize;
+ 	  if (grub_le_to_cpu16 (header.alg) == 0x16)
+ 	    real_keysize *= 2;
+-	  /* For a reason I don't know, the IV key is used in rekeying.  */
+-	  grub_memcpy (dev->rekey_key, candidate_key.iv_key,
+-		       sizeof (candidate_key.iv_key));
++
++	  grub_memcpy (dev->rekey_key, geli_cipher_key,
++		       sizeof (geli_cipher_key));
+ 	  dev->rekey_derived_size = real_keysize;
+ 	  dev->last_rekey = -1;
+ 	  COMPILE_TIME_ASSERT (sizeof (dev->rekey_key)
+-			       >= sizeof (candidate_key.iv_key));
++		       >= sizeof (geli_cipher_key));
+ 	}
+ 
+       dev->iv_prefix_len = sizeof (candidate_key.iv_key);
+
+--------------000700090507040105040903--
 
