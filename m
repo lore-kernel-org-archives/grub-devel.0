@@ -1,52 +1,51 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1YDGzS-0000iV-Q4
-	for mharc-grub-devel@gnu.org; Mon, 19 Jan 2015 13:23:54 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:38011)
+	id 1YDHYc-0008Lj-P2
+	for mharc-grub-devel@gnu.org; Mon, 19 Jan 2015 14:00:14 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:44120)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <kris@pcbsd.org>) id 1YDGzQ-0000dI-4y
-	for grub-devel@gnu.org; Mon, 19 Jan 2015 13:23:53 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1YDHYV-0008Ic-9b
+	for grub-devel@gnu.org; Mon, 19 Jan 2015 14:00:13 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <kris@pcbsd.org>) id 1YDGzM-0008Jk-4C
-	for grub-devel@gnu.org; Mon, 19 Jan 2015 13:23:52 -0500
-Received: from mail.ixsystems.com ([69.198.165.135]:53175
-	helo=barracuda.ixsystems.com) by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <kris@pcbsd.org>) id 1YDGzL-0008Jf-Rr
-	for grub-devel@gnu.org; Mon, 19 Jan 2015 13:23:48 -0500
-X-ASG-Debug-ID: 1421691824-08ca0411b201510002-Td4drV
-Received: from [192.168.0.51] (75-130-56-30.static.kgpt.tn.charter.com
-	[75.130.56.30]) by barracuda.ixsystems.com with ESMTP id
-	PVEUsazmGcKbQkJS (version=TLSv1.2
-	cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NO) for
-	<grub-devel@gnu.org>; Mon, 19 Jan 2015 10:23:45 -0800 (PST)
-X-Barracuda-Envelope-From: kris@pcbsd.org
-X-Barracuda-AUTH-User: kris@pcbsd.org
-X-Barracuda-Apparent-Source-IP: 75.130.56.30
-Message-ID: <54BD4BB0.9050108@pcbsd.org>
-Date: Mon, 19 Jan 2015 13:23:44 -0500
-From: Kris Moore <kris@pcbsd.org>
-User-Agent: Mozilla/5.0 (X11; FreeBSD amd64;
-	rv:31.0) Gecko/20100101 Thunderbird/31.4.0
+	(envelope-from <arvidjaar@gmail.com>) id 1YDHYQ-0002yH-Ag
+	for grub-devel@gnu.org; Mon, 19 Jan 2015 14:00:07 -0500
+Received: from mail-la0-x22a.google.com ([2a00:1450:4010:c03::22a]:57261)
+	by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <arvidjaar@gmail.com>) id 1YDHYQ-0002wm-2y
+	for grub-devel@gnu.org; Mon, 19 Jan 2015 14:00:02 -0500
+Received: by mail-la0-f42.google.com with SMTP id ms9so8237636lab.1
+	for <grub-devel@gnu.org>; Mon, 19 Jan 2015 11:00:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=date:from:to:cc:subject:message-id:in-reply-to:references
+	:mime-version:content-type:content-transfer-encoding;
+	bh=CZX0WmyHeUGByBYnfNy8KX2qBH/X52ph2cAME573pbw=;
+	b=aFC1QajWwpNyKwZXZLhhDmYreOc9prL41f2mVOVZz7xfJtAIsVUHMaSouBLtoRt/MS
+	N4X3UR/7yszPzjHoLYjQA55UU36/nZ76xXZa70o5xEacD4GxQ0RkQo8mnAiJvlWCt1Rh
+	OH0E10i0BX2YcicR6lnufwJkiP+dku1+793n7RTrvdD00whFhwxzcmLDlUHa/M28upj2
+	3dKlZnPx7w6/QXLj6XswlWgjv7uTa64iQw+hIWzYdpt86ghglSqkfDrs+l/rqeTTyLJs
+	dVzpDMd3AmmBuOVUeAHDfQwY+oetcgf1y3LW32kn9K52fq3ZDmZ9IS9GD/ntwMrgygHV
+	I/Sg==
+X-Received: by 10.152.29.6 with SMTP id f6mr34055931lah.32.1421694000891;
+	Mon, 19 Jan 2015 11:00:00 -0800 (PST)
+Received: from opensuse.site (ppp91-76-14-38.pppoe.mtu-net.ru. [91.76.14.38])
+	by mx.google.com with ESMTPSA id
+	o1sm3866962laj.29.2015.01.19.10.59.59
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Mon, 19 Jan 2015 10:59:59 -0800 (PST)
+Date: Mon, 19 Jan 2015 21:59:58 +0300
+From: Andrei Borzenkov <arvidjaar@gmail.com>
+To: Kris Moore <kris@pcbsd.org>
+Subject: Re: Patch for GELI v7 support
+Message-ID: <20150119215958.5689d506@opensuse.site>
+In-Reply-To: <54BD4BB0.9050108@pcbsd.org>
+References: <54BD4BB0.9050108@pcbsd.org>
+X-Mailer: Claws Mail 3.11.0 (GTK+ 2.24.25; x86_64-suse-linux-gnu)
 MIME-Version: 1.0
-To: grub-devel@gnu.org
-Subject: Patch for GELI v7 support
-Content-Type: multipart/mixed; boundary="------------000700090507040105040903"
-X-ASG-Orig-Subj: Patch for GELI v7 support
-X-Barracuda-Connect: 75-130-56-30.static.kgpt.tn.charter.com[75.130.56.30]
-X-Barracuda-Start-Time: 1421691825
-X-Barracuda-Encrypted: ECDHE-RSA-AES128-GCM-SHA256
-X-Barracuda-URL: https://10.2.0.41:443/cgi-mod/mark.cgi
-X-Virus-Scanned: by bsmtpd at ixsystems.com
-X-Barracuda-BRTS-Status: 1
-X-Barracuda-Spam-Score: 0.00
-X-Barracuda-Spam-Status: No, SCORE=0.00 using global scores of TAG_LEVEL=1000.0
-	QUARANTINE_LEVEL=1000.0 KILL_LEVEL=8.0 tests=
-X-Barracuda-Spam-Report: Code version 3.2, rules version 3.2.3.14430
-	Rule breakdown below
-	pts rule name              description
-	---- ----------------------
-	--------------------------------------------------
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
-X-Received-From: 69.198.165.135
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2a00:1450:4010:c03::22a
+Cc: grub-devel@gnu.org
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -59,100 +58,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 19 Jan 2015 18:23:53 -0000
+X-List-Received-Date: Mon, 19 Jan 2015 19:00:13 -0000
 
-This is a multi-part message in MIME format.
---------------000700090507040105040903
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 7bit
+=D0=92 Mon, 19 Jan 2015 13:23:44 -0500
+Kris Moore <kris@pcbsd.org> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
 
+>=20
+> GRUB's GELI support currently only supports up to v5, but FreeBSD has
+> updated to v7. The following patch updates GELI in GRUB to support v7,
+> along with the legacy v6 and below.
+>=20
 
-GRUB's GELI support currently only supports up to v5, but FreeBSD has
-updated to v7. The following patch updates GELI in GRUB to support v7,
-along with the legacy v6 and below.
+pushed
 
-By the way, I've sent in a number of these patches now. Is there a
-better place / way to submit patches?
+> By the way, I've sent in a number of these patches now. Is there a
+> better place / way to submit patches?
+>=20
 
--- 
-Kris Moore
-PC-BSD Software
-iXsystems
-
-
---------------000700090507040105040903
-Content-Type: text/x-csrc;
- name="patch-grub-core_disk_geli.c"
-Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment;
- filename="patch-grub-core_disk_geli.c"
-
---- grub-core/disk/geli.c.orig	2014-12-30 11:08:32.000000000 -0500
-+++ grub-core/disk/geli.c	2015-01-13 13:42:46.758595608 -0500
-@@ -225,7 +225,7 @@
- 
-   /* Look for GELI magic sequence.  */
-   if (grub_memcmp (header->magic, GELI_MAGIC, sizeof (GELI_MAGIC))
--      || grub_le_to_cpu32 (header->version) > 5
-+      || grub_le_to_cpu32 (header->version) > 7
-       || grub_le_to_cpu32 (header->version) < 1)
-     grub_util_error ("%s", _("wrong ELI magic or version"));
- 
-@@ -265,7 +265,7 @@
- 
-   /* Look for GELI magic sequence.  */
-   if (grub_memcmp (header.magic, GELI_MAGIC, sizeof (GELI_MAGIC))
--      || grub_le_to_cpu32 (header.version) > 5
-+      || grub_le_to_cpu32 (header.version) > 7
-       || grub_le_to_cpu32 (header.version) < 1)
-     {
-       grub_dprintf ("geli", "wrong magic %02x\n", header.magic[0]);
-@@ -401,6 +401,7 @@
-   grub_uint8_t geomkey[GRUB_CRYPTO_MAX_MDLEN];
-   grub_uint8_t verify_key[GRUB_CRYPTO_MAX_MDLEN];
-   grub_uint8_t zero[GRUB_CRYPTO_MAX_CIPHER_BLOCKSIZE];
-+  grub_uint8_t geli_cipher_key[64];
-   char passphrase[MAX_PASSPHRASE] = "";
-   unsigned i;
-   gcry_err_code_t gcry_err;
-@@ -524,6 +528,19 @@
- 	continue;
-       grub_printf_ (N_("Slot %d opened\n"), i);
- 
-+      if (grub_le_to_cpu32 (header.version) >= 7)
-+        {
-+          /* GELI >=7 uses the cipher_key */
-+	  grub_memcpy (geli_cipher_key, candidate_key.cipher_key,
-+		sizeof (candidate_key.cipher_key));
-+        }
-+      else
-+        {
-+          /* GELI <=6 uses the iv_key */
-+	  grub_memcpy (geli_cipher_key, candidate_key.iv_key,
-+		sizeof (candidate_key.iv_key));
-+        }
-+
-       /* Set the master key.  */
-       if (!dev->rekey)
- 	{
-@@ -540,13 +557,13 @@
- 	  grub_size_t real_keysize = keysize;
- 	  if (grub_le_to_cpu16 (header.alg) == 0x16)
- 	    real_keysize *= 2;
--	  /* For a reason I don't know, the IV key is used in rekeying.  */
--	  grub_memcpy (dev->rekey_key, candidate_key.iv_key,
--		       sizeof (candidate_key.iv_key));
-+
-+	  grub_memcpy (dev->rekey_key, geli_cipher_key,
-+		       sizeof (geli_cipher_key));
- 	  dev->rekey_derived_size = real_keysize;
- 	  dev->last_rekey = -1;
- 	  COMPILE_TIME_ASSERT (sizeof (dev->rekey_key)
--			       >= sizeof (candidate_key.iv_key));
-+		       >= sizeof (geli_cipher_key));
- 	}
- 
-       dev->iv_prefix_len = sizeof (candidate_key.iv_key);
-
---------------000700090507040105040903--
+It is the right place, but primary maintainer is mostly offline for a
+long time; I try to keep up with "obviously correct" and bug fixes, but
+we are still in pre-release and I'd like to avoid too much churn. I
+guess we need branch to collect ongoing patches.=20
 
