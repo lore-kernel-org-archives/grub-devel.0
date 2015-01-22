@@ -1,49 +1,55 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1YDvw5-00035r-4o
-	for mharc-grub-devel@gnu.org; Wed, 21 Jan 2015 09:07:09 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:54962)
+	id 1YEMwK-0002AA-CI
+	for mharc-grub-devel@gnu.org; Thu, 22 Jan 2015 13:57:12 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:60109)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <fu.wei@linaro.org>) id 1YDvvx-0002yR-2G
-	for grub-devel@gnu.org; Wed, 21 Jan 2015 09:07:06 -0500
+	(envelope-from <phcoder@gmail.com>) id 1YEMwH-00029U-Im
+	for grub-devel@gnu.org; Thu, 22 Jan 2015 13:57:10 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <fu.wei@linaro.org>) id 1YDvvq-0005fd-OR
-	for grub-devel@gnu.org; Wed, 21 Jan 2015 09:07:00 -0500
-Received: from mail-ob0-f171.google.com ([209.85.214.171]:53195)
+	(envelope-from <phcoder@gmail.com>) id 1YEMwF-0004kb-7r
+	for grub-devel@gnu.org; Thu, 22 Jan 2015 13:57:09 -0500
+Received: from mail-we0-x22e.google.com ([2a00:1450:400c:c03::22e]:33008)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <fu.wei@linaro.org>) id 1YDvvq-0005fM-Id
-	for grub-devel@gnu.org; Wed, 21 Jan 2015 09:06:54 -0500
-Received: by mail-ob0-f171.google.com with SMTP id va2so30077791obc.2
-	for <grub-devel@gnu.org>; Wed, 21 Jan 2015 06:06:52 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20130820;
-	h=x-gm-message-state:mime-version:in-reply-to:references:date
-	:message-id:subject:from:to:cc:content-type;
-	bh=RNlnxpYtu1PRdGzgsyTTHV0x6Llp2xaIeWvZWdBcfGA=;
-	b=BRqdRLzixYl2WPi1PH22eEAsnJMIrIPVXnfjRELteWRtPj2afCy7Af8DzlN/vtmcBn
-	3Emx3oj3RmpNWDc/f0b1tGemdpPsiDyDzx2o28SA7f0cMIxd2+eJRWD6AtJf2c3ibagN
-	CX0w2tNo7PGZaFeJfi0OkUz4yiP3xrXdU0Mec1EQ3/f0l3wiplzhpsibNEX29MOMDoRW
-	SbEVF8MfeEXj57Aiq85VFBaGsXWcHhFtxon+dxLp2Zn+ddPciZEE0+CCxtU4offETORE
-	d63Vw8cKnhrFHyht+MafSlQ+snI2YhZlRnY7HeYhza460TTTmXXseDlqP+1tgE7okAC6
-	nBUg==
-X-Gm-Message-State: ALoCoQnetIzU3jvbSIKdf3Psg3wxW/GoqTXQQd15ucBe2xuYx9/JxxyMPBEzI5Cc9WcmK42cYcMe
+	(envelope-from <phcoder@gmail.com>) id 1YEMwE-0004kU-Vw
+	for grub-devel@gnu.org; Thu, 22 Jan 2015 13:57:07 -0500
+Received: by mail-we0-f174.google.com with SMTP id x3so3533498wes.5
+	for <grub-devel@gnu.org>; Thu, 22 Jan 2015 10:57:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type;
+	bh=jL6P0itAN2zT2tV8eLelM57Z+Ap1wwXHoetlLQwajBE=;
+	b=Gd4IvAMbrP8Sb4bAd7FN6yd+LoPcss6ek05+SZLVQpUk4uNE6ef4OQy/42/1NDha6S
+	t8Y4zr4iVTcSqIjhyKE977EO7fZxY02dtyJpdZhyyxMGzfqWyyjKzP2YSMt8DvnF9Rcb
+	c0G3LgiOOZlhi/Fv0TJgkrp0lx9bChraNFkfqCjSQkTLwEEtael6UVhHTTZZGfB8+ytA
+	uhKa01Zo6nny/P98Jhb5f3hXILWTsVvBhxH8xBR9RvSTVqsjpVYVxw2RX24LnERMEh5J
+	W1hY6PYSo3KQ0EDDGaFpZDqcKmekybu6eq1E4YK5bUfkkgHIIeMggRDEm3PDBs1yRDZM
+	cyPg==
+X-Received: by 10.180.103.201 with SMTP id fy9mr37410663wib.31.1421953025596; 
+	Thu, 22 Jan 2015 10:57:05 -0800 (PST)
+Received: from ?IPv6:2620:0:105f:fd00:c6e9:2fff:fe57:96ed?
+	([2620:0:105f:fd00:c6e9:2fff:fe57:96ed])
+	by mx.google.com with ESMTPSA id ud4sm4180926wib.0.2015.01.22.10.57.04
+	for <grub-devel@gnu.org>
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Thu, 22 Jan 2015 10:57:04 -0800 (PST)
+Message-ID: <54C147F4.9030506@gmail.com>
+Date: Thu, 22 Jan 2015 19:56:52 +0100
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:31.0) Gecko/20100101 Icedove/31.3.0
 MIME-Version: 1.0
-X-Received: by 10.60.133.4 with SMTP id oy4mr25119720oeb.28.1421849212549;
-	Wed, 21 Jan 2015 06:06:52 -0800 (PST)
-Received: by 10.202.106.20 with HTTP; Wed, 21 Jan 2015 06:06:52 -0800 (PST)
-In-Reply-To: <1420735118.19787.111.camel@citrix.com>
-References: <54931519.50905@linaro.org> <1420735118.19787.111.camel@citrix.com>
-Date: Wed, 21 Jan 2015 22:06:52 +0800
-Message-ID: <CADyBb7v9kyHJEGo_FMYdcaVG2i0-y-HbdHeQi+-XcSOpTZGSYQ@mail.gmail.com>
-Subject: Re: [PATCH 0/5]arm64: Add multiboot support (via fdt) for Xen boot
-From: Fu Wei <fu.wei@linaro.org>
-To: Ian Campbell <Ian.Campbell@citrix.com>
-Content-Type: multipart/alternative; boundary=047d7b471fe23d1201050d2a11b7
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-	[fuzzy]
-X-Received-From: 209.85.214.171
-Cc: Roy Franz <roy.franz@linaro.org>, grub-devel@gnu.org,
-	linaro-uefi <linaro-uefi@lists.linaro.org>,
-	Leif Lindholm <leif.lindholm@linaro.org>, Jon Masters <jcm@redhat.com>
+To: grub-devel@gnu.org
+Subject: Re: [PATCH] On linux require the libc to have large file support
+References: <20150117135706.GA23804@euler>	<20150118205320.14a5945f@opensuse.site>	<20150118181107.GA6322@euler>
+	<20150118181807.GA16297@euler>
+In-Reply-To: <20150118181807.GA16297@euler>
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="lSFdNCeAKFjqBf8un3rv1gaJrLv8qesgI"
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2a00:1450:400c:c03::22e
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -56,165 +62,107 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 21 Jan 2015 14:07:07 -0000
+X-List-Received-Date: Thu, 22 Jan 2015 18:57:11 -0000
 
---047d7b471fe23d1201050d2a11b7
-Content-Type: text/plain; charset=UTF-8
-
-Hi everybody,
-
-any suggestion for my patchset?
-if these patches look fine, can they be merged?
-
-Any feedback is welcome! :-)
-Great thanks !
-
-On 9 January 2015 at 00:38, Ian Campbell <Ian.Campbell@citrix.com> wrote:
-
-> On Fri, 2014-12-19 at 01:55 +0800, Fu Wei wrote:
-> > Signed-off-by: Fu Wei <fu.wei@linaro.org>
-> > Reviewed-by: Leif Lindholm <leif.lindholm@linaro.org>
->
-> I've tested the code at
-> git://
-> git.linaro.org/people/fu.wei/grub.git#multiboot_xen_support_upstream_v4.0
-> which I believe is the same as this posting on an AMD Seattle system
-> with a 40_custom containing:
->
->         menuentry 'Baremetal' {
->                 insmod gzio
->                 insmod part_msdos
->                 insmod ext2
->                 set root='hd0,msdos2'
->                 search --no-floppy --fs-uuid --set=root
-> d4178d5c-96a8-46ee-a304-0d87baa545cd
->                 linux /boot/vmlinuz console=ttyAMA0,115200n8
-> earlycon=pl011,0xe1010000 root=/dev/sda2 rootwait
->         }
->         menuentry 'Xen' {
->                 insmod gzio
->                 insmod part_msdos
->                 insmod ext2
->                 set root='hd0,msdos2'
->                 search --no-floppy --fs-uuid --set=root
-> d4178d5c-96a8-46ee-a304-0d87baa545cd
->                 multiboot /boot/xen no-bootscrub console=dtuart
-> conswitch=x dtuart=/smb/serial@e1010000 noreboot sync_console
-> dom0_mem=256M dom0_max_vcpus=1
->                 module /boot/vmlinuz-xen console=hvc0
-> earlycon=pl011,0xe1010000 root=/dev/sda2 rootwait
->         }
->
-> (my system is too confused for 10_linux or 20_linux_xen right now, but I
-> believe this is representative of what they would emit)
->
-> The result was that I could boot both Baremetal and Xen via grub. So:
->
-> Tested-by: Ian Campbell <ian.campbell@citrix.com>
->
-> I've not looked at the code (although I did review several older
-> iterations), would it be useful to the grub maintainers for me to do so?
->
-> Ian.
->
->
-
-
--- 
-Best regards,
-
-Fu Wei
-Software Engineer
-Red Hat Software (Beijing) Co.,Ltd.Shanghai Branch
-Ph: +86 21 61221326(direct)
-Ph: +86 186 2020 4684 (mobile)
-Room 1512, Regus One Corporate Avenue,Level 15,
-One Corporate Avenue,222 Hubin Road,Huangpu District,
-Shanghai,China 200021
-
---047d7b471fe23d1201050d2a11b7
-Content-Type: text/html; charset=UTF-8
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+--lSFdNCeAKFjqBf8un3rv1gaJrLv8qesgI
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-<div dir=3D"ltr">Hi=C2=A0everybody,<div><br></div><div>any suggestion for m=
-y patchset?</div><div>if these patches look fine, can they be merged?</div>=
-<div><br></div><div>Any feedback is welcome! :-)</div><div>Great thanks !<b=
-r><div class=3D"gmail_extra"><br><div class=3D"gmail_quote">On 9 January 20=
-15 at 00:38, Ian Campbell <span dir=3D"ltr">&lt;<a href=3D"mailto:Ian.Campb=
-ell@citrix.com" target=3D"_blank">Ian.Campbell@citrix.com</a>&gt;</span> wr=
-ote:<br><blockquote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex=
-;border-left-width:1px;border-left-color:rgb(204,204,204);border-left-style=
-:solid;padding-left:1ex"><span class=3D"">On Fri, 2014-12-19 at 01:55 +0800=
-, Fu Wei wrote:<br>
-&gt; Signed-off-by: Fu Wei &lt;<a href=3D"mailto:fu.wei@linaro.org">fu.wei@=
-linaro.org</a>&gt;<br>
-&gt; Reviewed-by: Leif Lindholm &lt;<a href=3D"mailto:leif.lindholm@linaro.=
-org">leif.lindholm@linaro.org</a>&gt;<br>
-<br>
-</span>I&#39;ve tested the code at<br>
-git://<a href=3D"http://git.linaro.org/people/fu.wei/grub.git#multiboot_xen=
-_support_upstream_v4.0" target=3D"_blank">git.linaro.org/people/fu.wei/grub=
-.git#multiboot_xen_support_upstream_v4.0</a><br>
-which I believe is the same as this posting on an AMD Seattle system<br>
-with a 40_custom containing:<br>
-<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 menuentry &#39;Baremetal&#39; {<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 insmod gzio<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 insmod part_msdos<b=
-r>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 insmod ext2<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 set root=3D&#39;hd0=
-,msdos2&#39;<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 search --no-floppy =
---fs-uuid --set=3Droot d4178d5c-96a8-46ee-a304-0d87baa545cd<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 linux /boot/vmlinuz=
- console=3DttyAMA0,115200n8 earlycon=3Dpl011,0xe1010000 root=3D/dev/sda2 ro=
-otwait<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 }<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 menuentry &#39;Xen&#39; {<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 insmod gzio<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 insmod part_msdos<b=
-r>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 insmod ext2<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 set root=3D&#39;hd0=
-,msdos2&#39;<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 search --no-floppy =
---fs-uuid --set=3Droot d4178d5c-96a8-46ee-a304-0d87baa545cd<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 multiboot /boot/xen=
- no-bootscrub console=3Ddtuart conswitch=3Dx dtuart=3D/smb/serial@e1010000 =
-noreboot sync_console dom0_mem=3D256M dom0_max_vcpus=3D1<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 module /boot/vmlinu=
-z-xen console=3Dhvc0 earlycon=3Dpl011,0xe1010000 root=3D/dev/sda2 rootwait<=
-br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 }<br>
-<br>
-(my system is too confused for 10_linux or 20_linux_xen right now, but I<br=
->
-believe this is representative of what they would emit)<br>
-<br>
-The result was that I could boot both Baremetal and Xen via grub. So:<br>
-<br>
-Tested-by: Ian Campbell &lt;<a href=3D"mailto:ian.campbell@citrix.com">ian.=
-campbell@citrix.com</a>&gt;<br>
-<br>
-I&#39;ve not looked at the code (although I did review several older<br>
-iterations), would it be useful to the grub maintainers for me to do so?<br=
->
-<span class=3D""><font color=3D"#888888"><br>
-Ian.<br>
-<br>
-</font></span></blockquote></div><br><br clear=3D"all"><div><br></div>-- <b=
-r><div class=3D"gmail_signature"><div dir=3D"ltr">Best regards,
-<br>
-<br>Fu Wei
-<br>Software Engineer
-<br>Red Hat Software (Beijing) Co.,Ltd.Shanghai Branch
-<br>Ph: +86 21 61221326(direct)
-<br>Ph: +86 186 2020 4684 (mobile)
-<br>Room 1512, Regus One Corporate Avenue,Level 15,
-<br>One Corporate Avenue,222 Hubin Road,Huangpu District,
-<br>Shanghai,China 200021=C2=A0<br></div></div>
-</div></div></div>
+On 18.01.2015 19:18, Felix Janda wrote:
+> Felix Janda wrote:
+>> Andrei Borzenkov wrote:
+>>> =D0=92 Sat, 17 Jan 2015 14:57:07 +0100
+>>> Felix Janda <felix.janda@posteo.de> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
+>>>
+>>>> With this, support code in grub-core/osdep/unix/hostdisk.c
+>>>> for old glibc releases could be removed.
+>>>> ---
+>>>> This patch tries to address the issues raised in
+>>>>
+>>>> http://lists.gnu.org/archive/html/grub-devel/2014-12/msg00030.html
+>>>> ---
+>>>>  INSTALL                         |  1 +
+>>>>  configure.ac                    |  5 +++++
+>>>>  grub-core/osdep/unix/hostdisk.c | 25 -------------------------
+>>>>  3 files changed, 6 insertions(+), 25 deletions(-)
+>>>>
+>>>> diff --git a/INSTALL b/INSTALL
+>>>> index b67cd7f..ac7c2aa 100644
+>>>> --- a/INSTALL
+>>>> +++ b/INSTALL
+>>>> @@ -39,6 +39,7 @@ configuring the GRUB.
+>>>>  On GNU/Linux, you also need:
+>>>> =20
+>>>>  * libdevmapper 1.02.34 or later (recommended)
+>>>> +* a libc with large file support (e.g. glibc 2.1 or later)
+>>>> =20
+>>>>  For optional grub-emu features, you need:
+>>>> =20
+>>>> diff --git a/configure.ac b/configure.ac
+>>>> index 31d2b0b..bdaebb8 100644
+>>>> --- a/configure.ac
+>>>> +++ b/configure.ac
+>>>> @@ -346,6 +346,11 @@ AC_GNU_SOURCE
+>>>>  AM_GNU_GETTEXT([external])
+>>>>  AC_SYS_LARGEFILE
+>>>> =20
+>>>> +if test x"$host_kernel" =3D xlinux ; then
+>>>
+>>> I wonder if we should do it unconditionally. Large files support is
+>>> really presumed by current code.
+>>>
+>>> Not for now, but something to keep in mind for next version.
+>>
+>> Yes, the test is not ideal. But enabling it for everything would
+>> break cygwin. (There sizeof(off_t)=3D4 and the windows hostdisk.c is
+>> used.)
+>=20
+I've put all windows flavours and AROS on whitelist. Everything else
+requires long-filesystem libc. Thank you for the patch.
+Actually there may be a way to make mingw have long off_t, perhaps some
+define. If so, it would be better to add it and keep only AROS on whiteli=
+st.
+> Sorry, that should be mingw. I've taken this from
+>=20
+> http://stackoverflow.com/questions/18908557/how-to-enable-largefile-sup=
+port-on-windows-using-mingw-autotools
+>=20
+>>
+>> It was not obvious for me how to detect all architectures that
+>> build grub-core/osdep/unix/hostdisk.c. It would also be possible
+>> to put something like
+>>
+>> int get_a_libc_with_lfs_support[sizeof(off_t)-8];
+>>
+>> into grub-core/osdep/unix/hostdisk.c making at least the build fail
+>> for the right architectures.
+>>
+>>>> +  AC_CHECK_SIZEOF(off_t)
+>>>> +  test x"$ac_cv_sizeof_off_t" =3D x8 || AC_MSG_ERROR([Large file su=
+pport is required])
+>>>> +fi
+>>>> +
+>>>>  # Identify characteristics of the host architecture.
+>>>>  unset ac_cv_c_bigendian
+>>>> =20
+>>>> [..]
+>=20
 
---047d7b471fe23d1201050d2a11b7--
+
+
+--lSFdNCeAKFjqBf8un3rv1gaJrLv8qesgI
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1
+
+iF4EAREKAAYFAlTBSAAACgkQmBXlbbo5nOsTAAEAkPtvSzlr88gVC6ddgXd241gn
+HOCeMl4K4l20xyAW2oAA/2OoeqBqhWbkKOJR5kMqnV/XUG8VO8jSzDR/ScwSIR0Q
+=6k2S
+-----END PGP SIGNATURE-----
+
+--lSFdNCeAKFjqBf8un3rv1gaJrLv8qesgI--
 
