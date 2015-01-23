@@ -1,56 +1,36 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1YEfPu-0001c8-ST
-	for mharc-grub-devel@gnu.org; Fri, 23 Jan 2015 09:40:58 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:39038)
+	id 1YEgy7-0001uN-3F
+	for mharc-grub-devel@gnu.org; Fri, 23 Jan 2015 11:20:23 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:39666)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <kris@pcbsd.org>) id 1YEfPs-0001bb-9t
-	for grub-devel@gnu.org; Fri, 23 Jan 2015 09:40:57 -0500
+	(envelope-from <scdbackup@gmx.net>) id 1YEgy3-0001oY-0F
+	for grub-devel@gnu.org; Fri, 23 Jan 2015 11:20:20 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <kris@pcbsd.org>) id 1YEfPo-0001iS-40
-	for grub-devel@gnu.org; Fri, 23 Jan 2015 09:40:56 -0500
-Received: from mail.ixsystems.com ([69.198.165.135]:63181
-	helo=barracuda.ixsystems.com) by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <kris@pcbsd.org>) id 1YEfPn-0001iM-Tt
-	for grub-devel@gnu.org; Fri, 23 Jan 2015 09:40:52 -0500
-X-ASG-Debug-ID: 1422024049-08ca04119100030002-Td4drV
-Received: from [192.168.0.51] (75-130-56-30.static.kgpt.tn.charter.com
-	[75.130.56.30]) by barracuda.ixsystems.com with ESMTP id
-	ERKNfcH82kbiOcVE (version=TLSv1.2
-	cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NO) for
-	<grub-devel@gnu.org>; Fri, 23 Jan 2015 06:40:50 -0800 (PST)
-X-Barracuda-Envelope-From: kris@pcbsd.org
-X-Barracuda-AUTH-User: kris@pcbsd.org
-X-Barracuda-Apparent-Source-IP: 75.130.56.30
-Message-ID: <54C25D70.3040103@pcbsd.org>
-Date: Fri, 23 Jan 2015 09:40:48 -0500
-From: Kris Moore <kris@pcbsd.org>
-User-Agent: Mozilla/5.0 (X11; FreeBSD amd64;
-	rv:31.0) Gecko/20100101 Thunderbird/31.4.0
-MIME-Version: 1.0
+	(envelope-from <scdbackup@gmx.net>) id 1YEgxy-0004Ta-0M
+	for grub-devel@gnu.org; Fri, 23 Jan 2015 11:20:18 -0500
+Received: from mout.gmx.net ([212.227.15.19]:64011)
+	by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <scdbackup@gmx.net>) id 1YEgxx-0004TD-O0
+	for grub-devel@gnu.org; Fri, 23 Jan 2015 11:20:13 -0500
+Received: from scdbackup.webframe.org ([91.63.102.157]) by mail.gmx.com
+	(mrgmx003) with ESMTPSA (Nemesis) id 0Md3li-1XwTcs3Ag6-00IEHq for
+	<grub-devel@gnu.org>; Fri, 23 Jan 2015 17:20:12 +0100
+Date: Fri, 23 Jan 2015 17:18:21 +0100
+From: "Thomas Schmitt" <scdbackup@gmx.net>
 To: grub-devel@gnu.org
 Subject: Re: Does grub-mkrescue support UEFI hybrid USB/DVD images?
-References: <54C21824.6060407@gmail.com>
-	<234545436349031000250@scdbackup.webframe.org>
-X-ASG-Orig-Subj: Re: Does grub-mkrescue support UEFI hybrid USB/DVD images?
-In-Reply-To: <234545436349031000250@scdbackup.webframe.org>
-Content-Type: text/plain; charset=windows-1252
+Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
-X-Barracuda-Connect: 75-130-56-30.static.kgpt.tn.charter.com[75.130.56.30]
-X-Barracuda-Start-Time: 1422024049
-X-Barracuda-Encrypted: ECDHE-RSA-AES128-GCM-SHA256
-X-Barracuda-URL: https://10.2.0.41:443/cgi-mod/mark.cgi
-X-Virus-Scanned: by bsmtpd at ixsystems.com
-X-Barracuda-BRTS-Status: 1
-X-Barracuda-Spam-Score: 0.00
-X-Barracuda-Spam-Status: No, SCORE=0.00 using global scores of TAG_LEVEL=1000.0
-	QUARANTINE_LEVEL=1000.0 KILL_LEVEL=8.0 tests=
-X-Barracuda-Spam-Report: Code version 3.2, rules version 3.2.3.14561
-	Rule breakdown below
-	pts rule name              description
-	---- ----------------------
-	--------------------------------------------------
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
-X-Received-From: 69.198.165.135
+References: <54C25D70.3040103@pcbsd.org>
+In-Reply-To: <54C25D70.3040103@pcbsd.org>
+Message-Id: <3077543645553757186@scdbackup.webframe.org>
+X-Provags-ID: V03:K0:yqaghW1xP/IAtH8HB/QDbqEVeEnnw/dfaLt78ZslBy/pKmQOY+C
+	RQPKH14j3UfxJc3ZV+3fgVr17uxA68axkJSmYQ8efT+MJaOQXFHqzzMhd8kK4MDBJbFdGFl
+	r/AcCe3r7RzENhgEqRp7dLspJ2nxf/n7TeRJapBAAYreURnUYDqVc87tqjKd0e8Ns0b+RvK
+	VOmF9RFsW/yS5kTT9mu0w==
+X-UI-Out-Filterresults: notjunk:1;
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic]
+X-Received-From: 212.227.15.19
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -63,59 +43,182 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 23 Jan 2015 14:40:57 -0000
+X-List-Received-Date: Fri, 23 Jan 2015 16:20:20 -0000
 
-On 01/23/2015 05:14, Thomas Schmitt wrote:
-> Hi,
->
-> Vladimir wrote:
->> I think his EFI uses eltorito even from the stick. In that case we end
->> up in exactly the same scenario as CD-ROM.
-> This contradicts all my beliefs about El Torito
-> (and several wikis where i published them).
->
-> I would like to see this theory verified:
->
-> The first experiment would be to remove MBR and GPT.
-> If the theory is right, then it should still boot.
-> Next one should remove the El Torito catalog entry
-> for the EFI boot image and check whether it does not
-> boot any more.
-> Finally it would be interesting to see whether it
-> boots if the EFI boot image is only represented by
-> MBR+GPT but not by El Torito.
->
-> -----------------------------------------------------
-> To Kris Moore:
->
-> If Vladimir's patch does fix the problem, then i would
-> be willing to patch such an improved ISO to the
-> experimental forms mentioned above. Just give me a
-> download URL. I will then determine the necessary dd
-> commands for you to execute. (Small ISO preferred.)
->
->
-> Have a nice day :)
->
-> Thomas
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
+Hi,
 
-Vladimir's patch did fix the issue here, thanks!
+i inspect the image by
 
-Thomas,
+  xorriso-1.3.8 -indev test-efigrub.iso \
+                -report_el_torito plain \
+                -report_system_area plain
 
-Here's a very small ISO, no kernel or anything, around 40MB.
+and get
 
-www.pcbsd.org/~kris/test-efigrub.iso
+  Boot record  : El Torito , MBR protective-msdos-label cyl-align-off GPT APM
+  ...
+  Volume id    : 'PCBSD_INSTALL'
+  El Torito catalog  : 1763  1
+  El Torito cat path : /boot.catalog
+  El Torito images   :   N  Pltf  B   Emul  Ld_seg  Hdpt  Ldsiz         LBA
+  El Torito boot img :   1  UEFI  y   none  0x0000  0x00   5760         140
+  El Torito img path :   1  /efi.img
+  System area options: 0x00000201
+  System area summary: MBR protective-msdos-label cyl-align-off GPT APM
+  ISO image size/512 : 81552
+  Partition offset   : 0
+  MBR heads per cyl  : 64
+  MBR secs per head  : 32
+  MBR partition table:   N Status  Type        Start       Blocks
+  MBR partition      :   1   0x00  0xee            1        81551
+  GPT                :   N  Info
+  GPT disk GUID      :      70e9427b66c1b744b42113c17b268b07
+  GPT entry array    :      20  176  separated
+  GPT lba range      :      64  81506  81551
+  GPT partition name :   1  4700610070003000
+  GPT partname local :   1  Gap0
+  GPT partition GUID :   1  70e9427b66c1b744b42213c17b268b07
+  GPT type GUID      :   1  a2a0d0ebe5b9334487c068b6b72699c7
+  GPT partition flags:   1  0x1000000000000001
+  GPT start and size :   1  64  496
+  GPT partition name :   2  450046004900200062006f006f007400200070006100720074006900740069006f006e00
+  GPT partname local :   2  EFI boot partition
+  GPT partition GUID :   2  70e9427b66c1b744b42313c17b268b07
+  GPT type GUID      :   2  28732ac11ff8d211ba4b00a0c93ec93b
+  GPT partition flags:   2  0x1000000000000001
+  GPT start and size :   2  560  5760
+  GPT partition path :   2  /efi.img
+  GPT partition name :   3  4700610070003100
+  GPT partname local :   3  Gap1
+  GPT partition GUID :   3  70e9427b66c1b744b42013c17b268b07
+  GPT type GUID      :   3  a2a0d0ebe5b9334487c068b6b72699c7
+  GPT partition flags:   3  0x1000000000000001
+  GPT start and size :   3  6320  75184
+  APM                :   N  Info
+  APM block size     :      2048
+  APM gap fillers    :      2
+  APM partition name :   1  Gap0
+  APM partition type :   1  ISO9660_data
+  APM start and size :   1  16  1564
+  APM partition name :   2  HFSPLUS_Hybrid
+  APM partition type :   2  Apple_HFS
+  APM start and size :   2  1580  18646
+  APM partition name :   3  Gap1
+  APM partition type :   3  ISO9660_data
+  APM start and size :   3  20226  162
 
--- 
-Kris Moore
-PC-BSD Software
-iXsystems
+So we have no entry points for BIOS but only for EFI.
+Those, nevertheless, are plenty. :))
+
+--------------------------------------------------------------------
+Experiment 1: Remove MBR, GPT, APM, and backup GPT.
+(by zeroizing the whole ISO System Area and the last 512-block)
+
+  cp test-efigrub.iso test.iso
+  dd if=/dev/zero conv=notrunc bs=512 count=64 of=test.iso
+  dd if=/dev/zero conv=notrunc bs=512 seek=81551 count=1 of=test.iso
+
+Inspection shows:
+
+  El Torito catalog  : 1763  1
+  El Torito cat path : /boot.catalog
+  El Torito images   :   N  Pltf  B   Emul  Ld_seg  Hdpt  Ldsiz         LBA
+  El Torito boot img :   1  UEFI  y   none  0x0000  0x00   5760         140
+  El Torito img path :   1  /efi.img
+  xorriso : NOTE : No System Area was loaded
+
+So if this boots, the firmware either really used El Torito,
+or it recognizes /efi.img as boot image by some naming rule.
+
+--------------------------------------------------------------------
+Experiment 2: Remove El Torito too.
+(by moving the Volume Descriptor Set Terminator to the position of
+ the Boot Record)
+
+  # using test.iso as emerged from experiment 1
+  dd if=test-efigrub.iso bs=2048 count=1 skip=18 | \
+    dd conv=notrunc bs=2048 count=1 seek=17 of=test.iso
+
+Inspection shows:
+
+  Volume id    : 'PCBSD_INSTALL'
+  xorriso : NOTE : No El Torito information was loaded
+  xorriso : NOTE : No System Area was loaded
+
+If this still boots, then EFI finds /efi.img by miracle.
+
+--------------------------------------------------------------------
+Experiment 3: Remove El Torito but keep MBR, GPT, APM.
+(by moving the Volume Descriptor Set Terminator to the position of
+ the Boot Record)
+
+  cp test-efigrub.iso test.iso
+  dd if=test-efigrub.iso bs=2048 count=1 skip=18 | \
+    dd conv=notrunc bs=2048 count=1 seek=17 of=test.iso
+
+Inspection:
+
+  Boot record  : (system area only) , MBR protective-msdos-label cyl-align-off GPT APM
+  ...
+  Volume id    : 'PCBSD_INSTALL'
+  xorriso : NOTE : No El Torito information was loaded
+  System area options: 0x00000201
+  System area summary: MBR protective-msdos-label cyl-align-off GPT APM
+  ISO image size/512 : 81552
+  Partition offset   : 0
+  MBR heads per cyl  : 64
+  MBR secs per head  : 32
+  MBR partition table:   N Status  Type        Start       Blocks
+  MBR partition      :   1   0x00  0xee            1        81551
+  GPT                :   N  Info
+  GPT disk GUID      :      70e9427b66c1b744b42113c17b268b07
+  GPT entry array    :      20  176  separated
+  GPT lba range      :      64  81506  81551
+  GPT partition name :   1  4700610070003000
+  GPT partname local :   1  Gap0
+  GPT partition GUID :   1  70e9427b66c1b744b42213c17b268b07
+  GPT type GUID      :   1  a2a0d0ebe5b9334487c068b6b72699c7
+  GPT partition flags:   1  0x1000000000000001
+  GPT start and size :   1  64  496
+  GPT partition name :   2  450046004900200062006f006f007400200070006100720074006900740069006f006e00
+  GPT partname local :   2  EFI boot partition
+  GPT partition GUID :   2  70e9427b66c1b744b42313c17b268b07
+  GPT type GUID      :   2  28732ac11ff8d211ba4b00a0c93ec93b
+  GPT partition flags:   2  0x1000000000000001
+  GPT start and size :   2  560  5760
+  GPT partition path :   2  /efi.img
+  GPT partition name :   3  4700610070003100
+  GPT partname local :   3  Gap1
+  GPT partition GUID :   3  70e9427b66c1b744b42013c17b268b07
+  GPT type GUID      :   3  a2a0d0ebe5b9334487c068b6b72699c7
+  GPT partition flags:   3  0x1000000000000001
+  GPT start and size :   3  6320  75184
+  APM                :   N  Info
+  APM block size     :      2048
+  APM gap fillers    :      2
+  APM partition name :   1  Gap0
+  APM partition type :   1  ISO9660_data
+  APM start and size :   1  16  1564
+  APM partition name :   2  HFSPLUS_Hybrid
+  APM partition type :   2  Apple_HFS
+  APM start and size :   2  1580  18646
+  APM partition name :   3  Gap1
+  APM partition type :   3  ISO9660_data
+  APM start and size :   3  20226  162
+  
+So if this does not boot, then El Torito is indeed needed
+even on USB stick.
+
+--------------------------------------------------------------------
+
+One could also remove APM and/or GPT to lure EFI into GPT or MBR.
+All in all 16 combinations of El Torito, MBR, GPT, and APM are
+possible. We'd need to zeroize the System Area more selectively
+to zapp particular table types.
+
+
+Have a nice day :)
+
+Thomas
 
 
