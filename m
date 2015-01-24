@@ -1,58 +1,52 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1YEjW0-00030T-QW
-	for mharc-grub-devel@gnu.org; Fri, 23 Jan 2015 14:03:32 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:48502)
+	id 1YEoL5-00023B-Gg
+	for mharc-grub-devel@gnu.org; Fri, 23 Jan 2015 19:12:35 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:57571)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1YEjVz-0002zJ-0Z
-	for grub-devel@gnu.org; Fri, 23 Jan 2015 14:03:31 -0500
+	(envelope-from <adrian15sgd@gmail.com>) id 1YEoL2-00021k-6i
+	for grub-devel@gnu.org; Fri, 23 Jan 2015 19:12:33 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1YEjVv-0005ox-BD
-	for grub-devel@gnu.org; Fri, 23 Jan 2015 14:03:30 -0500
-Received: from mail-la0-x236.google.com ([2a00:1450:4010:c03::236]:42011)
+	(envelope-from <adrian15sgd@gmail.com>) id 1YEoKy-0003Db-UD
+	for grub-devel@gnu.org; Fri, 23 Jan 2015 19:12:32 -0500
+Received: from mail-wg0-x231.google.com ([2a00:1450:400c:c00::231]:58565)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1YEjVv-0005om-39
-	for grub-devel@gnu.org; Fri, 23 Jan 2015 14:03:27 -0500
-Received: by mail-la0-f54.google.com with SMTP id hv19so8902089lab.13
-	for <grub-devel@gnu.org>; Fri, 23 Jan 2015 11:03:26 -0800 (PST)
+	(envelope-from <adrian15sgd@gmail.com>) id 1YEoKy-0003DV-N7
+	for grub-devel@gnu.org; Fri, 23 Jan 2015 19:12:28 -0500
+Received: by mail-wg0-f49.google.com with SMTP id k14so294983wgh.8
+	for <grub-devel@gnu.org>; Fri, 23 Jan 2015 16:12:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=date:from:to:cc:subject:message-id:in-reply-to:references
-	:mime-version:content-type;
-	bh=Bu9RG9i5rN25tHKlA71pEkLYjDgYlSjLNNY0ZRbZ6Io=;
-	b=XNi/PDo80XlJydt6khwccEbL87HE4OgBMr4/GEGAEGqUscFz8cXfDDPLdC9VLg9paL
-	teacYzYCqkVxk1U+fsQgd/I62Wf8fkXqOysD0gxoHYr73fXFF/IMt6dFWDEE0YZ5RCNv
-	5q+QgwIO1VEqKKc+1j2e3a1w+MJP9EjYGY/emNEgE+uRzV/7RyLYdDI+BK4aTJuK/1Vg
-	Yy5JEEmQvLQYpkBK4NgTpmiNPAplVD9EfIMs5hna+ykxqYnbglZgtrYl9ENWLowL3IOT
-	ut4jzy8GRqYA8r4GN5lTh+nN4nLkHf4YwQQ2EY+ydc41m1z06KOWSJ44Ryt5j0l3atnS
-	Xv8Q==
-X-Received: by 10.112.131.1 with SMTP id oi1mr8929645lbb.2.1422039806088;
-	Fri, 23 Jan 2015 11:03:26 -0800 (PST)
-Received: from opensuse.site (ppp91-76-14-38.pppoe.mtu-net.ru. [91.76.14.38])
-	by mx.google.com with ESMTPSA id
-	vl1sm658459lbb.21.2015.01.23.11.03.24
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type:content-transfer-encoding;
+	bh=6OZ7cc9exCf9VVBc/YunioDVSt/ik5M0bV3s1hYX5sY=;
+	b=pWPF/V9rAB9Ndf6p1i4/69+tiOqSZ2s4fHZ5DHwVT68yhxVBI4Pc7t9yZJXRm96jYm
+	D4ZQ2BQ4XrfVe9gitghGZ/yOG0m5Z8/bqBBfkWk2lVQ52TaIpPICpavFL01jozo0+omg
+	QuN0r/8qu06S6Wigb8gG+hrFt4F5gVBGD9zc3A++VzJOmP1zozrixD6F+NJAoqKA+opq
+	Q+m3gi/3y2ZfKuhBkU0kR/+wu5/PvRbhP0i/ZRQJrRO3+XNFaZo04Y2O/l744gQZ+wiT
+	UWJ2LIKDbpYVYa0Eb6nH2kZeXBSv6Nwl16uTsK2LwS5x88T6XzCBWbg8c8+IRuawjO6F
+	i37g==
+X-Received: by 10.180.78.73 with SMTP id z9mr1289939wiw.52.1422058347318;
+	Fri, 23 Jan 2015 16:12:27 -0800 (PST)
+Received: from [192.168.10.45] (204.Red-88-16-101.dynamicIP.rima-tde.net.
+	[88.16.101.204])
+	by mx.google.com with ESMTPSA id bj3sm3789167wib.3.2015.01.23.16.12.25
+	for <grub-devel@gnu.org>
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Fri, 23 Jan 2015 11:03:24 -0800 (PST)
-Date: Fri, 23 Jan 2015 22:03:23 +0300
-From: Andrei Borzenkov <arvidjaar@gmail.com>
-To: Vladimir =?UTF-8?B?J8+GLWNvZGVyL3BoY29kZXIn?= Serbinenko
-	<phcoder@gmail.com>
-Subject: Re: Does grub-mkrescue support UEFI hybrid USB/DVD images?
-Message-ID: <20150123220323.3fc642f0@opensuse.site>
-In-Reply-To: <20150123213827.6f4279cc@opensuse.site>
-References: <54C16AD2.7090808@pcbsd.org> <54C17680.9080804@gmail.com>
-	<CAA91j0Ue=vv8nRa_2uYTu5RrLGr6zKX4O1-qMv-4qk5szV71WQ@mail.gmail.com>
-	<54C21824.6060407@gmail.com>
-	<20150123205839.1af3ce51@opensuse.site>
-	<54C292F3.2020102@gmail.com>
-	<20150123213827.6f4279cc@opensuse.site>
-X-Mailer: Claws Mail 3.11.0 (GTK+ 2.24.25; x86_64-suse-linux-gnu)
+	Fri, 23 Jan 2015 16:12:26 -0800 (PST)
+Message-ID: <54C2E368.4040506@gmail.com>
+Date: Sat, 24 Jan 2015 01:12:24 +0100
+From: adrian15 <adrian15sgd@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:31.0) Gecko/20100101 Icedove/31.2.0
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha1;
-	boundary="Sig_/wVVyL.9blomuNsLNs2ZFrBm";
-	protocol="application/pgp-signature"
+To: grub-devel@gnu.org
+Subject: Re: Does grub-mkrescue support UEFI hybrid USB/DVD images?
+References: <54C16AD2.7090808@pcbsd.org>
+In-Reply-To: <54C16AD2.7090808@pcbsd.org>
+Content-Type: text/plain; charset=windows-1252; format=flowed
+Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4010:c03::236
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
+X-Received-From: 2a00:1450:400c:c00::231
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -65,86 +59,92 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 23 Jan 2015 19:03:32 -0000
+X-List-Received-Date: Sat, 24 Jan 2015 00:12:33 -0000
 
---Sig_/wVVyL.9blomuNsLNs2ZFrBm
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+El 22/01/15 a las 22:25, Kris Moore escribió:
+>
+> Hey all,
+>
+> We are trying to create hybrid USB/DVD images, and they work just fine
+> on BIOS. However it doesn't seem to work when creating UEFI.
+>
+> We are using the following:
+>
+> # grub-mkrescue -d "/usr/local/lib/grub/x86_64-efi" -o <outfile> <dir>
+> -- -volid "OURLABEL"
+>
+> This image does boot UEFI via DVD, but when copied to a USB stick with
+> dd it fails to boot with the following:
 
-=D0=92 Fri, 23 Jan 2015 21:38:27 +0300
-Andrei Borzenkov <arvidjaar@gmail.com> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
+   Hi,
 
-> =D0=92 Fri, 23 Jan 2015 19:29:07 +0100
-> Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com> =D0=BF=D0=
-=B8=D1=88=D0=B5=D1=82:
->=20
-> >=20
-> > > But returning (hd0,gpt2) would also be wrong here - ESP on CD image is
-> > > empty, we need to somehow jump from ESP to full ISO image.
-> > >=20
-> > Returning hd0,gpt2 is fine. By convention ()/file refers to parent disk
-> > of whatever root partition is (as opposed to /file).
->=20
-> Not sure I follow. If you include part_gpt, grub will set prefix to
-> (hd0,gpt2)/boot/grub. But /boot/grub does NOT exist there - it exists
-> on (hd0), so correct prefix is (hd0)/boot/grub.
->=20
+   I'm going to describe what I use for making a USB/CDROM EFI/x86 
+hybrid image for building SG2D (An improved Grub2 Disk).
 
-Ah, OK, I see. Sorry.
+   But my question (after reading other replies to this question) is why 
+Grub2 should be patched for what he wants ? Is it a non standard EFI 
+boot maybe?
 
-> > So just including part_gpt in core should be enough. But perhaps we
-> > should put my patch as well to increase reliability. Consider scenario
-> > of installing on disk with gpt and apt and using apt partitions. GRUB
-> > will properly detect that it needs part_apple but part_gpt is not needed
-> > to access partition.
-> > Most of the install tools specify partition explicitly, so having
-> > partition is non-critical. Having disk on the hand is critical.
-> >=20
-> > @Kris: Please try (after removing the other patch)
+   Thank you.
 
-Yes, it works.
+   Debian way
+   ==========
 
-> > diff --git a/util/grub-mkrescue.c b/util/grub-mkrescue.c
-> > index e719839..e02340f 100644
-> > --- a/util/grub-mkrescue.c
-> > +++ b/util/grub-mkrescue.c
-> > @@ -653,6 +653,9 @@ main (int argc, char *argv[])
-> >        char *efiimgfat;
-> >        grub_install_mkdir_p (efidir_efi_boot);
-> >=20
-> > +      grub_install_push_module ("part_gpt");
-> > +      grub_install_push_module ("part_msdos");
-> > +
-> >        imgname =3D grub_util_path_concat (2, efidir_efi_boot, "bootia64=
-.efi");
-> >        make_image_fwdisk_abs (GRUB_INSTALL_PLATFORM_IA64_EFI,
-> > "ia64-efi", imgname);
-> >        free (imgname);
-> > @@ -713,6 +716,8 @@ main (int argc, char *argv[])
-> >        free (efiimgfat);
-> >        free (efidir_efi);
-> >        free (efidir);
-> > +      grub_install_pop_module ();
-> > +      grub_install_pop_module ();
-> >      }
-> >=20
-> >    grub_install_push_module ("part_apple");
-> >=20
-> >=20
->=20
+Install these two packages:
 
+grub-efi-amd64-bin
+grub-pc-bin
 
---Sig_/wVVyL.9blomuNsLNs2ZFrBm
-Content-Type: application/pgp-signature
-Content-Description: OpenPGP digital signature
+Run:
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v2
+grub-mkrescue -o ./my_grub.iso
 
-iEYEARECAAYFAlTCmvsACgkQR6LMutpd94zMagCdG/QxAeIMKo42ASTRwehwlNli
-OpgAn2iAbubQ+8zHtO0Etq9cQYbGyWba
-=bDKA
------END PGP SIGNATURE-----
+   Upstream way (I actually want to ask here if this recipe could be 
+improved, but that would be probably need another email thread)
+   ============
 
---Sig_/wVVyL.9blomuNsLNs2ZFrBm--
+Make sure no Debian grub package is found in chroot
+
+apt-get remove '.grub.'
+Grub2 (efi+pc)) Build and installation
+
+# Make sure we are testing the right revision
+mkdir grub_upstream
+cd grub_upstream
+git clone git://git.savannah.gnu.org/grub.git .
+git checkout COMMIT-TO-TEST
+# Remove any non git related file - BEGIN
+git reset --hard
+git clean -f -d
+git clean -f -x -d
+
+# Remove any non git related file - END
+# Build efi based grub and install it - BEGIN
+./autogen.sh && ./configure --enable-grub-mkfont --with-platform=efi && make
+# Dont forget to delete any rest of previous installation - BEGIN
+sudo rm -rf /usr/local/etc/grub.d/ /usr/local/bin/grub-* 
+/usr/local/share/grub/
+# Dont forget to delete any rest of previous installation - END
+sudo make install
+# Build efi based grub and install it - END
+make clean # Prepare for next build
+./configure --enable-grub-mkfont --with-platform=pc && make # Prepare 
+for a i386 build
+sudo make install # Install i386 build
+
+TL;DR: Make sure no Grub Debian package is installed, install grub 
+twice, one configured for x86, the other one configured for efi. Then 
+grub-mkrescue detects both modules and adds to the final image which by 
+default is ISO/USB hybrid.
+
+By the way. I was told how to build the image without doing make install 
+(thus not having to remove any Debian Grub package) so I might re-adapt 
+this recipe in the future.
+
+grub-mkrescue -o ./my_grub.iso
+
+adrian15
+-- 
+Support free software. Donate to Super Grub Disk. Apoya el software 
+libre. Dona a Super Grub Disk. http://www.supergrubdisk.org/donate/
 
