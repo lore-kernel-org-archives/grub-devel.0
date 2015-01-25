@@ -1,53 +1,41 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1YFKmm-0005jg-Km
-	for mharc-grub-devel@gnu.org; Sun, 25 Jan 2015 05:51:20 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:50121)
+	id 1YFSGq-0002lz-Hz
+	for mharc-grub-devel@gnu.org; Sun, 25 Jan 2015 13:50:52 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:50682)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <adrian15sgd@gmail.com>) id 1YFKmk-0005jZ-2v
-	for grub-devel@gnu.org; Sun, 25 Jan 2015 05:51:19 -0500
+	(envelope-from <felix.janda@posteo.de>) id 1YFSGm-0002lT-Vg
+	for grub-devel@gnu.org; Sun, 25 Jan 2015 13:50:50 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <adrian15sgd@gmail.com>) id 1YFKmg-0006F8-ME
-	for grub-devel@gnu.org; Sun, 25 Jan 2015 05:51:18 -0500
-Received: from mail-we0-x22e.google.com ([2a00:1450:400c:c03::22e]:48435)
+	(envelope-from <felix.janda@posteo.de>) id 1YFSGi-0000ep-Pa
+	for grub-devel@gnu.org; Sun, 25 Jan 2015 13:50:48 -0500
+Received: from mx02.posteo.de ([89.146.194.165]:35170)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <adrian15sgd@gmail.com>) id 1YFKmg-0006F3-FM
-	for grub-devel@gnu.org; Sun, 25 Jan 2015 05:51:14 -0500
-Received: by mail-we0-f174.google.com with SMTP id x3so4569018wes.5
-	for <grub-devel@gnu.org>; Sun, 25 Jan 2015 02:51:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type:content-transfer-encoding;
-	bh=YgG8QwrysOwqh092SMdGeZsRNauJRKYugrPUpmASO00=;
-	b=poSg786wJ/PyNaai8gmfcK2ult0WWb3zPN8BZvTS9bOVnVDABq3n5cj8idpq7CtToF
-	7UMv16Zn5mqkLZsTLyJqnzpQ45ExJ5D0/eHp5OOyt8Uwo65GzHD5bQgNVsyZwQphd3X4
-	u00TJSiKO7r508gDUOdGSAbK0NMqbICxzesA9cJk8YmBtWDISrGqTxAgB0FqDvt/VjCa
-	xlMw351zHLOLzX0RhFKLnRJYF+RLEtE2a3UYgjgTPYyNqAfMfpvMYEur4rF+NYnADz4T
-	FoVfkJ9EPd0Ju4ix1HesAipxf5gBIlt1PJATOIFw3y1DPZVyBgQxWXQ0THOkCsCTVWr+
-	YI3A==
-X-Received: by 10.194.79.226 with SMTP id m2mr32543080wjx.60.1422183073513;
-	Sun, 25 Jan 2015 02:51:13 -0800 (PST)
-Received: from [192.168.10.45] (204.Red-88-16-101.dynamicIP.rima-tde.net.
-	[88.16.101.204])
-	by mx.google.com with ESMTPSA id bo3sm9654088wjb.44.2015.01.25.02.51.11
-	for <grub-devel@gnu.org>
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Sun, 25 Jan 2015 02:51:12 -0800 (PST)
-Message-ID: <54C4CA9E.4040805@gmail.com>
-Date: Sun, 25 Jan 2015 11:51:10 +0100
-From: adrian15 <adrian15sgd@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:31.0) Gecko/20100101 Icedove/31.2.0
+	(envelope-from <felix.janda@posteo.de>) id 1YFSGi-0000ef-Fo
+	for grub-devel@gnu.org; Sun, 25 Jan 2015 13:50:44 -0500
+Received: from dovecot03.posteo.de (unknown [185.67.36.28])
+	by mx02.posteo.de (Postfix) with ESMTPS id A2E5A25AF515
+	for <grub-devel@gnu.org>; Sun, 25 Jan 2015 19:50:42 +0100 (CET)
+Received: from mail.posteo.de (localhost [127.0.0.1])
+	by dovecot03.posteo.de (Postfix) with ESMTPSA id 3kVjvk2mjYz5vN5
+	for <grub-devel@gnu.org>; Sun, 25 Jan 2015 19:50:42 +0100 (CET)
+Date: Sun, 25 Jan 2015 19:49:23 +0100
+From: Felix Janda <felix.janda@posteo.de>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: [PATCH] On linux require the libc to have large file support
+Message-ID: <20150125184922.GA705@euler>
+References: <20150117135706.GA23804@euler>
+	<20150118205320.14a5945f@opensuse.site>
+	<20150118181107.GA6322@euler> <20150118181807.GA16297@euler>
+	<54C147F4.9030506@gmail.com>
 MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Subject: Re: Does grub-mkrescue support UEFI hybrid USB/DVD images?
-References: <54C16AD2.7090808@pcbsd.org> <54C2E368.4040506@gmail.com>
-	<54C4A362.90206@gmail.com> <54C4A620.5020905@gmail.com>
-In-Reply-To: <54C4A620.5020905@gmail.com>
-Content-Type: text/plain; charset=windows-1252; format=flowed
-Content-Transfer-Encoding: 8bit
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:400c:c03::22e
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <54C147F4.9030506@gmail.com>
+User-Agent: Mutt/1.5.22 (2013-10-16)
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 89.146.194.165
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -60,83 +48,65 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 25 Jan 2015 10:51:19 -0000
+X-List-Received-Date: Sun, 25 Jan 2015 18:50:50 -0000
 
-El 25/01/15 a las 09:15, adrian15 escribió:
-> El 25/01/15 a las 09:03, adrian15 escribió:
->> El 24/01/15 a las 01:12, adrian15 escribió:
->>> El 22/01/15 a las 22:25, Kris Moore escribió:
->>>>
-> (Hopefully I'm not creating new threads when replying)
->
-> I had only tested 2.00 version (Where the hard disk is not detected as
-> an EFI boot at all). My 2.02 version from GIT (old commit
-> bac5d1a64ab4191058a8fd4c05f6b3b339e249e7) gives the same result as the OP:
->
-> error: disk `' not found.
-> Entering rescue mode...
-> grub rescue>
->
-> So I'll try the suggested patch and reply to the email which announced
-> it so that you can get more than one feedback from it.
->
-> I guess that in grub 2.02 you made sure that image produced from
-> grub-mkrescue would boot from UEFI hard disk but somehow somewhere a
-> regression was introduced.
->
->
-> In any case anyone is wondering I have made my UEFI boot tests thanks to:
-> kvm -bios /usr/share/ovmf/OVMF.fd -boot c -hda
-> super_grub2_disk_hybrid_2.02s1-beta1.iso
->
-> adrian15
+Vladimir '=CF=86-coder/phcoder' Serbinenko wrote:
+> On 18.01.2015 19:18, Felix Janda wrote:
+> > Felix Janda wrote:
+> >> Andrei Borzenkov wrote:
+> >>> =D0=92 Sat, 17 Jan 2015 14:57:07 +0100
+> >>> Felix Janda <felix.janda@posteo.de> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
+> >>>
+> >>>> With this, support code in grub-core/osdep/unix/hostdisk.c
+> >>>> for old glibc releases could be removed.
+> >>>> ---
+> >>>> This patch tries to address the issues raised in
+> >>>>
+> >>>> http://lists.gnu.org/archive/html/grub-devel/2014-12/msg00030.html
+> >>>> ---
+> >>>>  INSTALL                         |  1 +
+> >>>>  configure.ac                    |  5 +++++
+> >>>>  grub-core/osdep/unix/hostdisk.c | 25 -------------------------
+> >>>>  3 files changed, 6 insertions(+), 25 deletions(-)
+> >>>>
+> >>>> diff --git a/INSTALL b/INSTALL
+> >>>> index b67cd7f..ac7c2aa 100644
+> >>>> --- a/INSTALL
+> >>>> +++ b/INSTALL
+> >>>> @@ -39,6 +39,7 @@ configuring the GRUB.
+> >>>>  On GNU/Linux, you also need:
+> >>>> =20
+> >>>>  * libdevmapper 1.02.34 or later (recommended)
+> >>>> +* a libc with large file support (e.g. glibc 2.1 or later)
+> >>>> =20
+> >>>>  For optional grub-emu features, you need:
+> >>>> =20
+> >>>> diff --git a/configure.ac b/configure.ac
+> >>>> index 31d2b0b..bdaebb8 100644
+> >>>> --- a/configure.ac
+> >>>> +++ b/configure.ac
+> >>>> @@ -346,6 +346,11 @@ AC_GNU_SOURCE
+> >>>>  AM_GNU_GETTEXT([external])
+> >>>>  AC_SYS_LARGEFILE
+> >>>> =20
+> >>>> +if test x"$host_kernel" =3D xlinux ; then
+> >>>
+> >>> I wonder if we should do it unconditionally. Large files support is
+> >>> really presumed by current code.
+> >>>
+> >>> Not for now, but something to keep in mind for next version.
+> >>
+> >> Yes, the test is not ideal. But enabling it for everything would
+> >> break cygwin. (There sizeof(off_t)=3D4 and the windows hostdisk.c is
+> >> used.)
+> >=20
+> I've put all windows flavours and AROS on whitelist. Everything else
+> requires long-filesystem libc. Thank you for the patch.
+> Actually there may be a way to make mingw have long off_t, perhaps some
+> define. If so, it would be better to add it and keep only AROS on white=
+list.
 
-I confirm you that using current GIT head as a base (commit 
-dd430afbf874f6212742c079d72b4b9e959e0542) my steps for making 
-two-dimensional hybrid disk (Both CDROM / Harddisk and BIOS / EFI) seem 
-to work ok.
+Thanks for fixing up the patch and committing!
 
-So I confirm that you have succesfully fixed the problem about grub 
-rescue not finding grub device which the OP reported.
-
-I paste here my steps here again (I know the steps can be improved).
-
-How do I build and prepare my system
-------------------------------------
-Make sure no Debian grub package is found in chroot
-
-apt-get remove '.grub.'
-Grub2 (efi+pc)) Build and installation
-
-# Make sure we are testing the right revision
-mkdir grub_upstream
-cd grub_upstream
-git clone git://git.savannah.gnu.org/grub.git .
-git checkout COMMIT-TO-TEST
-# Remove any non git related file - BEGIN
-git reset --hard
-git clean -f -d
-git clean -f -x -d
-
-# Remove any non git related file - END
-# Build efi based grub and install it - BEGIN
-./autogen.sh && ./configure --enable-grub-mkfont --with-platform=efi && make
-# Dont forget to delete any rest of previous installation - BEGIN
-sudo rm -rf /usr/local/etc/grub.d/ /usr/local/bin/grub-* 
-/usr/local/share/grub/
-# Dont forget to delete any rest of previous installation - END
-sudo make install
-# Build efi based grub and install it - END
-make clean # Prepare for next build
-./configure --enable-grub-mkfont --with-platform=pc && make # Prepare 
-for a i386 build
-sudo make install # Install i386 build
-
-Super Grub2 Disk build
-----------------------
-sudo grub-mkrescue --output=/tmp/test1.iso
-
--- 
-Support free software. Donate to Super Grub Disk. Apoya el software 
-libre. Dona a Super Grub Disk. http://www.supergrubdisk.org/donate/
+Felix
 
