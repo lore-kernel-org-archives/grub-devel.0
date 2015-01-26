@@ -1,54 +1,46 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1YFlDU-0000fT-Lx
-	for mharc-grub-devel@gnu.org; Mon, 26 Jan 2015 10:04:40 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:33366)
+	id 1YFlL1-0003z4-P6
+	for mharc-grub-devel@gnu.org; Mon, 26 Jan 2015 10:12:27 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:36122)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1YFlDQ-0000XH-7L
-	for grub-devel@gnu.org; Mon, 26 Jan 2015 10:04:37 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1YFlKy-0003tb-A3
+	for grub-devel@gnu.org; Mon, 26 Jan 2015 10:12:25 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1YFlDI-000084-AK
-	for grub-devel@gnu.org; Mon, 26 Jan 2015 10:04:36 -0500
-Received: from mail-wi0-x236.google.com ([2a00:1450:400c:c05::236]:37693)
+	(envelope-from <arvidjaar@gmail.com>) id 1YFlKu-0002vO-8a
+	for grub-devel@gnu.org; Mon, 26 Jan 2015 10:12:24 -0500
+Received: from mail-qa0-x232.google.com ([2607:f8b0:400d:c00::232]:41900)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1YFlDI-00007f-3K
-	for grub-devel@gnu.org; Mon, 26 Jan 2015 10:04:28 -0500
-Received: by mail-wi0-f182.google.com with SMTP id n3so10341358wiv.3
-	for <grub-devel@gnu.org>; Mon, 26 Jan 2015 07:04:26 -0800 (PST)
+	(envelope-from <arvidjaar@gmail.com>) id 1YFlKu-0002v2-5F
+	for grub-devel@gnu.org; Mon, 26 Jan 2015 10:12:20 -0500
+Received: by mail-qa0-f50.google.com with SMTP id k15so7082850qaq.9
+	for <grub-devel@gnu.org>; Mon, 26 Jan 2015 07:12:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type;
-	bh=gq6Cjh9LxtPxiDhCmrvvmw9qdAMNRqxOlOERGDcLGlc=;
-	b=F7PStOU747woTFn2GHu7uxay1wln/+UgT6uSvJJSU/5VDoAMXnrIWQFEtpr9IiCBpq
-	Fh0wLBSjqa3l5X5gReRMkeD9dgKFY18mg5FdqcyU3Gw2mQ+UryoPocNwWZaaxH6a9pMH
-	GjEiov8ey5zxED8G3syALa+2gWhq2nlcoWJN/LSFL+dJddNxFpmIWfxgIO6zlqRfySr2
-	DEH1pdOkGQ+OSD0WtJVoGCbvWZD64acUe07iwiTaNhSMzCMzf70K6054Hv9UEklZq4FF
-	6AhMbgwzMeobtmOuVuUEXlA9yDKdx7YzqueMhnt9K4iNRznAmZETlXDps/QekOB1s2yJ
-	Q/3w==
-X-Received: by 10.181.13.206 with SMTP id fa14mr33801505wid.57.1422284666676; 
-	Mon, 26 Jan 2015 07:04:26 -0800 (PST)
-Received: from ?IPv6:2620:0:105f:fd00:c6e9:2fff:fe57:96ed?
-	([2620:0:105f:fd00:c6e9:2fff:fe57:96ed])
-	by mx.google.com with ESMTPSA id n6sm14689318wjy.8.2015.01.26.07.04.25
-	for <grub-devel@gnu.org>
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Mon, 26 Jan 2015 07:04:25 -0800 (PST)
-Message-ID: <54C65779.3070500@gmail.com>
-Date: Mon, 26 Jan 2015 16:04:25 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:31.0) Gecko/20100101 Icedove/31.3.0
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	bh=GpSNaWR3uO6Wi05odTAmF16e+oSR96t1kHBKPEHjguM=;
+	b=HFVduNQ8IjOJ6vlsxnjLT4I5loVkMcCWWk+XYMjTEfURT5RlgRkqBIz/glmmNSiOgN
+	JUqutocR6YK3n5VqUs8q7HE5mWmLXYsEaVyYrUWTiISIlh4X9GOJh9KfC6Jhh4aAisse
+	dL/MLUmzj9yIBC4rqX9B232YV0ufqzT+pnME2X9c87ebsv6MZkPbRqdZRiWB0pVeFVUI
+	XYTR/MPZhs6W57FStTN1qNoFP7tn8iAHQsSTnAZItsIn13ium1w+LVaAh3HLTHcanLdO
+	nWxWUqkVyEhQekeFpBzhgAu7x91JpN4HM0Hra8qIrRa00zplEo0NFENI4eZUT2UJ2Xac
+	AN0A==
 MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: configure.ac: Always add -D_FILE_OFFSET_BITS=64.
+X-Received: by 10.224.16.131 with SMTP id o3mr36751736qaa.31.1422285139788;
+	Mon, 26 Jan 2015 07:12:19 -0800 (PST)
+Received: by 10.140.142.206 with HTTP; Mon, 26 Jan 2015 07:12:19 -0800 (PST)
+In-Reply-To: <54C65779.3070500@gmail.com>
 References: <CAA91j0WwdvBfzPGvh3ioycGC9SqVShtinkd26xMN7mZ_WAdnFQ@mail.gmail.com>
-In-Reply-To: <CAA91j0WwdvBfzPGvh3ioycGC9SqVShtinkd26xMN7mZ_WAdnFQ@mail.gmail.com>
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="n44MDe4wVAf5XkluVMCfRdQadbUjH8WRE"
+	<54C65779.3070500@gmail.com>
+Date: Mon, 26 Jan 2015 18:12:19 +0300
+Message-ID: <CAA91j0WFSjQiZ+W5vbv_JH39Qg92SRGdvR4m3eyWOsKdwtKOAA@mail.gmail.com>
+Subject: Re: configure.ac: Always add -D_FILE_OFFSET_BITS=64.
+From: Andrei Borzenkov <arvidjaar@gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:400c:c05::236
+X-Received-From: 2607:f8b0:400d:c00::232
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -61,48 +53,49 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 26 Jan 2015 15:04:37 -0000
+X-List-Received-Date: Mon, 26 Jan 2015 15:12:25 -0000
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---n44MDe4wVAf5XkluVMCfRdQadbUjH8WRE
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+On Mon, Jan 26, 2015 at 6:04 PM, Vladimir '=CF=86-coder/phcoder' Serbinenko
+<phcoder@gmail.com> wrote:
+> On 26.01.2015 12:29, Andrei Borzenkov wrote:
+>>> +CPPFLAGS=3D"$CPPFLAGS -D_FILE_OFFSET_BITS=3D64"
+>>> +HOST_CPPFLAGS=3D"$HOST_CPPFLAGS -D_FILE_OFFSET_BITS=3D64"
+>>
+>>
+>> We already have them unconditionally in config.h. This is confusing;
+>> may be remove them from this file. OTOH we have AC_LARGEFILES that is
+>> expected to figure out proper options (although I believe for now
+>> there is just one system that needs it).
+>>
+> Do you mean AC_SYS_LARGEFILE ? Does it actually work?
 
-On 26.01.2015 12:29, Andrei Borzenkov wrote:
->> +CPPFLAGS=3D"$CPPFLAGS -D_FILE_OFFSET_BITS=3D64"
->> +HOST_CPPFLAGS=3D"$HOST_CPPFLAGS -D_FILE_OFFSET_BITS=3D64"
->=20
->=20
-> We already have them unconditionally in config.h. This is confusing;
-> may be remove them from this file. OTOH we have AC_LARGEFILES that is
-> expected to figure out proper options (although I believe for now
-> there is just one system that needs it).
->=20
-Do you mean AC_SYS_LARGEFILE ? Does it actually work? How exactly does
-it make its way to HOST_CPPFLAGS?
->=20
-> This all looks rather messy.
->=20
+It apparently works for other projects ...
+
+>                                                                          =
+               How exactly does
+> it make its way to HOST_CPPFLAGS?
+
+It does not, that is my point. We uncoditionally force both known
+knobs statically in config.h. I'm fine with forcing it in configure
+(then at least check for sizeof(off_t) will match what we have at
+compilation time) but then they must be removed from config.h.
+
+But yes, for now AC_SYS_LARGEFILE is pretty much useless here.
+
+>>
+>> This all looks rather messy.
+>>
+>> _______________________________________________
+>> Grub-devel mailing list
+>> Grub-devel@gnu.org
+>> https://lists.gnu.org/mailman/listinfo/grub-devel
+>>
+>
+>
+>
 > _______________________________________________
 > Grub-devel mailing list
 > Grub-devel@gnu.org
 > https://lists.gnu.org/mailman/listinfo/grub-devel
->=20
-
-
-
---n44MDe4wVAf5XkluVMCfRdQadbUjH8WRE
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1
-
-iF4EAREKAAYFAlTGV3kACgkQmBXlbbo5nOtdsQEApx1oJC3b3q3bpuU77HIBcmdc
-DYBG2NU/tnrkIh21xPkA/0nc7d4XnKKXC3VxJ1zHThpB9UOBM3rmEQb64W7S3f7c
-=Qtu5
------END PGP SIGNATURE-----
-
---n44MDe4wVAf5XkluVMCfRdQadbUjH8WRE--
+>
 
