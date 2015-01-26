@@ -1,32 +1,32 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1YFkiP-00022X-U7
-	for mharc-grub-devel@gnu.org; Mon, 26 Jan 2015 09:32:33 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:53964)
+	id 1YFkkn-0002i7-9C
+	for mharc-grub-devel@gnu.org; Mon, 26 Jan 2015 09:35:01 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:54385)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <Stefano.Stabellini@citrix.com>) id 1YFkiM-00021V-Em
-	for grub-devel@gnu.org; Mon, 26 Jan 2015 09:32:31 -0500
+	(envelope-from <Stefano.Stabellini@citrix.com>) id 1YFkki-0002hJ-6B
+	for grub-devel@gnu.org; Mon, 26 Jan 2015 09:35:00 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <Stefano.Stabellini@citrix.com>) id 1YFkiI-0006ON-Cw
-	for grub-devel@gnu.org; Mon, 26 Jan 2015 09:32:30 -0500
-Received: from smtp.citrix.com ([66.165.176.89]:61193)
+	(envelope-from <Stefano.Stabellini@citrix.com>) id 1YFkke-0007BN-W5
+	for grub-devel@gnu.org; Mon, 26 Jan 2015 09:34:56 -0500
+Received: from smtp.citrix.com ([66.165.176.89]:47203)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <Stefano.Stabellini@citrix.com>) id 1YFkiI-0006OJ-77
-	for grub-devel@gnu.org; Mon, 26 Jan 2015 09:32:26 -0500
-X-IronPort-AV: E=Sophos;i="5.09,469,1418083200"; d="scan'208";a="220594413"
+	(envelope-from <Stefano.Stabellini@citrix.com>) id 1YFkke-0007BC-QO
+	for grub-devel@gnu.org; Mon, 26 Jan 2015 09:34:52 -0500
+X-IronPort-AV: E=Sophos;i="5.09,469,1418083200"; d="scan'208";a="220595002"
 Received: from ukmail1.uk.xensource.com (10.80.16.128) by smtprelay.citrix.com
 	(10.13.107.79) with Microsoft SMTP Server id 14.3.210.2;
-	Mon, 26 Jan 2015 09:32:24 -0500
+	Mon, 26 Jan 2015 09:34:51 -0500
 Received: from kaball.uk.xensource.com ([10.80.2.59])	by
 	ukmail1.uk.xensource.com with esmtp (Exim 4.69)	(envelope-from
-	<stefano.stabellini@eu.citrix.com>)	id 1YFkiG-0005yT-Gc;
-	Mon, 26 Jan 2015 14:32:24 +0000
-Date: Mon, 26 Jan 2015 14:32:07 +0000
+	<stefano.stabellini@eu.citrix.com>)	id 1YFkkd-00063X-1Q;
+	Mon, 26 Jan 2015 14:34:51 +0000
+Date: Mon, 26 Jan 2015 14:34:33 +0000
 From: Stefano Stabellini <stefano.stabellini@eu.citrix.com>
 X-X-Sender: sstabellini@kaball.uk.xensource.com
 To: The development of GNU GRUB <grub-devel@gnu.org>
 Subject: Re: [PATCH 0/5]arm64: Add multiboot support (via fdt) for Xen boot
 In-Reply-To: <CADyBb7v9kyHJEGo_FMYdcaVG2i0-y-HbdHeQi+-XcSOpTZGSYQ@mail.gmail.com>
-Message-ID: <alpine.DEB.2.02.1501261430010.13428@kaball.uk.xensource.com>
+Message-ID: <alpine.DEB.2.02.1501261434290.13428@kaball.uk.xensource.com>
 References: <54931519.50905@linaro.org> <1420735118.19787.111.camel@citrix.com>
 	<CADyBb7v9kyHJEGo_FMYdcaVG2i0-y-HbdHeQi+-XcSOpTZGSYQ@mail.gmail.com>
 User-Agent: Alpine 2.02 (DEB 1266 2009-07-14)
@@ -34,7 +34,7 @@ MIME-Version: 1.0
 Content-Type: multipart/mixed;
 	boundary="1342847746-2079495503-1422282636=:13428"
 Content-ID: <alpine.DEB.2.02.1501261431110.13428@kaball.uk.xensource.com>
-X-DLP: MIA1
+X-DLP: MIA2
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
 X-Received-From: 66.165.176.89
@@ -54,7 +54,7 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 26 Jan 2015 14:32:32 -0000
+X-List-Received-Date: Mon, 26 Jan 2015 14:35:00 -0000
 
 --1342847746-2079495503-1422282636=:13428
 Content-Type: text/plain; charset="UTF-8"
