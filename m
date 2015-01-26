@@ -1,47 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1YFkkn-0002i7-9C
-	for mharc-grub-devel@gnu.org; Mon, 26 Jan 2015 09:35:01 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:54385)
+	id 1YFlDU-0000fT-Lx
+	for mharc-grub-devel@gnu.org; Mon, 26 Jan 2015 10:04:40 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:33366)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <Stefano.Stabellini@citrix.com>) id 1YFkki-0002hJ-6B
-	for grub-devel@gnu.org; Mon, 26 Jan 2015 09:35:00 -0500
+	(envelope-from <phcoder@gmail.com>) id 1YFlDQ-0000XH-7L
+	for grub-devel@gnu.org; Mon, 26 Jan 2015 10:04:37 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <Stefano.Stabellini@citrix.com>) id 1YFkke-0007BN-W5
-	for grub-devel@gnu.org; Mon, 26 Jan 2015 09:34:56 -0500
-Received: from smtp.citrix.com ([66.165.176.89]:47203)
+	(envelope-from <phcoder@gmail.com>) id 1YFlDI-000084-AK
+	for grub-devel@gnu.org; Mon, 26 Jan 2015 10:04:36 -0500
+Received: from mail-wi0-x236.google.com ([2a00:1450:400c:c05::236]:37693)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <Stefano.Stabellini@citrix.com>) id 1YFkke-0007BC-QO
-	for grub-devel@gnu.org; Mon, 26 Jan 2015 09:34:52 -0500
-X-IronPort-AV: E=Sophos;i="5.09,469,1418083200"; d="scan'208";a="220595002"
-Received: from ukmail1.uk.xensource.com (10.80.16.128) by smtprelay.citrix.com
-	(10.13.107.79) with Microsoft SMTP Server id 14.3.210.2;
-	Mon, 26 Jan 2015 09:34:51 -0500
-Received: from kaball.uk.xensource.com ([10.80.2.59])	by
-	ukmail1.uk.xensource.com with esmtp (Exim 4.69)	(envelope-from
-	<stefano.stabellini@eu.citrix.com>)	id 1YFkkd-00063X-1Q;
-	Mon, 26 Jan 2015 14:34:51 +0000
-Date: Mon, 26 Jan 2015 14:34:33 +0000
-From: Stefano Stabellini <stefano.stabellini@eu.citrix.com>
-X-X-Sender: sstabellini@kaball.uk.xensource.com
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH 0/5]arm64: Add multiboot support (via fdt) for Xen boot
-In-Reply-To: <CADyBb7v9kyHJEGo_FMYdcaVG2i0-y-HbdHeQi+-XcSOpTZGSYQ@mail.gmail.com>
-Message-ID: <alpine.DEB.2.02.1501261434290.13428@kaball.uk.xensource.com>
-References: <54931519.50905@linaro.org> <1420735118.19787.111.camel@citrix.com>
-	<CADyBb7v9kyHJEGo_FMYdcaVG2i0-y-HbdHeQi+-XcSOpTZGSYQ@mail.gmail.com>
-User-Agent: Alpine 2.02 (DEB 1266 2009-07-14)
+	(envelope-from <phcoder@gmail.com>) id 1YFlDI-00007f-3K
+	for grub-devel@gnu.org; Mon, 26 Jan 2015 10:04:28 -0500
+Received: by mail-wi0-f182.google.com with SMTP id n3so10341358wiv.3
+	for <grub-devel@gnu.org>; Mon, 26 Jan 2015 07:04:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type;
+	bh=gq6Cjh9LxtPxiDhCmrvvmw9qdAMNRqxOlOERGDcLGlc=;
+	b=F7PStOU747woTFn2GHu7uxay1wln/+UgT6uSvJJSU/5VDoAMXnrIWQFEtpr9IiCBpq
+	Fh0wLBSjqa3l5X5gReRMkeD9dgKFY18mg5FdqcyU3Gw2mQ+UryoPocNwWZaaxH6a9pMH
+	GjEiov8ey5zxED8G3syALa+2gWhq2nlcoWJN/LSFL+dJddNxFpmIWfxgIO6zlqRfySr2
+	DEH1pdOkGQ+OSD0WtJVoGCbvWZD64acUe07iwiTaNhSMzCMzf70K6054Hv9UEklZq4FF
+	6AhMbgwzMeobtmOuVuUEXlA9yDKdx7YzqueMhnt9K4iNRznAmZETlXDps/QekOB1s2yJ
+	Q/3w==
+X-Received: by 10.181.13.206 with SMTP id fa14mr33801505wid.57.1422284666676; 
+	Mon, 26 Jan 2015 07:04:26 -0800 (PST)
+Received: from ?IPv6:2620:0:105f:fd00:c6e9:2fff:fe57:96ed?
+	([2620:0:105f:fd00:c6e9:2fff:fe57:96ed])
+	by mx.google.com with ESMTPSA id n6sm14689318wjy.8.2015.01.26.07.04.25
+	for <grub-devel@gnu.org>
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Mon, 26 Jan 2015 07:04:25 -0800 (PST)
+Message-ID: <54C65779.3070500@gmail.com>
+Date: Mon, 26 Jan 2015 16:04:25 +0100
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:31.0) Gecko/20100101 Icedove/31.3.0
 MIME-Version: 1.0
-Content-Type: multipart/mixed;
-	boundary="1342847746-2079495503-1422282636=:13428"
-Content-ID: <alpine.DEB.2.02.1501261431110.13428@kaball.uk.xensource.com>
-X-DLP: MIA2
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 66.165.176.89
-Cc: xen-devel@lists.xensource.com, Ian Campbell <Ian.Campbell@citrix.com>,
-	Jon Masters <jcm@redhat.com>, Leif Lindholm <leif.lindholm@linaro.org>,
-	Roy Franz <roy.franz@linaro.org>,
-	linaro-uefi <linaro-uefi@lists.linaro.org>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: configure.ac: Always add -D_FILE_OFFSET_BITS=64.
+References: <CAA91j0WwdvBfzPGvh3ioycGC9SqVShtinkd26xMN7mZ_WAdnFQ@mail.gmail.com>
+In-Reply-To: <CAA91j0WwdvBfzPGvh3ioycGC9SqVShtinkd26xMN7mZ_WAdnFQ@mail.gmail.com>
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="n44MDe4wVAf5XkluVMCfRdQadbUjH8WRE"
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2a00:1450:400c:c05::236
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -54,100 +61,48 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 26 Jan 2015 14:35:00 -0000
+X-List-Received-Date: Mon, 26 Jan 2015 15:04:37 -0000
 
---1342847746-2079495503-1422282636=:13428
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: QUOTED-PRINTABLE
-Content-ID: <alpine.DEB.2.02.1501261431111.13428@kaball.uk.xensource.com>
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+--n44MDe4wVAf5XkluVMCfRdQadbUjH8WRE
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Ping?
+On 26.01.2015 12:29, Andrei Borzenkov wrote:
+>> +CPPFLAGS=3D"$CPPFLAGS -D_FILE_OFFSET_BITS=3D64"
+>> +HOST_CPPFLAGS=3D"$HOST_CPPFLAGS -D_FILE_OFFSET_BITS=3D64"
+>=20
+>=20
+> We already have them unconditionally in config.h. This is confusing;
+> may be remove them from this file. OTOH we have AC_LARGEFILES that is
+> expected to figure out proper options (although I believe for now
+> there is just one system that needs it).
+>=20
+Do you mean AC_SYS_LARGEFILE ? Does it actually work? How exactly does
+it make its way to HOST_CPPFLAGS?
+>=20
+> This all looks rather messy.
+>=20
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+>=20
 
-I think it would be great to have multiboot support in grub.
-As a matter of fact without it grub cannot load xen on arm.
 
 
-On Wed, 21 Jan 2015, Fu Wei wrote:
-> Hi=C2=A0everybody,
-> any suggestion for my patchset?
-> if these patches look fine, can they be merged?
->=20
-> Any feedback is welcome! :-)
-> Great thanks !
->=20
-> On 9 January 2015 at 00:38, Ian Campbell <Ian.Campbell@citrix.com> wrote:
->       On Fri, 2014-12-19 at 01:55 +0800, Fu Wei wrote:
->       > Signed-off-by: Fu Wei <fu.wei@linaro.org>
->       > Reviewed-by: Leif Lindholm <leif.lindholm@linaro.org>
->=20
->       I've tested the code at
->       git://git.linaro.org/people/fu.wei/grub.git#multiboot_xen_support_u=
-pstream_v4.0
->       which I believe is the same as this posting on an AMD Seattle syste=
-m
->       with a 40_custom containing:
->=20
->       =C2=A0 =C2=A0 =C2=A0 =C2=A0 menuentry 'Baremetal' {
->       =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 insmod gzio
->       =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 insmod part=
-_msdos
->       =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 insmod ext2
->       =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 set root=3D=
-'hd0,msdos2'
->       =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 search --no=
--floppy --fs-uuid --set=3Droot d4178d5c-96a8-46ee-a304-0d87baa545cd
->       =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 linux /boot=
-/vmlinuz console=3DttyAMA0,115200n8 earlycon=3Dpl011,0xe1010000 root=3D/dev=
-/sda2 rootwait
->       =C2=A0 =C2=A0 =C2=A0 =C2=A0 }
->       =C2=A0 =C2=A0 =C2=A0 =C2=A0 menuentry 'Xen' {
->       =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 insmod gzio
->       =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 insmod part=
-_msdos
->       =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 insmod ext2
->       =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 set root=3D=
-'hd0,msdos2'
->       =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 search --no=
--floppy --fs-uuid --set=3Droot d4178d5c-96a8-46ee-a304-0d87baa545cd
->       =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 multiboot /=
-boot/xen no-bootscrub console=3Ddtuart conswitch=3Dx dtuart=3D/smb/serial@e=
-1010000 noreboot
->       sync_console dom0_mem=3D256M dom0_max_vcpus=3D1
->       =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 module /boo=
-t/vmlinuz-xen console=3Dhvc0 earlycon=3Dpl011,0xe1010000 root=3D/dev/sda2 r=
-ootwait
->       =C2=A0 =C2=A0 =C2=A0 =C2=A0 }
->=20
->       (my system is too confused for 10_linux or 20_linux_xen right now, =
-but I
->       believe this is representative of what they would emit)
->=20
->       The result was that I could boot both Baremetal and Xen via grub. S=
-o:
->=20
->       Tested-by: Ian Campbell <ian.campbell@citrix.com>
->=20
->       I've not looked at the code (although I did review several older
->       iterations), would it be useful to the grub maintainers for me to d=
-o so?
->=20
->       Ian.
->=20
->=20
->=20
->=20
-> --
-> Best regards,
->=20
-> Fu Wei
-> Software Engineer
-> Red Hat Software (Beijing) Co.,Ltd.Shanghai Branch
-> Ph: +86 21 61221326(direct)
-> Ph: +86 186 2020 4684 (mobile)
-> Room 1512, Regus One Corporate Avenue,Level 15,
-> One Corporate Avenue,222 Hubin Road,Huangpu District,
-> Shanghai,China 200021=C2=A0
->=20
->=20
---1342847746-2079495503-1422282636=:13428--
+--n44MDe4wVAf5XkluVMCfRdQadbUjH8WRE
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1
+
+iF4EAREKAAYFAlTGV3kACgkQmBXlbbo5nOtdsQEApx1oJC3b3q3bpuU77HIBcmdc
+DYBG2NU/tnrkIh21xPkA/0nc7d4XnKKXC3VxJ1zHThpB9UOBM3rmEQb64W7S3f7c
+=Qtu5
+-----END PGP SIGNATURE-----
+
+--n44MDe4wVAf5XkluVMCfRdQadbUjH8WRE--
 
