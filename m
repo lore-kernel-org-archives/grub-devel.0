@@ -1,50 +1,55 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1YGXpX-0007dF-P2
-	for mharc-grub-devel@gnu.org; Wed, 28 Jan 2015 13:59:11 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:42569)
+	id 1YGYPk-0000VA-AO
+	for mharc-grub-devel@gnu.org; Wed, 28 Jan 2015 14:36:36 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:53283)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1YGXpR-0007aC-F2
-	for grub-devel@gnu.org; Wed, 28 Jan 2015 13:59:09 -0500
+	(envelope-from <leif.lindholm@linaro.org>) id 1YGYPh-0000QC-9W
+	for grub-devel@gnu.org; Wed, 28 Jan 2015 14:36:34 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1YGXpM-0000El-B2
-	for grub-devel@gnu.org; Wed, 28 Jan 2015 13:59:05 -0500
-Received: from mail-lb0-x22a.google.com ([2a00:1450:4010:c04::22a]:56031)
+	(envelope-from <leif.lindholm@linaro.org>) id 1YGYPc-0006UH-Da
+	for grub-devel@gnu.org; Wed, 28 Jan 2015 14:36:33 -0500
+Received: from mail-wi0-f178.google.com ([209.85.212.178]:48827)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1YGXpM-0000DN-3e
-	for grub-devel@gnu.org; Wed, 28 Jan 2015 13:59:00 -0500
-Received: by mail-lb0-f170.google.com with SMTP id w7so20413996lbi.1
-	for <grub-devel@gnu.org>; Wed, 28 Jan 2015 10:58:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=date:from:to:cc:subject:message-id:in-reply-to:references
-	:mime-version:content-type:content-transfer-encoding;
-	bh=2hLmH70g03AwTgf/xkSu+vgIY8tVR3cbiWHdAhhWY5o=;
-	b=Y2S0eRa3chBrAffJVN/YWrLxEDvcg2T1NzxuTo5F3XMf+ENIZWVbl0pTInJx/dTj0k
-	XveofxbcwYFOpM5UeOJVp+uxLTc+87+TGSg+WaMR6p+c0Nk7jXdYpO+JCOJJLnbQyy/8
-	UMKSSkM4rogEuoJ6x6a3OvJurxWb4wdulRPuossWajS+L+7Q8rgft+01phhd9gXv87+I
-	Bp9VDwmGIYK4Bhz6cTLq+A16aAzBv1c3yeM+Ap3HK1VPIyA44XNsHN4s8GmEG8XInw3y
-	d3DWTF/DRz+u3QWhshNG4wsO8Olb+FrNbi9BVzRFnTFRBeC2WdcxtE3FsAg45HYiuSBs
-	xnNw==
-X-Received: by 10.112.129.195 with SMTP id ny3mr10461694lbb.10.1422471539130; 
-	Wed, 28 Jan 2015 10:58:59 -0800 (PST)
-Received: from opensuse.site (ppp91-76-14-38.pppoe.mtu-net.ru. [91.76.14.38])
-	by mx.google.com with ESMTPSA id
-	p10sm1554005lap.10.2015.01.28.10.58.57
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Wed, 28 Jan 2015 10:58:58 -0800 (PST)
-Date: Wed, 28 Jan 2015 21:58:56 +0300
-From: Andrei Borzenkov <arvidjaar@gmail.com>
-To: Leif Lindholm <leif.lindholm@linaro.org>
+	(envelope-from <leif.lindholm@linaro.org>) id 1YGYPc-0006Tt-6l
+	for grub-devel@gnu.org; Wed, 28 Jan 2015 14:36:28 -0500
+Received: by mail-wi0-f178.google.com with SMTP id bs8so6023151wib.5
+	for <grub-devel@gnu.org>; Wed, 28 Jan 2015 11:36:27 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20130820;
+	h=x-gm-message-state:date:from:to:cc:subject:message-id:references
+	:mime-version:content-type:content-disposition
+	:content-transfer-encoding:in-reply-to:user-agent;
+	bh=XjB16OzXkmPsHQSqPgOO7lmP90Wo2wXLGHTUYRdAOx4=;
+	b=ZObJ+OEUYQ+yWQVjBrEG9s4hq9s/TQxsJGajymSbY5xRqdzIcALNKtDcTH7H+YDSjd
+	xOqiMKnvCZMyx2beJjRxejTQEBmYEbVsu1hSqe1RkHqRtCHB5VrK2DJiwepf13EQ/lf6
+	vH2K/puXNTWgcKl9x0Ni+c1E9fKGR6ZdcyIZVSD75CJF1q2rR99JWuR7sib6Gz60aMPH
+	ehTiAd6Oq1ZjtvFYgQlcRF4iOzJD7qZP8BY0qTAP+Gqb2BXrMb70XsTGc+E4NNhCctbL
+	iuRkcodiIUOO5iSQkvy+YA0GxtFF46ZSomXClp1hfVfXpWqsZyvZI3TDi28WOZn/VIFD
+	jcWg==
+X-Gm-Message-State: ALoCoQl+dn7hr+HPGZA73xdjterqJdFOsxc3f0B4yaURvwklo/SHIN1FrvR0AbmdP/f9RhpJYUNl
+X-Received: by 10.180.87.42 with SMTP id u10mr10212031wiz.51.1422473787371;
+	Wed, 28 Jan 2015 11:36:27 -0800 (PST)
+Received: from bivouac.eciton.net (bivouac.eciton.net.
+	[2a00:1098:0:86:1000:23:0:2])
+	by mx.google.com with ESMTPSA id e4sm7376931wjw.48.2015.01.28.11.36.26
+	(version=TLSv1.2 cipher=RC4-SHA bits=128/128);
+	Wed, 28 Jan 2015 11:36:26 -0800 (PST)
+Date: Wed, 28 Jan 2015 19:36:24 +0000
+From: Leif Lindholm <leif.lindholm@linaro.org>
+To: Andrei Borzenkov <arvidjaar@gmail.com>
 Subject: Re: commit 3661261f breaks arm64
-Message-ID: <20150128215856.4bc94ca7@opensuse.site>
-In-Reply-To: <20150128183359.GG4278@bivouac.eciton.net>
+Message-ID: <20150128193624.GH4278@bivouac.eciton.net>
 References: <20150128183359.GG4278@bivouac.eciton.net>
-X-Mailer: Claws Mail 3.11.0 (GTK+ 2.24.25; x86_64-suse-linux-gnu)
+	<20150128215856.4bc94ca7@opensuse.site>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:4010:c04::22a
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20150128215856.4bc94ca7@opensuse.site>
+User-Agent: Mutt/1.5.21 (2010-09-15)
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+	[fuzzy]
+X-Received-From: 209.85.212.178
 Cc: grub-devel@gnu.org
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
@@ -58,54 +63,60 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 28 Jan 2015 18:59:09 -0000
+X-List-Received-Date: Wed, 28 Jan 2015 19:36:34 -0000
 
-=D0=92 Wed, 28 Jan 2015 18:33:59 +0000
-Leif Lindholm <leif.lindholm@linaro.org> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
+On Wed, Jan 28, 2015 at 09:58:56PM +0300, Andrei Borzenkov wrote:
+> В Wed, 28 Jan 2015 18:33:59 +0000
+> Leif Lindholm <leif.lindholm@linaro.org> пишет:
+> 
+> > commit 3661261fe17a8fe19681073889b5b36ec1ee823d,
+> > "Always add -msoft-float to avoid compiler generating float
+> > arithmetics." breaks the arm64 build.
+> > 
+> > -msoft-float is not a valid command line option for aarch64 (as far as
+> > I can see, it is technically a target-specific option which just
+> > happens to exist for most targets - including arm).
+> > 
+> > This setting will need to be conditionalised somehow.
+> > An option that works for arm64 is -march=armv8-a+nofp+nosimd.
+> > 
+> > Would something like this be an acceptable workaround?:
+> > 
+> > diff --git a/configure.ac b/configure.ac
+> > index a3bca06..c99e1ea 100644
+> > --- a/configure.ac
+> > +++ b/configure.ac
+> > @@ -678,7 +678,11 @@ fi
+> >  # that floats are a good fit to run instead of what's written in the
+> >  # code.
+> >  # Given that floating point unit is disabled (if present to begin
+> >  # with)
+> >  # when GRUB is running which may result in various hard crashes.
+> > -TARGET_CFLAGS="$TARGET_CFLAGS -msoft-float"
+> > +if ( test "x$target_cpu" = xarm64 ); then
+> 
+> Why subshell?
 
-> commit 3661261fe17a8fe19681073889b5b36ec1ee823d,
-> "Always add -msoft-float to avoid compiler generating float
-> arithmetics." breaks the arm64 build.
->=20
-> -msoft-float is not a valid command line option for aarch64 (as far as
-> I can see, it is technically a target-specific option which just
-> happens to exist for most targets - including arm).
->=20
-> This setting will need to be conditionalised somehow.
-> An option that works for arm64 is -march=3Darmv8-a+nofp+nosimd.
->=20
-> Would something like this be an acceptable workaround?:
->=20
-> diff --git a/configure.ac b/configure.ac
-> index a3bca06..c99e1ea 100644
-> --- a/configure.ac
-> +++ b/configure.ac
-> @@ -678,7 +678,11 @@ fi
->  # that floats are a good fit to run instead of what's written in the
->  # code.
->  # Given that floating point unit is disabled (if present to begin
->  # with)
->  # when GRUB is running which may result in various hard crashes.
-> -TARGET_CFLAGS=3D"$TARGET_CFLAGS -msoft-float"
-> +if ( test "x$target_cpu" =3D xarm64 ); then
+Brainless cargo culting to look similar to the preceding $target_cpu
+checker, which actually does something relevant with its subshell.
 
-Why subshell?
-
-> +  TARGET_CFLAGS=3D"$TARGET_CFLAGS -march=3Darmv8-a+nofp+nosimd"
-> +else
-> +  TARGET_CFLAGS=3D"$TARGET_CFLAGS -msoft-float"
-> +fi
-> =20
->  # By default, GCC 4.4 generates .eh_frame sections containing unwind
->  # information in some cases where it previously did not. GRUB doesn't
->  # need
->=20
-> /
->     Leif
->=20
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
-
+If I drop that, is that an acceptable fix?
+ 
+> > +  TARGET_CFLAGS="$TARGET_CFLAGS -march=armv8-a+nofp+nosimd"
+> > +else
+> > +  TARGET_CFLAGS="$TARGET_CFLAGS -msoft-float"
+> > +fi
+> >  
+> >  # By default, GCC 4.4 generates .eh_frame sections containing unwind
+> >  # information in some cases where it previously did not. GRUB doesn't
+> >  # need
+> > 
+> > /
+> >     Leif
+> > 
+> > _______________________________________________
+> > Grub-devel mailing list
+> > Grub-devel@gnu.org
+> > https://lists.gnu.org/mailman/listinfo/grub-devel
+> 
 
