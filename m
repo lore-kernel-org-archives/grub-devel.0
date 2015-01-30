@@ -1,44 +1,44 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1YHFml-000273-Pa
-	for mharc-grub-devel@gnu.org; Fri, 30 Jan 2015 12:55:15 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:39691)
+	id 1YHFmr-0002Hn-8Y
+	for mharc-grub-devel@gnu.org; Fri, 30 Jan 2015 12:55:21 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:39721)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1YHFmf-0001w8-6U
-	for grub-devel@gnu.org; Fri, 30 Jan 2015 12:55:14 -0500
+	(envelope-from <daniel.kiper@oracle.com>) id 1YHFmi-00023N-Mr
+	for grub-devel@gnu.org; Fri, 30 Jan 2015 12:55:18 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1YHFmZ-0007R1-0H
-	for grub-devel@gnu.org; Fri, 30 Jan 2015 12:55:09 -0500
-Received: from userp1040.oracle.com ([156.151.31.81]:36615)
+	(envelope-from <daniel.kiper@oracle.com>) id 1YHFme-0007eF-Le
+	for grub-devel@gnu.org; Fri, 30 Jan 2015 12:55:12 -0500
+Received: from aserp1040.oracle.com ([141.146.126.69]:22573)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1YHFmY-0007Pg-LU
-	for grub-devel@gnu.org; Fri, 30 Jan 2015 12:55:02 -0500
+	(envelope-from <daniel.kiper@oracle.com>) id 1YHFme-0007dm-Ej
+	for grub-devel@gnu.org; Fri, 30 Jan 2015 12:55:08 -0500
 Received: from acsinet21.oracle.com (acsinet21.oracle.com [141.146.126.237])
-	by userp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
-	ESMTP id t0UHsu8O002651
+	by aserp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
+	ESMTP id t0UHt0LS013553
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK);
-	Fri, 30 Jan 2015 17:54:57 GMT
-Received: from aserz7021.oracle.com (aserz7021.oracle.com [141.146.126.230])
+	Fri, 30 Jan 2015 17:55:00 GMT
+Received: from aserz7022.oracle.com (aserz7022.oracle.com [141.146.126.231])
 	by acsinet21.oracle.com (8.14.4+Sun/8.14.4) with ESMTP id
-	t0UHstbF023001
+	t0UHsxEe023266
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=FAIL);
-	Fri, 30 Jan 2015 17:54:55 GMT
+	Fri, 30 Jan 2015 17:54:59 GMT
 Received: from abhmp0014.oracle.com (abhmp0014.oracle.com [141.146.116.20])
-	by aserz7021.oracle.com (8.14.4+Sun/8.14.4) with ESMTP id
-	t0UHstgV022990; Fri, 30 Jan 2015 17:54:55 GMT
+	by aserz7022.oracle.com (8.14.4+Sun/8.14.4) with ESMTP id
+	t0UHsx4H009311; Fri, 30 Jan 2015 17:54:59 GMT
 Received: from olila.local.net-space.pl (/10.175.253.219)
 	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Fri, 30 Jan 2015 09:54:54 -0800
+	with ESMTP ; Fri, 30 Jan 2015 09:54:58 -0800
 From: Daniel Kiper <daniel.kiper@oracle.com>
 To: xen-devel@lists.xenproject.org, grub-devel@gnu.org
-Subject: [PATCH 04/18] xen/x86: add multiboot2 protocol support
-Date: Fri, 30 Jan 2015 18:54:08 +0100
-Message-Id: <1422640462-28103-5-git-send-email-daniel.kiper@oracle.com>
+Subject: [PATCH 05/18] efi: split efi_enabled to efi_platform and efi_loader
+Date: Fri, 30 Jan 2015 18:54:09 +0100
+Message-Id: <1422640462-28103-6-git-send-email-daniel.kiper@oracle.com>
 X-Mailer: git-send-email 1.7.10.4
 In-Reply-To: <1422640462-28103-1-git-send-email-daniel.kiper@oracle.com>
 References: <1422640462-28103-1-git-send-email-daniel.kiper@oracle.com>
 X-Source-IP: acsinet21.oracle.com [141.146.126.237]
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
-X-Received-From: 156.151.31.81
+X-Received-From: 141.146.126.69
 Cc: jgross@suse.com, keir@xen.org, ian.campbell@citrix.com,
 	andrew.cooper3@citrix.com, stefano.stabellini@eu.citrix.com,
 	roy.franz@linaro.org, ning.sun@intel.com,
@@ -57,613 +57,222 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 30 Jan 2015 17:55:14 -0000
+X-List-Received-Date: Fri, 30 Jan 2015 17:55:18 -0000
 
-Add multiboot2 protocol support. Alter min memory limit handling as we
-now may not find it from either multiboot (v1) or multiboot2.
-
-This way we are laying the foundation for EFI + GRUB2 + Xen development.
+We need more fine grained knowledge about EFI environment and check
+for EFI platform and EFI loader separately to properly support
+multiboot2 protocol. In general Xen loaded by this protocol uses
+memory mappings and loaded modules in simliar way to Xen loaded
+by multiboot (v1) protocol. Hence, split efi_enabled to efi_platform
+and efi_loader.
 
 Signed-off-by: Daniel Kiper <daniel.kiper@oracle.com>
 ---
- xen/arch/x86/boot/Makefile        |    3 +-
- xen/arch/x86/boot/head.S          |  104 ++++++++++++++++++++--
- xen/arch/x86/boot/reloc.c         |  174 ++++++++++++++++++++++++++++++++-----
- xen/arch/x86/x86_64/asm-offsets.c |    6 ++
- xen/include/xen/multiboot2.h      |  169 +++++++++++++++++++++++++++++++++++
- 5 files changed, 429 insertions(+), 27 deletions(-)
- create mode 100644 xen/include/xen/multiboot2.h
+ xen/arch/x86/dmi_scan.c    |    4 ++--
+ xen/arch/x86/domain_page.c |    2 +-
+ xen/arch/x86/efi/stub.c    |    5 +++--
+ xen/arch/x86/mpparse.c     |    4 ++--
+ xen/arch/x86/setup.c       |    8 ++++----
+ xen/arch/x86/time.c        |    2 +-
+ xen/common/efi/boot.c      |    5 +++++
+ xen/common/efi/runtime.c   |    5 +++--
+ xen/drivers/acpi/osl.c     |    2 +-
+ xen/include/xen/efi.h      |    6 +++++-
+ 10 files changed, 27 insertions(+), 16 deletions(-)
 
-diff --git a/xen/arch/x86/boot/Makefile b/xen/arch/x86/boot/Makefile
-index 5fdb5ae..0efa7d2 100644
---- a/xen/arch/x86/boot/Makefile
-+++ b/xen/arch/x86/boot/Makefile
-@@ -1,6 +1,7 @@
- obj-bin-y += head.o
+diff --git a/xen/arch/x86/dmi_scan.c b/xen/arch/x86/dmi_scan.c
+index 500133a..63b976c 100644
+--- a/xen/arch/x86/dmi_scan.c
++++ b/xen/arch/x86/dmi_scan.c
+@@ -150,7 +150,7 @@ int __init dmi_get_table(u32 *base, u32 *len)
+ 	struct dmi_eps eps;
+ 	char __iomem *p, *q;
  
--RELOC_DEPS = $(BASEDIR)/include/asm-x86/config.h $(BASEDIR)/include/xen/multiboot.h
-+RELOC_DEPS = $(BASEDIR)/include/asm-x86/config.h $(BASEDIR)/include/xen/compiler.h \
-+	     $(BASEDIR)/include/xen/multiboot.h $(BASEDIR)/include/xen/multiboot2.h
+-	if (efi_enabled) {
++	if (efi_platform) {
+ 		if (!efi_dmi_size)
+ 			return -1;
+ 		*base = efi_dmi_address;
+@@ -516,7 +516,7 @@ static void __init dmi_decode(struct dmi_header *dm)
  
- head.o: reloc.S
- 
-diff --git a/xen/arch/x86/boot/head.S b/xen/arch/x86/boot/head.S
-index 6180783..7861057 100644
---- a/xen/arch/x86/boot/head.S
-+++ b/xen/arch/x86/boot/head.S
-@@ -1,5 +1,6 @@
- #include <xen/config.h>
- #include <xen/multiboot.h>
-+#include <xen/multiboot2.h>
- #include <public/xen.h>
- #include <asm/asm_defns.h>
- #include <asm/desc.h>
-@@ -32,6 +33,59 @@ ENTRY(start)
-         .long   MULTIBOOT_HEADER_FLAGS
-         /* Checksum: must be the negated sum of the first two fields. */
-         .long   -(MULTIBOOT_HEADER_MAGIC + MULTIBOOT_HEADER_FLAGS)
-+ 
-+/*** MULTIBOOT2 HEADER ****/
-+/* Some ideas are taken from grub-2.00/grub-core/tests/boot/kernel-i386.S file. */
-+        .align  MULTIBOOT2_HEADER_ALIGN
-+
-+.Lmultiboot2_header:
-+        /* Magic number indicating a Multiboot2 header. */
-+        .long   MULTIBOOT2_HEADER_MAGIC
-+        /* Architecture: i386. */
-+        .long   MULTIBOOT2_ARCHITECTURE_I386
-+        /* Multiboot2 header length. */
-+        .long   .Lmultiboot2_header_end - .Lmultiboot2_header
-+        /* Multiboot2 header checksum. */
-+        .long   -(MULTIBOOT2_HEADER_MAGIC + MULTIBOOT2_ARCHITECTURE_I386 + \
-+                        (.Lmultiboot2_header_end - .Lmultiboot2_header))
-+
-+        /* Multiboot2 tags... */
-+.Lmultiboot2_info_req:
-+        /* Multiboot2 information request tag. */
-+        .short  MULTIBOOT2_HEADER_TAG_INFORMATION_REQUEST
-+        .short  MULTIBOOT2_HEADER_TAG_REQUIRED
-+        .long   .Lmultiboot2_info_req_end - .Lmultiboot2_info_req
-+        .long   MULTIBOOT2_TAG_TYPE_BASIC_MEMINFO
-+        .long   MULTIBOOT2_TAG_TYPE_MMAP
-+.Lmultiboot2_info_req_end:
-+
-+        .align  MULTIBOOT2_TAG_ALIGN
-+        .short  MULTIBOOT2_HEADER_TAG_MODULE_ALIGN
-+        .short  MULTIBOOT2_HEADER_TAG_REQUIRED
-+        .long   8 /* Tag size. */
-+
-+        /* Console flags tag. */
-+        .align  MULTIBOOT2_TAG_ALIGN
-+        .short  MULTIBOOT2_HEADER_TAG_CONSOLE_FLAGS
-+        .short  MULTIBOOT2_HEADER_TAG_OPTIONAL
-+        .long   12 /* Tag size. */
-+        .long   MULTIBOOT2_CONSOLE_FLAGS_EGA_TEXT_SUPPORTED
-+
-+        /* Framebuffer tag. */
-+        .align  MULTIBOOT2_TAG_ALIGN
-+        .short  MULTIBOOT2_HEADER_TAG_FRAMEBUFFER
-+        .short  MULTIBOOT2_HEADER_TAG_OPTIONAL
-+        .long   20 /* Tag size. */
-+        .long   0 /* Number of the columns - no preference. */
-+        .long   0 /* Number of the lines - no preference. */
-+        .long   0 /* Number of bits per pixel - no preference. */
-+
-+        /* Multiboot2 header end tag. */
-+        .align  MULTIBOOT2_TAG_ALIGN
-+        .short  MULTIBOOT2_HEADER_TAG_END
-+        .short  0
-+        .long   8 /* Tag size. */
-+.Lmultiboot2_header_end:
- 
-         .section .init.rodata, "a", @progbits
-         .align 4
-@@ -81,10 +135,51 @@ __start:
-         mov     %ecx,%es
-         mov     %ecx,%ss
- 
-+        /* Bootloaders may set multiboot[12].mem_lower to a nonzero value */
-+        xor     %edx,%edx
-+
-         /* Check for Multiboot bootloader */
-         cmp     $MULTIBOOT_BOOTLOADER_MAGIC,%eax
--        jne     not_multiboot
-+        je      multiboot1_proto
- 
-+        /* Check for Multiboot2 bootloader */
-+        cmp     $MULTIBOOT2_BOOTLOADER_MAGIC,%eax
-+        je      multiboot2_proto
-+
-+        jmp     not_multiboot
-+
-+multiboot1_proto:
-+        /* Get mem_lower from Multiboot information */
-+        testb   $MBI_MEMLIMITS,(%ebx)
-+        jz      trampoline_setup    /* not available? BDA value will be fine */
-+
-+        mov     MB_mem_lower(%ebx),%edx
-+        jmp     trampoline_setup
-+
-+multiboot2_proto:
-+        /* Skip Multiboot2 information fixed part */
-+        lea     MB2_fixed_sizeof(%ebx),%ecx
-+
-+0:
-+        /* Get mem_lower from Multiboot2 information */
-+        cmpl    $MULTIBOOT2_TAG_TYPE_BASIC_MEMINFO,(%ecx)
-+        jne     1f
-+
-+        mov     MB2_mem_lower(%ecx),%edx
-+        jmp     trampoline_setup
-+
-+1:
-+        /* Is it the end of Multiboot2 information? */
-+        cmpl    $MULTIBOOT2_TAG_TYPE_END,(%ecx)
-+        je      trampoline_setup
-+
-+        /* Go to next Multiboot2 information tag */
-+        add     MB2_tag_size(%ecx),%ecx
-+        add     $(MULTIBOOT2_TAG_ALIGN-1),%ecx
-+        and     $~(MULTIBOOT2_TAG_ALIGN-1),%ecx
-+        jmp     0b
-+
-+trampoline_setup:
-         /* Set up trampoline segment 64k below EBDA */
-         movzwl  0x40e,%ecx          /* EBDA segment */
-         cmp     $0xa000,%ecx        /* sanity check (high) */
-@@ -99,9 +194,6 @@ __start:
-          * Compare the value in the BDA with the information from the
-          * multiboot structure (if available) and use the smallest.
-          */
--        testb   $MBI_MEMLIMITS,(%ebx)
--        jz      2f                  /* not available? BDA value will be fine */
--        mov     MB_mem_lower(%ebx),%edx
-         cmp     $0x100,%edx         /* is the multiboot value too small? */
-         jb      2f                  /* if so, do not use it */
-         shl     $10-4,%edx
-@@ -118,9 +210,9 @@ __start:
- 
-         /* Save the Multiboot info struct (after relocation) for later use. */
-         mov     $sym_phys(cpu0_stack)+1024,%esp
--        mov     %ecx,%eax
-+        push    %eax                /* Multiboot magic */
-         push    %ebx                /* Multiboot information address */
--        call    reloc               /* %eax contains trampoline address */
-+        call    reloc               /* %ecx contains trampoline address */
-         mov     %eax,sym_phys(multiboot_ptr)
- 
-         /* Initialize BSS (no nasty surprises!) */
-diff --git a/xen/arch/x86/boot/reloc.c b/xen/arch/x86/boot/reloc.c
-index f964cda..4b89838 100644
---- a/xen/arch/x86/boot/reloc.c
-+++ b/xen/arch/x86/boot/reloc.c
-@@ -5,19 +5,26 @@
-  * and modules. This is most easily done early with paging disabled.
-  *
-  * Copyright (c) 2009, Citrix Systems, Inc.
-+ * Copyright (c) 2013, 2014, 2015 Oracle Corp.
-  *
-  * Authors:
-  *    Keir Fraser <keir@xen.org>
-+ *    Daniel Kiper
-  */
- 
--/* entered with %eax = BOOT_TRAMPOLINE */
-+/*
-+ * This entry point is entered from xen/arch/x86/boot/head.S with:
-+ *   - %eax = MULTIBOOT_MAGIC,
-+ *   - %ebx = MULTIBOOT_INFORMATION_ADDRESS,
-+ *   - %ecx = BOOT_TRAMPOLINE.
-+ */
- asm (
-     "    .text                         \n"
-     "    .globl _start                 \n"
-     "_start:                           \n"
-     "    call 1f                       \n"
-     "1:  pop  %ebx                     \n"
--    "    mov  %eax,alloc-1b(%ebx)      \n"
-+    "    mov  %ecx,alloc-1b(%ebx)      \n"
-     "    jmp  reloc                    \n"
-     );
- 
-@@ -31,7 +38,16 @@ asm (
-     );
- 
- typedef unsigned int u32;
-+typedef unsigned long long u64;
-+
-+#include "../../../include/xen/compiler.h"
- #include "../../../include/xen/multiboot.h"
-+#include "../../../include/xen/multiboot2.h"
-+
-+#define ALIGN_UP(addr, align) \
-+                (((addr) + (typeof(addr))(align) - 1) & ~((typeof(addr))(align) - 1))
-+
-+#define get_mb2_data(tag, type, member) (((type *)(tag))->member)
- 
- static u32 alloc_struct(u32 bytes)
+ void __init dmi_scan_machine(void)
  {
-@@ -49,6 +65,11 @@ static u32 alloc_struct(u32 bytes)
-     return s;
- }
- 
-+static void zero_struct(u32 s, u32 bytes)
-+{
-+    asm volatile("rep stosb" : "+D" (s), "+c" (bytes) : "a" (0) : "memory");
-+}
-+
- static u32 copy_struct(u32 src, u32 bytes)
- {
-     u32 dst, dst_asm;
-@@ -74,40 +95,153 @@ static u32 copy_string(u32 src)
-     return copy_struct(src, p - (char *)src + 1);
- }
- 
--multiboot_info_t *reloc(multiboot_info_t *mbi_old)
-+static multiboot_info_t *mbi_mbi(void *mbi_in)
- {
--    multiboot_info_t *mbi = (multiboot_info_t *)copy_struct((u32)mbi_old, sizeof(*mbi));
-     int i;
-+    multiboot_info_t *mbi_out;
- 
--    if ( mbi->flags & MBI_CMDLINE )
--        mbi->cmdline = copy_string(mbi->cmdline);
-+    mbi_out = (multiboot_info_t *)copy_struct((u32)mbi_in, sizeof(*mbi_out));
- 
--    if ( mbi->flags & MBI_MODULES )
-+    if ( mbi_out->flags & MBI_CMDLINE )
-+        mbi_out->cmdline = copy_string(mbi_out->cmdline);
-+
-+    if ( mbi_out->flags & MBI_MODULES )
-     {
-         module_t *mods = (module_t *)copy_struct(
--            mbi->mods_addr, mbi->mods_count * sizeof(module_t));
-+            mbi_out->mods_addr, mbi_out->mods_count * sizeof(module_t));
- 
--        mbi->mods_addr = (u32)mods;
-+        mbi_out->mods_addr = (u32)mods;
- 
--        for ( i = 0; i < mbi->mods_count; i++ )
-+        for ( i = 0; i < mbi_out->mods_count; i++ )
-         {
-             if ( mods[i].string )
-                 mods[i].string = copy_string(mods[i].string);
-         }
+-	if ((!efi_enabled ? dmi_iterate(dmi_decode) :
++	if ((!efi_platform ? dmi_iterate(dmi_decode) :
+ 	                    dmi_efi_iterate(dmi_decode)) == 0)
+  		dmi_check_system(dmi_blacklist);
+ 	else
+diff --git a/xen/arch/x86/domain_page.c b/xen/arch/x86/domain_page.c
+index 158a164..5d4564c 100644
+--- a/xen/arch/x86/domain_page.c
++++ b/xen/arch/x86/domain_page.c
+@@ -45,7 +45,7 @@ static inline struct vcpu *mapcache_current_vcpu(void)
+             sync_local_execstate();
+         /* We must now be running on the idle page table. */
+         ASSERT((cr3 = read_cr3()) == __pa(idle_pg_table) ||
+-               (efi_enabled && cr3 == efi_rs_page_table()));
++               (efi_platform && cr3 == efi_rs_page_table()));
      }
  
--    if ( mbi->flags & MBI_MEMMAP )
--        mbi->mmap_addr = copy_struct(mbi->mmap_addr, mbi->mmap_length);
-+    if ( mbi_out->flags & MBI_MEMMAP )
-+        mbi_out->mmap_addr = copy_struct(mbi_out->mmap_addr, mbi_out->mmap_length);
+     return v;
+diff --git a/xen/arch/x86/efi/stub.c b/xen/arch/x86/efi/stub.c
+index b8f49f8..5060e6f 100644
+--- a/xen/arch/x86/efi/stub.c
++++ b/xen/arch/x86/efi/stub.c
+@@ -3,8 +3,9 @@
+ #include <xen/init.h>
+ #include <xen/lib.h>
  
--    if ( mbi->flags & MBI_LOADERNAME )
--        mbi->boot_loader_name = copy_string(mbi->boot_loader_name);
-+    if ( mbi_out->flags & MBI_LOADERNAME )
-+        mbi_out->boot_loader_name = copy_string(mbi_out->boot_loader_name);
+-#ifndef efi_enabled
+-const bool_t efi_enabled = 0;
++#ifndef efi_platform
++bool_t efi_platform = 0;
++bool_t efi_loader = 0;
+ #endif
  
-     /* Mask features we don't understand or don't relocate. */
--    mbi->flags &= (MBI_MEMLIMITS |
--                   MBI_CMDLINE |
--                   MBI_MODULES |
--                   MBI_MEMMAP |
--                   MBI_LOADERNAME);
-+    mbi_out->flags &= (MBI_MEMLIMITS |
-+                       MBI_CMDLINE |
-+                       MBI_MODULES |
-+                       MBI_MEMMAP |
-+                       MBI_LOADERNAME);
+ void __init efi_init_memory(void) { }
+diff --git a/xen/arch/x86/mpparse.c b/xen/arch/x86/mpparse.c
+index a38e016..c4e3041 100644
+--- a/xen/arch/x86/mpparse.c
++++ b/xen/arch/x86/mpparse.c
+@@ -540,7 +540,7 @@ static inline void __init construct_default_ISA_mptable(int mpc_default_type)
  
--    return mbi;
-+    return mbi_out;
-+}
-+
-+static multiboot_info_t *mbi2_mbi(void *mbi_in)
-+{
-+    module_t *mbi_out_mods;
-+    memory_map_t *mmap_dst;
-+    multiboot2_memory_map_t *mmap_src;
-+    multiboot2_tag_t *tag;
-+    multiboot_info_t *mbi_out;
-+    u32 ptr;
-+    unsigned int i, mod_idx = 0;
-+
-+    mbi_out = (multiboot_info_t *)alloc_struct(sizeof(*mbi_out));
-+    zero_struct((u32)mbi_out, sizeof(*mbi_out));
-+
-+    /* Skip Multiboot2 information fixed part. */
-+    tag = mbi_in + sizeof(multiboot2_fixed_t);
-+
-+    for ( ; ; )
-+    {
-+        if ( tag->type == MULTIBOOT2_TAG_TYPE_MODULE )
-+            ++mbi_out->mods_count;
-+        else if ( tag->type == MULTIBOOT2_TAG_TYPE_END )
-+        {
-+            mbi_out->flags = MBI_MODULES;
-+            mbi_out->mods_addr = alloc_struct(mbi_out->mods_count * sizeof(module_t));
-+            mbi_out_mods = (module_t *)mbi_out->mods_addr;
-+            break;
-+        }
-+
-+        /* Go to next Multiboot2 information tag. */
-+        tag = (multiboot2_tag_t *)(ALIGN_UP((u32)tag + tag->size, MULTIBOOT2_TAG_ALIGN));
-+    }
-+
-+    /* Skip Multiboot2 information fixed part. */
-+    tag = mbi_in + sizeof(multiboot2_fixed_t);
-+
-+    for ( ; ; )
-+    {
-+        switch ( tag->type )
-+        {
-+        case MULTIBOOT2_TAG_TYPE_BOOT_LOADER_NAME:
-+            mbi_out->flags |= MBI_LOADERNAME;
-+            ptr = (u32)get_mb2_data(tag, multiboot2_tag_string_t, string);
-+            mbi_out->boot_loader_name = copy_string(ptr);
-+            break;
-+
-+        case MULTIBOOT2_TAG_TYPE_CMDLINE:
-+            mbi_out->flags |= MBI_CMDLINE;
-+            ptr = (u32)get_mb2_data(tag, multiboot2_tag_string_t, string);
-+            mbi_out->cmdline = copy_string(ptr);
-+            break;
-+
-+        case MULTIBOOT2_TAG_TYPE_BASIC_MEMINFO:
-+            mbi_out->flags |= MBI_MEMLIMITS;
-+            mbi_out->mem_lower = get_mb2_data(tag, multiboot2_tag_basic_meminfo_t, mem_lower);
-+            mbi_out->mem_upper = get_mb2_data(tag, multiboot2_tag_basic_meminfo_t, mem_upper);
-+            break;
-+
-+        case MULTIBOOT2_TAG_TYPE_MMAP:
-+            mbi_out->flags |= MBI_MEMMAP;
-+            mbi_out->mmap_length = get_mb2_data(tag, multiboot2_tag_mmap_t, size);
-+            mbi_out->mmap_length -= sizeof(multiboot2_tag_mmap_t);
-+            mbi_out->mmap_length += sizeof(((multiboot2_tag_mmap_t){0}).entries);
-+            mbi_out->mmap_length /= get_mb2_data(tag, multiboot2_tag_mmap_t, entry_size);
-+            mbi_out->mmap_length *= sizeof(memory_map_t);
-+
-+            mbi_out->mmap_addr = alloc_struct(mbi_out->mmap_length);
-+
-+            mmap_src = get_mb2_data(tag, multiboot2_tag_mmap_t, entries);
-+            mmap_dst = (memory_map_t *)mbi_out->mmap_addr;
-+
-+            for ( i = 0; i < mbi_out->mmap_length / sizeof(memory_map_t); ++i )
-+            {
-+                mmap_dst[i].size = sizeof(memory_map_t);
-+                mmap_dst[i].size -= sizeof(((memory_map_t){0}).size);
-+                mmap_dst[i].base_addr_low = (u32)mmap_src[i].addr;
-+                mmap_dst[i].base_addr_high = (u32)(mmap_src[i].addr >> 32);
-+                mmap_dst[i].length_low = (u32)mmap_src[i].len;
-+                mmap_dst[i].length_high = (u32)(mmap_src[i].len >> 32);
-+                mmap_dst[i].type = mmap_src[i].type;
-+            }
-+            break;
-+
-+        case MULTIBOOT2_TAG_TYPE_MODULE:
-+            mbi_out_mods[mod_idx].mod_start = get_mb2_data(tag, multiboot2_tag_module_t, mod_start);
-+            mbi_out_mods[mod_idx].mod_end = get_mb2_data(tag, multiboot2_tag_module_t, mod_end);
-+            ptr = (u32)get_mb2_data(tag, multiboot2_tag_module_t, cmdline);
-+            mbi_out_mods[mod_idx].string = copy_string(ptr);
-+            mbi_out_mods[mod_idx].reserved = 0;
-+            ++mod_idx;
-+            break;
-+
-+        case MULTIBOOT2_TAG_TYPE_END:
-+            return mbi_out;
-+
-+        default:
-+            break;
-+        }
-+
-+        /* Go to next Multiboot2 information tag. */
-+        tag = (multiboot2_tag_t *)(ALIGN_UP((u32)tag + tag->size, MULTIBOOT2_TAG_ALIGN));
-+    }
-+}
-+
-+static multiboot_info_t __used *reloc(void *mbi_in, u32 mb_magic)
-+{
-+    if ( mb_magic == MULTIBOOT2_BOOTLOADER_MAGIC )
-+        return mbi2_mbi(mbi_in);
-+    else
-+        return mbi_mbi(mbi_in);
+ static __init void efi_unmap_mpf(void)
+ {
+-	if (efi_enabled)
++	if (efi_platform)
+ 		__set_fixmap(FIX_EFI_MPF, 0, 0);
  }
-diff --git a/xen/arch/x86/x86_64/asm-offsets.c b/xen/arch/x86/x86_64/asm-offsets.c
-index 447c650..ca3712f 100644
---- a/xen/arch/x86/x86_64/asm-offsets.c
-+++ b/xen/arch/x86/x86_64/asm-offsets.c
-@@ -13,6 +13,7 @@
- #include <asm/fixmap.h>
- #include <asm/hardirq.h>
- #include <xen/multiboot.h>
-+#include <xen/multiboot2.h>
  
- #define DEFINE(_sym, _val)                                                 \
-     asm volatile ("\n.ascii\"==>#define " #_sym " %0 /* " #_val " */<==\"" \
-@@ -166,4 +167,9 @@ void __dummy__(void)
-     OFFSET(MB_flags, multiboot_info_t, flags);
-     OFFSET(MB_cmdline, multiboot_info_t, cmdline);
-     OFFSET(MB_mem_lower, multiboot_info_t, mem_lower);
-+    BLANK();
+@@ -698,7 +698,7 @@ void __init find_smp_config (void)
+ {
+ 	unsigned int address;
+ 
+-	if (efi_enabled) {
++	if (efi_platform) {
+ 		efi_check_config();
+ 		return;
+ 	}
+diff --git a/xen/arch/x86/setup.c b/xen/arch/x86/setup.c
+index c27c49c..711fdb0 100644
+--- a/xen/arch/x86/setup.c
++++ b/xen/arch/x86/setup.c
+@@ -431,7 +431,7 @@ static void __init parse_video_info(void)
+     struct boot_video_info *bvi = &bootsym(boot_vid_info);
+ 
+     /* The EFI loader fills vga_console_info directly. */
+-    if ( efi_enabled )
++    if ( efi_platform )
+         return;
+ 
+     if ( (bvi->orig_video_isVGA == 1) && (bvi->orig_video_mode == 3) )
+@@ -663,7 +663,7 @@ void __init noreturn __start_xen(unsigned long mbi_p)
+     if ( ((unsigned long)cpu0_stack & (STACK_SIZE-1)) != 0 )
+         panic("Misaligned CPU0 stack.");
+ 
+-    if ( efi_enabled )
++    if ( efi_loader )
+     {
+         set_pdx_range(xen_phys_start >> PAGE_SHIFT,
+                       (xen_phys_start + BOOTSTRAP_MAP_BASE) >> PAGE_SHIFT);
+@@ -774,7 +774,7 @@ void __init noreturn __start_xen(unsigned long mbi_p)
+      * we can relocate the dom0 kernel and other multiboot modules. Also, on
+      * x86/64, we relocate Xen to higher memory.
+      */
+-    for ( i = 0; !efi_enabled && i < mbi->mods_count; i++ )
++    for ( i = 0; !efi_loader && i < mbi->mods_count; i++ )
+     {
+         if ( mod[i].mod_start & (PAGE_SIZE - 1) )
+             panic("Bootloader didn't honor module alignment request.");
+@@ -962,7 +962,7 @@ void __init noreturn __start_xen(unsigned long mbi_p)
+ 
+     if ( !xen_phys_start )
+         panic("Not enough memory to relocate Xen.");
+-    reserve_e820_ram(&boot_e820, efi_enabled ? mbi->mem_upper : __pa(&_start),
++    reserve_e820_ram(&boot_e820, efi_loader ? mbi->mem_upper : __pa(&_start),
+                      __pa(&_end));
+ 
+     /* Late kexec reservation (dynamic start address). */
+diff --git a/xen/arch/x86/time.c b/xen/arch/x86/time.c
+index 74c01e3..cdd17cb 100644
+--- a/xen/arch/x86/time.c
++++ b/xen/arch/x86/time.c
+@@ -689,7 +689,7 @@ static unsigned long get_cmos_time(void)
+     static bool_t __read_mostly cmos_rtc_probe;
+     boolean_param("cmos-rtc-probe", cmos_rtc_probe);
+ 
+-    if ( efi_enabled )
++    if ( efi_platform )
+     {
+         res = efi_get_time();
+         if ( res )
+diff --git a/xen/common/efi/boot.c b/xen/common/efi/boot.c
+index ac6881e..8aafcfd 100644
+--- a/xen/common/efi/boot.c
++++ b/xen/common/efi/boot.c
+@@ -708,6 +708,11 @@ efi_start(EFI_HANDLE ImageHandle, EFI_SYSTEM_TABLE *SystemTable)
+     char *option_str;
+     bool_t use_cfg_file;
+ 
++#ifndef CONFIG_ARM /* TODO - disabled until implemented on ARM */
++    efi_platform = 1;
++    efi_loader = 1;
++#endif
 +
-+    DEFINE(MB2_fixed_sizeof, sizeof(multiboot2_fixed_t));
-+    OFFSET(MB2_tag_size, multiboot2_tag_t, size);
-+    OFFSET(MB2_mem_lower, multiboot2_tag_basic_meminfo_t, mem_lower);
- }
-diff --git a/xen/include/xen/multiboot2.h b/xen/include/xen/multiboot2.h
-new file mode 100644
-index 0000000..09ee64e
---- /dev/null
-+++ b/xen/include/xen/multiboot2.h
-@@ -0,0 +1,169 @@
-+/*
-+ *  Copyright (C) 1999,2003,2007,2008,2009,2010  Free Software Foundation, Inc.
-+ *
-+ *  multiboot2.h - Multiboot 2 header file.
-+ *
-+ *  Based on grub-2.00/include/multiboot2.h file.
-+ *
-+ *  Permission is hereby granted, free of charge, to any person obtaining a copy
-+ *  of this software and associated documentation files (the "Software"), to
-+ *  deal in the Software without restriction, including without limitation the
-+ *  rights to use, copy, modify, merge, publish, distribute, sublicense, and/or
-+ *  sell copies of the Software, and to permit persons to whom the Software is
-+ *  furnished to do so, subject to the following conditions:
-+ *
-+ *  The above copyright notice and this permission notice shall be included in
-+ *  all copies or substantial portions of the Software.
-+ *
-+ *  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-+ *  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-+ *  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL ANY
-+ *  DEVELOPER OR DISTRIBUTOR BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
-+ *  WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
-+ *  IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-+ */
+     efi_ih = ImageHandle;
+     efi_bs = SystemTable->BootServices;
+     efi_rs = SystemTable->RuntimeServices;
+diff --git a/xen/common/efi/runtime.c b/xen/common/efi/runtime.c
+index c840e08..b229c69 100644
+--- a/xen/common/efi/runtime.c
++++ b/xen/common/efi/runtime.c
+@@ -11,13 +11,14 @@ DEFINE_XEN_GUEST_HANDLE(CHAR16);
+ #ifndef COMPAT
+ 
+ #ifdef CONFIG_ARM  /* Disabled until runtime services implemented */
+-const bool_t efi_enabled = 0;
++const bool_t efi_platform = 0;
+ #else
+ # include <asm/i387.h>
+ # include <asm/xstate.h>
+ # include <public/platform.h>
+ 
+-const bool_t efi_enabled = 1;
++bool_t efi_platform = 0;
++bool_t efi_loader = 0;
+ #endif
+ 
+ unsigned int __read_mostly efi_num_ct;
+diff --git a/xen/drivers/acpi/osl.c b/xen/drivers/acpi/osl.c
+index 93c983c..b066459 100644
+--- a/xen/drivers/acpi/osl.c
++++ b/xen/drivers/acpi/osl.c
+@@ -66,7 +66,7 @@ void __init acpi_os_vprintf(const char *fmt, va_list args)
+ 
+ acpi_physical_address __init acpi_os_get_root_pointer(void)
+ {
+-	if (efi_enabled) {
++	if (efi_platform) {
+ 		if (efi.acpi20 != EFI_INVALID_TABLE_ADDR)
+ 			return efi.acpi20;
+ 		else if (efi.acpi != EFI_INVALID_TABLE_ADDR)
+diff --git a/xen/include/xen/efi.h b/xen/include/xen/efi.h
+index 5e02724..54cd390 100644
+--- a/xen/include/xen/efi.h
++++ b/xen/include/xen/efi.h
+@@ -5,7 +5,11 @@
+ #include <xen/types.h>
+ #endif
+ 
+-extern const bool_t efi_enabled;
++/* If true then Xen runs on EFI platform. */
++extern bool_t efi_platform;
 +
-+#ifndef __MULTIBOOT2_H__
-+#define __MULTIBOOT2_H__
-+
-+/* The magic field should contain this.  */
-+#define MULTIBOOT2_HEADER_MAGIC			0xe85250d6
-+
-+/* This should be in %eax on x86 architecture.  */
-+#define MULTIBOOT2_BOOTLOADER_MAGIC		0x36d76289
-+
-+/* How many bytes from the start of the file we search for the header.  */
-+#define MULTIBOOT2_SEARCH			32768
-+
-+/* Multiboot 2 header alignment. */
-+#define MULTIBOOT2_HEADER_ALIGN			8
-+
-+/* Alignment of multiboot 2 modules.  */
-+#define MULTIBOOT2_MOD_ALIGN			0x00001000
-+
-+/* Alignment of the multiboot 2 info structure.  */
-+#define MULTIBOOT2_INFO_ALIGN			0x00000008
-+
-+/* Multiboot 2 architectures. */
-+#define MULTIBOOT2_ARCHITECTURE_I386	0
-+#define MULTIBOOT2_ARCHITECTURE_MIPS32	4
-+
-+/* Header tag types. */
-+#define MULTIBOOT2_HEADER_TAG_END			0
-+#define MULTIBOOT2_HEADER_TAG_INFORMATION_REQUEST	1
-+#define MULTIBOOT2_HEADER_TAG_ADDRESS			2
-+#define MULTIBOOT2_HEADER_TAG_ENTRY_ADDRESS		3
-+#define MULTIBOOT2_HEADER_TAG_CONSOLE_FLAGS		4
-+#define MULTIBOOT2_HEADER_TAG_FRAMEBUFFER		5
-+#define MULTIBOOT2_HEADER_TAG_MODULE_ALIGN		6
-+#define MULTIBOOT2_HEADER_TAG_EFI_BS			7
-+#define MULTIBOOT2_HEADER_TAG_ENTRY_ADDRESS_EFI32	8
-+#define MULTIBOOT2_HEADER_TAG_ENTRY_ADDRESS_EFI64	9
-+
-+/* Header tag flags. */
-+#define MULTIBOOT2_HEADER_TAG_REQUIRED	0
-+#define MULTIBOOT2_HEADER_TAG_OPTIONAL	1
-+
-+/* Header console tag console_flags. */
-+#define MULTIBOOT2_CONSOLE_FLAGS_CONSOLE_REQUIRED	1
-+#define MULTIBOOT2_CONSOLE_FLAGS_EGA_TEXT_SUPPORTED	2
-+
-+/* Flags set in the 'flags' member of the multiboot header.  */
-+#define MULTIBOOT2_TAG_TYPE_END			0
-+#define MULTIBOOT2_TAG_TYPE_CMDLINE		1
-+#define MULTIBOOT2_TAG_TYPE_BOOT_LOADER_NAME	2
-+#define MULTIBOOT2_TAG_TYPE_MODULE		3
-+#define MULTIBOOT2_TAG_TYPE_BASIC_MEMINFO	4
-+#define MULTIBOOT2_TAG_TYPE_BOOTDEV		5
-+#define MULTIBOOT2_TAG_TYPE_MMAP		6
-+#define MULTIBOOT2_TAG_TYPE_VBE			7
-+#define MULTIBOOT2_TAG_TYPE_FRAMEBUFFER		8
-+#define MULTIBOOT2_TAG_TYPE_ELF_SECTIONS	9
-+#define MULTIBOOT2_TAG_TYPE_APM			10
-+#define MULTIBOOT2_TAG_TYPE_EFI32		11
-+#define MULTIBOOT2_TAG_TYPE_EFI64		12
-+#define MULTIBOOT2_TAG_TYPE_SMBIOS		13
-+#define MULTIBOOT2_TAG_TYPE_ACPI_OLD		14
-+#define MULTIBOOT2_TAG_TYPE_ACPI_NEW		15
-+#define MULTIBOOT2_TAG_TYPE_NETWORK		16
-+#define MULTIBOOT2_TAG_TYPE_EFI_MMAP		17
-+#define MULTIBOOT2_TAG_TYPE_EFI_BS		18
-+#define MULTIBOOT2_TAG_TYPE_EFI32_IH		19
-+#define MULTIBOOT2_TAG_TYPE_EFI64_IH		20
-+
-+/* Multiboot 2 tag alignment. */
-+#define MULTIBOOT2_TAG_ALIGN			8
-+
-+/* Memory types. */
-+#define MULTIBOOT2_MEMORY_AVAILABLE		1
-+#define MULTIBOOT2_MEMORY_RESERVED		2
-+#define MULTIBOOT2_MEMORY_ACPI_RECLAIMABLE	3
-+#define MULTIBOOT2_MEMORY_NVS			4
-+#define MULTIBOOT2_MEMORY_BADRAM		5
-+
-+/* Framebuffer types. */
-+#define MULTIBOOT2_FRAMEBUFFER_TYPE_INDEXED	0
-+#define MULTIBOOT2_FRAMEBUFFER_TYPE_RGB		1
-+#define MULTIBOOT2_FRAMEBUFFER_TYPE_EGA_TEXT	2
-+
-+#ifndef __ASSEMBLY__
-+typedef struct {
-+    u32 total_size;
-+    u32 reserved;
-+} multiboot2_fixed_t;
-+
-+typedef struct {
-+    u32 type;
-+    u32 size;
-+} multiboot2_tag_t;
-+
-+typedef struct {
-+    u32 type;
-+    u32 size;
-+    char string[0];
-+} multiboot2_tag_string_t;
-+
-+typedef struct {
-+    u32 type;
-+    u32 size;
-+    u32 mem_lower;
-+    u32 mem_upper;
-+} multiboot2_tag_basic_meminfo_t;
-+
-+typedef struct __packed {
-+    u64 addr;
-+    u64 len;
-+    u32 type;
-+    u32 zero;
-+} multiboot2_memory_map_t;
-+
-+typedef struct {
-+    u32 type;
-+    u32 size;
-+    u32 entry_size;
-+    u32 entry_version;
-+    multiboot2_memory_map_t entries[0];
-+} multiboot2_tag_mmap_t;
-+
-+typedef struct {
-+    u32 type;
-+    u32 size;
-+    u64 pointer;
-+} multiboot2_tag_efi64_t;
-+
-+typedef struct {
-+    u32 type;
-+    u32 size;
-+    u64 pointer;
-+} multiboot2_tag_efi64_ih_t;
-+
-+typedef struct {
-+    u32 type;
-+    u32 size;
-+    u32 mod_start;
-+    u32 mod_end;
-+    char cmdline[0];
-+} multiboot2_tag_module_t;
-+#endif /* __ASSEMBLY__ */
-+
-+#endif /* __MULTIBOOT2_H__ */
++/* If true then Xen was loaded by native EFI loader as PE application. */
++extern bool_t efi_loader;
+ 
+ #define EFI_INVALID_TABLE_ADDR (~0UL)
+ 
 -- 
 1.7.10.4
 
