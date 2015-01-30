@@ -1,49 +1,40 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1YHFrm-0000hI-P4
-	for mharc-grub-devel@gnu.org; Fri, 30 Jan 2015 13:00:26 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:41825)
+	id 1YHFtg-0002FB-6X
+	for mharc-grub-devel@gnu.org; Fri, 30 Jan 2015 13:02:24 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:42369)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1YHFre-0000UC-PB
-	for grub-devel@gnu.org; Fri, 30 Jan 2015 13:00:25 -0500
+	(envelope-from <Andrew.Cooper3@citrix.com>) id 1YHFta-0002Eh-Kb
+	for grub-devel@gnu.org; Fri, 30 Jan 2015 13:02:22 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1YHFra-0001H0-Ov
-	for grub-devel@gnu.org; Fri, 30 Jan 2015 13:00:18 -0500
-Received: from aserp1040.oracle.com ([141.146.126.69]:25777)
+	(envelope-from <Andrew.Cooper3@citrix.com>) id 1YHFtW-0001h7-E6
+	for grub-devel@gnu.org; Fri, 30 Jan 2015 13:02:18 -0500
+Received: from smtp.citrix.com ([66.165.176.89]:19582)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1YHFra-0001Gv-JW
-	for grub-devel@gnu.org; Fri, 30 Jan 2015 13:00:14 -0500
-Received: from ucsinet21.oracle.com (ucsinet21.oracle.com [156.151.31.93])
-	by aserp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
-	ESMTP id t0UI09CV020657
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK);
-	Fri, 30 Jan 2015 18:00:10 GMT
-Received: from aserz7021.oracle.com (aserz7021.oracle.com [141.146.126.230])
-	by ucsinet21.oracle.com (8.14.4+Sun/8.14.4) with ESMTP id
-	t0UI07LT022158
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=FAIL);
-	Fri, 30 Jan 2015 18:00:08 GMT
-Received: from abhmp0016.oracle.com (abhmp0016.oracle.com [141.146.116.22])
-	by aserz7021.oracle.com (8.14.4+Sun/8.14.4) with ESMTP id
-	t0UI07iB014947; Fri, 30 Jan 2015 18:00:07 GMT
-Received: from olila.local.net-space.pl (/10.175.253.219)
-	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Fri, 30 Jan 2015 10:00:07 -0800
-From: Daniel Kiper <daniel.kiper@oracle.com>
-To: xen-devel@lists.xenproject.org, grub-devel@gnu.org
-Subject: [PATCH 5/5] multiboot2: Add tags used to pass ImageHandle to loaded
-	image
-Date: Fri, 30 Jan 2015 18:59:28 +0100
-Message-Id: <1422640768-28181-6-git-send-email-daniel.kiper@oracle.com>
-X-Mailer: git-send-email 1.7.10.4
-In-Reply-To: <1422640768-28181-1-git-send-email-daniel.kiper@oracle.com>
-References: <1422640768-28181-1-git-send-email-daniel.kiper@oracle.com>
-X-Source-IP: ucsinet21.oracle.com [156.151.31.93]
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
-X-Received-From: 141.146.126.69
-Cc: jgross@suse.com, keir@xen.org, ian.campbell@citrix.com,
-	andrew.cooper3@citrix.com, stefano.stabellini@eu.citrix.com,
-	roy.franz@linaro.org, ning.sun@intel.com,
-	david.vrabel@citrix.com, jbeulich@suse.com, phcoder@gmail.com,
+	(envelope-from <Andrew.Cooper3@citrix.com>) id 1YHFtW-0001h1-4n
+	for grub-devel@gnu.org; Fri, 30 Jan 2015 13:02:14 -0500
+X-IronPort-AV: E=Sophos;i="5.09,492,1418083200"; d="scan'208";a="221880261"
+Message-ID: <54CBC722.6010303@citrix.com>
+Date: Fri, 30 Jan 2015 18:02:10 +0000
+From: Andrew Cooper <andrew.cooper3@citrix.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:31.0) Gecko/20100101 Icedove/31.3.0
+MIME-Version: 1.0
+To: Daniel Kiper <daniel.kiper@oracle.com>, <xen-devel@lists.xenproject.org>, 
+	<grub-devel@gnu.org>
+Subject: Re: [PATCH 02/18] x86/boot/reloc: create generic alloc and copy
+	functions
+References: <1422640462-28103-1-git-send-email-daniel.kiper@oracle.com>
+	<1422640462-28103-3-git-send-email-daniel.kiper@oracle.com>
+In-Reply-To: <1422640462-28103-3-git-send-email-daniel.kiper@oracle.com>
+Content-Type: text/plain; charset="windows-1252"
+Content-Transfer-Encoding: 7bit
+X-DLP: MIA1
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 66.165.176.89
+Cc: jgross@suse.com, keir@xen.org, ian.campbell@citrix.com, phcoder@gmail.com,
+	stefano.stabellini@eu.citrix.com, roy.franz@linaro.org,
+	ning.sun@intel.com, david.vrabel@citrix.com, jbeulich@suse.com,
 	qiaowei.ren@intel.com, richard.l.maliszewski@intel.com,
 	gang.wei@intel.com, fu.wei@linaro.org
 X-BeenThere: grub-devel@gnu.org
@@ -58,106 +49,118 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 30 Jan 2015 18:00:25 -0000
+X-List-Received-Date: Fri, 30 Jan 2015 18:02:23 -0000
 
-Add tags used to pass ImageHandle to loaded image. It is used
-by at least ExitBootServices() function.
+On 30/01/15 17:54, Daniel Kiper wrote:
+> Create generic alloc and copy functions. We need
+> separate tools for memory allocation and copy to
+> provide multiboot2 protocol support.
+>
+> Signed-off-by: Daniel Kiper <daniel.kiper@oracle.com>
 
-Signed-off-by: Daniel Kiper <daniel.kiper@oracle.com>
----
- grub-core/loader/multiboot_mbi2.c |   36 +++++++++++++++++++++++++++++++-----
- include/multiboot2.h              |   16 ++++++++++++++++
- 2 files changed, 47 insertions(+), 5 deletions(-)
+Reviewed-by: Andrew Cooper <andrew.cooper3@citrix.com>
 
-diff --git a/grub-core/loader/multiboot_mbi2.c b/grub-core/loader/multiboot_mbi2.c
-index 8d66e3f..865267c 100644
---- a/grub-core/loader/multiboot_mbi2.c
-+++ b/grub-core/loader/multiboot_mbi2.c
-@@ -172,6 +172,8 @@ grub_multiboot_load (grub_file_t file, const char *filename)
- 	      case MULTIBOOT_TAG_TYPE_NETWORK:
- 	      case MULTIBOOT_TAG_TYPE_EFI_MMAP:
- 	      case MULTIBOOT_TAG_TYPE_EFI_BS:
-+	      case MULTIBOOT_TAG_TYPE_EFI32_IH:
-+	      case MULTIBOOT_TAG_TYPE_EFI64_IH:
- 		break;
- 
- 	      default:
-@@ -906,11 +908,35 @@ grub_multiboot_make_mbi (grub_uint32_t *target)
- 
-   if (keep_bs)
-     {
--      struct multiboot_tag *tag = (struct multiboot_tag *) ptrorig;
--      tag->type = MULTIBOOT_TAG_TYPE_EFI_BS;
--      tag->size = sizeof (struct multiboot_tag);
--      ptrorig += ALIGN_UP (tag->size, MULTIBOOT_TAG_ALIGN)
--	/ sizeof (grub_properly_aligned_t);
-+      {
-+	struct multiboot_tag *tag = (struct multiboot_tag *) ptrorig;
-+	tag->type = MULTIBOOT_TAG_TYPE_EFI_BS;
-+	tag->size = sizeof (struct multiboot_tag);
-+	ptrorig += ALIGN_UP (tag->size, MULTIBOOT_TAG_ALIGN)
-+	  / sizeof (grub_properly_aligned_t);
-+      }
-+
-+#ifdef __x86_64__
-+      {
-+	struct multiboot_tag_efi64_ih *tag = (struct multiboot_tag_efi64_ih *) ptrorig;
-+	tag->type = MULTIBOOT_TAG_TYPE_EFI64_IH;
-+	tag->size = sizeof (*tag);
-+	tag->pointer = (grub_addr_t) grub_efi_image_handle;
-+	ptrorig += ALIGN_UP (tag->size, MULTIBOOT_TAG_ALIGN)
-+	  / sizeof (grub_properly_aligned_t);
-+      }
-+#endif
-+
-+#ifdef __i386__
-+      {
-+	struct multiboot_tag_efi32_ih *tag = (struct multiboot_tag_efi32_ih *) ptrorig;
-+	tag->type = MULTIBOOT_TAG_TYPE_EFI32_IH;
-+	tag->size = sizeof (*tag);
-+	tag->pointer = (grub_addr_t) grub_efi_image_handle;
-+	ptrorig += ALIGN_UP (tag->size, MULTIBOOT_TAG_ALIGN)
-+	  / sizeof (grub_properly_aligned_t);
-+      }
-+#endif
-     }
- #endif
- 
-diff --git a/include/multiboot2.h b/include/multiboot2.h
-index 75cc99b..36372f4 100644
---- a/include/multiboot2.h
-+++ b/include/multiboot2.h
-@@ -60,6 +60,8 @@
- #define MULTIBOOT_TAG_TYPE_NETWORK           16
- #define MULTIBOOT_TAG_TYPE_EFI_MMAP          17
- #define MULTIBOOT_TAG_TYPE_EFI_BS            18
-+#define MULTIBOOT_TAG_TYPE_EFI32_IH          19
-+#define MULTIBOOT_TAG_TYPE_EFI64_IH          20
- 
- #define MULTIBOOT_HEADER_TAG_END  0
- #define MULTIBOOT_HEADER_TAG_INFORMATION_REQUEST  1
-@@ -382,6 +384,20 @@ struct multiboot_tag_efi_mmap
-   multiboot_uint8_t efi_mmap[0];
- }; 
- 
-+struct multiboot_tag_efi32_ih
-+{
-+  multiboot_uint32_t type;
-+  multiboot_uint32_t size;
-+  multiboot_uint32_t pointer;
-+};
-+
-+struct multiboot_tag_efi64_ih
-+{
-+  multiboot_uint32_t type;
-+  multiboot_uint32_t size;
-+  multiboot_uint64_t pointer;
-+};
-+
- #endif /* ! ASM_FILE */
- 
- #endif /* ! MULTIBOOT_HEADER */
--- 
-1.7.10.4
+> ---
+>  xen/arch/x86/boot/reloc.c |   52 ++++++++++++++++++++++++++++-----------------
+>  1 file changed, 33 insertions(+), 19 deletions(-)
+>
+> diff --git a/xen/arch/x86/boot/reloc.c b/xen/arch/x86/boot/reloc.c
+> index 63045c0..f964cda 100644
+> --- a/xen/arch/x86/boot/reloc.c
+> +++ b/xen/arch/x86/boot/reloc.c
+> @@ -33,9 +33,10 @@ asm (
+>  typedef unsigned int u32;
+>  #include "../../../include/xen/multiboot.h"
+>  
+> -static void *reloc_mbi_struct(void *old, unsigned int bytes)
+> +static u32 alloc_struct(u32 bytes)
+>  {
+> -    void *new;
+> +    u32 s;
+> +
+>      asm(
+>      "    call 1f                      \n"
+>      "1:  pop  %%edx                   \n"
+> @@ -43,50 +44,63 @@ static void *reloc_mbi_struct(void *old, unsigned int bytes)
+>      "    sub  %1,%0                   \n"
+>      "    and  $~15,%0                 \n"
+>      "    mov  %0,alloc-1b(%%edx)      \n"
+> -    "    mov  %0,%%edi                \n"
+> -    "    rep  movsb                   \n"
+> -       : "=&r" (new), "+c" (bytes), "+S" (old)
+> -	: : "edx", "edi", "memory");
+> -    return new;
+> +       : "=&r" (s) : "r" (bytes) : "edx", "memory");
+> +
+> +    return s;
+> +}
+> +
+> +static u32 copy_struct(u32 src, u32 bytes)
+> +{
+> +    u32 dst, dst_asm;
+> +
+> +    dst = alloc_struct(bytes);
+> +    dst_asm = dst;
+> +
+> +    asm volatile("rep movsb" : "+S" (src), "+D" (dst_asm), "+c" (bytes) : : "memory");
+> +
+> +    return dst;
+>  }
+>  
+> -static char *reloc_mbi_string(char *old)
+> +static u32 copy_string(u32 src)
+>  {
+>      char *p;
+> -    for ( p = old; *p != '\0'; p++ )
+> +
+> +    if ( src == 0 )
+> +        return 0;
+> +
+> +    for ( p = (char *)src; *p != '\0'; p++ )
+>          continue;
+> -    return reloc_mbi_struct(old, p - old + 1);
+> +
+> +    return copy_struct(src, p - (char *)src + 1);
+>  }
+>  
+>  multiboot_info_t *reloc(multiboot_info_t *mbi_old)
+>  {
+> -    multiboot_info_t *mbi = reloc_mbi_struct(mbi_old, sizeof(*mbi));
+> +    multiboot_info_t *mbi = (multiboot_info_t *)copy_struct((u32)mbi_old, sizeof(*mbi));
+>      int i;
+>  
+>      if ( mbi->flags & MBI_CMDLINE )
+> -        mbi->cmdline = (u32)reloc_mbi_string((char *)mbi->cmdline);
+> +        mbi->cmdline = copy_string(mbi->cmdline);
+>  
+>      if ( mbi->flags & MBI_MODULES )
+>      {
+> -        module_t *mods = reloc_mbi_struct(
+> -            (module_t *)mbi->mods_addr, mbi->mods_count * sizeof(module_t));
+> +        module_t *mods = (module_t *)copy_struct(
+> +            mbi->mods_addr, mbi->mods_count * sizeof(module_t));
+>  
+>          mbi->mods_addr = (u32)mods;
+>  
+>          for ( i = 0; i < mbi->mods_count; i++ )
+>          {
+>              if ( mods[i].string )
+> -                mods[i].string = (u32)reloc_mbi_string((char *)mods[i].string);
+> +                mods[i].string = copy_string(mods[i].string);
+>          }
+>      }
+>  
+>      if ( mbi->flags & MBI_MEMMAP )
+> -        mbi->mmap_addr = (u32)reloc_mbi_struct(
+> -            (memory_map_t *)mbi->mmap_addr, mbi->mmap_length);
+> +        mbi->mmap_addr = copy_struct(mbi->mmap_addr, mbi->mmap_length);
+>  
+>      if ( mbi->flags & MBI_LOADERNAME )
+> -        mbi->boot_loader_name = (u32)reloc_mbi_string(
+> -            (char *)mbi->boot_loader_name);
+> +        mbi->boot_loader_name = copy_string(mbi->boot_loader_name);
+>  
+>      /* Mask features we don't understand or don't relocate. */
+>      mbi->flags &= (MBI_MEMLIMITS |
 
 
