@@ -1,44 +1,45 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1YHFmr-0002Hn-8Y
-	for mharc-grub-devel@gnu.org; Fri, 30 Jan 2015 12:55:21 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:39721)
+	id 1YHFmv-0002Ps-J5
+	for mharc-grub-devel@gnu.org; Fri, 30 Jan 2015 12:55:25 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:39755)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1YHFmi-00023N-Mr
-	for grub-devel@gnu.org; Fri, 30 Jan 2015 12:55:18 -0500
+	(envelope-from <daniel.kiper@oracle.com>) id 1YHFmn-0002B9-R1
+	for grub-devel@gnu.org; Fri, 30 Jan 2015 12:55:23 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1YHFme-0007eF-Le
-	for grub-devel@gnu.org; Fri, 30 Jan 2015 12:55:12 -0500
-Received: from aserp1040.oracle.com ([141.146.126.69]:22573)
+	(envelope-from <daniel.kiper@oracle.com>) id 1YHFmh-0007fO-PW
+	for grub-devel@gnu.org; Fri, 30 Jan 2015 12:55:17 -0500
+Received: from userp1040.oracle.com ([156.151.31.81]:36773)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1YHFme-0007dm-Ej
-	for grub-devel@gnu.org; Fri, 30 Jan 2015 12:55:08 -0500
-Received: from acsinet21.oracle.com (acsinet21.oracle.com [141.146.126.237])
-	by aserp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
-	ESMTP id t0UHt0LS013553
+	(envelope-from <daniel.kiper@oracle.com>) id 1YHFmh-0007fB-JS
+	for grub-devel@gnu.org; Fri, 30 Jan 2015 12:55:11 -0500
+Received: from ucsinet22.oracle.com (ucsinet22.oracle.com [156.151.31.94])
+	by userp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
+	ESMTP id t0UHt4BS003054
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK);
-	Fri, 30 Jan 2015 17:55:00 GMT
-Received: from aserz7022.oracle.com (aserz7022.oracle.com [141.146.126.231])
-	by acsinet21.oracle.com (8.14.4+Sun/8.14.4) with ESMTP id
-	t0UHsxEe023266
+	Fri, 30 Jan 2015 17:55:05 GMT
+Received: from aserz7021.oracle.com (aserz7021.oracle.com [141.146.126.230])
+	by ucsinet22.oracle.com (8.14.5+Sun/8.14.5) with ESMTP id
+	t0UHt3BC010530
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=FAIL);
-	Fri, 30 Jan 2015 17:54:59 GMT
+	Fri, 30 Jan 2015 17:55:04 GMT
 Received: from abhmp0014.oracle.com (abhmp0014.oracle.com [141.146.116.20])
-	by aserz7022.oracle.com (8.14.4+Sun/8.14.4) with ESMTP id
-	t0UHsx4H009311; Fri, 30 Jan 2015 17:54:59 GMT
+	by aserz7021.oracle.com (8.14.4+Sun/8.14.4) with ESMTP id
+	t0UHt3Gq023646; Fri, 30 Jan 2015 17:55:03 GMT
 Received: from olila.local.net-space.pl (/10.175.253.219)
 	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Fri, 30 Jan 2015 09:54:58 -0800
+	with ESMTP ; Fri, 30 Jan 2015 09:55:02 -0800
 From: Daniel Kiper <daniel.kiper@oracle.com>
 To: xen-devel@lists.xenproject.org, grub-devel@gnu.org
-Subject: [PATCH 05/18] efi: split efi_enabled to efi_platform and efi_loader
-Date: Fri, 30 Jan 2015 18:54:09 +0100
-Message-Id: <1422640462-28103-6-git-send-email-daniel.kiper@oracle.com>
+Subject: [PATCH 06/18] x86: remove commented out stale references to
+	efi_enabled
+Date: Fri, 30 Jan 2015 18:54:10 +0100
+Message-Id: <1422640462-28103-7-git-send-email-daniel.kiper@oracle.com>
 X-Mailer: git-send-email 1.7.10.4
 In-Reply-To: <1422640462-28103-1-git-send-email-daniel.kiper@oracle.com>
 References: <1422640462-28103-1-git-send-email-daniel.kiper@oracle.com>
-X-Source-IP: acsinet21.oracle.com [141.146.126.237]
+X-Source-IP: ucsinet22.oracle.com [156.151.31.94]
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
-X-Received-From: 141.146.126.69
+X-Received-From: 156.151.31.81
 Cc: jgross@suse.com, keir@xen.org, ian.campbell@citrix.com,
 	andrew.cooper3@citrix.com, stefano.stabellini@eu.citrix.com,
 	roy.franz@linaro.org, ning.sun@intel.com,
@@ -57,222 +58,62 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 30 Jan 2015 17:55:18 -0000
-
-We need more fine grained knowledge about EFI environment and check
-for EFI platform and EFI loader separately to properly support
-multiboot2 protocol. In general Xen loaded by this protocol uses
-memory mappings and loaded modules in simliar way to Xen loaded
-by multiboot (v1) protocol. Hence, split efi_enabled to efi_platform
-and efi_loader.
+X-List-Received-Date: Fri, 30 Jan 2015 17:55:23 -0000
 
 Signed-off-by: Daniel Kiper <daniel.kiper@oracle.com>
 ---
- xen/arch/x86/dmi_scan.c    |    4 ++--
- xen/arch/x86/domain_page.c |    2 +-
- xen/arch/x86/efi/stub.c    |    5 +++--
- xen/arch/x86/mpparse.c     |    4 ++--
- xen/arch/x86/setup.c       |    8 ++++----
- xen/arch/x86/time.c        |    2 +-
- xen/common/efi/boot.c      |    5 +++++
- xen/common/efi/runtime.c   |    5 +++--
- xen/drivers/acpi/osl.c     |    2 +-
- xen/include/xen/efi.h      |    6 +++++-
- 10 files changed, 27 insertions(+), 16 deletions(-)
+ xen/arch/x86/e820.c |   29 ++++++++++-------------------
+ 1 file changed, 10 insertions(+), 19 deletions(-)
 
-diff --git a/xen/arch/x86/dmi_scan.c b/xen/arch/x86/dmi_scan.c
-index 500133a..63b976c 100644
---- a/xen/arch/x86/dmi_scan.c
-+++ b/xen/arch/x86/dmi_scan.c
-@@ -150,7 +150,7 @@ int __init dmi_get_table(u32 *base, u32 *len)
- 	struct dmi_eps eps;
- 	char __iomem *p, *q;
- 
--	if (efi_enabled) {
-+	if (efi_platform) {
- 		if (!efi_dmi_size)
- 			return -1;
- 		*base = efi_dmi_address;
-@@ -516,7 +516,7 @@ static void __init dmi_decode(struct dmi_header *dm)
- 
- void __init dmi_scan_machine(void)
+diff --git a/xen/arch/x86/e820.c b/xen/arch/x86/e820.c
+index bf84bae..47920a3 100644
+--- a/xen/arch/x86/e820.c
++++ b/xen/arch/x86/e820.c
+@@ -74,20 +74,18 @@ static void __init add_memory_region(unsigned long long start,
  {
--	if ((!efi_enabled ? dmi_iterate(dmi_decode) :
-+	if ((!efi_platform ? dmi_iterate(dmi_decode) :
- 	                    dmi_efi_iterate(dmi_decode)) == 0)
-  		dmi_check_system(dmi_blacklist);
- 	else
-diff --git a/xen/arch/x86/domain_page.c b/xen/arch/x86/domain_page.c
-index 158a164..5d4564c 100644
---- a/xen/arch/x86/domain_page.c
-+++ b/xen/arch/x86/domain_page.c
-@@ -45,7 +45,7 @@ static inline struct vcpu *mapcache_current_vcpu(void)
-             sync_local_execstate();
-         /* We must now be running on the idle page table. */
-         ASSERT((cr3 = read_cr3()) == __pa(idle_pg_table) ||
--               (efi_enabled && cr3 == efi_rs_page_table()));
-+               (efi_platform && cr3 == efi_rs_page_table()));
+     int x;
+ 
+-    /*if (!efi_enabled)*/ {
+-        x = e820.nr_map;
++    x = e820.nr_map;
+ 
+-        if (x == E820MAX) {
+-            printk(KERN_ERR "Ooops! Too many entries in the memory map!\n");
+-            return;
+-        }
+-
+-        e820.map[x].addr = start;
+-        e820.map[x].size = size;
+-        e820.map[x].type = type;
+-        e820.nr_map++;
++    if (x == E820MAX) {
++        printk(KERN_ERR "Ooops! Too many entries in the memory map!\n");
++        return;
      }
- 
-     return v;
-diff --git a/xen/arch/x86/efi/stub.c b/xen/arch/x86/efi/stub.c
-index b8f49f8..5060e6f 100644
---- a/xen/arch/x86/efi/stub.c
-+++ b/xen/arch/x86/efi/stub.c
-@@ -3,8 +3,9 @@
- #include <xen/init.h>
- #include <xen/lib.h>
- 
--#ifndef efi_enabled
--const bool_t efi_enabled = 0;
-+#ifndef efi_platform
-+bool_t efi_platform = 0;
-+bool_t efi_loader = 0;
- #endif
- 
- void __init efi_init_memory(void) { }
-diff --git a/xen/arch/x86/mpparse.c b/xen/arch/x86/mpparse.c
-index a38e016..c4e3041 100644
---- a/xen/arch/x86/mpparse.c
-+++ b/xen/arch/x86/mpparse.c
-@@ -540,7 +540,7 @@ static inline void __init construct_default_ISA_mptable(int mpc_default_type)
- 
- static __init void efi_unmap_mpf(void)
- {
--	if (efi_enabled)
-+	if (efi_platform)
- 		__set_fixmap(FIX_EFI_MPF, 0, 0);
- }
- 
-@@ -698,7 +698,7 @@ void __init find_smp_config (void)
- {
- 	unsigned int address;
- 
--	if (efi_enabled) {
-+	if (efi_platform) {
- 		efi_check_config();
- 		return;
- 	}
-diff --git a/xen/arch/x86/setup.c b/xen/arch/x86/setup.c
-index c27c49c..711fdb0 100644
---- a/xen/arch/x86/setup.c
-+++ b/xen/arch/x86/setup.c
-@@ -431,7 +431,7 @@ static void __init parse_video_info(void)
-     struct boot_video_info *bvi = &bootsym(boot_vid_info);
- 
-     /* The EFI loader fills vga_console_info directly. */
--    if ( efi_enabled )
-+    if ( efi_platform )
-         return;
- 
-     if ( (bvi->orig_video_isVGA == 1) && (bvi->orig_video_mode == 3) )
-@@ -663,7 +663,7 @@ void __init noreturn __start_xen(unsigned long mbi_p)
-     if ( ((unsigned long)cpu0_stack & (STACK_SIZE-1)) != 0 )
-         panic("Misaligned CPU0 stack.");
- 
--    if ( efi_enabled )
-+    if ( efi_loader )
-     {
-         set_pdx_range(xen_phys_start >> PAGE_SHIFT,
-                       (xen_phys_start + BOOTSTRAP_MAP_BASE) >> PAGE_SHIFT);
-@@ -774,7 +774,7 @@ void __init noreturn __start_xen(unsigned long mbi_p)
-      * we can relocate the dom0 kernel and other multiboot modules. Also, on
-      * x86/64, we relocate Xen to higher memory.
-      */
--    for ( i = 0; !efi_enabled && i < mbi->mods_count; i++ )
-+    for ( i = 0; !efi_loader && i < mbi->mods_count; i++ )
-     {
-         if ( mod[i].mod_start & (PAGE_SIZE - 1) )
-             panic("Bootloader didn't honor module alignment request.");
-@@ -962,7 +962,7 @@ void __init noreturn __start_xen(unsigned long mbi_p)
- 
-     if ( !xen_phys_start )
-         panic("Not enough memory to relocate Xen.");
--    reserve_e820_ram(&boot_e820, efi_enabled ? mbi->mem_upper : __pa(&_start),
-+    reserve_e820_ram(&boot_e820, efi_loader ? mbi->mem_upper : __pa(&_start),
-                      __pa(&_end));
- 
-     /* Late kexec reservation (dynamic start address). */
-diff --git a/xen/arch/x86/time.c b/xen/arch/x86/time.c
-index 74c01e3..cdd17cb 100644
---- a/xen/arch/x86/time.c
-+++ b/xen/arch/x86/time.c
-@@ -689,7 +689,7 @@ static unsigned long get_cmos_time(void)
-     static bool_t __read_mostly cmos_rtc_probe;
-     boolean_param("cmos-rtc-probe", cmos_rtc_probe);
- 
--    if ( efi_enabled )
-+    if ( efi_platform )
-     {
-         res = efi_get_time();
-         if ( res )
-diff --git a/xen/common/efi/boot.c b/xen/common/efi/boot.c
-index ac6881e..8aafcfd 100644
---- a/xen/common/efi/boot.c
-+++ b/xen/common/efi/boot.c
-@@ -708,6 +708,11 @@ efi_start(EFI_HANDLE ImageHandle, EFI_SYSTEM_TABLE *SystemTable)
-     char *option_str;
-     bool_t use_cfg_file;
- 
-+#ifndef CONFIG_ARM /* TODO - disabled until implemented on ARM */
-+    efi_platform = 1;
-+    efi_loader = 1;
-+#endif
+-} /* add_memory_region */
 +
-     efi_ih = ImageHandle;
-     efi_bs = SystemTable->BootServices;
-     efi_rs = SystemTable->RuntimeServices;
-diff --git a/xen/common/efi/runtime.c b/xen/common/efi/runtime.c
-index c840e08..b229c69 100644
---- a/xen/common/efi/runtime.c
-+++ b/xen/common/efi/runtime.c
-@@ -11,13 +11,14 @@ DEFINE_XEN_GUEST_HANDLE(CHAR16);
- #ifndef COMPAT
++    e820.map[x].addr = start;
++    e820.map[x].size = size;
++    e820.map[x].type = type;
++    e820.nr_map++;
++}
  
- #ifdef CONFIG_ARM  /* Disabled until runtime services implemented */
--const bool_t efi_enabled = 0;
-+const bool_t efi_platform = 0;
- #else
- # include <asm/i387.h>
- # include <asm/xstate.h>
- # include <public/platform.h>
- 
--const bool_t efi_enabled = 1;
-+bool_t efi_platform = 0;
-+bool_t efi_loader = 0;
- #endif
- 
- unsigned int __read_mostly efi_num_ct;
-diff --git a/xen/drivers/acpi/osl.c b/xen/drivers/acpi/osl.c
-index 93c983c..b066459 100644
---- a/xen/drivers/acpi/osl.c
-+++ b/xen/drivers/acpi/osl.c
-@@ -66,7 +66,7 @@ void __init acpi_os_vprintf(const char *fmt, va_list args)
- 
- acpi_physical_address __init acpi_os_get_root_pointer(void)
+ static void __init print_e820_memory_map(struct e820entry *map, unsigned int entries)
  {
--	if (efi_enabled) {
-+	if (efi_platform) {
- 		if (efi.acpi20 != EFI_INVALID_TABLE_ADDR)
- 			return efi.acpi20;
- 		else if (efi.acpi != EFI_INVALID_TABLE_ADDR)
-diff --git a/xen/include/xen/efi.h b/xen/include/xen/efi.h
-index 5e02724..54cd390 100644
---- a/xen/include/xen/efi.h
-+++ b/xen/include/xen/efi.h
-@@ -5,7 +5,11 @@
- #include <xen/types.h>
- #endif
+@@ -349,13 +347,6 @@ static unsigned long __init find_max_pfn(void)
+     int i;
+     unsigned long max_pfn = 0;
  
--extern const bool_t efi_enabled;
-+/* If true then Xen runs on EFI platform. */
-+extern bool_t efi_platform;
-+
-+/* If true then Xen was loaded by native EFI loader as PE application. */
-+extern bool_t efi_loader;
- 
- #define EFI_INVALID_TABLE_ADDR (~0UL)
- 
+-#if 0
+-    if (efi_enabled) {
+-        efi_memmap_walk(efi_find_max_pfn, &max_pfn);
+-        return;
+-    }
+-#endif
+-
+     for (i = 0; i < e820.nr_map; i++) {
+         unsigned long start, end;
+         /* RAM? */
 -- 
 1.7.10.4
 
