@@ -1,54 +1,41 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1YHSO3-0002a9-5K
-	for mharc-grub-devel@gnu.org; Sat, 31 Jan 2015 02:22:35 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:47820)
+	id 1YHWKz-0003D9-IX
+	for mharc-grub-devel@gnu.org; Sat, 31 Jan 2015 06:35:41 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:35701)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <j_j_b_o_devel@yahoo.com>) id 1YHSO0-0002Zw-DG
-	for grub-devel@gnu.org; Sat, 31 Jan 2015 02:22:33 -0500
+	(envelope-from <sigmaepsilon92@gmail.com>) id 1YHWKx-0003CN-2Z
+	for grub-devel@gnu.org; Sat, 31 Jan 2015 06:35:39 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <j_j_b_o_devel@yahoo.com>) id 1YHSNv-00014Y-4x
-	for grub-devel@gnu.org; Sat, 31 Jan 2015 02:22:32 -0500
-Received: from nm11-vm6.bullet.mail.ne1.yahoo.com ([98.138.91.104]:41937)
+	(envelope-from <sigmaepsilon92@gmail.com>) id 1YHWKw-0005CX-AO
+	for grub-devel@gnu.org; Sat, 31 Jan 2015 06:35:39 -0500
+Received: from mail-we0-x231.google.com ([2a00:1450:400c:c03::231]:37130)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <j_j_b_o_devel@yahoo.com>) id 1YHSNu-00012t-TJ
-	for grub-devel@gnu.org; Sat, 31 Jan 2015 02:22:27 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
-	t=1422688946; bh=+wWSnSY98F5wco+t7bg4pNL9sqXp8CgWzuA0nyDWqEA=;
-	h=Date:From:To:Subject:References:In-Reply-To:From:Subject;
-	b=QdzrsRlmmh7iz/XiQSMxBbgaHHz7txzEvXQxCKk7gIGtsg/sE9Z/8AkXzLtToQqSU9I5502yLmATcvu0pvcSh/qlbzHD67uVU5K+WSmMQNsFcjdLduHUvadk5VF/ibS9RnP6bLGkWKvks8XcSS1S/ff0caDpREZN3GRtlO5lpB13AHKEmXdA7lY6kr0zFz4lh072CqpgezMTIIgB3n025X1VBdjSpBT1X/1h9G/Z2DwPYGPgLxbtE78OPnV3MquPvRp/j+rPfWF9jI9EUktNk+Ai9u85MNuU8wbtnbMv1odIatBegVnrVzaHhSou21/PyIVKZ+RDMcKEJm86HHPmgA==
-Received: from [98.138.226.178] by nm11.bullet.mail.ne1.yahoo.com with NNFMP;
-	31 Jan 2015 07:22:26 -0000
-Received: from [98.138.226.57] by tm13.bullet.mail.ne1.yahoo.com with NNFMP;
-	31 Jan 2015 07:22:26 -0000
-Received: from [127.0.0.1] by smtp208.mail.ne1.yahoo.com with NNFMP;
-	31 Jan 2015 07:22:26 -0000
-X-Yahoo-Newman-Id: 85664.37040.bm@smtp208.mail.ne1.yahoo.com
-X-Yahoo-Newman-Property: ymail-3
-X-YMail-OSG: biWlRE4VM1nmgZWkZnKRJOJqdNjUomgIIJ6Z8D_TshTpQi8
-	PYTWwP_2tBaeIjqcpaVFPAd5KZ4QS0lfEdc1xBrQMkSPlLfZDnVTXlD2msEr
-	jcKEXhEATc.gWu3pIt0RyC1lW7OgPdnZhCPyGf2Qq4LUBc6dHeRxrJlgBUO0
-	BHZK3PvEIKwSSX8tFbk7aw6qQQj7WXBpC25m9i9xpk.XLI49lQtt3kss4m.U
-	BttIDJOFVgXpQKfXlbAKuPSGH.s5GV6t1Z19JzmOQ1qjawTxiRK09x5kap7F
-	DlPhseGhCcAcVzItQOAEGQPG1690wVNqVNJ93_gVksfulliJa.oHcKVFYmXc
-	9pXe8DNGY.mAp3H75D.KAfg8_S3Sq7iILy27JuwGgP17dg5D0i74XuSNPcmS
-	9xi_.DWvXDnFtC_ELqIgMSwz2vXtH6D6r_WALt7UHUJ16Lg3j0D5y9393BEJ
-	U3apqjwbt2mkVWaNjxvbR0M7.d.MHE.PfB0ihZQ9Q28DIhEGlzT5Tq826EQT
-	7bgi7BqPR
-X-Yahoo-SMTP: MR7qkueswBCiB1Pq3AO2LmTNWo5PTRBwPNI-
-Message-ID: <54CC82B0.9030300@yahoo.com>
-Date: Sat, 31 Jan 2015 07:22:24 +0000
-From: =?windows-1252?Q?Jo=E3o_Jer=F3nimo?= <j_j_b_o_devel@yahoo.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:31.0) Gecko/20100101 Thunderbird/31.4.0
+	(envelope-from <sigmaepsilon92@gmail.com>) id 1YHWKv-0005C5-RG
+	for grub-devel@gnu.org; Sat, 31 Jan 2015 06:35:38 -0500
+Received: by mail-we0-f177.google.com with SMTP id l61so31268802wev.8
+	for <grub-devel@gnu.org>; Sat, 31 Jan 2015 03:35:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=mime-version:date:message-id:subject:from:to:content-type;
+	bh=criVlpCODbfCI7CWhdl341FFy1PZ47yKGvhYTwD86P0=;
+	b=04ggYcZpNKWMmkESAqWewJz3WbaGT6k0qXNVqx7tmQMBfFmWSUPD57s9YSymRG+SU/
+	dLjfBtYZrodjT3JvdpV0OFlNiFeakei5ZFLpWNxHPPw+SuywN3+R6XJG7tMZnhxAcm1/
+	AeFNFx3JoNmKV7ydmoewn8+BFdhEM6EwZQ3PuXtd6P6m0cZDjqRFDRdLR6Z/1uRgw1go
+	9ohWRtKKYla6SP4fgf9j87Utmd1qqXQ6Qw/oerweORa29yjEOZU0Z+GdGPACx8mDCQmo
+	d/Dsv1MWH9leorUpnersY2CTn735twejXCaslR0J4Of83+BCfXR0m0WvVF9AaeNCcvHE
+	ov2w==
 MIME-Version: 1.0
-To: grub-devel@gnu.org
-Subject: Re: [PATCH 00/18] x86: multiboot2 protocol support
-References: <1422640462-28103-1-git-send-email-daniel.kiper@oracle.com>
-In-Reply-To: <1422640462-28103-1-git-send-email-daniel.kiper@oracle.com>
-Content-Type: text/plain; charset=windows-1252; format=flowed
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
-X-Received-From: 98.138.91.104
+X-Received: by 10.195.17.137 with SMTP id ge9mr17077475wjd.44.1422704136200;
+	Sat, 31 Jan 2015 03:35:36 -0800 (PST)
+Received: by 10.194.205.200 with HTTP; Sat, 31 Jan 2015 03:35:34 -0800 (PST)
+Date: Sat, 31 Jan 2015 12:35:34 +0100
+Message-ID: <CAN9vWDJOzr6WVQi82kSpO1at38NETPUf4CdWMRE8_sMqaEOezg@mail.gmail.com>
+Subject: R_ARM(_THM)_MOVT_ABS(_NC) support
+From: Michael Zimmermann <sigmaepsilon92@gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset=UTF-8
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2a00:1450:400c:c03::231
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -61,43 +48,14 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 31 Jan 2015 07:22:33 -0000
+X-List-Received-Date: Sat, 31 Jan 2015 11:35:40 -0000
 
-Hello,
+Hi,
 
-Is it planned to have the boot loader set up long mode for the kernel 
-(in BIOS systems) in a future multiboot version?
-And, before someone talks about that, I know that long mode requires 
-paging to be set up and enabled. As far as I know some OS loaders do this.
+when compiling grub with O2 or O3 on a ARM target mkimage fails with
+"error: relocation4 X is not implemented yet" for
+R_ARM_THM_MOVT_ABS and R_ARM_THM_MOVW_ABS_NC (thumb)
+or R_ARM_MOVW_ABS and R_ARM_MOVW_ABS_NC (arm)
 
-Also, something I think would be interesting to have, is a "safe" memory 
-map, that marks the kernel area as "used" and things like that. :-)
-
-JJ
-
-
-
-On 30-01-2015 17:54, Daniel Kiper wrote:
-> Hi,
->
-> I am sending, long awaited, first version of multiboot2 protocol
-> support for legacy BIOS and EFI platforms.
->
-> The final goal is xen.efi binary file which could be loaded by EFI
-> loader, multiboot (v1) protocol (only on legacy BIOS platforms) and
-> multiboot2 protocol. This way we will have:
->    - smaller Xen code base,
->    - one code base for xen.gz and xen.efi,
->    - one build method for xen.gz and xen.efi;
->      xen.efi will be extracted from xen file
->      using objcopy; PE header will be contained
->      in ELF file and will precede Xen code,
->    - xen.efi build will not so strongly depend
->      on a given GCC and binutils version.
->
-> GRUB2 patch series will follow this patch series.
->
-> GRUB2 guys should check patch #18 but I am sending
-> to you all Xen related patches just in case.
-
+Michael
 
