@@ -1,47 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1YHMw0-0006tX-CA
-	for mharc-grub-devel@gnu.org; Fri, 30 Jan 2015 20:33:16 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:49958)
+	id 1YHSO3-0002a9-5K
+	for mharc-grub-devel@gnu.org; Sat, 31 Jan 2015 02:22:35 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:47820)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <42656e@gmail.com>) id 1YHMvv-0006sz-Rr
-	for grub-devel@gnu.org; Fri, 30 Jan 2015 20:33:13 -0500
+	(envelope-from <j_j_b_o_devel@yahoo.com>) id 1YHSO0-0002Zw-DG
+	for grub-devel@gnu.org; Sat, 31 Jan 2015 02:22:33 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <42656e@gmail.com>) id 1YHMvu-0000Pg-HJ
-	for grub-devel@gnu.org; Fri, 30 Jan 2015 20:33:11 -0500
-Received: from mail-qa0-x234.google.com ([2607:f8b0:400d:c00::234]:53547)
+	(envelope-from <j_j_b_o_devel@yahoo.com>) id 1YHSNv-00014Y-4x
+	for grub-devel@gnu.org; Sat, 31 Jan 2015 02:22:32 -0500
+Received: from nm11-vm6.bullet.mail.ne1.yahoo.com ([98.138.91.104]:41937)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <42656e@gmail.com>) id 1YHMvu-0000Pc-CD
-	for grub-devel@gnu.org; Fri, 30 Jan 2015 20:33:10 -0500
-Received: by mail-qa0-f52.google.com with SMTP id x12so22479421qac.11
-	for <grub-devel@gnu.org>; Fri, 30 Jan 2015 17:33:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type; bh=UjaZuDXAqXcqmpqvJ30H3cJDHzX7wsBX4KZMKHI8S/c=;
-	b=QSm9G67KW40fXFtPk55/Rsm3DS2Csk9GgZNhBD+TTbJLuptwotYp7TQISQu9PvDJK9
-	ilhaH7xX5eJ9oWKvt/VURttS+yuB+vABcqtBBvaOSFe6ZNn6LcsUhV9rSp/OgmSQFaUk
-	aM1m9APtHLjZmPrnO/UOz3himbEZoTMgQMTO6hsqjW0KtqI9jVOrOYlS0290zmGpvrHu
-	gib47nf6qTlwWYkv0rSi7D5osmgjzy8WzaL9a98wOr1xJ5tTWw0V5qxH/5dkMRATyHsp
-	P9+VSHkMfn5+Vr0P5CWUAqBVXvzppuBUt2OPkwPbPUhOAY/8RbYkUdYBxk/ZGRzxb2KM
-	zmPw==
+	(envelope-from <j_j_b_o_devel@yahoo.com>) id 1YHSNu-00012t-TJ
+	for grub-devel@gnu.org; Sat, 31 Jan 2015 02:22:27 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
+	t=1422688946; bh=+wWSnSY98F5wco+t7bg4pNL9sqXp8CgWzuA0nyDWqEA=;
+	h=Date:From:To:Subject:References:In-Reply-To:From:Subject;
+	b=QdzrsRlmmh7iz/XiQSMxBbgaHHz7txzEvXQxCKk7gIGtsg/sE9Z/8AkXzLtToQqSU9I5502yLmATcvu0pvcSh/qlbzHD67uVU5K+WSmMQNsFcjdLduHUvadk5VF/ibS9RnP6bLGkWKvks8XcSS1S/ff0caDpREZN3GRtlO5lpB13AHKEmXdA7lY6kr0zFz4lh072CqpgezMTIIgB3n025X1VBdjSpBT1X/1h9G/Z2DwPYGPgLxbtE78OPnV3MquPvRp/j+rPfWF9jI9EUktNk+Ai9u85MNuU8wbtnbMv1odIatBegVnrVzaHhSou21/PyIVKZ+RDMcKEJm86HHPmgA==
+Received: from [98.138.226.178] by nm11.bullet.mail.ne1.yahoo.com with NNFMP;
+	31 Jan 2015 07:22:26 -0000
+Received: from [98.138.226.57] by tm13.bullet.mail.ne1.yahoo.com with NNFMP;
+	31 Jan 2015 07:22:26 -0000
+Received: from [127.0.0.1] by smtp208.mail.ne1.yahoo.com with NNFMP;
+	31 Jan 2015 07:22:26 -0000
+X-Yahoo-Newman-Id: 85664.37040.bm@smtp208.mail.ne1.yahoo.com
+X-Yahoo-Newman-Property: ymail-3
+X-YMail-OSG: biWlRE4VM1nmgZWkZnKRJOJqdNjUomgIIJ6Z8D_TshTpQi8
+	PYTWwP_2tBaeIjqcpaVFPAd5KZ4QS0lfEdc1xBrQMkSPlLfZDnVTXlD2msEr
+	jcKEXhEATc.gWu3pIt0RyC1lW7OgPdnZhCPyGf2Qq4LUBc6dHeRxrJlgBUO0
+	BHZK3PvEIKwSSX8tFbk7aw6qQQj7WXBpC25m9i9xpk.XLI49lQtt3kss4m.U
+	BttIDJOFVgXpQKfXlbAKuPSGH.s5GV6t1Z19JzmOQ1qjawTxiRK09x5kap7F
+	DlPhseGhCcAcVzItQOAEGQPG1690wVNqVNJ93_gVksfulliJa.oHcKVFYmXc
+	9pXe8DNGY.mAp3H75D.KAfg8_S3Sq7iILy27JuwGgP17dg5D0i74XuSNPcmS
+	9xi_.DWvXDnFtC_ELqIgMSwz2vXtH6D6r_WALt7UHUJ16Lg3j0D5y9393BEJ
+	U3apqjwbt2mkVWaNjxvbR0M7.d.MHE.PfB0ihZQ9Q28DIhEGlzT5Tq826EQT
+	7bgi7BqPR
+X-Yahoo-SMTP: MR7qkueswBCiB1Pq3AO2LmTNWo5PTRBwPNI-
+Message-ID: <54CC82B0.9030300@yahoo.com>
+Date: Sat, 31 Jan 2015 07:22:24 +0000
+From: =?windows-1252?Q?Jo=E3o_Jer=F3nimo?= <j_j_b_o_devel@yahoo.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:31.0) Gecko/20100101 Thunderbird/31.4.0
 MIME-Version: 1.0
-X-Received: by 10.224.2.71 with SMTP id 7mr19056976qai.94.1422667989960; Fri,
-	30 Jan 2015 17:33:09 -0800 (PST)
-Received: by 10.229.34.131 with HTTP; Fri, 30 Jan 2015 17:33:09 -0800 (PST)
-In-Reply-To: <20150130212115.GX30245@csclub.uwaterloo.ca>
-References: <1422640768-28181-1-git-send-email-daniel.kiper@oracle.com>
-	<1422640768-28181-2-git-send-email-daniel.kiper@oracle.com>
-	<CAKcyEGrgr=HxZfk4nCPHtfQVWtGKXGsbGboRy0qskFUeiNwH5A@mail.gmail.com>
-	<20150130212115.GX30245@csclub.uwaterloo.ca>
-Date: Fri, 30 Jan 2015 18:33:09 -0700
-Message-ID: <CAKcyEGr_jo3xz9FOWnDu_zEF2mAp+u4Ah-F6fBtU_W03+M60FQ@mail.gmail.com>
-Subject: Re: [PATCH 1/5] multiboot2: Fix information request tag size
-	calculation
-From: Ben Hildred <42656e@gmail.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary=001a11c3e4022cced4050de8b4d9
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2607:f8b0:400d:c00::234
+To: grub-devel@gnu.org
+Subject: Re: [PATCH 00/18] x86: multiboot2 protocol support
+References: <1422640462-28103-1-git-send-email-daniel.kiper@oracle.com>
+In-Reply-To: <1422640462-28103-1-git-send-email-daniel.kiper@oracle.com>
+Content-Type: text/plain; charset=windows-1252; format=flowed
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
+X-Received-From: 98.138.91.104
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -54,178 +61,43 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 31 Jan 2015 01:33:14 -0000
+X-List-Received-Date: Sat, 31 Jan 2015 07:22:33 -0000
 
---001a11c3e4022cced4050de8b4d9
-Content-Type: text/plain; charset=UTF-8
+Hello,
 
-ok, the fix is correct. This is why I always do size of typedefs. the
-syntax is better.
+Is it planned to have the boot loader set up long mode for the kernel 
+(in BIOS systems) in a future multiboot version?
+And, before someone talks about that, I know that long mode requires 
+paging to be set up and enabled. As far as I know some OS loaders do this.
 
-On Fri, Jan 30, 2015 at 2:21 PM, Lennart Sorensen <
-lsorense@csclub.uwaterloo.ca> wrote:
+Also, something I think would be interesting to have, is a "safe" memory 
+map, that marks the kernel area as "used" and things like that. :-)
 
-> On Fri, Jan 30, 2015 at 01:52:09PM -0700, Ben Hildred wrote:
-> > Why do you want the size of a pointer instead of the size of the
-> structure?
+JJ
+
+
+
+On 30-01-2015 17:54, Daniel Kiper wrote:
+> Hi,
 >
-> Isn't *request_tag the dereferenced pointer, and hence is the size of
-> the structure, where as before it was the size of a pointer?
+> I am sending, long awaited, first version of multiboot2 protocol
+> support for legacy BIOS and EFI platforms.
 >
-> --
-> Len Sorensen
+> The final goal is xen.efi binary file which could be loaded by EFI
+> loader, multiboot (v1) protocol (only on legacy BIOS platforms) and
+> multiboot2 protocol. This way we will have:
+>    - smaller Xen code base,
+>    - one code base for xen.gz and xen.efi,
+>    - one build method for xen.gz and xen.efi;
+>      xen.efi will be extracted from xen file
+>      using objcopy; PE header will be contained
+>      in ELF file and will precede Xen code,
+>    - xen.efi build will not so strongly depend
+>      on a given GCC and binutils version.
 >
-> > On Fri, Jan 30, 2015 at 10:59 AM, Daniel Kiper <daniel.kiper@oracle.com>
-> > wrote:
-> >
-> > > Signed-off-by: Daniel Kiper <daniel.kiper@oracle.com>
-> > > ---
-> > >  grub-core/loader/multiboot_mbi2.c |    2 +-
-> > >  1 file changed, 1 insertion(+), 1 deletion(-)
-> > >
-> > > diff --git a/grub-core/loader/multiboot_mbi2.c
-> > > b/grub-core/loader/multiboot_mbi2.c
-> > > index 6f74aee..d7c19bc 100644
-> > > --- a/grub-core/loader/multiboot_mbi2.c
-> > > +++ b/grub-core/loader/multiboot_mbi2.c
-> > > @@ -150,7 +150,7 @@ grub_multiboot_load (grub_file_t file, const char
-> > > *filename)
-> > >             = (struct multiboot_header_tag_information_request *) tag;
-> > >           if (request_tag->flags & MULTIBOOT_HEADER_TAG_OPTIONAL)
-> > >             break;
-> > > -         for (i = 0; i < (request_tag->size - sizeof (request_tag))
-> > > +         for (i = 0; i < (request_tag->size - sizeof (*request_tag))
-> > >                  / sizeof (request_tag->requests[0]); i++)
-> > >             switch (request_tag->requests[i])
-> > >               {
-> > > --
-> > > 1.7.10.4
-> > >
-> > >
-> > > _______________________________________________
-> > > Grub-devel mailing list
-> > > Grub-devel@gnu.org
-> > > https://lists.gnu.org/mailman/listinfo/grub-devel
-> > >
-> >
-> >
-> >
-> > --
-> > --
-> > Ben Hildred
-> > Automation Support Services
-> > 303 815 6721
+> GRUB2 patch series will follow this patch series.
 >
-> > _______________________________________________
-> > Grub-devel mailing list
-> > Grub-devel@gnu.org
-> > https://lists.gnu.org/mailman/listinfo/grub-devel
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->
+> GRUB2 guys should check patch #18 but I am sending
+> to you all Xen related patches just in case.
 
-
-
--- 
---
-Ben Hildred
-Automation Support Services
-303 815 6721
-
---001a11c3e4022cced4050de8b4d9
-Content-Type: text/html; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"ltr">ok, the fix is correct. This is why I always do size of ty=
-pedefs. the syntax is better.</div><div class=3D"gmail_extra"><br><div clas=
-s=3D"gmail_quote">On Fri, Jan 30, 2015 at 2:21 PM, Lennart Sorensen <span d=
-ir=3D"ltr">&lt;<a href=3D"mailto:lsorense@csclub.uwaterloo.ca" target=3D"_b=
-lank">lsorense@csclub.uwaterloo.ca</a>&gt;</span> wrote:<br><blockquote cla=
-ss=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;pa=
-dding-left:1ex"><span class=3D"">On Fri, Jan 30, 2015 at 01:52:09PM -0700, =
-Ben Hildred wrote:<br>
-&gt; Why do you want the size of a pointer instead of the size of the struc=
-ture?<br>
-<br>
-</span>Isn&#39;t *request_tag the dereferenced pointer, and hence is the si=
-ze of<br>
-the structure, where as before it was the size of a pointer?<br>
-<span class=3D"HOEnZb"><font color=3D"#888888"><br>
---<br>
-Len Sorensen<br>
-</font></span><div class=3D"HOEnZb"><div class=3D"h5"><br>
-&gt; On Fri, Jan 30, 2015 at 10:59 AM, Daniel Kiper &lt;<a href=3D"mailto:d=
-aniel.kiper@oracle.com">daniel.kiper@oracle.com</a>&gt;<br>
-&gt; wrote:<br>
-&gt;<br>
-&gt; &gt; Signed-off-by: Daniel Kiper &lt;<a href=3D"mailto:daniel.kiper@or=
-acle.com">daniel.kiper@oracle.com</a>&gt;<br>
-&gt; &gt; ---<br>
-&gt; &gt;=C2=A0 grub-core/loader/multiboot_mbi2.c |=C2=A0 =C2=A0 2 +-<br>
-&gt; &gt;=C2=A0 1 file changed, 1 insertion(+), 1 deletion(-)<br>
-&gt; &gt;<br>
-&gt; &gt; diff --git a/grub-core/loader/multiboot_mbi2.c<br>
-&gt; &gt; b/grub-core/loader/multiboot_mbi2.c<br>
-&gt; &gt; index 6f74aee..d7c19bc 100644<br>
-&gt; &gt; --- a/grub-core/loader/multiboot_mbi2.c<br>
-&gt; &gt; +++ b/grub-core/loader/multiboot_mbi2.c<br>
-&gt; &gt; @@ -150,7 +150,7 @@ grub_multiboot_load (grub_file_t file, const =
-char<br>
-&gt; &gt; *filename)<br>
-&gt; &gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=3D (struct multib=
-oot_header_tag_information_request *) tag;<br>
-&gt; &gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if (request_tag-&gt;flags=
- &amp; MULTIBOOT_HEADER_TAG_OPTIONAL)<br>
-&gt; &gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0break;<br>
-&gt; &gt; -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0for (i =3D 0; i &lt; (request_=
-tag-&gt;size - sizeof (request_tag))<br>
-&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0for (i =3D 0; i &lt; (request_=
-tag-&gt;size - sizeof (*request_tag))<br>
-&gt; &gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 / s=
-izeof (request_tag-&gt;requests[0]); i++)<br>
-&gt; &gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0switch (request_ta=
-g-&gt;requests[i])<br>
-&gt; &gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0{<br>
-&gt; &gt; --<br>
-&gt; &gt; 1.7.10.4<br>
-&gt; &gt;<br>
-&gt; &gt;<br>
-&gt; &gt; _______________________________________________<br>
-&gt; &gt; Grub-devel mailing list<br>
-&gt; &gt; <a href=3D"mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br>
-&gt; &gt; <a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" tar=
-get=3D"_blank">https://lists.gnu.org/mailman/listinfo/grub-devel</a><br>
-&gt; &gt;<br>
-&gt;<br>
-&gt;<br>
-&gt;<br>
-&gt; --<br>
-&gt; --<br>
-&gt; Ben Hildred<br>
-&gt; Automation Support Services<br>
-&gt; <a href=3D"tel:303%20815%206721" value=3D"+13038156721">303 815 6721</=
-a><br>
-<br>
-&gt; _______________________________________________<br>
-&gt; Grub-devel mailing list<br>
-&gt; <a href=3D"mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br>
-&gt; <a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" target=
-=3D"_blank">https://lists.gnu.org/mailman/listinfo/grub-devel</a><br>
-<br>
-<br>
-_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br>
-<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" target=3D"_bl=
-ank">https://lists.gnu.org/mailman/listinfo/grub-devel</a><br>
-</div></div></blockquote></div><br><br clear=3D"all"><div><br></div>-- <br>=
-<div class=3D"gmail_signature"><div>--</div><div><div>Ben Hildred</div><div=
->Automation Support Services</div></div><div>303 815 6721</div></div>
-</div>
-
---001a11c3e4022cced4050de8b4d9--
 
