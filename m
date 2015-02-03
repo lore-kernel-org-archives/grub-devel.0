@@ -1,58 +1,55 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1YIlAG-00069G-Gn
-	for mharc-grub-devel@gnu.org; Tue, 03 Feb 2015 16:37:44 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:43440)
+	id 1YIlhM-0003XR-7Y
+	for mharc-grub-devel@gnu.org; Tue, 03 Feb 2015 17:11:56 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:52894)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1YIlAA-000690-SZ
-	for grub-devel@gnu.org; Tue, 03 Feb 2015 16:37:42 -0500
+	(envelope-from <phcoder@gmail.com>) id 1YIlhI-0003WK-Un
+	for grub-devel@gnu.org; Tue, 03 Feb 2015 17:11:53 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1YIlA6-0006my-NW
-	for grub-devel@gnu.org; Tue, 03 Feb 2015 16:37:38 -0500
-Received: from mail-wg0-f46.google.com ([74.125.82.46]:39733)
+	(envelope-from <phcoder@gmail.com>) id 1YIlhH-0002uj-Qu
+	for grub-devel@gnu.org; Tue, 03 Feb 2015 17:11:52 -0500
+Received: from mail-wi0-x232.google.com ([2a00:1450:400c:c05::232]:36040)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1YIlA6-0006mu-Ek
-	for grub-devel@gnu.org; Tue, 03 Feb 2015 16:37:34 -0500
-Received: by mail-wg0-f46.google.com with SMTP id l2so47051999wgh.5
-	for <grub-devel@gnu.org>; Tue, 03 Feb 2015 13:37:33 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20130820;
-	h=x-gm-message-state:date:from:to:subject:message-id:references
-	:mime-version:content-type:content-disposition:in-reply-to
-	:user-agent;
-	bh=J8Iuk0xfi+4ujYvH2fvKFjXbGoCJnZc2DGIsGoJWiIs=;
-	b=i7ULvzTBGvXWe5bSjMuPHK+oJetLq5D2s3oNcQ579n1duZCWGwjX3CsZ5WLTeSOH+t
-	9UHZJoB0qe7SrpELXXVEl2x3MLstGBwWWUzx14c+jpa6H1w7n2DraFT910mZZZoHf8SS
-	76qXg7Up1pEV8N7dlNuw3ScJr7FG7BbEENIJLf/KDtj8Ncj3AXnFlLhRN9sDNNp11y6Y
-	c++ruMRKxT5HFvbtLWYW1VV8t6sf6JZd3Qof1/5we1Z12b9tS05r6AQGak/lZ2nqc9Ep
-	P6xLcazFaQXDy6tJf8rSEe0Ne+RlWdZFJv7IlDz6mtXJAkT2P0Wgj6qYKv3yGykya/S6
-	Drog==
-X-Gm-Message-State: ALoCoQkgeUW+UyU+qRqmQZMFxD8o+ZzocO6/u3c9x6QayojKwqnHm0N89vtmR+l34xmwmktdZI2r
-X-Received: by 10.194.243.1 with SMTP id wu1mr58170967wjc.69.1422999453556;
-	Tue, 03 Feb 2015 13:37:33 -0800 (PST)
-Received: from bivouac.eciton.net (bivouac.eciton.net.
-	[2a00:1098:0:86:1000:23:0:2])
-	by mx.google.com with ESMTPSA id x10sm225413wif.15.2015.02.03.13.37.32
+	(envelope-from <phcoder@gmail.com>) id 1YIlhH-0002uQ-Gu
+	for grub-devel@gnu.org; Tue, 03 Feb 2015 17:11:51 -0500
+Received: by mail-wi0-f178.google.com with SMTP id bs8so24922065wib.5
+	for <grub-devel@gnu.org>; Tue, 03 Feb 2015 14:11:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type;
+	bh=mR2d6Hf8gCBj/NoSsY8WWrQYxjKz0bLdI5WZ/ZIwVu8=;
+	b=l3ThRo8N4Ac372diMdOe3xw0UWAiBvUpNji9epnziMW2bgAGhdQm0iNtEErzetp5Ng
+	NNEhUaFcTZmJhJswzGhnomWGFfRlgGyiehoVRTUcW6rChXOUJ5Fawmo8PJ6qM9QYae8V
+	ng28H/lJGGqELl9jC/NIJ8HOMvKpUi5tMb4d7pevS6SXbdb1K8HPg9j4PVTu6fZ5Hb4I
+	j7I1gE7A6+tg/ns1mBDrmhgol7o/D3AXMrIRS+bFOzU5ROsR8rdVDxphWzM2nXMmf26a
+	sUJGYP9kgMM/3vPqdJrV4+v+Zku4iB+ea4nCAwrnCwjSC03ZVyxKMiKvNEpDaytPg9Xj
+	BOPw==
+X-Received: by 10.194.60.104 with SMTP id g8mr1103409wjr.96.1423001505464;
+	Tue, 03 Feb 2015 14:11:45 -0800 (PST)
+Received: from ?IPv6:2a02:1205:501d:9210:260:c3ff:fed4:2fac?
+	([2a02:1205:501d:9210:260:c3ff:fed4:2fac])
+	by mx.google.com with ESMTPSA id k1sm34400649wjn.9.2015.02.03.14.11.44
 	for <grub-devel@gnu.org>
-	(version=TLSv1.2 cipher=RC4-SHA bits=128/128);
-	Tue, 03 Feb 2015 13:37:32 -0800 (PST)
-Date: Tue, 3 Feb 2015 21:37:30 +0000
-From: Leif Lindholm <leif.lindholm@linaro.org>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: R_ARM(_THM)_MOVT_ABS(_NC) support
-Message-ID: <20150203213730.GW4278@bivouac.eciton.net>
-References: <CAN9vWDJOzr6WVQi82kSpO1at38NETPUf4CdWMRE8_sMqaEOezg@mail.gmail.com>
-	<20150131114509.GN4278@bivouac.eciton.net>
-	<CAN9vWDL5zrveK=VLGLSAOZTOgxwu6X7ZW97xnk7JNVCJpGbn9A@mail.gmail.com>
-	<CAN9vWDJLYZrbWyqE3HKviiKDA98Ok0+DH_vZttWGmGZSFEAbsQ@mail.gmail.com>
-	<CAN9vWD+ng9iJ1YemySv4QN0U6SXaTdXdqQmK3gc+K3jofOy9mA@mail.gmail.com>
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Tue, 03 Feb 2015 14:11:44 -0800 (PST)
+Message-ID: <54D147A0.9070405@gmail.com>
+Date: Tue, 03 Feb 2015 23:11:44 +0100
+From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
+	<phcoder@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:31.0) Gecko/20100101 Icedove/31.4.0
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CAN9vWD+ng9iJ1YemySv4QN0U6SXaTdXdqQmK3gc+K3jofOy9mA@mail.gmail.com>
-User-Agent: Mutt/1.5.21 (2010-09-15)
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-	[fuzzy]
-X-Received-From: 74.125.82.46
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: [PATCH] arm: implement additional relocations generated by gcc
+	4.9 at -O3
+References: <1422999057-24715-1-git-send-email-leif.lindholm@linaro.org>
+In-Reply-To: <1422999057-24715-1-git-send-email-leif.lindholm@linaro.org>
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="uMec0pKoVkeeBBXvPuM9ahhcs213Outdj"
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2a00:1450:400c:c05::232
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -65,176 +62,146 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 03 Feb 2015 21:37:43 -0000
+X-List-Received-Date: Tue, 03 Feb 2015 22:11:54 -0000
 
-On Sat, Jan 31, 2015 at 01:10:02PM +0100, Michael Zimmermann wrote:
-> What I almost forgot is that you need the following patch to fix
-> compilation with O2/O3(it fixes warnings):
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+--uMec0pKoVkeeBBXvPuM9ahhcs213Outdj
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-I can verify that this patch works, and makes it possible to compile
-with gcc 4.9 at -O3 (so is effectively a prerequisite for the added
-relocation handling patch I just sent).
-
-The only question I would have is whether this approach is considered
-OK, or whether we should try to figure out why gcc spots potential
-"used uninitialised" paths in the code?
-
-/
-    Leif
-
-> From 54fe81d049c1ea24f8dc72eff16e88bf39291c7d Mon Sep 17 00:00:00 2001
-> From: M1cha <sigmaepsilon92@gmail.com>
-> Date: Sat, 31 Jan 2015 13:08:43 +0100
-> Subject: [PATCH 1/1] fix compilation with O2/O3
-> 
+Go ahead
+On 03.02.2015 22:30, Leif Lindholm wrote:
+> GCC 4.9 also generates R_ARM_THM_MOVW_ABS_NC and R_ARM_THM_MOVT_ABS,
+> as an alternative to ABS32.
+>=20
+> Signed-off-by: Leif Lindholm <leif.lindholm@linaro.org>
 > ---
->  grub-core/commands/verify.c | 2 +-
->  grub-core/fs/hfsplus.c      | 8 ++++----
->  grub-core/gnulib/regcomp.c  | 2 +-
->  grub-core/normal/main.c     | 2 +-
->  4 files changed, 7 insertions(+), 7 deletions(-)
-> 
-> diff --git a/grub-core/commands/verify.c b/grub-core/commands/verify.c
-> index 6569391..9620a3b 100644
-> --- a/grub-core/commands/verify.c
-> +++ b/grub-core/commands/verify.c
-> @@ -454,7 +454,7 @@ grub_verify_signature_real (char *buf, grub_size_t size,
->    grub_err_t err;
->    grub_size_t i;
->    gcry_mpi_t mpis[10];
-> -  grub_uint8_t type;
-> +  grub_uint8_t type = 0;
-> 
->    err = read_packet_header (sig, &type, &len);
->    if (err)
-> diff --git a/grub-core/fs/hfsplus.c b/grub-core/fs/hfsplus.c
-> index 8f07f85..f7a43f1 100644
-> --- a/grub-core/fs/hfsplus.c
-> +++ b/grub-core/fs/hfsplus.c
-> @@ -786,8 +786,8 @@ grub_hfsplus_iterate_dir (grub_fshelp_node_t dir,
->    };
-> 
->    struct grub_hfsplus_key_internal intern;
-> -  struct grub_hfsplus_btnode *node;
-> -  grub_disk_addr_t ptr;
-> +  struct grub_hfsplus_btnode *node = NULL;
-> +  grub_disk_addr_t ptr = 0;
-> 
->    {
->      struct grub_fshelp_node *fsnode;
-> @@ -970,8 +970,8 @@ grub_hfsplus_label (grub_device_t device, char **label)
->    struct grub_hfsplus_catkey *catkey;
->    int i, label_len;
->    struct grub_hfsplus_key_internal intern;
-> -  struct grub_hfsplus_btnode *node;
-> -  grub_disk_addr_t ptr;
-> +  struct grub_hfsplus_btnode *node = NULL;
-> +  grub_disk_addr_t ptr = 0;
-> 
->    *label = 0;
-> 
-> diff --git a/grub-core/gnulib/regcomp.c b/grub-core/gnulib/regcomp.c
-> index 596e0cf..1c36c7e 100644
-> --- a/grub-core/gnulib/regcomp.c
-> +++ b/grub-core/gnulib/regcomp.c
-> @@ -3143,7 +3143,7 @@ parse_bracket_exp (re_string_t *regexp, re_dfa_t
-> *dfa, re_token_t *token,
-> 
->    while (1)
->      {
-> -      bracket_elem_t start_elem, end_elem;
-> +      bracket_elem_t start_elem = {0}, end_elem = {0};
->        unsigned char start_name_buf[BRACKET_NAME_BUF_SIZE];
->        unsigned char end_name_buf[BRACKET_NAME_BUF_SIZE];
->        reg_errcode_t ret;
-> diff --git a/grub-core/normal/main.c b/grub-core/normal/main.c
-> index 623b93b..78a70a8 100644
-> --- a/grub-core/normal/main.c
-> +++ b/grub-core/normal/main.c
-> @@ -445,7 +445,7 @@ grub_cmdline_run (int nested, int force_auth)
-> 
->    while (1)
->      {
-> -      char *line;
-> +      char *line = NULL;
-> 
->        if (grub_normal_exit_level)
->   break;
-> -- 
-> 2.1.0
-> 
-> On Sat, Jan 31, 2015 at 1:01 PM, Michael Zimmermann
-> <sigmaepsilon92@gmail.com> wrote:
-> > I forgot the Linux distro: (it doesn't matter since I'm cross
-> > compiling) Ubuntu 14.10
-> >
-> > On Sat, Jan 31, 2015 at 1:00 PM, Michael Zimmermann
-> > <sigmaepsilon92@gmail.com> wrote:
-> >> The configure line:
-> >> ./configure --host arm-linux-gnueabihf CFLAGS='-static-libgcc
-> >> -Wl,-static' TARGET_CFLAGS='-O3'
-> >>
-> >> My compiler is gcc-linaro-arm-linux-gnueabihf-4.9-2014.09 (
-> >> http://releases.linaro.org/14.09/components/toolchain/binaries )
-> >>
-> >> gcc -v :
-> >> Using built-in specs.
-> >> COLLECT_GCC=./prebuilts/gcc/linux-x86/arm/arm-linux-gnueabihf-4.9/bin/arm-linux-gnueabihf-gcc
-> >> COLLECT_LTO_WRAPPER=/media/Data/repositories/git/bigG/prebuilts/gcc/linux-x86/arm/arm-linux-gnueabihf-4.9/bin/../libexec/gcc/arm-linux-gnueabihf/4.9.2/lto-wrapper
-> >> Target: arm-linux-gnueabihf
-> >> Configured with:
-> >> /cbuild/slaves/oorts/crosstool-ng/builds/arm-linux-gnueabihf-linux/.build/src/gcc-linaro-4.9-2014.09/configure
-> >> --build=i686-build_pc-linux-gnu --host=i686-build_pc-linux-gnu
-> >> --target=arm-linux-gnueabihf
-> >> --prefix=/cbuild/slaves/oorts/crosstool-ng/builds/arm-linux-gnueabihf-linux/install
-> >> --with-sysroot=/cbuild/slaves/oorts/crosstool-ng/builds/arm-linux-gnueabihf-linux/install/arm-linux-gnueabihf/libc
-> >> --enable-languages=c,c++,fortran --disable-multilib --enable-multiarch
-> >> --with-arch=armv7-a --with-tune=cortex-a9 --with-fpu=vfpv3-d16
-> >> --with-float=hard --with-pkgversion='crosstool-NG
-> >> linaro-1.13.1-4.9-2014.09 - Linaro GCC 4.9-2014.09'
-> >> --with-bugurl=https://bugs.launchpad.net/gcc-linaro
-> >> --enable-__cxa_atexit --enable-libmudflap --enable-libgomp
-> >> --enable-libssp
-> >> --with-gmp=/cbuild/slaves/oorts/crosstool-ng/builds/arm-linux-gnueabihf-linux/.build/arm-linux-gnueabihf/build/static
-> >> --with-mpfr=/cbuild/slaves/oorts/crosstool-ng/builds/arm-linux-gnueabihf-linux/.build/arm-linux-gnueabihf/build/static
-> >> --with-mpc=/cbuild/slaves/oorts/crosstool-ng/builds/arm-linux-gnueabihf-linux/.build/arm-linux-gnueabihf/build/static
-> >> --with-isl=/cbuild/slaves/oorts/crosstool-ng/builds/arm-linux-gnueabihf-linux/.build/arm-linux-gnueabihf/build/static
-> >> --with-cloog=/cbuild/slaves/oorts/crosstool-ng/builds/arm-linux-gnueabihf-linux/.build/arm-linux-gnueabihf/build/static
-> >> --with-libelf=/cbuild/slaves/oorts/crosstool-ng/builds/arm-linux-gnueabihf-linux/.build/arm-linux-gnueabihf/build/static
-> >> --enable-threads=posix --disable-libstdcxx-pch
-> >> --enable-linker-build-id --enable-plugin --enable-gold
-> >> --with-local-prefix=/cbuild/slaves/oorts/crosstool-ng/builds/arm-linux-gnueabihf-linux/install/arm-linux-gnueabihf/libc
-> >> --enable-c99 --enable-long-long --with-mode=thumb --disable-multilib
-> >> --with-float=hard
-> >> Thread model: posix
-> >> gcc version 4.9.2 20140904 (prerelease) (crosstool-NG
-> >> linaro-1.13.1-4.9-2014.09 - Linaro GCC 4.9-2014.09)
-> >>
-> >> Michael
-> >>
-> >> On Sat, Jan 31, 2015 at 12:45 PM, Leif Lindholm
-> >> <leif.lindholm@linaro.org> wrote:
-> >>> On Sat, Jan 31, 2015 at 12:35:34PM +0100, Michael Zimmermann wrote:
-> >>>> when compiling grub with O2 or O3 on a ARM target mkimage fails with
-> >>>> "error: relocation4 X is not implemented yet" for
-> >>>> R_ARM_THM_MOVT_ABS and R_ARM_THM_MOVW_ABS_NC (thumb)
-> >>>> or R_ARM_MOVW_ABS and R_ARM_MOVW_ABS_NC (arm)
-> >>>
-> >>> To help me try to reproduce:
-> >>> What are your complete config options (how are you adding the -O2/O3)?
-> >>> What toolchain version (output of gcc -v)?
-> >>> And (for my own curiosity) which Linux distribution?
-> >>>
-> >>> /
-> >>>     Leif
-> >>>
-> >>> _______________________________________________
-> >>> Grub-devel mailing list
-> >>> Grub-devel@gnu.org
-> >>> https://lists.gnu.org/mailman/listinfo/grub-devel
-> 
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
+>  grub-core/kern/arm/dl.c        | 15 +++++++++++++++
+>  grub-core/kern/arm/dl_helper.c | 39 ++++++++++++++++++++++++++++++++++=
++++++
+>  include/grub/arm/reloc.h       |  5 +++++
+>  3 files changed, 59 insertions(+)
+>=20
+> diff --git a/grub-core/kern/arm/dl.c b/grub-core/kern/arm/dl.c
+> index 57cac2e..5cbd65e 100644
+> --- a/grub-core/kern/arm/dl.c
+> +++ b/grub-core/kern/arm/dl.c
+> @@ -205,6 +205,21 @@ grub_arch_dl_relocate_symbols (grub_dl_t mod, void=
+ *ehdr,
+>  	   */
+>  	case R_ARM_V4BX:
+>  	  break;
+> +	case R_ARM_THM_MOVW_ABS_NC:
+> +	case R_ARM_THM_MOVT_ABS:
+> +	  {
+> +	    grub_uint32_t offset;
+> +	    offset =3D grub_arm_thm_movw_movt_get_value((grub_uint16_t *) tar=
+get);
+> +	    offset +=3D sym_addr;
+> +
+> +	    if (ELF_R_TYPE (rel->r_info) =3D=3D R_ARM_THM_MOVT_ABS)
+> +	      offset >>=3D 16;
+> +	    else
+> +	      offset &=3D 0xffff;
+> +
+> +	    grub_arm_thm_movw_movt_set_value((grub_uint16_t *) target, offset=
+);
+> +	  }
+> +	  break;
+>  	case R_ARM_THM_JUMP19:
+>  	  {
+>  	    /* Thumb instructions can be 16-bit aligned */
+> diff --git a/grub-core/kern/arm/dl_helper.c b/grub-core/kern/arm/dl_hel=
+per.c
+> index 5721939..8a72632 100644
+> --- a/grub-core/kern/arm/dl_helper.c
+> +++ b/grub-core/kern/arm/dl_helper.c
+> @@ -25,6 +25,20 @@
+>  #include <grub/i18n.h>
+>  #include <grub/arm/reloc.h>
+> =20
+> +static inline grub_uint32_t
+> +thumb_get_instruction_word(grub_uint16_t *target)
+> +{
+> +  /* Extract instruction word in alignment-safe manner */
+> +  return grub_le_to_cpu16 ((*target)) << 16 | grub_le_to_cpu16 (*(targ=
+et + 1));
+> +}
+> +
+> +static inline void
+> +thumb_set_instruction_word(grub_uint16_t *target, grub_uint32_t inswor=
+d)
+> +{
+> +  *target =3D grub_cpu_to_le16 (insword >> 16);
+> +  *(target + 1) =3D grub_cpu_to_le16 (insword & 0xffff);
+> +}
+> +
+>  /*
+>   * R_ARM_ABS32
+>   *
+> @@ -214,3 +228,28 @@ grub_arm_jump24_set_offset (grub_uint32_t *target,=
+
+> =20
+>    *target =3D grub_cpu_to_le32 (insword);
+>  }
+> +
+> +grub_uint16_t
+> +grub_arm_thm_movw_movt_get_value (grub_uint16_t *target)
+> +{
+> +  grub_uint32_t insword;
+> +
+> +  insword =3D thumb_get_instruction_word (target);
+> +
+> +  return ((insword & 0xf0000) >> 4) | ((insword & 0x04000000) >> 15) |=
+ \
+> +    ((insword & 0x7000) >> 4) | (insword & 0xff);
+> +}
+> +
+> +void
+> +grub_arm_thm_movw_movt_set_value (grub_uint16_t *target, grub_uint16_t=
+ value)
+> +{
+> +  grub_uint32_t insword;
+> +
+> +  insword =3D thumb_get_instruction_word (target);
+> +  insword &=3D 0xfbf08f00;
+> +
+> +  insword |=3D ((value & 0xf000) << 4) | ((value & 0x0800) << 15) | \
+> +    ((value & 0x0700) << 4) | (value & 0xff);
+> +
+> +  thumb_set_instruction_word (target, insword);
+> +}
+> diff --git a/include/grub/arm/reloc.h b/include/grub/arm/reloc.h
+> index b938037..ae92e21 100644
+> --- a/include/grub/arm/reloc.h
+> +++ b/include/grub/arm/reloc.h
+> @@ -43,4 +43,9 @@ void
+>  grub_arm_jump24_set_offset (grub_uint32_t *target,
+>  			    grub_int32_t offset);
+> =20
+> +grub_uint16_t
+> +grub_arm_thm_movw_movt_get_value (grub_uint16_t *target);
+> +void
+> +grub_arm_thm_movw_movt_set_value (grub_uint16_t *target, grub_uint16_t=
+ value);
+> +
+>  #endif
+>=20
+
+
+
+--uMec0pKoVkeeBBXvPuM9ahhcs213Outdj
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1
+
+iF4EAREKAAYFAlTRR6AACgkQmBXlbbo5nOueHwEApXA/rhD1tk5lkmBIztUxawv0
+pZ8uHxXNeiRbYcBK328A/jF3KAkNhcUYV/yp6po22R9BI86X4tft7bpvMAVbTT3b
+=2G2p
+-----END PGP SIGNATURE-----
+
+--uMec0pKoVkeeBBXvPuM9ahhcs213Outdj--
 
