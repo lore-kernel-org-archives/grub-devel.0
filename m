@@ -1,58 +1,49 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1YIPno-0007go-D6
-	for mharc-grub-devel@gnu.org; Mon, 02 Feb 2015 17:49:08 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:60785)
+	id 1YIXt2-0006gS-72
+	for mharc-grub-devel@gnu.org; Tue, 03 Feb 2015 02:27:04 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:35632)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1YIPnl-0007fI-2F
-	for grub-devel@gnu.org; Mon, 02 Feb 2015 17:49:06 -0500
+	(envelope-from <sigmaepsilon92@gmail.com>) id 1YIXsz-0006fz-F6
+	for grub-devel@gnu.org; Tue, 03 Feb 2015 02:27:02 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1YIPng-0000Su-1L
-	for grub-devel@gnu.org; Mon, 02 Feb 2015 17:49:04 -0500
-Received: from mail-wg0-f48.google.com ([74.125.82.48]:64378)
+	(envelope-from <sigmaepsilon92@gmail.com>) id 1YIXsx-00057J-Qr
+	for grub-devel@gnu.org; Tue, 03 Feb 2015 02:27:01 -0500
+Received: from mail-wi0-x22d.google.com ([2a00:1450:400c:c05::22d]:54378)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1YIPnf-0000So-RN
-	for grub-devel@gnu.org; Mon, 02 Feb 2015 17:48:59 -0500
-Received: by mail-wg0-f48.google.com with SMTP id x12so41436675wgg.7
-	for <grub-devel@gnu.org>; Mon, 02 Feb 2015 14:48:59 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20130820;
-	h=x-gm-message-state:date:from:to:cc:subject:message-id:references
-	:mime-version:content-type:content-disposition:in-reply-to
-	:user-agent;
-	bh=j0nYzu9jqQMi4kw+67vj7eQHB0JQ4DDGRruJ0OxTCCo=;
-	b=Uho5rac9DNGONh4rGGXRFzHHRMuwFPMUuv2mPdYjbw5gg2w6S0IVYEnsqBO7fvsg0f
-	qgAck3D5qBn7ywItqHzFYvQF3GVAxplCjqdwTTiasLfKoF7Hrz3SDqpTYB4gK/BPP7LL
-	fr+z6Pk+aqyIEwFbDNcYnlXlWFNZCKBOr8gzzw/2tbYmT+lFCCli9bPhH3aOT3jBVePZ
-	O304srDZbeW6Ogk3uC38ziE5zVgPmy6MxNBK/abhfJ6HOcCSenb3iqV4f3NoMuN9jmDi
-	azlDKO8snVyFMyilUK5KJahU0JfDLZV4tTXLTPcJ10L7iI2UPjyr6PuWrU0NJVjiz0Bt
-	HoTw==
-X-Gm-Message-State: ALoCoQnFdUvsXm+2MO2SIPzX0TcnQhEj4In0Wf5DgTAkKe8GIVY4gHcD5NJZ5VI8BAvxBmomVw+N
-X-Received: by 10.194.59.13 with SMTP id v13mr6413225wjq.62.1422917339131;
-	Mon, 02 Feb 2015 14:48:59 -0800 (PST)
-Received: from bivouac.eciton.net (bivouac.eciton.net.
-	[2a00:1098:0:86:1000:23:0:2]) by mx.google.com with ESMTPSA id
-	bb2sm29834752wjc.43.2015.02.02.14.48.57
-	(version=TLSv1.2 cipher=RC4-SHA bits=128/128);
-	Mon, 02 Feb 2015 14:48:58 -0800 (PST)
-Date: Mon, 2 Feb 2015 22:48:55 +0000
-From: Leif Lindholm <leif.lindholm@linaro.org>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH] Add a module for retrieving SMBIOS information
-Message-ID: <20150202224855.GT4278@bivouac.eciton.net>
-References: <87r3u92hln.fsf@gmail.com>
-	<20150202200657.GS4278@bivouac.eciton.net>
-	<CAEvUa7kneeNQgn9SiJmhOG-mO3Dx+Esnnj1BPfA5cw3rLUVL7A@mail.gmail.com>
+	(envelope-from <sigmaepsilon92@gmail.com>) id 1YIXsx-000571-Js
+	for grub-devel@gnu.org; Tue, 03 Feb 2015 02:26:59 -0500
+Received: by mail-wi0-f173.google.com with SMTP id r20so21996470wiv.0
+	for <grub-devel@gnu.org>; Mon, 02 Feb 2015 23:26:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type; bh=BDczMedbGNWaf04cHvWY52bOCddJBoVT8mSgi28W/0I=;
+	b=BuPuLYpDwiqDvwVLbGBVFGQdnHIH4D2wHVR5P0FqYWZUW21M3n4qV/9UBNHrJBdUme
+	2kyOrdqC7zp0WvS928BJpiXQxqn4AKJhHpQRrk6fhwJbWrlbtTiXQqAWoX9i/mHLDBBp
+	IbO4kcB+5TquzjybQPnERE1ABHGqHI7Fi+4Hz2pq3STtHkd/5Tr211tIY45XHGc2jKwe
+	86SlMwIJz9IRTo+dZ3zUqk4xMkn5uJUa/yKNUU/1hDUjGcpnRu7Txoup2AtgO4HvlxsC
+	yu5q417G8+TVRyT0GHYzY4Ucr8GbxYpe/xUyUIQukr3ht+rA6fTrwo29YfF239qRsR/r
+	6ENw==
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CAEvUa7kneeNQgn9SiJmhOG-mO3Dx+Esnnj1BPfA5cw3rLUVL7A@mail.gmail.com>
-User-Agent: Mutt/1.5.21 (2010-09-15)
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-	[fuzzy]
-X-Received-From: 74.125.82.48
-Cc: Andrei Borzenkov <arvidjaar@gmail.com>, Rajat Jain <rajatjain@juniper.net>,
-	Stu Grossman <grossman@juniper.net>, Sanjay Jain <sanjayj@juniper.net>,
-	Raghuraman Thirumalairajan <rthirumal@juniper.net>
+X-Received: by 10.180.160.144 with SMTP id xk16mr32632653wib.12.1422948418516; 
+	Mon, 02 Feb 2015 23:26:58 -0800 (PST)
+Received: by 10.194.153.132 with HTTP; Mon, 2 Feb 2015 23:26:58 -0800 (PST)
+In-Reply-To: <CAN9vWD+3N73iaD6n2rYaEp-mWrKJkbxk2WJXz7MC-NXXLd9OCg@mail.gmail.com>
+References: <CAN9vWDJOzr6WVQi82kSpO1at38NETPUf4CdWMRE8_sMqaEOezg@mail.gmail.com>
+	<20150131114509.GN4278@bivouac.eciton.net>
+	<CAN9vWDL5zrveK=VLGLSAOZTOgxwu6X7ZW97xnk7JNVCJpGbn9A@mail.gmail.com>
+	<20150201105112.GO4278@bivouac.eciton.net>
+	<CAN9vWDLET8ef2hUL01yeQ__CvpQWxJ-xvxL9uy=qbd-1hsJO0A@mail.gmail.com>
+	<20150201123253.GP4278@bivouac.eciton.net>
+	<CAN9vWD+3N73iaD6n2rYaEp-mWrKJkbxk2WJXz7MC-NXXLd9OCg@mail.gmail.com>
+Date: Tue, 3 Feb 2015 08:26:58 +0100
+Message-ID: <CAN9vWDKgz5p9xqK3q9+f=Yz4JuSg-6L0uw9dMrutkFUTjyW+Ng@mail.gmail.com>
+Subject: Re: R_ARM(_THM)_MOVT_ABS(_NC) support
+From: Michael Zimmermann <sigmaepsilon92@gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset=UTF-8
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2a00:1450:400c:c05::22d
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -65,52 +56,47 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 02 Feb 2015 22:49:06 -0000
+X-List-Received-Date: Tue, 03 Feb 2015 07:27:02 -0000
 
-On Mon, Feb 02, 2015 at 05:01:32PM -0500, David Michael wrote:
-> >> There was some interest on help-grub about supporting SMBIOS access
-> >> upstream.  I've updated the module I wrote a while ago to work with
-> >> current GRUB and added documentation.  Is this acceptable to be applied?
-> >> Are there any comments or suggestions for improvement?
-> >
-> > Any particular reason for making it x86-only?
-> > Since the code correctly does _not_ scan memory for the tables on any
-> > EFI system, this should work without modification on arm/arm64 too.
-> 
-> It's marked as x86-only mostly because that's all I've tried, and I
-> didn't want to accidentally break builds for other configurations.  I
-> don't have any ARM hardware for testing the module.  Maybe an emulator
-> would suffice; I'll have to look into it.
-> 
-> Are you able to try the module with an ARM system?  I'd be happy to
-> update the patch with your suggested changes if it works.
+I reverted his commits and compiled using O3 and it worked, but: I get
+the same error on runtime:
 
-I have a software model with some dummy tables, and with one
-modification (below - one I think will be necessary for amd64 too),
-the command seems to be functional.
+relocation 0x2f is not implemented yet
+Aborted. Press any key to exit.bdev_dec_ref:242: last ref,
 
-I'm hoping we'll get around to implementing SMBIOS support for arm64
-QEMU shortly, so that these things will be easier for others to
-test. Or if you'd be interested, I could show you how to test it on
-the ARM Foundation Model.
+So I guess the upstream GRUB is affected, too the error just happens at runtime.
 
-/
-    Leif
-
-
-diff --git a/grub-core/commands/i386/smbios.c
-b/grub-core/commands/i386/smbios.c
-index 25f20fe..40dae88 100644
---- a/grub-core/commands/i386/smbios.c
-+++ b/grub-core/commands/i386/smbios.c
-@@ -164,7 +164,7 @@ grub_smbios_match_entry (const struct
-grub_smbios_eps *ep,
-                          const grub_uint16_t match,
-                          const grub_uint8_t print)
- {
--  grub_uint32_t table_address = ep->intermediate.table_address;
-+  grub_addr_t table_address = ep->intermediate.table_address;
-   grub_uint16_t table_length = ep->intermediate.table_length;
-   grub_uint16_t structures = ep->intermediate.structures;
-   grub_uint16_t structure = 0;
+On Sun, Feb 1, 2015 at 1:36 PM, Michael Zimmermann
+<sigmaepsilon92@gmail.com> wrote:
+> Oh sry, I totally forgot that I picked patches for mkimage.
+> That's the point is where I started forking grub to add Ian's patches:
+> https://github.com/grub4android/grub/commits/master?page=7
+>
+> On Sun, Feb 1, 2015 at 1:32 PM, Leif Lindholm <leif.lindholm@linaro.org> wrote:
+>> On Sun, Feb 01, 2015 at 12:43:40PM +0100, Michael Zimmermann wrote:
+>>> mkimage:
+>>> grub-mkimage -c load.cfg -O arm-uboot -o uboot.img -d ./grub-core -T
+>>> 0x89000000 m list of modules
+>>
+>> Ok, so that command line tells me you are not using a plain upstream
+>> grub, but have added Ian Campbell's patches to relocate the image base
+>> address at mkimage time:
+>> http://lists.gnu.org/archive/html/grub-devel/2013-12/msg00421.html
+>> (This would have been useful to mention up front.)
+>>
+>> Did you get this source code from somewhere, or have you applied it
+>> yourself to a current version?
+>>
+>>> I add these cflags to get static tools(mkimage etc). If I remove it I
+>>> get the same result.
+>>
+>> OK.
+>>
+>> /
+>>     Leif
+>>
+>> _______________________________________________
+>> Grub-devel mailing list
+>> Grub-devel@gnu.org
+>> https://lists.gnu.org/mailman/listinfo/grub-devel
 
