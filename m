@@ -1,63 +1,47 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1YIdYK-0007Gs-Ni
-	for mharc-grub-devel@gnu.org; Tue, 03 Feb 2015 08:30:04 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:51049)
+	id 1YIf2D-00020E-La
+	for mharc-grub-devel@gnu.org; Tue, 03 Feb 2015 10:05:01 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:42792)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1YIdYH-0007CV-Hp
-	for grub-devel@gnu.org; Tue, 03 Feb 2015 08:30:02 -0500
+	(envelope-from <prarit@redhat.com>) id 1YIf2A-0001xQ-Q8
+	for grub-devel@gnu.org; Tue, 03 Feb 2015 10:04:59 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1YIdYE-0005bn-Ac
-	for grub-devel@gnu.org; Tue, 03 Feb 2015 08:30:01 -0500
-Received: from mail-wg0-f45.google.com ([74.125.82.45]:59422)
+	(envelope-from <prarit@redhat.com>) id 1YIf24-00064A-RR
+	for grub-devel@gnu.org; Tue, 03 Feb 2015 10:04:58 -0500
+Received: from mx1.redhat.com ([209.132.183.28]:60512)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1YIdYE-0005bc-4E
-	for grub-devel@gnu.org; Tue, 03 Feb 2015 08:29:58 -0500
-Received: by mail-wg0-f45.google.com with SMTP id x12so44566686wgg.4
-	for <grub-devel@gnu.org>; Tue, 03 Feb 2015 05:29:57 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20130820;
-	h=x-gm-message-state:date:from:to:subject:message-id:references
-	:mime-version:content-type:content-disposition:in-reply-to
-	:user-agent;
-	bh=S3RxiP4/PMd6Hto+OryZMjl2acJ3ZMJUwwDERtvEZe0=;
-	b=BpozXLiKTxPQzDEE22De6cH/i0GOYw6JcXRIMTsIbXXJXiz3TqVDeE/kMIXv7pbNje
-	fhrQ8ETw3bEKeUn9zP2Ovjvp2TfTdWbxNylj9BWjmjI4he2SRkDwPNCP8U61QFdQj4Nb
-	n0WJ6Wp9fse78W6GbEjlTgy2+dcxlY9a9t4UoYPXbeYjcSjnAY5SezEPsLwB7tDSxhHv
-	Yx45M+Z4ZZ/HAXV9l9pYsE+30SzPlndHR3cPMrKwHG6lCX0zs+C6pronfkqufR1XIUN2
-	CGCzvBBq3Rv8A9cqomRXCxtwP9ZLseDQFIXT/mhCNBAeCu2YGjylrzAoHmLuHwRzi07d
-	dXZg==
-X-Gm-Message-State: ALoCoQnVXGGbSv93Iea+d8ROZlkoPthZSNLTPIA8GFmLjeYiSLCy08TXLWHvG+56/UzlcnBoEXMT
-X-Received: by 10.194.24.195 with SMTP id w3mr52256182wjf.135.1422970197482;
-	Tue, 03 Feb 2015 05:29:57 -0800 (PST)
-Received: from bivouac.eciton.net (bivouac.eciton.net.
-	[2a00:1098:0:86:1000:23:0:2])
-	by mx.google.com with ESMTPSA id cy8sm24641500wib.9.2015.02.03.05.29.56
-	for <grub-devel@gnu.org>
-	(version=TLSv1.2 cipher=RC4-SHA bits=128/128);
-	Tue, 03 Feb 2015 05:29:56 -0800 (PST)
-Date: Tue, 3 Feb 2015 13:29:54 +0000
-From: Leif Lindholm <leif.lindholm@linaro.org>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: R_ARM(_THM)_MOVT_ABS(_NC) support
-Message-ID: <20150203132954.GV4278@bivouac.eciton.net>
-References: <CAN9vWDJOzr6WVQi82kSpO1at38NETPUf4CdWMRE8_sMqaEOezg@mail.gmail.com>
-	<20150131114509.GN4278@bivouac.eciton.net>
-	<CAN9vWDL5zrveK=VLGLSAOZTOgxwu6X7ZW97xnk7JNVCJpGbn9A@mail.gmail.com>
-	<20150201105112.GO4278@bivouac.eciton.net>
-	<CAN9vWDLET8ef2hUL01yeQ__CvpQWxJ-xvxL9uy=qbd-1hsJO0A@mail.gmail.com>
-	<20150201123253.GP4278@bivouac.eciton.net>
-	<CAN9vWD+3N73iaD6n2rYaEp-mWrKJkbxk2WJXz7MC-NXXLd9OCg@mail.gmail.com>
-	<CAN9vWDKgz5p9xqK3q9+f=Yz4JuSg-6L0uw9dMrutkFUTjyW+Ng@mail.gmail.com>
-	<20150203122714.GU4278@bivouac.eciton.net>
-	<CAN9vWDKHpP7cP9EMULu6XMkjgTtgjiWSQoAHZREH1dV+N5OjAg@mail.gmail.com>
+	(envelope-from <prarit@redhat.com>) id 1YIf24-00063o-Je
+	for grub-devel@gnu.org; Tue, 03 Feb 2015 10:04:52 -0500
+Received: from int-mx11.intmail.prod.int.phx2.redhat.com
+	(int-mx11.intmail.prod.int.phx2.redhat.com [10.5.11.24])
+	by mx1.redhat.com (8.14.4/8.14.4) with ESMTP id t13F4njH027924
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256
+	verify=FAIL); Tue, 3 Feb 2015 10:04:49 -0500
+Received: from [10.16.186.145] (prarit-guest.khw.lab.eng.bos.redhat.com
+	[10.16.186.145])
+	by int-mx11.intmail.prod.int.phx2.redhat.com (8.14.4/8.14.4) with ESMTP
+	id t13F4mGh004611; Tue, 3 Feb 2015 10:04:48 -0500
+Message-ID: <54D0E390.9060208@redhat.com>
+Date: Tue, 03 Feb 2015 10:04:48 -0500
+From: Prarit Bhargava <prarit@redhat.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:17.0) Gecko/20131028 Thunderbird/17.0.10
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CAN9vWDKHpP7cP9EMULu6XMkjgTtgjiWSQoAHZREH1dV+N5OjAg@mail.gmail.com>
-User-Agent: Mutt/1.5.21 (2010-09-15)
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-	[fuzzy]
-X-Received-From: 74.125.82.45
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: [PATCH] Add a module for retrieving SMBIOS information
+References: <87r3u92hln.fsf@gmail.com> <54CF5D70.4020904@redhat.com>
+	<CAEvUa7k6nBgSfXwo9LaWE=OF7dbEGD1FMA_JT4Bi_2nv+vnQBQ@mail.gmail.com>
+	<54CFCF5E.6040606@redhat.com>
+In-Reply-To: <54CFCF5E.6040606@redhat.com>
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+X-Scanned-By: MIMEDefang 2.68 on 10.5.11.24
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
+X-Received-From: 209.132.183.28
+Cc: Raghuraman Thirumalairajan <rthirumal@juniper.net>,
+	David Michael <fedora.dm0@gmail.com>,
+	Andrei Borzenkov <arvidjaar@gmail.com>, Rajat Jain <rajatjain@juniper.net>,
+	Sanjay Jain <sanjayj@juniper.net>, Stu Grossman <grossman@juniper.net>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -70,32 +54,57 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 03 Feb 2015 13:30:02 -0000
+X-List-Received-Date: Tue, 03 Feb 2015 15:04:59 -0000
 
-On Tue, Feb 03, 2015 at 01:38:06PM +0100, Michael Zimmermann wrote:
-> I guess with "get in touch offline" you mean via IM?
+On 02/02/2015 02:26 PM, Prarit Bhargava wrote:
+> 
+> 
+> On 02/02/2015 12:09 PM, David Michael wrote:
+>> On Mon, Feb 2, 2015 at 6:20 AM, Prarit Bhargava <prarit@redhat.com> wrote:
+>>> On 02/01/2015 09:05 PM, David Michael wrote:
+>>>> * grub-core/commands/i386/smbios.c: New file.
+>>>> * grub-core/Makefile.core.def (smbios): New module.
+>>>> * docs/grub.texi (smbios): New node.
+>>>> (Command-line and menu entry commands): Add a menu entry for smbios.
+>>>> ---
+>>>>
+>>>> Hi,
+>>>>
+>>>> There was some interest on help-grub about supporting SMBIOS access
+>>>> upstream.
+>>>
+>>> OOC, why?  Why would you need to do this?  I'm certainly not against doing this
+>>> but just wondering exactly why you want to do this.
+>>
+>> The thread on grub-help asked about booting particular kernel versions
+>> off a hot-pluggable drive based on the detected hardware, which this
+>> would allow.
+>>
+>> I originally wrote it to change what options are available based on
+>> whether a disk is being booted physically or virtually.  Since QEMU
+>> makes it easy to add SMBIOS entries on the command line, I've also
+>> been using it for random tweaks like showing a vga_text boot menu
+>> instead of gfxterm when running QEMU with "-display curses".
+>>
+> 
+> Ah interesting David -- and good job on getting the efi.smbios stuff in there
+> too as that's an easy thing to miss.  I'll take a closer look ...
+> 
 
-Email is fine.
-Or I'm leiflindholm on #freenode.
+FWIW, I think it looks fine and it definitely has a valid use case.  I'd suggest
+that you update the description with Rajat's comment.
 
-> What kind of setup annoys you? The repo is compile-able outside my
-> build system.
+One odd thing in the patch (and it may be something weird on my end that I've
+never seen before).  When I saved and applied your patch via 'git am', the patch
+contained a few "^L" lines.  For example
 
-The problem is that your repo was created as a checkout sometime last
-summer, with some of your patches intersperesed with new merges
-against newer upstream versions.
+^L
+/* Reference: DMTF Standard DSP0134 2.7.1 Section 6.1.3 */
 
-Git gives you the option for much less error-prone, and trackable,
-workflows.
 
-> I guess this is related to picking the new features, because the bug I
-> reported should be reproduce-able with the mainline branch(u should
-> get the error at runtime then).
+Not sure why that happened, but I do see them in the patch as well as the email
+you sent to the list.
 
-I can actually reproduce the runtime error, so I will have a look at
-that. However, I would still recommend reorganising your repo to
-simplify collaboration.
+P.
 
-/
-    Leif
 
