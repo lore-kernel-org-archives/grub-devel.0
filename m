@@ -1,47 +1,49 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1YIf2D-00020E-La
-	for mharc-grub-devel@gnu.org; Tue, 03 Feb 2015 10:05:01 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:42792)
+	id 1YIg55-00059L-Jp
+	for mharc-grub-devel@gnu.org; Tue, 03 Feb 2015 11:12:03 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:58340)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <prarit@redhat.com>) id 1YIf2A-0001xQ-Q8
-	for grub-devel@gnu.org; Tue, 03 Feb 2015 10:04:59 -0500
+	(envelope-from <firegurafiku@gmail.com>) id 1YIg52-00058Q-98
+	for grub-devel@gnu.org; Tue, 03 Feb 2015 11:12:01 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <prarit@redhat.com>) id 1YIf24-00064A-RR
-	for grub-devel@gnu.org; Tue, 03 Feb 2015 10:04:58 -0500
-Received: from mx1.redhat.com ([209.132.183.28]:60512)
+	(envelope-from <firegurafiku@gmail.com>) id 1YIg4w-0004W2-Du
+	for grub-devel@gnu.org; Tue, 03 Feb 2015 11:12:00 -0500
+Received: from mail-la0-x22f.google.com ([2a00:1450:4010:c03::22f]:40372)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <prarit@redhat.com>) id 1YIf24-00063o-Je
-	for grub-devel@gnu.org; Tue, 03 Feb 2015 10:04:52 -0500
-Received: from int-mx11.intmail.prod.int.phx2.redhat.com
-	(int-mx11.intmail.prod.int.phx2.redhat.com [10.5.11.24])
-	by mx1.redhat.com (8.14.4/8.14.4) with ESMTP id t13F4njH027924
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256
-	verify=FAIL); Tue, 3 Feb 2015 10:04:49 -0500
-Received: from [10.16.186.145] (prarit-guest.khw.lab.eng.bos.redhat.com
-	[10.16.186.145])
-	by int-mx11.intmail.prod.int.phx2.redhat.com (8.14.4/8.14.4) with ESMTP
-	id t13F4mGh004611; Tue, 3 Feb 2015 10:04:48 -0500
-Message-ID: <54D0E390.9060208@redhat.com>
-Date: Tue, 03 Feb 2015 10:04:48 -0500
-From: Prarit Bhargava <prarit@redhat.com>
+	(envelope-from <firegurafiku@gmail.com>) id 1YIg4w-0004Vx-5e
+	for grub-devel@gnu.org; Tue, 03 Feb 2015 11:11:54 -0500
+Received: by mail-la0-f47.google.com with SMTP id hz20so53101810lab.6
+	for <grub-devel@gnu.org>; Tue, 03 Feb 2015 08:11:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=message-id:date:from:user-agent:mime-version:to:subject
+	:content-type:content-transfer-encoding;
+	bh=r6xbE4/YMwRimhya7WksJzeH20tOA7FuI1w/rKRPqWo=;
+	b=Hv4fL21nwFJRhVvoWAtLvqX3K3qgp2kNi/S47NgG8MGv4KhuTvmWCUdkGDdkexjmkG
+	rSyQ90dL8+mQ6a8ZLZnf48Meuarj21KyZ/hXCbdHmtnG2nXAo+KZuYzRSrOV+MBHwKay
+	WoImkY53ZWY0sWIXy6S8qB8SrfiNva9whpRB/5Ia9npX+F4bUS59/eCoaUIvCRoTUBD9
+	zxwB1jU5bUzo1gFz7zSLVm5d15+DKfGze7nPmIrJzO3tPLItnWEfLCxH+aYfbReFObRI
+	Cj+6BZs2jgr1NUx7DM2P3NJY4jOfekFdALSuKMK54J/4ylATU+p6kVG87UGzrPxf3hTo
+	zwAw==
+X-Received: by 10.152.10.65 with SMTP id g1mr13174141lab.84.1422979913275;
+	Tue, 03 Feb 2015 08:11:53 -0800 (PST)
+Received: from localhost.localdomain ([62.76.168.255])
+	by mx.google.com with ESMTPSA id kz6sm5126321lbc.19.2015.02.03.08.11.51
+	for <grub-devel@gnu.org>
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Tue, 03 Feb 2015 08:11:52 -0800 (PST)
+Message-ID: <54D0F346.7060007@gmail.com>
+Date: Tue, 03 Feb 2015 19:11:50 +0300
+From: Pavel Kretov <firegurafiku@gmail.com>
 User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:17.0) Gecko/20131028 Thunderbird/17.0.10
+	rv:31.0) Gecko/20100101 Thunderbird/31.3.0
 MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH] Add a module for retrieving SMBIOS information
-References: <87r3u92hln.fsf@gmail.com> <54CF5D70.4020904@redhat.com>
-	<CAEvUa7k6nBgSfXwo9LaWE=OF7dbEGD1FMA_JT4Bi_2nv+vnQBQ@mail.gmail.com>
-	<54CFCF5E.6040606@redhat.com>
-In-Reply-To: <54CFCF5E.6040606@redhat.com>
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-X-Scanned-By: MIMEDefang 2.68 on 10.5.11.24
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
-X-Received-From: 209.132.183.28
-Cc: Raghuraman Thirumalairajan <rthirumal@juniper.net>,
-	David Michael <fedora.dm0@gmail.com>,
-	Andrei Borzenkov <arvidjaar@gmail.com>, Rajat Jain <rajatjain@juniper.net>,
-	Sanjay Jain <sanjayj@juniper.net>, Stu Grossman <grossman@juniper.net>
+To: grub-devel@gnu.org
+Subject: GSoC: outdated ideas list?
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2a00:1450:4010:c03::22f
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -54,57 +56,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 03 Feb 2015 15:04:59 -0000
+X-List-Received-Date: Tue, 03 Feb 2015 16:12:01 -0000
 
-On 02/02/2015 02:26 PM, Prarit Bhargava wrote:
-> 
-> 
-> On 02/02/2015 12:09 PM, David Michael wrote:
->> On Mon, Feb 2, 2015 at 6:20 AM, Prarit Bhargava <prarit@redhat.com> wrote:
->>> On 02/01/2015 09:05 PM, David Michael wrote:
->>>> * grub-core/commands/i386/smbios.c: New file.
->>>> * grub-core/Makefile.core.def (smbios): New module.
->>>> * docs/grub.texi (smbios): New node.
->>>> (Command-line and menu entry commands): Add a menu entry for smbios.
->>>> ---
->>>>
->>>> Hi,
->>>>
->>>> There was some interest on help-grub about supporting SMBIOS access
->>>> upstream.
->>>
->>> OOC, why?  Why would you need to do this?  I'm certainly not against doing this
->>> but just wondering exactly why you want to do this.
->>
->> The thread on grub-help asked about booting particular kernel versions
->> off a hot-pluggable drive based on the detected hardware, which this
->> would allow.
->>
->> I originally wrote it to change what options are available based on
->> whether a disk is being booted physically or virtually.  Since QEMU
->> makes it easy to add SMBIOS entries on the command line, I've also
->> been using it for random tweaks like showing a vga_text boot menu
->> instead of gfxterm when running QEMU with "-display curses".
->>
-> 
-> Ah interesting David -- and good job on getting the efi.smbios stuff in there
-> too as that's an easy thing to miss.  I'll take a closer look ...
-> 
+Hello everybody.
 
-FWIW, I think it looks fine and it definitely has a valid use case.  I'd suggest
-that you update the description with Rajat's comment.
+Now GSoC 2015 is going to start at February, 9 and Grub website has a
+“Summer of code” link on its main page [1], but it states to be updated
+on 2012/01/05, which is quite a lot ago. So I've checked the Git repo
+and found that LUKS and fancy menus seem to be already implemented. What
+about other ideas in the list, they're not relevant too? Or may be some
+completely new ideas are coming soon?
 
-One odd thing in the patch (and it may be something weird on my end that I've
-never seen before).  When I saved and applied your patch via 'git am', the patch
-contained a few "^L" lines.  For example
+I'm new to GRUB development, I've just looked how to implement support
+for ATA security commands in a bootloader, then found LUKS on “Summer of
+code” page and thought it would be a great idea for GSoC to implement
+both of them. But LUKS are already done and ATA-security is not that big
+deal to be a project on it own.
 
-^L
-/* Reference: DMTF Standard DSP0134 2.7.1 Section 6.1.3 */
+[1]: http://www.gnu.org/software/grub/grub-soc.html
 
-
-Not sure why that happened, but I do see them in the patch as well as the email
-you sent to the list.
-
-P.
-
+——— Pavel Kretov.
 
