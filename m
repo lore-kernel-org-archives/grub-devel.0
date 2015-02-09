@@ -1,45 +1,45 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1YKkmq-00050E-3s
-	for mharc-grub-devel@gnu.org; Mon, 09 Feb 2015 04:37:48 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:37361)
+	id 1YKngv-0007DD-7p
+	for mharc-grub-devel@gnu.org; Mon, 09 Feb 2015 07:43:53 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:46968)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <sigmaepsilon92@gmail.com>) id 1YKkmn-0004yp-TC
-	for grub-devel@gnu.org; Mon, 09 Feb 2015 04:37:46 -0500
+	(envelope-from <prarit@redhat.com>) id 1YKngt-00079U-9g
+	for grub-devel@gnu.org; Mon, 09 Feb 2015 07:43:51 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <sigmaepsilon92@gmail.com>) id 1YKkmn-0000Vn-1K
-	for grub-devel@gnu.org; Mon, 09 Feb 2015 04:37:45 -0500
-Received: from mail-we0-x234.google.com ([2a00:1450:400c:c03::234]:43811)
+	(envelope-from <prarit@redhat.com>) id 1YKngq-0004MI-5G
+	for grub-devel@gnu.org; Mon, 09 Feb 2015 07:43:51 -0500
+Received: from mx1.redhat.com ([209.132.183.28]:39267)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <sigmaepsilon92@gmail.com>) id 1YKkmm-0000VW-MW
-	for grub-devel@gnu.org; Mon, 09 Feb 2015 04:37:44 -0500
-Received: by mail-we0-f180.google.com with SMTP id m14so25612100wev.11
-	for <grub-devel@gnu.org>; Mon, 09 Feb 2015 01:37:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type; bh=1kTqd8fBuKUyzW+IDcdCyF5T6xi/9dtHH2g2GUaMjq0=;
-	b=pLH/HRZy4CCEf6c8EEyB4RVCyQjPAs2acXnb3YLbv3PxpUd1eB2wedDEK11Ee6mM1E
-	ssGdHiWs5hXK1XIoIzz2K6JV5p4u6oFziMo7Isnhd9jO7H0jml7c7JV/p5vIi6GsGwf4
-	pePs0OGB4YLUeOQv4bvvNT/xgBIyhFzq+bgZezt+IAVIXzHa4iIT/dbbyZZcRZSGMtjx
-	x+FAmLmljbv6n59jV8VadrXMkGIDxDs9a1ooKZlDxvitB9oTKjbUn+udQJgv9cvOAtJd
-	HI6HivSqajHYPWzsSxtyQppXOZ7NSuWgoiu3oEhL8lz6tsFDGF2qC+q4XQlpjHrylvqT
-	rZ8A==
+	(envelope-from <prarit@redhat.com>) id 1YKngp-0004M8-Sx
+	for grub-devel@gnu.org; Mon, 09 Feb 2015 07:43:48 -0500
+Received: from int-mx09.intmail.prod.int.phx2.redhat.com
+	(int-mx09.intmail.prod.int.phx2.redhat.com [10.5.11.22])
+	by mx1.redhat.com (8.14.4/8.14.4) with ESMTP id t19Chj9b030681
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256
+	verify=FAIL); Mon, 9 Feb 2015 07:43:45 -0500
+Received: from [10.16.186.145] (prarit-guest.khw.lab.eng.bos.redhat.com
+	[10.16.186.145])
+	by int-mx09.intmail.prod.int.phx2.redhat.com (8.14.4/8.14.4) with ESMTP
+	id t19ChigT006464; Mon, 9 Feb 2015 07:43:44 -0500
+Message-ID: <54D8AB80.9000804@redhat.com>
+Date: Mon, 09 Feb 2015 07:43:44 -0500
+From: Prarit Bhargava <prarit@redhat.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:17.0) Gecko/20131028 Thunderbird/17.0.10
 MIME-Version: 1.0
-X-Received: by 10.194.6.70 with SMTP id y6mr38858526wjy.97.1423474663331; Mon,
-	09 Feb 2015 01:37:43 -0800 (PST)
-Received: by 10.194.157.232 with HTTP; Mon, 9 Feb 2015 01:37:43 -0800 (PST)
-In-Reply-To: <54D79974.3080507@gmail.com>
-References: <66CA070CE60D374FB9F56957F4E00BBA14E22944@gbplmail01.genband.com>
-	<20150208200230.53f274fe@opensuse.site>
-	<54D79974.3080507@gmail.com>
-Date: Mon, 9 Feb 2015 10:37:43 +0100
-Message-ID: <CAN9vWDKh5XYn+3ZGNHD64AY5sZkQRWyEN+hH39+=rXWC2E94zw@mail.gmail.com>
-Subject: Re: initrd loading, max size, addr_min, and page_align
-From: Michael Zimmermann <sigmaepsilon92@gmail.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:400c:c03::234
+To: David Michael <fedora.dm0@gmail.com>
+Subject: Re: [PATCH v2] Add a module for retrieving SMBIOS information
+References: <87wq3s5j49.fsf@gmail.com>
+In-Reply-To: <87wq3s5j49.fsf@gmail.com>
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+X-Scanned-By: MIMEDefang 2.68 on 10.5.11.22
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
+X-Received-From: 209.132.183.28
+Cc: grub-devel@gnu.org, Raghuraman Thirumalairajan <rthirumal@juniper.net>,
+	Andrei Borzenkov <arvidjaar@gmail.com>, Rajat Jain <rajatjain@juniper.net>,
+	Leif Lindholm <leif.lindholm@linaro.org>,
+	Sanjay Jain <sanjayj@juniper.net>, Stu Grossman <grossman@juniper.net>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -52,11 +52,18 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 09 Feb 2015 09:37:46 -0000
+X-List-Received-Date: Mon, 09 Feb 2015 12:43:52 -0000
 
-yea everyone uses either the master branch or the latest beta - it
-should be pretty stable.
+On 02/08/2015 01:54 PM, David Michael wrote:
+> The following are two use cases from Rajat Jain <rajatjain@juniper.net>:
+> 
+> 1) We have a board that boots Linux and this board itself can be plugged into one of different chassis types. We need to pass different parameters to the kernel based on the "CHASSIS_TYPE" information that is passed by the bios in the DMI / SMBIOS tables.
+> 
 
-I guess there just isn't anyone who has the time to test every single
-feature to find bugs so we can say it's 99% stable.
+Whups ... somehow stripped all the cc's on my original reply.
+
+why isn't 1) already in the kernel itself?
+
+P.
+
 
