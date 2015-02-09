@@ -1,47 +1,65 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1YKpD1-0002D9-RY
-	for mharc-grub-devel@gnu.org; Mon, 09 Feb 2015 09:21:07 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:44047)
+	id 1YKqjm-0007NN-JP
+	for mharc-grub-devel@gnu.org; Mon, 09 Feb 2015 10:59:02 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:43578)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <eric.ewanco@genband.com>) id 1YKpD0-0002Ci-2B
-	for grub-devel@gnu.org; Mon, 09 Feb 2015 09:21:06 -0500
+	(envelope-from <rajatjain@juniper.net>) id 1YKqjk-0007KP-3Q
+	for grub-devel@gnu.org; Mon, 09 Feb 2015 10:59:01 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <eric.ewanco@genband.com>) id 1YKpCw-0006j0-TF
-	for grub-devel@gnu.org; Mon, 09 Feb 2015 09:21:06 -0500
-Received: from us-smtp-delivery-181.mimecast.com ([216.205.24.181]:45889)
+	(envelope-from <rajatjain@juniper.net>) id 1YKqje-0003Gs-8E
+	for grub-devel@gnu.org; Mon, 09 Feb 2015 10:59:00 -0500
+Received: from mail-by2on0128.outbound.protection.outlook.com
+	([207.46.100.128]:14272
+	helo=na01-by2-obe.outbound.protection.outlook.com)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <eric.ewanco@genband.com>) id 1YKpCw-0006iU-ON
-	for grub-devel@gnu.org; Mon, 09 Feb 2015 09:21:02 -0500
-Received: from owa.genband.com (64.129.37.136 [64.129.37.136]) (Using TLS)
-	by us-mta-3.us.mimecast.lan; Mon, 09 Feb 2015 09:20:58 -0500
-Received: from GBEX04.genband.com (172.16.21.214) by GBEX01.genband.com
-	(172.16.21.148) with Microsoft SMTP Server (TLS) id 14.3.174.1;
-	Mon, 9 Feb 2015 08:19:00 -0600
-Received: from GBPLMAIL01.genband.com ([fe80::70bf:29d1:2cfe:42b5]) by
-	gbex04.genband.com ([::1]) with mapi id 14.03.0195.001; Mon, 9 Feb 2015
-	08:18:59 -0600
-From: Eric Ewanco <Eric.Ewanco@genband.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: RE: initrd loading, max size, addr_min, and page_align
-Thread-Topic: initrd loading, max size, addr_min, and page_align
-Thread-Index: AdBBjW+0rVw+NZInTbeCnjFLEYeyzQCZeDEAAABq/QAAFYbAAAAJ3lGg
-Date: Mon, 9 Feb 2015 14:18:59 +0000
-Message-ID: <66CA070CE60D374FB9F56957F4E00BBA14E295A5@gbplmail01.genband.com>
-References: <66CA070CE60D374FB9F56957F4E00BBA14E22944@gbplmail01.genband.com>
-	<20150208200230.53f274fe@opensuse.site>	<54D79974.3080507@gmail.com>
-	<20150209063050.3d64840f@opensuse.site>
-In-Reply-To: <20150209063050.3d64840f@opensuse.site>
+	(envelope-from <rajatjain@juniper.net>) id 1YKqjd-0003Fs-W3
+	for grub-devel@gnu.org; Mon, 09 Feb 2015 10:58:54 -0500
+Received: from DM2PR05MB975.namprd05.prod.outlook.com (10.141.176.28) by
+	DM2PR05MB365.namprd05.prod.outlook.com (10.141.98.13) with Microsoft
+	SMTP Server (TLS) id 15.1.81.19; Mon, 9 Feb 2015 15:27:11 +0000
+Received: from DM2PR05MB975.namprd05.prod.outlook.com ([10.141.176.28]) by
+	DM2PR05MB975.namprd05.prod.outlook.com ([10.141.176.28]) with mapi id
+	15.01.0081.018; Mon, 9 Feb 2015 15:27:11 +0000
+From: Rajat Jain <rajatjain@juniper.net>
+To: Prarit Bhargava <prarit@redhat.com>, David Michael <fedora.dm0@gmail.com>
+Subject: RE: [PATCH v2] Add a module for retrieving SMBIOS information
+Thread-Topic: [PATCH v2] Add a module for retrieving SMBIOS information
+Thread-Index: AQHQRGYPi3Y13vk+zUeeXP0AhjQfaZzobgIA
+Date: Mon, 9 Feb 2015 15:27:10 +0000
+Message-ID: <DM2PR05MB975471230039CDE56338CBFB4270@DM2PR05MB975.namprd05.prod.outlook.com>
+References: <87wq3s5j49.fsf@gmail.com> <54D8AB80.9000804@redhat.com>
+In-Reply-To: <54D8AB80.9000804@redhat.com>
 Accept-Language: en-US
 Content-Language: en-US
 X-MS-Has-Attach: 
 X-MS-TNEF-Correlator: 
-x-originating-ip: [172.16.21.173]
+x-originating-ip: [66.129.239.10]
+authentication-results: redhat.com; dkim=none (message not signed)
+	header.d=none;
+x-microsoft-antispam: BCL:0;PCL:0;RULEID:;SRVR:DM2PR05MB365;
+x-exchange-antispam-report-test: UriScan:;
+x-exchange-antispam-report-cfa-test: BCL:0;PCL:0;RULEID:;SRVR:DM2PR05MB365;
+x-forefront-prvs: 04825EA361
+x-forefront-antispam-report: SFV:NSPM;
+	SFS:(10019020)(6009001)(24454002)(164054003)(13464003)(377454003)(479174004)(40100003)(2900100001)(2950100001)(77096005)(102836002)(122556002)(66066001)(15975445007)(1720100001)(33656002)(76176999)(50986999)(54356999)(86362001)(46102003)(62966003)(92566002)(19580405001)(106116001)(19580395003)(99286002)(74316001)(77156002)(87936001)(76576001)(2656002);
+	DIR:OUT; SFP:1102; SCL:1; SRVR:DM2PR05MB365;
+	H:DM2PR05MB975.namprd05.prod.outlook.com; FPR:; SPF:None;
+	MLV:sfv; LANG:en; 
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 MIME-Version: 1.0
-X-MC-Unique: djCdycS_STG5CWSC5dwQWQ-19
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: base64
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6.x
-X-Received-From: 216.205.24.181
+X-OriginatorOrg: juniper.net
+X-MS-Exchange-CrossTenant-originalarrivaltime: 09 Feb 2015 15:27:10.9146 (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: bea78b3c-4cdb-4130-854a-1d193232e5f4
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM2PR05MB365
+X-detected-operating-system: by eggs.gnu.org: Windows 7 or 8
+X-Received-From: 207.46.100.128
+Cc: "grub-devel@gnu.org" <grub-devel@gnu.org>,
+	Raghuraman Thirumalairajan <rthirumal@juniper.net>,
+	Andrei Borzenkov <arvidjaar@gmail.com>,
+	Leif Lindholm <leif.lindholm@linaro.org>, Sanjay
+	Jain <sanjayj@juniper.net>, Stu Grossman <grossman@juniper.net>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -54,17 +72,76 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 09 Feb 2015 14:21:07 -0000
+X-List-Received-Date: Mon, 09 Feb 2015 15:59:01 -0000
 
-QW5kcmVpIEJvcnplbmtvdiB3cm90ZToNCg0KPklmIHlvdSB3YW50IHRvIGRpc2N1c3MgYSBwcm9i
-bGVtIG9uIGRldmVsb3BtZW50IGxpc3QsDQo+IHlvdSBzaG91bGQgYXQgbGVhc3QgdmVyaWZ5IGlm
-IHRoaXMgcHJvYmxlbSBleGlzdHMgaW4gY3VycmVudCBjb2RlLiANCg0KSW4gIG15IGRlZmVuc2Us
-IEkgZGlkIGRvIGEgZ2l0IHB1bGwgYmVmb3JlIHBvc3RpbmcgYW5kIGF0dGVtcHRlZCB0byBsb29r
-IGF0IHRoZSBsYXRlc3QgY29kZS4gIEFwcGFyZW50bHksIGhvd2V2ZXIsIEkgc29tZWhvdyBpbmFk
-dmVydGVudGx5IGxvb2tlZCBhdCB0aGUgd3JvbmcgY29weSBvZiB0aGUgZmlsZSAoSSBoYXZlIHNl
-dmVyYWwgY29waWVzIG9mIEdSVUIgaGFuZ2luZyBhcm91bmQpIGFuZCBtaXNzZWQgdGhlIGZhY3Qg
-dGhpcyB3YXMgZml4ZWQgZXhhY3RseSBhcyBJIHRob3VnaHQgaXQgc2hvdWxkIGJlLiAgTXkgYXBv
-bG9naWVzIGZvciBub3QgZG91YmxlLWNoZWNraW5nIGFuZCBmb3Igd2FzdGluZyBldmVyeW9uZSdz
-IHRpbWUuICBUaGFua3MgZm9yIHRoZSByZXNwb25zZXMuDQoNCg0K
+Hello,
+
+> > 1) We have a board that boots Linux and this board itself can be plugge=
+d
+> into one of different chassis types. We need to pass different parameters=
+ to
+> the kernel based on the "CHASSIS_TYPE" information that is passed by the
+> bios in the DMI / SMBIOS tables.
+
+Actually, I had simplified the problem statement, to avoid complicating the=
+ discussion. Basically, we have enhanced the grub with a "devicetree" comma=
+nd that supplies a flattened device tree to the kernel (just like u-boot or=
+ others do in embedded world).
+
+http://www.denx.de/wiki/view/DULG/LinuxFDTBlob
+
+However, we need to pass different flattened device tree to the kernel base=
+d on different CHASSIS_TYPE. (because different chassis have different hard=
+ware components, slots etc that need to be handled differently).
+
+> >
+>=20
+> Whups ... somehow stripped all the cc's on my original reply.
+>=20
+> why isn't 1) already in the kernel itself?
+
+I hope my problem statement clarification above makes it clearer. However, =
+I think the problem is more generic - essentially depending on the current =
+machine type, we may have to do different things on different platforms, su=
+ch as:
+* Loading different kernels / initrd / device tree etc.
+* Passing different kernel parameters for:
+	- different root fs mount points (root=3D/dev/sda[a/b/c/d]......)
+	- enabling disabling different kernel features / drivers / subsystem (pci=
+=3D[nocrs/use_crs]...)
+	- etc.
+
+Thanks,
+
+Rajat=20
+
+
+
+> -----Original Message-----
+> From: Prarit Bhargava [mailto:prarit@redhat.com]
+> Sent: Monday, February 09, 2015 4:44 AM
+> To: David Michael
+> Cc: grub-devel@gnu.org; Leif Lindholm; Andrei Borzenkov; Rajat Jain; Sanj=
+ay
+> Jain; Raghuraman Thirumalairajan; Stu Grossman
+> Subject: Re: [PATCH v2] Add a module for retrieving SMBIOS information
+>=20
+> On 02/08/2015 01:54 PM, David Michael wrote:
+> > The following are two use cases from Rajat Jain <rajatjain@juniper.net>=
+:
+> >
+> > 1) We have a board that boots Linux and this board itself can be plugge=
+d
+> into one of different chassis types. We need to pass different parameters=
+ to
+> the kernel based on the "CHASSIS_TYPE" information that is passed by the
+> bios in the DMI / SMBIOS tables.
+> >
+>=20
+> Whups ... somehow stripped all the cc's on my original reply.
+>=20
+> why isn't 1) already in the kernel itself?
+>=20
+> P.
 
 
