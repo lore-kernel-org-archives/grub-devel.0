@@ -1,34 +1,55 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1YMMum-0008H5-Cs
-	for mharc-grub-devel@gnu.org; Fri, 13 Feb 2015 15:32:40 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:38185)
+	id 1YMN2T-0002WD-36
+	for mharc-grub-devel@gnu.org; Fri, 13 Feb 2015 15:40:37 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:39200)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <lunar@torproject.org>) id 1YMMuj-0008Gz-Rs
-	for grub-devel@gnu.org; Fri, 13 Feb 2015 15:32:38 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1YMN2Q-0002W4-MV
+	for grub-devel@gnu.org; Fri, 13 Feb 2015 15:40:35 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <lunar@torproject.org>) id 1YMMug-0007Rj-Qc
-	for grub-devel@gnu.org; Fri, 13 Feb 2015 15:32:37 -0500
-Received: from poivron.org ([91.194.60.101]:48951 helo=mail.poivron.org)
+	(envelope-from <arvidjaar@gmail.com>) id 1YMN2N-00044p-U0
+	for grub-devel@gnu.org; Fri, 13 Feb 2015 15:40:34 -0500
+Received: from mail-lb0-x236.google.com ([2a00:1450:4010:c04::236]:43236)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <lunar@torproject.org>) id 1YMMug-0007Re-HU
-	for grub-devel@gnu.org; Fri, 13 Feb 2015 15:32:34 -0500
-Received: from [127.0.0.1] (localhost [127.0.0.1]) with ESMTPSA id 161EAC09F9E
-Date: Fri, 13 Feb 2015 21:32:32 +0100
-From: Lunar <lunar@torproject.org>
-To: grub-devel@gnu.org
-Subject: Re: [bug #44239] Behavior of syslinux_parse differs from SYSLINUX
-	for initrd= option
-Message-ID: <20150213203232.GG688@loar>
-References: <20150213-163645.sv98365.99674@savannah.gnu.org>
-	<20150213-191419.sv89796.29507@savannah.gnu.org>
+	(envelope-from <arvidjaar@gmail.com>) id 1YMN2N-00044O-DZ
+	for grub-devel@gnu.org; Fri, 13 Feb 2015 15:40:31 -0500
+Received: by mail-lb0-f182.google.com with SMTP id f15so16882975lbj.13
+	for <grub-devel@gnu.org>; Fri, 13 Feb 2015 12:40:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=date:from:to:cc:subject:message-id:in-reply-to:references
+	:mime-version:content-type;
+	bh=gVmiDPKsLHWphmhtpGkd3K4ACc+8cvwqHr5XNgxw680=;
+	b=csqbGs7UL6nwe3+WtYXhTID9Wpy3XGWoy2G1YDchreUOzoSZl3eyQMjLRakhEpRLJT
+	A4Jvps+7YTffvmuZVu5i8RqddxvBVjjINKZLHrdNRC0XGNTWIxWtFjF0DEZXuub4cigs
+	y7Q9Ljf9Du2JKE2Wqvnbs0G3KcV4HdmFDchdonCjjN46YJ6RjVrRpCHRL0mdbsRH6Eo5
+	WGHY4WioUrYFd1VSf25j3mV1n2n8dA9DdSXHxURLzwktX+gwRy3F7jgPVZXZ3pTVNFOj
+	1+PAXzr+zuvXNYhY+4aj80/KHHI3QIrONXbKFzjelUgFwrNicraSe3Os9K39lbJm1UKc
+	4yfw==
+X-Received: by 10.152.28.129 with SMTP id b1mr9892687lah.37.1423860030416;
+	Fri, 13 Feb 2015 12:40:30 -0800 (PST)
+Received: from opensuse.site (ppp91-76-14-38.pppoe.mtu-net.ru. [91.76.14.38])
+	by mx.google.com with ESMTPSA id
+	b6sm1546774laa.14.2015.02.13.12.40.28
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Fri, 13 Feb 2015 12:40:29 -0800 (PST)
+Date: Fri, 13 Feb 2015 23:40:24 +0300
+From: Andrei Borzenkov <arvidjaar@gmail.com>
+To: Lunar <lunar@torproject.org>
+Subject: Re: [bug #44238] Add support for menu.c32 and vesamenu.c32 in
+	lib/syslinux_parse
+Message-ID: <20150213234024.48b03da1@opensuse.site>
+In-Reply-To: <20150213202023.GF688@loar>
+References: <20150213-163409.sv98365.64186@savannah.gnu.org>
+	<20150213-190108.sv89796.21318@savannah.gnu.org>
+	<20150213202023.GF688@loar>
+X-Mailer: Claws Mail 3.11.0 (GTK+ 2.24.25; x86_64-suse-linux-gnu)
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha256;
-	protocol="application/pgp-signature"; boundary="5cSRzy0VGBWAML+b"
-Content-Disposition: inline
-In-Reply-To: <20150213-191419.sv89796.29507@savannah.gnu.org>
-User-Agent: Mutt/1.5.23 (2014-03-12)
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 91.194.60.101
+Content-Type: multipart/signed; micalg=pgp-sha1;
+	boundary="Sig_/cKtoee7bL2HoXohdXnr6ebh";
+	protocol="application/pgp-signature"
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2a00:1450:4010:c04::236
+Cc: grub-devel@gnu.org
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -41,147 +62,248 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 13 Feb 2015 20:32:39 -0000
+X-List-Received-Date: Fri, 13 Feb 2015 20:40:36 -0000
 
-
---5cSRzy0VGBWAML+b
-Content-Type: multipart/mixed; boundary="fmvA4kSBHQVZhkR6"
-Content-Disposition: inline
-
-
---fmvA4kSBHQVZhkR6
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+--Sig_/cKtoee7bL2HoXohdXnr6ebh
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-Andrei Borzenkov:
-> Follow-up Comment #1, bug #44239 (project grub):
+=D0=92 Fri, 13 Feb 2015 21:20:23 +0100
+Lunar <lunar@torproject.org> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
+
+> From 9b441e5e6c602c71e522c594ca6cff72a12c078c Mon Sep 17 00:00:00 2001
+> From: Lunar <lunar@torproject.org>
+> Date: Sat, 14 Feb 2015 14:14:25 +0100
+> Subject: [PATCH 1/2] lib/syslinux_parse: add support for (vesa)menu.c32
 >=20
-> Can't comment about behavior itself. Re. patch
+> Fixes Savannah bug #44238.
+> ---
+>  grub-core/lib/syslinux_parse.c | 157 ++++++++++++++++++++++++++---------=
+------
+>  1 file changed, 99 insertions(+), 58 deletions(-)
 >=20
-> +	cmdline =3D grub_strdup(curentry->append);
-> Error check missing.
->=20
-> +	grub_free(cmdline);
-> You need to delete free(cmdline) later.
+> diff --git a/grub-core/lib/syslinux_parse.c b/grub-core/lib/syslinux_pars=
+e.c
+> index 2c874b1..b0d5f9e 100644
+> --- a/grub-core/lib/syslinux_parse.c
+> +++ b/grub-core/lib/syslinux_parse.c
+> @@ -840,6 +840,74 @@ simplify_filename (char *str)
+>  }
+> =20
+>  static grub_err_t
+> +print_config (struct output_buffer *outbuf,
+> +	      struct syslinux_menu *menu,
+> +              const char *filename, const char *basedir)
+> +{
+> +  grub_err_t err;
+> +  char *new_cwd, *new_target_cwd;
+> +
+> +  new_cwd =3D get_read_filename (menu, basedir);
+> +  if (!new_cwd)
+> +    return grub_errno;
+> +  new_target_cwd =3D get_target_filename (menu, basedir);
+> +  if (!new_target_cwd)
+> +    return grub_errno;
+> +
 
-Both fixed.
+Memory leak.
 
-> Again, can you post updated version to grub-devel for easier review?
+> +  struct syslinux_menu *menuptr;
+> +  char *newname;
+> +  int depth =3D 0;
+> +
 
-Here it is.
+If you move code anyway, please move declarations to the beginning.
 
---=20
-Lunar                                             <lunar@torproject.org>
+> +  newname =3D get_read_filename (menu, filename);
+> +  if (!newname)
+> +    return grub_errno;
 
---fmvA4kSBHQVZhkR6
-Content-Type: text/x-diff; charset=us-ascii
-Content-Disposition: inline; filename="0002-lib-syslinux_parse-keep-initrd-in-kernel-the-command.patch"
-Content-Transfer-Encoding: quoted-printable
+Memory leak.
 
-=46rom d1a88855eea4b2b3099d8ad8ff689305f74736cd Mon Sep 17 00:00:00 2001
-=46rom: Lunar <lunar@torproject.org>
-Date: Sat, 14 Feb 2015 16:50:14 +0100
-Subject: [PATCH 2/2] lib/syslinux_parse: keep initrd=3D in kernel the comma=
-nd
- line
+> +  simplify_filename (newname);
+> +
+> +  print_string ("#");
+> +  print_file (outbuf, menu, filename, NULL);
+> +  print_string (" ");
+> +  print (outbuf, newname, grub_strlen (newname));
+> +  print_string (":\n");
+> +
+> +  for (menuptr =3D menu; menuptr; menuptr =3D menuptr->parent, depth++)
+> +    if (grub_strcmp (menuptr->filename, newname) =3D=3D 0
+> +        || depth > 20)
+> +      break;
+> +  if (menuptr)
+> +    {
+> +      print_string ("  syslinux_configfile -r ");
+> +      print_file (outbuf, menu, "/", NULL);
+> +      print_string (" -c ");
+> +      print_file (outbuf, menu, basedir, NULL);
+> +      print_string (" ");
+> +      print_file (outbuf, menu, filename, NULL);
+> +      print_string ("\n");
+> +    }
+> +  else
+> +    {
+> +      err =3D config_file (outbuf, menu->root_read_directory,
+> +                         menu->root_target_directory, new_cwd, new_targe=
+t_cwd,
+> +                         newname, menu, menu->flavour);
+> +      if (err =3D=3D GRUB_ERR_FILE_NOT_FOUND
+> +          || err =3D=3D GRUB_ERR_BAD_FILENAME)
+> +        {
+> +          grub_errno =3D err =3D GRUB_ERR_NONE;
+> +          print_string ("# File ");
+> +          err =3D print (outbuf, newname, grub_strlen (newname));
+> +          if (err)
+> +            return err;
 
-SYSLINUX parses but does not remove "initrd=3D..." option from the kernel
-command line. As some distributions (e.g. Tails) rely on its
-presence, let's keep the same behavior.
+Memory leak.
 
-Fixes Savannah bug #44239.
----
- grub-core/lib/syslinux_parse.c | 28 +++++++---------------------
- 1 file changed, 7 insertions(+), 21 deletions(-)
+> +          print_string (" not found\n");
+> +        }
+> +      if (err)
+> +        return err;
 
-diff --git a/grub-core/lib/syslinux_parse.c b/grub-core/lib/syslinux_parse.c
-index b0d5f9e..1318c3a 100644
---- a/grub-core/lib/syslinux_parse.c
-+++ b/grub-core/lib/syslinux_parse.c
-@@ -939,6 +939,9 @@ write_entry (struct output_buffer *outbuf,
- 	char *ptr;
- 	char *cmdline;
- 	char *initrd =3D NULL;
-+	cmdline =3D grub_strdup(curentry->append ? curentry->append : "");
-+	if (!cmdline)
-+	  return grub_errno;
- 	for (ptr =3D curentry->append; ptr && *ptr; ptr++)
- 	  if ((ptr =3D=3D curentry->append || grub_isspace (ptr[-1]))
- 	      && grub_strncasecmp (ptr, "initrd=3D", sizeof ("initrd=3D") - 1)
-@@ -946,32 +949,16 @@ write_entry (struct output_buffer *outbuf,
- 	    break;
- 	if (ptr && *ptr)
- 	  {
--	    char *ptr2;
--	    grub_size_t totlen =3D grub_strlen (curentry->append);
- 	    initrd =3D ptr + sizeof ("initrd=3D") - 1;
--	    for (ptr2 =3D ptr; *ptr2 && !grub_isspace (*ptr2); ptr2++);
--	    if (*ptr2)
--	      {
--		*ptr2 =3D 0;
--		ptr2++;
--	      }
--	    cmdline =3D grub_malloc (totlen + 1 - (ptr2 - ptr));
--	    if (!cmdline)
--	      return grub_errno;
--	    grub_memcpy (cmdline, curentry->append, ptr - curentry->append);
--	    grub_memcpy (cmdline + (ptr - curentry->append),
--			 ptr2, totlen - (ptr2 - curentry->append));
--	    *(cmdline + totlen - (ptr2 - ptr)) =3D 0;
-+	    for (; *ptr && !grub_isspace (*ptr); ptr++);
-+	    *ptr =3D '\0';
- 	  }
--	else
--	  cmdline =3D curentry->append;
- 	print_string (" if test x$grub_platform =3D xpc; then "
- 		      "linux_suffix=3D16; else linux_suffix=3D ; fi\n");
- 	print_string ("  linux$linux_suffix ");
- 	print_file (outbuf, menu, curentry->kernel_file, NULL);
- 	print_string (" ");
--	if (cmdline)
--	  print (outbuf, cmdline, grub_strlen (cmdline));
-+	print (outbuf, cmdline, grub_strlen (cmdline));
- 	print_string ("\n");
- 	if (initrd || curentry->initrds)
- 	  {
-@@ -990,8 +977,7 @@ write_entry (struct output_buffer *outbuf,
-=20
- 	    print_string ("\n");
- 	  }
--	if (ptr && *ptr)
--	  grub_free (cmdline);
-+	grub_free (cmdline);
-       }
-       break;
-     case KERNEL_CHAINLOADER:
---=20
-1.9.1
+Memory leak.
+
+> +    }
+
+Just use goto and free them all here. I understand that you just move
+existing code but let's also fix them.
+
+> +  grub_free (newname);
+> +  grub_free (new_cwd);
+> +  grub_free (new_target_cwd);
+> +  return GRUB_ERR_NONE;
+> +}
+> +
+> +static grub_err_t
+>  write_entry (struct output_buffer *outbuf,
+>  	     struct syslinux_menu *menu,
+>  	     struct syslinux_menuentry *curentry)
+> @@ -1240,6 +1308,36 @@ write_entry (struct output_buffer *outbuf,
+>  	    break;
+>  	  }
+> =20
+> +	if (grub_strcasecmp (basename, "menu.c32") =3D=3D 0 ||
+> +	    grub_strcasecmp (basename, "vesamenu.c32") =3D=3D 0)
+> +	  {
+> +	    char *ptr;
+> +	    char *end;
+> +
+> +	    ptr =3D curentry->append;
+> +	    if (!ptr)
+> +	      return grub_errno;
+> +
+> +	    while (*ptr)
+> +	      {
+> +		end =3D ptr;
+> +		for (end =3D ptr; *end && !grub_isspace (*end); end++);
+> +		if (*end)
+> +		  *end++ =3D '\0';
+> +
+> +		/* "~" is supposed to be current file, so let's skip it */
+> +		if (grub_strcmp (ptr, "~") !=3D 0)
+> +		  {
+> +		    err =3D print_config (outbuf, menu, ptr, "");
+> +		    if (err !=3D GRUB_ERR_NONE)
+> +		      break;
+> +                  }
+> +		for (ptr =3D end; *ptr && grub_isspace (*ptr); ptr++);
+> +	      }
+> +	    err =3D GRUB_ERR_NONE;
+> +	    break;
+> +	  }
+> +
+>  	/* FIXME: gdb, GFXBoot, Hdt, Ifcpu, Ifplop, Kbdmap,
+>  	   FIXME: Linux, Lua, Meminfo, rosh, Sanbboot  */
+> =20
+> @@ -1252,70 +1350,13 @@ write_entry (struct output_buffer *outbuf,
+>        }
+>      case KERNEL_CONFIG:
+>        {
+> -	char *new_cwd, *new_target_cwd;
+>  	const char *ap;
+>  	ap =3D curentry->append;
+>  	if (!ap)
+>  	  ap =3D curentry->argument;
+>  	if (!ap)
+>  	  ap =3D "";
+> -	new_cwd =3D get_read_filename (menu, ap);
+> -	if (!new_cwd)
+> -	  return grub_errno;
+> -	new_target_cwd =3D get_target_filename (menu, ap);
+> -	if (!new_target_cwd)
+> -	  return grub_errno;
+> -
+> -	struct syslinux_menu *menuptr;
+> -	char *newname;
+> -	int depth =3D 0;
+> -=09
+> -	newname =3D get_read_filename (menu, curentry->kernel_file);
+> -	if (!newname)
+> -	  return grub_errno;
+> -	simplify_filename (newname);
+> -
+> -	print_string ("#");
+> -	print_file (outbuf, menu, curentry->kernel_file, NULL);
+> -	print_string (" ");
+> -	print (outbuf, newname, grub_strlen (newname));
+> -	print_string (":\n");
+> -
+> -	for (menuptr =3D menu; menuptr; menuptr =3D menuptr->parent, depth++)
+> -	  if (grub_strcmp (menuptr->filename, newname) =3D=3D 0
+> -	      || depth > 20)
+> -	    break;
+> -	if (menuptr)
+> -	  {
+> -	    print_string ("  syslinux_configfile -r ");
+> -	    print_file (outbuf, menu, "/", NULL);
+> -	    print_string (" -c ");
+> -	    print_file (outbuf, menu, ap, NULL);
+> -	    print_string (" ");
+> -	    print_file (outbuf, menu, curentry->kernel_file, NULL);
+> -	    print_string ("\n");
+> -	  }
+> -	else
+> -	  {
+> -	    err =3D config_file (outbuf, menu->root_read_directory,
+> -			       menu->root_target_directory, new_cwd, new_target_cwd,
+> -			       newname, menu, menu->flavour);
+> -	    if (err =3D=3D GRUB_ERR_FILE_NOT_FOUND
+> -		|| err =3D=3D GRUB_ERR_BAD_FILENAME)
+> -	      {
+> -		grub_errno =3D err =3D GRUB_ERR_NONE;
+> -		print_string ("# File ");
+> -		err =3D print (outbuf, newname, grub_strlen (newname));
+> -		if (err)
+> -		  return err;
+> -		print_string (" not found\n");
+> -	      }
+> -	    if (err)
+> -	      return err;
+> -	  }
+> -	grub_free (newname);
+> -	grub_free (new_cwd);
+> -	grub_free (new_target_cwd);
+> +	print_config (outbuf, menu, curentry->kernel_file, ap);
+>        }
+>        break;
+>      case KERNEL_NO_KERNEL:
 
 
---fmvA4kSBHQVZhkR6--
-
---5cSRzy0VGBWAML+b
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: Digital signature
+--Sig_/cKtoee7bL2HoXohdXnr6ebh
+Content-Type: application/pgp-signature
+Content-Description: OpenPGP digital signature
 
 -----BEGIN PGP SIGNATURE-----
 Version: GnuPG v2
 
-iQIcBAEBCAAGBQJU3l9TAAoJEEAsIlA9Nuk2avoQAJAyYqGGOqHpKI75s0Utuess
-fwxlSFnqNxBPBcaJpikr2raHrNfAiqIQ7ncqKWrHKgJA0Fbj3goE8HZUM5MP4vE+
-Na/omCq4gFgynLBWBNYuwsraKr96OfxmCZnaNFHJbX2G5qSN0XKKTCa9xY+B0jZD
-pHDalQoS5o4T7XlKvQ+vclVapxx2XAih8fgH2MvNcwx10tUMIfn5QUdX0UIR3FJg
-OLBwxOnKjWkwphWLLgoKK2DZVmBSj3FAlojjvSio5B3yAoCg9H7St/dBwC9/eH91
-geH+nBiuHASQlCwbZwb3OHiLx0GR3JorOidHLHMmFDBfhLVQ8zGmUVmDLeSLOb3e
-JbLlT5udcbeTL7j6C/eylK7RPnpC8321ta74Nq5vvB5mqMMIWlSHe33eOkHO+m3O
-kG0YZISl+EscYFH9zwCE3+CTg3TNFzjxuythyPJYAY6S41xZID2DPDSVAOOtGzMY
-DrnaF100erPOUB+1FvQtI7wUANQCBZOay6+wI3eRlFI2v49zwMu125jWrKi3ML8Y
-Hmi+ewRMVkETfx6MT1oaCTNw69kA0SGtR+D9yDHtG9OR4Cf7JD8+ryx9hLyFG7z5
-9Ii7fGuIpmFfHq08aczYyPxVkxT392Q5ljyM3r1jl/bu3hvSjYH23HNcx7g7aNqH
-pwX8CGOdOaqj5HcdtUbX
-=MWFF
+iEYEARECAAYFAlTeYTsACgkQR6LMutpd94zBfQCfYZ8TGgADJM73dHbIE2DoVTnA
+mTQAoJsKngDnz5PsiCSbWXmxERB8FrsU
+=piit
 -----END PGP SIGNATURE-----
 
---5cSRzy0VGBWAML+b--
+--Sig_/cKtoee7bL2HoXohdXnr6ebh--
 
