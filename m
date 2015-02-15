@@ -1,57 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1YMgpT-0002O2-8z
-	for mharc-grub-devel@gnu.org; Sat, 14 Feb 2015 12:48:31 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:48370)
+	id 1YMwkB-00009a-IT
+	for mharc-grub-devel@gnu.org; Sun, 15 Feb 2015 05:48:07 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:33734)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1YMgpM-0002AL-JL
-	for grub-devel@gnu.org; Sat, 14 Feb 2015 12:48:29 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1YMwk5-00008w-Fl
+	for grub-devel@gnu.org; Sun, 15 Feb 2015 05:48:06 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1YMgpG-0006Lg-2R
-	for grub-devel@gnu.org; Sat, 14 Feb 2015 12:48:24 -0500
-Received: from mail-lb0-x234.google.com ([2a00:1450:4010:c04::234]:47424)
+	(envelope-from <arvidjaar@gmail.com>) id 1YMwk0-0008BA-6H
+	for grub-devel@gnu.org; Sun, 15 Feb 2015 05:48:01 -0500
+Received: from mail-lb0-x232.google.com ([2a00:1450:4010:c04::232]:57891)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1YMgpF-0006LP-KS
-	for grub-devel@gnu.org; Sat, 14 Feb 2015 12:48:17 -0500
-Received: by mail-lb0-f180.google.com with SMTP id z12so20705637lbi.11
-	for <grub-devel@gnu.org>; Sat, 14 Feb 2015 09:48:16 -0800 (PST)
+	(envelope-from <arvidjaar@gmail.com>) id 1YMwjz-0008Ax-Ue
+	for grub-devel@gnu.org; Sun, 15 Feb 2015 05:47:56 -0500
+Received: by mail-lb0-f178.google.com with SMTP id w7so22510890lbi.9
+	for <grub-devel@gnu.org>; Sun, 15 Feb 2015 02:47:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=date:from:to:cc:subject:message-id:in-reply-to:references
 	:mime-version:content-type;
-	bh=Q1h17yqJPhCcEaTxV13UtM+iEQlSBsDCyWvwiJmJwU4=;
-	b=DYzgJf9H/7op1wEWycky7/Fi/O8XW4v9p9AxMVgmY4OKLqHrUeubFHpMibRs3r+Ek5
-	9jGS7JYLg/wyxGLTnh7O7mz7QdZXE9ZTTWbXo5DTN6qodpmHHYTEnjwxQjR6owoeSr5e
-	uUXhFv2MG89V18C/P3O6ESOTQM1r3baHL1XsEDsTNAuK1JXyHf77kCBFpwTk98vvc1F8
-	N/ZEdIXeq6LAaolI2zMHy8jJ5vAkOXWdVv06D0Jp9huhzGF9h0Am3w1NlkIz4wLKCZSy
-	ZZeOQXnz6xQxDZEIcgYUb0XyhuJCHiZF2q79qfuDGMs9owi3DW82iUuDQ4OVCLoHqwNQ
-	C6ew==
-X-Received: by 10.152.87.50 with SMTP id u18mr13714078laz.82.1423936096754;
-	Sat, 14 Feb 2015 09:48:16 -0800 (PST)
+	bh=3/bgxXfXbCG4PY6rgAiDtLF1/l3Aga2DKkRwT93x2Bg=;
+	b=qMVG1anSwpEzjiO5t6RFS5syuMZxtizXr11fiozESWO/gulVXroMZ34V+VFl6nfVxh
+	DzqAW9A1Dh+821/fZ9c9WyWr+8+DpoBbj9jKliMThSNOAdSwTOvaxCpnwz8zZ4XVvEdn
+	V0XeIxE9NZQ9NP8S91bxGklYuJt6/68qXw2KABdowDPoZ1Ir9khRKKmGfBbf7VEKOaZc
+	DMheSWZWou+x0tC+z7I3Ckqk3eRXu8BV8p6qfyANmLqXGAf/Jn7ia068ECGCIrUwDFWG
+	44Ie0/AS1hKvl9qLVSCZ2zCBGQjcfQis/tFKuwXWGBSHWOHk9kk8BDk4CcM4f5eG9Tfj
+	eQXw==
+X-Received: by 10.152.245.38 with SMTP id xl6mr8674055lac.68.1423997274791;
+	Sun, 15 Feb 2015 02:47:54 -0800 (PST)
 Received: from opensuse.site (ppp91-76-14-38.pppoe.mtu-net.ru. [91.76.14.38])
 	by mx.google.com with ESMTPSA id
-	lf3sm2013442lbc.2.2015.02.14.09.48.15
+	kz6sm2355455lbc.19.2015.02.15.02.47.53
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Sat, 14 Feb 2015 09:48:15 -0800 (PST)
-Date: Sat, 14 Feb 2015 20:48:14 +0300
+	Sun, 15 Feb 2015 02:47:53 -0800 (PST)
+Date: Sun, 15 Feb 2015 13:47:51 +0300
 From: Andrei Borzenkov <arvidjaar@gmail.com>
-To: Lunar <lunar@torproject.org>
-Subject: Re: [bug #44238] Add support for menu.c32 and vesamenu.c32 in
-	lib/syslinux_parse
-Message-ID: <20150214204814.26817372@opensuse.site>
-In-Reply-To: <20150214082219.GC4754@loar>
-References: <20150213-163409.sv98365.64186@savannah.gnu.org>
-	<20150213-190108.sv89796.21318@savannah.gnu.org>
-	<20150213202023.GF688@loar> <20150213234024.48b03da1@opensuse.site>
-	<20150213210904.GH688@loar> <20150214091509.7a8cc5d0@opensuse.site>
-	<20150214082219.GC4754@loar>
+To: Vladimir =?UTF-8?B?J8+GLWNvZGVyL3BoY29kZXIn?= Serbinenko
+	<phcoder@gmail.com>
+Subject: Re: [PATCH] Install to LVM PVs
+Message-ID: <20150215134751.4d4568ee@opensuse.site>
+In-Reply-To: <52457EA1.10804@gmail.com>
+References: <l1ulib$iun$1@ger.gmane.org> <5243F5FF.4000804@gmail.com>
+	<52456056.1030101@gmail.com> <52457EA1.10804@gmail.com>
 X-Mailer: Claws Mail 3.11.0 (GTK+ 2.24.25; x86_64-suse-linux-gnu)
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha1;
-	boundary="Sig_/fFpDEVykRIrLr=mBcQmcZY8";
+	boundary="Sig_/SV71i_gHuY+L_wL7.zPRH+6";
 	protocol="application/pgp-signature"
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4010:c04::234
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
+X-Received-From: 2a00:1450:4010:c04::232
+Cc: grub-devel@gnu.org
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -64,50 +61,76 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 14 Feb 2015 17:48:29 -0000
+X-List-Received-Date: Sun, 15 Feb 2015 10:48:06 -0000
 
---Sig_/fFpDEVykRIrLr=mBcQmcZY8
+--Sig_/SV71i_gHuY+L_wL7.zPRH+6
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-=D0=92 Sat, 14 Feb 2015 09:22:19 +0100
-Lunar <lunar@torproject.org> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
+=D0=92 Fri, 27 Sep 2013 14:48:33 +0200
+Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com> =D0=BF=D0=B8=
+=D1=88=D0=B5=D1=82:
 
-> Andrei Borzenkov:
-> > =D0=92 Fri, 13 Feb 2015 22:09:04 +0100
-> > Lunar <lunar@torproject.org> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
+> On 27.09.2013 12:39, Gabriel de Perthuis wrote:
+> > Le 26/09/2013 10:53, Vladimir '=CF=86-coder/phcoder' Serbinenko a =C3=
+=A9crit:
+> >> On 25.09.2013 14:39, Gabriel de Perthuis wrote:
+> >>> Hello,
+> >>> This patch lets grub install to a reserved area in LVM physical volum=
+es.
+> >>> These bootloader areas can be created with LVM 2.02.99 and the
+> >>> --bootloaderareasize argument to pvcreate and vgconvert.
+> >>> I tested it in QEMU, installing to and booting a disk that contains a=
+ PV
+> >>> and no partition table.
+> >>>
+> >> This is not how the use of this area was imagined. There are couple of
+> >> subtleties which your patch didn't take in account.
+> >> Currently there is joint developpement with LVM guys but it wasn't
+> >> published yet.
 > >=20
-> > > Andrei Borzenkov:
-> > > > [=E2=80=A6 review and comments =E2=80=A6]
-> > >=20
-> > > Ok, here's another try.
-> > >=20
+> > For anyone else who may be interested, apparently patches exist and are
+> > waiting for Peter Rajnoha to finish them.  They haven't been posted or
+> > discussed publicly and I've never seen them.
 > >=20
-> > It looks OK but as someone reported that your patches seem to cause
-> > problems elsewhere let's wait for confirmation.
+> > According to Vladimir:
+> >> the zone will be subdivided to cover more cases and the agreement was
+> > to use "pvs" to get offsets rather than having own code for this
 > >=20
-> > @gluglug - could you test both update versions? Thank you.
+> > As shipped in 2.02.99, pvs exposes exactly one ba_start/ba_size area.
+> > Other areas will have to use extra extension fields and extra fields in
+> > the pvs output, to be compatible with released versions of LVM.
+> No, you didn't understand: this area will have another header, GRUB one
+> which will subdivide it. LVM gives us area and we take care of subdivisio=
+n.
+
+Did anything happen with it? Do you have any pointers to suggested
+design?
+
+> > Parsing pvs output would be easy, and will behave exactly the same as
+> > this patch.
+> >=20
 >=20
-> fchmmr said that there was an issue with Trisquel 7.0 GNOME. But if
-> there's one, it doesn't seem to be related to the patches.
+> > _______________________________________________
+> > Grub-devel mailing list
+> > Grub-devel@gnu.org
+> > https://lists.gnu.org/mailman/listinfo/grub-devel
+> >=20
+>=20
 >=20
 
-Well, one of your patches had double free, it may lead to unexpected
-results. It would still be helpful to confirm that problem went away.
 
-BTW if you could write test for syslinux parser it would be great!
-
---Sig_/fFpDEVykRIrLr=mBcQmcZY8
+--Sig_/SV71i_gHuY+L_wL7.zPRH+6
 Content-Type: application/pgp-signature
 Content-Description: OpenPGP digital signature
 
 -----BEGIN PGP SIGNATURE-----
 Version: GnuPG v2
 
-iEYEARECAAYFAlTfil4ACgkQR6LMutpd94wSdwCfSlTP5OJPH3H7ccOXmr/eKKuL
-jv4AoIlgj64EYZtKCw7HiOpG9DB69GQw
-=ea7j
+iEYEARECAAYFAlTgeVcACgkQR6LMutpd94xA4wCcDbPxVCjt47QWTn59yLoo4To9
+BLEAnRcCkBGR0mIxCpxmHL3rSU/qy1q8
+=LUSo
 -----END PGP SIGNATURE-----
 
---Sig_/fFpDEVykRIrLr=mBcQmcZY8--
+--Sig_/SV71i_gHuY+L_wL7.zPRH+6--
 
