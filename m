@@ -1,51 +1,51 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1YNC5I-0002pw-CF
-	for mharc-grub-devel@gnu.org; Sun, 15 Feb 2015 22:10:56 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:38563)
+	id 1YNCNT-0005dw-JX
+	for mharc-grub-devel@gnu.org; Sun, 15 Feb 2015 22:29:43 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:39696)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <fedora.dm0@gmail.com>) id 1YNC5G-0002po-Du
-	for grub-devel@gnu.org; Sun, 15 Feb 2015 22:10:55 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1YNCNR-0005dq-7M
+	for grub-devel@gnu.org; Sun, 15 Feb 2015 22:29:42 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <fedora.dm0@gmail.com>) id 1YNC5C-0007yp-8B
-	for grub-devel@gnu.org; Sun, 15 Feb 2015 22:10:54 -0500
-Received: from mail-pd0-f173.google.com ([209.85.192.173]:46295)
+	(envelope-from <arvidjaar@gmail.com>) id 1YNCNO-0004Hr-15
+	for grub-devel@gnu.org; Sun, 15 Feb 2015 22:29:41 -0500
+Received: from mail-lb0-x232.google.com ([2a00:1450:4010:c04::232]:62379)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <fedora.dm0@gmail.com>) id 1YNC5C-0007yl-3j
-	for grub-devel@gnu.org; Sun, 15 Feb 2015 22:10:50 -0500
-Received: by pdjy10 with SMTP id y10so32133275pdj.13
-	for <grub-devel@gnu.org>; Sun, 15 Feb 2015 19:10:48 -0800 (PST)
+	(envelope-from <arvidjaar@gmail.com>) id 1YNCNN-0004Hb-Oo
+	for grub-devel@gnu.org; Sun, 15 Feb 2015 22:29:37 -0500
+Received: by mail-lb0-f178.google.com with SMTP id w7so24768054lbi.9
+	for <grub-devel@gnu.org>; Sun, 15 Feb 2015 19:29:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:cc:content-type:content-transfer-encoding;
-	bh=EI25tRyjKOPVP25tYKdFXXBg8YZXY4apoYO5eesA2DE=;
-	b=YZJm4bkBBi5Vox8DoyHOjdGIM1c3JuYehAaFYKE8WJPFDcB0AOUoJbqfFAwjGFH8a3
-	xm+zuMaf0HxRpS74IbqW8bKx5oRjWBsBHOIoHT+X5IJ7T3xiX4hTE3D9FSj96AfNh3y1
-	rpVbkVtKkwAhXKzAmKniriUxhacrpblGXgnrJxiKwIY0jAcPTLqlytEzReYLGoh8J3yA
-	kypTAjvAYUZCzozfEU1Z1gfSGpFyuxZqOO5Jp9oGD5z24/7xO2q/hN0ZP+O7eAJwEM58
-	zB1p84eihl1mYhAyiEgsNj7Sp0Ti3M0+dqwKpUHl2nGwfkyOpMC+moHu6QldQeWixrmq
-	YGgw==
+	h=date:from:to:cc:subject:message-id:in-reply-to:references
+	:mime-version:content-type:content-transfer-encoding;
+	bh=+MbsYhsZrsxuEzAGk02lmd+dwyFpKUmG15fEXE6nIUA=;
+	b=vp2zs9uKAUIcbYr4SUaSTRjDyT2jQyx0ZMkgtdx1H4ICv35v3/ErRhNczbev0d6Gwj
+	pWGv2WCTgEN8AeACghACEv3LSUJBNIS7USM42RxtKBudib93ZeiRskIC9KKuahqRtC3v
+	81/rw3E2FkFBu73g7igOmd+1pqkPfq9UAnI0F0lVl87iPjt3rUGjITHkQlQDykDItP4W
+	c4ABM0oxPdeB9bwwjv/FguFBFpWw/Z7AQO2o7KjEB3KszwIVSIqxU9ZtOOzZQuQgG47K
+	RTAW0e2oZ8SuK0aP8mQ2QKGBPX31kcZEKrsG2SjJvgulwKDpbmB7V6GSat4HbPl1U12K
+	uddg==
+X-Received: by 10.152.7.204 with SMTP id l12mr19801806laa.1.1424057376864;
+	Sun, 15 Feb 2015 19:29:36 -0800 (PST)
+Received: from opensuse.site (ppp91-76-14-38.pppoe.mtu-net.ru. [91.76.14.38])
+	by mx.google.com with ESMTPSA id
+	f9sm2682367laa.20.2015.02.15.19.29.35
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Sun, 15 Feb 2015 19:29:35 -0800 (PST)
+Date: Mon, 16 Feb 2015 06:29:33 +0300
+From: Andrei Borzenkov <arvidjaar@gmail.com>
+To: Beeblebrox <zaphod@berentweb.com>
+Subject: Re: Live-ISO's over PXE+HTTP using loopback
+Message-ID: <20150216062933.2e36fe63@opensuse.site>
+In-Reply-To: <20150215213713.5123e30a@rsbsd.rsb>
+References: <20150215213713.5123e30a@rsbsd.rsb>
+X-Mailer: Claws Mail 3.11.0 (GTK+ 2.24.25; x86_64-suse-linux-gnu)
 MIME-Version: 1.0
-X-Received: by 10.70.128.231 with SMTP id nr7mr36176938pdb.116.1424056248784; 
-	Sun, 15 Feb 2015 19:10:48 -0800 (PST)
-Received: by 10.70.132.97 with HTTP; Sun, 15 Feb 2015 19:10:48 -0800 (PST)
-In-Reply-To: <20150211143400.7e52be2a@opensuse.site>
-References: <87wq3s5j49.fsf@gmail.com> <20150211143400.7e52be2a@opensuse.site>
-Date: Sun, 15 Feb 2015 22:10:48 -0500
-Message-ID: <CAEvUa7mt4jc9Xj7WW2kUje2QWTD0XgJcLXGM_+-gQTAqpur8Mg@mail.gmail.com>
-Subject: Re: [PATCH v2] Add a module for retrieving SMBIOS information
-From: David Michael <fedora.dm0@gmail.com>
-To: Andrei Borzenkov <arvidjaar@gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-	[fuzzy]
-X-Received-From: 209.85.192.173
-Cc: Prarit Bhargava <prarit@redhat.com>,
-	The development of GNU GRUB <grub-devel@gnu.org>,
-	Raghuraman Thirumalairajan <rthirumal@juniper.net>,
-	Rajat Jain <rajatjain@juniper.net>,
-	Leif Lindholm <leif.lindholm@linaro.org>,
-	Sanjay Jain <sanjayj@juniper.net>, Stu Grossman <grossman@juniper.net>
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2a00:1450:4010:c04::232
+Cc: grub-devel <grub-devel@gnu.org>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -58,62 +58,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 16 Feb 2015 03:10:55 -0000
+X-List-Received-Date: Mon, 16 Feb 2015 03:29:42 -0000
 
-On Wed, Feb 11, 2015 at 6:34 AM, Andrei Borzenkov <arvidjaar@gmail.com> wro=
-te:
-> =D0=92 Sun, 08 Feb 2015 13:54:46 -0500
-> David Michael <fedora.dm0@gmail.com> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
->> +@item
->> +Specifying @option{-t} will only print entries with a matching @var{typ=
-e}.  The
->> +type can be any value from 0 to 255.  Specify a value outside this rang=
-e to
->> +match entries with any type.  The default is -1.
->
-> I think out of range value should result in error.
+=D0=92 Sun, 15 Feb 2015 21:37:13 +0200
+Beeblebrox <zaphod@berentweb.com> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
 
-Okay, but I think the user should still be able to specify a value
-that can remove a previously specified type.  Maybe a separate long
-option "--no-type" or a magic value like "-t any"?
+> Hi.
+> I'm trying to boot several live ISO's using my PXE-boot server and Grub l=
+oopback. ISO's are fetched by Grub from an HTTP server on the same host.
+> * I can boot the kernels of all live ISO's through PXE+HTTP transfer.
+> * Boot process fails at mount-root stage, where rootfs will obviously be =
+mounted from the ISO.  Error message is usually similar "could not find the=
+ ISO" or "unable to find medium containing a live file system".
+> * A sample menu entry I'm using (thanks to previous answers from this lis=
+t):
+>   menuentry "Debian-testing-i386-lxde.iso"" --class gnu-linux --class gnu=
+ --class os {
+>   set root=3D"http,192.168.2.100"
+>   set isofile=3D"debian-testing-i386-lxde.iso"
+>   loopback loop0 ($root)/iso/$isofile
+>   linux (loop0)/install.386/vmlinuz
+>   initrd (loop0)/install.386/initrd.gz
+>=20
+> As the first step of solving this problem: Is ISO modification the only c=
+hoice, or is it possible to boot a normal ISO by passing the correct parame=
+ters to grub.cfg? I think the problem could be that ramdisk fails to be cre=
+ated when PXE is involved.
+>=20
 
->> +  /* Write the entry's mandatory four header bytes. */
->> +  length =3D ptr[1];
->> +  grub_printf ("Entry: Type=3D0x%02x Length=3D0x%02x Handle=3D0x%04x\n"=
-,
->> +               ptr[0], length, *(1 + (grub_uint16_t *)ptr));
->
-> Could you reverse the order in 1 + (grub_uint16_t *)ptr and in other
-> places too?
-
-I'll replace all these pointer casts+dereferences with functions that
-avoid alignment issues.
-
->> +  /* Dump of the formatted area (including the header) in hex. */
->> +  grub_printf (" Hex Dump: ");
->> +  while (length-- > 0)
->> +    grub_printf ("%02x", *ptr++);
->> +  grub_printf ("\n");
->> +
->> +  /* Print each string found in the appended string list. */
->> +  while (ptr[0] !=3D 0 || ptr[1] !=3D 0)
->
-> I wonder do we have any ad hoc way to limit it? It looks like Linux
-> kernel does more sanity checks and does not blindly trust data.
-
-The entry point structure has a two-byte field for total SMBIOS table
-length, so that can put an upper limit on the string sets.
-
->
-
-Thanks for the detailed review.  I hope to be able to be able to send
-a new revision later in the week.
-
-Side note: A new major version of the SMBIOS specification was posted
-last week which includes 64-bit addresses and such.  I'm not planning
-to try to add this at the moment, unless anyone has a need for it.
-
-Thanks.
-
-David
+You need to tell your kernel/initrd where to find ISO and it should be
+able to fetch data from it via HTTP.
 
