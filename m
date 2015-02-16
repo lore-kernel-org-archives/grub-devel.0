@@ -1,56 +1,62 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1YNHlr-0008IX-Nm
-	for mharc-grub-devel@gnu.org; Mon, 16 Feb 2015 04:15:15 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:55710)
+	id 1YNLWR-0002Wb-DG
+	for mharc-grub-devel@gnu.org; Mon, 16 Feb 2015 08:15:35 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:46765)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1YNHlp-0008Hv-5Z
-	for grub-devel@gnu.org; Mon, 16 Feb 2015 04:15:14 -0500
+	(envelope-from <zaphod@berentweb.com>) id 1YNLWO-0002WU-UT
+	for grub-devel@gnu.org; Mon, 16 Feb 2015 08:15:34 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1YNHlj-0006MR-C5
-	for grub-devel@gnu.org; Mon, 16 Feb 2015 04:15:13 -0500
-Received: from mail-we0-x236.google.com ([2a00:1450:400c:c03::236]:38806)
+	(envelope-from <zaphod@berentweb.com>) id 1YNLWI-0001Hn-UD
+	for grub-devel@gnu.org; Mon, 16 Feb 2015 08:15:32 -0500
+Received: from mail-la0-f43.google.com ([209.85.215.43]:38541)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1YNHlj-0006KK-67
-	for grub-devel@gnu.org; Mon, 16 Feb 2015 04:15:07 -0500
-Received: by mail-we0-f182.google.com with SMTP id m14so22089297wev.13
-	for <grub-devel@gnu.org>; Mon, 16 Feb 2015 01:15:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type;
-	bh=5Ipf3oyQZJ5Ps2xjAAqwn9zvg30d8Elx719KQhvtrow=;
-	b=ZVb19BpZxvcmpUXlbKIvMw/2wl3hfVKYqaOtYqS4iZC7dK5tagJceuwoEV6HoCMZE1
-	PGH2wXOPKskEMHVENbXhCBeIjw6hd2H0wovevGThb72o1LVrAz34ror+gk8EVDpR89NV
-	AH2xdxFg80PTzxIn+ydzekWoFDkKatNF9tXBYm3QMd6luiaPVf6ws//hv/ntkg6J0unW
-	ELXZYCpWefBxTBDHZJjnL2PXlV96gsDaVG0nD3kAzquO+fBi3+zVs7Khk8NXmMzvw9FS
-	sqh9F9xWkd+vj01FHOjY85/CxEH2/ds6hS19M/WZBl05XAFecsCyoNsXCUKeHhiGw7mx
-	qayw==
-X-Received: by 10.194.95.200 with SMTP id dm8mr49338239wjb.122.1424078106102; 
-	Mon, 16 Feb 2015 01:15:06 -0800 (PST)
-Received: from [192.168.42.12]
-	(152.228.197.178.dynamic.wless.zhbmb00p-cgnat.res.cust.swisscom.ch.
-	[178.197.228.152])
-	by mx.google.com with ESMTPSA id o7sm14748523wix.12.2015.02.16.01.15.04
+	(envelope-from <zaphod@berentweb.com>) id 1YNLWI-0001HS-Kz
+	for grub-devel@gnu.org; Mon, 16 Feb 2015 08:15:26 -0500
+Received: by lamq1 with SMTP id q1so28282180lam.5
+	for <grub-devel@gnu.org>; Mon, 16 Feb 2015 05:15:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=berentweb.com; s=google;
+	h=date:from:to:cc:subject:message-id:in-reply-to:references
+	:mime-version:content-type:content-transfer-encoding;
+	bh=7J14tBUjx16sB32aIt53OFTxf9RtX4LOZb5kP9Kx4qo=;
+	b=AdxfkZGL8eS+sMDGZh52xI1On1sMvEd3wIUmZC//8ygzVNfqrID7s5PhGdtwSj6QA8
+	yfPS2LeF9SLl4ZI/iEWI/pBN9zFJPP6cRfsTnjV7XXLsCp+a1zqfjf/CLNUEx3/Cv5Cn
+	H5gVulJJUM24HUIbb9yFvWiShE2EspDFFKZMc=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20130820;
+	h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
+	:references:mime-version:content-type:content-transfer-encoding;
+	bh=7J14tBUjx16sB32aIt53OFTxf9RtX4LOZb5kP9Kx4qo=;
+	b=cWVF9Q3skIl8Wg8N4nj3PJ749FTQCTsP5p3gJqtFm0RMBXSenBe3tL4LIVeMbkKFCN
+	SBEI+Mn1CNjdPXSkCzSYcpi1Hb9L1x5CYyQzOgEhw4kd+9taR9ahE9nobR/tNUeJxgjN
+	Uqzt4q67pfYZ+xLBDWAeYu++elY6vRTjvjpZ0NmAHDpsOGUD6bqf3F0pU5z40OMYjGD2
+	0d+1yf1uE7DKVTsRrwUCTwha9FHgadhSX5nArajuskl4AXZeCR6ANzGMIxwz4LDm2jUt
+	dlGX+nAYoccMHJUGR8sfjW9h4YxcPkd9ikbHmoGEN4yx7xfELXJ1LC75GlMK7s//oagp
+	MEww==
+X-Gm-Message-State: ALoCoQlILHmpRzGf0w+uwMVdgfKHu3sm1iuWtYRzOP9xAhUYteUKsXx2XTn5Jo6gTwv+Z7GXBpK2
+X-Received: by 10.152.182.196 with SMTP id eg4mr17415231lac.70.1424092525791; 
+	Mon, 16 Feb 2015 05:15:25 -0800 (PST)
+Received: from rsbsd.rsb ([31.200.16.157])
+	by mx.google.com with ESMTPSA id h7sm2939565lbj.29.2015.02.16.05.15.24
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Mon, 16 Feb 2015 01:15:05 -0800 (PST)
-Message-ID: <54E1A6E8.7070902@gmail.com>
-Date: Mon, 16 Feb 2015 09:14:32 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:31.0) Gecko/20100101 Icedove/31.4.0
+	Mon, 16 Feb 2015 05:15:25 -0800 (PST)
+Date: Mon, 16 Feb 2015 15:15:22 +0200
+From: Beeblebrox <zaphod@berentweb.com>
+To: Andrei Borzenkov <arvidjaar@gmail.com>
+Subject: Re: Live-ISO's over PXE+HTTP using loopback
+Message-ID: <20150216151522.4ba4e471@rsbsd.rsb>
+In-Reply-To: <CAA91j0X0zo2LSMHAKB+8dn_5uVfoS0nsHeG=On1SY0D6++LXvg@mail.gmail.com>
+References: <20150215213713.5123e30a@rsbsd.rsb>
+	<20150216062933.2e36fe63@opensuse.site>
+	<20150216092513.3e39a4c5@rsbsd.rsb>
+	<CAA91j0X0zo2LSMHAKB+8dn_5uVfoS0nsHeG=On1SY0D6++LXvg@mail.gmail.com>
 MIME-Version: 1.0
-To: Toomas Soome <tsoome@me.com>, 
-	The development of GRUB 2 <grub-devel@gnu.org>
-Subject: Re: latest grub2 & unaligned pointer in gfxmenu
-References: <6DC188A9-830D-4B44-8444-83A52B768F4A@me.com>
-	<01167E52-2B3A-4BAB-AFED-7DAACBCBE3D8@me.com>
-In-Reply-To: <01167E52-2B3A-4BAB-AFED-7DAACBCBE3D8@me.com>
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="4OEbcTiNWIUc6l7hk3HfvcI1QpsoWoMkG"
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:400c:c03::236
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+	[fuzzy]
+X-Received-From: 209.85.215.43
+Cc: grub-devel <grub-devel@gnu.org>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -63,73 +69,39 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 16 Feb 2015 09:15:14 -0000
+X-List-Received-Date: Mon, 16 Feb 2015 13:15:34 -0000
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---4OEbcTiNWIUc6l7hk3HfvcI1QpsoWoMkG
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+I got the Gparted ISO to boot, although in a bit roun-about way:
 
-On 15.02.2015 16:57, Toomas Soome wrote:
->=20
-> ah, nevermind the gfxmenu;
->=20
-> the bug was triggered by [ -s filename ] test, with non-existing file. =
-what happens is that grub_zfs_open() will get an error,  calls zfs_unmoun=
-t and returns error code. then grub_file_open() jumps to fail_ label, cal=
-ls grub_file_close(), which in turn gets back to zfs_unmount() and you ge=
-t null pointer dereferences.=20
->=20
-> so, the bug is about zfs_unmount() function and the fix is also simple,=
- zfs_unmount should return if data =3D=3D NULL.
->=20
-Sorry, it doesn't make any sense. In kern/file.c at fail label you have:
-  if (device)
-    grub_device_close (device);
+menuentry 'Gparted i386' {
+  set root=3D"http,192.168.2.100"
+  set isofile=3D"gparted-live-0.19.0-beta1-3-i486.iso"
+  loopback loop0 ($root)$isofile
+  linux (loop0)/live/vmlinuz boot=3Dlive config noswap noprompt verbose noe=
+ject fetch=3Dhttp://192.168.2.100/gparted-live-0.19.0-beta1-3-i486.iso
+  initrd (loop0)/live/initrd.img  }
 
-  /* if (net) grub_net_close (net);  */
+I did not use these, since the ISO boots witout them: toram=3Dfilesystem.sq=
+uashfs fromiso=3Dgparted-live-0.19.0-beta1-3-i486.iso
 
-  grub_free (file);
+Just to confirm I've got this in my head correctly: It's not possible to pa=
+rtially load a live-CD.iso with the PXE method, unless using NFS or other b=
+lock device. In absence of NFS/cifs or such, the entire iso must be loaded =
+into RAM. Am I correct with this statement?
 
-  grub_memcpy (grub_file_filters_enabled, grub_file_filters_all,
-	       sizeof (grub_file_filters_enabled));
+Yet, A similar ISO (Debian based) with below config fails due to no netboot=
+ or nfsmount, and does not try to fetch the ISO from the http server like i=
+t does in the above case. This ISO also has its own grub menu. Would it be =
+possible to fetch the ISO then chainload to the grub inside the ISO? I'm pr=
+obably overlooking something when asking this question...
 
-Which has only grub_free, no grub_file_close call. Do you see sth
-different there?
-What kind of ZFS is it? Is it a simple one-device one or something more
-complicated?
->=20
->=20
->> On 12.02.2015, at 20:28, Toomas Soome <tsoome@me.com> wrote:
->>
->>
->> hi!
->>
->> is there any known bugs related gfxmenu?  i=E2=80=99m getting unaligne=
-d pointer error on binary built on illumos (gcc-4.4.4).
->>
->> the issue only appears when theme is configured in grub.cfg, without i=
-t and gfxterm in cli mode does work.
->>
->> rgds,
->> toomas
->=20
->=20
-
-
-
---4OEbcTiNWIUc6l7hk3HfvcI1QpsoWoMkG
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1
-
-iF4EAREKAAYFAlThpvYACgkQmBXlbbo5nOsVuAD/X4YE4qm0DwNIu82WzKl+AE4b
-lYK3vuJHdnwOqo9xcqMA+waEGiAYZsw9PabyPkhvA39bumpL+VTxtH24Cf+L2vRs
-=E4qR
------END PGP SIGNATURE-----
-
---4OEbcTiNWIUc6l7hk3HfvcI1QpsoWoMkG--
+menuentry "Inquisitor 3.1B-amd64" {
+  set root=3D"http,192.168.2.100"
+  set isofile=3D"inq-live-3.1beta2-amd64-debian.iso"
+  loopback loop0 ($root)$path$isofile
+  linux (loop0)/live/vmlinuz-2.6.26-2-amd64 boot=3Dlive config noswap nopro=
+mpt verbose noeject noautologin union=3Daufs fetch=3Dhttp://192.168.2.100/p=
+ub/tftp/rescue/inq-live-3.1beta2-amd64-debian.iso toram=3Dfilesystem.squash=
+fs
+  initrd (loop0)/live/initrd.img-2.6.26-2-amd64  }
 
