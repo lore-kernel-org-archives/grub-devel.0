@@ -1,62 +1,51 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1YN6JU-0007bK-DB
-	for mharc-grub-devel@gnu.org; Sun, 15 Feb 2015 16:01:12 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:55256)
+	id 1YNC5I-0002pw-CF
+	for mharc-grub-devel@gnu.org; Sun, 15 Feb 2015 22:10:56 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:38563)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1YN6JO-0007Zl-Cu
-	for grub-devel@gnu.org; Sun, 15 Feb 2015 16:01:11 -0500
+	(envelope-from <fedora.dm0@gmail.com>) id 1YNC5G-0002po-Du
+	for grub-devel@gnu.org; Sun, 15 Feb 2015 22:10:55 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1YN6JJ-0007aU-9Q
-	for grub-devel@gnu.org; Sun, 15 Feb 2015 16:01:06 -0500
-Received: from userp1040.oracle.com ([156.151.31.81]:25117)
+	(envelope-from <fedora.dm0@gmail.com>) id 1YNC5C-0007yp-8B
+	for grub-devel@gnu.org; Sun, 15 Feb 2015 22:10:54 -0500
+Received: from mail-pd0-f173.google.com ([209.85.192.173]:46295)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1YN6JJ-0007aQ-2l
-	for grub-devel@gnu.org; Sun, 15 Feb 2015 16:01:01 -0500
-Received: from acsinet21.oracle.com (acsinet21.oracle.com [141.146.126.237])
-	by userp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
-	ESMTP id t1FL0pZ3031928
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK);
-	Sun, 15 Feb 2015 21:00:52 GMT
-Received: from aserz7022.oracle.com (aserz7022.oracle.com [141.146.126.231])
-	by acsinet21.oracle.com (8.14.4+Sun/8.14.4) with ESMTP id
-	t1FL0nDa018513
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=FAIL);
-	Sun, 15 Feb 2015 21:00:49 GMT
-Received: from abhmp0015.oracle.com (abhmp0015.oracle.com [141.146.116.21])
-	by aserz7022.oracle.com (8.14.4+Sun/8.14.4) with ESMTP id
-	t1FL0nDP013100; Sun, 15 Feb 2015 21:00:49 GMT
-Received: from olila.local.net-space.pl (/10.175.161.65)
-	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Sun, 15 Feb 2015 13:00:48 -0800
-Date: Sun, 15 Feb 2015 22:00:36 +0100
-From: Daniel Kiper <daniel.kiper@oracle.com>
-To: Andrei Borzenkov <arvidjaar@gmail.com>
-Subject: Re: [PATCH 18/18] x86: add multiboot2 protocol support for EFI
-	platforms
-Message-ID: <20150215210036.GA17043@olila.local.net-space.pl>
-References: <1422640462-28103-1-git-send-email-daniel.kiper@oracle.com>
-	<1422640462-28103-19-git-send-email-daniel.kiper@oracle.com>
-	<20150210212749.GG2227@olila.local.net-space.pl>
-	<54DB1EC4020000780005EDDB@mail.emea.novell.com>
-	<20150214202345.4c71bead@opensuse.site>
+	(envelope-from <fedora.dm0@gmail.com>) id 1YNC5C-0007yl-3j
+	for grub-devel@gnu.org; Sun, 15 Feb 2015 22:10:50 -0500
+Received: by pdjy10 with SMTP id y10so32133275pdj.13
+	for <grub-devel@gnu.org>; Sun, 15 Feb 2015 19:10:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:cc:content-type:content-transfer-encoding;
+	bh=EI25tRyjKOPVP25tYKdFXXBg8YZXY4apoYO5eesA2DE=;
+	b=YZJm4bkBBi5Vox8DoyHOjdGIM1c3JuYehAaFYKE8WJPFDcB0AOUoJbqfFAwjGFH8a3
+	xm+zuMaf0HxRpS74IbqW8bKx5oRjWBsBHOIoHT+X5IJ7T3xiX4hTE3D9FSj96AfNh3y1
+	rpVbkVtKkwAhXKzAmKniriUxhacrpblGXgnrJxiKwIY0jAcPTLqlytEzReYLGoh8J3yA
+	kypTAjvAYUZCzozfEU1Z1gfSGpFyuxZqOO5Jp9oGD5z24/7xO2q/hN0ZP+O7eAJwEM58
+	zB1p84eihl1mYhAyiEgsNj7Sp0Ti3M0+dqwKpUHl2nGwfkyOpMC+moHu6QldQeWixrmq
+	YGgw==
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20150214202345.4c71bead@opensuse.site>
-User-Agent: Mutt/1.5.21 (2010-09-15)
-X-Source-IP: acsinet21.oracle.com [141.146.126.237]
+X-Received: by 10.70.128.231 with SMTP id nr7mr36176938pdb.116.1424056248784; 
+	Sun, 15 Feb 2015 19:10:48 -0800 (PST)
+Received: by 10.70.132.97 with HTTP; Sun, 15 Feb 2015 19:10:48 -0800 (PST)
+In-Reply-To: <20150211143400.7e52be2a@opensuse.site>
+References: <87wq3s5j49.fsf@gmail.com> <20150211143400.7e52be2a@opensuse.site>
+Date: Sun, 15 Feb 2015 22:10:48 -0500
+Message-ID: <CAEvUa7mt4jc9Xj7WW2kUje2QWTD0XgJcLXGM_+-gQTAqpur8Mg@mail.gmail.com>
+Subject: Re: [PATCH v2] Add a module for retrieving SMBIOS information
+From: David Michael <fedora.dm0@gmail.com>
+To: Andrei Borzenkov <arvidjaar@gmail.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
-X-MIME-Autoconverted: from 8bit to quoted-printable by userp1040.oracle.com id
-	t1FL0pZ3031928
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
-X-Received-From: 156.151.31.81
-Cc: Juergen Gross <JGross@suse.com>, grub-devel@gnu.org, keir@xen.org,
-	ian.campbell@citrix.com, stefano.stabellini@eu.citrix.com,
-	andrew.cooper3@citrix.com, roy.franz@linaro.org,
-	ning.sun@intel.com, david.vrabel@citrix.com,
-	Jan Beulich <JBeulich@suse.com>, phcoder@gmail.com,
-	xen-devel@lists.xenproject.org, qiaowei.ren@intel.com,
-	richard.l.maliszewski@intel.com, gang.wei@intel.com, fu.wei@linaro.org
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+	[fuzzy]
+X-Received-From: 209.85.192.173
+Cc: Prarit Bhargava <prarit@redhat.com>,
+	The development of GNU GRUB <grub-devel@gnu.org>,
+	Raghuraman Thirumalairajan <rthirumal@juniper.net>,
+	Rajat Jain <rajatjain@juniper.net>,
+	Leif Lindholm <leif.lindholm@linaro.org>,
+	Sanjay Jain <sanjayj@juniper.net>, Stu Grossman <grossman@juniper.net>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -69,49 +58,62 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 15 Feb 2015 21:01:11 -0000
+X-List-Received-Date: Mon, 16 Feb 2015 03:10:55 -0000
 
-On Sat, Feb 14, 2015 at 08:23:45PM +0300, Andrei Borzenkov wrote:
-> =D0=92 Wed, 11 Feb 2015 08:20:04 +0000
-> "Jan Beulich" <JBeulich@suse.com> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
+On Wed, Feb 11, 2015 at 6:34 AM, Andrei Borzenkov <arvidjaar@gmail.com> wro=
+te:
+> =D0=92 Sun, 08 Feb 2015 13:54:46 -0500
+> David Michael <fedora.dm0@gmail.com> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
+>> +@item
+>> +Specifying @option{-t} will only print entries with a matching @var{typ=
+e}.  The
+>> +type can be any value from 0 to 255.  Specify a value outside this rang=
+e to
+>> +match entries with any type.  The default is -1.
 >
-> > >>> On 10.02.15 at 22:27, <daniel.kiper@oracle.com> wrote:
-> > > After some testing we have found at least one machine on which this=
- thing
-> > > does not work. It is Dell PowerEdge R820 with latest firmware. Mach=
-ine
-> > > crashes/stops because early 32-bit code is not relocatable and must=
- live
-> > > under 0x100000 address. (side note: I am surprised how it worked wi=
-thout
-> > > any issue until now; Multiboot protocol, any version, does not guar=
-antee
-> > > that OS image will be loaded at specified/requested address;
-> >
-> > How does it not? It's an ELF binary without relocations that's being
-> > loaded - I can't see how such could be validly loaded anywhere but
-> > at the virtual address(es) its program header states (and I don't
-> > know whether grub [1 or 2] would correctly process relocations if
-> > there were any, but I doubt it).
-> >
+> I think out of range value should result in error.
+
+Okay, but I think the user should still be able to specify a value
+that can remove a previously specified type.  Maybe a separate long
+option "--no-type" or a magic value like "-t any"?
+
+>> +  /* Write the entry's mandatory four header bytes. */
+>> +  length =3D ptr[1];
+>> +  grub_printf ("Entry: Type=3D0x%02x Length=3D0x%02x Handle=3D0x%04x\n"=
+,
+>> +               ptr[0], length, *(1 + (grub_uint16_t *)ptr));
 >
-> grub2 relocates own modules when loading them. It does not do
+> Could you reverse the order in 1 + (grub_uint16_t *)ptr and in other
+> places too?
 
-Great! However, it also ignores MULTIBOOT_TAG_TYPE_EFI_BS flag
-and overwrite BS if it leaves in region requested by image. It
-is a bug which I have just discovered. I will fix it.
+I'll replace all these pointer casts+dereferences with functions that
+avoid alignment issues.
 
-> relocation when loading Xen binary, but it does not sound impossible.
+>> +  /* Dump of the formatted area (including the header) in hex. */
+>> +  grub_printf (" Hex Dump: ");
+>> +  while (length-- > 0)
+>> +    grub_printf ("%02x", *ptr++);
+>> +  grub_printf ("\n");
+>> +
+>> +  /* Print each string found in the appended string list. */
+>> +  while (ptr[0] !=3D 0 || ptr[1] !=3D 0)
+>
+> I wonder do we have any ad hoc way to limit it? It looks like Linux
+> kernel does more sanity checks and does not blindly trust data.
 
-Ugh... You are right. I was confused because multiboot2 command just
-allocate memory outside reserved regions. I thought that this is final
-destination. However, later if you execute boot command then image
-is relocated to final destination. Facepalm! Anyway, we must support
-relocatable images in multiboot2 protocol. I think that image (any
-format, e.g. PE) could inform loader that it can live anywhere below
-4 GiB by setting special flag in multiboot2 header. Or ELF image could
-have relocation section which would be interpreted by loader. Both
-approaches make sense and are feasible.
+The entry point structure has a two-byte field for total SMBIOS table
+length, so that can put an upper limit on the string sets.
 
-Daniel
+>
+
+Thanks for the detailed review.  I hope to be able to be able to send
+a new revision later in the week.
+
+Side note: A new major version of the SMBIOS specification was posted
+last week which includes 64-bit addresses and such.  I'm not planning
+to try to add this at the moment, unless anyone has a need for it.
+
+Thanks.
+
+David
 
