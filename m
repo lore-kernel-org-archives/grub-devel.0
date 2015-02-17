@@ -1,43 +1,41 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1YNU8s-0000Qu-Ni
-	for mharc-grub-devel@gnu.org; Mon, 16 Feb 2015 17:27:50 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:60664)
+	id 1YNbOJ-0005BR-QX
+	for mharc-grub-devel@gnu.org; Tue, 17 Feb 2015 01:12:15 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:46143)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <aperry@snowmoose.com>) id 1YNU8q-0000Oi-MU
-	for grub-devel@gnu.org; Mon, 16 Feb 2015 17:27:49 -0500
+	(envelope-from <n.movahedi67@gmail.com>) id 1YNbOH-0005Aw-Al
+	for grub-devel@gnu.org; Tue, 17 Feb 2015 01:12:14 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <aperry@snowmoose.com>) id 1YNU8n-0000Ie-FB
-	for grub-devel@gnu.org; Mon, 16 Feb 2015 17:27:48 -0500
-Received: from outbound-relay2.guardedhost.com ([216.239.133.202]:43803)
+	(envelope-from <n.movahedi67@gmail.com>) id 1YNbOC-00089c-DS
+	for grub-devel@gnu.org; Tue, 17 Feb 2015 01:12:13 -0500
+Received: from mail-la0-f68.google.com ([209.85.215.68]:33610)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <aperry@snowmoose.com>) id 1YNU8n-0000Gf-9Z
-	for grub-devel@gnu.org; Mon, 16 Feb 2015 17:27:45 -0500
-Received: from ten-mx02.omnis.com (ten-mx02.omnis.com [216.239.133.142])
-	by outbound-relay.guardedhost.com (Postfix) with ESMTP id
-	3kmKgs0wPNz3xWs
-	for <grub-devel@gnu.org>; Mon, 16 Feb 2015 22:27:36 +0000 (GMT)
-Received: from alan-perrys-macbook-pro.local (174-21-242-173.tukw.qwest.net
-	[174.21.242.173]) (Authenticated sender: aperry@snowmoose.com)
-	by ten-mx02.omnis.com (Postfix) with ESMTPA id 3kmKgq4C6lzylt
-	for <grub-devel@gnu.org>; Mon, 16 Feb 2015 22:27:35 +0000 (GMT)
-Message-ID: <54E26ED7.4050404@snowmoose.com>
-Date: Mon, 16 Feb 2015 14:27:35 -0800
-From: Alan Perry <aperry@snowmoose.com>
-Organization: Snowmoose Software
-User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10.9;
-	rv:31.0) Gecko/20100101 Thunderbird/31.3.0
+	(envelope-from <n.movahedi67@gmail.com>) id 1YNbOC-00089K-6S
+	for grub-devel@gnu.org; Tue, 17 Feb 2015 01:12:08 -0500
+Received: by labgq15 with SMTP id gq15so8547775lab.0
+	for <grub-devel@gnu.org>; Mon, 16 Feb 2015 22:12:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=mime-version:date:message-id:subject:from:to:content-type;
+	bh=nquvEijk6v/XIPnlmU6plCnMH14el9EY8yNKWAWVolQ=;
+	b=WvD+SWjt3pmCoshV1Oi8v3A0f3XiN19Ymv+pTaVNqycGjRSmMIG6a4iy5V25MeMNaj
+	qBPU1O3QRcYUWU7Iy8i+Q5GuAf17xchoNF25V7xNHepngr1QPr6eTcQBXlYAHUTZiOPT
+	vIVTnwUK8Ettg5elxrHthuEzpu272xzGE7/iNoQn7FRyZPc7BvxErJRHEuFONWWOI3hQ
+	xLPQdATiZ920WbNOzF6i0tYwUHBukq03WpuFtPuevaHgNGHFiEP+ucHQWlaY1CY6SAk0
+	Q3y6EKLbnHCOFe1VKiqO00nQpx4BrhDTLcS6plE9+XTZ8KZMpS3y9OzgWkUzwSskUV7n
+	UseA==
 MIME-Version: 1.0
+X-Received: by 10.152.178.197 with SMTP id da5mr26508980lac.87.1424153526529; 
+	Mon, 16 Feb 2015 22:12:06 -0800 (PST)
+Received: by 10.112.155.8 with HTTP; Mon, 16 Feb 2015 22:12:06 -0800 (PST)
+Date: Tue, 17 Feb 2015 09:42:06 +0330
+Message-ID: <CAECFOThbwH4W2jx+RJ6KNt7ZBStKYD3WZ9+-5SqPLyw4iFibRQ@mail.gmail.com>
+Subject: How to hook bios function?!
+From: Navid Movahedi <n.movahedi67@gmail.com>
 To: grub-devel@gnu.org
-Subject: Multiboot2 and IPv6
-Content-Type: text/plain; charset=utf-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Virus-Scanned: clamav-milter 0.98.6 at ten-mx02.omnis.com
-X-Virus-Status: Clean
-X-AntiAbuse: This header was added to track abuse,
-	please include it with any abuse report
-X-AntiAbuse-Id: ecf0ba89-c66a-4469-b7b1-d46e20479fb9
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
-X-Received-From: 216.239.133.202
+Content-Type: multipart/alternative; boundary=001a11340c680df4aa050f4295c8
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+	[fuzzy]
+X-Received-From: 209.85.215.68
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -50,13 +48,22 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 16 Feb 2015 22:27:49 -0000
+X-List-Received-Date: Tue, 17 Feb 2015 06:12:14 -0000
 
+--001a11340c680df4aa050f4295c8
+Content-Type: text/plain; charset=UTF-8
 
-Is there a way to pass IPv6 network configuration info through 
-multiboot2?  The network tag won't work because it is based on DHCPv4 
-ACK, right?
+Hi
+Does grub2 have a mechanism to hook bios disk read function (int 0x13) and
+replace it with a new function? if it is possible how can i do that and
+which part of code is responsible for it?
 
-alan
+Thanks
 
+--001a11340c680df4aa050f4295c8
+Content-Type: text/html; charset=UTF-8
+
+<div dir="ltr">Hi<div>Does grub2 have a mechanism to hook bios disk read function (int 0x13) and replace it with a new function? if it is possible how can i do that and which part of code is responsible for it?</div><div><br></div><div>Thanks</div></div>
+
+--001a11340c680df4aa050f4295c8--
 
