@@ -1,36 +1,37 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1YOsVJ-0008NJ-OZ
-	for mharc-grub-devel@gnu.org; Fri, 20 Feb 2015 13:40:45 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:43388)
+	id 1YOsVO-0008VL-C4
+	for mharc-grub-devel@gnu.org; Fri, 20 Feb 2015 13:40:50 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:46296)
 	by lists.gnu.org with esmtp (Exim 4.71) (envelope-from
 	<BATV+d17f87a6c80fd9c04cb4+4198+infradead.org+dwmw2@casper.srs.infradead.org>)
-	id 1YOq4m-0005MG-NZ
-	for grub-devel@gnu.org; Fri, 20 Feb 2015 11:05:13 -0500
+	id 1YOqHe-0002ww-Hc
+	for grub-devel@gnu.org; Fri, 20 Feb 2015 11:18:31 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
 	(envelope-from
 	<BATV+d17f87a6c80fd9c04cb4+4198+infradead.org+dwmw2@casper.srs.infradead.org>)
-	id 1YOq4l-000736-P7
-	for grub-devel@gnu.org; Fri, 20 Feb 2015 11:05:12 -0500
-Received: from casper.infradead.org ([2001:770:15f::2]:34961)
+	id 1YOqHb-0002vq-9Y
+	for grub-devel@gnu.org; Fri, 20 Feb 2015 11:18:30 -0500
+Received: from casper.infradead.org ([2001:770:15f::2]:35088)
 	by eggs.gnu.org with esmtp (Exim 4.71) (envelope-from
 	<BATV+d17f87a6c80fd9c04cb4+4198+infradead.org+dwmw2@casper.srs.infradead.org>)
-	id 1YOq4l-000721-ES
-	for grub-devel@gnu.org; Fri, 20 Feb 2015 11:05:11 -0500
+	id 1YOqHa-0002vD-VF
+	for grub-devel@gnu.org; Fri, 20 Feb 2015 11:18:27 -0500
 Received: from i7.infradead.org ([2001:8b0:10b:1:225:64ff:fee8:e9df])
 	by casper.infradead.org with esmtpsa (Exim 4.80.1 #2 (Red Hat Linux))
-	id 1YOq4j-0000kJ-GB; Fri, 20 Feb 2015 16:05:09 +0000
-Message-ID: <1424448308.5437.57.camel@infradead.org>
+	id 1YOqHZ-0001CP-2K; Fri, 20 Feb 2015 16:18:25 +0000
+Message-ID: <1424449104.5437.64.camel@infradead.org>
 Subject: Re: clang .code16 with -Os producing larger code that it needs to
 From: David Woodhouse <dwmw2@infradead.org>
 To: Vladimir =?UTF-8?Q?=27=CF=86-coder/phcoder=27?= Serbinenko
 	<phcoder@gmail.com>
-Date: Fri, 20 Feb 2015 16:05:08 +0000
-In-Reply-To: <54E756EE.1030401@gmail.com>
+Date: Fri, 20 Feb 2015 16:18:24 +0000
+In-Reply-To: <1424448308.5437.57.camel@infradead.org>
 References: <54E74B9D.8090605@gmail.com>
 	<1424446685.5437.52.camel@infradead.org> <54E756EE.1030401@gmail.com>
+	<1424448308.5437.57.camel@infradead.org>
 Content-Type: multipart/signed; micalg="sha-1";
 	protocol="application/x-pkcs7-signature"; 
-	boundary="=-9maVKla5UjsNwj0SAJ1I"
+	boundary="=-DLwPqdBGEQVEYibZAnVJ"
 X-Mailer: Evolution 3.12.10 (3.12.10-1.fc21) 
 Mime-Version: 1.0
 X-SRS-Rewrite: SMTP reverse-path rewritten from <dwmw2@infradead.org> by
@@ -38,7 +39,7 @@ X-SRS-Rewrite: SMTP reverse-path rewritten from <dwmw2@infradead.org> by
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
 X-Received-From: 2001:770:15f::2
-X-Mailman-Approved-At: Fri, 20 Feb 2015 13:40:44 -0500
+X-Mailman-Approved-At: Fri, 20 Feb 2015 13:40:47 -0500
 Cc: The development of GRUB 2 <grub-devel@gnu.org>, llvmdev@cs.uiuc.edu
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
@@ -52,36 +53,48 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 20 Feb 2015 16:05:13 -0000
+X-List-Received-Date: Fri, 20 Feb 2015 16:18:31 -0000
 
 
---=-9maVKla5UjsNwj0SAJ1I
+--=-DLwPqdBGEQVEYibZAnVJ
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Fri, 2015-02-20 at 16:46 +0100, Vladimir '=CF=86-coder/phcoder' Serbinen=
-ko
-wrote:
+On Fri, 2015-02-20 at 16:05 +0000, David Woodhouse wrote:
 >=20
-> All labels are local to the source file. If I use %eax instead of %ebx
-> in first example I get the short code. For the second example how does
-> clang detect that offset fits into one byte for issuing EB XX sequence
-> which is issued in resulting file in several places. Can we use the
-> same mechanism to detect when issuing 16-bit reference and keep 32-bit
-> one for external references?
+> It's been a while since I looked at this... but I think for the short
+> jumps we just emit the 8-bit version and there's a fixup which can go
+> back and re-emit the instruction in 32-bit mode if it finds it doesn't
+> fit?
+>=20
+> Do we just need to support a similar fixup for promoting 16-bit to
+> 32-bit relocations?
 
-It's been a while since I looked at this... but I think for the short
-jumps we just emit the 8-bit version and there's a fixup which can go
-back and re-emit the instruction in 32-bit mode if it finds it doesn't
-fit?
+OK, the term I was looking for was 'relaxation'. Look in
+lib/Target/X86/MCTargetDesc/X86AsmBackend.cpp for
+X86AsmBackend::relaxInstruction() and related methods.
 
-Do we just need to support a similar fixup for promoting 16-bit to
-32-bit relocations?
+Observe that it will cope with 'relaxing' 8-bit PC-relative relocations
+to 32-bit PC-relative, but it doesn't cope with anything else.
+
+Your task, should you choose to accept it, is to make it cope with other
+forms of relaxation where necessary.
+
+Note that the existing cases end up emitting a new instruction with a
+*new* opcode. In your case it won't be doing that. It's the *same*
+opcode, but you'll have to set a flag to tell the emitter to use the
+32-bit addressing mode (for data and/or addr as appropriate) this time.
+
+And while you're doing that, you should note that that's the *same* flag
+that'll be needed to support explicit addr32/data32 prefixes in the asm
+source. So you might as well support those too. I might suggest doing
+them *first*, in fact.
 
 --=20
-dwmw2
+David Woodhouse                            Open Source Technology Centre
+David.Woodhouse@intel.com                              Intel Corporation
 
---=-9maVKla5UjsNwj0SAJ1I
+--=-DLwPqdBGEQVEYibZAnVJ
 Content-Type: application/x-pkcs7-signature; name="smime.p7s"
 Content-Disposition: attachment; filename="smime.p7s"
 Content-Transfer-Encoding: base64
@@ -175,20 +188,20 @@ Cmr47UQpqQ7BjK0xggNvMIIDawIBATCBlDCBjDELMAkGA1UEBhMCSUwxFjAUBgNVBAoTDVN0YXJ0
 Q29tIEx0ZC4xKzApBgNVBAsTIlNlY3VyZSBEaWdpdGFsIENlcnRpZmljYXRlIFNpZ25pbmcxODA2
 BgNVBAMTL1N0YXJ0Q29tIENsYXNzIDEgUHJpbWFyeSBJbnRlcm1lZGlhdGUgQ2xpZW50IENBAgMJ
 2TIwCQYFKw4DAhoFAKCCAa8wGAYJKoZIhvcNAQkDMQsGCSqGSIb3DQEHATAcBgkqhkiG9w0BCQUx
-DxcNMTUwMjIwMTYwNTA4WjAjBgkqhkiG9w0BCQQxFgQUlYpKBCPGhseaedclNFuXEQzZB80wgaUG
+DxcNMTUwMjIwMTYxODI0WjAjBgkqhkiG9w0BCQQxFgQUVFdHjMC4cUttcpFrF1x1DLnxif4wgaUG
 CSsGAQQBgjcQBDGBlzCBlDCBjDELMAkGA1UEBhMCSUwxFjAUBgNVBAoTDVN0YXJ0Q29tIEx0ZC4x
 KzApBgNVBAsTIlNlY3VyZSBEaWdpdGFsIENlcnRpZmljYXRlIFNpZ25pbmcxODA2BgNVBAMTL1N0
 YXJ0Q29tIENsYXNzIDEgUHJpbWFyeSBJbnRlcm1lZGlhdGUgQ2xpZW50IENBAgMJ2TIwgacGCyqG
 SIb3DQEJEAILMYGXoIGUMIGMMQswCQYDVQQGEwJJTDEWMBQGA1UEChMNU3RhcnRDb20gTHRkLjEr
 MCkGA1UECxMiU2VjdXJlIERpZ2l0YWwgQ2VydGlmaWNhdGUgU2lnbmluZzE4MDYGA1UEAxMvU3Rh
 cnRDb20gQ2xhc3MgMSBQcmltYXJ5IEludGVybWVkaWF0ZSBDbGllbnQgQ0ECAwnZMjANBgkqhkiG
-9w0BAQEFAASCAQBLdBJwXAtqNV767YBToFLWG++izKyvqtIV6XmfiPTc2RlgUavj94sT29KNRu+F
-SP6PGb9zRWB+oO4j0tFZJq1hvB0IZvBAuur9ZPaY/2Nhr2a1Bbf95EA/QYVnbD+aXfBsjmyrKMrS
-ykXlibRLg+tRBnOryjUUqnB/MF4IpaMEO3qylA7Z6LrNqugKY9bYLWRcvUb6FtkNmZ+5/lPkaiR/
-sbBLNv+R5CJzDB3WvDNclTJhVP3XMpQotduOdZnlZA2Z+Psa+XNvA7SIYQdOp3dnF2MAFWDK6dnI
-/q4q6GFpJCyzXdAvlhEdYrCKodcxdaoHdwTUiHpJ8gioxYYfrtf4AAAAAAAA
+9w0BAQEFAASCAQAsCAURtjWtEesDdcwnDbLmblmy9wNgvBsfIjZTHwNdGzocU1FCT0gebiKZ35VF
+p/HDCw6toJRd1OJH0fhakJZZeHteOLjJ058yB7PL/29ifNFnqKF2wJlLYugxL/cX8cjDijTLS7lH
+Xxt6xWO64dZ3hSbflggPDqq9w0/+Ej1LAT2Q609UzTyvm4LkLVO7HUhD1x/IS/tfi1PgsqwymyB9
+d8bjsVhheyj5tXsRBdfDrVsRiHXCV8CXuFIDJ4V5c+2JPtrrb+CF/0ceuuronkaQ2lIJiiaQOXHu
+OWx7zfHJdTg5/+NS7rYtaESlijY61qf9qBrE6qK4BWKcvaV0AjP9AAAAAAAA
 
 
---=-9maVKla5UjsNwj0SAJ1I--
+--=-DLwPqdBGEQVEYibZAnVJ--
 
 
