@@ -1,55 +1,40 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1YOpnA-0005lS-He
-	for mharc-grub-devel@gnu.org; Fri, 20 Feb 2015 10:47:00 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:39551)
+	id 1YOq69-0006hE-9R
+	for mharc-grub-devel@gnu.org; Fri, 20 Feb 2015 11:06:37 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:43808)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1YOpn8-0005lH-GH
-	for grub-devel@gnu.org; Fri, 20 Feb 2015 10:46:59 -0500
+	(envelope-from <JBeulich@suse.com>) id 1YOq66-0006ck-5Z
+	for grub-devel@gnu.org; Fri, 20 Feb 2015 11:06:35 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1YOpn7-0001Qa-Ix
-	for grub-devel@gnu.org; Fri, 20 Feb 2015 10:46:58 -0500
-Received: from mail-we0-x22b.google.com ([2a00:1450:400c:c03::22b]:46990)
+	(envelope-from <JBeulich@suse.com>) id 1YOq62-0007V1-Vf
+	for grub-devel@gnu.org; Fri, 20 Feb 2015 11:06:34 -0500
+Received: from mail.emea.novell.com ([130.57.118.101]:36045)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1YOpn7-0001QL-CL
-	for grub-devel@gnu.org; Fri, 20 Feb 2015 10:46:57 -0500
-Received: by wevm14 with SMTP id m14so6270363wev.13
-	for <grub-devel@gnu.org>; Fri, 20 Feb 2015 07:46:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:cc:subject
-	:references:in-reply-to:content-type;
-	bh=2VB0T918NKwofMyb5Pd+iFZkidzbspJvTxCPCDDwMKE=;
-	b=JJWKsmClleAqopF/7jDBMaIuCc4nr01BThe0l/arqwfSu2QnynzfBE8d/IlTCajhEO
-	xT0R6DVRDFEunh9oIO+JlEUXcxBGlcFrylc4BOfzDvdZTZKj2ikyKiSOfHRXs1Y7MoHJ
-	dQgQdOCXVNvbVWd+TiwZfBFKCXtlCFyDoDvvrU3NTwqrufRBz4dZPKALsEY0TCiYObqs
-	qAO4HFpmgl6TAoUneUim20eWfzFYfQve4L4OSg14ZtixyPMWjONzRjNixB21757VP2Kd
-	UwGcuWMymOONNrjL27YLaZY1kc2ZpseKfdL5Jq/+jfq7V1k0HtQTiksow+Ypjy1tv3ay
-	pnCA==
-X-Received: by 10.180.91.43 with SMTP id cb11mr16910971wib.16.1424447216737;
-	Fri, 20 Feb 2015 07:46:56 -0800 (PST)
-Received: from ?IPv6:2620:0:105f:fd00:202:52ff:fe61:c42e?
-	([2620:0:105f:fd00:202:52ff:fe61:c42e])
-	by mx.google.com with ESMTPSA id kr5sm37642135wjc.1.2015.02.20.07.46.55
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Fri, 20 Feb 2015 07:46:55 -0800 (PST)
-Message-ID: <54E756EE.1030401@gmail.com>
-Date: Fri, 20 Feb 2015 16:46:54 +0100
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:31.0) Gecko/20100101 Icedove/31.4.0
-MIME-Version: 1.0
-To: David Woodhouse <dwmw2@infradead.org>
-Subject: Re: clang .code16 with -Os producing larger code that it needs to
-References: <54E74B9D.8090605@gmail.com>
-	<1424446685.5437.52.camel@infradead.org>
-In-Reply-To: <1424446685.5437.52.camel@infradead.org>
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="UWCN5tJKco8ck8T05xLMxIuHA9BWGkjRs"
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:400c:c03::22b
-Cc: The development of GRUB 2 <grub-devel@gnu.org>, llvmdev@cs.uiuc.edu
+	(envelope-from <JBeulich@suse.com>) id 1YOq62-0007Qr-Kz
+	for grub-devel@gnu.org; Fri, 20 Feb 2015 11:06:30 -0500
+Received: from EMEA1-MTA by mail.emea.novell.com
+	with Novell_GroupWise; Fri, 20 Feb 2015 16:06:28 +0000
+Message-Id: <54E76992020000780006222F@mail.emea.novell.com>
+X-Mailer: Novell GroupWise Internet Agent 14.0.1 
+Date: Fri, 20 Feb 2015 16:06:26 +0000
+From: "Jan Beulich" <JBeulich@suse.com>
+To: "Daniel Kiper" <daniel.kiper@oracle.com>
+Subject: Re: [PATCH 04/18] xen/x86: add multiboot2 protocol support
+References: <1422640462-28103-1-git-send-email-daniel.kiper@oracle.com>
+	<1422640462-28103-5-git-send-email-daniel.kiper@oracle.com>
+In-Reply-To: <1422640462-28103-5-git-send-email-daniel.kiper@oracle.com>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: quoted-printable
+Content-Disposition: inline
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
+X-Received-From: 130.57.118.101
+Cc: Juergen Gross <JGross@suse.com>, grub-devel@gnu.org, keir@xen.org,
+	ian.campbell@citrix.com, stefano.stabellini@eu.citrix.com,
+	andrew.cooper3@citrix.com, roy.franz@linaro.org,
+	ning.sun@intel.com, david.vrabel@citrix.com, phcoder@gmail.com,
+	xen-devel@lists.xenproject.org, qiaowei.ren@intel.com,
+	richard.l.maliszewski@intel.com, gang.wei@intel.com, fu.wei@linaro.org
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -62,76 +47,282 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 20 Feb 2015 15:47:00 -0000
+X-List-Received-Date: Fri, 20 Feb 2015 16:06:36 -0000
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---UWCN5tJKco8ck8T05xLMxIuHA9BWGkjRs
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+>>> On 30.01.15 at 18:54, <daniel.kiper@oracle.com> wrote:
+> --- a/xen/arch/x86/boot/Makefile
+> +++ b/xen/arch/x86/boot/Makefile
+> @@ -1,6 +1,7 @@
+>  obj-bin-y +=3D head.o
+> =20
+> -RELOC_DEPS =3D $(BASEDIR)/include/asm-x86/config.h $(BASEDIR)/include/xe=
+n/multiboot.h
+> +RELOC_DEPS =3D $(BASEDIR)/include/asm-x86/config.h $(BASEDIR)/include/xe=
+n/compiler.h \
+> +	     $(BASEDIR)/include/xen/multiboot.h $(BASEDIR)/include/xen/mult=
+iboot2.h
 
-On 20.02.2015 16:38, David Woodhouse wrote:
-> On Fri, 2015-02-20 at 15:58 +0100, Vladimir '=CF=86-coder/phcoder' Serb=
-inenko
-> wrote:
->> When experimenting with compiling GRUB2 with clang using integrated as=
-,
->> I found out that it generates a 16-bit code bigger than gas counterpar=
-t
->> and result gets too big for size constraints of bootsector. This was
->> traced mainly to 2 problems.
->=20
-> ...
->=20
->> 32-bit access to 16-bit addresses.
->> clang:
->>     7cbc:	67 66 8b 1d 5c 7c 00 00	addr32 mov 0x7c5c,%ebx
->> gas:
->>     7cbc:	66 8b 1e 5c 7c       	mov    0x7c5c,%ebx
->=20
->> 32-bit jump.
->> clang:
->> +    7cb5:	66 0f 83 07 01 00 00 	jae    7dc3 <L_floppy_probe>
->> gas:
->> -    7cb5:	0f 83 0a 01          	jae    7dc3 <L_floppy_probe>
->=20
-> To a large extent, those are the *same* problem. We don't know that it'=
-s
-> eventually going to fit into a 16-bit offset, so we emit it with a fixu=
-p
-> record which can cope with 32 bits.
->=20
-All labels are local to the source file. If I use %eax instead of %ebx
-in first example I get the short code. For the second example how does
-clang detect that offset fits into one byte for issuing EB XX sequence
-which is issued in resulting file in several places. Can we use the same
-mechanism to detect when issuing 16-bit reference and keep 32-bit one
-for external references?
-> Arguably, the jump is *particularly* gratuitous in many cases... but in=
+Perhaps we should rather have the compiler generate the
+dependencies for us when compiling reloc.o?
 
-> 'big real' mode is the IP *really* limited to 16 bits?
->=20
-> We could make it default to 16-bit, as gas does. But then we'd be
-> screwed in the cases where we really *do* need 32-bit.
->=20
-> What we actually need to do is implement handling for the explicit
-> addr32 prefix. Then we can do what gas does and default to 16-bit but
-> *also* have a way to do 32-bit when it's needed.
->=20
+> @@ -32,6 +33,59 @@ ENTRY(start)
+>          .long   MULTIBOOT_HEADER_FLAGS
+>          /* Checksum: must be the negated sum of the first two fields. =
+*/
+>          .long   -(MULTIBOOT_HEADER_MAGIC + MULTIBOOT_HEADER_FLAGS)
+> +=20
+> +/*** MULTIBOOT2 HEADER ****/
+> +/* Some ideas are taken from grub-2.00/grub-core/tests/boot/kernel-i386.=
+S file. */
+> +        .align  MULTIBOOT2_HEADER_ALIGN
+> +
+> +.Lmultiboot2_header:
+> +        /* Magic number indicating a Multiboot2 header. */
+> +        .long   MULTIBOOT2_HEADER_MAGIC
+> +        /* Architecture: i386. */
+> +        .long   MULTIBOOT2_ARCHITECTURE_I386
+> +        /* Multiboot2 header length. */
+> +        .long   .Lmultiboot2_header_end - .Lmultiboot2_header
+> +        /* Multiboot2 header checksum. */
+> +        .long   -(MULTIBOOT2_HEADER_MAGIC + MULTIBOOT2_ARCHITECTURE_I386=
+ + \
+> +                        (.Lmultiboot2_header_end - .Lmultiboot2_header))=
 
 
+So here ...
 
---UWCN5tJKco8ck8T05xLMxIuHA9BWGkjRs
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+> +        /* Multiboot2 tags... */
+> +.Lmultiboot2_info_req:
+> +        /* Multiboot2 information request tag. */
+> +        .short  MULTIBOOT2_HEADER_TAG_INFORMATION_REQUEST
+> +        .short  MULTIBOOT2_HEADER_TAG_REQUIRED
+> +        .long   .Lmultiboot2_info_req_end - .Lmultiboot2_info_req
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1
+.. and here you properly calculate the length, while ...
 
-iF4EAREKAAYFAlTnVu4ACgkQmBXlbbo5nOvtxAEAipsJVZ0rjDUFU07jkfqYWTCI
-CN7WmM95UXvYQFSB6+EA/3I661Ntm2+mAnSCkzRVbMgqb77kJDeZraIxwcMyet2B
-=i4uC
------END PGP SIGNATURE-----
+> +        .long   MULTIBOOT2_TAG_TYPE_BASIC_MEMINFO
+> +        .long   MULTIBOOT2_TAG_TYPE_MMAP
+> +.Lmultiboot2_info_req_end:
+> +
+> +        .align  MULTIBOOT2_TAG_ALIGN
+> +        .short  MULTIBOOT2_HEADER_TAG_MODULE_ALIGN
+> +        .short  MULTIBOOT2_HEADER_TAG_REQUIRED
+> +        .long   8 /* Tag size. */
 
---UWCN5tJKco8ck8T05xLMxIuHA9BWGkjRs--
+... here and further down you hard-code it. Please be consistent
+(and if you go the calculation route, perhaps introduce some
+redundancy reducing macro).
+
+> +
+> +        /* Console flags tag. */
+> +        .align  MULTIBOOT2_TAG_ALIGN
+> +        .short  MULTIBOOT2_HEADER_TAG_CONSOLE_FLAGS
+> +        .short  MULTIBOOT2_HEADER_TAG_OPTIONAL
+> +        .long   12 /* Tag size. */
+> +        .long   MULTIBOOT2_CONSOLE_FLAGS_EGA_TEXT_SUPPORTED
+> +
+> +        /* Framebuffer tag. */
+> +        .align  MULTIBOOT2_TAG_ALIGN
+> +        .short  MULTIBOOT2_HEADER_TAG_FRAMEBUFFER
+> +        .short  MULTIBOOT2_HEADER_TAG_OPTIONAL
+> +        .long   20 /* Tag size. */
+> +        .long   0 /* Number of the columns - no preference. */
+> +        .long   0 /* Number of the lines - no preference. */
+> +        .long   0 /* Number of bits per pixel - no preference. */
+> +
+> +        /* Multiboot2 header end tag. */
+> +        .align  MULTIBOOT2_TAG_ALIGN
+> +        .short  MULTIBOOT2_HEADER_TAG_END
+> +        .short  0
+> +        .long   8 /* Tag size. */
+> +.Lmultiboot2_header_end:
+> =20
+>          .section .init.rodata, "a", @progbits
+>          .align 4
+> @@ -81,10 +135,51 @@ __start:
+>          mov     %ecx,%es
+>          mov     %ecx,%ss
+> =20
+> +        /* Bootloaders may set multiboot[12].mem_lower to a nonzero =
+value */
+
+Above you meet coding style requirements, but here you stop to do
+so (ongoing below)? Even if pre-existing neighboring comments aren't
+well formed, please don't make the situation worse.
+
+Also please don't say 12 here - I first even mistook this as an array
+index, but you seem to mean 1 or 2. Please use {1,2} instead.
+
+> +        xor     %edx,%edx
+> +
+>          /* Check for Multiboot bootloader */
+>          cmp     $MULTIBOOT_BOOTLOADER_MAGIC,%eax
+> -        jne     not_multiboot
+> +        je      multiboot1_proto
+> =20
+> +        /* Check for Multiboot2 bootloader */
+> +        cmp     $MULTIBOOT2_BOOTLOADER_MAGIC,%eax
+> +        je      multiboot2_proto
+> +
+> +        jmp     not_multiboot
+> +
+> +multiboot1_proto:
+> +        /* Get mem_lower from Multiboot information */
+> +        testb   $MBI_MEMLIMITS,(%ebx)
+
+MB_flags(%ebx)
+
+> +        jz      trampoline_setup    /* not available? BDA value will be =
+fine */
+> +
+> +        mov     MB_mem_lower(%ebx),%edx
+
+Please use "cmovnz" or "or" instead of "jz" and "mov".
+
+> +        jmp     trampoline_setup
+> +
+> +multiboot2_proto:
+> +        /* Skip Multiboot2 information fixed part */
+> +        lea     MB2_fixed_sizeof(%ebx),%ecx
+> +
+> +0:
+> +        /* Get mem_lower from Multiboot2 information */
+> +        cmpl    $MULTIBOOT2_TAG_TYPE_BASIC_MEMINFO,(%ecx)
+> +        jne     1f
+> +
+> +        mov     MB2_mem_lower(%ecx),%edx
+> +        jmp     trampoline_setup
+> +
+> +1:
+> +        /* Is it the end of Multiboot2 information? */
+> +        cmpl    $MULTIBOOT2_TAG_TYPE_END,(%ecx)
+
+This lacks the use a suitable MB2_* definition (even if that ends up
+being zero).
+
+> --- a/xen/arch/x86/boot/reloc.c
+> +++ b/xen/arch/x86/boot/reloc.c
+> @@ -5,19 +5,26 @@
+>   * and modules. This is most easily done early with paging disabled.
+>   *
+>   * Copyright (c) 2009, Citrix Systems, Inc.
+> + * Copyright (c) 2013, 2014, 2015 Oracle Corp.
+>   *
+>   * Authors:
+>   *    Keir Fraser <keir@xen.org>
+> + *    Daniel Kiper
+
+If you add yourself here, then please (following the existing example)
+with email address.
+
+> -/* entered with %eax =3D BOOT_TRAMPOLINE */
+> +/*
+> + * This entry point is entered from xen/arch/x86/boot/head.S with:
+> + *   - %eax =3D MULTIBOOT_MAGIC,
+> + *   - %ebx =3D MULTIBOOT_INFORMATION_ADDRESS,
+> + *   - %ecx =3D BOOT_TRAMPOLINE.
+
+Then why do you push %eax and %ebx above?
+
+> @@ -31,7 +38,16 @@ asm (
+>      );
+> =20
+>  typedef unsigned int u32;
+> +typedef unsigned long long u64;
+> +
+> +#include "../../../include/xen/compiler.h"
+
+Why?
+
+> @@ -74,40 +95,153 @@ static u32 copy_string(u32 src)
+>      return copy_struct(src, p - (char *)src + 1);
+>  }
+> =20
+> -multiboot_info_t *reloc(multiboot_info_t *mbi_old)
+> +static multiboot_info_t *mbi_mbi(void *mbi_in)
+>  {
+> -    multiboot_info_t *mbi =3D (multiboot_info_t *)copy_struct((u32)mbi_o=
+ld, sizeof(*mbi));
+>      int i;
+> +    multiboot_info_t *mbi_out;
+> =20
+> -    if ( mbi->flags & MBI_CMDLINE )
+> -        mbi->cmdline =3D copy_string(mbi->cmdline);
+> +    mbi_out =3D (multiboot_info_t *)copy_struct((u32)mbi_in, sizeof(*mbi=
+_out));
+
+Why can this not remain the initializer of the variable? Also the
+unrelated renaming mbi -> mbi_out and mbi_old ->mbi_in only makes
+reading the patch more cumbersome. If you absolutely feel like you
+need to rename them, do this in a separate patch.
+
+> +static multiboot_info_t *mbi2_mbi(void *mbi_in)
+> +{
+> +    module_t *mbi_out_mods;
+> +    memory_map_t *mmap_dst;
+> +    multiboot2_memory_map_t *mmap_src;
+> +    multiboot2_tag_t *tag;
+> +    multiboot_info_t *mbi_out;
+> +    u32 ptr;
+> +    unsigned int i, mod_idx =3D 0;
+> +
+> +    mbi_out =3D (multiboot_info_t *)alloc_struct(sizeof(*mbi_out));
+> +    zero_struct((u32)mbi_out, sizeof(*mbi_out));
+> +
+> +    /* Skip Multiboot2 information fixed part. */
+> +    tag =3D mbi_in + sizeof(multiboot2_fixed_t);
+> +
+> +    for ( ; ; )
+> +    {
+> +        if ( tag->type =3D=3D MULTIBOOT2_TAG_TYPE_MODULE )
+> +            ++mbi_out->mods_count;
+> +        else if ( tag->type =3D=3D MULTIBOOT2_TAG_TYPE_END )
+> +        {
+> +            mbi_out->flags =3D MBI_MODULES;
+> +            mbi_out->mods_addr =3D alloc_struct(mbi_out->mods_count * =
+sizeof(module_t));
+> +            mbi_out_mods =3D (module_t *)mbi_out->mods_addr;
+> +            break;
+> +        }
+> +
+> +        /* Go to next Multiboot2 information tag. */
+> +        tag =3D (multiboot2_tag_t *)(ALIGN_UP((u32)tag + tag->size, =
+MULTIBOOT2_TAG_ALIGN));
+> +    }
+
+Shouldn't you also break out of the loop when mbi_in->total_size
+gets exceeded?
+
+> +#ifndef __ASSEMBLY__
+> +typedef struct {
+> +    u32 total_size;
+> +    u32 reserved;
+> +} multiboot2_fixed_t;
+> +
+> +typedef struct {
+> +    u32 type;
+> +    u32 size;
+> +} multiboot2_tag_t;
+> +
+> +typedef struct {
+> +    u32 type;
+> +    u32 size;
+> +    char string[0];
+> +} multiboot2_tag_string_t;
+
+Are these _tag_ parts of the name really needed?
+
+> +
+> +typedef struct {
+> +    u32 type;
+> +    u32 size;
+> +    u32 mem_lower;
+> +    u32 mem_upper;
+> +} multiboot2_tag_basic_meminfo_t;
+> +
+> +typedef struct __packed {
+
+Why __packed when all the others aren't?
+
+Jan
 
