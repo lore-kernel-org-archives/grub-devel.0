@@ -1,42 +1,44 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1YOsVE-0008Hq-Sx
-	for mharc-grub-devel@gnu.org; Fri, 20 Feb 2015 13:40:41 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:37235)
+	id 1YOsVJ-0008NJ-OZ
+	for mharc-grub-devel@gnu.org; Fri, 20 Feb 2015 13:40:45 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:43388)
 	by lists.gnu.org with esmtp (Exim 4.71) (envelope-from
 	<BATV+d17f87a6c80fd9c04cb4+4198+infradead.org+dwmw2@casper.srs.infradead.org>)
-	id 1YOpf2-0007zd-Ct
-	for grub-devel@gnu.org; Fri, 20 Feb 2015 10:38:37 -0500
+	id 1YOq4m-0005MG-NZ
+	for grub-devel@gnu.org; Fri, 20 Feb 2015 11:05:13 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
 	(envelope-from
 	<BATV+d17f87a6c80fd9c04cb4+4198+infradead.org+dwmw2@casper.srs.infradead.org>)
-	id 1YOpey-0006pb-Ff
-	for grub-devel@gnu.org; Fri, 20 Feb 2015 10:38:36 -0500
-Received: from casper.infradead.org ([85.118.1.10]:56800)
+	id 1YOq4l-000736-P7
+	for grub-devel@gnu.org; Fri, 20 Feb 2015 11:05:12 -0500
+Received: from casper.infradead.org ([2001:770:15f::2]:34961)
 	by eggs.gnu.org with esmtp (Exim 4.71) (envelope-from
 	<BATV+d17f87a6c80fd9c04cb4+4198+infradead.org+dwmw2@casper.srs.infradead.org>)
-	id 1YOpey-0006iT-8B
-	for grub-devel@gnu.org; Fri, 20 Feb 2015 10:38:32 -0500
+	id 1YOq4l-000721-ES
+	for grub-devel@gnu.org; Fri, 20 Feb 2015 11:05:11 -0500
 Received: from i7.infradead.org ([2001:8b0:10b:1:225:64ff:fee8:e9df])
 	by casper.infradead.org with esmtpsa (Exim 4.80.1 #2 (Red Hat Linux))
-	id 1YOpeY-0008JE-Uq; Fri, 20 Feb 2015 15:38:07 +0000
-Message-ID: <1424446685.5437.52.camel@infradead.org>
+	id 1YOq4j-0000kJ-GB; Fri, 20 Feb 2015 16:05:09 +0000
+Message-ID: <1424448308.5437.57.camel@infradead.org>
 Subject: Re: clang .code16 with -Os producing larger code that it needs to
 From: David Woodhouse <dwmw2@infradead.org>
 To: Vladimir =?UTF-8?Q?=27=CF=86-coder/phcoder=27?= Serbinenko
 	<phcoder@gmail.com>
-Date: Fri, 20 Feb 2015 15:38:05 +0000
-In-Reply-To: <54E74B9D.8090605@gmail.com>
+Date: Fri, 20 Feb 2015 16:05:08 +0000
+In-Reply-To: <54E756EE.1030401@gmail.com>
 References: <54E74B9D.8090605@gmail.com>
+	<1424446685.5437.52.camel@infradead.org> <54E756EE.1030401@gmail.com>
 Content-Type: multipart/signed; micalg="sha-1";
 	protocol="application/x-pkcs7-signature"; 
-	boundary="=-pgPS5qqcYZuaRMMuo6hD"
+	boundary="=-9maVKla5UjsNwj0SAJ1I"
 X-Mailer: Evolution 3.12.10 (3.12.10-1.fc21) 
 Mime-Version: 1.0
 X-SRS-Rewrite: SMTP reverse-path rewritten from <dwmw2@infradead.org> by
 	casper.infradead.org See http://www.infradead.org/rpr.html
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 85.118.1.10
-X-Mailman-Approved-At: Fri, 20 Feb 2015 13:40:39 -0500
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2001:770:15f::2
+X-Mailman-Approved-At: Fri, 20 Feb 2015 13:40:44 -0500
 Cc: The development of GRUB 2 <grub-devel@gnu.org>, llvmdev@cs.uiuc.edu
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
@@ -50,53 +52,36 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 20 Feb 2015 15:38:37 -0000
+X-List-Received-Date: Fri, 20 Feb 2015 16:05:13 -0000
 
 
---=-pgPS5qqcYZuaRMMuo6hD
+--=-9maVKla5UjsNwj0SAJ1I
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Fri, 2015-02-20 at 15:58 +0100, Vladimir '=CF=86-coder/phcoder' Serbinen=
+On Fri, 2015-02-20 at 16:46 +0100, Vladimir '=CF=86-coder/phcoder' Serbinen=
 ko
 wrote:
-> When experimenting with compiling GRUB2 with clang using integrated as,
-> I found out that it generates a 16-bit code bigger than gas counterpart
-> and result gets too big for size constraints of bootsector. This was
-> traced mainly to 2 problems.
+>=20
+> All labels are local to the source file. If I use %eax instead of %ebx
+> in first example I get the short code. For the second example how does
+> clang detect that offset fits into one byte for issuing EB XX sequence
+> which is issued in resulting file in several places. Can we use the
+> same mechanism to detect when issuing 16-bit reference and keep 32-bit
+> one for external references?
 
-...
+It's been a while since I looked at this... but I think for the short
+jumps we just emit the 8-bit version and there's a fixup which can go
+back and re-emit the instruction in 32-bit mode if it finds it doesn't
+fit?
 
-> 32-bit access to 16-bit addresses.
-> clang:
->     7cbc:	67 66 8b 1d 5c 7c 00 00	addr32 mov 0x7c5c,%ebx
-> gas:
->     7cbc:	66 8b 1e 5c 7c       	mov    0x7c5c,%ebx
-
-> 32-bit jump.
-> clang:
-> +    7cb5:	66 0f 83 07 01 00 00 	jae    7dc3 <L_floppy_probe>
-> gas:
-> -    7cb5:	0f 83 0a 01          	jae    7dc3 <L_floppy_probe>
-
-To a large extent, those are the *same* problem. We don't know that it's
-eventually going to fit into a 16-bit offset, so we emit it with a fixup
-record which can cope with 32 bits.
-
-Arguably, the jump is *particularly* gratuitous in many cases... but in
-'big real' mode is the IP *really* limited to 16 bits?
-
-We could make it default to 16-bit, as gas does. But then we'd be
-screwed in the cases where we really *do* need 32-bit.
-
-What we actually need to do is implement handling for the explicit
-addr32 prefix. Then we can do what gas does and default to 16-bit but
-*also* have a way to do 32-bit when it's needed.
+Do we just need to support a similar fixup for promoting 16-bit to
+32-bit relocations?
 
 --=20
 dwmw2
 
---=-pgPS5qqcYZuaRMMuo6hD
+--=-9maVKla5UjsNwj0SAJ1I
 Content-Type: application/x-pkcs7-signature; name="smime.p7s"
 Content-Disposition: attachment; filename="smime.p7s"
 Content-Transfer-Encoding: base64
@@ -190,20 +175,20 @@ Cmr47UQpqQ7BjK0xggNvMIIDawIBATCBlDCBjDELMAkGA1UEBhMCSUwxFjAUBgNVBAoTDVN0YXJ0
 Q29tIEx0ZC4xKzApBgNVBAsTIlNlY3VyZSBEaWdpdGFsIENlcnRpZmljYXRlIFNpZ25pbmcxODA2
 BgNVBAMTL1N0YXJ0Q29tIENsYXNzIDEgUHJpbWFyeSBJbnRlcm1lZGlhdGUgQ2xpZW50IENBAgMJ
 2TIwCQYFKw4DAhoFAKCCAa8wGAYJKoZIhvcNAQkDMQsGCSqGSIb3DQEHATAcBgkqhkiG9w0BCQUx
-DxcNMTUwMjIwMTUzODA2WjAjBgkqhkiG9w0BCQQxFgQULrT+nCMPhMbKJt9aG0DqK/BdgQAwgaUG
+DxcNMTUwMjIwMTYwNTA4WjAjBgkqhkiG9w0BCQQxFgQUlYpKBCPGhseaedclNFuXEQzZB80wgaUG
 CSsGAQQBgjcQBDGBlzCBlDCBjDELMAkGA1UEBhMCSUwxFjAUBgNVBAoTDVN0YXJ0Q29tIEx0ZC4x
 KzApBgNVBAsTIlNlY3VyZSBEaWdpdGFsIENlcnRpZmljYXRlIFNpZ25pbmcxODA2BgNVBAMTL1N0
 YXJ0Q29tIENsYXNzIDEgUHJpbWFyeSBJbnRlcm1lZGlhdGUgQ2xpZW50IENBAgMJ2TIwgacGCyqG
 SIb3DQEJEAILMYGXoIGUMIGMMQswCQYDVQQGEwJJTDEWMBQGA1UEChMNU3RhcnRDb20gTHRkLjEr
 MCkGA1UECxMiU2VjdXJlIERpZ2l0YWwgQ2VydGlmaWNhdGUgU2lnbmluZzE4MDYGA1UEAxMvU3Rh
 cnRDb20gQ2xhc3MgMSBQcmltYXJ5IEludGVybWVkaWF0ZSBDbGllbnQgQ0ECAwnZMjANBgkqhkiG
-9w0BAQEFAASCAQCCpzDassZeutruDZemBRHl8YaMqfBkBmIWQRiho9p7Q5FpPm8ZeROXnl/uCVAT
-1DdI1CIsVzRkz9EpI+4lLTM8MGu/RVUQQ1TCgU2vhChS1bJrhD4eq7h6XWTXgxGFDkWfvyHnSm3z
-8ornVB9c37gU5w8KzT5IiOCRgIWOPZvhnB912qi+nFTYUiJQ1pjR1fjRPfavawN9fRXteMw6cHRL
-ueLbH8ei6tpeJy2WnrDJaFtt1PE6RGvkNrXGwhoFXc/p9ghyvhG1Un7awbdBNBRh8D9Nebr83TQa
-/DIUkb862CePe4QAI5lPCj4ZcTdjVWCdcvZLlZ1LBBO4Gre76S6lAAAAAAAA
+9w0BAQEFAASCAQBLdBJwXAtqNV767YBToFLWG++izKyvqtIV6XmfiPTc2RlgUavj94sT29KNRu+F
+SP6PGb9zRWB+oO4j0tFZJq1hvB0IZvBAuur9ZPaY/2Nhr2a1Bbf95EA/QYVnbD+aXfBsjmyrKMrS
+ykXlibRLg+tRBnOryjUUqnB/MF4IpaMEO3qylA7Z6LrNqugKY9bYLWRcvUb6FtkNmZ+5/lPkaiR/
+sbBLNv+R5CJzDB3WvDNclTJhVP3XMpQotduOdZnlZA2Z+Psa+XNvA7SIYQdOp3dnF2MAFWDK6dnI
+/q4q6GFpJCyzXdAvlhEdYrCKodcxdaoHdwTUiHpJ8gioxYYfrtf4AAAAAAAA
 
 
---=-pgPS5qqcYZuaRMMuo6hD--
+--=-9maVKla5UjsNwj0SAJ1I--
 
 
