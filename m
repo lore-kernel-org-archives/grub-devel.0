@@ -1,39 +1,41 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1YProH-0006Ge-CB
-	for mharc-grub-devel@gnu.org; Mon, 23 Feb 2015 07:08:25 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:60622)
+	id 1YQBSy-000491-Qt
+	for mharc-grub-devel@gnu.org; Tue, 24 Feb 2015 04:07:44 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:46416)
 	by lists.gnu.org with esmtp (Exim 4.71) (envelope-from
-	<BATV+ad540171b771cc18d3d7+4201+infradead.org+dwmw2@casper.srs.infradead.org>)
-	id 1YProD-0006Bs-Dq
-	for grub-devel@gnu.org; Mon, 23 Feb 2015 07:08:22 -0500
+	<BATV+6ed9e87dc4df3e3392ee+4202+infradead.org+dwmw2@casper.srs.infradead.org>)
+	id 1YQBSv-00045B-Cy
+	for grub-devel@gnu.org; Tue, 24 Feb 2015 04:07:42 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
 	(envelope-from
-	<BATV+ad540171b771cc18d3d7+4201+infradead.org+dwmw2@casper.srs.infradead.org>)
-	id 1YProC-0003D1-Bh
-	for grub-devel@gnu.org; Mon, 23 Feb 2015 07:08:21 -0500
-Received: from casper.infradead.org ([2001:770:15f::2]:50052)
+	<BATV+6ed9e87dc4df3e3392ee+4202+infradead.org+dwmw2@casper.srs.infradead.org>)
+	id 1YQBSt-0007DJ-7d
+	for grub-devel@gnu.org; Tue, 24 Feb 2015 04:07:41 -0500
+Received: from casper.infradead.org ([2001:770:15f::2]:54903)
 	by eggs.gnu.org with esmtp (Exim 4.71) (envelope-from
-	<BATV+ad540171b771cc18d3d7+4201+infradead.org+dwmw2@casper.srs.infradead.org>)
-	id 1YProC-00039j-1V
-	for grub-devel@gnu.org; Mon, 23 Feb 2015 07:08:20 -0500
+	<BATV+6ed9e87dc4df3e3392ee+4202+infradead.org+dwmw2@casper.srs.infradead.org>)
+	id 1YQBSs-00072N-Mc
+	for grub-devel@gnu.org; Tue, 24 Feb 2015 04:07:39 -0500
 Received: from i7.infradead.org ([2001:8b0:10b:1:225:64ff:fee8:e9df])
 	by casper.infradead.org with esmtpsa (Exim 4.80.1 #2 (Red Hat Linux))
-	id 1YPrnn-0002Q6-51; Mon, 23 Feb 2015 12:07:55 +0000
-Message-ID: <1424693273.5437.193.camel@infradead.org>
+	id 1YQBSU-0005TX-3u; Tue, 24 Feb 2015 09:07:14 +0000
+Message-ID: <1424768832.5437.230.camel@infradead.org>
 Subject: Re: [LLVMdev] clang .code16 with -Os producing larger code that it
 	needs to
 From: David Woodhouse <dwmw2@infradead.org>
-To: Rafael =?ISO-8859-1?Q?Esp=EDndola?= <rafael.espindola@gmail.com>
-Date: Mon, 23 Feb 2015 12:07:53 +0000
-In-Reply-To: <CAG3jRe+oOLfww-2nvXwZqhC7ykc0i1AuHCrVfp2k0Ax3cKw0=A@mail.gmail.com>
+To: Craig Topper <craig.topper@gmail.com>
+Date: Tue, 24 Feb 2015 09:07:12 +0000
+In-Reply-To: <CAF7ks-PkzPOgG0oaSQFqmaYawfOSX3goCt9c8-sc9OpznYgOcQ@mail.gmail.com>
 References: <54E74B9D.8090605@gmail.com>
 	<1424446685.5437.52.camel@infradead.org> <54E756EE.1030401@gmail.com>
 	<1424448308.5437.57.camel@infradead.org>
 	<1424449104.5437.64.camel@infradead.org>
 	<CAG3jRe+oOLfww-2nvXwZqhC7ykc0i1AuHCrVfp2k0Ax3cKw0=A@mail.gmail.com>
+	<1424693273.5437.193.camel@infradead.org>
+	<CAF7ks-PkzPOgG0oaSQFqmaYawfOSX3goCt9c8-sc9OpznYgOcQ@mail.gmail.com>
 Content-Type: multipart/signed; micalg="sha-1";
 	protocol="application/x-pkcs7-signature"; 
-	boundary="=-wtiKKCi5I9dntBdHCvR/"
+	boundary="=-b89VEv+qJNZcb4jyGDR0"
 X-Mailer: Evolution 3.12.10 (3.12.10-1.fc21) 
 Mime-Version: 1.0
 X-SRS-Rewrite: SMTP reverse-path rewritten from <dwmw2@infradead.org> by
@@ -41,9 +43,9 @@ X-SRS-Rewrite: SMTP reverse-path rewritten from <dwmw2@infradead.org> by
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
 X-Received-From: 2001:770:15f::2
-Cc: Vladimir =?UTF-8?Q?=27=CF=86-coder/phcoder=27?= Serbinenko
-	<phcoder@gmail.com>, LLVM Developers Mailing List <llvmdev@cs.uiuc.edu>,
-	The development of GRUB 2 <grub-devel@gnu.org>
+Cc: The development of GRUB 2 <grub-devel@gnu.org>,
+	LLVM Developers Mailing List <llvmdev@cs.uiuc.edu>,
+	Rafael =?ISO-8859-1?Q?Esp=EDndola?= <rafael.espindola@gmail.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -56,54 +58,53 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 23 Feb 2015 12:08:22 -0000
+X-List-Received-Date: Tue, 24 Feb 2015 09:07:42 -0000
 
 
---=-wtiKKCi5I9dntBdHCvR/
+--=-b89VEv+qJNZcb4jyGDR0
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Fri, 2015-02-20 at 13:47 -0500, Rafael Esp=C3=ADndola wrote:
-> > Your task, should you choose to accept it, is to make it cope with othe=
-r
-> > forms of relaxation where necessary.
+On Tue, 2015-02-24 at 00:42 -0800, Craig Topper wrote:
+> Does gas really relax from 16-bit addresses to 32-bit address as
+> necessary? I played around briefly and it looks like gas will only
+> emit 16-bit addresses in 16-bit mode unless addr32 is prefixed. Even
+> for an external symbol it only emitted a 16-bit relocation type until
+> I added addr32.
+
+I believe you are correct. My use of 32-bit relocations in LLVM was
+mostly because we didn't yet support addr32. Having code which is
+correct but slightly larger than needed was better than having some
+things which you just *couldn't* build, in the short term.
+
+> I wonder if we shouldn't fix the x86 encoder to use 16-bit addresses
+> in 16-bit mode.
+
+Yes, we should. Having implemented the addr32 prefix first.
+
+>  (Actually I think we're emitting 0x67 prefix because the displacement
+> size check in Is16BitMemOperand doesn't like cases where displacement
+> isExpr instead of isImm). And maybe override the mode in SubTargetInfo
+> around the EmitInstruction call for any that specifies "addr32" in
+> 16-bit mode or "addr16" in 32-bit mode?
 >=20
-> And if not, please open a bug :-)
+>=20
+> That doesn't help with jumps though since they do need their opcode
+> switched to JMP_2 instead of JMP_4. Again I can't prove that gas will
+> further relax 2-byte to 4-byte without addr32. I think we either need
+> to again change SubTargetInfo and pass it into relaxInstruction OR we
+> could create new 16-bit mode only 1-byte jumps that we can parse based
+> on mode and relax to the 2 byte form.
 
-http://llvm.org/bugs/show_bug.cgi?id=3D22662
-
-FWIW I could reproduce the 'movl foo, %ebx' one but a relative jump
-*was* using 16 bits (although gas uses 8):
-
- $ cat foo.S
-.code16
-	jae foo
-	movl (foo), %ebx
-foo:
- $ gcc -c -oa.out foo.S   ; llvm-objdump -d -triple=3Di686-pc-linux-code16 =
-=20
-
-a.out:	file format ELF64-x86-64
-
-Disassembly of section .text:
-.text:
-       0:	73 05                                        	jae	5
-       2:	66 8b 1e 00 00                               	movl	0, %ebx
- $ llvm-mc -filetype=3Dobj foo.S | llvm-objdump -d -triple=3Di686-pc-linux-=
-code16 -=20
-
-<stdin>:	file format ELF64-x86-64
-
-Disassembly of section .text:
-.text:
-       0:	0f 83 08 00                                  	jae	8
-       4:	67 66 8b 1d 00 00 00 00                      	movl	0, %ebx
-
+I don't think we need a new opcode for a 16-bit mode 1-byte jump, do we?
+The mode is already stored in the MCInst because I needed to do that to
+fix PR18303.
 
 --=20
-dwmw2
+David Woodhouse                            Open Source Technology Centre
+David.Woodhouse@intel.com                              Intel Corporation
 
---=-wtiKKCi5I9dntBdHCvR/
+--=-b89VEv+qJNZcb4jyGDR0
 Content-Type: application/x-pkcs7-signature; name="smime.p7s"
 Content-Disposition: attachment; filename="smime.p7s"
 Content-Transfer-Encoding: base64
@@ -197,20 +198,20 @@ Cmr47UQpqQ7BjK0xggNvMIIDawIBATCBlDCBjDELMAkGA1UEBhMCSUwxFjAUBgNVBAoTDVN0YXJ0
 Q29tIEx0ZC4xKzApBgNVBAsTIlNlY3VyZSBEaWdpdGFsIENlcnRpZmljYXRlIFNpZ25pbmcxODA2
 BgNVBAMTL1N0YXJ0Q29tIENsYXNzIDEgUHJpbWFyeSBJbnRlcm1lZGlhdGUgQ2xpZW50IENBAgMJ
 2TIwCQYFKw4DAhoFAKCCAa8wGAYJKoZIhvcNAQkDMQsGCSqGSIb3DQEHATAcBgkqhkiG9w0BCQUx
-DxcNMTUwMjIzMTIwNzUzWjAjBgkqhkiG9w0BCQQxFgQUFWirLMHJWwE3htY5mo+Phu9x9e8wgaUG
+DxcNMTUwMjI0MDkwNzEyWjAjBgkqhkiG9w0BCQQxFgQUC6wZT4DZ0ELIbMSd6ZXbBvksCj8wgaUG
 CSsGAQQBgjcQBDGBlzCBlDCBjDELMAkGA1UEBhMCSUwxFjAUBgNVBAoTDVN0YXJ0Q29tIEx0ZC4x
 KzApBgNVBAsTIlNlY3VyZSBEaWdpdGFsIENlcnRpZmljYXRlIFNpZ25pbmcxODA2BgNVBAMTL1N0
 YXJ0Q29tIENsYXNzIDEgUHJpbWFyeSBJbnRlcm1lZGlhdGUgQ2xpZW50IENBAgMJ2TIwgacGCyqG
 SIb3DQEJEAILMYGXoIGUMIGMMQswCQYDVQQGEwJJTDEWMBQGA1UEChMNU3RhcnRDb20gTHRkLjEr
 MCkGA1UECxMiU2VjdXJlIERpZ2l0YWwgQ2VydGlmaWNhdGUgU2lnbmluZzE4MDYGA1UEAxMvU3Rh
 cnRDb20gQ2xhc3MgMSBQcmltYXJ5IEludGVybWVkaWF0ZSBDbGllbnQgQ0ECAwnZMjANBgkqhkiG
-9w0BAQEFAASCAQAkBy0+BceABs/YWHuMm4Pn2avEe4QlNYB6BZQCVQvBSiWXTNHIIKDZVcyPpIAv
-wD8JigkYQ+kgeG++ooEZESiEfdXx7amapgKAacO1ndDaxGg1xe8fSCwC8RpETKyXgYm93TdrYKNL
-7yK+JAndO7Rmm7Ei6nhg6rtyHZcjCNtEG4bNjbuHgJA6BAOEv1P4n/Yn+yXP/uK86SNwsBDZ66J6
-oIwpddyJfENu6caRrUujqMk4yu7beBOqM0wBBoqLfDwaFF8PHjfnUmgNwuqQEH7+nxw7pQ48Or4U
-j2hfkFrPrKh2FXS+/gq3LNkbEBBGeH+yRDeU5ZZGdlxeOhgNOVAdAAAAAAAA
+9w0BAQEFAASCAQAIQjhUjvQ1Kl4nBNru6mmqP+1w4BH4cR4tf/YzvQQhkfgJ514Na0R14XnZ5ouo
+jdM29zKpzSd/HEf+0Rn4Q/rGO4M1u8S96VtI89lqBGvkZZkDlXdM/jYCblLszOTuoLTnFpM3ZVia
+FBAY94kJJ3WHRGHe4asaS0RubSNsDWFE02sJG4klpE/rYzVXyqUgVAgtkNAhSJu1FlPzk0QfVHAA
+L+MDIVjkMU7M4l+EPdxOMwuVbLG+eHqybeOSx5mbtgtoHyRp2/F3j2lUK9wTKuoPeJE7ocvKMRlC
+lup2WbDHG9XfIzakOi21mFxHYX2zyvtVa8jlWjwXl45Isg6BDbk1AAAAAAAA
 
 
---=-wtiKKCi5I9dntBdHCvR/--
+--=-b89VEv+qJNZcb4jyGDR0--
 
 
