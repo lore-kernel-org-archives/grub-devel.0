@@ -1,45 +1,53 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1YRlrq-0003DW-1N
-	for mharc-grub-devel@gnu.org; Sat, 28 Feb 2015 13:11:58 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:58277)
+	id 1YRn9E-0000ca-NR
+	for mharc-grub-devel@gnu.org; Sat, 28 Feb 2015 14:34:00 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:38492)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1YRlrn-00039O-3D
-	for grub-devel@gnu.org; Sat, 28 Feb 2015 13:11:56 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1YRn9B-0000bT-Jl
+	for grub-devel@gnu.org; Sat, 28 Feb 2015 14:33:58 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1YRlrl-0007np-K1
-	for grub-devel@gnu.org; Sat, 28 Feb 2015 13:11:54 -0500
-Received: from mail-we0-x231.google.com ([2a00:1450:400c:c03::231]:43011)
+	(envelope-from <arvidjaar@gmail.com>) id 1YRn98-0007kP-4o
+	for grub-devel@gnu.org; Sat, 28 Feb 2015 14:33:57 -0500
+Received: from mail-lb0-x22c.google.com ([2a00:1450:4010:c04::22c]:33075)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1YRlrl-0007nB-9b
-	for grub-devel@gnu.org; Sat, 28 Feb 2015 13:11:53 -0500
-Received: by wesu56 with SMTP id u56so25983269wes.10
-	for <grub-devel@gnu.org>; Sat, 28 Feb 2015 10:11:51 -0800 (PST)
+	(envelope-from <arvidjaar@gmail.com>) id 1YRn97-0007kL-Sk
+	for grub-devel@gnu.org; Sat, 28 Feb 2015 14:33:54 -0500
+Received: by lbdu14 with SMTP id u14so2110712lbd.0
+	for <grub-devel@gnu.org>; Sat, 28 Feb 2015 11:33:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type; bh=aqVW18FrDXamHmNV4oKez8Ndw7A9U51bDlKme+7OhKY=;
-	b=E1Ps+MrhoaTY12edbOmrgDD9Vym8spwdRhwLRidFKi+RXccWY/+5Zr7ionUp3satm7
-	F4FIiI8E4JJLcypNrnxWcc1p+fNF1D9ZuOxRD6hjRhLQlYTyFg2fDXzjv4T70aLyoOpV
-	aW52EnPNLXrUxFBTNYsJgtz5QmYcLVLnjFlEUAQrX0sgwq50E6AOM+t6X3bFK5jewlEH
-	Kr1933DLik4xm7jSbvJUcgm9ZKF/RI1Cv2rgsDuf68lj0KS4QNcV7uVS2pqWVIzpfY/M
-	TIhqz5UpCKAHwam/PkVTqpPoLOcHCZmJ3ZFXCaxIZgEK97m2PT+EMV6aU+zwbzTiMyS+
-	XQZg==
-MIME-Version: 1.0
-X-Received: by 10.194.108.162 with SMTP id hl2mr39759758wjb.81.1425147111838; 
-	Sat, 28 Feb 2015 10:11:51 -0800 (PST)
-Received: by 10.27.175.86 with HTTP; Sat, 28 Feb 2015 10:11:51 -0800 (PST)
-Received: by 10.27.175.86 with HTTP; Sat, 28 Feb 2015 10:11:51 -0800 (PST)
-In-Reply-To: <20150228204536.2e6b197f@opensuse.site>
-References: <20150228204536.2e6b197f@opensuse.site>
-Date: Sat, 28 Feb 2015 19:11:51 +0100
-Message-ID: <CAEaD8JOUnOoohQ=AroSTbkdA_nVdHjW+nODPb9kLTB7yOdTtOw@mail.gmail.com>
+	h=date:from:to:cc:subject:message-id:in-reply-to:references
+	:mime-version:content-type:content-transfer-encoding;
+	bh=OTUNCtRcLmh/zszuO1idX/A6885zEMycvGOzGjvqbVE=;
+	b=oMCoDVgs+doh8CdYwhgETIir9HjDp9XMAGAzPmMV0AvHXtRJPv96T2YPhk2voGn4d/
+	QlTbMj0A4A08cPPJ3Q8HBA6Zs6xQOSN5VHt73eVDGuuMxrU4KFCLCu3CCezFagGApohH
+	+6UodkP1RvxDWZtCKCogtqfrf+PesHxIwhG4L3hV8yw6IcRN9WNZpsrAEBEwYeil7T7z
+	gTQjMHY+gpIxKev6m1HPwxItUpnhPT4C303ylYk8Ovqr5kuffv7aRX7NwuumweYf2qfL
+	scgVyZiHZsYJjE1rY5bl7GLlSNySzYaIujzi5hbdxypk4shw4tbxYraTfB3gYUbM/CnU
+	r1lQ==
+X-Received: by 10.152.45.37 with SMTP id j5mr18234549lam.31.1425152033151;
+	Sat, 28 Feb 2015 11:33:53 -0800 (PST)
+Received: from opensuse.site (ppp91-76-14-38.pppoe.mtu-net.ru. [91.76.14.38])
+	by mx.google.com with ESMTPSA id
+	bj2sm1596198lbc.43.2015.02.28.11.33.51
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Sat, 28 Feb 2015 11:33:52 -0800 (PST)
+Date: Sat, 28 Feb 2015 22:33:51 +0300
+From: Andrei Borzenkov <arvidjaar@gmail.com>
+To: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
 Subject: Re: normal does not load if there was an error processing embedded
 	config
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary=089e0102f2125a9c32051029eb0c
+Message-ID: <20150228223351.09c01ade@opensuse.site>
+In-Reply-To: <CAEaD8JOUnOoohQ=AroSTbkdA_nVdHjW+nODPb9kLTB7yOdTtOw@mail.gmail.com>
+References: <20150228204536.2e6b197f@opensuse.site>
+	<CAEaD8JOUnOoohQ=AroSTbkdA_nVdHjW+nODPb9kLTB7yOdTtOw@mail.gmail.com>
+X-Mailer: Claws Mail 3.11.0 (GTK+ 2.24.25; x86_64-suse-linux-gnu)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:400c:c03::231
+X-Received-From: 2a00:1450:4010:c04::22c
+Cc: The development of GRUB 2 <grub-devel@gnu.org>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -52,134 +60,68 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 28 Feb 2015 18:11:56 -0000
+X-List-Received-Date: Sat, 28 Feb 2015 19:33:58 -0000
 
---089e0102f2125a9c32051029eb0c
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+=D0=92 Sat, 28 Feb 2015 19:11:51 +0100
+"Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com> =D0=BF=D0=B8=D1=88=D0=
+=B5=D1=82:
 
-Could you use grub-print-error rather than just resetting error? And we
-should do it after every command in embedded config
-Le 2015-02-28 6:45 PM, "Andrei Borzenkov" <arvidjaar@gmail.com> a =C3=A9cri=
-t :
+> Could you use grub-print-error rather than just resetting error? And we
+> should do it after every command in embedded config
 
-> Resetting grub_errno to GRUB_ERR_NONE before loading normal does allow
-> it to proceed.
->
-> At this point I'm not sure what is the correct behavior. Either
-> explicitly check for error and simply do not even try to automatically
-> jump into normal (it is still possible to load it manually) or reset
-> grub_errno and ignore.
->
-> The problem was exposed by someone trying to build minimal possible
-> image using grub-mkrescue and so omitting most partition modules. This
-> resulted in insmod for partition modules failure in embedded config.
->
-> I still tend to think the following patch matches current behavior - we
-> do not abort processing embedded config on error either. Alternative
-> would be to check and abort processing as soon as error is encountered.
->
->
->
-> From: Andrei Borzenkov <arvidjaar@gmail.com>
-> Subject: [PATCH] kernel: reset grub_errno before loading normal
->
-> If last command in embedded config set grub_errno, loading of
-> normal fails. As we do not really check for any errors during
-> processing of embedded config and cannot handle error that happened
-> in the middle of it, just ignore error and hope for best.
->
-> ---
->  grub-core/kern/main.c | 2 ++
->  1 file changed, 2 insertions(+)
->
-> diff --git a/grub-core/kern/main.c b/grub-core/kern/main.c
-> index 9cad0c4..2e46e2c 100644
-> --- a/grub-core/kern/main.c
-> +++ b/grub-core/kern/main.c
-> @@ -304,6 +304,8 @@ grub_main (void)
->
->    if (load_config)
->      grub_parser_execute (load_config);
-> +  /* Reset error, otherwise loading of normal fails */
-> +  grub_errno =3D GRUB_ERR_NONE;
->
->    grub_boot_time ("After execution of embedded config. Attempt to go to
-> normal mode");
->
-> --
-> tg: (018f79d..) u/reset-error-before-normal (depends on: master)
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->
 
---089e0102f2125a9c32051029eb0c
-Content-Type: text/html; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Like below? Note that if loading of normal.mod succeeds these errors are
+lost anyway. There was at least one report where skipping loading in
+this case would actually make diagnostic easier (signed EFI image with
+missing filesystem driver for /boot). But I'm not sure if anyone
+depends on current behavior. grub-mkrescue definitely does :)
 
-<p dir=3D"ltr">Could you use grub-print-error rather than just resetting er=
-ror? And we should do it after every command in embedded config</p>
-<div class=3D"gmail_quote">Le 2015-02-28 6:45 PM, &quot;Andrei Borzenkov&qu=
-ot; &lt;<a href=3D"mailto:arvidjaar@gmail.com">arvidjaar@gmail.com</a>&gt; =
-a =C3=A9crit :<br type=3D"attribution"><blockquote class=3D"gmail_quote" st=
-yle=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">Reset=
-ting grub_errno to GRUB_ERR_NONE before loading normal does allow<br>
-it to proceed.<br>
-<br>
-At this point I&#39;m not sure what is the correct behavior. Either<br>
-explicitly check for error and simply do not even try to automatically<br>
-jump into normal (it is still possible to load it manually) or reset<br>
-grub_errno and ignore.<br>
-<br>
-The problem was exposed by someone trying to build minimal possible<br>
-image using grub-mkrescue and so omitting most partition modules. This<br>
-resulted in insmod for partition modules failure in embedded config.<br>
-<br>
-I still tend to think the following patch matches current behavior - we<br>
-do not abort processing embedded config on error either. Alternative<br>
-would be to check and abort processing as soon as error is encountered.<br>
-<br>
-<br>
-<br>
-From: Andrei Borzenkov &lt;<a href=3D"mailto:arvidjaar@gmail.com">arvidjaar=
-@gmail.com</a>&gt;<br>
-Subject: [PATCH] kernel: reset grub_errno before loading normal<br>
-<br>
-If last command in embedded config set grub_errno, loading of<br>
-normal fails. As we do not really check for any errors during<br>
-processing of embedded config and cannot handle error that happened<br>
-in the middle of it, just ignore error and hope for best.<br>
-<br>
----<br>
-=C2=A0grub-core/kern/main.c | 2 ++<br>
-=C2=A01 file changed, 2 insertions(+)<br>
-<br>
-diff --git a/grub-core/kern/main.c b/grub-core/kern/main.c<br>
-index 9cad0c4..2e46e2c 100644<br>
---- a/grub-core/kern/main.c<br>
-+++ b/grub-core/kern/main.c<br>
-@@ -304,6 +304,8 @@ grub_main (void)<br>
-<br>
-=C2=A0 =C2=A0if (load_config)<br>
-=C2=A0 =C2=A0 =C2=A0grub_parser_execute (load_config);<br>
-+=C2=A0 /* Reset error, otherwise loading of normal fails */<br>
-+=C2=A0 grub_errno =3D GRUB_ERR_NONE;<br>
-<br>
-=C2=A0 =C2=A0grub_boot_time (&quot;After execution of embedded config. Atte=
-mpt to go to normal mode&quot;);<br>
-<br>
---<br>
-tg: (018f79d..) u/reset-error-before-normal (depends on: master)<br>
-<br>
-_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br>
-<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" target=3D"_bl=
-ank">https://lists.gnu.org/mailman/listinfo/grub-devel</a><br>
-</blockquote></div>
+From: Andrei Borzenkov <arvidjaar@gmail.com>
+Subject: [PATCH] kernel: reset grub_errno before loading normal
 
---089e0102f2125a9c32051029eb0c--
+If last command in embedded config set grub_errno, loading of
+normal fails. As we do not really check for any errors during
+processing of embedded config and cannot handle error that happened
+in the middle of it, just ignore error and hope for the best.
+
+Add also printing of errors during embedded config processing to
+facilitate diagnostic as suggested by Vladimir.
+
+---
+ grub-core/kern/main.c   | 2 ++
+ grub-core/kern/parser.c | 2 ++
+ 2 files changed, 4 insertions(+)
+
+diff --git a/grub-core/kern/main.c b/grub-core/kern/main.c
+index 9cad0c4..22483b6 100644
+--- a/grub-core/kern/main.c
++++ b/grub-core/kern/main.c
+@@ -304,6 +304,8 @@ grub_main (void)
+=20
+   if (load_config)
+     grub_parser_execute (load_config);
++  /* Reset error, otherwise loading of normal.mod fails */
++  grub_errno =3D GRUB_ERR_NONE;
+=20
+   grub_boot_time ("After execution of embedded config. Attempt to go to no=
+rmal mode");
+=20
+diff --git a/grub-core/kern/parser.c b/grub-core/kern/parser.c
+index b9bd123..13acb6c 100644
+--- a/grub-core/kern/parser.c
++++ b/grub-core/kern/parser.c
+@@ -265,9 +265,11 @@ grub_parser_execute (char *source)
+     {
+       char *line;
+=20
++      grub_errno =3D GRUB_ERR_NONE;
+       grub_parser_execute_getline (&line, 0, &source);
+       grub_rescue_parse_line (line, grub_parser_execute_getline, &source);
+       grub_free (line);
++      grub_print_error ();
+     }
+=20
+   return grub_errno;
+--=20
+tg: (018f79d..) u/reset-error-before-normal (depends on: master)
 
