@@ -1,30 +1,32 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1YShoU-0007DC-95
-	for mharc-grub-devel@gnu.org; Tue, 03 Mar 2015 03:04:22 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:52376)
+	id 1YSiVs-00023Q-CS
+	for mharc-grub-devel@gnu.org; Tue, 03 Mar 2015 03:49:12 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:33289)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <JBeulich@suse.com>) id 1YShoO-0007Cl-Ve
-	for grub-devel@gnu.org; Tue, 03 Mar 2015 03:04:21 -0500
+	(envelope-from <JBeulich@suse.com>) id 1YSiVq-000215-Ho
+	for grub-devel@gnu.org; Tue, 03 Mar 2015 03:49:11 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <JBeulich@suse.com>) id 1YShoK-0002fD-SL
-	for grub-devel@gnu.org; Tue, 03 Mar 2015 03:04:16 -0500
-Received: from mail.emea.novell.com ([130.57.118.101]:55947)
+	(envelope-from <JBeulich@suse.com>) id 1YSiVn-0008MY-CY
+	for grub-devel@gnu.org; Tue, 03 Mar 2015 03:49:10 -0500
+Received: from mail.emea.novell.com ([130.57.118.101]:51128)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <JBeulich@suse.com>) id 1YShoK-0002f1-JW
-	for grub-devel@gnu.org; Tue, 03 Mar 2015 03:04:12 -0500
+	(envelope-from <JBeulich@suse.com>) id 1YSiVn-0008M1-3s
+	for grub-devel@gnu.org; Tue, 03 Mar 2015 03:49:07 -0500
 Received: from EMEA1-MTA by mail.emea.novell.com
-	with Novell_GroupWise; Tue, 03 Mar 2015 08:04:11 +0000
-Message-Id: <54F5790902000078000657AD@mail.emea.novell.com>
+	with Novell_GroupWise; Tue, 03 Mar 2015 08:49:05 +0000
+Message-Id: <54F58390020000780006580E@mail.emea.novell.com>
 X-Mailer: Novell GroupWise Internet Agent 14.0.1 
-Date: Tue, 03 Mar 2015 08:04:09 +0000
+Date: Tue, 03 Mar 2015 08:49:04 +0000
 From: "Jan Beulich" <JBeulich@suse.com>
 To: "Roy Franz" <roy.franz@linaro.org>
-Subject: Re: [PATCH 17/18] x86/efi: create new early memory allocator
+Subject: Re: [PATCH 05/18] efi: split efi_enabled to efi_platform and
+	efi_loader
 References: <1422640462-28103-1-git-send-email-daniel.kiper@oracle.com>
-	<1422640462-28103-18-git-send-email-daniel.kiper@oracle.com>
-	<54F4AAB502000078000654ED@mail.emea.novell.com>
-	<CAFECyb-vfyBA8v56+mf78osWEjNBcGM+DLEi3EwQx-3qdNAaCw@mail.gmail.com>
-In-Reply-To: <CAFECyb-vfyBA8v56+mf78osWEjNBcGM+DLEi3EwQx-3qdNAaCw@mail.gmail.com>
+	<1422640462-28103-6-git-send-email-daniel.kiper@oracle.com>
+	<alpine.DEB.2.02.1503021719020.23507@kaball.uk.xensource.com>
+	<CAFECyb-MS0nhs8mjKhM4Uyy99JpvG5bLGgk3FANEryBijZ+dyw@mail.gmail.com>
+	<CAFECyb8sh6AV_9T4i9o+kHsdPZhPALUX9uUNPqnparqcN0X9-A@mail.gmail.com>
+In-Reply-To: <CAFECyb8sh6AV_9T4i9o+kHsdPZhPALUX9uUNPqnparqcN0X9-A@mail.gmail.com>
 Mime-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: quoted-printable
@@ -52,42 +54,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 03 Mar 2015 08:04:21 -0000
+X-List-Received-Date: Tue, 03 Mar 2015 08:49:11 -0000
 
->>> On 02.03.15 at 21:25, <roy.franz@linaro.org> wrote:
-> On Mon, Mar 2, 2015 at 9:23 AM, Jan Beulich <JBeulich@suse.com> wrote:
->>>>> On 30.01.15 at 18:54, <daniel.kiper@oracle.com> wrote:
->>> @@ -192,12 +218,7 @@ static void __init
->>> efi_arch_process_memory_map(EFI_SYSTEM_TABLE *SystemTable,
->>>
->>>  static void *__init efi_arch_allocate_mmap_buffer(UINTN *map_size)
->>>  {
->>> -    place_string(&mbi.mem_upper, NULL);
->>> -    mbi.mem_upper -=3D *map_size;
->>> -    mbi.mem_upper &=3D -__alignof__(EFI_MEMORY_DESCRIPTOR);
->>> -    if ( mbi.mem_upper < xen_phys_start )
->>> -        return NULL;
->>> -    return (void *)(long)mbi.mem_upper;
->>> +    return __malloc(*map_size);
->>>  }
->>
->> Which then even suggests that _if_ we go this route, this could be
->> shared with ARM (and hence become common code again).
->=20
-> We could do the same thing on ARM.  For ARM, 2 allocations are done: 1
-> for the FDT, and
-> this one for the EFI memory map.  Both of these are currently
-> allocated with EFI allocation
-> functions, so don't have fixed size limits.  If we go with the fixed
-> size pool, I don't think that 64k
-> will be enough for the ARM case, as FDTs can be 20-50k in size.
+>>> On 03.03.15 at 00:40, <roy.franz@linaro.org> wrote:
+> Reviewing the #ifndef CONFIG_ARM in EFI code, and the efi_enabled
+> usage elsewhere,
+> the remaining EFI tasks on ARM look like:
+> * Support for SetVirtualAddressMap
+> * Runtime service support - looks like just time function used by x86
+> in get_cmos_time()
 
-The 64k size here is to be debated anyway I think. We currently have
-about 1Mb in the x86 variant, and I'd much rather see the pool be
-this size initially, properly taking care of releasing to the allocator =
-any
-unused portions of it.
+* Provide runtime service access for Dom0
 
 Jan
+
+> Not strictly EFI, but related:
+> * Lookup of ACPI tables
+> * Lookup of SMBIOS tables
+>=20
+> Roy
+
+
 
 
