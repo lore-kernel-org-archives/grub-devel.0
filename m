@@ -1,46 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1YTaQv-0006q2-7m
-	for mharc-grub-devel@gnu.org; Thu, 05 Mar 2015 13:23:41 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:57512)
+	id 1YTaoK-0003CE-Fe
+	for mharc-grub-devel@gnu.org; Thu, 05 Mar 2015 13:47:52 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:33820)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1YTaQs-0006mq-Ra
-	for grub-devel@gnu.org; Thu, 05 Mar 2015 13:23:40 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1YTaoI-00039j-BK
+	for grub-devel@gnu.org; Thu, 05 Mar 2015 13:47:51 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1YTaQr-00080R-SC
-	for grub-devel@gnu.org; Thu, 05 Mar 2015 13:23:38 -0500
-Received: from mail-we0-x229.google.com ([2a00:1450:400c:c03::229]:37141)
+	(envelope-from <arvidjaar@gmail.com>) id 1YTaoE-0007x7-B0
+	for grub-devel@gnu.org; Thu, 05 Mar 2015 13:47:50 -0500
+Received: from mail-la0-x233.google.com ([2a00:1450:4010:c03::233]:46040)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1YTaQr-00080D-LP
-	for grub-devel@gnu.org; Thu, 05 Mar 2015 13:23:37 -0500
-Received: by wesx3 with SMTP id x3so8093842wes.4
-	for <grub-devel@gnu.org>; Thu, 05 Mar 2015 10:23:36 -0800 (PST)
+	(envelope-from <arvidjaar@gmail.com>) id 1YTaoE-0007ww-2t
+	for grub-devel@gnu.org; Thu, 05 Mar 2015 13:47:46 -0500
+Received: by labge10 with SMTP id ge10so53326303lab.12
+	for <grub-devel@gnu.org>; Thu, 05 Mar 2015 10:47:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type; bh=B2dEO4BHilq+XTnU71akSqIa/236KiVWBJVyeroAC9c=;
-	b=tUurQQdBkYumize/1z13f4W+4i7nnoCXQHTjTSdMCa0IgdO1FXxM4Mw+95Ag6YmMkO
-	wbj9L6J3UX3WbQftQcgM7GBUUGYGAz+igZYbRRCAOWnOLOt613oVxRQUIcqIyWCd74y/
-	pHU9UTF/HRObXopaivdTpERHCZK0jx0xxNrCyWGni6pQUcpL31/NNgBVlmYxtA3I7W1Z
-	X0qWLVuDvyJzC9pD0cwEu6+1O6z94w7BOqno7qLCER6+i8qsyCkITk7Ns57x64fofVUF
-	zS6OE7CaNU+hEMTw/cwQozOWeTi0khvxesWsjB07Afm7VqW2dmWY4eFZQZ0HwkzwMwp5
-	FHsA==
-MIME-Version: 1.0
-X-Received: by 10.180.108.199 with SMTP id hm7mr67661716wib.5.1425579816377;
-	Thu, 05 Mar 2015 10:23:36 -0800 (PST)
-Received: by 10.27.175.86 with HTTP; Thu, 5 Mar 2015 10:23:35 -0800 (PST)
-Received: by 10.27.175.86 with HTTP; Thu, 5 Mar 2015 10:23:35 -0800 (PST)
-In-Reply-To: <20150305202245.6d521876@opensuse.site>
+	h=date:from:to:cc:subject:message-id:in-reply-to:references
+	:mime-version:content-type:content-transfer-encoding;
+	bh=8DvQ7VIwfjsZ0rfKPtKUsirEIvAdgQUle2Fy3B0Zo0o=;
+	b=TVvJ+zEthXwpAspG0XlINFngWg6JLNxIVwjVREAEGrQ8ejRbYWkP7RinIduyoq2sUl
+	2QxslBdT2B4IeXQPzO2nRbKF4YKmnleeWov1mEmLU1/2CekkKqEHN+IgKU5qxXnrz6dh
+	dnTiF+Fw4fjeMlmgSXNtWsowOPzYgVm2Nz97naywv7TYl+/iZjipm1UvFUZ5/5tIIWkz
+	+YSQMjzKkKRKpA51wGGNA/cYDYjlh6kT5SOFrRnDbysBDYwgYwp6OkgJ3ihwW4kWmYfv
+	niw5rFUdK55cI3wm09flu+wWlnOcHyKM5dgoFZM+jBBp4zUn3xQKBdQ/b+wKhjckUNvg
+	maPQ==
+X-Received: by 10.152.206.70 with SMTP id lm6mr9600634lac.35.1425581265257;
+	Thu, 05 Mar 2015 10:47:45 -0800 (PST)
+Received: from opensuse.site (ppp91-76-14-38.pppoe.mtu-net.ru. [91.76.14.38])
+	by mx.google.com with ESMTPSA id
+	d6sm1405593lbp.16.2015.03.05.10.47.43
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Thu, 05 Mar 2015 10:47:44 -0800 (PST)
+Date: Thu, 5 Mar 2015 21:47:42 +0300
+From: Andrei Borzenkov <arvidjaar@gmail.com>
+To: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+Subject: Re: gnulib update policy
+Message-ID: <20150305214742.25a257e2@opensuse.site>
+In-Reply-To: <CAEaD8JOBb05fa8yB-S2Zrd0p3yw8GaK3JYFpj_xth8asMw8MeQ@mail.gmail.com>
 References: <20141207203457.04a30cc0@opensuse.site>
 	<20150123213859.52a50809@opensuse.site>
 	<20150305202245.6d521876@opensuse.site>
-Date: Thu, 5 Mar 2015 19:23:35 +0100
-Message-ID: <CAEaD8JOBb05fa8yB-S2Zrd0p3yw8GaK3JYFpj_xth8asMw8MeQ@mail.gmail.com>
-Subject: Re: gnulib update policy
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary=e89a8f3bae5d8de56105108eaa21
+	<CAEaD8JOBb05fa8yB-S2Zrd0p3yw8GaK3JYFpj_xth8asMw8MeQ@mail.gmail.com>
+X-Mailer: Claws Mail 3.11.0 (GTK+ 2.24.25; x86_64-suse-linux-gnu)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:400c:c03::229
+X-Received-From: 2a00:1450:4010:c03::233
+Cc: The development of GRUB 2 <grub-devel@gnu.org>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -53,69 +61,42 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 05 Mar 2015 18:23:40 -0000
+X-List-Received-Date: Thu, 05 Mar 2015 18:47:51 -0000
 
---e89a8f3bae5d8de56105108eaa21
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+=D0=92 Thu, 5 Mar 2015 19:23:35 +0100
+"Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com> =D0=BF=D0=B8=D1=88=D0=
+=B5=D1=82:
 
-Thank you. Do you know how big the gnulib update would be?
-=D0=92 Fri, 23 Jan 2015 21:38:59 +0300
-Andrei Borzenkov <arvidjaar@gmail.com> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
+> Thank you. Do you know how big the gnulib update would be?
 
-> =D0=92 Sun, 7 Dec 2014 20:34:57 +0300
+I was reluctant to do full update before 2.02. Even external-inline.m4
+contains far more changes than I would prefer in this case.
+
+Here is git diff --shortstat for files included in grub assuming they
+do not have additional dependencies.
+
+ 115 files changed, 1003 insertions(+), 521 deletions(-)
+
+
+> =D0=92 Fri, 23 Jan 2015 21:38:59 +0300
 > Andrei Borzenkov <arvidjaar@gmail.com> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
->
-> > I have two pending patches for gnulib; each one is included upstream.
-> > What is the policy in this case - update individual files, add patches
-> > to be applied at autogen step or update from upstream (latter I'd
-> > rather avoid at this stage)?
->
-> ping?
+>=20
+> > =D0=92 Sun, 7 Dec 2014 20:34:57 +0300
+> > Andrei Borzenkov <arvidjaar@gmail.com> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
+> >
+> > > I have two pending patches for gnulib; each one is included upstream.
+> > > What is the policy in this case - update individual files, add patches
+> > > to be applied at autogen step or update from upstream (latter I'd
+> > > rather avoid at this stage)?
+> >
+> > ping?
+>=20
+> I went ahead and committed both. They fix obvious bugs, they are self
+> contained and do not depend on anything else, they are upstream.
+>=20
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
 
-I went ahead and committed both. They fix obvious bugs, they are self
-contained and do not depend on anything else, they are upstream.
-
-_______________________________________________
-Grub-devel mailing list
-Grub-devel@gnu.org
-https://lists.gnu.org/mailman/listinfo/grub-devel
-
---e89a8f3bae5d8de56105108eaa21
-Content-Type: text/html; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-
-<p dir=3D"ltr">Thank you. Do you know how big the gnulib update would be?</=
-p>
-<div class=3D"gmail_quot&lt;blockquote class=3D" style=3D"margin:0 0 0 .8ex=
-;border-left:1px #ccc solid;padding-left:1ex">=D0=92 Fri, 23 Jan 2015 21:38=
-:59 +0300<br>
-Andrei Borzenkov &lt;<a href=3D"mailto:arvidjaar@gmail.com">arvidjaar@gmail=
-.com</a>&gt; =D0=BF=D0=B8=D1=88=D0=B5=D1=82:<br>
-<br>
-&gt; =D0=92 Sun, 7 Dec 2014 20:34:57 +0300<br>
-&gt; Andrei Borzenkov &lt;<a href=3D"mailto:arvidjaar@gmail.com">arvidjaar@=
-gmail.com</a>&gt; =D0=BF=D0=B8=D1=88=D0=B5=D1=82:<br>
-&gt;<br>
-&gt; &gt; I have two pending patches for gnulib; each one is included upstr=
-eam.<br>
-&gt; &gt; What is the policy in this case - update individual files, add pa=
-tches<br>
-&gt; &gt; to be applied at autogen step or update from upstream (latter I&#=
-39;d<br>
-&gt; &gt; rather avoid at this stage)?<br>
-&gt;<br>
-&gt; ping?<br>
-<br>
-I went ahead and committed both. They fix obvious bugs, they are self<br>
-contained and do not depend on anything else, they are upstream.<br>
-<br>
-_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br>
-<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" target=3D"_bl=
-ank">https://lists.gnu.org/mailman/listinfo/grub-devel</a><br>
-</div>
-
---e89a8f3bae5d8de56105108eaa21--
 
