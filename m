@@ -1,50 +1,57 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1YTj5I-0004wA-Kq
-	for mharc-grub-devel@gnu.org; Thu, 05 Mar 2015 22:37:56 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:60016)
+	id 1YTzmN-0001Nv-BW
+	for mharc-grub-devel@gnu.org; Fri, 06 Mar 2015 16:27:31 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:56096)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1YTj5F-0004sx-W6
-	for grub-devel@gnu.org; Thu, 05 Mar 2015 22:37:54 -0500
+	(envelope-from <jonmccune@google.com>) id 1YTzmL-0001Nc-0r
+	for grub-devel@gnu.org; Fri, 06 Mar 2015 16:27:30 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1YTj5C-0005qy-Qe
-	for grub-devel@gnu.org; Thu, 05 Mar 2015 22:37:53 -0500
-Received: from mail-lb0-x231.google.com ([2a00:1450:4010:c04::231]:33759)
+	(envelope-from <jonmccune@google.com>) id 1YTzmJ-0006sb-4d
+	for grub-devel@gnu.org; Fri, 06 Mar 2015 16:27:28 -0500
+Received: from mail-ie0-x232.google.com ([2607:f8b0:4001:c03::232]:44505)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1YTj5C-0005ql-Ih
-	for grub-devel@gnu.org; Thu, 05 Mar 2015 22:37:50 -0500
-Received: by lbdu14 with SMTP id u14so33953222lbd.0
-	for <grub-devel@gnu.org>; Thu, 05 Mar 2015 19:37:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=date:from:to:cc:subject:message-id:in-reply-to:references
-	:mime-version:content-type:content-transfer-encoding;
-	bh=xxUcwpTahMzBvJxy7ztqVaj3abz5yJB41nIbs7HZV/k=;
-	b=yt++3z4e9CD96RG+STeddfV6K4cfI9Z0WkfrQwDO7+o5SoVNDUfufoDUslcc3qu/6X
-	xJLZDKxfbpQTv5WQv9q/m5EaQszZGl1+QqJTqPLxmRdBwakP8z5MPc1ybLriRiYDj81m
-	frBXm9CroHpbKTTgq+sEGBeN7p8XrHYcWofOnBOZCHihdJ4Z5AN9QobDygWM1vTlXMy/
-	sBqSxgE/oq1RZg5vZRt9umDRHT8IDRca72jdl1etH3ra7ELn4ZY0d5NzeWaz92kjMkOp
-	GGW3MzfPGV/bTl4IlVA4uqbNg3YY2wp8eVojxN40mX8zC2HVQWSJ07vzMy1oXJltfIhY
-	llpA==
-X-Received: by 10.112.181.231 with SMTP id dz7mr10431432lbc.47.1425613069760; 
-	Thu, 05 Mar 2015 19:37:49 -0800 (PST)
-Received: from opensuse.site (ppp91-76-14-38.pppoe.mtu-net.ru. [91.76.14.38])
-	by mx.google.com with ESMTPSA id
-	wt7sm1570342lbb.24.2015.03.05.19.37.46
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Thu, 05 Mar 2015 19:37:48 -0800 (PST)
-Date: Fri, 6 Mar 2015 06:37:45 +0300
-From: Andrei Borzenkov <arvidjaar@gmail.com>
-To: Jonathan McCune <jonmccune@google.com>
-Subject: Re: selecting the right python to use
-Message-ID: <20150306063745.7284e743@opensuse.site>
-In-Reply-To: <CADtfRCVbu=EtAVSKR0_Zb1yzz0f=HNFv+jsW=BOQ9hnmewGU7A@mail.gmail.com>
-References: <CADtfRCVbu=EtAVSKR0_Zb1yzz0f=HNFv+jsW=BOQ9hnmewGU7A@mail.gmail.com>
-X-Mailer: Claws Mail 3.11.0 (GTK+ 2.24.25; x86_64-suse-linux-gnu)
+	(envelope-from <jonmccune@google.com>) id 1YTzmI-0006ru-Uq
+	for grub-devel@gnu.org; Fri, 06 Mar 2015 16:27:27 -0500
+Received: by iecar1 with SMTP id ar1so88960969iec.11
+	for <grub-devel@gnu.org>; Fri, 06 Mar 2015 13:27:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=20120113;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:cc:content-type;
+	bh=f8HjrtY/WBckF9isZpfQsCpxEkew/wZ4JchMl6E5SGk=;
+	b=GhePlrYNr6XVyDUc/9W48ZKgepOtsxWQzopAjrxPOUm+s8DQNMtmJoo0TJFjjpnrgq
+	LgQ7oo7tNVWAThzYQrpgP2pcrPbYXyCRjbCj6laoxJNQRmoK46hKpxV82oHpc6XhnQj0
+	B5xFgHGTlb20qcozy2/727pFHHINmBTRdQaT4twYyDY7LjU5aSB9H2gZlS5DTNjqkiZ/
+	ZYTSnQb6a72PbGxgmrdhLuapii2/AkhGQ+EOyV305KknWydSAjtPFSA90j+5KB8WrN13
+	jQF+lPHafNv6FOmKznVmnQ/hL9mP+1LrCtjki7k4U9WJjzts6ResJBf+lvmEzpuo86XF
+	6GHg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20130820;
+	h=x-gm-message-state:mime-version:in-reply-to:references:date
+	:message-id:subject:from:to:cc:content-type;
+	bh=f8HjrtY/WBckF9isZpfQsCpxEkew/wZ4JchMl6E5SGk=;
+	b=G7IXP3QWpAVWcKvDkgLHY3xgrHu0tucNvejkwVIa1bxBJxnnH8VgSbo/8i5kRAB2tR
+	WGt0Ed76LIOe5WZEJEubjQUUqUHR275VxmSkZQAZWRAn0ok39jQPSPP4VnwoIEGx8qko
+	rplmBVG+BKiH3QhUzz9SDCWectpDz3mlVQIaJnvNEaxEFiPy1WTT0VMHwh0ncq3/Uiy7
+	EwY2iUZR9iak358gATWcKGhZbw6J+9Od3ewcA7kUsMbZ3Eoio/0h25mbmLAn2L6vZyG/
+	jjC+Hyu4N8EnVOnwr7rnTdw7ORQBSMAhg2s0W3PDew/iCjJ8MudWB8IabH2SZPtTliMo
+	3eVw==
+X-Gm-Message-State: ALoCoQmHSkpVcf+CXPo4cM8JKxv8LDE2Yx4ytinG+2DHmOwbo9LpS1ru14me8vc8+BFcR392uXoY
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+X-Received: by 10.50.107.7 with SMTP id gy7mr30717204igb.49.1425677246181;
+	Fri, 06 Mar 2015 13:27:26 -0800 (PST)
+Received: by 10.64.149.7 with HTTP; Fri, 6 Mar 2015 13:27:26 -0800 (PST)
+In-Reply-To: <20150306063745.7284e743@opensuse.site>
+References: <CADtfRCVbu=EtAVSKR0_Zb1yzz0f=HNFv+jsW=BOQ9hnmewGU7A@mail.gmail.com>
+	<20150306063745.7284e743@opensuse.site>
+Date: Fri, 6 Mar 2015 13:27:26 -0800
+Message-ID: <CADtfRCXm-rVBxqOuEY-zgJ3oYdGWubaGrMR+7tmuOcjMw6sLWQ@mail.gmail.com>
+Subject: Re: selecting the right python to use
+From: Jonathan McCune <jonmccune@google.com>
+To: Andrei Borzenkov <arvidjaar@gmail.com>
+Content-Type: multipart/alternative; boundary=e89a8ffbae41d2ecfc0510a55973
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4010:c04::231
+X-Received-From: 2607:f8b0:4001:c03::232
 Cc: The development of GNU GRUB <grub-devel@gnu.org>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
@@ -58,22 +65,71 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 06 Mar 2015 03:37:55 -0000
+X-List-Received-Date: Fri, 06 Mar 2015 21:27:30 -0000
 
-=D0=92 Thu, 5 Mar 2015 14:27:18 -0800
-Jonathan McCune <jonmccune@google.com> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
+--e89a8ffbae41d2ecfc0510a55973
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-> Some installations have several python versions installed. This patch
-> allows the user to choose which one to use by setting $PYTHON, otherwise =
-it
-> falls back to 'python'.
->=20
+On Thu, Mar 5, 2015 at 7:37 PM, Andrei Borzenkov <arvidjaar@gmail.com>
+wrote:
 
-Why is it wrong? What is the problem in this case?
+> =D0=92 Thu, 5 Mar 2015 14:27:18 -0800
+> Jonathan McCune <jonmccune@google.com> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
+>
+> > Some installations have several python versions installed. This patch
+> > allows the user to choose which one to use by setting $PYTHON, otherwis=
+e
+> it
+> > falls back to 'python'.
+> >
+>
+> Why is it wrong? What is the problem in this case?
+>
+
+In an installation with python in an unusual location, it's convenient to
+be able to specify the intended Python to use explicitly, as in the patch.
 
 > Signed-off-by: Jon McCune <jonmccune@google.com>
->=20
-> Thanks,
-> -Jon
+> >
+> > Thanks,
+> > -Jon
+>
+>
 
+--e89a8ffbae41d2ecfc0510a55973
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><div class=3D"gmail_extra"><div class=3D"gmail_quote">On T=
+hu, Mar 5, 2015 at 7:37 PM, Andrei Borzenkov <span dir=3D"ltr">&lt;<a href=
+=3D"mailto:arvidjaar@gmail.com" target=3D"_blank">arvidjaar@gmail.com</a>&g=
+t;</span> wrote:<br><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0=
+ .8ex;border-left:1px #ccc solid;padding-left:1ex">=D0=92 Thu, 5 Mar 2015 1=
+4:27:18 -0800<br>
+Jonathan McCune &lt;<a href=3D"mailto:jonmccune@google.com">jonmccune@googl=
+e.com</a>&gt; =D0=BF=D0=B8=D1=88=D0=B5=D1=82:<br>
+<span class=3D""><br>
+&gt; Some installations have several python versions installed. This patch<=
+br>
+&gt; allows the user to choose which one to use by setting $PYTHON, otherwi=
+se it<br>
+&gt; falls back to &#39;python&#39;.<br>
+&gt;<br>
+<br>
+</span>Why is it wrong? What is the problem in this case?<br></blockquote><=
+div><br></div><div>In an installation with python in an unusual location, i=
+t&#39;s convenient to be able to specify the intended Python to use explici=
+tly, as in the patch.</div><div><br></div><blockquote class=3D"gmail_quote"=
+ style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex"><d=
+iv class=3D"HOEnZb"><div class=3D"h5">
+&gt; Signed-off-by: Jon McCune &lt;<a href=3D"mailto:jonmccune@google.com">=
+jonmccune@google.com</a>&gt;<br>
+&gt;<br>
+&gt; Thanks,<br>
+&gt; -Jon<br>
+<br>
+</div></div></blockquote></div><br></div></div>
+
+--e89a8ffbae41d2ecfc0510a55973--
 
