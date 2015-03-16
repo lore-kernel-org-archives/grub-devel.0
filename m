@@ -1,58 +1,70 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1YTzmN-0001Nv-BW
-	for mharc-grub-devel@gnu.org; Fri, 06 Mar 2015 16:27:31 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:56096)
+	id 1YXZiq-0003qj-TD
+	for mharc-grub-devel@gnu.org; Mon, 16 Mar 2015 14:26:40 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:48977)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jonmccune@google.com>) id 1YTzmL-0001Nc-0r
-	for grub-devel@gnu.org; Fri, 06 Mar 2015 16:27:30 -0500
+	(envelope-from <rajatjain@juniper.net>) id 1YXZin-0003kY-Pj
+	for grub-devel@gnu.org; Mon, 16 Mar 2015 14:26:39 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jonmccune@google.com>) id 1YTzmJ-0006sb-4d
-	for grub-devel@gnu.org; Fri, 06 Mar 2015 16:27:28 -0500
-Received: from mail-ie0-x232.google.com ([2607:f8b0:4001:c03::232]:44505)
+	(envelope-from <rajatjain@juniper.net>) id 1YXZii-0007e5-Or
+	for grub-devel@gnu.org; Mon, 16 Mar 2015 14:26:37 -0400
+Received: from mail-bn1on0148.outbound.protection.outlook.com
+	([157.56.110.148]:56189
+	helo=na01-bn1-obe.outbound.protection.outlook.com)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jonmccune@google.com>) id 1YTzmI-0006ru-Uq
-	for grub-devel@gnu.org; Fri, 06 Mar 2015 16:27:27 -0500
-Received: by iecar1 with SMTP id ar1so88960969iec.11
-	for <grub-devel@gnu.org>; Fri, 06 Mar 2015 13:27:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=20120113;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:cc:content-type;
-	bh=f8HjrtY/WBckF9isZpfQsCpxEkew/wZ4JchMl6E5SGk=;
-	b=GhePlrYNr6XVyDUc/9W48ZKgepOtsxWQzopAjrxPOUm+s8DQNMtmJoo0TJFjjpnrgq
-	LgQ7oo7tNVWAThzYQrpgP2pcrPbYXyCRjbCj6laoxJNQRmoK46hKpxV82oHpc6XhnQj0
-	B5xFgHGTlb20qcozy2/727pFHHINmBTRdQaT4twYyDY7LjU5aSB9H2gZlS5DTNjqkiZ/
-	ZYTSnQb6a72PbGxgmrdhLuapii2/AkhGQ+EOyV305KknWydSAjtPFSA90j+5KB8WrN13
-	jQF+lPHafNv6FOmKznVmnQ/hL9mP+1LrCtjki7k4U9WJjzts6ResJBf+lvmEzpuo86XF
-	6GHg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20130820;
-	h=x-gm-message-state:mime-version:in-reply-to:references:date
-	:message-id:subject:from:to:cc:content-type;
-	bh=f8HjrtY/WBckF9isZpfQsCpxEkew/wZ4JchMl6E5SGk=;
-	b=G7IXP3QWpAVWcKvDkgLHY3xgrHu0tucNvejkwVIa1bxBJxnnH8VgSbo/8i5kRAB2tR
-	WGt0Ed76LIOe5WZEJEubjQUUqUHR275VxmSkZQAZWRAn0ok39jQPSPP4VnwoIEGx8qko
-	rplmBVG+BKiH3QhUzz9SDCWectpDz3mlVQIaJnvNEaxEFiPy1WTT0VMHwh0ncq3/Uiy7
-	EwY2iUZR9iak358gATWcKGhZbw6J+9Od3ewcA7kUsMbZ3Eoio/0h25mbmLAn2L6vZyG/
-	jjC+Hyu4N8EnVOnwr7rnTdw7ORQBSMAhg2s0W3PDew/iCjJ8MudWB8IabH2SZPtTliMo
-	3eVw==
-X-Gm-Message-State: ALoCoQmHSkpVcf+CXPo4cM8JKxv8LDE2Yx4ytinG+2DHmOwbo9LpS1ru14me8vc8+BFcR392uXoY
+	(envelope-from <rajatjain@juniper.net>) id 1YXZii-0007dY-IV
+	for grub-devel@gnu.org; Mon, 16 Mar 2015 14:26:32 -0400
+Received: from DM2PR05MB975.namprd05.prod.outlook.com (10.141.176.28) by
+	DM2PR05MB366.namprd05.prod.outlook.com (10.141.98.25) with Microsoft
+	SMTP Server (TLS) id 15.1.106.15; Mon, 16 Mar 2015 18:26:29 +0000
+Received: from DM2PR05MB975.namprd05.prod.outlook.com ([10.141.176.28]) by
+	DM2PR05MB975.namprd05.prod.outlook.com ([10.141.176.28]) with mapi id
+	15.01.0106.007; Mon, 16 Mar 2015 18:26:29 +0000
+From: Rajat Jain <rajatjain@juniper.net>
+To: David Michael <fedora.dm0@gmail.com>, Andrei Borzenkov
+	<arvidjaar@gmail.com>
+Subject: RE: [PATCH v2] Add a module for retrieving SMBIOS information
+Thread-Topic: [PATCH v2] Add a module for retrieving SMBIOS information
+Thread-Index: AQHQSZYs6Ka0xJhQYUyWPleOCcfDyJ0fmhEw
+Date: Mon, 16 Mar 2015 18:26:29 +0000
+Message-ID: <DM2PR05MB975ECB7051E086B3A1A86C5B4020@DM2PR05MB975.namprd05.prod.outlook.com>
+References: <87wq3s5j49.fsf@gmail.com>	<20150211143400.7e52be2a@opensuse.site>
+	<CAEvUa7mt4jc9Xj7WW2kUje2QWTD0XgJcLXGM_+-gQTAqpur8Mg@mail.gmail.com>
+In-Reply-To: <CAEvUa7mt4jc9Xj7WW2kUje2QWTD0XgJcLXGM_+-gQTAqpur8Mg@mail.gmail.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+x-originating-ip: [66.129.239.14]
+authentication-results: gmail.com; dkim=none (message not signed)
+	header.d=none;
+x-microsoft-antispam: UriScan:;BCL:0;PCL:0;RULEID:;SRVR:DM2PR05MB366;
+x-microsoft-antispam-prvs: <DM2PR05MB366A826D3571A346E829283B4020@DM2PR05MB366.namprd05.prod.outlook.com>
+x-forefront-antispam-report: BMV:1; SFV:NSPM;
+	SFS:(10019020)(6009001)(24454002)(13464003)(51704005)(51694002)(377454003)(164054003)(106116001)(2900100001)(2950100001)(66066001)(33656002)(46102003)(99286002)(40100003)(86362001)(50986999)(122556002)(102836002)(54356999)(2656002)(19580395003)(19580405001)(62966003)(77156002)(74316001)(87936001)(77096005)(92566002);
+	DIR:OUT; SFP:1102; SCL:1; SRVR:DM2PR05MB366;
+	H:DM2PR05MB975.namprd05.prod.outlook.com; FPR:; SPF:None;
+	MLV:sfv; LANG:en; 
+x-exchange-antispam-report-test: UriScan:;
+x-exchange-antispam-report-cfa-test: BCL:0; PCL:0;
+	RULEID:(601004)(5005006)(5002010); SRVR:DM2PR05MB366; BCL:0;
+	PCL:0; RULEID:; SRVR:DM2PR05MB366; 
+x-forefront-prvs: 05177D47DC
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 MIME-Version: 1.0
-X-Received: by 10.50.107.7 with SMTP id gy7mr30717204igb.49.1425677246181;
-	Fri, 06 Mar 2015 13:27:26 -0800 (PST)
-Received: by 10.64.149.7 with HTTP; Fri, 6 Mar 2015 13:27:26 -0800 (PST)
-In-Reply-To: <20150306063745.7284e743@opensuse.site>
-References: <CADtfRCVbu=EtAVSKR0_Zb1yzz0f=HNFv+jsW=BOQ9hnmewGU7A@mail.gmail.com>
-	<20150306063745.7284e743@opensuse.site>
-Date: Fri, 6 Mar 2015 13:27:26 -0800
-Message-ID: <CADtfRCXm-rVBxqOuEY-zgJ3oYdGWubaGrMR+7tmuOcjMw6sLWQ@mail.gmail.com>
-Subject: Re: selecting the right python to use
-From: Jonathan McCune <jonmccune@google.com>
-To: Andrei Borzenkov <arvidjaar@gmail.com>
-Content-Type: multipart/alternative; boundary=e89a8ffbae41d2ecfc0510a55973
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2607:f8b0:4001:c03::232
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
+X-OriginatorOrg: juniper.net
+X-MS-Exchange-CrossTenant-originalarrivaltime: 16 Mar 2015 18:26:29.3534 (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: bea78b3c-4cdb-4130-854a-1d193232e5f4
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM2PR05MB366
+X-detected-operating-system: by eggs.gnu.org: Windows 7 or 8
+X-Received-From: 157.56.110.148
+Cc: Prarit Bhargava <prarit@redhat.com>,
+	The development of GNU GRUB <grub-devel@gnu.org>,
+	Raghuraman Thirumalairajan <rthirumal@juniper.net>,
+	Leif Lindholm <leif.lindholm@linaro.org>,
+	Sanjay Jain <sanjayj@juniper.net>, Stu Grossman <grossman@juniper.net>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -65,71 +77,52 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 06 Mar 2015 21:27:30 -0000
+X-List-Received-Date: Mon, 16 Mar 2015 18:26:39 -0000
 
---e89a8ffbae41d2ecfc0510a55973
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-
-On Thu, Mar 5, 2015 at 7:37 PM, Andrei Borzenkov <arvidjaar@gmail.com>
-wrote:
-
-> =D0=92 Thu, 5 Mar 2015 14:27:18 -0800
-> Jonathan McCune <jonmccune@google.com> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
->
-> > Some installations have several python versions installed. This patch
-> > allows the user to choose which one to use by setting $PYTHON, otherwis=
-e
-> it
-> > falls back to 'python'.
-> >
->
-> Why is it wrong? What is the problem in this case?
->
-
-In an installation with python in an unusual location, it's convenient to
-be able to specify the intended Python to use explicitly, as in the patch.
-
-> Signed-off-by: Jon McCune <jonmccune@google.com>
-> >
-> > Thanks,
-> > -Jon
->
->
-
---e89a8ffbae41d2ecfc0510a55973
-Content-Type: text/html; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"ltr"><div class=3D"gmail_extra"><div class=3D"gmail_quote">On T=
-hu, Mar 5, 2015 at 7:37 PM, Andrei Borzenkov <span dir=3D"ltr">&lt;<a href=
-=3D"mailto:arvidjaar@gmail.com" target=3D"_blank">arvidjaar@gmail.com</a>&g=
-t;</span> wrote:<br><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0=
- .8ex;border-left:1px #ccc solid;padding-left:1ex">=D0=92 Thu, 5 Mar 2015 1=
-4:27:18 -0800<br>
-Jonathan McCune &lt;<a href=3D"mailto:jonmccune@google.com">jonmccune@googl=
-e.com</a>&gt; =D0=BF=D0=B8=D1=88=D0=B5=D1=82:<br>
-<span class=3D""><br>
-&gt; Some installations have several python versions installed. This patch<=
-br>
-&gt; allows the user to choose which one to use by setting $PYTHON, otherwi=
-se it<br>
-&gt; falls back to &#39;python&#39;.<br>
-&gt;<br>
-<br>
-</span>Why is it wrong? What is the problem in this case?<br></blockquote><=
-div><br></div><div>In an installation with python in an unusual location, i=
-t&#39;s convenient to be able to specify the intended Python to use explici=
-tly, as in the patch.</div><div><br></div><blockquote class=3D"gmail_quote"=
- style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex"><d=
-iv class=3D"HOEnZb"><div class=3D"h5">
-&gt; Signed-off-by: Jon McCune &lt;<a href=3D"mailto:jonmccune@google.com">=
-jonmccune@google.com</a>&gt;<br>
-&gt;<br>
-&gt; Thanks,<br>
-&gt; -Jon<br>
-<br>
-</div></div></blockquote></div><br></div></div>
-
---e89a8ffbae41d2ecfc0510a55973--
+SGVsbG8sDQoNCkp1c3Qgd2FudGVkIHRvIGNoZWNrIG9uIHRoZSBzdGF0dXMgb2YgdGhpcyBwYXRj
+aC4gSGFzIGl0IGJlZW4gYWNjZXB0ZWQgLyBtZXJnZWQ/DQoNClRoYW5rcywNCg0KUmFqYXQNCg0K
+DQo+IC0tLS0tT3JpZ2luYWwgTWVzc2FnZS0tLS0tDQo+IEZyb206IERhdmlkIE1pY2hhZWwgW21h
+aWx0bzpmZWRvcmEuZG0wQGdtYWlsLmNvbV0NCj4gU2VudDogU3VuZGF5LCBGZWJydWFyeSAxNSwg
+MjAxNSA3OjExIFBNDQo+IFRvOiBBbmRyZWkgQm9yemVua292DQo+IENjOiBUaGUgZGV2ZWxvcG1l
+bnQgb2YgR05VIEdSVUI7IFByYXJpdCBCaGFyZ2F2YTsgTGVpZiBMaW5kaG9sbTsgUmFqYXQNCj4g
+SmFpbjsgU2FuamF5IEphaW47IFJhZ2h1cmFtYW4gVGhpcnVtYWxhaXJhamFuOyBTdHUgR3Jvc3Nt
+YW4NCj4gU3ViamVjdDogUmU6IFtQQVRDSCB2Ml0gQWRkIGEgbW9kdWxlIGZvciByZXRyaWV2aW5n
+IFNNQklPUyBpbmZvcm1hdGlvbg0KPiANCj4gT24gV2VkLCBGZWIgMTEsIDIwMTUgYXQgNjozNCBB
+TSwgQW5kcmVpIEJvcnplbmtvdiA8YXJ2aWRqYWFyQGdtYWlsLmNvbT4NCj4gd3JvdGU6DQo+ID4g
+0JIgU3VuLCAwOCBGZWIgMjAxNSAxMzo1NDo0NiAtMDUwMA0KPiA+IERhdmlkIE1pY2hhZWwgPGZl
+ZG9yYS5kbTBAZ21haWwuY29tPiDQv9C40YjQtdGCOg0KPiA+PiArQGl0ZW0NCj4gPj4gK1NwZWNp
+ZnlpbmcgQG9wdGlvbnstdH0gd2lsbCBvbmx5IHByaW50IGVudHJpZXMgd2l0aCBhIG1hdGNoaW5n
+DQo+ID4+ICtAdmFye3R5cGV9LiAgVGhlIHR5cGUgY2FuIGJlIGFueSB2YWx1ZSBmcm9tIDAgdG8g
+MjU1LiAgU3BlY2lmeSBhDQo+ID4+ICt2YWx1ZSBvdXRzaWRlIHRoaXMgcmFuZ2UgdG8gbWF0Y2gg
+ZW50cmllcyB3aXRoIGFueSB0eXBlLiAgVGhlIGRlZmF1bHQgaXMgLQ0KPiAxLg0KPiA+DQo+ID4g
+SSB0aGluayBvdXQgb2YgcmFuZ2UgdmFsdWUgc2hvdWxkIHJlc3VsdCBpbiBlcnJvci4NCj4gDQo+
+IE9rYXksIGJ1dCBJIHRoaW5rIHRoZSB1c2VyIHNob3VsZCBzdGlsbCBiZSBhYmxlIHRvIHNwZWNp
+ZnkgYSB2YWx1ZSB0aGF0IGNhbg0KPiByZW1vdmUgYSBwcmV2aW91c2x5IHNwZWNpZmllZCB0eXBl
+LiAgTWF5YmUgYSBzZXBhcmF0ZSBsb25nIG9wdGlvbiAiLS1uby0NCj4gdHlwZSIgb3IgYSBtYWdp
+YyB2YWx1ZSBsaWtlICItdCBhbnkiPw0KPiANCj4gPj4gKyAgLyogV3JpdGUgdGhlIGVudHJ5J3Mg
+bWFuZGF0b3J5IGZvdXIgaGVhZGVyIGJ5dGVzLiAqLyAgbGVuZ3RoID0NCj4gPj4gKyBwdHJbMV07
+ICBncnViX3ByaW50ZiAoIkVudHJ5OiBUeXBlPTB4JTAyeCBMZW5ndGg9MHglMDJ4DQo+ID4+ICsg
+SGFuZGxlPTB4JTA0eFxuIiwNCj4gPj4gKyAgICAgICAgICAgICAgIHB0clswXSwgbGVuZ3RoLCAq
+KDEgKyAoZ3J1Yl91aW50MTZfdCAqKXB0cikpOw0KPiA+DQo+ID4gQ291bGQgeW91IHJldmVyc2Ug
+dGhlIG9yZGVyIGluIDEgKyAoZ3J1Yl91aW50MTZfdCAqKXB0ciBhbmQgaW4gb3RoZXINCj4gPiBw
+bGFjZXMgdG9vPw0KPiANCj4gSSdsbCByZXBsYWNlIGFsbCB0aGVzZSBwb2ludGVyIGNhc3RzK2Rl
+cmVmZXJlbmNlcyB3aXRoIGZ1bmN0aW9ucyB0aGF0IGF2b2lkDQo+IGFsaWdubWVudCBpc3N1ZXMu
+DQo+IA0KPiA+PiArICAvKiBEdW1wIG9mIHRoZSBmb3JtYXR0ZWQgYXJlYSAoaW5jbHVkaW5nIHRo
+ZSBoZWFkZXIpIGluIGhleC4gKi8NCj4gPj4gKyBncnViX3ByaW50ZiAoIiBIZXggRHVtcDogIik7
+ICB3aGlsZSAobGVuZ3RoLS0gPiAwKQ0KPiA+PiArICAgIGdydWJfcHJpbnRmICgiJTAyeCIsICpw
+dHIrKyk7DQo+ID4+ICsgIGdydWJfcHJpbnRmICgiXG4iKTsNCj4gPj4gKw0KPiA+PiArICAvKiBQ
+cmludCBlYWNoIHN0cmluZyBmb3VuZCBpbiB0aGUgYXBwZW5kZWQgc3RyaW5nIGxpc3QuICovICB3
+aGlsZQ0KPiA+PiArIChwdHJbMF0gIT0gMCB8fCBwdHJbMV0gIT0gMCkNCj4gPg0KPiA+IEkgd29u
+ZGVyIGRvIHdlIGhhdmUgYW55IGFkIGhvYyB3YXkgdG8gbGltaXQgaXQ/IEl0IGxvb2tzIGxpa2Ug
+TGludXgNCj4gPiBrZXJuZWwgZG9lcyBtb3JlIHNhbml0eSBjaGVja3MgYW5kIGRvZXMgbm90IGJs
+aW5kbHkgdHJ1c3QgZGF0YS4NCj4gDQo+IFRoZSBlbnRyeSBwb2ludCBzdHJ1Y3R1cmUgaGFzIGEg
+dHdvLWJ5dGUgZmllbGQgZm9yIHRvdGFsIFNNQklPUyB0YWJsZSBsZW5ndGgsDQo+IHNvIHRoYXQg
+Y2FuIHB1dCBhbiB1cHBlciBsaW1pdCBvbiB0aGUgc3RyaW5nIHNldHMuDQo+IA0KPiA+DQo+IA0K
+PiBUaGFua3MgZm9yIHRoZSBkZXRhaWxlZCByZXZpZXcuICBJIGhvcGUgdG8gYmUgYWJsZSB0byBi
+ZSBhYmxlIHRvIHNlbmQgYSBuZXcNCj4gcmV2aXNpb24gbGF0ZXIgaW4gdGhlIHdlZWsuDQo+IA0K
+PiBTaWRlIG5vdGU6IEEgbmV3IG1ham9yIHZlcnNpb24gb2YgdGhlIFNNQklPUyBzcGVjaWZpY2F0
+aW9uIHdhcyBwb3N0ZWQgbGFzdA0KPiB3ZWVrIHdoaWNoIGluY2x1ZGVzIDY0LWJpdCBhZGRyZXNz
+ZXMgYW5kIHN1Y2guICBJJ20gbm90IHBsYW5uaW5nIHRvIHRyeSB0bw0KPiBhZGQgdGhpcyBhdCB0
+aGUgbW9tZW50LCB1bmxlc3MgYW55b25lIGhhcyBhIG5lZWQgZm9yIGl0Lg0KPiANCj4gVGhhbmtz
+Lg0KPiANCj4gRGF2aWQNCg==
 
