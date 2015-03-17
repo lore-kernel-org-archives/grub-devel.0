@@ -1,36 +1,39 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1YXvTw-00081k-Pq
-	for mharc-grub-devel@gnu.org; Tue, 17 Mar 2015 13:40:44 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:37178)
+	id 1YXvV4-0001IP-0I
+	for mharc-grub-devel@gnu.org; Tue, 17 Mar 2015 13:41:54 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:37421)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <info@gluglug.org.uk>) id 1YXvTu-00081Z-6D
-	for grub-devel@gnu.org; Tue, 17 Mar 2015 13:40:43 -0400
+	(envelope-from <info@gluglug.org.uk>) id 1YXvV1-0001Di-S6
+	for grub-devel@gnu.org; Tue, 17 Mar 2015 13:41:52 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <info@gluglug.org.uk>) id 1YXvTp-0005mg-HM
-	for grub-devel@gnu.org; Tue, 17 Mar 2015 13:40:41 -0400
-Received: from web006.ispnoc.net ([178.21.20.23]:45062)
+	(envelope-from <info@gluglug.org.uk>) id 1YXvUv-0005wG-75
+	for grub-devel@gnu.org; Tue, 17 Mar 2015 13:41:51 -0400
+Received: from web006.ispnoc.net ([178.21.20.23]:58994)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <info@gluglug.org.uk>) id 1YXvTp-0005lp-8r
-	for grub-devel@gnu.org; Tue, 17 Mar 2015 13:40:37 -0400
+	(envelope-from <info@gluglug.org.uk>) id 1YXvUv-0005wC-1Y
+	for grub-devel@gnu.org; Tue, 17 Mar 2015 13:41:45 -0400
 Received: from 236.193.187.81.in-addr.arpa ([81.187.193.236]
 	helo=[192.168.1.68])
 	by web006.ispnoc.net with esmtpsa (TLSv1.2:DHE-RSA-AES128-SHA:128)
 	(Exim 4.85) (envelope-from <info@gluglug.org.uk>)
-	id 1YXvTe-00009J-GD; Tue, 17 Mar 2015 18:40:26 +0100
-Message-ID: <55086710.8080506@gluglug.org.uk>
-Date: Tue, 17 Mar 2015 17:40:32 +0000
+	id 1YXvUm-0000Fu-9d; Tue, 17 Mar 2015 18:41:36 +0100
+Message-ID: <55086756.5030801@gluglug.org.uk>
+Date: Tue, 17 Mar 2015 17:41:42 +0000
 From: The Gluglug <info@gluglug.org.uk>
 User-Agent: Mozilla/5.0 (X11; Linux x86_64;
 	rv:31.0) Gecko/20100101 Icedove/31.3.0
 MIME-Version: 1.0
-To: lunar@torproject.org
-Subject: Re: [bug #44238] Add support for menu.c32 and vesamenu.c32
-	in	lib/syslinux_parse
-References: 20150213202023.GF688@loar
-Content-Type: multipart/mixed; boundary="------------010001070103010304040907"
+To: Andrei Borzenkov <arvidjaar@gmail.com>, Lunar <lunar@torproject.org>
+Subject: Re: [bug #44238] Add support for menu.c32 and vesamenu.c32 in
+	lib/syslinux_parse
+References: <20150213-163409.sv98365.64186@savannah.gnu.org>	<20150213-190108.sv89796.21318@savannah.gnu.org>	<20150213202023.GF688@loar>	<20150213234024.48b03da1@opensuse.site>	<20150213210904.GH688@loar>
+	<20150214091509.7a8cc5d0@opensuse.site>
+In-Reply-To: <20150214091509.7a8cc5d0@opensuse.site>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
 X-Received-From: 178.21.20.23
-Cc: grub-devel@gnu.org
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -43,281 +46,38 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 17 Mar 2015 17:40:43 -0000
-
-This is a multi-part message in MIME format.
---------------010001070103010304040907
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 7bit
+X-List-Received-Date: Tue, 17 Mar 2015 17:41:52 -0000
 
 -----BEGIN PGP SIGNED MESSAGE-----
 Hash: SHA1
 
-Hi,
+Hi, see my other message that I sent a few minutes ago. Those problems
+that I reported "elsewhere" no longer exist with the latest rebased patch.
 
-This is a new rebased version of the patch that Lunar linked me to:
-https://people.torproject.org/~lunar/volatile/2015-03-17-e3Yp1d7FifQ/0001-lib-syslinux_parse-add-support-for-vesa-menu.c32.patch
-
-I also attached it.
-
-Debian ISOLINUX menu is still broken (syslinux_configfile -i just
-puts you back to the main screen but with the Debian background).
-(same issue on gnewsense)
-^ this also happens without the patch
-
-Tails ISOLINUX menu now works. (without the patch, it would show the
-same behaviour as with Debian, mentioned above)
-
-I also tested Trisquel, Trisquel Mini and Parabola - these all still
-work (they also worked before the patch).
-
-Tested on a ThinkPad X60 running libreboot (deblobbed coreboot), with
-the GRUB payload.
-
-Regards,
-Francis Rowe.
+On 14/02/15 06:15, Andrei Borzenkov wrote:
+> В Fri, 13 Feb 2015 22:09:04 +0100 Lunar <lunar@torproject.org>
+> пишет:
+> 
+>> Andrei Borzenkov:
+>>> [… review and comments …]
+>> 
+>> Ok, here's another try.
+>> 
+> 
+> It looks OK but as someone reported that your patches seem to
+> cause problems elsewhere let's wait for confirmation.
+> 
+> @gluglug - could you test both update versions? Thank you.
+> 
 -----BEGIN PGP SIGNATURE-----
 Version: GnuPG v1
 
-iQEcBAEBAgAGBQJVCGcPAAoJEP9Ft0z50c+UjAcH/Ru66PfB/1VojyWXAWpFwTK/
-j2cSXKZvAnca9mZPILAGX+YPTK64u9hhTnVbLmD6xEPtuNUrYJ0bOJMx3soOluhS
-uKxkFpjJaLVQLT/xUyg3qyblkRzGhBmLks11RirVMPiQoD2B5CTjSFxVwOMEuWtp
-QJOuE/PFq6kb7BitEE6a8u57G9sM/VsY3rZCHF/DsqNdlCcul0pnbfELHApF+xYo
-As4TkwvwoxVc5OuWVVReGMKv7Kg6ysnM/KotAcmTSTaKL7Z9h1fcnNuCNs6EpTxC
-p+KqWFayGFGXQBXuzt2UYdicvsd9Ot1jDZlq3rrxbPAVV5ak3MBSayxbxLJMNK0=
-=1x6O
+iQEcBAEBAgAGBQJVCGdWAAoJEP9Ft0z50c+UkwIH/3qtVZWG5I9CQCyT4DrAPdfI
+jYOEvQsMAyFmLlCQVd+3NUlS9txwd9M8eHQ0kYRRBkWVy6kNP2MQKjcQ/hCY/hEt
+sOMM5f23lKWtUzc8mY3k+eV4SHjnYzCbRLu7UrUu0QCK/kNSXxg/dFKB9ylfNrVW
+wuF7EUm62bz5N0R/sUDgcfrxecQBvK5D8bPdn8WQJfjeBlI7+vM+KOvx3xF82MXq
+Oiot0ueJZlUwsDINw4s+d2+Yi6fH3Uf8TwxgGr/UzBAB5n6Li40wlCXMAhw3UC+9
+/hhf561zkOGKL+0y1Ttu0sk9TRTT+2jFvXmkNGRDRjkOdAt/9bjvXLt2JMIBEOE=
+=irs5
 -----END PGP SIGNATURE-----
-
---------------010001070103010304040907
-Content-Type: text/x-diff;
- name="0002-lib-syslinux_parse-add-support-for-vesa-menu.c32.patch"
-Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment;
- filename*0="0002-lib-syslinux_parse-add-support-for-vesa-menu.c32.patch"
-
-From 191aeee1b67ff30d6c868320a51cb9fb766874be Mon Sep 17 00:00:00 2001
-From: Lunar <lunar@torproject.org>
-Date: Fri, 13 Feb 2015 22:08:11 +0100
-Subject: [PATCH] lib/syslinux_parse: add support for (vesa)menu.c32
-
-Fixes Savannah bug #44238.
----
- grub-core/lib/syslinux_parse.c | 165 ++++++++++++++++++++++++++---------------
- 1 file changed, 107 insertions(+), 58 deletions(-)
-
-diff --git a/grub-core/lib/syslinux_parse.c b/grub-core/lib/syslinux_parse.c
-index 22389eb..153260b 100644
---- a/grub-core/lib/syslinux_parse.c
-+++ b/grub-core/lib/syslinux_parse.c
-@@ -840,6 +840,82 @@ simplify_filename (char *str)
- }
- 
- static grub_err_t
-+print_config (struct output_buffer *outbuf,
-+	      struct syslinux_menu *menu,
-+              const char *filename, const char *basedir)
-+{
-+  struct syslinux_menu *menuptr;
-+  grub_err_t err = GRUB_ERR_NONE;
-+  char *new_cwd = NULL;
-+  char *new_target_cwd = NULL;
-+  char *newname = NULL;
-+  int depth = 0;
-+
-+  new_cwd = get_read_filename (menu, basedir);
-+  if (!new_cwd)
-+    {
-+      err = grub_errno;
-+      goto out;
-+    }
-+  new_target_cwd = get_target_filename (menu, basedir);
-+  if (!new_target_cwd)
-+    {
-+      err = grub_errno;
-+      goto out;
-+    }
-+  newname = get_read_filename (menu, filename);
-+  if (!newname)
-+    {
-+      err = grub_errno;
-+      goto out;
-+    }
-+  simplify_filename (newname);
-+
-+  print_string ("#");
-+  print_file (outbuf, menu, filename, NULL);
-+  print_string (" ");
-+  print (outbuf, newname, grub_strlen (newname));
-+  print_string (":\n");
-+
-+  for (menuptr = menu; menuptr; menuptr = menuptr->parent, depth++)
-+    if (grub_strcmp (menuptr->filename, newname) == 0
-+        || depth > 20)
-+      break;
-+  if (menuptr)
-+    {
-+      print_string ("  syslinux_configfile -r ");
-+      print_file (outbuf, menu, "/", NULL);
-+      print_string (" -c ");
-+      print_file (outbuf, menu, basedir, NULL);
-+      print_string (" ");
-+      print_file (outbuf, menu, filename, NULL);
-+      print_string ("\n");
-+    }
-+  else
-+    {
-+      err = config_file (outbuf, menu->root_read_directory,
-+                         menu->root_target_directory, new_cwd, new_target_cwd,
-+                         newname, menu, menu->flavour);
-+      if (err == GRUB_ERR_FILE_NOT_FOUND
-+          || err == GRUB_ERR_BAD_FILENAME)
-+        {
-+          grub_errno = err = GRUB_ERR_NONE;
-+          print_string ("# File ");
-+          err = print (outbuf, newname, grub_strlen (newname));
-+          if (err)
-+            goto out;
-+          print_string (" not found\n");
-+        }
-+    }
-+
-+ out:
-+  grub_free (newname);
-+  grub_free (new_cwd);
-+  grub_free (new_target_cwd);
-+  return err;
-+}
-+
-+static grub_err_t
- write_entry (struct output_buffer *outbuf,
- 	     struct syslinux_menu *menu,
- 	     struct syslinux_menuentry *curentry)
-@@ -1227,6 +1303,36 @@ write_entry (struct output_buffer *outbuf,
- 	    break;
- 	  }
- 
-+	if (grub_strcasecmp (basename, "menu.c32") == 0 ||
-+	    grub_strcasecmp (basename, "vesamenu.c32") == 0)
-+	  {
-+	    char *ptr;
-+	    char *end;
-+
-+	    ptr = curentry->append;
-+	    if (!ptr)
-+	      return grub_errno;
-+
-+	    while (*ptr)
-+	      {
-+		end = ptr;
-+		for (end = ptr; *end && !grub_isspace (*end); end++);
-+		if (*end)
-+		  *end++ = '\0';
-+
-+		/* "~" is supposed to be current file, so let's skip it */
-+		if (grub_strcmp (ptr, "~") != 0)
-+		  {
-+		    err = print_config (outbuf, menu, ptr, "");
-+		    if (err != GRUB_ERR_NONE)
-+		      break;
-+                  }
-+		for (ptr = end; *ptr && grub_isspace (*ptr); ptr++);
-+	      }
-+	    err = GRUB_ERR_NONE;
-+	    break;
-+	  }
-+
- 	/* FIXME: gdb, GFXBoot, Hdt, Ifcpu, Ifplop, Kbdmap,
- 	   FIXME: Linux, Lua, Meminfo, rosh, Sanbboot  */
- 
-@@ -1239,70 +1345,13 @@ write_entry (struct output_buffer *outbuf,
-       }
-     case KERNEL_CONFIG:
-       {
--	char *new_cwd, *new_target_cwd;
- 	const char *ap;
- 	ap = curentry->append;
- 	if (!ap)
- 	  ap = curentry->argument;
- 	if (!ap)
- 	  ap = "";
--	new_cwd = get_read_filename (menu, ap);
--	if (!new_cwd)
--	  return grub_errno;
--	new_target_cwd = get_target_filename (menu, ap);
--	if (!new_target_cwd)
--	  return grub_errno;
--
--	struct syslinux_menu *menuptr;
--	char *newname;
--	int depth = 0;
--	
--	newname = get_read_filename (menu, curentry->kernel_file);
--	if (!newname)
--	  return grub_errno;
--	simplify_filename (newname);
--
--	print_string ("#");
--	print_file (outbuf, menu, curentry->kernel_file, NULL);
--	print_string (" ");
--	print (outbuf, newname, grub_strlen (newname));
--	print_string (":\n");
--
--	for (menuptr = menu; menuptr; menuptr = menuptr->parent, depth++)
--	  if (grub_strcmp (menuptr->filename, newname) == 0
--	      || depth > 20)
--	    break;
--	if (menuptr)
--	  {
--	    print_string ("  syslinux_configfile -r ");
--	    print_file (outbuf, menu, "/", NULL);
--	    print_string (" -c ");
--	    print_file (outbuf, menu, ap, NULL);
--	    print_string (" ");
--	    print_file (outbuf, menu, curentry->kernel_file, NULL);
--	    print_string ("\n");
--	  }
--	else
--	  {
--	    err = config_file (outbuf, menu->root_read_directory,
--			       menu->root_target_directory, new_cwd, new_target_cwd,
--			       newname, menu, menu->flavour);
--	    if (err == GRUB_ERR_FILE_NOT_FOUND
--		|| err == GRUB_ERR_BAD_FILENAME)
--	      {
--		grub_errno = err = GRUB_ERR_NONE;
--		print_string ("# File ");
--		err = print (outbuf, newname, grub_strlen (newname));
--		if (err)
--		  return err;
--		print_string (" not found\n");
--	      }
--	    if (err)
--	      return err;
--	  }
--	grub_free (newname);
--	grub_free (new_cwd);
--	grub_free (new_target_cwd);
-+	print_config (outbuf, menu, curentry->kernel_file, ap);
-       }
-       break;
-     case KERNEL_NO_KERNEL:
--- 
-1.9.1
-
-
---------------010001070103010304040907
-Content-Type: application/pgp-signature;
- name="0002-lib-syslinux_parse-add-support-for-vesa-menu.c32.patch.sig"
-Content-Transfer-Encoding: base64
-Content-Disposition: attachment;
- filename*0="0002-lib-syslinux_parse-add-support-for-vesa-menu.c32.patch.";
- filename*1="sig"
-
-iQEcBAABAgAGBQJVCGcPAAoJEP9Ft0z50c+U86QIAKWLv6daK6A5oC/ySsuf+crhf5By0Gpy
-Lv90y0GREyeg0gn4PSFQZo6l90CoIfKjtDekHkNY5RxQ0ZLIuqp3QbrqOjii6Hs/QP9mj7Zf
-J9uESdMffDG5j/Oyw/vHnMnqY43UpzvbkkYd83WDc9WnS/7gpYV0xMHiuJkJZn7fhDp8DN7l
-Id2kBFOqVqwTYUk8ILsb6HeV+lC4Yei0ApJcT0dkOjIlKiBu5VLaMrVXNu5tUJqBcJSev7Tw
-hBwwAfSWhkcgDoBIhxSqUICV7LhNoIc2plguIvoY4+GmxXEVqSjHvDsZ9cyfcuTInM2g+eGC
-7QYh0SehYWQvEeAMp/cIccg=
---------------010001070103010304040907--
 
