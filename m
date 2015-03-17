@@ -1,70 +1,41 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1YXZiq-0003qj-TD
-	for mharc-grub-devel@gnu.org; Mon, 16 Mar 2015 14:26:40 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:48977)
+	id 1YXonJ-0008IN-BO
+	for mharc-grub-devel@gnu.org; Tue, 17 Mar 2015 06:32:17 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:58736)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <rajatjain@juniper.net>) id 1YXZin-0003kY-Pj
-	for grub-devel@gnu.org; Mon, 16 Mar 2015 14:26:39 -0400
+	(envelope-from <JBeulich@suse.com>) id 1YXonB-0008Bm-FC
+	for grub-devel@gnu.org; Tue, 17 Mar 2015 06:32:15 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <rajatjain@juniper.net>) id 1YXZii-0007e5-Or
-	for grub-devel@gnu.org; Mon, 16 Mar 2015 14:26:37 -0400
-Received: from mail-bn1on0148.outbound.protection.outlook.com
-	([157.56.110.148]:56189
-	helo=na01-bn1-obe.outbound.protection.outlook.com)
+	(envelope-from <JBeulich@suse.com>) id 1YXon8-00068J-3J
+	for grub-devel@gnu.org; Tue, 17 Mar 2015 06:32:09 -0400
+Received: from mail.emea.novell.com ([130.57.118.101]:53464)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <rajatjain@juniper.net>) id 1YXZii-0007dY-IV
-	for grub-devel@gnu.org; Mon, 16 Mar 2015 14:26:32 -0400
-Received: from DM2PR05MB975.namprd05.prod.outlook.com (10.141.176.28) by
-	DM2PR05MB366.namprd05.prod.outlook.com (10.141.98.25) with Microsoft
-	SMTP Server (TLS) id 15.1.106.15; Mon, 16 Mar 2015 18:26:29 +0000
-Received: from DM2PR05MB975.namprd05.prod.outlook.com ([10.141.176.28]) by
-	DM2PR05MB975.namprd05.prod.outlook.com ([10.141.176.28]) with mapi id
-	15.01.0106.007; Mon, 16 Mar 2015 18:26:29 +0000
-From: Rajat Jain <rajatjain@juniper.net>
-To: David Michael <fedora.dm0@gmail.com>, Andrei Borzenkov
-	<arvidjaar@gmail.com>
-Subject: RE: [PATCH v2] Add a module for retrieving SMBIOS information
-Thread-Topic: [PATCH v2] Add a module for retrieving SMBIOS information
-Thread-Index: AQHQSZYs6Ka0xJhQYUyWPleOCcfDyJ0fmhEw
-Date: Mon, 16 Mar 2015 18:26:29 +0000
-Message-ID: <DM2PR05MB975ECB7051E086B3A1A86C5B4020@DM2PR05MB975.namprd05.prod.outlook.com>
-References: <87wq3s5j49.fsf@gmail.com>	<20150211143400.7e52be2a@opensuse.site>
-	<CAEvUa7mt4jc9Xj7WW2kUje2QWTD0XgJcLXGM_+-gQTAqpur8Mg@mail.gmail.com>
-In-Reply-To: <CAEvUa7mt4jc9Xj7WW2kUje2QWTD0XgJcLXGM_+-gQTAqpur8Mg@mail.gmail.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-x-originating-ip: [66.129.239.14]
-authentication-results: gmail.com; dkim=none (message not signed)
-	header.d=none;
-x-microsoft-antispam: UriScan:;BCL:0;PCL:0;RULEID:;SRVR:DM2PR05MB366;
-x-microsoft-antispam-prvs: <DM2PR05MB366A826D3571A346E829283B4020@DM2PR05MB366.namprd05.prod.outlook.com>
-x-forefront-antispam-report: BMV:1; SFV:NSPM;
-	SFS:(10019020)(6009001)(24454002)(13464003)(51704005)(51694002)(377454003)(164054003)(106116001)(2900100001)(2950100001)(66066001)(33656002)(46102003)(99286002)(40100003)(86362001)(50986999)(122556002)(102836002)(54356999)(2656002)(19580395003)(19580405001)(62966003)(77156002)(74316001)(87936001)(77096005)(92566002);
-	DIR:OUT; SFP:1102; SCL:1; SRVR:DM2PR05MB366;
-	H:DM2PR05MB975.namprd05.prod.outlook.com; FPR:; SPF:None;
-	MLV:sfv; LANG:en; 
-x-exchange-antispam-report-test: UriScan:;
-x-exchange-antispam-report-cfa-test: BCL:0; PCL:0;
-	RULEID:(601004)(5005006)(5002010); SRVR:DM2PR05MB366; BCL:0;
-	PCL:0; RULEID:; SRVR:DM2PR05MB366; 
-x-forefront-prvs: 05177D47DC
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
-MIME-Version: 1.0
-X-OriginatorOrg: juniper.net
-X-MS-Exchange-CrossTenant-originalarrivaltime: 16 Mar 2015 18:26:29.3534 (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: bea78b3c-4cdb-4130-854a-1d193232e5f4
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM2PR05MB366
-X-detected-operating-system: by eggs.gnu.org: Windows 7 or 8
-X-Received-From: 157.56.110.148
-Cc: Prarit Bhargava <prarit@redhat.com>,
-	The development of GNU GRUB <grub-devel@gnu.org>,
-	Raghuraman Thirumalairajan <rthirumal@juniper.net>,
-	Leif Lindholm <leif.lindholm@linaro.org>,
-	Sanjay Jain <sanjayj@juniper.net>, Stu Grossman <grossman@juniper.net>
+	(envelope-from <JBeulich@suse.com>) id 1YXon7-00067I-NH
+	for grub-devel@gnu.org; Tue, 17 Mar 2015 06:32:06 -0400
+Received: from EMEA1-MTA by mail.emea.novell.com
+	with Novell_GroupWise; Tue, 17 Mar 2015 10:32:03 +0000
+Message-Id: <550810B1020000780006AA3A@mail.emea.novell.com>
+X-Mailer: Novell GroupWise Internet Agent 14.0.1 
+Date: Tue, 17 Mar 2015 10:32:01 +0000
+From: "Jan Beulich" <JBeulich@suse.com>
+To: "Daniel Kiper" <daniel.kiper@oracle.com>
+Subject: Re: [PATCH 18/18] x86: add multiboot2 protocol support for EFI
+	platforms
+References: <1422640462-28103-1-git-send-email-daniel.kiper@oracle.com>
+	<1422640462-28103-19-git-send-email-daniel.kiper@oracle.com>
+In-Reply-To: <1422640462-28103-19-git-send-email-daniel.kiper@oracle.com>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: quoted-printable
+Content-Disposition: inline
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
+X-Received-From: 130.57.118.101
+Cc: Juergen Gross <JGross@suse.com>, grub-devel@gnu.org, keir@xen.org,
+	ian.campbell@citrix.com, stefano.stabellini@eu.citrix.com,
+	andrew.cooper3@citrix.com, roy.franz@linaro.org,
+	ning.sun@intel.com, david.vrabel@citrix.com, phcoder@gmail.com,
+	xen-devel@lists.xenproject.org, qiaowei.ren@intel.com,
+	richard.l.maliszewski@intel.com, gang.wei@intel.com, fu.wei@linaro.org
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -77,52 +48,271 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 16 Mar 2015 18:26:39 -0000
+X-List-Received-Date: Tue, 17 Mar 2015 10:32:16 -0000
 
-SGVsbG8sDQoNCkp1c3Qgd2FudGVkIHRvIGNoZWNrIG9uIHRoZSBzdGF0dXMgb2YgdGhpcyBwYXRj
-aC4gSGFzIGl0IGJlZW4gYWNjZXB0ZWQgLyBtZXJnZWQ/DQoNClRoYW5rcywNCg0KUmFqYXQNCg0K
-DQo+IC0tLS0tT3JpZ2luYWwgTWVzc2FnZS0tLS0tDQo+IEZyb206IERhdmlkIE1pY2hhZWwgW21h
-aWx0bzpmZWRvcmEuZG0wQGdtYWlsLmNvbV0NCj4gU2VudDogU3VuZGF5LCBGZWJydWFyeSAxNSwg
-MjAxNSA3OjExIFBNDQo+IFRvOiBBbmRyZWkgQm9yemVua292DQo+IENjOiBUaGUgZGV2ZWxvcG1l
-bnQgb2YgR05VIEdSVUI7IFByYXJpdCBCaGFyZ2F2YTsgTGVpZiBMaW5kaG9sbTsgUmFqYXQNCj4g
-SmFpbjsgU2FuamF5IEphaW47IFJhZ2h1cmFtYW4gVGhpcnVtYWxhaXJhamFuOyBTdHUgR3Jvc3Nt
-YW4NCj4gU3ViamVjdDogUmU6IFtQQVRDSCB2Ml0gQWRkIGEgbW9kdWxlIGZvciByZXRyaWV2aW5n
-IFNNQklPUyBpbmZvcm1hdGlvbg0KPiANCj4gT24gV2VkLCBGZWIgMTEsIDIwMTUgYXQgNjozNCBB
-TSwgQW5kcmVpIEJvcnplbmtvdiA8YXJ2aWRqYWFyQGdtYWlsLmNvbT4NCj4gd3JvdGU6DQo+ID4g
-0JIgU3VuLCAwOCBGZWIgMjAxNSAxMzo1NDo0NiAtMDUwMA0KPiA+IERhdmlkIE1pY2hhZWwgPGZl
-ZG9yYS5kbTBAZ21haWwuY29tPiDQv9C40YjQtdGCOg0KPiA+PiArQGl0ZW0NCj4gPj4gK1NwZWNp
-ZnlpbmcgQG9wdGlvbnstdH0gd2lsbCBvbmx5IHByaW50IGVudHJpZXMgd2l0aCBhIG1hdGNoaW5n
-DQo+ID4+ICtAdmFye3R5cGV9LiAgVGhlIHR5cGUgY2FuIGJlIGFueSB2YWx1ZSBmcm9tIDAgdG8g
-MjU1LiAgU3BlY2lmeSBhDQo+ID4+ICt2YWx1ZSBvdXRzaWRlIHRoaXMgcmFuZ2UgdG8gbWF0Y2gg
-ZW50cmllcyB3aXRoIGFueSB0eXBlLiAgVGhlIGRlZmF1bHQgaXMgLQ0KPiAxLg0KPiA+DQo+ID4g
-SSB0aGluayBvdXQgb2YgcmFuZ2UgdmFsdWUgc2hvdWxkIHJlc3VsdCBpbiBlcnJvci4NCj4gDQo+
-IE9rYXksIGJ1dCBJIHRoaW5rIHRoZSB1c2VyIHNob3VsZCBzdGlsbCBiZSBhYmxlIHRvIHNwZWNp
-ZnkgYSB2YWx1ZSB0aGF0IGNhbg0KPiByZW1vdmUgYSBwcmV2aW91c2x5IHNwZWNpZmllZCB0eXBl
-LiAgTWF5YmUgYSBzZXBhcmF0ZSBsb25nIG9wdGlvbiAiLS1uby0NCj4gdHlwZSIgb3IgYSBtYWdp
-YyB2YWx1ZSBsaWtlICItdCBhbnkiPw0KPiANCj4gPj4gKyAgLyogV3JpdGUgdGhlIGVudHJ5J3Mg
-bWFuZGF0b3J5IGZvdXIgaGVhZGVyIGJ5dGVzLiAqLyAgbGVuZ3RoID0NCj4gPj4gKyBwdHJbMV07
-ICBncnViX3ByaW50ZiAoIkVudHJ5OiBUeXBlPTB4JTAyeCBMZW5ndGg9MHglMDJ4DQo+ID4+ICsg
-SGFuZGxlPTB4JTA0eFxuIiwNCj4gPj4gKyAgICAgICAgICAgICAgIHB0clswXSwgbGVuZ3RoLCAq
-KDEgKyAoZ3J1Yl91aW50MTZfdCAqKXB0cikpOw0KPiA+DQo+ID4gQ291bGQgeW91IHJldmVyc2Ug
-dGhlIG9yZGVyIGluIDEgKyAoZ3J1Yl91aW50MTZfdCAqKXB0ciBhbmQgaW4gb3RoZXINCj4gPiBw
-bGFjZXMgdG9vPw0KPiANCj4gSSdsbCByZXBsYWNlIGFsbCB0aGVzZSBwb2ludGVyIGNhc3RzK2Rl
-cmVmZXJlbmNlcyB3aXRoIGZ1bmN0aW9ucyB0aGF0IGF2b2lkDQo+IGFsaWdubWVudCBpc3N1ZXMu
-DQo+IA0KPiA+PiArICAvKiBEdW1wIG9mIHRoZSBmb3JtYXR0ZWQgYXJlYSAoaW5jbHVkaW5nIHRo
-ZSBoZWFkZXIpIGluIGhleC4gKi8NCj4gPj4gKyBncnViX3ByaW50ZiAoIiBIZXggRHVtcDogIik7
-ICB3aGlsZSAobGVuZ3RoLS0gPiAwKQ0KPiA+PiArICAgIGdydWJfcHJpbnRmICgiJTAyeCIsICpw
-dHIrKyk7DQo+ID4+ICsgIGdydWJfcHJpbnRmICgiXG4iKTsNCj4gPj4gKw0KPiA+PiArICAvKiBQ
-cmludCBlYWNoIHN0cmluZyBmb3VuZCBpbiB0aGUgYXBwZW5kZWQgc3RyaW5nIGxpc3QuICovICB3
-aGlsZQ0KPiA+PiArIChwdHJbMF0gIT0gMCB8fCBwdHJbMV0gIT0gMCkNCj4gPg0KPiA+IEkgd29u
-ZGVyIGRvIHdlIGhhdmUgYW55IGFkIGhvYyB3YXkgdG8gbGltaXQgaXQ/IEl0IGxvb2tzIGxpa2Ug
-TGludXgNCj4gPiBrZXJuZWwgZG9lcyBtb3JlIHNhbml0eSBjaGVja3MgYW5kIGRvZXMgbm90IGJs
-aW5kbHkgdHJ1c3QgZGF0YS4NCj4gDQo+IFRoZSBlbnRyeSBwb2ludCBzdHJ1Y3R1cmUgaGFzIGEg
-dHdvLWJ5dGUgZmllbGQgZm9yIHRvdGFsIFNNQklPUyB0YWJsZSBsZW5ndGgsDQo+IHNvIHRoYXQg
-Y2FuIHB1dCBhbiB1cHBlciBsaW1pdCBvbiB0aGUgc3RyaW5nIHNldHMuDQo+IA0KPiA+DQo+IA0K
-PiBUaGFua3MgZm9yIHRoZSBkZXRhaWxlZCByZXZpZXcuICBJIGhvcGUgdG8gYmUgYWJsZSB0byBi
-ZSBhYmxlIHRvIHNlbmQgYSBuZXcNCj4gcmV2aXNpb24gbGF0ZXIgaW4gdGhlIHdlZWsuDQo+IA0K
-PiBTaWRlIG5vdGU6IEEgbmV3IG1ham9yIHZlcnNpb24gb2YgdGhlIFNNQklPUyBzcGVjaWZpY2F0
-aW9uIHdhcyBwb3N0ZWQgbGFzdA0KPiB3ZWVrIHdoaWNoIGluY2x1ZGVzIDY0LWJpdCBhZGRyZXNz
-ZXMgYW5kIHN1Y2guICBJJ20gbm90IHBsYW5uaW5nIHRvIHRyeSB0bw0KPiBhZGQgdGhpcyBhdCB0
-aGUgbW9tZW50LCB1bmxlc3MgYW55b25lIGhhcyBhIG5lZWQgZm9yIGl0Lg0KPiANCj4gVGhhbmtz
-Lg0KPiANCj4gRGF2aWQNCg==
+>>> On 30.01.15 at 18:54, <daniel.kiper@oracle.com> wrote:
+> @@ -94,6 +111,17 @@ ENTRY(start)
+>  gdt_boot_descr:
+>          .word   6*8-1
+>          .long   sym_phys(trampoline_gdt)
+> +        .long   0 /* Needed for 64-bit lgdt */
+> +
+> +cs32_switch_addr:
+> +        .long   sym_phys(cs32_switch)
+> +        .long   BOOT_CS32
+> +
+> +efi_st:
+> +        .quad   0
+> +
+> +efi_ih:
+> +        .quad   0
+> =20
+>  .Lbad_cpu_msg: .asciz "ERR: Not a 64-bit CPU!"
+>  .Lbad_ldr_msg: .asciz "ERR: Not a Multiboot bootloader!"
+> @@ -124,6 +152,133 @@ print_err:
+>  .Lhalt: hlt
+>          jmp     .Lhalt
+> =20
+> +        .code64
+> +
+> +__efi64_start:
+> +        cld
+> +
+> +        /* Bootloaders may set multiboot[12].mem_lower to a nonzero =
+value */
+> +        xor     %edx,%edx
+> +
+> +        /* Check for Multiboot2 bootloader */
+> +        cmp     $MULTIBOOT2_BOOTLOADER_MAGIC,%eax
+> +        je      efi_multiboot2_proto
+> +
+> +        jmp     not_multiboot
+> +
+> +efi_multiboot2_proto:
+
+jne not_multiboot (and efi_multiboot2_proto dropped altogether)
+
+> +        /* Skip Multiboot2 information fixed part */
+> +        lea     MB2_fixed_sizeof(%ebx),%ecx
+
+Let's please not add more assumptions than necessary about stuff
+being below 4G.
+
+> +
+> +0:
+> +        /* Get mem_lower from Multiboot2 information */
+> +        cmpl    $MULTIBOOT2_TAG_TYPE_BASIC_MEMINFO,(%ecx)
+> +        jne     1f
+> +
+> +        mov     MB2_mem_lower(%ecx),%edx
+> +        jmp     4f
+> +
+> +1:
+> +        /* Get EFI SystemTable address from Multiboot2 information */
+> +        cmpl    $MULTIBOOT2_TAG_TYPE_EFI64,(%ecx)
+> +        jne     2f
+> +
+> +        lea     MB2_efi64_st(%ecx),%esi
+> +        lea     efi_st(%rip),%edi
+> +        movsq
+
+A simple pair of mov-s please, assuming all of this really needs to be
+done in assembly in the first place. Also please use .L<name> labels
+in this assembly coded switch statement to ease reading.
+
+> +
+> +        /* Do not go into real mode on EFI platform */
+> +        movb    $1,skip_realmode(%rip)
+> +
+> +        jmp     4f
+> +
+> +2:
+> +        /* Get EFI ImageHandle address from Multiboot2 information */
+> +        cmpl    $MULTIBOOT2_TAG_TYPE_EFI64_IH,(%ecx)
+> +        jne     3f
+> +
+> +        lea     MB2_efi64_ih(%ecx),%esi
+> +        lea     efi_ih(%rip),%edi
+> +        movsq
+> +        jmp     4f
+> +
+> +3:
+> +        /* Is it the end of Multiboot2 information? */
+> +        cmpl    $MULTIBOOT2_TAG_TYPE_END,(%ecx)
+> +        je      run_bs
+> +
+> +4:
+
+Please switch the order so that 2 can fall through into 4 (and you
+then won't need the run_bs label, which otherwise should also
+becom .Lrun_bs).
+
+> +        /* Go to next Multiboot2 information tag */
+> +        add     MB2_tag_size(%ecx),%ecx
+> +        add     $(MULTIBOOT2_TAG_ALIGN-1),%ecx
+> +        and     $~(MULTIBOOT2_TAG_ALIGN-1),%ecx
+> +        jmp     0b
+> +
+> +run_bs:
+> +        push    %rax
+> +        push    %rdx
+> +
+> +        /* Initialize BSS (no nasty surprises!) */
+> +        lea     __bss_start(%rip),%rdi
+> +        lea     _end(%rip),%rcx
+> +        sub     %rdi,%rcx
+> +        xor     %rax,%rax
+> +        rep     stosb
+
+rep stosb
+
+> +
+> +        mov     efi_ih(%rip),%rdi   /* EFI ImageHandle */
+> +        mov     efi_st(%rip),%rsi   /* EFI SystemTable */
+> +        call    efi_multiboot2
+
+With efi_multiboot2 being a C function it really looks like much of the
+above doesn't need to be done in assembly.
+
+> +
+> +        pop     %rcx
+> +        pop     %rax
+> +
+> +        shl     $10-4,%rcx          /* Convert multiboot2.mem_lower to =
+bytes/16 */
+> +
+> +        cli
+> +
+> +        /* Initialise GDT */
+> +        lgdt    gdt_boot_descr(%rip)
+> +
+> +        /* Reload code selector */
+> +        ljmpl   *cs32_switch_addr(%rip)
+> +
+> +        .code32
+> +
+> +cs32_switch:
+> +        /* Initialise basic data segments */
+> +        mov     $BOOT_DS,%edx
+> +        mov     %edx,%ds
+> +        mov     %edx,%es
+> +        mov     %edx,%fs
+> +        mov     %edx,%gs
+> +        mov     %edx,%ss
+> +
+> +        mov     $sym_phys(cpu0_stack)+1024,%esp
+> +
+> +        /* Disable paging */
+> +        mov     %cr0,%edx
+> +        and     $(~X86_CR0_PG),%edx
+> +        mov     %edx,%cr0
+> +
+> +        push    %eax
+> +        push    %ecx
+> +
+> +        /* Disable Long Mode */
+> +        mov     $MSR_EFER,%ecx
+> +        rdmsr
+> +        and     $(~EFER_LME),%eax
+> +        wrmsr
+
+I don't think this is really needed.
+
+> +
+> +        pop     %ecx
+> +        pop     %eax
+> +
+> +        /* Turn off PAE */
+> +        mov     %cr4,%edx
+> +        and     $(~X86_CR4_PAE),%edx
+> +        mov     %edx,%cr4
+
+Nor this.
+
+> @@ -179,7 +334,7 @@ multiboot2_proto:
+>          and     $~(MULTIBOOT2_TAG_ALIGN-1),%ecx
+>          jmp     0b
+> =20
+> -trampoline_setup:
+> +bios_platform:
+>          /* Set up trampoline segment 64k below EBDA */
+
+This is still trampoline setup code, so it's not clear why you rename
+the label. If you need another named label ...
+
+> @@ -195,12 +350,13 @@ trampoline_setup:
+>           * multiboot structure (if available) and use the smallest.
+>           */
+>          cmp     $0x100,%edx         /* is the multiboot value too =
+small? */
+> -        jb      2f                  /* if so, do not use it */
+> +        jb      trampoline_setup    /* if so, do not use it */
+>          shl     $10-4,%edx
+>          cmp     %ecx,%edx           /* compare with BDA value */
+>          cmovb   %edx,%ecx           /* and use the smaller */
+> =20
+> -2:      /* Reserve 64kb for the trampoline */
+> +trampoline_setup:
+> +        /* Reserve 64kb for the trampoline */
+
+... here, then give it a name descriptive to the specific purpose
+you have.
+
+> @@ -215,6 +371,9 @@ trampoline_setup:
+>          call    reloc               /* %ecx contains trampoline address =
+*/
+>          mov     %eax,sym_phys(multiboot_ptr)
+> =20
+> +        cmpb    $1,sym_phys(skip_realmode)
+> +        je      1f
+> +
+>          /* Initialize BSS (no nasty surprises!) */
+
+As the checked variable is completely unrelated to the purpose of
+the code skipped, the code being added needs a comment.
+
+> --- a/xen/arch/x86/setup.c
+> +++ b/xen/arch/x86/setup.c
+> @@ -663,20 +663,23 @@ void __init noreturn __start_xen(unsigned long =
+mbi_p)
+>      if ( ((unsigned long)cpu0_stack & (STACK_SIZE-1)) !=3D 0 )
+>          panic("Misaligned CPU0 stack.");
+> =20
+> -    if ( efi_loader )
+> +    if ( efi_platform )
+>      {
+> -        set_pdx_range(xen_phys_start >> PAGE_SHIFT,
+> -                      (xen_phys_start + BOOTSTRAP_MAP_BASE) >> =
+PAGE_SHIFT);
+> +        if ( efi_loader )
+> +        {
+> +            set_pdx_range(xen_phys_start >> PAGE_SHIFT,
+> +                          (xen_phys_start + BOOTSTRAP_MAP_BASE) >> =
+PAGE_SHIFT);
+> =20
+> -        /* Clean up boot loader identity mappings. */
+> -        destroy_xen_mappings(xen_phys_start,
+> -                             xen_phys_start + BOOTSTRAP_MAP_BASE);
+> +            /* Clean up boot loader identity mappings. */
+> +            destroy_xen_mappings(xen_phys_start,
+> +                                 xen_phys_start + BOOTSTRAP_MAP_BASE);
+> =20
+> -        /* Make boot page tables match non-EFI boot. */
+> -        l3_bootmap[l3_table_offset(BOOTSTRAP_MAP_BASE)] =3D
+> -            l3e_from_paddr(__pa(l2_bootmap), __PAGE_HYPERVISOR);
+> +            /* Make boot page tables match non-EFI boot. */
+> +            l3_bootmap[l3_table_offset(BOOTSTRAP_MAP_BASE)] =3D
+> +                l3e_from_paddr(__pa(l2_bootmap), __PAGE_HYPERVISOR);
+> +        }
+> =20
+> -        memmap_type =3D loader;
+> +        memmap_type =3D "EFI";
+>      }
+
+Please try to limit the churn you cause on existing code: Afaict all
+you really need is the insertion of another else if (along with the
+switch from efi_loader to efi_platform, which is subject to change
+due to comments on earlier patches anyway).
+
+Jan
 
