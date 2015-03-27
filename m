@@ -1,30 +1,31 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1YbUPu-0007JY-Rs
-	for mharc-grub-devel@gnu.org; Fri, 27 Mar 2015 09:35:18 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:54536)
+	id 1YbURH-0000kU-1H
+	for mharc-grub-devel@gnu.org; Fri, 27 Mar 2015 09:36:43 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:55024)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <JBeulich@suse.com>) id 1YbUPs-0007JO-UW
-	for grub-devel@gnu.org; Fri, 27 Mar 2015 09:35:17 -0400
+	(envelope-from <JBeulich@suse.com>) id 1YbURA-0000Xk-SJ
+	for grub-devel@gnu.org; Fri, 27 Mar 2015 09:36:41 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <JBeulich@suse.com>) id 1YbUPp-0001fE-PC
-	for grub-devel@gnu.org; Fri, 27 Mar 2015 09:35:16 -0400
-Received: from mail.emea.novell.com ([130.57.118.101]:48607)
+	(envelope-from <JBeulich@suse.com>) id 1YbUR7-00025w-MJ
+	for grub-devel@gnu.org; Fri, 27 Mar 2015 09:36:36 -0400
+Received: from mail.emea.novell.com ([130.57.118.101]:46524)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <JBeulich@suse.com>) id 1YbUPp-0001dj-HG
-	for grub-devel@gnu.org; Fri, 27 Mar 2015 09:35:13 -0400
+	(envelope-from <JBeulich@suse.com>) id 1YbUR7-00025i-Es
+	for grub-devel@gnu.org; Fri, 27 Mar 2015 09:36:33 -0400
 Received: from EMEA1-MTA by mail.emea.novell.com
-	with Novell_GroupWise; Fri, 27 Mar 2015 13:35:12 +0000
-Message-Id: <55156A9F020000780006E928@mail.emea.novell.com>
+	with Novell_GroupWise; Fri, 27 Mar 2015 13:36:32 +0000
+Message-Id: <55156AF0020000780006E92B@mail.emea.novell.com>
 X-Mailer: Novell GroupWise Internet Agent 14.0.1 
-Date: Fri, 27 Mar 2015 13:35:11 +0000
+Date: Fri, 27 Mar 2015 13:36:32 +0000
 From: "Jan Beulich" <JBeulich@suse.com>
 To: "Daniel Kiper" <daniel.kiper@oracle.com>
-Subject: Re: [PATCH 17/18] x86/efi: create new early memory allocator
+Subject: Re: [PATCH 18/18] x86: add multiboot2 protocol support for EFI
+	platforms
 References: <1422640462-28103-1-git-send-email-daniel.kiper@oracle.com>
-	<1422640462-28103-18-git-send-email-daniel.kiper@oracle.com>
-	<54F4AAB502000078000654ED@mail.emea.novell.com>
-	<20150327125701.GL8294@olila.local.net-space.pl>
-In-Reply-To: <20150327125701.GL8294@olila.local.net-space.pl>
+	<1422640462-28103-19-git-send-email-daniel.kiper@oracle.com>
+	<550810B1020000780006AA3A@mail.emea.novell.com>
+	<20150327130652.GM8294@olila.local.net-space.pl>
+In-Reply-To: <20150327130652.GM8294@olila.local.net-space.pl>
 Mime-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: quoted-printable
@@ -49,64 +50,21 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 27 Mar 2015 13:35:18 -0000
+X-List-Received-Date: Fri, 27 Mar 2015 13:36:42 -0000
 
->>> On 27.03.15 at 13:57, <daniel.kiper@oracle.com> wrote:
-> On Mon, Mar 02, 2015 at 05:23:49PM +0000, Jan Beulich wrote:
+>>> On 27.03.15 at 14:06, <daniel.kiper@oracle.com> wrote:
+> On Tue, Mar 17, 2015 at 10:32:01AM +0000, Jan Beulich wrote:
 >> >>> On 30.01.15 at 18:54, <daniel.kiper@oracle.com> wrote:
->> > +{
->> > +    void *ptr;
->> > +
->> > +    /*
->> > +     * Init __malloc_free on runtime. Static initialization
->> > +     * will not work because it puts virtual address there.
->> > +     */
->> > +    if ( __malloc_free =3D=3D NULL )
->> > +        __malloc_free =3D __malloc_mem;
->> > +
->> > +    ptr =3D __malloc_free;
->> > +
->> > +    __malloc_free +=3D size;
->> > +
->> > +    if ( __malloc_free - __malloc_mem > sizeof(__malloc_mem) )
->> > +        blexit(L"Out of static memory\r\n");
->> > +
->> > +    return ptr;
->> > +}
+>> > +        /* Skip Multiboot2 information fixed part */
+>> > +        lea     MB2_fixed_sizeof(%ebx),%ecx
 >>
->> You're ignoring alignment requirements here altogether.
+>> Let's please not add more assumptions than necessary about stuff
+>> being below 4G.
 >=20
-> I can understand why __malloc_mem should be let's say page aligned
-> but I am not sure why we should care here about alignment inside
-> of __malloc_mem array like...
->=20
->> > @@ -192,12 +218,7 @@ static void __init
->> > efi_arch_process_memory_map(EFI_SYSTEM_TABLE *SystemTable,
->> >
->> >  static void *__init efi_arch_allocate_mmap_buffer(UINTN *map_size)
->> >  {
->> > -    place_string(&mbi.mem_upper, NULL);
->> > -    mbi.mem_upper -=3D *map_size;
->> > -    mbi.mem_upper &=3D -__alignof__(EFI_MEMORY_DESCRIPTOR);
->=20
-> ...here...
+> I am not sure what do you mean by that.
 
-Specifically with the later mentioned potential for sharing this with
-ARM I think you have to make sure that things are suitably aligned,
-or else you cause aborts.
-
->> > -    if ( mbi.mem_upper < xen_phys_start )
->> > -        return NULL;
->> > -    return (void *)(long)mbi.mem_upper;
->> > +    return __malloc(*map_size);
->> >  }
->>
->> Which then even suggests that _if_ we go this route, this could be
->> shared with ARM (and hence become common code again).
->=20
-> So, go or no go this route?
-
-As long as it's being done properly, I'm not wildly opposed.
+See the 32-bit register used for addressing here (and in many more
+places)?
 
 Jan
 
