@@ -1,49 +1,36 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1YbUNm-0005XM-Cx
-	for mharc-grub-devel@gnu.org; Fri, 27 Mar 2015 09:33:06 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:54050)
+	id 1YbUPu-0007JY-Rs
+	for mharc-grub-devel@gnu.org; Fri, 27 Mar 2015 09:35:18 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:54536)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1YbUNh-0005XE-75
-	for grub-devel@gnu.org; Fri, 27 Mar 2015 09:33:05 -0400
+	(envelope-from <JBeulich@suse.com>) id 1YbUPs-0007JO-UW
+	for grub-devel@gnu.org; Fri, 27 Mar 2015 09:35:17 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1YbUNd-0000Sa-SD
-	for grub-devel@gnu.org; Fri, 27 Mar 2015 09:33:01 -0400
-Received: from aserp1040.oracle.com ([141.146.126.69]:37859)
+	(envelope-from <JBeulich@suse.com>) id 1YbUPp-0001fE-PC
+	for grub-devel@gnu.org; Fri, 27 Mar 2015 09:35:16 -0400
+Received: from mail.emea.novell.com ([130.57.118.101]:48607)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1YbUNd-0000SO-MV
-	for grub-devel@gnu.org; Fri, 27 Mar 2015 09:32:57 -0400
-Received: from aserv0021.oracle.com (aserv0021.oracle.com [141.146.126.233])
-	by aserp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
-	ESMTP id t2RDWpBd011463
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK);
-	Fri, 27 Mar 2015 13:32:51 GMT
-Received: from userv0121.oracle.com (userv0121.oracle.com [156.151.31.72])
-	by aserv0021.oracle.com (8.13.8/8.13.8) with ESMTP id t2RDWlwl014591
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=FAIL);
-	Fri, 27 Mar 2015 13:32:49 GMT
-Received: from abhmp0002.oracle.com (abhmp0002.oracle.com [141.146.116.8])
-	by userv0121.oracle.com (8.13.8/8.13.8) with ESMTP id t2RDWk1Z024841;
-	Fri, 27 Mar 2015 13:32:47 GMT
-Received: from olila.local.net-space.pl (/10.175.231.232)
-	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Fri, 27 Mar 2015 06:32:46 -0700
-Date: Fri, 27 Mar 2015 14:32:28 +0100
-From: Daniel Kiper <daniel.kiper@oracle.com>
-To: Jan Beulich <JBeulich@suse.com>
-Subject: Re: [PATCH 05/18] efi: split efi_enabled to efi_platform and
-	efi_loader
-Message-ID: <20150327133228.GN8294@olila.local.net-space.pl>
+	(envelope-from <JBeulich@suse.com>) id 1YbUPp-0001dj-HG
+	for grub-devel@gnu.org; Fri, 27 Mar 2015 09:35:13 -0400
+Received: from EMEA1-MTA by mail.emea.novell.com
+	with Novell_GroupWise; Fri, 27 Mar 2015 13:35:12 +0000
+Message-Id: <55156A9F020000780006E928@mail.emea.novell.com>
+X-Mailer: Novell GroupWise Internet Agent 14.0.1 
+Date: Fri, 27 Mar 2015 13:35:11 +0000
+From: "Jan Beulich" <JBeulich@suse.com>
+To: "Daniel Kiper" <daniel.kiper@oracle.com>
+Subject: Re: [PATCH 17/18] x86/efi: create new early memory allocator
 References: <1422640462-28103-1-git-send-email-daniel.kiper@oracle.com>
-	<1422640462-28103-6-git-send-email-daniel.kiper@oracle.com>
-	<54E76C2F0200007800062262@mail.emea.novell.com>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+	<1422640462-28103-18-git-send-email-daniel.kiper@oracle.com>
+	<54F4AAB502000078000654ED@mail.emea.novell.com>
+	<20150327125701.GL8294@olila.local.net-space.pl>
+In-Reply-To: <20150327125701.GL8294@olila.local.net-space.pl>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: quoted-printable
 Content-Disposition: inline
-In-Reply-To: <54E76C2F0200007800062262@mail.emea.novell.com>
-User-Agent: Mutt/1.5.21 (2010-09-15)
-X-Source-IP: aserv0021.oracle.com [141.146.126.233]
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
-X-Received-From: 141.146.126.69
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
+X-Received-From: 130.57.118.101
 Cc: Juergen Gross <JGross@suse.com>, grub-devel@gnu.org, keir@xen.org,
 	ian.campbell@citrix.com, stefano.stabellini@eu.citrix.com,
 	andrew.cooper3@citrix.com, roy.franz@linaro.org,
@@ -62,57 +49,65 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 27 Mar 2015 13:33:05 -0000
+X-List-Received-Date: Fri, 27 Mar 2015 13:35:18 -0000
 
-On Fri, Feb 20, 2015 at 04:17:35PM +0000, Jan Beulich wrote:
-> >>> On 30.01.15 at 18:54, <daniel.kiper@oracle.com> wrote:
-> > We need more fine grained knowledge about EFI environment and check
-> > for EFI platform and EFI loader separately to properly support
-> > multiboot2 protocol.
->
-> ... because of ... (i.e. I can't see from the description what the
-> separation is good for). Looking at the comments you placed
-> aside the variables doesn't help me either.
->
-> > In general Xen loaded by this protocol uses
-> > memory mappings and loaded modules in simliar way to Xen loaded
-> > by multiboot (v1) protocol. Hence, split efi_enabled to efi_platform
-> > and efi_loader.
->
-> And if I'm guessing things right, then introducing efi_loader but
-> leaving efi_enabled alone (only converting where needed) would
+>>> On 27.03.15 at 13:57, <daniel.kiper@oracle.com> wrote:
+> On Mon, Mar 02, 2015 at 05:23:49PM +0000, Jan Beulich wrote:
+>> >>> On 30.01.15 at 18:54, <daniel.kiper@oracle.com> wrote:
+>> > +{
+>> > +    void *ptr;
+>> > +
+>> > +    /*
+>> > +     * Init __malloc_free on runtime. Static initialization
+>> > +     * will not work because it puts virtual address there.
+>> > +     */
+>> > +    if ( __malloc_free =3D=3D NULL )
+>> > +        __malloc_free =3D __malloc_mem;
+>> > +
+>> > +    ptr =3D __malloc_free;
+>> > +
+>> > +    __malloc_free +=3D size;
+>> > +
+>> > +    if ( __malloc_free - __malloc_mem > sizeof(__malloc_mem) )
+>> > +        blexit(L"Out of static memory\r\n");
+>> > +
+>> > +    return ptr;
+>> > +}
+>>
+>> You're ignoring alignment requirements here altogether.
+>=20
+> I can understand why __malloc_mem should be let's say page aligned
+> but I am not sure why we should care here about alignment inside
+> of __malloc_mem array like...
+>=20
+>> > @@ -192,12 +218,7 @@ static void __init
+>> > efi_arch_process_memory_map(EFI_SYSTEM_TABLE *SystemTable,
+>> >
+>> >  static void *__init efi_arch_allocate_mmap_buffer(UINTN *map_size)
+>> >  {
+>> > -    place_string(&mbi.mem_upper, NULL);
+>> > -    mbi.mem_upper -=3D *map_size;
+>> > -    mbi.mem_upper &=3D -__alignof__(EFI_MEMORY_DESCRIPTOR);
+>=20
+> ...here...
 
-efi_enabled is not fortunate name for new usage. Currently it means
-that Xen binary have or does not have EFI support build in. However,
-if we build in multiboot2 protocol into xen.gz then it means that
-it can ran on legacy BIOS or EFI platform. So, I think that we
-should rename efi_enabled to efi_platform because it will mean
-that Xen runs on EFI platform or not.
+Specifically with the later mentioned potential for sharing this with
+ARM I think you have to make sure that things are suitably aligned,
+or else you cause aborts.
 
-efi_loader is used to differentiate between EFI native loader
-and multiboot2 protocol.
+>> > -    if ( mbi.mem_upper < xen_phys_start )
+>> > -        return NULL;
+>> > -    return (void *)(long)mbi.mem_upper;
+>> > +    return __malloc(*map_size);
+>> >  }
+>>
+>> Which then even suggests that _if_ we go this route, this could be
+>> shared with ARM (and hence become common code again).
+>=20
+> So, go or no go this route?
 
-> seem the right approach.
+As long as it's being done properly, I'm not wildly opposed.
 
-[...]
+Jan
 
-> > --- a/xen/include/xen/efi.h
-> > +++ b/xen/include/xen/efi.h
-> > @@ -5,7 +5,11 @@
-> >  #include <xen/types.h>
-> >  #endif
-> >
-> > -extern const bool_t efi_enabled;
-> > +/* If true then Xen runs on EFI platform. */
-> > +extern bool_t efi_platform;
-> > +
-> > +/* If true then Xen was loaded by native EFI loader as PE application. */
-> > +extern bool_t efi_loader;
->
-> I don't see why you're losing the constness.
-
-Both of them could be set during runtime. Please look above
-for more details.
-
-Daniel
 
