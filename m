@@ -1,44 +1,39 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1YfEL0-00028w-U6
-	for mharc-grub-devel@gnu.org; Mon, 06 Apr 2015 17:13:42 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:43366)
+	id 1YfVpl-0007tK-OT
+	for mharc-grub-devel@gnu.org; Tue, 07 Apr 2015 11:54:37 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:51553)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <paulepanter@users.sourceforge.net>)
-	id 1YfEKy-00028c-HS
-	for grub-devel@gnu.org; Mon, 06 Apr 2015 17:13:41 -0400
+	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1YfVpi-0007t9-V2
+	for grub-devel@gnu.org; Tue, 07 Apr 2015 11:54:35 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <paulepanter@users.sourceforge.net>)
-	id 1YfEKv-0006dq-9B
-	for grub-devel@gnu.org; Mon, 06 Apr 2015 17:13:40 -0400
-Received: from mail.gw90.de ([188.40.100.199]:46597)
+	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1YfVpe-0001Ef-JF
+	for grub-devel@gnu.org; Tue, 07 Apr 2015 11:54:34 -0400
+Received: from mail.csclub.uwaterloo.ca ([129.97.134.52]:58475)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <paulepanter@users.sourceforge.net>)
-	id 1YfEKv-0006da-2m
-	for grub-devel@gnu.org; Mon, 06 Apr 2015 17:13:37 -0400
-Received: from [37.120.72.79] (helo=mattotaupa)
-	by mail.gw90.de with esmtpsa (TLS1.2:RSA_AES_128_CBC_SHA1:128)
-	(Exim 4.80) (envelope-from <paulepanter@users.sourceforge.net>)
-	id 1YfEKj-0002AR-SN; Mon, 06 Apr 2015 21:13:26 +0000
-Message-ID: <1428354795.3395.421.camel@users.sourceforge.net>
-Subject: Read and publish firmware time stamps and boot time (was:
-	[systemd-devel] bootloader time on a non-EFI bootloader)
-From: Paul Menzel <paulepanter@users.sourceforge.net>
-To: Kay Sievers <kay@vrfy.org>
-Date: Mon, 06 Apr 2015 23:13:15 +0200
-In-Reply-To: <CAPXgP13ppfQ2CoO0PchDCN6JttUUJ5eqSEHuShw+JTr+mFR17w@mail.gmail.com>
-References: <CAFKnvs4Wd3jT0Pd2kHaBv+2QdSPGKwBCPQ1p9zaw_fXhQ16kKw@mail.gmail.com>
-	<CAPXgP13ppfQ2CoO0PchDCN6JttUUJ5eqSEHuShw+JTr+mFR17w@mail.gmail.com>
-Content-Type: multipart/signed; micalg="pgp-sha1";
-	protocol="application/pgp-signature"; 
-	boundary="=-ueEqMnst1Zx+T9bGqEXN"
-X-Mailer: Evolution 3.12.10-1 
-Mime-Version: 1.0
+	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1YfVpe-0001EZ-FM
+	for grub-devel@gnu.org; Tue, 07 Apr 2015 11:54:30 -0400
+Received: from caffeine.csclub.uwaterloo.ca (caffeine.csclub.uwaterloo.ca
+	[129.97.134.17])
+	by mail.csclub.uwaterloo.ca (Postfix) with SMTP id 638263531A;
+	Tue,  7 Apr 2015 11:54:27 -0400 (EDT)
+Received: by caffeine.csclub.uwaterloo.ca (sSMTP sendmail emulation);
+	Tue, 07 Apr 2015 11:54:27 -0400
+From: "Lennart Sorensen" <lsorense@csclub.uwaterloo.ca>
+Date: Tue, 7 Apr 2015 11:54:27 -0400
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: [PATCH] configure.ac: support -fdiagnostics-color=always
+Message-ID: <20150407155427.GA29558@csclub.uwaterloo.ca>
+References: <CAN9vWDJZO0jx0aZCB+9RCrMdAq==jbdJeK-HXLgMokO_mJJ90A@mail.gmail.com>
+	<20150406212426.6628bcf9@opensuse.site>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20150406212426.6628bcf9@opensuse.site>
+User-Agent: Mutt/1.5.21 (2010-09-15)
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6.x
-X-Received-From: 188.40.100.199
-Cc: grub-devel@gnu.org, systemd-devel@lists.freedesktop.org,
-	coreboot@coreboot.org, seabios@seabios.org,
-	linux-kernel@vger.kernel.org, syslinux@zytor.com,
-	Umut Tezduyar Lindskog <umut@tezduyar.com>
+X-Received-From: 129.97.134.52
+Cc: Michael Zimmermann <sigmaepsilon92@gmail.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -51,87 +46,51 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 06 Apr 2015 21:13:41 -0000
+X-List-Received-Date: Tue, 07 Apr 2015 15:54:36 -0000
 
-
---=-ueEqMnst1Zx+T9bGqEXN
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-[CC=E2=80=99ing coreboot, GRUB, SeaBIOS, Syslinux project and Linux kernel]
-
-Am Montag, den 16.03.2015, 11:38 +0100 schrieb Kay Sievers:
-> On Mon, Mar 16, 2015 at 11:29 AM, Umut Tezduyar Lindskog wrote:
-> > I would like to pass the time it was spent in bootloader to systemd.
-> > Is there a kernel command line to pass this information on non EFI
-> > bootloader? Or is there an another way?
+On Mon, Apr 06, 2015 at 09:24:26PM +0300, Andrei Borzenkov wrote:
+> =D0=92 Mon, 6 Apr 2015 19:33:30 +0200
+> Michael Zimmermann <sigmaepsilon92@gmail.com> =D0=BF=D0=B8=D1=88=D0=B5=D1=
+=82:
 >=20
-> No, there isn't anything I know of.
+> > ---
+> >  configure.ac | 9 +++++++++
+> >  1 file changed, 9 insertions(+)
+> >=20
+> > diff --git a/configure.ac b/configure.ac
+> > index 891c14f..1f8cb2c 100644
+> > --- a/configure.ac
+> > +++ b/configure.ac
+> > @@ -1046,6 +1046,15 @@ if test "x$grub_cv_target_cc_qn" =3D xyes; the=
+n
+> >    TARGET_CFLAGS=3D"$TARGET_CFLAGS -Qn"
+> >  fi
+> >=20
+> > +AC_CACHE_CHECK([whether option -fdiagnostics-color=3Dalways works],
+> > grub_cv_target_cc_fdiagnostics_color, [
+> > +  CFLAGS=3D"$TARGET_CFLAGS -fdiagnostics-color=3Dalways -Werror"
+> > +  AC_COMPILE_IFELSE([AC_LANG_PROGRAM([[]], [[]])],
+> > +                   [grub_cv_target_cc_fdiagnostics_color=3Dyes],
+> > +                   [grub_cv_target_cc_fdiagnostics_color=3Dno])])
+> > +if test "x$grub_cv_target_cc_fdiagnostics_color" =3D xyes; then
+> > +  TARGET_CFLAGS=3D"$TARGET_CFLAGS -fdiagnostics-color=3Dalways"
+> > +fi
+> > +
+> >  #
+> >  # Compiler features.
+> >  #
 >=20
-> The kernel boot protocol should probably be extended to accept a block
-> of values to be passed from the loader to the OS, and be exported
-> somewhere by the kernel itself to userspace.
+> I think it should be left to distribution/user. You can always run
 >=20
-> Overloading the kernel command line with that does not sound like the
-> right approach. We should not support anything like that from systemd.
+> ./configure TARGET_CFLAGS=3D"-Os -fdiagnostic-color=3Dalways"
 
-Could that approach please be discussed with all firmware, payload and
-firmware projects? For example, coreboot (and the depthcharge payload
-used on Chromebooks and Chromeboxes) already store the time stamps in
-its CBMEM, which can be read with the utility `cbmem` with `cbmem -t`
-[1] or with GRUB=E2=80=99s `coreboot_boottime` command.
+Yes please.  Having your text build logs corrupted by colour codes is
+not helpful in any way.  I didn't even know that awful option existed.
+Now if it had a =3Dauto like ls and grep and such have where if the outpu=
+t
+is a terminal, it does colour, but otherwise it does not, well then at
+least it doesn't bother people logging the output.
 
-        10 entries total:
-
-          10:start of ramstage             9
-          30:device enumeration            441 (432)
-          40:device configuration          95,357 (94,915)
-          50:device enable                 99,275 (3,918)
-          60:device initialization         109,246 (9,971)
-          70:device setup done             181,906 (72,659)
-          75:cbmem post                    182,274 (368)
-          80:write tables                  182,276 (2)
-          90:load payload                  183,873 (1,597)
-          99:selfboot jump                 283,779 (99,905)
-
-GRUB also has a `boottime` command outputting times like how long a
-module needed to load.
-
-One approach would be, that the Linux kernel has drivers to read the
-different implementations on how to store the boot time and then exports
-those to userspace.
-
-The other approach, and probably more feasible one, is that all firmware
-projects use the same standard/specification.
-
-What is actually needed? Are pairs of
-
-        project, stage name, time in milliseconds since start of program
-
-where each project gets assigned a unique ID. Do you need more data?
-
-
-Thanks,
-
-Paul
-
-
-[1] http://review.coreboot.org/gitweb?p=3Dcoreboot.git;a=3Dblob;f=3Dutil/cb=
-mem/cbmem.c;h=3D4314d3077f2f657190d9afd63234d9621c59eb91;hb=3DHEAD
-
---=-ueEqMnst1Zx+T9bGqEXN
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: This is a digitally signed message part
-Content-Transfer-Encoding: 7bit
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v2
-
-iEYEABECAAYFAlUi9vIACgkQPX1aK2wOHVh2ZwCgh96dPIDoITWOlw54KLgdwR6y
-3HYAni8tLQ9+sHP0VcKdvW2jFfrp6tO4
-=je8T
------END PGP SIGNATURE-----
-
---=-ueEqMnst1Zx+T9bGqEXN--
-
+--=20
+Len Sorensen
 
