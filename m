@@ -1,39 +1,44 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1YfVpl-0007tK-OT
-	for mharc-grub-devel@gnu.org; Tue, 07 Apr 2015 11:54:37 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:51553)
+	id 1YfenO-0001sA-EV
+	for mharc-grub-devel@gnu.org; Tue, 07 Apr 2015 21:28:46 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:55635)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1YfVpi-0007t9-V2
-	for grub-devel@gnu.org; Tue, 07 Apr 2015 11:54:35 -0400
+	(envelope-from <hpa@zytor.com>) id 1YfdFY-0004lx-CV
+	for grub-devel@gnu.org; Tue, 07 Apr 2015 19:49:45 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1YfVpe-0001Ef-JF
-	for grub-devel@gnu.org; Tue, 07 Apr 2015 11:54:34 -0400
-Received: from mail.csclub.uwaterloo.ca ([129.97.134.52]:58475)
+	(envelope-from <hpa@zytor.com>) id 1YfdFT-0003IU-Dt
+	for grub-devel@gnu.org; Tue, 07 Apr 2015 19:49:44 -0400
+Received: from terminus.zytor.com ([2001:1868:205::10]:50831)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1YfVpe-0001EZ-FM
-	for grub-devel@gnu.org; Tue, 07 Apr 2015 11:54:30 -0400
-Received: from caffeine.csclub.uwaterloo.ca (caffeine.csclub.uwaterloo.ca
-	[129.97.134.17])
-	by mail.csclub.uwaterloo.ca (Postfix) with SMTP id 638263531A;
-	Tue,  7 Apr 2015 11:54:27 -0400 (EDT)
-Received: by caffeine.csclub.uwaterloo.ca (sSMTP sendmail emulation);
-	Tue, 07 Apr 2015 11:54:27 -0400
-From: "Lennart Sorensen" <lsorense@csclub.uwaterloo.ca>
-Date: Tue, 7 Apr 2015 11:54:27 -0400
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH] configure.ac: support -fdiagnostics-color=always
-Message-ID: <20150407155427.GA29558@csclub.uwaterloo.ca>
-References: <CAN9vWDJZO0jx0aZCB+9RCrMdAq==jbdJeK-HXLgMokO_mJJ90A@mail.gmail.com>
-	<20150406212426.6628bcf9@opensuse.site>
+	(envelope-from <hpa@zytor.com>) id 1YfdFT-0003HU-0z
+	for grub-devel@gnu.org; Tue, 07 Apr 2015 19:49:39 -0400
+Received: from anacreon.sc.intel.com (jfdmzpr06-ext.jf.intel.com
+	[134.134.137.75]) (authenticated bits=0)
+	by mail.zytor.com (8.14.8/8.14.5) with ESMTP id t37MxVCQ005898
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES128-SHA bits=128 verify=NO);
+	Tue, 7 Apr 2015 15:59:32 -0700
+Message-ID: <5524614E.5090302@zytor.com>
+Date: Tue, 07 Apr 2015 15:59:26 -0700
+From: "H. Peter Anvin" <hpa@zytor.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:31.0) Gecko/20100101 Thunderbird/31.5.0
 MIME-Version: 1.0
+To: Paul Menzel <paulepanter@users.sourceforge.net>, Kay Sievers <kay@vrfy.org>
+Subject: Re: [syslinux] Read and publish firmware time stamps and boot time
+References: <CAFKnvs4Wd3jT0Pd2kHaBv+2QdSPGKwBCPQ1p9zaw_fXhQ16kKw@mail.gmail.com>
+	<CAPXgP13ppfQ2CoO0PchDCN6JttUUJ5eqSEHuShw+JTr+mFR17w@mail.gmail.com>
+	<1428354795.3395.421.camel@users.sourceforge.net>
+In-Reply-To: <1428354795.3395.421.camel@users.sourceforge.net>
 Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20150406212426.6628bcf9@opensuse.site>
-User-Agent: Mutt/1.5.21 (2010-09-15)
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6.x
-X-Received-From: 129.97.134.52
-Cc: Michael Zimmermann <sigmaepsilon92@gmail.com>
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2001:1868:205::10
+X-Mailman-Approved-At: Tue, 07 Apr 2015 21:28:45 -0400
+Cc: grub-devel@gnu.org, systemd-devel@lists.freedesktop.org,
+	coreboot@coreboot.org, seabios@seabios.org,
+	linux-kernel@vger.kernel.org, syslinux@zytor.com,
+	Umut Tezduyar Lindskog <umut@tezduyar.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -46,51 +51,20 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 07 Apr 2015 15:54:36 -0000
+X-List-Received-Date: Tue, 07 Apr 2015 23:49:45 -0000
 
-On Mon, Apr 06, 2015 at 09:24:26PM +0300, Andrei Borzenkov wrote:
-> =D0=92 Mon, 6 Apr 2015 19:33:30 +0200
-> Michael Zimmermann <sigmaepsilon92@gmail.com> =D0=BF=D0=B8=D1=88=D0=B5=D1=
-=82:
->=20
-> > ---
-> >  configure.ac | 9 +++++++++
-> >  1 file changed, 9 insertions(+)
-> >=20
-> > diff --git a/configure.ac b/configure.ac
-> > index 891c14f..1f8cb2c 100644
-> > --- a/configure.ac
-> > +++ b/configure.ac
-> > @@ -1046,6 +1046,15 @@ if test "x$grub_cv_target_cc_qn" =3D xyes; the=
-n
-> >    TARGET_CFLAGS=3D"$TARGET_CFLAGS -Qn"
-> >  fi
-> >=20
-> > +AC_CACHE_CHECK([whether option -fdiagnostics-color=3Dalways works],
-> > grub_cv_target_cc_fdiagnostics_color, [
-> > +  CFLAGS=3D"$TARGET_CFLAGS -fdiagnostics-color=3Dalways -Werror"
-> > +  AC_COMPILE_IFELSE([AC_LANG_PROGRAM([[]], [[]])],
-> > +                   [grub_cv_target_cc_fdiagnostics_color=3Dyes],
-> > +                   [grub_cv_target_cc_fdiagnostics_color=3Dno])])
-> > +if test "x$grub_cv_target_cc_fdiagnostics_color" =3D xyes; then
-> > +  TARGET_CFLAGS=3D"$TARGET_CFLAGS -fdiagnostics-color=3Dalways"
-> > +fi
-> > +
-> >  #
-> >  # Compiler features.
-> >  #
->=20
-> I think it should be left to distribution/user. You can always run
->=20
-> ./configure TARGET_CFLAGS=3D"-Os -fdiagnostic-color=3Dalways"
+On 04/06/2015 02:13 PM, Paul Menzel via Syslinux wrote:
+>>
+>> The kernel boot protocol should probably be extended to accept a block
+>> of values to be passed from the loader to the OS, and be exported
+>> somewhere by the kernel itself to userspace.
+>>
 
-Yes please.  Having your text build logs corrupted by colour codes is
-not helpful in any way.  I didn't even know that awful option existed.
-Now if it had a =3Dauto like ls and grep and such have where if the outpu=
-t
-is a terminal, it does colour, but otherwise it does not, well then at
-least it doesn't bother people logging the output.
+We have that, it is called initramfs.  It contains a sequence of binary
+blobs, each of which has a string identifier, usually known as a
+"filename".  The kernel then presents it to userspace as a "file".
 
---=20
-Len Sorensen
+	-hpa
+
+
 
