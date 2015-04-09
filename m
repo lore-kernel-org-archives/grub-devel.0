@@ -1,44 +1,32 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1YfenO-0001sA-EV
-	for mharc-grub-devel@gnu.org; Tue, 07 Apr 2015 21:28:46 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:55635)
+	id 1YgA2s-0003X8-0P
+	for mharc-grub-devel@gnu.org; Thu, 09 Apr 2015 06:50:50 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:60895)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <hpa@zytor.com>) id 1YfdFY-0004lx-CV
-	for grub-devel@gnu.org; Tue, 07 Apr 2015 19:49:45 -0400
+	(envelope-from <list@bierbaumer.net>) id 1YgA2l-0003WF-Dq
+	for grub-devel@gnu.org; Thu, 09 Apr 2015 06:50:47 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <hpa@zytor.com>) id 1YfdFT-0003IU-Dt
-	for grub-devel@gnu.org; Tue, 07 Apr 2015 19:49:44 -0400
-Received: from terminus.zytor.com ([2001:1868:205::10]:50831)
+	(envelope-from <list@bierbaumer.net>) id 1YgA2h-0001hX-P0
+	for grub-devel@gnu.org; Thu, 09 Apr 2015 06:50:43 -0400
+Received: from caelum.uberspace.de ([95.143.172.212]:54846)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <hpa@zytor.com>) id 1YfdFT-0003HU-0z
-	for grub-devel@gnu.org; Tue, 07 Apr 2015 19:49:39 -0400
-Received: from anacreon.sc.intel.com (jfdmzpr06-ext.jf.intel.com
-	[134.134.137.75]) (authenticated bits=0)
-	by mail.zytor.com (8.14.8/8.14.5) with ESMTP id t37MxVCQ005898
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES128-SHA bits=128 verify=NO);
-	Tue, 7 Apr 2015 15:59:32 -0700
-Message-ID: <5524614E.5090302@zytor.com>
-Date: Tue, 07 Apr 2015 15:59:26 -0700
-From: "H. Peter Anvin" <hpa@zytor.com>
+	(envelope-from <list@bierbaumer.net>) id 1YgA2h-0001h0-A7
+	for grub-devel@gnu.org; Thu, 09 Apr 2015 06:50:39 -0400
+Received: (qmail 13282 invoked from network); 9 Apr 2015 10:50:36 -0000
+Received: from localhost (HELO ?143.205.192.124?) (127.0.0.1)
+	by caelum.uberspace.de with SMTP; 9 Apr 2015 10:50:36 -0000
+Message-ID: <55265961.60005@bierbaumer.net>
+Date: Thu, 09 Apr 2015 12:50:09 +0200
+From: Bruno Bierbaumer <list@bierbaumer.net>
 User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:31.0) Gecko/20100101 Thunderbird/31.5.0
+	rv:31.0) Gecko/20100101 Icedove/31.6.0
 MIME-Version: 1.0
-To: Paul Menzel <paulepanter@users.sourceforge.net>, Kay Sievers <kay@vrfy.org>
-Subject: Re: [syslinux] Read and publish firmware time stamps and boot time
-References: <CAFKnvs4Wd3jT0Pd2kHaBv+2QdSPGKwBCPQ1p9zaw_fXhQ16kKw@mail.gmail.com>
-	<CAPXgP13ppfQ2CoO0PchDCN6JttUUJ5eqSEHuShw+JTr+mFR17w@mail.gmail.com>
-	<1428354795.3395.421.camel@users.sourceforge.net>
-In-Reply-To: <1428354795.3395.421.camel@users.sourceforge.net>
+To: grub-devel@gnu.org
+Subject: [PATCH] Add apple_set_os command
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2001:1868:205::10
-X-Mailman-Approved-At: Tue, 07 Apr 2015 21:28:45 -0400
-Cc: grub-devel@gnu.org, systemd-devel@lists.freedesktop.org,
-	coreboot@coreboot.org, seabios@seabios.org,
-	linux-kernel@vger.kernel.org, syslinux@zytor.com,
-	Umut Tezduyar Lindskog <umut@tezduyar.com>
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
+X-Received-From: 95.143.172.212
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -51,20 +39,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 07 Apr 2015 23:49:45 -0000
+X-List-Received-Date: Thu, 09 Apr 2015 10:50:47 -0000
 
-On 04/06/2015 02:13 PM, Paul Menzel via Syslinux wrote:
->>
->> The kernel boot protocol should probably be extended to accept a block
->> of values to be passed from the loader to the OS, and be exported
->> somewhere by the kernel itself to userspace.
->>
+Hello!
+I wanted to bring some attention to this patch:
+https://lists.gnu.org/archive/html/grub-devel/2013-12/msg00442.html
+I haven been using this patch for months and it works well.
 
-We have that, it is called initramfs.  It contains a sequence of binary
-blobs, each of which has a string identifier, usually known as a
-"filename".  The kernel then presents it to userspace as a "file".
+The current generation of dual GPU Macbook Pros turn off the integrated
+Intel GPU when any other OS than Mac OS X is booted.
+This works by MAC OS X identifying itself as a custom EFI protocol.
+The mentioned patch adds a command (apple_set_os) that fakes this OS
+identification to make all the hardware accessible.
 
-	-hpa
+It would be great if that patch could be merged so that distributions
+will contain the command without manually patching grub.
+I think the command is side-effect free as it just gets registered and
+then can be run by users who need this quirk for their hardware.
 
+References:
+https://github.com/0xbb/gpu-switch#requirements
+https://wiki.archlinux.org/index.php/MacBookPro11,x#Getting_the_integrated_intel_card_to_work_on_11.2C3
+https://bugs.launchpad.net/ubuntu/+source/grub2/+bug/1367109
+https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=781843
 
+Greetings,
+Bruno
 
