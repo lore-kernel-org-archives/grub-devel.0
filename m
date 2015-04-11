@@ -1,37 +1,51 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1YgpvN-0006e0-EO
-	for mharc-grub-devel@gnu.org; Sat, 11 Apr 2015 03:33:53 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:49967)
+	id 1Ygxk6-0003Zq-Cu
+	for mharc-grub-devel@gnu.org; Sat, 11 Apr 2015 11:54:46 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:36818)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <paulepanter@users.sourceforge.net>)
-	id 1YgpvK-0006de-Iw
-	for grub-devel@gnu.org; Sat, 11 Apr 2015 03:33:52 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1Ygxk4-0003YG-3B
+	for grub-devel@gnu.org; Sat, 11 Apr 2015 11:54:45 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <paulepanter@users.sourceforge.net>)
-	id 1YgpvH-0006FR-7o
-	for grub-devel@gnu.org; Sat, 11 Apr 2015 03:33:50 -0400
-Received: from mail.gw90.de ([188.40.100.199]:57425)
+	(envelope-from <arvidjaar@gmail.com>) id 1Ygxk0-0008KG-Tk
+	for grub-devel@gnu.org; Sat, 11 Apr 2015 11:54:44 -0400
+Received: from mail-la0-x229.google.com ([2a00:1450:4010:c03::229]:34015)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <paulepanter@users.sourceforge.net>)
-	id 1YgpvG-0006EL-Rv
-	for grub-devel@gnu.org; Sat, 11 Apr 2015 03:33:47 -0400
-Received: from [37.120.72.79] (helo=mattotaupa)
-	by mail.gw90.de with esmtpsa (TLS1.2:RSA_AES_128_CBC_SHA1:128)
-	(Exim 4.80) (envelope-from <paulepanter@users.sourceforge.net>)
-	id 1Ygpv9-0002QY-WA
-	for grub-devel@gnu.org; Sat, 11 Apr 2015 07:33:40 +0000
-Message-ID: <1428737611.2456.42.camel@users.sourceforge.net>
-Subject: make check: Tests for platform coreboot using temporary files fail
-From: Paul Menzel <paulepanter@users.sourceforge.net>
-To: grub-devel@gnu.org
-Date: Sat, 11 Apr 2015 09:33:31 +0200
-Content-Type: multipart/signed; micalg="pgp-sha1";
-	protocol="application/pgp-signature"; 
-	boundary="=-/h87sVx6TUFSksjb1jp3"
-X-Mailer: Evolution 3.12.10-1 
-Mime-Version: 1.0
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6.x
-X-Received-From: 188.40.100.199
+	(envelope-from <arvidjaar@gmail.com>) id 1Ygxk0-0008H8-L4
+	for grub-devel@gnu.org; Sat, 11 Apr 2015 11:54:40 -0400
+Received: by laat2 with SMTP id t2so31592909laa.1
+	for <grub-devel@gnu.org>; Sat, 11 Apr 2015 08:54:39 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=date:from:to:cc:subject:message-id:in-reply-to:references
+	:mime-version:content-type;
+	bh=6wtA0GxBULApPIiyrsuIvmGRu5LYEyY+7260b30HS0I=;
+	b=uGKsP6ztQlQAN4cax/GBoHtFIQc8wpNpbbsEU5klJ50omnpZ9zWjpQZasvNh7DyQ8L
+	9yYJ+iRrz6YhP44LutvX6PFlwfhsa1+aFIrwXeb42U/mWf8y/7gXEQzPJd5dMaV7DJge
+	5TbizV4zeRy8xH08ekqYkbg2wIerxlHXZ9Jn2jZptlKSoK3IFl1YqUQOnc0vxrbbeu+2
+	Le5St+wHnbF7cfwfGo2m36iHuBiy+VK9osfkeaw3LHgR90yCnQC0tyMZs11o2535cLQC
+	wyy6FNWg84p68joPaPdYYMFTRk+e9jrQuNqytNSxWwHvgzhAlPtv+/o+/3CUiVYSGvAi
+	WFRA==
+X-Received: by 10.152.203.134 with SMTP id kq6mr5992266lac.110.1428767679461; 
+	Sat, 11 Apr 2015 08:54:39 -0700 (PDT)
+Received: from opensuse.site (ppp91-76-14-38.pppoe.mtu-net.ru. [91.76.14.38])
+	by mx.google.com with ESMTPSA id j3sm469111laf.22.2015.04.11.08.54.37
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Sat, 11 Apr 2015 08:54:38 -0700 (PDT)
+Date: Sat, 11 Apr 2015 18:54:32 +0300
+From: Andrei Borzenkov <arvidjaar@gmail.com>
+To: Paul Menzel <paulepanter@users.sourceforge.net>
+Subject: Re: make check: Tests for platform coreboot using temporary files fail
+Message-ID: <20150411185432.559f243a@opensuse.site>
+In-Reply-To: <1428737611.2456.42.camel@users.sourceforge.net>
+References: <1428737611.2456.42.camel@users.sourceforge.net>
+X-Mailer: Claws Mail 3.11.0 (GTK+ 2.24.27; x86_64-suse-linux-gnu)
+MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha1;
+	boundary="Sig_/JGrntDzSrgIEQii.9wPUYH6";
+	protocol="application/pgp-signature"
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2a00:1450:4010:c03::229
+Cc: grub-devel@gnu.org
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -44,252 +58,108 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 11 Apr 2015 07:33:52 -0000
+X-List-Received-Date: Sat, 11 Apr 2015 15:54:45 -0000
 
-
---=-/h87sVx6TUFSksjb1jp3
-Content-Type: multipart/mixed; boundary="=-eqYljDKe3YQvA9kJ8KrA"
-
-
---=-eqYljDKe3YQvA9kJ8KrA
-Content-Type: text/plain; charset="UTF-8"
+--Sig_/JGrntDzSrgIEQii.9wPUYH6
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-Dear GRUB developers,
+=D0=92 Sat, 11 Apr 2015 09:33:31 +0200
+Paul Menzel <paulepanter@users.sourceforge.net> =D0=BF=D0=B8=D1=88=D0=B5=D1=
+=82:
 
-
-using Debian Sid/unstable, building GRUB from commit f11db3c (core:
-avoid NULL derefrence in grub_divmod64s) and running `make check`, all
-the tests using temporary files fail.
-
-        $ ./autogen.sh
-        $ ./configure --with-platform=3Dcoreboot --enable-boot-time --enabl=
-e-cache-stats --enable-dependency-tracking
-        $ make -j
-        $ LANG=3DC make check
-        [=E2=80=A6]
-        =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+> Dear GRUB developers,
+>=20
+>=20
+> using Debian Sid/unstable, building GRUB from commit f11db3c (core:
+> avoid NULL derefrence in grub_divmod64s) and running `make check`, all
+> the tests using temporary files fail.
+>=20
+>         $ ./autogen.sh
+>         $ ./configure --with-platform=3Dcoreboot --enable-boot-time --ena=
+ble-cache-stats --enable-dependency-tracking
+>         $ make -j
+>         $ LANG=3DC make check
+>         [=E2=80=A6]
+>         =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
 =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
 =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D
-        Testsuite summary for GRUB 2.02~beta2
-        =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D
+>         Testsuite summary for GRUB 2.02~beta2
+>         =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
 =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
 =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D
-        # TOTAL: 81
-        # PASS:  20
-        # SKIP:  17
-        # XFAIL: 0
-        # FAIL:  44
-        # XPASS: 0
-        # ERROR: 0
-        =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D
+>         # TOTAL: 81
+>         # PASS:  20
+>         # SKIP:  17
+>         # XFAIL: 0
+>         # FAIL:  44
+>         # XPASS: 0
+>         # ERROR: 0
+>         =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
 =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
 =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D
-        See ./test-suite.log
-        Please report to bug-grub@gnu.org
-        =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D
+>         See ./test-suite.log
+>         Please report to bug-grub@gnu.org
+>         =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
 =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
 =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D
-        [=E2=80=A6]
-        $ more test-suite.log
-        [=E2=80=A6]
-        FAIL: grub_cmd_echo
-        =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+=3D=3D=3D=3D=3D
+>         [=E2=80=A6]
+>         $ more test-suite.log
+>         [=E2=80=A6]
+>         FAIL: grub_cmd_echo
+>         =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+>=20
+>         cp: cannot stat '': No such file or directory
 
-        cp: cannot stat '': No such file or directory
-        [=E2=80=A6]
+it is due to
 
-The temporary files are present in the temporary directory, `/tmp` in my
-case. Is that expected?
+if [ x$boot =3D xcoreboot ]; then
+    imgfile=3D`mktemp "${TMPDIR:-/tmp}/tmp.XXXXXXXXXX"` || exit 1
+    cp "${GRUB_COREBOOT_ROM}" "${imgfile}"
 
-`test-suite.log` is attached.
+According to docs/grub.texi
 
+Following variables must be defined:
 
-Thanks,
+@multitable  @columnfractions .30 .65
+@item GRUB_PAYLOADS_DIR @tab directory containing the required kernels
+@item GRUB_CBFSTOOL @tab cbfstoll from Coreboot package (for coreboot platf=
+orm only)
+@item GRUB_COREBOOT_ROM @tab empty Coreboot ROM
+@item GRUB_QEMU_OPTS @tab additional options to be supplied to QEMU
+@end multitable
 
-Paul
+I have no experience with coreboot so I do not know what "empty
+Coreboot ROM" is.
 
---=-eqYljDKe3YQvA9kJ8KrA
-Content-Disposition: attachment; filename="test-suite.log"
-Content-Type: text/x-log; name="test-suite.log"; charset="UTF-8"
-Content-Transfer-Encoding: base64
-
-PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09CiAgIEdSVUIgMi4wMn5iZXRh
-MjogLi90ZXN0LXN1aXRlLmxvZwo9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09
-PT0KCiMgVE9UQUw6IDgxCiMgUEFTUzogIDIwCiMgU0tJUDogIDE3CiMgWEZBSUw6IDAKIyBGQUlM
-OiAgNDQKIyBYUEFTUzogMAojIEVSUk9SOiAwCgouLiBjb250ZW50czo6IDpkZXB0aDogMgoKU0tJ
-UDogZXh0MjM0X3Rlc3QKPT09PT09PT09PT09PT09PT0KCgpTS0lQOiBzcXVhc2hmc190ZXN0Cj09
-PT09PT09PT09PT09PT09PT0KCm1rc3F1YXNoZnMgbm90IGluc3RhbGxlZDsgY2Fubm90IHRlc3Qg
-c3F1YXNoZnMuCgpGQUlMOiBpc285NjYwX3Rlc3QKPT09PT09PT09PT09PT09PT09Cgp4b3JyaXNv
-IDEuMy4yIDogUm9ja1JpZGdlIGZpbGVzeXN0ZW0gbWFuaXB1bGF0b3IsIGxpYmJ1cm5pYSBwcm9q
-ZWN0LgoKRHJpdmUgY3VycmVudDogLW91dGRldiAnc3RkaW86L3RtcC90bXAuZWZXNEJQSzl0Si9q
-b2xpZXRfNTEyXzUxMl8xXzAuaW1nJwpNZWRpYSBjdXJyZW50OiBzdGRpbyBmaWxlLCBvdmVyd3Jp
-dGVhYmxlCk1lZGlhIHN0YXR1cyA6IGlzIGJsYW5rCk1lZGlhIHN1bW1hcnk6IDAgc2Vzc2lvbnMs
-IDAgZGF0YSBibG9ja3MsIDAgZGF0YSwgOTU5M20gZnJlZQp4b3JyaXNvIDogV0FSTklORyA6IC12
-b2xpZCB0ZXh0IHByb2JsZW1hdGljIGFzIGF1dG9tYXRpYyBtb3VudCBwb2ludCBuYW1lCnhvcnJp
-c28gOiBXQVJOSU5HIDogLXZvbGlkIHRleHQgaXMgdG9vIGxvbmcgZm9yIEpvbGlldCAoMzIgPiAx
-NikKeG9ycmlzbyA6IFdBUk5JTkcgOiAtdm9saWQgdGV4dCBkb2VzIG5vdCBjb21wbHkgdG8gSVNP
-IDk2NjAgLyBFQ01BIDExOSBydWxlcwpBZGRlZCB0byBJU08gaW1hZ2U6IGRpcmVjdG9yeSAnLyc9
-Jy90bXAvdG1wLmVmVzRCUEs5dEovbWFzdGVyJwp4b3JyaXNvIDogVVBEQVRFIDogMjMxIGZpbGVz
-IGFkZGVkIGluIDEgc2Vjb25kcwp4b3JyaXNvIDogVVBEQVRFIDogMjMxIGZpbGVzIGFkZGVkIGlu
-IDEgc2Vjb25kcwp4b3JyaXNvIDogVVBEQVRFIDogIDI2LjQ5JSBkb25lCnhvcnJpc28gOiBVUERB
-VEUgOiAgNjUuNDUlIGRvbmUKeG9ycmlzbyA6IFVQREFURSA6ICA5Ny44OCUgZG9uZQpJU08gaW1h
-Z2UgcHJvZHVjZWQ6IDIxNTYxIHNlY3RvcnMKV3JpdHRlbiB0byBtZWRpdW0gOiAyMTU2MSBzZWN0
-b3JzIGF0IExCQSAwCldyaXRpbmcgdG8gJ3N0ZGlvOi90bXAvdG1wLmVmVzRCUEs5dEovam9saWV0
-XzUxMl81MTJfMV8wLmltZycgY29tcGxldGVkIHN1Y2Nlc3NmdWxseS4KCkRldmljZSBwcm9jOiBG
-aWxlc3lzdGVtIHR5cGUgcHJvY2ZzIC0gU2VjdG9yIHNpemUgNTEyQiAtIFRvdGFsIHNpemUgMEtp
-QgpEZXZpY2UgbG9vcDA6IEZpbGVzeXN0ZW0gdHlwZSBpc285NjYwIC0gTGFiZWwgYGc7L19fX19f
-X19fX19fX18nIC0gTGFzdCBtb2RpZmljYXRpb24gdGltZSAyMDE1LTA0LTExIDA3OjA1OjIzIFNh
-dHVyZGF5LCBVVUlEIDIwMTUtMDQtMTEtMDctMDUtMjMtMDAgLSBTZWN0b3Igc2l6ZSA1MTJCIC0g
-VG90YWwgc2l6ZSA0MzEyMktpQgpEZXZpY2UgaG9zdDogRmlsZXN5c3RlbSB0eXBlIGhvc3RmcyAt
-IFNlY3RvciBzaXplIDUxMkIgLSBUb3RhbCBzaXplIDBLaUIKCklMSVNUIEZBSUwKRElSICAgICAg
-ICAgIDIwMTUwNDExMDcwNTIzIC4vCkRJUiAgICAgICAgICAyMDE1MDQxMTA3MDUyMyAuLi8KNTI0
-Mjg4MCAgICAgIDIwMTUwNDExMDcwNTIzIC4hIiMlQCQlJicoKSssLS48PT5ee199W11gfH4uCkRJ
-UiAgICAgICAgICAyMDE1MDQxMTA3MDUyMiAwLwo1MjQyODgwICAgICAgMjAxNTA0MTEwNzA1MjIg
-MS5pbWcKNTI0Mjg4MCAgICAgIDIwMTUwNDExMDcwNTIzIENhU2UKNTI0Mjg4MCAgICAgIDIwMTUw
-NDExMDcwNTIzIF9fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fXwo5Mzg4NDggICAgICAgMjAxNTA0MTEwNzA1MjMgYW1lcmljYW4t
-ZW5nbGlzaAo1MjQyODgwICAgICAgMjAxNTA0MTEwNzA1MjMgY0FzRQo1MjQyODgwICAgICAgMjAx
-NTA0MTEwNzA1MjIgaGFyZAo1MjQyODgwICAgICAgMjAxNTA0MTEwNzA1MjMgcXdlcnR6dWlvcGFz
-ZGZnaGprbHl4Y3Zibm0xMjM0NTY3ODkwcXdlcnR6dWlvcGFzZGZnaGprbHl4Y3Zibm0xMjM0NTY3
-ODkwb2lld3FmaWV3aW9xb2lxb2l1cnFydWV3cW9pdXdvaQpESVIgICAgICAgICAgMjAxNTA0MTEw
-NzA1MjIgc2Rpci8KdG90YWwgMzE2NzEKZHJ3eHIteHIteCAzIHBhdWwgcGF1bCAgICAgIDcyIDIw
-MTUwNDExMDcwNTIyLjAwMDAwMDAwMCAwCi1ydy1yLS1yLS0gMiBwYXVsIHBhdWwgNTI0Mjg4MCAy
-MDE1MDQxMTA3MDUyMi4wMDAwMDAwMDAgMS5pbWcKLXJ3LXItLXItLSAxIHBhdWwgcGF1bCA1MjQy
-ODgwIDIwMTUwNDExMDcwNTIzLjAwMDAwMDAwMCBDYVNlCi1ydy1yLS1yLS0gMSBwYXVsIHBhdWwg
-IDkzODg0OCAyMDE1MDQxMTA3MDUyMy4wMDAwMDAwMDAgYW1lcmljYW4tZW5nbGlzaAotcnctci0t
-ci0tIDEgcGF1bCBwYXVsIDUyNDI4ODAgMjAxNTA0MTEwNzA1MjMuMDAwMDAwMDAwIGNBc0UKLXJ3
-LXItLXItLSAyIHBhdWwgcGF1bCA1MjQyODgwIDIwMTUwNDExMDcwNTIyLjAwMDAwMDAwMCBoYXJk
-Ci1ydy1yLS1yLS0gMSBwYXVsIHBhdWwgNTI0Mjg4MCAyMDE1MDQxMTA3MDUyMy4wMDAwMDAwMDAg
-cXdlcnR6dWlvcGFzZGZnaGprbHl4Y3Zibm0xMjM0NTY3ODkwcXdlcnR6dWlvcGFzZGZnaGprbHl4
-Y3Zibm0xMjM0NTY3ODkwb2lld3FmaWV3aW9xb2lxb2l1cnFydWV3cW9pdXdvaQpkcnd4ci14ci14
-IDIgcGF1bCBwYXVsICAgICAgNzIgMjAxNTA0MTEwNzA1MjIuMDAwMDAwMDAwIHNkaXIKLXJ3LXIt
-LXItLSAxIHBhdWwgcGF1bCA1MjQyODgwIDIwMTUwNDExMDcwNTIzLjAwMDAwMDAwMCDDqcOgw6jD
-vMO2w6TDq8Ox0LrQuNGA0LjQu9C40YbQsOSPjOSQk+SPlc6VzrvOu863zr3Ouc66zqzkj4zkkJPk
-j5UKClNLSVA6IGhmc3BsdXNfdGVzdAo9PT09PT09PT09PT09PT09PT0KCgpTS0lQOiBudGZzX3Rl
-c3QKPT09PT09PT09PT09PT09CgoKU0tJUDogcmVpc2VyZnNfdGVzdAo9PT09PT09PT09PT09PT09
-PT09CgoKU0tJUDogZmF0X3Rlc3QKPT09PT09PT09PT09PT0KCgpTS0lQOiBtaW5peGZzX3Rlc3QK
-PT09PT09PT09PT09PT09PT09CgoKU0tJUDogeGZzX3Rlc3QKPT09PT09PT09PT09PT0KCgpTS0lQ
-OiBuaWxmczJfdGVzdAo9PT09PT09PT09PT09PT09PQoKClNLSVA6IHJvbWZzX3Rlc3QKPT09PT09
-PT09PT09PT09PQoKZ2Vucm9tZnMgbm90IGluc3RhbGxlZDsgY2Fubm90IHRlc3Qgcm9tZnMuCgpT
-S0lQOiBleGZhdF90ZXN0Cj09PT09PT09PT09PT09PT0KCgpTS0lQOiB1ZGZfdGVzdAo9PT09PT09
-PT09PT09PQoKClNLSVA6IGhmc190ZXN0Cj09PT09PT09PT09PT09CgoKU0tJUDogamZzX3Rlc3QK
-PT09PT09PT09PT09PT0KCgpTS0lQOiBidHJmc190ZXN0Cj09PT09PT09PT09PT09PT0KCgpTS0lQ
-OiB6ZnNfdGVzdAo9PT09PT09PT09PT09PQoKCkZBSUw6IGdldHRleHRfc3RyaW5nc190ZXN0Cj09
-PT09PT09PT09PT09PT09PT09PT09PT09CgojIFNPTUUgREVTQ1JJUFRJVkUgVElUTEUuCiMgQ29w
-eXJpZ2h0IChDKSBZRUFSIFRIRSBQQUNLQUdFJ1MgQ09QWVJJR0hUIEhPTERFUgojIFRoaXMgZmls
-ZSBpcyBkaXN0cmlidXRlZCB1bmRlciB0aGUgc2FtZSBsaWNlbnNlIGFzIHRoZSBQQUNLQUdFIHBh
-Y2thZ2UuCiMgRklSU1QgQVVUSE9SIDxFTUFJTEBBRERSRVNTPiwgWUVBUi4KIwojLCBmdXp6eQpt
-c2dpZCAiIgptc2dzdHIgIiIKIlByb2plY3QtSWQtVmVyc2lvbjogUEFDS0FHRSBWRVJTSU9OXG4i
-CiJSZXBvcnQtTXNnaWQtQnVncy1UbzogXG4iCiJQT1QtQ3JlYXRpb24tRGF0ZTogMjAxNS0wNC0x
-MSAwOTowNiswMjAwXG4iCiJQTy1SZXZpc2lvbi1EYXRlOiBZRUFSLU1PLURBIEhPOk1JK1pPTkVc
-biIKIkxhc3QtVHJhbnNsYXRvcjogRlVMTCBOQU1FIDxFTUFJTEBBRERSRVNTPlxuIgoiTGFuZ3Vh
-Z2UtVGVhbTogTEFOR1VBR0UgPExMQGxpLm9yZz5cbiIKIkxhbmd1YWdlOiBcbiIKIk1JTUUtVmVy
-c2lvbjogMS4wXG4iCiJDb250ZW50LVR5cGU6IHRleHQvcGxhaW47IGNoYXJzZXQ9Q0hBUlNFVFxu
-IgoiQ29udGVudC1UcmFuc2Zlci1FbmNvZGluZzogOGJpdFxuIgoKIzogZ3J1Yi1jb3JlL2J1cy9l
-bXUvcGNpLmM6NTgKIywgYy1mb3JtYXQKbXNnaWQgIm1hcHBpbmcgMHglbGx4IGZhaWxlZCAoZXJy
-b3IgJWQpXG4iCm1zZ3N0ciAiIgoKIzogZ3J1Yi1jb3JlL29zZGVwL2xpbnV4L3BsYXRmb3JtLmM6
-NzMKbXNnaWQgIi9zeXMvZmlybXdhcmUvZWZpL2Z3X3BsYXRmb3JtX3NpemUiCm1zZ3N0ciAiIgoK
-RkFJTDogcGF0YV90ZXN0Cj09PT09PT09PT09PT09PQoKdGFyOiBSZW1vdmluZyBsZWFkaW5nIGAv
-JyBmcm9tIG1lbWJlciBuYW1lcwpjcDogY2Fubm90IHN0YXQgJyc6IE5vIHN1Y2ggZmlsZSBvciBk
-aXJlY3RvcnkKCkZBSUw6IGFoY2lfdGVzdAo9PT09PT09PT09PT09PT0KCnRhcjogUmVtb3Zpbmcg
-bGVhZGluZyBgLycgZnJvbSBtZW1iZXIgbmFtZXMKY3A6IGNhbm5vdCBzdGF0ICcnOiBObyBzdWNo
-IGZpbGUgb3IgZGlyZWN0b3J5CgpGQUlMOiB1aGNpX3Rlc3QKPT09PT09PT09PT09PT09Cgp0YXI6
-IFJlbW92aW5nIGxlYWRpbmcgYC8nIGZyb20gbWVtYmVyIG5hbWVzCmNwOiBjYW5ub3Qgc3RhdCAn
-JzogTm8gc3VjaCBmaWxlIG9yIGRpcmVjdG9yeQoKRkFJTDogb2hjaV90ZXN0Cj09PT09PT09PT09
-PT09PQoKdGFyOiBSZW1vdmluZyBsZWFkaW5nIGAvJyBmcm9tIG1lbWJlciBuYW1lcwpjcDogY2Fu
-bm90IHN0YXQgJyc6IE5vIHN1Y2ggZmlsZSBvciBkaXJlY3RvcnkKCkZBSUw6IGVoY2lfdGVzdAo9
-PT09PT09PT09PT09PT0KCnRhcjogUmVtb3ZpbmcgbGVhZGluZyBgLycgZnJvbSBtZW1iZXIgbmFt
-ZXMKY3A6IGNhbm5vdCBzdGF0ICcnOiBObyBzdWNoIGZpbGUgb3IgZGlyZWN0b3J5CgpGQUlMOiBl
-eGFtcGxlX2dydWJfc2NyaXB0X3Rlc3QKPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09Cgpj
-cDogY2Fubm90IHN0YXQgJyc6IE5vIHN1Y2ggZmlsZSBvciBkaXJlY3RvcnkKCkZBSUw6IGdydWJf
-c2NyaXB0X2V2YWwKPT09PT09PT09PT09PT09PT09PT09PQoKY3A6IGNhbm5vdCBzdGF0ICcnOiBO
-byBzdWNoIGZpbGUgb3IgZGlyZWN0b3J5CgpGQUlMOiBncnViX3NjcmlwdF90ZXN0Cj09PT09PT09
-PT09PT09PT09PT09PT0KCmNwOiBjYW5ub3Qgc3RhdCAnJzogTm8gc3VjaCBmaWxlIG9yIGRpcmVj
-dG9yeQoKRkFJTDogZ3J1Yl9zY3JpcHRfZWNobzEKPT09PT09PT09PT09PT09PT09PT09PT0KCmNw
-OiBjYW5ub3Qgc3RhdCAnJzogTm8gc3VjaCBmaWxlIG9yIGRpcmVjdG9yeQoKRkFJTDogZ3J1Yl9z
-Y3JpcHRfbGVhZGluZ193aGl0ZXNwYWNlCj09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09
-PT09PQoKY3A6IGNhbm5vdCBzdGF0ICcnOiBObyBzdWNoIGZpbGUgb3IgZGlyZWN0b3J5CgpGQUlM
-OiBncnViX3NjcmlwdF9lY2hvX2tleXdvcmRzCj09PT09PT09PT09PT09PT09PT09PT09PT09PT09
-PT0KCmNwOiBjYW5ub3Qgc3RhdCAnJzogTm8gc3VjaCBmaWxlIG9yIGRpcmVjdG9yeQoKRkFJTDog
-Z3J1Yl9zY3JpcHRfdmFyczEKPT09PT09PT09PT09PT09PT09PT09PT0KCmNwOiBjYW5ub3Qgc3Rh
-dCAnJzogTm8gc3VjaCBmaWxlIG9yIGRpcmVjdG9yeQoKRkFJTDogZ3J1Yl9zY3JpcHRfZm9yMQo9
-PT09PT09PT09PT09PT09PT09PT09CgpjcDogY2Fubm90IHN0YXQgJyc6IE5vIHN1Y2ggZmlsZSBv
-ciBkaXJlY3RvcnkKCkZBSUw6IGdydWJfc2NyaXB0X3doaWxlMQo9PT09PT09PT09PT09PT09PT09
-PT09PT0KCmNwOiBjYW5ub3Qgc3RhdCAnJzogTm8gc3VjaCBmaWxlIG9yIGRpcmVjdG9yeQoKRkFJ
-TDogZ3J1Yl9zY3JpcHRfaWYKPT09PT09PT09PT09PT09PT09PT0KCmNwOiBjYW5ub3Qgc3RhdCAn
-JzogTm8gc3VjaCBmaWxlIG9yIGRpcmVjdG9yeQoKRkFJTDogZ3J1Yl9zY3JpcHRfY29tbWVudHMK
-PT09PT09PT09PT09PT09PT09PT09PT09PT0KCmNwOiBjYW5ub3Qgc3RhdCAnJzogTm8gc3VjaCBm
-aWxlIG9yIGRpcmVjdG9yeQoKRkFJTDogZ3J1Yl9zY3JpcHRfZnVuY3Rpb25zCj09PT09PT09PT09
-PT09PT09PT09PT09PT09PQoKY3A6IGNhbm5vdCBzdGF0ICcnOiBObyBzdWNoIGZpbGUgb3IgZGly
-ZWN0b3J5CgpGQUlMOiBncnViX3NjcmlwdF9icmVhawo9PT09PT09PT09PT09PT09PT09PT09PQoK
-Y3A6IGNhbm5vdCBzdGF0ICcnOiBObyBzdWNoIGZpbGUgb3IgZGlyZWN0b3J5CgpGQUlMOiBncnVi
-X3NjcmlwdF9jb250aW51ZQo9PT09PT09PT09PT09PT09PT09PT09PT09PQoKY3A6IGNhbm5vdCBz
-dGF0ICcnOiBObyBzdWNoIGZpbGUgb3IgZGlyZWN0b3J5CgpGQUlMOiBncnViX3NjcmlwdF9zaGlm
-dAo9PT09PT09PT09PT09PT09PT09PT09PQoKY3A6IGNhbm5vdCBzdGF0ICcnOiBObyBzdWNoIGZp
-bGUgb3IgZGlyZWN0b3J5CgpGQUlMOiBncnViX3NjcmlwdF9ibG9ja2FyZwo9PT09PT09PT09PT09
-PT09PT09PT09PT09PQoKY3A6IGNhbm5vdCBzdGF0ICcnOiBObyBzdWNoIGZpbGUgb3IgZGlyZWN0
-b3J5CltdICE9IFt7IHRydWUgfV0KCkZBSUw6IGdydWJfc2NyaXB0X3NldHBhcmFtcwo9PT09PT09
-PT09PT09PT09PT09PT09PT09PT0KCmNwOiBjYW5ub3Qgc3RhdCAnJzogTm8gc3VjaCBmaWxlIG9y
-IGRpcmVjdG9yeQoKRkFJTDogZ3J1Yl9zY3JpcHRfcmV0dXJuCj09PT09PT09PT09PT09PT09PT09
-PT09PQoKY3A6IGNhbm5vdCBzdGF0ICcnOiBObyBzdWNoIGZpbGUgb3IgZGlyZWN0b3J5CgpGQUlM
-OiBncnViX2NtZF9yZWdleHAKPT09PT09PT09PT09PT09PT09PT09CgpjcDogY2Fubm90IHN0YXQg
-Jyc6IE5vIHN1Y2ggZmlsZSBvciBkaXJlY3RvcnkKCkZBSUw6IGdydWJfY21kX2RhdGUKPT09PT09
-PT09PT09PT09PT09PQoKY3A6IGNhbm5vdCBzdGF0ICcnOiBObyBzdWNoIGZpbGUgb3IgZGlyZWN0
-b3J5CgpGQUlMOiBncnViX2NtZF9zZXRfZGF0ZQo9PT09PT09PT09PT09PT09PT09PT09PQoKY3A6
-IGNhbm5vdCBzdGF0ICcnOiBObyBzdWNoIGZpbGUgb3IgZGlyZWN0b3J5CgpGQUlMOiBncnViX2Nt
-ZF9zbGVlcAo9PT09PT09PT09PT09PT09PT09PQoKY3A6IGNhbm5vdCBzdGF0ICcnOiBObyBzdWNo
-IGZpbGUgb3IgZGlyZWN0b3J5CgpGQUlMOiBncnViX3NjcmlwdF9leHBhbnNpb24KPT09PT09PT09
-PT09PT09PT09PT09PT09PT09CgpjcDogY2Fubm90IHN0YXQgJyc6IE5vIHN1Y2ggZmlsZSBvciBk
-aXJlY3RvcnkKCkZBSUw6IGdydWJfc2NyaXB0X25vdAo9PT09PT09PT09PT09PT09PT09PT0KCmNw
-OiBjYW5ub3Qgc3RhdCAnJzogTm8gc3VjaCBmaWxlIG9yIGRpcmVjdG9yeQoKRkFJTDogcGFydG1h
-cF90ZXN0Cj09PT09PT09PT09PT09PT09PQoKQ2hlY2tpbmcgTVNET1MgcGFydGl0aW9uIHR5cGVz
-Li4uCjErMCByZWNvcmRzIGluCjErMCByZWNvcmRzIG91dAouL3BhcnRtYXBfdGVzdDogbGluZSAx
-MDY6IHBhcnRlZDogY29tbWFuZCBub3QgZm91bmQKCkZBSUw6IHh6Y29tcHJlc3NfdGVzdAo9PT09
-PT09PT09PT09PT09PT09PT0KCmNwOiBjYW5ub3Qgc3RhdCAnJzogTm8gc3VjaCBmaWxlIG9yIGRp
-cmVjdG9yeQoKRkFJTDogZ3pjb21wcmVzc190ZXN0Cj09PT09PT09PT09PT09PT09PT09PQoKY3A6
-IGNhbm5vdCBzdGF0ICcnOiBObyBzdWNoIGZpbGUgb3IgZGlyZWN0b3J5CgpTS0lQOiBsem9jb21w
-cmVzc190ZXN0Cj09PT09PT09PT09PT09PT09PT09PT0KCmx6b3Agbm90IGluc3RhbGxlZDsgY2Fu
-bm90IHRlc3QgbHpvIGNvbXByZXNzaW9uLgoKRkFJTDogZ3J1Yl9jbWRfZWNobwo9PT09PT09PT09
-PT09PT09PT09CgpjcDogY2Fubm90IHN0YXQgJyc6IE5vIHN1Y2ggZmlsZSBvciBkaXJlY3RvcnkK
-CkZBSUw6IGhlbHBfdGVzdAo9PT09PT09PT09PT09PT0KCmNwOiBjYW5ub3Qgc3RhdCAnJzogTm8g
-c3VjaCBmaWxlIG9yIGRpcmVjdG9yeQoKRkFJTDogZ3J1Yl9zY3JpcHRfZ2V0dGV4dAo9PT09PT09
-PT09PT09PT09PT09PT09PT09CgpjcDogY2Fubm90IHN0YXQgJyc6IE5vIHN1Y2ggZmlsZSBvciBk
-aXJlY3RvcnkKCkZBSUw6IGdydWJfc2NyaXB0X2VzY2FwZV9jb21tYQo9PT09PT09PT09PT09PT09
-PT09PT09PT09PT09PT0KCmNwOiBjYW5ub3Qgc3RhdCAnJzogTm8gc3VjaCBmaWxlIG9yIGRpcmVj
-dG9yeQoKRkFJTDogZ3J1Yl9zY3JpcHRfc3RyY21wCj09PT09PT09PT09PT09PT09PT09PT09PQoK
-Y3A6IGNhbm5vdCBzdGF0ICcnOiBObyBzdWNoIGZpbGUgb3IgZGlyZWN0b3J5CgpGQUlMOiB0ZXN0
-X3NoYTUxMnN1bQo9PT09PT09PT09PT09PT09PT09PQoKY3A6IGNhbm5vdCBzdGF0ICcnOiBObyBz
-dWNoIGZpbGUgb3IgZGlyZWN0b3J5CkdSVUIgc2hhNTEyc3VtIG91dHB1dCBkaWQgbm90IG1hdGNo
-IHNoYTUxMnN1bSBvdXRwdXQuClNlZSBkaWZmIC11IC90bXAvdG1wLnVjR1ZwbWN0cGkgL3RtcC90
-bXAuaEk5Z2pTZ0RIOAoKRkFJTDogdGVzdF91bnNldAo9PT09PT09PT09PT09PT09CgpjcDogY2Fu
-bm90IHN0YXQgJyc6IE5vIHN1Y2ggZmlsZSBvciBkaXJlY3RvcnkKCkZBSUw6IGdydWJfZnVuY190
-ZXN0Cj09PT09PT09PT09PT09PT09PT09CgpjcDogY2Fubm90IHN0YXQgJyc6IE5vIHN1Y2ggZmls
-ZSBvciBkaXJlY3RvcnkKCkZBSUw6IGdydWJfY21kX3RyCj09PT09PT09PT09PT09PT09CgpjcDog
-Y2Fubm90IHN0YXQgJyc6IE5vIHN1Y2ggZmlsZSBvciBkaXJlY3RvcnkKCkZBSUw6IGZpbGVfZmls
-dGVyX3Rlc3QKPT09PT09PT09PT09PT09PT09PT09PQoKY3A6IGNhbm5vdCBzdGF0ICcnOiBObyBz
-dWNoIGZpbGUgb3IgZGlyZWN0b3J5Cgo=
+>         [=E2=80=A6]
+>=20
+> The temporary files are present in the temporary directory, `/tmp` in my
+> case. Is that expected?
+>=20
+> `test-suite.log` is attached.
+>=20
+>=20
+> Thanks,
+>=20
+> Paul
 
 
---=-eqYljDKe3YQvA9kJ8KrA--
-
---=-/h87sVx6TUFSksjb1jp3
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: This is a digitally signed message part
-Content-Transfer-Encoding: 7bit
+--Sig_/JGrntDzSrgIEQii.9wPUYH6
+Content-Type: application/pgp-signature
+Content-Description: OpenPGP digital signature
 
 -----BEGIN PGP SIGNATURE-----
 Version: GnuPG v2
 
-iEYEABECAAYFAlUozlIACgkQPX1aK2wOHVgh9QCfR9GKc/g9ec7E/K+8hn5ujuSo
-1z0AoIXYZm2yFJ8Wl4slWLYTj+Sf41Wv
-=QxAM
+iEYEARECAAYFAlUpQ7sACgkQR6LMutpd94x5WQCcDnUaYiOIpbV8FrMq1CUPL3To
+uyAAoKx/8YGP+zwzm/bIn/fSh/G51Gvl
+=08CZ
 -----END PGP SIGNATURE-----
 
---=-/h87sVx6TUFSksjb1jp3--
-
+--Sig_/JGrntDzSrgIEQii.9wPUYH6--
 
