@@ -1,53 +1,37 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1YgOk3-00083a-JQ
-	for mharc-grub-devel@gnu.org; Thu, 09 Apr 2015 22:32:23 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:32775)
+	id 1YgpvN-0006e0-EO
+	for mharc-grub-devel@gnu.org; Sat, 11 Apr 2015 03:33:53 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:49967)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <fu.wei@linaro.org>) id 1YgOk0-00082k-6Z
-	for grub-devel@gnu.org; Thu, 09 Apr 2015 22:32:21 -0400
+	(envelope-from <paulepanter@users.sourceforge.net>)
+	id 1YgpvK-0006de-Iw
+	for grub-devel@gnu.org; Sat, 11 Apr 2015 03:33:52 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <fu.wei@linaro.org>) id 1YgOjw-0004Eg-VS
-	for grub-devel@gnu.org; Thu, 09 Apr 2015 22:32:20 -0400
-Received: from mail-qk0-f172.google.com ([209.85.220.172]:34983)
+	(envelope-from <paulepanter@users.sourceforge.net>)
+	id 1YgpvH-0006FR-7o
+	for grub-devel@gnu.org; Sat, 11 Apr 2015 03:33:50 -0400
+Received: from mail.gw90.de ([188.40.100.199]:57425)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <fu.wei@linaro.org>) id 1YgOjw-0004EM-Rm
-	for grub-devel@gnu.org; Thu, 09 Apr 2015 22:32:16 -0400
-Received: by qkhg7 with SMTP id g7so9896973qkh.2
-	for <grub-devel@gnu.org>; Thu, 09 Apr 2015 19:32:15 -0700 (PDT)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20130820;
-	h=x-gm-message-state:mime-version:in-reply-to:references:date
-	:message-id:subject:from:to:cc:content-type;
-	bh=r8ufzfqh83vue/r3V6TkwPfUCU/DfzoGBSAvPU77RwE=;
-	b=CC1OEO6+4aPRAUNZiPgOwKLwRjSrJ9dtZsBuBY7HEK2/sAMJSwmEWdN9bAk6xSE6bi
-	oUMZE+ZutxjrounQLpPjjNl/M5e8dLv3mDkjNKfn/fvsHaTuGnOl4fHmUUjpvn6F2p33
-	PrscUM2BjmWJQhtpKIWhVRHw75NOjJUC9xPNIjHk+g2GAfZCXESgjWus0+uBYd+jCTwE
-	fiIVoi88+tJWkYXbyWVmJ7Fy0SiMnydPdP38lT80Q8Rvw/Kqna7kTIJRrc15hPWoxyc5
-	m2+C7+NdBKfcrJoNBAVIreiEHOUfbEHUiAid9QyAMlcDDnTLBS4EYmLjBUL/PoLNAcsk
-	hNAA==
-X-Gm-Message-State: ALoCoQlXEscuv4kDgfuPkncX5vKV+ncgarsChRA1awBwPawdooX4NzRHFf0JwJ5TyTf5tUS4ikMw
-MIME-Version: 1.0
-X-Received: by 10.182.165.69 with SMTP id yw5mr25368301obb.5.1428633135424;
-	Thu, 09 Apr 2015 19:32:15 -0700 (PDT)
-Received: by 10.202.106.20 with HTTP; Thu, 9 Apr 2015 19:32:15 -0700 (PDT)
-In-Reply-To: <alpine.DEB.2.02.1501261430010.13428@kaball.uk.xensource.com>
-References: <54931519.50905@linaro.org> <1420735118.19787.111.camel@citrix.com>
-	<CADyBb7v9kyHJEGo_FMYdcaVG2i0-y-HbdHeQi+-XcSOpTZGSYQ@mail.gmail.com>
-	<alpine.DEB.2.02.1501261430010.13428@kaball.uk.xensource.com>
-Date: Fri, 10 Apr 2015 10:32:15 +0800
-Message-ID: <CADyBb7s+Rpp5TZL1W+pkxrUSS28U5ovSFyHPMNNETdvk9P3xFg@mail.gmail.com>
-Subject: Re: [Linaro-uefi] [PATCH 0/5]arm64: Add multiboot support (via fdt)
-	for Xen boot
-From: Fu Wei <fu.wei@linaro.org>
-To: Stefano Stabellini <stefano.stabellini@eu.citrix.com>
-Content-Type: multipart/alternative; boundary=001a11c2d69e8d369205135592e1
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-	[fuzzy]
-X-Received-From: 209.85.220.172
-Cc: linaro-uefi <linaro-uefi@lists.linaro.org>,
-	The development of GNU GRUB <grub-devel@gnu.org>,
-	xen-devel@lists.xensource.com, Ian Campbell <Ian.Campbell@citrix.com>,
-	Jon Masters <jcm@redhat.com>
+	(envelope-from <paulepanter@users.sourceforge.net>)
+	id 1YgpvG-0006EL-Rv
+	for grub-devel@gnu.org; Sat, 11 Apr 2015 03:33:47 -0400
+Received: from [37.120.72.79] (helo=mattotaupa)
+	by mail.gw90.de with esmtpsa (TLS1.2:RSA_AES_128_CBC_SHA1:128)
+	(Exim 4.80) (envelope-from <paulepanter@users.sourceforge.net>)
+	id 1Ygpv9-0002QY-WA
+	for grub-devel@gnu.org; Sat, 11 Apr 2015 07:33:40 +0000
+Message-ID: <1428737611.2456.42.camel@users.sourceforge.net>
+Subject: make check: Tests for platform coreboot using temporary files fail
+From: Paul Menzel <paulepanter@users.sourceforge.net>
+To: grub-devel@gnu.org
+Date: Sat, 11 Apr 2015 09:33:31 +0200
+Content-Type: multipart/signed; micalg="pgp-sha1";
+	protocol="application/pgp-signature"; 
+	boundary="=-/h87sVx6TUFSksjb1jp3"
+X-Mailer: Evolution 3.12.10-1 
+Mime-Version: 1.0
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6.x
+X-Received-From: 188.40.100.199
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -60,265 +44,252 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 10 Apr 2015 02:32:22 -0000
-
---001a11c2d69e8d369205135592e1
-Content-Type: text/plain; charset=UTF-8
-
-Hi everybody,
-any suggestion for my patchset?
-Please let me know if there are some place need to be fixed or improved, if
-these patches look good to you, can they be merged?
-
-Any feedback or suggestion  is welcome! :-)
-Great thanks !
-
-On 26 January 2015 at 22:32, Stefano Stabellini <
-stefano.stabellini@eu.citrix.com> wrote:
-
-> Ping?
->
-> I think it would be great to have multiboot support in grub.
-> As a matter of fact without it grub cannot load xen on arm.
->
->
-> On Wed, 21 Jan 2015, Fu Wei wrote:
-> > Hi everybody,
-> > any suggestion for my patchset?
-> > if these patches look fine, can they be merged?
-> >
-> > Any feedback is welcome! :-)
-> > Great thanks !
-> >
-> > On 9 January 2015 at 00:38, Ian Campbell <Ian.Campbell@citrix.com>
-> wrote:
-> >       On Fri, 2014-12-19 at 01:55 +0800, Fu Wei wrote:
-> >       > Signed-off-by: Fu Wei <fu.wei@linaro.org>
-> >       > Reviewed-by: Leif Lindholm <leif.lindholm@linaro.org>
-> >
-> >       I've tested the code at
-> >       git://
-> git.linaro.org/people/fu.wei/grub.git#multiboot_xen_support_upstream_v4.0
-> >       which I believe is the same as this posting on an AMD Seattle
-> system
-> >       with a 40_custom containing:
-> >
-> >               menuentry 'Baremetal' {
-> >                       insmod gzio
-> >                       insmod part_msdos
-> >                       insmod ext2
-> >                       set root='hd0,msdos2'
-> >                       search --no-floppy --fs-uuid --set=root
-> d4178d5c-96a8-46ee-a304-0d87baa545cd
-> >                       linux /boot/vmlinuz console=ttyAMA0,115200n8
-> earlycon=pl011,0xe1010000 root=/dev/sda2 rootwait
-> >               }
-> >               menuentry 'Xen' {
-> >                       insmod gzio
-> >                       insmod part_msdos
-> >                       insmod ext2
-> >                       set root='hd0,msdos2'
-> >                       search --no-floppy --fs-uuid --set=root
-> d4178d5c-96a8-46ee-a304-0d87baa545cd
-> >                       multiboot /boot/xen no-bootscrub console=dtuart
-> conswitch=x dtuart=/smb/serial@e1010000 noreboot
-> >       sync_console dom0_mem=256M dom0_max_vcpus=1
-> >                       module /boot/vmlinuz-xen console=hvc0
-> earlycon=pl011,0xe1010000 root=/dev/sda2 rootwait
-> >               }
-> >
-> >       (my system is too confused for 10_linux or 20_linux_xen right now,
-> but I
-> >       believe this is representative of what they would emit)
-> >
-> >       The result was that I could boot both Baremetal and Xen via grub.
-> So:
-> >
-> >       Tested-by: Ian Campbell <ian.campbell@citrix.com>
-> >
-> >       I've not looked at the code (although I did review several older
-> >       iterations), would it be useful to the grub maintainers for me to
-> do so?
-> >
-> >       Ian.
-> >
-> >
-> >
-> >
-> > --
-> > Best regards,
-> >
-> > Fu Wei
-> > Software Engineer
-> > Red Hat Software (Beijing) Co.,Ltd.Shanghai Branch
-> > Ph: +86 21 61221326(direct)
-> > Ph: +86 186 2020 4684 (mobile)
-> > Room 1512, Regus One Corporate Avenue,Level 15,
-> > One Corporate Avenue,222 Hubin Road,Huangpu District,
-> > Shanghai,China 200021
-> >
-> >
->
-> _______________________________________________
-> Linaro-uefi mailing list
-> Linaro-uefi@lists.linaro.org
-> http://lists.linaro.org/mailman/listinfo/linaro-uefi
->
->
+X-List-Received-Date: Sat, 11 Apr 2015 07:33:52 -0000
 
 
--- 
-Best regards,
+--=-/h87sVx6TUFSksjb1jp3
+Content-Type: multipart/mixed; boundary="=-eqYljDKe3YQvA9kJ8KrA"
 
-Fu Wei
-Software Engineer
-Red Hat Software (Beijing) Co.,Ltd.Shanghai Branch
-Ph: +86 21 61221326(direct)
-Ph: +86 186 2020 4684 (mobile)
-Room 1512, Regus One Corporate Avenue,Level 15,
-One Corporate Avenue,222 Hubin Road,Huangpu District,
-Shanghai,China 200021
 
---001a11c2d69e8d369205135592e1
-Content-Type: text/html; charset=UTF-8
+--=-eqYljDKe3YQvA9kJ8KrA
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-<div dir=3D"ltr">Hi=C2=A0everybody,<br>
-any suggestion for my patchset? <br>Please let me know if there are some pl=
-ace need to be fixed or improved, if these patches look good to you, can th=
-ey be merged?<br>
-<br>
-Any feedback or suggestion=C2=A0 is welcome! :-)<br>Great thanks !<div clas=
-s=3D"gmail_extra"><br><div class=3D"gmail_quote">On 26 January 2015 at 22:3=
-2, Stefano Stabellini <span dir=3D"ltr">&lt;<a href=3D"mailto:stefano.stabe=
-llini@eu.citrix.com" target=3D"_blank">stefano.stabellini@eu.citrix.com</a>=
-&gt;</span> wrote:<br><blockquote class=3D"gmail_quote" style=3D"margin:0px=
- 0px 0px 0.8ex;border-left:1px solid rgb(204,204,204);padding-left:1ex"><sp=
-an class=3D"im">Ping?<br>
-<br>
-I think it would be great to have multiboot support in grub.<br>
-As a matter of fact without it grub cannot load xen on arm.<br>
-<br>
-<br>
-On Wed, 21 Jan 2015, Fu Wei wrote:<br>
-</span><div class=3D""><div class=3D"h5">&gt; Hi=C2=A0everybody,<br>
-&gt; any suggestion for my patchset?<br>
-&gt; if these patches look fine, can they be merged?<br>
-&gt;<br>
-&gt; Any feedback is welcome! :-)<br>
-&gt; Great thanks !<br>
-&gt;<br>
-&gt; On 9 January 2015 at 00:38, Ian Campbell &lt;<a href=3D"mailto:Ian.Cam=
-pbell@citrix.com">Ian.Campbell@citrix.com</a>&gt; wrote:<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0On Fri, 2014-12-19 at 01:55 +0800, Fu Wei wr=
-ote:<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0&gt; Signed-off-by: Fu Wei &lt;<a href=3D"ma=
-ilto:fu.wei@linaro.org">fu.wei@linaro.org</a>&gt;<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0&gt; Reviewed-by: Leif Lindholm &lt;<a href=
-=3D"mailto:leif.lindholm@linaro.org">leif.lindholm@linaro.org</a>&gt;<br>
-&gt;<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0I&#39;ve tested the code at<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0git://<a href=3D"http://git.linaro.org/peopl=
-e/fu.wei/grub.git#multiboot_xen_support_upstream_v4.0" target=3D"_blank">gi=
-t.linaro.org/people/fu.wei/grub.git#multiboot_xen_support_upstream_v4.0</a>=
-<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0which I believe is the same as this posting =
-on an AMD Seattle system<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0with a 40_custom containing:<br>
-&gt;<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0=C2=A0 =C2=A0 =C2=A0 =C2=A0 menuentry &#39;B=
-aremetal&#39; {<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 insmod gzio<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 insmod part_msdos<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 insmod ext2<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 set root=3D&#39;hd0,msdos2&#39;<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 search --no-floppy --fs-uuid --set=3Droot d4178d5c-96a8-46ee-=
-a304-0d87baa545cd<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 linux /boot/vmlinuz console=3DttyAMA0,115200n8 earlycon=3Dpl0=
-11,0xe1010000 root=3D/dev/sda2 rootwait<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0=C2=A0 =C2=A0 =C2=A0 =C2=A0 }<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0=C2=A0 =C2=A0 =C2=A0 =C2=A0 menuentry &#39;X=
-en&#39; {<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 insmod gzio<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 insmod part_msdos<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 insmod ext2<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 set root=3D&#39;hd0,msdos2&#39;<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 search --no-floppy --fs-uuid --set=3Droot d4178d5c-96a8-46ee-=
-a304-0d87baa545cd<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 multiboot /boot/xen no-bootscrub console=3Ddtuart conswitch=
-=3Dx dtuart=3D/smb/serial@e1010000 noreboot<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0sync_console dom0_mem=3D256M dom0_max_vcpus=
-=3D1<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 module /boot/vmlinuz-xen console=3Dhvc0 earlycon=3Dpl011,0xe1=
-010000 root=3D/dev/sda2 rootwait<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0=C2=A0 =C2=A0 =C2=A0 =C2=A0 }<br>
-&gt;<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0(my system is too confused for 10_linux or 2=
-0_linux_xen right now, but I<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0believe this is representative of what they =
-would emit)<br>
-&gt;<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0The result was that I could boot both Bareme=
-tal and Xen via grub. So:<br>
-&gt;<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0Tested-by: Ian Campbell &lt;<a href=3D"mailt=
-o:ian.campbell@citrix.com">ian.campbell@citrix.com</a>&gt;<br>
-&gt;<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0I&#39;ve not looked at the code (although I =
-did review several older<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0iterations), would it be useful to the grub =
-maintainers for me to do so?<br>
-&gt;<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0Ian.<br>
-&gt;<br>
-&gt;<br>
-&gt;<br>
-&gt;<br>
-&gt; --<br>
-&gt; Best regards,<br>
-&gt;<br>
-&gt; Fu Wei<br>
-&gt; Software Engineer<br>
-&gt; Red Hat Software (Beijing) Co.,Ltd.Shanghai Branch<br>
-&gt; Ph: <a href=3D"tel:%2B86%2021%2061221326" value=3D"+862161221326">+86 =
-21 61221326</a>(direct)<br>
-&gt; Ph: <a href=3D"tel:%2B86%20186%202020%204684" value=3D"+8618620204684"=
->+86 186 2020 4684</a> (mobile)<br>
-&gt; Room 1512, Regus One Corporate Avenue,Level 15,<br>
-&gt; One Corporate Avenue,222 Hubin Road,Huangpu District,<br>
-&gt; Shanghai,China 200021=C2=A0<br>
-&gt;<br>
-&gt; </div></div><br>_______________________________________________<br>
-Linaro-uefi mailing list<br>
-<a href=3D"mailto:Linaro-uefi@lists.linaro.org">Linaro-uefi@lists.linaro.or=
-g</a><br>
-<a href=3D"http://lists.linaro.org/mailman/listinfo/linaro-uefi" target=3D"=
-_blank">http://lists.linaro.org/mailman/listinfo/linaro-uefi</a><br>
-<br></blockquote></div><br><br clear=3D"all"><br>-- <br><div class=3D"gmail=
-_signature"><div dir=3D"ltr">Best regards,
-<br>
-<br>Fu Wei
-<br>Software Engineer
-<br>Red Hat Software (Beijing) Co.,Ltd.Shanghai Branch
-<br>Ph: +86 21 61221326(direct)
-<br>Ph: +86 186 2020 4684 (mobile)
-<br>Room 1512, Regus One Corporate Avenue,Level 15,
-<br>One Corporate Avenue,222 Hubin Road,Huangpu District,
-<br>Shanghai,China 200021=C2=A0<br></div></div>
-</div></div>
+Dear GRUB developers,
 
---001a11c2d69e8d369205135592e1--
+
+using Debian Sid/unstable, building GRUB from commit f11db3c (core:
+avoid NULL derefrence in grub_divmod64s) and running `make check`, all
+the tests using temporary files fail.
+
+        $ ./autogen.sh
+        $ ./configure --with-platform=3Dcoreboot --enable-boot-time --enabl=
+e-cache-stats --enable-dependency-tracking
+        $ make -j
+        $ LANG=3DC make check
+        [=E2=80=A6]
+        =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D
+        Testsuite summary for GRUB 2.02~beta2
+        =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D
+        # TOTAL: 81
+        # PASS:  20
+        # SKIP:  17
+        # XFAIL: 0
+        # FAIL:  44
+        # XPASS: 0
+        # ERROR: 0
+        =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D
+        See ./test-suite.log
+        Please report to bug-grub@gnu.org
+        =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D
+        [=E2=80=A6]
+        $ more test-suite.log
+        [=E2=80=A6]
+        FAIL: grub_cmd_echo
+        =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+
+        cp: cannot stat '': No such file or directory
+        [=E2=80=A6]
+
+The temporary files are present in the temporary directory, `/tmp` in my
+case. Is that expected?
+
+`test-suite.log` is attached.
+
+
+Thanks,
+
+Paul
+
+--=-eqYljDKe3YQvA9kJ8KrA
+Content-Disposition: attachment; filename="test-suite.log"
+Content-Type: text/x-log; name="test-suite.log"; charset="UTF-8"
+Content-Transfer-Encoding: base64
+
+PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09CiAgIEdSVUIgMi4wMn5iZXRh
+MjogLi90ZXN0LXN1aXRlLmxvZwo9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09
+PT0KCiMgVE9UQUw6IDgxCiMgUEFTUzogIDIwCiMgU0tJUDogIDE3CiMgWEZBSUw6IDAKIyBGQUlM
+OiAgNDQKIyBYUEFTUzogMAojIEVSUk9SOiAwCgouLiBjb250ZW50czo6IDpkZXB0aDogMgoKU0tJ
+UDogZXh0MjM0X3Rlc3QKPT09PT09PT09PT09PT09PT0KCgpTS0lQOiBzcXVhc2hmc190ZXN0Cj09
+PT09PT09PT09PT09PT09PT0KCm1rc3F1YXNoZnMgbm90IGluc3RhbGxlZDsgY2Fubm90IHRlc3Qg
+c3F1YXNoZnMuCgpGQUlMOiBpc285NjYwX3Rlc3QKPT09PT09PT09PT09PT09PT09Cgp4b3JyaXNv
+IDEuMy4yIDogUm9ja1JpZGdlIGZpbGVzeXN0ZW0gbWFuaXB1bGF0b3IsIGxpYmJ1cm5pYSBwcm9q
+ZWN0LgoKRHJpdmUgY3VycmVudDogLW91dGRldiAnc3RkaW86L3RtcC90bXAuZWZXNEJQSzl0Si9q
+b2xpZXRfNTEyXzUxMl8xXzAuaW1nJwpNZWRpYSBjdXJyZW50OiBzdGRpbyBmaWxlLCBvdmVyd3Jp
+dGVhYmxlCk1lZGlhIHN0YXR1cyA6IGlzIGJsYW5rCk1lZGlhIHN1bW1hcnk6IDAgc2Vzc2lvbnMs
+IDAgZGF0YSBibG9ja3MsIDAgZGF0YSwgOTU5M20gZnJlZQp4b3JyaXNvIDogV0FSTklORyA6IC12
+b2xpZCB0ZXh0IHByb2JsZW1hdGljIGFzIGF1dG9tYXRpYyBtb3VudCBwb2ludCBuYW1lCnhvcnJp
+c28gOiBXQVJOSU5HIDogLXZvbGlkIHRleHQgaXMgdG9vIGxvbmcgZm9yIEpvbGlldCAoMzIgPiAx
+NikKeG9ycmlzbyA6IFdBUk5JTkcgOiAtdm9saWQgdGV4dCBkb2VzIG5vdCBjb21wbHkgdG8gSVNP
+IDk2NjAgLyBFQ01BIDExOSBydWxlcwpBZGRlZCB0byBJU08gaW1hZ2U6IGRpcmVjdG9yeSAnLyc9
+Jy90bXAvdG1wLmVmVzRCUEs5dEovbWFzdGVyJwp4b3JyaXNvIDogVVBEQVRFIDogMjMxIGZpbGVz
+IGFkZGVkIGluIDEgc2Vjb25kcwp4b3JyaXNvIDogVVBEQVRFIDogMjMxIGZpbGVzIGFkZGVkIGlu
+IDEgc2Vjb25kcwp4b3JyaXNvIDogVVBEQVRFIDogIDI2LjQ5JSBkb25lCnhvcnJpc28gOiBVUERB
+VEUgOiAgNjUuNDUlIGRvbmUKeG9ycmlzbyA6IFVQREFURSA6ICA5Ny44OCUgZG9uZQpJU08gaW1h
+Z2UgcHJvZHVjZWQ6IDIxNTYxIHNlY3RvcnMKV3JpdHRlbiB0byBtZWRpdW0gOiAyMTU2MSBzZWN0
+b3JzIGF0IExCQSAwCldyaXRpbmcgdG8gJ3N0ZGlvOi90bXAvdG1wLmVmVzRCUEs5dEovam9saWV0
+XzUxMl81MTJfMV8wLmltZycgY29tcGxldGVkIHN1Y2Nlc3NmdWxseS4KCkRldmljZSBwcm9jOiBG
+aWxlc3lzdGVtIHR5cGUgcHJvY2ZzIC0gU2VjdG9yIHNpemUgNTEyQiAtIFRvdGFsIHNpemUgMEtp
+QgpEZXZpY2UgbG9vcDA6IEZpbGVzeXN0ZW0gdHlwZSBpc285NjYwIC0gTGFiZWwgYGc7L19fX19f
+X19fX19fX18nIC0gTGFzdCBtb2RpZmljYXRpb24gdGltZSAyMDE1LTA0LTExIDA3OjA1OjIzIFNh
+dHVyZGF5LCBVVUlEIDIwMTUtMDQtMTEtMDctMDUtMjMtMDAgLSBTZWN0b3Igc2l6ZSA1MTJCIC0g
+VG90YWwgc2l6ZSA0MzEyMktpQgpEZXZpY2UgaG9zdDogRmlsZXN5c3RlbSB0eXBlIGhvc3RmcyAt
+IFNlY3RvciBzaXplIDUxMkIgLSBUb3RhbCBzaXplIDBLaUIKCklMSVNUIEZBSUwKRElSICAgICAg
+ICAgIDIwMTUwNDExMDcwNTIzIC4vCkRJUiAgICAgICAgICAyMDE1MDQxMTA3MDUyMyAuLi8KNTI0
+Mjg4MCAgICAgIDIwMTUwNDExMDcwNTIzIC4hIiMlQCQlJicoKSssLS48PT5ee199W11gfH4uCkRJ
+UiAgICAgICAgICAyMDE1MDQxMTA3MDUyMiAwLwo1MjQyODgwICAgICAgMjAxNTA0MTEwNzA1MjIg
+MS5pbWcKNTI0Mjg4MCAgICAgIDIwMTUwNDExMDcwNTIzIENhU2UKNTI0Mjg4MCAgICAgIDIwMTUw
+NDExMDcwNTIzIF9fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
+X19fX19fX19fX19fX19fX19fXwo5Mzg4NDggICAgICAgMjAxNTA0MTEwNzA1MjMgYW1lcmljYW4t
+ZW5nbGlzaAo1MjQyODgwICAgICAgMjAxNTA0MTEwNzA1MjMgY0FzRQo1MjQyODgwICAgICAgMjAx
+NTA0MTEwNzA1MjIgaGFyZAo1MjQyODgwICAgICAgMjAxNTA0MTEwNzA1MjMgcXdlcnR6dWlvcGFz
+ZGZnaGprbHl4Y3Zibm0xMjM0NTY3ODkwcXdlcnR6dWlvcGFzZGZnaGprbHl4Y3Zibm0xMjM0NTY3
+ODkwb2lld3FmaWV3aW9xb2lxb2l1cnFydWV3cW9pdXdvaQpESVIgICAgICAgICAgMjAxNTA0MTEw
+NzA1MjIgc2Rpci8KdG90YWwgMzE2NzEKZHJ3eHIteHIteCAzIHBhdWwgcGF1bCAgICAgIDcyIDIw
+MTUwNDExMDcwNTIyLjAwMDAwMDAwMCAwCi1ydy1yLS1yLS0gMiBwYXVsIHBhdWwgNTI0Mjg4MCAy
+MDE1MDQxMTA3MDUyMi4wMDAwMDAwMDAgMS5pbWcKLXJ3LXItLXItLSAxIHBhdWwgcGF1bCA1MjQy
+ODgwIDIwMTUwNDExMDcwNTIzLjAwMDAwMDAwMCBDYVNlCi1ydy1yLS1yLS0gMSBwYXVsIHBhdWwg
+IDkzODg0OCAyMDE1MDQxMTA3MDUyMy4wMDAwMDAwMDAgYW1lcmljYW4tZW5nbGlzaAotcnctci0t
+ci0tIDEgcGF1bCBwYXVsIDUyNDI4ODAgMjAxNTA0MTEwNzA1MjMuMDAwMDAwMDAwIGNBc0UKLXJ3
+LXItLXItLSAyIHBhdWwgcGF1bCA1MjQyODgwIDIwMTUwNDExMDcwNTIyLjAwMDAwMDAwMCBoYXJk
+Ci1ydy1yLS1yLS0gMSBwYXVsIHBhdWwgNTI0Mjg4MCAyMDE1MDQxMTA3MDUyMy4wMDAwMDAwMDAg
+cXdlcnR6dWlvcGFzZGZnaGprbHl4Y3Zibm0xMjM0NTY3ODkwcXdlcnR6dWlvcGFzZGZnaGprbHl4
+Y3Zibm0xMjM0NTY3ODkwb2lld3FmaWV3aW9xb2lxb2l1cnFydWV3cW9pdXdvaQpkcnd4ci14ci14
+IDIgcGF1bCBwYXVsICAgICAgNzIgMjAxNTA0MTEwNzA1MjIuMDAwMDAwMDAwIHNkaXIKLXJ3LXIt
+LXItLSAxIHBhdWwgcGF1bCA1MjQyODgwIDIwMTUwNDExMDcwNTIzLjAwMDAwMDAwMCDDqcOgw6jD
+vMO2w6TDq8Ox0LrQuNGA0LjQu9C40YbQsOSPjOSQk+SPlc6VzrvOu863zr3Ouc66zqzkj4zkkJPk
+j5UKClNLSVA6IGhmc3BsdXNfdGVzdAo9PT09PT09PT09PT09PT09PT0KCgpTS0lQOiBudGZzX3Rl
+c3QKPT09PT09PT09PT09PT09CgoKU0tJUDogcmVpc2VyZnNfdGVzdAo9PT09PT09PT09PT09PT09
+PT09CgoKU0tJUDogZmF0X3Rlc3QKPT09PT09PT09PT09PT0KCgpTS0lQOiBtaW5peGZzX3Rlc3QK
+PT09PT09PT09PT09PT09PT09CgoKU0tJUDogeGZzX3Rlc3QKPT09PT09PT09PT09PT0KCgpTS0lQ
+OiBuaWxmczJfdGVzdAo9PT09PT09PT09PT09PT09PQoKClNLSVA6IHJvbWZzX3Rlc3QKPT09PT09
+PT09PT09PT09PQoKZ2Vucm9tZnMgbm90IGluc3RhbGxlZDsgY2Fubm90IHRlc3Qgcm9tZnMuCgpT
+S0lQOiBleGZhdF90ZXN0Cj09PT09PT09PT09PT09PT0KCgpTS0lQOiB1ZGZfdGVzdAo9PT09PT09
+PT09PT09PQoKClNLSVA6IGhmc190ZXN0Cj09PT09PT09PT09PT09CgoKU0tJUDogamZzX3Rlc3QK
+PT09PT09PT09PT09PT0KCgpTS0lQOiBidHJmc190ZXN0Cj09PT09PT09PT09PT09PT0KCgpTS0lQ
+OiB6ZnNfdGVzdAo9PT09PT09PT09PT09PQoKCkZBSUw6IGdldHRleHRfc3RyaW5nc190ZXN0Cj09
+PT09PT09PT09PT09PT09PT09PT09PT09CgojIFNPTUUgREVTQ1JJUFRJVkUgVElUTEUuCiMgQ29w
+eXJpZ2h0IChDKSBZRUFSIFRIRSBQQUNLQUdFJ1MgQ09QWVJJR0hUIEhPTERFUgojIFRoaXMgZmls
+ZSBpcyBkaXN0cmlidXRlZCB1bmRlciB0aGUgc2FtZSBsaWNlbnNlIGFzIHRoZSBQQUNLQUdFIHBh
+Y2thZ2UuCiMgRklSU1QgQVVUSE9SIDxFTUFJTEBBRERSRVNTPiwgWUVBUi4KIwojLCBmdXp6eQpt
+c2dpZCAiIgptc2dzdHIgIiIKIlByb2plY3QtSWQtVmVyc2lvbjogUEFDS0FHRSBWRVJTSU9OXG4i
+CiJSZXBvcnQtTXNnaWQtQnVncy1UbzogXG4iCiJQT1QtQ3JlYXRpb24tRGF0ZTogMjAxNS0wNC0x
+MSAwOTowNiswMjAwXG4iCiJQTy1SZXZpc2lvbi1EYXRlOiBZRUFSLU1PLURBIEhPOk1JK1pPTkVc
+biIKIkxhc3QtVHJhbnNsYXRvcjogRlVMTCBOQU1FIDxFTUFJTEBBRERSRVNTPlxuIgoiTGFuZ3Vh
+Z2UtVGVhbTogTEFOR1VBR0UgPExMQGxpLm9yZz5cbiIKIkxhbmd1YWdlOiBcbiIKIk1JTUUtVmVy
+c2lvbjogMS4wXG4iCiJDb250ZW50LVR5cGU6IHRleHQvcGxhaW47IGNoYXJzZXQ9Q0hBUlNFVFxu
+IgoiQ29udGVudC1UcmFuc2Zlci1FbmNvZGluZzogOGJpdFxuIgoKIzogZ3J1Yi1jb3JlL2J1cy9l
+bXUvcGNpLmM6NTgKIywgYy1mb3JtYXQKbXNnaWQgIm1hcHBpbmcgMHglbGx4IGZhaWxlZCAoZXJy
+b3IgJWQpXG4iCm1zZ3N0ciAiIgoKIzogZ3J1Yi1jb3JlL29zZGVwL2xpbnV4L3BsYXRmb3JtLmM6
+NzMKbXNnaWQgIi9zeXMvZmlybXdhcmUvZWZpL2Z3X3BsYXRmb3JtX3NpemUiCm1zZ3N0ciAiIgoK
+RkFJTDogcGF0YV90ZXN0Cj09PT09PT09PT09PT09PQoKdGFyOiBSZW1vdmluZyBsZWFkaW5nIGAv
+JyBmcm9tIG1lbWJlciBuYW1lcwpjcDogY2Fubm90IHN0YXQgJyc6IE5vIHN1Y2ggZmlsZSBvciBk
+aXJlY3RvcnkKCkZBSUw6IGFoY2lfdGVzdAo9PT09PT09PT09PT09PT0KCnRhcjogUmVtb3Zpbmcg
+bGVhZGluZyBgLycgZnJvbSBtZW1iZXIgbmFtZXMKY3A6IGNhbm5vdCBzdGF0ICcnOiBObyBzdWNo
+IGZpbGUgb3IgZGlyZWN0b3J5CgpGQUlMOiB1aGNpX3Rlc3QKPT09PT09PT09PT09PT09Cgp0YXI6
+IFJlbW92aW5nIGxlYWRpbmcgYC8nIGZyb20gbWVtYmVyIG5hbWVzCmNwOiBjYW5ub3Qgc3RhdCAn
+JzogTm8gc3VjaCBmaWxlIG9yIGRpcmVjdG9yeQoKRkFJTDogb2hjaV90ZXN0Cj09PT09PT09PT09
+PT09PQoKdGFyOiBSZW1vdmluZyBsZWFkaW5nIGAvJyBmcm9tIG1lbWJlciBuYW1lcwpjcDogY2Fu
+bm90IHN0YXQgJyc6IE5vIHN1Y2ggZmlsZSBvciBkaXJlY3RvcnkKCkZBSUw6IGVoY2lfdGVzdAo9
+PT09PT09PT09PT09PT0KCnRhcjogUmVtb3ZpbmcgbGVhZGluZyBgLycgZnJvbSBtZW1iZXIgbmFt
+ZXMKY3A6IGNhbm5vdCBzdGF0ICcnOiBObyBzdWNoIGZpbGUgb3IgZGlyZWN0b3J5CgpGQUlMOiBl
+eGFtcGxlX2dydWJfc2NyaXB0X3Rlc3QKPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09Cgpj
+cDogY2Fubm90IHN0YXQgJyc6IE5vIHN1Y2ggZmlsZSBvciBkaXJlY3RvcnkKCkZBSUw6IGdydWJf
+c2NyaXB0X2V2YWwKPT09PT09PT09PT09PT09PT09PT09PQoKY3A6IGNhbm5vdCBzdGF0ICcnOiBO
+byBzdWNoIGZpbGUgb3IgZGlyZWN0b3J5CgpGQUlMOiBncnViX3NjcmlwdF90ZXN0Cj09PT09PT09
+PT09PT09PT09PT09PT0KCmNwOiBjYW5ub3Qgc3RhdCAnJzogTm8gc3VjaCBmaWxlIG9yIGRpcmVj
+dG9yeQoKRkFJTDogZ3J1Yl9zY3JpcHRfZWNobzEKPT09PT09PT09PT09PT09PT09PT09PT0KCmNw
+OiBjYW5ub3Qgc3RhdCAnJzogTm8gc3VjaCBmaWxlIG9yIGRpcmVjdG9yeQoKRkFJTDogZ3J1Yl9z
+Y3JpcHRfbGVhZGluZ193aGl0ZXNwYWNlCj09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09
+PT09PQoKY3A6IGNhbm5vdCBzdGF0ICcnOiBObyBzdWNoIGZpbGUgb3IgZGlyZWN0b3J5CgpGQUlM
+OiBncnViX3NjcmlwdF9lY2hvX2tleXdvcmRzCj09PT09PT09PT09PT09PT09PT09PT09PT09PT09
+PT0KCmNwOiBjYW5ub3Qgc3RhdCAnJzogTm8gc3VjaCBmaWxlIG9yIGRpcmVjdG9yeQoKRkFJTDog
+Z3J1Yl9zY3JpcHRfdmFyczEKPT09PT09PT09PT09PT09PT09PT09PT0KCmNwOiBjYW5ub3Qgc3Rh
+dCAnJzogTm8gc3VjaCBmaWxlIG9yIGRpcmVjdG9yeQoKRkFJTDogZ3J1Yl9zY3JpcHRfZm9yMQo9
+PT09PT09PT09PT09PT09PT09PT09CgpjcDogY2Fubm90IHN0YXQgJyc6IE5vIHN1Y2ggZmlsZSBv
+ciBkaXJlY3RvcnkKCkZBSUw6IGdydWJfc2NyaXB0X3doaWxlMQo9PT09PT09PT09PT09PT09PT09
+PT09PT0KCmNwOiBjYW5ub3Qgc3RhdCAnJzogTm8gc3VjaCBmaWxlIG9yIGRpcmVjdG9yeQoKRkFJ
+TDogZ3J1Yl9zY3JpcHRfaWYKPT09PT09PT09PT09PT09PT09PT0KCmNwOiBjYW5ub3Qgc3RhdCAn
+JzogTm8gc3VjaCBmaWxlIG9yIGRpcmVjdG9yeQoKRkFJTDogZ3J1Yl9zY3JpcHRfY29tbWVudHMK
+PT09PT09PT09PT09PT09PT09PT09PT09PT0KCmNwOiBjYW5ub3Qgc3RhdCAnJzogTm8gc3VjaCBm
+aWxlIG9yIGRpcmVjdG9yeQoKRkFJTDogZ3J1Yl9zY3JpcHRfZnVuY3Rpb25zCj09PT09PT09PT09
+PT09PT09PT09PT09PT09PQoKY3A6IGNhbm5vdCBzdGF0ICcnOiBObyBzdWNoIGZpbGUgb3IgZGly
+ZWN0b3J5CgpGQUlMOiBncnViX3NjcmlwdF9icmVhawo9PT09PT09PT09PT09PT09PT09PT09PQoK
+Y3A6IGNhbm5vdCBzdGF0ICcnOiBObyBzdWNoIGZpbGUgb3IgZGlyZWN0b3J5CgpGQUlMOiBncnVi
+X3NjcmlwdF9jb250aW51ZQo9PT09PT09PT09PT09PT09PT09PT09PT09PQoKY3A6IGNhbm5vdCBz
+dGF0ICcnOiBObyBzdWNoIGZpbGUgb3IgZGlyZWN0b3J5CgpGQUlMOiBncnViX3NjcmlwdF9zaGlm
+dAo9PT09PT09PT09PT09PT09PT09PT09PQoKY3A6IGNhbm5vdCBzdGF0ICcnOiBObyBzdWNoIGZp
+bGUgb3IgZGlyZWN0b3J5CgpGQUlMOiBncnViX3NjcmlwdF9ibG9ja2FyZwo9PT09PT09PT09PT09
+PT09PT09PT09PT09PQoKY3A6IGNhbm5vdCBzdGF0ICcnOiBObyBzdWNoIGZpbGUgb3IgZGlyZWN0
+b3J5CltdICE9IFt7IHRydWUgfV0KCkZBSUw6IGdydWJfc2NyaXB0X3NldHBhcmFtcwo9PT09PT09
+PT09PT09PT09PT09PT09PT09PT0KCmNwOiBjYW5ub3Qgc3RhdCAnJzogTm8gc3VjaCBmaWxlIG9y
+IGRpcmVjdG9yeQoKRkFJTDogZ3J1Yl9zY3JpcHRfcmV0dXJuCj09PT09PT09PT09PT09PT09PT09
+PT09PQoKY3A6IGNhbm5vdCBzdGF0ICcnOiBObyBzdWNoIGZpbGUgb3IgZGlyZWN0b3J5CgpGQUlM
+OiBncnViX2NtZF9yZWdleHAKPT09PT09PT09PT09PT09PT09PT09CgpjcDogY2Fubm90IHN0YXQg
+Jyc6IE5vIHN1Y2ggZmlsZSBvciBkaXJlY3RvcnkKCkZBSUw6IGdydWJfY21kX2RhdGUKPT09PT09
+PT09PT09PT09PT09PQoKY3A6IGNhbm5vdCBzdGF0ICcnOiBObyBzdWNoIGZpbGUgb3IgZGlyZWN0
+b3J5CgpGQUlMOiBncnViX2NtZF9zZXRfZGF0ZQo9PT09PT09PT09PT09PT09PT09PT09PQoKY3A6
+IGNhbm5vdCBzdGF0ICcnOiBObyBzdWNoIGZpbGUgb3IgZGlyZWN0b3J5CgpGQUlMOiBncnViX2Nt
+ZF9zbGVlcAo9PT09PT09PT09PT09PT09PT09PQoKY3A6IGNhbm5vdCBzdGF0ICcnOiBObyBzdWNo
+IGZpbGUgb3IgZGlyZWN0b3J5CgpGQUlMOiBncnViX3NjcmlwdF9leHBhbnNpb24KPT09PT09PT09
+PT09PT09PT09PT09PT09PT09CgpjcDogY2Fubm90IHN0YXQgJyc6IE5vIHN1Y2ggZmlsZSBvciBk
+aXJlY3RvcnkKCkZBSUw6IGdydWJfc2NyaXB0X25vdAo9PT09PT09PT09PT09PT09PT09PT0KCmNw
+OiBjYW5ub3Qgc3RhdCAnJzogTm8gc3VjaCBmaWxlIG9yIGRpcmVjdG9yeQoKRkFJTDogcGFydG1h
+cF90ZXN0Cj09PT09PT09PT09PT09PT09PQoKQ2hlY2tpbmcgTVNET1MgcGFydGl0aW9uIHR5cGVz
+Li4uCjErMCByZWNvcmRzIGluCjErMCByZWNvcmRzIG91dAouL3BhcnRtYXBfdGVzdDogbGluZSAx
+MDY6IHBhcnRlZDogY29tbWFuZCBub3QgZm91bmQKCkZBSUw6IHh6Y29tcHJlc3NfdGVzdAo9PT09
+PT09PT09PT09PT09PT09PT0KCmNwOiBjYW5ub3Qgc3RhdCAnJzogTm8gc3VjaCBmaWxlIG9yIGRp
+cmVjdG9yeQoKRkFJTDogZ3pjb21wcmVzc190ZXN0Cj09PT09PT09PT09PT09PT09PT09PQoKY3A6
+IGNhbm5vdCBzdGF0ICcnOiBObyBzdWNoIGZpbGUgb3IgZGlyZWN0b3J5CgpTS0lQOiBsem9jb21w
+cmVzc190ZXN0Cj09PT09PT09PT09PT09PT09PT09PT0KCmx6b3Agbm90IGluc3RhbGxlZDsgY2Fu
+bm90IHRlc3QgbHpvIGNvbXByZXNzaW9uLgoKRkFJTDogZ3J1Yl9jbWRfZWNobwo9PT09PT09PT09
+PT09PT09PT09CgpjcDogY2Fubm90IHN0YXQgJyc6IE5vIHN1Y2ggZmlsZSBvciBkaXJlY3RvcnkK
+CkZBSUw6IGhlbHBfdGVzdAo9PT09PT09PT09PT09PT0KCmNwOiBjYW5ub3Qgc3RhdCAnJzogTm8g
+c3VjaCBmaWxlIG9yIGRpcmVjdG9yeQoKRkFJTDogZ3J1Yl9zY3JpcHRfZ2V0dGV4dAo9PT09PT09
+PT09PT09PT09PT09PT09PT09CgpjcDogY2Fubm90IHN0YXQgJyc6IE5vIHN1Y2ggZmlsZSBvciBk
+aXJlY3RvcnkKCkZBSUw6IGdydWJfc2NyaXB0X2VzY2FwZV9jb21tYQo9PT09PT09PT09PT09PT09
+PT09PT09PT09PT09PT0KCmNwOiBjYW5ub3Qgc3RhdCAnJzogTm8gc3VjaCBmaWxlIG9yIGRpcmVj
+dG9yeQoKRkFJTDogZ3J1Yl9zY3JpcHRfc3RyY21wCj09PT09PT09PT09PT09PT09PT09PT09PQoK
+Y3A6IGNhbm5vdCBzdGF0ICcnOiBObyBzdWNoIGZpbGUgb3IgZGlyZWN0b3J5CgpGQUlMOiB0ZXN0
+X3NoYTUxMnN1bQo9PT09PT09PT09PT09PT09PT09PQoKY3A6IGNhbm5vdCBzdGF0ICcnOiBObyBz
+dWNoIGZpbGUgb3IgZGlyZWN0b3J5CkdSVUIgc2hhNTEyc3VtIG91dHB1dCBkaWQgbm90IG1hdGNo
+IHNoYTUxMnN1bSBvdXRwdXQuClNlZSBkaWZmIC11IC90bXAvdG1wLnVjR1ZwbWN0cGkgL3RtcC90
+bXAuaEk5Z2pTZ0RIOAoKRkFJTDogdGVzdF91bnNldAo9PT09PT09PT09PT09PT09CgpjcDogY2Fu
+bm90IHN0YXQgJyc6IE5vIHN1Y2ggZmlsZSBvciBkaXJlY3RvcnkKCkZBSUw6IGdydWJfZnVuY190
+ZXN0Cj09PT09PT09PT09PT09PT09PT09CgpjcDogY2Fubm90IHN0YXQgJyc6IE5vIHN1Y2ggZmls
+ZSBvciBkaXJlY3RvcnkKCkZBSUw6IGdydWJfY21kX3RyCj09PT09PT09PT09PT09PT09CgpjcDog
+Y2Fubm90IHN0YXQgJyc6IE5vIHN1Y2ggZmlsZSBvciBkaXJlY3RvcnkKCkZBSUw6IGZpbGVfZmls
+dGVyX3Rlc3QKPT09PT09PT09PT09PT09PT09PT09PQoKY3A6IGNhbm5vdCBzdGF0ICcnOiBObyBz
+dWNoIGZpbGUgb3IgZGlyZWN0b3J5Cgo=
+
+
+--=-eqYljDKe3YQvA9kJ8KrA--
+
+--=-/h87sVx6TUFSksjb1jp3
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: This is a digitally signed message part
+Content-Transfer-Encoding: 7bit
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v2
+
+iEYEABECAAYFAlUozlIACgkQPX1aK2wOHVgh9QCfR9GKc/g9ec7E/K+8hn5ujuSo
+1z0AoIXYZm2yFJ8Wl4slWLYTj+Sf41Wv
+=QxAM
+-----END PGP SIGNATURE-----
+
+--=-/h87sVx6TUFSksjb1jp3--
+
 
