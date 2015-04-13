@@ -1,53 +1,45 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1YhiTz-0002tK-5w
-	for mharc-grub-devel@gnu.org; Mon, 13 Apr 2015 13:49:15 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:46800)
+	id 1YhifN-0005Ov-CN
+	for mharc-grub-devel@gnu.org; Mon, 13 Apr 2015 14:01:01 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:48809)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1YhiTx-0002tE-CT
-	for grub-devel@gnu.org; Mon, 13 Apr 2015 13:49:14 -0400
+	(envelope-from <tsoome@me.com>) id 1YhifF-0005OO-2o
+	for grub-devel@gnu.org; Mon, 13 Apr 2015 14:00:59 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1YhiTu-0002bw-Nt
-	for grub-devel@gnu.org; Mon, 13 Apr 2015 13:49:13 -0400
-Received: from mail-la0-x22b.google.com ([2a00:1450:4010:c03::22b]:34180)
+	(envelope-from <tsoome@me.com>) id 1YhifA-0006rR-T4
+	for grub-devel@gnu.org; Mon, 13 Apr 2015 14:00:53 -0400
+Received: from nk11p03mm-asmtpout001.mac.com ([17.158.232.236]:52747
+	helo=nk11p03mm-asmtp001.mac.com)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1YhiTu-0002br-Fi
-	for grub-devel@gnu.org; Mon, 13 Apr 2015 13:49:10 -0400
-Received: by laat2 with SMTP id t2so63721337laa.1
-	for <grub-devel@gnu.org>; Mon, 13 Apr 2015 10:49:09 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=date:from:to:cc:subject:message-id:in-reply-to:references
-	:mime-version:content-type:content-transfer-encoding;
-	bh=U+OmxQzLAJ5fmeMG4gZYwIkUF/QHL/odmgFpdDzMk2Y=;
-	b=jq+BY87hZ6H4sVFZN63RD5ecikCRK+NV8I9YAf+pYd1aPLA/0JtgeELtSokjv3ogqo
-	UatYSqhvG+tnBitdxLerLzjNR97k+91GCmyLiOXktMhWENntyQQIgRP6smSdiGbLJD0I
-	rj/Kt95CwdbMI0Zllc8k0sE7DZHko8mZAThs4N/sPOgdLjii0wxP2b9NNhwoMtUDwurI
-	uFJl+ssMFQmEBZYZ4pOK8/uP+6d1uchB9GJJhh29dTya5NJGB+FjDYanGEFeVXVJQSN5
-	AmG2Tqw1zA5wRfvTVLQ7jrS5als0EKGeB/YNxjjW3BNqrgdRQc0VjJEmAMLWNka2PPfg
-	vuDg==
-X-Received: by 10.112.56.42 with SMTP id x10mr14459261lbp.123.1428947349643;
-	Mon, 13 Apr 2015 10:49:09 -0700 (PDT)
-Received: from opensuse.site (ppp91-76-14-38.pppoe.mtu-net.ru. [91.76.14.38])
-	by mx.google.com with ESMTPSA id
-	p7sm1802160lae.47.2015.04.13.10.49.07
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Mon, 13 Apr 2015 10:49:08 -0700 (PDT)
-Date: Mon, 13 Apr 2015 20:49:06 +0300
-From: Andrei Borzenkov <arvidjaar@gmail.com>
-To: Dietmar Maurer <dietmar@proxmox.com>
-Subject: Re: grub-mkrescue problems in argp_parse
-Message-ID: <20150413204906.4a4897b0@opensuse.site>
-In-Reply-To: <1024715044.117.1428945362438.JavaMail.open-xchange@ronja.mits.lan>
-References: <2037922098.114.1428942601173.JavaMail.open-xchange@ronja.mits.lan>
-	<20150413200612.63bc9d99@opensuse.site>
-	<1024715044.117.1428945362438.JavaMail.open-xchange@ronja.mits.lan>
-X-Mailer: Claws Mail 3.11.0 (GTK+ 2.24.27; x86_64-suse-linux-gnu)
-MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:4010:c03::22b
-Cc: grub-devel@gnu.org
+	(envelope-from <tsoome@me.com>) id 1YhifA-0006rG-MM
+	for grub-devel@gnu.org; Mon, 13 Apr 2015 14:00:48 -0400
+Received: from nazgul.lan (187-89-235-80.dyn.estpak.ee [80.235.89.187])
+	by nk11p03mm-asmtp001.mac.com
+	(Oracle Communications Messaging Server 7.0.5.35.0 64bit (built Dec 4
+	2014))
+	with ESMTPSA id <0NMR004H6BCLRX00@nk11p03mm-asmtp001.mac.com> for
+	grub-devel@gnu.org; Mon, 13 Apr 2015 18:00:23 +0000 (GMT)
+X-Proofpoint-Virus-Version: vendor=fsecure
+	engine=2.50.10432:5.13.68,1.0.33,0.0.0000
+	definitions=2015-04-13_04:2015-04-10, 2015-04-13,
+	1970-01-01 signatures=0
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 spamscore=0
+	suspectscore=2 phishscore=0 adultscore=0 bulkscore=0 classifier=spam
+	adjust=0
+	reason=mlx scancount=1 engine=7.0.1-1412110000
+	definitions=main-1504130153
+From: Toomas Soome <tsoome@me.com>
+Content-type: multipart/mixed;
+	boundary="Apple-Mail=_9A019C53-C8BC-4DB2-A165-20A564990E79"
+Subject: zfs pool devices detection in core/osdep/unix/getroot.c
+Message-id: <C4D4F974-67D9-41EE-8D66-CF373FCE5307@me.com>
+Date: Mon, 13 Apr 2015 21:00:20 +0300
+To: The development of GRUB 2 <grub-devel@gnu.org>
+MIME-version: 1.0 (Mac OS X Mail 8.2 \(2098\))
+X-Mailer: Apple Mail (2.2098)
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 17.158.232.236
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -60,28 +52,157 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 13 Apr 2015 17:49:14 -0000
+X-List-Received-Date: Mon, 13 Apr 2015 18:00:59 -0000
 
-=D0=92 Mon, 13 Apr 2015 19:16:02 +0200 (CEST)
-Dietmar Maurer <dietmar@proxmox.com> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
 
-> > > After reverting the following commit everything works again:
-> > >=20
-> > > http://git.savannah.gnu.org/cgit/grub.git/commit/?id=3Dcf47a2fba58520=
-14bc59959c5e357e8313933414
-> > >=20
-> > > Any ideas?
-> > >=20
-> >=20
-> > Does it work if you remove "--"?
-> >=20
->=20
-> no
->=20
+--Apple-Mail=_9A019C53-C8BC-4DB2-A165-20A564990E79
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain;
+	charset=us-ascii
 
-It chokes on -V which is "display version and exit" in argp. I still
-believe this patch was mistake; it leaves no possibility to
-disambiguate between grub and external options.
+hi!
 
-Vladimir?
+this update is written by Richard Yao <ryao@gentoo.org> and is =
+addressing the issue that device names are not correctly discovered in =
+more complex pool setups. This code walks over pool vdev list and will =
+collect device names from vdev children, ensuring the all device names =
+will be presented to caller.
+
+Since Richard has been busy, Im posting this update on his behalf and =
+based on fact that the code is been quite extensively tested by me and =
+few other people anyhow:)=20
+
+rgds,
+toomas
+
+
+
+--Apple-Mail=_9A019C53-C8BC-4DB2-A165-20A564990E79
+Content-Disposition: attachment;
+	filename=getroot.diff
+Content-Type: application/octet-stream;
+	name="getroot.diff"
+Content-Transfer-Encoding: 7bit
+
+diff --git a/grub-core/osdep/unix/getroot.c b/grub-core/osdep/unix/getroot.c
+index b98b2df..329938a 100644
+--- a/grub-core/osdep/unix/getroot.c
++++ b/grub-core/osdep/unix/getroot.c
+@@ -159,43 +159,17 @@ xgetcwd (void)
+   return path;
+ }
+ 
+-char **
+-grub_util_find_root_devices_from_poolname (char *poolname)
+-{
+-  char **devices = 0;
+-  size_t ndevices = 0;
+-  size_t devices_allocated = 0;
+-
+ #if defined(HAVE_LIBZFS) && defined(HAVE_LIBNVPAIR)
+-  zpool_handle_t *zpool;
+-  libzfs_handle_t *libzfs;
+-  nvlist_t *config, *vdev_tree;
++static void
++grub_util_find_child_vdevs(nvlist_t *vdev_tree, char ***devices, size_t *ndevices, size_t *devices_allocated)
++{
+   nvlist_t **children;
+   unsigned int nvlist_count;
+   unsigned int i;
+   char *device = 0;
+ 
+-  libzfs = grub_get_libzfs_handle ();
+-  if (! libzfs)
+-    return NULL;
+-
+-  zpool = zpool_open (libzfs, poolname);
+-  config = zpool_get_config (zpool, NULL);
+-
+-  if (nvlist_lookup_nvlist (config, "vdev_tree", &vdev_tree) != 0)
+-    error (1, errno, "nvlist_lookup_nvlist (\"vdev_tree\")");
+-
+-  if (nvlist_lookup_nvlist_array (vdev_tree, "children", &children, &nvlist_count) != 0)
+-    error (1, errno, "nvlist_lookup_nvlist_array (\"children\")");
+-  assert (nvlist_count > 0);
+-
+-  while (nvlist_lookup_nvlist_array (children[0], "children",
+-				     &children, &nvlist_count) == 0)
+-    assert (nvlist_count > 0);
+-
+-  for (i = 0; i < nvlist_count; i++)
+-    {
+-      if (nvlist_lookup_string (children[i], "path", &device) != 0)
++  if (nvlist_lookup_nvlist_array (vdev_tree, "children", &children, &nvlist_count) != 0){
++      if (nvlist_lookup_string (vdev_tree, "path", &device) != 0)
+ 	error (1, errno, "nvlist_lookup_string (\"path\")");
+ 
+       struct stat st;
+@@ -214,17 +188,50 @@ grub_util_find_root_devices_from_poolname (char *poolname)
+ 	  else
+ #endif
+ 	    device = xstrdup (device);
+-	  if (ndevices >= devices_allocated)
++	  if (*ndevices >= *devices_allocated)
+ 	    {
+-	      devices_allocated = 2 * (devices_allocated + 8);
+-	      devices = xrealloc (devices, sizeof (devices[0])
+-				  * devices_allocated);
++	      *devices_allocated = 2 * (*devices_allocated + 8);
++	      *devices = xrealloc (*devices, sizeof ((*devices)[0])
++				  * *devices_allocated);
+ 	    }
+-	  devices[ndevices++] = device;
++	  (*devices)[(*ndevices)++] = device;
+ 	}
+ 
+       device = NULL;
+-    }
++
++  } else {
++    for (i = 0; i < nvlist_count; i++)
++      {
++        grub_util_find_child_vdevs(children[i], devices, ndevices, devices_allocated);
++      }
++  }
++
++}
++#endif
++
++char **
++grub_util_find_root_devices_from_poolname (char *poolname)
++{
++  char **devices = 0;
++  size_t ndevices = 0;
++  size_t devices_allocated = 0;
++
++#if defined(HAVE_LIBZFS) && defined(HAVE_LIBNVPAIR)
++  zpool_handle_t *zpool;
++  libzfs_handle_t *libzfs;
++  nvlist_t *config, *vdev_tree;
++
++  libzfs = grub_get_libzfs_handle ();
++  if (! libzfs)
++    return NULL;
++
++  zpool = zpool_open (libzfs, poolname);
++  config = zpool_get_config (zpool, NULL);
++
++  if (nvlist_lookup_nvlist (config, "vdev_tree", &vdev_tree) != 0)
++    error (1, errno, "nvlist_lookup_nvlist (\"vdev_tree\")");
++
++  grub_util_find_child_vdevs(vdev_tree, &devices, &ndevices, &devices_allocated);
+ 
+   zpool_close (zpool);
+ #else
+
+--Apple-Mail=_9A019C53-C8BC-4DB2-A165-20A564990E79
+Content-Transfer-Encoding: 7bit
+Content-Type: text/plain;
+	charset=us-ascii
+
+
+
+
+
+--Apple-Mail=_9A019C53-C8BC-4DB2-A165-20A564990E79--
 
