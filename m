@@ -1,23 +1,23 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Yhbkq-0002NQ-0E
-	for mharc-grub-devel@gnu.org; Mon, 13 Apr 2015 06:38:12 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:36374)
+	id 1Yhbu2-0003y6-Gu
+	for mharc-grub-devel@gnu.org; Mon, 13 Apr 2015 06:47:42 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:37987)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <tsoome@me.com>) id 1Yhbkn-0002NK-OU
-	for grub-devel@gnu.org; Mon, 13 Apr 2015 06:38:10 -0400
+	(envelope-from <tsoome@me.com>) id 1Yhbtx-0003wY-JT
+	for grub-devel@gnu.org; Mon, 13 Apr 2015 06:47:38 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <tsoome@me.com>) id 1Yhbkk-0001Bu-IC
-	for grub-devel@gnu.org; Mon, 13 Apr 2015 06:38:09 -0400
-Received: from nk11p03mm-asmtp002.mac.com ([17.158.232.237]:55016)
+	(envelope-from <tsoome@me.com>) id 1Yhbtu-0003ze-BJ
+	for grub-devel@gnu.org; Mon, 13 Apr 2015 06:47:37 -0400
+Received: from nk11p03mm-asmtp001.mac.com ([17.158.232.236]:54420)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <tsoome@me.com>) id 1Yhbkk-0001Bi-CH
-	for grub-devel@gnu.org; Mon, 13 Apr 2015 06:38:06 -0400
+	(envelope-from <tsoome@me.com>) id 1Yhbtu-0003zM-5Z
+	for grub-devel@gnu.org; Mon, 13 Apr 2015 06:47:34 -0400
 Received: from [172.20.10.2] (32-44-71-217.dyn.internet.emt.ee [217.71.44.32])
-	by nk11p03mm-asmtp002.mac.com
+	by nk11p03mm-asmtp001.mac.com
 	(Oracle Communications Messaging Server 7.0.5.35.0 64bit (built Dec 4
 	2014))
-	with ESMTPSA id <0NMQ0020IQV6F920@nk11p03mm-asmtp002.mac.com> for
-	grub-devel@gnu.org; Mon, 13 Apr 2015 10:37:59 +0000 (GMT)
+	with ESMTPSA id <0NMQ00ILYRAP1G40@nk11p03mm-asmtp001.mac.com> for
+	grub-devel@gnu.org; Mon, 13 Apr 2015 10:47:16 +0000 (GMT)
 X-Proofpoint-Virus-Version: vendor=fsecure
 	engine=2.50.10432:5.13.68,1.0.33,0.0.0000
 	definitions=2015-04-13_01:2015-04-10, 2015-04-12,
@@ -29,16 +29,16 @@ X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 spamscore=0
 	definitions=main-1504130091
 From: Toomas Soome <tsoome@me.com>
 Content-type: multipart/mixed;
-	boundary="Apple-Mail=_1E49A894-DE02-40D3-A3E7-8A61F9C0DCA8"
-Subject: [PATCH] grub-core/osdep/unix/geroot.c needs to include mkdev.h
-Message-id: <FCD316B8-FEB5-4DFD-9200-B2C47F1636DD@me.com>
-Date: Mon, 13 Apr 2015 13:37:52 +0300
+	boundary="Apple-Mail=_B1BAF47B-C795-4184-AA35-0A30127F04B4"
+Subject: [PATCH] grub-core/lib/libgcrypt/cipher/rijndael.c 2 warnings.
+Message-id: <7D74EDB8-7B51-4E03-BD9C-61F77B5E064C@me.com>
+Date: Mon, 13 Apr 2015 13:47:11 +0300
 To: The development of GRUB 2 <grub-devel@gnu.org>
 MIME-version: 1.0 (Mac OS X Mail 8.2 \(2098\))
 X-Mailer: Apple Mail (2.2098)
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 17.158.232.237
+X-Received-From: 17.158.232.236
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -51,10 +51,10 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 13 Apr 2015 10:38:10 -0000
+X-List-Received-Date: Mon, 13 Apr 2015 10:47:39 -0000
 
 
---Apple-Mail=_1E49A894-DE02-40D3-A3E7-8A61F9C0DCA8
+--Apple-Mail=_B1BAF47B-C795-4184-AA35-0A30127F04B4
 Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain;
 	charset=us-ascii
@@ -62,40 +62,48 @@ Content-Type: text/plain;
 
 hi!
 
-Pushing some fixes for problems I have found while building grub2 in =
-illumos based system.=20
+first warning is about comparing signed int with unsigned (int i, =
+unsigned keylen), second warning is suggesting to use { } around the =
+block.
 
-Solaris (like) systems need to include sys/mkdev.h for makedev() =
-function in grub-core/osdep/unix/getroot.c (fix for compiler warning).
-
-diff attached.
+after this update, the grub-core/lib/libgcrypt-grub needs to be =
+re-populated.
 
 rgds,
 toomas
 
 
-
---Apple-Mail=_1E49A894-DE02-40D3-A3E7-8A61F9C0DCA8
+--Apple-Mail=_B1BAF47B-C795-4184-AA35-0A30127F04B4
 Content-Disposition: attachment;
-	filename=mkdev.diff
+	filename=rijndael.diff
 Content-Type: application/octet-stream;
-	name="mkdev.diff"
+	name="rijndael.diff"
 Content-Transfer-Encoding: 7bit
 
-diff --git a/grub-core/osdep/unix/getroot.c b/grub-core/osdep/unix/getroot.c
-index ccee7ce..b98b2df 100644
---- a/grub-core/osdep/unix/getroot.c
-+++ b/grub-core/osdep/unix/getroot.c
-@@ -57,6 +57,9 @@
- #endif
+diff --git a/grub-core/lib/libgcrypt/cipher/rijndael.c b/grub-core/lib/libgcrypt/cipher/rijndael.c
+index 559550b..a064245 100644
+--- a/grub-core/lib/libgcrypt/cipher/rijndael.c
++++ b/grub-core/lib/libgcrypt/cipher/rijndael.c
+@@ -181,7 +181,8 @@ do_setkey (RIJNDAEL_context *ctx, const byte *key, const unsigned keylen)
+   static int initialized = 0;
+   static const char *selftest_failed=0;
+   int rounds;
+-  int i,j, r, t, rconpointer = 0;
++  unsigned i;
++  int j, r, t, rconpointer = 0;
+   int KC;
+   union
+   {
+@@ -227,7 +228,9 @@ do_setkey (RIJNDAEL_context *ctx, const byte *key, const unsigned keylen)
+       KC = 4;
  
- #include <sys/types.h>
-+#if defined(HAVE_SYS_MKDEV_H)
-+#include <sys/mkdev.h>
-+#endif
- 
- #if defined(HAVE_LIBZFS) && defined(HAVE_LIBNVPAIR)
- # include <grub/util/libzfs.h>
+       if (0)
++	{
+         ;
++	}
+ #ifdef USE_PADLOCK
+       else if ((_gcry_get_hw_features () & HWF_PADLOCK_AES))
+         {
 
---Apple-Mail=_1E49A894-DE02-40D3-A3E7-8A61F9C0DCA8--
+--Apple-Mail=_B1BAF47B-C795-4184-AA35-0A30127F04B4--
 
