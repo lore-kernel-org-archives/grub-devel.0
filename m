@@ -1,51 +1,37 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Yhizk-0002SG-27
-	for mharc-grub-devel@gnu.org; Mon, 13 Apr 2015 14:22:04 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:52173)
+	id 1Yhjl7-00040w-Qy
+	for mharc-grub-devel@gnu.org; Mon, 13 Apr 2015 15:11:01 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:60894)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1Yhizh-0002RV-8D
-	for grub-devel@gnu.org; Mon, 13 Apr 2015 14:22:02 -0400
+	(envelope-from <scdbackup@gmx.net>) id 1Yhjl5-0003x9-6I
+	for grub-devel@gnu.org; Mon, 13 Apr 2015 15:11:00 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1Yhizd-0004S1-PY
-	for grub-devel@gnu.org; Mon, 13 Apr 2015 14:22:01 -0400
-Received: from mail-lb0-x22a.google.com ([2a00:1450:4010:c04::22a]:35460)
+	(envelope-from <scdbackup@gmx.net>) id 1Yhjl2-0004SM-80
+	for grub-devel@gnu.org; Mon, 13 Apr 2015 15:10:59 -0400
+Received: from mout.gmx.net ([212.227.17.20]:58487)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1Yhizd-0004Rv-Dj
-	for grub-devel@gnu.org; Mon, 13 Apr 2015 14:21:57 -0400
-Received: by lbbuc2 with SMTP id uc2so66095809lbb.2
-	for <grub-devel@gnu.org>; Mon, 13 Apr 2015 11:21:56 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=date:from:to:cc:subject:message-id:in-reply-to:references
-	:mime-version:content-type:content-transfer-encoding;
-	bh=TSK+XxIQ8rFByX3eMIBHF/SEfgLjjAlO0LWFN0Z0H6k=;
-	b=cM3sZCmEYDKylInPATPK890sSK2h74upQbNp9WaQhEczMBM3SUrJYhST5x1m8sON95
-	rzkdftx6WXSdAEqWT1ljRqIzwZDy0Wrpmbjs9Jxk3fUFjYDu3EM/PeyUNldfSxQx3V71
-	wpIA5hHsVxodzNZQ5neHRw1AUXPmHM9VNO6THhupAzS9irGHTW7pfzieP53QUHplUmr6
-	0rasjZYxO/usVXsRZPfcjN6hHL2gvphi9ZyreoPE/j46usCDJPpC2SRz7kBm+A3z+A17
-	oaYG96P6kCY8VM1kST4G1+05+4qyZBhggAIHCKts7naubxUno+L7IEt9KW5/pn1mgkS5
-	Z9pQ==
-X-Received: by 10.112.162.232 with SMTP id yd8mr14187498lbb.41.1428949316613; 
-	Mon, 13 Apr 2015 11:21:56 -0700 (PDT)
-Received: from opensuse.site (ppp91-76-14-38.pppoe.mtu-net.ru. [91.76.14.38])
-	by mx.google.com with ESMTPSA id
-	m1sm1821350lah.46.2015.04.13.11.21.55
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Mon, 13 Apr 2015 11:21:55 -0700 (PDT)
-Date: Mon, 13 Apr 2015 21:21:54 +0300
-From: Andrei Borzenkov <arvidjaar@gmail.com>
-To: Toomas Soome <tsoome@me.com>
-Subject: Re: zfs pool devices detection in core/osdep/unix/getroot.c
-Message-ID: <20150413212154.0be15cf1@opensuse.site>
-In-Reply-To: <C4D4F974-67D9-41EE-8D66-CF373FCE5307@me.com>
-References: <C4D4F974-67D9-41EE-8D66-CF373FCE5307@me.com>
-X-Mailer: Claws Mail 3.11.0 (GTK+ 2.24.27; x86_64-suse-linux-gnu)
-MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:4010:c04::22a
-Cc: The development of GRUB 2 <grub-devel@gnu.org>
+	(envelope-from <scdbackup@gmx.net>) id 1Yhjl1-0004Rp-UG
+	for grub-devel@gnu.org; Mon, 13 Apr 2015 15:10:56 -0400
+Received: from scdbackup.webframe.org ([79.192.89.235]) by mail.gmx.com
+	(mrgmx102) with ESMTPSA (Nemesis) id 0Luajs-1ZPyTV38K0-00zjcD;
+	Mon, 13 Apr 2015 21:10:54 +0200
+Date: Mon, 13 Apr 2015 21:10:29 +0200
+From: "Thomas Schmitt" <scdbackup@gmx.net>
+To: grub-devel@gnu.org
+Subject: Re: grub-mkrescue problems in argp_parse
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+References: <20150413204906.4a4897b0@opensuse.site>
+In-Reply-To: <20150413204906.4a4897b0@opensuse.site>
+Message-Id: <19949562642841787556@scdbackup.webframe.org>
+X-Provags-ID: V03:K0:X4NVGz6mPDMpIvAizQWw7+o0P/e9rPIYf40EM3kPkDuEE5kZqME
+	g8MH+1BXoBuvm/Z2vv6dCe3C0rBpWYg3+UodEEwdh+gOAV5jVo93GQTUs5kf+eNJ/h18L0w
+	O6ao6w3NVBJY19dKn/JkjDBFXaqdvACTm3E1sYkloDyTrQCbCiH9A6qQ/igbDEeg9bFV1Jw
+	KrbbPcdVFbMieIOk5P6fg==
+X-UI-Out-Filterresults: notjunk:1;
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic]
+X-Received-From: 212.227.17.20
+Cc: dietmar@proxmox.com
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -58,127 +44,73 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 13 Apr 2015 18:22:02 -0000
+X-List-Received-Date: Mon, 13 Apr 2015 19:11:00 -0000
 
-=D0=92 Mon, 13 Apr 2015 21:00:20 +0300
-Toomas Soome <tsoome@me.com> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
+Hi,
 
-> hi!
->=20
-> this update is written by Richard Yao <ryao@gentoo.org> and is addressing=
- the issue that device names are not correctly discovered in more complex p=
-ool setups. This code walks over pool vdev list and will collect device nam=
-es from vdev children, ensuring the all device names will be presented to c=
-aller.
->=20
-> Since Richard has been busy, Im posting this update on his behalf and bas=
-ed on fact that the code is been quite extensively tested by me and few oth=
-er people anyhow:)=20
->=20
-> rgds,
-> toomas
->=20
->=20
+(i wonder why the original mail from Dietmar Maurer does
+ not show up in grub-devel archives or my mailbox)
 
-Could you please send git format-patch (or git send-email) ready to
-apply? As far as I know policy, patches on behalf of others are rather
-frowned upon.
+Dietmar Maurer wrote:
+> > After reverting the following commit everything works again:
+> > http://git.savannah.gnu.org/cgit/grub.git/commit/?id=cf47a2fba5852014bc59959c5e357e8313933414
 
-Anyway minor nitpicks
+Andrei Borzenkov wrote:
+> It chokes on -V which is "display version and exit" in argp.
 
-> diff --git a/grub-core/osdep/unix/getroot.c b/grub-core/osdep/unix/getroo=
-t.c
-> index b98b2df..329938a 100644
-> --- a/grub-core/osdep/unix/getroot.c
-> +++ b/grub-core/osdep/unix/getroot.c
-> @@ -159,43 +159,17 @@ xgetcwd (void)
->    return path;
->  }
-> =20
-> -char **
-> -grub_util_find_root_devices_from_poolname (char *poolname)
-> -{
-> -  char **devices =3D 0;
-> -  size_t ndevices =3D 0;
-> -  size_t devices_allocated =3D 0;
-> -
->  #if defined(HAVE_LIBZFS) && defined(HAVE_LIBNVPAIR)
-> -  zpool_handle_t *zpool;
-> -  libzfs_handle_t *libzfs;
-> -  nvlist_t *config, *vdev_tree;
-> +static void
-> +grub_util_find_child_vdevs(nvlist_t *vdev_tree, char ***devices, size_t =
-*ndevices, size_t *devices_allocated)
-> +{
->    nvlist_t **children;
->    unsigned int nvlist_count;
->    unsigned int i;
->    char *device =3D 0;
-> =20
-> -  libzfs =3D grub_get_libzfs_handle ();
-> -  if (! libzfs)
-> -    return NULL;
-> -
-> -  zpool =3D zpool_open (libzfs, poolname);
-> -  config =3D zpool_get_config (zpool, NULL);
-> -
-> -  if (nvlist_lookup_nvlist (config, "vdev_tree", &vdev_tree) !=3D 0)
-> -    error (1, errno, "nvlist_lookup_nvlist (\"vdev_tree\")");
-> -
-> -  if (nvlist_lookup_nvlist_array (vdev_tree, "children", &children, &nvl=
-ist_count) !=3D 0)
-> -    error (1, errno, "nvlist_lookup_nvlist_array (\"children\")");
-> -  assert (nvlist_count > 0);
-> -
-> -  while (nvlist_lookup_nvlist_array (children[0], "children",
-> -				     &children, &nvlist_count) =3D=3D 0)
-> -    assert (nvlist_count > 0);
-> -
-> -  for (i =3D 0; i < nvlist_count; i++)
-> -    {
-> -      if (nvlist_lookup_string (children[i], "path", &device) !=3D 0)
-> +  if (nvlist_lookup_nvlist_array (vdev_tree, "children", &children, &nvl=
-ist_count) !=3D 0){
+Alternative -as mkisofs option:  -volid 'PVE'
 
-curly braces style
+With old grub-mkrescue(.in) of 1.99, the version option was -v,
+which would collide with the -as mkisofs option which has as alias
+the word "-verbose".
 
-> +      if (nvlist_lookup_string (vdev_tree, "path", &device) !=3D 0)
->  	error (1, errno, "nvlist_lookup_string (\"path\")");
-> =20
->        struct stat st;
-> @@ -214,17 +188,50 @@ grub_util_find_root_devices_from_poolname (char *po=
-olname)
->  	  else
->  #endif
->  	    device =3D xstrdup (device);
-> -	  if (ndevices >=3D devices_allocated)
-> +	  if (*ndevices >=3D *devices_allocated)
->  	    {
-> -	      devices_allocated =3D 2 * (devices_allocated + 8);
-> -	      devices =3D xrealloc (devices, sizeof (devices[0])
-> -				  * devices_allocated);
-> +	      *devices_allocated =3D 2 * (*devices_allocated + 8);
-> +	      *devices =3D xrealloc (*devices, sizeof ((*devices)[0])
-> +				  * *devices_allocated);
->  	    }
-> -	  devices[ndevices++] =3D device;
-> +	  (*devices)[(*ndevices)++] =3D device;
->  	}
-> =20
->        device =3D NULL;
-> -    }
-> +
-> +  } else {
 
-curly braces style
+> I still
+> believe this patch was mistake; it leaves no possibility to
+> disambiguate between grub and external options.
 
-> +    for (i =3D 0; i < nvlist_count; i++)
-> +      {
-> +        grub_util_find_child_vdevs(children[i], devices, ndevices, devic=
-es_allocated);
-> +      }
-> +  }
+So we are back at the reasons why i proposed to introduce
+a new tool  grub-mkiso.c  with clear distinction of arguments
+for grub-mkiso and xorriso, and to have an artlessly implemented
+but high-fidelity compatibility mode for emulating old
+grub-mkrescue(.in).
 
-all braces in this branch are reundant.
+My proposal of such an artless shell-to-C translation is posted as
+
+  http://lists.gnu.org/archive/html/grub-devel/2014-10/msg00000.html
+
+(Dietmar's command line would be for new grub-mkiso then.)
+
+
+----------------------------------------------------------------
+Some xorriso musings:
+
+Dietmar Maurer wrote:
+> > # grub-mkrescue -o pve-cd.iso data-gz -- -z -r -V 'PVE' -c boot/boot.cat
+> > -isohybrid-gpt-basdat -partition_offset 16 -c boot/boot.ca
+
+This seems to be mangled a bit. Especially the double
+option -c. Were there more options ?
+
+-isohybrid-gpt-basdat might collide with xorriso options
+used by grub-mkrescue. (It is intended for ISOLINUX/GRUB2
+BIOS/EFI hybrids. E.g. debian-7.7.0-amd64-netinst.iso.)
+
+-partition_offset 16 is not really compliant with UEFI specs,
+which prescribe a single MBR partition starting at block 1,
+if GPT is present.
+The whole ISOLINUX/GRUB2 isohybrid world does not care about
+that prescription. But grub-mkrescue does.
+
+To save some intermediate disk space:
+The generic xorriso command
+  -set_filter_r --zisofs ...paths.in.iso... --
+can do the mkzftree(1) compression on the fly, if libz is
+linked in.
+
+
+Have a nice day :)
+
+Thomas
 
 
