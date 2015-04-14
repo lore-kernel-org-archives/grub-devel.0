@@ -1,50 +1,37 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1YhuzS-0007Zw-68
-	for mharc-grub-devel@gnu.org; Tue, 14 Apr 2015 03:10:34 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:53613)
+	id 1YhvCY-0002tC-VD
+	for mharc-grub-devel@gnu.org; Tue, 14 Apr 2015 03:24:06 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:55753)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <tsoome@me.com>) id 1YhuzO-0007Zo-Ek
-	for grub-devel@gnu.org; Tue, 14 Apr 2015 03:10:33 -0400
+	(envelope-from <dietmar@proxmox.com>) id 1YhvCX-0002sj-1O
+	for grub-devel@gnu.org; Tue, 14 Apr 2015 03:24:06 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <tsoome@me.com>) id 1YhuzJ-0004Ru-P9
-	for grub-devel@gnu.org; Tue, 14 Apr 2015 03:10:30 -0400
-Received: from nk11p03mm-asmtpout002.mac.com ([17.158.232.237]:33309
-	helo=nk11p03mm-asmtp002.mac.com)
+	(envelope-from <dietmar@proxmox.com>) id 1YhvCS-0002Ny-R6
+	for grub-devel@gnu.org; Tue, 14 Apr 2015 03:24:04 -0400
+Received: from proxmox.maurer-it.com ([94.136.31.133]:38449)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <tsoome@me.com>) id 1YhuzJ-0004Rq-7n
-	for grub-devel@gnu.org; Tue, 14 Apr 2015 03:10:25 -0400
-Received: from [88.196.10.210] (210-10-196-88.dyn.estpak.ee [88.196.10.210])
-	by nk11p03mm-asmtp002.mac.com
-	(Oracle Communications Messaging Server 7.0.5.35.0 64bit (built Dec 4
-	2014))
-	with ESMTPSA id <0NMS00E5FBX7U040@nk11p03mm-asmtp002.mac.com> for
-	grub-devel@gnu.org; Tue, 14 Apr 2015 07:10:23 +0000 (GMT)
-X-Proofpoint-Virus-Version: vendor=fsecure
-	engine=2.50.10432:5.13.68,1.0.33,0.0.0000
-	definitions=2015-04-14_02:2015-04-10, 2015-04-14,
-	1970-01-01 signatures=0
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 spamscore=0
-	suspectscore=0 phishscore=0 adultscore=0 bulkscore=0 classifier=spam
-	adjust=0
-	reason=mlx scancount=1 engine=7.0.1-1412110000
-	definitions=main-1504140064
-Content-type: multipart/alternative;
-	boundary="Apple-Mail=_A2E0418E-A097-4A26-97E6-6926BE1F9751"
-MIME-version: 1.0 (Mac OS X Mail 8.2 \(2098\))
-Subject: Re: [PATCH] zfs module update
-From: Toomas Soome <tsoome@me.com>
-In-reply-to: <4B6D7EDB-AEAC-49F3-8A8E-F11031CEEE95@me.com>
-Date: Tue, 14 Apr 2015 10:10:19 +0300
-Message-id: <3F7D08A9-BCDC-40A6-B564-6C757A38CBBE@me.com>
-References: <FCE85E9D-543B-4BAC-BAEE-8D86CF4C7ADD@me.com>
-	<20150414073415.3af557e5@opensuse.site>
-	<4B6D7EDB-AEAC-49F3-8A8E-F11031CEEE95@me.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-X-Mailer: Apple Mail (2.2098)
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 17.158.232.237
-Cc: Andrei Borzenkov <arvidjaar@gmail.com>
+	(envelope-from <dietmar@proxmox.com>) id 1YhvCS-0002LL-KM
+	for grub-devel@gnu.org; Tue, 14 Apr 2015 03:24:00 -0400
+Received: from proxmox.maurer-it.com (localhost.localdomain [127.0.0.1])
+	by proxmox.maurer-it.com (Proxmox) with ESMTP id 8480CAD08F7;
+	Tue, 14 Apr 2015 09:23:29 +0200 (CEST)
+Date: Tue, 14 Apr 2015 09:23:26 +0200 (CEST)
+From: Dietmar Maurer <dietmar@proxmox.com>
+To: Thomas Schmitt <scdbackup@gmx.net>, grub-devel@gnu.org
+Message-ID: <1020823566.14.1428996206628.JavaMail.open-xchange@ronja.mits.lan>
+In-Reply-To: <19949562642841787556@scdbackup.webframe.org>
+References: <20150413204906.4a4897b0@opensuse.site>
+	<19949562642841787556@scdbackup.webframe.org>
+Subject: Re: grub-mkrescue problems in argp_parse
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Priority: 3
+Importance: Medium
+X-Mailer: Open-Xchange Mailer v7.6.2-Rev12
+X-Originating-Client: com.openexchange.ox.gui.dhtml
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
+X-Received-From: 94.136.31.133
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -57,129 +44,75 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 14 Apr 2015 07:10:33 -0000
+X-List-Received-Date: Tue, 14 Apr 2015 07:24:06 -0000
 
+> Dietmar Maurer wrote:
+> > > After reverting the following commit everything works again:
+> > > http://git.savannah.gnu.org/cgit/grub.git/commit/?id=cf47a2fba5852014bc59959c5e357e8313933414
+> 
+> Andrei Borzenkov wrote:
+> > It chokes on -V which is "display version and exit" in argp.
+> 
+> Alternative -as mkisofs option:  -volid 'PVE'
+> 
+> With old grub-mkrescue(.in) of 1.99, the version option was -v,
+> which would collide with the -as mkisofs option which has as alias
+> the word "-verbose".
 
---Apple-Mail=_A2E0418E-A097-4A26-97E6-6926BE1F9751
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain;
-	charset=utf-8
+OK, that works - thanks!
 
+> > I still
+> > believe this patch was mistake; it leaves no possibility to
+> > disambiguate between grub and external options.
+> 
+> So we are back at the reasons why i proposed to introduce
+> a new tool  grub-mkiso.c  with clear distinction of arguments
+> for grub-mkiso and xorriso, and to have an artlessly implemented
+> but high-fidelity compatibility mode for emulating old
+> grub-mkrescue(.in).
 
-> On 14.04.2015, at 8:53, Toomas Soome <tsoome@me.com> wrote:
->=20
->=20
->> On 14.04.2015, at 7:34, Andrei Borzenkov <arvidjaar@gmail.com> wrote:
->>=20
->> =D0=92 Tue, 14 Apr 2015 02:17:43 +0300
->> Toomas Soome <tsoome@me.com> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
->>=20
->>> hi!
->>>=20
->>> this is the major update to grub2 zfs module; the work is based on =
-Oracle code drops from Solaris 11, and Illumos.
->>=20
->> IANAL but I suspect such changes require at least submission from
->> someone with Oracle E-Mail
->>=20
->> + *  Copyright (c) 2010, 2012, Oracle and/or its affiliates. All =
-rights reserved
->=20
-> the oracle related bits are from:
-> =
-http://www.oracle.com/technetwork/opensource/systems-solaris-1562786.html
->=20
-> which states clearly:=20
-> "The source code for open source software and firmware components, as =
-licensed under the applicable open source licenses, may be found by =
-following the links below.=E2=80=9D
->=20
-> And grub code has open source license and is included in links =
-provided by this page. Therefore I see no problem using this published =
-source just as well as grub is using for example, the libgcrypt from =
-gnupg  or using bits from illumos - which is just as open source as =
-grub. The copyright lines added by Oracle are preserved, just as well as =
-for other entities who have contributed updates to openzfs.
->=20
+It is quite easy to detect if there is a '--' in the argument list.
+So you could disable magic code if you find '--'?
 
-adding up a bit more; the parent page of this link (  Go back to Source =
-Code for Open Source Software Components) is stating the intent and =
-purpose more clearly. If we still need more clarification, it is =
-possible to get it, but so far I have felt quite ok with it:)
+> My proposal of such an artless shell-to-C translation is posted as
+> 
+>   http://lists.gnu.org/archive/html/grub-devel/2014-10/msg00000.html
+> 
+> (Dietmar's command line would be for new grub-mkiso then.)
+> 
+> 
+> ----------------------------------------------------------------
+> Some xorriso musings:
+> 
+> Dietmar Maurer wrote:
+> > > # grub-mkrescue -o pve-cd.iso data-gz -- -z -r -V 'PVE' -c boot/boot.cat
+> > > -isohybrid-gpt-basdat -partition_offset 16 -c boot/boot.ca
+> 
+> This seems to be mangled a bit. Especially the double
+> option -c. Were there more options ?
 
-rgds,
-toomas
+This was just a mistake.
 
+> -isohybrid-gpt-basdat might collide with xorriso options
+> used by grub-mkrescue. (It is intended for ISOLINUX/GRUB2
+> BIOS/EFI hybrids. E.g. debian-7.7.0-amd64-netinst.iso.)
+> 
+> -partition_offset 16 is not really compliant with UEFI specs,
+> which prescribe a single MBR partition starting at block 1,
+> if GPT is present.
+> The whole ISOLINUX/GRUB2 isohybrid world does not care about
+> that prescription. But grub-mkrescue does.
 
---Apple-Mail=_A2E0418E-A097-4A26-97E6-6926BE1F9751
-Content-Type: multipart/related;
-	type="text/html";
-	boundary="Apple-Mail=_860C422F-9E2D-4C72-8CA4-C9E0994D9091"
+OK, I will try without those options.
+ 
+> To save some intermediate disk space:
+> The generic xorriso command
+>   -set_filter_r --zisofs ...paths.in.iso... --
+> can do the mkzftree(1) compression on the fly, if libz is
+> linked in.
 
+Many thanks for your help.
 
---Apple-Mail=_860C422F-9E2D-4C72-8CA4-C9E0994D9091
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/html;
-	charset=utf-8
+- Dietmar
 
-<html><body style=3D"word-wrap: break-word; -webkit-nbsp-mode: space; =
--webkit-line-break: after-white-space;"><br class=3D""><blockquote =
-type=3D"cite" class=3D"">On 14.04.2015, at 8:53, Toomas Soome &lt;<a =
-href=3D"mailto:tsoome@me.com" class=3D"">tsoome@me.com</a>&gt; wrote:<br =
-class=3D""><br class=3D""><br class=3D""><blockquote type=3D"cite" =
-class=3D"">On 14.04.2015, at 7:34, Andrei Borzenkov &lt;<a =
-href=3D"mailto:arvidjaar@gmail.com" class=3D"">arvidjaar@gmail.com</a>&gt;=
- wrote:<br class=3D""><br class=3D"">=D0=92 Tue, 14 Apr 2015 02:17:43 =
-+0300<br class=3D"">Toomas Soome &lt;<a href=3D"mailto:tsoome@me.com" =
-class=3D"">tsoome@me.com</a>&gt; =D0=BF=D0=B8=D1=88=D0=B5=D1=82:<br =
-class=3D""><br class=3D""><blockquote type=3D"cite" class=3D"">hi!<br =
-class=3D""><br class=3D"">this is the major update to grub2 zfs module; =
-the work is based on Oracle code drops from Solaris 11, =
-and&nbsp;Illumos.<br class=3D""></blockquote><br class=3D"">IANAL but I =
-suspect such changes require at least submission from<br =
-class=3D"">someone with Oracle E-Mail<br class=3D""><br class=3D"">+ * =
-&nbsp;Copyright (c) 2010, 2012, Oracle and/or its affiliates. All rights =
-reserved<br class=3D""></blockquote><br class=3D"">the oracle related =
-bits are from:<br class=3D""><a =
-href=3D"http://www.oracle.com/technetwork/opensource/systems-solaris-15627=
-86.html" =
-class=3D"">http://www.oracle.com/technetwork/opensource/systems-solaris-15=
-62786.html</a><br class=3D""><br class=3D"">which states =
-clearly:&nbsp;<br class=3D"">"The source code for open source software =
-and firmware components, as licensed under the applicable open =
-source&nbsp;licenses, may be found by following the links below.=E2=80=9D<=
-br class=3D""><br class=3D"">And grub code has open source license and =
-is included in links provided by this page. Therefore I see no =
-problem&nbsp;using this published source just as well as grub is using =
-for example, the libgcrypt from gnupg &nbsp;or using bits =
-from&nbsp;illumos - which is just as open source as grub. The copyright =
-lines added by Oracle are preserved, just as well as for&nbsp;other =
-entities who have contributed updates to openzfs.<br class=3D""><br =
-class=3D""></blockquote><br class=3D""><div class=3D"">adding up a bit =
-more; the parent page of this link (<img alt=3D" " apple-inline=3D"yes" =
-id=3D"22D53A9B-34FE-47CE-AAEB-F476C557829A" height=3D"9" width=3D"9" =
-apple-width=3D"yes" apple-height=3D"yes" style=3D"margin: 0px; padding: =
-0px; list-style: none; -webkit-font-smoothing: antialiased; border: 0px; =
-font-family: Arial, Helvetica, sans-serif; line-height: 16px;" =
-src=3D"cid:73E6E2FA-E9A9-4DEF-AA77-EFD89E3B1F7F@estpak.ee" =
-class=3D"">&nbsp;&nbsp;Go back to Source Code for Open Source Software =
-Components) is stating the intent and purpose more clearly. If we still =
-need more clarification, it is possible to get it, but so far I have =
-felt quite ok with it:)</div><div class=3D""><br class=3D""></div><div =
-class=3D"">rgds,</div><div class=3D"">toomas</div><div class=3D""><br =
-class=3D""></div></body></html>=
-
---Apple-Mail=_860C422F-9E2D-4C72-8CA4-C9E0994D9091
-Content-Transfer-Encoding: base64
-Content-Disposition: inline;
-	filename=red-arrow-box-111282.gif
-Content-Type: image/gif;
-	name="red-arrow-box-111282.gif"
-Content-Id: <73E6E2FA-E9A9-4DEF-AA77-EFD89E3B1F7F@estpak.ee>
-
-R0lGODlhCQAJAKIAAPePh/iQiPsAB/////sACPwACAAAAAAAACH5BAAAAAAALAAAAAAJAAkAAAMd
-OFW0q401IVxQstRyK/lDGGpfA0AOcToaK0RY+SQAOw==
---Apple-Mail=_860C422F-9E2D-4C72-8CA4-C9E0994D9091--
-
---Apple-Mail=_A2E0418E-A097-4A26-97E6-6926BE1F9751--
 
