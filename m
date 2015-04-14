@@ -1,37 +1,37 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Yhx5v-0005Y2-DY
-	for mharc-grub-devel@gnu.org; Tue, 14 Apr 2015 05:25:23 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:51900)
+	id 1Yhxc0-0006AK-86
+	for mharc-grub-devel@gnu.org; Tue, 14 Apr 2015 05:58:32 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:59387)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <derek.yuan@zoho.com>) id 1Yhx5s-0005Wj-Nz
-	for grub-devel@gnu.org; Tue, 14 Apr 2015 05:25:21 -0400
+	(envelope-from <dietmar@proxmox.com>) id 1Yhxbu-00062v-BJ
+	for grub-devel@gnu.org; Tue, 14 Apr 2015 05:58:30 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <derek.yuan@zoho.com>) id 1Yhx5p-00038U-Hz
-	for grub-devel@gnu.org; Tue, 14 Apr 2015 05:25:20 -0400
-Received: from sender1.zohomail.com ([74.201.84.155]:35977)
+	(envelope-from <dietmar@proxmox.com>) id 1Yhxbq-0005vJ-Ge
+	for grub-devel@gnu.org; Tue, 14 Apr 2015 05:58:26 -0400
+Received: from proxmox.maurer-it.com ([94.136.31.133]:60901)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <derek.yuan@zoho.com>) id 1Yhx5p-000384-9D
-	for grub-devel@gnu.org; Tue, 14 Apr 2015 05:25:17 -0400
-DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=zapps768; d=zoho.com; 
-	h=date:from:to:message-id:subject:mime-version:content-type:user-agent; 
-	b=RiEBRB1/cdmSXQKNIjcTnj81aE45uCzaJ3uVyjbUEMNfIYdFW+RzM7ia1e66/oLkRsS08fVBoxgw
-	JlB5Yk+mCYSQVbNtnTQ/EM0tpZycd9PzEmtQxE8h9JIRxurjBZgS  
-Received: from mail.zoho.com by mx.zohomail.com
-	with SMTP id 1429003515114268.44282655282393;
-	Tue, 14 Apr 2015 02:25:15 -0700 (PDT)
-Date: Tue, 14 Apr 2015 17:25:15 +0800
-From: derek yuan <derek.yuan@zoho.com>
-To: <grub-devel@gnu.org>
-Message-ID: <14cb730d712.f8ac2b86186308.8072696517472569126@zoho.com>
-Subject: how to add a new platform support with GRUB2
+	(envelope-from <dietmar@proxmox.com>) id 1Yhxbq-0005uy-Av
+	for grub-devel@gnu.org; Tue, 14 Apr 2015 05:58:22 -0400
+Received: from proxmox.maurer-it.com (localhost.localdomain [127.0.0.1])
+	by proxmox.maurer-it.com (Proxmox) with ESMTP id 3857DAD08E8;
+	Tue, 14 Apr 2015 11:58:20 +0200 (CEST)
+Date: Tue, 14 Apr 2015 11:58:18 +0200 (CEST)
+From: Dietmar Maurer <dietmar@proxmox.com>
+To: Thomas Schmitt <scdbackup@gmx.net>, grub-devel@gnu.org
+Message-ID: <1849044174.44.1429005498460.JavaMail.open-xchange@ronja.mits.lan>
+In-Reply-To: <13382562688053446210@scdbackup.webframe.org>
+References: <1020823566.14.1428996206628.JavaMail.open-xchange@ronja.mits.lan>
+	<13382562688053446210@scdbackup.webframe.org>
+Subject: Re: grub-mkrescue problems in argp_parse
 MIME-Version: 1.0
-Content-Type: multipart/alternative; 
-	boundary="----=_Part_252495_2124617163.1429003515069"
-X-Priority: Normal
-User-Agent: Zoho Mail
-X-Mailer: Zoho Mail
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x
-X-Received-From: 74.201.84.155
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Priority: 3
+Importance: Medium
+X-Mailer: Open-Xchange Mailer v7.6.2-Rev12
+X-Originating-Client: com.openexchange.ox.gui.dhtml
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
+X-Received-From: 94.136.31.133
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -44,33 +44,12 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 14 Apr 2015 09:25:21 -0000
+X-List-Received-Date: Tue, 14 Apr 2015 09:58:30 -0000
 
-------=_Part_252495_2124617163.1429003515069
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: 7bit
+> All arguments after the first '--' would get forwarded to
+> xorriso without interpretation by grub-mkiso. The first
+> '--' itself would not get forwarded to xorriso.
 
-Hi, all:
-    I want to add Loongson3A+RS780E platform to grub, what i have to do? where to begin?
-    More information about this platform:
-    CPU: loongson3A (mips64el)
-    NorthBridge: RS780E
-    SourthBridge: SB710
-
-    Right now, grub supported loongson2F+cs5536 platform, loongson2F also the mips64el arch.
-
-Thank you so much!
-Best regards!
-
-Derek
-
-
-
-------=_Part_252495_2124617163.1429003515069
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: 7bit
-
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"><html><head><meta content="text/html;charset=UTF-8" http-equiv="Content-Type"></head><body ><div style='font-size:10pt;font-family:Verdana,Arial,Helvetica,sans-serif;'>Hi, all:<br>&nbsp;&nbsp;&nbsp; I want to add Loongson3A+RS780E platform to grub, what i have to do? where to begin?<br>&nbsp;&nbsp;&nbsp; More information about this platform:<br>&nbsp;&nbsp;&nbsp; CPU: loongson3A (mips64el)<br>&nbsp;&nbsp;&nbsp; NorthBridge: RS780E<br>&nbsp;&nbsp;&nbsp; SourthBridge: SB710<br><br>&nbsp;&nbsp;&nbsp; Right now, grub supported loongson2F+cs5536 platform, loongson2F also the mips64el arch.<br><br>Thank you so much!<br>Best regards!<br><br>Derek<br><br></div></body></html>
-------=_Part_252495_2124617163.1429003515069--
+Ah, thanks for the details! It is more difficult than I thought ;-)
 
 
