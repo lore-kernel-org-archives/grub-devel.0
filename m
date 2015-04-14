@@ -1,37 +1,37 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1YhwyN-0003nJ-Oz
-	for mharc-grub-devel@gnu.org; Tue, 14 Apr 2015 05:17:35 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:50093)
+	id 1Yhx5v-0005Y2-DY
+	for mharc-grub-devel@gnu.org; Tue, 14 Apr 2015 05:25:23 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:51900)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <scdbackup@gmx.net>) id 1YhwyL-0003nD-LC
-	for grub-devel@gnu.org; Tue, 14 Apr 2015 05:17:34 -0400
+	(envelope-from <derek.yuan@zoho.com>) id 1Yhx5s-0005Wj-Nz
+	for grub-devel@gnu.org; Tue, 14 Apr 2015 05:25:21 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <scdbackup@gmx.net>) id 1YhwyI-0000HI-FG
-	for grub-devel@gnu.org; Tue, 14 Apr 2015 05:17:33 -0400
-Received: from mout.gmx.net ([212.227.15.18]:56244)
+	(envelope-from <derek.yuan@zoho.com>) id 1Yhx5p-00038U-Hz
+	for grub-devel@gnu.org; Tue, 14 Apr 2015 05:25:20 -0400
+Received: from sender1.zohomail.com ([74.201.84.155]:35977)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <scdbackup@gmx.net>) id 1YhwyI-0000HB-5E
-	for grub-devel@gnu.org; Tue, 14 Apr 2015 05:17:30 -0400
-Received: from scdbackup.webframe.org ([79.192.89.235]) by mail.gmx.com
-	(mrgmx002) with ESMTPSA (Nemesis) id 0Lz3rc-1ZU9tx3e5o-0149ZE;
-	Tue, 14 Apr 2015 11:17:22 +0200
-Date: Tue, 14 Apr 2015 11:16:57 +0200
-From: "Thomas Schmitt" <scdbackup@gmx.net>
-To: grub-devel@gnu.org
-Subject: Re: grub-mkrescue problems in argp_parse
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-References: <1020823566.14.1428996206628.JavaMail.open-xchange@ronja.mits.lan>
-In-Reply-To: <1020823566.14.1428996206628.JavaMail.open-xchange@ronja.mits.lan>
-Message-Id: <13382562688053446210@scdbackup.webframe.org>
-X-Provags-ID: V03:K0:W1Zf9R4l86LpSKJvrNy5R1CwG7ftv5WKW9quu6Rf5vFyIZfeN80
-	2LOMRqrAjBDdpQx+i4nGxFFdcjOy4CcDOeFuTKnTo4GA6g8Smyibp0sUXXvvgay9m8vEMpK
-	7QgI0YuoLr3AK0kIMbGaaI4n9dXeDoTrBY+BpJXK9abLeoLTcbDbZsMJtGrr1MP0QVXizzZ
-	anNXPxLzAWc8tbZlc3J0w==
-X-UI-Out-Filterresults: notjunk:1;
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic]
-X-Received-From: 212.227.15.18
-Cc: dietmar@proxmox.com
+	(envelope-from <derek.yuan@zoho.com>) id 1Yhx5p-000384-9D
+	for grub-devel@gnu.org; Tue, 14 Apr 2015 05:25:17 -0400
+DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=zapps768; d=zoho.com; 
+	h=date:from:to:message-id:subject:mime-version:content-type:user-agent; 
+	b=RiEBRB1/cdmSXQKNIjcTnj81aE45uCzaJ3uVyjbUEMNfIYdFW+RzM7ia1e66/oLkRsS08fVBoxgw
+	JlB5Yk+mCYSQVbNtnTQ/EM0tpZycd9PzEmtQxE8h9JIRxurjBZgS  
+Received: from mail.zoho.com by mx.zohomail.com
+	with SMTP id 1429003515114268.44282655282393;
+	Tue, 14 Apr 2015 02:25:15 -0700 (PDT)
+Date: Tue, 14 Apr 2015 17:25:15 +0800
+From: derek yuan <derek.yuan@zoho.com>
+To: <grub-devel@gnu.org>
+Message-ID: <14cb730d712.f8ac2b86186308.8072696517472569126@zoho.com>
+Subject: how to add a new platform support with GRUB2
+MIME-Version: 1.0
+Content-Type: multipart/alternative; 
+	boundary="----=_Part_252495_2124617163.1429003515069"
+X-Priority: Normal
+User-Agent: Zoho Mail
+X-Mailer: Zoho Mail
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x
+X-Received-From: 74.201.84.155
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -44,62 +44,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 14 Apr 2015 09:17:34 -0000
+X-List-Received-Date: Tue, 14 Apr 2015 09:25:21 -0000
 
-Hi,
+------=_Part_252495_2124617163.1429003515069
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 7bit
 
-Dietmar Maurer wrote:
-> It is quite easy to detect if there is a '--' in the argument list.
-> So you could disable magic code if you find '--'?
+Hi, all:
+    I want to add Loongson3A+RS780E platform to grub, what i have to do? where to begin?
+    More information about this platform:
+    CPU: loongson3A (mips64el)
+    NorthBridge: RS780E
+    SourthBridge: SB710
 
-It is about an unintended but actually beneficial change
-in the syntax of grub-mkrescue arguments.
+    Right now, grub supported loongson2F+cs5536 platform, loongson2F also the mips64el arch.
 
-New grub-mkrescue.c interpreted and consumed the word '--',
-which the old grub-mkrescue just forwarded to xorriso.
-There it serves the important purpose to end the command -as
-which performs the mkisofs emulation.
+Thank you so much!
+Best regards!
 
-grub-mkrescue runs xorriso this way:
-
-  xorriso -as mkisofs ...grub2.provided.mkisofs-ish.options... \
-                      ...user.provided.arguments...
-
-I.e. the first user provided argument will be interpreted by
-xorriso as parameter of its command -as.
-The range of -as ends at the first '--' which xorriso encounters.
-Further arguments are interpreted by xorriso as commands and
-their parameters. (Which are more expressive and capable than
-mkisofs emulation.)
+Derek
 
 
-I understand that Vladimir reverted the behavioral change
-on march 20, so that your run (without any generic xorriso
-commands) was intended to work fine by the old style: 
 
-  grub-mkrescue -o pve-cd.iso data-gz -z -r -V 'PVE' -c boot/boot.cat ...
+------=_Part_252495_2124617163.1429003515069
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: 7bit
 
-But there is another difference to old grub-mkrescue:
-The option to print the version string changed from -v to -V.
-With mkisofs (and its emulation), -v is rarely used.
-So it never mattered that old grub-mkrescue bailed out
-when seeing it.
-But -V is a frequently used mkisofs option.
-
-So grub-mkrescue.c should either become really compatible
-to its shell-based predecessor, or it should get a different
-name and use the new syntax, which clearly distinguishes
-between own options and xorriso arguments:
-
-  grub-mkiso -o pve-cd.iso -- data-gz -z -r -V 'PVE' -c boot/boot.cat ...
-
-All arguments after the first '--' would get forwarded to
-xorriso without interpretation by grub-mkiso. The first
-'--' itself would not get forwarded to xorriso.
-
-
-Have a nice day :)
-
-Thomas
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"><html><head><meta content="text/html;charset=UTF-8" http-equiv="Content-Type"></head><body ><div style='font-size:10pt;font-family:Verdana,Arial,Helvetica,sans-serif;'>Hi, all:<br>&nbsp;&nbsp;&nbsp; I want to add Loongson3A+RS780E platform to grub, what i have to do? where to begin?<br>&nbsp;&nbsp;&nbsp; More information about this platform:<br>&nbsp;&nbsp;&nbsp; CPU: loongson3A (mips64el)<br>&nbsp;&nbsp;&nbsp; NorthBridge: RS780E<br>&nbsp;&nbsp;&nbsp; SourthBridge: SB710<br><br>&nbsp;&nbsp;&nbsp; Right now, grub supported loongson2F+cs5536 platform, loongson2F also the mips64el arch.<br><br>Thank you so much!<br>Best regards!<br><br>Derek<br><br></div></body></html>
+------=_Part_252495_2124617163.1429003515069--
 
 
