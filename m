@@ -1,48 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1YjkAt-0000i9-CN
-	for mharc-grub-devel@gnu.org; Sun, 19 Apr 2015 04:01:55 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:34485)
+	id 1YjkO3-0003YY-84
+	for mharc-grub-devel@gnu.org; Sun, 19 Apr 2015 04:15:31 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:36052)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1YjkAq-0000ha-LF
-	for grub-devel@gnu.org; Sun, 19 Apr 2015 04:01:54 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1YjkO0-0003YN-Sq
+	for grub-devel@gnu.org; Sun, 19 Apr 2015 04:15:29 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1YjkAo-0002IG-8K
-	for grub-devel@gnu.org; Sun, 19 Apr 2015 04:01:52 -0400
-Received: from mail-lb0-x229.google.com ([2a00:1450:4010:c04::229]:35362)
+	(envelope-from <arvidjaar@gmail.com>) id 1YjkNx-0005yT-9X
+	for grub-devel@gnu.org; Sun, 19 Apr 2015 04:15:28 -0400
+Received: from mail-lb0-x22f.google.com ([2a00:1450:4010:c04::22f]:34836)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1YjkAn-0002IA-R4
-	for grub-devel@gnu.org; Sun, 19 Apr 2015 04:01:50 -0400
-Received: by lbbuc2 with SMTP id uc2so110123170lbb.2
-	for <grub-devel@gnu.org>; Sun, 19 Apr 2015 01:01:49 -0700 (PDT)
+	(envelope-from <arvidjaar@gmail.com>) id 1YjkNw-0005yP-Sb
+	for grub-devel@gnu.org; Sun, 19 Apr 2015 04:15:25 -0400
+Received: by lbbuc2 with SMTP id uc2so110231912lbb.2
+	for <grub-devel@gnu.org>; Sun, 19 Apr 2015 01:15:24 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=from:to:cc:subject:date:message-id:in-reply-to:references;
-	bh=c6DIHJ84Q26S0zSxhmp55thf+YtM6QJarKPMMMRJk18=;
-	b=s6SZnUR8NYwZW6QtcNofyQ6GJ0hrVX69iu5Bq8YRT+wjvnE+WPO/bIz/ojjYi4fdVA
-	dbTORaMh5MdiPcy30Wb/YxM77JcxB13gxk3SwzzlXkmsGt5px0l0VHnSPO8kYQaSeIiw
-	F8b36NhL/YomOJH795katuaPPrpVzlD3HlKylvyqvanaUfEsvRZZkw4XO2NV3fg2j1R0
-	kabkFIDICeobQgYwHQER9NCttKftK9iTM48ObQQsvPg8UOA/ABqA6NhPm49q7XfwiPv4
-	ZL14dQayj/SChX6xuzJCRBbDQSu1o+oDrxJ3V6IyZfNLH3WPCT0VEWzbDOljupn4nzra
-	M+Mg==
-X-Received: by 10.112.161.66 with SMTP id xq2mr11100438lbb.103.1429430509003; 
-	Sun, 19 Apr 2015 01:01:49 -0700 (PDT)
-Received: from opensuse.site.site (ppp91-76-14-38.pppoe.mtu-net.ru.
-	[91.76.14.38])
-	by mx.google.com with ESMTPSA id 4sm3521467lal.36.2015.04.19.01.01.47
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-SHA bits=128/128);
-	Sun, 19 Apr 2015 01:01:48 -0700 (PDT)
+	h=date:from:to:cc:subject:message-id:in-reply-to:references
+	:mime-version:content-type:content-transfer-encoding;
+	bh=mDiM2i7dyc5fTtKnb1Diu2IjMhf9iApgz6y/c7PLnxU=;
+	b=pluJvxtDxhPUBVT9cMrqfPLUBL3KPsC/Ex0I00NYAA+URDUKQ0V1N1zWbEVLifRw9H
+	IAO6b+f/mBB2IT9X5waXjYhqspI/pDtULgbf8jXsb9Q1Fc3r7MR18ERVShjoa7Y37+aT
+	cQlbzyzpe3jw1gAvGQ4MZnemKcYuou7vBjJqOEkOfv4UehWIrD5i5x5cpth1MEtgki3N
+	eAz2vD+GNOREU2Z0DYGRnR/zVfOkGofMGa63I7DUUouQujcAma51HHcLFYxl+juK0xWp
+	Ee29vNTD/qvptc5PEiOxgDYn8uLHR6DTWsXCELB2s1uhvyLE8YmOmHxD7uSVMRtOe2Qn
+	kWfQ==
+X-Received: by 10.112.16.97 with SMTP id f1mr11041424lbd.26.1429431324137;
+	Sun, 19 Apr 2015 01:15:24 -0700 (PDT)
+Received: from opensuse.site (ppp91-76-14-38.pppoe.mtu-net.ru. [91.76.14.38])
+	by mx.google.com with ESMTPSA id
+	t8sm3535988lby.24.2015.04.19.01.15.22
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Sun, 19 Apr 2015 01:15:23 -0700 (PDT)
+Date: Sun, 19 Apr 2015 11:15:21 +0300
 From: Andrei Borzenkov <arvidjaar@gmail.com>
-To: grub-devel@gnu.org
-Subject: [PATCH 2/2] efinet: fix lost packets due to active MNP instances
-Date: Sun, 19 Apr 2015 11:01:11 +0300
-Message-Id: <1429430471-7229-2-git-send-email-arvidjaar@gmail.com>
-X-Mailer: git-send-email 2.1.4
-In-Reply-To: <1429430471-7229-1-git-send-email-arvidjaar@gmail.com>
-References: <1429430471-7229-1-git-send-email-arvidjaar@gmail.com>
+To: Michael Chang <mchang@suse.com>
+Subject: Re: [PATCH 1/3] Added net_bootp6 command
+Message-ID: <20150419111521.039880c4@opensuse.site>
+In-Reply-To: <20150417050427.GA8017@linux-dsax.tai.apac.novell.com>
+References: <1429088709-924-1-git-send-email-mchang@suse.com>
+	<1429088709-924-2-git-send-email-mchang@suse.com>
+	<20150416174056.020fd96d@opensuse.site>
+	<20150417050427.GA8017@linux-dsax.tai.apac.novell.com>
+X-Mailer: Claws Mail 3.11.0 (GTK+ 2.24.27; x86_64-suse-linux-gnu)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4010:c04::229
-Cc: mmazur@kernel.pl, mchang@suse.com, edk2-devel@lists.sourceforge.net,
-	msalter@redhat.com
+X-Received-From: 2a00:1450:4010:c04::22f
+Cc: grub-devel@gnu.org
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -55,229 +61,104 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 19 Apr 2015 08:01:54 -0000
+X-List-Received-Date: Sun, 19 Apr 2015 08:15:30 -0000
 
-EDK2 network stack is based on Managed Network Protocol which is layered
-on top of Simple Management Protocol and does background polling. This
-polling races with grub for received (and probably trasmitted) packets
-which causes either serious slowdown or complete failure to load files.
+=D0=92 Fri, 17 Apr 2015 13:04:27 +0800
+Michael Chang <mchang@suse.com> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
 
-Additionaly PXE driver creates two child devices - IPv4 and IPv6 - with
-bound SNP instance as well. This means we get three cards for every
-physical adapter when enumerating. Not only is this confusing, this
-may result in grub ignoring packets that come in via the "wrong" card.
+> >=20
+> > > +static const struct grub_dhcpv6_option*
+> > > +find_dhcpv6_option (const struct grub_net_dhcpv6_packet *packet,
+> > > +		    grub_uint16_t option)
+> > > +{
+> > > +  grub_uint16_t code, len;
+> > > +  const struct grub_dhcpv6_option *popt;
+> > > +
+> > > +  popt =3D (const struct grub_dhcpv6_option *)packet->dhcp_options;
+> > > +  code =3D grub_be_to_cpu16 (popt->code);
+> > > +  len =3D grub_be_to_cpu16 (popt->len);
+> > > +
+> > > +  while (0 !=3D code && option !=3D code)
+> >=20
+> > This probably needs upper boundary check in case we are dealing with
+> > corrupted packets.
+>=20
+>=20
+> Do you mean checking the option length can't exceed netbuff length?
+>=20
 
-Example of device hierarchy is
+Yes (and in all other cases below as well).
 
- Ctrl[91] PciRoot(0x0)/Pci(0x3,0x0)
-   Ctrl[95] PciRoot(0x0)/Pci(0x3,0x0)/MAC(525400123456,0x1)
-     Ctrl[B4] PciRoot(0x0)/Pci(0x3,0x0)/MAC(525400123456,0x1)/IPv4(0.0.0.0)
-     Ctrl[BC] PciRoot(0x0)/Pci(0x3,0x0)/MAC(525400123456,0x1)/IPv6(0000:0000:0000:0000:0000:0000:0000:0000)
+> The ( 0!=3D code ) did certain kind of upper boundary check for me, but
+> I know you may disagree that. :)
+>=20
+> Btw, in grub-core/net/ip.c::handle_dgram() has checksum for the receiving
+> packets, so the corrputed packets wouldn't sneak in easily.
+>=20
 
-Skip PXE created virtual devices and open SNP on base device exclusively.
-This destroys all child MNP instances and stops background polling.  We
-cannot do it for virtual devices anyway as PXE would probably attempt
-to destroy them when stopped and current OVMF crashes when we try to do it.
+Correct checksum just means content was not altered; it does not mean
+content was correct to start with.
 
-Exclusive open cannot be done when enumerating cards, as it would destroy
-PXE information we need to autoconfigure interface; and it cannot be done
-during autoconfiguration as we need to do it for non-PXE boot as well. So
-move SNP open to card ->open method and add matching ->close to clean up.
+> > > +
+> > > +  ip_start =3D ip_end =3D NULL;
+> > > +  ip_start =3D bootfile_url + grub_strlen(pr);
+> > > +
+> > > +  if (*ip_start !=3D '[')
+> > > +    ip_start =3D NULL;
+> > > +  else
+> > > +    ip_end =3D grub_strchr (++ip_start, ']');
+> > > +
+> > > +  if (!ip_start || !ip_end)
+> > > +    {
+> > > +      grub_error (GRUB_ERR_IO, N_("IPv6-address not in square bracke=
+ts"));
+> > > +      goto cleanup;
+> > > +    }
+> > > +
+> >=20
+> > Can bootfile_url contain a name and not IPv6 address? Or is address
+> > mandatory?
+>=20
+> Yes. The string in URL form is mandatory.
+>
 
-References: https://savannah.gnu.org/bugs/?41731
----
- grub-core/net/drivers/efi/efinet.c | 147 ++++++++++++++++++++++++++++---------
- 1 file changed, 112 insertions(+), 35 deletions(-)
+I probably was not clear. Must it always be IPv6 address literal as
+implied by code or can it be e.g. DNS name?
 
-diff --git a/grub-core/net/drivers/efi/efinet.c b/grub-core/net/drivers/efi/efinet.c
-index f171f20..5777016 100644
---- a/grub-core/net/drivers/efi/efinet.c
-+++ b/grub-core/net/drivers/efi/efinet.c
-@@ -142,9 +142,72 @@ get_card_packet (struct grub_net_card *dev)
-   return nb;
- }
- 
-+static grub_err_t
-+open_card (struct grub_net_card *dev)
-+{
-+  grub_efi_simple_network_t *net;
-+
-+  net = grub_efi_open_protocol (dev->efi_handle, &net_io_guid,
-+				GRUB_EFI_OPEN_PROTOCOL_BY_EXCLUSIVE);
-+  if (! net)
-+    /* This should not happen... Why?  */
-+    return GRUB_ERR_BAD_DEVICE;
-+
-+  if (net->mode->state == GRUB_EFI_NETWORK_STOPPED
-+      && efi_call_1 (net->start, net) != GRUB_EFI_SUCCESS)
-+    return GRUB_ERR_BAD_DEVICE;
-+
-+  if (net->mode->state == GRUB_EFI_NETWORK_STOPPED)
-+    return GRUB_ERR_BAD_DEVICE;
-+
-+  if (net->mode->state == GRUB_EFI_NETWORK_STARTED
-+      && efi_call_3 (net->initialize, net, 0, 0) != GRUB_EFI_SUCCESS)
-+    return GRUB_ERR_BAD_DEVICE;
-+
-+  dev->mtu = net->mode->max_packet_size;
-+
-+  dev->txbufsize = ALIGN_UP (dev->mtu, 64) + 256;
-+  dev->txbuf = grub_zalloc (dev->txbufsize);
-+  if (!dev->txbuf)
-+    {
-+      grub_print_error ();
-+      return GRUB_ERR_BAD_DEVICE;
-+    }
-+  dev->txbusy = 0;
-+
-+  dev->rcvbufsize = ALIGN_UP (dev->mtu, 64) + 256;
-+
-+  grub_memcpy (dev->default_address.mac,
-+	       net->mode->current_address,
-+	       sizeof (dev->default_address.mac));
-+
-+  dev->efi_net = net;
-+  return GRUB_ERR_NONE;
-+}
-+
-+static void
-+close_card (struct grub_net_card *dev)
-+{
-+  if (dev->txbuf)
-+    {
-+      grub_free (dev->txbuf);
-+      dev->txbuf = NULL;
-+    }
-+
-+  if (dev->rcvbuf)
-+    {
-+      grub_free (dev->rcvbuf);
-+      dev->rcvbuf = NULL;
-+    }
-+
-+  /* FIXME do we need to close Simple Network Protocol here? */
-+}
-+
- static struct grub_net_card_driver efidriver =
-   {
-     .name = "efinet",
-+    .open = open_card,
-+    .close = close_card,
-     .send = send_card_buffer,
-     .recv = get_card_packet
-   };
-@@ -172,24 +235,29 @@ grub_efinet_findcards (void)
-     return;
-   for (handle = handles; num_handles--; handle++)
-     {
--      grub_efi_simple_network_t *net;
-       struct grub_net_card *card;
--
--      net = grub_efi_open_protocol (*handle, &net_io_guid,
--				    GRUB_EFI_OPEN_PROTOCOL_GET_PROTOCOL);
--      if (! net)
--	/* This should not happen... Why?  */
-+      grub_efi_device_path_t *dp, *parent = NULL, *child = NULL;
-+
-+      /* EDK2 UEFI PXE drivers creates IPv4 and IPv6 messaging devices as
-+	 children of main MAC messaging device. We only need one device with
-+	 bound SNP per physical card, otherwise they compete with each other
-+	 when polling for incoming packets.
-+       */
-+      dp = grub_efi_get_device_path (*handle);
-+      if (!dp)
- 	continue;
--
--      if (net->mode->state == GRUB_EFI_NETWORK_STOPPED
--	  && efi_call_1 (net->start, net) != GRUB_EFI_SUCCESS)
--	continue;
--
--      if (net->mode->state == GRUB_EFI_NETWORK_STOPPED)
--	continue;
--
--      if (net->mode->state == GRUB_EFI_NETWORK_STARTED
--	  && efi_call_3 (net->initialize, net, 0, 0) != GRUB_EFI_SUCCESS)
-+      for (; ! GRUB_EFI_END_ENTIRE_DEVICE_PATH (dp); dp = GRUB_EFI_NEXT_DEVICE_PATH (dp))
-+	{
-+	  parent = child;
-+	  child = dp;
-+	}
-+      if (child
-+	  && GRUB_EFI_DEVICE_PATH_TYPE (child) == GRUB_EFI_MESSAGING_DEVICE_PATH_TYPE
-+	  && (GRUB_EFI_DEVICE_PATH_SUBTYPE (child) == GRUB_EFI_IPV4_DEVICE_PATH_SUBTYPE
-+	      || GRUB_EFI_DEVICE_PATH_SUBTYPE (child) == GRUB_EFI_IPV6_DEVICE_PATH_SUBTYPE)
-+	  && parent
-+	  && GRUB_EFI_DEVICE_PATH_TYPE (parent) == GRUB_EFI_MESSAGING_DEVICE_PATH_TYPE
-+	  && GRUB_EFI_DEVICE_PATH_SUBTYPE (parent) == GRUB_EFI_MAC_ADDRESS_DEVICE_PATH_SUBTYPE)
- 	continue;
- 
-       card = grub_zalloc (sizeof (struct grub_net_card));
-@@ -200,28 +268,11 @@ grub_efinet_findcards (void)
- 	  return;
- 	}
- 
--      card->mtu = net->mode->max_packet_size;
--      card->txbufsize = ALIGN_UP (card->mtu, 64) + 256;
--      card->txbuf = grub_zalloc (card->txbufsize);
--      if (!card->txbuf)
--	{
--	  grub_print_error ();
--	  grub_free (handles);
--	  grub_free (card);
--	  return;
--	}
--      card->txbusy = 0;
--
--      card->rcvbufsize = ALIGN_UP (card->mtu, 64) + 256;
--
-       card->name = grub_xasprintf ("efinet%d", i++);
-       card->driver = &efidriver;
-       card->flags = 0;
-       card->default_address.type = GRUB_NET_LINK_LEVEL_PROTOCOL_ETHERNET;
--      grub_memcpy (card->default_address.mac,
--		   net->mode->current_address,
--		   sizeof (card->default_address.mac));
--      card->efi_net = net;
-+      card->efi_net = NULL;
-       card->efi_handle = *handle;
- 
-       grub_net_card_register (card);
-@@ -251,7 +302,33 @@ grub_efi_net_config_real (grub_efi_handle_t hnd, char **device,
-     if (! cdp)
-       continue;
-     if (grub_efi_compare_device_paths (dp, cdp) != 0)
--      continue;
-+      {
-+	grub_efi_device_path_t *ldp, *dup_dp, *dup_ldp;
-+	int match;
-+
-+	/* EDK2 PXE implementation creates pseudo devices with type IPv4/IPv6
-+	   as children of Ethernet card and binds PXE and Load File protocols
-+	   to it. Loaded Image Device Path protocol will point to these pseudo
-+	   devices. We skip them when enumerating cards, so here we need to
-+	   find matching MAC device.
-+         */
-+	ldp = grub_efi_find_last_device_path (dp);
-+	if (GRUB_EFI_DEVICE_PATH_TYPE (ldp) != GRUB_EFI_MESSAGING_DEVICE_PATH_TYPE
-+	    || (GRUB_EFI_DEVICE_PATH_SUBTYPE (ldp) != GRUB_EFI_IPV4_DEVICE_PATH_SUBTYPE
-+		&& GRUB_EFI_DEVICE_PATH_SUBTYPE (ldp) != GRUB_EFI_IPV6_DEVICE_PATH_SUBTYPE))
-+	  continue;
-+	dup_dp = grub_efi_duplicate_device_path (dp);
-+	if (!dup_dp)
-+	  continue;
-+	dup_ldp = grub_efi_find_last_device_path (dup_dp);
-+	dup_ldp->type = GRUB_EFI_END_DEVICE_PATH_TYPE;
-+	dup_ldp->subtype = GRUB_EFI_END_ENTIRE_DEVICE_PATH_SUBTYPE;
-+	dup_ldp->length = sizeof (*dup_ldp);
-+	match = grub_efi_compare_device_paths (dup_dp, cdp) == 0;
-+	grub_free (dup_dp);
-+	if (!match)
-+	  continue;
-+      }
-     pxe = grub_efi_open_protocol (hnd, &pxe_io_guid,
- 				  GRUB_EFI_OPEN_PROTOCOL_GET_PROTOCOL);
-     if (! pxe)
--- 
-2.1.4
+> > > +struct grub_net_network_level_interface *
+> > > +grub_net_configure_by_dhcpv6_reply (const char *name,
+> > > +	struct grub_net_card *card,
+> > > +	grub_net_interface_flags_t flags,
+> > > +	const struct grub_net_dhcpv6_packet *v6,
+> > > +	grub_size_t size __attribute__ ((unused)),
+> > > +	int is_def,
+> > > +	char **device, char **path)
+> > > +{
+> > > +  grub_net_network_level_address_t addr;
+> > > +  grub_net_network_level_netaddress_t netaddr;
+> > > +  struct grub_net_network_level_interface *inf;
+> > > +  const grub_uint8_t *your_ip;
+> > > +  char *proto;
+> > > +  char *server_ip;
+> > > +  char *boot_file;
+> > > +  grub_net_network_level_address_t *dns;
+> > > +  grub_uint16_t num_dns;
+> > > +
+> > > +  if (device)
+> > > +    *device =3D NULL;
+> > > +
+> > > +  if (path)
+> > > +    *path =3D NULL;
+> > > +
+> > > +  if (v6->message_type !=3D DHCPv6_REPLY)
+> >=20
+> > Is it really possible? We come here if packet is DHCPv6_REPLY only.
+>=20
+> I'm in case some evil firmware to cache some other packets type rather
+> than reply (or even junks in it ..).
+>
 
+Yes, but what I mean - this function is only called when we already
+checked for message_type =3D=3D DHCPv6_REPLY. So the only reason it can be
+different here is physical memory corruption.
 
