@@ -1,44 +1,46 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1YjkAt-0000ho-8a
+	id 1YjkAt-0000i9-CN
 	for mharc-grub-devel@gnu.org; Sun, 19 Apr 2015 04:01:55 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:34484)
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:34485)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1YjkAq-0000hZ-Kj
-	for grub-devel@gnu.org; Sun, 19 Apr 2015 04:01:53 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1YjkAq-0000ha-LF
+	for grub-devel@gnu.org; Sun, 19 Apr 2015 04:01:54 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1YjkAn-0002I6-E4
+	(envelope-from <arvidjaar@gmail.com>) id 1YjkAo-0002IG-8K
 	for grub-devel@gnu.org; Sun, 19 Apr 2015 04:01:52 -0400
-Received: from mail-lb0-x22e.google.com ([2a00:1450:4010:c04::22e]:35361)
+Received: from mail-lb0-x229.google.com ([2a00:1450:4010:c04::229]:35362)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1YjkAn-0002Hw-1H
-	for grub-devel@gnu.org; Sun, 19 Apr 2015 04:01:49 -0400
-Received: by lbbuc2 with SMTP id uc2so110122960lbb.2
-	for <grub-devel@gnu.org>; Sun, 19 Apr 2015 01:01:47 -0700 (PDT)
+	(envelope-from <arvidjaar@gmail.com>) id 1YjkAn-0002IA-R4
+	for grub-devel@gnu.org; Sun, 19 Apr 2015 04:01:50 -0400
+Received: by lbbuc2 with SMTP id uc2so110123170lbb.2
+	for <grub-devel@gnu.org>; Sun, 19 Apr 2015 01:01:49 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=from:to:cc:subject:date:message-id;
-	bh=C/yZ7+TxOqKJVVyBGTyRZZH1jYVS/goHhn2+7nRWCsY=;
-	b=rPzO06ObGPStpjeihGWimFdPsw+vdpudZxZQwPoZnXbtKIAhccomzQuYnpk6tSlMUS
-	nmFLMeeEx5FkYR1gsb/VwyD0xTFMJX1ZUkgceJUZI9ujk0erWedEvOGjz8flt2+yn3gP
-	tkFtKrHOWt8LwJJHCwJKf3kcVVGdCiXcnHnptKkMj8Dr80y8JvwytaT5ALfNI/KkdQeo
-	ztuiNdpJctX/zFFV+9vC1eOkPooYHzTG9D4RODze1e3hpFxdq0KigUzbygDF6hGxpofM
-	mzfX2ZPBxwT4HVErKyVOw95hXw08ERS4S7UFkDXdJ80SItTpPiSAGiehnxh/6Of8LaZ1
-	D13Q==
-X-Received: by 10.112.72.2 with SMTP id z2mr10903593lbu.39.1429430507584;
-	Sun, 19 Apr 2015 01:01:47 -0700 (PDT)
+	h=from:to:cc:subject:date:message-id:in-reply-to:references;
+	bh=c6DIHJ84Q26S0zSxhmp55thf+YtM6QJarKPMMMRJk18=;
+	b=s6SZnUR8NYwZW6QtcNofyQ6GJ0hrVX69iu5Bq8YRT+wjvnE+WPO/bIz/ojjYi4fdVA
+	dbTORaMh5MdiPcy30Wb/YxM77JcxB13gxk3SwzzlXkmsGt5px0l0VHnSPO8kYQaSeIiw
+	F8b36NhL/YomOJH795katuaPPrpVzlD3HlKylvyqvanaUfEsvRZZkw4XO2NV3fg2j1R0
+	kabkFIDICeobQgYwHQER9NCttKftK9iTM48ObQQsvPg8UOA/ABqA6NhPm49q7XfwiPv4
+	ZL14dQayj/SChX6xuzJCRBbDQSu1o+oDrxJ3V6IyZfNLH3WPCT0VEWzbDOljupn4nzra
+	M+Mg==
+X-Received: by 10.112.161.66 with SMTP id xq2mr11100438lbb.103.1429430509003; 
+	Sun, 19 Apr 2015 01:01:49 -0700 (PDT)
 Received: from opensuse.site.site (ppp91-76-14-38.pppoe.mtu-net.ru.
 	[91.76.14.38])
-	by mx.google.com with ESMTPSA id 4sm3521467lal.36.2015.04.19.01.01.45
+	by mx.google.com with ESMTPSA id 4sm3521467lal.36.2015.04.19.01.01.47
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-SHA bits=128/128);
-	Sun, 19 Apr 2015 01:01:46 -0700 (PDT)
+	Sun, 19 Apr 2015 01:01:48 -0700 (PDT)
 From: Andrei Borzenkov <arvidjaar@gmail.com>
 To: grub-devel@gnu.org
-Subject: [PATCH 1/2] efidisk: move device path helpers in core for efinet
-Date: Sun, 19 Apr 2015 11:01:10 +0300
-Message-Id: <1429430471-7229-1-git-send-email-arvidjaar@gmail.com>
+Subject: [PATCH 2/2] efinet: fix lost packets due to active MNP instances
+Date: Sun, 19 Apr 2015 11:01:11 +0300
+Message-Id: <1429430471-7229-2-git-send-email-arvidjaar@gmail.com>
 X-Mailer: git-send-email 2.1.4
+In-Reply-To: <1429430471-7229-1-git-send-email-arvidjaar@gmail.com>
+References: <1429430471-7229-1-git-send-email-arvidjaar@gmail.com>
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4010:c04::22e
+X-Received-From: 2a00:1450:4010:c04::229
 Cc: mmazur@kernel.pl, mchang@suse.com, edk2-devel@lists.sourceforge.net,
 	msalter@redhat.com
 X-BeenThere: grub-devel@gnu.org
@@ -55,205 +57,226 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Sun, 19 Apr 2015 08:01:54 -0000
 
----
- grub-core/disk/efi/efidisk.c | 61 ++++++++------------------------------------
- grub-core/kern/efi/efi.c     | 41 +++++++++++++++++++++++++++++
- include/grub/efi/efi.h       |  4 +++
- 3 files changed, 55 insertions(+), 51 deletions(-)
+EDK2 network stack is based on Managed Network Protocol which is layered
+on top of Simple Management Protocol and does background polling. This
+polling races with grub for received (and probably trasmitted) packets
+which causes either serious slowdown or complete failure to load files.
 
-diff --git a/grub-core/disk/efi/efidisk.c b/grub-core/disk/efi/efidisk.c
-index 60a6d3c..a8783a3 100644
---- a/grub-core/disk/efi/efidisk.c
-+++ b/grub-core/disk/efi/efidisk.c
-@@ -43,47 +43,6 @@ static struct grub_efidisk_data *fd_devices;
- static struct grub_efidisk_data *hd_devices;
- static struct grub_efidisk_data *cd_devices;
- 
--/* Duplicate a device path.  */
--static grub_efi_device_path_t *
--duplicate_device_path (const grub_efi_device_path_t *dp)
--{
--  grub_efi_device_path_t *p;
--  grub_size_t total_size = 0;
--
--  for (p = (grub_efi_device_path_t *) dp;
--       ;
--       p = GRUB_EFI_NEXT_DEVICE_PATH (p))
--    {
--      total_size += GRUB_EFI_DEVICE_PATH_LENGTH (p);
--      if (GRUB_EFI_END_ENTIRE_DEVICE_PATH (p))
--	break;
--    }
--
--  p = grub_malloc (total_size);
--  if (! p)
--    return 0;
--
--  grub_memcpy (p, dp, total_size);
--  return p;
--}
--
--/* Return the device path node right before the end node.  */
--static grub_efi_device_path_t *
--find_last_device_path (const grub_efi_device_path_t *dp)
--{
--  grub_efi_device_path_t *next, *p;
--
--  if (GRUB_EFI_END_ENTIRE_DEVICE_PATH (dp))
--    return 0;
--
--  for (p = (grub_efi_device_path_t *) dp, next = GRUB_EFI_NEXT_DEVICE_PATH (p);
--       ! GRUB_EFI_END_ENTIRE_DEVICE_PATH (next);
--       p = next, next = GRUB_EFI_NEXT_DEVICE_PATH (next))
--    ;
--
--  return p;
--}
--
- static struct grub_efidisk_data *
- make_devices (void)
- {
-@@ -110,7 +69,7 @@ make_devices (void)
-       if (! dp)
- 	continue;
- 
--      ldp = find_last_device_path (dp);
-+      ldp = grub_efi_find_last_device_path (dp);
-       if (! ldp)
- 	/* This is empty. Why?  */
- 	continue;
-@@ -150,11 +109,11 @@ find_parent_device (struct grub_efidisk_data *devices,
-   grub_efi_device_path_t *dp, *ldp;
-   struct grub_efidisk_data *parent;
- 
--  dp = duplicate_device_path (d->device_path);
-+  dp = grub_efi_duplicate_device_path (d->device_path);
-   if (! dp)
-     return 0;
- 
--  ldp = find_last_device_path (dp);
-+  ldp = grub_efi_find_last_device_path (dp);
-   ldp->type = GRUB_EFI_END_DEVICE_PATH_TYPE;
-   ldp->subtype = GRUB_EFI_END_ENTIRE_DEVICE_PATH_SUBTYPE;
-   ldp->length = sizeof (*ldp);
-@@ -180,11 +139,11 @@ is_child (struct grub_efidisk_data *child,
-   grub_efi_device_path_t *dp, *ldp;
-   int ret;
- 
--  dp = duplicate_device_path (child->device_path);
-+  dp = grub_efi_duplicate_device_path (child->device_path);
-   if (! dp)
-     return 0;
- 
--  ldp = find_last_device_path (dp);
-+  ldp = grub_efi_find_last_device_path (dp);
-   ldp->type = GRUB_EFI_END_DEVICE_PATH_TYPE;
-   ldp->subtype = GRUB_EFI_END_ENTIRE_DEVICE_PATH_SUBTYPE;
-   ldp->length = sizeof (*ldp);
-@@ -207,8 +166,8 @@ add_device (struct grub_efidisk_data **devices, struct grub_efidisk_data *d)
-     {
-       int ret;
- 
--      ret = grub_efi_compare_device_paths (find_last_device_path ((*p)->device_path),
--					   find_last_device_path (d->device_path));
-+      ret = grub_efi_compare_device_paths (grub_efi_find_last_device_path ((*p)->device_path),
-+					   grub_efi_find_last_device_path (d->device_path));
-       if (ret == 0)
- 	ret = grub_efi_compare_device_paths ((*p)->device_path,
- 					     d->device_path);
-@@ -795,7 +754,7 @@ grub_efidisk_get_device_name (grub_efi_handle_t *handle)
-   if (! dp)
-     return 0;
- 
--  ldp = find_last_device_path (dp);
-+  ldp = grub_efi_find_last_device_path (dp);
-   if (! ldp)
-     return 0;
- 
-@@ -810,14 +769,14 @@ grub_efidisk_get_device_name (grub_efi_handle_t *handle)
- 
-       /* It is necessary to duplicate the device path so that GRUB
- 	 can overwrite it.  */
--      dup_dp = duplicate_device_path (dp);
-+      dup_dp = grub_efi_duplicate_device_path (dp);
-       if (! dup_dp)
- 	return 0;
- 
-       while (1)
- 	{
- 	  grub_efi_device_path_t *dup_ldp;
--	  dup_ldp = find_last_device_path (dup_dp);
-+	  dup_ldp = grub_efi_find_last_device_path (dup_dp);
- 	  if (!(GRUB_EFI_DEVICE_PATH_TYPE (dup_ldp) == GRUB_EFI_MEDIA_DEVICE_PATH_TYPE
- 		&& (GRUB_EFI_DEVICE_PATH_SUBTYPE (dup_ldp) == GRUB_EFI_CDROM_DEVICE_PATH_SUBTYPE
- 		    || GRUB_EFI_DEVICE_PATH_SUBTYPE (dup_ldp) == GRUB_EFI_HARD_DRIVE_DEVICE_PATH_SUBTYPE)))
-diff --git a/grub-core/kern/efi/efi.c b/grub-core/kern/efi/efi.c
-index b9eb1ab..49a1501 100644
---- a/grub-core/kern/efi/efi.c
-+++ b/grub-core/kern/efi/efi.c
-@@ -394,6 +394,47 @@ grub_efi_get_device_path (grub_efi_handle_t handle)
- 				 GRUB_EFI_OPEN_PROTOCOL_GET_PROTOCOL);
+Additionaly PXE driver creates two child devices - IPv4 and IPv6 - with
+bound SNP instance as well. This means we get three cards for every
+physical adapter when enumerating. Not only is this confusing, this
+may result in grub ignoring packets that come in via the "wrong" card.
+
+Example of device hierarchy is
+
+ Ctrl[91] PciRoot(0x0)/Pci(0x3,0x0)
+   Ctrl[95] PciRoot(0x0)/Pci(0x3,0x0)/MAC(525400123456,0x1)
+     Ctrl[B4] PciRoot(0x0)/Pci(0x3,0x0)/MAC(525400123456,0x1)/IPv4(0.0.0.0)
+     Ctrl[BC] PciRoot(0x0)/Pci(0x3,0x0)/MAC(525400123456,0x1)/IPv6(0000:0000:0000:0000:0000:0000:0000:0000)
+
+Skip PXE created virtual devices and open SNP on base device exclusively.
+This destroys all child MNP instances and stops background polling.  We
+cannot do it for virtual devices anyway as PXE would probably attempt
+to destroy them when stopped and current OVMF crashes when we try to do it.
+
+Exclusive open cannot be done when enumerating cards, as it would destroy
+PXE information we need to autoconfigure interface; and it cannot be done
+during autoconfiguration as we need to do it for non-PXE boot as well. So
+move SNP open to card ->open method and add matching ->close to clean up.
+
+References: https://savannah.gnu.org/bugs/?41731
+---
+ grub-core/net/drivers/efi/efinet.c | 147 ++++++++++++++++++++++++++++---------
+ 1 file changed, 112 insertions(+), 35 deletions(-)
+
+diff --git a/grub-core/net/drivers/efi/efinet.c b/grub-core/net/drivers/efi/efinet.c
+index f171f20..5777016 100644
+--- a/grub-core/net/drivers/efi/efinet.c
++++ b/grub-core/net/drivers/efi/efinet.c
+@@ -142,9 +142,72 @@ get_card_packet (struct grub_net_card *dev)
+   return nb;
  }
  
-+/* Return the device path node right before the end node.  */
-+grub_efi_device_path_t *
-+grub_efi_find_last_device_path (const grub_efi_device_path_t *dp)
++static grub_err_t
++open_card (struct grub_net_card *dev)
 +{
-+  grub_efi_device_path_t *next, *p;
++  grub_efi_simple_network_t *net;
 +
-+  if (GRUB_EFI_END_ENTIRE_DEVICE_PATH (dp))
-+    return 0;
++  net = grub_efi_open_protocol (dev->efi_handle, &net_io_guid,
++				GRUB_EFI_OPEN_PROTOCOL_BY_EXCLUSIVE);
++  if (! net)
++    /* This should not happen... Why?  */
++    return GRUB_ERR_BAD_DEVICE;
 +
-+  for (p = (grub_efi_device_path_t *) dp, next = GRUB_EFI_NEXT_DEVICE_PATH (p);
-+       ! GRUB_EFI_END_ENTIRE_DEVICE_PATH (next);
-+       p = next, next = GRUB_EFI_NEXT_DEVICE_PATH (next))
-+    ;
++  if (net->mode->state == GRUB_EFI_NETWORK_STOPPED
++      && efi_call_1 (net->start, net) != GRUB_EFI_SUCCESS)
++    return GRUB_ERR_BAD_DEVICE;
 +
-+  return p;
++  if (net->mode->state == GRUB_EFI_NETWORK_STOPPED)
++    return GRUB_ERR_BAD_DEVICE;
++
++  if (net->mode->state == GRUB_EFI_NETWORK_STARTED
++      && efi_call_3 (net->initialize, net, 0, 0) != GRUB_EFI_SUCCESS)
++    return GRUB_ERR_BAD_DEVICE;
++
++  dev->mtu = net->mode->max_packet_size;
++
++  dev->txbufsize = ALIGN_UP (dev->mtu, 64) + 256;
++  dev->txbuf = grub_zalloc (dev->txbufsize);
++  if (!dev->txbuf)
++    {
++      grub_print_error ();
++      return GRUB_ERR_BAD_DEVICE;
++    }
++  dev->txbusy = 0;
++
++  dev->rcvbufsize = ALIGN_UP (dev->mtu, 64) + 256;
++
++  grub_memcpy (dev->default_address.mac,
++	       net->mode->current_address,
++	       sizeof (dev->default_address.mac));
++
++  dev->efi_net = net;
++  return GRUB_ERR_NONE;
 +}
 +
-+/* Duplicate a device path.  */
-+grub_efi_device_path_t *
-+grub_efi_duplicate_device_path (const grub_efi_device_path_t *dp)
++static void
++close_card (struct grub_net_card *dev)
 +{
-+  grub_efi_device_path_t *p;
-+  grub_size_t total_size = 0;
-+
-+  for (p = (grub_efi_device_path_t *) dp;
-+       ;
-+       p = GRUB_EFI_NEXT_DEVICE_PATH (p))
++  if (dev->txbuf)
 +    {
-+      total_size += GRUB_EFI_DEVICE_PATH_LENGTH (p);
-+      if (GRUB_EFI_END_ENTIRE_DEVICE_PATH (p))
-+	break;
++      grub_free (dev->txbuf);
++      dev->txbuf = NULL;
 +    }
 +
-+  p = grub_malloc (total_size);
-+  if (! p)
-+    return 0;
++  if (dev->rcvbuf)
++    {
++      grub_free (dev->rcvbuf);
++      dev->rcvbuf = NULL;
++    }
 +
-+  grub_memcpy (p, dp, total_size);
-+  return p;
++  /* FIXME do we need to close Simple Network Protocol here? */
 +}
 +
- static void
- dump_vendor_path (const char *type, grub_efi_vendor_device_path_t *vendor)
- {
-diff --git a/include/grub/efi/efi.h b/include/grub/efi/efi.h
-index 489cf9e..0e6fd86 100644
---- a/include/grub/efi/efi.h
-+++ b/include/grub/efi/efi.h
-@@ -53,6 +53,10 @@ void EXPORT_FUNC(grub_efi_print_device_path) (grub_efi_device_path_t *dp);
- char *EXPORT_FUNC(grub_efi_get_filename) (grub_efi_device_path_t *dp);
- grub_efi_device_path_t *
- EXPORT_FUNC(grub_efi_get_device_path) (grub_efi_handle_t handle);
-+grub_efi_device_path_t *
-+EXPORT_FUNC(grub_efi_find_last_device_path) (const grub_efi_device_path_t *dp);
-+grub_efi_device_path_t *
-+EXPORT_FUNC(grub_efi_duplicate_device_path) (const grub_efi_device_path_t *dp);
- grub_err_t EXPORT_FUNC (grub_efi_finish_boot_services) (grub_efi_uintn_t *outbuf_size, void *outbuf,
- 							grub_efi_uintn_t *map_key,
- 							grub_efi_uintn_t *efi_desc_size,
+ static struct grub_net_card_driver efidriver =
+   {
+     .name = "efinet",
++    .open = open_card,
++    .close = close_card,
+     .send = send_card_buffer,
+     .recv = get_card_packet
+   };
+@@ -172,24 +235,29 @@ grub_efinet_findcards (void)
+     return;
+   for (handle = handles; num_handles--; handle++)
+     {
+-      grub_efi_simple_network_t *net;
+       struct grub_net_card *card;
+-
+-      net = grub_efi_open_protocol (*handle, &net_io_guid,
+-				    GRUB_EFI_OPEN_PROTOCOL_GET_PROTOCOL);
+-      if (! net)
+-	/* This should not happen... Why?  */
++      grub_efi_device_path_t *dp, *parent = NULL, *child = NULL;
++
++      /* EDK2 UEFI PXE drivers creates IPv4 and IPv6 messaging devices as
++	 children of main MAC messaging device. We only need one device with
++	 bound SNP per physical card, otherwise they compete with each other
++	 when polling for incoming packets.
++       */
++      dp = grub_efi_get_device_path (*handle);
++      if (!dp)
+ 	continue;
+-
+-      if (net->mode->state == GRUB_EFI_NETWORK_STOPPED
+-	  && efi_call_1 (net->start, net) != GRUB_EFI_SUCCESS)
+-	continue;
+-
+-      if (net->mode->state == GRUB_EFI_NETWORK_STOPPED)
+-	continue;
+-
+-      if (net->mode->state == GRUB_EFI_NETWORK_STARTED
+-	  && efi_call_3 (net->initialize, net, 0, 0) != GRUB_EFI_SUCCESS)
++      for (; ! GRUB_EFI_END_ENTIRE_DEVICE_PATH (dp); dp = GRUB_EFI_NEXT_DEVICE_PATH (dp))
++	{
++	  parent = child;
++	  child = dp;
++	}
++      if (child
++	  && GRUB_EFI_DEVICE_PATH_TYPE (child) == GRUB_EFI_MESSAGING_DEVICE_PATH_TYPE
++	  && (GRUB_EFI_DEVICE_PATH_SUBTYPE (child) == GRUB_EFI_IPV4_DEVICE_PATH_SUBTYPE
++	      || GRUB_EFI_DEVICE_PATH_SUBTYPE (child) == GRUB_EFI_IPV6_DEVICE_PATH_SUBTYPE)
++	  && parent
++	  && GRUB_EFI_DEVICE_PATH_TYPE (parent) == GRUB_EFI_MESSAGING_DEVICE_PATH_TYPE
++	  && GRUB_EFI_DEVICE_PATH_SUBTYPE (parent) == GRUB_EFI_MAC_ADDRESS_DEVICE_PATH_SUBTYPE)
+ 	continue;
+ 
+       card = grub_zalloc (sizeof (struct grub_net_card));
+@@ -200,28 +268,11 @@ grub_efinet_findcards (void)
+ 	  return;
+ 	}
+ 
+-      card->mtu = net->mode->max_packet_size;
+-      card->txbufsize = ALIGN_UP (card->mtu, 64) + 256;
+-      card->txbuf = grub_zalloc (card->txbufsize);
+-      if (!card->txbuf)
+-	{
+-	  grub_print_error ();
+-	  grub_free (handles);
+-	  grub_free (card);
+-	  return;
+-	}
+-      card->txbusy = 0;
+-
+-      card->rcvbufsize = ALIGN_UP (card->mtu, 64) + 256;
+-
+       card->name = grub_xasprintf ("efinet%d", i++);
+       card->driver = &efidriver;
+       card->flags = 0;
+       card->default_address.type = GRUB_NET_LINK_LEVEL_PROTOCOL_ETHERNET;
+-      grub_memcpy (card->default_address.mac,
+-		   net->mode->current_address,
+-		   sizeof (card->default_address.mac));
+-      card->efi_net = net;
++      card->efi_net = NULL;
+       card->efi_handle = *handle;
+ 
+       grub_net_card_register (card);
+@@ -251,7 +302,33 @@ grub_efi_net_config_real (grub_efi_handle_t hnd, char **device,
+     if (! cdp)
+       continue;
+     if (grub_efi_compare_device_paths (dp, cdp) != 0)
+-      continue;
++      {
++	grub_efi_device_path_t *ldp, *dup_dp, *dup_ldp;
++	int match;
++
++	/* EDK2 PXE implementation creates pseudo devices with type IPv4/IPv6
++	   as children of Ethernet card and binds PXE and Load File protocols
++	   to it. Loaded Image Device Path protocol will point to these pseudo
++	   devices. We skip them when enumerating cards, so here we need to
++	   find matching MAC device.
++         */
++	ldp = grub_efi_find_last_device_path (dp);
++	if (GRUB_EFI_DEVICE_PATH_TYPE (ldp) != GRUB_EFI_MESSAGING_DEVICE_PATH_TYPE
++	    || (GRUB_EFI_DEVICE_PATH_SUBTYPE (ldp) != GRUB_EFI_IPV4_DEVICE_PATH_SUBTYPE
++		&& GRUB_EFI_DEVICE_PATH_SUBTYPE (ldp) != GRUB_EFI_IPV6_DEVICE_PATH_SUBTYPE))
++	  continue;
++	dup_dp = grub_efi_duplicate_device_path (dp);
++	if (!dup_dp)
++	  continue;
++	dup_ldp = grub_efi_find_last_device_path (dup_dp);
++	dup_ldp->type = GRUB_EFI_END_DEVICE_PATH_TYPE;
++	dup_ldp->subtype = GRUB_EFI_END_ENTIRE_DEVICE_PATH_SUBTYPE;
++	dup_ldp->length = sizeof (*dup_ldp);
++	match = grub_efi_compare_device_paths (dup_dp, cdp) == 0;
++	grub_free (dup_dp);
++	if (!match)
++	  continue;
++      }
+     pxe = grub_efi_open_protocol (hnd, &pxe_io_guid,
+ 				  GRUB_EFI_OPEN_PROTOCOL_GET_PROTOCOL);
+     if (! pxe)
 -- 
 2.1.4
 
