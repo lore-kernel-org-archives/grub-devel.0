@@ -1,54 +1,51 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1YjkO3-0003YY-84
-	for mharc-grub-devel@gnu.org; Sun, 19 Apr 2015 04:15:31 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:36052)
+	id 1YjpwI-0005Y0-8L
+	for mharc-grub-devel@gnu.org; Sun, 19 Apr 2015 10:11:14 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:35574)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1YjkO0-0003YN-Sq
-	for grub-devel@gnu.org; Sun, 19 Apr 2015 04:15:29 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1YjpwF-0005XU-15
+	for grub-devel@gnu.org; Sun, 19 Apr 2015 10:11:11 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1YjkNx-0005yT-9X
-	for grub-devel@gnu.org; Sun, 19 Apr 2015 04:15:28 -0400
-Received: from mail-lb0-x22f.google.com ([2a00:1450:4010:c04::22f]:34836)
+	(envelope-from <arvidjaar@gmail.com>) id 1Yjpw9-0003i3-VN
+	for grub-devel@gnu.org; Sun, 19 Apr 2015 10:11:10 -0400
+Received: from mail-lb0-x235.google.com ([2a00:1450:4010:c04::235]:36563)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1YjkNw-0005yP-Sb
-	for grub-devel@gnu.org; Sun, 19 Apr 2015 04:15:25 -0400
-Received: by lbbuc2 with SMTP id uc2so110231912lbb.2
-	for <grub-devel@gnu.org>; Sun, 19 Apr 2015 01:15:24 -0700 (PDT)
+	(envelope-from <arvidjaar@gmail.com>) id 1Yjpw9-0003ht-Mu
+	for grub-devel@gnu.org; Sun, 19 Apr 2015 10:11:05 -0400
+Received: by lbbqq2 with SMTP id qq2so113073635lbb.3
+	for <grub-devel@gnu.org>; Sun, 19 Apr 2015 07:11:05 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=date:from:to:cc:subject:message-id:in-reply-to:references
 	:mime-version:content-type:content-transfer-encoding;
-	bh=mDiM2i7dyc5fTtKnb1Diu2IjMhf9iApgz6y/c7PLnxU=;
-	b=pluJvxtDxhPUBVT9cMrqfPLUBL3KPsC/Ex0I00NYAA+URDUKQ0V1N1zWbEVLifRw9H
-	IAO6b+f/mBB2IT9X5waXjYhqspI/pDtULgbf8jXsb9Q1Fc3r7MR18ERVShjoa7Y37+aT
-	cQlbzyzpe3jw1gAvGQ4MZnemKcYuou7vBjJqOEkOfv4UehWIrD5i5x5cpth1MEtgki3N
-	eAz2vD+GNOREU2Z0DYGRnR/zVfOkGofMGa63I7DUUouQujcAma51HHcLFYxl+juK0xWp
-	Ee29vNTD/qvptc5PEiOxgDYn8uLHR6DTWsXCELB2s1uhvyLE8YmOmHxD7uSVMRtOe2Qn
-	kWfQ==
-X-Received: by 10.112.16.97 with SMTP id f1mr11041424lbd.26.1429431324137;
-	Sun, 19 Apr 2015 01:15:24 -0700 (PDT)
+	bh=OOjT2ia0c7KuCqZZU4tbheeBcLwlDrGBvoyUoZMKbzE=;
+	b=xWALmpWuH3BhMe8K9w2zeWRX3pF7W/jrea8kH0aznqCMSExzrPfrBXnHB+K3YzAD12
+	4uXppsw5yhF0/Ri0+sQda66i9Id1kAb28p0sGjCEm62tIiM1O44X36rhcWOrAs4smqJY
+	8fTxHpzGwyPw+4a09sxnn0aHvohq9fuFakTUToWpx56oe3yCGnr1Y97+n20jsU45eL/3
+	07OvTRD6wKlRqaGRohPqAinQ5n2qeDSQCnlTpYnFwz2m3cmHB5PKBMewSJwcfUmkx/Y7
+	46lJ2NO1+tzcjwNtE0jdbcQn1CFxbGPMLzMHhpi9GIpupYgtMcWe485y19l/DpGU0BYp
+	aZ6Q==
+X-Received: by 10.152.10.180 with SMTP id j20mr12174805lab.54.1429452664959;
+	Sun, 19 Apr 2015 07:11:04 -0700 (PDT)
 Received: from opensuse.site (ppp91-76-14-38.pppoe.mtu-net.ru. [91.76.14.38])
 	by mx.google.com with ESMTPSA id
-	t8sm3535988lby.24.2015.04.19.01.15.22
+	ml10sm3694490lbc.29.2015.04.19.07.11.03
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Sun, 19 Apr 2015 01:15:23 -0700 (PDT)
-Date: Sun, 19 Apr 2015 11:15:21 +0300
+	Sun, 19 Apr 2015 07:11:04 -0700 (PDT)
+Date: Sun, 19 Apr 2015 17:11:02 +0300
 From: Andrei Borzenkov <arvidjaar@gmail.com>
-To: Michael Chang <mchang@suse.com>
-Subject: Re: [PATCH 1/3] Added net_bootp6 command
-Message-ID: <20150419111521.039880c4@opensuse.site>
-In-Reply-To: <20150417050427.GA8017@linux-dsax.tai.apac.novell.com>
-References: <1429088709-924-1-git-send-email-mchang@suse.com>
-	<1429088709-924-2-git-send-email-mchang@suse.com>
-	<20150416174056.020fd96d@opensuse.site>
-	<20150417050427.GA8017@linux-dsax.tai.apac.novell.com>
+To: Toomas Soome <tsoome@me.com>
+Subject: Re: [PATCH 3/5] zfs com.delphix:hole_birth feature support
+Message-ID: <20150419171102.6433b4b4@opensuse.site>
+In-Reply-To: <35A91AA4-73E2-46D7-8E86-3323C3299DD1@me.com>
+References: <35A91AA4-73E2-46D7-8E86-3323C3299DD1@me.com>
 X-Mailer: Claws Mail 3.11.0 (GTK+ 2.24.27; x86_64-suse-linux-gnu)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4010:c04::22f
-Cc: grub-devel@gnu.org
+X-Received-From: 2a00:1450:4010:c04::235
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -61,104 +58,61 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 19 Apr 2015 08:15:30 -0000
+X-List-Received-Date: Sun, 19 Apr 2015 14:11:12 -0000
 
-=D0=92 Fri, 17 Apr 2015 13:04:27 +0800
-Michael Chang <mchang@suse.com> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
+=D0=92 Thu, 16 Apr 2015 08:22:08 +0300
+Toomas Soome <tsoome@me.com> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
 
-> >=20
-> > > +static const struct grub_dhcpv6_option*
-> > > +find_dhcpv6_option (const struct grub_net_dhcpv6_packet *packet,
-> > > +		    grub_uint16_t option)
-> > > +{
-> > > +  grub_uint16_t code, len;
-> > > +  const struct grub_dhcpv6_option *popt;
-> > > +
-> > > +  popt =3D (const struct grub_dhcpv6_option *)packet->dhcp_options;
-> > > +  code =3D grub_be_to_cpu16 (popt->code);
-> > > +  len =3D grub_be_to_cpu16 (popt->len);
-> > > +
-> > > +  while (0 !=3D code && option !=3D code)
-> >=20
-> > This probably needs upper boundary check in case we are dealing with
-> > corrupted packets.
+This really needs better explanation. Otherwise this looks like either
+old code was broken to start with and it is a bug fix or new code needs
+some conditionals on new feature.
+
 >=20
+> ---
+>  grub-core/fs/zfs/zfs.c |    6 ++++--
+>  include/grub/zfs/spa.h |    4 +++-
+>  2 files changed, 7 insertions(+), 3 deletions(-)
 >=20
-> Do you mean checking the option length can't exceed netbuff length?
->=20
+> diff --git a/grub-core/fs/zfs/zfs.c b/grub-core/fs/zfs/zfs.c
+> index 2689986..a731c3d 100644
+> --- a/grub-core/fs/zfs/zfs.c
+> +++ b/grub-core/fs/zfs/zfs.c
+> @@ -280,7 +280,9 @@ grub_crypto_cipher_handle_t (*grub_zfs_load_key) (con=
+st struct grub_zfs_key *key
+>   */
+>  #define MAX_SUPPORTED_FEATURE_STRLEN 50
+>  static const char *spa_feature_names[] =3D {
+> -  "org.illumos:lz4_compress",NULL
+> +  "org.illumos:lz4_compress",
+> +  "com.delphix:hole_birth",
+> +  NULL
+>  };
+> =20
+>  static int
+> @@ -1751,7 +1753,7 @@ zio_read_gang (blkptr_t * bp, grub_zfs_endian_t end=
+ian, dva_t * dva, void *buf,
+> =20
+>    for (i =3D 0; i < SPA_GBH_NBLKPTRS; i++)
+>      {
+> -      if (zio_gb->zg_blkptr[i].blk_birth =3D=3D 0)
+> +      if (BP_IS_HOLE(&zio_gb->zg_blkptr[i]))
+>  	continue;
+> =20
+>        err =3D zio_read_data (&zio_gb->zg_blkptr[i], endian, buf, data);
+> diff --git a/include/grub/zfs/spa.h b/include/grub/zfs/spa.h
+> index 7edb8ab..df43b6b 100644
+> --- a/include/grub/zfs/spa.h
+> +++ b/include/grub/zfs/spa.h
+> @@ -279,7 +279,9 @@ typedef struct blkptr {
+> =20
+>  #define	BP_IDENTITY(bp)		(&(bp)->blk_dva[0])
+>  #define	BP_IS_GANG(bp)		DVA_GET_GANG(BP_IDENTITY(bp))
+> -#define	BP_IS_HOLE(bp)		((bp)->blk_birth =3D=3D 0)
+> +#define	DVA_IS_EMPTY(dva)	((dva)->dva_word[0] =3D=3D 0ULL && \
+> +				(dva)->dva_word[1] =3D=3D 0ULL)
+> +#define	BP_IS_HOLE(bp)		DVA_IS_EMPTY(BP_IDENTITY(bp))
+> =20
+>  /* BP_IS_RAIDZ(bp) assumes no block compression */
+>  #define	BP_IS_RAIDZ(bp)		(DVA_GET_ASIZE(&(bp)->blk_dva[0]) > \
 
-Yes (and in all other cases below as well).
-
-> The ( 0!=3D code ) did certain kind of upper boundary check for me, but
-> I know you may disagree that. :)
->=20
-> Btw, in grub-core/net/ip.c::handle_dgram() has checksum for the receiving
-> packets, so the corrputed packets wouldn't sneak in easily.
->=20
-
-Correct checksum just means content was not altered; it does not mean
-content was correct to start with.
-
-> > > +
-> > > +  ip_start =3D ip_end =3D NULL;
-> > > +  ip_start =3D bootfile_url + grub_strlen(pr);
-> > > +
-> > > +  if (*ip_start !=3D '[')
-> > > +    ip_start =3D NULL;
-> > > +  else
-> > > +    ip_end =3D grub_strchr (++ip_start, ']');
-> > > +
-> > > +  if (!ip_start || !ip_end)
-> > > +    {
-> > > +      grub_error (GRUB_ERR_IO, N_("IPv6-address not in square bracke=
-ts"));
-> > > +      goto cleanup;
-> > > +    }
-> > > +
-> >=20
-> > Can bootfile_url contain a name and not IPv6 address? Or is address
-> > mandatory?
->=20
-> Yes. The string in URL form is mandatory.
->
-
-I probably was not clear. Must it always be IPv6 address literal as
-implied by code or can it be e.g. DNS name?
-
-> > > +struct grub_net_network_level_interface *
-> > > +grub_net_configure_by_dhcpv6_reply (const char *name,
-> > > +	struct grub_net_card *card,
-> > > +	grub_net_interface_flags_t flags,
-> > > +	const struct grub_net_dhcpv6_packet *v6,
-> > > +	grub_size_t size __attribute__ ((unused)),
-> > > +	int is_def,
-> > > +	char **device, char **path)
-> > > +{
-> > > +  grub_net_network_level_address_t addr;
-> > > +  grub_net_network_level_netaddress_t netaddr;
-> > > +  struct grub_net_network_level_interface *inf;
-> > > +  const grub_uint8_t *your_ip;
-> > > +  char *proto;
-> > > +  char *server_ip;
-> > > +  char *boot_file;
-> > > +  grub_net_network_level_address_t *dns;
-> > > +  grub_uint16_t num_dns;
-> > > +
-> > > +  if (device)
-> > > +    *device =3D NULL;
-> > > +
-> > > +  if (path)
-> > > +    *path =3D NULL;
-> > > +
-> > > +  if (v6->message_type !=3D DHCPv6_REPLY)
-> >=20
-> > Is it really possible? We come here if packet is DHCPv6_REPLY only.
->=20
-> I'm in case some evil firmware to cache some other packets type rather
-> than reply (or even junks in it ..).
->
-
-Yes, but what I mean - this function is only called when we already
-checked for message_type =3D=3D DHCPv6_REPLY. So the only reason it can be
-different here is physical memory corruption.
 
