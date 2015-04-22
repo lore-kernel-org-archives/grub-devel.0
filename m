@@ -1,49 +1,51 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1YksEh-0003tb-M7
-	for mharc-grub-devel@gnu.org; Wed, 22 Apr 2015 06:50:32 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:53836)
+	id 1Ykytt-00045h-Ml
+	for mharc-grub-devel@gnu.org; Wed, 22 Apr 2015 13:57:29 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:53875)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <lersek@redhat.com>) id 1YksEe-0003rX-UR
-	for grub-devel@gnu.org; Wed, 22 Apr 2015 06:50:29 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1Ykytr-00042n-Au
+	for grub-devel@gnu.org; Wed, 22 Apr 2015 13:57:28 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <lersek@redhat.com>) id 1YksEa-0001Bv-Lc
-	for grub-devel@gnu.org; Wed, 22 Apr 2015 06:50:28 -0400
-Received: from mx1.redhat.com ([209.132.183.28]:11175)
+	(envelope-from <arvidjaar@gmail.com>) id 1Ykytm-0006bN-QV
+	for grub-devel@gnu.org; Wed, 22 Apr 2015 13:57:27 -0400
+Received: from mail-la0-x236.google.com ([2a00:1450:4010:c03::236]:35480)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <lersek@redhat.com>) id 1YksEa-0001Bl-HK
-	for grub-devel@gnu.org; Wed, 22 Apr 2015 06:50:24 -0400
-Received: from int-mx13.intmail.prod.int.phx2.redhat.com
-	(int-mx13.intmail.prod.int.phx2.redhat.com [10.5.11.26])
-	by mx1.redhat.com (Postfix) with ESMTPS id CA2325F;
-	Wed, 22 Apr 2015 10:50:23 +0000 (UTC)
-Received: from lacos-laptop-7.usersys.redhat.com (ovpn-116-80.ams2.redhat.com
-	[10.36.116.80])
-	by int-mx13.intmail.prod.int.phx2.redhat.com (8.14.4/8.14.4) with ESMTP
-	id t3MAoJ6C009368; Wed, 22 Apr 2015 06:50:21 -0400
-Message-ID: <55377CEB.5010501@redhat.com>
-Date: Wed, 22 Apr 2015 12:50:19 +0200
-From: Laszlo Ersek <lersek@redhat.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:31.0) Gecko/20100101 Thunderbird/31.6.0
+	(envelope-from <arvidjaar@gmail.com>) id 1Ykytm-0006av-8c
+	for grub-devel@gnu.org; Wed, 22 Apr 2015 13:57:22 -0400
+Received: by labbd9 with SMTP id bd9so181031874lab.2
+	for <grub-devel@gnu.org>; Wed, 22 Apr 2015 10:57:21 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=date:from:to:cc:subject:message-id:in-reply-to:references
+	:mime-version:content-type:content-transfer-encoding;
+	bh=v4fin4I3KKrybVWt9POPMRW8MWeDchbxiLP8Yb7B2Z8=;
+	b=A+gAVa0HGO0pF+pTX3UFNCsyjeY+p4mX2OLmk+ofzi8hdbrkPYK2BPc6zUeOW4/WRW
+	+NhOUZbzBVsPHFdGFJIF8LwGeXeEjo9NsVJ7KPjJCqdslPp47rr5gcmUQETf2dJd2ghA
+	Gyeplp7UbmW+s0vIOZBpBM9vvzMG5yN8WrXTYu9wwvgK5QgI2x2EKbubMvGviPHaKEge
+	rtYfFAV03vpsvSH3KK0fUq9pDkGWJHm20JFLl3Ul28O05cprnV+xn/6DKVTjrjWtz/5h
+	vsn2aVSjcBIuw+549l7fod8u9A4FqS86BI813YQI7BOccRFhvlZipNc1VWwtM95mPUfV
+	Am4Q==
+X-Received: by 10.112.159.9 with SMTP id wy9mr14503972lbb.120.1429725441044;
+	Wed, 22 Apr 2015 10:57:21 -0700 (PDT)
+Received: from opensuse.site (ppp91-76-14-38.pppoe.mtu-net.ru. [91.76.14.38])
+	by mx.google.com with ESMTPSA id
+	v6sm1255487laa.23.2015.04.22.10.57.19
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Wed, 22 Apr 2015 10:57:20 -0700 (PDT)
+Date: Wed, 22 Apr 2015 20:57:18 +0300
+From: Andrei Borzenkov <arvidjaar@gmail.com>
+To: Toomas Soome <tsoome@me.com>
+Subject: Re: updated zfs update:)
+Message-ID: <20150422205718.3ba94ed7@opensuse.site>
+In-Reply-To: <6B7252D5-5B86-4E54-B69D-6C3278AE25E9@me.com>
+References: <6B7252D5-5B86-4E54-B69D-6C3278AE25E9@me.com>
+X-Mailer: Claws Mail 3.11.0 (GTK+ 2.24.27; x86_64-suse-linux-gnu)
 MIME-Version: 1.0
-To: Michael Chang <mchang@suse.com>
-Subject: Re: [edk2] [PATCH 2/2] efinet: fix lost packets due to active MNP
-	instances
-References: <1429430471-7229-1-git-send-email-arvidjaar@gmail.com>
-	<1429430471-7229-2-git-send-email-arvidjaar@gmail.com>
-	<20150420063000.GA19089@linux-dsax.tai.apac.novell.com>
-	<20150421061254.GA19491@linux-dsax.tai.apac.novell.com>
-	<20150421064934.GB19491@linux-dsax.tai.apac.novell.com>
-	<553642D9.8040500@redhat.com>
-	<20150422095747.GA31573@linux-dsax.tai.apac.novell.com>
-In-Reply-To: <20150422095747.GA31573@linux-dsax.tai.apac.novell.com>
-Content-Type: text/plain; charset=windows-1252
-Content-Transfer-Encoding: 7bit
-X-Scanned-By: MIMEDefang 2.68 on 10.5.11.26
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
-X-Received-From: 209.132.183.28
-Cc: Andrei Borzenkov <arvidjaar@gmail.com>, grub-devel@gnu.org,
-	edk2-devel@lists.sourceforge.net, mmazur@kernel.pl
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2a00:1450:4010:c03::236
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -56,65 +58,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 22 Apr 2015 10:50:30 -0000
+X-List-Received-Date: Wed, 22 Apr 2015 17:57:28 -0000
 
-On 04/22/15 11:57, Michael Chang wrote:
-> On Tue, Apr 21, 2015 at 02:30:17PM +0200, Laszlo Ersek wrote:
->> On 04/21/15 08:49, Michael Chang wrote:
->>> On Tue, Apr 21, 2015 at 02:12:54PM +0800, Michael Chang wrote:
->>
->>>> 3. Even I can add the card open earler before hadling the dhcpv6
->>>> packets, it will freeze at grub_efi_open_protocol if the option in use
->>>> is GRUB_EFI_OPEN_PROTOCOL_BY_EXCLUSIVE. I was actually using
->>>> GRUB_EFI_OPEN_PROTOCOL_GET_PROTOCOL in the entire test and am running
->>>> out of idea how to deal with that diversity.
->>
->>> For #3, I'm not trying to get the log from OVMF ..
->>
->> I guess that's "now trying", not "not trying".
->>
->> Pass
->>
->>   -debugcon file:debug.log -global isa-debugcon.iobase=0x402
->>
->> to QEMU, for saving the debug log.
->>
->> Also, the debug log mask is set in PcdDebugPrintErrorLevel in the DSC
->> files. For the meaning of the individual bits, see
->> "MdePkg/Include/Library/DebugLib.h".
-> 
-> Hi Laszlo,
-> 
-> Please check attachment.
+=D0=92 Wed, 15 Apr 2015 18:55:02 +0300
+Toomas Soome <tsoome@me.com> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
 
-Oh... I didn't mean I could help with this problem, using the log file.
-I'm not that familiar with grub in the first place, and I don't really
-have the time for this right now. I just mentioned the options because I
-wasn't sure what was blocking your attempt to get the debug log from
-OVMF. I assumed that if you had the log, you'd know what to look for.
+>=20
+> hi!
+>=20
+> fortunately i have found some bugs from code, and here is new version of =
+it.=20
+>=20
+> rgds,
+> toomas
+>=20
+>=20
 
-> debug-exclusive.log: open SNP with exclusive, IPv6 PXE booting fails in
-> grub2 and falls into grub rescue mode immediately. (no freeze).
-> 
-> debug-no-exclusive.log: open without exclusive, IPv6 PXE booting succeed
-> into normal mode and can see the boot menu.
-> 
-> I didn't see freeze this time, maybe because I rebuilt OVMF from different
-> version.
-> 
-> The debug mask bits was set to
-> gEfiMdePkgTokenSpaceGuid.PcdDebugPrintErrorLevel|0x8040404F
-> 
-> (added version + net to default mask).
-> 
-> But interestingly, I didn't see much difference in the logs, probably
-> debug output not really enabled ?
+Interesting report
 
-The debug mask can only enable debug messages that already exist in the
-code. If there's some kind of crash and you'd like to track the way
-there closely, you'll probably have to add a bunch of DEBUGs yourself,
-to the network drivers in edk2.
+http://lists.gnu.org/archive/html/help-grub/2015-04/msg00022.html
 
-Thanks
-Laszlo
 
