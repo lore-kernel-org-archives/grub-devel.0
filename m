@@ -1,54 +1,34 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1YlG4A-00015f-K3
-	for mharc-grub-devel@gnu.org; Thu, 23 Apr 2015 08:17:14 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:52442)
+	id 1YlI2M-0007ek-K1
+	for mharc-grub-devel@gnu.org; Thu, 23 Apr 2015 10:23:30 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:55012)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <olaf@aepfle.de>) id 1YlG48-00015M-2w
-	for grub-devel@gnu.org; Thu, 23 Apr 2015 08:17:12 -0400
+	(envelope-from <dshaw@jabberwocky.com>) id 1YlI2J-0007eY-UE
+	for grub-devel@gnu.org; Thu, 23 Apr 2015 10:23:29 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <olaf@aepfle.de>) id 1YlG42-0008Jx-9m
-	for grub-devel@gnu.org; Thu, 23 Apr 2015 08:17:12 -0400
-Received: from mo6-p00-ob.smtp.rzone.de ([2a01:238:20a:202:5300::12]:23966)
-	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <olaf@aepfle.de>) id 1YlG41-0008Jk-Vl
-	for grub-devel@gnu.org; Thu, 23 Apr 2015 08:17:06 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1429791423; l=457;
-	s=domk; d=aepfle.de;
-	h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Subject:To:From:Date;
-	bh=wN4q14BNjUuqZsOz1sZl3jqD+YYxkQa5X8hciCcEYok=;
-	b=M2eVodOLgqiwQmjYmJz7MJSQ9dR+H3RY5lKArBK59NdbwRkXAteZWNEuKvi0YAUmz8z
-	PHTIijqiO7c8e3IrG4qaO2rxC+q4QfYsqCY+LE6uAB+gMaPPyenBFmMoasDH65v3Y9UNt
-	27oQYwAd0y8mm9YZK66eqAJUxCZxaeX7iMc=
-X-RZG-AUTH: :P2EQZWCpfu+qG7CngxMFH1J+yackYocTD1iAi8x+OWi/zfN1cLnBYfssVo1SFZSlV1o5+W2fPusosI8UFDsorAjgj3RvrQ==
-X-RZG-CLASS-ID: mo00
-Received: from probook.fritz.box ([2001:a60:10b3:cf01:1ec1:deff:feb9:bb48])
-	by smtp.strato.de (RZmta 37.5 AUTH) with ESMTPSA id m04f1er3NCH3hMH
-	(using TLSv1 with cipher ECDHE-RSA-AES256-SHA (curve sect571r1 with 571
-	ECDH bits, eq. 15360 bits RSA))
-	(Client did not present a certificate) for <grub-devel@gnu.org>;
-	Thu, 23 Apr 2015 14:17:03 +0200 (CEST)
-Received: by probook.fritz.box (Postfix, from userid 1000)
-	id 674A250292; Thu, 23 Apr 2015 14:17:03 +0200 (CEST)
-Date: Thu, 23 Apr 2015 14:17:03 +0200
-From: Olaf Hering <olaf@aepfle.de>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: passing options to grub in xen,openfirmware and efi
-Message-ID: <20150423121703.GA2725@aepfle.de>
-References: <20150423080306.GA15265@aepfle.de>
-	<CAA91j0XL3zt9PkyquuQ89oB-R1Hs+d=gKd3RQg6SC_iLQ-GBrQ@mail.gmail.com>
-	<20150423094330.GA7326@aepfle.de>
-	<CAA91j0Wc7U6ZzDpDy-fctsNEuDDwiGqLRTYXDxr4rtFXCPwNqw@mail.gmail.com>
-	<20150423112556.GA21978@aepfle.de>
-	<CAA91j0WLwG2+EoHeR-_9MSNOJ0dHtJPpkLyphMnithjGEUVnAw@mail.gmail.com>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <CAA91j0WLwG2+EoHeR-_9MSNOJ0dHtJPpkLyphMnithjGEUVnAw@mail.gmail.com>
-User-Agent: Mutt/1.5.22.rev6346 (2013-10-29)
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a01:238:20a:202:5300::12
+	(envelope-from <dshaw@jabberwocky.com>) id 1YlI2B-0000qW-QE
+	for grub-devel@gnu.org; Thu, 23 Apr 2015 10:23:27 -0400
+Received: from walrus.jabberwocky.com ([173.9.29.57]:55968
+	helo=mail.jabberwocky.com) by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <dshaw@jabberwocky.com>) id 1YlI2B-0000o9-MU
+	for grub-devel@gnu.org; Thu, 23 Apr 2015 10:23:19 -0400
+Received: from dshaw.nasuni.net (50-202-126-134-static.hfc.comcastbusiness.net
+	[50.202.126.134]) (authenticated bits=0)
+	by mail.jabberwocky.com (8.14.4/8.14.4) with ESMTP id t3NDrUKf009535
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=NO);
+	Thu, 23 Apr 2015 09:53:30 -0400
+From: David Shaw <dshaw@jabberwocky.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: quoted-printable
+Subject: Using memdisk with grub2 and a gzip-compressed ISO
+Date: Thu, 23 Apr 2015 10:23:09 -0400
+Message-Id: <C7ACECCE-ACED-44D0-BD29-22D9D8FB9941@jabberwocky.com>
+To: grub-devel@gnu.org, syslinux@zytor.com
+Mime-Version: 1.0 (Mac OS X Mail 8.2 \(2098\))
+X-Mailer: Apple Mail (2.2098)
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6.x
+X-Received-From: 173.9.29.57
+Cc: Andrei Borzenkov <arvidjaar@gmail.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -61,19 +41,70 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 23 Apr 2015 12:17:12 -0000
+X-List-Received-Date: Thu, 23 Apr 2015 14:23:29 -0000
 
-On Thu, Apr 23, Andrei Borzenkov wrote:
+Hello,
 
-> I know. as I said, IIRC it was added to support specific requirement,
-> not as part of generic framework. Of course, now that it is there
-> nobody knows who depends on it.
+Pardon the cross-post to two lists, but this problem seems to lie in a =
+somewhat gray area between grub2 and memdisk.  Basically, the problem is =
+this: it used to be possible to boot a compressed ISO image via memdisk =
+and grub legacy, but this no longer works with grub2.
 
-What is wrong with it anyway? Both grub and the optional commands passed
-to it are one unit.
+Here's the setup: Two machines, both with 4GiB of RAM.  The only =
+difference between the two is that one is using grub legacy (0.97) and =
+the other is using grub2 (2.02).  I am using memdisk from syslinux 4.02 =
+(though for completeness I also tried 4.05 and 6.03, with the same =
+results).  The ISO image itself is 3388047 bytes gzip compressed and =
+9394176 bytes uncompressed.
 
-Looks like your concern is that the defaults used during mkimage time
-can be changed at runtime. Thats common practice I think.
+The grub legacy configuration:
 
-Olaf
+   title boot ISO image
+           kernel /memdisk iso
+           initrd /my-image.iso.gz
+
+The grub2 configuration:
+
+   menuentry 'boot ISO image' {
+     linux16 /memdisk iso
+     initrd16 /my-image.iso.gz
+   }
+
+If anyone would like to see it, the sample gzip-compressed ISO image is=01=
+ at http://www.jabberwocky.com/my-image.iso.gz
+
+Now to the problem: When booting the box with grub 0.97, it works.  The =
+ISO boots and the right things happen.  Here's the output from memdisk:
+
+  Ramdisk at 0x37cb4000, length 0x0033b28f
+  gzip image: decompressed addr 0xbf5fa800, len 0x008f5800: ok
+
+When booting the box with grub2 2.02, it does not work.  The error is:
+
+  Ramdisk at 0x37979000, length 0x0033b290
+  gzip image: decompressed addr 0xbfff7000, len 0x00008f58: failed
+  Decompression error: output buffer overrun
+
+I'm not sure if this is related to the problem, but note the length in =
+the "Ramdisk" line from grub legacy is one byte shorter than the length =
+from grub2.  Also note that the length given in the "gzip image" line is =
+shifted one byte to the left in the grub legacy version (i.e. it's =
+exactly 0x100 times larger).
+
+1) I have tried this with memdisk from syslinux 4.02, 4.05, and 6.03 =
+with the same results each time.
+2) Changing the level of compression (i.e. gzip -1 instead of gzip -9) =
+does not make a difference.
+3) This works fine with an uncompressed image with grub2.  This also =
+works fine with a zip-compressed image with grub2.  It only seems to =
+fail with a gzip-compressed image with grub2.
+
+Andrei Borzenkov kindly analyzed the image and suggested I contact both =
+the syslinux and grub groups as he has a notion of what went wrong.  =
+Andrei, can you fill in anything I missed?
+
+Thanks,
+
+David
+
 
