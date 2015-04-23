@@ -1,48 +1,46 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Ykz2h-0006y9-2O
-	for mharc-grub-devel@gnu.org; Wed, 22 Apr 2015 14:06:35 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:56410)
+	id 1YlC6L-0007PQ-Ea
+	for mharc-grub-devel@gnu.org; Thu, 23 Apr 2015 04:03:13 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:54673)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <tsoome@me.com>) id 1Ykz2e-0006y1-Iy
-	for grub-devel@gnu.org; Wed, 22 Apr 2015 14:06:33 -0400
+	(envelope-from <olaf@aepfle.de>) id 1YlC6J-0007PJ-RL
+	for grub-devel@gnu.org; Thu, 23 Apr 2015 04:03:12 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <tsoome@me.com>) id 1Ykz2Z-0001zu-JW
-	for grub-devel@gnu.org; Wed, 22 Apr 2015 14:06:32 -0400
-Received: from nk11p03mm-asmtp001.mac.com ([17.158.232.236]:58658)
+	(envelope-from <olaf@aepfle.de>) id 1YlC6I-0007qy-T5
+	for grub-devel@gnu.org; Thu, 23 Apr 2015 04:03:11 -0400
+Received: from mo6-p00-ob.smtp.rzone.de ([2a01:238:20a:202:5300::5]:38424)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <tsoome@me.com>) id 1Ykz2Z-0001z0-Dm
-	for grub-devel@gnu.org; Wed, 22 Apr 2015 14:06:27 -0400
-Received: from nazgul.lan (187-89-235-80.dyn.estpak.ee [80.235.89.187])
-	by nk11p03mm-asmtp001.mac.com
-	(Oracle Communications Messaging Server 7.0.5.35.0 64bit (built Dec 4
-	2014))
-	with ESMTPSA id <0NN700MSOZMK2A20@nk11p03mm-asmtp001.mac.com> for
-	grub-devel@gnu.org; Wed, 22 Apr 2015 18:06:23 +0000 (GMT)
-Content-type: text/plain; charset=utf-8
-MIME-version: 1.0 (Mac OS X Mail 8.2 \(2098\))
-Subject: Re: updated zfs update:)
-From: Toomas Soome <tsoome@me.com>
-In-reply-to: <20150422205718.3ba94ed7@opensuse.site>
-Date: Wed, 22 Apr 2015 21:06:19 +0300
-Content-transfer-encoding: quoted-printable
-Message-id: <37B03819-E83C-4516-BE56-BAFB7A7087DD@me.com>
-References: <6B7252D5-5B86-4E54-B69D-6C3278AE25E9@me.com>
-	<20150422205718.3ba94ed7@opensuse.site>
-To: Andrei Borzenkov <arvidjaar@gmail.com>
-X-Mailer: Apple Mail (2.2098)
-X-Proofpoint-Virus-Version: vendor=fsecure
-	engine=2.50.10432:5.13.68,1.0.33,0.0.0000
-	definitions=2015-04-22_05:2015-04-22, 2015-04-22,
-	1970-01-01 signatures=0
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 spamscore=0
-	suspectscore=2 phishscore=0 adultscore=0 bulkscore=0 classifier=spam
-	adjust=0
-	reason=mlx scancount=1 engine=7.0.1-1412110000
-	definitions=main-1504220190
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 17.158.232.236
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
+	(envelope-from <olaf@aepfle.de>) id 1YlC6I-0007qe-IN
+	for grub-devel@gnu.org; Thu, 23 Apr 2015 04:03:10 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1429776187; l=541;
+	s=domk; d=aepfle.de;
+	h=Content-Disposition:Content-Type:MIME-Version:Subject:To:From:Date;
+	bh=ym8Q2M1KbuUGVWVxM0iO6/xeL7A2Y4KIrwMYPi8gnck=;
+	b=gBCKiZ0bPMTNVPgrjHSiXnx3KO7EB+7IDUhEHX5X7n8YTCr2RJz7KJWFlr4syqLYwIA
+	fUlDksG08LhfT/uanL83Z9W/1I99Eks9Yk7Ape8T8iyBJuRfqTZX4Z1gSSLtmfCMMYz+8
+	RXE+LjMYBLLAs8PLR52NZ5qd31lFXZf0qi4=
+X-RZG-AUTH: :P2EQZWCpfu+qG7CngxMFH1J+yackYocTD1iAi8x+OWi/zfN1cLnBYfssVo1SFZSlV1o5+W2fPusosI8UFDsorAjgj3RvrQ==
+X-RZG-CLASS-ID: mo00
+Received: from probook.fritz.box ([2001:a60:10b3:cf01:1ec1:deff:feb9:bb48])
+	by smtp.strato.de (RZmta 37.5 AUTH) with ESMTPSA id z07eder3N837dum
+	(using TLSv1 with cipher ECDHE-RSA-AES256-SHA (curve sect571r1 with 571
+	ECDH bits, eq. 15360 bits RSA))
+	(Client did not present a certificate) for <grub-devel@gnu.org>;
+	Thu, 23 Apr 2015 10:03:07 +0200 (CEST)
+Received: by probook.fritz.box (Postfix, from userid 1000)
+	id D30DA50292; Thu, 23 Apr 2015 10:03:06 +0200 (CEST)
+Date: Thu, 23 Apr 2015 10:03:06 +0200
+From: Olaf Hering <olaf@aepfle.de>
+To: grub-devel@gnu.org
+Subject: passing options to grub in xen,openfirmware and efi
+Message-ID: <20150423080306.GA15265@aepfle.de>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+User-Agent: Mutt/1.5.22.rev6346 (2013-10-29)
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2a01:238:20a:202:5300::5
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -55,34 +53,22 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 22 Apr 2015 18:06:34 -0000
+X-List-Received-Date: Thu, 23 Apr 2015 08:03:12 -0000
 
 
-> On 22.04.2015, at 20:57, Andrei Borzenkov <arvidjaar@gmail.com> wrote:
->=20
-> =D0=92 Wed, 15 Apr 2015 18:55:02 +0300
-> Toomas Soome <tsoome@me.com> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
->=20
->>=20
->> hi!
->>=20
->> fortunately i have found some bugs from code, and here is new version =
-of it.=20
->>=20
->> rgds,
->> toomas
->>=20
->>=20
->=20
-> Interesting report
->=20
-> http://lists.gnu.org/archive/html/help-grub/2015-04/msg00022.html
->=20
+Is there a way to pass options to grub in a Xen PV domU, in openfirmware
+and in EFI environment?
 
-cant distinguish those version numbers, it can be  some older variant, =
-first step should be to check if package is up to date, then check with =
-package creator=E2=80=A6.
+In a PV domU arguments can be passed to the specified
+kernel="/path/file" with the extra="what ever" option.
+In openfirmware the arguments may come from the /boot/chosen node.
+In EFI it may be possible as well, not my area of expertise.
+In the wellknown dumb i386 BIOS no such way exist.
 
-rgds,
-toomas=
+In case grub has code to evalute these things, how can such arguements
+be used within grub.cfg? Where is that documented?
+
+Thanks,
+
+Olaf
 
