@@ -1,55 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Ylfig-00055p-AS
-	for mharc-grub-devel@gnu.org; Fri, 24 Apr 2015 11:40:46 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:43474)
+	id 1Ylfkp-0006XV-FP
+	for mharc-grub-devel@gnu.org; Fri, 24 Apr 2015 11:42:59 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:43952)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Ylfid-00054u-3f
-	for grub-devel@gnu.org; Fri, 24 Apr 2015 11:40:44 -0400
+	(envelope-from <phcoder@gmail.com>) id 1Ylfkm-0006WQ-Ie
+	for grub-devel@gnu.org; Fri, 24 Apr 2015 11:42:57 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Ylfia-0005MP-Pg
-	for grub-devel@gnu.org; Fri, 24 Apr 2015 11:40:43 -0400
-Received: from mail-wg0-x231.google.com ([2a00:1450:400c:c00::231]:35181)
+	(envelope-from <phcoder@gmail.com>) id 1Ylfki-0005ra-Fj
+	for grub-devel@gnu.org; Fri, 24 Apr 2015 11:42:56 -0400
+Received: from mail-wg0-x230.google.com ([2a00:1450:400c:c00::230]:35432)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1YlfiZ-0005Lx-Uv
-	for grub-devel@gnu.org; Fri, 24 Apr 2015 11:40:40 -0400
-Received: by wgyo15 with SMTP id o15so54857889wgy.2
-	for <grub-devel@gnu.org>; Fri, 24 Apr 2015 08:40:38 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1Ylfki-0005rB-8b
+	for grub-devel@gnu.org; Fri, 24 Apr 2015 11:42:52 -0400
+Received: by wgyo15 with SMTP id o15so54922305wgy.2
+	for <grub-devel@gnu.org>; Fri, 24 Apr 2015 08:42:51 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=message-id:date:from:user-agent:mime-version:to:subject:references
 	:in-reply-to:content-type;
-	bh=T8XJ/3E0WV9aqSnRqViLrAkznnCX1UkIDPUNOkcOfAc=;
-	b=PZCgvuhN0BhHSb/DAy080U7XyYsptCucfIb9SXFMQlz1R6DXq0h0bu4IVh3ILK/6xZ
-	vCMVRq8AVcYtYwT/8ZiZTUDIJc5uVWwXq3LkdM0P7FIHL/FDlcTx5fGB39oD/S3i+U1G
-	SPyg3O6ENVtzcwWz+FTtPtlg7JflDD9xzzW0iZzo5o+eZSvn29ZScaFO1w+9DGwBI7b1
-	G1SdkMlmjwB6FlA/5XXxX/+PGtcpSCZo9+Mz5EcR0AreUAzFZt+XfQtIync5iq7vmpCy
-	+RxJyY73F9wOKYajgIIly+w9TkxmbU3710Fr0NQ0CLonSbaupM3aSG0GImREECpQTCJ1
-	7fCQ==
-X-Received: by 10.194.200.194 with SMTP id ju2mr16577937wjc.61.1429890038320; 
-	Fri, 24 Apr 2015 08:40:38 -0700 (PDT)
+	bh=Hkh8Bg/2btsxn+EwguvNxgBaTY/8OjW7dvSvQ1Wj9uU=;
+	b=LICKyxxcYElgz+M0iWUnWCKbodw3IkRsK7rlWmPjNhQYbPz78Sd9uFwOv4YsU+nbym
+	AI36B/i03mIFgvdfzdSKcA5xQMpuG4gqn/RIhJrgJHj4sSwABzdKw9NEAqE3Ss0Fsfnv
+	kMZ7A1g8TLKLZMXQqbsIg/TEuskn/IfKe1ZDjsz8GuODuFHOaixbXliWfrhC/nrbqKEV
+	6PCZZbziFD5KaVM/GjONM5BZTWP6njKanDZkqvHQ2KHiVL3zwHcMhQatCRLsJus05O+v
+	iGj1a4NW2KmRO4GqMGQ8zDltpL/2+ERx0Ea7KVo7t5Vu0hnDhRv41EdxywHFDDtD7QCR
+	InUg==
+X-Received: by 10.194.78.12 with SMTP id x12mr16426482wjw.112.1429890171610;
+	Fri, 24 Apr 2015 08:42:51 -0700 (PDT)
 Received: from ?IPv6:2620:0:105f:fd00:863a:4bff:fe50:abc4?
 	([2620:0:105f:fd00:863a:4bff:fe50:abc4])
-	by mx.google.com with ESMTPSA id ju2sm3976408wid.12.2015.04.24.08.40.37
+	by mx.google.com with ESMTPSA id bi3sm4116144wib.5.2015.04.24.08.42.50
 	for <grub-devel@gnu.org>
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Fri, 24 Apr 2015 08:40:37 -0700 (PDT)
-Message-ID: <553A63ED.7040702@gmail.com>
-Date: Fri, 24 Apr 2015 17:40:29 +0200
+	Fri, 24 Apr 2015 08:42:50 -0700 (PDT)
+Message-ID: <553A647A.5020609@gmail.com>
+Date: Fri, 24 Apr 2015 17:42:50 +0200
 From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
 	<phcoder@gmail.com>
 User-Agent: Mozilla/5.0 (X11; Linux x86_64;
 	rv:31.0) Gecko/20100101 Icedove/31.6.0
 MIME-Version: 1.0
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH] configure.ac: support -fdiagnostics-color=always
-References: <CAN9vWDJZO0jx0aZCB+9RCrMdAq==jbdJeK-HXLgMokO_mJJ90A@mail.gmail.com>
-	<20150406212426.6628bcf9@opensuse.site>
-In-Reply-To: <20150406212426.6628bcf9@opensuse.site>
+Subject: Re: how to add a new platform support with GRUB2
+References: <14cb730d712.f8ac2b86186308.8072696517472569126@zoho.com>
+In-Reply-To: <14cb730d712.f8ac2b86186308.8072696517472569126@zoho.com>
 Content-Type: multipart/signed; micalg=pgp-sha512;
 	protocol="application/pgp-signature";
-	boundary="oOPkdq7gJw6DIRbNxMEurJTbsghF53LuB"
+	boundary="IpbaLqIf6xCcdVjLEOf9RT5oqAeL7AuvQ"
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:400c:c00::231
+X-Received-From: 2a00:1450:400c:c00::230
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -62,50 +61,35 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 24 Apr 2015 15:40:44 -0000
+X-List-Received-Date: Fri, 24 Apr 2015 15:42:57 -0000
 
 This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---oOPkdq7gJw6DIRbNxMEurJTbsghF53LuB
+--IpbaLqIf6xCcdVjLEOf9RT5oqAeL7AuvQ
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-On 06.04.2015 20:24, Andrei Borzenkov wrote:
-> =D0=92 Mon, 6 Apr 2015 19:33:30 +0200
-> Michael Zimmermann <sigmaepsilon92@gmail.com> =D0=BF=D0=B8=D1=88=D0=B5=D1=
-=82:
+On 14.04.2015 11:25, derek yuan wrote:
+> Hi, all:
+>     I want to add Loongson3A+RS780E platform to grub, what i have to do=
+?
+> where to begin?
+>     More information about this platform:
+>     CPU: loongson3A (mips64el)
+>     NorthBridge: RS780E
+>     SourthBridge: SB710
 >=20
->> ---
->>  configure.ac | 9 +++++++++
->>  1 file changed, 9 insertions(+)
->>
->> diff --git a/configure.ac b/configure.ac
->> index 891c14f..1f8cb2c 100644
->> --- a/configure.ac
->> +++ b/configure.ac
->> @@ -1046,6 +1046,15 @@ if test "x$grub_cv_target_cc_qn" =3D xyes; then=
-
->>    TARGET_CFLAGS=3D"$TARGET_CFLAGS -Qn"
->>  fi
->>
->> +AC_CACHE_CHECK([whether option -fdiagnostics-color=3Dalways works],
->> grub_cv_target_cc_fdiagnostics_color, [
->> +  CFLAGS=3D"$TARGET_CFLAGS -fdiagnostics-color=3Dalways -Werror"
->> +  AC_COMPILE_IFELSE([AC_LANG_PROGRAM([[]], [[]])],
->> +                   [grub_cv_target_cc_fdiagnostics_color=3Dyes],
->> +                   [grub_cv_target_cc_fdiagnostics_color=3Dno])])
->> +if test "x$grub_cv_target_cc_fdiagnostics_color" =3D xyes; then
->> +  TARGET_CFLAGS=3D"$TARGET_CFLAGS -fdiagnostics-color=3Dalways"
->> +fi
->> +
->>  #
->>  # Compiler features.
->>  #
+>     Right now, grub supported loongson2F+cs5536 platform, loongson2F
+> also the mips64el arch.
 >=20
-> I think it should be left to distribution/user. You can always run
+loongson 3A partially works in my prototype. It's mainly down to
+squashing some critical bugs before it can be called a support.
+> Thank you so much!
+> Best regards!
 >=20
-> ./configure TARGET_CFLAGS=3D"-Os -fdiagnostic-color=3Dalways"
+> Derek
 >=20
-Agreed. Especially given that stdout isn't necessarily a terminal.
+>=20
+>=20
 > _______________________________________________
 > Grub-devel mailing list
 > Grub-devel@gnu.org
@@ -114,7 +98,7 @@ Agreed. Especially given that stdout isn't necessarily a terminal.
 
 
 
---oOPkdq7gJw6DIRbNxMEurJTbsghF53LuB
+--IpbaLqIf6xCcdVjLEOf9RT5oqAeL7AuvQ
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="signature.asc"
@@ -122,10 +106,10 @@ Content-Disposition: attachment; filename="signature.asc"
 -----BEGIN PGP SIGNATURE-----
 Version: GnuPG v1
 
-iF4EAREKAAYFAlU6Y/QACgkQmBXlbbo5nOu8owD+Mj8dvuA6HwG7JjCR52aPEfVB
-LDth88tvyEtBAj5PgJYA/j9N9vNu2DzPOCJj+vLGaDBY4npk7U8yHuh3usHCt6iM
-=mOUX
+iF4EAREKAAYFAlU6ZHoACgkQmBXlbbo5nOsTQwD+KBuHpojJ18WJ4dlbOV0G7LOm
+in5GHHgIjnjmLGetKe8BAI4i+0JVjytDENqS6k+lKJxCApWvKS9ckosm1xxgv6+7
+=wj68
 -----END PGP SIGNATURE-----
 
---oOPkdq7gJw6DIRbNxMEurJTbsghF53LuB--
+--IpbaLqIf6xCcdVjLEOf9RT5oqAeL7AuvQ--
 
