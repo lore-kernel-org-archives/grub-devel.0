@@ -1,43 +1,59 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1YmrOl-0002KP-Gh
-	for mharc-grub-devel@gnu.org; Mon, 27 Apr 2015 18:21:07 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:36024)
+	id 1YmykR-0007mC-55
+	for mharc-grub-devel@gnu.org; Tue, 28 Apr 2015 02:11:59 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:45290)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <hpa@zytor.com>) id 1YmrOj-0002K1-J6
-	for grub-devel@gnu.org; Mon, 27 Apr 2015 18:21:06 -0400
+	(envelope-from <mchang.novell@gmail.com>) id 1YmykP-0007m2-G6
+	for grub-devel@gnu.org; Tue, 28 Apr 2015 02:11:58 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <hpa@zytor.com>) id 1YmrOe-0003Tw-Ud
-	for grub-devel@gnu.org; Mon, 27 Apr 2015 18:21:05 -0400
-Received: from terminus.zytor.com ([2001:1868:205::10]:52583
-	helo=mail.zytor.com) by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <hpa@zytor.com>) id 1YmrOe-0003Rk-Ie
-	for grub-devel@gnu.org; Mon, 27 Apr 2015 18:21:00 -0400
-Received: from anacreon.sc.intel.com ([192.55.55.41]) (authenticated bits=0)
-	by mail.zytor.com (8.14.8/8.14.5) with ESMTP id t3RMKj4o004567
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES128-SHA bits=128 verify=NO);
-	Mon, 27 Apr 2015 15:20:46 -0700
-Message-ID: <553EB638.4060704@zytor.com>
-Date: Mon, 27 Apr 2015 15:20:40 -0700
-From: "H. Peter Anvin" <hpa@zytor.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:31.0) Gecko/20100101 Thunderbird/31.5.0
-MIME-Version: 1.0
+	(envelope-from <mchang.novell@gmail.com>) id 1YmykL-0003Fd-Bk
+	for grub-devel@gnu.org; Tue, 28 Apr 2015 02:11:57 -0400
+Received: from mail-ob0-x22e.google.com ([2607:f8b0:4003:c01::22e]:32992)
+	by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <mchang.novell@gmail.com>) id 1YmykL-0003FY-75
+	for grub-devel@gnu.org; Tue, 28 Apr 2015 02:11:53 -0400
+Received: by oblw8 with SMTP id w8so101016167obl.0
+	for <grub-devel@gnu.org>; Mon, 27 Apr 2015 23:11:52 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=sender:date:from:to:cc:subject:message-id:references:mime-version
+	:content-type:content-disposition:content-transfer-encoding
+	:in-reply-to:user-agent;
+	bh=9+RsHK+KKggQZanDgeXjreYt7SExrxtubTWq755Qbic=;
+	b=z7qclkK0khBmKeURT6iAN3H95onl81M+Q801wpVhyd9Q1KDV6dz8oJAsEBHecO14Op
+	Ractu21vKhDDUjITa6Itu9iWnatzQaqmyFCbWef7g93GE8eCmCAHWHrCojkyuDAAjGh7
+	nHC+hYm4uTSrT2wwrCUi8DElvE8gBaGwjNep6dg9hr+yO2McSG7TmVMYKE2EFawS5mgk
+	LGqfr6CfCkzySU4xmvxuVFq02FTFiqAmpAp0FRNgscgH9OlSrEwjOmvsN/W7AjZpLM7f
+	3A0n794o4BmjY7fGgQx+gTyhm9VFM7P/esXwyGKT3EPta4KzkQkW8+Bh58Sl0xHLmb5p
+	i+Mg==
+X-Received: by 10.182.138.68 with SMTP id qo4mr13134178obb.56.1430201512864;
+	Mon, 27 Apr 2015 23:11:52 -0700 (PDT)
+Received: from linux-dsax.tai.apac.novell.com ([203.192.156.9])
+	by mx.google.com with ESMTPSA id w8sm9183364oec.7.2015.04.27.23.11.50
+	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
+	Mon, 27 Apr 2015 23:11:52 -0700 (PDT)
+Sender: =?UTF-8?B?5by15paH6I+v?= <mchang.novell@gmail.com>
+Date: Tue, 28 Apr 2015 14:03:02 +0800
+From: Michael Chang <mchang@suse.com>
 To: Andrei Borzenkov <arvidjaar@gmail.com>
-Subject: Re: [syslinux] Using memdisk with grub2 and a gzip-compressed ISO
-References: <C7ACECCE-ACED-44D0-BD29-22D9D8FB9941@jabberwocky.com>
-	<55396F5E.7090303@zytor.com>
-	<20150424061443.3d80329c@opensuse.site>
-	<5539B8C1.4030401@zytor.com>
-	<20150424064128.71489695@opensuse.site>
-	<5539C90A.9000608@zytor.com>
-	<CAA91j0Vv5ntaMhTQ5=6Fr4F=3TiqSt+_cuv_aNm7Kg2A7pfmcQ@mail.gmail.com>
-In-Reply-To: <CAA91j0Vv5ntaMhTQ5=6Fr4F=3TiqSt+_cuv_aNm7Kg2A7pfmcQ@mail.gmail.com>
+Subject: Re: [edk2] [PATCH 2/2] efinet: fix lost packets due to active MNP
+	instances
+Message-ID: <20150428060302.GD18130@linux-dsax.tai.apac.novell.com>
+References: <1429430471-7229-1-git-send-email-arvidjaar@gmail.com>
+	<1429430471-7229-2-git-send-email-arvidjaar@gmail.com>
+	<20150420063000.GA19089@linux-dsax.tai.apac.novell.com>
+	<20150421061254.GA19491@linux-dsax.tai.apac.novell.com>
+	<20150426094252.627285a6@opensuse.site>
+	<20150427064716.GC7481@linux-dsax.tai.apac.novell.com>
+MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20150427064716.GC7481@linux-dsax.tai.apac.novell.com>
+User-Agent: Mutt/1.5.21 (2010-09-15)
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2001:1868:205::10
-Cc: The development of GNU GRUB <grub-devel@gnu.org>, syslinux@zytor.com
+X-Received-From: 2607:f8b0:4003:c01::22e
+Cc: grub-devel@gnu.org, edk2-devel@lists.sourceforge.net, mmazur@kernel.pl
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -50,25 +66,35 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 27 Apr 2015 22:21:06 -0000
+X-List-Received-Date: Tue, 28 Apr 2015 06:11:58 -0000
 
-On 04/23/2015 11:25 PM, Andrei Borzenkov via Syslinux wrote:
-> On Fri, Apr 24, 2015 at 7:39 AM, H. Peter Anvin <hpa@zytor.com> wrote:
->> On 04/23/2015 08:41 PM, Andrei Borzenkov wrote:
->>>
->>> CRC+length (in case of gzip) are located immediately after compressed
->>> stream. After stream is decompressed you get location where it ends and
->>> automatically where length is located.
->>>
->>
->> I know.  One could decompress it twice,
+On Mon, Apr 27, 2015 at 02:47:16PM +0800, Michael Chang wrote:
+> On Sun, Apr 26, 2015 at 09:42:52AM +0300, Andrei Borzenkov wrote:
+> > В Tue, 21 Apr 2015 14:12:54 +0800
+> > Michael Chang <mchang@suse.com> пишет:
+> > 
+> > > 
+> > > 3. Even I can add the card open earler before hadling the dhcpv6
+> > > packets, it will freeze at grub_efi_open_protocol if the option in use
+> > > is GRUB_EFI_OPEN_PROTOCOL_BY_EXCLUSIVE. I was actually using
+> > > GRUB_EFI_OPEN_PROTOCOL_GET_PROTOCOL in the entire test and am running
+> > > out of idea how to deal with that diversity.
+> > > 
+> > 
+> > Is it in QEMU? If yes, is it hardware emulation or KVM? I'm currently
+> > facing the situation when I cannot netboot standalone efi image using
+> > openSUSE grub on KVM but exactly the same image from upstream works.
+> > openSUSE grub works on pure hardware emulation. There were several
+> > similar reports in the past.
 > 
-> Cannot you incrementally reallocate uncompressed buffer?
-> 
+> It's KVM. But with you updated patch it no longer fail in exclusive open
+> for me ..
 
-That is very hard because of how memory is managed in MEMDISK.
+Apparently I made a mistake here, the exclusive open still fails.
 
-	-hpa
+It's in your new patch that can survive the failed exlusive open by
+keep using the non-exclusive open for simple network protocol.
 
-
+Regards,
+Michael
 
