@@ -1,55 +1,58 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1YnV4A-00087g-9I
-	for mharc-grub-devel@gnu.org; Wed, 29 Apr 2015 12:42:30 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:58780)
+	id 1YnVAz-0004uM-0i
+	for mharc-grub-devel@gnu.org; Wed, 29 Apr 2015 12:49:33 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:60479)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1YnV47-00084I-Va
-	for grub-devel@gnu.org; Wed, 29 Apr 2015 12:42:28 -0400
+	(envelope-from <olaf@aepfle.de>) id 1YnVAt-0004tk-IP
+	for grub-devel@gnu.org; Wed, 29 Apr 2015 12:49:31 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1YnV44-0001Tc-QY
-	for grub-devel@gnu.org; Wed, 29 Apr 2015 12:42:27 -0400
-Received: from mail-la0-x22c.google.com ([2a00:1450:4010:c03::22c]:35877)
+	(envelope-from <olaf@aepfle.de>) id 1YnVAq-0004HM-Bs
+	for grub-devel@gnu.org; Wed, 29 Apr 2015 12:49:27 -0400
+Received: from mo6-p00-ob.smtp.rzone.de ([2a01:238:20a:202:5300::3]:22732)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1YnV44-0001TW-IR
-	for grub-devel@gnu.org; Wed, 29 Apr 2015 12:42:24 -0400
-Received: by lagv1 with SMTP id v1so24548535lag.3
-	for <grub-devel@gnu.org>; Wed, 29 Apr 2015 09:42:23 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=date:from:to:cc:subject:message-id:in-reply-to:references
-	:mime-version:content-type;
-	bh=Bjhkc9XcEofeHxMjLa0LK3PZTssbWzDOl9A7ojcgk/Y=;
-	b=jOhiPQDUFf5+zxvyFP6sdOAypHSKlVSFlyyr4pr+J3hpTehF+Bh0TxsDZXALNWEKcA
-	T/ythWrgmbEPgZeN3EWfxP9SI6H300fmY6s2VqWc9FvbEbFnW3/r/T78mQsCQpomM1q3
-	1L/v6bm4GPP0BySd+ueMxjjvQVJUnD12VO+9sWtl0Ew3hMU6iadeN3Fvsgwa8+QjMslG
-	rZoR8Sax9OTXPtO8xAWUzz+Gr+ceP65RD1pr9502eMLiKWjTHw9Cq9+MlOJ9xzEMhf1s
-	/qc6xW8SOWkG0Jx8cWuNCN6jjjq02d9wUyPMe8nuWyQh/tnYDzlktwl+A0KeH/h1r0wS
-	L7tw==
-X-Received: by 10.152.116.102 with SMTP id jv6mr19667919lab.50.1430325743749; 
-	Wed, 29 Apr 2015 09:42:23 -0700 (PDT)
-Received: from opensuse.site (ppp91-76-14-38.pppoe.mtu-net.ru. [91.76.14.38])
-	by mx.google.com with ESMTPSA id
-	wh9sm6485681lbb.45.2015.04.29.09.42.22
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Wed, 29 Apr 2015 09:42:22 -0700 (PDT)
-Date: Wed, 29 Apr 2015 19:42:21 +0300
-From: Andrei Borzenkov <arvidjaar@gmail.com>
-To: Vladimir =?UTF-8?B?J8+GLWNvZGVyL3BoY29kZXIn?= Serbinenko
-	<phcoder@gmail.com>
-Subject: Re: grub-mkrescue problems in argp_parse
-Message-ID: <20150429194221.4061f562@opensuse.site>
-In-Reply-To: <5540E510.6040002@gmail.com>
-References: <553A6734.1030606@gmail.com>
-	<20651564086002247807@scdbackup.webframe.org>
-	<5540E510.6040002@gmail.com>
-X-Mailer: Claws Mail 3.11.0 (GTK+ 2.24.27; x86_64-suse-linux-gnu)
+	(envelope-from <olaf@aepfle.de>) id 1YnVAq-0004Ei-1j
+	for grub-devel@gnu.org; Wed, 29 Apr 2015 12:49:24 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1430326161; l=1462;
+	s=domk; d=aepfle.de;
+	h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Subject:To:From:Date;
+	bh=Z/cRrla7ot7WGVkzEI2+fmjYPvY/wgA54K038HoGTYY=;
+	b=BqL1XIUGThvuYufB3PzmCMM2bfEgzRF6eC7qnw9Sl7K/KFaqfKRUj20+RpVJVx9s8xF
+	hv79nR8qUlqFlMK+JOknk5YobEbRXUZ0GSMmig/z0H97mSg21JHKvTdLNZaGes+zXxknY
+	+Aq5g6097FPcsdEjAs1/zyB7FivOlTyDW7E=
+X-RZG-AUTH: :P2EQZWCpfu+qG7CngxMFH1J+yackYocTD1iAi8x+OWtqWFmrC5F/k8792baG
+X-RZG-CLASS-ID: mo00
+Received: from probook.fritz.box (aftr-185-17-204-14.dynamic.mnet-online.de
+	[185.17.204.14]) by smtp.strato.de (RZmta 37.5 DYNA|AUTH)
+	with ESMTPSA id 005990r3TGnLgfV
+	(using TLSv1 with cipher ECDHE-RSA-AES256-SHA (curve sect571r1 with 571
+	ECDH bits, eq. 15360 bits RSA))
+	(Client did not present a certificate) for <grub-devel@gnu.org>;
+	Wed, 29 Apr 2015 18:49:21 +0200 (CEST)
+Received: by probook.fritz.box (Postfix, from userid 1000)
+	id 5B6E050292; Wed, 29 Apr 2015 18:49:21 +0200 (CEST)
+Date: Wed, 29 Apr 2015 18:49:21 +0200
+From: Olaf Hering <olaf@aepfle.de>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: passing options to grub in xen,openfirmware and efi
+Message-ID: <20150429164921.GA9393@aepfle.de>
+References: <CAA91j0XL3zt9PkyquuQ89oB-R1Hs+d=gKd3RQg6SC_iLQ-GBrQ@mail.gmail.com>
+	<5540F299.4020304@gmail.com> <20150429151011.GA5931@aepfle.de>
+	<CAEaD8JPbMYh38oT0NXkjh+tjJ8PfeeLCL9HrK82W1jzpvVqURg@mail.gmail.com>
+	<20150429153527.GA12448@aepfle.de>
+	<CAEaD8JPqbhSLWTPOTxCRJ_k9gYpH61OCK8nbXUhJzrPwuyfY+w@mail.gmail.com>
+	<20150429154801.GA7715@aepfle.de>
+	<CAEaD8JNkLUg5_k-VEerK39kyPVAuLBHEL93BryyiCVu7EwzRkg@mail.gmail.com>
+	<20150429162800.GA32494@aepfle.de>
+	<CAEaD8JONcdttsSYvNYNLEXedCqnGti8aMY2Hu+W9DQXaZ5h6Xg@mail.gmail.com>
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha1;
-	boundary="Sig_/lfS_mmd.h/LjMIyoJ.p/Btd";
-	protocol="application/pgp-signature"
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <CAEaD8JONcdttsSYvNYNLEXedCqnGti8aMY2Hu+W9DQXaZ5h6Xg@mail.gmail.com>
+User-Agent: Mutt/1.5.22.rev6346 (2013-10-29)
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4010:c03::22c
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
+X-Received-From: 2a01:238:20a:202:5300::3
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -62,37 +65,43 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 29 Apr 2015 16:42:29 -0000
+X-List-Received-Date: Wed, 29 Apr 2015 16:49:31 -0000
 
---Sig_/lfS_mmd.h/LjMIyoJ.p/Btd
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+On Wed, Apr 29, Vladimir 'phcoder' Serbinenko wrote:
 
-=D0=92 Wed, 29 Apr 2015 16:05:04 +0200
-Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com> =D0=BF=D0=B8=
-=D1=88=D0=B5=D1=82:
+> 
+> On Apr 29, 2015 6:28 PM, "Olaf Hering" <olaf@aepfle.de> wrote:
+> >
+> > On Wed, Apr 29, Vladimir 'phcoder' Serbinenko wrote:
+> >
+> > > There is a standard where to put it. See xen docs
+> >
+> > Yes, its like that:
+> > kernel="/usr/whatever/distro/grub.xen"
+> > extra="opt1=val opt2=val"
+> >
+> That's not what I meant. There is a standard on where to find files inside the
+> domU.
 
-> Are any of those a problem? In future we can make a rule to add only
-> options starting with --. We can add a test to ensure this. Do we need
-> any other requirements to avoid clashes?
->=20
+Sigh..
+There are likely ways to find out where grub was loaded from even on a
+PC, and use that as initial root=. In a PV guest no such thing exists
+because itself grub is the firmware. In OF I can imaging that it might
+be useful to point grub right away to some other device than listed in
+/chosen/bootpath.
 
-Not sure what do you mean. The right way to avoid clashes is to follow
-standard established practice of using "--" to signal end of options.
-Any new tool in grub using argp will follow it automatically.
+> > And grub2 does not grab the cmdline provided via extra=. I think that
+> > providing root=xen/xvdb is the right way to control grub inside the
+> > domU.
+> > In anycase, what the OF does today in its init code is valid and should
+> > stay.
+> Mixing up namespaces is certainly not valid. This will lead to both intended
+> misuses like changing variables that shouldn't be and unintentional when e.g.
+> root=/dev/xvda2 meant for Linux will sneak into grub breaking stuff
 
+Since the kernel= is grub and the stuff in cmdline is obviously meant
+for that very kernel (grub), it can have no meaning for an OS that
+possibly loaded later. It does not even know about that string.
 
---Sig_/lfS_mmd.h/LjMIyoJ.p/Btd
-Content-Type: application/pgp-signature
-Content-Description: OpenPGP digital signature
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v2
-
-iEYEARECAAYFAlVBCe0ACgkQR6LMutpd94xegwCfRPuFZ6MM+k1WApZCBpTBWa+x
-n6EAnjvzTmHxYZ6ZxAskYOxrqDdkoR19
-=3G2A
------END PGP SIGNATURE-----
-
---Sig_/lfS_mmd.h/LjMIyoJ.p/Btd--
+Olaf
 
