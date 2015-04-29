@@ -1,46 +1,53 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1YnToJ-0008Iv-AL
-	for mharc-grub-devel@gnu.org; Wed, 29 Apr 2015 11:22:03 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:35510)
+	id 1YnU1N-0003f2-NA
+	for mharc-grub-devel@gnu.org; Wed, 29 Apr 2015 11:35:33 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:40799)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1YnToG-0008EZ-Fu
-	for grub-devel@gnu.org; Wed, 29 Apr 2015 11:22:01 -0400
+	(envelope-from <olaf@aepfle.de>) id 1YnU1L-0003es-CA
+	for grub-devel@gnu.org; Wed, 29 Apr 2015 11:35:32 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1YnToE-0002zi-5P
-	for grub-devel@gnu.org; Wed, 29 Apr 2015 11:22:00 -0400
-Received: from mail-wi0-x22a.google.com ([2a00:1450:400c:c05::22a]:35741)
+	(envelope-from <olaf@aepfle.de>) id 1YnU1K-00012g-6T
+	for grub-devel@gnu.org; Wed, 29 Apr 2015 11:35:31 -0400
+Received: from mo6-p00-ob.smtp.rzone.de ([2a01:238:20a:202:5300::9]:64434)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1YnToD-0002zY-UN
-	for grub-devel@gnu.org; Wed, 29 Apr 2015 11:21:58 -0400
-Received: by widdi4 with SMTP id di4so184216466wid.0
-	for <grub-devel@gnu.org>; Wed, 29 Apr 2015 08:21:57 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type; bh=xqqMkDYbq78mLwOj4gbczxt85cPNrtL7J5MPCZUFKMw=;
-	b=GIE1Sa0ZoSPF4LIObeOT6Ef9PFB+f/V27w/2wyA+MIQHaN2ERW36bHSWkKSfFjIixS
-	I49r7tGwxAW5F1bDgt24Slq/dKURn/c43ia8zrtHcmlFNwAHJNAI6/ymF60bIf94XXyW
-	YByIMovluMDQYIUsQffNMWQtIOVu5Avd3PvAnP/70zmtPI+b6Tmw1gxcBFXqmffu3ZOO
-	90azvPzy5Bn6K5+I1RnibDdziw/Ix8VfzhQcOp39GRRIsa9TFg7otrGDAx5mWxamnm1Q
-	aGEzJyPIfZLe1MlIIe5ohkYY/d0Jn0D+2MgvPuL5eP5bJFYp5DVHfhKIJSjlT75Ia4uQ
-	DWGg==
-MIME-Version: 1.0
-X-Received: by 10.194.82.38 with SMTP id f6mr14080550wjy.16.1430320917308;
-	Wed, 29 Apr 2015 08:21:57 -0700 (PDT)
-Received: by 10.27.63.213 with HTTP; Wed, 29 Apr 2015 08:21:57 -0700 (PDT)
-Received: by 10.27.63.213 with HTTP; Wed, 29 Apr 2015 08:21:57 -0700 (PDT)
-In-Reply-To: <20150429151011.GA5931@aepfle.de>
+	(envelope-from <olaf@aepfle.de>) id 1YnU1J-00012C-Su
+	for grub-devel@gnu.org; Wed, 29 Apr 2015 11:35:30 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1430321727; l=1979;
+	s=domk; d=aepfle.de;
+	h=In-Reply-To:Content-Transfer-Encoding:Content-Disposition:
+	Content-Type:MIME-Version:References:Subject:To:From:Date;
+	bh=7Gen3zc3rI7oXBKpyJAkrXLpMtHvAKQ/hh4cQZRp+qU=;
+	b=Oq5MbciNrhBCBRxoMHyK5ixq7GAOusYICOYAK4UJdMPonTh6648MXYD6eN/WObBRqj8
+	XuPO2pup7QFLXNiBZ7inhUcTj8oWLzgukSW/PvoTX3fgXb43Ianl3UzcDy2bWYAY4gSY0
+	eh/p0Xp5iFnhxfxWTwxNLQqO2Uqroaa7lLU=
+X-RZG-AUTH: :P2EQZWCpfu+qG7CngxMFH1J+yackYocTD1iAi8x+OWi/zfN1cLnBYfssUt1SQsSlJPHNSnsuG/FaLOSSn4wXo16Sj/Z/Wg==
+X-RZG-CLASS-ID: mo00
+Received: from probook.fritz.box ([2001:a60:10fc:4601:1ec1:deff:feb9:bb48])
+	by smtp.strato.de (RZmta 37.5 AUTH) with ESMTPSA id R01dc8r3TFZRxjj
+	(using TLSv1 with cipher ECDHE-RSA-AES256-SHA (curve sect571r1 with 571
+	ECDH bits, eq. 15360 bits RSA))
+	(Client did not present a certificate) for <grub-devel@gnu.org>;
+	Wed, 29 Apr 2015 17:35:27 +0200 (CEST)
+Received: by probook.fritz.box (Postfix, from userid 1000)
+	id 3BEC550292; Wed, 29 Apr 2015 17:35:27 +0200 (CEST)
+Date: Wed, 29 Apr 2015 17:35:27 +0200
+From: Olaf Hering <olaf@aepfle.de>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: passing options to grub in xen,openfirmware and efi
+Message-ID: <20150429153527.GA12448@aepfle.de>
 References: <20150423080306.GA15265@aepfle.de>
 	<CAA91j0XL3zt9PkyquuQ89oB-R1Hs+d=gKd3RQg6SC_iLQ-GBrQ@mail.gmail.com>
 	<5540F299.4020304@gmail.com> <20150429151011.GA5931@aepfle.de>
-Date: Wed, 29 Apr 2015 17:21:57 +0200
-Message-ID: <CAEaD8JPbMYh38oT0NXkjh+tjJ8PfeeLCL9HrK82W1jzpvVqURg@mail.gmail.com>
-Subject: Re: passing options to grub in xen,openfirmware and efi
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary=047d7bf0bfc230ec210514de8ae6
+	<CAEaD8JPbMYh38oT0NXkjh+tjJ8PfeeLCL9HrK82W1jzpvVqURg@mail.gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAEaD8JPbMYh38oT0NXkjh+tjJ8PfeeLCL9HrK82W1jzpvVqURg@mail.gmail.com>
+User-Agent: Mutt/1.5.22.rev6346 (2013-10-29)
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:400c:c05::22a
+X-Received-From: 2a01:238:20a:202:5300::9
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -53,91 +60,48 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 29 Apr 2015 15:22:02 -0000
+X-List-Received-Date: Wed, 29 Apr 2015 15:35:32 -0000
 
---047d7bf0bfc230ec210514de8ae6
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+On Wed, Apr 29, Vladimir 'phcoder' Serbinenko wrote:
 
-On Apr 29, 2015 5:10 PM, "Olaf Hering" <olaf@aepfle.de> wrote:
->
-> On Wed, Apr 29, Vladimir '=CF=86-coder/phcoder' Serbinenko wrote:
->
-> > I'm aware of the problem and I fully agree with you. Automatic install
-> > doesn't use those and I think the reason for it was to specify root in
-> > early days of porting. I don't think it's used for anything nowadays.
->
-> For PV guests the use case is simple: provide a generic grub binary,
-> which recognizes optional knobs from the domU.cfg. This will be used to
-> select one of the configured devices as root.
-More details on this one please. Both command line and grub binary are on
-host. How is managing changing one is different from the other?
-> I can imagine that this can be used for OF or EFI as well.
->
-> > Also unless there is a good usecase for having command line parsing, I'=
-m
-> > all for killing existing ieee1275 parsing altogether and not introducin=
-g
-> > any parsing in the future.
->
-> So you want to dumb it down to the 80s PC level, even if some firmware
-> implementations can set knobs?!
->
-"It's shiny and new" or "this is from 80s" are fallacies and not arguments.
-> Olaf
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
+> 
+> On Apr 29, 2015 5:10 PM, "Olaf Hering" <olaf@aepfle.de> wrote:
+> >
+> > On Wed, Apr 29, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
+> >
+> > > I'm aware of the problem and I fully agree with you. Automatic install
+> > > doesn't use those and I think the reason for it was to specify root in
+> > > early days of porting. I don't think it's used for anything nowadays.
+> >
+> > For PV guests the use case is simple: provide a generic grub binary,
+> > which recognizes optional knobs from the domU.cfg. This will be used to
+> > select one of the configured devices as root.
+> More details on this one please. Both command line and grub binary are on host.
+> How is managing changing one is different from the other?
 
---047d7bf0bfc230ec210514de8ae6
-Content-Type: text/html; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Not sure what you are asking, but:
+The distro provides a static binary, which has a certain level of
+features. And some of the features can be controlled from the outside by
+some knobs. The feature is to select a certain drive without user
+interaction, and the knob is a string in the cmdline in the PV domU
+case.
 
-<p dir=3D"ltr"><br>
-On Apr 29, 2015 5:10 PM, &quot;Olaf Hering&quot; &lt;<a href=3D"mailto:olaf=
-@aepfle.de">olaf@aepfle.de</a>&gt; wrote:<br>
-&gt;<br>
-&gt; On Wed, Apr 29, Vladimir &#39;=CF=86-coder/phcoder&#39; Serbinenko wro=
-te:<br>
-&gt;<br>
-&gt; &gt; I&#39;m aware of the problem and I fully agree with you. Automati=
-c install<br>
-&gt; &gt; doesn&#39;t use those and I think the reason for it was to specif=
-y root in<br>
-&gt; &gt; early days of porting. I don&#39;t think it&#39;s used for anythi=
-ng nowadays.<br>
-&gt;<br>
-&gt; For PV guests the use case is simple: provide a generic grub binary,<b=
-r>
-&gt; which recognizes optional knobs from the domU.cfg. This will be used t=
-o<br>
-&gt; select one of the configured devices as root.<br>
-More details on this one please. Both command line and grub binary are on h=
-ost. How is managing changing one is different from the other?<br>
-&gt; I can imagine that this can be used for OF or EFI as well.<br>
-&gt;<br>
-&gt; &gt; Also unless there is a good usecase for having command line parsi=
-ng, I&#39;m<br>
-&gt; &gt; all for killing existing ieee1275 parsing altogether and not intr=
-oducing<br>
-&gt; &gt; any parsing in the future.<br>
-&gt;<br>
-&gt; So you want to dumb it down to the 80s PC level, even if some firmware=
-<br>
-&gt; implementations can set knobs?!<br>
-&gt;<br>
-&quot;It&#39;s shiny and new&quot; or &quot;this is from 80s&quot; are fall=
-acies and not arguments.<br>
-&gt; Olaf<br>
-&gt;<br>
-&gt; _______________________________________________<br>
-&gt; Grub-devel mailing list<br>
-&gt; <a href=3D"mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br>
-&gt; <a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel">https://=
-lists.gnu.org/mailman/listinfo/grub-devel</a><br>
-</p>
+> > > Also unless there is a good usecase for having command line parsing, I'm
+> > > all for killing existing ieee1275 parsing altogether and not introducing
+> > > any parsing in the future.
+> > So you want to dumb it down to the 80s PC level, even if some firmware
+> > implementations can set knobs?!
+> "It's shiny and new" or "this is from 80s" are fallacies and not arguments.
 
---047d7bf0bfc230ec210514de8ae6--
+Its not new that a firmware provides an interface to query its
+properties AND that a firmware provides an interface the adjust
+properties. OF does that. EFI maybe, no idea. And in some sense a PV
+guest via its cmdline does that as well. I have however not looked how
+the cmdline is passed to the PV kernel and how its retrieved in the PV
+kernel.
+
+My laptop with its BIOS provides nothing like that because the concept
+is based on the PC from the 80s. Or whatever.
+
+Olaf
 
