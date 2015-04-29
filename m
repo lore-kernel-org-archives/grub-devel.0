@@ -1,58 +1,36 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1YnVAz-0004uM-0i
-	for mharc-grub-devel@gnu.org; Wed, 29 Apr 2015 12:49:33 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:60479)
+	id 1YnVJJ-0002aD-Nu
+	for mharc-grub-devel@gnu.org; Wed, 29 Apr 2015 12:58:09 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:36321)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <olaf@aepfle.de>) id 1YnVAt-0004tk-IP
-	for grub-devel@gnu.org; Wed, 29 Apr 2015 12:49:31 -0400
+	(envelope-from <scdbackup@gmx.net>) id 1YnVJH-0002ZF-NU
+	for grub-devel@gnu.org; Wed, 29 Apr 2015 12:58:08 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <olaf@aepfle.de>) id 1YnVAq-0004HM-Bs
-	for grub-devel@gnu.org; Wed, 29 Apr 2015 12:49:27 -0400
-Received: from mo6-p00-ob.smtp.rzone.de ([2a01:238:20a:202:5300::3]:22732)
+	(envelope-from <scdbackup@gmx.net>) id 1YnVJC-0007uK-J2
+	for grub-devel@gnu.org; Wed, 29 Apr 2015 12:58:07 -0400
+Received: from mout.gmx.net ([212.227.17.22]:58664)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <olaf@aepfle.de>) id 1YnVAq-0004Ei-1j
-	for grub-devel@gnu.org; Wed, 29 Apr 2015 12:49:24 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1430326161; l=1462;
-	s=domk; d=aepfle.de;
-	h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Subject:To:From:Date;
-	bh=Z/cRrla7ot7WGVkzEI2+fmjYPvY/wgA54K038HoGTYY=;
-	b=BqL1XIUGThvuYufB3PzmCMM2bfEgzRF6eC7qnw9Sl7K/KFaqfKRUj20+RpVJVx9s8xF
-	hv79nR8qUlqFlMK+JOknk5YobEbRXUZ0GSMmig/z0H97mSg21JHKvTdLNZaGes+zXxknY
-	+Aq5g6097FPcsdEjAs1/zyB7FivOlTyDW7E=
-X-RZG-AUTH: :P2EQZWCpfu+qG7CngxMFH1J+yackYocTD1iAi8x+OWtqWFmrC5F/k8792baG
-X-RZG-CLASS-ID: mo00
-Received: from probook.fritz.box (aftr-185-17-204-14.dynamic.mnet-online.de
-	[185.17.204.14]) by smtp.strato.de (RZmta 37.5 DYNA|AUTH)
-	with ESMTPSA id 005990r3TGnLgfV
-	(using TLSv1 with cipher ECDHE-RSA-AES256-SHA (curve sect571r1 with 571
-	ECDH bits, eq. 15360 bits RSA))
-	(Client did not present a certificate) for <grub-devel@gnu.org>;
-	Wed, 29 Apr 2015 18:49:21 +0200 (CEST)
-Received: by probook.fritz.box (Postfix, from userid 1000)
-	id 5B6E050292; Wed, 29 Apr 2015 18:49:21 +0200 (CEST)
-Date: Wed, 29 Apr 2015 18:49:21 +0200
-From: Olaf Hering <olaf@aepfle.de>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: passing options to grub in xen,openfirmware and efi
-Message-ID: <20150429164921.GA9393@aepfle.de>
-References: <CAA91j0XL3zt9PkyquuQ89oB-R1Hs+d=gKd3RQg6SC_iLQ-GBrQ@mail.gmail.com>
-	<5540F299.4020304@gmail.com> <20150429151011.GA5931@aepfle.de>
-	<CAEaD8JPbMYh38oT0NXkjh+tjJ8PfeeLCL9HrK82W1jzpvVqURg@mail.gmail.com>
-	<20150429153527.GA12448@aepfle.de>
-	<CAEaD8JPqbhSLWTPOTxCRJ_k9gYpH61OCK8nbXUhJzrPwuyfY+w@mail.gmail.com>
-	<20150429154801.GA7715@aepfle.de>
-	<CAEaD8JNkLUg5_k-VEerK39kyPVAuLBHEL93BryyiCVu7EwzRkg@mail.gmail.com>
-	<20150429162800.GA32494@aepfle.de>
-	<CAEaD8JONcdttsSYvNYNLEXedCqnGti8aMY2Hu+W9DQXaZ5h6Xg@mail.gmail.com>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <CAEaD8JONcdttsSYvNYNLEXedCqnGti8aMY2Hu+W9DQXaZ5h6Xg@mail.gmail.com>
-User-Agent: Mutt/1.5.22.rev6346 (2013-10-29)
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a01:238:20a:202:5300::3
+	(envelope-from <scdbackup@gmx.net>) id 1YnVJC-0007tj-AM
+	for grub-devel@gnu.org; Wed, 29 Apr 2015 12:58:02 -0400
+Received: from scdbackup.webframe.org ([79.192.89.235]) by mail.gmx.com
+	(mrgmx102) with ESMTPSA (Nemesis) id 0MFz0E-1Z2P1C2QWU-00EwT8 for
+	<grub-devel@gnu.org>; Wed, 29 Apr 2015 18:58:00 +0200
+Date: Wed, 29 Apr 2015 18:57:30 +0200
+From: "Thomas Schmitt" <scdbackup@gmx.net>
+To: grub-devel@gnu.org
+Subject: Re: grub-mkrescue problems in argp_parse
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+References: <5540E510.6040002@gmail.com>
+In-Reply-To: <5540E510.6040002@gmail.com>
+Message-Id: <25321568600134319256@scdbackup.webframe.org>
+X-Provags-ID: V03:K0:D4nkhOlISoS5R7t5muWXepBok21g94LFX4eCKvwUk5eRv2ZsKDB
+	zD4FWJw4oXvsao5G6TlZaC2eJr66vn8m6d87L7AQw6bRO/njhAA7oYyAsS5y5L5HGNchuLN
+	bvROi4B9rQhX2OJZMfnmwgX+7VO7M7GIwgBEvWhQcLi1YrUrMTDOLVfVFcugvNT4FlzYeAW
+	wGqnKOXEmnNK9nOPXWqUA==
+X-UI-Out-Filterresults: notjunk:1;
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic]
+X-Received-From: 212.227.17.22
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -65,43 +43,92 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 29 Apr 2015 16:49:31 -0000
+X-List-Received-Date: Wed, 29 Apr 2015 16:58:08 -0000
 
-On Wed, Apr 29, Vladimir 'phcoder' Serbinenko wrote:
+Hi,
 
-> 
-> On Apr 29, 2015 6:28 PM, "Olaf Hering" <olaf@aepfle.de> wrote:
-> >
-> > On Wed, Apr 29, Vladimir 'phcoder' Serbinenko wrote:
-> >
-> > > There is a standard where to put it. See xen docs
-> >
-> > Yes, its like that:
-> > kernel="/usr/whatever/distro/grub.xen"
-> > extra="opt1=val opt2=val"
-> >
-> That's not what I meant. There is a standard on where to find files inside the
-> domU.
+> We need for compatibility:
+> -o
+> --output
 
-Sigh..
-There are likely ways to find out where grub was loaded from even on a
-PC, and use that as initial root=. In a PV guest no such thing exists
-because itself grub is the firmware. In OF I can imaging that it might
-be useful to point grub right away to some other device than listed in
-/chosen/bootpath.
+This is an intentional interference because grub-mkrescue -o
+is supposed to overload mkisofs -o.
+--output is not a mkisofs alias of -o, but rather -output.
 
-> > And grub2 does not grab the cmdline provided via extra=. I think that
-> > providing root=xen/xvdb is the right way to control grub inside the
-> > domU.
-> > In anycase, what the OF does today in its init code is valid and should
-> > stay.
-> Mixing up namespaces is certainly not valid. This will lead to both intended
-> misuses like changing variables that shouldn't be and unintentional when e.g.
-> root=/dev/xvda2 meant for Linux will sneak into grub breaking stuff
+So in order to keep grub-mkrescue users from circumventing
+the overloading, grub-mkrescue should accept -output as alias
+of -o and --output.
 
-Since the kernel= is grub and the stuff in cmdline is obviously meant
-for that very kernel (grub), it can have no meaning for an OS that
-possibly loaded later. It does not even know about that string.
 
-Olaf
+> -?
+
+Yikes ! You can have that one.
+
+> -d
+
+Used in old mkisofs.
+"Do not add trailing dot to ISO file names without dot."
+An alias is available: -omit-period
+
+> -k
+
+Seems to be unused in traditional mkisofs and genisoimage.
+I do not add single-letter options on my own.
+
+
+> --rom-directory
+> ...
+> --verbose
+
+Not in use yet by xorriso resp. xorriso -as mkisofs .
+Some of the option names are quite unspecific, though.
+
+
+> In future we can make a rule to add only options starting with --.
+
+This will not really create clarity because i already added
+options with "--" to -as mkisofs. Mainly to get out of
+the way of future mkisofs extensions. The current option
+set of xorriso -as mkisofs is strictly irregular.
+
+The generic command interpreter of xorriso ignores leading '-'
+completely and maps inner '-' to underscores '_'.
+I.e.  set_filter_r , ----set-filter_r, --set-filter-r
+are all recognized as valid command -set_filter_r.
+(The interpreter can afford this because it is always aware
+ when the next word is supposed to be a command.)
+ 
+
+> > --modules --grub-mkimage --override-directory
+> > Will they be re-introduced ? (Should they ? What did they do ?)
+> They're there. If you have data suggesting otherwise, please detail it
+
+You are right. I did not see them in
+  http://git.savannah.gnu.org/cgit/grub.git/tree/util/grub-mkrescue.c
+but now found them in
+  http://git.savannah.gnu.org/cgit/grub.git/tree/include/grub/util/install.h
+  http://git.savannah.gnu.org/cgit/grub.git/tree/util/grub-install-common.c
+
+(Would it be ok and sufficient to call grub_install_parse ()
+ from my proposed legacy parser when it encounters one of
+ the three options ?)
+
+
+---------------------------------------------------------
+
+I have now made a file with the reserved option/command
+names. Hopefully i remember to check it when i introduce
+new names. (If not, i will have to solve collisions by
+introducing aliases and deprecating my bad choices.)
+
+Nevertheless i doubt that it is a good idea to stick for
+future development with the implicit distinction between
+arguments for grub-mkrescue and for xorriso.
+This has potential for recurrent pain.
+
+
+Have a nice day :)
+
+Thomas
+
 
