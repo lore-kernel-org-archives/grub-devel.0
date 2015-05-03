@@ -1,54 +1,50 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Yovby-0007Oq-NM
-	for mharc-grub-devel@gnu.org; Sun, 03 May 2015 11:15:18 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:34365)
+	id 1Yow9a-00040g-Fn
+	for mharc-grub-devel@gnu.org; Sun, 03 May 2015 11:50:02 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:38163)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1Yovbv-0007N2-5u
-	for grub-devel@gnu.org; Sun, 03 May 2015 11:15:16 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1Yow9Y-00040U-4e
+	for grub-devel@gnu.org; Sun, 03 May 2015 11:50:01 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1Yovbp-0002Wd-5v
-	for grub-devel@gnu.org; Sun, 03 May 2015 11:15:15 -0400
-Received: from mail-lb0-x22a.google.com ([2a00:1450:4010:c04::22a]:33959)
+	(envelope-from <arvidjaar@gmail.com>) id 1Yow9U-0006fu-27
+	for grub-devel@gnu.org; Sun, 03 May 2015 11:50:00 -0400
+Received: from mail-la0-x22e.google.com ([2a00:1450:4010:c03::22e]:34896)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1Yovbo-0002Vp-QA
-	for grub-devel@gnu.org; Sun, 03 May 2015 11:15:09 -0400
-Received: by lbcga7 with SMTP id ga7so90737208lbc.1
-	for <grub-devel@gnu.org>; Sun, 03 May 2015 08:15:08 -0700 (PDT)
+	(envelope-from <arvidjaar@gmail.com>) id 1Yow9T-0006fq-Ls
+	for grub-devel@gnu.org; Sun, 03 May 2015 11:49:55 -0400
+Received: by labbd9 with SMTP id bd9so90379562lab.2
+	for <grub-devel@gnu.org>; Sun, 03 May 2015 08:49:54 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=date:from:to:cc:subject:message-id:in-reply-to:references
 	:mime-version:content-type:content-transfer-encoding;
-	bh=/sMXqpK/g4not+TQiBmSXFWfx1S8Ey8Y8V1LkiCQ/1I=;
-	b=iCisV++gGMYaL2xzCZo9tyyGwBLl7PP92uOk40GlzaYnn0HZVSdbAXbMDp77YyA4Lo
-	AvN38e68ZQ3ylDyikBNcG74gnfo6BldJT8RiK3kg6qXOdB0wW9jX9XDCFoFUYjEImhUa
-	V4DUVbhGqqMjqkJUYrCZOIk3EqNGy87fDQE+pQZrcu5aT6cnR61wU2yuiWkDwvn3aCbl
-	j5svujvqhaJxh1GODMhMMU1F1hQwfno1adyrhpsVDE1ztoY1W0/tAbi1nJrypxSd2esB
-	Nhp3T4TjmkKTqg4nH3DGLf2NSR9X0387SWuDSu+doWO8HN3XmQhYszy6SkuhbABi4pkJ
-	Nnmw==
-X-Received: by 10.112.189.102 with SMTP id gh6mr15813193lbc.115.1430666107998; 
-	Sun, 03 May 2015 08:15:07 -0700 (PDT)
+	bh=6Q0C1S+me8+y6w9KQo64Ar5SSgzF1N4CWbTQxZOfH64=;
+	b=A5JNIj97QasrLetIcmLWNRUeRqFE9ELwyoJPw/1cFTI4f/RqONtQxyi6oEQrtQzqgL
+	ymFdTT5shT3yS/0BIvp57WoQ2CMMXpFPYsuELRhtaBDccxRwR10HmvDMRiFsFtE6uifH
+	n8DFiQ+i+JL8bJHDHiKAK91DZm35ZvjbaV7y2Ig2hYlaMkwJkWc0DdF1ZnugRCczu8Vh
+	EAFZ5F+o7khlU6GQwUDx3+v9yNq3z4xNMMtR9aJ4ULEsjCG6l9p77tyDp10LxKZfHj8y
+	M76V8yXDund5i2dBwaZnZNA2t0RnR+4i4njlGQ2/LRVxGH/YpHVsOCMIzBuZz16cHxvM
+	OtGg==
+X-Received: by 10.112.155.165 with SMTP id vx5mr10412043lbb.65.1430668194890; 
+	Sun, 03 May 2015 08:49:54 -0700 (PDT)
 Received: from opensuse.site (ppp91-76-14-38.pppoe.mtu-net.ru. [91.76.14.38])
 	by mx.google.com with ESMTPSA id
-	h3sm2735265lbj.19.2015.05.03.08.15.06
+	q1sm2760574laq.10.2015.05.03.08.49.53
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Sun, 03 May 2015 08:15:07 -0700 (PDT)
-Date: Sun, 3 May 2015 18:15:05 +0300
+	Sun, 03 May 2015 08:49:53 -0700 (PDT)
+Date: Sun, 3 May 2015 18:49:52 +0300
 From: Andrei Borzenkov <arvidjaar@gmail.com>
 To: Toomas Soome <tsoome@me.com>
-Subject: Re: [PATCH 3/5] zfs com.delphix:hole_birth feature support
-Message-ID: <20150503181505.238adeed@opensuse.site>
-In-Reply-To: <2CB0E10D-6AEF-4345-A3B4-5B62167E9987@me.com>
-References: <35A91AA4-73E2-46D7-8E86-3323C3299DD1@me.com>
-	<20150419171102.6433b4b4@opensuse.site>
-	<D501B0BF-7CCC-4788-BC44-43F3DB2EBACC@me.com>
-	<20150419175105.0e816053@opensuse.site>
-	<2CB0E10D-6AEF-4345-A3B4-5B62167E9987@me.com>
+Subject: Re: [PATCH 4/5] zfs com.delphix:embedded_data feature support
+Message-ID: <20150503184952.64f7a57f@opensuse.site>
+In-Reply-To: <D7817E9C-6B51-46E5-892A-8CF42E29F81D@me.com>
+References: <D7817E9C-6B51-46E5-892A-8CF42E29F81D@me.com>
 X-Mailer: Claws Mail 3.11.0 (GTK+ 2.24.27; x86_64-suse-linux-gnu)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4010:c04::22a
+X-Received-From: 2a00:1450:4010:c03::22e
 Cc: The development of GNU GRUB <grub-devel@gnu.org>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
@@ -62,121 +58,215 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 03 May 2015 15:15:16 -0000
+X-List-Received-Date: Sun, 03 May 2015 15:50:01 -0000
 
-=D0=92 Sun, 19 Apr 2015 17:57:04 +0300
+=D0=92 Thu, 16 Apr 2015 08:23:22 +0300
 Toomas Soome <tsoome@me.com> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
 
->=20
-> > On 19.04.2015, at 17:51, Andrei Borzenkov <arvidjaar@gmail.com> wrote:
-> >=20
-> > =D0=92 Sun, 19 Apr 2015 17:40:16 +0300
-> > Toomas Soome <tsoome@me.com> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
-> >=20
-> >>=20
-> >> the features in openzfs have different effects, some affect only write=
-s and are therefore read only compatible - such feature does not need any c=
-hanges for reads, this feature is not read only compatible and therefore, o=
-nce this feature is enabled, reader code must be changed accordingly.
-> >>=20
-> >> so, what they did with hole_birth was they started to insert block bir=
-th timestamps for blocks being released to make it possible to track such b=
-locks while doing zfs send (when block has birth time, you know its place o=
-n timeline of snapshots). as old reader code was relying on blk_birth =3D=
-=3D 0 to detect an hole, after hole_birth is enabled, hole blk_birth is not=
- 0 any more, so the solution is to check if DVA pointers are zero instead. =
-and thats exactly what its about. =20
-> >=20
-> > And if hole_birth is *not* enabled on a filesystem we are reading?
-> > Should not old code be used in this case?
->=20
->=20
-> not really, as for holes, DVA pointers are  zero anyhow. I guess the orig=
-inal implementation used blk_birth to save extra compare - so the new read =
-code is compatible with old data.
-
-Committed with explanatory text for non-insiders.
+Committed with trivial formatting fix.
 
 >=20
+> ---
+>  grub-core/fs/zfs/zfs.c |   84 ++++++++++++++++++++++++++++++++++++++++--=
+------
+>  include/grub/zfs/spa.h |   27 +++++++++++++---
+>  2 files changed, 93 insertions(+), 18 deletions(-)
 >=20
-> >=20
-> >>=20
-> >> reference:
-> >> https://github.com/illumos/illumos-gate/commit/43466aae47bfcd2ad9bf501=
-faec8e75c08095e4f=20
-> >>=20
-> >>=20
-> >>=20
-> >>> On 19.04.2015, at 17:11, Andrei Borzenkov <arvidjaar@gmail.com> wrote:
-> >>>=20
-> >>> =D0=92 Thu, 16 Apr 2015 08:22:08 +0300
-> >>> Toomas Soome <tsoome@me.com> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
-> >>>=20
-> >>> This really needs better explanation. Otherwise this looks like either
-> >>> old code was broken to start with and it is a bug fix or new code nee=
-ds
-> >>> some conditionals on new feature.
-> >>>=20
-> >>>>=20
-> >>>> ---
-> >>>> grub-core/fs/zfs/zfs.c |    6 ++++--
-> >>>> include/grub/zfs/spa.h |    4 +++-
-> >>>> 2 files changed, 7 insertions(+), 3 deletions(-)
-> >>>>=20
-> >>>> diff --git a/grub-core/fs/zfs/zfs.c b/grub-core/fs/zfs/zfs.c
-> >>>> index 2689986..a731c3d 100644
-> >>>> --- a/grub-core/fs/zfs/zfs.c
-> >>>> +++ b/grub-core/fs/zfs/zfs.c
-> >>>> @@ -280,7 +280,9 @@ grub_crypto_cipher_handle_t (*grub_zfs_load_key)=
- (const struct grub_zfs_key *key
-> >>>> */
-> >>>> #define MAX_SUPPORTED_FEATURE_STRLEN 50
-> >>>> static const char *spa_feature_names[] =3D {
-> >>>> -  "org.illumos:lz4_compress",NULL
-> >>>> +  "org.illumos:lz4_compress",
-> >>>> +  "com.delphix:hole_birth",
-> >>>> +  NULL
-> >>>> };
-> >>>>=20
-> >>>> static int
-> >>>> @@ -1751,7 +1753,7 @@ zio_read_gang (blkptr_t * bp, grub_zfs_endian_=
-t endian, dva_t * dva, void *buf,
-> >>>>=20
-> >>>>  for (i =3D 0; i < SPA_GBH_NBLKPTRS; i++)
-> >>>>    {
-> >>>> -      if (zio_gb->zg_blkptr[i].blk_birth =3D=3D 0)
-> >>>> +      if (BP_IS_HOLE(&zio_gb->zg_blkptr[i]))
-> >>>> 	continue;
-> >>>>=20
-> >>>>      err =3D zio_read_data (&zio_gb->zg_blkptr[i], endian, buf, data=
-);
-> >>>> diff --git a/include/grub/zfs/spa.h b/include/grub/zfs/spa.h
-> >>>> index 7edb8ab..df43b6b 100644
-> >>>> --- a/include/grub/zfs/spa.h
-> >>>> +++ b/include/grub/zfs/spa.h
-> >>>> @@ -279,7 +279,9 @@ typedef struct blkptr {
-> >>>>=20
-> >>>> #define	BP_IDENTITY(bp)		(&(bp)->blk_dva[0])
-> >>>> #define	BP_IS_GANG(bp)		DVA_GET_GANG(BP_IDENTITY(bp))
-> >>>> -#define	BP_IS_HOLE(bp)		((bp)->blk_birth =3D=3D 0)
-> >>>> +#define	DVA_IS_EMPTY(dva)	((dva)->dva_word[0] =3D=3D 0ULL && \
-> >>>> +				(dva)->dva_word[1] =3D=3D 0ULL)
-> >>>> +#define	BP_IS_HOLE(bp)		DVA_IS_EMPTY(BP_IDENTITY(bp))
-> >>>>=20
-> >>>> /* BP_IS_RAIDZ(bp) assumes no block compression */
-> >>>> #define	BP_IS_RAIDZ(bp)		(DVA_GET_ASIZE(&(bp)->blk_dva[0]) > \
-> >>>=20
-> >>>=20
-> >>> _______________________________________________
-> >>> Grub-devel mailing list
-> >>> Grub-devel@gnu.org
-> >>> https://lists.gnu.org/mailman/listinfo/grub-devel
-> >>=20
-> >>=20
-> >> _______________________________________________
-> >> Grub-devel mailing list
-> >> Grub-devel@gnu.org
-> >> https://lists.gnu.org/mailman/listinfo/grub-devel
->=20
+> diff --git a/grub-core/fs/zfs/zfs.c b/grub-core/fs/zfs/zfs.c
+> index a731c3d..da44131 100644
+> --- a/grub-core/fs/zfs/zfs.c
+> +++ b/grub-core/fs/zfs/zfs.c
+> @@ -282,6 +282,7 @@ grub_crypto_cipher_handle_t (*grub_zfs_load_key) (con=
+st struct grub_zfs_key *key
+>  static const char *spa_feature_names[] =3D {
+>    "org.illumos:lz4_compress",
+>    "com.delphix:hole_birth",
+> +  "com.delphix:embedded_data",
+>    NULL
+>  };
+> =20
+> @@ -1803,6 +1804,39 @@ zio_read_data (blkptr_t * bp, grub_zfs_endian_t en=
+dian, void *buf,
+>  }
+> =20
+>  /*
+> + * buf must be at least BPE_GET_PSIZE(bp) bytes long (which will never be
+> + * more than BPE_PAYLOAD_SIZE bytes).
+> + */
+> +static grub_err_t
+> +decode_embedded_bp_compressed(const blkptr_t *bp, void *buf)
+> +{
+> +  grub_size_t psize, i;
+> +  grub_uint8_t *buf8 =3D buf;
+> +  grub_uint64_t w =3D 0;
+> +  const grub_uint64_t *bp64 =3D (const grub_uint64_t *)bp;
+> +
+> +  psize =3D BPE_GET_PSIZE(bp);
+> +
+> +  /*
+> +   * Decode the words of the block pointer into the byte array.
+> +   * Low bits of first word are the first byte (little endian).
+> +   */
+> +  for (i =3D 0; i < psize; i++)
+> +    {
+> +      if (i % sizeof (w) =3D=3D 0)
+> +       {
+> +         /* beginning of a word */
+> +         w =3D *bp64;
+> +         bp64++;
+> +         if (!BPE_IS_PAYLOADWORD(bp, bp64))
+> +         bp64++;
+> +       }
+> +      buf8[i] =3D BF64_GET(w, (i % sizeof (w)) * 8, 8);
+> +    }
+> +  return GRUB_ERR_NONE;
+> +}
+> +
+> +/*
+>   * Read in a block of data, verify its checksum, decompress if needed,
+>   * and put the uncompressed data in buf.
+>   */
+> @@ -1820,12 +1854,26 @@ zio_read (blkptr_t *bp, grub_zfs_endian_t endian,=
+ void **buf,
+>    *buf =3D NULL;
+> =20
+>    checksum =3D (grub_zfs_to_cpu64((bp)->blk_prop, endian) >> 40) & 0xff;
+> -  comp =3D (grub_zfs_to_cpu64((bp)->blk_prop, endian)>>32) & 0xff;
+> +  comp =3D (grub_zfs_to_cpu64((bp)->blk_prop, endian)>>32) & 0x7f;
+>    encrypted =3D ((grub_zfs_to_cpu64((bp)->blk_prop, endian) >> 60) & 3);
+> -  lsize =3D (BP_IS_HOLE(bp) ? 0 :
+> -	   (((grub_zfs_to_cpu64 ((bp)->blk_prop, endian) & 0xffff) + 1)
+> -	    << SPA_MINBLOCKSHIFT));
+> -  psize =3D get_psize (bp, endian);
+> +  if (BP_IS_EMBEDDED(bp))
+> +    {
+> +      if (BPE_GET_ETYPE(bp) !=3D BP_EMBEDDED_TYPE_DATA)
+> +	return grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET,
+> +			   "unsupported embedded BP (type=3D%u)\n",
+> +			   BPE_GET_ETYPE(bp));
+> +      lsize =3D BPE_GET_LSIZE(bp);
+> +      psize =3D BF64_GET_SB(grub_zfs_to_cpu64 ((bp)->blk_prop, endian), =
+25, 7, 0, 1);
+> +    }
+> +  else
+> +    {
+> +      lsize =3D (BP_IS_HOLE(bp) ? 0 :
+> +	       (((grub_zfs_to_cpu64 ((bp)->blk_prop, endian) & 0xffff) + 1)
+> +	        << SPA_MINBLOCKSHIFT));
+> +      psize =3D get_psize (bp, endian);
+> +    }
+> +  grub_dprintf("zfs", "zio_read: E %d: size %" PRIdGRUB_SSIZE "/%"
+> +	       PRIdGRUB_SSIZE "\n", (int)BP_IS_EMBEDDED(bp), lsize, psize);
+> =20
+>    if (size)
+>      *size =3D lsize;
+> @@ -1849,23 +1897,31 @@ zio_read (blkptr_t *bp, grub_zfs_endian_t endian,=
+ void **buf,
+>      compbuf =3D *buf =3D grub_malloc (lsize);
+> =20
+>    grub_dprintf ("zfs", "endian =3D %d\n", endian);
+> -  err =3D zio_read_data (bp, endian, compbuf, data);
+> +  if (BP_IS_EMBEDDED(bp))
+> +    err =3D decode_embedded_bp_compressed(bp, compbuf);
+> +  else
+> +    {
+> +      err =3D zio_read_data (bp, endian, compbuf, data);
+> +      grub_memset (compbuf, 0, ALIGN_UP (psize, 16) - psize);
+> +    }
+>    if (err)
+>      {
+>        grub_free (compbuf);
+>        *buf =3D NULL;
+>        return err;
+>      }
+> -  grub_memset (compbuf, 0, ALIGN_UP (psize, 16) - psize);
+> =20
+> -  err =3D zio_checksum_verify (zc, checksum, endian,
+> -			     compbuf, psize);
+> -  if (err)
+> +  if (!BP_IS_EMBEDDED(bp))
+>      {
+> -      grub_dprintf ("zfs", "incorrect checksum\n");
+> -      grub_free (compbuf);
+> -      *buf =3D NULL;
+> -      return err;
+> +      err =3D zio_checksum_verify (zc, checksum, endian,
+> +			         compbuf, psize);
+> +      if (err)
+> +        {
+> +          grub_dprintf ("zfs", "incorrect checksum\n");
+> +          grub_free (compbuf);
+> +          *buf =3D NULL;
+> +          return err;
+> +        }
+>      }
+> =20
+>    if (encrypted)
+> diff --git a/include/grub/zfs/spa.h b/include/grub/zfs/spa.h
+> index df43b6b..5d89250 100644
+> --- a/include/grub/zfs/spa.h
+> +++ b/include/grub/zfs/spa.h
+> @@ -126,7 +126,7 @@ typedef struct zio_cksum {
+>   *	+-------+-------+-------+-------+-------+-------+-------+-------+
+>   * 5	|G|			 offset3				|
+>   *	+-------+-------+-------+-------+-------+-------+-------+-------+
+> - * 6	|BDX|lvl| type	| cksum | comp	|     PSIZE	|     LSIZE	|
+> + * 6	|BDX|lvl| type	| cksum |E| comp|    PSIZE	|     LSIZE	|
+>   *	+-------+-------+-------+-------+-------+-------+-------+-------+
+>   * 7	|			padding					|
+>   *	+-------+-------+-------+-------+-------+-------+-------+-------+
+> @@ -160,7 +160,8 @@ typedef struct zio_cksum {
+>   * G		gang block indicator
+>   * B		byteorder (endianness)
+>   * D		dedup
+> - * X		unused
+> + * X		encryption
+> + * E		blkptr_t contains embedded data
+>   * lvl		level of indirection
+>   * type		DMU object type
+>   * phys birth	txg of block allocation; zero if same as logical birth txg
+> @@ -203,8 +204,8 @@ typedef struct blkptr {
+>  #define	BP_SET_LSIZE(bp, x)	\
+>  	BF64_SET_SB((bp)->blk_prop, 0, 16, SPA_MINBLOCKSHIFT, 1, x)
+> =20
+> -#define	BP_GET_COMPRESS(bp)		BF64_GET((bp)->blk_prop, 32, 8)
+> -#define	BP_SET_COMPRESS(bp, x)		BF64_SET((bp)->blk_prop, 32, 8, x)
+> +#define	BP_GET_COMPRESS(bp)		BF64_GET((bp)->blk_prop, 32, 7)
+> +#define	BP_SET_COMPRESS(bp, x)		BF64_SET((bp)->blk_prop, 32, 7, x)
+> =20
+>  #define	BP_GET_CHECKSUM(bp)		BF64_GET((bp)->blk_prop, 40, 8)
+>  #define	BP_SET_CHECKSUM(bp, x)		BF64_SET((bp)->blk_prop, 40, 8, x)
+> @@ -215,6 +216,8 @@ typedef struct blkptr {
+>  #define	BP_GET_LEVEL(bp)		BF64_GET((bp)->blk_prop, 56, 5)
+>  #define	BP_SET_LEVEL(bp, x)		BF64_SET((bp)->blk_prop, 56, 5, x)
+> =20
+> +#define	BP_IS_EMBEDDED(bp)		BF64_GET((bp)->blk_prop, 39, 1)
+> +
+>  #define	BP_GET_PROP_BIT_61(bp)		BF64_GET((bp)->blk_prop, 61, 1)
+>  #define	BP_SET_PROP_BIT_61(bp, x)	BF64_SET((bp)->blk_prop, 61, 1, x)
+> =20
+> @@ -277,6 +280,22 @@ typedef struct blkptr {
+>  	(zcp)->zc_word[3] =3D w3;			\
+>  }
+> =20
+> +#define	BPE_GET_ETYPE(bp)	BP_GET_CHECKSUM(bp)
+> +#define	BPE_GET_LSIZE(bp)	\
+> +	BF64_GET_SB((bp)->blk_prop, 0, 25, 0, 1)
+> +#define	BPE_GET_PSIZE(bp)	\
+> +	BF64_GET_SB((bp)->blk_prop, 25, 7, 0, 1)
+> +
+> +typedef enum bp_embedded_type {
+> +  BP_EMBEDDED_TYPE_DATA,
+> +  NUM_BP_EMBEDDED_TYPES
+> +} bp_embedded_type_t;
+> +
+> +#define	BPE_NUM_WORDS	14
+> +#define	BPE_PAYLOAD_SIZE	(BPE_NUM_WORDS * sizeof(grub_uint64_t))
+> +#define	BPE_IS_PAYLOADWORD(bp, wp)	\
+> +	((wp) !=3D &(bp)->blk_prop && (wp) !=3D &(bp)->blk_birth)
+> +
+>  #define	BP_IDENTITY(bp)		(&(bp)->blk_dva[0])
+>  #define	BP_IS_GANG(bp)		DVA_GET_GANG(BP_IDENTITY(bp))
+>  #define	DVA_IS_EMPTY(dva)	((dva)->dva_word[0] =3D=3D 0ULL && \
 
 
