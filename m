@@ -1,54 +1,58 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1YqNBT-0005Ot-Lp
-	for mharc-grub-devel@gnu.org; Thu, 07 May 2015 10:53:55 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:49246)
+	id 1YqNC5-0005tb-82
+	for mharc-grub-devel@gnu.org; Thu, 07 May 2015 10:54:33 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:49515)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1YqNBN-0005Of-4l
-	for grub-devel@gnu.org; Thu, 07 May 2015 10:53:54 -0400
+	(envelope-from <olaf@aepfle.de>) id 1YqNC3-0005t3-Lf
+	for grub-devel@gnu.org; Thu, 07 May 2015 10:54:32 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1YqNBL-0007L8-To
-	for grub-devel@gnu.org; Thu, 07 May 2015 10:53:49 -0400
-Received: from mail-wi0-x231.google.com ([2a00:1450:400c:c05::231]:34946)
+	(envelope-from <olaf@aepfle.de>) id 1YqNC2-0007io-Mi
+	for grub-devel@gnu.org; Thu, 07 May 2015 10:54:31 -0400
+Received: from mo6-p00-ob.smtp.rzone.de ([2a01:238:20a:202:5300::7]:33287)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1YqNBL-0007L1-Ji
-	for grub-devel@gnu.org; Thu, 07 May 2015 10:53:47 -0400
-Received: by widdi4 with SMTP id di4so245723248wid.0
-	for <grub-devel@gnu.org>; Thu, 07 May 2015 07:53:46 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type;
-	bh=Ab6cw57eqRJjXG0RQGPS5L9WfyONk6J6gS1B6G2cx5Y=;
-	b=Kr8gffAfIFgbJvINuBfabRTkWQdzx7YZ3NF9+DTW9/tFoz+eHvvOZwNeGgfrHwclXK
-	6B5siDGLfO1gF9/j/9AYzS7oY1o2oJH/uaa6j5S0asjceHnNwX1kDAbmnhNDEVT5DxTg
-	AR+CwOeuLvJX+G604aUdkIxj4JWLASYrctXUM3x9bM/wUdmFXsRa+j1g5P6MpLWL2yWA
-	1dcqS+HKMvKlp8A3dBhNj3DdMLoaPq7tXK1qlbjnAVHxfDUBLbOsTvVGUFL7QnfcQ8qs
-	mZfseQ7easFyLNO+MyURti3Y+GprEdhfTiBzhYtTKZ6OmYzOGkbDmnCjHQZzKNJdLpcw
-	DrQw==
-X-Received: by 10.180.98.195 with SMTP id ek3mr7427560wib.57.1431010422691;
-	Thu, 07 May 2015 07:53:42 -0700 (PDT)
-Received: from ?IPv6:2620:0:105f:fd00:863a:4bff:fe50:abc4?
-	([2620:0:105f:fd00:863a:4bff:fe50:abc4])
-	by mx.google.com with ESMTPSA id l1sm7799285wiy.20.2015.05.07.07.53.41
-	for <grub-devel@gnu.org>
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Thu, 07 May 2015 07:53:41 -0700 (PDT)
-Message-ID: <554B7C75.9090401@gmail.com>
-Date: Thu, 07 May 2015 16:53:41 +0200
-From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
-	<phcoder@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:31.0) Gecko/20100101 Icedove/31.6.0
-MIME-Version: 1.0
+	(envelope-from <olaf@aepfle.de>) id 1YqNC2-0007iT-Cb
+	for grub-devel@gnu.org; Thu, 07 May 2015 10:54:30 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1431010466; l=442;
+	s=domk; d=aepfle.de;
+	h=In-Reply-To:Content-Transfer-Encoding:Content-Disposition:
+	Content-Type:MIME-Version:References:Subject:To:From:Date;
+	bh=7BsIZaoSA3kdajiOyEn/dpI0gfTnN7xsieYVEyonarA=;
+	b=TKe0tnjUoU7zcl7YYzUzpFiKTwf83g7E4KYKEwT/J1fd+0DF8D9HKhBx7BGY5G/b1hw
+	uGvp+AQJUkXg+faOOVKsiaUZx5004SVPV6FfogPbEUO6BKwINepU9n9sJgJbCT0bVDVp8
+	FvFXImwrY15oSRycr4K+KEhlLsrKphSjgHY=
+X-RZG-AUTH: :P2EQZWCpfu+qG7CngxMFH1J+yackYocTD1iAi8x+OWi/zfN1cLnBYfssVY1SE5ClEYfb5sQvxDNUdfk3GFAM3xrxaZN0YQ==
+X-RZG-CLASS-ID: mo00
+Received: from probook.fritz.box ([2001:a60:10a3:eb01:1ec1:deff:feb9:bb48])
+	by smtp.strato.de (RZmta 37.5 AUTH) with ESMTPSA id 6067f6r47EsQS8E
+	(using TLSv1 with cipher ECDHE-RSA-AES256-SHA (curve sect571r1 with 571
+	ECDH bits, eq. 15360 bits RSA))
+	(Client did not present a certificate) for <grub-devel@gnu.org>;
+	Thu, 7 May 2015 16:54:26 +0200 (CEST)
+Received: by probook.fritz.box (Postfix, from userid 1000)
+	id 4CB8A502A7; Thu,  7 May 2015 16:54:26 +0200 (CEST)
+Date: Thu, 7 May 2015 16:54:26 +0200
+From: Olaf Hering <olaf@aepfle.de>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH 1/2] efidisk: move device path helpers in core for efinet
-References: <1429430471-7229-1-git-send-email-arvidjaar@gmail.com>
-In-Reply-To: <1429430471-7229-1-git-send-email-arvidjaar@gmail.com>
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="RTCMW5XU6TTTU8fDsjJOuaEsjDHvR0fCq"
+Subject: Re: passing options to grub in xen,openfirmware and efi
+Message-ID: <20150507145426.GA26929@aepfle.de>
+References: <20150429151011.GA5931@aepfle.de>
+	<CAEaD8JPbMYh38oT0NXkjh+tjJ8PfeeLCL9HrK82W1jzpvVqURg@mail.gmail.com>
+	<20150429153527.GA12448@aepfle.de>
+	<CAEaD8JPqbhSLWTPOTxCRJ_k9gYpH61OCK8nbXUhJzrPwuyfY+w@mail.gmail.com>
+	<20150429154801.GA7715@aepfle.de>
+	<CAEaD8JNkLUg5_k-VEerK39kyPVAuLBHEL93BryyiCVu7EwzRkg@mail.gmail.com>
+	<20150429162800.GA32494@aepfle.de>
+	<CAEaD8JONcdttsSYvNYNLEXedCqnGti8aMY2Hu+W9DQXaZ5h6Xg@mail.gmail.com>
+	<20150429164921.GA9393@aepfle.de> <554B7A74.7010404@gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <554B7A74.7010404@gmail.com>
+User-Agent: Mutt/1.5.22.rev6346 (2013-10-29)
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:400c:c05::231
+X-Received-From: 2a01:238:20a:202:5300::7
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -61,250 +65,20 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 07 May 2015 14:53:54 -0000
+X-List-Received-Date: Thu, 07 May 2015 14:54:32 -0000
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---RTCMW5XU6TTTU8fDsjJOuaEsjDHvR0fCq
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+On Thu, May 07, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
 
-Go ahead
-On 19.04.2015 10:01, Andrei Borzenkov wrote:
-> ---
->  grub-core/disk/efi/efidisk.c | 61 ++++++++----------------------------=
---------
->  grub-core/kern/efi/efi.c     | 41 +++++++++++++++++++++++++++++
->  include/grub/efi/efi.h       |  4 +++
->  3 files changed, 55 insertions(+), 51 deletions(-)
->=20
-> diff --git a/grub-core/disk/efi/efidisk.c b/grub-core/disk/efi/efidisk.=
-c
-> index 60a6d3c..a8783a3 100644
-> --- a/grub-core/disk/efi/efidisk.c
-> +++ b/grub-core/disk/efi/efidisk.c
-> @@ -43,47 +43,6 @@ static struct grub_efidisk_data *fd_devices;
->  static struct grub_efidisk_data *hd_devices;
->  static struct grub_efidisk_data *cd_devices;
-> =20
-> -/* Duplicate a device path.  */
-> -static grub_efi_device_path_t *
-> -duplicate_device_path (const grub_efi_device_path_t *dp)
-> -{
-> -  grub_efi_device_path_t *p;
-> -  grub_size_t total_size =3D 0;
-> -
-> -  for (p =3D (grub_efi_device_path_t *) dp;
-> -       ;
-> -       p =3D GRUB_EFI_NEXT_DEVICE_PATH (p))
-> -    {
-> -      total_size +=3D GRUB_EFI_DEVICE_PATH_LENGTH (p);
-> -      if (GRUB_EFI_END_ENTIRE_DEVICE_PATH (p))
-> -	break;
-> -    }
-> -
-> -  p =3D grub_malloc (total_size);
-> -  if (! p)
-> -    return 0;
-> -
-> -  grub_memcpy (p, dp, total_size);
-> -  return p;
-> -}
-> -
-> -/* Return the device path node right before the end node.  */
-> -static grub_efi_device_path_t *
-> -find_last_device_path (const grub_efi_device_path_t *dp)
-> -{
-> -  grub_efi_device_path_t *next, *p;
-> -
-> -  if (GRUB_EFI_END_ENTIRE_DEVICE_PATH (dp))
-> -    return 0;
-> -
-> -  for (p =3D (grub_efi_device_path_t *) dp, next =3D GRUB_EFI_NEXT_DEV=
-ICE_PATH (p);
-> -       ! GRUB_EFI_END_ENTIRE_DEVICE_PATH (next);
-> -       p =3D next, next =3D GRUB_EFI_NEXT_DEVICE_PATH (next))
-> -    ;
-> -
-> -  return p;
-> -}
-> -
->  static struct grub_efidisk_data *
->  make_devices (void)
->  {
-> @@ -110,7 +69,7 @@ make_devices (void)
->        if (! dp)
->  	continue;
-> =20
-> -      ldp =3D find_last_device_path (dp);
-> +      ldp =3D grub_efi_find_last_device_path (dp);
->        if (! ldp)
->  	/* This is empty. Why?  */
->  	continue;
-> @@ -150,11 +109,11 @@ find_parent_device (struct grub_efidisk_data *dev=
-ices,
->    grub_efi_device_path_t *dp, *ldp;
->    struct grub_efidisk_data *parent;
-> =20
-> -  dp =3D duplicate_device_path (d->device_path);
-> +  dp =3D grub_efi_duplicate_device_path (d->device_path);
->    if (! dp)
->      return 0;
-> =20
-> -  ldp =3D find_last_device_path (dp);
-> +  ldp =3D grub_efi_find_last_device_path (dp);
->    ldp->type =3D GRUB_EFI_END_DEVICE_PATH_TYPE;
->    ldp->subtype =3D GRUB_EFI_END_ENTIRE_DEVICE_PATH_SUBTYPE;
->    ldp->length =3D sizeof (*ldp);
-> @@ -180,11 +139,11 @@ is_child (struct grub_efidisk_data *child,
->    grub_efi_device_path_t *dp, *ldp;
->    int ret;
-> =20
-> -  dp =3D duplicate_device_path (child->device_path);
-> +  dp =3D grub_efi_duplicate_device_path (child->device_path);
->    if (! dp)
->      return 0;
-> =20
-> -  ldp =3D find_last_device_path (dp);
-> +  ldp =3D grub_efi_find_last_device_path (dp);
->    ldp->type =3D GRUB_EFI_END_DEVICE_PATH_TYPE;
->    ldp->subtype =3D GRUB_EFI_END_ENTIRE_DEVICE_PATH_SUBTYPE;
->    ldp->length =3D sizeof (*ldp);
-> @@ -207,8 +166,8 @@ add_device (struct grub_efidisk_data **devices, str=
-uct grub_efidisk_data *d)
->      {
->        int ret;
-> =20
-> -      ret =3D grub_efi_compare_device_paths (find_last_device_path ((*=
-p)->device_path),
-> -					   find_last_device_path (d->device_path));
-> +      ret =3D grub_efi_compare_device_paths (grub_efi_find_last_device=
-_path ((*p)->device_path),
-> +					   grub_efi_find_last_device_path (d->device_path));
->        if (ret =3D=3D 0)
->  	ret =3D grub_efi_compare_device_paths ((*p)->device_path,
->  					     d->device_path);
-> @@ -795,7 +754,7 @@ grub_efidisk_get_device_name (grub_efi_handle_t *ha=
-ndle)
->    if (! dp)
->      return 0;
-> =20
-> -  ldp =3D find_last_device_path (dp);
-> +  ldp =3D grub_efi_find_last_device_path (dp);
->    if (! ldp)
->      return 0;
-> =20
-> @@ -810,14 +769,14 @@ grub_efidisk_get_device_name (grub_efi_handle_t *=
-handle)
-> =20
->        /* It is necessary to duplicate the device path so that GRUB
->  	 can overwrite it.  */
-> -      dup_dp =3D duplicate_device_path (dp);
-> +      dup_dp =3D grub_efi_duplicate_device_path (dp);
->        if (! dup_dp)
->  	return 0;
-> =20
->        while (1)
->  	{
->  	  grub_efi_device_path_t *dup_ldp;
-> -	  dup_ldp =3D find_last_device_path (dup_dp);
-> +	  dup_ldp =3D grub_efi_find_last_device_path (dup_dp);
->  	  if (!(GRUB_EFI_DEVICE_PATH_TYPE (dup_ldp) =3D=3D GRUB_EFI_MEDIA_DEV=
-ICE_PATH_TYPE
->  		&& (GRUB_EFI_DEVICE_PATH_SUBTYPE (dup_ldp) =3D=3D GRUB_EFI_CDROM_DEV=
-ICE_PATH_SUBTYPE
->  		    || GRUB_EFI_DEVICE_PATH_SUBTYPE (dup_ldp) =3D=3D GRUB_EFI_HARD_D=
-RIVE_DEVICE_PATH_SUBTYPE)))
-> diff --git a/grub-core/kern/efi/efi.c b/grub-core/kern/efi/efi.c
-> index b9eb1ab..49a1501 100644
-> --- a/grub-core/kern/efi/efi.c
-> +++ b/grub-core/kern/efi/efi.c
-> @@ -394,6 +394,47 @@ grub_efi_get_device_path (grub_efi_handle_t handle=
-)
->  				 GRUB_EFI_OPEN_PROTOCOL_GET_PROTOCOL);
->  }
-> =20
-> +/* Return the device path node right before the end node.  */
-> +grub_efi_device_path_t *
-> +grub_efi_find_last_device_path (const grub_efi_device_path_t *dp)
-> +{
-> +  grub_efi_device_path_t *next, *p;
-> +
-> +  if (GRUB_EFI_END_ENTIRE_DEVICE_PATH (dp))
-> +    return 0;
-> +
-> +  for (p =3D (grub_efi_device_path_t *) dp, next =3D GRUB_EFI_NEXT_DEV=
-ICE_PATH (p);
-> +       ! GRUB_EFI_END_ENTIRE_DEVICE_PATH (next);
-> +       p =3D next, next =3D GRUB_EFI_NEXT_DEVICE_PATH (next))
-> +    ;
-> +
-> +  return p;
-> +}
-> +
-> +/* Duplicate a device path.  */
-> +grub_efi_device_path_t *
-> +grub_efi_duplicate_device_path (const grub_efi_device_path_t *dp)
-> +{
-> +  grub_efi_device_path_t *p;
-> +  grub_size_t total_size =3D 0;
-> +
-> +  for (p =3D (grub_efi_device_path_t *) dp;
-> +       ;
-> +       p =3D GRUB_EFI_NEXT_DEVICE_PATH (p))
-> +    {
-> +      total_size +=3D GRUB_EFI_DEVICE_PATH_LENGTH (p);
-> +      if (GRUB_EFI_END_ENTIRE_DEVICE_PATH (p))
-> +	break;
-> +    }
-> +
-> +  p =3D grub_malloc (total_size);
-> +  if (! p)
-> +    return 0;
-> +
-> +  grub_memcpy (p, dp, total_size);
-> +  return p;
-> +}
-> +
->  static void
->  dump_vendor_path (const char *type, grub_efi_vendor_device_path_t *ven=
-dor)
->  {
-> diff --git a/include/grub/efi/efi.h b/include/grub/efi/efi.h
-> index 489cf9e..0e6fd86 100644
-> --- a/include/grub/efi/efi.h
-> +++ b/include/grub/efi/efi.h
-> @@ -53,6 +53,10 @@ void EXPORT_FUNC(grub_efi_print_device_path) (grub_e=
-fi_device_path_t *dp);
->  char *EXPORT_FUNC(grub_efi_get_filename) (grub_efi_device_path_t *dp);=
+> 
+> > Sigh..
+> > There are likely ways to find out where grub was loaded from even on a
+> > PC, and use that as initial root=. In a PV guest no such thing exists
+> > because itself grub is the firmware.
+> grub-install already takes this into account.
 
->  grub_efi_device_path_t *
->  EXPORT_FUNC(grub_efi_get_device_path) (grub_efi_handle_t handle);
-> +grub_efi_device_path_t *
-> +EXPORT_FUNC(grub_efi_find_last_device_path) (const grub_efi_device_pat=
-h_t *dp);
-> +grub_efi_device_path_t *
-> +EXPORT_FUNC(grub_efi_duplicate_device_path) (const grub_efi_device_pat=
-h_t *dp);
->  grub_err_t EXPORT_FUNC (grub_efi_finish_boot_services) (grub_efi_uintn=
-_t *outbuf_size, void *outbuf,
->  							grub_efi_uintn_t *map_key,
->  							grub_efi_uintn_t *efi_desc_size,
->=20
+There is no grub-install in that case.
 
+We run in circles, and to get out of the loop I have to show code.
 
-
---RTCMW5XU6TTTU8fDsjJOuaEsjDHvR0fCq
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1
-
-iF4EAREKAAYFAlVLfHUACgkQmBXlbbo5nOun3wD/T+JoXH6/i/zL01v/vFcDl0yd
-kLxMyvIagiNWCQnTlEEA/j3quaxAjVfJoAcGzyrvHXTxCG/LWSyumsmFIzHWJqtt
-=Y+mp
------END PGP SIGNATURE-----
-
---RTCMW5XU6TTTU8fDsjJOuaEsjDHvR0fCq--
+Olaf
 
