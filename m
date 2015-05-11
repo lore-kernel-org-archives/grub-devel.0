@@ -1,52 +1,52 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Yrm18-0006hf-RO
-	for mharc-grub-devel@gnu.org; Mon, 11 May 2015 07:37:02 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:42240)
+	id 1YrmCu-0005J7-0D
+	for mharc-grub-devel@gnu.org; Mon, 11 May 2015 07:49:12 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:45351)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <olaf@aepfle.de>) id 1Yrm14-0006fY-RX
-	for grub-devel@gnu.org; Mon, 11 May 2015 07:36:59 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1YrmCq-0005Gl-Hy
+	for grub-devel@gnu.org; Mon, 11 May 2015 07:49:09 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <olaf@aepfle.de>) id 1Yrm13-0005xh-6p
-	for grub-devel@gnu.org; Mon, 11 May 2015 07:36:58 -0400
-Received: from mo6-p00-ob.smtp.rzone.de ([2a01:238:20a:202:5300::12]:22262)
+	(envelope-from <arvidjaar@gmail.com>) id 1YrmCn-00078X-Bd
+	for grub-devel@gnu.org; Mon, 11 May 2015 07:49:08 -0400
+Received: from mail-lb0-x22e.google.com ([2a00:1450:4010:c04::22e]:34157)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <olaf@aepfle.de>) id 1Yrm12-0005wQ-TI
-	for grub-devel@gnu.org; Mon, 11 May 2015 07:36:57 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1431344214; l=416;
-	s=domk; d=aepfle.de;
-	h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Subject:To:From:Date;
-	bh=FEB4N8aTongXqUuxixM7mtSkLzh6+QiGRQQmaD55LAk=;
-	b=ZqJTaao6iBXXq+/2OMGwdQ7NzyMXVaoKi5ENNh0M81Yy1ZvBJFRavacV+scgvgabUwi
-	G3lsipakmJ9VB7ewbsiFE7CFFuNAeZfQGu9nriesfFieE+bUCrWGZQt7dWmgX1i719+Fs
-	Jun5HRScGswDfyxQJr9b01Y3MpucLkmfFbA=
-X-RZG-AUTH: :P2EQZWCpfu+qG7CngxMFH1J+yackYocTD1iAi8x+OWi/zfN1cLnBYfssVY1SE5ClEYfb5sQvxDNUdfk3GFAM3xrxaZN0YQ==
-X-RZG-CLASS-ID: mo00
-Received: from probook.fritz.box ([2001:a60:10a3:eb01:1ec1:deff:feb9:bb48])
-	by smtp.strato.de (RZmta 37.5 AUTH) with ESMTPSA id z06c1cr4BBasGx7
-	(using TLSv1 with cipher ECDHE-RSA-AES256-SHA (curve sect571r1 with 571
-	ECDH bits, eq. 15360 bits RSA))
-	(Client did not present a certificate) for <grub-devel@gnu.org>;
-	Mon, 11 May 2015 13:36:54 +0200 (CEST)
-Received: by probook.fritz.box (Postfix, from userid 1000)
-	id 59ECE502A7; Mon, 11 May 2015 13:36:54 +0200 (CEST)
-Date: Mon, 11 May 2015 13:36:54 +0200
-From: Olaf Hering <olaf@aepfle.de>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH] Remove CPPFLAGS_XEN
-Message-ID: <20150511113654.GA21655@aepfle.de>
-References: <1431342798-12811-1-git-send-email-olaf@aepfle.de>
-	<CAEaD8JOnsPNNXnoifP-+yxePASOLYn7NNXF5dapcU9_C5Dc2Zw@mail.gmail.com>
-	<20150511113013.GA19976@aepfle.de>
-	<CAEaD8JNU-JxiF9ZkmwUKPzx=cO3+2GO+OB+Hdv44iLJTWF_GtQ@mail.gmail.com>
+	(envelope-from <arvidjaar@gmail.com>) id 1YrmCn-00078R-40
+	for grub-devel@gnu.org; Mon, 11 May 2015 07:49:05 -0400
+Received: by lbcga7 with SMTP id ga7so91945553lbc.1
+	for <grub-devel@gnu.org>; Mon, 11 May 2015 04:49:04 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=date:from:to:cc:subject:message-id:in-reply-to:references
+	:mime-version:content-type:content-transfer-encoding;
+	bh=D2K4+cT/7kOozGz9kk97dCM+8OCEvceKmKhFrOkEdKg=;
+	b=d7NR1bj5X85rzR6e4yHTd+Uxz8GjIrKhlj/PZn/Q38Kh3EfOlrSpm0TD+lkPQmrD3l
+	smikYoDGGU5xV2/f/YCAcGNQajqz0GU8DuTIaMkyb2Ib7yAi9Cd7umJ1MIk14fHw5fbK
+	+hSkIPh8pF8tUYYrn2VywDNV3V1INxWurPjvE0y/NFY4+Z7vG0mOmWHEqWbNGUbRamca
+	0M3f0o19Bvm4uI0fAg/TpPxmK8mueWoL3cNJrUVR+5i4awnZ3KYuU8ASFUYF64EcQemJ
+	5E6CB+h3mOkh+X95tVYcYnFUlhzPhH1ZtGpd2rWidiILRyEOJe5xubbhLJ/tI17dk9Fs
+	9inQ==
+X-Received: by 10.112.235.133 with SMTP id um5mr7966297lbc.7.1431344944362;
+	Mon, 11 May 2015 04:49:04 -0700 (PDT)
+Received: from opensuse.site (ppp91-76-14-38.pppoe.mtu-net.ru. [91.76.14.38])
+	by mx.google.com with ESMTPSA id
+	xx2sm3001313lbb.13.2015.05.11.04.49.03
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Mon, 11 May 2015 04:49:03 -0700 (PDT)
+Date: Mon, 11 May 2015 14:49:01 +0300
+From: Andrei Borzenkov <arvidjaar@gmail.com>
+To: Jan Kara <jack@suse.cz>
+Subject: Re: [PATCH 2/4] xfs: Fix termination loop for directory iteration
+Message-ID: <20150511144901.3184a6c8@opensuse.site>
+In-Reply-To: <1405351291-24767-3-git-send-email-jack@suse.cz>
+References: <1405351291-24767-1-git-send-email-jack@suse.cz>
+	<1405351291-24767-3-git-send-email-jack@suse.cz>
+X-Mailer: Claws Mail 3.11.0 (GTK+ 2.24.27; x86_64-suse-linux-gnu)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <CAEaD8JNU-JxiF9ZkmwUKPzx=cO3+2GO+OB+Hdv44iLJTWF_GtQ@mail.gmail.com>
-User-Agent: Mutt/1.5.22.rev6346 (2013-10-29)
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a01:238:20a:202:5300::12
+X-Received-From: 2a00:1450:4010:c04::22e
+Cc: grub-devel@gnu.org
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -59,17 +59,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 11 May 2015 11:36:59 -0000
+X-List-Received-Date: Mon, 11 May 2015 11:49:09 -0000
 
-On Mon, May 11, Vladimir 'phcoder' Serbinenko wrote:
+=D0=92 Mon, 14 Jul 2014 17:21:29 +0200
+Jan Kara <jack@suse.cz> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
 
-> GRUB is built with -nostd*. So when we want headers from /usr/include we can't
-> omit including them
+> Directory iteration used wrong position (sizeof wrong structure) for
+> termination of iteration inside a directory block. Luckily the position
+> ended up being wrong by just 1 byte and directory entries are larger so
+> things worked out fine in practice. But fix the problem anyway.
+>=20
 
-Likely, but which stdint.h is required for the changed commands? The one
-from the system or the one from gnulib?
-Looking at configure I see also TARGET_CPPFLAGS and HOST_CPPFLAGS.
-Perhaps the former should be used for grub, I will try that.
+Committed.
 
-Olaf
+> Signed-off-by: Jan Kara <jack@suse.cz>
+> ---
+>  grub-core/fs/xfs.c | 3 +--
+>  1 file changed, 1 insertion(+), 2 deletions(-)
+>=20
+> diff --git a/grub-core/fs/xfs.c b/grub-core/fs/xfs.c
+> index a2fc942707c1..ef3bc787e968 100644
+> --- a/grub-core/fs/xfs.c
+> +++ b/grub-core/fs/xfs.c
+> @@ -608,8 +608,7 @@ grub_xfs_iterate_dir (grub_fshelp_node_t dir,
+>  		       - grub_be_to_cpu32 (tail->leaf_stale));
+> =20
+>  	    /* Iterate over all entries within this block.  */
+> -	    while (pos < (dirblk_size
+> -			  - (int) sizeof (struct grub_xfs_dir2_entry)))
+> +	    while (pos < tail_start)
+>  	      {
+>  		struct grub_xfs_dir2_entry *direntry;
+>  		grub_uint8_t *freetag;
+
 
