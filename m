@@ -1,53 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Yrln9-0008L3-UD
-	for mharc-grub-devel@gnu.org; Mon, 11 May 2015 07:22:35 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:38214)
+	id 1YrlnR-0000DA-38
+	for mharc-grub-devel@gnu.org; Mon, 11 May 2015 07:22:53 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:38314)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Yrln7-0008Hz-7y
-	for grub-devel@gnu.org; Mon, 11 May 2015 07:22:34 -0400
+	(envelope-from <olaf@aepfle.de>) id 1YrlnO-00009q-Ug
+	for grub-devel@gnu.org; Mon, 11 May 2015 07:22:51 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Yrln5-00058f-Rw
-	for grub-devel@gnu.org; Mon, 11 May 2015 07:22:33 -0400
-Received: from mail-wi0-x235.google.com ([2a00:1450:400c:c05::235]:38869)
+	(envelope-from <olaf@aepfle.de>) id 1YrlnO-0005av-3k
+	for grub-devel@gnu.org; Mon, 11 May 2015 07:22:50 -0400
+Received: from mo6-p00-ob.smtp.rzone.de ([2a01:238:20a:202:5300::2]:27630)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Yrln5-00055k-Ld
-	for grub-devel@gnu.org; Mon, 11 May 2015 07:22:31 -0400
-Received: by wiun10 with SMTP id n10so92297042wiu.1
-	for <grub-devel@gnu.org>; Mon, 11 May 2015 04:22:31 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type; bh=ALjv/QibtNXZgDAq0OgHtyqbv2lytZxhN8aTeEotAXo=;
-	b=AOt+P7Eu2nrm+pXKr3SbqKPYcAnturlJcgdOHDmtHXtI/GjwUGWx19Fj6utq/kxiFo
-	1HS8x8TG0UEDeVr18XoFnCacl6sjJJ69uCnHtxbA5aKXAexIqh2fbMqvL8tSa3iTcVVh
-	DYlmF5W5guoMkSWj5Q+ar7UuYx5UBO6UfnTH0x/bpLSfhiDNQjzwFrQKxXmsxgMHEyol
-	6nXRpH8hu1LZpq9CPUuV021yj0EOlcjASt0cjXHXnZtPeatppuO5nY56VBi+ByYEp8Dz
-	ixTFIQpdlaU8dDmvjmQPn3zWFsw+GpJ3QP5yC2zALiAfOjPEzUY5ywDt7ZIxFBrQmZQq
-	59Zw==
+	(envelope-from <olaf@aepfle.de>) id 1YrlT1-0006hm-9O
+	for grub-devel@gnu.org; Mon, 11 May 2015 07:01:47 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1431342104; l=516;
+	s=domk; d=aepfle.de;
+	h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Subject:To:From:Date;
+	bh=6R+iLW5DL3Y1x480HzYB8hzO8g1oLIKRWMXBjUb7YKk=;
+	b=pbNCn3BhJHutXZLcqACV2++ksGRlwX33TtwMxhqAmMwuyK1zl/BbUXPIBfQ4jloOuJT
+	b6JVu55Mt3tv0M4i63wPkxvVI+q/PtK7+XZ5LMgFFq+K+L+sXF7MBrqPmkJUz10xgpi/j
+	sa+8IhLiYikR2ZmTgxxa7IS3kB7JhSuPdbI=
+X-RZG-AUTH: :P2EQZWCpfu+qG7CngxMFH1J+yackYocTD1iAi8x+OWi/zfN1cLnBYfssVY1SE5ClEYfb5sQvxDNUdfk3GFAM3xrxaZN0YQ==
+X-RZG-CLASS-ID: mo00
+Received: from probook.fritz.box ([2001:a60:10a3:eb01:1ec1:deff:feb9:bb48])
+	by smtp.strato.de (RZmta 37.5 AUTH) with ESMTPSA id h07e79r4BB1iEyw
+	(using TLSv1 with cipher ECDHE-RSA-AES256-SHA (curve sect571r1 with 571
+	ECDH bits, eq. 15360 bits RSA))
+	(Client did not present a certificate) for <grub-devel@gnu.org>;
+	Mon, 11 May 2015 13:01:44 +0200 (CEST)
+Received: by probook.fritz.box (Postfix, from userid 1000)
+	id 1EC40502A7; Mon, 11 May 2015 13:01:44 +0200 (CEST)
+Date: Mon, 11 May 2015 13:01:43 +0200
+From: Olaf Hering <olaf@aepfle.de>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: [PATCH] Parse commandline in grub-xen
+Message-ID: <20150511110143.GA3595@aepfle.de>
+References: <1431336508-17290-1-git-send-email-olaf@aepfle.de>
+	<CAEaD8JP8iC__2k8Ed2n6oSb0mmwoamomuQEAKFsw+XCR9vw3aA@mail.gmail.com>
+	<20150511094320.GB17438@aepfle.de>
+	<CAA91j0V4EDT5VjaBVm3mcXYf5w4HOfmuGaAL8A-DijKDrxfNvQ@mail.gmail.com>
+	<20150511104130.GA29233@aepfle.de>
+	<CAEaD8JOW_MRFGP1iqD9zV9WhpraLk_wo0mXMrfOV+g=oJhgegQ@mail.gmail.com>
 MIME-Version: 1.0
-X-Received: by 10.194.77.205 with SMTP id u13mr19093418wjw.48.1431343350994;
-	Mon, 11 May 2015 04:22:30 -0700 (PDT)
-Received: by 10.27.63.213 with HTTP; Mon, 11 May 2015 04:22:30 -0700 (PDT)
-Received: by 10.27.63.213 with HTTP; Mon, 11 May 2015 04:22:30 -0700 (PDT)
-In-Reply-To: <20150511110404.GA6346@aepfle.de>
-References: <CAA91j0Uw+7tk+zSnpttHKihNseagR8eGDUOfVtWwf1+6GOXByQ@mail.gmail.com>
-	<554B830A.8040400@gmail.com> <20150508100958.GA13979@aepfle.de>
-	<CAEaD8JOVmj8EemMNUZmjNT0eGA=Odc6W9k6zB04aXsJimrcVgw@mail.gmail.com>
-	<20150508111515.GA5612@aepfle.de>
-	<CAA91j0WO0OOpdw6X0wLWFdM2iR=Lmt5TVqjguH=rGf-QgfnpGg@mail.gmail.com>
-	<20150511093646.GA17438@aepfle.de>
-	<CAA91j0WN_+nW5dZWhzJhe-nDi=yViBZODrmiusBZSUvYS5X9fw@mail.gmail.com>
-	<20150511104305.GB29233@aepfle.de>
-	<CAEaD8JP0Fh5BQYwL-yoiPVXnHihWaX=2=gGu5zxqHoX0tjJ8sg@mail.gmail.com>
-	<20150511110404.GA6346@aepfle.de>
-Date: Mon, 11 May 2015 13:22:30 +0200
-Message-ID: <CAEaD8JOhSBQGaX73mWJTEE0jin9v1m7aYN-9Cn4=tPQLN6XaiQ@mail.gmail.com>
-Subject: Re: passing options to grub in xen,openfirmware and efi
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary=047d7bfcedb6fcdbc70515cc97d7
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <CAEaD8JOW_MRFGP1iqD9zV9WhpraLk_wo0mXMrfOV+g=oJhgegQ@mail.gmail.com>
+User-Agent: Mutt/1.5.22.rev6346 (2013-10-29)
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:400c:c05::235
+X-Received-From: 2a01:238:20a:202:5300::2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -60,51 +61,19 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 11 May 2015 11:22:34 -0000
+X-List-Received-Date: Mon, 11 May 2015 11:22:52 -0000
 
---047d7bfcedb6fcdbc70515cc97d7
-Content-Type: text/plain; charset=UTF-8
+On Mon, May 11, Vladimir 'phcoder' Serbinenko wrote:
 
-It was sent on March 27
-On May 11, 2015 1:04 PM, "Olaf Hering" <olaf@aepfle.de> wrote:
+> Do you really own all those installs to be able to speak on behalf of all of
+> them?
 
-> On Mon, May 11, Vladimir 'phcoder' Serbinenko wrote:
->
-> > The patch has been reviewed upstream and needs improvement
->
-> I see no followup to v2 of the patch.
->
-> Olaf
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->
+Since there is zero upstream support for anything regarding grub xen
+distros are forced to provide their own grub-xen binary for dom0. This
+includes at least some script to do something useful within the very
+first grub-xen. So in this sense its up to whoever creates such dom0
+binary to handle variables as needed, and document the implemented
+features.
 
---047d7bfcedb6fcdbc70515cc97d7
-Content-Type: text/html; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-
-<p dir=3D"ltr">It was sent on March 27</p>
-<div class=3D"gmail_quote">On May 11, 2015 1:04 PM, &quot;Olaf Hering&quot;=
- &lt;<a href=3D"mailto:olaf@aepfle.de">olaf@aepfle.de</a>&gt; wrote:<br typ=
-e=3D"attribution"><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .=
-8ex;border-left:1px #ccc solid;padding-left:1ex">On Mon, May 11, Vladimir &=
-#39;phcoder&#39; Serbinenko wrote:<br>
-<br>
-&gt; The patch has been reviewed upstream and needs improvement<br>
-<br>
-I see no followup to v2 of the patch.<br>
-<br>
-Olaf<br>
-<br>
-_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br>
-<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" target=3D"_bl=
-ank">https://lists.gnu.org/mailman/listinfo/grub-devel</a><br>
-</blockquote></div>
-
---047d7bfcedb6fcdbc70515cc97d7--
+Olaf
 
