@@ -1,50 +1,50 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1YrkFC-0001mU-2C
-	for mharc-grub-devel@gnu.org; Mon, 11 May 2015 05:43:26 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:46104)
+	id 1Yrkqg-0007t6-Gp
+	for mharc-grub-devel@gnu.org; Mon, 11 May 2015 06:22:10 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:55135)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <olaf@aepfle.de>) id 1YrkF9-0001jh-UL
-	for grub-devel@gnu.org; Mon, 11 May 2015 05:43:24 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1Yrkqe-0007sx-0j
+	for grub-devel@gnu.org; Mon, 11 May 2015 06:22:08 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <olaf@aepfle.de>) id 1YrkF9-0007Ue-1K
-	for grub-devel@gnu.org; Mon, 11 May 2015 05:43:23 -0400
-Received: from mo6-p00-ob.smtp.rzone.de ([2a01:238:20a:202:5300::12]:34308)
+	(envelope-from <arvidjaar@gmail.com>) id 1YrkqZ-0003kG-Sa
+	for grub-devel@gnu.org; Mon, 11 May 2015 06:22:07 -0400
+Received: from mail-qc0-x231.google.com ([2607:f8b0:400d:c01::231]:36805)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <olaf@aepfle.de>) id 1YrkF8-0007UE-HX
-	for grub-devel@gnu.org; Mon, 11 May 2015 05:43:22 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1431337401; l=981;
-	s=domk; d=aepfle.de;
-	h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Subject:To:From:Date;
-	bh=SjNWtGRVvhZkDMP2aimb7zjREOExPb/qWI/Oo2zw6qw=;
-	b=OyeVnxy9heMe3gVEYS4Mn3GnCRDJHA+0w4DOmy83Y+fhnnglh92Lb28++yBCc1YTugp
-	oPEakxQEC1jZ77E0swqmD5tlcwV4yjT86CuM3sB8kpyOpNVYEuGiejpKK+lrWM8DNOQho
-	7gXax3Aao/QnTEjUstLGLYRcdYunEZWx3z4=
-X-RZG-AUTH: :P2EQZWCpfu+qG7CngxMFH1J+yackYocTD1iAi8x+OWi/zfN1cLnBYfssVY1SE5ClEYfb5sQvxDNUdfk3GFAM3xrxaZN0YQ==
-X-RZG-CLASS-ID: mo00
-Received: from probook.fritz.box ([2001:a60:10a3:eb01:1ec1:deff:feb9:bb48])
-	by smtp.strato.de (RZmta 37.5 AUTH) with ESMTPSA id R07351r4B9hLFRa
-	(using TLSv1 with cipher ECDHE-RSA-AES256-SHA (curve sect571r1 with 571
-	ECDH bits, eq. 15360 bits RSA))
-	(Client did not present a certificate) for <grub-devel@gnu.org>;
-	Mon, 11 May 2015 11:43:21 +0200 (CEST)
-Received: by probook.fritz.box (Postfix, from userid 1000)
-	id DDC0D502A7; Mon, 11 May 2015 11:43:20 +0200 (CEST)
-Date: Mon, 11 May 2015 11:43:20 +0200
-From: Olaf Hering <olaf@aepfle.de>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH] Parse commandline in grub-xen
-Message-ID: <20150511094320.GB17438@aepfle.de>
-References: <1431336508-17290-1-git-send-email-olaf@aepfle.de>
-	<CAEaD8JP8iC__2k8Ed2n6oSb0mmwoamomuQEAKFsw+XCR9vw3aA@mail.gmail.com>
+	(envelope-from <arvidjaar@gmail.com>) id 1YrkqZ-0003k7-O0
+	for grub-devel@gnu.org; Mon, 11 May 2015 06:22:03 -0400
+Received: by qcbgy10 with SMTP id gy10so66227412qcb.3
+	for <grub-devel@gnu.org>; Mon, 11 May 2015 03:22:03 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type; bh=OS9rgc2taAvTPgLBdY2x/J9TOzqO+WKPGewyTw8bq38=;
+	b=lgDrmuARIXH9L+wbaFwvpjj4ORUnH/rz1uGJ9M9F3j2iJc3AaQDCKrtnGeZBpJ01Xx
+	B7R3IfO6Ar9hvPCmboZisw5ffV8w8kO+RKsyPORhI99ARsNDom6dtWPnMGno57iGDdA7
+	i3HEIhYHvE6Ykqd64A4fod0miEsF7CZ3n5UYg2f+yiYpIn2QeSMPsi+gXktZIkuC7+wN
+	p1/Q3q1JAMxwZhi2XlXZvrpgEs4GYp5DJNo/P17s2fsbCpaxQQg7schzaYxQ3/jTUFKS
+	5lLPKbbSSBlMkD/RqnIb1SmHcaVPhnrDjeLajlH6GVaiG/1mrKIgdJIxSNqjXMF4+jEV
+	UAgg==
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <CAEaD8JP8iC__2k8Ed2n6oSb0mmwoamomuQEAKFsw+XCR9vw3aA@mail.gmail.com>
-User-Agent: Mutt/1.5.22.rev6346 (2013-10-29)
+X-Received: by 10.140.236.147 with SMTP id h141mr12909865qhc.77.1431339723121; 
+	Mon, 11 May 2015 03:22:03 -0700 (PDT)
+Received: by 10.140.142.79 with HTTP; Mon, 11 May 2015 03:22:02 -0700 (PDT)
+In-Reply-To: <20150511093646.GA17438@aepfle.de>
+References: <20150429164921.GA9393@aepfle.de> <554B7A74.7010404@gmail.com>
+	<20150507145426.GA26929@aepfle.de> <554B7DBA.8060501@gmail.com>
+	<CAA91j0Uw+7tk+zSnpttHKihNseagR8eGDUOfVtWwf1+6GOXByQ@mail.gmail.com>
+	<554B830A.8040400@gmail.com> <20150508100958.GA13979@aepfle.de>
+	<CAEaD8JOVmj8EemMNUZmjNT0eGA=Odc6W9k6zB04aXsJimrcVgw@mail.gmail.com>
+	<20150508111515.GA5612@aepfle.de>
+	<CAA91j0WO0OOpdw6X0wLWFdM2iR=Lmt5TVqjguH=rGf-QgfnpGg@mail.gmail.com>
+	<20150511093646.GA17438@aepfle.de>
+Date: Mon, 11 May 2015 13:22:02 +0300
+Message-ID: <CAA91j0WN_+nW5dZWhzJhe-nDi=yViBZODrmiusBZSUvYS5X9fw@mail.gmail.com>
+Subject: Re: passing options to grub in xen,openfirmware and efi
+From: Andrei Borzenkov <arvidjaar@gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset=UTF-8
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a01:238:20a:202:5300::12
+X-Received-From: 2607:f8b0:400d:c01::231
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -57,27 +57,46 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 11 May 2015 09:43:24 -0000
+X-List-Received-Date: Mon, 11 May 2015 10:22:09 -0000
 
-On Mon, May 11, Vladimir 'phcoder' Serbinenko wrote:
+On Mon, May 11, 2015 at 12:36 PM, Olaf Hering <olaf@aepfle.de> wrote:
+> On Fri, May 08, Andrei Borzenkov wrote:
+>
+>> On Fri, May 8, 2015 at 2:15 PM, Olaf Hering <olaf@aepfle.de> wrote:
+>> > On Fri, May 08, Vladimir 'phcoder' Serbinenko wrote:
+>> >
+>> >> That's not the plan which is pushed by xen guys. They propose to make grub
+>> >> stored on dom0 to just load grub from a predefined place in domU. This I.a.
+>> >> allows easier upgrade of bootloader for distros as they don't have to worry
+>> >> about dom0 having very old grub.
+>> > Thats news, where was that proposed and discussed?
+>> http://xenbits.xen.org/docs/unstable/misc/x86-xenpv-bootloader.html
+>
+> Where is that implemented anyway?
 
-> As said previously, allowing setting arbitrary variables from command line will
-> not be an accepted behavior. Also the code should be generic enough to allow
-> handling of other platforms if need be but surely without including any
-> unnecessary code for platforms that don't need it. Until there is an agreement
-> on how to handle the arguments, the only patch I would accept is to remove the
-> parser in ieee1275 code
+I do not think it is right now. I also do not really know what is the
+status of this proposal. Still this two stage approach look more
+interesting as it gives domU admin full control over boot loader to
+use.
 
-The function as is looks generic enough to be used by xen and ieee1275.
-Not sure why they went for ';' as separator, I'm sure the firmware does
-not require that.
-I dont have an EFI capable box around, someone familiar with that could
-make use of that function. I'm sure EFI has something like
-/chosen/bootargs.
+SUSE could be the first :)
 
-Futhermore what freedom would you like to hand out to those who
-implement the scripts? In my testing some variables such as root= and
-prefix= are overriden anyway.
-
-Olaf
+>                                                            I fail to find code for that in grub2
+> sources. But as noted elsewhere, this is within the guest. Nothing would
+> load binaries from the suggested location. And there can be several
+> disks, each containing the suggested layout. Its still up to the host
+> admin to start a guest with a given kernel= and extra= from domU.cfg.
+>
+> But without changes such as
+> <1431336508-17290-1-git-send-email-olaf@aepfle.de> it will be impossible
+> for the host admin to load files from a specific disk (be it a disk or a
+> cdrom). Imagine your PC without the BIOS provided boot menu behind F12
+> (or whereever), everything would need to go to the first disk.
+>
+> Olaf
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
 
