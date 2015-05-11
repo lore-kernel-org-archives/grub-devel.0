@@ -1,44 +1,55 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Yrk5R-0004sa-3I
-	for mharc-grub-devel@gnu.org; Mon, 11 May 2015 05:33:21 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:42918)
+	id 1Yrk8t-0000hA-AT
+	for mharc-grub-devel@gnu.org; Mon, 11 May 2015 05:36:55 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:44349)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Yrk5M-0004sP-Ck
-	for grub-devel@gnu.org; Mon, 11 May 2015 05:33:18 -0400
+	(envelope-from <olaf@aepfle.de>) id 1Yrk8q-0000cJ-B8
+	for grub-devel@gnu.org; Mon, 11 May 2015 05:36:53 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Yrk5K-0002TI-GU
-	for grub-devel@gnu.org; Mon, 11 May 2015 05:33:16 -0400
-Received: from mail-wi0-x22d.google.com ([2a00:1450:400c:c05::22d]:36317)
+	(envelope-from <olaf@aepfle.de>) id 1Yrk8o-0003ou-8b
+	for grub-devel@gnu.org; Mon, 11 May 2015 05:36:52 -0400
+Received: from mo6-p00-ob.smtp.rzone.de ([2a01:238:20a:202:5300::9]:39739)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Yrk5K-0002RI-5v
-	for grub-devel@gnu.org; Mon, 11 May 2015 05:33:14 -0400
-Received: by wizk4 with SMTP id k4so97829623wiz.1
-	for <grub-devel@gnu.org>; Mon, 11 May 2015 02:33:12 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type; bh=kxDOVyguk5xtNbBtFBRLkv3P8OuWvekmHcjRb2eD53U=;
-	b=M5sxEBM8pZoWMzomy0Xtzg2gFjSsBaI5Wl4NeUd8P8V8kEYHDUCx1eJvMkORlPbe+Z
-	rIHprk4fKT7TOlVvt8ISvvE2GstEKGUb6HDEZG4zTorTbs0FIzYCA7tZmJHZdPXGjhij
-	tSVXuUeHdKL1bgV3Qq56ZFPb2L60Xs+2mTIgF3idj/DeDB+tyOYVlxnR4uJgOYLmuGi/
-	f0jp6snFg05I0Skz5T4dVayFKbAlpVdO/gY7awYb9wBiR/0RRbdgl4b3RZNcpsHdnCG6
-	QmFWcnuM92BxtwFdt5Xvvzv9xpZp3pgcqAvt+bkMybihSAqqt3Ll8NMgsgCVT3QgKtZY
-	XjLA==
+	(envelope-from <olaf@aepfle.de>) id 1Yrk8n-0003nZ-Uz
+	for grub-devel@gnu.org; Mon, 11 May 2015 05:36:50 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1431337007; l=1271;
+	s=domk; d=aepfle.de;
+	h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Subject:To:From:Date;
+	bh=Lb91hXvKOgKVYDkVYsQP2N0GjsxCAqnxguuu6aQOSGk=;
+	b=gfyLvtk6Qs0vX+FdfGE2VXe6fQMhtCx3Ys45+7edyrghtx9Bb5RYwvPSI+DaIp9YVBN
+	ErhNn+NpNlyuRZesC0pTIZVugmKRJkEKlwxlQtvNJdhJTtTkRE9in6+bI+WTvwPGdOokL
+	eHxsUT35GmjPMRoe1xrMTxxRb97ItABuDIQ=
+X-RZG-AUTH: :P2EQZWCpfu+qG7CngxMFH1J+yackYocTD1iAi8x+OWi/zfN1cLnBYfssVY1SE5ClEYfb5sQvxDNUdfk3GFAM3xrxaZN0YQ==
+X-RZG-CLASS-ID: mo00
+Received: from probook.fritz.box ([2001:a60:10a3:eb01:1ec1:deff:feb9:bb48])
+	by smtp.strato.de (RZmta 37.5 AUTH) with ESMTPSA id f0503cr4B9al9ol
+	(using TLSv1 with cipher ECDHE-RSA-AES256-SHA (curve sect571r1 with 571
+	ECDH bits, eq. 15360 bits RSA))
+	(Client did not present a certificate) for <grub-devel@gnu.org>;
+	Mon, 11 May 2015 11:36:47 +0200 (CEST)
+Received: by probook.fritz.box (Postfix, from userid 1000)
+	id 1DF16502A7; Mon, 11 May 2015 11:36:47 +0200 (CEST)
+Date: Mon, 11 May 2015 11:36:47 +0200
+From: Olaf Hering <olaf@aepfle.de>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: passing options to grub in xen,openfirmware and efi
+Message-ID: <20150511093646.GA17438@aepfle.de>
+References: <20150429164921.GA9393@aepfle.de> <554B7A74.7010404@gmail.com>
+	<20150507145426.GA26929@aepfle.de> <554B7DBA.8060501@gmail.com>
+	<CAA91j0Uw+7tk+zSnpttHKihNseagR8eGDUOfVtWwf1+6GOXByQ@mail.gmail.com>
+	<554B830A.8040400@gmail.com> <20150508100958.GA13979@aepfle.de>
+	<CAEaD8JOVmj8EemMNUZmjNT0eGA=Odc6W9k6zB04aXsJimrcVgw@mail.gmail.com>
+	<20150508111515.GA5612@aepfle.de>
+	<CAA91j0WO0OOpdw6X0wLWFdM2iR=Lmt5TVqjguH=rGf-QgfnpGg@mail.gmail.com>
 MIME-Version: 1.0
-X-Received: by 10.180.74.102 with SMTP id s6mr18228797wiv.37.1431336792754;
-	Mon, 11 May 2015 02:33:12 -0700 (PDT)
-Received: by 10.27.63.213 with HTTP; Mon, 11 May 2015 02:33:12 -0700 (PDT)
-Received: by 10.27.63.213 with HTTP; Mon, 11 May 2015 02:33:12 -0700 (PDT)
-In-Reply-To: <1431336508-17290-1-git-send-email-olaf@aepfle.de>
-References: <1431336508-17290-1-git-send-email-olaf@aepfle.de>
-Date: Mon, 11 May 2015 11:33:12 +0200
-Message-ID: <CAEaD8JP8iC__2k8Ed2n6oSb0mmwoamomuQEAKFsw+XCR9vw3aA@mail.gmail.com>
-Subject: Re: [PATCH] Parse commandline in grub-xen
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary=f46d043be270160e930515cb1150
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <CAA91j0WO0OOpdw6X0wLWFdM2iR=Lmt5TVqjguH=rGf-QgfnpGg@mail.gmail.com>
+User-Agent: Mutt/1.5.22.rev6346 (2013-10-29)
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:400c:c05::22d
+X-Received-From: 2a01:238:20a:202:5300::9
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -51,287 +62,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 11 May 2015 09:33:18 -0000
+X-List-Received-Date: Mon, 11 May 2015 09:36:53 -0000
 
---f46d043be270160e930515cb1150
-Content-Type: text/plain; charset=UTF-8
+On Fri, May 08, Andrei Borzenkov wrote:
 
-As said previously, allowing setting arbitrary variables from command line
-will not be an accepted behavior. Also the code should be generic enough to
-allow handling of other platforms if need be but surely without including
-any unnecessary code for platforms that don't need it. Until there is an
-agreement on how to handle the arguments, the only patch I would accept is
-to remove the parser in ieee1275 code
-On May 11, 2015 11:28 AM, "Olaf Hering" <olaf@aepfle.de> wrote:
+> On Fri, May 8, 2015 at 2:15 PM, Olaf Hering <olaf@aepfle.de> wrote:
+> > On Fri, May 08, Vladimir 'phcoder' Serbinenko wrote:
+> >
+> >> That's not the plan which is pushed by xen guys. They propose to make grub
+> >> stored on dom0 to just load grub from a predefined place in domU. This I.a.
+> >> allows easier upgrade of bootloader for distros as they don't have to worry
+> >> about dom0 having very old grub.
+> > Thats news, where was that proposed and discussed?
+> http://xenbits.xen.org/docs/unstable/misc/x86-xenpv-bootloader.html
 
-> If grub is used as the kernel in a Xen PV guest there is no way to pass
-> information into grub. This includes info like which disk should be used
-> first when searching for files.
->
-> Up to now the workaround for the host admin is to rebuild grub-xen every
-> time with grub-mkimage and include a custom script. Such step should be
-> avoided if possible, the distro provided grub-xen binary should be used.
->
-> With this change the command line (extra= in domU.cfg) will be evaluated
-> by grub. Each 'name=val' pair will be exported as shell variable, other
-> strings will be ignored. This makes it possible to provide a generic
-> grub-xen binary for PV guests. It is now up to the scripts in such
-> binary to interpret the variables as they see fit.
->
-> It should be noted that some variables may be set by grub itself,
-> overriding anything provided in the cmdline. This depends on the way
-> grub-xen is built, which modules are included.
->
-> Signed-off-by: Olaf Hering <olaf@aepfle.de>
-> ---
->  grub-core/kern/xen/init.c | 73
-> +++++++++++++++++++++++++++++++++++++++++++++++
->  1 file changed, 73 insertions(+)
->
-> diff --git a/grub-core/kern/xen/init.c b/grub-core/kern/xen/init.c
-> index 0559c03..1dbc01f 100644
-> --- a/grub-core/kern/xen/init.c
-> +++ b/grub-core/kern/xen/init.c
-> @@ -524,6 +524,77 @@ map_all_pages (void)
->    grub_mm_init_region ((void *) heap_start, heap_end - heap_start);
->  }
->
-> +/*
-> + * Find all name=val pairs in the provided cmd_line and export them
-> + * so that scripts can evaluate the variables for their own purpose.
-> + */
-> +static void
-> +parse_cmdline (void)
-> +{
-> +  grub_size_t i;
-> +  char *p, *name, *val;
-> +  int found;
-> +
-> +  p = grub_malloc (MAX_GUEST_CMDLINE + 1);
-> +  if (!p)
-> +    return;
-> +
-> +  grub_memcpy (p, grub_xen_start_page_addr->cmd_line, MAX_GUEST_CMDLINE);
-> +  p[MAX_GUEST_CMDLINE] = '\0';
-> +
-> +  for (i = 0; i < MAX_GUEST_CMDLINE && p[i]; i++)
-> +    {
-> +      if (grub_isspace (p[i]))
-> +        continue;
-> +
-> +      name = &p[i];
-> +      found = 0;
-> +      do
-> +        {
-> +          if (grub_isspace (p[i]))
-> +            break;
-> +          if (p[i] == '=')
-> +            {
-> +              p[i] = '\0';
-> +              found = 1;
-> +              break;
-> +            }
-> +          if (!p[i + 1])
-> +            break;
-> +          i++;
-> +        }
-> +      while (i < MAX_GUEST_CMDLINE);
-> +
-> +      if (!found)
-> +        continue;
-> +
-> +      i++;
-> +      val = &p[i];
-> +      found = 0;
-> +      do
-> +        {
-> +          if (grub_isspace (p[i]))
-> +            {
-> +              p[i] = '\0';
-> +              found = 1;
-> +            }
-> +          if (!p[i + 1])
-> +            found = 1;
-> +          if (found)
-> +              break;
-> +          i++;
-> +        }
-> +      while (i < MAX_GUEST_CMDLINE);
-> +
-> +      if (!found)
-> +        continue;
-> +
-> +      grub_env_set (name, val);
-> +      grub_env_export (name);
-> +    }
-> +    grub_free (p);
-> +}
-> +
->  extern char _end[];
->
->  void
-> @@ -539,6 +610,8 @@ grub_machine_init (void)
->
->    map_all_pages ();
->
-> +  parse_cmdline ();
-> +
->    grub_console_init ();
->
->    grub_tsc_init ();
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->
+Where is that implemented anyway? I fail to find code for that in grub2
+sources. But as noted elsewhere, this is within the guest. Nothing would
+load binaries from the suggested location. And there can be several
+disks, each containing the suggested layout. Its still up to the host
+admin to start a guest with a given kernel= and extra= from domU.cfg.
 
---f46d043be270160e930515cb1150
-Content-Type: text/html; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+But without changes such as
+<1431336508-17290-1-git-send-email-olaf@aepfle.de> it will be impossible
+for the host admin to load files from a specific disk (be it a disk or a
+cdrom). Imagine your PC without the BIOS provided boot menu behind F12
+(or whereever), everything would need to go to the first disk.
 
-<p dir=3D"ltr">As said previously, allowing setting arbitrary variables fro=
-m command line will not be an accepted behavior. Also the code should be ge=
-neric enough to allow handling of other platforms if need be but surely wit=
-hout including any unnecessary code for platforms that don&#39;t need it. U=
-ntil there is an agreement on how to handle the arguments, the only patch I=
- would accept is to remove the parser in ieee1275 code</p>
-<div class=3D"gmail_quote">On May 11, 2015 11:28 AM, &quot;Olaf Hering&quot=
-; &lt;<a href=3D"mailto:olaf@aepfle.de">olaf@aepfle.de</a>&gt; wrote:<br ty=
-pe=3D"attribution"><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 =
-.8ex;border-left:1px #ccc solid;padding-left:1ex">If grub is used as the ke=
-rnel in a Xen PV guest there is no way to pass<br>
-information into grub. This includes info like which disk should be used<br=
->
-first when searching for files.<br>
-<br>
-Up to now the workaround for the host admin is to rebuild grub-xen every<br=
->
-time with grub-mkimage and include a custom script. Such step should be<br>
-avoided if possible, the distro provided grub-xen binary should be used.<br=
->
-<br>
-With this change the command line (extra=3D in domU.cfg) will be evaluated<=
-br>
-by grub. Each &#39;name=3Dval&#39; pair will be exported as shell variable,=
- other<br>
-strings will be ignored. This makes it possible to provide a generic<br>
-grub-xen binary for PV guests. It is now up to the scripts in such<br>
-binary to interpret the variables as they see fit.<br>
-<br>
-It should be noted that some variables may be set by grub itself,<br>
-overriding anything provided in the cmdline. This depends on the way<br>
-grub-xen is built, which modules are included.<br>
-<br>
-Signed-off-by: Olaf Hering &lt;<a href=3D"mailto:olaf@aepfle.de">olaf@aepfl=
-e.de</a>&gt;<br>
----<br>
-=C2=A0grub-core/kern/xen/init.c | 73 ++++++++++++++++++++++++++++++++++++++=
-+++++++++<br>
-=C2=A01 file changed, 73 insertions(+)<br>
-<br>
-diff --git a/grub-core/kern/xen/init.c b/grub-core/kern/xen/init.c<br>
-index 0559c03..1dbc01f 100644<br>
---- a/grub-core/kern/xen/init.c<br>
-+++ b/grub-core/kern/xen/init.c<br>
-@@ -524,6 +524,77 @@ map_all_pages (void)<br>
-=C2=A0 =C2=A0grub_mm_init_region ((void *) heap_start, heap_end - heap_star=
-t);<br>
-=C2=A0}<br>
-<br>
-+/*<br>
-+ * Find all name=3Dval pairs in the provided cmd_line and export them<br>
-+ * so that scripts can evaluate the variables for their own purpose.<br>
-+ */<br>
-+static void<br>
-+parse_cmdline (void)<br>
-+{<br>
-+=C2=A0 grub_size_t i;<br>
-+=C2=A0 char *p, *name, *val;<br>
-+=C2=A0 int found;<br>
-+<br>
-+=C2=A0 p =3D grub_malloc (MAX_GUEST_CMDLINE + 1);<br>
-+=C2=A0 if (!p)<br>
-+=C2=A0 =C2=A0 return;<br>
-+<br>
-+=C2=A0 grub_memcpy (p, grub_xen_start_page_addr-&gt;cmd_line, MAX_GUEST_CM=
-DLINE);<br>
-+=C2=A0 p[MAX_GUEST_CMDLINE] =3D &#39;\0&#39;;<br>
-+<br>
-+=C2=A0 for (i =3D 0; i &lt; MAX_GUEST_CMDLINE &amp;&amp; p[i]; i++)<br>
-+=C2=A0 =C2=A0 {<br>
-+=C2=A0 =C2=A0 =C2=A0 if (grub_isspace (p[i]))<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 continue;<br>
-+<br>
-+=C2=A0 =C2=A0 =C2=A0 name =3D &amp;p[i];<br>
-+=C2=A0 =C2=A0 =C2=A0 found =3D 0;<br>
-+=C2=A0 =C2=A0 =C2=A0 do<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 {<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 if (grub_isspace (p[i]))<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 break;<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 if (p[i] =3D=3D &#39;=3D&#39;)<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 {<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 p[i] =3D &#39;\0&#39;;<br=
->
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 found =3D 1;<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 break;<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 }<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 if (!p[i + 1])<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 break;<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 i++;<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 }<br>
-+=C2=A0 =C2=A0 =C2=A0 while (i &lt; MAX_GUEST_CMDLINE);<br>
-+<br>
-+=C2=A0 =C2=A0 =C2=A0 if (!found)<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 continue;<br>
-+<br>
-+=C2=A0 =C2=A0 =C2=A0 i++;<br>
-+=C2=A0 =C2=A0 =C2=A0 val =3D &amp;p[i];<br>
-+=C2=A0 =C2=A0 =C2=A0 found =3D 0;<br>
-+=C2=A0 =C2=A0 =C2=A0 do<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 {<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 if (grub_isspace (p[i]))<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 {<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 p[i] =3D &#39;\0&#39;;<br=
->
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 found =3D 1;<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 }<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 if (!p[i + 1])<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 found =3D 1;<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 if (found)<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 break;<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 i++;<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 }<br>
-+=C2=A0 =C2=A0 =C2=A0 while (i &lt; MAX_GUEST_CMDLINE);<br>
-+<br>
-+=C2=A0 =C2=A0 =C2=A0 if (!found)<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 continue;<br>
-+<br>
-+=C2=A0 =C2=A0 =C2=A0 grub_env_set (name, val);<br>
-+=C2=A0 =C2=A0 =C2=A0 grub_env_export (name);<br>
-+=C2=A0 =C2=A0 }<br>
-+=C2=A0 =C2=A0 grub_free (p);<br>
-+}<br>
-+<br>
-=C2=A0extern char _end[];<br>
-<br>
-=C2=A0void<br>
-@@ -539,6 +610,8 @@ grub_machine_init (void)<br>
-<br>
-=C2=A0 =C2=A0map_all_pages ();<br>
-<br>
-+=C2=A0 parse_cmdline ();<br>
-+<br>
-=C2=A0 =C2=A0grub_console_init ();<br>
-<br>
-=C2=A0 =C2=A0grub_tsc_init ();<br>
-<br>
-_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br>
-<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" target=3D"_bl=
-ank">https://lists.gnu.org/mailman/listinfo/grub-devel</a><br>
-</blockquote></div>
-
---f46d043be270160e930515cb1150--
+Olaf
 
