@@ -1,57 +1,57 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1YroPS-0003yw-Hx
-	for mharc-grub-devel@gnu.org; Mon, 11 May 2015 10:10:18 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:52943)
+	id 1YrqXj-0000JA-CP
+	for mharc-grub-devel@gnu.org; Mon, 11 May 2015 12:26:59 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:35610)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <olaf@aepfle.de>) id 1YroPP-0003sN-Au
-	for grub-devel@gnu.org; Mon, 11 May 2015 10:10:16 -0400
+	(envelope-from <konrad.wilk@oracle.com>) id 1YrqXh-0000Is-BO
+	for grub-devel@gnu.org; Mon, 11 May 2015 12:26:58 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <olaf@aepfle.de>) id 1YroPJ-0001cL-7M
-	for grub-devel@gnu.org; Mon, 11 May 2015 10:10:15 -0400
-Received: from mo6-p00-ob.smtp.rzone.de ([2a01:238:20a:202:5300::4]:13270)
+	(envelope-from <konrad.wilk@oracle.com>) id 1YrqXd-0006nh-IU
+	for grub-devel@gnu.org; Mon, 11 May 2015 12:26:57 -0400
+Received: from userp1040.oracle.com ([156.151.31.81]:17803)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <olaf@aepfle.de>) id 1YroPI-0001XS-Tp
-	for grub-devel@gnu.org; Mon, 11 May 2015 10:10:09 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1431353405; l=1966;
-	s=domk; d=aepfle.de;
-	h=In-Reply-To:Content-Transfer-Encoding:Content-Disposition:
-	Content-Type:MIME-Version:References:Subject:To:From:Date;
-	bh=86++exx85pxiSrT9y+6zfTnLRLDzJ3zFJ7mraYm79SE=;
-	b=R09ljZjWbP1CAN2c5hTeVDh/Ua94CzlNr/yMSFIUdlShvnDfKu67avGGNk+8OQF2UWG
-	L5IS1jgL5wCylfOYyMoa2YzmU+orctAEWgBHTpj5GqXR4kGaaL1Jm7pUYQDeeOu6K4DB7
-	tT3NpfANUxP+DyTaYJpYhnCHCBSRjkqK22k=
-X-RZG-AUTH: :P2EQZWCpfu+qG7CngxMFH1J+yackYocTD1iAi8x+OWi/zfN1cLnBYfssVY1SE5ClEYfb5sQvxDNUdfk3GFAM3xrxaZN0YQ==
-X-RZG-CLASS-ID: mo00
-Received: from probook.fritz.box ([2001:a60:10a3:eb01:1ec1:deff:feb9:bb48])
-	by smtp.strato.de (RZmta 37.5 AUTH) with ESMTPSA id R06aecr4BEA50Rf
-	(using TLSv1 with cipher ECDHE-RSA-AES256-SHA (curve sect571r1 with 571
-	ECDH bits, eq. 15360 bits RSA))
-	(Client did not present a certificate) for <grub-devel@gnu.org>;
-	Mon, 11 May 2015 16:10:05 +0200 (CEST)
-Received: by probook.fritz.box (Postfix, from userid 1000)
-	id 3C4B6502A7; Mon, 11 May 2015 16:10:05 +0200 (CEST)
-Date: Mon, 11 May 2015 16:10:05 +0200
-From: Olaf Hering <olaf@aepfle.de>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: passing options to grub in xen,openfirmware and efi
-Message-ID: <20150511141005.GA11233@aepfle.de>
-References: <20150429154801.GA7715@aepfle.de>
-	<CAEaD8JNkLUg5_k-VEerK39kyPVAuLBHEL93BryyiCVu7EwzRkg@mail.gmail.com>
-	<20150429162800.GA32494@aepfle.de>
-	<CAEaD8JONcdttsSYvNYNLEXedCqnGti8aMY2Hu+W9DQXaZ5h6Xg@mail.gmail.com>
-	<20150429164921.GA9393@aepfle.de> <554B7A74.7010404@gmail.com>
-	<20150507145426.GA26929@aepfle.de> <554B7DBA.8060501@gmail.com>
-	<CAA91j0Uw+7tk+zSnpttHKihNseagR8eGDUOfVtWwf1+6GOXByQ@mail.gmail.com>
-	<554B830A.8040400@gmail.com>
+	(envelope-from <konrad.wilk@oracle.com>) id 1YrqXd-0006n8-4V
+	for grub-devel@gnu.org; Mon, 11 May 2015 12:26:53 -0400
+Received: from aserv0021.oracle.com (aserv0021.oracle.com [141.146.126.233])
+	by userp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
+	ESMTP id t4BGQfba022808
+	(version=TLSv1 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK);
+	Mon, 11 May 2015 16:26:41 GMT
+Received: from userv0121.oracle.com (userv0121.oracle.com [156.151.31.72])
+	by aserv0021.oracle.com (8.13.8/8.13.8) with ESMTP id t4BGQecr008912
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=FAIL);
+	Mon, 11 May 2015 16:26:41 GMT
+Received: from abhmp0018.oracle.com (abhmp0018.oracle.com [141.146.116.24])
+	by userv0121.oracle.com (8.13.8/8.13.8) with ESMTP id t4BGQeF6001092;
+	Mon, 11 May 2015 16:26:40 GMT
+Received: from l.oracle.com (/10.137.178.253)
+	by default (Oracle Beehive Gateway v4.0)
+	with ESMTP ; Mon, 11 May 2015 09:26:39 -0700
+Received: by l.oracle.com (Postfix, from userid 1000)
+	id B75C46A0762; Mon, 11 May 2015 12:26:37 -0400 (EDT)
+Date: Mon, 11 May 2015 12:26:37 -0400
+From: Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>
+To: Daniel Kiper <daniel.kiper@oracle.com>, phcoder@gmail.com
+Subject: Is: grub2-mkconfig detecting ELF files the multiboot2 header and
+	using proper module. Was:Re: [PATCH 0/5] multiboot2: Enable EFI boot
+	services usage in loaded images
+Message-ID: <20150511162637.GA2794@l.oracle.com>
+References: <1422640768-28181-1-git-send-email-daniel.kiper@oracle.com>
+	<20150209175505.GC2227@olila.local.net-space.pl>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <554B830A.8040400@gmail.com>
-User-Agent: Mutt/1.5.22.rev6346 (2013-10-29)
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a01:238:20a:202:5300::4
+In-Reply-To: <20150209175505.GC2227@olila.local.net-space.pl>
+User-Agent: Mutt/1.5.23 (2014-03-12)
+X-Source-IP: aserv0021.oracle.com [141.146.126.233]
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
+X-Received-From: 156.151.31.81
+Cc: jgross@suse.com, grub-devel@gnu.org, keir@xen.org, ian.campbell@citrix.com,
+	stefano.stabellini@eu.citrix.com, andrew.cooper3@citrix.com,
+	roy.franz@linaro.org, ning.sun@intel.com,
+	david.vrabel@citrix.com, jbeulich@suse.com, phcoder@gmail.com,
+	xen-devel@lists.xenproject.org, qiaowei.ren@intel.com,
+	richard.l.maliszewski@intel.com, gang.wei@intel.com, fu.wei@linaro.org
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -64,47 +64,36 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 11 May 2015 14:10:16 -0000
+X-List-Received-Date: Mon, 11 May 2015 16:26:58 -0000
 
-On Thu, May 07, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
+On Mon, Feb 09, 2015 at 06:55:05PM +0100, Daniel Kiper wrote:
+> Hi all,
+> 
+> On Fri, Jan 30, 2015 at 06:59:23PM +0100, Daniel Kiper wrote:
+> > Hi,
+> >
+> > This patch series enable EFI boot services usage
+> > in loaded images by multiboot2 protocol.
+> 
+> Guys, do you have any comments on this patch series?
+> Should I fix something? Could you apply them to GRUB2 tree?
 
-> most other firmwares like EFI or BIOS look for boot image at hardcoded
-> place e.g. MBR or ESP at predefined locations or uses NVRAM. The trouble
-> with passing this info from dom0 is that it's difficult to discover for
-> grub-install where to put image, in some cases this would even make
-> install impossible without modifying dom0. I feel like location which
-> changes all the time would create more confusion that hardcoded location
-> (E.g. I ran grub-install but my system still uses old GRUB)
+Hey,
 
-Thats exactly the point: other firmware have a notion of a boot-device.
-A PV guest currently has not, simply because grub has no code which
-looks at the info passed to it. How that info is interpreted is up to
-that very grub itself.
+Follow up part of this is to make 20_linux_xen.in be able to detect
+whether Xen.gz can be loaded using multiboot2.
 
-Regerading discovery:
-In a PV domU storing the boot binary within that domU is equal to all
-other systems: it goes where /boot/xen/ is. There is nothing to detect
-from within domU. And in case some scripts have to refer to a disk, that
-info is in sysfs: /dev/xvda translates to xen/xvda etc [1]. Not sure if
-grub-install within domU does include such info into the binary. If it
-does, fine. If not, we are back to square one:
+I was thinking to piggy-back on the patches which dropped
+the check on CONFIG_XEN_DOM0 in the Linux kernel config file
+as (I think so) it was inspecting the ELF of the Linux kernel
+and determining if it has ".note.Xen" (see
+http://xenbits.xen.org/docs/4.3-testing/misc/dump-core-format.txt or
+http://wiki.xen.org/wiki/X86_Paravirtualised_Memory_Management#Start_Of_Day)
+and using some of that logic to inspect the Xen to find
+the MB2 header?
 
- The first grub (kernel= in domU.cfg) may get a variable where to look
- for the second (guest admin controlled) grub. And this variable should
- be passed on to that second grub to make it aware where it was loaded
- from.
+But I am having a hard time finding them? Vladimir do you remember
+where they might be?
 
- If there is no variable the first grub is free to search for the second
- grub. Even in this case it makes sense to tell that second grub where
- it came from.
-
-Olaf
-
-[1]: I see grub-core/disk/xen/xendisk.c:fill uses either xen/ or xenid/
-as prefix. No idea how the second case can happen in practice. I dont
-know the backend/frontend protocol well enough. This case can likely be
-detected as well within domU. After all the kernel has to assign some
-name to such device.
-
-Olaf
+Thank you!
 
