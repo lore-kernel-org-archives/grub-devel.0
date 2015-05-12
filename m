@@ -1,54 +1,59 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Ys2iA-0008QT-ID
-	for mharc-grub-devel@gnu.org; Tue, 12 May 2015 01:26:34 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:37863)
+	id 1Ys5Cm-0002SL-IX
+	for mharc-grub-devel@gnu.org; Tue, 12 May 2015 04:06:20 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:46609)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1Ys2i8-0008QL-JC
-	for grub-devel@gnu.org; Tue, 12 May 2015 01:26:33 -0400
+	(envelope-from <olaf@aepfle.de>) id 1Ys5Ck-0002SC-5J
+	for grub-devel@gnu.org; Tue, 12 May 2015 04:06:19 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1Ys2i5-0001gO-0s
-	for grub-devel@gnu.org; Tue, 12 May 2015 01:26:32 -0400
-Received: from mail-la0-x231.google.com ([2a00:1450:4010:c03::231]:33153)
+	(envelope-from <olaf@aepfle.de>) id 1Ys5Cj-0000p6-1r
+	for grub-devel@gnu.org; Tue, 12 May 2015 04:06:18 -0400
+Received: from mo6-p00-ob.smtp.rzone.de ([2a01:238:20a:202:5300::11]:10786)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1Ys2i4-0001g4-QB
-	for grub-devel@gnu.org; Tue, 12 May 2015 01:26:28 -0400
-Received: by layy10 with SMTP id y10so108637282lay.0
-	for <grub-devel@gnu.org>; Mon, 11 May 2015 22:26:28 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=date:from:to:cc:subject:message-id:in-reply-to:references
-	:mime-version:content-type:content-transfer-encoding;
-	bh=DJDwlND40NbeibRvDNao2GpRhIeiUJRPNA6k3WuI+Hc=;
-	b=cXitSb8gVRkUYP4c9tpOy8br2o5u1jeay9zDFbse8Snjb1UiY/q9ivswTpYDHk4WaH
-	9qGytdrmbpStrERE8Gcy/K4P82hR8V+Ia+I6TU0uIk/CflYoRWI77le3liHghDhEzEf+
-	nET+eGBNPwc/cYLyOjDFsQgISxR0DmZ1gneWvyFd+4aIYTfmSC3eVSAHNANLoVwwBixu
-	mGi+6iV1WpmT6KLttowUUkVO00QMxg/ATuxu2vK8m8Hkro+U2DDOBJwr6EM8SkQRBi9q
-	cQdxy7uWFL0MQN4TFKuG7f3etCw+AgxqIrLI2ZMAGFTXUfzlEUiQE0B/ahl1WIi8MMVv
-	L5TA==
-X-Received: by 10.112.205.231 with SMTP id lj7mr10725775lbc.42.1431408388147; 
-	Mon, 11 May 2015 22:26:28 -0700 (PDT)
-Received: from opensuse.site (ppp91-76-14-38.pppoe.mtu-net.ru. [91.76.14.38])
-	by mx.google.com with ESMTPSA id
-	zf3sm3530058lbb.2.2015.05.11.22.26.26
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Mon, 11 May 2015 22:26:27 -0700 (PDT)
-Date: Tue, 12 May 2015 08:26:26 +0300
-From: Andrei Borzenkov <arvidjaar@gmail.com>
-To: Jan Kara <jack@suse.cz>
-Subject: Re: [PATCH 1/4] xfs: Add helper for inode size
-Message-ID: <20150512082626.76a7dd70@opensuse.site>
-In-Reply-To: <20150511121548.GD9962@quack.suse.cz>
-References: <1405351291-24767-1-git-send-email-jack@suse.cz>
-	<1405351291-24767-2-git-send-email-jack@suse.cz>
-	<20150511145357.56bdf48d@opensuse.site>
-	<20150511121548.GD9962@quack.suse.cz>
-X-Mailer: Claws Mail 3.11.0 (GTK+ 2.24.27; x86_64-suse-linux-gnu)
+	(envelope-from <olaf@aepfle.de>) id 1Ys5Ci-0000nj-Np
+	for grub-devel@gnu.org; Tue, 12 May 2015 04:06:16 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1431417973; l=420;
+	s=domk; d=aepfle.de;
+	h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Subject:Cc:To:From:Date;
+	bh=3sEbPVMQkAJMsFQMwFPOp5p1gXhvjpULUkD1myp2n+E=;
+	b=fAyc1Z6RF/pHQ0a7y56wbzjUCuA+0FNK3j239OYmlEVDtpZbELw43lO3qfOUzNjNktx
+	RXCzbuviHlrAWnAjwC7nHC3Jy3h5hoaBMl18EiEWzSjnUsX++GNcCN7RA6H8qBag41ALG
+	f7Hnp8HaiE8AvOrFsqk9VjTkaMncMwT6UD4=
+X-RZG-AUTH: :P2EQZWCpfu+qG7CngxMFH1J+yackYocTD1iAi8x+OWi/zfN1cLnBYfssVY1SE5ClEYfb5sQvxDNUdfk3GFAM3xrxaZN0YQ==
+X-RZG-CLASS-ID: mo00
+Received: from probook.fritz.box ([2001:a60:10a3:eb01:1ec1:deff:feb9:bb48])
+	by smtp.strato.de (RZmta 37.5 AUTH) with ESMTPSA id Q01a9fr4C86CRyH
+	(using TLSv1 with cipher ECDHE-RSA-AES256-SHA (curve sect571r1 with 571
+	ECDH bits, eq. 15360 bits RSA))
+	(Client did not present a certificate);
+	Tue, 12 May 2015 10:06:12 +0200 (CEST)
+Received: by probook.fritz.box (Postfix, from userid 1000)
+	id 7D167502B0; Tue, 12 May 2015 10:06:12 +0200 (CEST)
+Date: Tue, 12 May 2015 10:06:12 +0200
+From: Olaf Hering <olaf@aepfle.de>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: [PATCH] Parse commandline in grub-xen
+Message-ID: <20150512080612.GB9239@aepfle.de>
+References: <20150511104130.GA29233@aepfle.de>
+	<CAEaD8JOW_MRFGP1iqD9zV9WhpraLk_wo0mXMrfOV+g=oJhgegQ@mail.gmail.com>
+	<20150511110143.GA3595@aepfle.de>
+	<CAEaD8JNe4eoeOYDRNE6p4t=JWrf6_f0EN117GJKtRnxdQg3yew@mail.gmail.com>
+	<20150511115148.GA18883@aepfle.de>
+	<20150511150339.3f303f6a@opensuse.site>
+	<20150511121554.GA3180@aepfle.de>
+	<20150511195314.0b9ae949@opensuse.site>
+	<20150511170809.GA28276@aepfle.de>
+	<CAEaD8JPB+S39RduXVv-bRhbDOnkhrx-h5cdJDDUL7ApMp9Tumw@mail.gmail.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <CAEaD8JPB+S39RduXVv-bRhbDOnkhrx-h5cdJDDUL7ApMp9Tumw@mail.gmail.com>
+User-Agent: Mutt/1.5.22.rev6346 (2013-10-29)
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4010:c03::231
-Cc: grub-devel@gnu.org
+X-Received-From: 2a01:238:20a:202:5300::11
+Cc: Andrey Borzenkov <arvidjaar@gmail.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -61,49 +66,18 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 12 May 2015 05:26:33 -0000
+X-List-Received-Date: Tue, 12 May 2015 08:06:19 -0000
 
-=D0=92 Mon, 11 May 2015 14:15:48 +0200
-Jan Kara <jack@suse.cz> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
+On Mon, May 11, Vladimir 'phcoder' Serbinenko wrote:
 
-> On Mon 11-05-15 14:53:57, Andrei Borzenkov wrote:
-> > =D0=92 Mon, 14 Jul 2014 17:21:28 +0200
-> > Jan Kara <jack@suse.cz> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
-> >=20
-> > > Signed-off-by: Jan Kara <jack@suse.cz>
-> > > ---
-> > >  grub-core/fs/xfs.c | 17 +++++++++++------
-> > >  1 file changed, 11 insertions(+), 6 deletions(-)
-> > >=20
-> > > diff --git a/grub-core/fs/xfs.c b/grub-core/fs/xfs.c
-> > > index 16ffd3f1ebd9..a2fc942707c1 100644
-> > > --- a/grub-core/fs/xfs.c
-> > > +++ b/grub-core/fs/xfs.c
-> > > @@ -255,6 +255,11 @@ grub_xfs_inode_offset (struct grub_xfs_data *dat=
-a,
-> > >  	  data->sblock.log2_inode);
-> > >  }
-> > > =20
-> > > +static inline int
-> > > +grub_xfs_inode_size(struct grub_xfs_data *data)
-> >=20
-> > This should be grub_size_t.
->   OK.
->=20
-> > What is the reason to add it? It does not look like subsequent
-> > patches modify this function like making it conditional on XFS version.
->   This is just a cleanup so that it's clearer that 1 <<
-> data->sblock.log2_inode is actually inode size. But if you don't like it,
-> you can just skip it. So should I send update patch? Thanks for having a
-> look!
+> On May 11, 2015 7:08 PM, "Olaf Hering" <olaf@aepfle.de> wrote:
+> > And regarding $debug itself, with my change its set very early before
+> > any script runs. Perhaps that is useful to debug early issues.
+> >
+> Even if it is, it shouldn't be a side effect of bad design
 
-Yes, send updated patch, it is less risky as series had been tested for
-quite some time. But actually helper to compute allocation size with
-comment would be quite useful; I stared for quite some time at
+This does not answer the question when debug=X is supposed to be
+activated.
 
-                  sizeof (struct grub_fshelp_node)
-                   - sizeof (struct grub_xfs_inode)
-                   + (1 << data->sblock.log2_inode));
-
-trying to understand what it's about :)
+Olaf
 
