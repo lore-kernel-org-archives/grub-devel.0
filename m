@@ -1,58 +1,53 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Ys1cN-0004K6-W4
-	for mharc-grub-devel@gnu.org; Tue, 12 May 2015 00:16:32 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:52114)
+	id 1Ys2ee-0007o6-W1
+	for mharc-grub-devel@gnu.org; Tue, 12 May 2015 01:22:56 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:37136)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1Ys1cK-0004JK-Dd
-	for grub-devel@gnu.org; Tue, 12 May 2015 00:16:29 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1Ys2ec-0007nJ-50
+	for grub-devel@gnu.org; Tue, 12 May 2015 01:22:55 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1Ys1cF-00045x-Ol
-	for grub-devel@gnu.org; Tue, 12 May 2015 00:16:28 -0400
-Received: from mail-la0-x22f.google.com ([2a00:1450:4010:c03::22f]:34219)
+	(envelope-from <arvidjaar@gmail.com>) id 1Ys2eY-0000lW-Qj
+	for grub-devel@gnu.org; Tue, 12 May 2015 01:22:54 -0400
+Received: from mail-la0-x235.google.com ([2a00:1450:4010:c03::235]:34877)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1Ys1cF-00045B-G1
-	for grub-devel@gnu.org; Tue, 12 May 2015 00:16:23 -0400
-Received: by laat2 with SMTP id t2so107772443laa.1
-	for <grub-devel@gnu.org>; Mon, 11 May 2015 21:16:22 -0700 (PDT)
+	(envelope-from <arvidjaar@gmail.com>) id 1Ys2eY-0000lS-Ir
+	for grub-devel@gnu.org; Tue, 12 May 2015 01:22:50 -0400
+Received: by labbd9 with SMTP id bd9so108682540lab.2
+	for <grub-devel@gnu.org>; Mon, 11 May 2015 22:22:49 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=date:from:to:cc:subject:message-id:in-reply-to:references
 	:mime-version:content-type:content-transfer-encoding;
-	bh=pOvLs1O1X3oHvvZl5SvZnlF1pfAR93As21BndsO9m8A=;
-	b=NujGfweEdcS7CZ4c3NBOYf+bT+4Tmh4lrrr/srQuz+GOTYjQkMHaDn0eplQEJXCmdL
-	uQw8fyUWMD2JCjLoVKJynlBp+UNjgvWUVwyunFGZuQmXFXS52BWR25uCpznhYBI/XhPM
-	uT2L4jg5dplkW8yIi2a3eTzbGlHP7pPXG1UILJhTcIlF5C9x8LuaduSwQMnpiKhhGWk/
-	Ic01/o3FwFvqqvfo9hliVRoL1CnWX/+gyWjmsUCSVJTXzhG+Dru5fxQY4GfyTbcVDaqx
-	ArWX6pBOKYgmLMROpp2AUOKg9yeUy3XgMNnRujLXdnBwiYJGJzMz88wYyonkTvSbbtQE
-	Ewdg==
-X-Received: by 10.112.119.163 with SMTP id kv3mr10570447lbb.101.1431404182747; 
-	Mon, 11 May 2015 21:16:22 -0700 (PDT)
+	bh=fcdeGRFsw0JpdYBx7WbA2X9ivJh3rLZNgtGUeSuwDHE=;
+	b=iQjHkcV9neUMyicNgdpq8JXEWUO0AQkoYN6K0URrmnYl7aAMnaROW8Wgs2nJ50DGw3
+	FeR5tsKSgSch5QABp7OBd6bQBHCQb7KhAO1ycRjhCKVbqt3B4AxXWdYOWw6x6fghEcnf
+	XRxAwlxi9EMgdHZIiSi9b4CcRiFsi3vAazFvcaD1X5+m3YifdFuReM9Lri1/65BWM1ru
+	W2Lgs3d7yZW/0jiUx0/VAH/r6/IUJyzh2cpyohDu1jMUnOmX/AHSrHVxkkdLXblJNqPS
+	QPz+J3gNBJH748OINuDec19pHJ0Lp3wnE0OxiYf6YYoPdbD+tAtTw+GVN7A1AVobSCzm
+	UM3w==
+X-Received: by 10.152.88.80 with SMTP id be16mr10497227lab.39.1431408169857;
+	Mon, 11 May 2015 22:22:49 -0700 (PDT)
 Received: from opensuse.site (ppp91-76-14-38.pppoe.mtu-net.ru. [91.76.14.38])
 	by mx.google.com with ESMTPSA id
-	f2sm3485197lah.39.2015.05.11.21.16.21
+	dc7sm1679927lac.0.2015.05.11.22.22.48
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Mon, 11 May 2015 21:16:21 -0700 (PDT)
-Date: Tue, 12 May 2015 07:16:19 +0300
+	Mon, 11 May 2015 22:22:48 -0700 (PDT)
+Date: Tue, 12 May 2015 08:22:47 +0300
 From: Andrei Borzenkov <arvidjaar@gmail.com>
-To: Michael Chang <mchang@suse.com>
-Subject: Re: [PATCH] Parse commandline in grub-xen
-Message-ID: <20150512071619.541e8eda@opensuse.site>
-In-Reply-To: <20150511120129.GA7530@linux-dsax.tai.apac.novell.com>
-References: <1431336508-17290-1-git-send-email-olaf@aepfle.de>
-	<CAEaD8JP8iC__2k8Ed2n6oSb0mmwoamomuQEAKFsw+XCR9vw3aA@mail.gmail.com>
-	<20150511094320.GB17438@aepfle.de>
-	<CAA91j0V4EDT5VjaBVm3mcXYf5w4HOfmuGaAL8A-DijKDrxfNvQ@mail.gmail.com>
-	<20150511104130.GA29233@aepfle.de>
-	<CAEaD8JOW_MRFGP1iqD9zV9WhpraLk_wo0mXMrfOV+g=oJhgegQ@mail.gmail.com>
-	<20150511110143.GA3595@aepfle.de>
-	<20150511120129.GA7530@linux-dsax.tai.apac.novell.com>
+To: Jan Kara <jack@suse.cz>
+Subject: Re: [PATCH 3/4] xfs: Convert inode numbers to cpu endianity
+	immediately after reading
+Message-ID: <20150512082247.63841ed9@opensuse.site>
+In-Reply-To: <1405351291-24767-4-git-send-email-jack@suse.cz>
+References: <1405351291-24767-1-git-send-email-jack@suse.cz>
+	<1405351291-24767-4-git-send-email-jack@suse.cz>
 X-Mailer: Claws Mail 3.11.0 (GTK+ 2.24.27; x86_64-suse-linux-gnu)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4010:c03::22f
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
+X-Received-From: 2a00:1450:4010:c03::235
+Cc: grub-devel@gnu.org
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -65,45 +60,89 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 12 May 2015 04:16:30 -0000
+X-List-Received-Date: Tue, 12 May 2015 05:22:55 -0000
 
-=D0=92 Mon, 11 May 2015 20:01:29 +0800
-Michael Chang <mchang@suse.com> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
+=D0=92 Mon, 14 Jul 2014 17:21:30 +0200
+Jan Kara <jack@suse.cz> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
 
-> On Mon, May 11, 2015 at 01:01:43PM +0200, Olaf Hering wrote:
-> > On Mon, May 11, Vladimir 'phcoder' Serbinenko wrote:
-> >=20
-> > > Do you really own all those installs to be able to speak on behalf of=
- all of
-> > > them?
-> >=20
-> > Since there is zero upstream support for anything regarding grub xen
-> > distros are forced to provide their own grub-xen binary for dom0. This
->=20
-> I'd like to hear from upstream whether they consider to provide host
-> tools for setting up xen pv loaders from xen domU config? The
-> grub-mkstandalone has done part of the job but is not automated for the
-> config.
+> Currently XFS driver converted inode numbers to native endianity only
+> when using them to compute inode position. Although this works, it is
+> somewhat confusing. So convert inode numbers when reading them from disk
+> structures as every other field.
 >=20
 
-Actually I do not see much difference between using fixed path for
-second stage bootloader and using fixed path for second stage
-configuration from administrator PoV. In both cases you run
-grub-mkconfig from domU to update *config*.
+Not sure whether it is better, but committed to avoid risk breaking
+followup patch.
 
-Using second stage config directly does make domU grub.cfg dependent on
-dom0 grub version, so support for chainloading would be useful. Someone
-needs to address comments in the last review.
-
-> The extra=3D can be passing to the pvgrub2's config by the utils and is
-> from difference layer.
+> Signed-off-by: Jan Kara <jack@suse.cz>
+> ---
+>  grub-core/fs/xfs.c | 13 ++++++-------
+>  1 file changed, 6 insertions(+), 7 deletions(-)
 >=20
-> Thanks,
-> Michael
->=20
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
+> diff --git a/grub-core/fs/xfs.c b/grub-core/fs/xfs.c
+> index ef3bc787e968..7e247a32df5c 100644
+> --- a/grub-core/fs/xfs.c
+> +++ b/grub-core/fs/xfs.c
+> @@ -180,14 +180,14 @@ static inline grub_uint64_t
+>  GRUB_XFS_INO_INOINAG (struct grub_xfs_data *data,
+>  		      grub_uint64_t ino)
+>  {
+> -  return (grub_be_to_cpu64 (ino) & ((1LL << GRUB_XFS_INO_AGBITS (data)) =
+- 1));
+> +  return (ino & ((1LL << GRUB_XFS_INO_AGBITS (data)) - 1));
+>  }
+> =20
+>  static inline grub_uint64_t
+>  GRUB_XFS_INO_AG (struct grub_xfs_data *data,
+>  		 grub_uint64_t ino)
+>  {
+> -  return (grub_be_to_cpu64 (ino) >> GRUB_XFS_INO_AGBITS (data));
+> +  return (ino >> GRUB_XFS_INO_AGBITS (data));
+>  }
+> =20
+>  static inline grub_disk_addr_t
+> @@ -511,13 +511,12 @@ grub_xfs_iterate_dir (grub_fshelp_node_t dir,
+>  	if (smallino)
+>  	  {
+>  	    parent =3D grub_be_to_cpu32 (diro->inode.data.dir.dirhead.parent.i4=
+);
+> -	    parent =3D grub_cpu_to_be64 (parent);
+>  	    /* The header is a bit smaller than usual.  */
+>  	    de =3D (struct grub_xfs_dir_entry *) ((char *) de - 4);
+>  	  }
+>  	else
+>  	  {
+> -	    parent =3D diro->inode.data.dir.dirhead.parent.i8;
+> +	    parent =3D grub_be_to_cpu64(diro->inode.data.dir.dirhead.parent.i8);
+>  	  }
+> =20
+>  	/* Synthesize the direntries for `.' and `..'.  */
+> @@ -550,7 +549,6 @@ grub_xfs_iterate_dir (grub_fshelp_node_t dir,
+>  		| (((grub_uint64_t) inopos[5]) << 16)
+>  		| (((grub_uint64_t) inopos[6]) << 8)
+>  		| (((grub_uint64_t) inopos[7]) << 0);
+> -	    ino =3D grub_cpu_to_be64 (ino);
+> =20
+>  	    c =3D de->name[de->len];
+>  	    de->name[de->len] =3D '\0';
+> @@ -632,7 +630,8 @@ grub_xfs_iterate_dir (grub_fshelp_node_t dir,
+>  		   is not used by GRUB.  So it can be overwritten.  */
+>  		filename[direntry->len] =3D '\0';
+> =20
+> -		if (iterate_dir_call_hook (direntry->inode, filename, &ctx))
+> +		if (iterate_dir_call_hook (grub_be_to_cpu64(direntry->inode),=20
+> +					   filename, &ctx))
+>  		  {
+>  		    grub_free (dirblock);
+>  		    return 1;
+> @@ -694,7 +693,7 @@ grub_xfs_mount (grub_disk_t disk)
+>      goto fail;
+> =20
+>    data->diropen.data =3D data;
+> -  data->diropen.ino =3D data->sblock.rootino;
+> +  data->diropen.ino =3D grub_be_to_cpu64(data->sblock.rootino);
+>    data->diropen.inode_read =3D 1;
+>    data->bsize =3D grub_be_to_cpu32 (data->sblock.bsize);
+>    data->agsize =3D grub_be_to_cpu32 (data->sblock.agsize);
 
 
