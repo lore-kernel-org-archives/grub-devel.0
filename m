@@ -1,38 +1,52 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Ys7dM-0001mL-32
-	for mharc-grub-devel@gnu.org; Tue, 12 May 2015 06:41:56 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:35340)
+	id 1Ys83F-0007zA-Dq
+	for mharc-grub-devel@gnu.org; Tue, 12 May 2015 07:08:41 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:40748)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <sebastian@pipping.org>) id 1Ys7dI-0001lQ-Vs
-	for grub-devel@gnu.org; Tue, 12 May 2015 06:41:54 -0400
+	(envelope-from <mchang.novell@gmail.com>) id 1Ys835-0007c1-IA
+	for grub-devel@gnu.org; Tue, 12 May 2015 07:08:36 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <sebastian@pipping.org>) id 1Ys7dD-0003eB-VN
-	for grub-devel@gnu.org; Tue, 12 May 2015 06:41:52 -0400
-Received: from smtprelay02.ispgateway.de ([80.67.31.40]:34818)
+	(envelope-from <mchang.novell@gmail.com>) id 1Ys7w0-0006Yv-VY
+	for grub-devel@gnu.org; Tue, 12 May 2015 07:01:18 -0400
+Received: from mail-ob0-x235.google.com ([2607:f8b0:4003:c01::235]:35771)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <sebastian@pipping.org>) id 1Ys7dD-0003dg-Pl
-	for grub-devel@gnu.org; Tue, 12 May 2015 06:41:47 -0400
-Received: from [217.92.161.189] (helo=[192.168.42.63])
-	by smtprelay02.ispgateway.de with esmtpsa
-	(TLSv1.2:DHE-RSA-AES128-SHA:128) (Exim 4.84)
-	(envelope-from <sebastian@pipping.org>) id 1Ys7dC-0007kj-PI
-	for grub-devel@gnu.org; Tue, 12 May 2015 12:41:46 +0200
-Message-ID: <5551D8CF.8080905@pipping.org>
-Date: Tue, 12 May 2015 12:41:19 +0200
-From: Sebastian Pipping <sebastian@pipping.org>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:31.0) Gecko/20100101 Icedove/31.6.0
-MIME-Version: 1.0
+	(envelope-from <mchang.novell@gmail.com>) id 1Ys7w0-0006XJ-RT
+	for grub-devel@gnu.org; Tue, 12 May 2015 07:01:12 -0400
+Received: by obcus9 with SMTP id us9so2395451obc.2
+	for <grub-devel@gnu.org>; Tue, 12 May 2015 04:01:12 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=sender:date:from:to:subject:message-id:references:mime-version
+	:content-type:content-disposition:in-reply-to:user-agent;
+	bh=Jix/FUYsEC7S7A5aDYLzwbnVKypL5BY8ywzsZuffeOA=;
+	b=KYsR8nuv5TtAKK1MxezfOe8vHKWCVkvt8zCf1SNAsA68vtNfEHR3DBsd2HldoR7kAr
+	Xr1/qE6GjxiAMKvkjn6U8/dKdMR1vfbQeeDTwT3byUi6vMKlUdnbRTCJpZiDHEkmBRUb
+	xAQfyJUaucN+7J8cSPVMR10GEgocyjtZgbz9C6t4ei2Ea40PsvVcPYPynIEjjYjT0OMc
+	Gcb1z/YFYncfCxLJJUXjnieJIYLe8hFipyj21rNCT4Jgk2bNcU4umILxHYoIYAV6LtC6
+	CJVej5iTsmdE0jCzM9yYMs1F/pMdtrt4ARyG/Q25mo1B+keKiDw1gufjnQUFtFRapRjS
+	RP4A==
+X-Received: by 10.202.59.213 with SMTP id i204mr10789412oia.120.1431428472213; 
+	Tue, 12 May 2015 04:01:12 -0700 (PDT)
+Received: from linux-dsax.tai.apac.novell.com (nat.nue.novell.com.
+	[195.135.221.2]) by mx.google.com with ESMTPSA id
+	v83sm10735253oia.21.2015.05.12.04.01.10 for <grub-devel@gnu.org>
+	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
+	Tue, 12 May 2015 04:01:11 -0700 (PDT)
+Sender: =?UTF-8?B?5by15paH6I+v?= <mchang.novell@gmail.com>
+Date: Tue, 12 May 2015 18:52:22 +0800
+From: Michael Chang <mchang@suse.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: Future of installing GRUB to LVM volumes (and loop devices)
-References: <5548F5AB.4080305@pipping.org>	<20150505203836.30e66cbc@opensuse.site>	<554A0948.9050301@pipping.org>
-	<20150506201645.492f1743@opensuse.site>
-In-Reply-To: <20150506201645.492f1743@opensuse.site>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
-X-Df-Sender: aGFydHdvcmtAYmluZXJhLmRl
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6.x
-X-Received-From: 80.67.31.40
+Subject: Re: [RFC] grub-install: allow none or multiple install devices on PC
+	BIOS
+Message-ID: <20150512105222.GA7529@linux-dsax.tai.apac.novell.com>
+References: <1431111221-32399-1-git-send-email-arvidjaar@gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <1431111221-32399-1-git-send-email-arvidjaar@gmail.com>
+User-Agent: Mutt/1.5.21 (2010-09-15)
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2607:f8b0:4003:c01::235
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -45,63 +59,51 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 12 May 2015 10:41:54 -0000
+X-List-Received-Date: Tue, 12 May 2015 11:08:37 -0000
 
-On 05/06/2015 07:16 PM, Andrei Borzenkov wrote:
-> bor@opensuse:~/build/grub> findmnt /mnt
-> TARGET SOURCE       FSTYPE OPTIONS
-> /mnt   /dev/loop0p1 ext2   rw,relatime
-> bor@opensuse:~/build/grub> sudo ./grub-probe -t fs /mnt
-> ext2
-> bor@opensuse:~/build/grub> sudo ./grub-probe -t partmap /mnt
-> msdos
-> bor@opensuse:~/build/grub> 
+On Fri, May 08, 2015 at 09:53:41PM +0300, Andrei Borzenkov wrote:
+> There are two main applications.
 > 
-> bor@opensuse:~/build/grub> /usr/sbin/losetup --help
-> ...
->  -P, --partscan                create a partitioned loop device
-> ...
-
-Thanks for introducing me to --partscan.  It's too young for Debian
-wheezy, though.
-
-
->> Auto-detection of a filesystem of /dev/mapper/loop0p1 failed.
->> Try with --recheck.
->> If the problem persists please report this together with the output of
->> "/usr/sbin/grub-probe --device-map="/mnt/loop-root/boot/grub/device.map"
->> --target=fs -v /mnt/loop-root/boot/grub" to <bug-grub@gnu.org>
->> 1
->> # mount | fgrep /mnt/loop-root
->> /dev/mapper/loop0p1 on /mnt/loop-root type ext4
+> 1. Omit install device to create generic image intended for chainloading
+> from other master loader. Such image can be put on any device (or file
+> system) and will still be able to find its $root. Currently even with
+> --no-bootsector grub-install optimizes image by skipping UUID search if
+> possible.
 > 
-> There is no feasible way to map this device back to contained device,
-> short of scanning all maps, finding all partition labels on them and
-> matching maps against labels.
+> 2. Redundant installation on multi-device filesystem, RAID or similar.
+> This allows both optimizing image w.r.t. to using --prefix vs. load.cfg
+> as well as creating image just once.
 
-Why not?
+I can only tell it to solve the problem of time wasting in copying
+modules and images creation due to multiple invocation of grub-install
+for doing redundency install. Beside that, do you foresee any other
+improvement it can provide?
 
-lsblk manages to detect that /dev/mapper/loop0p1 is a child of /dev/loop0:
-
-# lsblk | fgrep loop | sed 's| \{23\}||'
-loop0                 7:0    0   100M  0 loop
-└─loop0p1 (dm-9)    254:9    0    96M  0 part  /mnt/loop-root
-
-
-> Half working solution would be to assume that it is always child map.
 > 
-> Or you can take shortcut and assume that /dev/mapper/XXXXpY is
-> partition of /dev/mapper/XXX but you still will need to verify it.
+> Patch allows transparently use none or multiple installation devices,
+> similar to
 > 
-> Patches are welcome.
+> grub_devices="/dev/sda /dev/sda1 /dev/sdb"
 
-I am still wondering: how come it was working in GRUB 2.00 but now
-longer is?
+It also looks to me that this patch can solve the problem of multiple
+device install with blocklists. Think about the user installs to mbr
+(sda) and partition (sda1) because he someshow wants the paritition to
+be chainload-able for resuce or for any of his own interests. 
 
-Best,
+If the user occasionally do.
 
+grub-install /dev/sda1 grub-install /dev/sda
 
+The chainload will fail for sda1 since later install to mbr replaces the
+core.img.
 
-Sebastian
+You patch can avoid such pit-fall by doing it once.
 
+> grub-install $grub_devices
+
+What if one of the device failed, should it continue installing the rest
+or abort immediately ?
+
+Thanks,
+Michael
 
