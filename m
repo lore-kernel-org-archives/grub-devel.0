@@ -1,53 +1,40 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Ys8oD-0005rh-Vz
-	for mharc-grub-devel@gnu.org; Tue, 12 May 2015 07:57:13 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:51835)
+	id 1YsAXN-00045V-Tl
+	for mharc-grub-devel@gnu.org; Tue, 12 May 2015 09:47:57 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:50299)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1Ys8o9-0005pi-AF
-	for grub-devel@gnu.org; Tue, 12 May 2015 07:57:10 -0400
+	(envelope-from <jack@suse.cz>) id 1YsAXJ-0003yr-7W
+	for grub-devel@gnu.org; Tue, 12 May 2015 09:47:54 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1Ys8o4-0000ys-Bc
-	for grub-devel@gnu.org; Tue, 12 May 2015 07:57:09 -0400
-Received: from mail-lb0-x232.google.com ([2a00:1450:4010:c04::232]:35267)
-	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1Ys8o3-0000ye-Vi
-	for grub-devel@gnu.org; Tue, 12 May 2015 07:57:04 -0400
-Received: by lbbuc2 with SMTP id uc2so3790556lbb.2
-	for <grub-devel@gnu.org>; Tue, 12 May 2015 04:57:03 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=date:from:to:cc:subject:message-id:in-reply-to:references
-	:mime-version:content-type:content-transfer-encoding;
-	bh=m8CcL/lx7mhqWj1HUZT0GyHjX59NqMyb5dPvR6pPdnU=;
-	b=aYVUKsBZS9lxiBLYU4KheRe7Y+ytS9+KaI7tWF1BBgzK1qbHvf6cM21FsOGQQzzUwi
-	Z7ubG/9F8DgpUbVuqsqH1uIveO0/0CUbGBeWuakzNmP3gDW9R2wZ5EgYp/iBU8t14v9a
-	a3pMVUV7Yjk/xFU08/PpQKeguSV5BYdrwair2+NIqbqnpPhxgcy3SMEB3r515RetP67I
-	lPjkDzf6e7WtDykqgbFyShKOCZaGFGYKF5rtFSZkxgVWlgjdeiz0Lcn9w+SMefjz8ul5
-	M5ICV7A4HAzIjOqgZcInDQUkRwCp4YlvBAvA6pwZtRctsL6KnYHcpq2HToG+TExu94WY
-	+WoQ==
-X-Received: by 10.153.6.36 with SMTP id cr4mr12097116lad.56.1431431822983;
-	Tue, 12 May 2015 04:57:02 -0700 (PDT)
-Received: from opensuse.site (ppp91-76-14-38.pppoe.mtu-net.ru. [91.76.14.38])
-	by mx.google.com with ESMTPSA id
-	s1sm3764613lae.46.2015.05.12.04.57.01
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Tue, 12 May 2015 04:57:02 -0700 (PDT)
-Date: Tue, 12 May 2015 14:57:00 +0300
-From: Andrei Borzenkov <arvidjaar@gmail.com>
-To: Michael Chang <mchang@suse.com>
-Subject: Re: [RFC] grub-install: allow none or multiple install devices on
-	PC BIOS
-Message-ID: <20150512145700.195e76a7@opensuse.site>
-In-Reply-To: <20150512105222.GA7529@linux-dsax.tai.apac.novell.com>
-References: <1431111221-32399-1-git-send-email-arvidjaar@gmail.com>
-	<20150512105222.GA7529@linux-dsax.tai.apac.novell.com>
-X-Mailer: Claws Mail 3.11.0 (GTK+ 2.24.27; x86_64-suse-linux-gnu)
+	(envelope-from <jack@suse.cz>) id 1YsAXC-0005yA-Ry
+	for grub-devel@gnu.org; Tue, 12 May 2015 09:47:53 -0400
+Received: from cantor2.suse.de ([195.135.220.15]:43538 helo=mx2.suse.de)
+	by eggs.gnu.org with esmtp (Exim 4.71) (envelope-from <jack@suse.cz>)
+	id 1YsAXC-0005sj-JI
+	for grub-devel@gnu.org; Tue, 12 May 2015 09:47:46 -0400
+X-Virus-Scanned: by amavisd-new at test-mx.suse.de
+Received: from relay1.suse.de (charybdis-ext.suse.de [195.135.220.254])
+	by mx2.suse.de (Postfix) with ESMTP id 648EAAD5C;
+	Tue, 12 May 2015 13:47:44 +0000 (UTC)
+Received: by quack.suse.cz (Postfix, from userid 1000)
+	id A7C228281E; Tue, 12 May 2015 15:47:40 +0200 (CEST)
+Date: Tue, 12 May 2015 15:47:40 +0200
+From: Jan Kara <jack@suse.cz>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: [PATCH 4/4] xfs: V5 filesystem format support
+Message-ID: <20150512134740.GA20095@quack.suse.cz>
+References: <1405351291-24767-1-git-send-email-jack@suse.cz>
+	<1405351291-24767-5-git-send-email-jack@suse.cz>
+	<20150512082340.78aa6ee5@opensuse.site>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:4010:c04::232
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20150512082340.78aa6ee5@opensuse.site>
+User-Agent: Mutt/1.5.21 (2010-09-15)
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x (no
+	timestamps) [generic]
+X-Received-From: 195.135.220.15
+Cc: Andrei Borzenkov <arvidjaar@gmail.com>, Jan Kara <jack@suse.cz>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -60,69 +47,200 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 12 May 2015 11:57:10 -0000
+X-List-Received-Date: Tue, 12 May 2015 13:47:55 -0000
 
-=D0=92 Tue, 12 May 2015 18:52:22 +0800
-Michael Chang <mchang@suse.com> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
+On Tue 12-05-15 08:23:40, Andrei Borzenkov wrote:
+...
 
-> On Fri, May 08, 2015 at 09:53:41PM +0300, Andrei Borzenkov wrote:
-> > There are two main applications.
-> >=20
-> > 1. Omit install device to create generic image intended for chainloading
-> > from other master loader. Such image can be put on any device (or file
-> > system) and will still be able to find its $root. Currently even with
-> > --no-bootsector grub-install optimizes image by skipping UUID search if
-> > possible.
-> >=20
+> > @@ -123,17 +144,6 @@ struct grub_xfs_inode
+> >    grub_uint16_t unused3;
+> >    grub_uint8_t fork_offset;
+> >    grub_uint8_t unused4[17];
+> > -  union
+> > -  {
+> > -    char raw[156];
+> > -    struct dir
+> > -    {
+> > -      struct grub_xfs_dir_header dirhead;
+> > -      struct grub_xfs_dir_entry direntry[1];
+> > -    } dir;
+> > -    grub_xfs_extent extents[XFS_INODE_EXTENTS];
+> > -    struct grub_xfs_btree_root btree;
+> > -  } GRUB_PACKED data;
+> 
+> Can we make it grub_uint8_t xfs_v3_extra[76] or similar to avoid magic
+> numbers later when computing data offset?
 
-Actually I think it is useful for all platforms.
+  Well, depending on fs version the size of "base" inode is different. I
+have added defines like:
+#define XFS_V2_INODE_SIZE sizeof(struct grub_xfs_inode)
+#define XFS_V3_INODE_SIZE (XFS_V2_INODE_SIZE + 76)
 
-> > 2. Redundant installation on multi-device filesystem, RAID or similar.
-> > This allows both optimizing image w.r.t. to using --prefix vs. load.cfg
-> > as well as creating image just once.
->=20
-> I can only tell it to solve the problem of time wasting in copying
-> modules and images creation due to multiple invocation of grub-install
-> for doing redundency install. Beside that, do you foresee any other
-> improvement it can provide?
->=20
+That should make things clearer.
 
-You answered it yourself below. That is why I think it is useful mostly
-for PC BIOS that is unique with embedding problem.
+> >  } GRUB_PACKED;
+> >  
+> >  struct grub_xfs_dirblock_tail
+> > @@ -157,6 +167,8 @@ struct grub_xfs_data
+> >    int pos;
+> >    int bsize;
+> >    grub_uint32_t agsize;
+> > +  unsigned int hasftype:1;
+> > +  unsigned int hascrc:1;
+> >    struct grub_fshelp_node diropen;
+> >  };
+> >  
+> > @@ -164,6 +176,24 @@ static grub_dl_t my_mod;
+> >  
+> >  
+> >  
+> > +static int grub_xfs_sb_hascrc(struct grub_xfs_data *data)
+> > +{
+> > +  return (grub_be_to_cpu16(data->sblock.version) & XFS_SB_VERSION_NUMBITS) == 5;
+> 
+> Could you define name for magic constant?
 
-> >=20
-> > Patch allows transparently use none or multiple installation devices,
-> > similar to
-> >=20
-> > grub_devices=3D"/dev/sda /dev/sda1 /dev/sdb"
->=20
-> It also looks to me that this patch can solve the problem of multiple
-> device install with blocklists. Think about the user installs to mbr
-> (sda) and partition (sda1) because he someshow wants the paritition to
-> be chainload-able for resuce or for any of his own interests.=20
->=20
-> If the user occasionally do.
->=20
-> grub-install /dev/sda1 grub-install /dev/sda
->=20
-> The chainload will fail for sda1 since later install to mbr replaces the
-> core.img.
->=20
+  Done.
 
-Exactly. This was common problem for openSUSE users as at least in
-earlier versions installer defaulted to multiple bootloader locations
-and only some of them allowed embedding.
+> Also to avoid run-time computation:
+> data->sblock.version &
+> grub_cpu_to_b16_compile_time(XFS_SB_VERSION_NUMBITS) ==
+> grub_cpu_to_b16_compile_time(5)
 
-> You patch can avoid such pit-fall by doing it once.
->=20
-> > grub-install $grub_devices
->=20
-> What if one of the device failed, should it continue installing the rest
-> or abort immediately ?
->=20
+  OK.
 
-It will abort, unfortunately. Changing it is really intrusive as it
-may happen deep in call chain which simply does grub_util_error(). It
-is something that may be considered for the future. BTW as far as I can
-tell pbl aborts installation if any of grub-install invocation failed.
+...
+> > @@ -261,6 +279,96 @@ grub_xfs_inode_size(struct grub_xfs_data *data)
+> >  	return 1 << data->sblock.log2_inode;
+> >  }
+> >  
+> > +static void *
+> > +grub_xfs_inode_data(struct grub_xfs_inode *inode)
+> > +{
+> > +	if (inode->version <= 2)
+> > +		return ((char *)inode) + 100;
+> 
+> That is sizeof(struct grub_xfs_inode) in your patch, right?
+> 
+> > +	return ((char *)inode) + 176;
+> 
+> Please avoid magic numbers. At least give it meaningful name, or as
+> suggested above just define structure to contain it.
+
+  Used defines above.
+
+> > +}
+> > +
+> > +static struct grub_xfs_dir_entry *
+> > +grub_xfs_inline_de(struct grub_xfs_dir_header *head)
+> > +{
+> > +	/*
+> > +	 * With small inode numbers the header is 4 bytes smaller because of
+> > +	 * smaller parent pointer
+> > +	 */
+> > +	return (void *)(((char *)head) + sizeof(struct grub_xfs_dir_header) -
+> > +		(head->largeino ? 0 : sizeof(grub_uint32_t)));
+> > +}
+> > +
+> > +static grub_uint8_t *
+> > +grub_xfs_inline_de_inopos(struct grub_xfs_data *data,
+> > +			  struct grub_xfs_dir_entry *de)
+> > +{
+> > +	return ((grub_uint8_t *)(de + 1)) + de->len - 1 +
+> The outer parens are somehow confusing.
+
+  I can remove them but I find it better to explicitely show where the
+typecast happens with parenthesis...
+
+> 
+> > +		 (data->hasftype ? 1 : 0);
+> > +}
+> > +
+> > +static struct grub_xfs_dir_entry *
+> > +grub_xfs_inline_next_de(struct grub_xfs_data *data,
+> > +			struct grub_xfs_dir_header *head,
+> > +			struct grub_xfs_dir_entry *de)
+> > +{
+> > +  char *p = (char *)de + sizeof(struct grub_xfs_dir_entry) - 1 + de->len;
+> > +
+> > +  p += head->largeino ? sizeof(grub_uint64_t) : sizeof(grub_uint32_t);
+> > +  if (data->hasftype)
+> > +    p++;
+> > +	  
+> > +  return (struct grub_xfs_dir_entry *)p;
+> > +}
+> > +
+> > +static struct grub_xfs_dirblock_tail *
+> > +grub_xfs_dir_tail(struct grub_xfs_data *data, void *dirblock)
+> > +{
+> > +  int dirblksize = 1 << (data->sblock.log2_bsize + data->sblock.log2_dirblk);
+> > +
+> > +  return (struct grub_xfs_dirblock_tail *)
+> > +    ((char *)dirblock + dirblksize - sizeof (struct grub_xfs_dirblock_tail));
+> > +}
+> > +
+> > +static struct grub_xfs_dir2_entry *
+> > +grub_xfs_first_de(struct grub_xfs_data *data, void *dirblock)
+> > +{
+> > +  if (data->hascrc)
+> > +    return (struct grub_xfs_dir2_entry *)((char *)dirblock + 64);
+> > +  return (struct grub_xfs_dir2_entry *)((char *)dirblock + 16);
+> > +}
+> > +
+> > +static inline int
+> > +grub_xfs_round_dirent_size (int len)
+> > +{
+> > +  return (len + 7) & ~7;
+> > +}
+> 
+> ALIGN_UP?
+> 
+> > +
+> > +static struct grub_xfs_dir2_entry *
+> > +grub_xfs_next_de(struct grub_xfs_data *data, struct grub_xfs_dir2_entry *de)
+> > +{
+> > +  int size = sizeof (struct grub_xfs_dir2_entry) + de->len + 2 /* Tag */;
+> > +
+> > +  if (data->hasftype)
+> > +    size++;		/* File type */
+> > +  return (struct grub_xfs_dir2_entry *)
+> > +			(((char *)de) + grub_xfs_round_dirent_size (size));
+> 
+> What's wrong with ALIGN_UP (size, 8)?
+
+Nothing. I wasn't aware grub has the macro. Replaced.
+
+> > +}
+> > +
+> > +static grub_uint64_t *
+> > +grub_xfs_btree_keys(struct grub_xfs_data *data,
+> > +		    struct grub_xfs_btree_node *leaf)
+> > +{
+> > +  char *p = (char *)(leaf + 1);
+> > +
+> > +  if (data->hascrc)
+> > +    p += 48;	/* crc, uuid, ... */
+> > +  /*
+> > +   * We have to first type to void * to avoid complaints about possible
+> > +   * alignment issues on some architectures
+> > +   */
+> > +  return (grub_uint64_t *)(void *)p;
+> 
+> Leaving it as grub_uint64_t keys and using &keys[6] would avoid this
+> warning as well, not? Also having keys[0] will likely simplify other
+> places as well (we do require GCC in any case).
+
+Well, the trouble with this is that we'd need two structures defined -
+one for crc-enabled fs and one for old fs. That seemed like a wasted effort
+to me when we could do:
+  if (data->hascrc)
+    p += 48;	/* crc, uuid, ... */
+like the above. The same holds for inodes, directory entries, etc. I'd
+prefer not to bloat the code with structure definitions we don't actually
+use but if you really insisted, I could do that. So what do you think?
+
+								Honza
+-- 
+Jan Kara <jack@suse.cz>
+SUSE Labs, CR
 
