@@ -1,54 +1,45 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Ys5rJ-0005Al-Eu
-	for mharc-grub-devel@gnu.org; Tue, 12 May 2015 04:48:13 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:57607)
+	id 1Ys61m-0006lK-VF
+	for mharc-grub-devel@gnu.org; Tue, 12 May 2015 04:59:02 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:60587)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Ys5rG-0005AZ-S5
-	for grub-devel@gnu.org; Tue, 12 May 2015 04:48:11 -0400
+	(envelope-from <mchang.novell@gmail.com>) id 1Ys61l-0006l7-6V
+	for grub-devel@gnu.org; Tue, 12 May 2015 04:59:02 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Ys5rF-0002jO-RR
-	for grub-devel@gnu.org; Tue, 12 May 2015 04:48:10 -0400
-Received: from mail-wi0-x22c.google.com ([2a00:1450:400c:c05::22c]:37695)
+	(envelope-from <mchang.novell@gmail.com>) id 1Ys61h-00078R-6i
+	for grub-devel@gnu.org; Tue, 12 May 2015 04:59:01 -0400
+Received: from mail-ob0-x22c.google.com ([2607:f8b0:4003:c01::22c]:32802)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Ys5rF-0002il-KL
-	for grub-devel@gnu.org; Tue, 12 May 2015 04:48:09 -0400
-Received: by widdi4 with SMTP id di4so4909799wid.0
-	for <grub-devel@gnu.org>; Tue, 12 May 2015 01:48:09 -0700 (PDT)
+	(envelope-from <mchang.novell@gmail.com>) id 1Ys61h-00077l-1S
+	for grub-devel@gnu.org; Tue, 12 May 2015 04:58:57 -0400
+Received: by obblk2 with SMTP id lk2so495355obb.0
+	for <grub-devel@gnu.org>; Tue, 12 May 2015 01:58:56 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type; bh=Y7ThLkgQJ7JnS8uHM1ibDk3+r2JCwTWqeASNiF4FEm8=;
-	b=FnfFCtcYv6oCl9cwzsfKHa9JoAmfKFoJOWlIMZcwJJiI9fXjm1h2MlNhYjFDL1Q5hL
-	nNI/CJNPcw0WUFPl5VMHwZk2CciSPcQNnvfsX9N+60kEmv8/nCJeIcd9QN3oG/4ygNFa
-	RLL3r7rg1DWD8qVnAHtI9AiRY/lR7lcWte554ymMuVgJUrQ7MGFs/uYgxGNtPnhVGoSc
-	NzisjdewBQrHBqp6qOp7/6phYFyVOHapmkLp4sS0ITOMX5g3d3uAdPvQHJXQkPPoyU9X
-	Lfm0zO0NzH772K91uVMwPkKHmsQ1pOAoqFPYDb4mM6dO+dRahlzj2jKdbpm3kMhLQZht
-	3qdQ==
-MIME-Version: 1.0
-X-Received: by 10.180.77.170 with SMTP id t10mr3179391wiw.5.1431420488978;
-	Tue, 12 May 2015 01:48:08 -0700 (PDT)
-Received: by 10.27.63.213 with HTTP; Tue, 12 May 2015 01:48:08 -0700 (PDT)
-Received: by 10.27.63.213 with HTTP; Tue, 12 May 2015 01:48:08 -0700 (PDT)
-In-Reply-To: <20150512080612.GB9239@aepfle.de>
-References: <20150511104130.GA29233@aepfle.de>
-	<CAEaD8JOW_MRFGP1iqD9zV9WhpraLk_wo0mXMrfOV+g=oJhgegQ@mail.gmail.com>
-	<20150511110143.GA3595@aepfle.de>
-	<CAEaD8JNe4eoeOYDRNE6p4t=JWrf6_f0EN117GJKtRnxdQg3yew@mail.gmail.com>
-	<20150511115148.GA18883@aepfle.de>
-	<20150511150339.3f303f6a@opensuse.site>
-	<20150511121554.GA3180@aepfle.de>
-	<20150511195314.0b9ae949@opensuse.site>
-	<20150511170809.GA28276@aepfle.de>
-	<CAEaD8JPB+S39RduXVv-bRhbDOnkhrx-h5cdJDDUL7ApMp9Tumw@mail.gmail.com>
-	<20150512080612.GB9239@aepfle.de>
-Date: Tue, 12 May 2015 10:48:08 +0200
-Message-ID: <CAEaD8JOwy89mBEdXeOYcF0vo4ZJW-zezk9wWbddTwOtt7rgCXQ@mail.gmail.com>
-Subject: Re: [PATCH] Parse commandline in grub-xen
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary=f46d043d6765c5146e0515de8d91
+	h=sender:from:to:subject:date:message-id;
+	bh=3aikh89Y0j7tq6y+EKgloHSlCSTaSjaW+9IXoDjvKKU=;
+	b=yGPKcctH8Sfv8jAMo7MbUiS2ibwRxiF9u5J42l1A25bAPoFfvGvOhLEda4/LbFScgk
+	HL45WjshWCmRGXFf4n/KFljO7XJjDqfXSKBX8Es3ULRF/pm7ACAIwmL4oEA1eBpDQlOT
+	Xnx8/c8snT0lBwvqM4Fobdesu+Cuh9RpH44b9MHNE2d6GK4awXibqrSqAvXgp4X8gJpE
+	y2qbeSwrJTUkLNbRLunaPJAv5GBGvg23o4R/Q7KZep10XLS3p8Ia3AEywZC3L1aBmThI
+	J+CLrRyonqyE4SJ27Y9aVF1Gboj75V7Y5Odh65KBrUVh+8txWHmYWXLvWGgNMdu0cx84
+	KkqQ==
+X-Received: by 10.60.33.74 with SMTP id p10mr11287500oei.62.1431421136460;
+	Tue, 12 May 2015 01:58:56 -0700 (PDT)
+Received: from localhost.localdomain (nat.nue.novell.com. [195.135.221.2])
+	by mx.google.com with ESMTPSA id
+	z133sm10632273oif.14.2015.05.12.01.58.54 for <grub-devel@gnu.org>
+	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
+	Tue, 12 May 2015 01:58:55 -0700 (PDT)
+Sender: =?UTF-8?B?5by15paH6I+v?= <mchang.novell@gmail.com>
+From: Michael Chang <mchang@suse.com>
+To: grub-devel@gnu.org
+Subject: [PATCH v1] Support DHCPv6 and UEFI IPv6 PXE
+Date: Tue, 12 May 2015 16:49:47 +0800
+Message-Id: <1431420590-7245-1-git-send-email-mchang@suse.com>
+X-Mailer: git-send-email 1.7.3.4
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:400c:c05::22c
+X-Received-From: 2607:f8b0:4003:c01::22c
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -61,57 +52,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 12 May 2015 08:48:12 -0000
+X-List-Received-Date: Tue, 12 May 2015 08:59:02 -0000
 
---f46d043d6765c5146e0515de8d91
-Content-Type: text/plain; charset=UTF-8
+This patch set tries to make support of configuring IPv6 network interface
+through the DHCPv6 protocol. A new command, net_bootp6, is therefore introduced
+to serve the purpose. You can think it as DHCPv6/IPv6 version of the existing
+net_bootp command.
 
-On May 12, 2015 10:06 AM, "Olaf Hering" <olaf@aepfle.de> wrote:
->
-> On Mon, May 11, Vladimir 'phcoder' Serbinenko wrote:
->
-> > On May 11, 2015 7:08 PM, "Olaf Hering" <olaf@aepfle.de> wrote:
-> > > And regarding $debug itself, with my change its set very early before
-> > > any script runs. Perhaps that is useful to debug early issues.
-> > >
-> > Even if it is, it shouldn't be a side effect of bad design
->
-> This does not answer the question when debug=X is supposed to be
-> activated.
->
-Which is a different problem
-> Olaf
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
+In addition to that, the UEFI IPv6 PXE support can be easily done by sharing
+the same routine with net_bootp6 to parse DHCPv6 Reply packet cached in the
+firmware.
 
---f46d043d6765c5146e0515de8d91
-Content-Type: text/html; charset=UTF-8
+changes in v1:
+- Added upper boundary check in find_dhcpv6_option
+- Fix memory leak and freeing NULL pointer
+- Improved error message logging to not get lost
+- Use grub_cpu_to_be16_compile_time for endianess conversion when appropriate
+- Removed grub_dhcpv6_dns_servers structure and use 16 bytes blocks
+- Avoud magic numbers and use more descriptive sizeof when populating netbuff
+- Move include/grub/efi/api.h to UEFI IPv6 PXE support patch
+- Document the net_bootp6 command
 
-<p dir="ltr"><br>
-On May 12, 2015 10:06 AM, &quot;Olaf Hering&quot; &lt;<a href="mailto:olaf@aepfle.de">olaf@aepfle.de</a>&gt; wrote:<br>
-&gt;<br>
-&gt; On Mon, May 11, Vladimir &#39;phcoder&#39; Serbinenko wrote:<br>
-&gt;<br>
-&gt; &gt; On May 11, 2015 7:08 PM, &quot;Olaf Hering&quot; &lt;<a href="mailto:olaf@aepfle.de">olaf@aepfle.de</a>&gt; wrote:<br>
-&gt; &gt; &gt; And regarding $debug itself, with my change its set very early before<br>
-&gt; &gt; &gt; any script runs. Perhaps that is useful to debug early issues.<br>
-&gt; &gt; &gt;<br>
-&gt; &gt; Even if it is, it shouldn&#39;t be a side effect of bad design<br>
-&gt;<br>
-&gt; This does not answer the question when debug=X is supposed to be<br>
-&gt; activated.<br>
-&gt;<br>
-Which is a different problem<br>
-&gt; Olaf<br>
-&gt;<br>
-&gt; _______________________________________________<br>
-&gt; Grub-devel mailing list<br>
-&gt; <a href="mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br>
-&gt; <a href="https://lists.gnu.org/mailman/listinfo/grub-devel">https://lists.gnu.org/mailman/listinfo/grub-devel</a><br>
-</p>
-
---f46d043d6765c5146e0515de8d91--
 
