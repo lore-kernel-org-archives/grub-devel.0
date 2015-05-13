@@ -1,56 +1,52 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1YsC98-0007I4-Jn
-	for mharc-grub-devel@gnu.org; Tue, 12 May 2015 11:31:02 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:48775)
+	id 1YsNaC-0005bU-9n
+	for mharc-grub-devel@gnu.org; Tue, 12 May 2015 23:43:44 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:52087)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <mchang.novell@gmail.com>) id 1YsC95-0007EM-Sf
-	for grub-devel@gnu.org; Tue, 12 May 2015 11:31:00 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1YsNa9-0005bE-AL
+	for grub-devel@gnu.org; Tue, 12 May 2015 23:43:42 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <mchang.novell@gmail.com>) id 1YsC92-0003tO-IH
-	for grub-devel@gnu.org; Tue, 12 May 2015 11:30:59 -0400
-Received: from mail-ob0-x22b.google.com ([2607:f8b0:4003:c01::22b]:35910)
+	(envelope-from <arvidjaar@gmail.com>) id 1YsNa4-0000AU-EC
+	for grub-devel@gnu.org; Tue, 12 May 2015 23:43:41 -0400
+Received: from mail-lb0-x22d.google.com ([2a00:1450:4010:c04::22d]:36535)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <mchang.novell@gmail.com>) id 1YsC92-0003tI-Di
-	for grub-devel@gnu.org; Tue, 12 May 2015 11:30:56 -0400
-Received: by obbkp3 with SMTP id kp3so8342160obb.3
-	for <grub-devel@gnu.org>; Tue, 12 May 2015 08:30:56 -0700 (PDT)
+	(envelope-from <arvidjaar@gmail.com>) id 1YsNa4-0000AI-6B
+	for grub-devel@gnu.org; Tue, 12 May 2015 23:43:36 -0400
+Received: by lbbqq2 with SMTP id qq2so20099116lbb.3
+	for <grub-devel@gnu.org>; Tue, 12 May 2015 20:43:35 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=sender:date:from:to:subject:message-id:references:mime-version
-	:content-type:content-disposition:content-transfer-encoding
-	:in-reply-to:user-agent;
-	bh=6b3u055updxE2ZFi0SXT7gnSAFcX4ZQAhxSnTqVXX/w=;
-	b=mrAWXqCg8QcZOJwJwKE49fvUrTWHSNs9A2ACtQecwkwhNZ4d7dpjBSw7jt/IosGWxl
-	q5axGbRcPuAytdckMEfAEl9wCR3ix5g+D+n/c3989mn33poW/jo6s6k67jY0a9QGyyl6
-	KbNw32r8/HvTGaSaxPoT8Q9ZnQzjr4KVKkIBBVCpF/9tGH5FdhuOM3Efl7IWewG2/iN2
-	NDvsWYqlAE/zijhfpxFGZl8x8t+sNvLRESt3SFBPCox9Lgt1IZtDBXU6nwhRPuPvU3vh
-	N59pT/dMccP9r4GRm+hIfOB4Y+MV5VPstLsrL2XcutStec2DgYFyxNvLNYAULwvLomWW
-	9jqg==
-X-Received: by 10.202.77.11 with SMTP id a11mr11670638oib.101.1431444655932;
-	Tue, 12 May 2015 08:30:55 -0700 (PDT)
-Received: from linux-dsax.tai.apac.novell.com (nat.nue.novell.com.
-	[195.135.221.2]) by mx.google.com with ESMTPSA id
-	g142sm4328070oic.29.2015.05.12.08.30.54 for <grub-devel@gnu.org>
-	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Tue, 12 May 2015 08:30:55 -0700 (PDT)
-Sender: =?UTF-8?B?5by15paH6I+v?= <mchang.novell@gmail.com>
-Date: Tue, 12 May 2015 23:22:06 +0800
-From: Michael Chang <mchang@suse.com>
+	h=date:from:to:subject:message-id:in-reply-to:references:mime-version
+	:content-type:content-transfer-encoding;
+	bh=Y8RcjTad6kx0nEGbC9XZbPb/pAd0m96YtsY3Almib3E=;
+	b=yWKS+pIWr3nOGlK9VOtdSEUchfx3E5NJC4jzZwrVMyclbMlu0aqxQ8zE4EggZRSyVV
+	IZpQl1UHfdqH4TBTDRo97nPHvb4qwvV1V2xunNvTCErWEbiM928K+VIDwXooYeQIcQst
+	tHmOOtpdqAhZz7KHqUARJrNkPb2irOF0N3MYxt+EKnjSPrELsngr/z6G5ypjEta8IQ6p
+	M1pQ1FKtqwvNOhvSuOfj08m3yqzaMxgUa5bxXQcN1z26Y5c8oY2eZlWV6f6SAi+f83Ol
+	fJcVuAlpLntB+3YMxxAVxNxkT/Q2zYGcU3C6VfvL+nSsrzhSwr+k+32OB3kkbQVvSjTt
+	ONYg==
+X-Received: by 10.153.11.163 with SMTP id ej3mr14270837lad.105.1431488615270; 
+	Tue, 12 May 2015 20:43:35 -0700 (PDT)
+Received: from opensuse.site (ppp91-76-14-38.pppoe.mtu-net.ru. [91.76.14.38])
+	by mx.google.com with ESMTPSA id
+	sh6sm4498567lbb.31.2015.05.12.20.43.33 for <grub-devel@gnu.org>
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Tue, 12 May 2015 20:43:34 -0700 (PDT)
+Date: Wed, 13 May 2015 06:43:31 +0300
+From: Andrei Borzenkov <arvidjaar@gmail.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [RFC] grub-install: allow none or multiple install devices on PC
-	BIOS
-Message-ID: <20150512152206.GA10504@linux-dsax.tai.apac.novell.com>
-References: <1431111221-32399-1-git-send-email-arvidjaar@gmail.com>
-	<20150512105222.GA7529@linux-dsax.tai.apac.novell.com>
-	<20150512145700.195e76a7@opensuse.site>
+Subject: Re: [PATCH v2] grub-install: Install PV Xen binaries into the
+	upstream specified path
+Message-ID: <20150513064331.537baf70@opensuse.site>
+In-Reply-To: <551579DE.8040505@gmail.com>
+References: <1414099727-22463-1-git-send-email-ijc@hellion.org.uk>
+	<551579DE.8040505@gmail.com>
+X-Mailer: Claws Mail 3.11.0 (GTK+ 2.24.27; x86_64-suse-linux-gnu)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20150512145700.195e76a7@opensuse.site>
-User-Agent: Mutt/1.5.21 (2010-09-15)
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2607:f8b0:4003:c01::22b
+X-Received-From: 2a00:1450:4010:c04::22d
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -63,28 +59,93 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 12 May 2015 15:31:01 -0000
+X-List-Received-Date: Wed, 13 May 2015 03:43:42 -0000
 
-On Tue, May 12, 2015 at 02:57:00PM +0300, Andrei Borzenkov wrote:
-> В Tue, 12 May 2015 18:52:22 +0800
-> Michael Chang <mchang@suse.com> пишет:
-> 
-> > On Fri, May 08, 2015 at 09:53:41PM +0300, Andrei Borzenkov wrote:
-> > > There are two main applications.
-> > > 
-> > > 1. Omit install device to create generic image intended for chainloading
-> > > from other master loader. Such image can be put on any device (or file
-> > > system) and will still be able to find its $root. Currently even with
-> > > --no-bootsector grub-install optimizes image by skipping UUID search if
-> > > possible.
-> > > 
-> 
-> Actually I think it is useful for all platforms.
+=D0=92 Fri, 27 Mar 2015 16:40:14 +0100
+Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com> =D0=BF=D0=B8=
+=D1=88=D0=B5=D1=82:
 
-As it works across all platform, os-prober should consider chanloading
-core images if possible rather than digging into grub configs. Is there
-any plan for that ?
+> On 23.10.2014 23:28, Ian Campbell wrote:
+> > Upstream have defined a specification for where guests ought to place t=
+heir
+> > xenpv grub binaries in order to facilitate chainloading from a stage 1 =
+grub
+> > loaded from dom0.
+> >
+> > http://xenbits.xen.org/docs/unstable-staging/misc/x86-xenpv-bootloader.=
+html
+> >
+> > The spec calls for installation into /boot/xen/pvboot-i386.elf or
+> > /boot/xen/pvboot-x86_64.elf.
+> >
+> > Signed-off-by: Ian Campbell <ijc@hellion.org.uk>
+> >
+> > ---
+> > v2: Respect bootdir, create /boot/xen as needed.
+> > ---
+> >   util/grub-install.c | 24 ++++++++++++++++++++++--
+> >   1 file changed, 22 insertions(+), 2 deletions(-)
+> >
+> > diff --git a/util/grub-install.c b/util/grub-install.c
+> > index 70f514c..7a7734e 100644
+> > --- a/util/grub-install.c
+> > +++ b/util/grub-install.c
+> > @@ -1979,6 +1979,28 @@ main (int argc, char *argv[])
+> >   	}
+> >         break;
+> >
+> > +    case GRUB_INSTALL_PLATFORM_I386_XEN:
+> > +      {
+> > +	char *path =3D grub_util_path_concat (2, bootdir, "xen");
+> > +	char *dst =3D grub_util_path_concat (2, path, "pvboot-i386.elf");
+> > +	grub_install_mkdir_p (path);
+> > +	grub_install_copy_file (imgfile, dst, 1);
+> > +	free (dst);
+> > +	free (path);
+> > +      }
+> > +      break;
+> > +
+> > +    case GRUB_INSTALL_PLATFORM_X86_64_XEN:
+> > +      {
+> > +	char *path =3D grub_util_path_concat (2, bootdir, "xen");
+> Bootdir is not necessarily /boot. We also might want to specify xen dir=20
+> to e.g. /mnt/ext2/boot/xen while still keeping GRUB itself in=20
+> /boot/grub. Can you update patch to allow separate specification of=20
+> bootdir and xendir?
 
-Thanks,
-Michael
+I think similar to --efi-directory it has to refer to mount point, not
+to final destination; --xen-directory=3D/mnt will install
+into /mnt/boot/xen. We do not have control over /boot/xen part.
+
+It also means that grub-install needs to strip off relative path off
+bootdir to build xendir on the same filesystem to get sane default.
+
+> > +	char *dst =3D grub_util_path_concat (2, path, "pvboot-x86_64.elf");
+> > +	grub_install_mkdir_p (path);
+> > +	grub_install_copy_file (imgfile, dst, 1);
+> > +	free (dst);
+> > +	free (path);
+> > +      }
+> > +      break;
+> > +
+> >       case GRUB_INSTALL_PLATFORM_MIPSEL_LOONGSON:
+> >       case GRUB_INSTALL_PLATFORM_MIPSEL_QEMU_MIPS:
+> >       case GRUB_INSTALL_PLATFORM_MIPS_QEMU_MIPS:
+> > @@ -1987,8 +2009,6 @@ main (int argc, char *argv[])
+> >       case GRUB_INSTALL_PLATFORM_MIPSEL_ARC:
+> >       case GRUB_INSTALL_PLATFORM_ARM_UBOOT:
+> >       case GRUB_INSTALL_PLATFORM_I386_QEMU:
+> > -    case GRUB_INSTALL_PLATFORM_I386_XEN:
+> > -    case GRUB_INSTALL_PLATFORM_X86_64_XEN:
+> >         grub_util_warn ("%s",
+> >   		      _("WARNING: no platform-specific install was performed"));
+> >         break;
+> >
+>=20
+>=20
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+
 
