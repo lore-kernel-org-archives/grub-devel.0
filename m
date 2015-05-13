@@ -1,28 +1,28 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1YsRA8-0002bc-LR
+	id 1YsRA8-0002bn-Ru
 	for mharc-grub-devel@gnu.org; Wed, 13 May 2015 03:33:04 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:47471)
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:47472)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jack@suse.cz>) id 1YsRA5-0002bP-Nk
+	(envelope-from <jack@suse.cz>) id 1YsRA5-0002bQ-Nr
 	for grub-devel@gnu.org; Wed, 13 May 2015 03:33:03 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jack@suse.cz>) id 1YsRA2-0006yF-9W
+	(envelope-from <jack@suse.cz>) id 1YsRA2-0006yS-Cz
 	for grub-devel@gnu.org; Wed, 13 May 2015 03:33:01 -0400
-Received: from cantor2.suse.de ([195.135.220.15]:56746 helo=mx2.suse.de)
+Received: from cantor2.suse.de ([195.135.220.15]:56747 helo=mx2.suse.de)
 	by eggs.gnu.org with esmtp (Exim 4.71) (envelope-from <jack@suse.cz>)
-	id 1YsRA2-0006y3-27
+	id 1YsRA2-0006y4-1z
 	for grub-devel@gnu.org; Wed, 13 May 2015 03:32:58 -0400
 X-Virus-Scanned: by amavisd-new at test-mx.suse.de
-Received: from relay1.suse.de (charybdis-ext.suse.de [195.135.220.254])
-	by mx2.suse.de (Postfix) with ESMTP id 0B191AAF2;
+Received: from relay2.suse.de (charybdis-ext.suse.de [195.135.220.254])
+	by mx2.suse.de (Postfix) with ESMTP id 1C4C6AB5F;
 	Wed, 13 May 2015 07:32:57 +0000 (UTC)
 Received: by quack.suse.cz (Postfix, from userid 1000)
-	id 8BE4B8093E; Wed, 13 May 2015 09:32:53 +0200 (CEST)
+	id 9121C82820; Wed, 13 May 2015 09:32:53 +0200 (CEST)
 From: Jan Kara <jack@suse.cz>
 To: grub-devel@gnu.org
-Subject: [PATCH 1/2] xfs: Add helpers for inode size
-Date: Wed, 13 May 2015 09:32:47 +0200
-Message-Id: <1431502368-29422-2-git-send-email-jack@suse.cz>
+Subject: [PATCH 2/2] xfs: V5 filesystem format support
+Date: Wed, 13 May 2015 09:32:48 +0200
+Message-Id: <1431502368-29422-3-git-send-email-jack@suse.cz>
 X-Mailer: git-send-email 2.1.4
 In-Reply-To: <1431502368-29422-1-git-send-email-jack@suse.cz>
 References: <1431502368-29422-1-git-send-email-jack@suse.cz>
@@ -44,94 +44,483 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Wed, 13 May 2015 07:33:03 -0000
 
-Add helpers to return size of XFS inode on disk and when loaded in
-memory.
+Add support for new XFS on disk format. We have to handle optional
+filetype fields in directory entries, additional CRC, LSN, UUID entries
+in some structures, etc.
 
 Signed-off-by: Jan Kara <jack@suse.cz>
 ---
- grub-core/fs/xfs.c | 35 ++++++++++++++++++++++++-----------
- 1 file changed, 24 insertions(+), 11 deletions(-)
+ grub-core/fs/xfs.c | 244 +++++++++++++++++++++++++++++++++++++----------------
+ 1 file changed, 172 insertions(+), 72 deletions(-)
 
 diff --git a/grub-core/fs/xfs.c b/grub-core/fs/xfs.c
-index 0d704e9a4d4b..61b4125ef074 100644
+index 61b4125ef074..01babea5106a 100644
 --- a/grub-core/fs/xfs.c
 +++ b/grub-core/fs/xfs.c
-@@ -255,6 +255,24 @@ grub_xfs_inode_offset (struct grub_xfs_data *data,
- 	  data->sblock.log2_inode);
- }
+@@ -34,6 +34,18 @@ GRUB_MOD_LICENSE ("GPLv3+");
+ #define XFS_INODE_FORMAT_EXT	2
+ #define XFS_INODE_FORMAT_BTREE	3
  
-+static inline grub_size_t
-+grub_xfs_inode_size(struct grub_xfs_data *data)
++/* Superblock version field flags */
++#define XFS_SB_VERSION_NUMBITS          0x000f
++#define XFS_SB_VERSION_MOREBITSBIT      0x8000
++
++/* Recognized xfs format versions */
++#define XFS_SB_VERSION_5		5	/* CRC enabled filesystem */
++
++/* features2 field flags */
++#define XFS_SB_VERSION2_FTYPE           0x00000200      /* inode type in dir */
++
++/* incompat feature flags */
++#define XFS_SB_FEAT_INCOMPAT_FTYPE      (1 << 0)        /* filetype in dirent */
+ 
+ struct grub_xfs_sblock
+ {
+@@ -45,7 +57,9 @@ struct grub_xfs_sblock
+   grub_uint64_t rootino;
+   grub_uint8_t unused3[20];
+   grub_uint32_t agsize;
+-  grub_uint8_t unused4[20];
++  grub_uint8_t unused4[12];
++  grub_uint16_t version;
++  grub_uint8_t unused5[6];
+   grub_uint8_t label[12];
+   grub_uint8_t log2_bsize;
+   grub_uint8_t log2_sect;
+@@ -54,12 +68,19 @@ struct grub_xfs_sblock
+   grub_uint8_t log2_agblk;
+   grub_uint8_t unused6[67];
+   grub_uint8_t log2_dirblk;
++  grub_uint8_t unused7[7];
++  grub_uint32_t features2;
++  grub_uint8_t unused8[4];
++  grub_uint32_t sb_features_compat;
++  grub_uint32_t sb_features_ro_compat;
++  grub_uint32_t sb_features_incompat;
++  grub_uint32_t sb_features_log_incompat;
+ } GRUB_PACKED;
+ 
+ struct grub_xfs_dir_header
+ {
+   grub_uint8_t count;
+-  grub_uint8_t smallino;
++  grub_uint8_t largeino;
+   union
+   {
+     grub_uint32_t i4;
+@@ -67,14 +88,16 @@ struct grub_xfs_dir_header
+   } GRUB_PACKED parent;
+ } GRUB_PACKED;
+ 
++/* Structure for directory entry inlined in the inode */
+ struct grub_xfs_dir_entry
+ {
+   grub_uint8_t len;
+   grub_uint16_t offset;
+   char name[1];
+-  /* Inode number follows, 32 bits.  */
++  /* Inode number follows, 32 / 64 bits.  */
+ } GRUB_PACKED;
+ 
++/* Structure for directory entry in a block */
+ struct grub_xfs_dir2_entry
+ {
+   grub_uint64_t inode;
+@@ -90,7 +113,8 @@ struct grub_xfs_btree_node
+   grub_uint16_t numrecs;
+   grub_uint64_t left;
+   grub_uint64_t right;
+-  grub_uint64_t keys[1];
++  /* In V5 here follow crc, uuid, etc. */
++  /* Then follow keys and block pointers */
+ }  GRUB_PACKED;
+ 
+ struct grub_xfs_btree_root
+@@ -123,19 +147,11 @@ struct grub_xfs_inode
+   grub_uint16_t unused3;
+   grub_uint8_t fork_offset;
+   grub_uint8_t unused4[17];
+-  union
+-  {
+-    char raw[156];
+-    struct dir
+-    {
+-      struct grub_xfs_dir_header dirhead;
+-      struct grub_xfs_dir_entry direntry[1];
+-    } dir;
+-    grub_xfs_extent extents[XFS_INODE_EXTENTS];
+-    struct grub_xfs_btree_root btree;
+-  } GRUB_PACKED data;
+ } GRUB_PACKED;
+ 
++#define XFS_V2_INODE_SIZE sizeof(struct grub_xfs_inode)
++#define XFS_V3_INODE_SIZE (XFS_V2_INODE_SIZE + 76)
++
+ struct grub_xfs_dirblock_tail
+ {
+   grub_uint32_t leaf_count;
+@@ -157,6 +173,8 @@ struct grub_xfs_data
+   int pos;
+   int bsize;
+   grub_uint32_t agsize;
++  unsigned int hasftype:1;
++  unsigned int hascrc:1;
+   struct grub_fshelp_node diropen;
+ };
+ 
+@@ -164,6 +182,24 @@ static grub_dl_t my_mod;
+ 
+ 
+ 
++static int grub_xfs_sb_hascrc(struct grub_xfs_data *data)
 +{
-+  return 1 << data->sblock.log2_inode;
++  return (data->sblock.version & grub_cpu_to_be16_compile_time(XFS_SB_VERSION_NUMBITS)) ==
++	  grub_cpu_to_be16_compile_time(XFS_SB_VERSION_5);
 +}
 +
-+/*
-+ * Returns size occupied by XFS inode stored in memory - we store struct
-+ * grub_fshelp_node there but on disk inode size may be actually larger than
-+ * struct grub_xfs_inode so we need to account for that so that we can read
-+ * from disk directly into in-memory structure.
-+ */
-+static inline grub_size_t
-+grub_inmem_xfs_inode_size(struct grub_xfs_data *data)
++static int grub_xfs_sb_hasftype(struct grub_xfs_data *data)
 +{
-+  return sizeof (struct grub_fshelp_node) - sizeof (struct grub_xfs_inode)
-+	       + grub_xfs_inode_size(data);
++  if ((data->sblock.version & grub_cpu_to_be16_compile_time(XFS_SB_VERSION_NUMBITS)) ==
++	grub_cpu_to_be16_compile_time(XFS_SB_VERSION_5) &&
++      data->sblock.sb_features_incompat & grub_cpu_to_be32_compile_time(XFS_SB_FEAT_INCOMPAT_FTYPE))
++    return 1;
++  if (data->sblock.version & grub_cpu_to_be16_compile_time(XFS_SB_VERSION_MOREBITSBIT) &&
++      data->sblock.features2 & grub_cpu_to_be32_compile_time(XFS_SB_VERSION2_FTYPE))
++    return 1;
++  return 0;
 +}
++
+ /* Filetype information as used in inodes.  */
+ #define FILETYPE_INO_MASK	0170000
+ #define FILETYPE_INO_REG	0100000
+@@ -219,18 +255,6 @@ GRUB_XFS_EXTENT_SIZE (grub_xfs_extent *exts, int ex)
+   return (grub_be_to_cpu32 (exts[ex][3]) & ((1 << 21) - 1));
+ }
  
+-static inline int
+-GRUB_XFS_ROUND_TO_DIRENT (int pos)
+-{
+-  return ((((pos) + 8 - 1) / 8) * 8);
+-}
+-
+-static inline int
+-GRUB_XFS_NEXT_DIRENT (int pos, int len)
+-{
+-  return (pos) + GRUB_XFS_ROUND_TO_DIRENT (8 + 1 + len + 2);
+-}
+-
+ 
+ static inline grub_uint64_t
+ grub_xfs_inode_block (struct grub_xfs_data *data,
+@@ -274,6 +298,85 @@ grub_inmem_xfs_inode_size(struct grub_xfs_data *data)
+ 	       + grub_xfs_inode_size(data);
+ }
+ 
++static void *
++grub_xfs_inode_data(struct grub_xfs_inode *inode)
++{
++	if (inode->version <= 2)
++		return ((char *)inode) + XFS_V2_INODE_SIZE;
++	return ((char *)inode) + XFS_V3_INODE_SIZE;
++}
++
++static struct grub_xfs_dir_entry *
++grub_xfs_inline_de(struct grub_xfs_dir_header *head)
++{
++	/*
++	 * With small inode numbers the header is 4 bytes smaller because of
++	 * smaller parent pointer
++	 */
++	return (void *)(((char *)head) + sizeof(struct grub_xfs_dir_header) -
++		(head->largeino ? 0 : sizeof(grub_uint32_t)));
++}
++
++static grub_uint8_t *
++grub_xfs_inline_de_inopos(struct grub_xfs_data *data,
++			  struct grub_xfs_dir_entry *de)
++{
++	return ((grub_uint8_t *)(de + 1)) + de->len - 1 +
++		 (data->hasftype ? 1 : 0);
++}
++
++static struct grub_xfs_dir_entry *
++grub_xfs_inline_next_de(struct grub_xfs_data *data,
++			struct grub_xfs_dir_header *head,
++			struct grub_xfs_dir_entry *de)
++{
++  char *p = (char *)de + sizeof(struct grub_xfs_dir_entry) - 1 + de->len;
++
++  p += head->largeino ? sizeof(grub_uint64_t) : sizeof(grub_uint32_t);
++  if (data->hasftype)
++    p++;
++	  
++  return (struct grub_xfs_dir_entry *)p;
++}
++
++static struct grub_xfs_dirblock_tail *
++grub_xfs_dir_tail(struct grub_xfs_data *data, void *dirblock)
++{
++  int dirblksize = 1 << (data->sblock.log2_bsize + data->sblock.log2_dirblk);
++
++  return (struct grub_xfs_dirblock_tail *)
++    ((char *)dirblock + dirblksize - sizeof (struct grub_xfs_dirblock_tail));
++}
++
++static struct grub_xfs_dir2_entry *
++grub_xfs_first_de(struct grub_xfs_data *data, void *dirblock)
++{
++  if (data->hascrc)
++    return (struct grub_xfs_dir2_entry *)((char *)dirblock + 64);
++  return (struct grub_xfs_dir2_entry *)((char *)dirblock + 16);
++}
++
++static struct grub_xfs_dir2_entry *
++grub_xfs_next_de(struct grub_xfs_data *data, struct grub_xfs_dir2_entry *de)
++{
++  int size = sizeof (struct grub_xfs_dir2_entry) + de->len + 2 /* Tag */;
++
++  if (data->hasftype)
++    size++;		/* File type */
++  return (struct grub_xfs_dir2_entry *)(((char *)de) + ALIGN_UP(size, 8));
++}
++
++static grub_uint64_t *
++grub_xfs_btree_keys(struct grub_xfs_data *data,
++		    struct grub_xfs_btree_node *leaf)
++{
++  grub_uint64_t *keys = (grub_uint64_t *)(leaf + 1);
++
++  if (data->hascrc)
++    keys += 6;	/* skip crc, uuid, ... */
++  return keys;
++}
++
  static grub_err_t
  grub_xfs_read_inode (struct grub_xfs_data *data, grub_uint64_t ino,
-@@ -264,8 +282,8 @@ grub_xfs_read_inode (struct grub_xfs_data *data, grub_uint64_t ino,
+ 		     struct grub_xfs_inode *inode)
+@@ -281,6 +384,9 @@ grub_xfs_read_inode (struct grub_xfs_data *data, grub_uint64_t ino,
+   grub_uint64_t block = grub_xfs_inode_block (data, ino);
    int offset = grub_xfs_inode_offset (data, ino);
  
++  grub_dprintf("xfs", "Reading inode (%llu) - %llu, %d\n",
++	       (unsigned long long) ino,
++	       (unsigned long long) block, offset);
    /* Read the inode.  */
--  if (grub_disk_read (data->disk, block, offset,
--		      1 << data->sblock.log2_inode, inode))
-+  if (grub_disk_read (data->disk, block, offset, grub_xfs_inode_size(data),
-+		      inode))
-     return grub_errno;
+   if (grub_disk_read (data->disk, block, offset, grub_xfs_inode_size(data),
+ 		      inode))
+@@ -303,6 +409,7 @@ grub_xfs_read_block (grub_fshelp_node_t node, grub_disk_addr_t fileblock)
  
-   if (grub_strncmp ((char *) inode->magic, "IN", 2))
-@@ -297,7 +315,7 @@ grub_xfs_read_block (grub_fshelp_node_t node, grub_disk_addr_t fileblock)
+   if (node->inode.format == XFS_INODE_FORMAT_BTREE)
+     {
++      struct grub_xfs_btree_root *root;
+       const grub_uint64_t *keys;
+       int recoffset;
+ 
+@@ -310,15 +417,15 @@ grub_xfs_read_block (grub_fshelp_node_t node, grub_disk_addr_t fileblock)
+       if (leaf == 0)
+         return 0;
+ 
+-      nrec = grub_be_to_cpu16 (node->inode.data.btree.numrecs);
+-      keys = &node->inode.data.btree.keys[0];
++      root = grub_xfs_inode_data(&node->inode);
++      nrec = grub_be_to_cpu16 (root->numrecs);
++      keys = &root->keys[0];
        if (node->inode.fork_offset)
  	recoffset = (node->inode.fork_offset - 1) / 2;
        else
--	recoffset = ((1 << node->data->sblock.log2_inode)
-+	recoffset = (grub_xfs_inode_size(node->data)
- 		     - ((char *) &node->inode.data.btree.keys
- 			- (char *) &node->inode))
- 	  / (2 * sizeof (grub_uint64_t));
-@@ -456,9 +474,7 @@ static int iterate_dir_call_hook (grub_uint64_t ino, const char *filename,
-   struct grub_fshelp_node *fdiro;
-   grub_err_t err;
+ 	recoffset = (grub_xfs_inode_size(node->data)
+-		     - ((char *) &node->inode.data.btree.keys
+-			- (char *) &node->inode))
+-	  / (2 * sizeof (grub_uint64_t));
++		     - ((char *) keys - (char *) &node->inode))
++				/ (2 * sizeof (grub_uint64_t));
+       do
+         {
+           int i;
+@@ -340,7 +447,10 @@ grub_xfs_read_block (grub_fshelp_node_t node, grub_disk_addr_t fileblock)
+                               0, node->data->bsize, leaf))
+             return 0;
  
--  fdiro = grub_malloc (sizeof (struct grub_fshelp_node)
--		       - sizeof (struct grub_xfs_inode)
--		       + (1 << ctx->diro->data->sblock.log2_inode) + 1);
-+  fdiro = grub_malloc (grub_inmem_xfs_inode_size(ctx->diro->data) + 1);
-   if (!fdiro)
+-          if (grub_strncmp ((char *) leaf->magic, "BMAP", 4))
++	  if ((!node->data->hascrc &&
++	       grub_strncmp ((char *) leaf->magic, "BMAP", 4)) ||
++	      (node->data->hascrc &&
++	       grub_strncmp ((char *) leaf->magic, "BMA3", 4)))
+             {
+               grub_free (leaf);
+               grub_error (GRUB_ERR_BAD_FS, "not a correct XFS BMAP node");
+@@ -348,8 +458,8 @@ grub_xfs_read_block (grub_fshelp_node_t node, grub_disk_addr_t fileblock)
+             }
+ 
+           nrec = grub_be_to_cpu16 (leaf->numrecs);
+-          keys = &leaf->keys[0];
+-	  recoffset = ((node->data->bsize - ((char *) &leaf->keys
++          keys = grub_xfs_btree_keys(node->data, leaf);
++	  recoffset = ((node->data->bsize - ((char *) keys
+ 					     - (char *) leaf))
+ 		       / (2 * sizeof (grub_uint64_t)));
+ 	}
+@@ -359,7 +469,7 @@ grub_xfs_read_block (grub_fshelp_node_t node, grub_disk_addr_t fileblock)
+   else if (node->inode.format == XFS_INODE_FORMAT_EXT)
      {
-       grub_print_error ();
-@@ -682,7 +698,7 @@ grub_xfs_mount (grub_disk_t disk)
-   data = grub_realloc (data,
- 		       sizeof (struct grub_xfs_data)
- 		       - sizeof (struct grub_xfs_inode)
--		       + (1 << data->sblock.log2_inode) + 1);
-+		       + grub_xfs_inode_size(data) + 1);
- 
-   if (! data)
-     goto fail;
-@@ -797,10 +813,7 @@ grub_xfs_open (struct grub_file *file, const char *name)
- 
-   if (fdiro != &data->diropen)
-     {
--      grub_memcpy (&data->diropen, fdiro,
--		   sizeof (struct grub_fshelp_node)
--		   - sizeof (struct grub_xfs_inode)
--		   + (1 << data->sblock.log2_inode));
-+      grub_memcpy (&data->diropen, fdiro, grub_inmem_xfs_inode_size(data));
-       grub_free (fdiro);
+       nrec = grub_be_to_cpu32 (node->inode.nextents);
+-      exts = &node->inode.data.extents[0];
++      exts = grub_xfs_inode_data(&node->inode);
      }
+   else
+     {
+@@ -417,7 +527,7 @@ grub_xfs_read_symlink (grub_fshelp_node_t node)
+   switch (node->inode.format)
+     {
+     case XFS_INODE_FORMAT_INO:
+-      return grub_strndup (node->inode.data.raw, size);
++      return grub_strndup (grub_xfs_inode_data(&node->inode), size);
+ 
+     case XFS_INODE_FORMAT_EXT:
+       {
+@@ -512,23 +622,18 @@ grub_xfs_iterate_dir (grub_fshelp_node_t dir,
+     {
+     case XFS_INODE_FORMAT_INO:
+       {
+-	struct grub_xfs_dir_entry *de = &diro->inode.data.dir.direntry[0];
+-	int smallino = !diro->inode.data.dir.dirhead.smallino;
++	struct grub_xfs_dir_header *head = grub_xfs_inode_data(&diro->inode);
++	struct grub_xfs_dir_entry *de = grub_xfs_inline_de(head);
++	int smallino = !head->largeino;
+ 	int i;
+ 	grub_uint64_t parent;
+ 
+ 	/* If small inode numbers are used to pack the direntry, the
+ 	   parent inode number is small too.  */
+ 	if (smallino)
+-	  {
+-	    parent = grub_be_to_cpu32 (diro->inode.data.dir.dirhead.parent.i4);
+-	    /* The header is a bit smaller than usual.  */
+-	    de = (struct grub_xfs_dir_entry *) ((char *) de - 4);
+-	  }
++	  parent = grub_be_to_cpu32 (head->parent.i4);
+ 	else
+-	  {
+-	    parent = grub_be_to_cpu64(diro->inode.data.dir.dirhead.parent.i8);
+-	  }
++	  parent = grub_be_to_cpu64 (head->parent.i8);
+ 
+ 	/* Synthesize the direntries for `.' and `..'.  */
+ 	if (iterate_dir_call_hook (diro->ino, ".", &ctx))
+@@ -537,12 +642,10 @@ grub_xfs_iterate_dir (grub_fshelp_node_t dir,
+ 	if (iterate_dir_call_hook (parent, "..", &ctx))
+ 	  return 1;
+ 
+-	for (i = 0; i < diro->inode.data.dir.dirhead.count; i++)
++	for (i = 0; i < head->count; i++)
+ 	  {
+ 	    grub_uint64_t ino;
+-	    grub_uint8_t *inopos = (((grub_uint8_t *) de)
+-			    + sizeof (struct grub_xfs_dir_entry)
+-			    + de->len - 1);
++	    grub_uint8_t *inopos = grub_xfs_inline_de_inopos(dir->data, de);
+ 	    grub_uint8_t c;
+ 
+ 	    /* inopos might be unaligned.  */
+@@ -567,10 +670,7 @@ grub_xfs_iterate_dir (grub_fshelp_node_t dir,
+ 	      return 1;
+ 	    de->name[de->len] = c;
+ 
+-	    de = ((struct grub_xfs_dir_entry *)
+-		  (((char *) de)+ sizeof (struct grub_xfs_dir_entry) + de->len
+-		   + ((smallino ? sizeof (grub_uint32_t)
+-		       : sizeof (grub_uint64_t))) - 1));
++	    de = grub_xfs_inline_next_de(dir->data, head, de);
+ 	  }
+ 	break;
+       }
+@@ -597,15 +697,11 @@ grub_xfs_iterate_dir (grub_fshelp_node_t dir,
+ 		    >> dirblk_log2);
+ 	     blk++)
+ 	  {
+-	    /* The header is skipped, the first direntry is stored
+-	       from byte 16.  */
+-	    int pos = 16;
++	    struct grub_xfs_dir2_entry *direntry =
++					grub_xfs_first_de(dir->data, dirblock);
+ 	    int entries;
+-	    int tail_start = (dirblk_size
+-			      - sizeof (struct grub_xfs_dirblock_tail));
+-
+-	    struct grub_xfs_dirblock_tail *tail;
+-	    tail = (struct grub_xfs_dirblock_tail *) &dirblock[tail_start];
++	    struct grub_xfs_dirblock_tail *tail =
++					grub_xfs_dir_tail(dir->data, dirblock);
+ 
+ 	    numread = grub_xfs_read_file (dir, 0, 0,
+ 					  blk << dirblk_log2,
+@@ -617,13 +713,11 @@ grub_xfs_iterate_dir (grub_fshelp_node_t dir,
+ 		       - grub_be_to_cpu32 (tail->leaf_stale));
+ 
+ 	    /* Iterate over all entries within this block.  */
+-	    while (pos < tail_start)
++	    while ((char *)direntry < (char *)tail)
+ 	      {
+-		struct grub_xfs_dir2_entry *direntry;
+ 		grub_uint8_t *freetag;
+ 		char *filename;
+ 
+-		direntry = (struct grub_xfs_dir2_entry *) &dirblock[pos];
+ 		freetag = (grub_uint8_t *) direntry;
+ 
+ 		if (grub_get_unaligned16 (freetag) == 0XFFFF)
+@@ -631,14 +725,16 @@ grub_xfs_iterate_dir (grub_fshelp_node_t dir,
+ 		    grub_uint8_t *skip = (freetag + sizeof (grub_uint16_t));
+ 
+ 		    /* This entry is not used, go to the next one.  */
+-		    pos += grub_be_to_cpu16 (grub_get_unaligned16 (skip));
++		    direntry = (struct grub_xfs_dir2_entry *)
++				(((char *)direntry) +
++				grub_be_to_cpu16 (grub_get_unaligned16 (skip)));
+ 
+ 		    continue;
+ 		  }
+ 
+-		filename = &dirblock[pos + sizeof (*direntry)];
+-		/* The byte after the filename is for the tag, which
+-		   is not used by GRUB.  So it can be overwritten.  */
++		filename = (char *)(direntry + 1);
++		/* The byte after the filename is for the filetype, padding, or
++		   tag, which is not used by GRUB.  So it can be overwritten. */
+ 		filename[direntry->len] = '\0';
+ 
+ 		if (iterate_dir_call_hook (grub_be_to_cpu64(direntry->inode), 
+@@ -655,8 +751,7 @@ grub_xfs_iterate_dir (grub_fshelp_node_t dir,
+ 		  break;
+ 
+ 		/* Select the next directory entry.  */
+-		pos = GRUB_XFS_NEXT_DIRENT (pos, direntry->len);
+-		pos = GRUB_XFS_ROUND_TO_DIRENT (pos);
++		direntry = grub_xfs_next_de(dir->data, direntry);
+ 	      }
+ 	  }
+ 	grub_free (dirblock);
+@@ -681,6 +776,7 @@ grub_xfs_mount (grub_disk_t disk)
+   if (!data)
+     return 0;
+ 
++  grub_dprintf("xfs", "Reading sb\n");
+   /* Read the superblock.  */
+   if (grub_disk_read (disk, 0, 0,
+ 		      sizeof (struct grub_xfs_sblock), &data->sblock))
+@@ -708,9 +804,13 @@ grub_xfs_mount (grub_disk_t disk)
+   data->diropen.inode_read = 1;
+   data->bsize = grub_be_to_cpu32 (data->sblock.bsize);
+   data->agsize = grub_be_to_cpu32 (data->sblock.agsize);
++  data->hasftype = grub_xfs_sb_hasftype(data);
++  data->hascrc = grub_xfs_sb_hascrc(data);
+ 
+   data->disk = disk;
+   data->pos = 0;
++  grub_dprintf("xfs", "Reading root ino %llu\n",
++	       (unsigned long long) grub_cpu_to_be64(data->sblock.rootino));
+ 
+   grub_xfs_read_inode (data, data->diropen.ino, &data->diropen.inode);
  
 -- 
 2.1.4
