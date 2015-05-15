@@ -1,55 +1,38 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1YtGXH-0005l9-1C
-	for mharc-grub-devel@gnu.org; Fri, 15 May 2015 10:24:23 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:46738)
+	id 1YtHmY-0001hN-QL
+	for mharc-grub-devel@gnu.org; Fri, 15 May 2015 11:44:14 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:38170)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <mchang.novell@gmail.com>) id 1YtGXE-0005ke-41
-	for grub-devel@gnu.org; Fri, 15 May 2015 10:24:21 -0400
+	(envelope-from <paulepanter@users.sourceforge.net>)
+	id 1YtHmV-0001gi-BR
+	for grub-devel@gnu.org; Fri, 15 May 2015 11:44:12 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <mchang.novell@gmail.com>) id 1YtGXA-00039u-Up
-	for grub-devel@gnu.org; Fri, 15 May 2015 10:24:20 -0400
-Received: from mail-wg0-x232.google.com ([2a00:1450:400c:c00::232]:33964)
+	(envelope-from <paulepanter@users.sourceforge.net>)
+	id 1YtHmP-0005US-PN
+	for grub-devel@gnu.org; Fri, 15 May 2015 11:44:11 -0400
+Received: from mail.gw90.de ([2a01:4f8:100:7463::3]:50073)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <mchang.novell@gmail.com>) id 1YtGXA-00039h-Nt
-	for grub-devel@gnu.org; Fri, 15 May 2015 10:24:16 -0400
-Received: by wguv19 with SMTP id v19so52766907wgu.1
-	for <grub-devel@gnu.org>; Fri, 15 May 2015 07:24:16 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=sender:date:from:to:cc:subject:message-id:references:mime-version
-	:content-type:content-disposition:content-transfer-encoding
-	:in-reply-to:user-agent;
-	bh=QXD4xNUaPZ8i/W7oZN6r65WOez97Way3eGAzuHJLTJE=;
-	b=TGrFFdH9Hw4Ixer86n410xnmK36M4VlWO5yWD/w2T5nza7soFCTrFjyrveuIebFXG/
-	QCjA1GmtQtv3OTdRjEx+IxpiVGQBJLo4VVzV61omIFK45TYlKricLRLOJ2D3iPd6SOdQ
-	g79HF/XoqbyPeV1l36pVdYoFgkGyCyYV9wdRYEXXzurvG8cP5HFj2vhlJxM6dXX6e5O5
-	KrzjydktusF0Pcci8CF245UvGkUsuxHd4fr/6w4XnO9Ga9KpH2h6Fq3324vfu3SKFqcr
-	rL8/5Mn4mK0jVVqC/TibfUvYNmCuDVVJa4qwkamziAhQuxsMyrAp0xglMSuYxB5Mn9Pp
-	3eBw==
-X-Received: by 10.194.7.97 with SMTP id i1mr19127505wja.107.1431699856126;
-	Fri, 15 May 2015 07:24:16 -0700 (PDT)
-Received: from linux-dsax.tai.apac.novell.com (charybdis-ext.suse.de.
-	[195.135.221.2])
-	by mx.google.com with ESMTPSA id ex5sm3189653wib.2.2015.05.15.07.24.13
-	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Fri, 15 May 2015 07:24:15 -0700 (PDT)
-Sender: =?UTF-8?B?5by15paH6I+v?= <mchang.novell@gmail.com>
-Date: Fri, 15 May 2015 22:15:36 +0800
-From: Michael Chang <mchang@suse.com>
-To: Andrei Borzenkov <arvidjaar@gmail.com>
-Subject: Re: [PATCH v1] Support DHCPv6 and UEFI IPv6 PXE
-Message-ID: <20150515141536.GB12860@linux-dsax.tai.apac.novell.com>
-References: <1431420590-7245-1-git-send-email-mchang@suse.com>
-	<20150515094026.22c4e669@opensuse.site>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20150515094026.22c4e669@opensuse.site>
-User-Agent: Mutt/1.5.21 (2010-09-15)
+	(envelope-from <paulepanter@users.sourceforge.net>)
+	id 1YtHmP-0005TQ-If
+	for grub-devel@gnu.org; Fri, 15 May 2015 11:44:05 -0400
+Received: from p5b33639a.dip0.t-ipconnect.de ([91.51.99.154] helo=mattotaupa)
+	by mail.gw90.de with esmtpsa (TLS1.2:RSA_AES_128_CBC_SHA1:128)
+	(Exim 4.80) (envelope-from <paulepanter@users.sourceforge.net>)
+	id 1YtHmP-0003Y5-1E
+	for grub-devel@gnu.org; Fri, 15 May 2015 15:44:05 +0000
+Message-ID: <1431704627.3849.168.camel@users.sourceforge.net>
+Subject: cb_timestamps.c: Add new time stamp descriptions
+From: Paul Menzel <paulepanter@users.sourceforge.net>
+To: grub-devel@gnu.org
+Date: Fri, 15 May 2015 17:43:47 +0200
+Content-Type: multipart/signed; micalg="pgp-sha1";
+	protocol="application/pgp-signature"; 
+	boundary="=-xgtvXzMaDePZUup5Nfaz"
+X-Mailer: Evolution 3.12.12-1 
+Mime-Version: 1.0
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:400c:c00::232
-Cc: grub-devel@gnu.org
+X-Received-From: 2a01:4f8:100:7463::3
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -62,59 +45,67 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 15 May 2015 14:24:21 -0000
+X-List-Received-Date: Fri, 15 May 2015 15:44:12 -0000
 
-On Fri, May 15, 2015 at 09:40:26AM +0300, Andrei Borzenkov wrote:
-> В Tue, 12 May 2015 16:49:47 +0800
-> Michael Chang <mchang@suse.com> пишет:
-> 
-> > This patch set tries to make support of configuring IPv6 network interface
-> > through the DHCPv6 protocol. A new command, net_bootp6, is therefore introduced
-> > to serve the purpose. You can think it as DHCPv6/IPv6 version of the existing
-> > net_bootp command.
-> > 
-> 
-> Note that spec actually suggests (requires?) that DHCPv6 transaction is
-> triggered by receiving Router Advertisement with M/O bits set.
 
-I know that. But UEFI IPv6 PXE booting just works without it. We can
-still add it in the future if it is really mandatory. 
+--=-xgtvXzMaDePZUup5Nfaz
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-> 
-> > In addition to that, the UEFI IPv6 PXE support can be easily done by sharing
-> > the same routine with net_bootp6 to parse DHCPv6 Reply packet cached in the
-> > firmware.
-> > 
-> 
-> Looking in EFI spec I do not see it explaining what content this
-> dhcp_ack packet has for IPv6. I mean, DHCPv6 has neither Discover not
-> Acknowledge, and full DHCPv6 transaction requires *two* packets - one
-> for getting address and one for getting other options (DNS/boot
-> server). Let's see how it works in real world :)
+Date: Fri, 15 May 2015 17:35:00 +0200
 
-Yes, I also noticed the problem. But In real world, it has been tested
-for a while, as that's the same with how elilo handles it. That is
-treating dhcp_ack packet as a single DHCPv6 reply packet and parse the
-options in it.
+Add the descriptions of the =E2=80=9Ccore=E2=80=9D, that means no vendorcod=
+e or payload,
+coreboot time stamps added up to coreboot commit a7d92441 (timestamps:
+You can never have enough of them!) [1].
 
-Thanks,
-Michael
+Running `cbtime` in the GRUB command line interface now shows
+descriptions for all time stamps again on the ASRock E350M1.
 
-> 
-> > changes in v1:
-> > - Added upper boundary check in find_dhcpv6_option
-> > - Fix memory leak and freeing NULL pointer
-> > - Improved error message logging to not get lost
-> > - Use grub_cpu_to_be16_compile_time for endianess conversion when appropriate
-> > - Removed grub_dhcpv6_dns_servers structure and use 16 bytes blocks
-> > - Avoud magic numbers and use more descriptive sizeof when populating netbuff
-> > - Move include/grub/efi/api.h to UEFI IPv6 PXE support patch
-> > - Document the net_bootp6 command
-> > 
-> > 
-> > _______________________________________________
-> > Grub-devel mailing list
-> > Grub-devel@gnu.org
-> > https://lists.gnu.org/mailman/listinfo/grub-devel
-> 
+[1] http://review.coreboot.org/9608
+---
+ grub-core/commands/i386/coreboot/cb_timestamps.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/grub-core/commands/i386/coreboot/cb_timestamps.c b/grub-core/c=
+ommands/i386/coreboot/cb_timestamps.c
+index 07fbb02..e72f38d 100644
+--- a/grub-core/commands/i386/coreboot/cb_timestamps.c
++++ b/grub-core/commands/i386/coreboot/cb_timestamps.c
+@@ -39,9 +39,17 @@ static const char *descs[] =3D {
+   [2] =3D "before RAM init",
+   [3] =3D "after RAM init",
+   [4] =3D "end of romstage",
++  [5] =3D "start of verified boot",
++  [6] =3D "end of verified boot",
+   [8] =3D "start of RAM copy",
+   [9] =3D "end of RAM copy",
+   [10] =3D "start of ramstage",
++  [11] =3D "start of bootblock",
++  [12] =3D "end of bootblock",
++  [13] =3D "starting to load romstage",
++  [14] =3D "finished loading romstage",
++  [15] =3D "starting LZMA decompress (ignore for x86)",
++  [16] =3D "finished LZMA decompress (ignore for x86)",
+   [30] =3D "device enumerate",
+   [40] =3D "device configure",
+   [50] =3D "device enable",
+--=20
+2.1.4
+
+--=-xgtvXzMaDePZUup5Nfaz
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: This is a digitally signed message part
+Content-Transfer-Encoding: 7bit
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v2
+
+iEYEABECAAYFAlVWFEIACgkQPX1aK2wOHViNKQCfdDGx87M4e0cuUtV5sTFkgtEt
+ekwAni4d8rC+jJfaQkMXUz8r7l20qrUa
+=5qx9
+-----END PGP SIGNATURE-----
+
+--=-xgtvXzMaDePZUup5Nfaz--
+
 
