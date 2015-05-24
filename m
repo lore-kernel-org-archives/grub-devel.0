@@ -1,36 +1,34 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1YwV3D-0007hH-FX
-	for mharc-grub-devel@gnu.org; Sun, 24 May 2015 08:30:43 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:41156)
+	id 1YwXD5-00082D-Ap
+	for mharc-grub-devel@gnu.org; Sun, 24 May 2015 10:49:03 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:55992)
 	by lists.gnu.org with esmtp (Exim 4.71)
 	(envelope-from <paulepanter@users.sourceforge.net>)
-	id 1YwV3B-0007gh-OE
-	for grub-devel@gnu.org; Sun, 24 May 2015 08:30:42 -0400
+	id 1YwXD3-00081z-0h
+	for grub-devel@gnu.org; Sun, 24 May 2015 10:49:01 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
 	(envelope-from <paulepanter@users.sourceforge.net>)
-	id 1YwV38-0006XS-Ic
-	for grub-devel@gnu.org; Sun, 24 May 2015 08:30:41 -0400
-Received: from mail.gw90.de ([2a01:4f8:100:7463::3]:43836)
+	id 1YwXCz-0005WQ-Rk
+	for grub-devel@gnu.org; Sun, 24 May 2015 10:49:00 -0400
+Received: from mail.gw90.de ([2a01:4f8:100:7463::3]:44054)
 	by eggs.gnu.org with esmtp (Exim 4.71)
 	(envelope-from <paulepanter@users.sourceforge.net>)
-	id 1YwV37-0006XM-VX
-	for grub-devel@gnu.org; Sun, 24 May 2015 08:30:38 -0400
+	id 1YwXCz-0005WM-Le
+	for grub-devel@gnu.org; Sun, 24 May 2015 10:48:57 -0400
 Received: from p5de4181c.dip0.t-ipconnect.de ([93.228.24.28] helo=mattotaupa)
 	by mail.gw90.de with esmtpsa (TLS1.2:RSA_AES_128_CBC_SHA1:128)
 	(Exim 4.80) (envelope-from <paulepanter@users.sourceforge.net>)
-	id 1YwV37-0003Qt-Hk
-	for grub-devel@gnu.org; Sun, 24 May 2015 12:30:37 +0000
-Message-ID: <1432470628.2492.1.camel@users.sourceforge.net>
-Subject: Re: disk/ahci: Unaligned pointer with old commit as coreboot payload
+	id 1YwXCz-0003ks-72
+	for grub-devel@gnu.org; Sun, 24 May 2015 14:48:57 +0000
+Message-ID: <1432478922.2492.3.camel@users.sourceforge.net>
+Subject: [PATCH] disk/ahci: Use defines `GRUB_ATA_STATUS_BUSY` and
+	`GRUB_ATA_STATUS_DRQ`
 From: Paul Menzel <paulepanter@users.sourceforge.net>
 To: grub-devel@gnu.org
-Date: Sun, 24 May 2015 14:30:28 +0200
-In-Reply-To: <20150524131559.5cd2fe94@opensuse.site>
-References: <1432451020.3711.13.camel@users.sourceforge.net>
-	<20150524131559.5cd2fe94@opensuse.site>
+Date: Sun, 24 May 2015 16:48:42 +0200
 Content-Type: multipart/signed; micalg="pgp-sha1";
 	protocol="application/pgp-signature"; 
-	boundary="=-Mj2+/yUCYMAInAUbKGul"
+	boundary="=-GWaKjojdTeOIVAh9Arlm"
 X-Mailer: Evolution 3.12.12-1 
 Mime-Version: 1.0
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
@@ -48,59 +46,49 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 24 May 2015 12:30:42 -0000
+X-List-Received-Date: Sun, 24 May 2015 14:49:01 -0000
 
 
---=-Mj2+/yUCYMAInAUbKGul
+--=-GWaKjojdTeOIVAh9Arlm
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-Dear Andrei,
+Date: Sun, 24 May 2015 11:11:25 +0200
 
+Instead of hard coding `0x88` use the macros defined in `disk/ata.h`.
+---
+ grub-core/disk/ahci.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Am Sonntag, den 24.05.2015, 13:15 +0300 schrieb Andrei Borzenkov:
-> =D0=92 Sun, 24 May 2015 09:03:40 +0200 Paul Menzel =D0=BF=D0=B8=D1=88=D0=
-=B5=D1=82:
->
-> > further trying to bisect the AHCI regression on, that the GRUB payload
-> > does not detect the AHCI drive [1], I tried to build GRUB from commits
-> > changing `grub-core/disk/ahci.c`, I built commit dc2a6c8b (Improve AHCI
-> > detection and command issuing.), but it it fails to boot with
-> >=20
-> >         Unaligned pointer =E2=80=A6
-> >         Aborted.
-> >=20
-> > The same happens, when I just checkout that revision for `ahci.c` and
-> > leave the rest as is.
-> >=20
-> >         $ git checkout dc2a6c8b0e3dfe3bce78dbe0febcd9d4d9038411 -- grub=
--core/disk/ahci.c
-> >         $ ./autogen.sh
-> >         $ ./configure --with-plattform=3Dcoreboot
-> >         $ make -j
-> >         $ make default_payload.elf
-> >=20
-> > I=E2=80=99ll attach that version of `ahci.c` to this message. Do you se=
-e what
-> > could be causing that unaligned pointer?
-> >=20
->=20
-> It is not clear - do you mean that this specific revision has this
-> problem and others not? Or that this problem happens since this
-> revision?
+diff --git a/grub-core/disk/ahci.c b/grub-core/disk/ahci.c
+index d6bdbdd..7f75724 100644
+--- a/grub-core/disk/ahci.c
++++ b/grub-core/disk/ahci.c
+@@ -565,14 +565,14 @@ grub_ahci_pciinit (grub_pci_device_t dev,
+   while (grub_get_time_ms () < endtime)
+     {
+       for (i =3D 0; i < nports; i++)
+-	if (adevs[i] && (adevs[i]->hba->ports[adevs[i]->port].task_file_data & 0x=
+88))
++	if (adevs[i] && (adevs[i]->hba->ports[adevs[i]->port].task_file_data & (G=
+RUB_ATA_STATUS_BUSY | GRUB_ATA_STATUS_DRQ)))
+ 	  break;
+       if (i =3D=3D nports)
+ 	break;
+     }
+=20
+   for (i =3D 0; i < nports; i++)
+-    if (adevs[i] && (adevs[i]->hba->ports[adevs[i]->port].task_file_data &=
+ 0x88))
++    if (adevs[i] && (adevs[i]->hba->ports[adevs[i]->port].task_file_data &=
+ (GRUB_ATA_STATUS_BUSY | GRUB_ATA_STATUS_DRQ)))
+       {
+ 	grub_dprintf ("ahci", "port %d is busy\n", i);
+ 	failed_adevs[i] =3D adevs[i];
+--=20
+2.1.4
 
-It=E2=80=99s happening whenever `ahci.c` from commit dc2a6c8b is used (with
-commit dc2a6c8b and master).
-
-
-Thanks,
-
-Paul
-
-
-> > [1] https://lists.gnu.org/archive/html/grub-devel/2014-11/msg00026.html
-
---=-Mj2+/yUCYMAInAUbKGul
+--=-GWaKjojdTeOIVAh9Arlm
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: This is a digitally signed message part
 Content-Transfer-Encoding: 7bit
@@ -108,11 +96,11 @@ Content-Transfer-Encoding: 7bit
 -----BEGIN PGP SIGNATURE-----
 Version: GnuPG v2
 
-iEYEABECAAYFAlVhxGsACgkQPX1aK2wOHVi89gCfSKhSy9AnG1j6XdpTIBFoXYIp
-8SsAn2FlHlo1j6TBJxO17SIkpHXJm3bZ
-=JkQG
+iEYEABECAAYFAlVh5NYACgkQPX1aK2wOHVhS3ACbB9T2NLSVyWNC1zGVrHkkvztW
+M9oAn1PLLZmEeoZFwL7xgvlcq4J8nUFc
+=q+F2
 -----END PGP SIGNATURE-----
 
---=-Mj2+/yUCYMAInAUbKGul--
+--=-GWaKjojdTeOIVAh9Arlm--
 
 
