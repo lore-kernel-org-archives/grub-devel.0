@@ -1,56 +1,38 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Ywb0G-0006TE-D3
-	for mharc-grub-devel@gnu.org; Sun, 24 May 2015 14:52:04 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:56034)
+	id 1YwnW4-0007dI-P9
+	for mharc-grub-devel@gnu.org; Mon, 25 May 2015 04:13:44 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:33947)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1Ywb0D-0006QT-IW
-	for grub-devel@gnu.org; Sun, 24 May 2015 14:52:02 -0400
+	(envelope-from <paulepanter@users.sourceforge.net>)
+	id 1YwnW2-0007aP-Mp
+	for grub-devel@gnu.org; Mon, 25 May 2015 04:13:43 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1Ywb09-0007Lr-8l
-	for grub-devel@gnu.org; Sun, 24 May 2015 14:52:01 -0400
-Received: from mail-la0-x22e.google.com ([2a00:1450:4010:c03::22e]:33532)
+	(envelope-from <paulepanter@users.sourceforge.net>)
+	id 1YwnVz-0001eD-Gn
+	for grub-devel@gnu.org; Mon, 25 May 2015 04:13:42 -0400
+Received: from mail.gw90.de ([2a01:4f8:100:7463::3]:45886)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1Ywb09-0007Jc-08
-	for grub-devel@gnu.org; Sun, 24 May 2015 14:51:57 -0400
-Received: by lami4 with SMTP id i4so38430850lam.0
-	for <grub-devel@gnu.org>; Sun, 24 May 2015 11:51:55 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=date:from:to:cc:subject:message-id:in-reply-to:references
-	:mime-version:content-type;
-	bh=PTve+yR9kndUMCRigLBdft7nBLCKD2B7WST4QGXxAgs=;
-	b=bmnS2UqJi6amHHkyezov0Y17WPzUa4JCNY6VvDqdiqfftJplk8S3utYOs55tCcFQO6
-	VBjS0Qyr/Ty/pD6P/YoK+hotgSYficYfvY3/WLFO6+g1QLLOZU4rtrvjFlmjxyo3PtHc
-	Lm/ZTK6sN9Qj8Oyoxxqt1wUSsXbwkMH4q74bYXrmIfxoBjLC/oyw3n8QwexjdhmrWBsp
-	f8CFQm4Fu04Q/xhjbbjkUUr+rduyAB9zqWf2PvwSC5sk+80M8vz424ah6pNuj+45vjar
-	MxlctfN8NSKpN3BQcEakxsBS66cVPOFXtopkdqzReqZU4EGsiRK/g3JnDikaWCkAINE7
-	Wecg==
-X-Received: by 10.152.8.6 with SMTP id n6mr15196864laa.116.1432493515783;
-	Sun, 24 May 2015 11:51:55 -0700 (PDT)
-Received: from opensuse.site (ppp91-76-14-38.pppoe.mtu-net.ru. [91.76.14.38])
-	by mx.google.com with ESMTPSA id
-	am7sm1908162lbc.3.2015.05.24.11.51.54
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Sun, 24 May 2015 11:51:54 -0700 (PDT)
-Date: Sun, 24 May 2015 21:51:53 +0300
-From: Andrei Borzenkov <arvidjaar@gmail.com>
-To: Paul Menzel <paulepanter@users.sourceforge.net>
-Subject: Re: disk/ahci: Unaligned pointer with old commit as coreboot payload
-Message-ID: <20150524215153.2d3ec877@opensuse.site>
-In-Reply-To: <1432492437.3663.2.camel@users.sourceforge.net>
-References: <1432451020.3711.13.camel@users.sourceforge.net>
-	<20150524131559.5cd2fe94@opensuse.site>
-	<1432470628.2492.1.camel@users.sourceforge.net>
-	<20150524212339.6bb1cac0@opensuse.site>
-	<1432492437.3663.2.camel@users.sourceforge.net>
-X-Mailer: Claws Mail 3.11.0 (GTK+ 2.24.27; x86_64-suse-linux-gnu)
-MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha1;
-	boundary="Sig_/15KnbapdyQZUcQlOfXVR7cv";
-	protocol="application/pgp-signature"
+	(envelope-from <paulepanter@users.sourceforge.net>)
+	id 1YwnVz-0001dp-AJ
+	for grub-devel@gnu.org; Mon, 25 May 2015 04:13:39 -0400
+Received: from p57aae46d.dip0.t-ipconnect.de ([87.170.228.109] helo=mattotaupa)
+	by mail.gw90.de with esmtpsa (TLS1.2:RSA_AES_128_CBC_SHA1:128)
+	(Exim 4.80) (envelope-from <paulepanter@users.sourceforge.net>)
+	id 1YwnVt-00052d-J3
+	for grub-devel@gnu.org; Mon, 25 May 2015 08:13:33 +0000
+Message-ID: <1432541604.4719.23.camel@users.sourceforge.net>
+Subject: [PATCH] Correct spelling of *scheduled*
+From: Paul Menzel <paulepanter@users.sourceforge.net>
+To: grub-devel@gnu.org
+Date: Mon, 25 May 2015 10:13:24 +0200
+Content-Type: multipart/signed; micalg="pgp-sha1";
+	protocol="application/pgp-signature"; 
+	boundary="=-BeuCkOpZ9+t7MTACbGXA"
+X-Mailer: Evolution 3.12.12-1 
+Mime-Version: 1.0
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4010:c03::22e
-Cc: grub-devel@gnu.org
+X-Received-From: 2a01:4f8:100:7463::3
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -63,96 +45,70 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 24 May 2015 18:52:02 -0000
+X-List-Received-Date: Mon, 25 May 2015 08:13:43 -0000
 
---Sig_/15KnbapdyQZUcQlOfXVR7cv
-Content-Type: text/plain; charset=UTF-8
+
+--=-BeuCkOpZ9+t7MTACbGXA
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-=D0=92 Sun, 24 May 2015 20:33:57 +0200
-Paul Menzel <paulepanter@users.sourceforge.net> =D0=BF=D0=B8=D1=88=D0=B5=D1=
-=82:
+Date: Sun, 24 May 2015 23:27:46 +0200
 
-> Dear Andrei,
->=20
->=20
-> Am Sonntag, den 24.05.2015, 21:23 +0300 schrieb Andrei Borzenkov:
-> > =D0=92 Sun, 24 May 2015 14:30:28 +0200 Paul Menzel =D0=BF=D0=B8=D1=88=
-=D0=B5=D1=82:
->=20
-> > > Am Sonntag, den 24.05.2015, 13:15 +0300 schrieb Andrei Borzenkov:
-> > > > =D0=92 Sun, 24 May 2015 09:03:40 +0200 Paul Menzel =D0=BF=D0=B8=D1=
-=88=D0=B5=D1=82:
-> > > >
-> > > > > further trying to bisect the AHCI regression on, that the GRUB pa=
-yload
-> > > > > does not detect the AHCI drive [1], I tried to build GRUB from co=
-mmits
-> > > > > changing `grub-core/disk/ahci.c`, I built commit dc2a6c8b (Improv=
-e AHCI
-> > > > > detection and command issuing.), but it it fails to boot with
-> > > > >=20
-> > > > >         Unaligned pointer =E2=80=A6
-> > > > >         Aborted.
-> > > > >=20
-> > > > > The same happens, when I just checkout that revision for `ahci.c`=
- and
-> > > > > leave the rest as is.
-> > > > >=20
-> > > > >         $ git checkout dc2a6c8b0e3dfe3bce78dbe0febcd9d4d9038411 -=
-- grub-core/disk/ahci.c
-> > > > >         $ ./autogen.sh
-> > > > >         $ ./configure --with-plattform=3Dcoreboot
-> > > > >         $ make -j
-> > > > >         $ make default_payload.elf
-> > > > >=20
-> > > > > I=E2=80=99ll attach that version of `ahci.c` to this message. Do =
-you see what
-> > > > > could be causing that unaligned pointer?
-> > > > >=20
-> > > >=20
-> > > > It is not clear - do you mean that this specific revision has this
-> > > > problem and others not? Or that this problem happens since this
-> > > > revision?
-> > >=20
-> > > It=E2=80=99s happening whenever `ahci.c` from commit dc2a6c8b is used=
- (with
-> > > commit dc2a6c8b and master).
-> >=20
-> > It does not really answer my question - do you get this unaligned access
-> > with current master?
->=20
-> Sorry for the misunderstand. I do *not* get this unaligned access with
-> current master. `ahci.c` was rewritten after commit dc2a6c8b.
->=20
+Run the command below
 
-In this case my primary suspects would be several PCI accesses that had
-been removed in subsequent commits:
+	$ git grep -l schedulded | xargs sed -i 's/schedulded/scheduled/g'
 
-+#ifdef GRUB_MACHINE_QEMU
-+  addr =3D grub_pci_make_address (dev, GRUB_PCI_REG_COMMAND);
-+  grub_pci_write_word (addr, 0x107);
-+#endif
-+
-   addr =3D grub_pci_make_address (dev, GRUB_PCI_REG_ADDRESS_REG5);
-+
-+#ifdef GRUB_MACHINE_QEMU
-+  grub_pci_write (addr, 0xf4000000);
-+#endif
+and revert the change in `ChangeLog-2015`.
+---
+ gentpl.py             | 2 +-
+ grub-core/disk/ahci.c | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-Those added lines are not present anymore.
+diff --git a/gentpl.py b/gentpl.py
+index f177883..b0ef79f 100644
+--- a/gentpl.py
++++ b/gentpl.py
+@@ -82,7 +82,7 @@ GROUPS["softdiv"] =3D GROUPS["arm"] + ["ia64_efi"]
+ GROUPS["no_softdiv"]   =3D GRUB_PLATFORMS[:]
+ for i in GROUPS["softdiv"]: GROUPS["no_softdiv"].remove(i)
+=20
+-# Miscelaneous groups schedulded to disappear in future
++# Miscelaneous groups scheduled to disappear in future
+ GROUPS["i386_coreboot_multiboot_qemu"] =3D ["i386_coreboot", "i386_multibo=
+ot", "i386_qemu"]
+ GROUPS["nopc"] =3D GRUB_PLATFORMS[:]; GROUPS["nopc"].remove("i386_pc")
+=20
+diff --git a/grub-core/disk/ahci.c b/grub-core/disk/ahci.c
+index 7f75724..4e8619c 100644
+--- a/grub-core/disk/ahci.c
++++ b/grub-core/disk/ahci.c
+@@ -1002,7 +1002,7 @@ grub_ahci_readwrite_real (struct grub_ahci_device *de=
+v,
+   if (parms->write)
+     grub_memcpy ((char *) grub_dma_get_virt (bufc), parms->buffer, parms->=
+size);
+=20
+-  grub_dprintf ("ahci", "AHCI command schedulded\n");
++  grub_dprintf ("ahci", "AHCI command scheduled\n");
+   grub_dprintf ("ahci", "AHCI tfd =3D %x\n",
+ 		dev->hba->ports[dev->port].task_file_data);
+   grub_dprintf ("ahci", "AHCI inten =3D %x\n",
+--=20
+2.1.4
 
---Sig_/15KnbapdyQZUcQlOfXVR7cv
-Content-Type: application/pgp-signature
-Content-Description: OpenPGP digital signature
+--=-BeuCkOpZ9+t7MTACbGXA
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: This is a digitally signed message part
+Content-Transfer-Encoding: 7bit
 
 -----BEGIN PGP SIGNATURE-----
 Version: GnuPG v2
 
-iEUEARECAAYFAlViHckACgkQR6LMutpd94yXtgCWNbbels6Hde2HbLkvbqSI9W7J
-ZwCfYlGnrr6bTm3GUz2P032qUt0SDgk=
-=xqW6
+iEYEABECAAYFAlVi2asACgkQPX1aK2wOHVhF9gCeNOW3XAWJiUfLQMcFJv+/AO7l
+GsEAnRTm3gJuJWuvjWKUlCFm7TCebe9U
+=5MCL
 -----END PGP SIGNATURE-----
 
---Sig_/15KnbapdyQZUcQlOfXVR7cv--
+--=-BeuCkOpZ9+t7MTACbGXA--
+
 
