@@ -1,52 +1,52 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1YywkP-0004mw-4y
-	for mharc-grub-devel@gnu.org; Sun, 31 May 2015 02:29:25 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:45861)
+	id 1Yywwj-0000rp-U5
+	for mharc-grub-devel@gnu.org; Sun, 31 May 2015 02:42:09 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:46869)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1YywkM-0004d6-63
-	for grub-devel@gnu.org; Sun, 31 May 2015 02:29:23 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1Yywwh-0000rj-G4
+	for grub-devel@gnu.org; Sun, 31 May 2015 02:42:08 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1YywkH-0000eL-67
-	for grub-devel@gnu.org; Sun, 31 May 2015 02:29:22 -0400
-Received: from mail-lb0-x22a.google.com ([2a00:1450:4010:c04::22a]:34972)
+	(envelope-from <arvidjaar@gmail.com>) id 1Yywwd-0008SZ-Dn
+	for grub-devel@gnu.org; Sun, 31 May 2015 02:42:07 -0400
+Received: from mail-lb0-x230.google.com ([2a00:1450:4010:c04::230]:35919)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1YywkG-0000e8-RK
-	for grub-devel@gnu.org; Sun, 31 May 2015 02:29:17 -0400
-Received: by lbbuc2 with SMTP id uc2so68248100lbb.2
-	for <grub-devel@gnu.org>; Sat, 30 May 2015 23:29:16 -0700 (PDT)
+	(envelope-from <arvidjaar@gmail.com>) id 1Yywwd-0008Qk-5W
+	for grub-devel@gnu.org; Sun, 31 May 2015 02:42:03 -0400
+Received: by lbbqq2 with SMTP id qq2so68195021lbb.3
+	for <grub-devel@gnu.org>; Sat, 30 May 2015 23:42:02 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=date:from:to:cc:subject:message-id:in-reply-to:references
-	:mime-version:content-type;
-	bh=/OhbY1gSMNo3OkZcqISVn94RO+ilgUvdW0SQ11nA98Q=;
-	b=uALZeIdLdX9BHkxfl4g6CBq9B38PPiNyOkknlpy91SLnrrSdYwmQiEl7jidOj2TOhn
-	E4ABXilBkbbYkPQG3mO6X+OB9AYvcXSIsAHQboxuDUnZh748q/tg+MbXKWYR+UOkXlnA
-	XPpIqNZ0DqaHO0Fn51gt5PGMCb8KNwkqb/HU3HV38r92Jwy3luZ7qrO3IHZmSnOvTHAy
-	bjGpja4YN88dlwAMroepvrNGGIb4M61pEYQ+/mYo+3RdOyivhI4AOVH4F6SfiCBon5Xc
-	wamk9lYs8HafTYxaVLN21FBRscPZAQxqFy89Z9pH9l8qwnyDO0y5x8Gv24nYXCvwh/I5
-	zT8w==
-X-Received: by 10.152.6.105 with SMTP id z9mr15120183laz.98.1433053756041;
-	Sat, 30 May 2015 23:29:16 -0700 (PDT)
+	:mime-version:content-type:content-transfer-encoding;
+	bh=nMd1JTK92gxavZG+cVtF/vbEB+G5a6wBehZUgBVRRpI=;
+	b=dAfZUrszqt+IeytClsHkTQJEs0uqFoZAg2/3lXchE7LAzOndjsFTxGvjDbldW19+xO
+	qoqCBxVDpovtGBY+spqGbIl1WfgLYsuECgfIcEURTk2lh6KNeb1XcxnQ5M15BrYsFQbY
+	Y6rUaPwPIIIWAOzDr1jHZ4pvIB8FmVASzH5QJHjrIHzxVBVr5gcEBCDxPpVPE1XWCwMF
+	9ECVbH+zP6hIHgu6Q25U/b6igoIYIs+V9glRbZSg6OA3U3rYzfVGVSgaFCMWObAlGUzP
+	NKHafsBZuPeTFN1qFdG6aRd7uPMm+tb+BImSKimRa6VpyaUoPBhgpqAIcWTiILzFcUyD
+	yYwA==
+X-Received: by 10.112.93.37 with SMTP id cr5mr15754692lbb.106.1433054522283;
+	Sat, 30 May 2015 23:42:02 -0700 (PDT)
 Received: from opensuse.site (ppp91-76-14-38.pppoe.mtu-net.ru. [91.76.14.38])
 	by mx.google.com with ESMTPSA id
-	gn6sm2999032lbc.28.2015.05.30.23.29.15
+	p9sm3007761laf.11.2015.05.30.23.42.01
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Sat, 30 May 2015 23:29:15 -0700 (PDT)
-Date: Sun, 31 May 2015 09:29:14 +0300
+	Sat, 30 May 2015 23:42:01 -0700 (PDT)
+Date: Sun, 31 May 2015 09:42:00 +0300
 From: Andrei Borzenkov <arvidjaar@gmail.com>
-To: Paul Menzel <paulepanter@users.sourceforge.net>
-Subject: Re: [PATCH v2] disk/ahci.c: Add port number to port debug messages
-Message-ID: <20150531092914.2816abef@opensuse.site>
-In-Reply-To: <1432833132.3378.8.camel@users.sourceforge.net>
-References: <1432760717.17208.12.camel@users.sourceforge.net>
-	<1432833132.3378.8.camel@users.sourceforge.net>
+To: Mathieu Trudel-Lapierre <mathieu.tl@gmail.com>
+Subject: Re: Set a bootdrive environment variable.
+Message-ID: <20150531094200.52cf9bd0@opensuse.site>
+In-Reply-To: <CACfMzvrSmbNyZHSqTud_U_ejiiBb-GQFXCbhk7ymc4mEbL97dg@mail.gmail.com>
+References: <1432658768-4225-1-git-send-email-mathieu.trudel-lapierre@canonical.com>
+	<20150527070407.05884736@opensuse.site>
+	<CACfMzvrSmbNyZHSqTud_U_ejiiBb-GQFXCbhk7ymc4mEbL97dg@mail.gmail.com>
 X-Mailer: Claws Mail 3.11.0 (GTK+ 2.24.27; x86_64-suse-linux-gnu)
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha1;
-	boundary="Sig_/_qpS6m/cxJ2sInF6gaIer7z";
-	protocol="application/pgp-signature"
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4010:c04::22a
+X-Received-From: 2a00:1450:4010:c04::230
 Cc: grub-devel@gnu.org
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
@@ -60,137 +60,92 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 31 May 2015 06:29:23 -0000
+X-List-Received-Date: Sun, 31 May 2015 06:42:08 -0000
 
---Sig_/_qpS6m/cxJ2sInF6gaIer7z
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-
-Applied
-
-=D0=92 Thu, 28 May 2015 19:12:12 +0200
-Paul Menzel <paulepanter@users.sourceforge.net> =D0=BF=D0=B8=D1=88=D0=B5=D1=
+=D0=92 Wed, 27 May 2015 08:55:09 -0400
+Mathieu Trudel-Lapierre <mathieu.tl@gmail.com> =D0=BF=D0=B8=D1=88=D0=B5=D1=
 =82:
 
-> Date: Wed, 27 May 2015 22:48:57 +0200
+> On Wed, May 27, 2015 at 12:04 AM, Andrei Borzenkov <arvidjaar@gmail.com>
+> wrote:
 >=20
-> Currently, some messages cannot be mapped to the port they belong to as
-> the port number is missing from the output. So add `port: n` to the
-> debug messages.
-> ---
->  grub-core/disk/ahci.c | 22 +++++++++++-----------
->  1 file changed, 11 insertions(+), 11 deletions(-)
+> > =D0=92 Tue, 26 May 2015 12:46:07 -0400
+> > Mathieu Trudel-Lapierre <mathieu.tl@gmail.com> =D0=BF=D0=B8=D1=88=D0=B5=
+=D1=82:
+> >
+> > > I've been playing with fixing Ubuntu bug 1097570; trying to debug a
+> > script we
+> > > use for the EFI images which detects where to boot from based on the
+> > location
+> > > of a .disk/info file.
+> > >
+> > > Turns out this mostly works, except for the fact that grub appears to
+> > always
+> > > list devices in a specific order, which interferes with the detection=
+ if
+> > more
+> > > than one device contains that file.
+> > >
+> > > I think I can make this work appropriately provided we:
+> > >   - Use hints for search --file;
+> > >   - Have some value to pass to --hint=3D designating the boot drive.
+> > >
+> >
+> > If you always want to use the same device GRUB was booted from why do
+> > you need to search for anything at all?
+> >
 >=20
-> diff --git a/grub-core/disk/ahci.c b/grub-core/disk/ahci.c
-> index 7f75724..a764008 100644
-> --- a/grub-core/disk/ahci.c
-> +++ b/grub-core/disk/ahci.c
-> @@ -355,7 +355,7 @@ grub_ahci_pciinit (grub_pci_device_t dev,
->      if (adevs[i])
->        {
->  	adevs[i]->hba->ports[adevs[i]->port].sata_error =3D adevs[i]->hba->port=
-s[adevs[i]->port].sata_error;
-> -	grub_dprintf ("ahci", "err: %x\n",
-> +	grub_dprintf ("ahci", "port: %d, err: %x\n", adevs[i]->port,
->  		      adevs[i]->hba->ports[adevs[i]->port].sata_error);
-> =20
->  	adevs[i]->command_list_chunk =3D grub_memalign_dma32 (1024, sizeof (str=
-uct grub_ahci_cmd_head) * 32);
-> @@ -440,7 +440,7 @@ grub_ahci_pciinit (grub_pci_device_t dev,
->  	adevs[i]->hba->ports[adevs[i]->port].intstatus =3D ~0;
->  	//  adevs[i]->hba->ports[adevs[i]->port].fbs =3D 0;
-> =20
-> -	grub_dprintf ("ahci", "err: %x\n",
-> +	grub_dprintf ("ahci", "port: %d, err: %x\n", adevs[i]->port,
->  		      adevs[i]->hba->ports[adevs[i]->port].sata_error);
-> =20
->  	adevs[i]->rfis =3D grub_memalign_dma32 (4096,=20
-> @@ -480,7 +480,7 @@ grub_ahci_pciinit (grub_pci_device_t dev,
->    for (i =3D 0; i < nports; i++)
->      if (adevs[i])
->        {
-> -	grub_dprintf ("ahci", "err: %x\n",
-> +	grub_dprintf ("ahci", "port: %d, err: %x\n", adevs[i]->port,
->  		      adevs[i]->hba->ports[adevs[i]->port].sata_error);
->  	fr_running |=3D (1 << i);
-> =20
-> @@ -488,7 +488,7 @@ grub_ahci_pciinit (grub_pci_device_t dev,
->  	adevs[i]->hba->ports[adevs[i]->port].command |=3D GRUB_AHCI_HBA_PORT_CM=
-D_POWER_ON;
->  	adevs[i]->hba->ports[adevs[i]->port].command |=3D 1 << 28;
-> =20
-> -	grub_dprintf ("ahci", "err: %x\n",
-> +	grub_dprintf ("ahci", "port: %d, err: %x\n", adevs[i]->port,
->  		      adevs[i]->hba->ports[adevs[i]->port].sata_error);
->        }
-> =20
-> @@ -515,26 +515,26 @@ grub_ahci_pciinit (grub_pci_device_t dev,
->    for (i =3D 0; i < nports; i++)
->      if (adevs[i])
->        {
-> -	grub_dprintf ("ahci", "err: %x\n",
-> +	grub_dprintf ("ahci", "port %d, err: %x\n", adevs[i]->port,
->  		      adevs[i]->hba->ports[adevs[i]->port].sata_error);
-> =20
->  	adevs[i]->hba->ports[adevs[i]->port].command |=3D GRUB_AHCI_HBA_PORT_CM=
-D_POWER_ON;
->  	adevs[i]->hba->ports[adevs[i]->port].command |=3D GRUB_AHCI_HBA_PORT_CM=
-D_SPIN_UP;
-> =20
-> -	grub_dprintf ("ahci", "err: %x\n",
-> +	grub_dprintf ("ahci", "port %d, err: %x\n", adevs[i]->port,
->  		      adevs[i]->hba->ports[adevs[i]->port].sata_error);
-> =20
->  	adevs[i]->hba->ports[adevs[i]->port].sata_error =3D ~0;
-> -	grub_dprintf ("ahci", "err: %x\n",
-> +	grub_dprintf ("ahci", "port %d, err: %x\n", adevs[i]->port,
->  		      adevs[i]->hba->ports[adevs[i]->port].sata_error);
-> =20
-> -	grub_dprintf ("ahci", "offset: %x, tfd:%x, CMD: %x\n",
-> +	grub_dprintf ("ahci", "port %d, offset: %x, tfd:%x, CMD: %x\n", adevs[i=
-]->port,
->  		      (int) ((char *) &adevs[i]->hba->ports[adevs[i]->port].task_file_=
-data -=20
->  			     (char *) adevs[i]->hba),
->  		      adevs[i]->hba->ports[adevs[i]->port].task_file_data,
->  		      adevs[i]->hba->ports[adevs[i]->port].command);
-> =20
-> -	grub_dprintf ("ahci", "err: %x\n",
-> +	grub_dprintf ("ahci", "port %d, err: %x\n", adevs[i]->port,
->  		      adevs[i]->hba->ports[adevs[i]->port].sata_error);
->        }
-> =20
-> @@ -542,13 +542,13 @@ grub_ahci_pciinit (grub_pci_device_t dev,
->    for (i =3D 0; i < nports; i++)
->      if (adevs[i])
->        {
-> -	grub_dprintf ("ahci", "offset: %x, tfd:%x, CMD: %x\n",
-> +	grub_dprintf ("ahci", "port %d, offset: %x, tfd:%x, CMD: %x\n", adevs[i=
-]->port,
->  		      (int) ((char *) &adevs[i]->hba->ports[adevs[i]->port].task_file_=
-data -=20
->  			     (char *) adevs[i]->hba),
->  		      adevs[i]->hba->ports[adevs[i]->port].task_file_data,
->  		      adevs[i]->hba->ports[adevs[i]->port].command);
-> =20
-> -	grub_dprintf ("ahci", "err: %x\n",
-> +	grub_dprintf ("ahci", "port: %d, err: %x\n", adevs[i]->port,
->  		      adevs[i]->hba->ports[adevs[i]->port].sata_error);
-> =20
->  	adevs[i]->hba->ports[adevs[i]->port].command
+> My understanding from why the search was used is that $root may not have
+> been set for all types of devices (i.e. CDs), and the same built grub
+> images (for EFI) were used on bootable USB and CDs since they are both
+> built from a single ISO.
+>=20
 
+That depends on your image. If image defines prefix and drive and/or
+partition is missing (e.g. (,msdos1)) missing parts are derived from
+whatever firmware provides (effectively what ends up in $cmdpath) and
+should be set for any boot media.
 
---Sig_/_qpS6m/cxJ2sInF6gaIer7z
-Content-Type: application/pgp-signature
-Content-Description: OpenPGP digital signature
+Although I just hit a system (Fujitsu Lifebook S761) which passes bogus
+device path to image that does not match any existing handle, so both
+$cmdpath and $root are not set.
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v2
+> In retrospect, having a properly set $cmdpath (or $grub_bootdev or
+> whatever), probably makes this unnecessary.
+>=20
+>=20
+> > > Included is a patch that adds a "bootdrive" variable alongside cmdpat=
+h;
+> > which
+> > > contains just the drive designation for the boot device, to be used as
+> > such:
+> > >
+> > > search --set=3Droot --hint=3D$bootdrive --file .disk/info
+> > >
+> > > I'd much appreciate review on that patch :)
+> > >
+> >
+> > You can extract it from $cmdpath using regexp already. In retrospect
+> > having separate variables for device and path would be more flexible;
+> > but $drive is not appropriate name as it can refer to network as well.
+> > Something like $grub_bootdev and $grub_bootpath.
+> >
+>=20
+> That was one of the reasons I wanted review on it, so thanks!
+>=20
+> I'm happy to change it to $grub_bootdev or whatever else if we feel having
+> separate variable for this in indeed a good idea (and I'll add what's
+> needed to get $grub_bootpath).
+>
 
-iEYEARECAAYFAlVqqjoACgkQR6LMutpd94wPtACfcml3M3swZTw35QEMxYzlrKJw
-f20An2m1TzjrLVJ+QX5819Gws69LZlgK
-=8VSD
------END PGP SIGNATURE-----
+The problem is that $cmdpath had been around for long enough. If
+$cmdpath is used only after loading normal (that are cases I'm aware
+of) we can make it compatibility variable set by normal without causing
+more core bloat.
 
---Sig_/_qpS6m/cxJ2sInF6gaIer7z--
+>=20
+> Mathieu Trudel-Lapierre <mathieu.tl@gmail.com>
+> Freenode: cyphermox, Jabber: mathieu.tl@gmail.com
+> 4096R/EE018C93 1967 8F7D 03A1 8F38 732E  FF82 C126 33E1 EE01 8C93
+
 
