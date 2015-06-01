@@ -1,33 +1,35 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1YzOpw-0007eN-Sx
-	for mharc-grub-devel@gnu.org; Mon, 01 Jun 2015 08:29:00 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:36098)
+	id 1YzOpz-0007j9-Cv
+	for mharc-grub-devel@gnu.org; Mon, 01 Jun 2015 08:29:03 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:36099)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jack@suse.cz>) id 1YzOpr-0007U9-LI
-	for grub-devel@gnu.org; Mon, 01 Jun 2015 08:28:56 -0400
+	(envelope-from <jack@suse.cz>) id 1YzOpr-0007UA-LJ
+	for grub-devel@gnu.org; Mon, 01 Jun 2015 08:28:59 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jack@suse.cz>) id 1YzOpn-0001CB-Io
+	(envelope-from <jack@suse.cz>) id 1YzOpn-0001C6-Ij
 	for grub-devel@gnu.org; Mon, 01 Jun 2015 08:28:55 -0400
-Received: from cantor2.suse.de ([195.135.220.15]:49408 helo=mx2.suse.de)
+Received: from cantor2.suse.de ([195.135.220.15]:49407 helo=mx2.suse.de)
 	by eggs.gnu.org with esmtp (Exim 4.71) (envelope-from <jack@suse.cz>)
-	id 1YzOpn-0001Bt-DV
+	id 1YzOpn-0001Bs-DI
 	for grub-devel@gnu.org; Mon, 01 Jun 2015 08:28:51 -0400
 X-Virus-Scanned: by amavisd-new at test-mx.suse.de
-Received: from relay1.suse.de (charybdis-ext.suse.de [195.135.220.254])
-	by mx2.suse.de (Postfix) with ESMTP id CBF07AAF2;
+Received: from relay2.suse.de (charybdis-ext.suse.de [195.135.220.254])
+	by mx2.suse.de (Postfix) with ESMTP id D1B62AC8D;
 	Mon,  1 Jun 2015 12:28:50 +0000 (UTC)
 Received: by quack.suse.cz (Postfix, from userid 1000)
-	id 3DD898281E; Mon,  1 Jun 2015 14:28:50 +0200 (CEST)
+	id 40B8E8281B; Mon,  1 Jun 2015 14:28:50 +0200 (CEST)
 From: Jan Kara <jack@suse.cz>
 To: grub-devel@gnu.org
-Subject: [PATCH 0/2 v3] Support for XFS v5 filesystem
-Date: Mon,  1 Jun 2015 14:28:44 +0200
-Message-Id: <1433161726-9587-1-git-send-email-jack@suse.cz>
+Subject: [PATCH 1/2] xfs: Add helpers for inode size
+Date: Mon,  1 Jun 2015 14:28:45 +0200
+Message-Id: <1433161726-9587-2-git-send-email-jack@suse.cz>
 X-Mailer: git-send-email 2.1.4
+In-Reply-To: <1433161726-9587-1-git-send-email-jack@suse.cz>
+References: <1433161726-9587-1-git-send-email-jack@suse.cz>
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x (no
 	timestamps) [generic]
 X-Received-From: 195.135.220.15
-Cc: Andrei Borzenkov <arvidjaar@gmail.com>
+Cc: Andrei Borzenkov <arvidjaar@gmail.com>, Jan Kara <jack@suse.cz>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -40,15 +42,98 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 01 Jun 2015 12:28:56 -0000
+X-List-Received-Date: Mon, 01 Jun 2015 12:28:59 -0000
 
+Add helpers to return size of XFS inode on disk and when loaded in
+memory.
 
-  Hi,
+Signed-off-by: Jan Kara <jack@suse.cz>
+---
+ grub-core/fs/xfs.c | 35 ++++++++++++++++++++++++-----------
+ 1 file changed, 24 insertions(+), 11 deletions(-)
 
-  this is the third version of patches to add support for v5 XFS
-filesystems into grub. Since previous version I have implemented
-Andrei's comments - most notably we now check much more strictly whether
-we understand all the feature bits in the superblock.
+diff --git a/grub-core/fs/xfs.c b/grub-core/fs/xfs.c
+index 0d704e9a4d4b..26d8147a92e3 100644
+--- a/grub-core/fs/xfs.c
++++ b/grub-core/fs/xfs.c
+@@ -255,6 +255,24 @@ grub_xfs_inode_offset (struct grub_xfs_data *data,
+ 	  data->sblock.log2_inode);
+ }
+ 
++static inline grub_size_t
++grub_xfs_inode_size(struct grub_xfs_data *data)
++{
++  return 1 << data->sblock.log2_inode;
++}
++
++/*
++ * Returns size occupied by XFS inode stored in memory - we store struct
++ * grub_fshelp_node there but on disk inode size may be actually larger than
++ * struct grub_xfs_inode so we need to account for that so that we can read
++ * from disk directly into in-memory structure.
++ */
++static inline grub_size_t
++grub_xfs_fshelp_size(struct grub_xfs_data *data)
++{
++  return sizeof (struct grub_fshelp_node) - sizeof (struct grub_xfs_inode)
++	       + grub_xfs_inode_size(data);
++}
+ 
+ static grub_err_t
+ grub_xfs_read_inode (struct grub_xfs_data *data, grub_uint64_t ino,
+@@ -264,8 +282,8 @@ grub_xfs_read_inode (struct grub_xfs_data *data, grub_uint64_t ino,
+   int offset = grub_xfs_inode_offset (data, ino);
+ 
+   /* Read the inode.  */
+-  if (grub_disk_read (data->disk, block, offset,
+-		      1 << data->sblock.log2_inode, inode))
++  if (grub_disk_read (data->disk, block, offset, grub_xfs_inode_size(data),
++		      inode))
+     return grub_errno;
+ 
+   if (grub_strncmp ((char *) inode->magic, "IN", 2))
+@@ -297,7 +315,7 @@ grub_xfs_read_block (grub_fshelp_node_t node, grub_disk_addr_t fileblock)
+       if (node->inode.fork_offset)
+ 	recoffset = (node->inode.fork_offset - 1) / 2;
+       else
+-	recoffset = ((1 << node->data->sblock.log2_inode)
++	recoffset = (grub_xfs_inode_size(node->data)
+ 		     - ((char *) &node->inode.data.btree.keys
+ 			- (char *) &node->inode))
+ 	  / (2 * sizeof (grub_uint64_t));
+@@ -456,9 +474,7 @@ static int iterate_dir_call_hook (grub_uint64_t ino, const char *filename,
+   struct grub_fshelp_node *fdiro;
+   grub_err_t err;
+ 
+-  fdiro = grub_malloc (sizeof (struct grub_fshelp_node)
+-		       - sizeof (struct grub_xfs_inode)
+-		       + (1 << ctx->diro->data->sblock.log2_inode) + 1);
++  fdiro = grub_malloc (grub_xfs_fshelp_size(ctx->diro->data) + 1);
+   if (!fdiro)
+     {
+       grub_print_error ();
+@@ -682,7 +698,7 @@ grub_xfs_mount (grub_disk_t disk)
+   data = grub_realloc (data,
+ 		       sizeof (struct grub_xfs_data)
+ 		       - sizeof (struct grub_xfs_inode)
+-		       + (1 << data->sblock.log2_inode) + 1);
++		       + grub_xfs_inode_size(data) + 1);
+ 
+   if (! data)
+     goto fail;
+@@ -797,10 +813,7 @@ grub_xfs_open (struct grub_file *file, const char *name)
+ 
+   if (fdiro != &data->diropen)
+     {
+-      grub_memcpy (&data->diropen, fdiro,
+-		   sizeof (struct grub_fshelp_node)
+-		   - sizeof (struct grub_xfs_inode)
+-		   + (1 << data->sblock.log2_inode));
++      grub_memcpy (&data->diropen, fdiro, grub_xfs_fshelp_size(data));
+       grub_free (fdiro);
+     }
+ 
+-- 
+2.1.4
 
-								Honza
 
