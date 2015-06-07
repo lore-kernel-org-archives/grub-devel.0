@@ -1,55 +1,43 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Z19cn-0002MO-1w
-	for mharc-grub-devel@gnu.org; Sat, 06 Jun 2015 04:38:41 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:56001)
+	id 1Z1WW9-0007Mu-Bz
+	for mharc-grub-devel@gnu.org; Sun, 07 Jun 2015 05:05:21 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:52134)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1Z19ck-0002M2-4B
-	for grub-devel@gnu.org; Sat, 06 Jun 2015 04:38:39 -0400
+	(envelope-from <paulepanter@users.sourceforge.net>)
+	id 1Z1WW7-0007MR-Gp
+	for grub-devel@gnu.org; Sun, 07 Jun 2015 05:05:20 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1Z19cf-0005WU-9a
-	for grub-devel@gnu.org; Sat, 06 Jun 2015 04:38:38 -0400
-Received: from mail-lb0-x22a.google.com ([2a00:1450:4010:c04::22a]:36038)
+	(envelope-from <paulepanter@users.sourceforge.net>)
+	id 1Z1WW1-0007TF-9i
+	for grub-devel@gnu.org; Sun, 07 Jun 2015 05:05:19 -0400
+Received: from mail.gw90.de ([2a01:4f8:100:7463::3]:50368)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1Z19cf-0005WB-1f
-	for grub-devel@gnu.org; Sat, 06 Jun 2015 04:38:33 -0400
-Received: by lbbqq2 with SMTP id qq2so57616468lbb.3
-	for <grub-devel@gnu.org>; Sat, 06 Jun 2015 01:38:32 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=date:from:to:cc:subject:message-id:in-reply-to:references
-	:mime-version:content-type:content-transfer-encoding;
-	bh=We/zoahD7xKhOu/1Eg9nmQV/f33HdvNuKIBuVIBquYY=;
-	b=kSLNowA7zll3qcHFFCdkjuN0pDRSZrfwJWy8msPqxnTTeBpM/8o4B9aELAt9LRXXAD
-	UqEh3iaEDmhOJPlxZEQBHFF1SJ/DiFDUGwdMixyxa4JFuk5r/Zh7GnkyVppJK7ZQT6Lg
-	bcctQ6M3tytOP2dFWfE0/xGmAUypHnff/DmX1Iuz9qdyL2DVzl8tLWrbRNXRSNyeSftY
-	vZPKjcxT1nc+5q6Zd8NiA/ODXoYjC2F1UxQkt5z/LnK9UrHt+emnWeZ1VWgNU+dHQ6MN
-	gOp5rBuYQJibvpcjblvyCAVNWndqiAxfLlC3F7mjA2orGeEtMb9AlXzucDBouRxOrTWo
-	1CNQ==
-X-Received: by 10.152.1.40 with SMTP id 8mr1499905laj.56.1433579912313;
-	Sat, 06 Jun 2015 01:38:32 -0700 (PDT)
-Received: from opensuse.site (ppp91-76-14-38.pppoe.mtu-net.ru. [91.76.14.38])
-	by mx.google.com with ESMTPSA id
-	s8sm2381276las.29.2015.06.06.01.38.31
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Sat, 06 Jun 2015 01:38:31 -0700 (PDT)
-Date: Sat, 6 Jun 2015 11:38:31 +0300
-From: Andrei Borzenkov <arvidjaar@gmail.com>
-To: Barry Jackson <zen25000@zen.co.uk>
-Subject: Re: grub-lnstall option (UEFI) for chainloading
-Message-ID: <20150606113831.44c54ebd@opensuse.site>
-In-Reply-To: <5571AA84.9060105@zen.co.uk>
-References: <5517EBD8.8070901@zen.co.uk>
-	<20150329161224.5192abb7@opensuse.site>
-	<5519183F.2040509@gmail.com>
-	<CAA91j0Vq6CZd4i-8HfZA--=tS6vDtHLVRHkc3wddLyB3kr8GeA@mail.gmail.com>
-	<5571AA84.9060105@zen.co.uk>
-X-Mailer: Claws Mail 3.11.0 (GTK+ 2.24.27; x86_64-suse-linux-gnu)
-MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+	(envelope-from <paulepanter@users.sourceforge.net>)
+	id 1Z1WW1-0007Nr-31
+	for grub-devel@gnu.org; Sun, 07 Jun 2015 05:05:13 -0400
+Received: from p5b337e35.dip0.t-ipconnect.de ([91.51.126.53] helo=mattotaupa)
+	by mail.gw90.de with esmtpsa (TLS1.2:RSA_AES_128_CBC_SHA1:128)
+	(Exim 4.80) (envelope-from <paulepanter@users.sourceforge.net>)
+	id 1Z1WVv-0004nX-7K
+	for grub-devel@gnu.org; Sun, 07 Jun 2015 09:05:07 +0000
+Message-ID: <1433667897.3192.6.camel@users.sourceforge.net>
+Subject: [PATCH v2] disk/ahci.c: Use defines
+	`GRUB_AHCI_HBA_PORT_CMD_SPIN_UP` and `GRUB_AHCI_HBA_PORT_CMD_POWER_ON`
+From: Paul Menzel <paulepanter@users.sourceforge.net>
+To: grub-devel@gnu.org
+Date: Sun, 07 Jun 2015 11:04:57 +0200
+In-Reply-To: <20150531092821.501b70d0@opensuse.site>
+References: <1432835841.3378.47.camel@users.sourceforge.net>
+	<1432836218.3378.50.camel@users.sourceforge.net>
+	<20150531092821.501b70d0@opensuse.site>
+Content-Type: multipart/signed; micalg="pgp-sha1";
+	protocol="application/pgp-signature"; 
+	boundary="=-+lCP0DpS+wyqCBuhAogQ"
+X-Mailer: Evolution 3.12.11-1 
+Mime-Version: 1.0
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4010:c04::22a
-Cc: grub-devel@gnu.org
+X-Received-From: 2a01:4f8:100:7463::3
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -62,89 +50,57 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 06 Jun 2015 08:38:39 -0000
-
-=D0=92 Fri, 05 Jun 2015 14:56:20 +0100
-Barry Jackson <zen25000@zen.co.uk> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
-
-> On 30/03/15 10:58, Andrei Borzenkov wrote:
-> > On Mon, Mar 30, 2015 at 12:32 PM, Vladimir '=CF=86-coder/phcoder'
-> > Serbinenko <phcoder@gmail.com> wrote:
-> >> On 29.03.2015 15:12, Andrei Borzenkov wrote:
-> >>>
-> >>> =D0=92 Sun, 29 Mar 2015 13:11:04 +0100
-> >>> Barry Jackson <zen25000@zen.co.uk> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
-> >>>
-> >>>> Hello,
-> >>>> Currently when installing grub2 on UEFI, the running system's grub2
-> >>>> writes an entry to the ESP making it the controlling grub.
-> >>>>
-> >>>> Can an option to grub2-install be added that installs only to
-> >>>> /boot/grub2 and creates core.efi, but does *not* write into the ESP?
-> >>>>
-> >>>> This would provide similar functionality to the --no-bootsector opti=
-on
-> >>>> used in PC-BIOS systems for using a Master grub partition that
-> >>>> chainloads into multiple operating systems.
-> >>>
-> >>>
-> >>> Yes, for a long time I cherish idea of "only update /boot/grub and
-> >>> create core.img" option. May be something like generic
-> >>>
-> >>> --no-platform-setup
-> >>>
-> >>> that will simply exit after image is created. --no-nvram is too
-> >>> specific name to roll this into it. We can then deprecate
-> >>> --no-bootsector and --no-nvram (actually as --no-bootsector is new ju=
-st
-> >>> drop it).
-> >>>
-> >> GRUB already has --no-nvram for EFI.
-> >> --no-nvram has different meaning than what you describe. --no-nvram st=
-ill
-> >> copies all the files to their target destinations, in EFI case to ESP,=
- just
-> >> doesn't register them in NVRAM. It's useful if you want to fix GRUB se=
-tup on
-> >> another computer by plugging its disk in USB enclosure.
-> >> I'm unclear about which semantics you want. Should --no-platform-setup=
- still
-> >> put boot.img to $prefix/i386-pc ?
-> >
-> > Yes. It should copy modules to /boot/grub, run usual $prefix
-> > detection, create core.img (whatever name for the current platform it
-> > has) but stop here. In particular, it should not copy it into ESP on
-> > EFI :)
-> >
-> >>                                                 Probably yes, but it's=
- already part of
-> >> platform-dependent install.
-> >
-> > I do not insist on this name. I just cannot think about better alternat=
-ive.
-> >
-> >>                                          Should we split the switch (p=
-latform) in
-> >> grub-install to 2 switches then ?
-> >
-> > Not sure I understand it, sorry.
-> >
-> > There main use case is master bootloader that chainloads (in broad
-> > sense) bootloader for each installed system. In this case we do NOT
-> > want core.img to be copied anywhere, because master bootloader will
-> > load it. We DO want it to be fully functional core.img though,
-> > including working reference to $prefix.
-> >
-> > _______________________________________________
-> > Grub-devel mailing list
-> > Grub-devel@gnu.org
-> > https://lists.gnu.org/mailman/listinfo/grub-devel
-> >
->=20
-> Any progress on this?
->=20
+X-List-Received-Date: Sun, 07 Jun 2015 09:05:20 -0000
 
 
-Not really, sorry. Do you have any suggestion how such option should be
-named?=20
+--=-+lCP0DpS+wyqCBuhAogQ
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Date: Thu, 28 May 2015 19:14:19 +0200
+
+Instead of hard coding `2` and `4` use the macros defined already at the
+top of the file. As a consequence, wrap the now too long line.
+---
+v2: Merge both patches.
+
+ grub-core/disk/ahci.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/grub-core/disk/ahci.c b/grub-core/disk/ahci.c
+index 7f75724..fa7aa88 100644
+--- a/grub-core/disk/ahci.c
++++ b/grub-core/disk/ahci.c
+@@ -552,7 +552,9 @@ grub_ahci_pciinit (grub_pci_device_t dev,
+ 		      adevs[i]->hba->ports[adevs[i]->port].sata_error);
+=20
+ 	adevs[i]->hba->ports[adevs[i]->port].command
+-	  =3D (adevs[i]->hba->ports[adevs[i]->port].command & 0x0fffffff) | (1 <<=
+ 28) | 2 | 4;
++	  =3D (adevs[i]->hba->ports[adevs[i]->port].command & 0x0fffffff) | (1 <<=
+ 28)
++	  | GRUB_AHCI_HBA_PORT_CMD_SPIN_UP
++	  | GRUB_AHCI_HBA_PORT_CMD_POWER_ON;
+=20
+ 	/*  struct grub_disk_ata_pass_through_parms parms2;
+ 	    grub_memset (&parms2, 0, sizeof (parms2));
+--=20
+2.1.4
+
+
+--=-+lCP0DpS+wyqCBuhAogQ
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: This is a digitally signed message part
+Content-Transfer-Encoding: 7bit
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v2
+
+iEYEABECAAYFAlV0CUEACgkQPX1aK2wOHVhQXACdFAYYXFHqX7B/xPU2vUQrBWRB
+NFUAniQCiEf/UsqRVLm+bTE3bWUYrn07
+=43TQ
+-----END PGP SIGNATURE-----
+
+--=-+lCP0DpS+wyqCBuhAogQ--
+
 
