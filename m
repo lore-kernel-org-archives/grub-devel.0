@@ -1,34 +1,44 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Z2jMS-00019V-8x
-	for mharc-grub-devel@gnu.org; Wed, 10 Jun 2015 13:00:20 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:37775)
+	id 1Z2jOm-0002a8-2J
+	for mharc-grub-devel@gnu.org; Wed, 10 Jun 2015 13:02:44 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:38462)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <florian_kaiser@genua.de>) id 1Z2jMK-000197-VM
-	for grub-devel@gnu.org; Wed, 10 Jun 2015 13:00:18 -0400
+	(envelope-from <phcoder@gmail.com>) id 1Z2jOg-0002Zf-E0
+	for grub-devel@gnu.org; Wed, 10 Jun 2015 13:02:42 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <florian_kaiser@genua.de>) id 1Z2jME-0007Fu-1a
-	for grub-devel@gnu.org; Wed, 10 Jun 2015 13:00:12 -0400
-Received: from gg6-2.genua.de ([2001:a60:f08e:c000::2]:35393 helo=gg.genua.de)
+	(envelope-from <phcoder@gmail.com>) id 1Z2jOa-0000y8-MK
+	for grub-devel@gnu.org; Wed, 10 Jun 2015 13:02:38 -0400
+Received: from mail-wg0-x234.google.com ([2a00:1450:400c:c00::234]:34222)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <florian_kaiser@genua.de>) id 1Z2jMD-000766-J9
-	for grub-devel@gnu.org; Wed, 10 Jun 2015 13:00:05 -0400
-Received: from gg.genua.de (localhost.genua.de [127.0.0.1])
-	by gg.genua.de (8.14.8/8.14.8) with ESMTP id t5AGU5TL006342
-	for <grub-devel@gnu.org>; Wed, 10 Jun 2015 18:30:05 +0200 (CEST)
-Received: (from localhost) by gg.genua.de (MSCAN) id
-	3/gg.genua.de/smtp-gw/mscan; Wed Jun 10 18:30:04 2015
-From: Florian Kaiser <florian_kaiser@genua.de>
-To: grub-devel@gnu.org
-Subject: [PATCH] broken ESC navigation if authentication is used
-Date: Wed, 10 Jun 2015 18:29:59 +0200
-User-Agent: KMail/1.9.10 (enterprise35 0.20130718.c93b994)
+	(envelope-from <phcoder@gmail.com>) id 1Z2jOa-0000y0-GD
+	for grub-devel@gnu.org; Wed, 10 Jun 2015 13:02:32 -0400
+Received: by wgv5 with SMTP id 5so40600236wgv.1
+	for <grub-devel@gnu.org>; Wed, 10 Jun 2015 10:02:31 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type; bh=ltkIPcpo6bN2EPIu/uCUeYyODBqzd9Vz73MvD+kTG/M=;
+	b=Q4DPwJCU/ZFTLdUe+pB6SJvp1c4hH6zQv3+a6radSqBTD9Z2kVZtk9DI1qkLUl4byR
+	ykDmHoycsvfoW9R7x3C3U2VTJ5N6cYrUVweVRfLTG8hOzl4Xc0l0g52qchx0ceyQ836+
+	fnWWaNja8YgxvceyomU3i9NkqVQk8Df68ov0+0UMskWx9VH0BaQpA/F+Ck9p7STDyicK
+	otz68GWRbMZ4SBvmbkDqTnA8/V22hGiKuEJ7X/DQIAW8P6FkEkv8zB48/hN+5Fvur5Pi
+	h8vRjR+hI4N3l2AvytIQOBGYBI6Olr5bYfIkcNwnXdMg5/ny3YxLvJUftt+ZR5OJ71Ty
+	MTuA==
 MIME-Version: 1.0
-Content-Type: Multipart/Mixed;
-  boundary="Boundary-00=_HYGeV+xYkN/HC+e"
-Message-Id: <201506101829.59882.florian_kaiser@genua.de>
+X-Received: by 10.194.78.14 with SMTP id x14mr7792715wjw.48.1433955751300;
+	Wed, 10 Jun 2015 10:02:31 -0700 (PDT)
+Received: by 10.27.85.79 with HTTP; Wed, 10 Jun 2015 10:02:30 -0700 (PDT)
+Received: by 10.27.85.79 with HTTP; Wed, 10 Jun 2015 10:02:30 -0700 (PDT)
+In-Reply-To: <201506101829.59882.florian_kaiser@genua.de>
+References: <201506101829.59882.florian_kaiser@genua.de>
+Date: Wed, 10 Jun 2015 19:02:30 +0200
+Message-ID: <CAEaD8JNi97-3jAzCQORmbp=st+t5cgnjn=P4AED7yN1NKJt8rA@mail.gmail.com>
+Subject: Re: [PATCH] broken ESC navigation if authentication is used
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: multipart/alternative; boundary=047d7bfd05b42e14ef05182cd778
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2001:a60:f08e:c000::2
+X-Received-From: 2a00:1450:400c:c00::234
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -41,111 +51,110 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 10 Jun 2015 17:00:19 -0000
+X-List-Received-Date: Wed, 10 Jun 2015 17:02:42 -0000
 
---Boundary-00=_HYGeV+xYkN/HC+e
-Content-Type: text/plain;
-  charset="iso-8859-1"
+--047d7bfd05b42e14ef05182cd778
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
-Content-Disposition: inline
 
-Hi,
+Please fix mime type. I can't view your attachment on the phone
+Le 10 juin 2015 19:00, "Florian Kaiser" <florian_kaiser@genua.de> a =C3=A9c=
+rit :
 
-we are using grub2 with authentication enabled and multiple submenus.
+> Hi,
+>
+> we are using grub2 with authentication enabled and multiple submenus.
+> Unfortunately it is not possible to return to a previous menu with ESC
+> without
+> triggering a superuser password prompt. This is not the desired behavior =
+in
+> my opinion.
+> I attached a patch to this email, which removes the password prompt when
+> pressing escape.
+>
+>
+>
+> Thank you very much in advance
+>
+> Florian Kaiser
+> Microkernel Systems
+> tel +49 89 991950 - 0
+> florian_kaiser@genua.de
+>
+> ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+> genua
+> Gesellschaft f=C3=BCr Netzwerk - und Unix-Administration mbH
+> Domagkstr. 7, D-85551 Kirchheim. http://www.genua.de
+> Tel: (089) 99 19 50-0, Fax: (089) 99 19 50 - 999
+>
+> Gesch=C3=A4ftsf=C3=BChrer: Dr. Magnus Harlander, Dr. Michaela Harlander,
+> Bernhard Schneck. Amtsgericht M=C3=BCnchen HRB 98238
+> ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+>
+>
+>
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+>
+>
+
+--047d7bfd05b42e14ef05182cd778
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+<p dir=3D"ltr">Please fix mime type. I can&#39;t view your attachment on th=
+e phone</p>
+<div class=3D"gmail_quote">Le=C2=A010 juin 2015 19:00, &quot;Florian Kaiser=
+&quot; &lt;<a href=3D"mailto:florian_kaiser@genua.de">florian_kaiser@genua.=
+de</a>&gt; a =C3=A9crit=C2=A0:<br type=3D"attribution"><blockquote class=3D=
+"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding=
+-left:1ex">Hi,<br>
+<br>
+we are using grub2 with authentication enabled and multiple submenus.<br>
 Unfortunately it is not possible to return to a previous menu with ESC with=
-out=20
+out<br>
 triggering a superuser password prompt. This is not the desired behavior in=
-=20
-my opinion.
-I attached a patch to this email, which removes the password prompt when=20
-pressing escape.
+<br>
+my opinion.<br>
+I attached a patch to this email, which removes the password prompt when<br=
+>
+pressing escape.<br>
+<br>
+<br>
+<br>
+Thank you very much in advance<br>
+<br>
+Florian Kaiser<br>
+Microkernel Systems<br>
+tel <a href=3D"tel:%2B49%2089%20991950%20-%200" value=3D"+49899919500">+49 =
+89 991950 - 0</a><br>
+<a href=3D"mailto:florian_kaiser@genua.de">florian_kaiser@genua.de</a><br>
+<br>
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~<br>
+genua<br>
+Gesellschaft f=C3=BCr Netzwerk - und Unix-Administration mbH<br>
+Domagkstr. 7, D-85551 Kirchheim. <a href=3D"http://www.genua.de" target=3D"=
+_blank">http://www.genua.de</a><br>
+Tel: (089) 99 19 50-0, Fax: (089) 99 19 50 - 999<br>
+<br>
+Gesch=C3=A4ftsf=C3=BChrer: Dr. Magnus Harlander, Dr. Michaela Harlander,<br=
+>
+Bernhard Schneck. Amtsgericht M=C3=BCnchen HRB 98238<br>
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~<br>
+<br>
+<br>
+<br>
+<br>
+<br>_______________________________________________<br>
+Grub-devel mailing list<br>
+<a href=3D"mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br>
+<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" target=3D"_bl=
+ank">https://lists.gnu.org/mailman/listinfo/grub-devel</a><br>
+<br></blockquote></div>
 
-
-
-Thank you very much in advance
-
-=46lorian Kaiser
-Microkernel Systems
-tel +49 89 991950 - 0
-florian_kaiser@genua.de
-
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-genua
-Gesellschaft f=FCr Netzwerk - und Unix-Administration mbH
-Domagkstr. 7, D-85551 Kirchheim. http://www.genua.de
-Tel: (089) 99 19 50-0, Fax: (089) 99 19 50 - 999
-
-Gesch=E4ftsf=FChrer: Dr. Magnus Harlander, Dr. Michaela Harlander,
-Bernhard Schneck. Amtsgericht M=FCnchen HRB 98238
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-
-
-
-
---Boundary-00=_HYGeV+xYkN/HC+e
-Content-Type: text/x-diff;
-  charset="iso-8859-15";
-  name="0001-grub-fix-broken-authorization-behavior-when-pressing.patch"
-Content-Transfer-Encoding: quoted-printable
-Content-Disposition: attachment;
-	filename="0001-grub-fix-broken-authorization-behavior-when-pressing.patch"
-
-=46rom 1c4129d2f1751ae387fc5fd4073d70a3fa80f1e2 Mon Sep 17 00:00:00 2001
-=46rom: Florian Kaiser <fkaiser@genua.de>
-Date: Tue, 9 Jun 2015 19:01:03 +0200
-Subject: [PATCH] grub: fix broken authorization behavior when pressing ESC
-
-This change removes a superfluous authorization request,
-which prevented the user from navigating backwards through
-the menu tree using the ESC Key.
-
-Change-Id: Ia4cd9ce45241e70758a6eeac4a2b33a9d73c0c6e
-=2D--
- contrib/grub2/grub-core/normal/menu.c |   25 ++++---------------------
- 1 file changed, 4 insertions(+), 21 deletions(-)
-
-diff --git a/contrib/grub2/grub-core/normal/menu.c b/contrib/grub2/grub-cor=
-e/normal/menu.c
-index b47991a..27978a6 100644
-=2D-- a/contrib/grub2/grub-core/normal/menu.c
-+++ b/contrib/grub2/grub-core/normal/menu.c
-@@ -886,27 +886,10 @@ show_menu (grub_menu_t menu, int nested, int autoboot=
-ed)
- grub_err_t
- grub_show_menu (grub_menu_t menu, int nested, int autoboot)
- {
-=2D  grub_err_t err1, err2;
-+  grub_err_t err;
-=20
-=2D  while (1)
-=2D    {
-=2D      err1 =3D show_menu (menu, nested, autoboot);
-=2D      autoboot =3D 0;
-=2D      grub_print_error ();
-=2D
-=2D      if (grub_normal_exit_level)
-=2D	break;
-=2D
-=2D      err2 =3D grub_auth_check_authentication (NULL);
-=2D      if (err2)
-=2D	{
-=2D	  grub_print_error ();
-=2D	  grub_errno =3D GRUB_ERR_NONE;
-=2D	  continue;
-=2D	}
-=2D
-=2D      break;
-=2D    }
-+  err =3D show_menu (menu, nested, autoboot);
-+  grub_print_error ();
-=20
-=2D  return err1;
-+  return err;
- }
-=2D-=20
-1.7.10.4
-
-
---Boundary-00=_HYGeV+xYkN/HC+e--
+--047d7bfd05b42e14ef05182cd778--
 
