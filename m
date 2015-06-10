@@ -1,44 +1,51 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Z2jOm-0002a8-2J
-	for mharc-grub-devel@gnu.org; Wed, 10 Jun 2015 13:02:44 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:38462)
+	id 1Z2ljG-0008SS-B1
+	for mharc-grub-devel@gnu.org; Wed, 10 Jun 2015 15:32:02 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:54692)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Z2jOg-0002Zf-E0
-	for grub-devel@gnu.org; Wed, 10 Jun 2015 13:02:42 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1Z2ljE-0008SE-AJ
+	for grub-devel@gnu.org; Wed, 10 Jun 2015 15:32:01 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Z2jOa-0000y8-MK
-	for grub-devel@gnu.org; Wed, 10 Jun 2015 13:02:38 -0400
-Received: from mail-wg0-x234.google.com ([2a00:1450:400c:c00::234]:34222)
+	(envelope-from <arvidjaar@gmail.com>) id 1Z2ljA-00010U-9l
+	for grub-devel@gnu.org; Wed, 10 Jun 2015 15:32:00 -0400
+Received: from mail-la0-x242.google.com ([2a00:1450:4010:c03::242]:33745)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Z2jOa-0000y0-GD
-	for grub-devel@gnu.org; Wed, 10 Jun 2015 13:02:32 -0400
-Received: by wgv5 with SMTP id 5so40600236wgv.1
-	for <grub-devel@gnu.org>; Wed, 10 Jun 2015 10:02:31 -0700 (PDT)
+	(envelope-from <arvidjaar@gmail.com>) id 1Z2ljA-0000zv-2x
+	for grub-devel@gnu.org; Wed, 10 Jun 2015 15:31:56 -0400
+Received: by lamq1 with SMTP id q1so5536374lam.0
+	for <grub-devel@gnu.org>; Wed, 10 Jun 2015 12:31:54 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type; bh=ltkIPcpo6bN2EPIu/uCUeYyODBqzd9Vz73MvD+kTG/M=;
-	b=Q4DPwJCU/ZFTLdUe+pB6SJvp1c4hH6zQv3+a6radSqBTD9Z2kVZtk9DI1qkLUl4byR
-	ykDmHoycsvfoW9R7x3C3U2VTJ5N6cYrUVweVRfLTG8hOzl4Xc0l0g52qchx0ceyQ836+
-	fnWWaNja8YgxvceyomU3i9NkqVQk8Df68ov0+0UMskWx9VH0BaQpA/F+Ck9p7STDyicK
-	otz68GWRbMZ4SBvmbkDqTnA8/V22hGiKuEJ7X/DQIAW8P6FkEkv8zB48/hN+5Fvur5Pi
-	h8vRjR+hI4N3l2AvytIQOBGYBI6Olr5bYfIkcNwnXdMg5/ny3YxLvJUftt+ZR5OJ71Ty
-	MTuA==
-MIME-Version: 1.0
-X-Received: by 10.194.78.14 with SMTP id x14mr7792715wjw.48.1433955751300;
-	Wed, 10 Jun 2015 10:02:31 -0700 (PDT)
-Received: by 10.27.85.79 with HTTP; Wed, 10 Jun 2015 10:02:30 -0700 (PDT)
-Received: by 10.27.85.79 with HTTP; Wed, 10 Jun 2015 10:02:30 -0700 (PDT)
+	h=date:from:to:cc:subject:message-id:in-reply-to:references
+	:mime-version:content-type:content-transfer-encoding;
+	bh=JicKeeaA5pqwP9qNVQCBZGrUm8umFC7TkqFyCpmhqhY=;
+	b=HLHGW/fRoQHctmG4fLo3ta/Dvq7R9N2GGyFdntqeo2aLUL5h5ofquvtxV3VNKBTiyQ
+	Ff36vFfTvA3u7MvdLUjFG2DyxiS2WBkRTCtrflbu2v7Um0e71+27qesiwUTpgv8j8o/P
+	8LckqvQur+r0CHJDtDib3Uo/7HKQSYN2nffEHeinZHOxeIEHtTsX59XKKmkyGDnfOZD8
+	pgz96aDdeUdzX2j1DoMSt8LOOZaVkIofWToOnOswfFjQYqDWhynIKCURF2wdhMGR0H+I
+	es6yEtgIk1/nTj/vplL5sLY911WaflGc18L4X1BCiTKoX19TxkTR25aRbDyy+w/oXt02
+	yCyQ==
+X-Received: by 10.112.234.163 with SMTP id uf3mr5864604lbc.9.1433964714575;
+	Wed, 10 Jun 2015 12:31:54 -0700 (PDT)
+Received: from opensuse.site (ppp91-76-14-38.pppoe.mtu-net.ru. [91.76.14.38])
+	by mx.google.com with ESMTPSA id
+	rp10sm2416340lbb.8.2015.06.10.12.31.53
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Wed, 10 Jun 2015 12:31:53 -0700 (PDT)
+Date: Wed, 10 Jun 2015 22:31:52 +0300
+From: Andrei Borzenkov <arvidjaar@gmail.com>
+To: Florian Kaiser <florian_kaiser@genua.de>
+Subject: Re: [PATCH] broken ESC navigation if authentication is used
+Message-ID: <20150610223152.1c2f2564@opensuse.site>
 In-Reply-To: <201506101829.59882.florian_kaiser@genua.de>
 References: <201506101829.59882.florian_kaiser@genua.de>
-Date: Wed, 10 Jun 2015 19:02:30 +0200
-Message-ID: <CAEaD8JNi97-3jAzCQORmbp=st+t5cgnjn=P4AED7yN1NKJt8rA@mail.gmail.com>
-Subject: Re: [PATCH] broken ESC navigation if authentication is used
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary=047d7bfd05b42e14ef05182cd778
+X-Mailer: Claws Mail 3.11.0 (GTK+ 2.24.28; x86_64-suse-linux-gnu)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:400c:c00::234
+X-Received-From: 2a00:1450:4010:c03::242
+Cc: grub-devel@gnu.org
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -51,110 +58,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 10 Jun 2015 17:02:42 -0000
+X-List-Received-Date: Wed, 10 Jun 2015 19:32:01 -0000
 
---047d7bfd05b42e14ef05182cd778
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-
-Please fix mime type. I can't view your attachment on the phone
-Le 10 juin 2015 19:00, "Florian Kaiser" <florian_kaiser@genua.de> a =C3=A9c=
-rit :
+=D0=92 Wed, 10 Jun 2015 18:29:59 +0200
+Florian Kaiser <florian_kaiser@genua.de> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
 
 > Hi,
->
+>=20
 > we are using grub2 with authentication enabled and multiple submenus.
-> Unfortunately it is not possible to return to a previous menu with ESC
-> without
+> Unfortunately it is not possible to return to a previous menu with ESC wi=
+thout=20
 > triggering a superuser password prompt. This is not the desired behavior =
-in
+in=20
 > my opinion.
-> I attached a patch to this email, which removes the password prompt when
+> I attached a patch to this email, which removes the password prompt when=
+=20
 > pressing escape.
->
->
->
-> Thank you very much in advance
->
-> Florian Kaiser
-> Microkernel Systems
-> tel +49 89 991950 - 0
-> florian_kaiser@genua.de
->
-> ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-> genua
-> Gesellschaft f=C3=BCr Netzwerk - und Unix-Administration mbH
-> Domagkstr. 7, D-85551 Kirchheim. http://www.genua.de
-> Tel: (089) 99 19 50-0, Fax: (089) 99 19 50 - 999
->
-> Gesch=C3=A4ftsf=C3=BChrer: Dr. Magnus Harlander, Dr. Michaela Harlander,
-> Bernhard Schneck. Amtsgericht M=C3=BCnchen HRB 98238
-> ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
->
->
->
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->
->
+>=20
 
---047d7bfd05b42e14ef05182cd778
-Content-Type: text/html; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Looks OK; I'm not sure why this was needed in the first place - it does
+not look like it is even possible to exit primary menu.=20
 
-<p dir=3D"ltr">Please fix mime type. I can&#39;t view your attachment on th=
-e phone</p>
-<div class=3D"gmail_quote">Le=C2=A010 juin 2015 19:00, &quot;Florian Kaiser=
-&quot; &lt;<a href=3D"mailto:florian_kaiser@genua.de">florian_kaiser@genua.=
-de</a>&gt; a =C3=A9crit=C2=A0:<br type=3D"attribution"><blockquote class=3D=
-"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding=
--left:1ex">Hi,<br>
-<br>
-we are using grub2 with authentication enabled and multiple submenus.<br>
-Unfortunately it is not possible to return to a previous menu with ESC with=
-out<br>
-triggering a superuser password prompt. This is not the desired behavior in=
-<br>
-my opinion.<br>
-I attached a patch to this email, which removes the password prompt when<br=
->
-pressing escape.<br>
-<br>
-<br>
-<br>
-Thank you very much in advance<br>
-<br>
-Florian Kaiser<br>
-Microkernel Systems<br>
-tel <a href=3D"tel:%2B49%2089%20991950%20-%200" value=3D"+49899919500">+49 =
-89 991950 - 0</a><br>
-<a href=3D"mailto:florian_kaiser@genua.de">florian_kaiser@genua.de</a><br>
-<br>
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~<br>
-genua<br>
-Gesellschaft f=C3=BCr Netzwerk - und Unix-Administration mbH<br>
-Domagkstr. 7, D-85551 Kirchheim. <a href=3D"http://www.genua.de" target=3D"=
-_blank">http://www.genua.de</a><br>
-Tel: (089) 99 19 50-0, Fax: (089) 99 19 50 - 999<br>
-<br>
-Gesch=C3=A4ftsf=C3=BChrer: Dr. Magnus Harlander, Dr. Michaela Harlander,<br=
->
-Bernhard Schneck. Amtsgericht M=C3=BCnchen HRB 98238<br>
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~<br>
-<br>
-<br>
-<br>
-<br>
-<br>_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br>
-<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" target=3D"_bl=
-ank">https://lists.gnu.org/mailman/listinfo/grub-devel</a><br>
-<br></blockquote></div>
-
---047d7bfd05b42e14ef05182cd778--
+Vladimir, OK to commit?
 
