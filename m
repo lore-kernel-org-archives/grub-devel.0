@@ -1,41 +1,51 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Z3qfX-0004fQ-IS
-	for mharc-grub-devel@gnu.org; Sat, 13 Jun 2015 15:00:39 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:58034)
+	id 1Z4Xyg-0008Fs-Op
+	for mharc-grub-devel@gnu.org; Mon, 15 Jun 2015 13:15:18 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:56733)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <grub@jelmail.com>) id 1Z3qfU-0004eo-45
-	for grub-devel@gnu.org; Sat, 13 Jun 2015 15:00:37 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1Z4Xye-0008Fm-C8
+	for grub-devel@gnu.org; Mon, 15 Jun 2015 13:15:17 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <grub@jelmail.com>) id 1Z3qfQ-0001p4-Rn
-	for grub-devel@gnu.org; Sat, 13 Jun 2015 15:00:36 -0400
-Received: from johnlane.plus.com ([212.159.104.145]:65136
-	helo=sodium.amajohn.co.uk) by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <grub@jelmail.com>) id 1Z3qfQ-0001oF-HA
-	for grub-devel@gnu.org; Sat, 13 Jun 2015 15:00:32 -0400
-Received: by sodium.amajohn.co.uk (Postfix, from userid 1000)
-	id ABAC488D; Sat, 13 Jun 2015 20:00:21 +0100 (BST)
-Received: from [10.0.200.1] (hydrogen.amajohn.co.uk [10.0.200.1])
-	by sodium.amajohn.co.uk (Postfix) with ESMTPSA id 95FD8855;
-	Sat, 13 Jun 2015 20:00:20 +0100 (BST)
-Message-ID: <557C7DB7.3060408@jelmail.com>
-Date: Sat, 13 Jun 2015 20:00:07 +0100
-From: John Lane <grub@jelmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:31.0) Gecko/20100101 Thunderbird/31.1.2
+	(envelope-from <arvidjaar@gmail.com>) id 1Z4Xya-0005Vj-3q
+	for grub-devel@gnu.org; Mon, 15 Jun 2015 13:15:16 -0400
+Received: from mail-la0-x235.google.com ([2a00:1450:4010:c03::235]:36611)
+	by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <arvidjaar@gmail.com>) id 1Z4XyZ-0005VP-Rh
+	for grub-devel@gnu.org; Mon, 15 Jun 2015 13:15:12 -0400
+Received: by lacny3 with SMTP id ny3so42398444lac.3
+	for <grub-devel@gnu.org>; Mon, 15 Jun 2015 10:15:10 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=date:from:to:cc:subject:message-id:in-reply-to:references
+	:mime-version:content-type:content-transfer-encoding;
+	bh=3HMgaCJDEc0rmiTl+IX3ntY/82EAEX8WRc7bIa7gMaA=;
+	b=FzXVsklJ5Isu93LO2auWASXNLxsBCoAhO+5ZPh+W2UGj8Mz0nIV1xPaV0Xt6nVi+o7
+	I8DuAA8F6LcuBdGTcOM9+FyzvqDh/KLsb0an0iRR/Y0Ul8xsRFmaLzK97tC+nYbmOV/f
+	J48lanWyqe6cridThR56INgk/kR1G+tPo36V9CYwF/RQIHUzvD939QKsHhxhLJ8L/G/c
+	5wnLbji6UObQ0l6SmkgE5Vob6BKcPY6lukwZ67qkBPbnp2z7ZFd1X2/XT0BfggViQPvb
+	rdFq4TVp5fxirgTdxufxACxjcC5pFponq4jNq7xsIULkulxLzDxmJtoIfh1johi5UkHA
+	Dl9w==
+X-Received: by 10.112.77.234 with SMTP id v10mr1152938lbw.119.1434388510483;
+	Mon, 15 Jun 2015 10:15:10 -0700 (PDT)
+Received: from opensuse.site (ppp91-76-14-38.pppoe.mtu-net.ru. [91.76.14.38])
+	by mx.google.com with ESMTPSA id
+	t1sm2842493lbb.25.2015.06.15.10.15.09
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Mon, 15 Jun 2015 10:15:09 -0700 (PDT)
+Date: Mon, 15 Jun 2015 20:15:08 +0300
+From: Andrei Borzenkov <arvidjaar@gmail.com>
+To: Paulo Flabiano Smorigo <pfsmorigo@linux.vnet.ibm.com>
+Subject: Re: [RFC PATCH 0/3] grub powerpc64 little-endian enablement
+Message-ID: <20150615201508.65201eb9@opensuse.site>
+In-Reply-To: <1409255765-3209-1-git-send-email-pfsmorigo@linux.vnet.ibm.com>
+References: <1409255765-3209-1-git-send-email-pfsmorigo@linux.vnet.ibm.com>
+X-Mailer: Claws Mail 3.11.0 (GTK+ 2.24.28; x86_64-suse-linux-gnu)
 MIME-Version: 1.0
-To: Andrei Borzenkov <arvidjaar@gmail.com>
-Subject: Re: Patches to cryptomount (plain support, keyfiles and LUKS detached
-	headers)
-References: <548EC66C.2050006@jelmail.com>	<54C165DD.4010109@gmail.com>	<557B2FD4.1030604@jelmail.com>
-	<20150613082749.383fc60f@opensuse.site>
-In-Reply-To: <20150613082749.383fc60f@opensuse.site>
-Content-Type: multipart/signed; micalg=pgp-sha1;
-	protocol="application/pgp-signature";
-	boundary="9CW79Qw4kfGPmG0m3fcNcipxqToIun4nr"
-X-Outbound-Checked: Yes
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
-X-Received-From: 212.159.104.145
-Cc: grub-devel@gnu.org
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2a00:1450:4010:c03::235
+Cc: grub-devel@gnu.org, Paulo Flabiano Smorigo <pfsmorigo@br.ibm.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -48,130 +58,58 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 13 Jun 2015 19:00:37 -0000
+X-List-Received-Date: Mon, 15 Jun 2015 17:15:17 -0000
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---9CW79Qw4kfGPmG0m3fcNcipxqToIun4nr
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+=D0=92 Thu, 28 Aug 2014 16:56:02 -0300
+Paulo Flabiano Smorigo <pfsmorigo@linux.vnet.ibm.com> =D0=BF=D0=B8=D1=88=D0=
+=B5=D1=82:
 
-On 13/06/15 06:27, Andrei Borzenkov wrote:
-> =D0=92 Fri, 12 Jun 2015 20:15:32 +0100
-> John Lane <grub@jelmail.com> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
->
->>> Sorry, we cannot accept patches which aren't sent to this ml by autho=
-r.
->> I've attached the patches here. They apply clean to c945ca75.
-> Sending them as patch series in mail body would make it easier to
-> review and comment on them.
-Ok, sure I'll do that. please bear with me...
-I'll re-jig the patches so that the plain-mode stuff is separated.
-May be a delay as I'll need to find the time to do it.
->
->>> I'm not sure that all features are good. For starters plain mode is j=
-ust
->>> difficult to setup and use. Please provide usecases not already cover=
-ed
->>> by current features.
->> My target was to establish LUKS volumes with detached headers and key
->> files and this is not already covered by current features.
->>
->> My specific use-case is booting secured systems where the boot
->> environment (Grub, LUKS headers and keys) is contained on removable
->> media such as a USB key. The non-removable hard-drive has no boot code=
+> From: Paulo Flabiano Smorigo <pfsmorigo@br.ibm.com>
+>=20
+> Hi,
+>=20
+> At the beginning of the year we provide a patchset that enabled GRUB for
+> little-endian PowerPC. Our approach at the time was to build GRUB itself =
+and
+> its tools in 64-bit little-endian. One of the reasons of build in 64-bit =
+is
+> to avoid 32-bit dependencies in the distro and build a system entirely 64=
+-bit.
+>=20
+> This patchset was not welcomed at the time because it would bring a
+> high-maintainance-cost, without real gain since it could just be cross-co=
+mpiled.
+>=20
+> After that, Brent Baude, Vladmir (phcoder) and I started to work in a sol=
+ution
+> that would cross-compile but without 32-bit dependencies. This patchset i=
+s the
+> result of this new approach. It's based on the work of Brent Baude, Vladi=
+mir
+> (phcoder), and Tomohiro.
+>=20
+> It can be devided in two parts:
+>=20
+>   1) Skip libgcc dependency just for ppc64el (patch 1 and 2);
 
->> on it; it just appears as an unformatted disk unless the removable key=
+This is now default for all platforms
 
->> is used.
->>
->> To support this, it was necessary to add support to Grub for detached
->> LUKS headers and keys.
->>
->> I am aware of a number of other people enquiring about this specific
->> functionality so I am not alone in thinking it's a valid use-case.
->>
->> Regarding plain mode,  I don't understand why plain mode is "difficult=
-
->> to setup and use". I did the work on plain mode at the same time becau=
-se
->> one of the disks that I needed to work with was a plain mode disk. I
->> asked about the existing but non-functioning "peter/devmapper" branch
->> and spent some time trying to get that to work. In the end, and as I
->> understand how LUKS uses dm-crypt, it seemed better to re-use the
->> existing code base in the cryptodisk routines because this is more
->> current, used and tested. By doing that I was able to get it to work
->> very quickly.
->>
-> The problem is not coding it. It is impossible to identify plain mode
-> crypto-containers at run time. So it depends on user knowing (or
-> guessing) which of disks to use. It is pure manual stuff which cannot
-> be integrated in GRUB grub-install or grub-mkconfig.
->
-> You have 5 disks each encrypted with different key that are plain/use
-> detached header. How can you setup GRUB to automatically find out the
-> right key/header for each disk?
->
-> I personally would appreciate keyfile support as separate patch, not
-> buried in plain mode support. Especially if it would be accompanied by
-> grub-mkconfig changes to automate generation of grub.cfg to use it.=20
-I'll separate the plain from LUKS stuff as said above... might take a
-little while to find some time though...
->> I've been using my changes in daily use since my original postings las=
-t
->> December. I've just updated to the latest head and the patches still
->> merge cleanly.
->>
->> I'd appreciate it if these changes could be considered. If any more
->> information would be useful please let me know.
->>
->
->> @@ -488,6 +496,7 @@ grub_cryptodisk_open (const char *name, grub_disk_=
-t disk)
->> =20
->>    if (grub_memcmp (name, "cryptouuid/", sizeof ("cryptouuid/") - 1) =3D=
-=3D 0)
->>      {
->> +      grub_crypto_uuid_dehyphenate((char *)name + sizeof ("cryptouuid=
-/"));
-> This alters original name passed to grub_disk_open. As already
-> mentioned it is better to use comparison function that ignores hyphens.=
-
-The reason I did it that way was because it was easy, coming from the
-point of view that I was only getting to know the code-base.
-I simply converted the uuid at the first opportunity into the format
-that the existing code base expects. That way the rest of the code can
-carry on as if a uuid without hyphens was presented. I thought that was
-pretty harmless given that the dehyphenate function does nothing to a
-uuid that has no hyphens in it. Anyway, I will resubmit the patch by
-email as described above - we can discuss it further under that...
-
+>   2) Check elf endianess and byteswap if necessary (patch 3);
 >
 
+That's still pending.
+=20
+> The result is GRUB itself in 32-bit BE and its tools in 64-bit LE. This s=
+olution
+> satisfies the needs of the distros. I tested it in three different distro=
+s, in
+> both endianess and it's fine.
+>=20
+> If thoses patches were accepted we will have an official solution. Nowada=
+ys,
+> distros are taking diffrent approachs. Some of then are using the original
+> solutions and others are using cross-compiler.
+>
 
-
---9CW79Qw4kfGPmG0m3fcNcipxqToIun4nr
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v2
-
-iQIcBAEBAgAGBQJVfH3CAAoJEGnTYCRabxPGT8EP/R441tTmoVzpsdbnRj1FXLmw
-MzfImmUdd1JQQjOrwyuo8rqezDbiMRc6UtSqpJLcyh6x/B6sJKKysOk2uVkzomy4
-2O8biJhfvny0+HyxTh3pLitaEZqyNBth+kAYDGwUN9bFo8rdGd4DxlyIV3QZvnbw
-fM4VYdDtX62Ymvh6NFSOO3//RKi8dwfw7/RB0uZt0wT4VeXFff95xFV74mYPfrPK
-MTNW/IWD0E9Xcl+dAXcspS4TJQD6p/R3gVLnKniZPc99gBHOqzIj44WHluv+B1P+
-xEPyuJ/PMV2XDoi5HyLMIhavXulMQn/jIWFkpvHmGhnng4ENNOi0h8gfi5BeDDbB
-A8PAKf0GhPfD7FN5zAQE1Z1HgnKEyw/VXM4lKrBiXVzLKjbmgpcRmT9AnVNnWmmZ
-8VvaRRdUYtISkWDVcXD4dNB+BcoEmCNAKNFWoIbeReCpxAyCPEPzUNZ2oMNNjwAU
-dWqObrpgVFqPixyUxkUEV47tcJFQ27zmCIGgk2Qp+mD7/AmeUWI798AenlNu6er0
-YA4hCxHlUBW1Qsnq2JIsElCgJ3vm2GL0A+5U5cekVUI9Druvg1FurrKVoG9k+zil
-GaTw3/XckogJO1/QKDwkK+vxUw5MqFVY+uC8FlmvprAxrgwKWZRNO4fEcZsEMsVs
-1Fz/B4wCvdyCJPJn5Aqt
-=5WGJ
------END PGP SIGNATURE-----
-
---9CW79Qw4kfGPmG0m3fcNcipxqToIun4nr--
-
+Could you resend missing bits rebased to current head?
 
