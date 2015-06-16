@@ -1,27 +1,27 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Z4muO-0002Xt-RJ
-	for mharc-grub-devel@gnu.org; Tue, 16 Jun 2015 05:11:53 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:45550)
+	id 1Z4muL-0002Qu-9c
+	for mharc-grub-devel@gnu.org; Tue, 16 Jun 2015 05:11:49 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:45508)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <grub@jelmail.com>) id 1Z4muJ-0002Oq-Oh
-	for grub-devel@gnu.org; Tue, 16 Jun 2015 05:11:50 -0400
-Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <grub@jelmail.com>) id 1Z4muG-0000Xb-Uw
+	(envelope-from <grub@jelmail.com>) id 1Z4muI-0002NB-Fp
 	for grub-devel@gnu.org; Tue, 16 Jun 2015 05:11:47 -0400
-Received: from johnlane.plus.com ([212.159.104.145]:63701
+Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
+	(envelope-from <grub@jelmail.com>) id 1Z4muH-0000Xp-4T
+	for grub-devel@gnu.org; Tue, 16 Jun 2015 05:11:46 -0400
+Received: from johnlane.plus.com ([212.159.104.145]:63712
 	helo=sodium.amajohn.co.uk) by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <grub@jelmail.com>) id 1Z4muG-0000Wh-90
-	for grub-devel@gnu.org; Tue, 16 Jun 2015 05:11:44 -0400
+	(envelope-from <grub@jelmail.com>) id 1Z4muG-0000XO-Th
+	for grub-devel@gnu.org; Tue, 16 Jun 2015 05:11:45 -0400
 Received: by sodium.amajohn.co.uk (Postfix, from userid 1000)
-	id 480D58B1; Tue, 16 Jun 2015 10:11:43 +0100 (BST)
+	id 2F3DF8B5; Tue, 16 Jun 2015 10:11:44 +0100 (BST)
 Received: from hydrogen.amajohn.co.uk (hydrogen.amajohn.co.uk [10.0.200.1])
-	by sodium.amajohn.co.uk (Postfix) with ESMTPSA id E41A08A5;
-	Tue, 16 Jun 2015 10:11:42 +0100 (BST)
+	by sodium.amajohn.co.uk (Postfix) with ESMTPSA id D66168AB;
+	Tue, 16 Jun 2015 10:11:43 +0100 (BST)
 From: John Lane <john@lane.uk.net>
 To: grub-devel@gnu.org
-Subject: [PATCH 3/4] Cryptomount support plain dm-crypt
-Date: Tue, 16 Jun 2015 10:11:14 +0100
-Message-Id: <1434445875-6846-4-git-send-email-john@lane.uk.net>
+Subject: [PATCH 4/4] Cryptomount support for hyphens in UUID
+Date: Tue, 16 Jun 2015 10:11:15 +0100
+Message-Id: <1434445875-6846-5-git-send-email-john@lane.uk.net>
 X-Mailer: git-send-email 2.1.2
 In-Reply-To: <1434445875-6846-1-git-send-email-john@lane.uk.net>
 References: <1434445875-6846-1-git-send-email-john@lane.uk.net>
@@ -41,638 +41,70 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 16 Jun 2015 09:11:50 -0000
+X-List-Received-Date: Tue, 16 Jun 2015 09:11:48 -0000
 
 ---
- grub-core/disk/cryptodisk.c | 298 +++++++++++++++++++++++++++++++++++++++++++-
- grub-core/disk/luks.c       | 205 +-----------------------------
- include/grub/cryptodisk.h   |   8 ++
- 3 files changed, 309 insertions(+), 202 deletions(-)
+ grub-core/disk/cryptodisk.c | 9 +++++++++
+ grub-core/disk/luks.c       | 1 +
+ include/grub/cryptodisk.h   | 3 +++
+ 3 files changed, 13 insertions(+)
 
 diff --git a/grub-core/disk/cryptodisk.c b/grub-core/disk/cryptodisk.c
-index fbe7db9..c519c55 100644
+index c519c55..b800d6f 100644
 --- a/grub-core/disk/cryptodisk.c
 +++ b/grub-core/disk/cryptodisk.c
-@@ -45,6 +45,11 @@ static const struct grub_arg_option options[] =
-     {"key-size", 'K', 0, N_("Set key size (bits)"), 0, ARG_TYPE_INT},
-     {"keyfile-offset", 'O', 0, N_("Key file offset (bytes)"), 0, ARG_TYPE_INT},
-     {"keyfile-size", 'S', 0, N_("Key file data size (bytes)"), 0, ARG_TYPE_INT},
-+    {"plain", 'p', 0, N_("Plain (no LUKS header)"), 0, ARG_TYPE_NONE},
-+    {"cipher", 'c', 0, N_("Plain mode cipher"), 0, ARG_TYPE_STRING},
-+    {"digest", 'd', 0, N_("Plain mode passphrase digest (hash)"), 0, ARG_TYPE_STRING},
-+    {"offset", 'o', 0, N_("Plain mode data sector offset"), 0, ARG_TYPE_INT},
-+    {"size", 's', 0, N_("Size of raw device (sectors, defaults to whole device)"), 0, ARG_TYPE_INT},
-     {0, 0, 0, 0, 0, 0}
-   };
- 
-@@ -928,6 +933,48 @@ grub_cryptodisk_scan_device (const char *name,
-   return have_it && search_uuid ? 1 : 0;
+@@ -113,6 +113,13 @@ gf_mul_be (grub_uint8_t *o, const grub_uint8_t *a, const grub_uint8_t *b)
+     }
  }
  
-+/* Hashes a passphrase into a key and stores it with cipher. */
-+static gcry_err_code_t
-+set_passphrase (grub_cryptodisk_t dev, grub_size_t keysize, const char *passphrase)
++void
++grub_cryptodisk_uuid_dehyphenate(char *uuid)
 +{
-+  grub_uint8_t derived_hash[GRUB_CRYPTODISK_MAX_KEYLEN * 2], *dh = derived_hash;
-+  char *p;
-+  unsigned int round, i;
-+  unsigned int len, size;
-+
-+  /* Need no passphrase if there's no key */
-+  if (keysize == 0)
-+    return GPG_ERR_INV_KEYLEN;
-+
-+  /* Hack to support the "none" hash */
-+  if (dev->hash)
-+    len = dev->hash->mdlen;
-+  else
-+    len = grub_strlen (passphrase);
-+
-+  if (keysize > GRUB_CRYPTODISK_MAX_KEYLEN || len > GRUB_CRYPTODISK_MAX_KEYLEN)
-+    return GPG_ERR_INV_KEYLEN;
-+
-+  p = grub_malloc (grub_strlen (passphrase) + 2 + keysize / len);
-+  if (!p)
-+    return grub_errno;
-+
-+  for (round = 0, size = keysize; size; round++, dh += len, size -= len)
-+    {
-+      for (i = 0; i < round; i++)
-+	p[i] = 'A';
-+
-+      grub_strcpy (p + i, passphrase);
-+
-+      if (len > size)
-+	len = size;
-+
-+      grub_crypto_hash (dev->hash, dh, p, grub_strlen (p));
-+    }
-+
-+  return grub_cryptodisk_setkey (dev, derived_hash, keysize);
++  char *s, *d;
++  for (s=d=uuid;(*d=*s);d+=(*s++!='-'));
 +}
 +
- static grub_err_t
- grub_cmd_cryptomount (grub_extcmd_context_t ctxt, int argc, char **args)
- {
-@@ -1033,7 +1080,64 @@ grub_cmd_cryptomount (grub_extcmd_context_t ctxt, int argc, char **args)
- 	  return GRUB_ERR_NONE;
- 	}
+ static gcry_err_code_t
+ grub_crypto_pcbc_decrypt (grub_crypto_cipher_handle_t cipher,
+ 			 void *out, void *in, grub_size_t size,
+@@ -506,6 +513,7 @@ grub_cryptodisk_open (const char *name, grub_disk_t disk)
  
--      err = grub_cryptodisk_scan_device_real (args[0], disk);
-+      if (state[8].set) /* Plain mode */
-+        {
-+          char *cipher;
-+          char *mode;
-+          char *digest;
-+          int offset, size, key_size;
-+
-+          cipher = grub_strdup (state[9].set ? state[9].arg : GRUB_CRYPTODISK_PLAIN_CIPHER);
-+          digest = grub_strdup (state[10].set ? state[10].arg : GRUB_CRYPTODISK_PLAIN_DIGEST);
-+          offset = state[11].set ? grub_strtoul (state[11].arg, 0, 0) : 0;
-+          size   = state[12].set ? grub_strtoul (state[12].arg, 0, 0) : 0;
-+          key_size = ( state[5].set ? grub_strtoul (state[5].arg, 0, 0) \
-+			             : GRUB_CRYPTODISK_PLAIN_KEYSIZE ) / 8;
-+
-+          /* no strtok, do it manually */
-+          mode = grub_strchr(cipher,'-');
-+          if (!mode)
-+            return GRUB_ERR_BAD_ARGUMENT;
-+          else
-+            *mode++ = 0;
-+
-+          grub_printf ("\nCipher='%s' mode='%s'\n", cipher, mode);
-+          dev = grub_cryptodisk_create (disk, NULL, cipher, mode, digest);
-+
-+          dev->offset = offset;
-+	  if (size) dev->total_length = size;
-+
-+          if (key)
-+	    {
-+              err = grub_cryptodisk_setkey (dev, key, key_size);
-+              if (err)
-+                return err;
-+	    }
-+	  else
-+	    {
-+              char passphrase[GRUB_CRYPTODISK_MAX_PASSPHRASE] = "";
-+
-+              grub_printf_ (N_("Enter passphrase for %s: "), diskname);
-+              if (!grub_password_get (passphrase, GRUB_CRYPTODISK_MAX_PASSPHRASE))
-+                return grub_error (GRUB_ERR_BAD_ARGUMENT, "Passphrase not supplied");
-+
-+              err = set_passphrase (dev, key_size, passphrase);
-+              if (err)
-+                {
-+                  grub_crypto_cipher_close (dev->cipher);
-+                  return err;
-+                }
-+	    }
-+
-+          grub_cryptodisk_insert (dev, diskname, disk);
-+
-+          grub_free (cipher);
-+          grub_free (digest);
-+
-+          err = GRUB_ERR_NONE;
-+        }
-+      else
-+        err = grub_cryptodisk_scan_device_real (args[0], disk);
+   if (grub_memcmp (name, "cryptouuid/", sizeof ("cryptouuid/") - 1) == 0)
+     {
++      grub_cryptodisk_uuid_dehyphenate((char *)name + sizeof ("cryptouuid/"));
+       for (dev = cryptodisk_list; dev != NULL; dev = dev->next)
+ 	if (grub_strcasecmp (name + sizeof ("cryptouuid/") - 1, dev->uuid) == 0)
+ 	  break;
+@@ -1025,6 +1033,7 @@ grub_cmd_cryptomount (grub_extcmd_context_t ctxt, int argc, char **args)
+     {
+       grub_cryptodisk_t dev;
  
-       grub_disk_close (disk);
- 
-@@ -1164,13 +1268,203 @@ struct grub_procfs_entry luks_script =
-   .get_contents = luks_script_get
- };
- 
-+grub_cryptodisk_t
-+grub_cryptodisk_create (grub_disk_t disk, char *uuid,
-+		   char *ciphername, char *ciphermode, char *hashspec)
-+{
-+  grub_cryptodisk_t newdev;
-+  char *cipheriv = NULL;
-+  grub_crypto_cipher_handle_t cipher = NULL, secondary_cipher = NULL;
-+  grub_crypto_cipher_handle_t essiv_cipher = NULL;
-+  const gcry_md_spec_t *hash = NULL, *essiv_hash = NULL;
-+  const struct gcry_cipher_spec *ciph;
-+  grub_cryptodisk_mode_t mode;
-+  grub_cryptodisk_mode_iv_t mode_iv = GRUB_CRYPTODISK_MODE_IV_PLAIN64;
-+  int benbi_log = 0;
-+
-+  if (!uuid)
-+    uuid = (char*)"00000000000000000000000000000000";
-+
-+  ciph = grub_crypto_lookup_cipher_by_name (ciphername);
-+  if (!ciph)
-+    {
-+      grub_error (GRUB_ERR_FILE_NOT_FOUND, "Cipher %s isn't available",
-+		  ciphername);
-+      return NULL;
-+    }
-+
-+  /* Configure the cipher used for the bulk data.  */
-+  cipher = grub_crypto_cipher_open (ciph);
-+  if (!cipher)
-+    return NULL;
-+
-+  /* Configure the cipher mode.  */
-+  if (grub_strcmp (ciphermode, "ecb") == 0)
-+    {
-+      mode = GRUB_CRYPTODISK_MODE_ECB;
-+      mode_iv = GRUB_CRYPTODISK_MODE_IV_PLAIN;
-+      cipheriv = NULL;
-+    }
-+  else if (grub_strcmp (ciphermode, "plain") == 0)
-+    {
-+      mode = GRUB_CRYPTODISK_MODE_CBC;
-+      mode_iv = GRUB_CRYPTODISK_MODE_IV_PLAIN;
-+      cipheriv = NULL;
-+    }
-+  else if (grub_memcmp (ciphermode, "cbc-", sizeof ("cbc-") - 1) == 0)
-+    {
-+      mode = GRUB_CRYPTODISK_MODE_CBC;
-+      cipheriv = ciphermode + sizeof ("cbc-") - 1;
-+    }
-+  else if (grub_memcmp (ciphermode, "pcbc-", sizeof ("pcbc-") - 1) == 0)
-+    {
-+      mode = GRUB_CRYPTODISK_MODE_PCBC;
-+      cipheriv = ciphermode + sizeof ("pcbc-") - 1;
-+    }
-+  else if (grub_memcmp (ciphermode, "xts-", sizeof ("xts-") - 1) == 0)
-+    {
-+      mode = GRUB_CRYPTODISK_MODE_XTS;
-+      cipheriv = ciphermode + sizeof ("xts-") - 1;
-+      secondary_cipher = grub_crypto_cipher_open (ciph);
-+      if (!secondary_cipher)
-+	{
-+	  grub_crypto_cipher_close (cipher);
-+	  return NULL;
-+	}
-+      if (cipher->cipher->blocksize != GRUB_CRYPTODISK_GF_BYTES)
-+	{
-+	  grub_error (GRUB_ERR_BAD_ARGUMENT, "Unsupported XTS block size: %d",
-+		      cipher->cipher->blocksize);
-+	  grub_crypto_cipher_close (cipher);
-+	  grub_crypto_cipher_close (secondary_cipher);
-+	  return NULL;
-+	}
-+      if (secondary_cipher->cipher->blocksize != GRUB_CRYPTODISK_GF_BYTES)
-+	{
-+	  grub_crypto_cipher_close (cipher);
-+	  grub_error (GRUB_ERR_BAD_ARGUMENT, "Unsupported XTS block size: %d",
-+		      secondary_cipher->cipher->blocksize);
-+	  grub_crypto_cipher_close (secondary_cipher);
-+	  return NULL;
-+	}
-+    }
-+  else if (grub_memcmp (ciphermode, "lrw-", sizeof ("lrw-") - 1) == 0)
-+    {
-+      mode = GRUB_CRYPTODISK_MODE_LRW;
-+      cipheriv = ciphermode + sizeof ("lrw-") - 1;
-+      if (cipher->cipher->blocksize != GRUB_CRYPTODISK_GF_BYTES)
-+	{
-+	  grub_error (GRUB_ERR_BAD_ARGUMENT, "Unsupported LRW block size: %d",
-+		      cipher->cipher->blocksize);
-+	  grub_crypto_cipher_close (cipher);
-+	  return NULL;
-+	}
-+    }
-+  else
-+    {
-+      grub_crypto_cipher_close (cipher);
-+      grub_error (GRUB_ERR_BAD_ARGUMENT, "Unknown cipher mode: %s",
-+		  ciphermode);
-+      return NULL;
-+    }
-+
-+  if (cipheriv == NULL);
-+  else if (grub_memcmp (cipheriv, "plain", sizeof ("plain") - 1) == 0)
-+      mode_iv = GRUB_CRYPTODISK_MODE_IV_PLAIN;
-+  else if (grub_memcmp (cipheriv, "plain64", sizeof ("plain64") - 1) == 0)
-+      mode_iv = GRUB_CRYPTODISK_MODE_IV_PLAIN64;
-+  else if (grub_memcmp (cipheriv, "benbi", sizeof ("benbi") - 1) == 0)
-+    {
-+      if (cipher->cipher->blocksize & (cipher->cipher->blocksize - 1)
-+	  || cipher->cipher->blocksize == 0)
-+	grub_error (GRUB_ERR_BAD_ARGUMENT, "Unsupported benbi blocksize: %d",
-+		    cipher->cipher->blocksize);
-+	/* FIXME should we return an error here? */
-+      for (benbi_log = 0;
-+	   (cipher->cipher->blocksize << benbi_log) < GRUB_DISK_SECTOR_SIZE;
-+	   benbi_log++);
-+      mode_iv = GRUB_CRYPTODISK_MODE_IV_BENBI;
-+    }
-+  else if (grub_memcmp (cipheriv, "null", sizeof ("null") - 1) == 0)
-+      mode_iv = GRUB_CRYPTODISK_MODE_IV_NULL;
-+  else if (grub_memcmp (cipheriv, "essiv:", sizeof ("essiv:") - 1) == 0)
-+    {
-+      char *hash_str = cipheriv + 6;
-+
-+      mode_iv = GRUB_CRYPTODISK_MODE_IV_ESSIV;
-+
-+      /* Configure the hash and cipher used for ESSIV.  */
-+      essiv_hash = grub_crypto_lookup_md_by_name (hash_str);
-+      if (!essiv_hash)
-+	{
-+	  grub_crypto_cipher_close (cipher);
-+	  grub_crypto_cipher_close (secondary_cipher);
-+	  grub_error (GRUB_ERR_FILE_NOT_FOUND,
-+		      "Couldn't load %s hash", hash_str);
-+	  return NULL;
-+	}
-+      essiv_cipher = grub_crypto_cipher_open (ciph);
-+      if (!essiv_cipher)
-+	{
-+	  grub_crypto_cipher_close (cipher);
-+	  grub_crypto_cipher_close (secondary_cipher);
-+	  return NULL;
-+	}
-+    }
-+  else
-+    {
-+      grub_crypto_cipher_close (cipher);
-+      grub_crypto_cipher_close (secondary_cipher);
-+      grub_error (GRUB_ERR_BAD_ARGUMENT, "Unknown IV mode: %s",
-+		  cipheriv);
-+      return NULL;
-+    }
-+
-+  /* Configure the passphrase hash (LUKS also uses AF splitter and HMAC).  */
-+  hash = grub_crypto_lookup_md_by_name (hashspec);
-+  if (!hash)
-+    {
-+      grub_crypto_cipher_close (cipher);
-+      grub_crypto_cipher_close (essiv_cipher);
-+      grub_crypto_cipher_close (secondary_cipher);
-+      grub_error (GRUB_ERR_FILE_NOT_FOUND, "Couldn't load %s hash",
-+		  hashspec);
-+      return NULL;
-+    }
-+
-+  newdev = grub_zalloc (sizeof (struct grub_cryptodisk));
-+  if (!newdev)
-+    {
-+      grub_crypto_cipher_close (cipher);
-+      grub_crypto_cipher_close (essiv_cipher);
-+      grub_crypto_cipher_close (secondary_cipher);
-+      return NULL;
-+    }
-+  newdev->cipher = cipher;
-+  newdev->offset = 0;
-+  newdev->source_disk = NULL;
-+  newdev->benbi_log = benbi_log;
-+  newdev->mode = mode;
-+  newdev->mode_iv = mode_iv;
-+  newdev->secondary_cipher = secondary_cipher;
-+  newdev->essiv_cipher = essiv_cipher;
-+  newdev->essiv_hash = essiv_hash;
-+  newdev->hash = hash;
-+  newdev->log_sector_size = 9;
-+  newdev->total_length = grub_disk_get_size (disk) - newdev->offset;
-+  grub_memcpy (newdev->uuid, uuid, sizeof (newdev->uuid));
-+  COMPILE_TIME_ASSERT (sizeof (newdev->uuid) >= sizeof (uuid));
-+
-+  return newdev;
-+}
-+
- static grub_extcmd_t cmd;
- 
- GRUB_MOD_INIT (cryptodisk)
- {
-   grub_disk_dev_register (&grub_cryptodisk_dev);
-   cmd = grub_register_extcmd ("cryptomount", grub_cmd_cryptomount, 0,
--			      N_("SOURCE|-u UUID|-a|-b|-H file"),
-+			      N_("SOURCE|-u UUID|-a|-b|-H file|-p -c cipher -d digest"),
- 			      N_("Mount a crypto device."), options);
-   grub_procfs_register ("luks_script", &luks_script);
- }
++      grub_cryptodisk_uuid_dehyphenate(args[0]);
+       dev = grub_cryptodisk_get_by_uuid (args[0]);
+       if (dev)
+ 	{
 diff --git a/grub-core/disk/luks.c b/grub-core/disk/luks.c
-index 0d0db9d..069e72c 100644
+index 069e72c..0e570cf 100644
 --- a/grub-core/disk/luks.c
 +++ b/grub-core/disk/luks.c
-@@ -30,8 +30,6 @@
- 
- GRUB_MOD_LICENSE ("GPLv3+");
- 
--#define MAX_PASSPHRASE 256
--
- #define LUKS_KEY_ENABLED  0x00AC71F3
- 
- /* On disk LUKS header */
-@@ -70,21 +68,11 @@ configure_ciphers (grub_disk_t disk, const char *check_uuid,
- 		   int check_boot, grub_file_t hdr)
- {
-   grub_cryptodisk_t newdev;
--  const char *iptr;
-   struct grub_luks_phdr header;
--  char *optr;
-   char uuid[sizeof (header.uuid) + 1];
-   char ciphername[sizeof (header.cipherName) + 1];
-   char ciphermode[sizeof (header.cipherMode) + 1];
--  char *cipheriv = NULL;
-   char hashspec[sizeof (header.hashSpec) + 1];
--  grub_crypto_cipher_handle_t cipher = NULL, secondary_cipher = NULL;
--  grub_crypto_cipher_handle_t essiv_cipher = NULL;
--  const gcry_md_spec_t *hash = NULL, *essiv_hash = NULL;
--  const struct gcry_cipher_spec *ciph;
--  grub_cryptodisk_mode_t mode;
--  grub_cryptodisk_mode_iv_t mode_iv = GRUB_CRYPTODISK_MODE_IV_PLAIN64;
--  int benbi_log = 0;
-   grub_err_t err;
- 
-   err = GRUB_ERR_NONE;
-@@ -114,21 +102,6 @@ configure_ciphers (grub_disk_t disk, const char *check_uuid,
-       || grub_be_to_cpu16 (header.version) != 1)
-     return NULL;
- 
--  optr = uuid;
--  for (iptr = header.uuid; iptr < &header.uuid[ARRAY_SIZE (header.uuid)];
--       iptr++)
--    {
--      if (*iptr != '-')
--	*optr++ = *iptr;
--    }
--  *optr = 0;
--
--  if (check_uuid && grub_strcasecmp (check_uuid, uuid) != 0)
--    {
--      grub_dprintf ("luks", "%s != %s\n", uuid, check_uuid);
--      return NULL;
--    }
--
-   /* Make sure that strings are null terminated.  */
-   grub_memcpy (ciphername, header.cipherName, sizeof (header.cipherName));
-   ciphername[sizeof (header.cipherName)] = 0;
-@@ -139,184 +112,16 @@ configure_ciphers (grub_disk_t disk, const char *check_uuid,
+@@ -111,6 +111,7 @@ configure_ciphers (grub_disk_t disk, const char *check_uuid,
+   hashspec[sizeof (header.hashSpec)] = 0;
    grub_memcpy (uuid, header.uuid, sizeof (header.uuid));
    uuid[sizeof (header.uuid)] = 0;
++  grub_cryptodisk_uuid_dehyphenate (uuid);
  
--  ciph = grub_crypto_lookup_cipher_by_name (ciphername);
--  if (!ciph)
--    {
--      grub_error (GRUB_ERR_FILE_NOT_FOUND, "Cipher %s isn't available",
--		  ciphername);
--      return NULL;
--    }
--
--  /* Configure the cipher used for the bulk data.  */
--  cipher = grub_crypto_cipher_open (ciph);
--  if (!cipher)
--    return NULL;
--
--  if (grub_be_to_cpu32 (header.keyBytes) > 1024)
--    {
--      grub_error (GRUB_ERR_BAD_ARGUMENT, "invalid keysize %d",
--		  grub_be_to_cpu32 (header.keyBytes));
--      grub_crypto_cipher_close (cipher);
--      return NULL;
--    }
--
--  /* Configure the cipher mode.  */
--  if (grub_strcmp (ciphermode, "ecb") == 0)
--    {
--      mode = GRUB_CRYPTODISK_MODE_ECB;
--      mode_iv = GRUB_CRYPTODISK_MODE_IV_PLAIN;
--      cipheriv = NULL;
--    }
--  else if (grub_strcmp (ciphermode, "plain") == 0)
--    {
--      mode = GRUB_CRYPTODISK_MODE_CBC;
--      mode_iv = GRUB_CRYPTODISK_MODE_IV_PLAIN;
--      cipheriv = NULL;
--    }
--  else if (grub_memcmp (ciphermode, "cbc-", sizeof ("cbc-") - 1) == 0)
--    {
--      mode = GRUB_CRYPTODISK_MODE_CBC;
--      cipheriv = ciphermode + sizeof ("cbc-") - 1;
--    }
--  else if (grub_memcmp (ciphermode, "pcbc-", sizeof ("pcbc-") - 1) == 0)
--    {
--      mode = GRUB_CRYPTODISK_MODE_PCBC;
--      cipheriv = ciphermode + sizeof ("pcbc-") - 1;
--    }
--  else if (grub_memcmp (ciphermode, "xts-", sizeof ("xts-") - 1) == 0)
--    {
--      mode = GRUB_CRYPTODISK_MODE_XTS;
--      cipheriv = ciphermode + sizeof ("xts-") - 1;
--      secondary_cipher = grub_crypto_cipher_open (ciph);
--      if (!secondary_cipher)
--	{
--	  grub_crypto_cipher_close (cipher);
--	  return NULL;
--	}
--      if (cipher->cipher->blocksize != GRUB_CRYPTODISK_GF_BYTES)
--	{
--	  grub_error (GRUB_ERR_BAD_ARGUMENT, "Unsupported XTS block size: %d",
--		      cipher->cipher->blocksize);
--	  grub_crypto_cipher_close (cipher);
--	  grub_crypto_cipher_close (secondary_cipher);
--	  return NULL;
--	}
--      if (secondary_cipher->cipher->blocksize != GRUB_CRYPTODISK_GF_BYTES)
--	{
--	  grub_crypto_cipher_close (cipher);
--	  grub_error (GRUB_ERR_BAD_ARGUMENT, "Unsupported XTS block size: %d",
--		      secondary_cipher->cipher->blocksize);
--	  grub_crypto_cipher_close (secondary_cipher);
--	  return NULL;
--	}
--    }
--  else if (grub_memcmp (ciphermode, "lrw-", sizeof ("lrw-") - 1) == 0)
--    {
--      mode = GRUB_CRYPTODISK_MODE_LRW;
--      cipheriv = ciphermode + sizeof ("lrw-") - 1;
--      if (cipher->cipher->blocksize != GRUB_CRYPTODISK_GF_BYTES)
--	{
--	  grub_error (GRUB_ERR_BAD_ARGUMENT, "Unsupported LRW block size: %d",
--		      cipher->cipher->blocksize);
--	  grub_crypto_cipher_close (cipher);
--	  return NULL;
--	}
--    }
--  else
--    {
--      grub_crypto_cipher_close (cipher);
--      grub_error (GRUB_ERR_BAD_ARGUMENT, "Unknown cipher mode: %s",
--		  ciphermode);
--      return NULL;
--    }
--
--  if (cipheriv == NULL);
--  else if (grub_memcmp (cipheriv, "plain", sizeof ("plain") - 1) == 0)
--      mode_iv = GRUB_CRYPTODISK_MODE_IV_PLAIN;
--  else if (grub_memcmp (cipheriv, "plain64", sizeof ("plain64") - 1) == 0)
--      mode_iv = GRUB_CRYPTODISK_MODE_IV_PLAIN64;
--  else if (grub_memcmp (cipheriv, "benbi", sizeof ("benbi") - 1) == 0)
--    {
--      if (cipher->cipher->blocksize & (cipher->cipher->blocksize - 1)
--	  || cipher->cipher->blocksize == 0)
--	grub_error (GRUB_ERR_BAD_ARGUMENT, "Unsupported benbi blocksize: %d",
--		    cipher->cipher->blocksize);
--	/* FIXME should we return an error here? */
--      for (benbi_log = 0; 
--	   (cipher->cipher->blocksize << benbi_log) < GRUB_DISK_SECTOR_SIZE;
--	   benbi_log++);
--      mode_iv = GRUB_CRYPTODISK_MODE_IV_BENBI;
--    }
--  else if (grub_memcmp (cipheriv, "null", sizeof ("null") - 1) == 0)
--      mode_iv = GRUB_CRYPTODISK_MODE_IV_NULL;
--  else if (grub_memcmp (cipheriv, "essiv:", sizeof ("essiv:") - 1) == 0)
--    {
--      char *hash_str = cipheriv + 6;
--
--      mode_iv = GRUB_CRYPTODISK_MODE_IV_ESSIV;
--
--      /* Configure the hash and cipher used for ESSIV.  */
--      essiv_hash = grub_crypto_lookup_md_by_name (hash_str);
--      if (!essiv_hash)
--	{
--	  grub_crypto_cipher_close (cipher);
--	  grub_crypto_cipher_close (secondary_cipher);
--	  grub_error (GRUB_ERR_FILE_NOT_FOUND,
--		      "Couldn't load %s hash", hash_str);
--	  return NULL;
--	}
--      essiv_cipher = grub_crypto_cipher_open (ciph);
--      if (!essiv_cipher)
--	{
--	  grub_crypto_cipher_close (cipher);
--	  grub_crypto_cipher_close (secondary_cipher);
--	  return NULL;
--	}
--    }
--  else
-+  if (check_uuid && grub_strcasecmp (check_uuid, uuid) != 0)
+   if (check_uuid && grub_strcasecmp (check_uuid, uuid) != 0)
      {
--      grub_crypto_cipher_close (cipher);
--      grub_crypto_cipher_close (secondary_cipher);
--      grub_error (GRUB_ERR_BAD_ARGUMENT, "Unknown IV mode: %s",
--		  cipheriv);
-+      grub_dprintf ("luks", "%s != %s\n", uuid, check_uuid);
-       return NULL;
-     }
- 
--  /* Configure the hash used for the AF splitter and HMAC.  */
--  hash = grub_crypto_lookup_md_by_name (hashspec);
--  if (!hash)
--    {
--      grub_crypto_cipher_close (cipher);
--      grub_crypto_cipher_close (essiv_cipher);
--      grub_crypto_cipher_close (secondary_cipher);
--      grub_error (GRUB_ERR_FILE_NOT_FOUND, "Couldn't load %s hash",
--		  hashspec);
--      return NULL;
--    }
-+  newdev = grub_cryptodisk_create (disk, uuid, ciphername, ciphermode, hashspec);
- 
--  newdev = grub_zalloc (sizeof (struct grub_cryptodisk));
--  if (!newdev)
--    {
--      grub_crypto_cipher_close (cipher);
--      grub_crypto_cipher_close (essiv_cipher);
--      grub_crypto_cipher_close (secondary_cipher);
--      return NULL;
--    }
--  newdev->cipher = cipher;
-   newdev->offset = grub_be_to_cpu32 (header.payloadOffset);
--  newdev->source_disk = NULL;
--  newdev->benbi_log = benbi_log;
--  newdev->mode = mode;
--  newdev->mode_iv = mode_iv;
--  newdev->secondary_cipher = secondary_cipher;
--  newdev->essiv_cipher = essiv_cipher;
--  newdev->essiv_hash = essiv_hash;
--  newdev->hash = hash;
--  newdev->log_sector_size = 9;
--  newdev->total_length = grub_disk_get_size (disk) - newdev->offset;
--  grub_memcpy (newdev->uuid, uuid, sizeof (newdev->uuid));
-   newdev->modname = "luks";
--  COMPILE_TIME_ASSERT (sizeof (newdev->uuid) >= sizeof (uuid));
- 
-   return newdev;
- }
-@@ -331,7 +136,7 @@ luks_recover_key (grub_disk_t source,
-   struct grub_luks_phdr header;
-   grub_size_t keysize;
-   grub_uint8_t *split_key = NULL;
--  char interactive_passphrase[MAX_PASSPHRASE] = "";
-+  char interactive_passphrase[GRUB_CRYPTODISK_MAX_PASSPHRASE] = "";
-   grub_uint8_t *passphrase;
-   grub_size_t passphrase_length;
-   grub_uint8_t candidate_digest[sizeof (header.mkDigest)];
-@@ -385,7 +190,7 @@ luks_recover_key (grub_disk_t source,
-       grub_printf_ (N_("Enter passphrase for %s%s%s (%s): "), source->name,
- 		    source->partition ? "," : "", tmp ? : "", dev->uuid);
-       grub_free (tmp);
--      if (!grub_password_get (interactive_passphrase, MAX_PASSPHRASE))
-+      if (!grub_password_get (interactive_passphrase, GRUB_CRYPTODISK_MAX_PASSPHRASE))
-         {
-           grub_free (split_key);
-           return grub_error (GRUB_ERR_BAD_ARGUMENT, "Passphrase not supplied");
 diff --git a/include/grub/cryptodisk.h b/include/grub/cryptodisk.h
-index 0299625..4076412 100644
+index 4076412..cfb0f0d 100644
 --- a/include/grub/cryptodisk.h
 +++ b/include/grub/cryptodisk.h
-@@ -54,9 +54,14 @@ typedef enum
- #define GRUB_CRYPTODISK_GF_LOG_BYTES (GRUB_CRYPTODISK_GF_LOG_SIZE - 3)
- #define GRUB_CRYPTODISK_GF_BYTES (1U << GRUB_CRYPTODISK_GF_LOG_BYTES)
- #define GRUB_CRYPTODISK_MAX_KEYLEN 128
-+#define GRUB_CRYPTODISK_MAX_PASSPHRASE 256
+@@ -167,4 +167,7 @@ grub_cryptodisk_t grub_cryptodisk_get_by_source_disk (grub_disk_t disk);
+ grub_cryptodisk_t grub_cryptodisk_create (grub_disk_t disk, char *uuid,
+ 				   char *ciphername, char *ciphermode, char *digest);
  
- #define GRUB_CRYPTODISK_MAX_KEYFILE_SIZE 8192
- 
-+#define GRUB_CRYPTODISK_PLAIN_CIPHER  "aes-cbc-essiv:sha256"
-+#define GRUB_CRYPTODISK_PLAIN_DIGEST  "ripemd160"
-+#define GRUB_CRYPTODISK_PLAIN_KEYSIZE 256
-+
- struct grub_cryptodisk;
- 
- typedef gcry_err_code_t
-@@ -159,4 +164,7 @@ grub_util_get_geli_uuid (const char *dev);
- grub_cryptodisk_t grub_cryptodisk_get_by_uuid (const char *uuid);
- grub_cryptodisk_t grub_cryptodisk_get_by_source_disk (grub_disk_t disk);
- 
-+grub_cryptodisk_t grub_cryptodisk_create (grub_disk_t disk, char *uuid,
-+				   char *ciphername, char *ciphermode, char *digest);
++void
++grub_cryptodisk_uuid_dehyphenate(char *uuid);
 +
  #endif
 -- 
