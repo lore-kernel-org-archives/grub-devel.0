@@ -1,39 +1,62 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Z4nnV-0000Te-Jl
-	for mharc-grub-devel@gnu.org; Tue, 16 Jun 2015 06:08:49 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:45859)
+	id 1Z4q6w-00009O-E9
+	for mharc-grub-devel@gnu.org; Tue, 16 Jun 2015 08:37:02 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:45483)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <grub@jelmail.com>) id 1Z4nnS-0000Pd-Fu
-	for grub-devel@gnu.org; Tue, 16 Jun 2015 06:08:47 -0400
+	(envelope-from <pfsmorigo@linux.vnet.ibm.com>) id 1Z4q6s-0008V7-MT
+	for grub-devel@gnu.org; Tue, 16 Jun 2015 08:36:59 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <grub@jelmail.com>) id 1Z4nnP-0006yO-PH
-	for grub-devel@gnu.org; Tue, 16 Jun 2015 06:08:46 -0400
-Received: from johnlane.plus.com ([212.159.104.145]:65472
-	helo=sodium.amajohn.co.uk) by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <grub@jelmail.com>) id 1Z4nQk-0001lJ-EX
-	for grub-devel@gnu.org; Tue, 16 Jun 2015 05:45:18 -0400
-Received: by sodium.amajohn.co.uk (Postfix, from userid 1000)
-	id C5D6C8A5; Tue, 16 Jun 2015 10:45:16 +0100 (BST)
-Received: from [10.0.200.1] (hydrogen.amajohn.co.uk [10.0.200.1])
-	by sodium.amajohn.co.uk (Postfix) with ESMTPSA id 38997841
-	for <grub-devel@gnu.org>; Tue, 16 Jun 2015 10:45:16 +0100 (BST)
-Message-ID: <557FF025.2080604@jelmail.com>
-Date: Tue, 16 Jun 2015 10:45:09 +0100
-From: John Lane <grub@jelmail.com>
+	(envelope-from <pfsmorigo@linux.vnet.ibm.com>) id 1Z4q6p-0007EF-6J
+	for grub-devel@gnu.org; Tue, 16 Jun 2015 08:36:58 -0400
+Received: from e24smtp04.br.ibm.com ([32.104.18.25]:42663)
+	by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <pfsmorigo@linux.vnet.ibm.com>) id 1Z4q6o-0007CB-PR
+	for grub-devel@gnu.org; Tue, 16 Jun 2015 08:36:55 -0400
+Received: from /spool/local
+	by e24smtp04.br.ibm.com with IBM ESMTP SMTP Gateway: Authorized Use
+	Only! Violators will be prosecuted
+	for <grub-devel@gnu.org> from <pfsmorigo@linux.vnet.ibm.com>;
+	Tue, 16 Jun 2015 09:36:49 -0300
+Received: from d24dlp01.br.ibm.com (9.18.248.204)
+	by e24smtp04.br.ibm.com (10.172.0.140) with IBM ESMTP SMTP Gateway:
+	Authorized Use Only! Violators will be prosecuted; 
+	Tue, 16 Jun 2015 09:36:48 -0300
+X-Helo: d24dlp01.br.ibm.com
+X-MailFrom: pfsmorigo@linux.vnet.ibm.com
+X-RcptTo: grub-devel@gnu.org
+Received: from d24relay03.br.ibm.com (d24relay03.br.ibm.com [9.13.184.25])
+	by d24dlp01.br.ibm.com (Postfix) with ESMTP id 5DD483520054
+	for <grub-devel@gnu.org>; Tue, 16 Jun 2015 08:35:43 -0400 (EDT)
+Received: from d24av03.br.ibm.com (d24av03.br.ibm.com [9.8.31.95])
+	by d24relay03.br.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
+	t5GCZZEw59113624
+	for <grub-devel@gnu.org>; Tue, 16 Jun 2015 09:35:35 -0300
+Received: from d24av03.br.ibm.com (localhost [127.0.0.1])
+	by d24av03.br.ibm.com (8.14.4/8.14.4/NCO v10.0 AVout) with ESMTP id
+	t5GCakqY021920
+	for <grub-devel@gnu.org>; Tue, 16 Jun 2015 09:36:46 -0300
+Received: from [9.78.149.83] ([9.78.149.83])
+	by d24av03.br.ibm.com (8.14.4/8.14.4/NCO v10.0 AVin) with ESMTP id
+	t5GCajpS021887; Tue, 16 Jun 2015 09:36:46 -0300
+Message-ID: <5580185D.4020902@linux.vnet.ibm.com>
+Date: Tue, 16 Jun 2015 09:36:45 -0300
+From: Paulo Flabiano Smorigo <pfsmorigo@linux.vnet.ibm.com>
 User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:31.0) Gecko/20100101 Thunderbird/31.1.2
+	rv:31.0) Gecko/20100101 Thunderbird/31.7.0
 MIME-Version: 1.0
-To: grub-devel@gnu.org
-Subject: Re: [PATCH 3/4] Cryptomount support plain dm-crypt
-References: <1434445875-6846-1-git-send-email-john@lane.uk.net>
-	<1434445875-6846-4-git-send-email-john@lane.uk.net>
-In-Reply-To: <1434445875-6846-4-git-send-email-john@lane.uk.net>
-Content-Type: multipart/signed; micalg=pgp-sha1;
-	protocol="application/pgp-signature";
-	boundary="ipWiEDeJhKw4G5lltl0m3tR3rj33CfXXF"
-X-Outbound-Checked: Yes
+To: Andrei Borzenkov <arvidjaar@gmail.com>
+Subject: Re: [RFC PATCH 0/3] grub powerpc64 little-endian enablement
+References: <1409255765-3209-1-git-send-email-pfsmorigo@linux.vnet.ibm.com>
+	<20150615201508.65201eb9@opensuse.site>
+In-Reply-To: <20150615201508.65201eb9@opensuse.site>
+Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-TM-AS-MML: disable
+X-Content-Scanned: Fidelis XPS MAILER
+x-cbid: 15061612-0029-0000-0000-000003CC3BAB
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
-X-Received-From: 212.159.104.145
+X-Received-From: 32.104.18.25
+Cc: grub-devel@gnu.org, Paulo Flabiano Smorigo <pfsmorigo@br.ibm.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -46,54 +69,58 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 16 Jun 2015 10:08:47 -0000
+X-List-Received-Date: Tue, 16 Jun 2015 12:36:59 -0000
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---ipWiEDeJhKw4G5lltl0m3tR3rj33CfXXF
-Content-Type: text/plain; charset=windows-1252
-Content-Transfer-Encoding: quoted-printable
+On 2015-06-15 14:15, Andrei Borzenkov wrote:
+> В Thu, 28 Aug 2014 16:56:02 -0300
+> Paulo Flabiano Smorigo <pfsmorigo@linux.vnet.ibm.com> пишет:
+>
+>> From: Paulo Flabiano Smorigo <pfsmorigo@br.ibm.com>
+>>
+>> Hi,
+>>
+>> At the beginning of the year we provide a patchset that enabled GRUB for
+>> little-endian PowerPC. Our approach at the time was to build GRUB itself and
+>> its tools in 64-bit little-endian. One of the reasons of build in 64-bit is
+>> to avoid 32-bit dependencies in the distro and build a system entirely 64-bit.
+>>
+>> This patchset was not welcomed at the time because it would bring a
+>> high-maintainance-cost, without real gain since it could just be cross-compiled.
+>>
+>> After that, Brent Baude, Vladmir (phcoder) and I started to work in a solution
+>> that would cross-compile but without 32-bit dependencies. This patchset is the
+>> result of this new approach. It's based on the work of Brent Baude, Vladimir
+>> (phcoder), and Tomohiro.
+>>
+>> It can be devided in two parts:
+>>
+>>    1) Skip libgcc dependency just for ppc64el (patch 1 and 2);
+>
+> This is now default for all platforms
+>
+>>    2) Check elf endianess and byteswap if necessary (patch 3);
+>>
+>
+> That's still pending.
 
-A little explanation of what the patch does; most of the code in this
-patch already existed.
+Yes, I'm aware of that. :)
 
-I extracted the in-line code from "luks.c" that creates the crypto disk
-into a new cryptomount function called "grub_cryptodisk_create" that is
-then used by the luks module and is also avilable to the cryptomount
-module.
+>
+>> The result is GRUB itself in 32-bit BE and its tools in 64-bit LE. This solution
+>> satisfies the needs of the distros. I tested it in three different distros, in
+>> both endianess and it's fine.
+>>
+>> If thoses patches were accepted we will have an official solution. Nowadays,
+>> distros are taking diffrent approachs. Some of then are using the original
+>> solutions and others are using cross-compiler.
+>>
+>
+> Could you resend missing bits rebased to current head?
+>
+Sure thing. I'll review it once more and send it to the ML later this week.
 
-I extracted the "set_passphrase" function from the "devmapper.c"
-committed (e7f405ab) in the "peter/devmapper" branch so that I could use
-it in cryptomount to hash a manually entered passphrase.
-
-I then wrote some additional options and a small block of code to
-implement plain mode using the above.
-
-
-
-
---ipWiEDeJhKw4G5lltl0m3tR3rj33CfXXF
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v2
-
-iQIcBAEBAgAGBQJVf/ArAAoJEGnTYCRabxPGm5wP/iDWy7Oc8alEfeKWJKiYMpK1
-7McDJhttCK9zdNrkQwc5Qshqm1wnm46myJbuiMo19kYc1JWwmk+ZPWP+bx97yIm7
-pn2epYdRe07mOstqpqxrWEQOlfmfgz11YjVb3yZnxl8Zf8J4V+y1HB/XrZ+XfuLr
-ISRAQpWmxg9fthQqQTjXfWtE4qe73/A3yQd0SGnmIgzySxi+NSK/Dig1SWCSAWn/
-y3rzPhZd+Epgj1CerzTwZWxzBiSoOlusF1ST4CC7t4Ut9sewbd+txz4S+ivjW+o5
-gtL4WZ5FMt3Z7qXhYMisEkzkaX0hdY0i/irBriAZdDy70bK7o7C4q41qse4ixNNn
-zRDPpuI7QtqjpBYVyvJMfQKZvO5GkdrtAhOikJPvcM6JKmaj3AJQmunRoZs25odn
-16M9MqlbhK/HqZeJoctX0u9GcDKyQgkuRgG0juE39SsUe+30vz3CWnfiMMnBZ2Qh
-Lrk5MGQU+dbx8Dho31aOcUHL3OEZCLz1OKlL7yC8dzqThYCMz2FoCiySX804WZgq
-inxwMJ9ck0ZnJ9EMVrcFIjxmqwvgDl/YqkAn8mCGHtn9X/i9pTmcIwWkkIBlzAzq
-VX8ow5x+dpmmzgK81cqNL1Glc+JCXZ96l9OlUHbF6qKOiicfY6nL+9lMcwT0hHkY
-WAywoRuImJQc6x6cO7dD
-=eFjU
------END PGP SIGNATURE-----
-
---ipWiEDeJhKw4G5lltl0m3tR3rj33CfXXF--
+-- 
+Paulo Flabiano Smorigo
+IBM Linux Technology Center
 
 
