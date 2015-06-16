@@ -1,34 +1,39 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Z4muL-0002Qu-9c
-	for mharc-grub-devel@gnu.org; Tue, 16 Jun 2015 05:11:49 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:45508)
+	id 1Z4nnV-0000Te-Jl
+	for mharc-grub-devel@gnu.org; Tue, 16 Jun 2015 06:08:49 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:45859)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <grub@jelmail.com>) id 1Z4muI-0002NB-Fp
-	for grub-devel@gnu.org; Tue, 16 Jun 2015 05:11:47 -0400
+	(envelope-from <grub@jelmail.com>) id 1Z4nnS-0000Pd-Fu
+	for grub-devel@gnu.org; Tue, 16 Jun 2015 06:08:47 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <grub@jelmail.com>) id 1Z4muH-0000Xp-4T
-	for grub-devel@gnu.org; Tue, 16 Jun 2015 05:11:46 -0400
-Received: from johnlane.plus.com ([212.159.104.145]:63712
+	(envelope-from <grub@jelmail.com>) id 1Z4nnP-0006yO-PH
+	for grub-devel@gnu.org; Tue, 16 Jun 2015 06:08:46 -0400
+Received: from johnlane.plus.com ([212.159.104.145]:65472
 	helo=sodium.amajohn.co.uk) by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <grub@jelmail.com>) id 1Z4muG-0000XO-Th
-	for grub-devel@gnu.org; Tue, 16 Jun 2015 05:11:45 -0400
+	(envelope-from <grub@jelmail.com>) id 1Z4nQk-0001lJ-EX
+	for grub-devel@gnu.org; Tue, 16 Jun 2015 05:45:18 -0400
 Received: by sodium.amajohn.co.uk (Postfix, from userid 1000)
-	id 2F3DF8B5; Tue, 16 Jun 2015 10:11:44 +0100 (BST)
-Received: from hydrogen.amajohn.co.uk (hydrogen.amajohn.co.uk [10.0.200.1])
-	by sodium.amajohn.co.uk (Postfix) with ESMTPSA id D66168AB;
-	Tue, 16 Jun 2015 10:11:43 +0100 (BST)
-From: John Lane <john@lane.uk.net>
+	id C5D6C8A5; Tue, 16 Jun 2015 10:45:16 +0100 (BST)
+Received: from [10.0.200.1] (hydrogen.amajohn.co.uk [10.0.200.1])
+	by sodium.amajohn.co.uk (Postfix) with ESMTPSA id 38997841
+	for <grub-devel@gnu.org>; Tue, 16 Jun 2015 10:45:16 +0100 (BST)
+Message-ID: <557FF025.2080604@jelmail.com>
+Date: Tue, 16 Jun 2015 10:45:09 +0100
+From: John Lane <grub@jelmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:31.0) Gecko/20100101 Thunderbird/31.1.2
+MIME-Version: 1.0
 To: grub-devel@gnu.org
-Subject: [PATCH 4/4] Cryptomount support for hyphens in UUID
-Date: Tue, 16 Jun 2015 10:11:15 +0100
-Message-Id: <1434445875-6846-5-git-send-email-john@lane.uk.net>
-X-Mailer: git-send-email 2.1.2
-In-Reply-To: <1434445875-6846-1-git-send-email-john@lane.uk.net>
+Subject: Re: [PATCH 3/4] Cryptomount support plain dm-crypt
 References: <1434445875-6846-1-git-send-email-john@lane.uk.net>
+	<1434445875-6846-4-git-send-email-john@lane.uk.net>
+In-Reply-To: <1434445875-6846-4-git-send-email-john@lane.uk.net>
+Content-Type: multipart/signed; micalg=pgp-sha1;
+	protocol="application/pgp-signature";
+	boundary="ipWiEDeJhKw4G5lltl0m3tR3rj33CfXXF"
 X-Outbound-Checked: Yes
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
 X-Received-From: 212.159.104.145
-Cc: John Lane <john@lane.uk.net>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -41,73 +46,54 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 16 Jun 2015 09:11:48 -0000
+X-List-Received-Date: Tue, 16 Jun 2015 10:08:47 -0000
 
----
- grub-core/disk/cryptodisk.c | 9 +++++++++
- grub-core/disk/luks.c       | 1 +
- include/grub/cryptodisk.h   | 3 +++
- 3 files changed, 13 insertions(+)
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+--ipWiEDeJhKw4G5lltl0m3tR3rj33CfXXF
+Content-Type: text/plain; charset=windows-1252
+Content-Transfer-Encoding: quoted-printable
 
-diff --git a/grub-core/disk/cryptodisk.c b/grub-core/disk/cryptodisk.c
-index c519c55..b800d6f 100644
---- a/grub-core/disk/cryptodisk.c
-+++ b/grub-core/disk/cryptodisk.c
-@@ -113,6 +113,13 @@ gf_mul_be (grub_uint8_t *o, const grub_uint8_t *a, const grub_uint8_t *b)
-     }
- }
- 
-+void
-+grub_cryptodisk_uuid_dehyphenate(char *uuid)
-+{
-+  char *s, *d;
-+  for (s=d=uuid;(*d=*s);d+=(*s++!='-'));
-+}
-+
- static gcry_err_code_t
- grub_crypto_pcbc_decrypt (grub_crypto_cipher_handle_t cipher,
- 			 void *out, void *in, grub_size_t size,
-@@ -506,6 +513,7 @@ grub_cryptodisk_open (const char *name, grub_disk_t disk)
- 
-   if (grub_memcmp (name, "cryptouuid/", sizeof ("cryptouuid/") - 1) == 0)
-     {
-+      grub_cryptodisk_uuid_dehyphenate((char *)name + sizeof ("cryptouuid/"));
-       for (dev = cryptodisk_list; dev != NULL; dev = dev->next)
- 	if (grub_strcasecmp (name + sizeof ("cryptouuid/") - 1, dev->uuid) == 0)
- 	  break;
-@@ -1025,6 +1033,7 @@ grub_cmd_cryptomount (grub_extcmd_context_t ctxt, int argc, char **args)
-     {
-       grub_cryptodisk_t dev;
- 
-+      grub_cryptodisk_uuid_dehyphenate(args[0]);
-       dev = grub_cryptodisk_get_by_uuid (args[0]);
-       if (dev)
- 	{
-diff --git a/grub-core/disk/luks.c b/grub-core/disk/luks.c
-index 069e72c..0e570cf 100644
---- a/grub-core/disk/luks.c
-+++ b/grub-core/disk/luks.c
-@@ -111,6 +111,7 @@ configure_ciphers (grub_disk_t disk, const char *check_uuid,
-   hashspec[sizeof (header.hashSpec)] = 0;
-   grub_memcpy (uuid, header.uuid, sizeof (header.uuid));
-   uuid[sizeof (header.uuid)] = 0;
-+  grub_cryptodisk_uuid_dehyphenate (uuid);
- 
-   if (check_uuid && grub_strcasecmp (check_uuid, uuid) != 0)
-     {
-diff --git a/include/grub/cryptodisk.h b/include/grub/cryptodisk.h
-index 4076412..cfb0f0d 100644
---- a/include/grub/cryptodisk.h
-+++ b/include/grub/cryptodisk.h
-@@ -167,4 +167,7 @@ grub_cryptodisk_t grub_cryptodisk_get_by_source_disk (grub_disk_t disk);
- grub_cryptodisk_t grub_cryptodisk_create (grub_disk_t disk, char *uuid,
- 				   char *ciphername, char *ciphermode, char *digest);
- 
-+void
-+grub_cryptodisk_uuid_dehyphenate(char *uuid);
-+
- #endif
--- 
-2.1.2
+A little explanation of what the patch does; most of the code in this
+patch already existed.
+
+I extracted the in-line code from "luks.c" that creates the crypto disk
+into a new cryptomount function called "grub_cryptodisk_create" that is
+then used by the luks module and is also avilable to the cryptomount
+module.
+
+I extracted the "set_passphrase" function from the "devmapper.c"
+committed (e7f405ab) in the "peter/devmapper" branch so that I could use
+it in cryptomount to hash a manually entered passphrase.
+
+I then wrote some additional options and a small block of code to
+implement plain mode using the above.
+
+
+
+
+--ipWiEDeJhKw4G5lltl0m3tR3rj33CfXXF
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v2
+
+iQIcBAEBAgAGBQJVf/ArAAoJEGnTYCRabxPGm5wP/iDWy7Oc8alEfeKWJKiYMpK1
+7McDJhttCK9zdNrkQwc5Qshqm1wnm46myJbuiMo19kYc1JWwmk+ZPWP+bx97yIm7
+pn2epYdRe07mOstqpqxrWEQOlfmfgz11YjVb3yZnxl8Zf8J4V+y1HB/XrZ+XfuLr
+ISRAQpWmxg9fthQqQTjXfWtE4qe73/A3yQd0SGnmIgzySxi+NSK/Dig1SWCSAWn/
+y3rzPhZd+Epgj1CerzTwZWxzBiSoOlusF1ST4CC7t4Ut9sewbd+txz4S+ivjW+o5
+gtL4WZ5FMt3Z7qXhYMisEkzkaX0hdY0i/irBriAZdDy70bK7o7C4q41qse4ixNNn
+zRDPpuI7QtqjpBYVyvJMfQKZvO5GkdrtAhOikJPvcM6JKmaj3AJQmunRoZs25odn
+16M9MqlbhK/HqZeJoctX0u9GcDKyQgkuRgG0juE39SsUe+30vz3CWnfiMMnBZ2Qh
+Lrk5MGQU+dbx8Dho31aOcUHL3OEZCLz1OKlL7yC8dzqThYCMz2FoCiySX804WZgq
+inxwMJ9ck0ZnJ9EMVrcFIjxmqwvgDl/YqkAn8mCGHtn9X/i9pTmcIwWkkIBlzAzq
+VX8ow5x+dpmmzgK81cqNL1Glc+JCXZ96l9OlUHbF6qKOiicfY6nL+9lMcwT0hHkY
+WAywoRuImJQc6x6cO7dD
+=eFjU
+-----END PGP SIGNATURE-----
+
+--ipWiEDeJhKw4G5lltl0m3tR3rj33CfXXF--
 
 
