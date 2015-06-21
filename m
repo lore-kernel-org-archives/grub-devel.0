@@ -1,36 +1,58 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Z6JBr-0002AT-92
-	for mharc-grub-devel@gnu.org; Sat, 20 Jun 2015 09:52:11 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:50119)
+	id 1Z6dQ6-0006dv-5Q
+	for mharc-grub-devel@gnu.org; Sun, 21 Jun 2015 07:28:14 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:60812)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <scdbackup@gmx.net>) id 1Z6JBo-00027w-R3
-	for grub-devel@gnu.org; Sat, 20 Jun 2015 09:52:09 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1Z6dQ2-0006dZ-Hm
+	for grub-devel@gnu.org; Sun, 21 Jun 2015 07:28:11 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <scdbackup@gmx.net>) id 1Z6JBk-0001lP-PV
-	for grub-devel@gnu.org; Sat, 20 Jun 2015 09:52:08 -0400
-Received: from mout.gmx.net ([212.227.17.20]:62617)
+	(envelope-from <arvidjaar@gmail.com>) id 1Z6dPz-0003rP-9r
+	for grub-devel@gnu.org; Sun, 21 Jun 2015 07:28:10 -0400
+Received: from mail-la0-x231.google.com ([2a00:1450:4010:c03::231]:33017)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <scdbackup@gmx.net>) id 1Z6JBk-0001lL-GA
-	for grub-devel@gnu.org; Sat, 20 Jun 2015 09:52:04 -0400
-Received: from scdbackup.webframe.org ([79.192.81.251]) by mail.gmx.com
-	(mrgmx103) with ESMTPSA (Nemesis) id 0McUnM-1ZNq4X3OKW-00HgHf for
-	<grub-devel@gnu.org>; Sat, 20 Jun 2015 15:52:01 +0200
-Date: Sat, 20 Jun 2015 15:52:24 +0200
-From: "Thomas Schmitt" <scdbackup@gmx.net>
-To: grub-devel@gnu.org
+	(envelope-from <arvidjaar@gmail.com>) id 1Z6dPy-0003rH-VJ
+	for grub-devel@gnu.org; Sun, 21 Jun 2015 07:28:07 -0400
+Received: by laka10 with SMTP id a10so95494424lak.0
+	for <grub-devel@gnu.org>; Sun, 21 Jun 2015 04:28:06 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=date:from:to:cc:subject:message-id:in-reply-to:references
+	:mime-version:content-type;
+	bh=T7DhCN9tiCVuLMunacGnxdN8dBf4cn2YLGTMRUFH5sM=;
+	b=iLJvpKcMMHCA7aiexHyQ0BOjt1JNb+4nTsri2pvo5mBa5UvOkDJCcFfIVNxhRvUa9M
+	qNTR9tU29umFv1muML0BgBNFFs3IJ3RXXwMiVXygpeFcm82of4NbT1XUrJpyXrp5uD6b
+	UYE15o8acF1JS1Mq8jw+MCZYBNMd6k4TDklCRT4jGe0PFctt1miUfz2smilrj6LACmK+
+	vw/CPvwv779HRrdKWVyjZXrzQ/UoNvbvUUkovTxZIO4RvM6eNJY4m1CD2lUStLuPavgE
+	OfvucUdR9enAzvvVS+ijDDpAPFEFzQHQeQUJtY1ahCT/AiILREXX0rQSpMdCxDBJlXzV
+	omBA==
+X-Received: by 10.112.25.10 with SMTP id y10mr25527737lbf.61.1434886086215;
+	Sun, 21 Jun 2015 04:28:06 -0700 (PDT)
+Received: from opensuse.site (ppp91-76-14-38.pppoe.mtu-net.ru. [91.76.14.38])
+	by mx.google.com with ESMTPSA id
+	a7sm3929044lbc.36.2015.06.21.04.28.05
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Sun, 21 Jun 2015 04:28:05 -0700 (PDT)
+Date: Sun, 21 Jun 2015 14:28:03 +0300
+From: Andrei Borzenkov <arvidjaar@gmail.com>
+To: Ross Lagerwall <rosslagerwall@gmail.com>
 Subject: Re: [PATCH] core/partmap: Add El Torito boot catalog parsing
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-References: <CAEaD8JNnxucOgQXQWV=Vdx+6DjxL0uahk7LALE6zGHBCED4-Cg@mail.gmail.com>
-In-Reply-To: <CAEaD8JNnxucOgQXQWV=Vdx+6DjxL0uahk7LALE6zGHBCED4-Cg@mail.gmail.com>
-Message-Id: <67785557686121007363@scdbackup.webframe.org>
-X-Provags-ID: V03:K0:gmZKI6aqNinXCBOmPwnq9tje0WkFRyu7LZmGE/nBHivZOAmKEHV
-	4sb1qaXKmMCyCAvOyHGFfGnM5CuRrpCa6slAQhka+2pl1LoafZyZFewAHHM8Zr92Cx2tpVo
-	zNPRetHwtn6/yP7bTLNRivX2134A0Xbb6aO3GNTDYtSURGiFFP3+Zg58Pssi80b7JKIsWBW
-	8JZH23TE/FWXJWcFav2/g==
-X-UI-Out-Filterresults: notjunk:1;
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic]
-X-Received-From: 212.227.17.20
+Message-ID: <20150621142803.74703084@opensuse.site>
+In-Reply-To: <20150620101647.GA5671@hobo.lan>
+References: <1433672686-774-1-git-send-email-rosslagerwall@gmail.com>
+	<20150608195144.69ed708c@opensuse.site>
+	<20150608173106.GA9456@hobo.lan>
+	<20150608205048.6f36750a@opensuse.site>
+	<20150608182512.GA10375@hobo.lan>
+	<20150608220117.5d8ce61e@opensuse.site>
+	<20150620101647.GA5671@hobo.lan>
+X-Mailer: Claws Mail 3.11.0 (GTK+ 2.24.28; x86_64-suse-linux-gnu)
+MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha1;
+	boundary="Sig_/1.WV10ysv7/aK59Ee5AQzQl";
+	protocol="application/pgp-signature"
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2a00:1450:4010:c03::231
+Cc: grub-devel@gnu.org
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -43,67 +65,176 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 20 Jun 2015 13:52:10 -0000
+X-List-Received-Date: Sun, 21 Jun 2015 11:28:12 -0000
 
-Hi,
+--Sig_/1.WV10ysv7/aK59Ee5AQzQl
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-not that i would want to interfere with GRUB2 development
-decisions. Nevertheless, i have some comments from the view
-of the specs.
+=D0=92 Sat, 20 Jun 2015 11:16:47 +0100
+Ross Lagerwall <rosslagerwall@gmail.com> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
 
-Vladimir Serbinenko wrote:
-> El torito catalog contains bootable binaries.
+>=20
+> GRUB calculates a boot device based on the device path given by the
+> firmware so:
 
-UEFI 2.4 9.3.6.2 "CD-ROM Media Device Path"
-"The CD-ROM Media Device Path is used to define a system partition
- that exists on a CD-ROM. The CD-ROM is assumed to contain an
- ISO-9660 file system and follow the CD-ROM “El Torito” format.
- [...] In EFI the bootable entity is an EFI System Partition that
- is pointed to by the Boot Entry."
+It is not quite true. GRUB will auofill device part if it is not
+present, keeping partition.
 
-According to El Torito 1.0 the boot images may be emulated
-disk-like devices or executable binaries for the given
-platform:
-
-2.0 "ISO-9660 and the Booting Catalog"
-"The image may be virtualized into INT 13 drive number 00 or 80
- for bootable disk emulation, or [... some BIOS shortcut ...].
- The image may also simply be some code which will be loaded at
- boot time (no emulation)."
-
-UEFI pierces a little hole into the theory of running on an
-emulated disk by prescribing the "no emulation" mark in the
-boot catalog which for BIOS means: load and execute binary.
-
-12.3.2.1 "ISO-9660 and El Torito"
-"[...] To boot from a CD-ROM or DVD-ROM in the boot services
- environment, an EFI System partition is stored in a “no emulation”
- mode as defined by the “El Torito” specification. [...]
- EFI differs from “El Torito” “no emulation” mode in that it does
- not load the “no emulation” image into memory and jump to it.
- EFI interprets the “no emulation” image as an EFI system partition."
-
-------------------------------------------------------------------
-
-So i think the general role of an El Torito boot image is not a
-strong reason to reject its view as full flegded EFI system
-partition.
-But i see other reasons to restrict its role to an opaque launcher
-for software in a directory of the ISO:
-
-The El Torito catalog format implies size restriction to 32 MB.
-EFI allows open end by size 0, but that's really not very neat.
-
-I assume the higher boot stages of BIOS and EFI can share a lot of
-GRUB2 software. The GRUB2 software needed for BIOS traditionally
-resides in ISO 9660 directories.
-So it is easier and less error prone to re-use it there rather
-than changing the BIOS boot procedure to finding the ESP and
-using its software.
+> With a normal CD, the firmware gives it something like
+> /ACPI(a3401d0,0)/PCI(1,1)/ATAPI(0,0,0)/CD,1,899,1838) which points to
+> the embedded ESP. GRUB doesn't know how to use that because it doesn't
+> know how to read the El Torito catalog so it just uses the root of the
+> CD as the boot device, i.e. (cd0), so the prefix becomes
+> (cd0)/path/to/grub.
+> With a hybrid USB, the firmware gives it something like
+> /ACPI(a3401d0,0)/PCI(1,1)/ATA(0)/HD(1,MBR,0x769FCE30,172,63488) which
+> GRUB finds and matches with the embedded ESP pointed to by the MBR e.g.
+> (hd0,msdos2), so the prefix becomes (hd0,msdos2)/path/to/grub. In other
+> words, the image will _not_ look at the same place whichever way it is
+> booted.
+>=20
 
 
-Have a nice day :)
+bor@opensuse:~> /usr/sbin/fdisk -l /tmp/usb
 
-Thomas
+Disk /tmp/usb: 10 MiB, 10485760 bytes, 20480 sectors
+Units: sectors of 1 * 512 =3D 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+Disklabel type: gpt
+Disk identifier: A89483C6-73F0-43C7-B35E-1D62107C7362
 
+Device       Start   End Sectors Size Type
+/tmp/usb2  2048 20446   18399   9M Linux filesystem
+bor@opensuse:~> sudo losetup
+NAME       SIZELIMIT OFFSET AUTOCLEAR RO BACK-FILE
+/dev/loop0         0      0         0  0 /tmp/usb
+bor@opensuse:~> sudo mount /dev/loop0p2 /mnt
+bor@opensuse:~> sudo pkgdatadir=3D$PWD ./grub-install -d grub-core --boot-d=
+irectory=3D/mnt --efi-directory=3D/mnt --removable
+
+bor@opensuse:~/src/grub> virtvm -drive file=3D/tmp/usb,if=3Dvirtio,media=3D=
+disk,readonly -bios /usr/share/qemu/ovmf-x86_64.bin -serial stdio
+...
+                          GNU GRUB  version 2.02~beta2
+
+   Minimal BASH-like line editing is supported. For the first word, TAB  =20
+   lists possible command completions. Anywhere else TAB lists possible  =20
+   device or file completions.                                           =20
+
+
+grub> set
+cmdpath=3D(hd0,gpt2)/EFI/BOOT
+color_highlight=3Dblack/light-gray
+color_normal=3Dlight-gray/black
+feature_200_final=3Dy
+feature_all_video_module=3Dy
+feature_chainloader_bpb=3Dy
+feature_default_font_path=3Dy
+feature_menuentry_id=3Dy
+feature_menuentry_options=3Dy
+feature_nativedisk_cmd=3Dy
+feature_ntldr=3Dy
+feature_platform_search_hint=3Dy
+feature_timeout_style=3Dy
+grub_cpu=3Dx86_64
+grub_platform=3Defi
+lang=3D
+locale_dir=3D
+pager=3D
+prefix=3D(hd0,gpt2)/grub
+root=3Dhd0,gpt2
+secondary_locale_dir=3D
+grub> halt
+
+
+bor@opensuse:~> dd if=3D/dev/loop0p2 of=3D/tmp/efi.img
+bor@opensuse:~> xorriso -outdev /tmp/efi.iso -as mkisofs -graft-points --ef=
+i-boot /efi.img -efi-boot-part --efi-boot-image /efi.img=3D/tmp/efi.img
+xorriso 1.3.8 : RockRidge filesystem manipulator, libburnia project.
+
+Drive current: -outdev '/tmp/efi.iso'
+Media current: stdio file, overwriteable
+Media status : is blank
+Media summary: 0 sessions, 0 data blocks, 0 data, 39.5g free
+Added to ISO image: file '/efi.img'=3D'/tmp/efi.img'
+xorriso : UPDATE : 1 files added in 1 seconds
+xorriso : UPDATE : 1 files added in 1 seconds
+ISO image produced: 4800 sectors
+Written to medium : 4800 sectors at LBA 0
+Writing to '/tmp/efi.iso' completed successfully.
+
+bor@opensuse:~/src/grub> virtvm -cd /tmp/efi.iso -bios /usr/share/qemu/ovmf=
+-x86_64.bin -serial stdio
+...
+                         GNU GRUB  version 2.02~beta2
+
+   Minimal BASH-like line editing is supported. For the first word, TAB  =20
+   lists possible command completions. Anywhere else TAB lists possible  =20
+   device or file completions.                                           =20
+
+
+grub> set
+cmdpath=3D(cd0)/EFI/BOOT
+color_highlight=3Dblack/light-gray
+color_normal=3Dlight-gray/black
+feature_200_final=3Dy
+feature_all_video_module=3Dy
+feature_chainloader_bpb=3Dy
+feature_default_font_path=3Dy
+feature_menuentry_id=3Dy
+feature_menuentry_options=3Dy
+feature_nativedisk_cmd=3Dy
+feature_ntldr=3Dy
+feature_platform_search_hint=3Dy
+feature_timeout_style=3Dy
+grub_cpu=3Dx86_64
+grub_platform=3Defi
+lang=3D
+locale_dir=3D
+pager=3D
+prefix=3D(cd0,gpt2)/grub
+root=3Dcd0,gpt2
+secondary_locale_dir=3D
+grub> halt
+
+
+
+> While Thomas's suggestion [1] does work around the issue, I think
+> reading the catalog is a better-engineered solution.
+
+What's wrong with the above? Note that it works using standard commands
+and does not even require manual image creation. What is missing here?
+
+BTW using explicit el-torito partition grub-install could not be used.
+
+The reason to use GPT is block size difference. In principle it may be
+possible to rewrite BPB when adding it to ISO to adjust for different
+sector size.
+
+>=20
+> [1]:
+> "A user once explained me his setup and mentioned
+> he runs grub-mkimage with "--config=3D", "iso9660" and
+> and that the "embedded grub.cfg" looks like
+> search.fs_label RECOVERY root
+> set prefix=3D($root)/boot/grub"
+>=20
+> Regards
+
+
+--Sig_/1.WV10ysv7/aK59Ee5AQzQl
+Content-Type: application/pgp-signature
+Content-Description: OpenPGP digital signature
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v2
+
+iEYEARECAAYFAlWGn8QACgkQR6LMutpd94xJAQCgr9ZHERFIcIsAYK59s2uiWlVu
+qEwAnR3c7uzIFqB7LrytwwvoO11Q6aU/
+=NIc0
+-----END PGP SIGNATURE-----
+
+--Sig_/1.WV10ysv7/aK59Ee5AQzQl--
 
