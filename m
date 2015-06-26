@@ -1,51 +1,44 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Z8NZ4-0007ub-Li
-	for mharc-grub-devel@gnu.org; Fri, 26 Jun 2015 02:56:42 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:51230)
+	id 1Z8OVD-00029k-Mv
+	for mharc-grub-devel@gnu.org; Fri, 26 Jun 2015 03:56:47 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:43964)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1Z8NZ1-0007rN-Ip
-	for grub-devel@gnu.org; Fri, 26 Jun 2015 02:56:40 -0400
+	(envelope-from <dlc@lampinc.com>) id 1Z8HcG-0003xz-73
+	for grub-devel@gnu.org; Thu, 25 Jun 2015 20:35:37 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1Z8NYy-00067f-2r
-	for grub-devel@gnu.org; Fri, 26 Jun 2015 02:56:39 -0400
-Received: from mail-la0-x233.google.com ([2a00:1450:4010:c03::233]:33033)
+	(envelope-from <dlc@lampinc.com>) id 1Z8HcD-0004lN-1v
+	for grub-devel@gnu.org; Thu, 25 Jun 2015 20:35:36 -0400
+Received: from los-alamos.net ([67.133.86.10]:46462)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1Z8NYx-00067T-Rk
-	for grub-devel@gnu.org; Fri, 26 Jun 2015 02:56:36 -0400
-Received: by laka10 with SMTP id a10so58056801lak.0
-	for <grub-devel@gnu.org>; Thu, 25 Jun 2015 23:56:35 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=date:from:to:cc:subject:message-id:in-reply-to:references
-	:mime-version:content-type:content-transfer-encoding;
-	bh=+hiw+Ko++owjbMQzSKXTQ/W6jo1IrE89NUCdWisDCVA=;
-	b=VeQO62Qj1zsYkkhmRMiBgxwHvXku7g/Xs6g3DH+3MheTa/yoBMzJTetMsZ3oC7DjLg
-	0I8zW9R742KTfwceOOW9iI8NOIJWaf5KUzCjMcVzhx7LTWlB3czhQax6G3kj791EJZeQ
-	zi4VvJm1YxgXYfzYvxctC1BFoJmmdb6HVAjym6iYFcy6UdBdh4l/anypv3iMJ0uWVk4Q
-	ht0hbIgY3BaJQwuhVYsVTfS88JUUbAT8Qsu1kcPwgjrFO1Joxeyf+Gs80zIdmG9uOdso
-	2Pkyr6HkXmBDu9q9HY5lPn5pKxt1C5FOX2k0761zo2KFsPd0aSJRjzyqZaQA8rR9aKxY
-	92jA==
-X-Received: by 10.152.21.5 with SMTP id r5mr157556lae.24.1435301795044;
-	Thu, 25 Jun 2015 23:56:35 -0700 (PDT)
-Received: from opensuse.site (ppp91-76-14-38.pppoe.mtu-net.ru. [91.76.14.38])
-	by mx.google.com with ESMTPSA id 4sm7885725lai.36.2015.06.25.23.56.34
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Thu, 25 Jun 2015 23:56:34 -0700 (PDT)
-Date: Fri, 26 Jun 2015 09:56:33 +0300
-From: Andrei Borzenkov <arvidjaar@gmail.com>
-To: Michael Chang <mchang@suse.com>
-Subject: Re: [PATCH] Fix missing byte order conversion in
-	get_btrfs_fs_prefix function
-Message-ID: <20150626095633.1c598609@opensuse.site>
-In-Reply-To: <1434962727-16154-1-git-send-email-mchang@suse.com>
-References: <1434962727-16154-1-git-send-email-mchang@suse.com>
-X-Mailer: Claws Mail 3.11.0 (GTK+ 2.24.28; x86_64-suse-linux-gnu)
+	(envelope-from <dlc@lampinc.com>) id 1Z8HcC-0004k0-Qt
+	for grub-devel@gnu.org; Thu, 25 Jun 2015 20:35:32 -0400
+Received: from lacn.los-alamos.net (lacn.los-alamos.net [10.9.91.6])
+	by los-alamos.net (8.12.8/8.10.1) with ESMTP id t5Q0cjZF011315
+	for <grub-devel@gnu.org>; Thu, 25 Jun 2015 18:38:45 -0600 (MDT)
+Received: from localhost (lacn.los-alamos.net [127.0.0.1])
+	by lacn.los-alamos.net (Postfix) with ESMTP id DCCE129C
+	for <grub-devel@gnu.org>; Thu, 25 Jun 2015 18:33:43 -0600 (MDT)
+Received: from lacn.los-alamos.net ([127.0.0.1])
+	by localhost (lacn.los-alamos.net [127.0.0.1]) (amavisd-maia,
+	port 10024)
+	with ESMTP id 13873-10; Thu, 25 Jun 2015 18:33:25 -0600 (MDT)
+Received: from lacn.los-alamos.net (lacn.los-alamos.net [127.0.0.1])
+	by lacn.los-alamos.net (Postfix) with ESMTP id 77D5829E;
+	Thu, 25 Jun 2015 18:33:25 -0600 (MDT)
+From: "Dale Carstensen" <dlc@lampinc.com>
+To: grub-devel@gnu.org
+Subject: grub rescue read or write sector outside of partition
+Date: Thu, 25 Jun 2015 17:33:25 -0700
+Message-Id: <20150626000953.M20169@lampinc.com>
+X-Mailer: OpenWebMail 2.53 
+X-OriginatingIP: 24.156.13.143 (dlc)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:4010:c03::233
-Cc: grub-devel@gnu.org
+Content-Type: text/plain;
+	charset=utf-8
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 67.133.86.10
+X-Mailman-Approved-At: Fri, 26 Jun 2015 03:56:46 -0400
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -58,46 +51,57 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 26 Jun 2015 06:56:41 -0000
+X-List-Received-Date: Fri, 26 Jun 2015 00:35:37 -0000
 
-=D0=92 Mon, 22 Jun 2015 16:45:27 +0800
-Michael Chang <mchang@suse.com> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
+I had a drive fail, and it is the one that had grub on it.
+It had parts of two RAID-6 partitions, too.  So I bought a
+new drive and added partitions on it to replace the failed
+RAID-6 parts.  That was still booting OK from the failed
+drive, but then I updated the kernel, and I decided to also
+install a new grub on the new drive.
 
-> Since btrfs on-disk format uses little-endian, the searched item types
-> (ROOT_REF, INODE_REF) need converting the byte order in order to
-> function properly on big-endian systems.
+That seemed to go OK until I tried to reboot.  I landed in
+grub rescue.  Fortunately I have several computers, so I can
+look up documentation, etc. without my main desktop functioning.
+Somewhere I found that grub rescue has only a few commands, none
+of them "help" or a list of commands, and no TAB-expansions.
+Well, they seem to be ls, set, unset and insmod.  Supposedly,
+running insmod normal, then normal, will get back to the
+fuller set of commands with help, but that's where it gets
+the "outside of partition" error, it seems.
 
-Applied. Thanks!
+I can ls the /boot/grub/i386-pc/ directory, where normal.mod
+is, so I would think grub rescue could find and read normal.mod,
+too, but, I guess not.
 
-> ---
->  grub-core/osdep/linux/getroot.c |    6 +++---
->  1 files changed, 3 insertions(+), 3 deletions(-)
->=20
-> diff --git a/grub-core/osdep/linux/getroot.c b/grub-core/osdep/linux/getr=
-oot.c
-> index a2e360f..3978c71 100644
-> --- a/grub-core/osdep/linux/getroot.c
-> +++ b/grub-core/osdep/linux/getroot.c
-> @@ -316,9 +316,9 @@ get_btrfs_fs_prefix (const char *mount_path)
-> =20
->  	  tree_id =3D sargs.buf[2];
->  	  br =3D (struct grub_btrfs_root_backref *) (sargs.buf + 4);
-> -	  inode_id =3D br->inode_id;
-> +	  inode_id =3D grub_le_to_cpu64 (br->inode_id);
->  	  name =3D br->name;
-> -	  namelen =3D br->n;
-> +	  namelen =3D grub_le_to_cpu16 (br->n);
->  	}
->        else
->  	{
-> @@ -345,7 +345,7 @@ get_btrfs_fs_prefix (const char *mount_path)
-> =20
->  	  ir =3D (struct grub_btrfs_inode_ref *) (sargs.buf + 4);
->  	  name =3D ir->name;
-> -	  namelen =3D ir->n;
-> +	  namelen =3D grub_le_to_cpu16 (ir->n);
->  	}
->        old =3D ret;
->        ret =3D xmalloc (namelen + (old ? strlen (old) : 0) + 2);
+So, set debug=all helped a little, expanding the message
+from just something like (I'd have to keep trying to
+reboot to get it verbatim) read or write bad, to
+the specific size of the partition (in decimal, around
+175 million 512-byte blocks) and the sector it is trying
+to read (read.c:461) (in hexadecimal), around 10 million.
+But 10 million hex really is larger than 175 million
+decimal.
+
+So maybe my BIOS has some limitation on how deep it can
+read into this 2 TB drive, or maybe the drive having
+hardware sectors of 4096 bytes replacing one with
+512 confuses grub.  But the old drive with the failures
+gets the same problem.
+
+It's gentoo, grub2 (I could look up the version once it's
+running again), 64-bit (although grub seems not to really
+notice 32- vs 64-bit, or the kernel, so I'm not sure it's
+just smart or really dumb), and, like I say, the / partition
+is RAID-6, including /boot.  I'm going to try making a
+non-RAID /boot, maybe later I'll try making it RAID-1,
+to see if that helps.
+
+Any advise?
+
+Thanks.
+
+--
+Open WebMail Project (http://openwebmail.org)
 
 
