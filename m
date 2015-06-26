@@ -1,54 +1,52 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Z8P84-0008AL-2H
-	for mharc-grub-devel@gnu.org; Fri, 26 Jun 2015 04:36:56 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:47990)
+	id 1Z8PA2-0008Qa-Or
+	for mharc-grub-devel@gnu.org; Fri, 26 Jun 2015 04:38:58 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:48445)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1Z8P80-00088m-Tl
-	for grub-devel@gnu.org; Fri, 26 Jun 2015 04:36:53 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1Z8PA0-0008Q9-TG
+	for grub-devel@gnu.org; Fri, 26 Jun 2015 04:38:57 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1Z8P7w-00018K-Li
-	for grub-devel@gnu.org; Fri, 26 Jun 2015 04:36:52 -0400
-Received: from mail-la0-x235.google.com ([2a00:1450:4010:c03::235]:34004)
+	(envelope-from <arvidjaar@gmail.com>) id 1Z8P9x-0001fu-Nk
+	for grub-devel@gnu.org; Fri, 26 Jun 2015 04:38:56 -0400
+Received: from mail-lb0-x22a.google.com ([2a00:1450:4010:c04::22a]:35599)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1Z8P7w-000183-Df
-	for grub-devel@gnu.org; Fri, 26 Jun 2015 04:36:48 -0400
-Received: by lagx9 with SMTP id x9so59392826lag.1
-	for <grub-devel@gnu.org>; Fri, 26 Jun 2015 01:36:47 -0700 (PDT)
+	(envelope-from <arvidjaar@gmail.com>) id 1Z8P9x-0001fi-GF
+	for grub-devel@gnu.org; Fri, 26 Jun 2015 04:38:53 -0400
+Received: by lbbwc1 with SMTP id wc1so60142226lbb.2
+	for <grub-devel@gnu.org>; Fri, 26 Jun 2015 01:38:52 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=date:from:to:cc:subject:message-id:in-reply-to:references
 	:mime-version:content-type:content-transfer-encoding;
-	bh=hKNL9jbgsrMt0sxUa+k17vbj5Ca7tP3h1aEilLfTugo=;
-	b=EGjV3EdPO/LQTLZtufxy0apuF7E4IyHL6EH6c8nMJtYM8kbbA4DQjNwvMMRClu368U
-	FV7/mX+ssKYMcIl+Q1F67rSfmHIf/kJZ12brCG5DVsZMn0sngpJU6Eln2Hlh2QSE6tsI
-	/uVGIkWDC2u6WPJtNxesEUvmbSANlWDkFEGKPoZCuP2cup7eP9vVEXSOebrK86d8ONek
-	XhrEG+NPYzj6E8jDxeH/mkDu/6ZNDzu7w4S/6JxgwAE4N1CysIQDlppkPjoD8+I8Gm0T
-	ewX8kQOenVqb/nLPFPMp73HbAAAcytK1fGMhqNt7yyS3Mup4loaZzNZsI0I4zcgv8tX1
-	5PqQ==
-X-Received: by 10.152.29.234 with SMTP id n10mr451676lah.101.1435307807526;
-	Fri, 26 Jun 2015 01:36:47 -0700 (PDT)
+	bh=Ur+RSz3UhnX3p06TXv2GxCfczJqylKC/RaxD9fqWWvE=;
+	b=OvSDSw8PTZh/1J5gWWfDtO0MXjicnDO0DWMd4QFgPns1wlY2xOVmq8p5WJghtNhk1Q
+	ftyu1eyWUjGbtwPAl5xdZGNlpd2MD3PtBIQQhVv55ybNogAHfKdmNFI5oGhNoZMc0Qja
+	M4WCfqPADsiBf4SocHutk2M6WSHvfwxDQSb0J3IOt1XzcWkBDMit1vWCltubdzb9Jcv7
+	Lc8fr+HtElIN3cRiMHomzGxcg3p5KI6zUuEK7pAgdNPgBReyw0Ws9UFLrQLAKPEaynUC
+	HSH00pf6dCScvnOj3OFFaGGGulVPGAzOlyl/RjguvpjT26y2+HhjmqdO3X/k+XmTZQqA
+	LanA==
+X-Received: by 10.112.148.230 with SMTP id tv6mr465663lbb.89.1435307932650;
+	Fri, 26 Jun 2015 01:38:52 -0700 (PDT)
 Received: from opensuse.site (ppp91-76-14-38.pppoe.mtu-net.ru. [91.76.14.38])
 	by mx.google.com with ESMTPSA id
-	w10sm7896218laz.6.2015.06.26.01.36.46
+	q3sm7946251laa.30.2015.06.26.01.38.51
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Fri, 26 Jun 2015 01:36:46 -0700 (PDT)
-Date: Fri, 26 Jun 2015 11:36:45 +0300
+	Fri, 26 Jun 2015 01:38:51 -0700 (PDT)
+Date: Fri, 26 Jun 2015 11:38:51 +0300
 From: Andrei Borzenkov <arvidjaar@gmail.com>
-To: "Fajar A. Nugraha" <list@fajar.net>
+To: Michael Zimmermann <sigmaepsilon92@gmail.com>
 Subject: Re: grub2 and touch screen
-Message-ID: <20150626113645.6312a81d@opensuse.site>
-In-Reply-To: <CAG1y0sdADisUmt4gOOz-+L=akrPy2HydTFmG_a_fXQTkbV69_w@mail.gmail.com>
+Message-ID: <20150626113851.4faf474d@opensuse.site>
+In-Reply-To: <CAN9vWDLqVUYFYW-R9uYFstp6sGXzSCj50+AzeSEHZinvZFb8yQ@mail.gmail.com>
 References: <BLU437-SMTP62F8809585FEC0CF717EB8F6AF0@phx.gbl>
-	<20150626111446.04b9ebe9@opensuse.site>
-	<CAG1y0sdADisUmt4gOOz-+L=akrPy2HydTFmG_a_fXQTkbV69_w@mail.gmail.com>
+	<CAN9vWDLqVUYFYW-R9uYFstp6sGXzSCj50+AzeSEHZinvZFb8yQ@mail.gmail.com>
 X-Mailer: Claws Mail 3.11.0 (GTK+ 2.24.28; x86_64-suse-linux-gnu)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4010:c03::235
-Cc: The development of GNU GRUB <grub-devel@gnu.org>,
-	Theodore Christophe <mission_theodore@hotmail.com>
+X-Received-From: 2a00:1450:4010:c04::22a
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -61,57 +59,50 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 26 Jun 2015 08:36:54 -0000
+X-List-Received-Date: Fri, 26 Jun 2015 08:38:57 -0000
 
-=D0=92 Fri, 26 Jun 2015 15:27:35 +0700
-"Fajar A. Nugraha" <list@fajar.net> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
+=D0=92 Wed, 24 Jun 2015 20:15:23 +0200
+Michael Zimmermann <sigmaepsilon92@gmail.com> =D0=BF=D0=B8=D1=88=D0=B5=D1=
+=82:
 
-> On Fri, Jun 26, 2015 at 3:14 PM, Andrei Borzenkov <arvidjaar@gmail.com> w=
-rote:
-> > =D0=92 Wed, 24 Jun 2015 14:06:42 +0200
-> > Theodore Christophe <mission_theodore@hotmail.com> =D0=BF=D0=B8=D1=88=
-=D0=B5=D1=82:
+> doesn't your device have any buttons(volume?) without the keyboad?
+> That would be way easier then adding touchscreen support especially if UE=
+FI
+> doesn't provide a API for that(which I guess it doesn't).
+>=20
+
+Actually UEFI defines both relative and absolute pointer protocols.
+Writing driver for it would be interesting project (not sure of GSoC is
+still relevant, related pages on grub web site were not updated for
+years; I also do not know who is responsible for content).
+
+> On Wed, Jun 24, 2015 at 2:06 PM, Theodore Christophe <
+> mission_theodore@hotmail.com> wrote:
+>=20
+> > hello all,
 > >
-> >> hello all,
-> >>
-> >> First of all, thank-you for your works.
-> >>
-> >> I have installed Fedora21 on my laptop (Medion all in one) with dual
-> >> boot, and every-thing is working fine.
-> >> Grub2 give me the choice between win8.1 and FC21, and other rescue.
-> >>
-> >> BUT when I use my laptop as touch pad (by removing the screen), with no
-> >> keyboard, I could not select the boot I want to use. Fedora is the
-> >> default and the touch screen is working fine after.
-> >>
-> >> Do you think that grub can manage the touch screen (something like two
-> >> button win81 and FC21) ?
-> >>
+> > First of all, thank-you for your works.
 > >
-> > Somebody would need to write driver for it (assuming it is technically
-> > possible in firmware at all). I think I have seen reports that using
-> > hardware buttons worked for selecting menu entries, but it may be
-> > hardware dependent.
+> > I have installed Fedora21 on my laptop (Medion all in one) with dual bo=
+ot,
+> > and every-thing is working fine.
+> > Grub2 give me the choice between win8.1 and FC21, and other rescue.
 > >
-> > As Michael, I think adding support for hardware buttons looks more
-> > promising.
->=20
->=20
-> How does grub currently support the hardware buttons?
->=20
+> > BUT when I use my laptop as touch pad (by removing the screen), with no
+> > keyboard, I could not select the boot I want to use. Fedora is the defa=
+ult
+> > and the touch screen is working fine after.
+> >
+> > Do you think that grub can manage the touch screen (something like two
+> > button win81 and FC21) ?
+> >
+> > Thank you for your attention,
+> > Christophe
+> >
+> > _______________________________________________
+> > Grub-devel mailing list
+> > Grub-devel@gnu.org
+> > https://lists.gnu.org/mailman/listinfo/grub-devel
+> >
 
-It does not, in the sense there is no explicit code to do it I'm aware
-of. It just relies on EFI to return character (key stroke).
-
-> On Asus T300 Chi, the EFI boot menu reads volume + and - buttons as up
-> and down, while windows button function as "enter". However grub reads
-> volume + as "enter" as well, so I only have volume - (down) for moving
-> between menu entries.
->=20
-
-To debug it access to hardware is needed, which is why it is quite hard
-to fix such things. If you are willing to debug it, file bug report on
-savannah, we'll need to dump read keystroke information to find out
-what you hardware returns. I do not see anything in grub code that
-would account for it at the first glance.
 
