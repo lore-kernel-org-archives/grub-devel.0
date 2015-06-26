@@ -1,51 +1,46 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Z8Omq-0002eO-Ob
-	for mharc-grub-devel@gnu.org; Fri, 26 Jun 2015 04:15:00 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:43232)
+	id 1Z8Osv-000469-0v
+	for mharc-grub-devel@gnu.org; Fri, 26 Jun 2015 04:21:17 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:44656)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1Z8Oml-0002eA-AV
-	for grub-devel@gnu.org; Fri, 26 Jun 2015 04:14:59 -0400
+	(envelope-from <fajar@fajar.net>) id 1Z8Oss-000462-K4
+	for grub-devel@gnu.org; Fri, 26 Jun 2015 04:21:15 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1Z8Ome-0004nB-BE
-	for grub-devel@gnu.org; Fri, 26 Jun 2015 04:14:55 -0400
-Received: from mail-lb0-x230.google.com ([2a00:1450:4010:c04::230]:36123)
+	(envelope-from <fajar@fajar.net>) id 1Z8Oso-0001ci-KB
+	for grub-devel@gnu.org; Fri, 26 Jun 2015 04:21:14 -0400
+Received: from mail-ig0-f169.google.com ([209.85.213.169]:38216)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1Z8Ome-0004mk-4C
-	for grub-devel@gnu.org; Fri, 26 Jun 2015 04:14:48 -0400
-Received: by lbbpo10 with SMTP id po10so59802891lbb.3
-	for <grub-devel@gnu.org>; Fri, 26 Jun 2015 01:14:47 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=date:from:to:cc:subject:message-id:in-reply-to:references
-	:mime-version:content-type:content-transfer-encoding;
-	bh=+O8swxsnPmpuGbIRSWx6r/zVbWsJv+/Irbtdd4DUgcQ=;
-	b=hkv8bW0jRExm3K33oP2SUXtXUh6ZqcwblXiLPGeIcgSL85n9daSTVekxZ36w2NZGXK
-	uVCCVuugLCl/BlOjWCbiok13283GNl7h2e9riE8qLqaS5bC/yLPtRLj4J7qNZoYy6Dur
-	EXE8hQr3qLCbxMTSF+gjZdcUYzOOxoqlmc05fMfV6uyExTLU+bNBarHquScvqa/Eoa7Z
-	eegEg2PZ9vRoqnrn1n8S+VMpuHmggHap8qPyYdxExVXwtAWikVU2XN0eUfNosgCCYKk+
-	kBiAfLAJ4yXEY28fYdu51cqy7UeLdUN8obKpBqXujwn6FGwjn1NpYL+Gn4uX6q+4aYLt
-	V3Vw==
-X-Received: by 10.112.204.199 with SMTP id la7mr410448lbc.114.1435306487422;
-	Fri, 26 Jun 2015 01:14:47 -0700 (PDT)
-Received: from opensuse.site (ppp91-76-14-38.pppoe.mtu-net.ru. [91.76.14.38])
-	by mx.google.com with ESMTPSA id
-	xf5sm7921350lbb.7.2015.06.26.01.14.46
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Fri, 26 Jun 2015 01:14:46 -0700 (PDT)
-Date: Fri, 26 Jun 2015 11:14:46 +0300
-From: Andrei Borzenkov <arvidjaar@gmail.com>
-To: Theodore Christophe <mission_theodore@hotmail.com>
-Subject: Re: grub2 and touch screen
-Message-ID: <20150626111446.04b9ebe9@opensuse.site>
-In-Reply-To: <BLU437-SMTP62F8809585FEC0CF717EB8F6AF0@phx.gbl>
-References: <BLU437-SMTP62F8809585FEC0CF717EB8F6AF0@phx.gbl>
-X-Mailer: Claws Mail 3.11.0 (GTK+ 2.24.28; x86_64-suse-linux-gnu)
+	(envelope-from <fajar@fajar.net>) id 1Z8Oso-0001cP-Ed
+	for grub-devel@gnu.org; Fri, 26 Jun 2015 04:21:10 -0400
+Received: by igin14 with SMTP id n14so8714353igi.1
+	for <grub-devel@gnu.org>; Fri, 26 Jun 2015 01:21:09 -0700 (PDT)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20130820;
+	h=x-gm-message-state:mime-version:in-reply-to:references:date
+	:message-id:subject:from:to:content-type;
+	bh=hxnVfpP4Bob5XpJ5xH5dxC+ZM2LuqL3a51Y405tTcw4=;
+	b=QislNSUgCJuDWv6URqFemGFOIqV0ppxBp4LZvN5OwIR2dCIOelC92tUccdjWwDftG9
+	rMrgFVTBzsMSCVSsslM9dhhMXZbucAiNjr6EhSQRBCTX9uBUHucYbVWYK3GhVEj1JvY9
+	tznbeI9TWIeeUS3el5F5uieCKJmQWEikY73ScvEX5+mV+iPl+IfsUwOOErQirVB2dQkd
+	2deqkq87vse2WRoNa0xWLfqPDgQDfwbl9r/0rWUP1oLNNLPLre+45wtj+Q+FqwUFNVI5
+	URtZiJ5ncjfdMtSjX0ou8K+vcZ1Y5r4T6RpPLckmT2qxc23paFSHyLx8fXDwNGB66soi
+	2ZQA==
+X-Gm-Message-State: ALoCoQl/uDerxqMX+D2bp0kWg7CG0/XVsqkyY5KELT+blu9yRqkN6gV1UYRSZI1xE4mUjlII8JsY
 MIME-Version: 1.0
+X-Received: by 10.42.110.75 with SMTP id o11mr2005828icp.14.1435306869473;
+	Fri, 26 Jun 2015 01:21:09 -0700 (PDT)
+Received: by 10.36.130.194 with HTTP; Fri, 26 Jun 2015 01:21:09 -0700 (PDT)
+In-Reply-To: <20150626000953.M20169@lampinc.com>
+References: <20150626000953.M20169@lampinc.com>
+Date: Fri, 26 Jun 2015 15:21:09 +0700
+Message-ID: <CAG1y0sf_9j2muYB-b5+TQdN468junEjNyUsx2h8JGk3YNghHBw@mail.gmail.com>
+Subject: Re: grub rescue read or write sector outside of partition
+From: "Fajar A. Nugraha" <list@fajar.net>
+To: The development of GNU GRUB <grub-devel@gnu.org>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:4010:c04::230
-Cc: grub-devel@gnu.org
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+	[fuzzy]
+X-Received-From: 209.85.213.169
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -58,33 +53,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 26 Jun 2015 08:14:59 -0000
+X-List-Received-Date: Fri, 26 Jun 2015 08:21:15 -0000
 
-=D0=92 Wed, 24 Jun 2015 14:06:42 +0200
-Theodore Christophe <mission_theodore@hotmail.com> =D0=BF=D0=B8=D1=88=D0=B5=
-=D1=82:
+On Fri, Jun 26, 2015 at 7:33 AM, Dale Carstensen <dlc@lampinc.com> wrote:
+> Somewhere I found that grub rescue has only a few commands, none
+> of them "help" or a list of commands, and no TAB-expansions.
+> Well, they seem to be ls, set, unset and insmod.  Supposedly,
+> running insmod normal, then normal, will get back to the
+> fuller set of commands with help, but that's where it gets
+> the "outside of partition" error, it seems.
 
-> hello all,
->=20
-> First of all, thank-you for your works.
->=20
-> I have installed Fedora21 on my laptop (Medion all in one) with dual=20
-> boot, and every-thing is working fine.
-> Grub2 give me the choice between win8.1 and FC21, and other rescue.
->=20
-> BUT when I use my laptop as touch pad (by removing the screen), with no=20
-> keyboard, I could not select the boot I want to use. Fedora is the=20
-> default and the touch screen is working fine after.
->=20
-> Do you think that grub can manage the touch screen (something like two=20
-> button win81 and FC21) ?
->=20
+You could include the modules you want in grub image so you can get
+tab expansion even when you got dropped to grub rescue prompt. Or
+include whole bunch of modules so you can boot even without the module
+directory. Some modules will be automatically included as dependency
+of another module, so for example if you include "ls" then "normal"
+will automatically be included
 
-Somebody would need to write driver for it (assuming it is technically
-possible in firmware at all). I think I have seen reports that using
-hardware buttons worked for selecting menu entries, but it may be
-hardware dependent.
+This is what I use:
 
-As Michael, I think adding support for hardware buttons looks more
-promising.
+grub-install --modules="all_video help cat echo ls search test
+part_gpt part_msdos loopback fat ntfscomp ext2 btrfs xfs zfsinfo
+iso9660 configfile linux chain boot" /dev/sda
+
+-- 
+Fajar
 
