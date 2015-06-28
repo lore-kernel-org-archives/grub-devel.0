@@ -1,41 +1,51 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Z99A6-00056W-EN
-	for mharc-grub-devel@gnu.org; Sun, 28 Jun 2015 05:46:06 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:58421)
+	id 1Z9GHn-0005bI-6y
+	for mharc-grub-devel@gnu.org; Sun, 28 Jun 2015 13:22:31 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:44771)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <danjde@msw.it>) id 1Z99A2-00056O-Ru
-	for grub-devel@gnu.org; Sun, 28 Jun 2015 05:46:04 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1Z9GHl-0005b1-6H
+	for grub-devel@gnu.org; Sun, 28 Jun 2015 13:22:30 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <danjde@msw.it>) id 1Z999z-0005Jw-MJ
-	for grub-devel@gnu.org; Sun, 28 Jun 2015 05:46:02 -0400
-Received: from posta.msw.it ([88.33.124.107]:44669)
+	(envelope-from <arvidjaar@gmail.com>) id 1Z9GHf-0004ur-HD
+	for grub-devel@gnu.org; Sun, 28 Jun 2015 13:22:29 -0400
+Received: from mail-la0-x231.google.com ([2a00:1450:4010:c03::231]:35961)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <danjde@msw.it>) id 1Z999z-0005Jf-Bl
-	for grub-devel@gnu.org; Sun, 28 Jun 2015 05:45:59 -0400
-Received: from localhost (localhost [127.0.0.1])
-	by posta.msw.it (Postfix) with ESMTP id 0B0AB780ACA
-	for <grub-devel@gnu.org>; Sun, 28 Jun 2015 11:45:56 +0200 (CEST)
-X-Virus-Scanned: Debian amavisd-new at posta.msw.it
-Received: from posta.msw.it ([127.0.0.1])
-	by localhost (posta.msw.it [127.0.0.1]) (amavisd-new, port 10024)
-	with ESMTP id P7t7cb-mgLLA for <grub-devel@gnu.org>;
-	Sun, 28 Jun 2015 11:45:49 +0200 (CEST)
-Received: by posta.msw.it (Postfix, from userid 33)
-	id C263378101B; Sun, 28 Jun 2015 11:45:49 +0200 (CEST)
-To: <grub-devel@gnu.org>
-Subject: macosx (darwin) fail to boot from Grub2
-X-PHP-Originating-Script: 0:main.inc
+	(envelope-from <arvidjaar@gmail.com>) id 1Z9GHf-0004un-95
+	for grub-devel@gnu.org; Sun, 28 Jun 2015 13:22:23 -0400
+Received: by lacny3 with SMTP id ny3so101687430lac.3
+	for <grub-devel@gnu.org>; Sun, 28 Jun 2015 10:22:22 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=date:from:to:cc:subject:message-id:in-reply-to:references
+	:mime-version:content-type:content-transfer-encoding;
+	bh=GYHqe4jbWB0pRpkvUH+tEMpAT4Fm58wq5xhW8pC1v2s=;
+	b=H40M06rCeHXP5n/YLZ+U69gpCS8MHRDKh/aFtNLLUxixnKl5LAvxcFfwYX9MCW+EPF
+	nUFLe4lWbhoyxUsMJ18KXfdvSF6qpxC4ExTvqmlkRsQ5kdJuHLq/vhqkkSreCYxTAiGr
+	5DstrioQQ0JMg02uknWm2ptPz5OlQ4YIQsL6mX6ksGSkK3pMF9A4xj5L1IJBk0a4ovpN
+	KlSn0aVaaM6YvXia86gNM3KmHytbtEx6LHvLYJZBLwWCm8Zk6zG9RqBc/qLXeaH/NaoJ
+	wY+r2QDArfeitOY3jVD2R5rDOe5DE5g3gn1m9GTU4E//NGklO6S1upCiB6E36IkXrrFB
+	lU8A==
+X-Received: by 10.152.27.74 with SMTP id r10mr10697580lag.31.1435512142413;
+	Sun, 28 Jun 2015 10:22:22 -0700 (PDT)
+Received: from opensuse.site (ppp91-76-14-38.pppoe.mtu-net.ru. [91.76.14.38])
+	by mx.google.com with ESMTPSA id
+	c2sm10026380laa.43.2015.06.28.10.22.21
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Sun, 28 Jun 2015 10:22:21 -0700 (PDT)
+Date: Sun, 28 Jun 2015 20:22:21 +0300
+From: Andrei Borzenkov <arvidjaar@gmail.com>
+To: danjde@msw.it
+Subject: Re: macosx (darwin) fail to boot from Grub2
+Message-ID: <20150628202221.31a76b02@opensuse.site>
+In-Reply-To: <476fd913934dfcd834c06b8aa9f3046b@msw.it>
+References: <476fd913934dfcd834c06b8aa9f3046b@msw.it>
+X-Mailer: Claws Mail 3.11.0 (GTK+ 2.24.28; x86_64-suse-linux-gnu)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8;
- format=flowed
-Content-Transfer-Encoding: 7bit
-Date: Sun, 28 Jun 2015 11:45:49 +0200
-From: danjde@msw.it
-Message-ID: <476fd913934dfcd834c06b8aa9f3046b@msw.it>
-X-Sender: danjde@msw.it
-User-Agent: Roundcube Webmail/0.7.2
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
-X-Received-From: 88.33.124.107
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2a00:1450:4010:c03::231
+Cc: grub-devel@gnu.org
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -48,98 +58,47 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 28 Jun 2015 09:46:04 -0000
+X-List-Received-Date: Sun, 28 Jun 2015 17:22:30 -0000
 
-Hi friends,
-I've just installed successifully Ubuntu 14.04 on iMac 9.1 (Darwin).
+=D0=92 Sun, 28 Jun 2015 11:45:49 +0200
+danjde@msw.it =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
 
-The partitions are so suddivided:
+> Hi friends,
+> I've just installed successifully Ubuntu 14.04 on iMac 9.1 (Darwin).
+>=20
+> The partitions are so suddivided:
+>=20
+>=20
+> |-EFI-FAT32-|---MAC-HFS+---|--/BOOT-EXT4--|----/ROOT-EXT4----|----/HOME-R=
+EISERFS-----|---SWAP---|
+>=20
+>=20
+> On sda is installed rEFIT.
+> Grub2 is installed on sda3 (/BOOT)
+>=20
+> Linux boot correctly from Grub2, MAC not (only from rEFIT). Booting=20
+> from Grub2 MAC, it does't found the system partition.
+>=20
+>=20
+> Here the Grub2 (macosx) entry:
+>=20
+>=20
+> menuentry 'Mac OS X (32 bit) (su /dev/sda2)' --class osx --class darwin=20
+> --class os $menuentry_id_option 'osprober-xnu-32-86296317cf88a9f9'  {
 
+This does not work on native EFI grub (i.e. when grub platform is
+x86_64-efi or i386-efi). You can use EFI chainloading to start Mac OS X
+bootloader instead of trying to load kernel directly. Somehing like
 
-|-EFI-FAT32-|---MAC-HFS+---|--/BOOT-EXT4--|----/ROOT-EXT4----|----/HOME-REISERFS-----|---SWAP---|
+To load OSX, use the following section in grub.cfg:
 
-
-On sda is installed rEFIT.
-Grub2 is installed on sda3 (/BOOT)
-
-Linux boot correctly from Grub2, MAC not (only from rEFIT). Booting 
-from Grub2 MAC, it does't found the system partition.
-
-
-Here the Grub2 (macosx) entry:
-
-
-menuentry 'Mac OS X (32 bit) (su /dev/sda2)' --class osx --class darwin 
---class os $menuentry_id_option 'osprober-xnu-32-86296317cf88a9f9'  {
-         insmod part_gpt
-         insmod hfsplus
-         set root='hd0,gpt2'
-         if [ x$feature_platform_search_hint = xy ]; then
-           search --no-floppy --fs-uuid --set=root --hint-bios=hd0,gpt2 
---hint-efi=hd0,gpt2 --hint-baremetal=ahci0,gpt2  86296317cf88a9f9
-         else
-           search --no-floppy --fs-uuid --set=root 86296317cf88a9f9
-         fi
-         load_video
-         set do_resume=0
-         if [ /var/vm/sleepimage -nt10 / ]; then
-            if xnu_resume /var/vm/sleepimage; then
-              set do_resume=1
-            fi
-         fi
-         if [ $do_resume = 0 ]; then
-            xnu_uuid 86296317cf88a9f9 uuid
-            if [ -f /Extra/DSDT.aml ]; then
-               acpi -e /Extra/DSDT.aml
-            fi
-            if [ /kernelcache -nt /System/Library/Extensions ]; then
-               xnu_kernel /kernelcache boot-uuid=${uuid} rd=*uuid
-            else
-               xnu_kernel /mach_kernel boot-uuid=${uuid} rd=*uuid
-               if [ /System/Library/Extensions.mkext -nt 
-/System/Library/Extensions ]; then
-                 xnu_mkext /System/Library/Extensions.mkext
-               else
-                 xnu_kextdir /System/Library/Extensions
-               fi
-            fi
-            if [ -f /Extra/Extensions.mkext ]; then
-               xnu_mkext /Extra/Extensions.mkext
-            fi
-            if [ -d /Extra/Extensions ]; then
-               xnu_kextdir /Extra/Extensions
-            fi
-            if [ -f /Extra/devprop.bin ]; then
-               xnu_devprop_load /Extra/devprop.bin
-            fi
-            if [ -f /Extra/splash.jpg ]; then
-               insmod jpeg
-               xnu_splash /Extra/splash.jpg
-            fi
-            if [ -f /Extra/splash.png ]; then
-               insmod png
-               xnu_splash /Extra/splash.png
-            fi
-            if [ -f /Extra/splash.tga ]; then
-               insmod tga
-               xnu_splash /Extra/splash.tga
-            fi
-         fi
+menuentry "MacOSX" {
+  # Search the root device for Mac OS X's loader.
+  search --file --no-floppy --set=3Droot /usr/standalone/i386/boot.efi
+  # chainload the loader, pass parameters like -v directly
+  chainloader (${root})/usr/standalone/i386/boot.efi #-v
 }
 
-
-
-This the two last kernel entry, before it hang:
-
-Waiting for boot volume with UUID 5105a848-08a7-3b8d-aca6-6bb4a78ba26b
-Waiting on <dict ID="0"><key>IOProviderClass</key><string 
-ID="1">IOResources</string><key>IOResourceMatch</key><string 
-ID="2">boot-uuid-media</string></dict>
-
-
-
-What do you suggest for make MAC bootable from Grub2?
-
-many many thanks!
-
+I think boot.efi is also present under some other path, I forgot. The
+above is from Ubuntu page.
 
