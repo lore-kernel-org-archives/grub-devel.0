@@ -1,44 +1,31 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Z9VtT-0003vm-OK
-	for mharc-grub-devel@gnu.org; Mon, 29 Jun 2015 06:02:27 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:48581)
+	id 1Z9a5k-0000Hk-UI
+	for mharc-grub-devel@gnu.org; Mon, 29 Jun 2015 10:31:24 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:59876)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <danjde@msw.it>) id 1Z9VtO-0003lh-3r
-	for grub-devel@gnu.org; Mon, 29 Jun 2015 06:02:25 -0400
+	(envelope-from <grub@jelmail.com>) id 1Z9a5h-0000GF-Ls
+	for grub-devel@gnu.org; Mon, 29 Jun 2015 10:31:23 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <danjde@msw.it>) id 1Z9VtI-0006I4-2p
-	for grub-devel@gnu.org; Mon, 29 Jun 2015 06:02:21 -0400
-Received: from posta.msw.it ([88.33.124.107]:46556)
-	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <danjde@msw.it>) id 1Z9VtH-0006HO-T6
-	for grub-devel@gnu.org; Mon, 29 Jun 2015 06:02:16 -0400
-Received: from localhost (localhost [127.0.0.1])
-	by posta.msw.it (Postfix) with ESMTP id BAF357810AE;
-	Mon, 29 Jun 2015 12:02:12 +0200 (CEST)
-X-Virus-Scanned: Debian amavisd-new at posta.msw.it
-Received: from posta.msw.it ([127.0.0.1])
-	by localhost (posta.msw.it [127.0.0.1]) (amavisd-new, port 10024)
-	with ESMTP id EiQv5FmmWC5P; Mon, 29 Jun 2015 12:02:04 +0200 (CEST)
-Received: by posta.msw.it (Postfix, from userid 33)
-	id A26957810CE; Mon, 29 Jun 2015 12:02:04 +0200 (CEST)
-To: Andrei Borzenkov <arvidjaar@gmail.com>
-Subject: Re: macosx (darwin) fail to boot from Grub2
-X-PHP-Originating-Script: 0:main.inc
-MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8;
- format=flowed
-Content-Transfer-Encoding: 7bit
-Date: Mon, 29 Jun 2015 12:02:04 +0200
-From: danjde@msw.it
-In-Reply-To: <20150628202221.31a76b02@opensuse.site>
-References: <476fd913934dfcd834c06b8aa9f3046b@msw.it>
-	<20150628202221.31a76b02@opensuse.site>
-Message-ID: <e4892d6fb49e753d6e9e494f6eea72d8@msw.it>
-X-Sender: danjde@msw.it
-User-Agent: Roundcube Webmail/0.7.2
+	(envelope-from <grub@jelmail.com>) id 1Z9a5c-0003xa-K9
+	for grub-devel@gnu.org; Mon, 29 Jun 2015 10:31:21 -0400
+Received: from johnlane.plus.com ([212.159.104.145]:63708
+	helo=sodium.amajohn.co.uk) by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <grub@jelmail.com>) id 1Z9a5c-0003x0-Cp
+	for grub-devel@gnu.org; Mon, 29 Jun 2015 10:31:16 -0400
+Received: by sodium.amajohn.co.uk (Postfix, from userid 1000)
+	id 3E98358; Mon, 29 Jun 2015 15:31:13 +0100 (BST)
+Received: from hydrogen.amajohn.co.uk (hydrogen.amajohn.co.uk [10.0.200.1])
+	by sodium.amajohn.co.uk (Postfix) with ESMTPSA id 443302D
+	for <grub-devel@gnu.org>; Mon, 29 Jun 2015 15:31:12 +0100 (BST)
+From: John Lane <grub@jelmail.com>
+To: grub-devel@gnu.org
+Subject: Cryptomount enhancements - revised
+Date: Mon, 29 Jun 2015 15:30:55 +0100
+Message-Id: <1435588260-29456-1-git-send-email-grub@jelmail.com>
+X-Mailer: git-send-email 2.1.2
+X-Outbound-Checked: Yes
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
-X-Received-From: 88.33.124.107
-Cc: grub-devel@gnu.org
+X-Received-From: 212.159.104.145
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -51,37 +38,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 29 Jun 2015 10:02:26 -0000
-
-I've made as suggested, but obtain:
+X-List-Received-Date: Mon, 29 Jun 2015 14:31:23 -0000
 
 
-"invalid signature"
-"press enter to go back"
+These patches provide extensions to the "cryptomount" command. There are five patches
+
+ [PATCH 1/5] Cryptomount support LUKS detached header
+ Support LUKS detached headers so that the header can be separated from the data payload, e.g. by storing on external removable media such as a USB key.
+
+ [PATCH 2/5] Cryptomount support key files
+ Support key files so that passphrase entry can be suppressed. The passphrase can be stored in a "key file" that can be stored, for example, on external removable media such as a USB key.
+
+ [PATCH 3/5] cryptomount luks allow multiple passphrase attempts
+ Allow a second attempt to enter a passphrase. If unlocking fails on the first attempt then the user is presented with the passphrase entry prompt again. If a key file is given that does not unlock the device then the user is given the opportunity to enter a passphrase.
+
+ [PATCH 4/5] Cryptomount support plain dm-crypt
+ Support plain dm-crypt mode. Allow plain volumes to be opened. This is largely a re-factoring of exisitng code to allow the crypto routines be used independently of LUKS.
+
+ [PATCH 5/5] Cryptomount support for hyphens in UUID
+ Support for hyphens in UUID. The "-u" option of cryptomount accepts a UUID. This option allows that to be delimited with hyphens so that the same format can be given to Grub as is passed to the Linux kernel boot options.
 
 
+This is a revised patch set following feedback from patches sent on 16/6/15.
 
-(...)
->
-> This does not work on native EFI grub (i.e. when grub platform is
-> x86_64-efi or i386-efi). You can use EFI chainloading to start Mac OS 
-> X
-> bootloader instead of trying to load kernel directly. Somehing like
->
-> To load OSX, use the following section in grub.cfg:
->
-> menuentry "MacOSX" {
->   # Search the root device for Mac OS X's loader.
->   search --file --no-floppy --set=root /usr/standalone/i386/boot.efi
->   # chainload the loader, pass parameters like -v directly
->   chainloader (${root})/usr/standalone/i386/boot.efi #-v
-> }
->
-> I think boot.efi is also present under some other path, I forgot. The
-> above is from Ubuntu page.
+ grub-core/disk/cryptodisk.c | 382 ++++++++++++++++++++++++++++++++++++++++++++++++++--
+ grub-core/disk/geli.c       |   9 +-
+ grub-core/disk/luks.c       | 508 +++++++++++++++++++++++++--------------------------------------------
+ include/grub/cryptodisk.h   |  18 ++-
+ 4 files changed, 581 insertions(+), 336 deletions(-)
 
-
-thanks!
-
-davide
 
