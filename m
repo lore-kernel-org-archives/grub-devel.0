@@ -1,37 +1,46 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Z9qQb-0007i0-TQ
-	for mharc-grub-devel@gnu.org; Tue, 30 Jun 2015 03:58:01 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:53152)
+	id 1Z9rb7-0004tD-Qd
+	for mharc-grub-devel@gnu.org; Tue, 30 Jun 2015 05:12:57 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:53335)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <grub@jelmail.com>) id 1Z9qQZ-0007hh-JP
-	for grub-devel@gnu.org; Tue, 30 Jun 2015 03:58:00 -0400
+	(envelope-from <scdbackup@gmx.net>) id 1Z9rb2-0004su-KU
+	for grub-devel@gnu.org; Tue, 30 Jun 2015 05:12:56 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <grub@jelmail.com>) id 1Z9qQW-0006G8-Dn
-	for grub-devel@gnu.org; Tue, 30 Jun 2015 03:57:59 -0400
-Received: from johnlane.plus.com ([212.159.104.145]:61032
-	helo=sodium.amajohn.co.uk) by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <grub@jelmail.com>) id 1Z9qQW-0006FS-7e
-	for grub-devel@gnu.org; Tue, 30 Jun 2015 03:57:56 -0400
-Received: by sodium.amajohn.co.uk (Postfix, from userid 1000)
-	id 8BC7848; Tue, 30 Jun 2015 08:57:54 +0100 (BST)
-Received: from [10.0.200.1] (hydrogen.amajohn.co.uk [10.0.200.1])
-	by sodium.amajohn.co.uk (Postfix) with ESMTPSA id 9F1EB47
-	for <grub-devel@gnu.org>; Tue, 30 Jun 2015 08:57:53 +0100 (BST)
-Message-ID: <55924C00.3030107@jelmail.com>
-Date: Tue, 30 Jun 2015 08:57:52 +0100
-From: John Lane <grub@jelmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:31.0) Gecko/20100101 Thunderbird/31.1.2
-MIME-Version: 1.0
+	(envelope-from <scdbackup@gmx.net>) id 1Z9ras-0000Wj-BR
+	for grub-devel@gnu.org; Tue, 30 Jun 2015 05:12:52 -0400
+Received: from mout.gmx.net ([212.227.17.21]:64741)
+	by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <scdbackup@gmx.net>) id 1Z9ras-0000WL-2Y
+	for grub-devel@gnu.org; Tue, 30 Jun 2015 05:12:42 -0400
+Received: from scdbackup.webframe.org ([91.63.122.175]) by mail.gmx.com
+	(mrgmx101) with ESMTPSA (Nemesis) id 0MCPhl-1ZIyHO2i6D-00982Q for
+	<grub-devel@gnu.org>; Tue, 30 Jun 2015 11:12:39 +0200
+Date: Tue, 30 Jun 2015 11:13:30 +0200
+From: "Thomas Schmitt" <scdbackup@gmx.net>
 To: grub-devel@gnu.org
 Subject: Re: Help output inconsistency: -v vs. -V
-References: <20150629205053.002ee43d@opensuse.site>
-In-Reply-To: <20150629205053.002ee43d@opensuse.site>
-Content-Type: text/plain; charset=windows-1252
-Content-Transfer-Encoding: quoted-printable
-X-Outbound-Checked: Yes
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
-X-Received-From: 212.159.104.145
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+References: <55924C00.3030107@jelmail.com>
+In-Reply-To: <55924C00.3030107@jelmail.com>
+Message-Id: <9341557282950222253@scdbackup.webframe.org>
+X-Provags-ID: V03:K0:LQPZa74+QFaBMqTCJqEKOoZz+wlzly0UQHceInxNl2MTqoKH1ek
+	UY2IGgL0I0I/VtMOP6D5dMyABBHVjEA1L6heA2ILP1NJ4EYlHKcy10N39Z3nNP/AHem9Nr/
+	roirG6IeK3WCf81nOpEA+sJlZ2vnr1SMYRPB5lPeugi3fCvc9h56NI7lqZi4cfEifG/k41w
+	mP/sX+Rm61wk871+GZWHQ==
+X-UI-Out-Filterresults: notjunk:1;V01:K0:BMUtLQtYF1w=:AQSHq45u0QHT8rt+N9v7nQ
+	YGAZzoyTWuIc2yy3bw+tqPtA8SxxpiI/EmxpIMPYTAEDyogatzFaHwl9NzUpfViFbVXYvGfis
+	Au1LSMWi0VfH+Q0NohdgwDC/bWFI51sWe3frbVvV2+Ewt02jyAfZ64EKK9Hvzova/zoX/hUYR
+	J5eIdNILBGqW4FmE+98SgPUvp+5pjvCaFdP7omKSGjvZIY0xzhfjkF8TrmF2a6+l6dZMH6Ktk
+	f7S2PHTl4H28rfFd6H7FVpuMY52xVIn97SNPO1A2DQWvX7GzhU0cDhOKOroqU+7ZE2b4vGohb
+	DrLZxRanOs4vrQdGRAOkkOCg9hUk0w4Vsrtuf25T3oUFRn4ZiMSV4g3yATOqdHbAGFfrt05HU
+	LBGdj6sPg/UOBFkk5Y4q345OJWp4gig0uAxtpYvcEpGmyJ351/Yk9agf+p/l7QvtSfCLY5P7f
+	pJSo5smN+B84zOM9gkQdTfGKh8n/NQx++xRLUUfui60lA8J+MftBkn52/ohGykGN4LyKwodaL
+	rcRxuuC2fVQPFCXu0zPjw5rXu9M3q1Yiz4V4eXNXHA2KAnOKDf2WgGHmbGzCviUbLoMFu9q0s
+	86/3G6KKUa50rWdOANJasFm0+khQ9bwHKS4TR+cvrAsDj3T5HlDCoFhNRT/JYrXYZF4w4ptqf
+	lnwa1DTKlyj0ME+lafh8ahPgbJqDS3yX5gyJGRjn9a91CHoSeG0kQk1BC3Bims59Ucos=
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic]
+X-Received-From: 212.227.17.21
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -44,34 +53,40 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 30 Jun 2015 07:58:00 -0000
+X-List-Received-Date: Tue, 30 Jun 2015 09:12:56 -0000
 
-My natural inclination is to reach for "-v" when I want verbose output
-from something and fall back to --verbose if that doesn't work. I
-usually go straight for --version when wanting that info. So, "-V
-for--version and -v for --verbose" works for me.
+Hi,
 
-On 29/06/15 18:50, Andrei Borzenkov wrote:
-> We currently have situation that C converted tools use -V for
-> --version and -v for --verbose while shell based tools (quite a lot
-> left) use -v for --version and most do not have --verbose at all.
->
-> -V is quite deep in argp, but of course it is possible to get rid of it=
+John Lane wrote:
+> My natural inclination is to reach for "-v" when I want verbose output
 
-> by basically replicating argp code in grub (OK, we do not need check
-> for any hooks as we know there are none).=20
->
-> It's not really new, and had been this way for some time, just that in
-> the past C programs were considered "for internal use only" and now
-> they are user facing so it is incompatible change.
->
-> Just gathering opinions what would be preferable.=20
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->
+Same for me. -v for version seems odd.
+(I am spoiled by archivers and data transfer programs.)
 
+But since it is the old CLI, one would have to declare that
+one obsolete and start a new rectified one. 
+
+
+>  So, "-V for --version and -v for --verbose" works for me.
+
+Since grub-mkrescue stays with automatic distinction of
+own options and xorrisofs options, one would have to mention
+in its docs that one has to use xorrisofs option "-volid"
+rather than xorrisofs option "-V".
+
+I personally would drop "-V" as grub-mkrescue option. It
+collides with the traditional option set of mkisofs, which is
+in use by many scripts for bootable ISOs.
+Consuming it by grub-mkrescue would hamper the migration
+from such scripts to grub-mkrescue.
+
+Well, "--version" collides with the mkisofs-ish option set,
+too. But i cannot think of a use case which needs to print
+the version information in the course of ISO production.
+
+
+Have a nice day :)
+
+Thomas
 
 
