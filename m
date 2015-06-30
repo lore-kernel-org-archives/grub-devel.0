@@ -1,46 +1,57 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Z9rb7-0004tD-Qd
-	for mharc-grub-devel@gnu.org; Tue, 30 Jun 2015 05:12:57 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:53335)
+	id 1Z9v6c-0002o2-DB
+	for mharc-grub-devel@gnu.org; Tue, 30 Jun 2015 08:57:42 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:60761)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <scdbackup@gmx.net>) id 1Z9rb2-0004su-KU
-	for grub-devel@gnu.org; Tue, 30 Jun 2015 05:12:56 -0400
+	(envelope-from <pfsmorigo@linux.vnet.ibm.com>) id 1Z9v6a-0002nX-3p
+	for grub-devel@gnu.org; Tue, 30 Jun 2015 08:57:40 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <scdbackup@gmx.net>) id 1Z9ras-0000Wj-BR
-	for grub-devel@gnu.org; Tue, 30 Jun 2015 05:12:52 -0400
-Received: from mout.gmx.net ([212.227.17.21]:64741)
+	(envelope-from <pfsmorigo@linux.vnet.ibm.com>) id 1Z9v6T-0006Ee-Tz
+	for grub-devel@gnu.org; Tue, 30 Jun 2015 08:57:39 -0400
+Received: from e24smtp02.br.ibm.com ([32.104.18.86]:44866)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <scdbackup@gmx.net>) id 1Z9ras-0000WL-2Y
-	for grub-devel@gnu.org; Tue, 30 Jun 2015 05:12:42 -0400
-Received: from scdbackup.webframe.org ([91.63.122.175]) by mail.gmx.com
-	(mrgmx101) with ESMTPSA (Nemesis) id 0MCPhl-1ZIyHO2i6D-00982Q for
-	<grub-devel@gnu.org>; Tue, 30 Jun 2015 11:12:39 +0200
-Date: Tue, 30 Jun 2015 11:13:30 +0200
-From: "Thomas Schmitt" <scdbackup@gmx.net>
-To: grub-devel@gnu.org
-Subject: Re: Help output inconsistency: -v vs. -V
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-References: <55924C00.3030107@jelmail.com>
-In-Reply-To: <55924C00.3030107@jelmail.com>
-Message-Id: <9341557282950222253@scdbackup.webframe.org>
-X-Provags-ID: V03:K0:LQPZa74+QFaBMqTCJqEKOoZz+wlzly0UQHceInxNl2MTqoKH1ek
-	UY2IGgL0I0I/VtMOP6D5dMyABBHVjEA1L6heA2ILP1NJ4EYlHKcy10N39Z3nNP/AHem9Nr/
-	roirG6IeK3WCf81nOpEA+sJlZ2vnr1SMYRPB5lPeugi3fCvc9h56NI7lqZi4cfEifG/k41w
-	mP/sX+Rm61wk871+GZWHQ==
-X-UI-Out-Filterresults: notjunk:1;V01:K0:BMUtLQtYF1w=:AQSHq45u0QHT8rt+N9v7nQ
-	YGAZzoyTWuIc2yy3bw+tqPtA8SxxpiI/EmxpIMPYTAEDyogatzFaHwl9NzUpfViFbVXYvGfis
-	Au1LSMWi0VfH+Q0NohdgwDC/bWFI51sWe3frbVvV2+Ewt02jyAfZ64EKK9Hvzova/zoX/hUYR
-	J5eIdNILBGqW4FmE+98SgPUvp+5pjvCaFdP7omKSGjvZIY0xzhfjkF8TrmF2a6+l6dZMH6Ktk
-	f7S2PHTl4H28rfFd6H7FVpuMY52xVIn97SNPO1A2DQWvX7GzhU0cDhOKOroqU+7ZE2b4vGohb
-	DrLZxRanOs4vrQdGRAOkkOCg9hUk0w4Vsrtuf25T3oUFRn4ZiMSV4g3yATOqdHbAGFfrt05HU
-	LBGdj6sPg/UOBFkk5Y4q345OJWp4gig0uAxtpYvcEpGmyJ351/Yk9agf+p/l7QvtSfCLY5P7f
-	pJSo5smN+B84zOM9gkQdTfGKh8n/NQx++xRLUUfui60lA8J+MftBkn52/ohGykGN4LyKwodaL
-	rcRxuuC2fVQPFCXu0zPjw5rXu9M3q1Yiz4V4eXNXHA2KAnOKDf2WgGHmbGzCviUbLoMFu9q0s
-	86/3G6KKUa50rWdOANJasFm0+khQ9bwHKS4TR+cvrAsDj3T5HlDCoFhNRT/JYrXYZF4w4ptqf
-	lnwa1DTKlyj0ME+lafh8ahPgbJqDS3yX5gyJGRjn9a91CHoSeG0kQk1BC3Bims59Ucos=
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic]
-X-Received-From: 212.227.17.21
+	(envelope-from <pfsmorigo@linux.vnet.ibm.com>) id 1Z9v6T-0006E4-I0
+	for grub-devel@gnu.org; Tue, 30 Jun 2015 08:57:33 -0400
+Received: from /spool/local
+	by e24smtp02.br.ibm.com with IBM ESMTP SMTP Gateway: Authorized Use
+	Only! Violators will be prosecuted
+	for <grub-devel@gnu.org> from <pfsmorigo@linux.vnet.ibm.com>;
+	Tue, 30 Jun 2015 09:57:35 -0300
+Received: from d24dlp02.br.ibm.com (9.18.248.206)
+	by e24smtp02.br.ibm.com (10.172.0.142) with IBM ESMTP SMTP Gateway:
+	Authorized Use Only! Violators will be prosecuted; 
+	Tue, 30 Jun 2015 09:57:33 -0300
+X-Helo: d24dlp02.br.ibm.com
+X-MailFrom: pfsmorigo@linux.vnet.ibm.com
+X-RcptTo: grub-devel@gnu.org
+Received: from d24relay02.br.ibm.com (d24relay02.br.ibm.com [9.13.184.26])
+	by d24dlp02.br.ibm.com (Postfix) with ESMTP id B90E31DC0057
+	for <grub-devel@gnu.org>; Tue, 30 Jun 2015 08:56:26 -0400 (EDT)
+Received: from d24av02.br.ibm.com (d24av02.br.ibm.com [9.8.31.93])
+	by d24relay02.br.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
+	t5UCu2nb6357358
+	for <grub-devel@gnu.org>; Tue, 30 Jun 2015 09:56:02 -0300
+Received: from d24av02.br.ibm.com (localhost [127.0.0.1])
+	by d24av02.br.ibm.com (8.14.4/8.14.4/NCO v10.0 AVout) with ESMTP id
+	t5UCvQWk029030
+	for <grub-devel@gnu.org>; Tue, 30 Jun 2015 09:57:26 -0300
+Received: from london.ltc.br.ibm.com ([9.8.9.255])
+	by d24av02.br.ibm.com (8.14.4/8.14.4/NCO v10.0 AVin) with ESMTP id
+	t5UCvNU6028987; Tue, 30 Jun 2015 09:57:25 -0300
+From: Paulo Flabiano Smorigo <pfsmorigo@linux.vnet.ibm.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: [PATCH 1/2] Add powerpc little-endian (ppc64le) flags
+Date: Tue, 30 Jun 2015 09:56:52 -0300
+Message-Id: <1435669013-3741-2-git-send-email-pfsmorigo@linux.vnet.ibm.com>
+X-Mailer: git-send-email 2.1.0
+In-Reply-To: <1435669013-3741-1-git-send-email-pfsmorigo@linux.vnet.ibm.com>
+References: <1435669013-3741-1-git-send-email-pfsmorigo@linux.vnet.ibm.com>
+X-TM-AS-MML: disable
+X-Content-Scanned: Fidelis XPS MAILER
+x-cbid: 15063012-0021-0000-0000-000003010971
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
+X-Received-From: 32.104.18.86
+Cc: Paulo Flabiano Smorigo <pfsmorigo@linux.vnet.ibm.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -53,40 +64,51 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 30 Jun 2015 09:12:56 -0000
+X-List-Received-Date: Tue, 30 Jun 2015 12:57:41 -0000
 
-Hi,
+libgcc dependency was removed *just* for this target because
+the distros that use ppc64el doesn't have 32-bit support on it.
 
-John Lane wrote:
-> My natural inclination is to reach for "-v" when I want verbose output
+* configure.ac: Add targets for powerpc64el and skip libgcc.
+* Makefile.am: Likewise.
+---
+ configure.ac | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-Same for me. -v for version seems odd.
-(I am spoiled by archivers and data transfer programs.)
-
-But since it is the old CLI, one would have to declare that
-one obsolete and start a new rectified one. 
-
-
->  So, "-V for --version and -v for --verbose" works for me.
-
-Since grub-mkrescue stays with automatic distinction of
-own options and xorrisofs options, one would have to mention
-in its docs that one has to use xorrisofs option "-volid"
-rather than xorrisofs option "-V".
-
-I personally would drop "-V" as grub-mkrescue option. It
-collides with the traditional option set of mkisofs, which is
-in use by many scripts for bootable ISOs.
-Consuming it by grub-mkrescue would hamper the migration
-from such scripts to grub-mkrescue.
-
-Well, "--version" collides with the mkisofs-ish option set,
-too. But i cannot think of a use case which needs to print
-the version information in the course of ISO production.
-
-
-Have a nice day :)
-
-Thomas
+diff --git a/configure.ac b/configure.ac
+index fd8a62e..0a79fad 100644
+--- a/configure.ac
++++ b/configure.ac
+@@ -116,6 +116,7 @@ if test "x$with_platform" = x; then
+     x86_64-*) platform=pc ;;
+     powerpc-*) platform=ieee1275 ;;
+     powerpc64-*) platform=ieee1275 ;;
++    powerpc64le-*) platform=ieee1275 ;;
+     sparc64-*) platform=ieee1275 ;;
+     mipsel-*) platform=loongson ;;
+     mips-*) platform=arc ;;
+@@ -138,6 +139,7 @@ case "$target_cpu"-"$platform" in
+   x86_64-none) ;;
+   x86_64-*) target_cpu=i386 ;;
+   powerpc64-ieee1275) target_cpu=powerpc ;;
++  powerpc64le-ieee1275) target_cpu=powerpc ;;
+ esac
+ 
+ # Check if the platform is supported, make final adjustments.
+@@ -601,6 +603,12 @@ if test "x$target_cpu" = xi386 && test "x$platform" != xemu; then
+   TARGET_CFLAGS="$TARGET_CFLAGS -march=i386"
+ fi
+ 
++if test x$target_cpu = xpowerpc; then
++  TARGET_CFLAGS="$TARGET_CFLAGS -mbig-endian"
++  TARGET_CCASFLAGS="$TARGET_CCASFLAGS -mbig-endian"
++  TARGET_LDFLAGS="$TARGET_LDFLAGS -static -mbig-endian"
++fi
++
+ if test "x$target_m32" = x1; then
+   # Force 32-bit mode.
+   TARGET_CFLAGS="$TARGET_CFLAGS -m32"
+-- 
+2.1.0
 
 
