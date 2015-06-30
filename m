@@ -1,63 +1,56 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Z9zvq-0006rw-1H
-	for mharc-grub-devel@gnu.org; Tue, 30 Jun 2015 14:06:54 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:43040)
+	id 1ZA0HM-0005En-PY
+	for mharc-grub-devel@gnu.org; Tue, 30 Jun 2015 14:29:08 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:51196)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <pfsmorigo@linux.vnet.ibm.com>) id 1Z9zvn-0006rg-7t
-	for grub-devel@gnu.org; Tue, 30 Jun 2015 14:06:52 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1ZA0HI-00058B-HS
+	for grub-devel@gnu.org; Tue, 30 Jun 2015 14:29:05 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <pfsmorigo@linux.vnet.ibm.com>) id 1Z9zvj-00056b-VO
-	for grub-devel@gnu.org; Tue, 30 Jun 2015 14:06:51 -0400
-Received: from e24smtp02.br.ibm.com ([32.104.18.86]:49790)
+	(envelope-from <arvidjaar@gmail.com>) id 1ZA0HD-0007GF-OX
+	for grub-devel@gnu.org; Tue, 30 Jun 2015 14:29:04 -0400
+Received: from mail-la0-x236.google.com ([2a00:1450:4010:c03::236]:34617)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <pfsmorigo@linux.vnet.ibm.com>) id 1Z9zvj-00056J-Fj
-	for grub-devel@gnu.org; Tue, 30 Jun 2015 14:06:47 -0400
-Received: from /spool/local
-	by e24smtp02.br.ibm.com with IBM ESMTP SMTP Gateway: Authorized Use
-	Only! Violators will be prosecuted
-	for <grub-devel@gnu.org> from <pfsmorigo@linux.vnet.ibm.com>;
-	Tue, 30 Jun 2015 15:06:52 -0300
-Received: from d24dlp02.br.ibm.com (9.18.248.206)
-	by e24smtp02.br.ibm.com (10.172.0.142) with IBM ESMTP SMTP Gateway:
-	Authorized Use Only! Violators will be prosecuted; 
-	Tue, 30 Jun 2015 15:06:50 -0300
-X-Helo: d24dlp02.br.ibm.com
-X-MailFrom: pfsmorigo@linux.vnet.ibm.com
-X-RcptTo: grub-devel@gnu.org
-Received: from d24relay02.br.ibm.com (d24relay02.br.ibm.com [9.13.184.26])
-	by d24dlp02.br.ibm.com (Postfix) with ESMTP id 164081DC0057
-	for <grub-devel@gnu.org>; Tue, 30 Jun 2015 14:05:42 -0400 (EDT)
-Received: from d24av02.br.ibm.com (d24av02.br.ibm.com [9.8.31.93])
-	by d24relay02.br.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
-	t5UI5HeI852400
-	for <grub-devel@gnu.org>; Tue, 30 Jun 2015 15:05:18 -0300
-Received: from d24av02.br.ibm.com (localhost [127.0.0.1])
-	by d24av02.br.ibm.com (8.14.4/8.14.4/NCO v10.0 AVout) with ESMTP id
-	t5UI6g0J023592
-	for <grub-devel@gnu.org>; Tue, 30 Jun 2015 15:06:42 -0300
-Received: from [9.8.9.255] ([9.8.9.255])
-	by d24av02.br.ibm.com (8.14.4/8.14.4/NCO v10.0 AVin) with ESMTP id
-	t5UI6fJX023554
-	for <grub-devel@gnu.org>; Tue, 30 Jun 2015 15:06:42 -0300
-Message-ID: <5592DAB1.7080209@linux.vnet.ibm.com>
-Date: Tue, 30 Jun 2015 15:06:41 -0300
-From: Paulo Flabiano Smorigo <pfsmorigo@linux.vnet.ibm.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:31.0) Gecko/20100101 Thunderbird/31.7.0
-MIME-Version: 1.0
-To: grub-devel@gnu.org
-Subject: Re: [PATCH 2/2] Suport for bi-endianess in elf file
+	(envelope-from <arvidjaar@gmail.com>) id 1ZA0HD-0007Fg-CX
+	for grub-devel@gnu.org; Tue, 30 Jun 2015 14:28:59 -0400
+Received: by lagx9 with SMTP id x9so24544476lag.1
+	for <grub-devel@gnu.org>; Tue, 30 Jun 2015 11:28:58 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=date:from:to:cc:subject:message-id:in-reply-to:references
+	:mime-version:content-type:content-transfer-encoding;
+	bh=LOzy7fgK28cDF0NMnp6qbZ2ReMZHulOrHUj4LgZZNHk=;
+	b=ma4V6lNaQ4NSCynUFQJebIljyheohaz7laKs/oNZvGMG65dS/QnrIqccvrk/aBceEq
+	oTRp1il4tUZkgb8mI3Hlmmz8f5crSu56e3Cz2yEG5DzCGYgmV+Qv3WARFWSG8EXEywst
+	rkzMJg0EBk8qSQZ6dLAlrvH0K2bJm+oir0NL+9O3gfVKa8mfTkX24cBOO9eES8ryp8Ec
+	c8txTiWnv1BKREN5C+BzniTCEYTj1hi7B8gD7YeiNjtmkABZ9m65Yux1+v3zRcbE97If
+	i2Iu0inrfhzp0e/ux/oNNVSbHqa5U5rLoWud5b0jHHOllJqIQMUbox4g0Wkw/ghoW0E5
+	9pqg==
+X-Received: by 10.152.197.2 with SMTP id iq2mr21104554lac.103.1435688938202;
+	Tue, 30 Jun 2015 11:28:58 -0700 (PDT)
+Received: from opensuse.site (ppp91-76-14-38.pppoe.mtu-net.ru. [91.76.14.38])
+	by mx.google.com with ESMTPSA id
+	sf1sm9943199lbb.3.2015.06.30.11.28.56
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Tue, 30 Jun 2015 11:28:57 -0700 (PDT)
+Date: Tue, 30 Jun 2015 21:28:56 +0300
+From: Andrei Borzenkov <arvidjaar@gmail.com>
+To: Paulo Flabiano Smorigo <pfsmorigo@linux.vnet.ibm.com>
+Subject: Re: [PATCH 1/2] Add powerpc little-endian (ppc64le) flags
+Message-ID: <20150630212856.12c56676@opensuse.site>
+In-Reply-To: <5592DA7A.8050107@linux.vnet.ibm.com>
 References: <1435669013-3741-1-git-send-email-pfsmorigo@linux.vnet.ibm.com>
-	<1435669013-3741-3-git-send-email-pfsmorigo@linux.vnet.ibm.com>
-	<0C55C7C2-351A-45C3-AA16-D5A9853A4AEA@gmail.com>
-In-Reply-To: <0C55C7C2-351A-45C3-AA16-D5A9853A4AEA@gmail.com>
-Content-Type: text/plain; charset=koi8-r; format=flowed
-Content-Transfer-Encoding: 8bit
-X-TM-AS-MML: disable
-X-Content-Scanned: Fidelis XPS MAILER
-x-cbid: 15063018-0021-0000-0000-00000301E9BF
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
-X-Received-From: 32.104.18.86
+	<1435669013-3741-2-git-send-email-pfsmorigo@linux.vnet.ibm.com>
+	<CAEaD8JP0asKdZy82WRmMRX+uLviKGzTPeFUVfD5o8yqJM_eZUQ@mail.gmail.com>
+	<CAA91j0Vfr0a95nfA5mwqUZarP-VC=8QnKz6SOeMVzThqRyxfFA@mail.gmail.com>
+	<CAEaD8JO=vtsoZ3GprE8h-NbXK4zYttRAgver1i1902O4wtbp2A@mail.gmail.com>
+	<5592DA7A.8050107@linux.vnet.ibm.com>
+X-Mailer: Claws Mail 3.11.0 (GTK+ 2.24.28; x86_64-suse-linux-gnu)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2a00:1450:4010:c03::236
+Cc: grub-devel@gnu.org
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -70,230 +63,145 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 30 Jun 2015 18:06:53 -0000
+X-List-Received-Date: Tue, 30 Jun 2015 18:29:06 -0000
 
-On 2015-06-30 12:03, Andrei Borzenkov wrote:
-> Did you intentionally ignore my comments to previous version?
+=D0=92 Tue, 30 Jun 2015 15:05:46 -0300
+Paulo Flabiano Smorigo <pfsmorigo@linux.vnet.ibm.com> =D0=BF=D0=B8=D1=88=D0=
+=B5=D1=82:
 
-OH no, sorry, I will take a look.
+> On 2015-06-30 11:33, Vladimir 'phcoder' Serbinenko wrote:
+> > What about clang?
+>=20
+> Not good news about clang support. This is what the toolchain team said=20
+> about it:
+>=20
+> The -mbig-endian option was added around April 10th, 2014.=20
+> Unfortunately, those who implemented it only implemented it for ARM and=20
+> one other architecture.
+>=20
+> The option is currently accepted on Power systems, but does not have any=
+=20
+> affect on the code generation for Power.
+>=20
+>=20
+> So, what can we do here? Maybe add a constrain in the configure file=20
+> saying that it's not possible to build GRUB in a LE environment using cla=
+ng.
 
->
-> Отправлено с iPhone
->
->> 30 июня 2015 г., в 15:56, Paulo Flabiano Smorigo <pfsmorigo@linux.vnet.ibm.com> написал(а):
->>
->> * grub-core/kern/elf.c: check and switch endianess with grub_{be,le}_to
->> cpu functions.
->> * grub-core/kern/elfXX.c: Likewise.
->>
->> Also-by: Tomohiro B Berry <tbberry@us.ibm.com>
->> ---
->> grub-core/kern/elf.c   | 60 +++++++++++++++++++++++++++++++++++++++--
->> grub-core/kern/elfXX.c | 73 ++++++++++++++++++++++++++++++++++++++++++++++++++
->> 2 files changed, 131 insertions(+), 2 deletions(-)
->>
->> diff --git a/grub-core/kern/elf.c b/grub-core/kern/elf.c
->> index 5f99c43..de90811 100644
->> --- a/grub-core/kern/elf.c
->> +++ b/grub-core/kern/elf.c
->> @@ -28,6 +28,11 @@
->>
->> GRUB_MOD_LICENSE ("GPLv3+");
->>
->> +void grub_elf32_check_endianess (grub_elf_t elf);
->> +void grub_elf64_check_endianess (grub_elf_t elf);
->> +grub_err_t grub_elf32_check_version (grub_elf_t elf);
->> +grub_err_t grub_elf64_check_version (grub_elf_t elf);
->> +
->> /* Check if EHDR is a valid ELF header.  */
->> static grub_err_t
->> grub_elf_check_header (grub_elf_t elf)
->> @@ -38,10 +43,22 @@ grub_elf_check_header (grub_elf_t elf)
->>        || e->e_ident[EI_MAG1] != ELFMAG1
->>        || e->e_ident[EI_MAG2] != ELFMAG2
->>        || e->e_ident[EI_MAG3] != ELFMAG3
->> -      || e->e_ident[EI_VERSION] != EV_CURRENT
->> -      || e->e_version != EV_CURRENT)
->> +      || e->e_ident[EI_VERSION] != EV_CURRENT)
->>      return grub_error (GRUB_ERR_BAD_OS, N_("invalid arch-independent ELF magic"));
->>
->> +  if (grub_elf_is_elf32 (elf))
->> +    {
->> +      grub_elf32_check_endianess (elf);
->> +      grub_elf32_check_version (elf);
->> +    }
->> +  else if (grub_elf_is_elf64 (elf))
->> +    {
->> +      grub_elf64_check_endianess (elf);
->> +      grub_elf64_check_version (elf);
->> +    }
->> +  else
->> +    return grub_error (GRUB_ERR_BAD_OS, N_("invalid arch-dependent ELF magic"));
->> +
->>    return GRUB_ERR_NONE;
->> }
->>
->> @@ -127,7 +144,20 @@ grub_elf_open (const char *name)
->> #define grub_elf_is_elfXX grub_elf_is_elf32
->> #define grub_elfXX_load_phdrs grub_elf32_load_phdrs
->> #define ElfXX_Phdr Elf32_Phdr
->> +#define ElfXX_Ehdr Elf32_Ehdr
->> #define grub_uintXX_t grub_uint32_t
->> +#define grub_be_to_halfXX grub_be_to_cpu16
->> +#define grub_be_to_wordXX grub_be_to_cpu32
->> +#define grub_be_to_addrXX grub_be_to_cpu32
->> +#define grub_be_to_offXX grub_be_to_cpu32
->> +#define grub_be_to_XwordXX grub_be_to_wordXX
->> +#define grub_le_to_halfXX grub_le_to_cpu16
->> +#define grub_le_to_wordXX grub_le_to_cpu32
->> +#define grub_le_to_addrXX grub_le_to_cpu32
->> +#define grub_le_to_offXX grub_le_to_cpu32
->> +#define grub_le_to_XwordXX grub_le_to_wordXX
->> +#define grub_elfXX_check_endianess grub_elf32_check_endianess
->> +#define grub_elfXX_check_version grub_elf32_check_version
->>
->> #include "elfXX.c"
->>
->> @@ -140,7 +170,20 @@ grub_elf_open (const char *name)
->> #undef grub_elf_is_elfXX
->> #undef grub_elfXX_load_phdrs
->> #undef ElfXX_Phdr
->> +#undef ElfXX_Ehdr
->> #undef grub_uintXX_t
->> +#undef grub_be_to_halfXX
->> +#undef grub_be_to_wordXX
->> +#undef grub_be_to_addrXX
->> +#undef grub_be_to_offXX
->> +#undef grub_be_to_XwordXX
->> +#undef grub_le_to_halfXX
->> +#undef grub_le_to_wordXX
->> +#undef grub_le_to_addrXX
->> +#undef grub_le_to_offXX
->> +#undef grub_le_to_XwordXX
->> +#undef grub_elfXX_check_endianess
->> +#undef grub_elfXX_check_version
->>
->> 
->> /* 64-bit */
->> @@ -153,6 +196,19 @@ grub_elf_open (const char *name)
->> #define grub_elf_is_elfXX grub_elf_is_elf64
->> #define grub_elfXX_load_phdrs grub_elf64_load_phdrs
->> #define ElfXX_Phdr Elf64_Phdr
->> +#define ElfXX_Ehdr Elf64_Ehdr
->> #define grub_uintXX_t grub_uint64_t
->> +#define grub_be_to_halfXX grub_be_to_cpu16
->> +#define grub_be_to_wordXX grub_be_to_cpu32
->> +#define grub_be_to_addrXX grub_be_to_cpu64
->> +#define grub_be_to_offXX grub_be_to_cpu64
->> +#define grub_be_to_XwordXX grub_be_to_cpu64
->> +#define grub_le_to_halfXX grub_le_to_cpu16
->> +#define grub_le_to_wordXX grub_le_to_cpu32
->> +#define grub_le_to_addrXX grub_le_to_cpu64
->> +#define grub_le_to_offXX grub_le_to_cpu64
->> +#define grub_le_to_XwordXX grub_le_to_cpu64
->> +#define grub_elfXX_check_endianess grub_elf64_check_endianess
->> +#define grub_elfXX_check_version grub_elf64_check_version
->>
->> #include "elfXX.c"
->> diff --git a/grub-core/kern/elfXX.c b/grub-core/kern/elfXX.c
->> index 1d09971..ecf9df6 100644
->> --- a/grub-core/kern/elfXX.c
->> +++ b/grub-core/kern/elfXX.c
->> @@ -154,3 +154,76 @@ grub_elfXX_load (grub_elf_t elf, const char *filename,
->>
->>    return grub_errno;
->> }
->> +
->> +void
->> +grub_elfXX_check_endianess (grub_elf_t elf)
->> +{
->> +  ElfXX_Ehdr *e = &(elf->ehdr.ehdrXX);
->> +  ElfXX_Phdr *phdr;
->> +
->> +  if (e->e_ident[EI_DATA] == ELFDATA2MSB)
->> +    {
->> +      e->e_type = grub_be_to_halfXX (e->e_type);
->> +      e->e_machine = grub_be_to_halfXX (e->e_machine);
->> +      e->e_version = grub_be_to_wordXX (e->e_version);
->> +      e->e_entry = grub_be_to_addrXX (e->e_entry);
->> +      e->e_phoff = grub_be_to_offXX (e->e_phoff);
->> +      e->e_shoff = grub_be_to_offXX (e->e_shoff);
->> +      e->e_flags = grub_be_to_wordXX (e->e_flags);
->> +      e->e_ehsize = grub_be_to_halfXX (e->e_ehsize);
->> +      e->e_phentsize = grub_be_to_halfXX (e->e_phentsize);
->> +      e->e_phnum = grub_be_to_halfXX (e->e_phnum);
->> +      e->e_shentsize = grub_be_to_halfXX (e->e_shentsize);
->> +      e->e_shnum = grub_be_to_halfXX (e->e_shnum);
->> +      e->e_shstrndx = grub_be_to_halfXX (e->e_shstrndx);
->> +
->> +      FOR_ELFXX_PHDRS (elf,phdr)
->> +        {
->> +          phdr->p_type = grub_be_to_wordXX (phdr->p_type);
->> +          phdr->p_flags = grub_be_to_wordXX (phdr->p_flags);
->> +          phdr->p_offset = grub_be_to_offXX (phdr->p_offset);
->> +          phdr->p_vaddr = grub_be_to_addrXX (phdr->p_vaddr);
->> +          phdr->p_paddr = grub_be_to_addrXX (phdr->p_paddr);
->> +          phdr->p_filesz = grub_be_to_XwordXX (phdr->p_filesz);
->> +          phdr->p_memsz = grub_be_to_XwordXX (phdr->p_memsz);
->> +          phdr->p_align = grub_be_to_XwordXX (phdr->p_align);
->> +        }
->> +    }
->> +  else if (e->e_ident[EI_DATA] == ELFDATA2LSB)
->> +    {
->> +      e->e_type = grub_le_to_halfXX (e->e_type);
->> +      e->e_machine = grub_le_to_halfXX (e->e_machine);
->> +      e->e_version = grub_le_to_wordXX (e->e_version);
->> +      e->e_entry = grub_le_to_addrXX (e->e_entry);
->> +      e->e_phoff = grub_le_to_offXX (e->e_phoff);
->> +      e->e_shoff = grub_le_to_offXX (e->e_shoff);
->> +      e->e_flags = grub_le_to_wordXX (e->e_flags);
->> +      e->e_ehsize = grub_le_to_halfXX (e->e_ehsize);
->> +      e->e_phentsize = grub_le_to_halfXX (e->e_phentsize);
->> +      e->e_phnum = grub_le_to_halfXX (e->e_phnum);
->> +      e->e_shentsize = grub_le_to_halfXX (e->e_shentsize);
->> +      e->e_shnum = grub_le_to_halfXX (e->e_shnum);
->> +      e->e_shstrndx = grub_le_to_halfXX (e->e_shstrndx);
->> +
->> +      FOR_ELFXX_PHDRS (elf,phdr)
->> +        {
->> +          phdr->p_type = grub_le_to_wordXX (phdr->p_type);
->> +          phdr->p_flags = grub_le_to_wordXX (phdr->p_flags);
->> +          phdr->p_offset = grub_le_to_offXX (phdr->p_offset);
->> +          phdr->p_vaddr = grub_le_to_addrXX (phdr->p_vaddr);
->> +          phdr->p_paddr = grub_le_to_addrXX (phdr->p_paddr);
->> +          phdr->p_filesz = grub_le_to_XwordXX (phdr->p_filesz);
->> +          phdr->p_memsz = grub_le_to_XwordXX (phdr->p_memsz);
->> +          phdr->p_align = grub_le_to_XwordXX (phdr->p_align);
->> +        }
->> +    }
->> +}
->> +
->> +grub_err_t
->> +grub_elfXX_check_version (grub_elf_t elf)
->> +{
->> +  if (elf->ehdr.ehdrXX.e_version != EV_CURRENT)
->> +    return grub_error (GRUB_ERR_BAD_OS, N_("invalid arch-independent ELF magic"));
->> +
->> +  return GRUB_ERR_NONE;
->> +}
->> --
->> 2.1.0
->>
->>
->> _______________________________________________
->> Grub-devel mailing list
->> Grub-devel@gnu.org
->> https://lists.gnu.org/mailman/listinfo/grub-devel
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->
+If I understand it correctly, it is possible to build for big-endian
+PowerPC using
+
+clang -target=3Dpowerpc
+
+but then we depend on clang being built with BE target support; and
+e.g. openSUSE builds it with
+
+cmake -G "Ninja" \
+      -DBUILD_SHARED_LIBS=3DOFF \
+      -DCMAKE_BUILD_TYPE=3DRelease \
+      -DLLVM_ENABLE_ASSERTIONS=3DOFF \
+      -DLLVM_TARGETS_TO_BUILD=3Dhost \
+      -DCMAKE_C_FLAGS=3D"-O0" \
+      -DCMAKE_CXX_FLAGS=3D"-O0" \
+      -DLLVM_HOST_TRIPLE=3D%{host_triple} \
+
+so as I understand on ppc64le it does not build support for any other
+target. Actually openSUSE does not even build clang on ppc at all.
 
 
--- 
-Paulo Flabiano Smorigo
-IBM Linux Technology Center
+
+> >
+> > Le 30 juin 2015 16:30, "Andrei Borzenkov" <arvidjaar@gmail.com
+> > <mailto:arvidjaar@gmail.com>> a =C3=A9crit :
+> >
+> >     On Tue, Jun 30, 2015 at 5:03 PM, Vladimir 'phcoder' Serbinenko
+> >     <phcoder@gmail.com <mailto:phcoder@gmail.com>> wrote:
+> >      > Which compilers support these flags? I'm concerned of breaking
+> >     old compilers
+> >      >
+> >
+> >     -static and -mbig-endian are listed in gcc 2.95.3 documentation for=
+ PPC.
+> >
+> >      > Le 30 juin 2015 14:57, "Paulo Flabiano Smorigo"
+> >      > <pfsmorigo@linux.vnet.ibm.com
+> >     <mailto:pfsmorigo@linux.vnet.ibm.com>> a =C3=A9crit :
+> >      >>
+> >      >> libgcc dependency was removed *just* for this target because
+> >      >> the distros that use ppc64el doesn't have 32-bit support on it.
+> >      >>
+> >      >> * configure.ac <http://configure.ac>: Add targets for
+> >     powerpc64el and skip libgcc.
+> >      >> * Makefile.am: Likewise.
+> >      >> ---
+> >      >> configure.ac <http://configure.ac> | 8 ++++++++
+> >      >>  1 file changed, 8 insertions(+)
+> >      >>
+> >      >> diff --git a/configure.ac <http://configure.ac> b/configure.ac
+> >     <http://configure.ac>
+> >      >> index fd8a62e..0a79fad 100644
+> >      >> --- a/configure.ac <http://configure.ac>
+> >      >> +++ b/configure.ac <http://configure.ac>
+> >      >> @@ -116,6 +116,7 @@ if test "x$with_platform" =3D x; then
+> >      >>      x86_64-*) platform=3Dpc ;;
+> >      >>      powerpc-*) platform=3Dieee1275 ;;
+> >      >>      powerpc64-*) platform=3Dieee1275 ;;
+> >      >> +    powerpc64le-*) platform=3Dieee1275 ;;
+> >      >>      sparc64-*) platform=3Dieee1275 ;;
+> >      >>      mipsel-*) platform=3Dloongson ;;
+> >      >>      mips-*) platform=3Darc ;;
+> >      >> @@ -138,6 +139,7 @@ case "$target_cpu"-"$platform" in
+> >      >>    x86_64-none) ;;
+> >      >>    x86_64-*) target_cpu=3Di386 ;;
+> >      >>    powerpc64-ieee1275) target_cpu=3Dpowerpc ;;
+> >      >> +  powerpc64le-ieee1275) target_cpu=3Dpowerpc ;;
+> >      >>  esac
+> >      >>
+> >      >>  # Check if the platform is supported, make final adjustments.
+> >      >> @@ -601,6 +603,12 @@ if test "x$target_cpu" =3D xi386 && test
+> >     "x$platform"
+> >      >> !=3D xemu; then
+> >      >>    TARGET_CFLAGS=3D"$TARGET_CFLAGS -march=3Di386"
+> >      >>  fi
+> >      >>
+> >      >> +if test x$target_cpu =3D xpowerpc; then
+> >      >> +  TARGET_CFLAGS=3D"$TARGET_CFLAGS -mbig-endian"
+> >      >> +  TARGET_CCASFLAGS=3D"$TARGET_CCASFLAGS -mbig-endian"
+> >      >> +  TARGET_LDFLAGS=3D"$TARGET_LDFLAGS -static -mbig-endian"
+> >      >> +fi
+> >      >> +
+> >      >>  if test "x$target_m32" =3D x1; then
+> >      >>    # Force 32-bit mode.
+> >      >>    TARGET_CFLAGS=3D"$TARGET_CFLAGS -m32"
+> >      >> --
+> >      >> 2.1.0
+> >      >>
+> >      >>
+> >      >> _______________________________________________
+> >      >> Grub-devel mailing list
+> >      >> Grub-devel@gnu.org <mailto:Grub-devel@gnu.org>
+> >      >> https://lists.gnu.org/mailman/listinfo/grub-devel
+> >      >
+> >      >
+> >      > _______________________________________________
+> >      > Grub-devel mailing list
+> >      > Grub-devel@gnu.org <mailto:Grub-devel@gnu.org>
+> >      > https://lists.gnu.org/mailman/listinfo/grub-devel
+> >      >
+> >
+> >     _______________________________________________
+> >     Grub-devel mailing list
+> >     Grub-devel@gnu.org <mailto:Grub-devel@gnu.org>
+> >     https://lists.gnu.org/mailman/listinfo/grub-devel
+> >
+> >
+> >
+> > _______________________________________________
+> > Grub-devel mailing list
+> > Grub-devel@gnu.org
+> > https://lists.gnu.org/mailman/listinfo/grub-devel
+> >
+>=20
+>=20
 
 
