@@ -1,66 +1,45 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ZAfuG-0001j3-GY
-	for mharc-grub-devel@gnu.org; Thu, 02 Jul 2015 10:56:04 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:32849)
+	id 1ZB6Hj-0002fe-F1
+	for mharc-grub-devel@gnu.org; Fri, 03 Jul 2015 15:06:03 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:55098)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <abdelghani@ezono.com>) id 1ZAfuE-0001is-ET
-	for grub-devel@gnu.org; Thu, 02 Jul 2015 10:56:03 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1ZB6Hg-0002et-0b
+	for grub-devel@gnu.org; Fri, 03 Jul 2015 15:06:01 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <abdelghani@ezono.com>) id 1ZAfuB-0004HO-Jr
-	for grub-devel@gnu.org; Thu, 02 Jul 2015 10:56:02 -0400
-Received: from mail.ezono.com ([82.119.190.67]:58369)
+	(envelope-from <arvidjaar@gmail.com>) id 1ZB6Hb-0008Sd-Uh
+	for grub-devel@gnu.org; Fri, 03 Jul 2015 15:05:59 -0400
+Received: from mail-la0-x22a.google.com ([2a00:1450:4010:c03::22a]:34575)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <abdelghani@ezono.com>) id 1ZAfuB-0004G2-Cz
-	for grub-devel@gnu.org; Thu, 02 Jul 2015 10:55:59 -0400
-X-ASG-Debug-ID: 1435848955-0781c110533bae0001-Td4drV
-Received: from zimbra.ezono.net (zimbra.ezono.net [10.0.0.3]) by
-	mail.ezono.com with ESMTP id 7QOqtdYxrYkb7ssF for
-	<grub-devel@gnu.org>; Thu, 02 Jul 2015 16:55:55 +0200 (CEST)
-X-Barracuda-Envelope-From: abdelghani@ezono.com
-Received: from localhost (localhost [127.0.0.1])
-	by zimbra.ezono.net (Postfix) with ESMTP id F354C10C94B
-	for <grub-devel@gnu.org>; Thu,  2 Jul 2015 16:55:54 +0200 (CEST)
-Received: from zimbra.ezono.net ([127.0.0.1])
-	by localhost (zimbra.ezono.net [127.0.0.1]) (amavisd-new, port 10032)
-	with ESMTP id 7WYrWuDfouyO for <grub-devel@gnu.org>;
-	Thu,  2 Jul 2015 16:55:54 +0200 (CEST)
-Received: from localhost (localhost [127.0.0.1])
-	by zimbra.ezono.net (Postfix) with ESMTP id D64F810F56A
-	for <grub-devel@gnu.org>; Thu,  2 Jul 2015 16:55:54 +0200 (CEST)
-X-Virus-Scanned: amavisd-new at ezono.com
-Received: from zimbra.ezono.net ([127.0.0.1])
-	by localhost (zimbra.ezono.net [127.0.0.1]) (amavisd-new, port 10026)
-	with ESMTP id 4zIDCMl3pagl for <grub-devel@gnu.org>;
-	Thu,  2 Jul 2015 16:55:54 +0200 (CEST)
-Received: from sugi.ezono.net (sugi.ezono.net [10.0.20.18])
-	by zimbra.ezono.net (Postfix) with ESMTPSA id BC87A10C94B
-	for <grub-devel@gnu.org>; Thu,  2 Jul 2015 16:55:54 +0200 (CEST)
-Message-ID: <559550FA.9030209@ezono.com>
-Date: Thu, 02 Jul 2015 16:55:54 +0200
-From: Abdelghani Ouchabane <abdelghani@ezono.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:31.0) Gecko/20100101 Thunderbird/31.3.0
-MIME-Version: 1.0
+	(envelope-from <arvidjaar@gmail.com>) id 1ZB6Hb-0008QZ-MU
+	for grub-devel@gnu.org; Fri, 03 Jul 2015 15:05:55 -0400
+Received: by lagx9 with SMTP id x9so94288003lag.1
+	for <grub-devel@gnu.org>; Fri, 03 Jul 2015 12:05:55 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=from:to:cc:subject:date:message-id;
+	bh=ulxltTpuqLhYUHmcpv50CvPDjghhuyaHPf2KZVYtD9Y=;
+	b=bszPcnockTyW7Gj4Zi3p1aAejNDfVnBOyH8yDdUCSHwPr/Gv8bnHTwFyB6v809Q8aj
+	pxF6+waNv9FPf5Xwr+w3+mIW0dvM68hQ0Yl7uqXUnruxDRIqlqKH4ePww9aL5oT/+pM+
+	gqqbd+4R1sN9BrOzoDfNnDaOCufbQ/HvA8YRDzqd1+7agpyb2nVtEhA8AjnYfC334hBj
+	iEGU6s/feq1xX4CXD3VUzm6EajGD+4NDMBjAHnRqEsmdcur0b29T6KvTBnwWcjkeDQiM
+	taXV5w8efvhBsEJy76i0gcHgThGWJvvAl6uDaHiIMT/b/GctdR6SYqmG+LdSfqxPTKbb
+	SKeQ==
+X-Received: by 10.112.119.230 with SMTP id kx6mr27955584lbb.9.1435950354924;
+	Fri, 03 Jul 2015 12:05:54 -0700 (PDT)
+Received: from opensuse.site.site (ppp91-76-14-38.pppoe.mtu-net.ru.
+	[91.76.14.38])
+	by mx.google.com with ESMTPSA id df8sm2528449lac.3.2015.07.03.12.05.54
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-SHA bits=128/128);
+	Fri, 03 Jul 2015 12:05:54 -0700 (PDT)
+From: Andrei Borzenkov <arvidjaar@gmail.com>
 To: grub-devel@gnu.org
-Subject: CentOS 7 - gfxterm does not work during Kernel boot
-Content-Type: text/plain; charset=utf-8; format=flowed
-X-ASG-Orig-Subj: CentOS 7 - gfxterm does not work during Kernel boot
-Content-Transfer-Encoding: 7bit
-X-Barracuda-Connect: zimbra.ezono.net[10.0.0.3]
-X-Barracuda-Start-Time: 1435848955
-X-Barracuda-URL: https://10.0.10.70:443/cgi-mod/mark.cgi
-X-Virus-Scanned: by bsmtpd at ezono.com
-X-Barracuda-BRTS-Status: 1
-X-Barracuda-Spam-Score: 0.00
-X-Barracuda-Spam-Status: No, SCORE=0.00 using global scores of TAG_LEVEL=1000.0
-	QUARANTINE_LEVEL=1000.0 KILL_LEVEL=9.0 tests=
-X-Barracuda-Spam-Report: Code version 3.2, rules version 3.2.3.20391
-	Rule breakdown below
-	pts rule name              description
-	---- ----------------------
-	--------------------------------------------------
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
-X-Received-From: 82.119.190.67
+Subject: [PATCH] zfs: fix compilation failure with clang due to alignment
+Date: Fri,  3 Jul 2015 22:05:47 +0300
+Message-Id: <1435950347-20073-1-git-send-email-arvidjaar@gmail.com>
+X-Mailer: git-send-email 2.1.4
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2a00:1450:4010:c03::22a
+Cc: jack@suse.cz
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -73,31 +52,48 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 02 Jul 2015 14:56:03 -0000
+X-List-Received-Date: Fri, 03 Jul 2015 19:06:01 -0000
 
-Hallo,
-   my system is installed with CentOS 7 (7.1.1503), and it has:
+I do not claim I understand why clang complains, but this patch does
+fix it.
 
-1. grub2-2.02-0.16.el7.centos.x86_64
-2. kernel-3.10.0-229.1.2.el7.x86_64
-3. xorg-x11-drv-catalyst-14.4-1.eldel7.2.3r.1.x86_64
+fs/xfs.c:452:25: error: cast from 'struct grub_xfs_btree_node *' to
+      'grub_uint64_t *' (aka 'unsigned long long *') increases required
+      alignment from 1 to 8 [-Werror,-Wcast-align]
+  grub_uint64_t *keys = (grub_uint64_t *)(leaf + 1);
+                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+1 error generated.
 
-I want to configure grub2 to use GRUB graphical terminal for both grub 
-and kernel boot. For grub gfxterm works fine but during kernel boot it 
-does not work, the system switches to console mode.
+---
 
-I do not see ""loading kernel.." message + background image during 
-kernel boot
+Jan, do you have any idea what's wrong and whether this is proper fix?
+Or should I raise it with clang?
 
-I used to have gfxterm works fine for both grub and kernel boot with 
-fedora 19 which has:
+ grub-core/fs/xfs.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-grub2-2.00-15.fc18.i686
-kernel-3.10.0-123.13.1.fc18.i686
-
-Please check :  http://bugs.centos.org/view.php?id=8924
-
-Thanks
-Ghani
-
+diff --git a/grub-core/fs/xfs.c b/grub-core/fs/xfs.c
+index 7249291..ea8cf7e 100644
+--- a/grub-core/fs/xfs.c
++++ b/grub-core/fs/xfs.c
+@@ -445,14 +445,14 @@ grub_xfs_next_de(struct grub_xfs_data *data, struct grub_xfs_dir2_entry *de)
+   return (struct grub_xfs_dir2_entry *)(((char *)de) + ALIGN_UP(size, 8));
+ }
+ 
+-static grub_uint64_t *
++static void *
+ grub_xfs_btree_keys(struct grub_xfs_data *data,
+ 		    struct grub_xfs_btree_node *leaf)
+ {
+-  grub_uint64_t *keys = (grub_uint64_t *)(leaf + 1);
++  char *keys = (char *)leaf + sizeof (*leaf);
+ 
+   if (data->hascrc)
+-    keys += 6;	/* skip crc, uuid, ... */
++    keys += 6 * sizeof (grub_uint64_t);	/* skip crc, uuid, ... */
+   return keys;
+ }
+ 
+-- 
+tg: (7a21030..) u/xfs-clang-align (depends on: master)
 
