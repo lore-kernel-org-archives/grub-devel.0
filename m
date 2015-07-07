@@ -1,41 +1,42 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ZCZRW-0008V2-2A
-	for mharc-grub-devel@gnu.org; Tue, 07 Jul 2015 16:26:14 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:53728)
+	id 1ZCZUk-0000zG-Hp
+	for mharc-grub-devel@gnu.org; Tue, 07 Jul 2015 16:29:34 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:56682)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <luc.vanrompaey@gmail.com>) id 1ZCZRT-0008UY-JE
-	for grub-devel@gnu.org; Tue, 07 Jul 2015 16:26:12 -0400
+	(envelope-from <luccons@gmail.com>) id 1ZCWTU-0000TC-NU
+	for grub-devel@gnu.org; Tue, 07 Jul 2015 13:16:08 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <luc.vanrompaey@gmail.com>) id 1ZCZRR-0003ac-8Y
-	for grub-devel@gnu.org; Tue, 07 Jul 2015 16:26:11 -0400
-Received: from mail-la0-x22c.google.com ([2a00:1450:4010:c03::22c]:35156)
+	(envelope-from <luccons@gmail.com>) id 1ZCWTT-0005hc-UG
+	for grub-devel@gnu.org; Tue, 07 Jul 2015 13:16:04 -0400
+Received: from mail-ig0-x22f.google.com ([2607:f8b0:4001:c05::22f]:37200)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <luc.vanrompaey@gmail.com>) id 1ZCZRR-0003Zm-0W
-	for grub-devel@gnu.org; Tue, 07 Jul 2015 16:26:09 -0400
-Received: by labgy5 with SMTP id gy5so58109962lab.2
-	for <grub-devel@gnu.org>; Tue, 07 Jul 2015 13:26:06 -0700 (PDT)
+	(envelope-from <luccons@gmail.com>) id 1ZCWTT-0005h4-GH
+	for grub-devel@gnu.org; Tue, 07 Jul 2015 13:16:03 -0400
+Received: by igau2 with SMTP id u2so42149684iga.0
+	for <grub-devel@gnu.org>; Tue, 07 Jul 2015 10:16:02 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=mime-version:date:message-id:subject:from:to:content-type;
-	bh=v9M3D+pb2XWi/IQfE6ivxh09yLOU2+di7Oq+d6zeF7c=;
-	b=Owrntcv2gjFyPhDe8eIr/rmwOXSQTtgTJf1xIvcxWcPo3eu2BtYMW+NNx8bDITQkt1
-	ztab9Y+yNs05PsgIkUtShaqJ4i/YxODd8RR4YDuP9x9ugyyOTvL5Pd0d9l2Q8zJk2mBG
-	ZIqDyd7why1Bw85q43GMlQjOpYcUTmoa/VgB7O6uhh8tylsE3YkKa/zE/V36a3oVCRAD
-	xUpCzRWVJRPgcV4YyJ8tcoKbXqGyUxalmjJGRaMPUHb1il0grl5RM+xGWILbhFqNdhx6
-	tDhKur9CxsyPBNgFnCQgjEwKB8CgfWZH4O2ADFEboQzlI0qnhj5LM0j3ieoJD+IsWZpr
-	tyFA==
+	bh=aBOYkqjYLkYL2ubhs1kI2huiIra5Qje8bfm1/9SHmMU=;
+	b=zxYp9RxdZBItGwD7VsruCd2R5/NDMwbA5sRCeJX3WK/ME6Du7UlADkPAKbuYxcSwTJ
+	yDpRh0NWYlMJH2Fj7ZEvwSS7mBYB4L4c8eCgA4ZKpcdFBlKDH9O5xFDMjLDYzH8hVsMZ
+	CwNn1ahUBEj516Kf8nPi7mS40fkqbyk5yPXEATfgLJ7KD189G8kHKEPt9Ox+fQS+3Cbv
+	GLQzeSSTXoH4y8zXcQ2513Ab5kPAmEN3xv1o7J7+vpH2SDbabWDGNwQkI9Wy0/0yuWW6
+	DHusmnWtgKlCjBFw+NCxd0dvzp7eN0jzm/ORYf993Us8jegZeA+RE5EGVkqHb3rI0nKR
+	tmEg==
 MIME-Version: 1.0
-X-Received: by 10.112.147.201 with SMTP id tm9mr5676005lbb.40.1436300766611;
-	Tue, 07 Jul 2015 13:26:06 -0700 (PDT)
-Received: by 10.114.93.39 with HTTP; Tue, 7 Jul 2015 13:26:06 -0700 (PDT)
-Date: Tue, 7 Jul 2015 22:26:06 +0200
-Message-ID: <CACLujjwv=YQ2B53+ncAboWY+bUeghE1p7fNkHVk3jzaTmFzd3w@mail.gmail.com>
-Subject: [PATCH] update URL to bios_data_area.html on comment line
-From: Luc Van Rompaey <luc.vanrompaey@gmail.com>
+X-Received: by 10.107.26.203 with SMTP id a194mr8078423ioa.62.1436289362143;
+	Tue, 07 Jul 2015 10:16:02 -0700 (PDT)
+Received: by 10.107.134.91 with HTTP; Tue, 7 Jul 2015 10:16:02 -0700 (PDT)
+Date: Tue, 7 Jul 2015 19:16:02 +0200
+Message-ID: <CAKauJMr3Q7Fc0EVqEcngf12UVKPKce3nLeJ=1UX8HQ=VfskXEg@mail.gmail.com>
+Subject: how-to build ethernet drivers
+From: Francesco Lucconi <luccons@gmail.com>
 To: grub-devel@gnu.org
-Content-Type: multipart/alternative; boundary=047d7b34391afc0f99051a4ed4c9
+Content-Type: multipart/alternative; boundary=001a113fd44839b15a051a4c2d8c
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4010:c03::22c
+X-Received-From: 2607:f8b0:4001:c05::22f
+X-Mailman-Approved-At: Tue, 07 Jul 2015 16:29:33 -0400
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -48,53 +49,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 07 Jul 2015 20:26:12 -0000
+X-List-Received-Date: Tue, 07 Jul 2015 17:16:08 -0000
 
---047d7b34391afc0f99051a4ed4c9
+--001a113fd44839b15a051a4c2d8c
 Content-Type: text/plain; charset=UTF-8
 
-The URL to the bios_data_area.html web page, as given on a comment line
-in the i386/pc/memory.h header file,  is dead.  Replace it with the new
-location of the page.
+Hi guys,
+I'm working with grub bootloader (version 2.00) for target i386-pc and I
+can compile and install it without any errors.
+Now I want to enable ethernet drivers within grub but I haven't found yet
+the configure options that I need for the activation. Furtermore using the
+command "net_ls_cards" the grub shows me nothing.
+Can you give me any tips to solve that?
 
----
- include/grub/i386/pc/memory.h | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Regards,
+Francesco
 
-diff --git a/include/grub/i386/pc/memory.h b/include/grub/i386/pc/memory.h
-index d0c5c20..4ca947d 100644
---- a/include/grub/i386/pc/memory.h
-+++ b/include/grub/i386/pc/memory.h
-@@ -45,7 +45,7 @@
-
- #ifndef ASM_FILE
-
--/* See http://heim.ifi.uio.no/~stanisls/helppc/bios_data_area.html for a
-+/* See http://stanislavs.org/helppc/bios_data_area.html for a
-    description of the BIOS Data Area layout.  */
- struct grub_machine_bios_data_area
- {
--- 
-2.1.4
-
---047d7b34391afc0f99051a4ed4c9
+--001a113fd44839b15a051a4c2d8c
 Content-Type: text/html; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-<div dir=3D"ltr">The URL to the bios_data_area.html web page, as given on a=
- comment line<br>in the i386/pc/memory.h header file,=C2=A0 is dead.=C2=A0 =
-Replace it with the new<br>location of the page.<br><br>---<br>=C2=A0includ=
-e/grub/i386/pc/memory.h | 2 +-<br>=C2=A01 file changed, 1 insertion(+), 1 d=
-eletion(-)<br><br>diff --git a/include/grub/i386/pc/memory.h b/include/grub=
-/i386/pc/memory.h<br>index d0c5c20..4ca947d 100644<br>--- a/include/grub/i3=
-86/pc/memory.h<br>+++ b/include/grub/i386/pc/memory.h<br>@@ -45,7 +45,7 @@<=
-br>=C2=A0<br>=C2=A0#ifndef ASM_FILE<br>=C2=A0<br>-/* See <a href=3D"http://=
-heim.ifi.uio.no/~stanisls/helppc/bios_data_area.html">http://heim.ifi.uio.n=
-o/~stanisls/helppc/bios_data_area.html</a> for a<br>+/* See <a href=3D"http=
-://stanislavs.org/helppc/bios_data_area.html">http://stanislavs.org/helppc/=
-bios_data_area.html</a> for a<br>=C2=A0=C2=A0=C2=A0 description of the BIOS=
- Data Area layout.=C2=A0 */<br>=C2=A0struct grub_machine_bios_data_area<br>=
-=C2=A0{<br>-- <br>2.1.4<br><br></div>
+<div dir=3D"ltr"><div><div><div><div><div>Hi guys,<br></div>I&#39;m working=
+ with grub bootloader (version 2.00) for target i386-pc and I can compile a=
+nd install it without any errors.<br></div>Now I want to enable ethernet dr=
+ivers within grub but I haven&#39;t found yet the configure options that I =
+need for the activation. Furtermore using the command &quot;net_ls_cards&qu=
+ot; the grub shows me nothing.<br></div>Can you give me any tips to solve t=
+hat?<br><br></div>Regards,<br></div>Francesco<br></div>
 
---047d7b34391afc0f99051a4ed4c9--
+--001a113fd44839b15a051a4c2d8c--
 
