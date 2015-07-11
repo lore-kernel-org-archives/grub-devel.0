@@ -1,41 +1,45 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ZD7Nq-00012B-7H
-	for mharc-grub-devel@gnu.org; Thu, 09 Jul 2015 04:40:42 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:39832)
+	id 1ZDzVs-0007cc-Hc
+	for mharc-grub-devel@gnu.org; Sat, 11 Jul 2015 14:28:36 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:36303)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <luccons@gmail.com>) id 1ZD7Nm-00011d-3s
-	for grub-devel@gnu.org; Thu, 09 Jul 2015 04:40:39 -0400
+	(envelope-from <luc.vanrompaey@gmail.com>) id 1ZDzVp-0007c8-Dx
+	for grub-devel@gnu.org; Sat, 11 Jul 2015 14:28:34 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <luccons@gmail.com>) id 1ZD7Nk-0000Ui-LC
-	for grub-devel@gnu.org; Thu, 09 Jul 2015 04:40:38 -0400
-Received: from mail-ie0-x22e.google.com ([2607:f8b0:4001:c03::22e]:36832)
+	(envelope-from <luc.vanrompaey@gmail.com>) id 1ZDzVm-0008DB-74
+	for grub-devel@gnu.org; Sat, 11 Jul 2015 14:28:33 -0400
+Received: from mail-wi0-x236.google.com ([2a00:1450:400c:c05::236]:33742)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <luccons@gmail.com>) id 1ZD7Nk-0000Ty-Ec
-	for grub-devel@gnu.org; Thu, 09 Jul 2015 04:40:36 -0400
-Received: by iecvh10 with SMTP id vh10so172455217iec.3
-	for <grub-devel@gnu.org>; Thu, 09 Jul 2015 01:40:35 -0700 (PDT)
+	(envelope-from <luc.vanrompaey@gmail.com>) id 1ZDzVl-0008Cj-Vo
+	for grub-devel@gnu.org; Sat, 11 Jul 2015 14:28:30 -0400
+Received: by wiwl6 with SMTP id l6so70504548wiw.0
+	for <grub-devel@gnu.org>; Sat, 11 Jul 2015 11:28:28 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:date:message-id:subject:from:to:content-type;
-	bh=rl4sDC9kpme7gyWefjJ7Nswmh5OyLRqYuKKIOfCF6kM=;
-	b=s9WtaNhKApLJ9Lm7PO8m+eSKNyU3370tLCUza1SjwoJOvB5rzOmX8yC2Q4IL/i2MlM
-	UaGDHrpf6TD6PRfhDVhzwxi7jufRMx4udYmBAxdzrAUMIfYkHYX/b0GGHqUMFoWmg03k
-	HKS47LZ3e6aTWJtxGRGXk8HEs1dHt8//FrjUZA5vCgjI4Wi7EqBdJmQWH1qus9YCHhPM
-	aftbkX7pl8W7fwssfYkVO+OalEl0c8lNcd7g1XNacT+ZVsCvVuJJigDFL+Re4ocTVE9X
-	JBxqeCPT+OFZCNHGmHQ5p99nEx1UYqyHbFBd9MtQCNv2aH14mwFmmgkWSUqiU3/wafrA
-	R5bg==
-MIME-Version: 1.0
-X-Received: by 10.50.62.106 with SMTP id x10mr4424863igr.29.1436431234984;
-	Thu, 09 Jul 2015 01:40:34 -0700 (PDT)
-Received: by 10.107.134.91 with HTTP; Thu, 9 Jul 2015 01:40:34 -0700 (PDT)
-Date: Thu, 9 Jul 2015 10:40:34 +0200
-Message-ID: <CAKauJMrECoFsvM8BGO69jzr7zKFL_Lfb_Qd1PKbRwU-ZWDEsxw@mail.gmail.com>
-Subject: install grub-legacy for a loop device
-From: Francesco Lucconi <luccons@gmail.com>
-To: grub-devel@gnu.org
-Content-Type: multipart/alternative; boundary=047d7b3a82188171a5051a6d35a4
+	h=from:to:subject:date:message-id;
+	bh=lLIRnJUJnKot/Qmo0C8Cs/GNyep/AmnfNNmNSSHr/ZI=;
+	b=bGuitpNM/VG2cheYa6x1hQqebrzljoTn6v/LWOIcbkrdK482Ot4P+jzHrF06afEDTz
+	g6dAiA9AoPyPMFiBY7fwzpdmMVDASZCsWocwdqLneCWiaBKSgY9pzvtfyAJT8KOFYm4U
+	2cmOP0unP8YC0QMMPkvAw0CGWPBBC8Ak3OJjTKb74zSgB4VbEmZhDzYpNjiqdwzUBgno
+	dDN7gtwJvJtTtXxtCVaCupSdKc24n2dqR3mxoht3pwMNKDrpsgcjDzcR8w7kdJNIVy+f
+	3Vt79s5gOr7NWYQGw1/wvso7C59LGU0+TSd0OfIRzF0RBsCDC61vSCDUGtVXTsSz8O/R
+	2TeQ==
+X-Received: by 10.180.11.68 with SMTP id o4mr8740072wib.10.1436639307969;
+	Sat, 11 Jul 2015 11:28:27 -0700 (PDT)
+Received: from w970suw1.lan ([91.176.149.207])
+	by smtp.gmail.com with ESMTPSA id
+	lq9sm19152863wjb.35.2015.07.11.11.28.27 for <grub-devel@gnu.org>
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-SHA bits=128/128);
+	Sat, 11 Jul 2015 11:28:27 -0700 (PDT)
+From: Luc Van Rompaey <luc.vanrompaey@gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: [PATCH 0/4] Implement the 'setkey' command to allow changing the
+	keyboard map
+Date: Sat, 11 Jul 2015 20:28:20 +0200
+Message-Id: <1436639304-5365-1-git-send-email-luc.vanrompaey@gmail.com>
+X-Mailer: git-send-email 2.1.4
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2607:f8b0:4001:c03::22e
+X-Received-From: 2a00:1450:400c:c05::236
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -48,86 +52,56 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 09 Jul 2015 08:40:40 -0000
+X-List-Received-Date: Sat, 11 Jul 2015 18:28:34 -0000
 
---047d7b3a82188171a5051a6d35a4
-Content-Type: text/plain; charset=UTF-8
+Legacy GRUB had a 'setkey' command to remap the keyboard keys.
+GRUB2 no longer has this command.  Instead, it provides an 'at_keyboard'
+input terminal module, which can load a GRUB keymap.
+Unfortunately, at least on the i386-pc platform, 'at_keyboard' is problematic,
+in that it easily causes hangups.
 
-Hi guys,
-I'm working with grub bootloader (legacy version 0.97) for target i386-pc
-and I try to  install within my loop device /dev/loop0 where I created
-several ext4 partitions.
-My goal is to install grub inside /dev/loop0p1, so I've used the following
-instructions:
+For now, I'm unsure what needs to be done to fix 'at_keyboard', which is why
+I decided to look for a different solution.  Whether I can fix the 'at_keyboard'
+input terminal, and in what time frame, remains to be seen.
 
-sudo mount -t ext4 /dev/loop0p1 tmp_dir
-sudo cp grub-0.97/lib/grub/i386-pc/stage* tmp_dir/boot/grub/
-cat grub-0.97/lib/grub/i386-pc/stage1 grub-0.97/lib/grub/i386-pc/stage2 >
-grub-boot.img
+This patch set reintroduces a 'setkey' command, to support changing the keyboard
+map, similarly to what was possible under Legacy GRUB.
 
-sudo qemu-system-i386 -boot a -fda grub-boot.img -hda /dev/loop0
+The first patch just makes a simple edit to a comment line in the 'memory.h'
+header file.  It updates the URL for the 'bios_data_area.html' web page, which
+contains helpful information about BIOS, and specifically, the keyboard
+interface.
 
-I expected that I could complete the procedure with qemu window (as shown
-below)....
+The second patch implements the 'nusetkey' module, which provides the 'setkey'
+command. In addition, it provides a 'setnumpad' command, to change the
+behavior of the numeric keypad.
 
-# grub> root (hd0,0)
-# grub> find /boot/grub/stage2
-#  (hd0,0)
-# grub> setup (hd0)
-#  Checking if "/boot/grub/stage1" exists... yes
-#  Checking if "/boot/grub/stage2" exists... yes
-#  Checking if "/boot/grub/e2fs_stage1_5" exists... yes
-#  Running "embed /boot/grub/e2fs_stage1_5 (hd0)"... 16 sectors are
-embedded.
-# succeeded
-#  Running "install /boot/grub/stage1 (hd0) (hd0)1+16 p
-(hd0,0)/boot/grub/stage2 /boot/grub/menu.lst"... succeeded
-# Done.
+The third patch implements the 'nuconsole' input terminal, which works in
+conjunction with the 'nusetkey' module to support keyboard map changes.
 
-.....but it doesn't happen and instead my virtual machine is hanged on
-after "GRUB Loading stage2..........." print
+Finally, the fourth patch provides updates to the GRUB manual.
+It documents the 'keymap' command (which loads a keyboard map for use by
+the 'at_keyboard' or 'usb_keyboard' input terminals), plus the 'setkey' and
+'setnumpad' commands implemented by the 'nusetkey' module.
 
-What had I done wrong? Can you give me any kind of tip to solve that?
-Regards,
-Francesco
+Luc Van Rompaey (4):
+  update URL to bios_data_area.html on comment line
+  implement the nusetkey module
+  implement the nuconsole input terminal
+  add documentation for keymap, setkey, and setnumpad commands
 
+ docs/grub.texi                        | 150 +++++++++
+ grub-core/Makefile.core.def           |  12 +
+ grub-core/commands/i386/pc/nusetkey.c | 583 ++++++++++++++++++++++++++++++++++
+ grub-core/term/i386/pc/nuconsole.c    | 111 +++++++
+ include/grub/i386/pc/memory.h         |   2 +-
+ include/grub/i386/pc/nusetkey.h       |  25 ++
+ 6 files changed, 882 insertions(+), 1 deletion(-)
+ create mode 100644 grub-core/commands/i386/pc/nusetkey.c
+ create mode 100644 grub-core/term/i386/pc/nuconsole.c
+ create mode 100644 include/grub/i386/pc/nusetkey.h
 
-Now I want to enable ethernet drivers within grub but I haven't found yet
-the configure options that I need for the activation. Furtermore using the
-command "net_ls_cards" the grub shows me nothing.
-Can you give me any tips to solve that?
+-- 
+2.1.4
 
---047d7b3a82188171a5051a6d35a4
-Content-Type: text/html; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"ltr"><div><div><div>Hi guys,<br></div>I&#39;m working with grub=
- bootloader (legacy version 0.97) for target i386-pc and I try to=C2=A0 ins=
-tall within my loop device /dev/loop0 where I created several ext4 partitio=
-ns.<br>My goal is to install grub inside /dev/loop0p1, so I&#39;ve used the=
- following instructions:<br><br>sudo mount -t ext4 /dev/loop0p1 tmp_dir<br>=
-sudo cp grub-0.97/lib/grub/i386-pc/stage* tmp_dir/boot/grub/<br>cat grub-0.=
-97/lib/grub/i386-pc/stage1 grub-0.97/lib/grub/i386-pc/stage2 &gt; grub-boot=
-.img<br><br>sudo qemu-system-i386 -boot a -fda grub-boot.img -hda /dev/loop=
-0<br><br></div><div>I expected that I could complete the procedure with qem=
-u window (as shown below)....<br><br># grub&gt; root (hd0,0)<br># grub&gt; =
-find /boot/grub/stage2<br>#=C2=A0 (hd0,0)<br># grub&gt; setup (hd0)<br>#=C2=
-=A0 Checking if &quot;/boot/grub/stage1&quot; exists... yes<br>#=C2=A0 Chec=
-king if &quot;/boot/grub/stage2&quot; exists... yes<br>#=C2=A0 Checking if =
-&quot;/boot/grub/e2fs_stage1_5&quot; exists... yes<br>#=C2=A0 Running &quot=
-;embed /boot/grub/e2fs_stage1_5 (hd0)&quot;... 16 sectors are embedded.<br>=
-# succeeded<br>#=C2=A0 Running &quot;install /boot/grub/stage1 (hd0) (hd0)1=
-+16 p (hd0,0)/boot/grub/stage2 /boot/grub/menu.lst&quot;... succeeded<br># =
-Done.<br><br></div><div>.....but it doesn&#39;t happen and instead my virtu=
-al machine is hanged on after &quot;GRUB Loading stage2...........&quot; pr=
-int <br><br></div><div>What had I done wrong? Can you give me any kind of t=
-ip to solve that?<br></div><div>Regards, <br></div><div>Francesco<br></div>=
-<div><br></div><div><br></div>Now
- I want to enable ethernet drivers within grub but I haven&#39;t found yet=
-=20
-the configure options that I need for the activation. Furtermore using=20
-the command &quot;net_ls_cards&quot; the grub shows me nothing.<br></div>Ca=
-n you give me any tips to solve that?</div>
-
---047d7b3a82188171a5051a6d35a4--
 
