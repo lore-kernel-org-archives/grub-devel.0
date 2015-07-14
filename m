@@ -1,42 +1,56 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ZEmDf-00040d-Qa
-	for mharc-grub-devel@gnu.org; Mon, 13 Jul 2015 18:29:03 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:59660)
+	id 1ZErHc-0001OO-0L
+	for mharc-grub-devel@gnu.org; Mon, 13 Jul 2015 23:53:28 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:33791)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <tomcecf@gmail.com>) id 1ZEmDd-00040A-OA
-	for grub-devel@gnu.org; Mon, 13 Jul 2015 18:29:02 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1ZErHZ-0001Nr-Mv
+	for grub-devel@gnu.org; Mon, 13 Jul 2015 23:53:26 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <tomcecf@gmail.com>) id 1ZEmDc-0008Gx-9O
-	for grub-devel@gnu.org; Mon, 13 Jul 2015 18:29:01 -0400
-Received: from mail-oi0-x229.google.com ([2607:f8b0:4003:c06::229]:36255)
+	(envelope-from <arvidjaar@gmail.com>) id 1ZErHV-0000PP-Lu
+	for grub-devel@gnu.org; Mon, 13 Jul 2015 23:53:25 -0400
+Received: from mail-lb0-x234.google.com ([2a00:1450:4010:c04::234]:34907)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <tomcecf@gmail.com>) id 1ZEmDc-0008Ga-3s
-	for grub-devel@gnu.org; Mon, 13 Jul 2015 18:29:00 -0400
-Received: by oibn4 with SMTP id n4so33666094oib.3
-	for <grub-devel@gnu.org>; Mon, 13 Jul 2015 15:28:59 -0700 (PDT)
+	(envelope-from <arvidjaar@gmail.com>) id 1ZErHV-0000Od-CX
+	for grub-devel@gnu.org; Mon, 13 Jul 2015 23:53:21 -0400
+Received: by lblf12 with SMTP id f12so63944067lbl.2
+	for <grub-devel@gnu.org>; Mon, 13 Jul 2015 20:53:20 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:date:message-id:subject:from:to:cc:content-type;
-	bh=z1QEJzzX4bIYgBq6q/QiCpi+KNIOg0YiogQAOXv2wH8=;
-	b=ZkC0NXwrDNOTNLcF0mIOe/7Rqq/6zqls6gZfPFxDC3EpZf88QyjCgRuo7OHwyiyUF2
-	fSzd0cTFNXWJ0dPsfoXdPIs+CgfDZ7Ox1P8NaAhXPmQtBQlOe7Bv1BJ/n1jiwfXUqMXs
-	GZZUD12zUZGC4zqJYefZcHh68g7t1UMaVpNs4UalQMQlCu+x0KB6QB+46VkFjHwDogpQ
-	8QkbAdDI9/rJZ/4qaKSn8tNkvEWefn/eRRh3WkIp4izV8nBGnIG0n2c5l6RadglIlQAH
-	ddiEmQkroqccbAkSXDz1EPE3spCOhhC0dndOZBDFCEg7Hc4VJTtdbCf4djOK9bsJ1DKc
-	KRWQ==
+	h=date:from:to:cc:subject:message-id:in-reply-to:references
+	:mime-version:content-type:content-transfer-encoding;
+	bh=HJ60FuQ+d6F/+EaPvpxi1INLMj8LncnRhz7SS0Fq6ew=;
+	b=Kc4lhiNT09T/NCXDYE0bGOIfYnkyfMYkrmcMu0vqeX9hYodoh99r89M3ykpSjI9W25
+	22LQ4/X6/9DyXURKol9f5+/JB2G6enVjedTtFSRGEPD/hU4HAwoWPJM2xpr5ehzuXeIW
+	gIeYfn1SHxfPnjeMP87nLnAMosD/QsEX1a6+b6quVI7CAENwiv9yzXsvOJX9+jDWFWCr
+	aXBHy9W1x2uRhtVqsKPCYQsxy1DBsgf2uTdfW49JZv9c2y/Mwgt3jwgD2YVMUhd1Y1vq
+	QjwKx/GBV+n8HjqdzdVln8ZdsWWSdCqATcyBrMdUC5RvoKw8IXrhIz27lNMICjC8MVn+
+	rNMg==
+X-Received: by 10.112.13.166 with SMTP id i6mr7775724lbc.50.1436846000172;
+	Mon, 13 Jul 2015 20:53:20 -0700 (PDT)
+Received: from opensuse.site (ppp91-76-24-71.pppoe.mtu-net.ru. [91.76.24.71])
+	by smtp.gmail.com with ESMTPSA id
+	ew11sm5232939lac.31.2015.07.13.20.53.18
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Mon, 13 Jul 2015 20:53:19 -0700 (PDT)
+Date: Tue, 14 Jul 2015 06:53:17 +0300
+From: Andrei Borzenkov <arvidjaar@gmail.com>
+To: fu.wei@linaro.org
+Subject: Re: [PATCH v2 2/3] util/grub.d/20_linux_xen.in: Add arm64 support
+Message-ID: <20150714065317.36dc83aa@opensuse.site>
+In-Reply-To: <1436777640-31871-3-git-send-email-fu.wei@linaro.org>
+References: <=fu.wei@linaro.org>
+	<1436777640-31871-1-git-send-email-fu.wei@linaro.org>
+	<1436777640-31871-3-git-send-email-fu.wei@linaro.org>
+X-Mailer: Claws Mail 3.11.0 (GTK+ 2.24.28; x86_64-suse-linux-gnu)
 MIME-Version: 1.0
-X-Received: by 10.202.66.196 with SMTP id p187mr14187535oia.133.1436826539711; 
-	Mon, 13 Jul 2015 15:28:59 -0700 (PDT)
-Received: by 10.202.13.203 with HTTP; Mon, 13 Jul 2015 15:28:59 -0700 (PDT)
-Date: Mon, 13 Jul 2015 23:28:59 +0100
-Message-ID: <CAMzboNoROg1bjOrw__f5W41mwgKD93djO8AcQ2GCQ=-b4C9G3w@mail.gmail.com>
-Subject: [Solved] thx :)) Re: Rewrite of OS-prober module?
-From: Tom Davies <tomcecf@gmail.com>
-To: Andrei Borzenkov <arvidjaar@gmail.com>
-Content-Type: multipart/alternative; boundary=001a113d688c80e371051ac93f73
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2607:f8b0:4003:c06::229
-Cc: grub-devel@gnu.org
+X-Received-From: 2a00:1450:4010:c04::234
+Cc: grub-devel@gnu.org, xen-devel@lists.xensource.com, Ian.Campbell@citrix.com,
+	stefano.stabellini@eu.citrix.com, phcoder@gmail.com,
+	leif.lindholm@linaro.org, ryan.harkin@linaro.org,
+	linaro-uefi@lists.linaro.org, jcm@redhat.com
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -49,30 +63,71 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 13 Jul 2015 22:29:02 -0000
+X-List-Received-Date: Tue, 14 Jul 2015 03:53:27 -0000
 
---001a113d688c80e371051ac93f73
-Content-Type: text/plain; charset=UTF-8
+=D0=92 Mon, 13 Jul 2015 16:53:59 +0800
+fu.wei@linaro.org =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
 
-Hi :)
-Thanks :)  Some good advice and good points there! :)
+> From: Fu Wei <fu.wei@linaro.org>
+>=20
+> This patch adds the support of boot command on arm64 for XEN:
+>     xen_hypervisor
+>     xen_module
+>=20
+> Signed-off-by: Fu Wei <fu.wei@linaro.org>
+> ---
+>  util/grub.d/20_linux_xen.in | 14 +++++++++++---
+>  1 file changed, 11 insertions(+), 3 deletions(-)
+>=20
+> diff --git a/util/grub.d/20_linux_xen.in b/util/grub.d/20_linux_xen.in
+> index f532fb9..b52c50d 100644
+> --- a/util/grub.d/20_linux_xen.in
+> +++ b/util/grub.d/20_linux_xen.in
+> @@ -120,16 +120,16 @@ linux_entry ()
+>          else
+>              xen_rm_opts=3D"no-real-mode edd=3Doff"
+>          fi
+> -	multiboot	${rel_xen_dirname}/${xen_basename} placeholder ${xen_args} \$=
+{xen_rm_opts}
+> +	${multiboot_cmd}	${rel_xen_dirname}/${xen_basename} placeholder ${xen_a=
+rgs} \${xen_rm_opts}
+>  	echo	'$(echo "$lmessage" | grub_quote)'
+> -	module	${rel_dirname}/${basename} placeholder root=3D${linux_root_devic=
+e_thisversion} ro ${args}
+> +	${module_cmd}	${rel_dirname}/${basename} placeholder root=3D${linux_roo=
+t_device_thisversion} ro ${args}
+>  EOF
+>    if test -n "${initrd}" ; then
+>      # TRANSLATORS: ramdisk isn't identifier. Should be translated.
+>      message=3D"$(gettext_printf "Loading initial ramdisk ...")"
+>      sed "s/^/$submenu_indentation/" << EOF
+>  	echo	'$(echo "$message" | grub_quote)'
+> -	module	--nounzip   ${rel_dirname}/${initrd}
+> +	${module_cmd}	--nounzip   ${rel_dirname}/${initrd}
+>  EOF
+>    fi
+>    sed "s/^/$submenu_indentation/" << EOF
+> @@ -185,6 +185,14 @@ case "$machine" in
+>      *) GENKERNEL_ARCH=3D"$machine" ;;
+>  esac
+> =20
+> +if [ "x$machine" !=3D xaarch64 ]; then
+> +	multiboot_cmd=3D"multiboot"
+> +	module_cmd=3D"module"
+> +else
+> +	multiboot_cmd=3D"xen_hypervisor"
+> +	module_cmd=3D"xen_module"
+> +fi
+> +
 
-Interesting to hear that os-prober is not directly part of grub.  Sounds
-like my buddy is on the right track so maybe best if i just ask him how it
-is going in a few days.
-Many thanks and regards from
-Tom :)
+Strictly speaking, this is boot-time decision. As mentioned by
+Vladimir, better would be to provide alias xen_hypervisor and
+xen_module in multiboot for platforms supporting Xen (is MIPS really
+supported?) and use it consistently.
 
---001a113d688c80e371051ac93f73
-Content-Type: text/html; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+>  # Extra indentation to add to menu entries in a submenu. We're not in a =
+submenu
+>  # yet, so it's empty. In a submenu it will be equal to '\t' (one tab).
+>  submenu_indentation=3D""
 
-<div dir=3D"ltr"><div><div><div>Hi :)=C2=A0 <br></div>Thanks :)=C2=A0 Some =
-good advice and good points there! :)=C2=A0=C2=A0 <br><br>Interesting to he=
-ar that os-prober is not directly part of grub.=C2=A0 Sounds like my buddy =
-is on the right track so maybe best if i just ask him how it is going in a =
-few days.=C2=A0 <br></div>Many thanks and regards from <br></div>Tom :)=C2=
-=A0 <br></div>
-
---001a113d688c80e371051ac93f73--
 
