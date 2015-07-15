@@ -1,54 +1,58 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ZFOwC-0003z5-E0
-	for mharc-grub-devel@gnu.org; Wed, 15 Jul 2015 11:49:36 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:58695)
+	id 1ZFP2m-0006Wa-EP
+	for mharc-grub-devel@gnu.org; Wed, 15 Jul 2015 11:56:24 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:60846)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1ZFOwA-0003yv-0Z
-	for grub-devel@gnu.org; Wed, 15 Jul 2015 11:49:34 -0400
+	(envelope-from <phcoder@gmail.com>) id 1ZFP2j-0006WA-My
+	for grub-devel@gnu.org; Wed, 15 Jul 2015 11:56:22 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1ZFOw9-0002NC-1J
-	for grub-devel@gnu.org; Wed, 15 Jul 2015 11:49:33 -0400
-Received: from mail-wi0-x229.google.com ([2a00:1450:400c:c05::229]:35110)
+	(envelope-from <phcoder@gmail.com>) id 1ZFP2i-0005JQ-EP
+	for grub-devel@gnu.org; Wed, 15 Jul 2015 11:56:21 -0400
+Received: from mail-wg0-x234.google.com ([2a00:1450:400c:c00::234]:33652)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1ZFOw8-0002N2-R3
-	for grub-devel@gnu.org; Wed, 15 Jul 2015 11:49:32 -0400
-Received: by wiga1 with SMTP id a1so3796293wig.0
-	for <grub-devel@gnu.org>; Wed, 15 Jul 2015 08:49:32 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1ZFP2i-0005JH-6E
+	for grub-devel@gnu.org; Wed, 15 Jul 2015 11:56:20 -0400
+Received: by wgmn9 with SMTP id n9so37316091wgm.0
+	for <grub-devel@gnu.org>; Wed, 15 Jul 2015 08:56:19 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:subject:references
-	:in-reply-to:content-type;
-	bh=va7EBr1xsFYBb0jiBbx3L40pziD8YdOaHEzZUKFTvk8=;
-	b=gUcO+0MFomIvOlm5fPmowi6qDmQtiTz4niH1aDfh7Rjz05KyyE+W0lThuuvWLeK3GV
-	35Vv+W/HAoFP+L9PxTPLZ2rkUIi5gIAtUqNka9hfJI3mRNXRSbE41qcgisM45sKynHlB
-	AUS5DnHpzkIE95QcvmVRZQBKEfXpb0v18MPkIvcwMjULAh9HrDfOd1hc/j9wthNDsQdq
-	nAwpiFycAgizHxt1Hylc0sB3h7zlVmxK1et392kgVuIAoGOEQOvWDN+JGj0TuZrIbTu7
-	TvFhlG73EG2AW6npD+2YZ6UfJq1m1jlM1L2lrY31C4PHyQ0X/FmsWqbToTFt5Pn0c1+f
-	dlIA==
-X-Received: by 10.180.75.15 with SMTP id y15mr1331408wiv.51.1436975372151;
-	Wed, 15 Jul 2015 08:49:32 -0700 (PDT)
+	h=message-id:date:from:user-agent:mime-version:to:cc:subject
+	:references:in-reply-to:content-type;
+	bh=CV9gGCj6LMhLwKpysTZh5KhzWR8H8aqUhLDQUcaWYBU=;
+	b=lw+mSqN+B5FMmltCGxI/egoSnzyviE7DK/UdFZRNyghbpPw1fwwo0JgB2IqmiGd6Dd
+	KgE773Sw5lYFPu89taNj6p/YpfxR3xsPk913ggZfeqQsogRGrpTf1p2iPA7FoRnY6cra
+	eHCyoJ2+LVz9egx8UtvFuWnA7N4dryKAa1DV9WhhjABhf116W9qiMvsqOQ+ZV5D9u5Dy
+	NpImISQhaPPHjM9XNQpW+PSsz+SeYn8nY4VaLG+f5Fn119ur+bvoR/LwDi8toaWYO7rp
+	4EzQflq1y5ay1SsLNn6ZJQzPYiXqxLzSyIBp98gb8j8poH9+NAzCUAXj+n1w89olw9L6
+	4TIA==
+X-Received: by 10.195.11.3 with SMTP id ee3mr9786127wjd.89.1436975779394;
+	Wed, 15 Jul 2015 08:56:19 -0700 (PDT)
 Received: from ?IPv6:2620:0:105f:fd00:863a:4bff:fe50:abc4?
 	([2620:0:105f:fd00:863a:4bff:fe50:abc4])
-	by smtp.gmail.com with ESMTPSA id
-	bq7sm8504068wjc.31.2015.07.15.08.49.31 for <grub-devel@gnu.org>
+	by smtp.gmail.com with ESMTPSA id r19sm398749wib.7.2015.07.15.08.56.18
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Wed, 15 Jul 2015 08:49:31 -0700 (PDT)
-Message-ID: <55A6810A.60408@gmail.com>
-Date: Wed, 15 Jul 2015 17:49:30 +0200
+	Wed, 15 Jul 2015 08:56:18 -0700 (PDT)
+Message-ID: <55A682A2.8000500@gmail.com>
+Date: Wed, 15 Jul 2015 17:56:18 +0200
 From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
 	<phcoder@gmail.com>
 User-Agent: Mozilla/5.0 (X11; Linux x86_64;
 	rv:31.0) Gecko/20100101 Icedove/31.7.0
 MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH] zfs: fix compilation failure with clang due to alignment
-References: <1435950347-20073-1-git-send-email-arvidjaar@gmail.com>
-In-Reply-To: <1435950347-20073-1-git-send-email-arvidjaar@gmail.com>
+To: fu.wei@linaro.org, grub-devel@gnu.org, arvidjaar@gmail.com
+Subject: Re: [PATCH v2 0/3] arm64: Add multiboot support (via fdt) for Xen boot
+References: <=fu.wei@linaro.org>
+	<1436777640-31871-1-git-send-email-fu.wei@linaro.org>
+In-Reply-To: <1436777640-31871-1-git-send-email-fu.wei@linaro.org>
 Content-Type: multipart/signed; micalg=pgp-sha512;
 	protocol="application/pgp-signature";
-	boundary="tx2n598HipiFMcqKBFFOO0RMkcHidu1PJ"
+	boundary="S5LBfWDMpTbP42GgwQuWDE6VqlqU45VFD"
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:400c:c05::229
+X-Received-From: 2a00:1450:400c:c00::234
+Cc: xen-devel@lists.xensource.com, Ian.Campbell@citrix.com,
+	stefano.stabellini@eu.citrix.com, jcm@redhat.com,
+	leif.lindholm@linaro.org, ryan.harkin@linaro.org,
+	linaro-uefi@lists.linaro.org
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -61,66 +65,85 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 15 Jul 2015 15:49:35 -0000
+X-List-Received-Date: Wed, 15 Jul 2015 15:56:23 -0000
 
 This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---tx2n598HipiFMcqKBFFOO0RMkcHidu1PJ
+--S5LBfWDMpTbP42GgwQuWDE6VqlqU45VFD
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
+On 13.07.2015 10:53, fu.wei@linaro.org wrote:
+> From: Fu Wei <fu.wei@linaro.org>
+>=20
+>   - This adds support for the Xen boot on ARM specification for arm64.
+>=20
+>   - The implementation for Xen is following  <Multiboot on ARM Specific=
+ation>:
+>     http://wiki.xen.org/wiki/Xen_ARM_with_Virtualization_Extensions/Mul=
+tiboot
+>     and xen/docs/misc/arm/device-tree/booting.txt in Xen source code.
+>=20
+>   - The multiboot/module commands have existed, so we use=20
+>     xen_hypervisor/xen_module instead.
+>=20
+>   - This Xen boot support is built into linux module for aarch64,
+>     and can not be used alone.
+>=20
+>   - Adding this functionality to the existing "linux" module is for
+>     reusing the existing code of devicetree.
+>=20
+This is a misguided decision. Modules can depend on other modules.
+Ideally shared functionality should be in a separate module but having
+xen depend on linux is an OK stopgap solution. Putting everything in one
+module is bad.
+>   - Add the support of xen_hypervisor/xen_module commands in util/grub.=
+d/20_linux_xen.in
+>=20
+>   - Add the introduction of xen_hypervisor/xen_module commands in docs/=
+grub.texi
+>=20
+>   - The example of this support is <How to boot Xen with GRUB on AArch6=
+4 the Foundation FVP model>
+>     https://wiki.linaro.org/LEG/Engineering/Grub2/Xen_booting_on_Founda=
+tion_FVP_model_by_GRUB
+>=20
+> Changelog:
+> v2: remove the patches which have been accepted.
+>     according to Vladimir's suggestion, change the command manes
+>     and relevant code:
+>         multiboot-->xen_hypervisor
+>         module-->xen_module
+>     improve the option parsing support for xen_hypervisor/xen_module co=
+mmands.
+>     add a patch for adding xen_hypervisor/xen_module support
+>     in util/grub.d/20_linux_xen.in.
+>     update docs/grub.texi patch for the new command names.
+>=20
+> v1: The first version upstream patchset to grub-devel mailing list
+>=20
+>=20
+> Fu Wei (3):
+>   arm64: Add Xen boot support file
+>   * util/grub.d/20_linux_xen.in: Add support of the XEN boot on aarch64=
 
-On 03.07.2015 21:05, Andrei Borzenkov wrote:
-> I do not claim I understand why clang complains, but this patch does
-> fix it.
+>   arm64: Add the introduction of xen_hypervisor/xen_module command in
+>     docs/grub.texi
 >=20
-> fs/xfs.c:452:25: error: cast from 'struct grub_xfs_btree_node *' to
->       'grub_uint64_t *' (aka 'unsigned long long *') increases required=
-
->       alignment from 1 to 8 [-Werror,-Wcast-align]
->   grub_uint64_t *keys =3D (grub_uint64_t *)(leaf + 1);
->                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~
-> 1 error generated.
->=20
-> ---
->=20
-> Jan, do you have any idea what's wrong and whether this is proper fix?
-> Or should I raise it with clang?
->=20
->  grub-core/fs/xfs.c | 6 +++---
->  1 file changed, 3 insertions(+), 3 deletions(-)
->=20
-> diff --git a/grub-core/fs/xfs.c b/grub-core/fs/xfs.c
-> index 7249291..ea8cf7e 100644
-> --- a/grub-core/fs/xfs.c
-> +++ b/grub-core/fs/xfs.c
-> @@ -445,14 +445,14 @@ grub_xfs_next_de(struct grub_xfs_data *data, stru=
-ct grub_xfs_dir2_entry *de)
->    return (struct grub_xfs_dir2_entry *)(((char *)de) + ALIGN_UP(size, =
-8));
->  }
-> =20
-> -static grub_uint64_t *
-> +static void *
->  grub_xfs_btree_keys(struct grub_xfs_data *data,
->  		    struct grub_xfs_btree_node *leaf)
->  {
-> -  grub_uint64_t *keys =3D (grub_uint64_t *)(leaf + 1);
-> +  char *keys =3D (char *)leaf + sizeof (*leaf);
-> =20
->    if (data->hascrc)
-> -    keys +=3D 6;	/* skip crc, uuid, ... */
-> +    keys +=3D 6 * sizeof (grub_uint64_t);	/* skip crc, uuid, ... */
->    return keys;
->  }
-> =20
-This would only hide the problem behind void*. Leif's patch solves the
-problem. Another possibility is to analyze if packed is really required
-but most likely it is.
+>  docs/grub.texi                    |  27 ++
+>  grub-core/Makefile.core.def       |   1 +
+>  grub-core/loader/arm64/linux.c    |   6 +
+>  grub-core/loader/arm64/xen_boot.c | 615 ++++++++++++++++++++++++++++++=
+++++++++
+>  include/grub/arm64/xen_boot.h     | 115 +++++++
+>  util/grub.d/20_linux_xen.in       |  14 +-
+>  6 files changed, 775 insertions(+), 3 deletions(-)
+>  create mode 100644 grub-core/loader/arm64/xen_boot.c
+>  create mode 100644 include/grub/arm64/xen_boot.h
 >=20
 
 
 
---tx2n598HipiFMcqKBFFOO0RMkcHidu1PJ
+--S5LBfWDMpTbP42GgwQuWDE6VqlqU45VFD
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="signature.asc"
@@ -128,10 +151,10 @@ Content-Disposition: attachment; filename="signature.asc"
 -----BEGIN PGP SIGNATURE-----
 Version: GnuPG v2
 
-iF4EAREKAAYFAlWmgQsACgkQmBXlbbo5nOueewD+PA60GhS4DTV8SI/KVNnYfRkk
-5n4W6gOeS9Hr7a2v+t8A/2yi8hkydHpZfeHqHu7LMnxcF8lj/HoT5cQA/EvHu5B3
-=rTGt
+iF4EAREKAAYFAlWmgqIACgkQmBXlbbo5nOufEwD7BBfs05LWxgwIQw/LiCM6Dl6w
+MVkNZek5qm9GLYQHJyIA/00v4218Iv3pBV4RwWQFx+u+7fvPkLvub/ha8N8dbvrS
+=w+gk
 -----END PGP SIGNATURE-----
 
---tx2n598HipiFMcqKBFFOO0RMkcHidu1PJ--
+--S5LBfWDMpTbP42GgwQuWDE6VqlqU45VFD--
 
