@@ -1,56 +1,56 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ZFe79-0005xn-MX
-	for mharc-grub-devel@gnu.org; Thu, 16 Jul 2015 04:01:55 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:46754)
+	id 1ZFe9z-0006hs-DT
+	for mharc-grub-devel@gnu.org; Thu, 16 Jul 2015 04:04:51 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:47777)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1ZFe76-0005wM-G9
-	for grub-devel@gnu.org; Thu, 16 Jul 2015 04:01:53 -0400
+	(envelope-from <phcoder@gmail.com>) id 1ZFe9w-0006gq-Pv
+	for grub-devel@gnu.org; Thu, 16 Jul 2015 04:04:49 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1ZFe70-0008Mo-Fl
-	for grub-devel@gnu.org; Thu, 16 Jul 2015 04:01:52 -0400
-Received: from mail-wi0-x230.google.com ([2a00:1450:400c:c05::230]:33870)
+	(envelope-from <phcoder@gmail.com>) id 1ZFe9v-0001SE-QX
+	for grub-devel@gnu.org; Thu, 16 Jul 2015 04:04:48 -0400
+Received: from mail-wg0-x22f.google.com ([2a00:1450:400c:c00::22f]:35389)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1ZFe70-0008MH-9E
-	for grub-devel@gnu.org; Thu, 16 Jul 2015 04:01:46 -0400
-Received: by wibud3 with SMTP id ud3so8131880wib.1
-	for <grub-devel@gnu.org>; Thu, 16 Jul 2015 01:01:45 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1ZFe9v-0001Re-HC
+	for grub-devel@gnu.org; Thu, 16 Jul 2015 04:04:47 -0400
+Received: by wgjx7 with SMTP id x7so51645934wgj.2
+	for <grub-devel@gnu.org>; Thu, 16 Jul 2015 01:04:47 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=message-id:date:from:user-agent:mime-version:to:cc:subject
 	:references:in-reply-to:content-type;
-	bh=ah46pBIi6anyaN0AD5anJ2wHVkCLIXs3TgyOylmiRMI=;
-	b=Awz5mAlqCSMpKXkd6j7sXsN5TUU1ltUsP9hICsMwGb5LqqrSsWg6c7DWq1FYdYqIA6
-	94V5+QJD3pLHE1xr0cZovF3WRKRYGIzoaxo6RM0Z/Jk7PsvRt9TusIMhe6dREEa4Ixt9
-	8Q/r9eJEituzcnSAIynLVLFkVWRQheGZrTEmZqJ3lKAEMZGvL+yWE9GwxHh62zP1AHdW
-	bhGtb9LL2VoEx0JU4xx4WTETlcdAvrSD9wg2Sv2IWWMmKJf3e7hn3S+3N9ROYV+5zZQK
-	xllPEtVocJ7j7j5bnk1T3nCrz9fYoxcrbmEM0mkCGhHU04MrVJ/x9JJAxKy1epBJ+AMu
-	9AAw==
-X-Received: by 10.180.211.196 with SMTP id ne4mr2716736wic.23.1437033705410;
-	Thu, 16 Jul 2015 01:01:45 -0700 (PDT)
+	bh=2mBqTi+1dcexO2hPePPTz2wA4RIg601C+FdH6OkkUeY=;
+	b=kGZ8Zkd4uMpgNVovaUZUs5UJtau6ngwWSp8GAGTUuIjPO0+4lh5VLtl46e8/7yZ2hx
+	ZKWiCGn1n5sM5cKeNC+fhYcpLPP/UAMYB9VN81PHfeSk9xpXeAzP1Zf7Cqtv/HEaJ/tx
+	bz+l5ep+PgnTFp5NWkcRs3uUzKaA5d/ZD3Ef7tu05UdJp4zK64rM/FuY9kLEq5aIC5I+
+	YXytqBOFCV1cZeRSa7wqRH8PnCAFdcREed/m0Dei0z+/mtlUl1b7gcMk3ZqIIWq7e8Zi
+	thQk1YRywsQ8vf8z9SajoqM9/Pm+JkCzXVMN2pEsmKy+DLSdLV7mUBJy3iUznwet4rKC
+	aFLw==
+X-Received: by 10.195.11.168 with SMTP id ej8mr16395557wjd.150.1437033886885; 
+	Thu, 16 Jul 2015 01:04:46 -0700 (PDT)
 Received: from ?IPv6:2a02:1205:34c8:dc00:863a:4bff:fe50:abc4?
 	([2a02:1205:34c8:dc00:863a:4bff:fe50:abc4])
 	by smtp.gmail.com with ESMTPSA id
-	uo6sm11646589wjc.1.2015.07.16.01.01.43
+	jz4sm11653234wjb.16.2015.07.16.01.04.45
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Thu, 16 Jul 2015 01:01:44 -0700 (PDT)
-Message-ID: <55A764E7.7060705@gmail.com>
-Date: Thu, 16 Jul 2015 10:01:43 +0200
+	Thu, 16 Jul 2015 01:04:46 -0700 (PDT)
+Message-ID: <55A7659D.7080705@gmail.com>
+Date: Thu, 16 Jul 2015 10:04:45 +0200
 From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
 	<phcoder@gmail.com>
 User-Agent: Mozilla/5.0 (X11; Linux x86_64;
 	rv:31.0) Gecko/20100101 Icedove/31.7.0
 MIME-Version: 1.0
 To: Andrei Borzenkov <arvidjaar@gmail.com>
-Subject: Re: [RFD] diskfilter stale RAID member detection vs. lazy scanning
-References: <20150628210655.6dfdbd9a@opensuse.site>	<55A6A104.6060407@gmail.com>
-	<20150716064201.0249fe57@opensuse.site>
-In-Reply-To: <20150716064201.0249fe57@opensuse.site>
+Subject: Re: [PATCH] zfs: fix compilation failure with clang due to alignment
+References: <1435950347-20073-1-git-send-email-arvidjaar@gmail.com>	<55A6810A.60408@gmail.com>
+	<20150716064630.466812fa@opensuse.site>
+In-Reply-To: <20150716064630.466812fa@opensuse.site>
 Content-Type: multipart/signed; micalg=pgp-sha512;
 	protocol="application/pgp-signature";
-	boundary="e6OsAmvUNGoBnrQXhMt9r7D8wmuPsknl9"
+	boundary="LpaC1ma3q3000Pml8gqaulNAeeakNDTm8"
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:400c:c05::230
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
+X-Received-From: 2a00:1450:400c:c00::22f
+Cc: The development of GNU GRUB <grub-devel@gnu.org>, jack@suse.cz
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -63,61 +63,86 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 16 Jul 2015 08:01:53 -0000
+X-List-Received-Date: Thu, 16 Jul 2015 08:04:49 -0000
 
 This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---e6OsAmvUNGoBnrQXhMt9r7D8wmuPsknl9
+--LpaC1ma3q3000Pml8gqaulNAeeakNDTm8
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-On 16.07.2015 05:42, Andrei Borzenkov wrote:
-> =D0=92 Wed, 15 Jul 2015 20:05:56 +0200
+On 16.07.2015 05:46, Andrei Borzenkov wrote:
+> =D0=92 Wed, 15 Jul 2015 17:49:30 +0200
 > Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com> =D0=BF=D0=
 =B8=D1=88=D0=B5=D1=82:
 >=20
->> On 28.06.2015 20:06, Andrei Borzenkov wrote:
->>> I was looking at implementing detection of outdated RAID members.
->>> Unfortunately it appears to be fundamentally incompatible with lazy
->>> scanning as implemented currently by GRUB. We simply cannot stop
->>> scanning for other copies of metadata once "enough" was seen. Because=
+>>
+>> On 03.07.2015 21:05, Andrei Borzenkov wrote:
+>>> I do not claim I understand why clang complains, but this patch does
+>>> fix it.
+>>>
+>>> fs/xfs.c:452:25: error: cast from 'struct grub_xfs_btree_node *' to
+>>>       'grub_uint64_t *' (aka 'unsigned long long *') increases requir=
+ed
+>>>       alignment from 1 to 8 [-Werror,-Wcast-align]
+>>>   grub_uint64_t *keys =3D (grub_uint64_t *)(leaf + 1);
+>>>                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+>>> 1 error generated.
+>>>
+>>> ---
+>>>
+>>> Jan, do you have any idea what's wrong and whether this is proper fix=
+?
+>>> Or should I raise it with clang?
+>>>
+>>>  grub-core/fs/xfs.c | 6 +++---
+>>>  1 file changed, 3 insertions(+), 3 deletions(-)
+>>>
+>>> diff --git a/grub-core/fs/xfs.c b/grub-core/fs/xfs.c
+>>> index 7249291..ea8cf7e 100644
+>>> --- a/grub-core/fs/xfs.c
+>>> +++ b/grub-core/fs/xfs.c
+>>> @@ -445,14 +445,14 @@ grub_xfs_next_de(struct grub_xfs_data *data, st=
+ruct grub_xfs_dir2_entry *de)
+>>>    return (struct grub_xfs_dir2_entry *)(((char *)de) + ALIGN_UP(size=
+, 8));
+>>>  }
+>>> =20
+>>> -static grub_uint64_t *
+>>> +static void *
+>>>  grub_xfs_btree_keys(struct grub_xfs_data *data,
+>>>  		    struct grub_xfs_btree_node *leaf)
+>>>  {
+>>> -  grub_uint64_t *keys =3D (grub_uint64_t *)(leaf + 1);
+>>> +  char *keys =3D (char *)leaf + sizeof (*leaf);
+>>> =20
+>>>    if (data->hascrc)
+>>> -    keys +=3D 6;	/* skip crc, uuid, ... */
+>>> +    keys +=3D 6 * sizeof (grub_uint64_t);	/* skip crc, uuid, ... */
+>>>    return keys;
+>>>  }
+>>> =20
+>> This would only hide the problem behind void*. Leif's patch solves the=
 
->>> any other disk may contain more actual copy which invalidates
->>> everything seen up to this point.
+>> problem. Another possibility is to analyze if packed is really require=
+d
+>> but most likely it is.
 >>>
->>> So basically either we officially admit that GRUB is not able to dete=
-ct
->>> stale members or we drop lazy scanning.
->>>
->>> Comments, ideas?
->>>
->> We don't need to see all disks to decide that there is no staleness. I=
-f
->> you have an array with N devices and you can lose at most K of them,
->> then you can check for staleness after you have seen max(K+1, N-K)
->> drives. Why?
+>>
 >>
 >=20
-> It's not the problem. The problem is what to do if you see disk with
-> generation N+1 after you assembled array with generation N. This can
-> mean that what we see is old copy and we should through it away and
-> start collecting new one. If I read Linux MD code correctly, that is
-> what it actually does. And this means we cannot stop scanning even
-> after array is complete.
+> grub_uint64_t is not really required at all. The whole code is used to
+> compute bite offset. So in reality this should simply be replaced by
+> char *. I would rather avoid making code even more complicated.
 >=20
-While it's true that it's possible that all the members we have seen are
-stale, it shouldn't be common and it's not the biggest problem. Biggest
-problem is inconsistency.
-We can never guarantee of having seen all the disks as they may not be
-eeven visible through firmware but it shouldn't stop us from fixing the
-inconsistency problem.
-> Extreme example is three-pieces mirror where each piece is actually
-> perfectly valid and usable by itself so losing two of them still means
-> we can continue to work with remaining one.
+> Jan, do I miss something?
 >=20
-Mirrors get completely assembled in my patch.
+We have exactly the same problem at line 500:
+      keys =3D &root->keys[0];
+and root is in packed struct. I think it's better to solve both in the
+same way.
 
 
---e6OsAmvUNGoBnrQXhMt9r7D8wmuPsknl9
+--LpaC1ma3q3000Pml8gqaulNAeeakNDTm8
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="signature.asc"
@@ -125,10 +150,10 @@ Content-Disposition: attachment; filename="signature.asc"
 -----BEGIN PGP SIGNATURE-----
 Version: GnuPG v2
 
-iF4EAREKAAYFAlWnZOcACgkQmBXlbbo5nOshGwD/Y+q4w31/7o71evAlnOUh1H2M
-B6oNBwP50i8Tye0+FjwBAJTG+8Mcj4JXvCqitDPt63W17kcgfuTxLZVqmi7863xw
-=mmJF
+iF4EAREKAAYFAlWnZZ0ACgkQmBXlbbo5nOsy5wD+N7S8dXf+G9EZht7Vks2XBb26
+ltJgzpqZN45SCRf65MUBAILWW5oh6jQbAJ9vfK0r4PRiPgXwgB4fmqu58WANcFel
+=06C3
 -----END PGP SIGNATURE-----
 
---e6OsAmvUNGoBnrQXhMt9r7D8wmuPsknl9--
+--LpaC1ma3q3000Pml8gqaulNAeeakNDTm8--
 
