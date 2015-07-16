@@ -1,55 +1,55 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ZFg4Z-0004FD-Sm
-	for mharc-grub-devel@gnu.org; Thu, 16 Jul 2015 06:07:23 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:33470)
+	id 1ZFgh5-0002R0-IF
+	for mharc-grub-devel@gnu.org; Thu, 16 Jul 2015 06:47:11 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:45851)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1ZFg4W-0004DG-77
-	for grub-devel@gnu.org; Thu, 16 Jul 2015 06:07:21 -0400
+	(envelope-from <phcoder@gmail.com>) id 1ZFgh1-0002QB-NL
+	for grub-devel@gnu.org; Thu, 16 Jul 2015 06:47:09 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1ZFg4S-0001XJ-Sf
-	for grub-devel@gnu.org; Thu, 16 Jul 2015 06:07:20 -0400
-Received: from mail-wi0-x22a.google.com ([2a00:1450:400c:c05::22a]:37087)
+	(envelope-from <phcoder@gmail.com>) id 1ZFgh0-0005yC-69
+	for grub-devel@gnu.org; Thu, 16 Jul 2015 06:47:07 -0400
+Received: from mail-wi0-x234.google.com ([2a00:1450:400c:c05::234]:37579)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1ZFg4S-0001X5-E7
-	for grub-devel@gnu.org; Thu, 16 Jul 2015 06:07:16 -0400
-Received: by wibud3 with SMTP id ud3so11451675wib.0
-	for <grub-devel@gnu.org>; Thu, 16 Jul 2015 03:07:15 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1ZFggz-0005y4-Nb
+	for grub-devel@gnu.org; Thu, 16 Jul 2015 06:47:06 -0400
+Received: by wibud3 with SMTP id ud3so12376335wib.0
+	for <grub-devel@gnu.org>; Thu, 16 Jul 2015 03:47:05 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=message-id:date:from:user-agent:mime-version:to:subject:references
 	:in-reply-to:content-type;
-	bh=SEVxIgzltILtE7ff9cvBTzAZtM3bfhed4KEUcd0lT8k=;
-	b=o5FukSHfsO76TholyjCAHLW4SeNQD0U2YvzbkRi1RmL8mmgLdWQTpInhdOSMrHhl22
-	u4iOhSphSWhyib9Jeexh2qx58kVSujeLm0+L+TNNaG6ux0ty6O2nDG5zPvwr5rFRw8vL
-	V9y6L5CATdcX/9dl6BvX5XCo3uEl+/t5ij33nh+kgUK5G+hZrK/UrapgxXkbh0kgS/cY
-	U1aeGM2miF5JNwPLOQH7Ku9jA/i4d+UAahc8r3LCR+44uXCDyomUSkCU2lINbu/jikUm
-	oG5OuF4oBqbczcXkUFDxdXl+rkFjL3HUfzOTE15WcYqIZ0MsrOqZsctQdkTYnAstKqNq
-	XB7w==
-X-Received: by 10.180.75.78 with SMTP id a14mr3645821wiw.43.1437041235775;
-	Thu, 16 Jul 2015 03:07:15 -0700 (PDT)
+	bh=Hc3i7uIvMBhrgbmtgAeuBq0HmWwmBmDuB03EkzVmkes=;
+	b=y6//qi4tkilAv3Rlw3aXlOjFQjvLMUzlSMjfe6I0gJYWFcyz7g3cdDDQp3DoJpj94L
+	V90fOimhnewz+0Z69ZMr9G0SzE7Kt7OXKnh/x/nsGCvOSVIAH5uAsVJGz3ZtPz93k+qQ
+	YtBE070fTdZSnd/v67C/N0klXjkwhAyFm+TxiGvfqCm0lMf/GG84/wKl3bcWtVLizogZ
+	NCE0WYpNAne6IqM6VpSDHnwtRCgKiwszSf3A0mFpMrwXD4AJMvux+hTbPGSuZ/oFqOX5
+	VKBJx0NJTa/5ytzlIJR/yWejG2pq+upWBH2qJxGaCOeZFx6XaCa00SUfAW6d+iUcMx9R
+	vUPw==
+X-Received: by 10.180.206.211 with SMTP id lq19mr4092237wic.81.1437043624958; 
+	Thu, 16 Jul 2015 03:47:04 -0700 (PDT)
 Received: from ?IPv6:2620:0:105f:fd00:863a:4bff:fe50:abc4?
 	([2620:0:105f:fd00:863a:4bff:fe50:abc4])
 	by smtp.gmail.com with ESMTPSA id
-	fa8sm2269035wib.14.2015.07.16.03.07.14 for <grub-devel@gnu.org>
+	s16sm2426648wib.16.2015.07.16.03.47.03 for <grub-devel@gnu.org>
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Thu, 16 Jul 2015 03:07:14 -0700 (PDT)
-Message-ID: <55A78252.6080804@gmail.com>
-Date: Thu, 16 Jul 2015 12:07:14 +0200
+	Thu, 16 Jul 2015 03:47:04 -0700 (PDT)
+Message-ID: <55A78BA7.2090602@gmail.com>
+Date: Thu, 16 Jul 2015 12:47:03 +0200
 From: =?UTF-8?B?VmxhZGltaXIgJ8+GLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28=?=
 	<phcoder@gmail.com>
 User-Agent: Mozilla/5.0 (X11; Linux x86_64;
 	rv:31.0) Gecko/20100101 Icedove/31.7.0
 MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>
+To: grub-devel@gnu.org
 Subject: Re: [PATCH] zfs: fix compilation failure with clang due to alignment
 References: <1435950347-20073-1-git-send-email-arvidjaar@gmail.com>	<20150707171713.GB8790@bivouac.eciton.net>	<55A680A6.8000707@gmail.com>
 	<20150715165228.GH8790@bivouac.eciton.net>
 In-Reply-To: <20150715165228.GH8790@bivouac.eciton.net>
 Content-Type: multipart/signed; micalg=pgp-sha512;
 	protocol="application/pgp-signature";
-	boundary="VuwgJhqvQ0dT8qs3xXvhbfCvBXomaIJo0"
+	boundary="jqJhqGebXWP1CuNsDA64t71g3p1Cr9TLn"
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:400c:c05::22a
+X-Received-From: 2a00:1450:400c:c05::234
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -62,10 +62,10 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 16 Jul 2015 10:07:22 -0000
+X-List-Received-Date: Thu, 16 Jul 2015 10:47:09 -0000
 
 This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---VuwgJhqvQ0dT8qs3xXvhbfCvBXomaIJo0
+--jqJhqGebXWP1CuNsDA64t71g3p1Cr9TLn
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
@@ -77,9 +77,7 @@ r' Serbinenko wrote:
 > The below was more of an RFC than something committable - are you OK
 > with me splitting the types.h changes out as a separate patch?
 >=20
-Actually I think this patch doesn't work as __attribute__((aligned(X)))
-can only increase alignment, not decrease it. I'm going to fix it by
-using char * and grub_get_unaligned64
+I've fixed this and several other bad alignments in xfs.c
 >> On 07.07.2015 19:17, Leif Lindholm wrote:
 >>> On Fri, Jul 03, 2015 at 10:05:47PM +0300, Andrei Borzenkov wrote:
 >>>> I do not claim I understand why clang complains, but this patch does=
@@ -210,7 +208,7 @@ e, 8));
 
 
 
---VuwgJhqvQ0dT8qs3xXvhbfCvBXomaIJo0
+--jqJhqGebXWP1CuNsDA64t71g3p1Cr9TLn
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="signature.asc"
@@ -218,10 +216,10 @@ Content-Disposition: attachment; filename="signature.asc"
 -----BEGIN PGP SIGNATURE-----
 Version: GnuPG v2
 
-iF4EAREKAAYFAlWnglIACgkQmBXlbbo5nOsQlAD/XWb3RQhQQeyR2BUzfOjnF/sc
-M5Kj5/Arq4F3qkFJw0EA/R3kpZfe7gY3RrwPoo0KnrlhOJL5o57QQneKp+MMo/Ip
-=cVNS
+iF4EAREKAAYFAlWni6cACgkQmBXlbbo5nOtVRQD9E4YVd0sTNV0m7qcFWoZfZolE
+/jN2iDEK3CpgS4ZHXtcA/REvjS7wDQUmTcqw2HF47l48bYNxGWsea7pxf50+iRYM
+=r/M4
 -----END PGP SIGNATURE-----
 
---VuwgJhqvQ0dT8qs3xXvhbfCvBXomaIJo0--
+--jqJhqGebXWP1CuNsDA64t71g3p1Cr9TLn--
 
