@@ -1,51 +1,48 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ZG8yZ-0007fI-Bt
-	for mharc-grub-devel@gnu.org; Fri, 17 Jul 2015 12:59:07 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:46955)
+	id 1ZGj6o-0000Ku-CP
+	for mharc-grub-devel@gnu.org; Sun, 19 Jul 2015 03:34:02 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:38832)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1ZG8yW-0007fA-H4
-	for grub-devel@gnu.org; Fri, 17 Jul 2015 12:59:05 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1ZGj6l-0000KQ-SL
+	for grub-devel@gnu.org; Sun, 19 Jul 2015 03:34:00 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1ZG8yT-0002x2-9p
-	for grub-devel@gnu.org; Fri, 17 Jul 2015 12:59:04 -0400
-Received: from mail-la0-x22d.google.com ([2a00:1450:4010:c03::22d]:34877)
+	(envelope-from <arvidjaar@gmail.com>) id 1ZGj6i-0006Ub-Lg
+	for grub-devel@gnu.org; Sun, 19 Jul 2015 03:33:59 -0400
+Received: from mail-la0-x22e.google.com ([2a00:1450:4010:c03::22e]:36171)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1ZG8yT-0002wY-1Q
-	for grub-devel@gnu.org; Fri, 17 Jul 2015 12:59:01 -0400
-Received: by lahh5 with SMTP id h5so64445739lah.2
-	for <grub-devel@gnu.org>; Fri, 17 Jul 2015 09:58:59 -0700 (PDT)
+	(envelope-from <arvidjaar@gmail.com>) id 1ZGj6i-0006UV-CU
+	for grub-devel@gnu.org; Sun, 19 Jul 2015 03:33:56 -0400
+Received: by lagw2 with SMTP id w2so81099611lag.3
+	for <grub-devel@gnu.org>; Sun, 19 Jul 2015 00:33:54 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=date:from:to:cc:subject:message-id:in-reply-to:references
-	:mime-version:content-type:content-transfer-encoding;
-	bh=Urd5tm5piZ7X2Li5aPjA9sntSZNzassZITI40cn6BSA=;
-	b=I6+bqV5yCrky4upU8xld8Z1wgavkqBoEPD0zSTmWn3SuL13pjQ8ltC5pe2uz+V/w1x
-	rtja265amDEul/xUL+4PCFzLsnYlF1r/33Q8d/wQeVjSUnj/uSDuuz/hBTSHHHXqj8wJ
-	IFBth4k2vgYNoOylzNhkEcr5I9JI4g75Yap4hQcQOtVJ36jct9hHXQyaBQWEZZlY/ojd
-	CYbwDJR6AHiIWrrbEXIBQPVcKT/x9jEvHsIao3fLNvUFXWBx9bbc+VmrvOMH5NefInTt
-	4cfgGDVzFKd865KEDURfPpIrX4FEW41gPI5FCmnDTiB741/QthXCzEYOrPMQzcj4l4jf
-	JT5g==
-X-Received: by 10.152.6.130 with SMTP id b2mr15791556laa.78.1437152339172;
-	Fri, 17 Jul 2015 09:58:59 -0700 (PDT)
+	h=date:from:to:subject:message-id:mime-version:content-type
+	:content-transfer-encoding;
+	bh=bvZKG6EVklH3OYjpmAT3fFELc+IO2T0kIWeYkslPIP0=;
+	b=k5A9gTgLiUhfiuIcRxcFe6JqtSWRMbhRoOyzG4+v7mksCWmBa5ZftH6TZh1dpf8qR7
+	NpZMMh3ypug1i4V4hQqYSJp9SDbubI5XMneCWK4QUAklhyqmYU1ey/8UFmpnjUsmoh4V
+	ynu2yNd0x6g1z+lu1uqsKfxDjQ6CHv1Lk30lpTDGNLpx5noK7QZ74pM9GWdT0XoHR8xc
+	zXpBYY6bwpoXv9MMXC0Dug/RRrT92MB44jXoue/NsfalH4lHguW7PLaELa5NpiMbm4Nl
+	IW4owJqtEq3wSdt5oMAERoC+ZEwP/t7HZNLynWS8SzcU70FW0SYoJ1G8OEs6DXoodyYQ
+	CCTg==
+X-Received: by 10.152.37.196 with SMTP id a4mr22269722lak.59.1437291234203;
+	Sun, 19 Jul 2015 00:33:54 -0700 (PDT)
 Received: from opensuse.site (ppp91-76-6-204.pppoe.mtu-net.ru. [91.76.6.204])
 	by smtp.gmail.com with ESMTPSA id
-	l5sm2952047lal.29.2015.07.17.09.58.58
+	ap9sm4261762lbd.21.2015.07.19.00.33.53 for <grub-devel@gnu.org>
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Fri, 17 Jul 2015 09:58:58 -0700 (PDT)
-Date: Fri, 17 Jul 2015 19:58:57 +0300
+	Sun, 19 Jul 2015 00:33:53 -0700 (PDT)
+Date: Sun, 19 Jul 2015 10:33:50 +0300
 From: Andrei Borzenkov <arvidjaar@gmail.com>
-To: Stanislav Kholmanskikh <stanislav.kholmanskikh@oracle.com>
-Subject: Re: [PATCH] ofnet: Do not set SUFFIX for sun4v network devices
-Message-ID: <20150717195857.631614ed@opensuse.site>
-In-Reply-To: <1437031301-28898-1-git-send-email-stanislav.kholmanskikh@oracle.com>
-References: <1437031301-28898-1-git-send-email-stanislav.kholmanskikh@oracle.com>
+To: grub-devel@gnu.org
+Subject: On MIPS clang default to different arch than GNU
+Message-ID: <20150719103350.7c6096db@opensuse.site>
 X-Mailer: Claws Mail 3.11.0 (GTK+ 2.24.28; x86_64-suse-linux-gnu)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4010:c03::22d
-Cc: vasily.isaenko@oracle.com, grub-devel@gnu.org, allen.pais@oracle.com
+X-Received-From: 2a00:1450:4010:c03::22e
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -58,91 +55,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 17 Jul 2015 16:59:05 -0000
+X-List-Received-Date: Sun, 19 Jul 2015 07:34:00 -0000
 
-=D0=92 Thu, 16 Jul 2015 10:21:41 +0300
-Stanislav Kholmanskikh <stanislav.kholmanskikh@oracle.com> =D0=BF=D0=B8=D1=
-=88=D0=B5=D1=82:
+clang -cc1 version 3.8.0 based upon LLVM 3.8.0svn default target x86_64-unknown-linux-gnu
+ignoring nonexistent directory "/include"
+#include "..." search starts here:
+#include <...> search starts here:
+ /usr/local/include
+ /home/bor/build/clang/bin/../lib/clang/3.8.0/include
+ /usr/include
+End of search list.
+ "/usr/bin/mips-suse-linux-as" -march mips32r2 -mabi 32 -call_nonpic -EB -msoft-float -KPIC -o conftest /tmp/foo-3da0d2.s
+bor@opensuse:~/src/llvm/tools/clang> file conftest 
+conftest: ELF 32-bit MSB relocatable, MIPS, MIPS32 rel2 version 1 (SYSV), not stripped
 
-> sun4v vnet devices do not implement the support of duplex and speed
-> instance attributes. An attempt to open such a device with
-> the attributes will fail:
->=20
-> ok select net:speed=3Dauto,duplex=3Dauto
-> Unknown key 'speed'
-> Unknown key 'duplex'
-> Manual Configuration: Host IP, boot server and filename must be specified
-> WARNING: /virtual-devices@100/channel-devices@200/network@0: Can't open O=
-BP standard TFTP package
->=20
-> Can't open device
-> ok
->=20
-> Therefore, let's not set SUFFIX for such devices.
->=20
-> Signed-off-by: Stanislav Kholmanskikh <stanislav.kholmanskikh@oracle.com>
-> ---
->  grub-core/net/drivers/ieee1275/ofnet.c |   23 +++++++++++++++++++++--
->  1 files changed, 21 insertions(+), 2 deletions(-)
->=20
-> diff --git a/grub-core/net/drivers/ieee1275/ofnet.c b/grub-core/net/drive=
-rs/ieee1275/ofnet.c
-> index eea8e71..dbcf337 100644
-> --- a/grub-core/net/drivers/ieee1275/ofnet.c
-> +++ b/grub-core/net/drivers/ieee1275/ofnet.c
-> @@ -305,6 +305,7 @@ search_net_devices (struct grub_ieee1275_devalias *al=
-ias)
->    grub_uint64_t prop;
->    grub_uint8_t *pprop;
->    char *shortname;
-> +  char need_suffix =3D 1;
-> =20
->    if (grub_strcmp (alias->type, "network") !=3D 0)
->      return 0;
-> @@ -325,7 +326,25 @@ search_net_devices (struct grub_ieee1275_devalias *a=
-lias)
-> =20
->  #define SUFFIX ":speed=3Dauto,duplex=3Dauto,1.1.1.1,dummy,1.1.1.1,1.1.1.=
-1,5,5,1.1.1.1,512"
-> =20
-> -  if (!grub_ieee1275_test_flag (GRUB_IEEE1275_FLAG_NO_OFNET_SUFFIX))
-> +  if (grub_ieee1275_test_flag (GRUB_IEEE1275_FLAG_NO_OFNET_SUFFIX))
-> +    need_suffix =3D 0;
-> +
-> +  /* sun4v vnet devices do not support setting duplex/speed */
-> +  {
-> +    char tmp[24];
-> +
-> +    grub_ieee1275_finddevice (alias->path, &devhandle);
-> +
-> +    if (!grub_ieee1275_get_property (devhandle, "compatible",
-> +				     (grub_uint8_t *)tmp, sizeof(tmp), NULL))
-> +      {
-> +	if (!grub_strncmp (tmp, "SUNW,sun4v-network",
-> +			   sizeof("SUNW,sun4v-network")))
-> +	  need_suffix =3D 0;
-> +      }
-> +  }
-> + =20
+While for the same file GAS creates
 
-Can it have devices that do support suffix? If no, it is better to
-extend grub-core/kern/ieee1275/cmain.c:grub_ieee1275_find_options() and
-set GRUB_IEEE1275_FLAG_NO_OFNET_SUFFIX for the platform.
+bor@opensuse:~/build/grub> mips-suse-linux-as -v asm-tests/mips.S 
+GNU assembler version 2.24.0 (mips-suse-linux) using BFD version (GNU Binutils; openSUSE 13.2) 2.24.0.20140403-6.1
+bor@opensuse:~/build/grub> file a.out 
+a.out: ELF 32-bit MSB relocatable, MIPS, MIPS-I version 1 (SYSV), not stripped
+bor@opensuse:~/build/grub> 
 
-> +  if (need_suffix)
->      ofdata->path =3D grub_malloc (grub_strlen (alias->path) + sizeof (SU=
-FFIX));
->    else
->      ofdata->path =3D grub_malloc (grub_strlen (alias->path) + 1);
-> @@ -335,7 +354,7 @@ search_net_devices (struct grub_ieee1275_devalias *al=
-ias)
->        return 0;
->      }
->    ofdata->suffix =3D grub_stpcpy (ofdata->path, alias->path);
-> -  if (!grub_ieee1275_test_flag (GRUB_IEEE1275_FLAG_NO_OFNET_SUFFIX))
-> +  if (need_suffix)
->      grub_memcpy (ofdata->suffix, SUFFIX, sizeof (SUFFIX));
->    else
->      *ofdata->suffix =3D '\0';
+(using -integrated-as does not change it - arch is still the same).
+
+Not sure if it matters.
 
 
