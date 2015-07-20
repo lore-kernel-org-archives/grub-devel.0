@@ -1,44 +1,43 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ZHC5E-0004OS-RG
-	for mharc-grub-devel@gnu.org; Mon, 20 Jul 2015 10:30:20 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:51999)
+	id 1ZHC5F-0004PX-5R
+	for mharc-grub-devel@gnu.org; Mon, 20 Jul 2015 10:30:21 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:52004)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1ZHC5B-0004HF-Ox
-	for grub-devel@gnu.org; Mon, 20 Jul 2015 10:30:18 -0400
+	(envelope-from <daniel.kiper@oracle.com>) id 1ZHC5C-0004IA-50
+	for grub-devel@gnu.org; Mon, 20 Jul 2015 10:30:19 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1ZHC58-0000g7-7j
-	for grub-devel@gnu.org; Mon, 20 Jul 2015 10:30:17 -0400
-Received: from aserp1040.oracle.com ([141.146.126.69]:20401)
+	(envelope-from <daniel.kiper@oracle.com>) id 1ZHC58-0000fk-4Y
+	for grub-devel@gnu.org; Mon, 20 Jul 2015 10:30:18 -0400
+Received: from userp1040.oracle.com ([156.151.31.81]:48377)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1ZHC57-0000fP-HX
-	for grub-devel@gnu.org; Mon, 20 Jul 2015 10:30:14 -0400
-Received: from userv0022.oracle.com (userv0022.oracle.com [156.151.31.74])
-	by aserp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
-	ESMTP id t6KEU3JR009917
+	(envelope-from <daniel.kiper@oracle.com>) id 1ZHC53-0000f6-PR
+	for grub-devel@gnu.org; Mon, 20 Jul 2015 10:30:13 -0400
+Received: from aserv0022.oracle.com (aserv0022.oracle.com [141.146.126.234])
+	by userp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
+	ESMTP id t6KEU04Q007820
 	(version=TLSv1 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK);
-	Mon, 20 Jul 2015 14:30:04 GMT
-Received: from userv0121.oracle.com (userv0121.oracle.com [156.151.31.72])
-	by userv0022.oracle.com (8.13.8/8.13.8) with ESMTP id t6KEU3Nv004986
+	Mon, 20 Jul 2015 14:30:01 GMT
+Received: from userv0122.oracle.com (userv0122.oracle.com [156.151.31.75])
+	by aserv0022.oracle.com (8.13.8/8.13.8) with ESMTP id t6KETxbR005317
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=FAIL);
-	Mon, 20 Jul 2015 14:30:03 GMT
+	Mon, 20 Jul 2015 14:30:00 GMT
 Received: from abhmp0018.oracle.com (abhmp0018.oracle.com [141.146.116.24])
-	by userv0121.oracle.com (8.13.8/8.13.8) with ESMTP id t6KEU2bq031657;
-	Mon, 20 Jul 2015 14:30:03 GMT
+	by userv0122.oracle.com (8.13.8/8.13.8) with ESMTP id t6KETxpN018064;
+	Mon, 20 Jul 2015 14:29:59 GMT
 Received: from olila.local.net-space.pl (/10.175.255.176)
 	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Mon, 20 Jul 2015 07:30:02 -0700
+	with ESMTP ; Mon, 20 Jul 2015 07:29:58 -0700
 From: Daniel Kiper <daniel.kiper@oracle.com>
 To: xen-devel@lists.xenproject.org, grub-devel@gnu.org
-Subject: [PATCH v2 07/23] x86/boot/reloc: Rename some variables and rearrange
-	code a bit
-Date: Mon, 20 Jul 2015 16:29:02 +0200
-Message-Id: <1437402558-7313-8-git-send-email-daniel.kiper@oracle.com>
+Subject: [PATCH v2 06/23] x86/boot: use %ecx instead of %eax
+Date: Mon, 20 Jul 2015 16:29:01 +0200
+Message-Id: <1437402558-7313-7-git-send-email-daniel.kiper@oracle.com>
 X-Mailer: git-send-email 1.7.10.4
 In-Reply-To: <1437402558-7313-1-git-send-email-daniel.kiper@oracle.com>
 References: <1437402558-7313-1-git-send-email-daniel.kiper@oracle.com>
-X-Source-IP: userv0022.oracle.com [156.151.31.74]
+X-Source-IP: aserv0022.oracle.com [141.146.126.234]
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
-X-Received-From: 141.146.126.69
+X-Received-From: 156.151.31.81
 Cc: jgross@suse.com, keir@xen.org, ian.campbell@citrix.com,
 	andrew.cooper3@citrix.com, stefano.stabellini@eu.citrix.com,
 	roy.franz@linaro.org, ning.sun@intel.com,
@@ -59,88 +58,70 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Mon, 20 Jul 2015 14:30:19 -0000
 
-Rename mbi and mbi_old variables and rearrange code a bit to make
-it more readable. Additionally, this way multiboot (v1) protocol
-implementation and future multiboot2 protocol implementation will
-use the same variable naming convention.
+Use %ecx instead of %eax to store low memory upper limit from EBDA.
+This way we do not wipe multiboot protocol identifier. It is needed
+in reloc() to differentiate between multiboot (v1) and
+multiboot2 protocol.
 
 Signed-off-by: Daniel Kiper <daniel.kiper@oracle.com>
+Reviewed-by: Andrew Cooper <andrew.cooper3@citrix.com>
 ---
-v2 - suggestions/fixes:
-   - extract this change from main mutliboot2
-     protocol implementation
-     (suggested by Jan Beulich).
----
- xen/arch/x86/boot/reloc.c |   39 +++++++++++++++++++++------------------
- 1 file changed, 21 insertions(+), 18 deletions(-)
+ xen/arch/x86/boot/head.S |   24 ++++++++++++------------
+ 1 file changed, 12 insertions(+), 12 deletions(-)
 
-diff --git a/xen/arch/x86/boot/reloc.c b/xen/arch/x86/boot/reloc.c
-index 09fd540..feb1d72 100644
---- a/xen/arch/x86/boot/reloc.c
-+++ b/xen/arch/x86/boot/reloc.c
-@@ -86,41 +86,44 @@ static u32 copy_string(u32 src)
-     return copy_mem(src, p - src + 1);
- }
+diff --git a/xen/arch/x86/boot/head.S b/xen/arch/x86/boot/head.S
+index 3cbb2e6..77e7da9 100644
+--- a/xen/arch/x86/boot/head.S
++++ b/xen/arch/x86/boot/head.S
+@@ -87,14 +87,14 @@ __start:
+         jne     not_multiboot
  
--multiboot_info_t *reloc(u32 mbi_old)
-+multiboot_info_t *reloc(u32 mbi_in)
- {
--    multiboot_info_t *mbi = (multiboot_info_t *)copy_mem(mbi_old, sizeof(*mbi));
-     int i;
-+    multiboot_info_t *mbi_out;
+         /* Set up trampoline segment 64k below EBDA */
+-        movzwl  0x40e,%eax          /* EBDA segment */
+-        cmp     $0xa000,%eax        /* sanity check (high) */
++        movzwl  0x40e,%ecx          /* EBDA segment */
++        cmp     $0xa000,%ecx        /* sanity check (high) */
+         jae     0f
+-        cmp     $0x4000,%eax        /* sanity check (low) */
++        cmp     $0x4000,%ecx        /* sanity check (low) */
+         jae     1f
+ 0:
+-        movzwl  0x413,%eax          /* use base memory size on failure */
+-        shl     $10-4,%eax
++        movzwl  0x413,%ecx          /* use base memory size on failure */
++        shl     $10-4,%ecx
+ 1:
+         /*
+          * Compare the value in the BDA with the information from the
+@@ -106,21 +106,21 @@ __start:
+         cmp     $0x100,%edx         /* is the multiboot value too small? */
+         jb      2f                  /* if so, do not use it */
+         shl     $10-4,%edx
+-        cmp     %eax,%edx           /* compare with BDA value */
+-        cmovb   %edx,%eax           /* and use the smaller */
++        cmp     %ecx,%edx           /* compare with BDA value */
++        cmovb   %edx,%ecx           /* and use the smaller */
  
--    if ( mbi->flags & MBI_CMDLINE )
--        mbi->cmdline = copy_string(mbi->cmdline);
-+    mbi_out = (multiboot_info_t *)copy_mem(mbi_in, sizeof(*mbi_out));
+ 2:      /* Reserve 64kb for the trampoline */
+-        sub     $0x1000,%eax
++        sub     $0x1000,%ecx
  
--    if ( mbi->flags & MBI_MODULES )
-+    if ( mbi_out->flags & MBI_CMDLINE )
-+        mbi_out->cmdline = copy_string(mbi_out->cmdline);
-+
-+    if ( mbi_out->flags & MBI_MODULES )
-     {
-         module_t *mods;
+         /* From arch/x86/smpboot.c: start_eip had better be page-aligned! */
+-        xor     %al, %al
+-        shl     $4, %eax
+-        mov     %eax,sym_phys(trampoline_phys)
++        xor     %cl, %cl
++        shl     $4, %ecx
++        mov     %ecx,sym_phys(trampoline_phys)
  
--        mbi->mods_addr = copy_mem(mbi->mods_addr, mbi->mods_count * sizeof(module_t));
-+        mbi_out->mods_addr = copy_mem(mbi_out->mods_addr,
-+                                      mbi_out->mods_count * sizeof(module_t));
- 
--        mods = (module_t *)mbi->mods_addr;
-+        mods = (module_t *)mbi_out->mods_addr;
- 
--        for ( i = 0; i < mbi->mods_count; i++ )
-+        for ( i = 0; i < mbi_out->mods_count; i++ )
-         {
-             if ( mods[i].string )
-                 mods[i].string = copy_string(mods[i].string);
-         }
-     }
- 
--    if ( mbi->flags & MBI_MEMMAP )
--        mbi->mmap_addr = copy_mem(mbi->mmap_addr, mbi->mmap_length);
-+    if ( mbi_out->flags & MBI_MEMMAP )
-+        mbi_out->mmap_addr = copy_mem(mbi_out->mmap_addr, mbi_out->mmap_length);
- 
--    if ( mbi->flags & MBI_LOADERNAME )
--        mbi->boot_loader_name = copy_string(mbi->boot_loader_name);
-+    if ( mbi_out->flags & MBI_LOADERNAME )
-+        mbi_out->boot_loader_name = copy_string(mbi_out->boot_loader_name);
- 
-     /* Mask features we don't understand or don't relocate. */
--    mbi->flags &= (MBI_MEMLIMITS |
--                   MBI_CMDLINE |
--                   MBI_MODULES |
--                   MBI_MEMMAP |
--                   MBI_LOADERNAME);
-+    mbi_out->flags &= (MBI_MEMLIMITS |
-+                       MBI_CMDLINE |
-+                       MBI_MODULES |
-+                       MBI_MEMMAP |
-+                       MBI_LOADERNAME);
- 
--    return mbi;
-+    return mbi_out;
- }
+         /* Save the Multiboot info struct (after relocation) for later use. */
+         mov     $sym_phys(cpu0_stack)+1024,%esp
+         push    %ebx                /* Multiboot information address. */
+-        push    %eax                /* Boot trampoline address. */
++        push    %ecx                /* Boot trampoline address. */
+         call    reloc
+         add     $8,%esp             /* Remove reloc() args from stack. */
+         mov     %eax,sym_phys(multiboot_ptr)
 -- 
 1.7.10.4
 
