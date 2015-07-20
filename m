@@ -1,43 +1,43 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ZHC60-0005Us-P0
-	for mharc-grub-devel@gnu.org; Mon, 20 Jul 2015 10:31:08 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:52514)
+	id 1ZHC61-0005VY-1C
+	for mharc-grub-devel@gnu.org; Mon, 20 Jul 2015 10:31:09 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:52485)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1ZHC5x-0005Ns-BV
+	(envelope-from <daniel.kiper@oracle.com>) id 1ZHC5v-0005JL-Bv
 	for grub-devel@gnu.org; Mon, 20 Jul 2015 10:31:06 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1ZHC5r-00015v-9x
-	for grub-devel@gnu.org; Mon, 20 Jul 2015 10:31:05 -0400
-Received: from aserp1040.oracle.com ([141.146.126.69]:20983)
+	(envelope-from <daniel.kiper@oracle.com>) id 1ZHC5p-00014M-Ab
+	for grub-devel@gnu.org; Mon, 20 Jul 2015 10:31:03 -0400
+Received: from userp1040.oracle.com ([156.151.31.81]:48983)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1ZHC5q-000151-Sd
-	for grub-devel@gnu.org; Mon, 20 Jul 2015 10:30:59 -0400
+	(envelope-from <daniel.kiper@oracle.com>) id 1ZHC5p-00014G-47
+	for grub-devel@gnu.org; Mon, 20 Jul 2015 10:30:57 -0400
 Received: from userv0021.oracle.com (userv0021.oracle.com [156.151.31.71])
-	by aserp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
-	ESMTP id t6KEUnc3010908
+	by userp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
+	ESMTP id t6KEUjWG009049
 	(version=TLSv1 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK);
-	Mon, 20 Jul 2015 14:30:50 GMT
-Received: from userv0121.oracle.com (userv0121.oracle.com [156.151.31.72])
-	by userv0021.oracle.com (8.13.8/8.13.8) with ESMTP id t6KEUnsD018358
+	Mon, 20 Jul 2015 14:30:45 GMT
+Received: from aserv0122.oracle.com (aserv0122.oracle.com [141.146.126.236])
+	by userv0021.oracle.com (8.13.8/8.13.8) with ESMTP id t6KEUjsd018032
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=FAIL);
-	Mon, 20 Jul 2015 14:30:49 GMT
+	Mon, 20 Jul 2015 14:30:45 GMT
 Received: from abhmp0018.oracle.com (abhmp0018.oracle.com [141.146.116.24])
-	by userv0121.oracle.com (8.13.8/8.13.8) with ESMTP id t6KEUmDF032211;
-	Mon, 20 Jul 2015 14:30:48 GMT
+	by aserv0122.oracle.com (8.13.8/8.13.8) with ESMTP id t6KEUjRL027913;
+	Mon, 20 Jul 2015 14:30:45 GMT
 Received: from olila.local.net-space.pl (/10.175.255.176)
 	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Mon, 20 Jul 2015 07:30:48 -0700
+	with ESMTP ; Mon, 20 Jul 2015 07:30:44 -0700
 From: Daniel Kiper <daniel.kiper@oracle.com>
 To: xen-devel@lists.xenproject.org, grub-devel@gnu.org
-Subject: [PATCH v2 19/23] x86/efi: create new early memory allocator
-Date: Mon, 20 Jul 2015 16:29:14 +0200
-Message-Id: <1437402558-7313-20-git-send-email-daniel.kiper@oracle.com>
+Subject: [PATCH v2 18/23] efi: split out efi_exit_boot()
+Date: Mon, 20 Jul 2015 16:29:13 +0200
+Message-Id: <1437402558-7313-19-git-send-email-daniel.kiper@oracle.com>
 X-Mailer: git-send-email 1.7.10.4
 In-Reply-To: <1437402558-7313-1-git-send-email-daniel.kiper@oracle.com>
 References: <1437402558-7313-1-git-send-email-daniel.kiper@oracle.com>
 X-Source-IP: userv0021.oracle.com [156.151.31.71]
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
-X-Received-From: 141.146.126.69
+X-Received-From: 156.151.31.81
 Cc: jgross@suse.com, keir@xen.org, ian.campbell@citrix.com,
 	andrew.cooper3@citrix.com, stefano.stabellini@eu.citrix.com,
 	roy.franz@linaro.org, ning.sun@intel.com,
@@ -58,135 +58,138 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Mon, 20 Jul 2015 14:31:06 -0000
 
-There is a problem with place_string() which is used as early memory
-allocator. It gets memory chunks starting from start symbol and
-going down. Sadly this does not work when Xen is loaded using multiboot2
-protocol because start lives on 1 MiB address. So, I tried to use
-mem_lower address calculated by GRUB2. However, it works only on some
-machines. There are machines in the wild (e.g. Dell PowerEdge R820)
-which uses first ~640 KiB for boot services code or data... :-(((
-
-In case of multiboot2 protocol we need that place_string() only allocate
-memory chunk for EFI memory map. However, I think that it should be fixed
-instead of making another function used just in one case. I thought about
-two solutions.
-
-1) We could use native EFI allocation functions (e.g. AllocatePool()
-   or AllocatePages()) to get memory chunk. However, later (somewhere
-   in __start_xen()) we must copy its contents to safe place or reserve
-   this in e820 memory map and map it in Xen virtual address space.
-   In later case we must also care about conflicts with e.g. crash
-   kernel regions which could be quite difficult.
-
-2) We may allocate memory area statically somewhere in Xen code which
-   could be used as memory pool for early dynamic allocations. Looks
-   quite simple. Additionally, it would not depend on EFI at all and
-   could be used on legacy BIOS platforms if we need it. However, we
-   must carefully choose size of this pool. We do not want increase
-   Xen binary size too much and waste too much memory but also we must fit
-   at least memory map on x86 EFI platforms. As I saw on small machine,
-   e.g. IBM System x3550 M2 with 8 GiB RAM, memory map may contain more
-   than 200 entries. Every entry on x86-64 platform is 40 bytes in size.
-   So, it means that we need more than 8 KiB for EFI memory map only.
-   Additionally, if we want to use this memory pool for Xen and modules
-   command line storage (it would be used when xen.efi is executed as EFI
-   application) then we should add, I think, about 1 KiB. In this case,
-   to be on safe side, we should assume at least 64 KiB pool for early
-   memory allocations, which is about 4 times of our earlier calculations.
-   However, during discussion on Xen-devel Jan Beulich suggested that
-   just in case we should use 1 MiB memory pool like it was in original
-   place_string() implementation. So, let's use 1 MiB as it was proposed.
-   If we think that we should not waste unallocated memory in the pool
-   on running system then we can mark this region as __initdata and move
-   all required data to dynamically allocated places somewhere in __start_xen().
-
-Now solution #2 is implemented but maybe we should consider #1 one day.
+..which gets memory map and calls ExitBootServices(). We want to re-use this
+code to support multiboot2 protocol on EFI platforms.
 
 Signed-off-by: Daniel Kiper <daniel.kiper@oracle.com>
 ---
- xen/arch/x86/efi/efi-boot.h |   38 ++++++++++++++++++++++++++++++--------
- xen/arch/x86/setup.c        |    3 +--
- 2 files changed, 31 insertions(+), 10 deletions(-)
+v2 - suggestions/fixes:
+   - improve commit message
+     (suggested by Jan Beulich).
+---
+ xen/common/efi/boot.c |   92 +++++++++++++++++++++++++++----------------------
+ 1 file changed, 50 insertions(+), 42 deletions(-)
 
-diff --git a/xen/arch/x86/efi/efi-boot.h b/xen/arch/x86/efi/efi-boot.h
-index 2dd69f6..3d25c48 100644
---- a/xen/arch/x86/efi/efi-boot.h
-+++ b/xen/arch/x86/efi/efi-boot.h
-@@ -103,9 +103,36 @@ static void __init relocate_trampoline(unsigned long phys)
-         *(u16 *)(*trampoline_ptr + (long)trampoline_ptr) = phys >> 4;
+diff --git a/xen/common/efi/boot.c b/xen/common/efi/boot.c
+index 04b9c7e..bf2f198 100644
+--- a/xen/common/efi/boot.c
++++ b/xen/common/efi/boot.c
+@@ -879,6 +879,53 @@ static void __init efi_set_gop_mode(EFI_GRAPHICS_OUTPUT_PROTOCOL *gop, UINTN gop
+         efi_arch_video_init(gop, info_size, mode_info);
  }
  
-+#define EBMALLOC_SIZE	MB(1)
-+
-+static char __initdata ebmalloc_mem[EBMALLOC_SIZE];
-+static char __initdata *ebmalloc_free = NULL;
-+
-+/* EFI boot allocator. */
-+static void __init *ebmalloc(size_t size)
++static void __init efi_exit_boot(EFI_HANDLE ImageHandle, EFI_SYSTEM_TABLE *SystemTable)
 +{
-+    void *ptr;
++    EFI_STATUS status;
++    UINTN info_size = 0, map_key;
++    bool_t retry;
 +
-+    /*
-+     * Init ebmalloc_free on runtime. Static initialization
-+     * will not work because it puts virtual address there.
-+     */
-+    if ( ebmalloc_free == NULL )
-+        ebmalloc_free = ebmalloc_mem;
++    efi_bs->GetMemoryMap(&info_size, NULL, &map_key,
++                         &efi_mdesc_size, &mdesc_ver);
++    info_size += 8 * efi_mdesc_size;
++    efi_memmap = efi_arch_allocate_mmap_buffer(info_size);
++    if ( !efi_memmap )
++        blexit(L"Unable to allocate memory for EFI memory map");
 +
-+    ptr = ebmalloc_free;
++    for ( retry = 0; ; retry = 1 )
++    {
++        efi_memmap_size = info_size;
++        status = SystemTable->BootServices->GetMemoryMap(&efi_memmap_size,
++                                                         efi_memmap, &map_key,
++                                                         &efi_mdesc_size,
++                                                         &mdesc_ver);
++        if ( EFI_ERROR(status) )
++            PrintErrMesg(L"Cannot obtain memory map", status);
 +
-+    ebmalloc_free += size;
++        efi_arch_process_memory_map(SystemTable, efi_memmap, efi_memmap_size,
++                                    efi_mdesc_size, mdesc_ver);
 +
-+    if ( ebmalloc_free - ebmalloc_mem > sizeof(ebmalloc_mem) )
-+        blexit(L"Out of static memory\r\n");
++        efi_arch_pre_exit_boot();
 +
-+    return ptr;
++        status = SystemTable->BootServices->ExitBootServices(ImageHandle,
++                                                             map_key);
++        efi_bs = NULL;
++        if ( status != EFI_INVALID_PARAMETER || retry )
++            break;
++    }
++
++    if ( EFI_ERROR(status) )
++        PrintErrMesg(L"Cannot exit boot services", status);
++
++    /* Adjust pointers into EFI. */
++    efi_ct = (void *)efi_ct + DIRECTMAP_VIRT_START;
++#ifdef USE_SET_VIRTUAL_ADDRESS_MAP
++    efi_rs = (void *)efi_rs + DIRECTMAP_VIRT_START;
++#endif
++    efi_memmap = (void *)efi_memmap + DIRECTMAP_VIRT_START;
++    efi_fw_vendor = (void *)efi_fw_vendor + DIRECTMAP_VIRT_START;
 +}
 +
- static void __init place_string(u32 *addr, const char *s)
+ static int __init __maybe_unused set_color(u32 mask, int bpp, u8 *pos, u8 *sz)
  {
--    static char *__initdata alloc = start;
-+    char *alloc = NULL;
+    if ( bpp < 0 )
+@@ -903,11 +950,11 @@ efi_start(EFI_HANDLE ImageHandle, EFI_SYSTEM_TABLE *SystemTable)
+     EFI_STATUS status;
+     unsigned int i, argc;
+     CHAR16 **argv, *file_name, *cfg_file_name = NULL, *options = NULL;
+-    UINTN map_key, info_size, gop_mode = ~0;
++    UINTN gop_mode = ~0;
+     EFI_SHIM_LOCK_PROTOCOL *shim_lock;
+     EFI_GRAPHICS_OUTPUT_PROTOCOL *gop = NULL;
+     union string section = { NULL }, name;
+-    bool_t base_video = 0, retry;
++    bool_t base_video = 0;
+     char *option_str;
+     bool_t use_cfg_file;
  
-     if ( s && *s )
-     {
-@@ -113,7 +140,7 @@ static void __init place_string(u32 *addr, const char *s)
-         const char *old = (char *)(long)*addr;
-         size_t len2 = *addr ? strlen(old) + 1 : 0;
+@@ -1125,46 +1172,7 @@ efi_start(EFI_HANDLE ImageHandle, EFI_SYSTEM_TABLE *SystemTable)
  
--        alloc -= len1 + len2;
-+        alloc = ebmalloc(len1 + len2);
-         /*
-          * Insert new string before already existing one. This is needed
-          * for options passed on the command line to override options from
-@@ -196,12 +223,7 @@ static void __init efi_arch_process_memory_map(EFI_SYSTEM_TABLE *SystemTable,
+     efi_set_gop_mode(gop, gop_mode);
  
- static void *__init efi_arch_allocate_mmap_buffer(UINTN map_size)
- {
--    place_string(&mbi.mem_upper, NULL);
--    mbi.mem_upper -= map_size;
--    mbi.mem_upper &= -__alignof__(EFI_MEMORY_DESCRIPTOR);
--    if ( mbi.mem_upper < xen_phys_start )
--        return NULL;
--    return (void *)(long)mbi.mem_upper;
-+    return ebmalloc(map_size);
- }
+-    info_size = 0;
+-    efi_bs->GetMemoryMap(&info_size, NULL, &map_key,
+-                         &efi_mdesc_size, &mdesc_ver);
+-    info_size += 8 * efi_mdesc_size;
+-    efi_memmap = efi_arch_allocate_mmap_buffer(info_size);
+-    if ( !efi_memmap )
+-        blexit(L"Unable to allocate memory for EFI memory map");
+-
+-    for ( retry = 0; ; retry = 1 )
+-    {
+-        efi_memmap_size = info_size;
+-        status = SystemTable->BootServices->GetMemoryMap(&efi_memmap_size,
+-                                                         efi_memmap, &map_key,
+-                                                         &efi_mdesc_size,
+-                                                         &mdesc_ver);
+-        if ( EFI_ERROR(status) )
+-            PrintErrMesg(L"Cannot obtain memory map", status);
+-
+-        efi_arch_process_memory_map(SystemTable, efi_memmap, efi_memmap_size,
+-                                    efi_mdesc_size, mdesc_ver);
+-
+-        efi_arch_pre_exit_boot();
+-
+-        status = SystemTable->BootServices->ExitBootServices(ImageHandle,
+-                                                             map_key);
+-        efi_bs = NULL;
+-        if ( status != EFI_INVALID_PARAMETER || retry )
+-            break;
+-    }
+-
+-    if ( EFI_ERROR(status) )
+-        PrintErrMesg(L"Cannot exit boot services", status);
+-
+-    /* Adjust pointers into EFI. */
+-    efi_ct = (void *)efi_ct + DIRECTMAP_VIRT_START;
+-#ifdef USE_SET_VIRTUAL_ADDRESS_MAP
+-    efi_rs = (void *)efi_rs + DIRECTMAP_VIRT_START;
+-#endif
+-    efi_memmap = (void *)efi_memmap + DIRECTMAP_VIRT_START;
+-    efi_fw_vendor = (void *)efi_fw_vendor + DIRECTMAP_VIRT_START;
++    efi_exit_boot(ImageHandle, SystemTable);
  
- static void __init efi_arch_pre_exit_boot(void)
-diff --git a/xen/arch/x86/setup.c b/xen/arch/x86/setup.c
-index bce708c..a59fc4e 100644
---- a/xen/arch/x86/setup.c
-+++ b/xen/arch/x86/setup.c
-@@ -994,8 +994,7 @@ void __init noreturn __start_xen(unsigned long mbi_p)
- 
-     if ( !xen_phys_start )
-         panic("Not enough memory to relocate Xen.");
--    reserve_e820_ram(&boot_e820, efi_enabled(EFI_PLATFORM) ? mbi->mem_upper : __pa(&_start),
--                     __pa(&_end));
-+    reserve_e820_ram(&boot_e820, __pa(&_start), __pa(&_end));
- 
-     /* Late kexec reservation (dynamic start address). */
-     kexec_reserve_area(&boot_e820);
+     efi_arch_post_exit_boot();
+     for( ; ; ); /* not reached */
 -- 
 1.7.10.4
 
