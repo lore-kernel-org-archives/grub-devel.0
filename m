@@ -1,44 +1,43 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ZHC67-0005hq-Rz
-	for mharc-grub-devel@gnu.org; Mon, 20 Jul 2015 10:31:15 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:52600)
+	id 1ZHC6E-0005x5-Uy
+	for mharc-grub-devel@gnu.org; Mon, 20 Jul 2015 10:31:22 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:52682)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1ZHC64-0005aq-3Z
-	for grub-devel@gnu.org; Mon, 20 Jul 2015 10:31:14 -0400
+	(envelope-from <daniel.kiper@oracle.com>) id 1ZHC6A-0005ni-NO
+	for grub-devel@gnu.org; Mon, 20 Jul 2015 10:31:20 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1ZHC5x-0001FM-DO
-	for grub-devel@gnu.org; Mon, 20 Jul 2015 10:31:12 -0400
-Received: from userp1040.oracle.com ([156.151.31.81]:49129)
+	(envelope-from <daniel.kiper@oracle.com>) id 1ZHC63-0001IP-VH
+	for grub-devel@gnu.org; Mon, 20 Jul 2015 10:31:18 -0400
+Received: from aserp1040.oracle.com ([141.146.126.69]:21164)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1ZHC5x-0001EL-3C
-	for grub-devel@gnu.org; Mon, 20 Jul 2015 10:31:05 -0400
-Received: from userv0022.oracle.com (userv0022.oracle.com [156.151.31.74])
-	by userp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
-	ESMTP id t6KEUtr0009197
+	(envelope-from <daniel.kiper@oracle.com>) id 1ZHC63-0001I1-OT
+	for grub-devel@gnu.org; Mon, 20 Jul 2015 10:31:11 -0400
+Received: from aserv0022.oracle.com (aserv0022.oracle.com [141.146.126.234])
+	by aserp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
+	ESMTP id t6KEV1HV011367
 	(version=TLSv1 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK);
-	Mon, 20 Jul 2015 14:30:55 GMT
-Received: from userv0121.oracle.com (userv0121.oracle.com [156.151.31.72])
-	by userv0022.oracle.com (8.13.8/8.13.8) with ESMTP id t6KEUrKt008923
+	Mon, 20 Jul 2015 14:31:02 GMT
+Received: from aserv0122.oracle.com (aserv0122.oracle.com [141.146.126.236])
+	by aserv0022.oracle.com (8.13.8/8.13.8) with ESMTP id t6KEV1j3010523
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=FAIL);
-	Mon, 20 Jul 2015 14:30:55 GMT
+	Mon, 20 Jul 2015 14:31:01 GMT
 Received: from abhmp0018.oracle.com (abhmp0018.oracle.com [141.146.116.24])
-	by userv0121.oracle.com (8.13.8/8.13.8) with ESMTP id t6KEUqXn032231;
-	Mon, 20 Jul 2015 14:30:52 GMT
+	by aserv0122.oracle.com (8.13.8/8.13.8) with ESMTP id t6KEUAMG027632;
+	Mon, 20 Jul 2015 14:30:30 GMT
 Received: from olila.local.net-space.pl (/10.175.255.176)
 	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Mon, 20 Jul 2015 07:30:52 -0700
+	with ESMTP ; Mon, 20 Jul 2015 07:30:09 -0700
 From: Daniel Kiper <daniel.kiper@oracle.com>
 To: xen-devel@lists.xenproject.org, grub-devel@gnu.org
-Subject: [PATCH v2 20/23] x86: add multiboot2 protocol support for EFI
-	platforms
-Date: Mon, 20 Jul 2015 16:29:15 +0200
-Message-Id: <1437402558-7313-21-git-send-email-daniel.kiper@oracle.com>
+Subject: [PATCH v2 09/23] efi: create efi_enabled()
+Date: Mon, 20 Jul 2015 16:29:04 +0200
+Message-Id: <1437402558-7313-10-git-send-email-daniel.kiper@oracle.com>
 X-Mailer: git-send-email 1.7.10.4
 In-Reply-To: <1437402558-7313-1-git-send-email-daniel.kiper@oracle.com>
 References: <1437402558-7313-1-git-send-email-daniel.kiper@oracle.com>
-X-Source-IP: userv0022.oracle.com [156.151.31.74]
+X-Source-IP: aserv0022.oracle.com [141.146.126.234]
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
-X-Received-From: 156.151.31.81
+X-Received-From: 141.146.126.69
 Cc: jgross@suse.com, keir@xen.org, ian.campbell@citrix.com,
 	andrew.cooper3@citrix.com, stefano.stabellini@eu.citrix.com,
 	roy.franz@linaro.org, ning.sun@intel.com,
@@ -57,451 +56,301 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 20 Jul 2015 14:31:14 -0000
+X-List-Received-Date: Mon, 20 Jul 2015 14:31:20 -0000
 
+We need more fine grained knowledge about EFI environment and check
+for EFI platform and EFI loader separately to properly support
+multiboot2 protocol. In general Xen loaded by this protocol uses
+memory mappings and loaded modules in similar way to Xen loaded
+by multiboot (v1) protocol. Hence, create efi_enabled() which
+checks available features in efi.flags. This patch only defines
+EFI_PLATFORM feature which is equal to old efi_enabled == 1.
+Following patch will define EFI_LOADER feature accordingly.
+
+Suggested-by: Jan Beulich <jbeulich@suse.com>
 Signed-off-by: Daniel Kiper <daniel.kiper@oracle.com>
 ---
-v2 - suggestions/fixes:
-   - generate multiboot2 header using macros
-     (suggested by Jan Beulich),
-   - switch CPU to x86_32 mode before
-     jumping to 32-bit code
-     (suggested by Andrew Cooper),
-   - reduce code changes to increase patch readability
-     (suggested by Jan Beulich),
-   - improve comments
-     (suggested by Jan Beulich),
-   - ignore MULTIBOOT2_TAG_TYPE_BASIC_MEMINFO tag on EFI platform
-     and find on my own multiboot2.mem_lower value,
-   - stop execution if EFI platform is detected
-     in legacy BIOS path.
----
- xen/arch/x86/boot/head.S          |  157 +++++++++++++++++++++++++++++++++++--
- xen/arch/x86/efi/efi-boot.h       |   30 +++++++
- xen/arch/x86/efi/stub.c           |    5 ++
- xen/arch/x86/setup.c              |   10 ++-
- xen/arch/x86/x86_64/asm-offsets.c |    2 +
- xen/arch/x86/xen.lds.S            |    4 +-
- xen/common/efi/boot.c             |   12 +++
- xen/include/xen/efi.h             |    1 +
- 8 files changed, 210 insertions(+), 11 deletions(-)
+ xen/arch/x86/dmi_scan.c    |    4 ++--
+ xen/arch/x86/domain_page.c |    2 +-
+ xen/arch/x86/efi/stub.c    |   11 ++++++++---
+ xen/arch/x86/mpparse.c     |    4 ++--
+ xen/arch/x86/setup.c       |   10 +++++-----
+ xen/arch/x86/shutdown.c    |    2 +-
+ xen/arch/x86/time.c        |    2 +-
+ xen/arch/x86/xen.lds.S     |    2 --
+ xen/common/efi/boot.c      |    4 ++++
+ xen/common/efi/runtime.c   |   17 +++++++----------
+ xen/drivers/acpi/osl.c     |    2 +-
+ xen/include/xen/efi.h      |   16 ++++++++++++++--
+ 12 files changed, 46 insertions(+), 30 deletions(-)
 
-diff --git a/xen/arch/x86/boot/head.S b/xen/arch/x86/boot/head.S
-index 57197db..056047f 100644
---- a/xen/arch/x86/boot/head.S
-+++ b/xen/arch/x86/boot/head.S
-@@ -89,6 +89,13 @@ multiboot1_header_end:
-                    0, /* Number of the lines - no preference. */ \
-                    0  /* Number of bits per pixel - no preference. */
- 
-+        /* Do not disable EFI boot services. */
-+        mb2ht_init MB2_HT(EFI_BS), MB2_HT(OPTIONAL)
-+
-+        /* EFI64 entry point. */
-+        mb2ht_init MB2_HT(ENTRY_ADDRESS_EFI64), MB2_HT(OPTIONAL), \
-+                   sym_phys(__efi64_start)
-+
-         /* Multiboot2 header end tag. */
-         mb2ht_init MB2_HT(END), MB2_HT(REQUIRED)
- .Lmultiboot2_header_end:
-@@ -100,9 +107,15 @@ multiboot1_header_end:
- gdt_boot_descr:
-         .word   6*8-1
-         .long   sym_phys(trampoline_gdt)
-+        .long   0 /* Needed for 64-bit lgdt */
-+
-+cs32_switch_addr:
-+        .long   sym_phys(cs32_switch)
-+        .word   BOOT_CS32
- 
- .Lbad_cpu_msg: .asciz "ERR: Not a 64-bit CPU!"
- .Lbad_ldr_msg: .asciz "ERR: Not a Multiboot bootloader!"
-+.Lbad_mb2_ldr: .asciz "ERR: Use latest Multiboot2 compatible bootloader!"
- 
-         .section .init.text, "ax", @progbits
- 
-@@ -111,6 +124,9 @@ bad_cpu:
-         jmp     print_err
- not_multiboot:
-         mov     $(sym_phys(.Lbad_ldr_msg)),%esi # Error message
-+        jmp     print_err
-+mb2_too_old:
-+        mov     $(sym_phys(.Lbad_mb2_ldr)),%esi # Error message
- print_err:
-         mov     $0xB8000,%edi  # VGA framebuffer
- 1:      mov     (%esi),%bl
-@@ -130,6 +146,119 @@ print_err:
- .Lhalt: hlt
-         jmp     .Lhalt
- 
-+        .code64
-+
-+__efi64_start:
-+        cld
-+
-+        /* Check for Multiboot2 bootloader. */
-+        cmp     $MULTIBOOT2_BOOTLOADER_MAGIC,%eax
-+        je      efi_multiboot2_proto
-+
-+        /* Jump to not_multiboot after switching CPU to x86_32 mode. */
-+        lea     not_multiboot(%rip),%rdi
-+        jmp     x86_32_switch
-+
-+efi_multiboot2_proto:
-+        /*
-+         * Multiboot2 information address is 32-bit,
-+         * so, zero higher half of %rbx.
-+         */
-+        mov     %ebx,%ebx
-+
-+        /* Skip Multiboot2 information fixed part. */
-+        lea     MB2_fixed_sizeof(%rbx),%rcx
-+
-+0:
-+        /* Get EFI SystemTable address from Multiboot2 information. */
-+        cmpl    $MULTIBOOT2_TAG_TYPE_EFI64,MB2_tag_type(%rcx)
-+        jne     1f
-+
-+        mov     MB2_efi64_st(%rcx),%rsi
-+
-+        /* Do not go into real mode on EFI platform. */
-+        movb    $1,skip_realmode(%rip)
-+        jmp     3f
-+
-+1:
-+        /* Get EFI ImageHandle address from Multiboot2 information. */
-+        cmpl    $MULTIBOOT2_TAG_TYPE_EFI64_IH,MB2_tag_type(%rcx)
-+        jne     2f
-+
-+        mov     MB2_efi64_ih(%rcx),%rdi
-+        jmp     3f
-+
-+2:
-+        /* Is it the end of Multiboot2 information? */
-+        cmpl    $MULTIBOOT2_TAG_TYPE_END,MB2_tag_type(%rcx)
-+        je      run_bs
-+
-+3:
-+        /* Go to next Multiboot2 information tag. */
-+        add     MB2_tag_size(%rcx),%ecx
-+        add     $(MULTIBOOT2_TAG_ALIGN-1),%rcx
-+        and     $~(MULTIBOOT2_TAG_ALIGN-1),%rcx
-+        jmp     0b
-+
-+run_bs:
-+        push    %rax
-+        push    %rdi
-+
-+        /* Initialize BSS (no nasty surprises!). */
-+        lea     __bss_start(%rip),%rdi
-+        lea     __bss_end(%rip),%rcx
-+        sub     %rdi,%rcx
-+        shr     $3,%rcx
-+        xor     %eax,%eax
-+        rep     stosq
-+
-+        pop     %rdi
-+
-+        /*
-+         * IN: %rdi - EFI ImageHandle, %rsi - EFI SystemTable.
-+         * OUT: %rax - multiboot2.mem_lower. Do not get this value from
-+         * MULTIBOOT2_TAG_TYPE_BASIC_MEMINFO tag. It could be bogus on
-+         * EFI platforms.
-+         */
-+        call    efi_multiboot2
-+
-+        /* Convert multiboot2.mem_lower to bytes/16. */
-+        mov     %rax,%rcx
-+        shr     $4,%rcx
-+
-+        pop     %rax
-+
-+        /* Jump to trampoline_setup after switching CPU to x86_32 mode. */
-+        lea     trampoline_setup(%rip),%rdi
-+
-+x86_32_switch:
-+        cli
-+
-+        /* Initialise GDT. */
-+        lgdt    gdt_boot_descr(%rip)
-+
-+        /* Reload code selector. */
-+        ljmpl   *cs32_switch_addr(%rip)
-+
-+        .code32
-+
-+cs32_switch:
-+        /* Initialise basic data segments. */
-+        mov     $BOOT_DS,%edx
-+        mov     %edx,%ds
-+        mov     %edx,%es
-+        mov     %edx,%fs
-+        mov     %edx,%gs
-+        mov     %edx,%ss
-+
-+        /* Disable paging. */
-+        mov     %cr0,%edx
-+        and     $(~X86_CR0_PG),%edx
-+        mov     %edx,%cr0
-+
-+        /* Jump to earlier loaded address. */
-+        jmp     *%edi
-+
- __start:
-         cld
-         cli
-@@ -157,7 +286,7 @@ __start:
- 
-         /* Not available? BDA value will be fine. */
-         cmovnz  MB_mem_lower(%ebx),%edx
--        jmp     trampoline_setup
-+        jmp     trampoline_bios_setup
- 
- multiboot2_proto:
-         /* Skip Multiboot2 information fixed part. */
-@@ -169,12 +298,19 @@ multiboot2_proto:
-         jne     1f
- 
-         mov     MB2_mem_lower(%ecx),%edx
--        jmp     trampoline_setup
-+        jmp     trampoline_bios_setup
- 
- 1:
-+        /* EFI mode is not supported via legacy BIOS path. */
-+        cmpl    $MULTIBOOT2_TAG_TYPE_EFI32,MB2_tag_type(%ecx)
-+        je      mb2_too_old
-+
-+        cmpl    $MULTIBOOT2_TAG_TYPE_EFI64,MB2_tag_type(%ecx)
-+        je      mb2_too_old
-+
-         /* Is it the end of Multiboot2 information? */
-         cmpl    $MULTIBOOT2_TAG_TYPE_END,MB2_tag_type(%ecx)
--        je      trampoline_setup
-+        je      trampoline_bios_setup
- 
-         /* Go to next Multiboot2 information tag. */
-         add     MB2_tag_size(%ecx),%ecx
-@@ -182,7 +318,7 @@ multiboot2_proto:
-         and     $~(MULTIBOOT2_TAG_ALIGN-1),%ecx
-         jmp     0b
- 
--trampoline_setup:
-+trampoline_bios_setup:
-         /* Set up trampoline segment 64k below EBDA */
-         movzwl  0x40e,%ecx          /* EBDA segment */
-         cmp     $0xa000,%ecx        /* sanity check (high) */
-@@ -198,12 +334,13 @@ trampoline_setup:
-          * multiboot structure (if available) and use the smallest.
-          */
-         cmp     $0x100,%edx         /* is the multiboot value too small? */
--        jb      2f                  /* if so, do not use it */
-+        jb      trampoline_setup    /* if so, do not use it */
-         shl     $10-4,%edx
-         cmp     %ecx,%edx           /* compare with BDA value */
-         cmovb   %edx,%ecx           /* and use the smaller */
- 
--2:      /* Reserve 64kb for the trampoline */
-+trampoline_setup:
-+        /* Reserve 64kb for the trampoline. */
-         sub     $0x1000,%ecx
- 
-         /* From arch/x86/smpboot.c: start_eip had better be page-aligned! */
-@@ -220,6 +357,13 @@ trampoline_setup:
-         add     $12,%esp            /* Remove reloc() args from stack. */
-         mov     %eax,sym_phys(multiboot_ptr)
- 
-+        /*
-+         * Do not zero BSS on EFI platform here.
-+         * It was initialized earlier.
-+         */
-+        cmpb    $1,sym_phys(skip_realmode)
-+        je      1f
-+
-         /* Initialize BSS (no nasty surprises!). */
-         mov     $sym_phys(__bss_start),%edi
-         mov     $sym_phys(__bss_end),%ecx
-@@ -228,6 +372,7 @@ trampoline_setup:
-         xor     %eax,%eax
-         rep     stosl
- 
-+1:
-         /* Interrogate CPU extended features via CPUID. */
-         mov     $0x80000000,%eax
-         cpuid
-diff --git a/xen/arch/x86/efi/efi-boot.h b/xen/arch/x86/efi/efi-boot.h
-index 3d25c48..1b25a2d 100644
---- a/xen/arch/x86/efi/efi-boot.h
-+++ b/xen/arch/x86/efi/efi-boot.h
-@@ -228,6 +228,9 @@ static void *__init efi_arch_allocate_mmap_buffer(UINTN map_size)
- 
- static void __init efi_arch_pre_exit_boot(void)
+diff --git a/xen/arch/x86/dmi_scan.c b/xen/arch/x86/dmi_scan.c
+index 269168c..95c5a77 100644
+--- a/xen/arch/x86/dmi_scan.c
++++ b/xen/arch/x86/dmi_scan.c
+@@ -229,7 +229,7 @@ const char *__init dmi_get_table(paddr_t *base, u32 *len)
  {
-+    if ( !efi_enabled(EFI_LOADER) )
-+        return;
-+
-     if ( !trampoline_phys )
-     {
-         if ( !cfg.addr )
-@@ -662,6 +665,33 @@ static bool_t __init efi_arch_use_config_file(EFI_SYSTEM_TABLE *SystemTable)
-     return 1; /* x86 always uses a config file */
- }
+ 	static unsigned int __initdata instance;
  
-+paddr_t __init efi_multiboot2(EFI_HANDLE ImageHandle, EFI_SYSTEM_TABLE *SystemTable)
-+{
-+    EFI_GRAPHICS_OUTPUT_PROTOCOL *gop;
-+    UINTN cols, gop_mode = ~0, rows;
-+
-+    set_bit(EFI_PLATFORM, &efi.flags);
-+
-+    efi_init(ImageHandle, SystemTable);
-+
-+    efi_console_set_mode();
-+
-+    if ( StdOut->QueryMode(StdOut, StdOut->Mode->Mode,
-+                           &cols, &rows) == EFI_SUCCESS )
-+        efi_arch_console_init(cols, rows);
-+
-+    gop = efi_get_gop();
-+    gop_mode = efi_find_gop_mode(gop, 0, 0, 0);
-+    efi_arch_edd();
-+    efi_tables();
-+    setup_efi_pci();
-+    efi_variables();
-+    efi_set_gop_mode(gop, gop_mode);
-+    efi_exit_boot(ImageHandle, SystemTable);
-+
-+    return cfg.addr;
-+}
-+
- /*
-  * Local variables:
-  * mode: C
+-	if (efi_enabled) {
++	if (efi_enabled(EFI_PLATFORM)) {
+ 		if (efi_smbios3_size && !(instance & 1)) {
+ 			*base = efi_smbios3_address;
+ 			*len = efi_smbios3_size;
+@@ -693,7 +693,7 @@ static void __init dmi_decode(struct dmi_header *dm)
+ 
+ void __init dmi_scan_machine(void)
+ {
+-	if ((!efi_enabled ? dmi_iterate(dmi_decode) :
++	if ((!efi_enabled(EFI_PLATFORM) ? dmi_iterate(dmi_decode) :
+ 	                    dmi_efi_iterate(dmi_decode)) == 0)
+  		dmi_check_system(dmi_blacklist);
+ 	else
+diff --git a/xen/arch/x86/domain_page.c b/xen/arch/x86/domain_page.c
+index d86f8fe..fdf0d8a 100644
+--- a/xen/arch/x86/domain_page.c
++++ b/xen/arch/x86/domain_page.c
+@@ -36,7 +36,7 @@ static inline struct vcpu *mapcache_current_vcpu(void)
+      * domain's page tables but current may point at another domain's VCPU.
+      * Return NULL as though current is not properly set up yet.
+      */
+-    if ( efi_enabled && efi_rs_using_pgtables() )
++    if ( efi_enabled(EFI_PLATFORM) && efi_rs_using_pgtables() )
+         return NULL;
+ 
+     /*
 diff --git a/xen/arch/x86/efi/stub.c b/xen/arch/x86/efi/stub.c
-index c5ae369..d30fe89 100644
+index 07c2bd0..c5ae369 100644
 --- a/xen/arch/x86/efi/stub.c
 +++ b/xen/arch/x86/efi/stub.c
-@@ -13,6 +13,11 @@ struct efi __read_mostly efi = {
- 	.smbios3 = EFI_INVALID_TABLE_ADDR
- };
+@@ -4,9 +4,14 @@
+ #include <xen/lib.h>
+ #include <asm/page.h>
  
-+void __init efi_multiboot2(void)
-+{
-+    /* TODO: Fail if entered! */
-+}
-+
+-#ifndef efi_enabled
+-const bool_t efi_enabled = 0;
+-#endif
++struct efi __read_mostly efi = {
++	.flags   = 0, /* Initialized later. */
++	.acpi    = EFI_INVALID_TABLE_ADDR,
++	.acpi20  = EFI_INVALID_TABLE_ADDR,
++	.mps     = EFI_INVALID_TABLE_ADDR,
++	.smbios  = EFI_INVALID_TABLE_ADDR,
++	.smbios3 = EFI_INVALID_TABLE_ADDR
++};
+ 
  void __init efi_init_memory(void) { }
  
- void efi_update_l4_pgtable(unsigned int l4idx, l4_pgentry_t l4e) { }
+diff --git a/xen/arch/x86/mpparse.c b/xen/arch/x86/mpparse.c
+index 8609f4a..5223579 100644
+--- a/xen/arch/x86/mpparse.c
++++ b/xen/arch/x86/mpparse.c
+@@ -557,7 +557,7 @@ static inline void __init construct_default_ISA_mptable(int mpc_default_type)
+ 
+ static __init void efi_unmap_mpf(void)
+ {
+-	if (efi_enabled)
++	if (efi_enabled(EFI_PLATFORM))
+ 		clear_fixmap(FIX_EFI_MPF);
+ }
+ 
+@@ -715,7 +715,7 @@ void __init find_smp_config (void)
+ {
+ 	unsigned int address;
+ 
+-	if (efi_enabled) {
++	if (efi_enabled(EFI_PLATFORM)) {
+ 		efi_check_config();
+ 		return;
+ 	}
 diff --git a/xen/arch/x86/setup.c b/xen/arch/x86/setup.c
-index a59fc4e..8bec67f 100644
+index ff34670..bce708c 100644
 --- a/xen/arch/x86/setup.c
 +++ b/xen/arch/x86/setup.c
+@@ -444,8 +444,8 @@ static void __init parse_video_info(void)
+ {
+     struct boot_video_info *bvi = &bootsym(boot_vid_info);
+ 
+-    /* The EFI loader fills vga_console_info directly. */
+-    if ( efi_enabled )
++    /* vga_console_info is filled directly on EFI platform. */
++    if ( efi_enabled(EFI_PLATFORM) )
+         return;
+ 
+     if ( (bvi->orig_video_isVGA == 1) && (bvi->orig_video_mode == 3) )
 @@ -695,7 +695,7 @@ void __init noreturn __start_xen(unsigned long mbi_p)
      if ( !(mbi->flags & MBI_MODULES) || (mbi->mods_count == 0) )
          panic("dom0 kernel not specified. Check bootloader configuration.");
  
--    if ( efi_enabled(EFI_PLATFORM) )
-+    if ( efi_enabled(EFI_LOADER) )
+-    if ( efi_enabled )
++    if ( efi_enabled(EFI_PLATFORM) )
      {
          set_pdx_range(xen_phys_start >> PAGE_SHIFT,
                        (xen_phys_start + BOOTSTRAP_MAP_BASE) >> PAGE_SHIFT);
-@@ -708,7 +708,11 @@ void __init noreturn __start_xen(unsigned long mbi_p)
-         l3_bootmap[l3_table_offset(BOOTSTRAP_MAP_BASE)] =
-             l3e_from_paddr(__pa(l2_bootmap), __PAGE_HYPERVISOR);
- 
--        memmap_type = loader;
-+        memmap_type = "EFI";
-+    }
-+    else if ( efi_enabled(EFI_PLATFORM) )
-+    {
-+        memmap_type = "EFI";
-     }
-     else if ( e820_raw_nr != 0 )
-     {
-@@ -806,7 +810,7 @@ void __init noreturn __start_xen(unsigned long mbi_p)
+@@ -806,7 +806,7 @@ void __init noreturn __start_xen(unsigned long mbi_p)
       * we can relocate the dom0 kernel and other multiboot modules. Also, on
       * x86/64, we relocate Xen to higher memory.
       */
--    for ( i = 0; !efi_enabled(EFI_PLATFORM) && i < mbi->mods_count; i++ )
-+    for ( i = 0; !efi_enabled(EFI_LOADER) && i < mbi->mods_count; i++ )
+-    for ( i = 0; !efi_enabled && i < mbi->mods_count; i++ )
++    for ( i = 0; !efi_enabled(EFI_PLATFORM) && i < mbi->mods_count; i++ )
      {
          if ( mod[i].mod_start & (PAGE_SIZE - 1) )
              panic("Bootloader didn't honor module alignment request.");
-diff --git a/xen/arch/x86/x86_64/asm-offsets.c b/xen/arch/x86/x86_64/asm-offsets.c
-index b926082..b7aed49 100644
---- a/xen/arch/x86/x86_64/asm-offsets.c
-+++ b/xen/arch/x86/x86_64/asm-offsets.c
-@@ -173,4 +173,6 @@ void __dummy__(void)
-     OFFSET(MB2_tag_type, multiboot2_tag_t, type);
-     OFFSET(MB2_tag_size, multiboot2_tag_t, size);
-     OFFSET(MB2_mem_lower, multiboot2_tag_basic_meminfo_t, mem_lower);
-+    OFFSET(MB2_efi64_st, multiboot2_tag_efi64_t, pointer);
-+    OFFSET(MB2_efi64_ih, multiboot2_tag_efi64_ih_t, pointer);
+@@ -994,7 +994,7 @@ void __init noreturn __start_xen(unsigned long mbi_p)
+ 
+     if ( !xen_phys_start )
+         panic("Not enough memory to relocate Xen.");
+-    reserve_e820_ram(&boot_e820, efi_enabled ? mbi->mem_upper : __pa(&_start),
++    reserve_e820_ram(&boot_e820, efi_enabled(EFI_PLATFORM) ? mbi->mem_upper : __pa(&_start),
+                      __pa(&_end));
+ 
+     /* Late kexec reservation (dynamic start address). */
+diff --git a/xen/arch/x86/shutdown.c b/xen/arch/x86/shutdown.c
+index 0e1499d..79dcd16 100644
+--- a/xen/arch/x86/shutdown.c
++++ b/xen/arch/x86/shutdown.c
+@@ -116,7 +116,7 @@ void machine_halt(void)
+ static void default_reboot_type(void)
+ {
+     if ( reboot_type == BOOT_INVALID )
+-        reboot_type = efi_enabled ? BOOT_EFI
++        reboot_type = efi_enabled(EFI_PLATFORM) ? BOOT_EFI
+                                   : acpi_disabled ? BOOT_KBD
+                                                   : BOOT_ACPI;
  }
+diff --git a/xen/arch/x86/time.c b/xen/arch/x86/time.c
+index bbb7e6c..11e7e11 100644
+--- a/xen/arch/x86/time.c
++++ b/xen/arch/x86/time.c
+@@ -690,7 +690,7 @@ static unsigned long get_cmos_time(void)
+     static bool_t __read_mostly cmos_rtc_probe;
+     boolean_param("cmos-rtc-probe", cmos_rtc_probe);
+ 
+-    if ( efi_enabled )
++    if ( efi_enabled(EFI_PLATFORM) )
+     {
+         res = efi_get_time();
+         if ( res )
 diff --git a/xen/arch/x86/xen.lds.S b/xen/arch/x86/xen.lds.S
-index 87f3e83..a399615 100644
+index 3e1f2af..87f3e83 100644
 --- a/xen/arch/x86/xen.lds.S
 +++ b/xen/arch/x86/xen.lds.S
-@@ -162,7 +162,7 @@ SECTIONS
-   . = ALIGN(STACK_SIZE);
-   __init_end = .;
- 
--  . = ALIGN(4);
-+  . = ALIGN(8);
-   .bss : {                     /* BSS */
-        __bss_start = .;
-        *(.bss.stack_aligned)
-@@ -176,7 +176,7 @@ SECTIONS
-        *(.bss.percpu.read_mostly)
-        . = ALIGN(SMP_CACHE_BYTES);
-        __per_cpu_data_end = .;
--       . = ALIGN(4);
-+       . = ALIGN(8);
-        __bss_end = .;
+@@ -191,8 +191,6 @@ SECTIONS
+   .pad : {
+     . = ALIGN(MB(16));
    } :text
-   _end = . ;
-diff --git a/xen/common/efi/boot.c b/xen/common/efi/boot.c
-index bf2f198..5a02e71 100644
---- a/xen/common/efi/boot.c
-+++ b/xen/common/efi/boot.c
-@@ -79,6 +79,17 @@ static size_t wstrlen(const CHAR16 * s);
- static int set_color(u32 mask, int bpp, u8 *pos, u8 *sz);
- static bool_t match_guid(const EFI_GUID *guid1, const EFI_GUID *guid2);
- 
-+static void efi_init(EFI_HANDLE ImageHandle, EFI_SYSTEM_TABLE *SystemTable);
-+static void efi_console_set_mode(void);
-+static EFI_GRAPHICS_OUTPUT_PROTOCOL *efi_get_gop(void);
-+static UINTN efi_find_gop_mode(EFI_GRAPHICS_OUTPUT_PROTOCOL *gop,
-+                               UINTN cols, UINTN rows, UINTN depth);
-+static void efi_tables(void);
-+static void setup_efi_pci(void);
-+static void efi_variables(void);
-+static void efi_set_gop_mode(EFI_GRAPHICS_OUTPUT_PROTOCOL *gop, UINTN gop_mode);
-+static void efi_exit_boot(EFI_HANDLE ImageHandle, EFI_SYSTEM_TABLE *SystemTable);
-+
- static const EFI_BOOT_SERVICES *__initdata efi_bs;
- static UINT32 __initdata efi_bs_revision;
- static EFI_HANDLE __initdata efi_ih;
-@@ -960,6 +971,7 @@ efi_start(EFI_HANDLE ImageHandle, EFI_SYSTEM_TABLE *SystemTable)
- 
- #ifndef CONFIG_ARM /* Disabled until runtime services implemented. */
-     set_bit(EFI_PLATFORM, &efi.flags);
-+    set_bit(EFI_LOADER, &efi.flags);
+-#else
+-  efi = .;
  #endif
  
-     efi_init(ImageHandle, SystemTable);
+   /* Sections to be discarded */
+diff --git a/xen/common/efi/boot.c b/xen/common/efi/boot.c
+index 75a939f..1f188fe 100644
+--- a/xen/common/efi/boot.c
++++ b/xen/common/efi/boot.c
+@@ -717,6 +717,10 @@ efi_start(EFI_HANDLE ImageHandle, EFI_SYSTEM_TABLE *SystemTable)
+     char *option_str;
+     bool_t use_cfg_file;
+ 
++#ifndef CONFIG_ARM /* Disabled until runtime services implemented. */
++    set_bit(EFI_PLATFORM, &efi.flags);
++#endif
++
+     efi_ih = ImageHandle;
+     efi_bs = SystemTable->BootServices;
+     efi_bs_revision = efi_bs->Hdr.Revision;
+diff --git a/xen/common/efi/runtime.c b/xen/common/efi/runtime.c
+index ae87557..aa064e7 100644
+--- a/xen/common/efi/runtime.c
++++ b/xen/common/efi/runtime.c
+@@ -10,14 +10,10 @@ DEFINE_XEN_GUEST_HANDLE(CHAR16);
+ 
+ #ifndef COMPAT
+ 
+-#ifdef CONFIG_ARM  /* Disabled until runtime services implemented */
+-const bool_t efi_enabled = 0;
+-#else
++#ifndef CONFIG_ARM
+ # include <asm/i387.h>
+ # include <asm/xstate.h>
+ # include <public/platform.h>
+-
+-const bool_t efi_enabled = 1;
+ #endif
+ 
+ unsigned int __read_mostly efi_num_ct;
+@@ -42,11 +38,12 @@ UINT64 __read_mostly efi_boot_remain_var_store_size;
+ UINT64 __read_mostly efi_boot_max_var_size;
+ 
+ struct efi __read_mostly efi = {
+-	.acpi   = EFI_INVALID_TABLE_ADDR,
+-	.acpi20 = EFI_INVALID_TABLE_ADDR,
+-	.mps    = EFI_INVALID_TABLE_ADDR,
+-	.smbios = EFI_INVALID_TABLE_ADDR,
+-	.smbios3 = EFI_INVALID_TABLE_ADDR,
++	.flags   = 0, /* Initialized later. */
++	.acpi    = EFI_INVALID_TABLE_ADDR,
++	.acpi20  = EFI_INVALID_TABLE_ADDR,
++	.mps     = EFI_INVALID_TABLE_ADDR,
++	.smbios  = EFI_INVALID_TABLE_ADDR,
++	.smbios3 = EFI_INVALID_TABLE_ADDR
+ };
+ 
+ const struct efi_pci_rom *__read_mostly efi_pci_roms;
+diff --git a/xen/drivers/acpi/osl.c b/xen/drivers/acpi/osl.c
+index 4c09859..f4f6628 100644
+--- a/xen/drivers/acpi/osl.c
++++ b/xen/drivers/acpi/osl.c
+@@ -66,7 +66,7 @@ void __init acpi_os_vprintf(const char *fmt, va_list args)
+ 
+ acpi_physical_address __init acpi_os_get_root_pointer(void)
+ {
+-	if (efi_enabled) {
++	if (efi_enabled(EFI_PLATFORM)) {
+ 		if (efi.acpi20 != EFI_INVALID_TABLE_ADDR)
+ 			return efi.acpi20;
+ 		else if (efi.acpi != EFI_INVALID_TABLE_ADDR)
 diff --git a/xen/include/xen/efi.h b/xen/include/xen/efi.h
-index 318bbec..6b952df 100644
+index e74dad1..318bbec 100644
 --- a/xen/include/xen/efi.h
 +++ b/xen/include/xen/efi.h
-@@ -9,6 +9,7 @@
+@@ -2,15 +2,17 @@
+ #define __XEN_EFI_H__
+ 
+ #ifndef __ASSEMBLY__
++#include <xen/bitops.h>
+ #include <xen/types.h>
+ #endif
+ 
+-extern const bool_t efi_enabled;
+-
  #define EFI_INVALID_TABLE_ADDR (~0UL)
  
- #define EFI_PLATFORM	0
-+#define EFI_LOADER	1
- 
++#define EFI_PLATFORM	0
++
  /* Add fields here only if they need to be referenced from non-EFI code. */
  struct efi {
++    unsigned long flags;
+     unsigned long mps;          /* MPS table */
+     unsigned long acpi;         /* ACPI table (IA64 ext 0.71) */
+     unsigned long acpi20;       /* ACPI table (ACPI 2.0) */
+@@ -40,6 +42,16 @@ int efi_runtime_call(struct xenpf_efi_runtime_call *);
+ int efi_compat_get_info(uint32_t idx, union compat_pf_efi_info *);
+ int efi_compat_runtime_call(struct compat_pf_efi_runtime_call *);
+ 
++/*
++ * Test whether the above EFI_* bits are enabled.
++ *
++ * Stolen from Linux Kernel.
++ */
++static inline bool_t efi_enabled(int feature)
++{
++    return test_bit(feature, &efi.flags) != 0;
++}
++
+ #endif /* !__ASSEMBLY__ */
+ 
+ #endif /* __XEN_EFI_H__ */
 -- 
 1.7.10.4
 
