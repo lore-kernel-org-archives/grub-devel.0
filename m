@@ -1,48 +1,72 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ZGj6o-0000Ku-CP
-	for mharc-grub-devel@gnu.org; Sun, 19 Jul 2015 03:34:02 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:38832)
+	id 1ZHAh9-0000Mu-Qs
+	for mharc-grub-devel@gnu.org; Mon, 20 Jul 2015 09:01:23 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:55954)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1ZGj6l-0000KQ-SL
-	for grub-devel@gnu.org; Sun, 19 Jul 2015 03:34:00 -0400
+	(envelope-from <pfsmorigo@linux.vnet.ibm.com>) id 1ZHAh8-0000MU-4Y
+	for grub-devel@gnu.org; Mon, 20 Jul 2015 09:01:23 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1ZGj6i-0006Ub-Lg
-	for grub-devel@gnu.org; Sun, 19 Jul 2015 03:33:59 -0400
-Received: from mail-la0-x22e.google.com ([2a00:1450:4010:c03::22e]:36171)
+	(envelope-from <pfsmorigo@linux.vnet.ibm.com>) id 1ZHAh4-0007TM-3l
+	for grub-devel@gnu.org; Mon, 20 Jul 2015 09:01:22 -0400
+Received: from e24smtp03.br.ibm.com ([32.104.18.24]:44681)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1ZGj6i-0006UV-CU
-	for grub-devel@gnu.org; Sun, 19 Jul 2015 03:33:56 -0400
-Received: by lagw2 with SMTP id w2so81099611lag.3
-	for <grub-devel@gnu.org>; Sun, 19 Jul 2015 00:33:54 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=date:from:to:subject:message-id:mime-version:content-type
-	:content-transfer-encoding;
-	bh=bvZKG6EVklH3OYjpmAT3fFELc+IO2T0kIWeYkslPIP0=;
-	b=k5A9gTgLiUhfiuIcRxcFe6JqtSWRMbhRoOyzG4+v7mksCWmBa5ZftH6TZh1dpf8qR7
-	NpZMMh3ypug1i4V4hQqYSJp9SDbubI5XMneCWK4QUAklhyqmYU1ey/8UFmpnjUsmoh4V
-	ynu2yNd0x6g1z+lu1uqsKfxDjQ6CHv1Lk30lpTDGNLpx5noK7QZ74pM9GWdT0XoHR8xc
-	zXpBYY6bwpoXv9MMXC0Dug/RRrT92MB44jXoue/NsfalH4lHguW7PLaELa5NpiMbm4Nl
-	IW4owJqtEq3wSdt5oMAERoC+ZEwP/t7HZNLynWS8SzcU70FW0SYoJ1G8OEs6DXoodyYQ
-	CCTg==
-X-Received: by 10.152.37.196 with SMTP id a4mr22269722lak.59.1437291234203;
-	Sun, 19 Jul 2015 00:33:54 -0700 (PDT)
-Received: from opensuse.site (ppp91-76-6-204.pppoe.mtu-net.ru. [91.76.6.204])
-	by smtp.gmail.com with ESMTPSA id
-	ap9sm4261762lbd.21.2015.07.19.00.33.53 for <grub-devel@gnu.org>
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Sun, 19 Jul 2015 00:33:53 -0700 (PDT)
-Date: Sun, 19 Jul 2015 10:33:50 +0300
-From: Andrei Borzenkov <arvidjaar@gmail.com>
-To: grub-devel@gnu.org
-Subject: On MIPS clang default to different arch than GNU
-Message-ID: <20150719103350.7c6096db@opensuse.site>
-X-Mailer: Claws Mail 3.11.0 (GTK+ 2.24.28; x86_64-suse-linux-gnu)
+	(envelope-from <pfsmorigo@linux.vnet.ibm.com>) id 1ZHAh3-0007Sy-PI
+	for grub-devel@gnu.org; Mon, 20 Jul 2015 09:01:18 -0400
+Received: from /spool/local
+	by e24smtp03.br.ibm.com with IBM ESMTP SMTP Gateway: Authorized Use
+	Only! Violators will be prosecuted
+	for <grub-devel@gnu.org> from <pfsmorigo@linux.vnet.ibm.com>;
+	Mon, 20 Jul 2015 10:01:15 -0300
+Received: from d24dlp02.br.ibm.com (9.18.248.206)
+	by e24smtp03.br.ibm.com (10.172.0.139) with IBM ESMTP SMTP Gateway:
+	Authorized Use Only! Violators will be prosecuted; 
+	Mon, 20 Jul 2015 10:01:13 -0300
+X-Helo: d24dlp02.br.ibm.com
+X-MailFrom: pfsmorigo@linux.vnet.ibm.com
+X-RcptTo: grub-devel@gnu.org
+Received: from d24relay03.br.ibm.com (d24relay03.br.ibm.com [9.13.184.25])
+	by d24dlp02.br.ibm.com (Postfix) with ESMTP id 882D61DC0051
+	for <grub-devel@gnu.org>; Mon, 20 Jul 2015 09:00:11 -0400 (EDT)
+Received: from d24av04.br.ibm.com (d24av04.br.ibm.com [9.8.31.97])
+	by d24relay03.br.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
+	t6KCxp4E5243386
+	for <grub-devel@gnu.org>; Mon, 20 Jul 2015 09:59:51 -0300
+Received: from d24av04.br.ibm.com (localhost [127.0.0.1])
+	by d24av04.br.ibm.com (8.14.4/8.14.4/NCO v10.0 AVout) with ESMTP id
+	t6KD1BIW006744
+	for <grub-devel@gnu.org>; Mon, 20 Jul 2015 10:01:11 -0300
+Received: from [9.78.151.219] ([9.78.151.219])
+	by d24av04.br.ibm.com (8.14.4/8.14.4/NCO v10.0 AVin) with ESMTP id
+	t6KD1B7p006703; Mon, 20 Jul 2015 10:01:11 -0300
+Message-ID: <55ACF116.1040408@linux.vnet.ibm.com>
+Date: Mon, 20 Jul 2015 10:01:10 -0300
+From: Paulo Flabiano Smorigo <pfsmorigo@linux.vnet.ibm.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:31.0) Gecko/20100101 Thunderbird/31.7.0
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:4010:c03::22e
+To: The development of GNU GRUB <grub-devel@gnu.org>, =?UTF-8?B?VmxhZGltaQ==?=
+	=?UTF-8?B?ciAnz4YtY29kZXIvcGhjb2RlcicgU2VyYmluZW5rbw==?=
+	<phcoder@gmail.com>
+Subject: Re: [PATCH 1/2] Add powerpc little-endian (ppc64le) flags
+References: <1435669013-3741-1-git-send-email-pfsmorigo@linux.vnet.ibm.com>
+	<1435669013-3741-2-git-send-email-pfsmorigo@linux.vnet.ibm.com>
+	<CAEaD8JP0asKdZy82WRmMRX+uLviKGzTPeFUVfD5o8yqJM_eZUQ@mail.gmail.com>
+	<CAA91j0Vfr0a95nfA5mwqUZarP-VC=8QnKz6SOeMVzThqRyxfFA@mail.gmail.com>
+	<CAEaD8JO=vtsoZ3GprE8h-NbXK4zYttRAgver1i1902O4wtbp2A@mail.gmail.com>
+	<5592DA7A.8050107@linux.vnet.ibm.com>	<20150630212856.12c56676@opensuse.site>
+	<CAEaD8JN=UANx1AnkkCMZctmufqcctF8atYqcn-TPA1-X0K4EbQ@mail.gmail.com>
+	<20150704094659.6aa48bf5@opensuse.site>
+	<20150705203839.124984af@opensuse.site>	<55A69B8F.4020105@gmail.com>
+	<20150716215515.6a034cbd@opensuse.site>	<55A80063.2000902@gmail.com>
+	<20150716223057.5f63057d@opensuse.site>
+In-Reply-To: <20150716223057.5f63057d@opensuse.site>
+Content-Type: multipart/alternative;
+	boundary="------------020109060508090309070907"
+X-TM-AS-MML: disable
+X-Content-Scanned: Fidelis XPS MAILER
+x-cbid: 15072013-0025-0000-0000-0000045B4BF5
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
+X-Received-From: 32.104.18.24
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -55,30 +79,121 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 19 Jul 2015 07:34:00 -0000
+X-List-Received-Date: Mon, 20 Jul 2015 13:01:23 -0000
 
-clang -cc1 version 3.8.0 based upon LLVM 3.8.0svn default target x86_64-unknown-linux-gnu
-ignoring nonexistent directory "/include"
-#include "..." search starts here:
-#include <...> search starts here:
- /usr/local/include
- /home/bor/build/clang/bin/../lib/clang/3.8.0/include
- /usr/include
-End of search list.
- "/usr/bin/mips-suse-linux-as" -march mips32r2 -mabi 32 -call_nonpic -EB -msoft-float -KPIC -o conftest /tmp/foo-3da0d2.s
-bor@opensuse:~/src/llvm/tools/clang> file conftest 
-conftest: ELF 32-bit MSB relocatable, MIPS, MIPS32 rel2 version 1 (SYSV), not stripped
+This is a multi-part message in MIME format.
+--------------020109060508090309070907
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-While for the same file GAS creates
+On 2015-07-16 16:30, Andrei Borzenkov wrote:
+> В Thu, 16 Jul 2015 21:05:07 +0200
+> Vladimir 'φ-coder/phcoder' Serbinenko <phcoder@gmail.com> пишет:
+>
+>> On 16.07.2015 20:55, Andrei Borzenkov wrote:
+>>> В Wed, 15 Jul 2015 19:42:39 +0200
+>>> Vladimir 'φ-coder/phcoder' Serbinenko <phcoder@gmail.com> пишет:
+>>>
+>>>>> It is possible to compile using "--target=powerpc -Wl,-EB" - this works
+>>>>> on all three ppc, ppc64 and ppc64le, but this means hardcoding GNU ld
+>>>>> dependency.
+>>>>>
+>>>> Thanks for this info.
+>>>> See attached patch
+>>> Test has to come before asm tests (so that we are sure to compile
+>>> for the right target).
+>>>
+>>> But real problem is that -Wl,-EB has to be added to TARGET_LDFLAGS only
+>>>
+>> Yes, discovered it already and updated the patch
+> Yes, this version builds OK both in native PPC environment as well as
+> cross-compiling.
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
 
-bor@opensuse:~/build/grub> mips-suse-linux-as -v asm-tests/mips.S 
-GNU assembler version 2.24.0 (mips-suse-linux) using BFD version (GNU Binutils; openSUSE 13.2) 2.24.0.20140403-6.1
-bor@opensuse:~/build/grub> file a.out 
-a.out: ELF 32-bit MSB relocatable, MIPS, MIPS-I version 1 (SYSV), not stripped
-bor@opensuse:~/build/grub> 
+Here works too. Both native and cross-compiled.
 
-(using -integrated-as does not change it - arch is still the same).
+-- 
+Paulo Flabiano Smorigo
+IBM Linux Technology Center
 
-Not sure if it matters.
+
+--------------020109060508090309070907
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<html>
+  <head>
+    <meta content="text/html; charset=UTF-8" http-equiv="Content-Type">
+  </head>
+  <body bgcolor="#FFFFFF" text="#000000">
+    <div class="moz-cite-prefix">On 2015-07-16 16:30, Andrei Borzenkov
+      wrote:<br>
+    </div>
+    <blockquote cite="mid:20150716223057.5f63057d@opensuse.site"
+      type="cite">
+      <pre wrap="">В Thu, 16 Jul 2015 21:05:07 +0200
+Vladimir 'φ-coder/phcoder' Serbinenko <a class="moz-txt-link-rfc2396E" href="mailto:phcoder@gmail.com">&lt;phcoder@gmail.com&gt;</a> пишет:
+
+</pre>
+      <blockquote type="cite">
+        <pre wrap="">On 16.07.2015 20:55, Andrei Borzenkov wrote:
+</pre>
+        <blockquote type="cite">
+          <pre wrap="">В Wed, 15 Jul 2015 19:42:39 +0200
+Vladimir 'φ-coder/phcoder' Serbinenko <a class="moz-txt-link-rfc2396E" href="mailto:phcoder@gmail.com">&lt;phcoder@gmail.com&gt;</a> пишет:
+
+</pre>
+          <blockquote type="cite">
+            <pre wrap="">
+</pre>
+            <blockquote type="cite">
+              <pre wrap="">It is possible to compile using "--target=powerpc -Wl,-EB" - this works
+on all three ppc, ppc64 and ppc64le, but this means hardcoding GNU ld
+dependency.
+
+</pre>
+            </blockquote>
+            <pre wrap="">Thanks for this info.
+See attached patch
+</pre>
+          </blockquote>
+          <pre wrap="">
+Test has to come before asm tests (so that we are sure to compile
+for the right target).
+
+But real problem is that -Wl,-EB has to be added to TARGET_LDFLAGS only
+
+</pre>
+        </blockquote>
+        <pre wrap="">Yes, discovered it already and updated the patch
+</pre>
+      </blockquote>
+      <pre wrap="">
+Yes, this version builds OK both in native PPC environment as well as
+cross-compiling.
+</pre>
+      <br>
+      <fieldset class="mimeAttachmentHeader"></fieldset>
+      <br>
+      <pre wrap="">_______________________________________________
+Grub-devel mailing list
+<a class="moz-txt-link-abbreviated" href="mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a>
+<a class="moz-txt-link-freetext" href="https://lists.gnu.org/mailman/listinfo/grub-devel">https://lists.gnu.org/mailman/listinfo/grub-devel</a>
+</pre>
+    </blockquote>
+    <br>
+    <tt>Here works too. Both native and cross-compiled.</tt><br>
+    <pre class="moz-signature" cols="72">-- 
+Paulo Flabiano Smorigo
+IBM Linux Technology Center</pre>
+  </body>
+</html>
+
+--------------020109060508090309070907--
 
 
