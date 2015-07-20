@@ -1,46 +1,49 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ZHBdT-0004SZ-3n
-	for mharc-grub-devel@gnu.org; Mon, 20 Jul 2015 10:01:39 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:45141)
+	id 1ZHC4u-0003uG-Kp
+	for mharc-grub-devel@gnu.org; Mon, 20 Jul 2015 10:30:00 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:51830)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1ZHBdM-0004SD-H5
-	for grub-devel@gnu.org; Mon, 20 Jul 2015 10:01:37 -0400
+	(envelope-from <daniel.kiper@oracle.com>) id 1ZHC4r-0003tQ-RN
+	for grub-devel@gnu.org; Mon, 20 Jul 2015 10:29:58 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1ZHBdL-0001tV-EJ
-	for grub-devel@gnu.org; Mon, 20 Jul 2015 10:01:32 -0400
-Received: from mail-lb0-x22b.google.com ([2a00:1450:4010:c04::22b]:34094)
+	(envelope-from <daniel.kiper@oracle.com>) id 1ZHC4m-0000HF-Dr
+	for grub-devel@gnu.org; Mon, 20 Jul 2015 10:29:57 -0400
+Received: from aserp1040.oracle.com ([141.146.126.69]:20182)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1ZHBdL-0001sW-6M
-	for grub-devel@gnu.org; Mon, 20 Jul 2015 10:01:31 -0400
-Received: by lbbzr7 with SMTP id zr7so95887736lbb.1
-	for <grub-devel@gnu.org>; Mon, 20 Jul 2015 07:01:30 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:cc:content-type;
-	bh=Ix3DftawsEGU312fhYsIbnRWV4f7NaW8q4SO1iPzUJs=;
-	b=qbACJc7RM+x/4JyYieyRiQ+2U5RNnQ6qEvxKqXipbJ24OdcFKskTUMAgteS7LvJtLZ
-	5Jna1TW7AlcFB1NpgI6Fl3vGg0cD2RSGF1jh8TKuwClxS2qO99DGutKC3rWRa6sBf76O
-	YbyvXNT3P3BKqkGQVc2NxNZhy30fE5wqjA942mZE1QdChvAMVMohloq/YT9uVcxsy+or
-	SeAxO4T/f0vUi34g/IRKeqoU9ZSdVqtsRwex6vm2mQhxeoErN7aHhdlk4t/SopQ9tnhw
-	QOWY/0U5U7NiTJExWWIjTgNYqlvypaFslzl3+IfClrLVwt+Q48R/waqUJttua8cAq5s/
-	8ltg==
-MIME-Version: 1.0
-X-Received: by 10.152.22.99 with SMTP id c3mr28491925laf.32.1437400890165;
-	Mon, 20 Jul 2015 07:01:30 -0700 (PDT)
-Received: by 10.112.168.202 with HTTP; Mon, 20 Jul 2015 07:01:30 -0700 (PDT)
-In-Reply-To: <CAA91j0UDEVdLv8LZ5pM3jSmY7O3FYosYYhbmLFDqT4eBmnANyw@mail.gmail.com>
-References: <55ACEBCF.9060200@vr-web.de>
-	<CAA91j0UDEVdLv8LZ5pM3jSmY7O3FYosYYhbmLFDqT4eBmnANyw@mail.gmail.com>
-Date: Mon, 20 Jul 2015 17:01:30 +0300
-Message-ID: <CAA91j0X6x2G7-gv2-mEw2AeT8mkJhf-AB5gNxt7LDetQ8tCmsw@mail.gmail.com>
-Subject: Re: Wimboot fails to get initrd data (probably regression)
-From: Andrei Borzenkov <arvidjaar@gmail.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:4010:c04::22b
-Cc: bernhardu@vr-web.de
+	(envelope-from <daniel.kiper@oracle.com>) id 1ZHC4m-0000Gx-7Q
+	for grub-devel@gnu.org; Mon, 20 Jul 2015 10:29:52 -0400
+Received: from aserv0022.oracle.com (aserv0022.oracle.com [141.146.126.234])
+	by aserp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
+	ESMTP id t6KETfwn009192
+	(version=TLSv1 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK);
+	Mon, 20 Jul 2015 14:29:41 GMT
+Received: from userv0122.oracle.com (userv0122.oracle.com [156.151.31.75])
+	by aserv0022.oracle.com (8.13.8/8.13.8) with ESMTP id t6KETeVL004071
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=FAIL);
+	Mon, 20 Jul 2015 14:29:40 GMT
+Received: from abhmp0018.oracle.com (abhmp0018.oracle.com [141.146.116.24])
+	by userv0122.oracle.com (8.13.8/8.13.8) with ESMTP id t6KETdUb017858;
+	Mon, 20 Jul 2015 14:29:39 GMT
+Received: from olila.local.net-space.pl (/10.175.255.176)
+	by default (Oracle Beehive Gateway v4.0)
+	with ESMTP ; Mon, 20 Jul 2015 07:29:39 -0700
+From: Daniel Kiper <daniel.kiper@oracle.com>
+To: xen-devel@lists.xenproject.org, grub-devel@gnu.org
+Subject: [PATCH v2 01/23] x86/boot: remove unneeded instruction
+Date: Mon, 20 Jul 2015 16:28:56 +0200
+Message-Id: <1437402558-7313-2-git-send-email-daniel.kiper@oracle.com>
+X-Mailer: git-send-email 1.7.10.4
+In-Reply-To: <1437402558-7313-1-git-send-email-daniel.kiper@oracle.com>
+References: <1437402558-7313-1-git-send-email-daniel.kiper@oracle.com>
+X-Source-IP: aserv0022.oracle.com [141.146.126.234]
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
+X-Received-From: 141.146.126.69
+Cc: jgross@suse.com, keir@xen.org, ian.campbell@citrix.com,
+	andrew.cooper3@citrix.com, stefano.stabellini@eu.citrix.com,
+	roy.franz@linaro.org, ning.sun@intel.com,
+	david.vrabel@citrix.com, jbeulich@suse.com, phcoder@gmail.com,
+	wei.liu2@citrix.com, qiaowei.ren@intel.com,
+	richard.l.maliszewski@intel.com, gang.wei@intel.com, fu.wei@linaro.org
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -53,12 +56,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 20 Jul 2015 14:01:38 -0000
+X-List-Received-Date: Mon, 20 Jul 2015 14:29:58 -0000
 
-On Mon, Jul 20, 2015 at 4:47 PM, Andrei Borzenkov <arvidjaar@gmail.com> wrote:
->
-> But code already does exactly the same.
->
+Signed-off-by: Daniel Kiper <daniel.kiper@oracle.com>
+---
+ xen/arch/x86/boot/head.S |    1 -
+ 1 file changed, 1 deletion(-)
 
-Ignore this. I see. Thank you!
+diff --git a/xen/arch/x86/boot/head.S b/xen/arch/x86/boot/head.S
+index cfd59dc..f63b349 100644
+--- a/xen/arch/x86/boot/head.S
++++ b/xen/arch/x86/boot/head.S
+@@ -169,7 +169,6 @@ __start:
+         /* Apply relocations to bootstrap trampoline. */
+         mov     sym_phys(trampoline_phys),%edx
+         mov     $sym_phys(__trampoline_rel_start),%edi
+-        mov     %edx,sym_phys(trampoline_phys)
+ 1:
+         mov     (%edi),%eax
+         add     %edx,(%edi,%eax)
+-- 
+1.7.10.4
+
 
