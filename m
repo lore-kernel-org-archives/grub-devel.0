@@ -1,50 +1,51 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ZHCCN-0004HE-Uc
-	for mharc-grub-devel@gnu.org; Mon, 20 Jul 2015 10:37:43 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:55919)
+	id 1ZHDcf-0005SM-Pw
+	for mharc-grub-devel@gnu.org; Mon, 20 Jul 2015 12:08:57 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:52117)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1ZHCCL-0004EL-LX
-	for grub-devel@gnu.org; Mon, 20 Jul 2015 10:37:42 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1ZHDcZ-0005RF-IU
+	for grub-devel@gnu.org; Mon, 20 Jul 2015 12:08:55 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1ZHCCI-00045B-GC
-	for grub-devel@gnu.org; Mon, 20 Jul 2015 10:37:41 -0400
-Received: from aserp1040.oracle.com ([141.146.126.69]:25580)
+	(envelope-from <arvidjaar@gmail.com>) id 1ZHDcU-0000pk-8g
+	for grub-devel@gnu.org; Mon, 20 Jul 2015 12:08:51 -0400
+Received: from mail-la0-x236.google.com ([2a00:1450:4010:c03::236]:34425)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1ZHCCI-00044z-AX
-	for grub-devel@gnu.org; Mon, 20 Jul 2015 10:37:38 -0400
-Received: from aserv0021.oracle.com (aserv0021.oracle.com [141.146.126.233])
-	by aserp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
-	ESMTP id t6KEbY5u020740
-	(version=TLSv1 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK);
-	Mon, 20 Jul 2015 14:37:34 GMT
-Received: from aserv0122.oracle.com (aserv0122.oracle.com [141.146.126.236])
-	by aserv0021.oracle.com (8.13.8/8.13.8) with ESMTP id t6KEbXZ2026440
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=FAIL);
-	Mon, 20 Jul 2015 14:37:33 GMT
-Received: from abhmp0005.oracle.com (abhmp0005.oracle.com [141.146.116.11])
-	by aserv0122.oracle.com (8.13.8/8.13.8) with ESMTP id t6KEahSn030630;
-	Mon, 20 Jul 2015 14:36:57 GMT
-Received: from olila.local.net-space.pl (/10.175.255.176)
-	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Mon, 20 Jul 2015 07:36:43 -0700
-From: Daniel Kiper <daniel.kiper@oracle.com>
-To: xen-devel@lists.xenproject.org, grub-devel@gnu.org
-Subject: [PATCH v2 6/6] multiboot2: Do not pass memory maps to image if EFI
-	boot services are enabled
-Date: Mon, 20 Jul 2015 16:35:54 +0200
-Message-Id: <1437402954-7375-7-git-send-email-daniel.kiper@oracle.com>
-X-Mailer: git-send-email 1.7.10.4
-In-Reply-To: <1437402954-7375-1-git-send-email-daniel.kiper@oracle.com>
-References: <1437402954-7375-1-git-send-email-daniel.kiper@oracle.com>
-X-Source-IP: aserv0021.oracle.com [141.146.126.233]
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
-X-Received-From: 141.146.126.69
-Cc: jgross@suse.com, keir@xen.org, ian.campbell@citrix.com,
-	andrew.cooper3@citrix.com, stefano.stabellini@eu.citrix.com,
-	roy.franz@linaro.org, ning.sun@intel.com,
-	david.vrabel@citrix.com, jbeulich@suse.com, phcoder@gmail.com,
-	wei.liu2@citrix.com, qiaowei.ren@intel.com,
-	richard.l.maliszewski@intel.com, gang.wei@intel.com, fu.wei@linaro.org
+	(envelope-from <arvidjaar@gmail.com>) id 1ZHDcU-0000pc-0M
+	for grub-devel@gnu.org; Mon, 20 Jul 2015 12:08:46 -0400
+Received: by lahe2 with SMTP id e2so37630601lah.1
+	for <grub-devel@gnu.org>; Mon, 20 Jul 2015 09:08:45 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=date:from:to:cc:subject:message-id:in-reply-to:references
+	:mime-version:content-type:content-transfer-encoding;
+	bh=0gB7DffuXRMDN+UgU5c2k/0JvujPnk8osDuEwuaHO7k=;
+	b=IVgQyfuOUGdj/jFPcFzhvjTSzIBr0y6lWIM559S+h8/aVLf9nPRyyQSnjjtGWmPVon
+	OcWXI77ICoJsnzW3vapRHhz98pafjDwlcjNts+ADJ1QFgIDzablDDNBB63QI+77EoBqi
+	dgCRScw/jBi/upUaz/ub7QV/Ntc+4CRrtoW/182nhMmgdry+FYAZf7lmUjKvCGDtSYnC
+	dyl8DOVFr7WWSp/Qy5SqiuMu5nOf/6AK+Ni1HbgbrAb32sm41EVb+J//BCte2tivB07M
+	jdyrkmJdfZpScDn5MfFrtE5HV7qPDo0lB1ax7+Y871aBLbBiB91MqxNH9Ihy6NUUzd37
+	XtfA==
+X-Received: by 10.112.89.201 with SMTP id bq9mr27825899lbb.39.1437408525242;
+	Mon, 20 Jul 2015 09:08:45 -0700 (PDT)
+Received: from opensuse.site (ppp91-76-6-204.pppoe.mtu-net.ru. [91.76.6.204])
+	by smtp.gmail.com with ESMTPSA id
+	r2sm5340085laj.6.2015.07.20.09.08.44
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Mon, 20 Jul 2015 09:08:44 -0700 (PDT)
+Date: Mon, 20 Jul 2015 19:08:43 +0300
+From: Andrei Borzenkov <arvidjaar@gmail.com>
+To: Bernhard =?UTF-8?B?w5xiZWxhY2tlcg==?= <bernhardu@vr-web.de>
+Subject: Re: Wimboot fails to get initrd data (probably regression)
+Message-ID: <20150720190843.424b9798@opensuse.site>
+In-Reply-To: <55ACEBCF.9060200@vr-web.de>
+References: <55ACEBCF.9060200@vr-web.de>
+X-Mailer: Claws Mail 3.11.0 (GTK+ 2.24.28; x86_64-suse-linux-gnu)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2a00:1450:4010:c03::236
+Cc: grub-devel@gnu.org
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -57,125 +58,15 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 20 Jul 2015 14:37:42 -0000
+X-List-Received-Date: Mon, 20 Jul 2015 16:08:56 -0000
 
-Do not pass memory maps to image if it asked for EFI boot services. Maps are
-usually invalid in that case and they can confuse potential user. Image should
-get memory map itself just before ExitBootServices() call.
+=D0=92 Mon, 20 Jul 2015 14:38:39 +0200
+Bernhard =C3=9Cbelacker <bernhardu@vr-web.de> =D0=BF=D0=B8=D1=88=D0=B5=D1=
+=82:
 
-Signed-off-by: Daniel Kiper <daniel.kiper@oracle.com>
----
- grub-core/loader/multiboot_mbi2.c |   71 ++++++++++++++++++-------------------
- 1 file changed, 35 insertions(+), 36 deletions(-)
+> This makes the boot succeed again (Also attached as patch to current grub=
+ git):
+>=20
 
-diff --git a/grub-core/loader/multiboot_mbi2.c b/grub-core/loader/multiboot_mbi2.c
-index 7ac64ec..26e955c 100644
---- a/grub-core/loader/multiboot_mbi2.c
-+++ b/grub-core/loader/multiboot_mbi2.c
-@@ -431,7 +431,7 @@ static grub_size_t
- grub_multiboot_get_mbi_size (void)
- {
- #ifdef GRUB_MACHINE_EFI
--  if (!efi_mmap_size)
-+  if (!keep_bs && !efi_mmap_size)
-     find_efi_mmap_size ();    
- #endif
-   return 2 * sizeof (grub_uint32_t) + sizeof (struct multiboot_tag)
-@@ -805,12 +805,13 @@ grub_multiboot_make_mbi (grub_uint32_t *target)
-       }
-   }
- 
--  {
--    struct multiboot_tag_mmap *tag = (struct multiboot_tag_mmap *) ptrorig;
--    grub_fill_multiboot_mmap (tag);
--    ptrorig += ALIGN_UP (tag->size, MULTIBOOT_TAG_ALIGN)
--      / sizeof (grub_properly_aligned_t);
--  }
-+  if (!keep_bs)
-+    {
-+      struct multiboot_tag_mmap *tag = (struct multiboot_tag_mmap *) ptrorig;
-+      grub_fill_multiboot_mmap (tag);
-+      ptrorig += ALIGN_UP (tag->size, MULTIBOOT_TAG_ALIGN)
-+	/ sizeof (grub_properly_aligned_t);
-+    }
- 
-   {
-     struct multiboot_tag_elf_sections *tag
-@@ -826,18 +827,19 @@ grub_multiboot_make_mbi (grub_uint32_t *target)
-       / sizeof (grub_properly_aligned_t);
-   }
- 
--  {
--    struct multiboot_tag_basic_meminfo *tag
--      = (struct multiboot_tag_basic_meminfo *) ptrorig;
--    tag->type = MULTIBOOT_TAG_TYPE_BASIC_MEMINFO;
--    tag->size = sizeof (struct multiboot_tag_basic_meminfo); 
-+  if (!keep_bs)
-+    {
-+      struct multiboot_tag_basic_meminfo *tag
-+	= (struct multiboot_tag_basic_meminfo *) ptrorig;
-+      tag->type = MULTIBOOT_TAG_TYPE_BASIC_MEMINFO;
-+      tag->size = sizeof (struct multiboot_tag_basic_meminfo);
- 
--    /* Convert from bytes to kilobytes.  */
--    tag->mem_lower = grub_mmap_get_lower () / 1024;
--    tag->mem_upper = grub_mmap_get_upper () / 1024;
--    ptrorig += ALIGN_UP (tag->size, MULTIBOOT_TAG_ALIGN)
--       / sizeof (grub_properly_aligned_t);
--  }
-+      /* Convert from bytes to kilobytes.  */
-+      tag->mem_lower = grub_mmap_get_lower () / 1024;
-+      tag->mem_upper = grub_mmap_get_upper () / 1024;
-+      ptrorig += ALIGN_UP (tag->size, MULTIBOOT_TAG_ALIGN)
-+	/ sizeof (grub_properly_aligned_t);
-+    }
- 
-   {
-     struct grub_net_network_level_interface *net;
-@@ -936,27 +938,24 @@ grub_multiboot_make_mbi (grub_uint32_t *target)
-     grub_efi_uintn_t efi_desc_size;
-     grub_efi_uint32_t efi_desc_version;
- 
--    tag->type = MULTIBOOT_TAG_TYPE_EFI_MMAP;
--    tag->size = sizeof (*tag) + efi_mmap_size;
--
-     if (!keep_bs)
--      err = grub_efi_finish_boot_services (&efi_mmap_size, tag->efi_mmap, NULL,
--					   &efi_desc_size, &efi_desc_version);
--    else
-       {
--	if (grub_efi_get_memory_map (&efi_mmap_size, (void *) tag->efi_mmap,
--				     NULL,
--				     &efi_desc_size, &efi_desc_version) <= 0)
--	  err = grub_error (GRUB_ERR_IO, "couldn't retrieve memory map");
-+	tag->type = MULTIBOOT_TAG_TYPE_EFI_MMAP;
-+	tag->size = sizeof (*tag) + efi_mmap_size;
-+
-+	err = grub_efi_finish_boot_services (&efi_mmap_size, tag->efi_mmap, NULL,
-+					     &efi_desc_size, &efi_desc_version);
-+
-+	if (err)
-+	  return err;
-+
-+	tag->descr_size = efi_desc_size;
-+	tag->descr_vers = efi_desc_version;
-+	tag->size = sizeof (*tag) + efi_mmap_size;
-+
-+	ptrorig += ALIGN_UP (tag->size, MULTIBOOT_TAG_ALIGN)
-+	  / sizeof (grub_properly_aligned_t);
-       }
--    if (err)
--      return err;
--    tag->descr_size = efi_desc_size;
--    tag->descr_vers = efi_desc_version;
--    tag->size = sizeof (*tag) + efi_mmap_size;
--
--    ptrorig += ALIGN_UP (tag->size, MULTIBOOT_TAG_ALIGN)
--      / sizeof (grub_properly_aligned_t);
-   }
- 
-   if (keep_bs)
--- 
-1.7.10.4
-
+Applied.
 
