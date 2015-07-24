@@ -1,41 +1,41 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ZIiLF-00061J-1h
-	for mharc-grub-devel@gnu.org; Fri, 24 Jul 2015 15:09:09 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:38625)
+	id 1ZIjNj-0003CT-KO
+	for mharc-grub-devel@gnu.org; Fri, 24 Jul 2015 16:15:47 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:34211)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1ZIiLB-0005zF-T5
-	for grub-devel@gnu.org; Fri, 24 Jul 2015 15:09:07 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1ZIjNg-00038a-IB
+	for grub-devel@gnu.org; Fri, 24 Jul 2015 16:15:45 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1ZIiL8-0001Gz-Ei
-	for grub-devel@gnu.org; Fri, 24 Jul 2015 15:09:05 -0400
-Received: from mail-lb0-x22a.google.com ([2a00:1450:4010:c04::22a]:36405)
+	(envelope-from <arvidjaar@gmail.com>) id 1ZIjNb-0000lq-Be
+	for grub-devel@gnu.org; Fri, 24 Jul 2015 16:15:44 -0400
+Received: from mail-lb0-x232.google.com ([2a00:1450:4010:c04::232]:36685)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1ZIiL8-0001GD-1Q
-	for grub-devel@gnu.org; Fri, 24 Jul 2015 15:09:02 -0400
-Received: by lbbqi7 with SMTP id qi7so20906563lbb.3
-	for <grub-devel@gnu.org>; Fri, 24 Jul 2015 12:09:01 -0700 (PDT)
+	(envelope-from <arvidjaar@gmail.com>) id 1ZIjNa-0000kb-MD
+	for grub-devel@gnu.org; Fri, 24 Jul 2015 16:15:39 -0400
+Received: by lbbqi7 with SMTP id qi7so21793178lbb.3
+	for <grub-devel@gnu.org>; Fri, 24 Jul 2015 13:15:37 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=date:from:to:cc:subject:message-id:in-reply-to:references
 	:mime-version:content-type:content-transfer-encoding;
-	bh=rFKpu2hI4ik3diyC00XWTvMrD9iVefM+esGczc7tyv8=;
-	b=zpOoE2bHLiCkgj2vcc79N7HX1x0nmEa9Aq9caxekH0NZddDbA4Aa8kVfRX2NEieVY2
-	grI3Xd3yBnvyAe+o3FOHPvMlXFsrLf1eqOdo67fGDr953l3kQwJqU+rsNOHT0KQIlOJK
-	oNJkCmlTh4/SqRDXjhIdXe+Liz8+oSg2wPjJHQeTRbUuzhvMlzRCahKyFaKxWv8y8FaX
-	DfuPTLJ2y4j1X8HcxMsH5SdTVythb+hyL9Sbr7Emc+WK1hZTj5BwvOXRgxFvutZ71y4m
-	G5uA3ax9OX+ZfF1wVj2WqPHBk/BOA6BbETMI6PJDi5LMHmHxpG5T3EaLNxSgAgktt4te
-	PpSA==
-X-Received: by 10.152.4.98 with SMTP id j2mr14806227laj.67.1437764941253;
-	Fri, 24 Jul 2015 12:09:01 -0700 (PDT)
+	bh=HMEa5c8OdSJ3FxwuuYa6ardv7wXjDaU4AGZlhSayqTE=;
+	b=kvopKNTszu2bDBh3So2EJXLMYBkmDSAl1Os3641SgrbvlgoxnEEVuvvogtwnH99Qgz
+	8FPnxzW8wje7p3WOAlsoKynXjwualmu3ThkS53LArRYFFnIj4+2EI9Zplk/qpbGb6k3j
+	ctTVigNWVqOBB31tFO9RmRAW9RL9X5remr+YqhRmP131GrqSN7fl8ubAaOecLumTqQ2H
+	TmGbMY5KESAy7xd1k14q0+oHQVsmdIBFnlaa+9cHSt253CTc+mQPppOQhcTmeE4ezHdJ
+	B/dhusQX2bPQ/Tsi9zpispLwMnwBg1X/bRDIH0TxdBF85aCo6KJxhxw3xoUN4zWd7OHl
+	m8aw==
+X-Received: by 10.152.21.71 with SMTP id t7mr9747568lae.118.1437768937846;
+	Fri, 24 Jul 2015 13:15:37 -0700 (PDT)
 Received: from opensuse.site (ppp91-76-6-204.pppoe.mtu-net.ru. [91.76.6.204])
 	by smtp.gmail.com with ESMTPSA id
-	c5sm1986198lbd.49.2015.07.24.12.09.00
+	r4sm2017208lag.46.2015.07.24.13.15.37
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Fri, 24 Jul 2015 12:09:00 -0700 (PDT)
-Date: Fri, 24 Jul 2015 22:09:00 +0300
+	Fri, 24 Jul 2015 13:15:37 -0700 (PDT)
+Date: Fri, 24 Jul 2015 23:15:36 +0300
 From: Andrei Borzenkov <arvidjaar@gmail.com>
 To: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
 Subject: Re: [PATCH v2] Suport for bi-endianess in elf file
-Message-ID: <20150724220900.52a753c5@opensuse.site>
+Message-ID: <20150724231536.7a78e98e@opensuse.site>
 In-Reply-To: <CAEaD8JPQ4LWxO7ZQJ1Kgbq4OTDQyJKdODyYRp2vCX3siPPiTyg@mail.gmail.com>
 References: <1437660636-4027-1-git-send-email-pfsmorigo@linux.vnet.ibm.com>
 	<CAEaD8JPQ4LWxO7ZQJ1Kgbq4OTDQyJKdODyYRp2vCX3siPPiTyg@mail.gmail.com>
@@ -45,7 +45,7 @@ Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4010:c04::22a
+X-Received-From: 2a00:1450:4010:c04::232
 Cc: The development of GRUB 2 <grub-devel@gnu.org>,
 	Paulo Flabiano Smorigo <pfsmorigo@linux.vnet.ibm.com>
 X-BeenThere: grub-devel@gnu.org
@@ -60,7 +60,7 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 24 Jul 2015 19:09:07 -0000
+X-List-Received-Date: Fri, 24 Jul 2015 20:15:46 -0000
 
 =D0=92 Fri, 24 Jul 2015 21:00:50 +0200
 "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com> =D0=BF=D0=B8=D1=88=D0=
@@ -216,86 +216,5 @@ LF
 > &&0. Really. AFAICT this breaks bigendian elf support. Please test your
 > patch with be kernel
 
-Not really. This is noop as code is under __powerpc__ which is BE
-always, so there is nothing to do and code compiles out. This is just
-placeholder if we ever need similar conversion from BE to LE. I'm fine
-with removing it altogether to avoid confusion and adding if needed.
-
-> > +      else if (elf->ehdr.ehdrXX.e_ident[EI_DATA] =3D=3D ELFDATA2MSB)
-> > +        {
-> > +          phdr->p_type =3D grub_be_to_wordXX (phdr->p_type);
-> > +          phdr->p_flags =3D grub_be_to_wordXX (phdr->p_flags);
-> > +          phdr->p_offset =3D grub_be_to_offXX (phdr->p_offset);
-> > +          phdr->p_vaddr =3D grub_be_to_addrXX (phdr->p_vaddr);
-> > +          phdr->p_paddr =3D grub_be_to_addrXX (phdr->p_paddr);
-> > +          phdr->p_filesz =3D grub_be_to_XwordXX (phdr->p_filesz);
-> > +          phdr->p_memsz =3D grub_be_to_XwordXX (phdr->p_memsz);
-> > +          phdr->p_align =3D grub_be_to_XwordXX (phdr->p_align);
-> > +        }
-> > +#endif /* !defined(GRUB_CPU_WORDS_BIGENDIAN) && 0 */
-> > +    }
-> > +#endif /* defined(__powerpc__) && defined(GRUB_MACHINE_IEEE1275) */
-> > +
-> >    return GRUB_ERR_NONE;
-> >  }
-> >
-> > @@ -154,3 +187,46 @@ grub_elfXX_load (grub_elf_t elf, const char
-> *filename,
-> >
-> >    return grub_errno;
-> >  }
-> > +
-> > +#if defined(__powerpc__) && defined(GRUB_MACHINE_IEEE1275)
-> > +void
-> > +grub_elfXX_check_endianess (grub_elf_t elf)
-> > +{
-> > +  ElfXX_Ehdr *e =3D &(elf->ehdr.ehdrXX);
-> > +
-> > +  if (e->e_ident[EI_DATA] =3D=3D ELFDATA2LSB)
-> > +    {
-> > +      e->e_type =3D grub_le_to_halfXX (e->e_type);
-> This is more than just check. Please reflect it in function name for code
-> readability.
-> > +      e->e_machine =3D grub_le_to_halfXX (e->e_machine);
-> > +      e->e_version =3D grub_le_to_wordXX (e->e_version);
-> > +      e->e_entry =3D grub_le_to_addrXX (e->e_entry);
-> > +      e->e_phoff =3D grub_le_to_offXX (e->e_phoff);
-> > +      e->e_shoff =3D grub_le_to_offXX (e->e_shoff);
-> > +      e->e_flags =3D grub_le_to_wordXX (e->e_flags);
-> > +      e->e_ehsize =3D grub_le_to_halfXX (e->e_ehsize);
-> > +      e->e_phentsize =3D grub_le_to_halfXX (e->e_phentsize);
-> > +      e->e_phnum =3D grub_le_to_halfXX (e->e_phnum);
-> > +      e->e_shentsize =3D grub_le_to_halfXX (e->e_shentsize);
-> > +      e->e_shnum =3D grub_le_to_halfXX (e->e_shnum);
-> > +      e->e_shstrndx =3D grub_le_to_halfXX (e->e_shstrndx);
-> > +    }
-> > +#if !defined(GRUB_CPU_WORDS_BIGENDIAN) && 0
-> > +  else if (e->e_ident[EI_DATA] =3D=3D ELFDATA2MSB)
-> > +    {
-> > +      e->e_type =3D grub_be_to_halfXX (e->e_type);
-> > +      e->e_machine =3D grub_be_to_halfXX (e->e_machine);
-> > +      e->e_version =3D grub_be_to_wordXX (e->e_version);
-> > +      e->e_entry =3D grub_be_to_addrXX (e->e_entry);
-> > +      e->e_phoff =3D grub_be_to_offXX (e->e_phoff);
-> > +      e->e_shoff =3D grub_be_to_offXX (e->e_shoff);
-> > +      e->e_flags =3D grub_be_to_wordXX (e->e_flags);
-> > +      e->e_ehsize =3D grub_be_to_halfXX (e->e_ehsize);
-> > +      e->e_phentsize =3D grub_be_to_halfXX (e->e_phentsize);
-> > +      e->e_phnum =3D grub_be_to_halfXX (e->e_phnum);
-> > +      e->e_shentsize =3D grub_be_to_halfXX (e->e_shentsize);
-> > +      e->e_shnum =3D grub_be_to_halfXX (e->e_shnum);
-> > +      e->e_shstrndx =3D grub_be_to_halfXX (e->e_shstrndx);
-> > +    }
-> > +#endif /* !defined(GRUB_CPU_WORDS_BIGENDIAN) && 0 */
-> > +}
-> > +#endif /* defined(__powerpc__) && defined(GRUB_MACHINE_IEEE1275) */
-> > --
-> > 2.1.0
-> >
-> >
-> > _______________________________________________
-> > Grub-devel mailing list
-> > Grub-devel@gnu.org
-> > https://lists.gnu.org/mailman/listinfo/grub-devel
-
+It boots BE ppc64 kernel up to "init not found" :)
 
