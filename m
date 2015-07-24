@@ -1,55 +1,51 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ZIHDM-0000Iy-Nt
-	for mharc-grub-devel@gnu.org; Thu, 23 Jul 2015 10:11:12 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:36086)
+	id 1ZIUTA-00064f-DT
+	for mharc-grub-devel@gnu.org; Fri, 24 Jul 2015 00:20:24 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:41349)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <pfsmorigo@linux.vnet.ibm.com>) id 1ZIHDJ-0000I3-A0
-	for grub-devel@gnu.org; Thu, 23 Jul 2015 10:11:11 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1ZIUT8-00064V-17
+	for grub-devel@gnu.org; Fri, 24 Jul 2015 00:20:23 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <pfsmorigo@linux.vnet.ibm.com>) id 1ZIHDC-0000gV-UO
-	for grub-devel@gnu.org; Thu, 23 Jul 2015 10:11:09 -0400
-Received: from e24smtp04.br.ibm.com ([32.104.18.25]:39145)
+	(envelope-from <arvidjaar@gmail.com>) id 1ZIUT4-0003n8-Gi
+	for grub-devel@gnu.org; Fri, 24 Jul 2015 00:20:21 -0400
+Received: from mail-la0-x22e.google.com ([2a00:1450:4010:c03::22e]:33744)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <pfsmorigo@linux.vnet.ibm.com>) id 1ZIHDC-0000fv-AV
-	for grub-devel@gnu.org; Thu, 23 Jul 2015 10:11:02 -0400
-Received: from /spool/local
-	by e24smtp04.br.ibm.com with IBM ESMTP SMTP Gateway: Authorized Use
-	Only! Violators will be prosecuted
-	for <grub-devel@gnu.org> from <pfsmorigo@linux.vnet.ibm.com>;
-	Thu, 23 Jul 2015 11:10:59 -0300
-Received: from d24dlp01.br.ibm.com (9.18.248.204)
-	by e24smtp04.br.ibm.com (10.172.0.140) with IBM ESMTP SMTP Gateway:
-	Authorized Use Only! Violators will be prosecuted; 
-	Thu, 23 Jul 2015 11:10:57 -0300
-X-Helo: d24dlp01.br.ibm.com
-X-MailFrom: pfsmorigo@linux.vnet.ibm.com
-X-RcptTo: grub-devel@gnu.org
-Received: from d24relay02.br.ibm.com (d24relay02.br.ibm.com [9.13.184.26])
-	by d24dlp01.br.ibm.com (Postfix) with ESMTP id 932623520064
-	for <grub-devel@gnu.org>; Thu, 23 Jul 2015 10:09:51 -0400 (EDT)
-Received: from d24av04.br.ibm.com (d24av04.br.ibm.com [9.8.31.97])
-	by d24relay02.br.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
-	t6NE9NgX33292684
-	for <grub-devel@gnu.org>; Thu, 23 Jul 2015 11:09:24 -0300
-Received: from d24av04.br.ibm.com (localhost [127.0.0.1])
-	by d24av04.br.ibm.com (8.14.4/8.14.4/NCO v10.0 AVout) with ESMTP id
-	t6NEAtXv020515
-	for <grub-devel@gnu.org>; Thu, 23 Jul 2015 11:10:55 -0300
-Received: from london.ltc.br.ibm.com ([9.8.9.54])
-	by d24av04.br.ibm.com (8.14.4/8.14.4/NCO v10.0 AVin) with ESMTP id
-	t6NEAqUW020348; Thu, 23 Jul 2015 11:10:52 -0300
-From: Paulo Flabiano Smorigo <pfsmorigo@linux.vnet.ibm.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: [PATCH v2] Suport for bi-endianess in elf file
-Date: Thu, 23 Jul 2015 11:10:36 -0300
-Message-Id: <1437660636-4027-1-git-send-email-pfsmorigo@linux.vnet.ibm.com>
-X-Mailer: git-send-email 2.1.0
-X-TM-AS-MML: disable
-X-Content-Scanned: Fidelis XPS MAILER
-x-cbid: 15072314-0029-0000-0000-000004145BC3
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
-X-Received-From: 32.104.18.25
-Cc: arvidjaar@gmail.com, Paulo Flabiano Smorigo <pfsmorigo@linux.vnet.ibm.com>
+	(envelope-from <arvidjaar@gmail.com>) id 1ZIUT4-0003kZ-9H
+	for grub-devel@gnu.org; Fri, 24 Jul 2015 00:20:18 -0400
+Received: by laah7 with SMTP id h7so6972272laa.0
+	for <grub-devel@gnu.org>; Thu, 23 Jul 2015 21:20:16 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=date:from:to:cc:subject:message-id:in-reply-to:references
+	:mime-version:content-type:content-transfer-encoding;
+	bh=xbFYnOHaqLCtHNE9ShnL+rtU5MXuGBn9IBLEV9hweig=;
+	b=xpToONxyzh1ws6Xvf8+2B5cASI+IOHfq1R4z2+30UJdfgMv1yU4ZNaWlL980lndAck
+	LB6J+SXmM8COJyeC3Nfre93+GOkPp6oPk3XvH7Argx9j74HmydcoeIofSgPJE/jSsfXU
+	/x5ju5L9SC9uPwQQyWtz1jlxn+AKu9eCcqYfeuZdjkAqzVWguddQcG/9e05M0k3nFNyA
+	McqRy3KgcHTa4IVwAncIOGOM5mj0RvAaL3aOrTxQveSb3CyVg5Fxs+UVIIyUBeLMQxHi
+	vkjdB6cXnGeXypWmtSCMY/NPxtxzXA0Cl7lHKrTwRqOgH6skQYv0tjMO8Xf0oRX4L2PK
+	HXgw==
+X-Received: by 10.152.23.4 with SMTP id i4mr11557881laf.51.1437711616384;
+	Thu, 23 Jul 2015 21:20:16 -0700 (PDT)
+Received: from opensuse.site (ppp91-76-6-204.pppoe.mtu-net.ru. [91.76.6.204])
+	by smtp.gmail.com with ESMTPSA id
+	h3sm1460162lbj.19.2015.07.23.21.20.15
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Thu, 23 Jul 2015 21:20:15 -0700 (PDT)
+Date: Fri, 24 Jul 2015 07:20:15 +0300
+From: Andrei Borzenkov <arvidjaar@gmail.com>
+To: Peter Jones <pjones@redhat.com>
+Subject: Re: GRUB release schedule?
+Message-ID: <20150724072015.0a5ac66a@opensuse.site>
+In-Reply-To: <20150720182245.GC14894@redhat.com>
+References: <20150720182245.GC14894@redhat.com>
+X-Mailer: Claws Mail 3.11.0 (GTK+ 2.24.28; x86_64-suse-linux-gnu)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2a00:1450:4010:c03::22e
+Cc: grub-devel@gnu.org
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -62,212 +58,42 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 23 Jul 2015 14:11:11 -0000
+X-List-Received-Date: Fri, 24 Jul 2015 04:20:23 -0000
 
-Updated version with the suggestions from Andrei Borzenkov.
+=D0=92 Mon, 20 Jul 2015 14:22:45 -0400
+Peter Jones <pjones@redhat.com> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
 
-* grub-core/kern/elf.c: check and switch endianess with grub_{be,le}_to
-cpu functions.
-* grub-core/kern/elfXX.c: Likewise.
+> Hi everyone,
+> Is there a plan for when upcoming GNU GRUB releases will happen?
+>=20
+> As far as I can tell, the last official release on
+> ftp://ftp.gnu.org/gnu/grub/ was 2.00 on 28-Jun-2012, and the last beta
+> on http://alpha.gnu.org/pub/gnu/grub/ for the next version was
+> 2.02~beta2 on 24-Dec-2013 .  There are (give or take) 471 patches
+> committed since that beta 18 months ago.
+>=20
+> In the mean time, nearly every Linux distro is shipping a package
+> derived from the 2.02~beta2 release plus some number of patches,
+> some from the upstream repo and some not, and it's cumbersome to rectify
+> which ones aren't upstream vs which ones have been fixed upstream with
+> /nearly/ the same patch, etc., with all the noise of so many patches
+> since the release.
+>=20
+> I suspect this would be better for a lot of GRUB users if releases
+> happened on a regular schedule, or if, relatively often (say once or
+> twice per year), a release schedule that spans several weeks and
+> organized some kind of alpha->beta->release progression were decided
+> upon and followed.
+>=20
+> So, can we make a release process that happens according to some regular
+> cadence?  What needs to be done to make regular releases happen?
 
-Also-by: Tomohiro B Berry <tbberry@us.ibm.com>
----
- grub-core/kern/elf.c   | 51 ++++++++++++++++++++++++++++++---
- grub-core/kern/elfXX.c | 76 ++++++++++++++++++++++++++++++++++++++++++++++++++
- 2 files changed, 123 insertions(+), 4 deletions(-)
+Apart from having more active contributors? :) Automating build and
+regression tests would definitely help it.
 
-diff --git a/grub-core/kern/elf.c b/grub-core/kern/elf.c
-index 5f99c43..1be9c1c 100644
---- a/grub-core/kern/elf.c
-+++ b/grub-core/kern/elf.c
-@@ -28,6 +28,11 @@
- 
- GRUB_MOD_LICENSE ("GPLv3+");
- 
-+#if defined(__powerpc__) && defined(GRUB_MACHINE_IEEE1275)
-+void grub_elf32_check_endianess (grub_elf_t elf);
-+void grub_elf64_check_endianess (grub_elf_t elf);
-+#endif /* defined(__powerpc__) && defined(GRUB_MACHINE_IEEE1275) */
-+
- /* Check if EHDR is a valid ELF header.  */
- static grub_err_t
- grub_elf_check_header (grub_elf_t elf)
-@@ -38,8 +43,19 @@ grub_elf_check_header (grub_elf_t elf)
-       || e->e_ident[EI_MAG1] != ELFMAG1
-       || e->e_ident[EI_MAG2] != ELFMAG2
-       || e->e_ident[EI_MAG3] != ELFMAG3
--      || e->e_ident[EI_VERSION] != EV_CURRENT
--      || e->e_version != EV_CURRENT)
-+      || e->e_ident[EI_VERSION] != EV_CURRENT)
-+    return grub_error (GRUB_ERR_BAD_OS, N_("invalid arch-independent ELF magic"));
-+
-+#if defined(__powerpc__) && defined(GRUB_MACHINE_IEEE1275)
-+  if (grub_elf_is_elf32 (elf))
-+      grub_elf32_check_endianess (elf);
-+  else if (grub_elf_is_elf64 (elf))
-+      grub_elf64_check_endianess (elf);
-+  else
-+    return grub_error (GRUB_ERR_BAD_OS, N_("Uknown ELF class"));
-+#endif /* defined(__powerpc__) && defined(GRUB_MACHINE_IEEE1275) */
-+
-+  if (e->e_version != EV_CURRENT)
-     return grub_error (GRUB_ERR_BAD_OS, N_("invalid arch-independent ELF magic"));
- 
-   return GRUB_ERR_NONE;
-@@ -116,7 +132,11 @@ grub_elf_open (const char *name)
-   return elf;
- }
- 
--
-+#define grub_be_to_halfXX grub_be_to_cpu16
-+#define grub_le_to_halfXX grub_le_to_cpu16
-+#define grub_be_to_wordXX grub_be_to_cpu32
-+#define grub_le_to_wordXX grub_le_to_cpu32
-+
- /* 32-bit */
- #define ehdrXX ehdr32
- #define ELFCLASSXX ELFCLASS32
-@@ -127,7 +147,15 @@ grub_elf_open (const char *name)
- #define grub_elf_is_elfXX grub_elf_is_elf32
- #define grub_elfXX_load_phdrs grub_elf32_load_phdrs
- #define ElfXX_Phdr Elf32_Phdr
-+#define ElfXX_Ehdr Elf32_Ehdr
- #define grub_uintXX_t grub_uint32_t
-+#define grub_be_to_addrXX grub_be_to_cpu32
-+#define grub_le_to_addrXX grub_le_to_cpu32
-+#define grub_be_to_offXX grub_be_to_cpu32
-+#define grub_le_to_offXX grub_le_to_cpu32
-+#define grub_be_to_XwordXX grub_be_to_cpu32
-+#define grub_le_to_XwordXX grub_le_to_cpu32
-+#define grub_elfXX_check_endianess grub_elf32_check_endianess
- 
- #include "elfXX.c"
- 
-@@ -140,9 +168,16 @@ grub_elf_open (const char *name)
- #undef grub_elf_is_elfXX
- #undef grub_elfXX_load_phdrs
- #undef ElfXX_Phdr
-+#undef ElfXX_Ehdr
- #undef grub_uintXX_t
-+#undef grub_be_to_addrXX
-+#undef grub_le_to_addrXX
-+#undef grub_be_to_offXX
-+#undef grub_le_to_offXX
-+#undef grub_be_to_XwordXX
-+#undef grub_le_to_XwordXX
-+#undef grub_elfXX_check_endianess
- 
--
- /* 64-bit */
- #define ehdrXX ehdr64
- #define ELFCLASSXX ELFCLASS64
-@@ -153,6 +188,14 @@ grub_elf_open (const char *name)
- #define grub_elf_is_elfXX grub_elf_is_elf64
- #define grub_elfXX_load_phdrs grub_elf64_load_phdrs
- #define ElfXX_Phdr Elf64_Phdr
-+#define ElfXX_Ehdr Elf64_Ehdr
- #define grub_uintXX_t grub_uint64_t
-+#define grub_be_to_addrXX grub_be_to_cpu64
-+#define grub_le_to_addrXX grub_le_to_cpu64
-+#define grub_be_to_offXX grub_be_to_cpu64
-+#define grub_le_to_offXX grub_le_to_cpu64
-+#define grub_be_to_XwordXX grub_be_to_cpu64
-+#define grub_le_to_XwordXX grub_le_to_cpu64
-+#define grub_elfXX_check_endianess grub_elf64_check_endianess
- 
- #include "elfXX.c"
-diff --git a/grub-core/kern/elfXX.c b/grub-core/kern/elfXX.c
-index 1d09971..c14e071 100644
---- a/grub-core/kern/elfXX.c
-+++ b/grub-core/kern/elfXX.c
-@@ -31,6 +31,39 @@ grub_elfXX_load_phdrs (grub_elf_t elf)
-       return grub_errno;
-     }
- 
-+#if defined(__powerpc__) && defined(GRUB_MACHINE_IEEE1275)
-+  ElfXX_Phdr *phdr;
-+  for (phdr = elf->phdrs;
-+       phdr && phdr < (ElfXX_Phdr *) elf->phdrs + elf->ehdr.ehdrXX.e_phnum;
-+       phdr++)
-+    {
-+      if (elf->ehdr.ehdrXX.e_ident[EI_DATA] == ELFDATA2LSB)
-+        {
-+          phdr->p_type = grub_le_to_wordXX (phdr->p_type);
-+          phdr->p_flags = grub_le_to_wordXX (phdr->p_flags);
-+          phdr->p_offset = grub_le_to_offXX (phdr->p_offset);
-+          phdr->p_vaddr = grub_le_to_addrXX (phdr->p_vaddr);
-+          phdr->p_paddr = grub_le_to_addrXX (phdr->p_paddr);
-+          phdr->p_filesz = grub_le_to_XwordXX (phdr->p_filesz);
-+          phdr->p_memsz = grub_le_to_XwordXX (phdr->p_memsz);
-+          phdr->p_align = grub_le_to_XwordXX (phdr->p_align);
-+        }
-+#if !defined(GRUB_CPU_WORDS_BIGENDIAN) && 0
-+      else if (elf->ehdr.ehdrXX.e_ident[EI_DATA] == ELFDATA2MSB)
-+        {
-+          phdr->p_type = grub_be_to_wordXX (phdr->p_type);
-+          phdr->p_flags = grub_be_to_wordXX (phdr->p_flags);
-+          phdr->p_offset = grub_be_to_offXX (phdr->p_offset);
-+          phdr->p_vaddr = grub_be_to_addrXX (phdr->p_vaddr);
-+          phdr->p_paddr = grub_be_to_addrXX (phdr->p_paddr);
-+          phdr->p_filesz = grub_be_to_XwordXX (phdr->p_filesz);
-+          phdr->p_memsz = grub_be_to_XwordXX (phdr->p_memsz);
-+          phdr->p_align = grub_be_to_XwordXX (phdr->p_align);
-+        }
-+#endif /* !defined(GRUB_CPU_WORDS_BIGENDIAN) && 0 */
-+    }
-+#endif /* defined(__powerpc__) && defined(GRUB_MACHINE_IEEE1275) */
-+
-   return GRUB_ERR_NONE;
- }
- 
-@@ -154,3 +187,46 @@ grub_elfXX_load (grub_elf_t elf, const char *filename,
- 
-   return grub_errno;
- }
-+
-+#if defined(__powerpc__) && defined(GRUB_MACHINE_IEEE1275)
-+void
-+grub_elfXX_check_endianess (grub_elf_t elf)
-+{
-+  ElfXX_Ehdr *e = &(elf->ehdr.ehdrXX);
-+
-+  if (e->e_ident[EI_DATA] == ELFDATA2LSB)
-+    {
-+      e->e_type = grub_le_to_halfXX (e->e_type);
-+      e->e_machine = grub_le_to_halfXX (e->e_machine);
-+      e->e_version = grub_le_to_wordXX (e->e_version);
-+      e->e_entry = grub_le_to_addrXX (e->e_entry);
-+      e->e_phoff = grub_le_to_offXX (e->e_phoff);
-+      e->e_shoff = grub_le_to_offXX (e->e_shoff);
-+      e->e_flags = grub_le_to_wordXX (e->e_flags);
-+      e->e_ehsize = grub_le_to_halfXX (e->e_ehsize);
-+      e->e_phentsize = grub_le_to_halfXX (e->e_phentsize);
-+      e->e_phnum = grub_le_to_halfXX (e->e_phnum);
-+      e->e_shentsize = grub_le_to_halfXX (e->e_shentsize);
-+      e->e_shnum = grub_le_to_halfXX (e->e_shnum);
-+      e->e_shstrndx = grub_le_to_halfXX (e->e_shstrndx);
-+    }
-+#if !defined(GRUB_CPU_WORDS_BIGENDIAN) && 0
-+  else if (e->e_ident[EI_DATA] == ELFDATA2MSB)
-+    {
-+      e->e_type = grub_be_to_halfXX (e->e_type);
-+      e->e_machine = grub_be_to_halfXX (e->e_machine);
-+      e->e_version = grub_be_to_wordXX (e->e_version);
-+      e->e_entry = grub_be_to_addrXX (e->e_entry);
-+      e->e_phoff = grub_be_to_offXX (e->e_phoff);
-+      e->e_shoff = grub_be_to_offXX (e->e_shoff);
-+      e->e_flags = grub_be_to_wordXX (e->e_flags);
-+      e->e_ehsize = grub_be_to_halfXX (e->e_ehsize);
-+      e->e_phentsize = grub_be_to_halfXX (e->e_phentsize);
-+      e->e_phnum = grub_be_to_halfXX (e->e_phnum);
-+      e->e_shentsize = grub_be_to_halfXX (e->e_shentsize);
-+      e->e_shnum = grub_be_to_halfXX (e->e_shnum);
-+      e->e_shstrndx = grub_be_to_halfXX (e->e_shstrndx);
-+    }
-+#endif /* !defined(GRUB_CPU_WORDS_BIGENDIAN) && 0 */
-+}
-+#endif /* defined(__powerpc__) && defined(GRUB_MACHINE_IEEE1275) */
--- 
-2.1.0
+>                                                                 Going
+> for years with the patch volume GRUB sees without doing a release is
+> really not good for anybody.
+>=20
 
 
