@@ -1,55 +1,41 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ZJoM9-0008JT-0M
-	for mharc-grub-devel@gnu.org; Mon, 27 Jul 2015 15:46:37 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:55628)
+	id 1ZK8PZ-0003mw-JT
+	for mharc-grub-devel@gnu.org; Tue, 28 Jul 2015 13:11:29 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:41584)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1ZJoM2-0008Gq-L0
-	for grub-devel@gnu.org; Mon, 27 Jul 2015 15:46:34 -0400
+	(envelope-from <oortwijn@gmail.com>) id 1ZK8PR-0003lo-NP
+	for grub-devel@gnu.org; Tue, 28 Jul 2015 13:11:27 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1ZJoLy-000716-L6
-	for grub-devel@gnu.org; Mon, 27 Jul 2015 15:46:30 -0400
-Received: from aserp1040.oracle.com ([141.146.126.69]:45853)
+	(envelope-from <oortwijn@gmail.com>) id 1ZK8PQ-00058h-LU
+	for grub-devel@gnu.org; Tue, 28 Jul 2015 13:11:21 -0400
+Received: from mail-ig0-x22a.google.com ([2607:f8b0:4001:c05::22a]:38835)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1ZJoLy-00070y-EP
-	for grub-devel@gnu.org; Mon, 27 Jul 2015 15:46:26 -0400
-Received: from aserv0022.oracle.com (aserv0022.oracle.com [141.146.126.234])
-	by aserp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
-	ESMTP id t6RJkGgu016384
-	(version=TLSv1 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK);
-	Mon, 27 Jul 2015 19:46:17 GMT
-Received: from aserv0121.oracle.com (aserv0121.oracle.com [141.146.126.235])
-	by aserv0022.oracle.com (8.13.8/8.13.8) with ESMTP id t6RJkF9U024515
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=FAIL);
-	Mon, 27 Jul 2015 19:46:16 GMT
-Received: from abhmp0012.oracle.com (abhmp0012.oracle.com [141.146.116.18])
-	by aserv0121.oracle.com (8.13.8/8.13.8) with ESMTP id t6RJkF3f022213;
-	Mon, 27 Jul 2015 19:46:15 GMT
-Received: from olila.local.net-space.pl (/10.175.162.152)
-	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Mon, 27 Jul 2015 12:46:15 -0700
-Date: Mon, 27 Jul 2015 21:46:08 +0200
-From: Daniel Kiper <daniel.kiper@oracle.com>
-To: Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>
-Subject: Re: [PATCH v2 01/23] x86/boot: remove unneeded instruction
-Message-ID: <20150727194608.GB3492@olila.local.net-space.pl>
-References: <1437402558-7313-1-git-send-email-daniel.kiper@oracle.com>
-	<1437402558-7313-2-git-send-email-daniel.kiper@oracle.com>
-	<20150724162257.GB2220@l.oracle.com>
+	(envelope-from <oortwijn@gmail.com>) id 1ZK8PQ-00058P-GD
+	for grub-devel@gnu.org; Tue, 28 Jul 2015 13:11:20 -0400
+Received: by iggf3 with SMTP id f3so130332923igg.1
+	for <grub-devel@gnu.org>; Tue, 28 Jul 2015 10:11:18 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=mime-version:from:date:message-id:subject:to:content-type;
+	bh=298qhkJT/VYZi2+MsXTZTglK1q5xARpRUtIzsD+ZiFU=;
+	b=f6AJbEVXfdjAzTGE9XJL81eLH4dJPdl/faT4OdsWUO3XvfCY/8/zrUwGJHKMK/B3+D
+	geO3oHRA6YZQgQH0pg6rjy6Pk77w77nBGcNRWKF3B3XksCJZEzImnx+h4RPoXLPKhDA5
+	UBFYAY/1xPfX7OsHZcMQJ/z/PjhtBD4d7I4M0zVm1hqusT9LPbIZ67nyV+SWpx1hVauY
+	9o5mIRHiLwNcRi/HiZqtzERFGeb7htk03LjJH+zmQS81PC1PvmGKyRx/r5Ua9uL1Mjjf
+	BfLcuzB9yRqlu5oa0Hj7Izj0soKrD5xdBMjrNOW7OF1V7hUfpMdnSX6Kn2cjh5X9VQCH
+	JwMA==
+X-Received: by 10.50.93.33 with SMTP id cr1mr8820920igb.35.1438103478608; Tue,
+	28 Jul 2015 10:11:18 -0700 (PDT)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20150724162257.GB2220@l.oracle.com>
-User-Agent: Mutt/1.5.21 (2010-09-15)
-X-Source-IP: aserv0022.oracle.com [141.146.126.234]
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
-X-Received-From: 141.146.126.69
-Cc: jgross@suse.com, grub-devel@gnu.org, wei.liu2@citrix.com, keir@xen.org,
-	ian.campbell@citrix.com, stefano.stabellini@eu.citrix.com,
-	andrew.cooper3@citrix.com, roy.franz@linaro.org,
-	ning.sun@intel.com, david.vrabel@citrix.com, jbeulich@suse.com,
-	phcoder@gmail.com, xen-devel@lists.xenproject.org,
-	qiaowei.ren@intel.com, richard.l.maliszewski@intel.com,
-	gang.wei@intel.com, fu.wei@linaro.org
+Received: by 10.36.4.5 with HTTP; Tue, 28 Jul 2015 10:10:39 -0700 (PDT)
+From: Jeroen Oortwijn <oortwijn@gmail.com>
+Date: Tue, 28 Jul 2015 19:10:39 +0200
+Message-ID: <CACRch+Y1Y5gAkwAZ62m9qWp84cxfwd8Y_3zmrc-18u5NUDTzLg@mail.gmail.com>
+Subject: Be File System identified as bfs
+To: grub-devel@gnu.org
+Content-Type: multipart/alternative; boundary=047d7b4140fcfe2b36051bf28ee9
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2607:f8b0:4001:c05::22a
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -62,43 +48,59 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 27 Jul 2015 19:46:34 -0000
+X-List-Received-Date: Tue, 28 Jul 2015 17:11:27 -0000
 
-On Fri, Jul 24, 2015 at 12:22:57PM -0400, Konrad Rzeszutek Wilk wrote:
-> On Mon, Jul 20, 2015 at 04:28:56PM +0200, Daniel Kiper wrote:
-> > Signed-off-by: Daniel Kiper <daniel.kiper@oracle.com>
->
-> Don't you use it in:
->
->     /* Switch to low-memory stack.  */
-> 193         mov     sym_phys(trampoline_phys),%edi
-> 194         lea     0x10000(%edi),%esp
-> 195         lea     trampoline_boot_cpu_entry-trampoline_start(%edi),%eax
-> ?
+--047d7b4140fcfe2b36051bf28ee9
+Content-Type: text/plain; charset=UTF-8
 
-Yep, but...
+Hello,
 
-> > ---
-> >  xen/arch/x86/boot/head.S |    1 -
-> >  1 file changed, 1 deletion(-)
-> >
-> > diff --git a/xen/arch/x86/boot/head.S b/xen/arch/x86/boot/head.S
-> > index cfd59dc..f63b349 100644
-> > --- a/xen/arch/x86/boot/head.S
-> > +++ b/xen/arch/x86/boot/head.S
-> > @@ -169,7 +169,6 @@ __start:
-> >          /* Apply relocations to bootstrap trampoline. */
-> >          mov     sym_phys(trampoline_phys),%edx
+Currently Grub identifies the Be File System as 'bfs'.
+In Linux however, 'bfs' refers to the Boot File System [1] and 'befs'
+refers to the Be File System.
 
-...relevant value is stored in sym_phys(trampoline_phys) earlier then it is
-read into %edx here and...
+As a result, the os-prober utility (which uses grub-probe) doesn't
+correctly recognize the Be File System. And because the grub-mkconfig utility
+uses os-prober to detect other operating systems, it will never add a Haiku
+installation to the Grub menu.
 
-> >          mov     $sym_phys(__trampoline_rel_start),%edi
-> > -        mov     %edx,sym_phys(trampoline_phys)
+I see two ways of fixing this:
+1) Modify Grub's Be File System module [2] to identify it as 'befs'.
+2) Modify os-prober to assume 'befs' on Linux systems when grub-probe
+returns 'bfs'.
 
-...it is put back to sym_phys(trampoline_phys) without any change here :-))).
-So, I suppose this is remnant from something which was removed once but
-somebody forgot to remove this instruction too... This patch fixes it.
+I would prefer option 1, but what are your thoughts?
 
-Daniel
+
+Kind regards,
+
+Jeroen Oortwijn
+
+[1] https://en.wikipedia.org/wiki/Boot_File_System
+[2] http://git.savannah.gnu.org/cgit/grub.git/tree/grub-core/fs/bfs.c
+
+--047d7b4140fcfe2b36051bf28ee9
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr">Hello,<div><br></div><div>Currently Grub identifies the Be=
+ File System as &#39;bfs&#39;.</div><div>In Linux however, &#39;bfs&#39; re=
+fers to the Boot File System [1] and &#39;befs&#39; refers to the Be File S=
+ystem.</div><div><br></div><div>As a result, the os-prober utility (which u=
+ses grub-probe) doesn&#39;t correctly recognize the Be File System. And bec=
+ause the=C2=A0<span style=3D"color:rgb(0,0,0)">grub-mkconfig</span>=C2=A0ut=
+ility uses os-prober to detect other operating systems, it will never add a=
+=C2=A0Haiku installation to the Grub menu.<br></div><div><br></div><div>I s=
+ee two ways of fixing this:</div><div>1) Modify Grub&#39;s Be File System m=
+odule [2] to identify it as &#39;befs&#39;.</div><div>2) Modify os-prober t=
+o assume &#39;befs&#39; on Linux systems when grub-probe returns &#39;bfs&#=
+39;.</div><div><br></div><div>I would prefer option 1, but what are your th=
+oughts?</div><div><br></div><div><br></div><div>Kind regards,</div><div><br=
+></div><div>Jeroen Oortwijn</div><div><br></div><div>[1]=C2=A0<a href=3D"ht=
+tps://en.wikipedia.org/wiki/Boot_File_System">https://en.wikipedia.org/wiki=
+/Boot_File_System</a></div><div>[2]=C2=A0<a href=3D"http://git.savannah.gnu=
+.org/cgit/grub.git/tree/grub-core/fs/bfs.c">http://git.savannah.gnu.org/cgi=
+t/grub.git/tree/grub-core/fs/bfs.c</a></div></div>
+
+--047d7b4140fcfe2b36051bf28ee9--
 
