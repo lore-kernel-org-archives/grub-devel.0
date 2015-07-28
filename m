@@ -1,41 +1,51 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ZK8PZ-0003mw-JT
-	for mharc-grub-devel@gnu.org; Tue, 28 Jul 2015 13:11:29 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:41584)
+	id 1ZK9e5-0006hi-Uo
+	for mharc-grub-devel@gnu.org; Tue, 28 Jul 2015 14:30:34 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:35467)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <oortwijn@gmail.com>) id 1ZK8PR-0003lo-NP
-	for grub-devel@gnu.org; Tue, 28 Jul 2015 13:11:27 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1ZK9e3-0006hA-A1
+	for grub-devel@gnu.org; Tue, 28 Jul 2015 14:30:32 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <oortwijn@gmail.com>) id 1ZK8PQ-00058h-LU
-	for grub-devel@gnu.org; Tue, 28 Jul 2015 13:11:21 -0400
-Received: from mail-ig0-x22a.google.com ([2607:f8b0:4001:c05::22a]:38835)
+	(envelope-from <arvidjaar@gmail.com>) id 1ZK9e0-0000bq-4C
+	for grub-devel@gnu.org; Tue, 28 Jul 2015 14:30:31 -0400
+Received: from mail-lb0-x22e.google.com ([2a00:1450:4010:c04::22e]:34218)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <oortwijn@gmail.com>) id 1ZK8PQ-00058P-GD
-	for grub-devel@gnu.org; Tue, 28 Jul 2015 13:11:20 -0400
-Received: by iggf3 with SMTP id f3so130332923igg.1
-	for <grub-devel@gnu.org>; Tue, 28 Jul 2015 10:11:18 -0700 (PDT)
+	(envelope-from <arvidjaar@gmail.com>) id 1ZK9dz-0000bZ-Rd
+	for grub-devel@gnu.org; Tue, 28 Jul 2015 14:30:28 -0400
+Received: by lbbzr7 with SMTP id zr7so80602357lbb.1
+	for <grub-devel@gnu.org>; Tue, 28 Jul 2015 11:30:27 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:from:date:message-id:subject:to:content-type;
-	bh=298qhkJT/VYZi2+MsXTZTglK1q5xARpRUtIzsD+ZiFU=;
-	b=f6AJbEVXfdjAzTGE9XJL81eLH4dJPdl/faT4OdsWUO3XvfCY/8/zrUwGJHKMK/B3+D
-	geO3oHRA6YZQgQH0pg6rjy6Pk77w77nBGcNRWKF3B3XksCJZEzImnx+h4RPoXLPKhDA5
-	UBFYAY/1xPfX7OsHZcMQJ/z/PjhtBD4d7I4M0zVm1hqusT9LPbIZ67nyV+SWpx1hVauY
-	9o5mIRHiLwNcRi/HiZqtzERFGeb7htk03LjJH+zmQS81PC1PvmGKyRx/r5Ua9uL1Mjjf
-	BfLcuzB9yRqlu5oa0Hj7Izj0soKrD5xdBMjrNOW7OF1V7hUfpMdnSX6Kn2cjh5X9VQCH
-	JwMA==
-X-Received: by 10.50.93.33 with SMTP id cr1mr8820920igb.35.1438103478608; Tue,
-	28 Jul 2015 10:11:18 -0700 (PDT)
+	h=date:from:to:cc:subject:message-id:in-reply-to:references
+	:mime-version:content-type:content-transfer-encoding;
+	bh=ZMyfGvgh4iGoNYXZjAYlayOaN01ogGztQhNwaOf3vho=;
+	b=V/tbLqZX1ABqtRvAjUBBSRi3tL/7I8hUpBArcLIt4ZxcBI0cdRPRfSxNhBEj+QduOH
+	cRO2xeMpZvFo1v2L9ZQO1K6lLbWWWEVkET8AySABA5D/N8c5kBNE5IUFA0aKW605LdM1
+	AG5S4Ha41UA7ceed0+7isk2f8aKdp9h0AB2Eh+OiN3DrhlQs1moWSYjDhI6VoMY/rJWJ
+	31oyKiFP5lI+xVVl4vNpTx6NXhq5odgiWPWn+1M2iDCrLnG1N2cKGIpNg7dlzfb3sjLP
+	7hjLXfIXPL4C0MqmItAN+6nILtIHuJjBH45SNwwoJm2lG3ZF9evdhGxyDf8Ww6PbJgj6
+	zQjA==
+X-Received: by 10.112.47.73 with SMTP id b9mr34274504lbn.46.1438108226995;
+	Tue, 28 Jul 2015 11:30:26 -0700 (PDT)
+Received: from opensuse.site (ppp91-76-6-204.pppoe.mtu-net.ru. [91.76.6.204])
+	by smtp.gmail.com with ESMTPSA id
+	lm12sm4773115lac.11.2015.07.28.11.30.26
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Tue, 28 Jul 2015 11:30:26 -0700 (PDT)
+Date: Tue, 28 Jul 2015 21:30:24 +0300
+From: Andrei Borzenkov <arvidjaar@gmail.com>
+To: Jeroen Oortwijn <oortwijn@gmail.com>
+Subject: Re: Be File System identified as bfs
+Message-ID: <20150728213024.21f27a1f@opensuse.site>
+In-Reply-To: <CACRch+Y1Y5gAkwAZ62m9qWp84cxfwd8Y_3zmrc-18u5NUDTzLg@mail.gmail.com>
+References: <CACRch+Y1Y5gAkwAZ62m9qWp84cxfwd8Y_3zmrc-18u5NUDTzLg@mail.gmail.com>
+X-Mailer: Claws Mail 3.11.0 (GTK+ 2.24.28; x86_64-suse-linux-gnu)
 MIME-Version: 1.0
-Received: by 10.36.4.5 with HTTP; Tue, 28 Jul 2015 10:10:39 -0700 (PDT)
-From: Jeroen Oortwijn <oortwijn@gmail.com>
-Date: Tue, 28 Jul 2015 19:10:39 +0200
-Message-ID: <CACRch+Y1Y5gAkwAZ62m9qWp84cxfwd8Y_3zmrc-18u5NUDTzLg@mail.gmail.com>
-Subject: Be File System identified as bfs
-To: grub-devel@gnu.org
-Content-Type: multipart/alternative; boundary=047d7b4140fcfe2b36051bf28ee9
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2607:f8b0:4001:c05::22a
+X-Received-From: 2a00:1450:4010:c04::22e
+Cc: grub-devel@gnu.org
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -48,59 +58,52 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 28 Jul 2015 17:11:27 -0000
+X-List-Received-Date: Tue, 28 Jul 2015 18:30:32 -0000
 
---047d7b4140fcfe2b36051bf28ee9
-Content-Type: text/plain; charset=UTF-8
+=D0=92 Tue, 28 Jul 2015 19:10:39 +0200
+Jeroen Oortwijn <oortwijn@gmail.com> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
 
-Hello,
+> Hello,
+>=20
+> Currently Grub identifies the Be File System as 'bfs'.
+> In Linux however, 'bfs' refers to the Boot File System [1] and 'befs'
+> refers to the Be File System.
+>=20
+> As a result, the os-prober utility (which uses grub-probe)
 
-Currently Grub identifies the Be File System as 'bfs'.
-In Linux however, 'bfs' refers to the Boot File System [1] and 'befs'
-refers to the Be File System.
+where do you see it?
 
-As a result, the os-prober utility (which uses grub-probe) doesn't
-correctly recognize the Be File System. And because the grub-mkconfig utility
-uses os-prober to detect other operating systems, it will never add a Haiku
-installation to the Grub menu.
+fs_type () {
+        if (export PATH=3D"/lib/udev:$PATH"; type vol_id) >/dev/null 2>&1; =
+then
+                PATH=3D"/lib/udev:$PATH" vol_id --type "$1" 2>/dev/null
+        elif type blkid >/dev/null 2>&1; then
+                blkid -o value -s TYPE "$1" 2>/dev/null
+        else
+                return 0
+        fi
+}x	=09
 
-I see two ways of fixing this:
-1) Modify Grub's Be File System module [2] to identify it as 'befs'.
-2) Modify os-prober to assume 'befs' on Linux systems when grub-probe
-returns 'bfs'.
+>                                                             doesn't
+> correctly recognize the Be File System. And because the grub-mkconfig uti=
+lity
+> uses os-prober to detect other operating systems, it will never add a Hai=
+ku
+> installation to the Grub menu.
+>=20
+> I see two ways of fixing this:
+> 1) Modify Grub's Be File System module [2] to identify it as 'befs'.
+> 2) Modify os-prober to assume 'befs' on Linux systems when grub-probe
+> returns 'bfs'.
+>=20
+> I would prefer option 1, but what are your thoughts?
+>=20
+>=20
+> Kind regards,
+>=20
+> Jeroen Oortwijn
+>=20
+> [1] https://en.wikipedia.org/wiki/Boot_File_System
+> [2] http://git.savannah.gnu.org/cgit/grub.git/tree/grub-core/fs/bfs.c
 
-I would prefer option 1, but what are your thoughts?
-
-
-Kind regards,
-
-Jeroen Oortwijn
-
-[1] https://en.wikipedia.org/wiki/Boot_File_System
-[2] http://git.savannah.gnu.org/cgit/grub.git/tree/grub-core/fs/bfs.c
-
---047d7b4140fcfe2b36051bf28ee9
-Content-Type: text/html; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"ltr">Hello,<div><br></div><div>Currently Grub identifies the Be=
- File System as &#39;bfs&#39;.</div><div>In Linux however, &#39;bfs&#39; re=
-fers to the Boot File System [1] and &#39;befs&#39; refers to the Be File S=
-ystem.</div><div><br></div><div>As a result, the os-prober utility (which u=
-ses grub-probe) doesn&#39;t correctly recognize the Be File System. And bec=
-ause the=C2=A0<span style=3D"color:rgb(0,0,0)">grub-mkconfig</span>=C2=A0ut=
-ility uses os-prober to detect other operating systems, it will never add a=
-=C2=A0Haiku installation to the Grub menu.<br></div><div><br></div><div>I s=
-ee two ways of fixing this:</div><div>1) Modify Grub&#39;s Be File System m=
-odule [2] to identify it as &#39;befs&#39;.</div><div>2) Modify os-prober t=
-o assume &#39;befs&#39; on Linux systems when grub-probe returns &#39;bfs&#=
-39;.</div><div><br></div><div>I would prefer option 1, but what are your th=
-oughts?</div><div><br></div><div><br></div><div>Kind regards,</div><div><br=
-></div><div>Jeroen Oortwijn</div><div><br></div><div>[1]=C2=A0<a href=3D"ht=
-tps://en.wikipedia.org/wiki/Boot_File_System">https://en.wikipedia.org/wiki=
-/Boot_File_System</a></div><div>[2]=C2=A0<a href=3D"http://git.savannah.gnu=
-.org/cgit/grub.git/tree/grub-core/fs/bfs.c">http://git.savannah.gnu.org/cgi=
-t/grub.git/tree/grub-core/fs/bfs.c</a></div></div>
-
---047d7b4140fcfe2b36051bf28ee9--
 
