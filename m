@@ -1,51 +1,39 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ZLRIs-0005YY-26
-	for mharc-grub-devel@gnu.org; Sat, 01 Aug 2015 03:33:58 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:51505)
+	id 1ZLZYo-00044f-QR
+	for mharc-grub-devel@gnu.org; Sat, 01 Aug 2015 12:22:58 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:35519)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1ZLRIp-0005Xw-Bk
-	for grub-devel@gnu.org; Sat, 01 Aug 2015 03:33:56 -0400
+	(envelope-from <grub@jelmail.com>) id 1ZLZYm-00040Z-0C
+	for grub-devel@gnu.org; Sat, 01 Aug 2015 12:22:56 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1ZLRIh-00043k-HN
-	for grub-devel@gnu.org; Sat, 01 Aug 2015 03:33:55 -0400
-Received: from mail-la0-x235.google.com ([2a00:1450:4010:c03::235]:36223)
-	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1ZLRIh-00043U-8X
-	for grub-devel@gnu.org; Sat, 01 Aug 2015 03:33:47 -0400
-Received: by labiq1 with SMTP id iq1so21702995lab.3
-	for <grub-devel@gnu.org>; Sat, 01 Aug 2015 00:33:46 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=date:from:to:cc:subject:message-id:in-reply-to:references
-	:mime-version:content-type:content-transfer-encoding;
-	bh=epMyP+RAPB9CI6hlnp5drgrDbwMMYqq2WULsRtYy33s=;
-	b=VUni1xeSpiWIYLGDhy0KJiXtaIJevSl9YZaN0FSQ2mTtDa4u4BFE24ZSVFkqsukGPk
-	LtAgMkIGI/K3tVZOrXHeN29u/61qhzDaGpMQu+aIn07JS9OK/zcNxfcLEbAO3T4ci+8T
-	RUE0PqxNjyfYuxhQW70babRHhy20wy0WYCdjfP19lEekkojTaZj54mpLKxlGkWSWfCcT
-	tdTxENiV8q5LOKyN6ocz/Ld66f/3gNmcXg7CyCQo71rfpaygkBiVJXDYXTUC5UljEDWV
-	w3sCuGEeuz4Ybi4vzFbj9bM9OUupOo+46jyowg8qbcMQuFOuSURpP4fcl3lfEqm+XQxX
-	1GiA==
-X-Received: by 10.152.36.7 with SMTP id m7mr7170730laj.87.1438414426418;
-	Sat, 01 Aug 2015 00:33:46 -0700 (PDT)
-Received: from opensuse.site (ppp91-76-6-204.pppoe.mtu-net.ru. [91.76.6.204])
-	by smtp.gmail.com with ESMTPSA id
-	uf7sm1450168lbb.29.2015.08.01.00.33.44
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Sat, 01 Aug 2015 00:33:45 -0700 (PDT)
-Date: Sat, 1 Aug 2015 10:33:43 +0300
-From: Andrei Borzenkov <arvidjaar@gmail.com>
-To: Paulo Flabiano Smorigo <pfsmorigo@linux.vnet.ibm.com>
-Subject: Re: [PATCH] ofdisk: Recognizes SAS disks automatically
-Message-ID: <20150801103343.41ddb9b4@opensuse.site>
-In-Reply-To: <1438349665-14139-1-git-send-email-pfsmorigo@linux.vnet.ibm.com>
-References: <1438349665-14139-1-git-send-email-pfsmorigo@linux.vnet.ibm.com>
-X-Mailer: Claws Mail 3.11.0 (GTK+ 2.24.28; x86_64-suse-linux-gnu)
+	(envelope-from <grub@jelmail.com>) id 1ZLZYj-0006Tw-3h
+	for grub-devel@gnu.org; Sat, 01 Aug 2015 12:22:55 -0400
+Received: from johnlane.plus.com ([212.159.104.145]:58572
+	helo=sodium.amajohn.co.uk) by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <grub@jelmail.com>) id 1ZLZYi-0006Qk-Rd
+	for grub-devel@gnu.org; Sat, 01 Aug 2015 12:22:53 -0400
+Received: by sodium.amajohn.co.uk (Postfix, from userid 1000)
+	id 83E9E6B; Sat,  1 Aug 2015 17:22:41 +0100 (BST)
+Received: from [10.0.200.1] (hydrogen.amajohn.co.uk [10.0.200.1])
+	by sodium.amajohn.co.uk (Postfix) with ESMTPSA id 6A86C4A;
+	Sat,  1 Aug 2015 17:22:40 +0100 (BST)
+Message-ID: <55BCF24E.3090602@jelmail.com>
+Date: Sat, 01 Aug 2015 17:22:38 +0100
+From: John Lane <grub@jelmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:31.0) Gecko/20100101 Thunderbird/31.1.2
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+To: Andrei Borzenkov <arvidjaar@gmail.com>
+Subject: Re: Cryptomount enhancements - revised
+References: <1435588260-29456-1-git-send-email-grub@jelmail.com>	<55B7CF21.3080808@jelmail.com>	<CAEaD8JO5pht8F6sKhSR4qvvsBSQ3QAwDTNgPDTO=aTLUY4fVMg@mail.gmail.com>	<55B87749.6090406@jelmail.com>
+	<20150729202113.0e588e6b@opensuse.site>
+In-Reply-To: <20150729202113.0e588e6b@opensuse.site>
+Content-Type: text/plain; charset=utf-8
+X-Outbound-Checked: Yes
 Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:4010:c03::235
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
+X-Received-From: 212.159.104.145
+Cc: grub-devel@gnu.org
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -58,124 +46,51 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 01 Aug 2015 07:33:56 -0000
+X-List-Received-Date: Sat, 01 Aug 2015 16:22:57 -0000
 
-=D0=92 Fri, 31 Jul 2015 10:34:25 -0300
-Paulo Flabiano Smorigo <pfsmorigo@linux.vnet.ibm.com> =D0=BF=D0=B8=D1=88=D0=
-=B5=D1=82:
+On 29/07/15 18:21, Andrei Borzenkov wrote:
+> =D0=92 Wed, 29 Jul 2015 07:48:41 +0100
+> John Lane <grub@jelmail.com> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
+>
+>> On 28/07/15 22:38, Vladimir 'phcoder' Serbinenko wrote:
+>>> Other than 3 and 5 they require difficult configuration. Mapping
+>>> devices in GRUB isn't trivial. Those features are difficult to
+>>> autoconfigure. Consider "plain" mode: how will you find which disk is
+>>> yours when you have 5 disks all looking as random data?
+>>>
+>>>
+>> I don't see what's difficult about providing a LUKs header and key but=
+ I
+>> am aware of the issue re device identification in plain mode. However,
+>> if one has a use-case for these crypto routines then I think that woul=
+d
+>> be a valid use-case for manually configuring grub.cfg if it's beyond
+>> what autoconfiguration supports. If an end user wants to make the choi=
+ce
+>> then why deny him, just because it may be difficult to autoconfigure ?
+>>
+> Yes, it appears people ask for it. At the end, the worst that can
+> happen is reading garbage.
+>
+>> There does seem to be interest in this functionality. Surely
+>> auto-configuration would't be a bar to supporting this? I don't think =
+I
+>> am the only one who thinks these features are useful...
+>>
+>> Regarding device identification, I had some thoughts on that and was
+>> willing to try implementing something. However I wanted to put this
+>> patch-set to bed before starting on something else.
+>>
+> One think I'd like is to separate self-identified containers managed by
+> cryptomount and dmsetup-like stuff to avoid impression that it is fully
+> supported.
+>
+I'm unclear on what the next step is, having responded to feedback and
+made changes to address the issues previously raised. Is anything
+outstanding that absolutely has to happen before these patches can be
+accepted?
 
-> Read all children from sas path and add it to the device list.
-
-Examples of paths and names would be useful for reference.
-
->=20
-> ---
->  grub-core/disk/ieee1275/ofdisk.c | 51 ++++++++++++++++++++++++++++++++++=
-++++++
->  include/grub/ieee1275/ofdisk.h   |  3 +++
->  2 files changed, 54 insertions(+)
->=20
-> diff --git a/grub-core/disk/ieee1275/ofdisk.c b/grub-core/disk/ieee1275/o=
-fdisk.c
-> index 331769b..b17f6d1 100644
-> --- a/grub-core/disk/ieee1275/ofdisk.c
-> +++ b/grub-core/disk/ieee1275/ofdisk.c
-> @@ -260,6 +260,57 @@ dev_iterate (const struct grub_ieee1275_devalias *al=
-ias)
->        grub_free (buf);
->        return;
->      }
-> +  else if (grub_strcmp (alias->type, "sas_ioa") =3D=3D 0)
-> +    {
-> +      struct sas_children
-> +        {
-> +          struct grub_ieee1275_common_hdr common;
-> +          grub_ieee1275_cell_t method;
-> +          grub_ieee1275_cell_t ihandle;
-> +          grub_ieee1275_cell_t max;
-> +          grub_ieee1275_cell_t table;
-> +          grub_ieee1275_cell_t catch_result;
-> +          grub_ieee1275_cell_t nentries;
-> +        }
-> +      args;
-> +      char *buf, *bufptr;
-> +      unsigned i;
-> +      grub_ieee1275_ihandle_t ihandle;
-> +
-> +      buf =3D grub_malloc (grub_strlen (alias->path)
-> +                         + sizeof("/disk@") + IEEE1275_SAS_CHILDREN_SIZE=
- + 1);
-> +      if (!buf)
-> +        return;
-> +
-> +      bufptr =3D grub_stpcpy (buf, alias->path);
-> +
-> +      if (grub_ieee1275_open (alias->path, &ihandle))
-> +        return;
-
-memory leak.
-
-> +
-> +      INIT_IEEE1275_COMMON (&args.common, "call-method", 4, 2);
-> +      args.method =3D (grub_ieee1275_cell_t) "get-sas-children";
-> +      args.ihandle =3D ihandle;
-> +      args.max =3D IEEE1275_SAS_CHILDREN_BUFFER_SIZE;
-> +      args.table =3D 0;
-> +      args.catch_result =3D 0;
-> +      args.nentries =3D 0;
-> +
-> +      if (IEEE1275_CALL_ENTRY_FN (&args) =3D=3D -1)
-> +        {
-> +          grub_ieee1275_close (ihandle);
-> +          return;
-
-memory leak
-
-> +        }
-> +      grub_uint64_t *ptr;
-> +      for (i =3D 0; i < args.nentries; i++)
-> +        {
-> +          ptr =3D (grub_uint64_t *) (args.table + IEEE1275_SAS_CHILDREN_=
-SIZE * i);
-
-Is it guaranteed to be aligned? Why do you need magic constant if it
-really sizeof(grub_unit64_t)?
-
-> +          grub_snprintf (bufptr, 100, "/disk@%" PRIxGRUB_UINT64_T, (grub=
-_uint64_t) *ptr);
-
-Where size 100 comes from? You just allocated 8 bytes for the rest
-(sans final zero byte), but printf outputs 16 bytes, so it overflows
-buffer.
-
-> +          dev_iterate_real (buf, buf);
-> +        }
-> +
-> +      grub_ieee1275_close (ihandle);
-
-Out of curiosity - what happens with args.table? Does firmware free it
-implicitly?
-
-> +      grub_free (buf);
-> +    }
-> =20
->    if (!grub_ieee1275_test_flag (GRUB_IEEE1275_FLAG_NO_TREE_SCANNING_FOR_=
-DISKS)
->        && grub_strcmp (alias->type, "block") =3D=3D 0)
-> diff --git a/include/grub/ieee1275/ofdisk.h b/include/grub/ieee1275/ofdis=
-k.h
-> index 2f69e3f..59f84f7 100644
-> --- a/include/grub/ieee1275/ofdisk.h
-> +++ b/include/grub/ieee1275/ofdisk.h
-> @@ -19,6 +19,9 @@
->  #ifndef GRUB_OFDISK_HEADER
->  #define GRUB_OFDISK_HEADER	1
-> =20
-> +#define IEEE1275_SAS_CHILDREN_SIZE 8
-> +#define IEEE1275_SAS_CHILDREN_BUFFER_SIZE 100*IEEE1275_SAS_CHILDREN_SIZE
-> +
->  extern void grub_ofdisk_init (void);
->  extern void grub_ofdisk_fini (void);
-> =20
+Ideally I'd prefer to wrap up this set of changes up before thinking
+about other features.
 
 
