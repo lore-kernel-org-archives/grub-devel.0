@@ -1,51 +1,55 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ZLvjo-00020T-VJ
-	for mharc-grub-devel@gnu.org; Sun, 02 Aug 2015 12:03:48 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:40470)
+	id 1ZMXgU-0001Zj-Sf
+	for mharc-grub-devel@gnu.org; Tue, 04 Aug 2015 04:34:54 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:46394)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <andreas_freimuth@web.de>) id 1ZLvBz-0003p7-OS
-	for grub-devel@gnu.org; Sun, 02 Aug 2015 11:28:52 -0400
+	(envelope-from <fu.wei@linaro.org>) id 1ZMXgL-0001I8-Mw
+	for grub-devel@gnu.org; Tue, 04 Aug 2015 04:34:46 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <andreas_freimuth@web.de>) id 1ZLvBw-0000Ne-JY
-	for grub-devel@gnu.org; Sun, 02 Aug 2015 11:28:51 -0400
-Received: from mout.web.de ([212.227.17.11]:59555)
+	(envelope-from <fu.wei@linaro.org>) id 1ZMXgG-0005kk-CG
+	for grub-devel@gnu.org; Tue, 04 Aug 2015 04:34:45 -0400
+Received: from mail-oi0-f45.google.com ([209.85.218.45]:33842)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <andreas_freimuth@web.de>) id 1ZLvBw-0000NW-9u
-	for grub-devel@gnu.org; Sun, 02 Aug 2015 11:28:48 -0400
-Received: from [192.168.178.30] ([84.184.211.23]) by smtp.web.de (mrweb101)
-	with ESMTPSA (Nemesis) id 0M8R26-1YzYp21wf4-00w0bP for
-	<grub-devel@gnu.org>; Sun, 02 Aug 2015 17:28:46 +0200
-To: grub-devel@gnu.org
-From: Andreas Freimuth <andreas_freimuth@web.de>
-Subject: CMOS_ADDRESS of ThinkVantage
-Openpgp: id=703B4C8D99BE0EE09ED6C287AF1364DB6D0B136A
-X-Enigmail-Draft-Status: N1110
-Message-ID: <55BE3726.1040206@web.de>
-Date: Sun, 2 Aug 2015 17:28:38 +0200
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
-	Thunderbird/38.1.0
+	(envelope-from <fu.wei@linaro.org>) id 1ZMXgG-0005kO-8G
+	for grub-devel@gnu.org; Tue, 04 Aug 2015 04:34:40 -0400
+Received: by oigu133 with SMTP id u133so1459897oig.1
+	for <grub-devel@gnu.org>; Tue, 04 Aug 2015 01:34:39 -0700 (PDT)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20130820;
+	h=x-gm-message-state:mime-version:in-reply-to:references:date
+	:message-id:subject:from:to:cc:content-type;
+	bh=lsOGQoZ1b2JO2cGtAZerXWEiClGKZn7yrjcF8eZAfwk=;
+	b=Tt8CG/d8EO7A/s7A8kMRDSPJ1D8aUtivnOhcINPffysjtVq+dIu/M9JKUN/8lejEfY
+	hBu3quLTfSXdWs4OgEiaw440Hs6ruBxOHimDEeADri5Ingp+BmSIKvh0AFrlQf5Ie30c
+	GeU5Svyya+1cR41agufxU3hejVeoGUNdQnmEOrnNG6wb7cKZKXcwX/P9erReYv2lRlkC
+	H3frLDiziN67idcgT8fOzsT518x6VZDdzXwZGwtq1ifeEpxQTnA/wwf4aB4vRvXoRtPh
+	u7uuV7nc4ZGSwdPyf0e0s7Gn0Z0UFQSa2jfwiuopUUZiIP06esEUI0ozSu5UgmEzUoCj
+	W+Uw==
+X-Gm-Message-State: ALoCoQkfw+Gs6eqaNQFNvpsSpcyTjyIxy1LOGJkbJY/zsMTCl5fAi4PxA092hW2mHCU2PmMi50T8
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="diDwEt8Itxf4pvdgEvG57mvStIgiqOTku"
-X-Provags-ID: V03:K0:Jr1FFBqqmHfVP04Fv4zvycCHhryAvLG+H2G+DcsyHqYJeWEF8CT
-	fcXnRAkRg3/HHaQoKY72KJ+J9aXFXJi09Cd/4vHTtVmNKZ+7KHbth8SmoAN5zke9HtIYy2B
-	jCInwEyb2lWPyK1ftHDQj/J9U+j/8VLNpoz6gQPgD18+tJQ4YVMvHNYApXDbKGtFhFqfbrx
-	4rWNUS+tntKbQKpMWUOjw==
-X-UI-Out-Filterresults: notjunk:1;V01:K0:xHHxbNsHoxA=:vDV2DE83Snuw1i6MIRWBVx
-	oCyhuSavloBvDJdc/2vko9XlgH+xbs3t/xnS1Jti3ddSyz2u9PmwnalYebgqDfR/jM9ErgB4Z
-	kPGxzHhmTqYobdZLxr6env9zwhmbYxMmvQ3WjIxTpdlreckpjHOTR1O69MjW79vvCoUNOSBYx
-	+KKy38dTBxrOwoxtNiURv7gRZwr0PD5By0hui89m+CqMADNNajvTC6yTjOukWBI71/MhFzi/b
-	r8QmDHfSvcFaa4mA0hvb26JatrMWFCKBmfCqrBzEkT09MH2uY6s9wYhaYkijrUx4a8wlQ8LRc
-	Jfr3oJw7KOMFyiB3/DS71pcstP69Nvo79w81gtOTITI6dcfMXgNalSmJBHRYieTLfB8dR/PAt
-	JSoznyCuVCG9mZFqZX+XiQKHojWhaBAWz94TLGQJjnSDlXTR79L+XBA2GGtHumCoO4n9Phbx/
-	w+J42I8FxYSZu6PSOQUQso0GZk46POZisB5N88vksSfUFVAC8UNcE+6cZZgpo4xv2qF8rtoX8
-	/NgGLN5ngE4xweFPBd8UQzjKP5Ib6xPYO2H9m0Dov/Jamh5YYhEu3E0M7pxEmsz4E7X7g4KJ5
-	06nFN6kBD8b6MFxsqgbTlhvIp1QqqgNis0FRQ5+IU7db40rNw5NuGIt0eDJB+Bm7bMfKkMJfE
-	eHYtNSr3kUL8r3uzZxkR/ipa8Os42DRrXXjCKEe75sY+IOg==
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic]
-X-Received-From: 212.227.17.11
-X-Mailman-Approved-At: Sun, 02 Aug 2015 12:03:46 -0400
+X-Received: by 10.202.48.22 with SMTP id w22mr2004848oiw.95.1438677279253;
+	Tue, 04 Aug 2015 01:34:39 -0700 (PDT)
+Received: by 10.202.3.198 with HTTP; Tue, 4 Aug 2015 01:34:39 -0700 (PDT)
+In-Reply-To: <1437628583-23667-1-git-send-email-fu.wei@linaro.org>
+References: <=fu.wei@linaro.org>
+	<1437628583-23667-1-git-send-email-fu.wei@linaro.org>
+Date: Tue, 4 Aug 2015 16:34:39 +0800
+Message-ID: <CADyBb7uXHPTHob=UTCbZ=zxKDZxycg3YM+PFu2nnn4D=Mo5a=w@mail.gmail.com>
+Subject: Re: [PATCH v3 0/4] arm64: Add Xen boot support (via fdt)
+From: Fu Wei <fu.wei@linaro.org>
+To: The development of GNU GRUB <grub-devel@gnu.org>,
+	Andrei Borzenkov <arvidjaar@gmail.com>, 
+	Vladimir Serbinenko <phcoder@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+	[fuzzy]
+X-Received-From: 209.85.218.45
+Cc: xen-devel@lists.xensource.com, Ian Campbell <Ian.Campbell@citrix.com>,
+	Stefano Stabellini <stefano.stabellini@eu.citrix.com>,
+	Jon Masters <jcm@redhat.com>, Leif Lindholm <leif.lindholm@linaro.org>,
+	Ryan Harkin <ryan.harkin@linaro.org>,
+	Linaro UEFI Mailman List <linaro-uefi@lists.linaro.org>,
+	Fu Wei <fu.wei@linaro.org>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -58,46 +62,88 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 02 Aug 2015 15:28:52 -0000
+X-List-Received-Date: Tue, 04 Aug 2015 08:34:48 -0000
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---diDwEt8Itxf4pvdgEvG57mvStIgiqOTku
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Hi Vladimir,
 
-Hi,
+this patchset follows all your comment of v2 patchset.
+Do you have any suggestion on this patchset?
 
-i just wonted to contribute the correct CMOS address for the
-ThinkVantage-Button for:
-
-LENOVO ThinkPad T410s (2912W1C)
-
-it is:
-
-GRUB_BUTTON_CMOS_ADDRESS=3D101:3
-
-Regards
---=20
-Andreas Freimuth
+Great thanks for your help.
 
 
---diDwEt8Itxf4pvdgEvG57mvStIgiqOTku
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+On 23 July 2015 at 13:16,  <fu.wei@linaro.org> wrote:
+> From: Fu Wei <fu.wei@linaro.org>
+>
+>   - This adds support for the Xen boot on ARM specification for arm64.
+>
+>   - Add and export some accessor functions of "loaded" flag and
+>     grub_linux_get_fdt function in include/grub/arm64/linux.h for xen boot.
+>
+>   - Introduce xen_hypervisor, xen_linux, xen_initrd and xen_xsm
+>     to load different binaries for xen boot.
+>     Introduce xen_module to load common or custom module for xen boot.
+>
+>   - This Xen boot support is a separated  module for aarch64,
+>     but reuse the existing code of devicetree in linux module.
+>
+>   - Add the support of xen_hypervisor, xen_linux and xen_initrd
+>     in util/grub.d/20_linux_xen.in
+>
+>   - Add the introduction of all xen boot commands in docs/grub.texi
+>
+>   - The example of this support is <How to boot Xen with GRUB on AArch64 the Foundation FVP model>
+>     https://wiki.linaro.org/LEG/Engineering/Grub2/Xen_booting_on_Foundation_FVP_model_by_GRUB
+>
+> Changelog:
+> v3: create separate module for xen boot: xen_boot
+>     create separate commands for different types of module
+>     delete order-dependent for commands of xen module
+>     simplify the code
+>
+> v2: remove the patches which have been accepted.
+>     according to Vladimir's suggestion, change the command manes
+>     and relevant code:
+>         multiboot-->xen_hypervisor
+>         module-->xen_module
+>     improve the option parsing support for xen_hypervisor/xen_module commands.
+>     add a patch for adding xen_hypervisor/xen_module support
+>     in util/grub.d/20_linux_xen.in.
+>     update docs/grub.texi patch for the new command names.
+>
+> v1: The first version upstream patchset to grub-devel mailing list
+>
+>
+> Fu Wei (4):
+>   arm64: Add and export some accessor functions for xen boot
+>   arm64: Add xen_boot module file
+>   * util/grub.d/20_linux_xen.in: Add support of the XEN boot on aarch64
+>   arm64: Add the introduction of xen boot commands in docs/grub.texi
+>
+>  docs/grub.texi                    |  56 ++++
+>  grub-core/Makefile.core.def       |   7 +
+>  grub-core/loader/arm64/linux.c    |  13 +
+>  grub-core/loader/arm64/xen_boot.c | 685 ++++++++++++++++++++++++++++++++++++++
+>  include/grub/arm64/linux.h        |   6 +-
+>  util/grub.d/20_linux_xen.in       |  16 +-
+>  6 files changed, 779 insertions(+), 4 deletions(-)
+>  create mode 100644 grub-core/loader/arm64/xen_boot.c
+>
+> --
+> 1.8.3.1
+>
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v2
-Comment: Using GnuPG with Thunderbird - http://www.enigmail.net/
 
-iQEcBAEBCgAGBQJVvjctAAoJEJ/C4yh83ZfmzaEH/12rTzURZDFGwc4l1/qwRPeb
-6z9QuSF9pwpEj36GFGvRmY2iNRvvQvg3RAyR7cQ9XRkmcENygh2KGqvT+hqOFV2C
-UbsFlBBsAFN82BRNyxwpMIfrrnnW0cd2ysGre258fStpK1yPeBooHsuKkmbujYpk
-XH2giEJJG4zv/YQZ686exICzYz+VObMX9coc/dKCX9gp6HIphRs3fWQXpyqoH905
-Kzwe/5Awcxfmkbrry4MVN04am9U5wKYsKXJCYRUE0Y8IlKWMovwPxONnPdSkg9Ss
-RxbBwmezQ6OoL3J46bH0wNmoWJR7lWKKU55BeWHeHBbI29zinSLbrNplsoy+eWE=
-=Z6lC
------END PGP SIGNATURE-----
 
---diDwEt8Itxf4pvdgEvG57mvStIgiqOTku--
+-- 
+Best regards,
+
+Fu Wei
+Software Engineer
+Red Hat Software (Beijing) Co.,Ltd.Shanghai Branch
+Ph: +86 21 61221326(direct)
+Ph: +86 186 2020 4684 (mobile)
+Room 1512, Regus One Corporate Avenue,Level 15,
+One Corporate Avenue,222 Hubin Road,Huangpu District,
+Shanghai,China 200021
 
