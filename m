@@ -1,50 +1,59 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ZN4vn-00086c-L1
-	for mharc-grub-devel@gnu.org; Wed, 05 Aug 2015 16:04:55 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:34281)
+	id 1ZN5I4-0007iM-Cc
+	for mharc-grub-devel@gnu.org; Wed, 05 Aug 2015 16:27:56 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:39803)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1ZN4vl-00085x-2h
-	for grub-devel@gnu.org; Wed, 05 Aug 2015 16:04:54 -0400
+	(envelope-from <prvs=5659635212=jbacik@fb.com>) id 1ZN5I1-0007hZ-Vo
+	for grub-devel@gnu.org; Wed, 05 Aug 2015 16:27:54 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1ZN4vf-0005uX-0s
-	for grub-devel@gnu.org; Wed, 05 Aug 2015 16:04:53 -0400
-Received: from mail-lb0-x22e.google.com ([2a00:1450:4010:c04::22e]:35066)
+	(envelope-from <prvs=5659635212=jbacik@fb.com>) id 1ZN5Hu-0000Ja-HR
+	for grub-devel@gnu.org; Wed, 05 Aug 2015 16:27:53 -0400
+Received: from mx0b-00082601.pphosted.com ([67.231.153.30]:44199)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1ZN4ve-0005tM-Oq
-	for grub-devel@gnu.org; Wed, 05 Aug 2015 16:04:46 -0400
-Received: by lbbpo9 with SMTP id po9so31033492lbb.2
-	for <grub-devel@gnu.org>; Wed, 05 Aug 2015 13:04:45 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=date:from:to:cc:subject:message-id:in-reply-to:references
-	:mime-version:content-type:content-transfer-encoding;
-	bh=FWbcQxLSwjek9tAWV6qKuzBkyuET/M+4rb0U5TGbhwg=;
-	b=fcIfr2Dq1fO0+hdr3j1LC1mOLS0TUGHSbLp7qRkZs6nj0nfxV8NSQV1To+v3jepVPw
-	o+JQG8KWfcCjxiNpD4LZ6NTU9rBKRXW8Lq+eZwqMZvtjPkMPCvx3FgZdt9RzJmCnkhcn
-	wKxg+wvS7hW/VqaTkw9YxbgDpf6hJcu5P744kd0kv0fJHJ/siy3o9H5P79MBz6p3naQl
-	Y0yQ2cizlJthEAaDPJQiZS9wLe0QaBn7uPd29KG4agwVQF0i0M6mTp5/6orzNSaPUvTL
-	jxhcrfKIlD3imrmCMARvzACkaVtBkMiUh/EboYIncxL1MHHIEG2vgFfarjG/1CC9oAlA
-	I5PQ==
-X-Received: by 10.112.105.104 with SMTP id gl8mr11032848lbb.81.1438805085434; 
-	Wed, 05 Aug 2015 13:04:45 -0700 (PDT)
-Received: from opensuse.site (ppp91-76-6-204.pppoe.mtu-net.ru. [91.76.6.204])
-	by smtp.gmail.com with ESMTPSA id
-	tj8sm784855lbb.22.2015.08.05.13.04.43
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Wed, 05 Aug 2015 13:04:44 -0700 (PDT)
-Date: Wed, 5 Aug 2015 23:04:42 +0300
-From: Andrei Borzenkov <arvidjaar@gmail.com>
-To: Josef Bacik <jbacik@fb.com>
-Subject: Re: [PATCH 1/3] efinet: handle get_status() properly
-Message-ID: <20150805230442.1bf65b2d@opensuse.site>
-In-Reply-To: <1438799799-32097-1-git-send-email-jbacik@fb.com>
-References: <1438799799-32097-1-git-send-email-jbacik@fb.com>
-X-Mailer: Claws Mail 3.11.0 (GTK+ 2.24.28; x86_64-suse-linux-gnu)
+	(envelope-from <prvs=5659635212=jbacik@fb.com>) id 1ZN5Hu-0000IR-CS
+	for grub-devel@gnu.org; Wed, 05 Aug 2015 16:27:46 -0400
+Received: from pps.filterd (m0004060 [127.0.0.1])
+	by mx0b-00082601.pphosted.com (8.14.5/8.14.5) with SMTP id
+	t75KRK0K019683; Wed, 5 Aug 2015 13:27:44 -0700
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=fb.com;
+	h=message-id : date : from :
+	mime-version : to : cc : subject : references : in-reply-to :
+	content-type : content-transfer-encoding; s=facebook;
+	bh=zcrvI0K8kltbNQSJg7hi82rMBVVI0fa5m8EBmp898ns=;
+	b=IXbgbIxpjIgFIu1BYVxu3Q8S0dZvHvYFmct05sC3+b8a+9VJ0oRm+Ogoo3kXrpQu6k/8
+	KJnXliew96wCK3Yr+iq5+/wAr4Ok9TLw01RlZ3OAnr7DBZKOmtMPnWUn9U2jKxUSvJLi
+	dgAynNRbFec+hqcZWoCaY/l5EhzIapW2lPY= 
+Received: from mail.thefacebook.com ([199.201.64.23])
+	by mx0b-00082601.pphosted.com with ESMTP id 1w3rf70b2n-4
+	(version=TLSv1/SSLv3 cipher=AES128-SHA bits=128 verify=NOT);
+	Wed, 05 Aug 2015 13:27:44 -0700
+Received: from localhost.localdomain (192.168.52.123) by mail.thefacebook.com
+	(192.168.16.19) with Microsoft SMTP Server (TLS) id 14.3.195.1;
+	Wed, 5 Aug 2015 13:26:35 -0700
+Message-ID: <55C27179.6020104@fb.com>
+Date: Wed, 5 Aug 2015 16:26:33 -0400
+From: Josef Bacik <jbacik@fb.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:31.0) Gecko/20100101 Thunderbird/31.7.0
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+To: Andrei Borzenkov <arvidjaar@gmail.com>
+Subject: Re: [PATCH 1/3] efinet: handle get_status() properly
+References: <1438799799-32097-1-git-send-email-jbacik@fb.com>
+	<20150805230442.1bf65b2d@opensuse.site>
+In-Reply-To: <20150805230442.1bf65b2d@opensuse.site>
+Content-Type: text/plain; charset="utf-8"; format=flowed
+X-Originating-IP: [192.168.52.123]
+X-Proofpoint-Spam-Reason: safe
+X-FB-Internal: Safe
+X-Proofpoint-Virus-Version: vendor=fsecure engine=2.50.10432:5.14.151, 1.0.33,
+	0.0.0000
+	definitions=2015-08-05_10:2015-08-05, 2015-08-05,
+	1970-01-01 signatures=0
 Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:4010:c04::22e
+X-MIME-Autoconverted: from 8bit to quoted-printable by
+	mx0b-00082601.pphosted.com id t75KRK0K019683
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x
+X-Received-From: 67.231.153.30
 Cc: grub-devel@gnu.org, mchang@suse.com
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
@@ -58,84 +67,46 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 05 Aug 2015 20:04:54 -0000
+X-List-Received-Date: Wed, 05 Aug 2015 20:27:55 -0000
 
-=D0=92 Wed, 5 Aug 2015 14:36:37 -0400
-Josef Bacik <jbacik@fb.com> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
+On 08/05/2015 04:04 PM, Andrei Borzenkov wrote:
+> =D0=92 Wed, 5 Aug 2015 14:36:37 -0400
+> Josef Bacik <jbacik@fb.com> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
+>
+>> The EFI SNP documentation isn't super clear on the value that is retur=
+ned in
+>> txbuf when calling into GetStatus.  The documentation says its the poi=
+nter to
+>> the recycle buffer, but the documentation for Transmit() says that it =
+should be
+>> the pointer to the buffer that we transmitted.
+>
+> Actually it says "Recycled transmit buffer address" and further
+> "GetStatus() until the transmitted buffer shows up in the recycled
+> transmit buffer" so it looks reasonably clear to me.
+>
+>>                                                On the boxes I'm using =
+it's just
+>> a random pointer (usually 0x1).  It is definitely transmitting stuff, =
+but the
+>> get_status call is not returning the pointer to the txbuf we passed in.
+>
+> Which sounds like firmware bug. To be sure - you observe it also using
+> current GIT master?
+>
 
-> The EFI SNP documentation isn't super clear on the value that is returned=
- in
-> txbuf when calling into GetStatus.  The documentation says its the pointe=
-r to
-> the recycle buffer, but the documentation for Transmit() says that it sho=
-uld be
-> the pointer to the buffer that we transmitted.
+This is on git master as of last week, so I have your latest patch
 
-Actually it says "Recycled transmit buffer address" and further
-"GetStatus() until the transmitted buffer shows up in the recycled
-transmit buffer" so it looks reasonably clear to me.
+efinet: enable hardware filters when opening interface
 
->                                               On the boxes I'm using it's=
- just
-> a random pointer (usually 0x1).  It is definitely transmitting stuff, but=
- the
-> get_status call is not returning the pointer to the txbuf we passed in.
+and it was still happening.  I know what Transmit() says, but=20
+GetStatus() says it'll just be a pointer to the recycled transmit buffer=20
+address, which to me could mean the pointer to whatever the internal=20
+queue was being used by UEFI.  Anyway that's not important, what is=20
+important is that the current code doesn't work with hardware that=20
+exists in the wild.  If it's a firmware bug then fine, what do users do=20
+if they have buggy firmware that isn't being updated anymore?  I think=20
+making grub more tolerant to crappy firmware is a good thing.  Thanks,
 
-Which sounds like firmware bug. To be sure - you observe it also using
-current GIT master?
-
->                                                                        Lo=
-oking
-> at a few EFI implementations and other SNP drivers it seems like there is
-> confusion everywhere on this.  So since we only transmit one buffer at a =
-time,
-> just assume that a non-NULL txbuf means that our transmit happened proper=
-ly.
-> With this patch I can now do networking on our EFI enabled boxes.  Thanks,
->=20
-> cc: Peter Jones <pjones@redhat.com>
-> Signed-off-by: Josef Bacik <jbacik@fb.com>
-> ---
->  grub-core/net/drivers/efi/efinet.c | 13 +++----------
->  1 file changed, 3 insertions(+), 10 deletions(-)
->=20
-> diff --git a/grub-core/net/drivers/efi/efinet.c b/grub-core/net/drivers/e=
-fi/efinet.c
-> index f27a117..4d3f8aa 100644
-> --- a/grub-core/net/drivers/efi/efinet.c
-> +++ b/grub-core/net/drivers/efi/efinet.c
-> @@ -47,19 +47,11 @@ send_card_buffer (struct grub_net_card *dev,
->  	if (st !=3D GRUB_EFI_SUCCESS)
->  	  return grub_error (GRUB_ERR_IO,
->  			     N_("couldn't send network packet"));
-> -	if (txbuf =3D=3D dev->txbuf)
-> +	if (txbuf)
->  	  {
->  	    dev->txbusy =3D 0;
->  	    break;
->  	  }
-> -	if (txbuf)
-> -	  {
-> -	    st =3D efi_call_7 (net->transmit, net, 0, dev->last_pkt_size,
-> -			     dev->txbuf, NULL, NULL, NULL);
-> -	    if (st !=3D GRUB_EFI_SUCCESS)
-> -	      return grub_error (GRUB_ERR_IO,
-> -				 N_("couldn't send network packet"));
-> -	  }
->  	if (limit_time < grub_get_time_ms ())
->  	  return grub_error (GRUB_ERR_TIMEOUT,
->  			     N_("couldn't send network packet"));
-> @@ -84,8 +76,9 @@ send_card_buffer (struct grub_net_card *dev,
->       we run in the GRUB_ERR_TIMEOUT case above.
->       Perhaps a timeout in the FW has discarded the recycle buffer.
->     */
-> +  txbuf =3D NULL;
->    st =3D efi_call_3 (net->get_status, net, 0, &txbuf);
-> -  dev->txbusy =3D !(st =3D=3D GRUB_EFI_SUCCESS && txbuf =3D=3D dev->txbu=
-f);
-> +  dev->txbusy =3D !(st =3D=3D GRUB_EFI_SUCCESS && txbuf);
-> =20
->    return GRUB_ERR_NONE;
->  }
-
+Josef
 
