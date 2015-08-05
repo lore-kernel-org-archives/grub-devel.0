@@ -1,54 +1,38 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ZN3YY-0005nI-1x
-	for mharc-grub-devel@gnu.org; Wed, 05 Aug 2015 14:36:50 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:41972)
+	id 1ZN3Yu-0006Ss-0I
+	for mharc-grub-devel@gnu.org; Wed, 05 Aug 2015 14:37:12 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:42234)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <prvs=5659635212=jbacik@fb.com>) id 1ZN3YW-0005kF-ER
-	for grub-devel@gnu.org; Wed, 05 Aug 2015 14:36:49 -0400
+	(envelope-from <jbacik@devbig041.ash4.facebook.com>)
+	id 1ZN3Yp-0006J4-SG
+	for grub-devel@gnu.org; Wed, 05 Aug 2015 14:37:08 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <prvs=5659635212=jbacik@fb.com>) id 1ZN3YT-0002US-AU
-	for grub-devel@gnu.org; Wed, 05 Aug 2015 14:36:48 -0400
-Received: from mx0a-00082601.pphosted.com ([67.231.145.42]:38458)
-	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <prvs=5659635212=jbacik@fb.com>) id 1ZN3YT-0002UL-2o
-	for grub-devel@gnu.org; Wed, 05 Aug 2015 14:36:45 -0400
-Received: from pps.filterd (m0044008 [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.14.5/8.14.5) with SMTP id
-	t75IZNEF003142; Wed, 5 Aug 2015 11:36:44 -0700
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=fb.com;
-	h=from : to : subject : date
-	: message-id : in-reply-to : references : mime-version : content-type; 
-	s=facebook; bh=AjPQFSnGsLh3x39AGvHpukXQZz8tRroJ3Od/GSZPay4=;
-	b=EEugFiErHYa7D5L5JIUbNWMvLCwKcUEFOvsM2WWQmGkuvZ925V0FyMUSYU8LvHQKGyAZ
-	vY2pQop3OKEpPcnXkyjiuaXh2BZNy4Jue6tf0zJPxLC/mjW13Lql/pHH10sqm8TpVBxI
-	NlcFe6iWPB6rMqWPlFcEhJJNM63nKh+s6hI= 
-Received: from mail.thefacebook.com ([199.201.64.23])
-	by mx0a-00082601.pphosted.com with ESMTP id 1w3qcgg3xn-1
-	(version=TLSv1/SSLv3 cipher=AES128-SHA bits=128 verify=NOT);
-	Wed, 05 Aug 2015 11:36:44 -0700
-Received: from localhost (192.168.52.123) by mail.thefacebook.com
-	(192.168.16.21) with Microsoft SMTP Server (TLS) id 14.3.195.1;
-	Wed, 5 Aug 2015 11:36:43 -0700
+	(envelope-from <jbacik@devbig041.ash4.facebook.com>)
+	id 1ZN3Ym-0002p8-MZ
+	for grub-devel@gnu.org; Wed, 05 Aug 2015 14:37:07 -0400
+Received: from 66-220-155-178.intmwg.facebook.com ([66.220.155.178]:38845
+	helo=mx-out.facebook.com) by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <jbacik@devbig041.ash4.facebook.com>)
+	id 1ZN3Ym-0002oz-JC
+	for grub-devel@gnu.org; Wed, 05 Aug 2015 14:37:04 -0400
+Received: from facebook.com (2401:db00:2040:5012:face:0:9:0)
+	by mx-out.facebook.com (10.223.101.97) with ESMTP
+	id 7d8f3ede3b9a11e5906124be0595f910-737fd2b0 for <grub-devel@gnu.org>; 
+	Wed, 05 Aug 2015 10:50:42 -0700
+Received: by devbig041.ash4.facebook.com (Postfix, from userid 8730)
+	id 26D81454205C; Wed,  5 Aug 2015 10:50:42 -0700 (PDT)
 From: Josef Bacik <jbacik@fb.com>
-To: <grub-devel@gnu.org>, <mchang@suse.com>, <pjones@redhat.com>
+To: grub-devel@gnu.org, mchang@suse.com, pjones@redhat.com, kernel-team@fb.com
 Subject: [PATCH 2/3] net: add local route when creating link local ipv6
 	interface
-Date: Wed, 5 Aug 2015 14:36:38 -0400
-Message-ID: <1438799799-32097-2-git-send-email-jbacik@fb.com>
-X-Mailer: git-send-email 2.1.0
-In-Reply-To: <1438799799-32097-1-git-send-email-jbacik@fb.com>
-References: <1438799799-32097-1-git-send-email-jbacik@fb.com>
-MIME-Version: 1.0
-Content-Type: text/plain
-X-Originating-IP: [192.168.52.123]
-X-Proofpoint-Spam-Reason: safe
-X-FB-Internal: Safe
-X-Proofpoint-Virus-Version: vendor=fsecure engine=2.50.10432:5.14.151, 1.0.33,
-	0.0.0000
-	definitions=2015-08-05_10:2015-08-05, 2015-08-05,
-	1970-01-01 signatures=0
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x
-X-Received-From: 67.231.145.42
+Date: Wed,  5 Aug 2015 10:50:39 -0700
+Message-Id: <1438797040-1667541-3-git-send-email-jbacik@fb.com>
+X-Mailer: git-send-email 1.8.5.6
+In-Reply-To: <1438797040-1667541-1-git-send-email-jbacik@fb.com>
+References: <1438797040-1667541-1-git-send-email-jbacik@fb.com>
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic] [fuzzy]
+X-Received-From: 66.220.155.178
+Cc: Josef Bacik <jbacik@fb.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -61,7 +45,7 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 05 Aug 2015 18:36:49 -0000
+X-List-Received-Date: Wed, 05 Aug 2015 18:37:09 -0000
 
 In order to talk to link local ipv6 addresses we need to have a route out of the
 link local interface for this to work.  Thanks,
@@ -105,6 +89,6 @@ index 21a4e94..f96297a 100644
  
  /* FIXME: allow to specify mac address.  */
 -- 
-2.1.0
+1.8.5.6
 
 
