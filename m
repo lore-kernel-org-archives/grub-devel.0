@@ -1,52 +1,52 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ZOQVT-00063N-Vt
-	for mharc-grub-devel@gnu.org; Sun, 09 Aug 2015 09:19:19 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:45756)
+	id 1ZOQxZ-0008GA-Tx
+	for mharc-grub-devel@gnu.org; Sun, 09 Aug 2015 09:48:22 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:53587)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1ZOQVR-00060Y-CV
-	for grub-devel@gnu.org; Sun, 09 Aug 2015 09:19:18 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1ZOQxX-0008Fy-HN
+	for grub-devel@gnu.org; Sun, 09 Aug 2015 09:48:21 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1ZOQVQ-0006zR-En
-	for grub-devel@gnu.org; Sun, 09 Aug 2015 09:19:17 -0400
-Received: from mail-lb0-x232.google.com ([2a00:1450:4010:c04::232]:34308)
+	(envelope-from <arvidjaar@gmail.com>) id 1ZOQxQ-00064K-EB
+	for grub-devel@gnu.org; Sun, 09 Aug 2015 09:48:19 -0400
+Received: from mail-lb0-x235.google.com ([2a00:1450:4010:c04::235]:33193)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>)
-	id 1ZOQVL-0006wp-Hh; Sun, 09 Aug 2015 09:19:11 -0400
-Received: by lbbtg9 with SMTP id tg9so44605471lbb.1;
-	Sun, 09 Aug 2015 06:19:10 -0700 (PDT)
+	(envelope-from <arvidjaar@gmail.com>) id 1ZOQxQ-00062Y-5g
+	for grub-devel@gnu.org; Sun, 09 Aug 2015 09:48:12 -0400
+Received: by lbbyj8 with SMTP id yj8so82770911lbb.0
+	for <grub-devel@gnu.org>; Sun, 09 Aug 2015 06:48:11 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=date:from:to:cc:subject:message-id:in-reply-to:references
 	:mime-version:content-type:content-transfer-encoding;
-	bh=Zp+ZqXJYdhh1FrqIssnl23XIIpJ4UA5/FepSMYzE0XM=;
-	b=Bm1fzmdVNwEPhTjUVg/PjYKZlu1eB6RvpzdkZ/3JvbHwMIlgGy307ELWclCrEEMP9+
-	uCaReHpzMqmi7aDA8wgxfW8lbFU0DUH2Wjc9bQ/Y/ZYDEiNTZPPB6yn91El76ZFxs/CR
-	kz2nlYK4ZRANh/Leuejc9AZtzmYcyQpwj9SlTJR068RWV5OODIhtSxOeJKvJKX62i48Y
-	b3S8AIJUY5L2VgAYBIe05vp304PLFGZOiyxDirdIbL3w2zI/rkTBjDMfAa441OjE06Bo
-	otM/Z4pjSb1CtpR7baMHubZRL7Dwiuy6/N4nUTv8qhBtw7uQaQzVVU3ghnh3GeBxkvOE
-	0CRg==
-X-Received: by 10.112.148.130 with SMTP id ts2mr16366535lbb.17.1439126350477; 
-	Sun, 09 Aug 2015 06:19:10 -0700 (PDT)
+	bh=FCsyi+aWE2tvUmJbSwSeFB4AuaX+h6nxsKji4fKFFFw=;
+	b=KcPUBrRQbKnp1GDSOd9xvY7vpFpZYjbLE3yMZl54ch40P0yGOq7SA4Vne3wlou2lx+
+	JaZryNsrS7L7X9OR8Dx0PBJ3w72T29bBigzzQzAFOhPaCg0582DvXcdyX+GAScpjRafx
+	ByCWov2PlZZ7cl/PQ5q76OeiSEVlDyofJewVROKwsyzYEkqf9XUvOGiL1AgcHn0y3wKe
+	apQa4C904K1PwwWXSBDUZjA+hzWvuvKYFQx+TdtmtY1jrmGLkOWXmvMXxk7zS7jVguQK
+	grDmoMLlm+bygcZwxOzoP3TVjP1ona/iXwytxyrTowiWrO3mWAXTmusJ391Fo9po244o
+	73Jw==
+X-Received: by 10.153.8.137 with SMTP id dk9mr16580761lad.57.1439128091174;
+	Sun, 09 Aug 2015 06:48:11 -0700 (PDT)
 Received: from opensuse.site (ppp91-76-6-204.pppoe.mtu-net.ru. [91.76.6.204])
 	by smtp.gmail.com with ESMTPSA id
-	ap2sm3501591lac.13.2015.08.09.06.19.08
+	ok2sm3511511lbb.0.2015.08.09.06.48.09
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Sun, 09 Aug 2015 06:19:09 -0700 (PDT)
-Date: Sun, 9 Aug 2015 16:19:07 +0300
+	Sun, 09 Aug 2015 06:48:10 -0700 (PDT)
+Date: Sun, 9 Aug 2015 16:48:05 +0300
 From: Andrei Borzenkov <arvidjaar@gmail.com>
-To: =?UTF-8?B?SGVydsOp?= Werner <dud225@hotmail.com>
-Subject: Re: Changing default keyboard layout
-Message-ID: <20150809161907.62cbad27@opensuse.site>
-In-Reply-To: <DUB128-W9390937FD593A87315BBB28F720@phx.gbl>
-References: <DUB128-W9390937FD593A87315BBB28F720@phx.gbl>
+To: Josef Bacik <jbacik@fb.com>
+Subject: Re: [PATCH V2] efinet: handle get_status() on buggy firmware properly
+Message-ID: <20150809164805.604ce1fa@opensuse.site>
+In-Reply-To: <1438883386-3043513-1-git-send-email-jbacik@fb.com>
+References: <1438799799-32097-1-git-send-email-jbacik@fb.com>
+	<1438883386-3043513-1-git-send-email-jbacik@fb.com>
 X-Mailer: Claws Mail 3.11.0 (GTK+ 2.24.28; x86_64-suse-linux-gnu)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4010:c04::232
-Cc: "bug-grub@gnu.org" <bug-grub@gnu.org>,
-	Marco Gamberoni <gamberoni@libero.it>, grub-devel@gnu.org
+X-Received-From: 2a00:1450:4010:c04::235
+Cc: grub-devel@gnu.org, phcoder@gmail.com
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -59,55 +59,84 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 09 Aug 2015 13:19:18 -0000
+X-List-Received-Date: Sun, 09 Aug 2015 13:48:21 -0000
 
-Please in future send such mails to grub-devel or open bug on savannah.
+=D0=92 Thu,  6 Aug 2015 10:49:46 -0700
+Josef Bacik <jbacik@fb.com> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
 
-=D0=92 Sat, 8 Aug 2015 19:36:58 +0200
-Herv=C3=A9 Werner <dud225@hotmail.com> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
-
-> Hello
->=20
-> I'm trying to change the default US keyboard layout on=20
-> Grub2 but I don't manage to get it working. Here is basically what I did
->  :
-> $ ckbcomp fr bepo |grub-mklayout -v -o /boot/grub/bepo.gkb
->=20
-> and then I added these lines :
->=20
-> terminal_input at_keyboard
-> insmod keylayouts
-> keymap /boot/grub/bepo.gkb
->=20
-> After running grub-mkconfig, grub.cfg looks fine. Unfortunately at boot t=
-he layout is still qwerty.
+> The EFI spec indicates that get_status() should return the address of the=
+ buffer
+> we passed into transmit to indicate the the buffer was transmitted.  Howe=
+ver we
+> have boxes where the firmware returns some arbitrary address instead, whi=
+ch
+> makes grub think that we've not sent anything.  So since we have the SNP =
+stuff
+> opened in exclusive mode just assume any non-NULL txbuf means that our tr=
+ansmit
+> occurred properly.  This makes grub able to do its networking stuff prope=
+rly on
+> our broken firmware.  Thanks,
 >=20
 
-I can't reproduce it, at least in QEMU (grub build for i386-pc).
-Loading custom keyboard does change keyboard layout.
+Committed. Let's see if someone screams.
 
-> I'm using Grub version 2.02~beta2-22 as shipped by Debian.=20
+> cc: Peter Jones <pjones@redhat.com>
+> Signed-off-by: Josef Bacik <jbacik@fb.com>
+> ---
+> V1->V2:
+> -updated the changelog to be more clear about what we are fixing.
+> -added a comment to the code to indicate why it is safe to only check for
+>  non-NULL txbufs and why we need to do it.
 >=20
-> There is a bug reported on Debian : https://bugs.debian.org/cgi-bin/bugre=
-port.cgi?bug=3D741464 but unfortunately it is still pending.
-
-This bug is not clear, but I notice that at least in QEMU interrupt is
-not disabled after startup and we never explicitly do it either. So
-grub may race with BIOS for input characters. The commands mentioned in
-this bug report (outb 0x64 0x60 ; outb 0x60 0x64) effectively disable
-keyboard interrupt.=20
-
-@Marco: would you be willing to test a patch that does it by default?
-
-> I also stubbled upon similar bugs pertaining to other distros so it looks=
- like a global issue though I did not find anything on Grub BTS.
+>  grub-core/net/drivers/efi/efinet.c | 21 +++++++++++----------
+>  1 file changed, 11 insertions(+), 10 deletions(-)
 >=20
->=20
-> I'm looking for help pertaining this issue.
->=20
+> diff --git a/grub-core/net/drivers/efi/efinet.c b/grub-core/net/drivers/e=
+fi/efinet.c
+> index f27a117..692d5ad 100644
+> --- a/grub-core/net/drivers/efi/efinet.c
+> +++ b/grub-core/net/drivers/efi/efinet.c
+> @@ -47,19 +47,19 @@ send_card_buffer (struct grub_net_card *dev,
+>  	if (st !=3D GRUB_EFI_SUCCESS)
+>  	  return grub_error (GRUB_ERR_IO,
+>  			     N_("couldn't send network packet"));
+> -	if (txbuf =3D=3D dev->txbuf)
+> +	/*
+> +	   Some buggy firmware could return an arbitrary address instead of the
+> +	   txbuf address we trasmitted, so just check that txbuf is non NULL
+> +	   for success.  This is ok because we open the SNP protocol in
+> +	   exclusive mode so we know we're the only ones transmitting on this
+> +	   box and since we only transmit one packet at a time we know our
+> +	   transmit was successfull.
+> +	 */
+> +	if (txbuf)
+>  	  {
+>  	    dev->txbusy =3D 0;
+>  	    break;
+>  	  }
+> -	if (txbuf)
+> -	  {
+> -	    st =3D efi_call_7 (net->transmit, net, 0, dev->last_pkt_size,
+> -			     dev->txbuf, NULL, NULL, NULL);
+> -	    if (st !=3D GRUB_EFI_SUCCESS)
+> -	      return grub_error (GRUB_ERR_IO,
+> -				 N_("couldn't send network packet"));
+> -	  }
+>  	if (limit_time < grub_get_time_ms ())
+>  	  return grub_error (GRUB_ERR_TIMEOUT,
+>  			     N_("couldn't send network packet"));
+> @@ -84,8 +84,9 @@ send_card_buffer (struct grub_net_card *dev,
+>       we run in the GRUB_ERR_TIMEOUT case above.
+>       Perhaps a timeout in the FW has discarded the recycle buffer.
+>     */
+> +  txbuf =3D NULL;
+>    st =3D efi_call_3 (net->get_status, net, 0, &txbuf);
+> -  dev->txbusy =3D !(st =3D=3D GRUB_EFI_SUCCESS && txbuf =3D=3D dev->txbu=
+f);
+> +  dev->txbusy =3D !(st =3D=3D GRUB_EFI_SUCCESS && txbuf);
+> =20
+>    return GRUB_ERR_NONE;
+>  }
 
-Well, you will need to debug this, as I said, I cannot reproduce it and
-bug report you mentioned does not show any debug information either. If
-you are willing to compile your grub, we could add debug output to
-verify what you actually get from controller.
 
