@@ -1,36 +1,30 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ZPXlX-0008Kd-96
-	for mharc-grub-devel@gnu.org; Wed, 12 Aug 2015 11:16:31 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:54124)
+	id 1ZPYLg-0004Zd-Rk
+	for mharc-grub-devel@gnu.org; Wed, 12 Aug 2015 11:53:52 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:38397)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jbacik@devbig041.ash4.facebook.com>)
-	id 1ZPXlU-0008K8-Mq
-	for grub-devel@gnu.org; Wed, 12 Aug 2015 11:16:29 -0400
+	(envelope-from <dannf@dannf.org>) id 1ZPYLe-0004XR-L0
+	for grub-devel@gnu.org; Wed, 12 Aug 2015 11:53:51 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jbacik@devbig041.ash4.facebook.com>)
-	id 1ZPXlR-00058V-GR
-	for grub-devel@gnu.org; Wed, 12 Aug 2015 11:16:28 -0400
-Received: from 66-220-155-178.intmwg.facebook.com ([66.220.155.178]:56353
-	helo=mx-out.facebook.com) by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jbacik@devbig041.ash4.facebook.com>)
-	id 1ZPXlR-00058D-C8
-	for grub-devel@gnu.org; Wed, 12 Aug 2015 11:16:25 -0400
-Received: from facebook.com (2401:db00:2040:5012:face:0:9:0)
-	by mx-out.facebook.com (10.212.232.59) with ESMTP
-	id 189e2a88410511e593e90002c991e86a-f5bfb2b0 for <grub-devel@gnu.org>; 
-	Wed, 12 Aug 2015 08:16:24 -0700
-Received: by devbig041.ash4.facebook.com (Postfix, from userid 8730)
-	id A68864542075; Wed, 12 Aug 2015 08:16:24 -0700 (PDT)
-From: Josef Bacik <jbacik@fb.com>
-To: kernel-team@fb.com,
-	grub-devel@gnu.org
-Subject: [PATCH] tcp: ack when we get an OOO/lost packet
-Date: Wed, 12 Aug 2015 08:16:22 -0700
-Message-Id: <1439392582-3172342-1-git-send-email-jbacik@fb.com>
-X-Mailer: git-send-email 1.8.1
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic] [fuzzy]
-X-Received-From: 66.220.155.178
-Cc: Josef Bacik <jbacik@fb.com>
+	(envelope-from <dannf@dannf.org>) id 1ZPYLZ-0007TV-D9
+	for grub-devel@gnu.org; Wed, 12 Aug 2015 11:53:50 -0400
+Received: from complete.lackof.org ([198.49.126.79]:46821)
+	by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <dannf@dannf.org>) id 1ZPYLZ-0007SP-7w
+	for grub-devel@gnu.org; Wed, 12 Aug 2015 11:53:45 -0400
+Received: from localhost (c-107-2-141-92.hsd1.co.comcast.net [107.2.141.92])
+	(using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128 bits))
+	(Client did not present a certificate)
+	by complete.lackof.org (Postfix) with ESMTPSA id 60AE533E002A
+	for <grub-devel@gnu.org>; Wed, 12 Aug 2015 09:53:42 -0600 (MDT)
+From: dann frazier <dann.frazier@canonical.com>
+To: grub-devel@gnu.org
+Subject: [PATCH] progress: Check for NULL filename
+Date: Wed, 12 Aug 2015 09:53:25 -0600
+Message-Id: <1439394805-8573-1-git-send-email-dann.frazier@canonical.com>
+X-Mailer: git-send-email 2.5.0
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
+X-Received-From: 198.49.126.79
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -43,38 +37,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 12 Aug 2015 15:16:29 -0000
+X-List-Received-Date: Wed, 12 Aug 2015 15:53:51 -0000
 
-While adding tcp window scaling support I was finding that I'd get some packet
-loss or reordering when transferring from large distances and grub would just
-timeout.  This is because we weren't ack'ing when we got our OOO packet, so the
-sender didn't know it needed to retransmit anything, so eventually it would fill
-the window and stop transmitting, and we'd time out.  Fix this by ACK'ing when
-we don't find our next sequence numbered packet.  With this fix I no longer time
-out.  Thanks,
+Avoid a NULL pointer dereference if the upper fs layer hasn't set the
+file->name field. Files opened through the grub_net_fs interface currently do
+not have this field set (though perhaps they should?).
 
-Signed-off-by: Josef Bacik <jbacik@fb.com>
+Signed-off-by: dann frazier <dann.frazier@canonical.com>
 ---
- grub-core/net/tcp.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ grub-core/lib/progress.c | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/grub-core/net/tcp.c b/grub-core/net/tcp.c
-index 25720b1..6b411dd 100644
---- a/grub-core/net/tcp.c
-+++ b/grub-core/net/tcp.c
-@@ -902,7 +902,10 @@ grub_net_recv_tcp_packet (struct grub_net_buff *nb,
- 	  grub_priority_queue_pop (sock->pq);
- 	}
-       if (grub_be_to_cpu32 (tcph->seqnr) != sock->their_cur_seq)
--	return GRUB_ERR_NONE;
-+	{
-+	  ack (sock);
-+	  return GRUB_ERR_NONE;
-+	}
-       while (1)
- 	{
- 	  nb_top_p = grub_priority_queue_top (sock->pq);
+diff --git a/grub-core/lib/progress.c b/grub-core/lib/progress.c
+index 63a0767..2775554 100644
+--- a/grub-core/lib/progress.c
++++ b/grub-core/lib/progress.c
+@@ -70,8 +70,7 @@ grub_file_progress_hook_real (grub_disk_addr_t sector __attribute__ ((unused)),
+ 	percent = grub_divmod64 (100 * file->progress_offset,
+ 				 file->size, 0);
+ 
+-      partial_file_name = grub_strrchr (file->name, '/');
+-      if (partial_file_name)
++      if (file->name && (partial_file_name = grub_strrchr (file->name, '/')))
+ 	partial_file_name++;
+       else
+ 	partial_file_name = "";
 -- 
-1.8.1
+2.5.0
 
 
