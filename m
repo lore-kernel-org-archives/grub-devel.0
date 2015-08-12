@@ -1,43 +1,36 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ZPRy6-0005cu-Td
-	for mharc-grub-devel@gnu.org; Wed, 12 Aug 2015 05:05:06 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:33670)
+	id 1ZPXlX-0008Kd-96
+	for mharc-grub-devel@gnu.org; Wed, 12 Aug 2015 11:16:31 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:54124)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <prvs=65993c9f7=Ian.Campbell@citrix.com>)
-	id 1ZPRy3-0005aP-Jn
-	for grub-devel@gnu.org; Wed, 12 Aug 2015 05:05:04 -0400
+	(envelope-from <jbacik@devbig041.ash4.facebook.com>)
+	id 1ZPXlU-0008K8-Mq
+	for grub-devel@gnu.org; Wed, 12 Aug 2015 11:16:29 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <prvs=65993c9f7=Ian.Campbell@citrix.com>)
-	id 1ZPRxz-0007R6-KB
-	for grub-devel@gnu.org; Wed, 12 Aug 2015 05:05:03 -0400
-Received: from smtp02.citrix.com ([66.165.176.63]:25208)
-	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <prvs=65993c9f7=Ian.Campbell@citrix.com>)
-	id 1ZPRxz-0007PM-GV
-	for grub-devel@gnu.org; Wed, 12 Aug 2015 05:04:59 -0400
-X-IronPort-AV: E=Sophos;i="5.15,660,1432598400"; d="scan'208";a="293671171"
-Message-ID: <1439370297.9747.318.camel@citrix.com>
-Subject: Re: [PATCH v2 1/6] gitignore: Ignore *.orig, *.rej and *.swp files
-From: Ian Campbell <ian.campbell@citrix.com>
-To: Daniel Kiper <daniel.kiper@oracle.com>, <xen-devel@lists.xenproject.org>, 
-	<grub-devel@gnu.org>
-Date: Wed, 12 Aug 2015 10:04:57 +0100
-In-Reply-To: <1437402954-7375-2-git-send-email-daniel.kiper@oracle.com>
-References: <1437402954-7375-1-git-send-email-daniel.kiper@oracle.com>
-	<1437402954-7375-2-git-send-email-daniel.kiper@oracle.com>
-Content-Type: text/plain; charset="UTF-8"
-X-Mailer: Evolution 3.16.3-1 
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-X-DLP: MIA1
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 66.165.176.63
-Cc: jgross@suse.com, keir@xen.org, andrew.cooper3@citrix.com,
-	stefano.stabellini@eu.citrix.com, roy.franz@linaro.org,
-	ning.sun@intel.com, david.vrabel@citrix.com, jbeulich@suse.com,
-	phcoder@gmail.com, wei.liu2@citrix.com, qiaowei.ren@intel.com,
-	richard.l.maliszewski@intel.com, gang.wei@intel.com, fu.wei@linaro.org
+	(envelope-from <jbacik@devbig041.ash4.facebook.com>)
+	id 1ZPXlR-00058V-GR
+	for grub-devel@gnu.org; Wed, 12 Aug 2015 11:16:28 -0400
+Received: from 66-220-155-178.intmwg.facebook.com ([66.220.155.178]:56353
+	helo=mx-out.facebook.com) by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <jbacik@devbig041.ash4.facebook.com>)
+	id 1ZPXlR-00058D-C8
+	for grub-devel@gnu.org; Wed, 12 Aug 2015 11:16:25 -0400
+Received: from facebook.com (2401:db00:2040:5012:face:0:9:0)
+	by mx-out.facebook.com (10.212.232.59) with ESMTP
+	id 189e2a88410511e593e90002c991e86a-f5bfb2b0 for <grub-devel@gnu.org>; 
+	Wed, 12 Aug 2015 08:16:24 -0700
+Received: by devbig041.ash4.facebook.com (Postfix, from userid 8730)
+	id A68864542075; Wed, 12 Aug 2015 08:16:24 -0700 (PDT)
+From: Josef Bacik <jbacik@fb.com>
+To: kernel-team@fb.com,
+	grub-devel@gnu.org
+Subject: [PATCH] tcp: ack when we get an OOO/lost packet
+Date: Wed, 12 Aug 2015 08:16:22 -0700
+Message-Id: <1439392582-3172342-1-git-send-email-jbacik@fb.com>
+X-Mailer: git-send-email 1.8.1
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic] [fuzzy]
+X-Received-From: 66.220.155.178
+Cc: Josef Bacik <jbacik@fb.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -50,53 +43,38 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 12 Aug 2015 09:05:04 -0000
+X-List-Received-Date: Wed, 12 Aug 2015 15:16:29 -0000
 
+While adding tcp window scaling support I was finding that I'd get some packet
+loss or reordering when transferring from large distances and grub would just
+timeout.  This is because we weren't ack'ing when we got our OOO packet, so the
+sender didn't know it needed to retransmit anything, so eventually it would fill
+the window and stop transmitting, and we'd time out.  Fix this by ACK'ing when
+we don't find our next sequence numbered packet.  With this fix I no longer time
+out.  Thanks,
 
-(Having written the below I see too late that this is a grub patch not a
-Xen one, a tag in the subject for such cross posted patches would be useful
-please. Anyway, my opinion counts for very little in this context but I
-leave it below since already I wrote it. I notice that xen.git#.gitignore
-_does_ list *.rej, which I think is wrong...)
+Signed-off-by: Josef Bacik <jbacik@fb.com>
+---
+ grub-core/net/tcp.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-On Mon, 2015-07-20 at 16:35 +0200, Daniel Kiper wrote:
-> Signed-off-by: Daniel Kiper <daniel.kiper@oracle.com>
+diff --git a/grub-core/net/tcp.c b/grub-core/net/tcp.c
+index 25720b1..6b411dd 100644
+--- a/grub-core/net/tcp.c
++++ b/grub-core/net/tcp.c
+@@ -902,7 +902,10 @@ grub_net_recv_tcp_packet (struct grub_net_buff *nb,
+ 	  grub_priority_queue_pop (sock->pq);
+ 	}
+       if (grub_be_to_cpu32 (tcph->seqnr) != sock->their_cur_seq)
+-	return GRUB_ERR_NONE;
++	{
++	  ack (sock);
++	  return GRUB_ERR_NONE;
++	}
+       while (1)
+ 	{
+ 	  nb_top_p = grub_priority_queue_top (sock->pq);
+-- 
+1.8.1
 
-At least *.rej and perhaps *.orig are indicative of a failed patch
-application, I think I want them to appear in "git status".
-
-By way of comparison Linux's .gitignore includes *.orig but not *.rej and
-Qemu's includes neither.
-
-So nack to the addition of *.rej from me. I'm more or less ambivalent about
-*.orig.
-
-> ---
->  .gitignore |    3 +++
->  1 file changed, 3 insertions(+)
-> 
-> diff --git a/.gitignore b/.gitignore
-> index 18ab8e8..6d25d39 100644
-> --- a/.gitignore
-> +++ b/.gitignore
-> @@ -147,6 +147,7 @@ mod-*.c
->  missing
->  netboot_test
->  *.o
-> +*.orig
->  *.a
->  ohci_test
->  partmap_test
-> @@ -160,9 +161,11 @@ po/stamp-po
->  printf_test
->  priority_queue_unit_test
->  pseries_test
-> +*.rej
->  stamp-h
->  stamp-h1
->  stamp-h.in
-> +*.swp
->  symlist.c
->  symlist.h
->  trigtables.c
 
