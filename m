@@ -1,54 +1,44 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ZPy5G-0007ix-8d
-	for mharc-grub-devel@gnu.org; Thu, 13 Aug 2015 15:22:38 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:41285)
+	id 1ZPyS8-0000G1-U0
+	for mharc-grub-devel@gnu.org; Thu, 13 Aug 2015 15:46:16 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:35749)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1ZPy5C-0007hd-Tl
-	for grub-devel@gnu.org; Thu, 13 Aug 2015 15:22:36 -0400
+	(envelope-from <dud225@hotmail.com>) id 1ZPxp7-0002Sx-7P
+	for grub-devel@gnu.org; Thu, 13 Aug 2015 15:05:57 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1ZPy59-0004o6-KC
-	for grub-devel@gnu.org; Thu, 13 Aug 2015 15:22:34 -0400
-Received: from aserp1040.oracle.com ([141.146.126.69]:37889)
+	(envelope-from <dud225@hotmail.com>) id 1ZPxp6-0004F1-9g
+	for grub-devel@gnu.org; Thu, 13 Aug 2015 15:05:57 -0400
+Received: from dub004-omc1s15.hotmail.com ([157.55.0.214]:56818)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1ZPy59-0004nq-Ec
-	for grub-devel@gnu.org; Thu, 13 Aug 2015 15:22:31 -0400
-Received: from aserv0021.oracle.com (aserv0021.oracle.com [141.146.126.233])
-	by aserp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
-	ESMTP id t7DJMN9i031354
-	(version=TLSv1 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK);
-	Thu, 13 Aug 2015 19:22:24 GMT
-Received: from userv0121.oracle.com (userv0121.oracle.com [156.151.31.72])
-	by aserv0021.oracle.com (8.13.8/8.13.8) with ESMTP id t7DJMNXZ007787
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=FAIL);
-	Thu, 13 Aug 2015 19:22:23 GMT
-Received: from abhmp0020.oracle.com (abhmp0020.oracle.com [141.146.116.26])
-	by userv0121.oracle.com (8.13.8/8.13.8) with ESMTP id t7DJMJIu002231;
-	Thu, 13 Aug 2015 19:22:21 GMT
-Received: from olila.local.net-space.pl (/10.175.190.110)
-	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Thu, 13 Aug 2015 12:22:18 -0700
-Date: Thu, 13 Aug 2015 21:22:12 +0200
-From: Daniel Kiper <daniel.kiper@oracle.com>
-To: Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>
-Subject: Re: [Xen-devel] [PATCH v2 08/23] x86: add multiboot2 protocol support
-Message-ID: <20150813192212.GI3503@olila.local.net-space.pl>
-References: <1437402558-7313-1-git-send-email-daniel.kiper@oracle.com>
-	<1437402558-7313-9-git-send-email-daniel.kiper@oracle.com>
-	<20150810191747.GE13576@l.oracle.com>
+	(envelope-from <dud225@hotmail.com>)
+	id 1ZPxoy-0004Dm-Pi; Thu, 13 Aug 2015 15:05:48 -0400
+Received: from DUB128-W76 ([157.55.0.237]) by DUB004-OMC1S15.hotmail.com over
+	TLS secured channel with Microsoft SMTPSVC(7.5.7601.23008); 
+	Thu, 13 Aug 2015 12:05:48 -0700
+X-TMN: [yFyZJimxo/eBYfkVFbCaiqVOF1xS5XSj]
+X-Originating-Email: [dud225@hotmail.com]
+Message-ID: <DUB128-W76281B16F97C7016184AD58F7D0@phx.gbl>
+Content-Type: multipart/mixed;
+	boundary="_1696b87d-83a8-469f-88b8-596cbe0a14c9_"
+From: =?iso-8859-1?B?SGVydukgV2VybmVy?= <dud225@hotmail.com>
+To: Andrei Borzenkov <arvidjaar@gmail.com>
+Subject: RE: Changing default keyboard layout
+Date: Thu, 13 Aug 2015 21:05:48 +0200
+Importance: Normal
+In-Reply-To: <55CCD4CE.4030708@gmail.com>
+References: <DUB128-W9390937FD593A87315BBB28F720@phx.gbl>,
+	<20150809161907.62cbad27@opensuse.site>
+	<DUB128-W71F6855D659F76AA094F7E8F7E0@phx.gbl>,
+	<55CCD4CE.4030708@gmail.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20150810191747.GE13576@l.oracle.com>
-User-Agent: Mutt/1.5.21 (2010-09-15)
-X-Source-IP: aserv0021.oracle.com [141.146.126.233]
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
-X-Received-From: 141.146.126.69
-Cc: jgross@suse.com, grub-devel@gnu.org, keir@xen.org, ian.campbell@citrix.com,
-	stefano.stabellini@eu.citrix.com, andrew.cooper3@citrix.com,
-	gang.wei@intel.com, roy.franz@linaro.org, ning.sun@intel.com,
-	david.vrabel@citrix.com, jbeulich@suse.com, phcoder@gmail.com,
-	xen-devel@lists.xenproject.org, wei.liu2@citrix.com,
-	richard.l.maliszewski@intel.com, qiaowei.ren@intel.com, fu.wei@linaro.org
+X-OriginalArrivalTime: 13 Aug 2015 19:05:48.0023 (UTC)
+	FILETIME=[10455070:01D0D5FB]
+X-detected-operating-system: by eggs.gnu.org: Windows 7 or 8 [fuzzy]
+X-Received-From: 157.55.0.214
+X-Mailman-Approved-At: Thu, 13 Aug 2015 15:46:15 -0400
+Cc: "bug-grub@gnu.org" <bug-grub@gnu.org>,
+	Marco Gamberoni <gamberoni@libero.it>,
+	"grub-devel@gnu.org" <grub-devel@gnu.org>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -61,199 +51,100 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 13 Aug 2015 19:22:36 -0000
+X-List-Received-Date: Thu, 13 Aug 2015 19:05:58 -0000
 
-On Mon, Aug 10, 2015 at 03:17:48PM -0400, Konrad Rzeszutek Wilk wrote:
-> On Mon, Jul 20, 2015 at 04:29:03PM +0200, Daniel Kiper wrote:
-> > Add multiboot2 protocol support. Alter min memory limit handling as we
-> > now may not find it from either multiboot (v1) or multiboot2.
-> >
-> > This way we are laying the foundation for EFI + GRUB2 + Xen development.
-> >
-> > Signed-off-by: Daniel Kiper <daniel.kiper@oracle.com>
-> > Reviewed-by: Andrew Cooper <andrew.cooper3@citrix.com>
-> > ---
-> > v2 - suggestions/fixes:
-> >    - generate multiboot2 header using macros
-> >      (suggested by Jan Beulich),
-> >    - improve comments
-> >      (suggested by Jan Beulich),
-> >    - simplify assembly in xen/arch/x86/boot/head.S
-> >      (suggested by Jan Beulich),
-> >    - do not include include/xen/compiler.h
-> >      in xen/arch/x86/boot/reloc.c
-> >      (suggested by Jan Beulich),
-> >    - do not read data beyond the end of Multiboot2 information
-> >      (suggested by Jan Beulich).
-> >
-> > v2 - not fixed yet:
->
-> You have two 'v2'
+--_1696b87d-83a8-469f-88b8-596cbe0a14c9_
+Content-Type: multipart/alternative;
+	boundary="_03b82bfb-bda3-4647-a064-d014e153f86f_"
 
-Yep, but it says "not fixed in v2".
+--_03b82bfb-bda3-4647-a064-d014e153f86f_
+Content-Type: text/plain; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
 
-> >    - dynamic dependency generation for xen/arch/x86/boot/reloc.S;
-> >      this requires more work; I am not sure that it pays because
-> >      potential patch requires more changes than addition of just
-> >      multiboot2.h to Makefile
-> >      (suggested by Jan Beulich),
-> >    - isolated/stray __packed attribute usage for multiboot2_memory_map_t
-> >      (suggested by Jan Beulich).
-> > ---
-> >  xen/arch/x86/boot/Makefile        |    3 +-
-> >  xen/arch/x86/boot/head.S          |  105 +++++++++++++++++++++--
-> >  xen/arch/x86/boot/reloc.c         |  146 +++++++++++++++++++++++++++++++-
-> >  xen/arch/x86/x86_64/asm-offsets.c |    7 ++
-> >  xen/include/xen/multiboot2.h      |  169 +++++++++++++++++++++++++++++++++++++
-> >  5 files changed, 420 insertions(+), 10 deletions(-)
-> >  create mode 100644 xen/include/xen/multiboot2.h
-> >
-> > diff --git a/xen/arch/x86/boot/Makefile b/xen/arch/x86/boot/Makefile
-> > index 5fdb5ae..06893d8 100644
-> > --- a/xen/arch/x86/boot/Makefile
-> > +++ b/xen/arch/x86/boot/Makefile
-> > @@ -1,6 +1,7 @@
-> >  obj-bin-y += head.o
-> >
-> > -RELOC_DEPS = $(BASEDIR)/include/asm-x86/config.h $(BASEDIR)/include/xen/multiboot.h
-> > +RELOC_DEPS = $(BASEDIR)/include/asm-x86/config.h $(BASEDIR)/include/xen/multiboot.h \
-> > +	     $(BASEDIR)/include/xen/multiboot2.h
-> >
-> >  head.o: reloc.S
-> >
-> > diff --git a/xen/arch/x86/boot/head.S b/xen/arch/x86/boot/head.S
-> > index 77e7da9..57197db 100644
-> > --- a/xen/arch/x86/boot/head.S
-> > +++ b/xen/arch/x86/boot/head.S
-> > @@ -1,5 +1,6 @@
-> >  #include <xen/config.h>
-> >  #include <xen/multiboot.h>
-> > +#include <xen/multiboot2.h>
-> >  #include <public/xen.h>
-> >  #include <asm/asm_defns.h>
-> >  #include <asm/desc.h>
-> > @@ -19,6 +20,28 @@
-> >  #define BOOT_PSEUDORM_CS 0x0020
-> >  #define BOOT_PSEUDORM_DS 0x0028
-> >
-> > +#define MB2_HT(name)      (MULTIBOOT2_HEADER_TAG_##name)
-> > +#define MB2_TT(name)      (MULTIBOOT2_TAG_TYPE_##name)
-> > +
-> > +        .macro mb2ht_args arg, args:vararg
-> > +        .long \arg
-> > +        .ifnb \args
-> > +        mb2ht_args \args
-> > +        .endif
-> > +        .endm
-> > +
-> > +        .macro mb2ht_init type, req, args:vararg
-> > +        .align MULTIBOOT2_TAG_ALIGN
-> > +        0:
-> > +        .short \type
-> > +        .short \req
-> > +        .long 1f - 0b
-> > +        .ifnb \args
-> > +        mb2ht_args \args
-> > +        .endif
-> > +        1:
-> > +        .endm
-> > +
-> >  ENTRY(start)
-> >          jmp     __start
-> >
-> > @@ -34,6 +57,42 @@ multiboot1_header_start:       /*** MULTIBOOT1 HEADER ****/
-> >          .long   -(MULTIBOOT_HEADER_MAGIC + MULTIBOOT_HEADER_FLAGS)
-> >  multiboot1_header_end:
-> >
-> > +/*** MULTIBOOT2 HEADER ****/
-> > +/* Some ideas are taken from grub-2.00/grub-core/tests/boot/kernel-i386.S file. */
-> > +        .align  MULTIBOOT2_HEADER_ALIGN
-> > +
-> > +.Lmultiboot2_header:
->
-> How come you use .L? It makes this hidden while the multiboot1 headers
-> are visible? Makes it a bit harder to see the contents of this under
-> an debugger.
 
-Good point. IIRC, Jan asked about that. I will remove .L if he does not object.
+> To be sure - does it hang without at_keyboard as well?=20
 
-> > +        /* Magic number indicating a Multiboot2 header. */
-> > +        .long   MULTIBOOT2_HEADER_MAGIC
-> > +        /* Architecture: i386. */
-> > +        .long   MULTIBOOT2_ARCHITECTURE_I386
-> > +        /* Multiboot2 header length. */
-> > +        .long   .Lmultiboot2_header_end - .Lmultiboot2_header
-> > +        /* Multiboot2 header checksum. */
-> > +        .long   -(MULTIBOOT2_HEADER_MAGIC + MULTIBOOT2_ARCHITECTURE_I386 + \
-> > +                        (.Lmultiboot2_header_end - .Lmultiboot2_header))
-> > +
-> > +        /* Multiboot2 information request tag. */
-> > +        mb2ht_init MB2_HT(INFORMATION_REQUEST), MB2_HT(REQUIRED), \
-> > +                   MB2_TT(BASIC_MEMINFO), MB2_TT(MMAP)
-> > +
-> > +        /* Align modules at page boundry. */
-> > +        mb2ht_init MB2_HT(MODULE_ALIGN), MB2_HT(REQUIRED)
-> > +
-> > +        /* Console flags tag. */
-> > +        mb2ht_init MB2_HT(CONSOLE_FLAGS), MB2_HT(OPTIONAL), \
-> > +                   MULTIBOOT2_CONSOLE_FLAGS_EGA_TEXT_SUPPORTED
-> > +
-> > +        /* Framebuffer tag. */
-> > +        mb2ht_init MB2_HT(FRAMEBUFFER), MB2_HT(OPTIONAL), \
-> > +                   0, /* Number of the columns - no preference. */ \
-> > +                   0, /* Number of the lines - no preference. */ \
-> > +                   0  /* Number of bits per pixel - no preference. */
-> > +
-> > +        /* Multiboot2 header end tag. */
-> > +        mb2ht_init MB2_HT(END), MB2_HT(REQUIRED)
-> > +.Lmultiboot2_header_end:
-> > +
-> >          .section .init.rodata, "a", @progbits
-> >          .align 4
-> >
-> > @@ -82,10 +141,48 @@ __start:
-> >          mov     %ecx,%es
-> >          mov     %ecx,%ss
-> >
-> > -        /* Check for Multiboot bootloader */
-> > +        /* Bootloaders may set multiboot{1,2}.mem_lower to a nonzero value. */
-> > +        xor     %edx,%edx
-> > +
-> > +        /* Check for Multiboot2 bootloader. */
-> > +        cmp     $MULTIBOOT2_BOOTLOADER_MAGIC,%eax
-> > +        je      multiboot2_proto
-> > +
-> > +        /* Check for Multiboot bootloader. */
-> >          cmp     $MULTIBOOT_BOOTLOADER_MAGIC,%eax
-> >          jne     not_multiboot
-> >
-> > +        /* Get mem_lower from Multiboot information. */
-> > +        testb   $MBI_MEMLIMITS,MB_flags(%ebx)
-> > +
-> > +        /* Not available? BDA value will be fine. */
-> > +        cmovnz  MB_mem_lower(%ebx),%edx
-> > +        jmp     trampoline_setup
-> > +
-> > +multiboot2_proto:
-> > +        /* Skip Multiboot2 information fixed part. */
-> > +        lea     MB2_fixed_sizeof(%ebx),%ecx
->
-> Is there any point of double checking the aligment? That is
->         and     $~(MULTIBOOT2_TAG_ALIGN-1),%ecx
->
-> ?
->
-> Looking at the grub code it requests the memory to be aligned properly
-> so in practice this will never fail. But since somebody might for fun
-> allocate the structure to not be aligned and the fixed part could finish
-> on non-aligned space..
+No it doesn't with only the keymap line (but the layout is still us).
 
-You are right, we should check it. multiboot2 spec states:
 
-3.4.2 Basic tags structure
+> First try to reproduce it without GUI  - it is rather hard to see=20
+> anything in this case. Just boot grub without any grub.cfg - you will be=
+=20
+> left in plain CLI. Now try
+>=20
+> insmod at_keyboard
+> terminal_input at_keyboard
 
-Boot information consists of fixed part and a series of tags. Its start
-is 8-bytes aligned.
+Hangs right after this last command.
 
-Daniel
+>=20
+> does it still work? If yes=2C try keymap /grub/layout.gkb=3B does it stil=
+l work?
+>=20
+> and to be sure - could you send me your gkb file for test?
+
+Sure you'll find it enclosed. Please also note that grub-kbdcomp is display=
+ing the following warnings when creating the file :
+Unknown keyboard scan code 0x54
+Unknown keyboard scan code 0x65
+Unknown keyboard scan code 0x7f
+
+
+Thanks for your help.
+
+dud
+ 		 	   		  =
+
+--_03b82bfb-bda3-4647-a064-d014e153f86f_
+Content-Type: text/html; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
+
+<html>
+<head>
+<style><!--
+.hmmessage P
+{
+margin:0px=3B
+padding:0px
+}
+body.hmmessage
+{
+font-size: 12pt=3B
+font-family:Calibri
+}
+--></style></head>
+<body class=3D'hmmessage'><div dir=3D'ltr'><br><div>&gt=3B To be sure - doe=
+s it hang without at_keyboard as well? <br><br>No it doesn't with only the =
+keymap line (but the layout is still us).<br><br><br>&gt=3B First try to re=
+produce it without GUI  - it is rather hard to see <br>&gt=3B anything in t=
+his case. Just boot grub without any grub.cfg - you will be <br>&gt=3B left=
+ in plain CLI. Now try<br>&gt=3B <br>&gt=3B insmod at_keyboard<br>&gt=3B te=
+rminal_input at_keyboard<br><br>Hangs right after this last command.<br><br=
+>&gt=3B <br>&gt=3B does it still work? If yes=2C try keymap /grub/layout.gk=
+b=3B does it still work?<br>&gt=3B <br>&gt=3B and to be sure - could you se=
+nd me your gkb file for test?<br><br>Sure you'll find it enclosed. Please a=
+lso note that grub-kbdcomp is displaying the following warnings when creati=
+ng the file :<br><blockquote>Unknown keyboard scan code 0x54<br>Unknown key=
+board scan code 0x65<br>Unknown keyboard scan code 0x7f<br></blockquote><br=
+><br>Thanks for your help.<br><br>dud<br></div> 		 	   		  </div></body>
+</html>=
+
+--_03b82bfb-bda3-4647-a064-d014e153f86f_--
+
+--_1696b87d-83a8-469f-88b8-596cbe0a14c9_
+Content-Type: application/octet-stream
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="layout.gkb.xz"
+
+/Td6WFoAAATm1rRGAgAhARYAAAB0L+Wj4AoLAa5dACOUhuC/Gu/BMI0cHULGBL+YXW1mSqGjapmc
+BTKwxG/c+NdQU1H4RlM8AKzWA3aDos8xzrl5VQiYJOoWfzE41dXYFsmCn/RXQ8lSMizdMPHfsREy
+7aU8TNPrJ0/tg4xzgAI4X5CrHhXerUQ0uK4D2ltyTKPASoaWxAjUp4IUNEVOon9l7KcWqTc+tL8x
+3UHVUgszQ3YaYigfAouFRnVTq8MbLdmX1tJTIgOp/+73GRX9jBpexz8EEvZcwu0Ht9UDR0EF0R0v
+9nlLtI6hJxDnp0XLkFXpCE3naW5ZJFG+n1E5UKdhR0La/gqbbEHhYde7qoBMMoOvHPKNMrZ89J8a
+fo+zPv7nTl90M6scJQODYWNkZ9uBM7hxoa32k5BG8UgshxchMzEiV9CaT8RM3ZBvlkm4OIKxM/rl
+dPg52h+xx8b5Qhy4xuBo9Ppahh9tpi+Q8Mhva8DH+GNOzHc3ivePiLbbk+FhsEWvLGiCQc5m6XVW
+V5sQqetuLm2+j8O9WosYF8V6O8wYWTbUsc9Prs5sJgWIcwNm8fBhgKnlgoBfssHnS6IgBGC21o2/
+EtnNggAAAACYG/JOFKF8nwABygOMFAAA8JEmiLHEZ/sCAAAAAARZWg==
+
+--_1696b87d-83a8-469f-88b8-596cbe0a14c9_--
 
