@@ -1,44 +1,37 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ZPyS8-0000G1-U0
-	for mharc-grub-devel@gnu.org; Thu, 13 Aug 2015 15:46:16 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:35749)
+	id 1ZPzfh-0004em-6s
+	for mharc-grub-devel@gnu.org; Thu, 13 Aug 2015 17:04:21 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:41248)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <dud225@hotmail.com>) id 1ZPxp7-0002Sx-7P
-	for grub-devel@gnu.org; Thu, 13 Aug 2015 15:05:57 -0400
+	(envelope-from <dannf@dannf.org>) id 1ZPzfd-0004dW-MA
+	for grub-devel@gnu.org; Thu, 13 Aug 2015 17:04:18 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <dud225@hotmail.com>) id 1ZPxp6-0004F1-9g
-	for grub-devel@gnu.org; Thu, 13 Aug 2015 15:05:57 -0400
-Received: from dub004-omc1s15.hotmail.com ([157.55.0.214]:56818)
+	(envelope-from <dannf@dannf.org>) id 1ZPzfY-0004yp-Ts
+	for grub-devel@gnu.org; Thu, 13 Aug 2015 17:04:17 -0400
+Received: from complete.lackof.org ([198.49.126.79]:36899)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <dud225@hotmail.com>)
-	id 1ZPxoy-0004Dm-Pi; Thu, 13 Aug 2015 15:05:48 -0400
-Received: from DUB128-W76 ([157.55.0.237]) by DUB004-OMC1S15.hotmail.com over
-	TLS secured channel with Microsoft SMTPSVC(7.5.7601.23008); 
-	Thu, 13 Aug 2015 12:05:48 -0700
-X-TMN: [yFyZJimxo/eBYfkVFbCaiqVOF1xS5XSj]
-X-Originating-Email: [dud225@hotmail.com]
-Message-ID: <DUB128-W76281B16F97C7016184AD58F7D0@phx.gbl>
-Content-Type: multipart/mixed;
-	boundary="_1696b87d-83a8-469f-88b8-596cbe0a14c9_"
-From: =?iso-8859-1?B?SGVydukgV2VybmVy?= <dud225@hotmail.com>
+	(envelope-from <dannf@dannf.org>) id 1ZPzfY-0004yU-Nw
+	for grub-devel@gnu.org; Thu, 13 Aug 2015 17:04:12 -0400
+Received: from localhost (c-107-2-141-92.hsd1.co.comcast.net [107.2.141.92])
+	(using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128 bits))
+	(Client did not present a certificate)
+	by complete.lackof.org (Postfix) with ESMTPSA id 580AF33E00C0;
+	Thu, 13 Aug 2015 15:04:10 -0600 (MDT)
+Date: Thu, 13 Aug 2015 15:04:10 -0600
+From: dann frazier <dann.frazier@canonical.com>
 To: Andrei Borzenkov <arvidjaar@gmail.com>
-Subject: RE: Changing default keyboard layout
-Date: Thu, 13 Aug 2015 21:05:48 +0200
-Importance: Normal
-In-Reply-To: <55CCD4CE.4030708@gmail.com>
-References: <DUB128-W9390937FD593A87315BBB28F720@phx.gbl>,
-	<20150809161907.62cbad27@opensuse.site>
-	<DUB128-W71F6855D659F76AA094F7E8F7E0@phx.gbl>,
-	<55CCD4CE.4030708@gmail.com>
+Subject: Re: [PATCH] progress: Check for NULL filename
+Message-ID: <20150813210409.GA26195@fluid.dannf>
+References: <1439394805-8573-1-git-send-email-dann.frazier@canonical.com>
+	<CAA91j0VrUSw_hE_LA5KOfv80dELMrqbX9iTyDDAx_OzjFtMcew@mail.gmail.com>
 MIME-Version: 1.0
-X-OriginalArrivalTime: 13 Aug 2015 19:05:48.0023 (UTC)
-	FILETIME=[10455070:01D0D5FB]
-X-detected-operating-system: by eggs.gnu.org: Windows 7 or 8 [fuzzy]
-X-Received-From: 157.55.0.214
-X-Mailman-Approved-At: Thu, 13 Aug 2015 15:46:15 -0400
-Cc: "bug-grub@gnu.org" <bug-grub@gnu.org>,
-	Marco Gamberoni <gamberoni@libero.it>,
-	"grub-devel@gnu.org" <grub-devel@gnu.org>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CAA91j0VrUSw_hE_LA5KOfv80dELMrqbX9iTyDDAx_OzjFtMcew@mail.gmail.com>
+User-Agent: Mutt/1.5.23 (2014-03-12)
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
+X-Received-From: 198.49.126.79
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -51,100 +44,88 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 13 Aug 2015 19:05:58 -0000
+X-List-Received-Date: Thu, 13 Aug 2015 21:04:19 -0000
 
---_1696b87d-83a8-469f-88b8-596cbe0a14c9_
-Content-Type: multipart/alternative;
-	boundary="_03b82bfb-bda3-4647-a064-d014e153f86f_"
+On Thu, Aug 13, 2015 at 10:52:19AM +0300, Andrei Borzenkov wrote:
+> On Wed, Aug 12, 2015 at 6:53 PM, dann frazier
+> <dann.frazier@canonical.com> wrote:
+> > Avoid a NULL pointer dereference if the upper fs layer hasn't set the
+> > file->name field. Files opened through the grub_net_fs interface currently do
+> > not have this field set (though perhaps they should?).
+> >
+> 
+> file->name is set in grub_file_open independently of any filesystem
+> used. How comes it becomes empty? Do you see it in current GIT
+> master?
 
---_03b82bfb-bda3-4647-a064-d014e153f86f_
-Content-Type: text/plain; charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
+Yeah, I see it with current GIT master. Here's what I believe is happening.
+
+grub_file_open() calls the fs->open callback, *before* it initializes
+file->name. In the net_fs open callback (haven't checked others), it
+makes a copy of the file structure and instantiates a bufio file
+structure for it. It copies the bufio structure over the file
+structure that was passed in.
+
+Now we return to grub_file_open and set file->name in the (now bufio)
+file structure. But the original file structure backing the bufio
+still has a NULL name. When this bufio is read, it calls the read
+method on this backing file, which causes the progress hook to run and
+fall over.
+
+Perhaps the fix here is just to make grub_file_open set file->name
+before the fs_open callback?
+
+diff --git a/grub-core/kern/file.c b/grub-core/kern/file.c
+index 24da12b..4afa8c2 100644
+--- a/grub-core/kern/file.c
++++ b/grub-core/kern/file.c
+@@ -99,10 +99,11 @@ grub_file_open (const char *name)
+        goto fail;
+     }
+ 
++  file->name = grub_strdup (name);
++
+   if ((file->fs->open) (file, file_name) != GRUB_ERR_NONE)
+     goto fail;
+ 
+-  file->name = grub_strdup (name);
+   grub_errno = GRUB_ERR_NONE;
+ 
+   for (filter = 0; file && filter < ARRAY_SIZE (grub_file_filters_enabled);
+@@ -126,6 +127,7 @@ grub_file_open (const char *name)
+ 
+   /* if (net) grub_net_close (net);  */
+ 
++  grub_free (file->name);
+   grub_free (file);
+ 
+   grub_memcpy (grub_file_filters_enabled, grub_file_filters_all,
 
 
-> To be sure - does it hang without at_keyboard as well?=20
-
-No it doesn't with only the keymap line (but the layout is still us).
-
-
-> First try to reproduce it without GUI  - it is rather hard to see=20
-> anything in this case. Just boot grub without any grub.cfg - you will be=
-=20
-> left in plain CLI. Now try
->=20
-> insmod at_keyboard
-> terminal_input at_keyboard
-
-Hangs right after this last command.
-
->=20
-> does it still work? If yes=2C try keymap /grub/layout.gkb=3B does it stil=
-l work?
->=20
-> and to be sure - could you send me your gkb file for test?
-
-Sure you'll find it enclosed. Please also note that grub-kbdcomp is display=
-ing the following warnings when creating the file :
-Unknown keyboard scan code 0x54
-Unknown keyboard scan code 0x65
-Unknown keyboard scan code 0x7f
-
-
-Thanks for your help.
-
-dud
- 		 	   		  =
-
---_03b82bfb-bda3-4647-a064-d014e153f86f_
-Content-Type: text/html; charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
-
-<html>
-<head>
-<style><!--
-.hmmessage P
-{
-margin:0px=3B
-padding:0px
-}
-body.hmmessage
-{
-font-size: 12pt=3B
-font-family:Calibri
-}
---></style></head>
-<body class=3D'hmmessage'><div dir=3D'ltr'><br><div>&gt=3B To be sure - doe=
-s it hang without at_keyboard as well? <br><br>No it doesn't with only the =
-keymap line (but the layout is still us).<br><br><br>&gt=3B First try to re=
-produce it without GUI  - it is rather hard to see <br>&gt=3B anything in t=
-his case. Just boot grub without any grub.cfg - you will be <br>&gt=3B left=
- in plain CLI. Now try<br>&gt=3B <br>&gt=3B insmod at_keyboard<br>&gt=3B te=
-rminal_input at_keyboard<br><br>Hangs right after this last command.<br><br=
->&gt=3B <br>&gt=3B does it still work? If yes=2C try keymap /grub/layout.gk=
-b=3B does it still work?<br>&gt=3B <br>&gt=3B and to be sure - could you se=
-nd me your gkb file for test?<br><br>Sure you'll find it enclosed. Please a=
-lso note that grub-kbdcomp is displaying the following warnings when creati=
-ng the file :<br><blockquote>Unknown keyboard scan code 0x54<br>Unknown key=
-board scan code 0x65<br>Unknown keyboard scan code 0x7f<br></blockquote><br=
-><br>Thanks for your help.<br><br>dud<br></div> 		 	   		  </div></body>
-</html>=
-
---_03b82bfb-bda3-4647-a064-d014e153f86f_--
-
---_1696b87d-83a8-469f-88b8-596cbe0a14c9_
-Content-Type: application/octet-stream
-Content-Transfer-Encoding: base64
-Content-Disposition: attachment; filename="layout.gkb.xz"
-
-/Td6WFoAAATm1rRGAgAhARYAAAB0L+Wj4AoLAa5dACOUhuC/Gu/BMI0cHULGBL+YXW1mSqGjapmc
-BTKwxG/c+NdQU1H4RlM8AKzWA3aDos8xzrl5VQiYJOoWfzE41dXYFsmCn/RXQ8lSMizdMPHfsREy
-7aU8TNPrJ0/tg4xzgAI4X5CrHhXerUQ0uK4D2ltyTKPASoaWxAjUp4IUNEVOon9l7KcWqTc+tL8x
-3UHVUgszQ3YaYigfAouFRnVTq8MbLdmX1tJTIgOp/+73GRX9jBpexz8EEvZcwu0Ht9UDR0EF0R0v
-9nlLtI6hJxDnp0XLkFXpCE3naW5ZJFG+n1E5UKdhR0La/gqbbEHhYde7qoBMMoOvHPKNMrZ89J8a
-fo+zPv7nTl90M6scJQODYWNkZ9uBM7hxoa32k5BG8UgshxchMzEiV9CaT8RM3ZBvlkm4OIKxM/rl
-dPg52h+xx8b5Qhy4xuBo9Ppahh9tpi+Q8Mhva8DH+GNOzHc3ivePiLbbk+FhsEWvLGiCQc5m6XVW
-V5sQqetuLm2+j8O9WosYF8V6O8wYWTbUsc9Prs5sJgWIcwNm8fBhgKnlgoBfssHnS6IgBGC21o2/
-EtnNggAAAACYG/JOFKF8nwABygOMFAAA8JEmiLHEZ/sCAAAAAARZWg==
-
---_1696b87d-83a8-469f-88b8-596cbe0a14c9_--
+> 
+> > Signed-off-by: dann frazier <dann.frazier@canonical.com>
+> > ---
+> >  grub-core/lib/progress.c | 3 +--
+> >  1 file changed, 1 insertion(+), 2 deletions(-)
+> >
+> > diff --git a/grub-core/lib/progress.c b/grub-core/lib/progress.c
+> > index 63a0767..2775554 100644
+> > --- a/grub-core/lib/progress.c
+> > +++ b/grub-core/lib/progress.c
+> > @@ -70,8 +70,7 @@ grub_file_progress_hook_real (grub_disk_addr_t sector __attribute__ ((unused)),
+> >         percent = grub_divmod64 (100 * file->progress_offset,
+> >                                  file->size, 0);
+> >
+> > -      partial_file_name = grub_strrchr (file->name, '/');
+> > -      if (partial_file_name)
+> > +      if (file->name && (partial_file_name = grub_strrchr (file->name, '/')))
+> >         partial_file_name++;
+> >        else
+> >         partial_file_name = "";
+> >
+> >
+> > _______________________________________________
+> > Grub-devel mailing list
+> > Grub-devel@gnu.org
+> > https://lists.gnu.org/mailman/listinfo/grub-devel
 
