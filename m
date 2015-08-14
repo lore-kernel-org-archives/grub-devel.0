@@ -1,49 +1,44 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ZQEA0-000819-Vm
-	for mharc-grub-devel@gnu.org; Fri, 14 Aug 2015 08:32:36 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:34600)
+	id 1ZQEQK-0000rP-Mw
+	for mharc-grub-devel@gnu.org; Fri, 14 Aug 2015 08:49:28 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:38894)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <olaf@aepfle.de>) id 1ZQE9x-00080t-Tx
-	for grub-devel@gnu.org; Fri, 14 Aug 2015 08:32:34 -0400
+	(envelope-from <JBeulich@suse.com>) id 1ZQEQI-0000qq-9o
+	for grub-devel@gnu.org; Fri, 14 Aug 2015 08:49:27 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <olaf@aepfle.de>) id 1ZQE9x-0004d6-0f
-	for grub-devel@gnu.org; Fri, 14 Aug 2015 08:32:33 -0400
-Received: from mo6-p00-ob.smtp.rzone.de ([2a01:238:20a:202:5300::4]:52883)
+	(envelope-from <JBeulich@suse.com>) id 1ZQEQD-0003bY-NP
+	for grub-devel@gnu.org; Fri, 14 Aug 2015 08:49:26 -0400
+Received: from prv-mh.provo.novell.com ([137.65.248.74]:39391)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <olaf@aepfle.de>) id 1ZQE9w-0004ce-MG
-	for grub-devel@gnu.org; Fri, 14 Aug 2015 08:32:32 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1439555550; l=775;
-	s=domk; d=aepfle.de;
-	h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Subject:To:From:Date;
-	bh=zgJbYsUUEWnS6bqiURRU5EqpIhSjHlJ+ZWBSRG8amc8=;
-	b=PwR6kM4J7Wr94/VoirHr5LBVkZJP67dPC7v3AM3gvJmN823NcAQhgGDwECvDutUT2yJ
-	28oLReNtRZKKhXrw4mPFIjVWgE8YuCeh18OlIuXpToBiJA11IPfLb518UV9fAfy2lZKYC
-	hysL66WjyZh9qKp73226j7CkYR8WfHsE/jE=
-X-RZG-AUTH: :P2EQZWCpfu+qG7CngxMFH1J+yackYocTD1iAi8x+OWi/zfN1cLnDYRx5RV2Il4HhzTJmMoxg6b+K07a0JU2SSdrFgy8=
-X-RZG-CLASS-ID: mo00
-Received: from probook.fritz.box ([2001:a62:eb:9301:1ec1:deff:feb9:bb48])
-	by smtp.strato.de (RZmta 37.9 AUTH) with ESMTPSA id L00e1cr7ECWUBjI
-	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (curve secp521r1
-	with 521 ECDH bits, eq. 15360 bits RSA))
-	(Client did not present a certificate) for <grub-devel@gnu.org>;
-	Fri, 14 Aug 2015 14:32:30 +0200 (CEST)
-Received: by probook.fritz.box (Postfix, from userid 1000)
-	id 3B2A9503A8; Fri, 14 Aug 2015 14:32:30 +0200 (CEST)
-Date: Fri, 14 Aug 2015 14:32:30 +0200
-From: Olaf Hering <olaf@aepfle.de>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: i386-pc target and no block lists
-Message-ID: <20150814123230.GA6991@aepfle.de>
-References: <20150814122923.GA14446@aepfle.de>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+	(envelope-from <JBeulich@suse.com>) id 1ZQEQD-0003bC-Fx
+	for grub-devel@gnu.org; Fri, 14 Aug 2015 08:49:21 -0400
+Received: from INET-PRV-MTA by prv-mh.provo.novell.com
+	with Novell_GroupWise; Fri, 14 Aug 2015 06:49:19 -0600
+Message-Id: <55CDFFEE020000780009B0B0@prv-mh.provo.novell.com>
+X-Mailer: Novell GroupWise Internet Agent 14.0.1 
+Date: Fri, 14 Aug 2015 06:49:18 -0600
+From: "Jan Beulich" <JBeulich@suse.com>
+To: "Daniel Kiper" <daniel.kiper@oracle.com>
+Subject: Re: [Xen-devel] [PATCH v2 22/23] x86: make Xen early boot code
+	relocatable
+References: <1437402558-7313-1-git-send-email-daniel.kiper@oracle.com>
+	<1437402558-7313-23-git-send-email-daniel.kiper@oracle.com>
+	<20150811164806.GB32231@l.oracle.com>
+	<20150814115205.GA8034@olila.local.net-space.pl>
+In-Reply-To: <20150814115205.GA8034@olila.local.net-space.pl>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: quoted-printable
 Content-Disposition: inline
-In-Reply-To: <20150814122923.GA14446@aepfle.de>
-User-Agent: Mutt/1.5.23 (2015-06-26)
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a01:238:20a:202:5300::4
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
+X-Received-From: 137.65.248.74
+Cc: Juergen Gross <JGross@suse.com>, grub-devel@gnu.org, wei.liu2@citrix.com,
+	ian.campbell@citrix.com, stefano.stabellini@eu.citrix.com,
+	andrew.cooper3@citrix.com, roy.franz@linaro.org,
+	ning.sun@intel.com, david.vrabel@citrix.com, phcoder@gmail.com,
+	xen-devel@lists.xenproject.org, qiaowei.ren@intel.com,
+	keir@xen.org, richard.l.maliszewski@intel.com,
+	gang.wei@intel.com, fu.wei@linaro.org
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -56,21 +51,39 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 14 Aug 2015 12:32:35 -0000
+X-List-Received-Date: Fri, 14 Aug 2015 12:49:27 -0000
 
-On Fri, Aug 14, Olaf Hering wrote:
+>>> On 14.08.15 at 13:52, <daniel.kiper@oracle.com> wrote:
+> On Tue, Aug 11, 2015 at 12:48:06PM -0400, Konrad Rzeszutek Wilk wrote:
+>> On Mon, Jul 20, 2015 at 04:29:17PM +0200, Daniel Kiper wrote:
+>> > diff --git a/xen/include/asm-x86/page.h b/xen/include/asm-x86/page.h
+>> > index 87b3341..27481ac 100644
+>> > --- a/xen/include/asm-x86/page.h
+>> > +++ b/xen/include/asm-x86/page.h
+>> > @@ -283,7 +283,7 @@ extern root_pgentry_t idle_pg_table[ROOT_PAGETABLE=
+_ENTRIES];
+>> >  extern l2_pgentry_t  *compat_idle_pg_table_l2;
+>> >  extern unsigned int   m2p_compat_vstart;
+>> >  extern l2_pgentry_t l2_xenmap[L2_PAGETABLE_ENTRIES],
+>> > -    l2_bootmap[L2_PAGETABLE_ENTRIES];
+>> > +    l2_bootmap[4*L2_PAGETABLE_ENTRIES];
+>>
+>> ? Why do we need to expand this to be 16kB?
+>=20
+> TBH, we need 8 KiB in the worst case. The worst case is when
+> next GiB starts (e.g. 1 GiB ends and 2 GiB starts) in the middle
+> of Xen image. In this situation we must hook up lower l2_bootmap
+> table with lower l3_bootmap entry, higher l2_bootmap table with
+> higher l3_bootmap entry and finally fill l2_bootmap relevant
+> tables in proper way. Sadly, this method requires more calculations.
+> To avoid that I have added 3 l2_bootmap tables and simply hook up
+> one after another with relevant l3_bootmap entries. However, if
+> you wish we can reduce number of l2_bootmap tables to two. This
+> way code will be more complicated but we will save about 8 KiB.
 
-> /usr/lib64/grub2-chainloader/sbin/grub-install: error: will not proceed with blocklists.
+Wouldn't it be better (simpler) to enforce, say, 16Mb alignment
+in the PE32+ header (which the EFI loader would then honor)?
 
-Forgot to post also remaining output with --do-it-anyway:
+Jan
 
-/usr/lib64/grub2-chainloader/sbin/grub-install: info: will leave the core image on the filesystem.
-/usr/lib64/grub2-chainloader/sbin/grub-install: info: opening the core image `/chainloader/grub2-chainloader/grub/i386-pc/core.img'.
-/usr/lib64/grub2-chainloader/sbin/grub-install: info: saving <3545872,0,4096>.
-/usr/lib64/grub2-chainloader/sbin/grub-install: info: saving <3545896,0,24576>.
-/usr/lib64/grub2-chainloader/sbin/grub-install: info: opening the core image `/chainloader/grub2-chainloader/grub/i386-pc/core.img'.
-Installation finished. No error reported.
-
-
-Olaf
 
