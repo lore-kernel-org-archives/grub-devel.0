@@ -1,48 +1,59 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ZQGfJ-0006QQ-Hh
-	for mharc-grub-devel@gnu.org; Fri, 14 Aug 2015 11:13:05 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:59746)
+	id 1ZQGmy-0003VU-L6
+	for mharc-grub-devel@gnu.org; Fri, 14 Aug 2015 11:21:00 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:34108)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <JBeulich@suse.com>) id 1ZQGfG-0006Ku-Kr
-	for grub-devel@gnu.org; Fri, 14 Aug 2015 11:13:03 -0400
+	(envelope-from <konrad.wilk@oracle.com>) id 1ZQGmq-0003T2-FY
+	for grub-devel@gnu.org; Fri, 14 Aug 2015 11:20:59 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <JBeulich@suse.com>) id 1ZQGfB-0006C4-3a
-	for grub-devel@gnu.org; Fri, 14 Aug 2015 11:13:02 -0400
-Received: from prv-mh.provo.novell.com ([137.65.248.74]:52108)
+	(envelope-from <konrad.wilk@oracle.com>) id 1ZQGmk-0001Df-Ii
+	for grub-devel@gnu.org; Fri, 14 Aug 2015 11:20:52 -0400
+Received: from aserp1040.oracle.com ([141.146.126.69]:18197)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <JBeulich@suse.com>) id 1ZQGfA-0006A6-T5
-	for grub-devel@gnu.org; Fri, 14 Aug 2015 11:12:57 -0400
-Received: from INET-PRV-MTA by prv-mh.provo.novell.com
-	with Novell_GroupWise; Fri, 14 Aug 2015 09:12:56 -0600
-Message-Id: <55CE2195020000780009B250@prv-mh.provo.novell.com>
-X-Mailer: Novell GroupWise Internet Agent 14.0.1 
-Date: Fri, 14 Aug 2015 09:12:53 -0600
-From: "Jan Beulich" <JBeulich@suse.com>
-To: "Daniel Kiper" <daniel.kiper@oracle.com>
+	(envelope-from <konrad.wilk@oracle.com>) id 1ZQGmk-0001DR-DX
+	for grub-devel@gnu.org; Fri, 14 Aug 2015 11:20:46 -0400
+Received: from aserv0021.oracle.com (aserv0021.oracle.com [141.146.126.233])
+	by aserp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
+	ESMTP id t7EFKZW3020001
+	(version=TLSv1 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK);
+	Fri, 14 Aug 2015 15:20:35 GMT
+Received: from userv0122.oracle.com (userv0122.oracle.com [156.151.31.75])
+	by aserv0021.oracle.com (8.13.8/8.13.8) with ESMTP id t7EFKYA5002196
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=FAIL);
+	Fri, 14 Aug 2015 15:20:35 GMT
+Received: from abhmp0016.oracle.com (abhmp0016.oracle.com [141.146.116.22])
+	by userv0122.oracle.com (8.13.8/8.13.8) with ESMTP id t7EFKXkW004271;
+	Fri, 14 Aug 2015 15:20:34 GMT
+Received: from l.oracle.com (/10.137.176.158)
+	by default (Oracle Beehive Gateway v4.0)
+	with ESMTP ; Fri, 14 Aug 2015 08:20:33 -0700
+Received: by l.oracle.com (Postfix, from userid 1000)
+	id B91AF6A065C; Fri, 14 Aug 2015 11:20:31 -0400 (EDT)
+Date: Fri, 14 Aug 2015 11:20:31 -0400
+From: Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>
+To: Daniel Kiper <daniel.kiper@oracle.com>
 Subject: Re: [Xen-devel] [PATCH v2 22/23] x86: make Xen early boot code
 	relocatable
+Message-ID: <20150814152031.GA30421@l.oracle.com>
 References: <1437402558-7313-1-git-send-email-daniel.kiper@oracle.com>
 	<1437402558-7313-23-git-send-email-daniel.kiper@oracle.com>
 	<20150811164806.GB32231@l.oracle.com>
 	<20150814115205.GA8034@olila.local.net-space.pl>
-	<55CDFFEE020000780009B0B0@prv-mh.provo.novell.com>
-	<20150814135904.GC8034@olila.local.net-space.pl>
-	<55CE1805020000780009B1C0@prv-mh.provo.novell.com>
-	<20150814143729.GE8034@olila.local.net-space.pl>
-In-Reply-To: <20150814143729.GE8034@olila.local.net-space.pl>
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
-X-Received-From: 137.65.248.74
-Cc: Juergen Gross <JGross@suse.com>, grub-devel@gnu.org, wei.liu2@citrix.com,
-	ian.campbell@citrix.com, stefano.stabellini@eu.citrix.com,
-	andrew.cooper3@citrix.com, roy.franz@linaro.org,
-	ning.sun@intel.com, david.vrabel@citrix.com, phcoder@gmail.com,
-	xen-devel@lists.xenproject.org, qiaowei.ren@intel.com,
-	keir@xen.org, richard.l.maliszewski@intel.com,
-	gang.wei@intel.com, fu.wei@linaro.org
+In-Reply-To: <20150814115205.GA8034@olila.local.net-space.pl>
+User-Agent: Mutt/1.5.23 (2014-03-12)
+Content-Transfer-Encoding: quoted-printable
+X-Source-IP: aserv0021.oracle.com [141.146.126.233]
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
+X-Received-From: 141.146.126.69
+Cc: jgross@suse.com, grub-devel@gnu.org, keir@xen.org, ian.campbell@citrix.com,
+	stefano.stabellini@eu.citrix.com, andrew.cooper3@citrix.com,
+	gang.wei@intel.com, roy.franz@linaro.org, ning.sun@intel.com,
+	david.vrabel@citrix.com, jbeulich@suse.com, phcoder@gmail.com,
+	xen-devel@lists.xenproject.org, wei.liu2@citrix.com,
+	richard.l.maliszewski@intel.com, qiaowei.ren@intel.com, fu.wei@linaro.org
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -55,69 +66,114 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 14 Aug 2015 15:13:03 -0000
+X-List-Received-Date: Fri, 14 Aug 2015 15:20:59 -0000
 
->>> On 14.08.15 at 16:37, <daniel.kiper@oracle.com> wrote:
-> On Fri, Aug 14, 2015 at 08:32:05AM -0600, Jan Beulich wrote:
->> >>> On 14.08.15 at 15:59, <daniel.kiper@oracle.com> wrote:
->> > On Fri, Aug 14, 2015 at 06:49:18AM -0600, Jan Beulich wrote:
->> >> >>> On 14.08.15 at 13:52, <daniel.kiper@oracle.com> wrote:
->> >> > On Tue, Aug 11, 2015 at 12:48:06PM -0400, Konrad Rzeszutek Wilk =
-wrote:
->> >> >> On Mon, Jul 20, 2015 at 04:29:17PM +0200, Daniel Kiper wrote:
->> >> >> > diff --git a/xen/include/asm-x86/page.h b/xen/include/asm-x86/pa=
-ge.h
->> >> >> > index 87b3341..27481ac 100644
->> >> >> > --- a/xen/include/asm-x86/page.h
->> >> >> > +++ b/xen/include/asm-x86/page.h
->> >> >> > @@ -283,7 +283,7 @@ extern root_pgentry_t
->> > idle_pg_table[ROOT_PAGETABLE_ENTRIES];
->> >> >> >  extern l2_pgentry_t  *compat_idle_pg_table_l2;
->> >> >> >  extern unsigned int   m2p_compat_vstart;
->> >> >> >  extern l2_pgentry_t l2_xenmap[L2_PAGETABLE_ENTRIES],
->> >> >> > -    l2_bootmap[L2_PAGETABLE_ENTRIES];
->> >> >> > +    l2_bootmap[4*L2_PAGETABLE_ENTRIES];
->> >> >>
->> >> >> ? Why do we need to expand this to be 16kB?
->> >> >
->> >> > TBH, we need 8 KiB in the worst case. The worst case is when
->> >> > next GiB starts (e.g. 1 GiB ends and 2 GiB starts) in the middle
->> >> > of Xen image. In this situation we must hook up lower l2_bootmap
->> >> > table with lower l3_bootmap entry, higher l2_bootmap table with
->> >> > higher l3_bootmap entry and finally fill l2_bootmap relevant
->> >> > tables in proper way. Sadly, this method requires more calculations=
-.
->> >> > To avoid that I have added 3 l2_bootmap tables and simply hook up
->> >> > one after another with relevant l3_bootmap entries. However, if
->> >> > you wish we can reduce number of l2_bootmap tables to two. This
->> >> > way code will be more complicated but we will save about 8 KiB.
->> >>
->> >> Wouldn't it be better (simpler) to enforce, say, 16Mb alignment
->> >> in the PE32+ header (which the EFI loader would then honor)?
->> >
->> > Good idea but then we must enforce this for multiboot protocol (v1 =
-and v2)
->> > too.
->> > multiboot2 with my patches supports that solution. However, multiboot =
-(v1)
->> > could
->> > be a bit problematic because it means that we must set load address =
-to 16
->> > MiB.
->> > Are we sure that this region is available on all machines like region
->> > starting
->> > at 1 MiB?
->>
->> "This region" being which one?
+> > >  trampoline_bios_setup:
+> > > +        mov     %ebp,%esi
+> > > +
+> > > +        /* Initialise GDT and basic data segments. */
+> > > +        add     %ebp,sym_offset(gdt_boot_descr_addr)(%esi)
+> > > +        lgdt    sym_offset(gdt_boot_descr)(%esi)
+> > > +
+> > > +        mov     $BOOT_DS,%ecx
+> > > +        mov     %ecx,%ds
+> > > +        mov     %ecx,%es
+> > > +        mov     %ecx,%fs
+> > > +        mov     %ecx,%gs
+> > > +        mov     %ecx,%ss
+> > > +
+> >
+> >
+> > The non-EFI boot path is now:
+> >
+> > start
+> >  \- __start
+> >      \- multiboot2_proto
+> >      |    jmp trampoline_bios_setup
+> >      |
+> >      \-and if not MB2: jmp trampoline_bios_setup.
+> >
+> >
+> > In here you tweak the GDT and reload the %ds - but during
+> > this call chain we do touch the %ds - via:
+> >
+> > __start+27>:        testb  $0x1,(%rbx)
+> > __start+30>:        cmovne 0x4(%rbx),%edx
+> >
+> > which is OK (as MB1 says that the %ds has to cover up to 4GB).
+> > But I wonder why the __start code had the segments reloaded so early?
+> > Was the bootloader not setting the proper segments?
 >=20
-> 16 MiB - 32 MiB.
+> This is very good question. I was asking myself about that thing at
+> least once. Sadly, I cannot find real explanation.
+>=20
+> > Let me double-check what SYSLINUX's mboot.c32 does. Perhaps
+> > it had done something odd in the past.
+>=20
+> Good idea!
 
-While I think all systems where Xen can reasonably run on would
-have memory in that range, I'd really prefer not to touch the MB1
-case (i.e. find a way for it to continue to load at 1Mb). Perhaps
-the 16Mb alignment could be specified only in the PE32+ header,
-but not enforced in the ELF one?
+Nope, the mboot.c32 COMBOOT images are booted with:
 
-Jan
+  %ds,%es,%fs,%gs : 32-bit data segment with zero base and 4GB limit =20
 
+So that is OK. Perhaps this code used to be shared with trampoline
+startup and got copied over.
+
+Anyhow not worried about it.
+
+.. snip..
+> > > +        /* Initialize %fs and later use it to access Xen data if p=
+ossible. */
+> > > +        mov     $BOOT_FS,%edx
+> > > +        mov     %edx,%fs
+> > > +
+> >
+> > We just modified the GDT. Should we reload it (lgdt?)?
+>=20
+> I do not think it is needed.
+>=20
+> Intel 64 and IA-32 Architectures Software Developer=E2=80=99s Manual,
+> Volume 2 (2A, 2B & 2C): Instruction Set Reference, A-Z says:
+>=20
+> LGDT ... Loads the values in the source operand into the global
+> descriptor table register (GDTR)...
+>=20
+> ...and ...
+>=20
+> MOV ... If the destination operand is a segment register (DS, ES,
+> FS, GS, or SS), the source operand must be a valid segment selector.
+> In protected mode, moving a segment selector into a segment register
+> automatically causes the segment descriptor information associated
+> with that segment selector to be loaded into the hidden (shadow) part
+> of the segment register. While loading this information, the segment
+
+.. snip..
+> "shadow register.") When a segment selector is loaded into the visible
+> part of a segment register, the processor also loads the hidden part
+> of the segment register with the base address, segment limit, and acces=
+s
+> control information from the segment descriptor pointed to by the segme=
+nt
+> selector. The information cached in the segment register (visible and
+
+Excellent!
+
+> hidden) allows the processor to translate addresses without taking
+> extra bus cycles to read the base address and limit from the segment
+> descriptor. In systems in which multiple processors have access to the
+> same descriptor tables, it is the responsibility of software to reload
+> the segment registers when the descriptor tables are modified (side not=
+e:
+> GDTR reload is not required! probably the same applies to UP systems
+> and if CPU update own active GDT). If this is not done, an old segment
+> descriptor cached in a segment register might be used after its
+> memory-resident version has been modified.
+>=20
+> AIUI, only GDT address and limit are loaded into GDTR when lgdt is exec=
+uted.
+> Segment descriptor is loaded directly from memory into segment register
+> (hiden part) only when relevant load instruction is used (e.g. mov %edx=
+,%fs).
+
+Yeey!
 
