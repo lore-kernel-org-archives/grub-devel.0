@@ -1,56 +1,49 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ZQDbv-0005et-OF
-	for mharc-grub-devel@gnu.org; Fri, 14 Aug 2015 07:57:23 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:52778)
+	id 1ZQEA0-000819-Vm
+	for mharc-grub-devel@gnu.org; Fri, 14 Aug 2015 08:32:36 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:34600)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1ZQDbs-0005dd-SO
-	for grub-devel@gnu.org; Fri, 14 Aug 2015 07:57:21 -0400
+	(envelope-from <olaf@aepfle.de>) id 1ZQE9x-00080t-Tx
+	for grub-devel@gnu.org; Fri, 14 Aug 2015 08:32:34 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1ZQDbn-00050L-O6
-	for grub-devel@gnu.org; Fri, 14 Aug 2015 07:57:20 -0400
-Received: from userp1040.oracle.com ([156.151.31.81]:51526)
+	(envelope-from <olaf@aepfle.de>) id 1ZQE9x-0004d6-0f
+	for grub-devel@gnu.org; Fri, 14 Aug 2015 08:32:33 -0400
+Received: from mo6-p00-ob.smtp.rzone.de ([2a01:238:20a:202:5300::4]:52883)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1ZQDbn-00050D-HH
-	for grub-devel@gnu.org; Fri, 14 Aug 2015 07:57:15 -0400
-Received: from userv0021.oracle.com (userv0021.oracle.com [156.151.31.71])
-	by userp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
-	ESMTP id t7EBv8nX025301
-	(version=TLSv1 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK);
-	Fri, 14 Aug 2015 11:57:08 GMT
-Received: from aserv0121.oracle.com (aserv0121.oracle.com [141.146.126.235])
-	by userv0021.oracle.com (8.13.8/8.13.8) with ESMTP id t7EBv8Sh007619
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=FAIL);
-	Fri, 14 Aug 2015 11:57:08 GMT
-Received: from abhmp0003.oracle.com (abhmp0003.oracle.com [141.146.116.9])
-	by aserv0121.oracle.com (8.13.8/8.13.8) with ESMTP id t7EBv85k031729;
-	Fri, 14 Aug 2015 11:57:08 GMT
-Received: from olila.local.net-space.pl (/10.175.164.175)
-	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Fri, 14 Aug 2015 04:57:07 -0700
-Date: Fri, 14 Aug 2015 13:57:01 +0200
-From: Daniel Kiper <daniel.kiper@oracle.com>
-To: Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>
-Subject: Re: [PATCH v2 23/23] x86: add multiboot2 protocol support for
-	relocatable images
-Message-ID: <20150814115701.GB8034@olila.local.net-space.pl>
-References: <1437402558-7313-1-git-send-email-daniel.kiper@oracle.com>
-	<1437402558-7313-24-git-send-email-daniel.kiper@oracle.com>
-	<20150811165658.GC32231@l.oracle.com>
+	(envelope-from <olaf@aepfle.de>) id 1ZQE9w-0004ce-MG
+	for grub-devel@gnu.org; Fri, 14 Aug 2015 08:32:32 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1439555550; l=775;
+	s=domk; d=aepfle.de;
+	h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Subject:To:From:Date;
+	bh=zgJbYsUUEWnS6bqiURRU5EqpIhSjHlJ+ZWBSRG8amc8=;
+	b=PwR6kM4J7Wr94/VoirHr5LBVkZJP67dPC7v3AM3gvJmN823NcAQhgGDwECvDutUT2yJ
+	28oLReNtRZKKhXrw4mPFIjVWgE8YuCeh18OlIuXpToBiJA11IPfLb518UV9fAfy2lZKYC
+	hysL66WjyZh9qKp73226j7CkYR8WfHsE/jE=
+X-RZG-AUTH: :P2EQZWCpfu+qG7CngxMFH1J+yackYocTD1iAi8x+OWi/zfN1cLnDYRx5RV2Il4HhzTJmMoxg6b+K07a0JU2SSdrFgy8=
+X-RZG-CLASS-ID: mo00
+Received: from probook.fritz.box ([2001:a62:eb:9301:1ec1:deff:feb9:bb48])
+	by smtp.strato.de (RZmta 37.9 AUTH) with ESMTPSA id L00e1cr7ECWUBjI
+	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (curve secp521r1
+	with 521 ECDH bits, eq. 15360 bits RSA))
+	(Client did not present a certificate) for <grub-devel@gnu.org>;
+	Fri, 14 Aug 2015 14:32:30 +0200 (CEST)
+Received: by probook.fritz.box (Postfix, from userid 1000)
+	id 3B2A9503A8; Fri, 14 Aug 2015 14:32:30 +0200 (CEST)
+Date: Fri, 14 Aug 2015 14:32:30 +0200
+From: Olaf Hering <olaf@aepfle.de>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: i386-pc target and no block lists
+Message-ID: <20150814123230.GA6991@aepfle.de>
+References: <20150814122923.GA14446@aepfle.de>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20150811165658.GC32231@l.oracle.com>
-User-Agent: Mutt/1.5.21 (2010-09-15)
-X-Source-IP: userv0021.oracle.com [156.151.31.71]
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
-X-Received-From: 156.151.31.81
-Cc: jgross@suse.com, grub-devel@gnu.org, wei.liu2@citrix.com, keir@xen.org,
-	ian.campbell@citrix.com, stefano.stabellini@eu.citrix.com,
-	andrew.cooper3@citrix.com, roy.franz@linaro.org,
-	ning.sun@intel.com, david.vrabel@citrix.com, jbeulich@suse.com,
-	phcoder@gmail.com, xen-devel@lists.xenproject.org,
-	qiaowei.ren@intel.com, richard.l.maliszewski@intel.com,
-	gang.wei@intel.com, fu.wei@linaro.org
+In-Reply-To: <20150814122923.GA14446@aepfle.de>
+User-Agent: Mutt/1.5.23 (2015-06-26)
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2a01:238:20a:202:5300::4
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -63,40 +56,21 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 14 Aug 2015 11:57:22 -0000
+X-List-Received-Date: Fri, 14 Aug 2015 12:32:35 -0000
 
-On Tue, Aug 11, 2015 at 12:56:58PM -0400, Konrad Rzeszutek Wilk wrote:
-> On Mon, Jul 20, 2015 at 04:29:18PM +0200, Daniel Kiper wrote:
-> > Add multiboot2 protocol support for relocatable images. Only GRUB2
-> > with relevant patches understands that feature. Older multiboot
->
-> You may want to enumerate what those 'relevant' patches are.
->
-> > protocol (regardless of version) compatible loaders ignore it
-> > and everything works as usual.
-> >
-> > Signed-off-by: Daniel Kiper <daniel.kiper@oracle.com>
-> > ---
-> >  xen/arch/x86/boot/head.S          |   46 +++++++++++++++++++++++++++++--------
-> >  xen/arch/x86/x86_64/asm-offsets.c |    1 +
-> >  xen/include/xen/multiboot2.h      |   13 +++++++++++
-> >  3 files changed, 50 insertions(+), 10 deletions(-)
-> >
-> > diff --git a/xen/arch/x86/boot/head.S b/xen/arch/x86/boot/head.S
-> > index d484f68..2520e48 100644
-> > --- a/xen/arch/x86/boot/head.S
-> > +++ b/xen/arch/x86/boot/head.S
-> > @@ -81,6 +81,13 @@ multiboot1_header_end:
-> >          /* Align modules at page boundry. */
-> >          mb2ht_init MB2_HT(MODULE_ALIGN), MB2_HT(REQUIRED)
-> >
-> > +        /* Load address preference. */
-> > +        mb2ht_init MB2_HT(RELOCATABLE), MB2_HT(OPTIONAL), \
-> > +                   sym_phys(start), /* Min load address. */ \
->
-> We could go straight to __start?
+On Fri, Aug 14, Olaf Hering wrote:
 
-This specifies lowest load address not entry point.
+> /usr/lib64/grub2-chainloader/sbin/grub-install: error: will not proceed with blocklists.
 
-Daniel
+Forgot to post also remaining output with --do-it-anyway:
+
+/usr/lib64/grub2-chainloader/sbin/grub-install: info: will leave the core image on the filesystem.
+/usr/lib64/grub2-chainloader/sbin/grub-install: info: opening the core image `/chainloader/grub2-chainloader/grub/i386-pc/core.img'.
+/usr/lib64/grub2-chainloader/sbin/grub-install: info: saving <3545872,0,4096>.
+/usr/lib64/grub2-chainloader/sbin/grub-install: info: saving <3545896,0,24576>.
+/usr/lib64/grub2-chainloader/sbin/grub-install: info: opening the core image `/chainloader/grub2-chainloader/grub/i386-pc/core.img'.
+Installation finished. No error reported.
+
+
+Olaf
 
