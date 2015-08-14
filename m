@@ -1,43 +1,46 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ZQFj2-0007gk-Ts
-	for mharc-grub-devel@gnu.org; Fri, 14 Aug 2015 10:12:52 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:36336)
+	id 1ZQG1m-0000ly-1f
+	for mharc-grub-devel@gnu.org; Fri, 14 Aug 2015 10:32:14 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:41238)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1ZQFj0-0007fl-4D
-	for grub-devel@gnu.org; Fri, 14 Aug 2015 10:12:51 -0400
+	(envelope-from <JBeulich@suse.com>) id 1ZQG1j-0000ie-SS
+	for grub-devel@gnu.org; Fri, 14 Aug 2015 10:32:12 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1ZQFiw-00011N-8t
-	for grub-devel@gnu.org; Fri, 14 Aug 2015 10:12:50 -0400
-Received: from mail-oi0-x232.google.com ([2607:f8b0:4003:c06::232]:32921)
+	(envelope-from <JBeulich@suse.com>) id 1ZQG1f-0001k1-RW
+	for grub-devel@gnu.org; Fri, 14 Aug 2015 10:32:11 -0400
+Received: from prv-mh.provo.novell.com ([137.65.248.74]:47432)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1ZQFiw-00010z-3t
-	for grub-devel@gnu.org; Fri, 14 Aug 2015 10:12:46 -0400
-Received: by oio137 with SMTP id 137so44865927oio.0
-	for <grub-devel@gnu.org>; Fri, 14 Aug 2015 07:12:45 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type; bh=YzBaWvN4qucIKKbQaISK4P+qvkwrjEawI9XO6WJEUcA=;
-	b=jFHdl3PbTNTmYjOtS7lycrhurjrB9SrU4GdtpSXg/Yz/AyIaTLa4avW3Dfi+NJrC3j
-	k6Vq+XQn1Jzax4pTnf4W1vF0Q57UeQfFHXilYZZLlSWI8s14NgY/gppG8QH3uyB/FMB/
-	675hudFR87i5R0cISzxV1BOr6KgVY4xP7pECh+s0c4TGuMOvLILjfRBjAgig4Z5ZvHRq
-	jlQeWgZBnV6wD98bHNr2TBHnOzvm58s3GZNPJ6K/3T4E5kqRtlzmrp/fiLg0UseBiT3U
-	C/SDgcm265xs1BwJt0kv8YQIQnKw6+8TbhUh3JExB6poIIrPYksB7DkZYxge9VjV/9R4
-	QnNQ==
-MIME-Version: 1.0
-X-Received: by 10.202.77.78 with SMTP id a75mr27903713oib.32.1439561565714;
-	Fri, 14 Aug 2015 07:12:45 -0700 (PDT)
-Received: by 10.202.214.12 with HTTP; Fri, 14 Aug 2015 07:12:45 -0700 (PDT)
-In-Reply-To: <20150814122923.GA14446@aepfle.de>
-References: <20150814122923.GA14446@aepfle.de>
-Date: Fri, 14 Aug 2015 17:12:45 +0300
-Message-ID: <CAA91j0WE0U+mmcYroJVaYkizORj_KaMTBTEThnxMOEyiFmDmCQ@mail.gmail.com>
-Subject: Re: i386-pc target and no block lists
-From: Andrei Borzenkov <arvidjaar@gmail.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2607:f8b0:4003:c06::232
+	(envelope-from <JBeulich@suse.com>) id 1ZQG1f-0001jp-Kt
+	for grub-devel@gnu.org; Fri, 14 Aug 2015 10:32:07 -0400
+Received: from INET-PRV-MTA by prv-mh.provo.novell.com
+	with Novell_GroupWise; Fri, 14 Aug 2015 08:32:06 -0600
+Message-Id: <55CE1805020000780009B1C0@prv-mh.provo.novell.com>
+X-Mailer: Novell GroupWise Internet Agent 14.0.1 
+Date: Fri, 14 Aug 2015 08:32:05 -0600
+From: "Jan Beulich" <JBeulich@suse.com>
+To: "Daniel Kiper" <daniel.kiper@oracle.com>
+Subject: Re: [Xen-devel] [PATCH v2 22/23] x86: make Xen early boot code
+	relocatable
+References: <1437402558-7313-1-git-send-email-daniel.kiper@oracle.com>
+	<1437402558-7313-23-git-send-email-daniel.kiper@oracle.com>
+	<20150811164806.GB32231@l.oracle.com>
+	<20150814115205.GA8034@olila.local.net-space.pl>
+	<55CDFFEE020000780009B0B0@prv-mh.provo.novell.com>
+	<20150814135904.GC8034@olila.local.net-space.pl>
+In-Reply-To: <20150814135904.GC8034@olila.local.net-space.pl>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: quoted-printable
+Content-Disposition: inline
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
+X-Received-From: 137.65.248.74
+Cc: Juergen Gross <JGross@suse.com>, grub-devel@gnu.org, wei.liu2@citrix.com,
+	ian.campbell@citrix.com, stefano.stabellini@eu.citrix.com,
+	andrew.cooper3@citrix.com, roy.franz@linaro.org,
+	ning.sun@intel.com, david.vrabel@citrix.com, phcoder@gmail.com,
+	xen-devel@lists.xenproject.org, qiaowei.ren@intel.com,
+	keir@xen.org, richard.l.maliszewski@intel.com,
+	gang.wei@intel.com, fu.wei@linaro.org
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -50,51 +53,58 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 14 Aug 2015 14:12:51 -0000
+X-List-Received-Date: Fri, 14 Aug 2015 14:32:13 -0000
 
-On Fri, Aug 14, 2015 at 3:29 PM, Olaf Hering <olaf@aepfle.de> wrote:
-> Last night I finally got around to update my grub1 chainloader to grub2.
-> During install of the bootloader I ran into this issue:
->
-> grub-install: warning: Embedding is not possible.  GRUB can only be installed in this setup by using blocklists.  However, blocklists are UNRELIABLE and their use is discouraged..
->
-> I think everyone just gets around this message by always passing
-> --do-it-anyway to grub2-install. At least the distro I'm using does
-> this.
->
-> But since the system I just reinstalled is still fresh I wonder what
-> needs to be done to avoid the --do-it-anyway option?
+>>> On 14.08.15 at 15:59, <daniel.kiper@oracle.com> wrote:
+> On Fri, Aug 14, 2015 at 06:49:18AM -0600, Jan Beulich wrote:
+>> >>> On 14.08.15 at 13:52, <daniel.kiper@oracle.com> wrote:
+>> > On Tue, Aug 11, 2015 at 12:48:06PM -0400, Konrad Rzeszutek Wilk =
+wrote:
+>> >> On Mon, Jul 20, 2015 at 04:29:17PM +0200, Daniel Kiper wrote:
+>> >> > diff --git a/xen/include/asm-x86/page.h b/xen/include/asm-x86/page.=
+h
+>> >> > index 87b3341..27481ac 100644
+>> >> > --- a/xen/include/asm-x86/page.h
+>> >> > +++ b/xen/include/asm-x86/page.h
+>> >> > @@ -283,7 +283,7 @@ extern root_pgentry_t=20
+> idle_pg_table[ROOT_PAGETABLE_ENTRIES];
+>> >> >  extern l2_pgentry_t  *compat_idle_pg_table_l2;
+>> >> >  extern unsigned int   m2p_compat_vstart;
+>> >> >  extern l2_pgentry_t l2_xenmap[L2_PAGETABLE_ENTRIES],
+>> >> > -    l2_bootmap[L2_PAGETABLE_ENTRIES];
+>> >> > +    l2_bootmap[4*L2_PAGETABLE_ENTRIES];
+>> >>
+>> >> ? Why do we need to expand this to be 16kB?
+>> >
+>> > TBH, we need 8 KiB in the worst case. The worst case is when
+>> > next GiB starts (e.g. 1 GiB ends and 2 GiB starts) in the middle
+>> > of Xen image. In this situation we must hook up lower l2_bootmap
+>> > table with lower l3_bootmap entry, higher l2_bootmap table with
+>> > higher l3_bootmap entry and finally fill l2_bootmap relevant
+>> > tables in proper way. Sadly, this method requires more calculations.
+>> > To avoid that I have added 3 l2_bootmap tables and simply hook up
+>> > one after another with relevant l3_bootmap entries. However, if
+>> > you wish we can reduce number of l2_bootmap tables to two. This
+>> > way code will be more complicated but we will save about 8 KiB.
+>>
+>> Wouldn't it be better (simpler) to enforce, say, 16Mb alignment
+>> in the PE32+ header (which the EFI loader would then honor)?
+>=20
+> Good idea but then we must enforce this for multiboot protocol (v1 and =
+v2)=20
+> too.
+> multiboot2 with my patches supports that solution. However, multiboot =
+(v1)=20
+> could
+> be a bit problematic because it means that we must set load address to =
+16=20
+> MiB.
+> Are we sure that this region is available on all machines like region=20
+> starting
+> at 1 MiB?
 
-If device onto which you install contains filesystem it has to provide
-enough space to embed core.img outside of filesystem space. In
-practice this means btrfs - the only besides zfs that reserves enough
-space. Or install grub in MBR, 1MiB is enough.
+"This region" being which one?
 
->                                                                              Right now I can not
-> imagine how the partition/filesystem layout has to look like.
->
-> Olaf
->
->
-> esprimo:~ #  parted -s /dev/disk/by-id/wwn-0x50014ee2590ff8f9 unit s print
-> odel: ATA WDC WD6400BEVT-2 (scsi)
-> Disk /dev/sda: 1250263728s
-> Sector size (logical/physical): 512B/512B
-> Partition Table: msdos
->
-> Number  Start       End          Size         Type      File system     Flags
->  1      2048s       4196351s     4194304s     primary   ext3            boot, type=83
->  2      4196352s    6293503s     2097152s     primary   ext2            type=83
->  3      6293504s    23070719s    16777216s    primary   linux-swap(v1)  type=82
->  4      23070720s   1250263727s  1227193008s  extended                  lba, type=0f
->  5      23072768s   111153151s   88080384s    logical   ext4            type=83
->  6      111155200s  199235583s   88080384s    logical   fat32           type=83
->  7      199237632s  287318015s   88080384s    logical   ext4            type=83
->  8      287320064s  375400447s   88080384s    logical   ext3            type=83
->  9      375402496s  463482879s   88080384s    logical   ext4            type=83
-> 10      463484928s  1250263727s  786778800s   logical   xfs             type=83
->
+Jan
 
-There was really no need to post the whole trace. And such question is
-better asked on help-grub.
 
