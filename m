@@ -1,59 +1,36 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ZQGmy-0003VU-L6
-	for mharc-grub-devel@gnu.org; Fri, 14 Aug 2015 11:21:00 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:34108)
+	id 1ZQI6N-0006AH-4j
+	for mharc-grub-devel@gnu.org; Fri, 14 Aug 2015 12:45:07 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:48549)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <konrad.wilk@oracle.com>) id 1ZQGmq-0003T2-FY
-	for grub-devel@gnu.org; Fri, 14 Aug 2015 11:20:59 -0400
+	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1ZQI6K-00067c-HX
+	for grub-devel@gnu.org; Fri, 14 Aug 2015 12:45:05 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <konrad.wilk@oracle.com>) id 1ZQGmk-0001Df-Ii
-	for grub-devel@gnu.org; Fri, 14 Aug 2015 11:20:52 -0400
-Received: from aserp1040.oracle.com ([141.146.126.69]:18197)
+	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1ZQI6F-0008RR-DL
+	for grub-devel@gnu.org; Fri, 14 Aug 2015 12:45:04 -0400
+Received: from mail.csclub.uwaterloo.ca ([129.97.134.52]:39131)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <konrad.wilk@oracle.com>) id 1ZQGmk-0001DR-DX
-	for grub-devel@gnu.org; Fri, 14 Aug 2015 11:20:46 -0400
-Received: from aserv0021.oracle.com (aserv0021.oracle.com [141.146.126.233])
-	by aserp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
-	ESMTP id t7EFKZW3020001
-	(version=TLSv1 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK);
-	Fri, 14 Aug 2015 15:20:35 GMT
-Received: from userv0122.oracle.com (userv0122.oracle.com [156.151.31.75])
-	by aserv0021.oracle.com (8.13.8/8.13.8) with ESMTP id t7EFKYA5002196
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=FAIL);
-	Fri, 14 Aug 2015 15:20:35 GMT
-Received: from abhmp0016.oracle.com (abhmp0016.oracle.com [141.146.116.22])
-	by userv0122.oracle.com (8.13.8/8.13.8) with ESMTP id t7EFKXkW004271;
-	Fri, 14 Aug 2015 15:20:34 GMT
-Received: from l.oracle.com (/10.137.176.158)
-	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Fri, 14 Aug 2015 08:20:33 -0700
-Received: by l.oracle.com (Postfix, from userid 1000)
-	id B91AF6A065C; Fri, 14 Aug 2015 11:20:31 -0400 (EDT)
-Date: Fri, 14 Aug 2015 11:20:31 -0400
-From: Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>
-To: Daniel Kiper <daniel.kiper@oracle.com>
-Subject: Re: [Xen-devel] [PATCH v2 22/23] x86: make Xen early boot code
-	relocatable
-Message-ID: <20150814152031.GA30421@l.oracle.com>
-References: <1437402558-7313-1-git-send-email-daniel.kiper@oracle.com>
-	<1437402558-7313-23-git-send-email-daniel.kiper@oracle.com>
-	<20150811164806.GB32231@l.oracle.com>
-	<20150814115205.GA8034@olila.local.net-space.pl>
+	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1ZQI6F-0008RH-9Q
+	for grub-devel@gnu.org; Fri, 14 Aug 2015 12:44:59 -0400
+Received: from caffeine.csclub.uwaterloo.ca (caffeine.csclub.uwaterloo.ca
+	[129.97.134.17])
+	by mail.csclub.uwaterloo.ca (Postfix) with SMTP id 4509720A1B
+	for <grub-devel@gnu.org>; Fri, 14 Aug 2015 12:44:57 -0400 (EDT)
+Received: by caffeine.csclub.uwaterloo.ca (sSMTP sendmail emulation);
+	Fri, 14 Aug 2015 12:44:57 -0400
+From: "Lennart Sorensen" <lsorense@csclub.uwaterloo.ca>
+Date: Fri, 14 Aug 2015 12:44:57 -0400
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: i386-pc target and no block lists
+Message-ID: <20150814164457.GN29198@csclub.uwaterloo.ca>
+References: <20150814122923.GA14446@aepfle.de>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20150814115205.GA8034@olila.local.net-space.pl>
+In-Reply-To: <20150814122923.GA14446@aepfle.de>
 User-Agent: Mutt/1.5.23 (2014-03-12)
-Content-Transfer-Encoding: quoted-printable
-X-Source-IP: aserv0021.oracle.com [141.146.126.233]
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
-X-Received-From: 141.146.126.69
-Cc: jgross@suse.com, grub-devel@gnu.org, keir@xen.org, ian.campbell@citrix.com,
-	stefano.stabellini@eu.citrix.com, andrew.cooper3@citrix.com,
-	gang.wei@intel.com, roy.franz@linaro.org, ning.sun@intel.com,
-	david.vrabel@citrix.com, jbeulich@suse.com, phcoder@gmail.com,
-	xen-devel@lists.xenproject.org, wei.liu2@citrix.com,
-	richard.l.maliszewski@intel.com, qiaowei.ren@intel.com, fu.wei@linaro.org
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
+X-Received-From: 129.97.134.52
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -66,114 +43,54 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 14 Aug 2015 15:20:59 -0000
+X-List-Received-Date: Fri, 14 Aug 2015 16:45:06 -0000
 
-> > >  trampoline_bios_setup:
-> > > +        mov     %ebp,%esi
-> > > +
-> > > +        /* Initialise GDT and basic data segments. */
-> > > +        add     %ebp,sym_offset(gdt_boot_descr_addr)(%esi)
-> > > +        lgdt    sym_offset(gdt_boot_descr)(%esi)
-> > > +
-> > > +        mov     $BOOT_DS,%ecx
-> > > +        mov     %ecx,%ds
-> > > +        mov     %ecx,%es
-> > > +        mov     %ecx,%fs
-> > > +        mov     %ecx,%gs
-> > > +        mov     %ecx,%ss
-> > > +
-> >
-> >
-> > The non-EFI boot path is now:
-> >
-> > start
-> >  \- __start
-> >      \- multiboot2_proto
-> >      |    jmp trampoline_bios_setup
-> >      |
-> >      \-and if not MB2: jmp trampoline_bios_setup.
-> >
-> >
-> > In here you tweak the GDT and reload the %ds - but during
-> > this call chain we do touch the %ds - via:
-> >
-> > __start+27>:        testb  $0x1,(%rbx)
-> > __start+30>:        cmovne 0x4(%rbx),%edx
-> >
-> > which is OK (as MB1 says that the %ds has to cover up to 4GB).
-> > But I wonder why the __start code had the segments reloaded so early?
-> > Was the bootloader not setting the proper segments?
->=20
-> This is very good question. I was asking myself about that thing at
-> least once. Sadly, I cannot find real explanation.
->=20
-> > Let me double-check what SYSLINUX's mboot.c32 does. Perhaps
-> > it had done something odd in the past.
->=20
-> Good idea!
+On Fri, Aug 14, 2015 at 02:29:23PM +0200, Olaf Hering wrote:
+> Last night I finally got around to update my grub1 chainloader to grub2.
+> During install of the bootloader I ran into this issue:
+> 
+> grub-install: warning: Embedding is not possible.  GRUB can only be installed in this setup by using blocklists.  However, blocklists are UNRELIABLE and their use is discouraged..
+> 
+> I think everyone just gets around this message by always passing
+> --do-it-anyway to grub2-install. At least the distro I'm using does
+> this.
+> 
+> But since the system I just reinstalled is still fresh I wonder what
+> needs to be done to avoid the --do-it-anyway option? Right now I can not
+> imagine how the partition/filesystem layout has to look like.
+> 
+> Olaf
+> 
+> 
+> esprimo:~ #  parted -s /dev/disk/by-id/wwn-0x50014ee2590ff8f9 unit s print
+> odel: ATA WDC WD6400BEVT-2 (scsi)
+> Disk /dev/sda: 1250263728s
+> Sector size (logical/physical): 512B/512B
+> Partition Table: msdos
+> 
+> Number  Start       End          Size         Type      File system     Flags
+>  1      2048s       4196351s     4194304s     primary   ext3            boot, type=83
+>  2      4196352s    6293503s     2097152s     primary   ext2            type=83
+>  3      6293504s    23070719s    16777216s    primary   linux-swap(v1)  type=82
+>  4      23070720s   1250263727s  1227193008s  extended                  lba, type=0f
+>  5      23072768s   111153151s   88080384s    logical   ext4            type=83
+>  6      111155200s  199235583s   88080384s    logical   fat32           type=83
+>  7      199237632s  287318015s   88080384s    logical   ext4            type=83
+>  8      287320064s  375400447s   88080384s    logical   ext3            type=83
+>  9      375402496s  463482879s   88080384s    logical   ext4            type=83
+> 10      463484928s  1250263727s  786778800s   logical   xfs             type=83
+> 
+> 
+> esprimo:~ # /usr/lib64/grub2-chainloader/sbin/grub-install --verbose /dev/disk/by-id/wwn-0x50014ee2590ff8f9-part1
 
-Nope, the mboot.c32 COMBOOT images are booted with:
+So instead of installing grub to a partition, install it to the disk,
+which will place it after the partition table in the almost 2048 sectors
+before the first partition.
 
-  %ds,%es,%fs,%gs : 32-bit data segment with zero base and 4GB limit =20
+Certainly Debian by default installs grub to the MBR (aka the disk),
+not to the partition.  I would be surprised if any other distribution
+does it differently.
 
-So that is OK. Perhaps this code used to be shared with trampoline
-startup and got copied over.
-
-Anyhow not worried about it.
-
-.. snip..
-> > > +        /* Initialize %fs and later use it to access Xen data if p=
-ossible. */
-> > > +        mov     $BOOT_FS,%edx
-> > > +        mov     %edx,%fs
-> > > +
-> >
-> > We just modified the GDT. Should we reload it (lgdt?)?
->=20
-> I do not think it is needed.
->=20
-> Intel 64 and IA-32 Architectures Software Developer=E2=80=99s Manual,
-> Volume 2 (2A, 2B & 2C): Instruction Set Reference, A-Z says:
->=20
-> LGDT ... Loads the values in the source operand into the global
-> descriptor table register (GDTR)...
->=20
-> ...and ...
->=20
-> MOV ... If the destination operand is a segment register (DS, ES,
-> FS, GS, or SS), the source operand must be a valid segment selector.
-> In protected mode, moving a segment selector into a segment register
-> automatically causes the segment descriptor information associated
-> with that segment selector to be loaded into the hidden (shadow) part
-> of the segment register. While loading this information, the segment
-
-.. snip..
-> "shadow register.") When a segment selector is loaded into the visible
-> part of a segment register, the processor also loads the hidden part
-> of the segment register with the base address, segment limit, and acces=
-s
-> control information from the segment descriptor pointed to by the segme=
-nt
-> selector. The information cached in the segment register (visible and
-
-Excellent!
-
-> hidden) allows the processor to translate addresses without taking
-> extra bus cycles to read the base address and limit from the segment
-> descriptor. In systems in which multiple processors have access to the
-> same descriptor tables, it is the responsibility of software to reload
-> the segment registers when the descriptor tables are modified (side not=
-e:
-> GDTR reload is not required! probably the same applies to UP systems
-> and if CPU update own active GDT). If this is not done, an old segment
-> descriptor cached in a segment register might be used after its
-> memory-resident version has been modified.
->=20
-> AIUI, only GDT address and limit are loaded into GDTR when lgdt is exec=
-uted.
-> Segment descriptor is loaded directly from memory into segment register
-> (hiden part) only when relevant load instruction is used (e.g. mov %edx=
-,%fs).
-
-Yeey!
+-- 
+Len Sorensen
 
