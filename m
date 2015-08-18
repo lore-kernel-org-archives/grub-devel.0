@@ -1,55 +1,45 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ZRfZ6-000207-5E
-	for mharc-grub-devel@gnu.org; Tue, 18 Aug 2015 08:00:28 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:49566)
+	id 1ZRfjb-0002nx-0d
+	for mharc-grub-devel@gnu.org; Tue, 18 Aug 2015 08:11:19 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:54330)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1ZRfZ2-0001tC-G7
-	for grub-devel@gnu.org; Tue, 18 Aug 2015 08:00:25 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1ZRfjU-0002d3-KC
+	for grub-devel@gnu.org; Tue, 18 Aug 2015 08:11:16 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1ZRfYx-0000hx-Q0
-	for grub-devel@gnu.org; Tue, 18 Aug 2015 08:00:24 -0400
-Received: from aserp1040.oracle.com ([141.146.126.69]:50645)
+	(envelope-from <arvidjaar@gmail.com>) id 1ZRfjT-0007oo-T5
+	for grub-devel@gnu.org; Tue, 18 Aug 2015 08:11:12 -0400
+Received: from mail-oi0-x232.google.com ([2607:f8b0:4003:c06::232]:36163)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1ZRfYx-0000hq-9I
-	for grub-devel@gnu.org; Tue, 18 Aug 2015 08:00:19 -0400
-Received: from aserv0022.oracle.com (aserv0022.oracle.com [141.146.126.234])
-	by aserp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
-	ESMTP id t7IC0A3K020013
-	(version=TLSv1 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK);
-	Tue, 18 Aug 2015 12:00:11 GMT
-Received: from userv0122.oracle.com (userv0122.oracle.com [156.151.31.75])
-	by aserv0022.oracle.com (8.13.8/8.13.8) with ESMTP id t7IC09Db020869
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=FAIL);
-	Tue, 18 Aug 2015 12:00:09 GMT
-Received: from abhmp0019.oracle.com (abhmp0019.oracle.com [141.146.116.25])
-	by userv0122.oracle.com (8.13.8/8.13.8) with ESMTP id t7IC08hp023648;
-	Tue, 18 Aug 2015 12:00:08 GMT
-Received: from olila.local.net-space.pl (/10.175.196.216)
-	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Tue, 18 Aug 2015 05:00:08 -0700
-Date: Tue, 18 Aug 2015 14:00:01 +0200
-From: Daniel Kiper <daniel.kiper@oracle.com>
-To: Jan Beulich <JBeulich@suse.com>
-Subject: Re: [PATCH v2 08/23] x86: add multiboot2 protocol support
-Message-ID: <20150818120001.GC7143@olila.local.net-space.pl>
-References: <1437402558-7313-1-git-send-email-daniel.kiper@oracle.com>
-	<1437402558-7313-9-git-send-email-daniel.kiper@oracle.com>
-	<55D3052A020000780009B93F@prv-mh.provo.novell.com>
+	(envelope-from <arvidjaar@gmail.com>) id 1ZRfjT-0007od-HZ
+	for grub-devel@gnu.org; Tue, 18 Aug 2015 08:11:11 -0400
+Received: by oiev193 with SMTP id v193so98187251oie.3
+	for <grub-devel@gnu.org>; Tue, 18 Aug 2015 05:11:10 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	bh=V3sKmKBgGj0rEn8UEP/ycTv42NA7Uffuqyr99nxoHRk=;
+	b=Tw6komZBestq3E/fwK7T7mRdhreaAemQvSf6fU3XStPgiDtw5HWE07JMVIEgIgWr1T
+	0+WiM9LhXsSIv3M2IOn+5sM0vUQcQ28F8/dHlcVEkEVUBXf6enL7/uwK1FvmbwpHSp4E
+	h20/wBpvGcN9x+0I25B7CT0PPUhccHhIRArTkFPb7V7px48mnRuXmd2S4aUcjBmo7E8R
+	ksoYyzy3FVHxcl/25ypa2scOwzMZzyDA3nY/Mv7vBPO8Lh+K7CKJ1jh0Vpx2FX2eMAgr
+	8zz5jvsVF2CDmJdvpIOcPpheeVVIcuK3PhZKRY5u9Sq1HHU9rjUYKLiP1jOMWOvXvby5
+	eyIw==
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <55D3052A020000780009B93F@prv-mh.provo.novell.com>
-User-Agent: Mutt/1.5.21 (2010-09-15)
-X-Source-IP: aserv0022.oracle.com [141.146.126.234]
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
-X-Received-From: 141.146.126.69
-Cc: Juergen Gross <JGross@suse.com>, grub-devel@gnu.org, wei.liu2@citrix.com,
-	ian.campbell@citrix.com, stefano.stabellini@eu.citrix.com,
-	andrew.cooper3@citrix.com, roy.franz@linaro.org,
-	ning.sun@intel.com, david.vrabel@citrix.com, phcoder@gmail.com,
-	xen-devel@lists.xenproject.org, qiaowei.ren@intel.com,
-	keir@xen.org, richard.l.maliszewski@intel.com,
-	gang.wei@intel.com, fu.wei@linaro.org
+X-Received: by 10.202.77.78 with SMTP id a75mr5418237oib.32.1439899870829;
+	Tue, 18 Aug 2015 05:11:10 -0700 (PDT)
+Received: by 10.202.224.139 with HTTP; Tue, 18 Aug 2015 05:11:10 -0700 (PDT)
+In-Reply-To: <1439847705.3248.24.camel@users.sourceforge.net>
+References: <1439847705.3248.24.camel@users.sourceforge.net>
+Date: Tue, 18 Aug 2015 15:11:10 +0300
+Message-ID: <CAA91j0Uns0UO3u3NAeepCtAQ+fuadvfzGWqBo2UOz+AsEpybqw@mail.gmail.com>
+Subject: Re: Keyboard not working with QEMU and coreboot and GRUB payload
+From: Andrei Borzenkov <arvidjaar@gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2607:f8b0:4003:c06::232
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -62,55 +52,20 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 18 Aug 2015 12:00:25 -0000
+X-List-Received-Date: Tue, 18 Aug 2015 12:11:17 -0000
 
-On Tue, Aug 18, 2015 at 02:12:58AM -0600, Jan Beulich wrote:
-> >>> On 20.07.15 at 16:29, <daniel.kiper@oracle.com> wrote:
-
-[...]
-
-> > @@ -119,10 +213,11 @@ __start:
-> >
-> >          /* Save the Multiboot info struct (after relocation) for later use. */
-> >          mov     $sym_phys(cpu0_stack)+1024,%esp
-> > +        push    %eax                /* Multiboot magic. */
-> >          push    %ebx                /* Multiboot information address. */
-> >          push    %ecx                /* Boot trampoline address. */
-> >          call    reloc
-> > -        add     $8,%esp             /* Remove reloc() args from stack. */
-> > +        add     $12,%esp            /* Remove reloc() args from stack. */
+On Tue, Aug 18, 2015 at 12:41 AM, Paul Menzel
+<paulepanter@users.sourceforge.net> wrote:
+> Dear GRUB folks,
 >
-> The latest now it becomes clear that the arguments passed are
-> kind of backwards: One would expect the qualifying value (i.e.
-> the magic) to come first, then the info pointer, and last the
-> trampoline address.
-
-Yep, you are right. However, I wanted to avoid changing order of arguments
-to not confuse reader. If you wish I can change that thing.
-
-[...]
-
-> > +        case MULTIBOOT2_TAG_TYPE_MMAP:
-> > +            mbi_out->flags |= MBI_MEMMAP;
-> > +            mbi_out->mmap_length = get_mb2_data(tag, multiboot2_tag_mmap_t, size);
-> > +            mbi_out->mmap_length -= sizeof(multiboot2_tag_mmap_t);
-> > +            mbi_out->mmap_length += sizeof(((multiboot2_tag_mmap_t){0}).entries);
 >
-> Afaict this sizeof() evaluates to zero. And even if it didn't I can't see
-> what the line is good for.
+> just a note that using QEMU with coreboot and GRUB payload, I am unable
+> to enter anything.
+>
+> Using libpayload based payloads, the keyboard works, so I think it=E2=80=
+=99s
+> GRUB related.
+>
 
-Right, I have missed that. However, if it does not evaluate to zero then
-you must add back relevant number of entries which you subtracted one
-line above. Otherwise count of entries will be incorrect.
-
-[...]
-
-> Dropping the "static" would permit to also drop the "used" attribute.
-> Since it was that way before, why didn't you keep it that way?
-
-Yep, but I do not like this solution. Lack of static suggests that this function
-is used elsewhere. I prefer to explicitly say that there are not external users
-of that function and silence compiler warnings with __used.
-
-Daniel
+Does it work with any earlier GRUB version?
 
