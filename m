@@ -1,49 +1,34 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ZRUMh-0003wg-Ck
-	for mharc-grub-devel@gnu.org; Mon, 17 Aug 2015 20:02:55 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:44084)
+	id 1ZRc1A-000240-6z
+	for mharc-grub-devel@gnu.org; Tue, 18 Aug 2015 04:13:12 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:45212)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1ZRSWH-0006v9-I0
-	for grub-devel@gnu.org; Mon, 17 Aug 2015 18:04:42 -0400
+	(envelope-from <JBeulich@suse.com>) id 1ZRc16-00021A-CJ
+	for grub-devel@gnu.org; Tue, 18 Aug 2015 04:13:10 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1ZRSWE-0004VG-7P
-	for grub-devel@gnu.org; Mon, 17 Aug 2015 18:04:41 -0400
-Received: from aserp1040.oracle.com ([141.146.126.69]:42203)
+	(envelope-from <JBeulich@suse.com>) id 1ZRc11-0000H1-Kt
+	for grub-devel@gnu.org; Tue, 18 Aug 2015 04:13:08 -0400
+Received: from prv-mh.provo.novell.com ([137.65.248.74]:51159)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1ZRSWE-0004V8-11
-	for grub-devel@gnu.org; Mon, 17 Aug 2015 18:04:38 -0400
-Received: from aserv0021.oracle.com (aserv0021.oracle.com [141.146.126.233])
-	by aserp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
-	ESMTP id t7HM3wjN009674
-	(version=TLSv1 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK);
-	Mon, 17 Aug 2015 22:03:58 GMT
-Received: from userv0121.oracle.com (userv0121.oracle.com [156.151.31.72])
-	by aserv0021.oracle.com (8.13.8/8.13.8) with ESMTP id t7HM3v0a032679
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=FAIL);
-	Mon, 17 Aug 2015 22:03:57 GMT
-Received: from abhmp0003.oracle.com (abhmp0003.oracle.com [141.146.116.9])
-	by userv0121.oracle.com (8.13.8/8.13.8) with ESMTP id t7HM3t8C030654;
-	Mon, 17 Aug 2015 22:03:55 GMT
-Received: from olila.local.net-space.pl (/10.175.212.25)
-	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Mon, 17 Aug 2015 15:03:54 -0700
-Date: Tue, 18 Aug 2015 00:03:48 +0200
-From: Daniel Kiper <daniel.kiper@oracle.com>
-To: Jan Beulich <JBeulich@suse.com>
-Subject: Re: [PATCH v2 05/23] x86/boot/reloc: create generic alloc and copy
-	functions
-Message-ID: <20150817220348.GB7143@olila.local.net-space.pl>
+	(envelope-from <JBeulich@suse.com>) id 1ZRc11-0000Gx-CW
+	for grub-devel@gnu.org; Tue, 18 Aug 2015 04:13:03 -0400
+Received: from INET-PRV-MTA by prv-mh.provo.novell.com
+	with Novell_GroupWise; Tue, 18 Aug 2015 02:13:02 -0600
+Message-Id: <55D3052A020000780009B93F@prv-mh.provo.novell.com>
+X-Mailer: Novell GroupWise Internet Agent 14.0.1 
+Date: Tue, 18 Aug 2015 02:12:58 -0600
+From: "Jan Beulich" <JBeulich@suse.com>
+To: "Daniel Kiper" <daniel.kiper@oracle.com>
+Subject: Re: [PATCH v2 08/23] x86: add multiboot2 protocol support
 References: <1437402558-7313-1-git-send-email-daniel.kiper@oracle.com>
-	<1437402558-7313-6-git-send-email-daniel.kiper@oracle.com>
-	<55D21F3E020000780009B716@prv-mh.provo.novell.com>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+	<1437402558-7313-9-git-send-email-daniel.kiper@oracle.com>
+In-Reply-To: <1437402558-7313-9-git-send-email-daniel.kiper@oracle.com>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: quoted-printable
 Content-Disposition: inline
-In-Reply-To: <55D21F3E020000780009B716@prv-mh.provo.novell.com>
-User-Agent: Mutt/1.5.21 (2010-09-15)
-X-Source-IP: aserv0021.oracle.com [141.146.126.233]
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
-X-Received-From: 141.146.126.69
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
+X-Received-From: 137.65.248.74
 Cc: Juergen Gross <JGross@suse.com>, grub-devel@gnu.org, wei.liu2@citrix.com,
 	ian.campbell@citrix.com, stefano.stabellini@eu.citrix.com,
 	andrew.cooper3@citrix.com, roy.franz@linaro.org,
@@ -63,50 +48,274 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 18 Aug 2015 00:02:50 -0000
+X-List-Received-Date: Tue, 18 Aug 2015 08:13:10 -0000
 
-On Mon, Aug 17, 2015 at 09:51:58AM -0600, Jan Beulich wrote:
-> >>> On 20.07.15 at 16:29, <daniel.kiper@oracle.com> wrote:
-> > Create generic alloc and copy functions. We need
-> > separate tools for memory allocation and copy to
-> > provide multiboot2 protocol support.
-> >
-> > Signed-off-by: Daniel Kiper <daniel.kiper@oracle.com>
-> > Reviewed-by: Andrew Cooper <andrew.cooper3@citrix.com>
-> > ---
-> > v2 - suggestions/fixes:
-> >    - generalize new functions names
-> >      (suggested by Jan Beulich),
-> >    - reduce number of casts
-> >      (suggested by Jan Beulich).
->
-> This contradicts retaining Andrew's R-b tag. Please remember to
-> drop tags for everything you make non-trivial changes to.
+>>> On 20.07.15 at 16:29, <daniel.kiper@oracle.com> wrote:
+> v2 - not fixed yet:
+>    - dynamic dependency generation for xen/arch/x86/boot/reloc.S;
+>      this requires more work; I am not sure that it pays because
+>      potential patch requires more changes than addition of just
+>      multiboot2.h to Makefile
+>      (suggested by Jan Beulich),
 
-OK.
+With the compiler.h inclusion done I don't think this is as necessary
+anymore as it was previously.
 
-> > @@ -55,50 +56,64 @@ static void *reloc_mbi_struct(void *old, unsigned int bytes)
-> >      "    sub  %1,%0                   \n"
-> >      "    and  $~15,%0                 \n"
-> >      "    mov  %0,alloc-1b(%%edx)      \n"
-> > -    "    mov  %0,%%edi                \n"
-> > -    "    rep  movsb                   \n"
-> > -       : "=&r" (new), "+c" (bytes), "+S" (old)
-> > -	: : "edx", "edi", "memory");
-> > -    return new;
-> > +       : "=&r" (s) : "r" (bytes) : "edx", "memory");
->
-> Can't "bytes" use a simple "g" constraint now?
+>    - isolated/stray __packed attribute usage for multiboot2_memory_map_t
+>      (suggested by Jan Beulich).
 
-Works...
+This one I don't, however, see why you didn't address. And with
+un-addressed issues I think you should have tagged this RFC).
 
-> Preferably (i.e. if correct) this changed
+> @@ -19,6 +20,28 @@
+>  #define BOOT_PSEUDORM_CS 0x0020
+>  #define BOOT_PSEUDORM_DS 0x0028
+> =20
+> +#define MB2_HT(name)      (MULTIBOOT2_HEADER_TAG_##name)
+> +#define MB2_TT(name)      (MULTIBOOT2_TAG_TYPE_##name)
+> +
+> +        .macro mb2ht_args arg, args:vararg
 
-..., so, I will change that.
+Please make sure the oldest binutils we support allow for this
+(introduced in 2.17; the oldest supported SLE seems to have it,
+but I'm not sure about RHEL).
 
-> Acked-by: Jan Beulich <jbeulich@suse.com>
+> +        .long \arg
+> +        .ifnb \args
+> +        mb2ht_args \args
+> +        .endif
+> +        .endm
+> +
+> +        .macro mb2ht_init type, req, args:vararg
+> +        .align MULTIBOOT2_TAG_ALIGN
+> +        0:
 
-Thanks!
+Labels belong in the first column. Also I generally recommend against
+using numeric labels in macros (due to the risk of conflict with label
+uses around the macro use sites) - use \@ instead to make labels
+unique (again provided the oldest supported binutils handle this).
 
-Daniel
+> @@ -119,10 +213,11 @@ __start:
+> =20
+>          /* Save the Multiboot info struct (after relocation) for later =
+use. */
+>          mov     $sym_phys(cpu0_stack)+1024,%esp
+> +        push    %eax                /* Multiboot magic. */
+>          push    %ebx                /* Multiboot information address. =
+*/
+>          push    %ecx                /* Boot trampoline address. */
+>          call    reloc
+> -        add     $8,%esp             /* Remove reloc() args from stack. =
+*/
+> +        add     $12,%esp            /* Remove reloc() args from stack. =
+*/
+
+The latest now it becomes clear that the arguments passed are
+kind of backwards: One would expect the qualifying value (i.e.
+the magic) to come first, then the info pointer, and last the
+trampoline address.
+
+> @@ -86,12 +104,12 @@ static u32 copy_string(u32 src)
+>      return copy_mem(src, p - src + 1);
+>  }
+> =20
+> -multiboot_info_t *reloc(u32 mbi_in)
+> +static multiboot_info_t *mbi_mbi(void *mbi_in)
+
+I don't see why this needs to become a pointer all of the sudden, ...
+
+>  {
+>      int i;
+>      multiboot_info_t *mbi_out;
+> =20
+> -    mbi_out =3D (multiboot_info_t *)copy_mem(mbi_in, sizeof(*mbi_out));
+> +    mbi_out =3D (multiboot_info_t *)copy_mem((u32)mbi_in, sizeof(*mbi_ou=
+t));
+
+... adding back a cast that we'd better avoid here.
+
+> @@ -127,3 +145,123 @@ multiboot_info_t *reloc(u32 mbi_in)
+> =20
+>      return mbi_out;
+>  }
+> +
+> +static multiboot_info_t *mbi2_mbi(void *mbi_in)
+
+Why not "const multiboot2_fixed_t *"?
+
+> +{
+> +    /* Do not complain that mbi_out_mods is not initialized. */
+> +    module_t *mbi_out_mods =3D (module_t *)0;
+> +    memory_map_t *mmap_dst;
+> +    multiboot2_memory_map_t *mmap_src;
+
+const
+
+> +    multiboot2_tag_t *tag;
+
+const?
+
+> +    multiboot_info_t *mbi_out;
+> +    u32 ptr;
+> +    unsigned int i, mod_idx =3D 0;
+> +
+> +    mbi_out =3D (multiboot_info_t *)alloc_mem(sizeof(*mbi_out));
+> +    zero_mem((u32)mbi_out, sizeof(*mbi_out));
+
+Please avoid one of the two casts (e.g. by using "ptr" as intermediate
+storage for the alloc_mem() result.
+
+> +
+> +    /* Skip Multiboot2 information fixed part. */
+> +    tag =3D mbi_in + sizeof(multiboot2_fixed_t);
+> +
+> +    for ( ; ; )
+> +    {
+> +        if ( tag->type =3D=3D MULTIBOOT2_TAG_TYPE_MODULE )
+> +            ++mbi_out->mods_count;
+> +        else if ( tag->type =3D=3D MULTIBOOT2_TAG_TYPE_END )
+> +        {
+> +            mbi_out->flags =3D MBI_MODULES;
+> +            mbi_out->mods_addr =3D alloc_mem(mbi_out->mods_count * =
+sizeof(module_t));
+> +            mbi_out_mods =3D (module_t *)mbi_out->mods_addr;
+
+Even if we don't expect Xen to be booted without any modules,
+wouldn't you better do this only when mbi_out->mods_count > 0?
+
+> +            break;
+> +        }
+> +
+> +        /* Go to next Multiboot2 information tag. */
+> +        tag =3D (multiboot2_tag_t *)(ALIGN_UP((u32)tag + tag->size, =
+MULTIBOOT2_TAG_ALIGN));
+
+Please drop the stray pair of parentheses around the invocation of
+ALIGN_UP(). Also - long line.
+
+> +        /* Check Multiboot2 information total size just in case. */
+> +	if ( (void *)tag - mbi_in >=3D ((multiboot2_fixed_t *)mbi_in)->tota=
+l_size )
+
+Hard tab.
+
+> +            break;
+> +    }
+> +
+> +    /* Skip Multiboot2 information fixed part. */
+> +    tag =3D mbi_in + sizeof(multiboot2_fixed_t);
+> +
+> +    for ( ; ; )
+> +    {
+> +        switch ( tag->type )
+> +        {
+> +        case MULTIBOOT2_TAG_TYPE_BOOT_LOADER_NAME:
+> +            mbi_out->flags |=3D MBI_LOADERNAME;
+> +            ptr =3D (u32)get_mb2_data(tag, multiboot2_tag_string_t, =
+string);
+
+Please consider adding a get_mb2_string() wrapping get_mb2_data()
+but eliminating the recurring casts from all use sites.
+
+> +            mbi_out->boot_loader_name =3D copy_string(ptr);
+> +            break;
+> +
+> +        case MULTIBOOT2_TAG_TYPE_CMDLINE:
+> +            mbi_out->flags |=3D MBI_CMDLINE;
+> +            ptr =3D (u32)get_mb2_data(tag, multiboot2_tag_string_t, =
+string);
+> +            mbi_out->cmdline =3D copy_string(ptr);
+> +            break;
+> +
+> +        case MULTIBOOT2_TAG_TYPE_BASIC_MEMINFO:
+> +            mbi_out->flags |=3D MBI_MEMLIMITS;
+> +            mbi_out->mem_lower =3D get_mb2_data(tag, multiboot2_tag_basi=
+c_meminfo_t, mem_lower);
+> +            mbi_out->mem_upper =3D get_mb2_data(tag, multiboot2_tag_basi=
+c_meminfo_t, mem_upper);
+> +            break;
+> +
+> +        case MULTIBOOT2_TAG_TYPE_MMAP:
+> +            mbi_out->flags |=3D MBI_MEMMAP;
+> +            mbi_out->mmap_length =3D get_mb2_data(tag, multiboot2_tag_mm=
+ap_t, size);
+> +            mbi_out->mmap_length -=3D sizeof(multiboot2_tag_mmap_t);
+> +            mbi_out->mmap_length +=3D sizeof(((multiboot2_tag_mmap_t){0}=
+).entries);
+
+Afaict this sizeof() evaluates to zero. And even if it didn't I can't see
+what the line is good for.
+
+> +            mbi_out->mmap_length /=3D get_mb2_data(tag, multiboot2_tag_m=
+map_t, entry_size);
+> +            mbi_out->mmap_length *=3D sizeof(memory_map_t);
+> +
+> +            mbi_out->mmap_addr =3D alloc_mem(mbi_out->mmap_length);
+> +
+> +            mmap_src =3D get_mb2_data(tag, multiboot2_tag_mmap_t, =
+entries);
+> +            mmap_dst =3D (memory_map_t *)mbi_out->mmap_addr;
+> +
+> +            for ( i =3D 0; i < mbi_out->mmap_length / sizeof(memory_map_=
+t); ++i )
+> +            {
+> +                mmap_dst[i].size =3D sizeof(memory_map_t);
+> +                mmap_dst[i].size -=3D sizeof(((memory_map_t){0}).size);
+> +                mmap_dst[i].base_addr_low =3D (u32)mmap_src[i].addr;
+> +                mmap_dst[i].base_addr_high =3D (u32)(mmap_src[i].addr =
+>> 32);
+> +                mmap_dst[i].length_low =3D (u32)mmap_src[i].len;
+> +                mmap_dst[i].length_high =3D (u32)(mmap_src[i].len >> =
+32);
+> +                mmap_dst[i].type =3D mmap_src[i].type;
+> +            }
+
+So in the calculations ahead of the loop you're careful to honor
+entry_size. Why do you ignore it in the loop (assuming entry_size =3D=3D
+sizeof(multiboot2_memory_map_t))?
+
+> +            break;
+> +
+> +        case MULTIBOOT2_TAG_TYPE_MODULE:
+> +            mbi_out_mods[mod_idx].mod_start =3D get_mb2_data(tag, =
+multiboot2_tag_module_t, mod_start);
+> +            mbi_out_mods[mod_idx].mod_end =3D get_mb2_data(tag, =
+multiboot2_tag_module_t, mod_end);
+
+Long lines. Also by now the redundancy of the multiboot2_tag_ prefix
+and the _t suffix in each of the invocations tells us that it would be
+quite nice if attaching them to the actually relevant part of the name
+would better be done inside the macro.
+
+> +            ptr =3D (u32)get_mb2_data(tag, multiboot2_tag_module_t, =
+cmdline);
+> +            mbi_out_mods[mod_idx].string =3D copy_string(ptr);
+> +            mbi_out_mods[mod_idx].reserved =3D 0;
+> +            ++mod_idx;
+> +            break;
+> +
+> +        case MULTIBOOT2_TAG_TYPE_END:
+> +            return mbi_out;
+> +
+> +        default:
+> +            break;
+> +        }
+> +
+> +        /* Go to next Multiboot2 information tag. */
+> +        tag =3D (multiboot2_tag_t *)(ALIGN_UP((u32)tag + tag->size, =
+MULTIBOOT2_TAG_ALIGN));
+> +
+> +        /* Check Multiboot2 information total size just in case. */
+> +	if ( (void *)tag - mbi_in >=3D ((multiboot2_fixed_t *)mbi_in)->tota=
+l_size )
+
+Hard tab again.
+
+> +static multiboot_info_t __attribute__((__used__)) *reloc(void *mbi_in, =
+u32 mb_magic)
+
+Dropping the "static" would permit to also drop the "used" attribute.
+Since it was that way before, why didn't you keep it that way?
+
+Jan
 
