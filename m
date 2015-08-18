@@ -1,60 +1,47 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ZRlVx-00046A-TQ
-	for mharc-grub-devel@gnu.org; Tue, 18 Aug 2015 14:21:37 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:51468)
+	id 1ZRm3T-0003Pr-Js
+	for mharc-grub-devel@gnu.org; Tue, 18 Aug 2015 14:56:15 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:35324)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <prvs=5672d1558d=jbacik@fb.com>) id 1ZRlVr-000450-B7
-	for grub-devel@gnu.org; Tue, 18 Aug 2015 14:21:36 -0400
+	(envelope-from <dann.frazier@canonical.com>) id 1ZRm3Q-0003Kn-Cm
+	for grub-devel@gnu.org; Tue, 18 Aug 2015 14:56:14 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <prvs=5672d1558d=jbacik@fb.com>) id 1ZRlVo-0004Ra-H9
-	for grub-devel@gnu.org; Tue, 18 Aug 2015 14:21:31 -0400
-Received: from mx0b-00082601.pphosted.com ([67.231.153.30]:2273)
+	(envelope-from <dann.frazier@canonical.com>) id 1ZRm3N-00071h-3x
+	for grub-devel@gnu.org; Tue, 18 Aug 2015 14:56:12 -0400
+Received: from mail-yk0-f171.google.com ([209.85.160.171]:33220)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <prvs=5672d1558d=jbacik@fb.com>) id 1ZRlVo-0004RH-Am
-	for grub-devel@gnu.org; Tue, 18 Aug 2015 14:21:28 -0400
-Received: from pps.filterd (m0004060 [127.0.0.1])
-	by mx0b-00082601.pphosted.com (8.14.5/8.14.5) with SMTP id
-	t7IHkbA5014151; Tue, 18 Aug 2015 10:49:21 -0700
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=fb.com;
-	h=message-id : date : from :
-	mime-version : to : subject : references : in-reply-to : content-type :
-	content-transfer-encoding; s=facebook;
-	bh=KCp8ge2zmNXSASh2Oz6Xj3vG/ZKSJNI/m7mBbS/a1Co=;
-	b=L+bf0FJLIbUaw0kCOvxf1l/BRIx3ZmtUDietWvORvjcfvOvnDg9DVdWT6xZy0q8saBrZ
-	ql9s04rcAb7YzivkyaURxhBpn0mm7HZ73oOC1GQbVs1es+5Tdl2fQwUPoFAQxnJpudeQ
-	0eDHRtJhKCqzr1F/kUxUImLxxMSB2Qg/YtM= 
-Received: from mail.thefacebook.com ([199.201.64.23])
-	by mx0b-00082601.pphosted.com with ESMTP id 1wc8c6rbuf-2
-	(version=TLSv1/SSLv3 cipher=AES128-SHA bits=128 verify=NOT);
-	Tue, 18 Aug 2015 10:49:21 -0700
-Received: from localhost.localdomain (192.168.52.123) by mail.thefacebook.com
-	(192.168.16.20) with Microsoft SMTP Server (TLS) id 14.3.195.1;
-	Tue, 18 Aug 2015 10:48:26 -0700
-Message-ID: <55D36FE4.4010506@fb.com>
-Date: Tue, 18 Aug 2015 10:48:20 -0700
-From: Josef Bacik <jbacik@fb.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:31.0) Gecko/20100101 Thunderbird/31.7.0
+	(envelope-from <dann.frazier@canonical.com>) id 1ZRm3M-0006zv-VE
+	for grub-devel@gnu.org; Tue, 18 Aug 2015 14:56:09 -0400
+Received: by ykll84 with SMTP id l84so104562063ykl.0
+	for <grub-devel@gnu.org>; Tue, 18 Aug 2015 11:56:08 -0700 (PDT)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20130820;
+	h=x-gm-message-state:mime-version:in-reply-to:references:date
+	:message-id:subject:from:to:content-type;
+	bh=+A8nAJrdG/k8TPZX3l+7vXp/Nxf/NHvNnbQ9YM1V//o=;
+	b=WQvuwaWQul9CwXsOhn5hJ5ZYy8OcLixtZHLefF0ViqagkEStOq1MEh3B1GTP4S+CnJ
+	+nt6+HPOPdXKgFciSuQEBNAiKg9mF21MIukpDGDBLUbj9JYUr7o89u72PCWp1H0odsfW
+	7tuvvY/dVGVMD5P2fLf+Pik2YPIH/4UiTZ9UVNQP/2h6DGb3VFoVtCe3jxruVzMcOcF3
+	rzN1Qmy7qqj+kv+tjSJ2gStAVuJODKEPnDbszceJXSX2i7AshI1xTm/Th7yb9iUDFxYC
+	dIvI/nlHEhSFmcMGKYNicbbkOpYZBN/chp22aPfJCs0LaN1UnaoIYVqxBdOMHAm4WPdw
+	CPxA==
+X-Gm-Message-State: ALoCoQmu6Eo5bSdJtOJ6ULP2FeVCr0W4X7Ckbd/xjZfRayU59lSoYCoECBqmu3dEWBkRuidGwl7f
 MIME-Version: 1.0
-To: Andrei Borzenkov <arvidjaar@gmail.com>, The development of GNU GRUB
-	<grub-devel@gnu.org>, <kernel-team@fb.com>
-Subject: Re: [PATCH] tcp: add window scaling support
-References: <1439395075-3225623-1-git-send-email-jbacik@fb.com>
-	<55D20894.2010605@gmail.com>
-In-Reply-To: <55D20894.2010605@gmail.com>
-Content-Type: text/plain; charset="utf-8"; format=flowed
-X-Originating-IP: [192.168.52.123]
-X-Proofpoint-Spam-Reason: safe
-X-FB-Internal: Safe
-X-Proofpoint-Virus-Version: vendor=fsecure engine=2.50.10432:5.14.151, 1.0.33,
-	0.0.0000
-	definitions=2015-08-18_09:2015-08-18, 2015-08-18,
-	1970-01-01 signatures=0
-Content-Transfer-Encoding: quoted-printable
-X-MIME-Autoconverted: from 8bit to quoted-printable by
-	mx0b-00082601.pphosted.com id t7IHkbA5014151
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x
-X-Received-From: 67.231.153.30
+X-Received: by 10.129.90.196 with SMTP id o187mr8649845ywb.32.1439924167892;
+	Tue, 18 Aug 2015 11:56:07 -0700 (PDT)
+Received: by 10.37.29.194 with HTTP; Tue, 18 Aug 2015 11:56:07 -0700 (PDT)
+In-Reply-To: <CAKcyEGoSBs1=Ze7Oe0f5ciQFcSCadM4Ta6ABzyG_xOO8ieQ-LA@mail.gmail.com>
+References: <20150818173044.GA2020@fluid.dannf>
+	<CAKcyEGoSBs1=Ze7Oe0f5ciQFcSCadM4Ta6ABzyG_xOO8ieQ-LA@mail.gmail.com>
+Date: Tue, 18 Aug 2015 12:56:07 -0600
+Message-ID: <CALdTtnv-uhEKm9Jd1aN=roUXfvye02F6nNed=ByXYg2y3MF4DA@mail.gmail.com>
+Subject: Re: [PATCH] [RFC] Add exitcode support
+From: Dann Frazier <dann.frazier@canonical.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset=UTF-8
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+	[fuzzy]
+X-Received-From: 209.85.160.171
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -67,128 +54,464 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 18 Aug 2015 18:21:36 -0000
+X-List-Received-Date: Tue, 18 Aug 2015 18:56:14 -0000
 
-On 08/17/2015 09:15 AM, Andrei Borzenkov wrote:
-> 12.08.2015 18:57, Josef Bacik =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
->> Sometimes we have to provision boxes across regions, such as
->> California to
->> Sweden.  The http server has a 10 minute timeout, so if we can't get
->> our 250mb
->> image transferred fast enough our provisioning fails, which is not
->> ideal.  So
->> add tcp window scaling on open connections and set the window size to
->> 1mb.  With
->> this change we're able to get higher sustained transfers between
->> regions and can
->> transfer our image in well below 10 minutes.  Without this patch we'd
->> time out
->> every time halfway through the transfer.  Thanks,
+On Tue, Aug 18, 2015 at 12:03 PM, Ben Hildred <42656e@gmail.com> wrote:
+> I only briefly scanned this, but this is cool (at least the idea is
+> something I want to see implemented everywhere it makes sense to do so).
+
+Cool, thanks for the feedback :)
+
+> Just one humdinger of a question: does efi assume nonzero is an error? Does
+> platform X assume a  nonzero exit is an error? Do we want to assume nonzero
+> is an error? What do we do when these assumptions do not agree?
+
+This is the reason for the GRUB_EXITCODE abstraction. I thought we
+could abstract out the behaviors users would like to request (e.g.,
+try the next boot device, halt, report an error, etc), and then map
+those to the proper behavior for the underlying platform (if
+supported). Right now I've implemented two behaviors:
+
+  - GRUB_EXITCODE_NONE, which retains existing behavior
+  - GRUB_EXITCODE_NEXT (aka exit 1), meaning try the next
+firmware-defined boot device.
+
+Perhaps this should actually be string arguments to exit ('exit next')
+instead of forcing the user to lookup integer codes. And perhaps it'd
+be more honest to call them "hints" instead of "codes".
+
+> My off the cuff recommendation is for grub to make no assumptions about how
+> exit's value will be used in a general case but to instead have a per
+> platform predefined variable (may EXITTYPE) which would provide to the
+> script the semantics of the exit value. I would propose that the first three
+> possible values be 'ignored', 'errorlevel', and 'zeroerror'. This would
+> handle all current models that I am aware of. specifically it gives known
+> true and false values everywhere.
+
+I think we're generally on the same page. I do think I prefer passing
+down an abstract request to the low level grub_exit() function vs. a
+series of platform-specific variables because it gives the platform
+code the ability to execute additional code if necessary - e.g.
+setting fw environment variable.
+
+ -dann
+
+> On Tue, Aug 18, 2015 at 11:30 AM, dann frazier <dann.frazier@canonical.com>
+> wrote:
 >>
->
-> I do not think having 1M TCP window by default is good idea. We probabl=
-y
-> could make it configurable if there are evidences that it is really
-> required.
-
-Ok I'll add a config option.
-
->
->> Signed-off-by: Josef Bacik <jbacik@fb.com>
+>> Some platforms are capable of changing behavior based on the bootloader
+>> exit code. In particular, UEFI boot managers use this code to determine
+>> if they should try the next boot entry or not. I'd like to use this as
+>> a way to make my PXE server tell clients to attempt to boot from their
+>> next entry (presumably an on-disk OS), providing something akin to
+>> pxelinux's "localboot".
+>>
+>> The implementation here is to add a new optional argument to the exit
+>> command. The platform-specific grub_exit() implementations can then
+>> translate it into a platform-appropriate exit code.
+>>
+>> Signed-off-by: dann frazier <dann.frazier@canonical.com>
 >> ---
->>   grub-core/net/tcp.c | 42 +++++++++++++++++++++++++++++-------------
->>   1 file changed, 29 insertions(+), 13 deletions(-)
+>>  grub-core/commands/minicmd.c         | 12 ++++++++----
+>>  grub-core/kern/efi/efi.c             | 20 ++++++++++++++++++--
+>>  grub-core/kern/emu/misc.c            |  3 ++-
+>>  grub-core/kern/i386/coreboot/init.c  |  3 ++-
+>>  grub-core/kern/i386/qemu/init.c      |  3 ++-
+>>  grub-core/kern/ieee1275/init.c       |  3 ++-
+>>  grub-core/kern/mips/arc/init.c       |  3 ++-
+>>  grub-core/kern/mips/loongson/init.c  |  3 ++-
+>>  grub-core/kern/mips/qemu_mips/init.c |  3 ++-
+>>  grub-core/kern/misc.c                |  3 ++-
+>>  grub-core/kern/uboot/init.c          |  5 +++--
+>>  grub-core/kern/xen/init.c            |  2 +-
+>>  include/grub/exitcode.h              | 30 ++++++++++++++++++++++++++++++
+>>  include/grub/misc.h                  |  3 ++-
+>>  14 files changed, 78 insertions(+), 18 deletions(-)
+>>  create mode 100644 include/grub/exitcode.h
 >>
->> diff --git a/grub-core/net/tcp.c b/grub-core/net/tcp.c
->> index 5da8b11..57a6d4e 100644
->> --- a/grub-core/net/tcp.c
->> +++ b/grub-core/net/tcp.c
->> @@ -106,6 +106,18 @@ struct tcphdr
->>     grub_uint16_t urgent;
->>   } GRUB_PACKED;
+>> diff --git a/grub-core/commands/minicmd.c b/grub-core/commands/minicmd.c
+>> index a3a1182..d67cdf1 100644
+>> --- a/grub-core/commands/minicmd.c
+>> +++ b/grub-core/commands/minicmd.c
+>> @@ -28,6 +28,7 @@
+>>  #include <grub/loader.h>
+>>  #include <grub/command.h>
+>>  #include <grub/i18n.h>
+>> +#include <grub/exitcode.h>
 >>
->> +struct tcp_scale_opt {
->> +  grub_uint8_t kind;
->> +  grub_uint8_t length;
->> +  grub_uint8_t scale;
->> +} GRUB_PACKED;
+>>  GRUB_MOD_LICENSE ("GPLv3+");
+>>
+>> @@ -178,10 +179,13 @@ grub_mini_cmd_lsmod (struct grub_command *cmd
+>> __attribute__ ((unused)),
+>>  /* exit */
+>>  static grub_err_t __attribute__ ((noreturn))
+>>  grub_mini_cmd_exit (struct grub_command *cmd __attribute__ ((unused)),
+>> -                   int argc __attribute__ ((unused)),
+>> -                   char *argv[] __attribute__ ((unused)))
+>> +                   int argc, char *argv[])
 >> +
->> +struct tcp_synhdr {
->> +  struct tcphdr tcphdr;
->> +  struct tcp_scale_opt scale_opt;
->> +  grub_uint8_t padding;
->> +};
+>>  {
+>> -  grub_exit ();
+>> +  grub_exitcode_t exitcode;
 >> +
+>> +  exitcode = argc ? grub_strtoul(argv[0], 0, 10) : GRUB_EXITCODE_NONE;
+>> +  grub_exit (exitcode);
+>>    /* Not reached.  */
+>>  }
+>>
+>> @@ -207,7 +211,7 @@ GRUB_MOD_INIT(minicmd)
+>>                            0, N_("Show loaded modules."));
+>>    cmd_exit =
+>>      grub_register_command ("exit", grub_mini_cmd_exit,
+>> -                          0, N_("Exit from GRUB."));
+>> +                          N_("[EXITCODE]"), N_("Exit from GRUB."));
+>>  }
+>>
+>>  GRUB_MOD_FINI(minicmd)
+>> diff --git a/grub-core/kern/efi/efi.c b/grub-core/kern/efi/efi.c
+>> index caf9bcc..33fb737 100644
+>> --- a/grub-core/kern/efi/efi.c
+>> +++ b/grub-core/kern/efi/efi.c
+>> @@ -28,6 +28,7 @@
+>>  #include <grub/kernel.h>
+>>  #include <grub/mm.h>
+>>  #include <grub/loader.h>
+>> +#include <grub/exitcode.h>
+>>
+>>  /* The handle of GRUB itself. Filled in by the startup code.  */
+>>  grub_efi_handle_t grub_efi_image_handle;
+>> @@ -155,11 +156,26 @@ grub_efi_get_loaded_image (grub_efi_handle_t
+>> image_handle)
+>>  }
+>>
+>>  void
+>> -grub_exit (void)
+>> +grub_exit (grub_exitcode_t exitcode)
+>>  {
+>> +  grub_efi_status_t efi_status;
+>> +
+>>    grub_machine_fini (GRUB_LOADER_FLAG_NORETURN);
+>> +
+>> +  /* Map the GRUB exitcode to a suitable EFI status */
+>> +  switch (exitcode)
+>> +    {
+>> +    case GRUB_EXITCODE_NEXT:
+>> +      /* Anything other than EFI_SUCCESS will do (UEFI 2.5 section 3.1.1)
+>> */
+>> +      efi_status = GRUB_EFI_LOAD_ERROR;
+>> +      break;
+>> +    default:
+>> +      efi_status = GRUB_EFI_SUCCESS;
+>> +      break;
+>> +    }
+>> +
+>>    efi_call_4 (grub_efi_system_table->boot_services->exit,
+>> -              grub_efi_image_handle, GRUB_EFI_SUCCESS, 0, 0);
+>> +              grub_efi_image_handle, efi_status, 0, 0);
+>>    for (;;) ;
+>>  }
+>>
+>> diff --git a/grub-core/kern/emu/misc.c b/grub-core/kern/emu/misc.c
+>> index bb606da..4f345d6 100644
+>> --- a/grub-core/kern/emu/misc.c
+>> +++ b/grub-core/kern/emu/misc.c
+>> @@ -35,6 +35,7 @@
+>>  #include <grub/i18n.h>
+>>  #include <grub/time.h>
+>>  #include <grub/emu/misc.h>
+>> +#include <grub/exitcode.h>
+>>
+>>  int verbosity;
+>>
+>> @@ -135,7 +136,7 @@ xasprintf (const char *fmt, ...)
+>>  #endif
+>>
+>>  void
+>> -grub_exit (void)
+>> +grub_exit (grub_exitcode_t exitcode __attribute__ ((unused)))
+>>  {
+>>    exit (1);
+>>  }
+>> diff --git a/grub-core/kern/i386/coreboot/init.c
+>> b/grub-core/kern/i386/coreboot/init.c
+>> index 3314f02..07294a1 100644
+>> --- a/grub-core/kern/i386/coreboot/init.c
+>> +++ b/grub-core/kern/i386/coreboot/init.c
+>> @@ -35,13 +35,14 @@
+>>  #include <grub/cpu/floppy.h>
+>>  #include <grub/cpu/tsc.h>
+>>  #include <grub/video.h>
+>> +#include <grub/exitcode.h>
+>>
+>>  extern grub_uint8_t _start[];
+>>  extern grub_uint8_t _end[];
+>>  extern grub_uint8_t _edata[];
+>>
+>>  void  __attribute__ ((noreturn))
+>> -grub_exit (void)
+>> +grub_exit (grub_exitcode_t exitcode __attribute__ ((unused)))
+>>  {
+>>    /* We can't use grub_fatal() in this function.  This would create an
+>> infinite
+>>       loop, since grub_fatal() calls grub_abort() which in turn calls
+>> grub_exit().  */
+>> diff --git a/grub-core/kern/i386/qemu/init.c
+>> b/grub-core/kern/i386/qemu/init.c
+>> index 271b6fb..67e155c 100644
+>> --- a/grub-core/kern/i386/qemu/init.c
+>> +++ b/grub-core/kern/i386/qemu/init.c
+>> @@ -36,13 +36,14 @@
+>>  #include <grub/cpu/tsc.h>
+>>  #include <grub/machine/kernel.h>
+>>  #include <grub/pci.h>
+>> +#include <grub/exitcode.h>
+>>
+>>  extern grub_uint8_t _start[];
+>>  extern grub_uint8_t _end[];
+>>  extern grub_uint8_t _edata[];
+>>
+>>  void  __attribute__ ((noreturn))
+>> -grub_exit (void)
+>> +grub_exit (grub_exitcode_t exitcode __attribute__ ((unused)))
+>>  {
+>>    /* We can't use grub_fatal() in this function.  This would create an
+>> infinite
+>>       loop, since grub_fatal() calls grub_abort() which in turn calls
+>> grub_exit().  */
+>> diff --git a/grub-core/kern/ieee1275/init.c
+>> b/grub-core/kern/ieee1275/init.c
+>> index d5bd74d..996663f 100644
+>> --- a/grub-core/kern/ieee1275/init.c
+>> +++ b/grub-core/kern/ieee1275/init.c
+>> @@ -35,6 +35,7 @@
+>>  #include <grub/offsets.h>
+>>  #include <grub/memory.h>
+>>  #include <grub/loader.h>
+>> +#include <grub/exitcode.h>
+>>  #ifdef __i386__
+>>  #include <grub/cpu/tsc.h>
+>>  #endif
+>> @@ -60,7 +61,7 @@ grub_addr_t grub_ieee1275_original_stack;
+>>  #endif
+>>
+>>  void
+>> -grub_exit (void)
+>> +grub_exit (grub_exitcode_t exitcode __attribute__ ((unused)))
+>>  {
+>>    grub_ieee1275_exit ();
+>>  }
+>> diff --git a/grub-core/kern/mips/arc/init.c
+>> b/grub-core/kern/mips/arc/init.c
+>> index 3834a14..28189b4 100644
+>> --- a/grub-core/kern/mips/arc/init.c
+>> +++ b/grub-core/kern/mips/arc/init.c
+>> @@ -36,6 +36,7 @@
+>>  #include <grub/i18n.h>
+>>  #include <grub/disk.h>
+>>  #include <grub/partition.h>
+>> +#include <grub/exitcode.h>
+>>
+>>  const char *type_names[] = {
+>>  #ifdef GRUB_CPU_WORDS_BIGENDIAN
+>> @@ -276,7 +277,7 @@ grub_halt (void)
+>>  }
+>>
+>>  void
+>> -grub_exit (void)
+>> +grub_exit (grub_exitcode_t exitcode __attribute__ ((unused)))
+>>  {
+>>    GRUB_ARC_FIRMWARE_VECTOR->exit ();
+>>
+>> diff --git a/grub-core/kern/mips/loongson/init.c
+>> b/grub-core/kern/mips/loongson/init.c
+>> index 7b96531..5958653 100644
+>> --- a/grub-core/kern/mips/loongson/init.c
+>> +++ b/grub-core/kern/mips/loongson/init.c
+>> @@ -38,6 +38,7 @@
+>>  #include <grub/serial.h>
+>>  #include <grub/loader.h>
+>>  #include <grub/at_keyboard.h>
+>> +#include <grub/exitcode.h>
+>>
+>>  grub_err_t
+>>  grub_machine_mmap_iterate (grub_memory_hook_t hook, void *hook_data)
+>> @@ -304,7 +305,7 @@ grub_halt (void)
+>>  }
+>>
+>>  void
+>> -grub_exit (void)
+>> +grub_exit (grub_exitcode_t exitcode __attribute__ ((unused)))
+>>  {
+>>    grub_halt ();
+>>  }
+>> diff --git a/grub-core/kern/mips/qemu_mips/init.c
+>> b/grub-core/kern/mips/qemu_mips/init.c
+>> index be88b77..b807b78 100644
+>> --- a/grub-core/kern/mips/qemu_mips/init.c
+>> +++ b/grub-core/kern/mips/qemu_mips/init.c
+>> @@ -17,6 +17,7 @@
+>>  #include <grub/serial.h>
+>>  #include <grub/loader.h>
+>>  #include <grub/at_keyboard.h>
+>> +#include <grub/exitcode.h>
+>>
+>>  static inline int
+>>  probe_mem (grub_addr_t addr)
+>> @@ -75,7 +76,7 @@ grub_machine_fini (int flags __attribute__ ((unused)))
+>>  }
+>>
+>>  void
+>> -grub_exit (void)
+>> +grub_exit (grub_exitcode_t exitcode __attribute__ ((unused)))
+>>  {
+>>    grub_halt ();
+>>  }
+>> diff --git a/grub-core/kern/misc.c b/grub-core/kern/misc.c
+>> index 906d2c2..0db98cc 100644
+>> --- a/grub-core/kern/misc.c
+>> +++ b/grub-core/kern/misc.c
+>> @@ -24,6 +24,7 @@
+>>  #include <grub/term.h>
+>>  #include <grub/env.h>
+>>  #include <grub/i18n.h>
+>> +#include <grub/exitcode.h>
+>>
+>>  union printf_arg
+>>  {
+>> @@ -1087,7 +1088,7 @@ grub_abort (void)
+>>        grub_getkey ();
+>>      }
+>>
+>> -  grub_exit ();
+>> +  grub_exit (GRUB_EXITCODE_NONE);
+>>  }
+>>
+>>  void
+>> diff --git a/grub-core/kern/uboot/init.c b/grub-core/kern/uboot/init.c
+>> index 5dcc106..1f27fa9 100644
+>> --- a/grub-core/kern/uboot/init.c
+>> +++ b/grub-core/kern/uboot/init.c
+>> @@ -32,6 +32,7 @@
+>>  #include <grub/uboot/api_public.h>
+>>  #include <grub/cpu/system.h>
+>>  #include <grub/cache.h>
+>> +#include <grub/exitcode.h>
+>>
+>>  extern char __bss_start[];
+>>  extern char _end[];
+>> @@ -43,7 +44,7 @@ extern grub_uint32_t grub_uboot_machine_type;
+>>  extern grub_addr_t grub_uboot_boot_data;
+>>
+>>  void
+>> -grub_exit (void)
+>> +grub_exit (grub_exitcode_t exitcode __attribute__ ((unused)))
+>>  {
+>>    grub_uboot_return (0);
+>>  }
+>> @@ -94,7 +95,7 @@ grub_machine_init (void)
+>>    if (!ver)
+>>      {
+>>        /* Don't even have a console to log errors to... */
+>> -      grub_exit ();
+>> +      grub_exit (GRUB_EXITCODE_NONE);
+>>      }
+>>    else if (ver > API_SIG_VERSION)
+>>      {
+>> diff --git a/grub-core/kern/xen/init.c b/grub-core/kern/xen/init.c
+>> index 0559c03..0fc3723 100644
+>> --- a/grub-core/kern/xen/init.c
+>> +++ b/grub-core/kern/xen/init.c
+>> @@ -549,7 +549,7 @@ grub_machine_init (void)
+>>  }
+>>
+>>  void
+>> -grub_exit (void)
+>> +grub_exit (grub_exitcode_t exitcode __attribute__ ((unused)))
+>>  {
+>>    struct sched_shutdown arg;
+>>
+>> diff --git a/include/grub/exitcode.h b/include/grub/exitcode.h
+>> new file mode 100644
+>> index 0000000..7f179f4
+>> --- /dev/null
+>> +++ b/include/grub/exitcode.h
+>> @@ -0,0 +1,30 @@
+>> +/* exitcode.h - declare exitcode types */
+>> +/*
+>> + *  GRUB  --  GRand Unified Bootloader
+>> + *  Copyright (C) 2015  Free Software Foundation, Inc.
+>> + *
+>> + *  GRUB is free software: you can redistribute it and/or modify
+>> + *  it under the terms of the GNU General Public License as published by
+>> + *  the Free Software Foundation, either version 3 of the License, or
+>> + *  (at your option) any later version.
+>> + *
+>> + *  GRUB is distributed in the hope that it will be useful,
+>> + *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+>> + *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+>> + *  GNU General Public License for more details.
+>> + *
+>> + *  You should have received a copy of the GNU General Public License
+>> + *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
+>> + */
+>> +
+>> +#ifndef GRUB_EXITCODE_HEADER
+>> +#define GRUB_EXITCODE_HEADER   1
+>> +
+>> +typedef enum
+>> +  {
+>> +    GRUB_EXITCODE_NONE = 0,
+>> +    GRUB_EXITCODE_NEXT,
+>> +  }
+>> +grub_exitcode_t;
+>> +
+>> +#endif /* ! GRUB_EXITCODE_HEADER */
+>> diff --git a/include/grub/misc.h b/include/grub/misc.h
+>> index 2a9f87c..18dc77c 100644
+>> --- a/include/grub/misc.h
+>> +++ b/include/grub/misc.h
+>> @@ -26,6 +26,7 @@
+>>  #include <grub/err.h>
+>>  #include <grub/i18n.h>
+>>  #include <grub/compiler.h>
+>> +#include <grub/exitcode.h>
+>>
+>>  #define ALIGN_UP(addr, align) \
+>>         ((addr + (typeof (addr)) align - 1) & ~((typeof (addr)) align -
+>> 1))
+>> @@ -334,7 +335,7 @@ int EXPORT_FUNC(grub_vsnprintf) (char *str,
+>> grub_size_t n, const char *fmt,
+>>  char *EXPORT_FUNC(grub_xasprintf) (const char *fmt, ...)
+>>       __attribute__ ((format (GNU_PRINTF, 1, 2))) WARN_UNUSED_RESULT;
+>>  char *EXPORT_FUNC(grub_xvasprintf) (const char *fmt, va_list args)
+>> WARN_UNUSED_RESULT;
+>> -void EXPORT_FUNC(grub_exit) (void) __attribute__ ((noreturn));
+>> +void EXPORT_FUNC(grub_exit) (grub_exitcode_t exitcode) __attribute__
+>> ((noreturn));
+>>  grub_uint64_t EXPORT_FUNC(grub_divmod64) (grub_uint64_t n,
+>>                                           grub_uint64_t d,
+>>                                           grub_uint64_t *r);
+>> --
+>> 2.5.0
+>>
+>>
+>> _______________________________________________
+>> Grub-devel mailing list
+>> Grub-devel@gnu.org
+>> https://lists.gnu.org/mailman/listinfo/grub-devel
 >
-> No, this does not scale. Just allocate large enough buffer and use
-> pointers inside it. We may want to support multiple options at some poi=
-nt.
-
-Fair enough.
-
 >
->>   struct tcp_pseudohdr
->>   {
->>     grub_uint32_t src;
->> @@ -555,7 +567,7 @@ grub_net_tcp_open (char *server,
->>     grub_net_tcp_socket_t socket;
->>     static grub_uint16_t in_port =3D 21550;
->>     struct grub_net_buff *nb;
->> -  struct tcphdr *tcph;
->> +  struct tcp_synhdr *tcph;
->>     int i;
->>     grub_uint8_t *nbd;
->>     grub_net_link_level_address_t ll_target_addr;
->> @@ -617,20 +629,24 @@ grub_net_tcp_open (char *server,
->>       }
->>
->>     tcph =3D (void *) nb->data;
->> +  grub_memset(tcph, 0, sizeof (*tcph));
->>     socket->my_start_seq =3D grub_get_time_ms ();
->>     socket->my_cur_seq =3D socket->my_start_seq + 1;
->> -  socket->my_window =3D 8192;
->> -  tcph->seqnr =3D grub_cpu_to_be32 (socket->my_start_seq);
->> -  tcph->ack =3D grub_cpu_to_be32_compile_time (0);
->> -  tcph->flags =3D grub_cpu_to_be16_compile_time ((5 << 12) | TCP_SYN)=
-;
->> -  tcph->window =3D grub_cpu_to_be16 (socket->my_window);
->> -  tcph->urgent =3D 0;
->> -  tcph->src =3D grub_cpu_to_be16 (socket->in_port);
->> -  tcph->dst =3D grub_cpu_to_be16 (socket->out_port);
->> -  tcph->checksum =3D 0;
->> -  tcph->checksum =3D grub_net_ip_transport_checksum (nb, GRUB_NET_IP_=
-TCP,
->> -                           &socket->inf->address,
->> -                           &socket->out_nla);
->> +  socket->my_window =3D 32768;
->> +  tcph->tcphdr.seqnr =3D grub_cpu_to_be32 (socket->my_start_seq);
->> +  tcph->tcphdr.ack =3D grub_cpu_to_be32_compile_time (0);
->> +  tcph->tcphdr.flags =3D grub_cpu_to_be16_compile_time ((6 << 12) |
->> TCP_SYN);
->> +  tcph->tcphdr.window =3D grub_cpu_to_be16 (socket->my_window);
->> +  tcph->tcphdr.urgent =3D 0;
->> +  tcph->tcphdr.src =3D grub_cpu_to_be16 (socket->in_port);
->> +  tcph->tcphdr.dst =3D grub_cpu_to_be16 (socket->out_port);
->> +  tcph->tcphdr.checksum =3D 0;
->> +  tcph->scale_opt.kind =3D 3;
->> +  tcph->scale_opt.length =3D 3;
->> +  tcph->scale_opt.scale =3D 5;
->> +  tcph->tcphdr.checksum =3D grub_net_ip_transport_checksum (nb,
->> GRUB_NET_IP_TCP,
->> +                              &socket->inf->address,
->> +                              &socket->out_nla);
->>
->>     tcp_socket_register (socket);
->>
->>
 >
-> There is one more place - grub_net_tcp_accept. Not sure if it ever be
-> used though.
-
-So I only care about connections we open, not about connections that are=20
-opened to us which is why I did it this way.  If we start to care about=20
-how fast grub can transfer stuff _to_ somebody else we can add it there=20
-as well.  Thanks,
-
-Josef
+>
+> --
+> --
+> Ben Hildred
+> Automation Support Services
+> 303 815 6721
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
