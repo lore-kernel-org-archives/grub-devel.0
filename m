@@ -1,49 +1,36 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ZRovi-0003ug-Dq
-	for mharc-grub-devel@gnu.org; Tue, 18 Aug 2015 18:00:26 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:44148)
+	id 1ZRyzM-0004eA-AF
+	for mharc-grub-devel@gnu.org; Wed, 19 Aug 2015 04:44:52 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:39646)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <dann.frazier@canonical.com>) id 1ZRove-0003ql-G8
-	for grub-devel@gnu.org; Tue, 18 Aug 2015 18:00:25 -0400
+	(envelope-from <mhw@netris.org>) id 1ZRyzJ-0004bA-Hc
+	for grub-devel@gnu.org; Wed, 19 Aug 2015 04:44:50 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <dann.frazier@canonical.com>) id 1ZRovb-0003T6-8J
-	for grub-devel@gnu.org; Tue, 18 Aug 2015 18:00:22 -0400
-Received: from mail-yk0-f169.google.com ([209.85.160.169]:34145)
+	(envelope-from <mhw@netris.org>) id 1ZRyzG-0007kn-Ah
+	for grub-devel@gnu.org; Wed, 19 Aug 2015 04:44:49 -0400
+Received: from world.peace.net ([50.252.239.5]:57953)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <dann.frazier@canonical.com>) id 1ZRovb-0003SM-2l
-	for grub-devel@gnu.org; Tue, 18 Aug 2015 18:00:19 -0400
-Received: by ykdt205 with SMTP id t205so173569966ykd.1
-	for <grub-devel@gnu.org>; Tue, 18 Aug 2015 15:00:18 -0700 (PDT)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20130820;
-	h=x-gm-message-state:mime-version:in-reply-to:references:date
-	:message-id:subject:from:to:content-type;
-	bh=pX+hTy0fyepMKfzVGlIp+aY9wda/MccF+0tb7JQd7h4=;
-	b=fIH9dIpJ1Qm73/l3ho+SdE5x5EXajNRAC+Gy4+IUIB5KIlv9sYbh2pfkcSYbYrfWkk
-	G1Yd+Tuh7DM9kIn5ZR2ZY80n5MI91AF+gtiGAqN20Cg51HA+HW36oCKDqnQIWbsQ6Yb+
-	xN0NDjF35pTvmcTarz1KLImTDUEXp8lQgdHaUH5uZvL+GB2Z0KkvYl9l1yjCYtfFH84w
-	P+kiYh1iiiHlk8bAOkIzKNYMNponDTtMmdz5s9LLEi/BpskgfrLaV6U2KHiEmRIA+T0a
-	TRIPX0DYyO1WPvskehGFRsz3q5PeVcme9dz7N0i08iZu5AjoZdegLPzJ67XJYZg3ybqc
-	yhDA==
-X-Gm-Message-State: ALoCoQkR/Wjgeoaq8CdxaX77Uc7bPjflq+zbiCXfBjJ4oeRFp5VZLMXP5JO4Tvt9FXs3KvyvHIGs
+	(envelope-from <mhw@netris.org>)
+	id 1ZRyzG-0007kd-6I; Wed, 19 Aug 2015 04:44:46 -0400
+Received: from [10.1.10.32] (helo=yeeloong)
+	by world.peace.net with esmtpsa (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+	(Exim 4.72) (envelope-from <mhw@netris.org>)
+	id 1ZRyz8-00020N-61; Wed, 19 Aug 2015 04:44:38 -0400
+From: Mark H Weaver <mhw@netris.org>
+To: Andrei Borzenkov <arvidjaar@gmail.com>
+Subject: Re: yeeloong: cs5536 (Geode companion) not working in grub master
+References: <87io8g1p8u.fsf@netris.org> <55D221B4.9080906@gmail.com>
+Date: Wed, 19 Aug 2015 04:44:24 -0400
+In-Reply-To: <55D221B4.9080906@gmail.com> (Andrei Borzenkov's message of "Mon, 
+	17 Aug 2015 21:02:28 +0300")
+Message-ID: <87bne3u0pj.fsf@netris.org>
+User-Agent: Gnus/5.13 (Gnus v5.13) Emacs/24.5 (gnu/linux)
 MIME-Version: 1.0
-X-Received: by 10.13.200.65 with SMTP id k62mr9810366ywd.160.1439935218416;
-	Tue, 18 Aug 2015 15:00:18 -0700 (PDT)
-Received: by 10.37.29.194 with HTTP; Tue, 18 Aug 2015 15:00:18 -0700 (PDT)
-In-Reply-To: <CAKcyEGoN1dfbpVH=xWPKCXGT11NYWGWdpJLdgHDCB-WRcFQEhQ@mail.gmail.com>
-References: <20150818173044.GA2020@fluid.dannf>
-	<CAKcyEGoSBs1=Ze7Oe0f5ciQFcSCadM4Ta6ABzyG_xOO8ieQ-LA@mail.gmail.com>
-	<CALdTtnv-uhEKm9Jd1aN=roUXfvye02F6nNed=ByXYg2y3MF4DA@mail.gmail.com>
-	<CAKcyEGoN1dfbpVH=xWPKCXGT11NYWGWdpJLdgHDCB-WRcFQEhQ@mail.gmail.com>
-Date: Tue, 18 Aug 2015 16:00:18 -0600
-Message-ID: <CALdTtnsNRpvia8HfE-MB8XDxhY7=uuGsRu8gT=EZ8nsAhcLUBg@mail.gmail.com>
-Subject: Re: [PATCH] [RFC] Add exitcode support
-From: Dann Frazier <dann.frazier@canonical.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-	[fuzzy]
-X-Received-From: 209.85.160.169
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6.x
+X-Received-From: 50.252.239.5
+Cc: bug-grub@gnu.org, The development of GNU GRUB <grub-devel@gnu.org>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -56,547 +43,117 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 18 Aug 2015 22:00:25 -0000
+X-List-Received-Date: Wed, 19 Aug 2015 08:44:50 -0000
 
-On Tue, Aug 18, 2015 at 1:17 PM, Ben Hildred <42656e@gmail.com> wrote:
->
->
-> On Tue, Aug 18, 2015 at 12:56 PM, Dann Frazier <dann.frazier@canonical.com>
-> wrote:
->>
->> On Tue, Aug 18, 2015 at 12:03 PM, Ben Hildred <42656e@gmail.com> wrote:
->> > I only briefly scanned this, but this is cool (at least the idea is
->> > something I want to see implemented everywhere it makes sense to do so).
->>
->> Cool, thanks for the feedback :)
->>
->> > Just one humdinger of a question: does efi assume nonzero is an error?
->> > Does
->> > platform X assume a  nonzero exit is an error? Do we want to assume
->> > nonzero
->> > is an error? What do we do when these assumptions do not agree?
->>
->> This is the reason for the GRUB_EXITCODE abstraction. I thought we
->> could abstract out the behaviors users would like to request (e.g.,
->> try the next boot device, halt, report an error, etc), and then map
->> those to the proper behavior for the underlying platform (if
->> supported). Right now I've implemented two behaviors:
->>
->>   - GRUB_EXITCODE_NONE, which retains existing behavior
->
-> Is this true or false in a boolean context?
->>
->>   - GRUB_EXITCODE_NEXT (aka exit 1), meaning try the next
->> firmware-defined boot device.
->
-> Is this true or false in a boolean context?
+Hi Andrei, thank you for the quick response.
 
-I'm not sure a boolean context makes sense here. Any return from a
-bootloader could be interpreted as some kind of error, so what would a
-generic success imply?. What I really want is a way to give hints to
-the platform for what to do next, if the platform supports them. And
-that has me now leaning more towards flags (see below).
+Andrei Borzenkov <arvidjaar@gmail.com> writes:
 
+> 15.08.2015 19:38, Mark H Weaver =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
+>> I'm attempting to get grub working on the Lemote Yeeloong 8101B
+>> (Loongson 2F) as a second-stage bootloader from PMON.
 >>
->> Perhaps this should actually be string arguments to exit ('exit next')
->> instead of forcing the user to lookup integer codes. And perhaps it'd
->> be more honest to call them "hints" instead of "codes".
+>> I have grub-2.02-beta2-499-g4fe8e6d mostly working, with one exception:
+>> none of the devices on the cs5536 (Geode companion) are accessible,
+>> which unfortunately includes the IDE interface for the internal disk.
 >>
-> Let's assume for a minute that I have compiled grub as a multiboot image and
-> have called it from another bootloader, say iPXE.Now iPXE assumes that any
-> false return is an error. What happens when grub returns with exit next,
-> does iPXE get a true or false?
+>
+> As far as I understand code, if GRUB wants to have cs5536 and does not
+> find it it stops. If you enter GRUB it means it skipped cs5536
+> initialization. According to code, it can happen only if
+> grub_arch_memsize !=3D 0. I do not see where GRUB itself sets it before
+> this check. So my only guess that PMON (whatever it is) fills in this
+> field in GRUB header. We could add debug print to verify this.
 
-In this architecture, that'd be up to the platform grub_exit()
-implementation. If
-that code knows the platform does not support a "next" equivalent, it would
-presumably return an error (false).
+Indeed, your guess is correct.  I applied the following patch and the
+output was: "orig_grub_arch_memsize =3D=3D 100".
 
-> What about exit fred where fred is not
-> defined by any platform? What if I do an exit config which is only defined
-> for coreboot?
+--8<---------------cut here---------------start------------->8---
+diff --git a/grub-core/kern/mips/loongson/init.c b/grub-core/kern/mips/loon=
+gson/init.c
+index 7b96531..15a6dfd 100644
+--- a/grub-core/kern/mips/loongson/init.c
++++ b/grub-core/kern/mips/loongson/init.c
+@@ -121,6 +121,7 @@ grub_machine_init (void)
+ {
+   grub_addr_t modend;
+   grub_uint32_t prid;
++  grub_uint32_t orig_grub_arch_memsize;
+=20
+   asm volatile ("mfc0 %0, " GRUB_CPU_LOONGSON_COP0_PRID : "=3Dr" (prid));
+=20
+@@ -154,6 +155,7 @@ grub_machine_init (void)
+=20
+   grub_install_get_time_ms (grub_rtc_get_time_ms);
+=20
++  orig_grub_arch_memsize =3D grub_arch_memsize;
+   if (grub_arch_memsize =3D=3D 0)
+     {
+       grub_port_t smbbase;
+@@ -223,6 +225,10 @@ grub_machine_init (void)
+   grub_serial_init ();
+=20
+   grub_boot_init ();
++
++  grub_printf ("orig_grub_arch_memsize =3D=3D %lx\n\n",
++               (unsigned long) orig_grub_arch_memsize);
++  grub_getkey ();
+ }
+=20
+ void
+--8<---------------cut here---------------end--------------->8---
 
-If the platform doesn't support that feature, it should return a
-reasonable value for that platform. Presumably an error, if the
-platform supports them.
+I then tried changing "if (grub_arch_memsize =3D=3D 0)" to "if (1)", but
+that didn't help.  The 'lspci' output didn't change, and I was still
+unable to access the internal disk.  The only change I noticed is that
+tab completion within grub partition specifiers now hangs grub for
+several seconds before failing to generate any completions, whereas
+before there was no perceptible delay.
 
+>> This grub is able to access filesystems from a thumb drive plugged into
+>> one of the USB ports: the one next to the ethernet jack, which is the
+>> one that is not connected to the cs5536.  Grub is unable to access the
+>> other two USB ports, which are connected to the cs5536.
 >>
->> > My off the cuff recommendation is for grub to make no assumptions about
->> > how
->> > exit's value will be used in a general case but to instead have a per
->> > platform predefined variable (may EXITTYPE) which would provide to the
->> > script the semantics of the exit value. I would propose that the first
->> > three
->> > possible values be 'ignored', 'errorlevel', and 'zeroerror'. This would
->> > handle all current models that I am aware of. specifically it gives
->> > known
->> > true and false values everywhere.
+>> I'm judging what disks are accessible based on tab completion, trying
+>> various partition names like (hd0,msdos1) (ata0,msdos1), and also using
+>> the 'search' command.
 >>
->> I think we're generally on the same page. I do think I prefer passing
->> down an abstract request to the low level grub_exit() function vs. a
->> series of platform-specific variables because it gives the platform
->> code the ability to execute additional code if necessary - e.g.
->> setting fw environment variable.
+>> lspci from grub prints:
 >>
-> I prefer an integer value being passed to exit, with a hint to tell us how
-> to interpret the value specifically indicating if zero is true (like shell)
-> or false (like perl).
+>>    00:02.0 10ec:8139 [0200] Ethernet Controller
+>>    00:03.0 126f:0712 [0300] VGA Controller
+>>    00:04.0 1033:0035 [0c03] USB Controller [PI 10]
+>>    00:04.1 1033:00e0 [0c03] USB Controller [PI 20]
+>>    00:09.0 1022:208f [ff00]
+>>
 >
-> I would not be specifically opposed to string exits
-> (aside from code size issues), but string to number mapping  may introduce
-> error conditions, and what do you do if exit fails?
+> This is correct; it is the PCI ID that GRUB expects.
 
-Perhaps this would be better handled as one or more grub variables
-that can be set before exit; e.g. 'set exit_try_next=1'. That would
-also allow for multiple hints to be set if that ever became
-interesting.
+Okay, but should 'lspci' with GRUB also show entries for the IDE
+interface and USB controllers that are part of the cs5536?
 
-  -dann
+>> whereas "lspci -nn" from my booted system reports:
+>>
+>>    00:07.0 Ethernet controller [0200]: Realtek Semiconductor Co., Ltd. R=
+TL-8139/8139C/8139C+ [10ec:8139] (rev 10)
+>>    00:08.0 VGA compatible controller [0300]: Silicon Motion, Inc. SM712 =
+LynxEM+ [126f:0712] (rev b0)
+>>    00:09.0 USB controller [0c03]: NEC Corporation OHCI USB Controller [1=
+033:0035] (rev 44)
+>>    00:09.1 USB controller [0c03]: NEC Corporation uPD72010x USB 2.0 Cont=
+roller [1033:00e0] (rev 05)
+>>    00:0e.0 ISA bridge [0601]: AMD [Advanced Micro Devices, Inc.] CS5536 =
+[Geode companion] ISA [1022:2090] (rev 03)
+>>    00:0e.2 IDE interface [0101]: AMD [Advanced Micro Devices, Inc.] CS55=
+36 [Geode companion] IDE [1022:209a] (rev 01)
+>>    00:0e.3 Multimedia audio controller [0401]: AMD [Advanced Micro Devic=
+es, Inc.] CS5536 [Geode companion] Audio [1022:2093] (rev 01)
+>>    00:0e.4 USB controller [0c03]: AMD [Advanced Micro Devices, Inc.] CS5=
+536 [Geode companion] OHC [1022:2094] (rev 02)
+>>    00:0e.5 USB controller [0c03]: AMD [Advanced Micro Devices, Inc.] CS5=
+536 [Geode companion] EHC [1022:2095] (rev 02)
 
->>  -dann
->>
->> > On Tue, Aug 18, 2015 at 11:30 AM, dann frazier
->> > <dann.frazier@canonical.com>
->> > wrote:
->> >>
->> >> Some platforms are capable of changing behavior based on the bootloader
->> >> exit code. In particular, UEFI boot managers use this code to determine
->> >> if they should try the next boot entry or not. I'd like to use this as
->> >> a way to make my PXE server tell clients to attempt to boot from their
->> >> next entry (presumably an on-disk OS), providing something akin to
->> >> pxelinux's "localboot".
->> >>
->> >> The implementation here is to add a new optional argument to the exit
->> >> command. The platform-specific grub_exit() implementations can then
->> >> translate it into a platform-appropriate exit code.
->> >>
->> >> Signed-off-by: dann frazier <dann.frazier@canonical.com>
->> >> ---
->> >>  grub-core/commands/minicmd.c         | 12 ++++++++----
->> >>  grub-core/kern/efi/efi.c             | 20 ++++++++++++++++++--
->> >>  grub-core/kern/emu/misc.c            |  3 ++-
->> >>  grub-core/kern/i386/coreboot/init.c  |  3 ++-
->> >>  grub-core/kern/i386/qemu/init.c      |  3 ++-
->> >>  grub-core/kern/ieee1275/init.c       |  3 ++-
->> >>  grub-core/kern/mips/arc/init.c       |  3 ++-
->> >>  grub-core/kern/mips/loongson/init.c  |  3 ++-
->> >>  grub-core/kern/mips/qemu_mips/init.c |  3 ++-
->> >>  grub-core/kern/misc.c                |  3 ++-
->> >>  grub-core/kern/uboot/init.c          |  5 +++--
->> >>  grub-core/kern/xen/init.c            |  2 +-
->> >>  include/grub/exitcode.h              | 30
->> >> ++++++++++++++++++++++++++++++
->> >>  include/grub/misc.h                  |  3 ++-
->> >>  14 files changed, 78 insertions(+), 18 deletions(-)
->> >>  create mode 100644 include/grub/exitcode.h
->> >>
->> >> diff --git a/grub-core/commands/minicmd.c
->> >> b/grub-core/commands/minicmd.c
->> >> index a3a1182..d67cdf1 100644
->> >> --- a/grub-core/commands/minicmd.c
->> >> +++ b/grub-core/commands/minicmd.c
->> >> @@ -28,6 +28,7 @@
->> >>  #include <grub/loader.h>
->> >>  #include <grub/command.h>
->> >>  #include <grub/i18n.h>
->> >> +#include <grub/exitcode.h>
->> >>
->> >>  GRUB_MOD_LICENSE ("GPLv3+");
->> >>
->> >> @@ -178,10 +179,13 @@ grub_mini_cmd_lsmod (struct grub_command *cmd
->> >> __attribute__ ((unused)),
->> >>  /* exit */
->> >>  static grub_err_t __attribute__ ((noreturn))
->> >>  grub_mini_cmd_exit (struct grub_command *cmd __attribute__ ((unused)),
->> >> -                   int argc __attribute__ ((unused)),
->> >> -                   char *argv[] __attribute__ ((unused)))
->> >> +                   int argc, char *argv[])
->> >> +
->> >>  {
->> >> -  grub_exit ();
->> >> +  grub_exitcode_t exitcode;
->> >> +
->> >> +  exitcode = argc ? grub_strtoul(argv[0], 0, 10) : GRUB_EXITCODE_NONE;
->> >> +  grub_exit (exitcode);
->> >>    /* Not reached.  */
->> >>  }
->> >>
->> >> @@ -207,7 +211,7 @@ GRUB_MOD_INIT(minicmd)
->> >>                            0, N_("Show loaded modules."));
->> >>    cmd_exit =
->> >>      grub_register_command ("exit", grub_mini_cmd_exit,
->> >> -                          0, N_("Exit from GRUB."));
->> >> +                          N_("[EXITCODE]"), N_("Exit from GRUB."));
->> >>  }
->> >>
->> >>  GRUB_MOD_FINI(minicmd)
->> >> diff --git a/grub-core/kern/efi/efi.c b/grub-core/kern/efi/efi.c
->> >> index caf9bcc..33fb737 100644
->> >> --- a/grub-core/kern/efi/efi.c
->> >> +++ b/grub-core/kern/efi/efi.c
->> >> @@ -28,6 +28,7 @@
->> >>  #include <grub/kernel.h>
->> >>  #include <grub/mm.h>
->> >>  #include <grub/loader.h>
->> >> +#include <grub/exitcode.h>
->> >>
->> >>  /* The handle of GRUB itself. Filled in by the startup code.  */
->> >>  grub_efi_handle_t grub_efi_image_handle;
->> >> @@ -155,11 +156,26 @@ grub_efi_get_loaded_image (grub_efi_handle_t
->> >> image_handle)
->> >>  }
->> >>
->> >>  void
->> >> -grub_exit (void)
->> >> +grub_exit (grub_exitcode_t exitcode)
->> >>  {
->> >> +  grub_efi_status_t efi_status;
->> >> +
->> >>    grub_machine_fini (GRUB_LOADER_FLAG_NORETURN);
->> >> +
->> >> +  /* Map the GRUB exitcode to a suitable EFI status */
->> >> +  switch (exitcode)
->> >> +    {
->> >> +    case GRUB_EXITCODE_NEXT:
->> >> +      /* Anything other than EFI_SUCCESS will do (UEFI 2.5 section
->> >> 3.1.1)
->> >> */
->> >> +      efi_status = GRUB_EFI_LOAD_ERROR;
->> >> +      break;
->> >> +    default:
->> >> +      efi_status = GRUB_EFI_SUCCESS;
->> >> +      break;
->> >> +    }
->> >> +
->> >>    efi_call_4 (grub_efi_system_table->boot_services->exit,
->> >> -              grub_efi_image_handle, GRUB_EFI_SUCCESS, 0, 0);
->> >> +              grub_efi_image_handle, efi_status, 0, 0);
->> >>    for (;;) ;
->> >>  }
->> >>
->> >> diff --git a/grub-core/kern/emu/misc.c b/grub-core/kern/emu/misc.c
->> >> index bb606da..4f345d6 100644
->> >> --- a/grub-core/kern/emu/misc.c
->> >> +++ b/grub-core/kern/emu/misc.c
->> >> @@ -35,6 +35,7 @@
->> >>  #include <grub/i18n.h>
->> >>  #include <grub/time.h>
->> >>  #include <grub/emu/misc.h>
->> >> +#include <grub/exitcode.h>
->> >>
->> >>  int verbosity;
->> >>
->> >> @@ -135,7 +136,7 @@ xasprintf (const char *fmt, ...)
->> >>  #endif
->> >>
->> >>  void
->> >> -grub_exit (void)
->> >> +grub_exit (grub_exitcode_t exitcode __attribute__ ((unused)))
->> >>  {
->> >>    exit (1);
->> >>  }
->> >> diff --git a/grub-core/kern/i386/coreboot/init.c
->> >> b/grub-core/kern/i386/coreboot/init.c
->> >> index 3314f02..07294a1 100644
->> >> --- a/grub-core/kern/i386/coreboot/init.c
->> >> +++ b/grub-core/kern/i386/coreboot/init.c
->> >> @@ -35,13 +35,14 @@
->> >>  #include <grub/cpu/floppy.h>
->> >>  #include <grub/cpu/tsc.h>
->> >>  #include <grub/video.h>
->> >> +#include <grub/exitcode.h>
->> >>
->> >>  extern grub_uint8_t _start[];
->> >>  extern grub_uint8_t _end[];
->> >>  extern grub_uint8_t _edata[];
->> >>
->> >>  void  __attribute__ ((noreturn))
->> >> -grub_exit (void)
->> >> +grub_exit (grub_exitcode_t exitcode __attribute__ ((unused)))
->> >>  {
->> >>    /* We can't use grub_fatal() in this function.  This would create an
->> >> infinite
->> >>       loop, since grub_fatal() calls grub_abort() which in turn calls
->> >> grub_exit().  */
->> >> diff --git a/grub-core/kern/i386/qemu/init.c
->> >> b/grub-core/kern/i386/qemu/init.c
->> >> index 271b6fb..67e155c 100644
->> >> --- a/grub-core/kern/i386/qemu/init.c
->> >> +++ b/grub-core/kern/i386/qemu/init.c
->> >> @@ -36,13 +36,14 @@
->> >>  #include <grub/cpu/tsc.h>
->> >>  #include <grub/machine/kernel.h>
->> >>  #include <grub/pci.h>
->> >> +#include <grub/exitcode.h>
->> >>
->> >>  extern grub_uint8_t _start[];
->> >>  extern grub_uint8_t _end[];
->> >>  extern grub_uint8_t _edata[];
->> >>
->> >>  void  __attribute__ ((noreturn))
->> >> -grub_exit (void)
->> >> +grub_exit (grub_exitcode_t exitcode __attribute__ ((unused)))
->> >>  {
->> >>    /* We can't use grub_fatal() in this function.  This would create an
->> >> infinite
->> >>       loop, since grub_fatal() calls grub_abort() which in turn calls
->> >> grub_exit().  */
->> >> diff --git a/grub-core/kern/ieee1275/init.c
->> >> b/grub-core/kern/ieee1275/init.c
->> >> index d5bd74d..996663f 100644
->> >> --- a/grub-core/kern/ieee1275/init.c
->> >> +++ b/grub-core/kern/ieee1275/init.c
->> >> @@ -35,6 +35,7 @@
->> >>  #include <grub/offsets.h>
->> >>  #include <grub/memory.h>
->> >>  #include <grub/loader.h>
->> >> +#include <grub/exitcode.h>
->> >>  #ifdef __i386__
->> >>  #include <grub/cpu/tsc.h>
->> >>  #endif
->> >> @@ -60,7 +61,7 @@ grub_addr_t grub_ieee1275_original_stack;
->> >>  #endif
->> >>
->> >>  void
->> >> -grub_exit (void)
->> >> +grub_exit (grub_exitcode_t exitcode __attribute__ ((unused)))
->> >>  {
->> >>    grub_ieee1275_exit ();
->> >>  }
->> >> diff --git a/grub-core/kern/mips/arc/init.c
->> >> b/grub-core/kern/mips/arc/init.c
->> >> index 3834a14..28189b4 100644
->> >> --- a/grub-core/kern/mips/arc/init.c
->> >> +++ b/grub-core/kern/mips/arc/init.c
->> >> @@ -36,6 +36,7 @@
->> >>  #include <grub/i18n.h>
->> >>  #include <grub/disk.h>
->> >>  #include <grub/partition.h>
->> >> +#include <grub/exitcode.h>
->> >>
->> >>  const char *type_names[] = {
->> >>  #ifdef GRUB_CPU_WORDS_BIGENDIAN
->> >> @@ -276,7 +277,7 @@ grub_halt (void)
->> >>  }
->> >>
->> >>  void
->> >> -grub_exit (void)
->> >> +grub_exit (grub_exitcode_t exitcode __attribute__ ((unused)))
->> >>  {
->> >>    GRUB_ARC_FIRMWARE_VECTOR->exit ();
->> >>
->> >> diff --git a/grub-core/kern/mips/loongson/init.c
->> >> b/grub-core/kern/mips/loongson/init.c
->> >> index 7b96531..5958653 100644
->> >> --- a/grub-core/kern/mips/loongson/init.c
->> >> +++ b/grub-core/kern/mips/loongson/init.c
->> >> @@ -38,6 +38,7 @@
->> >>  #include <grub/serial.h>
->> >>  #include <grub/loader.h>
->> >>  #include <grub/at_keyboard.h>
->> >> +#include <grub/exitcode.h>
->> >>
->> >>  grub_err_t
->> >>  grub_machine_mmap_iterate (grub_memory_hook_t hook, void *hook_data)
->> >> @@ -304,7 +305,7 @@ grub_halt (void)
->> >>  }
->> >>
->> >>  void
->> >> -grub_exit (void)
->> >> +grub_exit (grub_exitcode_t exitcode __attribute__ ((unused)))
->> >>  {
->> >>    grub_halt ();
->> >>  }
->> >> diff --git a/grub-core/kern/mips/qemu_mips/init.c
->> >> b/grub-core/kern/mips/qemu_mips/init.c
->> >> index be88b77..b807b78 100644
->> >> --- a/grub-core/kern/mips/qemu_mips/init.c
->> >> +++ b/grub-core/kern/mips/qemu_mips/init.c
->> >> @@ -17,6 +17,7 @@
->> >>  #include <grub/serial.h>
->> >>  #include <grub/loader.h>
->> >>  #include <grub/at_keyboard.h>
->> >> +#include <grub/exitcode.h>
->> >>
->> >>  static inline int
->> >>  probe_mem (grub_addr_t addr)
->> >> @@ -75,7 +76,7 @@ grub_machine_fini (int flags __attribute__
->> >> ((unused)))
->> >>  }
->> >>
->> >>  void
->> >> -grub_exit (void)
->> >> +grub_exit (grub_exitcode_t exitcode __attribute__ ((unused)))
->> >>  {
->> >>    grub_halt ();
->> >>  }
->> >> diff --git a/grub-core/kern/misc.c b/grub-core/kern/misc.c
->> >> index 906d2c2..0db98cc 100644
->> >> --- a/grub-core/kern/misc.c
->> >> +++ b/grub-core/kern/misc.c
->> >> @@ -24,6 +24,7 @@
->> >>  #include <grub/term.h>
->> >>  #include <grub/env.h>
->> >>  #include <grub/i18n.h>
->> >> +#include <grub/exitcode.h>
->> >>
->> >>  union printf_arg
->> >>  {
->> >> @@ -1087,7 +1088,7 @@ grub_abort (void)
->> >>        grub_getkey ();
->> >>      }
->> >>
->> >> -  grub_exit ();
->> >> +  grub_exit (GRUB_EXITCODE_NONE);
->> >>  }
->> >>
->> >>  void
->> >> diff --git a/grub-core/kern/uboot/init.c b/grub-core/kern/uboot/init.c
->> >> index 5dcc106..1f27fa9 100644
->> >> --- a/grub-core/kern/uboot/init.c
->> >> +++ b/grub-core/kern/uboot/init.c
->> >> @@ -32,6 +32,7 @@
->> >>  #include <grub/uboot/api_public.h>
->> >>  #include <grub/cpu/system.h>
->> >>  #include <grub/cache.h>
->> >> +#include <grub/exitcode.h>
->> >>
->> >>  extern char __bss_start[];
->> >>  extern char _end[];
->> >> @@ -43,7 +44,7 @@ extern grub_uint32_t grub_uboot_machine_type;
->> >>  extern grub_addr_t grub_uboot_boot_data;
->> >>
->> >>  void
->> >> -grub_exit (void)
->> >> +grub_exit (grub_exitcode_t exitcode __attribute__ ((unused)))
->> >>  {
->> >>    grub_uboot_return (0);
->> >>  }
->> >> @@ -94,7 +95,7 @@ grub_machine_init (void)
->> >>    if (!ver)
->> >>      {
->> >>        /* Don't even have a console to log errors to... */
->> >> -      grub_exit ();
->> >> +      grub_exit (GRUB_EXITCODE_NONE);
->> >>      }
->> >>    else if (ver > API_SIG_VERSION)
->> >>      {
->> >> diff --git a/grub-core/kern/xen/init.c b/grub-core/kern/xen/init.c
->> >> index 0559c03..0fc3723 100644
->> >> --- a/grub-core/kern/xen/init.c
->> >> +++ b/grub-core/kern/xen/init.c
->> >> @@ -549,7 +549,7 @@ grub_machine_init (void)
->> >>  }
->> >>
->> >>  void
->> >> -grub_exit (void)
->> >> +grub_exit (grub_exitcode_t exitcode __attribute__ ((unused)))
->> >>  {
->> >>    struct sched_shutdown arg;
->> >>
->> >> diff --git a/include/grub/exitcode.h b/include/grub/exitcode.h
->> >> new file mode 100644
->> >> index 0000000..7f179f4
->> >> --- /dev/null
->> >> +++ b/include/grub/exitcode.h
->> >> @@ -0,0 +1,30 @@
->> >> +/* exitcode.h - declare exitcode types */
->> >> +/*
->> >> + *  GRUB  --  GRand Unified Bootloader
->> >> + *  Copyright (C) 2015  Free Software Foundation, Inc.
->> >> + *
->> >> + *  GRUB is free software: you can redistribute it and/or modify
->> >> + *  it under the terms of the GNU General Public License as published
->> >> by
->> >> + *  the Free Software Foundation, either version 3 of the License, or
->> >> + *  (at your option) any later version.
->> >> + *
->> >> + *  GRUB is distributed in the hope that it will be useful,
->> >> + *  but WITHOUT ANY WARRANTY; without even the implied warranty of
->> >> + *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
->> >> + *  GNU General Public License for more details.
->> >> + *
->> >> + *  You should have received a copy of the GNU General Public License
->> >> + *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
->> >> + */
->> >> +
->> >> +#ifndef GRUB_EXITCODE_HEADER
->> >> +#define GRUB_EXITCODE_HEADER   1
->> >> +
->> >> +typedef enum
->> >> +  {
->> >> +    GRUB_EXITCODE_NONE = 0,
->> >> +    GRUB_EXITCODE_NEXT,
->> >> +  }
->> >> +grub_exitcode_t;
->> >> +
->> >> +#endif /* ! GRUB_EXITCODE_HEADER */
->> >> diff --git a/include/grub/misc.h b/include/grub/misc.h
->> >> index 2a9f87c..18dc77c 100644
->> >> --- a/include/grub/misc.h
->> >> +++ b/include/grub/misc.h
->> >> @@ -26,6 +26,7 @@
->> >>  #include <grub/err.h>
->> >>  #include <grub/i18n.h>
->> >>  #include <grub/compiler.h>
->> >> +#include <grub/exitcode.h>
->> >>
->> >>  #define ALIGN_UP(addr, align) \
->> >>         ((addr + (typeof (addr)) align - 1) & ~((typeof (addr)) align -
->> >> 1))
->> >> @@ -334,7 +335,7 @@ int EXPORT_FUNC(grub_vsnprintf) (char *str,
->> >> grub_size_t n, const char *fmt,
->> >>  char *EXPORT_FUNC(grub_xasprintf) (const char *fmt, ...)
->> >>       __attribute__ ((format (GNU_PRINTF, 1, 2))) WARN_UNUSED_RESULT;
->> >>  char *EXPORT_FUNC(grub_xvasprintf) (const char *fmt, va_list args)
->> >> WARN_UNUSED_RESULT;
->> >> -void EXPORT_FUNC(grub_exit) (void) __attribute__ ((noreturn));
->> >> +void EXPORT_FUNC(grub_exit) (grub_exitcode_t exitcode) __attribute__
->> >> ((noreturn));
->> >>  grub_uint64_t EXPORT_FUNC(grub_divmod64) (grub_uint64_t n,
->> >>                                           grub_uint64_t d,
->> >>                                           grub_uint64_t *r);
->> >> --
->> >> 2.5.0
->> >>
->> >>
->> >> _______________________________________________
->> >> Grub-devel mailing list
->> >> Grub-devel@gnu.org
->> >> https://lists.gnu.org/mailman/listinfo/grub-devel
->> >
->> >
->> >
->> >
->> > --
->> > --
->> > Ben Hildred
->> > Automation Support Services
->> > 303 815 6721
->> >
->> > _______________________________________________
->> > Grub-devel mailing list
->> > Grub-devel@gnu.org
->> > https://lists.gnu.org/mailman/listinfo/grub-devel
->> >
->>
->> _______________________________________________
->> Grub-devel mailing list
->> Grub-devel@gnu.org
->> https://lists.gnu.org/mailman/listinfo/grub-devel
->
->
->
->
-> --
-> --
-> Ben Hildred
-> Automation Support Services
-> 303 815 6721
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->
+    Thanks!
+      Mark
 
