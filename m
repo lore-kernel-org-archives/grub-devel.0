@@ -1,36 +1,35 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ZRyzM-0004eA-AF
-	for mharc-grub-devel@gnu.org; Wed, 19 Aug 2015 04:44:52 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:39646)
+	id 1ZS0OP-000324-Ls
+	for mharc-grub-devel@gnu.org; Wed, 19 Aug 2015 06:14:49 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:47383)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <mhw@netris.org>) id 1ZRyzJ-0004bA-Hc
-	for grub-devel@gnu.org; Wed, 19 Aug 2015 04:44:50 -0400
+	(envelope-from <dupingping86@hotmail.com>) id 1ZS0ON-0002yc-Gs
+	for grub-devel@gnu.org; Wed, 19 Aug 2015 06:14:48 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <mhw@netris.org>) id 1ZRyzG-0007kn-Ah
-	for grub-devel@gnu.org; Wed, 19 Aug 2015 04:44:49 -0400
-Received: from world.peace.net ([50.252.239.5]:57953)
+	(envelope-from <dupingping86@hotmail.com>) id 1ZS0OI-00060h-E5
+	for grub-devel@gnu.org; Wed, 19 Aug 2015 06:14:47 -0400
+Received: from col004-omc3s2.hotmail.com ([65.55.34.140]:49662)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <mhw@netris.org>)
-	id 1ZRyzG-0007kd-6I; Wed, 19 Aug 2015 04:44:46 -0400
-Received: from [10.1.10.32] (helo=yeeloong)
-	by world.peace.net with esmtpsa (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.72) (envelope-from <mhw@netris.org>)
-	id 1ZRyz8-00020N-61; Wed, 19 Aug 2015 04:44:38 -0400
-From: Mark H Weaver <mhw@netris.org>
-To: Andrei Borzenkov <arvidjaar@gmail.com>
-Subject: Re: yeeloong: cs5536 (Geode companion) not working in grub master
-References: <87io8g1p8u.fsf@netris.org> <55D221B4.9080906@gmail.com>
-Date: Wed, 19 Aug 2015 04:44:24 -0400
-In-Reply-To: <55D221B4.9080906@gmail.com> (Andrei Borzenkov's message of "Mon, 
-	17 Aug 2015 21:02:28 +0300")
-Message-ID: <87bne3u0pj.fsf@netris.org>
-User-Agent: Gnus/5.13 (Gnus v5.13) Emacs/24.5 (gnu/linux)
+	(envelope-from <dupingping86@hotmail.com>) id 1ZS0Am-0007KC-S2
+	for grub-devel@gnu.org; Wed, 19 Aug 2015 06:00:45 -0400
+Received: from COL130-W60 ([65.55.34.137]) by COL004-OMC3S2.hotmail.com over
+	TLS secured channel with Microsoft SMTPSVC(7.5.7601.23008); 
+	Wed, 19 Aug 2015 03:00:43 -0700
+X-TMN: [tGVDaxyjYtLRZUCuAxXHUamRF9ksISzuoYiojkLk86I=]
+X-Originating-Email: [dupingping86@hotmail.com]
+Message-ID: <COL130-W609AB1AB4167CBB935CE87D0670@phx.gbl>
+Content-Type: multipart/alternative;
+	boundary="_cd4206fe-7d14-4f74-b0a7-b50e4134dbf4_"
+From: du pingping <dupingping86@hotmail.com>
+To: "grub-devel@gnu.org" <grub-devel@gnu.org>
+Subject: Grub2 bug report
+Date: Wed, 19 Aug 2015 18:00:43 +0800
+Importance: Normal
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6.x
-X-Received-From: 50.252.239.5
-Cc: bug-grub@gnu.org, The development of GNU GRUB <grub-devel@gnu.org>
+X-OriginalArrivalTime: 19 Aug 2015 10:00:43.0919 (UTC)
+	FILETIME=[E99591F0:01D0DA65]
+X-detected-operating-system: by eggs.gnu.org: Windows 7 or 8 [fuzzy]
+X-Received-From: 65.55.34.140
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -43,117 +42,54 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 19 Aug 2015 08:44:50 -0000
+X-List-Received-Date: Wed, 19 Aug 2015 10:14:48 -0000
 
-Hi Andrei, thank you for the quick response.
+--_cd4206fe-7d14-4f74-b0a7-b50e4134dbf4_
+Content-Type: text/plain; charset="gb2312"
+Content-Transfer-Encoding: base64
 
-Andrei Borzenkov <arvidjaar@gmail.com> writes:
+SSB0aGluayB0aGF0IHRoZSBncnViMiBuZWVkcyB0byB3b3JrIGZvciBtYW55IGdydWIgc2hlbGwg
+Y29tbWFuZHMuDQpCdXQgY3JpdGljYWwgZXJyb3IgaXMgb2NjdXJyZWQgYXMgZm9sbG93LkJ1ZyBz
+Y2VuYXJpbyBpcyBhcyBmb2xsb3dpbmcuLSBhdCB0aGUgZ3J1YiBtZW51LCBwcmVzcyBDIGtleS4N
+Ci0gZW50ZXIgImxpbnV4IC92bWxpbnV6IiBjb21tYW5kIHRvICJncnViPiIgc2hlbGwNCi0gZW50
+ZXIgYWJvdmUgY29tbWFuZCBvbmNlIG1vcmUuDQotIGdydWIyIGRvZXMgbm90IHJlc3BvbnNlLkkg
+dHJhY2VkIHRoZSBjb2RlIGxpbmVzLg0KU28gdGhlIGdydWIyIGlzIGVudGVyZWQgYW5kIG5ldmVy
+IGVuZGVkIGEgbG9vcCBhdCB0aGUgZ3J1Yl9jb3JlL2xpYi9yZWxvY2F0b3IuYywgZnJlZV9zdWJj
+aHVuayBmdW5jdGlvbi4NCkFuZCBJIGNvdWxkIG5vdCBza2lwIHRoaXMgbG9vcCwgYmVjYXVzZSBp
+ZiBpIHNraXAgdGhpcyBsb29wLCB0aGUgL3Byb2MvY21kbGluZSBpcyBicm9rZW4uIAkJIAkgICAJ
+CSAg
 
-> 15.08.2015 19:38, Mark H Weaver =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
->> I'm attempting to get grub working on the Lemote Yeeloong 8101B
->> (Loongson 2F) as a second-stage bootloader from PMON.
->>
->> I have grub-2.02-beta2-499-g4fe8e6d mostly working, with one exception:
->> none of the devices on the cs5536 (Geode companion) are accessible,
->> which unfortunately includes the IDE interface for the internal disk.
->>
->
-> As far as I understand code, if GRUB wants to have cs5536 and does not
-> find it it stops. If you enter GRUB it means it skipped cs5536
-> initialization. According to code, it can happen only if
-> grub_arch_memsize !=3D 0. I do not see where GRUB itself sets it before
-> this check. So my only guess that PMON (whatever it is) fills in this
-> field in GRUB header. We could add debug print to verify this.
+--_cd4206fe-7d14-4f74-b0a7-b50e4134dbf4_
+Content-Type: text/html; charset="gb2312"
+Content-Transfer-Encoding: base64
 
-Indeed, your guess is correct.  I applied the following patch and the
-output was: "orig_grub_arch_memsize =3D=3D 100".
+PGh0bWw+DQo8aGVhZD4NCjxzdHlsZT48IS0tDQouaG1tZXNzYWdlIFANCnsNCm1hcmdpbjowcHg7
+DQpwYWRkaW5nOjBweA0KfQ0KYm9keS5obW1lc3NhZ2UNCnsNCmZvbnQtc2l6ZTogMTJwdDsNCmZv
+bnQtZmFtaWx5OkNhbGlicmkNCn0NCi0tPjwvc3R5bGU+PC9oZWFkPg0KPGJvZHkgY2xhc3M9J2ht
+bWVzc2FnZSc+PGRpdiBkaXI9J2x0cic+PHAgc3R5bGU9Im1hcmdpbi1ib3R0b206IDEuMmVtOyB3
+aWR0aDogYXV0bzsgbWF4LXdpZHRoOiA0NWVtOyBjb2xvcjogcmdiKDUxLCA1MSwgNTEpOyBmb250
+LWZhbWlseTogbW9ub3NwYWNlOyBmb250LXNpemU6IDEycHg7IGxpbmUtaGVpZ2h0OiAxOHB4OyBi
+YWNrZ3JvdW5kLWNvbG9yOiByZ2IoMjU1LCAyNTUsIDI1NSk7Ij5JIHRoaW5rIHRoYXQgdGhlIGdy
+dWIyIG5lZWRzIHRvIHdvcmsgZm9yIG1hbnkgZ3J1YiBzaGVsbCBjb21tYW5kcy48YnI+QnV0IGNy
+aXRpY2FsIGVycm9yIGlzIG9jY3VycmVkIGFzIGZvbGxvdy48L3A+PHAgc3R5bGU9Im1hcmdpbi1i
+b3R0b206IDEuMmVtOyB3aWR0aDogYXV0bzsgbWF4LXdpZHRoOiA0NWVtOyBjb2xvcjogcmdiKDUx
+LCA1MSwgNTEpOyBmb250LWZhbWlseTogbW9ub3NwYWNlOyBmb250LXNpemU6IDEycHg7IGxpbmUt
+aGVpZ2h0OiAxOHB4OyBiYWNrZ3JvdW5kLWNvbG9yOiByZ2IoMjU1LCAyNTUsIDI1NSk7Ij5CdWcg
+c2NlbmFyaW8gaXMgYXMgZm9sbG93aW5nLjwvcD48cCBzdHlsZT0ibWFyZ2luLWJvdHRvbTogMS4y
+ZW07IHdpZHRoOiBhdXRvOyBtYXgtd2lkdGg6IDQ1ZW07IGNvbG9yOiByZ2IoNTEsIDUxLCA1MSk7
+IGZvbnQtZmFtaWx5OiBtb25vc3BhY2U7IGZvbnQtc2l6ZTogMTJweDsgbGluZS1oZWlnaHQ6IDE4
+cHg7IGJhY2tncm91bmQtY29sb3I6IHJnYigyNTUsIDI1NSwgMjU1KTsiPi0gYXQgdGhlIGdydWIg
+bWVudSwgcHJlc3MgQyBrZXkuPGJyPi0gZW50ZXIgImxpbnV4IC92bWxpbnV6IiBjb21tYW5kIHRv
+ICJncnViJmd0OyIgc2hlbGw8YnI+LSBlbnRlciBhYm92ZSBjb21tYW5kIG9uY2UgbW9yZS48YnI+
+LSBncnViMiBkb2VzIG5vdCByZXNwb25zZS48L3A+PHAgc3R5bGU9Im1hcmdpbi1ib3R0b206IDEu
+MmVtOyB3aWR0aDogYXV0bzsgbWF4LXdpZHRoOiA0NWVtOyBjb2xvcjogcmdiKDUxLCA1MSwgNTEp
+OyBmb250LWZhbWlseTogbW9ub3NwYWNlOyBmb250LXNpemU6IDEycHg7IGxpbmUtaGVpZ2h0OiAx
+OHB4OyBiYWNrZ3JvdW5kLWNvbG9yOiByZ2IoMjU1LCAyNTUsIDI1NSk7Ij5JIHRyYWNlZCB0aGUg
+Y29kZSBsaW5lcy48YnI+U28gdGhlIGdydWIyIGlzIGVudGVyZWQgYW5kIG5ldmVyIGVuZGVkIGEg
+bG9vcCBhdCB0aGUgZ3J1Yl9jb3JlLzx3YnI+bGliL3JlbG9jYXRvci48d2JyPmMsIGZyZWVfc3Vi
+Y2h1bmsgZnVuY3Rpb24uPGJyPkFuZCBJIGNvdWxkIG5vdCBza2lwIHRoaXMgbG9vcCwgYmVjYXVz
+ZSBpZiBpIHNraXAgdGhpcyBsb29wLCB0aGUgL3Byb2MvY21kbGluZSBpcyBicm9rZW4uPC9wPiAJ
+CSAJICAgCQkgIDwvZGl2PjwvYm9keT4NCjwvaHRtbD4=
 
---8<---------------cut here---------------start------------->8---
-diff --git a/grub-core/kern/mips/loongson/init.c b/grub-core/kern/mips/loon=
-gson/init.c
-index 7b96531..15a6dfd 100644
---- a/grub-core/kern/mips/loongson/init.c
-+++ b/grub-core/kern/mips/loongson/init.c
-@@ -121,6 +121,7 @@ grub_machine_init (void)
- {
-   grub_addr_t modend;
-   grub_uint32_t prid;
-+  grub_uint32_t orig_grub_arch_memsize;
-=20
-   asm volatile ("mfc0 %0, " GRUB_CPU_LOONGSON_COP0_PRID : "=3Dr" (prid));
-=20
-@@ -154,6 +155,7 @@ grub_machine_init (void)
-=20
-   grub_install_get_time_ms (grub_rtc_get_time_ms);
-=20
-+  orig_grub_arch_memsize =3D grub_arch_memsize;
-   if (grub_arch_memsize =3D=3D 0)
-     {
-       grub_port_t smbbase;
-@@ -223,6 +225,10 @@ grub_machine_init (void)
-   grub_serial_init ();
-=20
-   grub_boot_init ();
-+
-+  grub_printf ("orig_grub_arch_memsize =3D=3D %lx\n\n",
-+               (unsigned long) orig_grub_arch_memsize);
-+  grub_getkey ();
- }
-=20
- void
---8<---------------cut here---------------end--------------->8---
-
-I then tried changing "if (grub_arch_memsize =3D=3D 0)" to "if (1)", but
-that didn't help.  The 'lspci' output didn't change, and I was still
-unable to access the internal disk.  The only change I noticed is that
-tab completion within grub partition specifiers now hangs grub for
-several seconds before failing to generate any completions, whereas
-before there was no perceptible delay.
-
->> This grub is able to access filesystems from a thumb drive plugged into
->> one of the USB ports: the one next to the ethernet jack, which is the
->> one that is not connected to the cs5536.  Grub is unable to access the
->> other two USB ports, which are connected to the cs5536.
->>
->> I'm judging what disks are accessible based on tab completion, trying
->> various partition names like (hd0,msdos1) (ata0,msdos1), and also using
->> the 'search' command.
->>
->> lspci from grub prints:
->>
->>    00:02.0 10ec:8139 [0200] Ethernet Controller
->>    00:03.0 126f:0712 [0300] VGA Controller
->>    00:04.0 1033:0035 [0c03] USB Controller [PI 10]
->>    00:04.1 1033:00e0 [0c03] USB Controller [PI 20]
->>    00:09.0 1022:208f [ff00]
->>
->
-> This is correct; it is the PCI ID that GRUB expects.
-
-Okay, but should 'lspci' with GRUB also show entries for the IDE
-interface and USB controllers that are part of the cs5536?
-
->> whereas "lspci -nn" from my booted system reports:
->>
->>    00:07.0 Ethernet controller [0200]: Realtek Semiconductor Co., Ltd. R=
-TL-8139/8139C/8139C+ [10ec:8139] (rev 10)
->>    00:08.0 VGA compatible controller [0300]: Silicon Motion, Inc. SM712 =
-LynxEM+ [126f:0712] (rev b0)
->>    00:09.0 USB controller [0c03]: NEC Corporation OHCI USB Controller [1=
-033:0035] (rev 44)
->>    00:09.1 USB controller [0c03]: NEC Corporation uPD72010x USB 2.0 Cont=
-roller [1033:00e0] (rev 05)
->>    00:0e.0 ISA bridge [0601]: AMD [Advanced Micro Devices, Inc.] CS5536 =
-[Geode companion] ISA [1022:2090] (rev 03)
->>    00:0e.2 IDE interface [0101]: AMD [Advanced Micro Devices, Inc.] CS55=
-36 [Geode companion] IDE [1022:209a] (rev 01)
->>    00:0e.3 Multimedia audio controller [0401]: AMD [Advanced Micro Devic=
-es, Inc.] CS5536 [Geode companion] Audio [1022:2093] (rev 01)
->>    00:0e.4 USB controller [0c03]: AMD [Advanced Micro Devices, Inc.] CS5=
-536 [Geode companion] OHC [1022:2094] (rev 02)
->>    00:0e.5 USB controller [0c03]: AMD [Advanced Micro Devices, Inc.] CS5=
-536 [Geode companion] EHC [1022:2095] (rev 02)
-
-    Thanks!
-      Mark
+--_cd4206fe-7d14-4f74-b0a7-b50e4134dbf4_--
 
