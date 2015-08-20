@@ -1,28 +1,28 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ZSRwS-0007Wh-MP
-	for mharc-grub-devel@gnu.org; Thu, 20 Aug 2015 11:39:48 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:56406)
+	id 1ZSWpz-0000Mk-KL
+	for mharc-grub-devel@gnu.org; Thu, 20 Aug 2015 16:53:27 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:59027)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <JBeulich@suse.com>) id 1ZSRwQ-0007Vg-0z
-	for grub-devel@gnu.org; Thu, 20 Aug 2015 11:39:47 -0400
+	(envelope-from <JBeulich@suse.com>) id 1ZSS6f-0005tt-A0
+	for grub-devel@gnu.org; Thu, 20 Aug 2015 11:50:22 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <JBeulich@suse.com>) id 1ZSRwL-0005R7-CS
-	for grub-devel@gnu.org; Thu, 20 Aug 2015 11:39:45 -0400
-Received: from prv-mh.provo.novell.com ([137.65.248.74]:42306)
+	(envelope-from <JBeulich@suse.com>) id 1ZSS6b-0004dd-0p
+	for grub-devel@gnu.org; Thu, 20 Aug 2015 11:50:21 -0400
+Received: from prv-mh.provo.novell.com ([137.65.248.74]:57291)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <JBeulich@suse.com>) id 1ZSRwL-0005Qs-4U
-	for grub-devel@gnu.org; Thu, 20 Aug 2015 11:39:41 -0400
+	(envelope-from <JBeulich@suse.com>) id 1ZSS6a-0004dX-Qe
+	for grub-devel@gnu.org; Thu, 20 Aug 2015 11:50:16 -0400
 Received: from INET-PRV-MTA by prv-mh.provo.novell.com
-	with Novell_GroupWise; Thu, 20 Aug 2015 09:39:39 -0600
-Message-Id: <55D610DB020000780009C3F6@prv-mh.provo.novell.com>
+	with Novell_GroupWise; Thu, 20 Aug 2015 09:50:09 -0600
+Message-Id: <55D612F9020000780009C40C@prv-mh.provo.novell.com>
 X-Mailer: Novell GroupWise Internet Agent 14.0.1 
-Date: Thu, 20 Aug 2015 09:39:39 -0600
+Date: Thu, 20 Aug 2015 09:48:41 -0600
 From: "Jan Beulich" <JBeulich@suse.com>
 To: "Daniel Kiper" <daniel.kiper@oracle.com>
-Subject: Re: [PATCH v2 10/23] efi: build xen.gz with EFI code
+Subject: Re: [PATCH v2 14/23] efi: split out efi_find_gop_mode()
 References: <1437402558-7313-1-git-send-email-daniel.kiper@oracle.com>
-	<1437402558-7313-11-git-send-email-daniel.kiper@oracle.com>
-In-Reply-To: <1437402558-7313-11-git-send-email-daniel.kiper@oracle.com>
+	<1437402558-7313-15-git-send-email-daniel.kiper@oracle.com>
+In-Reply-To: <1437402558-7313-15-git-send-email-daniel.kiper@oracle.com>
 Mime-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: quoted-printable
@@ -48,82 +48,44 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 20 Aug 2015 15:39:47 -0000
+X-List-Received-Date: Thu, 20 Aug 2015 20:53:26 -0000
 
 >>> On 20.07.15 at 16:29, <daniel.kiper@oracle.com> wrote:
-> Build xen.gz with EFI code. We need this to support multiboot2
-> protocol on EFI platforms.
->=20
-> If we wish to load not ELF file using multiboot (v1) or multiboot2 then
-
-DYM "a non-ELF file"?
-
-> it must contain "linear" (or "flat") representation of code and data.
-
-Why? Please don't just put out statements, but also reasons (i.e.
-at least which component is unable to deal with the current [valid
-afaict] PE image we have).
-
-> Currently, PE file contains many sections which are not "linear" (one
-> after another without any holes) or even do not have representation
-> in a file (e.g. BSS). In theory there is a chance that we could build
-> proper PE file using current build system. However, it means that
-
-What is "improper" about the currently built PE file? And if there is
-anything improper, did you inform the binutils maintainers of the
-problem?
-
-> --- a/xen/arch/x86/efi/Makefile
-> +++ b/xen/arch/x86/efi/Makefile
-> @@ -1,14 +1,16 @@
->  CFLAGS +=3D -fshort-wchar
+> --- a/xen/common/efi/boot.c
+> +++ b/xen/common/efi/boot.c
+> @@ -665,6 +665,58 @@ static EFI_GRAPHICS_OUTPUT_PROTOCOL __init =
+*efi_get_gop(void)
+>      return gop;
+>  }
 > =20
-> -obj-y +=3D stub.o
-> -
-> -create =3D test -e $(1) || touch -t 199901010000 $(1)
-> -
->  efi :=3D $(filter y,$(x86_64)$(shell rm -f disabled))
->  efi :=3D $(if $(efi),$(shell $(CC) $(filter-out $(CFLAGS-y) .%.d,$(CFLAG=
-S)) -c check.c 2>disabled && echo y))
->  efi :=3D $(if $(efi),$(shell $(LD) -mi386pep --subsystem=3D10 -o =
-check.efi check.o 2>disabled && echo y))
-> -efi :=3D $(if $(efi),$(shell rm disabled)y,$(shell $(call create,boot.in=
-it.o); $(call create,runtime.o)))
-> +efi :=3D $(if $(efi),$(shell rm disabled)y)
+> +static UINTN __init efi_find_gop_mode(EFI_GRAPHICS_OUTPUT_PROTOCOL =
+*gop,
+> +                                      UINTN cols, UINTN rows, UINTN =
+depth)
+> +{
+> +    EFI_GRAPHICS_OUTPUT_MODE_INFORMATION *mode_info;
+> +    EFI_STATUS status;
+> +    UINTN gop_mode =3D ~0, info_size, size;
+> +    unsigned int i;
+> +
+> +    if ( !gop )
+> +        return gop_mode;
+
+Please drop this in favor of ...
+
+> @@ -978,46 +1030,8 @@ efi_start(EFI_HANDLE ImageHandle, EFI_SYSTEM_TABLE =
+*SystemTable)
 > =20
-> -extra-$(efi) +=3D boot.init.o relocs-dummy.o runtime.o compat.o
-> +extra-y +=3D relocs-dummy.o
-
-Why is this no longer extra-$(efi)?
-
-> -stub.o: $(extra-y)
-
-With this dependency removed (instead of perhaps replaced or
-extended) - what will trigger relocs-dummy.o to be (re)built?
-
-> +ifeq ($(efi),y)
-> +obj-y +=3D boot.init.o
-> +obj-y +=3D compat.o
-> +obj-y +=3D runtime.o
-> +else
-> +obj-y +=3D stub.o
-> +endif
-
-obj-y :=3D stub.o
-obj-$(efi) :=3D boot.init.o compat.o runtime.o
-
-> --- a/xen/arch/x86/mm.c
-> +++ b/xen/arch/x86/mm.c
-> @@ -344,7 +344,8 @@ void __init arch_init_memory(void)
+>          dir_handle->Close(dir_handle);
 > =20
->      subarch_init_memory();
-> =20
-> -    efi_init_memory();
-> +    if ( efi_enabled(EFI_PLATFORM) )
-> +        efi_init_memory();
+> -        if ( gop && !base_video )
 
-I think I'd prefer such checks to be constrained to EFI code where
-possible, i.e. in this case do the check inside efi_init_memory().
+... keeping the original check here.
+
+Similarly in patch 17.
+
+With these minor adjustments, all the "efi: split out efi_..." patches
+Acked-by: Jan Beulich <jbeulich@suse.com>
 
 Jan
 
