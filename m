@@ -1,50 +1,53 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ZSrGR-0008WT-KN
-	for mharc-grub-devel@gnu.org; Fri, 21 Aug 2015 14:42:07 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:35296)
+	id 1ZSsQ3-00089r-5y
+	for mharc-grub-devel@gnu.org; Fri, 21 Aug 2015 15:56:07 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:49805)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <konrad.wilk@oracle.com>) id 1ZSrGP-0008Vz-4U
-	for grub-devel@gnu.org; Fri, 21 Aug 2015 14:42:06 -0400
+	(envelope-from <bruce.dubbs@gmail.com>) id 1ZSsQ0-00088Z-8E
+	for grub-devel@gnu.org; Fri, 21 Aug 2015 15:56:05 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <konrad.wilk@oracle.com>) id 1ZSrGK-0001Ve-4K
-	for grub-devel@gnu.org; Fri, 21 Aug 2015 14:42:05 -0400
-Received: from aserp1040.oracle.com ([141.146.126.69]:41435)
+	(envelope-from <bruce.dubbs@gmail.com>) id 1ZSsPw-0002FB-7M
+	for grub-devel@gnu.org; Fri, 21 Aug 2015 15:56:04 -0400
+Received: from mail-oi0-x22c.google.com ([2607:f8b0:4003:c06::22c]:34281)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <konrad.wilk@oracle.com>) id 1ZSrGJ-0001Va-U4
-	for grub-devel@gnu.org; Fri, 21 Aug 2015 14:42:00 -0400
-Received: from aserv0021.oracle.com (aserv0021.oracle.com [141.146.126.233])
-	by aserp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
-	ESMTP id t7LIfwQC011746
-	(version=TLSv1 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK)
-	for <grub-devel@gnu.org>; Fri, 21 Aug 2015 18:41:59 GMT
-Received: from aserv0122.oracle.com (aserv0122.oracle.com [141.146.126.236])
-	by aserv0021.oracle.com (8.13.8/8.13.8) with ESMTP id t7LIfwmC006424
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=FAIL)
-	for <grub-devel@gnu.org>; Fri, 21 Aug 2015 18:41:58 GMT
-Received: from abhmp0019.oracle.com (abhmp0019.oracle.com [141.146.116.25])
-	by aserv0122.oracle.com (8.13.8/8.13.8) with ESMTP id t7LIfwu4009186
-	for <grub-devel@gnu.org>; Fri, 21 Aug 2015 18:41:58 GMT
-Received: from l.oracle.com (/10.137.176.158)
-	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Fri, 21 Aug 2015 11:41:58 -0700
-Received: by l.oracle.com (Postfix, from userid 1000)
-	id 914556A3C36; Fri, 21 Aug 2015 14:41:57 -0400 (EDT)
-Date: Fri, 21 Aug 2015 14:41:57 -0400
-From: Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>
+	(envelope-from <bruce.dubbs@gmail.com>) id 1ZSsPw-0002E1-2I
+	for grub-devel@gnu.org; Fri, 21 Aug 2015 15:56:00 -0400
+Received: by oiey141 with SMTP id y141so47882200oie.1
+	for <grub-devel@gnu.org>; Fri, 21 Aug 2015 12:55:56 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
+	:in-reply-to:content-type:content-transfer-encoding;
+	bh=phlCHekOP4NNsAb0zY/OJ7h/jUnlQgvKxLs27BoPYwk=;
+	b=tpAvLBA9IM0JPQzuVPJ39CT/iQGjGtUlVnsqc0P0SpT5jtVdfrkGHnBmeZ12kbii3w
+	nLucjeJrfkDQ1Dt0KUyMbxXugiB3ReW3Ga+UHS89jgZYoWmoOpOFofr2ezH2nbZTlmLR
+	OkRUsOO54jRPHQHVgDaqSMLA5/RX2IlnWKP2WaWjYr1VHokmYoz/NYio6rfDwmw/yOaD
+	4hNpIH51lNGbO7TpofyyRQCXwOx+9bz8tjgF2BHOEEkPQKn9ofx+yFQYmuFctVn0dBgU
+	Jx0CiPfxICgn7cbSSSHcTT/7miLugqRSLEUohQyZzWGbU22Dbc7OyrjOw47gaI+5fh1g
+	v24Q==
+X-Received: by 10.202.217.215 with SMTP id q206mr2644598oig.110.1440186956381; 
+	Fri, 21 Aug 2015 12:55:56 -0700 (PDT)
+Received: from [192.168.0.75] (cpe-70-123-244-133.satx.res.rr.com.
+	[70.123.244.133]) by smtp.gmail.com with ESMTPSA id
+	h200sm5150605oic.9.2015.08.21.12.55.55 for <grub-devel@gnu.org>
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Fri, 21 Aug 2015 12:55:55 -0700 (PDT)
+Message-ID: <55D7824B.7010008@gmail.com>
+Date: Fri, 21 Aug 2015 14:55:55 -0500
+From: Bruce Dubbs <bruce.dubbs@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux i686;
+	rv:35.0) Gecko/20100101 Firefox/35.0 SeaMonkey/2.32
+MIME-Version: 1.0
 To: The development of GNU GRUB <grub-devel@gnu.org>
 Subject: Re: GRUB release schedule?
-Message-ID: <20150821184157.GB1948@l.oracle.com>
-References: <20150720182245.GC14894@redhat.com> <55D7585B.7090508@fb.com>
-	<20150821171142.GM26663@l.oracle.com> <55D76CE1.6040204@gmail.com>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <55D76CE1.6040204@gmail.com>
-User-Agent: Mutt/1.5.23 (2014-03-12)
-Content-Transfer-Encoding: quoted-printable
-X-Source-IP: aserv0021.oracle.com [141.146.126.233]
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
-X-Received-From: 141.146.126.69
+References: <20150720182245.GC14894@redhat.com>
+	<55D7585B.7090508@fb.com>	<20150821171142.GM26663@l.oracle.com>
+	<55D76CE1.6040204@gmail.com> <20150821184157.GB1948@l.oracle.com>
+In-Reply-To: <20150821184157.GB1948@l.oracle.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2607:f8b0:4003:c06::22c
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -57,102 +60,91 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 21 Aug 2015 18:42:06 -0000
+X-List-Received-Date: Fri, 21 Aug 2015 19:56:05 -0000
 
-On Fri, Aug 21, 2015 at 09:24:33PM +0300, Andrei Borzenkov wrote:
-> 21.08.2015 20:11, Konrad Rzeszutek Wilk =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
-> >On Fri, Aug 21, 2015 at 09:56:59AM -0700, Josef Bacik wrote:
-> >>On 07/20/2015 11:22 AM, Peter Jones wrote:
-> >>>Hi everyone,
-> >>>Is there a plan for when upcoming GNU GRUB releases will happen?
-> >>>
-> >>>As far as I can tell, the last official release on
-> >>>ftp://ftp.gnu.org/gnu/grub/ was 2.00 on 28-Jun-2012, and the last be=
-ta
-> >>>on http://alpha.gnu.org/pub/gnu/grub/ for the next version was
-> >>>2.02~beta2 on 24-Dec-2013 .  There are (give or take) 471 patches
-> >>>committed since that beta 18 months ago.
-> >>>
-> >>>In the mean time, nearly every Linux distro is shipping a package
-> >>>derived from the 2.02~beta2 release plus some number of patches,
-> >>>some from the upstream repo and some not, and it's cumbersome to rec=
-tify
-> >>>which ones aren't upstream vs which ones have been fixed upstream wi=
-th
-> >>>/nearly/ the same patch, etc., with all the noise of so many patches
-> >>>since the release.
-> >>>
-> >>>I suspect this would be better for a lot of GRUB users if releases
-> >>>happened on a regular schedule, or if, relatively often (say once or
-> >>>twice per year), a release schedule that spans several weeks and
-> >>>organized some kind of alpha->beta->release progression were decided
-> >>>upon and followed.
-> >>>
-> >>>So, can we make a release process that happens according to some reg=
-ular
-> >>>cadence?  What needs to be done to make regular releases happen?  Go=
-ing
-> >>>for years with the patch volume GRUB sees without doing a release is
-> >>>really not good for anybody.
-> >>>
-> >>
-> >>I'd like to +1 this.  I think the tests are important for sure, but t=
-here's
-> >>no reason we can't set a release cadence and at least cut an -rc1 and=
- spend
-> >>some time fixing up the test failures.  Facebook is going to be using=
- grub2
-> >>in our provisioning environment, we would like to have official build=
-s
-> >>rather than running from git.  Thanks,
-> >
-> >What is the tests that are needed? Surely as different distros we coul=
-d
-> >pool some hardware together to make this work?
-> >
-> >What do GRUB maintainers think are the top tests that are needed and
-> >on what architectures? And do you have any ideas on how to automate it=
-?
-> >>
->=20
-> GRUB includes comprehensive amount of regression tests. Just run "make
-> check". The practical problems are
->=20
-> - many tests require additional tools (filesystem tests need at least m=
-kfs
-> for respective file system, LVM etc)
->=20
-> - each platform must be built separately; that requires either native s=
-ystem
-> or cross tools (which itself may not be trivial). So I e.g. am limited =
-to
-> x86
->=20
-> - tests are not really formalized, you get PASS/FAIL but what failed is=
- up
-> to human to understand
->=20
-> - some tests require server part, e.g. to run anything involving HTTP s=
-erver
-> must be available
->=20
-> - some tests are pretty heavy hit; it is better now when I have new har=
-dware
-> still I cannot dream running them continuously on my notebook ...
->=20
-> Of course addition to regression testing is always welcome.
+Konrad Rzeszutek Wilk wrote:
+> On Fri, Aug 21, 2015 at 09:24:33PM +0300, Andrei Borzenkov wrote:
 
-Lets start with a list of priorities:
- - What are the most important platforms after x86?
- - What are the most important tests that MUST PASS all the time?
- - Which ones have been FAILing for years?=20
+>> GRUB includes comprehensive amount of regression tests. Just run "make
+>> check". The practical problems are
+>>
+>> - many tests require additional tools (filesystem tests need at least mkfs
+>> for respective file system, LVM etc)
+>>
+>> - each platform must be built separately; that requires either native system
+>> or cross tools (which itself may not be trivial). So I e.g. am limited to
+>> x86
+>>
+>> - tests are not really formalized, you get PASS/FAIL but what failed is up
+>> to human to understand
+>>
+>> - some tests require server part, e.g. to run anything involving HTTP server
+>> must be available
+>>
+>> - some tests are pretty heavy hit; it is better now when I have new hardware
+>> still I cannot dream running them continuously on my notebook ...
+>>
+>> Of course addition to regression testing is always welcome.
+>
+> Lets start with a list of priorities:
+>   - What are the most important platforms after x86?
+>   - What are the most important tests that MUST PASS all the time?
+>   - Which ones have been FAILing for years?
+>
+> Surely if we weed out the most important cases that cover 99% that will
+> give the foundation for going out with a release?
 
-Surely if we weed out the most important cases that cover 99% that will
-give the foundation for going out with a release?
+Although tests are very useful, not all packages ship tests.  One prime 
+example is the linux kernel, but there are many more.
 
->=20
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
+Tests depend on external programs and specific setups used by the 
+developers, but often are not available on builder's systems.  For 
+example, in grub-2.02~beta2, I get:
+
+============================================================================
+Testsuite summary for GRUB 2.02~beta2
+============================================================================
+# TOTAL: 78
+# PASS:  12
+# SKIP:  18
+# XFAIL: 0
+# FAIL:  48
+# XPASS: 0
+# ERROR: 0
+
+That doesn't mean that the build is bad on a x86_64 system.  It works 
+quite well (although grub-mkconfig always produces an unusable 
+configuration for us.)
+
+
+A lot of the FAILs are due to things like:
+
+FAIL: iso9660_test
+==================
+
+cp: cannot stat '/usr/share/dict/linux.words': No such file or directory
+
+although I have other dictionaries.
+
+FAIL: pata_test
+===============
+
+tar: Removing leading `/' from member names
+timeout: failed to run command 'qemu-system-i386': No such file or directory
+
+Although I have /usr/bin/qemu -> qemu-system-x86_64
+
+This corresponds to 45 of the 48 "FAILs" above.  Creating a symlink 
+qemu-system-i386 to qemu-system-x86_64 allows most ot the tests to pass, 
+but hangs after test_unset.
+
+++++++++++++
+
+In other words, the tests are highly sensitive to the user's system.
+
+Please do not let the tests shipped in the tarball hold up a release. 
+Perfect is the enemy of good enough.
+
+   -- Bruce Dubbs
+      linuxfromscratch.org
 
