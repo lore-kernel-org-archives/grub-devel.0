@@ -1,51 +1,52 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ZSaPn-0006k5-TD
-	for mharc-grub-devel@gnu.org; Thu, 20 Aug 2015 20:42:39 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:40147)
+	id 1ZSda7-0004E3-9F
+	for mharc-grub-devel@gnu.org; Fri, 21 Aug 2015 00:05:31 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:33376)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1ZS6MH-0007Sm-08
-	for grub-devel@gnu.org; Wed, 19 Aug 2015 12:37:01 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1ZSdZo-00047I-U9
+	for grub-devel@gnu.org; Fri, 21 Aug 2015 00:05:29 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1ZS6MB-0000fx-T7
-	for grub-devel@gnu.org; Wed, 19 Aug 2015 12:37:00 -0400
-Received: from mail-la0-x236.google.com ([2a00:1450:4010:c03::236]:33282)
+	(envelope-from <arvidjaar@gmail.com>) id 1ZSdZg-0000dD-8q
+	for grub-devel@gnu.org; Fri, 21 Aug 2015 00:05:12 -0400
+Received: from mail-lb0-x236.google.com ([2a00:1450:4010:c04::236]:33503)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1ZS6MB-0000fR-L9
-	for grub-devel@gnu.org; Wed, 19 Aug 2015 12:36:55 -0400
-Received: by lalv9 with SMTP id v9so6612437lal.0
-	for <grub-devel@gnu.org>; Wed, 19 Aug 2015 09:36:54 -0700 (PDT)
+	(envelope-from <arvidjaar@gmail.com>) id 1ZSdZg-0000b8-1E
+	for grub-devel@gnu.org; Fri, 21 Aug 2015 00:05:04 -0400
+Received: by lbbsx3 with SMTP id sx3so36132881lbb.0
+	for <grub-devel@gnu.org>; Thu, 20 Aug 2015 21:05:02 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=message-id:date:from:user-agent:mime-version:to:cc:subject
-	:references:in-reply-to:content-type;
-	bh=VZ9urFj0D70DyAyiRdvoWM6I5ehoS7nJ1fhvVv8VnOs=;
-	b=qr3foE3XLKdY1CGDnklvPMLhVIgsFsLECHw14COUudzfxxVZy74DT95mbZP9lnPbvD
-	/to/xbQHCoM/2TgN5PAYJ6jHoKl4VF/9uS8QoiqWm18q7ySBTzxfSHRtUQLChO1PT/Bu
-	cLWNiwhCNigA3HuhkRHlED5LvoM/No2Ao7LETllUhVaznIIbYQpZK5i58mr4mayl+Cjb
-	7xTaqoL7poR1gyjT39s9XCyT7OD0PipdXcgYGrrA2FxVgMCB7DA6pA3UloZQ0wOhREco
-	5aEjpfXxz/woRZmnotmwqH34hfQ9rtJUdMh0GrvpkZGqZvg/mhjVrGlXjwczm4vBbXwZ
-	bUZQ==
-X-Received: by 10.152.5.8 with SMTP id o8mr10891663lao.62.1440002214724;
-	Wed, 19 Aug 2015 09:36:54 -0700 (PDT)
+	:references:in-reply-to:content-type:content-transfer-encoding;
+	bh=ScdjBQnn0IXGyPX4a9mQ5W2XQjD+ehVPU2jXtmhQxKI=;
+	b=cWw5tkgZijBvsXWHKidA5oUUkoWumnM5nRu/68YuheO+XEakrLPQH33bAhCtQnxWLY
+	0XIdjdub0S9bx7VRqDWWJm8+jEy2xLBMqL4BJjZhZBJVSJRzs1V04KW/XO47UYoylnKu
+	ScFiswS56XyjO/OVoLQjWPmhzYU+nwU08BeZixdRqyVOLl/wviSxNhkGPuUWj8rtGKfx
+	/C7Jf1lV2y0IzHf6XhyMv8A4a+jEdgjYKtQnCK7svkXRmAoRfXuFB/V2bdTk6oYYlssR
+	ErJvvs3/TzO1XsTU/XB1lAXsb/nMi6D0QHn7evcYlCEFP8J8v5taY8f4PaIcaPmXzuvT
+	9GHQ==
+X-Received: by 10.152.37.2 with SMTP id u2mr6031765laj.70.1440129902746;
+	Thu, 20 Aug 2015 21:05:02 -0700 (PDT)
 Received: from [192.168.1.43] (ppp91-76-5-127.pppoe.mtu-net.ru. [91.76.5.127])
 	by smtp.gmail.com with ESMTPSA id
-	w9sm356863laj.21.2015.08.19.09.36.53
+	le5sm1862329lab.29.2015.08.20.21.05.01
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Wed, 19 Aug 2015 09:36:53 -0700 (PDT)
-Message-ID: <55D4B0A5.9060101@gmail.com>
-Date: Wed, 19 Aug 2015 19:36:53 +0300
+	Thu, 20 Aug 2015 21:05:01 -0700 (PDT)
+Message-ID: <55D6A36D.205@gmail.com>
+Date: Fri, 21 Aug 2015 07:05:01 +0300
 From: Andrei Borzenkov <arvidjaar@gmail.com>
 User-Agent: Mozilla/5.0 (X11; Linux x86_64;
 	rv:31.0) Gecko/20100101 Thunderbird/31.8.0
 MIME-Version: 1.0
-To: The development of GNU GRUB <grub-devel@gnu.org>, kernel-team@fb.com
-Subject: Re: [PATCH] net: don't free uninitialized sockets in dns
-References: <1439921023-3547412-1-git-send-email-jbacik@fb.com>
-In-Reply-To: <1439921023-3547412-1-git-send-email-jbacik@fb.com>
-Content-Type: multipart/mixed; boundary="------------000108000804010402030403"
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: [PATCH] Ensure that MIPS target code is compiled for the O32 ABI.
+References: <1440009323-8667-1-git-send-email-mhw@netris.org>
+In-Reply-To: <1440009323-8667-1-git-send-email-mhw@netris.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4010:c03::236
-Cc: Josef Bacik <jbacik@fb.com>
+X-Received-From: 2a00:1450:4010:c04::236
+Cc: Mark H Weaver <mhw@netris.org>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -58,119 +59,72 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 21 Aug 2015 00:42:38 -0000
+X-List-Received-Date: Fri, 21 Aug 2015 04:05:29 -0000
 
-This is a multi-part message in MIME format.
---------------000108000804010402030403
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-
-18.08.2015 21:03, Josef Bacik пишет:
-> If we cannot open a connection to our dns server we will have NULL sockets in
-> our array, so don't do the cleanup on any sockets that didn't get created.
->
-
-We can avoid having holes to start with. Could you test attached patch?
-
-> Signed-off-by: Josef Bacik <jbacik@fb.com>
+19.08.2015 21:35, Mark H Weaver пишет:
+> Include -mabi=32 in CFLAGS_PLATFORM and CCASFLAGS_PLATFORM to compile
+> code for the O32 ABI when targetting MIPS, since the MIPS assembly code
+> in GRUB assumes this.  This flag is also needed when compiling
+> asm-tests/mips.S from configure, because GNU as rejects MIPS register
+> names such as $t2 unless the O32 ABI is selected.
 > ---
->   grub-core/net/dns.c | 5 ++++-
->   1 file changed, 4 insertions(+), 1 deletion(-)
+>   conf/Makefile.common | 4 ++++
+>   configure.ac         | 7 +++++--
+>   2 files changed, 9 insertions(+), 2 deletions(-)
 >
-> diff --git a/grub-core/net/dns.c b/grub-core/net/dns.c
-> index 9d0c8fc..c356318 100644
-> --- a/grub-core/net/dns.c
-> +++ b/grub-core/net/dns.c
-> @@ -601,7 +601,10 @@ grub_net_dns_lookup (const char *name,
->     grub_free (data.name);
->     grub_netbuff_free (nb);
->     for (j = 0; j < send_servers; j++)
-> -    grub_net_udp_close (sockets[j]);
-> +    {
-> +      if (sockets[j])
-> +	grub_net_udp_close (sockets[j]);
-> +    }
->
->     grub_free (sockets);
->
+> diff --git a/conf/Makefile.common b/conf/Makefile.common
+> index fcb8d2e..bd125da 100644
+> --- a/conf/Makefile.common
+> +++ b/conf/Makefile.common
+> @@ -20,6 +20,10 @@ endif
+>   if COND_powerpc_ieee1275
+>     CFLAGS_PLATFORM += -mcpu=powerpc
+>   endif
+> +if COND_mips
+> +  CFLAGS_PLATFORM += -mabi=32
+> +  CCASFLAGS_PLATFORM = -mabi=32
+> +endif
 >
 
+Does it work with clang?
 
---------------000108000804010402030403
-Content-Type: text/x-patch;
- name="dns-null-free.patch"
-Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment;
- filename="dns-null-free.patch"
+>   #FIXME: discover and check XEN headers
+>   CPPFLAGS_XEN = -I/usr/include
+> diff --git a/configure.ac b/configure.ac
+> index c864311..1f5e8a2 100644
+> --- a/configure.ac
+> +++ b/configure.ac
+> @@ -2,7 +2,8 @@
+>
+>   # Process this file with autoconf to produce a configure script.
+>
+> -# Copyright (C) 2002,2003,2004,2005,2006,2007,2008,2009,2010  Free Software Foundation, Inc.
+> +# Copyright (C) 2002,2003,2004,2005,2006,2007,2008,2009,2010,2011,
+> +#   2012,2013,2014,2015  Free Software Foundation, Inc.
+>   #
+>   # This configure.ac is free software; the author
+>   # gives unlimited permission to copy and/or distribute it,
+> @@ -599,9 +600,11 @@ fi
+>
+>   AC_CACHE_CHECK([for options to compile assembly], [grub_cv_cc_target_asm_compile], [
+>   test_program=
+> +test_ccasflags=
+>   case "x$target_cpu-$platform" in
+>        xmips-* | xmipsel-*)
+>           test_program=mips
+> +        test_ccasflags=-mabi=32
+>   	;;
+>        xi386-pc)
+>          test_program=i386-pc
+> @@ -618,7 +621,7 @@ if test x"$test_program" = x ; then
+>   else
+>     found=no
+>     for arg in "" "-no-integrated-as"; do
+> -    cmdline="$TARGET_CC -c -o /dev/null $TARGET_CCASFLAGS $arg $TARGET_CPPFLAGS $srcdir/asm-tests/$test_program.S"
+> +    cmdline="$TARGET_CC -c -o /dev/null $TARGET_CCASFLAGS $test_ccasflags $arg $TARGET_CPPFLAGS $srcdir/asm-tests/$test_program.S"
+>       echo "Running $cmdline" >&AS_MESSAGE_LOG_FD
+>       if $cmdline >&AS_MESSAGE_LOG_FD 2>&AS_MESSAGE_LOG_FD; then
+>         grub_cv_cc_target_asm_compile="$arg"
+>
 
-From: Andrei Borzenkov <arvidjaar@gmail.com>
-Subject: [PATCH] net: avoid closing NULL socket in DNS lookup
-
-Refactor code so that we do not store NULL pointers in array
-of in-flight DNS servers.
-
-Reported-By: Josef Bacik <jbacik@fb.com>
-
-
----
- grub-core/net/dns.c | 16 +++++++---------
- 1 file changed, 7 insertions(+), 9 deletions(-)
-
-diff --git a/grub-core/net/dns.c b/grub-core/net/dns.c
-index 9d0c8fc..953f3be 100644
---- a/grub-core/net/dns.c
-+++ b/grub-core/net/dns.c
-@@ -437,7 +437,7 @@ grub_net_dns_lookup (const char *name,
-   struct recv_data data = {naddresses, addresses, cache,
- 			   grub_cpu_to_be16 (id++), 0, 0, name, 0};
-   grub_uint8_t *nbd;
--  int have_server = 0;
-+  grub_size_t try_server = 0;
- 
-   if (!servers)
-     {
-@@ -543,33 +543,31 @@ grub_net_dns_lookup (const char *name,
-   for (i = 0; i < n_servers * 4; i++)
-     {
-       /* Connect to a next server.  */
--      while (!(i & 1) && send_servers < n_servers)
-+      while (!(i & 1) && try_server < n_servers)
- 	{
--	  sockets[send_servers] = grub_net_udp_open (servers[send_servers],
-+	  sockets[send_servers] = grub_net_udp_open (servers[try_server++],
- 						     DNS_PORT,
- 						     recv_hook,
- 						     &data);
--	  send_servers++;
--	  if (!sockets[send_servers - 1])
-+	  if (!sockets[send_servers])
- 	    {
- 	      err = grub_errno;
- 	      grub_errno = GRUB_ERR_NONE;
- 	    }
- 	  else
- 	    {
--	      have_server = 1;
-+	      send_servers++;
- 	      break;
- 	    }
- 	}
--      if (!have_server)
-+      if (!send_servers)
- 	goto out;
-       if (*data.naddresses)
- 	goto out;
-       for (j = 0; j < send_servers; j++)
- 	{
-           grub_err_t err2;
--          if (!sockets[j])
--            continue;
-+
-           nb->data = nbd;
- 
-           grub_size_t t = 0;
--- 
-tg: (ba218c1..) u/dns-NULL-dereference (depends on: master)
-
---------------000108000804010402030403--
 
