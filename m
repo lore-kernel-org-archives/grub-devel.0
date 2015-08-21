@@ -1,52 +1,57 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ZSnEz-0001mq-Og
-	for mharc-grub-devel@gnu.org; Fri, 21 Aug 2015 10:24:21 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:57951)
+	id 1ZSpdV-00079R-PX
+	for mharc-grub-devel@gnu.org; Fri, 21 Aug 2015 12:57:49 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:43661)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <dann.frazier@canonical.com>) id 1ZSnEx-0001mV-Ru
-	for grub-devel@gnu.org; Fri, 21 Aug 2015 10:24:20 -0400
+	(envelope-from <prvs=56758b3ed1=jbacik@fb.com>) id 1ZSpdT-00077y-Iv
+	for grub-devel@gnu.org; Fri, 21 Aug 2015 12:57:48 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <dann.frazier@canonical.com>) id 1ZSnEt-0003en-Rn
-	for grub-devel@gnu.org; Fri, 21 Aug 2015 10:24:19 -0400
-Received: from mail-yk0-f182.google.com ([209.85.160.182]:34398)
+	(envelope-from <prvs=56758b3ed1=jbacik@fb.com>) id 1ZSpdQ-0003Pn-7S
+	for grub-devel@gnu.org; Fri, 21 Aug 2015 12:57:47 -0400
+Received: from mx0b-00082601.pphosted.com ([67.231.153.30]:46429)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <dann.frazier@canonical.com>) id 1ZSnEt-0003eg-NV
-	for grub-devel@gnu.org; Fri, 21 Aug 2015 10:24:15 -0400
-Received: by ykdt205 with SMTP id t205so71898339ykd.1
-	for <grub-devel@gnu.org>; Fri, 21 Aug 2015 07:24:14 -0700 (PDT)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20130820;
-	h=x-gm-message-state:mime-version:in-reply-to:references:date
-	:message-id:subject:from:to:cc:content-type
-	:content-transfer-encoding;
-	bh=v58StUd0xlUpcCWxGqI4hE+xKi9nnZmytpKCbNJqEgE=;
-	b=fANOoi/iKZqGAzU+D4n2A/J3IDat1agXPKcrcVYB6UquxvP2wpySELQHVDRx2AR/gh
-	0UcUJcQrWsuGkySBPt7X8bUHHsHVs5f2zUNclsibGvu+4+aEHSmD1Z7LkFOQICRVfhT8
-	9lJnXMRHI8vl5EuDv7pwDpbbxkKbyGlFa4zVSQxUGkqaSOLXot7A2XjFMEtt88QCKYlC
-	qw7Ctz+56bKRZ8wvi5nWJ/18pkqY1SktTKLRf8QbCAA8oaUz6Jui4w/iQbMq8t7XdquB
-	wXiFoc2vjrlZV4+VzBR1Q5Jllzu3Bt2ottRbVxXQpYT+GJHah71+N58BDhDm7rfVc0S8
-	6p8w==
-X-Gm-Message-State: ALoCoQmVwiyD9WSJO2n2SfWXA1fRDkCKFMy4xVJTHZyoOJZ2VelmaqTk/olXcLg/AmPM5yGFxQIu
+	(envelope-from <prvs=56758b3ed1=jbacik@fb.com>) id 1ZSpdQ-0003PJ-2R
+	for grub-devel@gnu.org; Fri, 21 Aug 2015 12:57:44 -0400
+Received: from pps.filterd (m0004060 [127.0.0.1])
+	by mx0b-00082601.pphosted.com (8.14.5/8.14.5) with SMTP id
+	t7LGvg4P018200
+	for <grub-devel@gnu.org>; Fri, 21 Aug 2015 09:57:42 -0700
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=fb.com;
+	h=message-id : date : from :
+	mime-version : to : subject : references : in-reply-to : content-type :
+	content-transfer-encoding; s=facebook;
+	bh=pv6tJuuDF54YlpDgWhsW3SQY4A0Zl3aQDSEvgZNFhJs=;
+	b=Cz0ltGDzgFwpzGTVIsErOCVlrDW1KcmcgL5mtxsLdKH0F5sGRyyD65/M316bCGR2PZ3P
+	BD6ZboMpnR2XVo6vJNaEdPKQA8xNpHqmWZrjTUWh2Pd1kGU0HOKmwxZVePMtqO1ENsCx
+	FWxWOa2l1Gg5ebeoAVpQ/3k0rVd5stFrWk8= 
+Received: from mail.thefacebook.com ([199.201.64.23])
+	by mx0b-00082601.pphosted.com with ESMTP id 1we6r0rc79-4
+	(version=TLSv1/SSLv3 cipher=AES128-SHA bits=128 verify=NOT)
+	for <grub-devel@gnu.org>; Fri, 21 Aug 2015 09:57:42 -0700
+Received: from localhost.localdomain (192.168.52.123) by mail.thefacebook.com
+	(192.168.16.19) with Microsoft SMTP Server (TLS) id 14.3.248.2;
+	Fri, 21 Aug 2015 09:57:00 -0700
+Message-ID: <55D7585B.7090508@fb.com>
+Date: Fri, 21 Aug 2015 09:56:59 -0700
+From: Josef Bacik <jbacik@fb.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:31.0) Gecko/20100101 Thunderbird/31.7.0
 MIME-Version: 1.0
-X-Received: by 10.170.45.12 with SMTP id 12mr11404650ykn.26.1440167054393;
-	Fri, 21 Aug 2015 07:24:14 -0700 (PDT)
-Received: by 10.37.29.194 with HTTP; Fri, 21 Aug 2015 07:24:14 -0700 (PDT)
-In-Reply-To: <55D614A3.8070805@gmail.com>
-References: <1439394805-8573-1-git-send-email-dann.frazier@canonical.com>
-	<CAA91j0VrUSw_hE_LA5KOfv80dELMrqbX9iTyDDAx_OzjFtMcew@mail.gmail.com>
-	<20150813210409.GA26195@fluid.dannf> <55D22CAA.3040200@gmail.com>
-	<20150817215733.GA10858@fluid.dannf> <55D614A3.8070805@gmail.com>
-Date: Fri, 21 Aug 2015 08:24:14 -0600
-Message-ID: <CALdTtnuKfi=icBN-3zTX=ybiti5yxYJ80mY8Z7eXq69e29DwDA@mail.gmail.com>
-Subject: Re: [PATCH] Avoid NULL pointer dereference in progress module.
-From: Dann Frazier <dann.frazier@canonical.com>
-To: Andrei Borzenkov <arvidjaar@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-	[fuzzy]
-X-Received-From: 209.85.160.182
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
+To: <grub-devel@gnu.org>
+Subject: Re: GRUB release schedule?
+References: <20150720182245.GC14894@redhat.com>
+In-Reply-To: <20150720182245.GC14894@redhat.com>
+Content-Type: text/plain; charset="windows-1252"; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Originating-IP: [192.168.52.123]
+X-Proofpoint-Spam-Reason: safe
+X-FB-Internal: Safe
+X-Proofpoint-Virus-Version: vendor=fsecure engine=2.50.10432:5.14.151, 1.0.33,
+	0.0.0000
+	definitions=2015-08-21_08:2015-08-21, 2015-08-21,
+	1970-01-01 signatures=0
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x
+X-Received-From: 67.231.153.30
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -59,115 +64,42 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 21 Aug 2015 14:24:21 -0000
+X-List-Received-Date: Fri, 21 Aug 2015 16:57:48 -0000
 
-On Thu, Aug 20, 2015 at 11:55 AM, Andrei Borzenkov <arvidjaar@gmail.com> wr=
-ote:
-> 18.08.2015 00:57, dann frazier =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
->>
->> grub_net_fs_open() saves off a copy of the file structure it gets passed
->> and
->> uses it to create a bufio structure. It then overwrites the passed in fi=
-le
->> structure with this new bufio structure. Since file->name doesn't get se=
-t
->> until we return back to grub_file_open(), it means that only the bufio
->> structure gets a valid file->name. The "real" file's name is left
->> uninitialized. This leads to a crash when the progress module hook is
->> called
->> on it. Fix this by adding a copy of the filename during the switcheroo.
+On 07/20/2015 11:22 AM, Peter Jones wrote:
+> Hi everyone,
+> Is there a plan for when upcoming GNU GRUB releases will happen?
 >
+> As far as I can tell, the last official release on
+> ftp://ftp.gnu.org/gnu/grub/ was 2.00 on 28-Jun-2012, and the last beta
+> on http://alpha.gnu.org/pub/gnu/grub/ for the next version was
+> 2.02~beta2 on 24-Dec-2013 .  There are (give or take) 471 patches
+> committed since that beta 18 months ago.
 >
-> Actually name was already saved off as device->net-name. What about attac=
-hed
-> patch? I'll commit leak fix separately.
+> In the mean time, nearly every Linux distro is shipping a package
+> derived from the 2.02~beta2 release plus some number of patches,
+> some from the upstream repo and some not, and it's cumbersome to rectify
+> which ones aren't upstream vs which ones have been fixed upstream with
+> /nearly/ the same patch, etc., with all the noise of so many patches
+> since the release.
+>
+> I suspect this would be better for a lot of GRUB users if releases
+> happened on a regular schedule, or if, relatively often (say once or
+> twice per year), a release schedule that spans several weeks and
+> organized some kind of alpha->beta->release progression were decided
+> upon and followed.
+>
+> So, can we make a release process that happens according to some regular
+> cadence?  What needs to be done to make regular releases happen?  Going
+> for years with the patch volume GRUB sees without doing a release is
+> really not good for anybody.
+>
 
-It does seem like it pokes a hole in the fs abstraction, but it works for m=
-e.
+I'd like to +1 this.  I think the tests are important for sure, but 
+there's no reason we can't set a release cadence and at least cut an 
+-rc1 and spend some time fixing up the test failures.  Facebook is going 
+to be using grub2 in our provisioning environment, we would like to have 
+official builds rather than running from git.  Thanks,
 
-   -dann
-
->
->> grub_file_close() will free that string in the success case, we only nee=
-d
->> to handle the free in an error. While we're at it, also fix a leaked fil=
-e
->> structure in the case that grub_strdup() fails when setting
->> file->device->net->name.
->>
->> Finally, make progress more robust by checking for NULL before reading t=
-he
->> name. Andrei noticed that this could occur if grub_strdup() fails in
->> grub_file_open().
->>
->> Signed-off-by: dann frazier <dann.frazier@canonical.com>
->> ---
->>   grub-core/lib/progress.c |  3 +--
->>   grub-core/net/net.c      | 14 +++++++++++++-
->>   2 files changed, 14 insertions(+), 3 deletions(-)
->>
->> diff --git a/grub-core/lib/progress.c b/grub-core/lib/progress.c
->> index 63a0767..2775554 100644
->> --- a/grub-core/lib/progress.c
->> +++ b/grub-core/lib/progress.c
->> @@ -70,8 +70,7 @@ grub_file_progress_hook_real (grub_disk_addr_t sector
->> __attribute__ ((unused)),
->>         percent =3D grub_divmod64 (100 * file->progress_offset,
->>                                  file->size, 0);
->>
->> -      partial_file_name =3D grub_strrchr (file->name, '/');
->> -      if (partial_file_name)
->> +      if (file->name && (partial_file_name =3D grub_strrchr (file->name=
-,
->> '/')))
->>         partial_file_name++;
->>         else
->>         partial_file_name =3D "";
->> diff --git a/grub-core/net/net.c b/grub-core/net/net.c
->> index 21a4e94..9f83765 100644
->> --- a/grub-core/net/net.c
->> +++ b/grub-core/net/net.c
->> @@ -1391,7 +1391,17 @@ grub_net_fs_open (struct grub_file *file_out, con=
-st
->> char *name)
->>     file->device->net->packs.last =3D NULL;
->>     file->device->net->name =3D grub_strdup (name);
->>     if (!file->device->net->name)
->> -    return grub_errno;
->> +    {
->> +      grub_free (file);
->> +      return grub_errno;
->> +    }
->> +  file->name =3D grub_strdup (name);
->> +  if (!file->name)
->> +    {
->> +      grub_free (file->device->net->name);
->> +      grub_free (file);
->> +      return grub_errno;
->> +    }
->>
->>     err =3D file->device->net->protocol->open (file, name);
->>     if (err)
->> @@ -1401,6 +1411,7 @@ grub_net_fs_open (struct grub_file *file_out, cons=
-t
->> char *name)
->>           grub_netbuff_free (file->device->net->packs.first->nb);
->>           grub_net_remove_packet (file->device->net->packs.first);
->>         }
->> +      grub_free (file->name);
->>         grub_free (file->device->net->name);
->>         grub_free (file);
->>         return err;
->> @@ -1414,6 +1425,7 @@ grub_net_fs_open (struct grub_file *file_out, cons=
-t
->> char *name)
->>           grub_net_remove_packet (file->device->net->packs.first);
->>         }
->>         file->device->net->protocol->close (file);
->> +      grub_free (file->name);
->>         grub_free (file->device->net->name);
->>         grub_free (file);
->>         return grub_errno;
->>
->
+Josef
 
