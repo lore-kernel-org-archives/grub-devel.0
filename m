@@ -1,30 +1,30 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ZTscn-0008HC-QF
-	for mharc-grub-devel@gnu.org; Mon, 24 Aug 2015 10:21:25 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:54897)
+	id 1ZTscp-0008Jr-FK
+	for mharc-grub-devel@gnu.org; Mon, 24 Aug 2015 10:21:27 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:55782)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <JBeulich@suse.com>) id 1ZTpwH-0005Dx-93
-	for grub-devel@gnu.org; Mon, 24 Aug 2015 07:29:22 -0400
+	(envelope-from <JBeulich@suse.com>) id 1ZTq2F-0005mY-83
+	for grub-devel@gnu.org; Mon, 24 Aug 2015 07:35:32 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <JBeulich@suse.com>) id 1ZTpwE-0001jM-2A
-	for grub-devel@gnu.org; Mon, 24 Aug 2015 07:29:21 -0400
-Received: from prv-mh.provo.novell.com ([137.65.248.74]:39955)
+	(envelope-from <JBeulich@suse.com>) id 1ZTq2C-0006LM-1m
+	for grub-devel@gnu.org; Mon, 24 Aug 2015 07:35:31 -0400
+Received: from prv-mh.provo.novell.com ([137.65.248.74]:53516)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <JBeulich@suse.com>) id 1ZTpwD-0001jD-Qv
-	for grub-devel@gnu.org; Mon, 24 Aug 2015 07:29:17 -0400
+	(envelope-from <JBeulich@suse.com>) id 1ZTq2B-0006L6-QS
+	for grub-devel@gnu.org; Mon, 24 Aug 2015 07:35:27 -0400
 Received: from INET-PRV-MTA by prv-mh.provo.novell.com
-	with Novell_GroupWise; Mon, 24 Aug 2015 05:29:15 -0600
-Message-Id: <55DB1C26020000780009CA96@prv-mh.provo.novell.com>
+	with Novell_GroupWise; Mon, 24 Aug 2015 05:35:26 -0600
+Message-Id: <55DB1D99020000780009CAAC@prv-mh.provo.novell.com>
 X-Mailer: Novell GroupWise Internet Agent 14.0.1 
-Date: Mon, 24 Aug 2015 05:29:10 -0600
+Date: Mon, 24 Aug 2015 05:35:21 -0600
 From: "Jan Beulich" <JBeulich@suse.com>
 To: "Daniel Kiper" <daniel.kiper@oracle.com>
-Subject: Re: [PATCH v2 09/23] efi: create efi_enabled()
+Subject: Re: [PATCH v2 10/23] efi: build xen.gz with EFI code
 References: <1437402558-7313-1-git-send-email-daniel.kiper@oracle.com>
-	<1437402558-7313-10-git-send-email-daniel.kiper@oracle.com>
-	<55D60BD9020000780009C3CE@prv-mh.provo.novell.com>
-	<20150822123359.GX7143@olila.local.net-space.pl>
-In-Reply-To: <20150822123359.GX7143@olila.local.net-space.pl>
+	<1437402558-7313-11-git-send-email-daniel.kiper@oracle.com>
+	<55D610DB020000780009C3F6@prv-mh.provo.novell.com>
+	<20150822135919.GY7143@olila.local.net-space.pl>
+In-Reply-To: <20150822135919.GY7143@olila.local.net-space.pl>
 Mime-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: quoted-printable
@@ -50,97 +50,89 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 24 Aug 2015 11:29:22 -0000
+X-List-Received-Date: Mon, 24 Aug 2015 11:35:32 -0000
 
->>> On 22.08.15 at 14:33, <daniel.kiper@oracle.com> wrote:
-> On Thu, Aug 20, 2015 at 09:18:17AM -0600, Jan Beulich wrote:
+>>> On 22.08.15 at 15:59, <daniel.kiper@oracle.com> wrote:
+> On Thu, Aug 20, 2015 at 09:39:39AM -0600, Jan Beulich wrote:
 >> >>> On 20.07.15 at 16:29, <daniel.kiper@oracle.com> wrote:
->> > --- a/xen/arch/x86/efi/stub.c
->> > +++ b/xen/arch/x86/efi/stub.c
->> > @@ -4,9 +4,14 @@
->> >  #include <xen/lib.h>
->> >  #include <asm/page.h>
+>> > Build xen.gz with EFI code. We need this to support multiboot2
+>> > protocol on EFI platforms.
 >> >
->> > -#ifndef efi_enabled
->> > -const bool_t efi_enabled =3D 0;
->> > -#endif
->> > +struct efi __read_mostly efi =3D {
->> > +	.flags   =3D 0, /* Initialized later. */
->> > +	.acpi    =3D EFI_INVALID_TABLE_ADDR,
->> > +	.acpi20  =3D EFI_INVALID_TABLE_ADDR,
->> > +	.mps     =3D EFI_INVALID_TABLE_ADDR,
->> > +	.smbios  =3D EFI_INVALID_TABLE_ADDR,
->> > +	.smbios3 =3D EFI_INVALID_TABLE_ADDR
->> > +};
+>> > If we wish to load not ELF file using multiboot (v1) or multiboot2 =
+then
 >>
->> How is this change related to the subject of the patch?
->=20
-> I need to add this struct because...
->=20
->> > --- a/xen/arch/x86/xen.lds.S
->> > +++ b/xen/arch/x86/xen.lds.S
->> > @@ -191,8 +191,6 @@ SECTIONS
->> >    .pad : {
->> >      . =3D ALIGN(MB(16));
->> >    } :text
->> > -#else
->> > -  efi =3D .;
->> >  #endif
+>> DYM "a non-ELF file"?
 >>
->> Same here.
+>> > it must contain "linear" (or "flat") representation of code and data.
+>>
+>> Why? Please don't just put out statements, but also reasons (i.e.
+>> at least which component is unable to deal with the current [valid
+>> afaict] PE image we have).
 >=20
-> ...this creates efi symbol to just satisfy linker and I am removing it.
-> However, existing solution does not allocate space for this symbol and
-> any references to acpi20, etc. does not make sense. As I saw any efi.*
-> references are protected by relevant ifs but we should not do that =
-because
-> it makes code very fragile. If somebody does not know how efi symbol is
-> created he/she may assume that it always represent valid structure and
-> do invalid references somewhere. So, I still think that stub.c should
-> define efi struct properly even if we assume that flags should not be
-> there. However, I agree that this could be separate patch.
+> This is a requirement of multiboot (v1) or multiboot2 protocol. They =
+both
+> know nothing about PE image format.
+
+And hence how specifically we arrange data inside the image should
+be benign to them, as they won't be able to load the file _anyway_.
+
+>> > Currently, PE file contains many sections which are not "linear" (one
+>> > after another without any holes) or even do not have representation
+>> > in a file (e.g. BSS). In theory there is a chance that we could build
+>> > proper PE file using current build system. However, it means that
+>>
+>> What is "improper" about the currently built PE file? And if there is
+>> anything improper, did you inform the binutils maintainers of the
+>> problem?
 >=20
-> By the way why did you choose so strange way to satisfy liker needs?
+> From PE loader point of view everything is OK. However, current Xen PE
+> image (at least build on my machines) is not usable by multiboot (v1)
+> or multiboot2 protocol compatible loader because it is not linear (one
+> section does not live immediately after another without any voids).
 
-To me there's nothing strange about it: I want a symbol that
-occupies no space in memory.
+Again - either I'm missing something (and then your explanation is
+not good enough) or this is (as said above) a pointless adjustment.
 
->> > --- a/xen/common/efi/boot.c
->> > +++ b/xen/common/efi/boot.c
->> > @@ -717,6 +717,10 @@ efi_start(EFI_HANDLE ImageHandle, EFI_SYSTEM_TABL=
-E
->> > *SystemTable)
->> >      char *option_str;
->> >      bool_t use_cfg_file;
+>> > --- a/xen/arch/x86/efi/Makefile
+>> > +++ b/xen/arch/x86/efi/Makefile
+>> > @@ -1,14 +1,16 @@
+>> >  CFLAGS +=3D -fshort-wchar
 >> >
->> > +#ifndef CONFIG_ARM /* Disabled until runtime services implemented. =
-*/
->> > +    set_bit(EFI_PLATFORM, &efi.flags);
->> > +#endif
+>> > -obj-y +=3D stub.o
+>> > -
+>> > -create =3D test -e $(1) || touch -t 199901010000 $(1)
+>> > -
+>> >  efi :=3D $(filter y,$(x86_64)$(shell rm -f disabled))
+>> >  efi :=3D $(if $(efi),$(shell $(CC) $(filter-out $(CFLAGS-y) =
+.%.d,$(CFLAGS)) -c check.c 2>disabled && echo y))
+>> >  efi :=3D $(if $(efi),$(shell $(LD) -mi386pep --subsystem=3D10 -o =
+check.efi check.o >disabled && echo y))
+>> > -efi :=3D $(if $(efi),$(shell rm disabled)y,$(shell $(call create,boot=
+.init.o); $(call create,runtime.o)))
+>> > +efi :=3D $(if $(efi),$(shell rm disabled)y)
+>> >
+>> > -extra-$(efi) +=3D boot.init.o relocs-dummy.o runtime.o compat.o
+>> > +extra-y +=3D relocs-dummy.o
 >>
->> Just for this to work? I don't see the need for all the pointers in
->> the stub case - why can't this be a separate variable? We don't
+>> Why is this no longer extra-$(efi)?
 >=20
-> Could be but if we create struct with so generic name like just simple
-> efi it suggest that this is good place to put flags there. If it is not
-> how to call it? efi_flags? Or maybe we should rename efi to efi_tables
-> too. Then everything will be clear.
+> Because we need proper EFI code in xen.gz to support boot
+> via multiboot2 on EFI platforms.
 
-I agree that this may be matter of taste, but to me the current
-naming looks quite fine. And yes, efi_flags of efi_state would be
-a fine name. In general I wouldn't even mind it to be a field in
-the structure, if only that resulted in the _full_ structure to be
-allocated even in the no-EFI build case. I admit though that with
-the goal of always building EFI code (unless the tool chain
-doesn't support doing so) this becomes less of an issue; otoh us
-probably wanting some Kconfig-like mechanism sooner or later to
-{en,dis}able certain features would call for this to remain separable.
-And yes, at that point it could be done by #ifdef-ing out everything
-by the flags member.
+What would we need that for when not building an EFI-capable
+binary anyway?
 
-So based on the above I'm withdrawing my implied objection, but
-please make sure you write better patch descriptions explaining
-what is done and _why_.
+>> > -stub.o: $(extra-y)
+>>
+>> With this dependency removed (instead of perhaps replaced or
+>> extended) - what will trigger relocs-dummy.o to be (re)built?
+>=20
+> It is triggered by prelink.o build rule in xen/arch/x86/Makefile.
+
+No. Or better - if it is, then this is wrong. With the way our build
+logic works, unless there are exceptional circumstances things in
+a certain directory should be built _only_ when recursion reaches
+that particular directory (i.e. not from any of its parents).
 
 Jan
 
