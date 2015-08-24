@@ -1,53 +1,43 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ZTsc9-0007J5-EZ
-	for mharc-grub-devel@gnu.org; Mon, 24 Aug 2015 10:20:45 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:59608)
+	id 1ZTscn-0008HC-QF
+	for mharc-grub-devel@gnu.org; Mon, 24 Aug 2015 10:21:25 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:54897)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1ZTo2m-0001u4-M0
-	for grub-devel@gnu.org; Mon, 24 Aug 2015 05:27:57 -0400
+	(envelope-from <JBeulich@suse.com>) id 1ZTpwH-0005Dx-93
+	for grub-devel@gnu.org; Mon, 24 Aug 2015 07:29:22 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1ZTo2h-0007WB-OS
-	for grub-devel@gnu.org; Mon, 24 Aug 2015 05:27:56 -0400
-Received: from mail-la0-x235.google.com ([2a00:1450:4010:c03::235]:36111)
+	(envelope-from <JBeulich@suse.com>) id 1ZTpwE-0001jM-2A
+	for grub-devel@gnu.org; Mon, 24 Aug 2015 07:29:21 -0400
+Received: from prv-mh.provo.novell.com ([137.65.248.74]:39955)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1ZTo2h-0007Va-GL
-	for grub-devel@gnu.org; Mon, 24 Aug 2015 05:27:51 -0400
-Received: by labia3 with SMTP id ia3so9025999lab.3
-	for <grub-devel@gnu.org>; Mon, 24 Aug 2015 02:27:50 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=message-id:date:from:user-agent:mime-version:to:cc:subject
-	:references:in-reply-to:content-type;
-	bh=Tci1nPF9zDhp5N6cPY9lbbyxGBeHuWTuDe3Vv3wleeY=;
-	b=MyQbDSewEv9qU/FF5W58dyuuWwxMOqzm6RIZ57bw2iDePUy/OxG0q+tdzf0iamTQ1u
-	rNiIgg5XsYmJ4rZJ+go7i0eN4zSY7bnt3wLUUw3Eejw9trYMQgBNe08DjaM/biH3oWHx
-	n324RdetAiB4s1xZ6IhSlzM62mhnmz7KB98a8jfJubiPDCles6kclx4lwe90HuVImdmu
-	R3rX0uM/zylsoFU80aydpra3gfcRMO+IQCiDbVNP4L+kDO55TuUOchAuUW4a22SbaOn9
-	hXjkuKypEXjSLv5jNMLDV7Wx8Y6fg0N+/+hoBIVd7r5ETYPX3eaA0qUhndoLn9dJNA5y
-	Izsw==
-X-Received: by 10.112.199.133 with SMTP id jk5mr19812516lbc.32.1440408470586; 
-	Mon, 24 Aug 2015 02:27:50 -0700 (PDT)
-Received: from [192.168.1.43] (ppp91-76-5-127.pppoe.mtu-net.ru. [91.76.5.127])
-	by smtp.gmail.com with ESMTPSA id
-	x10sm721793lal.0.2015.08.24.02.27.48
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Mon, 24 Aug 2015 02:27:49 -0700 (PDT)
-Message-ID: <55DAE394.6030306@gmail.com>
-Date: Mon, 24 Aug 2015 12:27:48 +0300
-From: Andrei Borzenkov <arvidjaar@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:31.0) Gecko/20100101 Thunderbird/31.8.0
-MIME-Version: 1.0
-To: Mark H Weaver <mhw@netris.org>
-Subject: Re: [PATCH] Ensure that MIPS target code is compiled for the O32 ABI.
-References: <1440009323-8667-1-git-send-email-mhw@netris.org>	<55D6A36D.205@gmail.com>
-	<876147ryhy.fsf@netris.org>	<55DAC58C.1030105@gmail.com>
-	<87si79nmp3.fsf@netris.org> <55DAD1F9.7080302@gmail.com>
-In-Reply-To: <55DAD1F9.7080302@gmail.com>
-Content-Type: multipart/mixed; boundary="------------050201030805050101010909"
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:4010:c03::235
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
+	(envelope-from <JBeulich@suse.com>) id 1ZTpwD-0001jD-Qv
+	for grub-devel@gnu.org; Mon, 24 Aug 2015 07:29:17 -0400
+Received: from INET-PRV-MTA by prv-mh.provo.novell.com
+	with Novell_GroupWise; Mon, 24 Aug 2015 05:29:15 -0600
+Message-Id: <55DB1C26020000780009CA96@prv-mh.provo.novell.com>
+X-Mailer: Novell GroupWise Internet Agent 14.0.1 
+Date: Mon, 24 Aug 2015 05:29:10 -0600
+From: "Jan Beulich" <JBeulich@suse.com>
+To: "Daniel Kiper" <daniel.kiper@oracle.com>
+Subject: Re: [PATCH v2 09/23] efi: create efi_enabled()
+References: <1437402558-7313-1-git-send-email-daniel.kiper@oracle.com>
+	<1437402558-7313-10-git-send-email-daniel.kiper@oracle.com>
+	<55D60BD9020000780009C3CE@prv-mh.provo.novell.com>
+	<20150822123359.GX7143@olila.local.net-space.pl>
+In-Reply-To: <20150822123359.GX7143@olila.local.net-space.pl>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: quoted-printable
+Content-Disposition: inline
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
+X-Received-From: 137.65.248.74
+Cc: Juergen Gross <JGross@suse.com>, grub-devel@gnu.org, wei.liu2@citrix.com,
+	ian.campbell@citrix.com, stefano.stabellini@eu.citrix.com,
+	andrew.cooper3@citrix.com, roy.franz@linaro.org,
+	ning.sun@intel.com, david.vrabel@citrix.com, phcoder@gmail.com,
+	xen-devel@lists.xenproject.org, qiaowei.ren@intel.com,
+	keir@xen.org, richard.l.maliszewski@intel.com,
+	gang.wei@intel.com, fu.wei@linaro.org
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -60,109 +50,98 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 24 Aug 2015 09:27:57 -0000
+X-List-Received-Date: Mon, 24 Aug 2015 11:29:22 -0000
 
-This is a multi-part message in MIME format.
---------------050201030805050101010909
-Content-Type: text/plain; charset=windows-1251; format=flowed
-Content-Transfer-Encoding: 8bit
-
-24.08.2015 11:12, Andrei Borzenkov пишет:
-> 24.08.2015 10:57, Mark H Weaver пишет:
->> Andrei Borzenkov <arvidjaar@gmail.com> writes:
->>> Could you paste "clang -v" output for both cases? I believe I
->>> understand what's going on.
+>>> On 22.08.15 at 14:33, <daniel.kiper@oracle.com> wrote:
+> On Thu, Aug 20, 2015 at 09:18:17AM -0600, Jan Beulich wrote:
+>> >>> On 20.07.15 at 16:29, <daniel.kiper@oracle.com> wrote:
+>> > --- a/xen/arch/x86/efi/stub.c
+>> > +++ b/xen/arch/x86/efi/stub.c
+>> > @@ -4,9 +4,14 @@
+>> >  #include <xen/lib.h>
+>> >  #include <asm/page.h>
+>> >
+>> > -#ifndef efi_enabled
+>> > -const bool_t efi_enabled =3D 0;
+>> > -#endif
+>> > +struct efi __read_mostly efi =3D {
+>> > +	.flags   =3D 0, /* Initialized later. */
+>> > +	.acpi    =3D EFI_INVALID_TABLE_ADDR,
+>> > +	.acpi20  =3D EFI_INVALID_TABLE_ADDR,
+>> > +	.mps     =3D EFI_INVALID_TABLE_ADDR,
+>> > +	.smbios  =3D EFI_INVALID_TABLE_ADDR,
+>> > +	.smbios3 =3D EFI_INVALID_TABLE_ADDR
+>> > +};
 >>
->> Okay, I've included it below.  It might be relevant to mention that the
->> MIPS port of GNU Guix is not a 'multilib' system: it includes support
->> only for the N32 ABI.  However, our gcc is still capable of generating
->> freestanding code for the O32 ABI, as demonstrated by the fact that I've
->> been successfully building and using GRUB on it.
+>> How is this change related to the subject of the patch?
+>=20
+> I need to add this struct because...
+>=20
+>> > --- a/xen/arch/x86/xen.lds.S
+>> > +++ b/xen/arch/x86/xen.lds.S
+>> > @@ -191,8 +191,6 @@ SECTIONS
+>> >    .pad : {
+>> >      . =3D ALIGN(MB(16));
+>> >    } :text
+>> > -#else
+>> > -  efi =3D .;
+>> >  #endif
 >>
->>      Thanks,
->>        Mark
+>> Same here.
+>=20
+> ...this creates efi symbol to just satisfy linker and I am removing it.
+> However, existing solution does not allocate space for this symbol and
+> any references to acpi20, etc. does not make sense. As I saw any efi.*
+> references are protected by relevant ifs but we should not do that =
+because
+> it makes code very fragile. If somebody does not know how efi symbol is
+> created he/she may assume that it always represent valid structure and
+> do invalid references somewhere. So, I still think that stub.c should
+> define efi struct properly even if we assume that flags should not be
+> there. However, I agree that this could be separate patch.
+>=20
+> By the way why did you choose so strange way to satisfy liker needs?
+
+To me there's nothing strange about it: I want a symbol that
+occupies no space in memory.
+
+>> > --- a/xen/common/efi/boot.c
+>> > +++ b/xen/common/efi/boot.c
+>> > @@ -717,6 +717,10 @@ efi_start(EFI_HANDLE ImageHandle, EFI_SYSTEM_TABL=
+E
+>> > *SystemTable)
+>> >      char *option_str;
+>> >      bool_t use_cfg_file;
+>> >
+>> > +#ifndef CONFIG_ARM /* Disabled until runtime services implemented. =
+*/
+>> > +    set_bit(EFI_PLATFORM, &efi.flags);
+>> > +#endif
 >>
->> --8<---------------cut here---------------start------------->8---
->> mhw@librenote:~$ clang -v -mabi=32 mips.S
->> clang version 3.6.0 (tags/RELEASE_360/final)
->> Target: mips64el-unknown-linux-gnu
->
-> Yes, as expected. clang treats mips and mips64 as two different targets
-> so o32 is invalid for mips64.
->
-> Could you test attached patch for both gcc and clang? Use
->
-> configure TARGET_CC=clang
+>> Just for this to work? I don't see the need for all the pointers in
+>> the stub case - why can't this be a separate variable? We don't
+>=20
+> Could be but if we create struct with so generic name like just simple
+> efi it suggest that this is good place to put flags there. If it is not
+> how to call it? efi_flags? Or maybe we should rename efi to efi_tables
+> too. Then everything will be clear.
 
-Sorry, was broken, fixed version attached.
+I agree that this may be matter of taste, but to me the current
+naming looks quite fine. And yes, efi_flags of efi_state would be
+a fine name. In general I wouldn't even mind it to be a field in
+the structure, if only that resulted in the _full_ structure to be
+allocated even in the no-EFI build case. I admit though that with
+the goal of always building EFI code (unless the tool chain
+doesn't support doing so) this becomes less of an issue; otoh us
+probably wanting some Kconfig-like mechanism sooner or later to
+{en,dis}able certain features would call for this to remain separable.
+And yes, at that point it could be done by #ifdef-ing out everything
+by the flags member.
 
---------------050201030805050101010909
-Content-Type: text/x-patch;
- name="mips-o32.patch"
-Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment;
- filename="mips-o32.patch"
+So based on the above I'm withdrawing my implied objection, but
+please make sure you write better patch descriptions explaining
+what is done and _why_.
 
-From: Andrei Borzenkov <arvidjaar@gmail.com>
-Subject: [PATCH] configure: try to force o32 ABI on MIPS
+Jan
 
-GRUB expects o32 ABI, in particular used assembly is valid only in this mode.
-Some systems (e.g. GNU Guix) default to using newer n64 or n32 ABI. Try to
-find suitable options to force o32.
-
-For GCC this is simply -mabi=32. While clang supports this option as well,
-o32 ABI is valid for MIPS target and n32/64 ABI are valid for MIPS64 target 
-only, so use "-target mips -mabi=32".
-
-Reported-By: Mark H Weaver <mhw@netris.org>
-Also-By: Mark H Weaver <mhw@netris.org>
-
----
- configure.ac | 29 +++++++++++++++++++++++++++++
- 1 file changed, 29 insertions(+)
-
-diff --git a/configure.ac b/configure.ac
-index c864311..2e73b3f 100644
---- a/configure.ac
-+++ b/configure.ac
-@@ -597,6 +597,35 @@ int main (void);
-   TARGET_LDFLAGS="$TARGET_LDFLAGS $grub_cv_target_cc_big_endian"
- fi
- 
-+if test "x$target_cpu" = xmips || test "x$target_cpu" = xmipsel ; then
-+  AC_CACHE_CHECK([for options to force MIPS o32 ABI], grub_cv_target_cc_mips_o32_abi, [
-+    grub_cv_target_cc_mips_o32_abi=no
-+    for arg in "" "-mabi=32" "-target mips -mabi=32" ; do
-+      if test x"$grub_cv_target_cc_mips_o32_abi" != xno ; then
-+        break
-+      fi
-+      CFLAGS="$TARGET_CFLAGS $arg -Werror"
-+      AC_LINK_IFELSE([AC_LANG_PROGRAM([[
-+#if !defined(_ABIO32) || !defined(_MIPS_SIM) || (_MIPS_SIM != _ABIO32)
-+#error not o32 ABI
-+#endif
-+asm (".globl start; start:");
-+void __main (void);
-+void __main (void) {}
-+int main (void);
-+]], [[]])],
-+		        [grub_cv_target_cc_mips_o32_abi="$arg"], [])
-+    done
-+  ])
-+
-+  if test x"$grub_cv_target_cc_mips_o32_abi" = xno ; then
-+    AC_MSG_ERROR([could not force MIPS o32 ABI])
-+  fi
-+
-+  TARGET_CFLAGS="$TARGET_CFLAGS $grub_cv_target_cc_mips_o32_abi"
-+  TARGET_CCASFLAGS="$TARGET_CCASFLAGS $grub_cv_target_cc_mips_o32_abi"
-+fi
-+
- AC_CACHE_CHECK([for options to compile assembly], [grub_cv_cc_target_asm_compile], [
- test_program=
- case "x$target_cpu-$platform" in
--- 
-tg: (ba218c1..) u/mips-o32 (depends on: master)
-
---------------050201030805050101010909--
 
