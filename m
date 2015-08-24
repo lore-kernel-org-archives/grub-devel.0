@@ -1,34 +1,52 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ZTsbE-0005ig-9L
-	for mharc-grub-devel@gnu.org; Mon, 24 Aug 2015 10:19:48 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:59254)
+	id 1ZTsbG-0005nF-IZ
+	for mharc-grub-devel@gnu.org; Mon, 24 Aug 2015 10:19:50 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:34679)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <mhw@netris.org>) id 1ZTmdb-0006r5-22
-	for grub-devel@gnu.org; Mon, 24 Aug 2015 03:57:52 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1ZTms3-0000NB-TQ
+	for grub-devel@gnu.org; Mon, 24 Aug 2015 04:12:48 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <mhw@netris.org>) id 1ZTmdW-0000M4-2E
-	for grub-devel@gnu.org; Mon, 24 Aug 2015 03:57:50 -0400
-Received: from world.peace.net ([50.252.239.5]:54178)
+	(envelope-from <arvidjaar@gmail.com>) id 1ZTmrz-0006lL-SZ
+	for grub-devel@gnu.org; Mon, 24 Aug 2015 04:12:47 -0400
+Received: from mail-la0-x22d.google.com ([2a00:1450:4010:c03::22d]:36330)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <mhw@netris.org>) id 1ZTmdV-0000Lv-UN
-	for grub-devel@gnu.org; Mon, 24 Aug 2015 03:57:45 -0400
-Received: from [10.1.10.32] (helo=yeeloong)
-	by world.peace.net with esmtpsa (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.72) (envelope-from <mhw@netris.org>)
-	id 1ZTmdL-00020T-05; Mon, 24 Aug 2015 03:57:35 -0400
-From: Mark H Weaver <mhw@netris.org>
-To: Andrei Borzenkov <arvidjaar@gmail.com>
-Subject: Re: [PATCH] Ensure that MIPS target code is compiled for the O32 ABI.
-In-Reply-To: <55DAC58C.1030105@gmail.com>
-References: <1440009323-8667-1-git-send-email-mhw@netris.org>
-	<55D6A36D.205@gmail.com> <876147ryhy.fsf@netris.org>
-	<55DAC58C.1030105@gmail.com>
-Date: Mon, 24 Aug 2015 03:57:12 -0400
-Message-ID: <87si79nmp3.fsf@netris.org>
+	(envelope-from <arvidjaar@gmail.com>) id 1ZTmrz-0006lD-JS
+	for grub-devel@gnu.org; Mon, 24 Aug 2015 04:12:43 -0400
+Received: by labia3 with SMTP id ia3so7900073lab.3
+	for <grub-devel@gnu.org>; Mon, 24 Aug 2015 01:12:42 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=message-id:date:from:user-agent:mime-version:to:cc:subject
+	:references:in-reply-to:content-type;
+	bh=bxIotajxQIuuMzGtXLb0uQduHSa2eB+2mvGPhHgKIeI=;
+	b=hmXGx4tGykmGY7UwAONVQGBnmrVonHs+08eOzWkCta6ccDtkOHdFEYKhiGUUMfKGUp
+	agnmGPSiurzKNH2tDZAPL9arzLhP/rotfkdRBrCeq8uYLjFtoieKdnsesIH202BLnEpz
+	YREYlbHtejvGKYHzPNZd/l5hzKsatajTOp/9P2N90fj0gpOlLAda0nBBIq3IoFptUt7R
+	nBqmOt8pNpWNbPU/nQPMp4RNO3VjpJd7VcunVagcC5QV4ijsYzIgXIpl4dsU09zSGHfY
+	5k0LAutIm3KcbXtudhTjw9Vli2taCtKROCTd/fY3igqKLfWOZ6wJppD/NrdpIqF5fPAW
+	Peug==
+X-Received: by 10.152.42.205 with SMTP id q13mr8896195lal.18.1440403962757;
+	Mon, 24 Aug 2015 01:12:42 -0700 (PDT)
+Received: from [192.168.1.43] (ppp91-76-5-127.pppoe.mtu-net.ru. [91.76.5.127])
+	by smtp.gmail.com with ESMTPSA id
+	n4sm4850425laj.44.2015.08.24.01.12.41
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Mon, 24 Aug 2015 01:12:42 -0700 (PDT)
+Message-ID: <55DAD1F9.7080302@gmail.com>
+Date: Mon, 24 Aug 2015 11:12:41 +0300
+From: Andrei Borzenkov <arvidjaar@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:31.0) Gecko/20100101 Thunderbird/31.8.0
 MIME-Version: 1.0
-Content-Type: text/plain
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6.x
-X-Received-From: 50.252.239.5
+To: Mark H Weaver <mhw@netris.org>
+Subject: Re: [PATCH] Ensure that MIPS target code is compiled for the O32 ABI.
+References: <1440009323-8667-1-git-send-email-mhw@netris.org>	<55D6A36D.205@gmail.com>
+	<876147ryhy.fsf@netris.org>	<55DAC58C.1030105@gmail.com>
+	<87si79nmp3.fsf@netris.org>
+In-Reply-To: <87si79nmp3.fsf@netris.org>
+Content-Type: multipart/mixed; boundary="------------000001030108070204000102"
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2a00:1450:4010:c03::22d
 Cc: The development of GNU GRUB <grub-devel@gnu.org>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
@@ -42,54 +60,106 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 24 Aug 2015 07:57:52 -0000
+X-List-Received-Date: Mon, 24 Aug 2015 08:12:48 -0000
 
-Andrei Borzenkov <arvidjaar@gmail.com> writes:
-> Could you paste "clang -v" output for both cases? I believe I
-> understand what's going on.
+This is a multi-part message in MIME format.
+--------------000001030108070204000102
+Content-Type: text/plain; charset=windows-1251; format=flowed
+Content-Transfer-Encoding: 8bit
 
-Okay, I've included it below.  It might be relevant to mention that the
-MIPS port of GNU Guix is not a 'multilib' system: it includes support
-only for the N32 ABI.  However, our gcc is still capable of generating
-freestanding code for the O32 ABI, as demonstrated by the fact that I've
-been successfully building and using GRUB on it.
+24.08.2015 10:57, Mark H Weaver пишет:
+> Andrei Borzenkov <arvidjaar@gmail.com> writes:
+>> Could you paste "clang -v" output for both cases? I believe I
+>> understand what's going on.
+>
+> Okay, I've included it below.  It might be relevant to mention that the
+> MIPS port of GNU Guix is not a 'multilib' system: it includes support
+> only for the N32 ABI.  However, our gcc is still capable of generating
+> freestanding code for the O32 ABI, as demonstrated by the fact that I've
+> been successfully building and using GRUB on it.
+>
+>      Thanks,
+>        Mark
+>
+> --8<---------------cut here---------------start------------->8---
+> mhw@librenote:~$ clang -v -mabi=32 mips.S
+> clang version 3.6.0 (tags/RELEASE_360/final)
+> Target: mips64el-unknown-linux-gnu
 
-    Thanks,
-      Mark
+Yes, as expected. clang treats mips and mips64 as two different targets 
+so o32 is invalid for mips64.
 
---8<---------------cut here---------------start------------->8---
-mhw@librenote:~$ clang -v -mabi=32 mips.S
-clang version 3.6.0 (tags/RELEASE_360/final)
-Target: mips64el-unknown-linux-gnu
-Thread model: posix
-Found candidate GCC installation: /gnu/store/1phn21k7w04nsc38zlzrslqcqivcn714-gcc-4.9.3-lib/lib/gcc/mips64el-unknown-linux-gnu/4.9.3
-Selected GCC installation: /gnu/store/1phn21k7w04nsc38zlzrslqcqivcn714-gcc-4.9.3-lib/lib/gcc/mips64el-unknown-linux-gnu/4.9.3
-Candidate multilib: .;
-Selected multilib: .;
- "/gnu/store/hy0fp4z8ar362cnry5ifwmcrq2nqmjfc-clang-3.6.0/bin/clang-3.6" -cc1 -triple mips64el-unknown-linux-gnu -E -disable-free -disable-llvm-verifier -main-file-name mips.S -mrelocation-model static -mthread-model posix -mdisable-fp-elim -fmath-errno -no-integrated-as -mconstructor-aliases -fuse-init-array -target-cpu mips32r2 -target-feature -n64 -target-feature +o32 -target-abi o32 -mfloat-abi hard -v -dwarf-column-info -resource-dir /gnu/store/hy0fp4z8ar362cnry5ifwmcrq2nqmjfc-clang-3.6.0/bin/../lib/clang/3.6.0 -I/home/mhw/.guix-profile/include -internal-isystem /usr/local/include -internal-isystem /gnu/store/hy0fp4z8ar362cnry5ifwmcrq2nqmjfc-clang-3.6.0/bin/../lib/clang/3.6.0/include -internal-externc-isystem /gnu/store/cncig2c9n92ndz97pw0ply1jjc0xycmf-glibc-2.21/include -fno-dwarf-directory-asm -fdebug-compilation-dir /home/mhw -ferror-limit 19 -fmessage-length 0 -mstackrealign -fobjc-runtime=gcc -fdiagnostics-show-option -o /tmp/mips-a6494a.s -x assembler-with-cpp mips.S
-error: unknown target CPU 'mips32r2'
-mhw@librenote:~$ clang -v mips.S
-clang version 3.6.0 (tags/RELEASE_360/final)
-Target: mips64el-unknown-linux-gnu
-Thread model: posix
-Found candidate GCC installation: /gnu/store/1phn21k7w04nsc38zlzrslqcqivcn714-gcc-4.9.3-lib/lib/gcc/mips64el-unknown-linux-gnu/4.9.3
-Selected GCC installation: /gnu/store/1phn21k7w04nsc38zlzrslqcqivcn714-gcc-4.9.3-lib/lib/gcc/mips64el-unknown-linux-gnu/4.9.3
-Candidate multilib: .;
-Selected multilib: .;
- "/gnu/store/hy0fp4z8ar362cnry5ifwmcrq2nqmjfc-clang-3.6.0/bin/clang-3.6" -cc1 -triple mips64el-unknown-linux-gnu -E -disable-free -disable-llvm-verifier -main-file-name mips.S -mrelocation-model static -mthread-model posix -mdisable-fp-elim -fmath-errno -no-integrated-as -mconstructor-aliases -fuse-init-array -target-cpu mips64r2 -target-feature -o32 -target-feature +n64 -target-abi n64 -mfloat-abi hard -v -dwarf-column-info -resource-dir /gnu/store/hy0fp4z8ar362cnry5ifwmcrq2nqmjfc-clang-3.6.0/bin/../lib/clang/3.6.0 -I/home/mhw/.guix-profile/include -internal-isystem /usr/local/include -internal-isystem /gnu/store/hy0fp4z8ar362cnry5ifwmcrq2nqmjfc-clang-3.6.0/bin/../lib/clang/3.6.0/include -internal-externc-isystem /gnu/store/cncig2c9n92ndz97pw0ply1jjc0xycmf-glibc-2.21/include -fno-dwarf-directory-asm -fdebug-compilation-dir /home/mhw -ferror-limit 19 -fmessage-length 0 -mstackrealign -fobjc-runtime=gcc -fdiagnostics-show-option -o /tmp/mips-aee666.s -x assembler-with-cpp mips.S
-clang -cc1 version 3.6.0 based upon LLVM 3.6.0 default target mips64el-unknown-linux-gnu
-#include "..." search starts here:
-#include <...> search starts here:
- /home/mhw/.guix-profile/include
- /usr/local/include
- /gnu/store/hy0fp4z8ar362cnry5ifwmcrq2nqmjfc-clang-3.6.0/bin/../lib/clang/3.6.0/include
- /gnu/store/cncig2c9n92ndz97pw0ply1jjc0xycmf-glibc-2.21/include
-End of search list.
- "/home/mhw/.guix-profile/bin/as" -march mips64r2 -mabi 64 -mno-shared -KPIC -EL -o /tmp/mips-e5abd7.o /tmp/mips-aee666.s
-mips.S: Assembler messages:
-mips.S:7: Error: invalid operands `ld $t2,0($t6)'
-mips.S:10: Error: invalid operands `addiu $t7,$s0,(b-a)'
-clang-3.6: error: assembler command failed with exit code 1 (use -v to see invocation)
-mhw@librenote:~$
---8<---------------cut here---------------end--------------->8---
+Could you test attached patch for both gcc and clang? Use
+
+configure TARGET_CC=clang
+
+--------------000001030108070204000102
+Content-Type: text/x-patch;
+ name="mips-o32.patch"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: attachment;
+ filename="mips-o32.patch"
+
+From: Andrei Borzenkov <arvidjaar@gmail.com>
+Subject: [PATCH] configure: try to force o32 ABI on MIPS
+
+GRUB expects o32 ABI, in particular used assembly is valid only in this mode.
+Some systems (e.g. GNU Guix) default to using newer n64 or n32 ABI. Try to
+find suitable options to force o32.
+
+For GCC this is simply -mabi=32. While clang supports this option as well,
+o32 ABI is valid for MIPS target and n32/64 ABI are valid for MIPS64 target 
+only, so use "-target mips -mabi=32".
+
+Reported-By: Mark H Weaver <mhw@netris.org>
+Also-By: Mark H Weaver <mhw@netris.org>
+
+---
+ configure.ac | 29 +++++++++++++++++++++++++++++
+ 1 file changed, 29 insertions(+)
+
+diff --git a/configure.ac b/configure.ac
+index c864311..d857e47 100644
+--- a/configure.ac
++++ b/configure.ac
+@@ -597,6 +597,35 @@ int main (void);
+   TARGET_LDFLAGS="$TARGET_LDFLAGS $grub_cv_target_cc_big_endian"
+ fi
+ 
++if test "x$target_cpu" = xmips || test "x$target_cpu" = xmipsel ; then
++  AC_CACHE_CHECK([for options to force MIPS o32 ABI], grub_cv_target_cc_mips_o32_abi, [
++    grub_cv_target_cc_mips_o32_abi=no
++    for arg in "" "-mabi=32" "-target mips -mabi=32"
++      if test x"$grub_cv_target_cc_mips_o32_abi" != xno ; then
++        break
++      fi
++      CFLAGS="$TARGET_CFLAGS $arg -Werror"
++      AC_LINK_IFELSE([AC_LANG_PROGRAM([[
++#if !defined(_ABIO32) || !defined(_MIPS_SIM) || (_MIPS_SIM != _ABIO32)
++#error not o32 ABI
++#endif
++asm (".globl start; start:");
++void __main (void);
++void __main (void) {}
++int main (void);
++]], [[]])],
++		        [grub_cv_target_cc_mips_o32_abi="$arg"], [])
++    done
++  ])
++
++  if test x"$grub_cv_target_cc_mips_o32_abi" = xno ; then
++    AC_MSG_ERROR([could not force MIPS o32 ABI])
++  fi
++
++  TARGET_CFLAGS="$TARGET_CFLAGS $grub_cv_target_cc_mips_o32_abi"
++  TARGET_CCASFLAGS="$TARGET_CCASFLAGS $grub_cv_target_cc_mips_o32_abi"
++fi
++
+ AC_CACHE_CHECK([for options to compile assembly], [grub_cv_cc_target_asm_compile], [
+ test_program=
+ case "x$target_cpu-$platform" in
+-- 
+tg: (ba218c1..) u/mips-o32 (depends on: master)
+
+--------------000001030108070204000102--
 
