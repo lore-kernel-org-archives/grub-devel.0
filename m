@@ -1,39 +1,47 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ZUIp2-0000Hy-5b
-	for mharc-grub-devel@gnu.org; Tue, 25 Aug 2015 14:19:48 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:53369)
+	id 1ZUUTg-0000Rc-73
+	for mharc-grub-devel@gnu.org; Wed, 26 Aug 2015 02:46:32 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:57673)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <mhw@netris.org>) id 1ZUIoz-0000Gs-HK
-	for grub-devel@gnu.org; Tue, 25 Aug 2015 14:19:46 -0400
+	(envelope-from <JBeulich@suse.com>) id 1ZUUTd-0000QQ-BL
+	for grub-devel@gnu.org; Wed, 26 Aug 2015 02:46:30 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <mhw@netris.org>) id 1ZUIou-0006Ym-It
-	for grub-devel@gnu.org; Tue, 25 Aug 2015 14:19:45 -0400
-Received: from world.peace.net ([50.252.239.5]:57655)
+	(envelope-from <JBeulich@suse.com>) id 1ZUUTZ-0004GM-Ao
+	for grub-devel@gnu.org; Wed, 26 Aug 2015 02:46:29 -0400
+Received: from prv-mh.provo.novell.com ([137.65.248.74]:51425)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <mhw@netris.org>) id 1ZUIou-0006VV-EA
-	for grub-devel@gnu.org; Tue, 25 Aug 2015 14:19:40 -0400
-Received: from [10.1.10.32] (helo=yeeloong)
-	by world.peace.net with esmtpsa (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.72) (envelope-from <mhw@netris.org>)
-	id 1ZUIoa-0000rI-WF; Tue, 25 Aug 2015 14:19:21 -0400
-From: Mark H Weaver <mhw@netris.org>
-To: Andrei Borzenkov <arvidjaar@gmail.com>
-Subject: Re: [PATCH] Ensure that MIPS target code is compiled for the O32 ABI.
-References: <1440009323-8667-1-git-send-email-mhw@netris.org>
-	<55D6A36D.205@gmail.com> <876147ryhy.fsf@netris.org>
-	<55DAC58C.1030105@gmail.com> <87si79nmp3.fsf@netris.org>
-	<55DAD1F9.7080302@gmail.com> <55DAE394.6030306@gmail.com>
-Date: Tue, 25 Aug 2015 14:18:55 -0400
-In-Reply-To: <55DAE394.6030306@gmail.com> (Andrei Borzenkov's message of "Mon, 
-	24 Aug 2015 12:27:48 +0300")
-Message-ID: <87mvxfp6y8.fsf@netris.org>
-User-Agent: Gnus/5.13 (Gnus v5.13) Emacs/24.5 (gnu/linux)
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+	(envelope-from <JBeulich@suse.com>) id 1ZUUTZ-0004G0-3u
+	for grub-devel@gnu.org; Wed, 26 Aug 2015 02:46:25 -0400
+Received: from INET-PRV-MTA by prv-mh.provo.novell.com
+	with Novell_GroupWise; Wed, 26 Aug 2015 00:46:23 -0600
+Message-Id: <55DD7CDE020000780009D086@prv-mh.provo.novell.com>
+X-Mailer: Novell GroupWise Internet Agent 14.0.1 
+Date: Wed, 26 Aug 2015 00:46:22 -0600
+From: "Jan Beulich" <JBeulich@suse.com>
+To: "Daniel Kiper" <daniel.kiper@oracle.com>
+Subject: Re: [PATCH v2 10/23] efi: build xen.gz with EFI code
+References: <1437402558-7313-1-git-send-email-daniel.kiper@oracle.com>
+	<1437402558-7313-11-git-send-email-daniel.kiper@oracle.com>
+	<55D610DB020000780009C3F6@prv-mh.provo.novell.com>
+	<20150822135919.GY7143@olila.local.net-space.pl>
+	<55DB1D99020000780009CAAC@prv-mh.provo.novell.com>
+	<20150824205445.GG7143@olila.local.net-space.pl>
+	<55DC7705020000780009CE76@prv-mh.provo.novell.com>
+	<20150825163141.GJ7143@olila.local.net-space.pl>
+In-Reply-To: <20150825163141.GJ7143@olila.local.net-space.pl>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6.x
-X-Received-From: 50.252.239.5
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Disposition: inline
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
+X-Received-From: 137.65.248.74
+Cc: Juergen Gross <JGross@suse.com>, grub-devel@gnu.org, wei.liu2@citrix.com,
+	ian.campbell@citrix.com, stefano.stabellini@eu.citrix.com,
+	andrew.cooper3@citrix.com, roy.franz@linaro.org,
+	ning.sun@intel.com, david.vrabel@citrix.com, phcoder@gmail.com,
+	xen-devel@lists.xenproject.org, qiaowei.ren@intel.com,
+	keir@xen.org, richard.l.maliszewski@intel.com,
+	gang.wei@intel.com, fu.wei@linaro.org
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -46,120 +54,168 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 25 Aug 2015 18:19:46 -0000
+X-List-Received-Date: Wed, 26 Aug 2015 06:46:30 -0000
 
-Andrei Borzenkov <arvidjaar@gmail.com> writes:
+>>> On 25.08.15 at 18:31, <daniel.kiper@oracle.com> wrote:
+> On Tue, Aug 25, 2015 at 06:09:09AM -0600, Jan Beulich wrote:
+>> >>> On 24.08.15 at 22:54, <daniel.kiper@oracle.com> wrote:
+>> > On Mon, Aug 24, 2015 at 05:35:21AM -0600, Jan Beulich wrote:
+>> >> >>> On 22.08.15 at 15:59, <daniel.kiper@oracle.com> wrote:
+>> >> > On Thu, Aug 20, 2015 at 09:39:39AM -0600, Jan Beulich wrote:
+>> >> >> >>> On 20.07.15 at 16:29, <daniel.kiper@oracle.com> wrote:
+>> >> >> > Currently, PE file contains many sections which are not =
+"linear" (one
+>> >> >> > after another without any holes) or even do not have representat=
+ion
+>> >> >> > in a file (e.g. BSS). In theory there is a chance that we could =
+build
+>> >> >> > proper PE file using current build system. However, it means =
+that
+>> >> >>
+>> >> >> What is "improper" about the currently built PE file? And if =
+there is
+>> >> >> anything improper, did you inform the binutils maintainers of the
+>> >> >> problem?
+>> >> >
+>> >> > From PE loader point of view everything is OK. However, current =
+Xen PE
+>> >> > image (at least build on my machines) is not usable by multiboot =
+(v1)
+>> >> > or multiboot2 protocol compatible loader because it is not linear =
+(one
+>> >> > section does not live immediately after another without any =
+voids).
+>> >>
+>> >> Again - either I'm missing something (and then your explanation is
+>> >> not good enough) or this is (as said above) a pointless adjustment.
+>> >
+>> > Let's focus on multiboot2 protocol (multiboot (v1) is similar to =
+multiboot2
+>> > in discussed case). In general multiboot2 is able to load any file =
+which
+>> > has:
+>> >   1. proper multiboot2 header in first 32 KiB of a given file,
+>> >   2. "the text and data segments must be consecutive in the OS image"
+>> >      (The Multiboot Specification version 1.6).
+>> >
+>> > This implies that we can e.g. build valid ELF file which is also =
+multiboot2
+>> > protocol compatible image. And we does. However, we can go further.
+>> > Potentially we can build valid PE image which is also valid multiboot2=
 
-> 24.08.2015 11:12, Andrei Borzenkov =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
->> Could you test attached patch for both gcc and clang? Use
+>> > protocol image. Although current build method does not satisfy =
+requirement
+>> > number 2 because, e.g.:
+>> >
+>> > Sections:
+>> > Idx Name          Size      VMA               LMA               File =
+off
+>> > Algn
+>> >   0 .text         001513d0  ffff82d080200000  ffff82d080200000  =
+00001000
+>> > 2**12
+>> >                                       ^^^^^^                    =
+^^^^^^^^
+>> >                   CONTENTS, ALLOC, LOAD, CODE
+>> >   1 .rodata       0004de12  ffff82d0803513e0  ffff82d0803513e0  =
+00153000
+>> > 2**5
+>> >                                       ^^^^^^                    =
+^^^^^^^^
+>> >                   CONTENTS, ALLOC, LOAD, READONLY, DATA
+>> >
+>> > Hence, we must use special method to build PE image (I discussed that =
+in
+>> > my earlier email in that topic) to do it compatible with multiboot2
+>> > protocol.
 >>
->> configure TARGET_CC=3Dclang
->
-> Sorry, was broken, fixed version attached.
+>> And you realize that we use a "special method" for building the
+>> current "flat" ELF image too?
+>=20
+> Yes, I know about that.
 
-Your patch works for me with gcc, although config.log shows this warning
-when building the test program in your new code with the correct flags
-for gcc (-mabi=3D32):
+And with that I wonder ...
 
-  ld: warning: cannot find entry symbol __start; defaulting to 000000000040=
-00d0
+>> > This way one file could be loaded by native PE loader, mulitboot (v1)
+>> > protocol
+>> > (it requires relevant header but it does not interfere with PE and
+>> > multiboot2
+>> > protocol stuff) and mutliboot2 protocol compatible loaders. Additional=
+ly,
+>> > if it is signed with Secure Boot signature then potentially signature =
+could
+>> > be verified by UEFI itself and e.g. GRUB2. However, as I said earlier =
+this
+>> > requires more work and this is next step which I am going to do after
+>> > applying
+>> > this series. Currently I am going to embed EFI support into ELF file =
+because
+>> > it is easy (less changes; currently used ELF file has required =
+properties
+>> > because multiboot (v1) which we use has similar requirements like =
+multiboot2
+>> > protocol) to make it compatible with multiboot2 protocol.
+>>
+>> I think whether what you do now makes sense depends on the
+>> ultimate goal: If we want a single binary usable for all three cases,
+>> then while yes, having EFI code available in the ELF image makes
+>> sense, using an ELF Image won't work. And we can't have an
+>> image being both ELF and PE. Hence the goal ought to be to have
+>> a single PE image, and with that the direction you move seems
+>> wrong.
+>=20
+> It depends how we want to generate proper PE file. There are two =
+options.
+>=20
+> We can put manually proper PE header into xen/arch/x86/boot/head.S =
+(maybe
+> with some additional needed stuff). Then after build we will have ELF =
+file
+> which is loadable by multiboot protocols and has extra PE header. Of =
+course
+> it is unusable directly by EFI loader. However, using simple objcopy we =
+can
+> extract all interesting stuff from ELF file. This way we get proper PE =
+file
+> which is usable by three different boot protocols. Going that way we can
+> also remove strict dependency on exact version of binutils which must =
+have
+> enabled i386pep support if we wish to build PE image.
+>=20
+> Potentially we can choose second way and build proper PE image using ld =
+and
+> objcopy/objdump tools with proper options. However, this require more =
+work
+> (maybe we will be forced to build something similar to mkelf32) and we =
+bind
+> Xen build machinery more tightly with exact version of binutils which is
+> not nice.
+>=20
+> So, I decided to choose option #1.
 
-Here's the relevant excerpt:
+... why there's no option #3 here: Build a suitable PE image using a
+tool similar to mkelf32 _without_ involving ld/objcopy (i.e. straight
+from the full ELF binary that mkelf32 today uses as its input).
 
---8<---------------cut here---------------start------------->8---
-configure:24700: gcc -o conftest  -Os -Wall -W -Wshadow -Wpointer-arith -Wu=
-ndef -Wchar-subscripts -Wcomment -Wdeprecated-declarations -Wdisabled-optim=
-ization -Wdiv-by-zero -Wfloat-equal -Wformat-extra-args -Wformat-security -=
-Wformat-y2k -Wimplicit -Wimplicit-function-declaration -Wimplicit-int -Wmai=
-n -Wmissing-braces -Wmissing-format-attribute -Wmultichar -Wparentheses -Wr=
-eturn-type -Wsequence-point -Wshadow -Wsign-compare -Wswitch -Wtrigraphs -W=
-unknown-pragmas -Wunused -Wunused-function -Wunused-label -Wunused-paramete=
-r -Wunused-value  -Wunused-variable -Wwrite-strings -Wnested-externs -Wstri=
-ct-prototypes -g -Wredundant-decls -Wmissing-prototypes -Wmissing-declarati=
-ons -Wcast-align  -Wextra -Wattributes -Wendif-labels -Winit-self -Wint-to-=
-pointer-cast -Winvalid-pch -Wmissing-field-initializers -Wnonnull -Woverflo=
-w -Wvla -Wpointer-to-int-cast -Wstrict-aliasing -Wvariadic-macros -Wvolatil=
-e-register-var -Wpointer-sign -Wmissing-include-dirs -Wmissing-prototypes -=
-Wmissing-declarations -Wformat=3D2 -mabi=3D32 -Werror  -Wall -W  -DGRUB_CPU=
-_MIPSEL=3D1 -DGRUB_MACHINE_MIPS_LOONGSON=3D1 -DGRUB_MACHINE=3DMIPS_LOONGSON=
-  -nostdlib -static conftest.c  >&5
-ld: warning: cannot find entry symbol __start; defaulting to 00000000004000=
-d0
-configure:24700: $? =3D 0
-configure:24708: result: -mabi=3D32
---8<---------------cut here---------------end--------------->8---
+> It looks simpler because we have a lot of
+> needed stuff in place (e.g. Xen ELF image is currently in format usable =
+by
+> multiboot protocols). However, I think that in first step we should add =
+EFI
+> code to xen.gz because we want to load Xen using GRUB2 on EFI =
+platforms=20
+> ASAP.
+> This patch allows us to do that. Later after getting this feature =
+into=20
+> upstream
+> we can focus on building proper PE image with multiboot protocols =
+support
+> embedded in it.
 
-I also worry that linking an O32 executable might be fragile on a pure
-non-multilib N32 system such as GNU Guix, where we lack even the gcc
-runtime library (libgcc_s) for O32.  For now it seems to work, but I
-wonder if it might be more robust to do the test compilation with -c and
--freestanding?
+But for whatever we do now we should keep in mind what the end
+goal is, and at least avoid making it more cumbersome to reach that
+end goal. And in the end I'm not sure not going the full way at once
+will actually turn out to be the easier route.
 
- clang: with TARGET_CC=3Dclang, it fails for me.  Here are the
-relevant excerpts from config.log:
-
---8<---------------cut here---------------start------------->8---
-configure:24700: /gnu/store/yjmchvkz0kmz4s1sxc0p89imfik68qzg-clang-3.6.0/bi=
-n/clang -o conftest  -Os -Wall -W -Wshadow -Wpointer-arith -Wundef -Wchar-s=
-ubscripts -Wcomment -Wdeprecated-declarations -Wdisabled-optimization -Wdiv=
--by-zero -Wfloat-equal -Wformat-extra-args -Wformat-security -Wformat-y2k -=
-Wimplicit -Wimplicit-function-declaration -Wimplicit-int -Wmain -Wmissing-b=
-races -Wmissing-format-attribute -Wmultichar -Wparentheses -Wreturn-type -W=
-sequence-point -Wshadow -Wsign-compare -Wswitch -Wtrigraphs -Wunknown-pragm=
-as -Wunused -Wunused-function -Wunused-label -Wunused-parameter -Wunused-va=
-lue  -Wunused-variable -Wwrite-strings -Wnested-externs -Wstrict-prototypes=
- -g -Wredundant-decls -Wmissing-prototypes -Wmissing-declarations -Wcast-al=
-ign  -Wextra -Wattributes -Wendif-labels -Winit-self -Wint-to-pointer-cast =
--Winvalid-pch -Wmissing-field-initializers -Wnonnull -Woverflow -Wvla -Wpoi=
-nter-to-int-cast -Wstrict-aliasing -Wvariadic-macros -Wvolatile-register-va=
-r -Wpointer-sign -Wmissing-include-dirs -Wmissing-prototypes -Wmissing-decl=
-arations -Wformat=3D2 -mabi=3D32 -Werror  -Wall -W  -DGRUB_CPU_MIPSEL=3D1 -=
-DGRUB_MACHINE_MIPS_LOONGSON=3D1 -DGRUB_MACHINE=3DMIPS_LOONGSON  -nostdlib -=
-static conftest.c  >&5
-error: unknown target CPU 'mips32r2'
-configure:24700: $? =3D 1
-configure: failed program was:
-[...]
-configure:24700: /gnu/store/yjmchvkz0kmz4s1sxc0p89imfik68qzg-clang-3.6.0/bi=
-n/clang -o conftest  -Os -Wall -W -Wshadow -Wpointer-arith -Wundef -Wchar-s=
-ubscripts -Wcomment -Wdeprecated-declarations -Wdisabled-optimization -Wdiv=
--by-zero -Wfloat-equal -Wformat-extra-args -Wformat-security -Wformat-y2k -=
-Wimplicit -Wimplicit-function-declaration -Wimplicit-int -Wmain -Wmissing-b=
-races -Wmissing-format-attribute -Wmultichar -Wparentheses -Wreturn-type -W=
-sequence-point -Wshadow -Wsign-compare -Wswitch -Wtrigraphs -Wunknown-pragm=
-as -Wunused -Wunused-function -Wunused-label -Wunused-parameter -Wunused-va=
-lue  -Wunused-variable -Wwrite-strings -Wnested-externs -Wstrict-prototypes=
- -g -Wredundant-decls -Wmissing-prototypes -Wmissing-declarations -Wcast-al=
-ign  -Wextra -Wattributes -Wendif-labels -Winit-self -Wint-to-pointer-cast =
--Winvalid-pch -Wmissing-field-initializers -Wnonnull -Woverflow -Wvla -Wpoi=
-nter-to-int-cast -Wstrict-aliasing -Wvariadic-macros -Wvolatile-register-va=
-r -Wpointer-sign -Wmissing-include-dirs -Wmissing-prototypes -Wmissing-decl=
-arations -Wformat=3D2 -target mips -mabi=3D32 -Werror  -Wall -W  -DGRUB_CPU=
-_MIPSEL=3D1 -DGRUB_MACHINE_MIPS_LOONGSON=3D1 -DGRUB_MACHINE=3DMIPS_LOONGSON=
-  -nostdlib -static conftest.c  >&5
-ld: /tmp/conftest-efc530.o: compiled for a big endian system and target is =
-little endian
-ld: /tmp/conftest-efc530.o: endianness incompatible with that of the select=
-ed emulation
-ld: failed to merge target specific data of file /tmp/conftest-efc530.o
-ld: warning: cannot find entry symbol __start; defaulting to 00000000004000=
-f0
-collect2: error: ld returned 1 exit status
-clang-3.6: error: linker (via gcc) command failed with exit code 1 (use -v =
-to see invocation)
-configure:24700: $? =3D 1
-configure: failed program was:
-[...]
---8<---------------cut here---------------end--------------->8---
-
-I guess that "-target mips" is interpreted as requesting big endian.
-
-I suspect that simply passing -mabi=3D32 is the right thing to do for
-clang as well, but that the clang we have built in GNU Guix doesn't
-include support for targetting the O32 ABI.  It's possible that the only
-way to target O32 from a non-multilib N32 system using clang is to do
-cross-compilation.  Or perhaps we need to explicitly request support for
-'mips32r2' when building clang.
-
-      Mark
+Jan
 
