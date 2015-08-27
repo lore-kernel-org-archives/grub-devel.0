@@ -1,34 +1,48 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ZUwz5-0002pY-MB
-	for mharc-grub-devel@gnu.org; Thu, 27 Aug 2015 09:12:51 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:38925)
+	id 1ZUypn-0004AR-1K
+	for mharc-grub-devel@gnu.org; Thu, 27 Aug 2015 11:11:23 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:47694)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <JBeulich@suse.com>) id 1ZUwz0-0002k1-K5
-	for grub-devel@gnu.org; Thu, 27 Aug 2015 09:12:51 -0400
+	(envelope-from <daniel.kiper@oracle.com>) id 1ZUypf-00042c-VT
+	for grub-devel@gnu.org; Thu, 27 Aug 2015 11:11:19 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <JBeulich@suse.com>) id 1ZUwyx-0002Ke-AA
-	for grub-devel@gnu.org; Thu, 27 Aug 2015 09:12:46 -0400
-Received: from prv-mh.provo.novell.com ([137.65.248.74]:45190)
+	(envelope-from <daniel.kiper@oracle.com>) id 1ZUypc-0004ye-AA
+	for grub-devel@gnu.org; Thu, 27 Aug 2015 11:11:15 -0400
+Received: from aserp1040.oracle.com ([141.146.126.69]:50765)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <JBeulich@suse.com>) id 1ZUwyx-0002KV-2H
-	for grub-devel@gnu.org; Thu, 27 Aug 2015 09:12:43 -0400
-Received: from INET-PRV-MTA by prv-mh.provo.novell.com
-	with Novell_GroupWise; Thu, 27 Aug 2015 07:12:41 -0600
-Message-Id: <55DF28E6020000780009D6E4@prv-mh.provo.novell.com>
-X-Mailer: Novell GroupWise Internet Agent 14.0.1 
-Date: Thu, 27 Aug 2015 07:12:38 -0600
-From: "Jan Beulich" <JBeulich@suse.com>
-To: "Daniel Kiper" <daniel.kiper@oracle.com>
+	(envelope-from <daniel.kiper@oracle.com>) id 1ZUypc-0004xz-2l
+	for grub-devel@gnu.org; Thu, 27 Aug 2015 11:11:12 -0400
+Received: from aserv0022.oracle.com (aserv0022.oracle.com [141.146.126.234])
+	by aserp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
+	ESMTP id t7RFB3we007601
+	(version=TLSv1 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK);
+	Thu, 27 Aug 2015 15:11:03 GMT
+Received: from userv0122.oracle.com (userv0122.oracle.com [156.151.31.75])
+	by aserv0022.oracle.com (8.13.8/8.13.8) with ESMTP id t7RFB2tK026734
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=FAIL);
+	Thu, 27 Aug 2015 15:11:02 GMT
+Received: from abhmp0002.oracle.com (abhmp0002.oracle.com [141.146.116.8])
+	by userv0122.oracle.com (8.13.8/8.13.8) with ESMTP id t7RFB1so000979;
+	Thu, 27 Aug 2015 15:11:01 GMT
+Received: from olila.local.net-space.pl (/10.175.214.14)
+	by default (Oracle Beehive Gateway v4.0)
+	with ESMTP ; Thu, 27 Aug 2015 08:11:00 -0700
+Date: Thu, 27 Aug 2015 17:10:54 +0200
+From: Daniel Kiper <daniel.kiper@oracle.com>
+To: Jan Beulich <JBeulich@suse.com>
 Subject: Re: [PATCH v2 22/23] x86: make Xen early boot code relocatable
+Message-ID: <20150827151054.GI10944@olila.local.net-space.pl>
 References: <1437402558-7313-1-git-send-email-daniel.kiper@oracle.com>
 	<1437402558-7313-23-git-send-email-daniel.kiper@oracle.com>
-In-Reply-To: <1437402558-7313-23-git-send-email-daniel.kiper@oracle.com>
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: quoted-printable
+	<55DF28E6020000780009D6E4@prv-mh.provo.novell.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
-X-Received-From: 137.65.248.74
+In-Reply-To: <55DF28E6020000780009D6E4@prv-mh.provo.novell.com>
+User-Agent: Mutt/1.5.21 (2010-09-15)
+X-Source-IP: aserv0022.oracle.com [141.146.126.234]
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
+X-Received-From: 141.146.126.69
 Cc: Juergen Gross <JGross@suse.com>, grub-devel@gnu.org, wei.liu2@citrix.com,
 	ian.campbell@citrix.com, stefano.stabellini@eu.citrix.com,
 	andrew.cooper3@citrix.com, roy.franz@linaro.org,
@@ -48,228 +62,62 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 27 Aug 2015 13:12:51 -0000
+X-List-Received-Date: Thu, 27 Aug 2015 15:11:21 -0000
 
->>> On 20.07.15 at 16:29, <daniel.kiper@oracle.com> wrote:
->   - %fs register is filled with segment descriptor which describes =
-memory region
->     with Xen image (it could be relocated or not);
+On Thu, Aug 27, 2015 at 07:12:38AM -0600, Jan Beulich wrote:
+> >>> On 20.07.15 at 16:29, <daniel.kiper@oracle.com> wrote:
 
-This is too fuzzy. Please be very precise which region it is that %fs
-is supposed to point to (so that reviewers have a chance to validate
-uses).
+[...]
 
-> --- a/xen/arch/x86/Makefile
-> +++ b/xen/arch/x86/Makefile
-> @@ -72,8 +72,10 @@ efi-$(x86_64) :=3D $(shell if [ ! -r=20
-> $(BASEDIR)/include/xen/compile.h -o \
->                           echo '$(TARGET).efi'; fi)
-> =20
->  $(TARGET): $(TARGET)-syms $(efi-y) boot/mkelf32
-> -	./boot/mkelf32 $(TARGET)-syms $(TARGET) 0x100000 \
-> -	`$(NM) -nr $(TARGET)-syms | head -n 1 | sed -e 's/^\([^ ]*\).*/0x\1=
-/'`
-> +#	THIS IS UGLY HACK! PLEASE DO NOT COMPLAIN. I WILL FIX IT IN NEXT =
-RELEASE.
-> +	./boot/mkelf32 $(TARGET)-syms $(TARGET) $(XEN_IMG_PHYS_START) =
-0xffff82d081000000
-> +#	./boot/mkelf32 $(TARGET)-syms $(TARGET) 0x100000 \
-> +#	`$(NM) -nr $(TARGET)-syms | head -n 1 | sed -e 's/^\([^ ]*\).*/0x\1=
-/'`
+> >          /* Copy bootstrap trampoline to low memory, below 1MB. */
+> > -        mov     $sym_phys(trampoline_start),%esi
+> > +        lea     sym_offset(trampoline_start)(%ebp),%esi
+> >          mov     $trampoline_end - trampoline_start,%ecx
+> >          rep     movsb
+> >
+>
+> The latest at this final hunk I'm getting tired (and upset). I'd much
+> rather not touch all this code in these fragile ways, and instead
+> require Xen to be booted without grub2 on badly written firmware
+> like the one on the machine you quote in the description.
 
-I do complain nevertheless: Such a patch should be tagged RFC. And
-with such a hack in place I'm not even sure it's worth reviewing.
+Let's start discussion from here. My further work on this patch series
+is pointless until we do not agree details in this case.
 
-> --- a/xen/arch/x86/boot/head.S
-> +++ b/xen/arch/x86/boot/head.S
-> @@ -12,13 +12,15 @@
->          .text
->          .code32
-> =20
-> -#define sym_phys(sym)     ((sym) - __XEN_VIRT_START)
-> +#define sym_phys(sym)     ((sym) - __XEN_VIRT_START + XEN_IMG_PHYS_START=
- - XEN_IMG_OFFSET)
-> +#define sym_offset(sym)   ((sym) - __XEN_VIRT_START)
+So, I agree that any software (including firmware) should not use
+precious resources (i.e. low memory in that case) if it is not strictly
+required. And I do not think so that latest UEFI implementations
+on new hardware really need this low memory to survive (at least page
+tables could be put anywhere above low memory). However, in case of
+UEFI it is a wish of smart people not requirement set by spec. I was
+checking UEFI docs a few times but I was not able to find anything
+which says that e.g. "...developer MUST allocate memory outside of low
+memory ...". Even I have not found any suggestion about that. However,
+I must admit that I do not know whole UEFI spec, so, if you know something
+which is similar to above please tell me where it is (title, revision,
+page, paragraph, etc.). Hence, if there is not strict requirement in
+regards to memory allocation in specs we are lost. Of course we can
+encourage people to not do nasty things but I do not believe that many
+will listen. So, sadly, I suppose that we will see more and more machines
+in the wild which are "broken" (well, let's say do not align to good practices).
 
-With XEN_IMG_PHYS_START =3D=3D XEN_IMG_OFFSET - what's the point?
-(If there is a point, then there's obviously a comment missing here
-explaining things, including when to use which.)
+On the other hand I think that we should not assume that a given memory
+region (in our case starting at 1 MiB) is (or will be) available in every
+machine. I have not seen anything which says that it is true. We should
+stop doing that even if it works right now. I think that it works by
+chance and there is a chance that it will stop working one day because
+somebody will discover that he or she can put there e.g. device or hole.
 
-> @@ -105,12 +107,13 @@ multiboot1_header_end:
-> =20
->          .word   0
->  gdt_boot_descr:
-> -        .word   6*8-1
-> -        .long   sym_phys(trampoline_gdt)
-> +        .word   7*8-1
-> +gdt_boot_descr_addr:
+Last but not least. I suppose that Xen users and especially distros will
+complain when they are not able to use GRUB2 with Xen on every platform
+just because somebody (i.e. platform designers, developers, or whatever)
+do not accept our beliefs or we require that platform must obey rules
+(i.e. memory map requirements) which are specified nowhere.
 
-gdt_boot_base would seem a better name; with C in mind what
-you use currently could be easily mistaken for a variable holding
-&gdt_boot_descr.
+So, I think that early Xen boot code should be relocatable. However, I agree
+that there is a chance that may solution is not perfect. So, I suppose,
+taking into account above, we should discuss how to improve it instead
+of discussing whether we should do it.
 
-> @@ -263,12 +271,8 @@ __start:
->          cld
->          cli
-> =20
-> -        /* Initialise GDT and basic data segments. */
-> -        lgdt    %cs:sym_phys(gdt_boot_descr)
-> -        mov     $BOOT_DS,%ecx
-> -        mov     %ecx,%ds
-> -        mov     %ecx,%es
-> -        mov     %ecx,%ss
-> +        /* Load default Xen image base address. */
-> +        mov     $sym_phys(__image_base__),%ebp
-
-Isn't this always zero? I.e. wouldn't you better use "xor %ebp,%ebp"?
-
->          /* Save the Multiboot info struct (after relocation) for later =
-use. */
-> -        mov     $sym_phys(cpu0_stack)+1024,%esp
-> +        lea     (sym_offset(cpu0_stack)+1024)(%ebp),%esp
-
-Please avoid obfuscating the code by adding pointless parentheses.
-
-> @@ -390,72 +432,111 @@ trampoline_setup:
-> =20
->          /* Stash TSC to calculate a good approximation of time-since-boo=
-t */
->          rdtsc
-> -        mov     %eax,sym_phys(boot_tsc_stamp)
-> -        mov     %edx,sym_phys(boot_tsc_stamp+4)
-> +        mov     %eax,%fs:sym_offset(boot_tsc_stamp)
-> +        mov     %edx,%fs:sym_offset(boot_tsc_stamp+4)
-> =20
-> -        /* Initialise L2 boot-map page table entries (16MB). */
-> -        mov     $sym_phys(l2_bootmap),%edx
-> -        mov     $PAGE_HYPERVISOR|_PAGE_PSE,%eax
-> -        mov     $8,%ecx
-> +        /* Update frame addreses in page tables. */
-> +        lea     sym_offset(__page_tables_start)(%ebp),%edx
-> +        mov     $((__page_tables_end-__page_tables_start)/8),%ecx
-> +1:      testl   $_PAGE_PRESENT,(%edx)
-> +        jz      2f
-> +        add     %ebp,(%edx)
-> +2:      add     $8,%edx
-> +        loop    1b
-> +
-> +        /* Initialise L2 boot-map page table entries (14MB). */
-> +        lea     sym_offset(l2_bootmap)(%ebp),%edx
-> +        lea     sym_offset(start)(%ebp),%eax
-> +        and     $~((1<<L2_PAGETABLE_SHIFT)-1),%eax
-> +        mov     %eax,%ebx
-> +        shr     $(L2_PAGETABLE_SHIFT-3),%ebx
-> +        and     $(L2_PAGETABLE_ENTRIES*4*8-1),%ebx
-> +        add     %ebx,%edx
-> +        add     $(PAGE_HYPERVISOR|_PAGE_PSE),%eax
-> +        mov     $7,%ecx
->  1:      mov     %eax,(%edx)
->          add     $8,%edx
->          add     $(1<<L2_PAGETABLE_SHIFT),%eax
->          loop    1b
-> +
->          /* Initialise L3 boot-map page directory entry. */
-> -        mov     $sym_phys(l2_bootmap)+__PAGE_HYPERVISOR,%eax
-> -        mov     %eax,sym_phys(l3_bootmap) + 0*8
-> +        lea     (sym_offset(l2_bootmap)+__PAGE_HYPERVISOR)(%ebp),%eax
-> +        lea     sym_offset(l3_bootmap)(%ebp),%ebx
-> +        mov     $4,%ecx
-> +1:      mov     %eax,(%ebx)
-> +        add     $8,%ebx
-> +        add     $(L2_PAGETABLE_ENTRIES*8),%eax
-> +        loop    1b
-> +
-> +        /* Initialise L2 direct map page table entries (14MB). */
-> +        lea     sym_offset(l2_identmap)(%ebp),%edx
-> +        lea     sym_offset(start)(%ebp),%eax
-> +        and     $~((1<<L2_PAGETABLE_SHIFT)-1),%eax
-> +        mov     %eax,%ebx
-> +        shr     $(L2_PAGETABLE_SHIFT-3),%ebx
-> +        and     $(L2_PAGETABLE_ENTRIES*4*8-1),%ebx
-> +        add     %ebx,%edx
-> +        add     $(PAGE_HYPERVISOR|_PAGE_PSE),%eax
-> +        mov     $7,%ecx
-> +1:      mov     %eax,(%edx)
-> +        add     $8,%edx
-> +        add     $(1<<L2_PAGETABLE_SHIFT),%eax
-> +        loop    1b
-> +
->          /* Hook 4kB mappings of first 2MB of memory into L2. */
-> -        mov     $sym_phys(l1_identmap)+__PAGE_HYPERVISOR,%edi
-> -        mov     %edi,sym_phys(l2_xenmap)
-> -        mov     %edi,sym_phys(l2_bootmap)
-> +        lea     (sym_offset(l1_identmap)+__PAGE_HYPERVISOR)(%ebp),%edi
-> +        mov     %edi,%fs:sym_offset(l2_bootmap)
-> =20
->          /* Apply relocations to bootstrap trampoline. */
-> -        mov     sym_phys(trampoline_phys),%edx
-> -        mov     $sym_phys(__trampoline_rel_start),%edi
-> +        mov     %fs:sym_offset(trampoline_phys),%edx
-> +        lea     sym_offset(__trampoline_rel_start)(%ebp),%edi
-> +        lea     sym_offset(__trampoline_rel_stop)(%ebp),%esi
->  1:
->          mov     (%edi),%eax
->          add     %edx,(%edi,%eax)
->          add     $4,%edi
-> -        cmp     $sym_phys(__trampoline_rel_stop),%edi
-> +        cmp     %esi,%edi
->          jb      1b
-> =20
->          /* Patch in the trampoline segment. */
->          shr     $4,%edx
-> -        mov     $sym_phys(__trampoline_seg_start),%edi
-> +        lea     sym_offset(__trampoline_seg_start)(%ebp),%edi
-> +        lea     sym_offset(__trampoline_seg_stop)(%ebp),%esi
->  1:
->          mov     (%edi),%eax
->          mov     %dx,(%edi,%eax)
->          add     $4,%edi
-> -        cmp     $sym_phys(__trampoline_seg_stop),%edi
-> +        cmp     %esi,%edi
->          jb      1b
-> =20
->          /* Do not parse command line on EFI platform here. */
-> -        cmpb    $1,sym_phys(skip_realmode)
-> +        cmpb    $1,%fs:sym_offset(skip_realmode)
->          je      1f
-> =20
->          /* Bail if there is no command line to parse. */
-> -        mov     sym_phys(multiboot_ptr),%ebx
-> +        mov     %fs:sym_offset(multiboot_ptr),%ebx
->          testl   $MBI_CMDLINE,MB_flags(%ebx)
->          jz      1f
-> =20
->          cmpl    $0,MB_cmdline(%ebx)
->          jz      1f
-> =20
-> -        pushl   $sym_phys(early_boot_opts)
-> +        lea     sym_offset(early_boot_opts)(%ebp),%eax
-> +        push    %eax
->          pushl   MB_cmdline(%ebx)
->          call    cmdline_parse_early
->          add     $8,%esp             /* Remove cmdline_parse_early() =
-args from stack. */
-> =20
->  1:
->          /* Switch to low-memory stack.  */
-> -        mov     sym_phys(trampoline_phys),%edi
-> +        mov     %fs:sym_offset(trampoline_phys),%edi
->          lea     0x10000(%edi),%esp
->          lea     trampoline_boot_cpu_entry-trampoline_start(%edi),%eax
->          pushl   $BOOT_CS32
->          push    %eax
-> =20
->          /* Copy bootstrap trampoline to low memory, below 1MB. */
-> -        mov     $sym_phys(trampoline_start),%esi
-> +        lea     sym_offset(trampoline_start)(%ebp),%esi
->          mov     $trampoline_end - trampoline_start,%ecx
->          rep     movsb
-> =20
-
-The latest at this final hunk I'm getting tired (and upset). I'd much
-rather not touch all this code in these fragile ways, and instead
-require Xen to be booted without grub2 on badly written firmware
-like the one on the machine you quote in the description.
-
-Jan
+Daniel
 
