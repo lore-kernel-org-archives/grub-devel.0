@@ -1,47 +1,42 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ZUe4h-0003pP-Rz
-	for mharc-grub-devel@gnu.org; Wed, 26 Aug 2015 13:01:23 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:58517)
+	id 1ZUvHi-0004l1-Jf
+	for mharc-grub-devel@gnu.org; Thu, 27 Aug 2015 07:23:58 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:33041)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <fedora.dm0@gmail.com>) id 1ZUe4f-0003nh-4B
-	for grub-devel@gnu.org; Wed, 26 Aug 2015 13:01:21 -0400
+	(envelope-from <JBeulich@suse.com>) id 1ZUvHf-0004jr-D1
+	for grub-devel@gnu.org; Thu, 27 Aug 2015 07:23:56 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <fedora.dm0@gmail.com>) id 1ZUe4e-0001Bo-80
-	for grub-devel@gnu.org; Wed, 26 Aug 2015 13:01:21 -0400
-Received: from mail-ig0-x233.google.com ([2607:f8b0:4001:c05::233]:35812)
+	(envelope-from <JBeulich@suse.com>) id 1ZUvHc-0002Qr-8z
+	for grub-devel@gnu.org; Thu, 27 Aug 2015 07:23:55 -0400
+Received: from prv-mh.provo.novell.com ([137.65.248.74]:38998)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <fedora.dm0@gmail.com>) id 1ZUe4e-0001Bi-2e
-	for grub-devel@gnu.org; Wed, 26 Aug 2015 13:01:20 -0400
-Received: by igbjg10 with SMTP id jg10so45536880igb.0
-	for <grub-devel@gnu.org>; Wed, 26 Aug 2015 10:01:19 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:cc:content-type;
-	bh=njpb3omNkeoAb9Jcz9D6dMyhFQrEUP7AcjCgb/JNKLw=;
-	b=OQSt/9csnhf7BAUC6omVCGmwwUsAzFa1WGhb5EmclMb+YLrqSFwC1fVv1uFlhvu0nA
-	+6jovBHLYUT2BgHZndCyAaSpcyGpLV83esIlReKdWnP5PNEfpsh26DWOb0iGI2rNsgS6
-	YyVv2Y8ERTbQCQCgjhBOCWneo878WhtOipZ32jyzJVUjXmTe/M8cv4L4tBuc3Aw2n2qW
-	kefHsmAj0oco5Cnr9NixCX2GuX9EI9ecboJQSrGGV2oY011CK8OvmzApW+4aZEtdh06E
-	bhhT0QefXFB5LbFI9wkBTV0DgPGsab7YSfGSztEE6DtpdkfEfc+LPKLmQ/ueIs+3nSAh
-	08mg==
-MIME-Version: 1.0
-X-Received: by 10.50.47.70 with SMTP id b6mr11987415ign.59.1440608479384; Wed,
-	26 Aug 2015 10:01:19 -0700 (PDT)
-Received: by 10.107.10.167 with HTTP; Wed, 26 Aug 2015 10:01:19 -0700 (PDT)
-In-Reply-To: <CAA91j0Wa-jt6SnjT64Z7nP5D_yHRyai1ydrFK7NxBNsTzJw=Kw@mail.gmail.com>
-References: <87a8tsnf2n.fsf@gmail.com>
-	<CAA91j0Wa-jt6SnjT64Z7nP5D_yHRyai1ydrFK7NxBNsTzJw=Kw@mail.gmail.com>
-Date: Wed, 26 Aug 2015 13:01:19 -0400
-Message-ID: <CAEvUa7mC9p+Osvkdke5htAUu_+zqYLuxka3ddWOcuUCMy=tawA@mail.gmail.com>
-Subject: Re: [PATCH v4 1/2] Add support for SMBIOS3 entry point structures
-From: David Michael <fedora.dm0@gmail.com>
-To: Andrei Borzenkov <arvidjaar@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2607:f8b0:4001:c05::233
-Cc: The development of GNU GRUB <grub-devel@gnu.org>,
-	Vladimir Serbinenko <phcoder@gmail.com>
+	(envelope-from <JBeulich@suse.com>) id 1ZUvHb-0002Qb-Rh
+	for grub-devel@gnu.org; Thu, 27 Aug 2015 07:23:52 -0400
+Received: from INET-PRV-MTA by prv-mh.provo.novell.com
+	with Novell_GroupWise; Thu, 27 Aug 2015 05:23:49 -0600
+Message-Id: <55DF0F63020000780009D625@prv-mh.provo.novell.com>
+X-Mailer: Novell GroupWise Internet Agent 14.0.1 
+Date: Thu, 27 Aug 2015 05:23:47 -0600
+From: "Jan Beulich" <JBeulich@suse.com>
+To: "Daniel Kiper" <daniel.kiper@oracle.com>
+Subject: Re: [PATCH v2 19/23] x86/efi: create new early memory
+ allocator
+References: <1437402558-7313-1-git-send-email-daniel.kiper@oracle.com>
+	<1437402558-7313-20-git-send-email-daniel.kiper@oracle.com>
+In-Reply-To: <1437402558-7313-20-git-send-email-daniel.kiper@oracle.com>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: quoted-printable
+Content-Disposition: inline
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
+X-Received-From: 137.65.248.74
+Cc: Juergen Gross <JGross@suse.com>, grub-devel@gnu.org, wei.liu2@citrix.com,
+	ian.campbell@citrix.com, stefano.stabellini@eu.citrix.com,
+	andrew.cooper3@citrix.com, roy.franz@linaro.org,
+	ning.sun@intel.com, david.vrabel@citrix.com, phcoder@gmail.com,
+	xen-devel@lists.xenproject.org, qiaowei.ren@intel.com,
+	keir@xen.org, richard.l.maliszewski@intel.com,
+	gang.wei@intel.com, fu.wei@linaro.org
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -54,32 +49,39 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 26 Aug 2015 17:01:22 -0000
+X-List-Received-Date: Thu, 27 Aug 2015 11:23:56 -0000
 
-On Fri, Aug 21, 2015 at 8:12 AM, Andrei Borzenkov <arvidjaar@gmail.com> wrote:
-> On Sun, Aug 16, 2015 at 5:26 AM, David Michael <fedora.dm0@gmail.com> wrote:
->>  grub-core/commands/efi/loadbios.c    | 18 ++++++++++++++---
->
-> I am not sure we want to touch it. From what I could gather it had
-> been used as workaround for lack of proper EFI support in Linux kernel
-> long ago and it is unlikely any system that required it would have
-> SMBIOS v3.
->
->>  grub-core/commands/efi/lsefisystab.c |  1 +
->>  grub-core/efiemu/i386/pc/cfgtables.c | 38 ++++++++++++++++++++++++++----------
->
-> More or less the same. efiemu is used for (assuming it is still used
-> by anyone) for Apple systems only, so unless Apple actually supports
-> SMBIOS v3 it is probably better to leave it.
+>>> On 20.07.15 at 16:29, <daniel.kiper@oracle.com> wrote:
+> There is a problem with place_string() which is used as early memory
+> allocator. It gets memory chunks starting from start symbol and
+> going down. Sadly this does not work when Xen is loaded using multiboot2
+> protocol because start lives on 1 MiB address. So, I tried to use
+> mem_lower address calculated by GRUB2. However, it works only on some
+> machines. There are machines in the wild (e.g. Dell PowerEdge R820)
+> which uses first ~640 KiB for boot services code or data... :-(((
+>=20
+> In case of multiboot2 protocol we need that place_string() only allocate
+> memory chunk for EFI memory map. However, I think that it should be =
+fixed
+> instead of making another function used just in one case. I thought =
+about
+> two solutions.
+>=20
+> 1) We could use native EFI allocation functions (e.g. AllocatePool()
+>    or AllocatePages()) to get memory chunk. However, later (somewhere
+>    in __start_xen()) we must copy its contents to safe place or reserve
+>    this in e820 memory map and map it in Xen virtual address space.
+>    In later case we must also care about conflicts with e.g. crash
+>    kernel regions which could be quite difficult.
 
-I haven't tried any recent Apple systems, but in my quest to find v3
-hardware, I looked at a MacBook Air from a generation or two ago.  It
-only supported v2.4.
+1b) Do away with efi_arch_allocate_mmap_buffer() and use=20
+AllocatePages() uniformly, perhaps with a per-arch specified
+memory type (by means of which you can control whether the
+memory contents will remain preserved until the time you want
+to look at it). That will eliminate the only place_string() you're
+concerned about, with a patch with better diffstat (largely due
+to the questionable arch hook gone).
 
-Do you want an updated patch, or is this usable with those files'
-changes deleted?
+Jan
 
-Thanks.
-
-David
 
