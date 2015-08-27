@@ -1,29 +1,29 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ZUvsF-0004NY-OA
-	for mharc-grub-devel@gnu.org; Thu, 27 Aug 2015 08:01:43 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:44503)
+	id 1ZUwX1-0003LT-Ef
+	for mharc-grub-devel@gnu.org; Thu, 27 Aug 2015 08:43:51 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:58113)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <JBeulich@suse.com>) id 1ZUvs7-0004LE-Lk
-	for grub-devel@gnu.org; Thu, 27 Aug 2015 08:01:41 -0400
+	(envelope-from <JBeulich@suse.com>) id 1ZUwWy-0003HV-CW
+	for grub-devel@gnu.org; Thu, 27 Aug 2015 08:43:49 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <JBeulich@suse.com>) id 1ZUvs3-0005us-4i
-	for grub-devel@gnu.org; Thu, 27 Aug 2015 08:01:35 -0400
-Received: from prv-mh.provo.novell.com ([137.65.248.74]:41438)
+	(envelope-from <JBeulich@suse.com>) id 1ZUwWt-0003iO-NZ
+	for grub-devel@gnu.org; Thu, 27 Aug 2015 08:43:48 -0400
+Received: from prv-mh.provo.novell.com ([137.65.248.74]:43663)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <JBeulich@suse.com>) id 1ZUvs2-0005uk-Ra
-	for grub-devel@gnu.org; Thu, 27 Aug 2015 08:01:31 -0400
+	(envelope-from <JBeulich@suse.com>) id 1ZUwWt-0003hy-H6
+	for grub-devel@gnu.org; Thu, 27 Aug 2015 08:43:43 -0400
 Received: from INET-PRV-MTA by prv-mh.provo.novell.com
-	with Novell_GroupWise; Thu, 27 Aug 2015 06:01:28 -0600
-Message-Id: <55DF1836020000780009D674@prv-mh.provo.novell.com>
+	with Novell_GroupWise; Thu, 27 Aug 2015 06:43:41 -0600
+Message-Id: <55DF221B020000780009D6C6@prv-mh.provo.novell.com>
 X-Mailer: Novell GroupWise Internet Agent 14.0.1 
-Date: Thu, 27 Aug 2015 06:01:26 -0600
+Date: Thu, 27 Aug 2015 06:43:39 -0600
 From: "Jan Beulich" <JBeulich@suse.com>
 To: "Daniel Kiper" <daniel.kiper@oracle.com>
-Subject: Re: [PATCH v2 20/23] x86: add multiboot2 protocol support for
-	EFI platforms
+Subject: Re: [PATCH v2 21/23] x86/boot: implement early command line
+	parser in C
 References: <1437402558-7313-1-git-send-email-daniel.kiper@oracle.com>
-	<1437402558-7313-21-git-send-email-daniel.kiper@oracle.com>
-In-Reply-To: <1437402558-7313-21-git-send-email-daniel.kiper@oracle.com>
+	<1437402558-7313-22-git-send-email-daniel.kiper@oracle.com>
+In-Reply-To: <1437402558-7313-22-git-send-email-daniel.kiper@oracle.com>
 Mime-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: quoted-printable
@@ -49,218 +49,201 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 27 Aug 2015 12:01:41 -0000
+X-List-Received-Date: Thu, 27 Aug 2015 12:43:49 -0000
 
 >>> On 20.07.15 at 16:29, <daniel.kiper@oracle.com> wrote:
-> Signed-off-by: Daniel Kiper <daniel.kiper@oracle.com>
+> Current early command line parser implementation in assembler
+> is very difficult to change to relocatable stuff using segment
+> registers. This requires a lot of changes in very weird and
+> fragile code. So, reimplement this functionality in C. This
+> way code will be relocatable out of the box and much easier
+> to maintain.
 
-For a patch of this size, no description at all seems rather
-problematic.
+All appreciated and nice, but the goal of making the code
+relocatable by playing with segment registers sounds fragile:
+This breaks assumptions the compiler may validly make.
+
+>  xen/arch/x86/boot/cmdline.S    |  367 ----------------------------------=
+---
+>  xen/arch/x86/boot/cmdline.c    |  396 ++++++++++++++++++++++++++++++++++=
+++++++
+
+A fundamental expectation I would have had is for the C file to be
+noticeably smaller than the assembly file.
+
+> --- /dev/null
+> +++ b/xen/arch/x86/boot/cmdline.c
+>[...]
+> +#define VESA_WIDTH	0
+> +#define VESA_HEIGHT	1
+> +#define VESA_DEPTH	2
+> +
+> +#define VESA_SIZE	3
+
+These should go away in favor of using individual (sub)structure fields.
+
+> +#define __cdecl		__attribute__((__cdecl__))
+
+???
+
+> +#define __packed	__attribute__((__packed__))
+> +#define __text		__attribute__((__section__(".text")))
+> +#define __used		__attribute__((__used__))
+
+Likely better to include compiler.h instead.
+
+> +#define max(x,y) ({ \
+> +        const typeof(x) _x =3D (x);       \
+> +        const typeof(y) _y =3D (y);       \
+> +        (void) (&_x =3D=3D &_y);            \
+> +        _x > _y ? _x : _y; })
+
+I also wonder whether -imacros .../xen/kernel.h wouldn't be a better
+approach here. Please really think hard on how to avoid duplications
+like these.
+
+> +#define strlen_static(s) (sizeof(s) - 1)
+
+What is this good for? A decent compiler should be able to deal with
+strlen("..."). Plus your macro is longer that what it tries to "abbreviate"=
+.
+
+> +static const char empty_chars[] __text =3D " \n\r\t";
+
+What is empty about them? DYM blank or (white) space or separator
+or delimiter? I also wonder whether \n and \r are actually usefully here,
+as they should (if at all) only end the line.
+
+> +/**
+> + * strlen - Find the length of a string
+> + * @s: The string to be sized
+> + */
+> +static size_t strlen(const char *s)
+
+Comments are certainly nice, but in this special case I'd rather suggest
+against bloating the code by commenting standard library functions.
+
+> +static int strtoi(const char *s, const char *stop, const char **next)
+> +{
+> +    int base =3D 10, i, ores =3D 0, res =3D 0;
+> +
+> +    if ( *s =3D=3D '0' )
+> +      base =3D (tolower(*++s) =3D=3D 'x') ? (++s, 16) : 8;
+> +
+> +    for ( ; *s !=3D '\0'; ++s )
+> +    {
+> +        for ( i =3D 0; stop && stop[i] !=3D '\0'; ++i )
+> +            if ( *s =3D=3D stop[i] )
+> +                goto out;
+> +
+> +        if ( *s < '0' || (*s > '7' && base =3D=3D 8) )
+> +        {
+> +            res =3D -1;
+> +            goto out;
+> +        }
+> +
+> +        if ( *s > '9' && (base !=3D 16 || tolower(*s) < 'a' || =
+tolower(*s) > 'f') )
+> +        {
+> +            res =3D -1;
+> +            goto out;
+> +        }
+> +
+> +        res *=3D base;
+> +        res +=3D (tolower(*s) >=3D 'a') ? (tolower(*s) - 'a' + 10) : =
+(*s - '0');
+> +
+> +        if ( ores > res )
+> +        {
+> +            res =3D -1;
+> +            goto out;
+> +        }
+> +
+> +        ores =3D res;
+> +    }
+> +
+> +out:
+
+C labels intended by at least one space please.
+
+> +static const char *find_opt(const char *cmdline, const char *opt, int =
+arg)
+> +{
+> +    size_t lc, lo;
+> +    static const char mm[] __text =3D "--";
+
+I'd be surprised if there weren't compiler/assembler versions
+complaining about a section type conflict here. I can see why you
+want everything in one section, but I'd rather suggest achieving
+this at the linking step (which I would suppose to already be taking
+care of this).
+
+> +static u8 skip_realmode(const char *cmdline)
+> +{
+> +    static const char nrm[] __text =3D "no-real-mode";
+> +    static const char tboot[] __text =3D "tboot=3D";
+> +
+> +    if ( find_opt(cmdline, nrm, 0) || find_opt(cmdline, tboot, 1) )
+> +        return 1;
+> +
+> +    return 0;
+
+return find_opt(cmdline, nrm, 0) || find_opt(cmdline, tboot, 1);
+
+> +static u8 edd_parse(const char *cmdline)
+> +{
+> +    const char *c;
+> +    size_t la;
+> +    static const char edd[] __text =3D "edd=3D";
+> +    static const char edd_off[] __text =3D "off";
+> +    static const char edd_skipmbr[] __text =3D "skipmbr";
+> +
+> +    c =3D find_opt(cmdline, edd, 1);
+> +
+> +    if ( !c )
+> +        return 0;
+> +
+> +    c +=3D strlen_static(edd);
+> +    la =3D strcspn(c, empty_chars);
+> +
+> +    if ( !strncmp(c, edd_off, max(la, strlen_static(edd_off))) )
+> +        return 2;
+> +    else if ( !strncmp(c, edd_skipmbr, max(la, strlen_static(edd_skipmbr=
+))) )
+
+Pointless else.
+
+> +        return 1;
+> +
+> +    return 0;
+
+And the last two returns can be folded again anyway.
+
+> +static void __cdecl __used cmdline_parse_early(const char *cmdline, =
+early_boot_opts_t *ebo)
+
+I don't see the point of the __cdecl, and (as said before) dislike the
+static __used pair.
 
 > --- a/xen/arch/x86/boot/head.S
 > +++ b/xen/arch/x86/boot/head.S
-> @@ -89,6 +89,13 @@ multiboot1_header_end:
->                     0, /* Number of the lines - no preference. */ \
->                     0  /* Number of bits per pixel - no preference. */
+> @@ -429,8 +429,24 @@ trampoline_setup:
+>          cmp     $sym_phys(__trampoline_seg_stop),%edi
+>          jb      1b
 > =20
-> +        /* Do not disable EFI boot services. */
-> +        mb2ht_init MB2_HT(EFI_BS), MB2_HT(OPTIONAL)
-> +
-> +        /* EFI64 entry point. */
-> +        mb2ht_init MB2_HT(ENTRY_ADDRESS_EFI64), MB2_HT(OPTIONAL), \
-> +                   sym_phys(__efi64_start)
-
-Iirc at least one of those two is what upstream doesn't have yet,
-or not all earlier grub2 versions might have. If so - what happens
-if the resulting Xen gets booted on an incapable grub? Silent death
-(with black screen)? Or at least some note to the user that the
-grub2 version is not suitable?
-
-> @@ -130,6 +146,119 @@ print_err:
->  .Lhalt: hlt
->          jmp     .Lhalt
-> =20
-> +        .code64
-> +
-> +__efi64_start:
-> +        cld
-> +
-> +        /* Check for Multiboot2 bootloader. */
-> +        cmp     $MULTIBOOT2_BOOTLOADER_MAGIC,%eax
-> +        je      efi_multiboot2_proto
-> +
-> +        /* Jump to not_multiboot after switching CPU to x86_32 mode. */
-> +        lea     not_multiboot(%rip),%rdi
-> +        jmp     x86_32_switch
-> +
-> +efi_multiboot2_proto:
-
-.L
-
-> +run_bs:
-
-Again.
-
-> +x86_32_switch:
-> +        cli
-> +
-> +        /* Initialise GDT. */
-> +        lgdt    gdt_boot_descr(%rip)
-> +
-> +        /* Reload code selector. */
-> +        ljmpl   *cs32_switch_addr(%rip)
-> +
-> +        .code32
-> +
-> +cs32_switch:
-> +        /* Initialise basic data segments. */
-> +        mov     $BOOT_DS,%edx
-> +        mov     %edx,%ds
-> +        mov     %edx,%es
-> +        mov     %edx,%fs
-> +        mov     %edx,%gs
-> +        mov     %edx,%ss
-
-I see no point in loading %fs and %gs with other than nul selectors.
-I also think %ss should be loaded first. Which reminds me - what
-about %rsp? Is it guaranteed to have its upper 32 bits clear, so you
-can re-use the stack in 32-bit mode? (If it is, saying so in a comment
-would be very desirable.)
-
-> @@ -182,7 +318,7 @@ multiboot2_proto:
->          and     $~(MULTIBOOT2_TAG_ALIGN-1),%ecx
->          jmp     0b
-> =20
-> -trampoline_setup:
-> +trampoline_bios_setup:
-
-Another .L candidate.
-
->          /* Set up trampoline segment 64k below EBDA */
->          movzwl  0x40e,%ecx          /* EBDA segment */
->          cmp     $0xa000,%ecx        /* sanity check (high) */
-> @@ -198,12 +334,13 @@ trampoline_setup:
->           * multiboot structure (if available) and use the smallest.
->           */
->          cmp     $0x100,%edx         /* is the multiboot value too =
-small? */
-> -        jb      2f                  /* if so, do not use it */
-> +        jb      trampoline_setup    /* if so, do not use it */
->          shl     $10-4,%edx
->          cmp     %ecx,%edx           /* compare with BDA value */
->          cmovb   %edx,%ecx           /* and use the smaller */
-> =20
-> -2:      /* Reserve 64kb for the trampoline */
-> +trampoline_setup:
-> +        /* Reserve 64kb for the trampoline. */
-
-And one more.
-
-> @@ -220,6 +357,13 @@ trampoline_setup:
->          add     $12,%esp            /* Remove reloc() args from stack. =
-*/
->          mov     %eax,sym_phys(multiboot_ptr)
-> =20
-> +        /*
-> +         * Do not zero BSS on EFI platform here.
-> +         * It was initialized earlier.
-> +         */
+> +        /* Do not parse command line on EFI platform here. */
 > +        cmpb    $1,sym_phys(skip_realmode)
-> +        je      1f
 
-So why can't this be done uniformly here? I didn't see you write any
-variable in .bss by now. And if there was any, moving it to .data
-would avoid zeroing .bss in two different places. Or wait - I see, it's
-the C code in efi_multiboot2() that you need to take care of. Well,
-probably okay then this way, but please extend the comment at the
-new zeroing site to say _why_ it needs to be done differently/earlier.
+Is there a reason you can't look at efi.flags instead here (and in
+the other case you abuse skip_realmode as meaning EFI)?
 
-> +paddr_t __init efi_multiboot2(EFI_HANDLE ImageHandle, EFI_SYSTEM_TABLE =
-*SystemTable)
-> +{
-> +    EFI_GRAPHICS_OUTPUT_PROTOCOL *gop;
-> +    UINTN cols, gop_mode =3D ~0, rows;
-> +
-> +    set_bit(EFI_PLATFORM, &efi.flags);
-> +
-> +    efi_init(ImageHandle, SystemTable);
-> +
-> +    efi_console_set_mode();
-> +
-> +    if ( StdOut->QueryMode(StdOut, StdOut->Mode->Mode,
-> +                           &cols, &rows) =3D=3D EFI_SUCCESS )
-> +        efi_arch_console_init(cols, rows);
-> +
-> +    gop =3D efi_get_gop();
-> +    gop_mode =3D efi_find_gop_mode(gop, 0, 0, 0);
-> +    efi_arch_edd();
-> +    efi_tables();
-> +    setup_efi_pci();
-> +    efi_variables();
-> +    efi_set_gop_mode(gop, gop_mode);
-> +    efi_exit_boot(ImageHandle, SystemTable);
-> +
-> +    return cfg.addr;
+> --- a/xen/arch/x86/boot/trampoline.S
+> +++ b/xen/arch/x86/boot/trampoline.S
+> @@ -1,3 +1,5 @@
+> +#include "video.h"
 
-With all the refactoring in the earlier patches it is now almost impossible=
-
-to know what cfg.addr holds at this point - it looks to me as if this is
-entirely unrelated to the mem_lower value the caller wants to derive
-from this. Please at least add a brief comment.
-
-> --- a/xen/arch/x86/efi/stub.c
-> +++ b/xen/arch/x86/efi/stub.c
-> @@ -13,6 +13,11 @@ struct efi __read_mostly efi =3D {
->  	.smbios3 =3D EFI_INVALID_TABLE_ADDR
->  };
-> =20
-> +void __init efi_multiboot2(void)
-> +{
-> +    /* TODO: Fail if entered! */
-
-No "TODO" or alike please in non-RFC patch submissions (unless there
-are exceptional circumstances). Here - BUG() (or panic() if there was
-a remote chance of this being reached).
-
-> @@ -708,7 +708,11 @@ void __init noreturn __start_xen(unsigned long =
-mbi_p)
->          l3_bootmap[l3_table_offset(BOOTSTRAP_MAP_BASE)] =3D
->              l3e_from_paddr(__pa(l2_bootmap), __PAGE_HYPERVISOR);
-> =20
-> -        memmap_type =3D loader;
-> +        memmap_type =3D "EFI";
-
-What's wrong with keeping this line as is?
-
-> +    }
-> +    else if ( efi_enabled(EFI_PLATFORM) )
-> +    {
-> +        memmap_type =3D "EFI";
->      }
-
-The braces are now pointless here.
-
-> --- a/xen/common/efi/boot.c
-> +++ b/xen/common/efi/boot.c
-> @@ -79,6 +79,17 @@ static size_t wstrlen(const CHAR16 * s);
->  static int set_color(u32 mask, int bpp, u8 *pos, u8 *sz);
->  static bool_t match_guid(const EFI_GUID *guid1, const EFI_GUID *guid2);
-> =20
-> +static void efi_init(EFI_HANDLE ImageHandle, EFI_SYSTEM_TABLE *SystemTab=
-le);
-> +static void efi_console_set_mode(void);
-> +static EFI_GRAPHICS_OUTPUT_PROTOCOL *efi_get_gop(void);
-> +static UINTN efi_find_gop_mode(EFI_GRAPHICS_OUTPUT_PROTOCOL *gop,
-> +                               UINTN cols, UINTN rows, UINTN depth);
-> +static void efi_tables(void);
-> +static void setup_efi_pci(void);
-> +static void efi_variables(void);
-> +static void efi_set_gop_mode(EFI_GRAPHICS_OUTPUT_PROTOCOL *gop, UINTN =
-gop_mode);
-> +static void efi_exit_boot(EFI_HANDLE ImageHandle, EFI_SYSTEM_TABLE =
-*SystemTable);
-
-This is ugly; I'm sure there is a way to avoid these declarations.
+Please move this farther down, making invisible all its definitions to
+code not supposed to use them.
 
 Jan
 
