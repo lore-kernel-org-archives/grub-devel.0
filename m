@@ -1,52 +1,65 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ZWSym-00016c-7G
-	for mharc-grub-devel@gnu.org; Mon, 31 Aug 2015 13:34:48 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:45214)
+	id 1ZWV61-0005zZ-Ll
+	for mharc-grub-devel@gnu.org; Mon, 31 Aug 2015 15:50:25 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:50434)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <prvs=66859f091a=jbacik@fb.com>) id 1ZWSyj-00015S-Rd
-	for grub-devel@gnu.org; Mon, 31 Aug 2015 13:34:46 -0400
+	(envelope-from <daniel.kiper@oracle.com>) id 1ZWV5z-0005yl-9n
+	for grub-devel@gnu.org; Mon, 31 Aug 2015 15:50:24 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <prvs=66859f091a=jbacik@fb.com>) id 1ZWSyg-00071f-HT
-	for grub-devel@gnu.org; Mon, 31 Aug 2015 13:34:45 -0400
-Received: from mx0a-00082601.pphosted.com ([67.231.145.42]:37443)
+	(envelope-from <daniel.kiper@oracle.com>) id 1ZWV5t-0003Ux-K6
+	for grub-devel@gnu.org; Mon, 31 Aug 2015 15:50:23 -0400
+Received: from userp1040.oracle.com ([156.151.31.81]:34622)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <prvs=66859f091a=jbacik@fb.com>) id 1ZWSyg-0006zK-A7
-	for grub-devel@gnu.org; Mon, 31 Aug 2015 13:34:42 -0400
-Received: from pps.filterd (m0044012 [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.14.5/8.14.5) with SMTP id
-	t7VHWAPr019561
-	for <grub-devel@gnu.org>; Mon, 31 Aug 2015 10:34:40 -0700
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=fb.com;
-	h=from : to : subject : date
-	: message-id : mime-version : content-type; s=facebook;
-	bh=ZpOxfRyIiGj/XHUJYse4GCrj4NknYfJ5g++uUcLyi58=;
-	b=L5uJcCoP/u3fmf9YytCxgPS7SWe6ABB9O+goZdg5fYssAVkXQLAFNrJI7CYhRxJK4X84
-	pBDDyhCtjdNlecuimGxuC/ISvd+S9n+b4dII40sWloZxUIgQCcOHv1t+jCBTr4ypEb6U
-	OHVl2ETMvQoEJTxV5O28j0wXNvfgi0DZf3U= 
-Received: from mail.thefacebook.com ([199.201.64.23])
-	by mx0a-00082601.pphosted.com with ESMTP id 1wmqta8gnw-1
-	(version=TLSv1/SSLv3 cipher=AES128-SHA bits=128 verify=NOT)
-	for <grub-devel@gnu.org>; Mon, 31 Aug 2015 10:34:40 -0700
-Received: from localhost (192.168.52.123) by mail.TheFacebook.com
-	(192.168.16.17) with Microsoft SMTP Server (TLS) id 14.3.248.2;
-	Mon, 31 Aug 2015 10:34:35 -0700
-From: Josef Bacik <jbacik@fb.com>
-To: <kernel-team@fb.com>, <grub-devel@gnu.org>
-Subject: [PATCH] efinet: retransmit if our device is busy
-Date: Mon, 31 Aug 2015 13:34:35 -0400
-Message-ID: <1441042475-4916-1-git-send-email-jbacik@fb.com>
-X-Mailer: git-send-email 2.1.0
+	(envelope-from <daniel.kiper@oracle.com>) id 1ZWV5t-0003Sl-CL
+	for grub-devel@gnu.org; Mon, 31 Aug 2015 15:50:17 -0400
+Received: from aserv0021.oracle.com (aserv0021.oracle.com [141.146.126.233])
+	by userp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
+	ESMTP id t7VJo4fg028449
+	(version=TLSv1 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK);
+	Mon, 31 Aug 2015 19:50:05 GMT
+Received: from aserv0121.oracle.com (aserv0121.oracle.com [141.146.126.235])
+	by aserv0021.oracle.com (8.13.8/8.13.8) with ESMTP id t7VJo3wl024298
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=FAIL);
+	Mon, 31 Aug 2015 19:50:03 GMT
+Received: from abhmp0008.oracle.com (abhmp0008.oracle.com [141.146.116.14])
+	by aserv0121.oracle.com (8.13.8/8.13.8) with ESMTP id t7VJo39i032725;
+	Mon, 31 Aug 2015 19:50:03 GMT
+Received: from olila.local.net-space.pl (/10.175.167.245)
+	by default (Oracle Beehive Gateway v4.0)
+	with ESMTP ; Mon, 31 Aug 2015 12:50:02 -0700
+Date: Mon, 31 Aug 2015 21:49:56 +0200
+From: Daniel Kiper <daniel.kiper@oracle.com>
+To: Jan Beulich <JBeulich@suse.com>
+Subject: Re: [Xen-devel] [PATCH v2 22/23] x86: make Xen early boot code
+	relocatable
+Message-ID: <20150831194956.GJ4530@olila.local.net-space.pl>
+References: <1437402558-7313-1-git-send-email-daniel.kiper@oracle.com>
+	<1437402558-7313-23-git-send-email-daniel.kiper@oracle.com>
+	<55DF28E6020000780009D6E4@prv-mh.provo.novell.com>
+	<20150827151054.GI10944@olila.local.net-space.pl>
+	<55DF48FB020000780009D83F@prv-mh.provo.novell.com>
+	<CAKcyEGpdnJUXA=uW4cNdcLn9xS7fUDowzzCbhn6c1yTh4WkPGg@mail.gmail.com>
+	<55E03676020000780009DAFB@prv-mh.provo.novell.com>
+	<20150828134214.GC2412@l.oracle.com>
+	<55E08945020000780009DD90@prv-mh.provo.novell.com>
 MIME-Version: 1.0
-Content-Type: text/plain
-X-Originating-IP: [192.168.52.123]
-X-Proofpoint-Spam-Reason: safe
-X-FB-Internal: Safe
-X-Proofpoint-Virus-Version: vendor=fsecure engine=2.50.10432:5.14.151, 1.0.33,
-	0.0.0000
-	definitions=2015-08-31_02:2015-08-31, 2015-08-31,
-	1970-01-01 signatures=0
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x
-X-Received-From: 67.231.145.42
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <55E08945020000780009DD90@prv-mh.provo.novell.com>
+User-Agent: Mutt/1.5.21 (2010-09-15)
+X-Source-IP: aserv0021.oracle.com [141.146.126.233]
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
+X-Received-From: 156.151.31.81
+Cc: Juergen Gross <JGross@suse.com>,
+	The development of GNU GRUB <grub-devel@gnu.org>,
+	wei.liu2@citrix.com, Ian Campbell <ian.campbell@citrix.com>,
+	Stefano Stabellini <stefano.stabellini@eu.citrix.com>,
+	andrew.cooper3@citrix.com, ning.sun@intel.com,
+	Roy Franz <roy.franz@linaro.org>, Ben Hildred <42656e@gmail.com>,
+	david.vrabel@citrix.com, Vladimir Serbinenko <phcoder@gmail.com>,
+	xen-devel@lists.xenproject.org, qiaowei.ren@intel.com,
+	keir@xen.org, richard.l.maliszewski@intel.com,
+	gang.wei@intel.com, Fu Wei <fu.wei@linaro.org>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -59,49 +72,46 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 31 Aug 2015 17:34:46 -0000
+X-List-Received-Date: Mon, 31 Aug 2015 19:50:24 -0000
 
-When I fixed the txbuf handling I ripped out the retransmission code since it
-was flooding our network when we had the buggy behavior.  Turns out this was too
-heavy handed as we can still have transient tx timeouts.  So instead make sure
-we retry our transmission once per timeout.  This way we can deal with transient
-transmission problems without flooding the box.  This fixes an issue we were
-seeing in production.  Thanks,
+On Fri, Aug 28, 2015 at 08:16:05AM -0600, Jan Beulich wrote:
+> >>> On 28.08.15 at 15:42, <konrad.wilk@oracle.com> wrote:
+> > And I am not comfortable to say 'GRUB2+Xen cannot run on this hardware
+> > because your firmware vendor is not following the EFI spec in spirit.'
+>
+> Well, not the least since I don't really agree with this (albeit I can
+> see where you're coming from) ...
+>
+> > Now that said - do you have suggestions on how to make this work
+> > with GRUB in the picture?
+>
+> ... I don't think I'm the one to make suggestions on how to make
+> things work with grub in the picture when I continue to be of the
+> opinion that it shouldn't have been brought into the picture in the
+> first place.
 
-Signed-off-by: Josef Bacik <jbacik@fb.com>
----
- grub-core/net/drivers/efi/efinet.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+Could you be more specific what is wrong with this patch or at least last
+hunk which you reviewed? What is real technical reason that it could not
+be accepted? If idea is wrong in general please tell me where and why.
+Otherwise I am not able to work out other better solution.
 
-diff --git a/grub-core/net/drivers/efi/efinet.c b/grub-core/net/drivers/efi/efinet.c
-index 692d5ad..c8f80a1 100644
---- a/grub-core/net/drivers/efi/efinet.c
-+++ b/grub-core/net/drivers/efi/efinet.c
-@@ -38,6 +38,7 @@ send_card_buffer (struct grub_net_card *dev,
-   grub_efi_simple_network_t *net = dev->efi_net;
-   grub_uint64_t limit_time = grub_get_time_ms () + 4000;
-   void *txbuf;
-+  int retry = 0;
- 
-   if (dev->txbusy)
-     while (1)
-@@ -60,6 +61,15 @@ send_card_buffer (struct grub_net_card *dev,
- 	    dev->txbusy = 0;
- 	    break;
- 	  }
-+	if (!retry)
-+	  {
-+	    st = efi_call_7 (net->transmit, net, 0, dev->last_pkt_size,
-+			     dev->txbuf, NULL, NULL, NULL);
-+	    if (st != GRUB_EFI_SUCCESS)
-+	      return grub_error (GRUB_ERR_IO,
-+				 N_("couldn't send network packet"));
-+	    retry = 1;
-+	  }
- 	if (limit_time < grub_get_time_ms ())
- 	  return grub_error (GRUB_ERR_TIMEOUT,
- 			     N_("couldn't send network packet"));
--- 
-2.1.0
+By the way, once I have put 3 (IIRC) proposals for this problem on the table.
+Even we discussed this issue in Shanghai. You and Andrew approved more or
+less this one. So, I am a bit disappointed that you withdraw your approval
+(yes, partial but still the approval) at this stage with just vague explanations.
+Though I am not trying to argue that this patch is fully correct. For sure
+it could be improved but I do not think that this invalidates idea as whole.
 
+> But for the purely technical (patch) aspect: Anything (e.g.
+> macroization such that at least some sym_phys() uses can remain
+> untouched) allowing to limit the impact of said patch on the source
+> code (thus helping review and perhaps also long term
+> maintainability) would be a step towards talking me into
+> withdrawing my objection.
+
+Ditto. This is too vague. So, I will be very grateful if you review this
+patch until the end or at least tell me what (if you add why it will be
+nice) exactly should be fixed.
+
+Daniel
 
