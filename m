@@ -1,44 +1,46 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ZWvxN-0005zz-Fi
-	for mharc-grub-devel@gnu.org; Tue, 01 Sep 2015 20:31:17 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:51447)
+	id 1ZXVsP-0006gh-1U
+	for mharc-grub-devel@gnu.org; Thu, 03 Sep 2015 10:52:33 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:56424)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <dud225@hotmail.com>) id 1ZWvxL-0005ya-LU
-	for grub-devel@gnu.org; Tue, 01 Sep 2015 20:31:16 -0400
+	(envelope-from <deffo@gmx.de>) id 1ZXTxf-0006rd-Bb
+	for grub-devel@gnu.org; Thu, 03 Sep 2015 08:49:52 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <dud225@hotmail.com>) id 1ZWvxK-00024W-GN
-	for grub-devel@gnu.org; Tue, 01 Sep 2015 20:31:15 -0400
-Received: from dub004-omc1s35.hotmail.com ([157.55.0.234]:52013)
-	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <dud225@hotmail.com>)
-	id 1ZWvxE-000217-7Q; Tue, 01 Sep 2015 20:31:08 -0400
-Received: from DUB128-W42 ([157.55.0.239]) by DUB004-OMC1S35.hotmail.com over
-	TLS secured channel with Microsoft SMTPSVC(7.5.7601.23008); 
-	Tue, 1 Sep 2015 17:31:07 -0700
-X-TMN: [kch+PLjBWH7OeoIq/888uNlIf3ajLVnd]
-X-Originating-Email: [dud225@hotmail.com]
-Message-ID: <DUB128-W42BB7728AB9EEA70EF3EF08F690@phx.gbl>
-Content-Type: multipart/alternative;
-	boundary="_cf195a12-92e9-44ef-92e6-83af10052991_"
-From: =?iso-8859-1?B?SGVydukgV2VybmVy?= <dud225@hotmail.com>
-To: Andrei Borzenkov <arvidjaar@gmail.com>
-Subject: RE: Changing default keyboard layout
-Date: Wed, 2 Sep 2015 02:31:06 +0200
-Importance: Normal
-In-Reply-To: <DUB128-W76281B16F97C7016184AD58F7D0@phx.gbl>
-References: <DUB128-W9390937FD593A87315BBB28F720@phx.gbl>,
-	<20150809161907.62cbad27@opensuse.site>,
-	<DUB128-W71F6855D659F76AA094F7E8F7E0@phx.gbl>,
-	<55CCD4CE.4030708@gmail.com>,
-	<DUB128-W76281B16F97C7016184AD58F7D0@phx.gbl>
+	(envelope-from <deffo@gmx.de>) id 1ZXTxc-0000A8-5i
+	for grub-devel@gnu.org; Thu, 03 Sep 2015 08:49:51 -0400
+Received: from mout.gmx.net ([212.227.15.15]:50068)
+	by eggs.gnu.org with esmtp (Exim 4.71) (envelope-from <deffo@gmx.de>)
+	id 1ZXTxb-00009m-S4
+	for grub-devel@gnu.org; Thu, 03 Sep 2015 08:49:48 -0400
+Received: from [78.43.42.110] by 3capp-gmx-bs12.server.lan (via HTTP); Thu,
+	3 Sep 2015 14:49:45 +0200
 MIME-Version: 1.0
-X-OriginalArrivalTime: 02 Sep 2015 00:31:07.0182 (UTC)
-	FILETIME=[A871DCE0:01D0E516]
-X-detected-operating-system: by eggs.gnu.org: Windows 7 or 8 [fuzzy]
-X-Received-From: 157.55.0.234
-Cc: "bug-grub@gnu.org" <bug-grub@gnu.org>,
-	Marco Gamberoni <gamberoni@libero.it>,
-	"grub-devel@gnu.org" <grub-devel@gnu.org>
+Message-ID: <trinity-de97546c-0cce-49aa-8b77-d0a45f60d9b8-1441284585418@3capp-gmx-bs12>
+From: deffo@gmx.de
+To: grub-devel@gnu.org
+Subject: Where in GRUB2 source code is the handover/jump to kernel code on x86?
+Content-Type: text/html; charset=UTF-8
+Date: Thu, 3 Sep 2015 14:49:45 +0200
+Importance: normal
+Sensitivity: Normal
+X-Priority: 3
+X-Provags-ID: V03:K0:7ePy4jIq5lUCOjC9g8hh1m+2MYo/tgAyK+BlMqKtH8q
+	jv4LLm4U9lBPua8Q28SeZRzvNKsPh1G5jtI6wYNKC3otY0hpPu
+	CadTvNgXZ+kZ05Rp67n1u972iK99Iaq2n4ZbsTwzqO6XpPmv9R
+	UreMexxrNRRxkqqx24K6bOjDdXVu8z3Gv6ZB74bbvfGtFyU/2x
+	AFPXfUmO8Bk/PYz1lOwPBG0fwCwM3HxTlmyLGiYfMZowayXn3m
+	QmJCdA0+I5CHh9d+eFTd/SRgS0tZ1L32KzdgF1i6ie7AuPVb0w lSynek=
+X-UI-Out-Filterresults: notjunk:1;V01:K0:VUtLGDJHHsY=:WatxUTO/UStF8XgrBP19qo
+	ZFOmg9SW/tqesYKB6QvObgNhvex7XcA4qjqqvbNkdZzGX+FeO4Cd96Uej+w7diwadMyAJzIMw
+	rNQ5FhSmGJsL45k0ko/3R0TccyWAP1XMiLJjfhVPtmoJ5cBh3s+ZKn9b3oPw8UyPS/oRUll+7
+	n8Non+WcFvPr0ooLbfrX0gnWIHU642QlzzPU/ZYLPU+XJtVNszDaWBRDzsW0sAPxhJzSnD40D
+	3NnpEdPtvstzo7zGS2EVXcFgp/dWTvWARp+BxRBDbKVj0YoEsxa8wLm7axxn0PLBiWqdl2oWg
+	2lb4kdgCvWAjIysApRHsN9MRKt4jNHmiZn+tN9rqpb2jTLddfGeb438DY6KNEde1pOAnXLeIV
+	MM24xqZ7OM1lhVHmx2DXUsS53a3b5Q9ub8Mrxgwy1LP9HNLHfxSA/FE4vIk/u3WdS/vuPe9vP
+	htIy+zoo/g==
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 212.227.15.15
+X-Mailman-Approved-At: Thu, 03 Sep 2015 10:52:31 -0400
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -51,137 +53,11 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 02 Sep 2015 00:31:16 -0000
+X-List-Received-Date: Thu, 03 Sep 2015 12:49:52 -0000
 
---_cf195a12-92e9-44ef-92e6-83af10052991_
-Content-Type: text/plain; charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
+<html><head></head><body><div style="font-family: Verdana;font-size: 12.0px;"><div>I&#39;m looking for the line of code where GRUB2 finally jumps to kernel code and thus hands over execution on x86 systems? I guess it&#39;s in an assembler file since this is very low architecture stuff. I looked at the source files in /grub-core/boot/i386/pc/*.S and found a JMP in boot.S at line 455 but kernel_address could be the address of the GRUB2 kernel in memory and not the linux kernel.</div>
 
-Hello
+<div>&nbsp;</div>
 
-After some tests on different boxes I found out that terminal_input at_keyb=
-oard does work well on some hardware :
-- Dell laptop & tower : OK. Some keys doesn't respond (such as escape)=2C b=
-ut this may correspond to the "Unknown keyboard scan code" message
-- Acer laptop : fails
-- HP laptop : fails
-
-So it may confirm a bios issue (please note that firmware is up-to-date on =
-every box).
-
-However I've also lost interest in this feature as my main usage was to be =
-able to enter a LUKS password in my native language and unfortunately I fou=
-nd out despites that keymap works as intended on Dell computers=2C Grub2 st=
-ill asks for password in us layout. AFAIU disk decryption is executed even =
-before grub.cfg is read=2C so this might mean that the layout stuff has to =
-be installed at early disk place.
-
-dud
-
-From: dud225@hotmail.com
-To: arvidjaar@gmail.com
-CC: bug-grub@gnu.org=3B grub-devel@gnu.org=3B gamberoni@libero.it
-Subject: RE: Changing default keyboard layout
-Date: Thu=2C 13 Aug 2015 21:05:48 +0200
-
-=0A=
-=0A=
-=0A=
-
-> To be sure - does it hang without at_keyboard as well?=20
-
-No it doesn't with only the keymap line (but the layout is still us).
-
-
-> First try to reproduce it without GUI  - it is rather hard to see=20
-> anything in this case. Just boot grub without any grub.cfg - you will be=
-=20
-> left in plain CLI. Now try
->=20
-> insmod at_keyboard
-> terminal_input at_keyboard
-
-Hangs right after this last command.
-
->=20
-> does it still work? If yes=2C try keymap /grub/layout.gkb=3B does it stil=
-l work?
->=20
-> and to be sure - could you send me your gkb file for test?
-
-Sure you'll find it enclosed. Please also note that grub-kbdcomp is display=
-ing the following warnings when creating the file :
-Unknown keyboard scan code 0x54
-Unknown keyboard scan code 0x65
-Unknown keyboard scan code 0x7f
-
-
-Thanks for your help.
-
-dud
- 		 	   		   		 	   		  =
-
---_cf195a12-92e9-44ef-92e6-83af10052991_
-Content-Type: text/html; charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
-
-<html>
-<head>
-<style><!--
-.hmmessage P
-{
-margin:0px=3B
-padding:0px
-}
-body.hmmessage
-{
-font-size: 12pt=3B
-font-family:Calibri
-}
---></style></head>
-<body class=3D'hmmessage'><div dir=3D'ltr'>Hello<br><br>After some tests on=
- different boxes I found out that terminal_input at_keyboard does work well=
- on some hardware :<br>- Dell laptop &amp=3B tower : OK. Some keys doesn't =
-respond (such as escape)=2C but this may correspond to the "Unknown keyboar=
-d scan code" message<br>- Acer laptop : fails<br>- HP laptop : fails<br><br=
->So it may confirm a bios issue (please note that firmware is up-to-date on=
- every box).<br><br>However I've also lost interest in this feature as my m=
-ain usage was to be able to enter a LUKS password in my native language and=
- unfortunately I found out despites that keymap works as intended on Dell c=
-omputers=2C Grub2 still asks for password in us layout. AFAIU disk decrypti=
-on is executed even before grub.cfg is read=2C so this might mean that the =
-layout stuff has to be installed at early disk place.<br><br>dud<br><br><di=
-v><hr id=3D"stopSpelling">From: dud225@hotmail.com<br>To: arvidjaar@gmail.c=
-om<br>CC: bug-grub@gnu.org=3B grub-devel@gnu.org=3B gamberoni@libero.it<br>=
-Subject: RE: Changing default keyboard layout<br>Date: Thu=2C 13 Aug 2015 2=
-1:05:48 +0200<br><br>=0A=
-=0A=
-<style><!--=0A=
-.ExternalClass .ecxhmmessage P {=0A=
-padding:0px=3B=0A=
-}=0A=
-=0A=
-.ExternalClass body.ecxhmmessage {=0A=
-font-size:12pt=3B=0A=
-font-family:Calibri=3B=0A=
-}=0A=
-=0A=
---></style>=0A=
-<div dir=3D"ltr"><br><div>&gt=3B To be sure - does it hang without at_keybo=
-ard as well? <br><br>No it doesn't with only the keymap line (but the layou=
-t is still us).<br><br><br>&gt=3B First try to reproduce it without GUI  - =
-it is rather hard to see <br>&gt=3B anything in this case. Just boot grub w=
-ithout any grub.cfg - you will be <br>&gt=3B left in plain CLI. Now try<br>=
-&gt=3B <br>&gt=3B insmod at_keyboard<br>&gt=3B terminal_input at_keyboard<b=
-r><br>Hangs right after this last command.<br><br>&gt=3B <br>&gt=3B does it=
- still work? If yes=2C try keymap /grub/layout.gkb=3B does it still work?<b=
-r>&gt=3B <br>&gt=3B and to be sure - could you send me your gkb file for te=
-st?<br><br>Sure you'll find it enclosed. Please also note that grub-kbdcomp=
- is displaying the following warnings when creating the file :<br><blockquo=
-te>Unknown keyboard scan code 0x54<br>Unknown keyboard scan code 0x65<br>Un=
-known keyboard scan code 0x7f<br></blockquote><br><br>Thanks for your help.=
-<br><br>dud<br></div> 		 	   		  </div></div> 		 	   		  </div></body>
-</html>=
-
---_cf195a12-92e9-44ef-92e6-83af10052991_--
+<div>Thanks in advance!</div></div></body></html>
 
