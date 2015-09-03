@@ -1,46 +1,42 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ZXaHO-0008Nq-Qv
-	for mharc-grub-devel@gnu.org; Thu, 03 Sep 2015 15:34:38 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:60530)
+	id 1ZXb7C-0003YK-I7
+	for mharc-grub-devel@gnu.org; Thu, 03 Sep 2015 16:28:10 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:45498)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <konrad.wilk@oracle.com>) id 1ZXaHM-0008N9-9s
-	for grub-devel@gnu.org; Thu, 03 Sep 2015 15:34:37 -0400
+	(envelope-from <cjwatson@ubuntu.com>) id 1ZXb7A-0003XW-8L
+	for grub-devel@gnu.org; Thu, 03 Sep 2015 16:28:09 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <konrad.wilk@oracle.com>) id 1ZXaHJ-00030W-4H
-	for grub-devel@gnu.org; Thu, 03 Sep 2015 15:34:36 -0400
-Received: from aserp1040.oracle.com ([141.146.126.69]:48599)
-	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <konrad.wilk@oracle.com>) id 1ZXaHI-00030D-Ts
-	for grub-devel@gnu.org; Thu, 03 Sep 2015 15:34:33 -0400
-Received: from aserv0022.oracle.com (aserv0022.oracle.com [141.146.126.234])
-	by aserp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
-	ESMTP id t83JYV8M012518
-	(version=TLSv1 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK)
-	for <grub-devel@gnu.org>; Thu, 3 Sep 2015 19:34:31 GMT
-Received: from userv0121.oracle.com (userv0121.oracle.com [156.151.31.72])
-	by aserv0022.oracle.com (8.13.8/8.13.8) with ESMTP id t83JYUhn013836
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=FAIL)
-	for <grub-devel@gnu.org>; Thu, 3 Sep 2015 19:34:31 GMT
-Received: from abhmp0002.oracle.com (abhmp0002.oracle.com [141.146.116.8])
-	by userv0121.oracle.com (8.13.8/8.13.8) with ESMTP id t83JYUL1010519
-	for <grub-devel@gnu.org>; Thu, 3 Sep 2015 19:34:30 GMT
-Received: from l.oracle.com (/10.137.176.158)
-	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Thu, 03 Sep 2015 12:34:30 -0700
-Received: by l.oracle.com (Postfix, from userid 1000)
-	id 5F6366A4B89; Thu,  3 Sep 2015 15:34:29 -0400 (EDT)
-Date: Thu, 3 Sep 2015 15:34:29 -0400
-From: Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>
+	(envelope-from <cjwatson@ubuntu.com>) id 1ZXb79-0005u9-IB
+	for grub-devel@gnu.org; Thu, 03 Sep 2015 16:28:08 -0400
+Received: from a.painless.aa.net.uk ([2001:8b0:0:30::51bb:1e33]:38441
+	helo=b.a.painless.aa.net.uk) by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <cjwatson@ubuntu.com>) id 1ZXb79-0005tj-CJ
+	for grub-devel@gnu.org; Thu, 03 Sep 2015 16:28:07 -0400
+Received: from
+	3.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.4.1.b.e.2.f.f.b.0.b.8.0.1.0.0.2.ip6.arpa
+	([2001:8b0:bff2:eb14::3] helo=riva.pelham.vpn.ucam.org)
+	by a.painless.aa.net.uk with esmtps (TLSv1:AES128-SHA:128)
+	(Exim 4.77) (envelope-from <cjwatson@ubuntu.com>) id 1ZXb72-0001mE-V0
+	for grub-devel@gnu.org; Thu, 03 Sep 2015 21:28:06 +0100
+Received: from ns1.pelham.vpn.ucam.org ([172.20.153.2] helo=riva.ucam.org)
+	by riva.pelham.vpn.ucam.org with esmtps
+	(TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128) (Exim 4.84)
+	(envelope-from <cjwatson@ubuntu.com>) id 1ZXb6z-00013j-Nx
+	for grub-devel@gnu.org; Thu, 03 Sep 2015 21:27:57 +0100
+Date: Thu, 3 Sep 2015 21:27:56 +0100
+From: Colin Watson <cjwatson@ubuntu.com>
 To: grub-devel@gnu.org
-Subject: Development practices?
-Message-ID: <20150903193429.GA19514@l.oracle.com>
+Subject: Re: Development practices?
+Message-ID: <20150903202756.GA3906@riva.ucam.org>
+References: <20150903193429.GA19514@l.oracle.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
+In-Reply-To: <20150903193429.GA19514@l.oracle.com>
 User-Agent: Mutt/1.5.23 (2014-03-12)
-X-Source-IP: aserv0022.oracle.com [141.146.126.234]
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
-X-Received-From: 141.146.126.69
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2001:8b0:0:30::51bb:1e33
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -53,46 +49,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 03 Sep 2015 19:34:37 -0000
+X-List-Received-Date: Thu, 03 Sep 2015 20:28:09 -0000
 
-Hey,
+I won't speak for all of these, but:
 
-I've noticed a couple of things that the community seems
-to be doing different than other open source projects and
-was wondering why? And also how to conform to this (or perhaps
-it is time to change?) so that ideas/releases/patches can move forward.
+On Thu, Sep 03, 2015 at 03:34:29PM -0400, Konrad Rzeszutek Wilk wrote:
+>  - Patches are not posted by committers. I see some patches that
+>    appear out of nowhere in the grub source code but they
+>    don't seem to be posted on the mailing list? Is that because
+>    there hadn't been enough reviewers on the mailing list?
+>    Which brings another question:
 
- - Patches are not posted by committers. I see some patches that
-   appear out of nowhere in the grub source code but they
-   don't seem to be posted on the mailing list? Is that because
-   there hadn't been enough reviewers on the mailing list?
-   Which brings another question:
+Historically the point of being a committer was that you were trusted to
+exercise judgement, and would post things for review if you felt they
+required it but not necessarily in all cases.
 
- - Some patches have been posted and hadn't much any architecture
-   feedback or review. I am referring to Daniel's multboot2
-   extensions and the ARM multiboot implementation for example.
+>  - Some patches that are in the git tree don't seem to have the
+>    Signed-Off-By which I find odd (*1). Patches that come from
+>    non-maintainers have them, but the maintainers/committers don't
+>    always? Is that because the committers have signed some form
+>    of 'implicit-Signed-off-by-when-I-check-in' document?
 
-   Is that due to the tradition (not sure if that is the right
-   word) that there aren't enough reviewers so folks shouldn't
-   expect reviews?
+As far as I know S-O-B has never been standard in GRUB.  It's a practice
+that many people who are familiar with Linux kernel development follow,
+and so it ends up in our commit logs, but that doesn't mean it's
+standard hereabouts nor in many other projects.
 
- - Some patches that are in the git tree don't seem to have the
-   Signed-Off-By which I find odd (*1). Patches that come from
-   non-maintainers have them, but the maintainers/committers don't
-   always? Is that because the committers have signed some form
-   of 'implicit-Signed-off-by-when-I-check-in' document?
-
-
-I don't know enough about the community (or the history) to
-understand it but would very much appreciate input.
-And if I have offended somebody with my questions + feeble
-analysis: my deepest apologies - and please straighten me out!
-
-
-From what I have gathered so far the not enough reviewers
-is tied in folks being overworked - so there simply was no
-point of posting on the mailing list as nobody had the time
-to review it or test it properly?
-
-[*1]: My background is in Linux kernel and Xen Project.
+-- 
+Colin Watson                                       [cjwatson@ubuntu.com]
 
