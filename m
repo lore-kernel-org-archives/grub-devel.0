@@ -1,46 +1,42 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ZXVsP-0006gh-1U
-	for mharc-grub-devel@gnu.org; Thu, 03 Sep 2015 10:52:33 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:56424)
+	id 1ZXYFn-00017X-8M
+	for mharc-grub-devel@gnu.org; Thu, 03 Sep 2015 13:24:51 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:46282)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <deffo@gmx.de>) id 1ZXTxf-0006rd-Bb
-	for grub-devel@gnu.org; Thu, 03 Sep 2015 08:49:52 -0400
+	(envelope-from <cjwatson@ubuntu.com>) id 1ZXYFk-00014n-Az
+	for grub-devel@gnu.org; Thu, 03 Sep 2015 13:24:49 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <deffo@gmx.de>) id 1ZXTxc-0000A8-5i
-	for grub-devel@gnu.org; Thu, 03 Sep 2015 08:49:51 -0400
-Received: from mout.gmx.net ([212.227.15.15]:50068)
-	by eggs.gnu.org with esmtp (Exim 4.71) (envelope-from <deffo@gmx.de>)
-	id 1ZXTxb-00009m-S4
-	for grub-devel@gnu.org; Thu, 03 Sep 2015 08:49:48 -0400
-Received: from [78.43.42.110] by 3capp-gmx-bs12.server.lan (via HTTP); Thu,
-	3 Sep 2015 14:49:45 +0200
-MIME-Version: 1.0
-Message-ID: <trinity-de97546c-0cce-49aa-8b77-d0a45f60d9b8-1441284585418@3capp-gmx-bs12>
-From: deffo@gmx.de
+	(envelope-from <cjwatson@ubuntu.com>) id 1ZXYFh-0007TH-6J
+	for grub-devel@gnu.org; Thu, 03 Sep 2015 13:24:48 -0400
+Received: from b.a.painless.aa.net.uk ([81.187.30.65]:52635)
+	by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <cjwatson@ubuntu.com>) id 1ZXYFh-0007T4-0Z
+	for grub-devel@gnu.org; Thu, 03 Sep 2015 13:24:45 -0400
+Received: from
+	3.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.4.1.b.e.2.f.f.b.0.b.8.0.1.0.0.2.ip6.arpa
+	([2001:8b0:bff2:eb14::3] helo=riva.pelham.vpn.ucam.org)
+	by a.painless.aa.net.uk with esmtps (TLSv1:AES128-SHA:128)
+	(Exim 4.77) (envelope-from <cjwatson@ubuntu.com>) id 1ZXYFa-0002Fd-Dj
+	for grub-devel@gnu.org; Thu, 03 Sep 2015 18:24:42 +0100
+Received: from ns1.pelham.vpn.ucam.org ([172.20.153.2] helo=riva.ucam.org)
+	by riva.pelham.vpn.ucam.org with esmtps
+	(TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128) (Exim 4.84)
+	(envelope-from <cjwatson@ubuntu.com>) id 1ZXYFZ-0008Kv-NP
+	for grub-devel@gnu.org; Thu, 03 Sep 2015 18:24:37 +0100
+Date: Thu, 3 Sep 2015 18:24:36 +0100
+From: Colin Watson <cjwatson@ubuntu.com>
 To: grub-devel@gnu.org
-Subject: Where in GRUB2 source code is the handover/jump to kernel code on x86?
-Content-Type: text/html; charset=UTF-8
-Date: Thu, 3 Sep 2015 14:49:45 +0200
-Importance: normal
-Sensitivity: Normal
-X-Priority: 3
-X-Provags-ID: V03:K0:7ePy4jIq5lUCOjC9g8hh1m+2MYo/tgAyK+BlMqKtH8q
-	jv4LLm4U9lBPua8Q28SeZRzvNKsPh1G5jtI6wYNKC3otY0hpPu
-	CadTvNgXZ+kZ05Rp67n1u972iK99Iaq2n4ZbsTwzqO6XpPmv9R
-	UreMexxrNRRxkqqx24K6bOjDdXVu8z3Gv6ZB74bbvfGtFyU/2x
-	AFPXfUmO8Bk/PYz1lOwPBG0fwCwM3HxTlmyLGiYfMZowayXn3m
-	QmJCdA0+I5CHh9d+eFTd/SRgS0tZ1L32KzdgF1i6ie7AuPVb0w lSynek=
-X-UI-Out-Filterresults: notjunk:1;V01:K0:VUtLGDJHHsY=:WatxUTO/UStF8XgrBP19qo
-	ZFOmg9SW/tqesYKB6QvObgNhvex7XcA4qjqqvbNkdZzGX+FeO4Cd96Uej+w7diwadMyAJzIMw
-	rNQ5FhSmGJsL45k0ko/3R0TccyWAP1XMiLJjfhVPtmoJ5cBh3s+ZKn9b3oPw8UyPS/oRUll+7
-	n8Non+WcFvPr0ooLbfrX0gnWIHU642QlzzPU/ZYLPU+XJtVNszDaWBRDzsW0sAPxhJzSnD40D
-	3NnpEdPtvstzo7zGS2EVXcFgp/dWTvWARp+BxRBDbKVj0YoEsxa8wLm7axxn0PLBiWqdl2oWg
-	2lb4kdgCvWAjIysApRHsN9MRKt4jNHmiZn+tN9rqpb2jTLddfGeb438DY6KNEde1pOAnXLeIV
-	MM24xqZ7OM1lhVHmx2DXUsS53a3b5Q9ub8Mrxgwy1LP9HNLHfxSA/FE4vIk/u3WdS/vuPe9vP
-	htIy+zoo/g==
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 212.227.15.15
-X-Mailman-Approved-At: Thu, 03 Sep 2015 10:52:31 -0400
+Subject: Re: Where in GRUB2 source code is the handover/jump to kernel code
+	on x86?
+Message-ID: <20150903172436.GA26838@riva.ucam.org>
+References: <trinity-de97546c-0cce-49aa-8b77-d0a45f60d9b8-1441284585418@3capp-gmx-bs12>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <trinity-de97546c-0cce-49aa-8b77-d0a45f60d9b8-1441284585418@3capp-gmx-bs12>
+User-Agent: Mutt/1.5.23 (2014-03-12)
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6.x
+X-Received-From: 81.187.30.65
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -53,11 +49,35 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 03 Sep 2015 12:49:52 -0000
+X-List-Received-Date: Thu, 03 Sep 2015 17:24:49 -0000
 
-<html><head></head><body><div style="font-family: Verdana;font-size: 12.0px;"><div>I&#39;m looking for the line of code where GRUB2 finally jumps to kernel code and thus hands over execution on x86 systems? I guess it&#39;s in an assembler file since this is very low architecture stuff. I looked at the source files in /grub-core/boot/i386/pc/*.S and found a JMP in boot.S at line 455 but kernel_address could be the address of the GRUB2 kernel in memory and not the linux kernel.</div>
+On Thu, Sep 03, 2015 at 02:49:45PM +0200, deffo@gmx.de wrote:
+> <html><head></head><body><div style="font-family: Verdana;font-size: 12.0px;"><div>
 
-<div>&nbsp;</div>
+Plain-text mail would be appreciated, or at least mail with a text/plain
+part.
 
-<div>Thanks in advance!</div></div></body></html>
+> I'm looking for the line of code where GRUB2 finally jumps to kernel
+> code and thus hands over execution on x86 systems? I guess it's in an
+> assembler file since this is very low architecture stuff. I looked at
+> the source files in /grub-core/boot/i386/pc/*.S and found a JMP in
+> boot.S at line 455 but kernel_address could be the address of the
+> GRUB2 kernel in memory and not the linux kernel.
+
+grub_linux_boot is the top level of this.  From there it gets
+complicated.  On x86, it goes from there to grub_relocator32_boot, which
+(essentially) copies the code from grub-core/lib/i386/relocator32.S into
+a freshly-allocated area of memory and fills in some details specific to
+the kernel image it wants to boot.  The final bit is:
+
+        .byte   0xea
+VARIABLE(grub_relocator32_eip)
+        .long   0
+
+This is a JMP opcode followed by space into which the relocator fills in
+an instruction pointer.  When that's put together, it forms the line of
+code you're looking for.
+
+-- 
+Colin Watson                                       [cjwatson@ubuntu.com]
 
