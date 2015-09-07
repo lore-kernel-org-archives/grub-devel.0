@@ -1,35 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ZYnli-0000wB-2F
-	for mharc-grub-devel@gnu.org; Mon, 07 Sep 2015 00:10:58 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:37861)
+	id 1ZYuFR-00037V-1o
+	for mharc-grub-devel@gnu.org; Mon, 07 Sep 2015 07:06:05 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:49458)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <grub-devel@iam.tj>) id 1ZYnlf-0000uz-8F
-	for grub-devel@gnu.org; Mon, 07 Sep 2015 00:10:56 -0400
+	(envelope-from <stanislav.kholmanskikh@oracle.com>)
+	id 1ZYuFK-0002xm-8R
+	for grub-devel@gnu.org; Mon, 07 Sep 2015 07:05:59 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <grub-devel@iam.tj>) id 1ZYnlb-0006oa-5d
-	for grub-devel@gnu.org; Mon, 07 Sep 2015 00:10:55 -0400
-Received: from yes.iam.tj ([109.74.197.121]:32808 helo=iam.tj)
+	(envelope-from <stanislav.kholmanskikh@oracle.com>)
+	id 1ZYuFF-0008QF-P2
+	for grub-devel@gnu.org; Mon, 07 Sep 2015 07:05:58 -0400
+Received: from aserp1040.oracle.com ([141.146.126.69]:22429)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <grub-devel@iam.tj>) id 1ZYnla-0006l1-TE
-	for grub-devel@gnu.org; Mon, 07 Sep 2015 00:10:51 -0400
-Received: by iam.tj (Postfix, from userid 1013)
-	id 7E60134107; Mon,  7 Sep 2015 05:10:46 +0100 (BST)
-To: grub-devel@gnu.org
-Subject: cryptodisk: teach =?UTF-8?Q?grub=5Fcryptodisk=5Finsert=28=29=20ab?=
-	=?UTF-8?Q?out=20partitions=20=28bug=20=23=34=35=38=38=39=29?=
-X-PHP-Originating-Script: 1013:rcmail.php
+	(envelope-from <stanislav.kholmanskikh@oracle.com>)
+	id 1ZYuFF-0008P8-1s
+	for grub-devel@gnu.org; Mon, 07 Sep 2015 07:05:53 -0400
+Received: from userv0021.oracle.com (userv0021.oracle.com [156.151.31.71])
+	by aserp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
+	ESMTP id t87B5oQt024906
+	(version=TLSv1 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK);
+	Mon, 7 Sep 2015 11:05:50 GMT
+Received: from aserv0122.oracle.com (aserv0122.oracle.com [141.146.126.236])
+	by userv0021.oracle.com (8.13.8/8.13.8) with ESMTP id t87B5nqe002088
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=FAIL);
+	Mon, 7 Sep 2015 11:05:50 GMT
+Received: from abhmp0004.oracle.com (abhmp0004.oracle.com [141.146.116.10])
+	by aserv0122.oracle.com (8.13.8/8.13.8) with ESMTP id t87B5nWR003699;
+	Mon, 7 Sep 2015 11:05:49 GMT
+Received: from [10.162.81.23] (/10.162.81.23)
+	by default (Oracle Beehive Gateway v4.0)
+	with ESMTP ; Mon, 07 Sep 2015 04:05:49 -0700
+Message-ID: <55ED6F8A.7050904@oracle.com>
+Date: Mon, 07 Sep 2015 14:05:46 +0300
+From: Stanislav Kholmanskikh <stanislav.kholmanskikh@oracle.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:31.0) Gecko/20100101 Thunderbird/31.8.0
 MIME-Version: 1.0
-Content-Type: text/plain;
- charset=UTF-8;
- format=flowed
-Content-Transfer-Encoding: 7bit
-Date: Mon, 07 Sep 2015 05:10:46 +0100
-From: TJ <grub-devel@iam.tj>
-Message-ID: <a46a1edd9b7d13bcde8779dfaf795cea@iam.tj>
-X-Sender: grub-devel@iam.tj
-User-Agent: Roundcube Webmail/RCMAIL_VERSION
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 109.74.197.121
+To: Andrei Borzenkov <arvidjaar@gmail.com>
+Subject: Re: [PATCH] ofnet: Do not set SUFFIX for sun4v network devices
+References: <1437031301-28898-1-git-send-email-stanislav.kholmanskikh@oracle.com>
+	<20150808114755.567a82b9@opensuse.site>
+In-Reply-To: <20150808114755.567a82b9@opensuse.site>
+Content-Type: text/plain; charset=utf-8; format=flowed
+X-Source-IP: userv0021.oracle.com [156.151.31.71]
+Content-Transfer-Encoding: quoted-printable
+X-MIME-Autoconverted: from 8bit to quoted-printable by aserp1040.oracle.com id
+	t87B5oQt024906
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
+X-Received-From: 141.146.126.69
+Cc: vasily.isaenko@oracle.com, grub-devel@gnu.org, allen.pais@oracle.com
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -42,129 +61,119 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 07 Sep 2015 04:10:56 -0000
+X-List-Received-Date: Mon, 07 Sep 2015 11:05:59 -0000
 
-https://savannah.gnu.org/bugs/index.php?45889
+Hi.
 
-Boot disk with 3 LUKS/dm-crypt GPT partitions
+On 08/08/2015 11:47 AM, Andrei Borzenkov wrote:
+> =D0=92 Thu, 16 Jul 2015 10:21:41 +0300
+> Stanislav Kholmanskikh <stanislav.kholmanskikh@oracle.com> =D0=BF=D0=B8=
+=D1=88=D0=B5=D1=82:
+>
+>> sun4v vnet devices do not implement the support of duplex and speed
+>> instance attributes. An attempt to open such a device with
+>> the attributes will fail:
+>>
+>> ok select net:speed=3Dauto,duplex=3Dauto
+>> Unknown key 'speed'
+>> Unknown key 'duplex'
+>> Manual Configuration: Host IP, boot server and filename must be specif=
+ied
+>> WARNING: /virtual-devices@100/channel-devices@200/network@0: Can't ope=
+n OBP standard TFTP package
+>>
+>> Can't open device
+>> ok
+>>
+>> Therefore, let's not set SUFFIX for such devices.
+>>
+>> Signed-off-by: Stanislav Kholmanskikh <stanislav.kholmanskikh@oracle.c=
+om>
+>> ---
+>>   grub-core/net/drivers/ieee1275/ofnet.c |   23 +++++++++++++++++++++-=
+-
+>>   1 files changed, 21 insertions(+), 2 deletions(-)
+>>
+>> diff --git a/grub-core/net/drivers/ieee1275/ofnet.c b/grub-core/net/dr=
+ivers/ieee1275/ofnet.c
+>> index eea8e71..dbcf337 100644
+>> --- a/grub-core/net/drivers/ieee1275/ofnet.c
+>> +++ b/grub-core/net/drivers/ieee1275/ofnet.c
+>> @@ -305,6 +305,7 @@ search_net_devices (struct grub_ieee1275_devalias =
+*alias)
+>>     grub_uint64_t prop;
+>>     grub_uint8_t *pprop;
+>>     char *shortname;
+>> +  char need_suffix =3D 1;
+>>
+>>     if (grub_strcmp (alias->type, "network") !=3D 0)
+>>       return 0;
+>> @@ -325,7 +326,25 @@ search_net_devices (struct grub_ieee1275_devalias=
+ *alias)
+>>
+>>   #define SUFFIX ":speed=3Dauto,duplex=3Dauto,1.1.1.1,dummy,1.1.1.1,1.=
+1.1.1,5,5,1.1.1.1,512"
+>>
+>> -  if (!grub_ieee1275_test_flag (GRUB_IEEE1275_FLAG_NO_OFNET_SUFFIX))
+>> +  if (grub_ieee1275_test_flag (GRUB_IEEE1275_FLAG_NO_OFNET_SUFFIX))
+>> +    need_suffix =3D 0;
+>> +
+>> +  /* sun4v vnet devices do not support setting duplex/speed */
+>> +  {
+>> +    char tmp[24];
+>> +
+>> +    grub_ieee1275_finddevice (alias->path, &devhandle);
+>> +
+>> +    if (!grub_ieee1275_get_property (devhandle, "compatible",
+>> +				     (grub_uint8_t *)tmp, sizeof(tmp), NULL))
+>> +      {
+>> +	if (!grub_strncmp (tmp, "SUNW,sun4v-network",
+>> +			   sizeof("SUNW,sun4v-network")))
+>
+> Is grub_strncmp intentional? Can it have some suffix that we want to
+> ignore here?
 
-(hd0,gpt3) (hd0,gpt4) (hd0,gpt5)
+My point was to match "SUNW,sun4v-network" exactly.
 
-grub is in (hd0,gpt3). The others have a LVM VG each.
+>
+> "compatible" property is defined as array of strings. Can it contain
+> more than one value here?
 
-Using GRUB_ENABLE_CRYPTODISK=y I deliberately fail the first 
-pass-phrase entry to get the rescue environment. I then
+In accordance to the Virtual Machine Specification,  sections 8.23.4.2=20
+and 8.23.4.3:
 
-cryptomount hd0,gpt3
+https://kenai.com/downloads/hypervisor/Hypervisor-api-2.0.pdf
 
-(crypto0) device is now present and prefix/root are set correctly. I 
-insmod some other modules (exploring available functions) and
+it contains single value - "SUNW,sun4v-network".
 
-set debug=cryptodisk
+But yes, indeed, "compatible" is an array of strings, and may contain=20
+multiple values here (at least in the future, of one decides to update=20
+vnet specs). I missed that.
 
-I try to
+So on I'm fixing my patch to tread "compatible" as an array, and will=20
+send an updated version in a moment.
 
-cryptomount hd0,gpt4
-cryptomount hd0,gpt4
+Thank you for review.
 
-and see the message
-
-disk/cryptodisk.c:978: already mounted as crypto0
-
-But ls shows only (crypto0)
-
-With the attached patch the mounts now work:
-
-Attempting to decrypt master key...
-Enter passphrase for hd0,gpt3 ( ...UUID...)
-Slot 0 opened
-<<<< next line comes from temporary grub_dprintf() not included in 
-patch >>>>
-disk/cryptodisk.c:718: insert 0, source 'hd0,gpt3', id 128, dev_id 0
-grub rescue> ls
-(hd0) (hd0,gpt5) (hd0,gpt4) (hd0,gpt3) (hd0,gpt2) (hd0,gpt1) (crypto0) 
-(proc)
-grub rescue> cryptomount hd0,gpt4
-Attempting to decrypt master key...
-Enter passphrase for hd0,gpt4 (...UUID...)
-Slot 0 opened
-disk/cryptodisk.c:718: insert 1, source 'hd0,gpt4', id 128, dev_id 0
-grub rescue> cryptomount hd0,gpt5
-Attempting to decrypt master key...
-Enter passphrase for hd0,gpt5 (...UUID...)
-Slot 0 opened
-disk/cryptodisk.c:718: insert 2, source 'hd0,gpt4', id 128, dev_id 0
-grub rescue> insmod lvm
-grub rescue> ls
-(lvm/VG_OS-x86_64.usr_local) (lvm/VG_OS-ubuntu_15.10_var) 
-(lvm/VG_OS-ubuntu_15.10_rootfs) (lvm/VG_DATA-home) (hd0) (hd0,gpt5) 
-(hd0,gpt4) (hd0,gpt3) (hd0,gpt2) (hd0,gpt1) (crypto2) (crypto1) 
-(crypto0) (proc)
-
----
-  grub-core/disk/cryptodisk.c | 7 ++++++-
-  include/grub/cryptodisk.h   | 1 +
-  2 files changed, 7 insertions(+), 1 deletion(-)
-
-diff --git a/grub-core/disk/cryptodisk.c b/grub-core/disk/cryptodisk.c
-index 82a3dcb..0e6bc3f 100644
---- a/grub-core/disk/cryptodisk.c
-+++ b/grub-core/disk/cryptodisk.c
-@@ -25,6 +25,7 @@
-  #include <grub/fs.h>
-  #include <grub/file.h>
-  #include <grub/procfs.h>
-+#include <grub/partition.h>
-
-  #ifdef GRUB_UTIL
-  #include <grub/emu/hostdisk.h>
-@@ -718,6 +719,7 @@ grub_cryptodisk_insert (grub_cryptodisk_t newdev, 
-const char *name,
-    newdev->id = last_cryptodisk_id++;
-    newdev->source_id = source->id;
-    newdev->source_dev_id = source->dev->id;
-+  newdev->partition_number = source->partition ? 
-source->partition->number : 0;
-    newdev->next = cryptodisk_list;
-    cryptodisk_list = newdev;
-
-@@ -740,7 +742,9 @@ grub_cryptodisk_get_by_source_disk (grub_disk_t 
-disk)
-    grub_cryptodisk_t dev;
-    for (dev = cryptodisk_list; dev != NULL; dev = dev->next)
-      if (dev->source_id == disk->id && dev->source_dev_id == 
-disk->dev->id)
--      return dev;
-+      if ((disk->partition && disk->partition->number == 
-dev->partition_number) ||
-+          (!disk->partition && dev->partition_number == 0))
-+        return dev;
-    return NULL;
-  }
-
-@@ -761,6 +765,7 @@ grub_cryptodisk_cheat_insert (grub_cryptodisk_t 
-newdev, const char *name,
-    newdev->cheat_fd = GRUB_UTIL_FD_INVALID;
-    newdev->source_id = source->id;
-    newdev->source_dev_id = source->dev->id;
-+  newdev->partition_number = source->partition ? 
-source->partition->number : 0;
-    newdev->id = last_cryptodisk_id++;
-    newdev->next = cryptodisk_list;
-    cryptodisk_list = newdev;
-diff --git a/include/grub/cryptodisk.h b/include/grub/cryptodisk.h
-index f2ad2a7..b638f2e 100644
---- a/include/grub/cryptodisk.h
-+++ b/include/grub/cryptodisk.h
-@@ -97,6 +97,7 @@ struct grub_cryptodisk
-    grub_uint8_t rekey_key[64];
-    grub_uint64_t last_rekey;
-    int rekey_derived_size;
-+  int partition_number;
-  };
-  typedef struct grub_cryptodisk *grub_cryptodisk_t;
-
--- 
-2.5.0
-
+>
+>> +	  need_suffix =3D 0;
+>> +      }
+>> +  }
+>> +
+>> +  if (need_suffix)
+>>       ofdata->path =3D grub_malloc (grub_strlen (alias->path) + sizeof=
+ (SUFFIX));
+>>     else
+>>       ofdata->path =3D grub_malloc (grub_strlen (alias->path) + 1);
+>> @@ -335,7 +354,7 @@ search_net_devices (struct grub_ieee1275_devalias =
+*alias)
+>>         return 0;
+>>       }
+>>     ofdata->suffix =3D grub_stpcpy (ofdata->path, alias->path);
+>> -  if (!grub_ieee1275_test_flag (GRUB_IEEE1275_FLAG_NO_OFNET_SUFFIX))
+>> +  if (need_suffix)
+>>       grub_memcpy (ofdata->suffix, SUFFIX, sizeof (SUFFIX));
+>>     else
+>>       *ofdata->suffix =3D '\0';
+>
 
