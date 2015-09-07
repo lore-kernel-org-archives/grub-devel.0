@@ -1,42 +1,35 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ZXb7C-0003YK-I7
-	for mharc-grub-devel@gnu.org; Thu, 03 Sep 2015 16:28:10 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:45498)
+	id 1ZYnli-0000wB-2F
+	for mharc-grub-devel@gnu.org; Mon, 07 Sep 2015 00:10:58 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:37861)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <cjwatson@ubuntu.com>) id 1ZXb7A-0003XW-8L
-	for grub-devel@gnu.org; Thu, 03 Sep 2015 16:28:09 -0400
+	(envelope-from <grub-devel@iam.tj>) id 1ZYnlf-0000uz-8F
+	for grub-devel@gnu.org; Mon, 07 Sep 2015 00:10:56 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <cjwatson@ubuntu.com>) id 1ZXb79-0005u9-IB
-	for grub-devel@gnu.org; Thu, 03 Sep 2015 16:28:08 -0400
-Received: from a.painless.aa.net.uk ([2001:8b0:0:30::51bb:1e33]:38441
-	helo=b.a.painless.aa.net.uk) by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <cjwatson@ubuntu.com>) id 1ZXb79-0005tj-CJ
-	for grub-devel@gnu.org; Thu, 03 Sep 2015 16:28:07 -0400
-Received: from
-	3.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.4.1.b.e.2.f.f.b.0.b.8.0.1.0.0.2.ip6.arpa
-	([2001:8b0:bff2:eb14::3] helo=riva.pelham.vpn.ucam.org)
-	by a.painless.aa.net.uk with esmtps (TLSv1:AES128-SHA:128)
-	(Exim 4.77) (envelope-from <cjwatson@ubuntu.com>) id 1ZXb72-0001mE-V0
-	for grub-devel@gnu.org; Thu, 03 Sep 2015 21:28:06 +0100
-Received: from ns1.pelham.vpn.ucam.org ([172.20.153.2] helo=riva.ucam.org)
-	by riva.pelham.vpn.ucam.org with esmtps
-	(TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128) (Exim 4.84)
-	(envelope-from <cjwatson@ubuntu.com>) id 1ZXb6z-00013j-Nx
-	for grub-devel@gnu.org; Thu, 03 Sep 2015 21:27:57 +0100
-Date: Thu, 3 Sep 2015 21:27:56 +0100
-From: Colin Watson <cjwatson@ubuntu.com>
+	(envelope-from <grub-devel@iam.tj>) id 1ZYnlb-0006oa-5d
+	for grub-devel@gnu.org; Mon, 07 Sep 2015 00:10:55 -0400
+Received: from yes.iam.tj ([109.74.197.121]:32808 helo=iam.tj)
+	by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <grub-devel@iam.tj>) id 1ZYnla-0006l1-TE
+	for grub-devel@gnu.org; Mon, 07 Sep 2015 00:10:51 -0400
+Received: by iam.tj (Postfix, from userid 1013)
+	id 7E60134107; Mon,  7 Sep 2015 05:10:46 +0100 (BST)
 To: grub-devel@gnu.org
-Subject: Re: Development practices?
-Message-ID: <20150903202756.GA3906@riva.ucam.org>
-References: <20150903193429.GA19514@l.oracle.com>
+Subject: cryptodisk: teach =?UTF-8?Q?grub=5Fcryptodisk=5Finsert=28=29=20ab?=
+	=?UTF-8?Q?out=20partitions=20=28bug=20=23=34=35=38=38=39=29?=
+X-PHP-Originating-Script: 1013:rcmail.php
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20150903193429.GA19514@l.oracle.com>
-User-Agent: Mutt/1.5.23 (2014-03-12)
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2001:8b0:0:30::51bb:1e33
+Content-Type: text/plain;
+ charset=UTF-8;
+ format=flowed
+Content-Transfer-Encoding: 7bit
+Date: Mon, 07 Sep 2015 05:10:46 +0100
+From: TJ <grub-devel@iam.tj>
+Message-ID: <a46a1edd9b7d13bcde8779dfaf795cea@iam.tj>
+X-Sender: grub-devel@iam.tj
+User-Agent: Roundcube Webmail/RCMAIL_VERSION
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 109.74.197.121
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -49,32 +42,129 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 03 Sep 2015 20:28:09 -0000
+X-List-Received-Date: Mon, 07 Sep 2015 04:10:56 -0000
 
-I won't speak for all of these, but:
+https://savannah.gnu.org/bugs/index.php?45889
 
-On Thu, Sep 03, 2015 at 03:34:29PM -0400, Konrad Rzeszutek Wilk wrote:
->  - Patches are not posted by committers. I see some patches that
->    appear out of nowhere in the grub source code but they
->    don't seem to be posted on the mailing list? Is that because
->    there hadn't been enough reviewers on the mailing list?
->    Which brings another question:
+Boot disk with 3 LUKS/dm-crypt GPT partitions
 
-Historically the point of being a committer was that you were trusted to
-exercise judgement, and would post things for review if you felt they
-required it but not necessarily in all cases.
+(hd0,gpt3) (hd0,gpt4) (hd0,gpt5)
 
->  - Some patches that are in the git tree don't seem to have the
->    Signed-Off-By which I find odd (*1). Patches that come from
->    non-maintainers have them, but the maintainers/committers don't
->    always? Is that because the committers have signed some form
->    of 'implicit-Signed-off-by-when-I-check-in' document?
+grub is in (hd0,gpt3). The others have a LVM VG each.
 
-As far as I know S-O-B has never been standard in GRUB.  It's a practice
-that many people who are familiar with Linux kernel development follow,
-and so it ends up in our commit logs, but that doesn't mean it's
-standard hereabouts nor in many other projects.
+Using GRUB_ENABLE_CRYPTODISK=y I deliberately fail the first 
+pass-phrase entry to get the rescue environment. I then
+
+cryptomount hd0,gpt3
+
+(crypto0) device is now present and prefix/root are set correctly. I 
+insmod some other modules (exploring available functions) and
+
+set debug=cryptodisk
+
+I try to
+
+cryptomount hd0,gpt4
+cryptomount hd0,gpt4
+
+and see the message
+
+disk/cryptodisk.c:978: already mounted as crypto0
+
+But ls shows only (crypto0)
+
+With the attached patch the mounts now work:
+
+Attempting to decrypt master key...
+Enter passphrase for hd0,gpt3 ( ...UUID...)
+Slot 0 opened
+<<<< next line comes from temporary grub_dprintf() not included in 
+patch >>>>
+disk/cryptodisk.c:718: insert 0, source 'hd0,gpt3', id 128, dev_id 0
+grub rescue> ls
+(hd0) (hd0,gpt5) (hd0,gpt4) (hd0,gpt3) (hd0,gpt2) (hd0,gpt1) (crypto0) 
+(proc)
+grub rescue> cryptomount hd0,gpt4
+Attempting to decrypt master key...
+Enter passphrase for hd0,gpt4 (...UUID...)
+Slot 0 opened
+disk/cryptodisk.c:718: insert 1, source 'hd0,gpt4', id 128, dev_id 0
+grub rescue> cryptomount hd0,gpt5
+Attempting to decrypt master key...
+Enter passphrase for hd0,gpt5 (...UUID...)
+Slot 0 opened
+disk/cryptodisk.c:718: insert 2, source 'hd0,gpt4', id 128, dev_id 0
+grub rescue> insmod lvm
+grub rescue> ls
+(lvm/VG_OS-x86_64.usr_local) (lvm/VG_OS-ubuntu_15.10_var) 
+(lvm/VG_OS-ubuntu_15.10_rootfs) (lvm/VG_DATA-home) (hd0) (hd0,gpt5) 
+(hd0,gpt4) (hd0,gpt3) (hd0,gpt2) (hd0,gpt1) (crypto2) (crypto1) 
+(crypto0) (proc)
+
+---
+  grub-core/disk/cryptodisk.c | 7 ++++++-
+  include/grub/cryptodisk.h   | 1 +
+  2 files changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/grub-core/disk/cryptodisk.c b/grub-core/disk/cryptodisk.c
+index 82a3dcb..0e6bc3f 100644
+--- a/grub-core/disk/cryptodisk.c
++++ b/grub-core/disk/cryptodisk.c
+@@ -25,6 +25,7 @@
+  #include <grub/fs.h>
+  #include <grub/file.h>
+  #include <grub/procfs.h>
++#include <grub/partition.h>
+
+  #ifdef GRUB_UTIL
+  #include <grub/emu/hostdisk.h>
+@@ -718,6 +719,7 @@ grub_cryptodisk_insert (grub_cryptodisk_t newdev, 
+const char *name,
+    newdev->id = last_cryptodisk_id++;
+    newdev->source_id = source->id;
+    newdev->source_dev_id = source->dev->id;
++  newdev->partition_number = source->partition ? 
+source->partition->number : 0;
+    newdev->next = cryptodisk_list;
+    cryptodisk_list = newdev;
+
+@@ -740,7 +742,9 @@ grub_cryptodisk_get_by_source_disk (grub_disk_t 
+disk)
+    grub_cryptodisk_t dev;
+    for (dev = cryptodisk_list; dev != NULL; dev = dev->next)
+      if (dev->source_id == disk->id && dev->source_dev_id == 
+disk->dev->id)
+-      return dev;
++      if ((disk->partition && disk->partition->number == 
+dev->partition_number) ||
++          (!disk->partition && dev->partition_number == 0))
++        return dev;
+    return NULL;
+  }
+
+@@ -761,6 +765,7 @@ grub_cryptodisk_cheat_insert (grub_cryptodisk_t 
+newdev, const char *name,
+    newdev->cheat_fd = GRUB_UTIL_FD_INVALID;
+    newdev->source_id = source->id;
+    newdev->source_dev_id = source->dev->id;
++  newdev->partition_number = source->partition ? 
+source->partition->number : 0;
+    newdev->id = last_cryptodisk_id++;
+    newdev->next = cryptodisk_list;
+    cryptodisk_list = newdev;
+diff --git a/include/grub/cryptodisk.h b/include/grub/cryptodisk.h
+index f2ad2a7..b638f2e 100644
+--- a/include/grub/cryptodisk.h
++++ b/include/grub/cryptodisk.h
+@@ -97,6 +97,7 @@ struct grub_cryptodisk
+    grub_uint8_t rekey_key[64];
+    grub_uint64_t last_rekey;
+    int rekey_derived_size;
++  int partition_number;
+  };
+  typedef struct grub_cryptodisk *grub_cryptodisk_t;
 
 -- 
-Colin Watson                                       [cjwatson@ubuntu.com]
+2.5.0
+
 
