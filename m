@@ -1,54 +1,52 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ZZLun-0006Iy-Me
-	for mharc-grub-devel@gnu.org; Tue, 08 Sep 2015 12:38:37 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:44969)
+	id 1ZZLyO-0007yN-Dn
+	for mharc-grub-devel@gnu.org; Tue, 08 Sep 2015 12:42:20 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:46449)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1ZZLuc-0006De-W1
-	for grub-devel@gnu.org; Tue, 08 Sep 2015 12:38:31 -0400
+	(envelope-from <phcoder@gmail.com>) id 1ZZLyL-0007xt-79
+	for grub-devel@gnu.org; Tue, 08 Sep 2015 12:42:18 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1ZZLuY-00024M-UP
-	for grub-devel@gnu.org; Tue, 08 Sep 2015 12:38:26 -0400
-Received: from mail-pa0-x229.google.com ([2607:f8b0:400e:c03::229]:33602)
+	(envelope-from <phcoder@gmail.com>) id 1ZZLyF-0004Iq-Ai
+	for grub-devel@gnu.org; Tue, 08 Sep 2015 12:42:17 -0400
+Received: from mail-pa0-x232.google.com ([2607:f8b0:400e:c03::232]:36199)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1ZZLuY-00023r-Lc
-	for grub-devel@gnu.org; Tue, 08 Sep 2015 12:38:22 -0400
-Received: by pacex6 with SMTP id ex6so128436088pac.0
-	for <grub-devel@gnu.org>; Tue, 08 Sep 2015 09:38:21 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1ZZLyF-0004IH-1z
+	for grub-devel@gnu.org; Tue, 08 Sep 2015 12:42:11 -0400
+Received: by padhk3 with SMTP id hk3so43555731pad.3
+	for <grub-devel@gnu.org>; Tue, 08 Sep 2015 09:42:10 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=subject:to:references:from:message-id:date:user-agent:mime-version
 	:in-reply-to:content-type;
-	bh=CPWTtivX+CeiNragLutJk6lc4bbF0+IKEXWjb1OrzoA=;
-	b=YAMrK8HvUyEliXAsuL2opDhO2hv2C7O4hk14FiTvvMGmg0Az2/kEwkhF/p2nHv+8d9
-	fBSRxIowWFM1855fpC+TmXI2udcWX4qU9XS21KaXvLThuClEIr8ooYnzDX5n3rS9vG5c
-	I1Q5E/dN9wWk9CqGtYQkGhcOIfwhbYw6c65oXNI3m9MshDEU2d3hJFJa+hU2i8E8hLO2
-	HPUQCIuVopYQA/lGZsNWQo+nVJwZzs9uzNErmRHfn4d0KxnMDfRSNR0WV4upGYt2N7CE
-	ZyXwWwG58SBQ3Lde4T6pCAMAYf6l5N3BSITlGSDKocKRm0VhJ40JZpv/Y4db+F6awi/N
-	ToKQ==
-X-Received: by 10.67.12.196 with SMTP id es4mr12124616pad.83.1441730301500;
-	Tue, 08 Sep 2015 09:38:21 -0700 (PDT)
+	bh=Q5cb5rn+rb6qb3r3BOahMRiZDsz19t/lR6AlCgcFPUM=;
+	b=tlz48EyriMMRt+CP4MmIDrF/6ZKKboik7FIflY5spRMVozg7bUaU1Rq/aeJaUADfsc
+	MCEYiWbhhB2YnNcUA487T14+hp0ggJ+Qcj55s1ma6T1FETjeoNAi/aXmq1x7KXkY0Hnu
+	BsZBNVGBPwuOQALEPXS1q/LzJ7g3/PBmlpGR0+NnZnpRA3C/ElEJzE/J89Ud4Mu2gXL9
+	KunFGcwFr+R37Io0zvgtLRPqCaold9ritxlSg1Q8SiXy1zIp42rKjVXNBXAwxT5zqAsu
+	IGBEhJOCD1RBOZSH07QF3iaYVpf0KB3GSESgi799sA/Ro1emkpdGXm7aJzNLGTxhQoHc
+	7R+g==
+X-Received: by 10.66.144.200 with SMTP id so8mr49917699pab.63.1441730530508;
+	Tue, 08 Sep 2015 09:42:10 -0700 (PDT)
 Received: from [192.168.10.113] ([207.198.105.23])
-	by smtp.gmail.com with ESMTPSA id
-	ga1sm3969037pbb.80.2015.09.08.09.38.20 for <grub-devel@gnu.org>
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Tue, 08 Sep 2015 09:38:20 -0700 (PDT)
-Subject: Re: cryptodisk: teach grub_cryptodisk_insert() about partitions (bug
-	#45889)
+	by smtp.gmail.com with ESMTPSA id i9sm3976489pbq.84.2015.09.08.09.42.09
+	for <grub-devel@gnu.org> (version=TLSv1/SSLv3 cipher=OTHER);
+	Tue, 08 Sep 2015 09:42:09 -0700 (PDT)
+Subject: Re: [PATCH] Remove unconditional disablement of the watchdog
 To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <a46a1edd9b7d13bcde8779dfaf795cea@iam.tj>
+References: <20150901145133.GK47665@juniper.net>
 From: =?UTF-8?Q?Vladimir_'=cf=86-coder/phcoder'_Serbinenko?=
 	<phcoder@gmail.com>
-Message-ID: <55EF0EFB.5060103@gmail.com>
-Date: Tue, 8 Sep 2015 09:38:19 -0700
+Message-ID: <55EF0FE0.4060207@gmail.com>
+Date: Tue, 8 Sep 2015 09:42:08 -0700
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
 	Icedove/38.1.0
 MIME-Version: 1.0
-In-Reply-To: <a46a1edd9b7d13bcde8779dfaf795cea@iam.tj>
+In-Reply-To: <20150901145133.GK47665@juniper.net>
 Content-Type: multipart/signed; micalg=pgp-sha512;
 	protocol="application/pgp-signature";
-	boundary="hCL7mj3TrcQWrRJ8vel6PGnODv72nVbj7"
+	boundary="Ai1oEO2J38uM1U5ba2xsUB5WoV3Fo7G9U"
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2607:f8b0:400e:c03::229
+X-Received-From: 2607:f8b0:400e:c03::232
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -61,145 +59,171 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 08 Sep 2015 16:38:31 -0000
+X-List-Received-Date: Tue, 08 Sep 2015 16:42:18 -0000
 
 This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---hCL7mj3TrcQWrRJ8vel6PGnODv72nVbj7
+--Ai1oEO2J38uM1U5ba2xsUB5WoV3Fo7G9U
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-On 06.09.2015 21:10, TJ wrote:
-> https://savannah.gnu.org/bugs/index.php?45889
+On 01.09.2015 07:51, Arthur Mesh wrote:
+> Starting with d9a0c9413e81d3c0affc6383693bdd28dc863a5c, GRUB unconditio=
+nally
+> disables watchdog on EFI platforms. This opens up a window (starting at=
+ GRUB's
+> grub_efi_init(), until OS re-enables it) when EFI system operates w/o w=
+atchdog.
+> If an EFI system gets stuck in that window, the chipset will never rese=
+t the
+> system.
 >=20
-> Boot disk with 3 LUKS/dm-crypt GPT partitions
+> Remove the unconditional disablement of the watchdog, and create a comm=
+and line
+> interface to enable/disable watchdog:
 >=20
-> (hd0,gpt3) (hd0,gpt4) (hd0,gpt5)
->=20
-> grub is in (hd0,gpt3). The others have a LVM VG each.
->=20
-> Using GRUB_ENABLE_CRYPTODISK=3Dy I deliberately fail the first pass-phr=
-ase
-> entry to get the rescue environment. I then
->=20
-> cryptomount hd0,gpt3
->=20
-> (crypto0) device is now present and prefix/root are set correctly. I
-> insmod some other modules (exploring available functions) and
->=20
-> set debug=3Dcryptodisk
->=20
-> I try to
->=20
-> cryptomount hd0,gpt4
-> cryptomount hd0,gpt4
->=20
-> and see the message
->=20
-> disk/cryptodisk.c:978: already mounted as crypto0
->=20
-> But ls shows only (crypto0)
->=20
-> With the attached patch the mounts now work:
->=20
-> Attempting to decrypt master key...
-> Enter passphrase for hd0,gpt3 ( ...UUID...)
-> Slot 0 opened
-> <<<< next line comes from temporary grub_dprintf() not included in patc=
-h
->>>>>
-> disk/cryptodisk.c:718: insert 0, source 'hd0,gpt3', id 128, dev_id 0
-> grub rescue> ls
-> (hd0) (hd0,gpt5) (hd0,gpt4) (hd0,gpt3) (hd0,gpt2) (hd0,gpt1) (crypto0)
-> (proc)
-> grub rescue> cryptomount hd0,gpt4
-> Attempting to decrypt master key...
-> Enter passphrase for hd0,gpt4 (...UUID...)
-> Slot 0 opened
-> disk/cryptodisk.c:718: insert 1, source 'hd0,gpt4', id 128, dev_id 0
-> grub rescue> cryptomount hd0,gpt5
-> Attempting to decrypt master key...
-> Enter passphrase for hd0,gpt5 (...UUID...)
-> Slot 0 opened
-> disk/cryptodisk.c:718: insert 2, source 'hd0,gpt4', id 128, dev_id 0
-> grub rescue> insmod lvm
-> grub rescue> ls
-> (lvm/VG_OS-x86_64.usr_local) (lvm/VG_OS-ubuntu_15.10_var)
-> (lvm/VG_OS-ubuntu_15.10_rootfs) (lvm/VG_DATA-home) (hd0) (hd0,gpt5)
-> (hd0,gpt4) (hd0,gpt3) (hd0,gpt2) (hd0,gpt1) (crypto2) (crypto1)
-> (crypto0) (proc)
->=20
+This patch will break any current config on systems with watchdog. You
+need to ensure that:
+a) watchdog timeout is plenty to load config file even on very slow
+netboot systems.
+b) disable watchdog if the config didn't opt-in to have the watchdog.
+>  efi-watchdog (enable|disable) <timeout>
 > ---
->  grub-core/disk/cryptodisk.c | 7 ++++++-
->  include/grub/cryptodisk.h   | 1 +
->  2 files changed, 7 insertions(+), 1 deletion(-)
+>  docs/grub.texi            |    8 ++++++
+>  grub-core/kern/efi/init.c |   60 +++++++++++++++++++++++++++++++++++++=
++++++---
+>  2 files changed, 65 insertions(+), 3 deletions(-)
 >=20
-> diff --git a/grub-core/disk/cryptodisk.c b/grub-core/disk/cryptodisk.c
-> index 82a3dcb..0e6bc3f 100644
-> --- a/grub-core/disk/cryptodisk.c
-> +++ b/grub-core/disk/cryptodisk.c
-> @@ -25,6 +25,7 @@
->  #include <grub/fs.h>
->  #include <grub/file.h>
->  #include <grub/procfs.h>
-> +#include <grub/partition.h>
->=20
->  #ifdef GRUB_UTIL
->  #include <grub/emu/hostdisk.h>
-> @@ -718,6 +719,7 @@ grub_cryptodisk_insert (grub_cryptodisk_t newdev,
-> const char *name,
->    newdev->id =3D last_cryptodisk_id++;
->    newdev->source_id =3D source->id;
->    newdev->source_dev_id =3D source->dev->id;
-> +  newdev->partition_number =3D source->partition ?
-> source->partition->number : 0;
->    newdev->next =3D cryptodisk_list;
->    cryptodisk_list =3D newdev;
->=20
-> @@ -740,7 +742,9 @@ grub_cryptodisk_get_by_source_disk (grub_disk_t dis=
-k)
->    grub_cryptodisk_t dev;
->    for (dev =3D cryptodisk_list; dev !=3D NULL; dev =3D dev->next)
->      if (dev->source_id =3D=3D disk->id && dev->source_dev_id =3D=3D di=
-sk->dev->id)
-> -      return dev;
-> +      if ((disk->partition && disk->partition->number =3D=3D
-> dev->partition_number) ||
-> +          (!disk->partition && dev->partition_number =3D=3D 0))
-> +        return dev;
-Please store and compare partition start, not parition number as the
-same partition can be available several times through different partiton
-schemes under different numbers. Additionally this allows to use
-get_partition_start which already has the logic of handling empty partiti=
-ons
->    return NULL;
+> diff --git a/docs/grub.texi b/docs/grub.texi
+> index b9f41a7..4cfd50c 100644
+> --- a/docs/grub.texi
+> +++ b/docs/grub.texi
+> @@ -3784,6 +3784,7 @@ you forget a command, you can run the command @co=
+mmand{help}
+>  * distrust::                    Remove a pubkey from trusted keys
+>  * drivemap::                    Map a drive to another
+>  * echo::                        Display a line of text
+> +* efi-watchdog::                Manipulate EFI watchdog
+>  * eval::                        Evaluate agruments as GRUB commands
+>  * export::                      Export an environment variable
+>  * false::                       Do nothing, unsuccessfully
+> @@ -4192,6 +4193,13 @@ When interpreting backslash escapes, backslash f=
+ollowed by any other
+>  character will print that character.
+>  @end deffn
+> =20
+> +@node efi-watchdog
+> +@subsection efi-watchdog
+> +
+> +@deffn Command efi-watchdog enable|disable <timeout>
+> +Enable or disable the system's watchdog timer. Only available in EFI t=
+argeted
+> +GRUB.
+> +@end deffn
+> =20
+>  @node eval
+>  @subsection eval
+> diff --git a/grub-core/kern/efi/init.c b/grub-core/kern/efi/init.c
+> index e9c85de..f8a79eb 100644
+> --- a/grub-core/kern/efi/init.c
+> +++ b/grub-core/kern/efi/init.c
+> @@ -25,9 +25,62 @@
+>  #include <grub/env.h>
+>  #include <grub/mm.h>
+>  #include <grub/kernel.h>
+> +#include <grub/extcmd.h>
+> +#include <grub/command.h>
+> =20
+>  grub_addr_t grub_modbase;
+> =20
+> +static grub_command_t cmd_list;
+> +
+> +static grub_err_t
+> +grub_cmd_efi_watchdog (grub_command_t cmd  __attribute__ ((unused)),
+> +		       int argc, char **args)
+> +{
+> +    long input;
+> +    grub_efi_status_t status;
+> +    grub_efi_uintn_t timeout;
+> +
+> +    if (argc < 1)
+> +	return grub_error (GRUB_ERR_BAD_ARGUMENT,
+> +	    N_("efi-watchdog (enable|disable) <timeout>"));
+> +
+> +    if (grub_strcasecmp (args[0], "enable") =3D=3D 0) {
+> +
+> +	if (argc !=3D 2)
+> +	    return grub_error (GRUB_ERR_BAD_ARGUMENT,
+> +			       N_("efi-watchdog enable <timeout>"));
+> +
+> +	input =3D grub_strtol (args[1], 0, 0);
+> +
+> +	if (input >=3D 0) {
+> +	    timeout =3D input;
+> +	} else {
+> +	    return grub_error (GRUB_ERR_BAD_ARGUMENT,
+> +			       N_("<timeout> must be non-negative"));
+> +	}
+> +
+> +    } else if (grub_strcasecmp (args[0], "disable") =3D=3D 0) {
+> +
+> +	if (argc !=3D 1)
+> +	    return grub_error (GRUB_ERR_BAD_ARGUMENT,
+> +			       N_("efi-watchdog disable"));
+> +	timeout =3D 0;
+> +
+> +    } else {
+> +	return grub_error (GRUB_ERR_BAD_ARGUMENT,
+> +	    N_("efi-watchdog (enable|disable) <timeout>"));
+> +    }
+> +
+> +    status =3D efi_call_4 (grub_efi_system_table->boot_services->set_w=
+atchdog_timer,
+> +			 timeout, 0, sizeof(L"GRUB"), L"GRUB");
+> +
+> +    if (status !=3D GRUB_EFI_SUCCESS)
+> +	return grub_error (GRUB_ERR_BUG,
+> +			   N_("EFI SetWatchdogTimer() bug"));
+> +    else
+> +	return GRUB_ERR_NONE;
+> +}
+> +
+>  void
+>  grub_efi_init (void)
+>  {
+> @@ -39,10 +92,10 @@ grub_efi_init (void)
+>    /* Initialize the memory management system.  */
+>    grub_efi_mm_init ();
+> =20
+> -  efi_call_4 (grub_efi_system_table->boot_services->set_watchdog_timer=
+,
+> -	      0, 0, 0, NULL);
+> -
+>    grub_efidisk_init ();
+> +
+> +  cmd_list =3D grub_register_command ("efi-watchdog", grub_cmd_efi_wat=
+chdog, 0,
+> +				    N_("Enable/Disable system's watchdog timer."));
+>  }
+> =20
+>  void (*grub_efi_net_config) (grub_efi_handle_t hnd,=20
+> @@ -77,4 +130,5 @@ grub_efi_fini (void)
+>  {
+>    grub_efidisk_fini ();
+>    grub_console_fini ();
+> +  grub_unregister_command (cmd_list);
 >  }
 >=20
-> @@ -761,6 +765,7 @@ grub_cryptodisk_cheat_insert (grub_cryptodisk_t
-> newdev, const char *name,
->    newdev->cheat_fd =3D GRUB_UTIL_FD_INVALID;
->    newdev->source_id =3D source->id;
->    newdev->source_dev_id =3D source->dev->id;
-> +  newdev->partition_number =3D source->partition ?
-> source->partition->number : 0;
->    newdev->id =3D last_cryptodisk_id++;
->    newdev->next =3D cryptodisk_list;
->    cryptodisk_list =3D newdev;
-> diff --git a/include/grub/cryptodisk.h b/include/grub/cryptodisk.h
-> index f2ad2a7..b638f2e 100644
-> --- a/include/grub/cryptodisk.h
-> +++ b/include/grub/cryptodisk.h
-> @@ -97,6 +97,7 @@ struct grub_cryptodisk
->    grub_uint8_t rekey_key[64];
->    grub_uint64_t last_rekey;
->    int rekey_derived_size;
-> +  int partition_number;
->  };
->  typedef struct grub_cryptodisk *grub_cryptodisk_t;
+>=20
+>=20
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
 >=20
 
 
 
---hCL7mj3TrcQWrRJ8vel6PGnODv72nVbj7
+--Ai1oEO2J38uM1U5ba2xsUB5WoV3Fo7G9U
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="signature.asc"
@@ -207,10 +231,10 @@ Content-Disposition: attachment; filename="signature.asc"
 -----BEGIN PGP SIGNATURE-----
 Version: GnuPG v2
 
-iF4EAREKAAYFAlXvDvsACgkQmBXlbbo5nOtwOgD9GMDDrxO7z1dJ9qkb+jrWhVWa
-9IPRFanyPGFWPHaY7KABAJSR6It9MRfWpR+s+Sl7uXTEHquB+4NOrIXEvhRVuTH0
-=qlm1
+iF4EAREKAAYFAlXvD+AACgkQmBXlbbo5nOs4QgD8CoFRaVFZ84zmqyN8aEBzXtup
+KBuGk1PyNNgyYVfK0ncA/20qapd1aqyjSdBO73VPiv7lRB7rUFkZ2cTikDU5C/s1
+=oX+5
 -----END PGP SIGNATURE-----
 
---hCL7mj3TrcQWrRJ8vel6PGnODv72nVbj7--
+--Ai1oEO2J38uM1U5ba2xsUB5WoV3Fo7G9U--
 
