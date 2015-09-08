@@ -1,52 +1,56 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ZZLyO-0007yN-Dn
-	for mharc-grub-devel@gnu.org; Tue, 08 Sep 2015 12:42:20 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:46449)
+	id 1ZZMQs-0006BL-Pv
+	for mharc-grub-devel@gnu.org; Tue, 08 Sep 2015 13:11:46 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:56315)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1ZZLyL-0007xt-79
-	for grub-devel@gnu.org; Tue, 08 Sep 2015 12:42:18 -0400
+	(envelope-from <phcoder@gmail.com>) id 1ZZMQo-00069c-OM
+	for grub-devel@gnu.org; Tue, 08 Sep 2015 13:11:43 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1ZZLyF-0004Iq-Ai
-	for grub-devel@gnu.org; Tue, 08 Sep 2015 12:42:17 -0400
-Received: from mail-pa0-x232.google.com ([2607:f8b0:400e:c03::232]:36199)
+	(envelope-from <phcoder@gmail.com>) id 1ZZMQn-0001PS-JM
+	for grub-devel@gnu.org; Tue, 08 Sep 2015 13:11:42 -0400
+Received: from mail-pa0-x22e.google.com ([2607:f8b0:400e:c03::22e]:34269)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1ZZLyF-0004IH-1z
-	for grub-devel@gnu.org; Tue, 08 Sep 2015 12:42:11 -0400
-Received: by padhk3 with SMTP id hk3so43555731pad.3
-	for <grub-devel@gnu.org>; Tue, 08 Sep 2015 09:42:10 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1ZZMQn-0001O4-Ay
+	for grub-devel@gnu.org; Tue, 08 Sep 2015 13:11:41 -0400
+Received: by padhy16 with SMTP id hy16so126981086pad.1
+	for <grub-devel@gnu.org>; Tue, 08 Sep 2015 10:11:40 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=subject:to:references:from:message-id:date:user-agent:mime-version
 	:in-reply-to:content-type;
-	bh=Q5cb5rn+rb6qb3r3BOahMRiZDsz19t/lR6AlCgcFPUM=;
-	b=tlz48EyriMMRt+CP4MmIDrF/6ZKKboik7FIflY5spRMVozg7bUaU1Rq/aeJaUADfsc
-	MCEYiWbhhB2YnNcUA487T14+hp0ggJ+Qcj55s1ma6T1FETjeoNAi/aXmq1x7KXkY0Hnu
-	BsZBNVGBPwuOQALEPXS1q/LzJ7g3/PBmlpGR0+NnZnpRA3C/ElEJzE/J89Ud4Mu2gXL9
-	KunFGcwFr+R37Io0zvgtLRPqCaold9ritxlSg1Q8SiXy1zIp42rKjVXNBXAwxT5zqAsu
-	IGBEhJOCD1RBOZSH07QF3iaYVpf0KB3GSESgi799sA/Ro1emkpdGXm7aJzNLGTxhQoHc
-	7R+g==
-X-Received: by 10.66.144.200 with SMTP id so8mr49917699pab.63.1441730530508;
-	Tue, 08 Sep 2015 09:42:10 -0700 (PDT)
-Received: from [192.168.10.113] ([207.198.105.23])
-	by smtp.gmail.com with ESMTPSA id i9sm3976489pbq.84.2015.09.08.09.42.09
+	bh=t9NEYep1F36I/ouBLF/p59pHA3AgTOQ8oNvZFjnTZvw=;
+	b=jLe6iNRwWhFTozcclrvNl1sw/1df0Ke2B9LNGzRMxeKX6HVByNAqnA/X2eP4A6gAWK
+	G399Bt9xRdbUJVaOa9WX5g7yfYO41w55ZHzQfwqHtwtHR0Ug0iHrKyTWolJDn46VSCUD
+	zYSCL7FGQSobRC1X5fHMT7x0n3N3wbHZ+gJywBfSgKjatev1Zq9By5fdVYp0PS+unuRa
+	KaVqtUghaPxVz5TgUeAFowmetsFhAmyta6yOBDkwsHhl6eAx13zAzgICy6jTHkQkSZrP
+	qMbpwGjHyZoD4YP3dojUwfr4pqbMoLIAfgGY9NwPftsXeyrdQgCAenOWShYamqBwDB02
+	vlKA==
+X-Received: by 10.66.122.4 with SMTP id lo4mr50817624pab.1.1441732300164;
+	Tue, 08 Sep 2015 10:11:40 -0700 (PDT)
+Received: from ?IPv6:2620:0:1000:fd1f:863a:4bff:fe50:abc4?
+	([2620:0:1000:fd1f:863a:4bff:fe50:abc4])
+	by smtp.gmail.com with ESMTPSA id tk1sm4085524pac.0.2015.09.08.10.11.39
 	for <grub-devel@gnu.org> (version=TLSv1/SSLv3 cipher=OTHER);
-	Tue, 08 Sep 2015 09:42:09 -0700 (PDT)
-Subject: Re: [PATCH] Remove unconditional disablement of the watchdog
+	Tue, 08 Sep 2015 10:11:39 -0700 (PDT)
+Subject: Re: [PATCH v2] Ensure that MIPS target code is compiled for the O32
+	ABI.
 To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <20150901145133.GK47665@juniper.net>
+References: <1440009323-8667-1-git-send-email-mhw@netris.org>
+	<55D6A36D.205@gmail.com> <876147ryhy.fsf@netris.org>
+	<55D99791.4080104@gmail.com> <87a8thuqmo.fsf_-_@netris.org>
 From: =?UTF-8?Q?Vladimir_'=cf=86-coder/phcoder'_Serbinenko?=
 	<phcoder@gmail.com>
-Message-ID: <55EF0FE0.4060207@gmail.com>
-Date: Tue, 8 Sep 2015 09:42:08 -0700
+Message-ID: <55EF16C0.6010703@gmail.com>
+Date: Tue, 8 Sep 2015 10:11:28 -0700
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
 	Icedove/38.1.0
 MIME-Version: 1.0
-In-Reply-To: <20150901145133.GK47665@juniper.net>
+In-Reply-To: <87a8thuqmo.fsf_-_@netris.org>
 Content-Type: multipart/signed; micalg=pgp-sha512;
 	protocol="application/pgp-signature";
-	boundary="Ai1oEO2J38uM1U5ba2xsUB5WoV3Fo7G9U"
+	boundary="Tud6aRrq9daDqsXlsFhJWmb47s0PDWfJJ"
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2607:f8b0:400e:c03::232
+X-Received-From: 2607:f8b0:400e:c03::22e
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -59,171 +63,92 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 08 Sep 2015 16:42:18 -0000
+X-List-Received-Date: Tue, 08 Sep 2015 17:11:43 -0000
 
 This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---Ai1oEO2J38uM1U5ba2xsUB5WoV3Fo7G9U
+--Tud6aRrq9daDqsXlsFhJWmb47s0PDWfJJ
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-On 01.09.2015 07:51, Arthur Mesh wrote:
-> Starting with d9a0c9413e81d3c0affc6383693bdd28dc863a5c, GRUB unconditio=
-nally
-> disables watchdog on EFI platforms. This opens up a window (starting at=
- GRUB's
-> grub_efi_init(), until OS re-enables it) when EFI system operates w/o w=
-atchdog.
-> If an EFI system gets stuck in that window, the chipset will never rese=
-t the
-> system.
+On 23.08.2015 23:50, Mark H Weaver wrote:
+> Include -mabi=3D32 in CFLAGS_PLATFORM and CCASFLAGS_PLATFORM to compile=
+
+> code for the O32 ABI when targetting MIPS, since the MIPS assembly code=
+
+> in GRUB assumes this.
+Could you be more precise where we assume this? Why not fix the assembly
+instead?
+>  This flag is also needed when compiling
+> asm-tests/mips.S from configure, because GNU as rejects MIPS register
+> names such as $t2 unless the O32 ABI is selected.
 >=20
-> Remove the unconditional disablement of the watchdog, and create a comm=
-and line
-> interface to enable/disable watchdog:
->=20
-This patch will break any current config on systems with watchdog. You
-need to ensure that:
-a) watchdog timeout is plenty to load config file even on very slow
-netboot systems.
-b) disable watchdog if the config didn't opt-in to have the watchdog.
->  efi-watchdog (enable|disable) <timeout>
+> This is needed when using a compiler that defaults to one of the newer
+> MIPS ABIs such as N32 or N64, e.g. when natively compiling on a system
+> that uses one of these newer MIPS ABIs.
 > ---
->  docs/grub.texi            |    8 ++++++
->  grub-core/kern/efi/init.c |   60 +++++++++++++++++++++++++++++++++++++=
-+++++---
->  2 files changed, 65 insertions(+), 3 deletions(-)
+>  conf/Makefile.common | 4 ++++
+>  configure.ac         | 7 +++++--
+>  2 files changed, 9 insertions(+), 2 deletions(-)
 >=20
-> diff --git a/docs/grub.texi b/docs/grub.texi
-> index b9f41a7..4cfd50c 100644
-> --- a/docs/grub.texi
-> +++ b/docs/grub.texi
-> @@ -3784,6 +3784,7 @@ you forget a command, you can run the command @co=
-mmand{help}
->  * distrust::                    Remove a pubkey from trusted keys
->  * drivemap::                    Map a drive to another
->  * echo::                        Display a line of text
-> +* efi-watchdog::                Manipulate EFI watchdog
->  * eval::                        Evaluate agruments as GRUB commands
->  * export::                      Export an environment variable
->  * false::                       Do nothing, unsuccessfully
-> @@ -4192,6 +4193,13 @@ When interpreting backslash escapes, backslash f=
-ollowed by any other
->  character will print that character.
->  @end deffn
+> diff --git a/conf/Makefile.common b/conf/Makefile.common
+> index fcb8d2e..bd125da 100644
+> --- a/conf/Makefile.common
+> +++ b/conf/Makefile.common
+> @@ -20,6 +20,10 @@ endif
+>  if COND_powerpc_ieee1275
+>    CFLAGS_PLATFORM +=3D -mcpu=3Dpowerpc
+>  endif
+> +if COND_mips
+> +  CFLAGS_PLATFORM +=3D -mabi=3D32
+> +  CCASFLAGS_PLATFORM =3D -mabi=3D32
+> +endif
 > =20
-> +@node efi-watchdog
-> +@subsection efi-watchdog
-> +
-> +@deffn Command efi-watchdog enable|disable <timeout>
-> +Enable or disable the system's watchdog timer. Only available in EFI t=
-argeted
-> +GRUB.
-> +@end deffn
+>  #FIXME: discover and check XEN headers
+>  CPPFLAGS_XEN =3D -I/usr/include
+> diff --git a/configure.ac b/configure.ac
+> index c864311..1f5e8a2 100644
+> --- a/configure.ac
+> +++ b/configure.ac
+> @@ -2,7 +2,8 @@
 > =20
->  @node eval
->  @subsection eval
-> diff --git a/grub-core/kern/efi/init.c b/grub-core/kern/efi/init.c
-> index e9c85de..f8a79eb 100644
-> --- a/grub-core/kern/efi/init.c
-> +++ b/grub-core/kern/efi/init.c
-> @@ -25,9 +25,62 @@
->  #include <grub/env.h>
->  #include <grub/mm.h>
->  #include <grub/kernel.h>
-> +#include <grub/extcmd.h>
-> +#include <grub/command.h>
+>  # Process this file with autoconf to produce a configure script.
 > =20
->  grub_addr_t grub_modbase;
+> -# Copyright (C) 2002,2003,2004,2005,2006,2007,2008,2009,2010  Free Sof=
+tware Foundation, Inc.
+> +# Copyright (C) 2002,2003,2004,2005,2006,2007,2008,2009,2010,2011,
+> +#   2012,2013,2014,2015  Free Software Foundation, Inc.
+>  #
+>  # This configure.ac is free software; the author
+>  # gives unlimited permission to copy and/or distribute it,
+> @@ -599,9 +600,11 @@ fi
 > =20
-> +static grub_command_t cmd_list;
-> +
-> +static grub_err_t
-> +grub_cmd_efi_watchdog (grub_command_t cmd  __attribute__ ((unused)),
-> +		       int argc, char **args)
-> +{
-> +    long input;
-> +    grub_efi_status_t status;
-> +    grub_efi_uintn_t timeout;
-> +
-> +    if (argc < 1)
-> +	return grub_error (GRUB_ERR_BAD_ARGUMENT,
-> +	    N_("efi-watchdog (enable|disable) <timeout>"));
-> +
-> +    if (grub_strcasecmp (args[0], "enable") =3D=3D 0) {
-> +
-> +	if (argc !=3D 2)
-> +	    return grub_error (GRUB_ERR_BAD_ARGUMENT,
-> +			       N_("efi-watchdog enable <timeout>"));
-> +
-> +	input =3D grub_strtol (args[1], 0, 0);
-> +
-> +	if (input >=3D 0) {
-> +	    timeout =3D input;
-> +	} else {
-> +	    return grub_error (GRUB_ERR_BAD_ARGUMENT,
-> +			       N_("<timeout> must be non-negative"));
-> +	}
-> +
-> +    } else if (grub_strcasecmp (args[0], "disable") =3D=3D 0) {
-> +
-> +	if (argc !=3D 1)
-> +	    return grub_error (GRUB_ERR_BAD_ARGUMENT,
-> +			       N_("efi-watchdog disable"));
-> +	timeout =3D 0;
-> +
-> +    } else {
-> +	return grub_error (GRUB_ERR_BAD_ARGUMENT,
-> +	    N_("efi-watchdog (enable|disable) <timeout>"));
-> +    }
-> +
-> +    status =3D efi_call_4 (grub_efi_system_table->boot_services->set_w=
-atchdog_timer,
-> +			 timeout, 0, sizeof(L"GRUB"), L"GRUB");
-> +
-> +    if (status !=3D GRUB_EFI_SUCCESS)
-> +	return grub_error (GRUB_ERR_BUG,
-> +			   N_("EFI SetWatchdogTimer() bug"));
-> +    else
-> +	return GRUB_ERR_NONE;
-> +}
-> +
->  void
->  grub_efi_init (void)
->  {
-> @@ -39,10 +92,10 @@ grub_efi_init (void)
->    /* Initialize the memory management system.  */
->    grub_efi_mm_init ();
-> =20
-> -  efi_call_4 (grub_efi_system_table->boot_services->set_watchdog_timer=
-,
-> -	      0, 0, 0, NULL);
-> -
->    grub_efidisk_init ();
-> +
-> +  cmd_list =3D grub_register_command ("efi-watchdog", grub_cmd_efi_wat=
-chdog, 0,
-> +				    N_("Enable/Disable system's watchdog timer."));
->  }
-> =20
->  void (*grub_efi_net_config) (grub_efi_handle_t hnd,=20
-> @@ -77,4 +130,5 @@ grub_efi_fini (void)
->  {
->    grub_efidisk_fini ();
->    grub_console_fini ();
-> +  grub_unregister_command (cmd_list);
->  }
->=20
->=20
->=20
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
+>  AC_CACHE_CHECK([for options to compile assembly], [grub_cv_cc_target_a=
+sm_compile], [
+>  test_program=3D
+> +test_ccasflags=3D
+>  case "x$target_cpu-$platform" in
+>       xmips-* | xmipsel-*)
+>          test_program=3Dmips
+> +        test_ccasflags=3D-mabi=3D32
+>  	;;
+>       xi386-pc)
+>         test_program=3Di386-pc
+> @@ -618,7 +621,7 @@ if test x"$test_program" =3D x ; then
+>  else
+>    found=3Dno
+>    for arg in "" "-no-integrated-as"; do
+> -    cmdline=3D"$TARGET_CC -c -o /dev/null $TARGET_CCASFLAGS $arg $TARG=
+ET_CPPFLAGS $srcdir/asm-tests/$test_program.S"
+> +    cmdline=3D"$TARGET_CC -c -o /dev/null $TARGET_CCASFLAGS $test_ccas=
+flags $arg $TARGET_CPPFLAGS $srcdir/asm-tests/$test_program.S"
+>      echo "Running $cmdline" >&AS_MESSAGE_LOG_FD
+>      if $cmdline >&AS_MESSAGE_LOG_FD 2>&AS_MESSAGE_LOG_FD; then
+>        grub_cv_cc_target_asm_compile=3D"$arg"
 >=20
 
 
 
---Ai1oEO2J38uM1U5ba2xsUB5WoV3Fo7G9U
+--Tud6aRrq9daDqsXlsFhJWmb47s0PDWfJJ
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="signature.asc"
@@ -231,10 +156,10 @@ Content-Disposition: attachment; filename="signature.asc"
 -----BEGIN PGP SIGNATURE-----
 Version: GnuPG v2
 
-iF4EAREKAAYFAlXvD+AACgkQmBXlbbo5nOs4QgD8CoFRaVFZ84zmqyN8aEBzXtup
-KBuGk1PyNNgyYVfK0ncA/20qapd1aqyjSdBO73VPiv7lRB7rUFkZ2cTikDU5C/s1
-=oX+5
+iF4EAREKAAYFAlXvFsAACgkQmBXlbbo5nOtncAD/aP9vJMI4x3BYxBIyxDXSoBCm
+IQa/uXLgpxv3htYO2H8BAIa+XnHRyXgtRB037tD4QvUyvnMDRNdu3ARPYuvqeEUw
+=JQEY
 -----END PGP SIGNATURE-----
 
---Ai1oEO2J38uM1U5ba2xsUB5WoV3Fo7G9U--
+--Tud6aRrq9daDqsXlsFhJWmb47s0PDWfJJ--
 
