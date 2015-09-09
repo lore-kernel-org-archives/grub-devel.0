@@ -1,51 +1,38 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ZZN90-0003HV-R8
-	for mharc-grub-devel@gnu.org; Tue, 08 Sep 2015 13:57:22 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:44937)
+	id 1ZZU2T-0006n0-4i
+	for mharc-grub-devel@gnu.org; Tue, 08 Sep 2015 21:19:05 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:35653)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <konrad.wilk@oracle.com>) id 1ZZN8x-0003FH-Du
-	for grub-devel@gnu.org; Tue, 08 Sep 2015 13:57:20 -0400
+	(envelope-from <grub-devel@iam.tj>) id 1ZZU2Q-0006lA-6m
+	for grub-devel@gnu.org; Tue, 08 Sep 2015 21:19:03 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <konrad.wilk@oracle.com>) id 1ZZN8s-0007J9-Bx
-	for grub-devel@gnu.org; Tue, 08 Sep 2015 13:57:19 -0400
-Received: from userp1040.oracle.com ([156.151.31.81]:16470)
+	(envelope-from <grub-devel@iam.tj>) id 1ZZU2M-0006wu-4z
+	for grub-devel@gnu.org; Tue, 08 Sep 2015 21:19:02 -0400
+Received: from yes.iam.tj ([109.74.197.121]:43312 helo=iam.tj)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <konrad.wilk@oracle.com>) id 1ZZN8s-0007Iz-59
-	for grub-devel@gnu.org; Tue, 08 Sep 2015 13:57:14 -0400
-Received: from aserv0021.oracle.com (aserv0021.oracle.com [141.146.126.233])
-	by userp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
-	ESMTP id t88Hv6Fh020094
-	(version=TLSv1 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK);
-	Tue, 8 Sep 2015 17:57:07 GMT
-Received: from userv0122.oracle.com (userv0122.oracle.com [156.151.31.75])
-	by aserv0021.oracle.com (8.13.8/8.13.8) with ESMTP id t88Hv4EN017401
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=FAIL);
-	Tue, 8 Sep 2015 17:57:05 GMT
-Received: from abhmp0001.oracle.com (abhmp0001.oracle.com [141.146.116.7])
-	by userv0122.oracle.com (8.13.8/8.13.8) with ESMTP id t88Hv4Xp016341;
-	Tue, 8 Sep 2015 17:57:04 GMT
-Received: from l.oracle.com (/10.137.176.158)
-	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Tue, 08 Sep 2015 10:57:04 -0700
-Received: by l.oracle.com (Postfix, from userid 1000)
-	id B48986A4D6F; Tue,  8 Sep 2015 13:57:02 -0400 (EDT)
-Date: Tue, 8 Sep 2015 13:57:02 -0400
-From: Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>
-To: grub-devel@gnu.org, Andrei Borzenkov <arvidjaar@gmail.com>,
-	Leif Lindholm <leif.lindholm@linaro.org>,
-	Vladimir Serbinenko <phcoder@gmail.com>, Felix Zielcke <fzielcke@z-51.de>,
-	Paulo Flabiano Smorigo <pfsmorigo@linux.vnet.ibm.com>
-Subject: Re: Development practices?
-Message-ID: <20150908175702.GA20019@l.oracle.com>
-References: <20150903193429.GA19514@l.oracle.com>
+	(envelope-from <grub-devel@iam.tj>) id 1ZZU2L-0006vx-VH
+	for grub-devel@gnu.org; Tue, 08 Sep 2015 21:18:58 -0400
+Received: by iam.tj (Postfix, from userid 1013)
+	id 208D734107; Wed,  9 Sep 2015 02:18:55 +0100 (BST)
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: cryptodisk: teach =?UTF-8?Q?grub=5Fcryptodisk=5Finsert=28=29?=
+	=?UTF-8?Q?=20about=20partitions=20=28bug=20=23=34=35=38=38=39=29?=
+X-PHP-Originating-Script: 1013:rcmail.php
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20150903193429.GA19514@l.oracle.com>
-User-Agent: Mutt/1.5.23 (2014-03-12)
-X-Source-IP: aserv0021.oracle.com [141.146.126.233]
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
-X-Received-From: 156.151.31.81
+Content-Type: text/plain;
+ charset=UTF-8;
+ format=flowed
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 09 Sep 2015 02:18:55 +0100
+From: TJ <grub-devel@iam.tj>
+In-Reply-To: <55EF0EFB.5060103@gmail.com>
+References: <a46a1edd9b7d13bcde8779dfaf795cea@iam.tj>
+	<55EF0EFB.5060103@gmail.com>
+Message-ID: <fb1060aac2973a78f86dd4a39b1707d1@iam.tj>
+X-Sender: grub-devel@iam.tj
+User-Agent: Roundcube Webmail/RCMAIL_VERSION
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 109.74.197.121
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -58,43 +45,82 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 08 Sep 2015 17:57:20 -0000
+X-List-Received-Date: Wed, 09 Sep 2015 01:19:03 -0000
 
-On Thu, Sep 03, 2015 at 03:34:29PM -0400, Konrad Rzeszutek Wilk wrote:
-> Hey,
+On 08-09-2015 17:38, Vladimir '=CF=86-coder/phcoder' Serbinenko wrote:
+> On 06.09.2015 21:10, TJ wrote:
+>> https://savannah.gnu.org/bugs/index.php?45889
+>> +      if ((disk->partition && disk->partition->number =3D=3D
+>> dev->partition_number) ||
+>> +          (!disk->partition && dev->partition_number =3D=3D 0))
+>> +        return dev;
+> Please store and compare partition start, not parition number as the
+> same partition can be available several times through different=20
+> partiton
+> schemes under different numbers. Additionally this allows to use
+> get_partition_start which already has the logic of handling empty=20
+> partitions
 
-Expanding the circle, including folks on the To list.
+Done and tested. Works perfectly.
 
-Colin had answered some so snipping thouse out.
-> 
-> I've noticed a couple of things that the community seems
-> to be doing different than other open source projects and
-> was wondering why? And also how to conform to this (or perhaps
-> it is time to change?) so that ideas/releases/patches can move forward.
-> 
-.. snip..
-> 
->  - Some patches have been posted and hadn't much any architecture
->    feedback or review. I am referring to Daniel's multboot2
->    extensions and the ARM multiboot implementation for example.
-> 
->    Is that due to the tradition (not sure if that is the right
->    word) that there aren't enough reviewers so folks shouldn't
->    expect reviews?
-> 
-.. snip..
-> 
-> 
-> I don't know enough about the community (or the history) to
-> understand it but would very much appreciate input.
-> And if I have offended somebody with my questions + feeble
-> analysis: my deepest apologies - and please straighten me out!
-> 
-> 
-> From what I have gathered so far the not enough reviewers
-> is tied in folks being overworked - so there simply was no
-> point of posting on the mailing list as nobody had the time
-> to review it or test it properly?
-> 
-> [*1]: My background is in Linux kernel and Xen Project.
+------
+diff --git a/grub-core/disk/cryptodisk.c b/grub-core/disk/cryptodisk.c
+index 82a3dcb..f4cd81b 100644
+--- a/grub-core/disk/cryptodisk.c
++++ b/grub-core/disk/cryptodisk.c
+@@ -25,6 +25,7 @@
+  #include <grub/fs.h>
+  #include <grub/file.h>
+  #include <grub/procfs.h>
++#include <grub/partition.h>
+
+  #ifdef GRUB_UTIL
+  #include <grub/emu/hostdisk.h>
+@@ -718,6 +719,7 @@ grub_cryptodisk_insert (grub_cryptodisk_t newdev,=20
+const char *name,
+    newdev->id =3D last_cryptodisk_id++;
+    newdev->source_id =3D source->id;
+    newdev->source_dev_id =3D source->dev->id;
++  newdev->partition_start =3D grub_partition_get_start=20
+(source->partition);
+    newdev->next =3D cryptodisk_list;
+    cryptodisk_list =3D newdev;
+
+@@ -740,7 +742,9 @@ grub_cryptodisk_get_by_source_disk (grub_disk_t=20
+disk)
+    grub_cryptodisk_t dev;
+    for (dev =3D cryptodisk_list; dev !=3D NULL; dev =3D dev->next)
+      if (dev->source_id =3D=3D disk->id && dev->source_dev_id =3D=3D=20
+disk->dev->id)
+-      return dev;
++      if ((disk->partition && grub_partition_get_start=20
+(disk->partition) =3D=3D dev->partition_start) ||
++          (!disk->partition && dev->partition_start =3D=3D 0))
++        return dev;
+    return NULL;
+  }
+
+@@ -761,6 +765,7 @@ grub_cryptodisk_cheat_insert (grub_cryptodisk_t=20
+newdev, const char *name,
+    newdev->cheat_fd =3D GRUB_UTIL_FD_INVALID;
+    newdev->source_id =3D source->id;
+    newdev->source_dev_id =3D source->dev->id;
++  newdev->partition_start =3D grub_partition_get_start=20
+(source->partition);
+    newdev->id =3D last_cryptodisk_id++;
+    newdev->next =3D cryptodisk_list;
+    cryptodisk_list =3D newdev;
+diff --git a/include/grub/cryptodisk.h b/include/grub/cryptodisk.h
+index f2ad2a7..32f564a 100644
+--- a/include/grub/cryptodisk.h
++++ b/include/grub/cryptodisk.h
+@@ -97,6 +97,7 @@ struct grub_cryptodisk
+    grub_uint8_t rekey_key[64];
+    grub_uint64_t last_rekey;
+    int rekey_derived_size;
++  grub_disk_addr_t partition_start;
+  };
+  typedef struct grub_cryptodisk *grub_cryptodisk_t;
+
+
 
