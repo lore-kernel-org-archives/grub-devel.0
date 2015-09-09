@@ -1,38 +1,42 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ZZU2T-0006n0-4i
-	for mharc-grub-devel@gnu.org; Tue, 08 Sep 2015 21:19:05 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:35653)
+	id 1ZZULY-0003bZ-8m
+	for mharc-grub-devel@gnu.org; Tue, 08 Sep 2015 21:38:48 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:41117)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <grub-devel@iam.tj>) id 1ZZU2Q-0006lA-6m
-	for grub-devel@gnu.org; Tue, 08 Sep 2015 21:19:03 -0400
+	(envelope-from <mhw@netris.org>) id 1ZZULV-0003b5-IN
+	for grub-devel@gnu.org; Tue, 08 Sep 2015 21:38:46 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <grub-devel@iam.tj>) id 1ZZU2M-0006wu-4z
-	for grub-devel@gnu.org; Tue, 08 Sep 2015 21:19:02 -0400
-Received: from yes.iam.tj ([109.74.197.121]:43312 helo=iam.tj)
+	(envelope-from <mhw@netris.org>) id 1ZZULS-0000la-Bt
+	for grub-devel@gnu.org; Tue, 08 Sep 2015 21:38:45 -0400
+Received: from world.peace.net ([50.252.239.5]:57342)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <grub-devel@iam.tj>) id 1ZZU2L-0006vx-VH
-	for grub-devel@gnu.org; Tue, 08 Sep 2015 21:18:58 -0400
-Received: by iam.tj (Postfix, from userid 1013)
-	id 208D734107; Wed,  9 Sep 2015 02:18:55 +0100 (BST)
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: cryptodisk: teach =?UTF-8?Q?grub=5Fcryptodisk=5Finsert=28=29?=
-	=?UTF-8?Q?=20about=20partitions=20=28bug=20=23=34=35=38=38=39=29?=
-X-PHP-Originating-Script: 1013:rcmail.php
+	(envelope-from <mhw@netris.org>) id 1ZZULS-0000lW-8K
+	for grub-devel@gnu.org; Tue, 08 Sep 2015 21:38:42 -0400
+Received: from [10.1.10.32] (helo=yeeloong)
+	by world.peace.net with esmtpsa (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+	(Exim 4.72) (envelope-from <mhw@netris.org>)
+	id 1ZZULL-0002QT-Jj; Tue, 08 Sep 2015 21:38:35 -0400
+From: Mark H Weaver <mhw@netris.org>
+To: =?utf-8?Q?Vladimir_'=CF=86-coder=2Fphcoder'_Serbinenko?=
+	<phcoder@gmail.com>
+Subject: Re: [PATCH v2] Ensure that MIPS target code is compiled for the O32
+	ABI.
+References: <1440009323-8667-1-git-send-email-mhw@netris.org>
+	<55D6A36D.205@gmail.com> <876147ryhy.fsf@netris.org>
+	<55D99791.4080104@gmail.com> <87a8thuqmo.fsf_-_@netris.org>
+	<55EF16C0.6010703@gmail.com>
+Date: Tue, 08 Sep 2015 21:37:47 -0400
+In-Reply-To: <55EF16C0.6010703@gmail.com> ("Vladimir =?utf-8?Q?'=CF=86-cod?=
+	=?utf-8?Q?er=2Fphcoder'?=
+	Serbinenko"'s message of "Tue, 8 Sep 2015 10:11:28 -0700")
+Message-ID: <87egi8v0d0.fsf@netris.org>
+User-Agent: Gnus/5.13 (Gnus v5.13) Emacs/24.5 (gnu/linux)
 MIME-Version: 1.0
-Content-Type: text/plain;
- charset=UTF-8;
- format=flowed
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Wed, 09 Sep 2015 02:18:55 +0100
-From: TJ <grub-devel@iam.tj>
-In-Reply-To: <55EF0EFB.5060103@gmail.com>
-References: <a46a1edd9b7d13bcde8779dfaf795cea@iam.tj>
-	<55EF0EFB.5060103@gmail.com>
-Message-ID: <fb1060aac2973a78f86dd4a39b1707d1@iam.tj>
-X-Sender: grub-devel@iam.tj
-User-Agent: Roundcube Webmail/RCMAIL_VERSION
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 109.74.197.121
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6.x
+X-Received-From: 50.252.239.5
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -45,82 +49,36 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 09 Sep 2015 01:19:03 -0000
+X-List-Received-Date: Wed, 09 Sep 2015 01:38:46 -0000
 
-On 08-09-2015 17:38, Vladimir '=CF=86-coder/phcoder' Serbinenko wrote:
-> On 06.09.2015 21:10, TJ wrote:
->> https://savannah.gnu.org/bugs/index.php?45889
->> +      if ((disk->partition && disk->partition->number =3D=3D
->> dev->partition_number) ||
->> +          (!disk->partition && dev->partition_number =3D=3D 0))
->> +        return dev;
-> Please store and compare partition start, not parition number as the
-> same partition can be available several times through different=20
-> partiton
-> schemes under different numbers. Additionally this allows to use
-> get_partition_start which already has the logic of handling empty=20
-> partitions
+"Vladimir '=CF=86-coder/phcoder' Serbinenko" <phcoder@gmail.com> writes:
 
-Done and tested. Works perfectly.
+> On 23.08.2015 23:50, Mark H Weaver wrote:
+>> Include -mabi=3D32 in CFLAGS_PLATFORM and CCASFLAGS_PLATFORM to compile
+>> code for the O32 ABI when targetting MIPS, since the MIPS assembly code
+>> in GRUB assumes this.
+> Could you be more precise where we assume this?
 
-------
-diff --git a/grub-core/disk/cryptodisk.c b/grub-core/disk/cryptodisk.c
-index 82a3dcb..f4cd81b 100644
---- a/grub-core/disk/cryptodisk.c
-+++ b/grub-core/disk/cryptodisk.c
-@@ -25,6 +25,7 @@
-  #include <grub/fs.h>
-  #include <grub/file.h>
-  #include <grub/procfs.h>
-+#include <grub/partition.h>
+Well, to begin with, most of the MIPS assembly code in GRUB uses the
+MIPS register names such as $tN, $sN, $aN, $vN, etc.  Such code is
+rejected by the assembler unless the O32 ABI is being used, which makes
+sense since those names are based on the registers' roles in the O32
+ABI.
 
-  #ifdef GRUB_UTIL
-  #include <grub/emu/hostdisk.h>
-@@ -718,6 +719,7 @@ grub_cryptodisk_insert (grub_cryptodisk_t newdev,=20
-const char *name,
-    newdev->id =3D last_cryptodisk_id++;
-    newdev->source_id =3D source->id;
-    newdev->source_dev_id =3D source->dev->id;
-+  newdev->partition_start =3D grub_partition_get_start=20
-(source->partition);
-    newdev->next =3D cryptodisk_list;
-    cryptodisk_list =3D newdev;
+In addition, I guess that any MIPS assembly code in *.S that is called
+by C (or calls into C) will need to be adjusted to use the calling
+conventions of the ABI in use (N32 or N64).  There may be other issues
+as well; I haven't researched it.
 
-@@ -740,7 +742,9 @@ grub_cryptodisk_get_by_source_disk (grub_disk_t=20
-disk)
-    grub_cryptodisk_t dev;
-    for (dev =3D cryptodisk_list; dev !=3D NULL; dev =3D dev->next)
-      if (dev->source_id =3D=3D disk->id && dev->source_dev_id =3D=3D=20
-disk->dev->id)
--      return dev;
-+      if ((disk->partition && grub_partition_get_start=20
-(disk->partition) =3D=3D dev->partition_start) ||
-+          (!disk->partition && dev->partition_start =3D=3D 0))
-+        return dev;
-    return NULL;
-  }
+> Why not fix the assembly instead?
 
-@@ -761,6 +765,7 @@ grub_cryptodisk_cheat_insert (grub_cryptodisk_t=20
-newdev, const char *name,
-    newdev->cheat_fd =3D GRUB_UTIL_FD_INVALID;
-    newdev->source_id =3D source->id;
-    newdev->source_dev_id =3D source->dev->id;
-+  newdev->partition_start =3D grub_partition_get_start=20
-(source->partition);
-    newdev->id =3D last_cryptodisk_id++;
-    newdev->next =3D cryptodisk_list;
-    cryptodisk_list =3D newdev;
-diff --git a/include/grub/cryptodisk.h b/include/grub/cryptodisk.h
-index f2ad2a7..32f564a 100644
---- a/include/grub/cryptodisk.h
-+++ b/include/grub/cryptodisk.h
-@@ -97,6 +97,7 @@ struct grub_cryptodisk
-    grub_uint8_t rekey_key[64];
-    grub_uint64_t last_rekey;
-    int rekey_derived_size;
-+  grub_disk_addr_t partition_start;
-  };
-  typedef struct grub_cryptodisk *grub_cryptodisk_t;
+If someone wants to do that job, I'd be pleased, but I don't have time
+to do it.  I have too many other more important things to work on, and
+not enough time.  Too few people are working on non-Intel platforms,
+leaving most of the work on both the MIPS and ARMHF ports of GNU Guix to
+me.  Many other important packages still need to be fixed on both MIPS
+and ARMHF, whereas I have GRUB working well.
 
-
+     Regards,
+       Mark
 
