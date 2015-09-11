@@ -1,40 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Za6re-0007YA-NO
-	for mharc-grub-devel@gnu.org; Thu, 10 Sep 2015 14:46:30 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:33622)
+	id 1ZaP3L-0006wJ-HO
+	for mharc-grub-devel@gnu.org; Fri, 11 Sep 2015 10:11:47 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:52125)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <shaun.reitan@ndchost.com>) id 1Za6rb-0007Wn-Jg
-	for grub-devel@gnu.org; Thu, 10 Sep 2015 14:46:28 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1ZaP3I-0006tn-L5
+	for grub-devel@gnu.org; Fri, 11 Sep 2015 10:11:45 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <shaun.reitan@ndchost.com>) id 1Za6rX-0008EJ-E5
-	for grub-devel@gnu.org; Thu, 10 Sep 2015 14:46:27 -0400
-Received: from jade.ndchost.com ([204.10.36.36]:55068)
+	(envelope-from <arvidjaar@gmail.com>) id 1ZaP3E-00077u-LI
+	for grub-devel@gnu.org; Fri, 11 Sep 2015 10:11:44 -0400
+Received: from mail-la0-x22d.google.com ([2a00:1450:4010:c03::22d]:35612)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <shaun.reitan@ndchost.com>) id 1Za6rX-0008E5-6n
-	for grub-devel@gnu.org; Thu, 10 Sep 2015 14:46:23 -0400
-Received: from staff.ndchost.com ([204.10.36.76]:51884 helo=[10.1.0.100])
-	by jade.ndchost.com with esmtpsa (TLSv1:AES256-SHA:256) (Exim 4.85)
-	(envelope-from <shaun.reitan@ndchost.com>) id 1Za6rU-00041s-Pk
-	for grub-devel@gnu.org; Thu, 10 Sep 2015 11:46:20 -0700
-From: "Shaun Reitan" <shaun.reitan@ndchost.com>
-To: grub-devel@gnu.org
-Subject: PV-Grub2 works here but doesnt work their...
-Date: Thu, 10 Sep 2015 18:46:23 +0000
-Message-Id: <em8035b73b-6c6b-4805-ae95-1c9f9ed4f944@ndc-wkst-2>
-User-Agent: eM_Client/6.0.23181.0
-Mime-Version: 1.0
-Content-Type: multipart/alternative;
-	boundary="------=_MB4B910A20-82E1-4994-BC45-152EB4E86B60"
-X-AntiAbuse: This header was added to track abuse,
-	please include it with any abuse report
-X-AntiAbuse: Primary Hostname - jade.ndchost.com
-X-AntiAbuse: Original Domain - gnu.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - ndchost.com
-X-Get-Message-Sender-Via: jade.ndchost.com: authenticated_id:
-	shaun.reitan@ndchost.com
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6.x
-X-Received-From: 204.10.36.36
+	(envelope-from <arvidjaar@gmail.com>) id 1ZaP3E-00077e-DU
+	for grub-devel@gnu.org; Fri, 11 Sep 2015 10:11:40 -0400
+Received: by lagj9 with SMTP id j9so49526724lag.2
+	for <grub-devel@gnu.org>; Fri, 11 Sep 2015 07:11:39 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=subject:to:references:from:message-id:date:user-agent:mime-version
+	:in-reply-to:content-type:content-transfer-encoding;
+	bh=FZ8GMra7bed2/FB1s5mgzOZgaAHOQt1+7KMi3VyVDSU=;
+	b=XZcCAfbxhNgIDojL1vtffyU2i+1FW/JTKh3BHbskE0SJ2JuctpQe1rVv3niXrG469N
+	tCUNqP7dZYpDyzwHyDtXvAJkzM9OPyu7bDTosnjiACjYL9o6NSe49Ql/y9Bp139MUOas
+	WAPcxMODoXyWQZ/j+JTy+788fal/rufoVJ88qd+lM4BK+pIzuOh5Dws5t2NhDBz/gUMU
+	ZFquVHTaI/11a7QBeM+nc+N10KyHu6wnE945q7Swy1d6z8zV4U16o8sIHPlluVxgXX6Y
+	hNdREP9RJ5Yf1mupG3cbIIVwWer2eEslmjtey01/6gSLG8TxCq6zd5A+lBM3D2pzSRbH
+	T92Q==
+X-Received: by 10.152.6.201 with SMTP id d9mr10180402laa.66.1441980699218;
+	Fri, 11 Sep 2015 07:11:39 -0700 (PDT)
+Received: from [192.168.1.43] (ppp91-76-134-130.pppoe.mtu-net.ru.
+	[91.76.134.130])
+	by smtp.gmail.com with ESMTPSA id o1sm80948lag.22.2015.09.11.07.11.38
+	for <grub-devel@gnu.org>
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Fri, 11 Sep 2015 07:11:38 -0700 (PDT)
+Subject: Re: cryptodisk: teach grub_cryptodisk_insert() about partitions (bug
+	#45889)
+To: The development of GNU GRUB <grub-devel@gnu.org>
+References: <a46a1edd9b7d13bcde8779dfaf795cea@iam.tj>
+	<55EF0EFB.5060103@gmail.com> <fb1060aac2973a78f86dd4a39b1707d1@iam.tj>
+From: Andrei Borzenkov <arvidjaar@gmail.com>
+Message-ID: <55F2E119.8020302@gmail.com>
+Date: Fri, 11 Sep 2015 17:11:37 +0300
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
+	Thunderbird/38.2.0
+MIME-Version: 1.0
+In-Reply-To: <fb1060aac2973a78f86dd4a39b1707d1@iam.tj>
+Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2a00:1450:4010:c03::22d
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -47,167 +61,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 10 Sep 2015 18:46:28 -0000
+X-List-Received-Date: Fri, 11 Sep 2015 14:11:45 -0000
+
+09.09.2015 04:18, TJ пишет:
+> On 08-09-2015 17:38, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
+>> On 06.09.2015 21:10, TJ wrote:
+>>> https://savannah.gnu.org/bugs/index.php?45889
+>>> +      if ((disk->partition && disk->partition->number ==
+>>> dev->partition_number) ||
+>>> +          (!disk->partition && dev->partition_number == 0))
+>>> +        return dev;
+>> Please store and compare partition start, not parition number as the
+>> same partition can be available several times through different partiton
+>> schemes under different numbers. Additionally this allows to use
+>> get_partition_start which already has the logic of handling empty
+>> partitions
+>
+> Done and tested. Works perfectly.
+>
+
+Well, should not it also compare disk sizes (grub_disk_get_size)? Also 
+grub_partition_get_start cannot differentiate between full disk (start 
+== 0) and partition that starts at offset 0.
 
 
---------=_MB4B910A20-82E1-4994-BC45-152EB4E86B60
-Content-Type: text/plain; format=flowed; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-
-I posted this to the Xen Mailing Lists too but figured i should post=20
-here as well.
-
-We are experiencing a odd issue after we built grub2 support.  The image=
-=20
-we built works fine on some hosts and then just hangs on others.
-
-I built grub2 as follows...
--------------
-git clone http://git.savannah.gnu.org/cgit/grub.git
-cd  grub
-wget http://prgmr.com/~srn/grub2/xen-linux16.patch
-patch -p1 < xen-linux16.patch
-./autogen.sh
-./configure --target=3Dx86_64 --with-platform=3Dxen --prefix=3D/opt/grub2
-make
-make install
-export PATH=3D/opt/grub2/bin:/opt/grub2/sbin:$PATH
-
-Next I built the image as follows...
----------------
-cat > grub-bootstrap.cfg << EOF
-normal (memdisk)/grub.cfg
-EOF
-cat > grub.cfg << EOF
-for grubcfg in /boot/grub2/grub.cfg /boot/grub2/grub2.cfg=20
-/boot/grub/grub2.cfg /boot/grub/grub.cfg /grub2/grub2.cfg /grub/grub.cfg=
-=20
-/etc/grub2.cfg /etc/grub.cfg ; do
-    if search -s -f $grubcfg ; then
-       echo "Reading (${root}$grubcfg"
-       configfile $grubcfg
-    fi
-done
-EOF
-tar cf memdisk.tar grub.cfg
-/opt/grub2/bin/grub-mkimage -O x86_64-xen -c grub-bootstrap.cfg -m=20
-memdisk.tar -o grub2-x86_64 /opt/grub2/lib/grub/x86_64-xen/*.mod
-
-This works fine on some of our hosts, but then just seams to hang on=20
-others.  When starting the guest i see the following...
-
-[root@devhostxxx ~]# xm create -c /home/username/vs.config
-Using config file "/home/username/vs.config".
-Started domain username (id=3D34)
-                                  [root@devhostxxx ~]#
-
-Then it just hangs from their.
-
-These hosts are CentOS 6 using the CentOS-Xen RPMS. Hosts are running=20
-Xen version 4.4.1-8el6 and still using xend with xm commands
-
-
-Any idea what may be going on here? Or how i should go about debugging=20
-this issue?
-
---
-Shaun
---------=_MB4B910A20-82E1-4994-BC45-152EB4E86B60
-Content-Type: text/html; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-
-<HTML><HEAD>
-<STYLE id=3DeMClientCss>BLOCKQUOTE.cite {
-	PADDING-LEFT: 10px; MARGIN-LEFT: 5px; BORDER-LEFT: #cccccc 1px solid; PADD=
-ING-RIGHT: 0px; MARGIN-RIGHT: 0px
-}
-BLOCKQUOTE.cite2 {
-	MARGIN-TOP: 3px; PADDING-TOP: 0px; PADDING-LEFT: 10px; MARGIN-LEFT: 5px;=
- BORDER-LEFT: #cccccc 1px solid; PADDING-RIGHT: 0px; MARGIN-RIGHT: 0px
-}
-.plain PRE {
-	FONT-SIZE: 100%; FONT-FAMILY: monospace; WHITE-SPACE: pre-wrap; FONT-WEIGH=
-T: normal; FONT-STYLE: normal
-}
-.plain TT {
-	FONT-SIZE: 100%; FONT-FAMILY: monospace; WHITE-SPACE: pre-wrap; FONT-WEIGH=
-T: normal; FONT-STYLE: normal
-}
-A IMG {
-	BORDER-TOP: 0px; BORDER-RIGHT: 0px; BORDER-BOTTOM: 0px; BORDER-LEFT: 0px
-}
-.plain PRE {
-	FONT-SIZE: 12pt; FONT-FAMILY: Tahoma
-}
-.plain TT {
-	FONT-SIZE: 12pt; FONT-FAMILY: Tahoma
-}
-BODY {
-	FONT-SIZE: 12pt; FONT-FAMILY: Tahoma
-}
-</STYLE>
-</HEAD>
-<BODY>
-<DIV>I posted this to the Xen Mailing Lists too but figured i should post=
- here as well.&nbsp; </DIV>
-<DIV>&nbsp;</DIV>
-<DIV><SPAN id=3Dx1b558c0a47da47e991b43ad56ee40f84>
-<DIV>We are experiencing a odd issue after we built grub2 support.&nbsp;=
- The image we built works fine on some hosts and then just hangs on others.=
-</DIV>
-<DIV>&nbsp;</DIV>
-<DIV>I built grub2 as follows...</DIV>
-<DIV>-------------</DIV>
-<DIV>git clone <A href=3D"http://git.savannah.gnu.org/cgit/grub.git">http:/=
-/git.savannah.gnu.org/cgit/grub.git</A></DIV>
-<DIV>cd&nbsp; grub</DIV>
-<DIV>wget <A href=3D"http://prgmr.com/~srn/grub2/xen-linux16.patch">http://=
-prgmr.com/~srn/grub2/xen-linux16.patch</A></DIV>
-<DIV>patch -p1 &lt; xen-linux16.patch</DIV>
-<DIV>./autogen.sh</DIV>
-<DIV>./configure --target=3Dx86_64 --with-platform=3Dxen --prefix=3D/opt/gr=
-ub2</DIV>
-<DIV>make</DIV>
-<DIV>make install</DIV>
-<DIV>export PATH=3D/opt/grub2/bin:/opt/grub2/sbin:$PATH</DIV>
-<DIV>&nbsp;</DIV>
-<DIV>Next I built the image as follows...</DIV>
-<DIV>---------------</DIV>
-<DIV>cat &gt; grub-bootstrap.cfg &lt;&lt; EOF<BR>normal (memdisk)/grub.cfg<=
-BR>EOF<BR></DIV>
-<DIV>cat &gt; grub.cfg &lt;&lt; EOF<BR>for grubcfg in /boot/grub2/grub.cfg=
- /boot/grub2/grub2.cfg /boot/grub/grub2.cfg /boot/grub/grub.cfg /grub2/grub=
-2.cfg /grub/grub.cfg /etc/grub2.cfg /etc/grub.cfg ; do<BR>&nbsp;&nbsp; if=
- search -s -f $grubcfg ; then<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; echo "Readi=
-ng (${root}$grubcfg"<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; configfile $grubcfg<=
-BR>&nbsp;&nbsp; fi<BR>done<BR>EOF<BR></DIV>
-<DIV>tar cf memdisk.tar grub.cfg<BR>/opt/grub2/bin/grub-mkimage -O x86_64-x=
-en -c grub-bootstrap.cfg -m memdisk.tar -o grub2-x86_64 /opt/grub2/lib/grub=
-/x86_64-xen/*.mod<BR></DIV>
-<DIV>&nbsp;</DIV>
-<DIV>This works fine on some of our hosts, but then just seams to hang on=
- others.&nbsp; When starting the guest i see the following...</DIV>
-<DIV>&nbsp;</DIV>
-<DIV>[root@devhostxxx ~]# xm create -c /home/username/vs.config<BR>Using=
- config file "/home/username/vs.config".<BR>Started domain&nbsp;username=
- (id=3D34)<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&=
-nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbs=
-p;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [root@devhostxxx=
- ~]#<BR></DIV>
-<DIV>&nbsp;</DIV>
-<DIV>Then it just hangs from their.</DIV>
-<DIV>&nbsp;</DIV>
-<DIV>These hosts are CentOS 6 using the CentOS-Xen RPMS. Hosts are running=
- Xen version 4.4.1-8el6 and still using xend with xm commands</DIV>
-<DIV>&nbsp;</DIV>
-<DIV>&nbsp;</DIV>
-<DIV>Any idea what may be going on here? Or how i should go about debugging=
- this issue?</DIV>
-<DIV>&nbsp;</DIV>
-<DIV id=3Dsignature_old>
-<DIV style=3D"FONT-SIZE: 12pt; FONT-FAMILY: Tahoma">
-<DIV>--</DIV>
-<DIV>Shaun</DIV></DIV></DIV></SPAN></DIV></BODY></HTML>
---------=_MB4B910A20-82E1-4994-BC45-152EB4E86B60--
 
 
