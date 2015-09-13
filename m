@@ -1,60 +1,40 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ZaU3P-00078w-Fc
-	for mharc-grub-devel@gnu.org; Fri, 11 Sep 2015 15:32:11 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:55895)
+	id 1ZaxFh-0005RY-D4
+	for mharc-grub-devel@gnu.org; Sat, 12 Sep 2015 22:42:49 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:48431)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <prvs=669626dc5b=jbacik@fb.com>) id 1ZaU3N-00075V-RU
-	for grub-devel@gnu.org; Fri, 11 Sep 2015 15:32:10 -0400
+	(envelope-from <mhw@netris.org>) id 1ZaxFf-0005RM-HK
+	for grub-devel@gnu.org; Sat, 12 Sep 2015 22:42:48 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <prvs=669626dc5b=jbacik@fb.com>) id 1ZaU3I-0001R8-TB
-	for grub-devel@gnu.org; Fri, 11 Sep 2015 15:32:09 -0400
-Received: from mx0a-00082601.pphosted.com ([67.231.145.42]:27247)
+	(envelope-from <mhw@netris.org>) id 1ZaxFa-0000HH-Gg
+	for grub-devel@gnu.org; Sat, 12 Sep 2015 22:42:47 -0400
+Received: from world.peace.net ([50.252.239.5]:56035)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <prvs=669626dc5b=jbacik@fb.com>) id 1ZaU3I-0001Qm-L0
-	for grub-devel@gnu.org; Fri, 11 Sep 2015 15:32:04 -0400
-Received: from pps.filterd (m0044010 [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.14.5/8.14.5) with SMTP id
-	t8BJ07pO013024; Fri, 11 Sep 2015 12:08:34 -0700
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=fb.com;
-	h=subject : to : references
-	: from : message-id : date : mime-version : in-reply-to : content-type
-	: content-transfer-encoding; s=facebook;
-	bh=uTjkRjlJTUZmoYB3oa5xSR4cBaUyJQVRLRVoYiRRfpE=;
-	b=P1UIcSNjarrDo3VfYGwDyssty70Bz6TO6ILknZ3HkjQ71GqsfZbNQSr9QQIQfw7aP45t
-	L/QA1cEYPf0DUK1F+baGOnG7qaZ5H6btSAH4jxIOby3NVP9nPT/urzKRXC6v2H1mS0iW
-	Yoy1x3sur5PG1p3C4QI8dvEZVihKh9rqtBM= 
-Received: from mail.thefacebook.com ([199.201.64.23])
-	by mx0a-00082601.pphosted.com with ESMTP id 1wv3mp0fcu-1
-	(version=TLSv1/SSLv3 cipher=AES128-SHA bits=128 verify=NOT);
-	Fri, 11 Sep 2015 12:08:34 -0700
-Received: from localhost.localdomain (192.168.52.123) by mail.thefacebook.com
-	(192.168.16.23) with Microsoft SMTP Server (TLS) id 14.3.248.2;
-	Fri, 11 Sep 2015 12:08:32 -0700
-Subject: Re: [PATCH] efinet: retransmit if our device is busy
-To: Andrei Borzenkov <arvidjaar@gmail.com>, The development of GNU GRUB
-	<grub-devel@gnu.org>, <kernel-team@fb.com>
-References: <1441042475-4916-1-git-send-email-jbacik@fb.com>
-	<55F30604.90202@gmail.com>
-From: Josef Bacik <jbacik@fb.com>
-Message-ID: <55F326AD.1000509@fb.com>
-Date: Fri, 11 Sep 2015 15:08:29 -0400
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
-	Thunderbird/38.1.0
+	(envelope-from <mhw@netris.org>) id 1ZaxFa-0000HB-D1
+	for grub-devel@gnu.org; Sat, 12 Sep 2015 22:42:42 -0400
+Received: from c-98-217-13-77.hsd1.ma.comcast.net ([98.217.13.77]
+	helo=yeeloong)
+	by world.peace.net with esmtpsa (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+	(Exim 4.72) (envelope-from <mhw@netris.org>)
+	id 1ZaxFT-0005rs-5i; Sat, 12 Sep 2015 22:42:35 -0400
+From: Mark H Weaver <mhw@netris.org>
+To: Andrei Borzenkov <arvidjaar@gmail.com>
+Subject: Re: [PATCH] Ensure that MIPS target code is compiled for the O32 ABI.
+References: <1440009323-8667-1-git-send-email-mhw@netris.org>
+	<55D6A36D.205@gmail.com> <876147ryhy.fsf@netris.org>
+	<55DAC58C.1030105@gmail.com> <87si79nmp3.fsf@netris.org>
+	<55DAD1F9.7080302@gmail.com> <55DAE394.6030306@gmail.com>
+	<87mvxfp6y8.fsf@netris.org> <55F2EDF4.4040207@gmail.com>
+Date: Sat, 12 Sep 2015 22:41:30 -0400
+In-Reply-To: <55F2EDF4.4040207@gmail.com> (Andrei Borzenkov's message of "Fri, 
+	11 Sep 2015 18:06:28 +0300")
+Message-ID: <87a8srjb1h.fsf@netris.org>
+User-Agent: Gnus/5.13 (Gnus v5.13) Emacs/24.5 (gnu/linux)
 MIME-Version: 1.0
-In-Reply-To: <55F30604.90202@gmail.com>
-Content-Type: text/plain; charset="utf-8"; format=flowed
-X-Originating-IP: [192.168.52.123]
-X-Proofpoint-Spam-Reason: safe
-X-FB-Internal: Safe
-X-Proofpoint-Virus-Version: vendor=fsecure engine=2.50.10432:5.14.151, 1.0.33,
-	0.0.0000
-	definitions=2015-09-11_08:2015-09-11, 2015-09-11,
-	1970-01-01 signatures=0
-Content-Transfer-Encoding: quoted-printable
-X-MIME-Autoconverted: from 8bit to quoted-printable by
-	mx0a-00082601.pphosted.com id t8BJ07pO013024
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x
-X-Received-From: 67.231.145.42
+Content-Type: text/plain
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6.x
+X-Received-From: 50.252.239.5
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -67,32 +47,62 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 11 Sep 2015 19:32:10 -0000
+X-List-Received-Date: Sun, 13 Sep 2015 02:42:48 -0000
 
-On 09/11/2015 12:49 PM, Andrei Borzenkov wrote:
-> 31.08.2015 20:34, Josef Bacik =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
->> When I fixed the txbuf handling I ripped out the retransmission code
->> since it
->> was flooding our network when we had the buggy behavior.  Turns out
->> this was too
->> heavy handed as we can still have transient tx timeouts.  So instead
->> make sure
->> we retry our transmission once per timeout.  This way we can deal with
->> transient
->> transmission problems without flooding the box.  This fixes an issue
->> we were
->> seeing in production.  Thanks,
+Andrei Borzenkov <arvidjaar@gmail.com> writes:
+
+>> ld: /tmp/conftest-efc530.o: compiled for a big endian system and target is little endian
+>> ld: /tmp/conftest-efc530.o: endianness incompatible with that of the selected emulation
+>
+> This is the same problem we had on powerpc. Your binutils are set to
+> use little-endian output by default; we need to explicitly enable
+> either big or little endian in this case as well. Could you try
+> attached patch to verify?
+
+I'm glad to report that with your new patch, GRUB successfully builds on
+GuixSD mips64el with TARGET_CC=clang.  I haven't yet tried booting it
+though.
+
+>> Your patch works for me with gcc, although config.log shows this warning
+>> when building the test program in your new code with the correct flags
+>> for gcc (-mabi=32):
+>>
+>>    ld: warning: cannot find entry symbol __start; defaulting to 00000000004000d0
 >>
 >
-> You mean you get timeout in efi send_card_buffer, not higher level? Tha=
-t
-> sounds like something steals completion status. Could you send lsefi
-> after network interface was opened?
+> Well, I just reused existing checks in this case; we worry about it later.
 
-No i get a timeout at a higher level.  We try to transmit, we never get=20
-the txbuf thing from getstatus, and we never redo the transmit.  This=20
-just adds the retransmit back in.  Thanks,
+Okay.  I guess the name of the start symbol depends on the platform and
+linker.  E.g. boot/mips/loongson/fwstart.S has this:
 
-Josef
+--8<---------------cut here---------------start------------->8---
+	.global start,_start,__start
+start:
+_start:
+__start:	
+--8<---------------cut here---------------end--------------->8---
 
+Other platforms have only '_start', or both 'start' and '_start'.
+
+>> I also worry that linking an O32 executable might be fragile on a pure
+>> non-multilib N32 system such as GNU Guix, where we lack even the gcc
+>> runtime library (libgcc_s) for O32.  For now it seems to work, but I
+>> wonder if it might be more robust to do the test compilation with -c and
+>> -freestanding?
+>>
+>
+> It is using -nostdlib; is it not enough?
+
+The warning above makes me doubt the portability and future-proofness of
+the link step of this test.  This problem could be avoided entirely by
+omitting the link step.  The link step serves no purpose in this test,
+and is a potential source of portability problems.
+
+Having said that, if you prefer to keep the link step, I guess it will
+probably be okay in practice to define 'start', '_start', and '__start'
+as above.  Do as you think best.
+
+Thanks for you help.
+
+      Mark
 
