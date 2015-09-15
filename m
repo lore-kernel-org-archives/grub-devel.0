@@ -1,52 +1,33 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ZbmVC-0005PT-6V
-	for mharc-grub-devel@gnu.org; Tue, 15 Sep 2015 05:26:14 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:46774)
+	id 1Zbvad-0005Hj-6m
+	for mharc-grub-devel@gnu.org; Tue, 15 Sep 2015 15:08:27 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:55355)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <ignat@cloudflare.com>) id 1ZbmV9-0005JF-Bx
-	for grub-devel@gnu.org; Tue, 15 Sep 2015 05:26:12 -0400
+	(envelope-from <contact@autoboot.org>) id 1ZbvaW-0005Gi-UB
+	for grub-devel@gnu.org; Tue, 15 Sep 2015 15:08:25 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <ignat@cloudflare.com>) id 1ZbmV8-0007ex-Ey
-	for grub-devel@gnu.org; Tue, 15 Sep 2015 05:26:11 -0400
-Received: from mail-yk0-x22d.google.com ([2607:f8b0:4002:c07::22d]:34251)
+	(envelope-from <contact@autoboot.org>) id 1ZbvaT-0003zW-Mr
+	for grub-devel@gnu.org; Tue, 15 Sep 2015 15:08:20 -0400
+Received: from alpheca.uberspace.de ([185.26.156.48]:43026)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <ignat@cloudflare.com>) id 1ZbmV8-0007dq-2z
-	for grub-devel@gnu.org; Tue, 15 Sep 2015 05:26:10 -0400
-Received: by ykdg206 with SMTP id g206so178993100ykd.1
-	for <grub-devel@gnu.org>; Tue, 15 Sep 2015 02:26:08 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cloudflare.com; s=google;
-	h=mime-version:date:message-id:subject:from:to:content-type;
-	bh=tSz83sFatMydtWiF8axfGzhkS5kcKWXLnk6BOGwAldU=;
-	b=mRL4b0JJzBNt8P9gGTpxA26i0fO2lza9orBN7DOst6AR3JKMnZFXOcRKL2T209zprv
-	rMJ26tF7/nf2+mT//kMjN/Y0/gbBqttXm0JOwkDvAifvhQsSs08u8iZiNktu/qlKhasm
-	lHcq1pqFImeF1PXY0CNbC0IkMUE1Gy2gREu58=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20130820;
-	h=x-gm-message-state:mime-version:date:message-id:subject:from:to
-	:content-type;
-	bh=tSz83sFatMydtWiF8axfGzhkS5kcKWXLnk6BOGwAldU=;
-	b=lCAm0iKzRQy4BWqnxZsl8HpWzSO+0F8MXIvneWAiHcJAidCD5rp9zAZ5Q0Dp9mEF3V
-	nFe6J6U5xmmk7s+0YloFzOxsv8HkD7X3cHW+Gj2mzyi0OAfwJCWY0mxoo6UTLX2M2X7o
-	Qg/+06NVJ1h9dCXchx7w8VHkM6cWtC4Opb9LOAxDsImKdksh9pe3Go2MHsEYcejLusZF
-	JMptCvfiN9U4XgAl+nhDelSFkpzCiK2PMJHn5yYBxlQYhcikn8ETCpzHELr+6m0489R8
-	Jz8TDWu7y5q36dSKtmzA+YkIxwdbSTy68NmOOOrHOJtq5yLOMY/F/zPMI1POvf2gBQmm
-	HQmw==
-X-Gm-Message-State: ALoCoQkt5tybLTJQXAw1GMxXwKw95oZwl40p0QctRVPnyAOprDU972kR3Ihk8YYSClZVyps0+It4
-MIME-Version: 1.0
-X-Received: by 10.170.54.197 with SMTP id 188mr19481708ykw.123.1442309168585; 
-	Tue, 15 Sep 2015 02:26:08 -0700 (PDT)
-Received: by 10.13.231.196 with HTTP; Tue, 15 Sep 2015 02:26:08 -0700 (PDT)
-Date: Tue, 15 Sep 2015 10:26:08 +0100
-Message-ID: <CALrw=nFqaCAEu2dLyCjYrFP94DygbBW-6m9QTdSep7nwwHfoOQ@mail.gmail.com>
-Subject: efi: add a command to read efi variables from shell and configuration
-	files
-From: Ignat Korchagin <ignat@cloudflare.com>
+	(envelope-from <contact@autoboot.org>) id 1ZbvaT-0003zS-EV
+	for grub-devel@gnu.org; Tue, 15 Sep 2015 15:08:17 -0400
+Received: (qmail 10162 invoked from network); 15 Sep 2015 19:08:14 -0000
+Received: from localhost (HELO 127.0.0.1) (127.0.0.1)
+	by alpheca.uberspace.de with SMTP; 15 Sep 2015 19:08:14 -0000
+Subject: Re: Fwd: LVM/BTRFS on LUKS unreadable
 To: grub-devel@gnu.org
-Content-Type: multipart/mixed; boundary=001a113a6b76a6d123051fc5c55d
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2607:f8b0:4002:c07::22d
+References: <55DDF9BB.8050503@autoboot.org>
+From: Klemens Nanni <contact@autoboot.org>
+X-Enigmail-Draft-Status: N1110
+Message-ID: <55F86C9B.6090901@autoboot.org>
+Date: Tue, 15 Sep 2015 19:08:11 +0000
+MIME-Version: 1.0
+In-Reply-To: <55DDF9BB.8050503@autoboot.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
+X-Received-From: 185.26.156.48
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -59,140 +40,127 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 15 Sep 2015 09:26:12 -0000
+X-List-Received-Date: Tue, 15 Sep 2015 19:08:25 -0000
 
---001a113a6b76a6d123051fc5c55d
-Content-Type: multipart/alternative; boundary=001a113a6b76a6d118051fc5c55b
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
 
---001a113a6b76a6d118051fc5c55b
-Content-Type: text/plain; charset=UTF-8
+I tried this again out of curiosity, but instead of just reformatting
+the test disk I wiped the header first using
+	$ head -c 3145728 /dev/urandom > /dev/sdb
 
-Would like to add a command for reading EFI variables from command line or
-config files to make following scenario possible in grub.cfg:
+before setting up the disk as already described (BTRFS on LUKS). This
+time, still using the same GRUB installation, I was able to decrypt,
+mount and read files from the disk having it connected via USB.
 
-# check whether Secure Boot is enabled
-get_efivar -t uint8 SecureBoot efi_secure_boot
+This seems very odd to me but also indicates that the issue does not
+neccessarily have to be with GRUB but (re)formatting the disk.
 
-if [ $efi_secure_boot = 1 ]; then
-# secure boot is enabled, boot our secure OS
-elif
-# secure boot is disabled: enable it, boot insecure OS etc
-fi
+Since I now had multiple working as well as non working set ups on the
+same machine using the same GRUB installation, it would be helpful get
+some feedback from other people/user/set ups.
 
---001a113a6b76a6d118051fc5c55b
-Content-Type: text/html; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Klemens Nanni:
+> -------- Forwarded Message -------- Subject: LVM/BTRFS on LUKS
+> unreadable Date: Mon, 17 Aug 2015 23:24:32 +0000 From: Autoboot
+> <contact@autoboot.org> To: bug-grub@gnu.org
+> 
+> Hello,
+> 
+> GRUB 2.02~beta2 as of commit
+> afd0f21b2027310fda52b00ac1b964041d39a363 used as autoboot payload
+> on a ThinkPad X201 here.
+> 
+> After setting up LVM on LUKS and writing random test files on the
+> disk, GRUB2 opens the disk but cannot read it's content at
+> (crypto0).
+> 
+> Disk setup: $ cryptsetup luksFormat /dev/sdb $ cryptsetup open
+> /dev/sdb test $ pvcreate /dev/mapper/test $ vgcreate test
+> /dev/mapper/test $ lvcreate test -L 50G -n root $ mkfs.ext4 -L
+> test_root /dev/mapper/test-root $ mount /dev/mapper/test-root /mnt 
+> $ dd if=/dev/urandom bs=1M count=20M of=/mnt/20M
+> 
+> GRUB Shell: (all modules incl. lvm properly loaded) $ cryptomount
+> (ahci0) [...] Slot 0 opened
+> 
+> $ cat (proc)/luks_script luks_mount <hexcode> 4096 aes-xts-plain
+> <other hexcode>
+> 
+> $ ls (proc) (memdisk) (cbfsdisk) (crypto0) (ahci0)
+> 
+> $ ls -l [...] Device ahci0: No known Filesystem detected [...] 
+> Device crypto0: Filesystem cannot be accessed
+> 
+> $ debug=cryptodisk
+> 
+> $ ls (crypto0) disk/cryptodisk.c:531: Opening device crypto0 error:
+> disk `crypto0' not found.
+> 
+> 
+> The same happens when replacing LVM with BTRFS, both disk setups
+> can be mounted but are read fine from userspace, though. I set up
+> the disk on two different machines to make sure, but with no
+> avail.
+> 
+> Note that this setup does not have any MBR/GPT at all, LUKS and 
+> LVM/BTRFS both use raw device paths since they are capable of
+> completely replacing partition tables.
+> 
+> I tried manually opening one of my actual installation disks (/boot
+> on sda1, LVM on LUKS on sda2) the same way, but with no avail. Note
+> that this disk gets booted every day using the very same X201, so
+> it's definetely a GRUB2 problem.
+> 
+> Setting up the test disk exactly like shown above but without
+> encryption (LVM on raw device /dev/sdb) works, I can successfully
+> read it's content in GRUB
+> 
+> $ ls [...] (lvm/test-root)
+> 
+> $ ls (test/lvm-root)/ lost+found 20M
+> 
+> which seems to make it an issue with cryptomount only. To further 
+> verify it's not the test disk being incorrectly read by GRUB, I 
+> "wiped" it by running $ cryptsetup luksFormat -c serpent /dev/sdb <
+> open LUKS, create LVM/BTRFS, mount, write data > < test in GRUB
+> shell >
+> 
+> since writing zeros or random data using $ dd
+> if=/dev/(zero|urandom) bs=1M /dev/sdb
+> 
+> to the device results in the same state as encrypting it with
+> another cipher rendering all old data look random as well (correct
+> me if I'm wrong). Still the same behaviour.
+> 
+> Has anyone else experiences this before? I don't know what to do,
+> any help is highly appreciated.
+> 
+> 
+> Regards, Klemens Nanni (kl3 on IRC)
+> 
+> 
 
-<div dir=3D"ltr">Would like to add a command for reading EFI variables from=
- command line or config files to make following scenario possible in grub.c=
-fg:<div><br></div><div>
+- -- 
+Encrypt your messages using GNUPG if you can - nobody likes snoopers!
+For more detailed information, look at the FSF's Email Self-Defense
+Guideguide under https://emailselfdefense.fsf.org
+Autoboot Key ID: 0xB375A7EE | fingerprint: 6D43 AB28 A92C 9278 E8F8
+40A9 0A3A 37D8 B375 A7EE
+-----BEGIN PGP SIGNATURE-----
 
-
-
-
-
-
-
-<p class=3D""><span class=3D""># check whether Secure Boot is enabled <br>
-get_efivar -t uint8 SecureBoot efi_secure_boot <br>
-</span></p>
-<p class=3D""><span class=3D"">if [ $efi_secure_boot =3D 1 ]; then <br>
-# secure boot is enabled, boot our secure OS <br>
-elif <br>
-# secure boot is disabled: enable it, boot insecure OS etc <br>
-fi=C2=A0</span></p><p class=3D""><span class=3D""><br></span></p><p class=
-=3D""><span class=3D""><br></span></p></div></div>
-
---001a113a6b76a6d118051fc5c55b--
---001a113a6b76a6d123051fc5c55d
-Content-Type: application/octet-stream; name="grub2.patch"
-Content-Disposition: attachment; filename="grub2.patch"
-Content-Transfer-Encoding: base64
-X-Attachment-Id: f_iel5mtvv0
-
-ZGlmZiAtLWdpdCBhL2dydWItY29yZS9NYWtlZmlsZS5jb3JlLmRlZiBiL2dydWItY29yZS9NYWtl
-ZmlsZS5jb3JlLmRlZgppbmRleCA5NzY0Y2QyLi40OWZhM2VjIDEwMDY0NAotLS0gYS9ncnViLWNv
-cmUvTWFrZWZpbGUuY29yZS5kZWYKKysrIGIvZ3J1Yi1jb3JlL01ha2VmaWxlLmNvcmUuZGVmCkBA
-IC03MjgsNiArNzI4LDEyIEBAIG1vZHVsZSA9IHsKIH07CiAKIG1vZHVsZSA9IHsKKyAgbmFtZSA9
-IGVmaXZhcjsKKyAgZWZpID0gY29tbWFuZHMvZWZpL2VmaXZhci5jOworICBlbmFibGUgPSBlZmk7
-Cit9OworCittb2R1bGUgPSB7CiAgIG5hbWUgPSBibG9ja2xpc3Q7CiAgIGNvbW1vbiA9IGNvbW1h
-bmRzL2Jsb2NrbGlzdC5jOwogfTsKZGlmZiAtLWdpdCBhL2dydWItY29yZS9jb21tYW5kcy9lZmkv
-ZWZpdmFyLmMgYi9ncnViLWNvcmUvY29tbWFuZHMvZWZpL2VmaXZhci5jCm5ldyBmaWxlIG1vZGUg
-MTAwNjQ0CmluZGV4IDAwMDAwMDAuLmNhMjA2ZWIKLS0tIC9kZXYvbnVsbAorKysgYi9ncnViLWNv
-cmUvY29tbWFuZHMvZWZpL2VmaXZhci5jCkBAIC0wLDAgKzEsMTQ2IEBACisvKiBlZml2YXIuYyAt
-IFJlYWQgRUZJIGdsb2JhbCB2YXJpYWJsZXMuICovCisvKgorICogIEdSVUIgIC0tICBHUmFuZCBV
-bmlmaWVkIEJvb3Rsb2FkZXIKKyAqICBDb3B5cmlnaHQgKEMpIDIwMTUgRnJlZSBTb2Z0d2FyZSBG
-b3VuZGF0aW9uLCBJbmMuCisgKiAgQ29weXJpZ2h0IChDKSAyMDE1IENsb3VkRmxhcmUsIEluYy4K
-KyAqCisgKiAgR1JVQiBpcyBmcmVlIHNvZnR3YXJlOiB5b3UgY2FuIHJlZGlzdHJpYnV0ZSBpdCBh
-bmQvb3IgbW9kaWZ5CisgKiAgaXQgdW5kZXIgdGhlIHRlcm1zIG9mIHRoZSBHTlUgR2VuZXJhbCBQ
-dWJsaWMgTGljZW5zZSBhcyBwdWJsaXNoZWQgYnkKKyAqICB0aGUgRnJlZSBTb2Z0d2FyZSBGb3Vu
-ZGF0aW9uLCBlaXRoZXIgdmVyc2lvbiAzIG9mIHRoZSBMaWNlbnNlLCBvcgorICogIChhdCB5b3Vy
-IG9wdGlvbikgYW55IGxhdGVyIHZlcnNpb24uCisgKgorICogIEdSVUIgaXMgZGlzdHJpYnV0ZWQg
-aW4gdGhlIGhvcGUgdGhhdCBpdCB3aWxsIGJlIHVzZWZ1bCwKKyAqICBidXQgV0lUSE9VVCBBTlkg
-V0FSUkFOVFk7IHdpdGhvdXQgZXZlbiB0aGUgaW1wbGllZCB3YXJyYW50eSBvZgorICogIE1FUkNI
-QU5UQUJJTElUWSBvciBGSVRORVNTIEZPUiBBIFBBUlRJQ1VMQVIgUFVSUE9TRS4gIFNlZSB0aGUK
-KyAqICBHTlUgR2VuZXJhbCBQdWJsaWMgTGljZW5zZSBmb3IgbW9yZSBkZXRhaWxzLgorICoKKyAq
-ICBZb3Ugc2hvdWxkIGhhdmUgcmVjZWl2ZWQgYSBjb3B5IG9mIHRoZSBHTlUgR2VuZXJhbCBQdWJs
-aWMgTGljZW5zZQorICogIGFsb25nIHdpdGggR1JVQi4gIElmIG5vdCwgc2VlIDxodHRwOi8vd3d3
-LmdudS5vcmcvbGljZW5zZXMvPi4KKyAqLworCisjaW5jbHVkZSA8Z3J1Yi90eXBlcy5oPgorI2lu
-Y2x1ZGUgPGdydWIvbW0uaD4KKyNpbmNsdWRlIDxncnViL21pc2MuaD4KKyNpbmNsdWRlIDxncnVi
-L2VmaS9hcGkuaD4KKyNpbmNsdWRlIDxncnViL2VmaS9lZmkuaD4KKyNpbmNsdWRlIDxncnViL2V4
-dGNtZC5oPgorI2luY2x1ZGUgPGdydWIvZW52Lmg+CisKK0dSVUJfTU9EX0xJQ0VOU0UgKCJHUEx2
-MysiKTsKKworc3RhdGljIGNvbnN0IHN0cnVjdCBncnViX2FyZ19vcHRpb24gb3B0aW9uc1tdID0g
-eworICB7InR5cGUiLCAndCcsIEdSVUJfQVJHX09QVElPTl9PUFRJT05BTCwgTl8oIlBhcnNlIEVG
-SV9WQVIgYXMgc3BlY2lmaWMgdHlwZSAoaGV4LCB1aW50OCwgc3RyaW5nKS4gRGVmYXVsdDogaGV4
-LiIpLCBOXygiVFlQRSIpLCBBUkdfVFlQRV9TVFJJTkd9LAorICB7MCwgMCwgMCwgMCwgMCwgMH0K
-K307CisKK2VudW0gZWZpX3Zhcl90eXBlCisgIHsKKyAgICBFRklfVkFSX1NUUklORyA9IDAsCisg
-ICAgRUZJX1ZBUl9VSU5UOCwKKyAgICBFRklfVkFSX0hFWCwKKyAgICBFRklfVkFSX0lOVkFMSUQg
-PSAtMQorICB9OworCitzdGF0aWMgZW51bSBlZmlfdmFyX3R5cGUKK3BhcnNlX2VmaV92YXJfdHlw
-ZSAoY29uc3QgY2hhciAqdHlwZSkKK3sKKyAgaWYgKCFncnViX3N0cm5jbXAgKHR5cGUsICJzdHJp
-bmciLCBzaXplb2YoInN0cmluZyIpKSkKKyAgICByZXR1cm4gRUZJX1ZBUl9TVFJJTkc7CisKKyAg
-aWYgKCFncnViX3N0cm5jbXAgKHR5cGUsICJ1aW50OCIsIHNpemVvZigidWludDgiKSkpCisgICAg
-cmV0dXJuIEVGSV9WQVJfVUlOVDg7CisKKyAgaWYgKCFncnViX3N0cm5jbXAgKHR5cGUsICJoZXgi
-LCBzaXplb2YoImhleCIpKSkKKyAgICByZXR1cm4gRUZJX1ZBUl9IRVg7CisKKyAgcmV0dXJuIEVG
-SV9WQVJfSU5WQUxJRDsKK30KKworc3RhdGljIGdydWJfZXJyX3QKK2dydWJfY21kX2dldF9lZmlf
-dmFyIChzdHJ1Y3QgZ3J1Yl9leHRjbWRfY29udGV4dCAqY3R4dCwKKwkJICBpbnQgYXJnYywgY2hh
-ciAqKmFyZ3MpCit7CisgIHN0cnVjdCBncnViX2FyZ19saXN0ICpzdGF0ZSA9IGN0eHQtPnN0YXRl
-OworICBncnViX2Vycl90IHN0YXR1czsKKyAgdm9pZCAqZWZpX3ZhciA9IE5VTEw7CisgIGdydWJf
-c2l6ZV90IGVmaV92YXJfc2l6ZSA9IDA7CisgIGVudW0gZWZpX3Zhcl90eXBlIGVmaV90eXBlID0g
-RUZJX1ZBUl9IRVg7CisgIGdydWJfZWZpX2d1aWRfdCBnbG9iYWwgPSBHUlVCX0VGSV9HTE9CQUxf
-VkFSSUFCTEVfR1VJRDsKKyAgY2hhciAqZW52X3ZhciA9IE5VTEw7CisgIGdydWJfc2l6ZV90IGk7
-CisKKyAgaWYgKDIgIT0gYXJnYykKKyAgICByZXR1cm4gZ3J1Yl9lcnJvciAoR1JVQl9FUlJfQkFE
-X0FSR1VNRU5ULCBOXygidHdvIGFyZ3VtZW50cyBleHBlY3RlZCIpKTsKKworICBpZiAoc3RhdGVb
-MF0uc2V0KQorICAgIGVmaV90eXBlID0gcGFyc2VfZWZpX3Zhcl90eXBlIChzdGF0ZVswXS5hcmcp
-OworCisgIGlmIChFRklfVkFSX0lOVkFMSUQgPT0gZWZpX3R5cGUpCisgICAgcmV0dXJuIGdydWJf
-ZXJyb3IgKEdSVUJfRVJSX0JBRF9BUkdVTUVOVCwgTl8oImludmFsaWQgRUZJIHZhcmlhYmxlIHR5
-cGUiKSk7CisKKyAgZWZpX3ZhciA9IGdydWJfZWZpX2dldF92YXJpYWJsZSAoYXJnc1swXSwgJmds
-b2JhbCwgJmVmaV92YXJfc2l6ZSk7CisgIGlmICghZWZpX3ZhciB8fCAhZWZpX3Zhcl9zaXplKQor
-ICAgIHN0YXR1cyA9IGdydWJfZXJyb3IgKEdSVUJfRVJSX1JFQURfRVJST1IsIE5fKCJjYW5ub3Qg
-cmVhZCB2YXJpYWJsZSIpKTsKKworICBzd2l0Y2ggKGVmaV90eXBlKQorICB7CisgICAgY2FzZSBF
-RklfVkFSX1NUUklORzoKKyAgICAgIGVudl92YXIgPSBncnViX21hbGxvYyAoZWZpX3Zhcl9zaXpl
-ICsgMSk7CisgICAgICBpZiAoIWVudl92YXIpCisgICAgICAgIHsKKyAgICAgICAgICBzdGF0dXMg
-PSBncnViX2Vycm9yIChHUlVCX0VSUl9PVVRfT0ZfTUVNT1JZLCBOXygib3V0IG9mIG1lbW9yeSIp
-KTsKKyAgICAgICAgICBicmVhazsKKyAgICAgICAgfQorICAgICAgZ3J1Yl9tZW1jcHkoZW52X3Zh
-ciwgZWZpX3ZhciwgZWZpX3Zhcl9zaXplKTsKKyAgICAgIGVudl92YXJbZWZpX3Zhcl9zaXplXSA9
-ICdcMCc7CisgICAgICBicmVhazsKKworICAgIGNhc2UgRUZJX1ZBUl9VSU5UODoKKyAgICAgIGVu
-dl92YXIgPSBncnViX21hbGxvYyAoNCk7CisgICAgICBpZiAoIWVudl92YXIpCisgICAgICAgIHsK
-KyAgICAgICAgICBzdGF0dXMgPSBncnViX2Vycm9yIChHUlVCX0VSUl9PVVRfT0ZfTUVNT1JZLCBO
-Xygib3V0IG9mIG1lbW9yeSIpKTsKKyAgICAgICAgICBicmVhazsKKyAgICAgICAgfQorICAgICAg
-Z3J1Yl9zbnByaW50ZiAoZW52X3ZhciwgNCwgIiV1IiwgKigoZ3J1Yl91aW50OF90ICopZWZpX3Zh
-cikpOworICAgICAgYnJlYWs7CisKKyAgICBjYXNlIEVGSV9WQVJfSEVYOgorICAgICAgZW52X3Zh
-ciA9IGdydWJfbWFsbG9jIChlZmlfdmFyX3NpemUgKiAyICsgMSk7CisgICAgICBpZiAoIWVudl92
-YXIpCisgICAgICAgIHsKKyAgICAgICAgICBzdGF0dXMgPSBncnViX2Vycm9yIChHUlVCX0VSUl9P
-VVRfT0ZfTUVNT1JZLCBOXygib3V0IG9mIG1lbW9yeSIpKTsKKyAgICAgICAgICBicmVhazsKKyAg
-ICAgICAgfQorICAgICAgZm9yIChpID0gMDsgaSA8IGVmaV92YXJfc2l6ZTsgaSsrKQorICAgICAg
-ICBncnViX3NucHJpbnRmIChlbnZfdmFyICsgKGkgKiAyKSwgMywgIiUwMngiLCAoKGdydWJfdWlu
-dDhfdCAqKWVmaV92YXIpW2ldKTsKKyAgICAgIGJyZWFrOworCisgICAgZGVmYXVsdDoKKyAgICAg
-IHN0YXR1cyA9IGdydWJfZXJyb3IgKEdSVUJfRVJSX0JVRywgTl8oInNob3VsZCBub3QgaGFwcGVu
-IChidWcgaW4gbW9kdWxlPykiKSk7CisgIH0KKworICBzdGF0dXMgPSBncnViX2Vudl9zZXQgKGFy
-Z3NbMV0sIGVudl92YXIpOworCisgIGlmIChlbnZfdmFyKQorICAgIGdydWJfZnJlZSAoZW52X3Zh
-cik7CisKKyAgaWYgKGVmaV92YXIpCisgICAgZ3J1Yl9mcmVlIChlZmlfdmFyKTsKKworICByZXR1
-cm4gc3RhdHVzOworfQorCitzdGF0aWMgZ3J1Yl9leHRjbWRfdCBjbWQgPSBOVUxMOworCitHUlVC
-X01PRF9JTklUIChlZml2YXIpCit7CisgIGNtZCA9IGdydWJfcmVnaXN0ZXJfZXh0Y21kICgiZ2V0
-X2VmaXZhciIsIGdydWJfY21kX2dldF9lZmlfdmFyLCAwLCBOXygiWy10IFRZUEVdIEVGSV9WQVIg
-RU5WX1ZBUiIpLAorCQkJCSBOXygiUmVhZCBFRkkgdmFyaWFibGUgYW5kIHB1dCBpdHMgY29udGVu
-dHMgaW4gZW52aXJvbm1lbnQgdmFyaWFibGUuIiksIG9wdGlvbnMpOworfQorCitHUlVCX01PRF9G
-SU5JIChlZml2YXIpCit7CisgIGlmIChjbWQpCisgICAgZ3J1Yl91bnJlZ2lzdGVyX2V4dGNtZCAo
-Y21kKTsKK30K
---001a113a6b76a6d123051fc5c55d--
+iQIcBAEBCgAGBQJV+GyZAAoJEAo6N9izdafuuYYP/jmggIi8sVFsf0d+VUVDa1W0
+tgkmCBVf5kQf+2LerYiEaAO+RVS6/4VLvumV7k196DZZUAdelmUzOx4XNvyfMVkX
+ptU2PWDLh62c4Bqiv+op2oHJIZOUEzisu7ok5CmqkuntKYFhiGVxSjDjhajb4HCB
+6mGadK1wqMXXhUs3Q8DGyxna46wW125aSXXgK4xCqxT3kvJr7G5euQd0LjvI5poa
++Lx8xJZlT04j0UIENTNimb/l459VtArPAt5uT0QumjwntkOcFAMk7BurqhlAtgMV
+lxN1Vo/9hTQMxOrA1R00a5oLxdc6DF7JiyP5qnXJdu+7MOP3y1tFhDAj1veWd5D/
+CLYYkKh+qT/5DXg8k+jBnjd3SV2D6ZvC47uvr7nWuf1BwEAefGXyrWwPcSFBrtSN
+OY1aRZVbwgjg3jmGpx49srH+xbZ4FKjH8OqdBZKHZBKg8ZRGEXYXNDMbVNzhEe1V
+j3xP+4LWieqCa67O+w54yxPErZkP1EzNhC2rNyyU5QRGZ6Rr9+kfMMTNWzTF44FY
+7jQIViBKv9XM722kKvbiJglYf4lWDgzkImqeqBZb8I7qRkjaRZAAN6DIiply7cov
+IXHipQA4DiF09k8nk8zTC716llOtnEzF3Pe24GBXc0Aj98Zc3jJaYzBvb+vL9W3D
+L4AdvqyY4oUn2s6WtpII
+=xLej
+-----END PGP SIGNATURE-----
 
