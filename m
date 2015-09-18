@@ -1,44 +1,47 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Zcrdh-0003U7-8y
-	for mharc-grub-devel@gnu.org; Fri, 18 Sep 2015 05:07:29 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:50284)
+	id 1Zd05i-0000sr-Ov
+	for mharc-grub-devel@gnu.org; Fri, 18 Sep 2015 14:08:58 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:60180)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <archstacker@gmail.com>) id 1Zcrde-0003Qd-FC
-	for grub-devel@gnu.org; Fri, 18 Sep 2015 05:07:27 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1Zd05f-0000rE-P4
+	for grub-devel@gnu.org; Fri, 18 Sep 2015 14:08:56 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <archstacker@gmail.com>) id 1Zcrdd-0002jC-Cl
-	for grub-devel@gnu.org; Fri, 18 Sep 2015 05:07:26 -0400
-Received: from mail-wi0-x232.google.com ([2a00:1450:400c:c05::232]:33181)
+	(envelope-from <arvidjaar@gmail.com>) id 1Zd05a-0004cD-PD
+	for grub-devel@gnu.org; Fri, 18 Sep 2015 14:08:55 -0400
+Received: from mail-la0-x234.google.com ([2a00:1450:4010:c03::234]:34037)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <archstacker@gmail.com>) id 1Zcrdd-0002iz-5a
-	for grub-devel@gnu.org; Fri, 18 Sep 2015 05:07:25 -0400
-Received: by wiclk2 with SMTP id lk2so55673666wic.0
-	for <grub-devel@gnu.org>; Fri, 18 Sep 2015 02:07:24 -0700 (PDT)
+	(envelope-from <arvidjaar@gmail.com>) id 1Zd05a-0004bz-Hj
+	for grub-devel@gnu.org; Fri, 18 Sep 2015 14:08:50 -0400
+Received: by lahg1 with SMTP id g1so35633405lah.1
+	for <grub-devel@gnu.org>; Fri, 18 Sep 2015 11:08:49 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type; bh=E1BJN4U1jZ3LggA0OODW/yyX0Oc9yEHUTPK3xTj0Cf4=;
-	b=Jmq7k+eluI0mkgospzhhMqFJYYNfs9sJytocGCY6tneQf+ZFBbbpxiZCF5aSEl/Lu9
-	47nEAmO6aJFuZti6NW0BkscDVAYFBU05hMI9US0x036Z5CUknMdz0bdsDfCcpbXDUbjK
-	xMghIBdxinhUwJLinaBx+/7o/hqwSdkLoz4l+AGSag09+sqt2A8fczBi0yJT+wU8Mux2
-	RQ/MJQ2fKDe7zQvwf6veEqn4NpvW+woDKzB4zensIafUgpSBKtBlB2qGNFFFSbZy1TYK
-	HThqFjHT+5b0UA5hvdlJ1QJEyZ6UqShKM3f/x+uhOYgS66zrgsiq1jU8yg/M6r1Mw7LE
-	EYmg==
-MIME-Version: 1.0
-X-Received: by 10.180.19.68 with SMTP id c4mr37510011wie.50.1442567244294;
-	Fri, 18 Sep 2015 02:07:24 -0700 (PDT)
-Received: by 10.27.45.72 with HTTP; Fri, 18 Sep 2015 02:07:24 -0700 (PDT)
-In-Reply-To: <55FB8D15.40604@gmail.com>
-References: <CANeKxEAZ1gKK63jkZjL7+qrdKuZbywRF5j1rwTcZDnOQGtiksg@mail.gmail.com>
-	<55FB8D15.40604@gmail.com>
-Date: Fri, 18 Sep 2015 17:07:24 +0800
-Message-ID: <CANeKxEAfJ4pOD8m7dfq9bNyrjNjGL1nZOJxWZksYZyF+yq2A3g@mail.gmail.com>
-Subject: Re: Add check when store disk cache
-From: Arch Stack <archstacker@gmail.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary=bcaec53d5e2d292ca6052001dcd9
+	h=from:to:cc:subject:date:message-id:in-reply-to:references;
+	bh=EdUmNrfyi2TfO92af80sC0ne4HU/5hlTGEK2jpR1QWA=;
+	b=lgEXcO/DIJTQf0QafxgOKX/CFAhqoVCOpxtveLimj3ZFWEDCZIB3N1Dg/qgGnENdg3
+	rX3BwySW9kAiOWA5E6NsI+WTkcUsOtIjuT5uuQYoXfWHUhRhdsdGGVcas9RMhu0nF+Tn
+	9ChtfMuV1tEf4IY+9NlczDkaqbewPxYFs9CN7XVZ6HyxNUuLwrwJP5JgN0JPaTcL2eTc
+	zhrn0YRNfCJi2/1MdZy7JmUhBcjekMfssGNjacpF7WIaQXv3UH2yq5cwP6m8S8dd5/ij
+	plUOW4R1dDYajBqhf+vSwWWaQkkqPwb0FFwORcraQuBGacDSMM4TqEIzdsGo1RynH1up
+	p95w==
+X-Received: by 10.152.23.234 with SMTP id p10mr3723741laf.21.1442599729698;
+	Fri, 18 Sep 2015 11:08:49 -0700 (PDT)
+Received: from localhost.localdomain (ppp91-76-142-206.pppoe.mtu-net.ru.
+	[91.76.142.206])
+	by smtp.gmail.com with ESMTPSA id x1sm1526727lbb.32.2015.09.18.11.08.48
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-SHA bits=128/128);
+	Fri, 18 Sep 2015 11:08:48 -0700 (PDT)
+From: Andrei Borzenkov <arvidjaar@gmail.com>
+To: grub-devel@gnu.org
+Subject: [PATCH] file: ignore host disk in blocklist check
+Date: Fri, 18 Sep 2015 21:08:42 +0300
+Message-Id: <1442599722-29899-1-git-send-email-arvidjaar@gmail.com>
+X-Mailer: git-send-email 1.9.1
+In-Reply-To: <NeKxEDn+XBwvdbqqBiQhSysUtD+GShojRNeZEa2p+r2DbDO2w@mail.gmail.com>
+References: <NeKxEDn+XBwvdbqqBiQhSysUtD+GShojRNeZEa2p+r2DbDO2w@mail.gmail.com>
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:400c:c05::232
+X-Received-From: 2a00:1450:4010:c03::234
+Cc: Andrei Borzenkov <arvidjaar@gmail.com>, Arch Stack <archstacker@gmail.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -51,106 +54,42 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 18 Sep 2015 09:07:27 -0000
+X-List-Received-Date: Fri, 18 Sep 2015 18:08:56 -0000
 
---bcaec53d5e2d292ca6052001dcd9
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+It cannot work anyway because host disk cannot be read. This fixes hostfs access
+on native Windows build where filenames start with '\' or do not have initial
+separator at all (d:\foo).
 
-I want to use the part of the filesystem codes in GRUB to read different
-filesystems on Windows. I have almost completed it and I will release it in
-a few days.
-But it crash sometimes because of the write of zero pointer.I debug it and
-find why it crashed.When I apply this patch, it won't crash because of this
-reason.
+Issue was observed when running grub-fstest on Windows. On UNIX image name is
+canonicalized to always start with `/' so this was not noticed.
 
-On Fri, Sep 18, 2015 at 12:03 PM, Andrei Borzenkov <arvidjaar@gmail.com>
-wrote:
+This has side effect of allowing relative path names on host, but this already
+was the case with `ls' command, so it just extends it to all commands.
 
-> 18.09.2015 03:15, Arch Stack =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
->
->> I found that the function *grub_disk_cache_store* didn't check for
->> *cache->lock* before free *cache->data*, and didn't set *cache->lock*
->> before memcpy something to *cache->data*. If multi thread handle with th=
-e
->> same cache at the same time, it will cause a fault.
->>
->
-> Do you actually observe a problem or it is pure hypothesis? GRUB does not
-> run multi-threaded and probably never will.
->
-> I have created a patch
->> for it.
->>
->>
->>
->> _______________________________________________
->> Grub-devel mailing list
->> Grub-devel@gnu.org
->> https://lists.gnu.org/mailman/listinfo/grub-devel
->>
->>
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->
+Reported-By: Arch Stack <archstacker@gmail.com>
+Also-By: Arch Stack <archstacker@gmail.com>
 
---bcaec53d5e2d292ca6052001dcd9
-Content-Type: text/html; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+---
+ grub-core/kern/file.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-<div dir=3D"ltr"><div>I want to use the part of the filesystem codes in GRU=
-B to read different filesystems on Windows. I have almost completed it and =
-I will release it in a few days.<br></div>But it crash sometimes because of=
- the write of zero pointer.I debug it and find why it crashed.When I apply =
-this patch, it won&#39;t crash because of this reason.<br></div><div class=
-=3D"gmail_extra"><br><div class=3D"gmail_quote">On Fri, Sep 18, 2015 at 12:=
-03 PM, Andrei Borzenkov <span dir=3D"ltr">&lt;<a href=3D"mailto:arvidjaar@g=
-mail.com" target=3D"_blank">arvidjaar@gmail.com</a>&gt;</span> wrote:<br><b=
-lockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px =
-#ccc solid;padding-left:1ex">18.09.2015 03:15, Arch Stack =D0=BF=D0=B8=D1=
-=88=D0=B5=D1=82:<br>
-<blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1p=
-x #ccc solid;padding-left:1ex">
-I found that the function *grub_disk_cache_store* didn&#39;t check for<br>
-*cache-&gt;lock* before free *cache-&gt;data*, and didn&#39;t set *cache-&g=
-t;lock*<br>
-before memcpy something to *cache-&gt;data*. If multi thread handle with th=
-e<span class=3D""><br>
-same cache at the same time, it will cause a fault.<br>
-</span></blockquote>
-<br>
-Do you actually observe a problem or it is pure hypothesis? GRUB does not r=
-un multi-threaded and probably never will.<br>
-<br>
-<blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1p=
-x #ccc solid;padding-left:1ex"><span class=3D"">
-I have created a patch<br>
-for it.<br>
-<br>
-<br>
-<br></span>
-_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank">Grub-devel@gnu.org<=
-/a><br>
-<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
-rrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/grub-devel</=
-a><br>
-<br>
-</blockquote>
-<br>
-<br>
-_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank">Grub-devel@gnu.org<=
-/a><br>
-<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
-rrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/grub-devel</=
-a><br>
-</blockquote></div><br></div>
-
---bcaec53d5e2d292ca6052001dcd9--
+diff --git a/grub-core/kern/file.c b/grub-core/kern/file.c
+index 24da12b..3367485 100644
+--- a/grub-core/kern/file.c
++++ b/grub-core/kern/file.c
+@@ -89,7 +89,11 @@ grub_file_open (const char *name)
+ 
+   file->device = device;
+ 
+-  if (device->disk && file_name[0] != '/')
++  if (device->disk && file_name[0] != '/'
++#if defined(GRUB_UTIL) || defined(GRUB_MACHINE_EMU)
++      && grub_strcmp (device->disk->name, "host")
++#endif
++     )
+     /* This is a block list.  */
+     file->fs = &grub_fs_blocklist;
+   else
+-- 
+tg: (c93d3e6..) u/hostfs-windows (depends on: master)
 
