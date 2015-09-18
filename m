@@ -1,33 +1,41 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Zbvad-0005Hj-6m
-	for mharc-grub-devel@gnu.org; Tue, 15 Sep 2015 15:08:27 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:55355)
+	id 1ZcjKo-0003N5-51
+	for mharc-grub-devel@gnu.org; Thu, 17 Sep 2015 20:15:26 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:59188)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <contact@autoboot.org>) id 1ZbvaW-0005Gi-UB
-	for grub-devel@gnu.org; Tue, 15 Sep 2015 15:08:25 -0400
+	(envelope-from <archstacker@gmail.com>) id 1ZcjKm-0003Md-Ea
+	for grub-devel@gnu.org; Thu, 17 Sep 2015 20:15:25 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <contact@autoboot.org>) id 1ZbvaT-0003zW-Mr
-	for grub-devel@gnu.org; Tue, 15 Sep 2015 15:08:20 -0400
-Received: from alpheca.uberspace.de ([185.26.156.48]:43026)
+	(envelope-from <archstacker@gmail.com>) id 1ZcjKl-0002SC-KI
+	for grub-devel@gnu.org; Thu, 17 Sep 2015 20:15:24 -0400
+Received: from mail-wi0-x22f.google.com ([2a00:1450:400c:c05::22f]:33137)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <contact@autoboot.org>) id 1ZbvaT-0003zS-EV
-	for grub-devel@gnu.org; Tue, 15 Sep 2015 15:08:17 -0400
-Received: (qmail 10162 invoked from network); 15 Sep 2015 19:08:14 -0000
-Received: from localhost (HELO 127.0.0.1) (127.0.0.1)
-	by alpheca.uberspace.de with SMTP; 15 Sep 2015 19:08:14 -0000
-Subject: Re: Fwd: LVM/BTRFS on LUKS unreadable
-To: grub-devel@gnu.org
-References: <55DDF9BB.8050503@autoboot.org>
-From: Klemens Nanni <contact@autoboot.org>
-X-Enigmail-Draft-Status: N1110
-Message-ID: <55F86C9B.6090901@autoboot.org>
-Date: Tue, 15 Sep 2015 19:08:11 +0000
+	(envelope-from <archstacker@gmail.com>) id 1ZcjKl-0002S2-DM
+	for grub-devel@gnu.org; Thu, 17 Sep 2015 20:15:23 -0400
+Received: by wiclk2 with SMTP id lk2so44074964wic.0
+	for <grub-devel@gnu.org>; Thu, 17 Sep 2015 17:15:22 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=mime-version:date:message-id:subject:from:to:content-type;
+	bh=yJeMbom+F2Cy7LhCk8Hq4LGg6DXAIzNi0hveeKvSLow=;
+	b=fFeH7lBE2eK6YZNqqxAv9ywcatWdrxokjWwd8aNtS6po27gkkqv6iyFSmsMWVlGaI/
+	/02TwCmIm38PbOJgHEa3qKjH60s4riwtch49u5+KPlcHtk+A5NgRyZOoOgTFBPJwWHoO
+	Yv3VEzJN0YS5hUluX5uhksVdL/a0sngSJyn3Y/3rkVNtsn84jIpYmkB8riRTdXFf1VrN
+	vK8rpwQK8yjanNTesmWebC879DX0MpyO2o/lfJ0uEXMB08en//wsUREHd5KH1fPX+G8p
+	OQ7IU6T2DipLMtmC4aX0T6BBKltpRQYhz5gIOIsSyKwiZcQqrfTVGFsLwjFHHUTrNbrP
+	Ktkg==
 MIME-Version: 1.0
-In-Reply-To: <55DDF9BB.8050503@autoboot.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
-X-Received-From: 185.26.156.48
+X-Received: by 10.194.117.70 with SMTP id kc6mr3295119wjb.13.1442535322334;
+	Thu, 17 Sep 2015 17:15:22 -0700 (PDT)
+Received: by 10.27.45.72 with HTTP; Thu, 17 Sep 2015 17:15:22 -0700 (PDT)
+Date: Fri, 18 Sep 2015 08:15:22 +0800
+Message-ID: <CANeKxEAZ1gKK63jkZjL7+qrdKuZbywRF5j1rwTcZDnOQGtiksg@mail.gmail.com>
+Subject: Add check when store disk cache
+From: Arch Stack <archstacker@gmail.com>
+To: grub-devel@gnu.org
+Content-Type: multipart/mixed; boundary=001a1130cdca76d752051ffa6daa
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2a00:1450:400c:c05::22f
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -40,127 +48,58 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 15 Sep 2015 19:08:25 -0000
+X-List-Received-Date: Fri, 18 Sep 2015 00:15:25 -0000
 
------BEGIN PGP SIGNED MESSAGE-----
-Hash: SHA512
+--001a1130cdca76d752051ffa6daa
+Content-Type: multipart/alternative; boundary=001a1130cdca76d74f051ffa6da8
 
-I tried this again out of curiosity, but instead of just reformatting
-the test disk I wiped the header first using
-	$ head -c 3145728 /dev/urandom > /dev/sdb
+--001a1130cdca76d74f051ffa6da8
+Content-Type: text/plain; charset=UTF-8
 
-before setting up the disk as already described (BTRFS on LUKS). This
-time, still using the same GRUB installation, I was able to decrypt,
-mount and read files from the disk having it connected via USB.
+I found that the function *grub_disk_cache_store* didn't check for
+*cache->lock* before free *cache->data*, and didn't set *cache->lock*
+before memcpy something to *cache->data*. If multi thread handle with the
+same cache at the same time, it will cause a fault. I have created a patch
+for it.
 
-This seems very odd to me but also indicates that the issue does not
-neccessarily have to be with GRUB but (re)formatting the disk.
+--001a1130cdca76d74f051ffa6da8
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-Since I now had multiple working as well as non working set ups on the
-same machine using the same GRUB installation, it would be helpful get
-some feedback from other people/user/set ups.
+<div dir=3D"ltr">I found that the function <i>grub_disk_cache_store</i> did=
+n&#39;t check for <i>cache-&gt;lock</i> before free <i>cache-&gt;data</i>, =
+and didn&#39;t set <i>cache-&gt;lock</i> before memcpy something to <i>cach=
+e-&gt;data</i>. If multi thread handle with the same cache at the same time=
+, it will cause a fault. I have created a patch for it.<br></div>
 
-Klemens Nanni:
-> -------- Forwarded Message -------- Subject: LVM/BTRFS on LUKS
-> unreadable Date: Mon, 17 Aug 2015 23:24:32 +0000 From: Autoboot
-> <contact@autoboot.org> To: bug-grub@gnu.org
-> 
-> Hello,
-> 
-> GRUB 2.02~beta2 as of commit
-> afd0f21b2027310fda52b00ac1b964041d39a363 used as autoboot payload
-> on a ThinkPad X201 here.
-> 
-> After setting up LVM on LUKS and writing random test files on the
-> disk, GRUB2 opens the disk but cannot read it's content at
-> (crypto0).
-> 
-> Disk setup: $ cryptsetup luksFormat /dev/sdb $ cryptsetup open
-> /dev/sdb test $ pvcreate /dev/mapper/test $ vgcreate test
-> /dev/mapper/test $ lvcreate test -L 50G -n root $ mkfs.ext4 -L
-> test_root /dev/mapper/test-root $ mount /dev/mapper/test-root /mnt 
-> $ dd if=/dev/urandom bs=1M count=20M of=/mnt/20M
-> 
-> GRUB Shell: (all modules incl. lvm properly loaded) $ cryptomount
-> (ahci0) [...] Slot 0 opened
-> 
-> $ cat (proc)/luks_script luks_mount <hexcode> 4096 aes-xts-plain
-> <other hexcode>
-> 
-> $ ls (proc) (memdisk) (cbfsdisk) (crypto0) (ahci0)
-> 
-> $ ls -l [...] Device ahci0: No known Filesystem detected [...] 
-> Device crypto0: Filesystem cannot be accessed
-> 
-> $ debug=cryptodisk
-> 
-> $ ls (crypto0) disk/cryptodisk.c:531: Opening device crypto0 error:
-> disk `crypto0' not found.
-> 
-> 
-> The same happens when replacing LVM with BTRFS, both disk setups
-> can be mounted but are read fine from userspace, though. I set up
-> the disk on two different machines to make sure, but with no
-> avail.
-> 
-> Note that this setup does not have any MBR/GPT at all, LUKS and 
-> LVM/BTRFS both use raw device paths since they are capable of
-> completely replacing partition tables.
-> 
-> I tried manually opening one of my actual installation disks (/boot
-> on sda1, LVM on LUKS on sda2) the same way, but with no avail. Note
-> that this disk gets booted every day using the very same X201, so
-> it's definetely a GRUB2 problem.
-> 
-> Setting up the test disk exactly like shown above but without
-> encryption (LVM on raw device /dev/sdb) works, I can successfully
-> read it's content in GRUB
-> 
-> $ ls [...] (lvm/test-root)
-> 
-> $ ls (test/lvm-root)/ lost+found 20M
-> 
-> which seems to make it an issue with cryptomount only. To further 
-> verify it's not the test disk being incorrectly read by GRUB, I 
-> "wiped" it by running $ cryptsetup luksFormat -c serpent /dev/sdb <
-> open LUKS, create LVM/BTRFS, mount, write data > < test in GRUB
-> shell >
-> 
-> since writing zeros or random data using $ dd
-> if=/dev/(zero|urandom) bs=1M /dev/sdb
-> 
-> to the device results in the same state as encrypting it with
-> another cipher rendering all old data look random as well (correct
-> me if I'm wrong). Still the same behaviour.
-> 
-> Has anyone else experiences this before? I don't know what to do,
-> any help is highly appreciated.
-> 
-> 
-> Regards, Klemens Nanni (kl3 on IRC)
-> 
-> 
+--001a1130cdca76d74f051ffa6da8--
+--001a1130cdca76d752051ffa6daa
+Content-Type: application/octet-stream; 
+	name="0001-Add-check-when-store-disk-cache.patch"
+Content-Disposition: attachment; 
+	filename="0001-Add-check-when-store-disk-cache.patch"
+Content-Transfer-Encoding: base64
+X-Attachment-Id: f_ieow29w00
 
-- -- 
-Encrypt your messages using GNUPG if you can - nobody likes snoopers!
-For more detailed information, look at the FSF's Email Self-Defense
-Guideguide under https://emailselfdefense.fsf.org
-Autoboot Key ID: 0xB375A7EE | fingerprint: 6D43 AB28 A92C 9278 E8F8
-40A9 0A3A 37D8 B375 A7EE
------BEGIN PGP SIGNATURE-----
-
-iQIcBAEBCgAGBQJV+GyZAAoJEAo6N9izdafuuYYP/jmggIi8sVFsf0d+VUVDa1W0
-tgkmCBVf5kQf+2LerYiEaAO+RVS6/4VLvumV7k196DZZUAdelmUzOx4XNvyfMVkX
-ptU2PWDLh62c4Bqiv+op2oHJIZOUEzisu7ok5CmqkuntKYFhiGVxSjDjhajb4HCB
-6mGadK1wqMXXhUs3Q8DGyxna46wW125aSXXgK4xCqxT3kvJr7G5euQd0LjvI5poa
-+Lx8xJZlT04j0UIENTNimb/l459VtArPAt5uT0QumjwntkOcFAMk7BurqhlAtgMV
-lxN1Vo/9hTQMxOrA1R00a5oLxdc6DF7JiyP5qnXJdu+7MOP3y1tFhDAj1veWd5D/
-CLYYkKh+qT/5DXg8k+jBnjd3SV2D6ZvC47uvr7nWuf1BwEAefGXyrWwPcSFBrtSN
-OY1aRZVbwgjg3jmGpx49srH+xbZ4FKjH8OqdBZKHZBKg8ZRGEXYXNDMbVNzhEe1V
-j3xP+4LWieqCa67O+w54yxPErZkP1EzNhC2rNyyU5QRGZ6Rr9+kfMMTNWzTF44FY
-7jQIViBKv9XM722kKvbiJglYf4lWDgzkImqeqBZb8I7qRkjaRZAAN6DIiply7cov
-IXHipQA4DiF09k8nk8zTC716llOtnEzF3Pe24GBXc0Aj98Zc3jJaYzBvb+vL9W3D
-L4AdvqyY4oUn2s6WtpII
-=xLej
------END PGP SIGNATURE-----
+RnJvbSBiMzFjOTRhNjBjODQxZjYxNTcyYzdmMjdhZmRhMWY2ODg1NzNmNGMyIE1vbiBTZXAgMTcg
+MDA6MDA6MDAgMjAwMQpGcm9tOiBBcmNoU3RhY2tlciA8QXJjaFN0YWNrZXJAZ21haWwuY29tPgpE
+YXRlOiBUaHUsIDE3IFNlcCAyMDE1IDExOjE5OjUzICswODAwClN1YmplY3Q6IFtQQVRDSF0gQWRk
+IGNoZWNrIHdoZW4gc3RvcmUgZGlzayBjYWNoZQoKLS0tCiBncnViLWNvcmUva2Vybi9kaXNrLmMg
+fCA1ICsrKystCiAxIGZpbGUgY2hhbmdlZCwgNCBpbnNlcnRpb25zKCspLCAxIGRlbGV0aW9uKC0p
+CgpkaWZmIC0tZ2l0IGEvZ3J1Yi1jb3JlL2tlcm4vZGlzay5jIGIvZ3J1Yi1jb3JlL2tlcm4vZGlz
+ay5jCmluZGV4IDc4OWY4YzAuLmFjZDA4OTQgMTAwNjQ0Ci0tLSBhL2dydWItY29yZS9rZXJuL2Rp
+c2suYworKysgYi9ncnViLWNvcmUva2Vybi9kaXNrLmMKQEAgLTEyNCwxMCArMTI0LDEyIEBAIGdy
+dWJfZGlza19jYWNoZV9zdG9yZSAodW5zaWduZWQgbG9uZyBkZXZfaWQsIHVuc2lnbmVkIGxvbmcg
+ZGlza19pZCwKICAgY2FjaGVfaW5kZXggPSBncnViX2Rpc2tfY2FjaGVfZ2V0X2luZGV4IChkZXZf
+aWQsIGRpc2tfaWQsIHNlY3Rvcik7CiAgIGNhY2hlID0gZ3J1Yl9kaXNrX2NhY2hlX3RhYmxlICsg
+Y2FjaGVfaW5kZXg7CiAKKyAgaWYoY2FjaGUtPmxvY2spCisgICAgcmV0dXJuIEdSVUJfRVJSX05P
+TkU7CisKICAgY2FjaGUtPmxvY2sgPSAxOwogICBncnViX2ZyZWUgKGNhY2hlLT5kYXRhKTsKICAg
+Y2FjaGUtPmRhdGEgPSAwOwotICBjYWNoZS0+bG9jayA9IDA7CiAKICAgY2FjaGUtPmRhdGEgPSBn
+cnViX21hbGxvYyAoR1JVQl9ESVNLX1NFQ1RPUl9TSVpFIDw8IEdSVUJfRElTS19DQUNIRV9CSVRT
+KTsKICAgaWYgKCEgY2FjaGUtPmRhdGEpCkBAIC0xMzgsNiArMTQwLDcgQEAgZ3J1Yl9kaXNrX2Nh
+Y2hlX3N0b3JlICh1bnNpZ25lZCBsb25nIGRldl9pZCwgdW5zaWduZWQgbG9uZyBkaXNrX2lkLAog
+ICBjYWNoZS0+ZGV2X2lkID0gZGV2X2lkOwogICBjYWNoZS0+ZGlza19pZCA9IGRpc2tfaWQ7CiAg
+IGNhY2hlLT5zZWN0b3IgPSBzZWN0b3I7CisgIGNhY2hlLT5sb2NrID0gMDsKIAogICByZXR1cm4g
+R1JVQl9FUlJfTk9ORTsKIH0KLS0gCjIuNC4zCgo=
+--001a1130cdca76d752051ffa6daa--
 
