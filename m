@@ -1,60 +1,55 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ZeRKm-0001Q7-9f
-	for mharc-grub-devel@gnu.org; Tue, 22 Sep 2015 13:26:28 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:60443)
+	id 1ZeSIa-0001na-Vv
+	for mharc-grub-devel@gnu.org; Tue, 22 Sep 2015 14:28:16 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:53054)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1ZeRKj-0001Pn-L3
-	for grub-devel@gnu.org; Tue, 22 Sep 2015 13:26:26 -0400
+	(envelope-from <konrad.wilk@oracle.com>) id 1ZeSIV-0001nF-KU
+	for grub-devel@gnu.org; Tue, 22 Sep 2015 14:28:15 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1ZeRKe-00084r-ML
-	for grub-devel@gnu.org; Tue, 22 Sep 2015 13:26:25 -0400
-Received: from mail-wi0-x233.google.com ([2a00:1450:400c:c05::233]:37661)
+	(envelope-from <konrad.wilk@oracle.com>) id 1ZeSIS-0005hK-E3
+	for grub-devel@gnu.org; Tue, 22 Sep 2015 14:28:11 -0400
+Received: from aserp1040.oracle.com ([141.146.126.69]:29309)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1ZeRKe-00084n-G9
-	for grub-devel@gnu.org; Tue, 22 Sep 2015 13:26:20 -0400
-Received: by wicfx3 with SMTP id fx3so34680396wic.0
-	for <grub-devel@gnu.org>; Tue, 22 Sep 2015 10:26:20 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=content-type:mime-version:subject:from:in-reply-to:date:cc
-	:content-transfer-encoding:message-id:references:to;
-	bh=KBKIcewkuILia9vV3luNylV/XSVQ+UY2jskhp4nrzhI=;
-	b=JiDG+LLHSuFPG1wRxtVewCEd7mD9KVRKkgW7WX1ohs1W8uNh2xx8HMyS/DRkBD+5Am
-	N9GhzoVhm0JUFguiN6Or8CEgdPMyJSyErn5nn5NC3HKXVIu6UZwqsW4i64nsq44eklTY
-	IYhvXMjJSEJUtAItErjFnYuxnDTU/cFRiKo3fMERNXPCSiAA0bIam6kHYR1I8pQzNOAL
-	g2wOCOreQHtGOPbx/9XM8SxVrrhIhyp0D7Qlq1Moj1AuqyWWvlgpOFCVJfQGBjmpvWd2
-	ksoOL2uUlNGC4bi8rEEDrZPSXmmAiPq6BkqFH7u1MEaLRJYneIS1oiMylLHyrw5wtVjI
-	r4qA==
-X-Received: by 10.180.100.161 with SMTP id ez1mr22148269wib.60.1442942779808; 
-	Tue, 22 Sep 2015 10:26:19 -0700 (PDT)
-Received: from [10.15.146.95] ([195.226.164.210])
-	by smtp.gmail.com with ESMTPSA id
-	cm6sm4182931wib.22.2015.09.22.10.26.18
-	(version=TLSv1 cipher=ECDHE-RSA-RC4-SHA bits=128/128);
-	Tue, 22 Sep 2015 10:26:19 -0700 (PDT)
-Content-Type: text/plain;
-	charset=koi8-r
-Mime-Version: 1.0 (1.0)
-Subject: Re: [PATCH] Ensure that MIPS target code is compiled for the O32 ABI.
-From: Andrei Borzenkov <arvidjaar@gmail.com>
-X-Mailer: iPhone Mail (12H321)
-In-Reply-To: <87d1xafqci.fsf@netris.org>
-Date: Tue, 22 Sep 2015 19:26:18 +0200
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <DF85C70E-9FB5-42E0-BBAE-4316255C28CE@gmail.com>
-References: <1440009323-8667-1-git-send-email-mhw@netris.org>
-	<55D6A36D.205@gmail.com> <876147ryhy.fsf@netris.org>
-	<55DAC58C.1030105@gmail.com> <87si79nmp3.fsf@netris.org>
-	<55DAD1F9.7080302@gmail.com> <55DAE394.6030306@gmail.com>
-	<87mvxfp6y8.fsf@netris.org> <55F2EDF4.4040207@gmail.com>
-	<87a8srjb1h.fsf@netris.org> <55F583DD.2020805@gmail.com>
-	<87pp1lx559.fsf@netris.org> <55FE39BA.5030001@gmail.com>
-	<87io73bvpd.fsf@netris.org>
-	<50E0C9BD-4536-4701-822B-E9EC73A038A4@gmail.com>
-	<87d1xafqci.fsf@netris.org>
-To: Mark H Weaver <mhw@netris.org>
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:400c:c05::233
+	(envelope-from <konrad.wilk@oracle.com>) id 1ZeSIS-0005gM-8U
+	for grub-devel@gnu.org; Tue, 22 Sep 2015 14:28:08 -0400
+Received: from aserv0021.oracle.com (aserv0021.oracle.com [141.146.126.233])
+	by aserp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
+	ESMTP id t8MIS4Rd031427
+	(version=TLSv1 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK);
+	Tue, 22 Sep 2015 18:28:04 GMT
+Received: from aserv0121.oracle.com (aserv0121.oracle.com [141.146.126.235])
+	by aserv0021.oracle.com (8.13.8/8.13.8) with ESMTP id t8MIS2tq025944
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=FAIL);
+	Tue, 22 Sep 2015 18:28:02 GMT
+Received: from abhmp0003.oracle.com (abhmp0003.oracle.com [141.146.116.9])
+	by aserv0121.oracle.com (8.13.8/8.13.8) with ESMTP id t8MIS2Gf021780;
+	Tue, 22 Sep 2015 18:28:02 GMT
+Received: from l.oracle.com (/10.137.176.158)
+	by default (Oracle Beehive Gateway v4.0)
+	with ESMTP ; Tue, 22 Sep 2015 11:28:01 -0700
+Received: by l.oracle.com (Postfix, from userid 1000)
+	id BA6AF6A4D6E; Tue, 22 Sep 2015 14:28:00 -0400 (EDT)
+Date: Tue, 22 Sep 2015 14:28:00 -0400
+From: Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>
+To: Andrei Borzenkov <arvidjaar@gmail.com>,
+	Leif Lindholm <leif.lindholm@linaro.org>,
+	Vladimir Serbinenko <phcoder@gmail.com>, Felix Zielcke <fzielcke@z-51.de>,
+	Paulo Flabiano Smorigo <pfsmorigo@linux.vnet.ibm.com>
+Subject: Re: Development practices?
+Message-ID: <20150922182800.GA14331@l.oracle.com>
+References: <20150903193429.GA19514@l.oracle.com>
+	<20150908175702.GA20019@l.oracle.com>
+	<1441820865.2932.12.camel@z-51.de> <55F2E685.3070900@gmail.com>
+	<20150911144833.GA16333@l.oracle.com> <55F2F05E.90503@gmail.com>
+	<20150911153453.GB21981@l.oracle.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20150911153453.GB21981@l.oracle.com>
+User-Agent: Mutt/1.5.23 (2014-03-12)
+X-Source-IP: aserv0021.oracle.com [141.146.126.233]
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
+X-Received-From: 141.146.126.69
 Cc: The development of GNU GRUB <grub-devel@gnu.org>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
@@ -68,38 +63,63 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 22 Sep 2015 17:26:26 -0000
+X-List-Received-Date: Tue, 22 Sep 2015 18:28:15 -0000
 
+On Fri, Sep 11, 2015 at 11:34:53AM -0400, Konrad Rzeszutek Wilk wrote:
+> .. snip..
+> > >>>>> From what I have gathered so far the not enough reviewers
+> > >>>>>is tied in folks being overworked - so there simply was no
+> > >>>>>point of posting on the mailing list as nobody had the time
+> > >>>>>to review it or test it properly?
+> > >>>>>
+> > >>>
+> > >>>Hi Konrad,
+> > >>>
+> > >>>back in 2008/2009 (when Marco Gerards gave over Maintainance to Robert
+> > >>>Millan) there were indeed not much people actively reviewing code.
+> > >>>
+> > >>>Active people on the mailing list was just given commit access. It was
+> > >>>expected that they only commit stuff without posting which doesn't need
+> > >>>a review and complies with the rules back at that time.
+> > >>>
+> > >>>Due to me missing a few years on the mailing list, I can't tell you
+> > >>>unfortunately how it compares to today.
+> > >>>
+> > >>
+> > >>Not much changes as far as I can tell.
+> > >
+> > >OK.
+> > >
+> > >What qualifies as needing an review? Personal preference by
+> > >the patch author?
+> > >
+> > 
+> > I suppose, common sense. When I was given commit access, it was for
+> > "committing after review" so I still sent all patches to the list. Then it
+> > happened that Vladimir dropped off list for a long time and I tried to pick
+> > up obvious bug fixes from list or bug tracker to keep things going.
+> > 
+> > I would say, any non-trivial bug fix or feature change needs to be posted
+> > first.
+> > 
+> > I would love to have every patch posted and reviewed bug given current level
+> > of activity it is simply unrealistic.
+> 
+> I see. From my perspective we are paid to work on the hobbies (Xen, Linux, etc)
+> so the activity level is high since we have 8 hours a day to focus on it
+> (minus bug activities, lunch, etc).
+> 
+> While GRUB2 is all volunteer with whatever time can be spared?
+> 
+> What if the companies that employ the committers allowed one day a week
+> to focus on GRUB2 review/maintaince/etc? Would that help?
+> 
+> Or is it unrealistic to expect that from committers employer's?
+> 
 
-
-=EF=D4=D0=D2=C1=D7=CC=C5=CE=CF =D3 iPhone
-
-> 22 =D3=C5=CE=D4. 2015 =C7., =D7 17:03, Mark H Weaver <mhw@netris.org> =CE=C1=
-=D0=C9=D3=C1=CC(=C1):
->=20
-> Andrei Borzenkov <arvidjaar@gmail.com> writes:
->> Did you also test cross-compile
->=20
-> No.  My Yeeloong 8101B (based on the Loongson 2F processor) is my
-> (relatively) high security machine, and I prefer to avoid running any
-> code on it that was not built natively on it from source code.  That's
-> also the reason I have not yet tried booting GRUB compiled with clang: I
-> have not yet compiled clang on my Yeeloong, as it would take a long time
-> to do so.
->=20
-> I tested building grub with clang on a different machine (the Lemote
-> Yeeloong 8133 laptop based on the Loongson 3A), but cannot run it there
-> because that machine is not supported by GRUB afaict.
->=20
->> (building for BE MIPS in your case)?
->=20
-> The Loongson 2F does not support big-endian mode.
->=20
-
-I do not mean building for your system, but testing building for BE MIPS on n=
-ative MIPS toolkit.=20
-
-
->     Thanks,
->       Mark
+ping?
+> > 
+> > >Thank you for answering my questions!
+> > >
+> > 
 
