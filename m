@@ -1,43 +1,56 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ZeP8D-0007hG-Up
-	for mharc-grub-devel@gnu.org; Tue, 22 Sep 2015 11:05:21 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:35333)
+	id 1ZePO8-0001cK-5R
+	for mharc-grub-devel@gnu.org; Tue, 22 Sep 2015 11:21:48 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:40888)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <mhw@netris.org>) id 1ZeP8C-0007h7-0V
-	for grub-devel@gnu.org; Tue, 22 Sep 2015 11:05:20 -0400
+	(envelope-from <daniel.kiper@oracle.com>) id 1ZePO4-0001WJ-PX
+	for grub-devel@gnu.org; Tue, 22 Sep 2015 11:21:46 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <mhw@netris.org>) id 1ZeP88-0008Qy-Rr
-	for grub-devel@gnu.org; Tue, 22 Sep 2015 11:05:19 -0400
-Received: from world.peace.net ([50.252.239.5]:48878)
+	(envelope-from <daniel.kiper@oracle.com>) id 1ZePNz-000099-SG
+	for grub-devel@gnu.org; Tue, 22 Sep 2015 11:21:44 -0400
+Received: from userp1040.oracle.com ([156.151.31.81]:40504)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <mhw@netris.org>) id 1ZeP88-0008Qu-PH
-	for grub-devel@gnu.org; Tue, 22 Sep 2015 11:05:16 -0400
-Received: from [10.1.10.32] (helo=yeeloong)
-	by world.peace.net with esmtpsa (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.72) (envelope-from <mhw@netris.org>)
-	id 1ZeP82-0008SE-HV; Tue, 22 Sep 2015 11:05:10 -0400
-From: Mark H Weaver <mhw@netris.org>
-To: Andrei Borzenkov <arvidjaar@gmail.com>
-Subject: Re: [PATCH] Ensure that MIPS target code is compiled for the O32 ABI.
-References: <1440009323-8667-1-git-send-email-mhw@netris.org>
-	<55D6A36D.205@gmail.com> <876147ryhy.fsf@netris.org>
-	<55DAC58C.1030105@gmail.com> <87si79nmp3.fsf@netris.org>
-	<55DAD1F9.7080302@gmail.com> <55DAE394.6030306@gmail.com>
-	<87mvxfp6y8.fsf@netris.org> <55F2EDF4.4040207@gmail.com>
-	<87a8srjb1h.fsf@netris.org> <55F583DD.2020805@gmail.com>
-	<87pp1lx559.fsf@netris.org> <55FE39BA.5030001@gmail.com>
-	<87io73bvpd.fsf@netris.org>
-	<50E0C9BD-4536-4701-822B-E9EC73A038A4@gmail.com>
-Date: Tue, 22 Sep 2015 11:03:57 -0400
-In-Reply-To: <50E0C9BD-4536-4701-822B-E9EC73A038A4@gmail.com> (Andrei
-	Borzenkov's message of "Mon, 21 Sep 2015 19:56:23 +0200")
-Message-ID: <87d1xafqci.fsf@netris.org>
-User-Agent: Gnus/5.13 (Gnus v5.13) Emacs/24.5 (gnu/linux)
+	(envelope-from <daniel.kiper@oracle.com>) id 1ZePNz-00008g-Lo
+	for grub-devel@gnu.org; Tue, 22 Sep 2015 11:21:39 -0400
+Received: from userv0021.oracle.com (userv0021.oracle.com [156.151.31.71])
+	by userp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
+	ESMTP id t8MFLRjQ016333
+	(version=TLSv1 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK);
+	Tue, 22 Sep 2015 15:21:27 GMT
+Received: from userv0121.oracle.com (userv0121.oracle.com [156.151.31.72])
+	by userv0021.oracle.com (8.13.8/8.13.8) with ESMTP id t8MFLRav026890
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=FAIL);
+	Tue, 22 Sep 2015 15:21:27 GMT
+Received: from abhmp0007.oracle.com (abhmp0007.oracle.com [141.146.116.13])
+	by userv0121.oracle.com (8.13.8/8.13.8) with ESMTP id t8MFLPKJ009620;
+	Tue, 22 Sep 2015 15:21:25 GMT
+Received: from olila.local.net-space.pl (/10.175.160.74)
+	by default (Oracle Beehive Gateway v4.0)
+	with ESMTP ; Tue, 22 Sep 2015 08:21:24 -0700
+Date: Tue, 22 Sep 2015 17:21:17 +0200
+From: Daniel Kiper <daniel.kiper@oracle.com>
+To: Jan Beulich <JBeulich@suse.com>
+Subject: Re: [PATCH v2 20/23] x86: add multiboot2 protocol support for EFI
+	platforms
+Message-ID: <20150922152117.GG3501@olila.local.net-space.pl>
+References: <1437402558-7313-1-git-send-email-daniel.kiper@oracle.com>
+	<1437402558-7313-21-git-send-email-daniel.kiper@oracle.com>
+	<55DF1836020000780009D674@prv-mh.provo.novell.com>
 MIME-Version: 1.0
-Content-Type: text/plain
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6.x
-X-Received-From: 50.252.239.5
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <55DF1836020000780009D674@prv-mh.provo.novell.com>
+User-Agent: Mutt/1.5.21 (2010-09-15)
+X-Source-IP: userv0021.oracle.com [156.151.31.71]
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
+X-Received-From: 156.151.31.81
+Cc: Juergen Gross <JGross@suse.com>, grub-devel@gnu.org, wei.liu2@citrix.com,
+	ian.campbell@citrix.com, stefano.stabellini@eu.citrix.com,
+	andrew.cooper3@citrix.com, roy.franz@linaro.org,
+	ning.sun@intel.com, david.vrabel@citrix.com, phcoder@gmail.com,
+	xen-devel@lists.xenproject.org, qiaowei.ren@intel.com,
+	keir@xen.org, richard.l.maliszewski@intel.com,
+	gang.wei@intel.com, fu.wei@linaro.org
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -50,26 +63,119 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 22 Sep 2015 15:05:20 -0000
+X-List-Received-Date: Tue, 22 Sep 2015 15:21:46 -0000
 
-Andrei Borzenkov <arvidjaar@gmail.com> writes:
-> Did you also test cross-compile
+On Thu, Aug 27, 2015 at 06:01:26AM -0600, Jan Beulich wrote:
+> >>> On 20.07.15 at 16:29, <daniel.kiper@oracle.com> wrote:
+> > Signed-off-by: Daniel Kiper <daniel.kiper@oracle.com>
+>
+> For a patch of this size, no description at all seems rather
+> problematic.
+>
+> > --- a/xen/arch/x86/boot/head.S
+> > +++ b/xen/arch/x86/boot/head.S
+> > @@ -89,6 +89,13 @@ multiboot1_header_end:
+> >                     0, /* Number of the lines - no preference. */ \
+> >                     0  /* Number of bits per pixel - no preference. */
+> >
+> > +        /* Do not disable EFI boot services. */
+> > +        mb2ht_init MB2_HT(EFI_BS), MB2_HT(OPTIONAL)
+> > +
+> > +        /* EFI64 entry point. */
+> > +        mb2ht_init MB2_HT(ENTRY_ADDRESS_EFI64), MB2_HT(OPTIONAL), \
+> > +                   sym_phys(__efi64_start)
+>
+> Iirc at least one of those two is what upstream doesn't have yet,
+> or not all earlier grub2 versions might have. If so - what happens
+> if the resulting Xen gets booted on an incapable grub? Silent death
+> (with black screen)? Or at least some note to the user that the
+> grub2 version is not suitable?
 
-No.  My Yeeloong 8101B (based on the Loongson 2F processor) is my
-(relatively) high security machine, and I prefer to avoid running any
-code on it that was not built natively on it from source code.  That's
-also the reason I have not yet tried booting GRUB compiled with clang: I
-have not yet compiled clang on my Yeeloong, as it would take a long time
-to do so.
+There is the code below which sends relevant message to COM1 and...
+...well, VGA which of course does not make sense and should be fixed.
 
-I tested building grub with clang on a different machine (the Lemote
-Yeeloong 8133 laptop based on the Loongson 3A), but cannot run it there
-because that machine is not supported by GRUB afaict.
+> > @@ -130,6 +146,119 @@ print_err:
+> >  .Lhalt: hlt
+> >          jmp     .Lhalt
+> >
+> > +        .code64
+> > +
+> > +__efi64_start:
+> > +        cld
+> > +
+> > +        /* Check for Multiboot2 bootloader. */
+> > +        cmp     $MULTIBOOT2_BOOTLOADER_MAGIC,%eax
+> > +        je      efi_multiboot2_proto
+> > +
+> > +        /* Jump to not_multiboot after switching CPU to x86_32 mode. */
+> > +        lea     not_multiboot(%rip),%rdi
+> > +        jmp     x86_32_switch
+> > +
+> > +efi_multiboot2_proto:
+>
+> .L
 
-> (building for BE MIPS in your case)?
+Why do you want to hide labels which could be useful during debugging?
 
-The Loongson 2F does not support big-endian mode.
+> > +run_bs:
+>
+> Again.
 
-     Thanks,
-       Mark
+Ditto.
+
+> > +x86_32_switch:
+> > +        cli
+> > +
+> > +        /* Initialise GDT. */
+> > +        lgdt    gdt_boot_descr(%rip)
+> > +
+> > +        /* Reload code selector. */
+> > +        ljmpl   *cs32_switch_addr(%rip)
+> > +
+> > +        .code32
+> > +
+> > +cs32_switch:
+> > +        /* Initialise basic data segments. */
+> > +        mov     $BOOT_DS,%edx
+> > +        mov     %edx,%ds
+> > +        mov     %edx,%es
+> > +        mov     %edx,%fs
+> > +        mov     %edx,%gs
+> > +        mov     %edx,%ss
+>
+> I see no point in loading %fs and %gs with other than nul selectors.
+> I also think %ss should be loaded first. Which reminds me - what
+> about %rsp? Is it guaranteed to have its upper 32 bits clear, so you
+> can re-use the stack in 32-bit mode? (If it is, saying so in a comment
+> would be very desirable.)
+
+I am not reusing %rsp value. %esp is initialized later in 32-bit code.
+Stack is not used until %esp is not initialized.
+
+[...]
+
+> > --- a/xen/common/efi/boot.c
+> > +++ b/xen/common/efi/boot.c
+> > @@ -79,6 +79,17 @@ static size_t wstrlen(const CHAR16 * s);
+> >  static int set_color(u32 mask, int bpp, u8 *pos, u8 *sz);
+> >  static bool_t match_guid(const EFI_GUID *guid1, const EFI_GUID *guid2);
+> >
+> > +static void efi_init(EFI_HANDLE ImageHandle, EFI_SYSTEM_TABLE *SystemTable);
+> > +static void efi_console_set_mode(void);
+> > +static EFI_GRAPHICS_OUTPUT_PROTOCOL *efi_get_gop(void);
+> > +static UINTN efi_find_gop_mode(EFI_GRAPHICS_OUTPUT_PROTOCOL *gop,
+> > +                               UINTN cols, UINTN rows, UINTN depth);
+> > +static void efi_tables(void);
+> > +static void setup_efi_pci(void);
+> > +static void efi_variables(void);
+> > +static void efi_set_gop_mode(EFI_GRAPHICS_OUTPUT_PROTOCOL *gop, UINTN gop_mode);
+> > +static void efi_exit_boot(EFI_HANDLE ImageHandle, EFI_SYSTEM_TABLE *SystemTable);
+>
+> This is ugly; I'm sure there is a way to avoid these declarations.
+
+This probably requires play with '#include "efi-boot.h"' and move
+somewhere before efi_start(). Maybe something else. If it is not
+a problem for you I can do that.
+
+Daniel
 
