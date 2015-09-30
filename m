@@ -1,56 +1,47 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Zk4rF-0003rk-7A
-	for mharc-grub-devel@gnu.org; Thu, 08 Oct 2015 02:39:17 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:41203)
+	id 1Zk4t1-0004GV-N9
+	for mharc-grub-devel@gnu.org; Thu, 08 Oct 2015 02:41:07 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:44216)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1ZhrLD-0003oU-Oz
-	for grub-devel@gnu.org; Thu, 01 Oct 2015 23:49:04 -0400
+	(envelope-from <prvs=7083cf671=Stefano.Stabellini@citrix.com>)
+	id 1ZhJqS-0008Bt-5j
+	for grub-devel@gnu.org; Wed, 30 Sep 2015 12:03:08 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1ZhrLA-0004ak-Io
-	for grub-devel@gnu.org; Thu, 01 Oct 2015 23:49:03 -0400
-Received: from mail-la0-x236.google.com ([2a00:1450:4010:c03::236]:35838)
+	(envelope-from <prvs=7083cf671=Stefano.Stabellini@citrix.com>)
+	id 1ZhJqN-0006fZ-Ho
+	for grub-devel@gnu.org; Wed, 30 Sep 2015 12:03:04 -0400
+Received: from smtp.citrix.com ([66.165.176.89]:58184)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1ZhrLA-0004aW-Bl
-	for grub-devel@gnu.org; Thu, 01 Oct 2015 23:49:00 -0400
-Received: by laer8 with SMTP id r8so85741145lae.2
-	for <grub-devel@gnu.org>; Thu, 01 Oct 2015 20:48:59 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=subject:to:references:cc:from:message-id:date:user-agent
-	:mime-version:in-reply-to:content-type:content-transfer-encoding;
-	bh=tcS3yG5RXEpw3ql6dH4JwJQO6UR/mQr2LJhTy/NsQCY=;
-	b=hFFi2Q2dMVHFFHifUNSSg2w8//5M0+O1XfUZdR5lI9tquqDsbmUdt5NxBSESWxLW40
-	XPGA7hw5N4TY04pMzHLPGF+/ABvP4CBZsd/exOZoAaYLhvnTDTT0r4MJ0XkZVlPkpWe8
-	MMQUXB0+zaD6g+cwl0FZICVkv4Jxu6q7L3h2Uug00Mh7cpU4Di8bX3szT+2EmEKyktdg
-	XFdUY49REPsqfELQs6i2AJ4RZ/bJG4KEWbViCRHwl/jT4xmXKwcf5dgVRIjoBbiFUGq8
-	dOPv6TIsaO0/PcuP9YhWrQnM/mFQPzg8QFs7joF5DXqHd3PU1E9XapDT4tEp5AdoLlYW
-	qX0w==
-X-Received: by 10.25.19.73 with SMTP id j70mr2906965lfi.29.1443757739562;
-	Thu, 01 Oct 2015 20:48:59 -0700 (PDT)
-Received: from [192.168.1.43] (ppp91-76-142-206.pppoe.mtu-net.ru.
-	[91.76.142.206]) by smtp.gmail.com with ESMTPSA id
-	r66sm1145886lfd.49.2015.10.01.20.48.58
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Thu, 01 Oct 2015 20:48:58 -0700 (PDT)
-Subject: Re: [grub PATCH] efinet: disable MNP background polling
-To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <20151001.182655.371384337.d.hatayama@jp.fujitsu.com>
-	<560D1E07.3090902@redhat.com> <560D7328.5050009@gmail.com>
-	<CAE9FiQX+rK8+m5NiLuLQkaw41mGr-_-E1NWFVDjNGi9_ZU7rjQ@mail.gmail.com>
-From: Andrei Borzenkov <arvidjaar@gmail.com>
-Message-ID: <560DFEA9.2070907@gmail.com>
-Date: Fri, 2 Oct 2015 06:48:57 +0300
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
-	Thunderbird/38.2.0
+	(envelope-from <prvs=7083cf671=Stefano.Stabellini@citrix.com>)
+	id 1ZhJqN-0006eu-B4
+	for grub-devel@gnu.org; Wed, 30 Sep 2015 12:02:59 -0400
+X-IronPort-AV: E=Sophos;i="5.17,613,1437436800"; d="scan'208";a="303405415"
+Date: Wed, 30 Sep 2015 17:00:36 +0100
+From: Stefano Stabellini <stefano.stabellini@eu.citrix.com>
+X-X-Sender: sstabellini@kaball.uk.xensource.com
+To: Fu Wei <fu.wei@linaro.org>
+Subject: Re: [PATCH v3 0/4] arm64: Add Xen boot support (via fdt)
+In-Reply-To: <CADyBb7vSU-So9+eGZNGOzg+SE8KpkmHCAwmkf1dCNnaa+tHQBg@mail.gmail.com>
+Message-ID: <alpine.DEB.2.02.1509301522450.14155@kaball.uk.xensource.com>
+References: <=fu.wei@linaro.org>
+	<1437628583-23667-1-git-send-email-fu.wei@linaro.org>
+	<CADyBb7uXHPTHob=UTCbZ=zxKDZxycg3YM+PFu2nnn4D=Mo5a=w@mail.gmail.com>
+	<CADyBb7vSU-So9+eGZNGOzg+SE8KpkmHCAwmkf1dCNnaa+tHQBg@mail.gmail.com>
+User-Agent: Alpine 2.02 (DEB 1266 2009-07-14)
 MIME-Version: 1.0
-In-Reply-To: <CAE9FiQX+rK8+m5NiLuLQkaw41mGr-_-E1NWFVDjNGi9_ZU7rjQ@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:4010:c03::236
-Cc: Laszlo Ersek <lersek@redhat.com>,
-	HATAYAMA Daisuke <d.hatayama@jp.fujitsu.com>, glin@suse.com,
-	edk2-devel-01 <edk2-devel@ml01.01.org>, Mark Salter <msalter@redhat.com>
+Content-Type: text/plain; charset="US-ASCII"
+X-DLP: MIA1
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 66.165.176.89
+Cc: The development of GNU GRUB <grub-devel@gnu.org>,
+	xen-devel@lists.xensource.com, Ian Campbell <Ian.Campbell@citrix.com>,
+	Stefano Stabellini <stefano.stabellini@eu.citrix.com>,
+	Andrei Borzenkov <arvidjaar@gmail.com>,
+	Vladimir Serbinenko <phcoder@gmail.com>,
+	Leif Lindholm <leif.lindholm@linaro.org>, Ryan
+	Harkin <ryan.harkin@linaro.org>, Linaro UEFI
+	Mailman List <linaro-uefi@lists.linaro.org>, Jon Masters <jcm@redhat.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -63,17 +54,136 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 02 Oct 2015 03:49:04 -0000
+X-List-Received-Date: Wed, 30 Sep 2015 16:03:08 -0000
 
-02.10.2015 01:04, Yinghai Lu пишет:
-> On Thu, Oct 1, 2015 at 10:53 AM, Andrei Borzenkov <arvidjaar@gmail.com> wrote:
->>
->> Hatayama-san, would you consider implementing MNP-based driver for GRUB?
->> Having at least proof of concept available for testing would be good.
->
-> There is one solaris grub2 that does support MNP.
->
+Hi Fu,
 
-Unfortunately it does not really help unless someone is going to submit 
-it here.
+I backported your patches to the CentOS aarch64 grub2 rpm.  I am testing
+it on X-Gene with EFI firmware. It works fine when booting Xen, but
+booting native kernels (no Xen) doesn't work anymore. Grub prints
+
+error: out of memory.
+
+Press any key to continue...
+
+grub is still able to continue and load Linux, but then the kernel fails
+to boot with "Cannot open root device", even though the grub config is
+still same as before and the rootfs (which is xfs) hasn't changed.
+Reverting the patches solved the problem.
+
+Do you have any ideas on what is causing the issue? Maybe the initramfs
+hasn't been properly loaded?
+
+
+Thanks,
+
+Stefano
+
+
+On Tue, 8 Sep 2015, Fu Wei wrote:
+> Hi Vladimir,
+> 
+> Do you have any suggestion on this patchset?
+> Do I need to improve anything?
+> 
+> Great thanks for your help.
+> 
+> On 4 August 2015 at 16:34, Fu Wei <fu.wei@linaro.org> wrote:
+> > Hi Vladimir,
+> >
+> > this patchset follows all your comment of v2 patchset.
+> > Do you have any suggestion on this patchset?
+> >
+> > Great thanks for your help.
+> >
+> >
+> > On 23 July 2015 at 13:16,  <fu.wei@linaro.org> wrote:
+> >> From: Fu Wei <fu.wei@linaro.org>
+> >>
+> >>   - This adds support for the Xen boot on ARM specification for arm64.
+> >>
+> >>   - Add and export some accessor functions of "loaded" flag and
+> >>     grub_linux_get_fdt function in include/grub/arm64/linux.h for xen boot.
+> >>
+> >>   - Introduce xen_hypervisor, xen_linux, xen_initrd and xen_xsm
+> >>     to load different binaries for xen boot.
+> >>     Introduce xen_module to load common or custom module for xen boot.
+> >>
+> >>   - This Xen boot support is a separated  module for aarch64,
+> >>     but reuse the existing code of devicetree in linux module.
+> >>
+> >>   - Add the support of xen_hypervisor, xen_linux and xen_initrd
+> >>     in util/grub.d/20_linux_xen.in
+> >>
+> >>   - Add the introduction of all xen boot commands in docs/grub.texi
+> >>
+> >>   - The example of this support is <How to boot Xen with GRUB on AArch64 the Foundation FVP model>
+> >>     https://wiki.linaro.org/LEG/Engineering/Grub2/Xen_booting_on_Foundation_FVP_model_by_GRUB
+> >>
+> >> Changelog:
+> >> v3: create separate module for xen boot: xen_boot
+> >>     create separate commands for different types of module
+> >>     delete order-dependent for commands of xen module
+> >>     simplify the code
+> >>
+> >> v2: remove the patches which have been accepted.
+> >>     according to Vladimir's suggestion, change the command manes
+> >>     and relevant code:
+> >>         multiboot-->xen_hypervisor
+> >>         module-->xen_module
+> >>     improve the option parsing support for xen_hypervisor/xen_module commands.
+> >>     add a patch for adding xen_hypervisor/xen_module support
+> >>     in util/grub.d/20_linux_xen.in.
+> >>     update docs/grub.texi patch for the new command names.
+> >>
+> >> v1: The first version upstream patchset to grub-devel mailing list
+> >>
+> >>
+> >> Fu Wei (4):
+> >>   arm64: Add and export some accessor functions for xen boot
+> >>   arm64: Add xen_boot module file
+> >>   * util/grub.d/20_linux_xen.in: Add support of the XEN boot on aarch64
+> >>   arm64: Add the introduction of xen boot commands in docs/grub.texi
+> >>
+> >>  docs/grub.texi                    |  56 ++++
+> >>  grub-core/Makefile.core.def       |   7 +
+> >>  grub-core/loader/arm64/linux.c    |  13 +
+> >>  grub-core/loader/arm64/xen_boot.c | 685 ++++++++++++++++++++++++++++++++++++++
+> >>  include/grub/arm64/linux.h        |   6 +-
+> >>  util/grub.d/20_linux_xen.in       |  16 +-
+> >>  6 files changed, 779 insertions(+), 4 deletions(-)
+> >>  create mode 100644 grub-core/loader/arm64/xen_boot.c
+> >>
+> >> --
+> >> 1.8.3.1
+> >>
+> >
+> >
+> >
+> > --
+> > Best regards,
+> >
+> > Fu Wei
+> > Software Engineer
+> > Red Hat Software (Beijing) Co.,Ltd.Shanghai Branch
+> > Ph: +86 21 61221326(direct)
+> > Ph: +86 186 2020 4684 (mobile)
+> > Room 1512, Regus One Corporate Avenue,Level 15,
+> > One Corporate Avenue,222 Hubin Road,Huangpu District,
+> > Shanghai,China 200021
+> 
+> 
+> 
+> -- 
+> Best regards,
+> 
+> Fu Wei
+> Software Engineer
+> Red Hat Software (Beijing) Co.,Ltd.Shanghai Branch
+> Ph: +86 21 61221326(direct)
+> Ph: +86 186 2020 4684 (mobile)
+> Room 1512, Regus One Corporate Avenue,Level 15,
+> One Corporate Avenue,222 Hubin Road,Huangpu District,
+> Shanghai,China 200021
+> 
 
