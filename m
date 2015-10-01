@@ -1,47 +1,55 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Zk4u7-00058i-QD
-	for mharc-grub-devel@gnu.org; Thu, 08 Oct 2015 02:42:15 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:37891)
+	id 1Zk4uG-0005GB-PC
+	for mharc-grub-devel@gnu.org; Thu, 08 Oct 2015 02:42:24 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:45496)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <prvs=709d50aec=Stefano.Stabellini@citrix.com>)
-	id 1Zhgc8-0003Yt-Do
-	for grub-devel@gnu.org; Thu, 01 Oct 2015 12:21:52 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1Zhi3D-0004Zk-Uu
+	for grub-devel@gnu.org; Thu, 01 Oct 2015 13:53:56 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <prvs=709d50aec=Stefano.Stabellini@citrix.com>)
-	id 1Zhgc5-0006ZG-1g
-	for grub-devel@gnu.org; Thu, 01 Oct 2015 12:21:48 -0400
-Received: from smtp02.citrix.com ([66.165.176.63]:28378)
+	(envelope-from <arvidjaar@gmail.com>) id 1Zhi39-0000Qq-Sf
+	for grub-devel@gnu.org; Thu, 01 Oct 2015 13:53:51 -0400
+Received: from mail-la0-x230.google.com ([2a00:1450:4010:c03::230]:33924)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <prvs=709d50aec=Stefano.Stabellini@citrix.com>)
-	id 1Zhgc4-0006Yu-Tl
-	for grub-devel@gnu.org; Thu, 01 Oct 2015 12:21:44 -0400
-X-IronPort-AV: E=Sophos;i="5.17,618,1437436800"; d="scan'208";a="307445564"
-Date: Thu, 1 Oct 2015 17:19:21 +0100
-From: Stefano Stabellini <stefano.stabellini@eu.citrix.com>
-X-X-Sender: sstabellini@kaball.uk.xensource.com
-To: Stefano Stabellini <stefano.stabellini@eu.citrix.com>
-Subject: Re: [PATCH v3 0/4] arm64: Add Xen boot support (via fdt)
-In-Reply-To: <alpine.DEB.2.02.1509301522450.14155@kaball.uk.xensource.com>
-Message-ID: <alpine.DEB.2.02.1510011714390.14155@kaball.uk.xensource.com>
-References: <=fu.wei@linaro.org>
-	<1437628583-23667-1-git-send-email-fu.wei@linaro.org>
-	<CADyBb7uXHPTHob=UTCbZ=zxKDZxycg3YM+PFu2nnn4D=Mo5a=w@mail.gmail.com>
-	<CADyBb7vSU-So9+eGZNGOzg+SE8KpkmHCAwmkf1dCNnaa+tHQBg@mail.gmail.com>
-	<alpine.DEB.2.02.1509301522450.14155@kaball.uk.xensource.com>
-User-Agent: Alpine 2.02 (DEB 1266 2009-07-14)
+	(envelope-from <arvidjaar@gmail.com>) id 1Zhi39-0000Qc-Co
+	for grub-devel@gnu.org; Thu, 01 Oct 2015 13:53:47 -0400
+Received: by labzv5 with SMTP id zv5so79737620lab.1
+	for <grub-devel@gnu.org>; Thu, 01 Oct 2015 10:53:46 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=subject:to:references:cc:from:message-id:date:user-agent
+	:mime-version:in-reply-to:content-type:content-transfer-encoding;
+	bh=Z1lxrwNGnwtf7z5tLzTpb2G1V4FtuidregbaVnlrorw=;
+	b=V1uesRE+911USq3apcPJon4F02NJnluWUJRMeBpKjjwF1pkQh+xWC6T6Q6e250gBLF
+	Wc60uBnQ3/Pz+rhWesz8b6+IWNoulI41J67UFJlMjlPExuUD40Y5O1w4PKYNaSYVVfJl
+	zS5S99hCneWCVcS0IBv0UuNvDVEW7ctw5p63TYY62VdOKk6MsU+jxwmDLKlhC9wkk4WR
+	UzauIlJrSieghZ+yi5y+L/pd8qPsEXxBitcy9c5XVzkcj7kZj0VPRsQk8pOkoY0GcvJS
+	/H4Fr3MSQRaxYxCNj3tqIYNKB39siQt5OLk0IPTbTk2sUCpAtPAA/7jyqUtB6pjWfv6o
+	76bw==
+X-Received: by 10.112.163.193 with SMTP id yk1mr3401226lbb.1.1443722026530;
+	Thu, 01 Oct 2015 10:53:46 -0700 (PDT)
+Received: from [192.168.1.43] (ppp91-76-142-206.pppoe.mtu-net.ru.
+	[91.76.142.206]) by smtp.gmail.com with ESMTPSA id
+	g140sm818781lfg.29.2015.10.01.10.53.45
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Thu, 01 Oct 2015 10:53:45 -0700 (PDT)
+Subject: Re: [grub PATCH] efinet: disable MNP background polling
+To: Laszlo Ersek <lersek@redhat.com>,
+	HATAYAMA Daisuke <d.hatayama@jp.fujitsu.com>
+References: <20151001.182655.371384337.d.hatayama@jp.fujitsu.com>
+	<560D1E07.3090902@redhat.com>
+From: Andrei Borzenkov <arvidjaar@gmail.com>
+Message-ID: <560D7328.5050009@gmail.com>
+Date: Thu, 1 Oct 2015 20:53:44 +0300
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
+	Thunderbird/38.2.0
 MIME-Version: 1.0
-Content-Type: text/plain; charset="US-ASCII"
-X-DLP: MIA1
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 66.165.176.63
-Cc: The development of GNU GRUB <grub-devel@gnu.org>,
-	xen-devel@lists.xensource.com, Ian Campbell <Ian.Campbell@citrix.com>,
-	Andrei Borzenkov <arvidjaar@gmail.com>, Vladimir
-	Serbinenko <phcoder@gmail.com>, Leif Lindholm <leif.lindholm@linaro.org>,
-	Ryan Harkin <ryan.harkin@linaro.org>,
-	Linaro UEFI Mailman List <linaro-uefi@lists.linaro.org>,
-	Jon Masters <jcm@redhat.com>, Fu Wei <fu.wei@linaro.org>
+In-Reply-To: <560D1E07.3090902@redhat.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2a00:1450:4010:c03::230
+Cc: grub-devel@gnu.org, edk2-devel-01 <edk2-devel@ml01.01.org>, glin@suse.com,
+	Mark Salter <msalter@redhat.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -54,48 +62,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 01 Oct 2015 16:21:53 -0000
+X-List-Received-Date: Thu, 01 Oct 2015 17:53:57 -0000
 
-On Wed, 30 Sep 2015, Stefano Stabellini wrote:
-> Hi Fu,
-> 
-> I backported your patches to the CentOS aarch64 grub2 rpm.  I am testing
-> it on X-Gene with EFI firmware. It works fine when booting Xen, but
-> booting native kernels (no Xen) doesn't work anymore. Grub prints
-> 
-> error: out of memory.
-> 
-> Press any key to continue...
-> 
-> grub is still able to continue and load Linux, but then the kernel fails
-> to boot with "Cannot open root device", even though the grub config is
-> still same as before and the rootfs (which is xfs) hasn't changed.
-> Reverting the patches solved the problem.
-> 
-> Do you have any ideas on what is causing the issue? Maybe the initramfs
-> hasn't been properly loaded?
+01.10.2015 14:50, Laszlo Ersek пишет:
+> - assuming it is "ethernet packet", look for MNPSB first, and if it's
+>    there, call it to get a private-use MNP instance, in order to transmit
+>    and receive,
+> - if MNPSB is not there, open SNP in exclusive mode, same as now.
+>
+> Or else,
+> - stick with the current exclusive SNP reopen, but make sure that all
+>    aspects are reconfigured from the ground up.
+>
 
-It looks like the following chunk of commit
-f8451af8251a3866cb8b7307b9917dd5d34fbd0a "arm64: Export useful functions
-from linux.c" causes troubles:
+I completely agree; the tiny insignificant missing piece here is actual 
+code :) Of course it also means new can of worms and new unknown 
+firmware bugs ...
 
+Hatayama-san, would you consider implementing MNP-based driver for GRUB? 
+Having at least proof of concept available for testing would be good.
 
-diff --git a/grub-core/loader/linux.c b/grub-core/loader/linux.c
-index 117232f..a63a11a 100644
---- a/grub-core/loader/linux.c
-+++ b/grub-core/loader/linux.c
-@@ -205,7 +205,8 @@ grub_initrd_init (int argc, char *argv[],
-       initrd_ctx->nfiles++;
-       initrd_ctx->components[i].size
-        = grub_file_size (initrd_ctx->components[i].file);
--      initrd_ctx->size += ALIGN_UP (initrd_ctx->components[i].size, 4);
-+      if (argc != 1)
-+       initrd_ctx->size += ALIGN_UP (initrd_ctx->components[i].size, 4);
-     }
- 
-   if (newc)
-
-
-Simply removing this change seems to fix the issue and Xen still boots
-fine.
 
