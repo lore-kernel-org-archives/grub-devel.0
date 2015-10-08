@@ -1,43 +1,45 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ZkdcR-0003gz-Iz
-	for mharc-grub-devel@gnu.org; Fri, 09 Oct 2015 15:46:19 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:59185)
+	id 1ZkdcV-0003jV-Io
+	for mharc-grub-devel@gnu.org; Fri, 09 Oct 2015 15:46:23 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:40739)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1ZkByj-00033H-Qp
-	for grub-devel@gnu.org; Thu, 08 Oct 2015 10:15:30 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1ZkCj1-0004r0-Bj
+	for grub-devel@gnu.org; Thu, 08 Oct 2015 11:03:20 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1ZkByi-0001zA-I8
-	for grub-devel@gnu.org; Thu, 08 Oct 2015 10:15:29 -0400
-Received: from mail-vk0-x22d.google.com ([2607:f8b0:400c:c05::22d]:36260)
+	(envelope-from <arvidjaar@gmail.com>) id 1ZkCYU-0004WU-3p
+	for grub-devel@gnu.org; Thu, 08 Oct 2015 10:53:40 -0400
+Received: from mail-vk0-x233.google.com ([2607:f8b0:400c:c05::233]:33510)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1ZkByi-0001yp-DM
-	for grub-devel@gnu.org; Thu, 08 Oct 2015 10:15:28 -0400
-Received: by vkfp126 with SMTP id p126so32656536vkf.3
-	for <grub-devel@gnu.org>; Thu, 08 Oct 2015 07:15:27 -0700 (PDT)
+	(envelope-from <arvidjaar@gmail.com>) id 1ZkCYT-0004Uw-SB
+	for grub-devel@gnu.org; Thu, 08 Oct 2015 10:52:25 -0400
+Received: by vkgd64 with SMTP id d64so33598394vkg.0
+	for <grub-devel@gnu.org>; Thu, 08 Oct 2015 07:52:25 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type; bh=Ule4InbQm76yrH9Ca+0ZTeeXY02qh4ohOGxi6mzYgLQ=;
-	b=wF8CnLmAh8S3KgBolMENgCmhxeffgqWGGNYto4cbushQGrdFa/uCuJ6QywlC7d8OSl
-	aG/re8+zKLQ2520+zBIBXIH7C/pYRotwCQc3BfxH7EF3C8IbJX+Lwc7Ms9Mky/F/ZH1a
-	VrEi9XSxFHV62U1c0mD9SV1YTW0AgsrENQ7G8LUhFRZKDMmrwidA0SgOjXflWIeUJXFZ
-	Q7zPU0xFAjt/5xx2HDURmnXTtAw5JHx3CElxAy7ZbKjLf6l8XXaBKvcgc1a2WXqXUHLB
-	E4k90JYIM1cJxruqV7RuWGhQ63sz8BSpE/PTvvr1t7X2KB2Vjtzo9uKsTBhz7PZZpv2W
-	Zmsw==
+	:content-type:content-transfer-encoding;
+	bh=E+Nk1Wf8ZyKewPjtLWY+YC5m/0TLsx/3QnNKuz3eI7E=;
+	b=JYpcVJvCx733tv3W2NcsjV5puwtxqbzH3g57jS8mV/UvFXcspQdvBsNr3EI+075wzq
+	rygDX2Bck9/lkLSyIXCSIyHdFhGRC7Yd7DoqDLrmL9RFVBNpWAywQTs9CGb4HbXYZCTQ
+	7Se8+9kTRUQtHqBXs7erKzUCMF1aQIcqUronsUeYCBBucMLGVTeXA4x0fwlM3S5JXcpw
+	E83oWf/+c5oAjxP/56xTvLfV09r6evab+2DVwSeBR/fDbLhZnnZhkK1soUjBObSdroiA
+	fbBE5AQvIeLM16GrFFWfqPEPPjA3dhy8YYmFW6MhroSkRQ2vLcKSpvLEhUA+capkgHRA
+	GIoA==
 MIME-Version: 1.0
-X-Received: by 10.31.160.5 with SMTP id j5mr5313821vke.107.1444313727674; Thu,
-	08 Oct 2015 07:15:27 -0700 (PDT)
-Received: by 10.103.80.27 with HTTP; Thu, 8 Oct 2015 07:15:27 -0700 (PDT)
-In-Reply-To: <1870417.0EroPUxT0I@localhost.localdomain>
-References: <1870417.0EroPUxT0I@localhost.localdomain>
-Date: Thu, 8 Oct 2015 17:15:27 +0300
-Message-ID: <CAA91j0XdrC_bTNY24bvkoDZ4UoNP6vRCrxuen=x_mKEy-HUd+Q@mail.gmail.com>
-Subject: Re: Loading modules with an embedded config file seems to fail
+X-Received: by 10.31.4.145 with SMTP id 139mr5418924vke.76.1444315945343; Thu,
+	08 Oct 2015 07:52:25 -0700 (PDT)
+Received: by 10.103.80.27 with HTTP; Thu, 8 Oct 2015 07:52:25 -0700 (PDT)
+In-Reply-To: <56158B2B.6040205@gmail.com>
+References: <56158B2B.6040205@gmail.com>
+Date: Thu, 8 Oct 2015 17:52:25 +0300
+Message-ID: <CAA91j0Uh1tyTG=D6amv=306MQGKDbKuwBz2Zvc99hMioTyj09w@mail.gmail.com>
+Subject: Re: GNU GRUB maintenance
 From: Andrei Borzenkov <arvidjaar@gmail.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
 Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2607:f8b0:400c:c05::22d
+X-Received-From: 2607:f8b0:400c:c05::233
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -50,54 +52,51 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 08 Oct 2015 14:15:31 -0000
+X-List-Received-Date: Thu, 08 Oct 2015 15:03:21 -0000
 
-On Thu, Oct 8, 2015 at 4:55 PM, Colin Close <itchka@compuserve.com> wrote:
-> I have created an embedded image like this:-
-> chroot "$CHROOTNAME" /usr/bin/grub2-mkimage -d "$GRUB_LIB" -O i386-pc -o "$GRUB_IMG" -p /boot/grub \-c /ISO/boot/grub/start_cfg  iso9660 biosdisk test
-> cat "$CHROOTNAME"/"$GRUB_LIB"/boot.img "$CHROOTNAME"/"$GRUB_IMG" > "$ISOROOTNAME"/boot/grub/grub2-embed_img
-> cat "$CHROOTNAME"/"$GRUB_LIB"/cdboot.img "$CHROOTNAME"/"$GRUB_IMG" > "$ISOROOTNAME"/boot/grub/grub2-eltorito.img
+On Thu, Oct 8, 2015 at 12:14 AM, Vladimir '=CF=86-coder/phcoder' Serbinenko
+<phcoder@gmail.com> wrote:
+> Hello, all. I'm sorry for not being available to do enough maintenance
+> for GRUB in last time but I was overbooked. Yet there is a good news. At
+> Google there is a 20% project and GRUB has been approved as 20% project
+> for me. The goal is to have 2.02 released before the end of this year.
+> Other than the raw lack of time there is another issue which makes
+> maintenance difficult: inefficient VCS.
+
+VCS is actually OK. The project of size Linux kernel seems to work
+well using pull request e-mails. The disadvantages are
+
+- contributors must have repository available via Internet
+- contributors are trusted to actually submit pull request for branch
+that was reviewed
+- it needs to be done locally and pushed
+
+>                                                       It requires me or s=
+omeone with
+> privileges manually copy the patch. What other systems would be ok? It
+> obviously has to be a free software and hosted on free software-friendly
+> hosting. It also has to have an efficient 1-click merge (so that someone
+> with privileges can get any patch submitted to the system merged in
+> couple of clicks).
 >
-> and used the following options with xorriso to build an iso image
->
-> XORRISO_OPTIONS1=" -b boot/grub/grub2-eltorito.img -no-emul-boot -boot-info-table --embedded-boot $ISOROOTNAME/boot/grub/grub2-embed_img --protective-msdos-label"
->
-> The embedded image contain this start_cfg file
->
-> if [ "${grub_platform}" == "efi" ]; then
-> search --no-floppy --set=root --fs-uuid '%GRUB_UUID%'
-> set prefix=($root)/boot/grub
-> set efi=1
-> source ($root)/boot/grub/grub.cfg
-> fi
-> insmod part_apple
-> insmod part_bsd
-> insmod part_gpt
-> insmod part_msdos
-> set bios=1
-> set efi=0
-> source ($root)/boot/grub/grub.cfg
->
-> When I boot the iso in BIOS mode I get the following errors reported
-> Unknown command ` if '
-> Unknown command ` search '
-> Unknown command ` source '
-> Unknown command ` fi '
-> Unknown command ` source '
 >
 
-Embedded config is processed using rescue parser which does not
-understand compound statements. This has been discussed just recently
-on help-grub. The guy intended to open bug report for misleading
-documentation but apparently never came around to do it.
+It does not like like we have much choice. If we speak about free
+external hosting, this is probably github, gerrithub, gitlab. I do not
+know if any of them is considered friendly enough by FSF.
 
-> Can anyone help me with this I have tried every possible strategy and nothing seems to work. Currently the config file is set up so it falls through to the bios boot and the flags get set right and things do work but obviously this is not ideal.
-> Best,
-> Colin Close
-> OpenMandriva
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
+If we speak about self hosting, then it is probably gerrit and
+reviewboard (I wish we could join KDE reviewboard, but grub hardly can
+be called KDE application ... :) )
+
+I am not thrilled by github workflows. From what I could gather
+gerrithub looks more appealing, but would love to hear from someone
+who actually used both.
+
+One problem is that none of them apparently allows reviewing by
+E-Mail. This worked (and probably works, just I'm no more involved)
+quite well in KDE reviewboard. This means all review must be done via
+web. For me it is rather disadvantage. Also merged requests are
+removed, which means history and past discussions are no more present.
+Which again is better using e-mail review.
 
