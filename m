@@ -1,44 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ZkiSs-0005tn-8d
-	for mharc-grub-devel@gnu.org; Fri, 09 Oct 2015 20:56:46 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:60152)
+	id 1ZkiSu-0005uu-LQ
+	for mharc-grub-devel@gnu.org; Fri, 09 Oct 2015 20:56:48 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:42460)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <lersek@redhat.com>) id 1ZkViD-0004wk-Ux
-	for grub-devel@gnu.org; Fri, 09 Oct 2015 07:19:47 -0400
+	(envelope-from <phcoder@gmail.com>) id 1ZkWW0-0007v4-9h
+	for grub-devel@gnu.org; Fri, 09 Oct 2015 08:11:13 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <lersek@redhat.com>) id 1ZkViA-0003l2-Pt
-	for grub-devel@gnu.org; Fri, 09 Oct 2015 07:19:45 -0400
-Received: from mx1.redhat.com ([209.132.183.28]:33285)
+	(envelope-from <phcoder@gmail.com>) id 1ZkWVx-0003ol-0e
+	for grub-devel@gnu.org; Fri, 09 Oct 2015 08:11:12 -0400
+Received: from mail-wi0-x22b.google.com ([2a00:1450:400c:c05::22b]:37257)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <lersek@redhat.com>) id 1ZkViA-0003kt-FC
-	for grub-devel@gnu.org; Fri, 09 Oct 2015 07:19:42 -0400
-Received: from int-mx10.intmail.prod.int.phx2.redhat.com
-	(int-mx10.intmail.prod.int.phx2.redhat.com [10.5.11.23])
-	by mx1.redhat.com (Postfix) with ESMTPS id EB13F32C429;
-	Fri,  9 Oct 2015 11:19:41 +0000 (UTC)
-Received: from lacos-laptop-7.usersys.redhat.com (ovpn-113-67.phx2.redhat.com
-	[10.3.113.67])
-	by int-mx10.intmail.prod.int.phx2.redhat.com (8.14.4/8.14.4) with ESMTP
-	id t99BJdfj026552; Fri, 9 Oct 2015 07:19:40 -0400
-Subject: Re: [grub PATCH] efinet: disable MNP background polling
-To: HATAYAMA Daisuke <d.hatayama@jp.fujitsu.com>
-References: <20151001.182655.371384337.d.hatayama@jp.fujitsu.com>
-	<560D1E07.3090902@redhat.com>
-	<20151009.191011.204011715.d.hatayama@jp.fujitsu.com>
-From: Laszlo Ersek <lersek@redhat.com>
-Message-ID: <5617A2CB.2040306@redhat.com>
-Date: Fri, 9 Oct 2015 13:19:39 +0200
+	(envelope-from <phcoder@gmail.com>) id 1ZkWVw-0003oh-R6
+	for grub-devel@gnu.org; Fri, 09 Oct 2015 08:11:08 -0400
+Received: by wicfx3 with SMTP id fx3so64009219wic.0
+	for <grub-devel@gnu.org>; Fri, 09 Oct 2015 05:11:08 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=subject:to:references:from:message-id:date:user-agent:mime-version
+	:in-reply-to:content-type;
+	bh=KaCwZzJJC1RUF+AQGglyteIPTxRQNfVVWmK1Oc/kbzc=;
+	b=dtCf1YnWk2A/IiDpYiF0/LhAcVLeYPdayeHMfKo6ntf1oMFsHcH5cXMd0YQkpCHxZ4
+	gNMqXJsKp8mAnaD1UEDrW5eFeA3kzsvCzzkqV8eHjDpaETVPMSRxuG089SE7c4GWjOoX
+	7z/Z/3w5vPWP0VX0Re7pxQ7SxuKUq28DDb/GxgqTIKWttSqzFWZpeN8Ac4/DVjN9c0Bq
+	ddX5FVhT9lflNfa5bn/IFH0x27zz6hAvv7sM4JfDZzsybjarGI6OTZMnCA1EoMz2pDGe
+	Os/WIME6YBZA43s6v7Tqmr2NT/ZOjeC63kIIQd00xUi4O4fVkgoLLigTol9wlcp+QbCf
+	KPhA==
+X-Received: by 10.180.76.170 with SMTP id l10mr10887920wiw.68.1444392667923;
+	Fri, 09 Oct 2015 05:11:07 -0700 (PDT)
+Received: from [10.119.6.25] ([83.143.7.1]) by smtp.gmail.com with ESMTPSA id
+	xt1sm1749905wjb.32.2015.10.09.05.11.06 for <grub-devel@gnu.org>
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Fri, 09 Oct 2015 05:11:06 -0700 (PDT)
+Subject: Re: GNU GRUB maintenance
+To: The development of GNU GRUB <grub-devel@gnu.org>
+References: <56158B2B.6040205@gmail.com>
+	<CAA91j0Uh1tyTG=D6amv=306MQGKDbKuwBz2Zvc99hMioTyj09w@mail.gmail.com>
+From: =?UTF-8?Q?Vladimir_'=cf=86-coder/phcoder'_Serbinenko?=
+	<phcoder@gmail.com>
+X-Enigmail-Draft-Status: N1110
+Message-ID: <5617AECF.6080405@gmail.com>
+Date: Fri, 9 Oct 2015 14:10:55 +0200
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
-	Thunderbird/38.3.0
+	Icedove/38.2.0
 MIME-Version: 1.0
-In-Reply-To: <20151009.191011.204011715.d.hatayama@jp.fujitsu.com>
-Content-Type: text/plain; charset=windows-1252
-Content-Transfer-Encoding: 7bit
-X-Scanned-By: MIMEDefang 2.68 on 10.5.11.23
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
-X-Received-From: 209.132.183.28
-Cc: arvidjaar@gmail.com, grub-devel@gnu.org, edk2-devel@ml01.01.org,
-	glin@suse.com, msalter@redhat.com
+In-Reply-To: <CAA91j0Uh1tyTG=D6amv=306MQGKDbKuwBz2Zvc99hMioTyj09w@mail.gmail.com>
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="qxqpp4Sq6icea8o5SDVMBxKdE7iO6MAnE"
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2a00:1450:400c:c05::22b
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -51,225 +61,97 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 09 Oct 2015 11:19:47 -0000
+X-List-Received-Date: Fri, 09 Oct 2015 12:11:13 -0000
 
-On 10/09/15 12:10, HATAYAMA Daisuke wrote:
-> Sorry for delayed response.
-> 
-> From: Laszlo Ersek <lersek@redhat.com>
-> Subject: Re: [grub PATCH] efinet: disable MNP background polling
-> Date: Thu, 1 Oct 2015 13:50:31 +0200
-> 
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+--qxqpp4Sq6icea8o5SDVMBxKdE7iO6MAnE
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-[snip]
+On 08.10.2015 16:52, Andrei Borzenkov wrote:
+> On Thu, Oct 8, 2015 at 12:14 AM, Vladimir '=CF=86-coder/phcoder' Serbin=
+enko
+> <phcoder@gmail.com> wrote:
+>> Hello, all. I'm sorry for not being available to do enough maintenance=
 
->> Here's an example. Boot OVMF, with a virtio-net-pci device enabled in
->> QEMU, and make sure that the NICs ROM BAR does not contain the iPXE
->> driver (-device virtio-net-pci,rombar=0). This will allow OVMF's builtin
->> VirtioNetDxe to bind the device (which I want to use now for
->> illustrating the question). Then, enter the UEFI shell, and issue the
->> following command:
->>
->>> Shell> dh -d -v -p SimpleNetwork
->>> A0: UnknownDevice
->>>     LoadFile
->>>     PXEBaseCode
->>>     TCPv4ServiceBinding
->>>     MTFTPv4ServiceBinding
->>>     DHCPv4ServiceBinding
->>>     UDPv4ServiceBinding
->>>     IPv4Config2
->>>     IPv4ServiceBinding
->>>     ARPServiceBinding
->>>     UnknownDevice
->>>     ManagedNetworkServiceBinding
->>>     VlanConfig
->>>     DevicePath PciRoot(0x0)/Pci(0x3,0x0)/MAC(52540036A382,0x1)
->>>     SimpleNetwork
->>>
->>>    Controller Name    : Virtio Network Device
->>>    Device Path        : PciRoot(0x0)/Pci(0x3,0x0)/MAC(52540036A382,0x1)
->>>    Controller Type    : BUS
->>>    Configuration      : NO
->>>    Diagnostics        : NO
->>>    Managed by         :
->>>      Drv[6F]          : MNP Network Service Driver
->>>      Drv[70]          : VLAN Configuration Driver
->>>      Drv[73]          : IP4 Network Service Driver
->>>    Parent Controllers :
->>>      Parent[8C]       : Virtio Network Device
->>>    Child Controllers  :
->>>      Child[A2]        : MNP (MAC=52-54-00-36-A3-82, ProtocolType=0x806, VlanId=0)
->>>      Child[A3]        : MNP (MAC=52-54-00-36-A3-82, ProtocolType=0x800, VlanId=0)
->>>      Child[A1]        : PciRoot(0x0)/Pci(0x3,0x0)/MAC(52540036A382,0x1)/VenHw(D79DF6B0-EF44-43BD-9797-43E93BCF5FA8)
->>>      Child[A4]        : PciRoot(0x0)/Pci(0x3,0x0)/MAC(52540036A382,0x1)/VenHw(9FB1A1F3-3B71-4324-B39A-745CBB015FFF)
->>
->> There is only one handle with an SNP instance on it in the system
->> (because I configured only one virtio-net NIC for the VM). The
->> underlying hardware controller handle (marked as A0 above) has a bunch
->> of other protocol interfaces installed on it. Note the many
->> ___ServiceBinding protocols!
->>
->> (
->> For example, the UEFI spec says about UDPv4ServiceBinding:
->>
->>     The EFI UDPv4 Service Binding Protocol is used to locate
->>     communication devices that are supported by an EFI UDPv4 Protocol
->>     driver and to create and destroy instances of the EFI UDPv4 Protocol
->>     child protocol driver that can use the underlying communications
->>     device.
->>
->> Multiple consumers could call UDPv4ServiceBinding.CreateChild(), and
->> then use their private UDPv4 protocol interfaces to transmit and receive
->> in parallel.
->> )
->>
->> Also, note that there is *no* MNP instance directly installed on the
->> handle.
->>
->> Anyway, among other things, this handle is open by "MNP Network Service
->> Driver" (which directly provides MNPSB), marked as [6F]. And,
->> apparently, there have been two requests to MNPSB for children: see [A2]
->> and [A3] above.
->>
->> We can investigate those as well:
->>
->>> Shell> dh -d -v A2
->>> A2: 7EF49B58
->>> ManagedNetwork
->>>    Controller Name    : MNP (MAC=52-54-00-36-A3-82, ProtocolType=0x806, VlanId=0)
->>>    Device Path        : <None>
->>>    Controller Type    : BUS
->>>    Configuration      : NO
->>>    Diagnostics        : NO
->>>    Managed by         :
->>>      Drv[71]          : ARP Network Service Driver
->>>    Parent Controllers :
->>>      Parent[A0]       : Virtio Network Device
->>>    Child Controllers  :
->>>      Child[AB]        : PXE Controller
->>
->> The first MNP child has been extracted / requested, from MNPSB, by the
->> ARP (SB) driver.
->>
->>> Shell> dh -d -v A3
->>> A3: 7EF56AD8
->>> ManagedNetwork
->>>    Controller Name    : MNP (MAC=52-54-00-36-A3-82, ProtocolType=0x800, VlanId=0)
->>>    Device Path        : <None>
->>>    Controller Type    : BUS
->>>    Configuration      : NO
->>>    Diagnostics        : NO
->>>    Managed by         :
->>>      Drv[73]          : IP4 Network Service Driver
->>>    Parent Controllers :
->>>      Parent[A0]       : Virtio Network Device
->>>    Child Controllers  :
->>>      Child[A5]        : IPv4 (SrcIP=0.0.0.0)
->>>      Child[A6]        : IPv4 (SrcIP=0.0.0.0)
->>>      Child[A8]        : IPv4 (Not started)
->>>      Child[AA]        : IPv4 (SrcIP=0.0.0.0)
->>>      Child[AD]        : PXE Controller
->>>      Child[AE]        : IPv4 (Not started)
->>>      Child[B1]        : IPv4 (Not started)
->>>      Child[B3]        : IPv4 (Not started)
->>>      Child[B7]        : IPv4 (Not started)
->>
->> The other MNP child has been extracted / requested, from MNPSB, by the
->> IPv4 (SB) driver.
->>
->> Now, assuming GRUB wants Ethernet packet level access, this is exactly
->> what GRUB should do too: locate MNPSB, and ask it for another MNP
->> instance. That MNP instance will be dedicated to GRUB, and the MNP
->> Network Service Driver will multiplex it with other users (ARP Network
->> Service Driver, IP4 Network Service Driver).
->>
->> Alternatively, GRUB could look for higher level service binding
->> protocols as well, on EFI systems (see the list near A0 above), but I
->> doubt that would fit well into GRUB's net framework (which is supposed
->> to run on "legacy" BIOS systems too).
->>
->> To summarize:
->> - identify the level / abstraction of the network protocol that GRUB
->>   needs,
->> - assuming it is "ethernet packet", look for MNPSB first, and if it's
->>   there, call it to get a private-use MNP instance, in order to transmit
->>   and receive,
->> - if MNPSB is not there, open SNP in exclusive mode, same as now.
->>
->> Or else,
->> - stick with the current exclusive SNP reopen, but make sure that all
->>   aspects are reconfigured from the ground up.
->>
->> ... I'm not a GRUB contributor, and ideas are cheap :), so I'll leave it
->> to you how much importance you give to the above. But, since you CC'd me
->> on the patch, I thought I'd offer an opinion.
->>
->> Thanks
->> Laszlo
->>
-> 
-> Thanks for detailed explanation. I'm beginner for UEFI field so this
-> is very helpful to understand the details around this issue.
-> 
-> Now I think I need to do this work and I want sample codes that uses
-> NMP and MNPSB protocols if exists. Could you tell me such ones if you
-> know? In EDK2 source code?
+>> for GRUB in last time but I was overbooked. Yet there is a good news. =
+At
+>> Google there is a 20% project and GRUB has been approved as 20% projec=
+t
+>> for me. The goal is to have 2.02 released before the end of this year.=
 
-Sure. As I mentioned in the above example, you can look at "ARP Network
-Service Driver" and "IP4 Network Service Driver" for examples. The
-relevant source files in edk2 are:
+>> Other than the raw lack of time there is another issue which makes
+>> maintenance difficult: inefficient VCS.
+>=20
+> VCS is actually OK. The project of size Linux kernel seems to work
+> well using pull request e-mails. The disadvantages are
+>=20
+> - contributors must have repository available via Internet
+> - contributors are trusted to actually submit pull request for branch
+> that was reviewed
+> - it needs to be done locally and pushed
+>=20
+>>                                                       It requires me o=
+r someone with
+>> privileges manually copy the patch. What other systems would be ok? It=
 
-- MdeModulePkg/Universal/Network/ArpDxe/ArpDriver.c
-
-  See function ArpCreateService():
-
-  //
-  // Create a MNP child instance.
-  //
-  Status = NetLibCreateServiceChild (
-             ControllerHandle,
-             ImageHandle,
-             &gEfiManagedNetworkServiceBindingProtocolGuid,
-             &ArpService->MnpChildHandle
-             );
-  if (EFI_ERROR (Status)) {
-    return Status;
-  }
+>> obviously has to be a free software and hosted on free software-friend=
+ly
+>> hosting. It also has to have an efficient 1-click merge (so that someo=
+ne
+>> with privileges can get any patch submitted to the system merged in
+>> couple of clicks).
+>>
+>>
+>=20
+> It does not like like we have much choice. If we speak about free
+> external hosting, this is probably github, gerrithub, gitlab. I do not
+> know if any of them is considered friendly enough by FSF.
+>=20
+> If we speak about self hosting, then it is probably gerrit and
+> reviewboard (I wish we could join KDE reviewboard, but grub hardly can
+> be called KDE application ... :) )
+>=20
+> I am not thrilled by github workflows. From what I could gather
+> gerrithub looks more appealing, but would love to hear from someone
+> who actually used both.
+>=20
+I spoke with Stefan Reinauer and he proposed to host us at
+review.coreboot.org if we don't generate too much traffic. I had
+positive experiences with their gerrit except that some functions are
+broken on mobile. I'd like to be able to review from phone but it's not
+a hard requirement.
+> One problem is that none of them apparently allows reviewing by
+> E-Mail. This worked (and probably works, just I'm no more involved)
+> quite well in KDE reviewboard. This means all review must be done via
+> web. For me it is rather disadvantage.
+That's a disadvantage but I believe that being able to get changes
+merged quickly outweights this disadvantage.
+> Also merged requests are
+> removed, which means history and past discussions are no more present.
+They're kept on review.coreboot.org case
+> Which again is better using e-mail review.
+>=20
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+>=20
 
 
-- MdeModulePkg/Universal/Network/Ip4Dxe/Ip4Driver.c
 
-  See function Ip4CreateService():
+--qxqpp4Sq6icea8o5SDVMBxKdE7iO6MAnE
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
 
-  Status = NetLibCreateServiceChild (
-             Controller,
-             ImageHandle,
-             &gEfiManagedNetworkServiceBindingProtocolGuid,
-             &IpSb->MnpChildHandle
-             );
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v2
 
-  if (EFI_ERROR (Status)) {
-    goto ON_ERROR;
-  }
+iF4EAREKAAYFAlYXrtgACgkQmBXlbbo5nOtgDAEAqmSzHnXFoQxCthD3fGomO7vR
+/tlEbRq2/3YCBGGbJ+YA/RXexYmF//DarOzfJwAYU1TrChdVSv/7w1NU2NLTo5Df
+=Lc5u
+-----END PGP SIGNATURE-----
 
-- In both cases, the private MNP instance is extracted from MNPSB with
-  the NetLibCreateServiceChild() utility function. It is implemented in
-  "MdeModulePkg/Library/DxeNetLib/DxeNetLib.c".
-
-  NetLibCreateServiceChild() is a simple function that looks up the
-  requested service binding protocol first, then calls its
-  CreateChild() member function to extract a private handle for the
-  caller.
-
-  See also the parallel function NetLibDestroyServiceChild().
-
-Once you have an MNP instance that is private to GRUB, please consult
-the UEFI spec (chapter 24.1, in UEFI v2.5) for the right member
-functions, for configuration / transmitting / receiving. Before the
-member function reference sections start, the chapter gives a good
-guide-level description.
-
-Thanks
-Laszlo
+--qxqpp4Sq6icea8o5SDVMBxKdE7iO6MAnE--
 
