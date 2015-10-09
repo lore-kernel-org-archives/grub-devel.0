@@ -1,49 +1,55 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ZkjF5-0002eu-BF
-	for mharc-grub-devel@gnu.org; Fri, 09 Oct 2015 21:46:35 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:38988)
+	id 1Zkp16-0004Pw-Jb
+	for mharc-grub-devel@gnu.org; Sat, 10 Oct 2015 03:56:32 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:43157)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <eric.snowberg@oracle.com>) id 1Zkj0D-0000tI-6C
-	for grub-devel@gnu.org; Fri, 09 Oct 2015 21:31:15 -0400
+	(envelope-from <phcoder@gmail.com>) id 1ZkWZR-00084K-2K
+	for grub-devel@gnu.org; Fri, 09 Oct 2015 08:14:45 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <eric.snowberg@oracle.com>) id 1Zkj08-0003RY-TZ
-	for grub-devel@gnu.org; Fri, 09 Oct 2015 21:31:13 -0400
-Received: from userp1040.oracle.com ([156.151.31.81]:27491)
+	(envelope-from <phcoder@gmail.com>) id 1ZkWZN-0004gM-K6
+	for grub-devel@gnu.org; Fri, 09 Oct 2015 08:14:44 -0400
+Received: from mail-wi0-x244.google.com ([2a00:1450:400c:c05::244]:34747)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <eric.snowberg@oracle.com>) id 1Zkj08-0003QO-NA
-	for grub-devel@gnu.org; Fri, 09 Oct 2015 21:31:08 -0400
-Received: from aserv0022.oracle.com (aserv0022.oracle.com [141.146.126.234])
-	by userp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
-	ESMTP id t9A1V6Eh019129
-	(version=TLSv1 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK)
-	for <grub-devel@gnu.org>; Sat, 10 Oct 2015 01:31:07 GMT
-Received: from aserv0121.oracle.com (aserv0121.oracle.com [141.146.126.235])
-	by aserv0022.oracle.com (8.13.8/8.13.8) with ESMTP id t9A1V6Vv025468
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=FAIL)
-	for <grub-devel@gnu.org>; Sat, 10 Oct 2015 01:31:06 GMT
-Received: from abhmp0017.oracle.com (abhmp0017.oracle.com [141.146.116.23])
-	by aserv0121.oracle.com (8.13.8/8.13.8) with ESMTP id t9A1V6B8011213
-	for <grub-devel@gnu.org>; Sat, 10 Oct 2015 01:31:06 GMT
-Received: from dhcp-rmdc-twvpn-2-vpnpool-10-159-79-253.vpn.oracle.com
-	(/10.159.79.253) by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Fri, 09 Oct 2015 18:31:06 -0700
-Content-Type: text/plain; charset=utf-8
-Mime-Version: 1.0 (Mac OS X Mail 8.2 \(2104\))
-Subject: Re: [PATCH] sparc64: boot performance improvements
-From: Eric Snowberg <eric.snowberg@oracle.com>
-In-Reply-To: <CAA91j0UDWupwdksuEthYHLZt0NdHa_MRJRUFOF=b4NCGKKrgYg@mail.gmail.com>
-Date: Fri, 9 Oct 2015 19:31:16 -0600
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <3853568C-8AB7-46F3-A022-26EAD4438CF2@oracle.com>
-References: <1444153184-252565-1-git-send-email-eric.snowberg@oracle.com>
-	<CAA91j0WMXOr6YYwExEeXrmrzBpsUQEX01_0F4AOhj8AqtsOV9Q@mail.gmail.com>
-	<B89AC4A1-1609-4B05-8432-C0A5C81E45F3@oracle.com>
-	<CAA91j0UDWupwdksuEthYHLZt0NdHa_MRJRUFOF=b4NCGKKrgYg@mail.gmail.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-X-Mailer: Apple Mail (2.2104)
-X-Source-IP: aserv0022.oracle.com [141.146.126.234]
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
-X-Received-From: 156.151.31.81
+	(envelope-from <phcoder@gmail.com>) id 1ZkWZN-0004gI-EX
+	for grub-devel@gnu.org; Fri, 09 Oct 2015 08:14:41 -0400
+Received: by wibgw2 with SMTP id gw2so1221844wib.1
+	for <grub-devel@gnu.org>; Fri, 09 Oct 2015 05:14:40 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=subject:to:references:from:message-id:date:user-agent:mime-version
+	:in-reply-to:content-type;
+	bh=aRkquYgT6HWK2Qq8W6zLzeKdNybc2Bof+bwaXMgwuds=;
+	b=WurtOfnDNunszxujAHx8zGmRRUa+5F3XbV7VFfw7HQfKnha2da0FudkShR9XK8RvsS
+	TwdKwa4aIH8gAsbchhT0bPVK5/6OcvWREFizSWZsmZweOEFR1umXRQp4sbRUuWMp/dXT
+	LpPxG3e5glVJc5MtLwr7HV3Q78s32k9/SmKBpe7ifDyqBnb2S0aJH9IY9WyTr5w0zsE8
+	G8sSVz94WNi/vSo43PnRddURPvPAIX4/rEA/KUfw+u4edqeZ1ib0P6K7VkCfI3/Oadc8
+	AZS428bPy5K3ilzzvL+MD/+RtmP6rAaI4Kd+mQiizeMLuCI1Gb81HHLR9893WZaS277t
+	JmwQ==
+X-Received: by 10.180.93.131 with SMTP id cu3mr9803139wib.8.1444392880800;
+	Fri, 09 Oct 2015 05:14:40 -0700 (PDT)
+Received: from [10.119.6.25] ([83.143.7.1])
+	by smtp.gmail.com with ESMTPSA id h8sm2535628wib.21.2015.10.09.05.14.39
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Fri, 09 Oct 2015 05:14:39 -0700 (PDT)
+Subject: Re: GNU GRUB maintenance
+To: The development of GNU GRUB <grub-devel@gnu.org>,
+	Andrei Borzenkov <arvidjaar@gmail.com>
+References: <56158B2B.6040205@gmail.com>
+	<CAA91j0Uh1tyTG=D6amv=306MQGKDbKuwBz2Zvc99hMioTyj09w@mail.gmail.com>
+	<0E11E6D6-2448-4F86-9720-63C115AD08FD@oracle.com>
+From: =?UTF-8?Q?Vladimir_'=cf=86-coder/phcoder'_Serbinenko?=
+	<phcoder@gmail.com>
+Message-ID: <5617AFAF.5020406@gmail.com>
+Date: Fri, 9 Oct 2015 14:14:39 +0200
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
+	Icedove/38.2.0
+MIME-Version: 1.0
+In-Reply-To: <0E11E6D6-2448-4F86-9720-63C115AD08FD@oracle.com>
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="l9UNg1NbfTVSc8q5wounKnCfEIV69CjAe"
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2a00:1450:400c:c05::244
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -56,202 +62,98 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 10 Oct 2015 01:31:15 -0000
+X-List-Received-Date: Fri, 09 Oct 2015 12:14:46 -0000
+
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+--l9UNg1NbfTVSc8q5wounKnCfEIV69CjAe
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+On 08.10.2015 21:34, Konrad Rzeszutek Wilk wrote:
+> On October 8, 2015 10:52:25 AM EDT, Andrei Borzenkov <arvidjaar@gmail.c=
+om> wrote:
+>> On Thu, Oct 8, 2015 at 12:14 AM, Vladimir '=CF=86-coder/phcoder' Serbi=
+nenko
+>> <phcoder@gmail.com> wrote:
+>>> Hello, all. I'm sorry for not being available to do enough
+>> maintenance
+>>> for GRUB in last time but I was overbooked. Yet there is a good news.=
+
+>> At
+>>> Google there is a 20% project and GRUB has been approved as 20%
+>> project
+>>> for me. The goal is to have 2.02 released before the end of this
+>> year.
+>>> Other than the raw lack of time there is another issue which makes
+>>> maintenance difficult: inefficient VCS.
+>>
+>> VCS is actually OK. The project of size Linux kernel seems to work
+>> well using pull request e-mails. The disadvantages are
+>>
+>> - contributors must have repository available via Internet
+>=20
+>=20
+> That is quite easy nowadays. And you can always ask for signed tags if =
+you are worried about repos being subverted.
+>=20
+>> - contributors are trusted to actually submit pull request for branch
+>> that was reviewed
+>=20
+>=20
+> <blinks>
+>=20
+> It is a disadvantage to trust people!?
+>=20
+>=20
+>> - it needs to be done locally and pushed
+>=20
+>=20
+> Or you can have different maintainers pushing the patches in if they ar=
+e Acked or Reviewed.
+>=20
+> Meaning the committee does not have to be the same person who reviews/a=
+cks it.
+>=20
+>>
+>>>                                                       It requires me
+>> or someone with
+>>> privileges manually copy the patch. What other systems would be ok?
+>> It
+>>> obviously has to be a free software and hosted on free
+>> software-friendly
+>>> hosting. It also has to have an efficient 1-click merge (so that
+>> someone
+>>> with privileges can get any patch submitted to the system merged in
+>>> couple of clicks).
+>>>
+>>>
+>=20
+> Clicks? That sounds like a GUI thing. And it sounds like you need to ha=
+ve an admin to set it up, patch it occasionally, deal with spammers, etc.=
+
+>=20
+> What is wrong with the old mechanism of emails.
+>=20
+It takes too much effort to:
+a) Track if there are any unresolved issues
+b) It takes non-trivial amount of effort to commit once it's reviewed:
+you need to copy patch from mail client to git, do commit, copy
+description and so on
+c) No integration with continous testing systems
 
 
-> On Oct 9, 2015, at 12:50 AM, Andrei Borzenkov <arvidjaar@gmail.com> =
-wrote:
->=20
-> On Thu, Oct 8, 2015 at 2:20 AM, Eric Snowberg =
-<eric.snowberg@oracle.com> wrote:
->>=20
->>> On Oct 7, 2015, at 2:36 AM, Andrei Borzenkov <arvidjaar@gmail.com> =
-wrote:
->>>=20
->>> On Tue, Oct 6, 2015 at 8:39 PM, Eric Snowberg =
-<eric.snowberg@oracle.com> wrote:
->>>> Keep of devices open.  This can save 6 - 7 seconds per open call =
-and
->>>> can decrease boot times from over 10 minutes to 29 seconds on
->>>> larger SPARC systems.  The open/close calls with some vendors'
->>>> SAS controllers cause the entire card to be reinitialized after
->>>> each close.
->>>>=20
->>>=20
->>> Is it necessary to close these handles before launching kernel?
->>=20
->> On SPARC hardware it is not necessary.  I would be interested to hear =
-if it is necessary on other IEEE1275 platforms.
->>=20
->>> It sounds like it can accumulate quite a lot of them - are there any
->>> memory limits/restrictions? Also your patch is rather generic and so
->>> applies to any IEEE1275 platform, I think some of them may have less
->>> resources. Just trying to understand what run-time cost is.
->>=20
->> The most I have seen are two entries in the linked list.  So the =
-additional memory requirements are very small.  I have tried this on a =
-T2000, T4, and T5.
->=20
-> I thought you were speaking about *larger* SPARC servers :)
->=20
-> Anyway I'd still prefer if this would be explicitly restricted to
-> Oracle servers. Please look at
-> grub-core/kern/ieee1275/cmain.c:grub_ieee1275_find_options() if new
-> quirk can be added to detect your platform(s).
->=20
+--l9UNg1NbfTVSc8q5wounKnCfEIV69CjAe
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
 
-That makes sense, I=E2=80=99ll restrict it to all sun4v equipment.
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v2
 
->=20
->>=20
->> The path name sent into the grub_ieee1275_open function is not =
-consistent throughout the code, even though it is referencing the same =
-device.  Originally I tried having a global containing the path sent =
-into grub_ieee1275_open, but this failed due to the various ways of =
-referencing the same device name.  That is why I added the linked list =
-just to be safe.  Caching the grub_ieee1275_ihandle_t this way saves a =
-significant amount of time, since OF calls are expensive.  We were =
-seeing the same device opened 50+ times in the process of displaying the =
-grub menu and then launching the kernel.
->>=20
->>>=20
->>>> Signed-off-by: Eric Snowberg <eric.snowberg@oracle.com>
->>>> ---
->>>> grub-core/kern/ieee1275/ieee1275.c |   39 =
-++++++++++++++++++++++++++++++++++++
->>>> 1 files changed, 39 insertions(+), 0 deletions(-)
->>>>=20
->>>> diff --git a/grub-core/kern/ieee1275/ieee1275.c =
-b/grub-core/kern/ieee1275/ieee1275.c
->>>> index 9821702..30f973b 100644
->>>> --- a/grub-core/kern/ieee1275/ieee1275.c
->>>> +++ b/grub-core/kern/ieee1275/ieee1275.c
->>>> @@ -19,11 +19,24 @@
->>>>=20
->>>> #include <grub/ieee1275/ieee1275.h>
->>>> #include <grub/types.h>
->>>> +#include <grub/misc.h>
->>>> +#include <grub/list.h>
->>>> +#include <grub/mm.h>
->>>>=20
->>>> #define IEEE1275_PHANDLE_INVALID  ((grub_ieee1275_cell_t) -1)
->>>> #define IEEE1275_IHANDLE_INVALID  ((grub_ieee1275_cell_t) 0)
->>>> #define IEEE1275_CELL_INVALID     ((grub_ieee1275_cell_t) -1)
->>>>=20
->>>> +struct grub_of_opened_device
->>>> +{
->>>> +  struct grub_of_opened_device *next;
->>>> +  struct grub_of_opened_device **prev;
->>>> +  grub_ieee1275_ihandle_t ihandle;
->>>> +  char *path;
->>>> +};
->>>> +
->>>> +static struct grub_of_opened_device *grub_of_opened_devices;
->>>> +
->>>>=20
->>>>=20
->>>> int
->>>> @@ -452,6 +465,18 @@ grub_ieee1275_open (const char *path, =
-grub_ieee1275_ihandle_t *result)
->>>>  }
->>>>  args;
->>>>=20
->>>> +  struct grub_of_opened_device *dev;
->>>> +
->>>> +  FOR_LIST_ELEMENTS(dev, grub_of_opened_devices)
->>>> +    if (grub_strcmp(dev->path, path) =3D=3D 0)
->>>> +      break;
->>>> +
->>>> +  if (dev)
->>>> +  {
->>>> +    *result =3D dev->ihandle;
->>>> +    return 0;
->>>> +  }
->>>> +
->>>>  INIT_IEEE1275_COMMON (&args.common, "open", 1, 1);
->>>>  args.path =3D (grub_ieee1275_cell_t) path;
->>>>=20
->>>> @@ -460,6 +485,11 @@ grub_ieee1275_open (const char *path, =
-grub_ieee1275_ihandle_t *result)
->>>>  *result =3D args.result;
->>>>  if (args.result =3D=3D IEEE1275_IHANDLE_INVALID)
->>>>    return -1;
->>>> +
->>>> +  dev =3D grub_zalloc(sizeof(struct grub_of_opened_device));
->>>=20
->>> Error check
->>=20
->> I=E2=80=99ll resubmit V2 with this change
->>=20
->>=20
->>=20
->>>> +  dev->path =3D grub_strdup(path);
->>>=20
->>> Ditto
->>>=20
->>=20
->> I=E2=80=99ll resubmit V2 with this change
->>=20
->>=20
->>>> +  dev->ihandle =3D args.result;
->>>> +  grub_list_push(GRUB_AS_LIST_P (&grub_of_opened_devices), =
-GRUB_AS_LIST (dev));
->>>>  return 0;
->>>> }
->>>>=20
->>>> @@ -473,6 +503,15 @@ grub_ieee1275_close (grub_ieee1275_ihandle_t =
-ihandle)
->>>>  }
->>>>  args;
->>>>=20
->>>> +  struct grub_of_opened_device *dev;
->>>> +
->>>> +  FOR_LIST_ELEMENTS(dev, grub_of_opened_devices)
->>>> +    if (dev->ihandle =3D=3D ihandle)
->>>> +      break;
->>>> +
->>>> +  if (dev)
->>>> +    return 0;
->>>> +
->>>=20
->>> How can we come here (i.e. can we get open handle without =
-grub_ieee1275_open)?
->>>=20
->>=20
->> I don=E2=80=99t see it being possible with SPARC and would assume =
-other platforms could not get there either. I=E2=80=99m not familiar =
-with the other IEEE1275 platforms to know if this would be appropriate, =
-but If there isn=E2=80=99t a platform that needs this close function, =
-could the function be changed to do nothing but return 0?
->>=20
->>=20
->>=20
->>>>  INIT_IEEE1275_COMMON (&args.common, "close", 1, 0);
->>>>  args.ihandle =3D ihandle;
->>>>=20
->>>> --
->>>> 1.7.1
->>>>=20
->>>>=20
->>>> _______________________________________________
->>>> Grub-devel mailing list
->>>> Grub-devel@gnu.org
->>>> https://lists.gnu.org/mailman/listinfo/grub-devel
->>>=20
->>> _______________________________________________
->>> Grub-devel mailing list
->>> Grub-devel@gnu.org
->>> https://lists.gnu.org/mailman/listinfo/grub-devel
->>=20
->>=20
->> _______________________________________________
->> Grub-devel mailing list
->> Grub-devel@gnu.org
->> https://lists.gnu.org/mailman/listinfo/grub-devel
->=20
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
+iF4EAREKAAYFAlYXr68ACgkQmBXlbbo5nOuEVwEAjszQjyixbRJMAq8GbCJZO6LU
+SFKphSvFVWic2EDFNrMA/3nRAMo8aoE8aMvcF13EGDDhXgnWiiJLIei1k1IUvpK5
+=3A9a
+-----END PGP SIGNATURE-----
 
+--l9UNg1NbfTVSc8q5wounKnCfEIV69CjAe--
 
