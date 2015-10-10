@@ -1,57 +1,53 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Zkp2B-0005EV-Mv
-	for mharc-grub-devel@gnu.org; Sat, 10 Oct 2015 03:57:39 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:40031)
+	id 1ZksaQ-0004eM-TA
+	for mharc-grub-devel@gnu.org; Sat, 10 Oct 2015 07:45:14 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:42942)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Zki1Y-0001KY-At
-	for grub-devel@gnu.org; Fri, 09 Oct 2015 20:28:33 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1ZkoCL-0005gh-LK
+	for grub-devel@gnu.org; Sat, 10 Oct 2015 03:04:10 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Zki1S-0007s6-Rn
-	for grub-devel@gnu.org; Fri, 09 Oct 2015 20:28:32 -0400
-Received: from mail-wi0-x22d.google.com ([2a00:1450:400c:c05::22d]:36926)
+	(envelope-from <arvidjaar@gmail.com>) id 1ZkoCF-00061k-NM
+	for grub-devel@gnu.org; Sat, 10 Oct 2015 03:04:05 -0400
+Received: from mail-lb0-x235.google.com ([2a00:1450:4010:c04::235]:36405)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Zki1S-0007rd-JC
-	for grub-devel@gnu.org; Fri, 09 Oct 2015 20:28:26 -0400
-Received: by wicfx3 with SMTP id fx3so86047008wic.0
-	for <grub-devel@gnu.org>; Fri, 09 Oct 2015 17:28:25 -0700 (PDT)
+	(envelope-from <arvidjaar@gmail.com>) id 1ZkoCF-00061c-FO
+	for grub-devel@gnu.org; Sat, 10 Oct 2015 03:03:59 -0400
+Received: by lbcao8 with SMTP id ao8so102016822lbc.3
+	for <grub-devel@gnu.org>; Sat, 10 Oct 2015 00:03:58 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=subject:to:references:from:message-id:date:user-agent:mime-version
-	:in-reply-to:content-type;
-	bh=b6hrZ96VpHJtlYuXyOuqkmDNK0MKA+QR3WrECQmwKiU=;
-	b=tTboo7NtQ3nsnD4PiCvFDTo2da4VVPkwsPQvSj/KOvFSrg5o5SYszyKXzSsYZuSJVw
-	gDqI/PVHqwKGzjAx8MKNrspqqBltOsy/AvEw7sXY91CEUVG9RO5ai3Z2ww9h6cvUEMG3
-	x5VDPCZTLhOsuqM+1dsW4EpNoFwltUn/7D8S9d0IBn05NgYdTSRLPi4y8QZRiM8G/um8
-	vaY4uTlyc5FYjZEPKUh1KaIT1c4HcdncGiuuuzix1OC89OtrhISl2hoS6smR8NFoXrt0
-	ldqXLl+OP82yXZoUPTVbCpO9+860yzYKFVaQ3wYxAWsUrOUT0HRwHkDPNJ8P64wuwE0w
-	VbXw==
-X-Received: by 10.194.172.228 with SMTP id bf4mr8397419wjc.80.1444436905847;
-	Fri, 09 Oct 2015 17:28:25 -0700 (PDT)
-Received: from [10.119.6.25] ([83.143.7.1])
-	by smtp.gmail.com with ESMTPSA id o10sm902720wia.4.2015.10.09.17.28.24
-	for <grub-devel@gnu.org> (version=TLSv1/SSLv3 cipher=OTHER);
-	Fri, 09 Oct 2015 17:28:24 -0700 (PDT)
-Subject: Re: [PATCH v2] Ensure that MIPS target code is compiled for the O32
-	ABI.
-To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <1440009323-8667-1-git-send-email-mhw@netris.org>
-	<55D6A36D.205@gmail.com> <876147ryhy.fsf@netris.org>
-	<55D99791.4080104@gmail.com> <87a8thuqmo.fsf_-_@netris.org>
-	<55EF16C0.6010703@gmail.com> <55F5186E.5040306@gmail.com>
-	<56182E44.8010306@gmail.com>
-From: =?UTF-8?Q?Vladimir_'=cf=86-coder/phcoder'_Serbinenko?=
-	<phcoder@gmail.com>
-Message-ID: <56185BA0.6030006@gmail.com>
-Date: Sat, 10 Oct 2015 02:28:16 +0200
+	h=subject:to:references:cc:from:message-id:date:user-agent
+	:mime-version:in-reply-to:content-type:content-transfer-encoding;
+	bh=Cr+v98nulHmpaI4cs6he0aMnHqSjZezQfIcWTihVteQ=;
+	b=bj4LWmAHMH2E3NVY27wWSiv8MpJk+BHNOIu02b4onqiZNltGKDACG8LO6+cUPzBvvT
+	MsSjwYP1yAAgwwclOwqcTc/tMQ9EZEuAcGGNASQLHX2Zdklwap1v9q4sNQJLuMVbBsAh
+	wdy82RXxB1u8VUpTr+BKfMZX/WMVNXXHW83kYAx/WkdbTpI12ACu9hYu5dOZMTlqtANy
+	ZvoZ3j7fwjjGNgpeyWZBgzpajnkD/5FobcDaOU2Udyob8lSXOc03A0RI+UJ06F+KvwcD
+	iy7hUSd4rSOhcg63+UW9MyPz3PPDp2B9PdmzCdD+E4Zp3DZ3M8nRyOYwTOEzjqGli1Zf
+	9r3A==
+X-Received: by 10.25.24.224 with SMTP id 93mr5400513lfy.84.1444460638683;
+	Sat, 10 Oct 2015 00:03:58 -0700 (PDT)
+Received: from [192.168.1.43] (ppp91-76-142-206.pppoe.mtu-net.ru.
+	[91.76.142.206])
+	by smtp.gmail.com with ESMTPSA id j11sm944127lfe.24.2015.10.10.00.03.57
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Sat, 10 Oct 2015 00:03:57 -0700 (PDT)
+Subject: Re: [PATCH] net: don't free uninitialized sockets in dns
+To: Josef Bacik <jbacik@fb.com>
+References: <1439921023-3547412-1-git-send-email-jbacik@fb.com>
+	<55D4B0A5.9060101@gmail.com>
+From: Andrei Borzenkov <arvidjaar@gmail.com>
+Message-ID: <5618B85C.4080603@gmail.com>
+Date: Sat, 10 Oct 2015 10:03:56 +0300
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
-	Icedove/38.2.0
+	Thunderbird/38.3.0
 MIME-Version: 1.0
-In-Reply-To: <56182E44.8010306@gmail.com>
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="uVVr79c6owaRu8FsMo2KaKpNFBc6IeCxE"
+In-Reply-To: <55D4B0A5.9060101@gmail.com>
+Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:400c:c05::22d
+X-Received-From: 2a00:1450:4010:c04::235
+Cc: The development of GNU GRUB <grub-devel@gnu.org>, kernel-team@fb.com
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -64,56 +60,42 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 10 Oct 2015 00:28:33 -0000
+X-List-Received-Date: Sat, 10 Oct 2015 07:04:10 -0000
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---uVVr79c6owaRu8FsMo2KaKpNFBc6IeCxE
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+ping?
 
-On 09.10.2015 23:14, Vladimir '=CF=86-coder/phcoder' Serbinenko wrote:
-> On 13.09.2015 08:32, Andrei Borzenkov wrote:
->> 08.09.2015 20:11, Vladimir '=CF=86-coder/phcoder' Serbinenko =D0=BF=D0=
-=B8=D1=88=D0=B5=D1=82:
->>> On 23.08.2015 23:50, Mark H Weaver wrote:
->>>> Include -mabi=3D32 in CFLAGS_PLATFORM and CCASFLAGS_PLATFORM to comp=
-ile
->>>> code for the O32 ABI when targetting MIPS, since the MIPS assembly c=
-ode
->>>> in GRUB assumes this.
->>> Could you be more precise where we assume this? Why not fix the assem=
-bly
->>> instead?
+19.08.2015 19:36, Andrei Borzenkov пишет:
+> 18.08.2015 21:03, Josef Bacik пишет:
+>> If we cannot open a connection to our dns server we will have NULL
+>> sockets in
+>> our array, so don't do the cleanup on any sockets that didn't get
+>> created.
 >>
->> If I understand it correctly, this is not only about assembly - ABIs
->> differ in sizes of types as well,
-> Only in obscure types long double and uint128_t. We use neither.
-Correction: I was comparing o32 to n32. We still need to ensure that
-either o32 or n32 is used. It's easier to just ensure that o32 is used,
-so that we have less variability in the code but can be relaxed later if
-need be.
->   f) int grub_setjmp (grub_jmp_buf env) // grub_jmp_buf is an array, so=
+>
+> We can avoid having holes to start with. Could you test attached patch?
+>
+>> Signed-off-by: Josef Bacik <jbacik@fb.com>
+>> ---
+>>   grub-core/net/dns.c | 5 ++++-
+>>   1 file changed, 4 insertions(+), 1 deletion(-)
+>>
+>> diff --git a/grub-core/net/dns.c b/grub-core/net/dns.c
+>> index 9d0c8fc..c356318 100644
+>> --- a/grub-core/net/dns.c
+>> +++ b/grub-core/net/dns.c
+>> @@ -601,7 +601,10 @@ grub_net_dns_lookup (const char *name,
+>>     grub_free (data.name);
+>>     grub_netbuff_free (nb);
+>>     for (j = 0; j < send_servers; j++)
+>> -    grub_net_udp_close (sockets[j]);
+>> +    {
+>> +      if (sockets[j])
+>> +    grub_net_udp_close (sockets[j]);
+>> +    }
+>>
+>>     grub_free (sockets);
+>>
+>>
+>
 
-> pointer
->   g) int grub_longjmp (grub_jmp_buf env, int val)
-Correction: setjmp/longjmp are not adapted to n32 but we don't use them
-anyway. Probably it's time to delete the dead code after double checking
-that extras don't use it either.
-
-
-
---uVVr79c6owaRu8FsMo2KaKpNFBc6IeCxE
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v2
-
-iF4EAREKAAYFAlYYW6AACgkQmBXlbbo5nOtEygEAiZ9uusrnfFZD/PjJppGe+lQ+
-y4dmn0p1m8ThRgPZfRIA/jeQ0JFIaBitoR2t062gev4sz/6Qa4m8ZZaZbPr+jZb6
-=EzvC
------END PGP SIGNATURE-----
-
---uVVr79c6owaRu8FsMo2KaKpNFBc6IeCxE--
 
