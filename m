@@ -1,51 +1,51 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Zmn4Y-0006IO-RM
-	for mharc-grub-devel@gnu.org; Thu, 15 Oct 2015 14:16:14 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:49143)
+	id 1ZmqVp-0002wp-FX
+	for mharc-grub-devel@gnu.org; Thu, 15 Oct 2015 17:56:37 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:53462)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <lersek@redhat.com>) id 1Zmn3N-00066U-Aq
-	for grub-devel@gnu.org; Thu, 15 Oct 2015 14:15:05 -0400
+	(envelope-from <eric.snowberg@oracle.com>) id 1ZlJoI-0007OF-V7
+	for grub-devel@gnu.org; Sun, 11 Oct 2015 12:49:24 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <lersek@redhat.com>) id 1Zmn3I-0000oP-P6
-	for grub-devel@gnu.org; Thu, 15 Oct 2015 14:15:01 -0400
-Received: from mx1.redhat.com ([209.132.183.28]:42833)
+	(envelope-from <eric.snowberg@oracle.com>) id 1ZlJoD-0003Ck-SZ
+	for grub-devel@gnu.org; Sun, 11 Oct 2015 12:49:22 -0400
+Received: from aserp1040.oracle.com ([141.146.126.69]:24934)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <lersek@redhat.com>) id 1Zmn3I-0000oF-Hf
-	for grub-devel@gnu.org; Thu, 15 Oct 2015 14:14:56 -0400
-Received: from int-mx10.intmail.prod.int.phx2.redhat.com
-	(int-mx10.intmail.prod.int.phx2.redhat.com [10.5.11.23])
-	by mx1.redhat.com (Postfix) with ESMTPS id 5B7078EA37;
-	Thu, 15 Oct 2015 18:14:55 +0000 (UTC)
-Received: from lacos-laptop-7.usersys.redhat.com (ovpn-113-188.phx2.redhat.com
-	[10.3.113.188])
-	by int-mx10.intmail.prod.int.phx2.redhat.com (8.14.4/8.14.4) with ESMTP
-	id t9FIEqao009835; Thu, 15 Oct 2015 14:14:53 -0400
-Subject: Re: [edk2] [grub PATCH] efinet: disable MNP background polling
-To: "Ye, Ting" <ting.ye@intel.com>, Seth Goldberg <seth.goldberg@oracle.com>, 
-	The development of GNU GRUB <grub-devel@gnu.org>
-References: <20151001.182655.371384337.d.hatayama@jp.fujitsu.com>
-	<560D1E07.3090902@redhat.com>
-	<20151013214919.GA6140@router-fw-old.local.net-space.pl>
-	<561D83E9.6050703@redhat.com>
-	<BC0C045B0E2A584CA4575E779FA2C12A0A958734@SHSMSX104.ccr.corp.intel.com>
-	<20151014110847.GQ6226@olila.local.net-space.pl>
-	<1BAD7DA9-D60E-4743-9143-3327989DF6B6@oracle.com>
-	<BC0C045B0E2A584CA4575E779FA2C12A0A958E2F@SHSMSX104.ccr.corp.intel.com>
-From: Laszlo Ersek <lersek@redhat.com>
-Message-ID: <561FED1C.7050801@redhat.com>
-Date: Thu, 15 Oct 2015 20:14:52 +0200
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
-	Thunderbird/38.3.0
-MIME-Version: 1.0
-In-Reply-To: <BC0C045B0E2A584CA4575E779FA2C12A0A958E2F@SHSMSX104.ccr.corp.intel.com>
-Content-Type: text/plain; charset=windows-1252
-Content-Transfer-Encoding: 7bit
-X-Scanned-By: MIMEDefang 2.68 on 10.5.11.23
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
-X-Received-From: 209.132.183.28
-Cc: "arvidjaar@gmail.com" <arvidjaar@gmail.com>,
-	edk2-devel-01 <edk2-devel@ml01.01.org>, "glin@suse.com" <glin@suse.com>,
-	Mark Salter <msalter@redhat.com>
+	(envelope-from <eric.snowberg@oracle.com>) id 1ZlJoD-0003Cb-Ly
+	for grub-devel@gnu.org; Sun, 11 Oct 2015 12:49:17 -0400
+Received: from aserv0022.oracle.com (aserv0022.oracle.com [141.146.126.234])
+	by aserp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
+	ESMTP id t9BGnDjj016619
+	(version=TLSv1 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK)
+	for <grub-devel@gnu.org>; Sun, 11 Oct 2015 16:49:13 GMT
+Received: from aserv0121.oracle.com (aserv0121.oracle.com [141.146.126.235])
+	by aserv0022.oracle.com (8.13.8/8.13.8) with ESMTP id t9BGnCc8012766
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=FAIL)
+	for <grub-devel@gnu.org>; Sun, 11 Oct 2015 16:49:13 GMT
+Received: from abhmp0001.oracle.com (abhmp0001.oracle.com [141.146.116.7])
+	by aserv0121.oracle.com (8.13.8/8.13.8) with ESMTP id t9BGnCoO024644
+	for <grub-devel@gnu.org>; Sun, 11 Oct 2015 16:49:12 GMT
+Received: from dhcp-rmdc-twvpn-1-vpnpool-10-159-68-122.vpn.oracle.com
+	(/10.159.68.122) by default (Oracle Beehive Gateway v4.0)
+	with ESMTP ; Sun, 11 Oct 2015 09:49:11 -0700
+Content-Type: text/plain; charset=utf-8
+Mime-Version: 1.0 (Mac OS X Mail 8.2 \(2104\))
+Subject: Re: [PATCH] sparc64: boot performance improvements
+From: Eric Snowberg <eric.snowberg@oracle.com>
+In-Reply-To: <CAEaD8JO_HhOFL4+mvuuCkof7oWZNng7UafqaVVRi8V_vJoTT+A@mail.gmail.com>
+Date: Sun, 11 Oct 2015 10:49:26 -0600
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <AAC5BFB1-BE38-4FFC-B987-74BE717058AE@oracle.com>
+References: <1444153184-252565-1-git-send-email-eric.snowberg@oracle.com>
+	<CAA91j0WMXOr6YYwExEeXrmrzBpsUQEX01_0F4AOhj8AqtsOV9Q@mail.gmail.com>
+	<B89AC4A1-1609-4B05-8432-C0A5C81E45F3@oracle.com>
+	<CAA91j0UDWupwdksuEthYHLZt0NdHa_MRJRUFOF=b4NCGKKrgYg@mail.gmail.com>
+	<3853568C-8AB7-46F3-A022-26EAD4438CF2@oracle.com>
+	<CAEaD8JO_HhOFL4+mvuuCkof7oWZNng7UafqaVVRi8V_vJoTT+A@mail.gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+X-Mailer: Apple Mail (2.2104)
+X-Source-IP: aserv0022.oracle.com [141.146.126.234]
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
+X-Received-From: 141.146.126.69
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -58,99 +58,239 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 15 Oct 2015 18:15:05 -0000
+X-List-Received-Date: Sun, 11 Oct 2015 16:49:24 -0000
 
-On 10/15/15 04:11, Ye, Ting wrote:
-> So the current problem is:
->  GRUB wants to EXCLUSIVE open SNP, though if other application/driver already opens SNP with EXCLUSIVE attribute, the GRUB would fail. According to UEFI spec V2.5 page 182, 
-> 	If Attributes is BY_DRIVER , BY_DRIVER|EXCLUSIVE, or EXCLUSIVE, and there are any items on the open list of the protocol interface with an attribute of EXCLUSIVE or BY_DRIVER|EXCLUSIVE, then EFI_ACCESS_DENIED is returned.
-> 
->  My question is: who will EXCLUSIVE open SNP before GRUB? Why it EXCLUSIVE opens SNP and NOT close SNP protocol before handover to GRUB?
 
-Right; when an app is done using the SNP instance and intends to pass
-control to another app for good, it should close the protocol first --
-same as it is expected to release memory.
+> On Oct 10, 2015, at 1:35 AM, Vladimir 'phcoder' Serbinenko =
+<phcoder@gmail.com> wrote:
+>=20
+>=20
+> Le 10 oct. 2015 3:31 AM, "Eric Snowberg" <eric.snowberg@oracle.com> a =
+=C3=A9crit :
+> >
+> >
+> > > On Oct 9, 2015, at 12:50 AM, Andrei Borzenkov =
+<arvidjaar@gmail.com> wrote:
+> > >
+> > > On Thu, Oct 8, 2015 at 2:20 AM, Eric Snowberg =
+<eric.snowberg@oracle.com> wrote:
+> > >>
+> > >>> On Oct 7, 2015, at 2:36 AM, Andrei Borzenkov =
+<arvidjaar@gmail.com> wrote:
+> > >>>
+> > >>> On Tue, Oct 6, 2015 at 8:39 PM, Eric Snowberg =
+<eric.snowberg@oracle.com> wrote:
+> > >>>> Keep of devices open.  This can save 6 - 7 seconds per open =
+call and
+> > >>>> can decrease boot times from over 10 minutes to 29 seconds on
+> > >>>> larger SPARC systems.  The open/close calls with some vendors'
+> > >>>> SAS controllers cause the entire card to be reinitialized after
+> > >>>> each close.
+> > >>>>
+> > >>>
+> > >>> Is it necessary to close these handles before launching kernel?
+> > >>
+> > >> On SPARC hardware it is not necessary.  I would be interested to =
+hear if it is necessary on other IEEE1275 platforms.
+> > >>
+> > >>> It sounds like it can accumulate quite a lot of them - are there =
+any
+> > >>> memory limits/restrictions? Also your patch is rather generic =
+and so
+> > >>> applies to any IEEE1275 platform, I think some of them may have =
+less
+> > >>> resources. Just trying to understand what run-time cost is.
+> > >>
+> > >> The most I have seen are two entries in the linked list.  So the =
+additional memory requirements are very small.  I have tried this on a =
+T2000, T4, and T5.
+> > >
+> > > I thought you were speaking about *larger* SPARC servers :)
+> > >
+> > > Anyway I'd still prefer if this would be explicitly restricted to
+> > > Oracle servers. Please look at
+> > > grub-core/kern/ieee1275/cmain.c:grub_ieee1275_find_options() if =
+new
+> > > quirk can be added to detect your platform(s).
+> > >
+> >
+> > That makes sense, I=E2=80=99ll restrict it to all sun4v equipment.
+> >
+> Not good enough. Some of sun4v probably have the bug I told about in =
+the other e-mail
 
-... I wonder if these problems are rooted in an "outdated" pre-OS view
-of system resources. I assume that before UEFI, pre-OS applications used
-to think to own all of those resources, and no real life-cycle
-management was done. I don't know if that's the case, but if it is, it's
-not compatible with UEFI. With UEFI in the picture, there are resources
-that need to be tracked and handled cooperatively between unrelated /
-independent applications. Each single app needs to be prudent about
-resource management.
+I can get access to every sun4v platform.  Could you provide any =
+additional information on which sun4v systems had this failure.  If so, =
+I=E2=80=99ll try to submit a fix for that problem as well.  It seems =
+like there could be a better way to handle this than resetting the SAS =
+or SATA HBA before each read operation.
 
-Laszlo
+There are many problems with the upstream grub2 implementation for =
+sun4v.  I will be submitting additional follow on patches, since it =
+currently will not even boot to the grub menu.  My intention is to get =
+grub2 working on every sun4v platform.
 
-> 	 For information, the MNP driver in UEFI network stack will open SNP with attribute 'BY_DRIVER', without EXCLUSIVE.
-> 
-> In my opinion, if it is a bug in other stuff GRUB can't handle, and
-> GRUB needs to EXCLUSIVE open SNP, one alternative is the GRUG uses
-> OpenProtocolInformation() to retrieve the list of agents that
-> currently EXCLUSIVE opened SNP, then calls CloseProtocol() to close
-> the opened protocol. If it is the case that GRUB and 'other stuff'
-> both need the network operation and would like to keep EXCLUSIVE open
-> SNP by intention, a MNP solution should be involved since SNP can't
-> support multiple access to use the network interface at the same
-> time.
 
-> 
-> 
-> Best Regards,
-> Ye Ting
-> 
-> 
-> -----Original Message-----
-> From: Seth Goldberg [mailto:seth.goldberg@oracle.com] 
-> Sent: Wednesday, October 14, 2015 11:39 PM
-> To: The development of GNU GRUB
-> Cc: Ye, Ting; arvidjaar@gmail.com; edk2-devel-01; glin@suse.com; Mark Salter; Laszlo Ersek
-> Subject: Re: [edk2] [grub PATCH] efinet: disable MNP background polling
-> 
-> 
-> 
->> On Oct 14, 2015, at 4:08 AM, Daniel Kiper <daniel.kiper@oracle.com> wrote:
->>
->>> On Wed, Oct 14, 2015 at 05:19:32AM +0000, Ye, Ting wrote:
->>> Hi all,
->>>
->>> If I understand the issue correctly, I don't quite agree that UEFI
->>> spec is imprecise about SNP constraints described as following.
->>> The "constraint" described here is that the grub should use attribute
->>> "EXCLUSIVE" to open SNP protocol to gain exclusive access. This usage
->>> is clearly described in page 184, chapter 6.3 EFI_BOOT_SERVICES.OpenProtocol().
->>>
->>> EXCLUSIVE        Used by applications to gain exclusive access to a protocol interface.
->>>            If any drivers have the protocol interface opened with an attribute of BY_DRIVER,
->>>            then an attempt will be made to remove them by calling the driver's Stop() function.
->>>
->>> The grub code should not assume that the SNP is not occupied by other
->>> drivers, instead, it should use EXCLUSIVE to open SNP protocol, or to
->>> be more precise, use OpenProtocolInformation() to check whether SNP is
->>> already opened by other driver, then decide whether need to use EXCLUSIVE
->>> to disconnect the other drivers. This is the typical usage for all UEFI
->>> protocol, not particular constraints to SNP protocol.
->>
->> Looks good! Great! However, it looks that we still have a problem if somebody
->> opens SNP in EXCLUSIVE mode. Then GRUB2 SNP open will fail according to UEFI spec.
->> Sadly we do not have a control on other stuff and one day our approach may fail
->> because somebody decided to open SNP in EXCLUSIVE mode in e.g. a driver. Does
->> it mean that migration to MNP is one sensible solution for our problems? As I know
->> this is huge overhaul, so, we should think twice before choosing that way.
-> 
-> 
->    Then it is fortunate that when I wrote the MNP implementation that we ship with Oracle Solaris 11.2, that I tested it on many thousands of systems as well as on new UEFI implementations at the UEFI Plugfest ;).
-> 
->   --S
-> 
-> 
-> 
->>
->> Daniel
->>
->> _______________________________________________
->> Grub-devel mailing list
->> Grub-devel@gnu.org
->> https://lists.gnu.org/mailman/listinfo/grub-devel
+> > >
+> > >>
+> > >> The path name sent into the grub_ieee1275_open function is not =
+consistent throughout the code, even though it is referencing the same =
+device.  Originally I tried having a global containing the path sent =
+into grub_ieee1275_open, but this failed due to the various ways of =
+referencing the same device name.  That is why I added the linked list =
+just to be safe.  Caching the grub_ieee1275_ihandle_t this way saves a =
+significant amount of time, since OF calls are expensive.  We were =
+seeing the same device opened 50+ times in the process of displaying the =
+grub menu and then launching the kernel.
+> > >>
+> > >>>
+> > >>>> Signed-off-by: Eric Snowberg <eric.snowberg@oracle.com>
+> > >>>> ---
+> > >>>> grub-core/kern/ieee1275/ieee1275.c |   39 =
+++++++++++++++++++++++++++++++++++++
+> > >>>> 1 files changed, 39 insertions(+), 0 deletions(-)
+> > >>>>
+> > >>>> diff --git a/grub-core/kern/ieee1275/ieee1275.c =
+b/grub-core/kern/ieee1275/ieee1275.c
+> > >>>> index 9821702..30f973b 100644
+> > >>>> --- a/grub-core/kern/ieee1275/ieee1275.c
+> > >>>> +++ b/grub-core/kern/ieee1275/ieee1275.c
+> > >>>> @@ -19,11 +19,24 @@
+> > >>>>
+> > >>>> #include <grub/ieee1275/ieee1275.h>
+> > >>>> #include <grub/types.h>
+> > >>>> +#include <grub/misc.h>
+> > >>>> +#include <grub/list.h>
+> > >>>> +#include <grub/mm.h>
+> > >>>>
+> > >>>> #define IEEE1275_PHANDLE_INVALID  ((grub_ieee1275_cell_t) -1)
+> > >>>> #define IEEE1275_IHANDLE_INVALID  ((grub_ieee1275_cell_t) 0)
+> > >>>> #define IEEE1275_CELL_INVALID     ((grub_ieee1275_cell_t) -1)
+> > >>>>
+> > >>>> +struct grub_of_opened_device
+> > >>>> +{
+> > >>>> +  struct grub_of_opened_device *next;
+> > >>>> +  struct grub_of_opened_device **prev;
+> > >>>> +  grub_ieee1275_ihandle_t ihandle;
+> > >>>> +  char *path;
+> > >>>> +};
+> > >>>> +
+> > >>>> +static struct grub_of_opened_device *grub_of_opened_devices;
+> > >>>> +
+> > >>>>
+> > >>>>
+> > >>>> int
+> > >>>> @@ -452,6 +465,18 @@ grub_ieee1275_open (const char *path, =
+grub_ieee1275_ihandle_t *result)
+> > >>>>  }
+> > >>>>  args;
+> > >>>>
+> > >>>> +  struct grub_of_opened_device *dev;
+> > >>>> +
+> > >>>> +  FOR_LIST_ELEMENTS(dev, grub_of_opened_devices)
+> > >>>> +    if (grub_strcmp(dev->path, path) =3D=3D 0)
+> > >>>> +      break;
+> > >>>> +
+> > >>>> +  if (dev)
+> > >>>> +  {
+> > >>>> +    *result =3D dev->ihandle;
+> > >>>> +    return 0;
+> > >>>> +  }
+> > >>>> +
+> > >>>>  INIT_IEEE1275_COMMON (&args.common, "open", 1, 1);
+> > >>>>  args.path =3D (grub_ieee1275_cell_t) path;
+> > >>>>
+> > >>>> @@ -460,6 +485,11 @@ grub_ieee1275_open (const char *path, =
+grub_ieee1275_ihandle_t *result)
+> > >>>>  *result =3D args.result;
+> > >>>>  if (args.result =3D=3D IEEE1275_IHANDLE_INVALID)
+> > >>>>    return -1;
+> > >>>> +
+> > >>>> +  dev =3D grub_zalloc(sizeof(struct grub_of_opened_device));
+> > >>>
+> > >>> Error check
+> > >>
+> > >> I=E2=80=99ll resubmit V2 with this change
+> > >>
+> > >>
+> > >>
+> > >>>> +  dev->path =3D grub_strdup(path);
+> > >>>
+> > >>> Ditto
+> > >>>
+> > >>
+> > >> I=E2=80=99ll resubmit V2 with this change
+> > >>
+> > >>
+> > >>>> +  dev->ihandle =3D args.result;
+> > >>>> +  grub_list_push(GRUB_AS_LIST_P (&grub_of_opened_devices), =
+GRUB_AS_LIST (dev));
+> > >>>>  return 0;
+> > >>>> }
+> > >>>>
+> > >>>> @@ -473,6 +503,15 @@ grub_ieee1275_close =
+(grub_ieee1275_ihandle_t ihandle)
+> > >>>>  }
+> > >>>>  args;
+> > >>>>
+> > >>>> +  struct grub_of_opened_device *dev;
+> > >>>> +
+> > >>>> +  FOR_LIST_ELEMENTS(dev, grub_of_opened_devices)
+> > >>>> +    if (dev->ihandle =3D=3D ihandle)
+> > >>>> +      break;
+> > >>>> +
+> > >>>> +  if (dev)
+> > >>>> +    return 0;
+> > >>>> +
+> > >>>
+> > >>> How can we come here (i.e. can we get open handle without =
+grub_ieee1275_open)?
+> > >>>
+> > >>
+> > >> I don=E2=80=99t see it being possible with SPARC and would assume =
+other platforms could not get there either. I=E2=80=99m not familiar =
+with the other IEEE1275 platforms to know if this would be appropriate, =
+but If there isn=E2=80=99t a platform that needs this close function, =
+could the function be changed to do nothing but return 0?
+> > >>
+> > >>
+> > >>
+> > >>>>  INIT_IEEE1275_COMMON (&args.common, "close", 1, 0);
+> > >>>>  args.ihandle =3D ihandle;
+> > >>>>
+> > >>>> --
+> > >>>> 1.7.1
+> > >>>>
+> > >>>>
+> > >>>> _______________________________________________
+> > >>>> Grub-devel mailing list
+> > >>>> Grub-devel@gnu.org
+> > >>>> https://lists.gnu.org/mailman/listinfo/grub-devel
+> > >>>
+> > >>> _______________________________________________
+> > >>> Grub-devel mailing list
+> > >>> Grub-devel@gnu.org
+> > >>> https://lists.gnu.org/mailman/listinfo/grub-devel
+> > >>
+> > >>
+> > >> _______________________________________________
+> > >> Grub-devel mailing list
+> > >> Grub-devel@gnu.org
+> > >> https://lists.gnu.org/mailman/listinfo/grub-devel
+> > >
+> > > _______________________________________________
+> > > Grub-devel mailing list
+> > > Grub-devel@gnu.org
+> > > https://lists.gnu.org/mailman/listinfo/grub-devel
+> >
+> >
+> > _______________________________________________
+> > Grub-devel mailing list
+> > Grub-devel@gnu.org
+> > https://lists.gnu.org/mailman/listinfo/grub-devel
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
 
 
