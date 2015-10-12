@@ -1,52 +1,43 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ZlZSY-0005v1-Cv
-	for mharc-grub-devel@gnu.org; Mon, 12 Oct 2015 05:31:58 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:33510)
+	id 1Zldwu-0007IK-VU
+	for mharc-grub-devel@gnu.org; Mon, 12 Oct 2015 10:19:36 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:55888)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1ZlZSV-0005uM-W1
-	for grub-devel@gnu.org; Mon, 12 Oct 2015 05:31:56 -0400
+	(envelope-from <pjones@redhat.com>) id 1ZldwY-00071q-6H
+	for grub-devel@gnu.org; Mon, 12 Oct 2015 10:19:15 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1ZlZSV-0007ch-0F
-	for grub-devel@gnu.org; Mon, 12 Oct 2015 05:31:55 -0400
-Received: from mail-vk0-x235.google.com ([2607:f8b0:400c:c05::235]:34357)
+	(envelope-from <pjones@redhat.com>) id 1ZldwX-00014h-A7
+	for grub-devel@gnu.org; Mon, 12 Oct 2015 10:19:14 -0400
+Received: from mx1.redhat.com ([209.132.183.28]:56738)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1ZlZSU-0007ca-S8
-	for grub-devel@gnu.org; Mon, 12 Oct 2015 05:31:54 -0400
-Received: by vkat63 with SMTP id t63so83192327vka.1
-	for <grub-devel@gnu.org>; Mon, 12 Oct 2015 02:31:54 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:cc:content-type:content-transfer-encoding;
-	bh=mTcSVBCe7nZvoG3tueaLJ0MjRwT5IMrshgKbsci/RH0=;
-	b=ROCtApSfRtpN0vKJ/Q095jWyvPMeZCanm3Zvfu/7AL45+7nSB9FLVGMwymHbJMfwNS
-	QvdiIjwMZ5/ENeEzbei/lvD/5mXbp/hfMPuW3wKUzUFTIWRn6maqYcHMbdLsGuV1gE4E
-	OBKrbWAYtmdggdZkmydltaOcaMHkfktESD7REYXaOwSobkkQNZwhGzGALmu61Al2Ojzm
-	IwE/Nd5t8MDMPJuZzHfSMFMRYcLOYuHYo8nNzEXwswFKhQOvtvlUeu/Jna385ue2TFl/
-	JwaaN9akwrGoaHczdIXYyiAQBevuZ8nyQf4xwCq+YYN5UaDg3EKIlSEb4YyEuYX6Lwa2
-	1LGQ==
+	(envelope-from <pjones@redhat.com>) id 1ZldwX-00012O-3T
+	for grub-devel@gnu.org; Mon, 12 Oct 2015 10:19:13 -0400
+Received: from int-mx14.intmail.prod.int.phx2.redhat.com
+	(int-mx14.intmail.prod.int.phx2.redhat.com [10.5.11.27])
+	by mx1.redhat.com (Postfix) with ESMTPS id 31AFAC0C1B0D
+	for <grub-devel@gnu.org>; Mon, 12 Oct 2015 14:19:12 +0000 (UTC)
+Received: from redhat.com (ovpn-113-49.phx2.redhat.com [10.3.113.49])
+	by int-mx14.intmail.prod.int.phx2.redhat.com (8.14.4/8.14.4) with ESMTP
+	id t9CEJ9LY014023
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256
+	verify=NO) for <grub-devel@gnu.org>; Mon, 12 Oct 2015 10:19:11 -0400
+Date: Mon, 12 Oct 2015 10:19:09 -0400
+From: Peter Jones <pjones@redhat.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: [PATCH] Make CTRL and ALT keys work as expected on EFI systems
+	(version 5).
+Message-ID: <20151012141909.GA19125@redhat.com>
+References: <1393366348-22020-1-git-send-email-pjones@redhat.com>
+	<56195D9A.2010306@gmail.com>
 MIME-Version: 1.0
-X-Received: by 10.31.173.22 with SMTP id w22mr17273449vke.95.1444642314353;
-	Mon, 12 Oct 2015 02:31:54 -0700 (PDT)
-Received: by 10.103.80.27 with HTTP; Mon, 12 Oct 2015 02:31:54 -0700 (PDT)
-In-Reply-To: <55EE0413.6010800@zen.co.uk>
-References: <5517EBD8.8070901@zen.co.uk>
-	<20150329161224.5192abb7@opensuse.site>
-	<5519183F.2040509@gmail.com>
-	<CAA91j0Vq6CZd4i-8HfZA--=tS6vDtHLVRHkc3wddLyB3kr8GeA@mail.gmail.com>
-	<5571AA84.9060105@zen.co.uk>
-	<20150606113831.44c54ebd@opensuse.site>
-	<55EE0413.6010800@zen.co.uk>
-Date: Mon, 12 Oct 2015 12:31:54 +0300
-Message-ID: <CAA91j0WcnoPd-SOyH=r-DFnDhZimn=4MWNzThZB1RpwBzNmcrQ@mail.gmail.com>
-Subject: Re: grub-lnstall option (UEFI) for chainloading
-From: Andrei Borzenkov <arvidjaar@gmail.com>
-To: Barry Jackson <zen25000@zen.co.uk>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <56195D9A.2010306@gmail.com>
+User-Agent: Mutt/1.5.24 (2015-08-30)
+X-Scanned-By: MIMEDefang 2.68 on 10.5.11.27
 Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2607:f8b0:400c:c05::235
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
+X-Received-From: 209.132.183.28
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -59,37 +50,49 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 12 Oct 2015 09:31:57 -0000
+X-List-Received-Date: Mon, 12 Oct 2015 14:19:15 -0000
 
-On Tue, Sep 8, 2015 at 12:39 AM, Barry Jackson <zen25000@zen.co.uk> wrote:
-> On 06/06/15 09:38, Andrei Borzenkov wrote:
->>
->> =D0=92 Fri, 05 Jun 2015 14:56:20 +0100
->> Barry Jackson <zen25000@zen.co.uk> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
->
->
->>> Any progress on this?
->>>
->>
->>
->> Not really, sorry. Do you have any suggestion how such option should be
->> named?
->>
->
-> Sorry for delay - this got lost in the noise.
->
-> Well something like --no-id-or-nvram ??
->
-> Not really bothered about the name! :)
+On Sat, Oct 10, 2015 at 09:48:58PM +0300, Andrei Borzenkov wrote:
+> 26.02.2014 02:12, Peter Jones =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
+> >This is version 4.
+> >
+> >Changes from version 1:
+> >- handles SHIFT as a modifier
+> >- handles F11 and F12 keys
+> >- uses the handle provided by the system table to find our _EX protoco=
+l.
+> >
+> >Changes from version 2:
+> >- eliminate duplicate keycode translation.
+> >
+> >Changes from version 3:
+> >- Do not add the shift modifier for any ascii character between space
+> >   (0x20) and DEL (0x7f); the combination of the modifier and many of =
+the
+> >   keys causes it not to be recognized at all.  Specifically, if we
+> >   include the modifier on any querty punctuation character, i.e.
+> >   anything the string "~!@#$%^&*()_+{}|:\"<>?" represents in C, it st=
+ops
+> >   being recognized whatsoever.
+> >
+> >Changes from version 4:
+> >- Always initialize term->data from locate protocol (i.e. make it
+> >   unconditional.)
+> >
+>=20
+> Are there open issues with this patch? Is it used by Fedora? The part a=
+bout
+> SHIFT state bothers me, what happens for non-ASCII printable characters=
+?
+> UEFI spec is extremely vague here.
+>=20
+> As currently there is no way to actually input Ctrl-X or similar this i=
+s
+> needed. It may also allow us to actually implement keystatus on EFI.
 
-I was about to suggest a patch when I realized that this probably is
-currently useless on EFI. I.e. to actually chainload grub on EFI it
-must reside on a partition accessible by firmware which practically
-means it should be ESP.
+Fedora is using it, and has been for 18 months or so.  As far as I know,
+there aren't any known issues.
 
-Unless someone submits patch to make grub2 EFI core.img multiboot2
-compliant with tag to skip ExitBootServices.
-
-Does chainloading from /boot/grub actually work for you on EFI? Could
-you explain your configuration in more details?
+--=20
+        Peter
 
