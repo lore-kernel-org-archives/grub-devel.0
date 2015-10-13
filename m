@@ -1,58 +1,53 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Zm8VS-00052J-Ty
-	for mharc-grub-devel@gnu.org; Tue, 13 Oct 2015 18:57:18 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:46961)
+	id 1Zm8WH-0005a9-Li
+	for mharc-grub-devel@gnu.org; Tue, 13 Oct 2015 18:58:09 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:47241)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Zm8UA-0003U5-Jt
-	for grub-devel@gnu.org; Tue, 13 Oct 2015 18:55:59 -0400
+	(envelope-from <daniel.kiper@oracle.com>) id 1Zm8VK-0004w8-6O
+	for grub-devel@gnu.org; Tue, 13 Oct 2015 18:57:11 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Zm8U9-0000p5-9J
-	for grub-devel@gnu.org; Tue, 13 Oct 2015 18:55:58 -0400
-Received: from mail-wi0-x231.google.com ([2a00:1450:400c:c05::231]:38624)
+	(envelope-from <daniel.kiper@oracle.com>) id 1Zm8VF-00017k-6W
+	for grub-devel@gnu.org; Tue, 13 Oct 2015 18:57:10 -0400
+Received: from aserp1040.oracle.com ([141.146.126.69]:39869)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1Zm8U9-0000ok-2W
-	for grub-devel@gnu.org; Tue, 13 Oct 2015 18:55:57 -0400
-Received: by wieq12 with SMTP id q12so55410195wie.1
-	for <grub-devel@gnu.org>; Tue, 13 Oct 2015 15:55:56 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=subject:to:references:from:message-id:date:user-agent:mime-version
-	:in-reply-to:content-type;
-	bh=z+YAsvCv2Yii8ytHIgPujTgraKge24K9y60S1n6GqQk=;
-	b=yQD+L+34UfQA591cMiPUYbsMFvxBb/iP2WIv0FXUhwOgeaekFMJP8Npc8vYq/o3YjO
-	kALlFP/vzcounUFSFQcXqTD5ak7SRb9vZFG85pdQT6rWyB1Tv8zmarY1xzWtUypp6LOc
-	GqqOMikSiIrzYFQmbA14pmRF6vSIfz9QgVROUHS/SKqC4Dv+pY85XQQxbTuOpdVKZUE1
-	NpdvcFtjWCYXw2tP2KQuWmKp5ezB8nh/pxAScF9R/7nAp876Ef4/tKECAmlomCOslSLt
-	uaBrZ0pkqXY2OHifr2i705Wi0HaQpFkdurg+ZkFb4OIRs3wZfShAUn2UZ/Ywr9KTPlgG
-	ME1w==
-X-Received: by 10.194.94.99 with SMTP id db3mr15231948wjb.141.1444776956096;
-	Tue, 13 Oct 2015 15:55:56 -0700 (PDT)
-Received: from ?IPv6:2a02:1205:34c8:dc00:863a:4bff:fe50:abc4?
-	([2a02:1205:34c8:dc00:863a:4bff:fe50:abc4])
-	by smtp.gmail.com with ESMTPSA id
-	xt1sm6246003wjb.32.2015.10.13.15.55.54 for <grub-devel@gnu.org>
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Tue, 13 Oct 2015 15:55:54 -0700 (PDT)
-Subject: Re: Add check when store disk cache
-To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <CANeKxEAZ1gKK63jkZjL7+qrdKuZbywRF5j1rwTcZDnOQGtiksg@mail.gmail.com>
-	<55FB8D15.40604@gmail.com>
-	<CANeKxEAfJ4pOD8m7dfq9bNyrjNjGL1nZOJxWZksYZyF+yq2A3g@mail.gmail.com>
-	<55FD0810.30703@gmail.com>
-From: =?UTF-8?Q?Vladimir_'=cf=86-coder/phcoder'_Serbinenko?=
-	<phcoder@gmail.com>
-X-Enigmail-Draft-Status: N1110
-Message-ID: <561D8BD8.50707@gmail.com>
-Date: Wed, 14 Oct 2015 00:55:20 +0200
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
-	Icedove/38.2.0
+	(envelope-from <daniel.kiper@oracle.com>) id 1Zm8VF-00017R-09
+	for grub-devel@gnu.org; Tue, 13 Oct 2015 18:57:05 -0400
+Received: from aserv0021.oracle.com (aserv0021.oracle.com [141.146.126.233])
+	by aserp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
+	ESMTP id t9DMv2LL023543
+	(version=TLSv1 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK);
+	Tue, 13 Oct 2015 22:57:02 GMT
+Received: from aserv0121.oracle.com (aserv0121.oracle.com [141.146.126.235])
+	by aserv0021.oracle.com (8.13.8/8.13.8) with ESMTP id t9DMv2Uh015543
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=FAIL);
+	Tue, 13 Oct 2015 22:57:02 GMT
+Received: from abhmp0017.oracle.com (abhmp0017.oracle.com [141.146.116.23])
+	by aserv0121.oracle.com (8.13.8/8.13.8) with ESMTP id t9DMv2ac021980;
+	Tue, 13 Oct 2015 22:57:02 GMT
+Received: from olila.local.net-space.pl (/10.175.169.67)
+	by default (Oracle Beehive Gateway v4.0)
+	with ESMTP ; Tue, 13 Oct 2015 15:57:01 -0700
+Date: Wed, 14 Oct 2015 00:56:57 +0200
+From: Daniel Kiper <daniel.kiper@oracle.com>
+To: Laszlo Ersek <lersek@redhat.com>
+Subject: Re: [grub PATCH] efinet: disable MNP background polling
+Message-ID: <20151013225657.GN6226@olila.local.net-space.pl>
+References: <20151001.182655.371384337.d.hatayama@jp.fujitsu.com>
+	<560D1E07.3090902@redhat.com>
+	<20151013214919.GA6140@router-fw-old.local.net-space.pl>
+	<561D83E9.6050703@redhat.com>
 MIME-Version: 1.0
-In-Reply-To: <55FD0810.30703@gmail.com>
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="v0vtkRi6MBveP5vSK08MaJS0O0tvVEEoB"
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:400c:c05::231
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <561D83E9.6050703@redhat.com>
+User-Agent: Mutt/1.5.21 (2010-09-15)
+X-Source-IP: aserv0021.oracle.com [141.146.126.233]
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
+X-Received-From: 141.146.126.69
+Cc: grub-devel@gnu.org, arvidjaar@gmail.com,
+	edk2-devel-01 <edk2-devel@ml01.01.org>,
+	HATAYAMA Daisuke <d.hatayama@jp.fujitsu.com>, glin@suse.com,
+	seth.goldberg@oracle.com, Mark Salter <msalter@redhat.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -65,112 +60,67 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 13 Oct 2015 22:56:00 -0000
+X-List-Received-Date: Tue, 13 Oct 2015 22:57:11 -0000
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---v0vtkRi6MBveP5vSK08MaJS0O0tvVEEoB
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+On Wed, Oct 14, 2015 at 12:21:29AM +0200, Laszlo Ersek wrote:
+> On 10/13/15 23:49, Daniel Kiper wrote:
 
-On 19.09.2015 09:00, Andrei Borzenkov wrote:
-> 18.09.2015 12:07, Arch Stack =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
->> I want to use the part of the filesystem codes in GRUB to read differe=
-nt
->> filesystems on Windows. I have almost completed it and I will release
->> it in
->> a few days.
->> But it crash sometimes because of the write of zero pointer.I debug it=
+[...]
 
->> and
->> find why it crashed.
->=20
-> Please show stack trace of crash. GRUB does not run multithreaded so
-> something different must happen.
->=20
-Most likely he has just run the grub code multithreaded in his fuse-like
-driver. It's probably a bad idea since GRUB is not designed for this and
-in fact this lock is more for the cases when one disk code calls another
-disk code. I'm not sure it actually can happen i
-n current code. Moreover current way of handling ->lock isn't thread-safe=
+> > Taking into account above and sentences in UEFI spec (v2.5) like "Once the
+> > remote image is successfully loaded, it may utilize the EFI_PXE_BASE_CODE_PROTOCOL
+> > interfaces, or even the EFI_SIMPLE_NETWORK_PROTOCOL interfaces, to continue
+> > the remote process." I have a feeling that UEFI spec is very imprecise how
+> > to use SNP. I have not seen any single word saying that there are any constraints
+> > on SNP usage (am I missing something?). I heard about that in our internal
+> > discussions but I was not convinced that it is true until I have seen your
+> > email with all details. So, now I think that UEFI spec should have special
+> > paragraph saying how to play with SNP. What do you think about that?
+>
+> I think that a request for clarification should be filed with the USWG,
+> or at least raised on edk2-devel :)
 
-as we first check it and then set rather than using a lock primitive. If =
-you
-want to go into making parts of GRUB multi-threaded I suggest going with
-giant lock
-first and then breaking it down progressively. The locks should fully
-disappear when compiling for real GRUB. This will probably require
-preprocessor magic which makes variables disappear when GRUB_UTIL is not
-defined.
+I will take care of it. Hmmm... If firmware do not conform to spec then
+firmware should be fixed not spec. Anyway, I will take a look and we
+will see what (if any) should be done.
 
+> > By the way, I saw that other boot loaders like PXELINUX or iPXE use SNP.
+> > Do you suggest that all of them should be rewritten to avoid issues with
+> > this protocol?
+>
+> I don't know these projects overly well :), but I wouldn't suggest such
+> an indiscriminate rewrite for each. The main incentive for thinking
+> about MNP at all is that the exclusive open of SNP, which *should* work,
+> hangs various proprietary UEFI implementations.
+>
+> When Mark Salter pinged me on IRC quite a few months back about the
+> original grub problem, the first thing that I recommended (although
+> clearly not immediately -- I had to research the spec) was the exclusive
+> open. Mark went ahead and implemented that, and grub started working on
+> the UEFI platform we had. (Then he contributed the patch(es) to upstream.)
+>
+> The exclusive open is a valid (and simple) thing to do, according to the
+> UEFI spec. So the alternative to the elaborate MNP(SB) patch is to debug
 
->> When I apply this patch, it won't crash because of this
->> reason.
->>
->> On Fri, Sep 18, 2015 at 12:03 PM, Andrei Borzenkov <arvidjaar@gmail.co=
-m>
->> wrote:
->>
->>> 18.09.2015 03:15, Arch Stack =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
->>>
->>>> I found that the function *grub_disk_cache_store* didn't check for
->>>> *cache->lock* before free *cache->data*, and didn't set *cache->lock=
-*
->>>> before memcpy something to *cache->data*. If multi thread handle
->>>> with the
->>>> same cache at the same time, it will cause a fault.
->>>>
->>>
->>> Do you actually observe a problem or it is pure hypothesis? GRUB does=
+I have the same feeling since I started work on this issue.
 
->>> not
->>> run multi-threaded and probably never will.
->>>
->>> I have created a patch
->>>> for it.
->>>>
->>>>
->>>>
->>>> _______________________________________________
->>>> Grub-devel mailing list
->>>> Grub-devel@gnu.org
->>>> https://lists.gnu.org/mailman/listinfo/grub-devel
->>>>
->>>>
->>>
->>> _______________________________________________
->>> Grub-devel mailing list
->>> Grub-devel@gnu.org
->>> https://lists.gnu.org/mailman/listinfo/grub-devel
->>>
->>
->>
->>
->> _______________________________________________
->> Grub-devel mailing list
->> Grub-devel@gnu.org
->> https://lists.gnu.org/mailman/listinfo/grub-devel
->>
->=20
->=20
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
+> and fix the UEFI implementations on which the current (otherwise
 
+This is firmware guys work. I think that we can try to convince
+some of them to fix what should be fixed.
 
+> spec-conformant) grub code -- the exclusive open -- exposes a hang /
+> crash etc.
+>
+> The people who are likely most interested in either fixing those
+> problematic UEFI implementations, *or* in converting the various open
+> source projects to MNP(SB), should be those that want to run the latter
+> on the former. :) Hatayama-san is certainly at liberty to solve the
+> issue either way.
 
---v0vtkRi6MBveP5vSK08MaJS0O0tvVEEoB
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+I think that we should push people who write firmware which do not
+conform UEFI spec. Otherwise they will not care more and more and we
+will have more and more problems (not only related to network stack).
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v2
-
-iF4EAREKAAYFAlYdi/oACgkQmBXlbbo5nOtxtQEArZ43OC4q0RhxpqqA7mYQ7Wkm
-0SZX/tbhpKBQDkl/Y+EA/3rqpV4MYcRVLHq8rqeD03ZtUETLPvbyPjUOERaPGTfh
-=5SAp
------END PGP SIGNATURE-----
-
---v0vtkRi6MBveP5vSK08MaJS0O0tvVEEoB--
+Daniel
 
