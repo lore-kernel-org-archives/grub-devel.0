@@ -1,64 +1,56 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Zmqd9-0007AE-90
+	id 1Zmqd9-0007Al-W0
 	for mharc-grub-devel@gnu.org; Thu, 15 Oct 2015 18:04:11 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:34151)
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:44030)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1ZmQDj-0007rn-Me
-	for grub-devel@gnu.org; Wed, 14 Oct 2015 13:52:13 -0400
+	(envelope-from <matthew.t.rivard@intel.com>) id 1ZmQUr-0004z8-LO
+	for grub-devel@gnu.org; Wed, 14 Oct 2015 14:09:55 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1ZmQDg-0003cX-F0
-	for grub-devel@gnu.org; Wed, 14 Oct 2015 13:52:11 -0400
-Received: from mail-lf0-x234.google.com ([2a00:1450:4010:c07::234]:34694)
+	(envelope-from <matthew.t.rivard@intel.com>) id 1ZmQUn-00056h-DL
+	for grub-devel@gnu.org; Wed, 14 Oct 2015 14:09:53 -0400
+Received: from mga14.intel.com ([192.55.52.115]:11828)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1ZmQDg-0003cP-3b
-	for grub-devel@gnu.org; Wed, 14 Oct 2015 13:52:08 -0400
-Received: by lfaz124 with SMTP id z124so16354658lfa.1
-	for <grub-devel@gnu.org>; Wed, 14 Oct 2015 10:52:07 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=subject:to:references:cc:from:message-id:date:user-agent
-	:mime-version:in-reply-to:content-type:content-transfer-encoding;
-	bh=d3XvTGi3LyYyN/ELXflSAPu5LKCtUQMJEwxcvSnVl5w=;
-	b=W1s8vo2so0pbkSSqv77vSungT/HG3GBXqYOqZGwesoqhQhK9Xhe0NKmVU3HUx7gX+j
-	Srj+RGaFc+BPw7lGsYR3ySiSEeuf8wFPOsEHe5mb98zzkoWTUjct/gZPGmjqBy2gDGht
-	V+kIwLMddMCuOAsUtyZSjKfIm29d4oUgS94IG69/EAHb2zQmlxGulGiO4TXMbD30Li8t
-	vBp/pafMARZ8bZ68zka/9VDPRbzpHU9Z2Koeu47mLn14U45LpyVf2KQAtE1PrbF4/s/l
-	86Carx0De8BYt5h1N6rjIoN/9z4l0CaKBzVaI0sLCqCt47IUZy2kZFK5bDetlgnIT8bI
-	kEFQ==
-X-Received: by 10.25.19.216 with SMTP id 85mr1543897lft.68.1444845127082;
-	Wed, 14 Oct 2015 10:52:07 -0700 (PDT)
-Received: from [192.168.1.43] (ppp91-76-142-206.pppoe.mtu-net.ru.
-	[91.76.142.206]) by smtp.gmail.com with ESMTPSA id
-	ps9sm1479263lbb.19.2015.10.14.10.52.05
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Wed, 14 Oct 2015 10:52:06 -0700 (PDT)
-Subject: Re: [edk2] [grub PATCH] efinet: disable MNP background polling
-To: "Ye, Ting" <ting.ye@intel.com>, Laszlo Ersek <lersek@redhat.com>,
-	"daniel.kiper@oracle.com" <daniel.kiper@oracle.com>,
-	"grub-devel@gnu.org" <grub-devel@gnu.org>
-References: <20151001.182655.371384337.d.hatayama@jp.fujitsu.com>
-	<560D1E07.3090902@redhat.com>
-	<20151013214919.GA6140@router-fw-old.local.net-space.pl>
-	<561D83E9.6050703@redhat.com>
-	<BC0C045B0E2A584CA4575E779FA2C12A0A958734@SHSMSX104.ccr.corp.intel.com>
-	<561DEED6.7050601@gmail.com>
-	<BC0C045B0E2A584CA4575E779FA2C12A0A9587DC@SHSMSX104.ccr.corp.intel.com>
-	<561DFCFE.9080408@gmail.com>
-	<BC0C045B0E2A584CA4575E779FA2C12A0A9588A4@SHSMSX104.ccr.corp.intel.com>
-From: Andrei Borzenkov <arvidjaar@gmail.com>
-Message-ID: <561E9644.5080709@gmail.com>
-Date: Wed, 14 Oct 2015 20:52:04 +0300
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
-	Thunderbird/38.3.0
+	(envelope-from <matthew.t.rivard@intel.com>) id 1ZmQUn-00055Z-39
+	for grub-devel@gnu.org; Wed, 14 Oct 2015 14:09:49 -0400
+Received: from orsmga003.jf.intel.com ([10.7.209.27])
+	by fmsmga103.fm.intel.com with ESMTP; 14 Oct 2015 11:09:48 -0700
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="5.17,682,1437462000"; d="scan'208";a="664347347"
+Received: from orsmsx102.amr.corp.intel.com ([10.22.225.129])
+	by orsmga003.jf.intel.com with ESMTP; 14 Oct 2015 11:09:48 -0700
+Received: from orsmsx113.amr.corp.intel.com (10.22.240.9) by
+	ORSMSX102.amr.corp.intel.com (10.22.225.129) with Microsoft SMTP Server
+	(TLS) id 14.3.248.2; Wed, 14 Oct 2015 11:09:47 -0700
+Received: from orsmsx102.amr.corp.intel.com ([169.254.1.29]) by
+	ORSMSX113.amr.corp.intel.com ([169.254.7.138]) with mapi id
+	14.03.0248.002; Wed, 14 Oct 2015 11:09:47 -0700
+From: "Rivard, Matthew T" <matthew.t.rivard@intel.com>
+To: Andrei Borzenkov <arvidjaar@gmail.com>, The development of GNU GRUB
+	<grub-devel@gnu.org>
+Subject: RE: iPXE efi chainloading grub2 pxe efi file
+Thread-Topic: iPXE efi chainloading grub2 pxe efi file
+Thread-Index: AdDxpNVHGwMDd/5OQzW97KexWdhwRwAWzWWAABKAqsAFDgccgAAHitDgABFCR4AADqXLwA==
+Date: Wed, 14 Oct 2015 18:09:46 +0000
+Message-ID: <EEEB59C9688B214382E250B0063276B96EF03B@ORSMSX102.amr.corp.intel.com>
+References: <EEEB59C9688B214382E250B0063276B96CEE43@ORSMSX102.amr.corp.intel.com>
+	<55FB8A5F.6040404@gmail.com>
+	<EEEB59C9688B214382E250B0063276B96CF050@ORSMSX102.amr.corp.intel.com>
+	<561DF29D.70702@gmail.com>
+	<EEEB59C9688B214382E250B0063276B96EEFB8@ORSMSX102.amr.corp.intel.com>
+	<561E990D.90205@gmail.com>
+In-Reply-To: <561E990D.90205@gmail.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+x-originating-ip: [10.22.254.138]
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 MIME-Version: 1.0
-In-Reply-To: <BC0C045B0E2A584CA4575E779FA2C12A0A9588A4@SHSMSX104.ccr.corp.intel.com>
-Content-Type: text/plain; charset=utf-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:4010:c07::234
-Cc: edk2-devel-01 <edk2-devel@ml01.01.org>, "glin@suse.com" <glin@suse.com>,
-	"seth.goldberg@oracle.com" <seth.goldberg@oracle.com>,
-	Mark Salter <msalter@redhat.com>
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 192.55.52.115
+X-Mailman-Approved-At: Wed, 14 Oct 2015 14:21:07 -0400
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -71,97 +63,108 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 14 Oct 2015 17:52:13 -0000
+X-List-Received-Date: Wed, 14 Oct 2015 18:09:55 -0000
 
-14.10.2015 11:00, Ye, Ting пишет:
-> Could you please describe the details how does GRUB use UEFI network protocols?
->
-
-When efinet driver is loaded it enumerates handles with SNP; these 
-handles represent network cards for grub. If driver is part of initial 
-core.img (default for network boot image) it additionally queries loaded 
-image handle for PXE for DhcpAck using EFI_PXE_BASE_CODE_PROTOCOL and is 
-using it for autoconfiguration. Before the first send/receive request on 
-network card SNP on associated handle is opened exclusively and SNP 
-Transmit/Receive are used.
-
-> I see the thread says that EXCLUSIVE open SNP causes PXE boot fail.
->
-> If you read below description about 'EXCLUSIVE' in UEFI specification, you will find when GRUB exclusive opens SNP protocol, the UEFI will remove any drivers that opened SNP with BY_DRIVER by calling the driver's Stop() function. In UEFI network stack, MNP driver will open SNP 'BY_DRIVER'. So if GRUB/iPXE exclusive opens SNP, MNP will uninstall itself and the whole UEFI network stack is disconnected except SNP and UNDI. Hence, the UEFI PXE no longer work.
->
->
->>> EXCLUSIVE		Used by applications to gain exclusive access to a protocol interface.
->>> 			If any drivers have the protocol interface opened with an attribute of BY_DRIVER,
->>> 			then an attempt will be made to remove them by calling the driver's Stop() function.
->
->
-> If GRUB would like to call SNP protocol only, it should use EXCLUSIVE open to gain the exclusive access and disconnect UEFI network stack since MNP. Then the MNP background polling is also disabled.
-
-It does it already.
-
-> If GRUB still needs UEFI PXE capability, it should utilize PXE base code protocol to continue the process, rather than calling SNP, as SNP is already consumed by UEFI network stack.
->
-
-It does not use PXE after initial autoconfiguration as described above 
-nor does it need it. All data transmission is performed using SNP only.
-
-> Thanks,
-> Ye Ting
->
->
-> -----Original Message-----
-> From: edk2-devel [mailto:edk2-devel-bounces@lists.01.org] On Behalf Of Andrei Borzenkov
-> Sent: Wednesday, October 14, 2015 2:58 PM
-> To: Ye, Ting; Laszlo Ersek; daniel.kiper@oracle.com; grub-devel@gnu.org
-> Cc: edk2-devel-01; Mark Salter; glin@suse.com; seth.goldberg@oracle.com; konrad.wilk@oracle.com
-> Subject: Re: [edk2] [grub PATCH] efinet: disable MNP background polling
->
-> 14.10.2015 09:15, Ye, Ting пишет:
->> May I know the details what problems it causes in some cases?
->>
->
-> One is being discussed in this thread:
->
-> http://lists.gnu.org/archive/html/grub-devel/2015-10/msg00013.html
-> http://lists.gnu.org/archive/html/grub-devel/2015-10/msg00068.html
->
-> Another was reported recently:
->
-> http://lists.gnu.org/archive/html/help-grub/2015-09/msg00033.html
-> http://lists.gnu.org/archive/html/grub-devel/2015-10/msg00071.html
->
->
->> Thanks,
->> Ye Ting
->>
->> -----Original Message-----
->> From: Andrei Borzenkov [mailto:arvidjaar@gmail.com]
->> Sent: Wednesday, October 14, 2015 1:58 PM
->> To: Ye, Ting; Laszlo Ersek; daniel.kiper@oracle.com; grub-devel@gnu.org
->> Cc: konrad.wilk@oracle.com; edk2-devel-01; glin@suse.com; seth.goldberg@oracle.com; Mark Salter
->> Subject: Re: [edk2] [grub PATCH] efinet: disable MNP background polling
->>
->> 14.10.2015 08:19, Ye, Ting пишет:
->>> Hi all,
->>>
->>> If I understand the issue correctly, I don't quite agree that UEFI spec is imprecise about SNP constraints described as following.
->>> The "constraint" described here is that the grub should use attribute "EXCLUSIVE" to open SNP protocol to gain exclusive access. This usage is clearly described in page 184, chapter 6.3 EFI_BOOT_SERVICES.OpenProtocol().
->>>
->>> EXCLUSIVE		Used by applications to gain exclusive access to a protocol interface.
->>> 			If any drivers have the protocol interface opened with an attribute of BY_DRIVER,
->>> 			then an attempt will be made to remove them by calling the driver's Stop() function.
->>>
->>> The grub code should not assume that the SNP is not occupied by other drivers, instead, it should use EXCLUSIVE to open SNP protocol, or to be more precise, use OpenProtocolInformation() to check whether SNP is already opened by other driver, then decide whether need to use EXCLUSIVE to disconnect the other drivers. This is the typical usage for all UEFI protocol, not particular constraints to SNP protocol.
->>>
->>
->> That is exactly what grub currently does - it opens SNP exclusively.
->> Apparently it is causing problems in some cases.
->>
->
-> _______________________________________________
-> edk2-devel mailing list
-> edk2-devel@lists.01.org
-> https://lists.01.org/mailman/listinfo/edk2-devel
->
-
+SnVzdCBnb2luZyBieSB0aGVzZSBkZWZpbml0aW9ucyBvZiBib290cCBhbmQgZGhjcCBoZXJlOg0K
+aHR0cHM6Ly90ZWNobmV0Lm1pY3Jvc29mdC5jb20vZW4tdXMvbGlicmFyeS9jYzc4MTI0MyUyOHY9
+d3MuMTAlMjkuYXNweA0KDQpUaGUgbmV0X2Jvb3RwIG9ubHkgd29ya3Mgd2l0aCBhIGJvb3RwIGVu
+YWJsZWQgc2NvcGUgb24gdGhlIGRoY3Agc2VydmVyIGFmdGVyIGNoYWluaW5nIGZyb20gaVBYRSB0
+byBncnViMi4gICBXaXRob3V0IGEgImJvb3RwIiBzY29wZSBzZXR1cCBvbiB0aGUgZGhjcCwgY2Fs
+bGluZyBuZXRfYm9vdHAgb24gdGhlIGFkYXB0ZXIgZmFpbHMgdG8gZ2V0IGFuIElQIGFkZHJlc3Mu
+ICAgDQoNClNvLCBJIGd1ZXNzIEkgY291bGQgbW9yZSBjbGVhcmx5IHdvcmQgdGhhdCB0aGUgYm9v
+dHAgcHJvdG9jb2wgd29ya3Mgd2hlbiBjYWxsaW5nIG5ldF9ib290cCwgYnV0IHN0YW5kYXJkIGRo
+Y3AgaXNuJ3QuDQoNCg0KLS0tLS1PcmlnaW5hbCBNZXNzYWdlLS0tLS0NCkZyb206IEFuZHJlaSBC
+b3J6ZW5rb3YgW21haWx0bzphcnZpZGphYXJAZ21haWwuY29tXSANClNlbnQ6IFdlZG5lc2RheSwg
+T2N0b2JlciAxNCwgMjAxNSAxMTowNCBBTQ0KVG86IFJpdmFyZCwgTWF0dGhldyBUOyBUaGUgZGV2
+ZWxvcG1lbnQgb2YgR05VIEdSVUINClN1YmplY3Q6IFJlOiBpUFhFIGVmaSBjaGFpbmxvYWRpbmcg
+Z3J1YjIgcHhlIGVmaSBmaWxlDQoNCjE0LjEwLjIwMTUgMTk6NTYsIFJpdmFyZCwgTWF0dGhldyBU
+INC/0LjRiNC10YI6DQo+IFNvcnJ5LCBJIHRob3VnaHQgSSBoYWQgcmVwbGllZCBiYWNrIHRvIHRo
+aXMuDQo+DQo+IEkgZm91bmQgYSB3b3JrIGFyb3VuZCBieSBjYWxsaW5nIG5ldF9ib290cCBvbiB0
+aGUgYWRhcHRlcnMgKEkgd3JvdGUgYSBtYW51YWwgYmxvY2sgb2YgNjQgcG90ZW50aWFsIGRldmlj
+ZXMgZ2l2ZW4gdGhhdCB0aGF0J3Mgbm90IGFuIHVucmVhbGlzdGljIG51bWJlciBvZiBhZGFwdGVy
+IHBvcnRzIHRvIGJlIGZvdW5kIGluIGEgc2VydmVyIGluIG91ciBsYWIpLCBhbmQgc2V0dGluZyBh
+IGJvb3RwIHJhbmdlIG9uIG91ciBESENQIHNlcnZlciBmb3IgdGhhdCBwdXJwb3NlLiAgIFNpbmNl
+IHRoZXJlJ3Mgbm8gY29tbWFuZCBpbiBncnViIHRvIHNpbXBseSB0ZWxsIGl0IHRvIGRvIGEgc3Rh
+bmRhcmQgREhDUCBvbiB0aGUgYWRhcHRlcnMsDQoNCkh1aD8gbmV0X2Jvb3RwIGRvZXMgc3RhbmRh
+cmQgREhDUCBvbiBhZGFwdGVycyAoZG8gbm90IGJlIGNvbmZ1c2VkIGJ5IG5hbWUpLiBXaGF0IGRv
+IHlvdSBtZWFuIGJ5IHRoaXM/DQoNCj4gdGhpcyBoYXMgYmVlbiB0aGUgb25seSBmZWFzaWJsZSB3
+b3JrYXJvdW5kIHRvIG1ha2UgdGhlbSBwbGF5IHRvZ2V0aGVyIG5pY2VseS4NCj4NCj4gSXJvbmlj
+YWxseSwgZXhlY3V0aW5nIHRoZSBjaGFpbmxvYWQgZnJvbSBpUFhFIHZpYSBlbWJlZGRlZCBzY3Jp
+cHQgdnMgdGhlaXIgc2hlbGwgaGFzIHNvbHZlZCB0aGUgaXNzdWUgd2l0aCBpdCBoYW5naW5nIGlm
+IG11bHRpcGxlIGFkYXB0ZXJzIGhhdmUgSVAgYWRkcmVzc2VzIGluIGdydWIgd2hlbiBsb2FkaW5n
+IG9mZiB0byBhIExpbnV4IEtlcm5lbC4NCj4NCj4NCj4NCj4gLS0tLS1PcmlnaW5hbCBNZXNzYWdl
+LS0tLS0NCj4gRnJvbTogQW5kcmVpIEJvcnplbmtvdiBbbWFpbHRvOmFydmlkamFhckBnbWFpbC5j
+b21dDQo+IFNlbnQ6IFR1ZXNkYXksIE9jdG9iZXIgMTMsIDIwMTUgMTE6MTQgUE0NCj4gVG86IFJp
+dmFyZCwgTWF0dGhldyBUOyBUaGUgZGV2ZWxvcG1lbnQgb2YgR05VIEdSVUI7IA0KPiBpcHhlLWRl
+dmVsQGxpc3RzLmlweGUub3JnOyBlZGsyLWRldmVsLTAxDQo+IFN1YmplY3Q6IFJlOiBpUFhFIGVm
+aSBjaGFpbmxvYWRpbmcgZ3J1YjIgcHhlIGVmaSBmaWxlDQo+DQo+IFtSZWRpcmVjdGluZyB0byBn
+cnViLWRldmVsIHdoZXJlIHNpbWlsYXIgcHJvYmxlbSBpcyBiZWluZyBkaXNjdXNzZWQgDQo+IHJp
+Z2h0IG5vdyBhbmQgdHJ5aW5nIGlQWEUvRURLMiBhcyB3ZWxsXQ0KPg0KPiAxOC4wOS4yMDE1IDIy
+OjU5LCBSaXZhcmQsIE1hdHRoZXcgVCDQv9C40YjQtdGCOg0KPj4gVGhhbmtzLCBpdHMgbG9hZGlu
+ZyB0aGUgbWVudSBub3csIGhvd2V2ZXIsIEkgYXBwZWFyIHRvIGJlIGhpdHRpbmcgdGhlIA0KPj4g
+c2FtZSBwcm9ibGVtIEkgd2FzIGdvaW5nIGZyb20gZ3J1YiB0byBpcHhlLiAgVGhlIGFkYXB0ZXJz
+IGFyZSB0aGVyZSwgDQo+PiBidXQgd29uJ3QgYXV0b2NvbmZpZ3VyZSwNCj4NCj4gRXhjbHVzaXZl
+IFNOUCBvcGVuIHVzZWQgYnkgaVBYRSBxdWl0ZSBsaWtlbHkgdGVhcnMgZG93biBQWEUgaW5mb3Jt
+YXRpb24sIHNvIEdSVUIgaGFzIG5vdGhpbmcgdG8gYXV0b2NvbmZpZ3VyZSBjYXJkIGZyb20uDQo+
+DQo+PiBhbmQgaWYgSSB0cnkgdG8gbWFudWFsbHkgc2V0IGFuIElQIGFkZHJlc3MsIEkgc2VlIHRo
+ZSBkZWJ1Z2dpbmcgZGF0YSBzdGFydCBzcGV3aW5nIGZyb20gaXB4ZSAod2hpY2ggYXBwZWFycyB0
+byBiZSBzdGlsbCBydW5uaW5nIHVuZGVybmVhdGggZ3J1YikgYmVmb3JlIHRoZSBzeXN0ZW0gZXZl
+bnR1YWxseSBoYWx0cy4NCj4+DQo+DQo+IFdlbGwsIG5vdyB3ZSBoYXZlIHR3byAqYXBwbGljYXRp
+b25zKiBlYWNoIGhvbGRpbmcgZXhjbHVzaXZlIG9wZW4gb24gYWRhcHRlci4gSSBkbyBub3Qga25v
+dyBkZXRhaWxzIGFib3V0IGlQWEUgYnV0IGlmIHRoZXJlIGlzIGFueSByZW1vdGUgY2hhbmNlIGl0
+IGRvZXMgYmFja2dyb3VuZCBwb2xsaW5nIHdlIGFyZSBiYWNrIGF0IHNxdWFyZSBvbmUuDQo+DQo+
+IFVuZm9ydHVuYXRlbHkgSSBkbyBub3QgcmVhbGx5IHNlZSB3aGF0IHdlIGNhbiBkbyBpbiB0aGlz
+IGNhc2UgKGlQWEUgPT4NCj4gR1JVQikgZnJvbSBHUlVCIHNpZGUuIFN3aXRjaGluZyBHUlVCIHRv
+IE1OUCBtYXkgZml4IEdSVUIgPT4gaVBYRSBjYXNlIHRob3VnaC4gT1RPSCBJIGRvIG5vdCBrbm93
+IHdoYXQgaGFwcGVucyBsb25nIHRlcm0uIEdSVUIgY2FsbHMgb3RoZXIgaW1hZ2UgKGxldCdzIHNh
+eSBpUFhFKSBwYXNzZXMgY29udHJvbCB0byBpdC4gTm93IGZpcm13YXJlIGNvbnRpbnVlcyB0byBx
+dWV1ZSBwYWNrZXRzIGZvciBHUlVCIE1OUCBpbnN0YW5jZSwgd2hpY2ggR1JVQiBuZXZlciBjb25z
+dW1lcy4gRG9lcyBub3QgcmVhbGx5IGxvb2sgZ29vZCBlaXRoZXIuDQo+DQo+IEluIHByaW5jaXBs
+ZSB0aGUgc2FtZSBpcyB0cnVlIGZvciBHUlVCIHB1cmUgaWYgaXQgaXMgbGVmdCBzaXR0aW5nIGlu
+IG1lbnUvQ0xJIGZvciBhIGxvbmcgdGltZS4gQW5kIGZvciBldmVyeSBvdGhlciBhY3RpdmUgTU5Q
+IGluc3RhbmNlLg0KPg0KPj4gSSdsbCB0cnkgeW91ciByb2xsYmFjaywgYnV0IHdhcyBpdCBtZWFu
+IHRvIGNvbWUgb3V0IGluIHRoZSBlbWFpbCBhcyBhIGxvbmcgaGFzaCBzdHJpbmc/DQo+Pg0KPg0K
+PiBEaWQgeW91IGhhdmUgY2hhbmNlIHRvIHRlc3QgaXQ/DQo+DQo+Pg0KPj4gLS0tLS1PcmlnaW5h
+bCBNZXNzYWdlLS0tLS0NCj4+IEZyb206IEFuZHJlaSBCb3J6ZW5rb3YgW21haWx0bzphcnZpZGph
+YXJAZ21haWwuY29tXQ0KPj4gU2VudDogVGh1cnNkYXksIFNlcHRlbWJlciAxNywgMjAxNSA4OjUy
+IFBNDQo+PiBUbzogUml2YXJkLCBNYXR0aGV3IFQ7IGhlbHAtZ3J1YkBnbnUub3JnDQo+PiBTdWJq
+ZWN0OiBSZTogaVBYRSBlZmkgY2hhaW5sb2FkaW5nIGdydWIyIHB4ZSBlZmkgZmlsZQ0KPj4NCj4+
+IDE4LjA5LjIwMTUgMDM6MDUsIFJpdmFyZCwgTWF0dGhldyBUINC/0LjRiNC10YI6DQo+Pj4gSSd2
+ZSBnb3QgYSBnb29kIHdvcmtpbmcgRUZJIEdydWIyIGVmaSBCb290bG9hZGVyIHRoYXQgd29ya3Mg
+ZmluZSB3aGVuIGl0cyBkaXJlY3RseSBoYW5kZWQgb2ZmIHRvIGJ5IHRoZSBESENQIGZvciBQWEUs
+IGhvd2V2ZXIsIGlmIEkgYXR0ZW1wdCB0byBjaGFpbmxvYWQgaXQgZnJvbSBpUFhFIHNucG9ubHku
+ZWZpLCBpdCBnb2VzIHN0cmFpZ2h0IHRvIHRoZSBncnViIGNvbW1hbmQgcHJvbXB0Lg0KPj4+DQo+
+Pj4gSSd2ZSB0cmllZCBlbWJlZGRpbmcgdGhlIGdydWIuY2ZnIGZpbGUgdmlhIC1jIG9uIHRoZSBn
+cnViLW1raW1hZ2UgY29tbWFuZCwgYnV0IGl0IHNwZXdzIG91dCB0aGUgZ3J1YiBmaWxlIGFzIGEg
+c3RyZWFtIG9mICJjb21tYW5kIG5vdCBmb3VuZCBwcm9tcHRzIiBhbmQgdGhlbiBzdGlsbCBnb2Vz
+IHRvIHRoZSBncnViIGNvbW1hbmQgbGluZS4NCj4+Pg0KPj4NCj4+IEVtYmVkZGVkIGNvbmZpZyBp
+cyBwcm9jZXNzZWQgdmVyeSBlYXJseSwgYmVmb3JlIG5vcm1hbC5tb2QgaXMgbG9hZGVkLCBzbyBv
+bmx5IGNvbW1hbmRzIGF2YWlsYWJsZSBhdCByZXNjdWUgcHJvbXB0cyBhcmUgcHJlc2VudC4NCj4+
+DQo+Pj4gSWYgSSB0cnkgZW1iZWRkaW5nIGFsbCBvZiB0aGUgbW9kdWxlcyBkaXJlY3RseSBpbnRv
+IGdydWIuZWZpIGR1cmluZyBta2ltYWdlLCBhbG9uZyB3aXRoIHRoZSBjb25maWcgZmlsZSwgaXQg
+dGhlbiB0aHJvd3MgYSBncnViX2Rpdm1vZDY0X2Z1bGwgbm90IGZvdW5kIGVycm9yLg0KPj4+DQo+
+Pg0KPj4gRW1iZWRkaW5nIGFsbCBtb2R1bGVzIGluIGdydWIuZWZpIGlzIHVzdWFsbHkgd3Jvbmcg
+KG5vdCBhbGwgbW9kdWxlcyBjYW4gYmUgbG9hZGVkIGNvbmN1cnJlbnRseSkgZWl0aGVyLg0KPj4N
+Cj4+IFRyeSBjcmVhdGluZyBzdGFuZGFsb25lIGltYWdlIHdpdGggZ3J1Yi1ta3N0YW5kYWxvbmUu
+IFRoaXMgaW1hZ2UgY29udGFpbnMgYWxsIGdydWIgbW9kdWxlcyBpbiBtZW1vcnkgZGlzayAoYXMg
+Y3BpbyBhcmNoaXZlKSBhbmQgZ3J1YiBpcyBjb25maWd1cmVkIHdpdGggJHByZWZpeCBwb2ludGlu
+ZyB0byB0aGlzIGRpc2suIFlvdSBjYW4gYWxzbyBhZGQgb3duIGZpbGVzLCBpbiBwYXJ0aWN1bGFy
+IHB1dCBncnViLmNmZyBpbiBtZW1vcnkgZGlzay4NCj4+DQo+Pj4gV2hhdCBpcyB0aGUgaWRlYWwg
+d2F5IHRvIGNoYWluIGxvYWQgbXkgZ3J1Yi5lZmkgZmlsZSBmcm9tIGlQWEUgc28gdGhhdCBpdCB3
+b3JrcyB0aGUgc2FtZSBhcyBpZiBpdCB3YXMgdGhlIGRpcmVjdCBoYW5kb2ZmIGZyb20gdGhlIERI
+Q1AvVEZUUCBzZXJ2ZXI/DQo+Pj4NCj4+PiBVbmZvcnR1bmF0ZWx5LCBpbiBvcmRlciB0byBhbGxv
+dyBmb3Igc2VsZWN0aW5nIGVpdGhlciBvdXIgRUZJIFdEUyBTZXJ2ZXIgb3Igb3VyIEVGSSBMaW51
+eCBTZXJ2ZXIsIEkgaGF2ZSB0byB1c2UgaVBYRSBmaXJzdCwgYXMgY2hhaW5sb2FkaW5nIHNucG9u
+bHkuZWZpIGZyb20gZ3J1YjIgZW5kcyB1cCB3aXRoIGlQWEUgc25wIG5vdCBiZWluZyBhYmxlIHRv
+IGVudW1lcmF0ZSBhbnl0aGluZyBmcm9tIHRoZSBQQ0kgQnVzLg0KPj4+DQo+Pg0KPj4gSG1tIC4u
+LiB0aGlzIGFjdHVhbGx5IHNvdW5kcyBsaWtlIGV4Y2x1c2l2ZSBTTlAgb3BlbiAodXNlZCBieSBi
+b3RoIA0KPj4gaVBYRSBhbmQgR1JVQikgbWVzc2VzIHNvbWV0aGluZyB1cC4gRm9yIHRlc3Rpbmcg
+eW91IGNvdWxkIHRyeSB0byANCj4+IHJldmVydA0KPj4gNDk0MjZlOWZkMmU1NjJjNzNhNGYxMjA2
+ZjMyZWZmOWU0MjRhMWE3MyAoYW5kIGYzNDhhZWU3YjMzZGQ4NWU3ZGE2MmI0OTdhOTZhNzMxOWEw
+YmY5ZGQgd2hpY2ggZGVwZW5kcyBvbiBpdCkgdG8gc2VlIGlmIGl0IG1ha2VzIGFueSBkaWZmZXJl
+bmNlLg0KPj4NCj4+PiBVc2luZyBnaXQgcHVsbHMgZm9yIGJvdGggdGhhdCB3ZXJlIGZyb20geWVz
+dGVyZGF5Lg0KPj4+DQo+Pj4gTWF0dCBSLg0KPj4+DQo+Pj4NCj4+Pg0KPj4+DQo+Pj4gX19fX19f
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18NCj4+PiBIZWxwLWdydWIg
+bWFpbGluZyBsaXN0DQo+Pj4gSGVscC1ncnViQGdudS5vcmcNCj4+PiBodHRwczovL2xpc3RzLmdu
+dS5vcmcvbWFpbG1hbi9saXN0aW5mby9oZWxwLWdydWINCj4+Pg0KPj4NCj4NCg0K
 
