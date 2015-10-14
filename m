@@ -1,56 +1,59 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Zmqd9-0007Al-W0
+	id 1Zmqd9-0007AP-HT
 	for mharc-grub-devel@gnu.org; Thu, 15 Oct 2015 18:04:11 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:44030)
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:36095)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <matthew.t.rivard@intel.com>) id 1ZmQUr-0004z8-LO
-	for grub-devel@gnu.org; Wed, 14 Oct 2015 14:09:55 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1ZmQJP-0001gr-Uq
+	for grub-devel@gnu.org; Wed, 14 Oct 2015 13:58:04 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <matthew.t.rivard@intel.com>) id 1ZmQUn-00056h-DL
-	for grub-devel@gnu.org; Wed, 14 Oct 2015 14:09:53 -0400
-Received: from mga14.intel.com ([192.55.52.115]:11828)
+	(envelope-from <arvidjaar@gmail.com>) id 1ZmQJK-0005iS-Tj
+	for grub-devel@gnu.org; Wed, 14 Oct 2015 13:58:03 -0400
+Received: from mail-lf0-x233.google.com ([2a00:1450:4010:c07::233]:35357)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <matthew.t.rivard@intel.com>) id 1ZmQUn-00055Z-39
-	for grub-devel@gnu.org; Wed, 14 Oct 2015 14:09:49 -0400
-Received: from orsmga003.jf.intel.com ([10.7.209.27])
-	by fmsmga103.fm.intel.com with ESMTP; 14 Oct 2015 11:09:48 -0700
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="5.17,682,1437462000"; d="scan'208";a="664347347"
-Received: from orsmsx102.amr.corp.intel.com ([10.22.225.129])
-	by orsmga003.jf.intel.com with ESMTP; 14 Oct 2015 11:09:48 -0700
-Received: from orsmsx113.amr.corp.intel.com (10.22.240.9) by
-	ORSMSX102.amr.corp.intel.com (10.22.225.129) with Microsoft SMTP Server
-	(TLS) id 14.3.248.2; Wed, 14 Oct 2015 11:09:47 -0700
-Received: from orsmsx102.amr.corp.intel.com ([169.254.1.29]) by
-	ORSMSX113.amr.corp.intel.com ([169.254.7.138]) with mapi id
-	14.03.0248.002; Wed, 14 Oct 2015 11:09:47 -0700
-From: "Rivard, Matthew T" <matthew.t.rivard@intel.com>
-To: Andrei Borzenkov <arvidjaar@gmail.com>, The development of GNU GRUB
-	<grub-devel@gnu.org>
-Subject: RE: iPXE efi chainloading grub2 pxe efi file
-Thread-Topic: iPXE efi chainloading grub2 pxe efi file
-Thread-Index: AdDxpNVHGwMDd/5OQzW97KexWdhwRwAWzWWAABKAqsAFDgccgAAHitDgABFCR4AADqXLwA==
-Date: Wed, 14 Oct 2015 18:09:46 +0000
-Message-ID: <EEEB59C9688B214382E250B0063276B96EF03B@ORSMSX102.amr.corp.intel.com>
-References: <EEEB59C9688B214382E250B0063276B96CEE43@ORSMSX102.amr.corp.intel.com>
-	<55FB8A5F.6040404@gmail.com>
-	<EEEB59C9688B214382E250B0063276B96CF050@ORSMSX102.amr.corp.intel.com>
-	<561DF29D.70702@gmail.com>
-	<EEEB59C9688B214382E250B0063276B96EEFB8@ORSMSX102.amr.corp.intel.com>
-	<561E990D.90205@gmail.com>
-In-Reply-To: <561E990D.90205@gmail.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-x-originating-ip: [10.22.254.138]
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+	(envelope-from <arvidjaar@gmail.com>) id 1ZmQJK-0005i8-LJ
+	for grub-devel@gnu.org; Wed, 14 Oct 2015 13:57:58 -0400
+Received: by lffy185 with SMTP id y185so16435551lff.2
+	for <grub-devel@gnu.org>; Wed, 14 Oct 2015 10:57:57 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=subject:to:references:from:message-id:date:user-agent:mime-version
+	:in-reply-to:content-type:content-transfer-encoding;
+	bh=KfgNgNERNSkOxMCS08R3NLR64MftjWu/f1wErWW+D0E=;
+	b=DTI1K/8cSUEXritjVF+yhc0+AXIukxvCNN5IrnUDwavMq3wljdcVZZbPLkdtMRbE5r
+	FS3LyWi625LoeAs3TMV4R7JnIEVjaOfzDTmhE2kuif8Ja3kHowf+oR1Db9NIXHcsoSUn
+	C3fEImQfAqPZCFtPDQ0kOjTjq0wnUs+zVGffQeRKnoJYTUItkClxLOHbh3m+WTkHr4kM
+	YEHA+OUw3WjSeA6JV2lXtF5CqLXbyRdTfdKDE8NY5AwM3bPY4EftH8EozmPt8qY8gCvM
+	GzaWBS2HzK8PWO2Wt8lVUovh49WQBxri29ADa8B+NUPmr1lxc2dqgYeQYWWwpJGM8j7C
+	6F7Q==
+X-Received: by 10.25.146.193 with SMTP id u184mr1538897lfd.50.1444845477217;
+	Wed, 14 Oct 2015 10:57:57 -0700 (PDT)
+Received: from [192.168.1.43] (ppp91-76-142-206.pppoe.mtu-net.ru.
+	[91.76.142.206])
+	by smtp.gmail.com with ESMTPSA id i9sm1502425lfb.18.2015.10.14.10.57.56
+	for <grub-devel@gnu.org>
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Wed, 14 Oct 2015 10:57:56 -0700 (PDT)
+Subject: Re: [PATCH v2] Ensure that MIPS target code is compiled for the O32
+	ABI.
+To: grub-devel@gnu.org
+References: <1440009323-8667-1-git-send-email-mhw@netris.org>
+	<55D6A36D.205@gmail.com> <876147ryhy.fsf@netris.org>
+	<55D99791.4080104@gmail.com> <87a8thuqmo.fsf_-_@netris.org>
+	<55EF16C0.6010703@gmail.com> <55F5186E.5040306@gmail.com>
+	<56182E44.8010306@gmail.com> <56185BA0.6030006@gmail.com>
+	<561DDEC7.2070703@gmail.com>
+	<CAEaD8JMoAC4r6WYxCoz5EEQBgR7D1SLfVFB+8=rQKt66s7S=Hg@mail.gmail.com>
+From: Andrei Borzenkov <arvidjaar@gmail.com>
+Message-ID: <561E97A3.5060102@gmail.com>
+Date: Wed, 14 Oct 2015 20:57:55 +0300
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
+	Thunderbird/38.3.0
 MIME-Version: 1.0
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 192.55.52.115
-X-Mailman-Approved-At: Wed, 14 Oct 2015 14:21:07 -0400
+In-Reply-To: <CAEaD8JMoAC4r6WYxCoz5EEQBgR7D1SLfVFB+8=rQKt66s7S=Hg@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2a00:1450:4010:c07::233
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -63,108 +66,80 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 14 Oct 2015 18:09:55 -0000
+X-List-Received-Date: Wed, 14 Oct 2015 17:58:05 -0000
 
-SnVzdCBnb2luZyBieSB0aGVzZSBkZWZpbml0aW9ucyBvZiBib290cCBhbmQgZGhjcCBoZXJlOg0K
-aHR0cHM6Ly90ZWNobmV0Lm1pY3Jvc29mdC5jb20vZW4tdXMvbGlicmFyeS9jYzc4MTI0MyUyOHY9
-d3MuMTAlMjkuYXNweA0KDQpUaGUgbmV0X2Jvb3RwIG9ubHkgd29ya3Mgd2l0aCBhIGJvb3RwIGVu
-YWJsZWQgc2NvcGUgb24gdGhlIGRoY3Agc2VydmVyIGFmdGVyIGNoYWluaW5nIGZyb20gaVBYRSB0
-byBncnViMi4gICBXaXRob3V0IGEgImJvb3RwIiBzY29wZSBzZXR1cCBvbiB0aGUgZGhjcCwgY2Fs
-bGluZyBuZXRfYm9vdHAgb24gdGhlIGFkYXB0ZXIgZmFpbHMgdG8gZ2V0IGFuIElQIGFkZHJlc3Mu
-ICAgDQoNClNvLCBJIGd1ZXNzIEkgY291bGQgbW9yZSBjbGVhcmx5IHdvcmQgdGhhdCB0aGUgYm9v
-dHAgcHJvdG9jb2wgd29ya3Mgd2hlbiBjYWxsaW5nIG5ldF9ib290cCwgYnV0IHN0YW5kYXJkIGRo
-Y3AgaXNuJ3QuDQoNCg0KLS0tLS1PcmlnaW5hbCBNZXNzYWdlLS0tLS0NCkZyb206IEFuZHJlaSBC
-b3J6ZW5rb3YgW21haWx0bzphcnZpZGphYXJAZ21haWwuY29tXSANClNlbnQ6IFdlZG5lc2RheSwg
-T2N0b2JlciAxNCwgMjAxNSAxMTowNCBBTQ0KVG86IFJpdmFyZCwgTWF0dGhldyBUOyBUaGUgZGV2
-ZWxvcG1lbnQgb2YgR05VIEdSVUINClN1YmplY3Q6IFJlOiBpUFhFIGVmaSBjaGFpbmxvYWRpbmcg
-Z3J1YjIgcHhlIGVmaSBmaWxlDQoNCjE0LjEwLjIwMTUgMTk6NTYsIFJpdmFyZCwgTWF0dGhldyBU
-INC/0LjRiNC10YI6DQo+IFNvcnJ5LCBJIHRob3VnaHQgSSBoYWQgcmVwbGllZCBiYWNrIHRvIHRo
-aXMuDQo+DQo+IEkgZm91bmQgYSB3b3JrIGFyb3VuZCBieSBjYWxsaW5nIG5ldF9ib290cCBvbiB0
-aGUgYWRhcHRlcnMgKEkgd3JvdGUgYSBtYW51YWwgYmxvY2sgb2YgNjQgcG90ZW50aWFsIGRldmlj
-ZXMgZ2l2ZW4gdGhhdCB0aGF0J3Mgbm90IGFuIHVucmVhbGlzdGljIG51bWJlciBvZiBhZGFwdGVy
-IHBvcnRzIHRvIGJlIGZvdW5kIGluIGEgc2VydmVyIGluIG91ciBsYWIpLCBhbmQgc2V0dGluZyBh
-IGJvb3RwIHJhbmdlIG9uIG91ciBESENQIHNlcnZlciBmb3IgdGhhdCBwdXJwb3NlLiAgIFNpbmNl
-IHRoZXJlJ3Mgbm8gY29tbWFuZCBpbiBncnViIHRvIHNpbXBseSB0ZWxsIGl0IHRvIGRvIGEgc3Rh
-bmRhcmQgREhDUCBvbiB0aGUgYWRhcHRlcnMsDQoNCkh1aD8gbmV0X2Jvb3RwIGRvZXMgc3RhbmRh
-cmQgREhDUCBvbiBhZGFwdGVycyAoZG8gbm90IGJlIGNvbmZ1c2VkIGJ5IG5hbWUpLiBXaGF0IGRv
-IHlvdSBtZWFuIGJ5IHRoaXM/DQoNCj4gdGhpcyBoYXMgYmVlbiB0aGUgb25seSBmZWFzaWJsZSB3
-b3JrYXJvdW5kIHRvIG1ha2UgdGhlbSBwbGF5IHRvZ2V0aGVyIG5pY2VseS4NCj4NCj4gSXJvbmlj
-YWxseSwgZXhlY3V0aW5nIHRoZSBjaGFpbmxvYWQgZnJvbSBpUFhFIHZpYSBlbWJlZGRlZCBzY3Jp
-cHQgdnMgdGhlaXIgc2hlbGwgaGFzIHNvbHZlZCB0aGUgaXNzdWUgd2l0aCBpdCBoYW5naW5nIGlm
-IG11bHRpcGxlIGFkYXB0ZXJzIGhhdmUgSVAgYWRkcmVzc2VzIGluIGdydWIgd2hlbiBsb2FkaW5n
-IG9mZiB0byBhIExpbnV4IEtlcm5lbC4NCj4NCj4NCj4NCj4gLS0tLS1PcmlnaW5hbCBNZXNzYWdl
-LS0tLS0NCj4gRnJvbTogQW5kcmVpIEJvcnplbmtvdiBbbWFpbHRvOmFydmlkamFhckBnbWFpbC5j
-b21dDQo+IFNlbnQ6IFR1ZXNkYXksIE9jdG9iZXIgMTMsIDIwMTUgMTE6MTQgUE0NCj4gVG86IFJp
-dmFyZCwgTWF0dGhldyBUOyBUaGUgZGV2ZWxvcG1lbnQgb2YgR05VIEdSVUI7IA0KPiBpcHhlLWRl
-dmVsQGxpc3RzLmlweGUub3JnOyBlZGsyLWRldmVsLTAxDQo+IFN1YmplY3Q6IFJlOiBpUFhFIGVm
-aSBjaGFpbmxvYWRpbmcgZ3J1YjIgcHhlIGVmaSBmaWxlDQo+DQo+IFtSZWRpcmVjdGluZyB0byBn
-cnViLWRldmVsIHdoZXJlIHNpbWlsYXIgcHJvYmxlbSBpcyBiZWluZyBkaXNjdXNzZWQgDQo+IHJp
-Z2h0IG5vdyBhbmQgdHJ5aW5nIGlQWEUvRURLMiBhcyB3ZWxsXQ0KPg0KPiAxOC4wOS4yMDE1IDIy
-OjU5LCBSaXZhcmQsIE1hdHRoZXcgVCDQv9C40YjQtdGCOg0KPj4gVGhhbmtzLCBpdHMgbG9hZGlu
-ZyB0aGUgbWVudSBub3csIGhvd2V2ZXIsIEkgYXBwZWFyIHRvIGJlIGhpdHRpbmcgdGhlIA0KPj4g
-c2FtZSBwcm9ibGVtIEkgd2FzIGdvaW5nIGZyb20gZ3J1YiB0byBpcHhlLiAgVGhlIGFkYXB0ZXJz
-IGFyZSB0aGVyZSwgDQo+PiBidXQgd29uJ3QgYXV0b2NvbmZpZ3VyZSwNCj4NCj4gRXhjbHVzaXZl
-IFNOUCBvcGVuIHVzZWQgYnkgaVBYRSBxdWl0ZSBsaWtlbHkgdGVhcnMgZG93biBQWEUgaW5mb3Jt
-YXRpb24sIHNvIEdSVUIgaGFzIG5vdGhpbmcgdG8gYXV0b2NvbmZpZ3VyZSBjYXJkIGZyb20uDQo+
-DQo+PiBhbmQgaWYgSSB0cnkgdG8gbWFudWFsbHkgc2V0IGFuIElQIGFkZHJlc3MsIEkgc2VlIHRo
-ZSBkZWJ1Z2dpbmcgZGF0YSBzdGFydCBzcGV3aW5nIGZyb20gaXB4ZSAod2hpY2ggYXBwZWFycyB0
-byBiZSBzdGlsbCBydW5uaW5nIHVuZGVybmVhdGggZ3J1YikgYmVmb3JlIHRoZSBzeXN0ZW0gZXZl
-bnR1YWxseSBoYWx0cy4NCj4+DQo+DQo+IFdlbGwsIG5vdyB3ZSBoYXZlIHR3byAqYXBwbGljYXRp
-b25zKiBlYWNoIGhvbGRpbmcgZXhjbHVzaXZlIG9wZW4gb24gYWRhcHRlci4gSSBkbyBub3Qga25v
-dyBkZXRhaWxzIGFib3V0IGlQWEUgYnV0IGlmIHRoZXJlIGlzIGFueSByZW1vdGUgY2hhbmNlIGl0
-IGRvZXMgYmFja2dyb3VuZCBwb2xsaW5nIHdlIGFyZSBiYWNrIGF0IHNxdWFyZSBvbmUuDQo+DQo+
-IFVuZm9ydHVuYXRlbHkgSSBkbyBub3QgcmVhbGx5IHNlZSB3aGF0IHdlIGNhbiBkbyBpbiB0aGlz
-IGNhc2UgKGlQWEUgPT4NCj4gR1JVQikgZnJvbSBHUlVCIHNpZGUuIFN3aXRjaGluZyBHUlVCIHRv
-IE1OUCBtYXkgZml4IEdSVUIgPT4gaVBYRSBjYXNlIHRob3VnaC4gT1RPSCBJIGRvIG5vdCBrbm93
-IHdoYXQgaGFwcGVucyBsb25nIHRlcm0uIEdSVUIgY2FsbHMgb3RoZXIgaW1hZ2UgKGxldCdzIHNh
-eSBpUFhFKSBwYXNzZXMgY29udHJvbCB0byBpdC4gTm93IGZpcm13YXJlIGNvbnRpbnVlcyB0byBx
-dWV1ZSBwYWNrZXRzIGZvciBHUlVCIE1OUCBpbnN0YW5jZSwgd2hpY2ggR1JVQiBuZXZlciBjb25z
-dW1lcy4gRG9lcyBub3QgcmVhbGx5IGxvb2sgZ29vZCBlaXRoZXIuDQo+DQo+IEluIHByaW5jaXBs
-ZSB0aGUgc2FtZSBpcyB0cnVlIGZvciBHUlVCIHB1cmUgaWYgaXQgaXMgbGVmdCBzaXR0aW5nIGlu
-IG1lbnUvQ0xJIGZvciBhIGxvbmcgdGltZS4gQW5kIGZvciBldmVyeSBvdGhlciBhY3RpdmUgTU5Q
-IGluc3RhbmNlLg0KPg0KPj4gSSdsbCB0cnkgeW91ciByb2xsYmFjaywgYnV0IHdhcyBpdCBtZWFu
-IHRvIGNvbWUgb3V0IGluIHRoZSBlbWFpbCBhcyBhIGxvbmcgaGFzaCBzdHJpbmc/DQo+Pg0KPg0K
-PiBEaWQgeW91IGhhdmUgY2hhbmNlIHRvIHRlc3QgaXQ/DQo+DQo+Pg0KPj4gLS0tLS1PcmlnaW5h
-bCBNZXNzYWdlLS0tLS0NCj4+IEZyb206IEFuZHJlaSBCb3J6ZW5rb3YgW21haWx0bzphcnZpZGph
-YXJAZ21haWwuY29tXQ0KPj4gU2VudDogVGh1cnNkYXksIFNlcHRlbWJlciAxNywgMjAxNSA4OjUy
-IFBNDQo+PiBUbzogUml2YXJkLCBNYXR0aGV3IFQ7IGhlbHAtZ3J1YkBnbnUub3JnDQo+PiBTdWJq
-ZWN0OiBSZTogaVBYRSBlZmkgY2hhaW5sb2FkaW5nIGdydWIyIHB4ZSBlZmkgZmlsZQ0KPj4NCj4+
-IDE4LjA5LjIwMTUgMDM6MDUsIFJpdmFyZCwgTWF0dGhldyBUINC/0LjRiNC10YI6DQo+Pj4gSSd2
-ZSBnb3QgYSBnb29kIHdvcmtpbmcgRUZJIEdydWIyIGVmaSBCb290bG9hZGVyIHRoYXQgd29ya3Mg
-ZmluZSB3aGVuIGl0cyBkaXJlY3RseSBoYW5kZWQgb2ZmIHRvIGJ5IHRoZSBESENQIGZvciBQWEUs
-IGhvd2V2ZXIsIGlmIEkgYXR0ZW1wdCB0byBjaGFpbmxvYWQgaXQgZnJvbSBpUFhFIHNucG9ubHku
-ZWZpLCBpdCBnb2VzIHN0cmFpZ2h0IHRvIHRoZSBncnViIGNvbW1hbmQgcHJvbXB0Lg0KPj4+DQo+
-Pj4gSSd2ZSB0cmllZCBlbWJlZGRpbmcgdGhlIGdydWIuY2ZnIGZpbGUgdmlhIC1jIG9uIHRoZSBn
-cnViLW1raW1hZ2UgY29tbWFuZCwgYnV0IGl0IHNwZXdzIG91dCB0aGUgZ3J1YiBmaWxlIGFzIGEg
-c3RyZWFtIG9mICJjb21tYW5kIG5vdCBmb3VuZCBwcm9tcHRzIiBhbmQgdGhlbiBzdGlsbCBnb2Vz
-IHRvIHRoZSBncnViIGNvbW1hbmQgbGluZS4NCj4+Pg0KPj4NCj4+IEVtYmVkZGVkIGNvbmZpZyBp
-cyBwcm9jZXNzZWQgdmVyeSBlYXJseSwgYmVmb3JlIG5vcm1hbC5tb2QgaXMgbG9hZGVkLCBzbyBv
-bmx5IGNvbW1hbmRzIGF2YWlsYWJsZSBhdCByZXNjdWUgcHJvbXB0cyBhcmUgcHJlc2VudC4NCj4+
-DQo+Pj4gSWYgSSB0cnkgZW1iZWRkaW5nIGFsbCBvZiB0aGUgbW9kdWxlcyBkaXJlY3RseSBpbnRv
-IGdydWIuZWZpIGR1cmluZyBta2ltYWdlLCBhbG9uZyB3aXRoIHRoZSBjb25maWcgZmlsZSwgaXQg
-dGhlbiB0aHJvd3MgYSBncnViX2Rpdm1vZDY0X2Z1bGwgbm90IGZvdW5kIGVycm9yLg0KPj4+DQo+
-Pg0KPj4gRW1iZWRkaW5nIGFsbCBtb2R1bGVzIGluIGdydWIuZWZpIGlzIHVzdWFsbHkgd3Jvbmcg
-KG5vdCBhbGwgbW9kdWxlcyBjYW4gYmUgbG9hZGVkIGNvbmN1cnJlbnRseSkgZWl0aGVyLg0KPj4N
-Cj4+IFRyeSBjcmVhdGluZyBzdGFuZGFsb25lIGltYWdlIHdpdGggZ3J1Yi1ta3N0YW5kYWxvbmUu
-IFRoaXMgaW1hZ2UgY29udGFpbnMgYWxsIGdydWIgbW9kdWxlcyBpbiBtZW1vcnkgZGlzayAoYXMg
-Y3BpbyBhcmNoaXZlKSBhbmQgZ3J1YiBpcyBjb25maWd1cmVkIHdpdGggJHByZWZpeCBwb2ludGlu
-ZyB0byB0aGlzIGRpc2suIFlvdSBjYW4gYWxzbyBhZGQgb3duIGZpbGVzLCBpbiBwYXJ0aWN1bGFy
-IHB1dCBncnViLmNmZyBpbiBtZW1vcnkgZGlzay4NCj4+DQo+Pj4gV2hhdCBpcyB0aGUgaWRlYWwg
-d2F5IHRvIGNoYWluIGxvYWQgbXkgZ3J1Yi5lZmkgZmlsZSBmcm9tIGlQWEUgc28gdGhhdCBpdCB3
-b3JrcyB0aGUgc2FtZSBhcyBpZiBpdCB3YXMgdGhlIGRpcmVjdCBoYW5kb2ZmIGZyb20gdGhlIERI
-Q1AvVEZUUCBzZXJ2ZXI/DQo+Pj4NCj4+PiBVbmZvcnR1bmF0ZWx5LCBpbiBvcmRlciB0byBhbGxv
-dyBmb3Igc2VsZWN0aW5nIGVpdGhlciBvdXIgRUZJIFdEUyBTZXJ2ZXIgb3Igb3VyIEVGSSBMaW51
-eCBTZXJ2ZXIsIEkgaGF2ZSB0byB1c2UgaVBYRSBmaXJzdCwgYXMgY2hhaW5sb2FkaW5nIHNucG9u
-bHkuZWZpIGZyb20gZ3J1YjIgZW5kcyB1cCB3aXRoIGlQWEUgc25wIG5vdCBiZWluZyBhYmxlIHRv
-IGVudW1lcmF0ZSBhbnl0aGluZyBmcm9tIHRoZSBQQ0kgQnVzLg0KPj4+DQo+Pg0KPj4gSG1tIC4u
-LiB0aGlzIGFjdHVhbGx5IHNvdW5kcyBsaWtlIGV4Y2x1c2l2ZSBTTlAgb3BlbiAodXNlZCBieSBi
-b3RoIA0KPj4gaVBYRSBhbmQgR1JVQikgbWVzc2VzIHNvbWV0aGluZyB1cC4gRm9yIHRlc3Rpbmcg
-eW91IGNvdWxkIHRyeSB0byANCj4+IHJldmVydA0KPj4gNDk0MjZlOWZkMmU1NjJjNzNhNGYxMjA2
-ZjMyZWZmOWU0MjRhMWE3MyAoYW5kIGYzNDhhZWU3YjMzZGQ4NWU3ZGE2MmI0OTdhOTZhNzMxOWEw
-YmY5ZGQgd2hpY2ggZGVwZW5kcyBvbiBpdCkgdG8gc2VlIGlmIGl0IG1ha2VzIGFueSBkaWZmZXJl
-bmNlLg0KPj4NCj4+PiBVc2luZyBnaXQgcHVsbHMgZm9yIGJvdGggdGhhdCB3ZXJlIGZyb20geWVz
-dGVyZGF5Lg0KPj4+DQo+Pj4gTWF0dCBSLg0KPj4+DQo+Pj4NCj4+Pg0KPj4+DQo+Pj4gX19fX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18NCj4+PiBIZWxwLWdydWIg
-bWFpbGluZyBsaXN0DQo+Pj4gSGVscC1ncnViQGdudS5vcmcNCj4+PiBodHRwczovL2xpc3RzLmdu
-dS5vcmcvbWFpbG1hbi9saXN0aW5mby9oZWxwLWdydWINCj4+Pg0KPj4NCj4NCg0K
+14.10.2015 15:16, Vladimir 'phcoder' Serbinenko пишет:
+> Le 14 oct. 2015 6:50 AM, "Andrei Borzenkov" <arvidjaar@gmail.com> a écrit :
+>>
+>> 10.10.2015 03:28, Vladimir 'φ-coder/phcoder' Serbinenko пишет:
+>>
+>>> On 09.10.2015 23:14, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
+>>>>
+>>>> On 13.09.2015 08:32, Andrei Borzenkov wrote:
+>>>>>
+>>>>> 08.09.2015 20:11, Vladimir 'φ-coder/phcoder' Serbinenko пишет:
+>>>>>>
+>>>>>> On 23.08.2015 23:50, Mark H Weaver wrote:
+>>>>>>>
+>>>>>>> Include -mabi=32 in CFLAGS_PLATFORM and CCASFLAGS_PLATFORM to compile
+>>>>>>> code for the O32 ABI when targetting MIPS, since the MIPS assembly
+> code
+>>>>>>> in GRUB assumes this.
+>>>>>>
+>>>>>> Could you be more precise where we assume this? Why not fix the
+> assembly
+>>>>>> instead?
+>>>>>
+>>>>>
+>>>>> If I understand it correctly, this is not only about assembly - ABIs
+>>>>> differ in sizes of types as well,
+>>>>
+>>>> Only in obscure types long double and uint128_t. We use neither.
+>>>
+>>> Correction: I was comparing o32 to n32. We still need to ensure that
+>>> either o32 or n32 is used. It's easier to just ensure that o32 is used,
+>>> so that we have less variability in the code but can be relaxed later if
+>>> need be.
+>>
+>>
+>> I see that you committed my suggested patch but I find comments (and
+> commit message) a bit misleading. While grub main code is fixed, the
+> configure asm test not, and that was the first thing that failed.
+>>
+> Can you please elaborate on how am test fails? The only failure I have seen
+> was due to usage of $t4 and I replaced it with $t0
+
+Sorry, missed patch for asm-tests/mips.S
+
+>>>>     f) int grub_setjmp (grub_jmp_buf env) // grub_jmp_buf is an array, so
+>>>> pointer
+>>>>     g) int grub_longjmp (grub_jmp_buf env, int val)
+>>>
+>>> Correction: setjmp/longjmp are not adapted to n32 but we don't use them
+>>> anyway. Probably it's time to delete the dead code after double checking
+>>> that extras don't use it either.
+>>>
+>>>
+>>>
+>>>
+>>> _______________________________________________
+>>> Grub-devel mailing list
+>>> Grub-devel@gnu.org
+>>> https://lists.gnu.org/mailman/listinfo/grub-devel
+>>>
+>>
+>>
+>> _______________________________________________
+>> Grub-devel mailing list
+>> Grub-devel@gnu.org
+>> https://lists.gnu.org/mailman/listinfo/grub-devel
+>
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+>
+
 
