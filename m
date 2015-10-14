@@ -1,55 +1,58 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ZmQgw-00077u-AJ
-	for mharc-grub-devel@gnu.org; Wed, 14 Oct 2015 14:22:22 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:41308)
+	id 1ZmQj6-0001zM-5Y
+	for mharc-grub-devel@gnu.org; Wed, 14 Oct 2015 14:24:36 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:50788)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <matthew.t.rivard@intel.com>) id 1ZmPMV-0003zN-IJ
-	for grub-devel@gnu.org; Wed, 14 Oct 2015 12:57:12 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1ZmQi9-0000S0-Un
+	for grub-devel@gnu.org; Wed, 14 Oct 2015 14:23:39 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <matthew.t.rivard@intel.com>) id 1ZmPMR-0000X0-3G
-	for grub-devel@gnu.org; Wed, 14 Oct 2015 12:57:11 -0400
-Received: from mga14.intel.com ([192.55.52.115]:25087)
+	(envelope-from <arvidjaar@gmail.com>) id 1ZmQi5-0003ED-TC
+	for grub-devel@gnu.org; Wed, 14 Oct 2015 14:23:37 -0400
+Received: from mail-lb0-x22c.google.com ([2a00:1450:4010:c04::22c]:33127)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <matthew.t.rivard@intel.com>) id 1ZmPMQ-0000Un-OF
-	for grub-devel@gnu.org; Wed, 14 Oct 2015 12:57:07 -0400
-Received: from fmsmga003.fm.intel.com ([10.253.24.29])
-	by fmsmga103.fm.intel.com with ESMTP; 14 Oct 2015 09:56:42 -0700
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="5.17,681,1437462000"; d="scan'208";a="580718265"
-Received: from orsmsx105.amr.corp.intel.com ([10.22.225.132])
-	by FMSMGA003.fm.intel.com with ESMTP; 14 Oct 2015 09:56:40 -0700
-Received: from orsmsx114.amr.corp.intel.com (10.22.240.10) by
-	ORSMSX105.amr.corp.intel.com (10.22.225.132) with Microsoft SMTP Server
-	(TLS) id 14.3.248.2; Wed, 14 Oct 2015 09:56:39 -0700
-Received: from orsmsx102.amr.corp.intel.com ([169.254.1.29]) by
-	ORSMSX114.amr.corp.intel.com ([169.254.8.204]) with mapi id
-	14.03.0248.002; Wed, 14 Oct 2015 09:56:39 -0700
-From: "Rivard, Matthew T" <matthew.t.rivard@intel.com>
-To: Andrei Borzenkov <arvidjaar@gmail.com>, The development of GNU GRUB
-	<grub-devel@gnu.org>, "ipxe-devel@lists.ipxe.org"
-	<ipxe-devel@lists.ipxe.org>, edk2-devel-01 <edk2-devel@ml01.01.org>
-Subject: RE: iPXE efi chainloading grub2 pxe efi file
-Thread-Topic: iPXE efi chainloading grub2 pxe efi file
-Thread-Index: AdDxpNVHGwMDd/5OQzW97KexWdhwRwAWzWWAABKAqsAFDgccgAAHitDg
-Date: Wed, 14 Oct 2015 16:56:38 +0000
-Message-ID: <EEEB59C9688B214382E250B0063276B96EEFB8@ORSMSX102.amr.corp.intel.com>
+	(envelope-from <arvidjaar@gmail.com>) id 1ZmQi5-0003E8-If
+	for grub-devel@gnu.org; Wed, 14 Oct 2015 14:23:33 -0400
+Received: by lbbpp2 with SMTP id pp2so23433648lbb.0
+	for <grub-devel@gnu.org>; Wed, 14 Oct 2015 11:23:32 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=subject:to:references:from:message-id:date:user-agent:mime-version
+	:in-reply-to:content-type:content-transfer-encoding;
+	bh=Xkgx+64abGpMh4feuIRlfwGJgOEYd6pVcAeBiX/m+Lo=;
+	b=a0jtRKNsuJP5ZN18n14Z3XSA+pdTJ+GAgnV/BKN7AgDKd8zjZQtbjzO/JU7B3+oqRV
+	fiwNDHS1/7d7SXSKVjrrOR3ahGkJlWyzYJqPsi/m481YTAaxTjpbYHuh/mZxDohJc9YR
+	cu/6tUPGOF+iMD9SxDcTEgmYQdZXjUXdfRpsNEETzD+E3mF3Xe2hLaOewPfj5JcwQLmJ
+	VRh/Utuo3lXWoGcJdYhfpDiLIQwYrB2i2DJ7LAO0x/l104h1g3eyZQztNprMcsSI3H2z
+	I1dkA+BABL6manLscRxuI/R17MfHNVGLCqRflCnO7t4PrvX9jtRLJZs0cdYL+VzNvnXG
+	YqgQ==
+X-Received: by 10.112.17.105 with SMTP id n9mr2445491lbd.78.1444847012740;
+	Wed, 14 Oct 2015 11:23:32 -0700 (PDT)
+Received: from [192.168.1.43] (ppp91-76-142-206.pppoe.mtu-net.ru.
+	[91.76.142.206])
+	by smtp.gmail.com with ESMTPSA id k19sm1518111lfg.8.2015.10.14.11.23.31
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Wed, 14 Oct 2015 11:23:32 -0700 (PDT)
+Subject: Re: iPXE efi chainloading grub2 pxe efi file
+To: "Rivard, Matthew T" <matthew.t.rivard@intel.com>,
+	The development of GNU GRUB <grub-devel@gnu.org>
 References: <EEEB59C9688B214382E250B0063276B96CEE43@ORSMSX102.amr.corp.intel.com>
 	<55FB8A5F.6040404@gmail.com>
 	<EEEB59C9688B214382E250B0063276B96CF050@ORSMSX102.amr.corp.intel.com>
 	<561DF29D.70702@gmail.com>
-In-Reply-To: <561DF29D.70702@gmail.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-x-originating-ip: [10.22.254.138]
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+	<EEEB59C9688B214382E250B0063276B96EEFB8@ORSMSX102.amr.corp.intel.com>
+	<561E990D.90205@gmail.com>
+	<EEEB59C9688B214382E250B0063276B96EF03B@ORSMSX102.amr.corp.intel.com>
+From: Andrei Borzenkov <arvidjaar@gmail.com>
+Message-ID: <561E9DA2.6010502@gmail.com>
+Date: Wed, 14 Oct 2015 21:23:30 +0300
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
+	Thunderbird/38.3.0
 MIME-Version: 1.0
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 192.55.52.115
-X-Mailman-Approved-At: Wed, 14 Oct 2015 14:21:06 -0400
+In-Reply-To: <EEEB59C9688B214382E250B0063276B96EF03B@ORSMSX102.amr.corp.intel.com>
+Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2a00:1450:4010:c04::22c
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -62,91 +65,122 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 14 Oct 2015 16:57:13 -0000
+X-List-Received-Date: Wed, 14 Oct 2015 18:23:39 -0000
 
-U29ycnksIEkgdGhvdWdodCBJIGhhZCByZXBsaWVkIGJhY2sgdG8gdGhpcy4gICANCg0KSSBmb3Vu
-ZCBhIHdvcmsgYXJvdW5kIGJ5IGNhbGxpbmcgbmV0X2Jvb3RwIG9uIHRoZSBhZGFwdGVycyAoSSB3
-cm90ZSBhIG1hbnVhbCBibG9jayBvZiA2NCBwb3RlbnRpYWwgZGV2aWNlcyBnaXZlbiB0aGF0IHRo
-YXQncyBub3QgYW4gdW5yZWFsaXN0aWMgbnVtYmVyIG9mIGFkYXB0ZXIgcG9ydHMgdG8gYmUgZm91
-bmQgaW4gYSBzZXJ2ZXIgaW4gb3VyIGxhYiksIGFuZCBzZXR0aW5nIGEgYm9vdHAgcmFuZ2Ugb24g
-b3VyIERIQ1Agc2VydmVyIGZvciB0aGF0IHB1cnBvc2UuICAgU2luY2UgdGhlcmUncyBubyBjb21t
-YW5kIGluIGdydWIgdG8gc2ltcGx5IHRlbGwgaXQgdG8gZG8gYSBzdGFuZGFyZCBESENQIG9uIHRo
-ZSBhZGFwdGVycywgdGhpcyBoYXMgYmVlbiB0aGUgb25seSBmZWFzaWJsZSB3b3JrYXJvdW5kIHRv
-IG1ha2UgdGhlbSBwbGF5IHRvZ2V0aGVyIG5pY2VseS4gICANCg0KSXJvbmljYWxseSwgZXhlY3V0
-aW5nIHRoZSBjaGFpbmxvYWQgZnJvbSBpUFhFIHZpYSBlbWJlZGRlZCBzY3JpcHQgdnMgdGhlaXIg
-c2hlbGwgaGFzIHNvbHZlZCB0aGUgaXNzdWUgd2l0aCBpdCBoYW5naW5nIGlmIG11bHRpcGxlIGFk
-YXB0ZXJzIGhhdmUgSVAgYWRkcmVzc2VzIGluIGdydWIgd2hlbiBsb2FkaW5nIG9mZiB0byBhIExp
-bnV4IEtlcm5lbC4gICANCg0KDQoNCi0tLS0tT3JpZ2luYWwgTWVzc2FnZS0tLS0tDQpGcm9tOiBB
-bmRyZWkgQm9yemVua292IFttYWlsdG86YXJ2aWRqYWFyQGdtYWlsLmNvbV0gDQpTZW50OiBUdWVz
-ZGF5LCBPY3RvYmVyIDEzLCAyMDE1IDExOjE0IFBNDQpUbzogUml2YXJkLCBNYXR0aGV3IFQ7IFRo
-ZSBkZXZlbG9wbWVudCBvZiBHTlUgR1JVQjsgaXB4ZS1kZXZlbEBsaXN0cy5pcHhlLm9yZzsgZWRr
-Mi1kZXZlbC0wMQ0KU3ViamVjdDogUmU6IGlQWEUgZWZpIGNoYWlubG9hZGluZyBncnViMiBweGUg
-ZWZpIGZpbGUNCg0KW1JlZGlyZWN0aW5nIHRvIGdydWItZGV2ZWwgd2hlcmUgc2ltaWxhciBwcm9i
-bGVtIGlzIGJlaW5nIGRpc2N1c3NlZCByaWdodCBub3cgYW5kIHRyeWluZyBpUFhFL0VESzIgYXMg
-d2VsbF0NCg0KMTguMDkuMjAxNSAyMjo1OSwgUml2YXJkLCBNYXR0aGV3IFQg0L/QuNGI0LXRgjoN
-Cj4gVGhhbmtzLCBpdHMgbG9hZGluZyB0aGUgbWVudSBub3csIGhvd2V2ZXIsIEkgYXBwZWFyIHRv
-IGJlIGhpdHRpbmcgdGhlIA0KPiBzYW1lIHByb2JsZW0gSSB3YXMgZ29pbmcgZnJvbSBncnViIHRv
-IGlweGUuICBUaGUgYWRhcHRlcnMgYXJlIHRoZXJlLCANCj4gYnV0IHdvbid0IGF1dG9jb25maWd1
-cmUsDQoNCkV4Y2x1c2l2ZSBTTlAgb3BlbiB1c2VkIGJ5IGlQWEUgcXVpdGUgbGlrZWx5IHRlYXJz
-IGRvd24gUFhFIGluZm9ybWF0aW9uLCBzbyBHUlVCIGhhcyBub3RoaW5nIHRvIGF1dG9jb25maWd1
-cmUgY2FyZCBmcm9tLg0KDQo+IGFuZCBpZiBJIHRyeSB0byBtYW51YWxseSBzZXQgYW4gSVAgYWRk
-cmVzcywgSSBzZWUgdGhlIGRlYnVnZ2luZyBkYXRhIHN0YXJ0IHNwZXdpbmcgZnJvbSBpcHhlICh3
-aGljaCBhcHBlYXJzIHRvIGJlIHN0aWxsIHJ1bm5pbmcgdW5kZXJuZWF0aCBncnViKSBiZWZvcmUg
-dGhlIHN5c3RlbSBldmVudHVhbGx5IGhhbHRzLg0KPg0KDQpXZWxsLCBub3cgd2UgaGF2ZSB0d28g
-KmFwcGxpY2F0aW9ucyogZWFjaCBob2xkaW5nIGV4Y2x1c2l2ZSBvcGVuIG9uIGFkYXB0ZXIuIEkg
-ZG8gbm90IGtub3cgZGV0YWlscyBhYm91dCBpUFhFIGJ1dCBpZiB0aGVyZSBpcyBhbnkgcmVtb3Rl
-IGNoYW5jZSBpdCBkb2VzIGJhY2tncm91bmQgcG9sbGluZyB3ZSBhcmUgYmFjayBhdCBzcXVhcmUg
-b25lLg0KDQpVbmZvcnR1bmF0ZWx5IEkgZG8gbm90IHJlYWxseSBzZWUgd2hhdCB3ZSBjYW4gZG8g
-aW4gdGhpcyBjYXNlIChpUFhFID0+DQpHUlVCKSBmcm9tIEdSVUIgc2lkZS4gU3dpdGNoaW5nIEdS
-VUIgdG8gTU5QIG1heSBmaXggR1JVQiA9PiBpUFhFIGNhc2UgdGhvdWdoLiBPVE9IIEkgZG8gbm90
-IGtub3cgd2hhdCBoYXBwZW5zIGxvbmcgdGVybS4gR1JVQiBjYWxscyBvdGhlciBpbWFnZSAobGV0
-J3Mgc2F5IGlQWEUpIHBhc3NlcyBjb250cm9sIHRvIGl0LiBOb3cgZmlybXdhcmUgY29udGludWVz
-IHRvIHF1ZXVlIHBhY2tldHMgZm9yIEdSVUIgTU5QIGluc3RhbmNlLCB3aGljaCBHUlVCIG5ldmVy
-IGNvbnN1bWVzLiBEb2VzIG5vdCByZWFsbHkgbG9vayBnb29kIGVpdGhlci4NCg0KSW4gcHJpbmNp
-cGxlIHRoZSBzYW1lIGlzIHRydWUgZm9yIEdSVUIgcHVyZSBpZiBpdCBpcyBsZWZ0IHNpdHRpbmcg
-aW4gbWVudS9DTEkgZm9yIGEgbG9uZyB0aW1lLiBBbmQgZm9yIGV2ZXJ5IG90aGVyIGFjdGl2ZSBN
-TlAgaW5zdGFuY2UuDQoNCj4gSSdsbCB0cnkgeW91ciByb2xsYmFjaywgYnV0IHdhcyBpdCBtZWFu
-IHRvIGNvbWUgb3V0IGluIHRoZSBlbWFpbCBhcyBhIGxvbmcgaGFzaCBzdHJpbmc/DQo+DQoNCkRp
-ZCB5b3UgaGF2ZSBjaGFuY2UgdG8gdGVzdCBpdD8NCg0KPg0KPiAtLS0tLU9yaWdpbmFsIE1lc3Nh
-Z2UtLS0tLQ0KPiBGcm9tOiBBbmRyZWkgQm9yemVua292IFttYWlsdG86YXJ2aWRqYWFyQGdtYWls
-LmNvbV0NCj4gU2VudDogVGh1cnNkYXksIFNlcHRlbWJlciAxNywgMjAxNSA4OjUyIFBNDQo+IFRv
-OiBSaXZhcmQsIE1hdHRoZXcgVDsgaGVscC1ncnViQGdudS5vcmcNCj4gU3ViamVjdDogUmU6IGlQ
-WEUgZWZpIGNoYWlubG9hZGluZyBncnViMiBweGUgZWZpIGZpbGUNCj4NCj4gMTguMDkuMjAxNSAw
-MzowNSwgUml2YXJkLCBNYXR0aGV3IFQg0L/QuNGI0LXRgjoNCj4+IEkndmUgZ290IGEgZ29vZCB3
-b3JraW5nIEVGSSBHcnViMiBlZmkgQm9vdGxvYWRlciB0aGF0IHdvcmtzIGZpbmUgd2hlbiBpdHMg
-ZGlyZWN0bHkgaGFuZGVkIG9mZiB0byBieSB0aGUgREhDUCBmb3IgUFhFLCBob3dldmVyLCBpZiBJ
-IGF0dGVtcHQgdG8gY2hhaW5sb2FkIGl0IGZyb20gaVBYRSBzbnBvbmx5LmVmaSwgaXQgZ29lcyBz
-dHJhaWdodCB0byB0aGUgZ3J1YiBjb21tYW5kIHByb21wdC4NCj4+DQo+PiBJJ3ZlIHRyaWVkIGVt
-YmVkZGluZyB0aGUgZ3J1Yi5jZmcgZmlsZSB2aWEgLWMgb24gdGhlIGdydWItbWtpbWFnZSBjb21t
-YW5kLCBidXQgaXQgc3Bld3Mgb3V0IHRoZSBncnViIGZpbGUgYXMgYSBzdHJlYW0gb2YgImNvbW1h
-bmQgbm90IGZvdW5kIHByb21wdHMiIGFuZCB0aGVuIHN0aWxsIGdvZXMgdG8gdGhlIGdydWIgY29t
-bWFuZCBsaW5lLg0KPj4NCj4NCj4gRW1iZWRkZWQgY29uZmlnIGlzIHByb2Nlc3NlZCB2ZXJ5IGVh
-cmx5LCBiZWZvcmUgbm9ybWFsLm1vZCBpcyBsb2FkZWQsIHNvIG9ubHkgY29tbWFuZHMgYXZhaWxh
-YmxlIGF0IHJlc2N1ZSBwcm9tcHRzIGFyZSBwcmVzZW50Lg0KPg0KPj4gSWYgSSB0cnkgZW1iZWRk
-aW5nIGFsbCBvZiB0aGUgbW9kdWxlcyBkaXJlY3RseSBpbnRvIGdydWIuZWZpIGR1cmluZyBta2lt
-YWdlLCBhbG9uZyB3aXRoIHRoZSBjb25maWcgZmlsZSwgaXQgdGhlbiB0aHJvd3MgYSBncnViX2Rp
-dm1vZDY0X2Z1bGwgbm90IGZvdW5kIGVycm9yLg0KPj4NCj4NCj4gRW1iZWRkaW5nIGFsbCBtb2R1
-bGVzIGluIGdydWIuZWZpIGlzIHVzdWFsbHkgd3JvbmcgKG5vdCBhbGwgbW9kdWxlcyBjYW4gYmUg
-bG9hZGVkIGNvbmN1cnJlbnRseSkgZWl0aGVyLg0KPg0KPiBUcnkgY3JlYXRpbmcgc3RhbmRhbG9u
-ZSBpbWFnZSB3aXRoIGdydWItbWtzdGFuZGFsb25lLiBUaGlzIGltYWdlIGNvbnRhaW5zIGFsbCBn
-cnViIG1vZHVsZXMgaW4gbWVtb3J5IGRpc2sgKGFzIGNwaW8gYXJjaGl2ZSkgYW5kIGdydWIgaXMg
-Y29uZmlndXJlZCB3aXRoICRwcmVmaXggcG9pbnRpbmcgdG8gdGhpcyBkaXNrLiBZb3UgY2FuIGFs
-c28gYWRkIG93biBmaWxlcywgaW4gcGFydGljdWxhciBwdXQgZ3J1Yi5jZmcgaW4gbWVtb3J5IGRp
-c2suDQo+DQo+PiBXaGF0IGlzIHRoZSBpZGVhbCB3YXkgdG8gY2hhaW4gbG9hZCBteSBncnViLmVm
-aSBmaWxlIGZyb20gaVBYRSBzbyB0aGF0IGl0IHdvcmtzIHRoZSBzYW1lIGFzIGlmIGl0IHdhcyB0
-aGUgZGlyZWN0IGhhbmRvZmYgZnJvbSB0aGUgREhDUC9URlRQIHNlcnZlcj8NCj4+DQo+PiBVbmZv
-cnR1bmF0ZWx5LCBpbiBvcmRlciB0byBhbGxvdyBmb3Igc2VsZWN0aW5nIGVpdGhlciBvdXIgRUZJ
-IFdEUyBTZXJ2ZXIgb3Igb3VyIEVGSSBMaW51eCBTZXJ2ZXIsIEkgaGF2ZSB0byB1c2UgaVBYRSBm
-aXJzdCwgYXMgY2hhaW5sb2FkaW5nIHNucG9ubHkuZWZpIGZyb20gZ3J1YjIgZW5kcyB1cCB3aXRo
-IGlQWEUgc25wIG5vdCBiZWluZyBhYmxlIHRvIGVudW1lcmF0ZSBhbnl0aGluZyBmcm9tIHRoZSBQ
-Q0kgQnVzLg0KPj4NCj4NCj4gSG1tIC4uLiB0aGlzIGFjdHVhbGx5IHNvdW5kcyBsaWtlIGV4Y2x1
-c2l2ZSBTTlAgb3BlbiAodXNlZCBieSBib3RoIA0KPiBpUFhFIGFuZCBHUlVCKSBtZXNzZXMgc29t
-ZXRoaW5nIHVwLiBGb3IgdGVzdGluZyB5b3UgY291bGQgdHJ5IHRvIA0KPiByZXZlcnQNCj4gNDk0
-MjZlOWZkMmU1NjJjNzNhNGYxMjA2ZjMyZWZmOWU0MjRhMWE3MyAoYW5kIGYzNDhhZWU3YjMzZGQ4
-NWU3ZGE2MmI0OTdhOTZhNzMxOWEwYmY5ZGQgd2hpY2ggZGVwZW5kcyBvbiBpdCkgdG8gc2VlIGlm
-IGl0IG1ha2VzIGFueSBkaWZmZXJlbmNlLg0KPg0KPj4gVXNpbmcgZ2l0IHB1bGxzIGZvciBib3Ro
-IHRoYXQgd2VyZSBmcm9tIHllc3RlcmRheS4NCj4+DQo+PiBNYXR0IFIuDQo+Pg0KPj4NCj4+DQo+
-Pg0KPj4gX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18NCj4+
-IEhlbHAtZ3J1YiBtYWlsaW5nIGxpc3QNCj4+IEhlbHAtZ3J1YkBnbnUub3JnDQo+PiBodHRwczov
-L2xpc3RzLmdudS5vcmcvbWFpbG1hbi9saXN0aW5mby9oZWxwLWdydWINCj4+DQo+DQoNCg==
+14.10.2015 21:09, Rivard, Matthew T пишет:
+> Just going by these definitions of bootp and dhcp here:
+> https://technet.microsoft.com/en-us/library/cc781243%28v=ws.10%29.aspx
+>
+> The net_bootp only works with a bootp enabled scope on the dhcp server after chaining from iPXE to grub2.   Without a "bootp" scope setup on the dhcp, calling net_bootp on the adapter fails to get an IP address.
+>
+
+What is "bootp enabled scope"? Do you refer to Windows DHCP server? 
+Could you give link to manual that describes this setting?
+
+> So, I guess I could more clearly word that the bootp protocol works when calling net_bootp, but standard dhcp isn't.
+>
+
+Could you make available network traces from both working and 
+non-workign attempts?
+
+>
+> -----Original Message-----
+> From: Andrei Borzenkov [mailto:arvidjaar@gmail.com]
+> Sent: Wednesday, October 14, 2015 11:04 AM
+> To: Rivard, Matthew T; The development of GNU GRUB
+> Subject: Re: iPXE efi chainloading grub2 pxe efi file
+>
+> 14.10.2015 19:56, Rivard, Matthew T пишет:
+>> Sorry, I thought I had replied back to this.
+>>
+>> I found a work around by calling net_bootp on the adapters (I wrote a manual block of 64 potential devices given that that's not an unrealistic number of adapter ports to be found in a server in our lab), and setting a bootp range on our DHCP server for that purpose.   Since there's no command in grub to simply tell it to do a standard DHCP on the adapters,
+>
+> Huh? net_bootp does standard DHCP on adapters (do not be confused by name). What do you mean by this?
+>
+>> this has been the only feasible workaround to make them play together nicely.
+>>
+>> Ironically, executing the chainload from iPXE via embedded script vs their shell has solved the issue with it hanging if multiple adapters have IP addresses in grub when loading off to a Linux Kernel.
+>>
+>>
+>>
+>> -----Original Message-----
+>> From: Andrei Borzenkov [mailto:arvidjaar@gmail.com]
+>> Sent: Tuesday, October 13, 2015 11:14 PM
+>> To: Rivard, Matthew T; The development of GNU GRUB;
+>> ipxe-devel@lists.ipxe.org; edk2-devel-01
+>> Subject: Re: iPXE efi chainloading grub2 pxe efi file
+>>
+>> [Redirecting to grub-devel where similar problem is being discussed
+>> right now and trying iPXE/EDK2 as well]
+>>
+>> 18.09.2015 22:59, Rivard, Matthew T пишет:
+>>> Thanks, its loading the menu now, however, I appear to be hitting the
+>>> same problem I was going from grub to ipxe.  The adapters are there,
+>>> but won't autoconfigure,
+>>
+>> Exclusive SNP open used by iPXE quite likely tears down PXE information, so GRUB has nothing to autoconfigure card from.
+>>
+>>> and if I try to manually set an IP address, I see the debugging data start spewing from ipxe (which appears to be still running underneath grub) before the system eventually halts.
+>>>
+>>
+>> Well, now we have two *applications* each holding exclusive open on adapter. I do not know details about iPXE but if there is any remote chance it does background polling we are back at square one.
+>>
+>> Unfortunately I do not really see what we can do in this case (iPXE =>
+>> GRUB) from GRUB side. Switching GRUB to MNP may fix GRUB => iPXE case though. OTOH I do not know what happens long term. GRUB calls other image (let's say iPXE) passes control to it. Now firmware continues to queue packets for GRUB MNP instance, which GRUB never consumes. Does not really look good either.
+>>
+>> In principle the same is true for GRUB pure if it is left sitting in menu/CLI for a long time. And for every other active MNP instance.
+>>
+>>> I'll try your rollback, but was it mean to come out in the email as a long hash string?
+>>>
+>>
+>> Did you have chance to test it?
+>>
+>>>
+>>> -----Original Message-----
+>>> From: Andrei Borzenkov [mailto:arvidjaar@gmail.com]
+>>> Sent: Thursday, September 17, 2015 8:52 PM
+>>> To: Rivard, Matthew T; help-grub@gnu.org
+>>> Subject: Re: iPXE efi chainloading grub2 pxe efi file
+>>>
+>>> 18.09.2015 03:05, Rivard, Matthew T пишет:
+>>>> I've got a good working EFI Grub2 efi Bootloader that works fine when its directly handed off to by the DHCP for PXE, however, if I attempt to chainload it from iPXE snponly.efi, it goes straight to the grub command prompt.
+>>>>
+>>>> I've tried embedding the grub.cfg file via -c on the grub-mkimage command, but it spews out the grub file as a stream of "command not found prompts" and then still goes to the grub command line.
+>>>>
+>>>
+>>> Embedded config is processed very early, before normal.mod is loaded, so only commands available at rescue prompts are present.
+>>>
+>>>> If I try embedding all of the modules directly into grub.efi during mkimage, along with the config file, it then throws a grub_divmod64_full not found error.
+>>>>
+>>>
+>>> Embedding all modules in grub.efi is usually wrong (not all modules can be loaded concurrently) either.
+>>>
+>>> Try creating standalone image with grub-mkstandalone. This image contains all grub modules in memory disk (as cpio archive) and grub is configured with $prefix pointing to this disk. You can also add own files, in particular put grub.cfg in memory disk.
+>>>
+>>>> What is the ideal way to chain load my grub.efi file from iPXE so that it works the same as if it was the direct handoff from the DHCP/TFTP server?
+>>>>
+>>>> Unfortunately, in order to allow for selecting either our EFI WDS Server or our EFI Linux Server, I have to use iPXE first, as chainloading snponly.efi from grub2 ends up with iPXE snp not being able to enumerate anything from the PCI Bus.
+>>>>
+>>>
+>>> Hmm ... this actually sounds like exclusive SNP open (used by both
+>>> iPXE and GRUB) messes something up. For testing you could try to
+>>> revert
+>>> 49426e9fd2e562c73a4f1206f32eff9e424a1a73 (and f348aee7b33dd85e7da62b497a96a7319a0bf9dd which depends on it) to see if it makes any difference.
+>>>
+>>>> Using git pulls for both that were from yesterday.
+>>>>
+>>>> Matt R.
+>>>>
+>>>>
+>>>>
+>>>>
+>>>> _______________________________________________
+>>>> Help-grub mailing list
+>>>> Help-grub@gnu.org
+>>>> https://lists.gnu.org/mailman/listinfo/help-grub
+>>>>
+>>>
+>>
+>
+
 
