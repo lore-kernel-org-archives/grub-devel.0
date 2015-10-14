@@ -1,45 +1,62 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Zmqbd-00065h-EA
-	for mharc-grub-devel@gnu.org; Thu, 15 Oct 2015 18:02:37 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:52054)
+	id 1ZmqcB-0006WI-Q1
+	for mharc-grub-devel@gnu.org; Thu, 15 Oct 2015 18:03:11 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:40686)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <lersek@redhat.com>) id 1Zm7wx-0006Jn-S5
-	for grub-devel@gnu.org; Tue, 13 Oct 2015 18:21:41 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1ZmG0r-0007BM-Hj
+	for grub-devel@gnu.org; Wed, 14 Oct 2015 02:58:14 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <lersek@redhat.com>) id 1Zm7ws-00044g-Ie
-	for grub-devel@gnu.org; Tue, 13 Oct 2015 18:21:37 -0400
-Received: from mx1.redhat.com ([209.132.183.28]:51789)
+	(envelope-from <arvidjaar@gmail.com>) id 1ZmG0o-0008PS-20
+	for grub-devel@gnu.org; Wed, 14 Oct 2015 02:58:13 -0400
+Received: from mail-lb0-x22b.google.com ([2a00:1450:4010:c04::22b]:32950)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <lersek@redhat.com>) id 1Zm7ws-000446-Ar
-	for grub-devel@gnu.org; Tue, 13 Oct 2015 18:21:34 -0400
-Received: from int-mx09.intmail.prod.int.phx2.redhat.com
-	(int-mx09.intmail.prod.int.phx2.redhat.com [10.5.11.22])
-	by mx1.redhat.com (Postfix) with ESMTPS id 25361A2C2C;
-	Tue, 13 Oct 2015 22:21:33 +0000 (UTC)
-Received: from lacos-laptop-7.usersys.redhat.com (ovpn-113-96.phx2.redhat.com
-	[10.3.113.96])
-	by int-mx09.intmail.prod.int.phx2.redhat.com (8.14.4/8.14.4) with ESMTP
-	id t9DMLUmW012252; Tue, 13 Oct 2015 18:21:30 -0400
-Subject: Re: [grub PATCH] efinet: disable MNP background polling
-To: daniel.kiper@oracle.com, grub-devel@gnu.org
+	(envelope-from <arvidjaar@gmail.com>) id 1ZmG0n-0008P5-Ql
+	for grub-devel@gnu.org; Wed, 14 Oct 2015 02:58:09 -0400
+Received: by lbbpp2 with SMTP id pp2so10080882lbb.0
+	for <grub-devel@gnu.org>; Tue, 13 Oct 2015 23:58:09 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=subject:to:references:cc:from:message-id:date:user-agent
+	:mime-version:in-reply-to:content-type:content-transfer-encoding;
+	bh=Gaq23qssQCCHoja/fyZv/cgmgX9tR1YhQSfEgn07Uco=;
+	b=CZfLZyhzhbPsdfOB+XBwQpPCSkO3iXHNP9hAo69w3q9xub1Ylvb9sSDSLU+qjnIHya
+	GW19BduiC5xXNWiztO3y3f67oPyFFdw2zfT9ePfdoGwoJGRvb246DtoYRMxyl8y124ev
+	E0jPRowMsA4G0mTKhR4u4Pu5KK7nAz7gTUkKA7RSLZrRdFU2w1SUMfEtLKuuzu2wExre
+	GEM3UyYO6sJZqJcw7k794a6HV5+hRl9JwHCcH+oGcKwiDCi22GGrw7Y/7yYh6G08Fvq5
+	XKB2InDIu/IM/Buq+yGeCh5nAFSR4WI3BuoDmMQ7LgCFp3Zd1tEkiK3Ow9SbWGZ6injG
+	FMjQ==
+X-Received: by 10.112.147.10 with SMTP id tg10mr707403lbb.58.1444805889057;
+	Tue, 13 Oct 2015 23:58:09 -0700 (PDT)
+Received: from [192.168.1.43] (ppp91-76-142-206.pppoe.mtu-net.ru.
+	[91.76.142.206]) by smtp.gmail.com with ESMTPSA id
+	rs1sm1079774lbb.21.2015.10.13.23.58.07
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Tue, 13 Oct 2015 23:58:07 -0700 (PDT)
+Subject: Re: [edk2] [grub PATCH] efinet: disable MNP background polling
+To: "Ye, Ting" <ting.ye@intel.com>, Laszlo Ersek <lersek@redhat.com>,
+	"daniel.kiper@oracle.com" <daniel.kiper@oracle.com>,
+	"grub-devel@gnu.org" <grub-devel@gnu.org>
 References: <20151001.182655.371384337.d.hatayama@jp.fujitsu.com>
 	<560D1E07.3090902@redhat.com>
 	<20151013214919.GA6140@router-fw-old.local.net-space.pl>
-From: Laszlo Ersek <lersek@redhat.com>
-Message-ID: <561D83E9.6050703@redhat.com>
-Date: Wed, 14 Oct 2015 00:21:29 +0200
+	<561D83E9.6050703@redhat.com>
+	<BC0C045B0E2A584CA4575E779FA2C12A0A958734@SHSMSX104.ccr.corp.intel.com>
+	<561DEED6.7050601@gmail.com>
+	<BC0C045B0E2A584CA4575E779FA2C12A0A9587DC@SHSMSX104.ccr.corp.intel.com>
+From: Andrei Borzenkov <arvidjaar@gmail.com>
+Message-ID: <561DFCFE.9080408@gmail.com>
+Date: Wed, 14 Oct 2015 09:58:06 +0300
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
 	Thunderbird/38.3.0
 MIME-Version: 1.0
-In-Reply-To: <20151013214919.GA6140@router-fw-old.local.net-space.pl>
-Content-Type: text/plain; charset=windows-1252
-Content-Transfer-Encoding: 7bit
-X-Scanned-By: MIMEDefang 2.68 on 10.5.11.22
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
-X-Received-From: 209.132.183.28
-Cc: arvidjaar@gmail.com, edk2-devel-01 <edk2-devel@ml01.01.org>,
-	HATAYAMA Daisuke <d.hatayama@jp.fujitsu.com>, glin@suse.com,
-	seth.goldberg@oracle.com, Mark Salter <msalter@redhat.com>
+In-Reply-To: <BC0C045B0E2A584CA4575E779FA2C12A0A9587DC@SHSMSX104.ccr.corp.intel.com>
+Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2a00:1450:4010:c04::22b
+Cc: edk2-devel-01 <edk2-devel@ml01.01.org>, Mark Salter <msalter@redhat.com>,
+	"glin@suse.com" <glin@suse.com>,
+	"seth.goldberg@oracle.com" <seth.goldberg@oracle.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -52,147 +69,48 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 13 Oct 2015 22:21:41 -0000
+X-List-Received-Date: Wed, 14 Oct 2015 06:58:14 -0000
 
-On 10/13/15 23:49, Daniel Kiper wrote:
-> Hi Laszlo,
-> 
-> First of all, thanks a lot for very nice explanation!
-> 
-> On Thu, Oct 01, 2015 at 01:50:31PM +0200, Laszlo Ersek wrote:
->> CC'ing Mark Salter, and edk2-devel, also updating the subject slightly
->> for better context.
->>
->> On 10/01/15 11:26, HATAYAMA Daisuke wrote:
->>> Currently, as of the commit f348aee7b33dd85e7da62b497a96a7319a0bf9dd,
->>> SNP is exclusively reopened to avoid slowdown or complete failure to
->>> load files due to races between MNP background polling and grub's
->>> receiving and transmitting packets.
->>>
->>> This exclusive SNP reopen affects some EFI applications/drivers that
->>> use SNP and causes PXE boot on such systems to fail. Hardware filter
->>> issue fixed by the commit 49426e9fd2e562c73a4f1206f32eff9e424a1a73 is
->>> one example.
->>
->> I think the above two commit references are in inverse order. That is,
->> commit 49426e9f is the one responsible for the (needed) exclusive open,
->> and commit f348aee7 fixes up the former by reconfiguring the receive
->> filters.
->>
->> In other words, the first two paragraphs here seem accurate, just please
->> reorder the commit hashes.
->>
->>> The difficulty here is that effects of the exclusive SNP reopen
->>> differs from system to system depending their UEFI firmware
->>> implementations. One system works well with the commit
->>> f348aee7b33dd85e7da62b497a96a7319a0bf9dd only, another system still
->>> needs the commit 49426e9fd2e562c73a4f1206f32eff9e424a1a73, and there
->>> could be other systems where PXE boot still fails.
->>
->> Here too I think the commit hashes should be switched around.
->>
->>>
->>> Actually, PXE boot fails on Fujitsu PRIMEQUEST 2000 series now.
->>>
->>> Thus, it seems to me that the exclusive SNP reopen makes grub
->>> maintenance difficult by affecting a variety of systems differently.
->>
->> (Admittedly, this is going to be a bit of speculation:) I think the
->> difference in behavior is not due to SNP implementations, but due to
->> differences in higher level protocol implementations -- i.e., the
->> behavior depends on what those drivers do to the underlying SNP that are
->> *closed*.
->>
->> According to the spec of OpenProtocol(), in case of a successful
->> exclusive open, the other BY_DRIVER reference is kicked off with
->> DisconnectController(), which in turn calls the other driver's
->> EFI_DRIVER_BINDING_PROTOCOL.Stop() function.
->>
->> So, the question is what that *other* (higher level) driver does in its
->> Stop() function, when it unbinds the handle with the underlying SNP
->> interface. Does it mess with SNP's receive filters? And so on.
->>
->>>
->>> Instead, the idea of this patch is to disable MNP background polling
->>> temporarily while grub uses SNP. Then, the race issue must be removed.
->>
->> This is not the right approach in my opinion.
->>
->> The original problem is that GRUB's direct access to SNP races with
->> *several* MNP instances to the same SNP. The MNP instances are correctly
->> arbitrated between each other (see more on this later), but the SNP
->> accesses from GRUB are not.
->>
->> SNP is meant as an exclusive-access interface to the NIC, so those
->> parallel clients won't work.
->>
->> One way to solve that is to kick out those other SNP accessors, by way
->> of exclusive open. This is correct from a UEFI driver model perspective,
->> but -- unless GRUB does full reconfiguration on the SNP level -- brittle
->> in practice, as you've experienced; apparently different implementations
->> of higher level protocols leave the SNP in different states when they go
->> away. (It's perfectly possible that some of those driver binding Stop()
->> functions have bugs.)
->>
->> However, the other way (because there is another way, yes) is different
->> from interfering with existing MNP instances (note: plural). MNP (and a
->> bunch of other networking related protocols) don't work like your usual
->> UEFI device drivers; they are child protocols (= protocol interfaces on
->> child handles) that are created *as needed* with the help of Service
->> Binding protocol instances.
->>
->> Please read the following sections of the UEFI spec (v2.5) carefully:
->>
->> - 2.5.8 EFI Services Binding
->> - 10.6 EFI Service Binding Protocol
->> - 24.1 EFI Managed Network Protocol
->>   EFI_MANAGED_NETWORK_SERVICE_BINDING_PROTOCOL
-> 
-> Taking into account above and sentences in UEFI spec (v2.5) like "Once the
-> remote image is successfully loaded, it may utilize the EFI_PXE_BASE_CODE_PROTOCOL
-> interfaces, or even the EFI_SIMPLE_NETWORK_PROTOCOL interfaces, to continue
-> the remote process." I have a feeling that UEFI spec is very imprecise how
-> to use SNP. I have not seen any single word saying that there are any constraints
-> on SNP usage (am I missing something?). I heard about that in our internal
-> discussions but I was not convinced that it is true until I have seen your
-> email with all details. So, now I think that UEFI spec should have special
-> paragraph saying how to play with SNP. What do you think about that?
+14.10.2015 09:15, Ye, Ting пишет:
+> May I know the details what problems it causes in some cases?
+>
 
-I think that a request for clarification should be filed with the USWG,
-or at least raised on edk2-devel :)
+One is being discussed in this thread:
 
-> By the way, I saw that other boot loaders like PXELINUX or iPXE use SNP.
-> Do you suggest that all of them should be rewritten to avoid issues with
-> this protocol?
+http://lists.gnu.org/archive/html/grub-devel/2015-10/msg00013.html
+http://lists.gnu.org/archive/html/grub-devel/2015-10/msg00068.html
 
-I don't know these projects overly well :), but I wouldn't suggest such
-an indiscriminate rewrite for each. The main incentive for thinking
-about MNP at all is that the exclusive open of SNP, which *should* work,
-hangs various proprietary UEFI implementations.
+Another was reported recently:
 
-When Mark Salter pinged me on IRC quite a few months back about the
-original grub problem, the first thing that I recommended (although
-clearly not immediately -- I had to research the spec) was the exclusive
-open. Mark went ahead and implemented that, and grub started working on
-the UEFI platform we had. (Then he contributed the patch(es) to upstream.)
+http://lists.gnu.org/archive/html/help-grub/2015-09/msg00033.html
+http://lists.gnu.org/archive/html/grub-devel/2015-10/msg00071.html
 
-The exclusive open is a valid (and simple) thing to do, according to the
-UEFI spec. So the alternative to the elaborate MNP(SB) patch is to debug
-and fix the UEFI implementations on which the current (otherwise
-spec-conformant) grub code -- the exclusive open -- exposes a hang /
-crash etc.
 
-The people who are likely most interested in either fixing those
-problematic UEFI implementations, *or* in converting the various open
-source projects to MNP(SB), should be those that want to run the latter
-on the former. :) Hatayama-san is certainly at liberty to solve the
-issue either way.
-
-Thanks!
-Laszlo
-
-> 
-> Daniel
-> 
+> Thanks,
+> Ye Ting
+>
+> -----Original Message-----
+> From: Andrei Borzenkov [mailto:arvidjaar@gmail.com]
+> Sent: Wednesday, October 14, 2015 1:58 PM
+> To: Ye, Ting; Laszlo Ersek; daniel.kiper@oracle.com; grub-devel@gnu.org
+> Cc: konrad.wilk@oracle.com; edk2-devel-01; glin@suse.com; seth.goldberg@oracle.com; Mark Salter
+> Subject: Re: [edk2] [grub PATCH] efinet: disable MNP background polling
+>
+> 14.10.2015 08:19, Ye, Ting пишет:
+>> Hi all,
+>>
+>> If I understand the issue correctly, I don't quite agree that UEFI spec is imprecise about SNP constraints described as following.
+>> The "constraint" described here is that the grub should use attribute "EXCLUSIVE" to open SNP protocol to gain exclusive access. This usage is clearly described in page 184, chapter 6.3 EFI_BOOT_SERVICES.OpenProtocol().
+>>
+>> EXCLUSIVE		Used by applications to gain exclusive access to a protocol interface.
+>> 			If any drivers have the protocol interface opened with an attribute of BY_DRIVER,
+>> 			then an attempt will be made to remove them by calling the driver's Stop() function.
+>>
+>> The grub code should not assume that the SNP is not occupied by other drivers, instead, it should use EXCLUSIVE to open SNP protocol, or to be more precise, use OpenProtocolInformation() to check whether SNP is already opened by other driver, then decide whether need to use EXCLUSIVE to disconnect the other drivers. This is the typical usage for all UEFI protocol, not particular constraints to SNP protocol.
+>>
+>
+> That is exactly what grub currently does - it opens SNP exclusively.
+> Apparently it is causing problems in some cases.
+>
 
 
