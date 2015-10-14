@@ -1,52 +1,56 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ZmASJ-0002Wf-Hp
-	for mharc-grub-devel@gnu.org; Tue, 13 Oct 2015 21:02:11 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:35236)
+	id 1ZmE0i-0006me-A8
+	for mharc-grub-devel@gnu.org; Wed, 14 Oct 2015 00:49:56 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:48945)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <yhlu.kernel@gmail.com>) id 1ZmARD-0001es-6H
-	for grub-devel@gnu.org; Tue, 13 Oct 2015 21:01:04 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1ZmE06-0006le-0x
+	for grub-devel@gnu.org; Wed, 14 Oct 2015 00:49:19 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <yhlu.kernel@gmail.com>) id 1ZmARB-0006FE-TU
-	for grub-devel@gnu.org; Tue, 13 Oct 2015 21:01:03 -0400
-Received: from mail-vk0-x22d.google.com ([2607:f8b0:400c:c05::22d]:34056)
+	(envelope-from <arvidjaar@gmail.com>) id 1ZmE02-0006vK-R4
+	for grub-devel@gnu.org; Wed, 14 Oct 2015 00:49:17 -0400
+Received: from mail-lb0-x22c.google.com ([2a00:1450:4010:c04::22c]:32917)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <yhlu.kernel@gmail.com>) id 1ZmARB-0006F4-OK
-	for grub-devel@gnu.org; Tue, 13 Oct 2015 21:01:01 -0400
-Received: by vkat63 with SMTP id t63so21260434vka.1
-	for <grub-devel@gnu.org>; Tue, 13 Oct 2015 18:01:00 -0700 (PDT)
+	(envelope-from <arvidjaar@gmail.com>) id 1ZmE02-0006vG-Jw
+	for grub-devel@gnu.org; Wed, 14 Oct 2015 00:49:14 -0400
+Received: by lbbpp2 with SMTP id pp2so8605907lbb.0
+	for <grub-devel@gnu.org>; Tue, 13 Oct 2015 21:49:13 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:sender:in-reply-to:references:date:message-id:subject
-	:from:to:cc:content-type;
-	bh=EVz5QnekE+S9yAbVrO5juTLK0J7taqtjeFu1/flnL3Y=;
-	b=i5zxql4IBGtbjUEJQRye0y9SI8HkSoXUfe3YTZVzRVpkOZIc0COd3pSQ6Z38XxyGLY
-	wR3QkjlLtyRRuPy40azBiwIUZDKSvTxXt0xd71WfysT8gIVMWkiUCZ9A5oNEXhkq7v8o
-	r9jpxu3vw7Gu1RStv+zALGVs6Q4aRTFtc4TqSaybyw9uD8gblSfa1pP2oLt/1Sd8D38U
-	iIH3froqrlieXOzLIjMlRevHMLxejoz1/tHfUNkzuHPCoVwm2zt8bRi+K+PgZZBiGuMc
-	e1/Zpr9Z+q3U8Cri1dAaNcBFXYXvRCSjLrZLgKGi9Ap8mkHoCFQT8uPLhNXZZJQno2CV
-	J5uA==
+	h=subject:to:references:from:message-id:date:user-agent:mime-version
+	:in-reply-to:content-type:content-transfer-encoding;
+	bh=BcCOftrFO7pItiR7Amjjs8NnGUhYvvdDSFSgztLawcs=;
+	b=vFV7/pAWUPvw2ObDzsN8swe9n/YHkRXug5JCk8kMQdO9PFzPNGO7LpooJUEfHjForA
+	WHwikrQpHJhoi1ByotjEJPgHsYbTQutPa0ZxF5dh9pAzx3S+06u5jt3Z5f2CJt43fqVA
+	3E7vWUD3BPuGfQaMLQXRGoBSWGQGMZQSQ0EsNt5GzGH4lpddtd8ca9aDh2zUh1egeKz8
+	y/ZdTvOjffQoRjQLfSA+JR/7ZNNes8CQPLGw34JPbAAAMrC1ID6s7AhiU7dDVaGvevAS
+	AABaE3X1wBFBULMPYeCVtVUtab6Mx7DwX/JvEboieCKINvq0ILxKOsPBMh36K9BqGUjL
+	t/ZQ==
+X-Received: by 10.112.17.105 with SMTP id n9mr480738lbd.78.1444798153723;
+	Tue, 13 Oct 2015 21:49:13 -0700 (PDT)
+Received: from [192.168.1.43] (ppp91-76-142-206.pppoe.mtu-net.ru.
+	[91.76.142.206]) by smtp.gmail.com with ESMTPSA id
+	g140sm1029221lfg.29.2015.10.13.21.49.12 for <grub-devel@gnu.org>
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Tue, 13 Oct 2015 21:49:12 -0700 (PDT)
+Subject: Re: [PATCH v2] Ensure that MIPS target code is compiled for the O32
+	ABI.
+To: grub-devel@gnu.org
+References: <1440009323-8667-1-git-send-email-mhw@netris.org>
+	<55D6A36D.205@gmail.com> <876147ryhy.fsf@netris.org>
+	<55D99791.4080104@gmail.com> <87a8thuqmo.fsf_-_@netris.org>
+	<55EF16C0.6010703@gmail.com> <55F5186E.5040306@gmail.com>
+	<56182E44.8010306@gmail.com> <56185BA0.6030006@gmail.com>
+From: Andrei Borzenkov <arvidjaar@gmail.com>
+Message-ID: <561DDEC7.2070703@gmail.com>
+Date: Wed, 14 Oct 2015 07:49:11 +0300
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
+	Thunderbird/38.3.0
 MIME-Version: 1.0
-X-Received: by 10.31.54.134 with SMTP id d128mr229228vka.154.1444784460705;
-	Tue, 13 Oct 2015 18:01:00 -0700 (PDT)
-Sender: yhlu.kernel@gmail.com
-Received: by 10.103.45.72 with HTTP; Tue, 13 Oct 2015 18:01:00 -0700 (PDT)
-In-Reply-To: <20151013221106.GA6558@router-fw-old.local.net-space.pl>
-References: <20151001.182655.371384337.d.hatayama@jp.fujitsu.com>
-	<560D1E07.3090902@redhat.com> <560D7328.5050009@gmail.com>
-	<20151013221106.GA6558@router-fw-old.local.net-space.pl>
-Date: Tue, 13 Oct 2015 18:01:00 -0700
-X-Google-Sender-Auth: CbcsuLeU8w4vSQrjs6ylOFn7syA
-Message-ID: <CAE9FiQU_MkrGDS32P08ja4Txw-rQ0QxhL0a=yVM3HqAuOeunNw@mail.gmail.com>
-Subject: Re: [grub PATCH] efinet: disable MNP background polling
-From: Yinghai Lu <yinghai@kernel.org>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
+In-Reply-To: <56185BA0.6030006@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2607:f8b0:400c:c05::22d
-Cc: arvidjaar@gmail.com, edk2-devel-01 <edk2-devel@ml01.01.org>,
-	HATAYAMA Daisuke <d.hatayama@jp.fujitsu.com>, glin@suse.com,
-	seth.goldberg@oracle.com, Mark Salter <msalter@redhat.com>,
-	Laszlo Ersek <lersek@redhat.com>
+X-Received-From: 2a00:1450:4010:c04::22c
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -59,32 +63,45 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 14 Oct 2015 01:01:04 -0000
+X-List-Received-Date: Wed, 14 Oct 2015 04:49:19 -0000
 
-On Tue, Oct 13, 2015 at 3:11 PM, Daniel Kiper <dkiper@net-space.pl> wrote:
-> On Thu, Oct 01, 2015 at 08:53:44PM +0300, Andrei Borzenkov wrote:
->> Hatayama-san, would you consider implementing MNP-based driver for GRUB?
->> Having at least proof of concept available for testing would be good.
+10.10.2015 03:28, Vladimir 'φ-coder/phcoder' Serbinenko пишет:
+> On 09.10.2015 23:14, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
+>> On 13.09.2015 08:32, Andrei Borzenkov wrote:
+>>> 08.09.2015 20:11, Vladimir 'φ-coder/phcoder' Serbinenko пишет:
+>>>> On 23.08.2015 23:50, Mark H Weaver wrote:
+>>>>> Include -mabi=32 in CFLAGS_PLATFORM and CCASFLAGS_PLATFORM to compile
+>>>>> code for the O32 ABI when targetting MIPS, since the MIPS assembly code
+>>>>> in GRUB assumes this.
+>>>> Could you be more precise where we assume this? Why not fix the assembly
+>>>> instead?
+>>>
+>>> If I understand it correctly, this is not only about assembly - ABIs
+>>> differ in sizes of types as well,
+>> Only in obscure types long double and uint128_t. We use neither.
+> Correction: I was comparing o32 to n32. We still need to ensure that
+> either o32 or n32 is used. It's easier to just ensure that o32 is used,
+> so that we have less variability in the code but can be relaxed later if
+> need be.
+
+I see that you committed my suggested patch but I find comments (and 
+commit message) a bit misleading. While grub main code is fixed, the 
+configure asm test not, and that was the first thing that failed.
+
+>>    f) int grub_setjmp (grub_jmp_buf env) // grub_jmp_buf is an array, so
+>> pointer
+>>    g) int grub_longjmp (grub_jmp_buf env, int val)
+> Correction: setjmp/longjmp are not adapted to n32 but we don't use them
+> anyway. Probably it's time to delete the dead code after double checking
+> that extras don't use it either.
 >
-> Are we sure that we want to migrate to MNP? As I saw others (e.g. PXELINUX,
-> iPXE) use SNP and it work for them.
 >
-> If yes then I can post my unfinished rebase work for Solaris GRUB2 MNP patches.
-> I did that for our internal needs, however, I did not finish it because usptream
-> GRUB2 solved our problems. Well, patches are very raw, based on very old GRUB2
-> (Apr 2012) and do not build. However, maybe they could be a good starting point
-> for further work.
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
-I ported that on top of grub2 upstream this January. It is based on
-upstream of 2015-01-28.
-so need to revert 4fe8e6d f348aee c52ae40 49426e9 cf2b4a3 from current upstream.
-
-We (x86 system group) have used it internally for a while. It solved
-all the uefi pxe booting
-problems that we met with grub2, like 1g intel supper slow, or 10g
-intel does not even start.
-
-Thanks
-
-Yinghai
 
