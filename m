@@ -1,56 +1,60 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ZmE0i-0006me-A8
-	for mharc-grub-devel@gnu.org; Wed, 14 Oct 2015 00:49:56 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:48945)
+	id 1ZmF4w-0005M1-TD
+	for mharc-grub-devel@gnu.org; Wed, 14 Oct 2015 01:58:22 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:58332)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1ZmE06-0006le-0x
-	for grub-devel@gnu.org; Wed, 14 Oct 2015 00:49:19 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1ZmF4O-0005H4-Ss
+	for grub-devel@gnu.org; Wed, 14 Oct 2015 01:57:49 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1ZmE02-0006vK-R4
-	for grub-devel@gnu.org; Wed, 14 Oct 2015 00:49:17 -0400
-Received: from mail-lb0-x22c.google.com ([2a00:1450:4010:c04::22c]:32917)
+	(envelope-from <arvidjaar@gmail.com>) id 1ZmF4L-00078W-NR
+	for grub-devel@gnu.org; Wed, 14 Oct 2015 01:57:48 -0400
+Received: from mail-lb0-x233.google.com ([2a00:1450:4010:c04::233]:33340)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1ZmE02-0006vG-Jw
-	for grub-devel@gnu.org; Wed, 14 Oct 2015 00:49:14 -0400
-Received: by lbbpp2 with SMTP id pp2so8605907lbb.0
-	for <grub-devel@gnu.org>; Tue, 13 Oct 2015 21:49:13 -0700 (PDT)
+	(envelope-from <arvidjaar@gmail.com>) id 1ZmF4L-00078H-GW
+	for grub-devel@gnu.org; Wed, 14 Oct 2015 01:57:45 -0400
+Received: by lbbpp2 with SMTP id pp2so9322468lbb.0
+	for <grub-devel@gnu.org>; Tue, 13 Oct 2015 22:57:44 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=subject:to:references:from:message-id:date:user-agent:mime-version
-	:in-reply-to:content-type:content-transfer-encoding;
-	bh=BcCOftrFO7pItiR7Amjjs8NnGUhYvvdDSFSgztLawcs=;
-	b=vFV7/pAWUPvw2ObDzsN8swe9n/YHkRXug5JCk8kMQdO9PFzPNGO7LpooJUEfHjForA
-	WHwikrQpHJhoi1ByotjEJPgHsYbTQutPa0ZxF5dh9pAzx3S+06u5jt3Z5f2CJt43fqVA
-	3E7vWUD3BPuGfQaMLQXRGoBSWGQGMZQSQ0EsNt5GzGH4lpddtd8ca9aDh2zUh1egeKz8
-	y/ZdTvOjffQoRjQLfSA+JR/7ZNNes8CQPLGw34JPbAAAMrC1ID6s7AhiU7dDVaGvevAS
-	AABaE3X1wBFBULMPYeCVtVUtab6Mx7DwX/JvEboieCKINvq0ILxKOsPBMh36K9BqGUjL
-	t/ZQ==
-X-Received: by 10.112.17.105 with SMTP id n9mr480738lbd.78.1444798153723;
-	Tue, 13 Oct 2015 21:49:13 -0700 (PDT)
+	h=subject:to:references:cc:from:message-id:date:user-agent
+	:mime-version:in-reply-to:content-type:content-transfer-encoding;
+	bh=mev0yyuXZZXb7NDEcnnMWM/RZ3T4l4joAQhxdDQpWlk=;
+	b=X1OcVRooqRbl0jyM/ZK2Xy/8TeZbpEWhU4WSYdZgVZBN9BBXI56FXlXxKhCSbQuixb
+	7GvfDUtmErIfc4e2cmDM8t/5jO0SQP0SqsO0ydlod8wSS0lCuOiv1+imHit3u3sufyew
+	c9FIrl+F6cvLn3K3TlWdIU8jaBefDqzkEmdOngv/a9T2jImcEyndaX4ofD5g5dBQvrix
+	/s52szwtsGdBvr/2AvmYl00lI/MkxL0bVRPXFRmmN53b3WuCvzBykKQKOxFIbXsLBojj
+	tGin/9VLViJaM95n8Tqb+K6AkKisiuuZitSmVqo2FQ1AyOD9QVadNywZOZvTYrEPXumv
+	L4jQ==
+X-Received: by 10.112.163.99 with SMTP id yh3mr555959lbb.121.1444802264348;
+	Tue, 13 Oct 2015 22:57:44 -0700 (PDT)
 Received: from [192.168.1.43] (ppp91-76-142-206.pppoe.mtu-net.ru.
 	[91.76.142.206]) by smtp.gmail.com with ESMTPSA id
-	g140sm1029221lfg.29.2015.10.13.21.49.12 for <grub-devel@gnu.org>
+	ut10sm1045638lbc.31.2015.10.13.22.57.42
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Tue, 13 Oct 2015 21:49:12 -0700 (PDT)
-Subject: Re: [PATCH v2] Ensure that MIPS target code is compiled for the O32
-	ABI.
-To: grub-devel@gnu.org
-References: <1440009323-8667-1-git-send-email-mhw@netris.org>
-	<55D6A36D.205@gmail.com> <876147ryhy.fsf@netris.org>
-	<55D99791.4080104@gmail.com> <87a8thuqmo.fsf_-_@netris.org>
-	<55EF16C0.6010703@gmail.com> <55F5186E.5040306@gmail.com>
-	<56182E44.8010306@gmail.com> <56185BA0.6030006@gmail.com>
+	Tue, 13 Oct 2015 22:57:43 -0700 (PDT)
+Subject: Re: [edk2] [grub PATCH] efinet: disable MNP background polling
+To: "Ye, Ting" <ting.ye@intel.com>, Laszlo Ersek <lersek@redhat.com>,
+	"daniel.kiper@oracle.com" <daniel.kiper@oracle.com>,
+	"grub-devel@gnu.org" <grub-devel@gnu.org>
+References: <20151001.182655.371384337.d.hatayama@jp.fujitsu.com>
+	<560D1E07.3090902@redhat.com>
+	<20151013214919.GA6140@router-fw-old.local.net-space.pl>
+	<561D83E9.6050703@redhat.com>
+	<BC0C045B0E2A584CA4575E779FA2C12A0A958734@SHSMSX104.ccr.corp.intel.com>
 From: Andrei Borzenkov <arvidjaar@gmail.com>
-Message-ID: <561DDEC7.2070703@gmail.com>
-Date: Wed, 14 Oct 2015 07:49:11 +0300
+Message-ID: <561DEED6.7050601@gmail.com>
+Date: Wed, 14 Oct 2015 08:57:42 +0300
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
 	Thunderbird/38.3.0
 MIME-Version: 1.0
-In-Reply-To: <56185BA0.6030006@gmail.com>
+In-Reply-To: <BC0C045B0E2A584CA4575E779FA2C12A0A958734@SHSMSX104.ccr.corp.intel.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4010:c04::22c
+X-Received-From: 2a00:1450:4010:c04::233
+Cc: edk2-devel-01 <edk2-devel@ml01.01.org>, Mark Salter <msalter@redhat.com>,
+	"glin@suse.com" <glin@suse.com>,
+	"seth.goldberg@oracle.com" <seth.goldberg@oracle.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -63,45 +67,22 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 14 Oct 2015 04:49:19 -0000
+X-List-Received-Date: Wed, 14 Oct 2015 05:57:49 -0000
 
-10.10.2015 03:28, Vladimir 'φ-coder/phcoder' Serbinenko пишет:
-> On 09.10.2015 23:14, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
->> On 13.09.2015 08:32, Andrei Borzenkov wrote:
->>> 08.09.2015 20:11, Vladimir 'φ-coder/phcoder' Serbinenko пишет:
->>>> On 23.08.2015 23:50, Mark H Weaver wrote:
->>>>> Include -mabi=32 in CFLAGS_PLATFORM and CCASFLAGS_PLATFORM to compile
->>>>> code for the O32 ABI when targetting MIPS, since the MIPS assembly code
->>>>> in GRUB assumes this.
->>>> Could you be more precise where we assume this? Why not fix the assembly
->>>> instead?
->>>
->>> If I understand it correctly, this is not only about assembly - ABIs
->>> differ in sizes of types as well,
->> Only in obscure types long double and uint128_t. We use neither.
-> Correction: I was comparing o32 to n32. We still need to ensure that
-> either o32 or n32 is used. It's easier to just ensure that o32 is used,
-> so that we have less variability in the code but can be relaxed later if
-> need be.
+14.10.2015 08:19, Ye, Ting пишет:
+> Hi all,
+>
+> If I understand the issue correctly, I don't quite agree that UEFI spec is imprecise about SNP constraints described as following.
+> The "constraint" described here is that the grub should use attribute "EXCLUSIVE" to open SNP protocol to gain exclusive access. This usage is clearly described in page 184, chapter 6.3 EFI_BOOT_SERVICES.OpenProtocol().
+>
+> EXCLUSIVE		Used by applications to gain exclusive access to a protocol interface.
+> 			If any drivers have the protocol interface opened with an attribute of BY_DRIVER,
+> 			then an attempt will be made to remove them by calling the driver's Stop() function.
+>
+> The grub code should not assume that the SNP is not occupied by other drivers, instead, it should use EXCLUSIVE to open SNP protocol, or to be more precise, use OpenProtocolInformation() to check whether SNP is already opened by other driver, then decide whether need to use EXCLUSIVE to disconnect the other drivers. This is the typical usage for all UEFI protocol, not particular constraints to SNP protocol.
+>
 
-I see that you committed my suggested patch but I find comments (and 
-commit message) a bit misleading. While grub main code is fixed, the 
-configure asm test not, and that was the first thing that failed.
-
->>    f) int grub_setjmp (grub_jmp_buf env) // grub_jmp_buf is an array, so
->> pointer
->>    g) int grub_longjmp (grub_jmp_buf env, int val)
-> Correction: setjmp/longjmp are not adapted to n32 but we don't use them
-> anyway. Probably it's time to delete the dead code after double checking
-> that extras don't use it either.
->
->
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->
+That is exactly what grub currently does - it opens SNP exclusively. 
+Apparently it is causing problems in some cases.
 
 
