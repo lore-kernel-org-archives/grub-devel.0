@@ -1,54 +1,40 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ZmqdP-0007Gw-2F
-	for mharc-grub-devel@gnu.org; Thu, 15 Oct 2015 18:04:27 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:41198)
+	id 1Zmqes-0007vu-9M
+	for mharc-grub-devel@gnu.org; Thu, 15 Oct 2015 18:05:58 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:41824)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <matthew.t.rivard@intel.com>) id 1ZmTLt-0003gT-7g
-	for grub-devel@gnu.org; Wed, 14 Oct 2015 17:12:50 -0400
+	(envelope-from <mcb30@ipxe.org>) id 1Zmmbj-0005JR-9g
+	for grub-devel@gnu.org; Thu, 15 Oct 2015 13:46:28 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <matthew.t.rivard@intel.com>) id 1ZmTLp-0005kk-UE
-	for grub-devel@gnu.org; Wed, 14 Oct 2015 17:12:49 -0400
-Received: from mga14.intel.com ([192.55.52.115]:54222)
+	(envelope-from <mcb30@ipxe.org>) id 1Zmmbg-0007Zj-2l
+	for grub-devel@gnu.org; Thu, 15 Oct 2015 13:46:27 -0400
+Received: from duck.fensystems.co.uk ([212.13.204.60]:53469)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <matthew.t.rivard@intel.com>) id 1ZmTLp-0005jx-Il
-	for grub-devel@gnu.org; Wed, 14 Oct 2015 17:12:45 -0400
-Received: from fmsmga003.fm.intel.com ([10.253.24.29])
-	by fmsmga103.fm.intel.com with ESMTP; 14 Oct 2015 14:12:42 -0700
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="5.17,682,1437462000"; d="scan'208";a="580878491"
-Received: from orsmsx110.amr.corp.intel.com ([10.22.240.8])
-	by FMSMGA003.fm.intel.com with ESMTP; 14 Oct 2015 14:12:42 -0700
-Received: from orsmsx102.amr.corp.intel.com ([169.254.1.29]) by
-	ORSMSX110.amr.corp.intel.com ([169.254.3.191]) with mapi id
-	14.03.0248.002; Wed, 14 Oct 2015 14:12:41 -0700
-From: "Rivard, Matthew T" <matthew.t.rivard@intel.com>
-To: Andrei Borzenkov <arvidjaar@gmail.com>, The development of GNU GRUB
-	<grub-devel@gnu.org>
-Subject: RE: iPXE efi chainloading grub2 pxe efi file
-Thread-Topic: iPXE efi chainloading grub2 pxe efi file
-Thread-Index: AdDxpNVHGwMDd/5OQzW97KexWdhwRwAWzWWAABKAqsAFDgccgAAHitDgABFCR4AADqXLwP//kEcAgABINqA=
-Date: Wed, 14 Oct 2015 21:12:41 +0000
-Message-ID: <EEEB59C9688B214382E250B0063276B96EF0E1@ORSMSX102.amr.corp.intel.com>
-References: <EEEB59C9688B214382E250B0063276B96CEE43@ORSMSX102.amr.corp.intel.com>
-	<55FB8A5F.6040404@gmail.com>
-	<EEEB59C9688B214382E250B0063276B96CF050@ORSMSX102.amr.corp.intel.com>
-	<561DF29D.70702@gmail.com>
-	<EEEB59C9688B214382E250B0063276B96EEFB8@ORSMSX102.amr.corp.intel.com>
-	<561E990D.90205@gmail.com>
-	<EEEB59C9688B214382E250B0063276B96EF03B@ORSMSX102.amr.corp.intel.com>
-	<561E9DA2.6010502@gmail.com>
-In-Reply-To: <561E9DA2.6010502@gmail.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-x-originating-ip: [10.22.254.138]
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+	(envelope-from <mcb30@ipxe.org>) id 1Zmmbf-0007ZF-Sw
+	for grub-devel@gnu.org; Thu, 15 Oct 2015 13:46:24 -0400
+Received: from [10.0.0.133] (cpc3-cmbg15-2-0-cust24.5-4.cable.virginm.net
+	[86.9.148.25])
+	by duck.fensystems.co.uk (Postfix) with ESMTPSA id C4DBEDA09;
+	Thu, 15 Oct 2015 18:46:20 +0100 (BST)
+Message-ID: <561FE66B.9080101@ipxe.org>
+Date: Thu, 15 Oct 2015 18:46:19 +0100
+From: Michael Brown <mcb30@ipxe.org>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:31.0) Gecko/20100101 Thunderbird/31.7.0
 MIME-Version: 1.0
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 192.55.52.115
+To: Andrei Borzenkov <arvidjaar@gmail.com>, 
+	"Rivard, Matthew T" <matthew.t.rivard@intel.com>,
+	The development of GNU GRUB <grub-devel@gnu.org>, 
+	ipxe-devel@lists.ipxe.org, edk2-devel-01 <edk2-devel@ml01.01.org>
+Subject: Re: [ipxe-devel] iPXE efi chainloading grub2 pxe efi file
+References: <EEEB59C9688B214382E250B0063276B96CEE43@ORSMSX102.amr.corp.intel.com>	<55FB8A5F.6040404@gmail.com>	<EEEB59C9688B214382E250B0063276B96CF050@ORSMSX102.amr.corp.intel.com>
+	<561DF29D.70702@gmail.com>
+In-Reply-To: <561DF29D.70702@gmail.com>
+Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6.x
+X-Received-From: 212.13.204.60
+X-Mailman-Approved-At: Thu, 15 Oct 2015 16:21:54 -0400
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -61,129 +47,40 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 14 Oct 2015 21:12:51 -0000
+X-List-Received-Date: Thu, 15 Oct 2015 17:46:29 -0000
 
-SVNDIERIQ1BELCBzcGVjaWZpY2FsbHksIHY0LjEuMSBydW5uaW5nIG9uIFJIRUw2LjZ4NjQgICAN
-Cg0KVGhlIGNvZGUgYmxvY2sgbmVlZGVkIGlzIGFkZGluZyB0byB0aGUgdG9wIG9mIHRoZSBjb25m
-aWcgZmlsZToNCiJhbGxvdyBib290cDsiDQoNClRoZW4gaW4gdGhlIHN1Ym5ldCAoSSBjYWxsIHRo
-ZW0gc2NvcGVzIHNpbmNlIEkgaGF2ZSBhIHdpZGUgdmFyaWV0eSBvZiBkaWZmZXJlbnQgZGhjcHMg
-c2V0dXAgaW4gb3VyIGxhYiBhbmQgdGhlcmUncyBtb3JlIHdpbmRvd3MgdW5pdHMgdGhhbiBsaW51
-eCksDQpBIGJvb3RwIHNwZWNpZmljIHJhbmdlIG5lZWRlZCB0byBiZSBhZGRlZDoNCg0KcmFuZ2Ug
-ZHluYW1pYy1ib290cCAxMC4wLjEwMC4xIDEwLjAuMTAwLjI1NDsNCg0KV2l0aG91dCB0aGVzZSB0
-d28gbGluZXMsIGdydWIgd29uJ3QgZ2V0IGEgREhDUCBhZGRyZXNzIGFmdGVyIGJlaW5nIGNoYWlu
-bG9hZGVkIGJ5IGlweGUgd2hlbiB5b3UgcGVyZm9ybSBuZXRfYm9vdHAgZWZpbmV0WCAoWCByZXBy
-ZXNlbnRzIHRoZSBhZGFwdGVyIG51bWJlciwgZS5nIGVmaW5ldDAsIGVmaW5ldDEsIGV0Yy4uLi4p
-LiAgDQoNCg0KLS0tLS1PcmlnaW5hbCBNZXNzYWdlLS0tLS0NCkZyb206IEFuZHJlaSBCb3J6ZW5r
-b3YgW21haWx0bzphcnZpZGphYXJAZ21haWwuY29tXSANClNlbnQ6IFdlZG5lc2RheSwgT2N0b2Jl
-ciAxNCwgMjAxNSAxMToyNCBBTQ0KVG86IFJpdmFyZCwgTWF0dGhldyBUOyBUaGUgZGV2ZWxvcG1l
-bnQgb2YgR05VIEdSVUINClN1YmplY3Q6IFJlOiBpUFhFIGVmaSBjaGFpbmxvYWRpbmcgZ3J1YjIg
-cHhlIGVmaSBmaWxlDQoNCjE0LjEwLjIwMTUgMjE6MDksIFJpdmFyZCwgTWF0dGhldyBUINC/0LjR
-iNC10YI6DQo+IEp1c3QgZ29pbmcgYnkgdGhlc2UgZGVmaW5pdGlvbnMgb2YgYm9vdHAgYW5kIGRo
-Y3AgaGVyZToNCj4gaHR0cHM6Ly90ZWNobmV0Lm1pY3Jvc29mdC5jb20vZW4tdXMvbGlicmFyeS9j
-Yzc4MTI0MyUyOHY9d3MuMTAlMjkuYXNweA0KPg0KPiBUaGUgbmV0X2Jvb3RwIG9ubHkgd29ya3Mg
-d2l0aCBhIGJvb3RwIGVuYWJsZWQgc2NvcGUgb24gdGhlIGRoY3Agc2VydmVyIGFmdGVyIGNoYWlu
-aW5nIGZyb20gaVBYRSB0byBncnViMi4gICBXaXRob3V0IGEgImJvb3RwIiBzY29wZSBzZXR1cCBv
-biB0aGUgZGhjcCwgY2FsbGluZyBuZXRfYm9vdHAgb24gdGhlIGFkYXB0ZXIgZmFpbHMgdG8gZ2V0
-IGFuIElQIGFkZHJlc3MuDQo+DQoNCldoYXQgaXMgImJvb3RwIGVuYWJsZWQgc2NvcGUiPyBEbyB5
-b3UgcmVmZXIgdG8gV2luZG93cyBESENQIHNlcnZlcj8gDQpDb3VsZCB5b3UgZ2l2ZSBsaW5rIHRv
-IG1hbnVhbCB0aGF0IGRlc2NyaWJlcyB0aGlzIHNldHRpbmc/DQoNCj4gU28sIEkgZ3Vlc3MgSSBj
-b3VsZCBtb3JlIGNsZWFybHkgd29yZCB0aGF0IHRoZSBib290cCBwcm90b2NvbCB3b3JrcyB3aGVu
-IGNhbGxpbmcgbmV0X2Jvb3RwLCBidXQgc3RhbmRhcmQgZGhjcCBpc24ndC4NCj4NCg0KQ291bGQg
-eW91IG1ha2UgYXZhaWxhYmxlIG5ldHdvcmsgdHJhY2VzIGZyb20gYm90aCB3b3JraW5nIGFuZCBu
-b24td29ya2lnbiBhdHRlbXB0cz8NCg0KPg0KPiAtLS0tLU9yaWdpbmFsIE1lc3NhZ2UtLS0tLQ0K
-PiBGcm9tOiBBbmRyZWkgQm9yemVua292IFttYWlsdG86YXJ2aWRqYWFyQGdtYWlsLmNvbV0NCj4g
-U2VudDogV2VkbmVzZGF5LCBPY3RvYmVyIDE0LCAyMDE1IDExOjA0IEFNDQo+IFRvOiBSaXZhcmQs
-IE1hdHRoZXcgVDsgVGhlIGRldmVsb3BtZW50IG9mIEdOVSBHUlVCDQo+IFN1YmplY3Q6IFJlOiBp
-UFhFIGVmaSBjaGFpbmxvYWRpbmcgZ3J1YjIgcHhlIGVmaSBmaWxlDQo+DQo+IDE0LjEwLjIwMTUg
-MTk6NTYsIFJpdmFyZCwgTWF0dGhldyBUINC/0LjRiNC10YI6DQo+PiBTb3JyeSwgSSB0aG91Z2h0
-IEkgaGFkIHJlcGxpZWQgYmFjayB0byB0aGlzLg0KPj4NCj4+IEkgZm91bmQgYSB3b3JrIGFyb3Vu
-ZCBieSBjYWxsaW5nIG5ldF9ib290cCBvbiB0aGUgYWRhcHRlcnMgKEkgd3JvdGUgYSBtYW51YWwg
-YmxvY2sgb2YgNjQgcG90ZW50aWFsIGRldmljZXMgZ2l2ZW4gdGhhdCB0aGF0J3Mgbm90IGFuIHVu
-cmVhbGlzdGljIG51bWJlciBvZiBhZGFwdGVyIHBvcnRzIHRvIGJlIGZvdW5kIGluIGEgc2VydmVy
-IGluIG91ciBsYWIpLCBhbmQgc2V0dGluZyBhIGJvb3RwIHJhbmdlIG9uIG91ciBESENQIHNlcnZl
-ciBmb3IgdGhhdCBwdXJwb3NlLiAgIFNpbmNlIHRoZXJlJ3Mgbm8gY29tbWFuZCBpbiBncnViIHRv
-IHNpbXBseSB0ZWxsIGl0IHRvIGRvIGEgc3RhbmRhcmQgREhDUCBvbiB0aGUgYWRhcHRlcnMsDQo+
-DQo+IEh1aD8gbmV0X2Jvb3RwIGRvZXMgc3RhbmRhcmQgREhDUCBvbiBhZGFwdGVycyAoZG8gbm90
-IGJlIGNvbmZ1c2VkIGJ5IG5hbWUpLiBXaGF0IGRvIHlvdSBtZWFuIGJ5IHRoaXM/DQo+DQo+PiB0
-aGlzIGhhcyBiZWVuIHRoZSBvbmx5IGZlYXNpYmxlIHdvcmthcm91bmQgdG8gbWFrZSB0aGVtIHBs
-YXkgdG9nZXRoZXIgbmljZWx5Lg0KPj4NCj4+IElyb25pY2FsbHksIGV4ZWN1dGluZyB0aGUgY2hh
-aW5sb2FkIGZyb20gaVBYRSB2aWEgZW1iZWRkZWQgc2NyaXB0IHZzIHRoZWlyIHNoZWxsIGhhcyBz
-b2x2ZWQgdGhlIGlzc3VlIHdpdGggaXQgaGFuZ2luZyBpZiBtdWx0aXBsZSBhZGFwdGVycyBoYXZl
-IElQIGFkZHJlc3NlcyBpbiBncnViIHdoZW4gbG9hZGluZyBvZmYgdG8gYSBMaW51eCBLZXJuZWwu
-DQo+Pg0KPj4NCj4+DQo+PiAtLS0tLU9yaWdpbmFsIE1lc3NhZ2UtLS0tLQ0KPj4gRnJvbTogQW5k
-cmVpIEJvcnplbmtvdiBbbWFpbHRvOmFydmlkamFhckBnbWFpbC5jb21dDQo+PiBTZW50OiBUdWVz
-ZGF5LCBPY3RvYmVyIDEzLCAyMDE1IDExOjE0IFBNDQo+PiBUbzogUml2YXJkLCBNYXR0aGV3IFQ7
-IFRoZSBkZXZlbG9wbWVudCBvZiBHTlUgR1JVQjsgDQo+PiBpcHhlLWRldmVsQGxpc3RzLmlweGUu
-b3JnOyBlZGsyLWRldmVsLTAxDQo+PiBTdWJqZWN0OiBSZTogaVBYRSBlZmkgY2hhaW5sb2FkaW5n
-IGdydWIyIHB4ZSBlZmkgZmlsZQ0KPj4NCj4+IFtSZWRpcmVjdGluZyB0byBncnViLWRldmVsIHdo
-ZXJlIHNpbWlsYXIgcHJvYmxlbSBpcyBiZWluZyBkaXNjdXNzZWQgDQo+PiByaWdodCBub3cgYW5k
-IHRyeWluZyBpUFhFL0VESzIgYXMgd2VsbF0NCj4+DQo+PiAxOC4wOS4yMDE1IDIyOjU5LCBSaXZh
-cmQsIE1hdHRoZXcgVCDQv9C40YjQtdGCOg0KPj4+IFRoYW5rcywgaXRzIGxvYWRpbmcgdGhlIG1l
-bnUgbm93LCBob3dldmVyLCBJIGFwcGVhciB0byBiZSBoaXR0aW5nIA0KPj4+IHRoZSBzYW1lIHBy
-b2JsZW0gSSB3YXMgZ29pbmcgZnJvbSBncnViIHRvIGlweGUuICBUaGUgYWRhcHRlcnMgYXJlIA0K
-Pj4+IHRoZXJlLCBidXQgd29uJ3QgYXV0b2NvbmZpZ3VyZSwNCj4+DQo+PiBFeGNsdXNpdmUgU05Q
-IG9wZW4gdXNlZCBieSBpUFhFIHF1aXRlIGxpa2VseSB0ZWFycyBkb3duIFBYRSBpbmZvcm1hdGlv
-biwgc28gR1JVQiBoYXMgbm90aGluZyB0byBhdXRvY29uZmlndXJlIGNhcmQgZnJvbS4NCj4+DQo+
-Pj4gYW5kIGlmIEkgdHJ5IHRvIG1hbnVhbGx5IHNldCBhbiBJUCBhZGRyZXNzLCBJIHNlZSB0aGUg
-ZGVidWdnaW5nIGRhdGEgc3RhcnQgc3Bld2luZyBmcm9tIGlweGUgKHdoaWNoIGFwcGVhcnMgdG8g
-YmUgc3RpbGwgcnVubmluZyB1bmRlcm5lYXRoIGdydWIpIGJlZm9yZSB0aGUgc3lzdGVtIGV2ZW50
-dWFsbHkgaGFsdHMuDQo+Pj4NCj4+DQo+PiBXZWxsLCBub3cgd2UgaGF2ZSB0d28gKmFwcGxpY2F0
-aW9ucyogZWFjaCBob2xkaW5nIGV4Y2x1c2l2ZSBvcGVuIG9uIGFkYXB0ZXIuIEkgZG8gbm90IGtu
-b3cgZGV0YWlscyBhYm91dCBpUFhFIGJ1dCBpZiB0aGVyZSBpcyBhbnkgcmVtb3RlIGNoYW5jZSBp
-dCBkb2VzIGJhY2tncm91bmQgcG9sbGluZyB3ZSBhcmUgYmFjayBhdCBzcXVhcmUgb25lLg0KPj4N
-Cj4+IFVuZm9ydHVuYXRlbHkgSSBkbyBub3QgcmVhbGx5IHNlZSB3aGF0IHdlIGNhbiBkbyBpbiB0
-aGlzIGNhc2UgKGlQWEUgDQo+PiA9Pg0KPj4gR1JVQikgZnJvbSBHUlVCIHNpZGUuIFN3aXRjaGlu
-ZyBHUlVCIHRvIE1OUCBtYXkgZml4IEdSVUIgPT4gaVBYRSBjYXNlIHRob3VnaC4gT1RPSCBJIGRv
-IG5vdCBrbm93IHdoYXQgaGFwcGVucyBsb25nIHRlcm0uIEdSVUIgY2FsbHMgb3RoZXIgaW1hZ2Ug
-KGxldCdzIHNheSBpUFhFKSBwYXNzZXMgY29udHJvbCB0byBpdC4gTm93IGZpcm13YXJlIGNvbnRp
-bnVlcyB0byBxdWV1ZSBwYWNrZXRzIGZvciBHUlVCIE1OUCBpbnN0YW5jZSwgd2hpY2ggR1JVQiBu
-ZXZlciBjb25zdW1lcy4gRG9lcyBub3QgcmVhbGx5IGxvb2sgZ29vZCBlaXRoZXIuDQo+Pg0KPj4g
-SW4gcHJpbmNpcGxlIHRoZSBzYW1lIGlzIHRydWUgZm9yIEdSVUIgcHVyZSBpZiBpdCBpcyBsZWZ0
-IHNpdHRpbmcgaW4gbWVudS9DTEkgZm9yIGEgbG9uZyB0aW1lLiBBbmQgZm9yIGV2ZXJ5IG90aGVy
-IGFjdGl2ZSBNTlAgaW5zdGFuY2UuDQo+Pg0KPj4+IEknbGwgdHJ5IHlvdXIgcm9sbGJhY2ssIGJ1
-dCB3YXMgaXQgbWVhbiB0byBjb21lIG91dCBpbiB0aGUgZW1haWwgYXMgYSBsb25nIGhhc2ggc3Ry
-aW5nPw0KPj4+DQo+Pg0KPj4gRGlkIHlvdSBoYXZlIGNoYW5jZSB0byB0ZXN0IGl0Pw0KPj4NCj4+
-Pg0KPj4+IC0tLS0tT3JpZ2luYWwgTWVzc2FnZS0tLS0tDQo+Pj4gRnJvbTogQW5kcmVpIEJvcnpl
-bmtvdiBbbWFpbHRvOmFydmlkamFhckBnbWFpbC5jb21dDQo+Pj4gU2VudDogVGh1cnNkYXksIFNl
-cHRlbWJlciAxNywgMjAxNSA4OjUyIFBNDQo+Pj4gVG86IFJpdmFyZCwgTWF0dGhldyBUOyBoZWxw
-LWdydWJAZ251Lm9yZw0KPj4+IFN1YmplY3Q6IFJlOiBpUFhFIGVmaSBjaGFpbmxvYWRpbmcgZ3J1
-YjIgcHhlIGVmaSBmaWxlDQo+Pj4NCj4+PiAxOC4wOS4yMDE1IDAzOjA1LCBSaXZhcmQsIE1hdHRo
-ZXcgVCDQv9C40YjQtdGCOg0KPj4+PiBJJ3ZlIGdvdCBhIGdvb2Qgd29ya2luZyBFRkkgR3J1YjIg
-ZWZpIEJvb3Rsb2FkZXIgdGhhdCB3b3JrcyBmaW5lIHdoZW4gaXRzIGRpcmVjdGx5IGhhbmRlZCBv
-ZmYgdG8gYnkgdGhlIERIQ1AgZm9yIFBYRSwgaG93ZXZlciwgaWYgSSBhdHRlbXB0IHRvIGNoYWlu
-bG9hZCBpdCBmcm9tIGlQWEUgc25wb25seS5lZmksIGl0IGdvZXMgc3RyYWlnaHQgdG8gdGhlIGdy
-dWIgY29tbWFuZCBwcm9tcHQuDQo+Pj4+DQo+Pj4+IEkndmUgdHJpZWQgZW1iZWRkaW5nIHRoZSBn
-cnViLmNmZyBmaWxlIHZpYSAtYyBvbiB0aGUgZ3J1Yi1ta2ltYWdlIGNvbW1hbmQsIGJ1dCBpdCBz
-cGV3cyBvdXQgdGhlIGdydWIgZmlsZSBhcyBhIHN0cmVhbSBvZiAiY29tbWFuZCBub3QgZm91bmQg
-cHJvbXB0cyIgYW5kIHRoZW4gc3RpbGwgZ29lcyB0byB0aGUgZ3J1YiBjb21tYW5kIGxpbmUuDQo+
-Pj4+DQo+Pj4NCj4+PiBFbWJlZGRlZCBjb25maWcgaXMgcHJvY2Vzc2VkIHZlcnkgZWFybHksIGJl
-Zm9yZSBub3JtYWwubW9kIGlzIGxvYWRlZCwgc28gb25seSBjb21tYW5kcyBhdmFpbGFibGUgYXQg
-cmVzY3VlIHByb21wdHMgYXJlIHByZXNlbnQuDQo+Pj4NCj4+Pj4gSWYgSSB0cnkgZW1iZWRkaW5n
-IGFsbCBvZiB0aGUgbW9kdWxlcyBkaXJlY3RseSBpbnRvIGdydWIuZWZpIGR1cmluZyBta2ltYWdl
-LCBhbG9uZyB3aXRoIHRoZSBjb25maWcgZmlsZSwgaXQgdGhlbiB0aHJvd3MgYSBncnViX2Rpdm1v
-ZDY0X2Z1bGwgbm90IGZvdW5kIGVycm9yLg0KPj4+Pg0KPj4+DQo+Pj4gRW1iZWRkaW5nIGFsbCBt
-b2R1bGVzIGluIGdydWIuZWZpIGlzIHVzdWFsbHkgd3JvbmcgKG5vdCBhbGwgbW9kdWxlcyBjYW4g
-YmUgbG9hZGVkIGNvbmN1cnJlbnRseSkgZWl0aGVyLg0KPj4+DQo+Pj4gVHJ5IGNyZWF0aW5nIHN0
-YW5kYWxvbmUgaW1hZ2Ugd2l0aCBncnViLW1rc3RhbmRhbG9uZS4gVGhpcyBpbWFnZSBjb250YWlu
-cyBhbGwgZ3J1YiBtb2R1bGVzIGluIG1lbW9yeSBkaXNrIChhcyBjcGlvIGFyY2hpdmUpIGFuZCBn
-cnViIGlzIGNvbmZpZ3VyZWQgd2l0aCAkcHJlZml4IHBvaW50aW5nIHRvIHRoaXMgZGlzay4gWW91
-IGNhbiBhbHNvIGFkZCBvd24gZmlsZXMsIGluIHBhcnRpY3VsYXIgcHV0IGdydWIuY2ZnIGluIG1l
-bW9yeSBkaXNrLg0KPj4+DQo+Pj4+IFdoYXQgaXMgdGhlIGlkZWFsIHdheSB0byBjaGFpbiBsb2Fk
-IG15IGdydWIuZWZpIGZpbGUgZnJvbSBpUFhFIHNvIHRoYXQgaXQgd29ya3MgdGhlIHNhbWUgYXMg
-aWYgaXQgd2FzIHRoZSBkaXJlY3QgaGFuZG9mZiBmcm9tIHRoZSBESENQL1RGVFAgc2VydmVyPw0K
-Pj4+Pg0KPj4+PiBVbmZvcnR1bmF0ZWx5LCBpbiBvcmRlciB0byBhbGxvdyBmb3Igc2VsZWN0aW5n
-IGVpdGhlciBvdXIgRUZJIFdEUyBTZXJ2ZXIgb3Igb3VyIEVGSSBMaW51eCBTZXJ2ZXIsIEkgaGF2
-ZSB0byB1c2UgaVBYRSBmaXJzdCwgYXMgY2hhaW5sb2FkaW5nIHNucG9ubHkuZWZpIGZyb20gZ3J1
-YjIgZW5kcyB1cCB3aXRoIGlQWEUgc25wIG5vdCBiZWluZyBhYmxlIHRvIGVudW1lcmF0ZSBhbnl0
-aGluZyBmcm9tIHRoZSBQQ0kgQnVzLg0KPj4+Pg0KPj4+DQo+Pj4gSG1tIC4uLiB0aGlzIGFjdHVh
-bGx5IHNvdW5kcyBsaWtlIGV4Y2x1c2l2ZSBTTlAgb3BlbiAodXNlZCBieSBib3RoIA0KPj4+IGlQ
-WEUgYW5kIEdSVUIpIG1lc3NlcyBzb21ldGhpbmcgdXAuIEZvciB0ZXN0aW5nIHlvdSBjb3VsZCB0
-cnkgdG8gDQo+Pj4gcmV2ZXJ0DQo+Pj4gNDk0MjZlOWZkMmU1NjJjNzNhNGYxMjA2ZjMyZWZmOWU0
-MjRhMWE3MyAoYW5kIGYzNDhhZWU3YjMzZGQ4NWU3ZGE2MmI0OTdhOTZhNzMxOWEwYmY5ZGQgd2hp
-Y2ggZGVwZW5kcyBvbiBpdCkgdG8gc2VlIGlmIGl0IG1ha2VzIGFueSBkaWZmZXJlbmNlLg0KPj4+
-DQo+Pj4+IFVzaW5nIGdpdCBwdWxscyBmb3IgYm90aCB0aGF0IHdlcmUgZnJvbSB5ZXN0ZXJkYXku
-DQo+Pj4+DQo+Pj4+IE1hdHQgUi4NCj4+Pj4NCj4+Pj4NCj4+Pj4NCj4+Pj4NCj4+Pj4gX19fX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18NCj4+Pj4gSGVscC1ncnVi
-IG1haWxpbmcgbGlzdA0KPj4+PiBIZWxwLWdydWJAZ251Lm9yZw0KPj4+PiBodHRwczovL2xpc3Rz
-LmdudS5vcmcvbWFpbG1hbi9saXN0aW5mby9oZWxwLWdydWINCj4+Pj4NCj4+Pg0KPj4NCj4NCg0K
+On 14/10/15 07:13, Andrei Borzenkov wrote:
+> Well, now we have two *applications* each holding exclusive open on
+> adapter. I do not know details about iPXE but if there is any remote
+> chance it does background polling we are back at square one.
+
+iPXE will obtain exclusive access to the underlying SNP, NII, or PCI I/O 
+protocol, and will (quite forcibly) kick off anything else connected to 
+this handle.  It will then create an entirely new EFI handle on which is 
+installed iPXE's own SNP and NII protocol instances, along with our own 
+PXEBC and LoadFile protocols.  MNP is then allowed to attach to this new 
+handle.
+
+We don't set up a timer for background polling ourselves, but MNP will 
+set up a timer and periodically poll via our provided SNP protocol 
+instance.  We forcibly prevent these MNP polls whenever we're in the 
+middle of a blocking operation (such as when shim.efi calls our PXEBC's 
+Mtftp() method).
+
+Hope that helps to explain how iPXE works in some more detail.  Please 
+note that all of the above applies only to very recent builds of iPXE 
+(September 2015 onwards).
+
+I have personally observed grub.efi being able to obtain the cached IP 
+address (from our reconstructed DHCP packet) and being able to 
+communicate via the SNP instance provided by iPXE.  It _is_ expected to 
+work, and I'm definitely interested in fixing any interoperability 
+problems with GRUB.
+
+Could someone give me a short and simple set of instructions for 
+reproducing the problem being discussed here?
+
+Thanks,
+
+Michael
 
