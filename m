@@ -1,51 +1,55 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ZrrHn-0000Dk-CM
-	for mharc-grub-devel@gnu.org; Thu, 29 Oct 2015 13:46:51 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:53687)
+	id 1ZrtEQ-0002Bc-Pi
+	for mharc-grub-devel@gnu.org; Thu, 29 Oct 2015 15:51:30 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:56336)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <christopher.toews@riseup.net>) id 1ZrrHj-00008v-TK
-	for grub-devel@gnu.org; Thu, 29 Oct 2015 13:46:49 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1ZrtEN-0002A9-HC
+	for grub-devel@gnu.org; Thu, 29 Oct 2015 15:51:28 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <christopher.toews@riseup.net>) id 1ZrrHf-0004Lu-Er
-	for grub-devel@gnu.org; Thu, 29 Oct 2015 13:46:47 -0400
-Received: from mx1.riseup.net ([198.252.153.129]:39260)
+	(envelope-from <arvidjaar@gmail.com>) id 1ZrtEK-0004OW-BQ
+	for grub-devel@gnu.org; Thu, 29 Oct 2015 15:51:27 -0400
+Received: from mail-lb0-x22a.google.com ([2a00:1450:4010:c04::22a]:34012)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <christopher.toews@riseup.net>) id 1ZrrHf-0004LX-6N
-	for grub-devel@gnu.org; Thu, 29 Oct 2015 13:46:43 -0400
-Received: from cotinga.riseup.net (unknown [10.0.1.164])
-	(using TLSv1 with cipher ECDHE-RSA-AES256-SHA (256/256 bits))
-	(Client CN "*.riseup.net",
-	Issuer "COMODO RSA Domain Validation Secure Server CA" (verified OK))
-	by mx1.riseup.net (Postfix) with ESMTPS id A74481A1A09
-	for <grub-devel@gnu.org>; Thu, 29 Oct 2015 10:46:42 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=riseup.net; s=squak;
-	t=1446140802; bh=l3DmQc6tWH/mJrYzDuw6CZukCJc0ngit+ENKdMAFhuk=;
-	h=Date:From:To:Subject:In-Reply-To:References:From;
-	b=GVQjfWNFlCx7+/RBx15cF45wRtgunHFLzHl11kes0vwYr/5s3/5fel2k1tRMDBQKs
-	01zWoYU6ojYVNPAF0AzIYBFFM2VCmtBTSBhU+5bLB2cKwST8Mt1SvwX7amhdAa25ds
-	bDnT5Bstx1ns+fqURgW3ylM3uVm7zkH3qQy9cyvk=
-Received: from [127.0.0.1] (localhost [127.0.0.1])
-	(Authenticated sender: christopher.toews) with ESMTPSA id 8F3A44087A
-MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8;
- format=flowed
-Date: Thu, 29 Oct 2015 17:46:42 +0000
-From: christopher.toews@riseup.net
+	(envelope-from <arvidjaar@gmail.com>) id 1ZrtEK-0004OS-4Q
+	for grub-devel@gnu.org; Thu, 29 Oct 2015 15:51:24 -0400
+Received: by lbbwb3 with SMTP id wb3so36477379lbb.1
+	for <grub-devel@gnu.org>; Thu, 29 Oct 2015 12:51:23 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=subject:to:references:from:message-id:date:user-agent:mime-version
+	:in-reply-to:content-type:content-transfer-encoding;
+	bh=/YcqkeBIirBEzD+e70u9beAiS54An8hZb2P1SrPWABc=;
+	b=t8NRP+kLsJx+j9bIpQMT0NfARtemHmcv9klI398L6zrj4IZhSdxEJ243A9BTnu3E1X
+	e965Y/F7MnSa2LXGXrNhTQLla1LoQsshx+EXxPTZgTlSA+PoJCjmgtmHKkslddhvoohT
+	v+FlwI1yXs5IbwnK1LeWdB1N1BUKrB+5jMskeNkctWiaqQ/LkL8Aj4/PREhvGzq9fkMC
+	/yvsYx/rmAG8UZdXt6XlH3QjxF0+B9lwie51cGnFCP0zXXCiBuqnK28GP8ys9ByYbaeR
+	hCO4pmj4nFT3NV7TmI3M/odzwU+HPDKCGfi+uk16YVHTAcwx9HtsweKfGKR6nMdMhAmV
+	bUdg==
+X-Received: by 10.112.16.164 with SMTP id h4mr1913767lbd.63.1446148283441;
+	Thu, 29 Oct 2015 12:51:23 -0700 (PDT)
+Received: from [192.168.1.41] (ppp91-76-25-247.pppoe.mtu-net.ru.
+	[91.76.25.247])
+	by smtp.gmail.com with ESMTPSA id oa2sm587835lbb.49.2015.10.29.12.51.22
+	for <grub-devel@gnu.org>
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Thu, 29 Oct 2015 12:51:22 -0700 (PDT)
+Subject: Re: Be File System identified as bfs
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: Plain dm-crypt
-In-Reply-To: <CAEaD8JNPRca4wnFxKPbB7o=D7VBpQ37FYdiQ9XBwYfU+EBvDiA@mail.gmail.com>
-References: <b6cd059bd3d21b0b1bdad3ba59a0bdab@riseup.net>
-	<CAEaD8JMdVXgY3qXWq8FhYQd3dNUyTsYgo4FiywbN3AXnAjsaFA@mail.gmail.com>
-	<7ab66cbf8914b180e21f424fdffbf24b@riseup.net>
-	<CAEaD8JNPRca4wnFxKPbB7o=D7VBpQ37FYdiQ9XBwYfU+EBvDiA@mail.gmail.com>
-Message-ID: <996b0a0c9f2dba16b7bc6a7eb1414c2c@riseup.net>
-X-Sender: christopher.toews@riseup.net
-User-Agent: Riseup mail
-X-Virus-Scanned: clamav-milter 0.98.7 at mx1.riseup.net
-X-Virus-Status: Clean
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 198.252.153.129
+References: <CACRch+Y1Y5gAkwAZ62m9qWp84cxfwd8Y_3zmrc-18u5NUDTzLg@mail.gmail.com>
+	<20150728213024.21f27a1f@opensuse.site>
+	<CACRch+bWm=pOqksEsDa2Cdi4G17M0iMJ_9kFuH-BhemWB00dpg@mail.gmail.com>
+	<5632377A.9000909@gmail.com>
+From: Andrei Borzenkov <arvidjaar@gmail.com>
+Message-ID: <563278B9.80508@gmail.com>
+Date: Thu, 29 Oct 2015 22:51:21 +0300
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
+	Thunderbird/38.3.0
+MIME-Version: 1.0
+In-Reply-To: <5632377A.9000909@gmail.com>
+Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2a00:1450:4010:c04::22a
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -58,69 +62,19 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 29 Oct 2015 17:46:49 -0000
+X-List-Received-Date: Thu, 29 Oct 2015 19:51:28 -0000
 
-On 2015-10-29 08:49, Vladimir 'phcoder' Serbinenko wrote:
-> -a already means "all". Having to indicate usb0 manually is already a
-> proof that you have an unmarked cryptocontainer. Moreover this line
-> exactly illustrates my point: what is usb0 depends on other plugged
-> device and even his fast they are and may vary from boot to boot. I'm
-> not quite convinced you can deny this line plausibly
-
-No, since I type the line in manually every time, it is not located=20
-anywhere for it to be discovered and need denying. I know my system very=20
-well. I know if I put one USB drive into a slot, it will be named=20
-(USB0). If I plug more than one USB drive into the system, I know what=20
-they will be named based on their physical locations.
-
-Look, you can't presume to know my setup better than I do and then try=20
-to convince me that I don't require this feature. I understand if it=20
-won't be included, but don't hold it out because you think people are=20
-too stupid to know how to use it, or worse, because you think people are=20
-too stupid to know that they don't need it. There are people who want=20
-this feature for good reasons and have the know-how to be able to=20
-utilize it. Why can't you just accept that?
-
-Chris
-
->>=20
->>=20
->> On 2015-10-27 11:10, Vladimir 'phcoder' Serbinenko wrote:
->>>=20
->>> There are patches for it but they will not be integrated as plain
-> dm-crypt
->>> has no advantages compared to LUKS and cannot be configured
-> reliably when
->>> device names change as they have no UUID
->>> Le 27 oct. 2015 8:20 AM, <christopher.toews@riseup.net> a =C3=A9crit =
-:
->>>=20
->>>> Hello;
->>>> I apologize if this question has already been asked. A web search
-> didn't
->>>> turn anything up. Are there any plans to include plain dm-crypt
-> support in
->>>> a future version of grub?
->>>>=20
->>>> Thank you.
->>>> Chris
->>>>=20
->>>> _______________________________________________
->>>> Grub-devel mailing list
->>>> Grub-devel@gnu.org
->>>> https://lists.gnu.org/mailman/listinfo/grub-devel
->>>>=20
->>>=20
->>> _______________________________________________
->>> Grub-devel mailing list
->>> Grub-devel@gnu.org
->>> https://lists.gnu.org/mailman/listinfo/grub-devel
->>=20
->>=20
->=20
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
-
+29.10.2015 18:12, Vladimir 'φ-coder/phcoder' Serbinenko пишет:
+>
+>> As you can see, it thinks /dev/sda6 a 'bfs' partition, causing script
+>> 83haiku to fail.
+>>
+> 12	befs|befs_be) debug "$partition is a BeFS partition" ;;
+> Looks like this is a simple one-line change. befs|befs_be is a name used
+> by old driver which had to be removed
+>
+>
+It still needs to handle case when grub-probe or grub-mount are not 
+available and blkid returns befs. It is probably easier to map grub bfs 
+to befs in 50mounted-tests, this avoids confusion with Linux bfs.
 
