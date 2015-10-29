@@ -1,55 +1,60 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ZrtEQ-0002Bc-Pi
-	for mharc-grub-devel@gnu.org; Thu, 29 Oct 2015 15:51:30 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:56336)
+	id 1ZrtGW-0002el-Qh
+	for mharc-grub-devel@gnu.org; Thu, 29 Oct 2015 15:53:40 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:56805)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1ZrtEN-0002A9-HC
-	for grub-devel@gnu.org; Thu, 29 Oct 2015 15:51:28 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1ZrtGV-0002e4-1k
+	for grub-devel@gnu.org; Thu, 29 Oct 2015 15:53:39 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1ZrtEK-0004OW-BQ
-	for grub-devel@gnu.org; Thu, 29 Oct 2015 15:51:27 -0400
-Received: from mail-lb0-x22a.google.com ([2a00:1450:4010:c04::22a]:34012)
+	(envelope-from <arvidjaar@gmail.com>) id 1ZrtGR-00055M-RW
+	for grub-devel@gnu.org; Thu, 29 Oct 2015 15:53:38 -0400
+Received: from mail-lb0-x22d.google.com ([2a00:1450:4010:c04::22d]:36372)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1ZrtEK-0004OS-4Q
-	for grub-devel@gnu.org; Thu, 29 Oct 2015 15:51:24 -0400
-Received: by lbbwb3 with SMTP id wb3so36477379lbb.1
-	for <grub-devel@gnu.org>; Thu, 29 Oct 2015 12:51:23 -0700 (PDT)
+	(envelope-from <arvidjaar@gmail.com>) id 1ZrtGR-00055F-Jn
+	for grub-devel@gnu.org; Thu, 29 Oct 2015 15:53:35 -0400
+Received: by lbjm5 with SMTP id m5so36460731lbj.3
+	for <grub-devel@gnu.org>; Thu, 29 Oct 2015 12:53:34 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=subject:to:references:from:message-id:date:user-agent:mime-version
-	:in-reply-to:content-type:content-transfer-encoding;
-	bh=/YcqkeBIirBEzD+e70u9beAiS54An8hZb2P1SrPWABc=;
-	b=t8NRP+kLsJx+j9bIpQMT0NfARtemHmcv9klI398L6zrj4IZhSdxEJ243A9BTnu3E1X
-	e965Y/F7MnSa2LXGXrNhTQLla1LoQsshx+EXxPTZgTlSA+PoJCjmgtmHKkslddhvoohT
-	v+FlwI1yXs5IbwnK1LeWdB1N1BUKrB+5jMskeNkctWiaqQ/LkL8Aj4/PREhvGzq9fkMC
-	/yvsYx/rmAG8UZdXt6XlH3QjxF0+B9lwie51cGnFCP0zXXCiBuqnK28GP8ys9ByYbaeR
-	hCO4pmj4nFT3NV7TmI3M/odzwU+HPDKCGfi+uk16YVHTAcwx9HtsweKfGKR6nMdMhAmV
-	bUdg==
-X-Received: by 10.112.16.164 with SMTP id h4mr1913767lbd.63.1446148283441;
-	Thu, 29 Oct 2015 12:51:23 -0700 (PDT)
+	h=subject:to:references:cc:from:message-id:date:user-agent
+	:mime-version:in-reply-to:content-type:content-transfer-encoding;
+	bh=O2AITzEL+VM8Gw/eQxw8OwZUz5QVJgdD3D1NCRhH5qc=;
+	b=Hn5Cq1E0Yt1Z+aCLD06VxtM/LCLDZvz/KbQJEnH3KhNVhH4MVU2HqArhwYvzb22kMp
+	8gvE2ExrTWMNRegwgQJlwQncdn4l03s3EX8psXCX4ZTyGROMqtELIR+RTkzuCb7x9034
+	dKYJNRXUJ/naeKWXo5+9FePj8hGlraM3JFmsIYXEh484L+lbgYiMrTyzl+ukJgQBgzVG
+	P6B4RT3OLickBQU+y2nzxhxpOJNHJ+UF3DuoZfXdEJRrLYNg350sdCeZwHncQil3ekXl
+	cDhYHA1HRq5/pMbISQwJ45dbCcfVn5RqomwJmtyGnjdzFmUhgB6ACfiE46sjF2tReKmi
+	P+RA==
+X-Received: by 10.112.13.226 with SMTP id k2mr1955114lbc.89.1446148414912;
+	Thu, 29 Oct 2015 12:53:34 -0700 (PDT)
 Received: from [192.168.1.41] (ppp91-76-25-247.pppoe.mtu-net.ru.
 	[91.76.25.247])
-	by smtp.gmail.com with ESMTPSA id oa2sm587835lbb.49.2015.10.29.12.51.22
-	for <grub-devel@gnu.org>
+	by smtp.gmail.com with ESMTPSA id k186sm606867lfg.8.2015.10.29.12.53.33
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Thu, 29 Oct 2015 12:51:22 -0700 (PDT)
-Subject: Re: Be File System identified as bfs
-To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <CACRch+Y1Y5gAkwAZ62m9qWp84cxfwd8Y_3zmrc-18u5NUDTzLg@mail.gmail.com>
-	<20150728213024.21f27a1f@opensuse.site>
-	<CACRch+bWm=pOqksEsDa2Cdi4G17M0iMJ_9kFuH-BhemWB00dpg@mail.gmail.com>
-	<5632377A.9000909@gmail.com>
+	Thu, 29 Oct 2015 12:53:34 -0700 (PDT)
+Subject: Re: [PATCH v3 3/4] * util/grub.d/20_linux_xen.in: Add support of the
+	XEN boot on aarch64
+To: =?UTF-8?Q?Vladimir_'=cf=86-coder/phcoder'_Serbinenko?=
+	<phcoder@gmail.com>, fu.wei@linaro.org, grub-devel@gnu.org
+References: <=fu.wei@linaro.org>
+	<1437628583-23667-1-git-send-email-fu.wei@linaro.org>
+	<1437628583-23667-4-git-send-email-fu.wei@linaro.org>
+	<56323A72.3000905@gmail.com>
 From: Andrei Borzenkov <arvidjaar@gmail.com>
-Message-ID: <563278B9.80508@gmail.com>
-Date: Thu, 29 Oct 2015 22:51:21 +0300
+Message-ID: <5632793D.3070907@gmail.com>
+Date: Thu, 29 Oct 2015 22:53:33 +0300
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
 	Thunderbird/38.3.0
 MIME-Version: 1.0
-In-Reply-To: <5632377A.9000909@gmail.com>
+In-Reply-To: <56323A72.3000905@gmail.com>
 Content-Type: text/plain; charset=utf-8; format=flowed
 Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4010:c04::22a
+X-Received-From: 2a00:1450:4010:c04::22d
+Cc: xen-devel@lists.xensource.com, Ian.Campbell@citrix.com,
+	stefano.stabellini@eu.citrix.com, jcm@redhat.com,
+	leif.lindholm@linaro.org, ryan.harkin@linaro.org,
+	linaro-uefi@lists.linaro.org
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -62,19 +67,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 29 Oct 2015 19:51:28 -0000
+X-List-Received-Date: Thu, 29 Oct 2015 19:53:39 -0000
 
-29.10.2015 18:12, Vladimir 'φ-coder/phcoder' Serbinenko пишет:
+29.10.2015 18:25, Vladimir 'φ-coder/phcoder' Serbinenko пишет:
+>> +if [ "x$machine" != xaarch64 ]; then
+>> +	multiboot_cmd="multiboot"
+>> +	module_linux_cmd="module"
+>> +	module_initrd_cmd="module --nounzip"
+>> +else
+>> +	multiboot_cmd="xen_hypervisor"
+>> +	module_linux_cmd="xen_linux"
+>> +	module_initrd_cmd="xen_initrd"
+>> +fi
+>> +
+> Please do not hardcode an assumption that grub-mkconfig is executed on
+> the same machine as GRUB is booted. I know that we have instances of
+> such assumption in some cases but we'd like to eliminate them. Alternatives:
+> - Check arch on boot time
+
+This makes it even more difficult for os-prober to parse grub.cfg. We 
+need some alternative before going this route.
+
+> - Check that new xen commands are supported (define a new feature)
+> Please add xen_* aliases on x86 as well
 >
->> As you can see, it thinks /dev/sda6 a 'bfs' partition, causing script
->> 83haiku to fail.
->>
-> 12	befs|befs_be) debug "$partition is a BeFS partition" ;;
-> Looks like this is a simple one-line change. befs|befs_be is a name used
-> by old driver which had to be removed
 >
->
-It still needs to handle case when grub-probe or grub-mount are not 
-available and blkid returns befs. It is probably easier to map grub bfs 
-to befs in 50mounted-tests, this avoids confusion with Linux bfs.
+
+Yes, that's better.
 
