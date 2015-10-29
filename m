@@ -1,61 +1,51 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ZrpSe-0001Ur-9w
-	for mharc-grub-devel@gnu.org; Thu, 29 Oct 2015 11:49:56 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:50688)
+	id 1ZrrHn-0000Dk-CM
+	for mharc-grub-devel@gnu.org; Thu, 29 Oct 2015 13:46:51 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:53687)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1ZrpSZ-0001NG-7K
-	for grub-devel@gnu.org; Thu, 29 Oct 2015 11:49:51 -0400
+	(envelope-from <christopher.toews@riseup.net>) id 1ZrrHj-00008v-TK
+	for grub-devel@gnu.org; Thu, 29 Oct 2015 13:46:49 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1ZrpSY-0005kI-Eh
-	for grub-devel@gnu.org; Thu, 29 Oct 2015 11:49:51 -0400
-Received: from mail-wm0-x244.google.com ([2a00:1450:400c:c09::244]:32920)
+	(envelope-from <christopher.toews@riseup.net>) id 1ZrrHf-0004Lu-Er
+	for grub-devel@gnu.org; Thu, 29 Oct 2015 13:46:47 -0400
+Received: from mx1.riseup.net ([198.252.153.129]:39260)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1ZrpSY-0005kB-1m
-	for grub-devel@gnu.org; Thu, 29 Oct 2015 11:49:50 -0400
-Received: by wmff134 with SMTP id f134so2373461wmf.0
-	for <grub-devel@gnu.org>; Thu, 29 Oct 2015 08:49:49 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=subject:to:references:cc:from:message-id:date:user-agent
-	:mime-version:in-reply-to:content-type;
-	bh=k14qTdbSVrbeM+Ijfq5Ze8WK0KvH6AGz7dE7oqnPfXU=;
-	b=FFlZyOvagdgcPEUxdnwrFYb52ScIuT5oxDM+/RONNPDhLkMgHtjNs3/bFBsjSV6KDN
-	ihKbKmGV3qAhF3tnlt8rUN43WqsliMRw8vqKhCB+h4b8MY6O7aowdw+X4Uy4AfEn3WfF
-	YODAAIszp1HzkBRQoBxNAm0U8KPe/faJgrvRMn/wp2tDw7Ak5O8DVhjzhs/GMQ6FK5Om
-	2enV3GASUgyJGNIEQbA7QAC5nNiGIbCsYqjF74MzZHZwoCX640wTBbH320Pkg9fdWxag
-	k60U8F5cGhOoZlcUsKNKUa5A5lRtNmD1Gk584d5nN+MM8MBUAKF8vyIQEaewK8PDxiRq
-	0S4Q==
-X-Received: by 10.28.55.146 with SMTP id e140mr6245198wma.1.1446132348093;
-	Thu, 29 Oct 2015 08:25:48 -0700 (PDT)
-Received: from ?IPv6:2620:0:105f:fd00:863a:4bff:fe50:abc4?
-	([2620:0:105f:fd00:863a:4bff:fe50:abc4])
-	by smtp.gmail.com with ESMTPSA id
-	lb2sm2323956wjc.15.2015.10.29.08.25.46
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Thu, 29 Oct 2015 08:25:46 -0700 (PDT)
-Subject: Re: [PATCH v3 3/4] * util/grub.d/20_linux_xen.in: Add support of the
-	XEN boot on aarch64
-To: fu.wei@linaro.org, grub-devel@gnu.org, arvidjaar@gmail.com
-References: <=fu.wei@linaro.org>
-	<1437628583-23667-1-git-send-email-fu.wei@linaro.org>
-	<1437628583-23667-4-git-send-email-fu.wei@linaro.org>
-From: =?UTF-8?Q?Vladimir_'=cf=86-coder/phcoder'_Serbinenko?=
-	<phcoder@gmail.com>
-Message-ID: <56323A72.3000905@gmail.com>
-Date: Thu, 29 Oct 2015 16:25:38 +0100
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
-	Icedove/38.3.0
+	(envelope-from <christopher.toews@riseup.net>) id 1ZrrHf-0004LX-6N
+	for grub-devel@gnu.org; Thu, 29 Oct 2015 13:46:43 -0400
+Received: from cotinga.riseup.net (unknown [10.0.1.164])
+	(using TLSv1 with cipher ECDHE-RSA-AES256-SHA (256/256 bits))
+	(Client CN "*.riseup.net",
+	Issuer "COMODO RSA Domain Validation Secure Server CA" (verified OK))
+	by mx1.riseup.net (Postfix) with ESMTPS id A74481A1A09
+	for <grub-devel@gnu.org>; Thu, 29 Oct 2015 10:46:42 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=riseup.net; s=squak;
+	t=1446140802; bh=l3DmQc6tWH/mJrYzDuw6CZukCJc0ngit+ENKdMAFhuk=;
+	h=Date:From:To:Subject:In-Reply-To:References:From;
+	b=GVQjfWNFlCx7+/RBx15cF45wRtgunHFLzHl11kes0vwYr/5s3/5fel2k1tRMDBQKs
+	01zWoYU6ojYVNPAF0AzIYBFFM2VCmtBTSBhU+5bLB2cKwST8Mt1SvwX7amhdAa25ds
+	bDnT5Bstx1ns+fqURgW3ylM3uVm7zkH3qQy9cyvk=
+Received: from [127.0.0.1] (localhost [127.0.0.1])
+	(Authenticated sender: christopher.toews) with ESMTPSA id 8F3A44087A
 MIME-Version: 1.0
-In-Reply-To: <1437628583-23667-4-git-send-email-fu.wei@linaro.org>
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="ijgqTQ8oVnfHe6HkwvF0uhpo4axrELrXQ"
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:400c:c09::244
-Cc: xen-devel@lists.xensource.com, Ian.Campbell@citrix.com,
-	stefano.stabellini@eu.citrix.com, jcm@redhat.com,
-	leif.lindholm@linaro.org, ryan.harkin@linaro.org,
-	linaro-uefi@lists.linaro.org
+Content-Type: text/plain; charset=UTF-8;
+ format=flowed
+Date: Thu, 29 Oct 2015 17:46:42 +0000
+From: christopher.toews@riseup.net
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: Plain dm-crypt
+In-Reply-To: <CAEaD8JNPRca4wnFxKPbB7o=D7VBpQ37FYdiQ9XBwYfU+EBvDiA@mail.gmail.com>
+References: <b6cd059bd3d21b0b1bdad3ba59a0bdab@riseup.net>
+	<CAEaD8JMdVXgY3qXWq8FhYQd3dNUyTsYgo4FiywbN3AXnAjsaFA@mail.gmail.com>
+	<7ab66cbf8914b180e21f424fdffbf24b@riseup.net>
+	<CAEaD8JNPRca4wnFxKPbB7o=D7VBpQ37FYdiQ9XBwYfU+EBvDiA@mail.gmail.com>
+Message-ID: <996b0a0c9f2dba16b7bc6a7eb1414c2c@riseup.net>
+X-Sender: christopher.toews@riseup.net
+User-Agent: Riseup mail
+X-Virus-Scanned: clamav-milter 0.98.7 at mx1.riseup.net
+X-Virus-Status: Clean
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 198.252.153.129
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -68,45 +58,69 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 29 Oct 2015 15:49:52 -0000
+X-List-Received-Date: Thu, 29 Oct 2015 17:46:49 -0000
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---ijgqTQ8oVnfHe6HkwvF0uhpo4axrELrXQ
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+On 2015-10-29 08:49, Vladimir 'phcoder' Serbinenko wrote:
+> -a already means "all". Having to indicate usb0 manually is already a
+> proof that you have an unmarked cryptocontainer. Moreover this line
+> exactly illustrates my point: what is usb0 depends on other plugged
+> device and even his fast they are and may vary from boot to boot. I'm
+> not quite convinced you can deny this line plausibly
 
-> +if [ "x$machine" !=3D xaarch64 ]; then
-> +	multiboot_cmd=3D"multiboot"
-> +	module_linux_cmd=3D"module"
-> +	module_initrd_cmd=3D"module --nounzip"
-> +else
-> +	multiboot_cmd=3D"xen_hypervisor"
-> +	module_linux_cmd=3D"xen_linux"
-> +	module_initrd_cmd=3D"xen_initrd"
-> +fi
-> +
-Please do not hardcode an assumption that grub-mkconfig is executed on
-the same machine as GRUB is booted. I know that we have instances of
-such assumption in some cases but we'd like to eliminate them. Alternativ=
-es:
-- Check arch on boot time
-- Check that new xen commands are supported (define a new feature)
-Please add xen_* aliases on x86 as well
+No, since I type the line in manually every time, it is not located=20
+anywhere for it to be discovered and need denying. I know my system very=20
+well. I know if I put one USB drive into a slot, it will be named=20
+(USB0). If I plug more than one USB drive into the system, I know what=20
+they will be named based on their physical locations.
 
+Look, you can't presume to know my setup better than I do and then try=20
+to convince me that I don't require this feature. I understand if it=20
+won't be included, but don't hold it out because you think people are=20
+too stupid to know how to use it, or worse, because you think people are=20
+too stupid to know that they don't need it. There are people who want=20
+this feature for good reasons and have the know-how to be able to=20
+utilize it. Why can't you just accept that?
 
+Chris
 
---ijgqTQ8oVnfHe6HkwvF0uhpo4axrELrXQ
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+>>=20
+>>=20
+>> On 2015-10-27 11:10, Vladimir 'phcoder' Serbinenko wrote:
+>>>=20
+>>> There are patches for it but they will not be integrated as plain
+> dm-crypt
+>>> has no advantages compared to LUKS and cannot be configured
+> reliably when
+>>> device names change as they have no UUID
+>>> Le 27 oct. 2015 8:20 AM, <christopher.toews@riseup.net> a =C3=A9crit =
+:
+>>>=20
+>>>> Hello;
+>>>> I apologize if this question has already been asked. A web search
+> didn't
+>>>> turn anything up. Are there any plans to include plain dm-crypt
+> support in
+>>>> a future version of grub?
+>>>>=20
+>>>> Thank you.
+>>>> Chris
+>>>>=20
+>>>> _______________________________________________
+>>>> Grub-devel mailing list
+>>>> Grub-devel@gnu.org
+>>>> https://lists.gnu.org/mailman/listinfo/grub-devel
+>>>>=20
+>>>=20
+>>> _______________________________________________
+>>> Grub-devel mailing list
+>>> Grub-devel@gnu.org
+>>> https://lists.gnu.org/mailman/listinfo/grub-devel
+>>=20
+>>=20
+>=20
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v2
-
-iF4EAREKAAYFAlYyOnIACgkQmBXlbbo5nOu4wgD/drM87iFnLsaX14sr05ZrT6JA
-4V5j7Q2AbDWlSwxNszcBAKNlgG4k7a4fw+hPGAHoapS87rjrRdoJJM9ZJYWdoQmK
-=U10v
------END PGP SIGNATURE-----
-
---ijgqTQ8oVnfHe6HkwvF0uhpo4axrELrXQ--
 
