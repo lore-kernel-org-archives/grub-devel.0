@@ -1,57 +1,56 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ZrlvL-0003bt-QF
-	for mharc-grub-devel@gnu.org; Thu, 29 Oct 2015 08:03:19 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:45625)
+	id 1ZroB4-0007Bv-Gc
+	for mharc-grub-devel@gnu.org; Thu, 29 Oct 2015 10:27:42 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:55893)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1ZrlvJ-0003bl-1G
-	for grub-devel@gnu.org; Thu, 29 Oct 2015 08:03:18 -0400
+	(envelope-from <phcoder@gmail.com>) id 1ZroB0-0007A7-2r
+	for grub-devel@gnu.org; Thu, 29 Oct 2015 10:27:40 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1ZrlvI-0003Sd-2E
-	for grub-devel@gnu.org; Thu, 29 Oct 2015 08:03:16 -0400
-Received: from mail-wi0-x244.google.com ([2a00:1450:400c:c05::244]:36158)
+	(envelope-from <phcoder@gmail.com>) id 1ZroAx-0008GC-28
+	for grub-devel@gnu.org; Thu, 29 Oct 2015 10:27:38 -0400
+Received: from mail-wm0-x236.google.com ([2a00:1450:400c:c09::236]:37547)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1ZrlvH-0003SE-Si
-	for grub-devel@gnu.org; Thu, 29 Oct 2015 08:03:15 -0400
-Received: by wibvt6 with SMTP id vt6so7407967wib.3
-	for <grub-devel@gnu.org>; Thu, 29 Oct 2015 05:03:14 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1ZroAw-0008G8-Ky
+	for grub-devel@gnu.org; Thu, 29 Oct 2015 10:27:34 -0400
+Received: by wmff134 with SMTP id f134so25945654wmf.0
+	for <grub-devel@gnu.org>; Thu, 29 Oct 2015 07:27:34 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=subject:to:references:cc:from:message-id:date:user-agent
 	:mime-version:in-reply-to:content-type;
-	bh=tLPwC184NjWbLszKW7fCxVNA3ZGQZ+1rmrZ92mNazzs=;
-	b=BucYLtSgI0sOSPVAB6zZ2zOOeyOySWrc5lrSLQUxyr5tpn/9Xbs6oLEkNNP4GKaKmx
-	HBdV3GlUjmWGzv3MKiGdwTKJO9JV3DsSFfFAallVzM15ffS4kOWWI6jN18KwwvV9TDL8
-	pb74mliCZvh+2rFamYzuTHUvAXg69xdx7BBwGFeioupIry8TcESphv2qiL4BdqC27E5F
-	tUzYoY0uZTPCYzsY7P4f9/agq6+VsvKiIfzllTVSw/SOOPtoHbimXgZHJ5hklnrg5vXT
-	heJ8xblALip1QfRnWoaH/VTYniqbgtUxdgkVRVY9xfDSYWK8JFykWI5zSTQQdTjjm9k6
-	fgEw==
-X-Received: by 10.194.190.19 with SMTP id gm19mr2025086wjc.0.1446120194820;
-	Thu, 29 Oct 2015 05:03:14 -0700 (PDT)
+	bh=7OFWaxiN9+EPJw729mrSXtD/9EEvaEl3rYSUaezIsAs=;
+	b=GgvT9CjPIgxWHZsPxW7ca0vOgxU71gcU7gsWWxQiUqjz5mbbPTFrAqGbhe15vOJA3K
+	I0bdadjy/gZsqrVHBZVd8PMCqvKw5qSEuIbh+Xx6yS2gF00xXy80AZEBtZFbcy9URThZ
+	SndA6mt1Cw2NpvkxWs5WQMcm8Sw5H0DmoGbdoaE71V1A1xy8lP8LOqY5e4XnJ4QY0ZQz
+	V878eE7HqDbjYMz895QmUI+AEdCqRacWTsymwIvLI9Z/dktII5Qu8NvTkl43o/2GjDp/
+	NnggRb0S/+WUHxm/6t3qJLKDTsQC2ixxlxVVZmG5zcVumg55pyk2mW3RtQOyhK3uzdeZ
+	yl+Q==
+X-Received: by 10.28.16.203 with SMTP id 194mr4463312wmq.55.1446128853939;
+	Thu, 29 Oct 2015 07:27:33 -0700 (PDT)
 Received: from ?IPv6:2620:0:105f:fd00:863a:4bff:fe50:abc4?
 	([2620:0:105f:fd00:863a:4bff:fe50:abc4])
 	by smtp.gmail.com with ESMTPSA id
-	s127sm3196415wmb.8.2015.10.29.05.03.13
+	w66sm3793930wme.11.2015.10.29.07.27.32
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Thu, 29 Oct 2015 05:03:13 -0700 (PDT)
-Subject: Re: [PATCH v3 1/4] arm64: Add and export some accessor functions for
-	xen boot
+	Thu, 29 Oct 2015 07:27:33 -0700 (PDT)
+Subject: Re: [PATCH v3 2/4] arm64: Add xen_boot module file
 To: fu.wei@linaro.org, grub-devel@gnu.org, arvidjaar@gmail.com
 References: <=fu.wei@linaro.org>
 	<1437628583-23667-1-git-send-email-fu.wei@linaro.org>
-	<1437628583-23667-2-git-send-email-fu.wei@linaro.org>
+	<1437628583-23667-3-git-send-email-fu.wei@linaro.org>
 From: =?UTF-8?Q?Vladimir_'=cf=86-coder/phcoder'_Serbinenko?=
 	<phcoder@gmail.com>
-Message-ID: <56320AFB.6060305@gmail.com>
-Date: Thu, 29 Oct 2015 13:03:07 +0100
+Message-ID: <56322CCE.905@gmail.com>
+Date: Thu, 29 Oct 2015 15:27:26 +0100
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
 	Icedove/38.3.0
 MIME-Version: 1.0
-In-Reply-To: <1437628583-23667-2-git-send-email-fu.wei@linaro.org>
+In-Reply-To: <1437628583-23667-3-git-send-email-fu.wei@linaro.org>
 Content-Type: multipart/signed; micalg=pgp-sha512;
 	protocol="application/pgp-signature";
-	boundary="jBgTTkdpBqkNNOfLkTLr55l6eouv1Xt1g"
+	boundary="DnsLcsaPKmv2iL1b6V61U8rd8OwXMwRKk"
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:400c:c05::244
+X-Received-From: 2a00:1450:400c:c09::236
 Cc: xen-devel@lists.xensource.com, Ian.Campbell@citrix.com,
 	stefano.stabellini@eu.citrix.com, jcm@redhat.com,
 	leif.lindholm@linaro.org, ryan.harkin@linaro.org,
@@ -68,89 +67,779 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 29 Oct 2015 12:03:18 -0000
+X-List-Received-Date: Thu, 29 Oct 2015 14:27:41 -0000
 
 This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---jBgTTkdpBqkNNOfLkTLr55l6eouv1Xt1g
+--DnsLcsaPKmv2iL1b6V61U8rd8OwXMwRKk
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
+Committed without the xen_module command. Its argument parsing was
+non-trivial and I don't quite get what its intent is. Can you resubmit?
 On 23.07.2015 07:16, fu.wei@linaro.org wrote:
 > From: Fu Wei <fu.wei@linaro.org>
 >=20
-> Add accessor functions of "loaded" flag in
-> grub-core/loader/arm64/linux.c.
+> grub-core/loader/arm64/xen_boot.c
 >=20
-> Export accessor functions of "loaded" flag and
-> grub_linux_get_fdt function in include/grub/arm64/linux.h.
->=20
-> Purpose: Reuse the existing code of devicetree in linux module.
+>   - This adds support for the Xen boot on ARM specification for arm64.
+>   - Introduce xen_hypervisor, xen_linux, xen_initrd and xen_xsm
+>     to load different binaries for xen boot;
+>     Introduce xen_module to load common or custom module for xen boot.
+>   - This Xen boot support is a separated  module for aarch64,
+>     but reuse the existing code of devicetree in linux module.
 >=20
 > Signed-off-by: Fu Wei <fu.wei@linaro.org>
 > ---
->  grub-core/loader/arm64/linux.c | 13 +++++++++++++
->  include/grub/arm64/linux.h     |  6 +++++-
->  2 files changed, 18 insertions(+), 1 deletion(-)
+>  grub-core/Makefile.core.def       |   7 +
+>  grub-core/loader/arm64/xen_boot.c | 685 ++++++++++++++++++++++++++++++=
+++++++++
+>  2 files changed, 692 insertions(+)
 >=20
-> diff --git a/grub-core/loader/arm64/linux.c b/grub-core/loader/arm64/li=
-nux.c
-> index 987f5b9..cf6026e 100644
-> --- a/grub-core/loader/arm64/linux.c
-> +++ b/grub-core/loader/arm64/linux.c
-> @@ -48,6 +48,19 @@ static grub_addr_t initrd_end;
->  static void *loaded_fdt;
->  static void *fdt;
-> =20
-> +/* The accessor functions for "loaded" flag */
-> +int
-> +grub_linux_get_loaded (void)
-> +{
-> +  return loaded;
-> +}
-> +
-> +void
-> +grub_linux_set_loaded (int loaded_flag)
-> +{
-> +  loaded =3D loaded_flag;
-> +}
-> +
-Accessor functions are usually useless in GRUB. We have no public API to
-respect. So it only adds clutter. Also "loaded" flag is static for =D0=B0=
-
-good reason: it's specific to linux.c. I'm going to move fdt part to
-fdt.c and have uniform interface for both linux and xen.
->  static void *
->  get_firmware_fdt (void)
->  {
-> diff --git a/include/grub/arm64/linux.h b/include/grub/arm64/linux.h
-> index 65796d9..20058f3 100644
-> --- a/include/grub/arm64/linux.h
-> +++ b/include/grub/arm64/linux.h
-> @@ -43,10 +43,14 @@ struct grub_arm64_linux_kernel_header
+> diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
+> index a6101de..796f7e9 100644
+> --- a/grub-core/Makefile.core.def
+> +++ b/grub-core/Makefile.core.def
+> @@ -1648,6 +1648,13 @@ module =3D {
 >  };
 > =20
->  /* Declare the functions for getting dtb and checking/booting image */=
-
-> -void *grub_linux_get_fdt (void);
->  grub_err_t grub_arm64_uefi_check_image (struct grub_arm64_linux_kernel=
-_header
->                                          *lh);
->  grub_err_t grub_arm64_uefi_boot_image (grub_addr_t addr, grub_size_t s=
-ize,
->                                         char *args);
-> =20
-> +/* Export the accessor functions for gettin dtb and "loaded" flag */
-> +void EXPORT_FUNC (*grub_linux_get_fdt) (void);
-> +int EXPORT_FUNC (grub_linux_get_loaded) (void);
-> +void EXPORT_FUNC (grub_linux_set_loaded) (int loaded_flag);
+>  module =3D {
+> +  name =3D xen_boot;
+> +  common =3D lib/cmdline.c;
+> +  arm64 =3D loader/arm64/xen_boot.c;
+> +  enable =3D arm64;
+> +};
 > +
-EXPORT_* are necessary only for core. Not for modules.
->  #endif /* ! GRUB_LINUX_CPU_HEADER */
+> +module =3D {
+>    name =3D linux;
+>    x86 =3D loader/i386/linux.c;
+>    xen =3D loader/i386/xen.c;
+> diff --git a/grub-core/loader/arm64/xen_boot.c b/grub-core/loader/arm64=
+/xen_boot.c
+> new file mode 100644
+> index 0000000..33a65dd
+> --- /dev/null
+> +++ b/grub-core/loader/arm64/xen_boot.c
+> @@ -0,0 +1,685 @@
+> +/*
+> + *  GRUB  --  GRand Unified Bootloader
+> + *  Copyright (C) 2014  Free Software Foundation, Inc.
+> + *
+> + *  GRUB is free software: you can redistribute it and/or modify
+> + *  it under the terms of the GNU General Public License as published =
+by
+> + *  the Free Software Foundation, either version 3 of the License, or
+> + *  (at your option) any later version.
+> + *
+> + *  GRUB is distributed in the hope that it will be useful,
+> + *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+> + *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+> + *  GNU General Public License for more details.
+> + *
+> + *  You should have received a copy of the GNU General Public License
+> + *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
+> + */
+> +
+> +#include <grub/cache.h>
+> +#include <grub/charset.h>
+> +#include <grub/command.h>
+> +#include <grub/err.h>
+> +#include <grub/file.h>
+> +#include <grub/fdt.h>
+> +#include <grub/linux.h>
+> +#include <grub/list.h>
+> +#include <grub/loader.h>
+> +#include <grub/misc.h>
+> +#include <grub/mm.h>
+> +#include <grub/types.h>
+> +#include <grub/cpu/linux.h>
+> +#include <grub/efi/efi.h>
+> +#include <grub/efi/pe32.h>	/* required by struct xen_hypervisor_header=
+ */
+> +#include <grub/i18n.h>
+> +#include <grub/lib/cmdline.h>
+> +
+> +GRUB_MOD_LICENSE ("GPLv3+");
+> +
+> +#define XEN_HYPERVISOR_NAME  "xen_hypervisor"
+> +
+> +#define MODULE_DEFAULT_ALIGN  (0x0)
+> +#define MODULE_IMAGE_MIN_ALIGN  MODULE_DEFAULT_ALIGN
+> +#define MODULE_INITRD_MIN_ALIGN  MODULE_DEFAULT_ALIGN
+> +#define MODULE_XSM_MIN_ALIGN  MODULE_DEFAULT_ALIGN
+> +#define MODULE_CUSTOM_MIN_ALIGN  MODULE_DEFAULT_ALIGN
+> +
+> +/* #define MODULE_IMAGE_COMPATIBLE  "xen,linux-image\0xen,module"
+> +#define MODULE_INITRD_COMPATIBLE  "xen,linux-image\0xen,module"
+> +#define MODULE_XSM_COMPATIBLE  "xen,xsm-policy\0xen,module"
+> +#define MODULE_CUSTOM_COMPATIBLE  "xen,module" */
+> +#define MODULE_IMAGE_COMPATIBLE  "multiboot,kernel\0multiboot,module"
+> +#define MODULE_INITRD_COMPATIBLE  "multiboot,ramdisk\0multiboot,module=
+"
+> +#define MODULE_XSM_COMPATIBLE  "xen,xsm-policy\0multiboot,module"
+> +#define MODULE_CUSTOM_COMPATIBLE  "multiboot,module"
+> +
+> +/* This maximum size is defined in Power.org ePAPR V1.1
+> + * https://www.power.org/documentation/epapr-version-1-1/
+> + * 2.2.1.1 Node Name Requirements
+> + * node-name@unit-address
+> + * 31 + 1(@) + 16(64bit address in hex format) + 1(\0) =3D 49
+> + */
+> +#define FDT_NODE_NAME_MAX_SIZE  (49)
+> +
+> +#define ARG_SHIFT(argc, argv) \
+> +  do { \
+> +    (argc)--; \
+> +    (argv)++; \
+> +  } while (0)
+> +
+> +struct compat_string_struct
+> +{
+> +  grub_size_t size;
+> +  const char *compat_string;
+> +};
+> +typedef struct compat_string_struct compat_string_struct_t;
+> +#define FDT_COMPATIBLE(x) {.size =3D sizeof(x), .compat_string =3D (x)=
+}
+> +
+> +enum module_type
+> +{
+> +  MODULE_IMAGE,
+> +  MODULE_INITRD,
+> +  MODULE_XSM,
+> +  MODULE_CUSTOM
+> +};
+> +typedef enum module_type module_type_t;
+> +
+> +struct fdt_node_info
+> +{
+> +  module_type_t type;
+> +
+> +  const char *compat_string;
+> +  grub_size_t compat_string_size;
+> +};
+> +
+> +struct xen_hypervisor_header
+> +{
+> +  struct grub_arm64_linux_kernel_header efi_head;
+> +
+> +  /* This is always PE\0\0.  */
+> +  grub_uint8_t signature[GRUB_PE32_SIGNATURE_SIZE];
+> +  /* The COFF file header.  */
+> +  struct grub_pe32_coff_header coff_header;
+> +  /* The Optional header.  */
+> +  struct grub_pe64_optional_header optional_header;
+> +};
+> +
+> +struct xen_boot_binary
+> +{
+> +  struct xen_boot_binary *next;
+> +  struct xen_boot_binary **prev;
+> +  const char *name;
+> +
+> +  grub_addr_t start;
+> +  grub_size_t size;
+> +  grub_size_t align;
+> +
+> +  char *cmdline;
+> +  int cmdline_size;
+> +
+> +  struct fdt_node_info node_info;
+> +};
+> +
+> +static grub_dl_t my_mod;
+> +
+> +static struct xen_boot_binary *xen_hypervisor;
+> +static struct xen_boot_binary *module_head;
+> +static const grub_size_t module_default_align[] =3D {
+> +  MODULE_IMAGE_MIN_ALIGN,
+> +  MODULE_INITRD_MIN_ALIGN,
+> +  MODULE_XSM_MIN_ALIGN,
+> +  MODULE_CUSTOM_MIN_ALIGN
+> +};
+> +
+> +static void *xen_boot_fdt;
+> +static const compat_string_struct_t default_compat_string[] =3D {
+> +  FDT_COMPATIBLE (MODULE_IMAGE_COMPATIBLE),
+> +  FDT_COMPATIBLE (MODULE_INITRD_COMPATIBLE),
+> +  FDT_COMPATIBLE (MODULE_XSM_COMPATIBLE),
+> +  FDT_COMPATIBLE (MODULE_CUSTOM_COMPATIBLE)
+> +};
+> +
+> +static __inline grub_addr_t
+> +xen_boot_address_align (grub_addr_t start, grub_size_t align)
+> +{
+> +  return (align ? (ALIGN_UP (start, align)) : start);
+> +}
+> +
+> +/* Parse the option of xen_module command. For now, we support
+> +   (1) --type <the compatible stream>
+> +   We also set up the type of module in this function.
+> +   If there are some "--type" options in the command line,
+> +   we make a custom compatible stream in this function. */
+> +static grub_err_t
+> +set_module_type (grub_command_t cmd, struct xen_boot_binary *module,
+> +		 int argc, char *argv[], int *file_name_index)
+> +{
+> +  char **compat_string_temp_array;
+> +  grub_size_t total_size =3D 0;
+> +  int num_types =3D 0, i;
+> +  char *temp =3D NULL;
+> +
+> +  *file_name_index =3D 0;
+> +
+> +  if (!grub_strcmp (cmd->name, "xen_linux"))
+> +    module->node_info.type =3D MODULE_IMAGE;
+> +  else if (!grub_strcmp (cmd->name, "xen_initrd"))
+> +    module->node_info.type =3D MODULE_INITRD;
+> +  else if (!grub_strcmp (cmd->name, "xen_xsm"))
+> +    module->node_info.type =3D MODULE_XSM;
+> +  else if (!grub_strcmp (cmd->name, "xen_module"))
+> +    module->node_info.type =3D MODULE_CUSTOM;
+> +
+> +  /* if there are some options we need to process. */
+> +  if (module->node_info.type =3D=3D MODULE_CUSTOM)
+> +    {
+> +      compat_string_temp_array =3D
+> +	(char **) grub_zalloc (sizeof (char *) * argc);
+> +      if (!compat_string_temp_array)
+> +	return grub_errno;
+> +      /* the module type is set by "--type"(MODULE_CUSTOM) */
+> +      while (argc > 2 && !grub_strcmp (argv[0], "--type"))
+> +	{
+> +	  module->node_info.type =3D MODULE_CUSTOM;
+> +	  ARG_SHIFT (argc, argv);
+> +	  total_size +=3D grub_strlen (argv[0]) + 1;
+> +	  compat_string_temp_array[num_types++] =3D argv[0];
+> +	  ARG_SHIFT (argc, argv);
+> +	  (*file_name_index) +=3D 2;
+> +	}
+> +
+> +      if (total_size)
+> +	{
+> +	  module->node_info.compat_string =3D temp =3D
+> +	    (char *) grub_zalloc (total_size);
+> +	  if (!temp)
+> +	    {
+> +	      grub_free (compat_string_temp_array);
+> +	      return grub_errno;
+> +	    }
+> +
+> +	  module->node_info.compat_string_size =3D total_size;
+> +	  for (i =3D 0; num_types > 0; num_types--, i++, temp++)
+> +	    {
+> +	      grub_strcpy (temp, compat_string_temp_array[i]);
+> +	      temp +=3D grub_strlen (compat_string_temp_array[i]);
+> +	    }
+> +	}
+> +      else
+> +	{
+> +	  module->node_info.compat_string =3D
+> +	    default_compat_string[MODULE_CUSTOM].compat_string;
+> +	  module->node_info.compat_string_size =3D
+> +	    default_compat_string[MODULE_CUSTOM].size;
+> +	}
+> +
+> +      grub_free (compat_string_temp_array);
+> +    }
+> +
+> +  return GRUB_ERR_NONE;
+> +}
+> +
+> +static grub_err_t
+> +prepare_xen_hypervisor_params (void)
+> +{
+> +  int chosen_node =3D 0;
+> +  int retval;
+> +
+> +  xen_boot_fdt =3D grub_linux_get_fdt ();
+> +  if (!xen_boot_fdt)
+> +    return grub_error (GRUB_ERR_IO, "failed to get FDT");
+> +
+> +  chosen_node =3D grub_fdt_find_subnode (xen_boot_fdt, 0, "chosen");
+> +  if (chosen_node < 0)
+> +    chosen_node =3D grub_fdt_add_subnode (xen_boot_fdt, 0, "chosen");
+> +  if (chosen_node < 1)
+> +    return grub_error (GRUB_ERR_IO, "failed to get chosen node in FDT"=
+);
+> +
+> +  grub_dprintf ("xen_loader",
+> +		"Xen Hypervisor cmdline : %s @ %p size:%d\n",
+> +		xen_hypervisor->cmdline, xen_hypervisor->cmdline,
+> +		xen_hypervisor->cmdline_size);
+> +
+> +  retval =3D grub_fdt_set_prop (xen_boot_fdt, chosen_node, "bootargs",=
+
+> +			      xen_hypervisor->cmdline,
+> +			      xen_hypervisor->cmdline_size);
+> +  if (retval)
+> +    return grub_error (GRUB_ERR_IO, "failed to install/update FDT");
+> +
+> +  return GRUB_ERR_NONE;
+> +}
+> +
+> +static grub_err_t
+> +prepare_xen_module_params (struct xen_boot_binary *module)
+> +{
+> +  int retval, chosen_node =3D 0, module_node =3D 0;
+> +  char module_name[FDT_NODE_NAME_MAX_SIZE];
+> +
+> +  retval =3D grub_snprintf (module_name, FDT_NODE_NAME_MAX_SIZE, "modu=
+le@%lx",
+> +			  xen_boot_address_align (module->start,
+> +						  module->align));
+> +  grub_dprintf ("xen_loader", "Module node name %s \n", module_name);
+> +
+> +  if (retval < (int) sizeof ("module@"))
+> +    return grub_error (GRUB_ERR_IO, N_("failed to get FDT"));
+> +
+> +  chosen_node =3D grub_fdt_find_subnode (xen_boot_fdt, 0, "chosen");
+> +  if (chosen_node < 0)
+> +    chosen_node =3D grub_fdt_add_subnode (xen_boot_fdt, 0, "chosen");
+> +  if (chosen_node < 1)
+> +    return grub_error (GRUB_ERR_IO, "failed to get chosen node in FDT"=
+);
+> +
+> +  module_node =3D
+> +    grub_fdt_find_subnode (xen_boot_fdt, chosen_node, module_name);
+> +  if (module_node < 0)
+> +    module_node =3D
+> +      grub_fdt_add_subnode (xen_boot_fdt, chosen_node, module_name);
+> +
+> +  retval =3D grub_fdt_set_prop (xen_boot_fdt, module_node, "compatible=
+",
+> +			      module->node_info.compat_string,
+> +			      (grub_uint32_t) module->
+> +			      node_info.compat_string_size);
+> +  if (retval)
+> +    return grub_error (GRUB_ERR_IO, N_("failed to update FDT"));
+> +
+> +  grub_dprintf ("xen_loader", "Module %s compatible =3D %s size =3D 0x=
+%lx\n",
+> +		module->name, module->node_info.compat_string,
+> +		module->node_info.compat_string_size);
+> +
+> +  retval =3D grub_fdt_set_reg64 (xen_boot_fdt, module_node,
+> +			       xen_boot_address_align (module->start,
+> +						       module->align),
+> +			       module->size);
+> +  if (retval)
+> +    return grub_error (GRUB_ERR_IO, N_("failed to update FDT"));
+> +
+> +  if (module->cmdline && module->cmdline_size > 0)
+> +    {
+> +      grub_dprintf ("xen_loader",
+> +		    "Module %s cmdline : %s @ %p size:%d\n", module->name,
+> +		    module->cmdline, module->cmdline, module->cmdline_size);
+> +
+> +      retval =3D grub_fdt_set_prop (xen_boot_fdt, module_node, "bootar=
+gs",
+> +				  module->cmdline, module->cmdline_size + 1);
+> +      if (retval)
+> +	return grub_error (GRUB_ERR_IO, "failed to update FDT");
+> +    }
+> +  else
+> +    {
+> +      grub_dprintf ("xen_loader", "Module %s has not bootargs!\n",
+> +		    module->name);
+> +    }
+> +
+> +  return GRUB_ERR_NONE;
+> +}
+> +
+> +static grub_err_t
+> +install_all_params (void)
+> +{
+> +  grub_efi_guid_t fdt_guid =3D GRUB_EFI_DEVICE_TREE_GUID;
+> +  grub_efi_boot_services_t *b;
+> +  grub_efi_status_t status;
+> +
+> +  b =3D grub_efi_system_table->boot_services;
+> +  status =3D b->install_configuration_table (&fdt_guid, xen_boot_fdt);=
+
+> +  if (status !=3D GRUB_EFI_SUCCESS)
+> +    return grub_error (GRUB_ERR_IO, "failed to install FDT");
+> +
+> +  grub_dprintf ("xen_loader",
+> +		"Installed/updated FDT configuration table @ %p\n",
+> +		xen_boot_fdt);
+> +
+> +  return GRUB_ERR_NONE;
+> +}
+> +
+> +static grub_err_t
+> +clean_all_params (void)
+> +{
+> +  if (xen_boot_fdt)
+> +    {
+> +      grub_efi_free_pages ((grub_efi_physical_address_t) xen_boot_fdt,=
+
+> +			   BYTES_TO_PAGES (grub_fdt_get_totalsize
+> +					   (xen_boot_fdt)));
+> +      xen_boot_fdt =3D NULL;
+> +    }
+> +
+> +  return GRUB_ERR_NONE;
+> +}
+> +
+> +static grub_err_t
+> +finalize_params_xen_boot (void)
+> +{
+> +  struct xen_boot_binary *module;
+> +
+> +  if (xen_hypervisor)
+> +    {
+> +      if (prepare_xen_hypervisor_params () !=3D GRUB_ERR_NONE)
+> +	goto fail;
+> +    }
+> +  else
+> +    {
+> +      grub_dprintf ("xen_loader", "Failed to get Xen Hypervisor info!\=
+n");
+> +      goto fail;
+> +    }
+> +
+> +  /* Set module params info */
+> +  FOR_LIST_ELEMENTS (module, module_head)
+> +  {
+> +    if (module->start && module->size > 0)
+> +      {
+> +	grub_dprintf ("xen_loader", "Module %s @ 0x%lx size:0x%lx\n",
+> +		      module->name,
+> +		      xen_boot_address_align (module->start, module->align),
+> +		      module->size);
+> +	if (prepare_xen_module_params (module) !=3D GRUB_ERR_NONE)
+> +	  goto fail;
+> +      }
+> +    else
+> +      {
+> +	grub_dprintf ("xen_loader", "Module info error: %s!\n", module->name)=
+;
+> +	goto fail;
+> +      }
+> +  }
+> +
+> +  if (install_all_params () =3D=3D GRUB_ERR_NONE)
+> +    return GRUB_ERR_NONE;
+> +
+> +fail:
+> +  clean_all_params ();
+> +
+> +  return grub_error (GRUB_ERR_IO, "failed to install/update FDT");
+> +}
+> +
+> +
+> +static grub_err_t
+> +xen_boot (void)
+> +{
+> +  grub_err_t err =3D finalize_params_xen_boot ();
+> +  if (err)
+> +    return err;
+> +
+> +  return grub_arm64_uefi_boot_image (xen_hypervisor->start,
+> +				     xen_hypervisor->size,
+> +				     xen_hypervisor->cmdline);
+> +}
+> +
+> +static void
+> +single_binary_unload (struct xen_boot_binary *binary)
+> +{
+> +  if (!binary)
+> +    return;
+> +
+> +  if (binary->start && binary->size > 0)
+> +    {
+> +      grub_efi_free_pages ((grub_efi_physical_address_t) binary->start=
+,
+> +			   BYTES_TO_PAGES (binary->size + binary->align));
+> +    }
+> +
+> +  if (binary->cmdline && binary->cmdline_size > 0)
+> +    {
+> +      grub_free (binary->cmdline);
+> +      grub_dprintf ("xen_loader",
+> +		    "Module %s cmdline memory free @ %p size: %d\n",
+> +		    binary->name, binary->cmdline, binary->cmdline_size);
+> +    }
+> +
+> +  if (binary->node_info.type =3D=3D MODULE_CUSTOM)
+> +    grub_free ((void *) binary->node_info.compat_string);
+> +
+> +  if (grub_strcmp (binary->name, XEN_HYPERVISOR_NAME))
+> +    grub_list_remove (GRUB_AS_LIST (binary));
+> +
+> +  grub_dprintf ("xen_loader",
+> +		"Module %s struct memory free @ %p size: 0x%lx\n",
+> +		binary->name, binary, sizeof (binary));
+> +  grub_free (binary);
+> +
+> +  return;
+> +}
+> +
+> +static void
+> +all_binaries_unload (void)
+> +{
+> +  struct xen_boot_binary *binary;
+> +
+> +  FOR_LIST_ELEMENTS (binary, module_head)
+> +  {
+> +    single_binary_unload (binary);
+> +  }
+> +
+> +  if (xen_hypervisor)
+> +    single_binary_unload (xen_hypervisor);
+> +
+> +  return;
+> +}
+> +
+> +static grub_err_t
+> +xen_unload (void)
+> +{
+> +  grub_linux_set_loaded (0);
+> +  all_binaries_unload ();
+> +  clean_all_params ();
+> +  grub_dl_unref (my_mod);
+> +
+> +  return GRUB_ERR_NONE;
+> +}
+> +
+> +static void
+> +xen_boot_binary_load (struct xen_boot_binary *binary, grub_file_t file=
+,
+> +		      int argc, char *argv[])
+> +{
+> +  binary->size =3D grub_file_size (file);
+> +  grub_dprintf ("xen_loader", "Xen_boot %s file size: 0x%lx\n",
+> +		binary->name, binary->size);
+> +
+> +  binary->start =3D (grub_addr_t) grub_efi_allocate_pages (0,
+> +							 (BYTES_TO_PAGES
+> +							  (binary->size +
+> +							   binary->align)));
+> +  if (!binary->start)
+> +    {
+> +      grub_error (GRUB_ERR_OUT_OF_MEMORY, N_("out of memory"));
+> +      return;
+> +    }
+> +
+> +  grub_dprintf ("xen_loader", "Xen_boot %s numpages: 0x%lx\n",
+> +		binary->name, BYTES_TO_PAGES (binary->size + binary->align));
+> +
+> +  if (grub_file_read (file, (void *) xen_boot_address_align (binary->s=
+tart,
+> +							     binary->align),
+> +		      binary->size) !=3D (grub_ssize_t) binary->size)
+> +    {
+> +      single_binary_unload (binary);
+> +      grub_error (GRUB_ERR_BAD_OS, N_("premature end of file %s"), arg=
+v[0]);
+> +      return;
+> +    }
+> +
+> +  if (argc > 1)
+> +    {
+> +      binary->cmdline_size =3D grub_loader_cmdline_size (argc - 1, arg=
+v + 1);
+> +      binary->cmdline =3D grub_zalloc (binary->cmdline_size);
+> +      if (!binary->cmdline)
+> +	{
+> +	  single_binary_unload (binary);
+> +	  grub_error (GRUB_ERR_OUT_OF_MEMORY, N_("out of memory"));
+> +	  return;
+> +	}
+> +      grub_create_loader_cmdline (argc - 1, argv + 1, binary->cmdline,=
+
+> +				  binary->cmdline_size);
+> +      grub_dprintf ("xen_loader",
+> +		    "Xen_boot %s cmdline @ %p %s, size: %d\n", binary->name,
+> +		    binary->cmdline, binary->cmdline, binary->cmdline_size);
+> +    }
+> +  else
+> +    {
+> +      binary->cmdline_size =3D 0;
+> +      binary->cmdline =3D NULL;
+> +    }
+> +
+> +  grub_errno =3D GRUB_ERR_NONE;
+> +  return;
+> +}
+> +
+> +static grub_err_t
+> +grub_cmd_xen_module (grub_command_t cmd, int argc, char *argv[])
+> +{
+> +
+> +  struct xen_boot_binary *module =3D NULL;
+> +  int file_name_index =3D 0;
+> +  grub_file_t file =3D 0;
+> +
+> +  if (!argc)
+> +    {
+> +      grub_error (GRUB_ERR_BAD_ARGUMENT, N_("filename expected"));
+> +      goto fail;
+> +    }
+> +
+> +  if (!grub_linux_get_loaded ())
+> +    {
+> +      grub_error (GRUB_ERR_BAD_ARGUMENT,
+> +		  N_("you need to load the Xen Hypervisor first"));
+> +      goto fail;
+> +    }
+> +
+> +  module =3D
+> +    (struct xen_boot_binary *) grub_zalloc (sizeof (struct xen_boot_bi=
+nary));
+> +  if (!module)
+> +    return grub_errno;
+> +
+> +  /* process all the options and get module type */
+> +  if (set_module_type (cmd, module, argc, argv, &file_name_index) !=3D=
+
+> +      GRUB_ERR_NONE)
+> +    goto fail;
+> +  switch (module->node_info.type)
+> +    {
+> +    case MODULE_IMAGE:
+> +    case MODULE_INITRD:
+> +    case MODULE_XSM:
+> +      module->node_info.compat_string =3D
+> +	default_compat_string[module->node_info.type].compat_string;
+> +      module->node_info.compat_string_size =3D
+> +	default_compat_string[module->node_info.type].size;
+> +      break;
+> +
+> +    case MODULE_CUSTOM:
+> +      /* we have set the node_info in set_module_type */
+> +      break;
+> +
+> +    default:
+> +      return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("invalid argument")=
+);
+> +    }
+> +  module->name =3D module->node_info.compat_string;
+> +  module->align =3D module_default_align[module->node_info.type];
+> +
+> +  grub_dprintf ("xen_loader", "Init %s module and node info:\n"
+> +		"compatible %s\ncompat_string_size 0x%lx\n",
+> +		module->name, module->node_info.compat_string,
+> +		module->node_info.compat_string_size);
+> +
+> +  file =3D grub_file_open (argv[file_name_index]);
+> +  if (!file)
+> +    goto fail;
+> +
+> +  xen_boot_binary_load (module, file, argc - file_name_index,
+> +			argv + file_name_index);
+> +  if (grub_errno =3D=3D GRUB_ERR_NONE)
+> +    grub_list_push (GRUB_AS_LIST_P (&module_head), GRUB_AS_LIST (modul=
+e));
+> +
+> +fail:
+> +  if (file)
+> +    grub_file_close (file);
+> +  if (grub_errno !=3D GRUB_ERR_NONE)
+> +    single_binary_unload (module);
+> +
+> +  return grub_errno;
+> +}
+> +
+> +static grub_err_t
+> +grub_cmd_xen_hypervisor (grub_command_t cmd __attribute__ ((unused)),
+> +			 int argc, char *argv[])
+> +{
+> +  struct xen_hypervisor_header sh;
+> +  grub_file_t file =3D NULL;
+> +
+> +  grub_dl_ref (my_mod);
+> +
+> +  if (!argc)
+> +    {
+> +      grub_error (GRUB_ERR_BAD_ARGUMENT, N_("filename expected"));
+> +      goto fail;
+> +    }
+> +
+> +  file =3D grub_file_open (argv[0]);
+> +  if (!file)
+> +    goto fail;
+> +
+> +  if (grub_file_read (file, &sh, sizeof (sh)) !=3D (long) sizeof (sh))=
+
+> +    goto fail;
+> +  if (grub_arm64_uefi_check_image
+> +      ((struct grub_arm64_linux_kernel_header *) &sh) !=3D GRUB_ERR_NO=
+NE)
+> +    goto fail;
+> +  grub_file_seek (file, 0);
+> +
+> +  /* if another module has called grub_loader_set,
+> +     we need to make sure that another module is unloaded properly */
+> +  grub_loader_unset ();
+> +
+> +  xen_hypervisor =3D
+> +    (struct xen_boot_binary *) grub_zalloc (sizeof (struct xen_boot_bi=
+nary));
+> +  if (!xen_hypervisor)
+> +    return grub_errno;
+> +
+> +  xen_hypervisor->name =3D XEN_HYPERVISOR_NAME;
+> +  xen_hypervisor->align =3D (grub_size_t) sh.optional_header.section_a=
+lignment;
+> +
+> +  xen_boot_binary_load (xen_hypervisor, file, argc, argv);
+> +  if (grub_errno =3D=3D GRUB_ERR_NONE)
+> +    {
+> +      grub_loader_set (xen_boot, xen_unload, 0);
+> +      grub_linux_set_loaded (1);
+> +    }
+> +
+> +fail:
+> +  if (file)
+> +    grub_file_close (file);
+> +  if (grub_errno !=3D GRUB_ERR_NONE)
+> +    {
+> +      grub_linux_set_loaded (0);
+> +      all_binaries_unload ();
+> +      grub_dl_unref (my_mod);
+> +    }
+> +
+> +  return grub_errno;
+> +}
+> +
+> +static grub_command_t cmd_xen_hypervisor, cmd_xen_module;
+> +static grub_command_t cmd_xen_linux, cmd_xen_initrd, cmd_xen_xsm;
+> +
+> +GRUB_MOD_INIT (xen_boot)
+> +{
+> +  cmd_xen_hypervisor =3D
+> +    grub_register_command ("xen_hypervisor", grub_cmd_xen_hypervisor, =
+0,
+> +			   N_("Load a xen hypervisor."));
+> +  cmd_xen_linux =3D
+> +    grub_register_command ("xen_linux", grub_cmd_xen_module, 0,
+> +			   N_("Load a xen linux kernel for dom0."));
+> +  cmd_xen_initrd =3D
+> +    grub_register_command ("xen_initrd", grub_cmd_xen_module, 0,
+> +			   N_("Load a xen initrd for dom0."));
+> +  cmd_xen_xsm =3D
+> +    grub_register_command ("xen_xsm", grub_cmd_xen_module, 0,
+> +			   N_("Load a xen security module."));
+> +  cmd_xen_module =3D
+> +    grub_register_command ("xen_module", grub_cmd_xen_module, 0,
+> +			   N_("Load a xen module."));
+> +  my_mod =3D mod;
+> +}
+> +
+> +GRUB_MOD_FINI (xen_boot)
+> +{
+> +  grub_unregister_command (cmd_xen_hypervisor);
+> +  grub_unregister_command (cmd_xen_linux);
+> +  grub_unregister_command (cmd_xen_initrd);
+> +  grub_unregister_command (cmd_xen_xsm);
+> +  grub_unregister_command (cmd_xen_module);
+> +}
 >=20
 
 
 
---jBgTTkdpBqkNNOfLkTLr55l6eouv1Xt1g
+--DnsLcsaPKmv2iL1b6V61U8rd8OwXMwRKk
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="signature.asc"
@@ -158,10 +847,10 @@ Content-Disposition: attachment; filename="signature.asc"
 -----BEGIN PGP SIGNATURE-----
 Version: GnuPG v2
 
-iF4EAREKAAYFAlYyCwAACgkQmBXlbbo5nOtWlgD+Oh2LvR8twmMSF1zp0wAZx7os
-R2sDojwnZWxgAcF2AZUBAKtfx0A6dZnfBO6Tvcy/OHJzQ9QnIN/LlYGHt962Cy90
-=6mTe
+iF4EAREKAAYFAlYyLM4ACgkQmBXlbbo5nOsKuwD+JnryWBzWDaIurHLYdQC6UbBI
+yE++MKTz6yBL2EaA5r8BAKmUdUcqoWmOoHFy8jyyX37+7K0YdCUwlvHdezZ8FdCk
+=8HF1
 -----END PGP SIGNATURE-----
 
---jBgTTkdpBqkNNOfLkTLr55l6eouv1Xt1g--
+--DnsLcsaPKmv2iL1b6V61U8rd8OwXMwRKk--
 
