@@ -1,36 +1,56 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ZroVc-0001fH-2E
-	for mharc-grub-devel@gnu.org; Thu, 29 Oct 2015 10:48:56 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:34191)
+	id 1Zrot6-0007uM-Q9
+	for mharc-grub-devel@gnu.org; Thu, 29 Oct 2015 11:13:12 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:40200)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1ZroVY-0001eh-Hl
-	for grub-devel@gnu.org; Thu, 29 Oct 2015 10:48:53 -0400
+	(envelope-from <phcoder@gmail.com>) id 1Zrot3-0007pw-NH
+	for grub-devel@gnu.org; Thu, 29 Oct 2015 11:13:10 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1ZroVU-0005mW-7z
-	for grub-devel@gnu.org; Thu, 29 Oct 2015 10:48:52 -0400
-Received: from boksu.net-space.pl ([185.15.1.105]:54171)
+	(envelope-from <phcoder@gmail.com>) id 1Zrot2-00049j-Ro
+	for grub-devel@gnu.org; Thu, 29 Oct 2015 11:13:09 -0400
+Received: from mail-wm0-x22e.google.com ([2a00:1450:400c:c09::22e]:35510)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1ZroVT-0005m8-Sm
-	for grub-devel@gnu.org; Thu, 29 Oct 2015 10:48:48 -0400
-Received: (from localhost user: 'dkiper' uid#4000 fake: STDIN
-	(dkiper@boksu.net-space.pl)) by router-fw-old.local.net-space.pl
-	id S1323757AbbJ2Osq (ORCPT <rfc822;grub-devel@gnu.org>);
-	Thu, 29 Oct 2015 15:48:46 +0100
-Date: Thu, 29 Oct 2015 15:48:46 +0100
-From: Daniel Kiper <dkiper@net-space.pl>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH 1/3] ieee1275: ofdisk dangling pointer
-Message-ID: <20151029144846.GA8476@router-fw-old.local.net-space.pl>
-References: <1671671c705298f7d6e8c7e79805564b3b662548.1445895272.git.eric.snowberg@oracle.com>
-Mime-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <1671671c705298f7d6e8c7e79805564b3b662548.1445895272.git.eric.snowberg@oracle.com>
-User-Agent: Mutt/1.3.28i
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 185.15.1.105
-Cc: john.haxby@oracle.com, jose.marchesi@oracle.com, karl.volz@oracle.com,
-	allen.pais@oracle.com
+	(envelope-from <phcoder@gmail.com>) id 1Zrot2-00049d-Le
+	for grub-devel@gnu.org; Thu, 29 Oct 2015 11:13:08 -0400
+Received: by wmll128 with SMTP id l128so26676179wml.0
+	for <grub-devel@gnu.org>; Thu, 29 Oct 2015 08:13:08 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=subject:to:references:from:message-id:date:user-agent:mime-version
+	:in-reply-to:content-type;
+	bh=9Wp0FOC38wEi7diIXYVrxtyYte+o+lQpUuQydy0IoDk=;
+	b=zJo4iezUqWatDWmM3mD/aT6dpCboS9LRotIRsWhMQSNBqrGl0CudmH55fWE8jOEg/0
+	ifeQopgmTFVUcHNhsM0yD3ySTu34FzjHtkGE6ceLJXvFK7Kj09nRWgxKD0VspAjcdO3z
+	C3NBqkXJPGHakkDArqKWxS70MqoVDTpIBzgI7zizyH0qtx25GdlE/mTldWvHuCFnJvW1
+	ugiJW9TETNhLotI4zac14D/9SQWy4ENy7Q+DR69qNKiqwWGMYyW1cVNYQcDouKCcsRfK
+	2OiRsKW0XZ6dIG6ywHwXf/ilcizcuzaoVno53k76XNcYYxCHv3I9KTR1e75MzmfZPHPw
+	cGQw==
+X-Received: by 10.28.170.196 with SMTP id t187mr8062222wme.1.1446131588003;
+	Thu, 29 Oct 2015 08:13:08 -0700 (PDT)
+Received: from ?IPv6:2620:0:105f:fd00:863a:4bff:fe50:abc4?
+	([2620:0:105f:fd00:863a:4bff:fe50:abc4])
+	by smtp.gmail.com with ESMTPSA id t20sm9639206wme.0.2015.10.29.08.13.05
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Thu, 29 Oct 2015 08:13:06 -0700 (PDT)
+Subject: Re: Be File System identified as bfs
+To: The development of GNU GRUB <grub-devel@gnu.org>,
+	Andrei Borzenkov <arvidjaar@gmail.com>
+References: <CACRch+Y1Y5gAkwAZ62m9qWp84cxfwd8Y_3zmrc-18u5NUDTzLg@mail.gmail.com>
+	<20150728213024.21f27a1f@opensuse.site>
+	<CACRch+bWm=pOqksEsDa2Cdi4G17M0iMJ_9kFuH-BhemWB00dpg@mail.gmail.com>
+From: =?UTF-8?Q?Vladimir_'=cf=86-coder/phcoder'_Serbinenko?=
+	<phcoder@gmail.com>
+Message-ID: <5632377A.9000909@gmail.com>
+Date: Thu, 29 Oct 2015 16:12:58 +0100
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
+	Icedove/38.3.0
+MIME-Version: 1.0
+In-Reply-To: <CACRch+bWm=pOqksEsDa2Cdi4G17M0iMJ_9kFuH-BhemWB00dpg@mail.gmail.com>
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="8G9paw1WLdpmN51jCS0osnhJavLstKEKe"
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2a00:1450:400c:c09::22e
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -43,20 +63,35 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 29 Oct 2015 14:48:54 -0000
+X-List-Received-Date: Thu, 29 Oct 2015 15:13:10 -0000
 
-On Mon, Oct 26, 2015 at 05:43:36PM -0400, Eric Snowberg wrote:
-> Within commit: 87ec3b7fa9061f470616ed927fc140e995831c00 -
-> "Don't continue to query block-size if disk doesn't have it.???
-> a dangling pointer was introduced.
->
-> Fix dangling pointer issue in grub_ofdisk_open where devpath is freed
-> and then used again within the call to grub_ofdisk_get_block_size. This
-> solves many memory corruption issues we were seeing.
->
-> Signed-off-by: Eric Snowberg <eric.snowberg@oracle.com>
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+--8G9paw1WLdpmN51jCS0osnhJavLstKEKe
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Please CC me too if you repost patches on grub-devel.
 
-Daniel
+> As you can see, it thinks /dev/sda6 a 'bfs' partition, causing script
+> 83haiku to fail.
+>=20
+12	befs|befs_be) debug "$partition is a BeFS partition" ;;
+Looks like this is a simple one-line change. befs|befs_be is a name used
+by old driver which had to be removed
+
+
+
+--8G9paw1WLdpmN51jCS0osnhJavLstKEKe
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v2
+
+iF4EAREKAAYFAlYyN3oACgkQmBXlbbo5nOsgUAD/cjzIUtLcPBL8+voSHIhxWKwK
+z67xfLZnbQmdmbeN3TcA/iiZB3lNFOYOP3uuicvBhiIOVuw+AFNCxOEkiHd40aGe
+=FkFq
+-----END PGP SIGNATURE-----
+
+--8G9paw1WLdpmN51jCS0osnhJavLstKEKe--
 
