@@ -1,49 +1,51 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ZriuI-0005j9-BV
-	for mharc-grub-devel@gnu.org; Thu, 29 Oct 2015 04:50:02 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:53101)
+	id 1Zrkx2-00033M-W1
+	for mharc-grub-devel@gnu.org; Thu, 29 Oct 2015 07:01:01 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:59357)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1ZriuF-0005iy-7B
-	for grub-devel@gnu.org; Thu, 29 Oct 2015 04:50:00 -0400
+	(envelope-from <prvs=737fe98b8=Stefano.Stabellini@citrix.com>)
+	id 1Zrkwz-00033A-Ic
+	for grub-devel@gnu.org; Thu, 29 Oct 2015 07:00:58 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1ZriuD-0004hr-TZ
-	for grub-devel@gnu.org; Thu, 29 Oct 2015 04:49:59 -0400
-Received: from mail-wm0-x229.google.com ([2a00:1450:400c:c09::229]:38156)
+	(envelope-from <prvs=737fe98b8=Stefano.Stabellini@citrix.com>)
+	id 1Zrkwv-0004ua-HH
+	for grub-devel@gnu.org; Thu, 29 Oct 2015 07:00:57 -0400
+Received: from smtp02.citrix.com ([66.165.176.63]:52277)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>)
-	id 1ZriuA-0004hO-Q6; Thu, 29 Oct 2015 04:49:55 -0400
-Received: by wmeg8 with SMTP id g8so20757931wme.1;
-	Thu, 29 Oct 2015 01:49:54 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:cc:content-type;
-	bh=dfAOdFZQSxQJ6rQEl0BGh6X3Ys2PM+0uHIJDAJLEoGQ=;
-	b=pzmGSex1x8ZxrYPr7KdQOzNbtdDhVuIB2wxLA7neYnUnvSo9FatAOSugIsEF02QmV8
-	W7HRFb0f39D8ZZc7J4+hP7II2Ru7MpPe9DXXl/bDXy1bnP0ke/zCfY8q1/Ue7Lokrx6Z
-	hKFmvzsRv3UnXj03NtmwoqaxguO3bd9Cx1YgFHGqB+07F5YRl5AZ8rjLyLHzhXpqln2B
-	C+L7fAychShjVWFDH3fVeFkEyMjrRUPhRtHQNLqIgY2m43/4Kyi12Uz3IlHEUAgUpiFI
-	y3e8XHSbPxGflpvPV667QDBEBoI7Vy1WkXDLVjN/IVHjNuMrMoY+UYeWoOmG4ZzFp07H
-	oHXQ==
+	(envelope-from <prvs=737fe98b8=Stefano.Stabellini@citrix.com>)
+	id 1Zrkwv-0004uL-AT
+	for grub-devel@gnu.org; Thu, 29 Oct 2015 07:00:53 -0400
+X-IronPort-AV: E=Sophos;i="5.20,213,1444694400"; d="scan'208";a="314283176"
+Date: Thu, 29 Oct 2015 11:00:27 +0000
+From: Stefano Stabellini <stefano.stabellini@eu.citrix.com>
+X-X-Sender: sstabellini@kaball.uk.xensource.com
+To: Fu Wei <fu.wei@linaro.org>
+Subject: Re: [PATCH v3 0/4] arm64: Add Xen boot support (via fdt)
+In-Reply-To: <CADyBb7sCKP1XjyBbx-9j5s7Dh9XqkdxPorAOgfHJhs3PJ=-m8g@mail.gmail.com>
+Message-ID: <alpine.DEB.2.02.1510291059240.15801@kaball.uk.xensource.com>
+References: <=fu.wei@linaro.org>
+	<1437628583-23667-1-git-send-email-fu.wei@linaro.org>
+	<CADyBb7uXHPTHob=UTCbZ=zxKDZxycg3YM+PFu2nnn4D=Mo5a=w@mail.gmail.com>
+	<CADyBb7vSU-So9+eGZNGOzg+SE8KpkmHCAwmkf1dCNnaa+tHQBg@mail.gmail.com>
+	<alpine.DEB.2.02.1509301522450.14155@kaball.uk.xensource.com>
+	<CADyBb7sCKP1XjyBbx-9j5s7Dh9XqkdxPorAOgfHJhs3PJ=-m8g@mail.gmail.com>
+User-Agent: Alpine 2.02 (DEB 1266 2009-07-14)
 MIME-Version: 1.0
-X-Received: by 10.28.23.206 with SMTP id 197mr2361520wmx.88.1446108594010;
-	Thu, 29 Oct 2015 01:49:54 -0700 (PDT)
-Received: by 10.27.75.146 with HTTP; Thu, 29 Oct 2015 01:49:53 -0700 (PDT)
-Received: by 10.27.75.146 with HTTP; Thu, 29 Oct 2015 01:49:53 -0700 (PDT)
-In-Reply-To: <7ab66cbf8914b180e21f424fdffbf24b@riseup.net>
-References: <b6cd059bd3d21b0b1bdad3ba59a0bdab@riseup.net>
-	<CAEaD8JMdVXgY3qXWq8FhYQd3dNUyTsYgo4FiywbN3AXnAjsaFA@mail.gmail.com>
-	<7ab66cbf8914b180e21f424fdffbf24b@riseup.net>
-Date: Thu, 29 Oct 2015 09:49:53 +0100
-Message-ID: <CAEaD8JNPRca4wnFxKPbB7o=D7VBpQ37FYdiQ9XBwYfU+EBvDiA@mail.gmail.com>
-Subject: Re: Plain dm-crypt
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-To: christopher.toews@riseup.net
-Content-Type: multipart/alternative; boundary=001a1146e1240d7e8905233a6549
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:400c:c09::229
-Cc: The development of GRUB 2 <grub-devel@gnu.org>,
-	grub-devel-bounces+christopher.toews=riseup.net@gnu.org
+Content-Type: text/plain; charset="US-ASCII"
+X-DLP: MIA2
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 66.165.176.63
+Cc: The development
+	of GNU GRUB <grub-devel@gnu.org>, xen-devel@lists.xensource.com,
+	Ian Campbell <Ian.Campbell@citrix.com>,
+	Stefano Stabellini <stefano.stabellini@eu.citrix.com>,
+	Andrei Borzenkov <arvidjaar@gmail.com>,
+	Vladimir Serbinenko <phcoder@gmail.com>,
+	Leif Lindholm <leif.lindholm@linaro.org>,
+	Ryan Harkin <ryan.harkin@linaro.org>,
+	Linaro UEFI Mailman List <linaro-uefi@lists.linaro.org>,
+	Jon Masters <jcm@redhat.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -56,145 +58,166 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 29 Oct 2015 08:50:00 -0000
+X-List-Received-Date: Thu, 29 Oct 2015 11:00:59 -0000
 
---001a1146e1240d7e8905233a6549
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Yes, it happens when booting from grub from UEFI firmware: I tested it
+on X-Gene.
 
-On 29 Oct 2015 6:24 am, <christopher.toews@riseup.net> wrote:
->
-> Actually, plain dm-crypt has one distinct advantage to LUKS, and that is
-one of plausible deniability. In some countries, you can be court-ordered
-to decrypt the contents of a device if it can be proven that encrypted
-contents exist. With LUKS, there is no denying it; with plain dm-crypt and
-its lack of an encryption header, the device could just as well have been
-overwritten with random data.
->
-> I boot my OS off of an encrypted thumb drive in libreboot using
-"cryptomount -a (usb0)",
--a already means "all". Having to indicate usb0 manually is already a proof
-that you have an unmarked cryptocontainer. Moreover this line exactly
-illustrates my point: what is usb0 depends on other plugged device and even
-his fast they are and may vary from boot to boot. I'm not quite convinced
-you can deny this line plausibly
->so UUIDs don't matter to me at all. I understand that for most users, this
-will not be the case, but I'm sure that there are enough of us out there
-who could really make use of this feature.
->
-> Also, for those like myself who want this feature for reasons of
-plausible deniabilty, patching it ourselves is not an option, as going to
-that length to include the feature would indicate that we are most likely
-using it, thus throwing plausible deniability out the window. In other
-words, to keep it plausible, it would have to be a stock feature across the
-board.
->
-> Chris
->
->
-> On 2015-10-27 11:10, Vladimir 'phcoder' Serbinenko wrote:
->>
->> There are patches for it but they will not be integrated as plain
-dm-crypt
->> has no advantages compared to LUKS and cannot be configured reliably whe=
-n
->> device names change as they have no UUID
->> Le 27 oct. 2015 8:20 AM, <christopher.toews@riseup.net> a =C3=A9crit :
->>
->>> Hello;
->>> I apologize if this question has already been asked. A web search didn'=
-t
->>> turn anything up. Are there any plans to include plain dm-crypt support
-in
->>> a future version of grub?
->>>
->>> Thank you.
->>> Chris
->>>
->>> _______________________________________________
->>> Grub-devel mailing list
->>> Grub-devel@gnu.org
->>> https://lists.gnu.org/mailman/listinfo/grub-devel
->>>
->>
->> _______________________________________________
->> Grub-devel mailing list
->> Grub-devel@gnu.org
->> https://lists.gnu.org/mailman/listinfo/grub-devel
->
->
+Cheers,
 
---001a1146e1240d7e8905233a6549
-Content-Type: text/html; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Stefano
 
-<p dir=3D"ltr"><br>
-On 29 Oct 2015 6:24 am, &lt;<a href=3D"mailto:christopher.toews@riseup.net"=
->christopher.toews@riseup.net</a>&gt; wrote:<br>
-&gt;<br>
-&gt; Actually, plain dm-crypt has one distinct advantage to LUKS, and that =
-is one of plausible deniability. In some countries, you can be court-ordere=
-d to decrypt the contents of a device if it can be proven that encrypted co=
-ntents exist. With LUKS, there is no denying it; with plain dm-crypt and it=
-s lack of an encryption header, the device could just as well have been ove=
-rwritten with random data.<br>
-&gt;<br>
-&gt; I boot my OS off of an encrypted thumb drive in libreboot using &quot;=
-cryptomount -a (usb0)&quot;, <br>
--a already means &quot;all&quot;. Having to indicate usb0 manually is alrea=
-dy a proof that you have an unmarked cryptocontainer. Moreover this line ex=
-actly illustrates my point: what is usb0 depends on other plugged device an=
-d even his fast they are and may vary from boot to boot. I&#39;m not quite =
-convinced you can deny this line plausibly<br>
-&gt;so UUIDs don&#39;t matter to me at all. I understand that for most user=
-s, this will not be the case, but I&#39;m sure that there are enough of us =
-out there who could really make use of this feature.<br>
-&gt;<br>
-&gt; Also, for those like myself who want this feature for reasons of plaus=
-ible deniabilty, patching it ourselves is not an option, as going to that l=
-ength to include the feature would indicate that we are most likely using i=
-t, thus throwing plausible deniability out the window. In other words, to k=
-eep it plausible, it would have to be a stock feature across the board.<br>
-&gt;<br>
-&gt; Chris<br>
-&gt;<br>
-&gt;<br>
-&gt; On 2015-10-27 11:10, Vladimir &#39;phcoder&#39; Serbinenko wrote:<br>
-&gt;&gt;<br>
-&gt;&gt; There are patches for it but they will not be integrated as plain =
-dm-crypt<br>
-&gt;&gt; has no advantages compared to LUKS and cannot be configured reliab=
-ly when<br>
-&gt;&gt; device names change as they have no UUID<br>
-&gt;&gt; Le 27 oct. 2015 8:20 AM, &lt;<a href=3D"mailto:christopher.toews@r=
-iseup.net">christopher.toews@riseup.net</a>&gt; a =C3=A9crit :<br>
-&gt;&gt;<br>
-&gt;&gt;&gt; Hello;<br>
-&gt;&gt;&gt; I apologize if this question has already been asked. A web sea=
-rch didn&#39;t<br>
-&gt;&gt;&gt; turn anything up. Are there any plans to include plain dm-cryp=
-t support in<br>
-&gt;&gt;&gt; a future version of grub?<br>
-&gt;&gt;&gt;<br>
-&gt;&gt;&gt; Thank you.<br>
-&gt;&gt;&gt; Chris<br>
-&gt;&gt;&gt;<br>
-&gt;&gt;&gt; _______________________________________________<br>
-&gt;&gt;&gt; Grub-devel mailing list<br>
-&gt;&gt;&gt; <a href=3D"mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><b=
-r>
-&gt;&gt;&gt; <a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel">=
-https://lists.gnu.org/mailman/listinfo/grub-devel</a><br>
-&gt;&gt;&gt;<br>
-&gt;&gt;<br>
-&gt;&gt; _______________________________________________<br>
-&gt;&gt; Grub-devel mailing list<br>
-&gt;&gt; <a href=3D"mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br>
-&gt;&gt; <a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel">http=
-s://lists.gnu.org/mailman/listinfo/grub-devel</a><br>
-&gt;<br>
-&gt;<br>
-</p>
-
---001a1146e1240d7e8905233a6549--
+On Thu, 29 Oct 2015, Fu Wei wrote:
+> Hi Stefano,
+> 
+> I have tried my grub on Foundation model, but I did not get this
+> error, I guess that is the UEFI problem ?
+> 
+> On 1 October 2015 at 00:00, Stefano Stabellini
+> <stefano.stabellini@eu.citrix.com> wrote:
+> > Hi Fu,
+> >
+> > I backported your patches to the CentOS aarch64 grub2 rpm.  I am testing
+> > it on X-Gene with EFI firmware. It works fine when booting Xen, but
+> > booting native kernels (no Xen) doesn't work anymore. Grub prints
+> >
+> > error: out of memory.
+> >
+> > Press any key to continue...
+> >
+> > grub is still able to continue and load Linux, but then the kernel fails
+> > to boot with "Cannot open root device", even though the grub config is
+> > still same as before and the rootfs (which is xfs) hasn't changed.
+> > Reverting the patches solved the problem.
+> >
+> > Do you have any ideas on what is causing the issue? Maybe the initramfs
+> > hasn't been properly loaded?
+> >
+> >
+> > Thanks,
+> >
+> > Stefano
+> >
+> >
+> > On Tue, 8 Sep 2015, Fu Wei wrote:
+> >> Hi Vladimir,
+> >>
+> >> Do you have any suggestion on this patchset?
+> >> Do I need to improve anything?
+> >>
+> >> Great thanks for your help.
+> >>
+> >> On 4 August 2015 at 16:34, Fu Wei <fu.wei@linaro.org> wrote:
+> >> > Hi Vladimir,
+> >> >
+> >> > this patchset follows all your comment of v2 patchset.
+> >> > Do you have any suggestion on this patchset?
+> >> >
+> >> > Great thanks for your help.
+> >> >
+> >> >
+> >> > On 23 July 2015 at 13:16,  <fu.wei@linaro.org> wrote:
+> >> >> From: Fu Wei <fu.wei@linaro.org>
+> >> >>
+> >> >>   - This adds support for the Xen boot on ARM specification for arm64.
+> >> >>
+> >> >>   - Add and export some accessor functions of "loaded" flag and
+> >> >>     grub_linux_get_fdt function in include/grub/arm64/linux.h for xen boot.
+> >> >>
+> >> >>   - Introduce xen_hypervisor, xen_linux, xen_initrd and xen_xsm
+> >> >>     to load different binaries for xen boot.
+> >> >>     Introduce xen_module to load common or custom module for xen boot.
+> >> >>
+> >> >>   - This Xen boot support is a separated  module for aarch64,
+> >> >>     but reuse the existing code of devicetree in linux module.
+> >> >>
+> >> >>   - Add the support of xen_hypervisor, xen_linux and xen_initrd
+> >> >>     in util/grub.d/20_linux_xen.in
+> >> >>
+> >> >>   - Add the introduction of all xen boot commands in docs/grub.texi
+> >> >>
+> >> >>   - The example of this support is <How to boot Xen with GRUB on AArch64 the Foundation FVP model>
+> >> >>     https://wiki.linaro.org/LEG/Engineering/Grub2/Xen_booting_on_Foundation_FVP_model_by_GRUB
+> >> >>
+> >> >> Changelog:
+> >> >> v3: create separate module for xen boot: xen_boot
+> >> >>     create separate commands for different types of module
+> >> >>     delete order-dependent for commands of xen module
+> >> >>     simplify the code
+> >> >>
+> >> >> v2: remove the patches which have been accepted.
+> >> >>     according to Vladimir's suggestion, change the command manes
+> >> >>     and relevant code:
+> >> >>         multiboot-->xen_hypervisor
+> >> >>         module-->xen_module
+> >> >>     improve the option parsing support for xen_hypervisor/xen_module commands.
+> >> >>     add a patch for adding xen_hypervisor/xen_module support
+> >> >>     in util/grub.d/20_linux_xen.in.
+> >> >>     update docs/grub.texi patch for the new command names.
+> >> >>
+> >> >> v1: The first version upstream patchset to grub-devel mailing list
+> >> >>
+> >> >>
+> >> >> Fu Wei (4):
+> >> >>   arm64: Add and export some accessor functions for xen boot
+> >> >>   arm64: Add xen_boot module file
+> >> >>   * util/grub.d/20_linux_xen.in: Add support of the XEN boot on aarch64
+> >> >>   arm64: Add the introduction of xen boot commands in docs/grub.texi
+> >> >>
+> >> >>  docs/grub.texi                    |  56 ++++
+> >> >>  grub-core/Makefile.core.def       |   7 +
+> >> >>  grub-core/loader/arm64/linux.c    |  13 +
+> >> >>  grub-core/loader/arm64/xen_boot.c | 685 ++++++++++++++++++++++++++++++++++++++
+> >> >>  include/grub/arm64/linux.h        |   6 +-
+> >> >>  util/grub.d/20_linux_xen.in       |  16 +-
+> >> >>  6 files changed, 779 insertions(+), 4 deletions(-)
+> >> >>  create mode 100644 grub-core/loader/arm64/xen_boot.c
+> >> >>
+> >> >> --
+> >> >> 1.8.3.1
+> >> >>
+> >> >
+> >> >
+> >> >
+> >> > --
+> >> > Best regards,
+> >> >
+> >> > Fu Wei
+> >> > Software Engineer
+> >> > Red Hat Software (Beijing) Co.,Ltd.Shanghai Branch
+> >> > Ph: +86 21 61221326(direct)
+> >> > Ph: +86 186 2020 4684 (mobile)
+> >> > Room 1512, Regus One Corporate Avenue,Level 15,
+> >> > One Corporate Avenue,222 Hubin Road,Huangpu District,
+> >> > Shanghai,China 200021
+> >>
+> >>
+> >>
+> >> --
+> >> Best regards,
+> >>
+> >> Fu Wei
+> >> Software Engineer
+> >> Red Hat Software (Beijing) Co.,Ltd.Shanghai Branch
+> >> Ph: +86 21 61221326(direct)
+> >> Ph: +86 186 2020 4684 (mobile)
+> >> Room 1512, Regus One Corporate Avenue,Level 15,
+> >> One Corporate Avenue,222 Hubin Road,Huangpu District,
+> >> Shanghai,China 200021
+> >>
+> 
+> 
+> 
+> -- 
+> Best regards,
+> 
+> Fu Wei
+> Software Engineer
+> Red Hat Software (Beijing) Co.,Ltd.Shanghai Branch
+> Ph: +86 21 61221326(direct)
+> Ph: +86 186 2020 4684 (mobile)
+> Room 1512, Regus One Corporate Avenue,Level 15,
+> One Corporate Avenue,222 Hubin Road,Huangpu District,
+> Shanghai,China 200021
+> 
 
