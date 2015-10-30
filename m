@@ -1,46 +1,50 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ZsRgb-00035K-UI
-	for mharc-grub-devel@gnu.org; Sat, 31 Oct 2015 04:38:53 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:49983)
+	id 1ZsWEp-0003z0-0I
+	for mharc-grub-devel@gnu.org; Sat, 31 Oct 2015 09:30:31 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:34627)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1ZsRgX-00033Y-RH
-	for grub-devel@gnu.org; Sat, 31 Oct 2015 04:38:51 -0400
+	(envelope-from <kaz@kylheku.com>) id 1ZsHUY-0002W8-43
+	for grub-devel@gnu.org; Fri, 30 Oct 2015 17:45:46 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1ZsRgU-00047p-Jq
-	for grub-devel@gnu.org; Sat, 31 Oct 2015 04:38:49 -0400
-Received: from mail-lf0-x22d.google.com ([2a00:1450:4010:c07::22d]:34302)
+	(envelope-from <kaz@kylheku.com>) id 1ZsHUS-00043h-U5
+	for grub-devel@gnu.org; Fri, 30 Oct 2015 17:45:45 -0400
+Received: from smtp-out-no.shaw.ca ([64.59.134.12]:52693)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1ZsRgU-00046z-7b
-	for grub-devel@gnu.org; Sat, 31 Oct 2015 04:38:46 -0400
-Received: by lfaz124 with SMTP id z124so44782103lfa.1
-	for <grub-devel@gnu.org>; Sat, 31 Oct 2015 01:38:45 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=from:to:subject:date:message-id:in-reply-to:references;
-	bh=miubWOFqcu93UzD+z+d4SimCIG4dLigGBbiaIREXU0M=;
-	b=BHg+VRLwO+LhfTfh+ggcYal8X9jm5gDLkWnZqZLR95pVZ3Jq0EmUPG8VLh8MRJc/g9
-	MjDXmOpx9qPS9whLBAth/GYCIm4qDurysFjCq/5aGnP33GyeKDfl0L5teFlKB72cwQDV
-	cqecRqr88civ7qTB/SgVhC3JpHgJrAaeMv6gwvK35WMg/fnq9oAKwKEaRTrYwUfADXW1
-	in3tKLTGkwj/lybMUmfJaL1/NwfMRE4F7a1ODTdNuJUegjQrAEOYXG6KBp97cc+BMSyE
-	hAYFzDWCLeXQCJ8BdE90tqgDTsycuVAt6/e22Q53EuwrhMJSKC7eQiHk6CB0PTXVHHUT
-	x3Sw==
-X-Received: by 10.25.157.85 with SMTP id g82mr4032538lfe.104.1446280725559;
-	Sat, 31 Oct 2015 01:38:45 -0700 (PDT)
-Received: from localhost.localdomain (ppp91-76-25-247.pppoe.mtu-net.ru.
-	[91.76.25.247]) by smtp.gmail.com with ESMTPSA id
-	z62sm2004439lfd.20.2015.10.31.01.38.44 for <grub-devel@gnu.org>
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-SHA bits=128/128);
-	Sat, 31 Oct 2015 01:38:44 -0700 (PDT)
-From: Andrei Borzenkov <arvidjaar@gmail.com>
-To: grub-devel@gnu.org
-Subject: [PATCH V2] mkimage: zero fill alignment space
-Date: Sat, 31 Oct 2015 11:38:41 +0300
-Message-Id: <1446280721-2087-1-git-send-email-arvidjaar@gmail.com>
-X-Mailer: git-send-email 1.9.1
-In-Reply-To: <5633CF47.6060905@gmail.com>
-References: <5633CF47.6060905@gmail.com>
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:4010:c07::22d
+	(envelope-from <kaz@kylheku.com>)
+	id 1ZsHUS-000421-Gl; Fri, 30 Oct 2015 17:45:40 -0400
+Received: from kylheku.com ([24.85.175.81]) by shaw.ca with SMTP
+	id sHUDZeCrNT2vosHUEZ9BSF; Fri, 30 Oct 2015 15:45:27 -0600
+X-Authority-Analysis: v=2.1 cv=NrEbCZpJ c=1 sm=1 tr=0
+	a=WiYoHcCliNeVponEdG0Ckg==:117 a=WiYoHcCliNeVponEdG0Ckg==:17
+	a=2KUf1mbJAAAA:8
+	a=IkcTkHD0fZMA:10 a=SMorJkV_YP8A:10 a=5lJygRwiOn0A:10
+	a=X9NiZ6c7jFUXzRrVG30A:9 a=QEXdDO2ut3YA:10
+Received: from www-data by kylheku.com with local (Exim 4.72)
+	(envelope-from <kaz@kylheku.com>)
+	id 1ZsHUC-0006IM-7u; Fri, 30 Oct 2015 14:45:24 -0700
+To: Lennart Sorensen <lsorense@csclub.uwaterloo.ca>
+Subject: Re: [Savannah-users] Anonymous commit (empty Author and Committer)
+X-PHP-Originating-Script: 501:rcmail.php
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8;
+ format=flowed
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 30 Oct 2015 14:45:24 -0700
+From: Kaz Kylheku <kaz@kylheku.com>
+In-Reply-To: <20151030205955.GC21923@csclub.uwaterloo.ca>
+References: <56337DF8.5050802@gmail.com> <5633CDCD.10004@gmail.com>
+	<5633CE60.8060907@gmail.com> <5633D0C7.2020709@gmail.com>
+	<20151030205955.GC21923@csclub.uwaterloo.ca>
+Message-ID: <0eb2d04aed9a93b38867292bfa6c55f6@mail.kylheku.com>
+X-Sender: kaz@kylheku.com
+User-Agent: Roundcube Webmail/0.9.2
+X-CMAE-Envelope: MS4wfKr3lT8qHTRa8DeDH3Nmf1nI+NiS08VbnrCmYBPawpVNj0Fnn1JjdiSQkVoKSfwrazmDHmqFwMkoN1rp55CjAue6ijPT1gUtsHYNcnK67jb5SUIiMb9mywmo20isaA1Yp9MkteYirfgI7dn4ilstVB+6bRu0jrKF+HZEgtGqlEGvxonbMUQDJvWltATleCKCnYloXJXn6bXKPLbOPKuGR+CM3FbzjllapsR3qDJED0wgQ8TeUIzMbo3x9mCoXq2H0OjV0ZuMgqWg1bViZUFpY5eQGMZcopvKaInvmSrFwWHxoBDE5q5VIb01Oij3A9JqQIUIU0foCOcDjSHsshQMFXc=
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
+X-Received-From: 64.59.134.12
+X-Mailman-Approved-At: Sat, 31 Oct 2015 09:30:28 -0400
+Cc: The development of GNU GRUB <grub-devel@gnu.org>,
+	savannah-users-bounces+kaz=kylheku.com@gnu.org,
+	git@vger.kernel.org, savannah-users@gnu.org
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -53,183 +57,19 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 31 Oct 2015 08:38:52 -0000
+X-List-Received-Date: Fri, 30 Oct 2015 21:45:47 -0000
 
-This did not cause real problem but is good for reproducible builds. I hit
-it with recent bootinfoscript that displays embedded config; I was puzzled
-by random garbage at the end.
+On 30.10.2015 13:59, Lennart Sorensen wrote:
+>> I don't have non-fast-forward rights. Does someone from savannah-users
+>> have them? Could he just delete this commit?
+>=20
+> If you do that, then anyone that already did a pull after it went in
+> will have a broken tree.  Rather annoying.
 
-Prezero memory buffer used to assemble core.img. This makes individual
-memset redundant. Also ensure buffer is filled with zeroes in several other
-places.
+Nope. They will have a git in which that commit looks like their own
+local work. *Someone* will inadvertently do a "git push" to blast out
+their changes based on that deleted commit, thereby causing it to
+reappear.
 
-Also remove redundant zeroing code where we fill in the whole memory block
-anyway.
-
----
- util/grub-mkimagexx.c |  3 ++-
- util/mkimage.c        | 30 +++++++++---------------------
- 2 files changed, 11 insertions(+), 22 deletions(-)
-
-diff --git a/util/grub-mkimagexx.c b/util/grub-mkimagexx.c
-index 3c76d07..a1ddc62 100644
---- a/util/grub-mkimagexx.c
-+++ b/util/grub-mkimagexx.c
-@@ -101,7 +101,7 @@ SUFFIX (generate_elf) (const struct grub_install_image_target_desc *image_target
-   program_size = ALIGN_ADDR (*core_size);
- 
-   elf_img = xmalloc (program_size + header_size + footer_size);
--  memset (elf_img, 0, program_size + header_size);
-+  memset (elf_img, 0, program_size + header_size + footer_size);
-   memcpy (elf_img  + header_size, *core_img, *core_size);
-   ehdr = (void *) elf_img;
-   phdr = (void *) (elf_img + sizeof (*ehdr));
-@@ -1587,6 +1587,7 @@ SUFFIX (load_image) (const char *kernel_path, size_t *exec_size,
-     }
- 
-   out_img = xmalloc (*kernel_sz + total_module_size);
-+  memset (out_img, 0, *kernel_sz + total_module_size);
- 
-   if (image_target->id == IMAGE_EFI)
-     {
-diff --git a/util/mkimage.c b/util/mkimage.c
-index 35df998..dc40461 100644
---- a/util/mkimage.c
-+++ b/util/mkimage.c
-@@ -992,7 +992,7 @@ grub_install_generate_image (const char *dir, const char *prefix,
- {
-   char *kernel_img, *core_img;
-   size_t kernel_size, total_module_size, core_size, exec_size;
--  size_t memdisk_size = 0, config_size = 0, config_size_pure = 0;
-+  size_t memdisk_size = 0, config_size = 0;
-   size_t prefix_size = 0;
-   char *kernel_path;
-   size_t offset;
-@@ -1043,8 +1043,7 @@ grub_install_generate_image (const char *dir, const char *prefix,
- 
-   if (config_path)
-     {
--      config_size_pure = grub_util_get_image_size (config_path) + 1;
--      config_size = ALIGN_ADDR (config_size_pure);
-+      config_size = ALIGN_ADDR (grub_util_get_image_size (config_path) + 1);
-       grub_util_info ("the size of config file is 0x%" GRUB_HOST_PRIxLONG_LONG,
- 		      (unsigned long long) config_size);
-       total_module_size += config_size + sizeof (struct grub_module_header);
-@@ -1080,7 +1079,10 @@ grub_install_generate_image (const char *dir, const char *prefix,
-       = grub_host_to_target32 (total_module_size);
- 
-   if (image_target->flags & PLATFORM_FLAGS_MODULES_BEFORE_KERNEL)
--    memmove (kernel_img + total_module_size, kernel_img, kernel_size);
-+    {
-+      memmove (kernel_img + total_module_size, kernel_img, kernel_size);
-+      memset (kernel_img, 0, total_module_size);
-+    }
- 
-   if (image_target->voidp_sizeof == 8)
-     {
-@@ -1090,7 +1092,6 @@ grub_install_generate_image (const char *dir, const char *prefix,
- 	modinfo = (struct grub_module_info64 *) kernel_img;
-       else
- 	modinfo = (struct grub_module_info64 *) (kernel_img + kernel_size);
--      memset (modinfo, 0, sizeof (struct grub_module_info64));
-       modinfo->magic = grub_host_to_target32 (GRUB_MODULE_MAGIC);
-       modinfo->offset = grub_host_to_target_addr (sizeof (struct grub_module_info64));
-       modinfo->size = grub_host_to_target_addr (total_module_size);
-@@ -1107,7 +1108,6 @@ grub_install_generate_image (const char *dir, const char *prefix,
- 	modinfo = (struct grub_module_info32 *) kernel_img;
-       else
- 	modinfo = (struct grub_module_info32 *) (kernel_img + kernel_size);
--      memset (modinfo, 0, sizeof (struct grub_module_info32));
-       modinfo->magic = grub_host_to_target32 (GRUB_MODULE_MAGIC);
-       modinfo->offset = grub_host_to_target_addr (sizeof (struct grub_module_info32));
-       modinfo->size = grub_host_to_target_addr (total_module_size);
-@@ -1120,17 +1120,14 @@ grub_install_generate_image (const char *dir, const char *prefix,
-   for (p = path_list; p; p = p->next)
-     {
-       struct grub_module_header *header;
--      size_t mod_size, orig_size;
-+      size_t mod_size;
- 
--      orig_size = grub_util_get_image_size (p->name);
--      mod_size = ALIGN_ADDR (orig_size);
-+      mod_size = ALIGN_ADDR (grub_util_get_image_size (p->name));
- 
-       header = (struct grub_module_header *) (kernel_img + offset);
--      memset (header, 0, sizeof (struct grub_module_header));
-       header->type = grub_host_to_target32 (OBJ_TYPE_ELF);
-       header->size = grub_host_to_target32 (mod_size + sizeof (*header));
-       offset += sizeof (*header);
--      memset (kernel_img + offset + orig_size, 0, mod_size - orig_size);
- 
-       grub_util_load_image (p->name, kernel_img + offset);
-       offset += mod_size;
-@@ -1146,7 +1143,6 @@ grub_install_generate_image (const char *dir, const char *prefix,
- 	curs = grub_util_get_image_size (pubkey_paths[i]);
- 
- 	header = (struct grub_module_header *) (kernel_img + offset);
--	memset (header, 0, sizeof (struct grub_module_header));
- 	header->type = grub_host_to_target32 (OBJ_TYPE_PUBKEY);
- 	header->size = grub_host_to_target32 (curs + sizeof (*header));
- 	offset += sizeof (*header);
-@@ -1161,7 +1157,6 @@ grub_install_generate_image (const char *dir, const char *prefix,
-       struct grub_module_header *header;
- 
-       header = (struct grub_module_header *) (kernel_img + offset);
--      memset (header, 0, sizeof (struct grub_module_header));
-       header->type = grub_host_to_target32 (OBJ_TYPE_MEMDISK);
-       header->size = grub_host_to_target32 (memdisk_size + sizeof (*header));
-       offset += sizeof (*header);
-@@ -1175,13 +1170,11 @@ grub_install_generate_image (const char *dir, const char *prefix,
-       struct grub_module_header *header;
- 
-       header = (struct grub_module_header *) (kernel_img + offset);
--      memset (header, 0, sizeof (struct grub_module_header));
-       header->type = grub_host_to_target32 (OBJ_TYPE_CONFIG);
-       header->size = grub_host_to_target32 (config_size + sizeof (*header));
-       offset += sizeof (*header);
- 
-       grub_util_load_image (config_path, kernel_img + offset);
--      *(kernel_img + offset + config_size_pure - 1) = 0;
-       offset += config_size;
-     }
- 
-@@ -1190,12 +1183,10 @@ grub_install_generate_image (const char *dir, const char *prefix,
-       struct grub_module_header *header;
- 
-       header = (struct grub_module_header *) (kernel_img + offset);
--      memset (header, 0, sizeof (struct grub_module_header));
-       header->type = grub_host_to_target32 (OBJ_TYPE_PREFIX);
-       header->size = grub_host_to_target32 (prefix_size + sizeof (*header));
-       offset += sizeof (*header);
- 
--      grub_memset (kernel_img + offset, 0, prefix_size);
-       grub_strcpy (kernel_img + offset, prefix);
-       offset += prefix_size;
-     }
-@@ -1269,15 +1260,11 @@ grub_install_generate_image (const char *dir, const char *prefix,
-       full_size = core_size + decompress_size;
- 
-       full_img = xmalloc (full_size);
--      memset (full_img, 0, full_size); 
- 
-       memcpy (full_img, decompress_img, decompress_size);
- 
-       memcpy (full_img + decompress_size, core_img, core_size);
- 
--      memset (full_img + decompress_size + core_size, 0,
--	      full_size - (decompress_size + core_size));
--
-       free (core_img);
-       core_img = full_img;
-       core_size = full_size;
-@@ -1428,6 +1415,7 @@ grub_install_generate_image (const char *dir, const char *prefix,
- 	pe_img = xmalloc (reloc_addr + reloc_size);
- 	memset (pe_img, 0, header_size);
- 	memcpy ((char *) pe_img + header_size, core_img, core_size);
-+	memset ((char *) pe_img + header_size + core_size, 0, reloc_addr - (header_size + core_size));
- 	memcpy ((char *) pe_img + reloc_addr, rel_section, reloc_size);
- 	header = pe_img;
- 
--- 
-tg: (2066766..) u/mkimage-zero-pad (depends on: master)
+:)
 
