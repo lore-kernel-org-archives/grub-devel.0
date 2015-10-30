@@ -1,44 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ZsBwN-000240-W2
-	for mharc-grub-devel@gnu.org; Fri, 30 Oct 2015 11:50:08 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:56457)
+	id 1ZsEct-0001Z1-S7
+	for mharc-grub-devel@gnu.org; Fri, 30 Oct 2015 14:42:11 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:53126)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1ZsBwK-0001vw-OC
-	for grub-devel@gnu.org; Fri, 30 Oct 2015 11:50:05 -0400
+	(envelope-from <balacobaco@imap.cc>) id 1ZsBmN-0003Dh-Gp
+	for grub-devel@gnu.org; Fri, 30 Oct 2015 11:39:48 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1ZsBwH-0008Ab-Fb
-	for grub-devel@gnu.org; Fri, 30 Oct 2015 11:50:04 -0400
-Received: from mail-lb0-x234.google.com ([2a00:1450:4010:c04::234]:33029)
+	(envelope-from <balacobaco@imap.cc>) id 1ZsBmL-0004Ui-9h
+	for grub-devel@gnu.org; Fri, 30 Oct 2015 11:39:47 -0400
+Received: from out4-smtp.messagingengine.com ([66.111.4.28]:38822)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1ZsBwH-0008AB-5e
-	for grub-devel@gnu.org; Fri, 30 Oct 2015 11:50:01 -0400
-Received: by lbbec13 with SMTP id ec13so54096541lbb.0
-	for <grub-devel@gnu.org>; Fri, 30 Oct 2015 08:50:00 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=from:to:subject:date:message-id;
-	bh=IK+2ojotaHhHQR7wFEUKW/yx37vqnHixFJJ23qx/9xY=;
-	b=EGydWG/yXkhsPT3H0u4tNtHgZbtiGaFpoFxqB2yJDDbTFBvgGZKkCkbEuDiZ799eoI
-	oCFwxyK2a6o+0dtYjjS1HIIvCJlWmVR+g1SedpZEiXxLUEM0p9r/pnhVSHa9MeqAzU77
-	EwTB+Wfb6PhZYLfJaJNsHCI/iJmSYBsVsTzloi7Iqps2bB+BdGTrYzBRSo9wmWe3cHug
-	jIb246hPY0XYzbYI+My2pMNnwqdJQ61dpJYzQ6kG5BmwHUF3nCC6fZ8SGGaGpifROg9f
-	4nDRwVvU+gHbp8Mp+9pzZxBB4+hHA8IojuSJSfPGKZ5N0PHF/dqcjqD8Iffy9RICgRv9
-	ZJjA==
-X-Received: by 10.112.202.35 with SMTP id kf3mr4448430lbc.19.1446220200479;
-	Fri, 30 Oct 2015 08:50:00 -0700 (PDT)
-Received: from localhost.localdomain (ppp91-76-25-247.pppoe.mtu-net.ru.
-	[91.76.25.247]) by smtp.gmail.com with ESMTPSA id
-	wo3sm1340396lbb.41.2015.10.30.08.49.59 for <grub-devel@gnu.org>
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-SHA bits=128/128);
-	Fri, 30 Oct 2015 08:49:59 -0700 (PDT)
-From: Andrei Borzenkov <arvidjaar@gmail.com>
-To: grub-devel@gnu.org
-Subject: [PATCH] mkimage: zero fill alignment space
-Date: Fri, 30 Oct 2015 18:49:58 +0300
-Message-Id: <1446220198-29899-1-git-send-email-arvidjaar@gmail.com>
-X-Mailer: git-send-email 1.9.1
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:4010:c04::234
+	(envelope-from <balacobaco@imap.cc>) id 1ZsBmL-0004UR-5c
+	for grub-devel@gnu.org; Fri, 30 Oct 2015 11:39:45 -0400
+Received: from compute3.internal (compute3.nyi.internal [10.202.2.43])
+	by mailout.nyi.internal (Postfix) with ESMTP id 5A88D2089B
+	for <grub-devel@gnu.org>; Fri, 30 Oct 2015 11:39:42 -0400 (EDT)
+Received: from web2 ([10.202.2.212])
+	by compute3.internal (MEProxy); Fri, 30 Oct 2015 11:39:42 -0400
+DKIM-Signature: v=1; a=rsa-sha1; c=relaxed/relaxed; d=imap.cc; h=
+	content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to:x-sasl-enc
+	:x-sasl-enc; s=mesmtp; bh=+oeZgqP9aGHmanwVwHeBOK8FCDU=; b=NHRH1/
+	JES0k3RWs38rP0RcpJ+BUzMPhyj7qgkAY9T7BQmad9aO7+/ulPO3lEfECqzNebm9
+	xxFMEN6rRQA41iDb37ImtqkBxBzr6yr7osrAinlRZ1K3R6P8sKoIMKwI9eFv7qLL
+	E+ZBTk9r+prjGy3yMHtlhqdWb2W2l1J47xN14=
+DKIM-Signature: v=1; a=rsa-sha1; c=relaxed/relaxed; d=
+	messagingengine.com; h=content-transfer-encoding:content-type
+	:date:from:in-reply-to:message-id:mime-version:references
+	:subject:to:x-sasl-enc:x-sasl-enc; s=smtpout; bh=+oeZgqP9aGHmanw
+	VwHeBOK8FCDU=; b=DD6rphR64+S4tlh25i7zPjQ6X+SEQjs/WY8Q89onJBSOfFO
+	HupJrH9m3Eci++oMQ6rvlv+rVaOLuYHvfwSxCHenVO9zbPV9D3A9gs3kS8tz8fKO
+	jOQBY98tgQRewBXgFMX0sGk8RKWclA3jie7GnMiKVLtgkK+eOsyFoUuMOtoA=
+Received: by web2.nyi.internal (Postfix, from userid 99)
+	id 2A0495402D6; Fri, 30 Oct 2015 11:39:42 -0400 (EDT)
+Message-Id: <1446219582.3019364.424715177.39046D65@webmail.messagingengine.com>
+X-Sasl-Enc: 3T/dkC+KLbBn6cTU4ia2F0R7dCyYR9/zrEWXEYoh5X5g 1446219582
+From: Balaco Baco <balacobaco@imap.cc>
+To: The development of GRUB 2 <grub-devel@gnu.org>, git@vger.kernel.org,
+	savannah-users@gnu.org
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+Content-Type: text/plain
+X-Mailer: MessagingEngine.com Webmail Interface - html
+Subject: Re: [Savannah-users] Anonymous commit (empty Author and Committer)
+Date: Fri, 30 Oct 2015 12:39:42 -0300
+In-Reply-To: <56338C30.6010302@riseup.net>
+References: <56337DF8.5050802@gmail.com> <56338C30.6010302@riseup.net>
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 66.111.4.28
+X-Mailman-Approved-At: Fri, 30 Oct 2015 14:42:10 -0400
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -51,114 +61,43 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 30 Oct 2015 15:50:06 -0000
+X-List-Received-Date: Fri, 30 Oct 2015 15:39:48 -0000
 
-This did not cause real problem but is good for reproducible builds. I hit
-it with recent bootinfoscript that displays embedded config; I was puzzled
-by random garbage at the end.
 
-Also remove redundant zeroing code where we fill in the whole memory block
-anyway.
+> > See 
+> > http://git.savannah.gnu.org/cgit/grub.git/commit/?id=206676601eb853fc3
+> 19df14cd3398fbdfde665ac
+> >
+> >
+> > 
+> > 
+> > I was not even aware that this is possible. Is there anything on 
+> > server side that can prevent it?
+> > 
+> > Would be good if commit were amended and force pushed to fix it.
+> > 
+> > 
+> 
+> Is this even a problem? I'm pretty sure Git warns you if you try to
+> commit something before user.name and user.email are defined, and if
+> someone wants to do so, I don't see why you should try to stop them.
+> It wouldn't work, anyway; they would just write some simple name like
+> "anonymous" and some nonsense email if they really want to be anonymous.
+> 
 
----
- util/mkimage.c | 29 +++++++++++++----------------
- 1 file changed, 13 insertions(+), 16 deletions(-)
+This commit just removed a line from the README:
 
-diff --git a/util/mkimage.c b/util/mkimage.c
-index 35df998..1c522fe 100644
---- a/util/mkimage.c
-+++ b/util/mkimage.c
-@@ -992,7 +992,7 @@ grub_install_generate_image (const char *dir, const char *prefix,
- {
-   char *kernel_img, *core_img;
-   size_t kernel_size, total_module_size, core_size, exec_size;
--  size_t memdisk_size = 0, config_size = 0, config_size_pure = 0;
-+  size_t memdisk_size = 0, memdisk_size_pure = 0, config_size = 0, config_size_pure = 0;
-   size_t prefix_size = 0;
-   char *kernel_path;
-   size_t offset;
-@@ -1035,7 +1035,8 @@ grub_install_generate_image (const char *dir, const char *prefix,
- 
-   if (memdisk_path)
-     {
--      memdisk_size = ALIGN_UP(grub_util_get_image_size (memdisk_path), 512);
-+      memdisk_size_pure = grub_util_get_image_size (memdisk_path);
-+      memdisk_size = ALIGN_UP(memdisk_size_pure, 512);
-       grub_util_info ("the size of memory disk is 0x%" GRUB_HOST_PRIxLONG_LONG,
- 		      (unsigned long long) memdisk_size);
-       total_module_size += memdisk_size + sizeof (struct grub_module_header);
-@@ -1043,8 +1044,8 @@ grub_install_generate_image (const char *dir, const char *prefix,
- 
-   if (config_path)
-     {
--      config_size_pure = grub_util_get_image_size (config_path) + 1;
--      config_size = ALIGN_ADDR (config_size_pure);
-+      config_size_pure = grub_util_get_image_size (config_path);
-+      config_size = ALIGN_ADDR (config_size_pure + 1);
-       grub_util_info ("the size of config file is 0x%" GRUB_HOST_PRIxLONG_LONG,
- 		      (unsigned long long) config_size);
-       total_module_size += config_size + sizeof (struct grub_module_header);
-@@ -1140,19 +1141,21 @@ grub_install_generate_image (const char *dir, const char *prefix,
-     size_t i;
-     for (i = 0; i < npubkeys; i++)
-       {
--	size_t curs;
- 	struct grub_module_header *header;
-+	size_t key_size, orig_size;
- 
--	curs = grub_util_get_image_size (pubkey_paths[i]);
-+	orig_size = grub_util_get_image_size (pubkey_paths[i]);
-+	key_size = ALIGN_ADDR (orig_size);
- 
- 	header = (struct grub_module_header *) (kernel_img + offset);
- 	memset (header, 0, sizeof (struct grub_module_header));
- 	header->type = grub_host_to_target32 (OBJ_TYPE_PUBKEY);
--	header->size = grub_host_to_target32 (curs + sizeof (*header));
-+	header->size = grub_host_to_target32 (key_size + sizeof (*header));
- 	offset += sizeof (*header);
- 
- 	grub_util_load_image (pubkey_paths[i], kernel_img + offset);
--	offset += ALIGN_ADDR (curs);
-+	memset (kernel_img + offset + orig_size, 0, key_size - orig_size);
-+	offset += key_size;
-       }
-   }
- 
-@@ -1167,6 +1170,7 @@ grub_install_generate_image (const char *dir, const char *prefix,
-       offset += sizeof (*header);
- 
-       grub_util_load_image (memdisk_path, kernel_img + offset);
-+      memset (kernel_img + offset + memdisk_size_pure, 0, memdisk_size - memdisk_size_pure);
-       offset += memdisk_size;
-     }
- 
-@@ -1181,7 +1185,7 @@ grub_install_generate_image (const char *dir, const char *prefix,
-       offset += sizeof (*header);
- 
-       grub_util_load_image (config_path, kernel_img + offset);
--      *(kernel_img + offset + config_size_pure - 1) = 0;
-+      memset (kernel_img + offset + config_size_pure, 0, config_size - config_size_pure);
-       offset += config_size;
-     }
- 
-@@ -1267,17 +1271,10 @@ grub_install_generate_image (const char *dir, const char *prefix,
- 	      = grub_host_to_target_addr (image_target->link_addr);
- 	}
-       full_size = core_size + decompress_size;
--
-       full_img = xmalloc (full_size);
--      memset (full_img, 0, full_size); 
--
-       memcpy (full_img, decompress_img, decompress_size);
--
-       memcpy (full_img + decompress_size, core_img, core_size);
- 
--      memset (full_img + decompress_size + core_size, 0,
--	      full_size - (decompress_size + core_size));
--
-       free (core_img);
-       core_img = full_img;
-       core_size = full_size;
+"Please look at the GRUB Wiki <http://grub.enbug.org> for
+testing-procedures."
+
+Is this change something that may justify that it's-not-me-there action?
+I agree that it should not be prevented to avoid some pressure
+situations that might be (eventually) present. Bogus random data there
+would be harder to track. The empty fields are easy, and if it
+guarantees some safety to whoever does it, should be the choice.
+
+
 -- 
-tg: (2066766..) u/mkimage-zero-pad (depends on: master)
+http://www.fastmail.com - mmm... Fastmail...
+
 
