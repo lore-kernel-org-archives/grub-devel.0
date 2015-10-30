@@ -1,50 +1,36 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ZsAdA-00088C-Bg
-	for mharc-grub-devel@gnu.org; Fri, 30 Oct 2015 10:26:12 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:33143)
+	id 1ZsBdD-0001HJ-15
+	for mharc-grub-devel@gnu.org; Fri, 30 Oct 2015 11:30:19 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:35514)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1ZsAd7-00082v-9h
-	for grub-devel@gnu.org; Fri, 30 Oct 2015 10:26:10 -0400
+	(envelope-from <kostix+git@007spb.ru>) id 1ZsAka-0001zI-A5
+	for grub-devel@gnu.org; Fri, 30 Oct 2015 10:33:57 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1ZsAd6-0008A6-De
-	for grub-devel@gnu.org; Fri, 30 Oct 2015 10:26:09 -0400
-Received: from mail-lb0-x22c.google.com ([2a00:1450:4010:c04::22c]:34852)
+	(envelope-from <kostix+git@007spb.ru>) id 1ZsAkW-0001xH-AO
+	for grub-devel@gnu.org; Fri, 30 Oct 2015 10:33:52 -0400
+Received: from mailhub.007spb.ru ([84.204.203.130]:33979)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>)
-	id 1ZsAd1-00088b-AK; Fri, 30 Oct 2015 10:26:03 -0400
-Received: by lbbes7 with SMTP id es7so51632743lbb.2;
-	Fri, 30 Oct 2015 07:26:02 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=to:cc:from:subject:message-id:date:user-agent:mime-version
-	:content-type:content-transfer-encoding;
-	bh=pkWL/StDSJsssRKPtlr/8lVdQ3fCyYO/P228dZA6aEw=;
-	b=KRfthT3rmJAxATexa5QohEBMgrxiG4LS7v0ptlFVmcPOj05IjfXe+sCJ55EGpsj/DS
-	6DHuP3/PiLzYIOTCj30CfJ4/Z6ZUvqnlogr5bNiCAiG+sr8Lzw83FNtEMyCSu9lbS7dA
-	ioMrMRx5QgG3FKDLp5EynxJlRwhB38FWO0+I2liQZjKvwFv66PaS72YnKK6AXQTtaeYr
-	ELFMXBl3xL7nJyQSPoTWTxEgYnWw86NxNkv+W7P3TIwhJZwcG7o474xM1N6zoN+jV7JT
-	cwZG/aHlj2HgHZ7DNQ/Ax1/hLdduWtaM5W0feez57CYLbcsjobwfxRJsxlO586Jh0j1/
-	urhA==
-X-Received: by 10.112.11.231 with SMTP id t7mr4301921lbb.13.1446215162631;
-	Fri, 30 Oct 2015 07:26:02 -0700 (PDT)
-Received: from [192.168.1.41] (ppp91-76-25-247.pppoe.mtu-net.ru.
-	[91.76.25.247])
-	by smtp.gmail.com with ESMTPSA id zc3sm525492lbb.38.2015.10.30.07.26.01
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Fri, 30 Oct 2015 07:26:01 -0700 (PDT)
-To: The development of GRUB 2 <grub-devel@gnu.org>
-From: Andrei Borzenkov <arvidjaar@gmail.com>
-Subject: Anonymous commit (empty Author and Committer)
-Message-ID: <56337DF8.5050802@gmail.com>
-Date: Fri, 30 Oct 2015 17:26:00 +0300
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
-	Thunderbird/38.3.0
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8; format=flowed
+	(envelope-from <kostix+git@007spb.ru>)
+	id 1ZsAkM-0001rL-I6; Fri, 30 Oct 2015 10:33:38 -0400
+Received: from tigra.domain007.com ([192.168.2.102])
+	by mailhub.007spb.ru (8.14.3/8.14.3/Debian-5+lenny1) with SMTP id
+	t9UEX4md016739; Fri, 30 Oct 2015 17:33:05 +0300
+Date: Fri, 30 Oct 2015 17:33:04 +0300
+From: Konstantin Khomoutov <kostix+git@007spb.ru>
+To: Andrei Borzenkov <arvidjaar@gmail.com>
+Subject: Re: Anonymous commit (empty Author and Committer)
+Message-Id: <20151030173304.b199c558199149fea057dc86@domain007.com>
+In-Reply-To: <56337DF8.5050802@gmail.com>
+References: <56337DF8.5050802@gmail.com>
+X-Mailer: Sylpheed 3.5.0beta1 (GTK+ 2.24.25; x86_64-pc-linux-gnu)
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:4010:c04::22c
-Cc: savannah-users@gnu.org, git@vger.kernel.org
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6.x
+X-Received-From: 84.204.203.130
+X-Mailman-Approved-At: Fri, 30 Oct 2015 11:30:17 -0400
+Cc: The development of GRUB 2 <grub-devel@gnu.org>, git@vger.kernel.org,
+	savannah-users@gnu.org
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -57,13 +43,20 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 30 Oct 2015 14:26:10 -0000
+X-List-Received-Date: Fri, 30 Oct 2015 14:33:57 -0000
 
-See 
-http://git.savannah.gnu.org/cgit/grub.git/commit/?id=206676601eb853fc319df14cd3398fbdfde665ac
+On Fri, 30 Oct 2015 17:26:00 +0300
+Andrei Borzenkov <arvidjaar@gmail.com> wrote:
 
-I was not even aware that this is possible. Is there anything on server 
-side that can prevent it?
+> See 
+> http://git.savannah.gnu.org/cgit/grub.git/commit/?id=206676601eb853fc319df14cd3398fbdfde665ac
+> 
+> I was not even aware that this is possible. Is there anything on
+> server side that can prevent it?
 
-Would be good if commit were amended and force pushed to fix it.
+A hook running on "update" event could check the commits being pushed
+and reject the update if some commit among those does not pass the
+necessary checks.
+
+Please see the githooks(5) manual page.
 
