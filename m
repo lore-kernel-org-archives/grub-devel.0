@@ -1,58 +1,53 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ZsWUd-00015C-Q1
-	for mharc-grub-devel@gnu.org; Sat, 31 Oct 2015 09:46:51 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:44608)
+	id 1ZsWbz-0001zr-AH
+	for mharc-grub-devel@gnu.org; Sat, 31 Oct 2015 09:54:27 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:46076)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1ZsWUb-000104-2u
-	for grub-devel@gnu.org; Sat, 31 Oct 2015 09:46:49 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1ZsWbx-0001wS-5f
+	for grub-devel@gnu.org; Sat, 31 Oct 2015 09:54:26 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1ZsWUa-0002lL-80
-	for grub-devel@gnu.org; Sat, 31 Oct 2015 09:46:49 -0400
-Received: from mail-lf0-x22b.google.com ([2a00:1450:4010:c07::22b]:34794)
+	(envelope-from <arvidjaar@gmail.com>) id 1ZsWbw-0004mI-3m
+	for grub-devel@gnu.org; Sat, 31 Oct 2015 09:54:25 -0400
+Received: from mail-lb0-x22a.google.com ([2a00:1450:4010:c04::22a]:36244)
 	by eggs.gnu.org with esmtp (Exim 4.71)
 	(envelope-from <arvidjaar@gmail.com>)
-	id 1ZsWUU-0002fV-CN; Sat, 31 Oct 2015 09:46:42 -0400
-Received: by lfaz124 with SMTP id z124so46407667lfa.1;
-	Sat, 31 Oct 2015 06:46:41 -0700 (PDT)
+	id 1ZsWbr-0004la-NO; Sat, 31 Oct 2015 09:54:19 -0400
+Received: by lbjm5 with SMTP id m5so64143500lbj.3;
+	Sat, 31 Oct 2015 06:54:18 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=subject:to:references:cc:from:message-id:date:user-agent
-	:mime-version:in-reply-to:content-type:content-transfer-encoding;
-	bh=qnpjQsG6R9kSKCjn71S9sO2uq1RSoJpgA4mWyj8JR30=;
-	b=QDytiNIVR+wmqWns6Z5qSKNd0jCTjMovkjj/Pf7o8g1kJXxYE/QjPZ3m9vq32cQocw
-	OdM+yLgivSBB9MG1VDDND6RACGIJPj5o0nvk92K9QrxgRKPQ1t3O/fM5cRH6URGriWo0
-	dy9zP4f4UaDajvJ6DY+SThO7gvSqy1uEfP44p1erHf+XdhEiTm6bcaZhLyZsVKoTf5UO
-	TfsDxnVPatKrxvHNJcSV/S03SvK2rh2YBjy225oY3Bt6Yk1XXr5iqeNJqV0O8yUzMZX1
-	D/xXejyr53hFE70ah69xLhj/tu5gxKnVWVz9KizYL9PJQW824vbzLSTTBw/S4i/m9fMy
-	4WnA==
-X-Received: by 10.25.26.71 with SMTP id a68mr4218474lfa.109.1446299201354;
-	Sat, 31 Oct 2015 06:46:41 -0700 (PDT)
+	h=subject:to:references:from:message-id:date:user-agent:mime-version
+	:in-reply-to:content-type:content-transfer-encoding;
+	bh=zF4IIalUJrG9cGH2ahCM29PQb56KG8RsHT103cQ6yxg=;
+	b=ZpxzlT5V+RxK/JghjSKRPw6Nir7t8QWlYiF7Z9xDsswF7g/k98vEz9YXHadaSfY/Yo
+	BkytlnpkU1FmnDNiJlnLW/vmFi46xdzsIndf9I9wSZMU7CixMOyBGxyGI4BXagxEWctf
+	hbQKRvMIl138baMBcIgPeFJ28I4ecQ+XfTvg/xYZ0KND19XQC/U6Qib5bIHIlM142IqG
+	jOyQDvCVm93kUgV4A9OrbN4yFuRQrBzJ288ydMuw8Kpeok4cld5X3u9PRd7JM75lf6bO
+	8XSP83VGGkvz4JTGKeH8h1sxhphT/COkPjHPpOBRwUC25yY5W3i8b/F7B5jR6mtoVmKj
+	sbYQ==
+X-Received: by 10.112.144.225 with SMTP id sp1mr6090728lbb.97.1446299658909;
+	Sat, 31 Oct 2015 06:54:18 -0700 (PDT)
 Received: from [192.168.1.41] (ppp91-76-25-247.pppoe.mtu-net.ru.
 	[91.76.25.247]) by smtp.gmail.com with ESMTPSA id
-	jj4sm2192232lbc.14.2015.10.31.06.46.39
+	vz2sm2191297lbb.35.2015.10.31.06.54.17
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Sat, 31 Oct 2015 06:46:40 -0700 (PDT)
-Subject: Re: [Savannah-users] Anonymous commit (empty Author and Committer)
-To: The development of GNU GRUB <grub-devel@gnu.org>,
-	Kaz Kylheku <kaz@kylheku.com>
+	Sat, 31 Oct 2015 06:54:18 -0700 (PDT)
+Subject: Re: Anonymous commit (empty Author and Committer)
+To: The development of GNU GRUB <grub-devel@gnu.org>, git@vger.kernel.org,
+	savannah-users@gnu.org
 References: <56337DF8.5050802@gmail.com> <5633CDCD.10004@gmail.com>
 	<5633CE60.8060907@gmail.com> <5633D0C7.2020709@gmail.com>
-	<20151030205955.GC21923@csclub.uwaterloo.ca>
-	<0eb2d04aed9a93b38867292bfa6c55f6@mail.kylheku.com>
-	<871tcbwmf0.fsf@igel.home>
 From: Andrei Borzenkov <arvidjaar@gmail.com>
-Message-ID: <5634C63F.8050702@gmail.com>
-Date: Sat, 31 Oct 2015 16:46:39 +0300
+Message-ID: <5634C809.2070608@gmail.com>
+Date: Sat, 31 Oct 2015 16:54:17 +0300
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
 	Thunderbird/38.3.0
 MIME-Version: 1.0
-In-Reply-To: <871tcbwmf0.fsf@igel.home>
+In-Reply-To: <5633D0C7.2020709@gmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4010:c07::22b
-Cc: savannah-users@gnu.org, savannah-users-bounces+kaz=kylheku.com@gnu.org,
-	git@vger.kernel.org, Lennart Sorensen <lsorense@csclub.uwaterloo.ca>
+X-Received-From: 2a00:1450:4010:c04::22a
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -65,18 +60,27 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 31 Oct 2015 13:46:50 -0000
+X-List-Received-Date: Sat, 31 Oct 2015 13:54:26 -0000
 
-31.10.2015 10:02, Andreas Schwab пишет:
-> Kaz Kylheku <kaz@kylheku.com> writes:
+30.10.2015 23:19, Vladimir 'φ-coder/phcoder' Serbinenko пишет:
+> On 30.10.2015 21:09, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
+>> On 30.10.2015 21:06, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
+>>> On 30.10.2015 15:26, Andrei Borzenkov wrote:
+>>>> See
+>>>> http://git.savannah.gnu.org/cgit/grub.git/commit/?id=206676601eb853fc319df14cd3398fbdfde665ac
+>>>>
+>>>>
+>>>> I was not even aware that this is possible. Is there anything on server
+>>>> side that can prevent it?
+>>>>
+>>>> Would be good if commit were amended and force pushed to fix it.
+>>>>
+>>> It is a bug in SGit. I'll investigate how it happened
 >
->> Nope. They will have a git in which that commit looks like their own
->> local work. *Someone* will inadvertently do a "git push" to blast out
->> their changes based on that deleted commit, thereby causing it to
->> reappear.
->
-> Not if another one pushes something different in the mean time.
->
+> I don't have non-fast-forward rights. Does someone from savannah-users
+> have them? Could he just delete this commit?
 
-Which is why I said "amended".
+Looking at mail archives, non-fast-forward is global repository property 
+and disabled by default. We probably need to open Savannah ticket to get 
+it temporary enabled.
 
