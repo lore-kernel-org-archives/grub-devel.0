@@ -1,56 +1,45 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ZsWEp-0003zK-8O
+	id 1ZsWEp-0003zb-SB
 	for mharc-grub-devel@gnu.org; Sat, 31 Oct 2015 09:30:31 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:54246)
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:55124)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <whitebox@nefkom.net>) id 1ZsQBQ-0004rq-L2
-	for grub-devel@gnu.org; Sat, 31 Oct 2015 03:02:37 -0400
+	(envelope-from <andrezda10@yandex.com>) id 1ZsV1A-0001cO-Bn
+	for grub-devel@gnu.org; Sat, 31 Oct 2015 08:12:21 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <whitebox@nefkom.net>) id 1ZsQBN-0008PS-Et
-	for grub-devel@gnu.org; Sat, 31 Oct 2015 03:02:36 -0400
-Received: from mail-out.m-online.net ([212.18.0.10]:51221)
+	(envelope-from <andrezda10@yandex.com>) id 1ZsV17-0006zf-7b
+	for grub-devel@gnu.org; Sat, 31 Oct 2015 08:12:20 -0400
+Received: from forward18m.cmail.yandex.net ([5.255.216.149]:35728)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <whitebox@nefkom.net>)
-	id 1ZsQBN-0008Oy-8F; Sat, 31 Oct 2015 03:02:33 -0400
-Received: from frontend01.mail.m-online.net (unknown [192.168.8.182])
-	by mail-out.m-online.net (Postfix) with ESMTP id 3nnrzn1NtBz3hk9g;
-	Sat, 31 Oct 2015 08:02:28 +0100 (CET)
-Received: from localhost (dynscan1.mnet-online.de [192.168.6.68])
-	by mail.m-online.net (Postfix) with ESMTP id 3nnrzm4cHqzvh2Z;
-	Sat, 31 Oct 2015 08:02:28 +0100 (CET)
-X-Virus-Scanned: amavisd-new at mnet-online.de
-Received: from mail.mnet-online.de ([192.168.8.182])
-	by localhost (dynscan1.mail.m-online.net [192.168.6.68]) (amavisd-new,
-	port 10024)
-	with ESMTP id oxaq8jZfst4p; Sat, 31 Oct 2015 08:02:27 +0100 (CET)
-X-Auth-Info: 565WI0sOFvGxkjLt2sJ9JHXjRcQb4DFa35Tm+01IMdoqXeeo08Exm6oBI4JH2Hj0
-Received: from igel.home (ppp-93-104-62-118.dynamic.mnet-online.de
-	[93.104.62.118]) by mail.mnet-online.de (Postfix) with ESMTPA;
-	Sat, 31 Oct 2015 08:02:27 +0100 (CET)
-Received: by igel.home (Postfix, from userid 1000)
-	id 1CD632C3E1C; Sat, 31 Oct 2015 08:02:27 +0100 (CET)
-From: Andreas Schwab <schwab@linux-m68k.org>
-To: Kaz Kylheku <kaz@kylheku.com>
+	(envelope-from <andrezda10@yandex.com>)
+	id 1ZsV16-0006zR-TB; Sat, 31 Oct 2015 08:12:17 -0400
+Received: from web5m.yandex.ru (web5m.yandex.ru [IPv6:2a02:6b8:0:2519::205])
+	by forward18m.cmail.yandex.net (Yandex) with ESMTP id 6A94A21356;
+	Sat, 31 Oct 2015 15:12:13 +0300 (MSK)
+Received: from 127.0.0.1 (localhost [127.0.0.1])
+	by web5m.yandex.ru (Yandex) with ESMTP id 1FC582C607CC;
+	Sat, 31 Oct 2015 15:12:12 +0300 (MSK)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yandex.com; s=mail;
+	t=1446293532; bh=WfM7YaQaydk33PTPwlzobd6UNavHY/RDxRVxgmkXwMg=;
+	h=From:To:Subject:Date;
+	b=PowcGVgjOCqs4u6N+6+xfHcjkCZx+RC+haCqs/zpQMYm0kHT7qV84kFYFiuQCR3AZ
+	pOF47cQC3eT7Pmz4O9I9EqgJNvvaA7CEfofjtNhX75TaG5/3fN3d4oPR3A+ucWz5ga
+	ie6C8PbddtJ4z+P4NG+kZAeX0Vk5beThJLMzAgHM=
+Received: by web5m.yandex.ru with HTTP;
+	Sat, 31 Oct 2015 15:12:10 +0300
+From: =?utf-8?B?QW5kcsOpIFouIEQuIEEu?= <andrezda10@yandex.com>
+To: savannah-users@gnu.org, git@vger.kernel.org,
+	The development of GNU GRUB <grub-devel@gnu.org>
 Subject: Re: [Savannah-users] Anonymous commit (empty Author and Committer)
-References: <56337DF8.5050802@gmail.com> <5633CDCD.10004@gmail.com>
-	<5633CE60.8060907@gmail.com> <5633D0C7.2020709@gmail.com>
-	<20151030205955.GC21923@csclub.uwaterloo.ca>
-	<0eb2d04aed9a93b38867292bfa6c55f6@mail.kylheku.com>
-X-Yow: ..I just walked into th' HOUSE OF REPRESENTATIVES with fourteen WET
-	DOLPHINS and an out-of-date MARRIAGE MANUAL...
-Date: Sat, 31 Oct 2015 08:02:27 +0100
-In-Reply-To: <0eb2d04aed9a93b38867292bfa6c55f6@mail.kylheku.com> (Kaz
-	Kylheku's message of "Fri, 30 Oct 2015 14:45:24 -0700")
-Message-ID: <871tcbwmf0.fsf@igel.home>
-User-Agent: Gnus/5.13 (Gnus v5.13) Emacs/24.5 (gnu/linux)
 MIME-Version: 1.0
-Content-Type: text/plain
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
-X-Received-From: 212.18.0.10
+Message-Id: <863961446293530@web5m.yandex.ru>
+X-Mailer: Yamail [ http://yandex.ru ] 5.0
+Date: Sat, 31 Oct 2015 10:12:10 -0200
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+	[fuzzy]
+X-Received-From: 5.255.216.149
 X-Mailman-Approved-At: Sat, 31 Oct 2015 09:30:29 -0400
-Cc: The development of GNU GRUB <grub-devel@gnu.org>, savannah-users@gnu.org,
-	savannah-users-bounces+kaz=kylheku.com@gnu.org, git@vger.kernel.org,
-	Lennart Sorensen <lsorense@csclub.uwaterloo.ca>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -63,21 +52,47 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 31 Oct 2015 07:02:37 -0000
+X-List-Received-Date: Sat, 31 Oct 2015 12:12:21 -0000
 
-Kaz Kylheku <kaz@kylheku.com> writes:
+> 30.10.2015 23:59, Lennart Sorensen =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
+>=20
+>> On Fri, Oct 30, 2015 at 09:19:19PM +0100, Vladimir '=CF=86-coder/phcod=
+er' Serbinenko wrote:
+>>
+>>> On 30.10.2015 21:09, Vladimir '=CF=86-coder/phcoder' Serbinenko wrote=
+:
+>>>
+>>>> On 30.10.2015 21:06, Vladimir '=CF=86-coder/phcoder' Serbinenko wrot=
+e:
+>>>>
+>>>>> On 30.10.2015 15:26, Andrei Borzenkov wrote:
+>>>>>
+>>>>>> See
+>>>>>> http://git.savannah.gnu.org/cgit/grub.git/commit/?id=3D206676601eb=
+853fc319df14cd3398fbdfde665ac
+>>>>>>
+>>>>>> I was not even aware that this is possible. Is there anything on s=
+erver
+>>>>>> side that can prevent it?
+>>>>>>
+>>>>>> Would be good if commit were amended and force pushed to fix it.
+>>>>>
+>>>>> It is a bug in SGit. I'll investigate how it happened
+>>>
+>>> I don't have non-fast-forward rights. Does someone from savannah-user=
+s
+>>> have them? Could he just delete this commit?
+>>
+>> If you do that, then anyone that already did a pull after it went in
+>> will have a broken tree. Rather annoying.
+>=20
+> If we decide to fix this commit it is better done now, while it is the
+> last one. It is annoying but do you have suggestion how it can be done
+> differently?
 
-> Nope. They will have a git in which that commit looks like their own
-> local work. *Someone* will inadvertently do a "git push" to blast out
-> their changes based on that deleted commit, thereby causing it to
-> reappear.
++1 to undo it now
 
-Not if another one pushes something different in the mean time.
+Indeed. The faster it is fixed smaller the number of potential unintentio=
+nal repeats for it, if any.
 
-Andreas.
-
--- 
-Andreas Schwab, schwab@linux-m68k.org
-GPG Key fingerprint = 58CA 54C7 6D53 942B 1756  01D3 44D5 214B 8276 4ED5
-"And now for something completely different."
 
