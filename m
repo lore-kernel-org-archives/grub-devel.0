@@ -1,50 +1,46 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ZsWbz-0001zr-AH
-	for mharc-grub-devel@gnu.org; Sat, 31 Oct 2015 09:54:27 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:46076)
+	id 1Zsu0W-0005lQ-0v
+	for mharc-grub-devel@gnu.org; Sun, 01 Nov 2015 09:53:20 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:44081)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1ZsWbx-0001wS-5f
-	for grub-devel@gnu.org; Sat, 31 Oct 2015 09:54:26 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1Zsu0T-0005lC-1j
+	for grub-devel@gnu.org; Sun, 01 Nov 2015 09:53:17 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1ZsWbw-0004mI-3m
-	for grub-devel@gnu.org; Sat, 31 Oct 2015 09:54:25 -0400
-Received: from mail-lb0-x22a.google.com ([2a00:1450:4010:c04::22a]:36244)
+	(envelope-from <arvidjaar@gmail.com>) id 1Zsu0P-0008Bz-Nc
+	for grub-devel@gnu.org; Sun, 01 Nov 2015 09:53:16 -0500
+Received: from mail-lb0-x22a.google.com ([2a00:1450:4010:c04::22a]:35082)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>)
-	id 1ZsWbr-0004la-NO; Sat, 31 Oct 2015 09:54:19 -0400
-Received: by lbjm5 with SMTP id m5so64143500lbj.3;
-	Sat, 31 Oct 2015 06:54:18 -0700 (PDT)
+	(envelope-from <arvidjaar@gmail.com>) id 1Zsu0P-0008Bk-FK
+	for grub-devel@gnu.org; Sun, 01 Nov 2015 09:53:13 -0500
+Received: by lbbes7 with SMTP id es7so73440828lbb.2
+	for <grub-devel@gnu.org>; Sun, 01 Nov 2015 06:53:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=subject:to:references:from:message-id:date:user-agent:mime-version
-	:in-reply-to:content-type:content-transfer-encoding;
-	bh=zF4IIalUJrG9cGH2ahCM29PQb56KG8RsHT103cQ6yxg=;
-	b=ZpxzlT5V+RxK/JghjSKRPw6Nir7t8QWlYiF7Z9xDsswF7g/k98vEz9YXHadaSfY/Yo
-	BkytlnpkU1FmnDNiJlnLW/vmFi46xdzsIndf9I9wSZMU7CixMOyBGxyGI4BXagxEWctf
-	hbQKRvMIl138baMBcIgPeFJ28I4ecQ+XfTvg/xYZ0KND19XQC/U6Qib5bIHIlM142IqG
-	jOyQDvCVm93kUgV4A9OrbN4yFuRQrBzJ288ydMuw8Kpeok4cld5X3u9PRd7JM75lf6bO
-	8XSP83VGGkvz4JTGKeH8h1sxhphT/COkPjHPpOBRwUC25yY5W3i8b/F7B5jR6mtoVmKj
-	sbYQ==
-X-Received: by 10.112.144.225 with SMTP id sp1mr6090728lbb.97.1446299658909;
-	Sat, 31 Oct 2015 06:54:18 -0700 (PDT)
+	h=to:from:subject:message-id:date:user-agent:mime-version
+	:content-type:content-transfer-encoding;
+	bh=bCYsKAPfjnciApm/FqIvH4X14q+Nbo5vbgXdSY3JAHg=;
+	b=EKkaxAydErrgONykBQa9pN5sNrQPMsARredybhR3qx9rBk84Yq6llvBi5mT8VOUEa8
+	cLMMv9lglMB4ka4VZDPlXcHdlSRPzNsugQzrhZhFQK5JxLAoG3zwCwlaeGJghgXFl6kb
+	rnr8xtzus+Dgrp2OCMMSyhk3l011wxpmePl2II7+mZ0FEODazcW0KCu1eajY+FO1FNCK
+	vi5ueI7rkjb/Tx4AwjC/Gh8Et+xW1O7rcuCeQ7KRH80Bjr0GFbhHA5nBlcpezGjDpW4S
+	rhl0UEwaPMSBVM/2kcRQ6AKlMulTKhj9hV4+gsxeKxwZvsXRIOEIhb872rikQM7rH6q/
+	s4YA==
+X-Received: by 10.112.72.201 with SMTP id f9mr8247744lbv.62.1446389592485;
+	Sun, 01 Nov 2015 06:53:12 -0800 (PST)
 Received: from [192.168.1.41] (ppp91-76-25-247.pppoe.mtu-net.ru.
 	[91.76.25.247]) by smtp.gmail.com with ESMTPSA id
-	vz2sm2191297lbb.35.2015.10.31.06.54.17
+	oy8sm3099059lbb.39.2015.11.01.06.53.11
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Sat, 31 Oct 2015 06:54:18 -0700 (PDT)
-Subject: Re: Anonymous commit (empty Author and Committer)
-To: The development of GNU GRUB <grub-devel@gnu.org>, git@vger.kernel.org,
-	savannah-users@gnu.org
-References: <56337DF8.5050802@gmail.com> <5633CDCD.10004@gmail.com>
-	<5633CE60.8060907@gmail.com> <5633D0C7.2020709@gmail.com>
+	Sun, 01 Nov 2015 06:53:11 -0800 (PST)
+To: The development of GNU GRUB <grub-devel@gnu.org>, coreboot@coreboot.org
 From: Andrei Borzenkov <arvidjaar@gmail.com>
-Message-ID: <5634C809.2070608@gmail.com>
-Date: Sat, 31 Oct 2015 16:54:17 +0300
+Subject: Dell Dimension 8300 reboots when grub2 cbfs module is loaded
+Message-ID: <56362757.3070801@gmail.com>
+Date: Sun, 1 Nov 2015 17:53:11 +0300
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
 	Thunderbird/38.3.0
 MIME-Version: 1.0
-In-Reply-To: <5633D0C7.2020709@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
 X-Received-From: 2a00:1450:4010:c04::22a
@@ -60,27 +56,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 31 Oct 2015 13:54:26 -0000
+X-List-Received-Date: Sun, 01 Nov 2015 14:53:18 -0000
 
-30.10.2015 23:19, Vladimir 'φ-coder/phcoder' Serbinenko пишет:
-> On 30.10.2015 21:09, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
->> On 30.10.2015 21:06, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
->>> On 30.10.2015 15:26, Andrei Borzenkov wrote:
->>>> See
->>>> http://git.savannah.gnu.org/cgit/grub.git/commit/?id=206676601eb853fc319df14cd3398fbdfde665ac
->>>>
->>>>
->>>> I was not even aware that this is possible. Is there anything on server
->>>> side that can prevent it?
->>>>
->>>> Would be good if commit were amended and force pushed to fix it.
->>>>
->>> It is a bug in SGit. I'll investigate how it happened
->
-> I don't have non-fast-forward rights. Does someone from savannah-users
-> have them? Could he just delete this commit?
+I was debugging problem reported by user on Dell Dimension 8300 - it 
+rebooted when doing "ls -l". It turned out, the problem was triggered by 
+loading cbfs which probed for header. System has 2GB memory, and attempt 
+to read from address 0xffffffff caused instant reboot. 0xffffffff was 
+returned by read from non-existing address 0xfffffffc.
 
-Looking at mail archives, non-fast-forward is global repository property 
-and disabled by default. We probably need to open Savannah ticket to get 
-it temporary enabled.
+The proof of concept patch below avoids it, but I wonder what the proper 
+fix is.
+
+diff --git a/grub-core/fs/cbfs.c b/grub-core/fs/cbfs.c
+index a34eb88..a5a2fde 100644
+--- a/grub-core/fs/cbfs.c
++++ b/grub-core/fs/cbfs.c
+@@ -344,8 +344,9 @@ init_cbfsdisk (void)
+
+    ptr = *(grub_uint32_t *) 0xfffffffc;
+    head = (struct cbfs_header *) (grub_addr_t) ptr;
++  grub_dprintf ("cbfs", "head=%p\n", head);
+
+-  if (!validate_head (head))
++  if (0xffffffff - ptr < sizeof (*head) || !validate_head (head))
+      return;
+
+    cbfsdisk_size = ALIGN_UP (grub_be_to_cpu32 (head->romsize),
+
 
