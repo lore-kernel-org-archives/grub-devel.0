@@ -1,61 +1,39 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ZtMhk-0004k2-Ed
-	for mharc-grub-devel@gnu.org; Mon, 02 Nov 2015 16:31:52 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:51984)
+	id 1ZtNDb-0002gT-Cb
+	for mharc-grub-devel@gnu.org; Mon, 02 Nov 2015 17:04:47 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:36609)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <junio@pobox.com>) id 1ZtIC0-0000Po-3n
-	for grub-devel@gnu.org; Mon, 02 Nov 2015 11:42:48 -0500
+	(envelope-from <floppym@gentoo.org>) id 1ZtNDV-0002gN-W4
+	for grub-devel@gnu.org; Mon, 02 Nov 2015 17:04:46 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <junio@pobox.com>) id 1ZtIBv-00071O-Sv
-	for grub-devel@gnu.org; Mon, 02 Nov 2015 11:42:48 -0500
-Received: from pb-smtp0.int.icgroup.com ([208.72.237.35]:60390
-	helo=sasl.smtp.pobox.com) by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <junio@pobox.com>)
-	id 1ZtIBv-00071I-PM; Mon, 02 Nov 2015 11:42:43 -0500
-Received: from sasl.smtp.pobox.com (unknown [127.0.0.1])
-	by pb-smtp0.pobox.com (Postfix) with ESMTP id C22BA26FCB;
-	Mon,  2 Nov 2015 11:42:42 -0500 (EST)
-DKIM-Signature: v=1; a=rsa-sha1; c=relaxed; d=pobox.com; h=from:to:cc
-	:subject:references:date:in-reply-to:message-id:mime-version
-	:content-type; s=sasl; bh=RXbhTdwLbFt/RE5KnB/xNHJowBI=; b=i4ou9s
-	U3If6/q4r3O/Qx9jevL+uxRRHK6QmdRYYy7BVv2RFCFCzY6WySpx8QVs8A/scBh3
-	98KG6NP6268asxkDvz32u9x3rmC+DrrvVO7SGCb8IoBLxGFi5d/wgKIGvPPfGGPD
-	oUqKyaHIQl8lvAdAFdJ4P4LhZTz7FH2gm9H84=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=pobox.com; h=from:to:cc
-	:subject:references:date:in-reply-to:message-id:mime-version
-	:content-type; q=dns; s=sasl; b=wEGU573w0lla8wfSGnM9rot8uSRN8CyS
-	3Rb3QX6qIoQdhgdX3x3WTmbX68nhgUOr7w5ZIa4ATM/QfpWzEnMYSYlpVtI0bm2R
-	PIUlrcV0MeYPdjIoBpT7H23X6pDxREH9vPKDdVzxIRTqkBIQaj6p90nI3+qncVU0
-	N6PuDREAYJE=
-Received: from pb-smtp0.int.icgroup.com (unknown [127.0.0.1])
-	by pb-smtp0.pobox.com (Postfix) with ESMTP id BAAD926FCA;
-	Mon,  2 Nov 2015 11:42:42 -0500 (EST)
-Received: from pobox.com (unknown [216.239.45.64])
-	(using TLSv1.2 with cipher DHE-RSA-AES128-SHA (128/128 bits))
-	(No client certificate requested)
-	by pb-smtp0.pobox.com (Postfix) with ESMTPSA id 4465B26FC3;
-	Mon,  2 Nov 2015 11:42:42 -0500 (EST)
-From: Junio C Hamano <gitster@pobox.com>
-To: "Lennart Sorensen" <lsorense@csclub.uwaterloo.ca>
-Subject: Re: Anonymous commit (empty Author and Committer)
-References: <56337DF8.5050802@gmail.com> <5633CDCD.10004@gmail.com>
-	<5633CE60.8060907@gmail.com> <5633D0C7.2020709@gmail.com>
-	<20151030205955.GC21923@csclub.uwaterloo.ca>
-	<56345076.30207@gmail.com>
-	<20151102151123.GF21923@csclub.uwaterloo.ca>
-Date: Mon, 02 Nov 2015 08:42:41 -0800
-In-Reply-To: <20151102151123.GF21923@csclub.uwaterloo.ca> (Lennart Sorensen's
-	message of "Mon, 2 Nov 2015 10:11:23 -0500")
-Message-ID: <xmqq37wofj3y.fsf@gitster.mtv.corp.google.com>
-User-Agent: Gnus/5.13 (Gnus v5.13) Emacs/24.3 (gnu/linux)
+	(envelope-from <floppym@gentoo.org>) id 1ZtNDR-0004sh-0G
+	for grub-devel@gnu.org; Mon, 02 Nov 2015 17:04:41 -0500
+Received: from smtp.gentoo.org ([140.211.166.183]:45068)
+	by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <floppym@gentoo.org>) id 1ZtNDQ-0004rv-R6
+	for grub-devel@gnu.org; Mon, 02 Nov 2015 17:04:36 -0500
+Received: from mail-ig0-f172.google.com (mail-ig0-f172.google.com
+	[209.85.213.172])
+	(using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128 bits))
+	(No client certificate requested) (Authenticated sender: floppym)
+	by smtp.gentoo.org (Postfix) with ESMTPSA id A4E503406BF
+	for <grub-devel@gnu.org>; Mon,  2 Nov 2015 22:04:33 +0000 (UTC)
+Received: by igpw7 with SMTP id w7so57793726igp.1
+	for <grub-devel@gnu.org>; Mon, 02 Nov 2015 14:04:31 -0800 (PST)
+X-Received: by 10.50.65.74 with SMTP id v10mr15156141igs.54.1446501871588;
+	Mon, 02 Nov 2015 14:04:31 -0800 (PST)
 MIME-Version: 1.0
-Content-Type: text/plain
-X-Pobox-Relay-ID: BC7F72B8-8180-11E5-96E4-6BD26AB36C07-77302942!pb-smtp0.pobox.com
+Received: by 10.107.6.193 with HTTP; Mon, 2 Nov 2015 14:04:12 -0800 (PST)
+In-Reply-To: <5637AFDE.7080807@gmail.com>
+References: <5637AFDE.7080807@gmail.com>
+From: Mike Gilbert <floppym@gentoo.org>
+Date: Mon, 2 Nov 2015 17:04:12 -0500
+Message-ID: <CAJ0EP42fHtH1feLThppS9qLvUjQh-AdDctXs==L3QkNngmRQ2A@mail.gmail.com>
+Subject: Re: C.UTF-8 may not be present resulting in failed build
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset=UTF-8
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 208.72.237.35
-X-Mailman-Approved-At: Mon, 02 Nov 2015 16:31:50 -0500
-Cc: The development of GNU GRUB <grub-devel@gnu.org>, git@vger.kernel.org,
-	savannah-users@gnu.org
+X-Received-From: 140.211.166.183
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -68,26 +46,12 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 02 Nov 2015 16:42:49 -0000
+X-List-Received-Date: Mon, 02 Nov 2015 22:04:46 -0000
 
-"Lennart Sorensen" <lsorense@csclub.uwaterloo.ca> writes:
+On Mon, Nov 2, 2015 at 1:47 PM, Andrei Borzenkov <arvidjaar@gmail.com> wrote:
+> Extra catalogs added in da0d5b3f explicitly require C.UTF-8 locale. This
+> locale may not be present (e.g. openSUSE does not have it).
 
-> On Sat, Oct 31, 2015 at 08:24:06AM +0300, Andrei Borzenkov wrote:
->> If we decide to fix this commit it is better done now, while it is the last
->> one. It is annoying but do you have suggestion how it can be done
->> differently?
->
-> Well the only options are:
->
-> 1) Leave it alone
-> 2) Break the tree of anyone that already pulled.  (Posting instructions on
-> how to fix it would at least be nice then).
->
-> Not sure how many people regularly pull the tree.
-
-Is the discussion still require attention by Git folks for their
-help?  If not, could you take this back to savannah specific mailing
-list?
-
-Thanks.
+I think it is specific to Debian-derived distros actually. We don't
+have it on Gentoo either.
 
