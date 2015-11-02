@@ -1,44 +1,46 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Zt7uS-0002sm-U0
-	for mharc-grub-devel@gnu.org; Mon, 02 Nov 2015 00:44:00 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:45077)
+	id 1Zt9To-0003n7-TA
+	for mharc-grub-devel@gnu.org; Mon, 02 Nov 2015 02:24:36 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:58919)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jordan.uggla@gmail.com>) id 1Zt7uQ-0002se-Ig
-	for grub-devel@gnu.org; Mon, 02 Nov 2015 00:43:59 -0500
+	(envelope-from <phcoder@gmail.com>) id 1Zt9Tm-0003mX-Pu
+	for grub-devel@gnu.org; Mon, 02 Nov 2015 02:24:35 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jordan.uggla@gmail.com>) id 1Zt7uP-0005Wu-Js
-	for grub-devel@gnu.org; Mon, 02 Nov 2015 00:43:58 -0500
-Received: from mail-ob0-x236.google.com ([2607:f8b0:4003:c01::236]:36831)
+	(envelope-from <phcoder@gmail.com>) id 1Zt9Tl-0006Vt-RZ
+	for grub-devel@gnu.org; Mon, 02 Nov 2015 02:24:34 -0500
+Received: from mail-wi0-x229.google.com ([2a00:1450:400c:c05::229]:37318)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jordan.uggla@gmail.com>) id 1Zt7uP-0005Wp-Ea
-	for grub-devel@gnu.org; Mon, 02 Nov 2015 00:43:57 -0500
-Received: by obdgf3 with SMTP id gf3so22891309obd.3
-	for <grub-devel@gnu.org>; Sun, 01 Nov 2015 21:43:57 -0800 (PST)
+	(envelope-from <phcoder@gmail.com>) id 1Zt9Tl-0006Vh-Im
+	for grub-devel@gnu.org; Mon, 02 Nov 2015 02:24:33 -0500
+Received: by wicfv8 with SMTP id fv8so44222882wic.0
+	for <grub-devel@gnu.org>; Sun, 01 Nov 2015 23:24:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:in-reply-to:references:from:date:message-id:subject:to
-	:content-type; bh=oT+fKmphFSRdWBjGH3rw9hC4+9oec+bxgNQt5QntDlA=;
-	b=KHGVp/hmvJYTAuemP3AVIKkZdK3cw17B4XaJDHy8NM6QJDSkl2CrfoJUreVzdJhC6v
-	gu9WVGtEGcxYH8vtJ0zQ6VK1DZ3cFgKbglz3o45woeE9H9U5pT8eKniqvX+eRyJ1N/Wn
-	O3/Fw6u5eEZ6wr8fou79xMYvePqXAv0uN5qir8uIssqE/HHI1WHw1k345CgmptIL1n/S
-	bbrReS9sIQcdGIjoJufg0Pii9JqVm+5tEDdf0kYrH6Wul/4V9ZNdZasg8FrYmS1QbwdD
-	h9yYywrtDVyYBu8H4IkEw0covH1t9l4PsnAlD4ISTqQYy+WYQJ0M7pEQs5myXj2cvzD1
-	IS7w==
-X-Received: by 10.182.16.226 with SMTP id j2mr13583626obd.4.1446443036879;
-	Sun, 01 Nov 2015 21:43:56 -0800 (PST)
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type; bh=/Ii/1tJHqRuwkUKdqWEW7+V77jrTg7qTEfebYkzPQo4=;
+	b=yUWN49Y71oZZRWEw5YD2A1AsOtglfGpWW2b+aqpfhieqaYN9vp2TLaJ4rvTwhb8iVy
+	1xHfLvQ+x0b+5tSpK/8+ZEDH9XdG15I9brAcpWOOwN0M7QlQWUtag+WNRFd88u+XkMwh
+	T0hTHjWwMzNdrZkALxupboGWw7kIIXHIMaQ/3tr3LB+QkGAxT2VIyIW4H9n0INNRVIpT
+	uTLt+5n2HoroxbN3hJKmtZvhlDMoTOCEgwmYmYdQ5hGCOAiPyriNT9J5aXF0PWhl724Z
+	4NT69qKEj7peE13ovdRg6+Vavp2FbJqQCbKjSrF71hSQ0aEFtWb4rp7gAPoJfyK2rkTv
+	obnQ==
 MIME-Version: 1.0
-Received: by 10.76.76.225 with HTTP; Sun, 1 Nov 2015 21:43:17 -0800 (PST)
-In-Reply-To: <CAG1y0sddEbXK8Tund9zNonL0j7rsX-Xg5szR=S9z3cjCrryJZg@mail.gmail.com>
-References: <e9fe91b3173a384d2fbfd6d3e99dbaf9@localhost>
-	<CAG1y0sddEbXK8Tund9zNonL0j7rsX-Xg5szR=S9z3cjCrryJZg@mail.gmail.com>
-From: Jordan Uggla <jordan.uggla@gmail.com>
-Date: Mon, 2 Nov 2015 05:43:17 +0000
-Message-ID: <CAHh2SOS9zxtk=i1oGCa3X_D=MDxA44mGUsJ2VGH35uEukmeRMQ@mail.gmail.com>
-Subject: Re: Exercise: Booting from a LiveUSB ISO and contents on /dev/sda6
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
+X-Received: by 10.194.216.34 with SMTP id on2mr20785841wjc.109.1446449072716; 
+	Sun, 01 Nov 2015 23:24:32 -0800 (PST)
+Received: by 10.27.75.146 with HTTP; Sun, 1 Nov 2015 23:24:32 -0800 (PST)
+Received: by 10.27.75.146 with HTTP; Sun, 1 Nov 2015 23:24:32 -0800 (PST)
+In-Reply-To: <5634C809.2070608@gmail.com>
+References: <56337DF8.5050802@gmail.com> <5633CDCD.10004@gmail.com>
+	<5633CE60.8060907@gmail.com> <5633D0C7.2020709@gmail.com>
+	<5634C809.2070608@gmail.com>
+Date: Mon, 2 Nov 2015 08:24:32 +0100
+Message-ID: <CAEaD8JP4S5JZRF_oXpR82zMUxcnmtt1fGsWVx_U6hsc2V8csxg@mail.gmail.com>
+Subject: Re: Anonymous commit (empty Author and Committer)
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: multipart/alternative; boundary=089e013d14c22a4161052389ab3f
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2607:f8b0:4003:c01::236
+X-Received-From: 2a00:1450:400c:c05::229
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -51,15 +53,112 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 02 Nov 2015 05:43:59 -0000
+X-List-Received-Date: Mon, 02 Nov 2015 07:24:35 -0000
 
-On Mon, Nov 2, 2015 at 3:56 AM, Fajar A. Nugraha <list@fajar.net> wrote:
-> IIRC in the past there was a requirement where the loopfile needed to be
-> unfragmented? Can't remember the details though.
+--089e013d14c22a4161052389ab3f
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-No such requirement exists for grub's loopback command. That was only
-needed for forks of grub legacy that used "map --hook".
+Opened Savannah support ticket
+Le 31 oct. 2015 2:54 PM, "Andrei Borzenkov" <arvidjaar@gmail.com> a =C3=A9c=
+rit :
 
--- 
-Jordan Uggla (Jordan_U on irc.freenode.net)
+> 30.10.2015 23:19, Vladimir '=CF=86-coder/phcoder' Serbinenko =D0=BF=D0=B8=
+=D1=88=D0=B5=D1=82:
+>
+>> On 30.10.2015 21:09, Vladimir '=CF=86-coder/phcoder' Serbinenko wrote:
+>>
+>>> On 30.10.2015 21:06, Vladimir '=CF=86-coder/phcoder' Serbinenko wrote:
+>>>
+>>>> On 30.10.2015 15:26, Andrei Borzenkov wrote:
+>>>>
+>>>>> See
+>>>>>
+>>>>> http://git.savannah.gnu.org/cgit/grub.git/commit/?id=3D206676601eb853=
+fc319df14cd3398fbdfde665ac
+>>>>>
+>>>>>
+>>>>> I was not even aware that this is possible. Is there anything on serv=
+er
+>>>>> side that can prevent it?
+>>>>>
+>>>>> Would be good if commit were amended and force pushed to fix it.
+>>>>>
+>>>>> It is a bug in SGit. I'll investigate how it happened
+>>>>
+>>>
+>> I don't have non-fast-forward rights. Does someone from savannah-users
+>> have them? Could he just delete this commit?
+>>
+>
+> Looking at mail archives, non-fast-forward is global repository property
+> and disabled by default. We probably need to open Savannah ticket to get =
+it
+> temporary enabled.
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+>
+
+--089e013d14c22a4161052389ab3f
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+<p dir=3D"ltr">Opened Savannah support ticket</p>
+<div class=3D"gmail_quote">Le=C2=A031 oct. 2015 2:54 PM, &quot;Andrei Borze=
+nkov&quot; &lt;<a href=3D"mailto:arvidjaar@gmail.com">arvidjaar@gmail.com</=
+a>&gt; a =C3=A9crit=C2=A0:<br type=3D"attribution"><blockquote class=3D"gma=
+il_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-lef=
+t:1ex">30.10.2015 23:19, Vladimir &#39;=CF=86-coder/phcoder&#39; Serbinenko=
+ =D0=BF=D0=B8=D1=88=D0=B5=D1=82:<br>
+<blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1p=
+x #ccc solid;padding-left:1ex">
+On 30.10.2015 21:09, Vladimir &#39;=CF=86-coder/phcoder&#39; Serbinenko wro=
+te:<br>
+<blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1p=
+x #ccc solid;padding-left:1ex">
+On 30.10.2015 21:06, Vladimir &#39;=CF=86-coder/phcoder&#39; Serbinenko wro=
+te:<br>
+<blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1p=
+x #ccc solid;padding-left:1ex">
+On 30.10.2015 15:26, Andrei Borzenkov wrote:<br>
+<blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1p=
+x #ccc solid;padding-left:1ex">
+See<br>
+<a href=3D"http://git.savannah.gnu.org/cgit/grub.git/commit/?id=3D206676601=
+eb853fc319df14cd3398fbdfde665ac" rel=3D"noreferrer" target=3D"_blank">http:=
+//git.savannah.gnu.org/cgit/grub.git/commit/?id=3D206676601eb853fc319df14cd=
+3398fbdfde665ac</a><br>
+<br>
+<br>
+I was not even aware that this is possible. Is there anything on server<br>
+side that can prevent it?<br>
+<br>
+Would be good if commit were amended and force pushed to fix it.<br>
+<br>
+</blockquote>
+It is a bug in SGit. I&#39;ll investigate how it happened<br>
+</blockquote></blockquote>
+<br>
+I don&#39;t have non-fast-forward rights. Does someone from savannah-users<=
+br>
+have them? Could he just delete this commit?<br>
+</blockquote>
+<br>
+Looking at mail archives, non-fast-forward is global repository property an=
+d disabled by default. We probably need to open Savannah ticket to get it t=
+emporary enabled.<br>
+<br>
+_______________________________________________<br>
+Grub-devel mailing list<br>
+<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank">Grub-devel@gnu.org<=
+/a><br>
+<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
+rrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/grub-devel</=
+a><br>
+</blockquote></div>
+
+--089e013d14c22a4161052389ab3f--
 
