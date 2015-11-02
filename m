@@ -1,37 +1,37 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ZtDyQ-0007ge-TN
-	for mharc-grub-devel@gnu.org; Mon, 02 Nov 2015 07:12:30 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:34617)
+	id 1ZtF4e-0003Ms-23
+	for mharc-grub-devel@gnu.org; Mon, 02 Nov 2015 08:23:00 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:45872)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <prvs=741ac2d6c=Ian.Campbell@citrix.com>)
-	id 1ZtDyN-0007eu-EF
-	for grub-devel@gnu.org; Mon, 02 Nov 2015 07:12:28 -0500
+	(envelope-from <jgross@suse.com>) id 1Zt81z-0003ri-E6
+	for grub-devel@gnu.org; Mon, 02 Nov 2015 00:51:48 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <prvs=741ac2d6c=Ian.Campbell@citrix.com>)
-	id 1ZtDyK-0003ET-3z
-	for grub-devel@gnu.org; Mon, 02 Nov 2015 07:12:27 -0500
-Received: from smtp.citrix.com ([66.165.176.89]:45624)
+	(envelope-from <jgross@suse.com>) id 1Zt81u-0006HF-Ht
+	for grub-devel@gnu.org; Mon, 02 Nov 2015 00:51:47 -0500
+Received: from mx2.suse.de ([195.135.220.15]:33218)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <prvs=741ac2d6c=Ian.Campbell@citrix.com>)
-	id 1ZtDyJ-0003EN-VE
-	for grub-devel@gnu.org; Mon, 02 Nov 2015 07:12:24 -0500
-X-IronPort-AV: E=Sophos;i="5.20,234,1444694400"; d="scan'208";a="309720158"
-Message-ID: <1446466341.3088.26.camel@citrix.com>
-Subject: Re: [PATCH grub-core/kern/xen/init.c] pvgrub2 xen cmdline xenstore
-	var to grubenv
-From: Ian Campbell <ian.campbell@citrix.com>
-To: Mark Pryor <pryorm09@gmail.com>, <grub-devel@gnu.org>
-Date: Mon, 2 Nov 2015 12:12:21 +0000
-In-Reply-To: <1445645493-24798-1-git-send-email-pryorm09@gmail.com>
-References: <1445645493-24798-1-git-send-email-pryorm09@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-X-Mailer: Evolution 3.16.5-1 
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-X-DLP: MIA2
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 66.165.176.89
+	(envelope-from <jgross@suse.com>) id 1Zt81u-0006G3-5e
+	for grub-devel@gnu.org; Mon, 02 Nov 2015 00:51:42 -0500
+X-Virus-Scanned: by amavisd-new at test-mx.suse.de
+Received: from relay1.suse.de (charybdis-ext.suse.de [195.135.220.254])
+	by mx2.suse.de (Postfix) with ESMTP id C717BAC9E;
+	Mon,  2 Nov 2015 05:51:34 +0000 (UTC)
+From: Juergen Gross <jgross@suse.com>
+To: grub-devel@gnu.org,
+	xen-devel@lists.xen.org,
+	phcoder@gmail.com
+Subject: [PATCH 2/6] xen: factor out allocation of special pages into separate
+	function
+Date: Mon,  2 Nov 2015 06:51:31 +0100
+Message-Id: <1446443495-10376-3-git-send-email-jgross@suse.com>
+X-Mailer: git-send-email 2.1.4
+In-Reply-To: <1446443495-10376-1-git-send-email-jgross@suse.com>
+References: <1446443495-10376-1-git-send-email-jgross@suse.com>
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x (no
+	timestamps) [generic]
+X-Received-From: 195.135.220.15
+X-Mailman-Approved-At: Mon, 02 Nov 2015 08:22:57 -0500
+Cc: Juergen Gross <jgross@suse.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -44,71 +44,121 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 02 Nov 2015 12:12:28 -0000
+X-List-Received-Date: Mon, 02 Nov 2015 05:51:48 -0000
 
-On Fri, 2015-10-23 at 17:11 -0700, Mark Pryor wrote:
-> When entering the grub2 shell during a pvgrub2 boot, there is no info about the current
-> domU in the grubenv (set). Starting with a patch submitted by Olaf Herring I exported
-> the xenstore cmdline only.
+Do the allocation of special pages (start info, console and xenbus
+ring buffers) in a separate function. This will allow to do the
+allocation at different times of the boot preparations depending on
+the features the kernel is supporting.
 
-xenstore? The command line comes from the start info. I'd just drop the
-mention of xenstore rather than trying to change it.
+Signed-off-by: Juergen Gross <jgross@suse.com>
+---
+ grub-core/loader/i386/xen.c | 50 +++++++++++++++++++++++++++++----------------
+ 1 file changed, 32 insertions(+), 18 deletions(-)
 
-> 
-> The env var, xen_cmdline, can then be used in the top level script used to make
-> the pvgrub2 kernel blob.
-> 
-> Signed-off-by: Mark Pryor <pryorm09@gmail.com>
-> ---
->  grub-core/kern/xen/init.c | 25 +++++++++++++++++++++++++
->  1 file changed, 25 insertions(+)
-> 
-> diff --git a/grub-core/kern/xen/init.c b/grub-core/kern/xen/init.c
-> index 0559c03..2a3112d 100644
-> --- a/grub-core/kern/xen/init.c
-> +++ b/grub-core/kern/xen/init.c
-> @@ -524,6 +524,29 @@ map_all_pages (void)
->    grub_mm_init_region ((void *) heap_start, heap_end - heap_start);
->  }
->  
-> +/*
-> + * Find all name=val pairs in the provided cmd_line and export them
-> + * so that scripts can evaluate the variables for their own purpose.
+diff --git a/grub-core/loader/i386/xen.c b/grub-core/loader/i386/xen.c
+index 42ed7c7..e48cc3f 100644
+--- a/grub-core/loader/i386/xen.c
++++ b/grub-core/loader/i386/xen.c
+@@ -54,6 +54,8 @@ static grub_uint64_t modules_target_start;
+ static grub_size_t n_modules;
+ static struct grub_relocator_xen_state state;
+ static grub_xen_mfn_t *virt_mfn_list;
++static struct start_info *virt_start_info;
++static grub_xen_mfn_t console_pfn;
+ 
+ #define PAGE_SIZE 4096
+ #define MAX_MODULES (PAGE_SIZE / sizeof (struct xen_multiboot_mod_list))
+@@ -232,43 +234,51 @@ grub_xen_p2m_alloc (void)
+ }
+ 
+ static grub_err_t
+-grub_xen_boot (void)
++grub_xen_special_alloc (void)
+ {
+   grub_relocator_chunk_t ch;
+   grub_err_t err;
+-  struct start_info *nst;
+-  grub_uint64_t nr_info_pages;
+-  grub_uint64_t nr_pages, nr_pt_pages, nr_need_pages;
+-  struct gnttab_set_version gnttab_setver;
+-  grub_size_t i;
+-
+-  if (grub_xen_n_allocated_shared_pages)
+-    return grub_error (GRUB_ERR_BUG, "active grants");
+-
+-  err = grub_xen_p2m_alloc ();
+-  if (err)
+-    return err;
+ 
+   err = grub_relocator_alloc_chunk_addr (relocator, &ch,
+ 					 max_addr, sizeof (next_start));
+   if (err)
+     return err;
+   state.start_info = max_addr + xen_inf.virt_base;
+-  nst = get_virtual_current_address (ch);
++  virt_start_info = get_virtual_current_address (ch);
+   max_addr = ALIGN_UP (max_addr + sizeof (next_start), PAGE_SIZE);
++  console_pfn = max_addr >> PAGE_SHIFT;
++  max_addr += 2 * PAGE_SIZE;
+ 
+   next_start.nr_pages = grub_xen_start_page_addr->nr_pages;
+   grub_memcpy (next_start.magic, grub_xen_start_page_addr->magic,
+ 	       sizeof (next_start.magic));
++  next_start.shared_info = grub_xen_start_page_addr->shared_info;
+   next_start.store_mfn = grub_xen_start_page_addr->store_mfn;
+   next_start.store_evtchn = grub_xen_start_page_addr->store_evtchn;
+   next_start.console.domU = grub_xen_start_page_addr->console.domU;
+-  next_start.shared_info = grub_xen_start_page_addr->shared_info;
+ 
+-  err = set_mfns (max_addr >> PAGE_SHIFT);
++  return GRUB_ERR_NONE;
++}
++
++static grub_err_t
++grub_xen_boot (void)
++{
++  grub_relocator_chunk_t ch;
++  grub_err_t err;
++  grub_uint64_t nr_info_pages;
++  grub_uint64_t nr_pages, nr_pt_pages, nr_need_pages;
++  struct gnttab_set_version gnttab_setver;
++  grub_size_t i;
++
++  if (grub_xen_n_allocated_shared_pages)
++    return grub_error (GRUB_ERR_BUG, "active grants");
++
++  err = grub_xen_p2m_alloc ();
++  if (err)
++    return err;
++  err = grub_xen_special_alloc ();
+   if (err)
+     return err;
+-  max_addr += 2 * PAGE_SIZE;
+ 
+   next_start.pt_base = max_addr + xen_inf.virt_base;
+   state.paging_start = max_addr >> PAGE_SHIFT;
+@@ -297,6 +307,10 @@ grub_xen_boot (void)
+   if (err)
+     return err;
+ 
++  err = set_mfns (console_pfn);
++  if (err)
++    return err;
++
+   generate_page_table (get_virtual_current_address (ch),
+ 		       max_addr >> PAGE_SHIFT, nr_pages,
+ 		       xen_inf.virt_base, virt_mfn_list);
+@@ -308,7 +322,7 @@ grub_xen_boot (void)
+   next_start.nr_pt_frames = nr_pt_pages;
+   state.paging_size = nr_pt_pages;
+ 
+-  *nst = next_start;
++  *virt_start_info = next_start;
+ 
+   grub_memset (&gnttab_setver, 0, sizeof (gnttab_setver));
+ 
+-- 
+2.1.4
 
-I don't think that is what this function does, it seems to simply provide a
-single env var containing the complete command line. I think that is a fine
-behaviour to be starting with.
-
-> + */
-> +static void
-> +export_cmdline (void)
-> +{
-> +  char *p;
-> +  const char *name="xen_cmdline";
-> +
-> +  p = grub_malloc (MAX_GUEST_CMDLINE + 1);
-> +  if (!p)
-> +    return;
-> +
-> +  grub_memcpy (p, grub_xen_start_page_addr->cmd_line, MAX_GUEST_CMDLINE);
-> +  p[MAX_GUEST_CMDLINE] = '\0';
-> +
-> +  grub_env_set (name, p);
-> +  grub_env_export (name);
-> +
-> +   grub_free (p);
-
-I'm not sure what grub coding style is, but either this last line or all
-the others seem to be incorrectly indented (judging from the
-inconsistency).
-
-Also, I might be wrong but I think grub_xen_start_page_addr->cmd_line is
-guaranteed to be NULL terminated, if you assume that then you can get away
-with just calling grub_env_set direct without the copying, I think.
-
-Lastly, if you also cc xen-devel then you might get feedback from people
-more knowledgable about such things as whether si->cmd_line is NULL
-terminated than I am.
-
-Ian.
 
