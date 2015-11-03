@@ -1,44 +1,41 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ZtgZj-00074F-JK
-	for mharc-grub-devel@gnu.org; Tue, 03 Nov 2015 13:44:55 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:48571)
+	id 1ZthQT-0006qv-2u
+	for mharc-grub-devel@gnu.org; Tue, 03 Nov 2015 14:39:25 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:45806)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1ZtgZh-00073z-Nq
-	for grub-devel@gnu.org; Tue, 03 Nov 2015 13:44:54 -0500
+	(envelope-from <mattroisang@gmail.com>) id 1ZthQQ-0006qS-OR
+	for grub-devel@gnu.org; Tue, 03 Nov 2015 14:39:23 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1ZtgZg-0005v6-Kg
-	for grub-devel@gnu.org; Tue, 03 Nov 2015 13:44:53 -0500
-Received: from mail-wm0-x22f.google.com ([2a00:1450:400c:c09::22f]:34197)
+	(envelope-from <mattroisang@gmail.com>) id 1ZthQP-0008U8-PE
+	for grub-devel@gnu.org; Tue, 03 Nov 2015 14:39:22 -0500
+Received: from mail-io0-x22a.google.com ([2607:f8b0:4001:c06::22a]:33790)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1ZtgZg-0005um-ES
-	for grub-devel@gnu.org; Tue, 03 Nov 2015 13:44:52 -0500
-Received: by wmff134 with SMTP id f134so91979666wmf.1
-	for <grub-devel@gnu.org>; Tue, 03 Nov 2015 10:44:51 -0800 (PST)
+	(envelope-from <mattroisang@gmail.com>) id 1ZthQP-0008Ty-LD
+	for grub-devel@gnu.org; Tue, 03 Nov 2015 14:39:21 -0500
+Received: by iodd200 with SMTP id d200so30327460iod.0
+	for <grub-devel@gnu.org>; Tue, 03 Nov 2015 11:39:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type; bh=g6myB5qyJDwi5/uCgnD3yfg0S5aHiaPPXUl5cdVmvWs=;
-	b=c9wqLLbNMtp3pJjxzzwv9hISfCMsCIeEQFXbWkY/+Bs8nc1QQ6qhIKX6LTmrFtCivY
-	yzPt2ojhUoNaBq7gWGzsgDl91n1R6JKSBU1iq4CfIzK72TptGWr3RCwUrmykfJvDIdl2
-	o4kI4HkY+jXWUwilTz+oQK98Dm2b7Ut4+2VI2Z62tdHjCSkn7qQDOPoKIBNlP/qJGsUq
-	aflSSMbGuCj4VBg8nVGbdXnLcixJ5GbI1jEftJ+5uuk7HSq44ogZiW8vyCRMJ2n+3lsj
-	Ql2a2J2VtttkAwB/pWrKchrF+V6oOGseE2PBbzdTgqtg9SGlOzX/F4LPkzsEQadPSiCM
-	axKw==
+	h=mime-version:date:message-id:subject:from:to:content-type;
+	bh=yrqlAvmg6jsB+oqtfhn9+fg+zCNkDrM4dAXL60NvfZU=;
+	b=oImwph5NVYJPlaOEigcCP5tvbpSE0yUq39P5Zu+pQae7EH1Ih0i6N6iyp9ZLSxcU2c
+	i2U0cxt+5HJwrYF9pxniWpMCH54FfP1OxYQj/zq5ZgxILinaUzGI/s6iLv+wWpZNcpXP
+	3kJAp9EcVtvwUhdWtfjJjJVwhoXTq6LQBeu5r0kN6/dvLUQsvH4bFLcuWE0K5kGNgmQM
+	pbSAvNOjr5FsVVG55pPOdSkNPh0CI19XCX7FIGrXNy8sUtEGi/Csl3xHR28v5c1R7D/n
+	wUgSOjSC54kSp/JFchWLVyiypxMX+AnFo9Xvz6jJD343SavR4/Ap32P6mPAeYwiXrA+H
+	JCfw==
 MIME-Version: 1.0
-X-Received: by 10.28.23.206 with SMTP id 197mr22891089wmx.88.1446576291785;
-	Tue, 03 Nov 2015 10:44:51 -0800 (PST)
-Received: by 10.27.75.146 with HTTP; Tue, 3 Nov 2015 10:44:51 -0800 (PST)
-Received: by 10.27.75.146 with HTTP; Tue, 3 Nov 2015 10:44:51 -0800 (PST)
-In-Reply-To: <5637AFDE.7080807@gmail.com>
-References: <5637AFDE.7080807@gmail.com>
-Date: Tue, 3 Nov 2015 19:44:51 +0100
-Message-ID: <CAEaD8JNesYkMd6u2XcrWarLN4BjFu7bftL9y0RfscNiw19GwiQ@mail.gmail.com>
-Subject: Re: C.UTF-8 may not be present resulting in failed build
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary=001a1146e1240333d60523a74aa5
+X-Received: by 10.107.31.138 with SMTP id f132mr30427486iof.84.1446579560953; 
+	Tue, 03 Nov 2015 11:39:20 -0800 (PST)
+Received: by 10.36.51.74 with HTTP; Tue, 3 Nov 2015 11:39:20 -0800 (PST)
+Date: Tue, 3 Nov 2015 11:39:20 -0800
+Message-ID: <CAA0a8nXjwS-uRZnTsVL4_-k_N=_USkJ+_19SJrv8Wic6HdmWvg@mail.gmail.com>
+Subject: Grub get and set efi variables
+From: Mat Troi <mattroisang@gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: multipart/alternative; boundary=001a11409c5adebc840523a80cf4
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:400c:c09::22f
+X-Received-From: 2607:f8b0:4001:c06::22a
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -51,55 +48,41 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 03 Nov 2015 18:44:54 -0000
+X-List-Received-Date: Tue, 03 Nov 2015 19:39:23 -0000
 
---001a1146e1240333d60523a74aa5
+--001a11409c5adebc840523a80cf4
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
 
-Le 2 nov. 2015 7:48 PM, "Andrei Borzenkov" <arvidjaar@gmail.com> a =C3=A9cr=
-it :
->
-> Extra catalogs added in da0d5b3f explicitly require C.UTF-8 locale. This
-locale may not be present (e.g. openSUSE does not have it).
->
-> Upstream gettext (and hence en@quot rules) does not use it. Is forcing
-this locale really needed?
->
->
-We use them in tests as an easy alternative to real translations. But we
-can generate them without this locale. We could replace y sed command with
-bunch of s and use pain C locale
-_______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
+Hi,
 
---001a1146e1240333d60523a74aa5
+Searching through google, I see there was an email thread to add a patch
+for getting and setting efi variable in GRUB2.
+https://lists.gnu.org/archive/html/grub-devel/2013-11/msg00328.html
+
+However, looking at the tree, it doesn't look like this patch was added, am
+I missing something?  Does anyone know if we have command to get/set efi
+variables in GRUB2?
+http://git.savannah.gnu.org/gitweb/?p=grub.git;a=tree;f=grub-core/commands/efi;h=005fd2efc9a2eede2a1eb1cab8081c360219107b;hb=HEAD
+
+Thanks,
+Mat
+
+--001a11409c5adebc840523a80cf4
 Content-Type: text/html; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-<p dir=3D"ltr"><br>
-Le=C2=A02 nov. 2015 7:48 PM, &quot;Andrei Borzenkov&quot; &lt;<a href=3D"ma=
-ilto:arvidjaar@gmail.com">arvidjaar@gmail.com</a>&gt; a =C3=A9crit=C2=A0:<b=
-r>
-&gt;<br>
-&gt; Extra catalogs added in da0d5b3f explicitly require C.UTF-8 locale. Th=
-is locale may not be present (e.g. openSUSE does not have it).<br>
-&gt;<br>
-&gt; Upstream gettext (and hence en@quot rules) does not use it. Is forcing=
- this locale really needed?<br>
-&gt;<br>
-&gt;<br>
-We use them in tests as an easy alternative to real translations. But we ca=
-n generate them without this locale. We could replace y sed command with bu=
-nch of s and use pain C locale ____________________________________________=
-___<br>
-&gt; Grub-devel mailing list<br>
-&gt; <a href=3D"mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br>
-&gt; <a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel">https://=
-lists.gnu.org/mailman/listinfo/grub-devel</a><br>
-</p>
+<div dir=3D"ltr"><div><div><div><div>Hi,<br><br></div>Searching through goo=
+gle, I see there was an email thread to add a patch for getting and setting=
+ efi variable in GRUB2.<br><a href=3D"https://lists.gnu.org/archive/html/gr=
+ub-devel/2013-11/msg00328.html">https://lists.gnu.org/archive/html/grub-dev=
+el/2013-11/msg00328.html</a><br><br></div>However, looking at the tree, it =
+doesn&#39;t look like this patch was added, am I missing something?=C2=A0 D=
+oes anyone know if we have command to get/set efi variables in GRUB2?<br><a=
+ href=3D"http://git.savannah.gnu.org/gitweb/?p=3Dgrub.git;a=3Dtree;f=3Dgrub=
+-core/commands/efi;h=3D005fd2efc9a2eede2a1eb1cab8081c360219107b;hb=3DHEAD">=
+http://git.savannah.gnu.org/gitweb/?p=3Dgrub.git;a=3Dtree;f=3Dgrub-core/com=
+mands/efi;h=3D005fd2efc9a2eede2a1eb1cab8081c360219107b;hb=3DHEAD</a><br><br=
+></div>Thanks,<br></div>Mat<br></div>
 
---001a1146e1240333d60523a74aa5--
+--001a11409c5adebc840523a80cf4--
 
