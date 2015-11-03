@@ -1,43 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ZthwL-00010I-OC
-	for mharc-grub-devel@gnu.org; Tue, 03 Nov 2015 15:12:21 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:34766)
+	id 1ZtjTB-0003ou-4Z
+	for mharc-grub-devel@gnu.org; Tue, 03 Nov 2015 16:50:21 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:42160)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <sevenbitstech@gmail.com>) id 1ZthwI-0000zC-Eg
-	for grub-devel@gnu.org; Tue, 03 Nov 2015 15:12:19 -0500
+	(envelope-from <nico.h@gmx.de>) id 1ZtjLd-0005E1-1i
+	for grub-devel@gnu.org; Tue, 03 Nov 2015 16:42:33 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <sevenbitstech@gmail.com>) id 1ZthwH-0001vy-Ea
-	for grub-devel@gnu.org; Tue, 03 Nov 2015 15:12:18 -0500
-Received: from mail-ig0-x233.google.com ([2607:f8b0:4001:c05::233]:33366)
+	(envelope-from <nico.h@gmx.de>) id 1ZtjLX-0002k5-S8
+	for grub-devel@gnu.org; Tue, 03 Nov 2015 16:42:32 -0500
+Received: from mout.gmx.net ([212.227.15.19]:52125)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <sevenbitstech@gmail.com>) id 1ZthwH-0001vc-9B
-	for grub-devel@gnu.org; Tue, 03 Nov 2015 15:12:17 -0500
-Received: by igvi2 with SMTP id i2so76173564igv.0
-	for <grub-devel@gnu.org>; Tue, 03 Nov 2015 12:12:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type; bh=06fgVJQjo/kelVecqFuAdbs0lVpb+WrGo6aOC4mJBsQ=;
-	b=pqh4fvLc/7UE2fz1kYRAIdBbbsTsmsROhFoR7chkSjwZXW8cmoBYrcSQu2es51zl3J
-	cBl9mFaIe4/1r60huChcORPhmFSx8s4aN+MdmsIC5jO0aUwg5CZHLQYooYZBmN5xgtI4
-	w2gTE2okMmGYFF/3gQmajcg3ITc2+uSkd0m9GlAkSmQE2cceM3eEtYELBT/uCLZ0DH/9
-	q5GLkeQFsA17ogBbIiXUcexhBWflyCCtLS6sXutVU4qcChgjXZKWJM8vIzTTxJS+Xu7H
-	7EbbPbfQ/bTssbEGnmvZm6FDedbY5RNRRoqJBOOywupeWlr26zWubAaNFw2+rEun/MTW
-	yucg==
+	(envelope-from <nico.h@gmx.de>) id 1ZtjLX-0002jj-Hc
+	for grub-devel@gnu.org; Tue, 03 Nov 2015 16:42:27 -0500
+Received: from [192.168.4.129] ([130.180.109.134]) by mail.gmx.com (mrgmx003)
+	with ESMTPSA (Nemesis) id 0M7HGA-1ai0HA47WQ-00x5Az;
+	Tue, 03 Nov 2015 22:42:23 +0100
+Subject: Re: [coreboot] Dell Dimension 8300 reboots when grub2 cbfs module is
+	loaded
+To: Andrei Borzenkov <arvidjaar@gmail.com>,
+	The development of GNU GRUB <grub-devel@gnu.org>, coreboot@coreboot.org
+References: <56362757.3070801@gmail.com>
+From: Nico Huber <nico.h@gmx.de>
+Message-ID: <563929F3.7050809@gmx.de>
+Date: Tue, 3 Nov 2015 22:41:07 +0100
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
+	Thunderbird/38.1.0
 MIME-Version: 1.0
-X-Received: by 10.50.142.34 with SMTP id rt2mr18847355igb.40.1446581536518;
-	Tue, 03 Nov 2015 12:12:16 -0800 (PST)
-Received: by 10.36.0.133 with HTTP; Tue, 3 Nov 2015 12:12:16 -0800 (PST)
-In-Reply-To: <CAA0a8nXjwS-uRZnTsVL4_-k_N=_USkJ+_19SJrv8Wic6HdmWvg@mail.gmail.com>
-References: <CAA0a8nXjwS-uRZnTsVL4_-k_N=_USkJ+_19SJrv8Wic6HdmWvg@mail.gmail.com>
-Date: Tue, 3 Nov 2015 15:12:16 -0500
-Message-ID: <CAKCeAn8DGnLv41=06=mQ7kA0wp=E7_nRWKq9TK7Hf16PB4M_iA@mail.gmail.com>
-Subject: Re: Grub get and set efi variables
-From: SevenBits <sevenbitstech@gmail.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary=001a1130c9de9f77fd0523a8825a
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2607:f8b0:4001:c05::233
+In-Reply-To: <56362757.3070801@gmail.com>
+Content-Type: text/plain; charset=windows-1252
+Content-Transfer-Encoding: 7bit
+X-Provags-ID: V03:K0:Gg1fbRdDCWVPbcWAPDLJ/ppVidKSAWhPC0Jmecrw82be6aDVaPa
+	L93bEBNlPaEhDZP7OwwSLKJN07PLO0uaN9NzZuoAjMnYXDpN3+9EzCEjGAsmRw5nRoC8LR7
+	Q7PFO9dkY48G5C9P0FFPJL6iSiBh6Fa/xU86oVKtijoZJRxujVE7Mjqe39r7Kkjh1A+b/ul
+	kd0zWuoAik7divAILu+Ug==
+X-UI-Out-Filterresults: notjunk:1;V01:K0:vMsj7gEZJ2g=:xwRhXVlH2+2e1d2voi8MCc
+	BzHpHHTw2/psrSkzQnHDhRKTkC0Fupev6j6wQmqv8UdxtjYLA24B+cOWwjxNaHlaaoBU0pu/Q
+	REeGqcLIinLSric33P+l2hW6A0iWXGJqVz5tnCErQq08pH9Fxk0kj+je6/22DcqdwRCRv6Hkn
+	wXrMWPthPtI/b7hG+soJtFxZBs7O+TVLdRjcRFOl0vbnDZwYOPSzJJBANd4UHkQb53nAp9i+E
+	IVzxBUfbe/70rCUqWXJeIVpjpvvOETBFhwAOg9zKjr549W1u7VOXFZoc4EoXKAT7K7RVM8ElM
+	JCUzZ5+eKujBLyPO8uqlgYbk+2sMQObs3czaveToPmYJ2zYA5N2Tq7Muo1S4CQ0B+yRo8Z2f4
+	4mcbmMzBiiWVLQJOKSGIF6WjTiN+BVeO3Ula5HGDe1Toaz27q5wSanwDOJO8NBKHt14kaYMBw
+	gNoX0X9hypDo5pRkjJhCyVIMWfSfExHov5VIs3kLAp5qVRoRLymRK/SvqDqakc2t4/CtqSauD
+	h7mpkqN0C5vPffDpQ4gYyOD22A9NDOyFEAe0teTmockEadLEQFblo5brFG0kfvC5zbMi4aUXe
+	Bpb431GxwPlEvorCn5KmpAGuQk4Y5ftFOL0LJcku8iCMxtEHW3O6FaChWwU7la+IP+yMP3x//
+	2DaaWvbEsOOo4GlfudR96Xf0eyUkEG+mEconNraR03bF6sQbtYMYklfTMVKnGXUMNENbRkZN0
+	nniYlIpHor80lTp0E6mT/c8ephgMrWurIbrwCOf1jf6qfRxoPlVD1k3nVAgUPChhpSA2Lxg8v
+	0slz8Nm
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 212.227.15.19
+X-Mailman-Approved-At: Tue, 03 Nov 2015 16:50:19 -0500
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -50,61 +61,47 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 03 Nov 2015 20:12:19 -0000
+X-List-Received-Date: Tue, 03 Nov 2015 21:42:34 -0000
 
---001a1130c9de9f77fd0523a8825a
-Content-Type: text/plain; charset=UTF-8
+Hi Andrei,
 
-On Tuesday, November 3, 2015, Mat Troi <mattroisang@gmail.com> wrote:
+your patch looks good generally, but the check is off by one. It's
+obvious, we want to have sane checking there. Reading from a random
+address can cause trouble and 0xffffffff is not the only offending
+address.
 
-> Hi,
->
-> Searching through google, I see there was an email thread to add a patch
-> for getting and setting efi variable in GRUB2.
-> https://lists.gnu.org/archive/html/grub-devel/2013-11/msg00328.html
->
-> However, looking at the tree, it doesn't look like this patch was added,
-> am I missing something?  Does anyone know if we have command to get/set efi
-> variables in GRUB2?
->
->
-> http://git.savannah.gnu.org/gitweb/?p=grub.git;a=tree;f=grub-core/commands/efi;h=005fd2efc9a2eede2a1eb1cab8081c360219107b;hb=HEAD
->
->
-I'm the author of that patch. No, it was never merged into the tree. As far
-as I know, there is no equivalent functionality; GRUB does not support this
-feature.
+On x86, the cbfs is mapped right below the 4GiB line. Current machines
+don't have more than 16MiB space for cbfs, FWIW. So maybe it's best to
+check if the ptr points somewhere between 0xff000000 and (0x100000000 -
+sizeof(*head)).
 
+Nico
 
-> Thanks,
-> Mat
->
-
---001a1130c9de9f77fd0523a8825a
-Content-Type: text/html; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-
-On Tuesday, November 3, 2015, Mat Troi &lt;<a href=3D"mailto:mattroisang@gm=
-ail.com">mattroisang@gmail.com</a>&gt; wrote:<br><blockquote class=3D"gmail=
-_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:=
-1ex"><div dir=3D"ltr"><div><div><div><div>Hi,<br><br></div>Searching throug=
-h google, I see there was an email thread to add a patch for getting and se=
-tting efi variable in GRUB2.<br><a href=3D"https://lists.gnu.org/archive/ht=
-ml/grub-devel/2013-11/msg00328.html" target=3D"_blank">https://lists.gnu.or=
-g/archive/html/grub-devel/2013-11/msg00328.html</a><br><br></div>However, l=
-ooking at the tree, it doesn&#39;t look like this patch was added, am I mis=
-sing something?=C2=A0 Does anyone know if we have command to get/set efi va=
-riables in GRUB2?</div><div><br><a href=3D"http://git.savannah.gnu.org/gitw=
-eb/?p=3Dgrub.git;a=3Dtree;f=3Dgrub-core/commands/efi;h=3D005fd2efc9a2eede2a=
-1eb1cab8081c360219107b;hb=3DHEAD" target=3D"_blank">http://git.savannah.gnu=
-.org/gitweb/?p=3Dgrub.git;a=3Dtree;f=3Dgrub-core/commands/efi;h=3D005fd2efc=
-9a2eede2a1eb1cab8081c360219107b;hb=3DHEAD</a><br><br></div></div></div></bl=
-ockquote><div><br></div><div>I&#39;m the author of that patch. No, it was n=
-ever merged into the tree. As far as I know, there is no equivalent functio=
-nality; GRUB does not support this feature.</div><div>=C2=A0</div><blockquo=
-te class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc so=
-lid;padding-left:1ex"><div dir=3D"ltr"><div>Thanks,<br></div>Mat<br></div>
-</blockquote>
-
---001a1130c9de9f77fd0523a8825a--
+On 01.11.2015 15:53, Andrei Borzenkov wrote:
+> I was debugging problem reported by user on Dell Dimension 8300 - it
+> rebooted when doing "ls -l". It turned out, the problem was triggered by
+> loading cbfs which probed for header. System has 2GB memory, and attempt
+> to read from address 0xffffffff caused instant reboot. 0xffffffff was
+> returned by read from non-existing address 0xfffffffc.
+> 
+> The proof of concept patch below avoids it, but I wonder what the proper
+> fix is.
+> 
+> diff --git a/grub-core/fs/cbfs.c b/grub-core/fs/cbfs.c
+> index a34eb88..a5a2fde 100644
+> --- a/grub-core/fs/cbfs.c
+> +++ b/grub-core/fs/cbfs.c
+> @@ -344,8 +344,9 @@ init_cbfsdisk (void)
+> 
+>    ptr = *(grub_uint32_t *) 0xfffffffc;
+>    head = (struct cbfs_header *) (grub_addr_t) ptr;
+> +  grub_dprintf ("cbfs", "head=%p\n", head);
+> 
+> -  if (!validate_head (head))
+> +  if (0xffffffff - ptr < sizeof (*head) || !validate_head (head))
+>      return;
+> 
+>    cbfsdisk_size = ALIGN_UP (grub_be_to_cpu32 (head->romsize),
+> 
+> 
 
