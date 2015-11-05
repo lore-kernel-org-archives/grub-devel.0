@@ -1,72 +1,69 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ZuH7j-0007px-VO
-	for mharc-grub-devel@gnu.org; Thu, 05 Nov 2015 04:46:27 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:37720)
+	id 1ZuHAD-0000VZ-3w
+	for mharc-grub-devel@gnu.org; Thu, 05 Nov 2015 04:49:01 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:38275)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <fu.wei@linaro.org>) id 1ZuH7i-0007nl-5q
-	for grub-devel@gnu.org; Thu, 05 Nov 2015 04:46:27 -0500
+	(envelope-from <fu.wei@linaro.org>) id 1ZuHAA-0000VK-Kt
+	for grub-devel@gnu.org; Thu, 05 Nov 2015 04:49:00 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <fu.wei@linaro.org>) id 1ZuH7h-0002k0-0Q
-	for grub-devel@gnu.org; Thu, 05 Nov 2015 04:46:26 -0500
-Received: from mail-ob0-x229.google.com ([2607:f8b0:4003:c01::229]:33586)
+	(envelope-from <fu.wei@linaro.org>) id 1ZuHA8-00039M-P5
+	for grub-devel@gnu.org; Thu, 05 Nov 2015 04:48:58 -0500
+Received: from mail-oi0-x22a.google.com ([2607:f8b0:4003:c06::22a]:35702)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <fu.wei@linaro.org>) id 1ZuH7g-0002j6-I2
-	for grub-devel@gnu.org; Thu, 05 Nov 2015 04:46:24 -0500
-Received: by obbww6 with SMTP id ww6so35470140obb.0
-	for <grub-devel@gnu.org>; Thu, 05 Nov 2015 01:46:24 -0800 (PST)
+	(envelope-from <fu.wei@linaro.org>) id 1ZuHA8-00039I-Ia
+	for grub-devel@gnu.org; Thu, 05 Nov 2015 04:48:56 -0500
+Received: by oifu63 with SMTP id u63so44157740oif.2
+	for <grub-devel@gnu.org>; Thu, 05 Nov 2015 01:48:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linaro_org.20150623.gappssmtp.com; s=20150623;
 	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:cc:content-type;
-	bh=clqv5BdYgxmUyF64WjSYIcBqG2ifOtLVRgwPDvAoa5M=;
-	b=iz43vUf7lDAGIN6jZ8w2/KfqHfGo5tGDEv9lIfXn7kjBkQxc26zB5BLxplmHyQYr3z
-	NPxhoVOofPdDc5ZW1Mj5ikcHhfwVqm4Vm3hlv28nLiqvQ1Zs+UPiSDt5V3N8yXBqhk0k
-	DubbH/yCGEMnPjf+fQ8QdLxeER1g+Elo08reA77ANAhAyiiDRqGiRww+G/VIeHX1trLY
-	1ba7hUyEmifAWqjz8JzV8gASdhuGpKs6s95xzEN/B3UM9f5BAlevSikEy7brJ4Vu9CrG
-	KTfobUPICzhpGPNG3fnKh4LIEOlBB1upPW7czV3/0of3LL8fenuZ2aZA4JWD1DFcShGr
-	QaJA==
+	:cc:content-type:content-transfer-encoding;
+	bh=LcfDWyg8WraF5JgDSki6ekcp7YVx5O4Tf3Pi89xa/Dg=;
+	b=yL6n3GS4xOqmquMduH/y0OvzwkMJ0stohAGt+ivf0bapMUygdJIxlpHQ8G6hAh8ojQ
+	GeLBZh2c5DFIoP2LbEtwWFtMpchLh95HjBSGmA2ul6gHdoSH8zwA/nCHWFnk8q8bEexs
+	t0ESjifZEs6Qllt2S4D8WiJ57VenzPi2JobcO51q5McI0R6x/STyxZBb0Wz80USEz1CS
+	i7pvMs756ePlBe3q+MW6WfzaTHbAUtrvTEz2n7zuUGaNMp8BO5vBl/VZVHJROA87TxEI
+	D4XjdPYegYRbw/qYY7R3z5oOWr3Zs4gKlCa8dpwV0kJSOC1pcFZYIHoK93c8Vm1jBt0D
+	OHoQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20130820;
 	h=x-gm-message-state:mime-version:in-reply-to:references:date
-	:message-id:subject:from:to:cc:content-type;
-	bh=clqv5BdYgxmUyF64WjSYIcBqG2ifOtLVRgwPDvAoa5M=;
-	b=ZfB+7zgD4lT7B7XtKaIqbTpEa8/5eBxzfMlfp1OmvbprP6N9M1THxdXc3jQH9opaXF
-	44Yp9ClkuLLmPHgIeDlCbd4X1rMOisErle9MtYpnSms33ad9pgRJp09XYxlCIv5E9qG4
-	gggRVU489ielNbG1In8vvFcEo2iH4PRpQWna/EZGZ4O/ghqPssSJqzZR/JrdtwpP1Jgw
-	DmiyBeCV57qdbyEk+Ba7wo1wdzNYho2567QC76+WjzIMbplXGLotKJxTER0BbXG6Hi64
-	8us8pDPfZLLxJqL88ZnS3XYrgrRBWTV4K4j2IV6QtmUKUDq9YWeP99B/VSWcBHiWhUqu
-	Ax/A==
-X-Gm-Message-State: ALoCoQkq/H1tP00XLentRssJI5QgCSHNL/cxJ8o5FWcXfarqliA7+pDerxHydSo6BsoiMun4HKz+
+	:message-id:subject:from:to:cc:content-type
+	:content-transfer-encoding;
+	bh=LcfDWyg8WraF5JgDSki6ekcp7YVx5O4Tf3Pi89xa/Dg=;
+	b=bC6fUIy9u8+WqqA6cAJ4dZHstH9iq/PRC+DfyBK92NIz84vd8BqpD7a5iDoIFbVg0W
+	eCEhJemdjoBmyNn9ABfOQhnCetwCt05P3V1Su9St6PrLOjyceLDC53HjmKN0wWJneMq7
+	Cq4ss6mCK0PGOwYPMog6OdVy3CpG4xwA0UHJ1H8Z1+k+/xQ/YYEr+wl4y1BpgM8GRNYn
+	qSQNaTLZt9YZ7O+LKS+h/6ieouhujm4PR85h+vq/Y0NOC4XWe4NxeXkz4eD3jJeYKAi7
+	LKcnRQYVQxyGPbZOQTHcEx9UOei8X5AjWxgSfX0YOni/M1zKofpIpmif7SoAZtUzXT1s
+	rPHg==
+X-Gm-Message-State: ALoCoQmhjktjlVwKPko6vf1Yg5tk5Z9kO4znD8VDNaKcpAxlqQNDFolircxkNI5PrG6aPF75avEX
 MIME-Version: 1.0
-X-Received: by 10.182.117.233 with SMTP id kh9mr3788007obb.44.1446716784165;
-	Thu, 05 Nov 2015 01:46:24 -0800 (PST)
-Received: by 10.202.209.84 with HTTP; Thu, 5 Nov 2015 01:46:24 -0800 (PST)
-In-Reply-To: <1446564133.16178.16.camel@citrix.com>
-References: <=fu.wei@linaro.org>
-	<1437628583-23667-1-git-send-email-fu.wei@linaro.org>
-	<1437628583-23667-3-git-send-email-fu.wei@linaro.org>
-	<56322CCE.905@gmail.com>
-	<CADyBb7tuwzf=1HHXsx6XoYFLK8_b40hsO3mApKBynNEEc8_ZTg@mail.gmail.com>
-	<CADyBb7sG01uhV0n_GK5z0Ae9bRZXPReMPz+e3pJyr_xXX+8AkQ@mail.gmail.com>
-	<1446564133.16178.16.camel@citrix.com>
-Date: Thu, 5 Nov 2015 17:46:24 +0800
-Message-ID: <CADyBb7vBtVMt-5K7ijXYp5czV9nv7x5q6QNy2Dw+e5P9RXjvCg@mail.gmail.com>
-Subject: Re: [PATCH v3 2/4] arm64: Add xen_boot module file
+X-Received: by 10.202.63.132 with SMTP id m126mr3644642oia.80.1446716936126;
+	Thu, 05 Nov 2015 01:48:56 -0800 (PST)
+Received: by 10.202.209.84 with HTTP; Thu, 5 Nov 2015 01:48:56 -0800 (PST)
+In-Reply-To: <CAEaD8JP8LmvJWk3GSyt7GUNSF0=h+Uj-L9TQ3UGmizSzmm7eNA@mail.gmail.com>
+References: <1446540959-11825-1-git-send-email-fu.wei@linaro.org>
+	<CAEaD8JNT8g=UAo+mQ602Y=fRZkin1j0zKcD9DUa6tYFqZhJ9Nw@mail.gmail.com>
+	<CADyBb7sdb-RyyJnaFc8fx4Rstsen2ZW9QEm1MPM7s-yow7A39Q@mail.gmail.com>
+	<CAEaD8JPU81H+6qDaA4LxzWpb-upCdy7S3bdxrCnWi_U7GsCrBw@mail.gmail.com>
+	<CADyBb7uF8ekopnOn4XyXUmTecisLhhXqzdeX+cKKNm-S9gXGzg@mail.gmail.com>
+	<CADyBb7v6XpVjntuUg2cdpbbKJR_9RuAwvrRODaees-wFE8VEXw@mail.gmail.com>
+	<CAEaD8JNagktmgdSF1JYmwM7OKPUoQpgSjaEePRvdRMnCuCS3Dw@mail.gmail.com>
+	<CAEaD8JPLyTRjrJwDuW1s5RkCUf8PkOQwe----30RcxJ8hZcbqw@mail.gmail.com>
+	<CADyBb7sJMH--hT=xifUvsRQ8U_8ipZ3N=y98Fh=Sw2hw7gj4BQ@mail.gmail.com>
+	<CAEaD8JP8LmvJWk3GSyt7GUNSF0=h+Uj-L9TQ3UGmizSzmm7eNA@mail.gmail.com>
+Date: Thu, 5 Nov 2015 17:48:56 +0800
+Message-ID: <CADyBb7thK3=wCXahFvdbLA4yYtpULOW8qC=3progzxUjRorvgg@mail.gmail.com>
+Subject: Re: [PATCH] arm64: Fix the bug in fdt module
 From: Fu Wei <fu.wei@linaro.org>
-To: Ian Campbell <ian.campbell@citrix.com>
+To: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
 Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2607:f8b0:4003:c01::229
-Cc: The development of GNU GRUB <grub-devel@gnu.org>,
-	xen-devel@lists.xensource.com,
-	Stefano Stabellini <stefano.stabellini@eu.citrix.com>,
-	Andrei Borzenkov <arvidjaar@gmail.com>,
-	=?UTF-8?Q?Vladimir_=27=CF=86=2Dcoder=2Fphcoder=27_Serbinenko?=
-	<phcoder@gmail.com>, Leif Lindholm <leif.lindholm@linaro.org>,
-	Ryan Harkin <ryan.harkin@linaro.org>,
-	Linaro UEFI Mailman List <linaro-uefi@lists.linaro.org>,
-	Jon Masters <jcm@redhat.com>
+X-Received-From: 2607:f8b0:4003:c06::22a
+Cc: The development of GRUB 2 <grub-devel@gnu.org>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -79,47 +76,251 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 05 Nov 2015 09:46:27 -0000
+X-List-Received-Date: Thu, 05 Nov 2015 09:49:00 -0000
 
-Hi Ian,
+Hi Vladimir
 
-On 3 November 2015 at 23:22, Ian Campbell <ian.campbell@citrix.com> wrote:
-> On Tue, 2015-11-03 at 22:57 +0800, Fu Wei wrote:
->> Hi Vladimir,
+On 5 November 2015 at 17:45, Vladimir 'phcoder' Serbinenko
+<phcoder@gmail.com> wrote:
+>
+> Le 5 nov. 2015 9:51 AM, "Fu Wei" <fu.wei@linaro.org> a =C3=A9crit :
 >>
->> After discussing with Ian Campbell,   Since we already can load all
->> the necessary binaries for Xen boot on arm64 for now,  we don't really
->> need "xen_module" command now.
->> But maybe someday , xen need a new type of binary in boot time, then
->> we still need this support.
->
-> You mean support for "--type" passed to the xen_module command, right? I
-> thought the xen_module stuff had been applied. Or am I misunderstanding
-> which bits have been applied?
-
-Actually, I mean: xen-module command is for "--type" support. If we
-don't need "--type" now, we can delete  xen-module code(which has been
-deleted by Vladimir from my patch, so now, the upstream grub has not
---type support).
-Vladimir has applied most of my patch, except xen-module command code.
-
->
->> So I will submit  a   "xen_module" command patch soon, in case we need
->> it.
->
-> Just to clarify, my suggestion was to repost the bits which were omitted
-> from the prior patches just so that they are available in the ML archives
-> etc should anyone ever want to resurrect them in the future.
-
-yes, that is what I am gonna do.
-
->
-> Ian.
+>> Hi Vladimir
+>>
+>> Please correct me :-)
+>> Can I do this :
+>>
+>> diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
+>> index 2ef10d1..ea5831f 100644
+>> --- a/grub-core/Makefile.core.def
+>> +++ b/grub-core/Makefile.core.def
+>> @@ -1665,7 +1665,6 @@ module =3D {
+>>    ia64_efi =3D loader/ia64/efi/linux.c;
+>>    arm =3D loader/arm/linux.c;
+>>    arm64 =3D loader/arm64/linux.c;
+>> -  fdt =3D lib/fdt.c;
+>>    common =3D loader/linux.c;
+>>    common =3D lib/cmdline.c;
+>>    enable =3D noemu;
+>> @@ -1674,7 +1673,9 @@ module =3D {
+>>  module =3D {
+>>    name =3D fdt;
+>>    arm64 =3D loader/arm64/fdt.c;
+>> -  enable =3D arm64;
+>> +  arm =3D loader/arm/fdt.c;
+> Where does this file come from?
 >
 
+that is the file I am working on
+
+i just tried to let you know my thought.
+
+Is this way Ok for you? Please correct me if I misunderstand you
 
 
--- 
+>
+>> +  common =3D lib/fdt.c;
+>> +  enable =3D fdt;
+>>  };
+>>
+>>  module =3D {
+>>
+>> On 4 November 2015 at 19:16, Vladimir 'phcoder' Serbinenko
+>> <phcoder@gmail.com> wrote:
+>> >
+>> > Le 4 nov. 2015 12:12 PM, "Vladimir 'phcoder' Serbinenko"
+>> > <phcoder@gmail.com>
+>> > a =C3=A9crit :
+>> >>
+>> >>
+>> >> Le 4 nov. 2015 12:09 PM, "Fu Wei" <fu.wei@linaro.org> a =C3=A9crit :
+>> >> >
+>> >> >  Hi Vladimir,
+>> >> >
+>> >> > On 4 November 2015 at 19:06, Fu Wei <fu.wei@linaro.org> wrote:
+>> >> > > Hi Vladimir,
+>> >> > >
+>> >> > > On 4 November 2015 at 18:47, Vladimir 'phcoder' Serbinenko
+>> >> > > <phcoder@gmail.com> wrote:
+>> >> > >>
+>> >> > >> Le 4 nov. 2015 10:48 AM, "Fu Wei" <fu.wei@linaro.org> a =C3=A9cr=
+it :
+>> >> > >>>
+>> >> > >>> Hi Vladimir,
+>> >> > >>>
+>> >> > >>> Great thanks for your help :-)
+>> >> > >>>
+>> >> > >>>
+>> >> > >>> On 4 November 2015 at 02:07, Vladimir 'phcoder' Serbinenko
+>> >> > >>> <phcoder@gmail.com> wrote:
+>> >> > >>> >
+>> >> > >>> > Le 3 nov. 2015 9:56 AM, <fu.wei@linaro.org> a =C3=A9crit :
+>> >> > >>> >>
+>> >> > >>> >> From: Fu Wei <fu.wei@linaro.org>
+>> >> > >>> >>
+>> >> > >>> >> This patch goes with commit:
+>> >> > >>> >> 4d0cb755387d6f109b901386ed4d3d475df239fe
+>> >> > >>> >>  arm64: Move FDT functions to separate module
+>> >> > >>> >>
+>> >> > >>> >> linux and xen_boot modules can't work without this patch.
+>> >> > >>> >>
+>> >> > >>> >> Signed-off-by: Fu Wei <fu.wei@linaro.org>
+>> >> > >>> >> ---
+>> >> > >>> >>  grub-core/Makefile.core.def  | 1 +
+>> >> > >>> >>  grub-core/loader/arm64/fdt.c | 5 +++++
+>> >> > >>> >>  2 files changed, 6 insertions(+)
+>> >> > >>> >>
+>> >> > >>> >> diff --git a/grub-core/Makefile.core.def
+>> >> > >>> >> b/grub-core/Makefile.core.def
+>> >> > >>> >> index 2ef10d1..3ea4e49 100644
+>> >> > >>> >> --- a/grub-core/Makefile.core.def
+>> >> > >>> >> +++ b/grub-core/Makefile.core.def
+>> >> > >>> >> @@ -1674,6 +1674,7 @@ module =3D {
+>> >> > >>> >>  module =3D {
+>> >> > >>> >>    name =3D fdt;
+>> >> > >>> >>    arm64 =3D loader/arm64/fdt.c;
+>> >> > >>> >> +  fdt =3D lib/fdt.c;
+>> >> > >>> >>    enable =3D arm64;
+>> >> > >>> >>  };
+>> >> > >>> >>
+>> >> > >>> > Please don't add same file to 2 different modules. Remove it
+>> >> > >>> > from
+>> >> > >>> > Linux
+>> >> > >>> > module
+>> >> > >>>
+>> >> > >>> AFAIK, for now , only arm and arm64 are using lib/fdt.c
+>> >> > >>> So please allow me to separate all the fdt code from
+>> >> > >>> loader/arm/linux.c; just like arm64.
+>> >> > >>>
+>> >> > >> I don't think it's necessary at this point. Is xen_boot going to
+>> >> > >> be
+>> >> > >> available for 32-bit arm as well?
+>> >> >
+>> >> > And I would like to help to sort out the code for your new fdt modu=
+le
+>> >> > , If you don't mind.
+>> >> >
+>> >> > But according to my tests, I think we need "fdt =3D lib/fdt.c;" in
+>> >> > module. If we don't separate fdt code from arm, we also need "fdt =
+=3D
+>> >> > lib/fdt.c;" in linux module.
+>> >> >
+>> >> > Please correct me if I misunderstand something, thanks
+>> >> >
+>> >> We need arm =3D lib/fdt.c in linux if we don't restructure. There is =
+no
+>> >> reason to include lib/fdt.c in 2 different modules on arm64. Fdt in
+>> >> first
+>> >> part just mean arm and arm64 in this context
+>> >>
+>> > As an alternative: enable fdt module on all fdt platforms (enable =3D =
+fdt)
+>> > and
+>> > put lib/fdt.c
+>> >
+>> >> > >>> This patch may become a patchset :-)
+>> >> > >>>
+>> >> > >>> >> diff --git a/grub-core/loader/arm64/fdt.c
+>> >> > >>> >> b/grub-core/loader/arm64/fdt.c
+>> >> > >>> >> index 5202c14..d160ca0 100644
+>> >> > >>> >> --- a/grub-core/loader/arm64/fdt.c
+>> >> > >>> >> +++ b/grub-core/loader/arm64/fdt.c
+>> >> > >>> >> @@ -25,6 +25,10 @@
+>> >> > >>> >>  #include <grub/file.h>
+>> >> > >>> >>  #include <grub/efi/efi.h>
+>> >> > >>> >>
+>> >> > >>> >> +GRUB_MOD_LICENSE ("GPLv3+");
+>> >> > >>> >> +
+>> >> > >>> >> +static grub_dl_t my_mod;
+>> >> > >>> >> +
+>> >> > >>> > What's the reason for my_mod?
+>> >> > >>>
+>> >> > >>> this is for grub_dl_unref and grub_dl_ref. but I forgot to chec=
+k
+>> >> > >>> this
+>> >> > >>> again for this, sorry,
+>> >> > >>> will add this later
+>> >> > >>>
+>> >> > >> Forget dl_ref and dl_unref. Linux module having a function
+>> >> > >> reference
+>> >> > >> is
+>> >> > >> already good enough
+>> >> > >>> >>  static void *loaded_fdt;
+>> >> > >>> >>  static void *fdt;
+>> >> > >>> >>
+>> >> > >>> >> @@ -177,6 +181,7 @@ GRUB_MOD_INIT (fdt)
+>> >> > >>> >>    cmd_devicetree =3D
+>> >> > >>> >>      grub_register_command ("devicetree", grub_cmd_devicetre=
+e,
+>> >> > >>> >> 0,
+>> >> > >>> >>                            N_("Load DTB file."));
+>> >> > >>> >> +  my_mod =3D mod;
+>> >> > >>> >>  }
+>> >> > >>> >>
+>> >> > >>> >>  GRUB_MOD_FINI (fdt)
+>> >> > >>> >> --
+>> >> > >>> >> 2.4.3
+>> >> > >>> >>
+>> >> > >>>
+>> >> > >>>
+>> >> > >>>
+>> >> > >>> --
+>> >> > >>> Best regards,
+>> >> > >>>
+>> >> > >>> Fu Wei
+>> >> > >>> Software Engineer
+>> >> > >>> Red Hat Software (Beijing) Co.,Ltd.Shanghai Branch
+>> >> > >>> Ph: +86 21 61221326(direct)
+>> >> > >>> Ph: +86 186 2020 4684 (mobile)
+>> >> > >>> Room 1512, Regus One Corporate Avenue,Level 15,
+>> >> > >>> One Corporate Avenue,222 Hubin Road,Huangpu District,
+>> >> > >>> Shanghai,China 200021
+>> >> > >
+>> >> > >
+>> >> > >
+>> >> > > --
+>> >> > > Best regards,
+>> >> > >
+>> >> > > Fu Wei
+>> >> > > Software Engineer
+>> >> > > Red Hat Software (Beijing) Co.,Ltd.Shanghai Branch
+>> >> > > Ph: +86 21 61221326(direct)
+>> >> > > Ph: +86 186 2020 4684 (mobile)
+>> >> > > Room 1512, Regus One Corporate Avenue,Level 15,
+>> >> > > One Corporate Avenue,222 Hubin Road,Huangpu District,
+>> >> > > Shanghai,China 200021
+>> >> >
+>> >> >
+>> >> >
+>> >> > --
+>> >> > Best regards,
+>> >> >
+>> >> > Fu Wei
+>> >> > Software Engineer
+>> >> > Red Hat Software (Beijing) Co.,Ltd.Shanghai Branch
+>> >> > Ph: +86 21 61221326(direct)
+>> >> > Ph: +86 186 2020 4684 (mobile)
+>> >> > Room 1512, Regus One Corporate Avenue,Level 15,
+>> >> > One Corporate Avenue,222 Hubin Road,Huangpu District,
+>> >> > Shanghai,China 200021
+>>
+>>
+>>
+>> --
+>> Best regards,
+>>
+>> Fu Wei
+>> Software Engineer
+>> Red Hat Software (Beijing) Co.,Ltd.Shanghai Branch
+>> Ph: +86 21 61221326(direct)
+>> Ph: +86 186 2020 4684 (mobile)
+>> Room 1512, Regus One Corporate Avenue,Level 15,
+>> One Corporate Avenue,222 Hubin Road,Huangpu District,
+>> Shanghai,China 200021
+
+
+
+--=20
 Best regards,
 
 Fu Wei
