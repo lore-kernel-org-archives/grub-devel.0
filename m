@@ -1,49 +1,57 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ZueUt-000798-Py
-	for mharc-grub-devel@gnu.org; Fri, 06 Nov 2015 05:43:55 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:33999)
+	id 1Zuhko-0005PB-CC
+	for mharc-grub-devel@gnu.org; Fri, 06 Nov 2015 09:12:34 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:54625)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1ZueUq-00078h-9k
-	for grub-devel@gnu.org; Fri, 06 Nov 2015 05:43:53 -0500
+	(envelope-from <prvs=875200daf4=jbacik@fb.com>) id 1Zuhkk-0005MT-H4
+	for grub-devel@gnu.org; Fri, 06 Nov 2015 09:12:31 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1ZueUk-0001Us-5z
-	for grub-devel@gnu.org; Fri, 06 Nov 2015 05:43:52 -0500
-Received: from mail-wm0-x22c.google.com ([2a00:1450:400c:c09::22c]:37626)
+	(envelope-from <prvs=875200daf4=jbacik@fb.com>) id 1Zuhkf-0000K3-CO
+	for grub-devel@gnu.org; Fri, 06 Nov 2015 09:12:30 -0500
+Received: from mx0b-00082601.pphosted.com ([67.231.153.30]:26835)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1ZueUj-0001UZ-Tw
-	for grub-devel@gnu.org; Fri, 06 Nov 2015 05:43:46 -0500
-Received: by wmll128 with SMTP id l128so37184392wml.0
-	for <grub-devel@gnu.org>; Fri, 06 Nov 2015 02:43:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type; bh=WeVY+yzmsitXmbgFElcNh4tHf4a79R7RY6U/I5IBSNo=;
-	b=r+RS0rLWf6sjAmcF1zKeoacEFLZ81vMq0emQY/cq13ik49k+TvO1ursWGuSvDWRYAU
-	etu+7jVCS4DuR3IXJseSZcJrFNkwtnuWAybdAGUIKrT/CAiuHzFoO1DoH/SN5dnXWGZb
-	OGVu/lFzkLlhuQdccA+WhL5y1gR1XM8L1iqgs4D+12tz77eYo3YOLly/KZD/jZ/QTk7R
-	cqquUjEl8MGdhm5HwgL2G+sM8AJHAmHe6cs//LcX32FIbQlf9plu7TY0sGv29C2DRqqO
-	wu/vNZdbdHMidhJNe8MqpMBRAvgCjHtoV+iwdjk59iuMYhhr8elEruB+J/4yvdJm46nm
-	/YMQ==
+	(envelope-from <prvs=875200daf4=jbacik@fb.com>) id 1Zuhkf-0000J6-7D
+	for grub-devel@gnu.org; Fri, 06 Nov 2015 09:12:25 -0500
+Received: from pps.filterd (m0001303.ppops.net [127.0.0.1])
+	by m0001303.ppops.net (8.15.0.59/8.15.0.59) with SMTP id tA6EBZIf029352
+	for <grub-devel@gnu.org>; Fri, 6 Nov 2015 06:12:23 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=fb.com;
+	h=subject : to : references
+	: from : message-id : date : mime-version : in-reply-to : content-type
+	: content-transfer-encoding; s=facebook;
+	bh=ZkGDzeGo0LGr86kCCxdKgk2xUBDLCSSlSgC5Z8bUDDw=;
+	b=qcjhx5KrTALC1YS9xdPBw5fRglWhNnCOVV97YG5IOGhIWQPl0miS+WiCxCEaYqjlS24J
+	6ciyLBxAC6gTYL9EKsoj3+t45mmGagMzPwBdmDZPk0NPS2w/2S//wdhXcaQHQPCFmcpM
+	K7mLm35LmQku54Hp73Xbnp9Mzg/VOqYAYg4= 
+Received: from mail.thefacebook.com ([199.201.64.23])
+	by m0001303.ppops.net with ESMTP id 1xxfbns1em-1
+	(version=TLSv1/SSLv3 cipher=AES128-SHA bits=128 verify=NOT)
+	for <grub-devel@gnu.org>; Fri, 06 Nov 2015 06:12:23 -0800
+Received: from localhost.localdomain (192.168.52.123) by mail.thefacebook.com
+	(192.168.16.14) with Microsoft SMTP Server (TLS) id 14.3.248.2;
+	Fri, 6 Nov 2015 06:12:21 -0800
+Subject: Re: [PATCH] efinet: add efinet_multicast_filter command
+To: <grub-devel@gnu.org>
+References: <1446751432-2184661-1-git-send-email-jbacik@fb.com>
+	<563C2971.5090705@gmail.com>
+From: Josef Bacik <jbacik@fb.com>
+Message-ID: <563CB544.1060809@fb.com>
+Date: Fri, 6 Nov 2015 09:12:20 -0500
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
+	Thunderbird/38.1.0
 MIME-Version: 1.0
-X-Received: by 10.28.211.143 with SMTP id k137mr9570420wmg.49.1446806625037;
-	Fri, 06 Nov 2015 02:43:45 -0800 (PST)
-Received: by 10.27.75.146 with HTTP; Fri, 6 Nov 2015 02:43:44 -0800 (PST)
-Received: by 10.27.75.146 with HTTP; Fri, 6 Nov 2015 02:43:44 -0800 (PST)
-In-Reply-To: <56383126.4040902@gmail.com>
-References: <56337DF8.5050802@gmail.com> <5633CDCD.10004@gmail.com>
-	<5633CE60.8060907@gmail.com> <5633D0C7.2020709@gmail.com>
-	<20151030205955.GC21923@csclub.uwaterloo.ca>
-	<0eb2d04aed9a93b38867292bfa6c55f6@mail.kylheku.com>
-	<871tcbwmf0.fsf@igel.home> <5634C63F.8050702@gmail.com>
-	<56383126.4040902@gmail.com>
-Date: Fri, 6 Nov 2015 11:43:44 +0100
-Message-ID: <CAEaD8JPX5QXXb-6CvjELV-KeQXtwaBL=FcULT=o=kSKKF2y1iQ@mail.gmail.com>
-Subject: Re: [Savannah-users] Anonymous commit (empty Author and Committer)
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary=001a114683d4f1b3c80523dcea48
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:400c:c09::22c
+In-Reply-To: <563C2971.5090705@gmail.com>
+Content-Type: text/plain; charset="utf-8"; format=flowed
+X-Originating-IP: [192.168.52.123]
+X-Proofpoint-Spam-Reason: safe
+X-FB-Internal: Safe
+X-Proofpoint-Virus-Version: vendor=fsecure engine=2.50.10432:, ,
+	definitions=2015-11-06_10:, , signatures=0
+Content-Transfer-Encoding: quoted-printable
+X-MIME-Autoconverted: from 8bit to quoted-printable by m0001303.ppops.net id
+	tA6EBZIf029352
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic]
+X-Received-From: 67.231.153.30
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -56,107 +64,61 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 06 Nov 2015 10:43:53 -0000
+X-List-Received-Date: Fri, 06 Nov 2015 14:12:31 -0000
 
---001a114683d4f1b3c80523dcea48
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-
-Commit is removed upstream. Please do git reset --hard origin/master in
-your tree. When on master branch if you have no work on master branch and
-git rebase -I origin/master and remove commit manually otherwise
-Le 3 nov. 2015 4:59 AM, "Andrei Borzenkov" <arvidjaar@gmail.com> a =C3=A9cr=
-it :
-
-> 31.10.2015 16:46, Andrei Borzenkov =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
+On 11/05/2015 11:15 PM, Andrei Borzenkov wrote:
+> 05.11.2015 22:23, Josef Bacik =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
+>> We have some hardware that doesn't honor
+>> EFI_SIMPLE_NETWORK_RECEIVE_PROMISCUOUS_MULTICAST properly so we aren't
+>> getting
 >
->> 31.10.2015 10:02, Andreas Schwab =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
+> You mean that driver advertises promiscuous multicast support but does
+> not implement it? Can you add debugging to efi_call_6
+> (net->receive_filters, net, filters, 0, 0, 0, NULL); whether it fails.
+> May be need set each one separately and fall back to promiscuous.
+>
+
+I spent a week debugging this before I declared it a firmware bug.  The=20
+receive_filters succeeds when setting it to promiscuous, and=20
+net->mode->receive_filter_settings has all the appropriate bits set.=20
+It's all done right, the firmware just isn't working.
+
+I'll also note we noticed this with ipxe first (we haven't finished our=20
+grub2 rollout yet) and we had to do a similar approach there.
+
+>> RA's that are multicasted properly (our switches respond to
+>> solicitations with a
+>> multicast rather than a unicast).
+>
+> Could you send packet trace?
+>
+
+Can't sorry, this is in our secure network.  But I can tell you we see=20
+the solicit from grub properly, and then the switches respond with a=20
+multicast RA and grub doesn't do anything with it.  These are from our=20
+FBOSS switches, we are fixing them to do unicast responses to=20
+solicitations as well because of this but a multicast response is also=20
+allowed.
+
+>>  I don't want to add this filtering by
+>> default, so add a new command to allow a user to specify a multicast
+>> receive
+>> filter.  We use it like this
 >>
->>> Kaz Kylheku <kaz@kylheku.com> writes:
->>>
->>> Nope. They will have a git in which that commit looks like their own
->>>> local work. *Someone* will inadvertently do a "git push" to blast out
->>>> their changes based on that deleted commit, thereby causing it to
->>>> reappear.
->>>>
->>>
->>> Not if another one pushes something different in the mean time.
->>>
->>>
->> Which is why I said "amended".
->>
 >
-> Actually I was probably wrong. "git pull" will see non-ff case and will
-> attempt merge of remote and local, unless merge.ff=3Donly is set.
+> I do not think we need any IPv4 multicasts; for IPv6 we need all nodes
+> and solicited address.
 >
-> So we can only hope that everyone who has commit rights reads this list
-> and will check local clone and do rebase to wipe out this commit if
-> necessary. Otherwise it will be resurrected indeed.
->
-> May be it's not worse the trouble then to remove it.
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
+> But I would like to understand first whether receive_filters fail and w=
+e
+> ignore it or it succeeds.
 >
 
---001a114683d4f1b3c80523dcea48
-Content-Type: text/html; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+I agree, I'll do what Vladimir is suggesting.  However I'm going to=20
+leave an option to use promiscuous.  We are going to use that to test=20
+new hardware coming in so we stop buying crap that doesn't behave=20
+according to spec.  Thanks,
 
-<p dir=3D"ltr">Commit is removed upstream. Please do git reset --hard origi=
-n/master in your tree. When on master branch if you have no work on master =
-branch and git rebase -I origin/master and remove commit manually otherwise=
-</p>
-<div class=3D"gmail_quote">Le=C2=A03 nov. 2015 4:59 AM, &quot;Andrei Borzen=
-kov&quot; &lt;<a href=3D"mailto:arvidjaar@gmail.com">arvidjaar@gmail.com</a=
->&gt; a =C3=A9crit=C2=A0:<br type=3D"attribution"><blockquote class=3D"gmai=
-l_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left=
-:1ex">31.10.2015 16:46, Andrei Borzenkov =D0=BF=D0=B8=D1=88=D0=B5=D1=82:<br=
->
-<blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1p=
-x #ccc solid;padding-left:1ex">
-31.10.2015 10:02, Andreas Schwab =D0=BF=D0=B8=D1=88=D0=B5=D1=82:<br>
-<blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1p=
-x #ccc solid;padding-left:1ex">
-Kaz Kylheku &lt;<a href=3D"mailto:kaz@kylheku.com" target=3D"_blank">kaz@ky=
-lheku.com</a>&gt; writes:<br>
-<br>
-<blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1p=
-x #ccc solid;padding-left:1ex">
-Nope. They will have a git in which that commit looks like their own<br>
-local work. *Someone* will inadvertently do a &quot;git push&quot; to blast=
- out<br>
-their changes based on that deleted commit, thereby causing it to<br>
-reappear.<br>
-</blockquote>
-<br>
-Not if another one pushes something different in the mean time.<br>
-<br>
-</blockquote>
-<br>
-Which is why I said &quot;amended&quot;.<br>
-</blockquote>
-<br>
-Actually I was probably wrong. &quot;git pull&quot; will see non-ff case an=
-d will attempt merge of remote and local, unless merge.ff=3Donly is set.<br=
->
-<br>
-So we can only hope that everyone who has commit rights reads this list and=
- will check local clone and do rebase to wipe out this commit if necessary.=
- Otherwise it will be resurrected indeed.<br>
-<br>
-May be it&#39;s not worse the trouble then to remove it.<br>
-<br>
-_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank">Grub-devel@gnu.org<=
-/a><br>
-<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
-rrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/grub-devel</=
-a><br>
-</blockquote></div>
+Josef
 
---001a114683d4f1b3c80523dcea48--
 
