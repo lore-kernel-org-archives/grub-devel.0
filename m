@@ -1,55 +1,52 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Zv5ov-00038k-0Q
-	for mharc-grub-devel@gnu.org; Sat, 07 Nov 2015 10:54:25 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:56043)
+	id 1Zv9Wj-0004D8-15
+	for mharc-grub-devel@gnu.org; Sat, 07 Nov 2015 14:51:53 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:33095)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1Zv5os-00038F-Cy
-	for grub-devel@gnu.org; Sat, 07 Nov 2015 10:54:23 -0500
+	(envelope-from <arbiel.perlacremaz@gmx.fr>) id 1Zv9Wg-0004CF-3L
+	for grub-devel@gnu.org; Sat, 07 Nov 2015 14:51:51 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1Zv5on-0005It-Cx
-	for grub-devel@gnu.org; Sat, 07 Nov 2015 10:54:22 -0500
-Received: from mail-lb0-x230.google.com ([2a00:1450:4010:c04::230]:35854)
+	(envelope-from <arbiel.perlacremaz@gmx.fr>) id 1Zv9Wc-0005l9-TJ
+	for grub-devel@gnu.org; Sat, 07 Nov 2015 14:51:50 -0500
+Received: from mout.gmx.net ([212.227.17.21]:55680)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1Zv5on-0005IJ-5e
-	for grub-devel@gnu.org; Sat, 07 Nov 2015 10:54:17 -0500
-Received: by lbblt2 with SMTP id lt2so56347349lbb.3
-	for <grub-devel@gnu.org>; Sat, 07 Nov 2015 07:54:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=subject:to:references:from:message-id:date:user-agent:mime-version
-	:in-reply-to:content-type:content-transfer-encoding;
-	bh=teisdZdhcRNRw+5TPO0V71AkfVWWWyUdTxzDMYz0gRI=;
-	b=dzB5/xI2c+2dyjuJwc5mNmHL8Gd+hAH/mQIxoOloTN8AEvKR9tJ/oysmLbensX8nnJ
-	Owqf3Arqt6PN6cHUtb2QtUJkkbx5xtrpUEXeFi2lP9QkIA3OnLN5tZJPRMk+80xuKiLI
-	fzXfL5k/3VPZJPGBdBQjmhVQL+8w+ljHyib/o6+/2HrRVjE+2QwsXlf8Ee4EU2UdqfTJ
-	csf9QYEyaqvfSY7DUHhjskgvnrUct9B0B5+RyFtuLzMbff8kzuotgvRLmIZdWEUlHz2f
-	9EucZrA8AbBUkb0m9D37XmDGR8xnMow8vc3xokIBEdWsIjFMy74nJMVVt23jD7C1vcwb
-	H/zw==
-X-Received: by 10.112.72.40 with SMTP id a8mr10259371lbv.55.1446911656372;
-	Sat, 07 Nov 2015 07:54:16 -0800 (PST)
-Received: from [192.168.1.41] (ppp91-76-25-247.pppoe.mtu-net.ru.
-	[91.76.25.247])
-	by smtp.gmail.com with ESMTPSA id q1sm900422lbb.5.2015.11.07.07.54.14
-	for <grub-devel@gnu.org>
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Sat, 07 Nov 2015 07:54:15 -0800 (PST)
-Subject: Re: cryptodisk: teach grub_cryptodisk_insert() about partitions (bug
-	#45889)
+	(envelope-from <arbiel.perlacremaz@gmx.fr>) id 1Zv9Wc-0005k3-KB
+	for grub-devel@gnu.org; Sat, 07 Nov 2015 14:51:46 -0500
+Received: from [192.168.43.166] ([80.215.130.76]) by mail.gmx.com (mrgmx101)
+	with ESMTPSA (Nemesis) id 0MWwp6-1ZyOdZ2C1M-00W0s6 for
+	<grub-devel@gnu.org>; Sat, 07 Nov 2015 20:51:45 +0100
+Subject: Re: [PATCH] doc: document config_directory and config_file variables
 To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <a46a1edd9b7d13bcde8779dfaf795cea@iam.tj>
-	<55EF0EFB.5060103@gmail.com> <fb1060aac2973a78f86dd4a39b1707d1@iam.tj>
-	<55F2E119.8020302@gmail.com> <1bdb53606c12c9360f05ba5995791018@iam.tj>
-From: Andrei Borzenkov <arvidjaar@gmail.com>
-Message-ID: <563E1EA6.5010700@gmail.com>
-Date: Sat, 7 Nov 2015 18:54:14 +0300
+References: <1446891714-10249-1-git-send-email-arvidjaar@gmail.com>
+From: "Arbiel (gmx)" <arbiel.perlacremaz@gmx.fr>
+X-Enigmail-Draft-Status: N1110
+Message-ID: <563E564F.6000207@gmx.fr>
+Date: Sat, 7 Nov 2015 20:51:43 +0100
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
 	Thunderbird/38.3.0
 MIME-Version: 1.0
-In-Reply-To: <1bdb53606c12c9360f05ba5995791018@iam.tj>
-Content-Type: text/plain; charset=utf-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:4010:c04::230
+In-Reply-To: <1446891714-10249-1-git-send-email-arvidjaar@gmail.com>
+Content-Type: multipart/signed; micalg=pgp-sha256;
+	protocol="application/pgp-signature";
+	boundary="MbiqTCBocCjWdVJnqs3ln7wnewhaij4RC"
+X-Provags-ID: V03:K0:+Yh89uLZbixBWVOxEv12XziVPUkvZUqXQr9O68wI4ibuyVeInGN
+	4h2ow3UZUqu177jfXNeHcYwLQ8LXlJm2QzkN6jVj+WnCr70O9sdNdyXbxiO3+BIkxpKNpYN
+	Ki9T54sz5JK65BO68XfxxNy3VT+EiBHO2I/rZtVCS6u7t93mtNKGrrzGH03alz41vOxg6uW
+	kJdX0L+vYWBRDDmMInJRA==
+X-UI-Out-Filterresults: notjunk:1;V01:K0:cSDFprGFjX8=:PfoARdF1X1i0hCSZ2I6z71
+	BEVrffuJ9d3gRjaHGVYavs9TOaNjIuVrMcGXKk8M5jZ3GO8zF8L1kI22v92Fmqzw/bXOq7jJO
+	IfiWsXqFFQSvB7dcu6dc/e3odFdxScSYaZmPblHUMaPe+ox9/0fadOhJGUFqLrtWOiHqC/OEi
+	iCpfCS8iAvomWVmjE36PnwJRd4EwUkWxVOJx1/pzpjn3Z8W8hz/CfB9S14Xk/kBXIFCziKFD0
+	rkz0Bg73TTxOrdAwOWvY4FU55YB2zPTssM7lXiTr6PCCtfgXAh8TEBdQ6VzhLgWTZsxTUmGCh
+	HND8yZ5SUpkUhI3/svvR4OBYeyRyG0gQ5EVbiCUYRQiV2tzaEuZtBFJ56aYvWHbd7QzRdDwL0
+	GT0HLre52+UimKWNU/3wkaV0V6XcwrbdPsgGO5joPk7psZkh/LkO7aD+0bJbPsk6apUu2wBwM
+	e0EOq9a5peH7+LtqYjh2/4/i0GMoZVUJXbqSjwc7Guet2YLfoJC2VRjYJSx/LpkMhk0LrEXxe
+	yOFgwNLKFDKfo3NQ6qB2hgHV/rjUO8XstZE6MuMwVx7xhy+SBTO7eOfIO1Q2BCm53QPKToyIX
+	5eMQdLFf8Y95jpuBxTjFMIgtQsltkeBfMM4EyhLUIqFAM7/FCde422kagwAzmkAoYVlw0sWo9
+	XcyXrT8vkMkCP91eqh+Ocaq/K6+baIEMzMnLL0dQYnddliDmQtTie7YMazTQNtR7GHfSS1gOq
+	GrdZY+yKbFWBZwNwV+pRWJawLK0JlbeEEu1LxbSMtEPF6HVICAg2Oaq61Ho=
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 212.227.17.21
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -62,65 +59,103 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 07 Nov 2015 15:54:23 -0000
+X-List-Received-Date: Sat, 07 Nov 2015 19:51:51 -0000
 
-I committed your patch. Thank you!
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+--MbiqTCBocCjWdVJnqs3ln7wnewhaij4RC
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-11.09.2015 17:54, TJ пишет:
->
->
-> On 11-09-2015 15:11, Andrei Borzenkov wrote:
->> 09.09.2015 04:18, TJ пишет:
->>> On 08-09-2015 17:38, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
->>>> On 06.09.2015 21:10, TJ wrote:
->>>>> https://savannah.gnu.org/bugs/index.php?45889
->>>>> +      if ((disk->partition && disk->partition->number ==
->>>>> dev->partition_number) ||
->>>>> +          (!disk->partition && dev->partition_number == 0))
->>>>> +        return dev;
->>>> Please store and compare partition start, not parition number as the
->>>> same partition can be available several times through different
->>>> partiton
->>>> schemes under different numbers. Additionally this allows to use
->>>> get_partition_start which already has the logic of handling empty
->>>> partitions
->>>
->>> Done and tested. Works perfectly.
->>>
->>
->> Well, should not it also compare disk sizes (grub_disk_get_size)?
->> Also grub_partition_get_start cannot differentiate between full disk
->> (start == 0) and partition that starts at offset 0.
->
-> My original patch differentiated based on partition_number == 0
-> indicating a non-partitioned disk (assuming 1-based partition numbers).
->
-> Vladimir asked me to use grub_partition_get_start() due to multiple
-> partitioning schemes. I was concerned the function has no concept of an
-> error indicator but as it returns 0 when no partitions are found that is
-> equivalent (although it could be argued it has dual-use if it is
-> possible for a partition to start at sector 0).
->
-> In grub_cryptodisk_insert() partition_start == 0 means it is a whole disk.
->
-> In this if() clause the disk has already been confirmed identical and so
-> the only question is whether the cryptodisk is a whole-disk or a
-> partition, and if so which partition.
->
-> As the starting sector is being stored and that is a unique value
-> per-disk, regardless of if there are multiple partition schemes (e.g.
-> GPT + Hybrid MBR) the starting sectors will be identical.
->
-> If the partition lengths are different (in the multiple partition
-> schemes) isn't that a bug in the partitioning and something grub doesn't
-> need to concern itself about?
->
-> In the event of the partition matching failing the function behaves as
-> it has done previously, returning the whole device.
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
+Hi
 
+There seems to be other variables and command parameters which lack
+documentation.
+
+Here is a list of such variables found in my grub.cfg files (I have
+discarded "save_env"ed variables, obviously environment variables) and
+which are not set in the environment block
+
+${feature_menuentry_id}
+${boot_once}
+$feature_all_video_module
+$feature_default_font_path
+$feature_platform_search_hint
+$feature_timeout_style
+$match
+
+As the names suggest, these variables could be distribution specific
+(Ubuntu). What do you think ?
+
+undocumented command parameter : --hint (command search), and some other
+--hint.something which I haven't been able to localise just now.
+
+I found in my grub.cfg file a "hwmatch" command which is not defifed as
+a function. Is this a undocumented grub command ? Its result may well
+the  $match variable.
+
+
+Le 07/11/2015 11:21, Andrey Borzenkov a =C3=A9crit :
+> People are using this variable and it should be documented.
+>
+> ---
+>  docs/grub.texi | 18 ++++++++++++++++++
+>  1 file changed, 18 insertions(+)
+>
+> diff --git a/docs/grub.texi b/docs/grub.texi
+> index b9f41a7..db765a3 100644
+> --- a/docs/grub.texi
+> +++ b/docs/grub.texi
+> @@ -3038,6 +3038,8 @@ These variables have special meaning to GRUB.
+>  * cmdpath::
+>  * color_highlight::
+>  * color_normal::
+> +* config_directory::
+> +* config_file::
+>  * debug::
+>  * default::
+>  * fallback::
+> @@ -3180,6 +3182,22 @@ matching colors of first half.
+>  to support whole rgb24 palette but currently there is no compelling re=
+ason
+>  to go beyond the current 16 colors.
+> =20
+> +
+> +@node config_directory
+> +@subsection config_directory
+> +
+> +This variable is automatically set by GRUB to the directory part of
+> +current configuration file name (@pxref{config_file}).
+> +
+> +
+> +@node config_file
+> +@subsection config_file
+> +
+> +This variable is automatically set by GRUB to the name of configuratio=
+n file that is being
+> +processed by commands @command{configfile} (@pxref{configfile}) or @co=
+mmand{normal}
+> +(@pxref{normal}).  It is restored to the previous value when command c=
+ompletes.
+> +
+> +
+>  @node debug
+>  @subsection debug
+> =20
+
+
+
+--MbiqTCBocCjWdVJnqs3ln7wnewhaij4RC
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v2.0.22 (GNU/Linux)
+
+iF4EAREIAAYFAlY+VlAACgkQG6j+1Sdg4KvMEAD9Ek0NY9Do/MLr8SOLRl6ipztZ
+vxtkX8YYCOODL+u/XB0A/2KRnAOyHznAkpn4A80iAJucezHxT/ygnLInLrgBj46O
+=Fst6
+-----END PGP SIGNATURE-----
+
+--MbiqTCBocCjWdVJnqs3ln7wnewhaij4RC--
 
