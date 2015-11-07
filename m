@@ -1,40 +1,55 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Zv3pp-0001HR-7a
-	for mharc-grub-devel@gnu.org; Sat, 07 Nov 2015 08:47:13 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:34666)
+	id 1Zv5ov-00038k-0Q
+	for mharc-grub-devel@gnu.org; Sat, 07 Nov 2015 10:54:25 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:56043)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <westlake2012@videotron.ca>) id 1ZuzKN-0006Jk-5K
-	for grub-devel@gnu.org; Sat, 07 Nov 2015 03:58:28 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1Zv5os-00038F-Cy
+	for grub-devel@gnu.org; Sat, 07 Nov 2015 10:54:23 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <westlake2012@videotron.ca>) id 1ZuzKM-00063z-4p
-	for grub-devel@gnu.org; Sat, 07 Nov 2015 03:58:27 -0500
-Received: from relais.videotron.ca ([24.201.245.36]:19649)
+	(envelope-from <arvidjaar@gmail.com>) id 1Zv5on-0005It-Cx
+	for grub-devel@gnu.org; Sat, 07 Nov 2015 10:54:22 -0500
+Received: from mail-lb0-x230.google.com ([2a00:1450:4010:c04::230]:35854)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <westlake2012@videotron.ca>)
-	id 1ZuzKH-00062i-10; Sat, 07 Nov 2015 03:58:21 -0500
-Received: from dh87mc.localdomain
-	(modemcable108.157-131-66.mc.videotron.ca [66.131.157.108])
-	by VL-VM-MR005.ip.videotron.ca
-	(Oracle Communications Messaging Exchange Server 7u4-22.01 64bit (built
-	Apr 21
-	2011)) with ESMTPA id <0NXF00JM0SX8KM90@VL-VM-MR005.ip.videotron.ca>;
-	Sat, 07 Nov 2015 03:58:20 -0500 (EST)
-Date: Sat, 07 Nov 2015 03:58:22 -0500
-From: westlake <westlake2012@videotron.ca>
-Subject: Re: cryptodisk enabled returns to rescue prompt
-In-reply-to: <563DA826.9080104@gmail.com>
-To: Andrei Borzenkov <arvidjaar@gmail.com>, bug-grub@gnu.org,
-	grub-devel@gnu.org
-Message-id: <563DBD2E.6060504@videotron.ca>
-MIME-version: 1.0
-Content-type: text/plain; charset=utf-8; format=flowed
-Content-transfer-encoding: QUOTED-PRINTABLE
-References: <563D7A68.1030409@videotron.ca> <563DA826.9080104@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:31.0) Gecko/20100101
-	Icedove/31.8.0
-X-detected-operating-system: by eggs.gnu.org: Solaris 10
-X-Received-From: 24.201.245.36
-X-Mailman-Approved-At: Sat, 07 Nov 2015 08:47:11 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1Zv5on-0005IJ-5e
+	for grub-devel@gnu.org; Sat, 07 Nov 2015 10:54:17 -0500
+Received: by lbblt2 with SMTP id lt2so56347349lbb.3
+	for <grub-devel@gnu.org>; Sat, 07 Nov 2015 07:54:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=subject:to:references:from:message-id:date:user-agent:mime-version
+	:in-reply-to:content-type:content-transfer-encoding;
+	bh=teisdZdhcRNRw+5TPO0V71AkfVWWWyUdTxzDMYz0gRI=;
+	b=dzB5/xI2c+2dyjuJwc5mNmHL8Gd+hAH/mQIxoOloTN8AEvKR9tJ/oysmLbensX8nnJ
+	Owqf3Arqt6PN6cHUtb2QtUJkkbx5xtrpUEXeFi2lP9QkIA3OnLN5tZJPRMk+80xuKiLI
+	fzXfL5k/3VPZJPGBdBQjmhVQL+8w+ljHyib/o6+/2HrRVjE+2QwsXlf8Ee4EU2UdqfTJ
+	csf9QYEyaqvfSY7DUHhjskgvnrUct9B0B5+RyFtuLzMbff8kzuotgvRLmIZdWEUlHz2f
+	9EucZrA8AbBUkb0m9D37XmDGR8xnMow8vc3xokIBEdWsIjFMy74nJMVVt23jD7C1vcwb
+	H/zw==
+X-Received: by 10.112.72.40 with SMTP id a8mr10259371lbv.55.1446911656372;
+	Sat, 07 Nov 2015 07:54:16 -0800 (PST)
+Received: from [192.168.1.41] (ppp91-76-25-247.pppoe.mtu-net.ru.
+	[91.76.25.247])
+	by smtp.gmail.com with ESMTPSA id q1sm900422lbb.5.2015.11.07.07.54.14
+	for <grub-devel@gnu.org>
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Sat, 07 Nov 2015 07:54:15 -0800 (PST)
+Subject: Re: cryptodisk: teach grub_cryptodisk_insert() about partitions (bug
+	#45889)
+To: The development of GNU GRUB <grub-devel@gnu.org>
+References: <a46a1edd9b7d13bcde8779dfaf795cea@iam.tj>
+	<55EF0EFB.5060103@gmail.com> <fb1060aac2973a78f86dd4a39b1707d1@iam.tj>
+	<55F2E119.8020302@gmail.com> <1bdb53606c12c9360f05ba5995791018@iam.tj>
+From: Andrei Borzenkov <arvidjaar@gmail.com>
+Message-ID: <563E1EA6.5010700@gmail.com>
+Date: Sat, 7 Nov 2015 18:54:14 +0300
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
+	Thunderbird/38.3.0
+MIME-Version: 1.0
+In-Reply-To: <1bdb53606c12c9360f05ba5995791018@iam.tj>
+Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2a00:1450:4010:c04::230
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -47,70 +62,65 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 07 Nov 2015 08:58:28 -0000
+X-List-Received-Date: Sat, 07 Nov 2015 15:54:23 -0000
 
-actually the crypt would be internal inside the grub mbr that gets=
-=20
-generated because even if i comment out cryptmount -u in grub.cfg and=
-=20
-apply update-initramfs&&update-grub there's no effect(there still is =
-a=20
-passphrase prompt), here the cryptsetup is taking effect prior the=
-=20
-reading of grub.cfg..
+I committed your patch. Thank you!
 
-it shouldn't also be hard to implement. afaik the lacking of=20
-documentation for using GRUB_ENABLE_CRYPTODISK=3D'y' tells me this sh=
-ould=20
-be an area encouraging suggestion and feedback from those who are=
-=20
-bothering to using it... It works but it can be improved.  Here my ma=
-in=20
-concern is a "grub rescue" shouldn't be showing up right after the fi=
-rst=20
-failed attempt.
-
-thanks
-
-
-On 07/11/15 02:28 AM, Andrei Borzenkov wrote:
-> 07.11.2015 07:13, westlake =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
->> enabling GRUB_ENABLE_CRYPTODISK=3Dy has crypt prompting only once =
-on
->> bootup, is it possible to have an option with grub-install or anot=
-her
->> option here with GRUB_EMABLE_CRYPTODISK so that the keypass prompt=
-s in a
->> loop? (a wrong passphrase typed brings the user to a grub rescue s=
-hell
->> and has to issue ctl-alt-delete which is imho not very presentable=
- to
+11.09.2015 17:54, TJ пишет:
 >
-> You need to just do
 >
-> cryptomount -u xxxxxxxxxxx
-> normal
->
-> I am not convinced that being stuck in password entry loop is bette=
-r.
-> May be a command that retries to execute embedded config and enter
-> normal may be useful.
->
->> staff) -- I understand this is all in mbr bootcode so I suppose th=
-e best
->> place to implement this would be when first generating the code in=
- order
->> to keep it small.
+> On 11-09-2015 15:11, Andrei Borzenkov wrote:
+>> 09.09.2015 04:18, TJ пишет:
+>>> On 08-09-2015 17:38, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
+>>>> On 06.09.2015 21:10, TJ wrote:
+>>>>> https://savannah.gnu.org/bugs/index.php?45889
+>>>>> +      if ((disk->partition && disk->partition->number ==
+>>>>> dev->partition_number) ||
+>>>>> +          (!disk->partition && dev->partition_number == 0))
+>>>>> +        return dev;
+>>>> Please store and compare partition start, not parition number as the
+>>>> same partition can be available several times through different
+>>>> partiton
+>>>> schemes under different numbers. Additionally this allows to use
+>>>> get_partition_start which already has the logic of handling empty
+>>>> partitions
+>>>
+>>> Done and tested. Works perfectly.
+>>>
 >>
->> it would be imho really great if this can be implemented
+>> Well, should not it also compare disk sizes (grub_disk_get_size)?
+>> Also grub_partition_get_start cannot differentiate between full disk
+>> (start == 0) and partition that starts at offset 0.
 >
-> There was suggested patch that allowed multiple password entry atte=
-mpts
-> for LUKS. It was a part of patch series that implemented other thin=
-gs.
-> May be it could be reconsidered if rebased to not depend on other c=
-hanges.
+> My original patch differentiated based on partition_number == 0
+> indicating a non-partitioned disk (assuming 1-based partition numbers).
 >
-
+> Vladimir asked me to use grub_partition_get_start() due to multiple
+> partitioning schemes. I was concerned the function has no concept of an
+> error indicator but as it returns 0 when no partitions are found that is
+> equivalent (although it could be argued it has dual-use if it is
+> possible for a partition to start at sector 0).
+>
+> In grub_cryptodisk_insert() partition_start == 0 means it is a whole disk.
+>
+> In this if() clause the disk has already been confirmed identical and so
+> the only question is whether the cryptodisk is a whole-disk or a
+> partition, and if so which partition.
+>
+> As the starting sector is being stored and that is a unique value
+> per-disk, regardless of if there are multiple partition schemes (e.g.
+> GPT + Hybrid MBR) the starting sectors will be identical.
+>
+> If the partition lengths are different (in the multiple partition
+> schemes) isn't that a bug in the partitioning and something grub doesn't
+> need to concern itself about?
+>
+> In the event of the partition matching failing the function behaves as
+> it has done previously, returning the whole device.
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
 
 
