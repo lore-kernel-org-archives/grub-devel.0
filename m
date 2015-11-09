@@ -1,43 +1,56 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Zvgts-0000QM-9l
-	for mharc-grub-devel@gnu.org; Mon, 09 Nov 2015 02:30:00 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:45110)
+	id 1Zvh2e-00038w-Jk
+	for mharc-grub-devel@gnu.org; Mon, 09 Nov 2015 02:39:04 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:56038)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1Zvgtp-0000QG-Tq
-	for grub-devel@gnu.org; Mon, 09 Nov 2015 02:29:59 -0500
+	(envelope-from <pfsmorigo@linux.vnet.ibm.com>) id 1ZvbH8-0002SI-A5
+	for grub-devel@gnu.org; Sun, 08 Nov 2015 20:29:39 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1Zvgto-0003Rr-Ft
-	for grub-devel@gnu.org; Mon, 09 Nov 2015 02:29:57 -0500
-Received: from mail-oi0-x22e.google.com ([2607:f8b0:4003:c06::22e]:35597)
+	(envelope-from <pfsmorigo@linux.vnet.ibm.com>) id 1ZvbH5-0002zC-0q
+	for grub-devel@gnu.org; Sun, 08 Nov 2015 20:29:38 -0500
+Received: from e24smtp01.br.ibm.com ([32.104.18.85]:47619)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1Zvgto-0003RV-AC
-	for grub-devel@gnu.org; Mon, 09 Nov 2015 02:29:56 -0500
-Received: by oige206 with SMTP id e206so41476156oig.2
-	for <grub-devel@gnu.org>; Sun, 08 Nov 2015 23:29:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type; bh=2Lims2Kot+z4hPI9/qw+EQ0rjpH30yc/wuLFLOx2HoM=;
-	b=yVwO2E7veAhrJ+nxpb1fQeUV3B5rHku9kPpwxOVZxJa4aLJeZ3BEFRhJv7PYO0cR7N
-	Yvx747ywCUF6qxvBHsIlAI+2ROv5UhFvO8wyJLrIKaXlE5ZyJ6iphR/Nnj7y0LhJeoT+
-	8fgP/pnO6EslsBe8NL0IGtLPisWOKjkwkRJpLtdUoI4JpatgkKrm7ai9AmTdJJAipfUF
-	oSVkpKDhajj/FW9Zy+YxYnjB2BkYqK8H8Dl/lkxw5ofkBSmo5Pg+ZMRuQetYxPlreMDo
-	KAnQwQegrXVznzGY2uAQolyjZeo6SrWm7e1IY6HstoHUYNXap/tDdhwXkpWLEPB669qg
-	+qiQ==
-MIME-Version: 1.0
-X-Received: by 10.202.83.74 with SMTP id h71mr4246479oib.32.1447054195554;
-	Sun, 08 Nov 2015 23:29:55 -0800 (PST)
-Received: by 10.202.102.151 with HTTP; Sun, 8 Nov 2015 23:29:55 -0800 (PST)
-In-Reply-To: <20151109070746.GA21701@linux-dsax.tai.apac.novell.com>
-References: <20151109070746.GA21701@linux-dsax.tai.apac.novell.com>
-Date: Mon, 9 Nov 2015 10:29:55 +0300
-Message-ID: <CAA91j0WiWDUw5zWpaJCbL_UNh4F9pYNQ+gGT_fFydE+Cro=Fpw@mail.gmail.com>
-Subject: Re: [PATCH] Use UEFI Time Service to calibrate TSC
-From: Andrei Borzenkov <arvidjaar@gmail.com>
+	(envelope-from <pfsmorigo@linux.vnet.ibm.com>) id 1ZvbH4-0002z3-Jv
+	for grub-devel@gnu.org; Sun, 08 Nov 2015 20:29:34 -0500
+Received: from /spool/local
+	by e24smtp01.br.ibm.com with IBM ESMTP SMTP Gateway: Authorized Use
+	Only! Violators will be prosecuted
+	for <grub-devel@gnu.org> from <pfsmorigo@linux.vnet.ibm.com>;
+	Sun, 8 Nov 2015 23:29:30 -0200
+Received: from d24dlp01.br.ibm.com (9.18.248.204)
+	by e24smtp01.br.ibm.com (10.172.0.143) with IBM ESMTP SMTP Gateway:
+	Authorized Use Only! Violators will be prosecuted; 
+	Sun, 8 Nov 2015 23:29:29 -0200
+X-Helo: d24dlp01.br.ibm.com
+X-MailFrom: pfsmorigo@linux.vnet.ibm.com
+X-RcptTo: grub-devel@gnu.org
+Received: from d24relay01.br.ibm.com (d24relay01.br.ibm.com [9.8.31.16])
+	by d24dlp01.br.ibm.com (Postfix) with ESMTP id 441373520079
+	for <grub-devel@gnu.org>; Sun,  8 Nov 2015 20:28:17 -0500 (EST)
+Received: from d24av04.br.ibm.com (d24av04.br.ibm.com [9.8.31.97])
+	by d24relay01.br.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
+	tA91TwPT999600
+	for <grub-devel@gnu.org>; Sun, 8 Nov 2015 23:29:58 -0200
+Received: from d24av04.br.ibm.com (localhost [127.0.0.1])
+	by d24av04.br.ibm.com (8.14.4/8.14.4/NCO v10.0 AVout) with ESMTP id
+	tA91TQDr008132
+	for <grub-devel@gnu.org>; Sun, 8 Nov 2015 23:29:27 -0200
+Received: from london.ltc.br.ibm.com ([9.8.9.89])
+	by d24av04.br.ibm.com (8.14.4/8.14.4/NCO v10.0 AVin) with ESMTP id
+	tA91TPKg008124; Sun, 8 Nov 2015 23:29:26 -0200
+From: Paulo Flabiano Smorigo <pfsmorigo@linux.vnet.ibm.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2607:f8b0:4003:c06::22e
+Subject: [PATCH v2] ofdisk: add sas disks to the device list
+Date: Sun,  8 Nov 2015 23:29:10 -0200
+Message-Id: <1447032550-8854-1-git-send-email-pfsmorigo@linux.vnet.ibm.com>
+X-Mailer: git-send-email 2.1.0
+X-TM-AS-MML: disable
+X-Content-Scanned: Fidelis XPS MAILER
+x-cbid: 15110901-1524-0000-0000-0000040B0A72
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
+X-Received-From: 32.104.18.85
+X-Mailman-Approved-At: Mon, 09 Nov 2015 02:39:04 -0500
+Cc: arvidjaar@gmail.com, Paulo Flabiano Smorigo <pfsmorigo@linux.vnet.ibm.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -50,98 +63,105 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 09 Nov 2015 07:29:59 -0000
+X-List-Received-Date: Mon, 09 Nov 2015 01:29:39 -0000
 
-On Mon, Nov 9, 2015 at 10:07 AM, Michael Chang <mchang@suse.com> wrote:
-> This patch tries to detect PIT timer is broken and use UEFI Time Service
-> to calibrate TSC.
+All SAS disks attached will be added to the device list. This is the second
+version of a patch that I send a while ago [1].
 
-Second try :)
+[1] https://lists.gnu.org/archive/html/grub-devel/2015-08/msg00000.html
 
-https://lists.gnu.org/archive/html/grub-devel/2014-11/msg00079.html
+---
+ grub-core/disk/ieee1275/ofdisk.c | 76 ++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 76 insertions(+)
 
-Although I think that this one is acceptable - it is used as fallback
-only. Will it also catch the case when PIT is not present at all?
+diff --git a/grub-core/disk/ieee1275/ofdisk.c b/grub-core/disk/ieee1275/ofdisk.c
+index 297f058..afec9ba 100644
+--- a/grub-core/disk/ieee1275/ofdisk.c
++++ b/grub-core/disk/ieee1275/ofdisk.c
+@@ -260,6 +260,82 @@ dev_iterate (const struct grub_ieee1275_devalias *alias)
+       grub_free (buf);
+       return;
+     }
++  else if (grub_strcmp (alias->type, "sas_ioa") == 0)
++    {
++      /* The method returns the number of disks and a table where
++       * each ID is 64-bit long. Example of sas paths:
++       *  /pci@80000002000001f/pci1014,034A@0/sas/disk@c05db70800
++       *  /pci@80000002000001f/pci1014,034A@0/sas/disk@a05db70800
++       *  /pci@80000002000001f/pci1014,034A@0/sas/disk@805db70800 */
++
++      struct sas_children
++        {
++          struct grub_ieee1275_common_hdr common;
++          grub_ieee1275_cell_t method;
++          grub_ieee1275_cell_t ihandle;
++          grub_ieee1275_cell_t max;
++          grub_ieee1275_cell_t table;
++          grub_ieee1275_cell_t catch_result;
++          grub_ieee1275_cell_t nentries;
++        }
++      args;
++      char *buf, *bufptr, *table;
++      unsigned i;
++      grub_uint32_t table_size;
++      grub_ieee1275_ihandle_t ihandle;
++
++      buf = grub_malloc (grub_strlen (alias->path)
++                         + sizeof ("/disk@7766554433221100"));
++      if (!buf)
++        return;
++
++      /* 64 entries should be enough */
++      table_size = sizeof (grub_uint64_t) * 64;
++      table = grub_malloc (table_size);
++
++      if (!table)
++        {
++          grub_free (buf);
++          return;
++        }
++
++      bufptr = grub_stpcpy (buf, alias->path);
++
++      if (grub_ieee1275_open (alias->path, &ihandle))
++        {
++          grub_free (buf);
++          grub_free (table);
++          return;
++        }
++
++      INIT_IEEE1275_COMMON (&args.common, "call-method", 4, 2);
++      args.method = (grub_ieee1275_cell_t) "get-sas-children";
++      args.ihandle = ihandle;
++      args.max = table_size;
++      args.table = (grub_ieee1275_cell_t) table;
++      args.catch_result = 0;
++      args.nentries = 0;
++
++      if (IEEE1275_CALL_ENTRY_FN (&args) == -1)
++        {
++          grub_ieee1275_close (ihandle);
++          grub_free (table);
++          grub_free (buf);
++          return;
++        }
++
++      grub_uint64_t *ptr;
++      for (i = 0; i < args.nentries; i++)
++        {
++          ptr = (grub_uint64_t *) (table + sizeof (grub_uint64_t) * i);
++          grub_snprintf (bufptr, 32, "/disk@%" PRIxGRUB_UINT64_T, *ptr);
++          dev_iterate_real (buf, buf);
++        }
++
++      grub_ieee1275_close (ihandle);
++      grub_free (table);
++      grub_free (buf);
++    }
+ 
+   if (!grub_ieee1275_test_flag (GRUB_IEEE1275_FLAG_NO_TREE_SCANNING_FOR_DISKS)
+       && grub_strcmp (alias->type, "block") == 0)
+-- 
+2.1.0
 
-> ---
->  grub-core/kern/i386/tsc.c |   33 +++++++++++++++++++++++++++++----
->  1 files changed, 29 insertions(+), 4 deletions(-)
->
-> diff --git a/grub-core/kern/i386/tsc.c b/grub-core/kern/i386/tsc.c
-> index bc441d0..bd24cea 100644
-> --- a/grub-core/kern/i386/tsc.c
-> +++ b/grub-core/kern/i386/tsc.c
-> @@ -29,6 +29,10 @@
->  #include <grub/xen.h>
->  #else
->  #include <grub/i386/pit.h>
-> +#ifdef GRUB_MACHINE_EFI
-> +#include <grub/efi/efi.h>
-> +#include <grub/efi/api.h>
-> +#endif
->  #endif
->  #include <grub/cpu/io.h>
->
-> @@ -72,7 +76,7 @@ grub_cpu_is_tsc_supported (void)
->  }
->
->  static void
-> -grub_pit_wait (grub_uint16_t tics)
-> +grub_pit_wait (grub_uint16_t tics, int *is_started)
->  {
->    /* Disable timer2 gate and speaker.  */
->    grub_outb (grub_inb (GRUB_PIT_SPEAKER_PORT)
-> @@ -90,8 +94,17 @@ grub_pit_wait (grub_uint16_t tics)
->              | GRUB_PIT_SPK_TMR2,
->               GRUB_PIT_SPEAKER_PORT);
->
-> -  /* Wait.  */
-> -  while ((grub_inb (GRUB_PIT_SPEAKER_PORT) & GRUB_PIT_SPK_TMR2_LATCH) == 0x00);
-> +  if ((grub_inb (GRUB_PIT_SPEAKER_PORT) & GRUB_PIT_SPK_TMR2_LATCH))
-> +    {
-> +      /* The ticks have expired too fast to know the counting really started or not */
-> +      *is_started = 0;
-> +    }
-> +  else
-> +    {
-> +      *is_started = 1;
-> +      /* Wait.  */
-> +      while ((grub_inb (GRUB_PIT_SPEAKER_PORT) & GRUB_PIT_SPK_TMR2_LATCH) == 0x00);
-> +    }
->
->    /* Disable timer2 gate and speaker.  */
->    grub_outb (grub_inb (GRUB_PIT_SPEAKER_PORT)
-> @@ -117,11 +130,23 @@ calibrate_tsc (void)
->  {
->    /* First calibrate the TSC rate (relative, not absolute time). */
->    grub_uint64_t end_tsc;
-> +  int is_started;
->
->    tsc_boot_time = grub_get_tsc ();
-> -  grub_pit_wait (0xffff);
-> +  grub_pit_wait (0xffff, &is_started);
->    end_tsc = grub_get_tsc ();
->
-> +#ifdef GRUB_MACHINE_EFI
-> +  /* The PIT is broken as 55ms is too sufficent to any cpu to catch it */
-> +  if (!is_started)
-> +    {
-> +      /* Use EFI Time Service to calibrate TSC */
-> +      tsc_boot_time = grub_get_tsc ();
-> +      efi_call_1 (grub_efi_system_table->boot_services->stall, 54925);
-> +      end_tsc = grub_get_tsc ();
-> +    }
-> +#endif
-> +
->    grub_tsc_rate = 0;
->    if (end_tsc > tsc_boot_time)
->      grub_tsc_rate = grub_divmod64 ((55ULL << 32), end_tsc - tsc_boot_time, 0);
-> --
-> 1.7.3.4
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
 
