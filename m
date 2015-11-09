@@ -1,74 +1,58 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Zvn8N-0006Z9-74
-	for mharc-grub-devel@gnu.org; Mon, 09 Nov 2015 09:09:23 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:33961)
+	id 1ZvnKi-0001b6-4R
+	for mharc-grub-devel@gnu.org; Mon, 09 Nov 2015 09:22:08 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:36174)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <fu.wei@linaro.org>) id 1Zvn8J-0006Yq-PK
-	for grub-devel@gnu.org; Mon, 09 Nov 2015 09:09:21 -0500
+	(envelope-from <phcoder@gmail.com>) id 1ZvnKd-0001aw-Rd
+	for grub-devel@gnu.org; Mon, 09 Nov 2015 09:22:06 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <fu.wei@linaro.org>) id 1Zvn8D-0004Jw-1V
-	for grub-devel@gnu.org; Mon, 09 Nov 2015 09:09:19 -0500
-Received: from mail-oi0-x22a.google.com ([2607:f8b0:4003:c06::22a]:35786)
+	(envelope-from <phcoder@gmail.com>) id 1ZvnKX-0006dI-CC
+	for grub-devel@gnu.org; Mon, 09 Nov 2015 09:22:03 -0500
+Received: from mail-wm0-x229.google.com ([2a00:1450:400c:c09::229]:33025)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <fu.wei@linaro.org>) id 1Zvn8C-0004Jj-On
-	for grub-devel@gnu.org; Mon, 09 Nov 2015 09:09:12 -0500
-Received: by oige206 with SMTP id e206so46085004oig.2
-	for <grub-devel@gnu.org>; Mon, 09 Nov 2015 06:09:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linaro_org.20150623.gappssmtp.com; s=20150623;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:cc:content-type:content-transfer-encoding;
-	bh=ZT8d2RQDOojAWwihRoDbHWgljUNPhV/ZVaFC/OJyEGw=;
-	b=g129QlTt/8vAQu5Zz6jcU0l4Rj5fst81Losqjc9I4NfcN7NhsVVgVdTFT79oj4ZBzZ
-	aYOOVfKFrkg3zINZQN85sTfpq9YsEslvJILvw7/Dc4g5eKU86vONAN24WZvjtuXL/bTT
-	4Q09RwulNZ4DZ2/8GMzpLqYhzwF2Kp0imOc1+m4CV4JWuM20sf5rO3PCfXP9vzAIk8f2
-	mblSetynz13rpwlcrNemLKxiO5vjTDvYRGB2nNTqFzxurO2rRqrZHC/1+38E8XR9UOwL
-	TJNYVz+d5Px1y8hGqENzGNQbDnL9LdZLbxLkbexsxFFFfZiPV6mxg/z5nNbjM6XCGrYm
-	e6wg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20130820;
-	h=x-gm-message-state:mime-version:in-reply-to:references:date
-	:message-id:subject:from:to:cc:content-type
-	:content-transfer-encoding;
-	bh=ZT8d2RQDOojAWwihRoDbHWgljUNPhV/ZVaFC/OJyEGw=;
-	b=AW2dexio5p1qg+29SMbstZC2TsCwj+orYywMUfZD6cswdC/F55KG4lvtheT6PA1gzP
-	IMHhOILdh985LDcKkI1uaIxttrsfEHiw0lTN/+R4fzGvMIFxD5x+REasTBabG/ub6rbd
-	Aw50fA2/Tq833Al4a6LuowprGNyaxRu5b0id1gLbnbFp7R5QqPwgd3fVaRyaaAaepAUs
-	a6bWwNyNA6yw7YCUwkDJUYFvAGO+N6KmPBcqtlqvRXIkK5gy4Q6Uc3znttTJlAbXZAB1
-	kNvcwBuGouZKtN10MCnNVcfST5ftB01HS62vyGxELzBggl22dwlavl3zdyEGg9vFgkx5
-	PSsg==
-X-Gm-Message-State: ALoCoQmeqgtTyzgFWwsW8AytjmtI0yX137syNEbj6iOf/0vs8nOQF9QaBzAs1fxYPnEWU6aRegnH
+	(envelope-from <phcoder@gmail.com>) id 1ZvnKX-0006dE-03
+	for grub-devel@gnu.org; Mon, 09 Nov 2015 09:21:57 -0500
+Received: by wmec201 with SMTP id c201so81975331wme.0
+	for <grub-devel@gnu.org>; Mon, 09 Nov 2015 06:21:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=subject:to:references:from:message-id:date:user-agent:mime-version
+	:in-reply-to:content-type;
+	bh=woJ6zDDYeTiIOnKaT6ZbcC6djL86JNsXskZH0WsAjbw=;
+	b=RnPzE8dEisP0oy2bpwEttWFcJYjKCj4hvmXbdPzuYic9kfKwhlrpgmSjeFRL/ihp25
+	VzTfhidDthzTQ4BdSV4PlTe5sFTvRMGgzbSUW+Q/s+MFZ2fvhSMaSN7PnVF4o17xJ8FZ
+	IIaVFvkTrxvxGEBLSVxdSQ7zByk764hnKyDGvV/ZmObapp14r+Z3J6tUS81MrvexVOjT
+	u0vg+uaBAEadWOt+db0IjmQtQXLdZB7gDuluD4tsyl+6W+3cmlEbPaOo/y9Mf5vPmO8F
+	CH9GHPi4HzaSbuZeGRYDCGA0a7lRow/YEcRBt4RfT4YGCjygA1fCp0W4WcjUe8wU33oR
+	t3HQ==
+X-Received: by 10.28.16.132 with SMTP id 126mr24815753wmq.86.1447078916398;
+	Mon, 09 Nov 2015 06:21:56 -0800 (PST)
+Received: from ?IPv6:2620:0:105f:fd00:863a:4bff:fe50:abc4?
+	([2620:0:105f:fd00:863a:4bff:fe50:abc4])
+	by smtp.gmail.com with ESMTPSA id
+	e189sm14590396wma.4.2015.11.09.06.21.54 for <grub-devel@gnu.org>
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Mon, 09 Nov 2015 06:21:55 -0800 (PST)
+Subject: Re: [PATCH] Use UEFI Time Service to calibrate TSC
+To: The development of GNU GRUB <grub-devel@gnu.org>
+References: <20151109070746.GA21701@linux-dsax.tai.apac.novell.com>
+	<CAA91j0WiWDUw5zWpaJCbL_UNh4F9pYNQ+gGT_fFydE+Cro=Fpw@mail.gmail.com>
+	<20151109080356.GA20546@linux-dsax.tai.apac.novell.com>
+	<56409E38.8010804@gmail.com>
+From: =?UTF-8?Q?Vladimir_'=cf=86-coder/phcoder'_Serbinenko?=
+	<phcoder@gmail.com>
+X-Enigmail-Draft-Status: N1110
+Message-ID: <5640ABF1.1020801@gmail.com>
+Date: Mon, 9 Nov 2015 15:21:37 +0100
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
+	Icedove/38.3.0
 MIME-Version: 1.0
-X-Received: by 10.202.73.146 with SMTP id w140mr15612738oia.94.1447078151997; 
-	Mon, 09 Nov 2015 06:09:11 -0800 (PST)
-Received: by 10.202.209.84 with HTTP; Mon, 9 Nov 2015 06:09:11 -0800 (PST)
-In-Reply-To: <CADyBb7t+XtTt2Vd2eOZmjoyo8jEYJN8HBiFpiarNeigKfgp6iQ@mail.gmail.com>
-References: <1446540959-11825-1-git-send-email-fu.wei@linaro.org>
-	<CAEaD8JNT8g=UAo+mQ602Y=fRZkin1j0zKcD9DUa6tYFqZhJ9Nw@mail.gmail.com>
-	<CADyBb7sdb-RyyJnaFc8fx4Rstsen2ZW9QEm1MPM7s-yow7A39Q@mail.gmail.com>
-	<CAEaD8JPU81H+6qDaA4LxzWpb-upCdy7S3bdxrCnWi_U7GsCrBw@mail.gmail.com>
-	<CADyBb7uF8ekopnOn4XyXUmTecisLhhXqzdeX+cKKNm-S9gXGzg@mail.gmail.com>
-	<CADyBb7v6XpVjntuUg2cdpbbKJR_9RuAwvrRODaees-wFE8VEXw@mail.gmail.com>
-	<CAEaD8JNagktmgdSF1JYmwM7OKPUoQpgSjaEePRvdRMnCuCS3Dw@mail.gmail.com>
-	<CAEaD8JPLyTRjrJwDuW1s5RkCUf8PkOQwe----30RcxJ8hZcbqw@mail.gmail.com>
-	<CADyBb7sJMH--hT=xifUvsRQ8U_8ipZ3N=y98Fh=Sw2hw7gj4BQ@mail.gmail.com>
-	<CAEaD8JP8LmvJWk3GSyt7GUNSF0=h+Uj-L9TQ3UGmizSzmm7eNA@mail.gmail.com>
-	<CADyBb7thK3=wCXahFvdbLA4yYtpULOW8qC=3progzxUjRorvgg@mail.gmail.com>
-	<CAEaD8JPJVx8W0ZU5EMhLYB87T2Ywq32_kLzqt9CPYpVd9VehXA@mail.gmail.com>
-	<CADyBb7tz6416QE1AgqQAsTkSNp6KrYdoGJFs6jtVDgagT1yiXQ@mail.gmail.com>
-	<CAEaD8JN8OAzmt9WPHt6mPVFOSwtOdS+kjaLkEz8GUWjS8=PXig@mail.gmail.com>
-	<CADyBb7t+XtTt2Vd2eOZmjoyo8jEYJN8HBiFpiarNeigKfgp6iQ@mail.gmail.com>
-Date: Mon, 9 Nov 2015 22:09:11 +0800
-Message-ID: <CADyBb7uFs2oJT3-O22i9gx90N=wx76T9K6CTt6DEMQJBUmg5tQ@mail.gmail.com>
-Subject: Re: [PATCH] arm64: Fix the bug in fdt module
-From: Fu Wei <fu.wei@linaro.org>
-To: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <56409E38.8010804@gmail.com>
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="triKCQSHgCpwrEUJ8562QhMtRPlnJCcmJ"
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2607:f8b0:4003:c06::22a
-Cc: The development of GRUB 2 <grub-devel@gnu.org>
+X-Received-From: 2a00:1450:400c:c09::229
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -81,397 +65,749 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 09 Nov 2015 14:09:21 -0000
+X-List-Received-Date: Mon, 09 Nov 2015 14:22:06 -0000
 
-Hi Vladimir,
-Since you have merged a patch for Makefile problem, we just need to
-fix the license problem.
-I have sent the new little patch for that
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+--triKCQSHgCpwrEUJ8562QhMtRPlnJCcmJ
+Content-Type: multipart/mixed;
+ boundary="------------080308090402060904020605"
 
-Great thanks! :-) .
+This is a multi-part message in MIME format.
+--------------080308090402060904020605
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On 5 November 2015 at 23:03, Fu Wei <fu.wei@linaro.org> wrote:
-> Hi Vladimir,
->
-> Thanks for your help, I will test it on arm and arm64, then make a new pa=
-tch
->
->
-> On 5 November 2015 at 22:53, Vladimir 'phcoder' Serbinenko
-> <phcoder@gmail.com> wrote:
->>
->> Le 5 nov. 2015 2:39 PM, "Fu Wei" <fu.wei@linaro.org> a =C3=A9crit :
->>>
->>> Hi Vladimir,
->>>
->>>
->>
->>> On 5 November 2015 at 18:00, Vladimir 'phcoder' Serbinenko
->>> <phcoder@gmail.com> wrote:
->>> >
->>> > Le 5 nov. 2015 10:48 AM, "Fu Wei" <fu.wei@linaro.org> a =C3=A9crit :
->>> >>
->>> >> Hi Vladimir
->>> >>
->>> >> On 5 November 2015 at 17:45, Vladimir 'phcoder' Serbinenko
->>> >> <phcoder@gmail.com> wrote:
->>> >> >
->>> >> > Le 5 nov. 2015 9:51 AM, "Fu Wei" <fu.wei@linaro.org> a =C3=A9crit =
-:
->>> >> >>
->>> >> >> Hi Vladimir
->>> >> >>
->>> >> >> Please correct me :-)
->>> >> >> Can I do this :
->>> >> >>
->>> >> >> diff --git a/grub-core/Makefile.core.def
->>> >> >> b/grub-core/Makefile.core.def
->>> >> >> index 2ef10d1..ea5831f 100644
->>> >> >> --- a/grub-core/Makefile.core.def
->>> >> >> +++ b/grub-core/Makefile.core.def
->>> >> >> @@ -1665,7 +1665,6 @@ module =3D {
->>> >> >>    ia64_efi =3D loader/ia64/efi/linux.c;
->>> >> >>    arm =3D loader/arm/linux.c;
->>> >> >>    arm64 =3D loader/arm64/linux.c;
->>> >> >> -  fdt =3D lib/fdt.c;
->>> >> >>    common =3D loader/linux.c;
->>> >> >>    common =3D lib/cmdline.c;
->>> >> >>    enable =3D noemu;
->>> >> >> @@ -1674,7 +1673,9 @@ module =3D {
->>> >> >>  module =3D {
->>> >> >>    name =3D fdt;
->>> >> >>    arm64 =3D loader/arm64/fdt.c;
->>> >> >> -  enable =3D arm64;
->>> >> >> +  arm =3D loader/arm/fdt.c;
->>> >> > Where does this file come from?
->>> >> >
->>> >>
->>> >> that is the file I am working on
->>> >>
->>> >> i just tried to let you know my thought.
->>> >>
->>> >> Is this way Ok for you? Please correct me if I misunderstand you
->>> >>
->>> > What is the reason to reshuffle fdt code for 32-bit arm?
->>>
->>> reason:
->>> we can delete fdt =3D lib/fdt.c; in linux module,
->>> make this only in fdt module.
->>>
->> You don't need to actually shuffle any code. Just see the attached patch
->>
->>>
->>> > Does it merge any code with arm64?
->>>
->>> No, because arm64 uses uefi runtime service, but arm doesn't
->>>
->>> > Will this code be used by anything besides linux module?
->>>
->>> For arm64, as you know, yes, by xen_boot,
->>> but for arm, NO
->>>
->>> So maybe we can do this:
->>>
->>> diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
->>> index 3ea4e49..db36a68 100644
->>> --- a/grub-core/Makefile.core.def
->>> +++ b/grub-core/Makefile.core.def
->>> @@ -1664,8 +1664,8 @@ module =3D {
->>>    sparc64_ieee1275 =3D loader/sparc64/ieee1275/linux.c;
->>>    ia64_efi =3D loader/ia64/efi/linux.c;
->>>    arm =3D loader/arm/linux.c;
->>> +  arm =3D lib/fdt.c;
->>>    arm64 =3D loader/arm64/linux.c;
->>> -  fdt =3D lib/fdt.c;
->>>    common =3D loader/linux.c;
->>>    common =3D lib/cmdline.c;
->>>    enable =3D noemu;
->>> @@ -1674,7 +1674,7 @@ module =3D {
->>>  module =3D {
->>>    name =3D fdt;
->>>    arm64 =3D loader/arm64/fdt.c;
->>> -  fdt =3D lib/fdt.c;
->>> +  common =3D lib/fdt.c;
->>>    enable =3D arm64;
->>>  };
->>>
->>>
->>> >
->>> >>
->>> >> >
->>> >> >> +  common =3D lib/fdt.c;
->>> >> >> +  enable =3D fdt;
->>> >> >>  };
->>> >> >>
->>> >> >>  module =3D {
->>> >> >>
->>> >> >> On 4 November 2015 at 19:16, Vladimir 'phcoder' Serbinenko
->>> >> >> <phcoder@gmail.com> wrote:
->>> >> >> >
->>> >> >> > Le 4 nov. 2015 12:12 PM, "Vladimir 'phcoder' Serbinenko"
->>> >> >> > <phcoder@gmail.com>
->>> >> >> > a =C3=A9crit :
->>> >> >> >>
->>> >> >> >>
->>> >> >> >> Le 4 nov. 2015 12:09 PM, "Fu Wei" <fu.wei@linaro.org> a =C3=A9=
-crit :
->>> >> >> >> >
->>> >> >> >> >  Hi Vladimir,
->>> >> >> >> >
->>> >> >> >> > On 4 November 2015 at 19:06, Fu Wei <fu.wei@linaro.org> wrot=
+On 09.11.2015 14:23, Vladimir '=CF=86-coder/phcoder' Serbinenko wrote:
+> On 09.11.2015 09:03, Michael Chang wrote:
+>> On Mon, Nov 09, 2015 at 10:29:55AM +0300, Andrei Borzenkov wrote:
+>>> On Mon, Nov 9, 2015 at 10:07 AM, Michael Chang <mchang@suse.com> wrot=
 e:
->>> >> >> >> > > Hi Vladimir,
->>> >> >> >> > >
->>> >> >> >> > > On 4 November 2015 at 18:47, Vladimir 'phcoder' Serbinenko
->>> >> >> >> > > <phcoder@gmail.com> wrote:
->>> >> >> >> > >>
->>> >> >> >> > >> Le 4 nov. 2015 10:48 AM, "Fu Wei" <fu.wei@linaro.org> a
->>> >> >> >> > >> =C3=A9crit :
->>> >> >> >> > >>>
->>> >> >> >> > >>> Hi Vladimir,
->>> >> >> >> > >>>
->>> >> >> >> > >>> Great thanks for your help :-)
->>> >> >> >> > >>>
->>> >> >> >> > >>>
->>> >> >> >> > >>> On 4 November 2015 at 02:07, Vladimir 'phcoder' Serbinen=
-ko
->>> >> >> >> > >>> <phcoder@gmail.com> wrote:
->>> >> >> >> > >>> >
->>> >> >> >> > >>> > Le 3 nov. 2015 9:56 AM, <fu.wei@linaro.org> a =C3=A9cr=
-it :
->>> >> >> >> > >>> >>
->>> >> >> >> > >>> >> From: Fu Wei <fu.wei@linaro.org>
->>> >> >> >> > >>> >>
->>> >> >> >> > >>> >> This patch goes with commit:
->>> >> >> >> > >>> >> 4d0cb755387d6f109b901386ed4d3d475df239fe
->>> >> >> >> > >>> >>  arm64: Move FDT functions to separate module
->>> >> >> >> > >>> >>
->>> >> >> >> > >>> >> linux and xen_boot modules can't work without this
->>> >> >> >> > >>> >> patch.
->>> >> >> >> > >>> >>
->>> >> >> >> > >>> >> Signed-off-by: Fu Wei <fu.wei@linaro.org>
->>> >> >> >> > >>> >> ---
->>> >> >> >> > >>> >>  grub-core/Makefile.core.def  | 1 +
->>> >> >> >> > >>> >>  grub-core/loader/arm64/fdt.c | 5 +++++
->>> >> >> >> > >>> >>  2 files changed, 6 insertions(+)
->>> >> >> >> > >>> >>
->>> >> >> >> > >>> >> diff --git a/grub-core/Makefile.core.def
->>> >> >> >> > >>> >> b/grub-core/Makefile.core.def
->>> >> >> >> > >>> >> index 2ef10d1..3ea4e49 100644
->>> >> >> >> > >>> >> --- a/grub-core/Makefile.core.def
->>> >> >> >> > >>> >> +++ b/grub-core/Makefile.core.def
->>> >> >> >> > >>> >> @@ -1674,6 +1674,7 @@ module =3D {
->>> >> >> >> > >>> >>  module =3D {
->>> >> >> >> > >>> >>    name =3D fdt;
->>> >> >> >> > >>> >>    arm64 =3D loader/arm64/fdt.c;
->>> >> >> >> > >>> >> +  fdt =3D lib/fdt.c;
->>> >> >> >> > >>> >>    enable =3D arm64;
->>> >> >> >> > >>> >>  };
->>> >> >> >> > >>> >>
->>> >> >> >> > >>> > Please don't add same file to 2 different modules. Rem=
-ove
->>> >> >> >> > >>> > it
->>> >> >> >> > >>> > from
->>> >> >> >> > >>> > Linux
->>> >> >> >> > >>> > module
->>> >> >> >> > >>>
->>> >> >> >> > >>> AFAIK, for now , only arm and arm64 are using lib/fdt.c
->>> >> >> >> > >>> So please allow me to separate all the fdt code from
->>> >> >> >> > >>> loader/arm/linux.c; just like arm64.
->>> >> >> >> > >>>
->>> >> >> >> > >> I don't think it's necessary at this point. Is xen_boot
->>> >> >> >> > >> going
->>> >> >> >> > >> to
->>> >> >> >> > >> be
->>> >> >> >> > >> available for 32-bit arm as well?
->>> >> >> >> >
->>> >> >> >> > And I would like to help to sort out the code for your new f=
-dt
->>> >> >> >> > module
->>> >> >> >> > , If you don't mind.
->>> >> >> >> >
->>> >> >> >> > But according to my tests, I think we need "fdt =3D lib/fdt.=
-c;"
->>> >> >> >> > in
->>> >> >> >> > module. If we don't separate fdt code from arm, we also need
->>> >> >> >> > "fdt
->>> >> >> >> > =3D
->>> >> >> >> > lib/fdt.c;" in linux module.
->>> >> >> >> >
->>> >> >> >> > Please correct me if I misunderstand something, thanks
->>> >> >> >> >
->>> >> >> >> We need arm =3D lib/fdt.c in linux if we don't restructure. Th=
-ere
->>> >> >> >> is
->>> >> >> >> no
->>> >> >> >> reason to include lib/fdt.c in 2 different modules on arm64. F=
-dt
->>> >> >> >> in
->>> >> >> >> first
->>> >> >> >> part just mean arm and arm64 in this context
->>> >> >> >>
->>> >> >> > As an alternative: enable fdt module on all fdt platforms (enab=
-le
->>> >> >> > =3D
->>> >> >> > fdt)
->>> >> >> > and
->>> >> >> > put lib/fdt.c
->>> >> >> >
->>> >> >> >> > >>> This patch may become a patchset :-)
->>> >> >> >> > >>>
->>> >> >> >> > >>> >> diff --git a/grub-core/loader/arm64/fdt.c
->>> >> >> >> > >>> >> b/grub-core/loader/arm64/fdt.c
->>> >> >> >> > >>> >> index 5202c14..d160ca0 100644
->>> >> >> >> > >>> >> --- a/grub-core/loader/arm64/fdt.c
->>> >> >> >> > >>> >> +++ b/grub-core/loader/arm64/fdt.c
->>> >> >> >> > >>> >> @@ -25,6 +25,10 @@
->>> >> >> >> > >>> >>  #include <grub/file.h>
->>> >> >> >> > >>> >>  #include <grub/efi/efi.h>
->>> >> >> >> > >>> >>
->>> >> >> >> > >>> >> +GRUB_MOD_LICENSE ("GPLv3+");
->>> >> >> >> > >>> >> +
->>> >> >> >> > >>> >> +static grub_dl_t my_mod;
->>> >> >> >> > >>> >> +
->>> >> >> >> > >>> > What's the reason for my_mod?
->>> >> >> >> > >>>
->>> >> >> >> > >>> this is for grub_dl_unref and grub_dl_ref. but I forgot =
-to
->>> >> >> >> > >>> check
->>> >> >> >> > >>> this
->>> >> >> >> > >>> again for this, sorry,
->>> >> >> >> > >>> will add this later
->>> >> >> >> > >>>
->>> >> >> >> > >> Forget dl_ref and dl_unref. Linux module having a functio=
-n
->>> >> >> >> > >> reference
->>> >> >> >> > >> is
->>> >> >> >> > >> already good enough
->>> >> >> >> > >>> >>  static void *loaded_fdt;
->>> >> >> >> > >>> >>  static void *fdt;
->>> >> >> >> > >>> >>
->>> >> >> >> > >>> >> @@ -177,6 +181,7 @@ GRUB_MOD_INIT (fdt)
->>> >> >> >> > >>> >>    cmd_devicetree =3D
->>> >> >> >> > >>> >>      grub_register_command ("devicetree",
->>> >> >> >> > >>> >> grub_cmd_devicetree,
->>> >> >> >> > >>> >> 0,
->>> >> >> >> > >>> >>                            N_("Load DTB file."));
->>> >> >> >> > >>> >> +  my_mod =3D mod;
->>> >> >> >> > >>> >>  }
->>> >> >> >> > >>> >>
->>> >> >> >> > >>> >>  GRUB_MOD_FINI (fdt)
->>> >> >> >> > >>> >> --
->>> >> >> >> > >>> >> 2.4.3
->>> >> >> >> > >>> >>
->>> >> >> >> > >>>
->>> >> >> >> > >>>
->>> >> >> >> > >>>
->>> >> >> >> > >>> --
->>> >> >> >> > >>> Best regards,
->>> >> >> >> > >>>
->>> >> >> >> > >>> Fu Wei
->>> >> >> >> > >>> Software Engineer
->>> >> >> >> > >>> Red Hat Software (Beijing) Co.,Ltd.Shanghai Branch
->>> >> >> >> > >>> Ph: +86 21 61221326(direct)
->>> >> >> >> > >>> Ph: +86 186 2020 4684 (mobile)
->>> >> >> >> > >>> Room 1512, Regus One Corporate Avenue,Level 15,
->>> >> >> >> > >>> One Corporate Avenue,222 Hubin Road,Huangpu District,
->>> >> >> >> > >>> Shanghai,China 200021
->>> >> >> >> > >
->>> >> >> >> > >
->>> >> >> >> > >
->>> >> >> >> > > --
->>> >> >> >> > > Best regards,
->>> >> >> >> > >
->>> >> >> >> > > Fu Wei
->>> >> >> >> > > Software Engineer
->>> >> >> >> > > Red Hat Software (Beijing) Co.,Ltd.Shanghai Branch
->>> >> >> >> > > Ph: +86 21 61221326(direct)
->>> >> >> >> > > Ph: +86 186 2020 4684 (mobile)
->>> >> >> >> > > Room 1512, Regus One Corporate Avenue,Level 15,
->>> >> >> >> > > One Corporate Avenue,222 Hubin Road,Huangpu District,
->>> >> >> >> > > Shanghai,China 200021
->>> >> >> >> >
->>> >> >> >> >
->>> >> >> >> >
->>> >> >> >> > --
->>> >> >> >> > Best regards,
->>> >> >> >> >
->>> >> >> >> > Fu Wei
->>> >> >> >> > Software Engineer
->>> >> >> >> > Red Hat Software (Beijing) Co.,Ltd.Shanghai Branch
->>> >> >> >> > Ph: +86 21 61221326(direct)
->>> >> >> >> > Ph: +86 186 2020 4684 (mobile)
->>> >> >> >> > Room 1512, Regus One Corporate Avenue,Level 15,
->>> >> >> >> > One Corporate Avenue,222 Hubin Road,Huangpu District,
->>> >> >> >> > Shanghai,China 200021
->>> >> >>
->>> >> >>
->>> >> >>
->>> >> >> --
->>> >> >> Best regards,
->>> >> >>
->>> >> >> Fu Wei
->>> >> >> Software Engineer
->>> >> >> Red Hat Software (Beijing) Co.,Ltd.Shanghai Branch
->>> >> >> Ph: +86 21 61221326(direct)
->>> >> >> Ph: +86 186 2020 4684 (mobile)
->>> >> >> Room 1512, Regus One Corporate Avenue,Level 15,
->>> >> >> One Corporate Avenue,222 Hubin Road,Huangpu District,
->>> >> >> Shanghai,China 200021
->>> >>
->>> >>
->>> >>
->>> >> --
->>> >> Best regards,
->>> >>
->>> >> Fu Wei
->>> >> Software Engineer
->>> >> Red Hat Software (Beijing) Co.,Ltd.Shanghai Branch
->>> >> Ph: +86 21 61221326(direct)
->>> >> Ph: +86 186 2020 4684 (mobile)
->>> >> Room 1512, Regus One Corporate Avenue,Level 15,
->>> >> One Corporate Avenue,222 Hubin Road,Huangpu District,
->>> >> Shanghai,China 200021
+>>>> This patch tries to detect PIT timer is broken and use UEFI Time Ser=
+vice
+>>>> to calibrate TSC.
 >>>
+>>> Second try :)
 >>>
+>>> https://lists.gnu.org/archive/html/grub-devel/2014-11/msg00079.html
 >>>
->>> --
->>> Best regards,
->>>
->>> Fu Wei
->>> Software Engineer
->>> Red Hat Software (Beijing) Co.,Ltd.Shanghai Branch
->>> Ph: +86 21 61221326(direct)
->>> Ph: +86 186 2020 4684 (mobile)
->>> Room 1512, Regus One Corporate Avenue,Level 15,
->>> One Corporate Avenue,222 Hubin Road,Huangpu District,
->>> Shanghai,China 200021
->
->
->
-> --
-> Best regards,
->
-> Fu Wei
-> Software Engineer
-> Red Hat Software (Beijing) Co.,Ltd.Shanghai Branch
-> Ph: +86 21 61221326(direct)
-> Ph: +86 186 2020 4684 (mobile)
-> Room 1512, Regus One Corporate Avenue,Level 15,
-> One Corporate Avenue,222 Hubin Road,Huangpu District,
-> Shanghai,China 200021
+>>> Although I think that this one is acceptable - it is used as fallback=
+
+>>> only. Will it also catch the case when PIT is not present at all?
+>>
+>> I think yes, actually this patch was tested and can fix the timeout
+>> problem on hyper-v Generation 2 VMs with UEFI, which is known to ship
+>> without PIT.
+>>
+>> In addition to that, the linux kernel also calibrates the tsc via PIT =
+as
+>> default on x86.
+>>
+>> http://lxr.free-electrons.com/source/arch/x86/kernel/tsc.c#L441
+>>
+>> But with some sanity checks to detect the SMI storm interfering the
+>> result and will fallback to other timer sources if the sanity check
+>> fails. This patch is inspired by that one of that check with much more=
+
+>> restricted loopmin to "1" that's basically a insane condition.=20
+>>
+> I like some aspects of this patch, i.a. that it's unlikely to break
+> compatibility. ut I feel that we can do a bit better:
+> 1) Returning through pointed variable is expensive in terms of binary
+> size. Just plain return is better.
+> 2) More modern calibrations can calibrate in 1ms, not 55ms. This is one=
+
+> that slows down coreboot boot (I think only USB init is slower).
+> 3) We could have a cascade of methods. E.g.
+> on EFI: PIT -> PM -> Stall -> hardcoded 1GHz (putting PM as first would=
+
+> be slightly more risk
+> on coreboot: PM -> PIT -> hardcoded 1GHz
+> rest: PIT -> hardcoded 1GHz (need to keep size down)
+>=20
+> I'm going to prepare proof-of-concept patch
+Attached proof-of-concept. It's all in one file but different methods
+should probably go in separate files.
 
 
+--------------080308090402060904020605
+Content-Type: text/x-diff;
+ name="pm.diff"
+Content-Transfer-Encoding: quoted-printable
+Content-Disposition: attachment;
+ filename="pm.diff"
 
---=20
-Best regards,
+diff --git a/grub-core/commands/efi/acpi.c b/grub-core/commands/efi/acpi.=
+c
+deleted file mode 100644
+index 74f8cd1..0000000
+--- a/grub-core/commands/efi/acpi.c
++++ /dev/null
+@@ -1,59 +0,0 @@
+-/* acpi.c - get acpi tables. */
+-/*
+- *  GRUB  --  GRand Unified Bootloader
+- *  Copyright (C) 2009  Free Software Foundation, Inc.
+- *
+- *  GRUB is free software: you can redistribute it and/or modify
+- *  it under the terms of the GNU General Public License as published by=
 
-Fu Wei
-Software Engineer
-Red Hat Software (Beijing) Co.,Ltd.Shanghai Branch
-Ph: +86 21 61221326(direct)
-Ph: +86 186 2020 4684 (mobile)
-Room 1512, Regus One Corporate Avenue,Level 15,
-One Corporate Avenue,222 Hubin Road,Huangpu District,
-Shanghai,China 200021
+- *  the Free Software Foundation, either version 3 of the License, or
+- *  (at your option) any later version.
+- *
+- *  GRUB is distributed in the hope that it will be useful,
+- *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+- *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+- *  GNU General Public License for more details.
+- *
+- *  You should have received a copy of the GNU General Public License
+- *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
+- */
+-
+-#include <grub/acpi.h>
+-#include <grub/misc.h>
+-#include <grub/efi/efi.h>
+-#include <grub/efi/api.h>
+-
+-struct grub_acpi_rsdp_v10 *
+-grub_machine_acpi_get_rsdpv1 (void)
+-{
+-  unsigned i;
+-  static grub_efi_packed_guid_t acpi_guid =3D GRUB_EFI_ACPI_TABLE_GUID;
+-
+-  for (i =3D 0; i < grub_efi_system_table->num_table_entries; i++)
+-    {
+-      grub_efi_packed_guid_t *guid =3D
+-	&grub_efi_system_table->configuration_table[i].vendor_guid;
+-
+-      if (! grub_memcmp (guid, &acpi_guid, sizeof (grub_efi_packed_guid_=
+t)))
+-	return (struct grub_acpi_rsdp_v10 *)
+-	  grub_efi_system_table->configuration_table[i].vendor_table;
+-    }
+-  return 0;
+-}
+-
+-struct grub_acpi_rsdp_v20 *
+-grub_machine_acpi_get_rsdpv2 (void)
+-{
+-  unsigned i;
+-  static grub_efi_packed_guid_t acpi20_guid =3D GRUB_EFI_ACPI_20_TABLE_G=
+UID;
+-
+-  for (i =3D 0; i < grub_efi_system_table->num_table_entries; i++)
+-    {
+-      grub_efi_packed_guid_t *guid =3D
+-	&grub_efi_system_table->configuration_table[i].vendor_guid;
+-
+-      if (! grub_memcmp (guid, &acpi20_guid, sizeof (grub_efi_packed_gui=
+d_t)))
+-	return (struct grub_acpi_rsdp_v20 *)
+-	  grub_efi_system_table->configuration_table[i].vendor_table;
+-    }
+-  return 0;
+-}
+diff --git a/grub-core/kern/acpi.c b/grub-core/kern/acpi.c
+new file mode 100644
+index 0000000..5292597
+--- /dev/null
++++ b/grub-core/kern/acpi.c
+@@ -0,0 +1,119 @@
++/*=20
++ *  GRUB  --  GRand Unified Bootloader
++ *  Copyright (C) 2012  Free Software Foundation, Inc.
++ *
++ *  GRUB is free software: you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published by=
+
++ *  the Free Software Foundation, either version 3 of the License, or
++ *  (at your option) any later version.
++ *
++ *  GRUB is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ *  GNU General Public License for more details.
++ *
++ *  You should have received a copy of the GNU General Public License
++ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
++ */
++
++#include <grub/types.h>
++#include <grub/time.h>
++#include <grub/misc.h>
++#include <grub/acpi.h>
++
++static void *
++grub_acpi_rsdt_find_table (struct grub_acpi_table_header *rsdt, const ch=
+ar *sig)
++{
++  grub_size_t s;
++  grub_uint32_t *ptr;
++
++  if (!rsdt)
++    return 0;
++
++  if (grub_memcmp (rsdt->signature, "RSDT", 4) !=3D 0)
++    return 0;
++
++  ptr =3D (grub_uint32_t *) (rsdt + 1);
++  s =3D (rsdt->length - sizeof (*rsdt)) / sizeof (grub_uint32_t);
++  for (; s; s--, ptr++)
++    {
++      struct grub_acpi_table_header *tbl;
++      tbl =3D (struct grub_acpi_table_header *) (grub_addr_t) *ptr;
++      if (grub_memcmp (tbl->signature, sig, 4) =3D=3D 0)
++	return tbl;
++    }
++  return 0;
++}
++
++static void *
++grub_acpi_xsdt_find_table (struct grub_acpi_table_header *xsdt, const ch=
+ar *sig)
++{
++  grub_size_t s;
++  grub_uint64_t *ptr;
++
++  if (!xsdt)
++    return 0;
++
++  if (grub_memcmp (xsdt->signature, "XSDT", 4) !=3D 0)
++    return 0;
++
++  ptr =3D (grub_uint64_t *) (xsdt + 1);
++  s =3D (xsdt->length - sizeof (*xsdt)) / sizeof (grub_uint32_t);
++  for (; s; s--, ptr++)
++    {
++      struct grub_acpi_table_header *tbl;
++#if GRUB_CPU_SIZEOF_VOID_P !=3D 8
++      if (*ptr >> 32)
++	continue;
++#endif
++      tbl =3D (struct grub_acpi_table_header *) (grub_addr_t) *ptr;
++      if (grub_memcmp (tbl->signature, sig, 4) =3D=3D 0)
++	return tbl;
++    }
++  return 0;
++}
++
++struct grub_acpi_fadt *
++grub_acpi_find_fadt (void)
++{
++  struct grub_acpi_fadt *fadt =3D 0;
++  struct grub_acpi_rsdp_v10 *rsdpv1;
++  struct grub_acpi_rsdp_v20 *rsdpv2;
++  rsdpv1 =3D grub_machine_acpi_get_rsdpv1 ();
++  if (rsdpv1)
++    fadt =3D grub_acpi_rsdt_find_table ((struct grub_acpi_table_header *=
+)
++				      (grub_addr_t) rsdpv1->rsdt_addr,
++				      GRUB_ACPI_FADT_SIGNATURE);
++  if (fadt)
++    return fadt;
++  rsdpv2 =3D grub_machine_acpi_get_rsdpv2 ();
++  if (rsdpv2)
++    fadt =3D grub_acpi_rsdt_find_table ((struct grub_acpi_table_header *=
+)
++				      (grub_addr_t) rsdpv2->rsdpv1.rsdt_addr,
++				      GRUB_ACPI_FADT_SIGNATURE);
++  if (fadt)
++    return fadt;
++  if (rsdpv2
++#if GRUB_CPU_SIZEOF_VOID_P !=3D 8
++      && !(rsdpv2->xsdt_addr >> 32)
++#endif
++      )
++    fadt =3D grub_acpi_xsdt_find_table ((struct grub_acpi_table_header *=
+)
++				      (grub_addr_t) rsdpv2->xsdt_addr,
++				      GRUB_ACPI_FADT_SIGNATURE);
++  if (fadt)
++    return fadt;
++  return 0;
++}
++
++/* Simple checksum by summing all bytes. Used by ACPI and SMBIOS. */
++grub_uint8_t
++grub_byte_checksum (void *base, grub_size_t size)
++{
++  grub_uint8_t *ptr;
++  grub_uint8_t ret =3D 0;
++  for (ptr =3D (grub_uint8_t *) base; ptr < ((grub_uint8_t *) base) + si=
+ze;
++       ptr++)
++    ret +=3D *ptr;
++  return ret;
++}
+diff --git a/grub-core/kern/efi/acpi.c b/grub-core/kern/efi/acpi.c
+new file mode 100644
+index 0000000..74f8cd1
+--- /dev/null
++++ b/grub-core/kern/efi/acpi.c
+@@ -0,0 +1,59 @@
++/* acpi.c - get acpi tables. */
++/*
++ *  GRUB  --  GRand Unified Bootloader
++ *  Copyright (C) 2009  Free Software Foundation, Inc.
++ *
++ *  GRUB is free software: you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published by=
+
++ *  the Free Software Foundation, either version 3 of the License, or
++ *  (at your option) any later version.
++ *
++ *  GRUB is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ *  GNU General Public License for more details.
++ *
++ *  You should have received a copy of the GNU General Public License
++ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
++ */
++
++#include <grub/acpi.h>
++#include <grub/misc.h>
++#include <grub/efi/efi.h>
++#include <grub/efi/api.h>
++
++struct grub_acpi_rsdp_v10 *
++grub_machine_acpi_get_rsdpv1 (void)
++{
++  unsigned i;
++  static grub_efi_packed_guid_t acpi_guid =3D GRUB_EFI_ACPI_TABLE_GUID;
++
++  for (i =3D 0; i < grub_efi_system_table->num_table_entries; i++)
++    {
++      grub_efi_packed_guid_t *guid =3D
++	&grub_efi_system_table->configuration_table[i].vendor_guid;
++
++      if (! grub_memcmp (guid, &acpi_guid, sizeof (grub_efi_packed_guid_=
+t)))
++	return (struct grub_acpi_rsdp_v10 *)
++	  grub_efi_system_table->configuration_table[i].vendor_table;
++    }
++  return 0;
++}
++
++struct grub_acpi_rsdp_v20 *
++grub_machine_acpi_get_rsdpv2 (void)
++{
++  unsigned i;
++  static grub_efi_packed_guid_t acpi20_guid =3D GRUB_EFI_ACPI_20_TABLE_G=
+UID;
++
++  for (i =3D 0; i < grub_efi_system_table->num_table_entries; i++)
++    {
++      grub_efi_packed_guid_t *guid =3D
++	&grub_efi_system_table->configuration_table[i].vendor_guid;
++
++      if (! grub_memcmp (guid, &acpi20_guid, sizeof (grub_efi_packed_gui=
+d_t)))
++	return (struct grub_acpi_rsdp_v20 *)
++	  grub_efi_system_table->configuration_table[i].vendor_table;
++    }
++  return 0;
++}
+diff --git a/grub-core/Makefile.am b/grub-core/Makefile.am
+index af0c7f4..7a1ffdc 100644
+--- a/grub-core/Makefile.am
++++ b/grub-core/Makefile.am
+@@ -101,6 +101,7 @@ if COND_i386_efi
+ KERNEL_HEADER_FILES +=3D $(top_srcdir)/include/grub/efi/efi.h
+ KERNEL_HEADER_FILES +=3D $(top_srcdir)/include/grub/efi/disk.h
+ KERNEL_HEADER_FILES +=3D $(top_srcdir)/include/grub/i386/tsc.h
++KERNEL_HEADER_FILES +=3D $(top_srcdir)/include/grub/acpi.h
+ KERNEL_HEADER_FILES +=3D $(top_srcdir)/include/grub/pci.h
+ endif
+=20
+@@ -112,6 +113,7 @@ KERNEL_HEADER_FILES +=3D $(top_srcdir)/include/grub/v=
+ideo_fb.h
+ KERNEL_HEADER_FILES +=3D $(top_srcdir)/include/grub/gfxterm.h
+ KERNEL_HEADER_FILES +=3D $(top_srcdir)/include/grub/font.h
+ KERNEL_HEADER_FILES +=3D $(top_srcdir)/include/grub/bufio.h
++KERNEL_HEADER_FILES +=3D $(top_srcdir)/include/grub/acpi.h
+ endif
+=20
+ if COND_i386_multiboot
+@@ -154,6 +156,7 @@ KERNEL_HEADER_FILES +=3D $(top_srcdir)/include/grub/e=
+fi/efi.h
+ KERNEL_HEADER_FILES +=3D $(top_srcdir)/include/grub/efi/disk.h
+ KERNEL_HEADER_FILES +=3D $(top_srcdir)/include/grub/i386/tsc.h
+ KERNEL_HEADER_FILES +=3D $(top_srcdir)/include/grub/pci.h
++KERNEL_HEADER_FILES +=3D $(top_srcdir)/include/grub/acpi.h
+ endif
+=20
+ if COND_ia64_efi
+diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
+index d9fa0e3..cbef91f 100644
+--- a/grub-core/Makefile.core.def
++++ b/grub-core/Makefile.core.def
+@@ -171,6 +171,12 @@ kernel =3D {
+   efi =3D kern/efi/init.c;
+   efi =3D kern/efi/mm.c;
+   efi =3D term/efi/console.c;
++  efi =3D kern/acpi.c;
++  efi =3D kern/efi/acpi.c;
++  i386_coreboot =3D kern/i386/pc/acpi.c;
++  i386_multiboot =3D kern/i386/pc/acpi.c;
++  i386_coreboot =3D kern/acpi.c;
++  i386_multiboot =3D kern/acpi.c;
+=20
+   x86 =3D kern/i386/tsc.c;
+=20
+@@ -665,10 +671,6 @@ module =3D {
+   name =3D acpi;
+=20
+   common =3D commands/acpi.c;
+-  efi =3D commands/efi/acpi.c;
+-  i386_pc =3D commands/i386/pc/acpi.c;
+-  i386_coreboot =3D commands/i386/pc/acpi.c;
+-  i386_multiboot =3D commands/i386/pc/acpi.c;
+=20
+   enable =3D efi;
+   enable =3D i386_pc;
+diff --git a/grub-core/commands/acpi.c b/grub-core/commands/acpi.c
+index c3861f5..ece49b4 100644
+--- a/grub-core/commands/acpi.c
++++ b/grub-core/commands/acpi.c
+@@ -61,18 +61,6 @@ static const struct grub_arg_option options[] =3D {
+   {0, 0, 0, 0, 0, 0}
+ };
+=20
+-/* Simple checksum by summing all bytes. Used by ACPI and SMBIOS. */
+-grub_uint8_t
+-grub_byte_checksum (void *base, grub_size_t size)
+-{
+-  grub_uint8_t *ptr;
+-  grub_uint8_t ret =3D 0;
+-  for (ptr =3D (grub_uint8_t *) base; ptr < ((grub_uint8_t *) base) + si=
+ze;
+-       ptr++)
+-    ret +=3D *ptr;
+-  return ret;
+-}
+-
+ /* rev1 is 1 if ACPIv1 is to be generated, 0 otherwise.
+    rev2 contains the revision of ACPIv2+ to generate or 0 if none. */
+ static int rev1, rev2;
+diff --git a/grub-core/kern/i386/tsc.c b/grub-core/kern/i386/tsc.c
+index bc441d0..3b4786f 100644
+--- a/grub-core/kern/i386/tsc.c
++++ b/grub-core/kern/i386/tsc.c
+@@ -1,6 +1,6 @@
+ /* kern/i386/tsc.c - x86 TSC time source implementation
+  * Requires Pentium or better x86 CPU that supports the RDTSC instructio=
+n.
+- * This module uses the RTC (via grub_get_rtc()) to calibrate the TSC to=
+
++ * This module uses the PIT to calibrate the TSC to
+  * real time.
+  *
+  *  GRUB  --  GRand Unified Bootloader
+@@ -30,7 +30,12 @@
+ #else
+ #include <grub/i386/pit.h>
+ #endif
++#ifdef GRUB_MACHINE_EFI
++#include <grub/efi/efi.h>
++#include <grub/efi/api.h>
++#endif
+ #include <grub/cpu/io.h>
++#include <grub/acpi.h>
+=20
+ /* This defines the value TSC had at the epoch (that is, when we calibra=
+ted it). */
+ static grub_uint64_t tsc_boot_time;
+@@ -57,11 +62,20 @@ grub_get_tsc (void)
+   return (((grub_uint64_t) hi) << 32) | lo;
+ }
+=20
+-#ifndef GRUB_MACHINE_XEN
++static grub_uint64_t
++grub_tsc_get_time_ms (void)
++{
++  grub_uint64_t a =3D grub_get_tsc () - tsc_boot_time;
++  grub_uint64_t ah =3D a >> 32;
++  grub_uint64_t al =3D a & 0xffffffff;
++
++  return ((al * grub_tsc_rate) >> 32) + ah * grub_tsc_rate;
++}
+=20
+ static __inline int
+ grub_cpu_is_tsc_supported (void)
+ {
++#ifndef GRUB_MACHINE_XEN
+   grub_uint32_t a,b,c,d;
+   if (! grub_cpu_is_cpuid_supported ())
+     return 0;
+@@ -69,11 +83,18 @@ grub_cpu_is_tsc_supported (void)
+   grub_cpuid(1,a,b,c,d);
+=20
+   return (d & (1 << 4)) !=3D 0;
++#else
++  return 1;
++#endif
+ }
+=20
+-static void
++#ifndef GRUB_MACHINE_XEN
++
++static int
+ grub_pit_wait (grub_uint16_t tics)
+ {
++  int ret =3D 0;
++
+   /* Disable timer2 gate and speaker.  */
+   grub_outb (grub_inb (GRUB_PIT_SPEAKER_PORT)
+ 	     & ~ (GRUB_PIT_SPK_DATA | GRUB_PIT_SPK_TMR2),
+@@ -90,63 +111,147 @@ grub_pit_wait (grub_uint16_t tics)
+ 	     | GRUB_PIT_SPK_TMR2,
+              GRUB_PIT_SPEAKER_PORT);
+=20
+-  /* Wait.  */
+-  while ((grub_inb (GRUB_PIT_SPEAKER_PORT) & GRUB_PIT_SPK_TMR2_LATCH) =3D=
+=3D 0x00);
++  if ((grub_inb (GRUB_PIT_SPEAKER_PORT) & GRUB_PIT_SPK_TMR2_LATCH)) {
++    ret =3D 1;
++    /* Wait.  */
++    while ((grub_inb (GRUB_PIT_SPEAKER_PORT) & GRUB_PIT_SPK_TMR2_LATCH) =
+=3D=3D 0x00);
++  }
+=20
+   /* Disable timer2 gate and speaker.  */
+   grub_outb (grub_inb (GRUB_PIT_SPEAKER_PORT)
+ 	     & ~ (GRUB_PIT_SPK_DATA | GRUB_PIT_SPK_TMR2),
+              GRUB_PIT_SPEAKER_PORT);
+-}
+-#endif
+=20
+-static grub_uint64_t
+-grub_tsc_get_time_ms (void)
+-{
+-  grub_uint64_t a =3D grub_get_tsc () - tsc_boot_time;
+-  grub_uint64_t ah =3D a >> 32;
+-  grub_uint64_t al =3D a & 0xffffffff;
+-
+-  return ((al * grub_tsc_rate) >> 32) + ah * grub_tsc_rate;
++  return ret;
+ }
+=20
+-#ifndef GRUB_MACHINE_XEN
+ /* Calibrate the TSC based on the RTC.  */
+-static void
+-calibrate_tsc (void)
++static int
++calibrate_tsc_pit (void)
+ {
+   /* First calibrate the TSC rate (relative, not absolute time). */
+-  grub_uint64_t end_tsc;
++  grub_uint64_t start_tsc, end_tsc;
+=20
+-  tsc_boot_time =3D grub_get_tsc ();
+-  grub_pit_wait (0xffff);
++  start_tsc =3D grub_get_tsc ();
++  if (!grub_pit_wait (0xffff))
++    return 0;
+   end_tsc =3D grub_get_tsc ();
+=20
+   grub_tsc_rate =3D 0;
+   if (end_tsc > tsc_boot_time)
+-    grub_tsc_rate =3D grub_divmod64 ((55ULL << 32), end_tsc - tsc_boot_t=
+ime, 0);
++    grub_tsc_rate =3D grub_divmod64 ((55ULL << 32), end_tsc - start_tsc,=
+ 0);
+   if (grub_tsc_rate =3D=3D 0)
+-    grub_tsc_rate =3D 5368;/* 800 MHz */
++    return 0;
++  return 1;
+ }
++
+ #endif
+=20
+-void
+-grub_tsc_init (void)
++#if defined (GRUB_MACHINE_EFI)
++static int
++calibrate_tsc_efi (void)
++{
++  grub_uint64_t start_tsc, end_tsc;
++  /* Use EFI Time Service to calibrate TSC */
++  start_tsc =3D grub_get_tsc ();
++  efi_call_1 (grub_efi_system_table->boot_services->stall, 1000);
++  end_tsc =3D grub_get_tsc ();
++  grub_tsc_rate =3D grub_divmod64 ((1ULL << 32), end_tsc - start_tsc, 0)=
+;
++  return 1;
++}
++#endif
++
++#if defined (GRUB_MACHINE_EFI) || defined (GRUB_MACHINE_COREBOOT)
++
++static int
++calibrate_tsc_pmtimer (void)
+ {
++  grub_uint32_t start;
++  grub_uint32_t last;
++  grub_uint32_t cur, end;
++  struct grub_acpi_fadt *fadt;
++  grub_port_t p;
++  grub_uint64_t start_tsc;
++  grub_uint64_t end_tsc;
++  int num_iter =3D 0;
++
++  fadt =3D grub_acpi_find_fadt ();
++  if (!fadt)
++    return 0;
++  p =3D fadt->pmtimer;
++  if (!p)
++    return 0;
++
++  start =3D grub_inl (p) & 0xffffff;
++  last =3D start;
++  /* It's 3.579545 MHz clock. Wait 1 ms.  */
++  end =3D start + 3580;
++  start_tsc =3D grub_get_tsc ();
++  while (1)
++    {
++      cur =3D grub_inl (p) & 0xffffff;
++      if (cur < last)
++	cur |=3D 0x1000000;
++      num_iter++;
++      if (cur >=3D end)
++	{
++	  end_tsc =3D grub_get_tsc ();
++	  grub_tsc_rate =3D grub_divmod64 ((1ULL << 32), end_tsc - start_tsc, 0=
+);
++	  return 1;
++	}
++      /* Check for broken PM timer.
++	 50000000 TSCs is between 5 ms (10GHz) and 200 ms (250 MHz)
++	 if after this time we still don't have 1 ms on pmtimer, then
++	 pmtimer is broken.
++       */
++      if ((num_iter & 0xffffff) =3D=3D 0 && grub_get_tsc () - start_tsc =
+> 5000000) {
++	return 0;
++      }
++    }
++}
++
++#endif
++
+ #ifdef GRUB_MACHINE_XEN
++
++static int
++calibrate_tsc_xen (void)
++{
+   grub_uint64_t t;
+-  tsc_boot_time =3D grub_get_tsc ();
+   t =3D grub_xen_shared_info->vcpu_info[0].time.tsc_to_system_mul;
+   if (grub_xen_shared_info->vcpu_info[0].time.tsc_shift > 0)
+     t <<=3D grub_xen_shared_info->vcpu_info[0].time.tsc_shift;
+   else
+     t >>=3D -grub_xen_shared_info->vcpu_info[0].time.tsc_shift;
+   grub_tsc_rate =3D grub_divmod64 (t, 1000000, 0);
+-  grub_install_get_time_ms (grub_tsc_get_time_ms);
+-#else
++  return 1;
++}
++
++#endif
++
++static int
++calibrate_tsc_hardcode (void)
++{
++  grub_tsc_rate =3D 5368;/* 800 MHz */
++  return 1;
++}
++
++void
++grub_tsc_init (void)
++{
++  tsc_boot_time =3D grub_get_tsc ();
++
+   if (grub_cpu_is_tsc_supported ())
+     {
+-      calibrate_tsc ();
++#ifdef GRUB_MACHINE_XEN
++      calibrate_tsc_xen ();
++#elif defined (GRUB_MACHINE_EFI)
++      (void) (calibrate_tsc_pit () || calibrate_tsc_pmtimer() || calibra=
+te_tsc_efi() || calibrate_tsc_hardcode());
++#elif defined (GRUB_MACHINE_COREBOOT)
++      (void) (calibrate_tsc_pmtimer() || calibrate_tsc_pit () || calibra=
+te_tsc_hardcode());
++#else
++      (void) (calibrate_tsc_pit () || calibrate_tsc_hardcode());
++#endif
+       grub_install_get_time_ms (grub_tsc_get_time_ms);
+     }
+   else
+@@ -157,5 +262,4 @@ grub_tsc_init (void)
+       grub_fatal ("no TSC found");
+ #endif
+     }
+-#endif
+ }
+diff --git a/include/grub/acpi.h b/include/grub/acpi.h
+index f6e6a11..af98776 100644
+--- a/include/grub/acpi.h
++++ b/include/grub/acpi.h
+@@ -67,10 +67,14 @@ struct grub_acpi_fadt
+   grub_uint32_t dsdt_addr;
+   grub_uint8_t somefields1[20];
+   grub_uint32_t pm1a;
+-  grub_uint8_t somefields2[64];
++  grub_uint8_t somefields2[8];
++  grub_uint32_t pmtimer;
++  grub_uint8_t somefields3[32];
++  grub_uint32_t flags;
++  grub_uint8_t somefields4[16];
+   grub_uint64_t facs_xaddr;
+   grub_uint64_t dsdt_xaddr;
+-  grub_uint8_t somefields3[96];
++  grub_uint8_t somefields5[96];
+ } GRUB_PACKED;
+=20
+ #define GRUB_ACPI_MADT_SIGNATURE "APIC"
+@@ -176,9 +180,9 @@ enum
+ #ifndef GRUB_DSDT_TEST
+ struct grub_acpi_rsdp_v10 *grub_acpi_get_rsdpv1 (void);
+ struct grub_acpi_rsdp_v20 *grub_acpi_get_rsdpv2 (void);
+-struct grub_acpi_rsdp_v10 *grub_machine_acpi_get_rsdpv1 (void);
+-struct grub_acpi_rsdp_v20 *grub_machine_acpi_get_rsdpv2 (void);
+-grub_uint8_t grub_byte_checksum (void *base, grub_size_t size);
++struct grub_acpi_rsdp_v10 *EXPORT_FUNC(grub_machine_acpi_get_rsdpv1) (vo=
+id);
++struct grub_acpi_rsdp_v20 *EXPORT_FUNC(grub_machine_acpi_get_rsdpv2) (vo=
+id);
++grub_uint8_t EXPORT_FUNC(grub_byte_checksum) (void *base, grub_size_t si=
+ze);
+=20
+ grub_err_t grub_acpi_create_ebda (void);
+=20
+@@ -234,4 +238,7 @@ enum
+     GRUB_ACPI_EXTOPCODE_BANK_FIELD_OP =3D 0x87,
+   };
+=20
++struct grub_acpi_fadt *
++EXPORT_FUNC(grub_acpi_find_fadt) (void);
++
+ #endif /* ! GRUB_ACPI_HEADER */
+
+--------------080308090402060904020605--
+
+--triKCQSHgCpwrEUJ8562QhMtRPlnJCcmJ
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v2
+
+iF4EAREKAAYFAlZAq/EACgkQmBXlbbo5nOud2gEArY6DJDp4u5Cdw+6CU+SRT5ut
+3fRH6sLMXkbl4gSDmvgA/2St1OpL0swHNhAxcEvlGLYTOSIHFmx6932BazAiid6D
+=XrEo
+-----END PGP SIGNATURE-----
+
+--triKCQSHgCpwrEUJ8562QhMtRPlnJCcmJ--
 
