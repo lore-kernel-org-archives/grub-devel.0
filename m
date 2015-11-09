@@ -1,43 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ZvlAZ-0002Tq-VX
-	for mharc-grub-devel@gnu.org; Mon, 09 Nov 2015 07:03:31 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:58168)
+	id 1ZvmPn-0005Cc-3e
+	for mharc-grub-devel@gnu.org; Mon, 09 Nov 2015 08:23:19 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:51276)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1ZvlAV-0002Lp-UY
-	for grub-devel@gnu.org; Mon, 09 Nov 2015 07:03:29 -0500
+	(envelope-from <phcoder@gmail.com>) id 1ZvmPj-00058Q-3L
+	for grub-devel@gnu.org; Mon, 09 Nov 2015 08:23:16 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1ZvlAU-0007uq-Lk
-	for grub-devel@gnu.org; Mon, 09 Nov 2015 07:03:27 -0500
-Received: from mail-wm0-x236.google.com ([2a00:1450:400c:c09::236]:34021)
+	(envelope-from <phcoder@gmail.com>) id 1ZvmPh-0001wt-RC
+	for grub-devel@gnu.org; Mon, 09 Nov 2015 08:23:15 -0500
+Received: from mail-wm0-x236.google.com ([2a00:1450:400c:c09::236]:37215)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1ZvlAU-0007um-G0
-	for grub-devel@gnu.org; Mon, 09 Nov 2015 07:03:26 -0500
-Received: by wmnn186 with SMTP id n186so99370087wmn.1
-	for <grub-devel@gnu.org>; Mon, 09 Nov 2015 04:03:26 -0800 (PST)
+	(envelope-from <phcoder@gmail.com>) id 1ZvmPh-0001wd-G9
+	for grub-devel@gnu.org; Mon, 09 Nov 2015 08:23:13 -0500
+Received: by wmww144 with SMTP id w144so32064968wmw.0
+	for <grub-devel@gnu.org>; Mon, 09 Nov 2015 05:23:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type; bh=9NWBkA3XWbDkF7XG+kn+OuBN0Ofo4tJ/+GqA/loK6lo=;
-	b=nFHgqakInQHQ65h/SZB7la+jl4R4lizmheNJZQJdZ2CYtQcK16hRJkLLb471ck3BAy
-	yYdWaf8qmb5tywIaVdrSiAIc8mZpnge3lcasmwM3iGt2E261vqVMh2u9GbzJzwiOpqes
-	jQegmueZTDQChCry7mMbkdLH4iRsw3uSG/EAugW6gqms0tZnkRwo2B3Qi9SV5HttuOh7
-	EyX66LXE7Vk5AWdVFurGGQ0xTGyec+HgpLo2/Hn2Oqqr3kL81fztOZJvM5j3x870it02
-	RTmQwudjrr95DkQb7ZWW1Wfw1je6BQS4M8n/SOZ/6L9hpWraxQ7aPC4/kUPh9UFlfV3q
-	ae+g==
+	h=subject:to:references:from:message-id:date:user-agent:mime-version
+	:in-reply-to:content-type;
+	bh=iyfXoSJ3LaG9Dq7JP3BhnlslR2582wYSEGB82Ox2jZs=;
+	b=B5h0dRoq9tjsbGArwxmvhmVpiRYWihSAdjIFG1uTY4fLnIJMRm/Vd8h/q3VsFj6+VQ
+	IVUlcJ8mM9buGGDnU3InjD1Gqa4EzNWfiy01oxM5ZsQ0efF0Wl7+M2OFVSvZkxnpJgb2
+	LR+/S2if7ZWd5GqBiWtnz2Fsufd9UL8c6n3KSoJZQc4mCyVoE1oyYQBNhXnN0otjW7LL
+	iJuaZmG8U/AKbt6aCSSYQvUwzJ94rxx5jHGn1j+OtrFL7x/hU2uIgeODM1c1W6+Vc2Rl
+	AmhafVWyQlEC8Jt/zjIWv2eOEHMu/OvbCvgxmyFhtto9sjIBZ5cG3L7bi+CeDx9anyTK
+	Vs4Q==
+X-Received: by 10.28.8.205 with SMTP id 196mr27373856wmi.50.1447075392773;
+	Mon, 09 Nov 2015 05:23:12 -0800 (PST)
+Received: from ?IPv6:2620:0:105f:fd00:863a:4bff:fe50:abc4?
+	([2620:0:105f:fd00:863a:4bff:fe50:abc4])
+	by smtp.gmail.com with ESMTPSA id
+	p10sm15418350wjx.36.2015.11.09.05.23.11 for <grub-devel@gnu.org>
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Mon, 09 Nov 2015 05:23:11 -0800 (PST)
+Subject: Re: [PATCH] Use UEFI Time Service to calibrate TSC
+To: The development of GNU GRUB <grub-devel@gnu.org>
+References: <20151109070746.GA21701@linux-dsax.tai.apac.novell.com>
+	<CAA91j0WiWDUw5zWpaJCbL_UNh4F9pYNQ+gGT_fFydE+Cro=Fpw@mail.gmail.com>
+	<20151109080356.GA20546@linux-dsax.tai.apac.novell.com>
+From: =?UTF-8?Q?Vladimir_'=cf=86-coder/phcoder'_Serbinenko?=
+	<phcoder@gmail.com>
+X-Enigmail-Draft-Status: N1110
+Message-ID: <56409E38.8010804@gmail.com>
+Date: Mon, 9 Nov 2015 14:23:04 +0100
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
+	Icedove/38.3.0
 MIME-Version: 1.0
-X-Received: by 10.28.134.134 with SMTP id i128mr26939944wmd.50.1447070605927; 
-	Mon, 09 Nov 2015 04:03:25 -0800 (PST)
-Received: by 10.27.75.146 with HTTP; Mon, 9 Nov 2015 04:03:25 -0800 (PST)
-Received: by 10.27.75.146 with HTTP; Mon, 9 Nov 2015 04:03:25 -0800 (PST)
-In-Reply-To: <CABaM_XtSc99NDU=nyxGXgvO5Ff5rCdm5_oPMOhvK5afh+ohSQA@mail.gmail.com>
-References: <1447032789-17670-1-git-send-email-pfsmorigo@linux.vnet.ibm.com>
-	<56407989.50903@gmail.com>
-	<CABaM_XtSc99NDU=nyxGXgvO5Ff5rCdm5_oPMOhvK5afh+ohSQA@mail.gmail.com>
-Date: Mon, 9 Nov 2015 13:03:25 +0100
-Message-ID: <CAEaD8JM6wAb9fE2Uwmkg3mC2Mn-QCwZiiBa6KYCpLQYdm+VWSQ@mail.gmail.com>
-Subject: Re: [PATCH] ofdisk: allocate space for vscsi table
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary=001a114974206e6a0f05241a615c
+In-Reply-To: <20151109080356.GA20546@linux-dsax.tai.apac.novell.com>
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="rdvNV6ljeM67ostnr1f3WWgDoeLG2dQIv"
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
 X-Received-From: 2a00:1450:400c:c09::236
@@ -53,100 +64,173 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 09 Nov 2015 12:03:29 -0000
+X-List-Received-Date: Mon, 09 Nov 2015 13:23:16 -0000
 
---001a114974206e6a0f05241a615c
-Content-Type: text/plain; charset=UTF-8
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+--rdvNV6ljeM67ostnr1f3WWgDoeLG2dQIv
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-Le 9 nov. 2015 1:00 PM, "Paulo Flabiano Smorigo" <pfsmorigo@gmail.com> a
-=C3=A9crit :
->
-> On Mon, Nov 9, 2015 at 8:46 AM, Vladimir '=CF=86-coder/phcoder' Serbinenk=
-o
-> <phcoder@gmail.com> wrote:
-> > On 09.11.2015 02:33, Paulo Flabiano Smorigo wrote:
-> >> +      /* 64 entries should be enough */
-> >> +      table_size =3D sizeof (grub_uint64_t) * 64;
-> > Can we do something better than assuming a particular upper limit? You
-> > don't even pass this limit to the function in any way. You basically ge=
-t
-> > a buffer overflow. Should we perhaps pass the limit in nentries? Or do
-> > something similar?
->
-> For sas there is an input attribute called max that I use as an upper
-> limit. AFAIK, vscsi method doesn't have it. nentries is a output
-> attribute.
->
-> I'll investigate it.
->
-Can't we just properly free returned memory? Or perhaps even just tolerate
-the leak and only ensure that it happens only once per controller per GRUB
-run?
-> >
-> >
-> > _______________________________________________
-> > Grub-devel mailing list
-> > Grub-devel@gnu.org
-> > https://lists.gnu.org/mailman/listinfo/grub-devel
-> >
->
+On 09.11.2015 09:03, Michael Chang wrote:
+> On Mon, Nov 09, 2015 at 10:29:55AM +0300, Andrei Borzenkov wrote:
+>> On Mon, Nov 9, 2015 at 10:07 AM, Michael Chang <mchang@suse.com> wrote=
+:
+>>> This patch tries to detect PIT timer is broken and use UEFI Time Serv=
+ice
+>>> to calibrate TSC.
+>>
+>> Second try :)
+>>
+>> https://lists.gnu.org/archive/html/grub-devel/2014-11/msg00079.html
+>>
+>> Although I think that this one is acceptable - it is used as fallback
+>> only. Will it also catch the case when PIT is not present at all?
+>=20
+> I think yes, actually this patch was tested and can fix the timeout
+> problem on hyper-v Generation 2 VMs with UEFI, which is known to ship
+> without PIT.
+>=20
+> In addition to that, the linux kernel also calibrates the tsc via PIT a=
+s
+> default on x86.
+>=20
+> http://lxr.free-electrons.com/source/arch/x86/kernel/tsc.c#L441
+>=20
+> But with some sanity checks to detect the SMI storm interfering the
+> result and will fallback to other timer sources if the sanity check
+> fails. This patch is inspired by that one of that check with much more
+> restricted loopmin to "1" that's basically a insane condition.=20
+>=20
+I like some aspects of this patch, i.a. that it's unlikely to break
+compatibility. ut I feel that we can do a bit better:
+1) Returning through pointed variable is expensive in terms of binary
+size. Just plain return is better.
+2) More modern calibrations can calibrate in 1ms, not 55ms. This is one
+that slows down coreboot boot (I think only USB init is slower).
+3) We could have a cascade of methods. E.g.
+on EFI: PIT -> PM -> Stall -> hardcoded 1GHz (putting PM as first would
+be slightly more risk
+on coreboot: PM -> PIT -> hardcoded 1GHz
+rest: PIT -> hardcoded 1GHz (need to keep size down)
+
+I'm going to prepare proof-of-concept patch
+> Thanks,
+> Michael
+>=20
+>>
+>>> ---
+>>>  grub-core/kern/i386/tsc.c |   33 +++++++++++++++++++++++++++++----
+>>>  1 files changed, 29 insertions(+), 4 deletions(-)
+>>>
+>>> diff --git a/grub-core/kern/i386/tsc.c b/grub-core/kern/i386/tsc.c
+>>> index bc441d0..bd24cea 100644
+>>> --- a/grub-core/kern/i386/tsc.c
+>>> +++ b/grub-core/kern/i386/tsc.c
+>>> @@ -29,6 +29,10 @@
+>>>  #include <grub/xen.h>
+>>>  #else
+>>>  #include <grub/i386/pit.h>
+>>> +#ifdef GRUB_MACHINE_EFI
+>>> +#include <grub/efi/efi.h>
+>>> +#include <grub/efi/api.h>
+>>> +#endif
+>>>  #endif
+>>>  #include <grub/cpu/io.h>
+>>>
+>>> @@ -72,7 +76,7 @@ grub_cpu_is_tsc_supported (void)
+>>>  }
+>>>
+>>>  static void
+>>> -grub_pit_wait (grub_uint16_t tics)
+>>> +grub_pit_wait (grub_uint16_t tics, int *is_started)
+>>>  {
+>>>    /* Disable timer2 gate and speaker.  */
+>>>    grub_outb (grub_inb (GRUB_PIT_SPEAKER_PORT)
+>>> @@ -90,8 +94,17 @@ grub_pit_wait (grub_uint16_t tics)
+>>>              | GRUB_PIT_SPK_TMR2,
+>>>               GRUB_PIT_SPEAKER_PORT);
+>>>
+>>> -  /* Wait.  */
+>>> -  while ((grub_inb (GRUB_PIT_SPEAKER_PORT) & GRUB_PIT_SPK_TMR2_LATCH=
+) =3D=3D 0x00);
+>>> +  if ((grub_inb (GRUB_PIT_SPEAKER_PORT) & GRUB_PIT_SPK_TMR2_LATCH))
+>>> +    {
+>>> +      /* The ticks have expired too fast to know the counting really=
+ started or not */
+>>> +      *is_started =3D 0;
+>>> +    }
+>>> +  else
+>>> +    {
+>>> +      *is_started =3D 1;
+>>> +      /* Wait.  */
+>>> +      while ((grub_inb (GRUB_PIT_SPEAKER_PORT) & GRUB_PIT_SPK_TMR2_L=
+ATCH) =3D=3D 0x00);
+>>> +    }
+>>>
+>>>    /* Disable timer2 gate and speaker.  */
+>>>    grub_outb (grub_inb (GRUB_PIT_SPEAKER_PORT)
+>>> @@ -117,11 +130,23 @@ calibrate_tsc (void)
+>>>  {
+>>>    /* First calibrate the TSC rate (relative, not absolute time). */
+>>>    grub_uint64_t end_tsc;
+>>> +  int is_started;
+>>>
+>>>    tsc_boot_time =3D grub_get_tsc ();
+>>> -  grub_pit_wait (0xffff);
+>>> +  grub_pit_wait (0xffff, &is_started);
+>>>    end_tsc =3D grub_get_tsc ();
+>>>
+>>> +#ifdef GRUB_MACHINE_EFI
+>>> +  /* The PIT is broken as 55ms is too sufficent to any cpu to catch =
+it */
+>>> +  if (!is_started)
+>>> +    {
+>>> +      /* Use EFI Time Service to calibrate TSC */
+>>> +      tsc_boot_time =3D grub_get_tsc ();
+>>> +      efi_call_1 (grub_efi_system_table->boot_services->stall, 54925=
+);
+>>> +      end_tsc =3D grub_get_tsc ();
+>>> +    }
+>>> +#endif
+>>> +
+>>>    grub_tsc_rate =3D 0;
+>>>    if (end_tsc > tsc_boot_time)
+>>>      grub_tsc_rate =3D grub_divmod64 ((55ULL << 32), end_tsc - tsc_bo=
+ot_time, 0);
+>>> --
+>>> 1.7.3.4
+>>>
+>>>
+>>> _______________________________________________
+>>> Grub-devel mailing list
+>>> Grub-devel@gnu.org
+>>> https://lists.gnu.org/mailman/listinfo/grub-devel
+>>
+>> _______________________________________________
+>> Grub-devel mailing list
+>> Grub-devel@gnu.org
+>> https://lists.gnu.org/mailman/listinfo/grub-devel
+>=20
 > _______________________________________________
 > Grub-devel mailing list
 > Grub-devel@gnu.org
 > https://lists.gnu.org/mailman/listinfo/grub-devel
+>=20
 
---001a114974206e6a0f05241a615c
-Content-Type: text/html; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
 
-<p dir=3D"ltr"><br>
-Le=C2=A09 nov. 2015 1:00 PM, &quot;Paulo Flabiano Smorigo&quot; &lt;<a href=
-=3D"mailto:pfsmorigo@gmail.com">pfsmorigo@gmail.com</a>&gt; a =C3=A9crit=C2=
-=A0:<br>
-&gt;<br>
-&gt; On Mon, Nov 9, 2015 at 8:46 AM, Vladimir &#39;=CF=86-coder/phcoder&#39=
-; Serbinenko<br>
-&gt; &lt;<a href=3D"mailto:phcoder@gmail.com">phcoder@gmail.com</a>&gt; wro=
-te:<br>
-&gt; &gt; On 09.11.2015 02:33, Paulo Flabiano Smorigo wrote:<br>
-&gt; &gt;&gt; +=C2=A0 =C2=A0 =C2=A0 /* 64 entries should be enough */<br>
-&gt; &gt;&gt; +=C2=A0 =C2=A0 =C2=A0 table_size =3D sizeof (grub_uint64_t) *=
- 64;<br>
-&gt; &gt; Can we do something better than assuming a particular upper limit=
-? You<br>
-&gt; &gt; don&#39;t even pass this limit to the function in any way. You ba=
-sically get<br>
-&gt; &gt; a buffer overflow. Should we perhaps pass the limit in nentries? =
-Or do<br>
-&gt; &gt; something similar?<br>
-&gt;<br>
-&gt; For sas there is an input attribute called max that I use as an upper<=
-br>
-&gt; limit. AFAIK, vscsi method doesn&#39;t have it. nentries is a output<b=
-r>
-&gt; attribute.<br>
-&gt;<br>
-&gt; I&#39;ll investigate it.<br>
-&gt;<br>
-Can&#39;t we just properly free returned memory? Or perhaps even just toler=
-ate the leak and only ensure that it happens only once per controller per G=
-RUB run?<br>
-&gt; &gt;<br>
-&gt; &gt;<br>
-&gt; &gt; _______________________________________________<br>
-&gt; &gt; Grub-devel mailing list<br>
-&gt; &gt; <a href=3D"mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br>
-&gt; &gt; <a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel">htt=
-ps://lists.gnu.org/mailman/listinfo/grub-devel</a><br>
-&gt; &gt;<br>
-&gt;<br>
-&gt; _______________________________________________<br>
-&gt; Grub-devel mailing list<br>
-&gt; <a href=3D"mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br>
-&gt; <a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel">https://=
-lists.gnu.org/mailman/listinfo/grub-devel</a><br>
-</p>
 
---001a114974206e6a0f05241a615c--
+--rdvNV6ljeM67ostnr1f3WWgDoeLG2dQIv
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v2
+
+iF4EAREKAAYFAlZAnjgACgkQmBXlbbo5nOtV2QD/XP2nZn/6ryqZnXdK6bAjwNbW
+qvzZ7G2K9WW8Tfx/nGwBAJ6leLcJjyqjyE6GHeU80PtbmO/D31TKoHLJ3RlNv5z1
+=64UA
+-----END PGP SIGNATURE-----
+
+--rdvNV6ljeM67ostnr1f3WWgDoeLG2dQIv--
 
