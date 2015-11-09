@@ -1,62 +1,48 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ZvoY0-0007rH-Q6
-	for mharc-grub-devel@gnu.org; Mon, 09 Nov 2015 10:39:56 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:55494)
+	id 1ZvpO7-00082Y-JO
+	for mharc-grub-devel@gnu.org; Mon, 09 Nov 2015 11:33:47 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:46391)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1ZvoXx-0007mz-P7
-	for grub-devel@gnu.org; Mon, 09 Nov 2015 10:39:54 -0500
+	(envelope-from <pfsmorigo@gmail.com>) id 1ZvpO1-0007vN-OM
+	for grub-devel@gnu.org; Mon, 09 Nov 2015 11:33:46 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1ZvoXu-0008OI-Bh
-	for grub-devel@gnu.org; Mon, 09 Nov 2015 10:39:53 -0500
-Received: from aserp1040.oracle.com ([141.146.126.69]:28928)
+	(envelope-from <pfsmorigo@gmail.com>) id 1ZvpNw-0006kK-3E
+	for grub-devel@gnu.org; Mon, 09 Nov 2015 11:33:41 -0500
+Received: from mail-oi0-x229.google.com ([2607:f8b0:4003:c06::229]:34568)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1ZvoXu-0008O8-6F
-	for grub-devel@gnu.org; Mon, 09 Nov 2015 10:39:50 -0500
-Received: from aserv0021.oracle.com (aserv0021.oracle.com [141.146.126.233])
-	by aserp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
-	ESMTP id tA9FdhHO025343
-	(version=TLSv1 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK);
-	Mon, 9 Nov 2015 15:39:44 GMT
-Received: from aserv0122.oracle.com (aserv0122.oracle.com [141.146.126.236])
-	by aserv0021.oracle.com (8.13.8/8.13.8) with ESMTP id tA9FdhcT023807
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=FAIL);
-	Mon, 9 Nov 2015 15:39:43 GMT
-Received: from abhmp0014.oracle.com (abhmp0014.oracle.com [141.146.116.20])
-	by aserv0122.oracle.com (8.13.8/8.13.8) with ESMTP id tA9FdhoC029745;
-	Mon, 9 Nov 2015 15:39:43 GMT
-Received: from olila.local.net-space.pl (/10.175.226.53)
-	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Mon, 09 Nov 2015 07:39:43 -0800
-Date: Mon, 9 Nov 2015 16:39:36 +0100
-From: Daniel Kiper <daniel.kiper@oracle.com>
-To: "Vladimir =?utf-8?Q?'=CF=86-coder=2Fphcoder'?= Serbinenko"
-	<phcoder@gmail.com>
-Subject: Re: [PATCH v2 1/6] gitignore: Ignore *.orig, *.rej and *.swp files
-Message-ID: <20151109153936.GF26902@olila.local.net-space.pl>
-References: <1437402954-7375-1-git-send-email-daniel.kiper@oracle.com>
-	<1437402954-7375-2-git-send-email-daniel.kiper@oracle.com>
-	<1439370297.9747.318.camel@citrix.com>
-	<CAEaD8JMFnCS=m4CwxHq8v_0WhQ2aK2jT+ZOUCEyRS_buW-Z8JQ@mail.gmail.com>
-	<20151109152956.GE26902@olila.local.net-space.pl>
-	<5640BCFC.6090106@gmail.com>
+	(envelope-from <pfsmorigo@gmail.com>) id 1ZvpNv-0006jo-UR
+	for grub-devel@gnu.org; Mon, 09 Nov 2015 11:33:36 -0500
+Received: by oies6 with SMTP id s6so59627908oie.1
+	for <grub-devel@gnu.org>; Mon, 09 Nov 2015 08:33:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=mime-version:in-reply-to:references:from:date:message-id:subject:to
+	:content-type:content-transfer-encoding;
+	bh=ANxwW1jr4S6w95Xf9YMzBkRqamhZClZWkIIz9DfYfrI=;
+	b=eW67V6bu66SPnI/nzR9q4p5eofHhG+ljYFy/K70AJpegYUl9fLQTUB53pMS8rHHm8x
+	qX5l8zuJG09GKge1ZsF5spm3D3VZhoGTzJBsQ8je9zSjhhf0gKtVULXRQ7uIjY2u5ygO
+	GGaOgXG15kOcRAKFpeeecmCIaAdExeY5K7JDWYYmy00r8LYOuTZFzU4ixHzMOQ+MmnPu
+	QpArPSkD/3hdSSkOXaVjldBIb6oFH4ZfdR1uLpf0u81DC5IAJ/SpE8f0ZIlp7M4EOJ/f
+	1edh0DzKCmfLkJBuBHbIsHbX0faLX1gdgBRCaiT+oxUXAVJbw9gXTiOowt9IoavJ44lB
+	c0sg==
+X-Received: by 10.202.220.212 with SMTP id t203mr16401205oig.73.1447086815284; 
+	Mon, 09 Nov 2015 08:33:35 -0800 (PST)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <5640BCFC.6090106@gmail.com>
-User-Agent: Mutt/1.5.21 (2010-09-15)
-X-Source-IP: aserv0021.oracle.com [141.146.126.233]
+Received: by 10.202.55.65 with HTTP; Mon, 9 Nov 2015 08:33:15 -0800 (PST)
+In-Reply-To: <CAEaD8JM6wAb9fE2Uwmkg3mC2Mn-QCwZiiBa6KYCpLQYdm+VWSQ@mail.gmail.com>
+References: <1447032789-17670-1-git-send-email-pfsmorigo@linux.vnet.ibm.com>
+	<56407989.50903@gmail.com>
+	<CABaM_XtSc99NDU=nyxGXgvO5Ff5rCdm5_oPMOhvK5afh+ohSQA@mail.gmail.com>
+	<CAEaD8JM6wAb9fE2Uwmkg3mC2Mn-QCwZiiBa6KYCpLQYdm+VWSQ@mail.gmail.com>
+From: Paulo Flabiano Smorigo <pfsmorigo@gmail.com>
+Date: Mon, 9 Nov 2015 14:33:15 -0200
+Message-ID: <CABaM_Xs4g4tbCPFFK8fJGT=6+z+wEy6o9KmpEwEXyxzSrUL53w@mail.gmail.com>
+Subject: Re: [PATCH] ofdisk: allocate space for vscsi table
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
-X-MIME-Autoconverted: from 8bit to quoted-printable by aserp1040.oracle.com id
-	tA9FdhHO025343
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
-X-Received-From: 141.146.126.69
-Cc: jgross@suse.com, grub-devel@gnu.org, keir@xen.org,
-	Ian Campbell <ian.campbell@citrix.com>,
-	stefano.stabellini@eu.citrix.com, andrew.cooper3@citrix.com,
-	roy.franz@linaro.org, ning.sun@intel.com,
-	david.vrabel@citrix.com, jbeulich@suse.com, wei.liu2@citrix.com,
-	xen-devel@lists.xenproject.org, qiaowei.ren@intel.com,
-	richard.l.maliszewski@intel.com, gang.wei@intel.com, fu.wei@linaro.org
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2607:f8b0:4003:c06::229
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -69,53 +55,65 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 09 Nov 2015 15:39:54 -0000
+X-List-Received-Date: Mon, 09 Nov 2015 16:33:46 -0000
 
-On Mon, Nov 09, 2015 at 04:34:20PM +0100, Vladimir '=CF=86-coder/phcoder'=
- Serbinenko wrote:
-> On 09.11.2015 16:29, Daniel Kiper wrote:
-> > On Wed, Nov 04, 2015 at 01:03:56PM +0100, Vladimir 'phcoder' Serbinen=
-ko wrote:
-> >> Le 12 ao=C3=BBt 2015 11:04 AM, "Ian Campbell" <ian.campbell@citrix.c=
-om> a =C3=A9crit :
-> >>>
-> >>>
-> >>> (Having written the below I see too late that this is a grub patch =
-not a
-> >>> Xen one, a tag in the subject for such cross posted patches would b=
+On Mon, Nov 9, 2015 at 10:03 AM, Vladimir 'phcoder' Serbinenko
+<phcoder@gmail.com> wrote:
+>
+> Le 9 nov. 2015 1:00 PM, "Paulo Flabiano Smorigo" <pfsmorigo@gmail.com> a
+> =C3=A9crit :
+>>
+>> On Mon, Nov 9, 2015 at 8:46 AM, Vladimir '=CF=86-coder/phcoder' Serbinen=
+ko
+>> <phcoder@gmail.com> wrote:
+>> > On 09.11.2015 02:33, Paulo Flabiano Smorigo wrote:
+>> >> +      /* 64 entries should be enough */
+>> >> +      table_size =3D sizeof (grub_uint64_t) * 64;
+>> > Can we do something better than assuming a particular upper limit? You
+>> > don't even pass this limit to the function in any way. You basically g=
+et
+>> > a buffer overflow. Should we perhaps pass the limit in nentries? Or do
+>> > something similar?
+>>
+>> For sas there is an input attribute called max that I use as an upper
+>> limit. AFAIK, vscsi method doesn't have it. nentries is a output
+>> attribute.
+>>
+>> I'll investigate it.
+>>
+> Can't we just properly free returned memory? Or perhaps even just tolerat=
 e
-> >> useful
-> >>> please. Anyway, my opinion counts for very little in this context b=
-ut I
-> >>> leave it below since already I wrote it. I notice that xen.git#.git=
-ignore
-> >>> _does_ list *.rej, which I think is wrong...)
-> >>>
-> >>> On Mon, 2015-07-20 at 16:35 +0200, Daniel Kiper wrote:
-> >>>> Signed-off-by: Daniel Kiper <daniel.kiper@oracle.com>
-> >>>
-> >>> At least *.rej and perhaps *.orig are indicative of a failed patch
-> >>> application, I think I want them to appear in "git status".
-> >>>
-> >>> By way of comparison Linux's .gitignore includes *.orig but not *.r=
-ej and
-> >>> Qemu's includes neither.
-> >>>
-> >>> So nack to the addition of *.rej from me. I'm more or less ambivale=
-nt
-> >> about
-> >>> *.orig.
-> >>>
-> >> I have to agree. You should clean up *.rej *.orig after fixing confl=
-icts
-> >
-> > Thanks for comment on this. Could you review rest of this patchset?
-> > I am working on v3 and it will be nice to take your (and others if
-> > possible) comments into it.
-> >
-> I will go through them today
+> the leak and only ensure that it happens only once per controller per GRU=
+B
+> run?
 
-Thanks a lot!
+Talked to the Open firmware team and we don't need to allocate the
+space. The vscsi implementation takes care of all of the memory
+management. The result of the call stays in a reserved memory and is
+never freed.
 
-Daniel
+For vscsi-report-luns method there are no input values.
+
+So, this patch isn't necessary. Should I put this info as a comment in the =
+code?
+
+>> >
+>> >
+>> > _______________________________________________
+>> > Grub-devel mailing list
+>> > Grub-devel@gnu.org
+>> > https://lists.gnu.org/mailman/listinfo/grub-devel
+>> >
+>>
+>> _______________________________________________
+>> Grub-devel mailing list
+>> Grub-devel@gnu.org
+>> https://lists.gnu.org/mailman/listinfo/grub-devel
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
