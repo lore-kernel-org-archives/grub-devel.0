@@ -1,49 +1,48 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Zw3in-0002bv-Bm
-	for mharc-grub-devel@gnu.org; Tue, 10 Nov 2015 02:52:05 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:60401)
+	id 1Zw3ru-0004G9-Bh
+	for mharc-grub-devel@gnu.org; Tue, 10 Nov 2015 03:01:30 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:34514)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1Zw3ik-0002aw-Ce
-	for grub-devel@gnu.org; Tue, 10 Nov 2015 02:52:03 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1Zw3rm-0004FG-B9
+	for grub-devel@gnu.org; Tue, 10 Nov 2015 03:01:29 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1Zw3ij-0003hK-8m
-	for grub-devel@gnu.org; Tue, 10 Nov 2015 02:52:02 -0500
-Received: from mail-ob0-x231.google.com ([2607:f8b0:4003:c01::231]:34789)
+	(envelope-from <arvidjaar@gmail.com>) id 1Zw3rc-0006Bf-Vb
+	for grub-devel@gnu.org; Tue, 10 Nov 2015 03:01:22 -0500
+Received: from mail-ob0-x22a.google.com ([2607:f8b0:4003:c01::22a]:35153)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1Zw3ij-0003gr-2q
-	for grub-devel@gnu.org; Tue, 10 Nov 2015 02:52:01 -0500
-Received: by obbza9 with SMTP id za9so159239626obb.1
-	for <grub-devel@gnu.org>; Mon, 09 Nov 2015 23:52:00 -0800 (PST)
+	(envelope-from <arvidjaar@gmail.com>) id 1Zw3rc-0006BY-QS
+	for grub-devel@gnu.org; Tue, 10 Nov 2015 03:01:12 -0500
+Received: by obbnk6 with SMTP id nk6so26579751obb.2
+	for <grub-devel@gnu.org>; Tue, 10 Nov 2015 00:01:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
 	:content-type:content-transfer-encoding;
-	bh=lJ6QsiGRDM5a0KaXq/NKK1mAZ6GKj9c76xvx2jPNGiU=;
-	b=S8sB2yV1tbSYVOCeecCIb3V6bl5tfvHyXZJT1mZsG+JgairMaaIIwmOV5eudzoZikz
-	zto57wosxDqz/a/pSZyoiqgdhVe3VhwQE+sgIHdwWgRbTuLPFFY2uzWnH5XOkFbaw5Oh
-	evZaeLP5BurM+cV2HH0vWeLAU3wta+wva7Qd4ePBfTxlL10a0CUYvDTVOOXVpw5W/bqF
-	mQGDxqfbkHjlXMOd/sUTFlzVa5xgd7KQf/81kiJmXsSJvwSsyTDQ22/e5WOB6RVkPeZn
-	TP4OhqAbzI7rxqBqKbGN+rAmGBwTF58efXLVgel5GVWW8BZHWAduLq4r7fgBRYsyPHqS
-	VJ4Q==
+	bh=yMQMcwdkSbtiMVEc1yYdz3/xQuSmenRQpC01SEgA7jw=;
+	b=bvadhocreANUwvHR3d+/B0UFBJR4I5KBMu4FVjMLK3XUPDSUoZ2OToWUbOX6Vks4oi
+	aB46+PsH/VI4pPX1saws0e2SzlCg1kjIBT5R42mheujFHPfolqxzHksfnTPLso44uYcl
+	Jp587D27NgH7ddh9Q9TnwCJPYoH5w9mNeEkhfKxpsaMXySRki9Sb1Ev4Viu9orZl+tHz
+	0LLjbL2KKDuuIxbjCII56HW1vDnZpjjPgkL92ao4ORbxNluuQRqhtcrKkro1eaapboY1
+	QSjf7HTJkcfZBlgHRNTM5PQZtA4cPs0KioZw0xURT+h3LEhL2a1/LXH/xWATbCDDGUS9
+	1DiQ==
 MIME-Version: 1.0
-X-Received: by 10.182.126.169 with SMTP id mz9mr992995obb.63.1447141920148;
-	Mon, 09 Nov 2015 23:52:00 -0800 (PST)
-Received: by 10.202.102.151 with HTTP; Mon, 9 Nov 2015 23:52:00 -0800 (PST)
-In-Reply-To: <563FB6C4.1010609@gmail.com>
-References: <201506101829.59882.florian_kaiser@genua.de>
-	<20150610223152.1c2f2564@opensuse.site>
-	<CAEaD8JOEUtinnkiSDnYDwzZ75D3egqnN+DG5yJ+WGR+YAdVhrg@mail.gmail.com>
-	<20150611065531.47ffab1f@opensuse.site>
-	<563FB6C4.1010609@gmail.com>
-Date: Tue, 10 Nov 2015 10:52:00 +0300
-Message-ID: <CAA91j0WABMQARRw7hK3+39OtYnUh0nmwuk7PfCfLppV_r40WQg@mail.gmail.com>
-Subject: Re: [PATCH] broken ESC navigation if authentication is used
+X-Received: by 10.60.232.42 with SMTP id tl10mr963269oec.29.1447142472189;
+	Tue, 10 Nov 2015 00:01:12 -0800 (PST)
+Received: by 10.202.102.151 with HTTP; Tue, 10 Nov 2015 00:01:12 -0800 (PST)
+In-Reply-To: <562EA2D8.90401@gmail.com>
+References: <1671671c705298f7d6e8c7e79805564b3b662548.1445895272.git.eric.snowberg@oracle.com>
+	<0c372888b3d2eff761c27e1d133bd9858d0267f9.1445895272.git.eric.snowberg@oracle.com>
+	<562EA2D8.90401@gmail.com>
+Date: Tue, 10 Nov 2015 11:01:12 +0300
+Message-ID: <CAA91j0UdUgM+hZuKqu_4s7tGTrVx5cLwVqq7gVcNgzP8+efezg@mail.gmail.com>
+Subject: Re: [PATCH 3/3] ieee1275: ofdisk - don't continue to query block-size
+	after we have it
 From: Andrei Borzenkov <arvidjaar@gmail.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2607:f8b0:4003:c01::231
+X-Received-From: 2607:f8b0:4003:c01::22a
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -56,77 +55,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 10 Nov 2015 07:52:03 -0000
+X-List-Received-Date: Tue, 10 Nov 2015 08:01:29 -0000
 
-On Sun, Nov 8, 2015 at 11:55 PM, Vladimir '=CF=86-coder/phcoder' Serbinenko
+On Tue, Oct 27, 2015 at 1:02 AM, Vladimir '=CF=86-coder/phcoder' Serbinenko
 <phcoder@gmail.com> wrote:
-> On 11.06.2015 05:55, Andrei Borzenkov wrote:
->> =D0=92 Wed, 10 Jun 2015 21:35:51 +0200
->> "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com> =D0=BF=D0=B8=D1=88=
-=D0=B5=D1=82:
+> On 26.10.2015 22:43, Eric Snowberg wrote:
+>> Within commit: 87ec3b7fa9061f470616ed927fc140e995831c00 - "Don't continu=
+e
+>> to query block-size if disk doesn't have it.=E2=80=9D  Disks that return=
+ed 0 to the
+>> block-size query, still get queried every time.
 >>
->>> This patch may allow to escape to shell if menu was called from context
->>> without menu entries. This may happen inadvertently I.a. when using
->>> configfile. You need to add an additional parameter to indicate whether
->>> it's OK to break from menu
+>> Fix logic in grub_ofdisk_get_block_size so the block size is not request=
+ed
+>> upon each open since it will not change.
 >>
->> Could you explain? Grub does
->>
->> grub_enter_normal
->>   grub_normal_execute
->>     grub_show_menu
->>   grub_cmdline_run
->>
->> if after processing config file there are no menu entries we do not
->> even call grub_show_menu. And even if we do, after return from it there
->> is mandatory authentication in grub_cmdline_run.
->>
-> Imagine something like following:
-> grub.cfg:
-> # Use another config file
-> configfile grub2.cfg
-> grub2.cfg:
-> superusers=3Droot
-> ....
-> Then pressing escape would lead you to the parent context where there is
-> no password protection.
-> Question is whether this is a misconfiguration on grub.cfg side (i.a.
-> should have been source, not configfile) or something to deal on code sid=
-e.
+> Is it true for removable disks as well? What about someone unplugging
+> USB stick and plugging-in 4K USB HDD?
 
-We already have "nested" argument. We probably can convert this into
-enum or bit field to differentiate between new scope
-(normal/configfile) or submenu. Does it sound sane?
-
->> I see how it could happen in original commit when authentication was
->> added, but I miss code path that cause it now.
->>
->>> Le 10 juin 2015 21:32, "Andrei Borzenkov" <arvidjaar@gmail.com> a =C3=
-=A9crit :
->>>
->>>> =D0=92 Wed, 10 Jun 2015 18:29:59 +0200
->>>> Florian Kaiser <florian_kaiser@genua.de> =D0=BF=D0=B8=D1=88=D0=B5=D1=
-=82:
->>>>
->>>>> Hi,
->>>>>
->>>>> we are using grub2 with authentication enabled and multiple submenus.
->>>>> Unfortunately it is not possible to return to a previous menu with ES=
-C
->>>> without
->>>>> triggering a superuser password prompt. This is not the desired behav=
-ior
->>>> in
->>>>> my opinion.
->>>>> I attached a patch to this email, which removes the password prompt w=
-hen
->>>>> pressing escape.
->>>>>
->>>>
->>>> Looks OK; I'm not sure why this was needed in the first place - it doe=
-s
->>>> not look like it is even possible to exit primary menu.
->>>>
->>>> Vladimir, OK to commit?
->>>>
+Does OBP alone have hotplug support until OS is running?
 
