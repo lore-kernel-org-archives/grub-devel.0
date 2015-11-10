@@ -1,36 +1,49 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Zw0of-0008MC-Qe
-	for mharc-grub-devel@gnu.org; Mon, 09 Nov 2015 23:45:57 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:57038)
+	id 1Zw3in-0002bv-Bm
+	for mharc-grub-devel@gnu.org; Tue, 10 Nov 2015 02:52:05 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:60401)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <wefu@redhat.com>) id 1Zw0od-0008M3-Mk
-	for grub-devel@gnu.org; Mon, 09 Nov 2015 23:45:56 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1Zw3ik-0002aw-Ce
+	for grub-devel@gnu.org; Tue, 10 Nov 2015 02:52:03 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <wefu@redhat.com>) id 1Zw0oa-0007EE-DM
-	for grub-devel@gnu.org; Mon, 09 Nov 2015 23:45:55 -0500
-Received: from mx1.redhat.com ([209.132.183.28]:39243)
+	(envelope-from <arvidjaar@gmail.com>) id 1Zw3ij-0003hK-8m
+	for grub-devel@gnu.org; Tue, 10 Nov 2015 02:52:02 -0500
+Received: from mail-ob0-x231.google.com ([2607:f8b0:4003:c01::231]:34789)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <wefu@redhat.com>) id 1Zw0oa-0007EA-7N
-	for grub-devel@gnu.org; Mon, 09 Nov 2015 23:45:52 -0500
-Received: from int-mx13.intmail.prod.int.phx2.redhat.com
-	(int-mx13.intmail.prod.int.phx2.redhat.com [10.5.11.26])
-	by mx1.redhat.com (Postfix) with ESMTPS id 9756AC0AEE44;
-	Tue, 10 Nov 2015 04:45:51 +0000 (UTC)
-Received: from magi-f22.redhat.com (vpn1-6-118.pek2.redhat.com [10.72.6.118])
-	by int-mx13.intmail.prod.int.phx2.redhat.com (8.14.4/8.14.4) with
-	ESMTP id tAA4jj3A018162; Mon, 9 Nov 2015 23:45:46 -0500
-From: fu.wei@linaro.org
-To: grub-devel@gnu.org, arvidjaar@gmail.com, phcoder@gmail.com
-Subject: [PATCH] arm64: clean up a useless variable in xen_boot.c
-Date: Tue, 10 Nov 2015 12:45:43 +0800
-Message-Id: <1447130743-8397-1-git-send-email-fu.wei@linaro.org>
-X-Scanned-By: MIMEDefang 2.68 on 10.5.11.26
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
-X-Received-From: 209.132.183.28
-Cc: xen-devel@lists.xensource.com, Ian.Campbell@citrix.com,
-	stefano.stabellini@eu.citrix.com, jcm@redhat.com,
-	leif.lindholm@linaro.org, linaro-uefi@lists.linaro.org,
-	Fu Wei <fu.wei@linaro.org>
+	(envelope-from <arvidjaar@gmail.com>) id 1Zw3ij-0003gr-2q
+	for grub-devel@gnu.org; Tue, 10 Nov 2015 02:52:01 -0500
+Received: by obbza9 with SMTP id za9so159239626obb.1
+	for <grub-devel@gnu.org>; Mon, 09 Nov 2015 23:52:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	bh=lJ6QsiGRDM5a0KaXq/NKK1mAZ6GKj9c76xvx2jPNGiU=;
+	b=S8sB2yV1tbSYVOCeecCIb3V6bl5tfvHyXZJT1mZsG+JgairMaaIIwmOV5eudzoZikz
+	zto57wosxDqz/a/pSZyoiqgdhVe3VhwQE+sgIHdwWgRbTuLPFFY2uzWnH5XOkFbaw5Oh
+	evZaeLP5BurM+cV2HH0vWeLAU3wta+wva7Qd4ePBfTxlL10a0CUYvDTVOOXVpw5W/bqF
+	mQGDxqfbkHjlXMOd/sUTFlzVa5xgd7KQf/81kiJmXsSJvwSsyTDQ22/e5WOB6RVkPeZn
+	TP4OhqAbzI7rxqBqKbGN+rAmGBwTF58efXLVgel5GVWW8BZHWAduLq4r7fgBRYsyPHqS
+	VJ4Q==
+MIME-Version: 1.0
+X-Received: by 10.182.126.169 with SMTP id mz9mr992995obb.63.1447141920148;
+	Mon, 09 Nov 2015 23:52:00 -0800 (PST)
+Received: by 10.202.102.151 with HTTP; Mon, 9 Nov 2015 23:52:00 -0800 (PST)
+In-Reply-To: <563FB6C4.1010609@gmail.com>
+References: <201506101829.59882.florian_kaiser@genua.de>
+	<20150610223152.1c2f2564@opensuse.site>
+	<CAEaD8JOEUtinnkiSDnYDwzZ75D3egqnN+DG5yJ+WGR+YAdVhrg@mail.gmail.com>
+	<20150611065531.47ffab1f@opensuse.site>
+	<563FB6C4.1010609@gmail.com>
+Date: Tue, 10 Nov 2015 10:52:00 +0300
+Message-ID: <CAA91j0WABMQARRw7hK3+39OtYnUh0nmwuk7PfCfLppV_r40WQg@mail.gmail.com>
+Subject: Re: [PATCH] broken ESC navigation if authentication is used
+From: Andrei Borzenkov <arvidjaar@gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2607:f8b0:4003:c01::231
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -43,75 +56,77 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 10 Nov 2015 04:45:56 -0000
+X-List-Received-Date: Tue, 10 Nov 2015 07:52:03 -0000
 
-From: Fu Wei <fu.wei@linaro.org>
+On Sun, Nov 8, 2015 at 11:55 PM, Vladimir '=CF=86-coder/phcoder' Serbinenko
+<phcoder@gmail.com> wrote:
+> On 11.06.2015 05:55, Andrei Borzenkov wrote:
+>> =D0=92 Wed, 10 Jun 2015 21:35:51 +0200
+>> "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com> =D0=BF=D0=B8=D1=88=
+=D0=B5=D1=82:
+>>
+>>> This patch may allow to escape to shell if menu was called from context
+>>> without menu entries. This may happen inadvertently I.a. when using
+>>> configfile. You need to add an additional parameter to indicate whether
+>>> it's OK to break from menu
+>>
+>> Could you explain? Grub does
+>>
+>> grub_enter_normal
+>>   grub_normal_execute
+>>     grub_show_menu
+>>   grub_cmdline_run
+>>
+>> if after processing config file there are no menu entries we do not
+>> even call grub_show_menu. And even if we do, after return from it there
+>> is mandatory authentication in grub_cmdline_run.
+>>
+> Imagine something like following:
+> grub.cfg:
+> # Use another config file
+> configfile grub2.cfg
+> grub2.cfg:
+> superusers=3Droot
+> ....
+> Then pressing escape would lead you to the parent context where there is
+> no password protection.
+> Question is whether this is a misconfiguration on grub.cfg side (i.a.
+> should have been source, not configfile) or something to deal on code sid=
+e.
 
-This patch delete "file_name_index" variable and related comment.
-They are for xen_module command which has been deleted.
+We already have "nested" argument. We probably can convert this into
+enum or bit field to differentiate between new scope
+(normal/configfile) or submenu. Does it sound sane?
 
-Signed-off-by: Fu Wei <fu.wei@linaro.org>
----
- grub-core/loader/arm64/xen_boot.c | 19 +++++--------------
- 1 file changed, 5 insertions(+), 14 deletions(-)
-
-diff --git a/grub-core/loader/arm64/xen_boot.c b/grub-core/loader/arm64/xen_boot.c
-index fc5bb0c..d1a2189 100644
---- a/grub-core/loader/arm64/xen_boot.c
-+++ b/grub-core/loader/arm64/xen_boot.c
-@@ -136,16 +136,10 @@ xen_boot_address_align (grub_addr_t start, grub_size_t align)
-   return (align ? (ALIGN_UP (start, align)) : start);
- }
- 
--/* Parse the option of xen_module command. For now, we support
--   (1) --type <the compatible stream>
--   We also set up the type of module in this function.
--   If there are some "--type" options in the command line,
--   we make a custom compatible stream in this function. */
-+/* set module type according to command name. */
- static grub_err_t
--set_module_type (grub_command_t cmd, struct xen_boot_binary *module, int *file_name_index)
-+set_module_type (grub_command_t cmd, struct xen_boot_binary *module)
- {
--  *file_name_index = 0;
--
-   if (!grub_strcmp (cmd->name, "xen_linux"))
-     module->node_info.type = MODULE_IMAGE;
-   else if (!grub_strcmp (cmd->name, "xen_initrd"))
-@@ -440,7 +434,6 @@ grub_cmd_xen_module (grub_command_t cmd, int argc, char *argv[])
- {
- 
-   struct xen_boot_binary *module = NULL;
--  int file_name_index = 0;
-   grub_file_t file = 0;
- 
-   if (!argc)
-@@ -462,8 +455,7 @@ grub_cmd_xen_module (grub_command_t cmd, int argc, char *argv[])
-     return grub_errno;
- 
-   /* process all the options and get module type */
--  if (set_module_type (cmd, module, &file_name_index) !=
--      GRUB_ERR_NONE)
-+  if (set_module_type (cmd, module) != GRUB_ERR_NONE)
-     goto fail;
-   switch (module->node_info.type)
-     {
-@@ -491,12 +483,11 @@ grub_cmd_xen_module (grub_command_t cmd, int argc, char *argv[])
- 		module->name, module->node_info.compat_string,
- 		module->node_info.compat_string_size);
- 
--  file = grub_file_open (argv[file_name_index]);
-+  file = grub_file_open (argv[0]);
-   if (!file)
-     goto fail;
- 
--  xen_boot_binary_load (module, file, argc - file_name_index,
--			argv + file_name_index);
-+  xen_boot_binary_load (module, file, argc, argv);
-   if (grub_errno == GRUB_ERR_NONE)
-     grub_list_push (GRUB_AS_LIST_P (&module_head), GRUB_AS_LIST (module));
- 
--- 
-2.5.0
-
+>> I see how it could happen in original commit when authentication was
+>> added, but I miss code path that cause it now.
+>>
+>>> Le 10 juin 2015 21:32, "Andrei Borzenkov" <arvidjaar@gmail.com> a =C3=
+=A9crit :
+>>>
+>>>> =D0=92 Wed, 10 Jun 2015 18:29:59 +0200
+>>>> Florian Kaiser <florian_kaiser@genua.de> =D0=BF=D0=B8=D1=88=D0=B5=D1=
+=82:
+>>>>
+>>>>> Hi,
+>>>>>
+>>>>> we are using grub2 with authentication enabled and multiple submenus.
+>>>>> Unfortunately it is not possible to return to a previous menu with ES=
+C
+>>>> without
+>>>>> triggering a superuser password prompt. This is not the desired behav=
+ior
+>>>> in
+>>>>> my opinion.
+>>>>> I attached a patch to this email, which removes the password prompt w=
+hen
+>>>>> pressing escape.
+>>>>>
+>>>>
+>>>> Looks OK; I'm not sure why this was needed in the first place - it doe=
+s
+>>>> not look like it is even possible to exit primary menu.
+>>>>
+>>>> Vladimir, OK to commit?
+>>>>
 
