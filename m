@@ -1,50 +1,55 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ZwCyU-00018Z-LZ
-	for mharc-grub-devel@gnu.org; Tue, 10 Nov 2015 12:44:54 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:51279)
+	id 1ZwDjx-0004ZS-8Y
+	for mharc-grub-devel@gnu.org; Tue, 10 Nov 2015 13:33:57 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:44100)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <eric.snowberg@oracle.com>) id 1ZwCyP-00017Y-Nc
-	for grub-devel@gnu.org; Tue, 10 Nov 2015 12:44:53 -0500
+	(envelope-from <prvs=87563b57a1=jbacik@fb.com>) id 1ZwDju-0004YP-Iv
+	for grub-devel@gnu.org; Tue, 10 Nov 2015 13:33:55 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <eric.snowberg@oracle.com>) id 1ZwCyM-0001iN-DW
-	for grub-devel@gnu.org; Tue, 10 Nov 2015 12:44:49 -0500
-Received: from userp1040.oracle.com ([156.151.31.81]:51340)
+	(envelope-from <prvs=87563b57a1=jbacik@fb.com>) id 1ZwDjr-0000tv-A5
+	for grub-devel@gnu.org; Tue, 10 Nov 2015 13:33:54 -0500
+Received: from mx0b-00082601.pphosted.com ([67.231.153.30]:21498)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <eric.snowberg@oracle.com>) id 1ZwCyM-0001hT-7X
-	for grub-devel@gnu.org; Tue, 10 Nov 2015 12:44:46 -0500
-Received: from aserv0021.oracle.com (aserv0021.oracle.com [141.146.126.233])
-	by userp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
-	ESMTP id tAAHiheV032220
-	(version=TLSv1 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK)
-	for <grub-devel@gnu.org>; Tue, 10 Nov 2015 17:44:43 GMT
-Received: from aserv0122.oracle.com (aserv0122.oracle.com [141.146.126.236])
-	by aserv0021.oracle.com (8.13.8/8.13.8) with ESMTP id tAAHihrk031400
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=FAIL)
-	for <grub-devel@gnu.org>; Tue, 10 Nov 2015 17:44:43 GMT
-Received: from abhmp0003.oracle.com (abhmp0003.oracle.com [141.146.116.9])
-	by aserv0122.oracle.com (8.13.8/8.13.8) with ESMTP id tAAHigXx007237
-	for <grub-devel@gnu.org>; Tue, 10 Nov 2015 17:44:43 GMT
-Received: from dhcp-rmdc-twvpn-2-vpnpool-10-159-77-61.vpn.oracle.com
-	(/10.159.77.61) by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Tue, 10 Nov 2015 09:44:42 -0800
-Content-Type: text/plain; charset=utf-8
-Mime-Version: 1.0 (Mac OS X Mail 8.2 \(2104\))
-Subject: Re: [PATCH 3/3] ieee1275: ofdisk - don't continue to query block-size
-	after we have it
-From: Eric Snowberg <eric.snowberg@oracle.com>
-In-Reply-To: <CAA91j0UdUgM+hZuKqu_4s7tGTrVx5cLwVqq7gVcNgzP8+efezg@mail.gmail.com>
-Date: Tue, 10 Nov 2015 10:45:25 -0700
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <329DC06F-432C-4F39-8FEF-DCB9B1A1CE12@oracle.com>
-References: <1671671c705298f7d6e8c7e79805564b3b662548.1445895272.git.eric.snowberg@oracle.com>
-	<0c372888b3d2eff761c27e1d133bd9858d0267f9.1445895272.git.eric.snowberg@oracle.com>
-	<562EA2D8.90401@gmail.com>
-	<CAA91j0UdUgM+hZuKqu_4s7tGTrVx5cLwVqq7gVcNgzP8+efezg@mail.gmail.com>
+	(envelope-from <prvs=87563b57a1=jbacik@fb.com>) id 1ZwDjr-0000t1-3i
+	for grub-devel@gnu.org; Tue, 10 Nov 2015 13:33:51 -0500
+Received: from pps.filterd (m0001303.ppops.net [127.0.0.1])
+	by m0001303.ppops.net (8.15.0.59/8.15.0.59) with SMTP id tAAIVfBY020522
+	for <grub-devel@gnu.org>; Tue, 10 Nov 2015 10:33:49 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=fb.com;
+	h=subject : to : references
+	: from : message-id : date : mime-version : in-reply-to : content-type
+	: content-transfer-encoding; s=facebook;
+	bh=Nr0oXLHZ3Wt28htFRyRmEXX9GwJyDfedun1aBGS4Iw0=;
+	b=T0TEGlD5iuwUE3LwLsiHzN03mBNjYPnzmrhfPzfeqmPp7vJlr/g3wxwNVzeWzvckWJTx
+	oknHa8MVXOich3LMxaQcnJdA91ZevFJNB0dF4hHoa1rRzCqG43KUJ01KgC46payRVBMe
+	kTeTs6IOQ/8eLlgWkYRwPSAKpPGMlnZO6dY= 
+Received: from mail.thefacebook.com ([199.201.64.23])
+	by m0001303.ppops.net with ESMTP id 1y1duhbmp3-3
+	(version=TLSv1/SSLv3 cipher=AES128-SHA bits=128 verify=NOT)
+	for <grub-devel@gnu.org>; Tue, 10 Nov 2015 10:33:49 -0800
+Received: from localhost.localdomain (192.168.52.123) by mail.thefacebook.com
+	(192.168.16.16) with Microsoft SMTP Server (TLS) id 14.3.248.2;
+	Tue, 10 Nov 2015 10:33:46 -0800
+Subject: Re: [PATCH] efinet: add efinet_multicast_filter command
 To: The development of GNU GRUB <grub-devel@gnu.org>
-X-Mailer: Apple Mail (2.2104)
-X-Source-IP: aserv0021.oracle.com [141.146.126.233]
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
-X-Received-From: 156.151.31.81
+References: <1446751432-2184661-1-git-send-email-jbacik@fb.com>
+	<CAEaD8JP-usrQQhcSc0bqazg4T_WNdKkN4XBr3GF4MkEhU9Q_jg@mail.gmail.com>
+From: Josef Bacik <jbacik@fb.com>
+Message-ID: <56423889.2050401@fb.com>
+Date: Tue, 10 Nov 2015 13:33:45 -0500
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
+	Thunderbird/38.1.0
+MIME-Version: 1.0
+In-Reply-To: <CAEaD8JP-usrQQhcSc0bqazg4T_WNdKkN4XBr3GF4MkEhU9Q_jg@mail.gmail.com>
+Content-Type: text/plain; charset="windows-1252"; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Originating-IP: [192.168.52.123]
+X-Proofpoint-Spam-Reason: safe
+X-FB-Internal: Safe
+X-Proofpoint-Virus-Version: vendor=fsecure engine=2.50.10432:, ,
+	definitions=2015-11-10_13:, , signatures=0
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic]
+X-Received-From: 67.231.153.30
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -57,30 +62,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 10 Nov 2015 17:44:53 -0000
+X-List-Received-Date: Tue, 10 Nov 2015 18:33:55 -0000
 
+On 11/05/2015 03:28 PM, Vladimir 'phcoder' Serbinenko wrote:
+> I don't have EFI spec under my hand now. Can we get away with making it
+> a default or at least for the case when no interface overrides mac
+> address. Extra config to workaround firmware bugs is usually harmful
+>
 
-> On Nov 10, 2015, at 1:01 AM, Andrei Borzenkov <arvidjaar@gmail.com> =
-wrote:
->=20
-> On Tue, Oct 27, 2015 at 1:02 AM, Vladimir '=CF=86-coder/phcoder' =
-Serbinenko
-> <phcoder@gmail.com> wrote:
->> On 26.10.2015 22:43, Eric Snowberg wrote:
->>> Within commit: 87ec3b7fa9061f470616ed927fc140e995831c00 - "Don't =
-continue
->>> to query block-size if disk doesn't have it.=E2=80=9D  Disks that =
-returned 0 to the
->>> block-size query, still get queried every time.
->>>=20
->>> Fix logic in grub_ofdisk_get_block_size so the block size is not =
-requested
->>> upon each open since it will not change.
->>>=20
->> Is it true for removable disks as well? What about someone unplugging
->> USB stick and plugging-in 4K USB HDD?
->=20
-> Does OBP alone have hotplug support until OS is running?
+So I made us start setting the mac filter at open time and the problem 
+still happened.  I"ve been running down what is going on since then and 
+it seems there is a timing window between setting the receive filters 
+and the card actually honoring the settings.  I've now gotten to the 
+point that it works if I set the receive filters and then reset the 
+interface and then set the mac filter.  This is horrible, and I may be 
+able to get it to work less horribly but it feels more and more like my 
+option is the least painful way.  I'll get it working as cleanly as 
+possible and send that patch out and you can decide which approach you 
+hate the least.  Thanks,
 
-AFAIK, SPARC OBP does not have hot plug support.=
+Josef
 
