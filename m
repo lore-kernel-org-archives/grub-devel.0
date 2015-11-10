@@ -1,31 +1,30 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Zw0lL-0007ms-1o
-	for mharc-grub-devel@gnu.org; Mon, 09 Nov 2015 23:42:31 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:56539)
+	id 1Zw0of-0008MC-Qe
+	for mharc-grub-devel@gnu.org; Mon, 09 Nov 2015 23:45:57 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:57038)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <wefu@redhat.com>) id 1Zw0lI-0007mQ-Q5
-	for grub-devel@gnu.org; Mon, 09 Nov 2015 23:42:29 -0500
+	(envelope-from <wefu@redhat.com>) id 1Zw0od-0008M3-Mk
+	for grub-devel@gnu.org; Mon, 09 Nov 2015 23:45:56 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <wefu@redhat.com>) id 1Zw0lF-0006L1-Hq
-	for grub-devel@gnu.org; Mon, 09 Nov 2015 23:42:28 -0500
-Received: from mx1.redhat.com ([209.132.183.28]:50907)
+	(envelope-from <wefu@redhat.com>) id 1Zw0oa-0007EE-DM
+	for grub-devel@gnu.org; Mon, 09 Nov 2015 23:45:55 -0500
+Received: from mx1.redhat.com ([209.132.183.28]:39243)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <wefu@redhat.com>) id 1Zw0lF-0006Kr-CK
-	for grub-devel@gnu.org; Mon, 09 Nov 2015 23:42:25 -0500
-Received: from int-mx14.intmail.prod.int.phx2.redhat.com
-	(int-mx14.intmail.prod.int.phx2.redhat.com [10.5.11.27])
-	by mx1.redhat.com (Postfix) with ESMTPS id 04C4A8F50C;
-	Tue, 10 Nov 2015 04:42:22 +0000 (UTC)
+	(envelope-from <wefu@redhat.com>) id 1Zw0oa-0007EA-7N
+	for grub-devel@gnu.org; Mon, 09 Nov 2015 23:45:52 -0500
+Received: from int-mx13.intmail.prod.int.phx2.redhat.com
+	(int-mx13.intmail.prod.int.phx2.redhat.com [10.5.11.26])
+	by mx1.redhat.com (Postfix) with ESMTPS id 9756AC0AEE44;
+	Tue, 10 Nov 2015 04:45:51 +0000 (UTC)
 Received: from magi-f22.redhat.com (vpn1-6-118.pek2.redhat.com [10.72.6.118])
-	by int-mx14.intmail.prod.int.phx2.redhat.com (8.14.4/8.14.4) with
-	ESMTP id tAA4gHt3010700; Mon, 9 Nov 2015 23:42:18 -0500
+	by int-mx13.intmail.prod.int.phx2.redhat.com (8.14.4/8.14.4) with
+	ESMTP id tAA4jj3A018162; Mon, 9 Nov 2015 23:45:46 -0500
 From: fu.wei@linaro.org
 To: grub-devel@gnu.org, arvidjaar@gmail.com, phcoder@gmail.com
-Subject: [PATCH] arm64: Add the introduction of xen boot commands in
-	docs/grub.texi
-Date: Tue, 10 Nov 2015 12:42:15 +0800
-Message-Id: <1447130535-8293-1-git-send-email-fu.wei@linaro.org>
-X-Scanned-By: MIMEDefang 2.68 on 10.5.11.27
+Subject: [PATCH] arm64: clean up a useless variable in xen_boot.c
+Date: Tue, 10 Nov 2015 12:45:43 +0800
+Message-Id: <1447130743-8397-1-git-send-email-fu.wei@linaro.org>
+X-Scanned-By: MIMEDefang 2.68 on 10.5.11.26
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
 X-Received-From: 209.132.183.28
 Cc: xen-devel@lists.xensource.com, Ian.Campbell@citrix.com,
@@ -44,75 +43,73 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 10 Nov 2015 04:42:30 -0000
+X-List-Received-Date: Tue, 10 Nov 2015 04:45:56 -0000
 
 From: Fu Wei <fu.wei@linaro.org>
 
-    xen_hypervisor
-    xen_linux
-    xen_initrd
-    xen_xsm
+This patch delete "file_name_index" variable and related comment.
+They are for xen_module command which has been deleted.
 
 Signed-off-by: Fu Wei <fu.wei@linaro.org>
 ---
- docs/grub.texi | 38 ++++++++++++++++++++++++++++++++++++++
- 1 file changed, 38 insertions(+)
+ grub-core/loader/arm64/xen_boot.c | 19 +++++--------------
+ 1 file changed, 5 insertions(+), 14 deletions(-)
 
-diff --git a/docs/grub.texi b/docs/grub.texi
-index db765a3..1df3db2 100644
---- a/docs/grub.texi
-+++ b/docs/grub.texi
-@@ -3857,6 +3857,11 @@ you forget a command, you can run the command @command{help}
- @comment * vbeinfo::                     List available video modes
- * verify_detached::             Verify detached digital signature
- * videoinfo::                   List available video modes
-+@comment * xen_*::              Xen boot commands
-+* xen_hypervisor::              Load xen hypervisor binary
-+* xen_linux::                   Load dom0 kernel for xen hypervisor
-+* xen_initrd::                  Load dom0 initrd for dom0 kernel
-+* xen_xsm::                     Load xen security module for xen hypervisor
- @end menu
+diff --git a/grub-core/loader/arm64/xen_boot.c b/grub-core/loader/arm64/xen_boot.c
+index fc5bb0c..d1a2189 100644
+--- a/grub-core/loader/arm64/xen_boot.c
++++ b/grub-core/loader/arm64/xen_boot.c
+@@ -136,16 +136,10 @@ xen_boot_address_align (grub_addr_t start, grub_size_t align)
+   return (align ? (ALIGN_UP (start, align)) : start);
+ }
  
+-/* Parse the option of xen_module command. For now, we support
+-   (1) --type <the compatible stream>
+-   We also set up the type of module in this function.
+-   If there are some "--type" options in the command line,
+-   we make a custom compatible stream in this function. */
++/* set module type according to command name. */
+ static grub_err_t
+-set_module_type (grub_command_t cmd, struct xen_boot_binary *module, int *file_name_index)
++set_module_type (grub_command_t cmd, struct xen_boot_binary *module)
+ {
+-  *file_name_index = 0;
+-
+   if (!grub_strcmp (cmd->name, "xen_linux"))
+     module->node_info.type = MODULE_IMAGE;
+   else if (!grub_strcmp (cmd->name, "xen_initrd"))
+@@ -440,7 +434,6 @@ grub_cmd_xen_module (grub_command_t cmd, int argc, char *argv[])
+ {
  
-@@ -5120,6 +5125,39 @@ successfully.  If validation fails, it is set to a non-zero value.
- List available video modes. If resolution is given, show only matching modes.
- @end deffn
+   struct xen_boot_binary *module = NULL;
+-  int file_name_index = 0;
+   grub_file_t file = 0;
  
-+@node xen_hypervisor
-+@subsection xen_hypervisor
-+
-+@deffn Command xen_hypervisor file  [arguments] @dots{}
-+Load a Xen hypervisor binary from @var{file}. The rest of the line is passed
-+verbatim as the @dfn{kernel command-line}. Any other binaries must be
-+reloaded after using this command.
-+@end deffn
-+
-+@node xen_linux
-+@subsection xen_linux
-+
-+@deffn Command xen_linux file [arguments]
-+Load a dom0 kernel image for xen hypervisor at the booting process of xen.
-+The rest of the line is passed verbatim as the module command line.
-+@end deffn
-+
-+@node xen_initrd
-+@subsection xen_initrd
-+
-+@deffn Command xen_initrd file
-+Load a initrd image for dom0 kernel at the booting process of xen.
-+@end deffn
-+
-+@node xen_xsm
-+@subsection xen_xsm
-+
-+@deffn Command xen_xsm file
-+Load a xen security module for xen hypervisor at the booting process of xen.
-+See @uref{http://wiki.xen.org/wiki/XSM} for more detail.
-+@end deffn
-+
-+
- @node Networking commands
- @section The list of networking commands
+   if (!argc)
+@@ -462,8 +455,7 @@ grub_cmd_xen_module (grub_command_t cmd, int argc, char *argv[])
+     return grub_errno;
+ 
+   /* process all the options and get module type */
+-  if (set_module_type (cmd, module, &file_name_index) !=
+-      GRUB_ERR_NONE)
++  if (set_module_type (cmd, module) != GRUB_ERR_NONE)
+     goto fail;
+   switch (module->node_info.type)
+     {
+@@ -491,12 +483,11 @@ grub_cmd_xen_module (grub_command_t cmd, int argc, char *argv[])
+ 		module->name, module->node_info.compat_string,
+ 		module->node_info.compat_string_size);
+ 
+-  file = grub_file_open (argv[file_name_index]);
++  file = grub_file_open (argv[0]);
+   if (!file)
+     goto fail;
+ 
+-  xen_boot_binary_load (module, file, argc - file_name_index,
+-			argv + file_name_index);
++  xen_boot_binary_load (module, file, argc, argv);
+   if (grub_errno == GRUB_ERR_NONE)
+     grub_list_push (GRUB_AS_LIST_P (&module_head), GRUB_AS_LIST (module));
  
 -- 
 2.5.0
