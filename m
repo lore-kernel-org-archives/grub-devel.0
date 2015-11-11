@@ -1,56 +1,55 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ZwZq5-00088a-Bb
-	for mharc-grub-devel@gnu.org; Wed, 11 Nov 2015 13:09:45 -0500
+	id 1ZwbaI-0005Go-Vn
+	for mharc-grub-devel@gnu.org; Wed, 11 Nov 2015 15:01:34 -0500
 Received: from eggs.gnu.org ([2001:4830:134:3::10]:46870)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1ZwZq1-00083n-GU
-	for grub-devel@gnu.org; Wed, 11 Nov 2015 13:09:43 -0500
+	(envelope-from <phcoder@gmail.com>) id 1ZwbaF-0005Er-CE
+	for grub-devel@gnu.org; Wed, 11 Nov 2015 15:01:32 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1ZwZpy-00087B-6d
-	for grub-devel@gnu.org; Wed, 11 Nov 2015 13:09:41 -0500
-Received: from mail-lf0-x22c.google.com ([2a00:1450:4010:c07::22c]:34559)
+	(envelope-from <phcoder@gmail.com>) id 1ZwbaE-0002S5-Kd
+	for grub-devel@gnu.org; Wed, 11 Nov 2015 15:01:31 -0500
+Received: from mail-wm0-x22d.google.com ([2a00:1450:400c:c09::22d]:34962)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1ZwZpx-000871-Ri
-	for grub-devel@gnu.org; Wed, 11 Nov 2015 13:09:38 -0500
-Received: by lffu14 with SMTP id u14so20783454lff.1
-	for <grub-devel@gnu.org>; Wed, 11 Nov 2015 10:09:37 -0800 (PST)
+	(envelope-from <phcoder@gmail.com>) id 1ZwbaE-0002S0-Da
+	for grub-devel@gnu.org; Wed, 11 Nov 2015 15:01:30 -0500
+Received: by wmdw130 with SMTP id w130so127197786wmd.0
+	for <grub-devel@gnu.org>; Wed, 11 Nov 2015 12:01:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=subject:to:references:from:message-id:date:user-agent:mime-version
-	:in-reply-to:content-type:content-transfer-encoding;
-	bh=avVeKilwDSY1MV7cTJzSXOH1e+/+97qp2zlafkCTcAE=;
-	b=JpvE0NIftPNvYqGfAM/RUTJChA+Pey3ymsYaQD3HrCeJcnH5b/ytr9aq5OwJVekh4u
-	yZ1//afe6Zpd6e6MAitpOkVofJkJi8gsoRlkebAupK/gtNmv5YZw240ydfnUTfuNQGzk
-	F0SoixbbK8duuNCjXCzt1j+TxPOR3t92mqM9jSluhN0DdmLhNYrYiu/0yWNKrPgdfXhE
-	Amll3Z9Rm29dBU0mjm96mO1HJzxZWfPB2/zIJfvKMfhiOQJ7Rc5tNTvosc4G6SKldqYg
-	EL3zZZJGK9ezvarSZ8de1NIrqOLyDLf5fL+EGQP0AgpUibtkqNQJqv4piXZTzryPo9wg
-	X7pg==
-X-Received: by 10.25.22.214 with SMTP id 83mr5109807lfw.8.1447265376857;
-	Wed, 11 Nov 2015 10:09:36 -0800 (PST)
-Received: from [192.168.1.41] (ppp91-76-25-247.pppoe.mtu-net.ru.
-	[91.76.25.247]) by smtp.gmail.com with ESMTPSA id
-	o199sm1651480lfa.12.2015.11.11.10.09.35 for <grub-devel@gnu.org>
+	h=subject:to:references:cc:from:message-id:date:user-agent
+	:mime-version:in-reply-to:content-type;
+	bh=ReIfzsd1FfFc7wLyqfMISQNAcGovxLb6QszZHQUe2fg=;
+	b=DqNOuKFcAFLarp4v87kGrRZ90NtVQWRloYkGmfMtTpHm7pm1F1FcgI58/bO91gGTeV
+	tLoPLyAYtXSniW7GboO8e/JWOtT3+JhR4FPYQWfTmdwnzVfAZHIkUbJtnpnh5V3o4EEK
+	0HZtBog437yIHIQCh077NqtyVgvkoW/GEq54giAPpIRmEPbaeSeqDZiKCreKLQOMC0xb
+	vkLaO6mu2AMi2bHIJ/RuQbcWF43Wv0swdWwGx7RvwhrQJ8Q4A/zENCMO8M/OG6A6aHIK
+	iihGpMhgE+DFLKOHt8pObMklBkODZxp6XzjutqlDt25ov2i437TsdNl1cLv1E46I54GY
+	r2lA==
+X-Received: by 10.28.226.11 with SMTP id z11mr204157wmg.56.1447272089684;
+	Wed, 11 Nov 2015 12:01:29 -0800 (PST)
+Received: from ?IPv6:2a02:1205:34c8:dc00:863a:4bff:fe50:abc4?
+	([2a02:1205:34c8:dc00:863a:4bff:fe50:abc4])
+	by smtp.gmail.com with ESMTPSA id
+	q3sm10621374wjr.34.2015.11.11.12.01.27
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Wed, 11 Nov 2015 10:09:35 -0800 (PST)
-Subject: Re: Grub get and set efi variables
+	Wed, 11 Nov 2015 12:01:28 -0800 (PST)
+Subject: Re: [PATCH v4] ofdisk: add sas disks to the device list
 To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <CAA0a8nXjwS-uRZnTsVL4_-k_N=_USkJ+_19SJrv8Wic6HdmWvg@mail.gmail.com>
-	<CAKCeAn8DGnLv41=06=mQ7kA0wp=E7_nRWKq9TK7Hf16PB4M_iA@mail.gmail.com>
-	<CAA0a8nUtS1TQBPpY2qaRfz3KmrwSFWZJDCWBCu9rAXn424E4oQ@mail.gmail.com>
-	<563999B9.7020108@gmail.com>
-	<CAKCeAn-6deosYohUDGnwR6JimC7YWhOzFJi=ovyJ=14GJn2QeA@mail.gmail.com>
-	<CALrw=nFgzf9Ymbrm2S7LHy2R_2h+xP2X8pibc9CjGZ=VSnd+fw@mail.gmail.com>
-From: Andrei Borzenkov <arvidjaar@gmail.com>
-Message-ID: <5643845E.9060204@gmail.com>
-Date: Wed, 11 Nov 2015 21:09:34 +0300
+References: <1447247672-20823-1-git-send-email-pfsmorigo@linux.vnet.ibm.com>
+From: =?UTF-8?Q?Vladimir_'=cf=86-coder/phcoder'_Serbinenko?=
+	<phcoder@gmail.com>
+Message-ID: <56439E90.3080200@gmail.com>
+Date: Wed, 11 Nov 2015 21:01:20 +0100
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
-	Thunderbird/38.3.0
+	Icedove/38.3.0
 MIME-Version: 1.0
-In-Reply-To: <CALrw=nFgzf9Ymbrm2S7LHy2R_2h+xP2X8pibc9CjGZ=VSnd+fw@mail.gmail.com>
-Content-Type: text/plain; charset=utf-8; format=flowed
-Content-Transfer-Encoding: 8bit
+In-Reply-To: <1447247672-20823-1-git-send-email-pfsmorigo@linux.vnet.ibm.com>
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="XuMkqx5qJF5nCDO8gCwEnjNO64hsiQF8M"
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4010:c07::22c
+X-Received-From: 2a00:1450:400c:c09::22d
+Cc: Paulo Flabiano Smorigo <pfsmorigo@linux.vnet.ibm.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -63,344 +62,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 11 Nov 2015 18:09:43 -0000
+X-List-Received-Date: Wed, 11 Nov 2015 20:01:32 -0000
 
-06.11.2015 05:00, Ignat Korchagin пишет:
-> Actually, I submitted similar patch recently as well. It provides read
-> function for variables and accepts a hint on how to process them. The
-> original patch is here:
-> https://lists.gnu.org/archive/html/grub-devel/2015-09/msg00043.html.
->
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+--XuMkqx5qJF5nCDO8gCwEnjNO64hsiQF8M
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Yes, I was intending to comment on it, sorry.
+On 11.11.2015 14:14, Paulo Flabiano Smorigo wrote:
+> +          ptr =3D (grub_uint64_t *) (table + sizeof (grub_uint64_t) * =
+i);
+> +          grub_snprintf (bufptr, 32, "/disk@%" PRIxGRUB_UINT64_T, *ptr=
+);
+Please declare table as being grub_uint64_t * and then just use
+table[i]. This code violates cast-align
 
-I am still unsure whether printf-like format specifier could be more 
-flexible, but otherwise I like it in that it provides for future 
-extensions. see comments below.
 
-> Probably, I forgot to enable plain-text mode, so it got there as a
-> binary attachment. I will repeat it here for convenience.
->
-> diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
-> index 9764cd2..49fa3ec 100644
-> --- a/grub-core/Makefile.core.def
-> +++ b/grub-core/Makefile.core.def
-> @@ -728,6 +728,12 @@ module = {
->   };
->
->   module = {
-> +  name = efivar;
-> +  efi = commands/efi/efivar.c;
-> +  enable = efi;
-> +};
-> +
-> +module = {
->     name = blocklist;
->     common = commands/blocklist.c;
->   };
-> diff --git a/grub-core/commands/efi/efivar.c b/grub-core/commands/efi/efivar.c
-> new file mode 100644
-> index 0000000..ca206eb
-> --- /dev/null
-> +++ b/grub-core/commands/efi/efivar.c
-> @@ -0,0 +1,146 @@
-> +/* efivar.c - Read EFI global variables. */
-> +/*
-> + *  GRUB  --  GRand Unified Bootloader
-> + *  Copyright (C) 2015 Free Software Foundation, Inc.
-> + *  Copyright (C) 2015 CloudFlare, Inc.
-> + *
-> + *  GRUB is free software: you can redistribute it and/or modify
-> + *  it under the terms of the GNU General Public License as published by
-> + *  the Free Software Foundation, either version 3 of the License, or
-> + *  (at your option) any later version.
-> + *
-> + *  GRUB is distributed in the hope that it will be useful,
-> + *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-> + *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-> + *  GNU General Public License for more details.
-> + *
-> + *  You should have received a copy of the GNU General Public License
-> + *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-> + */
-> +
-> +#include <grub/types.h>
-> +#include <grub/mm.h>
-> +#include <grub/misc.h>
-> +#include <grub/efi/api.h>
-> +#include <grub/efi/efi.h>
-> +#include <grub/extcmd.h>
-> +#include <grub/env.h>
-> +
-> +GRUB_MOD_LICENSE ("GPLv3+");
-> +
-> +static const struct grub_arg_option options[] = {
-> +  {"type", 't', GRUB_ARG_OPTION_OPTIONAL, N_("Parse EFI_VAR as
-> specific type (hex, uint8, string). Default: hex."), N_("TYPE"),
-> ARG_TYPE_STRING},
-> +  {0, 0, 0, 0, 0, 0}
-> +};
-> +
-> +enum efi_var_type
-> +  {
-> +    EFI_VAR_STRING = 0,
-> +    EFI_VAR_UINT8,
-> +    EFI_VAR_HEX,
-> +    EFI_VAR_INVALID = -1
-> +  };
-> +
-> +static enum efi_var_type
-> +parse_efi_var_type (const char *type)
-> +{
-> +  if (!grub_strncmp (type, "string", sizeof("string")))
-> +    return EFI_VAR_STRING;
-> +
+--XuMkqx5qJF5nCDO8gCwEnjNO64hsiQF8M
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
 
-I think this should be "ascii" or "utf8". "string" is too ambiguous in 
-UEFI environment, it can also mean sequence of UCS-2 characters.
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v2
 
-> +  if (!grub_strncmp (type, "uint8", sizeof("uint8")))
-> +    return EFI_VAR_UINT8;
-> +
-> +  if (!grub_strncmp (type, "hex", sizeof("hex")))
-> +    return EFI_VAR_HEX;
-> +
-> +  return EFI_VAR_INVALID;
-> +}
-> +
-> +static grub_err_t
-> +grub_cmd_get_efi_var (struct grub_extcmd_context *ctxt,
-> +  int argc, char **args)
-> +{
-> +  struct grub_arg_list *state = ctxt->state;
-> +  grub_err_t status;
-> +  void *efi_var = NULL;
-> +  grub_size_t efi_var_size = 0;
-> +  enum efi_var_type efi_type = EFI_VAR_HEX;
-> +  grub_efi_guid_t global = GRUB_EFI_GLOBAL_VARIABLE_GUID;
-> +  char *env_var = NULL;
-> +  grub_size_t i;
-> +
-> +  if (2 != argc)
-> +    return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("two arguments expected"));
-> +
+iF4EAREKAAYFAlZDnpAACgkQmBXlbbo5nOuFHgD/aE7yBAVtpRxhfAO8fMAcfTgo
+huVaM8QB4g1Wcf1uw0MBAI2wqlaLXR2utFSfBDFiViVjnwWPlzIjmXOs+HwWcK3D
+=fOcG
+-----END PGP SIGNATURE-----
 
-May be follow the suite and use "--set var". It could be useful to 
-simply display variable on screen, like
-
-efivar OsIndicators
-
-or even
-
-efivar --all
-
-> +  if (state[0].set)
-> +    efi_type = parse_efi_var_type (state[0].arg);
-> +
-> +  if (EFI_VAR_INVALID == efi_type)
-> +    return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("invalid EFI variable type"));
-> +
-> +  efi_var = grub_efi_get_variable (args[0], &global, &efi_var_size);
-> +  if (!efi_var || !efi_var_size)
-> +    status = grub_error (GRUB_ERR_READ_ERROR, N_("cannot read variable"));
-> +
-
-Should it distinguish between non-existent variable and failure to read 
-variable? Is non-existent variable an error?
-
-> +  switch (efi_type)
-> +  {
-> +    case EFI_VAR_STRING:
-> +      env_var = grub_malloc (efi_var_size + 1);
-> +      if (!env_var)
-> +        {
-> +          status = grub_error (GRUB_ERR_OUT_OF_MEMORY, N_("out of memory"));
-> +          break;
-> +        }
-> +      grub_memcpy(env_var, efi_var, efi_var_size);
-> +      env_var[efi_var_size] = '\0';
-> +      break;
-> +
-> +    case EFI_VAR_UINT8:
-> +      env_var = grub_malloc (4);
-> +      if (!env_var)
-> +        {
-> +          status = grub_error (GRUB_ERR_OUT_OF_MEMORY, N_("out of memory"));
-> +          break;
-> +        }
-> +      grub_snprintf (env_var, 4, "%u", *((grub_uint8_t *)efi_var));
-> +      break;
-> +
-> +    case EFI_VAR_HEX:
-> +      env_var = grub_malloc (efi_var_size * 2 + 1);
-> +      if (!env_var)
-> +        {
-> +          status = grub_error (GRUB_ERR_OUT_OF_MEMORY, N_("out of memory"));
-> +          break;
-> +        }
-> +      for (i = 0; i < efi_var_size; i++)
-> +        grub_snprintf (env_var + (i * 2), 3, "%02x", ((grub_uint8_t
-> *)efi_var)[i]);
-> +      break;
-> +
-> +    default:
-> +      status = grub_error (GRUB_ERR_BUG, N_("should not happen (bug
-> in module?)"));
-> +  }
-> +
-> +  status = grub_env_set (args[1], env_var);
-> +
-> +  if (env_var)
-> +    grub_free (env_var);
-> +
-> +  if (efi_var)
-> +    grub_free (efi_var);
-> +
-> +  return status;
-> +}
-> +
-> +static grub_extcmd_t cmd = NULL;
-> +
-> +GRUB_MOD_INIT (efivar)
-> +{
-> +  cmd = grub_register_extcmd ("get_efivar", grub_cmd_get_efi_var, 0,
-> N_("[-t TYPE] EFI_VAR ENV_VAR"),
-> + N_("Read EFI variable and put its contents in environment
-> variable."), options);
-> +}
-> +
-> +GRUB_MOD_FINI (efivar)
-> +{
-> +  if (cmd)
-> +    grub_unregister_extcmd (cmd);
-> +}
->
->
-> On Thu, Nov 5, 2015 at 10:25 AM, SevenBits <sevenbitstech@gmail.com> wrote:
->> On Wednesday, November 4, 2015, Andrei Borzenkov <arvidjaar@gmail.com>
->> wrote:
->>>
->>> 04.11.2015 02:05, Mat Troi пишет:
->>>>
->>>> Hi SevenBits,
->>>>
->>>> Thanks for letting me know.  Out of curiosity, any particular reason why
->>>> this patch did not get merged?  It looks to be a useful feature.
->>>>
->>>
->>> First, this patch was reverse patch :)
->>
->>
->> Yeah, I think I had accidentally passed the arguments to the diff command in
->> the wrong order.
->>
->>>
->>>
->>> I am not convinced making it easy to set EFI variable from within GRUB is
->>> good thing, because there are known reports about systems rendered
->>> unbootable by writing too much into EFI flash. What is your use case that
->>> absolutely requires setting EFI variables? How are you going to implement it
->>> on other platforms?
->>
->>
->> I should probably note that I wrote this patch for a specific project of
->> mine which required the ability to read UEFI variables. I added in write
->> functionality for good measure because I could. But I agree, this would only
->> encourage tinkering and users messing with their systems and potentially
->> bricking it, which would of course be blamed on GRUB.
->>
->>>
->>>
->>> Reading does not harm and may be useful, but then it should provide
->>> generic interface to access arbitrary vendor namespace, not only EFI global
->>> variables, and handle arbitrary binary data, even if initial implementation
->>> handles only subset of them. Once someone starts to use it changing it will
->>> be much more difficult.
->>>
->>> Maybe it should take hints how to interpret variable values, or have
->>> format option akin to printf.
->>
->>
->> I would be happy to resume work on this, and debase it on the current code,
->> if GRUB has a clear need for such functionality. I would prefer to have it
->> be clear what the patch should consist of, though.
->>
->> A key question would be how to e.g. handle arbitrary data stored in
->> variables if it is not something easily represent able like a string. Right
->> now, the patch stores it's value into an environment variable specified by
->> the user. Unless the powers that be think otherwise, I think this is the
->> best way to go.
->>
->>>
->>>
->>>> Thanks,
->>>> Mat
->>>>
->>>> On Tue, Nov 3, 2015 at 12:12 PM, SevenBits <sevenbitstech@gmail.com>
->>>> wrote:
->>>>
->>>>> On Tuesday, November 3, 2015, Mat Troi <mattroisang@gmail.com> wrote:
->>>>>
->>>>>> Hi,
->>>>>>
->>>>>> Searching through google, I see there was an email thread to add a
->>>>>> patch
->>>>>> for getting and setting efi variable in GRUB2.
->>>>>> https://lists.gnu.org/archive/html/grub-devel/2013-11/msg00328.html
->>>>>>
->>>>>> However, looking at the tree, it doesn't look like this patch was
->>>>>> added,
->>>>>> am I missing something?  Does anyone know if we have command to get/set
->>>>>> efi
->>>>>> variables in GRUB2?
->>>>>>
->>>>>>
->>>>>>
->>>>>> http://git.savannah.gnu.org/gitweb/?p=grub.git;a=tree;f=grub-core/commands/efi;h=005fd2efc9a2eede2a1eb1cab8081c360219107b;hb=HEAD
->>>>>>
->>>>>>
->>>>> I'm the author of that patch. No, it was never merged into the tree. As
->>>>> far as I know, there is no equivalent functionality; GRUB does not
->>>>> support
->>>>> this feature.
->>>>>
->>>>>
->>>>>> Thanks,
->>>>>> Mat
->>>>>>
->>>>>
->>>>> _______________________________________________
->>>>> Grub-devel mailing list
->>>>> Grub-devel@gnu.org
->>>>> https://lists.gnu.org/mailman/listinfo/grub-devel
->>>>>
->>>>>
->>>>
->>>>
->>>>
->>>> _______________________________________________
->>>> Grub-devel mailing list
->>>> Grub-devel@gnu.org
->>>> https://lists.gnu.org/mailman/listinfo/grub-devel
->>>>
->>>
->>>
->>> _______________________________________________
->>> Grub-devel mailing list
->>> Grub-devel@gnu.org
->>> https://lists.gnu.org/mailman/listinfo/grub-devel
->>
->>
->> _______________________________________________
->> Grub-devel mailing list
->> Grub-devel@gnu.org
->> https://lists.gnu.org/mailman/listinfo/grub-devel
->>
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->
-
+--XuMkqx5qJF5nCDO8gCwEnjNO64hsiQF8M--
 
