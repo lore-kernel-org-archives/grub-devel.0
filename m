@@ -1,60 +1,56 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Zwrxa-0008HO-2h
-	for mharc-grub-devel@gnu.org; Thu, 12 Nov 2015 08:30:42 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:34767)
+	id 1Zws0r-00019O-83
+	for mharc-grub-devel@gnu.org; Thu, 12 Nov 2015 08:34:05 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:35236)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <fu.wei@linaro.org>) id 1ZwrxX-0008GV-JU
-	for grub-devel@gnu.org; Thu, 12 Nov 2015 08:30:40 -0500
+	(envelope-from <daniel.kiper@oracle.com>) id 1Zws0o-00016Z-DM
+	for grub-devel@gnu.org; Thu, 12 Nov 2015 08:34:03 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <fu.wei@linaro.org>) id 1ZwrxW-0000xQ-Pd
-	for grub-devel@gnu.org; Thu, 12 Nov 2015 08:30:39 -0500
-Received: from mail-ob0-x22e.google.com ([2607:f8b0:4003:c01::22e]:35742)
+	(envelope-from <daniel.kiper@oracle.com>) id 1Zws0l-0001KE-7w
+	for grub-devel@gnu.org; Thu, 12 Nov 2015 08:34:02 -0500
+Received: from userp1040.oracle.com ([156.151.31.81]:38912)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <fu.wei@linaro.org>) id 1ZwrxW-0000xM-HH
-	for grub-devel@gnu.org; Thu, 12 Nov 2015 08:30:38 -0500
-Received: by obbnk6 with SMTP id nk6so46080538obb.2
-	for <grub-devel@gnu.org>; Thu, 12 Nov 2015 05:30:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linaro_org.20150623.gappssmtp.com; s=20150623;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:cc:content-type:content-transfer-encoding;
-	bh=jyjQ/bx17o6G/mCtfmSFNZhE6o0JQFqT+6tVCbHc8pE=;
-	b=IG6paoFBF8vWXci0i6Kp5R8zc5jti6Jy68fLmXuqgNeWh0usVT4iU9JjJgkP0mK5gZ
-	AhxGMukJ0aebabcTRChT0XwSpuewWRc2rWxJTJIsW+sKbNMDrfu/CNBbY2d4Qd+4hvs5
-	E6nwasw36LUBQMCjsm7pBftYFgNq/Puwlja0Bf9C4diaBH2+4L7H4R2PGFFh7cQ32Go2
-	5jwOgScIw3Cj2uRSFBLQxMJvH0AlIlH1IC6pJ2hj25RMn81GgxdyMBJIGz3f1OyX337q
-	OqCRlQZ7mydsg5w12ezaUruMNFGSmrrh21xr39V2lgPkhhbMnTooM/gsqL9TTIY019b3
-	Jh3g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20130820;
-	h=x-gm-message-state:mime-version:in-reply-to:references:date
-	:message-id:subject:from:to:cc:content-type
-	:content-transfer-encoding;
-	bh=jyjQ/bx17o6G/mCtfmSFNZhE6o0JQFqT+6tVCbHc8pE=;
-	b=hq6w5tcpszn3NyOUVKxkanfnly85cawXNwxs89sJue6HFs86qO/YCb/IqMZOjIcHOZ
-	fqVw9SAE4gyiltSwjX5x2/ilzCiD1z515AQa92eEilFbu7nIbSsOqv3KO5Vrr4pEww8r
-	23UZNbIyyE6GP0uEGX1F/NfWmO52BpZYpEWa1OOaha9Np4KKQkjvwdHCNIQvxKk5g8Xd
-	02qFBkQ8KoSbFjhguy/dlTXhdJ/9Tc00WgVaQHpaYnlciZu2KRbmL5kVcOrhiOzzwgo+
-	0ue+MriS3224vqryHxEVZYnNZVp3nrlBoQ7nBz+Vb5/8mtMCgTvM7NF+r/IhZKoIZKws
-	hL6A==
-X-Gm-Message-State: ALoCoQmFsgJYvsTZj1eRrPdZhPw+vLwq++n0BBkpj9KKaGJFQ27fqM4E/0VJTZfHWMuNf9/4bpUV
-MIME-Version: 1.0
-X-Received: by 10.60.227.166 with SMTP id sb6mr8463431oec.25.1447335037722;
-	Thu, 12 Nov 2015 05:30:37 -0800 (PST)
-Received: by 10.202.195.73 with HTTP; Thu, 12 Nov 2015 05:30:37 -0800 (PST)
-In-Reply-To: <56448F4A.2090609@gmail.com>
-References: <56448F4A.2090609@gmail.com>
-Date: Thu, 12 Nov 2015 21:30:37 +0800
-Message-ID: <CADyBb7ts=TmoZhBTE9SkAYSAGWuVqLVrkPzZtBiAs=Aq+AAciw@mail.gmail.com>
-Subject: Re: [PATCH GRUB] Allow initrd concatenation on ARM64
-From: Fu Wei <fu.wei@linaro.org>
-To: =?UTF-8?Q?Vladimir_=27=CF=86=2Dcoder=2Fphcoder=27_Serbinenko?=
+	(envelope-from <daniel.kiper@oracle.com>) id 1Zws0l-0001Hh-1Y
+	for grub-devel@gnu.org; Thu, 12 Nov 2015 08:33:59 -0500
+Received: from aserv0022.oracle.com (aserv0022.oracle.com [141.146.126.234])
+	by userp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
+	ESMTP id tACDXttX022140
+	(version=TLSv1 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK);
+	Thu, 12 Nov 2015 13:33:55 GMT
+Received: from aserv0122.oracle.com (aserv0122.oracle.com [141.146.126.236])
+	by aserv0022.oracle.com (8.13.8/8.13.8) with ESMTP id tACDXtxo004762
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=FAIL);
+	Thu, 12 Nov 2015 13:33:55 GMT
+Received: from abhmp0011.oracle.com (abhmp0011.oracle.com [141.146.116.17])
+	by aserv0122.oracle.com (8.13.8/8.13.8) with ESMTP id tACDXtLn013383;
+	Thu, 12 Nov 2015 13:33:55 GMT
+Received: from olila.local.net-space.pl (/10.175.184.90)
+	by default (Oracle Beehive Gateway v4.0)
+	with ESMTP ; Thu, 12 Nov 2015 05:33:54 -0800
+Date: Thu, 12 Nov 2015 14:33:50 +0100
+From: Daniel Kiper <daniel.kiper@oracle.com>
+To: "Vladimir =?utf-8?Q?'=CF=86-coder=2Fphcoder'?= Serbinenko"
 	<phcoder@gmail.com>
-Content-Type: text/plain; charset=UTF-8
+Subject: Re: [PATCH v2 5/6] multiboot2: Add support for relocatable images
+Message-ID: <20151112133350.GX26902@olila.local.net-space.pl>
+References: <1437402954-7375-1-git-send-email-daniel.kiper@oracle.com>
+	<1437402954-7375-6-git-send-email-daniel.kiper@oracle.com>
+	<5640FD43.7060301@gmail.com>
+	<20151110145229.GT26902@olila.local.net-space.pl>
+	<CAEaD8JMUUnSd7MMTANouZ1oQvYA00c49V8ENgUGUY+K8HcE_+Q@mail.gmail.com>
+	<20151112131555.GW26902@olila.local.net-space.pl>
+	<5644937D.7010500@gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <5644937D.7010500@gmail.com>
+User-Agent: Mutt/1.5.21 (2010-09-15)
+X-Source-IP: aserv0022.oracle.com [141.146.126.234]
 Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2607:f8b0:4003:c01::22e
+X-MIME-Autoconverted: from 8bit to quoted-printable by userp1040.oracle.com id
+	tACDXttX022140
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
+X-Received-From: 156.151.31.81
 Cc: The development of GRUB 2 <grub-devel@gnu.org>,
 	"xen-devel@lists.xen.org" <xen-devel@lists.xen.org>
 X-BeenThere: grub-devel@gnu.org
@@ -69,28 +65,51 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 12 Nov 2015 13:30:40 -0000
+X-List-Received-Date: Thu, 12 Nov 2015 13:34:03 -0000
 
-Hi Vladimir,
+On Thu, Nov 12, 2015 at 02:26:21PM +0100, Vladimir '=CF=86-coder/phcoder'=
+ Serbinenko wrote:
+> On 12.11.2015 14:15, Daniel Kiper wrote:
+> > On Tue, Nov 10, 2015 at 04:23:46PM +0100, Vladimir 'phcoder' Serbinen=
+ko wrote:
+> >> Le 10 nov. 2015 3:52 PM, "Daniel Kiper" <daniel.kiper@oracle.com> a =
+=C3=A9crit :
+> >>> On Mon, Nov 09, 2015 at 09:08:35PM +0100, Vladimir '=CF=86-coder/ph=
+coder'
+> >> Serbinenko wrote:
+> >>>> On 20.07.2015 16:35, Daniel Kiper wrote:
+> >>>>> Signed-off-by: Daniel Kiper <daniel.kiper@oracle.com>
+> >>>> What is handling the actual relocation?
+> >>>
+> >>> In Xen we get image offset from GRUB2 and using this value we calcu=
+late
+> >>> relative addresses. We are using %fs for it.
+> >>>
+> >>>> Why doesn't this patch include support for ELF relocations?
+> >>>
+> >>> This is another option. We considered it too. However, in our case
+> >>> relative addressing looks simpler then ELF relocations.
+> >> How is it simpler than to have a fully relocated binary when you sta=
+rt?
+> >
+> > Xen ELF file does not have relocations.
+> >
+> >> How do you pass the offset?
+> >
+> > Via MULTIBOOT_TAG_TYPE_BASE_ADDR tag.
+> >
+> >> Does xen have any relocation entries?
+> >
+> > No.
+> >
+> Can we then settle on using your interface but saying that bootloader
+> has to execute all ELF relocations? Since you don't have them, you
+> wouldn't be affected by the change but it would allow easy creation of
+> relocatable binaries. Feel free in the first patch just to have a check
+> for absence of relocation entries. x86-64 has only about 5 relocations
+> we care about so should be easy to implement. We can reuse code in dl.c.
 
-OK, I will test it.
+Granted!
 
-On 12 November 2015 at 21:08, Vladimir '=CF=86-coder/phcoder' Serbinenko
-<phcoder@gmail.com> wrote:
-> While on it also change "xen_linux" to "xen_kernel" to be vendor-neutral
-> Could someone test please? I only compile-tested it
-
-
-
---=20
-Best regards,
-
-Fu Wei
-Software Engineer
-Red Hat Software (Beijing) Co.,Ltd.Shanghai Branch
-Ph: +86 21 61221326(direct)
-Ph: +86 186 2020 4684 (mobile)
-Room 1512, Regus One Corporate Avenue,Level 15,
-One Corporate Avenue,222 Hubin Road,Huangpu District,
-Shanghai,China 200021
+Daniel
 
