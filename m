@@ -1,40 +1,56 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ZwvNF-0000n9-KZ
-	for mharc-grub-devel@gnu.org; Thu, 12 Nov 2015 12:09:25 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:44091)
+	id 1ZwvPg-0001dt-CF
+	for mharc-grub-devel@gnu.org; Thu, 12 Nov 2015 12:11:56 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:44638)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <prvs=751d8ffcf=Ian.Campbell@citrix.com>)
-	id 1ZwvNC-0000la-Oy
-	for grub-devel@gnu.org; Thu, 12 Nov 2015 12:09:23 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1ZwvPa-0001cP-Al
+	for grub-devel@gnu.org; Thu, 12 Nov 2015 12:11:55 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <prvs=751d8ffcf=Ian.Campbell@citrix.com>)
-	id 1ZwvN9-0002ag-GJ
-	for grub-devel@gnu.org; Thu, 12 Nov 2015 12:09:22 -0500
-Received: from smtp.citrix.com ([66.165.176.89]:46464)
+	(envelope-from <arvidjaar@gmail.com>) id 1ZwvPX-0003Z9-2s
+	for grub-devel@gnu.org; Thu, 12 Nov 2015 12:11:50 -0500
+Received: from mail-lf0-x22e.google.com ([2a00:1450:4010:c07::22e]:35734)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <prvs=751d8ffcf=Ian.Campbell@citrix.com>)
-	id 1ZwvN9-0002aU-BI
-	for grub-devel@gnu.org; Thu, 12 Nov 2015 12:09:19 -0500
-X-IronPort-AV: E=Sophos;i="5.20,282,1444694400"; d="scan'208";a="311864320"
-Message-ID: <1447348140.18450.92.camel@citrix.com>
+	(envelope-from <arvidjaar@gmail.com>) id 1ZwvPW-0003Ys-RO
+	for grub-devel@gnu.org; Thu, 12 Nov 2015 12:11:47 -0500
+Received: by lfdo63 with SMTP id o63so37903452lfd.2
+	for <grub-devel@gnu.org>; Thu, 12 Nov 2015 09:11:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=subject:to:references:cc:from:message-id:date:user-agent
+	:mime-version:in-reply-to:content-type:content-transfer-encoding;
+	bh=mTpnSv2rA4bRBvaCX09QBYTv7VoRqOMkz7aokgv4VU8=;
+	b=N1iCvr0neSTP8VR+GMryX6BM+hVI9GPcHZwO2KVsB9obhtLV0shYmlKCe3U+BKimI/
+	qnPEIJvSph696TQkFCUemD0AyvIKlyN+J5zIDTWz6ZKpR5g3YvDVNteofUaL4anSgNfP
+	GUQGJ14jghbGrRuJep4e6HDTEfkF8rLKd/4wAMBBZmikG6DOpKEMwJpoXoBY9azw89Mc
+	pqu8p2T+3ssx9mKnVtqDIh57Flx1F/36RTHWE9qCH71dhRPue8uHrzOVSqAnf+FaFEwa
+	ncg/e0mmh/Mgg98n4C6/oIzlUmeWsz+Srs9CxVkRChlUXew9Su4z0XNMd8uYjHxj/YWf
+	+EWg==
+X-Received: by 10.25.151.133 with SMTP id z127mr7448707lfd.105.1447348305922; 
+	Thu, 12 Nov 2015 09:11:45 -0800 (PST)
+Received: from [192.168.1.41] (ppp91-76-25-247.pppoe.mtu-net.ru.
+	[91.76.25.247]) by smtp.gmail.com with ESMTPSA id
+	kk6sm2409118lbc.48.2015.11.12.09.11.44
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Thu, 12 Nov 2015 09:11:45 -0800 (PST)
 Subject: Re: [Xen-devel] Uniform commands for booting xen
-From: Ian Campbell <ian.campbell@citrix.com>
-To: Jan Beulich <JBeulich@suse.com>, Vladimir
-	=?UTF-8?Q?=27=CF=86-coder/phcoder=27?= Serbinenko <phcoder@gmail.com>
-Date: Thu, 12 Nov 2015 17:09:00 +0000
-In-Reply-To: <5644C1F502000078000B455F@prv-mh.provo.novell.com>
+To: Jan Beulich <JBeulich@suse.com>
 References: <56449726.8090707@gmail.com>
 	<5644C1F502000078000B455F@prv-mh.provo.novell.com>
-Content-Type: text/plain; charset="UTF-8"
-X-Mailer: Evolution 3.18.1-1 
+	<5644C522.10302@gmail.com>
+	<5644D5B702000078000B46A0@prv-mh.provo.novell.com>
+From: Andrei Borzenkov <arvidjaar@gmail.com>
+Message-ID: <5644C850.4050105@gmail.com>
+Date: Thu, 12 Nov 2015 20:11:44 +0300
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
+	Thunderbird/38.3.0
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-X-DLP: MIA2
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 66.165.176.89
-Cc: The development of GRUB 2 <grub-devel@gnu.org>,
-	"xen-devel@lists.xen.org" <xen-devel@lists.xen.org>
+In-Reply-To: <5644D5B702000078000B46A0@prv-mh.provo.novell.com>
+Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2a00:1450:4010:c07::22e
+Cc: phcoder@gmail.com, "xen-devel@lists.xen.org" <xen-devel@lists.xen.org>,
+	The development of GNU GRUB <grub-devel@gnu.org>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -47,60 +63,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 12 Nov 2015 17:09:23 -0000
+X-List-Received-Date: Thu, 12 Nov 2015 17:11:56 -0000
 
-On Thu, 2015-11-12 at 08:44 -0700, Jan Beulich wrote:
-> > > > On 12.11.15 at 14:41, <phcoder@gmail.com> wrote:
-> > Hello, all. I'd like to have set of commands that would boot xen on all
-> > platforms. I thought of following set:
-> >=20
-> > xen_hypervisor FILE XEN_OPTIONS
-> > xen_kernel FILE KERNEL_OPTIONS
-> > xen_initrd INITRD INITRD INITRD
-> > all initrds are concatenated.
-> > xen_xsm ???
->=20
-> xen_ucode (and we might add more going forward). I don't see
-> why the multiboot mechanism (kernel plus any number of modules)
-> can't be used, without adding any Xen-specific directives.
+12.11.2015 20:08, Jan Beulich пишет:
+>>>> On 12.11.15 at 17:58, <arvidjaar@gmail.com> wrote:
+>> 12.11.2015 18:44, Jan Beulich пишет:
+>>>>>> On 12.11.15 at 14:41, <phcoder@gmail.com> wrote:
+>>>> Hello, all. I'd like to have set of commands that would boot xen on all
+>>>> platforms. I thought of following set:
+>>>>
+>>>> xen_hypervisor FILE XEN_OPTIONS
+>>>> xen_kernel FILE KERNEL_OPTIONS
+>>>> xen_initrd INITRD INITRD INITRD
+>>>> all initrds are concatenated.
+>>>> xen_xsm ???
+>>>
+>>> xen_ucode (and we might add more going forward). I don't see
+>>> why the multiboot mechanism (kernel plus any number of modules)
+>>> can't be used, without adding any Xen-specific directives.
+>>>
+>>
+>> Loader commands traditionally reflected underlying protocol. Using
+>> multiboot command in this case would be confusing as this is not
+>> multiboot.
+>
+> Why would it not be multiboot?
+>
 
-You likely aren't aware that on ARM Xen doesn't boot via multiboot, but via
-a protocol which involves passing modules in an fdt[0].
-
-I had originally hoped that this would use the same command names in the
-grub cfg, such that things would just work, however the grub maintainers
-didn't like that (and I appreciate why).
-
-Hence on grub/ARM we already have xen_{hypervisor,kernel,initrd,...}.
-
-The question then is what grub-mkconfig (or more precisely
-/etc/grub.d/20_linux_xen) ought to emit so that things just work on all
-architectures.
-
-The author of the grub/ARM/Xen patches initially made it generate the xen_*
-namas for arm and the multiboot names for x86, here is Vladimir's feedback
-on that:=C2=A0http://lists.gnu.org/archive/html/grub-devel/2015-10/msg00133=
-.html
-
-Which I think gets us to approximately today and Vladimir's question.
-
-Ian.
-
-[0]=C2=A0http://wiki.xen.org/wiki/Xen_ARM_with_Virtualization_Extensions/Mu=
-ltiboot
-
->=20
-> Jan
->=20
-> > On arm64 it would use the arm64 xen FDT protocol but on x86 should we
-> > use multiboot2 if multiboot2 header is present and multiboot otherwise?
-> > Or do xen devs have other preferences?
->=20
->=20
->=20
->=20
-> _______________________________________________
-> Xen-devel mailing list
-> Xen-devel@lists.xen.org
-> http://lists.xen.org/xen-devel
+It is multiboot on x86 but it is something different on arm64; or did I 
+misunderstand something?
 
