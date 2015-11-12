@@ -1,39 +1,49 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ZwmZQ-0002RZ-W7
-	for mharc-grub-devel@gnu.org; Thu, 12 Nov 2015 02:45:24 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:49592)
+	id 1ZwncK-0006bW-93
+	for mharc-grub-devel@gnu.org; Thu, 12 Nov 2015 03:52:28 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:41053)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <mchang@suse.com>) id 1ZwmZN-0002Q2-81
-	for grub-devel@gnu.org; Thu, 12 Nov 2015 02:45:23 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1ZwncH-0006aN-OP
+	for grub-devel@gnu.org; Thu, 12 Nov 2015 03:52:26 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <mchang@suse.com>) id 1ZwmZK-0005B5-0C
-	for grub-devel@gnu.org; Thu, 12 Nov 2015 02:45:21 -0500
-Received: from victor.provo.novell.com ([137.65.250.26]:60579
-	helo=prv3-mh.provo.novell.com) by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <mchang@suse.com>) id 1ZwmZJ-0005Ac-MW
-	for grub-devel@gnu.org; Thu, 12 Nov 2015 02:45:17 -0500
-Received: from linux-dsax.tai.apac.novell.com
-	(prv-ext-foundry1int.gns.novell.com [137.65.251.240])
-	by prv3-mh.provo.novell.com with ESMTP (TLS encrypted);
-	Thu, 12 Nov 2015 00:45:00 -0700
-Date: Thu, 12 Nov 2015 15:34:13 +0800
-From: Michael Chang <mchang@suse.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH] Use UEFI Time Service to calibrate TSC
-Message-ID: <20151112073412.GA16393@linux-dsax.tai.apac.novell.com>
-Mail-Followup-To: The development of GNU GRUB <grub-devel@gnu.org>
+	(envelope-from <arvidjaar@gmail.com>) id 1ZwncG-0006d9-Pa
+	for grub-devel@gnu.org; Thu, 12 Nov 2015 03:52:25 -0500
+Received: from mail-ob0-x236.google.com ([2607:f8b0:4003:c01::236]:33077)
+	by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <arvidjaar@gmail.com>) id 1ZwncG-0006d5-Kq
+	for grub-devel@gnu.org; Thu, 12 Nov 2015 03:52:24 -0500
+Received: by obbww6 with SMTP id ww6so41656817obb.0
+	for <grub-devel@gnu.org>; Thu, 12 Nov 2015 00:52:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type:content-transfer-encoding;
+	bh=ZsFACiLobbU7ZzNyWEx3T0x0moCm3fEEYIzBmjgKu0Y=;
+	b=HqjPfvKO24W8YUeLZwuFaKqtTPZiO5eI1/g2JxVI4/baSimwrsZewa46qLan70QfHp
+	N5fImDVXS8+MXWXLulRiO6eo5//GKZiAOxFgO2K2SxKPGzTDza3nLKW0NvLqeSN833G/
+	mYEq4tioMUZ+q5xR2MimV0mq6MMIiHeBgsLdcbJpf/L8A2iPt4XVLhWQ9g4OJWrANYog
+	CoaZKzWeEHr4Emkqau5gU1ePvoojDhgFHg54mx20JsBN9rR0/HWNAKxwezQDANSgCIDX
+	6uvLn8MSlXQgzi9l/CtezW60B/B8aOwBs5Ox2v1fRLrbqsu7D1XQ6s1Hm3NdSrNPhaT2
+	INGw==
+MIME-Version: 1.0
+X-Received: by 10.60.51.5 with SMTP id g5mr8434829oeo.35.1447318344090; Thu,
+	12 Nov 2015 00:52:24 -0800 (PST)
+Received: by 10.202.102.151 with HTTP; Thu, 12 Nov 2015 00:52:24 -0800 (PST)
+In-Reply-To: <20151112073412.GA16393@linux-dsax.tai.apac.novell.com>
 References: <20151109070746.GA21701@linux-dsax.tai.apac.novell.com>
 	<CAA91j0WiWDUw5zWpaJCbL_UNh4F9pYNQ+gGT_fFydE+Cro=Fpw@mail.gmail.com>
 	<20151109080356.GA20546@linux-dsax.tai.apac.novell.com>
 	<56409E38.8010804@gmail.com> <5640ABF1.1020801@gmail.com>
-MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="AhhlLboLdkugWU4S"
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <5640ABF1.1020801@gmail.com>
-User-Agent: Mutt/1.5.21 (2010-09-15)
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
-X-Received-From: 137.65.250.26
+	<20151112073412.GA16393@linux-dsax.tai.apac.novell.com>
+Date: Thu, 12 Nov 2015 11:52:24 +0300
+Message-ID: <CAA91j0VZ0=6WrPOUMWf9Je-a63xov-sx-s4KjT+v=MakGpp1-w@mail.gmail.com>
+Subject: Re: [PATCH] Use UEFI Time Service to calibrate TSC
+From: Andrei Borzenkov <arvidjaar@gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2607:f8b0:4003:c01::236
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -46,300 +56,42 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 12 Nov 2015 07:45:23 -0000
+X-List-Received-Date: Thu, 12 Nov 2015 08:52:26 -0000
 
+On Thu, Nov 12, 2015 at 10:34 AM, Michael Chang <mchang@suse.com> wrote:
+> On Mon, Nov 09, 2015 at 03:21:37PM +0100, Vladimir '=CF=86-coder/phcoder'=
+ Serbinenko wrote:
+>> On 09.11.2015 14:23, Vladimir '=CF=86-coder/phcoder' Serbinenko wrote:
+>> > On 09.11.2015 09:03, Michael Chang wrote:
+>
+>> Attached proof-of-concept. It's all in one file but different methods
+>> should probably go in separate files.
+>
+> Hi Vladmir,
+>
+> Thanks for your guidence to the better fix. I built your patch with
+> attach patch on top of yours to fix the errors found in our build
+> service and also some other affected platforms which might also need the
+> similar fix.
+>
 
---AhhlLboLdkugWU4S
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
+Why did you need to move i386-pc ACPI files to core? They are used by
+acpi module only anyway, so there is no logical reason to do it?
 
-On Mon, Nov 09, 2015 at 03:21:37PM +0100, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
-> On 09.11.2015 14:23, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
-> > On 09.11.2015 09:03, Michael Chang wrote:
-
-> Attached proof-of-concept. It's all in one file but different methods
-> should probably go in separate files.
-
-Hi Vladmir,
-
-Thanks for your guidence to the better fix. I built your patch with
-attach patch on top of yours to fix the errors found in our build
-service and also some other affected platforms which might also need the
-similar fix.
-
-In the attatched patch, for i386-pc the acpi module was not built into
-kernel because from your patch seems not use pmtimer on it. That would
-be help in saving up the kernel image size.
-
-I have tested on x86_64-efi and i386-pc and so far it works as expected.
-Please note I also manually tweaked the patch to run pmtimer calibration
-in efi and it also worked.
-
-Thanks,
-Michael
-
---AhhlLboLdkugWU4S
-Content-Type: text/x-patch; charset=us-ascii
-Content-Disposition: attachment; filename="pm-build-fix.diff"
-
-diff --git a/grub-core/Makefile.am b/grub-core/Makefile.am
-index 7a1ffdc..c671aed 100644
---- a/grub-core/Makefile.am
-+++ b/grub-core/Makefile.am
-@@ -118,6 +118,7 @@ endif
- 
- if COND_i386_multiboot
- KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/i386/tsc.h
-+KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/acpi.h
- endif
- 
- if COND_i386_qemu
-@@ -162,6 +163,7 @@ endif
- if COND_ia64_efi
- KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/efi/efi.h
- KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/efi/disk.h
-+KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/acpi.h
- endif
- 
- if COND_mips
-@@ -236,11 +238,13 @@ KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/arm/efi/loader.h
- KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/efi/efi.h
- KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/efi/disk.h
- KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/arm/system.h
-+KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/acpi.h
- endif
- 
- if COND_arm64_efi
- KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/efi/efi.h
- KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/efi/disk.h
-+KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/acpi.h
- endif
- 
- if COND_emu
-diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
-index c4c82ec..54ec3c8 100644
---- a/grub-core/Makefile.core.def
-+++ b/grub-core/Makefile.core.def
-@@ -675,6 +675,8 @@ module = {
-   name = acpi;
- 
-   common = commands/acpi.c;
-+  i386_pc = kern/i386/pc/acpi.c;
-+  i386_pc = kern/acpi.c;
- 
-   enable = efi;
-   enable = i386_pc;
-diff --git a/grub-core/commands/i386/pc/acpi.c b/grub-core/commands/i386/pc/acpi.c
-deleted file mode 100644
-index 297f5d0..0000000
---- a/grub-core/commands/i386/pc/acpi.c
-+++ /dev/null
-@@ -1,83 +0,0 @@
--/* acpi.c - get acpi tables. */
--/*
-- *  GRUB  --  GRand Unified Bootloader
-- *  Copyright (C) 2009  Free Software Foundation, Inc.
-- *
-- *  GRUB is free software: you can redistribute it and/or modify
-- *  it under the terms of the GNU General Public License as published by
-- *  the Free Software Foundation, either version 3 of the License, or
-- *  (at your option) any later version.
-- *
-- *  GRUB is distributed in the hope that it will be useful,
-- *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-- *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-- *  GNU General Public License for more details.
-- *
-- *  You should have received a copy of the GNU General Public License
-- *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-- */
--
--#include <grub/acpi.h>
--#include <grub/misc.h>
--
--struct grub_acpi_rsdp_v10 *
--grub_machine_acpi_get_rsdpv1 (void)
--{
--  int ebda_len;
--  grub_uint8_t *ebda, *ptr;
--
--  grub_dprintf ("acpi", "Looking for RSDP. Scanning EBDA\n");
--  ebda = (grub_uint8_t *) ((* ((grub_uint16_t *) 0x40e)) << 4);
--  ebda_len = * (grub_uint16_t *) ebda;
--  if (! ebda_len) /* FIXME do we really need this check? */
--    goto scan_bios;
--  for (ptr = ebda; ptr < ebda + 0x400; ptr += 16)
--    if (grub_memcmp (ptr, GRUB_RSDP_SIGNATURE, GRUB_RSDP_SIGNATURE_SIZE) == 0
--	&& grub_byte_checksum (ptr, sizeof (struct grub_acpi_rsdp_v10)) == 0
--	&& ((struct grub_acpi_rsdp_v10 *) ptr)->revision == 0)
--      return (struct grub_acpi_rsdp_v10 *) ptr;
--
--scan_bios:
--  grub_dprintf ("acpi", "Looking for RSDP. Scanning BIOS\n");
--  for (ptr = (grub_uint8_t *) 0xe0000; ptr < (grub_uint8_t *) 0x100000;
--       ptr += 16)
--    if (grub_memcmp (ptr, GRUB_RSDP_SIGNATURE, GRUB_RSDP_SIGNATURE_SIZE) == 0
--	&& grub_byte_checksum (ptr, sizeof (struct grub_acpi_rsdp_v10)) == 0
--	&& ((struct grub_acpi_rsdp_v10 *) ptr)->revision == 0)
--      return (struct grub_acpi_rsdp_v10 *) ptr;
--  return 0;
--}
--
--struct grub_acpi_rsdp_v20 *
--grub_machine_acpi_get_rsdpv2 (void)
--{
--  int ebda_len;
--  grub_uint8_t *ebda, *ptr;
--
--  grub_dprintf ("acpi", "Looking for RSDP. Scanning EBDA\n");
--  ebda = (grub_uint8_t *) ((* ((grub_uint16_t *) 0x40e)) << 4);
--  ebda_len = * (grub_uint16_t *) ebda;
--  if (! ebda_len) /* FIXME do we really need this check? */
--    goto scan_bios;
--  for (ptr = ebda; ptr < ebda + 0x400; ptr += 16)
--    if (grub_memcmp (ptr, GRUB_RSDP_SIGNATURE, GRUB_RSDP_SIGNATURE_SIZE) == 0
--	&& grub_byte_checksum (ptr, sizeof (struct grub_acpi_rsdp_v10)) == 0
--	&& ((struct grub_acpi_rsdp_v10 *) ptr)->revision != 0
--	&& ((struct grub_acpi_rsdp_v20 *) ptr)->length < 1024
--	&& grub_byte_checksum (ptr, ((struct grub_acpi_rsdp_v20 *) ptr)->length)
--	== 0)
--      return (struct grub_acpi_rsdp_v20 *) ptr;
--
--scan_bios:
--  grub_dprintf ("acpi", "Looking for RSDP. Scanning BIOS\n");
--  for (ptr = (grub_uint8_t *) 0xe0000; ptr < (grub_uint8_t *) 0x100000;
--       ptr += 16)
--    if (grub_memcmp (ptr, GRUB_RSDP_SIGNATURE, GRUB_RSDP_SIGNATURE_SIZE) == 0
--	&& grub_byte_checksum (ptr, sizeof (struct grub_acpi_rsdp_v10)) == 0
--	&& ((struct grub_acpi_rsdp_v10 *) ptr)->revision != 0
--	&& ((struct grub_acpi_rsdp_v20 *) ptr)->length < 1024
--	&& grub_byte_checksum (ptr, ((struct grub_acpi_rsdp_v20 *) ptr)->length)
--	== 0)
--      return (struct grub_acpi_rsdp_v20 *) ptr;
--  return 0;
--}
-diff --git a/grub-core/kern/i386/pc/acpi.c b/grub-core/kern/i386/pc/acpi.c
-new file mode 100644
-index 0000000..297f5d0
---- /dev/null
-+++ b/grub-core/kern/i386/pc/acpi.c
-@@ -0,0 +1,83 @@
-+/* acpi.c - get acpi tables. */
-+/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2009  Free Software Foundation, Inc.
-+ *
-+ *  GRUB is free software: you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation, either version 3 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  GRUB is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-+ */
-+
-+#include <grub/acpi.h>
-+#include <grub/misc.h>
-+
-+struct grub_acpi_rsdp_v10 *
-+grub_machine_acpi_get_rsdpv1 (void)
-+{
-+  int ebda_len;
-+  grub_uint8_t *ebda, *ptr;
-+
-+  grub_dprintf ("acpi", "Looking for RSDP. Scanning EBDA\n");
-+  ebda = (grub_uint8_t *) ((* ((grub_uint16_t *) 0x40e)) << 4);
-+  ebda_len = * (grub_uint16_t *) ebda;
-+  if (! ebda_len) /* FIXME do we really need this check? */
-+    goto scan_bios;
-+  for (ptr = ebda; ptr < ebda + 0x400; ptr += 16)
-+    if (grub_memcmp (ptr, GRUB_RSDP_SIGNATURE, GRUB_RSDP_SIGNATURE_SIZE) == 0
-+	&& grub_byte_checksum (ptr, sizeof (struct grub_acpi_rsdp_v10)) == 0
-+	&& ((struct grub_acpi_rsdp_v10 *) ptr)->revision == 0)
-+      return (struct grub_acpi_rsdp_v10 *) ptr;
-+
-+scan_bios:
-+  grub_dprintf ("acpi", "Looking for RSDP. Scanning BIOS\n");
-+  for (ptr = (grub_uint8_t *) 0xe0000; ptr < (grub_uint8_t *) 0x100000;
-+       ptr += 16)
-+    if (grub_memcmp (ptr, GRUB_RSDP_SIGNATURE, GRUB_RSDP_SIGNATURE_SIZE) == 0
-+	&& grub_byte_checksum (ptr, sizeof (struct grub_acpi_rsdp_v10)) == 0
-+	&& ((struct grub_acpi_rsdp_v10 *) ptr)->revision == 0)
-+      return (struct grub_acpi_rsdp_v10 *) ptr;
-+  return 0;
-+}
-+
-+struct grub_acpi_rsdp_v20 *
-+grub_machine_acpi_get_rsdpv2 (void)
-+{
-+  int ebda_len;
-+  grub_uint8_t *ebda, *ptr;
-+
-+  grub_dprintf ("acpi", "Looking for RSDP. Scanning EBDA\n");
-+  ebda = (grub_uint8_t *) ((* ((grub_uint16_t *) 0x40e)) << 4);
-+  ebda_len = * (grub_uint16_t *) ebda;
-+  if (! ebda_len) /* FIXME do we really need this check? */
-+    goto scan_bios;
-+  for (ptr = ebda; ptr < ebda + 0x400; ptr += 16)
-+    if (grub_memcmp (ptr, GRUB_RSDP_SIGNATURE, GRUB_RSDP_SIGNATURE_SIZE) == 0
-+	&& grub_byte_checksum (ptr, sizeof (struct grub_acpi_rsdp_v10)) == 0
-+	&& ((struct grub_acpi_rsdp_v10 *) ptr)->revision != 0
-+	&& ((struct grub_acpi_rsdp_v20 *) ptr)->length < 1024
-+	&& grub_byte_checksum (ptr, ((struct grub_acpi_rsdp_v20 *) ptr)->length)
-+	== 0)
-+      return (struct grub_acpi_rsdp_v20 *) ptr;
-+
-+scan_bios:
-+  grub_dprintf ("acpi", "Looking for RSDP. Scanning BIOS\n");
-+  for (ptr = (grub_uint8_t *) 0xe0000; ptr < (grub_uint8_t *) 0x100000;
-+       ptr += 16)
-+    if (grub_memcmp (ptr, GRUB_RSDP_SIGNATURE, GRUB_RSDP_SIGNATURE_SIZE) == 0
-+	&& grub_byte_checksum (ptr, sizeof (struct grub_acpi_rsdp_v10)) == 0
-+	&& ((struct grub_acpi_rsdp_v10 *) ptr)->revision != 0
-+	&& ((struct grub_acpi_rsdp_v20 *) ptr)->length < 1024
-+	&& grub_byte_checksum (ptr, ((struct grub_acpi_rsdp_v20 *) ptr)->length)
-+	== 0)
-+      return (struct grub_acpi_rsdp_v20 *) ptr;
-+  return 0;
-+}
-diff --git a/grub-core/kern/i386/tsc.c b/grub-core/kern/i386/tsc.c
-index 3b4786f..271c4db 100644
---- a/grub-core/kern/i386/tsc.c
-+++ b/grub-core/kern/i386/tsc.c
-@@ -145,6 +145,13 @@ calibrate_tsc_pit (void)
-   return 1;
- }
- 
-+static int
-+calibrate_tsc_hardcode (void)
-+{
-+  grub_tsc_rate = 5368;/* 800 MHz */
-+  return 1;
-+}
-+
- #endif
- 
- #if defined (GRUB_MACHINE_EFI)
-@@ -229,13 +236,6 @@ calibrate_tsc_xen (void)
- 
- #endif
- 
--static int
--calibrate_tsc_hardcode (void)
--{
--  grub_tsc_rate = 5368;/* 800 MHz */
--  return 1;
--}
--
- void
- grub_tsc_init (void)
- {
-
---AhhlLboLdkugWU4S--
+> In the attatched patch, for i386-pc the acpi module was not built into
+> kernel because from your patch seems not use pmtimer on it. That would
+> be help in saving up the kernel image size.
+>
+> I have tested on x86_64-efi and i386-pc and so far it works as expected.
+> Please note I also manually tweaked the patch to run pmtimer calibration
+> in efi and it also worked.
+>
+> Thanks,
+> Michael
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
