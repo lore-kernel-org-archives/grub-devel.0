@@ -1,58 +1,38 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ZxHJk-0008IZ-4N
-	for mharc-grub-devel@gnu.org; Fri, 13 Nov 2015 11:35:16 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:44521)
+	id 1ZxHbv-0005V1-4J
+	for mharc-grub-devel@gnu.org; Fri, 13 Nov 2015 11:54:03 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:51111)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1ZxHJc-0008IF-3y
-	for grub-devel@gnu.org; Fri, 13 Nov 2015 11:35:14 -0500
+	(envelope-from <kvlasov@odin.com>) id 1ZxHbs-0005Up-DJ
+	for grub-devel@gnu.org; Fri, 13 Nov 2015 11:54:01 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1ZxHJX-00038w-Tz
-	for grub-devel@gnu.org; Fri, 13 Nov 2015 11:35:08 -0500
-Received: from mail-lb0-x22b.google.com ([2a00:1450:4010:c04::22b]:36011)
+	(envelope-from <kvlasov@odin.com>) id 1ZxHbp-0001AG-7n
+	for grub-devel@gnu.org; Fri, 13 Nov 2015 11:54:00 -0500
+Received: from relay.parallels.com ([195.214.232.42]:55957)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1ZxHJX-00038f-N5
-	for grub-devel@gnu.org; Fri, 13 Nov 2015 11:35:03 -0500
-Received: by lbblt2 with SMTP id lt2so57149708lbb.3
-	for <grub-devel@gnu.org>; Fri, 13 Nov 2015 08:35:03 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=subject:to:references:cc:from:message-id:date:user-agent
-	:mime-version:in-reply-to:content-type:content-transfer-encoding;
-	bh=aR7Nh3knAprRWyTJTs+DVNilJX2Tn5SAu8nm1vfapiM=;
-	b=YkUFlk1xDO6qDVLNN570hOu3dIi7ky8j6Rpj8WjlLxUKHaEVCVRi+iGp1Hv8Ra4HuQ
-	bWFwIaGxQ7xNZ+J/pgRCa3G9zV8gBrdu0BZfNdZIPP25RAOf0/5726sS5PszJj/bbolc
-	z2BAeUpFwRwr4OX9Nuarz46y9WqrWZ+ufKzisKw5OUgtqzDlYndeK/X0Ze7ufwZDsXpn
-	zevZRquMrp8XJx/2XpvMghG5LwBI2+CBj3QGspxQaF/SPFG6Y/IC4YvpIovcY/EsSy3H
-	QONex7lZZifYEJ1HvVFM850wHMBDFEsfrECIm4djaNL5qoHYwZ+0SS1QpswUowsIfGmR
-	D+EQ==
-X-Received: by 10.112.200.40 with SMTP id jp8mr10940589lbc.104.1447432498717; 
-	Fri, 13 Nov 2015 08:34:58 -0800 (PST)
-Received: from [192.168.1.41] (ppp91-76-25-247.pppoe.mtu-net.ru.
-	[91.76.25.247]) by smtp.gmail.com with ESMTPSA id
-	ea3sm1194409lbc.18.2015.11.13.08.34.56
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Fri, 13 Nov 2015 08:34:56 -0800 (PST)
-Subject: Re: [PATCH] efinet: check for broken firmware
-To: Josef Bacik <jbacik@fb.com>,
-	Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>
-References: <1447366056-3328165-1-git-send-email-jbacik@fb.com>
-	<CAA91j0ULpi0EknUBRnPNDm+wNTKoTgYyakJeA+MTjxc_q55_AQ@mail.gmail.com>
-	<5645F3F9.7030405@fb.com>
-	<CAEaD8JMFVVzGr+5AumEa-UcyKVY7+fPgONciZDoPnR9_xKww9w@mail.gmail.com>
-	<CAA91j0V0H6Tq1_-sbRgCEFzFpZ6y48F71vZFRCHnNKEZ8itmrw@mail.gmail.com>
-	<56460749.9050404@fb.com>
-From: Andrei Borzenkov <arvidjaar@gmail.com>
-Message-ID: <5646112F.2030606@gmail.com>
-Date: Fri, 13 Nov 2015 19:34:55 +0300
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
-	Thunderbird/38.3.0
+	(envelope-from <kvlasov@odin.com>) id 1ZxHbp-00018F-0Z
+	for grub-devel@gnu.org; Fri, 13 Nov 2015 11:53:57 -0500
+Received: from [10.67.48.55] (helo=mail.parallels.net)
+	by relay.parallels.com with esmtps
+	(TLSv1.2:ECDHE-RSA-AES256-SHA384:256) (Exim 4.86)
+	(envelope-from <kvlasov@odin.com>) id 1ZxHGH-0003AM-6u
+	for grub-devel@gnu.org; Fri, 13 Nov 2015 19:31:41 +0300
+Received: from dhcp-10-30-29-140.sw.ru (10.30.29.140) by
+	MSK-EXCH1.sw.swsoft.com (10.67.48.55) with Microsoft SMTP Server (TLS)
+	id 15.0.1130.7; Fri, 13 Nov 2015 17:31:37 +0100
+Date: Fri, 13 Nov 2015 19:31:32 +0300
+From: Konstantin Vlasov <kvlasov@odin.com>
+Organization: Parallels/Odin
+X-Priority: 3 (Normal)
+Message-ID: <324294321.20151113193132@odin.com>
+To: <grub-devel@gnu.org>
+Subject: Patch for terminal definition in gfx themes
 MIME-Version: 1.0
-In-Reply-To: <56460749.9050404@fb.com>
-Content-Type: text/plain; charset=utf-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:4010:c04::22b
-Cc: The development of GRUB 2 <grub-devel@gnu.org>, kernel-team@fb.com
+Content-Type: multipart/mixed; boundary="----------011085243211A95A1"
+X-ClientProxiedBy: US-EXCH2.sw.swsoft.com (10.255.249.46) To
+	MSK-EXCH1.sw.swsoft.com (10.67.48.55)
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
+X-Received-From: 195.214.232.42
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -65,29 +45,54 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 13 Nov 2015 16:35:14 -0000
+X-List-Received-Date: Fri, 13 Nov 2015 16:54:01 -0000
 
-13.11.2015 18:52, Josef Bacik пишет:
-> On 11/13/2015 09:39 AM, Andrei Borzenkov wrote:
->> On Fri, Nov 13, 2015 at 5:38 PM, Vladimir 'phcoder' Serbinenko
->> <phcoder@gmail.com> wrote:
->>> Please try the patch currently used in Solaris flavour of GRUB. I
->>> think of
->>> upstreaming their mnp driver
->>
->>
->> where can we get it?
->>
->
-> It is in part2 of the solaris source code here
->
-> http://www.oracle.com/technetwork/opensource/systems-solaris-1562786.html
+------------011085243211A95A1
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 
-Ah, I was not aware of this. Thanks!
+Hi,
 
->
-> You're welcome, I just saved you a 1.9 gig download of part 1 ;),
->
+I discovered that terminal size and position in GFX themes are calculated 
+incorrectly: proportional units for terminal-top and terminal-height values are 
+calculated from the screen width, not height as one would expect.
 
-Sure, much appreciated.
+I attached the patch for fixing it.
+
+
+-- 
+Best regards,
+ Konstantin                          mailto:kvlasov@odin.com
+------------011085243211A95A1
+Content-Type: application/octet-stream;
+	name="grub-gfx-terminal-sizes-fix.patch"
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment;
+	filename="grub-gfx-terminal-sizes-fix.patch"
+
+ZGlmZiAtLWdpdCBhL2dydWItY29yZS9nZnhtZW51L3RoZW1lX2xvYWRlci5jIGIvZ3J1Yi1j
+b3JlL2dmeG1lbnUvdGhlbWVfbG9hZGVyLmMKaW5kZXggMWE2ZWQxZC4uMDI5NzgzOSAxMDA2
+NDQKLS0tIGEvZ3J1Yi1jb3JlL2dmeG1lbnUvdGhlbWVfbG9hZGVyLmMKKysrIGIvZ3J1Yi1j
+b3JlL2dmeG1lbnUvdGhlbWVfbG9hZGVyLmMKQEAgLTI1NCw5ICsyNTQsOSBAQCB0aGVtZV9z
+ZXRfc3RyaW5nIChncnViX2dmeG1lbnVfdmlld190IHZpZXcsCiAgIGVsc2UgaWYgKCEgZ3J1
+Yl9zdHJjbXAgKCJ0ZXJtaW5hbC10b3AiLCBuYW1lKSkKICAgICB7CiAgICAgICB1bnNpZ25l
+ZCBpbnQgdG1wOwogICAgICAgaW50IGVyciA9IHRoZW1lX2dldF91bnNpZ25lZF9pbnRfZnJv
+bV9wcm9wb3J0aW9uYWwgKHZhbHVlLAotICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
+ICAgICAgICAgICAgICAgICAgICAgICAgICAgIHZpZXctPnNjcmVlbi53aWR0aCwKKyAgICAg
+ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICB2
+aWV3LT5zY3JlZW4uaGVpZ2h0LAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
+ICAgICAgICAgICAgICAgICAgICAgICAgICZ0bXApOwogICAgICAgaWYgKGVyciAhPSBHUlVC
+X0VSUl9OT05FKQogICAgICAgICByZXR1cm4gZXJyOwogICAgICAgdmlldy0+dGVybWluYWxf
+cmVjdC55ID0gdG1wOwpAQCAtMjc0LDkgKzI3NCw5IEBAIHRoZW1lX3NldF9zdHJpbmcgKGdy
+dWJfZ2Z4bWVudV92aWV3X3QgdmlldywKICAgZWxzZSBpZiAoISBncnViX3N0cmNtcCAoInRl
+cm1pbmFsLWhlaWdodCIsIG5hbWUpKQogICAgIHsKICAgICAgIHVuc2lnbmVkIGludCB0bXA7
+CiAgICAgICBpbnQgZXJyID0gdGhlbWVfZ2V0X3Vuc2lnbmVkX2ludF9mcm9tX3Byb3BvcnRp
+b25hbCAodmFsdWUsCi0gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
+ICAgICAgICAgICAgICAgICAgdmlldy0+c2NyZWVuLndpZHRoLAorICAgICAgICAgICAgICAg
+ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIHZpZXctPnNjcmVl
+bi5oZWlnaHQsCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
+ICAgICAgICAgICAgICAgJnRtcCk7CiAgICAgICBpZiAoZXJyICE9IEdSVUJfRVJSX05PTkUp
+CiAgICAgICAgIHJldHVybiBlcnI7CiAgICAgICB2aWV3LT50ZXJtaW5hbF9yZWN0LmhlaWdo
+dCA9IHRtcDsK
+------------011085243211A95A1--
 
