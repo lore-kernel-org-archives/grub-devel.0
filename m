@@ -1,47 +1,40 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ZyQRo-0003fN-Vl
-	for mharc-grub-devel@gnu.org; Mon, 16 Nov 2015 15:32:21 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:35865)
+	id 1ZyQUh-0001Dv-Ui
+	for mharc-grub-devel@gnu.org; Mon, 16 Nov 2015 15:35:19 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:48723)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1ZyDuC-0005Tr-98
-	for grub-devel@gnu.org; Mon, 16 Nov 2015 02:08:49 -0500
+	(envelope-from <mcheung63@hotmail.com>) id 1ZxsEc-0008Jb-3G
+	for grub-devel@gnu.org; Sun, 15 Nov 2015 03:00:27 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1ZyDuA-0001qq-Up
-	for grub-devel@gnu.org; Mon, 16 Nov 2015 02:08:48 -0500
-Received: from mail-wm0-x232.google.com ([2a00:1450:400c:c09::232]:33543)
+	(envelope-from <mcheung63@hotmail.com>) id 1ZxsEY-0006D0-SM
+	for grub-devel@gnu.org; Sun, 15 Nov 2015 03:00:26 -0500
+Received: from bay004-omc1s13.hotmail.com ([65.54.190.24]:55040)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1ZyDuA-0001q8-Mp
-	for grub-devel@gnu.org; Mon, 16 Nov 2015 02:08:46 -0500
-Received: by wmec201 with SMTP id c201so160884102wme.0
-	for <grub-devel@gnu.org>; Sun, 15 Nov 2015 23:08:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:cc:content-type;
-	bh=U6kkvyaXKpEBnYk2Oa1d4aRkGtFk6ODrHTwTLUZQNSg=;
-	b=LMn1FZZJaY4BhDToZF208b4y0PZhHhyIkvhNqGket27ecup3pnaeqvqEg0la/c5Ysf
-	KM/FHZgnoAeNDOSbvmg5itaGC43mAR0/Nkk4ynviAHLfso/9VtLJO8tAzeXnNCV7J2v/
-	I4jlB0HAZQvJApiGwA/RPBiktKO6hLXizCFYq0wPzPa0L49sTf95IieT2hksbVbGh+BV
-	MMZdSYAUnoFwVtHDyBuqmXSSDIuME5sbsFaHFtN79IZbMOmIZbxfkrOH3jYAONuAh7mT
-	QU1SKRghiVkBssSh+f/H9Qmu5kteORT9FNpkoR6eq/JIOspLgcbEgh+7lCg7sCbV3qIt
-	OEdA==
+	(envelope-from <mcheung63@hotmail.com>)
+	id 1ZxsEY-0006Cv-J9; Sun, 15 Nov 2015 03:00:22 -0500
+Received: from BAY178-W40 ([65.54.190.60]) by BAY004-OMC1S13.hotmail.com over
+	TLS secured channel with Microsoft SMTPSVC(7.5.7601.23008); 
+	Sun, 15 Nov 2015 00:00:22 -0800
+X-TMN: [HJBwRwvXiOh18CiSinPSRZ63KPEne11BSZR/09Wv6bU=]
+X-Originating-Email: [mcheung63@hotmail.com]
+Message-ID: <BAY178-W407B73D03DAC88431BD185B51F0@phx.gbl>
+Content-Type: multipart/alternative;
+	boundary="_a96fc1f4-c457-4dfa-8a3b-89d3ef251860_"
+From: Peter Cheung <mcheung63@hotmail.com>
+To: Andrei Borzenkov <arvidjaar@gmail.com>, "grub-devel@gnu.org"
+	<grub-devel@gnu.org>, "help-grub@gnu.org" <help-grub@gnu.org>
+Subject: RE: flex version
+Date: Sun, 15 Nov 2015 16:00:21 +0800
+Importance: Normal
+In-Reply-To: <56482583.9050908@gmail.com>
+References: <BLU436-SMTP79119ED68DBE5E0870412DB5100@phx.gbl>,
+	<56482583.9050908@gmail.com>
 MIME-Version: 1.0
-X-Received: by 10.194.116.100 with SMTP id jv4mr33616045wjb.67.1447657725701; 
-	Sun, 15 Nov 2015 23:08:45 -0800 (PST)
-Received: by 10.27.75.146 with HTTP; Sun, 15 Nov 2015 23:08:45 -0800 (PST)
-Received: by 10.27.75.146 with HTTP; Sun, 15 Nov 2015 23:08:45 -0800 (PST)
-In-Reply-To: <56496DD2.4090405@suse.com>
-References: <1446443495-10376-1-git-send-email-jgross@suse.com>
-	<56496DD2.4090405@suse.com>
-Date: Mon, 16 Nov 2015 08:08:45 +0100
-Message-ID: <CAEaD8JPKd6D6a6LsjYKBVLrpktTPFWnB0iBM0U5uV-mHBHA5fg@mail.gmail.com>
-Subject: Re: [PATCH 0/6] grub-xen: support booting huge pv-domains
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-To: Juergen Gross <jgross@suse.com>
-Content-Type: multipart/alternative; boundary=001a1130d26a7f32950524a314d3
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:400c:c09::232
-Cc: The development of GRUB 2 <grub-devel@gnu.org>, xen-devel@lists.xen.org
+X-OriginalArrivalTime: 15 Nov 2015 08:00:22.0127 (UTC)
+	FILETIME=[AD698FF0:01D11F7B]
+X-detected-operating-system: by eggs.gnu.org: Windows 7 or 8 [fuzzy]
+X-Received-From: 65.54.190.24
+X-Mailman-Approved-At: Mon, 16 Nov 2015 09:05:52 -0500
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -54,129 +47,85 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 16 Nov 2015 07:08:49 -0000
+X-List-Received-Date: Sun, 15 Nov 2015 08:00:27 -0000
 
---001a1130d26a7f32950524a314d3
-Content-Type: text/plain; charset=UTF-8
+--_a96fc1f4-c457-4dfa-8a3b-89d3ef251860_
+Content-Type: text/plain; charset="windows-1251"
 Content-Transfer-Encoding: quoted-printable
 
-Sorry for delay. Just this patch series is more difficult to review for me
-but I'm definitely not ignoring it. I'll try to get to it this week
-Le 16 nov. 2015 6:47 AM, "Juergen Gross" <jgross@suse.com> a =C3=A9crit :
+One side question=2C only mac need this patch. If we do it this way:
+flex --version | egrep -o '[0-9]+\.[0-9]+\.[0-9]+'
+Then linux flex also works fine.
+thanksfrom Peter
+> Subject: Re: flex version
+> To: mcheung63@hotmail.com=3B grub-devel@gnu.org=3B help-grub@gnu.org
+> From: arvidjaar@gmail.com
+> Date: Sun=2C 15 Nov 2015 09:26:11 +0300
+>=20
+> 14.11.2015 19:22=2C Peter Cheung =EF=E8=F8=E5=F2:
+> > hi
+> >     my flex in mac is installed using macports.
+> >
+> > $flex --version
+> > flex 2.5.35 Apple(flex-31)
+> >
+> > And the line in configure fail
+> >
+> > version=3D`$LEX --version | $AWK '{ split($NF=2Cx=2C".")=3B print x[1]*=
+10000+x[2]*100+x[3]=3B }=92`
+> >
+> > Better to change it to:
+> >
+> > version=3D`$LEX --version | sed 's/flex //'|sed 's/ .*//'| $AWK '{ spli=
+t($NF=2Cx=2C".")=3B print x[1]*10000+x[2]*100+x[3]=3B }=92`
+> >
+>=20
+> Does attached patch help?
+ 		 	   		  =
 
-> On 02/11/15 06:51, Juergen Gross wrote:
-> > The Xen hypervisor supports starting a dom0 with large memory (up to
-> > the TB range) by not including the initrd and p2m list in the initial
-> > kernel mapping. Especially the p2m list can grow larger than the
-> > available virtual space in the initial mapping.
-> >
-> > The started kernel is indicating the support of each feature via
-> > elf notes.
-> >
-> > This series enables grub-xen to do the same as the hypervisor.
-> >
-> > Tested with:
-> > - 32 bit domU (kernel not supporting unmapped initrd)
-> > - 32 bit domU (kernel supporting unmapped initrd)
-> > - 1 GB 64 bit domU (kernel supporting unmapped initrd, not p2m)
-> > - 1 GB 64 bit domU (kernel supporting unmapped initrd and p2m)
-> > - 900GB 64 bit domU (kernel supporting unmapped initrd and p2m)
-> >
-> >
-> > Juergen Gross (6):
-> >   xen: factor out p2m list allocation into separate function
-> >   xen: factor out allocation of special pages into separate function
-> >   xen: factor out allocation of page tables into separate function
-> >   xen: add capability to load initrd outside of initial mapping
-> >   xen: modify page table construction
-> >   xen: add capability to load p2m list outside of kernel mapping
-> >
-> >  grub-core/lib/i386/xen/relocator.S   |  47 ++--
-> >  grub-core/lib/x86_64/xen/relocator.S |  41 ++-
-> >  grub-core/lib/xen/relocator.c        |  22 +-
-> >  grub-core/loader/i386/xen.c          | 521
-> +++++++++++++++++++++++++----------
-> >  grub-core/loader/i386/xen_fileXX.c   |   7 +
-> >  include/grub/xen/relocator.h         |   6 +-
-> >  include/grub/xen_file.h              |   3 +
-> >  7 files changed, 446 insertions(+), 201 deletions(-)
-> >
->
-> I'd really appreciate some kind of reaction.
->
-> Is the general approach acceptable?
->
->
-> Juergen
->
-
---001a1130d26a7f32950524a314d3
-Content-Type: text/html; charset=UTF-8
+--_a96fc1f4-c457-4dfa-8a3b-89d3ef251860_
+Content-Type: text/html; charset="windows-1251"
 Content-Transfer-Encoding: quoted-printable
 
-<p>Sorry for delay. Just this patch series is more difficult to review for =
-me but I&#39;m definitely not ignoring it. I&#39;ll try to get to it this w=
-eek</p><div class=3D"gmail_quote">Le=C2=A016 nov. 2015 6:47 AM, &quot;Juerg=
-en Gross&quot; &lt;<a href=3D"mailto:jgross@suse.com">jgross@suse.com</a>&g=
-t; a =C3=A9crit=C2=A0:<br type=3D"attribution"><blockquote class=3D"gmail_q=
-uote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1e=
-x">On 02/11/15 06:51, Juergen Gross wrote:<br>
-&gt; The Xen hypervisor supports starting a dom0 with large memory (up to<b=
-r>
-&gt; the TB range) by not including the initrd and p2m list in the initial<=
-br>
-&gt; kernel mapping. Especially the p2m list can grow larger than the<br>
-&gt; available virtual space in the initial mapping.<br>
-&gt;<br>
-&gt; The started kernel is indicating the support of each feature via<br>
-&gt; elf notes.<br>
-&gt;<br>
-&gt; This series enables grub-xen to do the same as the hypervisor.<br>
-&gt;<br>
-&gt; Tested with:<br>
-&gt; - 32 bit domU (kernel not supporting unmapped initrd)<br>
-&gt; - 32 bit domU (kernel supporting unmapped initrd)<br>
-&gt; - 1 GB 64 bit domU (kernel supporting unmapped initrd, not p2m)<br>
-&gt; - 1 GB 64 bit domU (kernel supporting unmapped initrd and p2m)<br>
-&gt; - 900GB 64 bit domU (kernel supporting unmapped initrd and p2m)<br>
-&gt;<br>
-&gt;<br>
-&gt; Juergen Gross (6):<br>
-&gt;=C2=A0 =C2=A0xen: factor out p2m list allocation into separate function=
-<br>
-&gt;=C2=A0 =C2=A0xen: factor out allocation of special pages into separate =
-function<br>
-&gt;=C2=A0 =C2=A0xen: factor out allocation of page tables into separate fu=
-nction<br>
-&gt;=C2=A0 =C2=A0xen: add capability to load initrd outside of initial mapp=
-ing<br>
-&gt;=C2=A0 =C2=A0xen: modify page table construction<br>
-&gt;=C2=A0 =C2=A0xen: add capability to load p2m list outside of kernel map=
-ping<br>
-&gt;<br>
-&gt;=C2=A0 grub-core/lib/i386/xen/relocator.S=C2=A0 =C2=A0|=C2=A0 47 ++--<b=
-r>
-&gt;=C2=A0 grub-core/lib/x86_64/xen/relocator.S |=C2=A0 41 ++-<br>
-&gt;=C2=A0 grub-core/lib/xen/relocator.c=C2=A0 =C2=A0 =C2=A0 =C2=A0 |=C2=A0=
- 22 +-<br>
-&gt;=C2=A0 grub-core/loader/i386/xen.c=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 | =
-521 +++++++++++++++++++++++++----------<br>
-&gt;=C2=A0 grub-core/loader/i386/xen_fileXX.c=C2=A0 =C2=A0|=C2=A0 =C2=A07 +=
-<br>
-&gt;=C2=A0 include/grub/xen/relocator.h=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0|=
-=C2=A0 =C2=A06 +-<br>
-&gt;=C2=A0 include/grub/xen_file.h=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
- =C2=A0 |=C2=A0 =C2=A03 +<br>
-&gt;=C2=A0 7 files changed, 446 insertions(+), 201 deletions(-)<br>
-&gt;<br>
-<br>
-I&#39;d really appreciate some kind of reaction.<br>
-<br>
-Is the general approach acceptable?<br>
-<br>
-<br>
-Juergen<br>
-</blockquote></div>
+<html>
+<head>
+<style><!--
+.hmmessage P
+{
+margin:0px=3B
+padding:0px
+}
+body.hmmessage
+{
+font-size: 12pt=3B
+font-family:Calibri
+}
+--></style></head>
+<body class=3D'hmmessage'><div dir=3D'ltr'>One side question=2C only mac ne=
+ed this patch. If we do it this way:<div><br></div><div><p style=3D"font-si=
+ze: 14px=3B line-height: normal=3B font-family: Menlo=3B">flex --version | =
+egrep -o '[0-9]+\.[0-9]+\.[0-9]+'</p><p style=3D"font-size: 14px=3B line-he=
+ight: normal=3B font-family: Menlo=3B"><br></p><p style=3D"line-height: nor=
+mal=3B"><font face=3D"Arial=2C sans-serif" size=3D"2">Then linux flex also =
+works fine.</font></p><p style=3D"line-height: normal=3B"><font size=3D"2" =
+face=3D"Arial=2C sans-serif"><br></font></p><p style=3D"line-height: normal=
+=3B"><font size=3D"2" face=3D"Arial=2C sans-serif">thanks</font></p><p styl=
+e=3D"line-height: normal=3B"><font size=3D"2" face=3D"Arial=2C sans-serif">=
+from Peter</font></p><br><div>&gt=3B Subject: Re: flex version<br>&gt=3B To=
+: mcheung63@hotmail.com=3B grub-devel@gnu.org=3B help-grub@gnu.org<br>&gt=
+=3B From: arvidjaar@gmail.com<br>&gt=3B Date: Sun=2C 15 Nov 2015 09:26:11 +=
+0300<br>&gt=3B <br>&gt=3B 14.11.2015 19:22=2C Peter Cheung =EF=E8=F8=E5=F2:=
+<br>&gt=3B &gt=3B hi<br>&gt=3B &gt=3B     my flex in mac is installed using=
+ macports.<br>&gt=3B &gt=3B<br>&gt=3B &gt=3B $flex --version<br>&gt=3B &gt=
+=3B flex 2.5.35 Apple(flex-31)<br>&gt=3B &gt=3B<br>&gt=3B &gt=3B And the li=
+ne in configure fail<br>&gt=3B &gt=3B<br>&gt=3B &gt=3B version=3D`$LEX --ve=
+rsion | $AWK '{ split($NF=2Cx=2C".")=3B print x[1]*10000+x[2]*100+x[3]=3B }=
+=92`<br>&gt=3B &gt=3B<br>&gt=3B &gt=3B Better to change it to:<br>&gt=3B &g=
+t=3B<br>&gt=3B &gt=3B version=3D`$LEX --version | sed 's/flex //'|sed 's/ .=
+*//'| $AWK '{ split($NF=2Cx=2C".")=3B print x[1]*10000+x[2]*100+x[3]=3B }=
+=92`<br>&gt=3B &gt=3B<br>&gt=3B <br>&gt=3B Does attached patch help?<br></d=
+iv></div> 		 	   		  </div></body>
+</html>=
 
---001a1130d26a7f32950524a314d3--
+--_a96fc1f4-c457-4dfa-8a3b-89d3ef251860_--
 
