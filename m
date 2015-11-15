@@ -1,52 +1,50 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1Zxm57-0006v2-SX
-	for mharc-grub-devel@gnu.org; Sat, 14 Nov 2015 20:26:13 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:50290)
+	id 1ZyDYW-0006dQ-5x
+	for mharc-grub-devel@gnu.org; Mon, 16 Nov 2015 01:46:24 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:40513)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1ZxbZh-00014d-E5
-	for grub-devel@gnu.org; Sat, 14 Nov 2015 09:13:06 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1ZxqlY-0000AI-E2
+	for grub-devel@gnu.org; Sun, 15 Nov 2015 01:26:21 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1ZxbZg-0003FE-79
-	for grub-devel@gnu.org; Sat, 14 Nov 2015 09:13:05 -0500
-Received: from mail-wm0-x22c.google.com ([2a00:1450:400c:c09::22c]:33939)
+	(envelope-from <arvidjaar@gmail.com>) id 1ZxqlX-00063N-EQ
+	for grub-devel@gnu.org; Sun, 15 Nov 2015 01:26:20 -0500
+Received: from mail-lf0-x22e.google.com ([2a00:1450:4010:c07::22e]:32781)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1ZxbZg-0003F8-0K
-	for grub-devel@gnu.org; Sat, 14 Nov 2015 09:13:04 -0500
-Received: by wmvv187 with SMTP id v187so118651141wmv.1
-	for <grub-devel@gnu.org>; Sat, 14 Nov 2015 06:13:03 -0800 (PST)
+	(envelope-from <arvidjaar@gmail.com>)
+	id 1ZxqlS-000635-Vl; Sun, 15 Nov 2015 01:26:15 -0500
+Received: by lfaz4 with SMTP id z4so8094303lfa.0;
+	Sat, 14 Nov 2015 22:26:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:cc:content-type;
-	bh=FJOH1sHMKLcoUISKJmAj5X/bLlwjU16c/NTO5piyEbQ=;
-	b=DPjd9oVlFXT3s3U9jaAzx2CDGuDgs9sELpvauy+mzT65kGQgd+OFwG9k7q/kJutzk2
-	fz/ChtqHqLzPg7XofMssK/ZifncBNIZ5iDhFybhgAWb4nPunXWGGYABROqmG0ZExklTj
-	enkM6f0QtofXCI1sZbHaKY1DTqnCENHWfuhL0rr9J6xniDdpm9vS7WFnKP5f7H4W2dKM
-	UX+MMrGw7nm1vHvny9bZZc1T2sbTM697AnCYNIuDEBb4p+LQ9SBSB0rMri80BoQ5R9QP
-	ot1r24P45j6FFvkLUYy0C1p1vhQ3AMy0tpLtW9HVHJS4KmMxJ0/OLhs4EXq8P39hWIcw
-	crmQ==
+	h=subject:to:references:from:message-id:date:user-agent:mime-version
+	:in-reply-to:content-type;
+	bh=Ms2iL8goHDS5Fv2GDZlNRCTv8CGiAgtg/QVJqEDfeYc=;
+	b=a5wFEitnSC74yQufp0k0QsVyr9Keqi+eB2HQyOv8voOx9DwIthaCVfhGMwhb+ATx7C
+	8j3E/ZfAnNmjWXnJ6py/AhehSw0msNBKTHDRFgfzyVeE+bI3efiUd8NfvNm4fsAZ15Za
+	gBo+zDqvR6s56slzCmFnUaikYEbVo9P+R8HrP4f52SWgCk05Pdwgnfa2rdvP2/g1JIC8
+	fTtpBrgDcG8xmEo2zAOZfjoIOPlo+NiCcodAxDIxhTYCltzC3fuJ8cMPwobrm5lfYvWz
+	ZeKHHXdZqrGzxvraJrDTXvx10pasX1ATH/KY8hZzOmG/LI5ZcE2S0QD2QSM7mV/wB3Kf
+	GucQ==
+X-Received: by 10.25.170.210 with SMTP id t201mr615000lfe.16.1447568774045;
+	Sat, 14 Nov 2015 22:26:14 -0800 (PST)
+Received: from [192.168.1.41] (ppp91-76-25-247.pppoe.mtu-net.ru.
+	[91.76.25.247]) by smtp.gmail.com with ESMTPSA id
+	200sm4537296lfz.48.2015.11.14.22.26.12
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Sat, 14 Nov 2015 22:26:12 -0800 (PST)
+Subject: Re: flex version
+To: Peter Cheung <mcheung63@hotmail.com>, grub-devel@gnu.org, help-grub@gnu.org
+References: <BLU436-SMTP79119ED68DBE5E0870412DB5100@phx.gbl>
+From: Andrei Borzenkov <arvidjaar@gmail.com>
+Message-ID: <56482583.9050908@gmail.com>
+Date: Sun, 15 Nov 2015 09:26:11 +0300
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
+	Thunderbird/38.3.0
 MIME-Version: 1.0
-X-Received: by 10.194.6.226 with SMTP id e2mr8320964wja.109.1447510383289;
-	Sat, 14 Nov 2015 06:13:03 -0800 (PST)
-Received: by 10.27.75.146 with HTTP; Sat, 14 Nov 2015 06:13:02 -0800 (PST)
-Received: by 10.27.75.146 with HTTP; Sat, 14 Nov 2015 06:13:02 -0800 (PST)
-In-Reply-To: <D228DF3D-D4D9-4E5C-9372-AD6E963EE29B@fb.com>
-References: <1447366056-3328165-1-git-send-email-jbacik@fb.com>
-	<CAA91j0ULpi0EknUBRnPNDm+wNTKoTgYyakJeA+MTjxc_q55_AQ@mail.gmail.com>
-	<5645F3F9.7030405@fb.com>
-	<CAEaD8JMFVVzGr+5AumEa-UcyKVY7+fPgONciZDoPnR9_xKww9w@mail.gmail.com>
-	<56463B5E.7000600@fb.com> <5646A82F.3060503@gmail.com>
-	<D228DF3D-D4D9-4E5C-9372-AD6E963EE29B@fb.com>
-Date: Sat, 14 Nov 2015 15:13:02 +0100
-Message-ID: <CAEaD8JNe-570O+5AecjA4pNzG5S+5avKFsDV=21YFvTtxe6dYg@mail.gmail.com>
-Subject: Re: [PATCH] efinet: check for broken firmware
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-To: Josef Bacik <jbacik@fb.com>
-Content-Type: multipart/alternative; boundary=047d7b5d354e346b91052480c65c
+In-Reply-To: <BLU436-SMTP79119ED68DBE5E0870412DB5100@phx.gbl>
+Content-Type: multipart/mixed; boundary="------------040605090709080808010308"
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:400c:c09::22c
-Cc: Andrey Borzenkov <arvidjaar@gmail.com>,
-	The development of GRUB 2 <grub-devel@gnu.org>, kernel-team@fb.com
+X-Received-From: 2a00:1450:4010:c07::22e
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -59,94 +57,70 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 14 Nov 2015 14:13:06 -0000
+X-List-Received-Date: Sun, 15 Nov 2015 06:26:21 -0000
 
---047d7b5d354e346b91052480c65c
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+This is a multi-part message in MIME format.
+--------------040605090709080808010308
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-Le 14 nov. 2015 5:08 AM, "Josef Bacik" <jbacik@fb.com> a =C3=A9crit :
-
+14.11.2015 19:22, Peter Cheung пишет:
+> hi
+>     my flex in mac is installed using macports.
+>
+> $flex --version
+> flex 2.5.35 Apple(flex-31)
+>
+> And the line in configure fail
+>
+> version=`$LEX --version | $AWK '{ split($NF,x,"."); print x[1]*10000+x[2]*100+x[3]; }’`
+>
+> Better to change it to:
+>
+> version=`$LEX --version | sed 's/flex //'|sed 's/ .*//'| $AWK '{ split($NF,x,"."); print x[1]*10000+x[2]*100+x[3]; }’`
 >
 
->
+Does attached patch help?
 
-> > On Nov 13, 2015, at 10:19 PM, Andrei Borzenkov <arvidjaar@gmail.com>
-wrote:
+--------------040605090709080808010308
+Content-Type: text/x-patch;
+ name="awk-macports.patch"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: attachment;
+ filename="awk-macports.patch"
 
-> >
+From: Andrei Borzenkov <arvidjaar@gmail.com>
+Subject: [PATCH] configure: fix macports flex version detection
 
-> > 13.11.2015 22:34, Josef Bacik =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
+Macports add extra information after version itself:
 
-> >>> On 11/13/2015 09:38 AM, Vladimir 'phcoder' Serbinenko wrote:
+$flex --version
+flex 2.5.35 Apple(flex-31)
 
-> >>> Please try the patch currently used in Solaris flavour of GRUB. I
-think
+We require at least felx 2.5.35 so do not need to care about prehistoric
+"flex version n.n.n"; just use second field always.
 
-> >>> of upstreaming their mnp driver
+Reported by Peter Cheung <mcheung63@hotmail.com>
 
-> >>
+---
+ configure.ac | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-> >> This driver doesn't work at all for me.  I may have done a bad job
+diff --git a/configure.ac b/configure.ac
+index 9e8a606..3300545 100644
+--- a/configure.ac
++++ b/configure.ac
+@@ -315,7 +315,7 @@ AC_PROG_LN_S
+ if test "x$LEX" = "x:"; then
+   AC_MSG_ERROR([flex is not found])
+ else
+-  version=`$LEX --version | $AWK '{ split($NF,x,"."); print x[[1]]*10000+x[[2]]*100+x[[3]]; }'`
++  version=`$LEX --version | $AWK '{ split($2,x,"."); print x[[1]]*10000+x[[2]]*100+x[[3]]; }'`
+   if test -n "$version" -a "$version" -ge 20535; then
+     :
+   else
+-- 
+tg: (7994077..) u/flex-macports (depends on: master)
 
-> >> porting it, or the firmware is even crappier with MNP, either way it's
-
-> >> completely unusable.  I'll fix up this patch and send it along.
-Thanks,
-
-> >
-
-> > So that I understand. You have a system where a) there is MNP Binding
-Protocol on network device and b) this does not work? Or your system does
-not offer MNP Binding Protocol for device?
-
->
-
-> There is a MNP binding and the driver does not work. It sets everything
-up right but doesn't transmit or receive properly.
-
->
-
-Are you sure that the driver itself works? Could you have introduced bugs
-when adapting it?
-
-> I figured out why my original approach wasn't working and why it works if
-I don't switch to exclusive.  I can now switch to exclusive and have things
-still working, just fixing up the patch now, I'll finish it on Monday and
-send it out.  Thanks,
-
->
-
-> Josef
-
---047d7b5d354e346b91052480c65c
-Content-Type: text/html; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-
-<p></p><p>Le=C2=A014 nov. 2015 5:08 AM, &quot;Josef Bacik&quot; &lt;<a href=
-=3D"mailto:jbacik@fb.com">jbacik@fb.com</a>&gt; a =C3=A9crit=C2=A0:</p><p>&=
-gt;</p><p>&gt;</p><p>&gt; &gt; On Nov 13, 2015, at 10:19 PM, Andrei Borzenk=
-ov &lt;<a href=3D"mailto:arvidjaar@gmail.com">arvidjaar@gmail.com</a>&gt; w=
-rote:</p><p>&gt; &gt;</p><p>&gt; &gt; 13.11.2015 22:34, Josef Bacik =D0=BF=
-=D0=B8=D1=88=D0=B5=D1=82:</p><p>&gt; &gt;&gt;&gt; On 11/13/2015 09:38 AM, V=
-ladimir &#39;phcoder&#39; Serbinenko wrote:</p><p>&gt; &gt;&gt;&gt; Please =
-try the patch currently used in Solaris flavour of GRUB. I think</p><p>&gt;=
- &gt;&gt;&gt; of upstreaming their mnp driver</p><p>&gt; &gt;&gt;</p><p>&gt=
-; &gt;&gt; This driver doesn&#39;t work at all for me.=C2=A0 I may have don=
-e a bad job</p><p>&gt; &gt;&gt; porting it, or the firmware is even crappie=
-r with MNP, either way it&#39;s</p><p>&gt; &gt;&gt; completely unusable.=C2=
-=A0 I&#39;ll fix up this patch and send it along.=C2=A0 Thanks,</p><p>&gt; =
-&gt;</p><p>&gt; &gt; So that I understand. You have a system where a) there=
- is MNP Binding Protocol on network device and b) this does not work? Or yo=
-ur system does not offer MNP Binding Protocol for device?</p><p>&gt;</p><p>=
-&gt; There is a MNP binding and the driver does not work. It sets everythin=
-g up right but doesn&#39;t transmit or receive properly.</p><p>&gt;</p><p>A=
-re you sure that the driver itself works? Could you have introduced bugs wh=
-en adapting it?</p><p>&gt; I figured out why my original approach wasn&#39;=
-t working and why it works if I don&#39;t switch to exclusive.=C2=A0 I can =
-now switch to exclusive and have things still working, just fixing up the p=
-atch now, I&#39;ll finish it on Monday and send it out.=C2=A0 Thanks,</p><p=
->&gt;</p><p>&gt; Josef</p>
-
---047d7b5d354e346b91052480c65c--
+--------------040605090709080808010308--
 
