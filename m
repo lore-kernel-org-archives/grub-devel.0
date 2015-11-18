@@ -1,48 +1,42 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ZymLx-0008BA-Q6
-	for mharc-grub-devel@gnu.org; Tue, 17 Nov 2015 14:55:45 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:54557)
+	id 1Zz7p9-00027L-Tz
+	for mharc-grub-devel@gnu.org; Wed, 18 Nov 2015 13:51:19 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:59632)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1ZymLv-0008AK-93
-	for grub-devel@gnu.org; Tue, 17 Nov 2015 14:55:44 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1Zz7p7-00022K-1G
+	for grub-devel@gnu.org; Wed, 18 Nov 2015 13:51:17 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1ZymLq-0006uE-9G
-	for grub-devel@gnu.org; Tue, 17 Nov 2015 14:55:43 -0500
-Received: from mail-lb0-x22b.google.com ([2a00:1450:4010:c04::22b]:34727)
+	(envelope-from <arvidjaar@gmail.com>) id 1Zz7p3-0001cc-QV
+	for grub-devel@gnu.org; Wed, 18 Nov 2015 13:51:16 -0500
+Received: from mail-lb0-x22b.google.com ([2a00:1450:4010:c04::22b]:33859)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1ZymLp-0006u7-Hz
-	for grub-devel@gnu.org; Tue, 17 Nov 2015 14:55:37 -0500
-Received: by lbbcs9 with SMTP id cs9so12180421lbb.1
-	for <grub-devel@gnu.org>; Tue, 17 Nov 2015 11:55:36 -0800 (PST)
+	(envelope-from <arvidjaar@gmail.com>) id 1Zz7p3-0001cX-JJ
+	for grub-devel@gnu.org; Wed, 18 Nov 2015 13:51:13 -0500
+Received: by lbbcs9 with SMTP id cs9so30047509lbb.1
+	for <grub-devel@gnu.org>; Wed, 18 Nov 2015 10:51:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=subject:to:references:from:message-id:date:user-agent:mime-version
-	:in-reply-to:content-type:content-transfer-encoding;
-	bh=XqaVPc6UTeojDuIzlN2YZq7RTSVHJS2Dhy7wxbrq3wM=;
-	b=YqRoWKZODsLGZCaXz4+xNnzcuKk7BQTmqTQLhuJVwvkqGJZZj7jy3/FbZFSV7HnsFj
-	MSK3uj4SmJb02jlPETbikuCJgLlXClZVw1ZSEIyh0sbVhqWEHgrMowxLjEDdevcoIoY7
-	+AXYc5FHFGE083W3TVZk9jEpwPzNLa9oqRZ7DYILdhbAulrg3OPK60o14A6zxiwz5VYB
-	hbqF/QD7Bt9JFdyZqcjwgD26upneQvT6Qahtji30C/UmLOAHEj8XI5c7rLjq/Wg3Huhv
-	lz/UjeYJHFbRMl7g/BI/Ya2QQsuGE+U2tau0lw1nfCDYAv78vcSuMWI+4eBs66P4OQDr
-	TIBQ==
-X-Received: by 10.112.138.138 with SMTP id qq10mr21174047lbb.45.1447790136411; 
-	Tue, 17 Nov 2015 11:55:36 -0800 (PST)
-Received: from [192.168.1.41] (ppp91-76-25-247.pppoe.mtu-net.ru.
-	[91.76.25.247]) by smtp.gmail.com with ESMTPSA id
-	j189sm1724712lfg.46.2015.11.17.11.55.34 for <grub-devel@gnu.org>
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Tue, 17 Nov 2015 11:55:35 -0800 (PST)
-Subject: Re: [PATCH] net: reset nb->data per dns record lookup loop
-To: grub-devel@gnu.org
-References: <1447787251-1433231-1-git-send-email-jbacik@fb.com>
+	h=from:to:subject:date:message-id;
+	bh=9u9gD9N0HwcVta9G2j4E1PLOToMm1TtUMMxdB1RNijQ=;
+	b=RvbOG0TkX1poQAdDXd77cqTYcBf1gEgpa/YIB35H9SoGd34pfDjecuToQaRDfr4QLU
+	U9zVxRQMZEZW2/ZLllaH93XFUzzDon6ZHE5vpOKFTtQDA6sg5eki+70yEGV2XmQ4PrJW
+	2LlUpDBDy7rKD1pDYhbpij23hbFYREVGO6eZogyZtCV3cKpBUS/P19s6LN9UYvVAbkuZ
+	93kVRtjLBsMoyLr7CInH9YJVapXthCMnGt8BDDdy2i1a26O3gMW552/GHih9tsv8Q4io
+	qlXv/mqLGZdU8KJjJGKTEqEBs67zScr+nQVTpitOq5etrWiOZR6yKSn5+53DgoInTgyR
+	Dy1A==
+X-Received: by 10.112.129.70 with SMTP id nu6mr460563lbb.88.1447872672750;
+	Wed, 18 Nov 2015 10:51:12 -0800 (PST)
+Received: from localhost.localdomain (ppp91-76-25-247.pppoe.mtu-net.ru.
+	[91.76.25.247])
+	by smtp.gmail.com with ESMTPSA id gh1sm619243lbc.19.2015.11.18.10.51.11
+	for <grub-devel@gnu.org>
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-SHA bits=128/128);
+	Wed, 18 Nov 2015 10:51:11 -0800 (PST)
 From: Andrei Borzenkov <arvidjaar@gmail.com>
-Message-ID: <564B8636.3060004@gmail.com>
-Date: Tue, 17 Nov 2015 22:55:34 +0300
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
-	Thunderbird/38.3.0
-MIME-Version: 1.0
-In-Reply-To: <1447787251-1433231-1-git-send-email-jbacik@fb.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+To: grub-devel@gnu.org
+Subject: [PATCH] unix: do not close stdin in grub_passwd_get
+Date: Wed, 18 Nov 2015 21:51:07 +0300
+Message-Id: <1447872667-4652-1-git-send-email-arvidjaar@gmail.com>
+X-Mailer: git-send-email 1.9.1
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
 X-Received-From: 2a00:1450:4010:c04::22b
@@ -58,38 +52,46 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 17 Nov 2015 19:55:44 -0000
+X-List-Received-Date: Wed, 18 Nov 2015 18:51:18 -0000
 
-17.11.2015 22:07, Josef Bacik пишет:
-> We were resetting nb->data every time we tried a new server, but we need to do
-> it every time we try for a different record, otherwise we don't end up falling
-> back to the A record properly.  Thanks,
->
-> Signed-off-by: Josef Bacik <jbacik@fb.com>
-> ---
->   grub-core/net/dns.c | 2 +-
->   1 file changed, 1 insertion(+), 1 deletion(-)
->
-> diff --git a/grub-core/net/dns.c b/grub-core/net/dns.c
-> index c356318..9291aec 100644
-> --- a/grub-core/net/dns.c
-> +++ b/grub-core/net/dns.c
-> @@ -570,11 +570,11 @@ grub_net_dns_lookup (const char *name,
->             grub_err_t err2;
->             if (!sockets[j])
->               continue;
+This makes it impossible to read from stdin without controlling tty:
 
-Could you rebase to current head?
+10:/mnt # echo -e passwd\\npasswd | setsid ./grub-mkpasswd-pbkdf2 
+Enter password:
+Reenter password: ./grub-mkpasswd-pbkdf2: error: failure to read password.
+10:/mnt 
 
-> -          nb->data = nbd;
->
->             grub_size_t t = 0;
->             do
->               {
-> +              nb->data = nbd;
->                 if (servers[j].option == DNS_OPTION_IPV4 ||
->                    ((servers[j].option == DNS_OPTION_PREFER_IPV4) && (t++ == 0)) ||
->                    ((servers[j].option == DNS_OPTION_PREFER_IPV6) && (t++ == 1)))
->
+---
 
+Is there anything I missed and we *want* to close stdin under some conditions?
+
+ grub-core/osdep/unix/password.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/grub-core/osdep/unix/password.c b/grub-core/osdep/unix/password.c
+index 4b9507b..9996b24 100644
+--- a/grub-core/osdep/unix/password.c
++++ b/grub-core/osdep/unix/password.c
+@@ -54,7 +54,8 @@ grub_password_get (char buf[], unsigned buf_size)
+   grub_memset (buf, 0, buf_size);
+   if (!fgets (buf, buf_size, stdin))
+     {
+-      fclose (in);
++      if (in != stdin)
++	fclose (in);
+       return 0;
+     }
+   ptr = buf + strlen (buf) - 1;
+@@ -67,7 +68,8 @@ grub_password_get (char buf[], unsigned buf_size)
+   grub_xputs ("\n");
+   grub_refresh ();
+ 
+-  fclose (in);
++  if (in != stdin)
++    fclose (in);
+ 
+   return 1;
+ }
+-- 
+tg: (50d6f38..) bnc/954519 (depends on: master)
 
