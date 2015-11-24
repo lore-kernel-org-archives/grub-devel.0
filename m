@@ -1,53 +1,49 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1a0bQw-0008Ex-0a
-	for mharc-grub-devel@gnu.org; Sun, 22 Nov 2015 15:40:26 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:50044)
+	id 1a1HbW-0005QO-Ly
+	for mharc-grub-devel@gnu.org; Tue, 24 Nov 2015 12:42:10 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:45821)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <pgnet.dev@gmail.com>) id 1a0bQt-0008Er-4Q
-	for grub-devel@gnu.org; Sun, 22 Nov 2015 15:40:24 -0500
+	(envelope-from <prvs=8770dfae5e=jbacik@fb.com>) id 1a1HbT-0005Ok-Gg
+	for grub-devel@gnu.org; Tue, 24 Nov 2015 12:42:08 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <pgnet.dev@gmail.com>) id 1a0bQp-00067g-TC
-	for grub-devel@gnu.org; Sun, 22 Nov 2015 15:40:23 -0500
-Received: from mail-pa0-x22f.google.com ([2607:f8b0:400e:c03::22f]:36174)
+	(envelope-from <prvs=8770dfae5e=jbacik@fb.com>) id 1a1HbP-0007xS-Eu
+	for grub-devel@gnu.org; Tue, 24 Nov 2015 12:42:07 -0500
+Received: from mx0b-00082601.pphosted.com ([67.231.153.30]:56681)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <pgnet.dev@gmail.com>) id 1a0bQp-00067c-MQ
-	for grub-devel@gnu.org; Sun, 22 Nov 2015 15:40:19 -0500
-Received: by pacdm15 with SMTP id dm15so170048959pac.3
-	for <grub-devel@gnu.org>; Sun, 22 Nov 2015 12:40:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=subject:references:to:from:reply-to:message-id:date:user-agent
-	:mime-version:in-reply-to:content-type:content-transfer-encoding;
-	bh=7m8GGgG90IyFm6Q2p5UTUWcxaW/M03HhR4wK+wvy5EU=;
-	b=ruf2o0oJvR88p8tMqjD0L5RkDlfa74opWijv7PqEtpT39gwbBOl1tPyLxfHjPxQ3m1
-	vvy/FJtRvQ5A4M0/3pkEXiJlzNFG/gGLQdJ8xknyKQUyXACGyfhy6NzJJn1IEU/Gjqwj
-	gV/m/34Wt3xP9L4Hc+HuwevkzN9UPCF9JLwr4tssRFrktO8QFGUinEHHai7fhvQlz1b2
-	r6kn9eWvsgjbO3KaOGf5dsRheQePUYOlntbap+0k98PmKs+HZeKKBGJAT0fZdi7Dfm/C
-	REcFp9kcuwt4jDgIvY11onPU3dB3jQu1+RQLd0OHlNMh9lkbSY8udk8r1Ac/amDjJAbz
-	EMWQ==
-X-Received: by 10.98.80.22 with SMTP id e22mr12125859pfb.34.1448224818673;
-	Sun, 22 Nov 2015 12:40:18 -0800 (PST)
-Received: from deskEdgar.presence-group.net
-	(99-7-172-215.lightspeed.snmtca.sbcglobal.net. [99.7.172.215])
-	by smtp.gmail.com with ESMTPSA id
-	vu7sm3627310pbc.11.2015.11.22.12.40.17 for <grub-devel@gnu.org>
-	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Sun, 22 Nov 2015 12:40:18 -0800 (PST)
-Subject: Re: Grub2 documentation of the GRUB_CMDLINE_*XEN* parameters --
-	unclear. What's _intended_?
-References: <56510884.8060908@gmail.com> <20151122195437.GB4982@riva.ucam.org>
-To: grub-devel@gnu.org
-From: PGNet Dev <pgnet.dev@gmail.com>
-Message-ID: <56522860.5000301@gmail.com>
-Date: Sun, 22 Nov 2015 12:41:04 -0800
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:42.0) Gecko/20100101
-	Thunderbird/42.0
+	(envelope-from <prvs=8770dfae5e=jbacik@fb.com>) id 1a1HbP-0007xM-90
+	for grub-devel@gnu.org; Tue, 24 Nov 2015 12:42:03 -0500
+Received: from pps.filterd (m0001255.ppops.net [127.0.0.1])
+	by mx0b-00082601.pphosted.com (8.15.0.59/8.15.0.59) with SMTP id
+	tAOHfhf9008914; Tue, 24 Nov 2015 09:41:59 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=fb.com;
+	h=from : to : subject : date
+	: message-id : mime-version : content-type; s=facebook;
+	bh=1AHHgDBJMp5XCPlEW/Y/sqQoE+/RiyLGvBj8UgPnj3w=;
+	b=R1cCANRJ9ZWPz7yBEYbk95fIOqRN4cOuXS1tiH+1z4DbBBeJEGzXDqCuMuhoLlNi4sGV
+	Cuk37AQ2gfAQUITtW58QJY6qovM02ZD3zjO/i9DTDHzT6nnzHVYV+slqjIM7nRNm8sLb
+	tYzzNag4zPP3kpVh92aLcrFwWiXMl+27hP4= 
+Received: from mail.thefacebook.com ([199.201.64.23])
+	by mx0b-00082601.pphosted.com with ESMTP id 1ycu650dgt-2
+	(version=TLSv1/SSLv3 cipher=AES128-SHA bits=128 verify=NOT);
+	Tue, 24 Nov 2015 09:41:51 -0800
+Received: from localhost (192.168.52.123) by mail.thefacebook.com
+	(192.168.16.11) with Microsoft SMTP Server (TLS) id 14.3.248.2;
+	Tue, 24 Nov 2015 09:41:38 -0800
+From: Josef Bacik <jbacik@fb.com>
+To: <grub-devel@gnu.org>, <kernel-team@fb.com>, <arvidjaar@gmail.com>
+Subject: [PATCH REBASED] net: reset nb->data per dns record lookup loop
+Date: Tue, 24 Nov 2015 12:41:35 -0500
+Message-ID: <1448386895-22013-1-git-send-email-jbacik@fb.com>
+X-Mailer: git-send-email 2.1.0
 MIME-Version: 1.0
-In-Reply-To: <20151122195437.GB4982@riva.ucam.org>
-Content-Type: text/plain; charset=utf-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2607:f8b0:400e:c03::22f
+Content-Type: text/plain
+X-Originating-IP: [192.168.52.123]
+X-Proofpoint-Spam-Reason: safe
+X-FB-Internal: Safe
+X-Proofpoint-Virus-Version: vendor=fsecure engine=2.50.10432:, ,
+	definitions=2015-11-24_11:, , signatures=0
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic]
+X-Received-From: 67.231.153.30
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -60,46 +56,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 22 Nov 2015 20:40:24 -0000
+X-List-Received-Date: Tue, 24 Nov 2015 17:42:08 -0000
 
-On 11/22/2015 11:54 AM, Colin Watson wrote:
-> No, they aren't exclusive of one another, but are used to construct
-> different command lines.  GRUB_CMDLINE_XEN* are used for the hypervisor
-> command line; GRUB_CMDLINE_LINUX_XEN_REPLACE* are used for the Linux
-> kernel command line (but if unset, the corresponding GRUB_CMDLINE_LINUX*
-> values are used instead).
->
-> The misleading description you quote was the one in 2.00, but was
-> clarified in git a while ago:
->
->    http://git.savannah.gnu.org/cgit/grub.git/commit/?id=48f39bb4df5b903aaa66db9fdc6679571bff0dd9
+We were resetting nb->data every time we tried a new server, but we need to do
+it every time we try for a different record, otherwise we don't end up falling
+back to the A record properly.  Thanks,
 
-That's exactly the helpful clarification needed. Thanks!  It'd be useful 
-to have that updated on the grub2 website's docs -- it's just as valid 
-there.
+Signed-off-by: Josef Bacik <jbacik@fb.com>
+---
+-This is a rebase onto this mornings master.
 
->> And, what specifically gets mapped to Xen kernel's "options=" parameter
->> line?
->>
->> E.g., a grub2-mkconfig-generated xen*.cfg takes the form
+ grub-core/net/dns.c | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-> Upstream grub-mkconfig does not generate xen*.cfg at all.  This is an
-> openSUSE-specific patch.  From inspecting their source code, I believe
-> that the GRUB_CMDLINE_XEN* options will apply here.
+diff --git a/grub-core/net/dns.c b/grub-core/net/dns.c
+index b7e951a..82a3307 100644
+--- a/grub-core/net/dns.c
++++ b/grub-core/net/dns.c
+@@ -568,11 +568,10 @@ grub_net_dns_lookup (const char *name,
+ 	{
+           grub_err_t err2;
+ 
+-          nb->data = nbd;
+-
+           grub_size_t t = 0;
+           do
+             {
++              nb->data = nbd;
+               if (servers[j].option == DNS_OPTION_IPV4 ||
+                  ((servers[j].option == DNS_OPTION_PREFER_IPV4) && (t++ == 0)) ||
+                  ((servers[j].option == DNS_OPTION_PREFER_IPV6) && (t++ == 1)))
+-- 
+2.1.0
 
-I'd realized that there's different naming, e.g. the "grub2-mkconfig", 
-but had not realized this^^ diff as well.
-
->> The docs should clearly address which PARAMETERS map to the "options=" line,
->> and which to the kernel=" line in the Xen case.
->
-> No doubt, but it is up to the openSUSE maintainers to make sure that
-
-Noted.  The latest upgrade of the distro has proven to be quite 
-problematic, particularly in the real-world/modern { pv-kernel + Xen + 
-Grub2 + EFI } use case; and the docs are a bit of a mess.   I'd 
-_strongly_ prefer a grub2 instance closer to upstream's.  Not yet sure 
-what replacing the distro's with a 'clean' upstream build entails ...
-
-Thanks again for the response.
 
