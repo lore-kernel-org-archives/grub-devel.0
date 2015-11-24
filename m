@@ -1,57 +1,50 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1a1KW2-0005t2-IE
-	for mharc-grub-devel@gnu.org; Tue, 24 Nov 2015 15:48:42 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:38482)
+	id 1a1a3D-0006bp-93
+	for mharc-grub-devel@gnu.org; Wed, 25 Nov 2015 08:23:59 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:58868)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <seth.goldberg@oracle.com>) id 1a1KVy-0005ls-BJ
-	for grub-devel@gnu.org; Tue, 24 Nov 2015 15:48:39 -0500
+	(envelope-from <elliott@hpe.com>) id 1a1NP9-00043I-3W
+	for grub-devel@gnu.org; Tue, 24 Nov 2015 18:53:48 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <seth.goldberg@oracle.com>) id 1a1KVu-0007tF-9L
-	for grub-devel@gnu.org; Tue, 24 Nov 2015 15:48:38 -0500
-Received: from userp1040.oracle.com ([156.151.31.81]:34723)
+	(envelope-from <elliott@hpe.com>) id 1a1NP5-0007H4-P1
+	for grub-devel@gnu.org; Tue, 24 Nov 2015 18:53:47 -0500
+Received: from g9t5008.houston.hp.com ([15.240.92.66]:39475)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <seth.goldberg@oracle.com>) id 1a1KVu-0007sb-1v
-	for grub-devel@gnu.org; Tue, 24 Nov 2015 15:48:34 -0500
-Received: from userv0021.oracle.com (userv0021.oracle.com [156.151.31.71])
-	by userp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
-	ESMTP id tAOKmV3m011667
-	(version=TLSv1 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK)
-	for <grub-devel@gnu.org>; Tue, 24 Nov 2015 20:48:31 GMT
-Received: from aserv0121.oracle.com (aserv0121.oracle.com [141.146.126.235])
-	by userv0021.oracle.com (8.13.8/8.13.8) with ESMTP id tAOKmUgM032567
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=FAIL)
-	for <grub-devel@gnu.org>; Tue, 24 Nov 2015 20:48:31 GMT
-Received: from abhmp0006.oracle.com (abhmp0006.oracle.com [141.146.116.12])
-	by aserv0121.oracle.com (8.13.8/8.13.8) with ESMTP id tAOKmUNr032445
-	for <grub-devel@gnu.org>; Tue, 24 Nov 2015 20:48:30 GMT
-Received: from [192.168.2.112] (/73.189.216.229)
-	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Tue, 24 Nov 2015 12:48:30 -0800
-From: Seth Goldberg <seth.goldberg@oracle.com>
+	(envelope-from <elliott@hpe.com>) id 1a1NP5-000797-Hp
+	for grub-devel@gnu.org; Tue, 24 Nov 2015 18:53:43 -0500
+Received: from G9W0364.americas.hpqcorp.net (g9w0364.houston.hp.com
+	[16.216.193.45]) (using TLSv1 with cipher AES128-SHA (128/128 bits))
+	(No client certificate requested)
+	by g9t5008.houston.hp.com (Postfix) with ESMTPS id C823477;
+	Tue, 24 Nov 2015 23:53:36 +0000 (UTC)
+Received: from G4W6302.americas.hpqcorp.net (16.210.26.227) by
+	G9W0364.americas.hpqcorp.net (16.216.193.45) with Microsoft SMTP Server
+	(TLS) id 14.3.169.1; Tue, 24 Nov 2015 23:52:40 +0000
+Received: from G9W0745.americas.hpqcorp.net ([169.254.3.144]) by
+	G4W6302.americas.hpqcorp.net ([16.210.26.227]) with mapi id
+	14.03.0169.001; Tue, 24 Nov 2015 23:52:39 +0000
+From: "Elliott, Robert (Persistent Memory)" <elliott@hpe.com>
+To: "dan.j.williams@intel.com" <dan.j.williams@intel.com>,
+	"linux-nvdimm@lists.01.org" <linux-nvdimm@lists.01.org>,
+	"grub-devel@gnu.org" <grub-devel@gnu.org>
+Subject: grub causing NVDIMMs to be treated as normal memory
+Thread-Topic: grub causing NVDIMMs to be treated as normal memory
+Thread-Index: AdEnEv4ZO4jvy+DnQlWufTVf1E4tUg==
+Date: Tue, 24 Nov 2015 23:52:39 +0000
+Message-ID: <94D0CD8314A33A4D9D801C0FE68B40295BE539AF@G9W0745.americas.hpqcorp.net>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+x-originating-ip: [16.210.192.239]
 Content-Type: multipart/alternative;
-	boundary=Apple-Mail-734BB423-E2E2-4B73-98B2-257C3F121A60
-Content-Transfer-Encoding: 7bit
-Mime-Version: 1.0 (1.0)
-Subject: Re: Grub get and set efi variables
-Message-Id: <B9ECE850-68C5-4557-92AD-27D1CB7B7D4D@oracle.com>
-Date: Tue, 24 Nov 2015 12:48:28 -0800
-References: <CAA0a8nXjwS-uRZnTsVL4_-k_N=_USkJ+_19SJrv8Wic6HdmWvg@mail.gmail.com>
-	<CAKCeAn8DGnLv41=06=mQ7kA0wp=E7_nRWKq9TK7Hf16PB4M_iA@mail.gmail.com>
-	<CAA0a8nUtS1TQBPpY2qaRfz3KmrwSFWZJDCWBCu9rAXn424E4oQ@mail.gmail.com>
-	<563999B9.7020108@gmail.com>
-	<CAKCeAn-6deosYohUDGnwR6JimC7YWhOzFJi=ovyJ=14GJn2QeA@mail.gmail.com>
-	<CALrw=nFgzf9Ymbrm2S7LHy2R_2h+xP2X8pibc9CjGZ=VSnd+fw@mail.gmail.com>
-	<5643845E.9060204@gmail.com>
-	<CALrw=nHa3ZHLeeNd0FzYRAqFDLgD8_R0GQsspTnB-CFHjdDNMQ@mail.gmail.com>
-	<CALrw=nE39PP7D1N-E=FceMdKy7K7Z=kfgG2Trcfjg-CQw6DP5A@mail.gmail.com>
-	<5646B275.5040707@gmail.com>
-	<CAA0a8nVMzL8MU9bKOs1GBvJ2d4SDf0gA30rQRrfn_ntdK1Rxbw@mail.gmail.com>
-In-Reply-To: <CAA0a8nVMzL8MU9bKOs1GBvJ2d4SDf0gA30rQRrfn_ntdK1Rxbw@mail.gmail.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-X-Mailer: iPhone Mail (13B143)
-X-Source-IP: userv0021.oracle.com [156.151.31.71]
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
-X-Received-From: 156.151.31.81
+	boundary="_000_94D0CD8314A33A4D9D801C0FE68B40295BE539AFG9W0745americas_"
+MIME-Version: 1.0
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
+X-Received-From: 15.240.92.66
+X-Mailman-Approved-At: Wed, 25 Nov 2015 08:23:58 -0500
+Cc: "Knippers, Linda" <linda.knippers@hpe.com>, "Kani,
+	Toshimitsu" <toshi.kani@hpe.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -64,164 +57,474 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 24 Nov 2015 20:48:39 -0000
+X-List-Received-Date: Tue, 24 Nov 2015 23:53:48 -0000
 
-
---Apple-Mail-734BB423-E2E2-4B73-98B2-257C3F121A60
-Content-Type: text/plain;
-	charset=koi8-r
+--_000_94D0CD8314A33A4D9D801C0FE68B40295BE539AFG9W0745americas_
+Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: quoted-printable
 
-That sounds like a firmware implementation bug, unfortunately.  I've seen it=
- be hit or miss setting boot service only variables on some platforms. =20
+We've noticed that some combinations of grub and old linux kernels
 
-   --S
+end up interpreting the UEFI memory map EfiPersistentMemory type 14
 
-> On Nov 24, 2015, at 11:23 AM, Mat Troi <mattroisang@gmail.com> wrote:
->=20
-> For a specific project implementation, I need to be able to write and read=
- one EFI variable during boot only.  So I have written a grub command to do j=
-ust that.  But the issue is with setting these attributes to the variable (G=
-RUB_EFI_VARIABLE_NON_VOLATILE, GRUB_EFI_VARIABLE_BOOTSERVICE_ACCESS), I am n=
-ot able to modify it during boot on some platform.  Since this is so specifi=
-c, I am wondering if anyone has seen similar issue?
->=20
->> On Fri, Nov 13, 2015 at 8:03 PM, Andrei Borzenkov <arvidjaar@gmail.com> w=
-rote:
->> 13.11.2015 22:42, Ignat Korchagin =D0=C9=DB=C5=D4:
->>>>>> +static enum efi_var_type
->>>>>> +parse_efi_var_type (const char *type)
->>>>>> +{
->>>>>> +  if (!grub_strncmp (type, "string", sizeof("string")))
->>>>>> +    return EFI_VAR_STRING;
->>>>>> +
->>>>>=20
->>>>>=20
->>>>> I think this should be "ascii" or "utf8". "string" is too ambiguous in=
- UEFI
->>>>> environment, it can also mean sequence of UCS-2 characters.
->>>> I'm still not sure how exactly GRUB + UEFI interprets "raw buffers"
->>>> when printing. Maybe, to avoid confusion, it might be better to
->>>> completely remove this option. Basically, you do not want to interpret
->>>> raw buffers as strings. For best compatibility "hex" mode should be
->>>> promoted, I guess. What do you think?
->>> Checked again the UEFI spec. For globally defined variables which are
->>> strings they specify ASCII. So if we leave this option, ascii is the
->>> best name.
->>=20
->> What about
->>=20
->>   - ascii - print ASCII characters verbatim, escape non-ASCII in usual wa=
-y (similar to "od -c")
->>=20
->>   - raw - simply put raw variable without any interpretation.
->>=20
->> This is better aligned with argument describing output formatting rather t=
-han attempting to "type" variable.
->>=20
->> Alternative (or in addition to) ascii - dump which prints usual pretty he=
-x dump of content (hexdump -C). This is handy to interactively look at varia=
-ble content.
->>=20
->> Or, and change name from --type to --format :)
->>=20
->>=20
->> _______________________________________________
->> Grub-devel mailing list
->> Grub-devel@gnu.org
->> https://lists.gnu.org/mailman/listinfo/grub-devel
->=20
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
+(formerly a reserved value) as regular memory in the linux e820
 
---Apple-Mail-734BB423-E2E2-4B73-98B2-257C3F121A60
-Content-Type: text/html;
-	charset=utf-8
+table, causing silent data corruption on the NVDIMMs.  That occurs
+
+even though grub prints this message suggesting everything is safe:
+
+    Unknown memory type 14, considering reserved
+
+
+
+In broken versions of grub, the code parsing the UEFI memory map
+
+has a "default" case that falls through to the
+
+GRUB_EFI_BOOT_SERVICES_DATA case, which marks the memory range
+
+as GRUB_MEMORY_AVAILABLE and ends up in e820 as regular memory.
+
+
+
+In unbroken versions of grub, that "default" case falls through to
+
+the GRUB_EFI_RESERVED_MEMORY_TYPE case, which marks the memory range
+
+as GRUB_MACHINE_MEMORY_RESERVED and ends up in e820 as reserved.
+
+
+
+Each of these kernels behaves differently:
+
+* without EFI boot stub (pre-2011 kernel 3.3)
+
+* with EFI boot stub (May 2015, kernel 4.1)
+
+* with EFI boot stub, with May 2015 patch to understand type 14
+
+
+
+Kernels that don't have the EFI boot stub are at the mercy of how
+
+grub translates the memory map.  I'm not sure how the pre-4.1
+
+EFI boot stub kernels worked. New kernels work fine.
+
+
+
+Does anyone know how prevalent the use of dangerous combinations
+
+might be?
+
+
+
+Might other OS loaders (syslinux, elilo, ?) have issues like this?
+
+
+
+
+
+Example broken grub code
+
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+
+http://git.savannah.gnu.org/cgit/grub.git/tree/grub-core/mmap/efi/mmap.c:
+
+
+
+grub_efi_mmap_iterate (grub_memory_hook_t hook, void *hook_data,
+
+                     int avoid_efi_boot_services)
+
+{
+
+...
+
+       case GRUB_EFI_UNUSABLE_MEMORY:
+
+         hook (desc->physical_start, desc->num_pages * 4096,
+
+              GRUB_MEMORY_BADRAM, hook_data);
+
+         break;
+
+
+
+       default:
+
+         grub_printf ("Unknown memory type %d, considering reserved\n",
+
+                     desc->type);
+
+
+
+       case GRUB_EFI_BOOT_SERVICES_DATA:
+
+         if (!avoid_efi_boot_services)
+
+           {
+
+             hook (desc->physical_start, desc->num_pages * 4096,
+
+                  GRUB_MEMORY_AVAILABLE, hook_data);
+
+             break;
+
+           }
+
+       case GRUB_EFI_RESERVED_MEMORY_TYPE:
+
+       case GRUB_EFI_RUNTIME_SERVICES_DATA:
+
+       case GRUB_EFI_MEMORY_MAPPED_IO:
+
+       case GRUB_EFI_MEMORY_MAPPED_IO_PORT_SPACE:
+
+       case GRUB_EFI_PAL_CODE:
+
+         hook (desc->physical_start, desc->num_pages * 4096,
+
+              GRUB_MEMORY_RESERVED, hook_data);
+
+         break;
+
+
+
+Example unbroken grub code
+
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D
+
+https://github.com/jolicloud/grub2/blob/master/mmap/efi/mmap.c:
+
+
+
+grub_machine_mmap_iterate (int NESTED_FUNC_ATTR (*hook) (grub_uint64_t,
+
+                                                grub_uint64_t,
+
+                                                grub_uint32_t))
+
+{
+
+...
+
+       default:
+
+         grub_printf ("Unknown memory type %d, considering reserved\n",
+
+                     desc->type);
+
+
+
+       case GRUB_EFI_RESERVED_MEMORY_TYPE:
+
+       case GRUB_EFI_RUNTIME_SERVICES_DATA:
+
+       case GRUB_EFI_UNUSABLE_MEMORY:
+
+       case GRUB_EFI_MEMORY_MAPPED_IO:
+
+       case GRUB_EFI_MEMORY_MAPPED_IO_PORT_SPACE:
+
+       case GRUB_EFI_PAL_CODE:
+
+         hook (desc->physical_start, desc->num_pages * 4096,
+
+              GRUB_MACHINE_MEMORY_RESERVED);
+
+         break;
+
+
+
+       case GRUB_EFI_LOADER_CODE:
+
+       case GRUB_EFI_LOADER_DATA:
+
+       case GRUB_EFI_BOOT_SERVICES_CODE:
+
+       case GRUB_EFI_BOOT_SERVICES_DATA:
+
+       case GRUB_EFI_CONVENTIONAL_MEMORY:
+
+         hook (desc->physical_start, desc->num_pages * 4096,
+
+              GRUB_MACHINE_MEMORY_AVAILABLE);
+
+         break;
+
+
+---
+Robert Elliott, HPE Persistent Memory
+
+
+--_000_94D0CD8314A33A4D9D801C0FE68B40295BE539AFG9W0745americas_
+Content-Type: text/html; charset="us-ascii"
 Content-Transfer-Encoding: quoted-printable
 
-<html><head><meta http-equiv=3D"content-type" content=3D"text/html; charset=3D=
-utf-8"></head><body dir=3D"auto"><div></div><div>That sounds like a firmware=
- implementation bug, unfortunately. &nbsp;I've seen it be hit or miss settin=
-g boot service only variables on some platforms. &nbsp;</div><div><br></div>=
-<div>&nbsp; &nbsp;--S</div><div><br>On Nov 24, 2015, at 11:23 AM, Mat Troi &=
-lt;<a href=3D"mailto:mattroisang@gmail.com">mattroisang@gmail.com</a>&gt; wr=
-ote:<br><br></div><blockquote type=3D"cite"><div><div dir=3D"ltr">For a spec=
-ific project implementation, I need to be able to write and read one EFI var=
-iable during boot only.&nbsp; So I have written a grub command to do just th=
-at.&nbsp; But the issue is with setting these attributes to the variable (GR=
-UB_EFI_VARIABLE_NON_VOLATILE,
-    GRUB_EFI_VARIABLE_BOOTSERVICE_ACCESS), I am not able to modify it during=
- boot on some platform.&nbsp; Since this is so specific, I am wondering if a=
-nyone has seen similar issue? </div><div class=3D"gmail_extra"><br><div clas=
-s=3D"gmail_quote">On Fri, Nov 13, 2015 at 8:03 PM, Andrei Borzenkov <span di=
-r=3D"ltr">&lt;<a href=3D"mailto:arvidjaar@gmail.com" target=3D"_blank">arvid=
-jaar@gmail.com</a>&gt;</span> wrote:<br><blockquote class=3D"gmail_quote" st=
-yle=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">13.11.=
-2015 22:42, Ignat Korchagin =D0=BF=D0=B8=D1=88=D0=B5=D1=82:<br>
-<blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px=
- #ccc solid;padding-left:1ex"><blockquote class=3D"gmail_quote" style=3D"mar=
-gin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex"><span class=3D""=
-><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1p=
-x #ccc solid;padding-left:1ex"><blockquote class=3D"gmail_quote" style=3D"ma=
-rgin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">
-+static enum efi_var_type<br>
-+parse_efi_var_type (const char *type)<br>
-+{<br>
-+&nbsp; if (!grub_strncmp (type, "string", sizeof("string")))<br>
-+&nbsp; &nbsp; return EFI_VAR_STRING;<br>
-+<br>
-</blockquote>
-<br>
-<br>
-I think this should be "ascii" or "utf8". "string" is too ambiguous in UEFI<=
-br>
-environment, it can also mean sequence of UCS-2 characters.<br>
-</blockquote></span>
-I'm still not sure how exactly GRUB + UEFI interprets "raw buffers"<br>
-when printing. Maybe, to avoid confusion, it might be better to<br>
-completely remove this option. Basically, you do not want to interpret<br>
-raw buffers as strings. For best compatibility "hex" mode should be<br>
-promoted, I guess. What do you think?<br>
-</blockquote>
-Checked again the UEFI spec. For globally defined variables which are<br>
-strings they specify ASCII. So if we leave this option, ascii is the<br>
-best name.<br>
-<br>
-</blockquote>
-<br>
-What about<br>
-<br>
-&nbsp; - ascii - print ASCII characters verbatim, escape non-ASCII in usual w=
-ay (similar to "od -c")<br>
-<br>
-&nbsp; - raw - simply put raw variable without any interpretation.<br>
-<br>
-This is better aligned with argument describing output formatting rather tha=
-n attempting to "type" variable.<br>
-<br>
-Alternative (or in addition to) ascii - dump which prints usual pretty hex d=
-ump of content (hexdump -C). This is handy to interactively look at variable=
- content.<br>
-<br>
-Or, and change name from --type to --format :)<div class=3D"HOEnZb"><div cla=
-ss=3D"h5"><br>
-<br>
-_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank">Grub-devel@gnu.org</=
-a><br>
-<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefer=
-rer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/grub-devel</a>=
-<br>
-</div></div></blockquote></div><br></div>
-</div></blockquote><blockquote type=3D"cite"><div><span>____________________=
-___________________________</span><br><span>Grub-devel mailing list</span><b=
-r><span><a href=3D"mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a></span><=
-br><span><a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel">https=
-://lists.gnu.org/mailman/listinfo/grub-devel</a></span><br></div></blockquot=
-e></body></html>=
+<html xmlns:v=3D"urn:schemas-microsoft-com:vml" xmlns:o=3D"urn:schemas-micr=
+osoft-com:office:office" xmlns:w=3D"urn:schemas-microsoft-com:office:word" =
+xmlns:m=3D"http://schemas.microsoft.com/office/2004/12/omml" xmlns=3D"http:=
+//www.w3.org/TR/REC-html40">
+<head>
+<meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Dus-ascii"=
+>
+<meta name=3D"Generator" content=3D"Microsoft Word 15 (filtered medium)">
+<style><!--
+/* Font Definitions */
+@font-face
+	{font-family:"Cambria Math";
+	panose-1:2 4 5 3 5 4 6 3 2 4;}
+@font-face
+	{font-family:Calibri;
+	panose-1:2 15 5 2 2 2 4 3 2 4;}
+@font-face
+	{font-family:Consolas;
+	panose-1:2 11 6 9 2 2 4 3 2 4;}
+/* Style Definitions */
+p.MsoNormal, li.MsoNormal, div.MsoNormal
+	{margin:0in;
+	margin-bottom:.0001pt;
+	font-size:11.0pt;
+	font-family:"Calibri",sans-serif;}
+a:link, span.MsoHyperlink
+	{mso-style-priority:99;
+	color:#0563C1;
+	text-decoration:underline;}
+a:visited, span.MsoHyperlinkFollowed
+	{mso-style-priority:99;
+	color:#954F72;
+	text-decoration:underline;}
+p.MsoPlainText, li.MsoPlainText, div.MsoPlainText
+	{mso-style-priority:99;
+	mso-style-link:"Plain Text Char";
+	margin:0in;
+	margin-bottom:.0001pt;
+	font-size:9.0pt;
+	font-family:Consolas;}
+span.EmailStyle17
+	{mso-style-type:personal-compose;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.PlainTextChar
+	{mso-style-name:"Plain Text Char";
+	mso-style-priority:99;
+	mso-style-link:"Plain Text";
+	font-family:Consolas;}
+.MsoChpDefault
+	{mso-style-type:export-only;
+	font-family:"Calibri",sans-serif;}
+@page WordSection1
+	{size:8.5in 11.0in;
+	margin:1.0in 1.0in 1.0in 1.0in;}
+div.WordSection1
+	{page:WordSection1;}
+--></style><!--[if gte mso 9]><xml>
+<o:shapedefaults v:ext=3D"edit" spidmax=3D"1026" />
+</xml><![endif]--><!--[if gte mso 9]><xml>
+<o:shapelayout v:ext=3D"edit">
+<o:idmap v:ext=3D"edit" data=3D"1" />
+</o:shapelayout></xml><![endif]-->
+</head>
+<body lang=3D"EN-US" link=3D"#0563C1" vlink=3D"#954F72">
+<div class=3D"WordSection1">
+<p class=3D"MsoPlainText">We've noticed that some combinations of grub and =
+old linux kernels
+<o:p></o:p></p>
+<p class=3D"MsoPlainText">end up interpreting the UEFI memory map EfiPersis=
+tentMemory type 14<o:p></o:p></p>
+<p class=3D"MsoPlainText">(formerly a reserved value) as regular memory in =
+the linux e820<o:p></o:p></p>
+<p class=3D"MsoPlainText">table, causing silent data corruption on the NVDI=
+MMs.&nbsp; That occurs<o:p></o:p></p>
+<p class=3D"MsoPlainText">even though grub prints this message suggesting e=
+verything is safe:<o:p></o:p></p>
+<p class=3D"MsoPlainText">&nbsp;&nbsp;&nbsp; Unknown memory type 14, consid=
+ering reserved<o:p></o:p></p>
+<p class=3D"MsoPlainText"><o:p>&nbsp;</o:p></p>
+<p class=3D"MsoPlainText">In broken versions of grub, the code parsing the =
+UEFI memory map<o:p></o:p></p>
+<p class=3D"MsoPlainText">has a &quot;default&quot; case that falls through=
+ to the <o:p></o:p></p>
+<p class=3D"MsoPlainText">GRUB_EFI_BOOT_SERVICES_DATA case, which marks the=
+ memory range
+<o:p></o:p></p>
+<p class=3D"MsoPlainText">as GRUB_MEMORY_AVAILABLE and ends up in e820 as r=
+egular memory.<o:p></o:p></p>
+<p class=3D"MsoPlainText"><o:p>&nbsp;</o:p></p>
+<p class=3D"MsoPlainText">In unbroken versions of grub, that &quot;default&=
+quot; case falls through to<o:p></o:p></p>
+<p class=3D"MsoPlainText">the GRUB_EFI_RESERVED_MEMORY_TYPE case, which mar=
+ks the memory range<o:p></o:p></p>
+<p class=3D"MsoPlainText">as GRUB_MACHINE_MEMORY_RESERVED and ends up in e8=
+20 as reserved.<o:p></o:p></p>
+<p class=3D"MsoPlainText"><o:p>&nbsp;</o:p></p>
+<p class=3D"MsoPlainText">Each of these kernels behaves differently:<o:p></=
+o:p></p>
+<p class=3D"MsoPlainText">* without EFI boot stub (pre-2011 kernel 3.3)<o:p=
+></o:p></p>
+<p class=3D"MsoPlainText">* with EFI boot stub (May 2015, kernel 4.1)<o:p><=
+/o:p></p>
+<p class=3D"MsoPlainText">* with EFI boot stub, with May 2015 patch to unde=
+rstand type 14<o:p></o:p></p>
+<p class=3D"MsoPlainText"><o:p>&nbsp;</o:p></p>
+<p class=3D"MsoPlainText">Kernels that don't have the EFI boot stub are at =
+the mercy of how<o:p></o:p></p>
+<p class=3D"MsoPlainText">grub translates the memory map.&nbsp; I'm not sur=
+e how the pre-4.1<o:p></o:p></p>
+<p class=3D"MsoPlainText">EFI boot stub kernels worked. New kernels work fi=
+ne.<o:p></o:p></p>
+<p class=3D"MsoPlainText"><o:p>&nbsp;</o:p></p>
+<p class=3D"MsoPlainText">Does anyone know how prevalent the use of dangero=
+us combinations<o:p></o:p></p>
+<p class=3D"MsoPlainText">might be?<o:p></o:p></p>
+<p class=3D"MsoPlainText"><o:p>&nbsp;</o:p></p>
+<p class=3D"MsoPlainText">Might other OS loaders (syslinux, elilo, ?) have =
+issues like this?<o:p></o:p></p>
+<p class=3D"MsoPlainText"><o:p>&nbsp;</o:p></p>
+<p class=3D"MsoPlainText"><o:p>&nbsp;</o:p></p>
+<p class=3D"MsoPlainText">Example broken grub code<o:p></o:p></p>
+<p class=3D"MsoPlainText">=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D<o:p></o:p></p>
+<p class=3D"MsoPlainText"><a href=3D"http://git.savannah.gnu.org/cgit/grub.=
+git/tree/grub-core/mmap/efi/mmap.c">http://git.savannah.gnu.org/cgit/grub.g=
+it/tree/grub-core/mmap/efi/mmap.c</a>:<o:p></o:p></p>
+<p class=3D"MsoPlainText"><o:p>&nbsp;</o:p></p>
+<p class=3D"MsoPlainText">grub_efi_mmap_iterate (grub_memory_hook_t hook, v=
+oid *hook_data,<o:p></o:p></p>
+<p class=3D"MsoPlainText">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&=
+nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; int=
+ avoid_efi_boot_services)<o:p></o:p></p>
+<p class=3D"MsoPlainText">{<o:p></o:p></p>
+<p class=3D"MsoPlainText">...<o:p></o:p></p>
+<p class=3D"MsoPlainText">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; case GRUB_EF=
+I_UNUSABLE_MEMORY:<o:p></o:p></p>
+<p class=3D"MsoPlainText">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; =
+hook (desc-&gt;physical_start, desc-&gt;num_pages * 4096,<o:p></o:p></p>
+<p class=3D"MsoPlainText">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&=
+nbsp;&nbsp;&nbsp;&nbsp;&nbsp; GRUB_MEMORY_BADRAM, hook_data);<o:p></o:p></p=
+>
+<p class=3D"MsoPlainText">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; =
+break;<o:p></o:p></p>
+<p class=3D"MsoPlainText"><o:p>&nbsp;</o:p></p>
+<p class=3D"MsoPlainText">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; default:<o:p=
+></o:p></p>
+<p class=3D"MsoPlainText">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; =
+grub_printf (&quot;Unknown memory type %d, considering reserved\n&quot;,<o:=
+p></o:p></p>
+<p class=3D"MsoPlainText">&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;des=
+c-&gt;type);<o:p></o:p></p>
+<p class=3D"MsoPlainText"><o:p>&nbsp;</o:p></p>
+<p class=3D"MsoPlainText">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; case GRUB_EF=
+I_BOOT_SERVICES_DATA:<o:p></o:p></p>
+<p class=3D"MsoPlainText">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; =
+if (!avoid_efi_boot_services)<o:p></o:p></p>
+<p class=3D"MsoPlainText">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&=
+nbsp;&nbsp; {<o:p></o:p></p>
+<p class=3D"MsoPlainText">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&=
+nbsp;&nbsp;&nbsp;&nbsp; hook (desc-&gt;physical_start, desc-&gt;num_pages *=
+ 4096,<o:p></o:p></p>
+<p class=3D"MsoPlainText">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&=
+nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; GRUB_MEMORY_AVAILABLE=
+, hook_data);<o:p></o:p></p>
+<p class=3D"MsoPlainText">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&=
+nbsp;&nbsp;&nbsp; &nbsp;break;<o:p></o:p></p>
+<p class=3D"MsoPlainText">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&=
+nbsp;&nbsp; }<o:p></o:p></p>
+<p class=3D"MsoPlainText">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; case GRUB_EF=
+I_RESERVED_MEMORY_TYPE:<o:p></o:p></p>
+<p class=3D"MsoPlainText">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; case GRUB_EF=
+I_RUNTIME_SERVICES_DATA:<o:p></o:p></p>
+<p class=3D"MsoPlainText">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; case GRUB_EF=
+I_MEMORY_MAPPED_IO:<o:p></o:p></p>
+<p class=3D"MsoPlainText">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; case GRUB_EF=
+I_MEMORY_MAPPED_IO_PORT_SPACE:<o:p></o:p></p>
+<p class=3D"MsoPlainText">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; case GRUB_EF=
+I_PAL_CODE:<o:p></o:p></p>
+<p class=3D"MsoPlainText">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; =
+hook (desc-&gt;physical_start, desc-&gt;num_pages * 4096,<o:p></o:p></p>
+<p class=3D"MsoPlainText">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&=
+nbsp;&nbsp;&nbsp;&nbsp;&nbsp; GRUB_MEMORY_RESERVED, hook_data);<o:p></o:p><=
+/p>
+<p class=3D"MsoPlainText">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; =
+break;<o:p></o:p></p>
+<p class=3D"MsoPlainText"><o:p>&nbsp;</o:p></p>
+<p class=3D"MsoPlainText">Example unbroken grub code<o:p></o:p></p>
+<p class=3D"MsoPlainText">=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D<o:p></o:p></p>
+<p class=3D"MsoPlainText"><a href=3D"https://github.com/jolicloud/grub2/blo=
+b/master/mmap/efi/mmap.c">https://github.com/jolicloud/grub2/blob/master/mm=
+ap/efi/mmap.c</a>:<o:p></o:p></p>
+<p class=3D"MsoPlainText"><o:p>&nbsp;</o:p></p>
+<p class=3D"MsoPlainText">grub_machine_mmap_iterate (int NESTED_FUNC_ATTR (=
+*hook) (grub_uint64_t,<o:p></o:p></p>
+<p class=3D"MsoPlainText">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&=
+nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbs=
+p;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&=
+nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbs=
+p;&nbsp; grub_uint64_t,<o:p></o:p></p>
+<p class=3D"MsoPlainText">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&=
+nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbs=
+p;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&=
+nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbs=
+p;&nbsp; grub_uint32_t))<o:p></o:p></p>
+<p class=3D"MsoPlainText">{<o:p></o:p></p>
+<p class=3D"MsoPlainText">...<o:p></o:p></p>
+<p class=3D"MsoPlainText">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; default:<o:p=
+></o:p></p>
+<p class=3D"MsoPlainText">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; =
+grub_printf (&quot;Unknown memory type %d, considering reserved\n&quot;,<o:=
+p></o:p></p>
+<p class=3D"MsoPlainText">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&=
+nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; des=
+c-&gt;type);<o:p></o:p></p>
+<p class=3D"MsoPlainText"><o:p>&nbsp;</o:p></p>
+<p class=3D"MsoPlainText">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; case GRUB_EF=
+I_RESERVED_MEMORY_TYPE:<o:p></o:p></p>
+<p class=3D"MsoPlainText">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; case GRUB_EF=
+I_RUNTIME_SERVICES_DATA:<o:p></o:p></p>
+<p class=3D"MsoPlainText">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; case GRUB_EF=
+I_UNUSABLE_MEMORY:<o:p></o:p></p>
+<p class=3D"MsoPlainText">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; case GRUB_EF=
+I_MEMORY_MAPPED_IO:<o:p></o:p></p>
+<p class=3D"MsoPlainText">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; case GRUB_EF=
+I_MEMORY_MAPPED_IO_PORT_SPACE:<o:p></o:p></p>
+<p class=3D"MsoPlainText">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; case GRUB_EF=
+I_PAL_CODE:<o:p></o:p></p>
+<p class=3D"MsoPlainText">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; =
+hook (desc-&gt;physical_start, desc-&gt;num_pages * 4096,<o:p></o:p></p>
+<p class=3D"MsoPlainText">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&=
+nbsp;&nbsp;&nbsp;&nbsp;&nbsp; GRUB_MACHINE_MEMORY_RESERVED);<o:p></o:p></p>
+<p class=3D"MsoPlainText">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; =
+break;<o:p></o:p></p>
+<p class=3D"MsoPlainText"><o:p>&nbsp;</o:p></p>
+<p class=3D"MsoPlainText">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; case GRUB_EF=
+I_LOADER_CODE:<o:p></o:p></p>
+<p class=3D"MsoPlainText">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; case GRUB_EF=
+I_LOADER_DATA:<o:p></o:p></p>
+<p class=3D"MsoPlainText">&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;case GRUB_EF=
+I_BOOT_SERVICES_CODE:<o:p></o:p></p>
+<p class=3D"MsoPlainText">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; case GRUB_EF=
+I_BOOT_SERVICES_DATA:<o:p></o:p></p>
+<p class=3D"MsoPlainText">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; case GRUB_EF=
+I_CONVENTIONAL_MEMORY:<o:p></o:p></p>
+<p class=3D"MsoPlainText">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; =
+hook (desc-&gt;physical_start, desc-&gt;num_pages * 4096,<o:p></o:p></p>
+<p class=3D"MsoPlainText">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&=
+nbsp;&nbsp;&nbsp;&nbsp;&nbsp; GRUB_MACHINE_MEMORY_AVAILABLE);<o:p></o:p></p=
+>
+<p class=3D"MsoPlainText">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; =
+break;<o:p></o:p></p>
+<p class=3D"MsoNormal"><o:p>&nbsp;</o:p></p>
+<p class=3D"MsoNormal"><o:p>&nbsp;</o:p></p>
+<p class=3D"MsoNormal">---<o:p></o:p></p>
+<p class=3D"MsoNormal">Robert Elliott, HPE Persistent Memory<o:p></o:p></p>
+<p class=3D"MsoNormal"><o:p>&nbsp;</o:p></p>
+</div>
+</body>
+</html>
 
---Apple-Mail-734BB423-E2E2-4B73-98B2-257C3F121A60--
+--_000_94D0CD8314A33A4D9D801C0FE68B40295BE539AFG9W0745americas_--
 
