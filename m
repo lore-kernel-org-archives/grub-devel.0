@@ -1,51 +1,57 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1a1kCL-0004mH-OP
-	for mharc-grub-devel@gnu.org; Wed, 25 Nov 2015 19:14:05 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:56927)
+	id 1a1nGJ-0002ha-Qq
+	for mharc-grub-devel@gnu.org; Wed, 25 Nov 2015 22:30:23 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:32953)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <elliott@hpe.com>) id 1a1kCJ-0004mA-R1
-	for grub-devel@gnu.org; Wed, 25 Nov 2015 19:14:04 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1a1nGG-0002e4-9j
+	for grub-devel@gnu.org; Wed, 25 Nov 2015 22:30:21 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <elliott@hpe.com>) id 1a1kCG-0003kg-Jx
-	for grub-devel@gnu.org; Wed, 25 Nov 2015 19:14:03 -0500
-Received: from g9t5008.houston.hp.com ([15.240.92.66]:60659)
+	(envelope-from <arvidjaar@gmail.com>) id 1a1nGC-0007UC-9p
+	for grub-devel@gnu.org; Wed, 25 Nov 2015 22:30:20 -0500
+Received: from mail-lf0-x22c.google.com ([2a00:1450:4010:c07::22c]:36390)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <elliott@hpe.com>) id 1a1kCG-0003jH-DN
-	for grub-devel@gnu.org; Wed, 25 Nov 2015 19:14:00 -0500
-Received: from G9W0364.americas.hpqcorp.net (g9w0364.houston.hp.com
-	[16.216.193.45]) (using TLSv1 with cipher AES128-SHA (128/128 bits))
-	(No client certificate requested)
-	by g9t5008.houston.hp.com (Postfix) with ESMTPS id DCA2F62;
-	Thu, 26 Nov 2015 00:13:53 +0000 (UTC)
-Received: from G4W6301.americas.hpqcorp.net (16.210.26.226) by
-	G9W0364.americas.hpqcorp.net (16.216.193.45) with Microsoft SMTP Server
-	(TLS) id 14.3.169.1; Thu, 26 Nov 2015 00:12:10 +0000
-Received: from G9W0745.americas.hpqcorp.net ([169.254.3.144]) by
-	G4W6301.americas.hpqcorp.net ([16.210.26.226]) with mapi id
-	14.03.0169.001; Thu, 26 Nov 2015 00:12:10 +0000
-From: "Elliott, Robert (Persistent Memory)" <elliott@hpe.com>
-To: Andrei Borzenkov <arvidjaar@gmail.com>, The development of GNU GRUB
-	<grub-devel@gnu.org>,
-	"dan.j.williams@intel.com" <dan.j.williams@intel.com>, 
+	(envelope-from <arvidjaar@gmail.com>) id 1a1nGC-0007Tj-1H
+	for grub-devel@gnu.org; Wed, 25 Nov 2015 22:30:16 -0500
+Received: by lfs39 with SMTP id 39so80004152lfs.3
+	for <grub-devel@gnu.org>; Wed, 25 Nov 2015 19:30:13 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=subject:to:references:from:message-id:date:user-agent:mime-version
+	:in-reply-to:content-type:content-transfer-encoding;
+	bh=oP/r6czM4MtptH5tt4deyNVj2QEJvpYYaoxj6xmjbLE=;
+	b=qgI7YpU9gTqlcl1s5VMc6EuOlWKcX8yAoXAOHMHYvV2S3jwcXLs1DSDZa2yJe3ElQ4
+	YPOPVMag0YJjVSweP2Z9uNz3nWk9fqkFZY4JJv7CN3WaY28vXXpenfCdGD1Y6xgs4wp+
+	4USs2mEea323OypP4r+Br5bLjgJ0vashMsTymxQ18WWo3FDUWGB05qR5svq2zp1W8KDZ
+	SVK7GTRcxhMGaOr7hie4IeOuzjFV0kxs7xb8N6WAqCZYeT3HedsmrK4f9zGLLmIIYh0w
+	X+d5HbnsagODjqlMK1Ahs4xLiCJ7b40W9b3W8lPbLjg80k/omiwtU7j85OwEpPlk2N6r
+	Yd6A==
+X-Received: by 10.25.25.141 with SMTP id 135mr17125203lfz.136.1448508613200;
+	Wed, 25 Nov 2015 19:30:13 -0800 (PST)
+Received: from [192.168.1.41] (ppp91-76-25-247.pppoe.mtu-net.ru.
+	[91.76.25.247]) by smtp.gmail.com with ESMTPSA id
+	pd9sm3721993lbc.48.2015.11.25.19.30.12
+	(version=TLSv1/SSLv3 cipher=OTHER);
+	Wed, 25 Nov 2015 19:30:12 -0800 (PST)
+Subject: Re: grub causing NVDIMMs to be treated as normal memory
+To: "Elliott, Robert (Persistent Memory)" <elliott@hpe.com>,
+	The development of GNU GRUB <grub-devel@gnu.org>,
+	"dan.j.williams@intel.com" <dan.j.williams@intel.com>,
 	"linux-nvdimm@lists.01.org" <linux-nvdimm@lists.01.org>
-Subject: RE: grub causing NVDIMMs to be treated as normal memory
-Thread-Topic: grub causing NVDIMMs to be treated as normal memory
-Thread-Index: AdEnEv4ZO4jvy+DnQlWufTVf1E4tUgAnUHKAAAnkrsA=
-Date: Thu, 26 Nov 2015 00:12:09 +0000
-Message-ID: <94D0CD8314A33A4D9D801C0FE68B40295BE5549A@G9W0745.americas.hpqcorp.net>
 References: <94D0CD8314A33A4D9D801C0FE68B40295BE539AF@G9W0745.americas.hpqcorp.net>
 	<5655FFC3.9030603@gmail.com>
-In-Reply-To: <5655FFC3.9030603@gmail.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-x-originating-ip: [16.210.48.36]
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+	<94D0CD8314A33A4D9D801C0FE68B40295BE5549A@G9W0745.americas.hpqcorp.net>
+From: Andrei Borzenkov <arvidjaar@gmail.com>
+X-Enigmail-Draft-Status: N1110
+Message-ID: <56567CC3.3040405@gmail.com>
+Date: Thu, 26 Nov 2015 06:30:11 +0300
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
+	Thunderbird/38.3.0
 MIME-Version: 1.0
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
-X-Received-From: 15.240.92.66
+In-Reply-To: <94D0CD8314A33A4D9D801C0FE68B40295BE5549A@G9W0745.americas.hpqcorp.net>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2a00:1450:4010:c07::22c
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -58,41 +64,73 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 26 Nov 2015 00:14:05 -0000
+X-List-Received-Date: Thu, 26 Nov 2015 03:30:21 -0000
 
-DQoNCj4gLS0tLS1PcmlnaW5hbCBNZXNzYWdlLS0tLS0NCj4gRnJvbTogTGludXgtbnZkaW1tIFtt
-YWlsdG86bGludXgtbnZkaW1tLWJvdW5jZXNAbGlzdHMuMDEub3JnXSBPbg0KPiBCZWhhbGYgT2Yg
-QW5kcmVpIEJvcnplbmtvdg0KPiBTZW50OiBXZWRuZXNkYXksIE5vdmVtYmVyIDI1LCAyMDE1IDEy
-OjM3IFBNDQo+IFRvOiBUaGUgZGV2ZWxvcG1lbnQgb2YgR05VIEdSVUIgPGdydWItZGV2ZWxAZ251
-Lm9yZz47DQo+IGRhbi5qLndpbGxpYW1zQGludGVsLmNvbTsgbGludXgtbnZkaW1tQGxpc3RzLjAx
-Lm9yZw0KPiBTdWJqZWN0OiBSZTogZ3J1YiBjYXVzaW5nIE5WRElNTXMgdG8gYmUgdHJlYXRlZCBh
-cyBub3JtYWwgbWVtb3J5DQo+IA0KPiAyNS4xMS4yMDE1IDAyOjUyLCBFbGxpb3R0LCBSb2JlcnQg
-KFBlcnNpc3RlbnQgTWVtb3J5KSDQv9C40YjQtdGCOg0KPiA+IFdlJ3ZlIG5vdGljZWQgdGhhdCBz
-b21lIGNvbWJpbmF0aW9ucyBvZiBncnViIGFuZCBvbGQgbGludXgga2VybmVscw0KPiA+DQo+ID4g
-ZW5kIHVwIGludGVycHJldGluZyB0aGUgVUVGSSBtZW1vcnkgbWFwIEVmaVBlcnNpc3RlbnRNZW1v
-cnkgdHlwZSAxNA0KPiA+IChmb3JtZXJseSBhIHJlc2VydmVkIHZhbHVlKSBhcyByZWd1bGFyIG1l
-bW9yeSBpbiB0aGUgbGludXggZTgyMA0KPiA+IHRhYmxlLCBjYXVzaW5nIHNpbGVudCBkYXRhIGNv
-cnJ1cHRpb24gb24gdGhlIE5WRElNTXMuICBUaGF0IG9jY3Vycw0KPiA+IGV2ZW4gdGhvdWdoIGdy
-dWIgcHJpbnRzIHRoaXMgbWVzc2FnZSBzdWdnZXN0aW5nIGV2ZXJ5dGhpbmcgaXMgc2FmZToNCj4g
-Pg0KPiA+ICAgICBVbmtub3duIG1lbW9yeSB0eXBlIDE0LCBjb25zaWRlcmluZyByZXNlcnZlZA0K
-PiA+DQo+ID4NCj4gPg0KPiA+IEluIGJyb2tlbiB2ZXJzaW9ucyBvZiBncnViLCB0aGUgY29kZSBw
-YXJzaW5nIHRoZSBVRUZJIG1lbW9yeSBtYXANCj4gPiBoYXMgYSAiZGVmYXVsdCIgY2FzZSB0aGF0
-IGZhbGxzIHRocm91Z2ggdG8gdGhlDQo+ID4NCj4gPiBHUlVCX0VGSV9CT09UX1NFUlZJQ0VTX0RB
-VEEgY2FzZSwgd2hpY2ggbWFya3MgdGhlIG1lbW9yeSByYW5nZQ0KPiA+IGFzIEdSVUJfTUVNT1JZ
-X0FWQUlMQUJMRSBhbmQgZW5kcyB1cCBpbiBlODIwIGFzIHJlZ3VsYXIgbWVtb3J5Lg0KPiANCj4g
-Q291bGQgeW91IHRlc3QgaWYgYXR0YWNoZWQgcGF0Y2ggd29ya3MgZm9yIHlvdSAoY29tcGlsZSB0
-ZXN0ZWQpPw0KDQpUaGFua3MuDQoNCkkgdGhpbmsgSSBmaW5hbGx5IGdvdCB0aGF0IHRvIGNvbXBp
-bGUgd2l0aA0KICAgIGNvbmZpZ3VyZSAtLXdpdGgtcGxhdGZvcm09ZWZpDQogICAgbWFrZQ0KDQpi
-dXQgaGF2ZSBubyBjbHVlIGhvdyB0byBpbnN0YWxsIGl0IGFuZCB0cnkgaXQgb3V0LiAgSSdtIHVz
-aW5nIGENCmZlZG9yYTIyIHN5c3RlbSwgd2hpY2ggaGFzIGl0cyBvd24gL3NiaW4vZ3J1YjItaW5z
-dGFsbC4gIEkgDQpkb24ndCB1bmRlcnN0YW5kIGhvdyB0aGF0IGRpZmZlcnMgZnJvbSB0aGUgZ3J1
-Yi1pbnN0YWxsIGluIHRoZQ0KYnVpbGQgZGlyZWN0b3J5IG9yIGhvdyB0byBnZXQgZWl0aGVyIG9m
-IHRoZW0gdG8gd29yay4NCg0KQW55d2F5LCB3ZSBzaG91bGQgY3JlYXRlIGFub3RoZXIgcGF0Y2gg
-dGhhdCBkb2VzOg0KKiAjZGVmaW5lIEdSVUJfRUZJX1BFUlNJU1RFTlRfTUVNT1JZIDE0CXBlciBV
-RUZJIDIuNQ0KKiAjZGVmaW5lIEdSVUJfRTgyMF9QRVJTSVNURU5UX01FTU9SWSA3CXBlciBBQ1BJ
-IDYuMA0KKiBhZGQgYSBHUlVCX01FTU9SWV9QTUVNIGVudW0NCiogbWFwIEdSVUJfRUZJX1BFUlNJ
-U1RFTlRfTUVNT1JZIC0+IEdSVU1fUE1FTU9SWV9NRU0gDQogIC0+IEdSVUJfRTgyMF9QRVJTSVNU
-RU5UX01FTU9SWSBwZXIgQUNQSSA2LjANCg0KdG8gZXhwbGljaXRseSBoYW5kbGUgdGhlIG5ldyB0
-eXBlcyAoaW4gYWRkaXRpb24gdG8gaGFuZGxpbmcNCnVua25vd24gdmFsdWVzIGNvcnJlY3RseSku
-DQoNCg0KLS0tDQpSb2JlcnQgRWxsaW90dCwgSFBFIFBlcnNpc3RlbnQgTWVtb3J5DQoNCg==
+26.11.2015 03:12, Elliott, Robert (Persistent Memory) пишет:
+> 
+> 
+>> -----Original Message-----
+>> From: Linux-nvdimm [mailto:linux-nvdimm-bounces@lists.01.org] On
+>> Behalf Of Andrei Borzenkov
+>> Sent: Wednesday, November 25, 2015 12:37 PM
+>> To: The development of GNU GRUB <grub-devel@gnu.org>;
+>> dan.j.williams@intel.com; linux-nvdimm@lists.01.org
+>> Subject: Re: grub causing NVDIMMs to be treated as normal memory
+>>
+>> 25.11.2015 02:52, Elliott, Robert (Persistent Memory) пишет:
+>>> We've noticed that some combinations of grub and old linux kernels
+>>>
+>>> end up interpreting the UEFI memory map EfiPersistentMemory type 14
+>>> (formerly a reserved value) as regular memory in the linux e820
+>>> table, causing silent data corruption on the NVDIMMs.  That occurs
+>>> even though grub prints this message suggesting everything is safe:
+>>>
+>>>     Unknown memory type 14, considering reserved
+>>>
+>>>
+>>>
+>>> In broken versions of grub, the code parsing the UEFI memory map
+>>> has a "default" case that falls through to the
+>>>
+>>> GRUB_EFI_BOOT_SERVICES_DATA case, which marks the memory range
+>>> as GRUB_MEMORY_AVAILABLE and ends up in e820 as regular memory.
+>>
+>> Could you test if attached patch works for you (compile tested)?
+> 
+> Thanks.
+> 
+> I think I finally got that to compile with
+>     configure --with-platform=efi
+>     make
+> 
+> but have no clue how to install it and try it out.  I'm using a
+> fedora22 system, which has its own /sbin/grub2-install.  I 
+> don't understand how that differs from the grub-install in the
+> build directory or how to get either of them to work.
+> 
+
+From the build directory
+
+pkgdatadir=$PWD ./grub-install --bootloader-id testgrub -d grub-core
+
+This should install grub in \EFI\testgrub on ESP and add EFI menu for
+it. You can add --no-nvram to skip EFI menu update and load it manually
+then. It will install modules in /boot/grub (instead of /boot/grub2), so
+you should probably copy /boot/grub2/grub.cfg there.
+
+Of course you can simply add patch to Fedora package and rebuild this
+package.
+
+> Anyway, we should create another patch that does:
+> * #define GRUB_EFI_PERSISTENT_MEMORY 14	per UEFI 2.5
+> * #define GRUB_E820_PERSISTENT_MEMORY 7	per ACPI 6.0
+> * add a GRUB_MEMORY_PMEM enum
+> * map GRUB_EFI_PERSISTENT_MEMORY -> GRUM_PMEMORY_MEM 
+>   -> GRUB_E820_PERSISTENT_MEMORY per ACPI 6.0
+> 
+> to explicitly handle the new types (in addition to handling
+> unknown values correctly).
+> 
+
+That is much more involved than obvious bug fix. It can be done later.
 
