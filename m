@@ -1,57 +1,53 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1a1nGJ-0002ha-Qq
-	for mharc-grub-devel@gnu.org; Wed, 25 Nov 2015 22:30:23 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:32953)
+	id 1a1prA-0006eA-6S
+	for mharc-grub-devel@gnu.org; Thu, 26 Nov 2015 01:16:36 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:34355)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1a1nGG-0002e4-9j
-	for grub-devel@gnu.org; Wed, 25 Nov 2015 22:30:21 -0500
+	(envelope-from <elliott@hpe.com>) id 1a1pr7-0006dU-9V
+	for grub-devel@gnu.org; Thu, 26 Nov 2015 01:16:34 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1a1nGC-0007UC-9p
-	for grub-devel@gnu.org; Wed, 25 Nov 2015 22:30:20 -0500
-Received: from mail-lf0-x22c.google.com ([2a00:1450:4010:c07::22c]:36390)
+	(envelope-from <elliott@hpe.com>) id 1a1pr4-00071P-0x
+	for grub-devel@gnu.org; Thu, 26 Nov 2015 01:16:33 -0500
+Received: from g9t5009.houston.hp.com ([15.240.92.67]:42288)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1a1nGC-0007Tj-1H
-	for grub-devel@gnu.org; Wed, 25 Nov 2015 22:30:16 -0500
-Received: by lfs39 with SMTP id 39so80004152lfs.3
-	for <grub-devel@gnu.org>; Wed, 25 Nov 2015 19:30:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=subject:to:references:from:message-id:date:user-agent:mime-version
-	:in-reply-to:content-type:content-transfer-encoding;
-	bh=oP/r6czM4MtptH5tt4deyNVj2QEJvpYYaoxj6xmjbLE=;
-	b=qgI7YpU9gTqlcl1s5VMc6EuOlWKcX8yAoXAOHMHYvV2S3jwcXLs1DSDZa2yJe3ElQ4
-	YPOPVMag0YJjVSweP2Z9uNz3nWk9fqkFZY4JJv7CN3WaY28vXXpenfCdGD1Y6xgs4wp+
-	4USs2mEea323OypP4r+Br5bLjgJ0vashMsTymxQ18WWo3FDUWGB05qR5svq2zp1W8KDZ
-	SVK7GTRcxhMGaOr7hie4IeOuzjFV0kxs7xb8N6WAqCZYeT3HedsmrK4f9zGLLmIIYh0w
-	X+d5HbnsagODjqlMK1Ahs4xLiCJ7b40W9b3W8lPbLjg80k/omiwtU7j85OwEpPlk2N6r
-	Yd6A==
-X-Received: by 10.25.25.141 with SMTP id 135mr17125203lfz.136.1448508613200;
-	Wed, 25 Nov 2015 19:30:13 -0800 (PST)
-Received: from [192.168.1.41] (ppp91-76-25-247.pppoe.mtu-net.ru.
-	[91.76.25.247]) by smtp.gmail.com with ESMTPSA id
-	pd9sm3721993lbc.48.2015.11.25.19.30.12
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Wed, 25 Nov 2015 19:30:12 -0800 (PST)
-Subject: Re: grub causing NVDIMMs to be treated as normal memory
-To: "Elliott, Robert (Persistent Memory)" <elliott@hpe.com>,
-	The development of GNU GRUB <grub-devel@gnu.org>,
-	"dan.j.williams@intel.com" <dan.j.williams@intel.com>,
+	(envelope-from <elliott@hpe.com>) id 1a1pr3-00070p-Qv
+	for grub-devel@gnu.org; Thu, 26 Nov 2015 01:16:29 -0500
+Received: from G9W0364.americas.hpqcorp.net (g9w0364.houston.hp.com
+	[16.216.193.45]) (using TLSv1 with cipher AES128-SHA (128/128 bits))
+	(No client certificate requested)
+	by g9t5009.houston.hp.com (Postfix) with ESMTPS id E87216B;
+	Thu, 26 Nov 2015 06:16:28 +0000 (UTC)
+Received: from G4W6306.americas.hpqcorp.net (16.210.26.231) by
+	G9W0364.americas.hpqcorp.net (16.216.193.45) with Microsoft SMTP Server
+	(TLS) id 14.3.169.1; Thu, 26 Nov 2015 06:15:01 +0000
+Received: from G9W0745.americas.hpqcorp.net ([169.254.3.144]) by
+	G4W6306.americas.hpqcorp.net ([16.210.26.231]) with mapi id
+	14.03.0169.001; Thu, 26 Nov 2015 06:15:01 +0000
+From: "Elliott, Robert (Persistent Memory)" <elliott@hpe.com>
+To: Andrei Borzenkov <arvidjaar@gmail.com>, The development of GNU GRUB
+	<grub-devel@gnu.org>,
+	"dan.j.williams@intel.com" <dan.j.williams@intel.com>, 
 	"linux-nvdimm@lists.01.org" <linux-nvdimm@lists.01.org>
+Subject: RE: grub causing NVDIMMs to be treated as normal memory
+Thread-Topic: grub causing NVDIMMs to be treated as normal memory
+Thread-Index: AdEnEv4ZO4jvy+DnQlWufTVf1E4tUgAnUHKAAAnkrsAACLuxgAADia6A
+Date: Thu, 26 Nov 2015 06:15:00 +0000
+Message-ID: <94D0CD8314A33A4D9D801C0FE68B40295BE55713@G9W0745.americas.hpqcorp.net>
 References: <94D0CD8314A33A4D9D801C0FE68B40295BE539AF@G9W0745.americas.hpqcorp.net>
 	<5655FFC3.9030603@gmail.com>
 	<94D0CD8314A33A4D9D801C0FE68B40295BE5549A@G9W0745.americas.hpqcorp.net>
-From: Andrei Borzenkov <arvidjaar@gmail.com>
-X-Enigmail-Draft-Status: N1110
-Message-ID: <56567CC3.3040405@gmail.com>
-Date: Thu, 26 Nov 2015 06:30:11 +0300
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
-	Thunderbird/38.3.0
+	<56567CC3.3040405@gmail.com>
+In-Reply-To: <56567CC3.3040405@gmail.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+x-originating-ip: [16.216.65.180]
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 MIME-Version: 1.0
-In-Reply-To: <94D0CD8314A33A4D9D801C0FE68B40295BE5549A@G9W0745.americas.hpqcorp.net>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:4010:c07::22c
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
+X-Received-From: 15.240.92.67
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -64,73 +60,105 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 26 Nov 2015 03:30:21 -0000
+X-List-Received-Date: Thu, 26 Nov 2015 06:16:34 -0000
 
-26.11.2015 03:12, Elliott, Robert (Persistent Memory) пишет:
-> 
-> 
->> -----Original Message-----
->> From: Linux-nvdimm [mailto:linux-nvdimm-bounces@lists.01.org] On
->> Behalf Of Andrei Borzenkov
->> Sent: Wednesday, November 25, 2015 12:37 PM
->> To: The development of GNU GRUB <grub-devel@gnu.org>;
->> dan.j.williams@intel.com; linux-nvdimm@lists.01.org
->> Subject: Re: grub causing NVDIMMs to be treated as normal memory
->>
->> 25.11.2015 02:52, Elliott, Robert (Persistent Memory) пишет:
->>> We've noticed that some combinations of grub and old linux kernels
->>>
->>> end up interpreting the UEFI memory map EfiPersistentMemory type 14
->>> (formerly a reserved value) as regular memory in the linux e820
->>> table, causing silent data corruption on the NVDIMMs.  That occurs
->>> even though grub prints this message suggesting everything is safe:
->>>
->>>     Unknown memory type 14, considering reserved
->>>
->>>
->>>
->>> In broken versions of grub, the code parsing the UEFI memory map
->>> has a "default" case that falls through to the
->>>
->>> GRUB_EFI_BOOT_SERVICES_DATA case, which marks the memory range
->>> as GRUB_MEMORY_AVAILABLE and ends up in e820 as regular memory.
->>
->> Could you test if attached patch works for you (compile tested)?
-> 
-> Thanks.
-> 
-> I think I finally got that to compile with
->     configure --with-platform=efi
->     make
-> 
-> but have no clue how to install it and try it out.  I'm using a
-> fedora22 system, which has its own /sbin/grub2-install.  I 
-> don't understand how that differs from the grub-install in the
-> build directory or how to get either of them to work.
-> 
-
-From the build directory
-
-pkgdatadir=$PWD ./grub-install --bootloader-id testgrub -d grub-core
-
-This should install grub in \EFI\testgrub on ESP and add EFI menu for
-it. You can add --no-nvram to skip EFI menu update and load it manually
-then. It will install modules in /boot/grub (instead of /boot/grub2), so
-you should probably copy /boot/grub2/grub.cfg there.
-
-Of course you can simply add patch to Fedora package and rebuild this
-package.
-
-> Anyway, we should create another patch that does:
-> * #define GRUB_EFI_PERSISTENT_MEMORY 14	per UEFI 2.5
-> * #define GRUB_E820_PERSISTENT_MEMORY 7	per ACPI 6.0
-> * add a GRUB_MEMORY_PMEM enum
-> * map GRUB_EFI_PERSISTENT_MEMORY -> GRUM_PMEMORY_MEM 
->   -> GRUB_E820_PERSISTENT_MEMORY per ACPI 6.0
-> 
-> to explicitly handle the new types (in addition to handling
-> unknown values correctly).
-> 
-
-That is much more involved than obvious bug fix. It can be done later.
+DQoNCj4gLS0tLS1PcmlnaW5hbCBNZXNzYWdlLS0tLS0NCj4gRnJvbTogQW5kcmVpIEJvcnplbmtv
+diBbbWFpbHRvOmFydmlkamFhckBnbWFpbC5jb21dDQouLi4NCj4gRnJvbSB0aGUgYnVpbGQgZGly
+ZWN0b3J5DQo+IA0KPiBwa2dkYXRhZGlyPSRQV0QgLi9ncnViLWluc3RhbGwgLS1ib290bG9hZGVy
+LWlkIHRlc3RncnViIC1kIGdydWItY29yZQ0KPiANCj4gVGhpcyBzaG91bGQgaW5zdGFsbCBncnVi
+IGluIFxFRklcdGVzdGdydWIgb24gRVNQIGFuZCBhZGQgRUZJIG1lbnUgZm9yDQo+IGl0LiBZb3Ug
+Y2FuIGFkZCAtLW5vLW52cmFtIHRvIHNraXAgRUZJIG1lbnUgdXBkYXRlIGFuZCBsb2FkIGl0DQo+
+IG1hbnVhbGx5IHRoZW4uIEl0IHdpbGwgaW5zdGFsbCBtb2R1bGVzIGluIC9ib290L2dydWIgKGlu
+c3RlYWQgb2YNCj4gL2Jvb3QvZ3J1YjIpLCBzbyB5b3Ugc2hvdWxkIHByb2JhYmx5IGNvcHkgL2Jv
+b3QvZ3J1YjIvZ3J1Yi5jZmcgdGhlcmUuDQoNCmdydWItaW5zdGFsbCByZXBvcnRlZCBvbmUgY29t
+cGxhaW50LCB3aGljaCBJIGlnbm9yZWQ6DQoJSW5zdGFsbGluZyBmb3IgeDg2XzY0LWVmaSBwbGF0
+Zm9ybS4NCgkuL2dydWItaW5zdGFsbDogd2FybmluZzogY2Fubm90IG9wZW4gZGlyZWN0b3J5IGAv
+dXNyL2xvY2FsL3NoYXJlL2xvY2FsZSc6IE5vIHN1Y2ggZmlsZSBvciBkaXJlY3RvcnkuDQoJSW5z
+dGFsbGF0aW9uIGZpbmlzaGVkLiBObyBlcnJvciByZXBvcnRlZC4NCg0KSSByYW4gdGhpcyB0byBj
+cmVhdGUgYSBncnViLmNmZyB0aGVyZSBsaWtlIHRoZSBvbmUgSSBoYWQgYmVlbiB1c2luZzoNCgln
+cnViMi1ta2NvbmZpZyAvYm9vdC9ncnViIA0KDQpUaGUgc3lzdGVtIHJlYm9vdGVkIGFuZCByYW4g
+dGhlIGNvZGUsIGdpdmluZyBtZSBhIG1lbnUgb24gdGhlIHNlcmlhbA0KcG9ydDoNCglHTlUgR1JV
+QiAgdmVyc2lvbiAyLjAyfmJldGEyIG1lbnUgDQoNCkJvb3RpbmcgZmFpbGVkLiAgSSBoYWQgdG8g
+Y2hhbmdlIHRoZXNlIHdpdGggJ2UnOg0KKiBsaW51eGVmaSB0byBsaW51eA0KKiBpbml0cmRlZmkg
+dG8gaW5pdHJkDQoNCkhpdHRpbmcgQ3RybC14IHRvIGJvb3QgYWZ0ZXIgdGhhdCByZXN1bHRlZCBp
+biBhIHN1Y2Nlc3NmdWwgYm9vdCB3aXRoDQp0aGVzZSBwcmludHM6DQogIEJvb3RpbmcgYSBjb21t
+YW5kIGxpc3QNCg0KVW5rbm93biBtZW1vcnkgdHlwZSAxNCwgY29uc2lkZXJpbmcgcmVzZXJ2ZWQN
+ClVua25vd24gbWVtb3J5IHR5cGUgMTQsIGNvbnNpZGVyaW5nIHJlc2VydmVkDQpVbmtub3duIG1l
+bW9yeSB0eXBlIDE0LCBjb25zaWRlcmluZyByZXNlcnZlZA0KVW5rbm93biBtZW1vcnkgdHlwZSAx
+NCwgY29uc2lkZXJpbmcgcmVzZXJ2ZWQNClVua25vd24gbWVtb3J5IHR5cGUgMTQsIGNvbnNpZGVy
+aW5nIHJlc2VydmVkDQpVbmtub3duIG1lbW9yeSB0eXBlIDE0LCBjb25zaWRlcmluZyByZXNlcnZl
+ZA0KVW5rbm93biBtZW1vcnkgdHlwZSAxNCwgY29uc2lkZXJpbmcgcmVzZXJ2ZWQNClVua25vd24g
+bWVtb3J5IHR5cGUgMTQsIGNvbnNpZGVyaW5nIHJlc2VydmVkDQpVbmtub3duIG1lbW9yeSB0eXBl
+IDE0LCBjb25zaWRlcmluZyByZXNlcnZlZA0KVW5rbm93biBtZW1vcnkgdHlwZSAxNCwgY29uc2lk
+ZXJpbmcgcmVzZXJ2ZWQNClVua25vd24gbWVtb3J5IHR5cGUgMTQsIGNvbnNpZGVyaW5nIHJlc2Vy
+dmVkDQpVbmtub3duIG1lbW9yeSB0eXBlIDE0LCBjb25zaWRlcmluZyByZXNlcnZlZA0KWyAgICAw
+LjAwMDAwMF0gSW5pdGlhbGl6aW5nIGNncm91cCBzdWJzeXMgY3B1c2V0DQpbICAgIDAuMDAwMDAw
+XSBJbml0aWFsaXppbmcgY2dyb3VwIHN1YnN5cyBjcHUNClsgICAgMC4wMDAwMDBdIEluaXRpYWxp
+emluZyBjZ3JvdXAgc3Vic3lzIGNwdWFjY3QNClsgICAgMC4wMDAwMDBdIExpbnV4IHZlcnNpb24g
+NC40LjAtcmMyKyAob3JhbmdlQHMxNykgKGdjYyB2ZXJzaW9uIDUuMS4xIDIwMTUwNjE4IChSZWQg
+SGF0IDUuMS4xLTQpIChHQ0MpICkgIzg3IFNNUCBNb24gTm92IDIzIDE2OjEyOjEwIENTVCAyMDE1
+DQpbICAgIDAuMDAwMDAwXSBDb21tYW5kIGxpbmU6IEJPT1RfSU1BR0U9L3ZtbGludXotNC40LjAt
+cmMyKyByb290PS9kZXYvbWFwcGVyL2ZlZG9yYV9wbWVtMDMtcm9vdCBybyByZC5sdm0ubHY9ZmVk
+b3JhX3BtZW0wMy9zd2FwIHJkLmx2bS5sdj1mZWRvcmFfcG1lbTAzL3Jvb3QgcmhnYiBxdWlldCBl
+Zmk9ZGVidWcgbGlibnZkaW1tLmR5bmRiZyBuZml0LmR5bmRiZyBuZF9wbWVtLmR5bmRiZyBuZF9i
+dHQuZHluZGJnIGlnbm9yZV9sb2dsZXZlbCBjb25zb2xlPXR0eTAgY29uc29sZT10dHlTMCwxMTUy
+MDANCi4uLg0KDQoNCk5leHQsIEkgcmFuIGdydWItbWtjb25maWcgZnJvbSB0aGUgYnVpbGQgZGly
+ZWN0b3J5Og0KCWdydWItbWtjb25maWcgLW8gL2Jvb3QvZ3J1Yi9ncnViLmNmZw0KYW5kIGl0IGNy
+ZWF0ZWQgYSBncnViLmNmZyB0aGF0IHVzZWQgbGludXggYW5kIGluaXRyZCwgYnV0IA0KbGFja2Vk
+IGFsbCB0aGUgbGludXggY29tbWFuZCBsaW5lIG9wdGlvbnMgZnJvbSAvZXRjL2RlZmF1bHQvZ3J1
+Yi4NCg0KQmFzZWQgb24gY29tbWVudHMgaW4gdGhlIHRvcCBvZiBncnViLmNmZyBmaWxlLCBJIGNv
+cGllZA0KL2V0Yy9kZWZhdWx0L2dydWIgdG8gL3Vzci9sb2NhbC9ldGMvZGVmYXVsdC9ncnViDQph
+bmQgcmVyYW4uICBUaGlzIHByZXNlcnZlZCB0aGUgbGludXggY29tbWFuZCBsaW5lIG9wdGlvbnMu
+DQoNCkkgYWxzbyBhZGRlZCB0aGlzIHRvIC9ib290L2dydWIvZ3J1Yi5jZmc6DQoJc2V0IGRlYnVn
+PW1tYXAsbGludXgNCg0KVGhhdCByZXN1bHRzIGluIGEgZGlmZmVyZW50IGxvb2tpbmcgYm9vdCBt
+ZW51IHdpdGggdHdvIHRvcA0KbGV2ZWwgZW50cmllczoNCgkqRmVkb3JhIEdOVS9MaW51eA0KCSBB
+ZHZhbmNlZCBvcHRpb25zIGZvciBGZWRvcmEgR05VL0xpbnV4DQoNCkkgbGV0IHRoZSB0aW1lb3V0
+IGV4cGlyZSBhbmQgaXQgYm9vdGVkIHdpdGggdGhlc2UgcHJpbnRzOg0KICBCb290aW5nIGBGZWRv
+cmEgR05VL0xpbnV4Jw0KDQpMb2FkaW5nIExpbnV4IDQuNC4wLXJjMisgLi4uDQptbWFwL2VmaS9t
+bWFwLmM6NjY6IEVGSSBtZW1vcnkgcmVnaW9uIDB4MC0weDkzMDAwOiA3DQouLi5bc2tpcHBpbmcg
+cmVzdCBvZiB0aGUgZW50cmllc10uLi4NCm1tYXAvZWZpL21tYXAuYzo2NjogRUZJIG1lbW9yeSBy
+ZWdpb24gMHg4ODAwMDAwMDAtMHhjODAwMDAwMDA6IDE0DQpVbmtub3duIG1lbW9yeSB0eXBlIDE0
+LCBjb25zaWRlcmluZyByZXNlcnZlZA0KbW1hcC9lZmkvbW1hcC5jOjY2OiBFRkkgbWVtb3J5IHJl
+Z2lvbiAweDE0ODAwMDAwMDAtMHgxYTgwMDAwMDAwOiAxNA0KVW5rbm93biBtZW1vcnkgdHlwZSAx
+NCwgY29uc2lkZXJpbmcgcmVzZXJ2ZWQNCmxvYWRlci9pMzg2L2xpbnV4LmM6MjUzOiBwcm90X21v
+ZGVfbWVtID0gMHgyMDAwMDAwLCBwcm90X21vZGVfdGFyZ2V0ID0gMjAwMDAwMCwNCnByb3Rfc2l6
+ZSA9IDEyZTkwMDANCmxvYWRlci9pMzg2L2xpbnV4LmM6ODc3OiBiekltYWdlLCBzZXR1cD0weDQy
+MDAsIHNpemU9MHgxMmU5MDAwDQpMb2FkaW5nIGluaXRpYWwgcmFtZGlzayAuLi4NCmxvYWRlci9p
+Mzg2L2xpbnV4LmM6MTEyMzogSW5pdHJkLCBhZGRyPTB4MzVkZmQwMDAsIHNpemU9MHgyMWYxYWIx
+DQptbWFwL2VmaS9tbWFwLmM6NjY6IEVGSSBtZW1vcnkgcmVnaW9uIDB4MC0weDkzMDAwOiA3DQou
+Li4NCm1tYXAvZWZpL21tYXAuYzo2NjogRUZJIG1lbW9yeSByZWdpb24gMHg4ODAwMDAwMDAtMHhj
+ODAwMDAwMDA6IDE0DQpVbmtub3duIG1lbW9yeSB0eXBlIDE0LCBjb25zaWRlcmluZyByZXNlcnZl
+ZA0KbW1hcC9lZmkvbW1hcC5jOjY2OiBFRkkgbWVtb3J5IHJlZ2lvbiAweDE0ODAwMDAwMDAtMHgx
+YTgwMDAwMDAwOiAxNA0KVW5rbm93biBtZW1vcnkgdHlwZSAxNCwgY29uc2lkZXJpbmcgcmVzZXJ2
+ZWQNCm1tYXAvZWZpL21tYXAuYzo2NjogRUZJIG1lbW9yeSByZWdpb24gMHgwLTB4OTMwMDA6IDcN
+Ci4uLg0KVW5rbm93biBtZW1vcnkgdHlwZSAxNCwgY29uc2lkZXJpbmcgcmVzZXJ2ZWQNCm1tYXAv
+ZWZpL21tYXAuYzo2NjogRUZJIG1lbW9yeSByZWdpb24gMHgxNDgwMDAwMDAwLTB4MWE4MDAwMDAw
+MDogMTQNClVua25vd24gbWVtb3J5IHR5cGUgMTQsIGNvbnNpZGVyaW5nIHJlc2VydmVkDQpsb2Fk
+ZXIvaTM4Ni9saW51eC5jOjU2OTogcmVhbF9zaXplID0gNjAwMCwgbW1hcF9zaXplID0gMjAwMA0K
+bW1hcC9lZmkvbW1hcC5jOjY2OiBFRkkgbWVtb3J5IHJlZ2lvbiAweDAtMHg5MzAwMDogNw0KbG9h
+ZGVyL2kzODYvbGludXguYzo0MjM6IGFkZHIgPSAxMDAwMCwgc2l6ZSA9IDgwMDAwLCBuZWVkX3Np
+emUgPSBhMDAwDQptbWFwL2VmaS9tbWFwLmM6NjY6IEVGSSBtZW1vcnkgcmVnaW9uIDB4OTMwMDAt
+MHg5NDAwMDogMA0KLi4uDQpVbmtub3duIG1lbW9yeSB0eXBlIDE0LCBjb25zaWRlcmluZyByZXNl
+cnZlZA0KbW1hcC9lZmkvbW1hcC5jOjY2OiBFRkkgbWVtb3J5IHJlZ2lvbiAweDE0ODAwMDAwMDAt
+MHgxYTgwMDAwMDAwOiAxNA0KVW5rbm93biBtZW1vcnkgdHlwZSAxNCwgY29uc2lkZXJpbmcgcmVz
+ZXJ2ZWQNCmxvYWRlci9pMzg2L2xpbnV4LmM6NTgxOiByZWFsX21vZGVfdGFyZ2V0ID0gODYwMDAs
+IHJlYWxfc2l6ZSA9IDYwMDAsDQplZmlfbW1hcF9zaXplID0gNDAwMA0KbG9hZGVyL2kzODYvbGlu
+dXguYzo1OTg6IHJlYWxfbW9kZV9tZW0gPSAweDc3OTI2MDAwDQpsb2FkZXIvaTM4Ni9saW51eC5j
+OjYwODogY29kZTMyX3N0YXJ0ID0gMjAwMDAwMA0KbW1hcC9lZmkvbW1hcC5jOjY2OiBFRkkgbWVt
+b3J5IHJlZ2lvbiAweDAtMHg5MzAwMDogNw0KLi4uDQptbWFwL2VmaS9tbWFwLmM6NjY6IEVGSSBt
+ZW1vcnkgcmVnaW9uIDB4ODgwMDAwMDAwLTB4YzgwMDAwMDAwOiAxNA0KVW5rbm93biBtZW1vcnkg
+dHlwZSAxNCwgY29uc2lkZXJpbmcgcmVzZXJ2ZWQNCm1tYXAvZWZpL21tYXAuYzo2NjogRUZJIG1l
+bW9yeSByZWdpb24gMHgxNDgwMDAwMDAwLTB4MWE4MDAwMDAwMDogMTQNClVua25vd24gbWVtb3J5
+IHR5cGUgMTQsIGNvbnNpZGVyaW5nIHJlc2VydmVkDQptbWFwL2VmaS9tbWFwLmM6NjY6IEVGSSBt
+ZW1vcnkgcmVnaW9uIDB4MC0weDkzMDAwOiA3DQouLi4NCm1tYXAvZWZpL21tYXAuYzo2NjogRUZJ
+IG1lbW9yeSByZWdpb24gMHg4ODAwMDAwMDAtMHhjODAwMDAwMDA6IDE0DQpVbmtub3duIG1lbW9y
+eSB0eXBlIDE0LCBjb25zaWRlcmluZyByZXNlcnZlZA0KbW1hcC9lZmkvbW1hcC5jOjY2OiBFRkkg
+bWVtb3J5IHJlZ2lvbiAweDE0ODAwMDAwMDAtMHgxYTgwMDAwMDAwOiAxNA0KVW5rbm93biBtZW1v
+cnkgdHlwZSAxNCwgY29uc2lkZXJpbmcgcmVzZXJ2ZWQNCg0KDQoNClRoaXMgaXMgYm9vdGluZyBh
+IG5ldyBrZXJuZWwgd2l0aCB0aGUgRUZJIGJvb3Qgc3R1Yiwgc28gSSBjYW4ndA0KY29uZmlybSB0
+aGF0IGl0IGZpeGVzIHRoZSBpc3N1ZSBvZiBleHBvc2luZyB0aGUgYWRkcmVzcyByYW5nZSBhcw0K
+bm9ybWFsLCBidXQgYmFzZWQgb24gdGhlIHByaW50IGl0J3MgcHJvYmFibHkgd29ya2luZy4gIEkg
+Y291bGQNCmFkZCBwcmludHMgaW4gZ3J1Yi1jb3JlL2xvYWRlci9pMzg2L2xpbnV4LmMgZ3J1Yl9l
+ODIwX2FkZF9yZWdpb24NCnRvIGNvbmZpcm0gdGhlIGU4MjAgY29udGVudHMgYXQgZXhpdC4NCg0K
+DQotLS0NClJvYmVydCBFbGxpb3R0LCBIUEUgUGVyc2lzdGVudCBNZW1vcnkNCg0KDQoNCg==
 
