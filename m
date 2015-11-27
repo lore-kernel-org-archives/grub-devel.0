@@ -1,41 +1,38 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1a2AAq-0000vN-7T
-	for mharc-grub-devel@gnu.org; Thu, 26 Nov 2015 22:58:16 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:43186)
+	id 1a2CS6-0003vg-Sy
+	for mharc-grub-devel@gnu.org; Fri, 27 Nov 2015 01:24:14 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:43393)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1a2AAm-0000uK-ET
-	for grub-devel@gnu.org; Thu, 26 Nov 2015 22:58:13 -0500
+	(envelope-from <elliott@hpe.com>) id 1a2CS3-0003u9-OC
+	for grub-devel@gnu.org; Fri, 27 Nov 2015 01:24:12 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1a2AAj-0006YU-4Z
-	for grub-devel@gnu.org; Thu, 26 Nov 2015 22:58:12 -0500
-Received: from mail-lf0-x235.google.com ([2a00:1450:4010:c07::235]:36334)
+	(envelope-from <elliott@hpe.com>) id 1a2CS0-0007KI-JU
+	for grub-devel@gnu.org; Fri, 27 Nov 2015 01:24:11 -0500
+Received: from g4t3426.houston.hp.com ([15.201.208.54]:38004)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1a2AAi-0006YP-Ot
-	for grub-devel@gnu.org; Thu, 26 Nov 2015 22:58:09 -0500
-Received: by lfs39 with SMTP id 39so112772782lfs.3
-	for <grub-devel@gnu.org>; Thu, 26 Nov 2015 19:58:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=subject:to:references:from:message-id:date:user-agent:mime-version
-	:in-reply-to:content-type:content-transfer-encoding;
-	bh=mHmlkwYdCRobd27IYPSlsk9jTiI26H3bHEv9kUPEeKQ=;
-	b=Yh55IDHlSLe5mE1pmh9ra6nevMvycmF7HpOFUIcLt0CefzgH3QltanABcx3nZNDSjH
-	CqxkcV4wHVWolyPf/jWq9XowCWPvbsuDgrFEQGChEsxoJvOoxvq4IPOat4Z6Mv3U/prA
-	n0F1LsnU+UCV165agTXpK2QKt4sYeU5UqlpTiyxhRJG8mEKARUv19N/grz2maRReiQDe
-	+ovqh3qAUFQk8A4AazVOn3SvXeUNaWiATQaoCBj0WDZjjk/L0a9YHcXREQ24y0uxcrRw
-	W9bgDxISiLDPiWveQGvDQT2+2RaEAw9JV9nt7xCLCdTl73AOw4z+OtSp+ZJDYkuZ0DSe
-	llOw==
-X-Received: by 10.112.134.169 with SMTP id pl9mr18895147lbb.145.1448596687830; 
-	Thu, 26 Nov 2015 19:58:07 -0800 (PST)
-Received: from [192.168.1.41] (ppp91-76-25-247.pppoe.mtu-net.ru.
-	[91.76.25.247]) by smtp.gmail.com with ESMTPSA id
-	xt2sm4595661lbb.47.2015.11.26.19.58.06
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Thu, 26 Nov 2015 19:58:07 -0800 (PST)
-Subject: Re: grub causing NVDIMMs to be treated as normal memory
-To: "Elliott, Robert (Persistent Memory)" <elliott@hpe.com>,
-	The development of GNU GRUB <grub-devel@gnu.org>,
-	"dan.j.williams@intel.com" <dan.j.williams@intel.com>,
+	(envelope-from <elliott@hpe.com>) id 1a2CS0-00079q-FR
+	for grub-devel@gnu.org; Fri, 27 Nov 2015 01:24:08 -0500
+Received: from G4W6310.americas.hpqcorp.net (g4w6310.houston.hp.com
+	[16.210.26.217]) (using TLSv1 with cipher AES128-SHA (128/128 bits))
+	(No client certificate requested)
+	by g4t3426.houston.hp.com (Postfix) with ESMTPS id 7E30F5C;
+	Fri, 27 Nov 2015 06:24:01 +0000 (UTC)
+Received: from G9W3614.americas.hpqcorp.net (16.216.186.49) by
+	G4W6310.americas.hpqcorp.net (16.210.26.217) with Microsoft SMTP Server
+	(TLS) id 14.3.169.1; Fri, 27 Nov 2015 06:22:44 +0000
+Received: from G9W0745.americas.hpqcorp.net ([169.254.3.144]) by
+	G9W3614.americas.hpqcorp.net ([16.216.186.49]) with mapi id
+	14.03.0169.001; Fri, 27 Nov 2015 06:22:44 +0000
+From: "Elliott, Robert (Persistent Memory)" <elliott@hpe.com>
+To: Andrei Borzenkov <arvidjaar@gmail.com>, The development of GNU GRUB
+	<grub-devel@gnu.org>,
+	"dan.j.williams@intel.com" <dan.j.williams@intel.com>, 
 	"linux-nvdimm@lists.01.org" <linux-nvdimm@lists.01.org>
+Subject: RE: grub causing NVDIMMs to be treated as normal memory
+Thread-Topic: grub causing NVDIMMs to be treated as normal memory
+Thread-Index: AdEnEv4ZO4jvy+DnQlWufTVf1E4tUgAnUHKAAAnkrsAACLuxgAADia6AABiULYAADHEZMAAKtRmAAASarWA=
+Date: Fri, 27 Nov 2015 06:22:43 +0000
+Message-ID: <94D0CD8314A33A4D9D801C0FE68B40295BE575A4@G9W0745.americas.hpqcorp.net>
 References: <94D0CD8314A33A4D9D801C0FE68B40295BE539AF@G9W0745.americas.hpqcorp.net>
 	<5655FFC3.9030603@gmail.com>
 	<94D0CD8314A33A4D9D801C0FE68B40295BE5549A@G9W0745.americas.hpqcorp.net>
@@ -43,19 +40,18 @@ References: <94D0CD8314A33A4D9D801C0FE68B40295BE539AF@G9W0745.americas.hpqcorp.n
 	<94D0CD8314A33A4D9D801C0FE68B40295BE55713@G9W0745.americas.hpqcorp.net>
 	<56573973.9060806@gmail.com>
 	<94D0CD8314A33A4D9D801C0FE68B40295BE56257@G9W0745.americas.hpqcorp.net>
-From: Andrei Borzenkov <arvidjaar@gmail.com>
-X-Enigmail-Draft-Status: N1110
-Message-ID: <5657D4CD.7060205@gmail.com>
-Date: Fri, 27 Nov 2015 06:58:05 +0300
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
-	Thunderbird/38.3.0
+	<5657D4CD.7060205@gmail.com>
+In-Reply-To: <5657D4CD.7060205@gmail.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+x-originating-ip: [16.216.65.178]
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 MIME-Version: 1.0
-In-Reply-To: <94D0CD8314A33A4D9D801C0FE68B40295BE56257@G9W0745.americas.hpqcorp.net>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
-X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
-	(bad octet value).
-X-Received-From: 2a00:1450:4010:c07::235
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
+X-Received-From: 15.201.208.54
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -68,161 +64,42 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 27 Nov 2015 03:58:14 -0000
+X-List-Received-Date: Fri, 27 Nov 2015 06:24:12 -0000
 
-27.11.2015 02:24, Elliott, Robert (Persistent Memory) пишет:
-> 
->> -----Original Message-----
->> From: Andrei Borzenkov [mailto:arvidjaar@gmail.com]
->> Sent: Thursday, November 26, 2015 10:55 AM
->> To: Elliott, Robert (Persistent Memory) <elliott@hpe.com>; The
->> development of GNU GRUB <grub-devel@gnu.org>;
->> dan.j.williams@intel.com; linux-nvdimm@lists.01.org
->> Subject: Re: grub causing NVDIMMs to be treated as normal memory
->>
->> 26.11.2015 09:15, Elliott, Robert (Persistent Memory) пишет:
->> ...
->>
->>> ...
->>> mmap/efi/mmap.c:66: EFI memory region 0x880000000-0xc80000000: 14
->>> Unknown memory type 14, considering reserved
->>> mmap/efi/mmap.c:66: EFI memory region 0x1480000000-0x1a80000000:
->> 14
->>> Unknown memory type 14, considering reserved
->>>
->>>
->>>
->>> This is booting a new kernel with the EFI boot stub, so I can't
->>> confirm that it fixes the issue of exposing the address range as
->>> normal, but based on the print it's probably working.  I could
->>> add prints in grub-core/loader/i386/linux.c grub_e820_add_region
->>> to confirm the e820 contents at exit.
->>>
->>
->> Thanks. If it results in wrong e820 type we have much larger problem
->> so I do not think it necessary.
->>
->> I pushed it; as I understand this should serve as stopgap. If I get
->> around to implement persistent memory type would you test it? But as
->> I cannot tell when it happens, feel free to submit patch in the
->> meantime :)
-> 
-> As an experiment, I:
-> * compiled a linux 4.4rc2 kernel with CONFIG_EFI_STUB disabled
-> * added some prints in the linux kernel setup_memory_map()
->   to print the incoming bios_params e820 entries
-> * modified the grub patch to set the range to AVAILABLE rather 
->   than RESERVED (simulating the bug, to see its impacts on
->   the kernel)
-> 
-> Before (CONFIG_EFI_STUB=y, grub mapping to RESERVED):
-> bp: [mem 0x0000000000000000-0x0000000000092fff] usable
-> bp: [mem 0x0000000000093000-0x0000000000093fff] reserved
-> bp: [mem 0x0000000000094000-0x000000000009ffff] usable
-> bp: [mem 0x0000000000100000-0x000000006affbfff] usable
-> bp: [mem 0x000000006affc000-0x000000006b5fbfff] reserved
-> bp: [mem 0x000000006b5fc000-0x000000006b5fcfff] usable
-> bp: [mem 0x000000006b5fd000-0x000000006b67dfff] reserved
-> bp: [mem 0x000000006b67e000-0x00000000784fefff] usable
-> bp: [mem 0x00000000784ff000-0x00000000791fefff] reserved <--b
-> bp: [mem 0x00000000791ff000-0x000000007b5fefff] ACPI NVS
-> bp: [mem 0x000000007b5ff000-0x000000007b7fefff] ACPI data
-> bp: [mem 0x000000007b7ff000-0x000000007b7fffff] usable
-> bp: [mem 0x0000000100000000-0x000000087fffffff] usable <--a
-> bp: [mem 0x0000000c80000000-0x000000147fffffff] usable <--a
-> bp: [mem 0x0000000080000000-0x000000008fffffff] reserved
-> bp: [mem 0x0000000880000000-0x0000000c7fffffff] reserved <--a
-> bp: [mem 0x0000001480000000-0x0000001a7fffffff] reserved <--a
-> 
-> After (CONFIG_EFI_STUB=n, grub mapping to AVAILABLE):
-> bp: [mem 0x0000000000000000-0x0000000000092fff] usable
-> bp: [mem 0x0000000000093000-0x0000000000093fff] reserved
-> bp: [mem 0x0000000000094000-0x000000000009ffff] usable
-> bp: [mem 0x0000000000100000-0x000000006affbfff] usable
-> bp: [mem 0x000000006affc000-0x000000006b5fbfff] reserved
-> bp: [mem 0x000000006b5fc000-0x000000006b5fcfff] usable
-> bp: [mem 0x000000006b5fd000-0x000000006b67dfff] reserved
-> bp: [mem 0x000000006b67e000-0x00000000784fefff] usable
-> bp: [mem 0x00000000784ff000-0x00000000788fefff] reserved <--b
-> bp: [mem 0x00000000788ff000-0x00000000790fefff] type 20  <--b
-> bp: [mem 0x00000000790ff000-0x00000000791fefff] reserved <--b
-> bp: [mem 0x00000000791ff000-0x000000007b5fefff] ACPI NVS
-> bp: [mem 0x000000007b5ff000-0x000000007b7fefff] ACPI data
-> bp: [mem 0x000000007b7ff000-0x000000007b7fffff] usable
-> bp: [mem 0x0000000080000000-0x000000008fffffff] reserved
-> bp: [mem 0x0000000100000000-0x0000001a7fffffff] usable <--a
-> 
-> 
-> Note (a): The 088 and 148 ranges were merged into the 
-> 010 and 0c8 usable ranges, as expected for this experiment.
-> 
-> The NVDIMM drivers in the kernel don't load (nmem devices load,
-> but namespaces fail and no pmem devices show up):
-> [   27.835319] nd_pmem namespace0.0: could not reserve region [0x0x0000000880000000:0x400000000]
-> [   27.835323]  ndbus1: nd_pmem.probe(namespace0.0) = -16
-> [   27.835355] nd_pmem namespace2.0: could not reserve region [0x0x0000001880000000:0x200000000]
-> [   27.835356]  ndbus1: nd_pmem.probe(namespace2.0) = -16
-> [   27.835373] nd_pmem namespace1.0: could not reserve region [0x0x0000001480000000:0x400000000]
-> [   27.835374]  ndbus1: nd_pmem.probe(namespace1.0) = -16
-> 
-> That shows up as normal memory in /proc/iomem and elsewhere:
-> 100000000-1a7fffffff : System RAM
-> 
-
-May be it is too early in the morning, but could you explain whether the
-test outcome confirms the patch worked or not? :)
-
-> $ numactl --hardware
-> available: 1 nodes (0)
-> node 0 cpus: 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63
-> node 0 size: 104614 MB
-> node 0 free: 103303 MB
-> node distances:
-> node   0
->   0:  10
-> 
-> 
-> 
-> Note (b): The internal GRUB_MEMORY_CODE (20) value is 
-> leaking through to the E820 table.
-> 
-> That appears to be from this patch on 2013-10-14:
-> 	6de9ee86 Pass-through unknown E820 types
-
-If we are discussing ACPI 6.0 systems here, it explicitly says that
-values above 12 should be treated as reserved. Does it cause problems?
-
-> which deleted a switch statement mapping the internal codes 
-> to E820 values and included this:
-> -    case GRUB_MEMORY_CODE:
-> -    case GRUB_MEMORY_RESERVED:
-> -      ctx->cur.type = GRUB_E820_RESERVED;
-> 
-> based on this hope:
-> +/* GRUB types conveniently match E820 types.  */
-> 
-> That's only true for types 1 through 5:
-> typedef enum grub_memory_type
->   {
->     GRUB_MEMORY_AVAILABLE = 1,
->     GRUB_MEMORY_RESERVED = 2,
->     GRUB_MEMORY_ACPI = 3,
->     GRUB_MEMORY_NVS = 4,
->     GRUB_MEMORY_BADRAM = 5,
->     GRUB_MEMORY_COREBOOT_TABLES = 16,
->     GRUB_MEMORY_CODE = 20,
->     /* This one is special: it's used internally but is never reported
->        by firmware. Don't use -1 as it's used internally for other purposes. */
->     GRUB_MEMORY_HOLE = -2,
->     GRUB_MEMORY_MAX = 0x10000
->   } grub_memory_type_t;
-> 
-> 
-> ---
-> Robert Elliott, HPE Persistent Memory
-> 
-> 
-> 
-> 
-
+DQoNCj4gLS0tLS1PcmlnaW5hbCBNZXNzYWdlLS0tLS0NCj4gRnJvbTogQW5kcmVpIEJvcnplbmtv
+diBbbWFpbHRvOmFydmlkamFhckBnbWFpbC5jb21dDQo+IFNlbnQ6IFRodXJzZGF5LCBOb3ZlbWJl
+ciAyNiwgMjAxNSA5OjU4IFBNDQo+IFRvOiBFbGxpb3R0LCBSb2JlcnQgKFBlcnNpc3RlbnQgTWVt
+b3J5KSA8ZWxsaW90dEBocGUuY29tPjsgVGhlDQo+IGRldmVsb3BtZW50IG9mIEdOVSBHUlVCIDxn
+cnViLWRldmVsQGdudS5vcmc+Ow0KPiBkYW4uai53aWxsaWFtc0BpbnRlbC5jb207IGxpbnV4LW52
+ZGltbUBsaXN0cy4wMS5vcmcNCj4gU3ViamVjdDogUmU6IGdydWIgY2F1c2luZyBOVkRJTU1zIHRv
+IGJlIHRyZWF0ZWQgYXMgbm9ybWFsIG1lbW9yeQ0KPiANCj4gMjcuMTEuMjAxNSAwMjoyNCwgRWxs
+aW90dCwgUm9iZXJ0IChQZXJzaXN0ZW50IE1lbW9yeSkg0L/QuNGI0LXRgjoNCj4gPg0KLi4uDQo+
+ID4gTm90ZSAoYSk6IFRoZSAwODggYW5kIDE0OCByYW5nZXMgd2VyZSBtZXJnZWQgaW50byB0aGUN
+Cj4gPiAwMTAgYW5kIDBjOCB1c2FibGUgcmFuZ2VzLCBhcyBleHBlY3RlZCBmb3IgdGhpcyBleHBl
+cmltZW50Lg0KPiA+DQo+ID4gVGhlIE5WRElNTSBkcml2ZXJzIGluIHRoZSBrZXJuZWwgZG9uJ3Qg
+bG9hZCAobm1lbSBkZXZpY2VzIGxvYWQsDQo+ID4gYnV0IG5hbWVzcGFjZXMgZmFpbCBhbmQgbm8g
+cG1lbSBkZXZpY2VzIHNob3cgdXApOg0KLi4uDQo+ID4gVGhhdCBzaG93cyB1cCBhcyBub3JtYWwg
+bWVtb3J5IGluIC9wcm9jL2lvbWVtIGFuZCBlbHNld2hlcmU6DQo+ID4gMTAwMDAwMDAwLTFhN2Zm
+ZmZmZmYgOiBTeXN0ZW0gUkFNDQo+ID4NCj4gDQo+IE1heSBiZSBpdCBpcyB0b28gZWFybHkgaW4g
+dGhlIG1vcm5pbmcsIGJ1dCBjb3VsZCB5b3UgZXhwbGFpbiB3aGV0aGVyDQo+IHRoZSB0ZXN0IG91
+dGNvbWUgY29uZmlybXMgdGhlIHBhdGNoIHdvcmtlZCBvciBub3Q/IDopDQoNClllcywgdGhhdCBh
+bGwgd29ya2VkIGFzIGV4cGVjdGVkLiAgVGhpcyBkZXNjcmlwdGlvbiB3YXMgbW9yZQ0KZm9yIHRo
+ZSBsaW51eC1udmRpbW0gZm9sa3MgKHRyeWluZyB0byB1bmRlcnN0YW5kIHRoZSBpbXBhY3Qgb2YN
+CnRoZSBpc3N1ZSkuDQoNCj4gPiBOb3RlIChiKTogVGhlIGludGVybmFsIEdSVUJfTUVNT1JZX0NP
+REUgKDIwKSB2YWx1ZSBpcw0KPiA+IGxlYWtpbmcgdGhyb3VnaCB0byB0aGUgRTgyMCB0YWJsZS4N
+Cj4gPg0KPiA+IFRoYXQgYXBwZWFycyB0byBiZSBmcm9tIHRoaXMgcGF0Y2ggb24gMjAxMy0xMC0x
+NDoNCj4gPiAJNmRlOWVlODYgUGFzcy10aHJvdWdoIHVua25vd24gRTgyMCB0eXBlcw0KPiANCj4g
+SWYgd2UgYXJlIGRpc2N1c3NpbmcgQUNQSSA2LjAgc3lzdGVtcyBoZXJlLCBpdCBleHBsaWNpdGx5
+IHNheXMgdGhhdA0KPiB2YWx1ZXMgYWJvdmUgMTIgc2hvdWxkIGJlIHRyZWF0ZWQgYXMgcmVzZXJ2
+ZWQuIERvZXMgaXQgY2F1c2UNCj4gcHJvYmxlbXM/DQoNCkFsbCB1bmRlZmluZWQgdmFsdWVzIGFy
+ZSByZXNlcnZlZCBmb3IgZnV0dXJlIHN0YW5kYXJkaXphdGlvbjsNCnRoZSBtZWFuaW5nIHRoZXkg
+bWlnaHQgaGF2ZSBpbiB0aGUgZnV0dXJlIGlzIHVucHJlZGljdGFibGUuDQoNClNvZnR3YXJlIGNv
+bXBhdGlibGUgd2l0aCBBQ1BJIDYuMCBpcyBzdXBwb3NlZCB0byB0cmVhdCB0aGVtIGFzDQpyZXNl
+cnZlZCwgYnV0IHNvZnR3YXJlIGNvbXBhdGlibGUgd2l0aCBhIGZ1dHVyZSB2ZXJzaW9uIG9mIEFD
+UEkNCm1pZ2h0IGludGVycHJldCB0aGVtIGFzIGhhdmluZyBzb21lIGRpZmZlcmVudCBtZWFuaW5n
+IHRoYXQgaXNuJ3QNCmNvbXBhdGlibGUgd2l0aCBHUlVCX01FTU9SWV9DT0RFLg0KDQpTb21lIGNv
+bXBhbmllcyB1c2VkIGU4MjAgdHlwZSAxMiB0byBtZWFuIHBlcnNpc3RlbnQgbWVtb3J5IHdpdGhv
+dXQNCmdldHRpbmcgdGhhdCBhc3NpZ25lZCBieSB0aGUgQUNQSSBXRywgc28gdGhhdCB2YWx1ZSB3
+YXMNCmNvbnRhbWluYXRlZC4gIFdlIHNob3VsZCBwcm9iYWJseSBtYXJrIDIwIGFzIGNvbnRhbWlu
+YXRlZCB0b28sIA0KZ2l2ZW4gdGhpcyBpc3N1ZS4NCg0KDQo=
 
