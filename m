@@ -1,64 +1,63 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1a2JxZ-0007v0-FD
-	for mharc-grub-devel@gnu.org; Fri, 27 Nov 2015 09:25:13 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:51536)
+	id 1a2Mk9-0001qb-Jt
+	for mharc-grub-devel@gnu.org; Fri, 27 Nov 2015 12:23:33 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:42192)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <ignat@cloudflare.com>) id 1a2JxW-0007sL-5p
-	for grub-devel@gnu.org; Fri, 27 Nov 2015 09:25:11 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1a2Mk4-0001jn-Jd
+	for grub-devel@gnu.org; Fri, 27 Nov 2015 12:23:29 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <ignat@cloudflare.com>) id 1a2JxR-0008PD-Ro
-	for grub-devel@gnu.org; Fri, 27 Nov 2015 09:25:10 -0500
-Received: from mail-yk0-x235.google.com ([2607:f8b0:4002:c07::235]:36068)
+	(envelope-from <arvidjaar@gmail.com>) id 1a2Mk0-0007xd-Iv
+	for grub-devel@gnu.org; Fri, 27 Nov 2015 12:23:28 -0500
+Received: from mail-lf0-x232.google.com ([2a00:1450:4010:c07::232]:35974)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <ignat@cloudflare.com>) id 1a2JxR-0008Oz-OB
-	for grub-devel@gnu.org; Fri, 27 Nov 2015 09:25:05 -0500
-Received: by ykdr82 with SMTP id r82so119144887ykd.3
-	for <grub-devel@gnu.org>; Fri, 27 Nov 2015 06:25:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cloudflare.com; s=google;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type:content-transfer-encoding;
-	bh=WXVg5n/U2cCgZxXWshvQB8svMYM5Yp8zJVAwNMUQop0=;
-	b=sbW4nf4PBGLQ0DmqzY0XubTknmI1O3S8m9Gv1IXmJuNrtm4P1I1fJYzU7HXdljhOL4
-	Yk25atZq1WrrLR1Pk9MD+qnILh4C64rGNmOUd7f0+EDGQuyJzJLXCWny1dtITLFQY+rO
-	bmhDzw7TxXstbEee46ziMP9OlRGq9AJfpjAH8=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20130820;
-	h=x-gm-message-state:mime-version:in-reply-to:references:date
-	:message-id:subject:from:to:content-type:content-transfer-encoding;
-	bh=WXVg5n/U2cCgZxXWshvQB8svMYM5Yp8zJVAwNMUQop0=;
-	b=gZvn6/+l0RlFKGJa+ViD/uxx0kIDVrmjGGRJHIUcds3GN9M6cRwtOheE7VQnsUxYgi
-	M/Z7hD5Tcb5YStSwtARUcB4fBrXFFWHSgEvmkrHVrpNiaKUfkq12Nrsj81yl13Xrn/Bw
-	eyVDNE/NMtmZE+aPieQK3PSpfyhRnlkKUsssIXLYL+MEHW3Q0m+3Fhf+n8djscSg8ivh
-	Qk4tT8ERZazeUg1/QD1aBlvC0oAHCZMAEIGz40KoK6kPBXcGcPAzdp5CS+r8aAnqO3ey
-	3RdnIHMxzlMbhrf2LZXKYETUK4DwdY16M7e4tMq5CpIGbtTjjY3hoZ8bsxJgi8Tqzp6o
-	qClw==
-X-Gm-Message-State: ALoCoQnaLoRCeQ7mdnxFiXzbDfGfNG3y93xTrWsJSKzJ8bQrX3TOTVBE0uj8F52Xz7HQ6uc52CDX
+	(envelope-from <arvidjaar@gmail.com>) id 1a2Mk0-0007xP-B6
+	for grub-devel@gnu.org; Fri, 27 Nov 2015 12:23:24 -0500
+Received: by lfs39 with SMTP id 39so133310943lfs.3
+	for <grub-devel@gnu.org>; Fri, 27 Nov 2015 09:23:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=subject:to:references:from:message-id:date:user-agent:mime-version
+	:in-reply-to:content-type;
+	bh=fwL6PTDj5X9StDaEnIDO82aSZ1IRVDUcugBfZy4qTLs=;
+	b=iaXJnn82Pav13rgbqtcgoUstzb3fsINHcl4GnNnEGtRaybntpZaDLJAxQr89EMiZNI
+	Uzobye71gKon7GPdtxb4g3Azs2uZbGmcYcAK+RNUWxDbaHjAG69nqfCRzdWa4mSBp+BW
+	qEAoxBGms2HQSvUwCEgavyw5LYKeCxCORh9yEHrFXeq0oYTm64lFdPejrwlaZJDgvJRN
+	3Pguzpzbica9flghLQQRNG6Ur0GKYgxCG0QDVSiE9ixHAqvoUZ9Vxi/vRKn3UOdSyS6t
+	YWGLdu2qRA77P1y42fHAZDhHerzHYM+msJ4HM4ZxH8y9YUbTQznUwCiJA4sRECTt4M5n
+	2G0Q==
+X-Received: by 10.112.141.70 with SMTP id rm6mr9505604lbb.94.1448645003530;
+	Fri, 27 Nov 2015 09:23:23 -0800 (PST)
+Received: from [192.168.1.41] (ppp91-76-25-247.pppoe.mtu-net.ru.
+	[91.76.25.247]) by smtp.gmail.com with ESMTPSA id
+	l67sm5190814lfl.26.2015.11.27.09.23.22 for <grub-devel@gnu.org>
+	(version=TLSv1/SSLv3 cipher=OTHER);
+	Fri, 27 Nov 2015 09:23:22 -0800 (PST)
+Subject: Re: grub causing NVDIMMs to be treated as normal memory
+To: grub-devel@gnu.org
+References: <94D0CD8314A33A4D9D801C0FE68B40295BE539AF@G9W0745.americas.hpqcorp.net>
+	<5655FFC3.9030603@gmail.com>
+	<94D0CD8314A33A4D9D801C0FE68B40295BE5549A@G9W0745.americas.hpqcorp.net>
+	<56567CC3.3040405@gmail.com>
+	<94D0CD8314A33A4D9D801C0FE68B40295BE55713@G9W0745.americas.hpqcorp.net>
+	<56573973.9060806@gmail.com>
+	<94D0CD8314A33A4D9D801C0FE68B40295BE56257@G9W0745.americas.hpqcorp.net>
+	<5657D4CD.7060205@gmail.com>
+	<94D0CD8314A33A4D9D801C0FE68B40295BE575A4@G9W0745.americas.hpqcorp.net>
+	<5658399A.8020101@gmail.com>
+	<CAA91j0WG3-m1Zmw1n-BrX8POfwkR4KDWewchLJA4-W6BVos7Bw@mail.gmail.com>
+	<565860DF.8090709@gmail.com>
+From: Andrei Borzenkov <arvidjaar@gmail.com>
+Message-ID: <56589189.7040203@gmail.com>
+Date: Fri, 27 Nov 2015 20:23:21 +0300
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
+	Thunderbird/38.3.0
 MIME-Version: 1.0
-X-Received: by 10.129.74.6 with SMTP id x6mr38531448ywa.46.1448634305084; Fri,
-	27 Nov 2015 06:25:05 -0800 (PST)
-Received: by 10.129.27.14 with HTTP; Fri, 27 Nov 2015 06:25:04 -0800 (PST)
-In-Reply-To: <56586384.1030504@gmail.com>
-References: <CAA0a8nXjwS-uRZnTsVL4_-k_N=_USkJ+_19SJrv8Wic6HdmWvg@mail.gmail.com>
-	<CAKCeAn8DGnLv41=06=mQ7kA0wp=E7_nRWKq9TK7Hf16PB4M_iA@mail.gmail.com>
-	<CAA0a8nUtS1TQBPpY2qaRfz3KmrwSFWZJDCWBCu9rAXn424E4oQ@mail.gmail.com>
-	<563999B9.7020108@gmail.com>
-	<CAKCeAn-6deosYohUDGnwR6JimC7YWhOzFJi=ovyJ=14GJn2QeA@mail.gmail.com>
-	<CALrw=nFgzf9Ymbrm2S7LHy2R_2h+xP2X8pibc9CjGZ=VSnd+fw@mail.gmail.com>
-	<5643845E.9060204@gmail.com>
-	<CALrw=nHa3ZHLeeNd0FzYRAqFDLgD8_R0GQsspTnB-CFHjdDNMQ@mail.gmail.com>
-	<CALrw=nE39PP7D1N-E=FceMdKy7K7Z=kfgG2Trcfjg-CQw6DP5A@mail.gmail.com>
-	<5646B275.5040707@gmail.com> <56586384.1030504@gmail.com>
-Date: Fri, 27 Nov 2015 14:25:04 +0000
-Message-ID: <CALrw=nF5-e62xHQq7NByUUNsPi7iv4EqYc=qUF4VCf=4NJd8nw@mail.gmail.com>
-Subject: Re: Grub get and set efi variables
-From: Ignat Korchagin <ignat@cloudflare.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <565860DF.8090709@gmail.com>
+Content-Type: multipart/signed; micalg=pgp-sha1;
+	protocol="application/pgp-signature";
+	boundary="A4EOkGImjU26soCPvQaMirtSdN6IAIu3u"
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2607:f8b0:4002:c07::235
+X-Received-From: 2a00:1450:4010:c07::232
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -71,75 +70,95 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 27 Nov 2015 14:25:11 -0000
+X-List-Received-Date: Fri, 27 Nov 2015 17:23:29 -0000
 
-> I would add:
-> * hex. To print and store in hex form
-> * utf16. Decode utf16 into utf8. utf16 is a common encoding in EFI land.
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+--A4EOkGImjU26soCPvQaMirtSdN6IAIu3u
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-hex is already part of the latest proposed patch:
->> +    case EFI_VAR_HEX:
+27.11.2015 16:55, Vladimir '=CF=86-coder/phcoder' Serbinenko =D0=BF=D0=B8=
+=D1=88=D0=B5=D1=82:
+> New version attached
+>=20
 
-I'm not sure whether utf16 will be useful, as all standard UEFI
-variables now are using ASCII for string data.
+For completeness, there is lsmmap, but it is cosmetic.
 
-On Fri, Nov 27, 2015 at 2:07 PM, Vladimir '=CF=86-coder/phcoder' Serbinenko
-<phcoder@gmail.com> wrote:
-> On 14.11.2015 05:03, Andrei Borzenkov wrote:
->> 13.11.2015 22:42, Ignat Korchagin =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
->>>>>> +static enum efi_var_type
->>>>>> +parse_efi_var_type (const char *type)
->>>>>> +{
->>>>>> +  if (!grub_strncmp (type, "string", sizeof("string")))
->>>>>> +    return EFI_VAR_STRING;
->>>>>> +
+What about multiboot(2)? It lists possible memory types. Do they
+constitute binding API?
+
+#define MULTIBOOT_MEMORY_AVAILABLE              1
+#define MULTIBOOT_MEMORY_RESERVED               2
+#define MULTIBOOT_MEMORY_ACPI_RECLAIMABLE       3
+#define MULTIBOOT_MEMORY_NVS                    4
+#define MULTIBOOT_MEMORY_BADRAM                 5
+
+
+>>>      GRUB_MEMORY_COREBOOT_TABLES =3D 16,
+>>>      GRUB_MEMORY_CODE =3D 20,
+>>>      /* This one is special: it's used internally but is never report=
+ed
+>>>>>> Note (b): The internal GRUB_MEMORY_CODE (20) value is
+>>>>>> leaking through to the E820 table.
+>>>>>>
+>>>>>> That appears to be from this patch on 2013-10-14:
+>>>>>>     6de9ee86 Pass-through unknown E820 types
 >>>>>
->>>>>
->>>>> I think this should be "ascii" or "utf8". "string" is too ambiguous
->>>>> in UEFI
->>>>> environment, it can also mean sequence of UCS-2 characters.
->>>> I'm still not sure how exactly GRUB + UEFI interprets "raw buffers"
->>>> when printing. Maybe, to avoid confusion, it might be better to
->>>> completely remove this option. Basically, you do not want to interpret
->>>> raw buffers as strings. For best compatibility "hex" mode should be
->>>> promoted, I guess. What do you think?
->>> Checked again the UEFI spec. For globally defined variables which are
->>> strings they specify ASCII. So if we leave this option, ascii is the
->>> best name.
->>>
+>>>>> If we are discussing ACPI 6.0 systems here, it explicitly says that=
+
+>>>>> values above 12 should be treated as reserved. Does it cause
+>>>>> problems?
+>>>>
+>>>> All undefined values are reserved for future standardization;
+>>>> the meaning they might have in the future is unpredictable.
+>>>>
+>>>> Software compatible with ACPI 6.0 is supposed to treat them as
+>>>> reserved, but software compatible with a future version of ACPI
+>>>> might interpret them as having some different meaning that isn't
+>>>> compatible with GRUB_MEMORY_CODE.
+>>>>
+>>>> Some companies used e820 type 12 to mean persistent memory without
+>>>> getting that assigned by the ACPI WG, so that value was
+>>>> contaminated.  We should probably mark 20 as contaminated too,
+>>>> given this issue.
+>>>>
+>>> I see now that we have leaked 16 (coreboot tables) as well. Could we
+>>> mark 16 as contaminated as well?
+>>> For memory code: should we just pass reserved in linux e820 or is it
+>>> better to keep doing this bug given possible reliance on it by other
+>>> software?
 >>
->> What about
->>
->>   - ascii - print ASCII characters verbatim, escape non-ASCII in usual
->> way (similar to "od -c")
->>
->>   - raw - simply put raw variable without any interpretation.
->>
-> I would add:
-> * hex. To print and store in hex form
-> * utf16. Decode utf16 into utf8. utf16 is a common encoding in EFI land.
-> I would also skip on raw, at least until we have a real need for it as
-> we currently are not equiped to handle raw strings in variable contents,
-> including but not limited to \0 being considered a terminator
->> This is better aligned with argument describing output formatting rather
->> than attempting to "type" variable.
->>
->> Alternative (or in addition to) ascii - dump which prints usual pretty
->> hex dump of content (hexdump -C). This is handy to interactively look at
->> variable content.
->>
->> Or, and change name from --type to --format :)
+>> I think it is better to leave it as is as long as those values can be =
+reserved.
 >>
 >> _______________________________________________
 >> Grub-devel mailing list
 >> Grub-devel@gnu.org
 >> https://lists.gnu.org/mailman/listinfo/grub-devel
->
->
->
+>>
+>=20
+>=20
+>=20
 > _______________________________________________
 > Grub-devel mailing list
 > Grub-devel@gnu.org
 > https://lists.gnu.org/mailman/listinfo/grub-devel
->
+>=20
+
+
+
+--A4EOkGImjU26soCPvQaMirtSdN6IAIu3u
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v2.0.22 (GNU/Linux)
+
+iEYEARECAAYFAlZYkYkACgkQR6LMutpd94yRFwCgnOC1mSQqYCmlRJ0Sx1oEDugt
+xNMAoIiefWdKPYkkchHFyYiWFhtHgFv4
+=x+ig
+-----END PGP SIGNATURE-----
+
+--A4EOkGImjU26soCPvQaMirtSdN6IAIu3u--
 
