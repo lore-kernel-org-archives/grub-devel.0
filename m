@@ -1,53 +1,50 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1a2vzy-00015v-OH
-	for mharc-grub-devel@gnu.org; Sun, 29 Nov 2015 02:02:14 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:45928)
+	id 1a2weQ-0008Jb-8o
+	for mharc-grub-devel@gnu.org; Sun, 29 Nov 2015 02:44:02 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:50205)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1a2vzv-00014e-L3
-	for grub-devel@gnu.org; Sun, 29 Nov 2015 02:02:13 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1a2weO-0008JN-DT
+	for grub-devel@gnu.org; Sun, 29 Nov 2015 02:44:01 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1a2vzs-00022z-EL
-	for grub-devel@gnu.org; Sun, 29 Nov 2015 02:02:11 -0500
-Received: from mail-lf0-x22a.google.com ([2a00:1450:4010:c07::22a]:33707)
+	(envelope-from <arvidjaar@gmail.com>) id 1a2weL-0002uE-86
+	for grub-devel@gnu.org; Sun, 29 Nov 2015 02:44:00 -0500
+Received: from mail-lf0-x22a.google.com ([2a00:1450:4010:c07::22a]:35868)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1a2vzs-00022r-28
-	for grub-devel@gnu.org; Sun, 29 Nov 2015 02:02:08 -0500
-Received: by lfaz4 with SMTP id z4so164578768lfa.0
-	for <grub-devel@gnu.org>; Sat, 28 Nov 2015 23:02:07 -0800 (PST)
+	(envelope-from <arvidjaar@gmail.com>) id 1a2weL-0002tt-0c
+	for grub-devel@gnu.org; Sun, 29 Nov 2015 02:43:57 -0500
+Received: by lfs39 with SMTP id 39so162453623lfs.3
+	for <grub-devel@gnu.org>; Sat, 28 Nov 2015 23:43:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=subject:to:references:cc:from:message-id:date:user-agent
-	:mime-version:in-reply-to:content-type:content-transfer-encoding;
-	bh=YuhBWzVw+6a7pG4Zi3QlnZFiZmJDOdMz29kprHqIbHs=;
-	b=j4AQ7gp11Tgkh2DbIIRs41A9iRWwzkR6D4uV2J1x2/bVbTtu1yKx6nxlJUc2vZ++Z7
-	PSPtjoKV9JdgWcZRVtEAHwTOzyWiC7W+YEaYtQADvJ/oBs91DTMsbJWnGWBSDkoDYAQU
-	7CL271fojD/p3EwDStEfikti6L8YryNJnDXwUTXBxvzIIohXFeAWjBOxm2MpUhlEROgQ
-	xw269P/wR/nrJXxi/s/y5Fx6cRdk49DcQqTbt80DmTQgtWgosmoKD4V6bDRHFkbyntTM
-	kKzFYshEjC9FVPrLG03ejJdAS0UqiN2ZeuPYnIaQjtXMW1YlO/PE+uTMT8E3aQsgu13Z
-	Uqng==
-X-Received: by 10.112.159.202 with SMTP id xe10mr17562014lbb.122.1448780527237;
-	Sat, 28 Nov 2015 23:02:07 -0800 (PST)
+	h=to:from:subject:message-id:date:user-agent:mime-version
+	:content-type:content-transfer-encoding;
+	bh=GSeRDkUKb65yqqWlRMJfXYLmVOMvuVl2F7nmnMYro9M=;
+	b=I24SKmKnnnuVAvsvrxAZQoQ5PO0Ft26qWLFmObxb4ONNVZ1RYRYXQ0YWK8YOssT3ym
+	+t6deyosAM5hm+65ypQK9ayRfLFUv9gA8E5z+ZvOL0F8PKUk/3ebf/DtheUOoBjszM8h
+	cmGCcmDLr78xeRabyu1uWC15Xo9z3jf729/1DDFdrp9xRsQELdrcIfZq9/D/JL2QUzaf
+	HtyK47ar76RKcXr2tFIWJGoDjpvq3Cbic34YtZBiZK7l25sg/vQpuAr9MLuxMs/F6BbG
+	aGe63iSSkFtCY0PUXSj7gk47pmqY3KBCYTDUE2XWxCMRSNxKyOE91l/XP+YZh5IWCikx
+	8DmA==
+X-Received: by 10.25.15.101 with SMTP id e98mr22827077lfi.49.1448783036247;
+	Sat, 28 Nov 2015 23:43:56 -0800 (PST)
 Received: from [192.168.1.41] (ppp91-76-25-247.pppoe.mtu-net.ru.
 	[91.76.25.247]) by smtp.gmail.com with ESMTPSA id
-	re5sm6224813lbb.22.2015.11.28.23.02.06
+	qr6sm5488216lbb.19.2015.11.28.23.43.55
 	(version=TLSv1/SSLv3 cipher=OTHER);
-	Sat, 28 Nov 2015 23:02:06 -0800 (PST)
-Subject: Re: [PATCH] efinet: filter multicast traffic based on addresses
-To: The development of GNU GRUB <grub-devel@gnu.org>, kernel-team@fb.com
-References: <1447785313-1383440-1-git-send-email-jbacik@fb.com>
+	Sat, 28 Nov 2015 23:43:55 -0800 (PST)
+To: The development of GNU GRUB <grub-devel@gnu.org>, leif.lindholm@linaro.org
 From: Andrei Borzenkov <arvidjaar@gmail.com>
+Subject: State of ARM port
 X-Enigmail-Draft-Status: N1110
-Message-ID: <565AA2ED.1010007@gmail.com>
-Date: Sun, 29 Nov 2015 10:02:05 +0300
+Message-ID: <565AACBA.7050503@gmail.com>
+Date: Sun, 29 Nov 2015 10:43:54 +0300
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
 	Thunderbird/38.3.0
 MIME-Version: 1.0
-In-Reply-To: <1447785313-1383440-1-git-send-email-jbacik@fb.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
 X-Received-From: 2a00:1450:4010:c07::22a
-Cc: Josef Bacik <jbacik@fb.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -60,264 +57,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 29 Nov 2015 07:02:13 -0000
+X-List-Received-Date: Sun, 29 Nov 2015 07:44:01 -0000
 
-17.11.2015 21:35, Josef Bacik пишет:
-> We have some hardware that claims to support PROMISCUOUS_MULTICAST but doesn't
-> actually work.  Instead utilize the multicast filters and specifically enable
-> the multicast traffic we care about.  In reality we only care about ipv6
-> multicast traffic but enable ipv4 multicast as well just in case.  Whenever we
-> add a new address to the card we calculate the solicited node multicast address
-> to the multicast filter.  With this patch my broken hardware is still broken but
-> functional.  Thanks,
-> 
-> Signed-off-by: Josef Bacik <jbacik@fb.com>
-> ---
->  grub-core/net/drivers/efi/efinet.c | 84 ++++++++++++++++++++++++++++++++++----
->  grub-core/net/net.c                |  2 +
->  include/grub/net.h                 | 54 ++++++++++++------------
->  3 files changed, 105 insertions(+), 35 deletions(-)
-> 
-> diff --git a/grub-core/net/drivers/efi/efinet.c b/grub-core/net/drivers/efi/efinet.c
-> index c8f80a1..bbbadd2 100644
-> --- a/grub-core/net/drivers/efi/efinet.c
-> +++ b/grub-core/net/drivers/efi/efinet.c
-> @@ -23,6 +23,7 @@
->  #include <grub/efi/api.h>
->  #include <grub/efi/efi.h>
->  #include <grub/i18n.h>
-> +#include <grub/net/ip.h>
->  
->  GRUB_MOD_LICENSE ("GPLv3+");
->  
-> @@ -183,8 +184,9 @@ open_card (struct grub_net_card *dev)
->  	 We need unicast and broadcast and additionaly all nodes and
->  	 solicited multicast for IPv6. Solicited multicast is per-IPv6
->  	 address and we currently do not have API to do it so simply
+It seems that distributions tend to focus on native U-Boot support for
+extlinux-like configuration and direct loading of Linux kernel/FDT.
+Recently it came up for openSUSE, reasons were named
 
-This comment becomes wrong now after your patch
+1. upstream U-Boot prefers extlinux for loading, CONFIG_API is
+considered edge case, deprecated. They do not consider GRUB valid reason
+to maintain it :)
 
-> -	 try to enable receive of all multicast packets or evertyhing in
-> -	 the worst case (i386 PXE driver always enables promiscuous too).
-> +	 enable the all node addresses and the link local address.  We do this
-> +	 because some firmware has been found to not do promiscuous multicast
-> +	 mode properly.
->  
->  	 This does trust firmware to do what it claims to do.
->         */
-> @@ -192,14 +194,25 @@ open_card (struct grub_net_card *dev)
->  	{
->  	  grub_uint32_t filters = GRUB_EFI_SIMPLE_NETWORK_RECEIVE_UNICAST   |
->  				  GRUB_EFI_SIMPLE_NETWORK_RECEIVE_BROADCAST |
-> -				  GRUB_EFI_SIMPLE_NETWORK_RECEIVE_PROMISCUOUS_MULTICAST;
-> +				  GRUB_EFI_SIMPLE_NETWORK_RECEIVE_MULTICAST;
-> +	  grub_efi_status_t st;
-> +	  grub_efi_mac_address_t mac_filter[2] = {
-> +		  { 0x1, 0, 0x5e, 0, 0, 1, },
+2. GRUB requires patching for each board to set valid link address
 
-Why this one? Where is it defined?
+3. some general issues on specific boards
 
-> +		  { 0x33, 0x33, 0, 0, 0, 1, },};
->  
->  	  filters &= net->mode->receive_filter_mask;
-> -	  if (!(filters & GRUB_EFI_SIMPLE_NETWORK_RECEIVE_PROMISCUOUS_MULTICAST))
-> -	    filters |= (net->mode->receive_filter_mask &
-> -			GRUB_EFI_SIMPLE_NETWORK_RECEIVE_PROMISCUOUS);
-> -
-> -	  efi_call_6 (net->receive_filters, net, filters, 0, 0, 0, NULL);
-> +	  if (net->mode->max_mcast_filter_count < 2)
-> +	    filters &= ~GRUB_EFI_SIMPLE_NETWORK_RECEIVE_MULTICAST;
-> +
-> +	  if (filters & GRUB_EFI_SIMPLE_NETWORK_RECEIVE_MULTICAST)
-> +	    st = efi_call_6 (net->receive_filters, net, filters, 0, 0, 2,
-> +			     mac_filter);
-> +	  else
-> +	    st = efi_call_6 (net->receive_filters, net, filters, 0, 0, 0,
-> +			     NULL);
+1 requires active commitment from U-Boot community, apparently it is
+lacking. To properly fix 2 we need relocation support in U-Boot; which
+again returns us to "GRUB not being interesting to U-Boot community" :)
 
-I think we still should attempt to fallback to promiscuous in this case.
-It is better than giving up completely. Also grub_dprintf with current
-filter mask would be good.
+3 depends on motivation to debug and fix issues; as long as GRUB is not
+considered there is none.
 
-> +	  if (st != GRUB_EFI_SUCCESS)
-> +	    grub_dprintf("efinet", "failed to set receive filters %u, %u\n",
-> +			 (unsigned)filters, (unsigned)st);
->  	}
->  
->        efi_call_4 (grub_efi_system_table->boot_services->close_protocol,
-> @@ -212,6 +225,58 @@ open_card (struct grub_net_card *dev)
->    return GRUB_ERR_NONE;
->  }
->  
-> +/* We only need the lower 24 bits of the address, so just take the bottom part
-> +   of the address and convert it over.
-> + */
-> +static void
-> +solicited_node_mcast_addr_to_mac (grub_uint64_t addr,
-> +				  grub_efi_mac_address_t mac)
-> +{
-> +  grub_uint64_t cpu_addr = grub_be_to_cpu64(addr);
-
-Why cannot you simply copy last 3 bytes?
-
-> +  int i, c = 0;
-> +
-> +  /* The format is 33:33:xx:xx:xx:xx, where xx is the last 32 bits of the
-> +     multicast address.
-> +
-> +     The solicited node mcast addr is in the format ff02:0:0:0:0:1:ffxx:xxxx,
-> +     where xx is the last 24 bits of the ipv6 address.
-> +   */
-> +  mac[0] = 0x33;
-> +  mac[1] = 0x33;
-> +  mac[2] = 0xff;
-> +  for (i = 3; i < 6; i++, c++)
-> +    mac[i] = (grub_uint8_t)((cpu_addr >> (16 - 8 * c)) & 0xff);
-> +}
-> +
-> +static void
-> +add_addr (struct grub_net_card *dev,
-> +	  const grub_net_network_level_address_t *address)
-> +{
-> +  grub_efi_simple_network_t *net = dev->efi_net;
-> +  grub_efi_mac_address_t mac_filters[16];
-> +  grub_efi_status_t st;
-> +  unsigned slot = net->mode->mcast_filter_count;
-> +
-> +  /* We don't need to add anything for ipv4 addresses. */
-> +  if (address->type != GRUB_NET_NETWORK_LEVEL_PROTOCOL_IPV6)
-> +    return;
-> +
-> +  if ((slot >= net->mode->max_mcast_filter_count)
-> +      || !(GRUB_EFI_SIMPLE_NETWORK_RECEIVE_MULTICAST &
-> +	   net->mode->receive_filter_mask))
-> +    return;
-> +
-> +  grub_memcpy(mac_filters, net->mode->mcast_filter,
-> +	      sizeof (grub_efi_mac_address_t) * slot);
-> +  solicited_node_mcast_addr_to_mac (address->ipv6[1], mac_filters[slot++]);
-> +  st = efi_call_6 (net->receive_filters, net,
-> +		   GRUB_EFI_SIMPLE_NETWORK_RECEIVE_MULTICAST, 0, 0, slot,
-> +		   mac_filters);
-
-What about overlapping addresses (see also below)?
-
-> +  if (st != GRUB_EFI_SUCCESS)
-> +    grub_dprintf("efinet", "failed to add new receive filter %u\n",
-> +		 (unsigned)st);
-> +}
-> +
->  static void
->  close_card (struct grub_net_card *dev)
->  {
-> @@ -228,7 +293,8 @@ static struct grub_net_card_driver efidriver =
->      .open = open_card,
->      .close = close_card,
->      .send = send_card_buffer,
-> -    .recv = get_card_packet
-> +    .recv = get_card_packet,
-> +    .add_addr = add_addr,
-
-Well ... if you add function to add filter, you should also add function
-to remove filter when address is removed. And here it becomes
-complicated; mapping is not 1-to-1 so we need to reference count used
-multicast addresses.
-
->    };
->  
->  grub_efi_handle_t
-> diff --git a/grub-core/net/net.c b/grub-core/net/net.c
-> index 65bea28..c4d2484 100644
-> --- a/grub-core/net/net.c
-> +++ b/grub-core/net/net.c
-> @@ -252,6 +252,8 @@ grub_net_add_addr_real (char *name,
->    inter->dhcp_ack = NULL;
->    inter->dhcp_acklen = 0;
->  
-> +  if (card->driver->add_addr)
-> +    card->driver->add_addr(card, addr);
->    grub_net_network_level_interface_register (inter);
->  
->    return inter;
-> diff --git a/include/grub/net.h b/include/grub/net.h
-> index a1ff519..885f0be 100644
-> --- a/include/grub/net.h
-> +++ b/include/grub/net.h
-> @@ -67,6 +67,32 @@ typedef enum grub_net_card_flags
->      GRUB_NET_CARD_NO_MANUAL_INTERFACES = 2
->    } grub_net_card_flags_t;
->  
-> +typedef enum grub_network_level_protocol_id 
-> +{
-> +  GRUB_NET_NETWORK_LEVEL_PROTOCOL_DHCP_RECV,
-> +  GRUB_NET_NETWORK_LEVEL_PROTOCOL_IPV4,
-> +  GRUB_NET_NETWORK_LEVEL_PROTOCOL_IPV6
-> +} grub_network_level_protocol_id_t;
-> +
-> +typedef enum
-> +{
-> +  DNS_OPTION_IPV4,
-> +  DNS_OPTION_IPV6,
-> +  DNS_OPTION_PREFER_IPV4,
-> +  DNS_OPTION_PREFER_IPV6
-> +} grub_dns_option_t;
-> +
-> +typedef struct grub_net_network_level_address
-> +{
-> +  grub_network_level_protocol_id_t type;
-> +  union
-> +  {
-> +    grub_uint32_t ipv4;
-> +    grub_uint64_t ipv6[2];
-> +  };
-> +  grub_dns_option_t option;
-> +} grub_net_network_level_address_t;
-> +
->  struct grub_net_card;
->  
->  struct grub_net_card_driver
-> @@ -79,6 +105,8 @@ struct grub_net_card_driver
->    grub_err_t (*send) (struct grub_net_card *dev,
->  		      struct grub_net_buff *buf);
->    struct grub_net_buff * (*recv) (struct grub_net_card *dev);
-> +  void (*add_addr) (struct grub_net_card *dev,
-> +		    const grub_net_network_level_address_t *address);
->  };
->  
->  typedef struct grub_net_packet
-> @@ -150,32 +178,6 @@ struct grub_net_card
->  
->  struct grub_net_network_level_interface;
->  
-> -typedef enum grub_network_level_protocol_id 
-> -{
-> -  GRUB_NET_NETWORK_LEVEL_PROTOCOL_DHCP_RECV,
-> -  GRUB_NET_NETWORK_LEVEL_PROTOCOL_IPV4,
-> -  GRUB_NET_NETWORK_LEVEL_PROTOCOL_IPV6
-> -} grub_network_level_protocol_id_t;
-> -
-> -typedef enum
-> -{
-> -  DNS_OPTION_IPV4,
-> -  DNS_OPTION_IPV6,
-> -  DNS_OPTION_PREFER_IPV4,
-> -  DNS_OPTION_PREFER_IPV6
-> -} grub_dns_option_t;
-> -
-> -typedef struct grub_net_network_level_address
-> -{
-> -  grub_network_level_protocol_id_t type;
-> -  union
-> -  {
-> -    grub_uint32_t ipv4;
-> -    grub_uint64_t ipv6[2];
-> -  };
-> -  grub_dns_option_t option;
-> -} grub_net_network_level_address_t;
-> -
->  typedef struct grub_net_network_level_netaddress
->  {
->    grub_network_level_protocol_id_t type;
-> 
-
+So what should we do with this port?
 
