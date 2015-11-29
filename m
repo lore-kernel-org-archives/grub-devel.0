@@ -1,58 +1,53 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1a2ZEt-0004gL-JP
-	for mharc-grub-devel@gnu.org; Sat, 28 Nov 2015 01:44:07 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:44968)
+	id 1a2vzy-00015v-OH
+	for mharc-grub-devel@gnu.org; Sun, 29 Nov 2015 02:02:14 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:45928)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <elliott@hpe.com>) id 1a2ZEq-0004fW-OK
-	for grub-devel@gnu.org; Sat, 28 Nov 2015 01:44:06 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1a2vzv-00014e-L3
+	for grub-devel@gnu.org; Sun, 29 Nov 2015 02:02:13 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <elliott@hpe.com>) id 1a2ZEn-0001nx-Fl
-	for grub-devel@gnu.org; Sat, 28 Nov 2015 01:44:04 -0500
-Received: from g9t5008.houston.hp.com ([15.240.92.66]:37600)
+	(envelope-from <arvidjaar@gmail.com>) id 1a2vzs-00022z-EL
+	for grub-devel@gnu.org; Sun, 29 Nov 2015 02:02:11 -0500
+Received: from mail-lf0-x22a.google.com ([2a00:1450:4010:c07::22a]:33707)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <elliott@hpe.com>) id 1a2ZEn-0001la-9Z
-	for grub-devel@gnu.org; Sat, 28 Nov 2015 01:44:01 -0500
-Received: from G9W0364.americas.hpqcorp.net (g9w0364.houston.hp.com
-	[16.216.193.45]) (using TLSv1 with cipher AES128-SHA (128/128 bits))
-	(No client certificate requested)
-	by g9t5008.houston.hp.com (Postfix) with ESMTPS id EC2C25B;
-	Sat, 28 Nov 2015 06:43:52 +0000 (UTC)
-Received: from G9W3615.americas.hpqcorp.net (16.216.186.50) by
-	G9W0364.americas.hpqcorp.net (16.216.193.45) with Microsoft SMTP Server
-	(TLS) id 14.3.169.1; Sat, 28 Nov 2015 06:41:45 +0000
-Received: from G9W0745.americas.hpqcorp.net ([169.254.3.144]) by
-	G9W3615.americas.hpqcorp.net ([16.216.186.50]) with mapi id
-	14.03.0169.001; Sat, 28 Nov 2015 06:41:45 +0000
-From: "Elliott, Robert (Persistent Memory)" <elliott@hpe.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: RE: grub causing NVDIMMs to be treated as normal memory
-Thread-Topic: grub causing NVDIMMs to be treated as normal memory
-Thread-Index: AdEnEv4ZO4jvy+DnQlWufTVf1E4tUgAnUHKAAAnkrsAACLuxgAADia6AABiULYAADHEZMAAKtRmAAASarWAACmqRAAAnX7xg
-Date: Sat, 28 Nov 2015 06:41:45 +0000
-Message-ID: <94D0CD8314A33A4D9D801C0FE68B40295BE58183@G9W0745.americas.hpqcorp.net>
-References: <94D0CD8314A33A4D9D801C0FE68B40295BE539AF@G9W0745.americas.hpqcorp.net>
-	<5655FFC3.9030603@gmail.com>
-	<94D0CD8314A33A4D9D801C0FE68B40295BE5549A@G9W0745.americas.hpqcorp.net>
-	<56567CC3.3040405@gmail.com>
-	<94D0CD8314A33A4D9D801C0FE68B40295BE55713@G9W0745.americas.hpqcorp.net>
-	<56573973.9060806@gmail.com>
-	<94D0CD8314A33A4D9D801C0FE68B40295BE56257@G9W0745.americas.hpqcorp.net>
-	<5657D4CD.7060205@gmail.com>
-	<94D0CD8314A33A4D9D801C0FE68B40295BE575A4@G9W0745.americas.hpqcorp.net>
-	<5658399A.8020101@gmail.com>
-In-Reply-To: <5658399A.8020101@gmail.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-x-originating-ip: [16.216.65.182]
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+	(envelope-from <arvidjaar@gmail.com>) id 1a2vzs-00022r-28
+	for grub-devel@gnu.org; Sun, 29 Nov 2015 02:02:08 -0500
+Received: by lfaz4 with SMTP id z4so164578768lfa.0
+	for <grub-devel@gnu.org>; Sat, 28 Nov 2015 23:02:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=subject:to:references:cc:from:message-id:date:user-agent
+	:mime-version:in-reply-to:content-type:content-transfer-encoding;
+	bh=YuhBWzVw+6a7pG4Zi3QlnZFiZmJDOdMz29kprHqIbHs=;
+	b=j4AQ7gp11Tgkh2DbIIRs41A9iRWwzkR6D4uV2J1x2/bVbTtu1yKx6nxlJUc2vZ++Z7
+	PSPtjoKV9JdgWcZRVtEAHwTOzyWiC7W+YEaYtQADvJ/oBs91DTMsbJWnGWBSDkoDYAQU
+	7CL271fojD/p3EwDStEfikti6L8YryNJnDXwUTXBxvzIIohXFeAWjBOxm2MpUhlEROgQ
+	xw269P/wR/nrJXxi/s/y5Fx6cRdk49DcQqTbt80DmTQgtWgosmoKD4V6bDRHFkbyntTM
+	kKzFYshEjC9FVPrLG03ejJdAS0UqiN2ZeuPYnIaQjtXMW1YlO/PE+uTMT8E3aQsgu13Z
+	Uqng==
+X-Received: by 10.112.159.202 with SMTP id xe10mr17562014lbb.122.1448780527237;
+	Sat, 28 Nov 2015 23:02:07 -0800 (PST)
+Received: from [192.168.1.41] (ppp91-76-25-247.pppoe.mtu-net.ru.
+	[91.76.25.247]) by smtp.gmail.com with ESMTPSA id
+	re5sm6224813lbb.22.2015.11.28.23.02.06
+	(version=TLSv1/SSLv3 cipher=OTHER);
+	Sat, 28 Nov 2015 23:02:06 -0800 (PST)
+Subject: Re: [PATCH] efinet: filter multicast traffic based on addresses
+To: The development of GNU GRUB <grub-devel@gnu.org>, kernel-team@fb.com
+References: <1447785313-1383440-1-git-send-email-jbacik@fb.com>
+From: Andrei Borzenkov <arvidjaar@gmail.com>
+X-Enigmail-Draft-Status: N1110
+Message-ID: <565AA2ED.1010007@gmail.com>
+Date: Sun, 29 Nov 2015 10:02:05 +0300
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
+	Thunderbird/38.3.0
 MIME-Version: 1.0
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
-X-Received-From: 15.240.92.66
-Cc: "dan.j.williams@intel.com" <dan.j.williams@intel.com>,
-	"linux-nvdimm@lists.01.org" <linux-nvdimm@lists.01.org>
+In-Reply-To: <1447785313-1383440-1-git-send-email-jbacik@fb.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
+	(bad octet value).
+X-Received-From: 2a00:1450:4010:c07::22a
+Cc: Josef Bacik <jbacik@fb.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -65,85 +60,264 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 28 Nov 2015 06:44:06 -0000
+X-List-Received-Date: Sun, 29 Nov 2015 07:02:13 -0000
 
-DQoNCj4gLS0tLS1PcmlnaW5hbCBNZXNzYWdlLS0tLS0NCj4gRnJvbTogZ3J1Yi1kZXZlbC1ib3Vu
-Y2VzK2VsbGlvdHQ9aHAuY29tQGdudS5vcmcgW21haWx0bzpncnViLWRldmVsLQ0KPiBib3VuY2Vz
-K2VsbGlvdHQ9aHAuY29tQGdudS5vcmddIE9uIEJlaGFsZiBPZiBWbGFkaW1pciAnZi0NCj4gY29k
-ZXIvcGhjb2RlcicgU2VyYmluZW5rbw0KPiBTZW50OiBGcmlkYXksIE5vdmVtYmVyIDI3LCAyMDE1
-IDU6MDggQU0NCj4gVG86IFRoZSBkZXZlbG9wbWVudCBvZiBHTlUgR1JVQiA8Z3J1Yi1kZXZlbEBn
-bnUub3JnPg0KPiBTdWJqZWN0OiBSZTogZ3J1YiBjYXVzaW5nIE5WRElNTXMgdG8gYmUgdHJlYXRl
-ZCBhcyBub3JtYWwgbWVtb3J5DQo+IA0KPiBXaGF0IGFib3V0IHRoaXMgcGF0Y2ggZm9yIHRoZSBw
-YXNzaW5nIG9mIHByYW0/DQouLi4NCj4gLS0tIGEvaW5jbHVkZS9ncnViL21lbW9yeS5oDQo+ICsr
-KyBiL2luY2x1ZGUvZ3J1Yi9tZW1vcnkuaA0KPiBAQCAtMzAsNiArMzAsNyBAQCB0eXBlZGVmIGVu
-dW0gZ3J1Yl9tZW1vcnlfdHlwZQ0KPiAgICAgIEdSVUJfTUVNT1JZX0FDUEkgPSAzLA0KPiAgICAg
-IEdSVUJfTUVNT1JZX05WUyA9IDQsDQo+ICAgICAgR1JVQl9NRU1PUllfQkFEUkFNID0gNSwNCj4g
-KyAgICBHUlVCX01FTU9SWV9QUkFNID0gNywNCg0KbGludXggY2hvc2UgdG8gdXNlIHRoZXNlIGFi
-YnJldmlhdGlvbnM6DQoqIFBNRU0gZm9yIHRoZSBBQ1BJIHN0YW5kYXJkIHR5cGUgNyANCiogUFJB
-TSBmb3IgdGhlIG5vbi1zdGFuZGFyZCB0eXBlIDEyDQoNCllvdSBtaWdodCB3YW50IHRvIHVzZSB0
-aGUgc2FtZS4NCg0KPiAgICAgIEdSVUJfTUVNT1JZX0NPUkVCT09UX1RBQkxFUyA9IDE2LA0KPiAg
-ICAgIEdSVUJfTUVNT1JZX0NPREUgPSAyMCwNCj4gICAgICAvKiBUaGlzIG9uZSBpcyBzcGVjaWFs
-OiBpdCdzIHVzZWQgaW50ZXJuYWxseSBidXQgaXMgbmV2ZXINCj4gcmVwb3J0ZWQNCg0KDQpUaGUg
-cGF0Y2ggd29ya3M7IFVFRkkgdHlwZSAxNCBlbmRzIHVwIG1hcHBlZCBpbnRvIEU4MjAgdHlwZSA3
-LiBXaXRoIA0KbGludXgga2VybmVsIDQuNHJjMiB3aXRoIENPTkZJR19FRklfU1RVQiBkaXNhYmxl
-ZDoNCiogVUVGSSBtZW1vcnkgbWFwOg0KICAqIGVmaTogbWVtNTE6IFtQZXJzaXN0ZW50IE1lbW9y
-eSAgfCAgIHwgIHxOVnwgIHwgIHwgIHwgIHwgICB8V0J8V1R8V0N8VUNdIHJhbmdlPVsweDAwMDAw
-MDA4ODAwMDAwMDAtMHgwMDAwMDAwYzdmZmZmZmZmXSAoMzQgR2lCIGZvciAxNiBHaUIpDQogICog
-ZWZpOiBtZW01MjogW1BlcnNpc3RlbnQgTWVtb3J5ICB8ICAgfCAgfE5WfCAgfCAgfCAgfCAgfCAg
-IHxXQnxXVHxXQ3xVQ10gcmFuZ2U9WzB4MDAwMDAwMTQ4MDAwMDAwMC0weDAwMDAwMDFhN2ZmZmZm
-ZmZdICg4MiBHaUIgZm9yIDI0IEdpQikNCiogRTgyMCBlbnRyaWVzIGluIGJpb3NfcGFyYW1zIGF0
-IHN0YXJ0dXA6DQogICogYnA6IFttZW0gMHgwMDAwMDAwODgwMDAwMDAwLTB4MDAwMDAwMGM3ZmZm
-ZmZmZl0gcGVyc2lzdGVudCAodHlwZSA3KQ0KICAqIGJwOiBbbWVtIDB4MDAwMDAwMTQ4MDAwMDAw
-MC0weDAwMDAwMDFhN2ZmZmZmZmZdIHBlcnNpc3RlbnQgKHR5cGUgNykNCg0KDQpBIGZldyBtb3Jl
-IHBsYWNlcyB0aGF0IG1pZ2h0IG5lZWQgZml4ZXM6DQoNCmdydWItY29yZS9jb21tYW5kcy9sc21t
-YXAuYyANCiogbmFtZXNbXSBhcnJheSAtIGFzIEFuZHJlIG1lbnRpb25lZA0KKiB5b3UgbWlnaHQg
-d2FudCB0byBkZWNvZGUgZTgyMCB0eXBlIDEyIHRoZXJlIHRvbywgcHJvdmlkaW5nIG1vcmUNCiAg
-dmlzaWJpbGl0eSBpbiBjYXNlIGl0J3MgYSBsZWdhY3kgQklPUyBzeXN0ZW0gdGhhdCBzdGlsbCBy
-ZXBvcnRzDQogIHRoZSBwcmUtc3RhbmRhcmQgZTgyMCB0eXBlIDEyLg0KDQpncnViLWNvcmUvZWZp
-ZW11L21tLmM6DQoqIGVmaWVtdV9hbGxvY19yZXF1ZXN0cyByZXFvcmRlcltdIC0gYWRkIEdSVUJf
-RUZJX1BFUlNJU1RFTlRfTUVNT1JZDQogIChhbHRob3VnaCB3ZSBkb24ndCB3YW50IHRvIGVuY291
-cmFnZSBldmVyIGFsbG9jYXRpbmcgdGhlc2UNCiAgIHJhbmdlcywgVU5VU0FCTEVfTUVNT1JZIGlz
-IGFscmVhZHkgdGhlcmUpDQoqIGZpbGxfaG9vayAtIG1hcCBHUlVCX01FTU9SWV9QTUVNIHRvIEdS
-VUJfRUZJX1BFUlNJU1RFTlRfTUVNT1JZDQoqIGdydWJfZWZpZW11X21tYXBfaXRlcmF0ZSAtIGhh
-bmRsZSBHUlVCX0VGSV9QRVJTSVNURU5UX01FTU9SWS4NCiAgQWxzbywgdGhpcyBmdW5jdGlvbiBp
-bmNsdWRlcyBNQVhfTUVNT1JZX1RZUEUgaW4gdGhlIGNhc2Ugc3RhdGVtZW50DQogIGFuZCBkb2Vz
-bid0IGhhdmUgYSBkZWZhdWx0IGNhc2UuLi4gaXQgc2hvdWxkIHRyZWF0IGFsbCB0aGUgcmVzZXJ2
-ZWQNCiAgdHlwZXMgdGhlIHNhbWUsIG5vdCBoYW5kbGUgdGhhdCBvbmUgZGlmZmVyZW50bHkNCiog
-Z3J1Yl9lZmllbXVfbW1hcF9zb3J0X2FuZF91bmlxIHByaW9yaXR5W10gLSBhZGQNCiAgR1JVQl9F
-RklfUEVSU0lTVEVOVF9NRU1PUlkNCiogSSB3b3VsZCBub3QgYm90aGVyIHRyYW5zbGF0aW5nIGU4
-MjAgdHlwZSAxMiBoZXJlIA0KDQpncnViLWNvcmUvbW1hcC9lZmkvbW1hcC5jOg0KKiBtYWtlX2Vm
-aV9tZW10eXBlIC0gbWFwIEdSVUJfTUVNT1JZX1BNRU0gdG8gR1JVQl9FRklfUEVSU0lTVEVOVF9N
-RU1PUlkNCg0KDQo+ID4+PiBOb3RlIChiKTogVGhlIGludGVybmFsIEdSVUJfTUVNT1JZX0NPREUg
-KDIwKSB2YWx1ZSBpcw0KPiA+Pj4gbGVha2luZyB0aHJvdWdoIHRvIHRoZSBFODIwIHRhYmxlLg0K
-PiA+Pj4NCj4gPj4+IFRoYXQgYXBwZWFycyB0byBiZSBmcm9tIHRoaXMgcGF0Y2ggb24gMjAxMy0x
-MC0xNDoNCj4gPj4+IAk2ZGU5ZWU4NiBQYXNzLXRocm91Z2ggdW5rbm93biBFODIwIHR5cGVzDQo+
-ID4+DQo+ID4+IElmIHdlIGFyZSBkaXNjdXNzaW5nIEFDUEkgNi4wIHN5c3RlbXMgaGVyZSwgaXQg
-ZXhwbGljaXRseSBzYXlzDQo+IHRoYXQNCj4gPj4gdmFsdWVzIGFib3ZlIDEyIHNob3VsZCBiZSB0
-cmVhdGVkIGFzIHJlc2VydmVkLiBEb2VzIGl0IGNhdXNlDQo+ID4+IHByb2JsZW1zPw0KPiA+DQo+
-ID4gQWxsIHVuZGVmaW5lZCB2YWx1ZXMgYXJlIHJlc2VydmVkIGZvciBmdXR1cmUgc3RhbmRhcmRp
-emF0aW9uOw0KPiA+IHRoZSBtZWFuaW5nIHRoZXkgbWlnaHQgaGF2ZSBpbiB0aGUgZnV0dXJlIGlz
-IHVucHJlZGljdGFibGUuDQo+ID4NCj4gPiBTb2Z0d2FyZSBjb21wYXRpYmxlIHdpdGggQUNQSSA2
-LjAgaXMgc3VwcG9zZWQgdG8gdHJlYXQgdGhlbSBhcw0KPiA+IHJlc2VydmVkLCBidXQgc29mdHdh
-cmUgY29tcGF0aWJsZSB3aXRoIGEgZnV0dXJlIHZlcnNpb24gb2YgQUNQSQ0KPiA+IG1pZ2h0IGlu
-dGVycHJldCB0aGVtIGFzIGhhdmluZyBzb21lIGRpZmZlcmVudCBtZWFuaW5nIHRoYXQgaXNuJ3QN
-Cj4gPiBjb21wYXRpYmxlIHdpdGggR1JVQl9NRU1PUllfQ09ERS4NCj4gPg0KPiA+IFNvbWUgY29t
-cGFuaWVzIHVzZWQgZTgyMCB0eXBlIDEyIHRvIG1lYW4gcGVyc2lzdGVudCBtZW1vcnkgd2l0aG91
-dA0KPiA+IGdldHRpbmcgdGhhdCBhc3NpZ25lZCBieSB0aGUgQUNQSSBXRywgc28gdGhhdCB2YWx1
-ZSB3YXMNCj4gPiBjb250YW1pbmF0ZWQuICBXZSBzaG91bGQgcHJvYmFibHkgbWFyayAyMCBhcyBj
-b250YW1pbmF0ZWQgdG9vLA0KPiA+IGdpdmVuIHRoaXMgaXNzdWUuDQo+ID4NCj4gSSBzZWUgbm93
-IHRoYXQgd2UgaGF2ZSBsZWFrZWQgMTYgKGNvcmVib290IHRhYmxlcykgYXMgd2VsbC4gQ291bGQg
-d2UNCj4gbWFyayAxNiBhcyBjb250YW1pbmF0ZWQgYXMgd2VsbD8NCg0KWWVzLCBpZiBpdCBpcyBw
-b3NzaWJsZSBmb3IgdGhhdCB0byBtYWtlIGl0IHRvIGU4MjAuICBJZiB0aGVyZSBpcw0Kc29tZSBy
-ZWFzb24gdGhhdCBjYW5ub3QgaGFwcGVuLCB0aGVuIHdlIGRvbid0IG5lZWQgdG8gd29ycnkgYWJv
-dXQNCnRoYXQgdmFsdWUuDQoNCkkgd2lsbCBwcmVwYXJlIGFuIEFDUEkgV0cgcHJvcG9zYWwgdG8g
-bWFyayB0aG9zZSB2YWx1ZXMgYXMgIk9FTQ0KZGVmaW5lZCIsIHNpbmNlIHRoZSBwcm9ibGVtIGhh
-cyBiZWVuIHRoZXJlIGZvciBzZXZlcmFsIHllYXJzLg0KDQo+IEZvciBtZW1vcnkgY29kZTogc2hv
-dWxkIHdlIGp1c3QgcGFzcyByZXNlcnZlZCBpbiBsaW51eCBlODIwIG9yIGlzIGl0DQo+IGJldHRl
-ciB0byBrZWVwIGRvaW5nIHRoaXMgYnVnIGdpdmVuIHBvc3NpYmxlIHJlbGlhbmNlIG9uIGl0IGJ5
-IG90aGVyDQo+IHNvZnR3YXJlPw0KDQpJZiB5b3UgY2FuIGRlZmluZSBhIHN0YW5kYXJkIG1lYW5p
-bmcgZm9yIDE2IGFuZCAyMCwgdGhhdCdkIGJlIG1vcmUNCnVzZWZ1bCB0aGFuIG1hcmtpbmcgdGhl
-bSBhcyBPRU0gZGVmaW5lZC4gIFRoZXJlIHdpbGwgYWx3YXlzIGJlIGEgbWl4DQpvZiBzb2Z0d2Fy
-ZSB0aGF0IGludGVycHJldHMgaXQgYXMgdW51c2FibGUgdnMuIGZvbGxvd3MgdGhpcyBuZXcNCmFk
-dmljZS4NCg0KLS0tDQpSb2JlcnQgRWxsaW90dCwgSFBFIFBlcnNpc3RlbnQgTWVtb3J5DQoNCg0K
-DQo=
+17.11.2015 21:35, Josef Bacik пишет:
+> We have some hardware that claims to support PROMISCUOUS_MULTICAST but doesn't
+> actually work.  Instead utilize the multicast filters and specifically enable
+> the multicast traffic we care about.  In reality we only care about ipv6
+> multicast traffic but enable ipv4 multicast as well just in case.  Whenever we
+> add a new address to the card we calculate the solicited node multicast address
+> to the multicast filter.  With this patch my broken hardware is still broken but
+> functional.  Thanks,
+> 
+> Signed-off-by: Josef Bacik <jbacik@fb.com>
+> ---
+>  grub-core/net/drivers/efi/efinet.c | 84 ++++++++++++++++++++++++++++++++++----
+>  grub-core/net/net.c                |  2 +
+>  include/grub/net.h                 | 54 ++++++++++++------------
+>  3 files changed, 105 insertions(+), 35 deletions(-)
+> 
+> diff --git a/grub-core/net/drivers/efi/efinet.c b/grub-core/net/drivers/efi/efinet.c
+> index c8f80a1..bbbadd2 100644
+> --- a/grub-core/net/drivers/efi/efinet.c
+> +++ b/grub-core/net/drivers/efi/efinet.c
+> @@ -23,6 +23,7 @@
+>  #include <grub/efi/api.h>
+>  #include <grub/efi/efi.h>
+>  #include <grub/i18n.h>
+> +#include <grub/net/ip.h>
+>  
+>  GRUB_MOD_LICENSE ("GPLv3+");
+>  
+> @@ -183,8 +184,9 @@ open_card (struct grub_net_card *dev)
+>  	 We need unicast and broadcast and additionaly all nodes and
+>  	 solicited multicast for IPv6. Solicited multicast is per-IPv6
+>  	 address and we currently do not have API to do it so simply
+
+This comment becomes wrong now after your patch
+
+> -	 try to enable receive of all multicast packets or evertyhing in
+> -	 the worst case (i386 PXE driver always enables promiscuous too).
+> +	 enable the all node addresses and the link local address.  We do this
+> +	 because some firmware has been found to not do promiscuous multicast
+> +	 mode properly.
+>  
+>  	 This does trust firmware to do what it claims to do.
+>         */
+> @@ -192,14 +194,25 @@ open_card (struct grub_net_card *dev)
+>  	{
+>  	  grub_uint32_t filters = GRUB_EFI_SIMPLE_NETWORK_RECEIVE_UNICAST   |
+>  				  GRUB_EFI_SIMPLE_NETWORK_RECEIVE_BROADCAST |
+> -				  GRUB_EFI_SIMPLE_NETWORK_RECEIVE_PROMISCUOUS_MULTICAST;
+> +				  GRUB_EFI_SIMPLE_NETWORK_RECEIVE_MULTICAST;
+> +	  grub_efi_status_t st;
+> +	  grub_efi_mac_address_t mac_filter[2] = {
+> +		  { 0x1, 0, 0x5e, 0, 0, 1, },
+
+Why this one? Where is it defined?
+
+> +		  { 0x33, 0x33, 0, 0, 0, 1, },};
+>  
+>  	  filters &= net->mode->receive_filter_mask;
+> -	  if (!(filters & GRUB_EFI_SIMPLE_NETWORK_RECEIVE_PROMISCUOUS_MULTICAST))
+> -	    filters |= (net->mode->receive_filter_mask &
+> -			GRUB_EFI_SIMPLE_NETWORK_RECEIVE_PROMISCUOUS);
+> -
+> -	  efi_call_6 (net->receive_filters, net, filters, 0, 0, 0, NULL);
+> +	  if (net->mode->max_mcast_filter_count < 2)
+> +	    filters &= ~GRUB_EFI_SIMPLE_NETWORK_RECEIVE_MULTICAST;
+> +
+> +	  if (filters & GRUB_EFI_SIMPLE_NETWORK_RECEIVE_MULTICAST)
+> +	    st = efi_call_6 (net->receive_filters, net, filters, 0, 0, 2,
+> +			     mac_filter);
+> +	  else
+> +	    st = efi_call_6 (net->receive_filters, net, filters, 0, 0, 0,
+> +			     NULL);
+
+I think we still should attempt to fallback to promiscuous in this case.
+It is better than giving up completely. Also grub_dprintf with current
+filter mask would be good.
+
+> +	  if (st != GRUB_EFI_SUCCESS)
+> +	    grub_dprintf("efinet", "failed to set receive filters %u, %u\n",
+> +			 (unsigned)filters, (unsigned)st);
+>  	}
+>  
+>        efi_call_4 (grub_efi_system_table->boot_services->close_protocol,
+> @@ -212,6 +225,58 @@ open_card (struct grub_net_card *dev)
+>    return GRUB_ERR_NONE;
+>  }
+>  
+> +/* We only need the lower 24 bits of the address, so just take the bottom part
+> +   of the address and convert it over.
+> + */
+> +static void
+> +solicited_node_mcast_addr_to_mac (grub_uint64_t addr,
+> +				  grub_efi_mac_address_t mac)
+> +{
+> +  grub_uint64_t cpu_addr = grub_be_to_cpu64(addr);
+
+Why cannot you simply copy last 3 bytes?
+
+> +  int i, c = 0;
+> +
+> +  /* The format is 33:33:xx:xx:xx:xx, where xx is the last 32 bits of the
+> +     multicast address.
+> +
+> +     The solicited node mcast addr is in the format ff02:0:0:0:0:1:ffxx:xxxx,
+> +     where xx is the last 24 bits of the ipv6 address.
+> +   */
+> +  mac[0] = 0x33;
+> +  mac[1] = 0x33;
+> +  mac[2] = 0xff;
+> +  for (i = 3; i < 6; i++, c++)
+> +    mac[i] = (grub_uint8_t)((cpu_addr >> (16 - 8 * c)) & 0xff);
+> +}
+> +
+> +static void
+> +add_addr (struct grub_net_card *dev,
+> +	  const grub_net_network_level_address_t *address)
+> +{
+> +  grub_efi_simple_network_t *net = dev->efi_net;
+> +  grub_efi_mac_address_t mac_filters[16];
+> +  grub_efi_status_t st;
+> +  unsigned slot = net->mode->mcast_filter_count;
+> +
+> +  /* We don't need to add anything for ipv4 addresses. */
+> +  if (address->type != GRUB_NET_NETWORK_LEVEL_PROTOCOL_IPV6)
+> +    return;
+> +
+> +  if ((slot >= net->mode->max_mcast_filter_count)
+> +      || !(GRUB_EFI_SIMPLE_NETWORK_RECEIVE_MULTICAST &
+> +	   net->mode->receive_filter_mask))
+> +    return;
+> +
+> +  grub_memcpy(mac_filters, net->mode->mcast_filter,
+> +	      sizeof (grub_efi_mac_address_t) * slot);
+> +  solicited_node_mcast_addr_to_mac (address->ipv6[1], mac_filters[slot++]);
+> +  st = efi_call_6 (net->receive_filters, net,
+> +		   GRUB_EFI_SIMPLE_NETWORK_RECEIVE_MULTICAST, 0, 0, slot,
+> +		   mac_filters);
+
+What about overlapping addresses (see also below)?
+
+> +  if (st != GRUB_EFI_SUCCESS)
+> +    grub_dprintf("efinet", "failed to add new receive filter %u\n",
+> +		 (unsigned)st);
+> +}
+> +
+>  static void
+>  close_card (struct grub_net_card *dev)
+>  {
+> @@ -228,7 +293,8 @@ static struct grub_net_card_driver efidriver =
+>      .open = open_card,
+>      .close = close_card,
+>      .send = send_card_buffer,
+> -    .recv = get_card_packet
+> +    .recv = get_card_packet,
+> +    .add_addr = add_addr,
+
+Well ... if you add function to add filter, you should also add function
+to remove filter when address is removed. And here it becomes
+complicated; mapping is not 1-to-1 so we need to reference count used
+multicast addresses.
+
+>    };
+>  
+>  grub_efi_handle_t
+> diff --git a/grub-core/net/net.c b/grub-core/net/net.c
+> index 65bea28..c4d2484 100644
+> --- a/grub-core/net/net.c
+> +++ b/grub-core/net/net.c
+> @@ -252,6 +252,8 @@ grub_net_add_addr_real (char *name,
+>    inter->dhcp_ack = NULL;
+>    inter->dhcp_acklen = 0;
+>  
+> +  if (card->driver->add_addr)
+> +    card->driver->add_addr(card, addr);
+>    grub_net_network_level_interface_register (inter);
+>  
+>    return inter;
+> diff --git a/include/grub/net.h b/include/grub/net.h
+> index a1ff519..885f0be 100644
+> --- a/include/grub/net.h
+> +++ b/include/grub/net.h
+> @@ -67,6 +67,32 @@ typedef enum grub_net_card_flags
+>      GRUB_NET_CARD_NO_MANUAL_INTERFACES = 2
+>    } grub_net_card_flags_t;
+>  
+> +typedef enum grub_network_level_protocol_id 
+> +{
+> +  GRUB_NET_NETWORK_LEVEL_PROTOCOL_DHCP_RECV,
+> +  GRUB_NET_NETWORK_LEVEL_PROTOCOL_IPV4,
+> +  GRUB_NET_NETWORK_LEVEL_PROTOCOL_IPV6
+> +} grub_network_level_protocol_id_t;
+> +
+> +typedef enum
+> +{
+> +  DNS_OPTION_IPV4,
+> +  DNS_OPTION_IPV6,
+> +  DNS_OPTION_PREFER_IPV4,
+> +  DNS_OPTION_PREFER_IPV6
+> +} grub_dns_option_t;
+> +
+> +typedef struct grub_net_network_level_address
+> +{
+> +  grub_network_level_protocol_id_t type;
+> +  union
+> +  {
+> +    grub_uint32_t ipv4;
+> +    grub_uint64_t ipv6[2];
+> +  };
+> +  grub_dns_option_t option;
+> +} grub_net_network_level_address_t;
+> +
+>  struct grub_net_card;
+>  
+>  struct grub_net_card_driver
+> @@ -79,6 +105,8 @@ struct grub_net_card_driver
+>    grub_err_t (*send) (struct grub_net_card *dev,
+>  		      struct grub_net_buff *buf);
+>    struct grub_net_buff * (*recv) (struct grub_net_card *dev);
+> +  void (*add_addr) (struct grub_net_card *dev,
+> +		    const grub_net_network_level_address_t *address);
+>  };
+>  
+>  typedef struct grub_net_packet
+> @@ -150,32 +178,6 @@ struct grub_net_card
+>  
+>  struct grub_net_network_level_interface;
+>  
+> -typedef enum grub_network_level_protocol_id 
+> -{
+> -  GRUB_NET_NETWORK_LEVEL_PROTOCOL_DHCP_RECV,
+> -  GRUB_NET_NETWORK_LEVEL_PROTOCOL_IPV4,
+> -  GRUB_NET_NETWORK_LEVEL_PROTOCOL_IPV6
+> -} grub_network_level_protocol_id_t;
+> -
+> -typedef enum
+> -{
+> -  DNS_OPTION_IPV4,
+> -  DNS_OPTION_IPV6,
+> -  DNS_OPTION_PREFER_IPV4,
+> -  DNS_OPTION_PREFER_IPV6
+> -} grub_dns_option_t;
+> -
+> -typedef struct grub_net_network_level_address
+> -{
+> -  grub_network_level_protocol_id_t type;
+> -  union
+> -  {
+> -    grub_uint32_t ipv4;
+> -    grub_uint64_t ipv6[2];
+> -  };
+> -  grub_dns_option_t option;
+> -} grub_net_network_level_address_t;
+> -
+>  typedef struct grub_net_network_level_netaddress
+>  {
+>    grub_network_level_protocol_id_t type;
+> 
+
 
