@@ -1,53 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1a34gO-0004aO-2c
-	for mharc-grub-devel@gnu.org; Sun, 29 Nov 2015 11:18:36 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:58007)
+	id 1a3FEm-0006hU-3L
+	for mharc-grub-devel@gnu.org; Sun, 29 Nov 2015 22:34:48 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:53306)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1a34gK-0004Yp-Lz
-	for grub-devel@gnu.org; Sun, 29 Nov 2015 11:18:34 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1a3FEj-0006h6-EF
+	for grub-devel@gnu.org; Sun, 29 Nov 2015 22:34:46 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1a34gG-0000rj-KP
-	for grub-devel@gnu.org; Sun, 29 Nov 2015 11:18:32 -0500
-Received: from mail-lf0-x22b.google.com ([2a00:1450:4010:c07::22b]:35205)
+	(envelope-from <arvidjaar@gmail.com>) id 1a3FEe-0003tJ-Dt
+	for grub-devel@gnu.org; Sun, 29 Nov 2015 22:34:45 -0500
+Received: from mail-lf0-x234.google.com ([2a00:1450:4010:c07::234]:33410)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1a34gG-0000rK-9U
-	for grub-devel@gnu.org; Sun, 29 Nov 2015 11:18:28 -0500
-Received: by lfdl133 with SMTP id l133so170452619lfd.2
-	for <grub-devel@gnu.org>; Sun, 29 Nov 2015 08:18:27 -0800 (PST)
+	(envelope-from <arvidjaar@gmail.com>) id 1a3FEe-0003t7-5p
+	for grub-devel@gnu.org; Sun, 29 Nov 2015 22:34:40 -0500
+Received: by lfaz4 with SMTP id z4so180639133lfa.0
+	for <grub-devel@gnu.org>; Sun, 29 Nov 2015 19:34:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=subject:to:references:cc:from:message-id:date:user-agent
-	:mime-version:in-reply-to:content-type:content-transfer-encoding;
-	bh=3opqiNmBU3+NxGZs0YZel56defzSWtC9htDeT5vVCI4=;
-	b=Bhxh7cB/zNQAxiVf3cMpf6EY66xIOruddDGgQ0XKqAHUc3hHUvlWsq/D3asM3l82ba
-	tWD7XXrDQVcSt9sspnBV+YTKj7JrnxM++GcEdm7iX1VisY5QkLtaIow5b1PyR8fa1vEI
-	thgKWgnHVgtNRlclOL85JRvXPJsqlZaibaV41DvdLdcaSH0UbRXzZo27Ij2GcMTwniBt
-	9csI68n5nr/d3KuTdka9UviEZAYi+slAAJL8CB9fbTjsc1iIids6NEJ6Ul/oRp3prTA4
-	eml9rQ+YPwF1NrH99qXdZBEjnCJsnf+ns4E1XsVdMji85IhMQbiX1jgoISFypenQNu+Z
-	+rxw==
-X-Received: by 10.112.200.163 with SMTP id jt3mr5489639lbc.68.1448813907175;
-	Sun, 29 Nov 2015 08:18:27 -0800 (PST)
+	h=subject:to:references:from:message-id:date:user-agent:mime-version
+	:in-reply-to:content-type;
+	bh=8kfoqPCH0XEzT93e3F+EEd+XUCQ+4vsYN7RMsYfp8LM=;
+	b=kMlugLuSX4uysLLlzGJfRayshUCmX52VoRy/NVbVJ8YXtuvoz/pwpXVZWdFH8EdO8k
+	m+aohcLN7Z7FgpjKWuK5wCzcfkrEYV1cdLXfK0OQaolzOF3YU5xn6vxnx87vNB6RaIi0
+	67x46Lx2FPsjl/fhVaG+e4W5XytsgHkESVwwdxDjpnfrl7sjwM0uCPXxMif3H7Bj/Sf3
+	i/v99pcyEGbpd7a9dAH8hNIC0MAPr/AFN/OCcfTQFab2++Pm9sIPeJS1wqfCUuGDouWk
+	Qv8Jz28ct6mHgB4eFcq3s+QfoSI7KQchDyC3BkeMZGV7pUoVlaaDA4Ok2IyvE6O0Oqap
+	ZqXw==
+X-Received: by 10.25.19.168 with SMTP id 40mr25420895lft.68.1448854479438;
+	Sun, 29 Nov 2015 19:34:39 -0800 (PST)
 Received: from [192.168.1.41] (ppp91-76-25-247.pppoe.mtu-net.ru.
 	[91.76.25.247])
-	by smtp.gmail.com with ESMTPSA id m64sm526405lfd.45.2015.11.29.08.18.25
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Sun, 29 Nov 2015 08:18:26 -0800 (PST)
-Subject: Re: [PATCH] efinet: filter multicast traffic based on addresses
-To: The development of GNU GRUB <grub-devel@gnu.org>, kernel-team@fb.com
-References: <1447785313-1383440-1-git-send-email-jbacik@fb.com>
-	<565AA2ED.1010007@gmail.com>
+	by smtp.gmail.com with ESMTPSA id g5sm6848926lbd.26.2015.11.29.19.34.38
+	for <grub-devel@gnu.org> (version=TLSv1/SSLv3 cipher=OTHER);
+	Sun, 29 Nov 2015 19:34:38 -0800 (PST)
+Subject: Re: [RFD] diskfilter stale RAID member detection vs. lazy scanning
+To: grub-devel@gnu.org
+References: <20150628210655.6dfdbd9a@opensuse.site>
+	<55A6A104.6060407@gmail.com> <55A6D4FA.7000400@gmail.com>
 From: Andrei Borzenkov <arvidjaar@gmail.com>
-Message-ID: <565B2550.1020303@gmail.com>
-Date: Sun, 29 Nov 2015 19:18:24 +0300
+X-Enigmail-Draft-Status: N1110
+Message-ID: <565BC3CD.5050509@gmail.com>
+Date: Mon, 30 Nov 2015 06:34:37 +0300
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
 	Thunderbird/38.3.0
 MIME-Version: 1.0
-In-Reply-To: <565AA2ED.1010007@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
+In-Reply-To: <55A6D4FA.7000400@gmail.com>
+Content-Type: multipart/signed; micalg=pgp-sha1;
+	protocol="application/pgp-signature";
+	boundary="gmUBc9o9UXcFh61qAnFLGiVJhFLXLilx0"
 X-detected-operating-system: by eggs.gnu.org: Error: Malformed IPv6 address
 	(bad octet value).
-X-Received-From: 2a00:1450:4010:c07::22b
-Cc: Josef Bacik <jbacik@fb.com>
+X-Received-From: 2a00:1450:4010:c07::234
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -60,274 +61,88 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 29 Nov 2015 16:18:34 -0000
+X-List-Received-Date: Mon, 30 Nov 2015 03:34:46 -0000
 
-29.11.2015 10:02, Andrei Borzenkov пишет:
-> 17.11.2015 21:35, Josef Bacik пишет:
->> We have some hardware that claims to support PROMISCUOUS_MULTICAST but doesn't
->> actually work.  Instead utilize the multicast filters and specifically enable
->> the multicast traffic we care about.  In reality we only care about ipv6
->> multicast traffic but enable ipv4 multicast as well just in case.  Whenever we
->> add a new address to the card we calculate the solicited node multicast address
->> to the multicast filter.  With this patch my broken hardware is still broken but
->> functional.  Thanks,
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+--gmUBc9o9UXcFh61qAnFLGiVJhFLXLilx0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+16.07.2015 00:47, Vladimir '=CF=86-coder/phcoder' Serbinenko =D0=BF=D0=B8=
+=D1=88=D0=B5=D1=82:
+> On 15.07.2015 20:05, Vladimir '=CF=86-coder/phcoder' Serbinenko wrote:
+>> On 28.06.2015 20:06, Andrei Borzenkov wrote:
+>>> I was looking at implementing detection of outdated RAID members.
+>>> Unfortunately it appears to be fundamentally incompatible with lazy
+>>> scanning as implemented currently by GRUB. We simply cannot stop
+>>> scanning for other copies of metadata once "enough" was seen. Because=
+
+>>> any other disk may contain more actual copy which invalidates
+>>> everything seen up to this point.
+>>>
+>>> So basically either we officially admit that GRUB is not able to dete=
+ct
+>>> stale members or we drop lazy scanning.
+>>>
+>>> Comments, ideas?
+>>>
+>> We don't need to see all disks to decide that there is no staleness. I=
+f
+>> you have an array with N devices and you can lose at most K of them,
+>> then you can check for staleness after you have seen max(K+1, N-K)
+>> drives. Why?
 >>
->> Signed-off-by: Josef Bacik <jbacik@fb.com>
->> ---
->>  grub-core/net/drivers/efi/efinet.c | 84 ++++++++++++++++++++++++++++++++++----
->>  grub-core/net/net.c                |  2 +
->>  include/grub/net.h                 | 54 ++++++++++++------------
->>  3 files changed, 105 insertions(+), 35 deletions(-)
+>> Let those disks have generation numbers g_0,...,g_{N-1}. Our goal is t=
+o
+>> find the largest number G s.t. number of indices with
+>> g_i >=3D G is at least N-K.
+>> In most common case when you have seen K+1 disks all of them will have=
+
+>> the same generation number
+>> g_0=3Dg_1=3D...=3Dg_{K}
+>> Then we know that
+>> G<=3Dg_0
+>> Suppose not then all of 0,...,K are stale and we have lost K+1 drives
+>> which contradicts our goal.
+>> On the other hand when we have seen N-K devices we know that
+>> G>=3Dmin(g_0,...,g_{N-K-1})
+>> as with G=3Dmin(g_0,...,g_{N-K-1}) we already have N-K disks.
 >>
->> diff --git a/grub-core/net/drivers/efi/efinet.c b/grub-core/net/drivers/efi/efinet.c
->> index c8f80a1..bbbadd2 100644
->> --- a/grub-core/net/drivers/efi/efinet.c
->> +++ b/grub-core/net/drivers/efi/efinet.c
->> @@ -23,6 +23,7 @@
->>  #include <grub/efi/api.h>
->>  #include <grub/efi/efi.h>
->>  #include <grub/i18n.h>
->> +#include <grub/net/ip.h>
->>  
->>  GRUB_MOD_LICENSE ("GPLv3+");
->>  
->> @@ -183,8 +184,9 @@ open_card (struct grub_net_card *dev)
->>  	 We need unicast and broadcast and additionaly all nodes and
->>  	 solicited multicast for IPv6. Solicited multicast is per-IPv6
->>  	 address and we currently do not have API to do it so simply
-> 
-> This comment becomes wrong now after your patch
-> 
->> -	 try to enable receive of all multicast packets or evertyhing in
->> -	 the worst case (i386 PXE driver always enables promiscuous too).
->> +	 enable the all node addresses and the link local address.  We do this
->> +	 because some firmware has been found to not do promiscuous multicast
->> +	 mode properly.
->>  
->>  	 This does trust firmware to do what it claims to do.
->>         */
->> @@ -192,14 +194,25 @@ open_card (struct grub_net_card *dev)
->>  	{
->>  	  grub_uint32_t filters = GRUB_EFI_SIMPLE_NETWORK_RECEIVE_UNICAST   |
->>  				  GRUB_EFI_SIMPLE_NETWORK_RECEIVE_BROADCAST |
->> -				  GRUB_EFI_SIMPLE_NETWORK_RECEIVE_PROMISCUOUS_MULTICAST;
->> +				  GRUB_EFI_SIMPLE_NETWORK_RECEIVE_MULTICAST;
->> +	  grub_efi_status_t st;
->> +	  grub_efi_mac_address_t mac_filter[2] = {
->> +		  { 0x1, 0, 0x5e, 0, 0, 1, },
-> 
-> Why this one? Where is it defined?
-> 
->> +		  { 0x33, 0x33, 0, 0, 0, 1, },};
->>  
->>  	  filters &= net->mode->receive_filter_mask;
->> -	  if (!(filters & GRUB_EFI_SIMPLE_NETWORK_RECEIVE_PROMISCUOUS_MULTICAST))
->> -	    filters |= (net->mode->receive_filter_mask &
->> -			GRUB_EFI_SIMPLE_NETWORK_RECEIVE_PROMISCUOUS);
->> -
->> -	  efi_call_6 (net->receive_filters, net, filters, 0, 0, 0, NULL);
->> +	  if (net->mode->max_mcast_filter_count < 2)
->> +	    filters &= ~GRUB_EFI_SIMPLE_NETWORK_RECEIVE_MULTICAST;
->> +
->> +	  if (filters & GRUB_EFI_SIMPLE_NETWORK_RECEIVE_MULTICAST)
->> +	    st = efi_call_6 (net->receive_filters, net, filters, 0, 0, 2,
->> +			     mac_filter);
->> +	  else
->> +	    st = efi_call_6 (net->receive_filters, net, filters, 0, 0, 0,
->> +			     NULL);
-> 
-> I think we still should attempt to fallback to promiscuous in this case.
-> It is better than giving up completely. Also grub_dprintf with current
-> filter mask would be good.
-> 
->> +	  if (st != GRUB_EFI_SUCCESS)
->> +	    grub_dprintf("efinet", "failed to set receive filters %u, %u\n",
->> +			 (unsigned)filters, (unsigned)st);
->>  	}
->>  
->>        efi_call_4 (grub_efi_system_table->boot_services->close_protocol,
->> @@ -212,6 +225,58 @@ open_card (struct grub_net_card *dev)
->>    return GRUB_ERR_NONE;
->>  }
->>  
->> +/* We only need the lower 24 bits of the address, so just take the bottom part
->> +   of the address and convert it over.
->> + */
->> +static void
->> +solicited_node_mcast_addr_to_mac (grub_uint64_t addr,
->> +				  grub_efi_mac_address_t mac)
->> +{
->> +  grub_uint64_t cpu_addr = grub_be_to_cpu64(addr);
-> 
-> Why cannot you simply copy last 3 bytes?
-> 
->> +  int i, c = 0;
->> +
->> +  /* The format is 33:33:xx:xx:xx:xx, where xx is the last 32 bits of the
->> +     multicast address.
->> +
->> +     The solicited node mcast addr is in the format ff02:0:0:0:0:1:ffxx:xxxx,
->> +     where xx is the last 24 bits of the ipv6 address.
->> +   */
->> +  mac[0] = 0x33;
->> +  mac[1] = 0x33;
->> +  mac[2] = 0xff;
->> +  for (i = 3; i < 6; i++, c++)
->> +    mac[i] = (grub_uint8_t)((cpu_addr >> (16 - 8 * c)) & 0xff);
->> +}
->> +
->> +static void
->> +add_addr (struct grub_net_card *dev,
->> +	  const grub_net_network_level_address_t *address)
->> +{
->> +  grub_efi_simple_network_t *net = dev->efi_net;
->> +  grub_efi_mac_address_t mac_filters[16];
->> +  grub_efi_status_t st;
->> +  unsigned slot = net->mode->mcast_filter_count;
->> +
->> +  /* We don't need to add anything for ipv4 addresses. */
->> +  if (address->type != GRUB_NET_NETWORK_LEVEL_PROTOCOL_IPV6)
->> +    return;
->> +
->> +  if ((slot >= net->mode->max_mcast_filter_count)
+>> In cases other than mirror usually K+1<=3DN-K and so we don't even nee=
+d to
+>> scan for more disks to detect staleness.
+>> The code will be slightly tricky as it has to handle tolerating
+>> staleness if there are too little disks but it's totally feasible. Let=
 
-Should not we fall back to promiscuous in this case as the last resort?
+>> me figure out the rest of math and write a prototype.
+> Untested patch implementing these ideas, just to illustrate
 
->> +      || !(GRUB_EFI_SIMPLE_NETWORK_RECEIVE_MULTICAST &
->> +	   net->mode->receive_filter_mask))
->> +    return;
->> +
->> +  grub_memcpy(mac_filters, net->mode->mcast_filter,
->> +	      sizeof (grub_efi_mac_address_t) * slot);
->> +  solicited_node_mcast_addr_to_mac (address->ipv6[1], mac_filters[slot++]);
->> +  st = efi_call_6 (net->receive_filters, net,
->> +		   GRUB_EFI_SIMPLE_NETWORK_RECEIVE_MULTICAST, 0, 0, slot,
->> +		   mac_filters);
-> 
-> What about overlapping addresses (see also below)?
-> 
->> +  if (st != GRUB_EFI_SUCCESS)
->> +    grub_dprintf("efinet", "failed to add new receive filter %u\n",
->> +		 (unsigned)st);
->> +}
->> +
->>  static void
->>  close_card (struct grub_net_card *dev)
->>  {
->> @@ -228,7 +293,8 @@ static struct grub_net_card_driver efidriver =
->>      .open = open_card,
->>      .close = close_card,
->>      .send = send_card_buffer,
->> -    .recv = get_card_packet
->> +    .recv = get_card_packet,
->> +    .add_addr = add_addr,
-> 
-> Well ... if you add function to add filter, you should also add function
-> to remove filter when address is removed. And here it becomes
-> complicated; mapping is not 1-to-1 so we need to reference count used
-> multicast addresses.
-> 
+I am not sure about insert_array(). Let's consider raid1 which lost one
+member which was replaced by hot spare and was left in a system. So we
+now have three disks
 
-Actually I think it should simply build filter completely every time
-from addresses (interfaces) on this card. This automatically gives us
-duplicates elimination as well as correct handling of removed addresses.
+A(G) A(G+1) B(G+1)
 
->>    };
->>  
->>  grub_efi_handle_t
->> diff --git a/grub-core/net/net.c b/grub-core/net/net.c
->> index 65bea28..c4d2484 100644
->> --- a/grub-core/net/net.c
->> +++ b/grub-core/net/net.c
->> @@ -252,6 +252,8 @@ grub_net_add_addr_real (char *name,
->>    inter->dhcp_ack = NULL;
->>    inter->dhcp_acklen = 0;
->>  
->> +  if (card->driver->add_addr)
->> +    card->driver->add_addr(card, addr);
->>    grub_net_network_level_interface_register (inter);
->>  
->>    return inter;
->> diff --git a/include/grub/net.h b/include/grub/net.h
->> index a1ff519..885f0be 100644
->> --- a/include/grub/net.h
->> +++ b/include/grub/net.h
->> @@ -67,6 +67,32 @@ typedef enum grub_net_card_flags
->>      GRUB_NET_CARD_NO_MANUAL_INTERFACES = 2
->>    } grub_net_card_flags_t;
->>  
->> +typedef enum grub_network_level_protocol_id 
->> +{
->> +  GRUB_NET_NETWORK_LEVEL_PROTOCOL_DHCP_RECV,
->> +  GRUB_NET_NETWORK_LEVEL_PROTOCOL_IPV4,
->> +  GRUB_NET_NETWORK_LEVEL_PROTOCOL_IPV6
->> +} grub_network_level_protocol_id_t;
->> +
->> +typedef enum
->> +{
->> +  DNS_OPTION_IPV4,
->> +  DNS_OPTION_IPV6,
->> +  DNS_OPTION_PREFER_IPV4,
->> +  DNS_OPTION_PREFER_IPV6
->> +} grub_dns_option_t;
->> +
->> +typedef struct grub_net_network_level_address
->> +{
->> +  grub_network_level_protocol_id_t type;
->> +  union
->> +  {
->> +    grub_uint32_t ipv4;
->> +    grub_uint64_t ipv6[2];
->> +  };
->> +  grub_dns_option_t option;
->> +} grub_net_network_level_address_t;
->> +
->>  struct grub_net_card;
->>  
->>  struct grub_net_card_driver
->> @@ -79,6 +105,8 @@ struct grub_net_card_driver
->>    grub_err_t (*send) (struct grub_net_card *dev,
->>  		      struct grub_net_buff *buf);
->>    struct grub_net_buff * (*recv) (struct grub_net_card *dev);
->> +  void (*add_addr) (struct grub_net_card *dev,
->> +		    const grub_net_network_level_address_t *address);
->>  };
->>  
->>  typedef struct grub_net_packet
->> @@ -150,32 +178,6 @@ struct grub_net_card
->>  
->>  struct grub_net_network_level_interface;
->>  
->> -typedef enum grub_network_level_protocol_id 
->> -{
->> -  GRUB_NET_NETWORK_LEVEL_PROTOCOL_DHCP_RECV,
->> -  GRUB_NET_NETWORK_LEVEL_PROTOCOL_IPV4,
->> -  GRUB_NET_NETWORK_LEVEL_PROTOCOL_IPV6
->> -} grub_network_level_protocol_id_t;
->> -
->> -typedef enum
->> -{
->> -  DNS_OPTION_IPV4,
->> -  DNS_OPTION_IPV6,
->> -  DNS_OPTION_PREFER_IPV4,
->> -  DNS_OPTION_PREFER_IPV6
->> -} grub_dns_option_t;
->> -
->> -typedef struct grub_net_network_level_address
->> -{
->> -  grub_network_level_protocol_id_t type;
->> -  union
->> -  {
->> -    grub_uint32_t ipv4;
->> -    grub_uint64_t ipv6[2];
->> -  };
->> -  grub_dns_option_t option;
->> -} grub_net_network_level_address_t;
->> -
->>  typedef struct grub_net_network_level_netaddress
->>  {
->>    grub_network_level_protocol_id_t type;
->>
-> 
+First we see A(G+1) and insert it in array. Later we see A(G). If I
+follow code in insert_array(), we simply overwrite previous disk
+reference without checking. So we have leaked open file but what's worse
+we lost reference to the actual member.
 
+
+
+
+--gmUBc9o9UXcFh61qAnFLGiVJhFLXLilx0
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v2.0.22 (GNU/Linux)
+
+iEYEARECAAYFAlZbw80ACgkQR6LMutpd94xSgACgih5ezEQvsTxlpeQ7kUlUGGdA
+kVYAnicQYEzJWBfNZJ8uUlJ4m6GO8/Dd
+=RjrL
+-----END PGP SIGNATURE-----
+
+--gmUBc9o9UXcFh61qAnFLGiVJhFLXLilx0--
 
