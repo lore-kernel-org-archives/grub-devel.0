@@ -1,27 +1,27 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1a4vA1-0001L0-Rc
-	for mharc-grub-devel@gnu.org; Fri, 04 Dec 2015 13:32:49 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:47408)
+	id 1a4v9w-0001AD-0J
+	for mharc-grub-devel@gnu.org; Fri, 04 Dec 2015 13:32:44 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:47237)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <lynxis@fe80.eu>) id 1a4v9y-0001Ff-QQ
-	for grub-devel@gnu.org; Fri, 04 Dec 2015 13:32:47 -0500
+	(envelope-from <lynxis@fe80.eu>) id 1a4v9t-00019X-Nm
+	for grub-devel@gnu.org; Fri, 04 Dec 2015 13:32:42 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <lynxis@fe80.eu>) id 1a4v9x-0005T1-VU
-	for grub-devel@gnu.org; Fri, 04 Dec 2015 13:32:46 -0500
-Received: from mail.base45.de ([2001:67c:2050:310::a:2]:34296)
+	(envelope-from <lynxis@fe80.eu>) id 1a4v9s-0005RN-RM
+	for grub-devel@gnu.org; Fri, 04 Dec 2015 13:32:41 -0500
+Received: from mail.base45.de ([2001:67c:2050:310::a:2]:47554)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <lynxis@fe80.eu>) id 1a4v9x-0005Ss-PW
-	for grub-devel@gnu.org; Fri, 04 Dec 2015 13:32:45 -0500
+	(envelope-from <lynxis@fe80.eu>) id 1a4v9s-0005R9-Kq
+	for grub-devel@gnu.org; Fri, 04 Dec 2015 13:32:40 -0500
 Received: from [2001:1a80:2259:2b1a:6042:6096:1de7:42c6] (helo=lazus.yip)
 	by mail.base45.de with esmtpsa (TLS1.2:RSA_AES_128_CBC_SHA256:128)
 	(Exim 4.82) (envelope-from <lynxis@fe80.eu>)
-	id 1a4v9s-0005Bc-8z; Fri, 04 Dec 2015 19:32:41 +0100
+	id 1a4v9n-0005Bc-ER; Fri, 04 Dec 2015 19:32:36 +0100
 From: Alexander Couzens <lynxis@fe80.eu>
 To: grub-devel@gnu.org
-Subject: [PATCH v3 3/3] Makefile/coreboot use SOURCE_DATE_EPOCH as time source
-	if set
-Date: Fri,  4 Dec 2015 19:32:22 +0100
-Message-Id: <1449253942-29510-4-git-send-email-lynxis@fe80.eu>
+Subject: [PATCH v3 1/3] mkstandalone: add argument --fixed-time to override
+	mtime of files
+Date: Fri,  4 Dec 2015 19:32:20 +0100
+Message-Id: <1449253942-29510-2-git-send-email-lynxis@fe80.eu>
 X-Mailer: git-send-email 2.6.3
 In-Reply-To: <1449253942-29510-1-git-send-email-lynxis@fe80.eu>
 References: <1449253942-29510-1-git-send-email-lynxis@fe80.eu>
@@ -42,31 +42,80 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 04 Dec 2015 18:32:48 -0000
+X-List-Received-Date: Fri, 04 Dec 2015 18:32:42 -0000
 
-mkstandalone sets timestamps for files which can be overriden by a fixed_timestamp.
-This makes it possible to build reproducible builds for coreboot.
+mkstandalone adds several files to an archive. Doing this it uses the
+mtime to give these files a timestamp.
+--fixed-time <TIME_EPOCH> overrides these timestamps with a given.
 
-To build a reproducible build of grub for coreboot do:
-export SOURCE_DATE_EPOCH=1134242
-make default_payload.elf
+Replacing all timestamps with a specific one is required
+to get reproducible builds. See source epoch specification of
+reproducible-builds.org
 ---
- Makefile.am | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ util/grub-mkstandalone.c | 15 ++++++++++++++-
+ 1 file changed, 14 insertions(+), 1 deletion(-)
 
-diff --git a/Makefile.am b/Makefile.am
-index 994ebbd..5c756d7 100644
---- a/Makefile.am
-+++ b/Makefile.am
-@@ -403,7 +403,7 @@ bootcheck: $(BOOTCHECKS)
+diff --git a/util/grub-mkstandalone.c b/util/grub-mkstandalone.c
+index 4907d44..779c13c 100644
+--- a/util/grub-mkstandalone.c
++++ b/util/grub-mkstandalone.c
+@@ -30,6 +30,7 @@
+ #pragma GCC diagnostic error "-Wmissing-prototypes"
+ #pragma GCC diagnostic error "-Wmissing-declarations"
  
- if COND_i386_coreboot
- default_payload.elf: grub-mkstandalone grub-mkimage
--	pkgdatadir=. ./grub-mkstandalone --grub-mkimage=./grub-mkimage -O i386-coreboot -o $@ --modules='ahci pata ehci uhci ohci usb_keyboard usbms part_msdos xfs ext2 fat at_keyboard part_gpt usbserial_usbdebug cbfs' --install-modules='ls linux search configfile normal cbtime cbls memrw iorw minicmd lsmmap lspci halt reboot hexdump pcidump regexp setpci lsacpi chain test serial multiboot cbmemc linux16 gzio echo help' --fonts= --themes= --locales= -d grub-core/ /boot/grub/grub.cfg=$(srcdir)/coreboot.cfg
-+	pkgdatadir=. ./grub-mkstandalone --grub-mkimage=./grub-mkimage -O i386-coreboot -o $@ --modules='ahci pata ehci uhci ohci usb_keyboard usbms part_msdos xfs ext2 fat at_keyboard part_gpt usbserial_usbdebug cbfs' --install-modules='ls linux search configfile normal cbtime cbls memrw iorw minicmd lsmmap lspci halt reboot hexdump pcidump regexp setpci lsacpi chain test serial multiboot cbmemc linux16 gzio echo help' --fonts= --themes= --locales= -d grub-core/ /boot/grub/grub.cfg=$(srcdir)/coreboot.cfg $(if $(SOURCE_DATE_EPOCH),-t $(SOURCE_DATE_EPOCH))
- endif
++static time_t fixed_time;
+ static char *output_image;
+ static char **files;
+ static int nfiles;
+@@ -48,6 +49,7 @@ static struct argp_option options[] = {
+    0, N_("save output in FILE [required]"), 2},
+   {"format", 'O', N_("FILE"), 0, 0, 2},
+   {"compression", 'C', "xz|none|auto", OPTION_HIDDEN, 0, 2},
++  {"fixed-time", 0, N_("TIMEEPOCH"), 0, N_("Use a fixed timestamp to override mtime of all files. Time since epoch is used."), 2},
+   {0, 0, 0, 0, 0, 0}
+ };
  
- endif
+@@ -72,6 +74,7 @@ help_filter (int key, const char *text, void *input __attribute__ ((unused)))
+ static error_t
+ argp_parser (int key, char *arg, struct argp_state *state)
+ {
++  char *b;
+   if (key == 'C')
+     key = GRUB_INSTALL_OPTIONS_INSTALL_CORE_COMPRESS;
+ 
+@@ -80,6 +83,14 @@ argp_parser (int key, char *arg, struct argp_state *state)
+ 
+   switch (key)
+     {
++    case 't':
++      fixed_time = strtoll (arg, &b, 10);
++      if (*b !='\0') {
++        printf (_("invalid fixed time number: %s\n"), arg);
++        argp_usage (state);
++        exit (1);
++      }
++      break;
+ 
+     case 'o':
+       if (output_image)
+@@ -192,7 +203,8 @@ add_tar_file (const char *from,
+   if (grub_util_is_special_file (from))
+     return;
+ 
+-  mtime = grub_util_get_mtime (from);
++  /* use fixed_time if given for mtime */
++  mtime = fixed_time != -1 ? fixed_time : grub_util_get_mtime (from);
+ 
+   optr = tcn = xmalloc (strlen (to) + 1);
+   for (iptr = to; *iptr == '/'; iptr++);
+@@ -293,6 +305,7 @@ main (int argc, char *argv[])
+   const char *pkglibdir;
+   int i;
+ 
++  fixed_time = -1;
+   grub_util_host_init (&argc, &argv);
+   grub_util_disable_fd_syncs ();
+ 
 -- 
 2.6.3
 
