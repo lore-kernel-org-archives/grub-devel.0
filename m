@@ -1,26 +1,27 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1a4swv-0000e3-S8
-	for mharc-grub-devel@gnu.org; Fri, 04 Dec 2015 11:11:09 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:51253)
+	id 1a4sws-0000X3-AL
+	for mharc-grub-devel@gnu.org; Fri, 04 Dec 2015 11:11:06 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:51231)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <lynxis@fe80.eu>) id 1a4swq-0000Ub-R2
-	for grub-devel@gnu.org; Fri, 04 Dec 2015 11:11:08 -0500
-Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <lynxis@fe80.eu>) id 1a4swp-0001gz-TF
-	for grub-devel@gnu.org; Fri, 04 Dec 2015 11:11:04 -0500
-Received: from mail.base45.de ([80.241.61.77]:57535)
-	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <lynxis@fe80.eu>) id 1a4swp-0001go-O8
+	(envelope-from <lynxis@fe80.eu>) id 1a4swo-0000Rx-IS
 	for grub-devel@gnu.org; Fri, 04 Dec 2015 11:11:03 -0500
+Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
+	(envelope-from <lynxis@fe80.eu>) id 1a4swn-0001gC-Ia
+	for grub-devel@gnu.org; Fri, 04 Dec 2015 11:11:02 -0500
+Received: from mail.base45.de ([80.241.61.77]:34435)
+	by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <lynxis@fe80.eu>) id 1a4swn-0001g3-C1
+	for grub-devel@gnu.org; Fri, 04 Dec 2015 11:11:01 -0500
 Received: from [2001:1a80:2259:2b1a:6042:6096:1de7:42c6] (helo=lazus.yip)
 	by mail.base45.de with esmtpsa (TLS1.2:RSA_AES_128_CBC_SHA256:128)
 	(Exim 4.82) (envelope-from <lynxis@fe80.eu>)
-	id 1a4swj-0004UO-KJ; Fri, 04 Dec 2015 17:10:58 +0100
+	id 1a4swh-0004UO-38; Fri, 04 Dec 2015 17:10:56 +0100
 From: Alexander Couzens <lynxis@fe80.eu>
 To: grub-devel@gnu.org
-Subject: [PATCH 3/3] Makefile: use FIXED_TIMESTAMP for mkstandalone if set
-Date: Fri,  4 Dec 2015 17:10:44 +0100
-Message-Id: <1449245444-17579-4-git-send-email-lynxis@fe80.eu>
+Subject: [PATCH 2/3] mkrescue: add argument --fixed-time to get reproducible
+	uuids
+Date: Fri,  4 Dec 2015 17:10:43 +0100
+Message-Id: <1449245444-17579-3-git-send-email-lynxis@fe80.eu>
 X-Mailer: git-send-email 2.6.3
 In-Reply-To: <1449245444-17579-1-git-send-email-lynxis@fe80.eu>
 References: <1449245444-17579-1-git-send-email-lynxis@fe80.eu>
@@ -39,30 +40,67 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 04 Dec 2015 16:11:09 -0000
+X-List-Received-Date: Fri, 04 Dec 2015 16:11:04 -0000
 
-mkstandalone sets timestamps for files which can be overriden by a fixed_timestamp.
-This makes it possible to build reproducible builds for coreboot.
-
-To build a reproducible build of grub for coreboot do:
-make default_payload.elf FIXED_TIMESTAMP=1134242
+The uuid generation is based on the time.
 ---
- Makefile.am | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ util/grub-mkrescue.c | 15 ++++++++++++++-
+ 1 file changed, 14 insertions(+), 1 deletion(-)
 
-diff --git a/Makefile.am b/Makefile.am
-index 994ebbd..37a7cc4 100644
---- a/Makefile.am
-+++ b/Makefile.am
-@@ -403,7 +403,7 @@ bootcheck: $(BOOTCHECKS)
+diff --git a/util/grub-mkrescue.c b/util/grub-mkrescue.c
+index 4511826..164c4e1 100644
+--- a/util/grub-mkrescue.c
++++ b/util/grub-mkrescue.c
+@@ -52,6 +52,7 @@ static int xorriso_arg_alloc;
+ static char **xorriso_argv;
+ static char *iso_uuid;
+ static char *iso9660_dir;
++static time_t fixed_time;
  
- if COND_i386_coreboot
- default_payload.elf: grub-mkstandalone grub-mkimage
--	pkgdatadir=. ./grub-mkstandalone --grub-mkimage=./grub-mkimage -O i386-coreboot -o $@ --modules='ahci pata ehci uhci ohci usb_keyboard usbms part_msdos xfs ext2 fat at_keyboard part_gpt usbserial_usbdebug cbfs' --install-modules='ls linux search configfile normal cbtime cbls memrw iorw minicmd lsmmap lspci halt reboot hexdump pcidump regexp setpci lsacpi chain test serial multiboot cbmemc linux16 gzio echo help' --fonts= --themes= --locales= -d grub-core/ /boot/grub/grub.cfg=$(srcdir)/coreboot.cfg
-+	pkgdatadir=. ./grub-mkstandalone --grub-mkimage=./grub-mkimage -O i386-coreboot -o $@ --modules='ahci pata ehci uhci ohci usb_keyboard usbms part_msdos xfs ext2 fat at_keyboard part_gpt usbserial_usbdebug cbfs' --install-modules='ls linux search configfile normal cbtime cbls memrw iorw minicmd lsmmap lspci halt reboot hexdump pcidump regexp setpci lsacpi chain test serial multiboot cbmemc linux16 gzio echo help' --fonts= --themes= --locales= -d grub-core/ /boot/grub/grub.cfg=$(srcdir)/coreboot.cfg $(if $(FIXED_TIMESTAMP),-t $(FIXED_TIMESTAMP))
- endif
+ static void
+ xorriso_push (const char *val)
+@@ -110,6 +111,7 @@ static struct argp_option options[] = {
+   {"product-version", OPTION_PRODUCT_VERSION, N_("STRING"), 0, N_("use STRING as product version"), 2},
+   {"sparc-boot", OPTION_SPARC_BOOT, 0, 0, N_("enable sparc boot. Disables HFS+, APM, ARCS and boot as disk image for i386-pc"), 2},
+   {"arcs-boot", OPTION_ARCS_BOOT, 0, 0, N_("enable ARCS (big-endian mips machines, mostly SGI) boot. Disables HFS+, APM, sparc64 and boot as disk image for i386-pc"), 2},
++  {"fixed-time", 't', N_("TIMEEPOCH"), 0, N_("use a fixed timestamp for uuid generation"), 2},
+   {0, 0, 0, 0, 0, 0}
+ };
  
- endif
+@@ -153,6 +155,8 @@ enum {
+ static error_t 
+ argp_parser (int key, char *arg, struct argp_state *state)
+ {
++  char *b;
++
+   if (grub_install_parse (key, arg))
+     return 0;
+   switch (key)
+@@ -212,6 +216,15 @@ argp_parser (int key, char *arg, struct argp_state *state)
+       xorriso = xstrdup (arg);
+       return 0;
+ 
++    case 't':
++      fixed_time = strtoll (arg, &b, 10);
++      if (*b !='\0') {
++        printf (_("invalid fixed time number: %s\n"), arg);
++        argp_usage (state);
++        exit (1);
++      }
++      return 0;
++
+     default:
+       return ARGP_ERR_UNKNOWN;
+     }
+@@ -541,7 +554,7 @@ main (int argc, char *argv[])
+   {
+     time_t tim;
+     struct tm *tmm;
+-    tim = time (NULL);
++    tim = fixed_time != -1 ? fixed_time : time (NULL);
+     tmm = gmtime (&tim);
+     iso_uuid = xmalloc (55);
+     grub_snprintf (iso_uuid, 50,
 -- 
 2.6.3
 
