@@ -1,35 +1,52 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1a4v9w-0001AD-0J
-	for mharc-grub-devel@gnu.org; Fri, 04 Dec 2015 13:32:44 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:47237)
+	id 1a56KY-0006A0-KR
+	for mharc-grub-devel@gnu.org; Sat, 05 Dec 2015 01:28:26 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:38245)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <lynxis@fe80.eu>) id 1a4v9t-00019X-Nm
-	for grub-devel@gnu.org; Fri, 04 Dec 2015 13:32:42 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1a56KU-00066j-TB
+	for grub-devel@gnu.org; Sat, 05 Dec 2015 01:28:23 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <lynxis@fe80.eu>) id 1a4v9s-0005RN-RM
-	for grub-devel@gnu.org; Fri, 04 Dec 2015 13:32:41 -0500
-Received: from mail.base45.de ([2001:67c:2050:310::a:2]:47554)
+	(envelope-from <arvidjaar@gmail.com>) id 1a56KR-0008JD-NK
+	for grub-devel@gnu.org; Sat, 05 Dec 2015 01:28:22 -0500
+Received: from mail-lf0-x22c.google.com ([2a00:1450:4010:c07::22c]:35856)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <lynxis@fe80.eu>) id 1a4v9s-0005R9-Kq
-	for grub-devel@gnu.org; Fri, 04 Dec 2015 13:32:40 -0500
-Received: from [2001:1a80:2259:2b1a:6042:6096:1de7:42c6] (helo=lazus.yip)
-	by mail.base45.de with esmtpsa (TLS1.2:RSA_AES_128_CBC_SHA256:128)
-	(Exim 4.82) (envelope-from <lynxis@fe80.eu>)
-	id 1a4v9n-0005Bc-ER; Fri, 04 Dec 2015 19:32:36 +0100
-From: Alexander Couzens <lynxis@fe80.eu>
+	(envelope-from <arvidjaar@gmail.com>) id 1a56KR-0008J9-G3
+	for grub-devel@gnu.org; Sat, 05 Dec 2015 01:28:19 -0500
+Received: by lfs39 with SMTP id 39so121596906lfs.3
+	for <grub-devel@gnu.org>; Fri, 04 Dec 2015 22:28:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=subject:to:references:cc:from:message-id:date:user-agent
+	:mime-version:in-reply-to:content-type:content-transfer-encoding;
+	bh=vN59vqIo3nCyiln1ZxVHn9CPZFUQn/XKJcX15zOY1sQ=;
+	b=wotTmu4s9AK+bmur3OH+YfGPO2iZOqfzxa5+uHDhYXBdcbxzCUHz7eqAwERbriP3GA
+	emLT9JzeO6P//U/5la93gnXnGhnJMaDI1jT0bKFURvAMPnSuMCXgJ3czpJbYQcfYu51X
+	mZxJo2WaoY4/lUtnrPVAnJ/oaLFcocAntW0tf08YT+onbBG1y4JjupYV+EBeYXiSilPR
+	tgRJv6UbAsZxMQXgkO28r+ZxR9qzd9aflO977nIPKLgBnLUr6jdJGzsvFjx/ho3fASVl
+	gij9DJWHZP2AxKvVoz+qSSYJrv+YEs+qzqIx2+1FbPi3K4rbgL+IEEsQQzLK0jglAIOb
+	4Alg==
+X-Received: by 10.25.162.144 with SMTP id l138mr9525835lfe.30.1449296898773;
+	Fri, 04 Dec 2015 22:28:18 -0800 (PST)
+Received: from [192.168.1.41] (ppp91-76-25-247.pppoe.mtu-net.ru.
+	[91.76.25.247]) by smtp.gmail.com with ESMTPSA id
+	f71sm2937818lfe.36.2015.12.04.22.28.17
+	(version=TLSv1/SSLv3 cipher=OTHER);
+	Fri, 04 Dec 2015 22:28:18 -0800 (PST)
+Subject: Re: [PATCH v3 0/3] reproducible builds
 To: grub-devel@gnu.org
-Subject: [PATCH v3 1/3] mkstandalone: add argument --fixed-time to override
-	mtime of files
-Date: Fri,  4 Dec 2015 19:32:20 +0100
-Message-Id: <1449253942-29510-2-git-send-email-lynxis@fe80.eu>
-X-Mailer: git-send-email 2.6.3
-In-Reply-To: <1449253942-29510-1-git-send-email-lynxis@fe80.eu>
-References: <1449253942-29510-1-git-send-email-lynxis@fe80.eu>
-In-Reply-To: <1449245444-17579-1-git-send-email-lynxis@fe80.eu>
 References: <1449245444-17579-1-git-send-email-lynxis@fe80.eu>
+	<1449253942-29510-1-git-send-email-lynxis@fe80.eu>
+From: Andrei Borzenkov <arvidjaar@gmail.com>
+Message-ID: <56628401.1030703@gmail.com>
+Date: Sat, 5 Dec 2015 09:28:17 +0300
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
+	Thunderbird/38.4.0
+MIME-Version: 1.0
+In-Reply-To: <1449253942-29510-1-git-send-email-lynxis@fe80.eu>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2001:67c:2050:310::a:2
-Cc: Alexander Couzens <lynxis@fe80.eu>
+X-Received-From: 2a00:1450:4010:c07::22c
+Cc: dkg@fifthhorseman.net
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -42,81 +59,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 04 Dec 2015 18:32:42 -0000
+X-List-Received-Date: Sat, 05 Dec 2015 06:28:24 -0000
 
-mkstandalone adds several files to an archive. Doing this it uses the
-mtime to give these files a timestamp.
---fixed-time <TIME_EPOCH> overrides these timestamps with a given.
+04.12.2015 21:32, Alexander Couzens пишет:
+> Changelog:
+> 
+> - v2:
+>  - 3/3: rewrite commit message
+>  - 3/3: rename variable into SOURCE_DATE_EPOCH
+> - v3:
+>  - */3: initialize fixed_time argument
+>  - 1+2/3: remove argument letter '-t' only --fixed-time works
+>  - 1+2/3: initialize fixed_time = -1
+> 
+> Alexander Couzens (3):
+>   mkstandalone: add argument --fixed-time to override mtime of files
+>   mkrescue: add argument --fixed-time to get reproducible uuids
+>   Makefile/coreboot use SOURCE_DATE_EPOCH as time source if set
+> 
 
-Replacing all timestamps with a specific one is required
-to get reproducible builds. See source epoch specification of
-reproducible-builds.org
----
- util/grub-mkstandalone.c | 15 ++++++++++++++-
- 1 file changed, 14 insertions(+), 1 deletion(-)
+Should not we convert 85a7be2414c4718e96d81a2ebaa70d0d42152e62 to use it
+then instead of hardcoding time stamp? Then --fixed-time should probably
+be promoted to common installer option.
 
-diff --git a/util/grub-mkstandalone.c b/util/grub-mkstandalone.c
-index 4907d44..779c13c 100644
---- a/util/grub-mkstandalone.c
-+++ b/util/grub-mkstandalone.c
-@@ -30,6 +30,7 @@
- #pragma GCC diagnostic error "-Wmissing-prototypes"
- #pragma GCC diagnostic error "-Wmissing-declarations"
- 
-+static time_t fixed_time;
- static char *output_image;
- static char **files;
- static int nfiles;
-@@ -48,6 +49,7 @@ static struct argp_option options[] = {
-    0, N_("save output in FILE [required]"), 2},
-   {"format", 'O', N_("FILE"), 0, 0, 2},
-   {"compression", 'C', "xz|none|auto", OPTION_HIDDEN, 0, 2},
-+  {"fixed-time", 0, N_("TIMEEPOCH"), 0, N_("Use a fixed timestamp to override mtime of all files. Time since epoch is used."), 2},
-   {0, 0, 0, 0, 0, 0}
- };
- 
-@@ -72,6 +74,7 @@ help_filter (int key, const char *text, void *input __attribute__ ((unused)))
- static error_t
- argp_parser (int key, char *arg, struct argp_state *state)
- {
-+  char *b;
-   if (key == 'C')
-     key = GRUB_INSTALL_OPTIONS_INSTALL_CORE_COMPRESS;
- 
-@@ -80,6 +83,14 @@ argp_parser (int key, char *arg, struct argp_state *state)
- 
-   switch (key)
-     {
-+    case 't':
-+      fixed_time = strtoll (arg, &b, 10);
-+      if (*b !='\0') {
-+        printf (_("invalid fixed time number: %s\n"), arg);
-+        argp_usage (state);
-+        exit (1);
-+      }
-+      break;
- 
-     case 'o':
-       if (output_image)
-@@ -192,7 +203,8 @@ add_tar_file (const char *from,
-   if (grub_util_is_special_file (from))
-     return;
- 
--  mtime = grub_util_get_mtime (from);
-+  /* use fixed_time if given for mtime */
-+  mtime = fixed_time != -1 ? fixed_time : grub_util_get_mtime (from);
- 
-   optr = tcn = xmalloc (strlen (to) + 1);
-   for (iptr = to; *iptr == '/'; iptr++);
-@@ -293,6 +305,7 @@ main (int argc, char *argv[])
-   const char *pkglibdir;
-   int i;
- 
-+  fixed_time = -1;
-   grub_util_host_init (&argc, &argv);
-   grub_util_disable_fd_syncs ();
- 
--- 
-2.6.3
+>  Makefile.am              |  2 +-
+>  util/grub-mkrescue.c     | 16 +++++++++++++++-
+>  util/grub-mkstandalone.c | 15 ++++++++++++++-
+>  3 files changed, 30 insertions(+), 3 deletions(-)
+> 
 
 
