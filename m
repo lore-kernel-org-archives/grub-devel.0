@@ -1,37 +1,64 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1a5BFZ-0001gA-HR
-	for mharc-grub-devel@gnu.org; Sat, 05 Dec 2015 06:43:37 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:40406)
+	id 1a5zBn-0003jJ-1K
+	for mharc-grub-devel@gnu.org; Mon, 07 Dec 2015 12:03:03 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:34339)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <lynxis@fe80.eu>) id 1a5BFX-0001eI-KP
-	for grub-devel@gnu.org; Sat, 05 Dec 2015 06:43:36 -0500
+	(envelope-from <leif.lindholm@linaro.org>) id 1a5zBl-0003j3-EV
+	for grub-devel@gnu.org; Mon, 07 Dec 2015 12:03:02 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <lynxis@fe80.eu>) id 1a5BFU-0001Fi-Ea
-	for grub-devel@gnu.org; Sat, 05 Dec 2015 06:43:35 -0500
-Received: from mail.base45.de ([2001:67c:2050:310::a:2]:58573)
+	(envelope-from <leif.lindholm@linaro.org>) id 1a5zBk-0005yx-EK
+	for grub-devel@gnu.org; Mon, 07 Dec 2015 12:03:01 -0500
+Received: from mail-wm0-x22d.google.com ([2a00:1450:400c:c09::22d]:38300)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <lynxis@fe80.eu>) id 1a5BFU-0001Fe-7z
-	for grub-devel@gnu.org; Sat, 05 Dec 2015 06:43:32 -0500
-Received: from [89.204.154.169] (helo=lazus.yip)
-	by mail.base45.de with esmtpsa (TLS1.2:RSA_AES_128_CBC_SHA1:128)
-	(Exim 4.82) (envelope-from <lynxis@fe80.eu>)
-	id 1a5BFQ-0008Vc-Gg; Sat, 05 Dec 2015 12:43:29 +0100
-Date: Sat, 5 Dec 2015 12:43:16 +0100
-From: Alexander Couzens <lynxis@fe80.eu>
+	(envelope-from <leif.lindholm@linaro.org>) id 1a5zBk-0005ye-7G
+	for grub-devel@gnu.org; Mon, 07 Dec 2015 12:03:00 -0500
+Received: by wmec201 with SMTP id c201so159562727wme.1
+	for <grub-devel@gnu.org>; Mon, 07 Dec 2015 09:02:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linaro-org.20150623.gappssmtp.com; s=20150623;
+	h=date:from:to:cc:subject:message-id:references:mime-version
+	:content-type:content-disposition:in-reply-to:user-agent;
+	bh=wAI7dnwBufkbtoGpJQJTevPN4kX1iL7HECSx47P9Vns=;
+	b=voGhyDygd3MOEeMY6maseepHkYOosM5xRsC1+xEUQAeGqpqTqTrG/7knEHm6Sb6gt2
+	cxW2KchCVKib0GPhVRqokaY9CGPtg2At6DrJrrL1VYadFA0jRkrXhUBVJ0j9yfd7h1zB
+	altGFoSWndnIQCHGkzJUyPA1joQD6SO2gARRKz0calC8AVW9iAR8REnbA5mSGPoWYxSV
+	39s7HCYOtxQPo19sMss8JYJfm5nXyIgFISZSt/79qWmLO15+dx03lIcfF927iraj++8r
+	MsYs599Ltkqio3v4/rqHvg1U/7YzUiaTAxNBiiPfk0PiNoYxGGdU0nc1x8+l4m/Znh9N
+	26qA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20130820;
+	h=x-gm-message-state:date:from:to:cc:subject:message-id:references
+	:mime-version:content-type:content-disposition:in-reply-to
+	:user-agent;
+	bh=wAI7dnwBufkbtoGpJQJTevPN4kX1iL7HECSx47P9Vns=;
+	b=iMwNU78dwNvqJORBK55kDQuKwADlZXUs87FqGbbJiff7NeLOXpt+JfUIt392okT/k0
+	/DUgZ316TZQZjbXJbbiKIjkOskCCnGf43AaNlrvnXm4W0gTd08oaFwUbZkUJPij2SPzc
+	YIH7nPx/y8Hv3x612xciQ9/fqDuuVy7FIhYYtObkMd8PeqOD0ivB7Mt2GoY6Y0FoSSyW
+	g5K9mz/xYucMH0ou5NEY93Uh8weXOiPzaq396UXXdr0DXDPfDrF2YgpFYUB2rDHrY+7f
+	RQwljaBzmVE2Sya7gsMj2aM9x6EBmTOIjqs9tc1phIdqGLTifJusjLKolMkNFEp/yVHb
+	MPLQ==
+X-Gm-Message-State: ALoCoQlm7d8CHUMH6CPbxwSAqlnGlrGfsC7jPGQXb7hAGdDRt3QHC2iWcyLNaJCDKc7OPKldNtX5
+X-Received: by 10.194.219.164 with SMTP id pp4mr9544045wjc.37.1449507779232;
+	Mon, 07 Dec 2015 09:02:59 -0800 (PST)
+Received: from bivouac.eciton.net (bivouac.eciton.net.
+	[2a00:1098:0:86:1000:23:0:2]) by smtp.gmail.com with ESMTPSA id
+	q74sm22621666wmd.0.2015.12.07.09.02.58
+	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Mon, 07 Dec 2015 09:02:58 -0800 (PST)
+Date: Mon, 7 Dec 2015 17:02:56 +0000
+From: Leif Lindholm <leif.lindholm@linaro.org>
 To: Andrei Borzenkov <arvidjaar@gmail.com>
-Subject: Re: [PATCH v3 0/3] reproducible builds
-Message-ID: <20151205124316.4d93dc43@lazus.yip>
-In-Reply-To: <56628401.1030703@gmail.com>
-References: <1449245444-17579-1-git-send-email-lynxis@fe80.eu>
-	<1449253942-29510-1-git-send-email-lynxis@fe80.eu>
-	<56628401.1030703@gmail.com>
+Subject: Re: State of ARM port
+Message-ID: <20151207170256.GS1108@bivouac.eciton.net>
+References: <565AACBA.7050503@gmail.com>
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha256;
-	boundary="Sig_/M5pKP8zPYZwzNpEj_+p24r9";
-	protocol="application/pgp-signature"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <565AACBA.7050503@gmail.com>
+User-Agent: Mutt/1.5.23 (2014-03-12)
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2001:67c:2050:310::a:2
-Cc: grub-devel@gnu.org, dkg@fifthhorseman.net
+X-Received-From: 2a00:1450:400c:c09::22d
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -44,49 +71,56 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 05 Dec 2015 11:43:36 -0000
+X-List-Received-Date: Mon, 07 Dec 2015 17:03:02 -0000
 
---Sig_/M5pKP8zPYZwzNpEj_+p24r9
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: quoted-printable
+Hi Andrei,
 
-> Should not we convert 85a7be2414c4718e96d81a2ebaa70d0d42152e62 to use
-> it then instead of hardcoding time stamp? Then --fixed-time should
-> probably be promoted to common installer option.
+Sorry, have been off on holiday.
 
-Sounds good.
+On Sun, Nov 29, 2015 at 10:43:54AM +0300, Andrei Borzenkov wrote:
+> It seems that distributions tend to focus on native U-Boot support for
+> extlinux-like configuration and direct loading of Linux kernel/FDT.
+> Recently it came up for openSUSE, reasons were named
 
-Best,
-lynxis
---=20
-Alexander Couzens
+Debian don't, and I'm not sure I've heard of any others moving that
+direction, so I don't know if it can be called a trend.
 
-mail: lynxis@fe80.eu
-jabber: lynxis@fe80.eu
-mobile: +4915123277221
-gpg: 390D CF78 8BF9 AA50 4F8F  F1E2 C29E 9DA6 A0DF 8604
+> 1. upstream U-Boot prefers extlinux for loading, CONFIG_API is
+> considered edge case, deprecated. They do not consider GRUB valid reason
+> to maintain it :)
 
---Sig_/M5pKP8zPYZwzNpEj_+p24r9
-Content-Type: application/pgp-signature
-Content-Description: OpenPGP digital signature
+Do you have any references to this?
+(Not questioning it, sounds likely, but would like to read through
+any existing discussions.)
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v2
+> 2. GRUB requires patching for each board to set valid link address
 
-iQIcBAEBCAAGBQJWYs3UAAoJEMKenaag34YEA8cQAJNe75KipaA0Lk6wgevUXnvV
-mpp/C0chNfyEAb4ME5JSX4Eo5uu24KobUFj9wwnyFttJD5/8FT5zuTj52mLO6Ayc
-pJ6Kuma7Wu03MSqv6HJkB35imYMfvf2/RGudawSHgi5lwe1fovQyo7kOusttYACT
-sLHn7DrjN/N9Jv6at4CdgHVBbgD+j9fIs1cUqVv2dHfUeSY755Q5FDPyyc+VOFab
-oqSVaiIJwRvZ1tW4LXMCnoMO0O1q5Imdzx1KafR68gWIIRasX+0E/sZXNuv/Gjfp
-Xwj3INQt5ZHjKrhpHmn9+8vAap/68D9LULVKmlKPh/jbRWyXx1eRQ6qikGscThAj
-WWAnjVPurO3Q/TLWBIYcA3cCrhCQo1jLREVyHZ6YnDpor6KOkJD3l72cSk9O0ht9
-1FfrQj3tEomYoawdFNdvbR0BEzJI2xXCzlfjUTvqZHHJ+6FFZkwXOPC46GETGFzR
-jbuyOZRSWFC+pAYZxzw/vKgXPJHWtTVRtbN1nwclGAo+kIkl3VSq0CNQOVm0t0hO
-VAvzQqmeExs9BAg2tAIAvcr3ScnDwCT2TmZ7xHV2yV7U3KZVhAbxbRAUfMpO7U+6
-B1vA9pd/n7S/XWgcD7hXVqM6jdDhP/x5Qwlj7UbCEFOvU1632W0C+zsbmMV3Pc10
-UHUlE8km4VtsNa4JCY1D
-=Q4N3
------END PGP SIGNATURE-----
+Yeah :(
 
---Sig_/M5pKP8zPYZwzNpEj_+p24r9--
+> 3. some general issues on specific boards
+
+Hmm?
+
+> 1 requires active commitment from U-Boot community, apparently it is
+> lacking. To properly fix 2 we need relocation support in U-Boot; which
+> again returns us to "GRUB not being interesting to U-Boot community" :)
+
+No, 2 would be totally fixable in GRUB. It would just take someone
+actually making the grub kernel position independent. And I haven't
+managed to find the time in the past two years...
+
+> 3 depends on motivation to debug and fix issues; as long as GRUB is not
+> considered there is none.
+> 
+> So what should we do with this port?
+
+Unsure.
+
+I have had people start asking me for the arm64 variant, but if the
+U-Boot community is actively disintirested in providing an API to hook
+into, this may not make sense.
+
+Regards,
+
+Leif
 
