@@ -1,56 +1,59 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1a6Pu5-0000Q0-V1
-	for mharc-grub-devel@gnu.org; Tue, 08 Dec 2015 16:34:33 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:54109)
+	id 1a6YOs-0004l8-Lq
+	for mharc-grub-devel@gnu.org; Wed, 09 Dec 2015 01:38:54 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:37491)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <prvs=9784cc996a=jbacik@fb.com>) id 1a6Pu3-0000Pm-F4
-	for grub-devel@gnu.org; Tue, 08 Dec 2015 16:34:32 -0500
+	(envelope-from <elliott@hpe.com>) id 1a6YOp-0004kJ-JQ
+	for grub-devel@gnu.org; Wed, 09 Dec 2015 01:38:53 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <prvs=9784cc996a=jbacik@fb.com>) id 1a6Pu0-0000ws-7I
-	for grub-devel@gnu.org; Tue, 08 Dec 2015 16:34:31 -0500
-Received: from mx0b-00082601.pphosted.com ([67.231.153.30]:64606)
+	(envelope-from <elliott@hpe.com>) id 1a6YOl-0000kV-HN
+	for grub-devel@gnu.org; Wed, 09 Dec 2015 01:38:51 -0500
+Received: from g9t5008.houston.hp.com ([15.240.92.66]:55982)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <prvs=9784cc996a=jbacik@fb.com>) id 1a6Pu0-0000vY-26
-	for grub-devel@gnu.org; Tue, 08 Dec 2015 16:34:28 -0500
-Received: from pps.filterd (m0001303.ppops.net [127.0.0.1])
-	by m0001303.ppops.net (8.15.0.59/8.15.0.59) with SMTP id tB8LVvRh003429
-	for <grub-devel@gnu.org>; Tue, 8 Dec 2015 13:34:22 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=fb.com;
-	h=subject : to : references
-	: from : message-id : date : mime-version : in-reply-to : content-type
-	: content-transfer-encoding; s=facebook;
-	bh=d21ROY3E56kv2cCmm59E6sL9lEtCV5O7c9OW1LYI9Lo=;
-	b=RxPmFfbQEVJ6TTlelMBOFdO6JbgyThJyl8JuZv8gyNcMl+bJGTTvJiZpqXSV9f83sDZm
-	wESg1tDwOFnLo0XZ0f5ahSL1HlW8pS0ebJSLRVNaExX1KEOjD+sJAg89EOQIDCu+pKZk
-	NdwZbNZatnbPzYGd8VPeDAv7yhwafDYTkZA= 
-Received: from mail.thefacebook.com ([199.201.64.23])
-	by m0001303.ppops.net with ESMTP id 1ykvfgy1e7-1
-	(version=TLSv1/SSLv3 cipher=AES128-SHA bits=128 verify=NOT)
-	for <grub-devel@gnu.org>; Tue, 08 Dec 2015 13:34:22 -0800
-Received: from localhost.localdomain (192.168.54.13) by mail.thefacebook.com
-	(192.168.16.20) with Microsoft SMTP Server (TLS) id 14.3.248.2;
-	Tue, 8 Dec 2015 13:34:21 -0800
-Subject: Re: GRUB release schedule?
+	(envelope-from <elliott@hpe.com>) id 1a6YOl-0000k4-BZ
+	for grub-devel@gnu.org; Wed, 09 Dec 2015 01:38:47 -0500
+Received: from G4W6310.americas.hpqcorp.net (g4w6310.houston.hp.com
+	[16.210.26.217]) (using TLSv1 with cipher AES128-SHA (128/128 bits))
+	(No client certificate requested)
+	by g9t5008.houston.hp.com (Postfix) with ESMTPS id 5946E43
+	for <grub-devel@gnu.org>; Wed,  9 Dec 2015 06:38:40 +0000 (UTC)
+Received: from G4W6305.americas.hpqcorp.net (16.210.26.230) by
+	G4W6310.americas.hpqcorp.net (16.210.26.217) with Microsoft SMTP Server
+	(TLS) id 14.3.169.1; Wed, 9 Dec 2015 06:37:09 +0000
+Received: from G4W3202.americas.hpqcorp.net ([169.254.2.121]) by
+	G4W6305.americas.hpqcorp.net ([16.210.26.230]) with mapi id
+	14.03.0169.001; Wed, 9 Dec 2015 06:37:09 +0000
+From: "Elliott, Robert (Persistent Memory)" <elliott@hpe.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <20150720182245.GC14894@redhat.com>
-	<CAEaD8JMfjzfO6KkWc7qwFn+tm8r=w+k1XZFETa6BnSbbnHypjg@mail.gmail.com>
-	<20151208205556.GC5296@redhat.com>
-From: Josef Bacik <jbacik@fb.com>
-Message-ID: <56674CDB.5000606@fb.com>
-Date: Tue, 8 Dec 2015 16:34:19 -0500
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
-	Thunderbird/38.4.0
+Subject: RE: grub causing NVDIMMs to be treated as normal memory
+Thread-Topic: grub causing NVDIMMs to be treated as normal memory
+Thread-Index: AdEnEv4ZO4jvy+DnQlWufTVf1E4tUgAnUHKAAAnkrsAACLuxgAADia6AABiULYAADHEZMAAKtRmAAASarWAACmqRAAAnX7xgARQHG8AA+qPzgAAaxO6A
+Date: Wed, 9 Dec 2015 06:37:08 +0000
+Message-ID: <94D0CD8314A33A4D9D801C0FE68B40295BE8BA9F@G4W3202.americas.hpqcorp.net>
+References: <94D0CD8314A33A4D9D801C0FE68B40295BE539AF@G9W0745.americas.hpqcorp.net>
+	<5655FFC3.9030603@gmail.com>
+	<94D0CD8314A33A4D9D801C0FE68B40295BE5549A@G9W0745.americas.hpqcorp.net>
+	<56567CC3.3040405@gmail.com>
+	<94D0CD8314A33A4D9D801C0FE68B40295BE55713@G9W0745.americas.hpqcorp.net>
+	<56573973.9060806@gmail.com>
+	<94D0CD8314A33A4D9D801C0FE68B40295BE56257@G9W0745.americas.hpqcorp.net>
+	<5657D4CD.7060205@gmail.com>
+	<94D0CD8314A33A4D9D801C0FE68B40295BE575A4@G9W0745.americas.hpqcorp.net>
+	<5658399A.8020101@gmail.com>
+	<94D0CD8314A33A4D9D801C0FE68B40295BE58183@G9W0745.americas.hpqcorp.net>
+	<94D0CD8314A33A4D9D801C0FE68B40295BE7E188@G4W3202.americas.hpqcorp.net>
+	<5667103F.30304@gmail.com>
+In-Reply-To: <5667103F.30304@gmail.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+x-originating-ip: [16.216.65.176]
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 MIME-Version: 1.0
-In-Reply-To: <20151208205556.GC5296@redhat.com>
-Content-Type: text/plain; charset="utf-8"; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Originating-IP: [192.168.54.13]
-X-Proofpoint-Spam-Reason: safe
-X-FB-Internal: Safe
-X-Proofpoint-Virus-Version: vendor=fsecure engine=2.50.10432:, ,
-	definitions=2015-12-08_14:, , signatures=0
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic]
-X-Received-From: 67.231.153.30
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
+X-Received-From: 15.240.92.66
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -63,50 +66,65 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 08 Dec 2015 21:34:32 -0000
+X-List-Received-Date: Wed, 09 Dec 2015 06:38:53 -0000
 
-On 12/08/2015 03:55 PM, Peter Jones wrote:
-> On Mon, Jul 20, 2015 at 09:25:56PM +0200, Vladimir 'phcoder' Serbinenko wrote:
->> I'll do next beta tomorrow and will assess current open bugs to see how far
->> we're from release
->
-> Did this ever happen?  It doesn't appear as though it did.
->
-> So I'm back with my original question: What's the path to regular
-> releases?  I don't honestly believe we have to fix everything about
-> source control, patch contribution, and test suites to do that, though
-> those are all important things.  Plenty of projects do releases with the
-> same tools this one has, with great success.  But this is one more case
-> where the search for perfection is stopping us from having any releases
-> *at all*.
->
-> "Fix everything in the code *and* the infrastructure and then do a
-> release" is not workable.  We need to have regular releases, and we need
-> to make improvements to the project's infrastructure and processes be a
-> part of those releases.  Waiting for a flag day with each thing to be
-> improved just means delaying indefinitely, especially if the wish list
-> includes things nobody is actively working on.
->
-> So that means we need two things: 1) decide on a schedule for one release,
-> 2) decide when the ones after it will be.
->
-> Here's a suggestion: Schedule a release at the end of January, and work
-> towards that.  It doesn't have to be perfect; everybody is shipping
-> something based on the current tree already anyway.  Then plan on
-> another release at the end of July, and follow that plan indefinitely.
-> It's okay if there are reasons to adjust it sometimes, but let's start
-> with a plan.
->
-> Thoughts?
->
-
-I'd like to second this.  ATM we're just running whatever is in my 
-github copy of grub2, which I rebase whenever somebody tells me to.  If 
-we have consistent releases then it'll make it easier for me to run 
-automated tests internally as well as have clear indicators when I need 
-to rebase and figure out what outstanding patches I still have pending. 
-  Thanks,
-
-Josef
-
+DQoNCj4gLS0tLS1PcmlnaW5hbCBNZXNzYWdlLS0tLS0NCj4gRnJvbTogZ3J1Yi1kZXZlbC1ib3Vu
+Y2VzK2VsbGlvdHQ9aHAuY29tQGdudS5vcmcgW21haWx0bzpncnViLWRldmVsLQ0KPiBib3VuY2Vz
+K2VsbGlvdHQ9aHAuY29tQGdudS5vcmddIE9uIEJlaGFsZiBPZiBBbmRyZWkgQm9yemVua292DQo+
+IFNlbnQ6IFR1ZXNkYXksIERlY2VtYmVyIDA4LCAyMDE1IDExOjE2IEFNDQo+IFRvOiBncnViLWRl
+dmVsQGdudS5vcmcNCj4gU3ViamVjdDogUmU6IGdydWIgY2F1c2luZyBOVkRJTU1zIHRvIGJlIHRy
+ZWF0ZWQgYXMgbm9ybWFsIG1lbW9yeQ0KPiANCj4gMDMuMTIuMjAxNSAyMDo1MCwgRWxsaW90dCwg
+Um9iZXJ0IChQZXJzaXN0ZW50IE1lbW9yeSkg0L/QuNGI0LXRgjoNCj4gPiBGcm9tIGJkMTMwOThl
+ODA0MjI0NDRkNjBlMDhjYjg1NjA5M2JmNjcxZGYyYmYgTW9uIFNlcCAxNyAwMDowMDowMA0KPiAy
+MDAxDQo+ID4gRnJvbTogUm9iZXJ0IEVsbGlvdHQgPGVsbGlvdHRAaHBlLmNvbT4NCj4gPiBEYXRl
+OiBUaHUsIDMgRGVjIDIwMTUgMTE6Mzg6MzYgLTA2MDANCj4gPiBTdWJqZWN0OiBbUEFUQ0ggMS80
+XSBUcmFuc2xhdGUgVUVGSSBwZXJzaXN0ZW50IG1lbW9yeSB0eXBlDQo+ID4gTUlNRS1WZXJzaW9u
+OiAxLjANCj4gPiBDb250ZW50LVR5cGU6IHRleHQvcGxhaW47IGNoYXJzZXQ9VVRGLTgNCj4gPiBD
+b250ZW50LVRyYW5zZmVyLUVuY29kaW5nOiA4Yml0DQo+ID4NCj4gPiBEZWZpbmUNCj4gPiAqIEdS
+VUJfRUZJX1BFUlNJU1RFTlRfTUVNT1JZIChVRUZJIG1lbW9yeSBtYXAgdHlwZSAxNCkgcGVyIFVF
+RkkgMi41DQo+ID4gKiBHUlVCX0VGSV9QTUVNIChFODIwIHR5cGUgNykgcGVyIEFDUEkgMy4wDQo+
+ID4gKiBHUlVCX0VGSV9QUkFNIChFODIwIHVub2ZmaWNpYWwgdHlwZSAxMikgcGVyIEFDUEkgMy4w
+DQo+ID4NCj4gDQo+IFdlbGwsIEFDUEkgdGFsa3MgYWJvdXQgQWRkcmVzc1JhbmdlUGVyc2lzdGVu
+dE1lbW9yeSBhbmQgIk9FTQ0KPiBkZWZpbmVkIi4gTGV0J3Mgbm90IGNvbmZ1c2UgZnV0dXJlIGhh
+Y2tlcnMuDQo+IA0KPiBHUlVCX01FTU9SWV9QRVJTSVNURU5UDQo+IEdSVUJfTUVNT1JZX1BFUlNJ
+U1RFTlRfTEVHQUNZDQo+IA0KPiBtYWtlcyB0aGVtIG9idmlvdXM7IFBNRU0gYW5kIFBSQU0gbm90
+LiBOZWl0aGVyIFBNRU0gbm9yIFBSQU0gYXJlDQo+IGZvdW5kIGluIEFDUEkgc3BlYy4NCg0KSSBs
+aWtlIHRoYXQuDQoNCj4gPiBhbmQgdHJhbnNsYXRlIEdSVUJfRUZJX1BFUlNJU1RFTlRfTUVNT1JZ
+IHRvIEdSVUJfRUZJX1BNRU0gaW4NCj4gPiBncnViX2VmaV9tbWFwX2l0ZXJhdGUoKS4NCj4gPg0K
+PiA+IEluY2x1ZGVzDQo+ID4gKiBhZGRpbmcgdGhlIEU4MjAgbmFtZXMgdG8gbHNtbWFwDQo+ID4g
+KiBoYW5kbGluZyB0aGUgRTgyMCB0eXBlcyBpbiBtYWtlX2VmaV9tZW10eXBlKCkNCj4gPg0KPiA+
+IFN1Z2dlc3RlZC1ieTogVmxhZGltaXIgJ9Cf4oCgLWNvZGVyL3BoY29kZXInIFNlcmJpbmVua28N
+Cj4gPHBoY29kZXJAZ21haWwuY29tPg0KPiA+IFN1Z2dlc3RlZC1ieTogQW5kcmVpIEJvcnplbmtv
+diA8YXJ2aWRqYWFyQGdtYWlsLmNvbT4NCj4gPiAtLS0NCj4gPiAgZ3J1Yi1jb3JlL2NvbW1hbmRz
+L2xzbW1hcC5jIHwgIDIgKysNCj4gPiAgZ3J1Yi1jb3JlL21tYXAvZWZpL21tYXAuYyAgIHwgMTEg
+KysrKysrKysrKysNCj4gPiAgaW5jbHVkZS9ncnViL2VmaS9hcGkuaCAgICAgIHwgIDEgKw0KPiA+
+ICBpbmNsdWRlL2dydWIvbWVtb3J5LmggICAgICAgfCAgMiArKw0KPiA+ICA0IGZpbGVzIGNoYW5n
+ZWQsIDE2IGluc2VydGlvbnMoKykNCj4gPg0KPiA+IGRpZmYgLS1naXQgYS9ncnViLWNvcmUvY29t
+bWFuZHMvbHNtbWFwLmMgYi9ncnViLQ0KPiBjb3JlL2NvbW1hbmRzL2xzbW1hcC5jDQo+ID4gaW5k
+ZXggNGI1MDRmZC4uMWZmNzI3NiAxMDA2NDQNCj4gPiAtLS0gYS9ncnViLWNvcmUvY29tbWFuZHMv
+bHNtbWFwLmMNCj4gPiArKysgYi9ncnViLWNvcmUvY29tbWFuZHMvbHNtbWFwLmMNCj4gPiBAQCAt
+MzcsNiArMzcsOCBAQCBzdGF0aWMgY29uc3QgY2hhciAqbmFtZXNbXSA9DQo+ID4gICAgICAgICBp
+cyByZXF1aXJlZCB0byBzYXZlIGFjY3Jvc3MgaGliZXJuYXRpb25zLiAgKi8NCj4gPiAgICAgIFtH
+UlVCX01FTU9SWV9OVlNdID0gTl8oIkFDUEkgbm9uLXZvbGF0aWxlIHN0b3JhZ2UgUkFNIiksDQo+
+ID4gICAgICBbR1JVQl9NRU1PUllfQkFEUkFNXSA9IE5fKCJmYXVsdHkgUkFNIChCYWRSQU0pIiks
+DQo+ID4gKyAgICBbR1JVQl9NRU1PUllfUE1FTV0gPSBOXygicGVyc2lzdGVudCBtZW1vcnkiKSwN
+Cj4gPiArICAgIFtHUlVCX01FTU9SWV9QUkFNXSA9IE5fKCJwZXJzaXN0ZW50IG1lbW9yeSAobGVn
+YWN5KSIpLA0KPiANCj4gdmlzdWFsbHkgInBlcnNpc3RlbnQgUkFNIiBhbmQgInBlcnNpc3RlbnQg
+UkFNIChsZWdhY3kpIiBhbGlnbnMgYmV0dGVyDQo+IHdpdGggc3Vycm91bmRpbmcgdGV4dC4NCg0K
+VGhhdCdkIGJlIE9LLCBzaW5jZSBpdCBpcyBkZWZpbmVkIGFzICJieXRlLWFjY2Vzc2libGUiLCB3
+aGljaCBoYXMgDQp0aGUgc2FtZSBtZWFuaW5nIGFzIHRoZSBSIGluIHJhbmRvbSBhY2Nlc3MgbWVt
+b3J5Lg0KDQpCYXNlZCBvbiBHb29nbGUgaGl0cywgdGhvdWdoLiBpdCdzIGEgbXVjaCBsZXNzIHBv
+cHVsYXIgdGVybToNCiogIlBlcnNpc3RlbnQgbWVtb3J5IiBoYXMgMjI0MDAwIGhpdHMgDQoqICJQ
+ZXJzaXN0ZW50IFJBTSIgaGFzIDczODAgaGl0cw0KDQo+IFJlZ2FyZGluZyBlZmllbXUgLSB0aGlz
+IGlzIHVzZWQgaW4gb25lIHZlcnkgc3BlY2lmaWMgY2FzZSAtIHRvIGJvb3QNCj4gT1MgWCBrZXJu
+ZWwgb3V0IG9mIENTTSBlbXVsYXRpb24uIEl0IGlzIHVubGlrZWx5IHdlJ2xsIHNlZSBwZXJzaXN0
+ZW50DQo+IG1lbW9yeSBvbiBhbnkgcGxhdGZvcm0gd2hlcmUgaXQgaXMgc3RpbGwgbmVlZGVkOyBJ
+IGRvdWJ0IGFueW9uZSBjYW4NCj4gYWN0dWFsbHkgdGVzdCBpdCwgc28gaXQgaXMgcHJvYmFibHkg
+YmV0dGVyIHRvIGxlYXZlIGl0IGFzIGlzLg0KDQpJIGRvbid0IG1pbmQgZHJvcHBpbmcgdGhlIHBl
+cnNpc3RlbnQgLT4gcGVyc2lzdGVudCB0cmFuc2xhdGlvbg0KZ2l2ZW4gdGhhdCBsaW1pdGVkIHVz
+ZSBjYXNlLiAgSSB0aGluayB3ZSBzaG91bGQgY29udGludWUgdG8gZml4DQp0aGUgc3BlY2lhbCBo
+YW5kbGluZyBvZiBNQVhfTUVNT1JZX1RZUEUsIHRob3VnaCwgc2luY2UgdGhlIHZhbHVlDQptYXkg
+Y2hhbmdlIG92ZXIgdGltZSwgYW5kIGl0IHdvdWxkbid0IG1ha2Ugc2Vuc2UgZm9yIHRoaXMNCnRy
+YW5zbGF0aW9uIHRvIGNoYW5nZS4NCg0KV2hhdCBkbyB5b3UgdGhpbmsgYWJvdXQgdGhlIDIuMDMg
+dGFnIGlkZWE/DQoNCkknbGwgcG9zdCBhIHYyIHNlcmllcyB0b21vcnJvdy4NCg0K
 
