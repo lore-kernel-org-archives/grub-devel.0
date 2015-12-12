@@ -1,46 +1,39 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1a6fwe-0002vn-Fz
-	for mharc-grub-devel@gnu.org; Wed, 09 Dec 2015 09:42:16 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:51637)
+	id 1a7ffi-0001fT-A1
+	for mharc-grub-devel@gnu.org; Sat, 12 Dec 2015 03:36:54 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:33609)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <ignat@cloudflare.com>) id 1a6fwb-0002uX-Ke
-	for grub-devel@gnu.org; Wed, 09 Dec 2015 09:42:15 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1a7fff-0001fE-Bz
+	for grub-devel@gnu.org; Sat, 12 Dec 2015 03:36:53 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <ignat@cloudflare.com>) id 1a6fwa-0004ks-1q
-	for grub-devel@gnu.org; Wed, 09 Dec 2015 09:42:13 -0500
-Received: from mail-qg0-x22a.google.com ([2607:f8b0:400d:c04::22a]:32929)
+	(envelope-from <arvidjaar@gmail.com>) id 1a7ffa-0001ST-BT
+	for grub-devel@gnu.org; Sat, 12 Dec 2015 03:36:51 -0500
+Received: from mail-lf0-x229.google.com ([2a00:1450:4010:c07::229]:35616)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <ignat@cloudflare.com>) id 1a6fwZ-0004ki-Sf
-	for grub-devel@gnu.org; Wed, 09 Dec 2015 09:42:11 -0500
-Received: by qgea14 with SMTP id a14so82524074qge.0
-	for <grub-devel@gnu.org>; Wed, 09 Dec 2015 06:42:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cloudflare.com; s=google;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type; bh=M/AGaokGbyuFlXlfhOj2J3ArrMgkm3TlYDcCXuYaBt0=;
-	b=g3BjZCp/pY605590pZ73B1+V4eZRbxi/C+m7vVHpZ1ZvSQET6D6P1uunpsCDe/xoI5
-	COVF9PZpOvZqWt381LfjZWBZEwaRB/iX5MwFbvn1Wv96Ea7FXwmmWZi65nTO5cTlPxkR
-	Jqdop7j75RuNWtoMIV6pjjzclWUySVCx2uQXc=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20130820;
-	h=x-gm-message-state:mime-version:in-reply-to:references:date
-	:message-id:subject:from:to:content-type;
-	bh=M/AGaokGbyuFlXlfhOj2J3ArrMgkm3TlYDcCXuYaBt0=;
-	b=WwhtukZov1OtMttJQltsLCZXBUxXTLx9TWZP6FW42hdMTdeRaf+F5b3euI9MJmo9CS
-	jGh6h/7/X8z7vDFJySRq//TARhnBzK6xKt0a4SaYf+zZCRxMWWpb1iXj9ihLlHwXnk8w
-	SpU1RQcvZcA68PGhxGZydZb0Mwj4OisGsvq//fZtmkiiFD4qAfKdZetfCFZx6VC/3bGh
-	LcVVTrsjhixHc6GXFDRwGZz6lQcggN7meBd8C3QU8UDe5FDIIxfet5i5NGVTlKRVTVaa
-	eEw7VCw5iL1CK49ISjc22zL+CiFlCvIR63aEy7qGsmqWWBiRHAaoiVU+6X0x3DWjQkh8
-	CGOA==
-X-Gm-Message-State: ALoCoQkrZuQooCcy9KawfIt9KPiqcqf8p3uacsa33dLf3vMj48Zuhp9MCEKLnBBXJqk26AQH3r+K8JLZkY9+516pRiiQ8UIsPayaHfUJoNDLFgqGoCuCsrk=
-MIME-Version: 1.0
-X-Received: by 10.129.102.193 with SMTP id a184mr669594ywc.7.1449672130847;
-	Wed, 09 Dec 2015 06:42:10 -0800 (PST)
-Received: by 10.129.27.14 with HTTP; Wed, 9 Dec 2015 06:42:10 -0800 (PST)
-In-Reply-To: <CALrw=nE-SJT=+z-TBJ5_+sEwwKX4MbsEtY_QLGvWo03YihgC0g@mail.gmail.com>
+	(envelope-from <arvidjaar@gmail.com>) id 1a7ffZ-0001SN-Vp
+	for grub-devel@gnu.org; Sat, 12 Dec 2015 03:36:46 -0500
+Received: by lfdl133 with SMTP id l133so92062678lfd.2
+	for <grub-devel@gnu.org>; Sat, 12 Dec 2015 00:36:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=subject:to:references:from:message-id:date:user-agent:mime-version
+	:in-reply-to:content-type:content-transfer-encoding;
+	bh=qhiGfMlNHJcCkwBx3EZahwLAv/0Ds1z+wDqWtioGPKg=;
+	b=S2kBcQ+Cf/q9z0JqaAXt+wrvIW471mtypyVUA6bOztckBnbrD2F/J5acw5fPJ3dldk
+	HVsmXz/1aIR1H51Ze99WGR9J9qkZZzUQKRPfWUhg7Q0u6zZi762so+vLPBVubMbx+a6G
+	BcB33ifUzOf63MHocQdnRPi2yMgKpK7bXCl9JJ0vZ1Liztn1CPdltW8pAZcJf6ZZUR2e
+	98m4ql70JVQAnLXY5HAY31cwD8Ecq70zjOzfB1P0AI2yvN8XIURgJx0c7PjVXv7LYLKu
+	K+r1juv44Au24NuwY0ZQcqu4Rkl1zt+0rYvFHw7Uj/+WvEVrWOiuq1n8ZFff1p8amVtU
+	fRTg==
+X-Received: by 10.25.166.15 with SMTP id p15mr8386499lfe.128.1449909405008;
+	Sat, 12 Dec 2015 00:36:45 -0800 (PST)
+Received: from [192.168.1.41] (ppp91-76-25-247.pppoe.mtu-net.ru.
+	[91.76.25.247]) by smtp.gmail.com with ESMTPSA id
+	t82sm3852062lfe.14.2015.12.12.00.36.43 for <grub-devel@gnu.org>
+	(version=TLSv1/SSLv3 cipher=OTHER);
+	Sat, 12 Dec 2015 00:36:43 -0800 (PST)
+Subject: Re: Grub get and set efi variables
+To: grub-devel@gnu.org
 References: <CAA0a8nXjwS-uRZnTsVL4_-k_N=_USkJ+_19SJrv8Wic6HdmWvg@mail.gmail.com>
-	<CAKCeAn8DGnLv41=06=mQ7kA0wp=E7_nRWKq9TK7Hf16PB4M_iA@mail.gmail.com>
-	<CAA0a8nUtS1TQBPpY2qaRfz3KmrwSFWZJDCWBCu9rAXn424E4oQ@mail.gmail.com>
 	<563999B9.7020108@gmail.com>
 	<CAKCeAn-6deosYohUDGnwR6JimC7YWhOzFJi=ovyJ=14GJn2QeA@mail.gmail.com>
 	<CALrw=nFgzf9Ymbrm2S7LHy2R_2h+xP2X8pibc9CjGZ=VSnd+fw@mail.gmail.com>
@@ -56,14 +49,18 @@ References: <CAA0a8nXjwS-uRZnTsVL4_-k_N=_USkJ+_19SJrv8Wic6HdmWvg@mail.gmail.com>
 	<CALrw=nHWeMHCDWknbQU=_K7qNxGQPkEcdA2GOnjSXW-VFqYEfQ@mail.gmail.com>
 	<56607141.8030209@gmail.com>
 	<CALrw=nE-SJT=+z-TBJ5_+sEwwKX4MbsEtY_QLGvWo03YihgC0g@mail.gmail.com>
-Date: Wed, 9 Dec 2015 14:42:10 +0000
-Message-ID: <CALrw=nE_BqWCE46xvTNMbdcUYzJkpYmSt70KTP55S61wjMuBAw@mail.gmail.com>
-Subject: Re: Grub get and set efi variables
-From: Ignat Korchagin <ignat@cloudflare.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
+From: Andrei Borzenkov <arvidjaar@gmail.com>
+X-Enigmail-Draft-Status: N1110
+Message-ID: <566BDC9A.2080501@gmail.com>
+Date: Sat, 12 Dec 2015 11:36:42 +0300
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
+	Thunderbird/38.4.0
+MIME-Version: 1.0
+In-Reply-To: <CALrw=nE-SJT=+z-TBJ5_+sEwwKX4MbsEtY_QLGvWo03YihgC0g@mail.gmail.com>
 Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2607:f8b0:400d:c04::22a
+X-Received-From: 2a00:1450:4010:c07::229
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -76,30 +73,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 09 Dec 2015 14:42:15 -0000
+X-List-Received-Date: Sat, 12 Dec 2015 08:36:53 -0000
 
-Is this still considered?
-
-On Thu, Dec 3, 2015 at 5:19 PM, Ignat Korchagin <ignat@cloudflare.com> wrote:
+03.12.2015 20:19, Ignat Korchagin пишет:
 >> This should be grub_strcmp everywhere, there is no reason to use grub_strncmp.
 > Yes, you are right. Please, find updated patch below
->
+> 
 >> I believe it should be "content" (without final `s') but English is not native
 > Mine not as well, but asked my native colleagues and they confirmed
 > "contents". Also this aligns with Google search.
->
+> 
 >> Could you also add documentation part for it?
 > Yes, sure. Could you give me a hint how the project handles
 > documentation? I didn't find the overall module descriptions, but,
 > maybe, I didn't look very well :)
->
+> 
+
+Documentation is maintained in texinfo format in doc/grub.texi. It is
+lacking, but there is list of available commands with index, so just
+adding it would be good. It should ideally be a bit more verbose
+(examples are welcome) than usage printed at run time.
+
 > diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
 > index 0cc40bb..aa7b927 100644
 > --- a/grub-core/Makefile.core.def
 > +++ b/grub-core/Makefile.core.def
 > @@ -735,6 +735,12 @@ module = {
 >  };
->
+> 
 >  module = {
 > +  name = efivar;
 > +  efi = commands/efi/efivar.c;
@@ -150,6 +151,14 @@ On Thu, Dec 3, 2015 at 5:19 PM, Ignat Korchagin <ignat@cloudflare.com> wrote:
 > +static const struct grub_arg_option options[] = {
 > +  {"format", 'f', GRUB_ARG_OPTION_OPTIONAL, N_("Parse EFI_VAR in
 > specific format (hex, uint8, ascii, dump). Default: hex."),
+
+Do we really need unit8 at all? "hex" already provides exactly the same
+functionality, not? Do you think there are cases when uint8 is really
+required?
+
+If we remove unit8, this becomes really "Display EFI_VAR" not "Parse
+EFI_VAR", as no parsing really happens.
+
 > N_("FORMAT"), ARG_TYPE_STRING},
 > +  {"set", 's', GRUB_ARG_OPTION_OPTIONAL, N_("Save parsed result to
 > environment variable (does not work with dump)."), N_("ENV_VAR"),
@@ -279,6 +288,9 @@ On Thu, Dec 3, 2015 at 5:19 PM, Ignat Korchagin <ignat@cloudflare.com> wrote:
 > +        {
 > +          status = grub_error (GRUB_ERR_OUT_OF_MEMORY, N_("out of memory"));
 > +          break;
+
+goto err; see below
+
 > +        }
 > +
 > +      ptr = env_var;
@@ -296,6 +308,10 @@ On Thu, Dec 3, 2015 at 5:19 PM, Ignat Korchagin <ignat@cloudflare.com> wrote:
 > +          break;
 > +        }
 > +      grub_snprintf (env_var, 4, "%u", *((grub_uint8_t *)efi_var));
+
+Assuming uint8 remains - should not you check that variable size is
+exactly 1 byte in this case?
+
 > +      break;
 > +
 > +    case EFI_VAR_HEX:
@@ -304,6 +320,9 @@ On Thu, Dec 3, 2015 at 5:19 PM, Ignat Korchagin <ignat@cloudflare.com> wrote:
 > +        {
 > +          status = grub_error (GRUB_ERR_OUT_OF_MEMORY, N_("out of memory"));
 > +          break;
+
+goto err
+
 > +        }
 > +      for (i = 0; i < efi_var_size; i++)
 > +        grub_snprintf (env_var + (i * 2), 3, "%02x", ((grub_uint8_t
@@ -324,6 +343,9 @@ On Thu, Dec 3, 2015 at 5:19 PM, Ignat Korchagin <ignat@cloudflare.com> wrote:
 > +    default:
 > +      status = grub_error (GRUB_ERR_BUG, N_("should not happen (bug
 > in module?)"));
+
+goto err
+
 > +  }
 > +
 > +  if (efi_type != EFI_VAR_DUMP)
@@ -337,6 +359,9 @@ On Thu, Dec 3, 2015 at 5:19 PM, Ignat Korchagin <ignat@cloudflare.com> wrote:
 > +        }
 > +    }
 > +
+
+In OOM case you access NULL pointer here.
+
 > +err:
 > +
 > +  if (env_var)
@@ -345,6 +370,9 @@ On Thu, Dec 3, 2015 at 5:19 PM, Ignat Korchagin <ignat@cloudflare.com> wrote:
 > +  if (efi_var)
 > +    grub_free (efi_var);
 > +
+
+grub_free already checks for NULL, no need to do it extra.
+
 > +  return status;
 > +}
 > +
@@ -363,4 +391,11 @@ On Thu, Dec 3, 2015 at 5:19 PM, Ignat Korchagin <ignat@cloudflare.com> wrote:
 > +  if (cmd)
 > +    grub_unregister_extcmd (cmd);
 > +}
+> 
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+> 
+
 
