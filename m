@@ -1,54 +1,68 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1a8OUn-0007QV-Oh
-	for mharc-grub-devel@gnu.org; Mon, 14 Dec 2015 03:28:37 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:51872)
+	id 1a8Qzb-00050E-Of
+	for mharc-grub-devel@gnu.org; Mon, 14 Dec 2015 06:08:35 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:34318)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1a8OUl-0007QM-0r
-	for grub-devel@gnu.org; Mon, 14 Dec 2015 03:28:36 -0500
+	(envelope-from <ignat@cloudflare.com>) id 1a8QzX-0004zZ-8s
+	for grub-devel@gnu.org; Mon, 14 Dec 2015 06:08:32 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1a8OUf-0007LI-W8
-	for grub-devel@gnu.org; Mon, 14 Dec 2015 03:28:34 -0500
-Received: from mail-lf0-x234.google.com ([2a00:1450:4010:c07::234]:35177)
+	(envelope-from <ignat@cloudflare.com>) id 1a8QzV-00023H-Je
+	for grub-devel@gnu.org; Mon, 14 Dec 2015 06:08:31 -0500
+Received: from mail-qk0-x236.google.com ([2607:f8b0:400d:c09::236]:34278)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1a8OUf-0007L2-Kx
-	for grub-devel@gnu.org; Mon, 14 Dec 2015 03:28:29 -0500
-Received: by lfdl133 with SMTP id l133so113692214lfd.2
-	for <grub-devel@gnu.org>; Mon, 14 Dec 2015 00:28:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=subject:to:references:from:message-id:date:user-agent:mime-version
-	:in-reply-to:content-type:content-transfer-encoding;
-	bh=hfF9EiPAP9V1ixHQssgtOHGr2DZ6gAR9a0V9CENx/Ic=;
-	b=E/1Pl8BwIxBtWgvwKCLWAtlGRNqpqFRyOKM9j6KcGrG2eCf4yHHTAb3GYBLbcOtCYo
-	VWg9SwiLJ/h0scDVJcxBuqsaxjDPjbnVscbYo1qz+twePQgOO1MPsSg9MNvCxgp5luBO
-	xEk+v9/9o+YP5RZ8MoK6POBhEb/Rea5rJIWEV5B1TsGttPP2Hk02RhzVu5R0sA8UmUrq
-	EjPnIp3CocMGPPmLKQxdUCu9RrXl1uP0kbR/QX3tQwALcO4ib7Ub2QPOHjt7sNpTgBkp
-	/c2p9fnLG8MbC2TVE+OjczMIil0Yd5SlP/W+2nMwIK8WJPsFPz5rM7I40I1GRt2lSH66
-	K0KQ==
-X-Received: by 10.25.153.146 with SMTP id b140mr12521006lfe.33.1450081708596; 
-	Mon, 14 Dec 2015 00:28:28 -0800 (PST)
-Received: from [192.168.1.41] (ppp91-76-25-247.pppoe.mtu-net.ru.
-	[91.76.25.247]) by smtp.gmail.com with ESMTPSA id
-	ui5sm2314206lbc.12.2015.12.14.00.28.27
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Mon, 14 Dec 2015 00:28:27 -0800 (PST)
-Subject: Re: [PATCH v3] F2FS support
-To: The development of GNU GRUB <grub-devel@gnu.org>,
-	linux-f2fs-devel@lists.sourceforge.net
-References: <1427185140-41120-1-git-send-email-jaegeuk@kernel.org>
-	<20150403224908.GB25673@jaegeuk-mac02.mot.com>
-	<20151119212824.GA11666@jaegeuk.local>
-From: Andrei Borzenkov <arvidjaar@gmail.com>
-X-Enigmail-Draft-Status: N1110
-Message-ID: <566E7DAA.4010202@gmail.com>
-Date: Mon, 14 Dec 2015 11:28:26 +0300
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
-	Thunderbird/38.4.0
+	(envelope-from <ignat@cloudflare.com>) id 1a8QzV-00023D-EG
+	for grub-devel@gnu.org; Mon, 14 Dec 2015 06:08:29 -0500
+Received: by qkdp187 with SMTP id p187so129080675qkd.1
+	for <grub-devel@gnu.org>; Mon, 14 Dec 2015 03:08:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=cloudflare.com; s=google;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type; bh=1t68FIYVOdMGyZuFsP5+bhLnPqJ9yXe5LS5IYhJOWOc=;
+	b=FTx5QDQCx6FYyOm3nv7W4PMYA3OgZaNoBnDwypClkTD989rxtaLBzEKTLXIn6YZqhN
+	S1+NI3lgZncrpq0gYhi/5vPSIU06+wrHu8tZ6cOb8QqasiUIcew3Q2Zu7/jWgUmxjl6X
+	lFGuSkKyfRQlkXDA5OFCYBpXsbdTFsD2JUmYs=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20130820;
+	h=x-gm-message-state:mime-version:in-reply-to:references:date
+	:message-id:subject:from:to:content-type;
+	bh=1t68FIYVOdMGyZuFsP5+bhLnPqJ9yXe5LS5IYhJOWOc=;
+	b=EWwaLpnui0IzPpYVrmi6HMSPZAC5yMBB4/dhOx20wujSOdrGR27kINsftHSzw7N2P0
+	OUVg/HXv4hTrJtCR72u3u6Sh3rlB9D65KBqcfji1l2wo2XheXLJdVEFFZ2Y06Lef1ISO
+	m7JTDG1CGdcsSlbTgrqutv5LV8f7LvWtrW8ImvDOyMiKgRcORhF4dfSEb9cokUQP9M1c
+	Ie1tPhq66m1zlL/cvtOZaXbkWAHLRAIsQomARILVEHEUExOCX1eSPwvfdt1EwvCoyZME
+	JlfwLT8PUXJB4Gq2YfrCtQNcO4jAoGu/PgcKjD7aCdH/xQq3KGODLyWL4IauvuHTxF7D
+	rAmA==
+X-Gm-Message-State: ALoCoQm/R1Nux+iPRXoSno/+bo43Bu1jh3LjFW8udj3ZDBuf4La4wcuPa5OW3VmsToE9XgrPVr7XTt1RpQfSsmk2FaC57mmNVjmMXvF/vwt8lh05MmIkYlk=
 MIME-Version: 1.0
-In-Reply-To: <20151119212824.GA11666@jaegeuk.local>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
+X-Received: by 10.129.158.15 with SMTP id v15mr7458741ywg.236.1450091308864;
+	Mon, 14 Dec 2015 03:08:28 -0800 (PST)
+Received: by 10.129.73.19 with HTTP; Mon, 14 Dec 2015 03:08:28 -0800 (PST)
+In-Reply-To: <566BDC9A.2080501@gmail.com>
+References: <CAA0a8nXjwS-uRZnTsVL4_-k_N=_USkJ+_19SJrv8Wic6HdmWvg@mail.gmail.com>
+	<563999B9.7020108@gmail.com>
+	<CAKCeAn-6deosYohUDGnwR6JimC7YWhOzFJi=ovyJ=14GJn2QeA@mail.gmail.com>
+	<CALrw=nFgzf9Ymbrm2S7LHy2R_2h+xP2X8pibc9CjGZ=VSnd+fw@mail.gmail.com>
+	<5643845E.9060204@gmail.com>
+	<CALrw=nHa3ZHLeeNd0FzYRAqFDLgD8_R0GQsspTnB-CFHjdDNMQ@mail.gmail.com>
+	<CALrw=nE39PP7D1N-E=FceMdKy7K7Z=kfgG2Trcfjg-CQw6DP5A@mail.gmail.com>
+	<5646B275.5040707@gmail.com> <56586384.1030504@gmail.com>
+	<CALrw=nF5-e62xHQq7NByUUNsPi7iv4EqYc=qUF4VCf=4NJd8nw@mail.gmail.com>
+	<565ABE97.5060109@gmail.com>
+	<CALrw=nFBWQvSUmKXSLV5HSqtu1xQmbxsZgBk+mYXTgzVQk4aMA@mail.gmail.com>
+	<CAA91j0X8f5pcMwha3OmW4ca9gMY53PcuT7szHr088Jt2QKW_0A@mail.gmail.com>
+	<CAEaD8JMO4S5oti15hOSu=VyiWkgpLs7Jqfu05WW0-5cybnuVUw@mail.gmail.com>
+	<CALrw=nHWeMHCDWknbQU=_K7qNxGQPkEcdA2GOnjSXW-VFqYEfQ@mail.gmail.com>
+	<56607141.8030209@gmail.com>
+	<CALrw=nE-SJT=+z-TBJ5_+sEwwKX4MbsEtY_QLGvWo03YihgC0g@mail.gmail.com>
+	<566BDC9A.2080501@gmail.com>
+Date: Mon, 14 Dec 2015 11:08:28 +0000
+Message-ID: <CALrw=nG=kwocgK60UPXz8T7F_8b12ngas_TuSm6vFoZdZJ7p=w@mail.gmail.com>
+Subject: Re: Grub get and set efi variables
+From: Ignat Korchagin <ignat@cloudflare.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset=UTF-8
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2a00:1450:4010:c07::234
+X-Received-From: 2607:f8b0:400d:c09::236
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -61,145 +75,309 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 14 Dec 2015 08:28:36 -0000
+X-List-Received-Date: Mon, 14 Dec 2015 11:08:32 -0000
 
-20.11.2015 00:28, Jaegeuk Kim пишет:
-> Hello,
-> 
-> Change log from v2:
->  o Enhance the code quality suggested by Andrei
-> 
-> Sorry for the long delay.
-> Could you please check this patch?
-> 
-> Thank you so much,
-> 
+> Assuming uint8 remains - should not you check that variable size is exactly 1 byte in this case?
+There are reports of a buggy firmware returning 4 bytes size for uint8
+variables, however did not encounter them myself.
 
-Thank you for continuing to work on it!
-
+> Do we really need unit8 at all? "hex" already provides exactly the same functionality, not? Do you think there are cases when uint8 is really required?
+Well, when checking for SecureBoot variable in grub configuration file
+hex mode makes it look weird and creates a point of confusion. For
+example to check if SecureBoot (suppose the result of the our command
+is stored in secure_boot env variable in hex mode) is enabled one
+should write:
+if [ secure_boot = "01" ]
+...
+uint8 just allows to do a more straightforward config
+if [ secure_boot = 1] - this case would be false for hex mode -
+possible security breach
 ...
 
-> +
-> +static inline int
-> +grub_generic_test_bit (int nr, const grub_uint32_t *addr)
-> +{
-> +  return 1UL & (addr[nr / 32] >> (nr & 31));
-> +}
-> +
+Added goto err in the module as pointed, see patch below. I will do a
+follow-up patch for documentation once we get this confirmed.
 
-As already discussed this code is wrong on big-endian platform. On-disk
-bitmap is little-endian and kernel explicitly uses test_bit_le() here.
+diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
+index 0cc40bb..aa7b927 100644
+--- a/grub-core/Makefile.core.def
++++ b/grub-core/Makefile.core.def
+@@ -735,6 +735,12 @@ module = {
+ };
 
-> +static inline char *
-> +__inline_addr (struct grub_f2fs_inode *inode)
-> +{
-> +  return (char *)&inode->i_addr[1];
-> +}
-> +
-> +static inline grub_uint64_t
-> +grub_f2fs_file_size (struct grub_f2fs_inode *inode)
-> +{
-> +  return grub_le_to_cpu64 (inode->i_size);
-> +}
-> +
-> +static inline grub_uint32_t
-> +__start_cp_addr (struct grub_f2fs_data *data)
-> +{
-> +  struct grub_f2fs_checkpoint *ckpt = &data->ckpt;
-> +  grub_uint64_t ckpt_version = grub_le_to_cpu64 (ckpt->checkpoint_ver);
-> +  grub_uint32_t start_addr = data->cp_blkaddr;
-> +
-> +  if (!(ckpt_version & 1))
-
-This can use grub_cpu_to_le64_compile_time (1)
-
-...
-
-> +static inline int
-> +grub_f2fs_test_bit (grub_uint32_t nr, const char *p)
-> +{
-> +  int mask;
-> +
-> +  p += (nr >> 3);
-> +  mask = 1 << (7 - (nr & 0x07));
-> +  return (mask & *p) != 0;
-
-This is really just "return mask & *p".
-
-> +}
-> +
-> +static int
-> +grub_f2fs_sanity_check_sb (struct grub_f2fs_superblock *sb)
-> +{
-> +  grub_uint32_t log_sectorsize, log_sectors_per_block;
-> +
-> +  if (sb->magic != grub_cpu_to_le32_compile_time (F2FS_SUPER_MAGIC))
-> +    return -1;
-> +
-> +  if (sb->log_blocksize != grub_cpu_to_le32_compile_time (F2FS_BLK_BITS))
-> +    return -1;
-> +
-> +  log_sectorsize = grub_le_to_cpu32 (sb->log_sectorsize);
-> +  log_sectors_per_block = grub_le_to_cpu32 (sb->log_sectors_per_block);
-> +
-> +  if (log_sectorsize > F2FS_MAX_LOG_SECTOR_SIZE)
-> +    return -1;
-> +
-> +  if (log_sectorsize < F2FS_MIN_LOG_SECTOR_SIZE)
-> +    return -1;
-> +
-> +  if (log_sectors_per_block + log_sectorsize != F2FS_MAX_LOG_SECTOR_SIZE)
-
-This sounds like it should actually be F2FS_BLK_BITS; at least assuming
-that F2FS_MAX_LOG_SECTOR_SIZE may differ from F2FS_BLK_BITS.
-
-...
-
-> +
-> +static grub_ssize_t
-> +grub_f2fs_read_file (grub_fshelp_node_t node,
-> +		grub_disk_read_hook_t read_hook, void *read_hook_data,
-> +		grub_off_t pos, grub_size_t len, char *buf)
-> +{
-> +  struct grub_f2fs_inode *inode = &node->inode.i;
-> +  grub_off_t filesize = grub_f2fs_file_size (inode);
-> +  char *inline_addr = __inline_addr (inode);
-> +
-> +  if (inode->i_inline & F2FS_INLINE_DATA)
-> +    {
-> +      if (pos > filesize || filesize > MAX_INLINE_DATA)
-> +        {
-> +          grub_error (GRUB_ERR_BAD_FS, "corrupted inline_data: need fsck");
-
-
-Sorry for confusion, my fault. pos > filesize was OK, but filesize >
-MAX_INLINE_DATA not.
-
-...
-
-> +
-> +/* TODO: mkfs.f2fs stores label in a wrong way. Should be fixed. */
-> +static void
-> +grub_f2fs_unicode_to_ascii (grub_uint8_t *out_buf, grub_uint16_t *in_buf)
-> +{
-> +  grub_uint16_t *pchTempPtr = in_buf;
-> +  grub_uint8_t *pwTempPtr = out_buf;
-> +
-> +  while (*pchTempPtr != '\0')
-> +    {
-> +      *pwTempPtr = (grub_uint8_t) *pchTempPtr;
-> +      pchTempPtr++;
-> +      pwTempPtr++;
-> +    }
-> +  *pwTempPtr = '\0';
-> +  return;
-> +}
-
-Sorry, I do not see how it can work on both big and little endian
-platforms. What byte order is used for on-disk label? Why cannot you use
-grub_utf16_to_utf8 as I asked last time?
-
-Also please add bundary check, do not rely on correct content.
-
-
+ module = {
++  name = efivar;
++  efi = commands/efi/efivar.c;
++  enable = efi;
++};
++
++module = {
+   name = blocklist;
+   common = commands/blocklist.c;
+ };
+diff --git a/grub-core/commands/efi/efivar.c b/grub-core/commands/efi/efivar.c
+new file mode 100644
+index 0000000..7f5a957
+--- /dev/null
++++ b/grub-core/commands/efi/efivar.c
+@@ -0,0 +1,251 @@
++/* efivar.c - Read EFI global variables. */
++/*
++ *  GRUB  --  GRand Unified Bootloader
++ *  Copyright (C) 2015 Free Software Foundation, Inc.
++ *  Copyright (C) 2015 CloudFlare, Inc.
++ *
++ *  GRUB is free software: you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published by
++ *  the Free Software Foundation, either version 3 of the License, or
++ *  (at your option) any later version.
++ *
++ *  GRUB is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ *  GNU General Public License for more details.
++ *
++ *  You should have received a copy of the GNU General Public License
++ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
++ */
++
++#include <grub/types.h>
++#include <grub/mm.h>
++#include <grub/misc.h>
++#include <grub/efi/api.h>
++#include <grub/efi/efi.h>
++#include <grub/extcmd.h>
++#include <grub/env.h>
++#include <grub/lib/hexdump.h>
++
++GRUB_MOD_LICENSE ("GPLv3+");
++
++static const struct grub_arg_option options[] = {
++  {"format", 'f', GRUB_ARG_OPTION_OPTIONAL, N_("Parse EFI_VAR in
+specific format (hex, uint8, ascii, raw, dump). Default: hex."),
+N_("FORMAT"), ARG_TYPE_STRING},
++  {"set", 's', GRUB_ARG_OPTION_OPTIONAL, N_("Save parsed result to
+environment variable (does not work with dump)."), N_("ENV_VAR"),
+ARG_TYPE_STRING},
++  {0, 0, 0, 0, 0, 0}
++};
++
++enum efi_var_type
++  {
++    EFI_VAR_ASCII = 0,
++    EFI_VAR_RAW,
++    EFI_VAR_UINT8,
++    EFI_VAR_HEX,
++    EFI_VAR_DUMP,
++    EFI_VAR_INVALID = -1
++  };
++
++static enum efi_var_type
++parse_efi_var_type (const char *type)
++{
++  if (!grub_strncmp (type, "ascii", sizeof("ascii")))
++    return EFI_VAR_ASCII;
++
++  if (!grub_strncmp (type, "raw", sizeof("raw")))
++    return EFI_VAR_ASCII;
++
++  if (!grub_strncmp (type, "uint8", sizeof("uint8")))
++    return EFI_VAR_UINT8;
++
++  if (!grub_strncmp (type, "hex", sizeof("hex")))
++    return EFI_VAR_HEX;
++
++  if (!grub_strncmp (type, "dump", sizeof("dump")))
++    return EFI_VAR_DUMP;
++
++  return EFI_VAR_INVALID;
++}
++
++static int
++grub_print_ascii (char *str, char c)
++{
++  if (grub_iscntrl (c))
++  {
++    switch (c)
++      {
++        case '\0':
++          str[0] = '\\';
++          str[1] = '0';
++          return 2;
++
++        case '\a':
++          str[0] = '\\';
++          str[1] = 'a';
++          return 2;
++
++        case '\b':
++          str[0] = '\\';
++          str[1] = 'b';
++          return 2;
++
++        case '\f':
++          str[0] = '\\';
++          str[1] = 'f';
++          return 2;
++
++        case '\n':
++          str[0] = '\\';
++          str[1] = 'n';
++          return 2;
++
++        case '\r':
++          str[0] = '\\';
++          str[1] = 'r';
++          return 2;
++
++        case '\t':
++          str[0] = '\\';
++          str[1] = 't';
++          return 2;
++
++        case '\v':
++          str[0] = '\\';
++          str[1] = 'v';
++          return 2;
++
++        default:
++          str[0] = '.'; /* as in hexdump -C */
++          return 1;
++      }
++  }
++
++  str[0] = c;
++  return 1;
++}
++
++static grub_err_t
++grub_cmd_get_efi_var (struct grub_extcmd_context *ctxt,
++  int argc, char **args)
++{
++  struct grub_arg_list *state = ctxt->state;
++  grub_err_t status;
++  void *efi_var = NULL;
++  grub_size_t efi_var_size = 0;
++  enum efi_var_type efi_type = EFI_VAR_HEX;
++  grub_efi_guid_t global = GRUB_EFI_GLOBAL_VARIABLE_GUID;
++  char *env_var = NULL;
++  grub_size_t i;
++  char *ptr;
++
++  if (1 != argc)
++    return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("one argument expected"));
++
++  if (state[0].set)
++    efi_type = parse_efi_var_type (state[0].arg);
++
++  if (EFI_VAR_INVALID == efi_type)
++    return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("invalid format specifier"));
++
++  efi_var = grub_efi_get_variable (args[0], &global, &efi_var_size);
++  if (!efi_var || !efi_var_size)
++    {
++      status = grub_error (GRUB_ERR_READ_ERROR, N_("cannot read variable"));
++      goto err;
++    }
++
++  switch (efi_type)
++  {
++    case EFI_VAR_ASCII:
++      env_var = grub_malloc (efi_var_size * 2 + 1);
++      if (!env_var)
++        {
++          status = grub_error (GRUB_ERR_OUT_OF_MEMORY, N_("out of memory"));
++          goto err;
++        }
++
++      ptr = env_var;
++
++      for (i = 0; i < efi_var_size; i++)
++        ptr += grub_print_ascii (ptr, ((const char *)efi_var)[i]);
++      *ptr = '\0';
++      break;
++
++    case EFI_VAR_RAW:
++      env_var = grub_malloc (efi_var_size + 1);
++      if (!env_var)
++        {
++          status = grub_error (GRUB_ERR_OUT_OF_MEMORY, N_("out of memory"));
++          goto err;
++        }
++      grub_memcpy (env_var, efi_var, efi_var_size);
++      env_var[efi_var_size] = '\0';
++      break;
++
++    case EFI_VAR_UINT8:
++      env_var = grub_malloc (4);
++      if (!env_var)
++        {
++          status = grub_error (GRUB_ERR_OUT_OF_MEMORY, N_("out of memory"));
++          goto err;
++        }
++      grub_snprintf (env_var, 4, "%u", *((grub_uint8_t *)efi_var));
++      break;
++
++    case EFI_VAR_HEX:
++      env_var = grub_malloc (efi_var_size * 2 + 1);
++      if (!env_var)
++        {
++          status = grub_error (GRUB_ERR_OUT_OF_MEMORY, N_("out of memory"));
++          goto err;
++        }
++      for (i = 0; i < efi_var_size; i++)
++        grub_snprintf (env_var + (i * 2), 3, "%02x", ((grub_uint8_t
+*)efi_var)[i]);
++      break;
++
++    case EFI_VAR_DUMP:
++      if (state[1].set)
++        status = grub_error (GRUB_ERR_BAD_ARGUMENT, N_("cannot set
+variable with dump format specifier"));
++      else
++        {
++          hexdump (0, (char *)efi_var, efi_var_size);
++          status = GRUB_ERR_NONE;
++        }
++      break;
++
++    default:
++      status = grub_error (GRUB_ERR_BUG, N_("should not happen (bug
+in module?)"));
++      goto err;
++  }
++
++  if (efi_type != EFI_VAR_DUMP)
++    {
++      if (state[1].set)
++        status = grub_env_set (state[1].arg, env_var);
++      else
++        {
++          grub_printf ("%s\n", (const char *)env_var);
++          status = GRUB_ERR_NONE;
++        }
++    }
++
++err:
++
++  grub_free (env_var);
++  grub_free (efi_var);
++
++  return status;
++}
++
++static grub_extcmd_t cmd = NULL;
++
++GRUB_MOD_INIT (efivar)
++{
++  cmd = grub_register_extcmd ("get_efivar", grub_cmd_get_efi_var, 0,
+N_("[-f FORMAT] [-s ENV_VAR] EFI_VAR"),
++ N_("Read EFI variable and print it or save its contents to
+environment variable."), options);
++}
++
++GRUB_MOD_FINI (efivar)
++{
++  if (cmd)
++    grub_unregister_extcmd (cmd);
++}
 
