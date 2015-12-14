@@ -1,66 +1,50 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1a7ffi-0001fT-A1
-	for mharc-grub-devel@gnu.org; Sat, 12 Dec 2015 03:36:54 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:33609)
+	id 1a8HD9-00088J-4n
+	for mharc-grub-devel@gnu.org; Sun, 13 Dec 2015 19:41:55 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:60418)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1a7fff-0001fE-Bz
-	for grub-devel@gnu.org; Sat, 12 Dec 2015 03:36:53 -0500
+	(envelope-from <elliott@hpe.com>) id 1a8HD7-00088B-Ck
+	for grub-devel@gnu.org; Sun, 13 Dec 2015 19:41:54 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1a7ffa-0001ST-BT
-	for grub-devel@gnu.org; Sat, 12 Dec 2015 03:36:51 -0500
-Received: from mail-lf0-x229.google.com ([2a00:1450:4010:c07::229]:35616)
+	(envelope-from <elliott@hpe.com>) id 1a8HD4-0000NL-4q
+	for grub-devel@gnu.org; Sun, 13 Dec 2015 19:41:53 -0500
+Received: from g4t3426.houston.hp.com ([15.201.208.54]:34770)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1a7ffZ-0001SN-Vp
-	for grub-devel@gnu.org; Sat, 12 Dec 2015 03:36:46 -0500
-Received: by lfdl133 with SMTP id l133so92062678lfd.2
-	for <grub-devel@gnu.org>; Sat, 12 Dec 2015 00:36:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=subject:to:references:from:message-id:date:user-agent:mime-version
-	:in-reply-to:content-type:content-transfer-encoding;
-	bh=qhiGfMlNHJcCkwBx3EZahwLAv/0Ds1z+wDqWtioGPKg=;
-	b=S2kBcQ+Cf/q9z0JqaAXt+wrvIW471mtypyVUA6bOztckBnbrD2F/J5acw5fPJ3dldk
-	HVsmXz/1aIR1H51Ze99WGR9J9qkZZzUQKRPfWUhg7Q0u6zZi762so+vLPBVubMbx+a6G
-	BcB33ifUzOf63MHocQdnRPi2yMgKpK7bXCl9JJ0vZ1Liztn1CPdltW8pAZcJf6ZZUR2e
-	98m4ql70JVQAnLXY5HAY31cwD8Ecq70zjOzfB1P0AI2yvN8XIURgJx0c7PjVXv7LYLKu
-	K+r1juv44Au24NuwY0ZQcqu4Rkl1zt+0rYvFHw7Uj/+WvEVrWOiuq1n8ZFff1p8amVtU
-	fRTg==
-X-Received: by 10.25.166.15 with SMTP id p15mr8386499lfe.128.1449909405008;
-	Sat, 12 Dec 2015 00:36:45 -0800 (PST)
-Received: from [192.168.1.41] (ppp91-76-25-247.pppoe.mtu-net.ru.
-	[91.76.25.247]) by smtp.gmail.com with ESMTPSA id
-	t82sm3852062lfe.14.2015.12.12.00.36.43 for <grub-devel@gnu.org>
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Sat, 12 Dec 2015 00:36:43 -0800 (PST)
-Subject: Re: Grub get and set efi variables
-To: grub-devel@gnu.org
-References: <CAA0a8nXjwS-uRZnTsVL4_-k_N=_USkJ+_19SJrv8Wic6HdmWvg@mail.gmail.com>
-	<563999B9.7020108@gmail.com>
-	<CAKCeAn-6deosYohUDGnwR6JimC7YWhOzFJi=ovyJ=14GJn2QeA@mail.gmail.com>
-	<CALrw=nFgzf9Ymbrm2S7LHy2R_2h+xP2X8pibc9CjGZ=VSnd+fw@mail.gmail.com>
-	<5643845E.9060204@gmail.com>
-	<CALrw=nHa3ZHLeeNd0FzYRAqFDLgD8_R0GQsspTnB-CFHjdDNMQ@mail.gmail.com>
-	<CALrw=nE39PP7D1N-E=FceMdKy7K7Z=kfgG2Trcfjg-CQw6DP5A@mail.gmail.com>
-	<5646B275.5040707@gmail.com> <56586384.1030504@gmail.com>
-	<CALrw=nF5-e62xHQq7NByUUNsPi7iv4EqYc=qUF4VCf=4NJd8nw@mail.gmail.com>
-	<565ABE97.5060109@gmail.com>
-	<CALrw=nFBWQvSUmKXSLV5HSqtu1xQmbxsZgBk+mYXTgzVQk4aMA@mail.gmail.com>
-	<CAA91j0X8f5pcMwha3OmW4ca9gMY53PcuT7szHr088Jt2QKW_0A@mail.gmail.com>
-	<CAEaD8JMO4S5oti15hOSu=VyiWkgpLs7Jqfu05WW0-5cybnuVUw@mail.gmail.com>
-	<CALrw=nHWeMHCDWknbQU=_K7qNxGQPkEcdA2GOnjSXW-VFqYEfQ@mail.gmail.com>
-	<56607141.8030209@gmail.com>
-	<CALrw=nE-SJT=+z-TBJ5_+sEwwKX4MbsEtY_QLGvWo03YihgC0g@mail.gmail.com>
-From: Andrei Borzenkov <arvidjaar@gmail.com>
-X-Enigmail-Draft-Status: N1110
-Message-ID: <566BDC9A.2080501@gmail.com>
-Date: Sat, 12 Dec 2015 11:36:42 +0300
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
-	Thunderbird/38.4.0
+	(envelope-from <elliott@hpe.com>) id 1a8HD3-0000Mu-UE
+	for grub-devel@gnu.org; Sun, 13 Dec 2015 19:41:50 -0500
+Received: from G9W8456.americas.hpqcorp.net (g9w8456.houston.hp.com
+	[16.216.161.95])
+	(using TLSv1.2 with cipher AES256-SHA (256/256 bits))
+	(No client certificate requested)
+	by g4t3426.houston.hp.com (Postfix) with ESMTPS id 3696A54
+	for <grub-devel@gnu.org>; Mon, 14 Dec 2015 00:41:42 +0000 (UTC)
+Received: from G9W8456.americas.hpqcorp.net (2002:10d9:a0ef::10d9:a0ef) by
+	G9W8456.americas.hpqcorp.net (2002:10d9:a0ef::10d9:a0ef) with Microsoft
+	SMTP Server (TLS) id 15.0.1076.9; Mon, 14 Dec 2015 00:41:41 +0000
+Received: from G9W3617.americas.hpqcorp.net (16.216.186.52) by
+	G9W8456.americas.hpqcorp.net (16.216.161.95) with Microsoft SMTP Server
+	(TLS)
+	id 15.0.1076.9 via Frontend Transport; Mon, 14 Dec 2015 00:41:41 +0000
+Received: from G4W3202.americas.hpqcorp.net ([169.254.2.121]) by
+	G9W3617.americas.hpqcorp.net ([16.216.186.52]) with mapi id
+	14.03.0169.001; Mon, 14 Dec 2015 00:41:41 +0000
+From: "Elliott, Robert (Persistent Memory)" <elliott@hpe.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: [PATCH v2] Translate UEFI persistent memory type
+Thread-Topic: [PATCH v2] Translate UEFI persistent memory type
+Thread-Index: AdE2B7K5hmZroSMOTUe1EnoYDed87A==
+Date: Mon, 14 Dec 2015 00:41:40 +0000
+Message-ID: <94D0CD8314A33A4D9D801C0FE68B40295BE957F8@G4W3202.americas.hpqcorp.net>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach: yes
+X-MS-TNEF-Correlator: 
+x-originating-ip: [16.210.48.36]
+Content-Type: multipart/mixed;
+	boundary="_004_94D0CD8314A33A4D9D801C0FE68B40295BE957F8G4W3202americas_"
 MIME-Version: 1.0
-In-Reply-To: <CALrw=nE-SJT=+z-TBJ5_+sEwwKX4MbsEtY_QLGvWo03YihgC0g@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2a00:1450:4010:c07::229
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
+X-Received-From: 15.201.208.54
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -73,329 +57,192 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 12 Dec 2015 08:36:53 -0000
+X-List-Received-Date: Mon, 14 Dec 2015 00:41:54 -0000
 
-03.12.2015 20:19, Ignat Korchagin пишет:
->> This should be grub_strcmp everywhere, there is no reason to use grub_strncmp.
-> Yes, you are right. Please, find updated patch below
-> 
->> I believe it should be "content" (without final `s') but English is not native
-> Mine not as well, but asked my native colleagues and they confirmed
-> "contents". Also this aligns with Google search.
-> 
->> Could you also add documentation part for it?
-> Yes, sure. Could you give me a hint how the project handles
-> documentation? I didn't find the overall module descriptions, but,
-> maybe, I didn't look very well :)
-> 
+--_004_94D0CD8314A33A4D9D801C0FE68B40295BE957F8G4W3202americas_
+Content-Type: text/plain; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
 
-Documentation is maintained in texinfo format in doc/grub.texi. It is
-lacking, but there is list of available commands with index, so just
-adding it would be good. It should ideally be a bit more verbose
-(examples are welcome) than usage printed at run time.
+Per the thread:
+	grub causing NVDIMMs to be treated as normal memory
 
-> diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
-> index 0cc40bb..aa7b927 100644
-> --- a/grub-core/Makefile.core.def
-> +++ b/grub-core/Makefile.core.def
-> @@ -735,6 +735,12 @@ module = {
->  };
-> 
->  module = {
-> +  name = efivar;
-> +  efi = commands/efi/efivar.c;
-> +  enable = efi;
-> +};
-> +
-> +module = {
->    name = blocklist;
->    common = commands/blocklist.c;
->  };
-> diff --git a/grub-core/commands/efi/efivar.c b/grub-core/commands/efi/efivar.c
-> new file mode 100644
-> index 0000000..8acd0c2
-> --- /dev/null
-> +++ b/grub-core/commands/efi/efivar.c
-> @@ -0,0 +1,238 @@
-> +/* efivar.c - Read EFI global variables. */
-> +/*
-> + *  GRUB  --  GRand Unified Bootloader
-> + *  Copyright (C) 2015 Free Software Foundation, Inc.
-> + *  Copyright (C) 2015 CloudFlare, Inc.
-> + *
-> + *  GRUB is free software: you can redistribute it and/or modify
-> + *  it under the terms of the GNU General Public License as published by
-> + *  the Free Software Foundation, either version 3 of the License, or
-> + *  (at your option) any later version.
-> + *
-> + *  GRUB is distributed in the hope that it will be useful,
-> + *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-> + *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-> + *  GNU General Public License for more details.
-> + *
-> + *  You should have received a copy of the GNU General Public License
-> + *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-> + */
-> +
-> +#include <grub/types.h>
-> +#include <grub/mm.h>
-> +#include <grub/misc.h>
-> +#include <grub/efi/api.h>
-> +#include <grub/efi/efi.h>
-> +#include <grub/extcmd.h>
-> +#include <grub/env.h>
-> +#include <grub/lib/hexdump.h>
-> +
-> +GRUB_MOD_LICENSE ("GPLv3+");
-> +
-> +static const struct grub_arg_option options[] = {
-> +  {"format", 'f', GRUB_ARG_OPTION_OPTIONAL, N_("Parse EFI_VAR in
-> specific format (hex, uint8, ascii, dump). Default: hex."),
 
-Do we really need unit8 at all? "hex" already provides exactly the same
-functionality, not? Do you think there are cases when uint8 is really
-required?
+Robert Elliott (3):
+  Translate UEFI persistent memory type
+  efiemu: Handle all reserved UEFI memory map types the same way
+  Bump version to 2.03
 
-If we remove unit8, this becomes really "Display EFI_VAR" not "Parse
-EFI_VAR", as no parsing really happens.
+ NEWS                        | 20 ++++++++++++++++++++
+ configure.ac                |  2 +-
+ grub-core/commands/lsmmap.c |  2 ++
+ grub-core/efiemu/mm.c       |  2 +-
+ grub-core/mmap/efi/mmap.c   | 12 ++++++++++++
+ include/grub/efi/api.h      |  1 +
+ include/grub/memory.h       |  2 ++
+ 7 files changed, 39 insertions(+), 2 deletions(-)
 
-> N_("FORMAT"), ARG_TYPE_STRING},
-> +  {"set", 's', GRUB_ARG_OPTION_OPTIONAL, N_("Save parsed result to
-> environment variable (does not work with dump)."), N_("ENV_VAR"),
-> ARG_TYPE_STRING},
-> +  {0, 0, 0, 0, 0, 0}
-> +};
-> +
-> +enum efi_var_type
-> +  {
-> +    EFI_VAR_ASCII = 0,
-> +    EFI_VAR_UINT8,
-> +    EFI_VAR_HEX,
-> +    EFI_VAR_DUMP,
-> +    EFI_VAR_INVALID = -1
-> +  };
-> +
-> +static enum efi_var_type
-> +parse_efi_var_type (const char *type)
-> +{
-> +  if (!grub_strcmp (type, "ascii"))
-> +    return EFI_VAR_ASCII;
-> +
-> +  if (!grub_strcmp (type, "uint8"))
-> +    return EFI_VAR_UINT8;
-> +
-> +  if (!grub_strcmp (type, "hex"))
-> +    return EFI_VAR_HEX;
-> +
-> +  if (!grub_strcmp (type, "dump"))
-> +    return EFI_VAR_DUMP;
-> +
-> +  return EFI_VAR_INVALID;
-> +}
-> +
-> +static int
-> +grub_print_ascii (char *str, char c)
-> +{
-> +  if (grub_iscntrl (c))
-> +  {
-> +    switch (c)
-> +      {
-> +        case '\0':
-> +          str[0] = '\\';
-> +          str[1] = '0';
-> +          return 2;
-> +
-> +        case '\a':
-> +          str[0] = '\\';
-> +          str[1] = 'a';
-> +          return 2;
-> +
-> +        case '\b':
-> +          str[0] = '\\';
-> +          str[1] = 'b';
-> +          return 2;
-> +
-> +        case '\f':
-> +          str[0] = '\\';
-> +          str[1] = 'f';
-> +          return 2;
-> +
-> +        case '\n':
-> +          str[0] = '\\';
-> +          str[1] = 'n';
-> +          return 2;
-> +
-> +        case '\r':
-> +          str[0] = '\\';
-> +          str[1] = 'r';
-> +          return 2;
-> +
-> +        case '\t':
-> +          str[0] = '\\';
-> +          str[1] = 't';
-> +          return 2;
-> +
-> +        case '\v':
-> +          str[0] = '\\';
-> +          str[1] = 'v';
-> +          return 2;
-> +
-> +        default:
-> +          str[0] = '.'; /* as in hexdump -C */
-> +          return 1;
-> +      }
-> +  }
-> +
-> +  str[0] = c;
-> +  return 1;
-> +}
-> +
-> +static grub_err_t
-> +grub_cmd_get_efi_var (struct grub_extcmd_context *ctxt,
-> +  int argc, char **args)
-> +{
-> +  struct grub_arg_list *state = ctxt->state;
-> +  grub_err_t status;
-> +  void *efi_var = NULL;
-> +  grub_size_t efi_var_size = 0;
-> +  enum efi_var_type efi_type = EFI_VAR_HEX;
-> +  grub_efi_guid_t global = GRUB_EFI_GLOBAL_VARIABLE_GUID;
-> +  char *env_var = NULL;
-> +  grub_size_t i;
-> +  char *ptr;
-> +
-> +  if (1 != argc)
-> +    return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("one argument expected"));
-> +
-> +  if (state[0].set)
-> +    efi_type = parse_efi_var_type (state[0].arg);
-> +
-> +  if (EFI_VAR_INVALID == efi_type)
-> +    return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("invalid format specifier"));
-> +
-> +  efi_var = grub_efi_get_variable (args[0], &global, &efi_var_size);
-> +  if (!efi_var || !efi_var_size)
-> +    {
-> +      status = grub_error (GRUB_ERR_READ_ERROR, N_("cannot read variable"));
-> +      goto err;
-> +    }
-> +
-> +  switch (efi_type)
-> +  {
-> +    case EFI_VAR_ASCII:
-> +      env_var = grub_malloc (efi_var_size * 2 + 1);
-> +      if (!env_var)
-> +        {
-> +          status = grub_error (GRUB_ERR_OUT_OF_MEMORY, N_("out of memory"));
-> +          break;
+--=20
+2.4.3
 
-goto err; see below
+---
+Robert Elliott, HPE Persistent Memory
 
-> +        }
-> +
-> +      ptr = env_var;
-> +
-> +      for (i = 0; i < efi_var_size; i++)
-> +        ptr += grub_print_ascii (ptr, ((const char *)efi_var)[i]);
-> +      *ptr = '\0';
-> +      break;
-> +
-> +    case EFI_VAR_UINT8:
-> +      env_var = grub_malloc (4);
-> +      if (!env_var)
-> +        {
-> +          status = grub_error (GRUB_ERR_OUT_OF_MEMORY, N_("out of memory"));
-> +          break;
-> +        }
-> +      grub_snprintf (env_var, 4, "%u", *((grub_uint8_t *)efi_var));
 
-Assuming uint8 remains - should not you check that variable size is
-exactly 1 byte in this case?
 
-> +      break;
-> +
-> +    case EFI_VAR_HEX:
-> +      env_var = grub_malloc (efi_var_size * 2 + 1);
-> +      if (!env_var)
-> +        {
-> +          status = grub_error (GRUB_ERR_OUT_OF_MEMORY, N_("out of memory"));
-> +          break;
+--_004_94D0CD8314A33A4D9D801C0FE68B40295BE957F8G4W3202americas_
+Content-Type: application/octet-stream;
+	name="v2-0001-Translate-UEFI-persistent-memory-type.patch"
+Content-Description: v2-0001-Translate-UEFI-persistent-memory-type.patch
+Content-Disposition: attachment;
+	filename="v2-0001-Translate-UEFI-persistent-memory-type.patch"; size=3603;
+	creation-date="Mon, 14 Dec 2015 00:36:12 GMT";
+	modification-date="Mon, 14 Dec 2015 00:36:12 GMT"
+Content-Transfer-Encoding: base64
 
-goto err
+RnJvbSA2ZjllZDA3NjUxNjY2N2E0MjJjYmE3YzQyNmEzZjQzMmY2NWI0MjUzIE1vbiBTZXAgMTcg
+MDA6MDA6MDAgMjAwMQpGcm9tOiBSb2JlcnQgRWxsaW90dCA8ZWxsaW90dEBocGUuY29tPgpEYXRl
+OiBUaHUsIDMgRGVjIDIwMTUgMTE6Mzg6MzYgLTA2MDAKU3ViamVjdDogW1BBVENIIHYyIDEvM10g
+VHJhbnNsYXRlIFVFRkkgcGVyc2lzdGVudCBtZW1vcnkgdHlwZQpNSU1FLVZlcnNpb246IDEuMApD
+b250ZW50LVR5cGU6IHRleHQvcGxhaW47IGNoYXJzZXQ9VVRGLTgKQ29udGVudC1UcmFuc2Zlci1F
+bmNvZGluZzogOGJpdAoKRGVmaW5lCiogR1JVQl9FRklfUEVSU0lTVEVOVF9NRU1PUlkgKFVFRkkg
+bWVtb3J5IG1hcCB0eXBlIDE0KSBwZXIgVUVGSSAyLjUKKiBHUlVCX01FTU9SWV9QRVJTSVNURU5U
+IChFODIwIHR5cGUgNykgcGVyIEFDUEkgMy4wCiogR1JVQl9NRU1PUllfUEVSU0lTVEVOVF9MRUdB
+Q1kgKEU4MjAgdW5vZmZpY2lhbCB0eXBlIDEyKSBwZXIgQUNQSSAzLjAKCmFuZCB0cmFuc2xhdGUg
+R1JVQl9FRklfUEVSU0lTVEVOVF9NRU1PUlkgdG8gR1JVQl9NRU1PUllfUE1FTSBpbgpncnViX2Vm
+aV9tbWFwX2l0ZXJhdGUoKS4KCkluY2x1ZGVzCiogYWRkaW5nIHRoZSBFODIwIG5hbWVzIHRvIGxz
+bW1hcAoqIGhhbmRsaW5nIHRoZSBFODIwIHR5cGVzIGluIG1ha2VfZWZpX21lbXR5cGUoKQoKU3Vn
+Z2VzdGVkLWJ5OiBWbGFkaW1pciAnz4YtY29kZXIvcGhjb2RlcicgU2VyYmluZW5rbyA8cGhjb2Rl
+ckBnbWFpbC5jb20+ClN1Z2dlc3RlZC1ieTogQW5kcmVpIEJvcnplbmtvdiA8YXJ2aWRqYWFyQGdt
+YWlsLmNvbT4KLS0tCiBncnViLWNvcmUvY29tbWFuZHMvbHNtbWFwLmMgfCAgMiArKwogZ3J1Yi1j
+b3JlL21tYXAvZWZpL21tYXAuYyAgIHwgMTIgKysrKysrKysrKysrCiBpbmNsdWRlL2dydWIvZWZp
+L2FwaS5oICAgICAgfCAgMSArCiBpbmNsdWRlL2dydWIvbWVtb3J5LmggICAgICAgfCAgMiArKwog
+NCBmaWxlcyBjaGFuZ2VkLCAxNyBpbnNlcnRpb25zKCspCgpkaWZmIC0tZ2l0IGEvZ3J1Yi1jb3Jl
+L2NvbW1hbmRzL2xzbW1hcC5jIGIvZ3J1Yi1jb3JlL2NvbW1hbmRzL2xzbW1hcC5jCmluZGV4IDRi
+NTA0ZmQuLjgxNmVlNDcgMTAwNjQ0Ci0tLSBhL2dydWItY29yZS9jb21tYW5kcy9sc21tYXAuYwor
+KysgYi9ncnViLWNvcmUvY29tbWFuZHMvbHNtbWFwLmMKQEAgLTM3LDYgKzM3LDggQEAgc3RhdGlj
+IGNvbnN0IGNoYXIgKm5hbWVzW10gPQogICAgICAgIGlzIHJlcXVpcmVkIHRvIHNhdmUgYWNjcm9z
+cyBoaWJlcm5hdGlvbnMuICAqLwogICAgIFtHUlVCX01FTU9SWV9OVlNdID0gTl8oIkFDUEkgbm9u
+LXZvbGF0aWxlIHN0b3JhZ2UgUkFNIiksCiAgICAgW0dSVUJfTUVNT1JZX0JBRFJBTV0gPSBOXygi
+ZmF1bHR5IFJBTSAoQmFkUkFNKSIpLAorICAgIFtHUlVCX01FTU9SWV9QRVJTSVNURU5UXSA9IE5f
+KCJwZXJzaXN0ZW50IFJBTSIpLAorICAgIFtHUlVCX01FTU9SWV9QRVJTSVNURU5UX0xFR0FDWV0g
+PSBOXygicGVyc2lzdGVudCBSQU0gKGxlZ2FjeSkiKSwKICAgICBbR1JVQl9NRU1PUllfQ09SRUJP
+T1RfVEFCTEVTXSA9IE5fKCJSQU0gaG9sZGluZyBjb3JlYm9vdCB0YWJsZXMiKSwKICAgICBbR1JV
+Ql9NRU1PUllfQ09ERV0gPSBOXygiUkFNIGhvbGRpbmcgZmlybXdhcmUgY29kZSIpCiAgIH07CmRp
+ZmYgLS1naXQgYS9ncnViLWNvcmUvbW1hcC9lZmkvbW1hcC5jIGIvZ3J1Yi1jb3JlL21tYXAvZWZp
+L21tYXAuYwppbmRleCA5MDBhNGQ2Li5iZDQ5NWExIDEwMDY0NAotLS0gYS9ncnViLWNvcmUvbW1h
+cC9lZmkvbW1hcC5jCisrKyBiL2dydWItY29yZS9tbWFwL2VmaS9tbWFwLmMKQEAgLTExOCw2ICsx
+MTgsMTEgQEAgZ3J1Yl9lZmlfbW1hcF9pdGVyYXRlIChncnViX21lbW9yeV9ob29rX3QgaG9vaywg
+dm9pZCAqaG9va19kYXRhLAogCQlHUlVCX01FTU9SWV9OVlMsIGhvb2tfZGF0YSk7CiAJICBicmVh
+azsKIAorCWNhc2UgR1JVQl9FRklfUEVSU0lTVEVOVF9NRU1PUlk6CisJICBob29rIChkZXNjLT5w
+aHlzaWNhbF9zdGFydCwgZGVzYy0+bnVtX3BhZ2VzICogNDA5NiwKKwkJR1JVQl9NRU1PUllfUEVS
+U0lTVEVOVCwgaG9va19kYXRhKTsKKwlicmVhazsKKwogCWRlZmF1bHQ6CiAJICBncnViX3ByaW50
+ZiAoIlVua25vd24gbWVtb3J5IHR5cGUgJWQsIGNvbnNpZGVyaW5nIHJlc2VydmVkXG4iLAogCQkg
+ICAgICAgZGVzYy0+dHlwZSk7CkBAIC0xNDcsNiArMTUyLDEzIEBAIG1ha2VfZWZpX21lbXR5cGUg
+KGludCB0eXBlKQogICAgICAgLyogTm8gd2F5IHRvIHJlbW92ZSBhIGNodW5rIG9mIG1lbW9yeSBm
+cm9tIEVGSSBtbWFwLgogCSBTbyBtYXJrIGl0IGFzIHVudXNhYmxlLiAqLwogICAgIGNhc2UgR1JV
+Ql9NRU1PUllfSE9MRToKKyAgICAvKgorICAgICAqIEFsbG9jYXRlUGFnZXMoKSBkb2VzIG5vdCBz
+dXBwb3J0IEdSVUJfRUZJX1BFUlNJU1RFTlRfTUVNT1JZLAorICAgICAqIHNvIG5vIHRyYW5zbGF0
+aW9uIGZvciBHUlVCX01FTU9SWV9QRVJTSVNURU5UIG9yCisgICAgICogR1JVQl9NRU1PUllfUEVS
+U0lTVEVOVF9MRUdBQ1kuCisgICAgICovCisgICAgY2FzZSBHUlVCX01FTU9SWV9QRVJTSVNURU5U
+OgorICAgIGNhc2UgR1JVQl9NRU1PUllfUEVSU0lTVEVOVF9MRUdBQ1k6CiAgICAgY2FzZSBHUlVC
+X01FTU9SWV9SRVNFUlZFRDoKICAgICAgIHJldHVybiBHUlVCX0VGSV9VTlVTQUJMRV9NRU1PUlk7
+CiAKZGlmZiAtLWdpdCBhL2luY2x1ZGUvZ3J1Yi9lZmkvYXBpLmggYi9pbmNsdWRlL2dydWIvZWZp
+L2FwaS5oCmluZGV4IDI0YTA1YzUuLjJiYmZlMzQgMTAwNjQ0Ci0tLSBhL2luY2x1ZGUvZ3J1Yi9l
+ZmkvYXBpLmgKKysrIGIvaW5jbHVkZS9ncnViL2VmaS9hcGkuaApAQCAtNDc2LDYgKzQ3Niw3IEBA
+IGVudW0gZ3J1Yl9lZmlfbWVtb3J5X3R5cGUKICAgICBHUlVCX0VGSV9NRU1PUllfTUFQUEVEX0lP
+LAogICAgIEdSVUJfRUZJX01FTU9SWV9NQVBQRURfSU9fUE9SVF9TUEFDRSwKICAgICBHUlVCX0VG
+SV9QQUxfQ09ERSwKKyAgICBHUlVCX0VGSV9QRVJTSVNURU5UX01FTU9SWSwKICAgICBHUlVCX0VG
+SV9NQVhfTUVNT1JZX1RZUEUKICAgfTsKIHR5cGVkZWYgZW51bSBncnViX2VmaV9tZW1vcnlfdHlw
+ZSBncnViX2VmaV9tZW1vcnlfdHlwZV90OwpkaWZmIC0tZ2l0IGEvaW5jbHVkZS9ncnViL21lbW9y
+eS5oIGIvaW5jbHVkZS9ncnViL21lbW9yeS5oCmluZGV4IDA4M2NmYjYuLjZkYTExNGEgMTAwNjQ0
+Ci0tLSBhL2luY2x1ZGUvZ3J1Yi9tZW1vcnkuaAorKysgYi9pbmNsdWRlL2dydWIvbWVtb3J5LmgK
+QEAgLTMwLDYgKzMwLDggQEAgdHlwZWRlZiBlbnVtIGdydWJfbWVtb3J5X3R5cGUKICAgICBHUlVC
+X01FTU9SWV9BQ1BJID0gMywKICAgICBHUlVCX01FTU9SWV9OVlMgPSA0LAogICAgIEdSVUJfTUVN
+T1JZX0JBRFJBTSA9IDUsCisgICAgR1JVQl9NRU1PUllfUEVSU0lTVEVOVCA9IDcsCisgICAgR1JV
+Ql9NRU1PUllfUEVSU0lTVEVOVF9MRUdBQ1kgPSAxMiwKICAgICBHUlVCX01FTU9SWV9DT1JFQk9P
+VF9UQUJMRVMgPSAxNiwKICAgICBHUlVCX01FTU9SWV9DT0RFID0gMjAsCiAgICAgLyogVGhpcyBv
+bmUgaXMgc3BlY2lhbDogaXQncyB1c2VkIGludGVybmFsbHkgYnV0IGlzIG5ldmVyIHJlcG9ydGVk
+Ci0tIAoyLjQuMwoK
 
-> +        }
-> +      for (i = 0; i < efi_var_size; i++)
-> +        grub_snprintf (env_var + (i * 2), 3, "%02x", ((grub_uint8_t
-> *)efi_var)[i]);
-> +      break;
-> +
-> +    case EFI_VAR_DUMP:
-> +      if (state[1].set)
-> +        status = grub_error (GRUB_ERR_BAD_ARGUMENT, N_("cannot set
-> variable with dump format specifier"));
-> +      else
-> +        {
-> +          hexdump (0, (char *)efi_var, efi_var_size);
-> +          status = GRUB_ERR_NONE;
-> +        }
-> +      break;
-> +
-> +    default:
-> +      status = grub_error (GRUB_ERR_BUG, N_("should not happen (bug
-> in module?)"));
+--_004_94D0CD8314A33A4D9D801C0FE68B40295BE957F8G4W3202americas_
+Content-Type: application/octet-stream;
+	name="v2-0002-efiemu-Handle-all-reserved-UEFI-memory-map-types-.patch"
+Content-Description: v2-0002-efiemu-Handle-all-reserved-UEFI-memory-map-types-.patch
+Content-Disposition: attachment;
+	filename="v2-0002-efiemu-Handle-all-reserved-UEFI-memory-map-types-.patch";
+	size=1292; creation-date="Mon, 14 Dec 2015 00:36:12 GMT";
+	modification-date="Mon, 14 Dec 2015 00:36:12 GMT"
+Content-Transfer-Encoding: base64
 
-goto err
+RnJvbSBjYmQ1Y2Q3ZDZkYjQxYmRkYTdjNzEyMjI1OWRiYWI3OWRlNjRiYjQwIE1vbiBTZXAgMTcg
+MDA6MDA6MDAgMjAwMQpGcm9tOiBSb2JlcnQgRWxsaW90dCA8ZWxsaW90dEBocGUuY29tPgpEYXRl
+OiBUaHUsIDMgRGVjIDIwMTUgMTE6NDM6MDkgLTA2MDAKU3ViamVjdDogW1BBVENIIHYyIDIvM10g
+ZWZpZW11OiBIYW5kbGUgYWxsIHJlc2VydmVkIFVFRkkgbWVtb3J5IG1hcCB0eXBlcyB0aGUKIHNh
+bWUgd2F5CgpJbiBncnViX2VmaWVtdV9tbWFwX2l0ZXJhdGUsIGhhbmRsZSBhbGwgdW5kZWZpbmVk
+IFVFRkkgbWVtb3J5IG1hcAp0eXBlcyB0aGUgc2FtZSAtIGRvbid0IGhhbmRsZSBNQVhfTUVNT1JZ
+X1RZUEUgKHdoaWNoIGlzIG5vdCByZWFsbHkKYSB0eXBlKSBkaWZmZXJlbnRseSBhbmQgaWdub3Jl
+IHRoZSByZXN0IG9mIHRoZSB1bmRlZmluZWQgdHlwZXMuCgpVRUZJIDIuNSBkZWZpbmVkIHR5cGUg
+MTQsIHdoaWNoIHdhcyBmb3JtZXJseSByZXNlcnZlZCBhbmQgdGhlIHZhbHVlCm9mIE1BWF9NRU1P
+UllfVFlQRSwgYXMgUGVyc2lzdGVudCBNZW1vcnkuICBNQVhfTUVNT1JZX1RZUEUgYmVjb21lcwp0
+eXBlIDE1LCBhbmQgaGFuZGxpbmcgb25lIHBvdGVudGlhbGx5IGNoYW5naW5nIHJlc2VydmVkIHZh
+bHVlCmRpZmZlcmVudGx5IHRoYW4gb3RoZXJzIGlzIGRhbmdlcm91cy4KLS0tCiBncnViLWNvcmUv
+ZWZpZW11L21tLmMgfCAyICstCiAxIGZpbGUgY2hhbmdlZCwgMSBpbnNlcnRpb24oKyksIDEgZGVs
+ZXRpb24oLSkKCmRpZmYgLS1naXQgYS9ncnViLWNvcmUvZWZpZW11L21tLmMgYi9ncnViLWNvcmUv
+ZWZpZW11L21tLmMKaW5kZXggZDRhNGYzYS4uNDgwOGJjYyAxMDA2NDQKLS0tIGEvZ3J1Yi1jb3Jl
+L2VmaWVtdS9tbS5jCisrKyBiL2dydWItY29yZS9lZmllbXUvbW0uYwpAQCAtNDQ1LDcgKzQ0NSw3
+IEBAIGdydWJfZWZpZW11X21tYXBfaXRlcmF0ZSAoZ3J1Yl9tZW1vcnlfaG9va190IGhvb2ssIHZv
+aWQgKmhvb2tfZGF0YSkKICAgICAgIGNhc2UgR1JVQl9FRklfTUVNT1JZX01BUFBFRF9JTzoKICAg
+ICAgIGNhc2UgR1JVQl9FRklfTUVNT1JZX01BUFBFRF9JT19QT1JUX1NQQUNFOgogICAgICAgY2Fz
+ZSBHUlVCX0VGSV9QQUxfQ09ERToKLSAgICAgIGNhc2UgR1JVQl9FRklfTUFYX01FTU9SWV9UWVBF
+OgorICAgICAgZGVmYXVsdDoKIAlob29rIChlZmllbXVfbW1hcFtpXS5waHlzaWNhbF9zdGFydCwg
+ZWZpZW11X21tYXBbaV0ubnVtX3BhZ2VzICogNDA5NiwKIAkgICAgICBHUlVCX01FTU9SWV9SRVNF
+UlZFRCwgaG9va19kYXRhKTsKIAlicmVhazsKLS0gCjIuNC4zCgo=
 
-> +  }
-> +
-> +  if (efi_type != EFI_VAR_DUMP)
-> +    {
-> +      if (state[1].set)
-> +        status = grub_env_set (state[1].arg, env_var);
-> +      else
-> +        {
-> +          grub_printf ("%s\n", (const char *)env_var);
-> +          status = GRUB_ERR_NONE;
-> +        }
-> +    }
-> +
+--_004_94D0CD8314A33A4D9D801C0FE68B40295BE957F8G4W3202americas_
+Content-Type: application/octet-stream;
+	name="v2-0003-Bump-version-to-2.03.patch"
+Content-Description: v2-0003-Bump-version-to-2.03.patch
+Content-Disposition: attachment;
+	filename="v2-0003-Bump-version-to-2.03.patch"; size=1986;
+	creation-date="Mon, 14 Dec 2015 00:36:12 GMT";
+	modification-date="Mon, 14 Dec 2015 00:36:12 GMT"
+Content-Transfer-Encoding: base64
 
-In OOM case you access NULL pointer here.
+RnJvbSBkMWMzNjI4ZWE1ZjViM2I3YTgwNWUyMWVjZjBhNTdmNjE2Zjg3M2I2IE1vbiBTZXAgMTcg
+MDA6MDA6MDAgMjAwMQpGcm9tOiBSb2JlcnQgRWxsaW90dCA8ZWxsaW90dEBocGUuY29tPgpEYXRl
+OiBUaHUsIDMgRGVjIDIwMTUgMTE6NTI6MzYgLTA2MDAKU3ViamVjdDogW1BBVENIIHYyIDMvM10g
+QnVtcCB2ZXJzaW9uIHRvIDIuMDMKCkluIE5FV1MsIGluY2x1ZGUgc3VtbWFyeSBvZiB1c2VyLXZp
+c2libGUgY2hhbmdlcyBzaW5jZSB0aGUgbGFzdCB1cGRhdGUKb24gMjAxNS0xMC0yOSAoY29tbWl0
+IDMzYjExMDMsIHdoaWNoIGFkZGVkIGFuIGVudHJ5IGluIHRoZSAyLjAyIGxpc3QpLgotLS0KIE5F
+V1MgICAgICAgICB8IDIwICsrKysrKysrKysrKysrKysrKysrCiBjb25maWd1cmUuYWMgfCAgMiAr
+LQogMiBmaWxlcyBjaGFuZ2VkLCAyMSBpbnNlcnRpb25zKCspLCAxIGRlbGV0aW9uKC0pCgpkaWZm
+IC0tZ2l0IGEvTkVXUyBiL05FV1MKaW5kZXggMmRiMmY4Ny4uMjI5NDIwOCAxMDA2NDQKLS0tIGEv
+TkVXUworKysgYi9ORVdTCkBAIC0xLDMgKzEsMjMgQEAKK05ldyBpbiAyLjAzOgorCisgICogTWFw
+IFVFRkkgUGVyc2lzdGVudCBNZW1vcnkgdG8gRTgyMCBwZXJzaXN0ZW50IG1lbW9yeQorICAqIElt
+cHJvdmUgVENQIHdpbmRvdyBzY2FsaW5nIHN1cHBvcnQKKyAgKiBGaXggRmFzdCBUU0MgKHRpbWVz
+dGFtcCBjb3VudGVyKSBjYWxpYnJhdGlvbiAgaWYgdGhlIFBJVAorICAgIChwcm9ncmFtbWFibGUg
+aW50ZXJ2YWwgdGltZXIpIGlzIGJyb2tlbgorICAqIFBlcmZvcm0gVFNDICh0aW1lc3RhbXAgY291
+bnRlcikgY2FsaWJyYXRpb24gd2l0aCBvdGhlcgorICAgIHNvdXJjZXMgc3VjaCBhcyBwbXRpbWVy
+cyAocG93ZXIgbWFuYWdlbWVudCB0aW1lcnMpIAorICAgIChlLmcuLCBpbiBIeXBlci1WIEdlbjIg
+Vk1zKQorICAqIEZpeCBidWcgaW5jb3JyZWN0bHkgbWFwcGluZyBmb3JtZXJseSByZXNlcnZlZCBV
+RUZJIHR5cGVzCisgICAgKGluY2x1ZGluZyBQZXJzaXN0ZW50IE1lbW9yeSB0eXBlIDE0KSB0byBF
+ODIwIHVzYWJsZSBtZW1vcnkKKyAgICByYXRoZXIgdGhhbiBFODIwIHJlc2VydmVkIG1lbW9yeQor
+ICAqIEZpeCBETlMgcmVjb3JkIGxvb2t1cCBmYWxsYmFjaworICAqIEZpeCBwYXNzd29yZCBlbnRy
+eSBvbiBzdGRpbgorICAqIEZpeGVkIHRlcm1pbmFsIHNpemUgYW5kIHBvc2l0aW9uIGluIEZHWCB0
+aGVtZXMKKyAgKiBBZGRlZCBTQVMgZGlza3MgdG8gdGhlIElFRUUgMTI3NSBPcGVuIEZpcm13YXJl
+IGRldmljZSBsaXN0CisgICogU3VwcG9ydCBlbmNyeXB0ZWQgY29udGFpbmVycyBvbiBtdWx0aXBs
+ZSBwYXJ0aXRpb25zIG9mIHRoZSBzYW1lIGRpc2sKKyAgKiBGaXhlZCBkZXZpY2UgZGV0ZWN0aW9u
+IHdpdGggbGFyZ2UgbnVtYmVyIG9mIGRldmljZXMKKyAgKiBJbXByb3ZlZCByZXByb2R1Y2libGUg
+YnVpbGRzCisKIE5ldyBpbiAyLjAyOgogCiAqIE5ldy9pbXByb3ZlZCBmaWxlc3lzdGVtIGFuZCBk
+aXNrIHN1cHBvcnQ6CmRpZmYgLS1naXQgYS9jb25maWd1cmUuYWMgYi9jb25maWd1cmUuYWMKaW5k
+ZXggMzMwMDU0NS4uOTVmOTRiZiAxMDA2NDQKLS0tIGEvY29uZmlndXJlLmFjCisrKyBiL2NvbmZp
+Z3VyZS5hYwpAQCAtMzEsNyArMzEsNyBAQCBkbmwgKHN1Y2ggYXMgQlVJTERfQ0MsIEJVSUxEX0NG
+TEFHUywgZXRjLikgZm9yIHRoZSBidWlsZCB0eXBlIGFuZCB2YXJpYWJsZXMKIGRubCB3aXRoIHRo
+ZSBwcmVmaXggIlRBUkdFVF8iIChzdWNoIGFzIFRBUkdFVF9DQywgVEFSR0VUX0NGTEFHUywgZXRj
+LikgYXJlCiBkbmwgdXNlZCBmb3IgdGhlIHRhcmdldCB0eXBlLiBTZWUgSU5TVEFMTCBmb3IgZnVs
+bCBsaXN0IG9mIHZhcmlhYmxlcy4KIAotQUNfSU5JVChbR1JVQl0sWzIuMDJ+YmV0YTJdLFtidWct
+Z3J1YkBnbnUub3JnXSkKK0FDX0lOSVQoW0dSVUJdLFsyLjAzXSxbYnVnLWdydWJAZ251Lm9yZ10p
+CiAKIEFDX0NPTkZJR19BVVhfRElSKFtidWlsZC1hdXhdKQogCi0tIAoyLjQuMwoK
 
-> +err:
-> +
-> +  if (env_var)
-> +    grub_free (env_var);
-> +
-> +  if (efi_var)
-> +    grub_free (efi_var);
-> +
-
-grub_free already checks for NULL, no need to do it extra.
-
-> +  return status;
-> +}
-> +
-> +static grub_extcmd_t cmd = NULL;
-> +
-> +GRUB_MOD_INIT (efivar)
-> +{
-> +  cmd = grub_register_extcmd ("get_efivar", grub_cmd_get_efi_var, 0,
-> N_("[-f FORMAT] [-s ENV_VAR] EFI_VAR"),
-> + N_("Read EFI variable and print it or save its contents to
-> environment variable."), options);
-> +}
-> +
-> +GRUB_MOD_FINI (efivar)
-> +{
-> +  if (cmd)
-> +    grub_unregister_extcmd (cmd);
-> +}
-> 
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
-> 
-
+--_004_94D0CD8314A33A4D9D801C0FE68B40295BE957F8G4W3202americas_--
 
