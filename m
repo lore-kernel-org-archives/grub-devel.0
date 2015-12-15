@@ -1,53 +1,46 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1a8sz1-0008St-0r
-	for mharc-grub-devel@gnu.org; Tue, 15 Dec 2015 12:01:51 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:56134)
+	id 1a8u20-00083G-5b
+	for mharc-grub-devel@gnu.org; Tue, 15 Dec 2015 13:09:00 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:49588)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <elliott@hpe.com>) id 1a8syw-0008LJ-1c
-	for grub-devel@gnu.org; Tue, 15 Dec 2015 12:01:49 -0500
+	(envelope-from <jaegeuk@kernel.org>) id 1a8u1u-0007ug-0f
+	for grub-devel@gnu.org; Tue, 15 Dec 2015 13:08:59 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <elliott@hpe.com>) id 1a8syr-0007xq-Tl
-	for grub-devel@gnu.org; Tue, 15 Dec 2015 12:01:45 -0500
-Received: from g9t5009.houston.hp.com ([15.240.92.67]:55328)
+	(envelope-from <jaegeuk@kernel.org>) id 1a8u1p-0001FI-V4
+	for grub-devel@gnu.org; Tue, 15 Dec 2015 13:08:53 -0500
+Received: from mail.kernel.org ([198.145.29.136]:46135)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <elliott@hpe.com>) id 1a8syr-0007x5-OR
-	for grub-devel@gnu.org; Tue, 15 Dec 2015 12:01:41 -0500
-Received: from G4W9119.americas.hpqcorp.net (g4w9119.houston.hp.com
-	[16.210.20.214])
-	(using TLSv1.2 with cipher AES256-SHA (256/256 bits))
+	(envelope-from <jaegeuk@kernel.org>) id 1a8u1p-0001F1-PC
+	for grub-devel@gnu.org; Tue, 15 Dec 2015 13:08:49 -0500
+Received: from mail.kernel.org (localhost [127.0.0.1])
+	by mail.kernel.org (Postfix) with ESMTP id 7C607203B7;
+	Tue, 15 Dec 2015 18:08:48 +0000 (UTC)
+Received: from localhost (107-1-141-74-ip-static.hfc.comcastbusiness.net
+	[107.1.141.74])
+	(using TLSv1.2 with cipher AES128-GCM-SHA256 (128/128 bits))
 	(No client certificate requested)
-	by g9t5009.houston.hp.com (Postfix) with ESMTPS id 8F08058
-	for <grub-devel@gnu.org>; Tue, 15 Dec 2015 17:01:34 +0000 (UTC)
-Received: from G4W9119.americas.hpqcorp.net (2002:10d3:115b::10d3:115b) by
-	G4W9119.americas.hpqcorp.net (2002:10d3:115b::10d3:115b) with Microsoft
-	SMTP Server (TLS) id 15.0.1076.9; Tue, 15 Dec 2015 17:00:52 +0000
-Received: from G4W6300.americas.hpqcorp.net (16.210.26.225) by
-	G4W9119.americas.hpqcorp.net (16.210.20.214) with Microsoft SMTP Server
-	(TLS)
-	id 15.0.1076.9 via Frontend Transport; Tue, 15 Dec 2015 17:00:52 +0000
-Received: from G4W3202.americas.hpqcorp.net ([169.254.2.121]) by
-	G4W6300.americas.hpqcorp.net ([16.210.26.225]) with mapi id
-	14.03.0169.001; Tue, 15 Dec 2015 17:00:52 +0000
-From: "Elliott, Robert (Persistent Memory)" <elliott@hpe.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: RE: [PATCH v2] Translate UEFI persistent memory type
-Thread-Topic: [PATCH v2] Translate UEFI persistent memory type
-Thread-Index: AdE2B7K5hmZroSMOTUe1EnoYDed87ABBWmcAABJrIEA=
-Date: Tue, 15 Dec 2015 17:00:51 +0000
-Message-ID: <94D0CD8314A33A4D9D801C0FE68B40295BE9EF5D@G4W3202.americas.hpqcorp.net>
-References: <94D0CD8314A33A4D9D801C0FE68B40295BE957F8@G4W3202.americas.hpqcorp.net>
-	<566FC602.6040906@gmail.com>
-In-Reply-To: <566FC602.6040906@gmail.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-x-originating-ip: [16.210.48.36]
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+	by mail.kernel.org (Postfix) with ESMTPSA id D926A203A9;
+	Tue, 15 Dec 2015 18:08:42 +0000 (UTC)
+Date: Tue, 15 Dec 2015 10:08:43 -0800
+From: Jaegeuk Kim <jaegeuk@kernel.org>
+To: Andrei Borzenkov <arvidjaar@gmail.com>
+Subject: Re: [f2fs-dev] [PATCH v4] F2FS support
+Message-ID: <20151215180843.GA60269@jaegeuk.local>
+References: <1427185140-41120-1-git-send-email-jaegeuk@kernel.org>
+	<20150403224908.GB25673@jaegeuk-mac02.mot.com>
+	<20151119212824.GA11666@jaegeuk.local> <566E7DAA.4010202@gmail.com>
+	<20151215003421.GD48918@jaegeuk.local> <566FD090.1080906@gmail.com>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <566FD090.1080906@gmail.com>
+User-Agent: Mutt/1.5.23 (2014-03-12)
+X-Virus-Scanned: ClamAV using ClamSMTP
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
-X-Received-From: 15.240.92.67
+X-Received-From: 198.145.29.136
+Cc: The development of GNU GRUB <grub-devel@gnu.org>,
+	linux-f2fs-devel@lists.sourceforge.net
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -60,27 +53,60 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 15 Dec 2015 17:01:50 -0000
+X-List-Received-Date: Tue, 15 Dec 2015 18:08:59 -0000
 
-PiAtLS0tLU9yaWdpbmFsIE1lc3NhZ2UtLS0tLQ0KPiBGcm9tOiBncnViLWRldmVsLWJvdW5jZXMr
-ZWxsaW90dD1ocC5jb21AZ251Lm9yZyBbbWFpbHRvOmdydWItZGV2ZWwtDQo+IGJvdW5jZXMrZWxs
-aW90dD1ocC5jb21AZ251Lm9yZ10gT24gQmVoYWxmIE9mIEFuZHJlaSBCb3J6ZW5rb3YNCj4gU2Vu
-dDogVHVlc2RheSwgRGVjZW1iZXIgMTUsIDIwMTUgMTo0OSBBTQ0KPiBUbzogVGhlIGRldmVsb3Bt
-ZW50IG9mIEdOVSBHUlVCIDxncnViLWRldmVsQGdudS5vcmc+DQo+IFN1YmplY3Q6IFJlOiBbUEFU
-Q0ggdjJdIFRyYW5zbGF0ZSBVRUZJIHBlcnNpc3RlbnQgbWVtb3J5IHR5cGUNCj4gDQo+IDE0LjEy
-LjIwMTUgMDM6NDEsIEVsbGlvdHQsIFJvYmVydCAoUGVyc2lzdGVudCBNZW1vcnkpINC/0LjRiNC1
-0YI6DQo+ID4gUGVyIHRoZSB0aHJlYWQ6DQo+ID4gCWdydWIgY2F1c2luZyBOVkRJTU1zIHRvIGJl
-IHRyZWF0ZWQgYXMgbm9ybWFsIG1lbW9yeQ0KPiA+DQo+ID4NCj4gPiBSb2JlcnQgRWxsaW90dCAo
-Myk6DQo+ID4gICBUcmFuc2xhdGUgVUVGSSBwZXJzaXN0ZW50IG1lbW9yeSB0eXBlDQouLi4NCj4g
-DQo+IENvbW1pdHRlZCwgdGhhbmtzIQ0KPiANCj4gQWxzbyBzZWxlY3RlZCBORVdTIHVwZGF0ZXM7
-IEkgb21pdHRlZCBidWcgZml4ZXMsIHRoZXkgYXJlIG5vdCBub3JtYWxseQ0KPiBsaXN0ZWQgdGhl
-cmUuIFBsZWFzZSByZXZpZXcgaWYgeW91IHRoaW5rIHNvbWV0aGluZyBpcyBzdGlsbCBtaXNzaW5n
-Lg0KPiANCj4gVGhpcyBpcyBzdGlsbCBob3BlZCB0byBiZSBpbiAyLjAyIDopDQoNCkEgMi4wMyB0
-YWcgd2lsbCBjbGVhcmx5IGluZGljYXRlIHRoYXQgYWxsIHRoZSANCmNoYW5nZXMvZml4ZXMgc2lu
-Y2UgRGVjZW1iZXIgMjAxMyBhcmUgaW5jb3Jwb3JhdGVkLg0KDQpUaGlzIHdpbGwgbGV0IHVzIHNh
-eToNCiogMi4wMyBpcyBOVkRJTU0gc2FmZQ0KKiAyLjAwIHRvIDIuMDIgYXJlIG5vdCBOVkRJTU0g
-c2FmZQ0KDQpEaXN0cm9zIHVzaW5nIDIuMDJ+YmV0YTIgcGx1cyB0aGVpciBvd24gcGF0Y2hlcw0K
-ZG9uJ3QgYWx3YXlzIGluY2x1ZGUgYmV0YTIgaW4gdGhlaXIgdmVyc2lvbiBudW1iZXJzLA0Kc28g
-aXQnZCBiZSBsZXNzIGNvbmZ1c2luZyBpZiB3ZSBtb3ZlIG9uIGZyb20gIjIuMDIiLg0KDQotLS0N
-ClJvYmVydCBFbGxpb3R0LCBIUEUgUGVyc2lzdGVudCBNZW1vcnkNCg0K
+On Tue, Dec 15, 2015 at 11:34:24AM +0300, Andrei Borzenkov wrote:
+> 15.12.2015 03:34, Jaegeuk Kim =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
+> > Change log from v3:
+> >  o add grub_test_bit_le()
+> ...
+>=20
+> > +
+> > +static inline int
+> > +grub_f2fs_test_bit_le (int nr, const grub_uint8_t *addr)
+> > +{
+> > +  const grub_int32_t *p =3D (const grub_int32_t *)addr;
+> > +
+> > +  nr =3D nr ^ 0;
+>=20
+> It does nothing.
+
+Ah, right.
+
+>=20
+> > +
+> > +  return p[nr >> 5] & (1 << (nr & 31));
+> > +}
+>=20
+> Well, you still miss the point - if you are working with integers you
+> must shift differently depending on whether we are running big or littl=
+e
+> endian.
+
+I just thought that it would be okay to bypass 32bits and then check its =
+target
+location, since we know it is LE.
+Indeed, I was wrong that your concern was this line will be converted to =
+BE when
+CPU loads this 32-bit value.
+
+> But as I mentioned before, we know that bitmap is little endian so we
+> can work with bytes and be independent of byte order. Could you test if
+> this works for you:
+>=20
+> static inline int
+> grub_f2fs_test_bit_le (int nr, const grub_uint8_t *addr)
+> {
+>   return addr[nr >> 3] & (1 << (nr & 7));
+> }
+
+Actually, I tested this before, but I got somehow failure, so tried this =
+one.
+Once I've checked bitmap contents in more details, I realized that this s=
+hould
+be a correct way; I confirmed that this has no problem.
+
+I'll send another patch.
+Thank you so much,
+
 
