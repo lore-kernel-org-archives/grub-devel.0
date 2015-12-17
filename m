@@ -1,50 +1,43 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1a9Nuz-0002aY-8J
-	for mharc-grub-devel@gnu.org; Wed, 16 Dec 2015 21:03:45 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:50333)
+	id 1a9OgV-00049h-Dg
+	for mharc-grub-devel@gnu.org; Wed, 16 Dec 2015 21:52:51 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:58785)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <elliott@hpe.com>) id 1a9Nux-0002aN-PG
-	for grub-devel@gnu.org; Wed, 16 Dec 2015 21:03:44 -0500
+	(envelope-from <swl@freeode.co.uk>) id 1a9OgS-00048P-Tg
+	for grub-devel@gnu.org; Wed, 16 Dec 2015 21:52:49 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <elliott@hpe.com>) id 1a9Nus-00019Q-MM
-	for grub-devel@gnu.org; Wed, 16 Dec 2015 21:03:43 -0500
-Received: from g9t5009.houston.hp.com ([15.240.92.67]:56754)
-	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <elliott@hpe.com>) id 1a9Nus-00019C-Df
-	for grub-devel@gnu.org; Wed, 16 Dec 2015 21:03:38 -0500
-Received: from G9W8453.americas.hpqcorp.net (g9w8453.houston.hp.com
-	[16.216.160.211])
-	(using TLSv1.2 with cipher AES256-SHA (256/256 bits))
-	(No client certificate requested)
-	by g9t5009.houston.hp.com (Postfix) with ESMTPS id 726554E
-	for <grub-devel@gnu.org>; Thu, 17 Dec 2015 02:03:31 +0000 (UTC)
-Received: from G9W8453.americas.hpqcorp.net (16.216.160.211) by
-	G9W8453.americas.hpqcorp.net (16.216.160.211) with Microsoft SMTP
-	Server (TLS) id 15.0.1076.9; Thu, 17 Dec 2015 02:02:00 +0000
-Received: from G9W3612.americas.hpqcorp.net (16.216.186.47) by
-	G9W8453.americas.hpqcorp.net (16.216.160.211) with Microsoft SMTP
-	Server (TLS) id 15.0.1076.9 via Frontend Transport;
-	Thu, 17 Dec 2015 02:02:00 +0000
-Received: from G9W0745.americas.hpqcorp.net ([169.254.3.144]) by
-	G9W3612.americas.hpqcorp.net ([16.216.186.47]) with mapi id
-	14.03.0169.001; Thu, 17 Dec 2015 02:01:59 +0000
-From: "Elliott, Robert (Persistent Memory)" <elliott@hpe.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: lsefimmap patches for persistent memory
-Thread-Topic: lsefimmap patches for persistent memory
-Thread-Index: AdE4bj/ubHaH6moxSbKhNGgFGk3uRw==
-Date: Thu, 17 Dec 2015 02:01:59 +0000
-Message-ID: <94D0CD8314A33A4D9D801C0FE68B40295BEB8E73@G9W0745.americas.hpqcorp.net>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: yes
-X-MS-TNEF-Correlator: 
-x-originating-ip: [16.210.48.36]
-Content-Type: multipart/mixed;
-	boundary="_006_94D0CD8314A33A4D9D801C0FE68B40295BEB8E73G9W0745americas_"
+	(envelope-from <swl@freeode.co.uk>) id 1a9OgP-0003eC-Oa
+	for grub-devel@gnu.org; Wed, 16 Dec 2015 21:52:48 -0500
+Received: from mailscan7.extendcp.co.uk ([79.170.43.71]:47791
+	helo=mailscan1.extendcp.co.uk) by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <swl@freeode.co.uk>) id 1a9OgP-0003e3-Ir
+	for grub-devel@gnu.org; Wed, 16 Dec 2015 21:52:45 -0500
+Received: from mailscanlb0.hi.local ([10.0.44.160] helo=mailscan6.hi.local)
+	by mailscan-g66.hi.local with esmtp (Exim 4.80.1)
+	(envelope-from <swl@freeode.co.uk>) id 1a9OgI-00010U-5o
+	for grub-devel@gnu.org; Thu, 17 Dec 2015 02:52:38 +0000
+Received: from mailscanlb0.hi.local ([10.0.44.160] helo=mail49.extendcp.co.uk)
+	by mailscan6.hi.local with esmtps
+	(UNKNOWN:DHE-RSA-AES256-GCM-SHA384:256) (Exim 4.80.1)
+	(envelope-from <swl@freeode.co.uk>) id 1a9OgH-0008Mi-S7
+	for grub-devel@gnu.org; Thu, 17 Dec 2015 02:52:38 +0000
+Received: from cpc5-telf12-2-0-cust218.16-1.cable.virginm.net ([82.39.228.219]
+	helo=z68) by mail49.extendcp.com with esmtpa (Exim 4.80.1)
+	id 1a9OgH-0006JT-KI
+	for grub-devel@gnu.org; Thu, 17 Dec 2015 02:52:37 +0000
+Date: Thu, 17 Dec 2015 02:52:33 +0000
+From: John Murphy <swl@freeode.co.uk>
+To: grub-devel@gnu.org
+Subject: Mouse support for just the wheel and left button.
+Message-ID: <20151217025233.2fc91690@z68>
+X-Mailer: Claws Mail 3.9.3 (GTK+ 2.24.23; i686-pc-linux-gnu)
 MIME-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Authenticated-As: swl@freeode.co.uk
+X-Extend-Src: mailout
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
-X-Received-From: 15.240.92.67
+X-Received-From: 79.170.43.71
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -57,316 +50,27 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 17 Dec 2015 02:03:44 -0000
+X-List-Received-Date: Thu, 17 Dec 2015 02:52:49 -0000
 
---_006_94D0CD8314A33A4D9D801C0FE68B40295BEB8E73G9W0745americas_
-Content-Type: text/plain; charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
+Hello and thanks for Grub. I use it daily.
 
-I found another grub cli command that needs patches to
-decode persistent memory: lsefimmap.
+I've seen questions regarding mouse support, but the answers imply that an
+on-screen pointer is requested. I would find it very useful to be able to
+use the mouse scroll wheel (which is just two switch clicks if I understand
+correctly) to move up and down between entries, and one click on the left
+mouse button to emulate pressing Enter.
 
-This patch series also enhances it to support TB-scale
-sizes (which will not be uncommon for some persistent
-memory technologies), not silently round the sizes, and
-use proper IEC binary units.
+All that would seem necessary is for wheel up-button to do up arrow, wheel
+down-button - down arrow and left-button - Enter.
 
+I have my own reasons for wanting the feature, but, while searching for
+information, I saw that some users are finding their USB keyboard isn't
+supported and they may have found simple mouse button and wheel support
+useful.
 
-Robert Elliott (5):
-  lsefimmap: decode larger sizes
-  lsefimmap: don't round sizes
-  lsefimmap: add support for EfiPersistentMemory type
-  lsefimmap: Decode EFI memory attributes new in UEFI 2.5
-  lsefimmap: Use binary units
+It could also help those who usually use on-screen keyboards like the
+quite excellent OnBoard.
 
- grub-core/commands/efi/lsefimmap.c | 47 +++++++++++++++++++++++++---------=
-----
- include/grub/efi/api.h             |  3 +++
- 2 files changed, 34 insertions(+), 16 deletions(-)
-
---=20
-2.4.3
-
----
-Robert Elliott, HPE Persistent Memory
-
-
-
---_006_94D0CD8314A33A4D9D801C0FE68B40295BEB8E73G9W0745americas_
-Content-Type: application/octet-stream;
-	name="0001-lsefimmap-decode-larger-sizes.patch"
-Content-Description: 0001-lsefimmap-decode-larger-sizes.patch
-Content-Disposition: attachment;
-	filename="0001-lsefimmap-decode-larger-sizes.patch"; size=1528;
-	creation-date="Thu, 17 Dec 2015 01:53:33 GMT";
-	modification-date="Thu, 17 Dec 2015 01:53:33 GMT"
-Content-Transfer-Encoding: base64
-
-RnJvbSBlNmU3YjA3YmM2ZTZkZWI5ZTkzOTQxN2IxNTgxZDA1ZTE5MzNhZGNjIE1vbiBTZXAgMTcg
-MDA6MDA6MDAgMjAwMQpGcm9tOiBSb2JlcnQgRWxsaW90dCA8ZWxsaW90dEBocGUuY29tPgpEYXRl
-OiBXZWQsIDE2IERlYyAyMDE1IDEzOjU3OjMzIC0wNjAwClN1YmplY3Q6IFtQQVRDSCAxLzVdIGxz
-ZWZpbW1hcDogZGVjb2RlIGxhcmdlciBzaXplcwoKVGhlIGxzbW1hcCBjb21tYW5kIG9ubHkgZGVj
-b2RlcyBtZW1vcnkgcmFuZ2VzIHNpemVzIHVwIHRvIEdpQiBzY2FsZQp1bml0cy4gIFBlcnNpc3Rl
-bnQgbWVtb3J5IHJhbmdlcyB3aWxsIHJlYWNoIGludG8gdGhlIFRpQiBzY2FsZS4KClNpbmNlIDY0
-LWJpdCBzaXplIGZpZWxkIHN1cHBvcnRzIFRpQiwgUGlCLCBhbmQgRWlCLCBkZWNvZGUgYWxsIG9m
-CnRoZW0gZm9yIGNvbXBsZXRlbmVzcy4KLS0tCiBncnViLWNvcmUvY29tbWFuZHMvZWZpL2xzZWZp
-bW1hcC5jIHwgMjAgKysrKysrKysrKysrKysrKysrKy0KIDEgZmlsZSBjaGFuZ2VkLCAxOSBpbnNl
-cnRpb25zKCspLCAxIGRlbGV0aW9uKC0pCgpkaWZmIC0tZ2l0IGEvZ3J1Yi1jb3JlL2NvbW1hbmRz
-L2VmaS9sc2VmaW1tYXAuYyBiL2dydWItY29yZS9jb21tYW5kcy9lZmkvbHNlZmltbWFwLmMKaW5k
-ZXggMjE1YjQ1Yi4uZjkyZDNiNyAxMDA2NDQKLS0tIGEvZ3J1Yi1jb3JlL2NvbW1hbmRzL2VmaS9s
-c2VmaW1tYXAuYworKysgYi9ncnViLWNvcmUvY29tbWFuZHMvZWZpL2xzZWZpbW1hcC5jCkBAIC05
-OSw3ICs5OSwyNSBAQCBncnViX2NtZF9sc2VmaW1tYXAgKGdydWJfY29tbWFuZF90IGNtZCBfX2F0
-dHJpYnV0ZV9fICgodW51c2VkKSksCiAJICBlbHNlCiAJICAgIHsKIAkgICAgICBzaXplIC89IDEw
-MjQ7Ci0JICAgICAgZ3J1Yl9wcmludGYgKCIgJTQiIFBSSXVHUlVCX1VJTlQ2NF9UICJHQiIsIHNp
-emUpOworCSAgICAgIGlmIChzaXplIDwgMTAyNCkKKwkgICAgICAgIGdydWJfcHJpbnRmICgiICU0
-IiBQUkl1R1JVQl9VSU5UNjRfVCAiR0IiLCBzaXplKTsKKwkgICAgICBlbHNlCisJICAgICAgICB7
-CisJICAgICAgICAgIHNpemUgLz0gMTAyNDsKKwkgICAgICAgICAgaWYgKHNpemUgPCAxMDI0KQor
-CSAgICAgICAgICAgIGdydWJfcHJpbnRmICgiICU0IiBQUkl1R1JVQl9VSU5UNjRfVCAiVEIiLCBz
-aXplKTsKKwkgICAgICAgICAgZWxzZQorCSAgICAgICAgICAgIHsKKwkgICAgICAgICAgICAgIHNp
-emUgLz0gMTAyNDsKKwkgICAgICAgICAgICAgIGlmIChzaXplIDwgMTAyNCkKKwkgICAgICAgICAg
-ICAgICAgZ3J1Yl9wcmludGYgKCIgJTQiIFBSSXVHUlVCX1VJTlQ2NF9UICJQQiIsIHNpemUpOwor
-CSAgICAgICAgICAgICAgZWxzZQorCSAgICAgICAgICAgICAgICB7CisJICAgICAgICAgICAgICAg
-ICAgc2l6ZSAvPSAxMDI0OworCSAgICAgICAgICAgICAgICAgIGdydWJfcHJpbnRmICgiICU0IiBQ
-Ukl1R1JVQl9VSU5UNjRfVCAiRUIiLCBzaXplKTsKKwkgICAgICAgICAgICAgICAgfQorCSAgICAg
-ICAgICAgIH0KKwkgICAgICAgIH0KIAkgICAgfQogCX0KIAotLSAKMi40LjMKCg==
-
---_006_94D0CD8314A33A4D9D801C0FE68B40295BEB8E73G9W0745americas_
-Content-Type: application/octet-stream;
-	name="0002-lsefimmap-don-t-round-sizes.patch"
-Content-Description: 0002-lsefimmap-don-t-round-sizes.patch
-Content-Disposition: attachment;
-	filename="0002-lsefimmap-don-t-round-sizes.patch"; size=6012;
-	creation-date="Thu, 17 Dec 2015 01:53:33 GMT";
-	modification-date="Thu, 17 Dec 2015 01:53:33 GMT"
-Content-Transfer-Encoding: base64
-
-RnJvbSBmODM4ZjU2NDA4YTJjMzNmMjQyMTY5MTBmYjQ2NWU1MmYyMjJiZjhkIE1vbiBTZXAgMTcg
-MDA6MDA6MDAgMjAwMQpGcm9tOiBSb2JlcnQgRWxsaW90dCA8ZWxsaW90dEBocGUuY29tPgpEYXRl
-OiBXZWQsIDE2IERlYyAyMDE1IDIwOjEzOjAyIC0wNjAwClN1YmplY3Q6IFtQQVRDSCAyLzVdIGxz
-ZWZpbW1hcDogZG9uJ3Qgcm91bmQgc2l6ZXMKCkluIHRoZSBsc2VmaW1tYXAgY29tbWFuZCwgcmV3
-cml0ZSB0aGUgcHJpbnQgc3RhdGVtZW50cyB0bwoqIGF2b2lkIHJvdW5kaW5nCiogYXZvaWQgYSBi
-aWcgbmVzdGVkIGlmL2Vsc2UgdHJlZS4KCkZvciBleGFtcGxlOiBJbiB0aGUgc2l4dGggZW50cnks
-IHRoZSB2YWx1ZSBvZiAzMDlNQiBpbXBsaWVzIDMxNjQxNktCCmJ1dCBpcyByZWFsbHkgcmVwb3J0
-aW5nIDMxNjQzNktCLgoKV2lkZW4gdGhlIHNpemUgY29sdW1uIHRvIDYgZGlnaXRzIHRvIGFjY29t
-bW9kYXRlIHR5cGljYWwgY2FzZXMuClRoZSB3b3JzdCBjYXNlIHZhbHVlIHdvdWxkIHJlcXVpcmUg
-MTQgZGlnaXRzOyBpZiB0aGF0IGhhcHBlbnMsCmxldCB0aGUgY29sdW1ucyBnZXQgb3V0IG9mIHN5
-bmMuCgpPbGQgZm9ybWF0OgpUeXBlICAgICAgUGh5c2ljYWwgc3RhcnQgIC0gZW5kICAgICAgICAg
-ICAgICNQYWdlcyAgICAgU2l6ZSBBdHRyaWJ1dGVzCmNvbnYtbWVtICAwMDAwMDAwMDAwMDAwMDAw
-LTAwMDAwMDAwMDAwOTJmZmYgMDAwMDAwOTMgIDU4OEtCIFVDIFdDIFdUIFdCCnJlc2VydmVkICAw
-MDAwMDAwMDAwMDkzMDAwLTAwMDAwMDAwMDAwOTNmZmYgMDAwMDAwMDEgICAgNEtCIFVDIFdDIFdU
-IFdCCmNvbnYtbWVtICAwMDAwMDAwMDAwMDk0MDAwLTAwMDAwMDAwMDAwOWZmZmYgMDAwMDAwMGMg
-ICA0OEtCIFVDIFdDIFdUIFdCCmNvbnYtbWVtICAwMDAwMDAwMDAwMTAwMDAwLTAwMDAwMDAwMGZm
-ZmZmZmYgMDAwMGZmMDAgIDI1NU1CIFVDIFdDIFdUIFdCCkJTLWNvZGUgICAwMDAwMDAwMDEwMDAw
-MDAwLTAwMDAwMDAwMTAwNDhmZmYgMDAwMDAwNDkgIDI5MktCIFVDIFdDIFdUIFdCCmNvbnYtbWVt
-ICAwMDAwMDAwMDEwMDQ5MDAwLTAwMDAwMDAwMjM1NGRmZmYgMDAwMTM1MDUgIDMwOU1CIFVDIFdD
-IFdUIFdCCmxkci1kYXRhICAwMDAwMDAwMDIzNTRlMDAwLTAwMDAwMDAwM2VjZmZmZmYgMDAwMWI3
-YjIgIDQzOU1CIFVDIFdDIFdUIFdCCkJTLWRhdGEgICAwMDAwMDAwMDNlZDAwMDAwLTAwMDAwMDAw
-M2VkN2ZmZmYgMDAwMDAwODAgIDUxMktCIFVDIFdDIFdUIFdCCmNvbnYtbWVtICAwMDAwMDAwMDNl
-ZDgwMDAwLTAwMDAwMDAwNmFmNWZmZmYgMDAwMmMxZTAgIDcwNU1CIFVDIFdDIFdUIFdCCnJlc2Vy
-dmVkICAwMDAwMDAwMDZhZjYwMDAwLTAwMDAwMDAwNmI1NWZmZmYgMDAwMDA2MDAgICAgNk1CIFVD
-IFdDIFdUIFdCCkJTLWRhdGEgICAwMDAwMDAwMDZiNTYwMDAwLTAwMDAwMDAwNmI1NjBmZmYgMDAw
-MDAwMDEgICAgNEtCIFVDIFdDIFdUIFdCClJULWRhdGEgICAwMDAwMDAwMDZiNTYxMDAwLTAwMDAw
-MDAwNmI1ZTFmZmYgMDAwMDAwODEgIDUxNktCIFJUIFVDIFdDIFdUIFdCCkJTLWRhdGEgICAwMDAw
-MDAwMDZiNWUyMDAwLTAwMDAwMDAwNmVjZmFmZmYgMDAwMDM3MTkgICA1NU1CIFVDIFdDIFdUIFdC
-CkJTLWNvZGUgICAwMDAwMDAwMDZlY2ZiMDAwLTAwMDAwMDAwNmVjZmJmZmYgMDAwMDAwMDEgICAg
-NEtCIFVDIFdDIFdUIFdCCmNvbnYtbWVtICAwMDAwMDAwMDZlY2ZjMDAwLTAwMDAwMDAwNzExZmFm
-ZmYgMDAwMDI0ZmYgICAzNk1CIFVDIFdDIFdUIFdCCkJTLWRhdGEgICAwMDAwMDAwMDcxMWZiMDAw
-LTAwMDAwMDAwNzEyOGRmZmYgMDAwMDAwOTMgIDU4OEtCIFVDIFdDIFdUIFdCCgpOZXcgZm9ybWF0
-OgpUeXBlICAgICAgUGh5c2ljYWwgc3RhcnQgIC0gZW5kICAgICAgICAgICAgICNQYWdlcyAgICAg
-ICBTaXplIEF0dHJpYnV0ZXMKY29udi1tZW0gIDAwMDAwMDAwMDAwMDAwMDAtMDAwMDAwMDAwMDA5
-MmZmZiAwMDAwMDA5MyAgICA1ODhLQiBVQyBXQyBXVCBXQgpyZXNlcnZlZCAgMDAwMDAwMDAwMDA5
-MzAwMC0wMDAwMDAwMDAwMDkzZmZmIDAwMDAwMDAxICAgICAgNEtCIFVDIFdDIFdUIFdCCmNvbnYt
-bWVtICAwMDAwMDAwMDAwMDk0MDAwLTAwMDAwMDAwMDAwOWZmZmYgMDAwMDAwMGMgICAgIDQ4S0Ig
-VUMgV0MgV1QgV0IKY29udi1tZW0gIDAwMDAwMDAwMDAxMDAwMDAtMDAwMDAwMDAwZmZmZmZmZiAw
-MDAwZmYwMCAgICAyNTVNQiBVQyBXQyBXVCBXQgpCUy1jb2RlICAgMDAwMDAwMDAxMDAwMDAwMC0w
-MDAwMDAwMDEwMDQ4ZmZmIDAwMDAwMDQ5ICAgIDI5MktCIFVDIFdDIFdUIFdCCmNvbnYtbWVtICAw
-MDAwMDAwMDEwMDQ5MDAwLTAwMDAwMDAwMjM1NGRmZmYgMDAwMTM1MDUgMzE2NDM2S0IgVUMgV0Mg
-V1QgV0IKbGRyLWRhdGEgIDAwMDAwMDAwMjM1NGUwMDAtMDAwMDAwMDAzZWNmZmZmZiAwMDAxYjdi
-MiA0NTAyNDhLQiBVQyBXQyBXVCBXQgpCUy1kYXRhICAgMDAwMDAwMDAzZWQwMDAwMC0wMDAwMDAw
-MDNlZDdmZmZmIDAwMDAwMDgwICAgIDUxMktCIFVDIFdDIFdUIFdCCmNvbnYtbWVtICAwMDAwMDAw
-MDNlZDgwMDAwLTAwMDAwMDAwNmFmNWZmZmYgMDAwMmMxZTAgNzIyODE2S0IgVUMgV0MgV1QgV0IK
-cmVzZXJ2ZWQgIDAwMDAwMDAwNmFmNjAwMDAtMDAwMDAwMDA2YjU1ZmZmZiAwMDAwMDYwMCAgICAg
-IDZNQiBVQyBXQyBXVCBXQgpCUy1kYXRhICAgMDAwMDAwMDA2YjU2MDAwMC0wMDAwMDAwMDZiNTYw
-ZmZmIDAwMDAwMDAxICAgICAgNEtCIFVDIFdDIFdUIFdCClJULWRhdGEgICAwMDAwMDAwMDZiNTYx
-MDAwLTAwMDAwMDAwNmI1ZTFmZmYgMDAwMDAwODEgICAgNTE2S0IgUlQgVUMgV0MgV1QgV0IKQlMt
-ZGF0YSAgIDAwMDAwMDAwNmI1ZTIwMDAtMDAwMDAwMDA2ZWNmYWZmZiAwMDAwMzcxOSAgNTY0MjBL
-QiBVQyBXQyBXVCBXQgpCUy1jb2RlICAgMDAwMDAwMDA2ZWNmYjAwMC0wMDAwMDAwMDZlY2ZiZmZm
-IDAwMDAwMDAxICAgICAgNEtCIFVDIFdDIFdUIFdCCmNvbnYtbWVtICAwMDAwMDAwMDZlY2ZjMDAw
-LTAwMDAwMDAwNzEyMjJmZmYgMDAwMDI1MjcgIDM4MDQ0S0IgVUMgV0MgV1QgV0IKQlMtZGF0YSAg
-IDAwMDAwMDAwNzEyMjMwMDAtMDAwMDAwMDA3MTJkZGZmZiAwMDAwMDBiYiAgICA3NDhLQiBVQyBX
-QyBXVCBXQgotLS0KIGdydWItY29yZS9jb21tYW5kcy9lZmkvbHNlZmltbWFwLmMgfCA1NiArKysr
-KysrKysrKysrKysrLS0tLS0tLS0tLS0tLS0tLS0tLS0tLQogMSBmaWxlIGNoYW5nZWQsIDIzIGlu
-c2VydGlvbnMoKyksIDMzIGRlbGV0aW9ucygtKQoKZGlmZiAtLWdpdCBhL2dydWItY29yZS9jb21t
-YW5kcy9lZmkvbHNlZmltbWFwLmMgYi9ncnViLWNvcmUvY29tbWFuZHMvZWZpL2xzZWZpbW1hcC5j
-CmluZGV4IGY5MmQzYjcuLjRlNWFmMGMgMTAwNjQ0Ci0tLSBhL2dydWItY29yZS9jb21tYW5kcy9l
-ZmkvbHNlZmltbWFwLmMKKysrIGIvZ3J1Yi1jb3JlL2NvbW1hbmRzL2VmaS9sc2VmaW1tYXAuYwpA
-QCAtNTEsNyArNTEsNyBAQCBncnViX2NtZF9sc2VmaW1tYXAgKGdydWJfY29tbWFuZF90IGNtZCBf
-X2F0dHJpYnV0ZV9fICgodW51c2VkKSksCiAKICAgZ3J1Yl9wcmludGYKICAgICAoIlR5cGUgICAg
-ICBQaHlzaWNhbCBzdGFydCAgLSBlbmQgICAgICAgICAgICAgI1BhZ2VzICAgIgotICAgICAiICBT
-aXplIEF0dHJpYnV0ZXNcbiIpOworICAgICAiICAgIFNpemUgQXR0cmlidXRlc1xuIik7CiAgIG1l
-bW9yeV9tYXBfZW5kID0gQUREX01FTU9SWV9ERVNDUklQVE9SIChtZW1vcnlfbWFwLCBtYXBfc2l6
-ZSk7CiAgIGZvciAoZGVzYyA9IG1lbW9yeV9tYXA7CiAgICAgICAgZGVzYyA8IG1lbW9yeV9tYXBf
-ZW5kOwpAQCAtODcsMzkgKzg3LDI5IEBAIGdydWJfY21kX2xzZWZpbW1hcCAoZ3J1Yl9jb21tYW5k
-X3QgY21kIF9fYXR0cmlidXRlX18gKCh1bnVzZWQpKSwKIAkJICAgZGVzYy0+cGh5c2ljYWxfc3Rh
-cnQgKyAoZGVzYy0+bnVtX3BhZ2VzIDw8IDEyKSAtIDEsCiAJCSAgIGRlc2MtPm51bV9wYWdlcyk7
-CiAKLSAgICAgIHNpemUgPSBkZXNjLT5udW1fcGFnZXM7Ci0gICAgICBzaXplIDw8PSAoMTIgLSAx
-MCk7Ci0gICAgICBpZiAoc2l6ZSA8IDEwMjQpCi0JZ3J1Yl9wcmludGYgKCIgJTQiIFBSSXVHUlVC
-X1VJTlQ2NF9UICJLQiIsIHNpemUpOworICAgICAgc2l6ZSA9IGRlc2MtPm51bV9wYWdlcyA8PCAx
-MjsJLyogNCBLaUIgcGFnZSBzaXplICovCisgICAgICAvKiAKKyAgICAgICAqIFNpbmNlIHNpemUg
-aXMgYSBtdWx0aXBsZSBvZiA0IEtpQiwgbm8gbmVlZCB0byBoYW5kbGUgdW5pdHMKKyAgICAgICAq
-IG9mIGp1c3QgQnl0ZXMgKHdoaWNoIHdvdWxkIHVzZSBhIG1hc2sgb2YgMHgzZmYpLgorICAgICAg
-ICoKKyAgICAgICAqIDE0IGNoYXJhY3RlcnMgd291bGQgc3VwcG9ydCB0aGUgbGFyZ2VzdCBwb3Nz
-aWJsZSBudW1iZXIgb2YgNCBLaUIKKyAgICAgICAqIHBhZ2VzIHRoYXQgYXJlIG5vdCBhIG11bHRp
-cGxlIG9mIGxhcmdlciB1bml0cyAoZS5nLiwgTWlCKToKKyAgICAgICAqIDE3NTkyMTg2MDQ0NDE1
-ICgweGZmZmZmZl9mZmZmZjAwMCksIGJ1dCB0aGF0IHVzZXMgYSBsb3Qgb2YgCisgICAgICAgKiB3
-aGl0ZXNwYWNlIGZvciBhIHJhcmUgY2FzZS4gIDYgY2hhcmFjdGVycyB1c3VhbGx5IHN1ZmZpY2Vz
-OyAKKyAgICAgICAqIGNvbHVtbnMgd2lsbCBiZSBvZmYgaWYgbm90LCBidXQgdGhpcyBpcyBwcmVm
-ZXJhYmxlIHRvIHJvdW5kaW5nLgorICAgICAgICovCisgICAgICBpZiAoc2l6ZSAmIDB4ZmZmZmYp
-CisJZ3J1Yl9wcmludGYgKCIgJTYiIFBSSXVHUlVCX1VJTlQ2NF9UICJLQiIsIHNpemUgPj4gMTAp
-OworICAgICAgZWxzZSBpZiAoc2l6ZSAmIDB4M2ZmZmZmZmYpCisJZ3J1Yl9wcmludGYgKCIgJTYi
-IFBSSXVHUlVCX1VJTlQ2NF9UICJNQiIsIHNpemUgPj4gMjApOworICAgICAgZWxzZSBpZiAoc2l6
-ZSAmIDB4ZmZmZmZmZmZmZikKKwlncnViX3ByaW50ZiAoIiAlNiIgUFJJdUdSVUJfVUlOVDY0X1Qg
-IkdCIiwgc2l6ZSA+PiAzMCk7CisgICAgICBlbHNlIGlmIChzaXplICYgMHgzZmZmZmZmZmZmZmZm
-KQorCWdydWJfcHJpbnRmICgiICU2IiBQUkl1R1JVQl9VSU5UNjRfVCAiVEIiLCBzaXplID4+IDQw
-KTsKKyAgICAgIGVsc2UgaWYgKHNpemUgJiAweGZmZmZmZmZmZmZmZmZmZikKKwlncnViX3ByaW50
-ZiAoIiAlNiIgUFJJdUdSVUJfVUlOVDY0X1QgIlBCIiwgc2l6ZSA+PiA1MCk7CiAgICAgICBlbHNl
-Ci0JewotCSAgc2l6ZSAvPSAxMDI0OwotCSAgaWYgKHNpemUgPCAxMDI0KQotCSAgICBncnViX3By
-aW50ZiAoIiAlNCIgUFJJdUdSVUJfVUlOVDY0X1QgIk1CIiwgc2l6ZSk7Ci0JICBlbHNlCi0JICAg
-IHsKLQkgICAgICBzaXplIC89IDEwMjQ7Ci0JICAgICAgaWYgKHNpemUgPCAxMDI0KQotCSAgICAg
-ICAgZ3J1Yl9wcmludGYgKCIgJTQiIFBSSXVHUlVCX1VJTlQ2NF9UICJHQiIsIHNpemUpOwotCSAg
-ICAgIGVsc2UKLQkgICAgICAgIHsKLQkgICAgICAgICAgc2l6ZSAvPSAxMDI0OwotCSAgICAgICAg
-ICBpZiAoc2l6ZSA8IDEwMjQpCi0JICAgICAgICAgICAgZ3J1Yl9wcmludGYgKCIgJTQiIFBSSXVH
-UlVCX1VJTlQ2NF9UICJUQiIsIHNpemUpOwotCSAgICAgICAgICBlbHNlCi0JICAgICAgICAgICAg
-ewotCSAgICAgICAgICAgICAgc2l6ZSAvPSAxMDI0OwotCSAgICAgICAgICAgICAgaWYgKHNpemUg
-PCAxMDI0KQotCSAgICAgICAgICAgICAgICBncnViX3ByaW50ZiAoIiAlNCIgUFJJdUdSVUJfVUlO
-VDY0X1QgIlBCIiwgc2l6ZSk7Ci0JICAgICAgICAgICAgICBlbHNlCi0JICAgICAgICAgICAgICAg
-IHsKLQkgICAgICAgICAgICAgICAgICBzaXplIC89IDEwMjQ7Ci0JICAgICAgICAgICAgICAgICAg
-Z3J1Yl9wcmludGYgKCIgJTQiIFBSSXVHUlVCX1VJTlQ2NF9UICJFQiIsIHNpemUpOwotCSAgICAg
-ICAgICAgICAgICB9Ci0JICAgICAgICAgICAgfQotCSAgICAgICAgfQotCSAgICB9Ci0JfQorCWdy
-dWJfcHJpbnRmICgiICU2IiBQUkl1R1JVQl9VSU5UNjRfVCAiRUIiLCBzaXplID4+IDYwKTsKIAog
-ICAgICAgYXR0ciA9IGRlc2MtPmF0dHJpYnV0ZTsKICAgICAgIGlmIChhdHRyICYgR1JVQl9FRklf
-TUVNT1JZX1JVTlRJTUUpCi0tIAoyLjQuMwoK
-
---_006_94D0CD8314A33A4D9D801C0FE68B40295BEB8E73G9W0745americas_
-Content-Type: application/octet-stream;
-	name="0003-lsefimmap-add-support-for-EfiPersistentMemory-type.patch"
-Content-Description: 0003-lsefimmap-add-support-for-EfiPersistentMemory-type.patch
-Content-Disposition: attachment;
-	filename="0003-lsefimmap-add-support-for-EfiPersistentMemory-type.patch";
-	size=981; creation-date="Thu, 17 Dec 2015 01:53:33 GMT";
-	modification-date="Thu, 17 Dec 2015 01:53:33 GMT"
-Content-Transfer-Encoding: base64
-
-RnJvbSA1MDFmODFmMzRjYWIwNTYwZTZlOTY5OTI0MjljYWJkOTdmNjc3Yjc0IE1vbiBTZXAgMTcg
-MDA6MDA6MDAgMjAwMQpGcm9tOiBSb2JlcnQgRWxsaW90dCA8ZWxsaW90dEBocGUuY29tPgpEYXRl
-OiBXZWQsIDE2IERlYyAyMDE1IDE2OjQzOjAzIC0wNjAwClN1YmplY3Q6IFtQQVRDSCAzLzVdIGxz
-ZWZpbW1hcDogYWRkIHN1cHBvcnQgZm9yIEVmaVBlcnNpc3RlbnRNZW1vcnkgdHlwZQoKRm9yIHRo
-ZSBsc2VmaW1tYXAgY29tbWFuZCwgYWRkIGEgc3RyaW5nIGZvciB0aGUgRWZpUGVyc2lzdGVudE1l
-bW9yeSB0eXBlIDE0CnRoYXQgd2FzIGFkZGVkIGluIFVFRkkgMi41LgoKVGhpcyBzaG91bGQgYWNj
-b21wYW55Cgk3NmNlMWRlNzQwIFRyYW5zbGF0ZSBVRUZJIHBlcnNpc3RlbnQgbWVtb3J5IHR5cGUK
-LS0tCiBncnViLWNvcmUvY29tbWFuZHMvZWZpL2xzZWZpbW1hcC5jIHwgMyArKy0KIDEgZmlsZSBj
-aGFuZ2VkLCAyIGluc2VydGlvbnMoKyksIDEgZGVsZXRpb24oLSkKCmRpZmYgLS1naXQgYS9ncnVi
-LWNvcmUvY29tbWFuZHMvZWZpL2xzZWZpbW1hcC5jIGIvZ3J1Yi1jb3JlL2NvbW1hbmRzL2VmaS9s
-c2VmaW1tYXAuYwppbmRleCA0ZTVhZjBjLi40NDM5NjU4IDEwMDY0NAotLS0gYS9ncnViLWNvcmUv
-Y29tbWFuZHMvZWZpL2xzZWZpbW1hcC5jCisrKyBiL2dydWItY29yZS9jb21tYW5kcy9lZmkvbHNl
-ZmltbWFwLmMKQEAgLTc0LDcgKzc0LDggQEAgZ3J1Yl9jbWRfbHNlZmltbWFwIChncnViX2NvbW1h
-bmRfdCBjbWQgX19hdHRyaWJ1dGVfXyAoKHVudXNlZCkpLAogCSAgIkFDUEktbnZzIiwKIAkgICJN
-TUlPICAgICIsCiAJICAiSU8tcG9ydHMiLAotCSAgIlBBTC1jb2RlIgorCSAgIlBBTC1jb2RlIiwK
-KwkgICJwZXJzaXN0ICIsCiAJfTsKICAgICAgIGlmIChkZXNjLT50eXBlIDwgQVJSQVlfU0laRSAo
-dHlwZXNfc3RyKSkKIAlncnViX3ByaW50ZiAoIiVzICIsIHR5cGVzX3N0cltkZXNjLT50eXBlXSk7
-Ci0tIAoyLjQuMwoK
-
---_006_94D0CD8314A33A4D9D801C0FE68B40295BEB8E73G9W0745americas_
-Content-Type: application/octet-stream;
-	name="0004-lsefimmap-Decode-EFI-memory-attributes-new-in-UEFI-2.patch"
-Content-Description: 0004-lsefimmap-Decode-EFI-memory-attributes-new-in-UEFI-2.patch
-Content-Disposition: attachment;
-	filename="0004-lsefimmap-Decode-EFI-memory-attributes-new-in-UEFI-2.patch";
-	size=1777; creation-date="Thu, 17 Dec 2015 01:53:33 GMT";
-	modification-date="Thu, 17 Dec 2015 01:53:33 GMT"
-Content-Transfer-Encoding: base64
-
-RnJvbSBjNWJiOWI0MWIyYThkNmRiMDUwMzY4YzMyMzliNzE0NWM5OWZiMDFiIE1vbiBTZXAgMTcg
-MDA6MDA6MDAgMjAwMQpGcm9tOiBSb2JlcnQgRWxsaW90dCA8ZWxsaW90dEBocGUuY29tPgpEYXRl
-OiBXZWQsIDE2IERlYyAyMDE1IDE2OjQ2OjM3IC0wNjAwClN1YmplY3Q6IFtQQVRDSCA0LzVdIGxz
-ZWZpbW1hcDogRGVjb2RlIEVGSSBtZW1vcnkgYXR0cmlidXRlcyBuZXcgaW4gVUVGSSAyLjUKCkZv
-ciB0aGUgbHNlZmltbWFwIGNvbW1hbmQsIGRlY29kZSB0aGUgbWVtb3J5IGF0dHJpYnV0ZXMgdGhh
-dAp3ZXJlIGFkZGVkIGluIFVFRkkgMi41OgoqIE5WIChub24tdm9sYXRpbGUpCiogTU9SRV9SRUxJ
-QUJMRSAoaGlnaGVyIHJlbGlhYmxlLCBlLmcuLCBtaXJyb3JlZCBtZW1vcnkgaW4gYSBzeXN0ZW0K
-ICB3aXRoIHBhcnRpYWwgbWVtb3J5IG1pcnJvcmluZykKKiBSTyAocmVhZC1vbmx5KQotLS0KIGdy
-dWItY29yZS9jb21tYW5kcy9lZmkvbHNlZmltbWFwLmMgfCA2ICsrKysrKwogaW5jbHVkZS9ncnVi
-L2VmaS9hcGkuaCAgICAgICAgICAgICB8IDMgKysrCiAyIGZpbGVzIGNoYW5nZWQsIDkgaW5zZXJ0
-aW9ucygrKQoKZGlmZiAtLWdpdCBhL2dydWItY29yZS9jb21tYW5kcy9lZmkvbHNlZmltbWFwLmMg
-Yi9ncnViLWNvcmUvY29tbWFuZHMvZWZpL2xzZWZpbW1hcC5jCmluZGV4IDQ0Mzk2NTguLmVmMDcy
-Y2MgMTAwNjQ0Ci0tLSBhL2dydWItY29yZS9jb21tYW5kcy9lZmkvbHNlZmltbWFwLmMKKysrIGIv
-Z3J1Yi1jb3JlL2NvbW1hbmRzL2VmaS9sc2VmaW1tYXAuYwpAQCAtMTMxLDYgKzEzMSwxMiBAQCBn
-cnViX2NtZF9sc2VmaW1tYXAgKGdydWJfY29tbWFuZF90IGNtZCBfX2F0dHJpYnV0ZV9fICgodW51
-c2VkKSksCiAJZ3J1Yl9wcmludGYgKCIgUlAiKTsKICAgICAgIGlmIChhdHRyICYgR1JVQl9FRklf
-TUVNT1JZX1hQKQogCWdydWJfcHJpbnRmICgiIFhQIik7CisgICAgICBpZiAoYXR0ciAmIEdSVUJf
-RUZJX01FTU9SWV9OVikKKwlncnViX3ByaW50ZiAoIiBOViIpOworICAgICAgaWYgKGF0dHIgJiBH
-UlVCX0VGSV9NRU1PUllfTU9SRV9SRUxJQUJMRSkKKwlncnViX3ByaW50ZiAoIiBNUiIpOworICAg
-ICAgaWYgKGF0dHIgJiBHUlVCX0VGSV9NRU1PUllfUk8pCisJZ3J1Yl9wcmludGYgKCIgUk8iKTsK
-IAogICAgICAgZ3J1Yl9wcmludGYgKCJcbiIpOwogICAgIH0KZGlmZiAtLWdpdCBhL2luY2x1ZGUv
-Z3J1Yi9lZmkvYXBpLmggYi9pbmNsdWRlL2dydWIvZWZpL2FwaS5oCmluZGV4IDJiYmZlMzQuLmM3
-YzlmMGUgMTAwNjQ0Ci0tLSBhL2luY2x1ZGUvZ3J1Yi9lZmkvYXBpLmgKKysrIGIvaW5jbHVkZS9n
-cnViL2VmaS9hcGkuaApAQCAtNDksNiArNDksOSBAQAogI2RlZmluZSBHUlVCX0VGSV9NRU1PUllf
-V1AJMHgwMDAwMDAwMDAwMDAxMDAwTEwKICNkZWZpbmUgR1JVQl9FRklfTUVNT1JZX1JQCTB4MDAw
-MDAwMDAwMDAwMjAwMExMCiAjZGVmaW5lIEdSVUJfRUZJX01FTU9SWV9YUAkweDAwMDAwMDAwMDAw
-MDQwMDBMTAorI2RlZmluZSBHUlVCX0VGSV9NRU1PUllfTlYJMHgwMDAwMDAwMDAwMDA4MDAwTEwK
-KyNkZWZpbmUgR1JVQl9FRklfTUVNT1JZX01PUkVfUkVMSUFCTEUJMHgwMDAwMDAwMDAwMDEwMDAw
-TEwKKyNkZWZpbmUgR1JVQl9FRklfTUVNT1JZX1JPCTB4MDAwMDAwMDAwMDAyMDAwMExMCiAjZGVm
-aW5lIEdSVUJfRUZJX01FTU9SWV9SVU5USU1FCTB4ODAwMDAwMDAwMDAwMDAwMExMCiAKICNkZWZp
-bmUgR1JVQl9FRklfT1BFTl9QUk9UT0NPTF9CWV9IQU5ETEVfUFJPVE9DT0wJMHgwMDAwMDAwMQot
-LSAKMi40LjMKCg==
-
---_006_94D0CD8314A33A4D9D801C0FE68B40295BEB8E73G9W0745americas_
-Content-Type: application/octet-stream;
-	name="0005-lsefimmap-Use-binary-units.patch"
-Content-Description: 0005-lsefimmap-Use-binary-units.patch
-Content-Disposition: attachment;
-	filename="0005-lsefimmap-Use-binary-units.patch"; size=2137;
-	creation-date="Thu, 17 Dec 2015 01:53:33 GMT";
-	modification-date="Thu, 17 Dec 2015 01:53:33 GMT"
-Content-Transfer-Encoding: base64
-
-RnJvbSA0MzdiZWIwOTUxZTVkZTFmZTIyNTRkNDRkODQ0OTA4ZTkzOTBjNzVjIE1vbiBTZXAgMTcg
-MDA6MDA6MDAgMjAwMQpGcm9tOiBSb2JlcnQgRWxsaW90dCA8ZWxsaW90dEBocGUuY29tPgpEYXRl
-OiBXZWQsIDE2IERlYyAyMDE1IDIwOjE0OjQwIC0wNjAwClN1YmplY3Q6IFtQQVRDSCA1LzVdIGxz
-ZWZpbW1hcDogVXNlIGJpbmFyeSB1bml0cwoKVXNlIHByb3BlciBJRUMgYmluYXJ5IHVuaXRzIChL
-aUIsIE1pQiwgZXRjLikgZm9yIHBvd2VyLW9mLXR3bwp2YWx1ZXMgcmF0aGVyIHRoYW4gbWlzdXNp
-bmcgU0kgcG93ZXItb2YtdGVuIHVuaXRzIChLQiwgTUIsIGV0Yy4pCi0tLQogZ3J1Yi1jb3JlL2Nv
-bW1hbmRzL2VmaS9sc2VmaW1tYXAuYyB8IDE0ICsrKysrKystLS0tLS0tCiAxIGZpbGUgY2hhbmdl
-ZCwgNyBpbnNlcnRpb25zKCspLCA3IGRlbGV0aW9ucygtKQoKZGlmZiAtLWdpdCBhL2dydWItY29y
-ZS9jb21tYW5kcy9lZmkvbHNlZmltbWFwLmMgYi9ncnViLWNvcmUvY29tbWFuZHMvZWZpL2xzZWZp
-bW1hcC5jCmluZGV4IGVmMDcyY2MuLjVkZTZlNDUgMTAwNjQ0Ci0tLSBhL2dydWItY29yZS9jb21t
-YW5kcy9lZmkvbHNlZmltbWFwLmMKKysrIGIvZ3J1Yi1jb3JlL2NvbW1hbmRzL2VmaS9sc2VmaW1t
-YXAuYwpAQCAtNTEsNyArNTEsNyBAQCBncnViX2NtZF9sc2VmaW1tYXAgKGdydWJfY29tbWFuZF90
-IGNtZCBfX2F0dHJpYnV0ZV9fICgodW51c2VkKSksCiAKICAgZ3J1Yl9wcmludGYKICAgICAoIlR5
-cGUgICAgICBQaHlzaWNhbCBzdGFydCAgLSBlbmQgICAgICAgICAgICAgI1BhZ2VzICAgIgotICAg
-ICAiICAgIFNpemUgQXR0cmlidXRlc1xuIik7CisgICAgICIgICAgIFNpemUgQXR0cmlidXRlc1xu
-Iik7CiAgIG1lbW9yeV9tYXBfZW5kID0gQUREX01FTU9SWV9ERVNDUklQVE9SIChtZW1vcnlfbWFw
-LCBtYXBfc2l6ZSk7CiAgIGZvciAoZGVzYyA9IG1lbW9yeV9tYXA7CiAgICAgICAgZGVzYyA8IG1l
-bW9yeV9tYXBfZW5kOwpAQCAtMTAwLDE3ICsxMDAsMTcgQEAgZ3J1Yl9jbWRfbHNlZmltbWFwIChn
-cnViX2NvbW1hbmRfdCBjbWQgX19hdHRyaWJ1dGVfXyAoKHVudXNlZCkpLAogICAgICAgICogY29s
-dW1ucyB3aWxsIGJlIG9mZiBpZiBub3QsIGJ1dCB0aGlzIGlzIHByZWZlcmFibGUgdG8gcm91bmRp
-bmcuCiAgICAgICAgKi8KICAgICAgIGlmIChzaXplICYgMHhmZmZmZikKLQlncnViX3ByaW50ZiAo
-IiAlNiIgUFJJdUdSVUJfVUlOVDY0X1QgIktCIiwgc2l6ZSA+PiAxMCk7CisJZ3J1Yl9wcmludGYg
-KCIgJTYiIFBSSXVHUlVCX1VJTlQ2NF9UICJLaUIiLCBzaXplID4+IDEwKTsKICAgICAgIGVsc2Ug
-aWYgKHNpemUgJiAweDNmZmZmZmZmKQotCWdydWJfcHJpbnRmICgiICU2IiBQUkl1R1JVQl9VSU5U
-NjRfVCAiTUIiLCBzaXplID4+IDIwKTsKKwlncnViX3ByaW50ZiAoIiAlNiIgUFJJdUdSVUJfVUlO
-VDY0X1QgIk1pQiIsIHNpemUgPj4gMjApOwogICAgICAgZWxzZSBpZiAoc2l6ZSAmIDB4ZmZmZmZm
-ZmZmZikKLQlncnViX3ByaW50ZiAoIiAlNiIgUFJJdUdSVUJfVUlOVDY0X1QgIkdCIiwgc2l6ZSA+
-PiAzMCk7CisJZ3J1Yl9wcmludGYgKCIgJTYiIFBSSXVHUlVCX1VJTlQ2NF9UICJHaUIiLCBzaXpl
-ID4+IDMwKTsKICAgICAgIGVsc2UgaWYgKHNpemUgJiAweDNmZmZmZmZmZmZmZmYpCi0JZ3J1Yl9w
-cmludGYgKCIgJTYiIFBSSXVHUlVCX1VJTlQ2NF9UICJUQiIsIHNpemUgPj4gNDApOworCWdydWJf
-cHJpbnRmICgiICU2IiBQUkl1R1JVQl9VSU5UNjRfVCAiVGlCIiwgc2l6ZSA+PiA0MCk7CiAgICAg
-ICBlbHNlIGlmIChzaXplICYgMHhmZmZmZmZmZmZmZmZmZmYpCi0JZ3J1Yl9wcmludGYgKCIgJTYi
-IFBSSXVHUlVCX1VJTlQ2NF9UICJQQiIsIHNpemUgPj4gNTApOworCWdydWJfcHJpbnRmICgiICU2
-IiBQUkl1R1JVQl9VSU5UNjRfVCAiUGlCIiwgc2l6ZSA+PiA1MCk7CiAgICAgICBlbHNlCi0JZ3J1
-Yl9wcmludGYgKCIgJTYiIFBSSXVHUlVCX1VJTlQ2NF9UICJFQiIsIHNpemUgPj4gNjApOworCWdy
-dWJfcHJpbnRmICgiICU2IiBQUkl1R1JVQl9VSU5UNjRfVCAiRWlCIiwgc2l6ZSA+PiA2MCk7CiAK
-ICAgICAgIGF0dHIgPSBkZXNjLT5hdHRyaWJ1dGU7CiAgICAgICBpZiAoYXR0ciAmIEdSVUJfRUZJ
-X01FTU9SWV9SVU5USU1FKQotLSAKMi40LjMKCg==
-
---_006_94D0CD8314A33A4D9D801C0FE68B40295BEB8E73G9W0745americas_--
+-- 
+I've joined the list, so no need to CC, thanks.
 
