@@ -1,49 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aBT8x-0002sT-Kf
-	for mharc-grub-devel@gnu.org; Tue, 22 Dec 2015 15:02:47 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:50112)
+	id 1aBUGP-0001v0-Es
+	for mharc-grub-devel@gnu.org; Tue, 22 Dec 2015 16:14:33 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:57663)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1aBT8v-0002pB-F0
-	for grub-devel@gnu.org; Tue, 22 Dec 2015 15:02:46 -0500
+	(envelope-from <patrakov@gmail.com>) id 1aBTll-00075m-1r
+	for grub-devel@gnu.org; Tue, 22 Dec 2015 15:42:53 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1aBT8u-0003xz-H2
-	for grub-devel@gnu.org; Tue, 22 Dec 2015 15:02:45 -0500
-Received: from mail-lb0-x236.google.com ([2a00:1450:4010:c04::236]:33346)
+	(envelope-from <patrakov@gmail.com>) id 1aBTlk-00048q-4G
+	for grub-devel@gnu.org; Tue, 22 Dec 2015 15:42:52 -0500
+Received: from mail-wm0-x229.google.com ([2a00:1450:400c:c09::229]:35265)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>)
-	id 1aBT8r-0003xE-Ao; Tue, 22 Dec 2015 15:02:41 -0500
-Received: by mail-lb0-x236.google.com with SMTP id sv6so29877344lbb.0;
-	Tue, 22 Dec 2015 12:02:41 -0800 (PST)
+	(envelope-from <patrakov@gmail.com>)
+	id 1aBTli-00048S-4K; Tue, 22 Dec 2015 15:42:50 -0500
+Received: by mail-wm0-x229.google.com with SMTP id l126so124793570wml.0;
+	Tue, 22 Dec 2015 12:42:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=to:from:subject:message-id:date:user-agent:mime-version
-	:content-type:content-transfer-encoding;
-	bh=JQgZ5pWmmcNvLDKVGUWuFGW/HNswuzOsLaVyfptfG68=;
-	b=UMZfMxNjBxW/UCKt7DVdBQnKHYVeJws08lx+R96ibf02uM4nr8xIw1Jjz+sy9dqj+t
-	eEviGKgz67B1W4hBzB3NY+iINFUSNDzHOHTJJ3/n5gBXbTdcuX+hbh09QQ4fcli6VFsR
-	4pmto6MwVp0enJ139XmGzBg8kMJa+k6jFJYoBWWPUDZhKjoU7Ea5TPa+QJjcDFSwFvyL
-	ekL5iIPhnQ0axjwX/IoM7VPMq63+vU4j+cK861fCe74hOSuErpJ4nlL4Pi4/wZeFcYZd
-	7asas9Ec/jP50XVVQUB76zdxWvNYbYk4iHNxahIdTbipiAeyIddhSKzx3k3JvbkFl2Ze
-	MhVA==
-X-Received: by 10.112.126.234 with SMTP id nb10mr7395234lbb.144.1450814560486; 
-	Tue, 22 Dec 2015 12:02:40 -0800 (PST)
-Received: from [192.168.1.41] (ppp91-76-25-247.pppoe.mtu-net.ru.
-	[91.76.25.247]) by smtp.gmail.com with ESMTPSA id
-	nq2sm5996588lbb.33.2015.12.22.12.02.39
+	h=subject:to:references:from:message-id:date:user-agent:mime-version
+	:in-reply-to:content-type:content-transfer-encoding;
+	bh=stspQ5h8n429tw8kc9TojL/B/OlmcQ7vEAbTXVk/XjU=;
+	b=aXEBW8MGErME/Zu26qBo1wVCtwWv3pte/4fOAWxMN+Lo9G2g80xmnxOykT10WqZvGF
+	wkLIsq6GafUEv2o0Cj8blbc7Wl4i2qxpYJC/cCAxPqVVwgkOAbCLWokvBI1okoZtxEUW
+	wfoLZ6o/cnhQGMBp3HhPbqQTdWr1jeQdRnymQ/rW5upMDum3JBZS83So3KQNAjWYT7hl
+	Al6Q0EZ74cezF2awM7Ys1qQbIp4hA/gZ7H3iBMHHdvNmTBsJe0slx0Aw6m2cPTZBHxQv
+	+kUNGZFBuL9ToSv7V7XTVjYYGoHjJSAKPtc6S03kPD+LdVAkRXxhwjbyNT8bx6OZ+lIb
+	Yreg==
+X-Received: by 10.194.79.8 with SMTP id f8mr30222520wjx.6.1450816969526;
+	Tue, 22 Dec 2015 12:42:49 -0800 (PST)
+Received: from ?IPv6:2001:470:28:8b0:96de:80ff:fe6f:9ad4?
+	([2001:470:28:8b0:96de:80ff:fe6f:9ad4])
+	by smtp.googlemail.com with ESMTPSA id
+	197sm26437591wmt.19.2015.12.22.12.42.47
 	(version=TLSv1/SSLv3 cipher=OTHER);
-	Tue, 22 Dec 2015 12:02:39 -0800 (PST)
-To: The development of GNU GRUB <grub-devel@gnu.org>, bug-xorriso@gnu.org
-From: Andrei Borzenkov <arvidjaar@gmail.com>
-Subject: grub-mkrescue does not boot on older Macs as USB stick
-X-Enigmail-Draft-Status: N1110
-Message-ID: <5679AC5E.2080300@gmail.com>
-Date: Tue, 22 Dec 2015 23:02:38 +0300
+	Tue, 22 Dec 2015 12:42:48 -0800 (PST)
+Subject: Re: [Bug-xorriso] grub-mkrescue does not boot on older Macs as USB
+	stick
+To: Andrei Borzenkov <arvidjaar@gmail.com>,
+	The development of GNU GRUB <grub-devel@gnu.org>, bug-xorriso@gnu.org
+References: <5679AC52.50604@gmail.com>
+From: "Alexander E. Patrakov" <patrakov@gmail.com>
+Message-ID: <5679B5C6.7090508@gmail.com>
+Date: Wed, 23 Dec 2015 01:42:46 +0500
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
 	Thunderbird/38.4.0
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+In-Reply-To: <5679AC52.50604@gmail.com>
+Content-Type: text/plain; charset=utf-8; format=flowed
 Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2a00:1450:4010:c04::236
+X-Received-From: 2a00:1450:400c:c09::229
+X-Mailman-Approved-At: Tue, 22 Dec 2015 16:14:32 -0500
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -56,36 +61,38 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 22 Dec 2015 20:02:46 -0000
+X-List-Received-Date: Tue, 22 Dec 2015 20:42:54 -0000
 
-I tested stock grub-mkrescue on MacBook 3,1 (late 2007, Core 2 Duo) and
-iMac 9.1 (2009, same CPU) as USB stick. Neither boots; moreover,
-inserting USB stick when boot manager is shown hangs system (it stops
-reacting to mouse/keyboard); if stick is inserted during boot it never
-gets as far as even showing boot manager.
+23.12.2015 01:02, Andrei Borzenkov пишет:
+> I tested stock grub-mkrescue on MacBook 3,1 (late 2007, Core 2 Duo) and
+> iMac 9.1 (2009, same CPU) as USB stick. Neither boots; moreover,
+> inserting USB stick when boot manager is shown hangs system (it stops
+> reacting to mouse/keyboard); if stick is inserted during boot it never
+> gets as far as even showing boot manager.
+>
+> Alexander reported something similar for 2007 Macs.
+>
+> Stick is not detected even when inserted under OS X. MacBook runs 10.7
+> and reports that USB stick is not readable and suggests to iniitialize
+> it; iMac runs 10.9 and simply ignores it (may be I do not know where to
+> look).
 
-Alexander reported something similar for 2007 Macs.
+Thank you for looking into this. The description does match what was 
+communicated to me by the person who owns that 2007 Mac.
 
-Stick is not detected even when inserted under OS X. MacBook runs 10.7
-and reports that USB stick is not readable and suggests to iniitialize
-it; iMac runs 10.9 and simply ignores it (may be I do not know where to
-look).
+I have compiled grub as of git revision a9399f2 on my virtual machine, 
+with the same options as Debian does. Actually, I used their packaging 
+minus all patches and minus 915resolution add-on. So, I will be able to 
+test any further patches on my zoo of machines, too.
 
-I tried two different USB and one of them boots fine here on Dell
-Latitude E5450 as EFI so I do not think both of them are defect. Of
-course, they are not of finest quality ...
+The first thought, though, is related to the fact that the Porteus Kiosk 
+image uses partitions aligned to 1 MB. It may be a good idea to force 
+this on grub-mkrescue command line and test-boot the result.
 
-Same image as CD boots (I tried only MacBook but do not have reasons to
-think that iMac will not boot). It presents three choices - two EFI and
-one Windows. Windows ends up in presenting 1, 2 menu (without any
-additional explanation) and not accepting any input. This is known
-problem with legacy El Torito boot. First EFI boots; checking $cmdpath
-it boots from HFS+ partition. Second EFI does not boot and falls through
-to default boot order. When I try to chainload bootx64.efi manually (I
-have dual OS X/openSUSE on it) it actually boots fine. I /think/ it
-tries to load \EFI\Boot\boot.efi which is 32 bit only. I need to test
-with removed boot.efi and with fat image.
+The second thought is that they built grub with a lot more preloaded 
+modules, and removed boot.efi from the EFI image. Instead, they put a 
+startup.nsh script there, which tries to run bootia32.efi and bootx64.efi.
 
-I do not know if mkrescue image ever booted as USB on Mac. Alexander
-says it does on modern Mac; anyone ever tried it on earlier models?
+-- 
+Alexander E. Patrakov
 
