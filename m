@@ -1,45 +1,49 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aBOin-0006JQ-5m
-	for mharc-grub-devel@gnu.org; Tue, 22 Dec 2015 10:19:29 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:57829)
+	id 1aBSRA-0003x3-IA
+	for mharc-grub-devel@gnu.org; Tue, 22 Dec 2015 14:17:32 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:40799)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <ypid@riseup.net>) id 1aBOij-0006IA-Gd
-	for grub-devel@gnu.org; Tue, 22 Dec 2015 10:19:26 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1aBSR8-0003vN-8H
+	for grub-devel@gnu.org; Tue, 22 Dec 2015 14:17:31 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <ypid@riseup.net>) id 1aBOid-00074v-N2
-	for grub-devel@gnu.org; Tue, 22 Dec 2015 10:19:25 -0500
-Received: from mx1.riseup.net ([198.252.153.129]:35499)
+	(envelope-from <arvidjaar@gmail.com>) id 1aBSR7-00024f-1y
+	for grub-devel@gnu.org; Tue, 22 Dec 2015 14:17:30 -0500
+Received: from mail-lb0-x236.google.com ([2a00:1450:4010:c04::236]:34803)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <ypid@riseup.net>) id 1aBOid-00073q-DO
-	for grub-devel@gnu.org; Tue, 22 Dec 2015 10:19:19 -0500
-Received: from cotinga.riseup.net (unknown [10.0.1.164])
-	(using TLSv1 with cipher ECDHE-RSA-AES256-SHA (256/256 bits))
-	(Client CN "*.riseup.net",
-	Issuer "COMODO RSA Domain Validation Secure Server CA" (verified OK))
-	by mx1.riseup.net (Postfix) with ESMTPS id 12CCF1A050D
-	for <grub-devel@gnu.org>; Tue, 22 Dec 2015 07:19:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=riseup.net; s=squak;
-	t=1450797558; bh=GXC579fKgQ88gNRyJ0sKGAksc9uy/C7Y+D/oY2hwZvo=;
-	h=From:Subject:To:Date:From;
-	b=XHeQDGUlw7ZJ9tY+t/BGZbeoicSPJ5NXEoM3WShvG7oCKDZvZKaMCzn6mBgd3XqQi
-	l1JVe0klpAyBQFqwr1HeD0C1IHjD9Wy9q/KT+mPRgezwqi7AqTAmiajejq+WPetMbA
-	vxei4gvHXa3TtBMYgwLqwbwSxqSzlMzb/X41CSDA=
-Received: from [127.0.0.1] (localhost [127.0.0.1]) (Authenticated sender: ypid)
-	with ESMTPSA id 498174021B
-From: Robin Schneider <ypid@riseup.net>
-Subject: [PATCH] Allow to add/change menu entry class defaults.
+	(envelope-from <arvidjaar@gmail.com>)
+	id 1aBSR2-00022y-2z; Tue, 22 Dec 2015 14:17:24 -0500
+Received: by mail-lb0-x236.google.com with SMTP id pv2so50199079lbb.1;
+	Tue, 22 Dec 2015 11:17:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=to:from:subject:message-id:date:user-agent:mime-version
+	:content-type:content-transfer-encoding;
+	bh=vwsWgnSwdQC3Y5/xY+PhGvZSFlDtIvBfaYONaX3w230=;
+	b=P0d8/iaeZZRz8YfYgKkUUPmj6QeMsxBzX78sa8/gxgxtV1DZCONT2vAJR9AOnvBwdy
+	2OVWKAjLrzU3ccrZp86Q4Akj6+eHSxJ94Qaf5go2qZdnhAn5rIeNdaZIVntAhAX5SyJ7
+	yz+14ut6DYl7qpOgWLluJgQ1q95TJELOXpXkagQbwTx0b6kNfoZcOGcbjbFyRv3MLTFf
+	ifqwNvYQtMjzSl4nbdzkLODsaE41n/kwgg7uMMYpItmtGNAGMs2cD4/JId9ZFEQ5wnO+
+	koFGDTPWkLhchk05KfQVKxetPxpf9YrlGYnFiT9xaRWp5RAufOmG+YhagsaV83h/G97Q
+	Hquw==
+X-Received: by 10.112.73.69 with SMTP id j5mr3098615lbv.124.1450811843200;
+	Tue, 22 Dec 2015 11:17:23 -0800 (PST)
+Received: from [192.168.1.41] (ppp91-76-25-247.pppoe.mtu-net.ru.
+	[91.76.25.247]) by smtp.gmail.com with ESMTPSA id
+	aa4sm5738211lbc.10.2015.12.22.11.17.21
+	(version=TLSv1/SSLv3 cipher=OTHER);
+	Tue, 22 Dec 2015 11:17:22 -0800 (PST)
+To: The development of GNU GRUB <grub-devel@gnu.org>, bug-xorriso@gnu.org
+From: Andrei Borzenkov <arvidjaar@gmail.com>
+Subject: grub-mkrescue hfsplus GPT partition is not mountable on Linux
 X-Enigmail-Draft-Status: N1110
-To: grub-devel@gnu.org
-Message-ID: <567969EB.1090109@riseup.net>
-Date: Tue, 22 Dec 2015 16:19:07 +0100
+Message-ID: <5679A1C0.5020702@gmail.com>
+Date: Tue, 22 Dec 2015 22:17:20 +0300
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
-	Icedove/38.4.0
+	Thunderbird/38.4.0
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="------------000301000201060700070708"
-X-Virus-Scanned: clamav-milter 0.98.7 at mx1.riseup.net
-X-Virus-Status: Clean
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 198.252.153.129
+X-Received-From: 2a00:1450:4010:c04::236
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -52,178 +56,103 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 22 Dec 2015 15:19:26 -0000
+X-List-Received-Date: Tue, 22 Dec 2015 19:17:31 -0000
 
-This is a multi-part message in MIME format.
---------------000301000201060700070708
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 7bit
+Current GRUB GIT, Ubuntu 14.04 (kernel 3.13.0-74-generic), USB stick (I
+have no CD drive).
 
------BEGIN PGP SIGNED MESSAGE-----
-Hash: SHA512
+xorriso used under openSUSE Tumbleweed:
 
-Useful for changing the default access level for menu entries when using
-GRUBs password protection feature.
-
-Ansible role which makes use of this patch:
-https://github.com/debops/ansible-grub/pull/7
-
-Let me know what you think.
-
-- -- 
-Live long and prosper
-Robin `ypid` Schneider
------BEGIN PGP SIGNATURE-----
-
-iQIcBAEBCgAGBQJWeWnqAAoJEIb9mAu/GkD4VG4P/2b7pozgh8MCGJs+5W5tB2Ix
-JdNMnMi+txhVrSDUX2e0ILQkQk6+dVGAP5Lz3IyHtuJFogqdxYx+v5N/o31aAm6l
-obSCzbgf5DhKxig00Me/8rT6tpGllULqIeKge7gduxNIy9qT5lsSqdD8qvtRf+Mv
-Ak3KxOYH/smNVXBV2EuoqRHFE20GkDjUeW4ECgoB7k6kkVSBHikwo8cbzDSXnOqs
-aJlx7vI/Ztpud8qYyJQbV6S+ezcHOeMViydLkd7UmPxJysULjUQJ5vYOsXQKiUW+
-o97/xvXLzrMO3XXbJEub9utJYMqvsug1I9fzdPlJ+TmPVxGT9Cuw1RY3a/W60jXX
-Vg8mu2DaZZeUP9U7BqrpAeKA0Rj/WEiYq++V11n7vx1MwvSRdXRtftGabKCTGSHq
-a1IobHu3ojcbCj/q3V1c+N6SLGAWvzaSlcJurAKpNGGaxj628MvU9kYsqwImPxEW
-mToRs0CEu7HS0+kQa3doSpArV1mC0tAb0MtEAQ/OZtfxMdGfgC1LSXwk6hWPi26x
-4/bMeUr7eJzN9uSta5xUSW+7n4ooa7LN8sxY9DkQT3glWyUyZCPVwbXmI96nWZ8J
-owMFvrU3tIV5llEpZ9sg1YUFKYkrpDffdRN5Qsnzm8gL72urPJ4B7S12c9rmut8p
-1bU5G+0z+hM0/DBdVWTE
-=bJj/
------END PGP SIGNATURE-----
-
---------------000301000201060700070708
-Content-Type: text/x-patch;
- name="0001-Allow-to-add-change-menu-entry-class-defaults.patch"
-Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment;
- filename="0001-Allow-to-add-change-menu-entry-class-defaults.patch"
-
-From f769c045f246859224fbf0037a5617cdf4de35bb Mon Sep 17 00:00:00 2001
-From: Robin Schneider <ypid@riseup.net>
-Date: Tue, 22 Dec 2015 16:11:13 +0100
-Subject: [PATCH] Allow to add/change menu entry class defaults.
-
-Useful for changing the default access level for menu entries when using
-GRUBs password protection feature.
-Ansible role which makes use of this patch:
-https://github.com/debops/ansible-grub/pull/7
----
- util/grub-mkconfig.in       | 12 +++++++++++-
- util/grub.d/10_hurd.in      |  2 +-
- util/grub.d/10_illumos.in   |  2 +-
- util/grub.d/10_kfreebsd.in  |  2 +-
- util/grub.d/10_linux.in     |  2 +-
- util/grub.d/20_linux_xen.in |  2 +-
- 6 files changed, 16 insertions(+), 6 deletions(-)
-
-diff --git a/util/grub-mkconfig.in b/util/grub-mkconfig.in
-index 3183744..56a88e2 100644
---- a/util/grub-mkconfig.in
-+++ b/util/grub-mkconfig.in
-@@ -227,7 +227,17 @@ export GRUB_DEFAULT \
-   GRUB_ENABLE_CRYPTODISK \
-   GRUB_BADRAM \
-   GRUB_OS_PROBER_SKIP_LIST \
--  GRUB_DISABLE_SUBMENU
-+  GRUB_DISABLE_SUBMENU \
-+  GRUB_LINUX_MENUENTRY_CLASS \
-+  GRUB_LINUX_MENUENTRY_CLASS_ADDITIONAL \
-+  GRUB_XEN_MENUENTRY_CLASS \
-+  GRUB_XEN_MENUENTRY_CLASS_ADDITIONAL \
-+  GRUB_HURD_MENUENTRY_CLASS \
-+  GRUB_HURD_MENUENTRY_CLASS_ADDITIONAL \
-+  GRUB_ILLUMOS_MENUENTRY_CLASS \
-+  GRUB_ILLUMOS_MENUENTRY_CLASS_ADDITIONAL \
-+  GRUB_KFREEBSD_MENUENTRY_CLASS \
-+  GRUB_KFREEBSD_MENUENTRY_CLASS_ADDITIONAL
- 
- if test "x${grub_cfg}" != "x"; then
-   rm -f "${grub_cfg}.new"
-diff --git a/util/grub.d/10_hurd.in b/util/grub.d/10_hurd.in
-index 59a9a48..4b31d11 100644
---- a/util/grub.d/10_hurd.in
-+++ b/util/grub.d/10_hurd.in
-@@ -26,7 +26,7 @@ export TEXTDOMAINDIR="@localedir@"
- 
- . "$pkgdatadir/grub-mkconfig_lib"
- 
--CLASS="--class gnu --class os"
-+CLASS=${GRUB_HURD_MENUENTRY_CLASS:-"--class gnu --class os ${GRUB_HURD_MENUENTRY_CLASS_ADDITIONAL:-}"}
- 
- if [ "x${GRUB_DISTRIBUTOR}" = "x" ] ; then
-   OS=GNU
-diff --git a/util/grub.d/10_illumos.in b/util/grub.d/10_illumos.in
-index a133e1b..0f62a24 100644
---- a/util/grub.d/10_illumos.in
-+++ b/util/grub.d/10_illumos.in
-@@ -25,7 +25,7 @@ datarootdir="@datarootdir@"
- export TEXTDOMAIN=@PACKAGE@
- export TEXTDOMAINDIR="@localedir@"
- 
--CLASS="--class os"
-+CLASS=${GRUB_ILLUMOS_MENUENTRY_CLASS:-"--class os ${GRUB_ILLUMOS_MENUENTRY_CLASS_ADDITIONAL:-}"}
- 
- case "${GRUB_DISTRIBUTOR}" in
-   *)
-diff --git a/util/grub.d/10_kfreebsd.in b/util/grub.d/10_kfreebsd.in
-index 9d8e8fd..773d151 100644
---- a/util/grub.d/10_kfreebsd.in
-+++ b/util/grub.d/10_kfreebsd.in
-@@ -25,7 +25,7 @@ datarootdir="@datarootdir@"
- export TEXTDOMAIN=@PACKAGE@
- export TEXTDOMAINDIR="@localedir@"
- 
--CLASS="--class os"
-+CLASS=${GRUB_KFREEBSD_MENUENTRY_CLASS:-"--class os ${GRUB_KFREEBSD_MENUENTRY_CLASS_ADDITIONAL:-}"}
- 
- case "${GRUB_DISTRIBUTOR}" in
-   Debian)
-diff --git a/util/grub.d/10_linux.in b/util/grub.d/10_linux.in
-index 859b608..18fb521 100644
---- a/util/grub.d/10_linux.in
-+++ b/util/grub.d/10_linux.in
-@@ -26,7 +26,7 @@ datarootdir="@datarootdir@"
- export TEXTDOMAIN=@PACKAGE@
- export TEXTDOMAINDIR="@localedir@"
- 
--CLASS="--class gnu-linux --class gnu --class os"
-+CLASS=${GRUB_LINUX_MENUENTRY_CLASS:-"--class gnu-linux --class gnu --class os ${GRUB_LINUX_MENUENTRY_CLASS_ADDITIONAL:-}"}
- 
- if [ "x${GRUB_DISTRIBUTOR}" = "x" ] ; then
-   OS=GNU/Linux
-diff --git a/util/grub.d/20_linux_xen.in b/util/grub.d/20_linux_xen.in
-index f532fb9..fcc8cf9 100644
---- a/util/grub.d/20_linux_xen.in
-+++ b/util/grub.d/20_linux_xen.in
-@@ -26,7 +26,7 @@ datarootdir="@datarootdir@"
- export TEXTDOMAIN=@PACKAGE@
- export TEXTDOMAINDIR="@localedir@"
- 
--CLASS="--class gnu-linux --class gnu --class os --class xen"
-+CLASS=${GRUB_XEN_MENUENTRY_CLASS:-"--class gnu-linux --class gnu --class os --class xen ${GRUB_XEN_MENUENTRY_CLASS_ADDITIONAL:-}"}
- 
- if [ "x${GRUB_DISTRIBUTOR}" = "x" ] ; then
-   OS=GNU/Linux
--- 
-2.1.4
+xorriso 1.4.0
+ISO 9660 Rock Ridge filesystem manipulator and CD/DVD/BD burn program
+Copyright (C) 2014, Thomas Schmitt <scdbackup@gmx.net>, libburnia project.
+xorriso version   :  1.4.0
+Version timestamp :  2015.05.17.112001
+Build timestamp   :  -none-given-
+libisofs   in use :  1.4.0  (min. 1.4.0)
+libburn    in use :  1.4.0  (min. 1.4.0)
+libburn OS adapter:  internal GNU/Linux SG_IO adapter sg-linux
+libisoburn in use :  1.4.0  (min. 1.4.0)
+Provided under GNU GPL version 2 or later.
+There is NO WARRANTY, to the extent permitted by law.
 
 
---------------000301000201060700070708
-Content-Type: application/pgp-signature;
- name="0001-Allow-to-add-change-menu-entry-class-defaults.patch.sig"
-Content-Transfer-Encoding: base64
-Content-Disposition: attachment;
- filename*0="0001-Allow-to-add-change-menu-entry-class-defaults.patch.sig"
+Attempt to mount third GPR partition as HFS+ results in failure.
+Additionally it tries to interpret the first (dummy) partition, which is
+not fatal but annoying.
 
-iQIcBAABCgAGBQJWeWnrAAoJEIb9mAu/GkD4haMP/22xiG3IXDhIKskj4DMkGNq8SWVHngi3
-0GwT61yPT9dts1QTdBaYcBo1fwnPBCicqhRNtAwhNZpsE1j8g7rZt9oiIslsNUcH+a0d2iZG
-D85M/g1fImZBBnkyXbSP8Th1h4QsOtkl7Si0au/DHngVIydrV9H++No3vne93z/mLOkfMcZk
-rKOOH3/A7mc/1ESVX4mGus0eCXBcWQH4fBBPDngf9XaSYeC17U2rWLFlzgCCFdzNapBQ73w8
-cQkeiFwS9H0s++Eqfvj4OhgM6nmQ9HJ9qG0/EFlQxq/3neW7iiKLP+sTMph+BAffdQgQ/MZB
-MvUZRxAuE1hRRaSYljehTCR8jIUlzWBBclXi01mskecalPrKcufiUFMm+PrvE4bD6RwQtH/I
-bwjHQPnp1aDqHocBxYWeqxwCwHVDqVV7AgekjVVwGn+yaWW1OhoBfWGJzSLbuCSQMDeciwZk
-/wd8qV+kQaPADlc1gGZf0RMrbA1/PpKqohUwIHBrsNFSIwcYO1gdlYO6IQuy0tSYJPGdHicI
-FexN4AXIxcY+rmrGwLCajf/mYOKWfGASIEEV8Z9qoDs9BH9bNTCRKXV4R7PWuZL+JFut62of
-N6h3giY8kWe+eNIQT63kihPVOL0hqE9lVz3/0pnxUCPLLZJ5b7NVt2aSojnhosnrgRTX9Wfe
-DQyc
---------------000301000201060700070708--
+[24623.255932]  sdb: sdb1 sdb2 sdb3
+[24623.256733] sd 5:0:0:0: [sdb] No Caching mode page found
+[24623.256736] sd 5:0:0:0: [sdb] Assuming drive cache: write through
+[24623.256738] sd 5:0:0:0: [sdb] Attached SCSI removable disk
+[24623.483845] isofs_fill_super: bread failed, dev=sdb1, iso_blknum=71,
+block=142
+[24623.487605] hfsplus: invalid secondary volume header
+[24623.487608] hfsplus: unable to find HFS+ superblock
+
+xorriso report.
+
+El Torito catalog  : 1674  1
+El Torito cat path : /boot.catalog
+El Torito images   :   N  Pltf  B   Emul  Ld_seg  Hdpt  Ldsiz         LBA
+El Torito boot img :   1  BIOS  y   none  0x0000  0x00      4        7279
+El Torito boot img :   2  UEFI  y   none  0x0000  0x00   5760          87
+El Torito img path :   1  /boot/grub/i386-pc/eltorito.img
+El Torito img opts :   1  boot-info-table grub2-boot-info
+El Torito img path :   2  /efi.img
+System area options: 0x00004201
+System area summary: MBR protective-msdos-label grub2-mbr cyl-align-off
+GPT APM
+ISO image size/512 : 30292
+Partition offset   : 0
+MBR heads per cyl  : 64
+MBR secs per head  : 32
+MBR partition table:   N Status  Type        Start       Blocks
+MBR partition      :   1   0x00  0xee            1        30291
+GPT                :   N  Info
+GPT disk GUID      :      9b29d8ed2179ff43a11959efd5fa085e
+GPT entry array    :      20  176  separated
+GPT lba range      :      64  30246  30291
+GPT partition name :   1  4700610070003000
+GPT partname local :   1  Gap0
+GPT partition GUID :   1  9b29d8ed2179ff43a11a59efd5fa085e
+GPT type GUID      :   1  a2a0d0ebe5b9334487c068b6b72699c7
+GPT partition flags:   1  0x1000000000000001
+GPT start and size :   1  64  284
+GPT partition name :   2
+450046004900200062006f006f007400200070006100720074006900740069006f006e00
+GPT partname local :   2  EFI boot partition
+GPT partition GUID :   2  9b29d8ed2179ff43a11b59efd5fa085e
+GPT type GUID      :   2  28732ac11ff8d211ba4b00a0c93ec93b
+GPT partition flags:   2  0x1000000000000001
+GPT start and size :   2  348  5760
+GPT partition path :   2  /efi.img
+GPT partition name :   3  4700610070003100
+GPT partname local :   3  Gap1
+GPT partition GUID :   3  9b29d8ed2179ff43a11859efd5fa085e
+GPT type GUID      :   3  a2a0d0ebe5b9334487c068b6b72699c7
+GPT partition flags:   3  0x1000000000000001
+GPT start and size :   3  6108  24136
+APM                :   N  Info
+APM block size     :      2048
+APM gap fillers    :      2
+APM partition name :   1  Gap0
+APM partition type :   1  ISO9660_data
+APM start and size :   1  16  1511
+APM partition name :   2  HFSPLUS_Hybrid
+APM partition type :   2  Apple_HFS
+APM start and size :   2  1527  5884
+APM partition name :   3  Gap1
+APM partition type :   3  ISO9660_data
+APM start and size :   3  7411  162
+
+apple2 is actually smaller than gpt3, and Linux kernel checks secondary
+header which is expected to be at the end of partition.
+
+I am not sure what is intended here, but apparently Linux does not
+support APM so being able to access HFS+ partition via GPT is a bonus.
+In which case name "Gap1" is misleading :)
+
+And is the very first partition really needed? It is not used by GRUB
+anyway, and there is no requirement that each bit of media is covered.
 
