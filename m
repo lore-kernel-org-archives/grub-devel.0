@@ -1,43 +1,42 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aBcsq-00070B-1h
-	for mharc-grub-devel@gnu.org; Wed, 23 Dec 2015 01:26:48 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:53512)
+	id 1aBdNm-0003UP-Gi
+	for mharc-grub-devel@gnu.org; Wed, 23 Dec 2015 01:58:46 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:58286)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1aBcsn-0006wo-D9
-	for grub-devel@gnu.org; Wed, 23 Dec 2015 01:26:46 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1aBdNk-0003UB-3r
+	for grub-devel@gnu.org; Wed, 23 Dec 2015 01:58:45 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1aBcsm-0003yL-Ev
-	for grub-devel@gnu.org; Wed, 23 Dec 2015 01:26:45 -0500
-Received: from mail-ob0-x229.google.com ([2607:f8b0:4003:c01::229]:33864)
+	(envelope-from <arvidjaar@gmail.com>) id 1aBdNj-0003DF-34
+	for grub-devel@gnu.org; Wed, 23 Dec 2015 01:58:44 -0500
+Received: from mail-ob0-x234.google.com ([2607:f8b0:4003:c01::234]:33133)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1aBcsm-0003yG-9k
-	for grub-devel@gnu.org; Wed, 23 Dec 2015 01:26:44 -0500
-Received: by mail-ob0-x229.google.com with SMTP id iw8so158716887obc.1
-	for <grub-devel@gnu.org>; Tue, 22 Dec 2015 22:26:44 -0800 (PST)
+	(envelope-from <arvidjaar@gmail.com>) id 1aBdNi-0003DB-Tw
+	for grub-devel@gnu.org; Wed, 23 Dec 2015 01:58:43 -0500
+Received: by mail-ob0-x234.google.com with SMTP id bx1so42306379obb.0
+	for <grub-devel@gnu.org>; Tue, 22 Dec 2015 22:58:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type; bh=Cy4k1RAlrWre9vMeoebGvDu/gF5qYRE/3XWsK3a21wU=;
-	b=k3nlFsLZeX0/6n+ROrD4Q+R8eTNBmQHVQerfUy6MJ5hZbqkMvmun5l2OJdm+vIhZy5
-	ZuNMH2bUEVNdSX38Qnlqmv9lF3WbTuaPBAlR7J9cimLDjEVUDSL0MTxLNuOx3WUrkbTR
-	hz5MWGwMYAJ7DHKpAeDY3gaTdppAKo14Cbak7fpxQvIPj1KuFO0VfP+/3Pc4lOyCS5Sg
-	L6RT6IZ1ndEB0BJpQVoft82vjVDTnFnX2T4FDlscaawGkWqeC8gZkXid4atEl0ZEnq7N
-	L/vhbn2dHzyTYP3+Gtj0bq+/kZKlBNNdfkqRX6ySPgd7gN7SK3mPWlyJXaFAfVrsOvJJ
-	k8yw==
+	:content-type; bh=XSY/k54+qb6yzuEpX4eBmUuzjj/pN07TYCG9x9VAkgQ=;
+	b=v2BqtZKQUuGA577dPqK8ab0l29PNdLeVlpblxMxwTUEAP70cKZHTmv1iRbtO/lmWs/
+	QjDHJAWd+hPB066iIia4OJ6itPhC0JL5sUO6pel9QwKSsl9AST/m9hIYv6uZnWOBKzUZ
+	Eib7+ND0L1THBQjOGlvXHsuqNhGcJb0LefNbFDWtw5QRRR6FwWFDir9XpT8U+K+zFmkY
+	wgRFyJYzZsQleZBYT3FsHttG/ohqzK0k+AqUE6xvfbBS9Hu5l/tfEfjDRn+zgiqZDgBS
+	g8FaHA5bk+Xzr9NXusQ0P81KMULpR/XfAc8oZN9YogkI2Pj4Z49XjP3Y27RQh7/OFqVJ
+	25hQ==
 MIME-Version: 1.0
-X-Received: by 10.60.35.130 with SMTP id h2mr12928873oej.6.1450852003828; Tue,
-	22 Dec 2015 22:26:43 -0800 (PST)
-Received: by 10.202.45.20 with HTTP; Tue, 22 Dec 2015 22:26:43 -0800 (PST)
-In-Reply-To: <20151223044505.GA28369@linux-dsax.tai.apac.novell.com>
-References: <20151223044505.GA28369@linux-dsax.tai.apac.novell.com>
-Date: Wed, 23 Dec 2015 09:26:43 +0300
-Message-ID: <CAA91j0Wu4Z4ttm8rThGp8jKZPv29nWRQAyEGbrnNz9+01s+0gA@mail.gmail.com>
-Subject: Re: [PATCH] normal: fix get_logical_num_lines
+X-Received: by 10.60.138.166 with SMTP id qr6mr13059925oeb.50.1450853922408;
+	Tue, 22 Dec 2015 22:58:42 -0800 (PST)
+Received: by 10.202.45.20 with HTTP; Tue, 22 Dec 2015 22:58:42 -0800 (PST)
+In-Reply-To: <567969EB.1090109@riseup.net>
+References: <567969EB.1090109@riseup.net>
+Date: Wed, 23 Dec 2015 09:58:42 +0300
+Message-ID: <CAA91j0XxsdOXj1BrHPPYHNGoDrqy7eW3irtjfbn2MSZ61zWk6w@mail.gmail.com>
+Subject: Re: [PATCH] Allow to add/change menu entry class defaults.
 From: Andrei Borzenkov <arvidjaar@gmail.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>,
-	=?UTF-8?B?5by15paH6I+v?= <mchang@suse.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>, ypid@riseup.net
 Content-Type: text/plain; charset=UTF-8
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2607:f8b0:4003:c01::229
+X-Received-From: 2607:f8b0:4003:c01::234
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -50,46 +49,38 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 23 Dec 2015 06:26:46 -0000
+X-List-Received-Date: Wed, 23 Dec 2015 06:58:45 -0000
 
-On Wed, Dec 23, 2015 at 7:45 AM, Michael Chang <mchang@suse.com> wrote:
-> In menu editing mode, grub2 shows bogus line if the character being
-> edited is at last column of entry. This patch fixes the problem by
-> having the get_logical_num_lines function to calculate correct number of
-> lines.
+On Tue, Dec 22, 2015 at 6:19 PM, Robin Schneider <ypid@riseup.net> wrote:
+> -----BEGIN PGP SIGNED MESSAGE-----
+> Hash: SHA512
+>
+> Useful for changing the default access level for menu entries when using
+> GRUBs password protection feature.
+>
+> Ansible role which makes use of this patch:
+> https://github.com/debops/ansible-grub/pull/7
 >
 
-There is one more occurrence in update_screen (); could you check if
-this needs fix too?
+That's overcomplicated. The first class found wins and you will not
+define them unless you have them. So just having
 
-  grub_size_t t = grub_getstringwidth (linep->buf, linep->buf + screen->column,
-      term_screen->term);
-  y += t / (unsigned) term_screen->geo.entry_width;
+class="$GRUB_..._CLASS --class ..."
 
+is really enough.
 
-> ---
->  grub-core/normal/menu_entry.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
+> Let me know what you think.
 >
-> diff --git a/grub-core/normal/menu_entry.c b/grub-core/normal/menu_entry.c
-> index 62c7e16..1d4b0c6 100644
-> --- a/grub-core/normal/menu_entry.c
-> +++ b/grub-core/normal/menu_entry.c
-> @@ -128,7 +128,7 @@ get_logical_num_lines (struct line *linep, struct per_term_screen *term_screen)
->  {
->    return (grub_getstringwidth (linep->buf, linep->buf + linep->len,
->                                term_screen->term)
-> -         / (unsigned) term_screen->geo.entry_width) + 1;
-> +         / ((unsigned) term_screen->geo.entry_width + 1)) + 1;
->  }
->
->  static void
-> --
-> 2.6.3
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
+
+I'm not sure I like turning grub-mkconfig into kitchen sink, but yes,
+that probably makes sense. It allows easy vendor-specific icons
+without need to patch grub every time.
+
+> -CLASS="--class gnu-linux --class gnu --class os --class xen"
+
+I guess "--class xen" should be in front as most specific (unrelated
+to your patch).
+
+I have half baked patch lying around that tries to use more sensible
+icons in os-prober as well. May be it's time to revisit it.
 
