@@ -1,52 +1,48 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aCqHb-0002N1-Kh
-	for mharc-grub-devel@gnu.org; Sat, 26 Dec 2015 09:57:23 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:54353)
+	id 1aCuMr-0001py-AL
+	for mharc-grub-devel@gnu.org; Sat, 26 Dec 2015 14:19:05 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:49973)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1aCqHZ-0002ME-3b
-	for grub-devel@gnu.org; Sat, 26 Dec 2015 09:57:21 -0500
+	(envelope-from <scdbackup@gmx.net>) id 1aCuMo-0001og-CY
+	for grub-devel@gnu.org; Sat, 26 Dec 2015 14:19:03 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1aCqHY-0006CA-8t
-	for grub-devel@gnu.org; Sat, 26 Dec 2015 09:57:21 -0500
-Received: from mail-lf0-x231.google.com ([2a00:1450:4010:c07::231]:33285)
+	(envelope-from <scdbackup@gmx.net>) id 1aCuMn-0007zX-7I
+	for grub-devel@gnu.org; Sat, 26 Dec 2015 14:19:02 -0500
+Received: from mout.gmx.net ([212.227.17.21]:51351)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>)
-	id 1aCqHT-0006BQ-PG; Sat, 26 Dec 2015 09:57:15 -0500
-Received: by mail-lf0-x231.google.com with SMTP id p203so183471677lfa.0;
-	Sat, 26 Dec 2015 06:57:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=subject:to:references:cc:from:message-id:date:user-agent
-	:mime-version:in-reply-to:content-type:content-transfer-encoding;
-	bh=Y9ImHdnx9ySE0Rdn3OPjI0fw2//GwEt4u7AlhgMKCcw=;
-	b=W9UA9tCHsY6eV2JXEHKGYIEj2n9YJhGVnjE5+QnkmduaJFqjmGFT4dkNehzJGZm1CK
-	dGuHa55TBWZ9TQyE1uBM2mGCsRFdDa55ng1hpbf1Ifgech3cKtgLPc9eWZYgnTClmZDA
-	hWYgLylRUQoc+k1VHgJdZyZl0SoR5dIfSOUI2QUVNbRn9wb2cGltYa7IVs6+bQXF8f00
-	eNMmQlwQHjAV5Dr/nWIPaJ0XCzyAIeQS+aOn9azlgXVKGSr9zrbAaDbG53hYpstZoTwM
-	srO6rFwbDVEGt4Z1mA3v6AO8RXgcGgbt/XFC/4OZnPZG4RtUTt+jNaBdFnvDeWCtF8oe
-	vOgw==
-X-Received: by 10.25.4.214 with SMTP id 205mr8902472lfe.90.1451141834919;
-	Sat, 26 Dec 2015 06:57:14 -0800 (PST)
-Received: from [192.168.1.41] (ppp91-76-25-247.pppoe.mtu-net.ru.
-	[91.76.25.247])
-	by smtp.gmail.com with ESMTPSA id 34sm2979415lfs.25.2015.12.26.06.57.13
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Sat, 26 Dec 2015 06:57:13 -0800 (PST)
-Subject: Re: [Bug-xorriso] grub-mkrescue hfsplus GPT partition is not
-	mountable on Linux
-To: Thomas Schmitt <scdbackup@gmx.net>, grub-devel@gnu.org
-References: <26508584595220407814@scdbackup.webframe.org>
-	<26526584800101287429@scdbackup.webframe.org>
-From: Andrei Borzenkov <arvidjaar@gmail.com>
-Message-ID: <567EAAC9.6040104@gmail.com>
-Date: Sat, 26 Dec 2015 17:57:13 +0300
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
-	Thunderbird/38.4.0
-MIME-Version: 1.0
-In-Reply-To: <26526584800101287429@scdbackup.webframe.org>
-Content-Type: text/plain; charset=utf-8
+	(envelope-from <scdbackup@gmx.net>)
+	id 1aCuMg-0007zE-QO; Sat, 26 Dec 2015 14:18:55 -0500
+Received: from scdbackup.webframe.org ([79.192.89.52]) by mail.gmx.com
+	(mrgmx101) with ESMTPSA (Nemesis) id 0MWgND-1ZfXny3iSR-00XwFM;
+	Sat, 26 Dec 2015 20:18:54 +0100
+Date: Sat, 26 Dec 2015 20:20:57 +0100
+From: "Thomas Schmitt" <scdbackup@gmx.net>
+To: grub-devel@gnu.org
+Subject: Re: grub-mkrescue hfsplus GPT partition is not mountable on Linux
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
+References: <567EAAC9.6040104@gmail.com>
+In-Reply-To: <567EAAC9.6040104@gmail.com>
+Message-Id: <404584827813474415@scdbackup.webframe.org>
+X-Provags-ID: V03:K0:xYMUnLO9PiL3zrHC/mLSJfk+yTIfO+3u6/mzmnwpePOcHzLmDHy
+	rI5KFhAaCFSRbLNDhiopo2Q4deqxN49jgsnRPxI613yLWaNyOQEPepd3vjbEsDlEIUzV95Y
+	rFiZl1pQdnF1EHCR4JhY5TxtlJr0Xvjuzv9wq7+z9XARzX/H67Flk+GcTebJFQ4D9rH3B02
+	61Kfpp8xLt2zAuAMUWs1A==
+X-UI-Out-Filterresults: notjunk:1;V01:K0:9QSexl5GzSQ=:ox1l4zm8YyqYRghwZEl8pE
+	A6u2LdXHq6rtuMj3VIU2DM1TzIgOlDrJEpDO4Hq5TytG4ZPYfTLg/NTthp8x3Ht0znT1rhcdC
+	OGG2JKyObv6j4SPzITlmwWe90/VSOoRud3MZJhBzxMqIWa4WNf4HOlC9ives8o/Rp9L5LQHJ8
+	imUvgPEJ89iR43X2mnHD41qxh1sQQRTuTa1aEJ+P4LTT10311tHJQRirScHZXKfzKjeVbB+Rj
+	iAfOKqsirCkANINSWMggUTmzPDIKMX/a0ccBLKbHw66844KInGhExgHfXnD8voJuH+9aMzPsD
+	wVbRqoRB6CKkx9Oq6xaXLU8EsaOYuBMagHpOAMt4enBt07CSKDpoKj4xWpvKUmuDz0+CdP72O
+	PQuKYcUZQ8yegb0wYo+1ewnPlUCmKOJXx+af2ugpMm8ye8IO2uwZyv8j8lydZQneK2ObioZOL
+	Srw/yX4lBxC98FSWssq+301zn1hhkwqZ+DhpL5VO+UO22rIasi5DqlV7P7pQXHADHTZgSSIZw
+	c8I4gqpbUTB/w2/o7NhEB7GnwoeAB/GcbkAuBf9eDiM0C+ElidrmF/sSIKeDW9rZLrKlrjKOF
+	g65ZC1QMnZ3FW0GBbnY/Wz563II6Gr+py/BDeC0NtvGVNIU/bIB0gfP1zbdg+WRwZX2+blR6y
+	z1CmuPWV9o1wM3qfTWw7JfUsAUG0ZjizmkB+dAS3XPqH9Qd21jgPaPUqTQsUKr4ssheK+PxvN
+	XKXuLYSKSp1d6KeXZR2CfMG1Xbc4EHRN8PI0zFFzONrD6r/qSFMJteQ+L2HFJf2ixBGUc8+DP
+	nMZfd07
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2a00:1450:4010:c07::231
+X-Received-From: 212.227.17.21
 Cc: bug-xorriso@gnu.org
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
@@ -60,22 +56,85 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 26 Dec 2015 14:57:22 -0000
+X-List-Received-Date: Sat, 26 Dec 2015 19:19:03 -0000
 
-26.12.2015 14:39, Thomas Schmitt пишет:
-> i hopefully identified the cause of the i/o error with kernel
-> message
->     [  359.020970] hfsplus: walked past end of dir
-> 
-...
+Hi,
 
-> After i changed both loops, i get from grub-mkrescue an ISO, where
-> i can mount and explore /dev/sdb3 (via GPT) without i/o error.
-> 
->   http://bazaar.launchpad.net/~libburnia-team/libisofs/scdbackup/revision/1298/libisofs/hfsplus.c
-> 
+> BTW is xorriso available from single GIT repo?
 
-Thanks!
+For historical reasons the software is scattered over a bzr repo
+for libisofs and a svn repo for libburn and libisoburn.
+  bzr branch lp:~libburnia-team/libisofs/scdbackup ./nglibisofs-develop
+  svn co http://svn.libburnia-project.org/libburn/trunk ./libburn-develop
+  svn co http://svn.libburnia-project.org/libisoburn/trunk ./libisoburn-develop
+They yield three .so libraries and a small xorriso main program.
+Upstream
+  ./bootstrap && ./configure && make
+  make install
+should work out of the box. First libisofs, then libburn, then
+libisoburn.
 
-BTW is xorriso available from single GIT repo?
+But one will have to keep the resulting xorriso from linking with
+older system-wide installed libburn.so, libisofs.so, libisoburn.so.
+
+
+GNU xorriso can be derived from checked-out libisofs, libburn, and
+libisoburn repos. They have to be reachable under peculiar names.
+Further it needs directory jigit-1.17/libjte from
+  http://www.einval.com/~steve/software/JTE/download/jigit_1.17.orig.tar.gz
+
+The emerging xorriso/xorriso is weighty and immune against linking
+to any installed libburn.so, libisofs.so, or libisoburn.so.
+
+The equivalent to "git clone" is this (indeed constant :)) script:
+
+  mkdir ./gnu_xorriso_test
+  cd ./gnu_xorriso_test
+  bzr branch lp:~libburnia-team/libisofs/scdbackup ./nglibisofs-develop
+  svn co http://svn.libburnia-project.org/libburn/trunk ./libburn-develop
+  svn co http://svn.libburnia-project.org/libisoburn/trunk ./libisoburn-develop
+  wget http://www.einval.com/~steve/software/JTE/download/jigit_1.17.orig.tar.gz
+  tar xzf jigit_1.17.orig.tar.gz
+  ln -s jigit-1.17/libjte ./jte-develop
+  (cd libisoburn-develop && ./bootstrap)
+  (cd libisoburn-develop/xorriso && 
+   cc -g -Wall -o unite_html_b_line unite_html_b_line.c )
+
+  ./libisoburn-develop/xorriso/make_xorriso_standalone.sh
+
+There might get reported a problem with "man -H" during
+make_xorriso_standalone.sh :
+   man: command exited with status 3:
+   /usr/lib/man-db/zsoelim | preconv -e UTF-8 | tbl | groff -mandoc -Thtml
+It works on my fat workstation but not on the lean VM.
+
+This produces directory tree
+
+  ./xorriso-standalone
+
+and the development snapshot tarball (currently ../xorriso-1.4.3.tar.gz).
+The new directory tree is equivalent to the unpacked tarball tree
+./xorriso-1.4.3 and suitable for
+
+  cd ./xorriso-standalone
+  ./configure && make
+
+Check executability and runtime dependencies
+
+  xorriso/xorriso -version
+  ldd xorriso/xorriso
+
+Please ignore compiler warnings about libjte. I need to pester
+Steve McIntyre to include a few cosmetic changes in the upstream.
+It is not related to bootability but to Debian download system Jigdo.
+
+If you want to debug, best remove the two instances of "-O2" in
+./configure. Then run "./configure && make clean && make".
+Extra nice to debug and extra slow is -O0.
+
+
+Have a nice day :)
+
+Thomas
+
 
