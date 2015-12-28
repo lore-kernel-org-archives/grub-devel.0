@@ -1,51 +1,50 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aDIB3-0006Gu-0t
-	for mharc-grub-devel@gnu.org; Sun, 27 Dec 2015 15:44:29 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:33464)
+	id 1aDOfX-0006B3-Sx
+	for mharc-grub-devel@gnu.org; Sun, 27 Dec 2015 22:40:23 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:41451)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <ypid@riseup.net>) id 1aDIAz-0006AD-30
-	for grub-devel@gnu.org; Sun, 27 Dec 2015 15:44:27 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1aDOfW-0006Aw-Bb
+	for grub-devel@gnu.org; Sun, 27 Dec 2015 22:40:23 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <ypid@riseup.net>) id 1aDIAv-0005KQ-Om
-	for grub-devel@gnu.org; Sun, 27 Dec 2015 15:44:25 -0500
-Received: from mx1.riseup.net ([198.252.153.129]:44864)
+	(envelope-from <arvidjaar@gmail.com>) id 1aDOfR-0007fN-AN
+	for grub-devel@gnu.org; Sun, 27 Dec 2015 22:40:22 -0500
+Received: from mail-lb0-x234.google.com ([2a00:1450:4010:c04::234]:33889)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <ypid@riseup.net>) id 1aDIAv-0005KK-Df
-	for grub-devel@gnu.org; Sun, 27 Dec 2015 15:44:21 -0500
-Received: from cotinga.riseup.net (unknown [10.0.1.164])
-	(using TLSv1 with cipher ECDHE-RSA-AES256-SHA (256/256 bits))
-	(Client CN "*.riseup.net",
-	Issuer "COMODO RSA Domain Validation Secure Server CA" (verified OK))
-	by mx1.riseup.net (Postfix) with ESMTPS id 81FA11A1A2B
-	for <grub-devel@gnu.org>; Sun, 27 Dec 2015 12:44:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=riseup.net; s=squak;
-	t=1451249060; bh=Qxa3Hv7Z3sO5bV3LiQQ31qAH9nbuoJLDHgw9F0Qo7P4=;
-	h=Subject:To:References:From:Date:In-Reply-To:From;
-	b=s3EtKZw+XMigdPsDBbHWtRk3McBDI1fo359YInHJ9egoKDlHmu+AFPAoyLUj8ZVyy
-	5ZnX/B7QisWWwJOrjJTTaxGw3rk7U7kjfeAN7MnwHtnQZn2ZJgSFhsnBa3PrDGeL79
-	lhX75yLZH1ei9nUdZtxBe8e3oS6x3ytk123Itj9E=
-Received: from [127.0.0.1] (localhost [127.0.0.1]) (Authenticated sender: ypid)
-	with ESMTPSA id C97904006C
-Subject: Re: [PATCH] Allow to add/change menu entry class defaults.
-To: grub-devel@gnu.org
-References: <567969EB.1090109@riseup.net>
-	<CAA91j0XxsdOXj1BrHPPYHNGoDrqy7eW3irtjfbn2MSZ61zWk6w@mail.gmail.com>
-	<567B0A0A.2050804@riseup.net>
-	<CAA91j0XwJoY0KtQAJiu2xpWzDd7r-ud8KpVj4oo-d3VQzHAxBQ@mail.gmail.com>
-	<567F03CE.9050007@riseup.net> <568019E8.2040301@gmail.com>
-From: Robin Schneider <ypid@riseup.net>
-X-Enigmail-Draft-Status: N1110
-Message-ID: <56804D9F.20705@riseup.net>
-Date: Sun, 27 Dec 2015 21:44:15 +0100
+	(envelope-from <arvidjaar@gmail.com>)
+	id 1aDOfR-0007eU-2r; Sun, 27 Dec 2015 22:40:17 -0500
+Received: by mail-lb0-x234.google.com with SMTP id pv2so100816649lbb.1;
+	Sun, 27 Dec 2015 19:40:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=subject:to:references:cc:from:message-id:date:user-agent
+	:mime-version:in-reply-to:content-type;
+	bh=x77garCxv1CzK4e7RJmDCoCOFkVFAeDciGIrA6D/jg0=;
+	b=v30wNSjHvSRKnpVu1zxzYzVgjQGhU4ICYDcfCmh96hydZtrasu/TgKHcnAx/0lsiQk
+	mQ1hc9/F4ZGJ3xgEsynk7yM2kriynGsYPeCR4kOykgChS7j8Du/evVqrBeRPv5FOgSEQ
+	wyiYMSWWyA8GSB/dV0js6jzsJDyym7T0c2WonJ1ZN5TPeQCWgdWjJtDCaTk12G1ZrnJs
+	lV7H7l/IU60sqwXB6qfnnXY2SAGx44uDdaw+UUWNXPU9p4U1dCqF0pWDWvkDk/78CCro
+	cCVBONkVnGNGRgBDXDLfNQaaavQZpz7kyBX46ZR8D8NYo2xov36gzD2WfFj1DtXF61R2
+	EKcQ==
+X-Received: by 10.112.84.44 with SMTP id v12mr17771538lby.46.1451274016077;
+	Sun, 27 Dec 2015 19:40:16 -0800 (PST)
+Received: from [192.168.1.41] (ppp91-76-25-247.pppoe.mtu-net.ru.
+	[91.76.25.247]) by smtp.gmail.com with ESMTPSA id
+	pf5sm10169170lbc.19.2015.12.27.19.40.14
+	(version=TLSv1/SSLv3 cipher=OTHER);
+	Sun, 27 Dec 2015 19:40:14 -0800 (PST)
+Subject: Re: Each grub-mkrescue run leaves a file in /tmp/
+To: bug-grub@gnu.org
+References: <21871572876213560699@scdbackup.webframe.org>
+From: Andrei Borzenkov <arvidjaar@gmail.com>
+Message-ID: <5680AF1D.80905@gmail.com>
+Date: Mon, 28 Dec 2015 06:40:13 +0300
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
-	Icedove/38.4.0
+	Thunderbird/38.4.0
 MIME-Version: 1.0
-In-Reply-To: <568019E8.2040301@gmail.com>
-Content-Type: multipart/mixed; boundary="------------070301050508050108020808"
-X-Virus-Scanned: clamav-milter 0.98.7 at mx1.riseup.net
-X-Virus-Status: Clean
+In-Reply-To: <21871572876213560699@scdbackup.webframe.org>
+Content-Type: multipart/mixed; boundary="------------020501060102080400000806"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 198.252.153.129
+X-Received-From: 2a00:1450:4010:c04::234
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -58,403 +57,130 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 27 Dec 2015 20:44:27 -0000
+X-List-Received-Date: Mon, 28 Dec 2015 03:40:23 -0000
 
 This is a multi-part message in MIME format.
---------------070301050508050108020808
+--------------020501060102080400000806
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
------BEGIN PGP SIGNED MESSAGE-----
-Hash: SHA512
+27.12.2015 23:48, Thomas Schmitt пишет:
+> Hi,
+> 
+> when running grub-mkrescue from Debian Sid, i get a
+> growing collection of files in /tmp. One per run.
+> 
+> Names are like:
+>   /tmp/grub.00529W
+> 
+> Content is always the same:
+>   insmod part_acorn
+>   insmod part_amiga
+>   insmod part_apple
+>   insmod part_bsd
+>   insmod part_dfly
+>   insmod part_dvh
+>   insmod part_gpt
+>   insmod part_msdos
+>   insmod part_plan
+>   insmod part_sun
+>   insmod part_sunpc
+> 
 
-On 27.12.2015 18:03, Andrei Borzenkov wrote:
-> 27.12.2015 00:17, Robin Schneider =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
->> I am sorry for the misunderstanding. I should have explained the
->> indention behind my patch a bit better then just linking to another pa=
-tch
->> which makes use of the newly introduced variables by this patch.
->>=20
->> My indented use case is to allow to add options like '--unrestricted' =
-or=20
->> '--users "Jane"' to each menuentry generated by grub-mkconfig without
->> altering the scripts itself.
->=20
-> Oh, no, sorry. CLASS is for adding --class option and --class option is=
- for
-> defining icon used to represent menu entry. Please do not misuse it for
-> something else.
+That's load.cfg used to build image. I'm surprised this is the only one
+left, there should be more.
 
-Sorry for that.
+> grub-mkrescue -V
+>   grub-mkrescue (GRUB) 2.02~beta2-33
+> 
+> Where to report ? Upstream or distro ?
+> 
 
-> I try to understand possible use cases.
->=20
-> Please get a look at=20
-> https://lists.gnu.org/archive/html/grub-devel/2015-05/msg00170.html thr=
-ead.
-> SUSE has actually implemented my suggestion. This gives us "all menu
-> entries unrestricted" case.
+Yes, I have this hanging around. Not because of garbage in /tmp, but to
+better documentation of generated image (load.cfg is stored by
+grub-install as well).
 
-The patch suggested would not allow to overwrite icons via the --class op=
-tion.
-Otherwise it looks very similar to mine :)
+Vladimir?
 
->=20
-> Do you really have situation where you need separate category of users =
-that
-> won't have access to CLI but will be the *only* users allowed to select
-> non-default menu entry? Moreover, do you really need to allow different
-> users to boot different categories of menu entries?
 
-I personally don=E2=80=99t need either right now. The "all menu entries u=
-nrestricted"
-thing is enough for me. But allowing to specify a user instead of
-- --unrestricted to all menu entries should not make this patch more comp=
-lected
-so I still would like to allow it. I attached an updated patch :)
 
-Although I don=E2=80=99t need either of those features, I still think tha=
-t they can be
-useful. For example, you want to use --unrestricted for the default boot
-entry, but boot images like memtest+ (as packaged by Debian [1]) only for
-authenticated user(s). Another example would be when users put DBAN into =
-the
-boot menu :) (Sure, memtest+ and DBAN are not included in upstream grub.d=
-, but
-it should emphasize the point that it can make sense to restrict based on=
- type
-of bootable image/system).
 
-Another reason for restricting based on type might be if you have install=
-ed a
-distribution/OS (which is not the default entry), lets say windows, which=
- the
-administrator thinks could be used to manipulate the GRUB or other
-configuration on the system when booted thus restricting it with a separa=
-te
-user (--users).
-
-[1]: https://packages.debian.org/jessie/memtest86+
-
-You can chose if you want to apply my updated/simplified patch, my previo=
-us
-patch allowing restricts based on type or the patch from Michael Chang (o=
-r
-none of the above :) ).
-
->> BTW: The efi menuentry has the class 'windows'. Is that correct? My
->> patch assumes that this menuentry is indented for UEFI applications.
->>=20
->=20
-> Well, so far upstream os-prober only detects Windows on EFI. But yes, S=
-USE
-> includes additional script.
->=20
-> See https://lists.gnu.org/archive/html/grub-devel/2015-12/msg00103.html=
- -
-> does it address your concern?
-
-Yes. Looks good.
-
-- --=20
-Live long and prosper
-Robin `ypid` Schneider
------BEGIN PGP SIGNATURE-----
-
-iQIcBAEBCgAGBQJWgE2fAAoJEIb9mAu/GkD4DroP+wS3d8pVE+fZJy3VdHmZdU9r
-AwTv5Q97tnRM1HqwtGMCxr04btJsUWSpX9BOkrNGYzODJtHPaP20ZPQMEKQmg7sE
-5GJoGtA0KVhuvkeuuLaE03vNQciLn9RGPWNJDK4GiB886zjThuVhUTxvVABMkMtG
-ox66//9O3DmGCyMrBah+Up1K0o9FncoYomQuL3UwD8TDjzoIDODMQKhRffP3hles
-WKxmswK+johunOV8cme1GuropJ14Yb1bNxkiCA/JzSqo3cnuB6WZ58SvoAE9nZMN
-YAeDQ5GhI2uMV6wCCI62zKTe65eut8EhlIB///ZwY5Rd/NiODfIbodzMDTaNOqy/
-Rxd1dIb2natuIkbvhJXPuy9VSNkLrR6c0cJI3AY4lDCNFe4Z6ck9aS9PgVKJ+QBZ
-7O8Tl8gmL1K8MJ+RLeEODOwG1GNtdXe+q0KLmA8Vm6qoI+Xquqogcdq2rhDS6Xha
-u6K72fTfG7WYY4F0ol2Go7jzkYEojOJ9ezTFRK+lJi88PMFYhUTXLkVL311cWkho
-9SRSPQoLVz0Tp+pt7g4L+YGQKyi54fe4+T966JT9JlStn1TjIkbfcqJdGiOabw0K
-mCWujseeNEYTJmLEMSMihljjlUOi3sbuKUCPWpyLClGiXxGq3j8aO+NmDhwEtJ3U
-bdERiXtbRktkDoCxojGJ
-=3DFW7J
------END PGP SIGNATURE-----
-
---------------070301050508050108020808
+--------------020501060102080400000806
 Content-Type: text/x-patch;
- name="0001-Added-GRUB_MENU_ENTRY_OPTIONS-variable-to-add-option.patch"
+ name="load_cfg.patch"
 Content-Transfer-Encoding: 7bit
 Content-Disposition: attachment;
- filename*0="0001-Added-GRUB_MENU_ENTRY_OPTIONS-variable-to-add-option.pa";
- filename*1="tch"
+ filename="load_cfg.patch"
 
-From 4ca4265ebf23d07405d3f4218d3ed6d858b4e1c5 Mon Sep 17 00:00:00 2001
-From: Robin Schneider <ypid@riseup.net>
-Date: Sat, 26 Dec 2015 21:53:30 +0100
-Subject: [PATCH] Added GRUB_MENU_ENTRY_OPTIONS variable to add options to menu
- entries.
+From: Andrey Borzenkov <arvidjaar@gmail.com>
+Subject: [PATCH] grub-mkrescue: save load.cfg in image platform directory
 
-Useful for making each menuentry '--unrestricted' when using GRUBs
-password protection feature.
-
-Ansible role which makes use of this patch:
-https://github.com/debops/ansible-grub/pull/7
-
-My indented use case is to allow to add options like '--unrestricted' or
-'--users "Jane"' to each menuentry generated by grub-mkconfig without
-altering the scripts itself. Although the scripts end up under /etc in
-Debian, I did not think that changing these files (and `dpkg-divert`ing
-them) would be such a good idea. I have been searching for how to
-configure password protection and I did only find "hacks" which either
-suggest to edit the grub config under /boot/grub (which is totally
-outdated because the configurations is automatically generated in
-Debian) or change the "CLASS" variable in the grub.d scripts [12]0_.*
-scripts.  So I did go with the later option. Patching these scripts with
-configuration management was not ideal so I decided to propose this
-patch upstream. With this patch in place it will be possible to
-configure this in /etc/default/grub without touching the scripts.
-
-This patch addresses the issue which is mentioned in this article (At
-least when the assumption is true that all menuentry of the same
-distribution should get the same restrictions/options):
-https://help.ubuntu.com/community/Grub2/Passwords#Protecting_Menuentries
-"There is currently no automated method of adding users or designating
-menu items to be protected. The user must manually edit the GRUB 2
-scripts."
 ---
- util/grub-mkconfig.in       |  3 ++-
- util/grub.d/10_hurd.in      |  4 ++--
- util/grub.d/10_illumos.in   |  2 +-
- util/grub.d/10_kfreebsd.in  |  4 ++--
- util/grub.d/10_linux.in     |  4 ++--
- util/grub.d/10_netbsd.in    |  4 ++--
- util/grub.d/10_windows.in   |  2 +-
- util/grub.d/10_xnu.in       |  2 +-
- util/grub.d/20_linux_xen.in |  4 ++--
- util/grub.d/30_os-prober.in | 14 +++++++-------
- 10 files changed, 22 insertions(+), 21 deletions(-)
+ util/grub-mkrescue.c | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
 
-diff --git a/util/grub-mkconfig.in b/util/grub-mkconfig.in
-index 3183744..8c6747b 100644
---- a/util/grub-mkconfig.in
-+++ b/util/grub-mkconfig.in
-@@ -227,7 +227,8 @@ export GRUB_DEFAULT \
-   GRUB_ENABLE_CRYPTODISK \
-   GRUB_BADRAM \
-   GRUB_OS_PROBER_SKIP_LIST \
--  GRUB_DISABLE_SUBMENU
-+  GRUB_DISABLE_SUBMENU \
-+  GRUB_MENU_ENTRY_OPTIONS
+diff --git a/util/grub-mkrescue.c b/util/grub-mkrescue.c
+index 4511826..ed86d44 100644
+--- a/util/grub-mkrescue.c
++++ b/util/grub-mkrescue.c
+@@ -257,7 +257,9 @@ make_image_abs (enum grub_install_plat plat,
+   grub_util_info (N_("enabling %s support ..."),
+ 		  mkimage_target);
  
- if test "x${grub_cfg}" != "x"; then
-   rm -f "${grub_cfg}.new"
-diff --git a/util/grub.d/10_hurd.in b/util/grub.d/10_hurd.in
-index 59a9a48..8dadaaa 100644
---- a/util/grub.d/10_hurd.in
-+++ b/util/grub.d/10_hurd.in
-@@ -100,11 +100,11 @@ hurd_entry () {
- 	  grub_warn "$(gettext_printf "Please don't use old title \`%s' for GRUB_DEFAULT, use \`%s' (for versions before 2.00) or \`%s' (for 2.00 or later)" "$GRUB_ACTUAL_DEFAULT" "$replacement_title" "gnuhurd-advanced-$boot_device_id>'gnuhurd-$kernel-$type-$(grub_get_device_id "${GRUB_DEVICE_BOOT}")'")"
-       fi
-       sed "s/^/$submenu_indentation/" << EOF
--menuentry '$(echo "$title" | grub_quote)' ${CLASS} \$menuentry_id_option 'gnuhurd-$kernel-$type-$(grub_get_device_id "${GRUB_DEVICE_BOOT}")' {
-+menuentry '$(echo "$title" | grub_quote)' ${GRUB_MENU_ENTRY_OPTIONS} ${CLASS} \$menuentry_id_option 'gnuhurd-$kernel-$type-$(grub_get_device_id "${GRUB_DEVICE_BOOT}")' {
- EOF
-   else
-       sed "s/^/$submenu_indentation/" << EOF
--menuentry '$(echo "$OS" | grub_quote)' ${CLASS} \$menuentry_id_option 'gnuhurd-simple-$(grub_get_device_id "${GRUB_DEVICE_BOOT}")' {
-+menuentry '$(echo "$OS" | grub_quote)' ${GRUB_MENU_ENTRY_OPTIONS} ${CLASS} \$menuentry_id_option 'gnuhurd-simple-$(grub_get_device_id "${GRUB_DEVICE_BOOT}")' {
- EOF
-   fi
+-  load_cfg = grub_util_make_temporary_file ();
++  load_cfg = grub_util_path_concat (3, boot_grub,
++				    grub_install_get_platform_name (plat),
++				    "load.cfg");
  
-diff --git a/util/grub.d/10_illumos.in b/util/grub.d/10_illumos.in
-index a133e1b..799cf26 100644
---- a/util/grub.d/10_illumos.in
-+++ b/util/grub.d/10_illumos.in
-@@ -34,7 +34,7 @@ case "${GRUB_DISTRIBUTOR}" in
-   ;;
- esac
+   load_cfg_f = grub_util_fopen (load_cfg, "wb");
+   fprintf (load_cfg_f, "search --fs-uuid --set=root %s\n", iso_uuid);
+@@ -273,7 +275,7 @@ make_image_abs (enum grub_install_plat plat,
+ 				mkimage_target, 0);
+   grub_install_pop_module ();
+   grub_install_pop_module ();
+-  grub_util_unlink (load_cfg);
++  free (load_cfg);
+ }
  
--echo "menuentry '$(echo "$OS" | grub_quote)' ${CLASS} \$menuentry_id_option 'illumos-$(grub_get_device_id "${GRUB_DEVICE_BOOT}")' {"
-+echo "menuentry '$(echo "$OS" | grub_quote)' ${GRUB_MENU_ENTRY_OPTIONS} ${CLASS} \$menuentry_id_option 'illumos-$(grub_get_device_id "${GRUB_DEVICE_BOOT}")' {"
- save_default_entry | grub_add_tab
- prepare_grub_to_access_device "${GRUB_DEVICE_BOOT}" | grub_add_tab
- message="$(gettext_printf "Loading kernel of Illumos ...")"
-diff --git a/util/grub.d/10_kfreebsd.in b/util/grub.d/10_kfreebsd.in
-index 9d8e8fd..ba45601 100644
---- a/util/grub.d/10_kfreebsd.in
-+++ b/util/grub.d/10_kfreebsd.in
-@@ -86,9 +86,9 @@ kfreebsd_entry ()
- 	  title_correction_code="${title_correction_code}if [ \"x\$default\" = '$quoted' ]; then default='$(echo "$replacement_title" | grub_quote)'; fi;"
- 	  grub_warn "$(gettext_printf "Please don't use old title \`%s' for GRUB_DEFAULT, use \`%s' (for versions before 2.00) or \`%s' (for 2.00 or later)" "$GRUB_ACTUAL_DEFAULT" "$replacement_title" "kfreebsd-advanced-$boot_device_id>kfreebsd-$version-$type-$boot_device_id")"
-       fi
--      echo "menuentry '$(echo "$title" | grub_quote)' ${CLASS} \$menuentry_id_option 'kfreebsd-$version-$type-$boot_device_id' {" | sed "s/^/$submenu_indentation/"
-+      echo "menuentry '$(echo "$title" | grub_quote)' ${GRUB_MENU_ENTRY_OPTIONS} ${CLASS} \$menuentry_id_option 'kfreebsd-$version-$type-$boot_device_id' {" | sed "s/^/$submenu_indentation/"
-   else
--      echo "menuentry '$(echo "$OS" | grub_quote)' ${CLASS} \$menuentry_id_option 'kfreebsd-simple-$boot_device_id' {" | sed "s/^/$submenu_indentation/"
-+      echo "menuentry '$(echo "$OS" | grub_quote)' ${GRUB_MENU_ENTRY_OPTIONS} ${CLASS} \$menuentry_id_option 'kfreebsd-simple-$boot_device_id' {" | sed "s/^/$submenu_indentation/"
-   fi
-   if [ x$type != xrecovery ] ; then
-       save_default_entry | grub_add_tab | sed "s/^/$submenu_indentation/"
-diff --git a/util/grub.d/10_linux.in b/util/grub.d/10_linux.in
-index 859b608..535eeda 100644
---- a/util/grub.d/10_linux.in
-+++ b/util/grub.d/10_linux.in
-@@ -90,9 +90,9 @@ linux_entry ()
- 	  title_correction_code="${title_correction_code}if [ \"x\$default\" = '$quoted' ]; then default='$(echo "$replacement_title" | grub_quote)'; fi;"
- 	  grub_warn "$(gettext_printf "Please don't use old title \`%s' for GRUB_DEFAULT, use \`%s' (for versions before 2.00) or \`%s' (for 2.00 or later)" "$GRUB_ACTUAL_DEFAULT" "$replacement_title" "gnulinux-advanced-$boot_device_id>gnulinux-$version-$type-$boot_device_id")"
-       fi
--      echo "menuentry '$(echo "$title" | grub_quote)' ${CLASS} \$menuentry_id_option 'gnulinux-$version-$type-$boot_device_id' {" | sed "s/^/$submenu_indentation/"
-+      echo "menuentry '$(echo "$title" | grub_quote)' ${GRUB_MENU_ENTRY_OPTIONS} ${CLASS} \$menuentry_id_option 'gnulinux-$version-$type-$boot_device_id' {" | sed "s/^/$submenu_indentation/"
-   else
--      echo "menuentry '$(echo "$os" | grub_quote)' ${CLASS} \$menuentry_id_option 'gnulinux-simple-$boot_device_id' {" | sed "s/^/$submenu_indentation/"
-+      echo "menuentry '$(echo "$os" | grub_quote)' ${GRUB_MENU_ENTRY_OPTIONS} ${CLASS} \$menuentry_id_option 'gnulinux-simple-$boot_device_id' {" | sed "s/^/$submenu_indentation/"
-   fi      
-   if [ x$type != xrecovery ] ; then
-       save_default_entry | grub_add_tab
-diff --git a/util/grub.d/10_netbsd.in b/util/grub.d/10_netbsd.in
-index 874f599..8587456 100644
---- a/util/grub.d/10_netbsd.in
-+++ b/util/grub.d/10_netbsd.in
-@@ -113,9 +113,9 @@ netbsd_entry ()
- 	  grub_warn "$(gettext_printf "Please don't use old title \`%s' for GRUB_DEFAULT, use \`%s' (for versions before 2.00) or \`%s' (for 2.00 or later)" "$GRUB_ACTUAL_DEFAULT" "$replacement_title" "netbsd-advanced-$boot_device_id>netbsd-${loader}-$kernel-$type-$boot_device_id")"
-       fi
+ static void
+@@ -300,7 +302,9 @@ make_image_fwdisk_abs (enum grub_install_plat plat,
+   grub_util_info (N_("enabling %s support ..."),
+ 		  mkimage_target);
  
--      echo "menuentry '$(echo "$title" | grub_quote)' \$menuentry_id_option 'netbsd-${loader}-$kernel-$type-$boot_device_id' {"  | sed "s/^/$submenu_indentation/"
-+      echo "menuentry '$(echo "$title" | grub_quote)' ${GRUB_MENU_ENTRY_OPTIONS} \$menuentry_id_option 'netbsd-${loader}-$kernel-$type-$boot_device_id' {"  | sed "s/^/$submenu_indentation/"
-   else
--      echo "menuentry '$(echo "$OS" | grub_quote)' \$menuentry_id_option 'netbsd-${loader}-simple-$boot_device_id' {"  | sed "s/^/$submenu_indentation/"
-+      echo "menuentry '$(echo "$OS" | grub_quote)' ${GRUB_MENU_ENTRY_OPTIONS} \$menuentry_id_option 'netbsd-${loader}-simple-$boot_device_id' {"  | sed "s/^/$submenu_indentation/"
-   fi
+-  load_cfg = grub_util_make_temporary_file ();
++  load_cfg = grub_util_path_concat (3, boot_grub,
++				    grub_install_get_platform_name (plat),
++				    "load.cfg");
  
-   printf "%s\n" "${prepare_boot_cache}" | sed "s/^/$submenu_indentation/"
-diff --git a/util/grub.d/10_windows.in b/util/grub.d/10_windows.in
-index 554c561..3f120f1 100644
---- a/util/grub.d/10_windows.in
-+++ b/util/grub.d/10_windows.in
-@@ -84,7 +84,7 @@ for drv in $drives ; do
+   load_cfg_f = grub_util_fopen (load_cfg, "wb");
+   write_part (load_cfg_f, source_dirs[plat]);
+@@ -310,6 +314,7 @@ make_image_fwdisk_abs (enum grub_install_plat plat,
+   grub_install_make_image_wrap (source_dirs[plat], "()/boot/grub", output,
+ 				0, load_cfg, mkimage_target, 0);
+   grub_install_pop_module ();
++  free (load_cfg);
+ }
  
-   gettext_printf "Found %s on %s (%s)\n" "$OS" "$drv" "$dev" >&2
-   cat << EOF
--menuentry '$(echo "$OS" | grub_quote)' \$menuentry_id_option '$osid-$(grub_get_device_id "${dev}")' {
-+menuentry '$(echo "$OS" | grub_quote)' ${GRUB_MENU_ENTRY_OPTIONS} \$menuentry_id_option '$osid-$(grub_get_device_id "${dev}")' {
- EOF
+ static int
+@@ -572,7 +577,7 @@ main (int argc, char *argv[])
+       char *load_cfg;
+       FILE *load_cfg_f;
+       char *output = grub_util_path_concat (3, boot_grub, "i386-pc", "eltorito.img");
+-      load_cfg = grub_util_make_temporary_file ();
++      load_cfg = grub_util_path_concat (3, boot_grub, "i386-pc", "load.cfg");
  
-   save_default_entry | sed -e 's,^,$grub_tab,'
-diff --git a/util/grub.d/10_xnu.in b/util/grub.d/10_xnu.in
-index 51ee2f4..1d2c45a 100644
---- a/util/grub.d/10_xnu.in
-+++ b/util/grub.d/10_xnu.in
-@@ -37,7 +37,7 @@ osx_entry() {
-     # TRANSLATORS: it refers on the OS residing on device %s
-     onstr="$(gettext_printf "(on %s)" "${GRUB_DEVICE}")"
-         cat << EOF
--menuentry '$(echo "Darwin/Mac OS X $bitstr $onstr" | grub_quote)' --class osx --class darwin --class os \$menuentry_id_option 'osprober-xnu-$2-$(grub_get_device_id "${GRUB_DEVICE}")'  {
-+menuentry '$(echo "Darwin/Mac OS X $bitstr $onstr" | grub_quote)' ${GRUB_MENU_ENTRY_OPTIONS} --class osx --class darwin --class os \$menuentry_id_option 'osprober-xnu-$2-$(grub_get_device_id "${GRUB_DEVICE}")'  {
- EOF
- 	save_default_entry | grub_add_tab
- 	prepare_grub_to_access_device ${GRUB_DEVICE} | grub_add_tab
-diff --git a/util/grub.d/20_linux_xen.in b/util/grub.d/20_linux_xen.in
-index f532fb9..c655179 100644
---- a/util/grub.d/20_linux_xen.in
-+++ b/util/grub.d/20_linux_xen.in
-@@ -98,10 +98,10 @@ linux_entry ()
-          title_correction_code="${title_correction_code}if [ \"x\$default\" = '$quoted' ]; then default='$(echo "$replacement_title" | grub_quote)'; fi;"
-          grub_warn "$(gettext_printf "Please don't use old title \`%s' for GRUB_DEFAULT, use \`%s' (for versions before 2.00) or \`%s' (for 2.00 or later)" "$GRUB_ACTUAL_DEFAULT" "$replacement_title" "gnulinux-advanced-$boot_device_id>gnulinux-$version-$type-$boot_device_id")"
-       fi
--      echo "menuentry '$(echo "$title" | grub_quote)' ${CLASS} \$menuentry_id_option 'xen-gnulinux-$version-$type-$boot_device_id' {" | sed "s/^/$submenu_indentation/"
-+      echo "menuentry '$(echo "$title" | grub_quote)' ${GRUB_MENU_ENTRY_OPTIONS} ${CLASS} \$menuentry_id_option 'xen-gnulinux-$version-$type-$boot_device_id' {" | sed "s/^/$submenu_indentation/"
-   else
-       title="$(gettext_printf "%s, with Xen hypervisor" "${os}")"
--      echo "menuentry '$(echo "$title" | grub_quote)' ${CLASS} \$menuentry_id_option 'xen-gnulinux-simple-$boot_device_id' {" | sed "s/^/$submenu_indentation/"
-+      echo "menuentry '$(echo "$title" | grub_quote)' ${GRUB_MENU_ENTRY_OPTIONS} ${CLASS} \$menuentry_id_option 'xen-gnulinux-simple-$boot_device_id' {" | sed "s/^/$submenu_indentation/"
-   fi
-   if [ x$type != xrecovery ] ; then
-       save_default_entry | grub_add_tab | sed "s/^/$submenu_indentation/"
-diff --git a/util/grub.d/30_os-prober.in b/util/grub.d/30_os-prober.in
-index 5fc4f0c..8be9c69 100644
---- a/util/grub.d/30_os-prober.in
-+++ b/util/grub.d/30_os-prober.in
-@@ -52,7 +52,7 @@ osx_entry() {
-     # TRANSLATORS: it refers on the OS residing on device %s
-     onstr="$(gettext_printf "(on %s)" "${DEVICE}")"
-         cat << EOF
--menuentry '$(echo "${LONGNAME} $bitstr $onstr" | grub_quote)' --class osx --class darwin --class os \$menuentry_id_option 'osprober-xnu-$2-$(grub_get_device_id "${DEVICE}")'  {
-+menuentry '$(echo "${LONGNAME} $bitstr $onstr" | grub_quote)' ${GRUB_MENU_ENTRY_OPTIONS} --class osx --class darwin --class os \$menuentry_id_option 'osprober-xnu-$2-$(grub_get_device_id "${DEVICE}")'  {
- EOF
- 	save_default_entry | grub_add_tab
- 	prepare_grub_to_access_device ${DEVICE} | grub_add_tab
-@@ -142,7 +142,7 @@ for OS in ${OSPROBED} ; do
+       grub_util_info (N_("enabling %s support ..."), "BIOS");
+       load_cfg_f = grub_util_fopen (load_cfg, "wb");
+@@ -647,6 +652,7 @@ main (int argc, char *argv[])
+ 	}
+       grub_install_pop_module ();
+       grub_install_pop_module ();
++      free (load_cfg);
+     }
  
- 	  onstr="$(gettext_printf "(on %s)" "${DEVICE}")"
-       cat << EOF
--menuentry '$(echo "${LONGNAME} $onstr" | grub_quote)' --class windows --class os \$menuentry_id_option 'osprober-chain-$(grub_get_device_id "${DEVICE}")' {
-+menuentry '$(echo "${LONGNAME} $onstr" | grub_quote)' ${GRUB_MENU_ENTRY_OPTIONS} --class windows --class os \$menuentry_id_option 'osprober-chain-$(grub_get_device_id "${DEVICE}")' {
- EOF
-       save_default_entry | grub_add_tab
-       prepare_grub_to_access_device ${DEVICE} | grub_add_tab
-@@ -174,7 +174,7 @@ EOF
- 	DEVICE=${DEVICE%@*}
- 	onstr="$(gettext_printf "(on %s)" "${DEVICE}")"
-       cat << EOF
--menuentry '$(echo "${LONGNAME} $onstr" | grub_quote)' --class windows --class os \$menuentry_id_option 'osprober-efi-$(grub_get_device_id "${DEVICE}")' {
-+menuentry '$(echo "${LONGNAME} $onstr" | grub_quote)' ${GRUB_MENU_ENTRY_OPTIONS} --class windows --class os \$menuentry_id_option 'osprober-efi-$(grub_get_device_id "${DEVICE}")' {
- EOF
-       save_default_entry | sed -e "s/^/\t/"
-       prepare_grub_to_access_device ${DEVICE} | sed -e "s/^/\t/"
-@@ -230,7 +230,7 @@ EOF
- 
- 	if [ "x$is_top_level" = xtrue ] && [ "x${GRUB_DISABLE_SUBMENU}" != xy ]; then
-             cat << EOF
--menuentry '$(echo "$OS $onstr" | grub_quote)' --class gnu-linux --class gnu --class os \$menuentry_id_option 'osprober-gnulinux-simple-$boot_device_id' {
-+menuentry '$(echo "$OS $onstr" | grub_quote)' ${GRUB_MENU_ENTRY_OPTIONS} --class gnu-linux --class gnu --class os \$menuentry_id_option 'osprober-gnulinux-simple-$boot_device_id' {
- EOF
- 	    save_default_entry | grub_add_tab
- 	    printf '%s\n' "${prepare_boot_cache}"
-@@ -250,7 +250,7 @@ EOF
- 	fi
- 	title="${LLABEL} $onstr"
-         cat << EOF
--	menuentry '$(echo "$title" | grub_quote)' --class gnu-linux --class gnu --class os \$menuentry_id_option 'osprober-gnulinux-$LKERNEL-${recovery_params}-$boot_device_id' {
-+	menuentry '$(echo "$title" | grub_quote)' ${GRUB_MENU_ENTRY_OPTIONS} --class gnu-linux --class gnu --class os \$menuentry_id_option 'osprober-gnulinux-$LKERNEL-${recovery_params}-$boot_device_id' {
- EOF
- 	save_default_entry | sed -e "s/^/$grub_tab$grub_tab/"
- 	printf '%s\n' "${prepare_boot_cache}" | grub_add_tab
-@@ -287,7 +287,7 @@ EOF
-     hurd)
-       onstr="$(gettext_printf "(on %s)" "${DEVICE}")"
-       cat << EOF
--menuentry '$(echo "${LONGNAME} $onstr" | grub_quote)' --class hurd --class gnu --class os \$menuentry_id_option 'osprober-gnuhurd-/boot/gnumach.gz-false-$(grub_get_device_id "${DEVICE}")' {
-+menuentry '$(echo "${LONGNAME} $onstr" | grub_quote)' ${GRUB_MENU_ENTRY_OPTIONS} --class hurd --class gnu --class os \$menuentry_id_option 'osprober-gnuhurd-/boot/gnumach.gz-false-$(grub_get_device_id "${DEVICE}")' {
- EOF
-       save_default_entry | grub_add_tab
-       prepare_grub_to_access_device ${DEVICE} | grub_add_tab
-@@ -312,7 +312,7 @@ EOF
-     ;;
-     minix)
- 	  cat << EOF
--menuentry "${LONGNAME} (on ${DEVICE}, Multiboot)" {
-+menuentry "${LONGNAME} (on ${DEVICE}, Multiboot)" ${GRUB_MENU_ENTRY_OPTIONS} {
- EOF
-          save_default_entry | sed -e "s/^/\t/"
-          prepare_grub_to_access_device ${DEVICE} | sed -e "s/^/\t/"
+   /** build multiboot core.img */
 -- 
-2.1.4
+tg: (3bca85b..) u/load_cfg (depends on: master)
 
-
---------------070301050508050108020808
-Content-Type: application/pgp-signature;
- name="0001-Added-GRUB_MENU_ENTRY_OPTIONS-variable-to-add-option.patch.sig"
-Content-Transfer-Encoding: base64
-Content-Disposition: attachment;
- filename*0="0001-Added-GRUB_MENU_ENTRY_OPTIONS-variable-to-add-option.pa";
- filename*1="tch.sig"
-
-iQIcBAABCgAGBQJWgE2fAAoJEIb9mAu/GkD49a4P/RMLEdGSk9XO8WqEZyaOeebFbPyzUbW2
-u5V2OoEYW4Jp5mkt5LP9BRNcvK2jIpmW1y6gVmTFf2t78xHCqzADQ0GYRGIUChJ7YwOQD03I
-pHmtg66MKoVmR40OVg7jrfSZ1wafKzdT+RU9uVZ6j8/X4CymeZZCwBf2OS0TRbT05T/tt5vh
-SLHtDMvKRgLIvYtBhur0gKWBGDQNAs7TncrC5mun42dzQwwNWlDTajKO61QLhdVGgpJM4+ls
-q/K7p1CWaA9yoPyiqUNe0mBxNHHQESRNstifbblJ5xSreNXhi2168xqDlLoMjHzKR8GcfHEB
-TP7dlGXVUbjobel6n3wuRk8sXpLTaKG0oymWKAXQPy37yZoZf4msKZ015FYmNNgCa+3in3Fc
-ki7IIEijEb7DU+4gqJAAj6fpNdqo8qzor97++Qs66kQn8NtMh9jxJwtFvQx1H+mdWQrZwqm/
-P+zuEUGJ/a9dbNPu2DwQWFsJJO7uSgZrMmMgiavY09msODhSdcYxB8CRoUHqFUWje3dv8xcK
-xgFQRQjTtsqiQnGLH0wvXprjplolgFP9x5PCB/OLP4cijuvmU8UyBmvNRXtL/YplZrOqixzf
-C7jJcgeUkEzgy7ZqgOW+dRTxf55TooMoFDG0hGgxx5PLeb/pUCnS1uFB9ZdQN89ipA7s/c0c
-t0AK
---------------070301050508050108020808--
+--------------020501060102080400000806--
 
