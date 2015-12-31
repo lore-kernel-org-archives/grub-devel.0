@@ -1,54 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aEFd6-0003TJ-VT
-	for mharc-grub-devel@gnu.org; Wed, 30 Dec 2015 07:13:24 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:33723)
+	id 1aEciz-0005y3-MJ
+	for mharc-grub-devel@gnu.org; Thu, 31 Dec 2015 07:53:01 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:37711)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1aEFd3-0003Rz-Pn
-	for grub-devel@gnu.org; Wed, 30 Dec 2015 07:13:22 -0500
+	(envelope-from <phcoder@gmail.com>) id 1aEciv-0005wY-9S
+	for grub-devel@gnu.org; Thu, 31 Dec 2015 07:52:58 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1aEFd2-00057P-Qj
-	for grub-devel@gnu.org; Wed, 30 Dec 2015 07:13:21 -0500
-Received: from mail-wm0-x22c.google.com ([2a00:1450:400c:c09::22c]:34534)
+	(envelope-from <phcoder@gmail.com>) id 1aEciu-0001iS-Ax
+	for grub-devel@gnu.org; Thu, 31 Dec 2015 07:52:57 -0500
+Received: from mail-wm0-x231.google.com ([2a00:1450:400c:c09::231]:37220)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1aEFd2-000577-KS
-	for grub-devel@gnu.org; Wed, 30 Dec 2015 07:13:20 -0500
-Received: by mail-wm0-x22c.google.com with SMTP id u188so37627900wmu.1
-	for <grub-devel@gnu.org>; Wed, 30 Dec 2015 04:13:20 -0800 (PST)
+	(envelope-from <phcoder@gmail.com>) id 1aEciu-0001iN-4P
+	for grub-devel@gnu.org; Thu, 31 Dec 2015 07:52:56 -0500
+Received: by mail-wm0-x231.google.com with SMTP id f206so110786672wmf.0
+	for <grub-devel@gnu.org>; Thu, 31 Dec 2015 04:52:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=subject:to:references:from:message-id:date:user-agent:mime-version
 	:in-reply-to:content-type;
-	bh=X9ZVzrIFIi5b6nKp4i7TW+vrc2y9nn89CL/XBq6qQYo=;
-	b=0uys9uLKxDBPkFTYwfedcSQ0n/mZnKLRgxPuwQ8FpLhcrHRN3eXCFWdA2o7CUVv+Tj
-	10m2LeDpXOOujhhO7BZo6X27Ln/8gA+D/3hpr9vLQv+MlUqD70BCMNs6JVX9+7WLQ49K
-	y5dkOv9jDVW4Cl5dk7ZNC69+LX0IZ1BJW9G9LIwRf7y/AUzEfFd+jmVmUKrNekUrvNVJ
-	HYJSmpTxvfW1LtNaQ6FElc1vkUP2NG4cYk/crbP2EpvA28ydjWnZJS0I2Ie9xO+PRocq
-	l35ikadSInRGz3IKBjbMBHT1v/X/FhTHiiJWL+X1OJvZop7GS/cZAyADgAe3BOKJo3o7
-	nIFw==
-X-Received: by 10.194.87.201 with SMTP id ba9mr70902609wjb.125.1451477600111; 
-	Wed, 30 Dec 2015 04:13:20 -0800 (PST)
+	bh=NcoliOfxM7BJogOVhVE4edU+d/TKtG83G+Izw+E6Pvo=;
+	b=a97QgexnJzNd9eoIArvETKUSIgxV3y/tSaYwqWAClHM50FEYqNZdOpzKcEA2ylUYsa
+	uk7cOts9IfPDg9sdAtyrbO4H0v2IovQVjbKnVpzsBOK2ItHxs04/JbZBR+E6ihmGEsV3
+	ZlJv7BdEeMt8v1PN5AjNiOBwKAydKzAMNnHpce9leKAubTNJKMnd32/vQ8R0mz+RfiIv
+	bfTfoFtFvhDYE0CzvwjlQrfB/x3dxT+k74KJE1bhaDYt0Jjs+bDqr5L0seWuZ19MRmOL
+	68f0JXQNn4zKXy4Z7haOakO3GKzy4zRIeAHA1r4PqIxEAa3Q562Pm+tAuItt8KZZazzf
+	SDYQ==
+X-Received: by 10.28.178.206 with SMTP id b197mr74174795wmf.20.1451566375287; 
+	Thu, 31 Dec 2015 04:52:55 -0800 (PST)
 Received: from ?IPv6:2a02:120b:2c2b:b80:a2a8:cdff:fe64:b3b5?
 	([2a02:120b:2c2b:b80:a2a8:cdff:fe64:b3b5])
-	by smtp.gmail.com with ESMTPSA id
-	x10sm30859035wjx.8.2015.12.30.04.13.18 for <grub-devel@gnu.org>
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Wed, 30 Dec 2015 04:13:19 -0800 (PST)
-Subject: Re: [PATCH] 30_os-prober: derive --class from os-prober generated
-	label
-To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <1451113768-16100-1-git-send-email-arvidjaar@gmail.com>
+	by smtp.gmail.com with ESMTPSA id 79sm23253433wmo.7.2015.12.31.04.52.53
+	for <grub-devel@gnu.org> (version=TLSv1/SSLv3 cipher=OTHER);
+	Thu, 31 Dec 2015 04:52:53 -0800 (PST)
+Subject: Re: [PATCH] arm64: build with -mcmodel=large
+To: grub-devel@gnu.org
+References: <20151224041420.GA26276@riva.ucam.org>
+	<20151224042029.GC26276@riva.ucam.org>
+	<20151225181855.GU25034@bivouac.eciton.net>
 From: =?UTF-8?Q?Vladimir_'=cf=86-coder/phcoder'_Serbinenko?=
 	<phcoder@gmail.com>
-Message-ID: <5683CA58.2010202@gmail.com>
-Date: Wed, 30 Dec 2015 13:13:12 +0100
+Message-ID: <5685251C.4000600@gmail.com>
+Date: Thu, 31 Dec 2015 13:52:44 +0100
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
 	Icedove/38.4.0
 MIME-Version: 1.0
-In-Reply-To: <1451113768-16100-1-git-send-email-arvidjaar@gmail.com>
+In-Reply-To: <20151225181855.GU25034@bivouac.eciton.net>
 Content-Type: multipart/signed; micalg=pgp-sha512;
 	protocol="application/pgp-signature";
-	boundary="GwLs9upCCRn1pFeGbVPo8569AsdT3Qh9c"
+	boundary="IpskMibtQWeP0eR0OfTTBcUe90WkoF5M1"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2a00:1450:400c:c09::22c
+X-Received-From: 2a00:1450:400c:c09::231
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -61,90 +61,74 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 30 Dec 2015 12:13:22 -0000
+X-List-Received-Date: Thu, 31 Dec 2015 12:52:59 -0000
 
 This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---GwLs9upCCRn1pFeGbVPo8569AsdT3Qh9c
+--IpskMibtQWeP0eR0OfTTBcUe90WkoF5M1
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-Go ahead
-On 26.12.2015 08:09, Andrey Borzenkov wrote:
-> Currently only Windows gets distinguished icons, everything else is dis=
-played
-> using the same generic one. Add additional --class based on os-prober r=
-eturned
-> label, which usually is expected to match primary distribution name.
+On 25.12.2015 19:18, Leif Lindholm wrote:
+> On Thu, Dec 24, 2015 at 04:20:29AM +0000, Colin Watson wrote:
+>> On Thu, Dec 24, 2015 at 04:14:20AM +0000, Colin Watson wrote:
+>>> This fixes a build failure with very current GCC versions, such as th=
+e one
+>>> in Ubuntu xenial.  Leif (or anyone with suitable arm64 systems), woul=
+d you
+>>> mind testing that this doesn't break things?  I've tested that it bui=
+lds
+>>> cleanly now, but I don't have a particularly convenient way to do any=
+
+>>> run-time tests.
+>>
+>> Never mind, I spoke too soon and withdraw this patch, since this doesn=
+'t
+>> actually fix the problem, which is:
+>>
+>>   $ obj/grub-efi-arm64/grub-mkimage -O arm64-efi -o test.efi -d obj/gr=
+ub-efi-arm64/grub-core -p /boot/grub -v ext2
+>>   obj/grub-efi-arm64/grub-mkimage: info: the total module size is 0x37=
+e8.
 >=20
-> Also use it for Windows as well - chainloader prober nay actually retur=
-n
-> different strings (Windows, MS-DOS, Windows9xME).
+> *snip*
 >=20
-> ---
->  util/grub.d/30_os-prober.in | 9 ++++++---
->  1 file changed, 6 insertions(+), 3 deletions(-)
+>>   obj/grub-efi-arm64/grub-mkimage: info: dealing with the relocation s=
+ection .rela.text for .text.
+>>   obj/grub-efi-arm64/grub-mkimage: error: relocation 0x113 is not impl=
+emented yet.
+>>
+>> Would anyone arm64-knowledgeable mind taking a look at this?
 >=20
-> diff --git a/util/grub.d/30_os-prober.in b/util/grub.d/30_os-prober.in
-> index 5fc4f0c..5604ce2 100644
-> --- a/util/grub.d/30_os-prober.in
-> +++ b/util/grub.d/30_os-prober.in
-> @@ -135,6 +135,9 @@ for OS in ${OSPROBED} ; do
->      LONGNAME=3D"${LABEL}"
->    fi
-> =20
-> +  # os-prober returns text string followed by optional counter
-> +  CLASS=3D"--class $(echo "${LABEL}" | LC_ALL=3DC sed 's,[[:digit:]]*$=
-,,' | cut -d' ' -f1 | tr 'A-Z' 'a-z' | LC_ALL=3DC sed 's,[^[:alnum:]_],_,=
-g')"
-> +
->    gettext_printf "Found %s on %s\n" "${LONGNAME}" "${DEVICE}" >&2
-> =20
->    case ${BOOT} in
-> @@ -142,7 +145,7 @@ for OS in ${OSPROBED} ; do
-> =20
->  	  onstr=3D"$(gettext_printf "(on %s)" "${DEVICE}")"
->        cat << EOF
-> -menuentry '$(echo "${LONGNAME} $onstr" | grub_quote)' --class windows =
---class os \$menuentry_id_option 'osprober-chain-$(grub_get_device_id "${=
-DEVICE}")' {
-> +menuentry '$(echo "${LONGNAME} $onstr" | grub_quote)' $CLASS --class o=
-s \$menuentry_id_option 'osprober-chain-$(grub_get_device_id "${DEVICE}")=
-' {
->  EOF
->        save_default_entry | grub_add_tab
->        prepare_grub_to_access_device ${DEVICE} | grub_add_tab
-> @@ -174,7 +177,7 @@ EOF
->  	DEVICE=3D${DEVICE%@*}
->  	onstr=3D"$(gettext_printf "(on %s)" "${DEVICE}")"
->        cat << EOF
-> -menuentry '$(echo "${LONGNAME} $onstr" | grub_quote)' --class windows =
---class os \$menuentry_id_option 'osprober-efi-$(grub_get_device_id "${DE=
-VICE}")' {
-> +menuentry '$(echo "${LONGNAME} $onstr" | grub_quote)' $CLASS --class o=
-s \$menuentry_id_option 'osprober-efi-$(grub_get_device_id "${DEVICE}")' =
-{
->  EOF
->        save_default_entry | sed -e "s/^/\t/"
->        prepare_grub_to_access_device ${DEVICE} | sed -e "s/^/\t/"
-> @@ -230,7 +233,7 @@ EOF
-> =20
->  	if [ "x$is_top_level" =3D xtrue ] && [ "x${GRUB_DISABLE_SUBMENU}" !=3D=
- xy ]; then
->              cat << EOF
-> -menuentry '$(echo "$OS $onstr" | grub_quote)' --class gnu-linux --clas=
-s gnu --class os \$menuentry_id_option 'osprober-gnulinux-simple-$boot_de=
-vice_id' {
-> +menuentry '$(echo "$OS $onstr" | grub_quote)' $CLASS --class gnu-linux=
- --class gnu --class os \$menuentry_id_option 'osprober-gnulinux-simple-$=
-boot_device_id' {
->  EOF
->  	    save_default_entry | grub_add_tab
->  	    printf '%s\n' "${prepare_boot_cache}"
+> So, it seems this toolchain generates the HI21/LO12 relocation combo:
+> - R_AARCH64_ADR_PREL_PG_HI21/R_AARCH64_ADR_PREL_PG_HI21_NC
+> - R_AARCH64_LDST16_ABS_LO12_NC
+> - R_AARCH64_LDST32_ABS_LO12_NC
+> - R_AARCH64_LDST64_ABS_LO12_NC
+> - R_AARCH64_LDST128_ABS_LO12_NC
+>=20
+> So I'll implement support for these.
+>=20
+I'm looking forward for those patches
+Unfortunately missing relocation support is common problem. I added a
+verifier in build system to catch it on build time rather than runtime
+> With regards to your -mcmodel=3Dlarge patch - that didn't change
+> anything because I already hardcoded that into
+> conf/Makefile.common. Your suggested patch is probably the better way
+> of doing it - so do consider pushing that anyway (dropping the
+> Makefile.common stanza at the same time).
+>=20
+> /
+>     Leif
+>=20
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
 >=20
 
 
 
---GwLs9upCCRn1pFeGbVPo8569AsdT3Qh9c
+--IpskMibtQWeP0eR0OfTTBcUe90WkoF5M1
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="signature.asc"
@@ -152,10 +136,10 @@ Content-Disposition: attachment; filename="signature.asc"
 -----BEGIN PGP SIGNATURE-----
 Version: GnuPG v2
 
-iF4EAREKAAYFAlaDylgACgkQmBXlbbo5nOsMzAEAn2bA7c5lg/I8lH+xPBDew6CV
-3ywUPIA7R4zgUeodqHMA/0iDpL1fUgIkCTYM2IyxJybXNkYTfa7zdrqdZ5sYAk22
-=3V+S
+iF4EAREKAAYFAlaFJSUACgkQmBXlbbo5nOufaQD/eFRa0VjnF2lJt9vphGJI9fRc
+ZxT16CsxOUyMSJcs7cQA/Am6VSx/WoBmxcM9LkRu1Zy1PKRTJedRlAeYi2NZQcZy
+=MxKp
 -----END PGP SIGNATURE-----
 
---GwLs9upCCRn1pFeGbVPo8569AsdT3Qh9c--
+--IpskMibtQWeP0eR0OfTTBcUe90WkoF5M1--
 
