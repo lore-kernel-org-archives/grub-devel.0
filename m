@@ -1,36 +1,37 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aEciz-0005y3-MJ
-	for mharc-grub-devel@gnu.org; Thu, 31 Dec 2015 07:53:01 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:37711)
+	id 1aEfn3-0001EJ-QD
+	for mharc-grub-devel@gnu.org; Thu, 31 Dec 2015 11:09:25 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:45715)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1aEciv-0005wY-9S
-	for grub-devel@gnu.org; Thu, 31 Dec 2015 07:52:58 -0500
+	(envelope-from <phcoder@gmail.com>) id 1aEfn1-0001Dz-NV
+	for grub-devel@gnu.org; Thu, 31 Dec 2015 11:09:24 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1aEciu-0001iS-Ax
-	for grub-devel@gnu.org; Thu, 31 Dec 2015 07:52:57 -0500
-Received: from mail-wm0-x231.google.com ([2a00:1450:400c:c09::231]:37220)
+	(envelope-from <phcoder@gmail.com>) id 1aEfn0-00008Y-KX
+	for grub-devel@gnu.org; Thu, 31 Dec 2015 11:09:23 -0500
+Received: from mail-wm0-x229.google.com ([2a00:1450:400c:c09::229]:38687)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1aEciu-0001iN-4P
-	for grub-devel@gnu.org; Thu, 31 Dec 2015 07:52:56 -0500
-Received: by mail-wm0-x231.google.com with SMTP id f206so110786672wmf.0
-	for <grub-devel@gnu.org>; Thu, 31 Dec 2015 04:52:55 -0800 (PST)
+	(envelope-from <phcoder@gmail.com>) id 1aEfn0-00008R-E0
+	for grub-devel@gnu.org; Thu, 31 Dec 2015 11:09:22 -0500
+Received: by mail-wm0-x229.google.com with SMTP id b14so87154436wmb.1
+	for <grub-devel@gnu.org>; Thu, 31 Dec 2015 08:09:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=subject:to:references:from:message-id:date:user-agent:mime-version
 	:in-reply-to:content-type;
-	bh=NcoliOfxM7BJogOVhVE4edU+d/TKtG83G+Izw+E6Pvo=;
-	b=a97QgexnJzNd9eoIArvETKUSIgxV3y/tSaYwqWAClHM50FEYqNZdOpzKcEA2ylUYsa
-	uk7cOts9IfPDg9sdAtyrbO4H0v2IovQVjbKnVpzsBOK2ItHxs04/JbZBR+E6ihmGEsV3
-	ZlJv7BdEeMt8v1PN5AjNiOBwKAydKzAMNnHpce9leKAubTNJKMnd32/vQ8R0mz+RfiIv
-	bfTfoFtFvhDYE0CzvwjlQrfB/x3dxT+k74KJE1bhaDYt0Jjs+bDqr5L0seWuZ19MRmOL
-	68f0JXQNn4zKXy4Z7haOakO3GKzy4zRIeAHA1r4PqIxEAa3Q562Pm+tAuItt8KZZazzf
-	SDYQ==
-X-Received: by 10.28.178.206 with SMTP id b197mr74174795wmf.20.1451566375287; 
-	Thu, 31 Dec 2015 04:52:55 -0800 (PST)
+	bh=PVQ9tC+ru2pq1qKk8rsXuweF/lk6pKeHlQG7bMLmc4E=;
+	b=LtxmkMFNUcjwtber/VoLsMIeIFSldt0/mt1FSOYn2UAOxaETka39VfHkcXhULCrW4T
+	juYmzcYOFxqiT/86J8Ntch1GiQi/0VZXrOZWZ/+bEWn+vRntM/S+9n4Qxq6KFUS/YaZT
+	Vf7eTRHlu4x/btV8Zwdydv3nzGlyr6ADHGFf2kgPVGKHdkVbHx2AKlTYUY4vHyEjT0wL
+	ov5CPEGT06Xe/UYVokI5zcZehdtsReiqkC1UtMQSY45xXOc/CKyJqylO35wSqYpl2Pi1
+	MKiYZCxWpM/ZpVkk3QWQN5LZrzscKP5j/eDwfElWA+Wxglu3twHWpb0U9Q9sEycPVWg+
+	LAew==
+X-Received: by 10.28.87.135 with SMTP id l129mr46994244wmb.9.1451578161893;
+	Thu, 31 Dec 2015 08:09:21 -0800 (PST)
 Received: from ?IPv6:2a02:120b:2c2b:b80:a2a8:cdff:fe64:b3b5?
 	([2a02:120b:2c2b:b80:a2a8:cdff:fe64:b3b5])
-	by smtp.gmail.com with ESMTPSA id 79sm23253433wmo.7.2015.12.31.04.52.53
-	for <grub-devel@gnu.org> (version=TLSv1/SSLv3 cipher=OTHER);
-	Thu, 31 Dec 2015 04:52:53 -0800 (PST)
+	by smtp.gmail.com with ESMTPSA id
+	az6sm69943387wjc.25.2015.12.31.08.09.20 for <grub-devel@gnu.org>
+	(version=TLSv1/SSLv3 cipher=OTHER);
+	Thu, 31 Dec 2015 08:09:20 -0800 (PST)
 Subject: Re: [PATCH] arm64: build with -mcmodel=large
 To: grub-devel@gnu.org
 References: <20151224041420.GA26276@riva.ucam.org>
@@ -38,17 +39,17 @@ References: <20151224041420.GA26276@riva.ucam.org>
 	<20151225181855.GU25034@bivouac.eciton.net>
 From: =?UTF-8?Q?Vladimir_'=cf=86-coder/phcoder'_Serbinenko?=
 	<phcoder@gmail.com>
-Message-ID: <5685251C.4000600@gmail.com>
-Date: Thu, 31 Dec 2015 13:52:44 +0100
+Message-ID: <56855328.8060606@gmail.com>
+Date: Thu, 31 Dec 2015 17:09:12 +0100
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
 	Icedove/38.4.0
 MIME-Version: 1.0
 In-Reply-To: <20151225181855.GU25034@bivouac.eciton.net>
 Content-Type: multipart/signed; micalg=pgp-sha512;
 	protocol="application/pgp-signature";
-	boundary="IpskMibtQWeP0eR0OfTTBcUe90WkoF5M1"
+	boundary="q5QMWp5qreu2VG7aeJ1EM0Pnj0qlLR2JM"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2a00:1450:400c:c09::231
+X-Received-From: 2a00:1450:400c:c09::229
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -61,10 +62,10 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 31 Dec 2015 12:52:59 -0000
+X-List-Received-Date: Thu, 31 Dec 2015 16:09:24 -0000
 
 This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---IpskMibtQWeP0eR0OfTTBcUe90WkoF5M1
+--q5QMWp5qreu2VG7aeJ1EM0Pnj0qlLR2JM
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
@@ -108,9 +109,7 @@ emented yet.
 >=20
 > So I'll implement support for these.
 >=20
-I'm looking forward for those patches
-Unfortunately missing relocation support is common problem. I added a
-verifier in build system to catch it on build time rather than runtime
+relocations 264, 266, 268, 269 are also missing
 > With regards to your -mcmodel=3Dlarge patch - that didn't change
 > anything because I already hardcoded that into
 > conf/Makefile.common. Your suggested patch is probably the better way
@@ -128,7 +127,7 @@ verifier in build system to catch it on build time rather than runtime
 
 
 
---IpskMibtQWeP0eR0OfTTBcUe90WkoF5M1
+--q5QMWp5qreu2VG7aeJ1EM0Pnj0qlLR2JM
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="signature.asc"
@@ -136,10 +135,10 @@ Content-Disposition: attachment; filename="signature.asc"
 -----BEGIN PGP SIGNATURE-----
 Version: GnuPG v2
 
-iF4EAREKAAYFAlaFJSUACgkQmBXlbbo5nOufaQD/eFRa0VjnF2lJt9vphGJI9fRc
-ZxT16CsxOUyMSJcs7cQA/Am6VSx/WoBmxcM9LkRu1Zy1PKRTJedRlAeYi2NZQcZy
-=MxKp
+iF4EAREKAAYFAlaFUygACgkQmBXlbbo5nOssAQEAnHk2fSkBrF5+mTop4kYmTade
+tvq/IdW9MytSQQVf7LEBAI9CUKCNUJyzNsHWHFIgyODIw2AJExh5pQsVcwarOM8h
+=uKJK
 -----END PGP SIGNATURE-----
 
---IpskMibtQWeP0eR0OfTTBcUe90WkoF5M1--
+--q5QMWp5qreu2VG7aeJ1EM0Pnj0qlLR2JM--
 
