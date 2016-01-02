@@ -1,53 +1,44 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aExFo-00011b-I2
-	for mharc-grub-devel@gnu.org; Fri, 01 Jan 2016 05:48:16 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:51956)
+	id 1aFLKT-0004Ph-1z
+	for mharc-grub-devel@gnu.org; Sat, 02 Jan 2016 07:30:41 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:50831)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1aExFl-0000xK-Rh
-	for grub-devel@gnu.org; Fri, 01 Jan 2016 05:48:14 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1aFLKO-0004NZ-ME
+	for grub-devel@gnu.org; Sat, 02 Jan 2016 07:30:37 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1aExFk-0005aS-TU
-	for grub-devel@gnu.org; Fri, 01 Jan 2016 05:48:13 -0500
-Received: from mail-wm0-x233.google.com ([2a00:1450:400c:c09::233]:34729)
+	(envelope-from <arvidjaar@gmail.com>) id 1aFLKK-0001Ul-IS
+	for grub-devel@gnu.org; Sat, 02 Jan 2016 07:30:36 -0500
+Received: from mail-lf0-x22c.google.com ([2a00:1450:4010:c07::22c]:33744)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1aExFk-0005aL-M3
-	for grub-devel@gnu.org; Fri, 01 Jan 2016 05:48:12 -0500
-Received: by mail-wm0-x233.google.com with SMTP id u188so84046395wmu.1
-	for <grub-devel@gnu.org>; Fri, 01 Jan 2016 02:48:12 -0800 (PST)
+	(envelope-from <arvidjaar@gmail.com>) id 1aFLKK-0001U8-BL
+	for grub-devel@gnu.org; Sat, 02 Jan 2016 07:30:32 -0500
+Received: by mail-lf0-x22c.google.com with SMTP id p203so257829280lfa.0
+	for <grub-devel@gnu.org>; Sat, 02 Jan 2016 04:30:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=subject:to:references:from:message-id:date:user-agent:mime-version
-	:in-reply-to:content-type;
-	bh=vvJGypNzoidpNx587CUvrIVoPjPqqTWoxvPJm5NwryA=;
-	b=rBT0h/AemuwFeoY9uOzMxvpqAz4ZHs6yjnCvwsmuO18cGlDfPzTkIJePGnr5E+gmSS
-	YW9rQqNfwPR4VflcmAjYv12GI8X+dUsqOlsR8lJHxLovQ1pIEUo1h93Tajhlsi24NoUA
-	PAMUwuikmxxzf9ARyoIi1M/WAbyjWtpXBQvTHXx78db4evNbJrtvEyZDrOynUyHik3na
-	Fckl6EexUx0dgn/k8aV5L67mJE6iFe07g0tcgjVZlbebj4VvPt76UHSnz4SVmO7GABrN
-	VIm+9ve3tjGPc5t66luTe89L+kLsAj2/ZQCce7r7RRUzW9KkfWFBTRhT5yMXEYe9vepV
-	ijBg==
-X-Received: by 10.194.202.163 with SMTP id kj3mr77591183wjc.93.1451645291944; 
-	Fri, 01 Jan 2016 02:48:11 -0800 (PST)
-Received: from ?IPv6:2a02:120b:2c2b:b80:a2a8:cdff:fe64:b3b5?
-	([2a02:120b:2c2b:b80:a2a8:cdff:fe64:b3b5])
-	by smtp.gmail.com with ESMTPSA id
-	v2sm53508728wmv.12.2016.01.01.02.48.10 for <grub-devel@gnu.org>
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Fri, 01 Jan 2016 02:48:10 -0800 (PST)
-Subject: Re: util/bin2h.c?
-To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <5686324F.9060502@gmail.com>
-From: =?UTF-8?Q?Vladimir_'=cf=86-coder/phcoder'_Serbinenko?=
-	<phcoder@gmail.com>
-Message-ID: <56865960.1070804@gmail.com>
-Date: Fri, 1 Jan 2016 11:48:00 +0100
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
-	Icedove/38.4.0
-MIME-Version: 1.0
-In-Reply-To: <5686324F.9060502@gmail.com>
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="gUjDgFCb2CfpgAljaN57wQrbPA0iAQ3bN"
+	h=from:to:cc:subject:date:message-id;
+	bh=PNghSjfrMpvACOrP505HXgIBiuNYyRSNVR83PnERkyA=;
+	b=r7UqJy7ALZjFoiHk2e8q9HNOk2n/bsovyr9O34w4ntc/nwGZCEBjExotU+J5m1MjA6
+	43WJtWaxwuoe534Pfl0G6G68hUTUnv9b6ZpB6YTX/f4uWCywdxKG/RY9HtYXM/GSMfKG
+	K46MJIQ/SccL+Nit3O0m15885ZYhQVmbXBkAtibKl5j/F5zZWpge/QxgaMhEJmraV42x
+	U/JUOrldIVYAyfQqdublMlZm4SRiHVbV5yt3JTWRocLmFuMMF40KQJ39CaBYf4Rx/4NE
+	ut/XctJ7nQKYOB0/qRXx7OM4h1PToG6/d9qDsdCv3v11ykgS4+G1e5XaXcH3VWzphU0u
+	lX1g==
+X-Received: by 10.25.23.86 with SMTP id n83mr6220042lfi.66.1451737831270;
+	Sat, 02 Jan 2016 04:30:31 -0800 (PST)
+Received: from localhost.localdomain (ppp91-76-25-247.pppoe.mtu-net.ru.
+	[91.76.25.247]) by smtp.gmail.com with ESMTPSA id
+	eb3sm8369923lbc.31.2016.01.02.04.30.29
+	(version=TLS1_2 cipher=ECDHE-RSA-AES128-SHA bits=128/128);
+	Sat, 02 Jan 2016 04:30:30 -0800 (PST)
+From: Andrei Borzenkov <arvidjaar@gmail.com>
+To: grub-devel@gnu.org
+Subject: [PATCH] 10_linux: avoid multi-device root= kernel argument
+Date: Sat,  2 Jan 2016 15:30:18 +0300
+Message-Id: <1451737818-17806-1-git-send-email-arvidjaar@gmail.com>
+X-Mailer: git-send-email 1.9.1
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2a00:1450:400c:c09::233
+X-Received-From: 2a00:1450:4010:c07::22c
+Cc: jamespharvey20@gmail.com
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -60,37 +51,65 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 01 Jan 2016 10:48:14 -0000
+X-List-Received-Date: Sat, 02 Jan 2016 12:30:39 -0000
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---gUjDgFCb2CfpgAljaN57wQrbPA0iAQ3bN
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+If root filesystem is multidev btrfs, do not attempt to pass all devices as
+kernel root= argument. This results in splitting command line in GRUB due to
+embedded newline. Multidev btrfs requires user space device scanning,
+so passing single device makes no sense as well.
 
-On 01.01.2016 09:01, Andrei Borzenkov wrote:
-> Do still need it? It is not used since 2 years.
->=20
-Feel free to remove it
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->=20
+It means we may end up without any root= argument if either UUIDs are
+not available or user explicitly disabled them.
 
+Closes: 45709
 
+---
+ util/grub.d/10_linux.in     | 7 ++++++-
+ util/grub.d/20_linux_xen.in | 7 ++++++-
+ 2 files changed, 12 insertions(+), 2 deletions(-)
 
---gUjDgFCb2CfpgAljaN57wQrbPA0iAQ3bN
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v2
-
-iF4EAREKAAYFAlaGWWAACgkQmBXlbbo5nOuhZgD/bro1aL2kDUaNudZ2zBT7PU4U
-iaTmUix1bZINmxSTJJ8A/02mcs08E4VWvWcj8PFvh+mfbWGEkfLcL6r+h9bCIaOa
-=INVr
------END PGP SIGNATURE-----
-
---gUjDgFCb2CfpgAljaN57wQrbPA0iAQ3bN--
+diff --git a/util/grub.d/10_linux.in b/util/grub.d/10_linux.in
+index 859b608..a3a4624 100644
+--- a/util/grub.d/10_linux.in
++++ b/util/grub.d/10_linux.in
+@@ -43,10 +43,15 @@ case ${GRUB_DEVICE} in
+   ;;
+ esac
+ 
++# btrfs may reside on multiple devices. We cannot pass them as value of root= parameter
++# and mounting btrfs requires user space scanning, so leave root= empty in this case.
++# We hope that whatever initramfs is used knows how to mount root.
+ if [ "x${GRUB_DEVICE_UUID}" = "x" ] || [ "x${GRUB_DISABLE_LINUX_UUID}" = "xtrue" ] \
+     || ! test -e "/dev/disk/by-uuid/${GRUB_DEVICE_UUID}" \
+     || uses_abstraction "${GRUB_DEVICE}" lvm; then
+-  LINUX_ROOT_DEVICE=${GRUB_DEVICE}
++  if test -e "${GRUB_DEVICE}" ; then
++    LINUX_ROOT_DEVICE=${GRUB_DEVICE}
++  fi
+ else
+   LINUX_ROOT_DEVICE=UUID=${GRUB_DEVICE_UUID}
+ fi
+diff --git a/util/grub.d/20_linux_xen.in b/util/grub.d/20_linux_xen.in
+index f532fb9..761d289 100644
+--- a/util/grub.d/20_linux_xen.in
++++ b/util/grub.d/20_linux_xen.in
+@@ -43,10 +43,15 @@ case ${GRUB_DEVICE} in
+   ;;
+ esac
+ 
++# btrfs may reside on multiple devices. We cannot pass them as value of root= parameter
++# and mounting btrfs requires user space scanning, so leave root= empty in this case.
++# We hope that whatever initramfs is used knows how to mount root.
+ if [ "x${GRUB_DEVICE_UUID}" = "x" ] || [ "x${GRUB_DISABLE_LINUX_UUID}" = "xtrue" ] \
+     || ! test -e "/dev/disk/by-uuid/${GRUB_DEVICE_UUID}" \
+     || uses_abstraction "${GRUB_DEVICE}" lvm; then
+-  LINUX_ROOT_DEVICE=${GRUB_DEVICE}
++  if test -e "${GRUB_DEVICE}" ; then
++    LINUX_ROOT_DEVICE=${GRUB_DEVICE}
++  fi
+ else
+   LINUX_ROOT_DEVICE=UUID=${GRUB_DEVICE_UUID}
+ fi
+-- 
+tg: (ba83ed1..) u/btrfs-multidev (depends on: master)
 
