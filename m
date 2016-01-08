@@ -1,65 +1,53 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aHK9H-00030W-Ja
-	for mharc-grub-devel@gnu.org; Thu, 07 Jan 2016 18:39:19 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:44924)
+	id 1aHM6R-0005SQ-CR
+	for mharc-grub-devel@gnu.org; Thu, 07 Jan 2016 20:44:31 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:46373)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <chris@colorremedies.com>) id 1aHK9E-0002xI-OJ
-	for grub-devel@gnu.org; Thu, 07 Jan 2016 18:39:17 -0500
+	(envelope-from <calestyo@scientia.net>) id 1aHM6O-0005S8-Jc
+	for grub-devel@gnu.org; Thu, 07 Jan 2016 20:44:29 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <chris@colorremedies.com>) id 1aHK9B-0004vs-IH
-	for grub-devel@gnu.org; Thu, 07 Jan 2016 18:39:16 -0500
-Received: from mail-io0-x22c.google.com ([2607:f8b0:4001:c06::22c]:35904)
+	(envelope-from <calestyo@scientia.net>) id 1aHM6N-00017m-K8
+	for grub-devel@gnu.org; Thu, 07 Jan 2016 20:44:28 -0500
+Received: from mailgw-02.dd24.net ([193.46.215.43]:37389)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <chris@colorremedies.com>) id 1aHK9B-0004vo-BM
-	for grub-devel@gnu.org; Thu, 07 Jan 2016 18:39:13 -0500
-Received: by mail-io0-x22c.google.com with SMTP id g73so72169333ioe.3
-	for <grub-devel@gnu.org>; Thu, 07 Jan 2016 15:39:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=colorremedies-com.20150623.gappssmtp.com; s=20150623;
-	h=mime-version:sender:in-reply-to:references:date:message-id:subject
-	:from:to:cc:content-type;
-	bh=lhRIAmMa7UuHL4b94qhZ9E4bMysRpWFlXtclvJXV10w=;
-	b=AsRCP2X81dKA8P3kEP8jVKtUiimplAlJk7HPYWjwu2gIxDxnNKhyZxvvnJpRPKP91Z
-	nJkSm9kpPAynIG1MnSbX/Y2LxTbBkNCymmfgqu0Dc2vDzqRoat0Fm4WAdbDJyRMR9VrA
-	jHcu+cIigEs+IeL569F/TRDSrkvJ0GLe02VzIIT716NM/9DW6Rzob3tifVt1jppm0uSI
-	FoQ6zU2AMKZZUEWnmiovUA7Ch49GtevlROygruQx305zyLX50MlSFe8RMvDfr7Zwi2zw
-	MU90MbMNAnQlzAE4Z5Wf0XliOtAS1llvM6HiHbuSXLkpUos1DfLxc4h8lmglZoBuhraV
-	MvRA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20130820;
-	h=x-gm-message-state:mime-version:sender:in-reply-to:references:date
-	:message-id:subject:from:to:cc:content-type;
-	bh=lhRIAmMa7UuHL4b94qhZ9E4bMysRpWFlXtclvJXV10w=;
-	b=bUl9XivSiFxiP70jb9BsdZUJzJJ70cqoIWwpqU7KUFvCCSI0rZwMGgHZ+A3REr7kib
-	a7h5enMy1qb0U5dBTInANLqXX5iMFJxLQGPQ3tYZPFmUioShA9GILTCX/qFo2Drr0oma
-	75OntSZOlMpOUzzsgboW+S6WAT3MdQd5GV0AYPhM1fheL4joCg1jbQy44iDXG3RUmB53
-	B7UplKPO7SAUUGgOEBbx+KLOwD6Pw8V5wp+WAYhrHEfJa8PSIZzirEnyqFGcxYvwga+h
-	CMuRnA4Rt9fKtpSAPWaake46wSVjRd+3xjU4vjE6nV+hN1bmCygXpYTPPTp7/UcHnEjj
-	f3RA==
-X-Gm-Message-State: ALoCoQmm4RJmTR6acGj+EOWxdTQuz9NNIImXLTBn0OSqo2Qe5+sq4Q4lIf4putPuwmkH/6Z37DXZaL2b28QbI103W9D+Wwo1lg==
-MIME-Version: 1.0
-X-Received: by 10.107.164.25 with SMTP id n25mr113510870ioe.143.1452209952723; 
-	Thu, 07 Jan 2016 15:39:12 -0800 (PST)
-Sender: chris@colorremedies.com
-Received: by 10.36.217.77 with HTTP; Thu, 7 Jan 2016 15:39:12 -0800 (PST)
-X-Originating-IP: [73.229.6.140]
+	(envelope-from <calestyo@scientia.net>) id 1aHM6N-000163-As
+	for grub-devel@gnu.org; Thu, 07 Jan 2016 20:44:27 -0500
+Received: from mailpolicy-01.live.igb.homer.key-systems.net
+	(mailpolicy-02.live.igb.homer.key-systems.net [192.168.1.27])
+	by mailgw-02.dd24.net (Postfix) with ESMTP id 326B5600EE;
+	Fri,  8 Jan 2016 01:44:18 +0000 (UTC)
+X-Virus-Scanned: Debian amavisd-new at
+	mailpolicy-02.live.igb.homer.key-systems.net
+Received: from mailgw-02.dd24.net ([192.168.1.36])
+	by mailpolicy-01.live.igb.homer.key-systems.net
+	(mailpolicy-02.live.igb.homer.key-systems.net [192.168.1.25])
+	(amavisd-new, port 10236)
+	with ESMTP id u_pWppxYxQAJ; Fri,  8 Jan 2016 01:44:15 +0000 (UTC)
+Received: from heisenberg.fritz.box (ppp-93-104-122-99.dynamic.mnet-online.de
+	[93.104.122.99])
+	(using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128 bits))
+	(No client certificate requested)
+	by mailgw-02.dd24.net (Postfix) with ESMTPSA;
+	Fri,  8 Jan 2016 01:44:15 +0000 (UTC)
+Message-ID: <1452217455.6686.10.camel@scientia.net>
+Subject: Re: btrfs trim erases bootloader area
+From: Christoph Anton Mitterer <calestyo@scientia.net>
+To: fdmanana@gmail.com, Chris Murphy <lists@colorremedies.com>
+Date: Fri, 08 Jan 2016 02:44:15 +0100
 In-Reply-To: <CAL3q7H5Ac2OBhQvGA77=HmcgdRcV1UDPjWiyzkB7zWJF=upiHw@mail.gmail.com>
 References: <568EB86F.7070800@gmail.com>
 	<CAL3q7H5VsDHfwwnoHc9_N9cg1KrtFro6gW59-XRoPj_orUyKVw@mail.gmail.com>
 	<CAJCQCtTCx4MBQyxNTyq1EpbxHTvuQrjJPehNR4jqw=9ZZu98Tg@mail.gmail.com>
 	<CAL3q7H5Ac2OBhQvGA77=HmcgdRcV1UDPjWiyzkB7zWJF=upiHw@mail.gmail.com>
-Date: Thu, 7 Jan 2016 16:39:12 -0700
-X-Google-Sender-Auth: 9pB2gD55sBoozoz_UtrCmiKnzXA
-Message-ID: <CAJCQCtQpCeCMdJM3SwMvmqEFQcNdjwTcgoDsJGjYrCFEaEH7pw@mail.gmail.com>
-Subject: Re: btrfs trim erases bootloader area
-From: Chris Murphy <lists@colorremedies.com>
-To: fdmanana@gmail.com
-Content-Type: text/plain; charset=UTF-8
+Content-Type: multipart/signed; micalg="sha-512";
+	protocol="application/x-pkcs7-signature";
+	boundary="=-tPJRdPDWh6g/11Wgo8zY"
+X-Mailer: Evolution 3.18.3-1 
+Mime-Version: 1.0
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2607:f8b0:4001:c06::22c
+X-Received-From: 193.46.215.43
 Cc: Andrei Borzenkov <arvidjaar@gmail.com>,
 	The development of GNU GRUB <grub-devel@gnu.org>,
-	Chris Murphy <lists@colorremedies.com>,
 	"linux-btrfs@vger.kernel.org" <linux-btrfs@vger.kernel.org>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
@@ -73,48 +61,139 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 07 Jan 2016 23:39:17 -0000
+X-List-Received-Date: Fri, 08 Jan 2016 01:44:29 -0000
 
-On Thu, Jan 7, 2016 at 4:10 PM, Filipe Manana <fdmanana@gmail.com> wrote:
-> On Thu, Jan 7, 2016 at 10:05 PM, Chris Murphy <lists@colorremedies.com> wrote:
->> On Thu, Jan 7, 2016 at 12:16 PM, Filipe Manana <fdmanana@gmail.com> wrote:
->>> On Thu, Jan 7, 2016 at 7:11 PM, Andrei Borzenkov <arvidjaar@gmail.com> wrote:
->>>> As discussed on opensuse-factory list, running fstrim on btrfs erases
->>>> bootloader area, rendering system unbootable. See
->>>>
->>>> https://lists.opensuse.org/opensuse-factory/2016-01/msg00067.html
->>>> https://lists.opensuse.org/opensuse-factory/2016-01/msg00090.html
->>>>
->>>> and follow-ups that demonstrate that beginning of device gets zeroed out.
->>>>
->>>> Not sure what we can do, but from GRUB side I can only see disabling
->>>> embedding support on btrfs entirely.
->>>
->>> Try this (sent to the btrfs mailing list yesterday):
->>>
->>> http://git.kernel.org/cgit/linux/kernel/git/fdmanana/linux.git/commit/?h=integration-4.5&id=7b6cb6618b45bb383f9336ec89df5f1f31f9935b
->>>
->>> thanks
->>
->> The description is a bit confusing by referring to MBR, which mainly
->> exists only at LBA 0. In the case of extended partitions, the EBR
->> (using the same MBR format) is still outside the LBA range for Btrfs
->> to apply fitrim ioctl. The VBR however, would be inside that range,
->> and it's that 64KiB bootloader pad Btrfs reserves that's being
->> inadvertently obliterated. Correct?
->
-> Right, the title and description is confusing. I lacked the
-> terminology and all technical details of grub, so I just used MBR to
-> refer to any sector containing code used by the boot loader.
-> Do you like the following title/change log better?
->
-> http://git.kernel.org/cgit/linux/kernel/git/fdmanana/linux.git/commit/?h=integration-4.5&id=6a340b36b68463ddca2b088c398d94a067a00e82
->
-> I'll resend it later or tomorrow.
->
 
-Looks good to me!
+--=-tPJRdPDWh6g/11Wgo8zY
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
--- 
-Chris Murphy
+Hey.
+
+Just a followup on this:
+GPT and some others (e.g MD RAID) store data in the end of the device.
+
+It's clear that when the fs is made inside a partition, this shouldn't
+be seen (and thus TRIMmed) anyway... but can btrfs be installed e.g.
+directly on the device while that continues to hold the GPT (by btrfs
+simply always starting at some byte offset)?
+If so, then one may possibly need to extend that patch for the end of
+the device.
+
+Cheers,
+Chris.
+--=-tPJRdPDWh6g/11Wgo8zY
+Content-Type: application/x-pkcs7-signature; name="smime.p7s"
+Content-Disposition: attachment; filename="smime.p7s"
+Content-Transfer-Encoding: base64
+
+MIAGCSqGSIb3DQEHAqCAMIACAQExDzANBglghkgBZQMEAgMFADCABgkqhkiG9w0BBwEAAKCCEmow
+ggXiMIIDyqADAgECAhBctkhuRwyYxn/2gNtkSuKNMA0GCSqGSIb3DQEBCwUAMH0xCzAJBgNVBAYT
+AklMMRYwFAYDVQQKEw1TdGFydENvbSBMdGQuMSswKQYDVQQLEyJTZWN1cmUgRGlnaXRhbCBDZXJ0
+aWZpY2F0ZSBTaWduaW5nMSkwJwYDVQQDEyBTdGFydENvbSBDZXJ0aWZpY2F0aW9uIEF1dGhvcml0
+eTAeFw0xNTEyMTYwMTAwMDVaFw0zMDEyMTYwMTAwMDVaMHUxCzAJBgNVBAYTAklMMRYwFAYDVQQK
+Ew1TdGFydENvbSBMdGQuMSkwJwYDVQQLEyBTdGFydENvbSBDZXJ0aWZpY2F0aW9uIEF1dGhvcml0
+eTEjMCEGA1UEAxMaU3RhcnRDb20gQ2xhc3MgMiBDbGllbnQgQ0EwggEiMA0GCSqGSIb3DQEBAQUA
+A4IBDwAwggEKAoIBAQDuD1CMlQkjhKz1UGqP1jeiTiH9MgllRz6vOPrVG/eE0H/J4QQLV/PeL8RT
+4xc44bEzsoJu0IhwnEchb+TxE/qw88w7hxODuw3N8Faxix6a1jp83+RWvZHZf78+O+3GYBpekZfT
+Oe9A/FoTXbcgwZfLTMQodn+ckNnX31M/1M2f2/7VA7QBlvihontyHQOlIlryQXnGI0UMCD21oopK
+tW48ckv0wUVg8irBKGMeD65gTON/Fsw/ZBbBqadoD1jt85FIM1ql24WUBEBwO1d0ykCKOIbgcqes
+3fbcjQpruUNMBbIu1MMIRMqwjx/M7IvSKcS7VYRWl0/K2byzWvBAHh/1AgMBAAGjggFkMIIBYDAO
+BgNVHQ8BAf8EBAMCAQYwHQYDVR0lBBYwFAYIKwYBBQUHAwIGCCsGAQUFBwMEMBIGA1UdEwEB/wQI
+MAYBAf8CAQAwMgYDVR0fBCswKTAnoCWgI4YhaHR0cDovL2NybC5zdGFydHNzbC5jb20vc2ZzY2Eu
+Y3JsMGYGCCsGAQUFBwEBBFowWDAkBggrBgEFBQcwAYYYaHR0cDovL29jc3Auc3RhcnRzc2wuY29t
+MDAGCCsGAQUFBzAChiRodHRwOi8vYWlhLnN0YXJ0c3NsLmNvbS9jZXJ0cy9jYS5jcnQwHQYDVR0O
+BBYEFJmXqxg1OotZRUOYsnJxyPT7Cc8WMB8GA1UdIwQYMBaAFE4L7xqkQFulF2mHMMo0aEPQQa7y
+MD8GA1UdIAQ4MDYwNAYEVR0gADAsMCoGCCsGAQUFBwIBFh5odHRwOi8vd3d3LnN0YXJ0c3NsLmNv
+bS9wb2xpY3kwDQYJKoZIhvcNAQELBQADggIBAJlBQQTO9iT1TjA0eEO7V/1AbBvMAfibjAgofxmJ
+01jBmHKg0pbTjWInTTYoxb3LBgz3mfjvvS1PjnIfb29MyVm0G/PSHjgq7Ews1dEJMPC9XTuxPf2c
++MWLkynBlotW542JprW+iTWfZafyUtzIKW1hk0YASJ8zSSj8D++9yR+0UhkbvlECJkdi1+et0EaI
+7HIX6ccj1rfcFFflWX/fPT64dn9jpg9s0nuJug4WsVkEK236WndZoMHrZmgF7CIyZ3T0muqYwkAS
+DDcRt9A21o/Mc+D8Q6GVmKRGB3gEKvOtsioHZEqJv6CdAm3a6gloo5pX3RL1eCzc8Lzfs4T0ISZj
+r8xNMbTGlsuHaFH+stDewKsfnpo4N64OtAGrzmVfFFsMIRENRHsVlSEe/6LVpBpjn00+7bqEN3qe
+qSxIOraYJ12mJ08G4YnP2U1fadHIaS50O5ZXqAivoBl9pi/6CBNc5wIMlkXMyFZ0sLsI+9ErFDu9
+OJhX7iWCo69X0ydlzXj08+2K1PKyr+g6/vTPHur63JotNrhyoWEJyWEjBLA4QmJXfGpB5u+bCwNf
+sFpcYAlkiFt1Rs2vemgSBy3q4DHDbPKvr1YImZNRSHP+TX9NP94JRkmqcyD/qaN7u2JV1pRAlwG0
+npyrn6ZQM1QHV+iFbwQ4VqLMWk//QVo/rZy1MIIGPjCCBSagAwIBAgIQPZ6tDP/RHLwcz1F+2kRA
+DzANBgkqhkiG9w0BAQsFADB1MQswCQYDVQQGEwJJTDEWMBQGA1UEChMNU3RhcnRDb20gTHRkLjEp
+MCcGA1UECxMgU3RhcnRDb20gQ2VydGlmaWNhdGlvbiBBdXRob3JpdHkxIzAhBgNVBAMTGlN0YXJ0
+Q29tIENsYXNzIDIgQ2xpZW50IENBMB4XDTE2MDEwMjAyMDIzNloXDTE4MDEwMjAyMDIzNlowejEL
+MAkGA1UEBhMCREUxDzANBgNVBAgMBkJheWVybjERMA8GA1UEBwwITcO8bmNoZW4xITAfBgNVBAMM
+GENocmlzdG9waCBBbnRvbiBNaXR0ZXJlcjEkMCIGCSqGSIb3DQEJARYVY2FsZXN0eW9Ac2NpZW50
+aWEubmV0MIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAsoxs789VtR81tlqeP2vwE3Cp
+YosZYRfrovj+Wb91paoV5OQcFuXA7yONnLsWxOnJ3AGgy1/wG79Ko+yHSmF2K88pEWjrFe0zmZWZ
+0b2OtMoKLEjxz7Nz2N7/lmgss8XinJ083LwLKSe4f+JLjnF5hX/g6wG4NkFXVOIf2YFZ0+c1NYFQ
+T6Vy42EWdk+JLDoXjyd2hEperLCz9rQr2k3wh0cn8R1FDUGerBGpMnvyKV6JXj5vZsqJnmiiId9e
+0IdBj4Wcs3hT2usk6dJYwHrZ8b7Fkv6BRq90DUI7i8+ukTdp5hnAb8TPSbe1JS4h3Jc7r2NVLkpo
+Gbuw98er9s2PEAvpECD3toO3ojBevL56vEDbGa5tXpvvcWCz6t3QyEKJ2E54hWw1fbUA0BtydQC0
+mhKBtrENVnnCDrSgiyBMnd8y+kw6iPKeJEjNObGubc4BZp47zPn/ZiDBaHue6S0MXsoS7XEGOuCU
+09S/8kD8wTecBg+KdlLSNkLm+xqx6Cy7zwcj3IuQv0PeWi4kfEkAJfl8IeAP/4049iA6a1rkhJl7
+1rDjpEGBCG+i9BAgBeNdHLtQ7bugdvU+GfHjFXEU1emUk91E2liML8kpCvhUAXcLhhL8bxPJiX2/
+VQ2esrpQVO56OzpivNauonLaWmHEKOSfPC3s5AKMytMTiUiszEUCAwEAAaOCAcMwggG/MAsGA1Ud
+DwQEAwIEsDAdBgNVHSUEFjAUBggrBgEFBQcDAgYIKwYBBQUHAwQwCQYDVR0TBAIwADAdBgNVHQ4E
+FgQUwRklxF1ZV2ooSMkFwLiK13apkK0wHwYDVR0jBBgwFoAUmZerGDU6i1lFQ5iycnHI9PsJzxYw
+bwYIKwYBBQUHAQEEYzBhMCQGCCsGAQUFBzABhhhodHRwOi8vb2NzcC5zdGFydHNzbC5jb20wOQYI
+KwYBBQUHMAKGLWh0dHA6Ly9haWEuc3RhcnRzc2wuY29tL2NlcnRzL3NjYS5jbGllbnQyLmNydDA4
+BgNVHR8EMTAvMC2gK6AphidodHRwOi8vY3JsLnN0YXJ0c3NsLmNvbS9zY2EtY2xpZW50Mi5jcmww
+IAYDVR0RBBkwF4EVY2FsZXN0eW9Ac2NpZW50aWEubmV0MCMGA1UdEgQcMBqGGGh0dHA6Ly93d3cu
+c3RhcnRzc2wuY29tLzBUBgNVHSAETTBLMAwGCisGAQQBgbU3BgEwOwYLKwYBBAGBtTcBAgQwLDAq
+BggrBgEFBQcCARYeaHR0cDovL3d3dy5zdGFydHNzbC5jb20vcG9saWN5MA0GCSqGSIb3DQEBCwUA
+A4IBAQBb8EIsoUN/tgUgQqrNXNtlksPep84kx5yRBgr71uf3ITLddGtzfDBj6KdZUoy7SG3MQkyO
+kvYmXBClj23rv8Iol48/3oi9XWZw5EV3uHrRse1TzQgMPZE0hZsDgkqXVoxMQfk55ndjZIHMfSkn
+hdnqSP5zZ4TCmDEKLppPMDcQSSrjilnbthpxlIJzeGeEFtrh6ssh/oF6mUaEGFcd8kx9RS51K1gt
+H4J36y4E6pKB7EdxG2+0yVzAIta8dkD/BiMCKRWhp1EmzQ2uIh2nX5y8t4e2xHHuiy11Yeq6UTW/
+JmfxF4xcbkNK/rv9ISBg9K+mZtg2QXr+P/CJBtej2RLUMIIGPjCCBSagAwIBAgIQPZ6tDP/RHLwc
+z1F+2kRADzANBgkqhkiG9w0BAQsFADB1MQswCQYDVQQGEwJJTDEWMBQGA1UEChMNU3RhcnRDb20g
+THRkLjEpMCcGA1UECxMgU3RhcnRDb20gQ2VydGlmaWNhdGlvbiBBdXRob3JpdHkxIzAhBgNVBAMT
+GlN0YXJ0Q29tIENsYXNzIDIgQ2xpZW50IENBMB4XDTE2MDEwMjAyMDIzNloXDTE4MDEwMjAyMDIz
+NlowejELMAkGA1UEBhMCREUxDzANBgNVBAgMBkJheWVybjERMA8GA1UEBwwITcO8bmNoZW4xITAf
+BgNVBAMMGENocmlzdG9waCBBbnRvbiBNaXR0ZXJlcjEkMCIGCSqGSIb3DQEJARYVY2FsZXN0eW9A
+c2NpZW50aWEubmV0MIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAsoxs789VtR81tlqe
+P2vwE3CpYosZYRfrovj+Wb91paoV5OQcFuXA7yONnLsWxOnJ3AGgy1/wG79Ko+yHSmF2K88pEWjr
+Fe0zmZWZ0b2OtMoKLEjxz7Nz2N7/lmgss8XinJ083LwLKSe4f+JLjnF5hX/g6wG4NkFXVOIf2YFZ
+0+c1NYFQT6Vy42EWdk+JLDoXjyd2hEperLCz9rQr2k3wh0cn8R1FDUGerBGpMnvyKV6JXj5vZsqJ
+nmiiId9e0IdBj4Wcs3hT2usk6dJYwHrZ8b7Fkv6BRq90DUI7i8+ukTdp5hnAb8TPSbe1JS4h3Jc7
+r2NVLkpoGbuw98er9s2PEAvpECD3toO3ojBevL56vEDbGa5tXpvvcWCz6t3QyEKJ2E54hWw1fbUA
+0BtydQC0mhKBtrENVnnCDrSgiyBMnd8y+kw6iPKeJEjNObGubc4BZp47zPn/ZiDBaHue6S0MXsoS
+7XEGOuCU09S/8kD8wTecBg+KdlLSNkLm+xqx6Cy7zwcj3IuQv0PeWi4kfEkAJfl8IeAP/4049iA6
+a1rkhJl71rDjpEGBCG+i9BAgBeNdHLtQ7bugdvU+GfHjFXEU1emUk91E2liML8kpCvhUAXcLhhL8
+bxPJiX2/VQ2esrpQVO56OzpivNauonLaWmHEKOSfPC3s5AKMytMTiUiszEUCAwEAAaOCAcMwggG/
+MAsGA1UdDwQEAwIEsDAdBgNVHSUEFjAUBggrBgEFBQcDAgYIKwYBBQUHAwQwCQYDVR0TBAIwADAd
+BgNVHQ4EFgQUwRklxF1ZV2ooSMkFwLiK13apkK0wHwYDVR0jBBgwFoAUmZerGDU6i1lFQ5iycnHI
+9PsJzxYwbwYIKwYBBQUHAQEEYzBhMCQGCCsGAQUFBzABhhhodHRwOi8vb2NzcC5zdGFydHNzbC5j
+b20wOQYIKwYBBQUHMAKGLWh0dHA6Ly9haWEuc3RhcnRzc2wuY29tL2NlcnRzL3NjYS5jbGllbnQy
+LmNydDA4BgNVHR8EMTAvMC2gK6AphidodHRwOi8vY3JsLnN0YXJ0c3NsLmNvbS9zY2EtY2xpZW50
+Mi5jcmwwIAYDVR0RBBkwF4EVY2FsZXN0eW9Ac2NpZW50aWEubmV0MCMGA1UdEgQcMBqGGGh0dHA6
+Ly93d3cuc3RhcnRzc2wuY29tLzBUBgNVHSAETTBLMAwGCisGAQQBgbU3BgEwOwYLKwYBBAGBtTcB
+AgQwLDAqBggrBgEFBQcCARYeaHR0cDovL3d3dy5zdGFydHNzbC5jb20vcG9saWN5MA0GCSqGSIb3
+DQEBCwUAA4IBAQBb8EIsoUN/tgUgQqrNXNtlksPep84kx5yRBgr71uf3ITLddGtzfDBj6KdZUoy7
+SG3MQkyOkvYmXBClj23rv8Iol48/3oi9XWZw5EV3uHrRse1TzQgMPZE0hZsDgkqXVoxMQfk55ndj
+ZIHMfSknhdnqSP5zZ4TCmDEKLppPMDcQSSrjilnbthpxlIJzeGeEFtrh6ssh/oF6mUaEGFcd8kx9
+RS51K1gtH4J36y4E6pKB7EdxG2+0yVzAIta8dkD/BiMCKRWhp1EmzQ2uIh2nX5y8t4e2xHHuiy11
+Yeq6UTW/JmfxF4xcbkNK/rv9ISBg9K+mZtg2QXr+P/CJBtej2RLUMYIEfjCCBHoCAQEwgYkwdTEL
+MAkGA1UEBhMCSUwxFjAUBgNVBAoTDVN0YXJ0Q29tIEx0ZC4xKTAnBgNVBAsTIFN0YXJ0Q29tIENl
+cnRpZmljYXRpb24gQXV0aG9yaXR5MSMwIQYDVQQDExpTdGFydENvbSBDbGFzcyAyIENsaWVudCBD
+QQIQPZ6tDP/RHLwcz1F+2kRADzANBglghkgBZQMEAgMFAKCCAcUwGAYJKoZIhvcNAQkDMQsGCSqG
+SIb3DQEHATAcBgkqhkiG9w0BCQUxDxcNMTYwMTA4MDE0NDE1WjBPBgkqhkiG9w0BCQQxQgRAbWSo
+LXsNsRAyMlkFRpcq1wjd3UCyaGwqIpomT9sL516QKfZcSqvadcQH5p55eOB6UcYLGY5lT64mZdih
+JqOafDCBmgYJKwYBBAGCNxAEMYGMMIGJMHUxCzAJBgNVBAYTAklMMRYwFAYDVQQKEw1TdGFydENv
+bSBMdGQuMSkwJwYDVQQLEyBTdGFydENvbSBDZXJ0aWZpY2F0aW9uIEF1dGhvcml0eTEjMCEGA1UE
+AxMaU3RhcnRDb20gQ2xhc3MgMiBDbGllbnQgQ0ECED2erQz/0Ry8HM9RftpEQA8wgZwGCyqGSIb3
+DQEJEAILMYGMoIGJMHUxCzAJBgNVBAYTAklMMRYwFAYDVQQKEw1TdGFydENvbSBMdGQuMSkwJwYD
+VQQLEyBTdGFydENvbSBDZXJ0aWZpY2F0aW9uIEF1dGhvcml0eTEjMCEGA1UEAxMaU3RhcnRDb20g
+Q2xhc3MgMiBDbGllbnQgQ0ECED2erQz/0Ry8HM9RftpEQA8wDQYJKoZIhvcNAQEBBQAEggIAdgQ0
+iIpndQSjGhgkHK8tCySN9A64hxDarG4JK/Z/rM1N2ELrjKeME1L7jTF2IxwoPPeZ4OIHBGKZoFKb
+2ZMaegAYkiJa7PmRVNzmqAr1eAzY5yaNZcxHMqR8ggzc5K7B/BHTBqVgAqsJBttPp31J+RlJB2V3
+CGsulhbf3nuwsPiRy7vW9iy2Mh1f+iwcC6EqVxwdiashp5hCfV/PDO/iVO41DFXTMHRgcA4b25eu
+75YxGAWnrWkPdPakeSOn1jWuGfEv8FGq+qniyqnLEq4JoEuX48pp0g9oxEbERzFwIjDX4VBEDTDh
+SveONzxFxHew315X0N9xsGYCV9/RAib5Ez7cH5vn6pXG9rt6M9U5MCjGHuS9Y7fblCWMZhcmWJMO
+B1r2935bgilSfr8vlrJ8FDvgWydUNFRdjPE/4DPFwSf09rhD0FXLhLqGsOJYwq14Ce/NHODebDLg
++ZVriI4Gn/BO0Jwp1rrxpNHV6P/fu/857GrXLAHAOwenVlUUijPxOkpIFNhplwdYS3mX7dOCZm/h
+AYVzK+KNhV+gBddgTHkhHbluAcgeWkjV9jUVri+1+KS374yErYJakDXSetExwK4BhNUXeaGLJHhB
+o5eF3eZTM08MF+8JQvtxI0PpFkI3xVT/r8beAPw+E8EXZ5s/wmMOmXD8and52aebGuAh1gsAAAAA
+AAA=
+
+
+--=-tPJRdPDWh6g/11Wgo8zY--
+
 
