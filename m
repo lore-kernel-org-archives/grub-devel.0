@@ -1,47 +1,63 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aHcv1-0007Fk-E3
-	for mharc-grub-devel@gnu.org; Fri, 08 Jan 2016 14:41:51 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:55502)
+	id 1aId7O-0008N9-M5
+	for mharc-grub-devel@gnu.org; Mon, 11 Jan 2016 09:06:46 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:49756)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jaegeuk@kernel.org>) id 1aHcuv-00076j-3L
-	for grub-devel@gnu.org; Fri, 08 Jan 2016 14:41:49 -0500
+	(envelope-from <phcoder@gmail.com>) id 1aId7I-0008Et-IC
+	for grub-devel@gnu.org; Mon, 11 Jan 2016 09:06:45 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jaegeuk@kernel.org>) id 1aHcur-0006re-2g
-	for grub-devel@gnu.org; Fri, 08 Jan 2016 14:41:45 -0500
-Received: from mail.kernel.org ([198.145.29.136]:34441)
+	(envelope-from <phcoder@gmail.com>) id 1aId7H-00080Q-KY
+	for grub-devel@gnu.org; Mon, 11 Jan 2016 09:06:40 -0500
+Received: from mail-wm0-x229.google.com ([2a00:1450:400c:c09::229]:33734)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jaegeuk@kernel.org>) id 1aHcuq-0006rK-Jh
-	for grub-devel@gnu.org; Fri, 08 Jan 2016 14:41:41 -0500
-Received: from mail.kernel.org (localhost [127.0.0.1])
-	by mail.kernel.org (Postfix) with ESMTP id A1B6F201EC;
-	Fri,  8 Jan 2016 19:41:36 +0000 (UTC)
-Received: from localhost (107-1-141-74-ip-static.hfc.comcastbusiness.net
-	[107.1.141.74])
-	(using TLSv1.2 with cipher AES128-GCM-SHA256 (128/128 bits))
-	(No client certificate requested)
-	by mail.kernel.org (Postfix) with ESMTPSA id 1A72820142;
-	Fri,  8 Jan 2016 19:41:33 +0000 (UTC)
-Date: Fri, 8 Jan 2016 11:41:32 -0800
-From: Jaegeuk Kim <jaegeuk@kernel.org>
-To: Andrei Borzenkov <arvidjaar@gmail.com>
-Subject: Re: [f2fs-dev] [PATCH v6] F2FS support
-Message-ID: <20160108194132.GA17464@jaegeuk.aosp>
-References: <1427185140-41120-1-git-send-email-jaegeuk@kernel.org>
-	<20150403224908.GB25673@jaegeuk-mac02.mot.com>
-	<20151119212824.GA11666@jaegeuk.local> <566E7DAA.4010202@gmail.com>
-	<20151215003421.GD48918@jaegeuk.local>
-	<20151215181439.GA60773@jaegeuk.local>
+	(envelope-from <phcoder@gmail.com>) id 1aId7H-00080M-B7
+	for grub-devel@gnu.org; Mon, 11 Jan 2016 09:06:39 -0500
+Received: by mail-wm0-x229.google.com with SMTP id f206so214225625wmf.0
+	for <grub-devel@gnu.org>; Mon, 11 Jan 2016 06:06:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=subject:to:references:cc:from:message-id:date:user-agent
+	:mime-version:in-reply-to:content-type;
+	bh=wuP2ji4I+sQPUNtKRXi7JtKDB+GlznH9hfBg0GNNmOc=;
+	b=GZWZWq6A9qHj4pKSuYE71SXrestvScCQ4M/yeCJuyTY1IfVOa5jXjvGSsi5vhGRUwN
+	6pklVW79dosmRviIErTjWSOyssCEzJUa6XguNmlgg4tZzs224a8fcY7kPbWrDwlMTTf8
+	Jdqv0xL+Q+IodldDuBYe7cqSX1A6ANb5OiiP2Za3w/hnZpK2GX6rzQGfejxOjsHJSHFy
+	BoYMV7nME19ehUzEj1Done43jukAXBJ3CI4WU1Bdzypzf8gin/9xf3hmRdSZ1gjAt/Pj
+	QPxt4m2lo83qIYVBVL7sQMfcwP4PkwbHa6uvWw2Se9iGdemAnAMRUUca/4wItW+GuqfN
+	JGTA==
+X-Received: by 10.28.46.193 with SMTP id u184mr14725172wmu.102.1452521198592; 
+	Mon, 11 Jan 2016 06:06:38 -0800 (PST)
+Received: from ?IPv6:2620:0:105f:fd00:a2a8:cdff:fe64:b3b5?
+	([2620:0:105f:fd00:a2a8:cdff:fe64:b3b5])
+	by smtp.gmail.com with ESMTPSA id
+	z137sm12993051wmc.8.2016.01.11.06.06.36
+	(version=TLSv1/SSLv3 cipher=OTHER);
+	Mon, 11 Jan 2016 06:06:37 -0800 (PST)
+Subject: Re: [Xen-devel] Uniform commands for booting xen
+To: Ian Campbell <ian.campbell@citrix.com>,
+	Andrei Borzenkov <arvidjaar@gmail.com>,
+	The development of GNU GRUB <grub-devel@gnu.org>
+References: <56449726.8090707@gmail.com>
+	<5644C1F502000078000B455F@prv-mh.provo.novell.com>
+	<1447348140.18450.92.camel@citrix.com>
+	<5645A3E802000078000B495A@prv-mh.provo.novell.com>
+	<CAA91j0Wz++uchzCDwDEPBSf+k2kYy7iMEuPJfWBSap-ZQq_X2A@mail.gmail.com>
+	<1447408236.18450.117.camel@citrix.com>
+From: =?UTF-8?Q?Vladimir_'=cf=86-coder/phcoder'_Serbinenko?=
+	<phcoder@gmail.com>
+X-Enigmail-Draft-Status: N1110
+Message-ID: <5693B6E6.9030903@gmail.com>
+Date: Mon, 11 Jan 2016 15:06:30 +0100
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
+	Icedove/38.5.0
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20151215181439.GA60773@jaegeuk.local>
-User-Agent: Mutt/1.5.23 (2014-03-12)
-X-Virus-Scanned: ClamAV using ClamSMTP
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
-X-Received-From: 198.145.29.136
-Cc: The development of GNU GRUB <grub-devel@gnu.org>,
-	linux-f2fs-devel@lists.sourceforge.net
+In-Reply-To: <1447408236.18450.117.camel@citrix.com>
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="Nn4JTVxTuoXnoOiamf4nUCH2VWqGQ0CRe"
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 2a00:1450:400c:c09::229
+Cc: Jan Beulich <JBeulich@suse.com>,
+	"xen-devel@lists.xen.org" <xen-devel@lists.xen.org>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -54,1549 +70,284 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 08 Jan 2016 19:41:49 -0000
+X-List-Received-Date: Mon, 11 Jan 2016 14:06:45 -0000
 
-Change log from v5:
- o fix build warning for ARM, reported by Michael Zimmermann
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+--Nn4JTVxTuoXnoOiamf4nUCH2VWqGQ0CRe
+Content-Type: multipart/mixed;
+ boundary="------------050802010007010006090409"
 
-Thanks to Michael for testing this patch.
+This is a multi-part message in MIME format.
+--------------050802010007010006090409
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
--- >8 --
-From 284fd66662a6d5e07770cc021c8f59b538471c35 Mon Sep 17 00:00:00 2001
-From: Jaegeuk Kim <jaegeuk@kernel.org>
-Date: Tue, 17 Nov 2015 12:45:13 -0800
-Subject: [PATCH] F2FS support
+On 13.11.2015 10:50, Ian Campbell wrote:
+> On Fri, 2015-11-13 at 12:04 +0300, Andrei Borzenkov wrote:
+>>> How do you express modules other than kernel+initrd in that
+>>> scheme, without grub needing to be aware of any new addition we
+>>> may find necessary going forward?
+>>>
+>>
+>> Are modules used by Xen self-identifying? Is it enough to simply pass
+>> Xen kernel list of binary blobs or Xen kernel must be told what these
+>> binary blobs are? If they are self identifying, why arm needs to be
+>> passed module type in the first place?
+>=20
+> At first Xen/ARM required the bootloader to identify, but that was sinc=
+e
+> identified as causing madness and fixed by having Xen/ARM do as Xen/x86=
 
-"F2FS (Flash-Friendly File System) is flash-friendly file system which wa=
-s merged
-into Linux kernel v3.8 in 2013.
+> does and figure things out for itself, but I failed to communicate this=
 
-The motive for F2FS was to build a file system that from the start, takes=
- into
-account the characteristics of NAND flash memory-based storage devices (s=
-uch as
-solid-state disks, eMMC, and SD cards).
+> clearly and things got implemented on the grub side under the old
+> assumptions.
+>=20
+This changes a lot. This removes most of hurdles towards uniformity. Are
+you ok with replacing xen_kernel/xen_xsm/... with just xen_module and
+dropping type altogether?
+Do you think that it makes sense to have xen_initrd in order to have
+in-memory initrd concatenation like baremetal counterpart? In either
+case we can add it later. I'd rather not have a command than to change
+its meaning later.
+Jan, does it address your concerns?
+> I just replied in more detail about that to Jan's mail, so I won't repe=
+at
+> myself further here.
+>=20
+> Ian.
+>=20
 
-F2FS was designed on a basis of a log-structured file system approach, wh=
-ich
-remedies some known issues of the older log structured file systems, such=
- as
-the snowball effect of wandering trees and high cleaning overhead. In add=
-ition,
-since a NAND-based storage device shows different characteristics accordi=
-ng to
-its internal geometry or flash memory management scheme (such as the Flas=
-h
-Translation Layer or FTL), it supports various parameters not only for
-configuring on-disk layout, but also for selecting allocation and cleanin=
-g
-algorithm.", quote by https://en.wikipedia.org/wiki/F2FS.
 
-The source codes for F2FS are available from:
+--------------050802010007010006090409
+Content-Type: application/x-ext-patch;
+ name="xen.diff"
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment;
+ filename="xen.diff"
 
-http://git.kernel.org/cgit/linux/kernel/git/jaegeuk/f2fs.git
-http://git.kernel.org/cgit/linux/kernel/git/jaegeuk/f2fs-tools.git
+ZGlmZiAtLWdpdCBhL2dydWItY29yZS9sb2FkZXIvYXJtNjQveGVuX2Jvb3QuYyBiL2dydWIt
+Y29yZS9sb2FkZXIvYXJtNjQveGVuX2Jvb3QuYwppbmRleCBkMWEyMTg5Li5lNWFkNTUzIDEw
+MDY0NAotLS0gYS9ncnViLWNvcmUvbG9hZGVyL2FybTY0L3hlbl9ib290LmMKKysrIGIvZ3J1
+Yi1jb3JlL2xvYWRlci9hcm02NC94ZW5fYm9vdC5jCkBAIC0zOCwxNyArMzgsNiBAQCBHUlVC
+X01PRF9MSUNFTlNFICgiR1BMdjMrIik7CiAKICNkZWZpbmUgWEVOX0hZUEVSVklTT1JfTkFN
+RSAgInhlbl9oeXBlcnZpc29yIgogCi0jZGVmaW5lIE1PRFVMRV9ERUZBVUxUX0FMSUdOICAo
+MHgwKQotI2RlZmluZSBNT0RVTEVfSU1BR0VfTUlOX0FMSUdOICBNT0RVTEVfREVGQVVMVF9B
+TElHTgotI2RlZmluZSBNT0RVTEVfSU5JVFJEX01JTl9BTElHTiAgTU9EVUxFX0RFRkFVTFRf
+QUxJR04KLSNkZWZpbmUgTU9EVUxFX1hTTV9NSU5fQUxJR04gIE1PRFVMRV9ERUZBVUxUX0FM
+SUdOCi0jZGVmaW5lIE1PRFVMRV9DVVNUT01fTUlOX0FMSUdOICBNT0RVTEVfREVGQVVMVF9B
+TElHTgotCi0jZGVmaW5lIE1PRFVMRV9JTUFHRV9DT01QQVRJQkxFICAibXVsdGlib290LGtl
+cm5lbFwwbXVsdGlib290LG1vZHVsZSIKLSNkZWZpbmUgTU9EVUxFX0lOSVRSRF9DT01QQVRJ
+QkxFICAibXVsdGlib290LHJhbWRpc2tcMG11bHRpYm9vdCxtb2R1bGUiCi0jZGVmaW5lIE1P
+RFVMRV9YU01fQ09NUEFUSUJMRSAgInhlbix4c20tcG9saWN5XDBtdWx0aWJvb3QsbW9kdWxl
+IgotI2RlZmluZSBNT0RVTEVfQ1VTVE9NX0NPTVBBVElCTEUgICJtdWx0aWJvb3QsbW9kdWxl
+IgotCiAvKiBUaGlzIG1heGltdW0gc2l6ZSBpcyBkZWZpbmVkIGluIFBvd2VyLm9yZyBlUEFQ
+UiBWMS4xCiAgKiBodHRwczovL3d3dy5wb3dlci5vcmcvZG9jdW1lbnRhdGlvbi9lcGFwci12
+ZXJzaW9uLTEtMS8KICAqIDIuMi4xLjEgTm9kZSBOYW1lIFJlcXVpcmVtZW50cwpAQCAtNzQs
+MTQgKzYzLDYgQEAgZW51bSBtb2R1bGVfdHlwZQogfTsKIHR5cGVkZWYgZW51bSBtb2R1bGVf
+dHlwZSBtb2R1bGVfdHlwZV90OwogCi1zdHJ1Y3QgZmR0X25vZGVfaW5mbwotewotICBtb2R1
+bGVfdHlwZV90IHR5cGU7Ci0KLSAgY29uc3QgY2hhciAqY29tcGF0X3N0cmluZzsKLSAgZ3J1
+Yl9zaXplX3QgY29tcGF0X3N0cmluZ19zaXplOwotfTsKLQogc3RydWN0IHhlbl9oeXBlcnZp
+c29yX2hlYWRlcgogewogICBzdHJ1Y3QgZ3J1Yl9hcm02NF9saW51eF9rZXJuZWxfaGVhZGVy
+IGVmaV9oZWFkOwpAQCAtOTgsNyArNzksNyBAQCBzdHJ1Y3QgeGVuX2Jvb3RfYmluYXJ5CiB7
+CiAgIHN0cnVjdCB4ZW5fYm9vdF9iaW5hcnkgKm5leHQ7CiAgIHN0cnVjdCB4ZW5fYm9vdF9i
+aW5hcnkgKipwcmV2OwotICBjb25zdCBjaGFyICpuYW1lOworICBpbnQgaXNfaHlwZXJ2aXNv
+cjsKIAogICBncnViX2FkZHJfdCBzdGFydDsKICAgZ3J1Yl9zaXplX3Qgc2l6ZTsKQEAgLTEw
+Niw4ICs4Nyw2IEBAIHN0cnVjdCB4ZW5fYm9vdF9iaW5hcnkKIAogICBjaGFyICpjbWRsaW5l
+OwogICBpbnQgY21kbGluZV9zaXplOwotCi0gIHN0cnVjdCBmZHRfbm9kZV9pbmZvIG5vZGVf
+aW5mbzsKIH07CiAKIHN0YXRpYyBncnViX2RsX3QgbXlfbW9kOwpAQCAtMTE2LDE5ICs5NSw2
+IEBAIHN0YXRpYyBpbnQgbG9hZGVkOwogCiBzdGF0aWMgc3RydWN0IHhlbl9ib290X2JpbmFy
+eSAqeGVuX2h5cGVydmlzb3I7CiBzdGF0aWMgc3RydWN0IHhlbl9ib290X2JpbmFyeSAqbW9k
+dWxlX2hlYWQ7Ci1zdGF0aWMgY29uc3QgZ3J1Yl9zaXplX3QgbW9kdWxlX2RlZmF1bHRfYWxp
+Z25bXSA9IHsKLSAgTU9EVUxFX0lNQUdFX01JTl9BTElHTiwKLSAgTU9EVUxFX0lOSVRSRF9N
+SU5fQUxJR04sCi0gIE1PRFVMRV9YU01fTUlOX0FMSUdOLAotICBNT0RVTEVfQ1VTVE9NX01J
+Tl9BTElHTgotfTsKLQotc3RhdGljIGNvbnN0IGNvbXBhdF9zdHJpbmdfc3RydWN0X3QgZGVm
+YXVsdF9jb21wYXRfc3RyaW5nW10gPSB7Ci0gIEZEVF9DT01QQVRJQkxFIChNT0RVTEVfSU1B
+R0VfQ09NUEFUSUJMRSksCi0gIEZEVF9DT01QQVRJQkxFIChNT0RVTEVfSU5JVFJEX0NPTVBB
+VElCTEUpLAotICBGRFRfQ09NUEFUSUJMRSAoTU9EVUxFX1hTTV9DT01QQVRJQkxFKSwKLSAg
+RkRUX0NPTVBBVElCTEUgKE1PRFVMRV9DVVNUT01fQ09NUEFUSUJMRSkKLX07CiAKIHN0YXRp
+YyBfX2lubGluZSBncnViX2FkZHJfdAogeGVuX2Jvb3RfYWRkcmVzc19hbGlnbiAoZ3J1Yl9h
+ZGRyX3Qgc3RhcnQsIGdydWJfc2l6ZV90IGFsaWduKQpAQCAtMTM2LDIwICsxMDIsNiBAQCB4
+ZW5fYm9vdF9hZGRyZXNzX2FsaWduIChncnViX2FkZHJfdCBzdGFydCwgZ3J1Yl9zaXplX3Qg
+YWxpZ24pCiAgIHJldHVybiAoYWxpZ24gPyAoQUxJR05fVVAgKHN0YXJ0LCBhbGlnbikpIDog
+c3RhcnQpOwogfQogCi0vKiBzZXQgbW9kdWxlIHR5cGUgYWNjb3JkaW5nIHRvIGNvbW1hbmQg
+bmFtZS4gKi8KLXN0YXRpYyBncnViX2Vycl90Ci1zZXRfbW9kdWxlX3R5cGUgKGdydWJfY29t
+bWFuZF90IGNtZCwgc3RydWN0IHhlbl9ib290X2JpbmFyeSAqbW9kdWxlKQotewotICBpZiAo
+IWdydWJfc3RyY21wIChjbWQtPm5hbWUsICJ4ZW5fbGludXgiKSkKLSAgICBtb2R1bGUtPm5v
+ZGVfaW5mby50eXBlID0gTU9EVUxFX0lNQUdFOwotICBlbHNlIGlmICghZ3J1Yl9zdHJjbXAg
+KGNtZC0+bmFtZSwgInhlbl9pbml0cmQiKSkKLSAgICBtb2R1bGUtPm5vZGVfaW5mby50eXBl
+ID0gTU9EVUxFX0lOSVRSRDsKLSAgZWxzZSBpZiAoIWdydWJfc3RyY21wIChjbWQtPm5hbWUs
+ICJ4ZW5feHNtIikpCi0gICAgbW9kdWxlLT5ub2RlX2luZm8udHlwZSA9IE1PRFVMRV9YU007
+Ci0KLSAgcmV0dXJuIEdSVUJfRVJSX05PTkU7Ci19Ci0KIHN0YXRpYyBncnViX2Vycl90CiBw
+cmVwYXJlX3hlbl9oeXBlcnZpc29yX3BhcmFtcyAodm9pZCAqeGVuX2Jvb3RfZmR0KQogewpA
+QCAtMjAzLDE1ICsxNTUsMTEgQEAgcHJlcGFyZV94ZW5fbW9kdWxlX3BhcmFtcyAoc3RydWN0
+IHhlbl9ib290X2JpbmFyeSAqbW9kdWxlLCB2b2lkICp4ZW5fYm9vdF9mZHQpCiAgICAgICBn
+cnViX2ZkdF9hZGRfc3Vibm9kZSAoeGVuX2Jvb3RfZmR0LCBjaG9zZW5fbm9kZSwgbW9kdWxl
+X25hbWUpOwogCiAgIHJldHZhbCA9IGdydWJfZmR0X3NldF9wcm9wICh4ZW5fYm9vdF9mZHQs
+IG1vZHVsZV9ub2RlLCAiY29tcGF0aWJsZSIsCi0JCQkgICAgICBtb2R1bGUtPm5vZGVfaW5m
+by5jb21wYXRfc3RyaW5nLAotCQkJICAgICAgKGdydWJfdWludDMyX3QpIG1vZHVsZS0+Ci0J
+CQkgICAgICBub2RlX2luZm8uY29tcGF0X3N0cmluZ19zaXplKTsKKwkJCSAgICAgICJkZXBy
+ZWNhdGVkIiwgc2l6ZW9mKCJkZXByZWNhdGVkIikgLSAxKTsKICAgaWYgKHJldHZhbCkKICAg
+ICByZXR1cm4gZ3J1Yl9lcnJvciAoR1JVQl9FUlJfSU8sICJmYWlsZWQgdG8gdXBkYXRlIEZE
+VCIpOwogCi0gIGdydWJfZHByaW50ZiAoInhlbl9sb2FkZXIiLCAiTW9kdWxlICVzIGNvbXBh
+dGlibGUgPSAlcyBzaXplID0gMHglbHhcbiIsCi0JCW1vZHVsZS0+bmFtZSwgbW9kdWxlLT5u
+b2RlX2luZm8uY29tcGF0X3N0cmluZywKLQkJbW9kdWxlLT5ub2RlX2luZm8uY29tcGF0X3N0
+cmluZ19zaXplKTsKKyAgZ3J1Yl9kcHJpbnRmICgieGVuX2xvYWRlciIsICJNb2R1bGVcbiIp
+OwogCiAgIHJldHZhbCA9IGdydWJfZmR0X3NldF9yZWc2NCAoeGVuX2Jvb3RfZmR0LCBtb2R1
+bGVfbm9kZSwKIAkJCSAgICAgICB4ZW5fYm9vdF9hZGRyZXNzX2FsaWduIChtb2R1bGUtPnN0
+YXJ0LApAQCAtMjIzLDcgKzE3MSw3IEBAIHByZXBhcmVfeGVuX21vZHVsZV9wYXJhbXMgKHN0
+cnVjdCB4ZW5fYm9vdF9iaW5hcnkgKm1vZHVsZSwgdm9pZCAqeGVuX2Jvb3RfZmR0KQogICBp
+ZiAobW9kdWxlLT5jbWRsaW5lICYmIG1vZHVsZS0+Y21kbGluZV9zaXplID4gMCkKICAgICB7
+CiAgICAgICBncnViX2RwcmludGYgKCJ4ZW5fbG9hZGVyIiwKLQkJICAgICJNb2R1bGUgJXMg
+Y21kbGluZSA6ICVzIEAgJXAgc2l6ZTolZFxuIiwgbW9kdWxlLT5uYW1lLAorCQkgICAgIk1v
+ZHVsZSBjbWRsaW5lIDogJXMgQCAlcCBzaXplOiVkXG4iLAogCQkgICAgbW9kdWxlLT5jbWRs
+aW5lLCBtb2R1bGUtPmNtZGxpbmUsIG1vZHVsZS0+Y21kbGluZV9zaXplKTsKIAogICAgICAg
+cmV0dmFsID0gZ3J1Yl9mZHRfc2V0X3Byb3AgKHhlbl9ib290X2ZkdCwgbW9kdWxlX25vZGUs
+ICJib290YXJncyIsCkBAIC0yMzMsOCArMTgxLDcgQEAgcHJlcGFyZV94ZW5fbW9kdWxlX3Bh
+cmFtcyAoc3RydWN0IHhlbl9ib290X2JpbmFyeSAqbW9kdWxlLCB2b2lkICp4ZW5fYm9vdF9m
+ZHQpCiAgICAgfQogICBlbHNlCiAgICAgewotICAgICAgZ3J1Yl9kcHJpbnRmICgieGVuX2xv
+YWRlciIsICJNb2R1bGUgJXMgaGFzIG5vdCBib290YXJncyFcbiIsCi0JCSAgICBtb2R1bGUt
+Pm5hbWUpOworICAgICAgZ3J1Yl9kcHJpbnRmICgieGVuX2xvYWRlciIsICJNb2R1bGUgaGFz
+IG5vIGJvb3RhcmdzIVxuIik7CiAgICAgfQogCiAgIHJldHVybiBHUlVCX0VSUl9OT05FOwpA
+QCAtMjUxLDggKzE5OCw4IEBAIGZpbmFsaXplX3BhcmFtc194ZW5fYm9vdCAodm9pZCkKICAg
+YWRkaXRpb25hbF9zaXplICs9IEZEVF9OT0RFX05BTUVfTUFYX1NJWkUgKyB4ZW5faHlwZXJ2
+aXNvci0+Y21kbGluZV9zaXplOwogICBGT1JfTElTVF9FTEVNRU5UUyAobW9kdWxlLCBtb2R1
+bGVfaGVhZCkKICAgewotICAgIGFkZGl0aW9uYWxfc2l6ZSArPSA2ICogRkRUX05PREVfTkFN
+RV9NQVhfU0laRSArIG1vZHVsZS0+Ci0gICAgICBub2RlX2luZm8uY29tcGF0X3N0cmluZ19z
+aXplICsgbW9kdWxlLT5jbWRsaW5lX3NpemU7CisgICAgYWRkaXRpb25hbF9zaXplICs9IDYg
+KiBGRFRfTk9ERV9OQU1FX01BWF9TSVpFICsgc2l6ZW9mKCJkZXByZWNhdGVkIikgLSAxCisg
+ICAgICArIG1vZHVsZS0+Y21kbGluZV9zaXplOwogICB9CiAKICAgeGVuX2Jvb3RfZmR0ID0g
+Z3J1Yl9mZHRfbG9hZCAoYWRkaXRpb25hbF9zaXplKTsKQEAgLTI3NSw4ICsyMjIsNyBAQCBm
+aW5hbGl6ZV9wYXJhbXNfeGVuX2Jvb3QgKHZvaWQpCiAgIHsKICAgICBpZiAobW9kdWxlLT5z
+dGFydCAmJiBtb2R1bGUtPnNpemUgPiAwKQogICAgICAgewotCWdydWJfZHByaW50ZiAoInhl
+bl9sb2FkZXIiLCAiTW9kdWxlICVzIEAgMHglbHggc2l6ZToweCVseFxuIiwKLQkJICAgICAg
+bW9kdWxlLT5uYW1lLAorCWdydWJfZHByaW50ZiAoInhlbl9sb2FkZXIiLCAiTW9kdWxlIEAg
+MHglbHggc2l6ZToweCVseFxuIiwKIAkJICAgICAgeGVuX2Jvb3RfYWRkcmVzc19hbGlnbiAo
+bW9kdWxlLT5zdGFydCwgbW9kdWxlLT5hbGlnbiksCiAJCSAgICAgIG1vZHVsZS0+c2l6ZSk7
+CiAJaWYgKHByZXBhcmVfeGVuX21vZHVsZV9wYXJhbXMgKG1vZHVsZSwgeGVuX2Jvb3RfZmR0
+KSAhPSBHUlVCX0VSUl9OT05FKQpAQCAtMjg0LDcgKzIzMCw3IEBAIGZpbmFsaXplX3BhcmFt
+c194ZW5fYm9vdCAodm9pZCkKICAgICAgIH0KICAgICBlbHNlCiAgICAgICB7Ci0JZ3J1Yl9k
+cHJpbnRmICgieGVuX2xvYWRlciIsICJNb2R1bGUgaW5mbyBlcnJvcjogJXMhXG4iLCBtb2R1
+bGUtPm5hbWUpOworCWdydWJfZHByaW50ZiAoInhlbl9sb2FkZXIiLCAiTW9kdWxlIGluZm8g
+ZXJyb3IhXG4iKTsKIAlnb3RvIGZhaWw7CiAgICAgICB9CiAgIH0KQEAgLTMyNywxOSArMjcz
+LDE2IEBAIHNpbmdsZV9iaW5hcnlfdW5sb2FkIChzdHJ1Y3QgeGVuX2Jvb3RfYmluYXJ5ICpi
+aW5hcnkpCiAgICAgewogICAgICAgZ3J1Yl9mcmVlIChiaW5hcnktPmNtZGxpbmUpOwogICAg
+ICAgZ3J1Yl9kcHJpbnRmICgieGVuX2xvYWRlciIsCi0JCSAgICAiTW9kdWxlICVzIGNtZGxp
+bmUgbWVtb3J5IGZyZWUgQCAlcCBzaXplOiAlZFxuIiwKLQkJICAgIGJpbmFyeS0+bmFtZSwg
+YmluYXJ5LT5jbWRsaW5lLCBiaW5hcnktPmNtZGxpbmVfc2l6ZSk7CisJCSAgICAiTW9kdWxl
+IGNtZGxpbmUgbWVtb3J5IGZyZWUgQCAlcCBzaXplOiAlZFxuIiwKKwkJICAgIGJpbmFyeS0+
+Y21kbGluZSwgYmluYXJ5LT5jbWRsaW5lX3NpemUpOwogICAgIH0KIAotICBpZiAoYmluYXJ5
+LT5ub2RlX2luZm8udHlwZSA9PSBNT0RVTEVfQ1VTVE9NKQotICAgIGdydWJfZnJlZSAoKHZv
+aWQgKikgYmluYXJ5LT5ub2RlX2luZm8uY29tcGF0X3N0cmluZyk7Ci0KLSAgaWYgKGdydWJf
+c3RyY21wIChiaW5hcnktPm5hbWUsIFhFTl9IWVBFUlZJU09SX05BTUUpKQorICBpZiAoIWJp
+bmFyeS0+aXNfaHlwZXJ2aXNvcikKICAgICBncnViX2xpc3RfcmVtb3ZlIChHUlVCX0FTX0xJ
+U1QgKGJpbmFyeSkpOwogCiAgIGdydWJfZHByaW50ZiAoInhlbl9sb2FkZXIiLAotCQkiTW9k
+dWxlICVzIHN0cnVjdCBtZW1vcnkgZnJlZSBAICVwIHNpemU6IDB4JWx4XG4iLAotCQliaW5h
+cnktPm5hbWUsIGJpbmFyeSwgc2l6ZW9mIChiaW5hcnkpKTsKKwkJIk1vZHVsZSBzdHJ1Y3Qg
+bWVtb3J5IGZyZWUgQCAlcCBzaXplOiAweCVseFxuIiwKKwkJYmluYXJ5LCBzaXplb2YgKGJp
+bmFyeSkpOwogICBncnViX2ZyZWUgKGJpbmFyeSk7CiAKICAgcmV0dXJuOwpAQCAtMzc3LDgg
+KzMyMCw3IEBAIHhlbl9ib290X2JpbmFyeV9sb2FkIChzdHJ1Y3QgeGVuX2Jvb3RfYmluYXJ5
+ICpiaW5hcnksIGdydWJfZmlsZV90IGZpbGUsCiAJCSAgICAgIGludCBhcmdjLCBjaGFyICph
+cmd2W10pCiB7CiAgIGJpbmFyeS0+c2l6ZSA9IGdydWJfZmlsZV9zaXplIChmaWxlKTsKLSAg
+Z3J1Yl9kcHJpbnRmICgieGVuX2xvYWRlciIsICJYZW5fYm9vdCAlcyBmaWxlIHNpemU6IDB4
+JWx4XG4iLAotCQliaW5hcnktPm5hbWUsIGJpbmFyeS0+c2l6ZSk7CisgIGdydWJfZHByaW50
+ZiAoInhlbl9sb2FkZXIiLCAiWGVuX2Jvb3QgZmlsZSBzaXplOiAweCVseFxuIiwgYmluYXJ5
+LT5zaXplKTsKIAogICBiaW5hcnktPnN0YXJ0CiAgICAgPSAoZ3J1Yl9hZGRyX3QpIGdydWJf
+ZWZpX2FsbG9jYXRlX3BhZ2VzICgwLApAQCAtMzkxLDggKzMzMyw4IEBAIHhlbl9ib290X2Jp
+bmFyeV9sb2FkIChzdHJ1Y3QgeGVuX2Jvb3RfYmluYXJ5ICpiaW5hcnksIGdydWJfZmlsZV90
+IGZpbGUsCiAgICAgICByZXR1cm47CiAgICAgfQogCi0gIGdydWJfZHByaW50ZiAoInhlbl9s
+b2FkZXIiLCAiWGVuX2Jvb3QgJXMgbnVtcGFnZXM6IDB4JWx4XG4iLAotCQliaW5hcnktPm5h
+bWUsIEdSVUJfRUZJX0JZVEVTX1RPX1BBR0VTIChiaW5hcnktPnNpemUgKyBiaW5hcnktPmFs
+aWduKSk7CisgIGdydWJfZHByaW50ZiAoInhlbl9sb2FkZXIiLCAiWGVuX2Jvb3QgbnVtcGFn
+ZXM6IDB4JWx4XG4iLAorCSAgICAgICAgR1JVQl9FRklfQllURVNfVE9fUEFHRVMgKGJpbmFy
+eS0+c2l6ZSArIGJpbmFyeS0+YWxpZ24pKTsKIAogICBpZiAoZ3J1Yl9maWxlX3JlYWQgKGZp
+bGUsICh2b2lkICopIHhlbl9ib290X2FkZHJlc3NfYWxpZ24gKGJpbmFyeS0+c3RhcnQsCiAJ
+CQkJCQkJICAgICBiaW5hcnktPmFsaWduKSwKQEAgLTQxNiw3ICszNTgsNyBAQCB4ZW5fYm9v
+dF9iaW5hcnlfbG9hZCAoc3RydWN0IHhlbl9ib290X2JpbmFyeSAqYmluYXJ5LCBncnViX2Zp
+bGVfdCBmaWxlLAogICAgICAgZ3J1Yl9jcmVhdGVfbG9hZGVyX2NtZGxpbmUgKGFyZ2MgLSAx
+LCBhcmd2ICsgMSwgYmluYXJ5LT5jbWRsaW5lLAogCQkJCSAgYmluYXJ5LT5jbWRsaW5lX3Np
+emUpOwogICAgICAgZ3J1Yl9kcHJpbnRmICgieGVuX2xvYWRlciIsCi0JCSAgICAiWGVuX2Jv
+b3QgJXMgY21kbGluZSBAICVwICVzLCBzaXplOiAlZFxuIiwgYmluYXJ5LT5uYW1lLAorCQkg
+ICAgIlhlbl9ib290IGNtZGxpbmUgQCAlcCAlcywgc2l6ZTogJWRcbiIsCiAJCSAgICBiaW5h
+cnktPmNtZGxpbmUsIGJpbmFyeS0+Y21kbGluZSwgYmluYXJ5LT5jbWRsaW5lX3NpemUpOwog
+ICAgIH0KICAgZWxzZQpAQCAtNDMwLDcgKzM3Miw4IEBAIHhlbl9ib290X2JpbmFyeV9sb2Fk
+IChzdHJ1Y3QgeGVuX2Jvb3RfYmluYXJ5ICpiaW5hcnksIGdydWJfZmlsZV90IGZpbGUsCiB9
+CiAKIHN0YXRpYyBncnViX2Vycl90Ci1ncnViX2NtZF94ZW5fbW9kdWxlIChncnViX2NvbW1h
+bmRfdCBjbWQsIGludCBhcmdjLCBjaGFyICphcmd2W10pCitncnViX2NtZF94ZW5fbW9kdWxl
+IChncnViX2NvbW1hbmRfdCBjbWQgX19hdHRyaWJ1dGVfXygodW51c2VkKSksCisJCSAgICAg
+aW50IGFyZ2MsIGNoYXIgKmFyZ3ZbXSkKIHsKIAogICBzdHJ1Y3QgeGVuX2Jvb3RfYmluYXJ5
+ICptb2R1bGUgPSBOVUxMOwpAQCAtNDU0LDM0ICszOTcsMTAgQEAgZ3J1Yl9jbWRfeGVuX21v
+ZHVsZSAoZ3J1Yl9jb21tYW5kX3QgY21kLCBpbnQgYXJnYywgY2hhciAqYXJndltdKQogICBp
+ZiAoIW1vZHVsZSkKICAgICByZXR1cm4gZ3J1Yl9lcnJubzsKIAotICAvKiBwcm9jZXNzIGFs
+bCB0aGUgb3B0aW9ucyBhbmQgZ2V0IG1vZHVsZSB0eXBlICovCi0gIGlmIChzZXRfbW9kdWxl
+X3R5cGUgKGNtZCwgbW9kdWxlKSAhPSBHUlVCX0VSUl9OT05FKQotICAgIGdvdG8gZmFpbDsK
+LSAgc3dpdGNoIChtb2R1bGUtPm5vZGVfaW5mby50eXBlKQotICAgIHsKLSAgICBjYXNlIE1P
+RFVMRV9JTUFHRToKLSAgICBjYXNlIE1PRFVMRV9JTklUUkQ6Ci0gICAgY2FzZSBNT0RVTEVf
+WFNNOgotICAgICAgbW9kdWxlLT5ub2RlX2luZm8uY29tcGF0X3N0cmluZyA9Ci0JZGVmYXVs
+dF9jb21wYXRfc3RyaW5nW21vZHVsZS0+bm9kZV9pbmZvLnR5cGVdLmNvbXBhdF9zdHJpbmc7
+Ci0gICAgICBtb2R1bGUtPm5vZGVfaW5mby5jb21wYXRfc3RyaW5nX3NpemUgPQotCWRlZmF1
+bHRfY29tcGF0X3N0cmluZ1ttb2R1bGUtPm5vZGVfaW5mby50eXBlXS5zaXplOwotICAgICAg
+YnJlYWs7Ci0KLSAgICBjYXNlIE1PRFVMRV9DVVNUT006Ci0gICAgICAvKiB3ZSBoYXZlIHNl
+dCB0aGUgbm9kZV9pbmZvIGluIHNldF9tb2R1bGVfdHlwZSAqLwotICAgICAgYnJlYWs7Ci0K
+LSAgICBkZWZhdWx0OgotICAgICAgcmV0dXJuIGdydWJfZXJyb3IgKEdSVUJfRVJSX0JBRF9B
+UkdVTUVOVCwgTl8oImludmFsaWQgYXJndW1lbnQiKSk7Ci0gICAgfQotICBtb2R1bGUtPm5h
+bWUgPSBtb2R1bGUtPm5vZGVfaW5mby5jb21wYXRfc3RyaW5nOwotICBtb2R1bGUtPmFsaWdu
+ID0gbW9kdWxlX2RlZmF1bHRfYWxpZ25bbW9kdWxlLT5ub2RlX2luZm8udHlwZV07CisgIG1v
+ZHVsZS0+aXNfaHlwZXJ2aXNvciA9IDA7CisgIG1vZHVsZS0+YWxpZ24gPSA0MDk2OwogCi0g
+IGdydWJfZHByaW50ZiAoInhlbl9sb2FkZXIiLCAiSW5pdCAlcyBtb2R1bGUgYW5kIG5vZGUg
+aW5mbzpcbiIKLQkJImNvbXBhdGlibGUgJXNcbmNvbXBhdF9zdHJpbmdfc2l6ZSAweCVseFxu
+IiwKLQkJbW9kdWxlLT5uYW1lLCBtb2R1bGUtPm5vZGVfaW5mby5jb21wYXRfc3RyaW5nLAot
+CQltb2R1bGUtPm5vZGVfaW5mby5jb21wYXRfc3RyaW5nX3NpemUpOworICBncnViX2Rwcmlu
+dGYgKCJ4ZW5fbG9hZGVyIiwgIkluaXQgbW9kdWxlIGFuZCBub2RlIGluZm9cbiIpOwogCiAg
+IGZpbGUgPSBncnViX2ZpbGVfb3BlbiAoYXJndlswXSk7CiAgIGlmICghZmlsZSkKQEAgLTQ5
+MSw3ICs0MTAsNyBAQCBncnViX2NtZF94ZW5fbW9kdWxlIChncnViX2NvbW1hbmRfdCBjbWQs
+IGludCBhcmdjLCBjaGFyICphcmd2W10pCiAgIGlmIChncnViX2Vycm5vID09IEdSVUJfRVJS
+X05PTkUpCiAgICAgZ3J1Yl9saXN0X3B1c2ggKEdSVUJfQVNfTElTVF9QICgmbW9kdWxlX2hl
+YWQpLCBHUlVCX0FTX0xJU1QgKG1vZHVsZSkpOwogCi1mYWlsOgorIGZhaWw6CiAgIGlmIChm
+aWxlKQogICAgIGdydWJfZmlsZV9jbG9zZSAoZmlsZSk7CiAgIGlmIChncnViX2Vycm5vICE9
+IEdSVUJfRVJSX05PTkUpCkBAIC01MzUsNyArNDU0LDcgQEAgZ3J1Yl9jbWRfeGVuX2h5cGVy
+dmlzb3IgKGdydWJfY29tbWFuZF90IGNtZCBfX2F0dHJpYnV0ZV9fICgodW51c2VkKSksCiAg
+IGlmICgheGVuX2h5cGVydmlzb3IpCiAgICAgcmV0dXJuIGdydWJfZXJybm87CiAKLSAgeGVu
+X2h5cGVydmlzb3ItPm5hbWUgPSBYRU5fSFlQRVJWSVNPUl9OQU1FOworICB4ZW5faHlwZXJ2
+aXNvci0+aXNfaHlwZXJ2aXNvciA9IDE7CiAgIHhlbl9oeXBlcnZpc29yLT5hbGlnbiA9IChn
+cnViX3NpemVfdCkgc2gub3B0aW9uYWxfaGVhZGVyLnNlY3Rpb25fYWxpZ25tZW50OwogCiAg
+IHhlbl9ib290X2JpbmFyeV9sb2FkICh4ZW5faHlwZXJ2aXNvciwgZmlsZSwgYXJnYywgYXJn
+dik7CkBAIC01NTksMjkgKzQ3OCwyMSBAQCBmYWlsOgogfQogCiBzdGF0aWMgZ3J1Yl9jb21t
+YW5kX3QgY21kX3hlbl9oeXBlcnZpc29yOwotc3RhdGljIGdydWJfY29tbWFuZF90IGNtZF94
+ZW5fbGludXgsIGNtZF94ZW5faW5pdHJkLCBjbWRfeGVuX3hzbTsKK3N0YXRpYyBncnViX2Nv
+bW1hbmRfdCBjbWRfeGVuX21vZHVsZTsKIAogR1JVQl9NT0RfSU5JVCAoeGVuX2Jvb3QpCiB7
+CiAgIGNtZF94ZW5faHlwZXJ2aXNvciA9CiAgICAgZ3J1Yl9yZWdpc3Rlcl9jb21tYW5kICgi
+eGVuX2h5cGVydmlzb3IiLCBncnViX2NtZF94ZW5faHlwZXJ2aXNvciwgMCwKIAkJCSAgIE5f
+KCJMb2FkIGEgeGVuIGh5cGVydmlzb3IuIikpOwotICBjbWRfeGVuX2xpbnV4ID0KLSAgICBn
+cnViX3JlZ2lzdGVyX2NvbW1hbmQgKCJ4ZW5fbGludXgiLCBncnViX2NtZF94ZW5fbW9kdWxl
+LCAwLAotCQkJICAgTl8oIkxvYWQgYSB4ZW4gbGludXgga2VybmVsIGZvciBkb20wLiIpKTsK
+LSAgY21kX3hlbl9pbml0cmQgPQotICAgIGdydWJfcmVnaXN0ZXJfY29tbWFuZCAoInhlbl9p
+bml0cmQiLCBncnViX2NtZF94ZW5fbW9kdWxlLCAwLAotCQkJICAgTl8oIkxvYWQgYSB4ZW4g
+aW5pdHJkIGZvciBkb20wLiIpKTsKLSAgY21kX3hlbl94c20gPQotICAgIGdydWJfcmVnaXN0
+ZXJfY29tbWFuZCAoInhlbl94c20iLCBncnViX2NtZF94ZW5fbW9kdWxlLCAwLAotCQkJICAg
+Tl8oIkxvYWQgYSB4ZW4gc2VjdXJpdHkgbW9kdWxlLiIpKTsKKyAgY21kX3hlbl9tb2R1bGUg
+PQorICAgIGdydWJfcmVnaXN0ZXJfY29tbWFuZCAoInhlbl9tb2R1bGUiLCBncnViX2NtZF94
+ZW5fbW9kdWxlLCAwLAorCQkJICAgTl8oIkxvYWQgYSB4ZW4gbW9kdWxlLiIpKTsKICAgbXlf
+bW9kID0gbW9kOwogfQogCiBHUlVCX01PRF9GSU5JICh4ZW5fYm9vdCkKIHsKICAgZ3J1Yl91
+bnJlZ2lzdGVyX2NvbW1hbmQgKGNtZF94ZW5faHlwZXJ2aXNvcik7Ci0gIGdydWJfdW5yZWdp
+c3Rlcl9jb21tYW5kIChjbWRfeGVuX2xpbnV4KTsKLSAgZ3J1Yl91bnJlZ2lzdGVyX2NvbW1h
+bmQgKGNtZF94ZW5faW5pdHJkKTsKLSAgZ3J1Yl91bnJlZ2lzdGVyX2NvbW1hbmQgKGNtZF94
+ZW5feHNtKTsKKyAgZ3J1Yl91bnJlZ2lzdGVyX2NvbW1hbmQgKGNtZF94ZW5fbW9kdWxlKTsK
+IH0K
+--------------050802010007010006090409--
 
-Signed-off-by: Jaegeuk Kim <jaegeuk@kernel.org>
----
- Makefile.util.def            |    7 +
- docs/grub.texi               |    5 +-
- grub-core/Makefile.core.def  |    5 +
- grub-core/fs/f2fs.c          | 1288 ++++++++++++++++++++++++++++++++++++=
-++++++
- po/exclude.pot               |    1 +
- tests/f2fs_test.in           |   19 +
- tests/util/grub-fs-tester.in |   10 +-
- 7 files changed, 1331 insertions(+), 4 deletions(-)
- create mode 100644 grub-core/fs/f2fs.c
- create mode 100644 tests/f2fs_test.in
+--Nn4JTVxTuoXnoOiamf4nUCH2VWqGQ0CRe
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
 
-diff --git a/Makefile.util.def b/Makefile.util.def
-index db7e8ec..84627bb 100644
---- a/Makefile.util.def
-+++ b/Makefile.util.def
-@@ -99,6 +99,7 @@ library =3D {
-   common =3D grub-core/fs/ext2.c;
-   common =3D grub-core/fs/fat.c;
-   common =3D grub-core/fs/exfat.c;
-+  common =3D grub-core/fs/f2fs.c;
-   common =3D grub-core/fs/fshelp.c;
-   common =3D grub-core/fs/hfs.c;
-   common =3D grub-core/fs/hfsplus.c;
-@@ -766,6 +767,12 @@ script =3D {
-=20
- script =3D {
-   testcase;
-+  name =3D f2fs_test;
-+  common =3D tests/f2fs_test.in;
-+};
-+
-+script =3D {
-+  testcase;
-   name =3D nilfs2_test;
-   common =3D tests/nilfs2_test.in;
- };
-diff --git a/docs/grub.texi b/docs/grub.texi
-index 1df3db2..e5a80f3 100644
---- a/docs/grub.texi
-+++ b/docs/grub.texi
-@@ -360,7 +360,8 @@ blocklist notation. The currently supported filesyste=
-m types are @dfn{Amiga
- Fast FileSystem (AFFS)}, @dfn{AtheOS fs}, @dfn{BeFS},
- @dfn{BtrFS} (including raid0, raid1, raid10, gzip and lzo),
- @dfn{cpio} (little- and big-endian bin, odc and newc variants),
--@dfn{Linux ext2/ext3/ext4}, @dfn{DOS FAT12/FAT16/FAT32}, @dfn{exFAT}, @d=
-fn{HFS},
-+@dfn{Linux ext2/ext3/ext4}, @dfn{DOS FAT12/FAT16/FAT32}, @dfn{exFAT},
-+@dfn{f2fs}, @dfn{HFS},
- @dfn{HFS+}, @dfn{ISO9660} (including Joliet, Rock-ridge and multi-chunk =
-files),
- @dfn{JFS}, @dfn{Minix fs} (versions 1, 2 and 3), @dfn{nilfs2},
- @dfn{NTFS} (including compression), @dfn{ReiserFS}, @dfn{ROMFS},
-@@ -5347,7 +5348,7 @@ NTFS, JFS, UDF, HFS+, exFAT, long filenames in FAT,=
- Joliet part of
- ISO9660 are treated as UTF-16 as per specification. AFS and BFS are read
- as UTF-8, again according to specification. BtrFS, cpio, tar, squash4, m=
-inix,
- minix2, minix3, ROMFS, ReiserFS, XFS, ext2, ext3, ext4, FAT (short names=
-),
--RockRidge part of ISO9660, nilfs2, UFS1, UFS2 and ZFS are assumed
-+f2fs, RockRidge part of ISO9660, nilfs2, UFS1, UFS2 and ZFS are assumed
- to be UTF-8. This might be false on systems configured with legacy chars=
-et
- but as long as the charset used is superset of ASCII you should be able =
-to
- access ASCII-named files. And it's recommended to configure your system =
-to use
-diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
-index d9fa0e3..b585ade 100644
---- a/grub-core/Makefile.core.def
-+++ b/grub-core/Makefile.core.def
-@@ -1278,6 +1278,11 @@ module =3D {
- };
-=20
- module =3D {
-+  name =3D f2fs;
-+  common =3D fs/f2fs.c;
-+};
-+
-+module =3D {
-   name =3D fshelp;
-   common =3D fs/fshelp.c;
- };
-diff --git a/grub-core/fs/f2fs.c b/grub-core/fs/f2fs.c
-new file mode 100644
-index 0000000..8d1cabf
---- /dev/null
-+++ b/grub-core/fs/f2fs.c
-@@ -0,0 +1,1288 @@
-+/*
-+ *  f2fs.c - Flash-Friendly File System
-+ *
-+ *  Written by Jaegeuk Kim <jaegeuk@kernel.org>
-+ *
-+ *  Copyright (C) 2015  Free Software Foundation, Inc.
-+ *
-+ *  GRUB is free software: you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation, either version 3 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  GRUB is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-+ */
-+#include <grub/err.h>
-+#include <grub/file.h>
-+#include <grub/mm.h>
-+#include <grub/misc.h>
-+#include <grub/disk.h>
-+#include <grub/dl.h>
-+#include <grub/types.h>
-+#include <grub/charset.h>
-+#include <grub/fshelp.h>
-+
-+GRUB_MOD_LICENSE ("GPLv3+");
-+
-+/* F2FS Magic Number */
-+#define F2FS_SUPER_MAGIC	0xF2F52010
-+#define CHECKSUM_OFFSET		4092		/* must be aligned 4 bytes */
-+#define U32_CHECKSUM_OFFSET	(CHECKSUM_OFFSET >> 2)
-+
-+/* byte-size offset */
-+#define F2FS_SUPER_OFFSET	((grub_disk_addr_t)1024)
-+#define F2FS_SUPER_OFFSET0	(F2FS_SUPER_OFFSET >> GRUB_DISK_SECTOR_BITS)
-+#define F2FS_SUPER_OFFSET1	((F2FS_SUPER_OFFSET + F2FS_BLKSIZE) >>	\
-+						GRUB_DISK_SECTOR_BITS)
-+
-+/* 9 bits for 512 bytes */
-+#define F2FS_MIN_LOG_SECTOR_SIZE	9
-+
-+/* support only 4KB block */
-+#define F2FS_BLK_BITS	12
-+#define F2FS_BLKSIZE	(1 << F2FS_BLK_BITS)
-+#define F2FS_BLK_SEC_BITS	(F2FS_BLK_BITS - GRUB_DISK_SECTOR_BITS)
-+
-+#define VERSION_LEN	256
-+#define F2FS_MAX_EXTENSION	64
-+
-+#define CP_COMPACT_SUM_FLAG	0x00000004
-+#define CP_UMOUNT_FLAG	0x00000001
-+
-+#define MAX_ACTIVE_LOGS	16
-+#define MAX_ACTIVE_NODE_LOGS	8
-+#define MAX_ACTIVE_DATA_LOGS	8
-+#define	NR_CURSEG_DATA_TYPE	3
-+#define NR_CURSEG_NODE_TYPE	3
-+#define NR_CURSEG_TYPE	(NR_CURSEG_DATA_TYPE + NR_CURSEG_NODE_TYPE)
-+
-+#define ENTRIES_IN_SUM	512
-+#define	SUMMARY_SIZE	7
-+#define	SUM_FOOTER_SIZE	5
-+#define JENTRY_SIZE	(sizeof(struct grub_f2fs_nat_jent))
-+#define SUM_ENTRIES_SIZE	(SUMMARY_SIZE * ENTRIES_IN_SUM)
-+#define SUM_JOURNAL_SIZE	(F2FS_BLKSIZE - SUM_FOOTER_SIZE -\
-+				SUM_ENTRIES_SIZE)
-+#define NAT_JOURNAL_ENTRIES	((SUM_JOURNAL_SIZE - 2) / JENTRY_SIZE)
-+#define NAT_JOURNAL_RESERVED	((SUM_JOURNAL_SIZE - 2) % JENTRY_SIZE)
-+
-+#define NAT_ENTRY_SIZE (sizeof(struct grub_f2fs_nat_entry))
-+#define NAT_ENTRY_PER_BLOCK (F2FS_BLKSIZE / NAT_ENTRY_SIZE)
-+
-+#define F2FS_NAME_LEN	255
-+#define F2FS_SLOT_LEN	8
-+#define NR_DENTRY_IN_BLOCK	214
-+#define SIZE_OF_DIR_ENTRY	11	/* by byte */
-+#define BITS_PER_BYTE	8
-+#define SIZE_OF_DENTRY_BITMAP	((NR_DENTRY_IN_BLOCK + BITS_PER_BYTE - 1) =
-/ \
-+				BITS_PER_BYTE)
-+#define SIZE_OF_RESERVED	(F2FS_BLKSIZE - ((SIZE_OF_DIR_ENTRY + \
-+				F2FS_SLOT_LEN) * \
-+				NR_DENTRY_IN_BLOCK + SIZE_OF_DENTRY_BITMAP))
-+
-+#define F2FS_INLINE_XATTR_ADDRS	50	/* 200 bytes for inline xattrs */
-+#define DEF_ADDRS_PER_INODE	923	/* Address Pointers in an Inode */
-+
-+#define ADDRS_PER_BLOCK	1018	/* Address Pointers in a Direct Block */
-+#define NIDS_PER_BLOCK	1018	/* Node IDs in an Indirect Block */
-+#define	NODE_DIR1_BLOCK	(DEF_ADDRS_PER_INODE + 1)
-+#define	NODE_DIR2_BLOCK	(DEF_ADDRS_PER_INODE + 2)
-+#define	NODE_IND1_BLOCK	(DEF_ADDRS_PER_INODE + 3)
-+#define	NODE_IND2_BLOCK	(DEF_ADDRS_PER_INODE + 4)
-+#define	NODE_DIND_BLOCK	(DEF_ADDRS_PER_INODE + 5)
-+
-+#define MAX_INLINE_DATA	(4 * (DEF_ADDRS_PER_INODE - \
-+			F2FS_INLINE_XATTR_ADDRS - 1))
-+#define NR_INLINE_DENTRY	(MAX_INLINE_DATA * BITS_PER_BYTE / \
-+			((SIZE_OF_DIR_ENTRY + F2FS_SLOT_LEN) * \
-+			 BITS_PER_BYTE + 1))
-+#define INLINE_DENTRY_BITMAP_SIZE	((NR_INLINE_DENTRY + \
-+			BITS_PER_BYTE - 1) / BITS_PER_BYTE)
-+#define INLINE_RESERVED_SIZE	(MAX_INLINE_DATA - \
-+			((SIZE_OF_DIR_ENTRY + F2FS_SLOT_LEN) * \
-+			 NR_INLINE_DENTRY + INLINE_DENTRY_BITMAP_SIZE))
-+#define CURSEG_HOT_DATA	0
-+
-+#define CKPT_FLAG_SET(ckpt, f)	\
-+		(ckpt)->ckpt_flags & grub_cpu_to_le32_compile_time (f)
-+
-+#define F2FS_INLINE_XATTR	0x01	/* file inline xattr flag */
-+#define F2FS_INLINE_DATA	0x02	/* file inline data flag */
-+#define F2FS_INLINE_DENTRY	0x04	/* file inline dentry flag */
-+#define F2FS_DATA_EXIST		0x08	/* file inline data exist flag */
-+#define F2FS_INLINE_DOTS	0x10	/* file having implicit dot dentries */
-+
-+enum FILE_TYPE
-+{
-+  F2FS_FT_UNKNOWN,
-+  F2FS_FT_REG_FILE =3D 1,
-+  F2FS_FT_DIR =3D 2,
-+  F2FS_FT_SYMLINK =3D 7,
-+};
-+
-+#define MAX_VOLUME_NAME		512
-+
-+struct grub_f2fs_superblock
-+{
-+  grub_uint32_t magic;
-+  grub_uint16_t dummy1[2];
-+  grub_uint32_t log_sectorsize;
-+  grub_uint32_t log_sectors_per_block;
-+  grub_uint32_t log_blocksize;
-+  grub_uint32_t log_blocks_per_seg;
-+  grub_uint32_t segs_per_sec;
-+  grub_uint32_t secs_per_zone;
-+  grub_uint32_t checksum_offset;
-+  grub_uint8_t dummy2[40];
-+  grub_uint32_t cp_blkaddr;
-+  grub_uint32_t sit_blkaddr;
-+  grub_uint32_t nat_blkaddr;
-+  grub_uint32_t ssa_blkaddr;
-+  grub_uint32_t main_blkaddr;
-+  grub_uint32_t root_ino;
-+  grub_uint32_t node_ino;
-+  grub_uint32_t meta_ino;
-+  grub_uint8_t uuid[16];
-+  grub_uint16_t volume_name[MAX_VOLUME_NAME];
-+  grub_uint32_t extension_count;
-+  grub_uint8_t extension_list[F2FS_MAX_EXTENSION][8];
-+  grub_uint32_t cp_payload;
-+  grub_uint8_t version[VERSION_LEN];
-+  grub_uint8_t init_version[VERSION_LEN];
-+} GRUB_PACKED;
-+
-+struct grub_f2fs_checkpoint
-+{
-+  grub_uint64_t checkpoint_ver;
-+  grub_uint64_t user_block_count;
-+  grub_uint64_t valid_block_count;
-+  grub_uint32_t rsvd_segment_count;
-+  grub_uint32_t overprov_segment_count;
-+  grub_uint32_t free_segment_count;
-+  grub_uint32_t cur_node_segno[MAX_ACTIVE_NODE_LOGS];
-+  grub_uint16_t cur_node_blkoff[MAX_ACTIVE_NODE_LOGS];
-+  grub_uint32_t cur_data_segno[MAX_ACTIVE_DATA_LOGS];
-+  grub_uint16_t cur_data_blkoff[MAX_ACTIVE_DATA_LOGS];
-+  grub_uint32_t ckpt_flags;
-+  grub_uint32_t cp_pack_total_block_count;
-+  grub_uint32_t cp_pack_start_sum;
-+  grub_uint32_t valid_node_count;
-+  grub_uint32_t valid_inode_count;
-+  grub_uint32_t next_free_nid;
-+  grub_uint32_t sit_ver_bitmap_bytesize;
-+  grub_uint32_t nat_ver_bitmap_bytesize;
-+  grub_uint32_t checksum_offset;
-+  grub_uint64_t elapsed_time;
-+  grub_uint8_t alloc_type[MAX_ACTIVE_LOGS];
-+  grub_uint8_t sit_nat_version_bitmap[3900];
-+  grub_uint32_t checksum;
-+} GRUB_PACKED;
-+
-+struct grub_f2fs_nat_entry {
-+  grub_uint8_t version;
-+  grub_uint32_t ino;
-+  grub_uint32_t block_addr;
-+} GRUB_PACKED;
-+
-+struct grub_f2fs_nat_jent
-+{
-+  grub_uint32_t nid;
-+  struct grub_f2fs_nat_entry ne;
-+} GRUB_PACKED;
-+
-+struct grub_f2fs_nat_journal {
-+  grub_uint16_t n_nats;
-+  struct grub_f2fs_nat_jent entries[NAT_JOURNAL_ENTRIES];
-+  grub_uint8_t reserved[NAT_JOURNAL_RESERVED];
-+} GRUB_PACKED;
-+
-+struct grub_f2fs_nat_block {
-+  struct grub_f2fs_nat_entry ne[NAT_ENTRY_PER_BLOCK];
-+} GRUB_PACKED;
-+
-+struct grub_f2fs_dir_entry
-+{
-+  grub_uint32_t hash_code;
-+  grub_uint32_t ino;
-+  grub_uint16_t name_len;
-+  grub_uint8_t file_type;
-+} GRUB_PACKED;
-+
-+struct grub_f2fs_inline_dentry
-+{
-+  grub_uint8_t dentry_bitmap[INLINE_DENTRY_BITMAP_SIZE];
-+  grub_uint8_t reserved[INLINE_RESERVED_SIZE];
-+  struct grub_f2fs_dir_entry dentry[NR_INLINE_DENTRY];
-+  grub_uint8_t filename[NR_INLINE_DENTRY][F2FS_SLOT_LEN];
-+} GRUB_PACKED;
-+
-+struct grub_f2fs_dentry_block {
-+  grub_uint8_t dentry_bitmap[SIZE_OF_DENTRY_BITMAP];
-+  grub_uint8_t reserved[SIZE_OF_RESERVED];
-+  struct grub_f2fs_dir_entry dentry[NR_DENTRY_IN_BLOCK];
-+  grub_uint8_t filename[NR_DENTRY_IN_BLOCK][F2FS_SLOT_LEN];
-+} GRUB_PACKED;
-+
-+struct grub_f2fs_inode
-+{
-+  grub_uint16_t i_mode;
-+  grub_uint8_t i_advise;
-+  grub_uint8_t i_inline;
-+  grub_uint32_t i_uid;
-+  grub_uint32_t i_gid;
-+  grub_uint32_t i_links;
-+  grub_uint64_t i_size;
-+  grub_uint64_t i_blocks;
-+  grub_uint64_t i_atime;
-+  grub_uint64_t i_ctime;
-+  grub_uint64_t i_mtime;
-+  grub_uint32_t i_atime_nsec;
-+  grub_uint32_t i_ctime_nsec;
-+  grub_uint32_t i_mtime_nsec;
-+  grub_uint32_t i_generation;
-+  grub_uint32_t i_current_depth;
-+  grub_uint32_t i_xattr_nid;
-+  grub_uint32_t i_flags;
-+  grub_uint32_t i_pino;
-+  grub_uint32_t i_namelen;
-+  grub_uint8_t i_name[F2FS_NAME_LEN];
-+  grub_uint8_t i_dir_level;
-+  grub_uint8_t i_ext[12];
-+  grub_uint32_t i_addr[DEF_ADDRS_PER_INODE];
-+  grub_uint32_t i_nid[5];
-+} GRUB_PACKED;
-+
-+struct grub_direct_node {
-+  grub_uint32_t addr[ADDRS_PER_BLOCK];
-+} GRUB_PACKED;
-+
-+struct grub_indirect_node {
-+  grub_uint32_t nid[NIDS_PER_BLOCK];
-+} GRUB_PACKED;
-+
-+struct grub_f2fs_node
-+{
-+  union
-+  {
-+    struct grub_f2fs_inode i;
-+    struct grub_direct_node dn;
-+    struct grub_indirect_node in;
-+    char buf[F2FS_BLKSIZE - 40];	/* Should occupy F2FS_BLKSIZE totally *=
-/
-+  };
-+  grub_uint8_t dummy[40];
-+} GRUB_PACKED;
-+
-+struct grub_fshelp_node
-+{
-+  struct grub_f2fs_data *data;
-+  struct grub_f2fs_node inode;
-+  grub_uint32_t ino;
-+  int inode_read;
-+};
-+
-+struct grub_f2fs_data
-+{
-+  struct grub_f2fs_superblock sblock;
-+  struct grub_f2fs_checkpoint ckpt;
-+
-+  grub_uint32_t root_ino;
-+  grub_uint32_t blocks_per_seg;
-+  grub_uint32_t cp_blkaddr;
-+  grub_uint32_t nat_blkaddr;
-+
-+  struct grub_f2fs_nat_journal nat_j;
-+  char *nat_bitmap;
-+
-+  grub_disk_t disk;
-+  struct grub_f2fs_node *inode;
-+  struct grub_fshelp_node diropen;
-+};
-+
-+struct grub_f2fs_dir_iter_ctx
-+{
-+  struct grub_f2fs_data *data;
-+  grub_fshelp_iterate_dir_hook_t hook;
-+  void *hook_data;
-+  grub_uint8_t *bitmap;
-+  grub_uint8_t (*filename)[F2FS_SLOT_LEN];
-+  struct grub_f2fs_dir_entry *dentry;
-+  int max;
-+};
-+
-+struct grub_f2fs_dir_ctx
-+{
-+  grub_fs_dir_hook_t hook;
-+  void *hook_data;
-+  struct grub_f2fs_data *data;
-+};
-+
-+static grub_dl_t my_mod;
-+
-+static inline int
-+grub_f2fs_test_bit_le (int nr, const grub_uint8_t *addr)
-+{
-+  return addr[nr >> 3] & (1 << (nr & 7));
-+}
-+
-+static inline char *
-+__inline_addr (struct grub_f2fs_inode *inode)
-+{
-+  return (char *)&inode->i_addr[1];
-+}
-+
-+static inline grub_uint64_t
-+grub_f2fs_file_size (struct grub_f2fs_inode *inode)
-+{
-+  return grub_le_to_cpu64 (inode->i_size);
-+}
-+
-+static inline grub_uint32_t
-+__start_cp_addr (struct grub_f2fs_data *data)
-+{
-+  struct grub_f2fs_checkpoint *ckpt =3D &data->ckpt;
-+  grub_uint32_t start_addr =3D data->cp_blkaddr;
-+
-+  if (!(ckpt->checkpoint_ver & grub_cpu_to_le64_compile_time(1)))
-+    return start_addr + data->blocks_per_seg;
-+  return start_addr;
-+}
-+
-+static inline grub_uint32_t
-+__start_sum_block (struct grub_f2fs_data *data)
-+{
-+  struct grub_f2fs_checkpoint *ckpt =3D &data->ckpt;
-+
-+  return __start_cp_addr (data) + grub_le_to_cpu32 (ckpt->cp_pack_start_=
-sum);
-+}
-+
-+static inline grub_uint32_t
-+__sum_blk_addr (struct grub_f2fs_data *data, int base, int type)
-+{
-+  struct grub_f2fs_checkpoint *ckpt =3D &data->ckpt;
-+
-+  return __start_cp_addr (data) +
-+	grub_le_to_cpu32 (ckpt->cp_pack_total_block_count)
-+	- (base + 1) + type;
-+}
-+
-+static inline void *
-+__nat_bitmap_ptr (struct grub_f2fs_data *data)
-+{
-+  struct grub_f2fs_checkpoint *ckpt =3D &data->ckpt;
-+  grub_uint32_t offset;
-+
-+  if (grub_le_to_cpu32 (data->sblock.cp_payload) > 0)
-+    return ckpt->sit_nat_version_bitmap;
-+
-+  offset =3D grub_le_to_cpu32 (ckpt->sit_ver_bitmap_bytesize);
-+  return ckpt->sit_nat_version_bitmap + offset;
-+}
-+
-+static inline grub_uint32_t
-+__get_node_id (struct grub_f2fs_node *rn, int off, int inode_block)
-+{
-+  if (inode_block)
-+    return grub_le_to_cpu32 (rn->i.i_nid[off - NODE_DIR1_BLOCK]);
-+  return grub_le_to_cpu32 (rn->in.nid[off]);
-+}
-+
-+static inline grub_err_t
-+grub_f2fs_block_read (struct grub_f2fs_data *data, grub_uint32_t blkaddr=
-, void *buf)
-+{
-+  return grub_disk_read (data->disk,
-+		((grub_disk_addr_t)blkaddr) << F2FS_BLK_SEC_BITS,
-+		0, F2FS_BLKSIZE, buf);
-+}
-+
-+/*
-+ * CRC32
-+*/
-+#define CRCPOLY_LE 0xedb88320
-+
-+static inline grub_uint32_t
-+grub_f2fs_cal_crc32 (const void *buf, const grub_uint32_t len)
-+{
-+  grub_uint32_t crc =3D F2FS_SUPER_MAGIC;
-+  unsigned char *p =3D (unsigned char *)buf;
-+  grub_uint32_t tmp =3D len;
-+  int i;
-+
-+  while (tmp--)
-+    {
-+      crc ^=3D *p++;
-+      for (i =3D 0; i < 8; i++)
-+        crc =3D (crc >> 1) ^ ((crc & 1) ? CRCPOLY_LE : 0);
-+    }
-+  return crc;
-+}
-+
-+static inline int
-+grub_f2fs_crc_valid (grub_uint32_t blk_crc, void *buf, const grub_uint32=
-_t len)
-+{
-+  grub_uint32_t cal_crc =3D 0;
-+
-+  cal_crc =3D grub_f2fs_cal_crc32 (buf, len);
-+
-+  return (cal_crc =3D=3D blk_crc) ? 1 : 0;
-+}
-+
-+static inline int
-+grub_f2fs_test_bit (grub_uint32_t nr, const char *p)
-+{
-+  int mask;
-+
-+  p +=3D (nr >> 3);
-+  mask =3D 1 << (7 - (nr & 0x07));
-+  return mask & *p;
-+}
-+
-+static int
-+grub_f2fs_sanity_check_sb (struct grub_f2fs_superblock *sb)
-+{
-+  grub_uint32_t log_sectorsize, log_sectors_per_block;
-+
-+  if (sb->magic !=3D grub_cpu_to_le32_compile_time (F2FS_SUPER_MAGIC))
-+    return -1;
-+
-+  if (sb->log_blocksize !=3D grub_cpu_to_le32_compile_time (F2FS_BLK_BIT=
-S))
-+    return -1;
-+
-+  log_sectorsize =3D grub_le_to_cpu32 (sb->log_sectorsize);
-+  log_sectors_per_block =3D grub_le_to_cpu32 (sb->log_sectors_per_block)=
-;
-+
-+  if (log_sectorsize > F2FS_BLK_BITS)
-+    return -1;
-+
-+  if (log_sectorsize < F2FS_MIN_LOG_SECTOR_SIZE)
-+    return -1;
-+
-+  if (log_sectors_per_block + log_sectorsize !=3D F2FS_BLK_BITS)
-+    return -1;
-+
-+  return 0;
-+}
-+
-+static int
-+grub_f2fs_read_sb (struct grub_f2fs_data *data, grub_disk_addr_t offset)
-+{
-+  grub_disk_t disk =3D data->disk;
-+  grub_err_t err;
-+
-+  /* Read first super block. */
-+  err =3D grub_disk_read (disk, offset, 0, sizeof (data->sblock), &data-=
->sblock);
-+  if (err)
-+    return -1;
-+
-+  return grub_f2fs_sanity_check_sb (&data->sblock);
-+}
-+
-+static void *
-+validate_checkpoint (struct grub_f2fs_data *data, grub_uint32_t cp_addr,
-+	grub_uint64_t *version)
-+{
-+  grub_uint32_t *cp_page_1, *cp_page_2;
-+  struct grub_f2fs_checkpoint *cp_block;
-+  grub_uint64_t cur_version =3D 0, pre_version =3D 0;
-+  grub_uint32_t crc =3D 0;
-+  grub_uint32_t crc_offset;
-+  grub_err_t err;
-+
-+  /* Read the 1st cp block in this CP pack */
-+  cp_page_1 =3D grub_malloc (F2FS_BLKSIZE);
-+  if (!cp_page_1)
-+    return NULL;
-+
-+  err =3D grub_f2fs_block_read (data, cp_addr, cp_page_1);
-+  if (err)
-+    goto invalid_cp1;
-+
-+  cp_block =3D (struct grub_f2fs_checkpoint *)cp_page_1;
-+  crc_offset =3D grub_le_to_cpu32 (cp_block->checksum_offset);
-+  if (crc_offset !=3D CHECKSUM_OFFSET)
-+    goto invalid_cp1;
-+
-+  crc =3D grub_le_to_cpu32 (*(cp_page_1 + U32_CHECKSUM_OFFSET));
-+  if (!grub_f2fs_crc_valid (crc, cp_block, crc_offset))
-+    goto invalid_cp1;
-+
-+  pre_version =3D grub_le_to_cpu64 (cp_block->checkpoint_ver);
-+
-+  /* Read the 2nd cp block in this CP pack */
-+  cp_page_2 =3D grub_malloc (F2FS_BLKSIZE);
-+  if (!cp_page_2)
-+    goto invalid_cp1;
-+
-+  cp_addr +=3D grub_le_to_cpu32 (cp_block->cp_pack_total_block_count) - =
-1;
-+
-+  err =3D grub_f2fs_block_read (data, cp_addr, cp_page_2);
-+  if (err)
-+    goto invalid_cp2;
-+
-+  cp_block =3D (struct grub_f2fs_checkpoint *)cp_page_2;
-+  crc_offset =3D grub_le_to_cpu32 (cp_block->checksum_offset);
-+  if (crc_offset !=3D CHECKSUM_OFFSET)
-+    goto invalid_cp2;
-+
-+  crc =3D grub_le_to_cpu32 (*(cp_page_2 + U32_CHECKSUM_OFFSET));
-+  if (!grub_f2fs_crc_valid (crc, cp_block, crc_offset))
-+    goto invalid_cp2;
-+
-+  cur_version =3D grub_le_to_cpu64 (cp_block->checkpoint_ver);
-+  if (cur_version =3D=3D pre_version)
-+    {
-+      *version =3D cur_version;
-+      grub_free (cp_page_2);
-+      return cp_page_1;
-+    }
-+
-+invalid_cp2:
-+  grub_free (cp_page_2);
-+invalid_cp1:
-+  grub_free (cp_page_1);
-+  return NULL;
-+}
-+
-+static grub_err_t
-+grub_f2fs_read_cp (struct grub_f2fs_data *data)
-+{
-+  void *cp1, *cp2, *cur_page;
-+  grub_uint64_t cp1_version =3D 0, cp2_version =3D 0;
-+  grub_uint64_t cp_start_blk_no;
-+
-+  /*
-+   * Finding out valid cp block involves read both
-+   * sets (cp pack1 and cp pack 2)
-+   */
-+  cp_start_blk_no =3D data->cp_blkaddr;
-+  cp1 =3D validate_checkpoint (data, cp_start_blk_no, &cp1_version);
-+  if (!cp1 && grub_errno)
-+    return grub_errno;
-+
-+  /* The second checkpoint pack should start at the next segment */
-+  cp_start_blk_no +=3D data->blocks_per_seg;
-+  cp2 =3D validate_checkpoint (data, cp_start_blk_no, &cp2_version);
-+  if (!cp2 && grub_errno)
-+    {
-+      grub_free (cp1);
-+      return grub_errno;
-+    }
-+
-+  if (cp1 && cp2)
-+    cur_page =3D (cp2_version > cp1_version) ? cp2 : cp1;
-+  else if (cp1)
-+    cur_page =3D cp1;
-+  else if (cp2)
-+    cur_page =3D cp2;
-+  else
-+    return grub_error (GRUB_ERR_BAD_FS, "no checkpoints");
-+
-+  grub_memcpy (&data->ckpt, cur_page, F2FS_BLKSIZE);
-+
-+  grub_free (cp1);
-+  grub_free (cp2);
-+  return 0;
-+}
-+
-+static grub_err_t
-+get_nat_journal (struct grub_f2fs_data *data)
-+{
-+  grub_uint32_t block;
-+  char *buf;
-+  grub_err_t err;
-+
-+  buf =3D grub_malloc (F2FS_BLKSIZE);
-+  if (!buf)
-+    return grub_errno;
-+
-+  if (CKPT_FLAG_SET(&data->ckpt, CP_COMPACT_SUM_FLAG))
-+    block =3D __start_sum_block (data);
-+  else if (CKPT_FLAG_SET (&data->ckpt, CP_UMOUNT_FLAG))
-+    block =3D __sum_blk_addr (data, NR_CURSEG_TYPE, CURSEG_HOT_DATA);
-+  else
-+    block =3D __sum_blk_addr (data, NR_CURSEG_DATA_TYPE, CURSEG_HOT_DATA=
-);
-+
-+  err =3D grub_f2fs_block_read (data, block, buf);
-+  if (err)
-+    goto fail;
-+
-+  if (CKPT_FLAG_SET (&data->ckpt, CP_COMPACT_SUM_FLAG))
-+    grub_memcpy (&data->nat_j, buf, SUM_JOURNAL_SIZE);
-+  else
-+    grub_memcpy (&data->nat_j, buf + SUM_ENTRIES_SIZE, SUM_JOURNAL_SIZE)=
-;
-+
-+fail:
-+  grub_free (buf);
-+  return err;
-+}
-+
-+static grub_uint32_t
-+get_blkaddr_from_nat_journal (struct grub_f2fs_data *data, grub_uint32_t=
- nid)
-+{
-+  grub_uint16_t n =3D grub_le_to_cpu16 (data->nat_j.n_nats);
-+  grub_uint32_t blkaddr =3D 0;
-+  grub_uint16_t i;
-+
-+  for (i =3D 0; i < n; i++)
-+    {
-+      if (grub_le_to_cpu32 (data->nat_j.entries[i].nid) =3D=3D nid)
-+        {
-+          blkaddr =3D grub_le_to_cpu32 (data->nat_j.entries[i].ne.block_=
-addr);
-+          break;
-+        }
-+    }
-+  return blkaddr;
-+}
-+
-+static grub_uint32_t
-+get_node_blkaddr (struct grub_f2fs_data *data, grub_uint32_t nid)
-+{
-+  struct grub_f2fs_nat_block *nat_block;
-+  grub_uint32_t seg_off, block_off, entry_off, block_addr;
-+  grub_uint32_t blkaddr;
-+  grub_err_t err;
-+
-+  blkaddr =3D get_blkaddr_from_nat_journal (data, nid);
-+  if (blkaddr)
-+    return blkaddr;
-+
-+  nat_block =3D grub_malloc (F2FS_BLKSIZE);
-+  if (!nat_block)
-+    return 0;
-+
-+  block_off =3D nid / NAT_ENTRY_PER_BLOCK;
-+  entry_off =3D nid % NAT_ENTRY_PER_BLOCK;
-+
-+  seg_off =3D block_off / data->blocks_per_seg;
-+  block_addr =3D data->nat_blkaddr +
-+	((seg_off * data->blocks_per_seg) << 1) +
-+	(block_off & (data->blocks_per_seg - 1));
-+
-+  if (grub_f2fs_test_bit (block_off, data->nat_bitmap))
-+    block_addr +=3D data->blocks_per_seg;
-+
-+  err =3D grub_f2fs_block_read (data, block_addr, nat_block);
-+  if (err)
-+    {
-+      grub_free (nat_block);
-+      return 0;
-+    }
-+
-+  blkaddr =3D grub_le_to_cpu32 (nat_block->ne[entry_off].block_addr);
-+
-+  grub_free (nat_block);
-+
-+  return blkaddr;
-+}
-+
-+static int
-+grub_get_node_path (struct grub_f2fs_inode *inode, grub_uint32_t block,
-+	grub_uint32_t offset[4], grub_uint32_t noffset[4])
-+{
-+  grub_uint32_t direct_blks =3D ADDRS_PER_BLOCK;
-+  grub_uint32_t dptrs_per_blk =3D NIDS_PER_BLOCK;
-+  grub_uint32_t indirect_blks =3D ADDRS_PER_BLOCK * NIDS_PER_BLOCK;
-+  grub_uint32_t dindirect_blks =3D indirect_blks * NIDS_PER_BLOCK;
-+  grub_uint32_t direct_index =3D DEF_ADDRS_PER_INODE;
-+  int n =3D 0;
-+  int level =3D 0;
-+
-+  if (inode->i_inline & F2FS_INLINE_XATTR)
-+    direct_index -=3D F2FS_INLINE_XATTR_ADDRS;
-+
-+  noffset[0] =3D 0;
-+
-+  if (block < direct_index)
-+    {
-+      offset[n] =3D block;
-+      goto got;
-+    }
-+
-+  block -=3D direct_index;
-+  if (block < direct_blks)
-+    {
-+      offset[n++] =3D NODE_DIR1_BLOCK;
-+      noffset[n] =3D 1;
-+      offset[n] =3D block;
-+      level =3D 1;
-+      goto got;
-+    }
-+
-+  block -=3D direct_blks;
-+  if (block < direct_blks)
-+    {
-+      offset[n++] =3D NODE_DIR2_BLOCK;
-+      noffset[n] =3D 2;
-+      offset[n] =3D block;
-+      level =3D 1;
-+      goto got;
-+    }
-+
-+  block -=3D direct_blks;
-+  if (block < indirect_blks)
-+    {
-+      offset[n++] =3D NODE_IND1_BLOCK;
-+      noffset[n] =3D 3;
-+      offset[n++] =3D block / direct_blks;
-+      noffset[n] =3D 4 + offset[n - 1];
-+      offset[n] =3D block % direct_blks;
-+      level =3D 2;
-+      goto got;
-+    }
-+
-+  block -=3D indirect_blks;
-+  if (block < indirect_blks)
-+    {
-+      offset[n++] =3D NODE_IND2_BLOCK;
-+      noffset[n] =3D 4 + dptrs_per_blk;
-+      offset[n++] =3D block / direct_blks;
-+      noffset[n] =3D 5 + dptrs_per_blk + offset[n - 1];
-+      offset[n] =3D block % direct_blks;
-+      level =3D 2;
-+      goto got;
-+    }
-+
-+  block -=3D indirect_blks;
-+  if (block < dindirect_blks)
-+    {
-+      offset[n++] =3D NODE_DIND_BLOCK;
-+      noffset[n] =3D 5 + (dptrs_per_blk * 2);
-+      offset[n++] =3D block / indirect_blks;
-+      noffset[n] =3D 6 + (dptrs_per_blk * 2) +
-+      offset[n - 1] * (dptrs_per_blk + 1);
-+      offset[n++] =3D (block / direct_blks) % dptrs_per_blk;
-+      noffset[n] =3D 7 + (dptrs_per_blk * 2) +
-+		offset[n - 2] * (dptrs_per_blk + 1) + offset[n - 1];
-+      offset[n] =3D block % direct_blks;
-+      level =3D 3;
-+      goto got;
-+    }
-+got:
-+  return level;
-+}
-+
-+static grub_err_t
-+grub_f2fs_read_node (struct grub_f2fs_data *data,
-+	grub_uint32_t nid, struct grub_f2fs_node *np)
-+{
-+  grub_uint32_t blkaddr;
-+
-+  blkaddr =3D get_node_blkaddr (data, nid);
-+  if (!blkaddr)
-+    return grub_errno;
-+
-+  return grub_f2fs_block_read (data, blkaddr, np);
-+}
-+
-+static struct grub_f2fs_data *
-+grub_f2fs_mount (grub_disk_t disk)
-+{
-+  struct grub_f2fs_data *data;
-+  grub_err_t err;
-+
-+  data =3D grub_malloc (sizeof (*data));
-+  if (!data)
-+    return NULL;
-+
-+  data->disk =3D disk;
-+
-+  if (grub_f2fs_read_sb (data, F2FS_SUPER_OFFSET0))
-+    {
-+      if (grub_f2fs_read_sb (data, F2FS_SUPER_OFFSET1))
-+        {
-+          if (grub_errno =3D=3D GRUB_ERR_NONE)
-+            grub_error (GRUB_ERR_BAD_FS,
-+			"not a F2FS filesystem (no superblock)");
-+          goto fail;
-+        }
-+    }
-+
-+  data->root_ino =3D grub_le_to_cpu32 (data->sblock.root_ino);
-+  data->cp_blkaddr =3D grub_le_to_cpu32 (data->sblock.cp_blkaddr);
-+  data->nat_blkaddr =3D grub_le_to_cpu32 (data->sblock.nat_blkaddr);
-+  data->blocks_per_seg =3D 1 <<
-+	grub_le_to_cpu32 (data->sblock.log_blocks_per_seg);
-+
-+  err =3D grub_f2fs_read_cp (data);
-+  if (err)
-+    goto fail;
-+
-+  data->nat_bitmap =3D __nat_bitmap_ptr (data);
-+
-+  err =3D get_nat_journal (data);
-+  if (err)
-+    goto fail;
-+
-+  data->diropen.data =3D data;
-+  data->diropen.ino =3D data->root_ino;
-+  data->diropen.inode_read =3D 1;
-+  data->inode =3D &data->diropen.inode;
-+
-+  err =3D grub_f2fs_read_node (data, data->root_ino, data->inode);
-+  if (err)
-+    goto fail;
-+
-+  return data;
-+
-+fail:
-+  grub_free (data);
-+  return NULL;
-+}
-+
-+/* guarantee inline_data was handled by caller */
-+static grub_disk_addr_t
-+grub_f2fs_get_block (grub_fshelp_node_t node, grub_disk_addr_t block_ofs=
-)
-+{
-+  struct grub_f2fs_data *data =3D node->data;
-+  struct grub_f2fs_inode *inode =3D &node->inode.i;
-+  grub_uint32_t offset[4], noffset[4], nids[4];
-+  struct grub_f2fs_node *node_block;
-+  grub_uint32_t block_addr =3D -1;
-+  int level, i;
-+
-+  level =3D grub_get_node_path (inode, block_ofs, offset, noffset);
-+  if (level =3D=3D 0)
-+    return grub_le_to_cpu32 (inode->i_addr[offset[0]]);
-+
-+  node_block =3D grub_malloc (F2FS_BLKSIZE);
-+  if (!node_block)
-+    return -1;
-+
-+  nids[1] =3D __get_node_id (&node->inode, offset[0], 1);
-+
-+  /* get indirect or direct nodes */
-+  for (i =3D 1; i <=3D level; i++)
-+    {
-+      grub_f2fs_read_node (data, nids[i], node_block);
-+      if (grub_errno)
-+        goto fail;
-+
-+      if (i < level)
-+        nids[i + 1] =3D __get_node_id (node_block, offset[i], 0);
-+    }
-+
-+  block_addr =3D grub_le_to_cpu32 (node_block->dn.addr[offset[level]]);
-+fail:
-+  grub_free (node_block);
-+  return block_addr;
-+}
-+
-+static grub_ssize_t
-+grub_f2fs_read_file (grub_fshelp_node_t node,
-+		grub_disk_read_hook_t read_hook, void *read_hook_data,
-+		grub_off_t pos, grub_size_t len, char *buf)
-+{
-+  struct grub_f2fs_inode *inode =3D &node->inode.i;
-+  grub_off_t filesize =3D grub_f2fs_file_size (inode);
-+  char *inline_addr =3D __inline_addr (inode);
-+
-+  if (inode->i_inline & F2FS_INLINE_DATA)
-+    {
-+      if (pos > filesize || filesize > MAX_INLINE_DATA)
-+        {
-+          grub_error (GRUB_ERR_BAD_FS, "corrupted inline_data: need fsck=
-");
-+          return -1;
-+        }
-+      if (len > filesize - pos)
-+        len =3D filesize - pos;
-+
-+      grub_memcpy (buf + pos, inline_addr + pos, len);
-+      return len;
-+    }
-+
-+  return grub_fshelp_read_file (node->data->disk, node,
-+			read_hook, read_hook_data,
-+			pos, len, buf, grub_f2fs_get_block,
-+			filesize,
-+			F2FS_BLK_SEC_BITS, 0);
-+}
-+
-+static char *
-+grub_f2fs_read_symlink (grub_fshelp_node_t node)
-+{
-+  char *symlink;
-+  struct grub_fshelp_node *diro =3D node;
-+  grub_uint64_t filesize;
-+
-+  if (!diro->inode_read)
-+    {
-+      grub_f2fs_read_node (diro->data, diro->ino, &diro->inode);
-+      if (grub_errno)
-+        return 0;
-+    }
-+
-+  filesize =3D grub_f2fs_file_size(&diro->inode.i);
-+
-+  symlink =3D grub_malloc (filesize + 1);
-+  if (!symlink)
-+    return 0;
-+
-+  grub_f2fs_read_file (diro, 0, 0, 0, filesize, symlink);
-+  if (grub_errno)
-+    {
-+      grub_free (symlink);
-+      return 0;
-+    }
-+
-+  symlink[filesize] =3D '\0';
-+  return symlink;
-+}
-+
-+static int
-+grub_f2fs_check_dentries (struct grub_f2fs_dir_iter_ctx *ctx)
-+{
-+  struct grub_fshelp_node *fdiro;
-+  int i;
-+
-+  for (i =3D 0; i < ctx->max;)
-+    {
-+      char *filename;
-+      enum grub_fshelp_filetype type =3D GRUB_FSHELP_UNKNOWN;
-+      enum FILE_TYPE ftype;
-+      int name_len;
-+      int ret;
-+
-+      if (grub_f2fs_test_bit_le (i, ctx->bitmap) =3D=3D 0)
-+        {
-+          i++;
-+          continue;
-+        }
-+
-+      ftype =3D ctx->dentry[i].file_type;
-+      name_len =3D grub_le_to_cpu16 (ctx->dentry[i].name_len);
-+      filename =3D grub_malloc (name_len + 1);
-+      if (!filename)
-+        return 0;
-+
-+      grub_memcpy (filename, ctx->filename[i], name_len);
-+      filename[name_len] =3D 0;
-+
-+      fdiro =3D grub_malloc (sizeof (struct grub_fshelp_node));
-+      if (!fdiro)
-+        {
-+          grub_free(filename);
-+          return 0;
-+        }
-+
-+      if (ftype =3D=3D F2FS_FT_DIR)
-+        type =3D GRUB_FSHELP_DIR;
-+      else if (ftype =3D=3D F2FS_FT_SYMLINK)
-+        type =3D GRUB_FSHELP_SYMLINK;
-+      else if (ftype =3D=3D F2FS_FT_REG_FILE)
-+        type =3D GRUB_FSHELP_REG;
-+
-+      fdiro->data =3D ctx->data;
-+      fdiro->ino =3D grub_le_to_cpu32 (ctx->dentry[i].ino);
-+      fdiro->inode_read =3D 0;
-+
-+      ret =3D ctx->hook (filename, type, fdiro, ctx->hook_data);
-+      grub_free(filename);
-+      if (ret)
-+        return 1;
-+
-+      i +=3D (name_len + F2FS_SLOT_LEN - 1) / F2FS_SLOT_LEN;
-+    }
-+    return 0;
-+}
-+
-+static int
-+grub_f2fs_iterate_inline_dir (struct grub_f2fs_inode *dir,
-+	struct grub_f2fs_dir_iter_ctx *ctx)
-+{
-+  struct grub_f2fs_inline_dentry *de_blk;
-+
-+  de_blk =3D (struct grub_f2fs_inline_dentry *) __inline_addr (dir);
-+
-+  ctx->bitmap =3D de_blk->dentry_bitmap;
-+  ctx->dentry =3D de_blk->dentry;
-+  ctx->filename =3D de_blk->filename;
-+  ctx->max =3D NR_INLINE_DENTRY;
-+
-+  return grub_f2fs_check_dentries (ctx);
-+}
-+
-+static int
-+grub_f2fs_iterate_dir (grub_fshelp_node_t dir,
-+	grub_fshelp_iterate_dir_hook_t hook, void *hook_data)
-+{
-+  struct grub_fshelp_node *diro =3D (struct grub_fshelp_node *) dir;
-+  struct grub_f2fs_inode *inode;
-+  struct grub_f2fs_dir_iter_ctx ctx =3D {
-+    .data =3D diro->data,
-+    .hook =3D hook,
-+    .hook_data =3D hook_data
-+  };
-+  grub_off_t fpos =3D 0;
-+
-+  if (!diro->inode_read)
-+    {
-+      grub_f2fs_read_node (diro->data, diro->ino, &diro->inode);
-+      if (grub_errno)
-+	return 0;
-+    }
-+
-+  inode =3D &diro->inode.i;
-+
-+  if (inode->i_inline & F2FS_INLINE_DENTRY)
-+    return grub_f2fs_iterate_inline_dir (inode, &ctx);
-+
-+  while (fpos < grub_f2fs_file_size (inode))
-+    {
-+      struct grub_f2fs_dentry_block *de_blk;
-+      char *buf;
-+      int ret;
-+
-+      buf =3D grub_zalloc (F2FS_BLKSIZE);
-+      if (!buf)
-+        return 0;
-+
-+      grub_f2fs_read_file (diro, 0, 0, fpos, F2FS_BLKSIZE, buf);
-+      if (grub_errno)
-+        {
-+          grub_free (buf);
-+          return 0;
-+        }
-+
-+      de_blk =3D (struct grub_f2fs_dentry_block *) buf;
-+
-+      ctx.bitmap =3D de_blk->dentry_bitmap;
-+      ctx.dentry =3D de_blk->dentry;
-+      ctx.filename =3D de_blk->filename;
-+      ctx.max =3D NR_DENTRY_IN_BLOCK;
-+
-+      ret =3D grub_f2fs_check_dentries (&ctx);
-+      grub_free (buf);
-+      if (ret)
-+        return 1;
-+
-+      fpos +=3D F2FS_BLKSIZE;
-+    }
-+  return 0;
-+}
-+
-+static int
-+grub_f2fs_dir_iter (const char *filename, enum grub_fshelp_filetype file=
-type,
-+	      grub_fshelp_node_t node, void *data)
-+{
-+  struct grub_f2fs_dir_ctx *ctx =3D data;
-+  struct grub_dirhook_info info;
-+
-+  grub_memset (&info, 0, sizeof (info));
-+  if (!node->inode_read)
-+    {
-+      grub_f2fs_read_node (ctx->data, node->ino, &node->inode);
-+      if (!grub_errno)
-+        node->inode_read =3D 1;
-+      grub_errno =3D GRUB_ERR_NONE;
-+    }
-+  if (node->inode_read)
-+    {
-+      info.mtimeset =3D 1;
-+      info.mtime =3D grub_le_to_cpu64 (node->inode.i.i_mtime);
-+    }
-+
-+  info.dir =3D ((filetype & GRUB_FSHELP_TYPE_MASK) =3D=3D GRUB_FSHELP_DI=
-R);
-+  grub_free (node);
-+  return ctx->hook (filename, &info, ctx->hook_data);
-+}
-+
-+static grub_err_t
-+grub_f2fs_dir (grub_device_t device, const char *path,
-+	grub_fs_dir_hook_t hook, void *hook_data)
-+{
-+  struct grub_f2fs_dir_ctx ctx =3D {
-+    .hook =3D hook,
-+    .hook_data =3D hook_data
-+  };
-+  struct grub_fshelp_node *fdiro =3D 0;
-+
-+  grub_dl_ref (my_mod);
-+
-+  ctx.data =3D grub_f2fs_mount (device->disk);
-+  if (!ctx.data)
-+    goto fail;
-+
-+  grub_fshelp_find_file (path, &ctx.data->diropen, &fdiro,
-+		grub_f2fs_iterate_dir, grub_f2fs_read_symlink,
-+		GRUB_FSHELP_DIR);
-+  if (grub_errno)
-+    goto fail;
-+
-+  grub_f2fs_iterate_dir (fdiro, grub_f2fs_dir_iter, &ctx);
-+
-+fail:
-+  if (fdiro !=3D &ctx.data->diropen)
-+    grub_free (fdiro);
-+ grub_free (ctx.data);
-+ grub_dl_unref (my_mod);
-+ return grub_errno;
-+}
-+
-+
-+/* Open a file named NAME and initialize FILE.  */
-+static grub_err_t
-+grub_f2fs_open (struct grub_file *file, const char *name)
-+{
-+  struct grub_f2fs_data *data =3D NULL;
-+  struct grub_fshelp_node *fdiro =3D 0;
-+
-+  grub_dl_ref (my_mod);
-+
-+  data =3D grub_f2fs_mount (file->device->disk);
-+  if (!data)
-+    goto fail;
-+
-+  grub_fshelp_find_file (name, &data->diropen, &fdiro,
-+			grub_f2fs_iterate_dir, grub_f2fs_read_symlink,
-+			GRUB_FSHELP_REG);
-+  if (grub_errno)
-+    goto fail;
-+
-+  if (!fdiro->inode_read)
-+    {
-+      grub_f2fs_read_node (data, fdiro->ino, &fdiro->inode);
-+      if (grub_errno)
-+	goto fail;
-+    }
-+
-+  grub_memcpy (data->inode, &fdiro->inode, sizeof (*data->inode));
-+  grub_free (fdiro);
-+
-+  file->size =3D grub_f2fs_file_size (&(data->inode->i));
-+  file->data =3D data;
-+  file->offset =3D 0;
-+
-+  return 0;
-+
-+fail:
-+  if (fdiro !=3D &data->diropen)
-+    grub_free (fdiro);
-+  grub_free (data);
-+
-+  grub_dl_unref (my_mod);
-+
-+  return grub_errno;
-+}
-+
-+static grub_ssize_t
-+grub_f2fs_read (grub_file_t file, char *buf, grub_size_t len)
-+{
-+  struct grub_f2fs_data *data =3D (struct grub_f2fs_data *) file->data;
-+
-+  return grub_f2fs_read_file (&data->diropen,
-+		file->read_hook, file->read_hook_data,
-+		file->offset, len, buf);
-+}
-+
-+static grub_err_t
-+grub_f2fs_close (grub_file_t file)
-+{
-+  struct grub_f2fs_data *data =3D (struct grub_f2fs_data *) file->data;
-+
-+  grub_free (data);
-+
-+  grub_dl_unref (my_mod);
-+
-+  return GRUB_ERR_NONE;
-+}
-+
-+static grub_uint8_t *
-+grub_f2fs_utf16_to_utf8 (grub_uint16_t *in_buf_le)
-+{
-+  grub_uint16_t in_buf[MAX_VOLUME_NAME];
-+  grub_uint8_t *out_buf;
-+  int len =3D 0;
-+
-+  out_buf =3D grub_malloc (MAX_VOLUME_NAME * GRUB_MAX_UTF8_PER_UTF16 + 1=
-);
-+  if (!out_buf)
-+    return NULL;
-+
-+  while (*in_buf_le !=3D 0 && len < MAX_VOLUME_NAME) {
-+    in_buf[len] =3D grub_le_to_cpu16 (in_buf_le[len]);
-+    len++;
-+  }
-+
-+  *grub_utf16_to_utf8 (out_buf, in_buf, len) =3D '\0';
-+  return out_buf;
-+}
-+
-+static grub_err_t
-+grub_f2fs_label (grub_device_t device, char **label)
-+{
-+  struct grub_f2fs_data *data;
-+  grub_disk_t disk =3D device->disk;
-+
-+  grub_dl_ref (my_mod);
-+
-+  data =3D grub_f2fs_mount (disk);
-+  if (data)
-+    *label =3D (char *) grub_f2fs_utf16_to_utf8 (data->sblock.volume_nam=
-e);
-+  else
-+    *label =3D NULL;
-+
-+  grub_free (data);
-+  grub_dl_unref (my_mod);
-+  return grub_errno;
-+}
-+
-+static grub_err_t
-+grub_f2fs_uuid (grub_device_t device, char **uuid)
-+{
-+  struct grub_f2fs_data *data;
-+  grub_disk_t disk =3D device->disk;
-+
-+  grub_dl_ref (my_mod);
-+
-+  data =3D grub_f2fs_mount (disk);
-+  if (data)
-+    {
-+      *uuid =3D
-+	grub_xasprintf
-+	("%02x%02x%02x%02x-%02x%02x-%02x%02x-%02x%02x-%02x%02x%02x%02x%02x%02x"=
-,
-+		data->sblock.uuid[0], data->sblock.uuid[1],
-+		data->sblock.uuid[2], data->sblock.uuid[3],
-+		data->sblock.uuid[4], data->sblock.uuid[5],
-+		data->sblock.uuid[6], data->sblock.uuid[7],
-+		data->sblock.uuid[8], data->sblock.uuid[9],
-+		data->sblock.uuid[10], data->sblock.uuid[11],
-+		data->sblock.uuid[12], data->sblock.uuid[13],
-+		data->sblock.uuid[14], data->sblock.uuid[15]);
-+    }
-+  else
-+    *uuid =3D NULL;
-+
-+  grub_free (data);
-+  grub_dl_unref (my_mod);
-+  return grub_errno;
-+}
-+
-+static struct grub_fs grub_f2fs_fs =3D {
-+  .name =3D "f2fs",
-+  .dir =3D grub_f2fs_dir,
-+  .open =3D grub_f2fs_open,
-+  .read =3D grub_f2fs_read,
-+  .close =3D grub_f2fs_close,
-+  .label =3D grub_f2fs_label,
-+  .uuid =3D grub_f2fs_uuid,
-+#ifdef GRUB_UTIL
-+  .reserved_first_sector =3D 1,
-+  .blocklist_install =3D 0,
-+#endif
-+  .next =3D 0
-+};
-+
-+GRUB_MOD_INIT (f2fs)
-+{
-+  grub_fs_register (&grub_f2fs_fs);
-+  my_mod =3D mod;
-+}
-+
-+GRUB_MOD_FINI (f2fs)
-+{
-+  grub_fs_unregister (&grub_f2fs_fs);
-+}
-diff --git a/po/exclude.pot b/po/exclude.pot
-index 0a9b215..816089c 100644
---- a/po/exclude.pot
-+++ b/po/exclude.pot
-@@ -1214,6 +1214,7 @@ msgstr ""
-=20
- #: grub-core/commands/xnu_uuid.c:75 grub-core/fs/jfs.c:924
- #: grub-core/fs/nilfs2.c:1135
-+#: grub-core/fs/f2fs.c:1259
- #, c-format
- msgid "%02x%02x%02x%02x-%02x%02x-%02x%02x-%02x%02x-%02x%02x%02x%02x%02x%=
-02x"
- msgstr ""
-diff --git a/tests/f2fs_test.in b/tests/f2fs_test.in
-new file mode 100644
-index 0000000..1ea77c8
---- /dev/null
-+++ b/tests/f2fs_test.in
-@@ -0,0 +1,19 @@
-+#!/bin/sh
-+
-+set -e
-+
-+if [ "x$EUID" =3D "x" ] ; then
-+ EUID=3D`id -u`
-+fi
-+
-+if [ "$EUID" !=3D 0 ] ; then
-+ exit 77
-+fi
-+
-+if ! which mkfs.f2fs >/dev/null 2>&1; then
-+ echo "mkfs.f2fs not installed; cannot test f2fs."
-+ exit 77
-+fi
-+
-+
-+"@builddir@/grub-fs-tester" f2fs
-diff --git a/tests/util/grub-fs-tester.in b/tests/util/grub-fs-tester.in
-index 424de22..e3e4109 100644
---- a/tests/util/grub-fs-tester.in
-+++ b/tests/util/grub-fs-tester.in
-@@ -142,7 +142,7 @@ for ((LOGSECSIZE=3DMINLOGSECSIZE;LOGSECSIZE<=3DMAXLOG=
-SECSIZE;LOGSECSIZE=3DLOGSECSIZE +
- 	xsquash*)
- 	    MINBLKSIZE=3D4096
- 	    MAXBLKSIZE=3D1048576;;
--	xxfs)
-+	xxfs|xf2fs)
- 	    MINBLKSIZE=3D$SECSIZE
- 		# OS Limitation: GNU/Linux doesn't accept > 4096
- 	    MAXBLKSIZE=3D4096;;
-@@ -265,6 +265,10 @@ for ((LOGSECSIZE=3DMINLOGSECSIZE;LOGSECSIZE<=3DMAXLO=
-GSECSIZE;LOGSECSIZE=3DLOGSECSIZE +
- 		x"btrfs"*)
- 		    FSLABEL=3D"grub_;/test=C3=A9=F0=AF=A6=9B=F0=AF=A6=9D=F0=9F=98=81=D0=
-=BA=D0=B8=D1=80=D0=B8=D1=82i urewfceniuewruevrewnuuireurevueurnievrewfner=
-fcnevirivinrewvnirewnivrewiuvcrewvnuewvrrrewniuerwreiuviurewiuviurewnuvew=
-nvrenurnunuvrevuurerejiremvreijnvcreivire nverivnreivrevnureiorfnfrvoeoir=
-oireoireoifrefoieroifoireoif";;
-=20
-+	    # FS LIMITATION: f2fs label is at most 512 UTF-16 chars
-+		x"f2fs")
-+		    FSLABEL=3D"grub_;/test=C3=A9=E4=8F=8C=E4=90=93=E4=8F=95=D0=BA=D0=B8=
-=D1=80=D0=B8=D1=82iurewfceniuewruewnuuireurevueurnievrewfnerfcnevirivinre=
-wvnirewnivrewiuvcrewvnuewvrrrewniuerwreiuviurewiuviurewnuvewnvrenurnunuvr=
-evuurerejiremvreijnvvcreivire nverivnreivrevnureiorfnfrvoeoiroireoireoifr=
-efoieroifoirvcreivire nverivnreivrevnureiorfnfrvoeoiroireoireoifrefoieroi=
-foircreivire nverivnreivrevnureiorfnfrvoeoiroireoireoifrefoieroifoireoifo=
-iq";;
-+
- 	    # FS LIMITATION: exfat is at most 15 UTF-16 chars
- 		x"exfat")
- 		    FSLABEL=3D"g=C3=A9=D1=82 ;/=F0=AF=A6=9B=F0=AF=A6=9D=F0=9F=98=81=D0=
-=BA=D0=B8=D1=80";;
-@@ -474,7 +478,7 @@ for ((LOGSECSIZE=3DMINLOGSECSIZE;LOGSECSIZE<=3DMAXLOG=
-SECSIZE;LOGSECSIZE=3DLOGSECSIZE +
- 	    # FIXME: Not sure about BtrFS, NTFS, JFS, AFS, UDF and SFS. Check i=
-t.
- 	# FS LIMITATION: as far as I know those FS don't store their last modif=
-ication date.
- 		x"jfs_caseins" | x"jfs" | x"xfs" | x"xfs_crc" | x"btrfs"* | x"reiserfs=
-_old" | x"reiserfs" \
--		    | x"bfs" | x"afs" \
-+		    | x"bfs" | x"afs" | x"f2fs" \
- 		    | x"tarfs" | x"cpio_"* | x"minix" | x"minix2" \
- 		    | x"minix3" | x"ntfs"* | x"udf" | x"sfs"*)
- 		    NOFSTIME=3Dy;;
-@@ -753,6 +757,8 @@ for ((LOGSECSIZE=3DMINLOGSECSIZE;LOGSECSIZE<=3DMAXLOG=
-SECSIZE;LOGSECSIZE=3DLOGSECSIZE +
- 		    MOUNTDEVICE=3D"/dev/mapper/grub_test-testvol"
- 		    MOUNTFS=3Dext2
- 		    "mkfs.ext2" -L "$FSLABEL" -q "${MOUNTDEVICE}"  ;;
-+		xf2fs)
-+		    "mkfs.f2fs" -l "$FSLABEL" -q "${LODEVICES[0]}" ;;
- 		xnilfs2)
- 		    "mkfs.nilfs2" -L "$FSLABEL" -b $BLKSIZE  -q "${LODEVICES[0]}" ;;
- 		xext2_old)
---=20
-2.6.3
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v2
 
+iF4EAREKAAYFAlaTtuwACgkQmBXlbbo5nOt5ygD/Zp0fokZFu9g7272Tlk3Bzgwp
+rtUHqoKoE06czA4ifFAA/RADY6WyHJW27ILxQQmAOts5/s9tAgwSwlHRrAGj6Txk
+=F/WN
+-----END PGP SIGNATURE-----
+
+--Nn4JTVxTuoXnoOiamf4nUCH2VWqGQ0CRe--
 
