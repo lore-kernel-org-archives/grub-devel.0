@@ -1,54 +1,52 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aIk7Z-0002Pb-SS
-	for mharc-grub-devel@gnu.org; Mon, 11 Jan 2016 16:35:25 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:50967)
+	id 1aJKIK-0003gF-CC
+	for mharc-grub-devel@gnu.org; Wed, 13 Jan 2016 07:12:56 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:42149)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1aIk7X-0002PR-O4
-	for grub-devel@gnu.org; Mon, 11 Jan 2016 16:35:24 -0500
+	(envelope-from <ypid@riseup.net>) id 1aJKIG-0003g1-Ve
+	for grub-devel@gnu.org; Wed, 13 Jan 2016 07:12:54 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1aIk7S-0004pn-LC
-	for grub-devel@gnu.org; Mon, 11 Jan 2016 16:35:23 -0500
-Received: from mail-lb0-x235.google.com ([2a00:1450:4010:c04::235]:34732)
+	(envelope-from <ypid@riseup.net>) id 1aJKIC-0007Vl-RN
+	for grub-devel@gnu.org; Wed, 13 Jan 2016 07:12:52 -0500
+Received: from mx1.riseup.net ([198.252.153.129]:33154)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1aIk7S-0004os-9T
-	for grub-devel@gnu.org; Mon, 11 Jan 2016 16:35:18 -0500
-Received: by mail-lb0-x235.google.com with SMTP id cl12so44488822lbc.1
-	for <grub-devel@gnu.org>; Mon, 11 Jan 2016 13:35:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=subject:to:references:cc:from:message-id:date:user-agent
-	:mime-version:in-reply-to:content-type;
-	bh=eHe+OOUeadGKA1WcGmmjXUn1NucMeFjN0e8m3vKg4sM=;
-	b=Zqu/JWhEzrEsUnIjHViPi08iQvJ5k+a82+wWfzeslo95ieLjx2Iu9Kt54eFIpjgQIm
-	AmV+LVXAxYgGEQIc8bvY2i6YEujtUVVDK3v6VA+YanymIzuNj7V0jnY4jcCjX7GVCNmN
-	sADWXeeCi0QcjtKq9KiFnBGf/Qr0FjO/zfoRRx7lfrSlIYN52dyK1nxz/nBAbqoT4k9P
-	TENt3ekXGmhCDzPGINbZ+smu6RYTm/P3YN2zIibeIjLeToOuinAt+pA3Gn3Dfc2mQ2jk
-	brq7nt4wprXvwz15gAQ3SYc40PisGbDYupw1SAsmvS0gnPc+Q24+WX5CdUxrBVWD26V1
-	DVhg==
-X-Received: by 10.112.46.35 with SMTP id s3mr26848384lbm.115.1452548117305;
-	Mon, 11 Jan 2016 13:35:17 -0800 (PST)
-Received: from [192.168.1.41] (ppp91-76-25-247.pppoe.mtu-net.ru.
-	[91.76.25.247]) by smtp.gmail.com with ESMTPSA id
-	xo4sm16263061lbb.27.2016.01.11.13.35.15
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Mon, 11 Jan 2016 13:35:15 -0800 (PST)
-Subject: Re: [RFD] diskfilter stale RAID member detection vs. lazy scanning
-To: =?UTF-8?Q?Vladimir_'=cf=86-coder/phcoder'_Serbinenko?= <phcoder@gmail.com>
-References: <20150628210655.6dfdbd9a@opensuse.site>
-	<55A6A104.6060407@gmail.com> <20150716064201.0249fe57@opensuse.site>
-	<55A764E7.7060705@gmail.com>
-From: Andrei Borzenkov <arvidjaar@gmail.com>
-Message-ID: <56942012.6090206@gmail.com>
-Date: Tue, 12 Jan 2016 00:35:14 +0300
+	(envelope-from <ypid@riseup.net>) id 1aJKIB-0007VY-NE
+	for grub-devel@gnu.org; Wed, 13 Jan 2016 07:12:48 -0500
+Received: from piha.riseup.net (unknown [10.0.1.163])
+	(using TLSv1 with cipher ECDHE-RSA-AES256-SHA (256/256 bits))
+	(Client CN "*.riseup.net",
+	Issuer "COMODO RSA Domain Validation Secure Server CA" (verified OK))
+	by mx1.riseup.net (Postfix) with ESMTPS id 37D531A240D
+	for <grub-devel@gnu.org>; Wed, 13 Jan 2016 12:12:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=riseup.net; s=squak;
+	t=1452687166; bh=7N4BzdsV5QEx/EUZciutCk+xzlz52NNfWxGb7OIL5/4=;
+	h=Subject:To:References:From:Date:In-Reply-To:From;
+	b=T0XZ3NPOJjxhxu9T8ca4mn5ZMXBiiivAbYfl6xguy3bdoN4UO93S3LL4b53F6Hc7W
+	iVpVHTKLBPLFOigWMoU6R0PskMWPyMQpx9moGqvklLYb4O8pGZtJzLg4K5PAB/DJr5
+	ju8tdOD4uGnjcT5jYXwVzULsrtPYLJm7DYjJX1xk=
+Received: from [127.0.0.1] (localhost [127.0.0.1]) (Authenticated sender: ypid)
+	with ESMTPSA id 886431C033C
+Subject: Re: [PATCH] Allow to add/change menu entry class defaults.
+To: grub-devel@gnu.org
+References: <567969EB.1090109@riseup.net>
+	<CAA91j0XxsdOXj1BrHPPYHNGoDrqy7eW3irtjfbn2MSZ61zWk6w@mail.gmail.com>
+	<567B0A0A.2050804@riseup.net>
+	<CAA91j0XwJoY0KtQAJiu2xpWzDd7r-ud8KpVj4oo-d3VQzHAxBQ@mail.gmail.com>
+	<567F03CE.9050007@riseup.net> <568019E8.2040301@gmail.com>
+	<56804D9F.20705@riseup.net>
+From: Robin Schneider <ypid@riseup.net>
+Message-ID: <56963F38.6000508@riseup.net>
+Date: Wed, 13 Jan 2016 13:12:40 +0100
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
-	Thunderbird/38.4.0
+	Icedove/38.5.0
 MIME-Version: 1.0
-In-Reply-To: <55A764E7.7060705@gmail.com>
-Content-Type: multipart/signed; micalg=pgp-sha1;
-	protocol="application/pgp-signature";
-	boundary="kW59OlanRJorAKVWUcxKP0XsvTxibiqnC"
+In-Reply-To: <56804D9F.20705@riseup.net>
+Content-Type: text/plain; charset=windows-1252
+X-Virus-Scanned: clamav-milter 0.98.7 at mx1.riseup.net
+X-Virus-Status: Clean
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2a00:1450:4010:c04::235
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
+X-Received-From: 198.252.153.129
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -61,124 +59,115 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 11 Jan 2016 21:35:24 -0000
+X-List-Received-Date: Wed, 13 Jan 2016 12:12:55 -0000
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---kW59OlanRJorAKVWUcxKP0XsvTxibiqnC
-Content-Type: multipart/mixed;
- boundary="------------080504050308070405010209"
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
 
-This is a multi-part message in MIME format.
---------------080504050308070405010209
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-
-16.07.2015 11:01, Vladimir '=CF=86-coder/phcoder' Serbinenko =D0=BF=D0=B8=
-=D1=88=D0=B5=D1=82:
-> On 16.07.2015 05:42, Andrei Borzenkov wrote:
->> =D0=92 Wed, 15 Jul 2015 20:05:56 +0200
->> Vladimir '=CF=86-coder/phcoder' Serbinenko <phcoder@gmail.com> =D0=BF=D0=
-=B8=D1=88=D0=B5=D1=82:
->>
->>> On 28.06.2015 20:06, Andrei Borzenkov wrote:
->>>> I was looking at implementing detection of outdated RAID members.
->>>> Unfortunately it appears to be fundamentally incompatible with lazy
->>>> scanning as implemented currently by GRUB. We simply cannot stop
->>>> scanning for other copies of metadata once "enough" was seen. Becaus=
-e
->>>> any other disk may contain more actual copy which invalidates
->>>> everything seen up to this point.
->>>>
->>>> So basically either we officially admit that GRUB is not able to det=
-ect
->>>> stale members or we drop lazy scanning.
->>>>
->>>> Comments, ideas?
->>>>
->>> We don't need to see all disks to decide that there is no staleness. =
-If
->>> you have an array with N devices and you can lose at most K of them,
->>> then you can check for staleness after you have seen max(K+1, N-K)
->>> drives. Why?
->>>
->>
->> It's not the problem. The problem is what to do if you see disk with
->> generation N+1 after you assembled array with generation N. This can
->> mean that what we see is old copy and we should through it away and
->> start collecting new one. If I read Linux MD code correctly, that is
->> what it actually does. And this means we cannot stop scanning even
->> after array is complete.
->>
-> While it's true that it's possible that all the members we have seen ar=
-e
-> stale, it shouldn't be common and it's not the biggest problem. Biggest=
-
-> problem is inconsistency.
-> We can never guarantee of having seen all the disks as they may not be
-> eeven visible through firmware but it shouldn't stop us from fixing the=
-
-> inconsistency problem.
->> Extreme example is three-pieces mirror where each piece is actually
->> perfectly valid and usable by itself so losing two of them still means=
-
->> we can continue to work with remaining one.
->>
-> Mirrors get completely assembled in my patch.
+On 12/27/2015 09:44 PM, Robin Schneider wrote:
+> On 27.12.2015 18:03, Andrei Borzenkov wrote:
+>> 27.12.2015 00:17, Robin Schneider ?????:
+>>> I am sorry for the misunderstanding. I should have explained the=20
+>>> indention behind my patch a bit better then just linking to another
+>>> patch which makes use of the newly introduced variables by this patch=
+.
+>>>=20
+>>> My indented use case is to allow to add options like '--unrestricted'
+>>> or '--users "Jane"' to each menuentry generated by grub-mkconfig
+>>> without altering the scripts itself.
 >=20
+>> Oh, no, sorry. CLASS is for adding --class option and --class option i=
+s
+>> for defining icon used to represent menu entry. Please do not misuse i=
+t
+>> for something else.
+>=20
+> Sorry for that.
+>=20
+>> I try to understand possible use cases.
+>=20
+>> Please get a look at=20
+>> https://lists.gnu.org/archive/html/grub-devel/2015-05/msg00170.html
+>> thread. SUSE has actually implemented my suggestion. This gives us "al=
+l
+>> menu entries unrestricted" case.
+>=20
+> The patch suggested would not allow to overwrite icons via the --class
+> option. Otherwise it looks very similar to mine :)
+>=20
+>=20
+>> Do you really have situation where you need separate category of users
+>> that won't have access to CLI but will be the *only* users allowed to
+>> select non-default menu entry? Moreover, do you really need to allow
+>> different users to boot different categories of menu entries?
+>=20
+> I personally don=92t need either right now. The "all menu entries
+> unrestricted" thing is enough for me. But allowing to specify a user
+> instead of --unrestricted to all menu entries should not make this patc=
+h
+> more complected so I still would like to allow it. I attached an update=
+d
+> patch :)
+>=20
+> Although I don=92t need either of those features, I still think that th=
+ey can
+> be useful. For example, you want to use --unrestricted for the default
+> boot entry, but boot images like memtest+ (as packaged by Debian [1]) o=
+nly
+> for authenticated user(s). Another example would be when users put DBAN
+> into the boot menu :) (Sure, memtest+ and DBAN are not included in upst=
+ream
+> grub.d, but it should emphasize the point that it can make sense to
+> restrict based on type of bootable image/system).
+>=20
+> Another reason for restricting based on type might be if you have insta=
+lled
+> a distribution/OS (which is not the default entry), lets say windows, w=
+hich
+> the administrator thinks could be used to manipulate the GRUB or other=20
+> configuration on the system when booted thus restricting it with a
+> separate user (--users).
+>=20
+> [1]: https://packages.debian.org/jessie/memtest86+
+>=20
+> You can chose if you want to apply my updated/simplified patch, my
+> previous patch allowing restricts based on type or the patch from Micha=
+el
+> Chang (or none of the above :) ).
 
-I fixed trivial read error in case of raid1/raid10 (see attached patch).
-It works in naive testing. We need regression tests for stale data.
+Any updates?
 
---------------080504050308070405010209
-Content-Type: text/x-patch;
- name="0001-Fix-reading-from-RAID1-and-RAID10.patch"
-Content-Transfer-Encoding: quoted-printable
-Content-Disposition: attachment;
- filename="0001-Fix-reading-from-RAID1-and-RAID10.patch"
+>=20
+>>> BTW: The efi menuentry has the class 'windows'. Is that correct? My=20
+>>> patch assumes that this menuentry is indented for UEFI applications.
+>>>=20
+>=20
+>> Well, so far upstream os-prober only detects Windows on EFI. But yes,
+>> SUSE includes additional script.
+>=20
+>> See https://lists.gnu.org/archive/html/grub-devel/2015-12/msg00103.htm=
+l
+>> - does it address your concern?
+>=20
+> Yes. Looks good.
 
-=46rom 2611f7a1649e9564cf65b1312bd76e5f3feb3a3e Mon Sep 17 00:00:00 2001
-From: Andrei Borzenkov <arvidjaar@gmail.com>
-Date: Mon, 11 Jan 2016 23:41:13 +0300
-Subject: [PATCH] Fix reading from RAID1 and RAID10
-
-Need to set error if current disk is stale.
----
- grub-core/disk/diskfilter.c | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/grub-core/disk/diskfilter.c b/grub-core/disk/diskfilter.c
-index 7fea4c0..d779a0a 100644
---- a/grub-core/disk/diskfilter.c
-+++ b/grub-core/disk/diskfilter.c
-@@ -782,6 +782,9 @@ read_segment (struct grub_diskfilter_segment *seg, gr=
-ub_disk_addr_t sector,
- 				 && err !=3D GRUB_ERR_UNKNOWN_DEVICE)
- 			  return err;
- 		      }
-+		    else
-+		      err =3D GRUB_ERR_READ_ERROR;
-+
- 		    k++;
- 		    if (k =3D=3D seg->node_count)
- 		      k =3D 0;
---=20
-1.9.1
-
-
---------------080504050308070405010209--
-
---kW59OlanRJorAKVWUcxKP0XsvTxibiqnC
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
+- --=20
+Live long and prosper
+Robin `ypid` Schneider
 -----BEGIN PGP SIGNATURE-----
-Version: GnuPG v2.0.22 (GNU/Linux)
 
-iEYEARECAAYFAlaUIBIACgkQR6LMutpd94ycXgCgqhJGrdlbOz56VJ6MYJR646M+
-ZEoAoLVcQJ2llPbNRek9S73TD4cv6TdM
-=7NN3
+iQIcBAEBCgAGBQJWlj84AAoJEIb9mAu/GkD4FTsQAIdpf5d7Sd1c2aP+ONmeeS99
+5/uWy0xAAGE6Uck1ht2BN+NneX5o7AEAFC1ttGe7bOXJho7vz8A3/RQ2XN5tjjj1
+JXzuo5s85C9b5B/AMIW4y/H276Px5sMVNKv42tKuVQBGXU7vheyfQt27LpvpuzEq
+jqJrgPLbgGQBgyiImUTkWiQkF6fzxNlhXu96eymrqLlzR/XcEEox5cKqCgvjcm/V
+KfpUzyHtnkBSsFcjXLA+JjFc+IB53oMJouThhggUXPB4M/UQ8vJu7TC8ai2Cbvpg
+TRNIDTZ7GdSG/LcHYndNrcGhrhEnlbFTmoR86PJ7XtcfLhs4b8/mvbZlT178qK/i
+tBB0i8y+yD6YWeeB/A9sfzpcZPo9L90Ug5ipZuMQHwcLsJo+MHVCHGRHsrskSova
+6nve+iBYNLy0dEwxBTHpu5PK6hsjfS1kGzupzR9hSa1lbYFvQc+Gy4b8L7DS9AjC
+Cjb42b73BwI6gibMaq7W7wMk0v1R9ycOxO1/0qZ6+SiVfGtv/xG85qf6vOClxX4f
+kVCT+5kyunWuShCvFMgcI2jgajlg+ak1iyjm0bo4PGEd5kdMckXJddp4MKwc0SIH
+cvPTVQ1e429TT8w6KteDI58WiJJKb38l8nTomHku2bDV2Vspu2qdNo7UT47+yyGw
+tsF29ubKGH6uDSJbzog5
+=3DyyKo
 -----END PGP SIGNATURE-----
-
---kW59OlanRJorAKVWUcxKP0XsvTxibiqnC--
 
