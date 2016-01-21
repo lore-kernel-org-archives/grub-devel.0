@@ -1,45 +1,45 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aL72n-0007wM-Mj
-	for mharc-grub-devel@gnu.org; Mon, 18 Jan 2016 05:28:17 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:58578)
+	id 1aMKEI-0000ng-D9
+	for mharc-grub-devel@gnu.org; Thu, 21 Jan 2016 13:45:10 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:48549)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <prvs=818d0ce80=Ian.Campbell@citrix.com>)
-	id 1aL72l-0007vT-EY
-	for grub-devel@gnu.org; Mon, 18 Jan 2016 05:28:16 -0500
+	(envelope-from <mark.rutland@arm.com>) id 1aMKEE-0000iV-UA
+	for grub-devel@gnu.org; Thu, 21 Jan 2016 13:45:08 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <prvs=818d0ce80=Ian.Campbell@citrix.com>)
-	id 1aL72h-00036v-DN
-	for grub-devel@gnu.org; Mon, 18 Jan 2016 05:28:15 -0500
-Received: from smtp.citrix.com ([66.165.176.89]:36191)
+	(envelope-from <mark.rutland@arm.com>) id 1aMKEB-0004r4-ON
+	for grub-devel@gnu.org; Thu, 21 Jan 2016 13:45:06 -0500
+Received: from foss.arm.com ([217.140.101.70]:51286)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <prvs=818d0ce80=Ian.Campbell@citrix.com>)
-	id 1aL72h-00036c-8m
-	for grub-devel@gnu.org; Mon, 18 Jan 2016 05:28:11 -0500
-X-IronPort-AV: E=Sophos;i="5.22,312,1449532800"; d="scan'208";a="325847954"
-Message-ID: <1453112888.6020.109.camel@citrix.com>
-Subject: Re: [Xen-devel] Uniform commands for booting xen
-From: Ian Campbell <ian.campbell@citrix.com>
-To: Vladimir =?UTF-8?Q?=27=CF=86-coder/phcoder=27?= Serbinenko
-	<phcoder@gmail.com>, Andrei Borzenkov <arvidjaar@gmail.com>, "The
-	development of GNU GRUB" <grub-devel@gnu.org>
-Date: Mon, 18 Jan 2016 10:28:08 +0000
-In-Reply-To: <5693B6E6.9030903@gmail.com>
-References: <56449726.8090707@gmail.com>
-	<5644C1F502000078000B455F@prv-mh.provo.novell.com>
-	<1447348140.18450.92.camel@citrix.com>
-	<5645A3E802000078000B495A@prv-mh.provo.novell.com>
-	<CAA91j0Wz++uchzCDwDEPBSf+k2kYy7iMEuPJfWBSap-ZQq_X2A@mail.gmail.com>
-	<1447408236.18450.117.camel@citrix.com> <5693B6E6.9030903@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-X-Mailer: Evolution 3.18.2-1 
+	(envelope-from <mark.rutland@arm.com>) id 1aMKEB-0004pW-HC
+	for grub-devel@gnu.org; Thu, 21 Jan 2016 13:45:03 -0500
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.72.51.249])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 5D6D73A8;
+	Thu, 21 Jan 2016 10:37:21 -0800 (PST)
+Received: from leverpostej (usa-sjc-imap-foss1.foss.arm.com [10.72.51.249])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id CBBAE3F529;
+	Thu, 21 Jan 2016 10:37:59 -0800 (PST)
+Date: Thu, 21 Jan 2016 18:37:37 +0000
+From: Mark Rutland <mark.rutland@arm.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: [PATCH][WiP] native DHCPv4 support in net_bootp
+Message-ID: <20160121183737.GI2581@leverpostej>
+References: <EEEB59C9688B214382E250B0063276B96CEE43@ORSMSX102.amr.corp.intel.com>
+	<55FB8A5F.6040404@gmail.com>
+	<EEEB59C9688B214382E250B0063276B96CF050@ORSMSX102.amr.corp.intel.com>
+	<561DF29D.70702@gmail.com>
+	<EEEB59C9688B214382E250B0063276B96EEFB8@ORSMSX102.amr.corp.intel.com>
+	<561E990D.90205@gmail.com>
+	<EEEB59C9688B214382E250B0063276B96EF03B@ORSMSX102.amr.corp.intel.com>
+	<561EB696.5070909@gmail.com> <569BB641.4040609@gmail.com>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <569BB641.4040609@gmail.com>
+User-Agent: Mutt/1.5.21 (2010-09-15)
 Content-Transfer-Encoding: quoted-printable
-X-DLP: MIA1
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 66.165.176.89
-Cc: Jan Beulich <JBeulich@suse.com>,
-	"xen-devel@lists.xen.org" <xen-devel@lists.xen.org>
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 217.140.101.70
+Cc: "Rivard, Matthew T" <matthew.t.rivard@intel.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -52,73 +52,93 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 18 Jan 2016 10:28:16 -0000
+X-List-Received-Date: Thu, 21 Jan 2016 18:45:08 -0000
 
-On Mon, 2016-01-11 at 15:06 +0100, Vladimir '=CF=86-coder/phcoder' Serbinen=
-ko
-wrote:
-> On 13.11.2015 10:50, Ian Campbell wrote:
-> > On Fri, 2015-11-13 at 12:04 +0300, Andrei Borzenkov wrote:
-> > > > How do you express modules other than kernel+initrd in that
-> > > > scheme, without grub needing to be aware of any new addition we
-> > > > may find necessary going forward?
-> > > >=20
-> > >=20
-> > > Are modules used by Xen self-identifying? Is it enough to simply pass
-> > > Xen kernel list of binary blobs or Xen kernel must be told what these
-> > > binary blobs are? If they are self identifying, why arm needs to be
-> > > passed module type in the first place?
+Hi,
+
+Thank you for putting this together!
+
+On Sun, Jan 17, 2016 at 06:41:53PM +0300, Andrei Borzenkov wrote:
+> 14.10.2015 23:09, Andrei Borzenkov =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
+> > 14.10.2015 21:09, Rivard, Matthew T =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
+> >> Just going by these definitions of bootp and dhcp here:
+> >> https://technet.microsoft.com/en-us/library/cc781243%28v=3Dws.10%29.=
+aspx
+> >>
+> >> The net_bootp only works with a bootp enabled scope on the dhcp serv=
+er
+> >> after chaining from iPXE to grub2.   Without a "bootp" scope setup o=
+n
+> >> the dhcp, calling net_bootp on the adapter fails to get an IP addres=
+s.
+> >>
+> >> So, I guess I could more clearly word that the bootp protocol works
+> >> when calling net_bootp, but standard dhcp isn't.
+> >>
 > >=20
-> > At first Xen/ARM required the bootloader to identify, but that was
-> > since
-> > identified as causing madness and fixed by having Xen/ARM do as Xen/x86
-> > does and figure things out for itself, but I failed to communicate this
-> > clearly and things got implemented on the grub side under the old
-> > assumptions.
+> > Hmm ... you are right; we are actually doing BOOTP here, not DHCP.
 > >=20
-> This changes a lot. This removes most of hurdles towards uniformity. Are
-> you ok with replacing xen_kernel/xen_xsm/... with just xen_module and
-> dropping type altogether?
+>=20
+> This patch adds support for native DHCPv4 and removes requirement for
+> BOOTP compatibility support in DHCP server.
+>=20
+> This is work in progress, but this works for me in test environment.
 
-So ending up with xen_hypervisor followed by one or more xen_module lines?
-That's fine with me. This bit:
+I haven't delved into the code, but FWIW, this also works for me in my
+BOOTP-free work environment on an AArch64 host:
 
-@@ -203,15 +155,11 @@ prepare_xen_module_params (struct xen_boot_binary *mo=
-dule, void *xen_boot_fdt)
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0grub_fdt_add_subnode (xen_boot_fd=
-t, chosen_node, module_name);
-=C2=A0
-=C2=A0=C2=A0=C2=A0retval =3D grub_fdt_set_prop (xen_boot_fdt, module_node, =
-"compatible",
--=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0module->node_info.compat_string,
--=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0(grub_uint32_t) module->
--=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0node_info.compat_string_size);
-+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0"deprecated", sizeof("deprecated") - 1);
+grub> insmod efinet
+grub> net_ls_cards
+efinet1 00:00:1a:1b:9d:9a
+efinet0 00:00:1a:1b:9d:99
+grub> net_bootp efinet0
+grub> insmod tftp
+grub> set net_default_server=3D10.1.205.151
+grub> linux (tftp)/Image
+grub> boot
+EFI stub: Booting Linux Kernel...
+EFI stub: Using DTB from configuration table
+EFI stub: Exiting boot services and installing virtual address map...
+Booting Linux on physical CPU 0x0
+Initializing cgroup subsys cpu
+Linux version 4.4.0-rc3+ (mark@leverpostej) (gcc version 5.1.1 20150608 (=
+Linaro GCC 5.1-2015.08) ) #63 SMP PREEMPT Mon Jan 18 10:20:30 GMT 2016
+....
 
-Seems to be changing the compatibility string of hte node to "deprecated",
-which isn't right (or at least won't work). The nodes still need to be
-identified as being modules per=C2=A0http://xenbits.xen.org/docs/unstable/m=
-isc/a
-rm/device-tree/booting.txt=C2=A0that means=C2=A0"multiboot,module" (or if y=
-ou insist
-"xen,multiboot-module").
+I have not tested BOOTP as I do not have a BOOTP server to hand.
 
-> Do you think that it makes sense to have xen_initrd in order to have
-> in-memory initrd concatenation like baremetal counterpart? In either
-> case we can add it later. I'd rather not have a command than to change
-> its meaning later.
+I'd like to be able to net-boot a number of development machines that I a=
+m in
+charge of. However, as I'm not in charge of the network I cannot use PXE,=
+ and
+our DHCP servers do not implement BOOTP.
 
-If it is useful on baremetal (and I can see that it would be) then I think
-it would be useful on Xen too.
+Having DHCP support would be incredibly useful for being able to net-boot
+boards in a standard manner while not having full control over the networ=
+k.
 
-Ian.
+> Patch changes net_bootp to implement full DHCP transaction. it still
+> /should/ work with BOOTP pure server (untested, I do not have one). It
+> also re-implements option processing to support overloaded fields and
+> consolidates it in one place.
+>=20
+> What is currently not implemented
+>=20
+> - per interface, per transaction stage retransmit timer. Will be done.
+>=20
+> - DHCP server selection. We take first DHCPOFFER or BOOTPREPLY. No plan=
+s
+> to implement.
+>=20
+> - DHCP option concatenation (RFC3396). I do not expect to hit it in rea=
+l
+> life; could be implemented relatively easy if needed.
+>=20
+> - client identifier (RFC6842). I do not expect to hit it in real life;
+> could be added easily if needed.
 
+The above sounds fine for my purposes.
+
+Thanks,
+Mark.
 
