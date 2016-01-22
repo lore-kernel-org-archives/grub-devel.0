@@ -1,45 +1,44 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aMKEI-0000ng-D9
-	for mharc-grub-devel@gnu.org; Thu, 21 Jan 2016 13:45:10 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:48549)
+	id 1aMRFU-0004q9-7E
+	for mharc-grub-devel@gnu.org; Thu, 21 Jan 2016 21:14:52 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:60251)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <mark.rutland@arm.com>) id 1aMKEE-0000iV-UA
-	for grub-devel@gnu.org; Thu, 21 Jan 2016 13:45:08 -0500
+	(envelope-from <cjwatson@ubuntu.com>) id 1aMRFS-0004py-FI
+	for grub-devel@gnu.org; Thu, 21 Jan 2016 21:14:51 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <mark.rutland@arm.com>) id 1aMKEB-0004r4-ON
-	for grub-devel@gnu.org; Thu, 21 Jan 2016 13:45:06 -0500
-Received: from foss.arm.com ([217.140.101.70]:51286)
+	(envelope-from <cjwatson@ubuntu.com>) id 1aMRFO-0005H3-FI
+	for grub-devel@gnu.org; Thu, 21 Jan 2016 21:14:50 -0500
+Received: from b.a.painless.aa.net.uk ([81.187.30.65]:35382)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <mark.rutland@arm.com>) id 1aMKEB-0004pW-HC
-	for grub-devel@gnu.org; Thu, 21 Jan 2016 13:45:03 -0500
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.72.51.249])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 5D6D73A8;
-	Thu, 21 Jan 2016 10:37:21 -0800 (PST)
-Received: from leverpostej (usa-sjc-imap-foss1.foss.arm.com [10.72.51.249])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id CBBAE3F529;
-	Thu, 21 Jan 2016 10:37:59 -0800 (PST)
-Date: Thu, 21 Jan 2016 18:37:37 +0000
-From: Mark Rutland <mark.rutland@arm.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH][WiP] native DHCPv4 support in net_bootp
-Message-ID: <20160121183737.GI2581@leverpostej>
-References: <EEEB59C9688B214382E250B0063276B96CEE43@ORSMSX102.amr.corp.intel.com>
-	<55FB8A5F.6040404@gmail.com>
-	<EEEB59C9688B214382E250B0063276B96CF050@ORSMSX102.amr.corp.intel.com>
-	<561DF29D.70702@gmail.com>
-	<EEEB59C9688B214382E250B0063276B96EEFB8@ORSMSX102.amr.corp.intel.com>
-	<561E990D.90205@gmail.com>
-	<EEEB59C9688B214382E250B0063276B96EF03B@ORSMSX102.amr.corp.intel.com>
-	<561EB696.5070909@gmail.com> <569BB641.4040609@gmail.com>
+	(envelope-from <cjwatson@ubuntu.com>) id 1aMRFO-0005Gz-9k
+	for grub-devel@gnu.org; Thu, 21 Jan 2016 21:14:46 -0500
+Received: from
+	3.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.4.1.b.e.2.f.f.b.0.b.8.0.1.0.0.2.ip6.arpa
+	([2001:8b0:bff2:eb14::3] helo=riva.pelham.vpn.ucam.org)
+	by a.painless.aa.net.uk with esmtps (TLSv1:AES128-SHA:128)
+	(Exim 4.77) (envelope-from <cjwatson@ubuntu.com>) id 1aMRFE-0005x8-4c
+	for grub-devel@gnu.org; Fri, 22 Jan 2016 02:14:43 +0000
+Received: from ns1.pelham.vpn.ucam.org ([172.20.153.2] helo=riva.ucam.org)
+	by riva.pelham.vpn.ucam.org with esmtps
+	(TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128) (Exim 4.84)
+	(envelope-from <cjwatson@ubuntu.com>) id 1aMRFC-0004ZD-Mg
+	for grub-devel@gnu.org; Fri, 22 Jan 2016 02:14:34 +0000
+Date: Fri, 22 Jan 2016 02:14:33 +0000
+From: Colin Watson <cjwatson@ubuntu.com>
+To: grub-devel@gnu.org
+Subject: Re: [PATCH] arm64: build with -mcmodel=large
+Message-ID: <20160122021433.GA17123@riva.ucam.org>
+References: <20151224041420.GA26276@riva.ucam.org>
+	<20151224042029.GC26276@riva.ucam.org>
+	<20151225181855.GU25034@bivouac.eciton.net>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <569BB641.4040609@gmail.com>
-User-Agent: Mutt/1.5.21 (2010-09-15)
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 217.140.101.70
-Cc: "Rivard, Matthew T" <matthew.t.rivard@intel.com>
+In-Reply-To: <20151225181855.GU25034@bivouac.eciton.net>
+User-Agent: Mutt/1.5.23 (2014-03-12)
+X-Painless-Spam-Score: 2.0
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6.x
+X-Received-From: 81.187.30.65
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -52,93 +51,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 21 Jan 2016 18:45:08 -0000
+X-List-Received-Date: Fri, 22 Jan 2016 02:14:51 -0000
 
-Hi,
+On Fri, Dec 25, 2015 at 06:18:55PM +0000, Leif Lindholm wrote:
+> So, it seems this toolchain generates the HI21/LO12 relocation combo:
+> - R_AARCH64_ADR_PREL_PG_HI21/R_AARCH64_ADR_PREL_PG_HI21_NC
+> - R_AARCH64_LDST16_ABS_LO12_NC
+> - R_AARCH64_LDST32_ABS_LO12_NC
+> - R_AARCH64_LDST64_ABS_LO12_NC
+> - R_AARCH64_LDST128_ABS_LO12_NC
+> 
+> So I'll implement support for these.
 
-Thank you for putting this together!
+I found a temporary workaround for this via
+https://bugs.launchpad.net/bugs/1533009, which refers to
+https://gcc.gnu.org/bugzilla/show_bug.cgi?id=63304; given that set of
+clues, I've confirmed that TARGET_CFLAGS='-Os
+-mpc-relative-literal-loads' fixes my build for the time being.
 
-On Sun, Jan 17, 2016 at 06:41:53PM +0300, Andrei Borzenkov wrote:
-> 14.10.2015 23:09, Andrei Borzenkov =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
-> > 14.10.2015 21:09, Rivard, Matthew T =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
-> >> Just going by these definitions of bootp and dhcp here:
-> >> https://technet.microsoft.com/en-us/library/cc781243%28v=3Dws.10%29.=
-aspx
-> >>
-> >> The net_bootp only works with a bootp enabled scope on the dhcp serv=
-er
-> >> after chaining from iPXE to grub2.   Without a "bootp" scope setup o=
-n
-> >> the dhcp, calling net_bootp on the adapter fails to get an IP addres=
-s.
-> >>
-> >> So, I guess I could more clearly word that the bootp protocol works
-> >> when calling net_bootp, but standard dhcp isn't.
-> >>
-> >=20
-> > Hmm ... you are right; we are actually doing BOOTP here, not DHCP.
-> >=20
->=20
-> This patch adds support for native DHCPv4 and removes requirement for
-> BOOTP compatibility support in DHCP server.
->=20
-> This is work in progress, but this works for me in test environment.
+This isn't necessarily a good solution for upstream, because only
+certain versions of GCC support it (although perhaps we could detect it
+in configure.ac until such time as appropriate relocation support is
+added?), but I'm mentioning it here in case any other distributors have
+the same problem.
 
-I haven't delved into the code, but FWIW, this also works for me in my
-BOOTP-free work environment on an AArch64 host:
-
-grub> insmod efinet
-grub> net_ls_cards
-efinet1 00:00:1a:1b:9d:9a
-efinet0 00:00:1a:1b:9d:99
-grub> net_bootp efinet0
-grub> insmod tftp
-grub> set net_default_server=3D10.1.205.151
-grub> linux (tftp)/Image
-grub> boot
-EFI stub: Booting Linux Kernel...
-EFI stub: Using DTB from configuration table
-EFI stub: Exiting boot services and installing virtual address map...
-Booting Linux on physical CPU 0x0
-Initializing cgroup subsys cpu
-Linux version 4.4.0-rc3+ (mark@leverpostej) (gcc version 5.1.1 20150608 (=
-Linaro GCC 5.1-2015.08) ) #63 SMP PREEMPT Mon Jan 18 10:20:30 GMT 2016
-....
-
-I have not tested BOOTP as I do not have a BOOTP server to hand.
-
-I'd like to be able to net-boot a number of development machines that I a=
-m in
-charge of. However, as I'm not in charge of the network I cannot use PXE,=
- and
-our DHCP servers do not implement BOOTP.
-
-Having DHCP support would be incredibly useful for being able to net-boot
-boards in a standard manner while not having full control over the networ=
-k.
-
-> Patch changes net_bootp to implement full DHCP transaction. it still
-> /should/ work with BOOTP pure server (untested, I do not have one). It
-> also re-implements option processing to support overloaded fields and
-> consolidates it in one place.
->=20
-> What is currently not implemented
->=20
-> - per interface, per transaction stage retransmit timer. Will be done.
->=20
-> - DHCP server selection. We take first DHCPOFFER or BOOTPREPLY. No plan=
-s
-> to implement.
->=20
-> - DHCP option concatenation (RFC3396). I do not expect to hit it in rea=
-l
-> life; could be implemented relatively easy if needed.
->=20
-> - client identifier (RFC6842). I do not expect to hit it in real life;
-> could be added easily if needed.
-
-The above sounds fine for my purposes.
-
-Thanks,
-Mark.
+-- 
+Colin Watson                                       [cjwatson@ubuntu.com]
 
