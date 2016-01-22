@@ -1,59 +1,68 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aMcaN-0002BA-6w
-	for mharc-grub-devel@gnu.org; Fri, 22 Jan 2016 09:21:11 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:59196)
+	id 1aMgDB-0004Hx-Hj
+	for mharc-grub-devel@gnu.org; Fri, 22 Jan 2016 13:13:29 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:55078)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <prvs=0829eaf00d=jbacik@fb.com>) id 1aMcaH-00029x-Od
-	for grub-devel@gnu.org; Fri, 22 Jan 2016 09:21:09 -0500
+	(envelope-from <phcoder@gmail.com>) id 1aMgD7-0004Fh-LT
+	for grub-devel@gnu.org; Fri, 22 Jan 2016 13:13:26 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <prvs=0829eaf00d=jbacik@fb.com>) id 1aMcaC-0002CX-P0
-	for grub-devel@gnu.org; Fri, 22 Jan 2016 09:21:05 -0500
-Received: from mx0b-00082601.pphosted.com ([67.231.153.30]:1035)
+	(envelope-from <phcoder@gmail.com>) id 1aMgD6-0007qA-BN
+	for grub-devel@gnu.org; Fri, 22 Jan 2016 13:13:25 -0500
+Received: from mail-wm0-x234.google.com ([2a00:1450:400c:c09::234]:34575)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <prvs=0829eaf00d=jbacik@fb.com>) id 1aMcaC-0002CQ-KM
-	for grub-devel@gnu.org; Fri, 22 Jan 2016 09:21:00 -0500
-Received: from pps.filterd (m0089730.ppops.net [127.0.0.1])
-	by m0089730.ppops.net (8.15.0.59/8.15.0.59) with SMTP id u0MEIuli023373;
-	Fri, 22 Jan 2016 06:20:58 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=fb.com;
-	h=subject : to : references
-	: from : message-id : date : mime-version : in-reply-to : content-type
-	: content-transfer-encoding; s=facebook;
-	bh=iMnjO8h96Qtaw4gd5dyipvbJEtPPGrh2unvVPnnsvlc=;
-	b=c+QKzsFMNS0QMWao4CbbXVv7yquabYrla/w2QShTs46fqv/nt8PNrZXMVAW4XzD742J/
-	tV1vl//YK+3TtyHaHpgStgsnilhcFt0LMyFwZhYUDuRO+btRWxYpSYsKzYjBCpUF6JT6
-	FhaxqYVbd9dSpXejFoNbI8bzqnePKNd4X3Q= 
-Received: from mail.thefacebook.com ([199.201.64.23])
-	by m0089730.ppops.net with ESMTP id 20k95wjxkf-1
-	(version=TLSv1/SSLv3 cipher=AES128-SHA bits=128 verify=NOT);
-	Fri, 22 Jan 2016 06:20:58 -0800
-Received: from localhost.localdomain (192.168.54.13) by mail.thefacebook.com
-	(192.168.16.22) with Microsoft SMTP Server (TLS) id 14.3.248.2;
-	Fri, 22 Jan 2016 06:20:55 -0800
-Subject: Re: [PATCH V2] net: fix ipv6 routing
-To: "=?UTF-8?Q?Vladimir_'=cf=86-coder/phcoder'_Serbinenko?="
-	<phcoder@gmail.com>,
-	The development of GNU GRUB <grub-devel@gnu.org>, <kernel-team@fb.com>
-References: <1440775489-21046-1-git-send-email-jbacik@fb.com>
-	<55FE817B.2020307@gmail.com> <56A22839.5030503@gmail.com>
-From: Josef Bacik <jbacik@fb.com>
-Message-ID: <56A23AC5.8040404@fb.com>
-Date: Fri, 22 Jan 2016 09:20:53 -0500
+	(envelope-from <phcoder@gmail.com>) id 1aMgD6-0007q5-4T
+	for grub-devel@gnu.org; Fri, 22 Jan 2016 13:13:24 -0500
+Received: by mail-wm0-x234.google.com with SMTP id u188so28625759wmu.1
+	for <grub-devel@gnu.org>; Fri, 22 Jan 2016 10:13:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=subject:to:references:from:message-id:date:user-agent:mime-version
+	:in-reply-to:content-type;
+	bh=juTg4ur7w0XCM2s8vQIMvRT/rNM3vugrX8ZGvvDn3Cc=;
+	b=w3Vut/jg5WfViMK83N0nIB7TBUrObVxGKrcgvS7n4M9XstrMswXbYW+UylF7pVSth9
+	l7wxex9awTwx3qKdduzDbt6r3O0RLkjsbV8VOv9EWvgrR1QgHhykCYNE4nrLTAdTSHyH
+	9Vutx1+8rXlWZOxzBnut+BEZlqrpJNSzp+00ePpkSqnJzhEh1qyl0auPtVq0EAerEmw2
+	5h9tjfFqtmbMuEAeVjC1sRCtM+OV8GnynP8Of77xG4xzcONVmo+/ERnTsljUM1EEuj9v
+	dqLYKK4wnzo4/8Pg7IGTB7XPg+pRO0HMQCvszGn+hsAPRuqWIo65lBNEPOEIQrI4xfs9
+	CVwQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20130820;
+	h=x-gm-message-state:subject:to:references:from:message-id:date
+	:user-agent:mime-version:in-reply-to:content-type;
+	bh=juTg4ur7w0XCM2s8vQIMvRT/rNM3vugrX8ZGvvDn3Cc=;
+	b=Irmm7JQCW755Y7HUcdA9/ARsb/TeprpeFldGptwOCF4s/H8+N7oK4pKFZyXfNkRBji
+	wTAhOsLwRpmf/KqKY5YLt7g5Bg9HqXp3qDV/4sx8mnTESKO8x8ORqkvtWbbfiajHvwY0
+	YD809s8UwQAJJlN7Lvs8v3eczQrYNYyOndJ8tV3zsbeNShF5n8ERTaRKJJPc0rN0UkiA
+	AI6X94NN7+hwArQKYoAGTqYrbHBHULrmV+5QSfkv0cR1dWHe2dscotzujM0rjxnvJoI3
+	A9m4iGUpwNY/bTQ98gg6oDKRuQY+fYEBMVkYTT4+y7jZ+q3Z134dfIZw640s4EPFj/a2
+	hjgw==
+X-Gm-Message-State: AG10YORsVMggGDdjnDAVV+RJWkQIfKYj7Ct0FsjmKTHYj3yyp0snge1WlgdygQShfXivug==
+X-Received: by 10.28.24.85 with SMTP id 82mr5182343wmy.58.1453486403331;
+	Fri, 22 Jan 2016 10:13:23 -0800 (PST)
+Received: from ?IPv6:2a02:120b:2c41:63f0:a2a8:cdff:fe64:b3b5?
+	([2a02:120b:2c41:63f0:a2a8:cdff:fe64:b3b5])
+	by smtp.gmail.com with ESMTPSA id
+	ql10sm6997199wjc.23.2016.01.22.10.13.21 for <grub-devel@gnu.org>
+	(version=TLSv1/SSLv3 cipher=OTHER);
+	Fri, 22 Jan 2016 10:13:21 -0800 (PST)
+Subject: Re: [PATCH] arm64: build with -mcmodel=large
+To: The development of GNU GRUB <grub-devel@gnu.org>
+References: <20151224041420.GA26276@riva.ucam.org>
+	<20151224042029.GC26276@riva.ucam.org>
+	<20151225181855.GU25034@bivouac.eciton.net>
+	<20160122021433.GA17123@riva.ucam.org>
+From: =?UTF-8?Q?Vladimir_'=cf=86-coder/phcoder'_Serbinenko?=
+	<phcoder@gmail.com>
+Message-ID: <56A27138.60302@gmail.com>
+Date: Fri, 22 Jan 2016 19:13:12 +0100
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
-	Thunderbird/38.4.0
+	Icedove/38.5.0
 MIME-Version: 1.0
-In-Reply-To: <56A22839.5030503@gmail.com>
-Content-Type: text/plain; charset="utf-8"; format=flowed
-X-Originating-IP: [192.168.54.13]
-X-Proofpoint-Spam-Reason: safe
-X-FB-Internal: Safe
-X-Proofpoint-Virus-Version: vendor=fsecure engine=2.50.10432:, ,
-	definitions=2016-01-22_05:, , signatures=0
-Content-Transfer-Encoding: quoted-printable
-X-MIME-Autoconverted: from 8bit to quoted-printable by m0089730.ppops.net id
-	u0MEIuli023373
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic]
-X-Received-From: 67.231.153.30
+In-Reply-To: <20160122021433.GA17123@riva.ucam.org>
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="CItsKNDE73TKW7Ueus10dHIFtU5k38cwU"
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 2a00:1450:400c:c09::234
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -66,17 +75,54 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 22 Jan 2016 14:21:09 -0000
+X-List-Received-Date: Fri, 22 Jan 2016 18:13:26 -0000
 
-On 01/22/2016 08:01 AM, Vladimir '=CF=86-coder/phcoder' Serbinenko wrote:
-> Were Andrey's comments ever adressed? Other than his comments the patch
-> looks good.
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+--CItsKNDE73TKW7Ueus10dHIFtU5k38cwU
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-I haven't addressed them yet, had other issues come up and this is=20
-working for us fine in production.  I'm getting a test environment set=20
-up so I can make his changes and then verify nothing broke and then I'll=20
-send a V3.  Thanks,
+On 22.01.2016 03:14, Colin Watson wrote:
+> On Fri, Dec 25, 2015 at 06:18:55PM +0000, Leif Lindholm wrote:
+>> So, it seems this toolchain generates the HI21/LO12 relocation combo:
+>> - R_AARCH64_ADR_PREL_PG_HI21/R_AARCH64_ADR_PREL_PG_HI21_NC
+>> - R_AARCH64_LDST16_ABS_LO12_NC
+>> - R_AARCH64_LDST32_ABS_LO12_NC
+>> - R_AARCH64_LDST64_ABS_LO12_NC
+>> - R_AARCH64_LDST128_ABS_LO12_NC
+>>
+>> So I'll implement support for these.
+>=20
+> I found a temporary workaround for this via
+> https://bugs.launchpad.net/bugs/1533009, which refers to
+> https://gcc.gnu.org/bugzilla/show_bug.cgi?id=3D63304; given that set of=
 
-Josef
+> clues, I've confirmed that TARGET_CFLAGS=3D'-Os
+> -mpc-relative-literal-loads' fixes my build for the time being.
+>=20
+> This isn't necessarily a good solution for upstream, because only
+> certain versions of GCC support it (although perhaps we could detect it=
 
+> in configure.ac until such time as appropriate relocation support is
+> added?), but I'm mentioning it here in case any other distributors have=
+
+> the same problem.
+>=20
+I have implemented and committed the support for needed relocations
+
+
+--CItsKNDE73TKW7Ueus10dHIFtU5k38cwU
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v2
+
+iF4EAREKAAYFAlaicTgACgkQmBXlbbo5nOuWkQD/ahpNg3OloFWkGzXi1hR0ve/W
+u+H0T8Rq6YKM+c7xSSkA/R2GtWLCSfRQpvgeBd0NK0Qz8LdR8AjSgBwePuST3GtL
+=IMkF
+-----END PGP SIGNATURE-----
+
+--CItsKNDE73TKW7Ueus10dHIFtU5k38cwU--
 
