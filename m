@@ -1,66 +1,44 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aMbLe-0001Cq-8K
-	for mharc-grub-devel@gnu.org; Fri, 22 Jan 2016 08:01:54 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:36293)
+	id 1aMbNQ-0001n6-9n
+	for mharc-grub-devel@gnu.org; Fri, 22 Jan 2016 08:03:44 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:37002)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1aMbLa-0001Bu-FQ
-	for grub-devel@gnu.org; Fri, 22 Jan 2016 08:01:52 -0500
+	(envelope-from <prvs=822574e18=Andrew.Cooper3@citrix.com>)
+	id 1aMbNL-0001mS-JZ
+	for grub-devel@gnu.org; Fri, 22 Jan 2016 08:03:42 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1aMbLY-0004OA-80
-	for grub-devel@gnu.org; Fri, 22 Jan 2016 08:01:50 -0500
-Received: from mail-wm0-x241.google.com ([2a00:1450:400c:c09::241]:33745)
+	(envelope-from <prvs=822574e18=Andrew.Cooper3@citrix.com>)
+	id 1aMbNI-0004zc-9V
+	for grub-devel@gnu.org; Fri, 22 Jan 2016 08:03:39 -0500
+Received: from smtp.citrix.com ([66.165.176.89]:24477)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1aMbLX-0004Nk-SN
-	for grub-devel@gnu.org; Fri, 22 Jan 2016 08:01:48 -0500
-Received: by mail-wm0-x241.google.com with SMTP id u188so17633093wmu.0
-	for <grub-devel@gnu.org>; Fri, 22 Jan 2016 05:01:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=subject:to:references:from:message-id:date:user-agent:mime-version
-	:in-reply-to:content-type;
-	bh=j5neq9cbkKgj2cSjzA/xhVag7aPTSxRTwmeN1RElzpk=;
-	b=cAsLHRWjrzwIt2vY06aV2MScovKOUV/Wjx+4kq/6MPandwnlkqc8eKcz4Daw9/ya+J
-	WKHKxV6dBm6TvO6fFJrUC/Y9SlInQtCoVXqAmYoN4uTPFWMOK7G8KgrB2ZokuTFFl4bT
-	kcW0OG8Ih1WllztZBKvO2dlRWCjHtMgZwzIWPEW28X15PI2v1dKo43tW9K4k2Nl2LdNZ
-	sCkWQo1xNbx4RYxnY6aLtMe5korLnmn1bgxgaRpRqcZSaIbhYXs8Cie/MTnzb2noMhRA
-	FBGfgimXK/0ymh/BLzA3E4XCnoTTN2121F3J5CqUsRZqI+8lMzVnQ3UyghytaOvwuzU0
-	ZLag==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20130820;
-	h=x-gm-message-state:subject:to:references:from:message-id:date
-	:user-agent:mime-version:in-reply-to:content-type;
-	bh=j5neq9cbkKgj2cSjzA/xhVag7aPTSxRTwmeN1RElzpk=;
-	b=R7NENBA4gf3rMafLXvt2FEQ2qYTVld4M6vbPfUGg8wsapzVR1os9f0KD+rzmm84E5j
-	p5qjj3aJUWPgeauty4iPmz+xymT/HIza18pgiOIHZ6mtOfrNwaRhQl7c2v+NG1L7Z1Lw
-	jVziYp9I2xhOcc9P7O2q6K3LP3kQmiG2dlHoop0I/2TJgQoEMCTOMBIMHPgmlNMHIHYu
-	Pg3BiitHXdWAJYxYADMwmZUr7UgLBKkIzfJGiDfWmCOhoDrZzXXG30L49n/R5jIJj9JO
-	SwcxZR6xBT0erO9NJocODEnCdIeiXLeF/ZAfl9hfHBCu7/5gG/8Aut3AD3W9YyoV5a7a
-	JXQA==
-X-Gm-Message-State: AG10YOQpUMz6Fmmo1NfzYoqTv663J8KAMGcb/UAWDDJIIhhf0X/al08nhMR4VYYMjBsWVQ==
-X-Received: by 10.28.12.140 with SMTP id 134mr3307836wmm.21.1453467707118;
-	Fri, 22 Jan 2016 05:01:47 -0800 (PST)
-Received: from ?IPv6:2a02:120b:2c41:63f0:a2a8:cdff:fe64:b3b5?
-	([2a02:120b:2c41:63f0:a2a8:cdff:fe64:b3b5])
-	by smtp.gmail.com with ESMTPSA id
-	i63sm2829692wmf.24.2016.01.22.05.01.45
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Fri, 22 Jan 2016 05:01:45 -0800 (PST)
-Subject: Re: [PATCH V2] net: fix ipv6 routing
-To: The development of GNU GRUB <grub-devel@gnu.org>, kernel-team@fb.com
-References: <1440775489-21046-1-git-send-email-jbacik@fb.com>
-	<55FE817B.2020307@gmail.com>
-From: =?UTF-8?Q?Vladimir_'=cf=86-coder/phcoder'_Serbinenko?=
-	<phcoder@gmail.com>
-Message-ID: <56A22839.5030503@gmail.com>
-Date: Fri, 22 Jan 2016 14:01:45 +0100
+	(envelope-from <prvs=822574e18=Andrew.Cooper3@citrix.com>)
+	id 1aMbNH-0004zI-VY
+	for grub-devel@gnu.org; Fri, 22 Jan 2016 08:03:36 -0500
+X-IronPort-AV: E=Sophos;i="5.22,331,1449532800"; 
+	d="scan'208,217";a="327042761"
+Subject: Re: [Xen-devel] [BUG] XEN domU crash when PV grub chainloads 32-bit
+	domU grub
+To: =?UTF-8?Q?Vladimir_'=cf=86-coder/phcoder'_Serbinenko?=
+	<phcoder@gmail.com>, Ian Campbell <ian.campbell@citrix.com>,
+	<grub-devel@gnu.org>
+References: <5600628A.20202@zappa.cx> <1442912018.10338.118.camel@citrix.com>
+	<56A226F8.3020301@gmail.com>
+From: Andrew Cooper <andrew.cooper3@citrix.com>
+Message-ID: <56A22847.3020708@citrix.com>
+Date: Fri, 22 Jan 2016 13:01:59 +0000
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
 	Icedove/38.5.0
 MIME-Version: 1.0
-In-Reply-To: <55FE817B.2020307@gmail.com>
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="HKbmqqV51KMHgso3wSN9OLIS4Pxj3MTUx"
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2a00:1450:400c:c09::241
+In-Reply-To: <56A226F8.3020301@gmail.com>
+Content-Type: multipart/alternative;
+	boundary="------------040305000906050403090804"
+X-DLP: MIA1
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 66.165.176.89
+Cc: Andreas Sundstrom <sunkan+lists.xen-devel@zappa.cx>,
+	xen-devel@lists.xen.org
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -73,427 +51,412 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 22 Jan 2016 13:01:52 -0000
+X-List-Received-Date: Fri, 22 Jan 2016 13:03:42 -0000
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---HKbmqqV51KMHgso3wSN9OLIS4Pxj3MTUx
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+--------------040305000906050403090804
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-Were Andrey's comments ever adressed? Other than his comments the patch
-looks good.
-On 20.09.2015 11:50, Andrei Borzenkov wrote:
-> 28.08.2015 18:24, Josef Bacik =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
->> ipv6 routing in grub2 is broken, we cannot talk to anything outside
->> our local
->> network or anything that doesn't route in our global namespace.  This
->> patch
->> fixes this by doing a couple of things
+On 22/01/16 12:56, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
+> On 22.09.2015 10:53, Ian Campbell wrote:
+>> Hi Vladimir & grub-devel,
 >>
->> 1) Read the router information off of the router advertisement.  If we=
+>> Do you have any thoughts on this issue with i386 pv-grub2?
+>>
+> Is it still an issue? If so I'll try to replicate it. From stack dump I
+> see that it has jumped to NULL. GRUB has no threads so it's not a race
+> condition with itself but may be one with some Xen part. An altrnative
+> possibility is that grub forgets to flush cache at some point in boot
+> process.
 
->> have a
->> router lifetime we need to take the source address and create a route
->> from it.
->>
->> 2) Changes the routing stuff slightly to allow you to specify a
->> gateway _and_ an
->> interface.  Since the router advertisements come in on the link local
->> address we
->> need to associate it with the global address on the card.  So when we =
-are
->> processing the router advertisement, either use the SLAAC interface we=
+Looks like GRUB doesn't have a traptable registered with Xen (the PV
+equivalent of the IDT).
 
->> create
->> and add the route to that interface, or loop through the global
->> addresses we
->> currently have on our interface and associate it with one of those
->> addresses.
->> We need to have a special case here for the default route so that it
->> gets used,
->> we do this by setting the masksize to 0 to mean it encompasses all
->> networks.
->> The routing code will automatically select the best route so if there
->> is a
->> closer match we will use that.
->>
->=20
-> I think this is OK; minor comments below. We probably want to augment
-> net_route to allow both gateway and interface as well.
->=20
->> With this patch I can now talk to ipv6 addresses outside of my local
->> network.
->> Thanks,
->>
->> Signed-off-by: Josef Bacik <jbacik@fb.com>
->> ---
->> V1->V2:
->> -reworked the route stuff to hold an interface for gateways as well.
->> -fixed the slaac stuff so the route information is separate from the
->> interface
->>   configuration
->>
->>   grub-core/net/bootp.c                  |  2 +-
->>   grub-core/net/drivers/ieee1275/ofnet.c |  4 +--
->>   grub-core/net/icmp6.c                  | 63
->> +++++++++++++++++++++++++++++++++-
->>   grub-core/net/net.c                    | 40 ++++++++-------------
->>   include/grub/net.h                     | 25 +++++++++++++-
->>   5 files changed, 103 insertions(+), 31 deletions(-)
->>
->> diff --git a/grub-core/net/bootp.c b/grub-core/net/bootp.c
->> index 37d1cfa..9fc47bd 100644
->> --- a/grub-core/net/bootp.c
->> +++ b/grub-core/net/bootp.c
->> @@ -83,7 +83,7 @@ parse_dhcp_vendor (const char *name, const void
->> *vend, int limit, int *mask)
->>             grub_memcpy (&gw.ipv4, ptr, sizeof (gw.ipv4));
->>             rname =3D grub_xasprintf ("%s:default", name);
->>             if (rname)
->> -        grub_net_add_route_gw (rname, target, gw);
->> +        grub_net_add_route_gw (rname, target, gw, NULL);
->>             grub_free (rname);
->>           }
->>         break;
->> diff --git a/grub-core/net/drivers/ieee1275/ofnet.c
->> b/grub-core/net/drivers/ieee1275/ofnet.c
->> index eea8e71..d238628 100644
->> --- a/grub-core/net/drivers/ieee1275/ofnet.c
->> +++ b/grub-core/net/drivers/ieee1275/ofnet.c
->> @@ -151,7 +151,7 @@ grub_ieee1275_parse_bootpath (const char *devpath,=
+First, Xen tried to inject a #GP fault and found that the entry EIP was
+at 0 (which is sadly the default if nothing is specified).  It then took
+a pagefault while attempting to inject the #GP, and crashed the domain.
 
->> char *bootpath,
->>     grub_net_network_level_address_t client_addr, gateway_addr,
->> subnet_mask;
->>     grub_net_link_level_address_t hw_addr;
->>     grub_net_interface_flags_t flags =3D 0;
->> -  struct grub_net_network_level_interface *inter;
->> +  struct grub_net_network_level_interface *inter =3D NULL;
->>
->>     hw_addr.type =3D GRUB_NET_LINK_LEVEL_PROTOCOL_ETHERNET;
->>
->> @@ -221,7 +221,7 @@ grub_ieee1275_parse_bootpath (const char *devpath,=
+~Andrew
 
->> char *bootpath,
->>         target.ipv4.masksize =3D 0;
->>         rname =3D grub_xasprintf ("%s:default", ((*card)->name));
->>         if (rname)
->> -        grub_net_add_route_gw (rname, target, gateway_addr);
->> +        grub_net_add_route_gw (rname, target, gateway_addr, inter);
->>         else
->>           return grub_errno;
->>       }
->> diff --git a/grub-core/net/icmp6.c b/grub-core/net/icmp6.c
->> index 7953e68..79a4a30 100644
->> --- a/grub-core/net/icmp6.c
->> +++ b/grub-core/net/icmp6.c
->> @@ -115,6 +115,7 @@ grub_net_recv_icmp6_packet (struct grub_net_buff *=
-nb,
->>                   grub_uint8_t ttl)
->>   {
->>     struct icmp_header *icmph;
->> +  struct grub_net_network_level_interface *orig_inf =3D inf;
->>     grub_err_t err;
->>     grub_uint16_t checksum;
+>> Thanks, Ian.
 >>
->> @@ -345,8 +346,25 @@ grub_net_recv_icmp6_packet (struct grub_net_buff
->> *nb,
->>         {
->>       grub_uint8_t *ptr;
->>       struct option_header *ohdr;
->> +    struct router_adv *radv;
->> +    struct grub_net_network_level_interface *route_inf =3D NULL;
->> +    int default_route =3D 0;
->>       if (icmph->code)
->>         break;
->> +    radv =3D (void *)nb->data;
->> +    if (grub_be_to_cpu16 (radv->router_lifetime) > 0)
->=20
-> This should come after grub_netbuff_pull error check to make sure we ge=
-t
-> ohis struct.
->=20
->=20
->> +      {
->> +        struct grub_net_route *route;
->> +
->> +        FOR_NET_ROUTES (route)
->> +        {
->> +          if (!grub_memcmp (&route->gw, source, sizeof (route->gw)))
->> +        break;
->> +        }
->> +        if (route =3D=3D NULL)
->> +          default_route =3D 1;
->> +      }
->> +
->>       err =3D grub_netbuff_pull (nb, sizeof (struct router_adv));
->>       if (err)
->>         {
->> @@ -413,7 +431,11 @@ grub_net_recv_icmp6_packet (struct grub_net_buff
->> *nb,
->>               /* Update lease time if needed here once we have
->>                  lease times.  */
->>               if (inf)
->> -              continue;
->> +              {
->> +            if (!route_inf)
->> +              route_inf =3D inf;
->> +            continue;
->> +              }
->>
->>               grub_dprintf ("net", "creating slaac\n");
->>
->> @@ -429,12 +451,51 @@ grub_net_recv_icmp6_packet (struct grub_net_buff=
-
->> *nb,
->>                 inf =3D grub_net_add_addr (name,
->>                              card, &addr,
->>                              &slaac->address, 0);
->> +              if (!route_inf)
->> +            route_inf =3D inf;
->>                 grub_net_add_route (name, netaddr, inf);
->>                 grub_free (name);
->>               }
->>             }
->>             }
->>         }
->> +    if (default_route)
->> +      {
->> +        char *name;
->> +        grub_net_network_level_netaddress_t netaddr;
->> +        name =3D grub_xasprintf ("default6:%s", card->name);
->=20
-> It is usually <card>:<something-else>, not other way round. DHCPv4 sets=
-
-> default route to card:dhcp:default. May be card:ra:default6 to indicate=
-
-> auto-configuration.
->=20
->> +        if (!name)
->> +          {
->> +        grub_errno =3D GRUB_ERR_NONE;
->> +        goto next;
->> +          }
->> +        /* Default routes take alll of the traffic, so make the mask
->> huge */
->                                      typo
->=20
->> +        netaddr.type =3D GRUB_NET_NETWORK_LEVEL_PROTOCOL_IPV6;
->> +        netaddr.ipv6.masksize =3D 0;
->> +        netaddr.ipv6.base[0] =3D 0;
->> +        netaddr.ipv6.base[1] =3D 0;
->> +
->> +        /* May not have gotten slaac info, find a global address on t=
-his
->> +          card.  */
->> +        if (route_inf =3D=3D NULL)
->> +          {
->> +        FOR_NET_NETWORK_LEVEL_INTERFACES (inf)
->> +        {
->> +          if (inf->card =3D=3D card && inf !=3D orig_inf
->> +              && inf->address.type =3D=3D
->> GRUB_NET_NETWORK_LEVEL_PROTOCOL_IPV6
->> +              && grub_net_hwaddr_cmp(&inf->hwaddress,
->> +                         &orig_inf->hwaddress) =3D=3D 0)
->> +            {
->> +              route_inf =3D inf;
->> +              break;
->> +            }
->> +        }
->> +          }
->> +        if (route_inf !=3D NULL)
->> +          grub_net_add_route_gw (name, netaddr, *source, route_inf);
->> +        grub_free (name);
->> +      }
->> +next:
->>       if (ptr !=3D nb->tail)
->>         break;
->>         }
->> diff --git a/grub-core/net/net.c b/grub-core/net/net.c
->> index 21a4e94..65bea28 100644
->> --- a/grub-core/net/net.c
->> +++ b/grub-core/net/net.c
->> @@ -37,21 +37,6 @@ GRUB_MOD_LICENSE ("GPLv3+");
->>
->>   char *grub_net_default_server;
->>
->> -struct grub_net_route
->> -{
->> -  struct grub_net_route *next;
->> -  struct grub_net_route **prev;
->> -  grub_net_network_level_netaddress_t target;
->> -  char *name;
->> -  struct grub_net_network_level_protocol *prot;
->> -  int is_gateway;
->> -  union
->> -  {
->> -    struct grub_net_network_level_interface *interface;
->> -    grub_net_network_level_address_t gw;
->> -  };
->> -};
->> -
->>   struct grub_net_route *grub_net_routes =3D NULL;
->>   struct grub_net_network_level_interface
->> *grub_net_network_level_interfaces =3D NULL;
->>   struct grub_net_card *grub_net_cards =3D NULL;
->> @@ -410,14 +395,6 @@ grub_cmd_ipv6_autoconf (struct grub_command *cmd
->> __attribute__ ((unused)),
->>     return err;
->>   }
->>
->> -static inline void
->> -grub_net_route_register (struct grub_net_route *route)
->> -{
->> -  grub_list_push (GRUB_AS_LIST_P (&grub_net_routes),
->> -          GRUB_AS_LIST (route));
->> -}
->> -
->> -#define FOR_NET_ROUTES(var) for (var =3D grub_net_routes; var; var =3D=
-
->> var->next)
->>
->>   static int
->>   parse_ip (const char *val, grub_uint32_t *ip, const char **rest)
->> @@ -524,6 +501,8 @@ match_net (const
->> grub_net_network_level_netaddress_t *net,
->>       case GRUB_NET_NETWORK_LEVEL_PROTOCOL_IPV6:
->>         {
->>       grub_uint64_t mask[2];
->> +    if (net->ipv6.masksize =3D=3D 0)
->> +      return 1;
->>       if (net->ipv6.masksize <=3D 64)
->>         {
->>           mask[0] =3D 0xffffffffffffffffULL << (64 - net->ipv6.masksiz=
-e);
->> @@ -687,7 +666,14 @@ grub_net_route_address
->> (grub_net_network_level_address_t addr,
->>         return GRUB_ERR_NONE;
->>       }
->>         if (depth =3D=3D 0)
->> -    *gateway =3D bestroute->gw;
->> +    {
->> +      *gateway =3D bestroute->gw;
->> +      if (bestroute->interface !=3D NULL)
->> +        {
->> +          *interf =3D bestroute->interface;
->> +          return GRUB_ERR_NONE;
->> +        }
->> +    }
->>         curtarget =3D bestroute->gw;
->>       }
->>
->> @@ -1109,7 +1095,8 @@ grub_net_add_route (const char *name,
->>   grub_err_t
->>   grub_net_add_route_gw (const char *name,
->>                  grub_net_network_level_netaddress_t target,
->> -               grub_net_network_level_address_t gw)
->> +               grub_net_network_level_address_t gw,
->> +               struct grub_net_network_level_interface *inter)
->=20
-> This actually makes two functions rather redundant. But it is better
-> merge them separately.
->=20
->>   {
->>     struct grub_net_route *route;
->>
->> @@ -1127,6 +1114,7 @@ grub_net_add_route_gw (const char *name,
->>     route->target =3D target;
->>     route->is_gateway =3D 1;
->>     route->gw =3D gw;
->> +  route->interface =3D inter;
->>
->>     grub_net_route_register (route);
->>
->> @@ -1152,7 +1140,7 @@ grub_cmd_addroute (struct grub_command *cmd
->> __attribute__ ((unused)),
->>         err =3D grub_net_resolve_address (args[3], &gw);
->>         if (err)
->>       return err;
->> -      return grub_net_add_route_gw (args[0], target, gw);
->> +      return grub_net_add_route_gw (args[0], target, gw, NULL);
->>       }
->>     else
->>       {
->> diff --git a/include/grub/net.h b/include/grub/net.h
->> index 4571b72..a1ff519 100644
->> --- a/include/grub/net.h
->> +++ b/include/grub/net.h
->> @@ -192,6 +192,18 @@ typedef struct grub_net_network_level_netaddress
->>     };
->>   } grub_net_network_level_netaddress_t;
->>
->> +struct grub_net_route
->> +{
->> +  struct grub_net_route *next;
->> +  struct grub_net_route **prev;
->> +  grub_net_network_level_netaddress_t target;
->> +  char *name;
->> +  struct grub_net_network_level_protocol *prot;
->> +  int is_gateway;
->> +  struct grub_net_network_level_interface *interface;
->> +  grub_net_network_level_address_t gw;
->> +};
->> +
->>   #define FOR_PACKETS(cont,var) for (var =3D (cont).first; var; var =3D=
-
->> var->next)
->>
->>   static inline grub_err_t
->> @@ -368,6 +380,16 @@ grub_net_card_unregister (struct grub_net_card
->> *card);
->>   #define FOR_NET_CARDS_SAFE(var, next) for (var =3D grub_net_cards,
->> next =3D (var ? var->next : 0); var; var =3D next, next =3D (var ? var=
-->next
->> : 0))
->>
->>
->> +extern struct grub_net_route *grub_net_routes;
->> +
->> +static inline void
->> +grub_net_route_register (struct grub_net_route *route)
->> +{
->> +  grub_list_push (GRUB_AS_LIST_P (&grub_net_routes),
->> +          GRUB_AS_LIST (route));
->> +}
->> +
->> +#define FOR_NET_ROUTES(var) for (var =3D grub_net_routes; var; var =3D=
-
->> var->next)
->>   struct grub_net_session *
->>   grub_net_open_tcp (char *address, grub_uint16_t port);
->>
->> @@ -393,7 +415,8 @@ grub_net_add_route (const char *name,
->>   grub_err_t
->>   grub_net_add_route_gw (const char *name,
->>                  grub_net_network_level_netaddress_t target,
->> -               grub_net_network_level_address_t gw);
->> +               grub_net_network_level_address_t gw,
->> +               struct grub_net_network_level_interface *inter);
->>
->>
->>   #define GRUB_NET_BOOTP_MAC_ADDR_LEN    16
->>
->=20
->=20
+>> On Mon, 2015-09-21 at 22:03 +0200, Andreas Sundstrom wrote:
+>>> This is using Debian Jessie and grub 2.02~beta2-22 (with Debian patches
+>>> applied) and Xen 4.4.1
+>>>
+>>> I originally posted a bug report with Debian but got the suggestion to
+>>> file bugs with upstream as well.
+>>> Debian bug report:
+>>> https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=799480
+>>>
+>>> Note that my original thought was that this bug probably is within GRUB.
+>>> But Ian asked me to file a bug with Xen as well, you have to live with
+>>> the
+>>> fact that it is centered around GRUB though.
+>>>
+>>> Here's the information from my original bug report:
+>>>
+>>> Using 64-bit dom0 and 32-bit domU PV (para-virtualized) grub sometimes
+>>> fail when chainloading the domU's grub. 64-bit domU seem to work 100%
+>>> of the time.
+>>>
+>>> My understanding of the process:
+>>>
+>>>  * dom0 launches domU with grub that is loaded from dom0's disk.
+>>>  * Grub reads config file from memdisk, and then looks for grub binary in
+>>>     domU filesystem.
+>>>  * If grub is found in domU it then chainloads (multiboot) that grub
+>>> binary
+>>>     and the domU grub reads grub.cfg and continue booting.
+>>>  * If grub is not found in domU it reads grub.cfg and continues with
+>>> boot.
+>>>
+>>> It fails at step 3 in my list of the boot process, but sometimes it
+>>> does work so it may be something like a race condition that causes the
+>>> problem?
+>>>
+>>> A workaround is to not install or rename /boot/xen in domU so that the
+>>> first grub that is loaded from dom0's disk will not find the grub
+>>> binary in the domU filesystem and hence continues to read grub.cfg and
+>>> boot. The drawback of this is of course that the two versions can't
+>>> differ too much as there are different setups creating grub.cfg and
+>>> then reading/parsing it at boot time.
+>>>
+>>> I am not sure at this point whether this is a problem in XEN or a
+>>> problem in grub but I compiled the legacy pvgrub that uses some minios
+>>> from XEN (don't really know much more about it) and when that legacy
+>>> pvgrub chainloads the domU grub it seems to work 100% of the time. Now
+>>> the legace pvgrub is not a real alternative as it's not packaged for
+>>> Debian though.
+>>>
+>>> When it fails "xl create vm -c" outputs this:
+>>> Parsing config from /etc/xen/vm
+>>> libxl: error: libxl_dom.c:35:libxl__domain_type: unable to get domain
+>>> type for domid=16
+>>> Unable to attach console
+>>> libxl: error: libxl_exec.c:118:libxl_report_child_exitstatus: console
+>>> child [0] exited with error status 1
+>>>
+>>> And "xl dmesg" shows errors like this:
+>>> (XEN) traps.c:2514:d15 Domain attempted WRMSR 00000000c0010201 from
+>>> 0x0000000000000000 to 0x000000000000ffff.
+>>> (XEN) d16:v0: unhandled page fault (ec=0010)
+>>> (XEN) Pagetable walk from 0000000000000000:
+>>> (XEN) L4[0x000] = 0000000200256027 000000000000049c
+>>> (XEN) L3[0x000] = 0000000200255027 000000000000049d
+>>> (XEN) L2[0x000] = 0000000200251023 00000000000004a1
+>>> (XEN) L1[0x000] = 0000000000000000 ffffffffffffffff
+>>> (XEN) domain_crash_sync called from entry.S: fault at ffff82d08021feb0
+>>> compat_create_bounce_frame+0xc6/0xde
+>>> (XEN) Domain 16 (vcpu#0) crashed on cpu#0:
+>>> (XEN) ----[ Xen-4.4.1 x86_64 debug=n Not tainted ]----
+>>> (XEN) CPU: 0
+>>> (XEN) RIP: e019:[<0000000000000000>]
+>>> (XEN) RFLAGS: 0000000000000246 EM: 1 CONTEXT: pv guest
+>>> (XEN) rax: 0000000000000000 rbx: 0000000000000000 rcx: 0000000000000000
+>>> (XEN) rdx: 0000000000000000 rsi: 0000000000499000 rdi: 0000000000800000
+>>> (XEN) rbp: 000000000000000a rsp: 00000000005a5ff0 r8: 0000000000000000
+>>> (XEN) r9: 0000000000000000 r10: ffff83023e9b9000 r11: ffff83023e9b9000
+>>> (XEN) r12: 0000033f3d335bfb r13: ffff82d080300800 r14: ffff82d0802ea940
+>>> (XEN) r15: ffff83005e819000 cr0: 000000008005003b cr4: 00000000000506f0
+>>> (XEN) cr3: 0000000200b7a000 cr2: 0000000000000000
+>>> (XEN) ds: e021 es: e021 fs: e021 gs: e021 ss: e021 cs: e019
+>>> (XEN) Guest stack trace from esp=005a5ff0:
+>>> (XEN) 00000010 00000000 0001e019 00010046 0016b38b 0016b38a 0016b389
+>>> 0016b388
+>>> (XEN) 0016b387 0016b386 0016b385 0016b384 0016b383 0016b382 0016b381
+>>> 0016b380
+>>> (XEN) 0016b37f 0016b37e 0016b37d 0016b37c 0016b37b 0016b37a 0016b379
+>>> 0016b378
+>>> (XEN) 0016b377 0016b376 0016b375 0016b374 0016b373 0016b372 0016b371
+>>> 0016b370
+>>> (XEN) 0016b36f 0016b36e 0016b36d 0016b36c 0016b36b 0016b36a 0016b369
+>>> 0016b368
+>>> (XEN) 0016b367 0016b366 0016b365 0016b364 0016b363 0016b362 0016b361
+>>> 0016b360
+>>> (XEN) 0016b35f 0016b35e 0016b35d 0016b35c 0016b35b 0016b35a 0016b359
+>>> 0016b358
+>>> (XEN) 0016b357 0016b356 0016b355 0016b354 0016b353 0016b352 0016b351
+>>> 0016b350
+>>> (XEN) 0016b34f 0016b34e 0016b34d 0016b34c 0016b34b 0016b34a 0016b349
+>>> 0016b348
+>>> (XEN) 0016b347 0016b346 0016b345 0016b344 0016b343 0016b342 0016b341
+>>> 0016b340
+>>> (XEN) 0016b33f 0016b33e 0016b33d 0016b33c 0016b33b 0016b33a 0016b339
+>>> 0016b338
+>>> (XEN) 0016b337 0016b336 0016b335 0016b334 0016b333 0016b332 0016b331
+>>> 0016b330
+>>> (XEN) 0016b32f 0016b32e 0016b32d 0016b32c 0016b32b 0016b32a 0016b329
+>>> 0016b328
+>>> (XEN) 0016b327 0016b326 0016b325 0016b324 0016b323 0016b322 0016b321
+>>> 0016b320
+>>> (XEN) 0016b31f 0016b31e 0016b31d 0016b31c 0016b31b 0016b31a 0016b319
+>>> 0016b318
+>>> (XEN) 0016b317 0016b316 0016b315 0016b314 0016b313 0016b312 0016b311
+>>> 0016b310
+>>> (XEN) 0016b30f 0016b30e 0016b30d 0016b30c 0016b30b 0016b30a 0016b309
+>>> 0016b308
+>>> (XEN) 0016b307 0016b306 0016b305 0016b304 0016b303 0016b302 0016b301
+>>> 0016b300
+>>> (XEN) 0016b2ff 0016b2fe 0016b2fd 0016b2fc 0016b2fb 0016b2fa 0016b2f9
+>>> 0016b2f8
+>>> (XEN) 0016b2f7 0016b2f6 0016b2f5 0016b2f4 0016b2f3 0016b2f2 0016b2f1
+>>> 0016b2f0
+>>>
+>>> An easy way to find out which grub you are in if the machine boots is
+>>> to hit 'c' and type 'ls', only the grub from dom0 will know about
+>>> (memdisk). So when trying to replicate the issue (and the domU
+>>> actually starts) you can hit 'c', type 'ls' (check for memdisk) and
+>>> then type 'halt' and relaunch the domU. Usually I can't launch more
+>>> than 4-5 times in a row before it fails, often it fails on my first
+>>> try.
+>>>
+>>> For information I have reproduced on two different AMD desktop
+>>> processor machines, not sure if Intel would be any different. I'm
+>>> pretty sure I did tests with grub from unstable with same result at
+>>> some point, but can test again if that is likely to work.
+>>>
+>>> The package that is in installed on the domU side is "grub-xen".
+>>>
+>>> I am unable to understand how to debug grub further on my own, I have
+>>> printed out text from grub so that I understood that it is the
+>>> chainload that fails. I see no output from the domU grub (except when
+>>> it works as it should of course). I can help with further testing if
+>>> needed.
+>>>
+>>> /Andreas
+>>>
+>>>
+>>> _______________________________________________
+>>> Xen-devel mailing list
+>>> Xen-devel@lists.xen.org
+>>> http://lists.xen.org/xen-devel
+>
+>
+>
 > _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
+> Xen-devel mailing list
+> Xen-devel@lists.xen.org
+> http://lists.xen.org/xen-devel
 
 
+--------------040305000906050403090804
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
---HKbmqqV51KMHgso3wSN9OLIS4Pxj3MTUx
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+<html>
+  <head>
+    <meta content="text/html; charset=UTF-8" http-equiv="Content-Type">
+  </head>
+  <body bgcolor="#FFFFFF" text="#000000">
+    <div class="moz-cite-prefix">On 22/01/16 12:56, Vladimir
+      'φ-coder/phcoder' Serbinenko wrote:<br>
+    </div>
+    <blockquote cite="mid:56A226F8.3020301@gmail.com" type="cite">
+      <pre wrap="">On 22.09.2015 10:53, Ian Campbell wrote:
+</pre>
+      <blockquote type="cite">
+        <pre wrap="">Hi Vladimir &amp; grub-devel,
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v2
+Do you have any thoughts on this issue with i386 pv-grub2?
 
-iF4EAREKAAYFAlaiKDkACgkQmBXlbbo5nOukOQEAoioGk+GA6+XXDm7uyd0oNnBf
-+BqkXBwj4RRMN9EKvlMBAKiNoN+O8273jKQbhA8nI7GKgw7RyLMv75XTNrJJzEs+
-=keCK
------END PGP SIGNATURE-----
+</pre>
+      </blockquote>
+      <pre wrap="">Is it still an issue? If so I'll try to replicate it. From stack dump I
+see that it has jumped to NULL. GRUB has no threads so it's not a race
+condition with itself but may be one with some Xen part. An altrnative
+possibility is that grub forgets to flush cache at some point in boot
+process.
+</pre>
+    </blockquote>
+    <br>
+    Looks like GRUB doesn't have a traptable registered with Xen (the PV
+    equivalent of the IDT).<br>
+    <br>
+    First, Xen tried to inject a #GP fault and found that the entry EIP
+    was at 0 (which is sadly the default if nothing is specified).  It
+    then took a pagefault while attempting to inject the #GP, and
+    crashed the domain.<br>
+    <br>
+    ~Andrew<br>
+    <br>
+    <blockquote cite="mid:56A226F8.3020301@gmail.com" type="cite">
+      <blockquote type="cite">
+        <pre wrap="">Thanks, Ian.
 
---HKbmqqV51KMHgso3wSN9OLIS4Pxj3MTUx--
+On Mon, 2015-09-21 at 22:03 +0200, Andreas Sundstrom wrote:
+</pre>
+        <blockquote type="cite">
+          <pre wrap="">This is using Debian Jessie and grub 2.02~beta2-22 (with Debian patches
+applied) and Xen 4.4.1
+
+I originally posted a bug report with Debian but got the suggestion to
+file bugs with upstream as well.
+Debian bug report:
+<a class="moz-txt-link-freetext" href="https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=799480">https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=799480</a>
+
+Note that my original thought was that this bug probably is within GRUB.
+But Ian asked me to file a bug with Xen as well, you have to live with
+the
+fact that it is centered around GRUB though.
+
+Here's the information from my original bug report:
+
+Using 64-bit dom0 and 32-bit domU PV (para-virtualized) grub sometimes
+fail when chainloading the domU's grub. 64-bit domU seem to work 100%
+of the time.
+
+My understanding of the process:
+
+ * dom0 launches domU with grub that is loaded from dom0's disk.
+ * Grub reads config file from memdisk, and then looks for grub binary in
+    domU filesystem.
+ * If grub is found in domU it then chainloads (multiboot) that grub
+binary
+    and the domU grub reads grub.cfg and continue booting.
+ * If grub is not found in domU it reads grub.cfg and continues with
+boot.
+
+It fails at step 3 in my list of the boot process, but sometimes it
+does work so it may be something like a race condition that causes the
+problem?
+
+A workaround is to not install or rename /boot/xen in domU so that the
+first grub that is loaded from dom0's disk will not find the grub
+binary in the domU filesystem and hence continues to read grub.cfg and
+boot. The drawback of this is of course that the two versions can't
+differ too much as there are different setups creating grub.cfg and
+then reading/parsing it at boot time.
+
+I am not sure at this point whether this is a problem in XEN or a
+problem in grub but I compiled the legacy pvgrub that uses some minios
+from XEN (don't really know much more about it) and when that legacy
+pvgrub chainloads the domU grub it seems to work 100% of the time. Now
+the legace pvgrub is not a real alternative as it's not packaged for
+Debian though.
+
+When it fails "xl create vm -c" outputs this:
+Parsing config from /etc/xen/vm
+libxl: error: libxl_dom.c:35:libxl__domain_type: unable to get domain
+type for domid=16
+Unable to attach console
+libxl: error: libxl_exec.c:118:libxl_report_child_exitstatus: console
+child [0] exited with error status 1
+
+And "xl dmesg" shows errors like this:
+(XEN) traps.c:2514:d15 Domain attempted WRMSR 00000000c0010201 from
+0x0000000000000000 to 0x000000000000ffff.
+(XEN) d16:v0: unhandled page fault (ec=0010)
+(XEN) Pagetable walk from 0000000000000000:
+(XEN) L4[0x000] = 0000000200256027 000000000000049c
+(XEN) L3[0x000] = 0000000200255027 000000000000049d
+(XEN) L2[0x000] = 0000000200251023 00000000000004a1
+(XEN) L1[0x000] = 0000000000000000 ffffffffffffffff
+(XEN) domain_crash_sync called from entry.S: fault at ffff82d08021feb0
+compat_create_bounce_frame+0xc6/0xde
+(XEN) Domain 16 (vcpu#0) crashed on cpu#0:
+(XEN) ----[ Xen-4.4.1 x86_64 debug=n Not tainted ]----
+(XEN) CPU: 0
+(XEN) RIP: e019:[&lt;0000000000000000&gt;]
+(XEN) RFLAGS: 0000000000000246 EM: 1 CONTEXT: pv guest
+(XEN) rax: 0000000000000000 rbx: 0000000000000000 rcx: 0000000000000000
+(XEN) rdx: 0000000000000000 rsi: 0000000000499000 rdi: 0000000000800000
+(XEN) rbp: 000000000000000a rsp: 00000000005a5ff0 r8: 0000000000000000
+(XEN) r9: 0000000000000000 r10: ffff83023e9b9000 r11: ffff83023e9b9000
+(XEN) r12: 0000033f3d335bfb r13: ffff82d080300800 r14: ffff82d0802ea940
+(XEN) r15: ffff83005e819000 cr0: 000000008005003b cr4: 00000000000506f0
+(XEN) cr3: 0000000200b7a000 cr2: 0000000000000000
+(XEN) ds: e021 es: e021 fs: e021 gs: e021 ss: e021 cs: e019
+(XEN) Guest stack trace from esp=005a5ff0:
+(XEN) 00000010 00000000 0001e019 00010046 0016b38b 0016b38a 0016b389
+0016b388
+(XEN) 0016b387 0016b386 0016b385 0016b384 0016b383 0016b382 0016b381
+0016b380
+(XEN) 0016b37f 0016b37e 0016b37d 0016b37c 0016b37b 0016b37a 0016b379
+0016b378
+(XEN) 0016b377 0016b376 0016b375 0016b374 0016b373 0016b372 0016b371
+0016b370
+(XEN) 0016b36f 0016b36e 0016b36d 0016b36c 0016b36b 0016b36a 0016b369
+0016b368
+(XEN) 0016b367 0016b366 0016b365 0016b364 0016b363 0016b362 0016b361
+0016b360
+(XEN) 0016b35f 0016b35e 0016b35d 0016b35c 0016b35b 0016b35a 0016b359
+0016b358
+(XEN) 0016b357 0016b356 0016b355 0016b354 0016b353 0016b352 0016b351
+0016b350
+(XEN) 0016b34f 0016b34e 0016b34d 0016b34c 0016b34b 0016b34a 0016b349
+0016b348
+(XEN) 0016b347 0016b346 0016b345 0016b344 0016b343 0016b342 0016b341
+0016b340
+(XEN) 0016b33f 0016b33e 0016b33d 0016b33c 0016b33b 0016b33a 0016b339
+0016b338
+(XEN) 0016b337 0016b336 0016b335 0016b334 0016b333 0016b332 0016b331
+0016b330
+(XEN) 0016b32f 0016b32e 0016b32d 0016b32c 0016b32b 0016b32a 0016b329
+0016b328
+(XEN) 0016b327 0016b326 0016b325 0016b324 0016b323 0016b322 0016b321
+0016b320
+(XEN) 0016b31f 0016b31e 0016b31d 0016b31c 0016b31b 0016b31a 0016b319
+0016b318
+(XEN) 0016b317 0016b316 0016b315 0016b314 0016b313 0016b312 0016b311
+0016b310
+(XEN) 0016b30f 0016b30e 0016b30d 0016b30c 0016b30b 0016b30a 0016b309
+0016b308
+(XEN) 0016b307 0016b306 0016b305 0016b304 0016b303 0016b302 0016b301
+0016b300
+(XEN) 0016b2ff 0016b2fe 0016b2fd 0016b2fc 0016b2fb 0016b2fa 0016b2f9
+0016b2f8
+(XEN) 0016b2f7 0016b2f6 0016b2f5 0016b2f4 0016b2f3 0016b2f2 0016b2f1
+0016b2f0
+
+An easy way to find out which grub you are in if the machine boots is
+to hit 'c' and type 'ls', only the grub from dom0 will know about
+(memdisk). So when trying to replicate the issue (and the domU
+actually starts) you can hit 'c', type 'ls' (check for memdisk) and
+then type 'halt' and relaunch the domU. Usually I can't launch more
+than 4-5 times in a row before it fails, often it fails on my first
+try.
+
+For information I have reproduced on two different AMD desktop
+processor machines, not sure if Intel would be any different. I'm
+pretty sure I did tests with grub from unstable with same result at
+some point, but can test again if that is likely to work.
+
+The package that is in installed on the domU side is "grub-xen".
+
+I am unable to understand how to debug grub further on my own, I have
+printed out text from grub so that I understood that it is the
+chainload that fails. I see no output from the domU grub (except when
+it works as it should of course). I can help with further testing if
+needed.
+
+/Andreas
+
+
+_______________________________________________
+Xen-devel mailing list
+<a class="moz-txt-link-abbreviated" href="mailto:Xen-devel@lists.xen.org">Xen-devel@lists.xen.org</a>
+<a class="moz-txt-link-freetext" href="http://lists.xen.org/xen-devel">http://lists.xen.org/xen-devel</a>
+</pre>
+        </blockquote>
+        <pre wrap="">
+</pre>
+      </blockquote>
+      <pre wrap="">
+
+</pre>
+      <br>
+      <fieldset class="mimeAttachmentHeader"></fieldset>
+      <br>
+      <pre wrap="">_______________________________________________
+Xen-devel mailing list
+<a class="moz-txt-link-abbreviated" href="mailto:Xen-devel@lists.xen.org">Xen-devel@lists.xen.org</a>
+<a class="moz-txt-link-freetext" href="http://lists.xen.org/xen-devel">http://lists.xen.org/xen-devel</a>
+</pre>
+    </blockquote>
+    <br>
+  </body>
+</html>
+
+--------------040305000906050403090804--
 
