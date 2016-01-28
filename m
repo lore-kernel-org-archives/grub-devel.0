@@ -1,48 +1,58 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aOPb4-0003sF-Eo
-	for mharc-grub-devel@gnu.org; Wed, 27 Jan 2016 07:53:18 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:52883)
+	id 1aOpin-0000F9-OK
+	for mharc-grub-devel@gnu.org; Thu, 28 Jan 2016 11:47:01 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:38510)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <shea@shealevy.com>) id 1aOPb0-0003rt-5f
-	for grub-devel@gnu.org; Wed, 27 Jan 2016 07:53:15 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1aOpil-0000Eo-Ni
+	for grub-devel@gnu.org; Thu, 28 Jan 2016 11:47:00 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <shea@shealevy.com>) id 1aOPav-0005tD-5O
-	for grub-devel@gnu.org; Wed, 27 Jan 2016 07:53:14 -0500
-Received: from sub5.mail.dreamhost.com ([208.113.200.129]:44685
-	helo=homiemail-a48.g.dreamhost.com)
+	(envelope-from <arvidjaar@gmail.com>) id 1aOpig-0006oe-NS
+	for grub-devel@gnu.org; Thu, 28 Jan 2016 11:46:59 -0500
+Received: from mail-lb0-x242.google.com ([2a00:1450:4010:c04::242]:34912)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <shea@shealevy.com>) id 1aOPau-0005su-QL
-	for grub-devel@gnu.org; Wed, 27 Jan 2016 07:53:09 -0500
-Received: from homiemail-a48.g.dreamhost.com (localhost [127.0.0.1])
-	by homiemail-a48.g.dreamhost.com (Postfix) with ESMTP id E30934F805C;
-	Wed, 27 Jan 2016 04:53:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha1; c=relaxed; d=shealevy.com; h=message-id
-	:from:to:cc:in-reply-to:subject:date:content-type:mime-version;
-	s=shealevy.com; bh=YU1V7mEiT/QZZ6X23om8De5YTfU=; b=hq0rdYWdSweE
-	uCSM+tp1Eb11be4vUK/sj8YdkfwtxOyxyukPZH9pTpiqbBa31Sdev6iaS8TNs0Tn
-	qkasdInRrRsw0xPkHf+M+wodFox9ZqnwTtD0Vd6dQcv/Va8702T1EU9UD6jRMhuI
-	kBYRIQxCo0ve2TUDZz+4LehvA4hAiGA=
-Received: from localhost (alc-nat.dreamhost.com [66.33.206.8])
-	(using TLSv1 with cipher DHE-RSA-AES256-SHA (256/256 bits))
-	(No client certificate requested)
-	(Authenticated sender: shea@shealevy.com)
-	by homiemail-a48.g.dreamhost.com (Postfix) with ESMTPSA id D646E4F805B; 
-	Wed, 27 Jan 2016 04:53:07 -0800 (PST)
-Message-Id: <1cf383303135546a37c29c688f85327142ac55fc@atmail.dreamhost.com>
-From: shea@shealevy.com
-To: "The development of GNU GRUB" <grub-devel@gnu.org>
-X-Mailer: Atmail 7.5.3
-X-Originating-IP: 73.186.74.217
-in-reply-to: <CAA91j0VAgxywMDcMt7xSe7=YLTNaigoraBtXaXm_xp9CVgZfoA@mail.gmail.com>
-Subject: Re: [PATCH v2] Initial support for the android bootimg filesystem.
-Date: Wed, 27 Jan 2016 04:53:07 -0800
-Content-Type: multipart/alternative;
-	boundary="=_24dcfc6bf5202a33cbbad75e2b4e2c1b"
-MIME-Version: 1.0
-X-detected-operating-system: by eggs.gnu.org: Windows NT kernel [generic]
-	[fuzzy]
-X-Received-From: 208.113.200.129
-Cc: Andrei Borzenkov <arvidjaar@gmail.com>
+	(envelope-from <arvidjaar@gmail.com>) id 1aOpig-0006oa-DB
+	for grub-devel@gnu.org; Thu, 28 Jan 2016 11:46:54 -0500
+Received: by mail-lb0-x242.google.com with SMTP id dx9so2091632lbc.2
+	for <grub-devel@gnu.org>; Thu, 28 Jan 2016 08:46:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=from:to:cc:subject:date:message-id:in-reply-to:references;
+	bh=bEj5C9327tsr895sDBRONOfhk7068OiUIltMReltHzs=;
+	b=tsAot0sctM4eBSmNat4yjyHjSjBfi/qaR2z+Tia/cakL7ebCeJ8Qk5fGP6+WCKKXXW
+	c3hAEAC2pFQo8CM7G8D53GppO502bVg9nz0S79iOt4+4GQsnnmKRFwTL21OlTl/QaYm6
+	3YR9GXnbdjy0NkcawqkpHY4HRBjous17mWYix26Gb273FBfxUwXWdV9Rcj9CDr/vUgaS
+	TojXJCUZ8MGJxx3fQacUhq7izMufiUN5cH/vmgQCMc30uAexD1ojaXq4PSJoIQD97N1B
+	dFnd9nWU48GfIGFD9KbkguvYhuvcsRYp73rzAJI1y2GnvstcNgzWN5q60Vv0iw0U8PLs
+	/a9w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20130820;
+	h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
+	:references;
+	bh=bEj5C9327tsr895sDBRONOfhk7068OiUIltMReltHzs=;
+	b=WcJu/RWAFFzRQgEvsOmLVR4//hd6TGr7tj4VhmFKfYWe+sd+oQBUuSfPtBSRopOehE
+	3UKz0lO+c202ds43JDOR2696t+eIi5CIj0NStOFpjvZIBLG+qfNS6zLwPJBOkL/oF+hf
+	NHzyWcUxNUYckf43DR4As8k/sEEfAVWVSCOTIAzA8LKT7sdWLBV6XtnSevVEBD9FC5SR
+	1Y5sW9HG5YgFBDKXRrZYVrtRFR96xeKeZ4feZMCG654S7SYb0VTPf/u4q/ARrg5V3t7D
+	I1xMa6aJmUoHQatUm+iTsQ+GnSiwAq9F/ObIZKm1tSOy7pmfAmxV2qu6vz6WZ94Azi1i
+	mSgA==
+X-Gm-Message-State: AG10YOSppzf8IhOBzNokzqYZt1j8wuoSdxS31Jq8p2nBL5yAf3AjuO/b/CNHYx0NVcVNzQ==
+X-Received: by 10.112.137.41 with SMTP id qf9mr1553771lbb.140.1453999613487;
+	Thu, 28 Jan 2016 08:46:53 -0800 (PST)
+Received: from localhost.localdomain (ppp109-252-76-159.pppoe.spdop.ru.
+	[109.252.76.159]) by smtp.gmail.com with ESMTPSA id
+	v189sm1592572lfd.4.2016.01.28.08.46.51
+	(version=TLS1_2 cipher=ECDHE-RSA-AES128-SHA bits=128/128);
+	Thu, 28 Jan 2016 08:46:52 -0800 (PST)
+From: Andrei Borzenkov <arvidjaar@gmail.com>
+To: grub-devel@gnu.org
+Subject: [PATCH] 10_linux: avoid multi-device root= kernel argument
+Date: Thu, 28 Jan 2016 19:46:41 +0300
+Message-Id: <1453999601-7706-1-git-send-email-arvidjaar@gmail.com>
+X-Mailer: git-send-email 1.9.1
+In-Reply-To: <CAC+fKQW3LZDiuuEiGqWzK8Zkk=eRvJNs02LmEC9Y8v_M8OGrbQ@mail.gmail.com>
+References: <CAC+fKQW3LZDiuuEiGqWzK8Zkk=eRvJNs02LmEC9Y8v_M8OGrbQ@mail.gmail.com>
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 2a00:1450:4010:c04::242
+Cc: j.orti.alcaine@gmail.com, jamespharvey20@gmail.com
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -55,89 +65,58 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 27 Jan 2016 12:53:16 -0000
+X-List-Received-Date: Thu, 28 Jan 2016 16:47:00 -0000
 
---=_24dcfc6bf5202a33cbbad75e2b4e2c1b
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+If root filesystem is multidev btrfs, do not attempt to pass all devices as
+kernel root= argument. This results in splitting command line in GRUB due to
+embedded newline and even if we managed to quote it, kernel does not know how
+to interpret it anyway. Multidev btrfs requires user space device scanning,
+so passing single device would not work too.
 
-The main reason was that it wasn't clear how to easily reuse the code=0A=
-in the linux module to load the kernel and initrd; a secondary reason=0A=
-is to allow overriding the kernel command line or whatever provided in=
-=0Athe bootimg. If there is a relatively straightforward path to fix the=
-=0Afirst one, though, I'm happy to do that and figure out ways to=0Aover=
-ride later once the need actually arises, if ever.=0A=0A~Shea=0A=0A-----=
- Original Message -----=0AFrom: "The development of GNU GRUB" <grub-deve=
-l@gnu.org>=0ATo:"The development of GNU GRUB" <grub-devel@gnu.org>=0ACc:=
-"Shea Levy" <shea@shealevy.com>=0ASent:Wed, 27 Jan 2016 10:22:34 +0300=
-=0ASubject:Re: [PATCH v2] Initial support for the android bootimg=0Afile=
-system.=0A=0A On Tue, Jan 26, 2016 at 10:42 PM, Shea Levy <shea@shealevy=
-.com>=0Awrote:=0A > Currently, the kernel and, if present, the ramdisk a=
-re made=0Aavailable as=0A > regular files.=0A=0A ...=0A > +=0A > +struct=
- boot_img_hdr=0A > +{=0A > + uint8_t magic[BOOT_MAGIC_SIZE];=0A > +=0A >=
- + uint32_t kernel_size;=0A > + uint32_t kernel_addr;=0A > +=0A > + uint=
-32_t ramdisk_size;=0A > + uint32_t ramdisk_addr;=0A > +=0A > + uint32_t=
- second_size;=0A > + uint32_t second_addr;=0A > +=0A > + uint32_t tags_a=
-ddr;=0A > + uint32_t page_size;=0A > + uint32_t unused[2];=0A > +=0A > +=
- uint8_t name[BOOT_NAME_SIZE];=0A > +=0A > + uint8_t cmdline[BOOT_ARGS_S=
-IZE];=0A > +=0A > + uint32_t id[8];=0A > +=0A > + uint8_t extra_cmdline[=
-BOOT_EXTRA_ARGS_SIZE];=0A > +} GRUB_PACKED;=0A > +=0A=0A What is the use=
- case for exposing it as filesystem in the first=0Aplace?=0A Dedicated a=
-ndroid loader that reads them looks more logical.=0A=0A Should this layo=
-ut/content ever change in the future it will be near=0A to impossible to=
- modify without breaking unknown number of users=0A relying on it; while=
- simple=0A=0A android hd1,msdos4=0A=0A can transparently handle any forw=
-ard and backward compatibility=0A without impacting existing grub.cfg.=
-=0A=0A _______________________________________________=0A Grub-devel mai=
-ling list=0A Grub-devel@gnu.org=0A https://lists.gnu.org/mailman/listinf=
-o/grub-devel=0A
+This still respects user settings GRUB_DISABLE_LINUX_UUID. Not sure what we
+should do in this case.
 
---=_24dcfc6bf5202a33cbbad75e2b4e2c1b
-Content-Type: text/html; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Closes: 45709
 
-<html><body style=3D"font-family: Helvetica,Arial,sans-serif; font-size:=
- 12px;">The main reason was that it wasn't clear how to easily reuse the=
- code in the linux module to load the kernel and initrd; a secondary rea=
-son is to allow overriding the kernel command line or whatever provided=
- in the bootimg. If there is a relatively straightforward path to fix th=
-e first one, though, I'm happy to do that and figure out ways to overrid=
-e later once the need actually arises, if ever.<div><br></div><div>~Shea=
-<br><br><br><blockquote><br>----- Original Message -----<br><div id=3D"o=
-rigionalMessageFromField" style=3D"width:100%;background:rgb(228,228,228=
-);"><div style=3D"font-weight:bold;">From:</div> "The development of GNU=
- GRUB" &lt;grub-devel@gnu.org&gt;</div><br><div id=3D"origionalMessageTo=
-Field" style=3D"font-weight:bold;">To:</div>"The development of GNU GRUB=
-" &lt;grub-devel@gnu.org&gt;<br><div id=3D"origionalMessageSentField" st=
-yle=3D"font-weight:bold;">Cc:</div>"Shea Levy" &lt;shea@shealevy.com&gt;=
-<br><div style=3D"font-weight:bold;">Sent:</div>Wed, 27 Jan 2016 10:22:3=
-4 +0300<br><div id=3D"origionalMessageSubjectField" style=3D"font-weight=
-:bold;">Subject:</div>Re: [PATCH v2] Initial support for the android boo=
-timg filesystem.<br><br><br>=0AOn Tue, Jan 26, 2016 at 10:42 PM, Shea Le=
-vy &lt;shea@shealevy.com&gt; wrote:<br>=0A&gt; Currently, the kernel and=
-, if present, the ramdisk are made available as<br>=0A&gt; regular files=
-.<br><br>=0A...<br>=0A&gt; +<br>=0A&gt; +struct boot_img_hdr<br>=0A&gt;=
- +{<br>=0A&gt; +  uint8_t magic[BOOT_MAGIC_SIZE];<br>=0A&gt; +<br>=0A&gt=
-; +  uint32_t kernel_size;<br>=0A&gt; +  uint32_t kernel_addr;<br>=0A&gt=
-; +<br>=0A&gt; +  uint32_t ramdisk_size;<br>=0A&gt; +  uint32_t ramdisk_=
-addr;<br>=0A&gt; +<br>=0A&gt; +  uint32_t second_size;<br>=0A&gt; +  uin=
-t32_t second_addr;<br>=0A&gt; +<br>=0A&gt; +  uint32_t tags_addr;<br>=0A=
-&gt; +  uint32_t page_size;<br>=0A&gt; +  uint32_t unused[2];<br>=0A&gt;=
- +<br>=0A&gt; +  uint8_t name[BOOT_NAME_SIZE];<br>=0A&gt; +<br>=0A&gt; +=
-  uint8_t cmdline[BOOT_ARGS_SIZE];<br>=0A&gt; +<br>=0A&gt; +  uint32_t i=
-d[8];<br>=0A&gt; +<br>=0A&gt; +  uint8_t extra_cmdline[BOOT_EXTRA_ARGS_S=
-IZE];<br>=0A&gt; +} GRUB_PACKED;<br>=0A&gt; +<br><br>=0AWhat is the use=
- case for exposing it as filesystem in the first place?<br>=0ADedicated=
- android loader that reads them looks more logical.<br><br>=0AShould thi=
-s layout/content ever change in the future it will be near<br>=0Ato impo=
-ssible to modify without breaking unknown number of users<br>=0Arelying=
- on it; while simple<br><br>=0Aandroid hd1,msdos4<br><br>=0Acan transpar=
-ently handle any forward and backward compatibility<br>=0Awithout impact=
-ing existing grub.cfg.<br><br>=0A_______________________________________=
-________<br>=0AGrub-devel mailing list<br>=0AGrub-devel@gnu.org<br>=0Aht=
-tps://lists.gnu.org/mailman/listinfo/grub-devel<br></blockquote></div></=
-body></html>
+---
+ util/grub.d/10_linux.in     | 4 +++-
+ util/grub.d/20_linux_xen.in | 4 +++-
+ 2 files changed, 6 insertions(+), 2 deletions(-)
 
---=_24dcfc6bf5202a33cbbad75e2b4e2c1b--
-
+diff --git a/util/grub.d/10_linux.in b/util/grub.d/10_linux.in
+index 859b608..5a78513 100644
+--- a/util/grub.d/10_linux.in
++++ b/util/grub.d/10_linux.in
+@@ -43,9 +43,11 @@ case ${GRUB_DEVICE} in
+   ;;
+ esac
+ 
++# btrfs may reside on multiple devices. We cannot pass them as value of root= parameter
++# and mounting btrfs requires user space scanning, so force UUID in this case.
+ if [ "x${GRUB_DEVICE_UUID}" = "x" ] || [ "x${GRUB_DISABLE_LINUX_UUID}" = "xtrue" ] \
+     || ! test -e "/dev/disk/by-uuid/${GRUB_DEVICE_UUID}" \
+-    || uses_abstraction "${GRUB_DEVICE}" lvm; then
++    || test -e "${GRUB_DEVICE}" && uses_abstraction "${GRUB_DEVICE}" lvm; then
+   LINUX_ROOT_DEVICE=${GRUB_DEVICE}
+ else
+   LINUX_ROOT_DEVICE=UUID=${GRUB_DEVICE_UUID}
+diff --git a/util/grub.d/20_linux_xen.in b/util/grub.d/20_linux_xen.in
+index f532fb9..46045db 100644
+--- a/util/grub.d/20_linux_xen.in
++++ b/util/grub.d/20_linux_xen.in
+@@ -43,9 +43,11 @@ case ${GRUB_DEVICE} in
+   ;;
+ esac
+ 
++# btrfs may reside on multiple devices. We cannot pass them as value of root= parameter
++# and mounting btrfs requires user space scanning, so force UUID in this case.
+ if [ "x${GRUB_DEVICE_UUID}" = "x" ] || [ "x${GRUB_DISABLE_LINUX_UUID}" = "xtrue" ] \
+     || ! test -e "/dev/disk/by-uuid/${GRUB_DEVICE_UUID}" \
+-    || uses_abstraction "${GRUB_DEVICE}" lvm; then
++    || test -e "${GRUB_DEVICE}" && uses_abstraction "${GRUB_DEVICE}" lvm; then
+   LINUX_ROOT_DEVICE=${GRUB_DEVICE}
+ else
+   LINUX_ROOT_DEVICE=UUID=${GRUB_DEVICE_UUID}
+-- 
+tg: (ff84a9b..) u/btrfs-multidev (depends on: master)
 
