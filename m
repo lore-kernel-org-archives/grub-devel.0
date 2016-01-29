@@ -1,34 +1,45 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aPA11-0000IS-HD
-	for mharc-grub-devel@gnu.org; Fri, 29 Jan 2016 09:27:11 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:54025)
+	id 1aPAoh-0000M7-9X
+	for mharc-grub-devel@gnu.org; Fri, 29 Jan 2016 10:18:31 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:38380)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <thuth@redhat.com>) id 1aPA0v-0000Hh-SA
-	for grub-devel@gnu.org; Fri, 29 Jan 2016 09:27:09 -0500
+	(envelope-from <shea@shealevy.com>) id 1aPAoe-0000Jn-Ej
+	for grub-devel@gnu.org; Fri, 29 Jan 2016 10:18:29 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <thuth@redhat.com>) id 1aPA0q-0003YH-TB
-	for grub-devel@gnu.org; Fri, 29 Jan 2016 09:27:05 -0500
-Received: from mx1.redhat.com ([209.132.183.28]:47312)
+	(envelope-from <shea@shealevy.com>) id 1aPAoY-00029Q-IU
+	for grub-devel@gnu.org; Fri, 29 Jan 2016 10:18:28 -0500
+Received: from sub5.mail.dreamhost.com ([208.113.200.129]:59454
+	helo=homiemail-a94.g.dreamhost.com)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <thuth@redhat.com>) id 1aPA0q-0003Xp-Nw
-	for grub-devel@gnu.org; Fri, 29 Jan 2016 09:27:00 -0500
-Received: from int-mx11.intmail.prod.int.phx2.redhat.com
-	(int-mx11.intmail.prod.int.phx2.redhat.com [10.5.11.24])
-	by mx1.redhat.com (Postfix) with ESMTPS id 493E313A6A
-	for <grub-devel@gnu.org>; Fri, 29 Jan 2016 14:27:00 +0000 (UTC)
-Received: from thh440s.str.redhat.com. (dhcp-192-192.str.redhat.com
-	[10.33.192.192])
-	by int-mx11.intmail.prod.int.phx2.redhat.com (8.14.4/8.14.4) with ESMTP
-	id u0TEQxav017215
-	for <grub-devel@gnu.org>; Fri, 29 Jan 2016 09:26:59 -0500
-From: Thomas Huth <thuth@redhat.com>
-To: grub-devel@gnu.org
-Subject: [PATCH] menu_entry: Disable cursor during update_screen()
-Date: Fri, 29 Jan 2016 15:26:58 +0100
-Message-Id: <1454077618-18986-1-git-send-email-thuth@redhat.com>
-X-Scanned-By: MIMEDefang 2.68 on 10.5.11.24
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
-X-Received-From: 209.132.183.28
+	(envelope-from <shea@shealevy.com>) id 1aPAoY-000291-9R
+	for grub-devel@gnu.org; Fri, 29 Jan 2016 10:18:22 -0500
+Received: from homiemail-a94.g.dreamhost.com (localhost [127.0.0.1])
+	by homiemail-a94.g.dreamhost.com (Postfix) with ESMTP id BA37738A071
+	for <grub-devel@gnu.org>; Fri, 29 Jan 2016 07:18:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha1; c=relaxed; d=shealevy.com; h=
+	mime-version:content-type:content-transfer-encoding:date:from:to
+	:subject:message-id; s=shealevy.com; bh=DyNn9+RK9v2BlfLlXwvsk8SO
+	btU=; b=ie8T43dKBn6Z9jUzvA73C5HrLelauEMexL9b3dHm4sxf5K5OlXObPxZd
+	QywMQh4iHa/rJpwuQx/6y3ZS6hIZVFceVQzt0JdGldEVCkVpcASNra35OOiqauiu
+	bUEaKjW/gnYTR11oK4BRVOFlJWar+cXPxf5Vqrl0JZ79kcZJ2E8=
+Received: from webmail.shealevy.com (caiajhbihbdd.dreamhost.com
+	[208.97.187.133]) (Authenticated sender: shea@shealevy.com)
+	by homiemail-a94.g.dreamhost.com (Postfix) with ESMTPA id A28B938A059
+	for <grub-devel@gnu.org>; Fri, 29 Jan 2016 07:18:18 -0800 (PST)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8;
+ format=flowed
+Content-Transfer-Encoding: 7bit
+Date: Fri, 29 Jan 2016 10:18:18 -0500
+From: Shea Levy <shea@shealevy.com>
+To: <grub-devel@gnu.org>
+Subject: "newc additions on runtime" =?UTF-8?Q?feature=3F?=
+Message-ID: <eb853cbf00c967d1c6d1f9a9ee9ae56b@shealevy.com>
+X-Sender: shea@shealevy.com
+User-Agent: Roundcube Webmail/0.8.2
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x (no
+	timestamps) [generic]
+X-Received-From: 208.113.200.129
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -41,45 +52,19 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 29 Jan 2016 14:27:09 -0000
+X-List-Received-Date: Fri, 29 Jan 2016 15:18:29 -0000
 
-When running grub in a VGA console of a KVM pseries guest on PowerPC,
-you can see the cursor sweeping over the whole line when entering a
-character in editor mode. This is visible because grub always refreshes
-the whole line when entering a character in editor mode, and drawing
-characters is quite a slow operation with the firmware used for the
-powerpc pseries guests (SLOF).
-To avoid this ugliness, the cursor should be disabled when refreshing
-the screen contents during update_screen().
+Hi all,
 
-Signed-off-by: Thomas Huth <thuth@redhat.com>
----
- grub-core/normal/menu_entry.c | 4 ++++
- 1 file changed, 4 insertions(+)
+Commit 92750e4c ("Add ability to generate newc additions on runtime.") 
+introduced special handling of initrd names starting with "newc:". I 
+can't find any documentation for this feature nor any example of it 
+actually in use; what are its semantics? Is there any chance this 
+functionality can be removed?
 
-diff --git a/grub-core/normal/menu_entry.c b/grub-core/normal/menu_entry.c
-index 62c7e16..68359eb 100644
---- a/grub-core/normal/menu_entry.c
-+++ b/grub-core/normal/menu_entry.c
-@@ -250,6 +250,8 @@ update_screen (struct screen *screen, struct per_term_screen *term_screen,
-       mode = ALL_LINES;
-     }
- 
-+  grub_term_setcursor (term_screen->term, 0);
-+
-   if (mode != NO_LINE)
-     {
-       /* Draw lines. This code is tricky, because this must calculate logical
-@@ -357,6 +359,8 @@ update_screen (struct screen *screen, struct per_term_screen *term_screen,
- 
-     }
- 
-+  grub_term_setcursor (term_screen->term, 1);
-+
-   grub_term_refresh (term_screen->term);
- }
- 
--- 
-1.8.3.1
+I ask because I am writing a new loader for android bootimgs and have 
+to bypass the normal 'initrd' command.
 
+Thanks,
+Shea
 
