@@ -1,57 +1,36 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aPEDt-0002aL-6K
-	for mharc-grub-devel@gnu.org; Fri, 29 Jan 2016 13:56:45 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:40950)
+	id 1aPHjE-0005Dd-7K
+	for mharc-grub-devel@gnu.org; Fri, 29 Jan 2016 17:41:20 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:40066)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <sigmaepsilon92@gmail.com>) id 1aPEDp-0002aA-RW
-	for grub-devel@gnu.org; Fri, 29 Jan 2016 13:56:43 -0500
+	(envelope-from <jbacik@devbig041.ash4.facebook.com>)
+	id 1aPHjC-0005B7-3i
+	for grub-devel@gnu.org; Fri, 29 Jan 2016 17:41:19 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <sigmaepsilon92@gmail.com>) id 1aPEDo-0004cW-7K
-	for grub-devel@gnu.org; Fri, 29 Jan 2016 13:56:41 -0500
-Received: from mail-wm0-x242.google.com ([2a00:1450:400c:c09::242]:35775)
-	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <sigmaepsilon92@gmail.com>) id 1aPEDn-0004cS-OL
-	for grub-devel@gnu.org; Fri, 29 Jan 2016 13:56:40 -0500
-Received: by mail-wm0-x242.google.com with SMTP id l66so11487373wml.2
-	for <grub-devel@gnu.org>; Fri, 29 Jan 2016 10:56:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type; bh=aVWnrt9x5x1k4tOpG5CByCSsFXqUlwzri475ACTpJ5E=;
-	b=0Bi29rE3/kc3dYX396QrqP9h+W2MeRLbWoXcp+fwtvkQaqdvDVdyYZU9v6EV7OyZfw
-	IUrZiYvUIsiX5jUhkYmhVtNxcWrvwdCa2AlgHfA8HEmqMmQsJXpVAoasRZBX1iQ0/Luv
-	rXBO4zEmlcDE+F30cOpi/TOshPAjvJnjJFwOs/kZxS05FDYT2TyTOUSnU+OVoFyf1pR0
-	QWCn4uSsgF86jwrGfjr1fD3DdlXikUcz+DvMlOUACbwHQZ9vcsFS5edQ5kaVzFsm32d0
-	A39V+/FCJqOifGcG+S8Rg5230q5Uu/KK0c+L1EeaC4/z3IHk7LXrsYnBSqZjxMm9m2Cs
-	HiPg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20130820;
-	h=x-gm-message-state:mime-version:in-reply-to:references:date
-	:message-id:subject:from:to:content-type;
-	bh=aVWnrt9x5x1k4tOpG5CByCSsFXqUlwzri475ACTpJ5E=;
-	b=fQUM1iJ25IzzvtuhRIPgFn/iZ6pnyFNJ9nH/DfCSerUXDNgQjoaUZHFfx6Or7ysckd
-	p3KAGhWf/NtFlpa+mrSziVFGbUnVKqtyrpEqlkZdajOJIVziZIBcR++VqS55UOgGzrYH
-	5Wo0wu3uNdM9tQefZmQzy7RJ7X2GiwBzeFarNzwMKngDqfIYQ7XZC8LGuQ0gSI7KiA+s
-	txJFEZ4vzenFQcZNapymxYZiuItr0keRCyOCApueD8+HdFZ3no52+WdbzsP6YOYoUcWr
-	yLg7g5H0oBXE/Xo1QvcQ/+D4C4uxYHW62VywtCrqYGXvLmmhKv0D8QgiBhk6jl4U+vko
-	J9HQ==
-X-Gm-Message-State: AG10YOS9LlflN3BfqDRfAWg3Gg6hjFWgEhYNQ14joxRAwfiNGTCviByCkRW5bmbYJFyivn9WjfhTBolaOXhlxw==
-MIME-Version: 1.0
-X-Received: by 10.194.52.8 with SMTP id p8mr10210181wjo.62.1454093798564; Fri,
-	29 Jan 2016 10:56:38 -0800 (PST)
-Received: by 10.27.188.197 with HTTP; Fri, 29 Jan 2016 10:56:38 -0800 (PST)
-In-Reply-To: <4e65ec6c24e6f28976d3458bdfcb9e15@shealevy.com>
-References: <1cf383303135546a37c29c688f85327142ac55fc@atmail.dreamhost.com>
-	<39de9fe252169e0cb83b1216667ea879e555a70c@atmail.dreamhost.com>
-	<CAA91j0UzAEvBSdvThzX3PZmCTQjsH98udw3=4hLDr5weN-szfw@mail.gmail.com>
-	<4e65ec6c24e6f28976d3458bdfcb9e15@shealevy.com>
-Date: Fri, 29 Jan 2016 19:56:38 +0100
-Message-ID: <CAN9vWDL+=wzJzJ-F04a432WjY+2bXQ8f50r=f9OvtEkAK2-t=g@mail.gmail.com>
-Subject: Re: [PATCH v2] Initial support for the android bootimg filesystem.
-From: Michael Zimmermann <sigmaepsilon92@gmail.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary=047d7b873f8055757c052a7d98aa
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2a00:1450:400c:c09::242
+	(envelope-from <jbacik@devbig041.ash4.facebook.com>)
+	id 1aPHj8-0005x9-MH
+	for grub-devel@gnu.org; Fri, 29 Jan 2016 17:41:18 -0500
+Received: from 66-220-155-178.intmwg.facebook.com ([66.220.155.178]:46852
+	helo=mx-out.facebook.com) by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <jbacik@devbig041.ash4.facebook.com>)
+	id 1aPHj8-0005wx-He
+	for grub-devel@gnu.org; Fri, 29 Jan 2016 17:41:14 -0500
+Received: from facebook.com (2401:db00:2040:5012:face:0:9:0)
+	by mx-out.facebook.com (10.223.101.97) with ESMTP
+	id e4d6f7e0c6d111e5bd8624be0595f910-6a9cf2b0 for <grub-devel@gnu.org>; 
+	Fri, 29 Jan 2016 13:47:29 -0800
+Received: by devbig041.ash4.facebook.com (Postfix, from userid 8730)
+	id 342B74540A7B; Fri, 29 Jan 2016 13:48:27 -0800 (PST)
+From: Josef Bacik <jbacik@fb.com>
+To: kernel-team@fb.com,
+	grub-devel@gnu.org
+Subject: [PATCH V2] tcp: add window scaling and RTTM support
+Date: Fri, 29 Jan 2016 13:48:25 -0800
+Message-Id: <1454104105-1741742-1-git-send-email-jbacik@fb.com>
+X-Mailer: git-send-email 1.8.1
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic] [fuzzy]
+X-Received-From: 66.220.155.178
+Cc: Josef Bacik <jbacik@fb.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -64,340 +43,329 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 29 Jan 2016 18:56:43 -0000
+X-List-Received-Date: Fri, 29 Jan 2016 22:41:19 -0000
 
---047d7b873f8055757c052a7d98aa
-Content-Type: text/plain; charset=UTF-8
+Sometimes we have to provision boxes across regions, such as California to
+Sweden.  The http server has a 10 minute timeout, so if we can't get our 250mb
+image transferred fast enough our provisioning fails, which is not ideal.  So
+add tcp window scaling on open connections and set the window size to 1mb.  With
+this change we're able to get higher sustained transfers between regions and can
+transfer our image in well below 10 minutes.  Without this patch we'd time out
+every time halfway through the transfer.
 
-I think we should create a new loader(maybe separating common linux and
-android code into a lib) for this rather than a filesystem because it would
-simplify grub.cfg files.
-Also in case we'll ever need to support 2ndloader(I'm like 99% sure this
-will never happen though) it would be easier to implement this in the
-android loader rather than adding another command for that.
+RTTM is needed in order to make window scaling work well under heavy congestion
+or packet loss.  In most cases grub could recover with just window scaling
+enabled, but on some machines the congestion would be so high that it would
+never recover and would timeout.
 
-On Fri, Jan 29, 2016 at 3:12 PM, Shea Levy <shea@shealevy.com> wrote:
+I've made the window size configureable with the grub env variable
+"tcp_window_size".  By default this is set to 1mb but can be configured to
+whatever a user wants, and we will calculate the appropriate window size and
+scale settings.  Thanks,
 
-> On 2016-01-29 04:18, Andrei Borzenkov wrote:
->
->> On Fri, Jan 29, 2016 at 2:48 AM,  <shea@shealevy.com> wrote:
->>
->>> Is it important that this go the "dedicated loader" route? It looks like
->>> quite a bit of work to abstract out the functionality of the "linux" and
->>> "initrd" commands in a way that enables reuse from other commands.
->>>
->>>
->> "It needs work" is rather weak argument against doing something.
->>
->> Actually it is not that much work, at least for initial
->> implementation. You could use "anonymous" files that are instantiated
->> on the fly (see verify command for example how to do it); that needs
->> minimal changes to linux/initrd to split out front end part that opens
->> files. All further processing would then be shared.
->>
->>
-> OK, will take this approach.
->
->
->>
->>> The main reason was that it wasn't clear how to easily reuse the code in
->>> the
->>> linux module to load the kernel and initrd; a secondary reason is to
->>> allow
->>> overriding the kernel command line or whatever provided in the bootimg.
->>> If
->>>
->>
->> Dealing with stored command line on grub shell level is not simpler
->> due to fun with word splitting and quoting. Working with it in C would
->> be easier. But here again is the question if we can treat Android as
->> Linux. E.g. does Android support (or required to support) vga and mem
->> parameters? If not, this part is obviously redundant.
->>
->>
-> At least for android-x86 (the part I'm most familiar with), android is
-> just a normal Linux as far as bootloading/command line is concerned.
->
->
->
->> Nothing prevents Android command from supporting extra kernel
->> arguments that override stored command line.
->>
->> there is a relatively straightforward path to fix the first one, though,
->>> I'm
->>> happy to do that and figure out ways to override later once the need
->>> actually arises, if ever.
->>>
->>> ~Shea
->>>
->>>
->>>
->>> ----- Original Message -----
->>> From:
->>> "The development of GNU GRUB" <grub-devel@gnu.org>
->>>
->>> To:
->>> "The development of GNU GRUB" <grub-devel@gnu.org>
->>> Cc:
->>> "Shea Levy" <shea@shealevy.com>
->>> Sent:
->>> Wed, 27 Jan 2016 10:22:34 +0300
->>> Subject:
->>> Re: [PATCH v2] Initial support for the android bootimg filesystem.
->>>
->>>
->>> On Tue, Jan 26, 2016 at 10:42 PM, Shea Levy <shea@shealevy.com> wrote:
->>>
->>>> Currently, the kernel and, if present, the ramdisk are made available as
->>>> regular files.
->>>>
->>>
->>> ...
->>>
->>>> +
->>>> +struct boot_img_hdr
->>>> +{
->>>> + uint8_t magic[BOOT_MAGIC_SIZE];
->>>> +
->>>> + uint32_t kernel_size;
->>>> + uint32_t kernel_addr;
->>>> +
->>>> + uint32_t ramdisk_size;
->>>> + uint32_t ramdisk_addr;
->>>> +
->>>> + uint32_t second_size;
->>>> + uint32_t second_addr;
->>>> +
->>>> + uint32_t tags_addr;
->>>> + uint32_t page_size;
->>>> + uint32_t unused[2];
->>>> +
->>>> + uint8_t name[BOOT_NAME_SIZE];
->>>> +
->>>> + uint8_t cmdline[BOOT_ARGS_SIZE];
->>>> +
->>>> + uint32_t id[8];
->>>> +
->>>> + uint8_t extra_cmdline[BOOT_EXTRA_ARGS_SIZE];
->>>> +} GRUB_PACKED;
->>>> +
->>>>
->>>
->>> What is the use case for exposing it as filesystem in the first place?
->>> Dedicated android loader that reads them looks more logical.
->>>
->>> Should this layout/content ever change in the future it will be near
->>> to impossible to modify without breaking unknown number of users
->>> relying on it; while simple
->>>
->>> android hd1,msdos4
->>>
->>> can transparently handle any forward and backward compatibility
->>> without impacting existing grub.cfg.
->>>
->>> _______________________________________________
->>> Grub-devel mailing list
->>> Grub-devel@gnu.org
->>> https://lists.gnu.org/mailman/listinfo/grub-devel
->>>
->>
->> _______________________________________________
->> Grub-devel mailing list
->> Grub-devel@gnu.org
->> https://lists.gnu.org/mailman/listinfo/grub-devel
->>
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->
+Signed-off-by: Josef Bacik <jbacik@fb.com>
+---
+V1->V2:
+-Address Andrei's concerns about making the window size configurable.
+-Also make the tcp option stuff more dynamic.
+-Add RTTM support to make higher window sizes more stable.
 
---047d7b873f8055757c052a7d98aa
-Content-Type: text/html; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+ grub-core/net/tcp.c | 141 ++++++++++++++++++++++++++++++++++++++++++++++++----
+ 1 file changed, 132 insertions(+), 9 deletions(-)
 
-<div dir=3D"ltr">I think we should create a new loader(maybe separating com=
-mon linux and android code into a lib) for this rather than a filesystem be=
-cause it would simplify grub.cfg files.<div>Also in case we&#39;ll ever nee=
-d to support 2ndloader(I&#39;m like 99% sure this will never happen though)=
- it would be easier to implement this in the android loader rather than add=
-ing another command for that.<br><div class=3D"gmail_extra"><br><div class=
-=3D"gmail_quote">On Fri, Jan 29, 2016 at 3:12 PM, Shea Levy <span dir=3D"lt=
-r">&lt;<a href=3D"mailto:shea@shealevy.com" target=3D"_blank">shea@shealevy=
-.com</a>&gt;</span> wrote:<br><blockquote class=3D"gmail_quote" style=3D"ma=
-rgin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex"><span class=3D=
-"">On 2016-01-29 04:18, Andrei Borzenkov wrote:<br>
-<blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1p=
-x #ccc solid;padding-left:1ex">
-On Fri, Jan 29, 2016 at 2:48 AM,=C2=A0 &lt;<a href=3D"mailto:shea@shealevy.=
-com" target=3D"_blank">shea@shealevy.com</a>&gt; wrote:<br>
-<blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1p=
-x #ccc solid;padding-left:1ex">
-Is it important that this go the &quot;dedicated loader&quot; route? It loo=
-ks like<br>
-quite a bit of work to abstract out the functionality of the &quot;linux&qu=
-ot; and<br>
-&quot;initrd&quot; commands in a way that enables reuse from other commands=
-.<br>
-<br>
-</blockquote>
-<br>
-&quot;It needs work&quot; is rather weak argument against doing something.<=
-br>
-<br>
-Actually it is not that much work, at least for initial<br>
-implementation. You could use &quot;anonymous&quot; files that are instanti=
-ated<br>
-on the fly (see verify command for example how to do it); that needs<br>
-minimal changes to linux/initrd to split out front end part that opens<br>
-files. All further processing would then be shared.<br>
-<br>
-</blockquote>
-<br></span>
-OK, will take this approach.<span class=3D""><br>
-<br>
-<blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1p=
-x #ccc solid;padding-left:1ex">
-<br>
-<blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1p=
-x #ccc solid;padding-left:1ex">
-<br>
-The main reason was that it wasn&#39;t clear how to easily reuse the code i=
-n the<br>
-linux module to load the kernel and initrd; a secondary reason is to allow<=
-br>
-overriding the kernel command line or whatever provided in the bootimg. If<=
-br>
-</blockquote>
-<br>
-Dealing with stored command line on grub shell level is not simpler<br>
-due to fun with word splitting and quoting. Working with it in C would<br>
-be easier. But here again is the question if we can treat Android as<br>
-Linux. E.g. does Android support (or required to support) vga and mem<br>
-parameters? If not, this part is obviously redundant.<br>
-<br>
-</blockquote>
-<br></span>
-At least for android-x86 (the part I&#39;m most familiar with), android is =
-just a normal Linux as far as bootloading/command line is concerned.<div cl=
-ass=3D"HOEnZb"><div class=3D"h5"><br>
-<br>
-<blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1p=
-x #ccc solid;padding-left:1ex">
-<br>
-Nothing prevents Android command from supporting extra kernel<br>
-arguments that override stored command line.<br>
-<br>
-<blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1p=
-x #ccc solid;padding-left:1ex">
-there is a relatively straightforward path to fix the first one, though, I&=
-#39;m<br>
-happy to do that and figure out ways to override later once the need<br>
-actually arises, if ever.<br>
-<br>
-~Shea<br>
-<br>
-<br>
-<br>
------ Original Message -----<br>
-From:<br>
-&quot;The development of GNU GRUB&quot; &lt;<a href=3D"mailto:grub-devel@gn=
-u.org" target=3D"_blank">grub-devel@gnu.org</a>&gt;<br>
-<br>
-To:<br>
-&quot;The development of GNU GRUB&quot; &lt;<a href=3D"mailto:grub-devel@gn=
-u.org" target=3D"_blank">grub-devel@gnu.org</a>&gt;<br>
-Cc:<br>
-&quot;Shea Levy&quot; &lt;<a href=3D"mailto:shea@shealevy.com" target=3D"_b=
-lank">shea@shealevy.com</a>&gt;<br>
-Sent:<br>
-Wed, 27 Jan 2016 10:22:34 +0300<br>
-Subject:<br>
-Re: [PATCH v2] Initial support for the android bootimg filesystem.<br>
-<br>
-<br>
-On Tue, Jan 26, 2016 at 10:42 PM, Shea Levy &lt;<a href=3D"mailto:shea@shea=
-levy.com" target=3D"_blank">shea@shealevy.com</a>&gt; wrote:<br>
-<blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1p=
-x #ccc solid;padding-left:1ex">
-Currently, the kernel and, if present, the ramdisk are made available as<br=
->
-regular files.<br>
-</blockquote>
-<br>
-...<br>
-<blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1p=
-x #ccc solid;padding-left:1ex">
-+<br>
-+struct boot_img_hdr<br>
-+{<br>
-+ uint8_t magic[BOOT_MAGIC_SIZE];<br>
-+<br>
-+ uint32_t kernel_size;<br>
-+ uint32_t kernel_addr;<br>
-+<br>
-+ uint32_t ramdisk_size;<br>
-+ uint32_t ramdisk_addr;<br>
-+<br>
-+ uint32_t second_size;<br>
-+ uint32_t second_addr;<br>
-+<br>
-+ uint32_t tags_addr;<br>
-+ uint32_t page_size;<br>
-+ uint32_t unused[2];<br>
-+<br>
-+ uint8_t name[BOOT_NAME_SIZE];<br>
-+<br>
-+ uint8_t cmdline[BOOT_ARGS_SIZE];<br>
-+<br>
-+ uint32_t id[8];<br>
-+<br>
-+ uint8_t extra_cmdline[BOOT_EXTRA_ARGS_SIZE];<br>
-+} GRUB_PACKED;<br>
-+<br>
-</blockquote>
-<br>
-What is the use case for exposing it as filesystem in the first place?<br>
-Dedicated android loader that reads them looks more logical.<br>
-<br>
-Should this layout/content ever change in the future it will be near<br>
-to impossible to modify without breaking unknown number of users<br>
-relying on it; while simple<br>
-<br>
-android hd1,msdos4<br>
-<br>
-can transparently handle any forward and backward compatibility<br>
-without impacting existing grub.cfg.<br>
-<br>
-_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank">Grub-devel@gnu.org<=
-/a><br>
-<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
-rrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/grub-devel</=
-a><br>
-</blockquote>
-<br>
-_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank">Grub-devel@gnu.org<=
-/a><br>
-<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
-rrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/grub-devel</=
-a><br>
-</blockquote>
-<br>
-<br>
-_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank">Grub-devel@gnu.org<=
-/a><br>
-<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
-rrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/grub-devel</=
-a><br>
-</div></div></blockquote></div><br></div></div></div>
+diff --git a/grub-core/net/tcp.c b/grub-core/net/tcp.c
+index 5da8b11..be5ef30 100644
+--- a/grub-core/net/tcp.c
++++ b/grub-core/net/tcp.c
+@@ -22,6 +22,7 @@
+ #include <grub/net/netbuff.h>
+ #include <grub/time.h>
+ #include <grub/priority_queue.h>
++#include <grub/env.h>
+ 
+ #define TCP_SYN_RETRANSMISSION_TIMEOUT GRUB_NET_INTERVAL
+ #define TCP_SYN_RETRANSMISSION_COUNT GRUB_NET_TRIES
+@@ -65,6 +66,7 @@ struct grub_net_tcp_socket
+   grub_uint32_t my_cur_seq;
+   grub_uint32_t their_start_seq;
+   grub_uint32_t their_cur_seq;
++  grub_uint32_t cur_tsecr;
+   grub_uint16_t my_window;
+   struct unacked *unack_first;
+   struct unacked *unack_last;
+@@ -94,6 +96,8 @@ struct grub_net_tcp_listen
+   void *hook_data;
+ };
+ 
++#define ALIGNWORD(var) ((var) + 3) & (~3)
++
+ struct tcphdr
+ {
+   grub_uint16_t src;
+@@ -106,6 +110,25 @@ struct tcphdr
+   grub_uint16_t urgent;
+ } GRUB_PACKED;
+ 
++struct tcp_opt
++{
++  grub_uint8_t kind;
++  grub_uint8_t length;
++} GRUB_PACKED;
++
++struct tcp_scale_opt
++{
++  struct tcp_opt opt;
++  grub_uint8_t scale;
++} GRUB_PACKED;
++
++struct tcp_timestamp_opt
++{
++  struct tcp_opt opt;
++  grub_uint32_t tsval;
++  grub_uint32_t tsecr;
++} GRUB_PACKED;
++
+ struct tcp_pseudohdr
+ {
+   grub_uint32_t src;
+@@ -299,9 +322,12 @@ ack_real (grub_net_tcp_socket_t sock, int res)
+ {
+   struct grub_net_buff *nb_ack;
+   struct tcphdr *tcph_ack;
++  struct tcp_timestamp_opt *timestamp;
++  grub_size_t headersize;
+   grub_err_t err;
+ 
+-  nb_ack = grub_netbuff_alloc (sizeof (*tcph_ack) + 128);
++  headersize = ALIGNWORD(sizeof (*tcph_ack) + sizeof (*timestamp));
++  nb_ack = grub_netbuff_alloc (headersize + 128);
+   if (!nb_ack)
+     return;
+   err = grub_netbuff_reserve (nb_ack, 128);
+@@ -313,7 +339,7 @@ ack_real (grub_net_tcp_socket_t sock, int res)
+       return;
+     }
+ 
+-  err = grub_netbuff_put (nb_ack, sizeof (*tcph_ack));
++  err = grub_netbuff_put (nb_ack, headersize);
+   if (err)
+     {
+       grub_netbuff_free (nb_ack);
+@@ -322,22 +348,28 @@ ack_real (grub_net_tcp_socket_t sock, int res)
+       return;
+     }
+   tcph_ack = (void *) nb_ack->data;
++  grub_memset (tcph_ack, 0, headersize);
+   if (res)
+     {
+       tcph_ack->ack = grub_cpu_to_be32_compile_time (0);
+-      tcph_ack->flags = grub_cpu_to_be16_compile_time ((5 << 12) | TCP_RST);
++      tcph_ack->flags = grub_cpu_to_be16_compile_time ((headersize << 10) | TCP_RST);
+       tcph_ack->window = grub_cpu_to_be16_compile_time (0);
+     }
+   else
+     {
+       tcph_ack->ack = grub_cpu_to_be32 (sock->their_cur_seq);
+-      tcph_ack->flags = grub_cpu_to_be16_compile_time ((5 << 12) | TCP_ACK);
++      tcph_ack->flags = grub_cpu_to_be16_compile_time ((headersize << 10) | TCP_ACK);
+       tcph_ack->window = !sock->i_stall ? grub_cpu_to_be16 (sock->my_window)
+ 	: 0;
+     }
+   tcph_ack->urgent = 0;
+   tcph_ack->src = grub_cpu_to_be16 (sock->in_port);
+   tcph_ack->dst = grub_cpu_to_be16 (sock->out_port);
++  timestamp = (struct tcp_timestamp_opt *)(tcph_ack + 1);
++  timestamp->opt.kind = 8;
++  timestamp->opt.length = 10;
++  timestamp->tsval = grub_cpu_to_be32 (grub_get_time_ms ());
++  timestamp->tsecr = grub_cpu_to_be32 (sock->cur_tsecr);
+   err = tcp_send (nb_ack, sock);
+   if (err)
+     {
+@@ -503,7 +535,7 @@ grub_net_tcp_accept (grub_net_tcp_socket_t sock,
+   sock->error_hook = error_hook;
+   sock->fin_hook = fin_hook;
+   sock->hook_data = hook_data;
+-  nb_ack = grub_netbuff_alloc (sizeof (*tcph)
++  nb_ack = grub_netbuff_alloc (sizeof (*tcph) +
+ 			       + GRUB_NET_OUR_MAX_IP_HEADER_SIZE
+ 			       + GRUB_NET_MAX_LINK_HEADER_SIZE);
+   if (!nb_ack)
+@@ -536,6 +568,37 @@ grub_net_tcp_accept (grub_net_tcp_socket_t sock,
+   return GRUB_ERR_NONE;
+ }
+ 
++static grub_uint32_t
++tcp_window_size (void)
++{
++  const char *val;
++  grub_uint32_t ret = 1048576;
++
++  val = grub_env_get ("tcp_window_size");
++  if (!val)
++    return ret;
++
++  grub_error_push ();
++  ret = (grub_uint32_t) grub_strtoul (val, 0, 0);
++
++  if (grub_errno != GRUB_ERR_NONE)
++    {
++      grub_env_unset ("tcp_window_size");
++      grub_errno = GRUB_ERR_NONE;
++      ret = 1048576;
++    }
++
++  grub_error_pop ();
++
++  /* A window size greater than 1gb is invalid */
++  if (ret > 1024 * 1024 * 1024)
++    {
++      grub_env_unset ("tcp_window_size");
++      ret = 1048576;
++    }
++  return ret;
++}
++
+ grub_net_tcp_socket_t
+ grub_net_tcp_open (char *server,
+ 		   grub_uint16_t out_port,
+@@ -556,9 +619,14 @@ grub_net_tcp_open (char *server,
+   static grub_uint16_t in_port = 21550;
+   struct grub_net_buff *nb;
+   struct tcphdr *tcph;
++  struct tcp_scale_opt *scale;
++  struct tcp_timestamp_opt *timestamp;
+   int i;
+   grub_uint8_t *nbd;
+   grub_net_link_level_address_t ll_target_addr;
++  grub_size_t headersize;
++  grub_uint32_t window_size = tcp_window_size ();
++  grub_uint8_t window_scale = 0;
+ 
+   err = grub_net_resolve_address (server, &addr);
+   if (err)
+@@ -583,6 +651,14 @@ grub_net_tcp_open (char *server,
+   if (socket == NULL)
+     return NULL; 
+ 
++  /* Have to scale down the window_size so it fits in 16bits and calculate the
++     scale at the same time. */
++  while (window_size > 65535)
++    {
++      window_size >>= 1;
++      window_scale += 1;
++    }
++
+   socket->out_port = out_port;
+   socket->inf = inf;
+   socket->out_nla = addr;
+@@ -593,7 +669,9 @@ grub_net_tcp_open (char *server,
+   socket->fin_hook = fin_hook;
+   socket->hook_data = hook_data;
+ 
+-  nb = grub_netbuff_alloc (sizeof (*tcph) + 128);
++  headersize = ALIGNWORD (sizeof (*tcph) + sizeof (*scale) +
++			  sizeof (*timestamp));
++  nb = grub_netbuff_alloc (headersize + 128);
+   if (!nb)
+     return NULL;
+   err = grub_netbuff_reserve (nb, 128);
+@@ -603,7 +681,7 @@ grub_net_tcp_open (char *server,
+       return NULL;
+     }
+ 
+-  err = grub_netbuff_put (nb, sizeof (*tcph));
++  err = grub_netbuff_put (nb, headersize);
+   if (err)
+     {
+       grub_netbuff_free (nb);
+@@ -617,17 +695,30 @@ grub_net_tcp_open (char *server,
+     }
+ 
+   tcph = (void *) nb->data;
++  grub_memset(tcph, 0, headersize);
+   socket->my_start_seq = grub_get_time_ms ();
+   socket->my_cur_seq = socket->my_start_seq + 1;
+-  socket->my_window = 8192;
++  socket->my_window = window_size;
+   tcph->seqnr = grub_cpu_to_be32 (socket->my_start_seq);
+   tcph->ack = grub_cpu_to_be32_compile_time (0);
+-  tcph->flags = grub_cpu_to_be16_compile_time ((5 << 12) | TCP_SYN);
++  tcph->flags = grub_cpu_to_be16_compile_time ((headersize << 10) | TCP_SYN);
+   tcph->window = grub_cpu_to_be16 (socket->my_window);
+   tcph->urgent = 0;
+   tcph->src = grub_cpu_to_be16 (socket->in_port);
+   tcph->dst = grub_cpu_to_be16 (socket->out_port);
+   tcph->checksum = 0;
++
++  scale = (struct tcp_scale_opt *)(tcph + 1);
++  scale->opt.kind = 3;
++  scale->opt.length = 3;
++  scale->scale = window_scale;
++
++  timestamp = (struct tcp_timestamp_opt *)(scale + 1);
++  timestamp->opt.kind = 8;
++  timestamp->opt.length = 10;
++  timestamp->tsval = grub_cpu_to_be32 (grub_get_time_ms ());
++  timestamp->tsecr = 0;
++
+   tcph->checksum = grub_net_ip_transport_checksum (nb, GRUB_NET_IP_TCP,
+ 						   &socket->inf->address,
+ 						   &socket->out_nla);
+@@ -745,6 +836,7 @@ grub_net_recv_tcp_packet (struct grub_net_buff *nb,
+ {
+   struct tcphdr *tcph;
+   grub_net_tcp_socket_t sock;
++  grub_uint32_t tsecr = 0;
+   grub_err_t err;
+ 
+   /* Ignore broadcast.  */
+@@ -771,6 +863,35 @@ grub_net_recv_tcp_packet (struct grub_net_buff *nb,
+       return GRUB_ERR_NONE;
+     }
+ 
++  if ((grub_be_to_cpu16 (tcph->flags >> 12)) > 5)
++    {
++      struct tcp_opt *opt;
++      grub_size_t remaining = nb->tail - nb->data;
++
++      opt = (struct tcp_opt *)(tcph + 1);
++      while (remaining > 0)
++	{
++	  grub_uint8_t len = opt->length;
++	  if (opt->kind == 8 || opt->kind == 0)
++	    break;
++	  if (opt->kind == 1)
++	    len = 1;
++	  if (len > remaining)
++	    remaining = 0;
++	  remaining -= len;
++	  opt = (struct tcp_opt *)((grub_uint8_t *)opt + len);
++	}
++
++      /* Ok we definitely have the timestamp option. */
++      if (opt->kind == 8)
++	{
++	  struct tcp_timestamp_opt *timestamp;
++
++	  timestamp = (struct tcp_timestamp_opt *)opt;
++	  tsecr = grub_be_to_cpu32 (timestamp->tsval);
++	}
++    }
++
+   FOR_TCP_SOCKETS (sock)
+   {
+     if (!(grub_be_to_cpu16 (tcph->dst) == sock->in_port
+@@ -906,6 +1027,8 @@ grub_net_recv_tcp_packet (struct grub_net_buff *nb,
+ 	      return err;
+ 	    }
+ 
++	  /* We only update the tsecr when we advance the window. */
++	  sock->cur_tsecr = tsecr;
+ 	  sock->their_cur_seq += (nb_top->tail - nb_top->data);
+ 	  if (grub_be_to_cpu16 (tcph->flags) & TCP_FIN)
+ 	    {
+-- 
+1.8.1
 
---047d7b873f8055757c052a7d98aa--
 
