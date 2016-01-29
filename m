@@ -1,63 +1,67 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aPD0w-00075F-HU
-	for mharc-grub-devel@gnu.org; Fri, 29 Jan 2016 12:39:18 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:48853)
+	id 1aPDDA-0006iR-CY
+	for mharc-grub-devel@gnu.org; Fri, 29 Jan 2016 12:51:56 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:52085)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1aPD0l-0006gM-8u
-	for grub-devel@gnu.org; Fri, 29 Jan 2016 12:39:08 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1aPDD6-0006aj-SM
+	for grub-devel@gnu.org; Fri, 29 Jan 2016 12:51:54 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1aPD0i-00077w-H6
-	for grub-devel@gnu.org; Fri, 29 Jan 2016 12:39:07 -0500
-Received: from mail-lf0-x22f.google.com ([2a00:1450:4010:c07::22f]:34889)
+	(envelope-from <arvidjaar@gmail.com>) id 1aPDD2-00027N-G0
+	for grub-devel@gnu.org; Fri, 29 Jan 2016 12:51:52 -0500
+Received: from mail-lb0-x233.google.com ([2a00:1450:4010:c04::233]:35506)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1aPD0i-000770-9i
-	for grub-devel@gnu.org; Fri, 29 Jan 2016 12:39:04 -0500
-Received: by mail-lf0-x22f.google.com with SMTP id c192so51569882lfe.2
-	for <grub-devel@gnu.org>; Fri, 29 Jan 2016 09:39:04 -0800 (PST)
+	(envelope-from <arvidjaar@gmail.com>) id 1aPDD2-000271-1q
+	for grub-devel@gnu.org; Fri, 29 Jan 2016 12:51:48 -0500
+Received: by mail-lb0-x233.google.com with SMTP id bc4so45110408lbc.2
+	for <grub-devel@gnu.org>; Fri, 29 Jan 2016 09:51:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=subject:to:references:from:message-id:date:user-agent:mime-version
 	:in-reply-to:content-type:content-transfer-encoding;
-	bh=4Bn5fTOe0w1n2B5p30vb/gOYe5VKAaAJQZgCpVZx8JM=;
-	b=w8lpl6mb/JTnqt5hCnFqkUpdRN4IH7u6m5ffxXmbuk4/a3V3gi9DVpC+w+e2IiRVPD
-	vpIq6PWSMuD8/6JPwyESFAxituDHXJlgFnfyad7RDW7exnCAGk7p/OgT9IopcVQr8rNO
-	fBYdN1i20WCv6FzjSGzqf30Bo8f6CaacLvGTq2l+g4u5XpI2DFcd4alO3bLAoMgZirvw
-	Tu/zZGbGI13xDu/EkLQvHmROE2IO5JJHSK/TvEqPlhh1j9VnZr72dpqQlDGlFfygKnXC
-	4tP9shjVG/hxhakBeNmJDLylzSh/6jPyvV/NNMFoKwAygo+kgTqmhBjDmuYMPkpuDJhT
-	1dtg==
+	bh=yqFeAfBHEEMlvASebYgmL+fZFVXRm2LjAjHvgqme1dA=;
+	b=ZZF15YOBckJu61TySw06z2ptO2/1Y+SxTLoVXyJilDsINB4bxa5ygxF6ZMLfb3n1OV
+	uq/rBzLWTzEXPOlkdxKxpHLV4DnwXM3VRo6Qn45+zS4sE9ocTTtdBl7uEOJqa+mxAzMe
+	npidYaCFdx9Xq10Cz+TInJ0prsuITyw9G2cVQQkm9pMBnqUYiqrETmmbHrGehZnDlvcK
+	IHOWWxCc7O+Tm4+1vQdWFdIH0fZ+JEqzHZWlFaOXxjd+w/xNlIVMHUFEKm96tC74mIfq
+	B8IzNj5tgoTKGnd4R6g5z2OtrJk2CVg4YHAULG65ETaAR+hAWUG/y5f69u5koxij0Dvm
+	h4TQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20130820;
 	h=x-gm-message-state:subject:to:references:from:message-id:date
 	:user-agent:mime-version:in-reply-to:content-type
 	:content-transfer-encoding;
-	bh=4Bn5fTOe0w1n2B5p30vb/gOYe5VKAaAJQZgCpVZx8JM=;
-	b=c55cvZ+hFPL/+shTaS7A0o8ygbYtaAkQw9S6oEBUkrbiZ0oucVRCcqjvXzo9FxAcfO
-	JBrkGeXv1TcC0UKLLR83V6WAjA/ovmmLTcBKlhqLQ4yt9mkojHtH55d5rPT2t+i3WtNp
-	A9kINk7AMQ3a51grgPs64wZvBlkECIaNC7bAMmP5RT0PNx/OSr9iomWwdC/+Jio7YwTQ
-	qSOfhuiA5myW+xqwP+VxX2POYxTzxW35cshIBd2keT3/SRLHQFSX5FbDwyE6p9tHcwe2
-	i4wa1SA8aOd45+rdql/8zSrzRVAGWRM7X44c6AR+aBFSTlis9ttduspgZZlYH/et7BPY
-	hw9Q==
-X-Gm-Message-State: AG10YOSm/2yj+c0gTP9Brb+e5K8NypEja8z3ih9/P3NJ1g4v/e2oGqruFgwu24EHt4HciQ==
-X-Received: by 10.25.90.83 with SMTP id o80mr3837940lfb.23.1454089143539;
-	Fri, 29 Jan 2016 09:39:03 -0800 (PST)
+	bh=yqFeAfBHEEMlvASebYgmL+fZFVXRm2LjAjHvgqme1dA=;
+	b=JCH7QedH1mCeIY1oCYe6fJWES9B2dd9/mKr9K3AV96mokJ9P0VpCepdbQhkzz8ROoN
+	ReRkTRTgA3WWaBh/wdPxqFW4Q4fDWrd3CxbRAP5ovnYfk3Mo1qgYMpDcWnKluV9Lf071
+	GGo8wzidABditFnjjfHkhn2M8lHKVIA0fME9/miFC8TV7bEloZIm/6D/3f4bv4oB+ERO
+	OSLGWaGdj7blCK1+cEFguE4iMtwR9XT/FwK2edAG3ICtdeHbeL/9ZYpIIEk2TuRt7Oid
+	jFJDLS7kdYaQZfSrOKbBitJeRt9aDGlV62HQZv/98WELEKGqFvLBspw6d/55K2vwg20X
+	Ml1A==
+X-Gm-Message-State: AG10YOSuYt/sasiesaVKymriD4FFtuKFH0xlHB5KR09aac4X4tsXNazKB3MRpmKSueWQnA==
+X-Received: by 10.112.148.131 with SMTP id ts3mr3824999lbb.102.1454089907143; 
+	Fri, 29 Jan 2016 09:51:47 -0800 (PST)
 Received: from [192.168.1.41] (ppp109-252-76-159.pppoe.spdop.ru.
 	[109.252.76.159])
-	by smtp.gmail.com with ESMTPSA id zk9sm2248655lbb.3.2016.01.29.09.39.02
+	by smtp.gmail.com with ESMTPSA id 88sm1665105lfr.44.2016.01.29.09.51.45
 	for <grub-devel@gnu.org> (version=TLSv1/SSLv3 cipher=OTHER);
-	Fri, 29 Jan 2016 09:39:02 -0800 (PST)
-Subject: Re: "newc additions on runtime" feature?
+	Fri, 29 Jan 2016 09:51:45 -0800 (PST)
+Subject: Re: [PATCH v2] Initial support for the android bootimg filesystem.
 To: grub-devel@gnu.org
-References: <eb853cbf00c967d1c6d1f9a9ee9ae56b@shealevy.com>
+References: <1cf383303135546a37c29c688f85327142ac55fc@atmail.dreamhost.com>
+	<39de9fe252169e0cb83b1216667ea879e555a70c@atmail.dreamhost.com>
+	<CAA91j0UzAEvBSdvThzX3PZmCTQjsH98udw3=4hLDr5weN-szfw@mail.gmail.com>
+	<4e65ec6c24e6f28976d3458bdfcb9e15@shealevy.com>
+	<CAEaD8JMFncFu48F4yYA9a77cfya4EwJd1TafdS5mAsexxvq_dw@mail.gmail.com>
 From: Andrei Borzenkov <arvidjaar@gmail.com>
-Message-ID: <56ABA3B1.5030406@gmail.com>
-Date: Fri, 29 Jan 2016 20:38:57 +0300
+Message-ID: <56ABA6B0.4080708@gmail.com>
+Date: Fri, 29 Jan 2016 20:51:44 +0300
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
 	Thunderbird/38.5.1
 MIME-Version: 1.0
-In-Reply-To: <eb853cbf00c967d1c6d1f9a9ee9ae56b@shealevy.com>
+In-Reply-To: <CAEaD8JMFncFu48F4yYA9a77cfya4EwJd1TafdS5mAsexxvq_dw@mail.gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2a00:1450:4010:c07::22f
+X-Received-From: 2a00:1450:4010:c04::233
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -70,22 +74,167 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 29 Jan 2016 17:39:08 -0000
+X-List-Received-Date: Fri, 29 Jan 2016 17:51:54 -0000
 
-29.01.2016 18:18, Shea Levy пишет:
-> Hi all,
-> 
-> Commit 92750e4c ("Add ability to generate newc additions on runtime.")
-> introduced special handling of initrd names starting with "newc:". I
-> can't find any documentation for this feature nor any example of it
-> actually in use; what are its semantics? Is there any chance this
-> functionality can be removed?
-> 
-> I ask because I am writing a new loader for android bootimgs and have to
-> bypass the normal 'initrd' command.
+29.01.2016 20:37, Vladimir 'phcoder' Serbinenko пишет:
+> I actually think that both approaches have pros and cons. Can we settle on
+> a design before plunging forward?
+> We should have feature parity between Android image and plain linux. I.a.
+> it should be possible to replace or append initrd and command line. Doing
+> this with a single command is tricky. Does bootimg come with a command line
+> or is it just a bundle of Linux image and initrd? Have you considered
+> making linux recognize androidimg and pull linux out of it? Adding
+> androidimg: alongside newc: syntax to initrd?
 > 
 
-Just ignore it. It is used to build cpio archive from directory on the
-fly, but you have single initrd with known size. Just allocate and
-initialize initrd_ctx directly and pass it to common code.
+As far as I understand this is single file that packs kernel, initrd and
+command line in one unit.
+
+https://www.compulab.co.il/workspace/mediawiki/index.php5/Android:_Boot_image
+
+I am not sure it is correct to treat it as free standing Linux kernel.
+
+> Le ven. 29 janv. 2016 15:13, Shea Levy <shea@shealevy.com> a écrit :
+> 
+>> On 2016-01-29 04:18, Andrei Borzenkov wrote:
+>>> On Fri, Jan 29, 2016 at 2:48 AM,  <shea@shealevy.com> wrote:
+>>>> Is it important that this go the "dedicated loader" route? It looks
+>>>> like
+>>>> quite a bit of work to abstract out the functionality of the "linux"
+>>>> and
+>>>> "initrd" commands in a way that enables reuse from other commands.
+>>>>
+>>>
+>>> "It needs work" is rather weak argument against doing something.
+>>>
+>>> Actually it is not that much work, at least for initial
+>>> implementation. You could use "anonymous" files that are instantiated
+>>> on the fly (see verify command for example how to do it); that needs
+>>> minimal changes to linux/initrd to split out front end part that
+>>> opens
+>>> files. All further processing would then be shared.
+>>>
+>>
+>> OK, will take this approach.
+>>
+>>>
+>>>>
+>>>> The main reason was that it wasn't clear how to easily reuse the
+>>>> code in the
+>>>> linux module to load the kernel and initrd; a secondary reason is to
+>>>> allow
+>>>> overriding the kernel command line or whatever provided in the
+>>>> bootimg. If
+>>>
+>>> Dealing with stored command line on grub shell level is not simpler
+>>> due to fun with word splitting and quoting. Working with it in C
+>>> would
+>>> be easier. But here again is the question if we can treat Android as
+>>> Linux. E.g. does Android support (or required to support) vga and mem
+>>> parameters? If not, this part is obviously redundant.
+>>>
+>>
+>> At least for android-x86 (the part I'm most familiar with), android is
+>> just a normal Linux as far as bootloading/command line is concerned.
+>>
+>>>
+>>> Nothing prevents Android command from supporting extra kernel
+>>> arguments that override stored command line.
+>>>
+>>>> there is a relatively straightforward path to fix the first one,
+>>>> though, I'm
+>>>> happy to do that and figure out ways to override later once the need
+>>>> actually arises, if ever.
+>>>>
+>>>> ~Shea
+>>>>
+>>>>
+>>>>
+>>>> ----- Original Message -----
+>>>> From:
+>>>> "The development of GNU GRUB" <grub-devel@gnu.org>
+>>>>
+>>>> To:
+>>>> "The development of GNU GRUB" <grub-devel@gnu.org>
+>>>> Cc:
+>>>> "Shea Levy" <shea@shealevy.com>
+>>>> Sent:
+>>>> Wed, 27 Jan 2016 10:22:34 +0300
+>>>> Subject:
+>>>> Re: [PATCH v2] Initial support for the android bootimg filesystem.
+>>>>
+>>>>
+>>>> On Tue, Jan 26, 2016 at 10:42 PM, Shea Levy <shea@shealevy.com>
+>>>> wrote:
+>>>>> Currently, the kernel and, if present, the ramdisk are made
+>>>>> available as
+>>>>> regular files.
+>>>>
+>>>> ...
+>>>>> +
+>>>>> +struct boot_img_hdr
+>>>>> +{
+>>>>> + uint8_t magic[BOOT_MAGIC_SIZE];
+>>>>> +
+>>>>> + uint32_t kernel_size;
+>>>>> + uint32_t kernel_addr;
+>>>>> +
+>>>>> + uint32_t ramdisk_size;
+>>>>> + uint32_t ramdisk_addr;
+>>>>> +
+>>>>> + uint32_t second_size;
+>>>>> + uint32_t second_addr;
+>>>>> +
+>>>>> + uint32_t tags_addr;
+>>>>> + uint32_t page_size;
+>>>>> + uint32_t unused[2];
+>>>>> +
+>>>>> + uint8_t name[BOOT_NAME_SIZE];
+>>>>> +
+>>>>> + uint8_t cmdline[BOOT_ARGS_SIZE];
+>>>>> +
+>>>>> + uint32_t id[8];
+>>>>> +
+>>>>> + uint8_t extra_cmdline[BOOT_EXTRA_ARGS_SIZE];
+>>>>> +} GRUB_PACKED;
+>>>>> +
+>>>>
+>>>> What is the use case for exposing it as filesystem in the first
+>>>> place?
+>>>> Dedicated android loader that reads them looks more logical.
+>>>>
+>>>> Should this layout/content ever change in the future it will be near
+>>>> to impossible to modify without breaking unknown number of users
+>>>> relying on it; while simple
+>>>>
+>>>> android hd1,msdos4
+>>>>
+>>>> can transparently handle any forward and backward compatibility
+>>>> without impacting existing grub.cfg.
+>>>>
+>>>> _______________________________________________
+>>>> Grub-devel mailing list
+>>>> Grub-devel@gnu.org
+>>>> https://lists.gnu.org/mailman/listinfo/grub-devel
+>>>
+>>> _______________________________________________
+>>> Grub-devel mailing list
+>>> Grub-devel@gnu.org
+>>> https://lists.gnu.org/mailman/listinfo/grub-devel
+>>
+>>
+>> _______________________________________________
+>> Grub-devel mailing list
+>> Grub-devel@gnu.org
+>> https://lists.gnu.org/mailman/listinfo/grub-devel
+>>
+> 
+> 
+> 
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+> 
+
 
