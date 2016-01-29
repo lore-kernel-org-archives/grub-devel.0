@@ -1,36 +1,52 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aOzZV-0000qp-Px
-	for mharc-grub-devel@gnu.org; Thu, 28 Jan 2016 22:18:05 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:48236)
+	id 1aP2Jc-0007Rg-VK
+	for mharc-grub-devel@gnu.org; Fri, 29 Jan 2016 01:13:52 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:53364)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <mchang@suse.com>) id 1aOzZS-0000h9-Vw
-	for grub-devel@gnu.org; Thu, 28 Jan 2016 22:18:04 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1aP2Ja-0007P5-1q
+	for grub-devel@gnu.org; Fri, 29 Jan 2016 01:13:51 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <mchang@suse.com>) id 1aOzZP-0007ka-PL
-	for grub-devel@gnu.org; Thu, 28 Jan 2016 22:18:02 -0500
-Received: from victor.provo.novell.com ([137.65.250.26]:34488
-	helo=prv3-mh.provo.novell.com) by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <mchang@suse.com>) id 1aOzZP-0007jr-GK
-	for grub-devel@gnu.org; Thu, 28 Jan 2016 22:17:59 -0500
-Received: from leap-t5810.suse (prv-ext-foundry1int.gns.novell.com
-	[137.65.251.240])
-	by prv3-mh.provo.novell.com with ESMTP (TLS encrypted);
-	Thu, 28 Jan 2016 20:17:47 -0700
-Date: Fri, 29 Jan 2016 11:17:42 +0800
-From: Michael Chang <mchang@suse.com>
-To: grub-devel@gnu.org
-Subject: Re: [PATCH] 10_linux: avoid multi-device root= kernel argument
-Message-ID: <20160129031742.GA24181@leap-t5810.suse>
-Mail-Followup-To: grub-devel@gnu.org
-References: <CAC+fKQW3LZDiuuEiGqWzK8Zkk=eRvJNs02LmEC9Y8v_M8OGrbQ@mail.gmail.com>
-	<1453999601-7706-1-git-send-email-arvidjaar@gmail.com>
+	(envelope-from <arvidjaar@gmail.com>) id 1aP2JY-00010r-Qi
+	for grub-devel@gnu.org; Fri, 29 Jan 2016 01:13:49 -0500
+Received: from mail-ig0-x234.google.com ([2607:f8b0:4001:c05::234]:37729)
+	by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <arvidjaar@gmail.com>) id 1aP2JY-00010m-Kp
+	for grub-devel@gnu.org; Fri, 29 Jan 2016 01:13:48 -0500
+Received: by mail-ig0-x234.google.com with SMTP id h5so27671541igh.0
+	for <grub-devel@gnu.org>; Thu, 28 Jan 2016 22:13:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=mime-version:date:message-id:subject:from:to:content-type;
+	bh=qRzpJ7FJqG1FKApYOXFO52GKXxCnX0QFv3fI9kyF3eI=;
+	b=HQI5sfsV0i/MujLsNkaQdPPKcw+bfMNHE8y3V+R0lAV6buBrLnivD2iuq+Qu97rR0c
+	Cy1sQbKAdt9F3JkdXr96TeeUcHAJEnQ9hwbJAAEWhNrPz60ocKBkMoyKRuKcr3K3djiX
+	+PSptabi8SxanmZmn/TsnJfcoro8qKCbDr8KkzHn6Q6jGCDNX2pzPJNK7iNFG8tQ5xyt
+	UO1N9wIe8WcPFEPR259BUoN/7ipR8zw257DlBVtPZEv9Fu4tVFy9TPuMSF6/vxJAXKJy
+	LcJmoGmUcijffu7GaHkg19Egqd3i4sGHXqccfHvNDYEiXbGG6CAhbNYZzOcOT/18Uzzb
+	FdfQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20130820;
+	h=x-gm-message-state:mime-version:date:message-id:subject:from:to
+	:content-type;
+	bh=qRzpJ7FJqG1FKApYOXFO52GKXxCnX0QFv3fI9kyF3eI=;
+	b=A6v0TQwSC+m/8wBzchDMN7BdvwmvUf2Gl/WnFwEl9nfcjBZGGrwVVWq3kmvccJvpWx
+	fhDpPayINYYAVewfH1wLSZ4b/uusGC9pF5xURUGBDCrWqyyDi87FQTf7BFakBtZ58xdC
+	jEdEvXEMvCcXYP1YS+4yqqt5cCHnP7aeWj025FJQuqClq+PztNSeGvvckhlD4173HKYL
+	cd4tFTAyq/RQNEz8V0/H2BKtHMK3ngmK6XCSMipf1tgjLWFizFH3jr7xAcNcTGEOW5Sm
+	W1gTAiUFw4Hj9SKLnTTodWcUYRF8JovWhVgTjUDEg6ODHBx3PDFuhof//vaSTafXnqCw
+	fpKw==
+X-Gm-Message-State: AG10YOT8QCoaO1nY0hKskCsGB9CQi6oHEsr9KjfIvhoYX01QbK9EXO9y+bZQvUPl8hNV+zHc5ciT93rBO13y0Q==
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <1453999601-7706-1-git-send-email-arvidjaar@gmail.com>
-User-Agent: Mutt/1.5.24 (2015-08-30)
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
-X-Received-From: 137.65.250.26
+X-Received: by 10.50.161.8 with SMTP id xo8mr7482726igb.27.1454048028081; Thu,
+	28 Jan 2016 22:13:48 -0800 (PST)
+Received: by 10.107.154.73 with HTTP; Thu, 28 Jan 2016 22:13:48 -0800 (PST)
+Date: Fri, 29 Jan 2016 09:13:48 +0300
+Message-ID: <CAA91j0XasGffa+pMcjzgNTU7hUzxjwr6gGRHSxn6vhu=qG8m1g@mail.gmail.com>
+Subject: strip --strip-unneeded adds back section symbols
+From: Andrei Borzenkov <arvidjaar@gmail.com>
+To: binutils@sourceware.org, The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset=UTF-8
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 2607:f8b0:4001:c05::234
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -43,72 +59,43 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 29 Jan 2016 03:18:04 -0000
+X-List-Received-Date: Fri, 29 Jan 2016 06:13:51 -0000
 
-On Thu, Jan 28, 2016 at 07:46:41PM +0300, Andrei Borzenkov wrote:
-> If root filesystem is multidev btrfs, do not attempt to pass all devices as
-> kernel root= argument. This results in splitting command line in GRUB due to
-> embedded newline and even if we managed to quote it, kernel does not know how
-> to interpret it anyway. Multidev btrfs requires user space device scanning,
-> so passing single device would not work too.
-> 
-> This still respects user settings GRUB_DISABLE_LINUX_UUID. Not sure what we
-> should do in this case.
-> 
-> Closes: 45709
+GRUB builds most of its code as loadable ELF modules. To reduce
+run-time size they are passed through "strip --strip-unneeded" (we
+also do some more mangling, full code is here [3]). Recently we added
+build-time module verifier to catch possible problems in toolchains
+output. After that we got bug report from FreeBSD user [1] that GRUB
+build started to fail. It was traced to module verifier reporting
+error for one specific module. One of checks is for non-empty symbol
+table and this module [2] got empty table after strip. According to
+user, this happened with both
 
-JFYI, this patch also has verified to solve a reported installation
-problem in Btrfs RAID 0 configuration in SUSE Linux. It would be great
-to have this patch included in upstream.
+elftoolchain r3223M
+GNU binutils 2.17.50 [FreeBSD] 2007-07-03
 
-Thanks,
-Michael
+This module is actually empty placeholder that does not have any code
+and data and exists only for the custom section that lists module
+dependencies.
 
-> 
-> ---
->  util/grub.d/10_linux.in     | 4 +++-
->  util/grub.d/20_linux_xen.in | 4 +++-
->  2 files changed, 6 insertions(+), 2 deletions(-)
-> 
-> diff --git a/util/grub.d/10_linux.in b/util/grub.d/10_linux.in
-> index 859b608..5a78513 100644
-> --- a/util/grub.d/10_linux.in
-> +++ b/util/grub.d/10_linux.in
-> @@ -43,9 +43,11 @@ case ${GRUB_DEVICE} in
->    ;;
->  esac
->  
-> +# btrfs may reside on multiple devices. We cannot pass them as value of root= parameter
-> +# and mounting btrfs requires user space scanning, so force UUID in this case.
->  if [ "x${GRUB_DEVICE_UUID}" = "x" ] || [ "x${GRUB_DISABLE_LINUX_UUID}" = "xtrue" ] \
->      || ! test -e "/dev/disk/by-uuid/${GRUB_DEVICE_UUID}" \
-> -    || uses_abstraction "${GRUB_DEVICE}" lvm; then
-> +    || test -e "${GRUB_DEVICE}" && uses_abstraction "${GRUB_DEVICE}" lvm; then
->    LINUX_ROOT_DEVICE=${GRUB_DEVICE}
->  else
->    LINUX_ROOT_DEVICE=UUID=${GRUB_DEVICE_UUID}
-> diff --git a/util/grub.d/20_linux_xen.in b/util/grub.d/20_linux_xen.in
-> index f532fb9..46045db 100644
-> --- a/util/grub.d/20_linux_xen.in
-> +++ b/util/grub.d/20_linux_xen.in
-> @@ -43,9 +43,11 @@ case ${GRUB_DEVICE} in
->    ;;
->  esac
->  
-> +# btrfs may reside on multiple devices. We cannot pass them as value of root= parameter
-> +# and mounting btrfs requires user space scanning, so force UUID in this case.
->  if [ "x${GRUB_DEVICE_UUID}" = "x" ] || [ "x${GRUB_DISABLE_LINUX_UUID}" = "xtrue" ] \
->      || ! test -e "/dev/disk/by-uuid/${GRUB_DEVICE_UUID}" \
-> -    || uses_abstraction "${GRUB_DEVICE}" lvm; then
-> +    || test -e "${GRUB_DEVICE}" && uses_abstraction "${GRUB_DEVICE}" lvm; then
->    LINUX_ROOT_DEVICE=${GRUB_DEVICE}
->  else
->    LINUX_ROOT_DEVICE=UUID=${GRUB_DEVICE_UUID}
-> -- 
-> tg: (ff84a9b..) u/btrfs-multidev (depends on: master)
-> 
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
+I could verify this behavior after building 2.17 (binutils-2_17 tag) from GIT.
+
+It appears that recent binutils (earliest version I have is 2.24)
+unconditionally add back section symbols when copying sections. I
+verified that filter_symbols() in strip actually removes everything
+from source module, and symbol table reappears deep in call chain
+initiated by copy_section(), where STT_SECTION is unconditionally
+added for every present section.
+
+Was this change intentional? Is there any standard that requires
+presence of these symbols in every ELF object? Note that these symbols
+passed filter as unneeded and as GRUB developer I would rather welcome
+2.17 behavior that allows us to further reduce run-time image size.
+
+Thank you!
+
+
+[1] https://savannah.gnu.org/bugs/?46986
+[2] https://savannah.gnu.org/bugs/download.php?file_id=36182
+[3] http://git.savannah.gnu.org/cgit/grub.git/tree/grub-core/genmod.sh.in
 
