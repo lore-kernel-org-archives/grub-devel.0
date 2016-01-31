@@ -1,43 +1,57 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aPtWh-0003pK-7V
-	for mharc-grub-devel@gnu.org; Sun, 31 Jan 2016 10:02:55 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:40579)
+	id 1aPzNJ-0007ER-2E
+	for mharc-grub-devel@gnu.org; Sun, 31 Jan 2016 16:17:37 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:53490)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <thuth@redhat.com>) id 1aPtWe-0003op-Ad
-	for grub-devel@gnu.org; Sun, 31 Jan 2016 10:02:53 -0500
+	(envelope-from <j.orti.alcaine@gmail.com>) id 1aPzNA-0006uR-Hc
+	for grub-devel@gnu.org; Sun, 31 Jan 2016 16:17:29 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <thuth@redhat.com>) id 1aPtWa-0008Um-9m
-	for grub-devel@gnu.org; Sun, 31 Jan 2016 10:02:52 -0500
-Received: from mx1.redhat.com ([209.132.183.28]:55696)
+	(envelope-from <j.orti.alcaine@gmail.com>) id 1aPzN9-00085N-Ec
+	for grub-devel@gnu.org; Sun, 31 Jan 2016 16:17:28 -0500
+Received: from mail-lb0-x22e.google.com ([2a00:1450:4010:c04::22e]:33626)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <thuth@redhat.com>) id 1aPtWa-0008St-4Q
-	for grub-devel@gnu.org; Sun, 31 Jan 2016 10:02:48 -0500
-Received: from int-mx13.intmail.prod.int.phx2.redhat.com
-	(int-mx13.intmail.prod.int.phx2.redhat.com [10.5.11.26])
-	by mx1.redhat.com (Postfix) with ESMTPS id 8BC1D8E390;
-	Sun, 31 Jan 2016 15:02:46 +0000 (UTC)
-Received: from [10.36.4.32] (vpn1-4-32.ams2.redhat.com [10.36.4.32])
-	by int-mx13.intmail.prod.int.phx2.redhat.com (8.14.4/8.14.4) with ESMTP
-	id u0VF2h8W016364
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=NO);
-	Sun, 31 Jan 2016 10:02:45 -0500
-Subject: Re: [PATCH] menu_entry: Disable cursor during update_screen()
-To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <1454077618-18986-1-git-send-email-thuth@redhat.com>
-	<56AC6740.6090008@gmail.com>
-From: Thomas Huth <thuth@redhat.com>
-Message-ID: <56AE2210.20008@redhat.com>
-Date: Sun, 31 Jan 2016 16:02:40 +0100
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
-	Thunderbird/38.5.0
+	(envelope-from <j.orti.alcaine@gmail.com>) id 1aPzN9-000859-6K
+	for grub-devel@gnu.org; Sun, 31 Jan 2016 16:17:27 -0500
+Received: by mail-lb0-x22e.google.com with SMTP id x4so65678262lbm.0
+	for <grub-devel@gnu.org>; Sun, 31 Jan 2016 13:17:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:cc:content-type;
+	bh=Pd4gdWsVp+nARFbqWLIvFXTrvx8FEM26fOWV/WaDeQ8=;
+	b=e0deE+wFKGmtPQMcfGvdU+yepPY4CnWZN7ETcayQOMs6A525LJTTMb60RcdTomh+o+
+	PhFEOiQS9I171huA2vDZzEaDFxXrEI5eOnsVP+BY2+OABDUS2vwYxyJLV8RMex5F23ys
+	6Ra/BttqG1tlz2veye0+Rkn/DIkqEdvcf3oKdBjMVsozNCSp5EWSZx+ircEp12SI2iDK
+	T5aDAjRm7AV3KJb9XKqZHjyaf4CAaIPZ+fTZ9Hczfuc7NiHRMu497DkBrs6U0/p79Peu
+	WqIaSrf6KyY5zul7FXLFQUOThuRYGcHHirECwP4hJ7V2miquH7wOvCVlUROW2/qskewg
+	Gq/w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20130820;
+	h=x-gm-message-state:mime-version:in-reply-to:references:date
+	:message-id:subject:from:to:cc:content-type;
+	bh=Pd4gdWsVp+nARFbqWLIvFXTrvx8FEM26fOWV/WaDeQ8=;
+	b=mi0fs48JdrSFl/Ar/twGQiLN76vtgmgUxCkUWL3ekLwWSxFrghPW0eRgy+CYc9QzZe
+	9PuKFSlKa799keF2lQDyrksA4u/naZPsWxc9hL9D5eymSrDtqAYuhNA+ykOm/uE3LMrO
+	g8DeCKmMmWkwhguXgiD8C1GSzyi3etj2Gl/Xdq4Qa78Su5SV4M5918U/Ovfd+1fuYcCq
+	hJk8kzvJIk7VFe7m9Wbptqb1cbNxNDQkiVYtgJfPbTjSLLgnlb1oam05OWC0AiJhz1BM
+	Sfib9EKaHI5tpytXefS/gFFFlrQQR1PxZNPb3EDIk8UaLv9kzWH+bmJJYcF6PGMZXdvW
+	q1vA==
+X-Gm-Message-State: AG10YOT43QGZ/FWmc94M1kz9EiX7GPAfoTzkbG+pnKXuYSFlmpM1nSMxJgdqolzBh7DifHlr2WMEMxGMmA+PDQ==
 MIME-Version: 1.0
-In-Reply-To: <56AC6740.6090008@gmail.com>
-Content-Type: text/plain; charset=utf-8
-X-Scanned-By: MIMEDefang 2.68 on 10.5.11.26
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
-X-Received-From: 209.132.183.28
-Cc: arvidjaar@gmail.com
+X-Received: by 10.112.139.164 with SMTP id qz4mr6923103lbb.41.1454275045847;
+	Sun, 31 Jan 2016 13:17:25 -0800 (PST)
+Received: by 10.112.59.228 with HTTP; Sun, 31 Jan 2016 13:17:25 -0800 (PST)
+In-Reply-To: <1453999601-7706-1-git-send-email-arvidjaar@gmail.com>
+References: <CAC+fKQW3LZDiuuEiGqWzK8Zkk=eRvJNs02LmEC9Y8v_M8OGrbQ@mail.gmail.com>
+	<1453999601-7706-1-git-send-email-arvidjaar@gmail.com>
+Date: Sun, 31 Jan 2016 22:17:25 +0100
+Message-ID: <CAC+fKQVP4CshJiNOe=2v2ayODTXh6EHeL_RMMmFgbkbQ3iLsXg@mail.gmail.com>
+Subject: Re: [PATCH] 10_linux: avoid multi-device root= kernel argument
+From: Juan Orti Alcaine <j.orti.alcaine@gmail.com>
+To: Andrei Borzenkov <arvidjaar@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 2a00:1450:4010:c04::22e
+Cc: grub-devel@gnu.org, jamespharvey20@gmail.com
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -50,29 +64,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 31 Jan 2016 15:02:53 -0000
+X-List-Received-Date: Sun, 31 Jan 2016 21:17:29 -0000
 
- Hi,
+2016-01-28 17:46 GMT+01:00 Andrei Borzenkov <arvidjaar@gmail.com>:
+> If root filesystem is multidev btrfs, do not attempt to pass all devices as
+> kernel root= argument. This results in splitting command line in GRUB due to
+> embedded newline and even if we managed to quote it, kernel does not know how
+> to interpret it anyway. Multidev btrfs requires user space device scanning,
+> so passing single device would not work too.
+>
+> This still respects user settings GRUB_DISABLE_LINUX_UUID. Not sure what we
+> should do in this case.
+>
+> Closes: 45709
+>
 
-On 30.01.2016 08:33, Andrei Borzenkov wrote:
-> 29.01.2016 17:26, Thomas Huth =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
->> When running grub in a VGA console of a KVM pseries guest on PowerPC,
->> you can see the cursor sweeping over the whole line when entering a
->> character in editor mode. This is visible because grub always refreshe=
-s
->> the whole line when entering a character in editor mode, and drawing
->> characters is quite a slow operation with the firmware used for the
->> powerpc pseries guests (SLOF).
->> To avoid this ugliness, the cursor should be disabled when refreshing
->> the screen contents during update_screen().
->>
->=20
-> While it looks OK - any reason it is not present in Fedora grub2 GIT?
+This patch fixes my problem reported here:
+https://bugzilla.redhat.com/show_bug.cgi?id=1294532
+Now, the kernel root option is correctly generated as root=UUID=xxxx
+instead of the broken multiline list of devices as before.
 
-Sorry, I didn't quite got your question ... do you mean the problem can
-not be seen with the version from Fedora? If so, how did you start QEMU
-to run the guest?
-
- Thomas
-
+Thank you.
 
