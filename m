@@ -1,51 +1,49 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aPo3Y-0007IN-Bn
-	for mharc-grub-devel@gnu.org; Sun, 31 Jan 2016 04:12:28 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:33376)
+	id 1aPs0J-000845-F2
+	for mharc-grub-devel@gnu.org; Sun, 31 Jan 2016 08:25:23 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:48056)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1aPo3W-0007Hy-Hp
-	for grub-devel@gnu.org; Sun, 31 Jan 2016 04:12:27 -0500
+	(envelope-from <konrad.wilk@oracle.com>) id 1aPs0G-00083u-Pj
+	for grub-devel@gnu.org; Sun, 31 Jan 2016 08:25:21 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1aPo3V-0008Tt-RG
-	for grub-devel@gnu.org; Sun, 31 Jan 2016 04:12:26 -0500
-Received: from mail-wm0-x22a.google.com ([2a00:1450:400c:c09::22a]:34123)
+	(envelope-from <konrad.wilk@oracle.com>) id 1aPs0D-0002yb-Hb
+	for grub-devel@gnu.org; Sun, 31 Jan 2016 08:25:20 -0500
+Received: from aserp1040.oracle.com ([141.146.126.69]:22285)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1aPo3V-0008Th-KE
-	for grub-devel@gnu.org; Sun, 31 Jan 2016 04:12:25 -0500
-Received: by mail-wm0-x22a.google.com with SMTP id 128so32938182wmz.1
-	for <grub-devel@gnu.org>; Sun, 31 Jan 2016 01:12:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:from:date:message-id:subject:to:content-type;
-	bh=OVK2z0EhMYre0BWnVekvGayHUjGQ3zirksnSFtuIRL0=;
-	b=LimotDzwnM27iR1x+E6XliRc6GGwEFGnt5/Mf8446e5xw9jhQrVTopWmlFryEeVzHD
-	+jhZA2r6fRUT0bwfjhw0rny1jRtWNr4aGt1rNIYIyFYfBs69mrD+pyrHsD03smnOPTri
-	AAKB/bFGXnPT9wfcf7lZtZgoSVD+KEH14EDtXl2ASD+BXA8JekoQmdULKEU7HOwQOE0P
-	1JEH+Tasu0Cvr7EUVjT7PO/xZRpZNnUEMQfKH2oFEFqNNer3jUGOlYbPZ1X/KE1gmLcA
-	XWmvOXsReDOqAjL1qlL5XQ0XDq5aGhONibl/YqVYj2d0YvO9saXuSst6ZkN/6kyJpRaj
-	KRuQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20130820;
-	h=x-gm-message-state:mime-version:from:date:message-id:subject:to
-	:content-type;
-	bh=OVK2z0EhMYre0BWnVekvGayHUjGQ3zirksnSFtuIRL0=;
-	b=fyj352f5DbrMlyGFT5Cy0df81d0nv2x6IRchuxWLp9Hcr4ispZFvMDHAWW8I0SY0Ww
-	EYCQmsGKuqXwrRkW8aeeWVIcIb6gyKsp+nKnjbE5Ph6kXpS9lNbbUrXpz8dpMo61wSwp
-	pXqUR1C66e4+7TMRd4Wr7FBM2AQ5yUPE0Q0Mvc5yK2Dbi5V+n7fyspqMXEuJlhNS32AX
-	/QgDvLbw3J0cz8ws0e3mjnLT77KnQrZfR4Vo+5fD2JlEKmiCDNTum3BVOZ2RGa9KG5dt
-	a4lWL9Wq+FH1GHeKiJ2kGfWufHkkAMp6LQsdVxgwryYi9p1upKu5qkcW05hzH9LZagrW
-	Ipmw==
-X-Gm-Message-State: AG10YOTk5AIlaeHguX11xylMGVslaGlmGfCSNyuTszIYEZ0gjeat1/ChBqkr+VvGOUgmOTxOGjS9KViqtisaKQ==
-X-Received: by 10.194.250.39 with SMTP id yz7mr19306467wjc.92.1454231544699;
-	Sun, 31 Jan 2016 01:12:24 -0800 (PST)
+	(envelope-from <konrad.wilk@oracle.com>) id 1aPs0D-0002yU-Ac
+	for grub-devel@gnu.org; Sun, 31 Jan 2016 08:25:17 -0500
+Received: from userv0021.oracle.com (userv0021.oracle.com [156.151.31.71])
+	by aserp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
+	ESMTP id u0VDPDvt011681
+	(version=TLSv1 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK);
+	Sun, 31 Jan 2016 13:25:14 GMT
+Received: from aserv0122.oracle.com (aserv0122.oracle.com [141.146.126.236])
+	by userv0021.oracle.com (8.13.8/8.13.8) with ESMTP id u0VDPDeb008884
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=FAIL);
+	Sun, 31 Jan 2016 13:25:13 GMT
+Received: from abhmp0013.oracle.com (abhmp0013.oracle.com [141.146.116.19])
+	by aserv0122.oracle.com (8.13.8/8.13.8) with ESMTP id u0VDPC3N021704;
+	Sun, 31 Jan 2016 13:25:12 GMT
+Received: from [192.168.2.105] (/209.6.196.81)
+	by default (Oracle Beehive Gateway v4.0)
+	with ESMTP ; Sun, 31 Jan 2016 05:25:12 -0800
+User-Agent: K-9 Mail for Android
+In-Reply-To: <CAEaD8JPfZ7nKDHNF8p6e5jHXj45=RjsBxQfXXvCdMHDa9tB7Pw@mail.gmail.com>
+References: <CAEaD8JPfZ7nKDHNF8p6e5jHXj45=RjsBxQfXXvCdMHDa9tB7Pw@mail.gmail.com>
 MIME-Version: 1.0
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Sun, 31 Jan 2016 09:12:15 +0000
-Message-ID: <CAEaD8JPfZ7nKDHNF8p6e5jHXj45=RjsBxQfXXvCdMHDa9tB7Pw@mail.gmail.com>
-Subject: FOSDEM
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary=001a11c29d82a49f73052a9daae5
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2a00:1450:400c:c09::22a
+Content-Type: text/plain;
+ charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: FOSDEM
+From: Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>
+Date: Sun, 31 Jan 2016 08:25:08 -0500
+To: The development of GNU GRUB <grub-devel@gnu.org>,
+	"Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>,
+	The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <6079DDC3-1FF9-478D-95E3-2787FDCB2FDA@oracle.com>
+X-Source-IP: userv0021.oracle.com [156.151.31.71]
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
+X-Received-From: 141.146.126.69
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -58,19 +56,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 31 Jan 2016 09:12:27 -0000
+X-List-Received-Date: Sun, 31 Jan 2016 13:25:22 -0000
 
---001a11c29d82a49f73052a9daae5
-Content-Type: text/plain; charset=UTF-8
+On January 31, 2016 4:12:15 AM EST, Vladimir 'phcoder' Serbinenko <phcoder@=
+gmail=2Ecom> wrote:
+>If anybody would like to connect or discuss patches, design and so on,
+>feel
+>free to drop by at coreboot booth at FOSDEM=2E Non-coreboot GRUB topics
+>are
+>welcome as well
 
-If anybody would like to connect or discuss patches, design and so on, feel
-free to drop by at coreboot booth at FOSDEM. Non-coreboot GRUB topics are
-welcome as well
+Thank you=2E
 
---001a11c29d82a49f73052a9daae5
-Content-Type: text/html; charset=UTF-8
+Could you in the future give more than 0 day notice please?
 
-<span>If anybody would like to connect or discuss patches, design and so on, feel free to drop by at coreboot booth at FOSDEM. Non-coreboot GRUB topics are welcome as well</span>
+In lieu of face to face at FOSDEM would it be possible to setup Google Han=
+gout meeting next week?
 
---001a11c29d82a49f73052a9daae5--
+Thanks!
+
+>
+>
+>------------------------------------------------------------------------
+>
+>_______________________________________________
+>Grub-devel mailing list
+>Grub-devel@gnu=2Eorg
+>https://lists=2Egnu=2Eorg/mailman/listinfo/grub-devel
+
+
 
