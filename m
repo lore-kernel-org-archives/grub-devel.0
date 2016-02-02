@@ -1,54 +1,55 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aQb0m-0005UQ-1u
-	for mharc-grub-devel@gnu.org; Tue, 02 Feb 2016 08:28:52 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:40561)
+	id 1aQgpf-0003uu-7i
+	for mharc-grub-devel@gnu.org; Tue, 02 Feb 2016 14:41:47 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:60127)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1aQb0i-0005TT-Ol
-	for grub-devel@gnu.org; Tue, 02 Feb 2016 08:28:49 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1aQgpc-0003tw-TA
+	for grub-devel@gnu.org; Tue, 02 Feb 2016 14:41:46 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1aQb0h-00045A-R2
-	for grub-devel@gnu.org; Tue, 02 Feb 2016 08:28:48 -0500
-Received: from mail-ig0-x233.google.com ([2607:f8b0:4001:c05::233]:33432)
+	(envelope-from <arvidjaar@gmail.com>) id 1aQgpY-00048Y-O4
+	for grub-devel@gnu.org; Tue, 02 Feb 2016 14:41:44 -0500
+Received: from mail-lf0-x234.google.com ([2a00:1450:4010:c07::234]:35816)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1aQb0h-000454-Lh
-	for grub-devel@gnu.org; Tue, 02 Feb 2016 08:28:47 -0500
-Received: by mail-ig0-x233.google.com with SMTP id z14so60445325igp.0
-	for <grub-devel@gnu.org>; Tue, 02 Feb 2016 05:28:47 -0800 (PST)
+	(envelope-from <arvidjaar@gmail.com>) id 1aQgpY-00048L-Ap
+	for grub-devel@gnu.org; Tue, 02 Feb 2016 14:41:40 -0500
+Received: by mail-lf0-x234.google.com with SMTP id l143so58944334lfe.2
+	for <grub-devel@gnu.org>; Tue, 02 Feb 2016 11:41:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type; bh=8dkgXJnxjPyfZ167FTVGfg12qKcW7Nw1hdH5TRgCKWw=;
-	b=V95YJ8veyuKEKe56/pwYfx6B3ErMY3npyJ6D/LPvvd38OQSW2tbkzV4OuokGcCTkR/
-	gjsdpL8r+UB9k5LTWeQND9VUJnY4iszCYMRXU/j51D4C5UZ/jnjxFbYNBuhuxeCVFodw
-	kZWRB3pPy/lyqK3re34Hvkd38HsuVK9C2uBa2QdxyfaOC33n9F4RdVnuR2X+N0YJ0RfA
-	F0OWNQBGibpaJ0O6ijyRNrLiFhCmdL+/9O9DHPf6V1kAfUe/dd+urBke3KIuS82+Wd6P
-	rP2zfTjyH2FegPTteRWdxZ1kcrzaqTvRtK5yugVtzbn8KyO5F7NBZN0EZfkTREwN1sxh
-	UaJg==
+	h=from:to:cc:subject:date:message-id;
+	bh=EQQTprhk/reETw6WD6rVqlojW7yQi2aaOZLTirWTWUg=;
+	b=lotE3uTr11CUeIH+WtMUMH4RlwAImS5cmTOl1tV6Sy5jisY2ovkI2nq6f9nyfSKGOD
+	LLl65dF/0DmP7MLtBJBSOK3ktBc7TbcoBNSR9XKdxhPK5H+/rA3lQGD/dIP+t/u4aOHH
+	HrZidr19xQr7o380BXjjA/Po43lovHQlN+n98+ifqtBtX9QDfL9bBx4s5+OpuEtZILUY
+	f1mP7uKpw9idsX85z5WGJmkW7k7oq+7ZwKTztAq9MCiZXE1O12V9GEa69LYLRel2z1Hx
+	+jHqdY8enQgAbaSyZJsyPDbM2TcH7xSATAb02dqya9CzcmCNzAzQtMNrwY+AMq8BBQxY
+	D8eQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20130820;
-	h=x-gm-message-state:mime-version:in-reply-to:references:date
-	:message-id:subject:from:to:content-type;
-	bh=8dkgXJnxjPyfZ167FTVGfg12qKcW7Nw1hdH5TRgCKWw=;
-	b=lCNAKs98YADGCfQHrmJ6HY0DxByFMRtbCDSotFS0sdWY32KzZkRCVOoi+femilJUVH
-	1gE/hbBCUYXSUouAruE4o6V9Bg8nmalJTMK45910PfRdJtaUokvrFJcMZJG61eQGqUNY
-	bxYZVz/jJ7JC9779kvYHs+cG1NEZ2R8oUa3r22HxTwTZZW6AllZiNrnir8kAaoBraVmW
-	drdJjVs7OQEbNgZIZHn78Uhg+ZNX6TUhDh5XwEGcx2XWhIHcozQzV9gzz5DgxJKsbVNs
-	ZeHj2bbWXpHDfvurMhfGJ9n5VP6w7bYmxz+h88EaqCq4ZcZgzkELhmUaEFfi0fKnZXy0
-	J6dw==
-X-Gm-Message-State: AG10YOQkB+9EwmuLQaSa8Nmg8FSI88xqn5pE1ri1Hynurq3Lg1629MB6VQv5quDbeAQG4iMRc/qpLFhxi/JrPA==
-MIME-Version: 1.0
-X-Received: by 10.50.61.132 with SMTP id p4mr17483751igr.55.1454419727203;
-	Tue, 02 Feb 2016 05:28:47 -0800 (PST)
-Received: by 10.107.154.73 with HTTP; Tue, 2 Feb 2016 05:28:47 -0800 (PST)
-In-Reply-To: <CAOxTRzqwQ8Eam54AXVMNqZB_X4CbinJvupekKjk3iK1DacBGFQ@mail.gmail.com>
-References: <CAOxTRzqwQ8Eam54AXVMNqZB_X4CbinJvupekKjk3iK1DacBGFQ@mail.gmail.com>
-Date: Tue, 2 Feb 2016 16:28:47 +0300
-Message-ID: <CAA91j0UZ6CyL5eMRDe3T4wY4C0-Oip9UdhRWC_b4BrD46euGaQ@mail.gmail.com>
-Subject: Re: [PATCH] usb: Remove a meaningless blank line
+	h=x-gm-message-state:from:to:cc:subject:date:message-id;
+	bh=EQQTprhk/reETw6WD6rVqlojW7yQi2aaOZLTirWTWUg=;
+	b=AlzosR+vlPTYPqadlWodFmWmeDJ4Rltb7FwCq1aknkoKqz5FcH9UzDaJYGHWVb/v9/
+	6uaaBF9ZH17sYrB90lsZlJ9WkYqgcDaX9KBXCdFflATa88NRsxVyzC6Q3RrwPwEiHY2h
+	/Y1cOhxJUqTZQFi2Llb+DebTA3DNbR4O6T0xzXO28KD8c2LLCSQWA4aGMHNf9npTBQzJ
+	cEhHvvl15JC86mpEDhkw3sKLx750Oa+iQf8XkSp5QT2zisWGYSqc9ONMCGkC+SzAQ4R3
+	siiqaid9HDyCRoa3SM1nvJfJByuLn6THPSjTgJagtkWBl8WQCOuErSyNFP15RcyZRP/P
+	uCJg==
+X-Gm-Message-State: AG10YOT6lTiC1AnJ/dFaGrSCHqlVJDI6Kc2XuBD8xC+IEunvb5D1Hj+88nybbrjzrKnXlw==
+X-Received: by 10.25.167.74 with SMTP id q71mr9956823lfe.22.1454442099282;
+	Tue, 02 Feb 2016 11:41:39 -0800 (PST)
+Received: from localhost.localdomain (ppp109-252-76-159.pppoe.spdop.ru.
+	[109.252.76.159])
+	by smtp.gmail.com with ESMTPSA id b10sm413724lbs.37.2016.02.02.11.41.37
+	(version=TLS1_2 cipher=ECDHE-RSA-AES128-SHA bits=128/128);
+	Tue, 02 Feb 2016 11:41:38 -0800 (PST)
 From: Andrei Borzenkov <arvidjaar@gmail.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
+To: grub-devel@gnu.org
+Subject: [PATCH] support modules without symbol table
+Date: Tue,  2 Feb 2016 22:41:30 +0300
+Message-Id: <1454442090-23054-1-git-send-email-arvidjaar@gmail.com>
+X-Mailer: git-send-email 1.9.1
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2607:f8b0:4001:c05::233
+X-Received-From: 2a00:1450:4010:c07::234
+Cc: bergerkos@yahoo.co.uk
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -61,38 +62,105 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 02 Feb 2016 13:28:50 -0000
+X-List-Received-Date: Tue, 02 Feb 2016 19:41:46 -0000
 
-This is not meaningless, it is page break.
+all_video module does not have any code or data and exists solely for
+.moddeps section to pull in dependencies. This makes all symbols unneeded.
 
-On Tue, Feb 2, 2016 at 4:16 PM, ByeoungWook Kim <quddnr145@gmail.com> wrote:
-> The `126 line` was a meaningless blank.
-> 126 line was '^L'.
->
-> Signed-off-by: Byeoungwook Kim <quddnr145@gmail.com>
-> ---
->  grub-core/bus/usb/usbhub.c | 1 -
->  1 file changed, 1 deletion(-)
->
-> diff --git a/grub-core/bus/usb/usbhub.c b/grub-core/bus/usb/usbhub.c
-> index 34a7ff1..98246b7 100644
-> --- a/grub-core/bus/usb/usbhub.c
-> +++ b/grub-core/bus/usb/usbhub.c
-> @@ -123,7 +123,6 @@ grub_usb_hub_add_dev (grub_usb_controller_t controller,
->    return dev;
->  }
->
-> -^L
->  static grub_usb_err_t
->  grub_usb_add_hub (grub_usb_device_t dev)
->  {
-> --
-> 2.5.0
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->
+While in current binutils (last released version as of this commit is 2.26)
+``strip --strip-unneeded'' unintentionally adds section symbols for each
+existing section, this behavior was considered a bug and changed in commit
+14f2c699ddca1e2f706342dffc59a6c7e23e844c to completely strip symbol table
+in this case.
+
+Older binutils (verified with 2.17) and some other toolchains (at least
+elftoolchain r3223M), both used in FreeBSD, remove symbol table in all_video
+as well.
+
+Relax run-time check and do not return error for modules without symbol table.
+Add additional checks to module verifier to make sure such modules
+
+a) have non-empty .moddeps section. Without either externally visible symbols
+or .moddeps modules are completely useless and should not be built.
+
+b) do not have any relocations.
+
+Closes: 46986
+
+---
+ grub-core/kern/dl.c           |  5 ++++-
+ util/grub-module-verifierXX.c | 19 ++++++++++++++++++-
+ 2 files changed, 22 insertions(+), 2 deletions(-)
+
+diff --git a/grub-core/kern/dl.c b/grub-core/kern/dl.c
+index 59a6ef4..5ce6fed 100644
+--- a/grub-core/kern/dl.c
++++ b/grub-core/kern/dl.c
+@@ -333,8 +333,11 @@ grub_dl_resolve_symbols (grub_dl_t mod, Elf_Ehdr *e)
+     if (s->sh_type == SHT_SYMTAB)
+       break;
+ 
++  /* Module without symbol table may still be used to pull in dependencies.
++     We verify at build time that such modules do not contain any relocations
++     that may reference symbol table. */
+   if (i == e->e_shnum)
+-    return grub_error (GRUB_ERR_BAD_MODULE, N_("no symbol table"));
++    return GRUB_ERR_NONE;
+ 
+ #ifdef GRUB_MODULES_MACHINE_READONLY
+   mod->symtab = grub_malloc (s->sh_size);
+diff --git a/util/grub-module-verifierXX.c b/util/grub-module-verifierXX.c
+index f612d51..f8c15b0 100644
+--- a/util/grub-module-verifierXX.c
++++ b/util/grub-module-verifierXX.c
+@@ -176,7 +176,7 @@ get_symtab (const struct grub_module_verifier_arch *arch, Elf_Ehdr *e, Elf_Word
+       break;
+ 
+   if (i == grub_target_to_host16 (e->e_shnum))
+-    grub_util_error ("no symbol table");
++    return NULL;
+ 
+   sym = (Elf_Sym *) ((char *) e + grub_target_to_host (s->sh_offset));
+   *size = grub_target_to_host (s->sh_size);
+@@ -191,7 +191,21 @@ check_symbols (const struct grub_module_verifier_arch *arch, Elf_Ehdr *e)
+   Elf_Word size, entsize;
+   unsigned i;
+ 
++  /* Module without symbol table and without .moddeps section is useless
++     at boot time, so catch it early to prevent build errors */
+   sym = get_symtab (arch, e, &size, &entsize);
++  if (!sym)
++    {
++      Elf_Shdr *s = find_section (arch, e, ".moddeps");
++
++      if (!s)
++	grub_util_error ("no symbol table and no .moddeps section");
++
++      if (!s->sh_size)
++	grub_util_error ("no symbol table and empty .moddeps section");
++
++      return;
++    }
+ 
+   for (i = 0;
+        i < size / entsize;
+@@ -243,6 +257,8 @@ section_check_relocations (const struct grub_module_verifier_arch *arch, void *e
+   Elf_Word symtabsize, symtabentsize;
+ 
+   symtab = get_symtab (arch, ehdr, &symtabsize, &symtabentsize);
++  if (!symtab)
++    grub_util_error ("relocation without symbol table");
+ 
+   for (rel = (Elf_Rel *) ((char *) ehdr + grub_target_to_host (s->sh_offset)),
+ 	 max = (Elf_Rel *) ((char *) rel + grub_target_to_host (s->sh_size));
+@@ -272,6 +288,7 @@ section_check_relocations (const struct grub_module_verifier_arch *arch, void *e
+ 	  break;
+       if (arch->short_relocations[i] == -1)
+ 	grub_util_error ("unsupported relocation 0x%x", type);
++
+       sym = (Elf_Sym *) ((char *) symtab + symtabentsize * ELF_R_SYM (grub_target_to_host (rel->r_info)));
+ 
+       if (is_symbol_local (sym))
+-- 
+tg: (7290bb5..) bug/46986 (depends on: master)
 
