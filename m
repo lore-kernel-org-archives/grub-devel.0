@@ -1,45 +1,41 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aSsjA-0000Wt-S3
-	for mharc-grub-devel@gnu.org; Mon, 08 Feb 2016 15:48:08 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:56872)
+	id 1aSslX-0001ne-10
+	for mharc-grub-devel@gnu.org; Mon, 08 Feb 2016 15:50:35 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:57696)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <shea@shealevy.com>) id 1aSsj5-0000SJ-Vu
-	for grub-devel@gnu.org; Mon, 08 Feb 2016 15:48:06 -0500
+	(envelope-from <shea@shealevy.com>) id 1aSslU-0001my-5H
+	for grub-devel@gnu.org; Mon, 08 Feb 2016 15:50:33 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <shea@shealevy.com>) id 1aSsj2-0001Uk-Ni
-	for grub-devel@gnu.org; Mon, 08 Feb 2016 15:48:03 -0500
-Received: from sub5.mail.dreamhost.com ([208.113.200.129]:45483
-	helo=homiemail-a91.g.dreamhost.com)
+	(envelope-from <shea@shealevy.com>) id 1aSslQ-0001yV-U9
+	for grub-devel@gnu.org; Mon, 08 Feb 2016 15:50:32 -0500
+Received: from sub5.mail.dreamhost.com ([208.113.200.129]:42216
+	helo=homiemail-a59.g.dreamhost.com)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <shea@shealevy.com>) id 1aSsj2-0001UZ-EB
-	for grub-devel@gnu.org; Mon, 08 Feb 2016 15:48:00 -0500
-Received: from homiemail-a91.g.dreamhost.com (localhost [127.0.0.1])
-	by homiemail-a91.g.dreamhost.com (Postfix) with ESMTP id 5F16DAE069;
-	Mon,  8 Feb 2016 12:47:58 -0800 (PST)
+	(envelope-from <shea@shealevy.com>) id 1aSslQ-0001yL-K7
+	for grub-devel@gnu.org; Mon, 08 Feb 2016 15:50:28 -0500
+Received: from homiemail-a59.g.dreamhost.com (localhost [127.0.0.1])
+	by homiemail-a59.g.dreamhost.com (Postfix) with ESMTP id D3BAA564061;
+	Mon,  8 Feb 2016 12:50:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha1; c=relaxed; d=shealevy.com; h=from:to:cc
-	:subject:date:message-id:in-reply-to:references; s=shealevy.com;
-	bh=fId/Ll6+/g1clnrg5AiSfMaQy+8=; b=eOcJFYtnMvNAn5nL3ZjfcFFsF3Ci
-	kR3mlR0wg/ldwlWPtR8I6a/6ZEzQmqoYsAnbGaorveXtSV+TlS1PBOvLyzbgQKYX
-	nau/HrRCJKXk47AVP2AxTvnHvdKBJQ8V9BrZqZxfHgg53m8827JB9KihnMf0I42j
-	EbcuSjnYrE4KAfE=
+	:subject:date:message-id; s=shealevy.com; bh=LGL2Bd80M2dz73DgdQ4
+	sz3DXF/s=; b=en2rr5y5iCOFeBKzc6RVZ2bDibIa1QiWMFotkuhkLrKiGX7CIz5
+	kEVUyuWKhfNFwHDW+GA5+wvNLhEcSHvBxjoeYeiYK+wdc3RMtMVVB8f6fKlea8sm
+	xxB8aId6ILGoUTbNNKWQUWjd+mgzNRuWHBdhWknfqOhSUH5rIfH8u5dU=
 Received: from shlevy-laptop.hsd1.nh.comcast.net.
 	(c-73-186-74-217.hsd1.nh.comcast.net [73.186.74.217])
 	(using TLSv1 with cipher AES128-SHA (128/128 bits))
 	(No client certificate requested)
 	(Authenticated sender: shea@shealevy.com)
-	by homiemail-a91.g.dreamhost.com (Postfix) with ESMTPSA id 00E2DAE059; 
-	Mon,  8 Feb 2016 12:47:57 -0800 (PST)
+	by homiemail-a59.g.dreamhost.com (Postfix) with ESMTPSA id 558B556405C; 
+	Mon,  8 Feb 2016 12:50:27 -0800 (PST)
 From: Shea Levy <shea@shealevy.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: [PATCH v3 1/3] Add helper functions to interact with android bootimg
-	disks.
-Date: Mon,  8 Feb 2016 15:47:37 -0500
-Message-Id: <1454964459-28213-2-git-send-email-shea@shealevy.com>
+Subject: [PATCH v2] Initial module to interact with the android bcb.
+Date: Mon,  8 Feb 2016 15:50:17 -0500
+Message-Id: <1454964617-28406-1-git-send-email-shea@shealevy.com>
 X-Mailer: git-send-email 2.7.0
-In-Reply-To: <1454964459-28213-1-git-send-email-shea@shealevy.com>
-References: <1454964459-28213-1-git-send-email-shea@shealevy.com>
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x (no
-	timestamps) [generic]
+X-detected-operating-system: by eggs.gnu.org: Windows NT kernel [generic]
+	[fuzzy]
 X-Received-From: 208.113.200.129
 Cc: Shea Levy <shea@shealevy.com>
 X-BeenThere: grub-devel@gnu.org
@@ -54,68 +50,83 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 08 Feb 2016 20:48:06 -0000
+X-List-Received-Date: Mon, 08 Feb 2016 20:50:33 -0000
 
-Currently, the kernel, command line, and ramdisk can be extracted.
+Android uses a dedicated partition or mtd to handle communication
+between the bootloader and the recovery system, which handles system
+and firmware updates as well as factory resets. This is known as the
+bootloader control block, or "bcb".
+
+The current form of the module allows the user to specify which
+partition should be used as the bcb, as well as reading the 'command'
+field of the message via the android_bcb_command env var. During a
+recovery operation, the recovery system populates the command field and
+only clears it once the operation is done, with the intended semantics
+being that the system reboots into recovery mode if the operation is
+interrupted. Thus, a grub configuration can check to see if
+android_bcb_command non-empty, and if so boot into recovery.
+
+Future versions may give access to other fields, or allow write access.
 ---
- grub-core/Makefile.core.def        |   1 +
- grub-core/loader/android_bootimg.c | 253 +++++++++++++++++++++++++++++++++++++
- include/grub/android_bootimg.h     |  12 ++
- 3 files changed, 266 insertions(+)
- create mode 100644 grub-core/loader/android_bootimg.c
- create mode 100644 include/grub/android_bootimg.h
+ grub-core/Makefile.core.def     |   5 ++
+ grub-core/android/android_bcb.c | 104 ++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 109 insertions(+)
+ create mode 100644 grub-core/android/android_bcb.c
 
 diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
-index 0cc40bb..991adad 100644
+index 0cc40bb..b045ea4 100644
 --- a/grub-core/Makefile.core.def
 +++ b/grub-core/Makefile.core.def
-@@ -1669,6 +1669,7 @@ module = {
-   arm64 = loader/arm64/linux.c;
-   common = loader/linux.c;
-   common = lib/cmdline.c;
-+  common = loader/android_bootimg.c;
-   enable = noemu;
+@@ -2327,3 +2327,8 @@ module = {
+   common = loader/i386/xen_file64.c;
+   extra_dist = loader/i386/xen_fileXX.c;
  };
- 
-diff --git a/grub-core/loader/android_bootimg.c b/grub-core/loader/android_bootimg.c
++
++module = {
++  name = android_bcb;
++  common = android/android_bcb.c;
++};
+diff --git a/grub-core/android/android_bcb.c b/grub-core/android/android_bcb.c
 new file mode 100644
-index 0000000..bbee915
+index 0000000..1841bba
 --- /dev/null
-+++ b/grub-core/loader/android_bootimg.c
-@@ -0,0 +1,253 @@
-+/* android_bootimg.c - Helpers for interacting with the android bootimg format. */
++++ b/grub-core/android/android_bcb.c
+@@ -0,0 +1,104 @@
++/* android_bcb.c - module for interacting with the android bootloader control block */
 +/*
 + *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2016 Free Software Foundation, Inc.
++ *  Copyright (C) 2016  Free Software Foundation, Inc.
 + *
-+ *  This program is free software: you can redistribute it and/or modify
++ *  GRUB is free software: you can redistribute it and/or modify
 + *  it under the terms of the GNU General Public License as published by
 + *  the Free Software Foundation, either version 3 of the License, or
 + *  (at your option) any later version.
 + *
-+ *  This program is distributed in the hope that it will be useful,
++ *  GRUB is distributed in the hope that it will be useful,
 + *  but WITHOUT ANY WARRANTY; without even the implied warranty of
 + *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 + *  GNU General Public License for more details.
 + *
 + *  You should have received a copy of the GNU General Public License
-+ *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
++ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
 + */
 +
-+#include <grub/file.h>
-+#include <grub/misc.h>
-+#include <grub/android_bootimg.h>
++#include <grub/dl.h>
++#include <grub/env.h>
++#include <grub/disk.h>
 +
-+/* from https://android.googlesource.com/platform/system/core/+/506d233e7ac8ca4efa80768153d842c296477f99/mkbootimg/bootimg.h */
-+/* From here until the end of struct boot_img_hdr available under the following terms:
++GRUB_MOD_LICENSE ("GPLv3+");
++
++/* Definition of struct bootloader message from https://android.googlesource.com/platform/bootable/recovery/+/9d72d4175b06a70c64c8867ff65b3c4c2181c9a9/bootloader.h#20
++ * Available under the following copyright and terms:
 + *
-+ * Copyright 2007, The Android Open Source Project
++ * Copyright (C) 2008 The Android Open Source Project
 + *
 + * Licensed under the Apache License, Version 2.0 (the "License");
 + * you may not use this file except in compliance with the License.
 + * You may obtain a copy of the License at
 + *
-+ *     http://www.apache.org/licenses/LICENSE-2.0
++ *      http://www.apache.org/licenses/LICENSE-2.0
 + *
 + * Unless required by applicable law or agreed to in writing, software
 + * distributed under the License is distributed on an "AS IS" BASIS,
@@ -123,237 +134,68 @@ index 0000000..bbee915
 + * See the License for the specific language governing permissions and
 + * limitations under the License.
 + */
-+#define BOOT_MAGIC	"ANDROID!"
-+#define BOOT_MAGIC_SIZE	8
-+#define BOOT_NAME_SIZE	16
-+#define BOOT_EXTRA_ARGS_SIZE	1024
-+
-+struct boot_img_hdr
++struct bootloader_message
 +{
-+  grub_uint8_t magic[BOOT_MAGIC_SIZE];
-+
-+  grub_uint32_t kernel_size;
-+  grub_uint32_t kernel_addr;
-+
-+  grub_uint32_t ramdisk_size;
-+  grub_uint32_t ramdisk_addr;
-+
-+  grub_uint32_t second_size;
-+  grub_uint32_t second_addr;
-+
-+  grub_uint32_t tags_addr;
-+  grub_uint32_t page_size;
-+  grub_uint32_t unused[2];
-+
-+  grub_uint8_t name[BOOT_NAME_SIZE];
-+
-+  grub_uint8_t cmdline[BOOT_ARGS_SIZE];
-+
-+  grub_uint32_t id[8];
-+
-+  grub_uint8_t extra_cmdline[BOOT_EXTRA_ARGS_SIZE];
++  char command[32];
++  char status[32];
++  char recovery[768];
++  // The 'recovery' field used to be 1024 bytes.  It has only ever
++  // been used to store the recovery command line, so 768 bytes
++  // should be plenty.  We carve off the last 256 bytes to store the
++  // stage string (for multistage packages) and possible future
++  // expansion.
++  char stage[32];
++  char slot_suffix[32];
++  char reserved[192];
 +} GRUB_PACKED;
 +
-+static grub_err_t
-+read_hdr (grub_disk_t disk, struct boot_img_hdr *hd)
-+{
-+  if (grub_disk_read (disk, 0, 0, sizeof *hd, hd))
-+    goto fail;
-+
-+  if (grub_memcmp (hd->magic, BOOT_MAGIC, BOOT_MAGIC_SIZE))
-+    goto fail;
-+
-+  if (hd->unused[0] || hd->unused[1])
-+    goto fail;
-+
-+  hd->kernel_size = grub_le_to_cpu32 (hd->kernel_size);
-+  hd->kernel_addr = grub_le_to_cpu32 (hd->kernel_addr);
-+  hd->ramdisk_size = grub_le_to_cpu32 (hd->ramdisk_size);
-+  hd->ramdisk_addr = grub_le_to_cpu32 (hd->ramdisk_addr);
-+  hd->second_size = grub_le_to_cpu32 (hd->second_size);
-+  hd->second_addr = grub_le_to_cpu32 (hd->second_addr);
-+  hd->tags_addr = grub_le_to_cpu32 (hd->tags_addr);
-+  hd->page_size = grub_le_to_cpu32 (hd->page_size);
-+
-+  grub_size_t i;
-+  for (i = 0; i < sizeof hd->id / sizeof hd->id[0]; ++i)
++static grub_err_t read_message (const char *name) {
++  grub_disk_t disk = grub_disk_open (name);
++  if (disk)
 +    {
-+      hd->id[i] = grub_le_to_cpu32 (hd->id[i]);
++      struct bootloader_message msg;
++      grub_err_t err = grub_disk_read (disk, 0, 0, sizeof msg, &msg);
++      if (!err)
++        {
++          /* struct bootloader_message has no magic number or other identifier! */
++          if (!grub_memchr (msg.command, '\0', sizeof msg.command))
++            err = grub_error (GRUB_ERR_BAD_FS,
++                              N_("%s doesn't contain a valid bcb"), name);
++          else
++            grub_env_set ("android_bcb_command", msg.command);
++        }
++
++      grub_disk_close (disk);
++
++      return err;
 +    }
-+
-+  return GRUB_ERR_NONE;
-+
-+fail:
-+  return grub_error (GRUB_ERR_BAD_FS, N_("%s not an android bootimg"),
-+                     disk->name);
-+}
-+
-+static grub_ssize_t
-+grub_android_bootimg_read (grub_file_t file, char *buf, grub_size_t len)
-+{
-+  grub_size_t len_left = file->size - file->offset;
-+  len = len > len_left ? len_left : len;
-+  grub_off_t *begin_offset = file->data;
-+  grub_off_t actual_offset = *begin_offset + file->offset;
-+  file->device->disk->read_hook = file->read_hook;
-+  file->device->disk->read_hook_data = file->read_hook_data;
-+  grub_errno = grub_disk_read (file->device->disk, 0, actual_offset, len, buf);
-+  file->device->disk->read_hook = 0;
-+
-+  if (grub_errno)
-+    return -1;
 +  else
-+    return len;
++    return grub_errno;
 +}
 +
-+static grub_err_t
-+grub_android_bootimg_close (grub_file_t file)
++static char *handle_write (struct grub_env_var *var __attribute__ ((unused)),
++                           const char *val)
 +{
-+  grub_free (file->data);
-+  return GRUB_ERR_NONE;
++  if (read_message (val))
++    grub_print_error ();
++
++  return grub_strdup (val);
 +}
 +
-+static struct grub_fs grub_android_bootimg_fs =
-+  {
-+    .name = "android_bootimg",
-+    .read = grub_android_bootimg_read,
-+    .close = grub_android_bootimg_close
-+  };
-+
-+grub_err_t
-+grub_android_bootimg_load_kernel (const char *disk_path, grub_file_t *file,
-+                                  char *cmdline)
++GRUB_MOD_INIT(android_bcb)
 +{
-+  grub_err_t ret = GRUB_ERR_NONE;
-+  struct grub_file *f = 0;
-+  grub_disk_t disk = grub_disk_open (disk_path);
-+  if (!disk)
-+    goto err;
++  const char *disk_path = grub_env_get ("android_bcb_disk");
++  if (disk_path && read_message (disk_path))
++    grub_print_error ();
 +
-+  struct boot_img_hdr hd;
-+  if (read_hdr (disk, &hd))
-+    goto err;
-+
-+  f = grub_zalloc (sizeof *f);
-+  if (!f)
-+    goto err;
-+
-+  f->fs = &grub_android_bootimg_fs;
-+  f->device = grub_zalloc (sizeof *(f->device));
-+  if (!f->device)
-+    goto err;
-+  f->device->disk = disk;
-+
-+  f->name = grub_malloc (sizeof "kernel");
-+  if (!f->name)
-+    goto err;
-+  grub_memcpy (f->name, "kernel", sizeof "kernel");
-+  grub_off_t *begin_offset = grub_malloc (sizeof *begin_offset);
-+  if (!begin_offset)
-+    goto err;
-+  *begin_offset = hd.page_size;
-+  f->data = begin_offset;
-+  f->size = hd.kernel_size;
-+
-+  *file = f;
-+  grub_memcpy (cmdline, hd.cmdline, BOOT_ARGS_SIZE);
-+
-+  return ret;
-+
-+err:
-+  ret = grub_errno;
-+  if (disk)
-+    grub_disk_close (disk);
-+
-+  if (f)
-+    {
-+      grub_free (f->device);
-+      grub_free (f->name);
-+      grub_free (f);
-+    }
-+
-+  return ret;
++  if (!grub_register_variable_hook ("android_bcb_disk", 0, handle_write))
++    grub_print_error ();
 +}
 +
-+grub_err_t
-+grub_android_bootimg_load_initrd (const char *disk_path, grub_file_t *file)
++GRUB_MOD_FINI(android_bcb)
 +{
-+  grub_err_t ret = GRUB_ERR_NONE;
-+  struct grub_file *f = 0;
-+  grub_disk_t disk = grub_disk_open (disk_path);
-+  if (!disk)
-+    goto err;
-+
-+  struct boot_img_hdr hd;
-+  if (read_hdr (disk, &hd))
-+    goto err;
-+
-+  if (!hd.ramdisk_size)
-+    {
-+      grub_error (GRUB_ERR_FILE_NOT_FOUND, N_("no ramdisk in `%s'"), disk_path);
-+      goto err;
-+    }
-+
-+  f = grub_zalloc (sizeof *f);
-+  if (!f)
-+    goto err;
-+
-+  f->fs = &grub_android_bootimg_fs;
-+  f->device = grub_zalloc (sizeof *(f->device));
-+  if (!f->device)
-+    goto err;
-+  f->device->disk = disk;
-+
-+  f->name = grub_malloc (sizeof "ramdisk");
-+  if (!f->name)
-+    goto err;
-+  grub_memcpy (f->name, "ramdisk", sizeof "ramdisk");
-+  grub_off_t *begin_offset = grub_malloc (sizeof *begin_offset);
-+  if (!begin_offset)
-+    goto err;
-+  *begin_offset =
-+    hd.page_size * (1 + (hd.kernel_size + hd.page_size - 1) / hd.page_size);
-+  f->data = begin_offset;
-+  f->size = hd.ramdisk_size;
-+
-+  *file = f;
-+
-+  return ret;
-+
-+err:
-+  ret = grub_errno;
-+  if (disk)
-+    grub_disk_close (disk);
-+
-+  if (f)
-+    {
-+      grub_free (f->device);
-+
-+      grub_free (f->name);
-+
-+      grub_free (f);
-+    }
-+
-+  return ret;
++  grub_register_variable_hook ("android_bcb_disk", 0, 0);
 +}
-diff --git a/include/grub/android_bootimg.h b/include/grub/android_bootimg.h
-new file mode 100644
-index 0000000..ff14df7
---- /dev/null
-+++ b/include/grub/android_bootimg.h
-@@ -0,0 +1,12 @@
-+#include <grub/file.h>
-+
-+#define BOOT_ARGS_SIZE 512
-+
-+/* Load a kernel from a bootimg. cmdline must be at least BOOT_ARGS_SIZE */
-+grub_err_t
-+grub_android_bootimg_load_kernel (const char *disk_path, grub_file_t *file,
-+                                  char *cmdline);
-+
-+/* Load an initrd from a bootimg. */
-+grub_err_t
-+grub_android_bootimg_load_initrd (const char *disk_path, grub_file_t *file);
 -- 
 2.7.0
 
