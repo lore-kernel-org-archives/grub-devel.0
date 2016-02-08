@@ -1,64 +1,51 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aRwiX-0008Ge-2D
-	for mharc-grub-devel@gnu.org; Sat, 06 Feb 2016 01:51:37 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:38554)
+	id 1aSh65-0005jU-0c
+	for mharc-grub-devel@gnu.org; Mon, 08 Feb 2016 03:23:01 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:56841)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1aRwiU-0008Fp-27
-	for grub-devel@gnu.org; Sat, 06 Feb 2016 01:51:34 -0500
+	(envelope-from <list@eworm.de>) id 1aSh62-0005hz-UA
+	for grub-devel@gnu.org; Mon, 08 Feb 2016 03:22:59 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1aRwiQ-0008OJ-QF
-	for grub-devel@gnu.org; Sat, 06 Feb 2016 01:51:33 -0500
-Received: from mail-lf0-x233.google.com ([2a00:1450:4010:c07::233]:34619)
+	(envelope-from <list@eworm.de>) id 1aSh5z-0001MJ-3H
+	for grub-devel@gnu.org; Mon, 08 Feb 2016 03:22:58 -0500
+Received: from mx.mylinuxtime.de ([148.251.109.235]:55794)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1aRwiQ-0008OE-Hc
-	for grub-devel@gnu.org; Sat, 06 Feb 2016 01:51:30 -0500
-Received: by mail-lf0-x233.google.com with SMTP id j78so69798657lfb.1
-	for <grub-devel@gnu.org>; Fri, 05 Feb 2016 22:51:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=subject:to:references:cc:from:message-id:date:user-agent
-	:mime-version:in-reply-to:content-type;
-	bh=H30vJgE2C1npSBzVwZc/nwFjup+vAlEF/qjoB5IsnJw=;
-	b=PJK2VvUl8D2RGgoAL8n9i+ze0Qx0ak2IQ6sc/IthW2We5GyatWXjgZ9RYGnEU7FNOH
-	MSMviDXsYxYkk7talow6+lWn2/5Vqukoam3mUstEU7YyltE+jtoH9YZ69Krr78DRUzi1
-	JtxeGsZt2LU3G8cay0WDLhm3kjYbM0s2dntCCAzROJzJkEg3DbZczcw//+Dd+kn4lwnQ
-	KQmM4UGYciwpSxgEPlhB2oR9TXz2RTBMDDQcQrEFDJ/8KFhlVF5f8QK6PWIDt0DtyhCy
-	Ydb8mvrQ/7DicQXCeYy715bbIslsQiZHMp6kBTr3XrPy1Jek4IVXAiL+yvmJhpAo7moA
-	n4ew==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20130820;
-	h=x-gm-message-state:subject:to:references:cc:from:message-id:date
-	:user-agent:mime-version:in-reply-to:content-type;
-	bh=H30vJgE2C1npSBzVwZc/nwFjup+vAlEF/qjoB5IsnJw=;
-	b=dLu6HGNl/UVRtV2h0aMj5k1zmoX/rhpNY2hIhjgx8QBET5RFUXMbhOHUTByK1R8+RD
-	2QI24pEOuVbl8ulRtzVTBmDSHgw3jWjMiAiIknXlj4lXSiNYphKAjdjJhbbP3uVwa3c5
-	mJGIDd2bSsawHzl7DpHaUoVUi2iINi43YafD4cwIJlHiclrIFczVTvI1ny/Fxl/8aa6Z
-	4LDIgOzQVXPajuH00gtR8STNao9NMoMSWo+tXZZMNJtH4aSZkT3v5eIixLTPs8pPPXpN
-	IGOOI06SmuqNEmK245dmkShCK+LM4xCoUHn0wZkNch1FbQjifoRKO52H7AJNgtnimcVC
-	tyvQ==
-X-Gm-Message-State: AG10YOSMLWh20XHIWlRR2JFOUa59dVt90ThdXJFp+YaAFQpCD2zx8v/Ilo6+Sn0JQ0BrIQ==
-X-Received: by 10.25.165.133 with SMTP id o127mr7541629lfe.105.1454741489624; 
-	Fri, 05 Feb 2016 22:51:29 -0800 (PST)
-Received: from [192.168.1.41] (ppp109-252-76-159.pppoe.spdop.ru.
-	[109.252.76.159])
-	by smtp.gmail.com with ESMTPSA id um4sm2609609lbb.1.2016.02.05.22.51.27
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Fri, 05 Feb 2016 22:51:28 -0800 (PST)
+	(envelope-from <list@eworm.de>) id 1aSh5y-0001IL-NC
+	for grub-devel@gnu.org; Mon, 08 Feb 2016 03:22:55 -0500
+Received: from leda.localdomain (unknown [10.10.1.2])
+	(using TLSv1.2 with cipher DHE-RSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by mx.mylinuxtime.de (Postfix) with ESMTPSA id E54D925A06;
+	Mon,  8 Feb 2016 09:22:47 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.9.2 mx.mylinuxtime.de E54D925A06
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=eworm.de; s=mail;
+	t=1454919768; bh=nHf3kSJCo1g0xzQsgfhLSgRc10a8Tk1LARUTZEYmocQ=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=lWXGJpAYhRsEsUZmJ96QAM2QhWsl2jeKQEcS7yOQPEt0y9YBUgSKsyrJvCWnGPsL/
+	VLUXZsPTd/wrmn7HO81jP6n3sILRIhHytNCBxeY/kKjVnFFOz1TVjS6n9fRPfrmoxO
+	Gt/Qk8yacnhQlxyWHjrI9FHaHYXTs/2IshRzc3m8=
+Date: Mon, 8 Feb 2016 09:22:42 +0100
+From: Christian Hesse <list@eworm.de>
+To: Andrei Borzenkov <arvidjaar@gmail.com>
 Subject: Re: [PATCH 1/1] support loading of custom initrd images
-To: Christian Hesse <list@eworm.de>
+Message-ID: <20160208092242.6b9ef789@leda.localdomain>
+In-Reply-To: <56B597EF.9000503@gmail.com>
 References: <1454668980-25352-1-git-send-email-list@eworm.de>
-	<56B4D61D.5010205@gmail.com> <20160205184450.197ddab7@leda.localdomain>
-From: Andrei Borzenkov <arvidjaar@gmail.com>
-Message-ID: <56B597EF.9000503@gmail.com>
-Date: Sat, 6 Feb 2016 09:51:27 +0300
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
-	Thunderbird/38.5.1
+	<56B4D61D.5010205@gmail.com>
+	<20160205184450.197ddab7@leda.localdomain>
+	<56B597EF.9000503@gmail.com>
+X-Mailer: Claws Mail 3.13.2 (GTK+ 2.24.29; x86_64-unknown-linux-gnu)
+X-Face: %O:rCSk<c"<MpJ:yn<>HSKf7^4uF|FD$9$I0}g$nbnS1{DYPvs#:,~e`).mzj\$P9]V!WCveE/XdbL,L!{)6v%x4<jA|JaB-SKm74~Wa1m;
+	|\QFlOg>\Bt!b#{;
+	dS&h"7l=ow'^({02!2%XOugod|u*mYBVm-OS:VpZ"ZrRA4[Q&zye,^j;
+	ftj!Hxx\1@; LM)Pz)|B%1#sfF; s; ,N?*K*^)
+Face: iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAAGFBMVEUZFRFENy6KVTKEd23CiGHeqofJvrX4+vdHgItOAAAACXBIWXMAAA3XAAAN1wFCKJt4AAACUklEQVQ4y2VUTZeqMAxNxXG2Io5uGd64L35unbF9ax0b3OLxgFs4PcLff0lBHeb1QIq5uelNCEJNq/TIFGyeC+iugH0WJr+B1MvzWASpuP4CYHOB0VfoDdddwA7OIFQIEHjXDiCtV5e9QX0WMu8AG0mB7g7WP4GqeqVdsi4vv/5kFBvaF/zD7zDquL4DxbrDGDyAsgNYOsJOYzth4Q9ZF6iLV+6TLAT1pi2kuvgAtZxSjoG8cL+8vIn251uoe1OOEWwbIPU04gHsmMsoxyyhYsD2FdIigF1yxaVbBuSOCAlCoX324I7wNMhrO1bhOLsRoA6DC6wQ5eQiSG5BiWQfM4gN+uItQTRDMaJUhVbGyKWCuaaUGSVFVKpl4PdoDn3yY8J+YxQxyhlHfoYOyPgyDcO+cSQK6Bvabjcy2nwRo3pxgA8jslnCuYw23ESOzHAPYwo4ITNQMaOO+RGPEGhSlPEZBh2jmBEjQ5cKbxmr0ruAe/WCriUxW76I8T3h7vqY5VR5wXLdERodg2rHEzdxxk5KpXTL4FwnarvndKM5/MWDY5CuBBdQ+3/0ivsUJHicuHd+Xh3jOdBL+FjSGq4SPCwco+orpWlERRTNo7BHCvbNXFVSIQMp+P5QsIL9upmr8kMTUOfxEHoanwzKRcNAe76WbjBwex/RkdHu48xT5YqP70DaMOhBcTHmAVDxLaBdle93oJy1QKFUh2GXT4am+YH/GGel1CeI98GdMXsytjCKIq/9cMrlgxFCROv+3/BU1fijNpcVD6DxE8VfLBaxUGr1D5usgDYdjwiPAAAAAElFTkSuQmCC
 MIME-Version: 1.0
-In-Reply-To: <20160205184450.197ddab7@leda.localdomain>
-Content-Type: multipart/signed; micalg=pgp-sha1;
-	protocol="application/pgp-signature";
-	boundary="e8xsur79krOq4w5sMdagilOIa3aeRBLKN"
+Content-Type: multipart/signed; micalg=pgp-sha256;
+	boundary="Sig_/w_k3+_6rStDl=jGavbX12AI";
+	protocol="application/pgp-signature"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2a00:1450:4010:c07::233
+X-Received-From: 148.251.109.235
 Cc: The development of GNU GRUB <grub-devel@gnu.org>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
@@ -72,65 +59,49 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 06 Feb 2016 06:51:35 -0000
+X-List-Received-Date: Mon, 08 Feb 2016 08:22:59 -0000
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---e8xsur79krOq4w5sMdagilOIa3aeRBLKN
-Content-Type: text/plain; charset=utf-8
+--Sig_/w_k3+_6rStDl=jGavbX12AI
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: quoted-printable
 
-05.02.2016 20:44, Christian Hesse =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
->>> +Give custom initrd images to be loaded in addition to the initrd ima=
-ge
->>> +found for the kernel. One use case is to load Intel ucode image.
->>> + =20
->>
->> Is there any other use case? Both dracut and initramfs-tools already a=
-dd
->> early cpio with microcode to generated initrd. This is bootloader
->> agnostic and better solution.
+Andrei Borzenkov <arvidjaar@gmail.com> on Sat, 2016/02/06 09:51:
+> > Nevertheless I have another use case:
+> > I do use Yubikeys in challenge/response mode to open my LUKS encrypted
+> > partition. [1] (This is not specific for mkinitcpio but works with drac=
+ut
+> > as well.) The challenges are stored in an extra initramfs. This is
+> > required if you want to update the challenge on every use - recompressi=
+ng
+> > the initramfs on every boot is not a good option.
+> >  =20
 >=20
-> Running Arch Linux here, mkinitcpio does not do that.
->=20
-> The ucode has to be in uncompressed initramfs, so dracut and initramfs-=
-tools
-> use a concatenated image?
+> Why your initrd cannot simply read this file from /boot itself?
 
-Yes.
+Because just having the files around is easier than handling mount and
+umount. My code is run from udev when a key is inserted, I suppose fiddling
+with mount will confuse systemd units.
+--=20
+main(a){char*c=3D/*    Schoene Gruesse                         */"B?IJj;MEH"
+"CX:;",b;for(a/*    Chris           get my mail address:    */=3D0;b=3Dc[a+=
++];)
+putchar(b-1/(/*               gcc -o sig sig.c && ./sig    */b/42*2-3)*42);}
 
-> I think this was discussed for mkinitcpio, but denied for any reason. W=
-ould
-> have to search for references...
-> We have a downstream bug about dealing with Intel ucode in bug tracker.=
- [0]
->=20
-> Nevertheless I have another use case:
-> I do use Yubikeys in challenge/response mode to open my LUKS encrypted
-> partition. [1] (This is not specific for mkinitcpio but works with drac=
-ut as
-> well.) The challenges are stored in an extra initramfs. This is require=
-d if
-> you want to update the challenge on every use - recompressing the initr=
-amfs
-> on every boot is not a good option.
->=20
-
-Why your initrd cannot simply read this file from /boot itself?
-
-
-
---e8xsur79krOq4w5sMdagilOIa3aeRBLKN
-Content-Type: application/pgp-signature; name="signature.asc"
+--Sig_/w_k3+_6rStDl=jGavbX12AI
+Content-Type: application/pgp-signature
 Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
-Version: GnuPG v2.0.22 (GNU/Linux)
+Version: GnuPG v2
 
-iEYEARECAAYFAla1l+8ACgkQR6LMutpd94yk1ACffja6GZePPkrulE/mfbOgtK4q
-4qAAn1qfxhaRdi4l6bkZcFp+ye2JGRmY
-=Oz3z
+iQEcBAEBCAAGBQJWuFBSAAoJEIlFIdfMgPR2rCUH/3d5FCcvYqqMWH5Vz71wAoM2
+RRpfGjwK0OthoFRQRB8+0A5zMSXiQrVeDAYa6P+4ST6RTlHQL1QpzjZCOtL0eGQt
+mNYWsAy8yi0B5VbI0LuFYMeYYguYbQdBOZYb5SGwjNve69QxJPXUc36hf8weDnVv
+Ip8mJCRPFXian4DmBmu5fm8gZKM7MlVMUHMiy+QyGRkVDSW/LhyM+4Am4r8MtOcC
+HpU4lWm/mv4D9LijsJCrcgJd4N3gSJKRK3satUOP6JnV9f66pZLNZo1pnnHnAZrT
+nzh/FTm2PZfB/KUPrg2U0Ro20MfqhBWHzcmUd17vQzpR98VLBFmMr6FPS6FzbnM=
+=EpuR
 -----END PGP SIGNATURE-----
 
---e8xsur79krOq4w5sMdagilOIa3aeRBLKN--
+--Sig_/w_k3+_6rStDl=jGavbX12AI--
 
