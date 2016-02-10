@@ -1,33 +1,33 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aTcWM-0000Qv-DB
-	for mharc-grub-devel@gnu.org; Wed, 10 Feb 2016 16:41:58 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:51896)
+	id 1aTcXD-0000kT-G1
+	for mharc-grub-devel@gnu.org; Wed, 10 Feb 2016 16:42:51 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:52235)
 	by lists.gnu.org with esmtp (Exim 4.71)
 	(envelope-from <jbacik@devbig041.ash4.facebook.com>)
-	id 1aTcWJ-0000Pa-8d
-	for grub-devel@gnu.org; Wed, 10 Feb 2016 16:41:56 -0500
+	id 1aTcXB-0000kJ-K9
+	for grub-devel@gnu.org; Wed, 10 Feb 2016 16:42:50 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
 	(envelope-from <jbacik@devbig041.ash4.facebook.com>)
-	id 1aTcWF-0003Mg-7G
-	for grub-devel@gnu.org; Wed, 10 Feb 2016 16:41:55 -0500
-Received: from 66-220-144-178.intmgw.facebook.com ([66.220.144.178]:26164
+	id 1aTcX7-0003ix-Ix
+	for grub-devel@gnu.org; Wed, 10 Feb 2016 16:42:49 -0500
+Received: from 66-220-144-178.intmgw.facebook.com ([66.220.144.178]:26616
 	helo=mx-out.facebook.com) by eggs.gnu.org with esmtp (Exim 4.71)
 	(envelope-from <jbacik@devbig041.ash4.facebook.com>)
-	id 1aTcWF-0003M5-1S
-	for grub-devel@gnu.org; Wed, 10 Feb 2016 16:41:51 -0500
+	id 1aTcX7-0003ir-CP
+	for grub-devel@gnu.org; Wed, 10 Feb 2016 16:42:45 -0500
 Received: from facebook.com (2401:db00:2040:5012:face:0:9:0)
-	by mx-out.facebook.com (10.103.99.97) with ESMTP
-	id 0d417854d03c11e5917f0002c9931860-e36e9270 for <grub-devel@gnu.org>; 
-	Wed, 10 Feb 2016 13:20:04 -0800
+	by mx-out.facebook.com (10.102.107.97) with ESMTP
+	id 0d9270c4d03c11e5b7800002c99331b0-ffcef270 for <grub-devel@gnu.org>; 
+	Wed, 10 Feb 2016 13:20:05 -0800
 Received: by devbig041.ash4.facebook.com (Postfix, from userid 8730)
-	id B8CFB4540BED; Wed, 10 Feb 2016 13:21:10 -0800 (PST)
+	id 0AC5B45406E1; Wed, 10 Feb 2016 13:21:10 -0800 (PST)
 From: Josef Bacik <jbacik@fb.com>
 To: grub-devel@gnu.org,
 	kernel-team@fb.com
-Subject: [PATCH 09/14] efinet: clear the txbuffer before modifying the receive
-	filters
-Date: Wed, 10 Feb 2016 13:21:03 -0800
-Message-Id: <1455139268-3241273-10-git-send-email-jbacik@fb.com>
+Subject: [PATCH 13/14] bootp: don't add multiple interfaces for the same
+	address
+Date: Wed, 10 Feb 2016 13:21:07 -0800
+Message-Id: <1455139268-3241273-14-git-send-email-jbacik@fb.com>
 X-Mailer: git-send-email 1.8.1
 In-Reply-To: <1455139268-3241273-1-git-send-email-jbacik@fb.com>
 References: <1455139268-3241273-1-git-send-email-jbacik@fb.com>
@@ -46,84 +46,139 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 10 Feb 2016 21:41:56 -0000
+X-List-Received-Date: Wed, 10 Feb 2016 21:42:50 -0000
 
-We had some hardware that would hang when trying to modify the receive filters
-if there was anything in the tx queue.  So move the common logic out of
-send_card_buffer into a new function called clear_txbuffer and then call that
-from send_card_buffer and add_addr.  With this patch the buggy firmware now
-properly updates the multicast receive filters.  Thanks,
+Since we can sometimes configure an interface from the dhcp packet that is still
+in the pxe configuration any subsequent dhcp requests could add duplicate
+interfaces for the same address.  Fix this by checking to see if we already have
+an interface configured for the address we got from the server and return.  Also
+make these functions void as nobody uses the return value.  Thanks,
 
 Signed-off-by: Josef Bacik <jbacik@fb.com>
 ---
- grub-core/net/drivers/efi/efinet.c | 30 ++++++++++++++++++++++++++----
- 1 file changed, 26 insertions(+), 4 deletions(-)
+ grub-core/net/bootp.c | 29 ++++++++++++++++++-----------
+ include/grub/net.h    |  4 ++--
+ 2 files changed, 20 insertions(+), 13 deletions(-)
 
-diff --git a/grub-core/net/drivers/efi/efinet.c b/grub-core/net/drivers/efi/efinet.c
-index bbbadd2..c1ee18a 100644
---- a/grub-core/net/drivers/efi/efinet.c
-+++ b/grub-core/net/drivers/efi/efinet.c
-@@ -32,8 +32,7 @@ static grub_efi_guid_t net_io_guid = GRUB_EFI_SIMPLE_NETWORK_GUID;
- static grub_efi_guid_t pxe_io_guid = GRUB_EFI_PXE_GUID;
+diff --git a/grub-core/net/bootp.c b/grub-core/net/bootp.c
+index 9fc47bd..345ad7a 100644
+--- a/grub-core/net/bootp.c
++++ b/grub-core/net/bootp.c
+@@ -131,7 +131,7 @@ parse_dhcp_vendor (const char *name, const void *vend, int limit, int *mask)
  
- static grub_err_t
--send_card_buffer (struct grub_net_card *dev,
--		  struct grub_net_buff *pack)
-+clear_txbuffer (struct grub_net_card *dev)
- {
-   grub_efi_status_t st;
-   grub_efi_simple_network_t *net = dev->efi_net;
-@@ -75,6 +74,21 @@ send_card_buffer (struct grub_net_card *dev,
- 	  return grub_error (GRUB_ERR_TIMEOUT,
- 			     N_("couldn't send network packet"));
-       }
-+  return GRUB_ERR_NONE;
-+}
-+
-+static grub_err_t
-+send_card_buffer (struct grub_net_card *dev,
-+		  struct grub_net_buff *pack)
-+{
-+  grub_efi_status_t st;
-+  grub_efi_simple_network_t *net = dev->efi_net;
-+  grub_err_t ret;
-+  void *txbuf;
-+
-+  ret = clear_txbuffer (dev);
-+  if (ret != GRUB_ERR_NONE)
-+    return ret;
+ #define OFFSET_OF(x, y) ((grub_size_t)((grub_uint8_t *)((y)->x) - (grub_uint8_t *)(y)))
  
-   dev->last_pkt_size = (pack->tail - pack->data);
-   if (dev->last_pkt_size > dev->mtu)
-@@ -254,6 +268,7 @@ add_addr (struct grub_net_card *dev,
- {
-   grub_efi_simple_network_t *net = dev->efi_net;
-   grub_efi_mac_address_t mac_filters[16];
-+  grub_uint32_t current_settings = net->mode->receive_filter_setting;
-   grub_efi_status_t st;
-   unsigned slot = net->mode->mcast_filter_count;
+-struct grub_net_network_level_interface *
++void
+ grub_net_configure_by_dhcp_ack (const char *name,
+ 				struct grub_net_card *card,
+ 				grub_net_interface_flags_t flags,
+@@ -157,6 +157,13 @@ grub_net_configure_by_dhcp_ack (const char *name,
+ 	       : sizeof (hwaddr.mac));
+   hwaddr.type = GRUB_NET_LINK_LEVEL_PROTOCOL_ETHERNET;
  
-@@ -266,11 +281,18 @@ add_addr (struct grub_net_card *dev,
- 	   net->mode->receive_filter_mask))
-     return;
++  FOR_NET_NETWORK_LEVEL_INTERFACES (inter)
++  {
++    if (inter->card == card &&
++	grub_net_addr_cmp (&inter->address, &addr) == 0)
++      return;
++  }
++
+   inter = grub_net_add_addr (name, card, &addr, &hwaddr, flags);
+ #if 0
+   /* This is likely based on misunderstanding. gateway_ip refers to
+@@ -260,8 +267,6 @@ grub_net_configure_by_dhcp_ack (const char *name,
+     }
+   else
+     grub_errno = GRUB_ERR_NONE;
+-
+-  return inter;
+ }
  
-+  /* Copy the existing filters and add the new filter. */
-   grub_memcpy(mac_filters, net->mode->mcast_filter,
- 	      sizeof (grub_efi_mac_address_t) * slot);
-   solicited_node_mcast_addr_to_mac (address->ipv6[1], mac_filters[slot++]);
--  st = efi_call_6 (net->receive_filters, net,
--		   GRUB_EFI_SIMPLE_NETWORK_RECEIVE_MULTICAST, 0, 0, slot,
-+
-+  /* Some firmware will hang if we try to modify the receive filters while the
-+     tx buffer still has something in the queue, so clear it before resetting
-+     the filters. */
-+  if (clear_txbuffer (dev) != GRUB_ERR_NONE)
-+    grub_dprintf("efinet", "couldn't clear the txbuffer.\n");
-+
-+  st = efi_call_6 (net->receive_filters, net, current_settings, 0, 0, slot,
- 		   mac_filters);
-   if (st != GRUB_EFI_SUCCESS)
-     grub_dprintf("efinet", "failed to add new receive filter %u\n",
+ struct grub_dhcpv6_option {
+@@ -803,7 +808,7 @@ grub_net_configure_by_dhcpv6_adv (const struct grub_net_dhcpv6_packet *v6_adv,
+ }
+ 
+ 
+-struct grub_net_network_level_interface *
++void
+ grub_net_configure_by_dhcpv6_reply (const char *name,
+ 	struct grub_net_card *card,
+ 	grub_net_interface_flags_t flags,
+@@ -831,7 +836,7 @@ grub_net_configure_by_dhcpv6_reply (const char *name,
+   if (v6->message_type != DHCPv6_REPLY)
+     {
+       grub_error (GRUB_ERR_IO, N_("DHCPv6 info not found"));
+-      return NULL;
++      return;
+     }
+ 
+   your_ip = find_dhcpv6_address(v6);
+@@ -839,7 +844,7 @@ grub_net_configure_by_dhcpv6_reply (const char *name,
+   if (!your_ip)
+     {
+       grub_error (GRUB_ERR_IO, N_("DHCPv6 address not found"));
+-      return NULL;
++      return;
+     }
+ 
+   get_dhcpv6_dns_address (v6, &dns, &num_dns);
+@@ -867,6 +872,12 @@ grub_net_configure_by_dhcpv6_reply (const char *name,
+   addr.type = GRUB_NET_NETWORK_LEVEL_PROTOCOL_IPV6;
+   addr.ipv6[0] = grub_get_unaligned64 (your_ip);
+   addr.ipv6[1] = grub_get_unaligned64 (your_ip + 8);
++  FOR_NET_NETWORK_LEVEL_INTERFACES (inf)
++  {
++    if (inf->card == card
++	&& grub_net_addr_cmp (&inf->address, &addr) == 0)
++      return;
++  }
+   inf = grub_net_add_addr (name, card, &addr, &card->default_address, flags);
+ 
+   netaddr.type = GRUB_NET_NETWORK_LEVEL_PROTOCOL_IPV6;
+@@ -889,7 +900,7 @@ grub_net_configure_by_dhcpv6_reply (const char *name,
+     {
+       *device = grub_xasprintf ("%s,%s", proto, server_ip);
+       if (!*device)
+-	return NULL;
++	return;
+     }
+ 
+   if (path && boot_file)
+@@ -904,11 +915,7 @@ grub_net_configure_by_dhcpv6_reply (const char *name,
+ 	  else
+ 	    **path = 0;
+ 	}
+-      else
+-	return NULL;
+     }
+-
+-  return inf;
+ }
+ 
+ void
+diff --git a/include/grub/net.h b/include/grub/net.h
+index 080a2d9..393ad3c 100644
+--- a/include/grub/net.h
++++ b/include/grub/net.h
+@@ -469,7 +469,7 @@ enum
+     GRUB_NET_BOOTP_END = 0xff
+   };
+ 
+-struct grub_net_network_level_interface *
++void
+ grub_net_configure_by_dhcp_ack (const char *name,
+ 				struct grub_net_card *card,
+ 				grub_net_interface_flags_t flags,
+@@ -477,7 +477,7 @@ grub_net_configure_by_dhcp_ack (const char *name,
+ 				grub_size_t size,
+ 				int is_def, char **device, char **path);
+ 
+-struct grub_net_network_level_interface *
++void
+ grub_net_configure_by_dhcpv6_reply (const char *name,
+ 				    struct grub_net_card *card,
+ 				    grub_net_interface_flags_t flags,
 -- 
 1.8.1
 
