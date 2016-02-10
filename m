@@ -1,38 +1,38 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aTd4J-0001mS-G6
-	for mharc-grub-devel@gnu.org; Wed, 10 Feb 2016 17:17:03 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:60419)
+	id 1aTd4M-0001po-Le
+	for mharc-grub-devel@gnu.org; Wed, 10 Feb 2016 17:17:06 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:60421)
 	by lists.gnu.org with esmtp (Exim 4.71)
 	(envelope-from <jbacik@devbig041.ash4.facebook.com>)
-	id 1aTd4I-0001lZ-4O
-	for grub-devel@gnu.org; Wed, 10 Feb 2016 17:17:02 -0500
+	id 1aTd4I-0001la-6S
+	for grub-devel@gnu.org; Wed, 10 Feb 2016 17:17:05 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
 	(envelope-from <jbacik@devbig041.ash4.facebook.com>)
-	id 1aTd4D-0003f3-6d
+	id 1aTd4E-0003fQ-Do
 	for grub-devel@gnu.org; Wed, 10 Feb 2016 17:17:02 -0500
-Received: from 66-220-144-178.intmgw.facebook.com ([66.220.144.178]:44283
+Received: from 66-220-144-178.intmgw.facebook.com ([66.220.144.178]:44295
 	helo=mx-out.facebook.com) by eggs.gnu.org with esmtp (Exim 4.71)
 	(envelope-from <jbacik@devbig041.ash4.facebook.com>)
-	id 1aTd4C-0003ez-WF
-	for grub-devel@gnu.org; Wed, 10 Feb 2016 17:16:57 -0500
+	id 1aTd4E-0003fJ-79
+	for grub-devel@gnu.org; Wed, 10 Feb 2016 17:16:58 -0500
 Received: from facebook.com (2401:db00:2040:5012:face:0:9:0)
-	by mx-out.facebook.com (10.102.107.99) with ESMTP
-	id 0c959e3ad03c11e5aa000002c99293a0-ea1fd270 for <grub-devel@gnu.org>; 
-	Wed, 10 Feb 2016 13:20:03 -0800
+	by mx-out.facebook.com (10.102.107.97) with ESMTP
+	id 0cfa97ead03c11e5b7800002c99331b0-ffcef270 for <grub-devel@gnu.org>; 
+	Wed, 10 Feb 2016 13:20:04 -0800
 Received: by devbig041.ash4.facebook.com (Postfix, from userid 8730)
-	id 4C5D545406E1; Wed, 10 Feb 2016 13:21:10 -0800 (PST)
+	id 7CB184540A7D; Wed, 10 Feb 2016 13:21:10 -0800 (PST)
 From: Josef Bacik <jbacik@fb.com>
 To: grub-devel@gnu.org,
 	kernel-team@fb.com
-Subject: [PATCH 02/14] UEFI IPv6 PXE support
-Date: Wed, 10 Feb 2016 13:20:56 -0800
-Message-Id: <1455139268-3241273-3-git-send-email-jbacik@fb.com>
+Subject: [PATCH 05/14] net: don't free uninitialized sockets in dns
+Date: Wed, 10 Feb 2016 13:20:59 -0800
+Message-Id: <1455139268-3241273-6-git-send-email-jbacik@fb.com>
 X-Mailer: git-send-email 1.8.1
 In-Reply-To: <1455139268-3241273-1-git-send-email-jbacik@fb.com>
 References: <1455139268-3241273-1-git-send-email-jbacik@fb.com>
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic] [fuzzy]
 X-Received-From: 66.220.144.178
-Cc: Michael Chang <mchang@suse.com>
+Cc: Josef Bacik <jbacik@fb.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -45,52 +45,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 10 Feb 2016 22:17:03 -0000
+X-List-Received-Date: Wed, 10 Feb 2016 22:17:05 -0000
 
-From: Michael Chang <mchang@suse.com>
+If we cannot open a connection to our dns server we will have NULL sockets in
+our array, so don't do the cleanup on any sockets that didn't get created.
 
-When system is booted from UEFI IPv6 PXE, the network interface can be
-configured directly by cached DHCPv6 packet in firmware without doing it all
-over again by contacting DHCP server.
+Signed-off-by: Josef Bacik <jbacik@fb.com>
 ---
- grub-core/net/drivers/efi/efinet.c | 24 +++++++++++++++++++-----
- 1 file changed, 19 insertions(+), 5 deletions(-)
+ grub-core/net/dns.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/grub-core/net/drivers/efi/efinet.c b/grub-core/net/drivers/efi/efinet.c
-index 5388f95..2b9a0e7 100644
---- a/grub-core/net/drivers/efi/efinet.c
-+++ b/grub-core/net/drivers/efi/efinet.c
-@@ -378,11 +378,25 @@ grub_efi_net_config_real (grub_efi_handle_t hnd, char **device,
-     if (! pxe)
-       continue;
-     pxe_mode = pxe->mode;
--    grub_net_configure_by_dhcp_ack (card->name, card, 0,
--				    (struct grub_net_bootp_packet *)
--				    &pxe_mode->dhcp_ack,
--				    sizeof (pxe_mode->dhcp_ack),
--				    1, device, path);
-+
-+    if (pxe_mode->using_ipv6)
-+      {
-+	grub_net_configure_by_dhcpv6_reply (card->name, card, 0,
-+					    (struct grub_net_dhcpv6_packet *)
-+					    &pxe_mode->dhcp_ack,
-+					    sizeof (pxe_mode->dhcp_ack),
-+					    1, device, path);
-+	if (grub_errno)
-+	  grub_print_error ();
-+      }
-+    else
-+      {
-+	grub_net_configure_by_dhcp_ack (card->name, card, 0,
-+					(struct grub_net_bootp_packet *)
-+					&pxe_mode->dhcp_ack,
-+					sizeof (pxe_mode->dhcp_ack),
-+					1, device, path);
-+      }
-     return;
-   }
- }
+diff --git a/grub-core/net/dns.c b/grub-core/net/dns.c
+index 89741dd..82a3307 100644
+--- a/grub-core/net/dns.c
++++ b/grub-core/net/dns.c
+@@ -598,7 +598,10 @@ grub_net_dns_lookup (const char *name,
+   grub_free (data.name);
+   grub_netbuff_free (nb);
+   for (j = 0; j < send_servers; j++)
+-    grub_net_udp_close (sockets[j]);
++    {
++      if (sockets[j])
++	grub_net_udp_close (sockets[j]);
++    }
+   
+   grub_free (sockets);
+ 
 -- 
 1.8.1
 
