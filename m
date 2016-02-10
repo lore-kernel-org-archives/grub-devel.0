@@ -1,38 +1,38 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aTdAR-0003ka-Ml
-	for mharc-grub-devel@gnu.org; Wed, 10 Feb 2016 17:23:23 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:33932)
+	id 1aTdAZ-0003ul-Su
+	for mharc-grub-devel@gnu.org; Wed, 10 Feb 2016 17:23:31 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:33981)
 	by lists.gnu.org with esmtp (Exim 4.71)
 	(envelope-from <jbacik@devbig041.ash4.facebook.com>)
-	id 1aTdAO-0003jM-Oq
-	for grub-devel@gnu.org; Wed, 10 Feb 2016 17:23:21 -0500
+	id 1aTdAU-0003oF-G6
+	for grub-devel@gnu.org; Wed, 10 Feb 2016 17:23:30 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
 	(envelope-from <jbacik@devbig041.ash4.facebook.com>)
-	id 1aTdAK-0004nt-NO
-	for grub-devel@gnu.org; Wed, 10 Feb 2016 17:23:20 -0500
-Received: from 66-220-144-178.intmgw.facebook.com ([66.220.144.178]:47615
+	id 1aTdAT-0004pH-BJ
+	for grub-devel@gnu.org; Wed, 10 Feb 2016 17:23:26 -0500
+Received: from 66-220-144-178.intmgw.facebook.com ([66.220.144.178]:47682
 	helo=mx-out.facebook.com) by eggs.gnu.org with esmtp (Exim 4.71)
 	(envelope-from <jbacik@devbig041.ash4.facebook.com>)
-	id 1aTdAK-0004nn-HC
-	for grub-devel@gnu.org; Wed, 10 Feb 2016 17:23:16 -0500
+	id 1aTdAT-0004p9-58
+	for grub-devel@gnu.org; Wed, 10 Feb 2016 17:23:25 -0500
 Received: from facebook.com (2401:db00:2040:5012:face:0:9:0)
-	by mx-out.facebook.com (10.103.99.99) with ESMTP
-	id 0c9d821cd03c11e5ab680002c9dfb610-786e3270 for <grub-devel@gnu.org>; 
-	Wed, 10 Feb 2016 13:20:03 -0800
+	by mx-out.facebook.com (10.102.107.99) with ESMTP
+	id 0d9fcf80d03c11e597940002c99293a0-ef6fc270 for <grub-devel@gnu.org>; 
+	Wed, 10 Feb 2016 13:20:05 -0800
 Received: by devbig041.ash4.facebook.com (Postfix, from userid 8730)
-	id 61B7D45406E2; Wed, 10 Feb 2016 13:21:10 -0800 (PST)
+	id 17F6945406DC; Wed, 10 Feb 2016 13:21:11 -0800 (PST)
 From: Josef Bacik <jbacik@fb.com>
 To: grub-devel@gnu.org,
 	kernel-team@fb.com
-Subject: [PATCH 03/14] Use UEFI MAC device as default configured by net_bootp6
-Date: Wed, 10 Feb 2016 13:20:57 -0800
-Message-Id: <1455139268-3241273-4-git-send-email-jbacik@fb.com>
+Subject: [PATCH 14/14] net: add interfaces when we open a card
+Date: Wed, 10 Feb 2016 13:21:08 -0800
+Message-Id: <1455139268-3241273-15-git-send-email-jbacik@fb.com>
 X-Mailer: git-send-email 1.8.1
 In-Reply-To: <1455139268-3241273-1-git-send-email-jbacik@fb.com>
 References: <1455139268-3241273-1-git-send-email-jbacik@fb.com>
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic] [fuzzy]
 X-Received-From: 66.220.144.178
-Cc: Michael Chang <mchang@suse.com>
+Cc: Josef Bacik <jbacik@fb.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -45,122 +45,118 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 10 Feb 2016 22:23:22 -0000
+X-List-Received-Date: Wed, 10 Feb 2016 22:23:30 -0000
 
-From: Michael Chang <mchang@suse.com>
+Since we've started adding addresses to the multicast filter in efi we need to
+make sure that any addresses that are added before we call ->open are added as
+well.  This can happen when we configure interfaces from the dhcp packet left in
+the pxe config.  Do this in a helper function and have the two people that call
+->open use the helper function instead.  Thanks,
 
-The grub_efinet_findcards will register cards by checking if it can support EFI
-Simple Netowork Protocol which create more than one device to a physical NIC
-device.
-
-If without specifying any device to be configured by net_bootp6, it should pick
-up one from them but not all. In my case three firmware device are listed.
-IPv4, IPv6 and MAC device. Both IPv4 and IPv6 are derived from MAC device for
-providing PXE Base Code Protocol. I think we should use MAC device instead of
-those two to avoid collision, because net_bootp6 command does not depend on PXE
-Base Code but only Simple Network Protocol to work
+Signed-off-by: Josef Bacik <jbacik@fb.com>
 ---
- grub-core/net/bootp.c              |  8 ++++++++
- grub-core/net/drivers/efi/efinet.c | 40 ++++++++++++++++++++++++++++++++++++++
- include/grub/net.h                 |  1 +
- 3 files changed, 49 insertions(+)
+ grub-core/net/ethernet.c | 12 +++---------
+ grub-core/net/net.c      | 43 +++++++++++++++++++++++++++++++------------
+ include/grub/net.h       |  3 +++
+ 3 files changed, 37 insertions(+), 21 deletions(-)
 
-diff --git a/grub-core/net/bootp.c b/grub-core/net/bootp.c
-index 25ab70c..37d1cfa 100644
---- a/grub-core/net/bootp.c
-+++ b/grub-core/net/bootp.c
-@@ -1297,6 +1297,10 @@ grub_cmd_bootp6 (struct grub_command *cmd __attribute__ ((unused)),
-   {
-     if (argc > 0 && grub_strcmp (card->name, args[0]) != 0)
-       continue;
-+#ifdef GRUB_MACHINE_EFI
-+    else if (!card->is_efi_mac_device (card))
-+      continue;
-+#endif
-     ncards++;
-   }
+diff --git a/grub-core/net/ethernet.c b/grub-core/net/ethernet.c
+index c397b1b..443ac7b 100644
+--- a/grub-core/net/ethernet.c
++++ b/grub-core/net/ethernet.c
+@@ -67,15 +67,9 @@ send_ethernet_packet (struct grub_net_network_level_interface *inf,
+   grub_memcpy (eth->src, inf->hwaddress.mac, 6);
  
-@@ -1306,6 +1310,10 @@ grub_cmd_bootp6 (struct grub_command *cmd __attribute__ ((unused)),
- 
-     if (argc > 0 && grub_strcmp (card->name, args[0]) != 0)
-       continue;
-+#ifdef GRUB_MACHINE_EFI
-+    else if (!card->is_efi_mac_device (card))
-+      continue;
-+#endif
- 
-     ifaces = grub_net_ipv6_get_link_local (card, &card->default_address);
-     if (!ifaces)
-diff --git a/grub-core/net/drivers/efi/efinet.c b/grub-core/net/drivers/efi/efinet.c
-index 2b9a0e7..692d5ad 100644
---- a/grub-core/net/drivers/efi/efinet.c
-+++ b/grub-core/net/drivers/efi/efinet.c
-@@ -229,6 +229,45 @@ grub_efinet_get_device_handle (struct grub_net_card *card)
-   return card->efi_handle;
+   eth->type = grub_cpu_to_be16 (ethertype);
+-  if (!inf->card->opened)
+-    {
+-      err = GRUB_ERR_NONE;
+-      if (inf->card->driver->open)
+-	err = inf->card->driver->open (inf->card);
+-      if (err)
+-	return err;
+-      inf->card->opened = 1;
+-    }
++  err = net_open_card (inf->card);
++  if (err)
++    return err;
+   return inf->card->driver->send (inf->card, nb);
  }
  
-+static int
-+grub_efinet_is_mac_device (struct grub_net_card *card)
+diff --git a/grub-core/net/net.c b/grub-core/net/net.c
+index e04a35b..599a311 100644
+--- a/grub-core/net/net.c
++++ b/grub-core/net/net.c
+@@ -1460,24 +1460,43 @@ grub_net_fs_close (grub_file_t file)
+   return GRUB_ERR_NONE;
+ }
+ 
++grub_err_t
++net_open_card (struct grub_net_card *card)
 +{
-+  grub_efi_handle_t efi_handle;
-+  grub_efi_device_path_t *dp;
-+  grub_efi_device_path_t *next, *p;
-+  grub_efi_uint8_t type;
-+  grub_efi_uint8_t subtype;
++  struct grub_net_network_level_interface *inf;
++  grub_err_t err = GRUB_ERR_NONE;
 +
-+  efi_handle = grub_efinet_get_device_handle (card);
++  if (card->opened)
++    return err;
 +
-+  if (!efi_handle)
-+    return 0;
++  if (card->driver->open)
++    err = card->driver->open (card);
++  if (err)
++    return err;
++  card->opened = 1;
 +
-+  dp = grub_efi_get_device_path (efi_handle);
++  if (!card->driver->add_addr)
++    return err;
 +
-+  if (GRUB_EFI_END_ENTIRE_DEVICE_PATH (dp))
-+    return 0;
-+
-+  for (p = (grub_efi_device_path_t *) dp, next = GRUB_EFI_NEXT_DEVICE_PATH (p);
-+       ! GRUB_EFI_END_ENTIRE_DEVICE_PATH (next);
-+       p = next, next = GRUB_EFI_NEXT_DEVICE_PATH (next))
-+    ;
-+
-+  if (p)
-+    {
-+      type = GRUB_EFI_DEVICE_PATH_TYPE (p);
-+      subtype = GRUB_EFI_DEVICE_PATH_SUBTYPE (p);
-+
-+      if (type == GRUB_EFI_MESSAGING_DEVICE_PATH_TYPE
-+	  && subtype == GRUB_EFI_MAC_ADDRESS_DEVICE_PATH_SUBTYPE)
-+	{
-+	  return 1;
-+	}
-+    }
-+
-+  return 0;
++  FOR_NET_NETWORK_LEVEL_INTERFACES (inf)
++  {
++    if (inf->card == card)
++      card->driver->add_addr(card, &inf->address);
++  }
++  return err;
 +}
 +
  static void
- grub_efinet_findcards (void)
+ receive_packets (struct grub_net_card *card, int *stop_condition)
  {
-@@ -318,6 +357,7 @@ grub_efinet_findcards (void)
- 		   sizeof (card->default_address.mac));
-       card->efi_net = net;
-       card->efi_handle = *handle;
-+      card->is_efi_mac_device = grub_efinet_is_mac_device;
- 
-       grub_net_card_register (card);
-     }
+   int received = 0;
++  grub_err_t err;
++
+   if (card->num_ifaces == 0)
+     return;
+-  if (!card->opened)
+-    {
+-      grub_err_t err = GRUB_ERR_NONE;
+-      if (card->driver->open)
+-	err = card->driver->open (card);
+-      if (err)
+-	{
+-	  grub_errno = GRUB_ERR_NONE;
+-	  return;
+-	}
+-      card->opened = 1;
+-    }
++  err = net_open_card (card);
++  if (err)
++    return;
+   while (received < 100)
+     {
+       /* Maybe should be better have a fixed number of packets for each card
 diff --git a/include/grub/net.h b/include/grub/net.h
-index 71dc243..4571b72 100644
+index 393ad3c..7e54f55 100644
 --- a/include/grub/net.h
 +++ b/include/grub/net.h
-@@ -140,6 +140,7 @@ struct grub_net_card
-       struct grub_efi_simple_network *efi_net;
-       grub_efi_handle_t efi_handle;
-       grub_size_t last_pkt_size;
-+      int (*is_efi_mac_device) (struct grub_net_card* card);
-     };
- #endif
-     void *data;
+@@ -341,6 +341,9 @@ grub_net_add_addr (const char *name,
+ 		   const grub_net_link_level_address_t *hwaddress,
+ 		   grub_net_interface_flags_t flags);
+ 
++grub_err_t
++net_open_card (struct grub_net_card *card);
++
+ extern struct grub_net_network_level_interface *grub_net_network_level_interfaces;
+ #define FOR_NET_NETWORK_LEVEL_INTERFACES(var) for (var = grub_net_network_level_interfaces; var; var = var->next)
+ #define FOR_NET_NETWORK_LEVEL_INTERFACES_SAFE(var,next) for (var = grub_net_network_level_interfaces, next = (var ? var->next : 0); var; var = next, next = (var ? var->next : 0))
 -- 
 1.8.1
 
