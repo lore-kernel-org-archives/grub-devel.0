@@ -1,28 +1,31 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aTm4N-0005An-8K
-	for mharc-grub-devel@gnu.org; Thu, 11 Feb 2016 02:53:43 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:39161)
+	id 1aTm4J-00053T-4z
+	for mharc-grub-devel@gnu.org; Thu, 11 Feb 2016 02:53:39 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:39163)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1aTm4G-0004zK-61
+	(envelope-from <jgross@suse.com>) id 1aTm4G-0004zM-6J
 	for grub-devel@gnu.org; Thu, 11 Feb 2016 02:53:37 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1aTm4B-0002BJ-6K
+	(envelope-from <jgross@suse.com>) id 1aTm4B-0002Bm-PV
 	for grub-devel@gnu.org; Thu, 11 Feb 2016 02:53:36 -0500
-Received: from mx2.suse.de ([195.135.220.15]:35197)
+Received: from mx2.suse.de ([195.135.220.15]:35219)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1aTm4B-0002Az-07
+	(envelope-from <jgross@suse.com>) id 1aTm4B-0002BF-F3
 	for grub-devel@gnu.org; Thu, 11 Feb 2016 02:53:31 -0500
 X-Virus-Scanned: by amavisd-new at test-mx.suse.de
 Received: from relay1.suse.de (charybdis-ext.suse.de [195.135.220.254])
-	by mx2.suse.de (Postfix) with ESMTP id 266D8AB45;
+	by mx2.suse.de (Postfix) with ESMTP id DC8CDAC75;
 	Thu, 11 Feb 2016 07:53:29 +0000 (UTC)
 From: Juergen Gross <jgross@suse.com>
 To: grub-devel@gnu.org, xen-devel@lists.xen.org, phcoder@gmail.com,
 	daniel.kiper@oracle.com, mchang@suse.com
-Subject: [PATCH v2 0/6] grub-xen: support booting huge pv-domains
-Date: Thu, 11 Feb 2016 08:53:20 +0100
-Message-Id: <1455177206-8974-1-git-send-email-jgross@suse.com>
+Subject: [PATCH v2 4/6] xen: add capability to load initrd outside of initial
+	mapping
+Date: Thu, 11 Feb 2016 08:53:24 +0100
+Message-Id: <1455177206-8974-5-git-send-email-jgross@suse.com>
 X-Mailer: git-send-email 2.6.2
+In-Reply-To: <1455177206-8974-1-git-send-email-jgross@suse.com>
+References: <1455177206-8974-1-git-send-email-jgross@suse.com>
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x (no
 	timestamps) [generic]
 X-Received-From: 195.135.220.15
@@ -41,43 +44,147 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Thu, 11 Feb 2016 07:53:37 -0000
 
-The Xen hypervisor supports starting a dom0 with large memory (up to
-the TB range) by not including the initrd and p2m list in the initial
-kernel mapping. Especially the p2m list can grow larger than the
-available virtual space in the initial mapping.
+Modern pvops linux kernels support an initrd not covered by the initial
+mapping. This capability is flagged by an elf-note.
 
-The started kernel is indicating the support of each feature via
-elf notes.
+In case the elf-note is set by the kernel don't place the initrd into
+the initial mapping. This will allow to load larger initrds and/or
+support domains with larger memory, as the initial mapping is limited
+to 2GB and it is containing the p2m list.
 
-This series enables grub-xen to do the same as the hypervisor.
+Signed-off-by: Juergen Gross <jgross@suse.com>
+---
+ grub-core/loader/i386/xen.c        | 56 ++++++++++++++++++++++++++++++--------
+ grub-core/loader/i386/xen_fileXX.c |  3 ++
+ include/grub/xen_file.h            |  1 +
+ 3 files changed, 49 insertions(+), 11 deletions(-)
 
-Tested with:
-- 32 bit domU (kernel not supporting unmapped initrd)
-- 32 bit domU (kernel supporting unmapped initrd)
-- 1 GB 64 bit domU (kernel supporting unmapped initrd, not p2m)
-- 1 GB 64 bit domU (kernel supporting unmapped initrd and p2m)
-- 900GB 64 bit domU (kernel supporting unmapped initrd and p2m)
-
-Changes in V2:
-- rebased patch 5 to current master
-
-Juergen Gross (6):
-  xen: factor out p2m list allocation into separate function
-  xen: factor out allocation of special pages into separate function
-  xen: factor out allocation of page tables into separate function
-  xen: add capability to load initrd outside of initial mapping
-  xen: modify page table construction
-  xen: add capability to load p2m list outside of kernel mapping
-
- grub-core/lib/i386/xen/relocator.S   |  47 ++--
- grub-core/lib/x86_64/xen/relocator.S |  44 ++-
- grub-core/lib/xen/relocator.c        |  22 +-
- grub-core/loader/i386/xen.c          | 521 +++++++++++++++++++++++++----------
- grub-core/loader/i386/xen_fileXX.c   |   7 +
- include/grub/xen/relocator.h         |   6 +-
- include/grub/xen_file.h              |   3 +
- 7 files changed, 447 insertions(+), 203 deletions(-)
-
+diff --git a/grub-core/loader/i386/xen.c b/grub-core/loader/i386/xen.c
+index 65cec27..0f41048 100644
+--- a/grub-core/loader/i386/xen.c
++++ b/grub-core/loader/i386/xen.c
+@@ -307,15 +307,14 @@ grub_xen_pt_alloc (void)
+ }
+ 
+ static grub_err_t
+-grub_xen_boot (void)
++grub_xen_alloc_end (void)
+ {
+   grub_err_t err;
+-  grub_uint64_t nr_pages;
+-  struct gnttab_set_version gnttab_setver;
+-  grub_size_t i;
++  static int called = 0;
+ 
+-  if (grub_xen_n_allocated_shared_pages)
+-    return grub_error (GRUB_ERR_BUG, "active grants");
++  if (called)
++    return GRUB_ERR_NONE;
++  called = 1;
+ 
+   err = grub_xen_p2m_alloc ();
+   if (err)
+@@ -327,6 +326,24 @@ grub_xen_boot (void)
+   if (err)
+     return err;
+ 
++  return GRUB_ERR_NONE;
++}
++
++static grub_err_t
++grub_xen_boot (void)
++{
++  grub_err_t err;
++  grub_uint64_t nr_pages;
++  struct gnttab_set_version gnttab_setver;
++  grub_size_t i;
++
++  if (grub_xen_n_allocated_shared_pages)
++    return grub_error (GRUB_ERR_BUG, "active grants");
++
++  err = grub_xen_alloc_end ();
++  if (err)
++    return err;
++
+   err = set_mfns (console_pfn);
+   if (err)
+     return err;
+@@ -587,6 +604,13 @@ grub_cmd_initrd (grub_command_t cmd __attribute__ ((unused)),
+       goto fail;
+     }
+ 
++  if (xen_inf.unmapped_initrd)
++    {
++      err = grub_xen_alloc_end ();
++      if (err)
++        goto fail;
++    }
++
+   if (grub_initrd_init (argc, argv, &initrd_ctx))
+     goto fail;
+ 
+@@ -603,13 +627,22 @@ grub_cmd_initrd (grub_command_t cmd __attribute__ ((unused)),
+ 	goto fail;
+     }
+ 
+-  next_start.mod_start = max_addr + xen_inf.virt_base;
+-  next_start.mod_len = size;
+-
+-  max_addr = ALIGN_UP (max_addr + size, PAGE_SIZE);
++  if (xen_inf.unmapped_initrd)
++    {
++      next_start.flags |= SIF_MOD_START_PFN;
++      next_start.mod_start = max_addr >> PAGE_SHIFT;
++      next_start.mod_len = size;
++    }
++  else
++    {
++      next_start.mod_start = max_addr + xen_inf.virt_base;
++      next_start.mod_len = size;
++    }
+ 
+   grub_dprintf ("xen", "Initrd, addr=0x%x, size=0x%x\n",
+-		(unsigned) next_start.mod_start, (unsigned) size);
++		(unsigned) (max_addr + xen_inf.virt_base), (unsigned) size);
++
++  max_addr = ALIGN_UP (max_addr + size, PAGE_SIZE);
+ 
+ fail:
+   grub_initrd_close (&initrd_ctx);
+@@ -660,6 +693,7 @@ grub_cmd_module (grub_command_t cmd __attribute__ ((unused)),
+ 
+   if (!xen_module_info_page)
+     {
++      xen_inf.unmapped_initrd = 0;
+       n_modules = 0;
+       max_addr = ALIGN_UP (max_addr, PAGE_SIZE);
+       modules_target_start = max_addr;
+diff --git a/grub-core/loader/i386/xen_fileXX.c b/grub-core/loader/i386/xen_fileXX.c
+index 1ba5649..69fccd2 100644
+--- a/grub-core/loader/i386/xen_fileXX.c
++++ b/grub-core/loader/i386/xen_fileXX.c
+@@ -253,6 +253,9 @@ parse_note (grub_elf_t elf, struct grub_xen_file_info *xi,
+ 					  descsz == 2 ? 2 : 3) == 0)
+ 	    xi->arch = GRUB_XEN_FILE_I386;
+ 	  break;
++	case 16:
++	  xi->unmapped_initrd = !!grub_le_to_cpu32(*(grub_uint32_t *) desc);
++	  break;
+ 	default:
+ 	  grub_dprintf ("xen", "unknown note type %d\n", nh->n_type);
+ 	  break;
+diff --git a/include/grub/xen_file.h b/include/grub/xen_file.h
+index 4b2ccba..ed749fa 100644
+--- a/include/grub/xen_file.h
++++ b/include/grub/xen_file.h
+@@ -36,6 +36,7 @@ struct grub_xen_file_info
+   int has_note;
+   int has_xen_guest;
+   int extended_cr3;
++  int unmapped_initrd;
+   enum
+   {
+     GRUB_XEN_FILE_I386 = 1,
 -- 
 2.6.2
 
