@@ -1,38 +1,35 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aTdDl-0004tH-TQ
-	for mharc-grub-devel@gnu.org; Wed, 10 Feb 2016 17:26:49 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:34886)
+	id 1aTm4I-00053B-Uy
+	for mharc-grub-devel@gnu.org; Thu, 11 Feb 2016 02:53:38 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:39165)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jbacik@devbig041.ash4.facebook.com>)
-	id 1aTdDi-0004qu-NZ
-	for grub-devel@gnu.org; Wed, 10 Feb 2016 17:26:48 -0500
+	(envelope-from <jgross@suse.com>) id 1aTm4G-0004zO-6e
+	for grub-devel@gnu.org; Thu, 11 Feb 2016 02:53:37 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jbacik@devbig041.ash4.facebook.com>)
-	id 1aTdDe-0005gx-K7
-	for grub-devel@gnu.org; Wed, 10 Feb 2016 17:26:46 -0500
-Received: from 66-220-144-178.intmgw.facebook.com ([66.220.144.178]:49436
-	helo=mx-out.facebook.com) by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jbacik@devbig041.ash4.facebook.com>)
-	id 1aTdDe-0005gi-Ba
-	for grub-devel@gnu.org; Wed, 10 Feb 2016 17:26:42 -0500
-Received: from facebook.com (2401:db00:2040:5012:face:0:9:0)
-	by mx-out.facebook.com (10.102.107.97) with ESMTP
-	id 0d121df2d03c11e5a74c0002c99331b0-5be9270 for <grub-devel@gnu.org>;
-	Wed, 10 Feb 2016 13:20:04 -0800
-Received: by devbig041.ash4.facebook.com (Postfix, from userid 8730)
-	id 9145E4540A7E; Wed, 10 Feb 2016 13:21:10 -0800 (PST)
-From: Josef Bacik <jbacik@fb.com>
-To: grub-devel@gnu.org,
-	kernel-team@fb.com
-Subject: [PATCH 06/14] net: fix ipv6 routing
-Date: Wed, 10 Feb 2016 13:21:00 -0800
-Message-Id: <1455139268-3241273-7-git-send-email-jbacik@fb.com>
-X-Mailer: git-send-email 1.8.1
-In-Reply-To: <1455139268-3241273-1-git-send-email-jbacik@fb.com>
-References: <1455139268-3241273-1-git-send-email-jbacik@fb.com>
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic] [fuzzy]
-X-Received-From: 66.220.144.178
-Cc: Josef Bacik <jbacik@fb.com>
+	(envelope-from <jgross@suse.com>) id 1aTm4B-0002BY-Bj
+	for grub-devel@gnu.org; Thu, 11 Feb 2016 02:53:36 -0500
+Received: from mx2.suse.de ([195.135.220.15]:35205)
+	by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <jgross@suse.com>) id 1aTm4B-0002B5-1X
+	for grub-devel@gnu.org; Thu, 11 Feb 2016 02:53:31 -0500
+X-Virus-Scanned: by amavisd-new at test-mx.suse.de
+Received: from relay1.suse.de (charybdis-ext.suse.de [195.135.220.254])
+	by mx2.suse.de (Postfix) with ESMTP id 7C5A8ABB4;
+	Thu, 11 Feb 2016 07:53:29 +0000 (UTC)
+From: Juergen Gross <jgross@suse.com>
+To: grub-devel@gnu.org, xen-devel@lists.xen.org, phcoder@gmail.com,
+	daniel.kiper@oracle.com, mchang@suse.com
+Subject: [PATCH v2 2/6] xen: factor out allocation of special pages into
+	separate function
+Date: Thu, 11 Feb 2016 08:53:22 +0100
+Message-Id: <1455177206-8974-3-git-send-email-jgross@suse.com>
+X-Mailer: git-send-email 2.6.2
+In-Reply-To: <1455177206-8974-1-git-send-email-jgross@suse.com>
+References: <1455177206-8974-1-git-send-email-jgross@suse.com>
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x (no
+	timestamps) [generic]
+X-Received-From: 195.135.220.15
+Cc: Juergen Gross <jgross@suse.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -45,326 +42,121 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 10 Feb 2016 22:26:48 -0000
+X-List-Received-Date: Thu, 11 Feb 2016 07:53:37 -0000
 
-ipv6 routing in grub2 is broken, we cannot talk to anything outside our local
-network or anything that doesn't route in our global namespace.  This patch
-fixes this by doing a couple of things
+Do the allocation of special pages (start info, console and xenbus
+ring buffers) in a separate function. This will allow to do the
+allocation at different times of the boot preparations depending on
+the features the kernel is supporting.
 
-1) Read the router information off of the router advertisement.  If we have a
-router lifetime we need to take the source address and create a route from it.
-
-2) Changes the routing stuff slightly to allow you to specify a gateway _and_ an
-interface.  Since the router advertisements come in on the link local address we
-need to associate it with the global address on the card.  So when we are
-processing the router advertisement, either use the SLAAC interface we create
-and add the route to that interface, or loop through the global addresses we
-currently have on our interface and associate it with one of those addresses.
-We need to have a special case here for the default route so that it gets used,
-we do this by setting the masksize to 0 to mean it encompasses all networks.
-The routing code will automatically select the best route so if there is a
-closer match we will use that.
-
-With this patch I can now talk to ipv6 addresses outside of my local network.
-Thanks,
-
-Signed-off-by: Josef Bacik <jbacik@fb.com>
+Signed-off-by: Juergen Gross <jgross@suse.com>
 ---
- grub-core/net/bootp.c                  |  2 +-
- grub-core/net/drivers/ieee1275/ofnet.c |  4 +--
- grub-core/net/icmp6.c                  | 63 +++++++++++++++++++++++++++++++++-
- grub-core/net/net.c                    | 40 ++++++++-------------
- include/grub/net.h                     | 25 +++++++++++++-
- 5 files changed, 103 insertions(+), 31 deletions(-)
+ grub-core/loader/i386/xen.c | 50 +++++++++++++++++++++++++++++----------------
+ 1 file changed, 32 insertions(+), 18 deletions(-)
 
-diff --git a/grub-core/net/bootp.c b/grub-core/net/bootp.c
-index 37d1cfa..9fc47bd 100644
---- a/grub-core/net/bootp.c
-+++ b/grub-core/net/bootp.c
-@@ -83,7 +83,7 @@ parse_dhcp_vendor (const char *name, const void *vend, int limit, int *mask)
- 	      grub_memcpy (&gw.ipv4, ptr, sizeof (gw.ipv4));
- 	      rname = grub_xasprintf ("%s:default", name);
- 	      if (rname)
--		grub_net_add_route_gw (rname, target, gw);
-+		grub_net_add_route_gw (rname, target, gw, NULL);
- 	      grub_free (rname);
- 	    }
- 	  break;
-diff --git a/grub-core/net/drivers/ieee1275/ofnet.c b/grub-core/net/drivers/ieee1275/ofnet.c
-index eff9085..6bd3b92 100644
---- a/grub-core/net/drivers/ieee1275/ofnet.c
-+++ b/grub-core/net/drivers/ieee1275/ofnet.c
-@@ -151,7 +151,7 @@ grub_ieee1275_parse_bootpath (const char *devpath, char *bootpath,
-   grub_net_network_level_address_t client_addr, gateway_addr, subnet_mask;
-   grub_net_link_level_address_t hw_addr;
-   grub_net_interface_flags_t flags = 0;
--  struct grub_net_network_level_interface *inter;
-+  struct grub_net_network_level_interface *inter = NULL;
+diff --git a/grub-core/loader/i386/xen.c b/grub-core/loader/i386/xen.c
+index 42ed7c7..e48cc3f 100644
+--- a/grub-core/loader/i386/xen.c
++++ b/grub-core/loader/i386/xen.c
+@@ -54,6 +54,8 @@ static grub_uint64_t modules_target_start;
+ static grub_size_t n_modules;
+ static struct grub_relocator_xen_state state;
+ static grub_xen_mfn_t *virt_mfn_list;
++static struct start_info *virt_start_info;
++static grub_xen_mfn_t console_pfn;
  
-   hw_addr.type = GRUB_NET_LINK_LEVEL_PROTOCOL_ETHERNET;
- 
-@@ -221,7 +221,7 @@ grub_ieee1275_parse_bootpath (const char *devpath, char *bootpath,
-       target.ipv4.masksize = 0;
-       rname = grub_xasprintf ("%s:default", ((*card)->name));
-       if (rname)
--        grub_net_add_route_gw (rname, target, gateway_addr);
-+        grub_net_add_route_gw (rname, target, gateway_addr, inter);
-       else
-         return grub_errno;
-     }
-diff --git a/grub-core/net/icmp6.c b/grub-core/net/icmp6.c
-index 7953e68..2cbd95d 100644
---- a/grub-core/net/icmp6.c
-+++ b/grub-core/net/icmp6.c
-@@ -115,6 +115,7 @@ grub_net_recv_icmp6_packet (struct grub_net_buff *nb,
- 			    grub_uint8_t ttl)
- {
-   struct icmp_header *icmph;
-+  struct grub_net_network_level_interface *orig_inf = inf;
-   grub_err_t err;
-   grub_uint16_t checksum;
- 
-@@ -345,14 +346,31 @@ grub_net_recv_icmp6_packet (struct grub_net_buff *nb,
-       {
- 	grub_uint8_t *ptr;
- 	struct option_header *ohdr;
-+	struct router_adv *radv;
-+	struct grub_net_network_level_interface *route_inf = NULL;
-+	int default_route = 0;
- 	if (icmph->code)
- 	  break;
-+	radv = (struct router_adv *)nb->data;
- 	err = grub_netbuff_pull (nb, sizeof (struct router_adv));
- 	if (err)
- 	  {
- 	    grub_netbuff_free (nb);
- 	    return err;
- 	  }
-+	if (grub_be_to_cpu16 (radv->router_lifetime) > 0)
-+	  {
-+	    struct grub_net_route *route;
-+
-+	    FOR_NET_ROUTES (route)
-+	    {
-+	      if (!grub_memcmp (&route->gw, source, sizeof (route->gw)))
-+		break;
-+	    }
-+	    if (route == NULL)
-+	      default_route = 1;
-+	  }
-+
- 	for (ptr = (grub_uint8_t *) nb->data; ptr < nb->tail;
- 	     ptr += ohdr->len * 8)
- 	  {
-@@ -413,7 +431,11 @@ grub_net_recv_icmp6_packet (struct grub_net_buff *nb,
- 		    /* Update lease time if needed here once we have
- 		       lease times.  */
- 		    if (inf)
--		      continue;
-+		      {
-+			if (!route_inf)
-+			  route_inf = inf;
-+			continue;
-+		      }
- 
- 		    grub_dprintf ("net", "creating slaac\n");
- 
-@@ -429,12 +451,51 @@ grub_net_recv_icmp6_packet (struct grub_net_buff *nb,
- 		      inf = grub_net_add_addr (name, 
- 					       card, &addr,
- 					       &slaac->address, 0);
-+		      if (!route_inf)
-+			route_inf = inf;
- 		      grub_net_add_route (name, netaddr, inf);
- 		      grub_free (name);
- 		    }
- 		  }
- 	      }
- 	  }
-+	if (default_route)
-+	  {
-+	    char *name;
-+	    grub_net_network_level_netaddress_t netaddr;
-+	    name = grub_xasprintf ("%s:ra:default6", card->name);
-+	    if (!name)
-+	      {
-+		grub_errno = GRUB_ERR_NONE;
-+		goto next;
-+	      }
-+	    /* Default routes take alll of the traffic, so make the mask huge */
-+	    netaddr.type = GRUB_NET_NETWORK_LEVEL_PROTOCOL_IPV6;
-+	    netaddr.ipv6.masksize = 0;
-+	    netaddr.ipv6.base[0] = 0;
-+	    netaddr.ipv6.base[1] = 0;
-+
-+	    /* May not have gotten slaac info, find a global address on this
-+	      card.  */
-+	    if (route_inf == NULL)
-+	      {
-+		FOR_NET_NETWORK_LEVEL_INTERFACES (inf)
-+		{
-+		  if (inf->card == card && inf != orig_inf
-+		      && inf->address.type == GRUB_NET_NETWORK_LEVEL_PROTOCOL_IPV6
-+		      && grub_net_hwaddr_cmp(&inf->hwaddress,
-+					     &orig_inf->hwaddress) == 0)
-+		    {
-+		      route_inf = inf;
-+		      break;
-+		    }
-+		}
-+	      }
-+	    if (route_inf != NULL)
-+	      grub_net_add_route_gw (name, netaddr, *source, route_inf);
-+	    grub_free (name);
-+	  }
-+next:
- 	if (ptr != nb->tail)
- 	  break;
-       }
-diff --git a/grub-core/net/net.c b/grub-core/net/net.c
-index 16bc4e7..f49631f 100644
---- a/grub-core/net/net.c
-+++ b/grub-core/net/net.c
-@@ -37,21 +37,6 @@ GRUB_MOD_LICENSE ("GPLv3+");
- 
- char *grub_net_default_server;
- 
--struct grub_net_route
--{
--  struct grub_net_route *next;
--  struct grub_net_route **prev;
--  grub_net_network_level_netaddress_t target;
--  char *name;
--  struct grub_net_network_level_protocol *prot;
--  int is_gateway;
--  union
--  {
--    struct grub_net_network_level_interface *interface;
--    grub_net_network_level_address_t gw;
--  };
--};
--
- struct grub_net_route *grub_net_routes = NULL;
- struct grub_net_network_level_interface *grub_net_network_level_interfaces = NULL;
- struct grub_net_card *grub_net_cards = NULL;
-@@ -410,14 +395,6 @@ grub_cmd_ipv6_autoconf (struct grub_command *cmd __attribute__ ((unused)),
-   return err;
+ #define PAGE_SIZE 4096
+ #define MAX_MODULES (PAGE_SIZE / sizeof (struct xen_multiboot_mod_list))
+@@ -232,43 +234,51 @@ grub_xen_p2m_alloc (void)
  }
  
--static inline void
--grub_net_route_register (struct grub_net_route *route)
--{
--  grub_list_push (GRUB_AS_LIST_P (&grub_net_routes),
--		  GRUB_AS_LIST (route));
--}
--
--#define FOR_NET_ROUTES(var) for (var = grub_net_routes; var; var = var->next)
- 
- static int
- parse_ip (const char *val, grub_uint32_t *ip, const char **rest)
-@@ -524,6 +501,8 @@ match_net (const grub_net_network_level_netaddress_t *net,
-     case GRUB_NET_NETWORK_LEVEL_PROTOCOL_IPV6:
-       {
- 	grub_uint64_t mask[2];
-+	if (net->ipv6.masksize == 0)
-+	  return 1;
- 	if (net->ipv6.masksize <= 64)
- 	  {
- 	    mask[0] = 0xffffffffffffffffULL << (64 - net->ipv6.masksize);
-@@ -687,7 +666,14 @@ grub_net_route_address (grub_net_network_level_address_t addr,
- 	  return GRUB_ERR_NONE;
- 	}
-       if (depth == 0)
--	*gateway = bestroute->gw;
-+	{
-+	  *gateway = bestroute->gw;
-+	  if (bestroute->interface != NULL)
-+	    {
-+	      *interf = bestroute->interface;
-+	      return GRUB_ERR_NONE;
-+	    }
-+	}
-       curtarget = bestroute->gw;
-     }
- 
-@@ -1109,7 +1095,8 @@ grub_net_add_route (const char *name,
- grub_err_t
- grub_net_add_route_gw (const char *name,
- 		       grub_net_network_level_netaddress_t target,
--		       grub_net_network_level_address_t gw)
-+		       grub_net_network_level_address_t gw,
-+		       struct grub_net_network_level_interface *inter)
+ static grub_err_t
+-grub_xen_boot (void)
++grub_xen_special_alloc (void)
  {
-   struct grub_net_route *route;
+   grub_relocator_chunk_t ch;
+   grub_err_t err;
+-  struct start_info *nst;
+-  grub_uint64_t nr_info_pages;
+-  grub_uint64_t nr_pages, nr_pt_pages, nr_need_pages;
+-  struct gnttab_set_version gnttab_setver;
+-  grub_size_t i;
+-
+-  if (grub_xen_n_allocated_shared_pages)
+-    return grub_error (GRUB_ERR_BUG, "active grants");
+-
+-  err = grub_xen_p2m_alloc ();
+-  if (err)
+-    return err;
  
-@@ -1127,6 +1114,7 @@ grub_net_add_route_gw (const char *name,
-   route->target = target;
-   route->is_gateway = 1;
-   route->gw = gw;
-+  route->interface = inter;
+   err = grub_relocator_alloc_chunk_addr (relocator, &ch,
+ 					 max_addr, sizeof (next_start));
+   if (err)
+     return err;
+   state.start_info = max_addr + xen_inf.virt_base;
+-  nst = get_virtual_current_address (ch);
++  virt_start_info = get_virtual_current_address (ch);
+   max_addr = ALIGN_UP (max_addr + sizeof (next_start), PAGE_SIZE);
++  console_pfn = max_addr >> PAGE_SHIFT;
++  max_addr += 2 * PAGE_SIZE;
  
-   grub_net_route_register (route);
+   next_start.nr_pages = grub_xen_start_page_addr->nr_pages;
+   grub_memcpy (next_start.magic, grub_xen_start_page_addr->magic,
+ 	       sizeof (next_start.magic));
++  next_start.shared_info = grub_xen_start_page_addr->shared_info;
+   next_start.store_mfn = grub_xen_start_page_addr->store_mfn;
+   next_start.store_evtchn = grub_xen_start_page_addr->store_evtchn;
+   next_start.console.domU = grub_xen_start_page_addr->console.domU;
+-  next_start.shared_info = grub_xen_start_page_addr->shared_info;
  
-@@ -1152,7 +1140,7 @@ grub_cmd_addroute (struct grub_command *cmd __attribute__ ((unused)),
-       err = grub_net_resolve_address (args[3], &gw);
-       if (err)
- 	return err;
--      return grub_net_add_route_gw (args[0], target, gw);
-+      return grub_net_add_route_gw (args[0], target, gw, NULL);
-     }
-   else
-     {
-diff --git a/include/grub/net.h b/include/grub/net.h
-index fa3d286..b5d4546 100644
---- a/include/grub/net.h
-+++ b/include/grub/net.h
-@@ -192,6 +192,18 @@ typedef struct grub_net_network_level_netaddress
-   };
- } grub_net_network_level_netaddress_t;
- 
-+struct grub_net_route
-+{
-+  struct grub_net_route *next;
-+  struct grub_net_route **prev;
-+  grub_net_network_level_netaddress_t target;
-+  char *name;
-+  struct grub_net_network_level_protocol *prot;
-+  int is_gateway;
-+  struct grub_net_network_level_interface *interface;
-+  grub_net_network_level_address_t gw;
-+};
-+
- #define FOR_PACKETS(cont,var) for (var = (cont).first; var; var = var->next)
- 
- static inline grub_err_t
-@@ -368,6 +380,16 @@ grub_net_card_unregister (struct grub_net_card *card);
- #define FOR_NET_CARDS_SAFE(var, next) for (var = grub_net_cards, next = (var ? var->next : 0); var; var = next, next = (var ? var->next : 0))
- 
- 
-+extern struct grub_net_route *grub_net_routes;
-+
-+static inline void
-+grub_net_route_register (struct grub_net_route *route)
-+{
-+  grub_list_push (GRUB_AS_LIST_P (&grub_net_routes),
-+		  GRUB_AS_LIST (route));
+-  err = set_mfns (max_addr >> PAGE_SHIFT);
++  return GRUB_ERR_NONE;
 +}
 +
-+#define FOR_NET_ROUTES(var) for (var = grub_net_routes; var; var = var->next)
- struct grub_net_session *
- grub_net_open_tcp (char *address, grub_uint16_t port);
++static grub_err_t
++grub_xen_boot (void)
++{
++  grub_relocator_chunk_t ch;
++  grub_err_t err;
++  grub_uint64_t nr_info_pages;
++  grub_uint64_t nr_pages, nr_pt_pages, nr_need_pages;
++  struct gnttab_set_version gnttab_setver;
++  grub_size_t i;
++
++  if (grub_xen_n_allocated_shared_pages)
++    return grub_error (GRUB_ERR_BUG, "active grants");
++
++  err = grub_xen_p2m_alloc ();
++  if (err)
++    return err;
++  err = grub_xen_special_alloc ();
+   if (err)
+     return err;
+-  max_addr += 2 * PAGE_SIZE;
  
-@@ -393,7 +415,8 @@ grub_net_add_route (const char *name,
- grub_err_t
- grub_net_add_route_gw (const char *name,
- 		       grub_net_network_level_netaddress_t target,
--		       grub_net_network_level_address_t gw);
-+		       grub_net_network_level_address_t gw,
-+		       struct grub_net_network_level_interface *inter);
+   next_start.pt_base = max_addr + xen_inf.virt_base;
+   state.paging_start = max_addr >> PAGE_SHIFT;
+@@ -297,6 +307,10 @@ grub_xen_boot (void)
+   if (err)
+     return err;
  
++  err = set_mfns (console_pfn);
++  if (err)
++    return err;
++
+   generate_page_table (get_virtual_current_address (ch),
+ 		       max_addr >> PAGE_SHIFT, nr_pages,
+ 		       xen_inf.virt_base, virt_mfn_list);
+@@ -308,7 +322,7 @@ grub_xen_boot (void)
+   next_start.nr_pt_frames = nr_pt_pages;
+   state.paging_size = nr_pt_pages;
  
- #define GRUB_NET_BOOTP_MAC_ADDR_LEN	16
+-  *nst = next_start;
++  *virt_start_info = next_start;
+ 
+   grub_memset (&gnttab_setver, 0, sizeof (gnttab_setver));
+ 
 -- 
-1.8.1
+2.6.2
 
 
