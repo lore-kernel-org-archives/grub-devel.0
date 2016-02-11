@@ -1,48 +1,48 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aTukq-0003mQ-CE
-	for mharc-grub-devel@gnu.org; Thu, 11 Feb 2016 12:10:08 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:59681)
+	id 1aTuos-0006Ar-Mo
+	for mharc-grub-devel@gnu.org; Thu, 11 Feb 2016 12:14:18 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:33019)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1aTuko-0003i4-5P
-	for grub-devel@gnu.org; Thu, 11 Feb 2016 12:10:07 -0500
+	(envelope-from <daniel.kiper@oracle.com>) id 1aTuop-0006A5-Sn
+	for grub-devel@gnu.org; Thu, 11 Feb 2016 12:14:17 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1aTukk-00037A-SL
-	for grub-devel@gnu.org; Thu, 11 Feb 2016 12:10:06 -0500
-Received: from userp1040.oracle.com ([156.151.31.81]:44395)
+	(envelope-from <daniel.kiper@oracle.com>) id 1aTuom-0004TL-Lk
+	for grub-devel@gnu.org; Thu, 11 Feb 2016 12:14:15 -0500
+Received: from userp1040.oracle.com ([156.151.31.81]:47492)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1aTukk-00036v-JR
-	for grub-devel@gnu.org; Thu, 11 Feb 2016 12:10:02 -0500
-Received: from aserv0021.oracle.com (aserv0021.oracle.com [141.146.126.233])
+	(envelope-from <daniel.kiper@oracle.com>) id 1aTuom-0004T8-DS
+	for grub-devel@gnu.org; Thu, 11 Feb 2016 12:14:12 -0500
+Received: from userv0022.oracle.com (userv0022.oracle.com [156.151.31.74])
 	by userp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
-	ESMTP id u1BHA0Mh020898
-	(version=TLSv1 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK);
-	Thu, 11 Feb 2016 17:10:00 GMT
-Received: from aserv0122.oracle.com (aserv0122.oracle.com [141.146.126.236])
-	by aserv0021.oracle.com (8.13.8/8.13.8) with ESMTP id u1BHA0KZ030588
+	ESMTP id u1BHEAYW027344
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Thu, 11 Feb 2016 17:14:11 GMT
+Received: from userv0121.oracle.com (userv0121.oracle.com [156.151.31.72])
+	by userv0022.oracle.com (8.14.4/8.13.8) with ESMTP id u1BHEAEP002931
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=FAIL);
-	Thu, 11 Feb 2016 17:10:00 GMT
-Received: from abhmp0011.oracle.com (abhmp0011.oracle.com [141.146.116.17])
-	by aserv0122.oracle.com (8.13.8/8.13.8) with ESMTP id u1BH9xNa030182;
-	Thu, 11 Feb 2016 17:09:59 GMT
+	Thu, 11 Feb 2016 17:14:10 GMT
+Received: from abhmp0017.oracle.com (abhmp0017.oracle.com [141.146.116.23])
+	by userv0121.oracle.com (8.13.8/8.13.8) with ESMTP id u1BHE9tw031520;
+	Thu, 11 Feb 2016 17:14:10 GMT
 Received: from olila.local.net-space.pl (/10.175.194.243)
 	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Thu, 11 Feb 2016 09:09:59 -0800
-Date: Thu, 11 Feb 2016 18:09:55 +0100
+	with ESMTP ; Thu, 11 Feb 2016 09:14:09 -0800
+Date: Thu, 11 Feb 2016 18:14:05 +0100
 From: Daniel Kiper <daniel.kiper@oracle.com>
 To: Juergen Gross <jgross@suse.com>
-Subject: Re: [PATCH v2 1/6] xen: factor out p2m list allocation into separate
-	function
-Message-ID: <20160211170955.GF3482@olila.local.net-space.pl>
+Subject: Re: [PATCH v2 3/6] xen: factor out allocation of page tables into
+	separate function
+Message-ID: <20160211171405.GG3482@olila.local.net-space.pl>
 References: <1455177206-8974-1-git-send-email-jgross@suse.com>
-	<1455177206-8974-2-git-send-email-jgross@suse.com>
-	<20160211121954.GA3482@olila.local.net-space.pl>
-	<56BC80B2.4070102@suse.com>
+	<1455177206-8974-4-git-send-email-jgross@suse.com>
+	<20160211122732.GC3482@olila.local.net-space.pl>
+	<56BC845F.8080705@suse.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <56BC80B2.4070102@suse.com>
+In-Reply-To: <56BC845F.8080705@suse.com>
 User-Agent: Mutt/1.5.21 (2010-09-15)
-X-Source-IP: aserv0021.oracle.com [141.146.126.233]
+X-Source-IP: userv0022.oracle.com [156.151.31.74]
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
 X-Received-From: 156.151.31.81
 Cc: grub-devel@gnu.org, phcoder@gmail.com, mchang@suse.com,
@@ -59,181 +59,151 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 11 Feb 2016 17:10:07 -0000
+X-List-Received-Date: Thu, 11 Feb 2016 17:14:17 -0000
 
-On Thu, Feb 11, 2016 at 01:38:10PM +0100, Juergen Gross wrote:
-> On 11/02/16 13:19, Daniel Kiper wrote:
-> > On Thu, Feb 11, 2016 at 08:53:21AM +0100, Juergen Gross wrote:
-> >> Do the p2m list allocation of the to be loaded kernel in a separate
-> >> function. This will allow doing the p2m list allocation at different
-> >> times of the boot preparations depending on the features the kernel
-> >> is supporting.
-> >>
-> >> While at this remove superfluous setting of first_p2m_pfn and
-> >> nr_p2m_frames as those are needed only in case of the p2m list not
-> >> being mapped by the initial kernel mapping.
+On Thu, Feb 11, 2016 at 01:53:51PM +0100, Juergen Gross wrote:
+> On 11/02/16 13:27, Daniel Kiper wrote:
+> > On Thu, Feb 11, 2016 at 08:53:23AM +0100, Juergen Gross wrote:
+> >> Do the allocation of page tables in a separate function. This will
+> >> allow to do the allocation at different times of the boot preparations
+> >> depending on the features the kernel is supporting.
 > >>
 > >> Signed-off-by: Juergen Gross <jgross@suse.com>
 > >> ---
-> >>  grub-core/loader/i386/xen.c | 70 ++++++++++++++++++++++++++-------------------
-> >>  1 file changed, 40 insertions(+), 30 deletions(-)
+> >>  grub-core/loader/i386/xen.c | 82 ++++++++++++++++++++++++++++-----------------
+> >>  1 file changed, 51 insertions(+), 31 deletions(-)
 > >>
 > >> diff --git a/grub-core/loader/i386/xen.c b/grub-core/loader/i386/xen.c
-> >> index c4d9689..42ed7c7 100644
+> >> index e48cc3f..65cec27 100644
 > >> --- a/grub-core/loader/i386/xen.c
 > >> +++ b/grub-core/loader/i386/xen.c
-> >> @@ -52,6 +52,8 @@ static struct grub_xen_file_info xen_inf;
-> >>  static struct xen_multiboot_mod_list *xen_module_info_page;
-> >>  static grub_uint64_t modules_target_start;
-> >>  static grub_size_t n_modules;
-> >> +static struct grub_relocator_xen_state state;
-> >> +static grub_xen_mfn_t *virt_mfn_list;
+> >> @@ -56,6 +56,9 @@ static struct grub_relocator_xen_state state;
+> >>  static grub_xen_mfn_t *virt_mfn_list;
+> >>  static struct start_info *virt_start_info;
+> >>  static grub_xen_mfn_t console_pfn;
+> >> +static grub_uint64_t *virt_pgtable;
+> >> +static grub_uint64_t pgtbl_start;
+> >> +static grub_uint64_t pgtbl_end;
 > >
-> > Do we strongly need this as globals? I suppose that
-> > both of them could be local to grub_xen_boot.
+> > Same as in patches #1 and #2.
 >
-> This would require passing the state pointer to many other functions.
-> Same applies to virt_mfn_list.
+> Yep.
 >
-> I just followed the style used in the source already: variables used in
-> multiple functions are mostly defined globally (there are even some
-> which are used in one function only).
-
-Well, I do not like that style but if maintainer do not object I will
-do not complain more here about that.
-
+> >
 > >>  #define PAGE_SIZE 4096
 > >>  #define MAX_MODULES (PAGE_SIZE / sizeof (struct xen_multiboot_mod_list))
-> >> @@ -166,7 +168,7 @@ generate_page_table (grub_uint64_t *where, grub_uint64_t paging_start,
-> >>  }
+> >> @@ -106,17 +109,17 @@ get_pgtable_size (grub_uint64_t total_pages, grub_uint64_t virt_base)
 > >>
-> >>  static grub_err_t
-> >> -set_mfns (grub_xen_mfn_t * new_mfn_list, grub_xen_mfn_t pfn)
-> >> +set_mfns (grub_xen_mfn_t pfn)
+> >>  static void
+> >>  generate_page_table (grub_uint64_t *where, grub_uint64_t paging_start,
+> >> -		     grub_uint64_t total_pages, grub_uint64_t virt_base,
+> >> -		     grub_xen_mfn_t *mfn_list)
+> >> +		     grub_uint64_t paging_end, grub_uint64_t total_pages,
+> >> +		     grub_uint64_t virt_base, grub_xen_mfn_t *mfn_list)
 > >>  {
-> >>    grub_xen_mfn_t i, t;
-> >>    grub_xen_mfn_t cn_pfn = -1, st_pfn = -1;
-> >> @@ -175,32 +177,32 @@ set_mfns (grub_xen_mfn_t * new_mfn_list, grub_xen_mfn_t pfn)
+> >>    if (!virt_base)
+> >> -    total_pages++;
+> >> +    paging_end++;
 > >>
-> >>    for (i = 0; i < grub_xen_start_page_addr->nr_pages; i++)
+> >>    grub_uint64_t lx[NUMBER_OF_LEVELS], lxs[NUMBER_OF_LEVELS];
+> >>    grub_uint64_t nlx, nls, sz = 0;
+> >>    int l;
+> >>
+> >> -  nlx = total_pages;
+> >> +  nlx = paging_end;
+> >>    nls = virt_base >> PAGE_SHIFT;
+> >>    for (l = 0; l < NUMBER_OF_LEVELS; l++)
 > >>      {
-> >> -      if (new_mfn_list[i] == grub_xen_start_page_addr->console.domU.mfn)
-> >> +      if (virt_mfn_list[i] == grub_xen_start_page_addr->console.domU.mfn)
-> >>  	cn_pfn = i;
-> >> -      if (new_mfn_list[i] == grub_xen_start_page_addr->store_mfn)
-> >> +      if (virt_mfn_list[i] == grub_xen_start_page_addr->store_mfn)
-> >>  	st_pfn = i;
-> >>      }
-> >>    if (cn_pfn == (grub_xen_mfn_t)-1)
-> >>      return grub_error (GRUB_ERR_BUG, "no console");
-> >>    if (st_pfn == (grub_xen_mfn_t)-1)
-> >>      return grub_error (GRUB_ERR_BUG, "no store");
-> >> -  t = new_mfn_list[pfn];
-> >> -  new_mfn_list[pfn] = new_mfn_list[cn_pfn];
-> >> -  new_mfn_list[cn_pfn] = t;
-> >> -  t = new_mfn_list[pfn + 1];
-> >> -  new_mfn_list[pfn + 1] = new_mfn_list[st_pfn];
-> >> -  new_mfn_list[st_pfn] = t;
-> >> -
-> >> -  m2p_updates[0].ptr = page2offset (new_mfn_list[pfn]) | MMU_MACHPHYS_UPDATE;
-> >> +  t = virt_mfn_list[pfn];
-> >> +  virt_mfn_list[pfn] = virt_mfn_list[cn_pfn];
-> >> +  virt_mfn_list[cn_pfn] = t;
-> >> +  t = virt_mfn_list[pfn + 1];
-> >> +  virt_mfn_list[pfn + 1] = virt_mfn_list[st_pfn];
-> >> +  virt_mfn_list[st_pfn] = t;
-> >> +
-> >> +  m2p_updates[0].ptr = page2offset (virt_mfn_list[pfn]) | MMU_MACHPHYS_UPDATE;
-> >>    m2p_updates[0].val = pfn;
-> >>    m2p_updates[1].ptr =
-> >> -    page2offset (new_mfn_list[pfn + 1]) | MMU_MACHPHYS_UPDATE;
-> >> +    page2offset (virt_mfn_list[pfn + 1]) | MMU_MACHPHYS_UPDATE;
-> >>    m2p_updates[1].val = pfn + 1;
-> >>    m2p_updates[2].ptr =
-> >> -    page2offset (new_mfn_list[cn_pfn]) | MMU_MACHPHYS_UPDATE;
-> >> +    page2offset (virt_mfn_list[cn_pfn]) | MMU_MACHPHYS_UPDATE;
-> >>    m2p_updates[2].val = cn_pfn;
-> >>    m2p_updates[3].ptr =
-> >> -    page2offset (new_mfn_list[st_pfn]) | MMU_MACHPHYS_UPDATE;
-> >> +    page2offset (virt_mfn_list[st_pfn]) | MMU_MACHPHYS_UPDATE;
-> >>    m2p_updates[3].val = st_pfn;
+> >> @@ -160,7 +163,7 @@ generate_page_table (grub_uint64_t *where, grub_uint64_t paging_start,
+> >>    if (pr)
+> >>      pg += POINTERS_PER_PAGE;
 > >>
-> >>    grub_xen_mmu_update (m2p_updates, 4, NULL, DOMID_SELF);
-> >> @@ -209,34 +211,43 @@ set_mfns (grub_xen_mfn_t * new_mfn_list, grub_xen_mfn_t pfn)
+> >> -  for (j = 0; j < total_pages; j++)
+> >> +  for (j = 0; j < paging_end; j++)
+> >>      {
+> >>        if (j >= paging_start && j < lp)
+> >>  	pg[j + lxs[0]] = page2offset (mfn_list[j]) | 5;
+> >> @@ -261,24 +264,12 @@ grub_xen_special_alloc (void)
 > >>  }
 > >>
 > >>  static grub_err_t
-> >> +grub_xen_p2m_alloc (void)
-> >> +{
-> >> +  grub_relocator_chunk_t ch;
-> >> +  grub_size_t p2msize;
-> >> +  grub_err_t err;
-> >> +
-> >> +  state.mfn_list = max_addr;
-> >> +  next_start.mfn_list = max_addr + xen_inf.virt_base;
-> >> +  p2msize = sizeof (grub_xen_mfn_t) * grub_xen_start_page_addr->nr_pages;
-> >> +  err = grub_relocator_alloc_chunk_addr (relocator, &ch, max_addr, p2msize);
-> >
-> > Hmmm.... Where relocator is defined?
->
-> First global variable in this source.
->
-> >
-> >> +  if (err)
-> >> +    return err;
-> >> +  virt_mfn_list = get_virtual_current_address (ch);
-> >> +  grub_memcpy (virt_mfn_list,
-> >> +	       (void *) grub_xen_start_page_addr->mfn_list, p2msize);
-> >> +  max_addr = ALIGN_UP (max_addr + p2msize, PAGE_SIZE);
+> >> -grub_xen_boot (void)
+> >> +grub_xen_pt_alloc (void)
+> >>  {
+> >>    grub_relocator_chunk_t ch;
+> >>    grub_err_t err;
+> >>    grub_uint64_t nr_info_pages;
+> >>    grub_uint64_t nr_pages, nr_pt_pages, nr_need_pages;
+> >> -  struct gnttab_set_version gnttab_setver;
+> >> -  grub_size_t i;
+> >> -
+> >> -  if (grub_xen_n_allocated_shared_pages)
+> >> -    return grub_error (GRUB_ERR_BUG, "active grants");
+> >> -
+> >> -  err = grub_xen_p2m_alloc ();
+> >> -  if (err)
+> >> -    return err;
+> >> -  err = grub_xen_special_alloc ();
+> >> -  if (err)
+> >> -    return err;
+> >>
+> >>    next_start.pt_base = max_addr + xen_inf.virt_base;
+> >>    state.paging_start = max_addr >> PAGE_SHIFT;
+> >> @@ -298,30 +289,59 @@ grub_xen_boot (void)
+> >>        nr_pages = nr_need_pages;
+> >>      }
+> >>
+> >> -  grub_dprintf ("xen", "bootstrap domain %llx+%llx\n",
+> >> -		(unsigned long long) xen_inf.virt_base,
+> >> -		(unsigned long long) page2offset (nr_pages));
+> >> -
+> >>    err = grub_relocator_alloc_chunk_addr (relocator, &ch,
+> >>  					 max_addr, page2offset (nr_pt_pages));
+> >>    if (err)
+> >>      return err;
+> >>
+> >> +  virt_pgtable = get_virtual_current_address (ch);
+> >> +  pgtbl_start = max_addr >> PAGE_SHIFT;
+> >> +  max_addr += page2offset (nr_pt_pages);
+> >> +  state.stack = max_addr + STACK_SIZE + xen_inf.virt_base;
+> >> +  state.paging_size = nr_pt_pages;
+> >> +  next_start.nr_pt_frames = nr_pt_pages;
+> >> +  max_addr = page2offset (nr_pages);
+> >> +  pgtbl_end = nr_pages;
 > >> +
 > >> +  return GRUB_ERR_NONE;
 > >> +}
 > >> +
 > >> +static grub_err_t
-> >>  grub_xen_boot (void)
-> >>  {
-> >> -  struct grub_relocator_xen_state state;
-> >>    grub_relocator_chunk_t ch;
-> >>    grub_err_t err;
-> >> -  grub_size_t pgtsize;
-> >>    struct start_info *nst;
-> >>    grub_uint64_t nr_info_pages;
-> >>    grub_uint64_t nr_pages, nr_pt_pages, nr_need_pages;
-> >>    struct gnttab_set_version gnttab_setver;
-> >> -  grub_xen_mfn_t *new_mfn_list;
-> >>    grub_size_t i;
-> >>
-> >>    if (grub_xen_n_allocated_shared_pages)
-> >>      return grub_error (GRUB_ERR_BUG, "active grants");
-> >>
-> >> -  state.mfn_list = max_addr;
-> >> -  next_start.mfn_list = max_addr + xen_inf.virt_base;
-> >> -  next_start.first_p2m_pfn = max_addr >> PAGE_SHIFT;	/* Is this right? */
-> >> -  pgtsize = sizeof (grub_xen_mfn_t) * grub_xen_start_page_addr->nr_pages;
-> >> -  err = grub_relocator_alloc_chunk_addr (relocator, &ch, max_addr, pgtsize);
-> >> -  next_start.nr_p2m_frames = (pgtsize + PAGE_SIZE - 1) >> PAGE_SHIFT;
+> >> +grub_xen_boot (void)
+> >> +{
+> >> +  grub_err_t err;
+> >> +  grub_uint64_t nr_pages;
+> >> +  struct gnttab_set_version gnttab_setver;
+> >> +  grub_size_t i;
+> >> +
+> >> +  if (grub_xen_n_allocated_shared_pages)
+> >> +    return grub_error (GRUB_ERR_BUG, "active grants");
+> >> +
 > >> +  err = grub_xen_p2m_alloc ();
-> >>    if (err)
-> >>      return err;
-> >> -  new_mfn_list = get_virtual_current_address (ch);
-> >> -  grub_memcpy (new_mfn_list,
-> >> -	       (void *) grub_xen_start_page_addr->mfn_list, pgtsize);
-> >> -  max_addr = ALIGN_UP (max_addr + pgtsize, PAGE_SIZE);
-> >>
-> >>    err = grub_relocator_alloc_chunk_addr (relocator, &ch,
+> >> +  if (err)
+> >> +    return err;
+> >> +  err = grub_xen_special_alloc ();
+> >> +  if (err)
+> >> +    return err;
+> >> +  err = grub_xen_pt_alloc ();
+> >> +  if (err)
+> >> +    return err;
 > >
-> > Ditto. I think that this could be passed as a grub_xen_boot() argument.
-> > Otherwise this appear from nowhere and reading/understanding is more
-> > difficult.
+> > Should not we free memory allocated by grub_xen_p2m_alloc() and
+> > grub_xen_special_alloc() if grub_xen_pt_alloc() failed?
 >
-> Huh? How that? grub_xen_boot() can't have any parameters (see prototype
-> of grub_loader_set() which is used with grub_xen_boot() as parameter).
->
-> BTW: I didn't introduce this kind of usage of relocator.
+> Hmm, why? If I don't miss anything freeing memory in case of error isn't
+> done anywhere (at least not in this source file).
 
-OK, I have checked other loaders and it looks that they use relocator in
-the same way. Let's leave it as is. However, this does not waive my
-concerns expressed above in regards to other global variables.
+It seems that memory is freed by higher level functions when you
+try to use the same loader or other one. Otherwise it would be clear
+memory leak. Could you double check it?
 
 Daniel
 
