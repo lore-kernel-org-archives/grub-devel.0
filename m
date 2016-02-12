@@ -1,68 +1,67 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aUF2W-0001mh-Ie
-	for mharc-grub-devel@gnu.org; Fri, 12 Feb 2016 09:49:44 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:39276)
+	id 1aUF6Z-0006gB-MV
+	for mharc-grub-devel@gnu.org; Fri, 12 Feb 2016 09:53:55 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:40352)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1aUF2T-0001gx-D7
-	for grub-devel@gnu.org; Fri, 12 Feb 2016 09:49:42 -0500
+	(envelope-from <phcoder@gmail.com>) id 1aUF6X-0006dw-Id
+	for grub-devel@gnu.org; Fri, 12 Feb 2016 09:53:54 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1aUF2S-0005sd-C9
-	for grub-devel@gnu.org; Fri, 12 Feb 2016 09:49:41 -0500
-Received: from mail-wm0-x234.google.com ([2a00:1450:400c:c09::234]:38650)
+	(envelope-from <phcoder@gmail.com>) id 1aUF6W-00072R-E1
+	for grub-devel@gnu.org; Fri, 12 Feb 2016 09:53:53 -0500
+Received: from mail-wm0-x235.google.com ([2a00:1450:400c:c09::235]:36842)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1aUF2S-0005sZ-52
-	for grub-devel@gnu.org; Fri, 12 Feb 2016 09:49:40 -0500
-Received: by mail-wm0-x234.google.com with SMTP id p63so22479510wmp.1
-	for <grub-devel@gnu.org>; Fri, 12 Feb 2016 06:49:39 -0800 (PST)
+	(envelope-from <phcoder@gmail.com>) id 1aUF6W-00072K-78
+	for grub-devel@gnu.org; Fri, 12 Feb 2016 09:53:52 -0500
+Received: by mail-wm0-x235.google.com with SMTP id p63so24154514wmp.1
+	for <grub-devel@gnu.org>; Fri, 12 Feb 2016 06:53:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=subject:to:references:from:message-id:date:user-agent:mime-version
 	:in-reply-to:content-type;
-	bh=fN8bhk4wPK0AKmJ/68/tJwAdDT/rffTrRmdokjPdVgI=;
-	b=gdHd+bEXM4cLzoUYRxC3740QU2C//lBdq3+n9m99x6/85Kp2XbNbxYmy5P7MOBv7fq
-	ErI9/CS8asktBzZH9NWIB7O9kWXqPOQr28zjDgE4ojAluszRhVIJ4H53rJlUz4bnd/5c
-	PsfdymqcsWwoNCLYBOvsdvLo5fdfLYkK3d/JO4BZG3qFspL1JV8BXjRUD9CXWgW4l7sX
-	PcJc0dSWE7lKmvB7lpFjr97t9RCa+JtPWSaS6FDSXClPOE/tjh1bX9vIDKu30JKQzADN
-	gQbF3S+FpV2WsirhbPHo9G/gzm9Ka0M6riPafFxDWj7c4NTbi31uW3ewMZMPkA4rEv+1
-	N8/A==
+	bh=gRHbK6Mz/qLnHtEgbBXVCKjjBU9HXLF0+CU12iPLq9w=;
+	b=B7y4/qSQtiS58sKSz/BLajf+6mOann6zthm/fvNjFK5j1xwlJr8ji7StSyvea01woJ
+	lQU+8GIZzPIHV7CaVKxtYF7s7UxOryhpIfEfj7Q8avutuX0t6Ieh4ytFH/P+PRyZGmbN
+	VZ2vgr+aoOLpUtpDsqy9yl/XFFpGk2PU92Ae+WcbNSUH1Ko9Dk0WJM5wXimOolzxY94I
+	7bm4/RJrbB/lvlgZcRB0MSpczcH3e3WOjkZqKMlCd0M6XMekaoOkhTf03W/UypzO0J+l
+	unDuD8nlmYEYyupvhqUd+adF73dZ4/VU8WcvASam05cbpLKZhUbobCc/uVM9NmV3xe8/
+	RLzA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20130820;
 	h=x-gm-message-state:subject:to:references:from:message-id:date
 	:user-agent:mime-version:in-reply-to:content-type;
-	bh=fN8bhk4wPK0AKmJ/68/tJwAdDT/rffTrRmdokjPdVgI=;
-	b=KKAGVldzX5oZFyX5Xshr8GO3WoychTi10og5Z6xiuWXMdi851pvq11Os5A52GOiJmM
-	NPcROMq9Nk6ytmOUpwjjCTYoUoGOBiyfYeHwhZY5+D9Mh8jcaoa6oPccgIMr5VQhLaGC
-	vX/AM/hpGBPJeU+GYAZWqr5Xi46iK9eD+2Xny8DVwFMnqZRUHr4XJd3r8zsugQncmYog
-	jSfNwJUWvnwDe15zyruNkonR8DgOMIKaZUPFq50VkFRxQzUyudmHcbIRy80NlOoIVlGL
-	6JLNkApyBe4citlhAuW5Z0mqdIE0eRBLRCiYcUb4aSZ/4i/LTyQgNz2vMi2q8DG+tGSI
-	CCnQ==
-X-Gm-Message-State: AG10YOTox0TCzMUspGxd7ALhqEdO7Qf3q/Y2eOC1OrGK/c3TOR+iwgHTItmvwukfERvXWA==
-X-Received: by 10.194.61.240 with SMTP id t16mr2133023wjr.27.1455288579470;
-	Fri, 12 Feb 2016 06:49:39 -0800 (PST)
+	bh=gRHbK6Mz/qLnHtEgbBXVCKjjBU9HXLF0+CU12iPLq9w=;
+	b=S3Dumc9PNasFWaPTVJazOC5LCpavAtJGUibtOfZTSKlZ5q07aHGxzO143ANOeHF4Bn
+	vcqEc9TxhXgfBYgpV1U9CKR+vNBkMv8UipkKYNwqhDX4N2VyTPlFUGYO9r7b0fhhLj/K
+	0kJ80nmcqs4bfs8iipGN/UeKxCypPSxbFLZG6/2zflgdPTloooTcvmX9pWDLpM7gPgPC
+	0N5JfKDGRJD0xCWoW5hHxw9+Yk698SCqQognGk6P3klQ5UkWwdf03GP3LE17JDtanYbu
+	NochN0qx6w+/swsgpQWHDPci4KOPplC1QELpbSChbyUzZn5KOULEWwzhp4e7r8FS5Sl0
+	8ugA==
+X-Gm-Message-State: AG10YOSQxPyDk7Gz9mXlZno6ERUNDmJT5zglYhmp/Y28A11BxUG6wTICdAWgQsl615/BMg==
+X-Received: by 10.194.90.100 with SMTP id bv4mr2178899wjb.11.1455288831421;
+	Fri, 12 Feb 2016 06:53:51 -0800 (PST)
 Received: from ?IPv6:2620:0:105f:fd00:a2a8:cdff:fe64:b3b5?
 	([2620:0:105f:fd00:a2a8:cdff:fe64:b3b5])
 	by smtp.gmail.com with ESMTPSA id
-	av3sm12371378wjc.44.2016.02.12.06.49.38 for <grub-devel@gnu.org>
+	z127sm2748849wme.2.2016.02.12.06.53.50 for <grub-devel@gnu.org>
 	(version=TLSv1/SSLv3 cipher=OTHER);
-	Fri, 12 Feb 2016 06:49:38 -0800 (PST)
-Subject: Re: [PATCH] efidisk: prevent errors from diskfilter scan of removable
-	drives
+	Fri, 12 Feb 2016 06:53:50 -0800 (PST)
+Subject: Re: Plain dm-crypt
 To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <1454691380-8296-1-git-send-email-arvidjaar@gmail.com>
-	<56BDEC31.30409@gmail.com>
-	<CAA91j0W7ADgXRpc=1FC-ibR3a6uGfLCSnjWMJNA-Z4sF9aVOoQ@mail.gmail.com>
+References: <b6cd059bd3d21b0b1bdad3ba59a0bdab@riseup.net>
+	<CAEaD8JMdVXgY3qXWq8FhYQd3dNUyTsYgo4FiywbN3AXnAjsaFA@mail.gmail.com>
+	<CAA91j0WBHZ5yHMsBKca59kGNZ7O-4-x645zuuDnoyu3J=hojCA@mail.gmail.com>
 From: =?UTF-8?Q?Vladimir_'=cf=86-coder/phcoder'_Serbinenko?=
 	<phcoder@gmail.com>
-Message-ID: <56BDF101.80003@gmail.com>
-Date: Fri, 12 Feb 2016 15:49:37 +0100
+Message-ID: <56BDF1FE.1000309@gmail.com>
+Date: Fri, 12 Feb 2016 15:53:50 +0100
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
 	Icedove/38.5.0
 MIME-Version: 1.0
-In-Reply-To: <CAA91j0W7ADgXRpc=1FC-ibR3a6uGfLCSnjWMJNA-Z4sF9aVOoQ@mail.gmail.com>
+In-Reply-To: <CAA91j0WBHZ5yHMsBKca59kGNZ7O-4-x645zuuDnoyu3J=hojCA@mail.gmail.com>
 Content-Type: multipart/signed; micalg=pgp-sha512;
 	protocol="application/pgp-signature";
-	boundary="cIxFe0rESwpkkP1upuvvgc4uGhjcPDBaG"
+	boundary="J3u5vgBUPu2KCW0iJLDsOxL8x26dchStH"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2a00:1450:400c:c09::234
+X-Received-From: 2a00:1450:400c:c09::235
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -75,44 +74,53 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 12 Feb 2016 14:49:42 -0000
+X-List-Received-Date: Fri, 12 Feb 2016 14:53:54 -0000
 
 This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---cIxFe0rESwpkkP1upuvvgc4uGhjcPDBaG
+--J3u5vgBUPu2KCW0iJLDsOxL8x26dchStH
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-On 12.02.2016 15:38, Andrei Borzenkov wrote:
-> On Fri, Feb 12, 2016 at 5:29 PM, Vladimir '=CF=86-coder/phcoder' Serbin=
-enko
+On 27.10.2015 12:15, Andrei Borzenkov wrote:
+> On Tue, Oct 27, 2015 at 2:10 PM, Vladimir 'phcoder' Serbinenko
 > <phcoder@gmail.com> wrote:
->> On 05.02.2016 17:56, Andrei Borzenkov wrote:
->>> Map EFI_NO_MEDIA to GRUB_ERR_OUT_OF_RANGE that is ignored by diskfilt=
-er. This
->>> actually matches pretty close (we obviously attempt to read outside o=
-f media)
->>> and avoids adding more error codes.
->>>
->>> This affects only internally initiated scans. If read/write from remo=
-vable is
->>> explicitly requested, we still return an error and text explanation i=
-s more
->>> clear for user than generic error.
->>>
->>> Reported and tested by Andreas Loew <Andreas.Loew@gmx.net>
->>>
->> I feel like we should be fixing diskfilter. Consider another case: dea=
-d
->> disk dangling on cable and returning mostly I/O errors
+>> There are patches for it but they will not be integrated as plain dm-c=
+rypt
+>> has no advantages compared to LUKS and cannot be configured reliably w=
+hen
+>> device names change as they have no UUID
+>>
 >=20
-> Could you explain what do you mean? Removable media detection remains
-> valid case and cannot be solved without low level driver cooperation
-> anyway. If you mean some ratelimiting, this probably has to go into
-> core, not in diskfilter, but it looks orthogonal to this patch.
+> Still there is real demand. If these patches can be made as
+> independent module, providing them as part of grub-extra makes sense.
 >=20
-I mean what if we have a legitimately bad disk unrelated to any
-diskfilter VGs. If diskfilter is unable to read from it, it should still
-be able to assemble VGs and skip failed disk
+I think it makes sense to include them in main repository but it should
+be a separate module and not pollute cryptomount command.
+>> Le 27 oct. 2015 8:20 AM, <christopher.toews@riseup.net> a =C3=A9crit :=
+
+>>>
+>>> Hello;
+>>> I apologize if this question has already been asked. A web search did=
+n't
+>>> turn anything up. Are there any plans to include plain dm-crypt suppo=
+rt in a
+>>> future version of grub?
+>>>
+>>> Thank you.
+>>> Chris
+>>>
+>>> _______________________________________________
+>>> Grub-devel mailing list
+>>> Grub-devel@gnu.org
+>>> https://lists.gnu.org/mailman/listinfo/grub-devel
+>>
+>>
+>> _______________________________________________
+>> Grub-devel mailing list
+>> Grub-devel@gnu.org
+>> https://lists.gnu.org/mailman/listinfo/grub-devel
+>>
+>=20
 > _______________________________________________
 > Grub-devel mailing list
 > Grub-devel@gnu.org
@@ -121,7 +129,7 @@ be able to assemble VGs and skip failed disk
 
 
 
---cIxFe0rESwpkkP1upuvvgc4uGhjcPDBaG
+--J3u5vgBUPu2KCW0iJLDsOxL8x26dchStH
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="signature.asc"
@@ -129,10 +137,10 @@ Content-Disposition: attachment; filename="signature.asc"
 -----BEGIN PGP SIGNATURE-----
 Version: GnuPG v2
 
-iF4EAREKAAYFAla98QIACgkQmBXlbbo5nOuWQwD+LVBlDmX9PzmdOPklhTz+O7y5
-2W+B6GHixAqQAShY6bwA/jx07g0IQG+4foT8jxEL5EbI1AfYmYcl1jXQ7AwxKP+b
-=e+rV
+iF4EAREKAAYFAla98f4ACgkQmBXlbbo5nOsLQQD/TvgOBkVvWEGj4xyBPF2l6225
+DB1W3uWXEP6DU5dVAm4A/0c4x/tC+01Gi6J9QRjY4z3eOvk26ZZ8t68S5CW3DRRA
+=XjGY
 -----END PGP SIGNATURE-----
 
---cIxFe0rESwpkkP1upuvvgc4uGhjcPDBaG--
+--J3u5vgBUPu2KCW0iJLDsOxL8x26dchStH--
 
