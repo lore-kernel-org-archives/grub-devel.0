@@ -1,43 +1,68 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aUF0o-0007Gw-9Y
-	for mharc-grub-devel@gnu.org; Fri, 12 Feb 2016 09:47:58 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:38688)
+	id 1aUF2W-0001mh-Ie
+	for mharc-grub-devel@gnu.org; Fri, 12 Feb 2016 09:49:44 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:39276)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1aUF0l-0007Bf-QP
-	for grub-devel@gnu.org; Fri, 12 Feb 2016 09:47:56 -0500
+	(envelope-from <phcoder@gmail.com>) id 1aUF2T-0001gx-D7
+	for grub-devel@gnu.org; Fri, 12 Feb 2016 09:49:42 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1aUF0g-0005UI-Mk
-	for grub-devel@gnu.org; Fri, 12 Feb 2016 09:47:55 -0500
-Received: from mx2.suse.de ([195.135.220.15]:42656)
+	(envelope-from <phcoder@gmail.com>) id 1aUF2S-0005sd-C9
+	for grub-devel@gnu.org; Fri, 12 Feb 2016 09:49:41 -0500
+Received: from mail-wm0-x234.google.com ([2a00:1450:400c:c09::234]:38650)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1aUF0g-0005U2-FN
-	for grub-devel@gnu.org; Fri, 12 Feb 2016 09:47:50 -0500
-X-Virus-Scanned: by amavisd-new at test-mx.suse.de
-Received: from relay1.suse.de (charybdis-ext.suse.de [195.135.220.254])
-	by mx2.suse.de (Postfix) with ESMTP id 72615AB45;
-	Fri, 12 Feb 2016 14:47:48 +0000 (UTC)
-Subject: Re: [PATCH v2 4/6] xen: add capability to load initrd outside of
-	initial mapping
-To: =?UTF-8?Q?Vladimir_'=cf=86-coder/phcoder'_Serbinenko?=
-	<phcoder@gmail.com>, Daniel Kiper <daniel.kiper@oracle.com>
-References: <1455177206-8974-1-git-send-email-jgross@suse.com>
-	<1455177206-8974-5-git-send-email-jgross@suse.com>
-	<20160211123352.GD3482@olila.local.net-space.pl>
-	<56BC9714.7020101@suse.com> <56BDCF12.6050108@gmail.com>
-From: Juergen Gross <jgross@suse.com>
-X-Enigmail-Draft-Status: N1110
-Message-ID: <56BDF093.3080708@suse.com>
-Date: Fri, 12 Feb 2016 15:47:47 +0100
+	(envelope-from <phcoder@gmail.com>) id 1aUF2S-0005sZ-52
+	for grub-devel@gnu.org; Fri, 12 Feb 2016 09:49:40 -0500
+Received: by mail-wm0-x234.google.com with SMTP id p63so22479510wmp.1
+	for <grub-devel@gnu.org>; Fri, 12 Feb 2016 06:49:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=subject:to:references:from:message-id:date:user-agent:mime-version
+	:in-reply-to:content-type;
+	bh=fN8bhk4wPK0AKmJ/68/tJwAdDT/rffTrRmdokjPdVgI=;
+	b=gdHd+bEXM4cLzoUYRxC3740QU2C//lBdq3+n9m99x6/85Kp2XbNbxYmy5P7MOBv7fq
+	ErI9/CS8asktBzZH9NWIB7O9kWXqPOQr28zjDgE4ojAluszRhVIJ4H53rJlUz4bnd/5c
+	PsfdymqcsWwoNCLYBOvsdvLo5fdfLYkK3d/JO4BZG3qFspL1JV8BXjRUD9CXWgW4l7sX
+	PcJc0dSWE7lKmvB7lpFjr97t9RCa+JtPWSaS6FDSXClPOE/tjh1bX9vIDKu30JKQzADN
+	gQbF3S+FpV2WsirhbPHo9G/gzm9Ka0M6riPafFxDWj7c4NTbi31uW3ewMZMPkA4rEv+1
+	N8/A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20130820;
+	h=x-gm-message-state:subject:to:references:from:message-id:date
+	:user-agent:mime-version:in-reply-to:content-type;
+	bh=fN8bhk4wPK0AKmJ/68/tJwAdDT/rffTrRmdokjPdVgI=;
+	b=KKAGVldzX5oZFyX5Xshr8GO3WoychTi10og5Z6xiuWXMdi851pvq11Os5A52GOiJmM
+	NPcROMq9Nk6ytmOUpwjjCTYoUoGOBiyfYeHwhZY5+D9Mh8jcaoa6oPccgIMr5VQhLaGC
+	vX/AM/hpGBPJeU+GYAZWqr5Xi46iK9eD+2Xny8DVwFMnqZRUHr4XJd3r8zsugQncmYog
+	jSfNwJUWvnwDe15zyruNkonR8DgOMIKaZUPFq50VkFRxQzUyudmHcbIRy80NlOoIVlGL
+	6JLNkApyBe4citlhAuW5Z0mqdIE0eRBLRCiYcUb4aSZ/4i/LTyQgNz2vMi2q8DG+tGSI
+	CCnQ==
+X-Gm-Message-State: AG10YOTox0TCzMUspGxd7ALhqEdO7Qf3q/Y2eOC1OrGK/c3TOR+iwgHTItmvwukfERvXWA==
+X-Received: by 10.194.61.240 with SMTP id t16mr2133023wjr.27.1455288579470;
+	Fri, 12 Feb 2016 06:49:39 -0800 (PST)
+Received: from ?IPv6:2620:0:105f:fd00:a2a8:cdff:fe64:b3b5?
+	([2620:0:105f:fd00:a2a8:cdff:fe64:b3b5])
+	by smtp.gmail.com with ESMTPSA id
+	av3sm12371378wjc.44.2016.02.12.06.49.38 for <grub-devel@gnu.org>
+	(version=TLSv1/SSLv3 cipher=OTHER);
+	Fri, 12 Feb 2016 06:49:38 -0800 (PST)
+Subject: Re: [PATCH] efidisk: prevent errors from diskfilter scan of removable
+	drives
+To: The development of GNU GRUB <grub-devel@gnu.org>
+References: <1454691380-8296-1-git-send-email-arvidjaar@gmail.com>
+	<56BDEC31.30409@gmail.com>
+	<CAA91j0W7ADgXRpc=1FC-ibR3a6uGfLCSnjWMJNA-Z4sF9aVOoQ@mail.gmail.com>
+From: =?UTF-8?Q?Vladimir_'=cf=86-coder/phcoder'_Serbinenko?=
+	<phcoder@gmail.com>
+Message-ID: <56BDF101.80003@gmail.com>
+Date: Fri, 12 Feb 2016 15:49:37 +0100
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
-	Thunderbird/38.5.0
+	Icedove/38.5.0
 MIME-Version: 1.0
-In-Reply-To: <56BDCF12.6050108@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x (no
-	timestamps) [generic]
-X-Received-From: 195.135.220.15
-Cc: grub-devel@gnu.org, mchang@suse.com, xen-devel@lists.xen.org
+In-Reply-To: <CAA91j0W7ADgXRpc=1FC-ibR3a6uGfLCSnjWMJNA-Z4sF9aVOoQ@mail.gmail.com>
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="cIxFe0rESwpkkP1upuvvgc4uGhjcPDBaG"
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 2a00:1450:400c:c09::234
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -50,81 +75,64 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 12 Feb 2016 14:47:57 -0000
+X-List-Received-Date: Fri, 12 Feb 2016 14:49:42 -0000
 
-On 12/02/16 13:24, Vladimir '=CF=86-coder/phcoder' Serbinenko wrote:
-> On 11.02.2016 15:13, Juergen Gross wrote:
->> On 11/02/16 13:33, Daniel Kiper wrote:
->>> On Thu, Feb 11, 2016 at 08:53:24AM +0100, Juergen Gross wrote:
->>>> Modern pvops linux kernels support an initrd not covered by
->>>> the initial mapping. This capability is flagged by an
->>>> elf-note.
->>>>=20
->>>> In case the elf-note is set by the kernel don't place the
->>>> initrd into the initial mapping. This will allow to load
->>>> larger initrds and/or support domains with larger memory, as
->>>> the initial mapping is limited to 2GB and it is containing
->>>> the p2m list.
->>>>=20
->>>> Signed-off-by: Juergen Gross <jgross@suse.com> ---=20
->>>> grub-core/loader/i386/xen.c        | 56
-> ++++++++++++++++++++++++++++++--------
->>>> grub-core/loader/i386/xen_fileXX.c |  3 ++=20
->>>> include/grub/xen_file.h            |  1 + 3 files changed, 49
->>>> insertions(+), 11 deletions(-)
->>>>=20
->>>> diff --git a/grub-core/loader/i386/xen.c
->>>> b/grub-core/loader/i386/xen.c index 65cec27..0f41048 100644=20
->>>> --- a/grub-core/loader/i386/xen.c +++
->>>> b/grub-core/loader/i386/xen.c @@ -307,15 +307,14 @@
->>>> grub_xen_pt_alloc (void) }
->>>>=20
->>>> static grub_err_t -grub_xen_boot (void) +grub_xen_alloc_end
->>>> (void) { grub_err_t err; -  grub_uint64_t nr_pages; -  struct
->>>> gnttab_set_version gnttab_setver; -  grub_size_t i; +  static
->>>> int called =3D 0;
->>>>=20
->>>> -  if (grub_xen_n_allocated_shared_pages) -    return
->>>> grub_error (GRUB_ERR_BUG, "active grants"); +  if (called) +
->>>> return GRUB_ERR_NONE;
->>>=20
->>> Why?
->>=20
->> Did you look at the function? grub_xen_alloc_end() (some parts of
->> the original grub_xen_boot()) is new and may be called multiple
->> times. It was much easier to just call it and let it do what must
->> be done only at the first time called.
->>=20
-> What if a boot fails and then fallback kernel is loaded?
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+--cIxFe0rESwpkkP1upuvvgc4uGhjcPDBaG
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-As already stated before: I'll add a patch handling freeing of memory
-in a reset function which will reset the "called" flag as well.
-
->>>> +  if (grub_xen_n_allocated_shared_pages) +    return
->>>> grub_error (GRUB_ERR_BUG, "active grants");
->>>=20
->>> Why?
->>=20
->> That's how it has been before. git just decided to generate the
->> diff that way.
->>=20
-> This is also needed to avoid passing control when some drivers are
-> still active
->>>> +	case 16:
->>>=20
->>> Could you define this a constant and use it here?
->>=20
->> This would be the only case with a constant. All others are
->> numeric as well.
->>=20
-> I'm ok with not insisisting on using constants given current state
-> but in general constants are preferable (yes, xen code isn't always
-> clean)
-
-Okay, thanks for the confirmation. I'll add a patch (or better: some
-patches) which will clean up the xen code by introducing (lots of)
-constants.
+On 12.02.2016 15:38, Andrei Borzenkov wrote:
+> On Fri, Feb 12, 2016 at 5:29 PM, Vladimir '=CF=86-coder/phcoder' Serbin=
+enko
+> <phcoder@gmail.com> wrote:
+>> On 05.02.2016 17:56, Andrei Borzenkov wrote:
+>>> Map EFI_NO_MEDIA to GRUB_ERR_OUT_OF_RANGE that is ignored by diskfilt=
+er. This
+>>> actually matches pretty close (we obviously attempt to read outside o=
+f media)
+>>> and avoids adding more error codes.
+>>>
+>>> This affects only internally initiated scans. If read/write from remo=
+vable is
+>>> explicitly requested, we still return an error and text explanation i=
+s more
+>>> clear for user than generic error.
+>>>
+>>> Reported and tested by Andreas Loew <Andreas.Loew@gmx.net>
+>>>
+>> I feel like we should be fixing diskfilter. Consider another case: dea=
+d
+>> disk dangling on cable and returning mostly I/O errors
+>=20
+> Could you explain what do you mean? Removable media detection remains
+> valid case and cannot be solved without low level driver cooperation
+> anyway. If you mean some ratelimiting, this probably has to go into
+> core, not in diskfilter, but it looks orthogonal to this patch.
+>=20
+I mean what if we have a legitimately bad disk unrelated to any
+diskfilter VGs. If diskfilter is unable to read from it, it should still
+be able to assemble VGs and skip failed disk
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+>=20
 
 
-Juergen
+
+--cIxFe0rESwpkkP1upuvvgc4uGhjcPDBaG
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v2
+
+iF4EAREKAAYFAla98QIACgkQmBXlbbo5nOuWQwD+LVBlDmX9PzmdOPklhTz+O7y5
+2W+B6GHixAqQAShY6bwA/jx07g0IQG+4foT8jxEL5EbI1AfYmYcl1jXQ7AwxKP+b
+=e+rV
+-----END PGP SIGNATURE-----
+
+--cIxFe0rESwpkkP1upuvvgc4uGhjcPDBaG--
 
