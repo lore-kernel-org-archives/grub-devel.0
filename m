@@ -1,64 +1,67 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aUSsk-0004W3-Tv
-	for mharc-grub-devel@gnu.org; Sat, 13 Feb 2016 00:36:34 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:56590)
+	id 1aUSxX-0005VJ-12
+	for mharc-grub-devel@gnu.org; Sat, 13 Feb 2016 00:41:31 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:57300)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1aUSsi-0004VO-Sv
-	for grub-devel@gnu.org; Sat, 13 Feb 2016 00:36:33 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1aUSxU-0005Ug-QF
+	for grub-devel@gnu.org; Sat, 13 Feb 2016 00:41:29 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1aUSsf-0003y3-NP
-	for grub-devel@gnu.org; Sat, 13 Feb 2016 00:36:32 -0500
-Received: from mail-lb0-x233.google.com ([2a00:1450:4010:c04::233]:35464)
+	(envelope-from <arvidjaar@gmail.com>) id 1aUSxR-0005B6-K6
+	for grub-devel@gnu.org; Sat, 13 Feb 2016 00:41:28 -0500
+Received: from mail-lf0-x22e.google.com ([2a00:1450:4010:c07::22e]:36777)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1aUSsf-0003xt-9Y
-	for grub-devel@gnu.org; Sat, 13 Feb 2016 00:36:29 -0500
-Received: by mail-lb0-x233.google.com with SMTP id bc4so55505635lbc.2
-	for <grub-devel@gnu.org>; Fri, 12 Feb 2016 21:36:29 -0800 (PST)
+	(envelope-from <arvidjaar@gmail.com>) id 1aUSxR-0005B2-BE
+	for grub-devel@gnu.org; Sat, 13 Feb 2016 00:41:25 -0500
+Received: by mail-lf0-x22e.google.com with SMTP id 78so63236123lfy.3
+	for <grub-devel@gnu.org>; Fri, 12 Feb 2016 21:41:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=subject:to:references:cc:from:message-id:date:user-agent
-	:mime-version:in-reply-to:content-type:content-transfer-encoding;
-	bh=0pIoyvBfMLDQQjDWEVPq9Xgzdcymp5imgJCxbSYn1k0=;
-	b=mKl4Y9IL7rFnEJF9rflmw9cuzyEKrvVFEQX4Hbgklhi2KBR3/2Wd3VP69Gd+t0QzVg
-	k35ybuxwJwcaOnpf0M7kD3w3eQ+ojmUxGg13qcusV+FCH6Jg0ngBidwwSj8OEWe+4cxP
-	q5SPLshs2Sf6V4VfoMGoaR27NGlezu3Ze8dv1H/m2zy4dz4AgsaFiTODBVWwEPrJ9D/+
-	Ld0GbiH6Evs3Ts6FFOVnSaviWb3UeUGz659aKdZJhpQLeG3tapVYr99skl7OpLm1Q5Y1
-	z+CS1fXq3+YXwH7jydDcNa+bpU/KQ6O8JbaWg2foPFgchTZ8InJbknwmuvBoT5oLTSaS
-	y2kQ==
+	h=subject:to:references:from:message-id:date:user-agent:mime-version
+	:in-reply-to:content-type;
+	bh=jTOg/1O6dJCYbA7pr76cYaX7lsduQxgDFEsvwOurMDE=;
+	b=wIt18IG9QDK0X5CNAIeUbx7Igy3mPes8vZtQSlNDgi+rvKxuYUwprbNKWsbmpbeibe
+	CxkkIrLf6oNufoxEXt5dlv1bu1xhJ18X/m6J7N0tBu6QOGJTA+rbiz7vke9FwJOt94AI
+	Zh0oZnXen+aHYZX4/ESjiVaNiP9guz8kPQrkIfXCTxWBipoVAWYWS5p9Ipn1sRjR5ywk
+	FCFAJqRh/vqgN73GtwuGU9ghWEjZEez+tW3ZXhsBhfe9rP/EWSPtH9v7vLYGXUZrzno2
+	BdtSGwqbcEa2Ee8w3e+YNfsN73hqg7vFmMbtYBiiy52DD3nrcdYgK7ng77DooZM+5R9l
+	c8Hw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20130820;
-	h=x-gm-message-state:subject:to:references:cc:from:message-id:date
-	:user-agent:mime-version:in-reply-to:content-type
-	:content-transfer-encoding;
-	bh=0pIoyvBfMLDQQjDWEVPq9Xgzdcymp5imgJCxbSYn1k0=;
-	b=QR+MgrJ9TbdUsZwvM8AxeZ4BKa0hkFJRsLYL9aEYajqopzim+LzHUtZAP43Rjz3PZV
-	rFi5afeBBpzmMBuA4Gp62mGxYBu1ug1FCYfXbb8w/rEBqMLiORW2vezc3vDKqyHZ2mxc
-	DHmcHl+khocUUxqgXyxDnwUyyHeLeJw1K5DPQhuva1WiKwMt1tHBxMpuPFISlzyQH2m1
-	n5E7SsIE/XgVGQIpXzdh82yyFPYYG9Awz/CXN0xJddRHnXZb0cySkkQVpTO5A/3XBuLw
-	8agLXrxL8z2cC5F99bsI7mFhiWJtHDiWJa8If/T9x7LnH2naQF8a4ifh3/Mpgg5kRAgw
-	uGiQ==
-X-Gm-Message-State: AG10YOSzC2i4ld90ZNQiekz8NBbXfmOYdqSl8jucTqSEih5Kpkpyrr19wF4/qst7JSk/aw==
-X-Received: by 10.112.162.231 with SMTP id yd7mr2302803lbb.40.1455341788358;
-	Fri, 12 Feb 2016 21:36:28 -0800 (PST)
+	h=x-gm-message-state:subject:to:references:from:message-id:date
+	:user-agent:mime-version:in-reply-to:content-type;
+	bh=jTOg/1O6dJCYbA7pr76cYaX7lsduQxgDFEsvwOurMDE=;
+	b=IzlqXw6AoV1oy7VF47rV/aqWhnmTH5/K1lQ9UIPsP/RsQ/x/tg5+U8emr08m4n6Vn4
+	7U6svGf0gSSJHB+fgmHHuVEzhdOlN7LceGRkA8YBTW90iqDOCDpTnv4jgBd0pXNtxEms
+	wXj9UfKRiwKp9SdbooQbqBLEImkcFJ9s5NciU7Q7ekEdoLWaKNXM9kkqtsPRoWyOvjQ6
+	h3W0VyLKo8A6ZvR26DYyubCe63Nc4M/toObHh+jkPjNIA8GrzpXBOqt9Egll7AHen1S4
+	uXl8s6i0TRsI2WF0Jh856Jp/OauxZ49FT/tY31JOYZvDyUbm7iMFFG8IuXbPUI9FboUE
+	uujg==
+X-Gm-Message-State: AG10YOQ/U7jXPNmKxFRf7XpMppVsBmpaORr8KO6pmRy6sJ6VBUHcsYX2IVgUTsMBLKyvBg==
+X-Received: by 10.25.23.220 with SMTP id 89mr2371036lfx.49.1455342084539;
+	Fri, 12 Feb 2016 21:41:24 -0800 (PST)
 Received: from [192.168.1.41] (ppp109-252-76-159.pppoe.spdop.ru.
 	[109.252.76.159]) by smtp.gmail.com with ESMTPSA id
-	jx8sm2250754lbc.29.2016.02.12.21.36.27
+	mj4sm2280632lbc.19.2016.02.12.21.41.23 for <grub-devel@gnu.org>
 	(version=TLSv1/SSLv3 cipher=OTHER);
-	Fri, 12 Feb 2016 21:36:27 -0800 (PST)
-Subject: Re: [PATCH] ieee1275: prevent buffer over-read
-To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <1455324637-45091-1-git-send-email-eric.snowberg@oracle.com>
+	Fri, 12 Feb 2016 21:41:23 -0800 (PST)
+Subject: Re: [PATCH] efidisk: prevent errors from diskfilter scan of removable
+	drives
+To: grub-devel@gnu.org
+References: <1454691380-8296-1-git-send-email-arvidjaar@gmail.com>
+	<56BDEC31.30409@gmail.com>
+	<CAA91j0W7ADgXRpc=1FC-ibR3a6uGfLCSnjWMJNA-Z4sF9aVOoQ@mail.gmail.com>
+	<56BDF101.80003@gmail.com>
 From: Andrei Borzenkov <arvidjaar@gmail.com>
-Message-ID: <56BEC0DA.5050202@gmail.com>
-Date: Sat, 13 Feb 2016 08:36:26 +0300
+Message-ID: <56BEC202.2010100@gmail.com>
+Date: Sat, 13 Feb 2016 08:41:22 +0300
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
 	Thunderbird/38.5.1
 MIME-Version: 1.0
-In-Reply-To: <1455324637-45091-1-git-send-email-eric.snowberg@oracle.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+In-Reply-To: <56BDF101.80003@gmail.com>
+Content-Type: multipart/signed; micalg=pgp-sha1;
+	protocol="application/pgp-signature";
+	boundary="3j8d4NXjC5OWxvfno8nuS85TOPkxV0WCa"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2a00:1450:4010:c04::233
-Cc: Eric Snowberg <eric.snowberg@oracle.com>
+X-Received-From: 2a00:1450:4010:c07::22e
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -71,73 +74,70 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 13 Feb 2016 05:36:33 -0000
+X-List-Received-Date: Sat, 13 Feb 2016 05:41:29 -0000
 
-13.02.2016 03:50, Eric Snowberg пишет:
-> Prevent buffer over-read in grub_machine_mmap_iterate. This was
-> causing phys_base from being calculated properly. This then
-> caused the wrong value to be placed in ramdisk_image within
-> struct linux_hdrs. Which prevented the ramdisk from loading on
-> boot.
-> 
-> Newer SPARC systems contain more than 8 available memory entries.
-> 
-> For example on a T5-8 with 2TB of memory, the memory layout could
-> look like this:
-> 
-> T5-8 Memory
-> reg                      00000000 30000000 0000003f b0000000
->                          00000800 00000000 00000040 00000000
->                          00001000 00000000 00000040 00000000
->                          00001800 00000000 00000040 00000000
->                          00002000 00000000 00000040 00000000
->                          00002800 00000000 00000040 00000000
->                          00003000 00000000 00000040 00000000
->                          00003800 00000000 00000040 00000000
-> available                00003800 00000000 0000003f ffcae000
->                          00003000 00000000 00000040 00000000
->                          00002800 00000000 00000040 00000000
->                          00002000 00000000 00000040 00000000
->                          00001800 00000000 00000040 00000000
->                          00001000 00000000 00000040 00000000
->                          00000800 00000000 00000040 00000000
->                          00000000 70000000 0000003f 70000000
->                          00000000 6eef8000 00000000 00002000
->                          00000000 30400000 00000000 3eaf6000
-> name                     memory
-> 
-> Signed-off-by: Eric Snowberg <eric.snowberg@oracle.com>
-> ---
->  grub-core/kern/ieee1275/mmap.c |    5 ++++-
->  1 files changed, 4 insertions(+), 1 deletions(-)
-> 
-> diff --git a/grub-core/kern/ieee1275/mmap.c b/grub-core/kern/ieee1275/mmap.c
-> index 911bb00..8df4e9b 100644
-> --- a/grub-core/kern/ieee1275/mmap.c
-> +++ b/grub-core/kern/ieee1275/mmap.c
-> @@ -25,7 +25,7 @@ grub_machine_mmap_iterate (grub_memory_hook_t hook, void *hook_data)
->  {
->    grub_ieee1275_phandle_t root;
->    grub_ieee1275_phandle_t memory;
-> -  grub_uint32_t available[32];
-> +  grub_uint32_t available[64];
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+--3j8d4NXjC5OWxvfno8nuS85TOPkxV0WCa
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-Can we make it allocate dynamically according to available_size or is
-memory allocator not yet initialized at this point?
+12.02.2016 17:49, Vladimir '=CF=86-coder/phcoder' Serbinenko =D0=BF=D0=B8=
+=D1=88=D0=B5=D1=82:
+> On 12.02.2016 15:38, Andrei Borzenkov wrote:
+>> On Fri, Feb 12, 2016 at 5:29 PM, Vladimir '=CF=86-coder/phcoder' Serbi=
+nenko
+>> <phcoder@gmail.com> wrote:
+>>> On 05.02.2016 17:56, Andrei Borzenkov wrote:
+>>>> Map EFI_NO_MEDIA to GRUB_ERR_OUT_OF_RANGE that is ignored by diskfil=
+ter. This
+>>>> actually matches pretty close (we obviously attempt to read outside =
+of media)
+>>>> and avoids adding more error codes.
+>>>>
+>>>> This affects only internally initiated scans. If read/write from rem=
+ovable is
+>>>> explicitly requested, we still return an error and text explanation =
+is more
+>>>> clear for user than generic error.
+>>>>
+>>>> Reported and tested by Andreas Loew <Andreas.Loew@gmx.net>
+>>>>
+>>> I feel like we should be fixing diskfilter. Consider another case: de=
+ad
+>>> disk dangling on cable and returning mostly I/O errors
+>>
+>> Could you explain what do you mean? Removable media detection remains
+>> valid case and cannot be solved without low level driver cooperation
+>> anyway. If you mean some ratelimiting, this probably has to go into
+>> core, not in diskfilter, but it looks orthogonal to this patch.
+>>
+> I mean what if we have a legitimately bad disk unrelated to any
+> diskfilter VGs. If diskfilter is unable to read from it, it should stil=
+l
+> be able to assemble VGs and skip failed disk
 
->    grub_ssize_t available_size;
->    grub_uint32_t address_cells = 1;
->    grub_uint32_t size_cells = 1;
-> @@ -49,6 +49,9 @@ grub_machine_mmap_iterate (grub_memory_hook_t hook, void *hook_data)
->  					  sizeof available, &available_size))
->      return grub_error (GRUB_ERR_UNKNOWN_DEVICE,
->  		       "couldn't examine /memory/available property");
-> +  if (available_size > sizeof available)
-> +    return grub_error (GRUB_ERR_UNKNOWN_DEVICE,
-> +                       "/memory response buffer exceeded");
->  
->    if (grub_ieee1275_test_flag (GRUB_IEEE1275_FLAG_BROKEN_ADDRESS_CELLS))
->      {
-> 
 
+There is probably misunderstanding. There is no problem assembling VGs;
+diskfilter prints error and continues. The purpose of this patch is to
+suppress error print when there is no error (media not present is not an
+error when we scan for diskfilter devices).
+
+This was not as cosmetic because on boot from within menu it would stop
+telling user to press any key if there are removable devices.
+
+
+--3j8d4NXjC5OWxvfno8nuS85TOPkxV0WCa
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v2.0.22 (GNU/Linux)
+
+iEYEARECAAYFAla+wgIACgkQR6LMutpd94xX9QCgqjnjJ9H2rjbQhpkQHnLIXrp5
+J0kAoKvS9pfw5/ULIHyez216tlQRyhIG
+=MUyd
+-----END PGP SIGNATURE-----
+
+--3j8d4NXjC5OWxvfno8nuS85TOPkxV0WCa--
 
