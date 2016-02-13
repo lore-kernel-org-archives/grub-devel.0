@@ -1,53 +1,50 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aUhcr-0001vn-3W
-	for mharc-grub-devel@gnu.org; Sat, 13 Feb 2016 16:21:09 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:43522)
+	id 1aUja4-00082l-6E
+	for mharc-grub-devel@gnu.org; Sat, 13 Feb 2016 18:26:24 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:38409)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <wink@saville.com>) id 1aUhco-0001vM-In
-	for grub-devel@gnu.org; Sat, 13 Feb 2016 16:21:07 -0500
+	(envelope-from <eric.snowberg@oracle.com>) id 1aUja2-00081n-3K
+	for grub-devel@gnu.org; Sat, 13 Feb 2016 18:26:23 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <wink@saville.com>) id 1aUhcn-0006HT-N9
-	for grub-devel@gnu.org; Sat, 13 Feb 2016 16:21:06 -0500
-Received: from mail-io0-x22b.google.com ([2607:f8b0:4001:c06::22b]:34670)
+	(envelope-from <eric.snowberg@oracle.com>) id 1aUjZx-0002vb-2l
+	for grub-devel@gnu.org; Sat, 13 Feb 2016 18:26:22 -0500
+Received: from userp1040.oracle.com ([156.151.31.81]:20263)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <wink@saville.com>) id 1aUhcn-0006HJ-Hx
-	for grub-devel@gnu.org; Sat, 13 Feb 2016 16:21:05 -0500
-Received: by mail-io0-x22b.google.com with SMTP id 9so125003254iom.1
-	for <grub-devel@gnu.org>; Sat, 13 Feb 2016 13:21:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=saville-com.20150623.gappssmtp.com; s=20150623;
-	h=mime-version:from:date:message-id:subject:to:content-type;
-	bh=LlOCV9iiT+cUX87kLkRCnBICZ//zsQ7sMFG/7NPZgNo=;
-	b=eOI0qyznetYXmWvYiIyl3DcJW/UNH6ZlGhHq9CEKiwoQ71dpw6begGBOysjThZSLw4
-	owxJlULNkXNf5po++jKdKpbacI1Rh6q9UhYb8rlYT/XlU1JpE778+4yeg2vxueqkUvES
-	Zh3MGd76cOg8mhpb/15RfSOl10rYjj5PW3TQ/xvkpD9aW2RfFbL9S6GyOcg9lqjOYcnx
-	+G7DG7RoBwAffysat0Gkv0ea7vw8oFbvncbfu8kxnwa3O/a1T8HRadYVWIOqEk3qFQAQ
-	0NisQjMXahYuO9obR8Ne53ebMaQ4Zk8SW6zMxD8SNioM8d4g7b+jP5wkLk6tSoOLh+Rn
-	fs5Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20130820;
-	h=x-gm-message-state:mime-version:from:date:message-id:subject:to
-	:content-type;
-	bh=LlOCV9iiT+cUX87kLkRCnBICZ//zsQ7sMFG/7NPZgNo=;
-	b=ecxcUQgyxd0BgiWkl2t36Knjllm8v0JnkkV6iU5T2VNfSNR98Dhr6BIX/AN+tQFFlF
-	IRfqWRx756lHUbZHbBbpIgSo5TNgysokBURpMWMMl0He4CoSZsrUbo3QqrS82ZWUFZmX
-	4jZDaIkjEShHaMEljSQ0I4K+tbWeHxA+7rPHZW18s+xSUkcsglp0DYWgXmVABSiLiZcZ
-	Sl5fQPSKG9SPt1cjyHEDnl0QvMwQCCz62Lj/xYF4SG30WDEFmhz3cvtq1OUBpvopHQ2W
-	pcYdMiAP/dqMDkyQ4DloTmBTbQyQl9GMsk/pNvkwa0t5uUxhJHwwCG/Y73uDlaN1vlx+
-	7j6A==
-X-Gm-Message-State: AG10YORQrOhJaoKpWqkms7qglMGehosHICyhJlk9OR6OwKMmuCaXgQN7N8fEISvWMXnJ6f81kWCnFvGWagGiaw==
-X-Received: by 10.107.163.137 with SMTP id m131mr10135736ioe.1.1455398464719; 
-	Sat, 13 Feb 2016 13:21:04 -0800 (PST)
-MIME-Version: 1.0
-Received: by 10.79.73.2 with HTTP; Sat, 13 Feb 2016 13:20:45 -0800 (PST)
-From: Wink Saville <wink@saville.com>
-Date: Sat, 13 Feb 2016 13:20:45 -0800
-Message-ID: <CAKk8ispV-s2Ts7HCYLOUjucaSfNXMF0uM6n1eA18xkWYnmQ1rw@mail.gmail.com>
-Subject: multiboot_mmap_entry.zero isn't zero
-To: grub-devel@gnu.org
-Content-Type: text/plain; charset=UTF-8
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2607:f8b0:4001:c06::22b
+	(envelope-from <eric.snowberg@oracle.com>) id 1aUjZw-0002ry-QA
+	for grub-devel@gnu.org; Sat, 13 Feb 2016 18:26:16 -0500
+Received: from aserv0021.oracle.com (aserv0021.oracle.com [141.146.126.233])
+	by userp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
+	ESMTP id u1DNQCIP016660
+	(version=TLSv1 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK)
+	for <grub-devel@gnu.org>; Sat, 13 Feb 2016 23:26:13 GMT
+Received: from aserv0122.oracle.com (aserv0122.oracle.com [141.146.126.236])
+	by aserv0021.oracle.com (8.13.8/8.13.8) with ESMTP id u1DNQCZj009497
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=FAIL)
+	for <grub-devel@gnu.org>; Sat, 13 Feb 2016 23:26:12 GMT
+Received: from abhmp0007.oracle.com (abhmp0007.oracle.com [141.146.116.13])
+	by aserv0122.oracle.com (8.13.8/8.13.8) with ESMTP id u1DNQBm4021088
+	for <grub-devel@gnu.org>; Sat, 13 Feb 2016 23:26:12 GMT
+Received: from dhcp-amer-vpn-rmdc-anyconnect-10-159-109-233.vpn.oracle.com
+	(/10.159.109.233) by default (Oracle Beehive Gateway v4.0)
+	with ESMTP ; Sat, 13 Feb 2016 15:26:11 -0800
+Content-Type: text/plain; charset=utf-8
+Mime-Version: 1.0 (Mac OS X Mail 8.2 \(2104\))
+Subject: Re: [PATCH] sparc64: OBP available region contains grub. Start at
+	grub_phys_end
+From: Eric Snowberg <eric.snowberg@oracle.com>
+In-Reply-To: <CAEaD8JPXO7=sFyua_Va1gBv5N7zOGhAuXLwezf=4150icqL22g@mail.gmail.com>
+Date: Sat, 13 Feb 2016 16:26:19 -0700
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <6D95CA78-B6CC-4D9E-BC5B-D8CDE0477A39@oracle.com>
+References: <1455312923-166743-1-git-send-email-eric.snowberg@oracle.com>
+	<56BEBF61.8040205@gmail.com>
+	<828E6F6D-D06F-4611-9F49-C51403B862AC@oracle.com>
+	<CAEaD8JPXO7=sFyua_Va1gBv5N7zOGhAuXLwezf=4150icqL22g@mail.gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+X-Mailer: Apple Mail (2.2104)
+X-Source-IP: aserv0021.oracle.com [141.146.126.233]
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
+X-Received-From: 156.151.31.81
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -60,51 +57,109 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 13 Feb 2016 21:21:07 -0000
+X-List-Received-Date: Sat, 13 Feb 2016 23:26:23 -0000
 
-I'm processing multiboot_tag_mmap and the multiboot_mmap_entry.zero
-isn't zero. As best as I can tell grub isn't initializing it. Here is
-the code from grub-core/loader/i386/multiboot_mbi.c:
 
-/* Helper for grub_fill_multiboot_mmap.  */
-static int
-grub_fill_multiboot_mmap_iter (grub_uint64_t addr, grub_uint64_t size,
-       grub_memory_type_t type, void *data)
-{
-  struct multiboot_mmap_entry **mmap_entry = data;
+> On Feb 13, 2016, at 9:06 AM, Vladimir 'phcoder' Serbinenko =
+<phcoder@gmail.com> wrote:
+>=20
+>=20
+>=20
+> Le Sat, Feb 13, 2016 =C3=A0 5:03 PM, Eric Snowberg =
+<eric.snowberg@oracle.com> a =C3=A9crit :
+>=20
+> > On Feb 12, 2016, at 10:30 PM, Andrei Borzenkov <arvidjaar@gmail.com> =
+wrote:
+> >
+> > 13.02.2016 00:35, Eric Snowberg =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
+> >> OBP available region contains grub. Start at grub_phys_end.
+> >>
+> >> This prevents a problem where grub was being overwritten since
+> >> grub_phys_start does not start at a zero offset within the memory
+> >> map.
+> >>
+> >> Signed-off-by: Eric Snowberg <eric.snowberg@oracle.com>
+> >> ---
+> >> grub-core/loader/sparc64/ieee1275/linux.c |   16 ++++++++--------
+> >> 1 files changed, 8 insertions(+), 8 deletions(-)
+> >>
+> >> diff --git a/grub-core/loader/sparc64/ieee1275/linux.c =
+b/grub-core/loader/sparc64/ieee1275/linux.c
+> >> index d44d7a1..67ef048 100644
+> >> --- a/grub-core/loader/sparc64/ieee1275/linux.c
+> >> +++ b/grub-core/loader/sparc64/ieee1275/linux.c
+> >> @@ -203,20 +203,20 @@ alloc_phys_choose (grub_uint64_t addr, =
+grub_uint64_t len,
+> >>   if (addr + ctx->size >=3D end)
+> >>     return 0;
+> >>
+> >> -  if (addr >=3D grub_phys_start && addr < grub_phys_end)
+> >> -    {
+> >> -      addr =3D ALIGN_UP (grub_phys_end, FOUR_MB);
+> >> -      if (addr + ctx->size >=3D end)
+> >> -    return 0;
+> >> -    }
+> >> -  if ((addr + ctx->size) >=3D grub_phys_start
+> >> -      && (addr + ctx->size) < grub_phys_end)
+> >> +  /* OBP available region contains grub. Start at grub_phys_end. =
+*/
+> >> +  /* grub_phys_start does not start at the beginning of the memory =
+region */
+> >> +  if ((grub_phys_start >=3D addr && grub_phys_end < end) ||
+> >> +      (addr > grub_phys_start && addr < grub_phys_end))
+> >
+> > What about
+> >
+> > a) overlapping regions?
+> >
+> > addr < grub_phys_start < end < grub_phys_end
+> >
+> > b) is is possible for requested region to fit before grub?
+> >
+> > addr < end < grub_phys_start
+> >
+>=20
+> On SPARC, there is always an 8k offset from the beginning of memory to =
+grub_phys_start. I had intentionally skipped this memory for the 2 cases =
+above.
+>=20
+> Isn't this an internal implementation detail of OBP? It has to be 8k =
+in virtual memory but why does it have to be in physical memory?=20
+>=20
 
-  (*mmap_entry)->addr = addr;
-  (*mmap_entry)->len = size;
-  (*mmap_entry)->type = type;
-  (*mmap_entry)->size = sizeof (struct multiboot_mmap_entry) - sizeof
-((*mmap_entry)->size);
-  (*mmap_entry)++;
+My understanding is this is OBP=E2=80=99s internal implementation, I=E2=80=
+=99m not sure the history behind it.  I=E2=80=99ve verified this is the =
+same on 10 year old hardware as it is on current generation hardware.  =
+This bug (that this patch fixes) will only show up on older machines =
+though, since there is typically only one large memory map.  The newer =
+machines don=E2=80=99t see this do to the way grub_machine_mmap_iterate =
+finds available memory.  The newer machines hit the other memory bug for =
+which I submitted a patch.
 
-  return 0;
-}
+> >>     {
+> >>       addr =3D ALIGN_UP (grub_phys_end, FOUR_MB);
+> >>       if (addr + ctx->size >=3D end)
+> >>      return 0;
+> >>     }
+> >>
+> >> +  grub_dprintf("loader",
+> >> +    "addr =3D 0x%lx grub_phys_start =3D 0x%lx grub_phys_end =3D =
+0x%lx\n",
+> >> +    addr, grub_phys_start, grub_phys_end);
+> >> +
+> >>   if (loaded)
+> >>     {
+> >>       grub_addr_t linux_end =3D ALIGN_UP (linux_paddr + linux_size, =
+FOUR_MB);
+>=20
+>=20
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
 
-And similar code in grub-core/loader/multiboot_mbi2.c:
-
-/* Helper for grub_fill_multiboot_mmap.  */
-static int
-grub_fill_multiboot_mmap_iter (grub_uint64_t addr, grub_uint64_t size,
-       grub_memory_type_t type, void *data)
-{
-  struct multiboot_mmap_entry **mmap_entry = data;
-
-  (*mmap_entry)->addr = addr;
-  (*mmap_entry)->len = size;
-  (*mmap_entry)->type = type;
-  (*mmap_entry)++;
-
-  return 0;
-}
-
-And I'd expect to see:
-
-(*mmap_entry)->zero = 0;
-
-Is there a reason its not being zeroed?
-
--- Wink
 
