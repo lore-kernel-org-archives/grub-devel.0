@@ -1,56 +1,48 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aUcil-0005bu-JB
-	for mharc-grub-devel@gnu.org; Sat, 13 Feb 2016 11:06:55 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:55573)
+	id 1aUckj-0000Oc-KX
+	for mharc-grub-devel@gnu.org; Sat, 13 Feb 2016 11:08:57 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:56516)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1aUcii-0005Ws-7l
-	for grub-devel@gnu.org; Sat, 13 Feb 2016 11:06:53 -0500
+	(envelope-from <eric.snowberg@oracle.com>) id 1aUckf-0000JR-52
+	for grub-devel@gnu.org; Sat, 13 Feb 2016 11:08:55 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1aUcig-00019W-LJ
-	for grub-devel@gnu.org; Sat, 13 Feb 2016 11:06:52 -0500
-Received: from mail-wm0-x229.google.com ([2a00:1450:400c:c09::229]:36158)
+	(envelope-from <eric.snowberg@oracle.com>) id 1aUckb-0001jF-Ry
+	for grub-devel@gnu.org; Sat, 13 Feb 2016 11:08:53 -0500
+Received: from userp1040.oracle.com ([156.151.31.81]:18351)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1aUcig-00019D-As
-	for grub-devel@gnu.org; Sat, 13 Feb 2016 11:06:50 -0500
-Received: by mail-wm0-x229.google.com with SMTP id g62so4067611wme.1
-	for <grub-devel@gnu.org>; Sat, 13 Feb 2016 08:06:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:references:in-reply-to:from:date:message-id:subject:to
-	:content-type; bh=ZiZprRn9ykyhIsZkZQzLIcJGkRv3YStMyDqiBqS/Kcc=;
-	b=yLadkARav12CRJH1bp1a9/Ac7uI2HGiaxuKVhtL2nx9W9ose9Kk4ZyYgBLQRB/HKSS
-	78WycF/ZT/K/tMcBhA7lK8yl3JHWZUAaqXvdXGTq6EylFUOzoG8LobP13SGmvw12z8YZ
-	AqMMhnSZNtP//1sjFLr7guNLsGodM/p7NIbvaGJ6ldeJkWUF6z55qiFc9gwY+Cx+oG0d
-	KrZfBPJ3OqC6jZJR8lBvT/yEAJMLxrkNV5m7Fd6yNYWyNmYPyKefTRDXB72JOYHypFcI
-	kTHb4VNUzcvBqsDeFE31aC+JbHbTMes0PXYNx2PS+3xK+xJfRMtlZuYLgE1ZWpPIfbPa
-	EBow==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20130820;
-	h=x-gm-message-state:mime-version:references:in-reply-to:from:date
-	:message-id:subject:to:content-type;
-	bh=ZiZprRn9ykyhIsZkZQzLIcJGkRv3YStMyDqiBqS/Kcc=;
-	b=VG3QDTDWWXpuJq7/QP9XobMo25oRib6os3qmadW5RJarGu5kHiJXNRpYBdiJ6pJQfr
-	RnYb+eFdchRAscZO26KK3mZAoycwXi4g92er2c4Bt/WHUCSJULN7cy4vAnLFO9ewdgvP
-	hq5i74jHXeKGWLM5R41Tm4u+3OgNOXMoTXzgzMUhw5O5OfdgpxYO0NPXwcMBsDw0IbeN
-	X4VTBUXD7xeMS3eG1Y9EkyhgBvLDFFle8cT6iZaqNadnjD0Z44gdG2hElp3ecjcOSGZF
-	Vsi4wPwz6d/XPuwVCU/+YjB17KOwTrv4FfONVSnnNjcKpBsY9Wz7RaCiJAS65uPROA/u
-	L6Qw==
-X-Gm-Message-State: AG10YOTwkfGptL1tnZKdIYbopKP9IxTnwUz99aXeG7ssAVeUNORAoceYKCn8cQUgkwLxxsM69LmBpoHsOWMe7A==
-X-Received: by 10.28.46.82 with SMTP id u79mr3849654wmu.67.1455379609772; Sat,
-	13 Feb 2016 08:06:49 -0800 (PST)
-MIME-Version: 1.0
-References: <1455312923-166743-1-git-send-email-eric.snowberg@oracle.com>
-	<56BEBF61.8040205@gmail.com>
-	<828E6F6D-D06F-4611-9F49-C51403B862AC@oracle.com>
-In-Reply-To: <828E6F6D-D06F-4611-9F49-C51403B862AC@oracle.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Sat, 13 Feb 2016 16:06:40 +0000
-Message-ID: <CAEaD8JPXO7=sFyua_Va1gBv5N7zOGhAuXLwezf=4150icqL22g@mail.gmail.com>
-Subject: Re: [PATCH] sparc64: OBP available region contains grub. Start at
-	grub_phys_end
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary=001a11424060a767eb052ba8f85f
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2a00:1450:400c:c09::229
+	(envelope-from <eric.snowberg@oracle.com>) id 1aUckb-0001j4-Kf
+	for grub-devel@gnu.org; Sat, 13 Feb 2016 11:08:49 -0500
+Received: from userv0022.oracle.com (userv0022.oracle.com [156.151.31.74])
+	by userp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
+	ESMTP id u1DG8juV018045
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Sat, 13 Feb 2016 16:08:45 GMT
+Received: from aserv0122.oracle.com (aserv0122.oracle.com [141.146.126.236])
+	by userv0022.oracle.com (8.14.4/8.13.8) with ESMTP id u1DG8iPm021033
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=FAIL);
+	Sat, 13 Feb 2016 16:08:44 GMT
+Received: from abhmp0009.oracle.com (abhmp0009.oracle.com [141.146.116.15])
+	by aserv0122.oracle.com (8.13.8/8.13.8) with ESMTP id u1DG8gKR012540;
+	Sat, 13 Feb 2016 16:08:44 GMT
+Received: from dhcp-amer-vpn-rmdc-anyconnect-10-159-96-157.vpn.oracle.com
+	(/10.159.96.157) by default (Oracle Beehive Gateway v4.0)
+	with ESMTP ; Sat, 13 Feb 2016 08:08:42 -0800
+Content-Type: text/plain; charset=utf-8
+Mime-Version: 1.0 (Mac OS X Mail 8.2 \(2104\))
+Subject: Re: [PATCH] ieee1275: prevent buffer over-read
+From: Eric Snowberg <eric.snowberg@oracle.com>
+In-Reply-To: <CAEaD8JPFkXrZhYSHGpQh9400zRcged0_qS5kAqCG+PWm-Pz0Cg@mail.gmail.com>
+Date: Sat, 13 Feb 2016 09:08:49 -0700
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <064AE656-A5FA-41D8-B335-B69E396BAD46@oracle.com>
+References: <1455324637-45091-1-git-send-email-eric.snowberg@oracle.com>
+	<CAEaD8JPFkXrZhYSHGpQh9400zRcged0_qS5kAqCG+PWm-Pz0Cg@mail.gmail.com>
+To: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+X-Mailer: Apple Mail (2.2104)
+X-Source-IP: userv0022.oracle.com [156.151.31.74]
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
+X-Received-From: 156.151.31.81
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -63,201 +55,96 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 13 Feb 2016 16:06:53 -0000
+X-List-Received-Date: Sat, 13 Feb 2016 16:08:55 -0000
 
---001a11424060a767eb052ba8f85f
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
 
-Le Sat, Feb 13, 2016 =C3=A0 5:03 PM, Eric Snowberg <eric.snowberg@oracle.co=
-m> a
-=C3=A9crit :
+> On Feb 13, 2016, at 7:05 AM, Vladimir 'phcoder' Serbinenko =
+<phcoder@gmail.com> wrote:
+>=20
+>=20
+>=20
+> Le sam. 13 f=C3=A9vr. 2016 01:51, Eric Snowberg =
+<eric.snowberg@oracle.com> a =C3=A9crit :
+> Prevent buffer over-read in grub_machine_mmap_iterate. This was
+> causing phys_base from being calculated properly. This then
+> caused the wrong value to be placed in ramdisk_image within
+> struct linux_hdrs. Which prevented the ramdisk from loading on
+> boot.
+>=20
+> Newer SPARC systems contain more than 8 available memory entries.
+>=20
+> For example on a T5-8 with 2TB of memory, the memory layout could
+> look like this:
+>=20
+> T5-8 Memory
+> reg                      00000000 30000000 0000003f b0000000
+>                          00000800 00000000 00000040 00000000
+>                          00001000 00000000 00000040 00000000
+>                          00001800 00000000 00000040 00000000
+>                          00002000 00000000 00000040 00000000
+>                          00002800 00000000 00000040 00000000
+>                          00003000 00000000 00000040 00000000
+>                          00003800 00000000 00000040 00000000
+> available                00003800 00000000 0000003f ffcae000
+>                          00003000 00000000 00000040 00000000
+>                          00002800 00000000 00000040 00000000
+>                          00002000 00000000 00000040 00000000
+>                          00001800 00000000 00000040 00000000
+>                          00001000 00000000 00000040 00000000
+>                          00000800 00000000 00000040 00000000
+>                          00000000 70000000 0000003f 70000000
+>                          00000000 6eef8000 00000000 00002000
+>                          00000000 30400000 00000000 3eaf6000
+> name                     memory
+>=20
+> Signed-off-by: Eric Snowberg <eric.snowberg@oracle.com>
+> ---
+>  grub-core/kern/ieee1275/mmap.c |    5 ++++-
+>  1 files changed, 4 insertions(+), 1 deletions(-)
+>=20
+> diff --git a/grub-core/kern/ieee1275/mmap.c =
+b/grub-core/kern/ieee1275/mmap.c
+> index 911bb00..8df4e9b 100644
+> --- a/grub-core/kern/ieee1275/mmap.c
+> +++ b/grub-core/kern/ieee1275/mmap.c
+> @@ -25,7 +25,7 @@ grub_machine_mmap_iterate (grub_memory_hook_t hook, =
+void *hook_data)
+>  {
+>    grub_ieee1275_phandle_t root;
+>    grub_ieee1275_phandle_t memory;
+> -  grub_uint32_t available[32];
+> +  grub_uint32_t available[64];
+> Please 512 at least so this can lands further down the road
 
->
-> > On Feb 12, 2016, at 10:30 PM, Andrei Borzenkov <arvidjaar@gmail.com>
-> wrote:
-> >
-> > 13.02.2016 00:35, Eric Snowberg =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
-> >> OBP available region contains grub. Start at grub_phys_end.
-> >>
-> >> This prevents a problem where grub was being overwritten since
-> >> grub_phys_start does not start at a zero offset within the memory
-> >> map.
-> >>
-> >> Signed-off-by: Eric Snowberg <eric.snowberg@oracle.com>
-> >> ---
-> >> grub-core/loader/sparc64/ieee1275/linux.c |   16 ++++++++--------
-> >> 1 files changed, 8 insertions(+), 8 deletions(-)
-> >>
-> >> diff --git a/grub-core/loader/sparc64/ieee1275/linux.c
-> b/grub-core/loader/sparc64/ieee1275/linux.c
-> >> index d44d7a1..67ef048 100644
-> >> --- a/grub-core/loader/sparc64/ieee1275/linux.c
-> >> +++ b/grub-core/loader/sparc64/ieee1275/linux.c
-> >> @@ -203,20 +203,20 @@ alloc_phys_choose (grub_uint64_t addr,
-> grub_uint64_t len,
-> >>   if (addr + ctx->size >=3D end)
-> >>     return 0;
-> >>
-> >> -  if (addr >=3D grub_phys_start && addr < grub_phys_end)
-> >> -    {
-> >> -      addr =3D ALIGN_UP (grub_phys_end, FOUR_MB);
-> >> -      if (addr + ctx->size >=3D end)
-> >> -    return 0;
-> >> -    }
-> >> -  if ((addr + ctx->size) >=3D grub_phys_start
-> >> -      && (addr + ctx->size) < grub_phys_end)
-> >> +  /* OBP available region contains grub. Start at grub_phys_end. */
-> >> +  /* grub_phys_start does not start at the beginning of the memory
-> region */
-> >> +  if ((grub_phys_start >=3D addr && grub_phys_end < end) ||
-> >> +      (addr > grub_phys_start && addr < grub_phys_end))
-> >
-> > What about
-> >
-> > a) overlapping regions?
-> >
-> > addr < grub_phys_start < end < grub_phys_end
-> >
-> > b) is is possible for requested region to fit before grub?
-> >
-> > addr < end < grub_phys_start
-> >
->
-> On SPARC, there is always an 8k offset from the beginning of memory to
-> grub_phys_start. I had intentionally skipped this memory for the 2 cases
-> above.
->
-> Isn't this an internal implementation detail of OBP? It has to be 8k in
-virtual memory but why does it have to be in physical memory?
+Ok, I=E2=80=99ll change the array to 512
 
->
-> >>     {
-> >>       addr =3D ALIGN_UP (grub_phys_end, FOUR_MB);
-> >>       if (addr + ctx->size >=3D end)
-> >>      return 0;
-> >>     }
-> >>
-> >> +  grub_dprintf("loader",
-> >> +    "addr =3D 0x%lx grub_phys_start =3D 0x%lx grub_phys_end =3D 0x%lx=
-\n",
-> >> +    addr, grub_phys_start, grub_phys_end);
-> >> +
-> >>   if (loaded)
-> >>     {
-> >>       grub_addr_t linux_end =3D ALIGN_UP (linux_paddr + linux_size,
-> FOUR_MB);
->
->
+>    grub_ssize_t available_size;
+>    grub_uint32_t address_cells =3D 1;
+>    grub_uint32_t size_cells =3D 1;
+> @@ -49,6 +49,9 @@ grub_machine_mmap_iterate (grub_memory_hook_t hook, =
+void *hook_data)
+>                                           sizeof available, =
+&available_size))
+>      return grub_error (GRUB_ERR_UNKNOWN_DEVICE,
+>                        "couldn't examine /memory/available property");
+> +  if (available_size > sizeof available)
+> Brackets around available
+> +    return grub_error (GRUB_ERR_UNKNOWN_DEVICE,
+> +                       "/memory response buffer exceeded=E2=80=9D);
+
+And I=E2=80=99ll add the brackets and resubmit
+
+>=20
+>    if (grub_ieee1275_test_flag =
+(GRUB_IEEE1275_FLAG_BROKEN_ADDRESS_CELLS))
+>      {
+> --
+> 1.7.1
+>=20
+>=20
 > _______________________________________________
 > Grub-devel mailing list
 > Grub-devel@gnu.org
 > https://lists.gnu.org/mailman/listinfo/grub-devel
->
 
---001a11424060a767eb052ba8f85f
-Content-Type: text/html; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"ltr"><br><br><div class=3D"gmail_quote"><div dir=3D"ltr">Le=C2=
-=A0Sat, Feb 13, 2016 =C3=A0=C2=A05:03 PM, Eric Snowberg &lt;<a href=3D"mail=
-to:eric.snowberg@oracle.com">eric.snowberg@oracle.com</a>&gt; a =C3=A9crit=
-=C2=A0:<br></div><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8=
-ex;border-left:1px #ccc solid;padding-left:1ex"><br>
-&gt; On Feb 12, 2016, at 10:30 PM, Andrei Borzenkov &lt;<a href=3D"mailto:a=
-rvidjaar@gmail.com" target=3D"_blank">arvidjaar@gmail.com</a>&gt; wrote:<br=
->
-&gt;<br>
-&gt; 13.02.2016 00:35, Eric Snowberg =D0=BF=D0=B8=D1=88=D0=B5=D1=82:<br>
-&gt;&gt; OBP available region contains grub. Start at grub_phys_end.<br>
-&gt;&gt;<br>
-&gt;&gt; This prevents a problem where grub was being overwritten since<br>
-&gt;&gt; grub_phys_start does not start at a zero offset within the memory<=
-br>
-&gt;&gt; map.<br>
-&gt;&gt;<br>
-&gt;&gt; Signed-off-by: Eric Snowberg &lt;<a href=3D"mailto:eric.snowberg@o=
-racle.com" target=3D"_blank">eric.snowberg@oracle.com</a>&gt;<br>
-&gt;&gt; ---<br>
-&gt;&gt; grub-core/loader/sparc64/ieee1275/linux.c |=C2=A0 =C2=A016 +++++++=
-+--------<br>
-&gt;&gt; 1 files changed, 8 insertions(+), 8 deletions(-)<br>
-&gt;&gt;<br>
-&gt;&gt; diff --git a/grub-core/loader/sparc64/ieee1275/linux.c b/grub-core=
-/loader/sparc64/ieee1275/linux.c<br>
-&gt;&gt; index d44d7a1..67ef048 100644<br>
-&gt;&gt; --- a/grub-core/loader/sparc64/ieee1275/linux.c<br>
-&gt;&gt; +++ b/grub-core/loader/sparc64/ieee1275/linux.c<br>
-&gt;&gt; @@ -203,20 +203,20 @@ alloc_phys_choose (grub_uint64_t addr, grub_=
-uint64_t len,<br>
-&gt;&gt;=C2=A0 =C2=A0if (addr + ctx-&gt;size &gt;=3D end)<br>
-&gt;&gt;=C2=A0 =C2=A0 =C2=A0return 0;<br>
-&gt;&gt;<br>
-&gt;&gt; -=C2=A0 if (addr &gt;=3D grub_phys_start &amp;&amp; addr &lt; grub=
-_phys_end)<br>
-&gt;&gt; -=C2=A0 =C2=A0 {<br>
-&gt;&gt; -=C2=A0 =C2=A0 =C2=A0 addr =3D ALIGN_UP (grub_phys_end, FOUR_MB);<=
-br>
-&gt;&gt; -=C2=A0 =C2=A0 =C2=A0 if (addr + ctx-&gt;size &gt;=3D end)<br>
-&gt;&gt; -=C2=A0 =C2=A0 return 0;<br>
-&gt;&gt; -=C2=A0 =C2=A0 }<br>
-&gt;&gt; -=C2=A0 if ((addr + ctx-&gt;size) &gt;=3D grub_phys_start<br>
-&gt;&gt; -=C2=A0 =C2=A0 =C2=A0 &amp;&amp; (addr + ctx-&gt;size) &lt; grub_p=
-hys_end)<br>
-&gt;&gt; +=C2=A0 /* OBP available region contains grub. Start at grub_phys_=
-end. */<br>
-&gt;&gt; +=C2=A0 /* grub_phys_start does not start at the beginning of the =
-memory region */<br>
-&gt;&gt; +=C2=A0 if ((grub_phys_start &gt;=3D addr &amp;&amp; grub_phys_end=
- &lt; end) ||<br>
-&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 (addr &gt; grub_phys_start &amp;&amp; addr &=
-lt; grub_phys_end))<br>
-&gt;<br>
-&gt; What about<br>
-&gt;<br>
-&gt; a) overlapping regions?<br>
-&gt;<br>
-&gt; addr &lt; grub_phys_start &lt; end &lt; grub_phys_end<br>
-&gt;<br>
-&gt; b) is is possible for requested region to fit before grub?<br>
-&gt;<br>
-&gt; addr &lt; end &lt; grub_phys_start<br>
-&gt;<br>
-<br>
-On SPARC, there is always an 8k offset from the beginning of memory to grub=
-_phys_start. I had intentionally skipped this memory for the 2 cases above.=
-<br>
-<br></blockquote><div>Isn&#39;t this an internal implementation detail of O=
-BP? It has to be 8k in virtual memory but why does it have to be in physica=
-l memory?=C2=A0</div><blockquote class=3D"gmail_quote" style=3D"margin:0 0 =
-0 .8ex;border-left:1px #ccc solid;padding-left:1ex">
-<br>
-&gt;&gt;=C2=A0 =C2=A0 =C2=A0{<br>
-&gt;&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0addr =3D ALIGN_UP (grub_phys_end, FOUR_M=
-B);<br>
-&gt;&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0if (addr + ctx-&gt;size &gt;=3D end)<br>
-&gt;&gt;=C2=A0 =C2=A0 =C2=A0 return 0;<br>
-&gt;&gt;=C2=A0 =C2=A0 =C2=A0}<br>
-&gt;&gt;<br>
-&gt;&gt; +=C2=A0 grub_dprintf(&quot;loader&quot;,<br>
-&gt;&gt; +=C2=A0 =C2=A0 &quot;addr =3D 0x%lx grub_phys_start =3D 0x%lx grub=
-_phys_end =3D 0x%lx\n&quot;,<br>
-&gt;&gt; +=C2=A0 =C2=A0 addr, grub_phys_start, grub_phys_end);<br>
-&gt;&gt; +<br>
-&gt;&gt;=C2=A0 =C2=A0if (loaded)<br>
-&gt;&gt;=C2=A0 =C2=A0 =C2=A0{<br>
-&gt;&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0grub_addr_t linux_end =3D ALIGN_UP (linu=
-x_paddr + linux_size, FOUR_MB);<br>
-<br>
-<br>
-_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank">Grub-devel@gnu.org<=
-/a><br>
-<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
-rrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/grub-devel</=
-a><br>
-</blockquote></div></div>
-
---001a11424060a767eb052ba8f85f--
 
