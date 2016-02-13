@@ -1,68 +1,64 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aUbVz-00063V-0F
-	for mharc-grub-devel@gnu.org; Sat, 13 Feb 2016 09:49:39 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:36048)
+	id 1aUcJE-0008Cu-7p
+	for mharc-grub-devel@gnu.org; Sat, 13 Feb 2016 10:40:32 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:49258)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1aUbVw-00062t-Hl
-	for grub-devel@gnu.org; Sat, 13 Feb 2016 09:49:37 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1aUcJA-00089f-Vu
+	for grub-devel@gnu.org; Sat, 13 Feb 2016 10:40:30 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1aUbVr-0005nD-I0
-	for grub-devel@gnu.org; Sat, 13 Feb 2016 09:49:36 -0500
-Received: from mail-lb0-x233.google.com ([2a00:1450:4010:c04::233]:34048)
+	(envelope-from <arvidjaar@gmail.com>) id 1aUcJ5-00020X-U6
+	for grub-devel@gnu.org; Sat, 13 Feb 2016 10:40:28 -0500
+Received: from mail-lf0-x241.google.com ([2a00:1450:4010:c07::241]:32847)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1aUbVr-0005n7-8w
-	for grub-devel@gnu.org; Sat, 13 Feb 2016 09:49:31 -0500
-Received: by mail-lb0-x233.google.com with SMTP id ap4so1271552lbd.1
-	for <grub-devel@gnu.org>; Sat, 13 Feb 2016 06:49:30 -0800 (PST)
+	(envelope-from <arvidjaar@gmail.com>) id 1aUcJ5-000209-Ge
+	for grub-devel@gnu.org; Sat, 13 Feb 2016 10:40:23 -0500
+Received: by mail-lf0-x241.google.com with SMTP id e36so5502540lfi.0
+	for <grub-devel@gnu.org>; Sat, 13 Feb 2016 07:40:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=subject:to:references:cc:from:message-id:date:user-agent
-	:mime-version:in-reply-to:content-type:content-transfer-encoding;
-	bh=5fYv9sQ0yZW3OJXKry/4XUaKZkg3pZeg1jJM0I58pwg=;
-	b=DE3fz558vWBWk76JeeK6+EmxU6K3hdsVsX/aoxQg5AvIfOKpo1+NCFRi5rjMsEbslf
-	Rg4RC/WB+e/mIgtF/tNrXP/kQ4tQi6S2wWilYV8FARn4HxC0Wbljt8hW1n5m+yogSQ19
-	nNdA71u92yVEyHQI0zQuilRExu6Oqqdo5DPTfHkdWg9ikMZfJrdbcLMSZzG0Q/HX+JQT
-	VbOF+E17jBvDc58UrFHi2CF0UWYWlSKPh/7WUx6D+S6wFRkgf0RvdY+bZW5EqHvl/rv8
-	m0TA12a/M9lUVbDAWitVzNvyDH1gb9b2hm3iZGUDdu24dyH4n3ENeo98K+1CK0yXT8H+
-	Vlzw==
+	h=subject:to:references:from:message-id:date:user-agent:mime-version
+	:in-reply-to:content-type:content-transfer-encoding;
+	bh=1xtaOoCUX8RZH/3V0EQfS+AezbF2ah6VI+gvwqXHlOc=;
+	b=zJDrWdXxxLjH6Dau6QqikRsRIY6N8jxBtEhNcO/Oe7nSDpsdgvdRcWJSXUtxcQCv6t
+	5cAxYNLM0eKBFUQEwt7Fr1B3iis8LEmc/CabZpbYs/nBJ1fOzm3eE3Zi1AYtAgKtcGfG
+	rmYcMLqXpyMKKyQpzfzRdcJsHI5tlhPVjr+TJF4hEmMGygFDu5l2B1+qZdPXv4EHPFOz
+	En7Zh4YUYr7MceUNp+ZLDhnk4HcTEfL1ICbGA1ZrQTSVNBS2uLZDM65tQUbTH7LO5OXd
+	lFFh0vbypdc5AjugKxODXQZpzWTt01xID399/djy0X7uSFjO4czo/5NmmuFWFtTYRWPA
+	0mbQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20130820;
-	h=x-gm-message-state:subject:to:references:cc:from:message-id:date
+	h=x-gm-message-state:subject:to:references:from:message-id:date
 	:user-agent:mime-version:in-reply-to:content-type
 	:content-transfer-encoding;
-	bh=5fYv9sQ0yZW3OJXKry/4XUaKZkg3pZeg1jJM0I58pwg=;
-	b=MdBXw+lmnW9F64BGMMCMpHcfiueGVbrokgsARwPUNyBnJk8FHKKL8qAUVzDMHuk7sO
-	f9zp0C6Yg9jj8lhTaM5pVO2JpiQbUUV+uDmKnI7sRsPb3hrTIHzMogc1YbTb4WMRDh/F
-	MKjYFg/vKqgDWAOtGDZj2EXNutb+pc/JKmv49pgpfmatDBr6qAQLRI4VOsxNLZR8WcnF
-	pxaVmbaUER2gTMKMAYYG/h4G4dPOlj+WvPXIWQfkq3a9SHXtGEF0CGbzsNJkzg0VYK4e
-	FxDLd5+knP2RVmn92SgDudAHJ4y2zUqB2lRqNLz2avei/m0HTCt6kf9QpyYM9sdzP/tg
-	F/og==
-X-Gm-Message-State: AG10YOTqURKBhAtyZfHCvjEcryWaDdNP9TfGcqwlvLKudSuue5LMcGZ6QkwMTWNRul9p3g==
-X-Received: by 10.112.12.233 with SMTP id b9mr2688608lbc.63.1455374970146;
-	Sat, 13 Feb 2016 06:49:30 -0800 (PST)
+	bh=1xtaOoCUX8RZH/3V0EQfS+AezbF2ah6VI+gvwqXHlOc=;
+	b=mvql+UFoy8Ypr3AWqX2jakjyID9PHB23eKGb+C9nGVbR8tiML3QBj34yMihr3MQKDc
+	igLFZ50+QpYrIMzVg0muHr4//zuDYBDHEm4l09uOgXccExR/Bpa3yw+LrGuaFntA5wPs
+	j35j2WW052QkXFtebFAQZeHldoZniRjH/mkhu3+Oia6w183RoV+qkpo0eJBQ1fYV1g8y
+	Ge4oQOCKQtdRsJLd2EIpucG6B/73EEXnZtYqzMf2hUMg2AxqgCttJvE5bDhkky3mFur0
+	/NX4owOPg/wEqdjavpA6zdGdZuDsof7BJ8FgFgWAOV+10r/TOW2tqL3McCCsHo3lXDNO
+	ZUkA==
+X-Gm-Message-State: AG10YORRy8yamaqi/z7ksehiDLycOsMkbSoELoSwDAY/uKQD2xIKvpR0uHPXISTwt7aNyA==
+X-Received: by 10.25.154.65 with SMTP id c62mr3355887lfe.54.1455378020434;
+	Sat, 13 Feb 2016 07:40:20 -0800 (PST)
 Received: from [192.168.1.41] (ppp109-252-76-159.pppoe.spdop.ru.
 	[109.252.76.159]) by smtp.gmail.com with ESMTPSA id
-	s75sm2478927lfs.21.2016.02.13.06.49.28
+	ot1sm2505527lbb.26.2016.02.13.07.40.18
 	(version=TLSv1/SSLv3 cipher=OTHER);
-	Sat, 13 Feb 2016 06:49:29 -0800 (PST)
-Subject: Re: [PATCH] sparc64: OBP available region contains grub. Start at
-	grub_phys_end
-To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <1455312923-166743-1-git-send-email-eric.snowberg@oracle.com>
-	<56BEBF61.8040205@gmail.com>
-	<CAEaD8JOj9nMqjCemzQngnw8BpPxGkG+yfEN_1yRjrhu4Q8kO0A@mail.gmail.com>
+	Sat, 13 Feb 2016 07:40:19 -0800 (PST)
+Subject: Re: [PATCH v3] tcp: add window scaling and RTTM support
+To: Josef Bacik <jbacik@fb.com>, grub-devel@gnu.org, kernel-team@fb.com
+References: <1454351457-496174-1-git-send-email-jbacik@fb.com>
 From: Andrei Borzenkov <arvidjaar@gmail.com>
 X-Enigmail-Draft-Status: N1110
-Message-ID: <56BF4278.1010503@gmail.com>
-Date: Sat, 13 Feb 2016 17:49:28 +0300
+Message-ID: <56BF4E62.1040508@gmail.com>
+Date: Sat, 13 Feb 2016 18:40:18 +0300
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
 	Thunderbird/38.5.1
 MIME-Version: 1.0
-In-Reply-To: <CAEaD8JOj9nMqjCemzQngnw8BpPxGkG+yfEN_1yRjrhu4Q8kO0A@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
+In-Reply-To: <1454351457-496174-1-git-send-email-jbacik@fb.com>
+Content-Type: text/plain; charset=windows-1251
 Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2a00:1450:4010:c04::233
-Cc: Eric Snowberg <eric.snowberg@oracle.com>, daniel.kiper@oracle.com
+X-Received-From: 2a00:1450:4010:c07::241
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -75,68 +71,183 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 13 Feb 2016 14:49:37 -0000
+X-List-Received-Date: Sat, 13 Feb 2016 15:40:30 -0000
 
-13.02.2016 16:56, Vladimir 'phcoder' Serbinenko пишет:
-> Le sam. 13 févr. 2016 06:30, Andrei Borzenkov <arvidjaar@gmail.com> a
-> écrit :
-> 
->> 13.02.2016 00:35, Eric Snowberg пишет:
->>> OBP available region contains grub. Start at grub_phys_end.
->>>
->>> This prevents a problem where grub was being overwritten since
->>> grub_phys_start does not start at a zero offset within the memory
->>> map.
->>>
->>> Signed-off-by: Eric Snowberg <eric.snowberg@oracle.com>
->>> ---
->>>  grub-core/loader/sparc64/ieee1275/linux.c |   16 ++++++++--------
->>>  1 files changed, 8 insertions(+), 8 deletions(-)
->>>
->>> diff --git a/grub-core/loader/sparc64/ieee1275/linux.c
->> b/grub-core/loader/sparc64/ieee1275/linux.c
->>> index d44d7a1..67ef048 100644
->>> --- a/grub-core/loader/sparc64/ieee1275/linux.c
->>> +++ b/grub-core/loader/sparc64/ieee1275/linux.c
->>> @@ -203,20 +203,20 @@ alloc_phys_choose (grub_uint64_t addr,
->> grub_uint64_t len,
->>>    if (addr + ctx->size >= end)
->>>      return 0;
->>>
->>> -  if (addr >= grub_phys_start && addr < grub_phys_end)
->>> -    {
->>> -      addr = ALIGN_UP (grub_phys_end, FOUR_MB);
->>> -      if (addr + ctx->size >= end)
->>> -     return 0;
->>> -    }
->>> -  if ((addr + ctx->size) >= grub_phys_start
->>> -      && (addr + ctx->size) < grub_phys_end)
->>> +  /* OBP available region contains grub. Start at grub_phys_end. */
->>> +  /* grub_phys_start does not start at the beginning of the memory
->> region */
->>> +  if ((grub_phys_start >= addr && grub_phys_end < end) ||
->>> +      (addr > grub_phys_start && addr < grub_phys_end))
->>
->> What about
->>
->> a) overlapping regions?
->>
->> addr < grub_phys_start < end < grub_phys_end
->>
->> Good catch. Condition should have been
-> grub_phys_start >= addr && grub_phys_start < end) || (addr >
-> grub_phys_start && addr < grub_phys_end))
-> My pattern matching algorithm failed and I thought it was standard check
-> for segment intersection but it wasn't. I'll fix this
-> 
-> 
->>
->> b) is is possible for requested region to fit before grub?
->>
-> There is only 16KiB of memory before GRUB but thinking about it again, it's
-> 16 KiB of virtual memory, not physical. What about attached patch?
-> 
+01.02.2016 21:30, Josef Bacik �����:
+...
 
-As far as I understand what it does looks OK.
+> @@ -745,6 +817,7 @@ grub_net_recv_tcp_packet (struct grub_net_buff *nb,
+>  {
+>    struct tcphdr *tcph;
+>    grub_net_tcp_socket_t sock;
+> +  grub_uint32_t tsecr = 0;
+>    grub_err_t err;
+>  
+>    /* Ignore broadcast.  */
+> @@ -771,6 +844,38 @@ grub_net_recv_tcp_packet (struct grub_net_buff *nb,
+>        return GRUB_ERR_NONE;
+>      }
+>  
+
+Still no proper boundary check.
+
+> +  /* If the packet is large enough to have the timestamp opt then lets look for
+> +     the tsecr value. */
+> +  if ((grub_be_to_cpu16 (tcph->flags >> 12) * sizeof (grub_uint32_t)) >=
+> +      ALIGN_UP (sizeof (struct tcphdr) + sizeof (struct tcp_timestamp_opt), 4))
+> +    {
+> +      struct tcp_opt_hdr *opt;
+> +      grub_size_t remaining = nb->tail - nb->data;
+> +
+> +      opt = (struct tcp_opt_hdr *)(tcph + 1);
+> +      while (remaining > 0)
+> +	{
+> +	  grub_uint8_t len = 1;
+> +	  if (opt->kind == 8 || opt->kind == 0)
+> +	    break;
+> +	  if (opt->kind > 1)
+
+Here (we only can ensure opt->kind here)
+
+> +	    len = opt->length;
+> +	  if (len > remaining)
+> +	    len = remaining;
+> +	  remaining -= len;
+> +	  opt = (struct tcp_opt_hdr *)((grub_uint8_t *)opt + len);
+> +	}
+> +
+> +      /* Ok we definitely have the timestamp option. */
+> +      if (opt->kind == 8)
+> +	{
+> +	  struct tcp_timestamp_opt *timestamp;
+> +
+> +	  timestamp = (struct tcp_timestamp_opt *)opt;
+> +	  tsecr = grub_be_to_cpu32 (timestamp->tsval);
+
+And of course here (there is no length check at all when we break out of
+loop).
+
+> +	}
+> +    }
+> +
+>    FOR_TCP_SOCKETS (sock)
+>    {
+>      if (!(grub_be_to_cpu16 (tcph->dst) == sock->in_port
+> @@ -805,6 +910,9 @@ grub_net_recv_tcp_packet (struct grub_net_buff *nb,
+>  	sock->their_start_seq = grub_be_to_cpu32 (tcph->seqnr);
+>  	sock->their_cur_seq = sock->their_start_seq + 1;
+>  	sock->established = 1;
+> +	sock->timestamp_supported = 0;
+> +	if (tsecr)
+> +	  sock->timestamp_supported = 1;
+>        }
+>  
+>      if (grub_be_to_cpu16 (tcph->flags) & TCP_RST)
+> @@ -906,6 +1014,8 @@ grub_net_recv_tcp_packet (struct grub_net_buff *nb,
+>  	      return err;
+>  	    }
+>  
+> +	  /* We only update the tsecr when we advance the window. */
+> +	  sock->cur_tsecr = tsecr;
+
+You intended to check that tsecr >= cur_tsecr.
+
+>  	  sock->their_cur_seq += (nb_top->tail - nb_top->data);
+>  	  if (grub_be_to_cpu16 (tcph->flags) & TCP_FIN)
+>  	    {
+> @@ -999,3 +1109,63 @@ grub_net_tcp_unstall (grub_net_tcp_socket_t sock)
+>    sock->i_stall = 0;
+>    ack (sock);
+>  }
+> +
+> +static const char *
+> +window_get_env (struct grub_env_var *var __attribute__ ((unused)),
+> +		const char *val __attribute__ ((unused)))
+> +{
+> +  return grub_net_tcp_window_size;
+> +}
+> +
+
+Oh, that's really redundant as is, string is stored as variable value
+anyway, no need to duplicate it, just return from window_set_env.
+
+> +static char *
+> +window_set_env (struct grub_env_var *var __attribute__ ((unused)),
+> +		const char *val)
+> +{
+> +  grub_uint32_t ret;
+> +
+> +  if (val == NULL)
+> +    return NULL;
+> +
+> +  grub_error_push ();
+> +  ret = (grub_uint32_t) grub_strtoul (val, 0, 0);
+> +  if (grub_errno != GRUB_ERR_NONE)
+> +    {
+> +      grub_printf ("Invalid number for window size '%s'.\n", val);
+> +      grub_errno = GRUB_ERR_NONE;
+> +      grub_error_pop ();
+
+You just lost proper error return from grub_strtoul. Just return NULL
+here without any push/pop and error from strtoul will be correctly
+propagated and printed when set command completes.
+
+> +      return NULL;
+> +    }
+> +  grub_error_pop ();
+> +
+> +  /* A window size greater than 1gib is invalid. */
+> +  if (ret > 1024 * 1024 * 1024)
+> +    {
+> +      grub_printf ("TCP window size must be <= 1gib.\n");
+
+Please use grub_error to set grub_errno and error string;
+GRUB_ERR_BAD_ARGUMENT looks suitable here.
+
+> +      return NULL;
+> +    }
+> +  grub_net_tcp_window_size = grub_strdup (val);
+> +  tcp_window_size = ret;
+> +  tcp_window_scale = 0;
+> +
+> +  /* The window size is only 16 bits long, so we have to scale it down to fit in
+> +     the header and calculate the scale along the way. */
+> +  while (tcp_window_size > 65535)
+> +    {
+> +      tcp_window_size >>= 1;
+> +      tcp_window_scale += 1;
+> +    }
+> +
+> +  return grub_net_tcp_window_size;
+> +}
+> +
+> +/* We set the default window size to 1mib. */
+> +#define DEFAULT_TCP_WINDOW_SIZE "1048576"
+
+Well ... I'm still unsure we should do it by default.
+
+> +
+> +void
+> +grub_net_tcp_init (void)
+> +{
+> +  grub_register_variable_hook ("net_tcp_window_size", window_get_env,
+> +			       window_set_env);
+> +  grub_env_export ("net_tcp_window_size");
+> +  grub_env_set ("net_tcp_window_size", DEFAULT_TCP_WINDOW_SIZE);
+> +}
+> diff --git a/include/grub/net.h b/include/grub/net.h
+> index 4571b72..fa3d286 100644
+> --- a/include/grub/net.h
+> +++ b/include/grub/net.h
+> @@ -551,6 +551,8 @@ grub_net_add_dns_server (const struct grub_net_network_level_address *s);
+>  void
+>  grub_net_remove_dns_server (const struct grub_net_network_level_address *s);
+>  
+> +void
+> +grub_net_tcp_init (void);
+>  
+>  extern char *grub_net_default_server;
+>  
+> 
 
 
