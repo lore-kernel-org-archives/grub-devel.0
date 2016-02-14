@@ -1,58 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aUunX-0002nX-Vt
-	for mharc-grub-devel@gnu.org; Sun, 14 Feb 2016 06:25:04 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:49204)
+	id 1aUwcH-000088-6v
+	for mharc-grub-devel@gnu.org; Sun, 14 Feb 2016 08:21:33 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:43202)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <wink@saville.com>) id 1aUunV-0002lw-EN
-	for grub-devel@gnu.org; Sun, 14 Feb 2016 06:25:02 -0500
+	(envelope-from <shea@shealevy.com>) id 1aUwcE-00006s-Fd
+	for grub-devel@gnu.org; Sun, 14 Feb 2016 08:21:31 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <wink@saville.com>) id 1aUunU-0003n3-Bq
-	for grub-devel@gnu.org; Sun, 14 Feb 2016 06:25:01 -0500
-Received: from mail-io0-x235.google.com ([2607:f8b0:4001:c06::235]:33789)
+	(envelope-from <shea@shealevy.com>) id 1aUwcB-0002Yt-8S
+	for grub-devel@gnu.org; Sun, 14 Feb 2016 08:21:30 -0500
+Received: from sub5.mail.dreamhost.com ([208.113.200.129]:42990
+	helo=homiemail-a47.g.dreamhost.com)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <wink@saville.com>) id 1aUunU-0003mr-6P
-	for grub-devel@gnu.org; Sun, 14 Feb 2016 06:25:00 -0500
-Received: by mail-io0-x235.google.com with SMTP id z135so63643487iof.0
-	for <grub-devel@gnu.org>; Sun, 14 Feb 2016 03:24:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=saville-com.20150623.gappssmtp.com; s=20150623;
-	h=mime-version:in-reply-to:references:from:date:message-id:subject:to
-	:content-type:content-transfer-encoding;
-	bh=xpr8tYJhnmoyDlG0PF3jIP1Bh099+5J2bG+iXq3DTm4=;
-	b=RvEgEHyc6AJwUM+IHzlzItW3MvJnG++sOnJm3WeLifWCO9Puaoldi1gbohKBYjL+C6
-	BuvV82UNhLgMp01OVi6X0QXBuPpv4VIXdVHth3ITSR8dry1gpSeqdLECJm3o6XboUCno
-	JYO8d/jZ7BBgpdf48kVVTpI21DxBvjfdRc/x4iuweVyEMUhYNLsX4rcElk3R/02JBwA2
-	gk0q0+09D7j/IA5W8nYTaAAzrqdmhTVw17b5ndjYLUaH15x+H/rPf2i+HkStYDtMOgmu
-	fOGnAH1nE3KZQ2UHkE6al6yYSal6a+swmBUp9JGlgd9vsgwaxaQ0LIWquOlB3awpMdCb
-	TZzA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20130820;
-	h=x-gm-message-state:mime-version:in-reply-to:references:from:date
-	:message-id:subject:to:content-type:content-transfer-encoding;
-	bh=xpr8tYJhnmoyDlG0PF3jIP1Bh099+5J2bG+iXq3DTm4=;
-	b=KGaHfJ0tmwQ7ZTyvykJLzgJ9oZVbejeMZBCkr4/6S9nkreUynFVDhfRYtp5Qieglgf
-	/P9UaIBOL90K9wKgE7xYvrHOLRnBdZFwHH8yAja7kLwK7UgdTMDW3U1xg/WRkE57qt0c
-	dxGjXo1G179aFGHWgbXBiTGNS2djuwT5QbSk+bBe690EhG6gqQA9uPCZJXljYfGfk5eq
-	rvL5hylgqznr3VqrHupcpA6GDYejZJ8ZKDc+BC17jAPIE4SoWmRCbQhPmJPMQBRgZfYl
-	no2cNCbQL5/6OOJNbBMYfCiCLSH5IXJr46tQ34g/ag+0IvBcHL6luEKHDCtfLQZEPxUn
-	a2DA==
-X-Gm-Message-State: AG10YOQR+s6yGDcWt/lgfWBxwDUZ/hEuwiQqBK3FFjTNDDI3GvgyNE99nFnXiAwq1jyxCEC2n6n8Ra8fLySeoQ==
-X-Received: by 10.107.18.101 with SMTP id a98mr11920195ioj.181.1455449099348; 
-	Sun, 14 Feb 2016 03:24:59 -0800 (PST)
+	(envelope-from <shea@shealevy.com>) id 1aUwcA-0002Yf-WC
+	for grub-devel@gnu.org; Sun, 14 Feb 2016 08:21:27 -0500
+Received: from homiemail-a47.g.dreamhost.com (localhost [127.0.0.1])
+	by homiemail-a47.g.dreamhost.com (Postfix) with ESMTP id 42084284058
+	for <grub-devel@gnu.org>; Sun, 14 Feb 2016 05:21:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha1; c=relaxed; d=shealevy.com; h=
+	mime-version:content-type:date:from:to:subject:in-reply-to
+	:references:message-id:content-transfer-encoding; s=shealevy.com
+	; bh=OpcwHJujqv3X4aVbNchbk1O8vJo=; b=PIV5Jfplw32Nf0c6dPStgNQw/CG
+	SGL72MvIOk8EMqRp55+XmLqbkw1AdJ5gL4E3ESs4lvqrbpm/f48pjF8SpNkXJEQE
+	t+AZjy/Z+Ik7VN2FWNeelxWjSLlf2oMmqnEz/qVDAps7BBph8USYRRR5rz2Lq480
+	B6vkUhp6eVurZB/0=
+Received: from webmail.shealevy.com (caiajhbihbdd.dreamhost.com
+	[208.97.187.133]) (Authenticated sender: shea@shealevy.com)
+	by homiemail-a47.g.dreamhost.com (Postfix) with ESMTPA id 3CCBF284056
+	for <grub-devel@gnu.org>; Sun, 14 Feb 2016 05:21:22 -0800 (PST)
 MIME-Version: 1.0
-Received: by 10.79.73.2 with HTTP; Sun, 14 Feb 2016 03:24:39 -0800 (PST)
-In-Reply-To: <56C028E2.5000502@gmail.com>
-References: <CAKk8ispV-s2Ts7HCYLOUjucaSfNXMF0uM6n1eA18xkWYnmQ1rw@mail.gmail.com>
-	<56C028E2.5000502@gmail.com>
-From: Wink Saville <wink@saville.com>
-Date: Sun, 14 Feb 2016 03:24:39 -0800
-Message-ID: <CAKk8isrojCksNN4Y74npYY3WU4NnKEWWp5YOoj-mWygp_Vp=Og@mail.gmail.com>
-Subject: Re: multiboot_mmap_entry.zero isn't zero
-To: The development of GNU GRUB <grub-devel@gnu.org>, arvidjaar@gmail.com
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=UTF-8;
+ format=flowed
+Date: Sun, 14 Feb 2016 08:21:21 -0500
+From: Shea Levy <shea@shealevy.com>
+To: <grub-devel@gnu.org>
+Subject: Re: [PATCH v3 2/3] i386: Add support for loading from android bootimg
+In-Reply-To: <56BE4BB7.6040203@gmail.com>
+References: <1454964459-28213-1-git-send-email-shea@shealevy.com>
+	<1454964459-28213-3-git-send-email-shea@shealevy.com>
+	<56BE1B60.5060900@gmail.com>
+	<7384a36941a77cced1fde7e3d084280a@shealevy.com>
+	<CAEaD8JM1y7soSVFw+Xz03Q=hoQGDf=3ghG7zw9L2CHzROHh_+Q@mail.gmail.com>
+	<2b7ecf3a0dda2687029878e0e745bd73@shealevy.com>
+	<56BE4BB7.6040203@gmail.com>
+Message-ID: <e312e41ddc851e948b66dcbeae9b9f40@shealevy.com>
+X-Sender: shea@shealevy.com
+User-Agent: Roundcube Webmail/0.8.2
 Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2607:f8b0:4001:c06::235
+X-detected-operating-system: by eggs.gnu.org: Windows NT kernel [generic]
+	[fuzzy]
+X-Received-From: 208.113.200.129
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -65,95 +61,164 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 14 Feb 2016 11:25:02 -0000
+X-List-Received-Date: Sun, 14 Feb 2016 13:21:32 -0000
 
-I'm using multiboot2 and I see a zero field in grub/include/multiboot2.h:
+This patch uses grub_file_open, but the android bootimg is a disk, not=20
+a file. You mentioned something about file_offset_open, but that also=20
+expects an input file, not a disk. Should I modify your patch with my=20
+code I wrote to create a grub_file_t from an android_bootimg disk=20
+device, or is there another approach?
 
-struct multiboot_mmap_entry
-{
-  multiboot_uint64_t addr;
-  multiboot_uint64_t len;
-#define MULTIBOOT_MEMORY_AVAILABLE 1
-#define MULTIBOOT_MEMORY_RESERVED 2
-#define MULTIBOOT_MEMORY_ACPI_RECLAIMABLE       3
-#define MULTIBOOT_MEMORY_NVS                    4
-#define MULTIBOOT_MEMORY_BADRAM                 5
-  multiboot_uint32_t type;
-  multiboot_uint32_t zero;
-} GRUB_PACKED;
-typedef struct multiboot_mmap_entry multiboot_memory_map_t;
-
-
-Although in grub/include/multiboot.h it does not exist:
-
-struct multiboot_mmap_entry
-{
-  multiboot_uint32_t size;
-  multiboot_uint64_t addr;
-  multiboot_uint64_t len;
-#define MULTIBOOT_MEMORY_AVAILABLE 1
-#define MULTIBOOT_MEMORY_RESERVED 2
-#define MULTIBOOT_MEMORY_ACPI_RECLAIMABLE       3
-#define MULTIBOOT_MEMORY_NVS                    4
-#define MULTIBOOT_MEMORY_BADRAM                 5
-  multiboot_uint32_t type;
-} GRUB_PACKED;
-typedef struct multiboot_mmap_entry multiboot_memory_map_t;
-
-
-On Sat, Feb 13, 2016 at 11:12 PM, Andrei Borzenkov <arvidjaar@gmail.com> wr=
-ote:
-> 14.02.2016 00:20, Wink Saville =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
->> I'm processing multiboot_tag_mmap and the multiboot_mmap_entry.zero
->> isn't zero. As best as I can tell grub isn't initializing it. Here is
->> the code from grub-core/loader/i386/multiboot_mbi.c:
+On 2016-02-12 16:16, Vladimir '=CF=86-coder/phcoder' Serbinenko wrote:
+> On 12.02.2016 20:34, Shea Levy wrote:
+>> OK. Do you have any thoughts on how best to extract the "load the=20
+>> kernel
+>> and set the command line to a specific string" functionality out of=20
+>> the
+>> linux command, then?
 >>
->> /* Helper for grub_fill_multiboot_mmap.  */
->> static int
->> grub_fill_multiboot_mmap_iter (grub_uint64_t addr, grub_uint64_t size,
->>        grub_memory_type_t type, void *data)
->> {
->>   struct multiboot_mmap_entry **mmap_entry =3D data;
+> At first I wanted to write a short skeleton patch to show what I=20
+> meant
+> but once skeleton is done, there is little actual code involved.=20
+> Please
+> try attached patch
+>> On 2016-02-12 14:22, Vladimir 'phcoder' Serbinenko wrote:
+>>> Separate command is better as it keeps interface tidy and=20
+>>> unpoluted,
+>>> decreasing maintenance cost. Correct me if I'm wrong but it should=20
+>>> be
+>>> clear from context of file is Android image or usual linux one?
+>>>
+>>> Le ven. 12 f=C3=A9vr. 2016 20:19, Shea Levy <shea@shealevy.com> a =C3=
+=A9crit=20
+>>> :
+>>>
+>>>> On 2016-02-12 12:50, Vladimir '=CF=86-coder/phcoder' Serbinenko wrot=
+e:
+>>>> > On 08.02.2016 21:47, Shea Levy wrote:
+>>>> >> ---
+>>>> >>  grub-core/loader/i386/linux.c | 27 +++++++++++++++++++++------
+>>>> >>  1 file changed, 21 insertions(+), 6 deletions(-)
+>>>> >>
+>>>> >> diff --git a/grub-core/loader/i386/linux.c
+>>>> >> b/grub-core/loader/i386/linux.c
+>>>> >> index fddcc46..6ab8d3c 100644
+>>>> >> --- a/grub-core/loader/i386/linux.c
+>>>> >> +++ b/grub-core/loader/i386/linux.c
+>>>> >> @@ -35,6 +35,7 @@
+>>>> >>  #include <grub/i18n.h>
+>>>> >>  #include <grub/lib/cmdline.h>
+>>>> >>  #include <grub/linux.h>
+>>>> >> +#include <grub/android_bootimg.h>
+>>>> >>
+>>>> >>  GRUB_MOD_LICENSE ("GPLv3+");
+>>>> >>
+>>>> >> @@ -695,7 +696,13 @@ grub_cmd_linux (grub_command_t cmd
+>>>> >> __attribute__ ((unused)),
+>>>> >>        goto fail;
+>>>> >>      }
+>>>> >>
+>>>> >> -  file =3D grub_file_open (argv[0]);
+>>>> >> +  char android_cmdline[BOOT_ARGS_SIZE];
+>>>> >> +  android_cmdline[0] =3D '';
+>>>> >> +  if (grub_memcmp (argv[0], "android_bootimg:", sizeof
+>>>> >> "android_bootimg:" - 1) =3D=3D 0)
+>>>> >> +    grub_android_bootimg_load_kernel (argv[0] + sizeof
+>>>> >> "android_bootimg:" - 1,
+>>>> >> +                                      &file, android_cmdline);
+>>>> >> +  else
+>>>> >> +      file =3D grub_file_open (argv[0]);
+>>>> > I hoped more for autodetection. This gets a bit hairy and proper
+>>>> > separation is better. Sorry for confusion. I think it's simpler=20
+>>>> with
+>>>> > commands like
+>>>> > android_bootimg [--no-cmdline] [--no-initrd] IMAGE=20
+>>>> [EXTRA_ARGUMENTS]
+>>>> > by default it will load both IMAGE, with cmdline and initrd.=20
+>>>> With
+>>>> > --no-initrd you can use initrd for custom initrd.
+>>>>
+>>>> Autodetection would be possible actually, I didn't think of that.=20
+>>>> If
+>>>> grub_file_open fails, we can try grub_android_bootimg_load_kernel=20
+>>>> on the
+>>>> same file. Would that be preferable or do we still want a separate
+>>>> command?
+>>>>
+>>>> >
+>>>> >>    if (! file)
+>>>> >>      goto fail;
+>>>> >>
+>>>> >> @@ -1008,12 +1015,20 @@ grub_cmd_linux (grub_command_t cmd
+>>>> >> __attribute__ ((unused)),
+>>>> >>    linux_cmdline =3D grub_zalloc (maximal_cmdline_size + 1);
+>>>> >>    if (!linux_cmdline)
+>>>> >>      goto fail;
+>>>> >> -  grub_memcpy (linux_cmdline, LINUX_IMAGE, sizeof=20
+>>>> (LINUX_IMAGE));
+>>>> >> +  grub_size_t cmdline_offset =3D 0;
+>>>> >> +  if (android_cmdline[0])
+>>>> >> +    {
+>>>> >> +      cmdline_offset =3D grub_strlen (android_cmdline) + 1;
+>>>> >> +      grub_memcpy (linux_cmdline, android_cmdline,=20
+>>>> cmdline_offset -
+>>>> >> 1);
+>>>> >> +      linux_cmdline[cmdline_offset - 1] =3D ' ';
+>>>> >> +    }
+>>>> >> +  grub_memcpy (linux_cmdline + cmdline_offset, LINUX_IMAGE,=20
+>>>> sizeof
+>>>> >> (LINUX_IMAGE));
+>>>> >> +  cmdline_offset +=3D sizeof LINUX_IMAGE - 1;
+>>>> > LINUX_IMAGE must be at the beginning. don't forget brackets=20
+>>>> around
+>>>> > sizeof.
+>>>> >>    grub_create_loader_cmdline (argc, argv,
+>>>> >> -                          linux_cmdline
+>>>> >> -                          + sizeof (LINUX_IMAGE) - 1,
+>>>> >> -                          maximal_cmdline_size
+>>>> >> -                          - (sizeof (LINUX_IMAGE) - 1));
+>>>> >> +                              linux_cmdline
+>>>> >> +                              + cmdline_offset,
+>>>> >> +                              maximal_cmdline_size
+>>>> >> +                              - cmdline_offset);
+>>>> >>
+>>>> >>    len =3D prot_file_size;
+>>>> >>    if (grub_file_read (file, prot_mode_mem, len) !=3D len &&
+>>>> >> !grub_errno)
+>>>> >>
+>>>> >
+>>>> >
+>>>> >
+>>>> > _______________________________________________
+>>>> > Grub-devel mailing list
+>>>> > Grub-devel@gnu.org
+>>>> > https://lists.gnu.org/mailman/listinfo/grub-devel [1]
+>>>>
+>>>> _______________________________________________
+>>>> Grub-devel mailing list
+>>>> Grub-devel@gnu.org
+>>>> https://lists.gnu.org/mailman/listinfo/grub-devel [1]
+>>>
+>>>
+>>> Links:
+>>> ------
+>>> [1] https://lists.gnu.org/mailman/listinfo/grub-devel
+>>>
+>>> _______________________________________________
+>>> Grub-devel mailing list
+>>> Grub-devel@gnu.org
+>>> https://lists.gnu.org/mailman/listinfo/grub-devel
 >>
->>   (*mmap_entry)->addr =3D addr;
->>   (*mmap_entry)->len =3D size;
->>   (*mmap_entry)->type =3D type;
->>   (*mmap_entry)->size =3D sizeof (struct multiboot_mmap_entry) - sizeof
->> ((*mmap_entry)->size);
->>   (*mmap_entry)++;
 >>
->>   return 0;
->> }
->>
->> And similar code in grub-core/loader/multiboot_mbi2.c:
->>
->> /* Helper for grub_fill_multiboot_mmap.  */
->> static int
->> grub_fill_multiboot_mmap_iter (grub_uint64_t addr, grub_uint64_t size,
->>        grub_memory_type_t type, void *data)
->> {
->>   struct multiboot_mmap_entry **mmap_entry =3D data;
->>
->>   (*mmap_entry)->addr =3D addr;
->>   (*mmap_entry)->len =3D size;
->>   (*mmap_entry)->type =3D type;
->>   (*mmap_entry)++;
->>
->>   return 0;
->> }
->>
->> And I'd expect to see:
->>
->> (*mmap_entry)->zero =3D 0;
->>
->> Is there a reason its not being zeroed?
->>
->
-> Because it does not exist?
+>> _______________________________________________
+>> Grub-devel mailing list
+>> Grub-devel@gnu.org
+>> https://lists.gnu.org/mailman/listinfo/grub-devel
 >
 >
 > _______________________________________________
 > Grub-devel mailing list
 > Grub-devel@gnu.org
 > https://lists.gnu.org/mailman/listinfo/grub-devel
+
 
