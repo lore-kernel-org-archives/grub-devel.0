@@ -1,41 +1,57 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aVWzU-0006Ja-A6
-	for mharc-grub-devel@gnu.org; Mon, 15 Feb 2016 23:11:56 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:56891)
+	id 1aVaoa-00062A-3c
+	for mharc-grub-devel@gnu.org; Tue, 16 Feb 2016 03:16:56 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:53295)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <mchang@suse.com>) id 1aVWzR-0006J7-3P
-	for grub-devel@gnu.org; Mon, 15 Feb 2016 23:11:54 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1aVaoX-00061P-ND
+	for grub-devel@gnu.org; Tue, 16 Feb 2016 03:16:54 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <mchang@suse.com>) id 1aVWzN-0007E7-TN
-	for grub-devel@gnu.org; Mon, 15 Feb 2016 23:11:53 -0500
-Received: from prv3-mh.provo.novell.com ([137.65.250.26]:57786)
+	(envelope-from <arvidjaar@gmail.com>) id 1aVaoW-0007aJ-M8
+	for grub-devel@gnu.org; Tue, 16 Feb 2016 03:16:53 -0500
+Received: from mail-ig0-x230.google.com ([2607:f8b0:4001:c05::230]:34810)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <mchang@suse.com>) id 1aVWzN-0007E1-LX
-	for grub-devel@gnu.org; Mon, 15 Feb 2016 23:11:49 -0500
-Received: from leap-t5810.suse (prv-ext-foundry1int.gns.novell.com
-	[137.65.251.240])
-	by prv3-mh.provo.novell.com with ESMTP (TLS encrypted);
-	Mon, 15 Feb 2016 21:11:34 -0700
-Date: Tue, 16 Feb 2016 12:11:29 +0800
-From: Michael Chang <mchang@suse.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [RFC] grub-install: allow none or multiple install devices on PC
-	BIOS
-Message-ID: <20160216041129.GA340@leap-t5810.suse>
-Mail-Followup-To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <1431111221-32399-1-git-send-email-arvidjaar@gmail.com>
-	<20150512105222.GA7529@linux-dsax.tai.apac.novell.com>
-	<20150512145700.195e76a7@opensuse.site>
-	<20150512152206.GA10504@linux-dsax.tai.apac.novell.com>
-	<56BEDB76.1090301@gmail.com>
+	(envelope-from <arvidjaar@gmail.com>) id 1aVaoW-0007aB-IN
+	for grub-devel@gnu.org; Tue, 16 Feb 2016 03:16:52 -0500
+Received: by mail-ig0-x230.google.com with SMTP id g6so25819456igt.1
+	for <grub-devel@gnu.org>; Tue, 16 Feb 2016 00:16:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:cc:content-type;
+	bh=qbttxdVeRQm6dts7UkFvAUTmM4nTqrf8ILFi97aBME0=;
+	b=YdhVp3UTgDEY+5J3ND/JxQ3giWdyzv4KrhUgNag7WcSjFb/NYNLx2DlTFWHomleQqI
+	S2A/G60DCiu8QZSN84RiUNVMLQhevELuv2rwNqlTC+QL53TeUGr03lw/VKnAJyXALQNN
+	owR5ycHTBWMYdgTikj+hApzp7+8wyykL7nBcwqG8ppYZtjbuBcvSSCEeWQ96DQcc7pDh
+	obNx5VAvnjLCEiy+TLdMaiLh35yfeYvWCSpg809o52wlD3AyY+FGi4n+Vmk08KuVGxo7
+	tXuTfSn6otKuwwue6uhaFDJaLzWm1C5jZyjMGtlN+cHB2YXrHbwBfRe8MUJEdqU6v3+3
+	yEOw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20130820;
+	h=x-gm-message-state:mime-version:in-reply-to:references:date
+	:message-id:subject:from:to:cc:content-type;
+	bh=qbttxdVeRQm6dts7UkFvAUTmM4nTqrf8ILFi97aBME0=;
+	b=Wbzc4iinmn/csmy4ryjA+eAvgO4vHcd969lXUdbRXFCEV3CiGAoBygYdfZd0ILKI4O
+	aw2HCIIzkvKO2a1revFezSdiQI3X1LW2eU8yAMmFvD37OFn5PxINcN42ggx5IzgU9si5
+	Jb7Sx8mP1d5YWAmG7wZ3jJadKqmZjEBelHqjtksRqC9BXx8ttylreZV7HD9SKbfxK5jl
+	Xu1Hu7vfnWdi4K1/D/vdY95nDNrpwqqHBG23UZwZL9xs4+qEo7zIgdrecQ53zZYmFP/R
+	9Bn/Ze8EsVBKRAWqN8Vb04bgbmvly39QivqxRRQ6/3NLG4yTaFcCvLx+Tb3Vn0fGGOqN
+	tvcQ==
+X-Gm-Message-State: AG10YOTWAIMRrilDGlKcQYgFfxrhT3Nue1M9v/b+Zq6LNwLs5zo7jSaar6pNU8pEAVhAQ4WBUSubwc+DvILZdw==
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha1;
-	protocol="application/pgp-signature"; boundary="7JfCtLOvnd9MIVvH"
-Content-Disposition: inline
-In-Reply-To: <56BEDB76.1090301@gmail.com>
-User-Agent: Mutt/1.5.24 (2015-08-30)
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
-X-Received-From: 137.65.250.26
+X-Received: by 10.50.55.38 with SMTP id o6mr7174093igp.82.1455610611834; Tue,
+	16 Feb 2016 00:16:51 -0800 (PST)
+Received: by 10.107.141.71 with HTTP; Tue, 16 Feb 2016 00:16:51 -0800 (PST)
+In-Reply-To: <1455563481-87543-1-git-send-email-eric.snowberg@oracle.com>
+References: <1455563481-87543-1-git-send-email-eric.snowberg@oracle.com>
+Date: Tue, 16 Feb 2016 11:16:51 +0300
+Message-ID: <CAA91j0X3aN0=12Zyx_NTCbFGKLbJPwo54Bg4sQeSTh8XieDz-g@mail.gmail.com>
+Subject: Re: [PATCH] sparc64: fix OF path names for sun4v systems
+From: Andrei Borzenkov <arvidjaar@gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset=UTF-8
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 2607:f8b0:4001:c05::230
+Cc: Eric Snowberg <eric.snowberg@oracle.com>,
+	Daniel Kiper <daniel.kiper@oracle.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -48,79 +64,47 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 16 Feb 2016 04:11:54 -0000
+X-List-Received-Date: Tue, 16 Feb 2016 08:16:54 -0000
 
+On Mon, Feb 15, 2016 at 10:11 PM, Eric Snowberg
+<eric.snowberg@oracle.com> wrote:
+> Fix the open firmware path property for sun4v SPARC systems. These
+> platforms do not have a /sas/ within their path.  Over time
+> different OF addressing schemes have been supported. There
+> is no generic addressing scheme that works across every HBA.
+>
+> Signed-off-by: Eric Snowberg <eric.snowberg@oracle.com>
+> ---
+>  grub-core/osdep/linux/ofpath.c |  192 +++++++++++++++++++++++++++++++++++++++-
+>  1 files changed, 190 insertions(+), 2 deletions(-)
+>
+> diff --git a/grub-core/osdep/linux/ofpath.c b/grub-core/osdep/linux/ofpath.c
+> index a79682a..de51c57 100644
+> --- a/grub-core/osdep/linux/ofpath.c
+> +++ b/grub-core/osdep/linux/ofpath.c
+...
+> @@ -444,6 +525,111 @@ of_path_of_scsi(const char *sys_devname __attribute__((unused)), const char *dev
+>      }
+>    else
+>      {
+> +#ifdef __sparc__
+> +      int vendor = 0, device_id = 0;
+> +      check_hba_identifiers(sysfs_path, &vendor, &device_id);
+> +
+> +      if (vendor == 0x1000) /* LSI Logic Vendor ID */
+> +        {
+> +           /* Over time different OF addressing schemes have been supported */
+> +           /* There is no generic addressing scheme that works across */
+> +           /* every HBA */
+> +          switch (device_id)
+> +            {
+> +            case 0x30: /* Rhea, Jasper 320, LSI53C1020/1030 */
+> +            case 0x50: /* SAS-1068E                         */
+> +            case 0x56: /* SAS-1064E                         */
+> +            case 0x58: /* Pandora SAS-1068E                 */
+> +            case 0x5d: /* Aspen, Invader, LSI SAS-3108      */
+> +            case 0x79: /* Niwot, SAS 2108                   */
 
---7JfCtLOvnd9MIVvH
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-
-On Sat, Feb 13, 2016 at 10:29:58AM +0300, Andrei Borzenkov wrote:
-> 12.05.2015 18:22, Michael Chang =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
-> > On Tue, May 12, 2015 at 02:57:00PM +0300, Andrei Borzenkov wrote:
-> >> =D0=92 Tue, 12 May 2015 18:52:22 +0800
-> >> Michael Chang <mchang@suse.com> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
-> >>
-> >>> On Fri, May 08, 2015 at 09:53:41PM +0300, Andrei Borzenkov wrote:
-> >>>> There are two main applications.
-> >>>>
-> >>>> 1. Omit install device to create generic image intended for chainloa=
-ding
-> >>>> from other master loader. Such image can be put on any device (or fi=
-le
-> >>>> system) and will still be able to find its $root. Currently even with
-> >>>> --no-bootsector grub-install optimizes image by skipping UUID search=
- if
-> >>>> possible.
-> >>>>
-> >>
-> >> Actually I think it is useful for all platforms.
-> >=20
-> > As it works across all platform, os-prober should consider chanloading
-> > core images if possible rather than digging into grub configs. Is there
-> > any plan for that ?
-> >=20
->=20
-> At least on EFI it is not possible to chainload GRUB from /boot until it
-
-I'm skeptical to this. From what I know it's possible because grub's efi
-chainloader reads efi image via it's own filesystem support, so that it
-did not limited by what firmware could offer. And LoadImage can accept
-SourceBuffer as an option to pass the pointer of loaded image buffer
-directly.
-
-Honestly I didn't really test it, but glancing at the source code it
-sounds promoising to work to me.
-
-Thanks,
-Michael
-
-> supports multiboot; and even then it will be multiboot2, so it means
-> separate commands. We have enough issues with efi-specific linux loaders =
-:(
->=20
->=20
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
-
---7JfCtLOvnd9MIVvH
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: Digital signature
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v2
-
-iQEcBAEBAgAGBQJWwqFxAAoJECE79XLnP4Ran5cIAM625FdFtg8VTGeB/KqEhMyo
-mGERJhhdpBrjoCpCVroF7TGOjjGWYRpURVDrX08Vmm3bXdr556ufCABzcicEKwsT
-P//4QjZ+f1JjP7S+0+mVKdzf/XwGiVRrYPq6F5IUNZcMQAnduFCRT76sPOVWKgbQ
-zBDf17RvX2B2IxRFm1pklw+jhRceX2ZeiTn5Rnjd3pyFdams/GVSH7zHjBs35Wfv
-NSqxj4CTASwZ1klIB6ad+CK3sDyY4dBceJ6A8/2flwAubhIyLlsql3EEeStppZiD
-vpndgtBOSlgqHlrZZLn/dfW2u+1hg0ZwPrI9prGiL0P10f4ajrYM08YrnAxdRT8=
-=mPFM
------END PGP SIGNATURE-----
-
---7JfCtLOvnd9MIVvH--
+That really does not scale. Can we enumerate device aliases and take
+diskN and cdromN? So that we do not need to duplicate OBP logic?
 
