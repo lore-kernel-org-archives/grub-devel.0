@@ -1,57 +1,59 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aVaoa-00062A-3c
-	for mharc-grub-devel@gnu.org; Tue, 16 Feb 2016 03:16:56 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:53295)
+	id 1aViGo-0003QY-V5
+	for mharc-grub-devel@gnu.org; Tue, 16 Feb 2016 11:14:34 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:36264)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1aVaoX-00061P-ND
-	for grub-devel@gnu.org; Tue, 16 Feb 2016 03:16:54 -0500
+	(envelope-from <prvs=185456089c=jbacik@fb.com>) id 1aViGn-0003QN-05
+	for grub-devel@gnu.org; Tue, 16 Feb 2016 11:14:33 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1aVaoW-0007aJ-M8
-	for grub-devel@gnu.org; Tue, 16 Feb 2016 03:16:53 -0500
-Received: from mail-ig0-x230.google.com ([2607:f8b0:4001:c05::230]:34810)
+	(envelope-from <prvs=185456089c=jbacik@fb.com>) id 1aViGj-0001gH-Q8
+	for grub-devel@gnu.org; Tue, 16 Feb 2016 11:14:32 -0500
+Received: from mx0b-00082601.pphosted.com ([67.231.153.30]:9792)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1aVaoW-0007aB-IN
-	for grub-devel@gnu.org; Tue, 16 Feb 2016 03:16:52 -0500
-Received: by mail-ig0-x230.google.com with SMTP id g6so25819456igt.1
-	for <grub-devel@gnu.org>; Tue, 16 Feb 2016 00:16:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:cc:content-type;
-	bh=qbttxdVeRQm6dts7UkFvAUTmM4nTqrf8ILFi97aBME0=;
-	b=YdhVp3UTgDEY+5J3ND/JxQ3giWdyzv4KrhUgNag7WcSjFb/NYNLx2DlTFWHomleQqI
-	S2A/G60DCiu8QZSN84RiUNVMLQhevELuv2rwNqlTC+QL53TeUGr03lw/VKnAJyXALQNN
-	owR5ycHTBWMYdgTikj+hApzp7+8wyykL7nBcwqG8ppYZtjbuBcvSSCEeWQ96DQcc7pDh
-	obNx5VAvnjLCEiy+TLdMaiLh35yfeYvWCSpg809o52wlD3AyY+FGi4n+Vmk08KuVGxo7
-	tXuTfSn6otKuwwue6uhaFDJaLzWm1C5jZyjMGtlN+cHB2YXrHbwBfRe8MUJEdqU6v3+3
-	yEOw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20130820;
-	h=x-gm-message-state:mime-version:in-reply-to:references:date
-	:message-id:subject:from:to:cc:content-type;
-	bh=qbttxdVeRQm6dts7UkFvAUTmM4nTqrf8ILFi97aBME0=;
-	b=Wbzc4iinmn/csmy4ryjA+eAvgO4vHcd969lXUdbRXFCEV3CiGAoBygYdfZd0ILKI4O
-	aw2HCIIzkvKO2a1revFezSdiQI3X1LW2eU8yAMmFvD37OFn5PxINcN42ggx5IzgU9si5
-	Jb7Sx8mP1d5YWAmG7wZ3jJadKqmZjEBelHqjtksRqC9BXx8ttylreZV7HD9SKbfxK5jl
-	Xu1Hu7vfnWdi4K1/D/vdY95nDNrpwqqHBG23UZwZL9xs4+qEo7zIgdrecQ53zZYmFP/R
-	9Bn/Ze8EsVBKRAWqN8Vb04bgbmvly39QivqxRRQ6/3NLG4yTaFcCvLx+Tb3Vn0fGGOqN
-	tvcQ==
-X-Gm-Message-State: AG10YOTWAIMRrilDGlKcQYgFfxrhT3Nue1M9v/b+Zq6LNwLs5zo7jSaar6pNU8pEAVhAQ4WBUSubwc+DvILZdw==
+	(envelope-from <prvs=185456089c=jbacik@fb.com>) id 1aViGj-0001fn-KU
+	for grub-devel@gnu.org; Tue, 16 Feb 2016 11:14:29 -0500
+Received: from pps.filterd (m0001255.ppops.net [127.0.0.1])
+	by mx0b-00082601.pphosted.com (8.15.0.59/8.15.0.59) with SMTP id
+	u1GG7NXs010988; Tue, 16 Feb 2016 08:14:25 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=fb.com;
+	h=subject : to : references
+	: from : message-id : date : mime-version : in-reply-to : content-type
+	: content-transfer-encoding; s=facebook;
+	bh=NEKVhz5GC3x0YuudDzCw7Zh2mEUMDKQUv1S9pTYpKCg=;
+	b=p1Jx8bMFDxtBupT/Q80w4iw5cPJtq/AXLNnAdV1FjydV6xNH3ChIXainJziM6O09tGg1
+	eehOrrUrVQHb5Nhqzij/Mqisc71X8NVE+G+EoSYUvA+1wocidRVLuKxuEsMxKUgOH114
+	KKRST+5YlVWZImZNv5Y+5qA3ObgvQXpfSpI= 
+Received: from mail.thefacebook.com ([199.201.64.23])
+	by mx0b-00082601.pphosted.com with ESMTP id 21216btb3u-12
+	(version=TLSv1/SSLv3 cipher=AES128-SHA bits=128 verify=NOT);
+	Tue, 16 Feb 2016 08:14:25 -0800
+Received: from localhost.localdomain (192.168.54.13) by mail.thefacebook.com
+	(192.168.16.16) with Microsoft SMTP Server (TLS) id 14.3.248.2;
+	Tue, 16 Feb 2016 08:13:21 -0800
+Subject: Re: [PATCH 05/14] net: don't free uninitialized sockets in dns
+To: Andrei Borzenkov <arvidjaar@gmail.com>, The development of GNU GRUB
+	<grub-devel@gnu.org>, <kernel-team@fb.com>
+References: <1455139268-3241273-1-git-send-email-jbacik@fb.com>
+	<1455139268-3241273-6-git-send-email-jbacik@fb.com>
+	<56BF6F19.8030609@gmail.com>
+From: Josef Bacik <jbacik@fb.com>
+Message-ID: <56C34A9F.3010005@fb.com>
+Date: Tue, 16 Feb 2016 11:13:19 -0500
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
+	Thunderbird/38.4.0
 MIME-Version: 1.0
-X-Received: by 10.50.55.38 with SMTP id o6mr7174093igp.82.1455610611834; Tue,
-	16 Feb 2016 00:16:51 -0800 (PST)
-Received: by 10.107.141.71 with HTTP; Tue, 16 Feb 2016 00:16:51 -0800 (PST)
-In-Reply-To: <1455563481-87543-1-git-send-email-eric.snowberg@oracle.com>
-References: <1455563481-87543-1-git-send-email-eric.snowberg@oracle.com>
-Date: Tue, 16 Feb 2016 11:16:51 +0300
-Message-ID: <CAA91j0X3aN0=12Zyx_NTCbFGKLbJPwo54Bg4sQeSTh8XieDz-g@mail.gmail.com>
-Subject: Re: [PATCH] sparc64: fix OF path names for sun4v systems
-From: Andrei Borzenkov <arvidjaar@gmail.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2607:f8b0:4001:c05::230
-Cc: Eric Snowberg <eric.snowberg@oracle.com>,
-	Daniel Kiper <daniel.kiper@oracle.com>
+In-Reply-To: <56BF6F19.8030609@gmail.com>
+Content-Type: text/plain; charset="utf-8"; format=flowed
+X-Originating-IP: [192.168.54.13]
+X-Proofpoint-Spam-Reason: safe
+X-FB-Internal: Safe
+X-Proofpoint-Virus-Version: vendor=fsecure engine=2.50.10432:, ,
+	definitions=2016-02-16_08:, , signatures=0
+Content-Transfer-Encoding: quoted-printable
+X-MIME-Autoconverted: from 8bit to quoted-printable by
+	mx0b-00082601.pphosted.com id u1GG7NXs010988
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic]
+X-Received-From: 67.231.153.30
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -64,47 +66,22 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 16 Feb 2016 08:16:54 -0000
+X-List-Received-Date: Tue, 16 Feb 2016 16:14:34 -0000
 
-On Mon, Feb 15, 2016 at 10:11 PM, Eric Snowberg
-<eric.snowberg@oracle.com> wrote:
-> Fix the open firmware path property for sun4v SPARC systems. These
-> platforms do not have a /sas/ within their path.  Over time
-> different OF addressing schemes have been supported. There
-> is no generic addressing scheme that works across every HBA.
+On 02/13/2016 12:59 PM, Andrei Borzenkov wrote:
+> 11.02.2016 00:20, Josef Bacik =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
+>> If we cannot open a connection to our dns server we will have NULL soc=
+kets in
+>> our array, so don't do the cleanup on any sockets that didn't get crea=
+ted.
+>>
 >
-> Signed-off-by: Eric Snowberg <eric.snowberg@oracle.com>
-> ---
->  grub-core/osdep/linux/ofpath.c |  192 +++++++++++++++++++++++++++++++++++++++-
->  1 files changed, 190 insertions(+), 2 deletions(-)
+> Was not it already fixed by
 >
-> diff --git a/grub-core/osdep/linux/ofpath.c b/grub-core/osdep/linux/ofpath.c
-> index a79682a..de51c57 100644
-> --- a/grub-core/osdep/linux/ofpath.c
-> +++ b/grub-core/osdep/linux/ofpath.c
-...
-> @@ -444,6 +525,111 @@ of_path_of_scsi(const char *sys_devname __attribute__((unused)), const char *dev
->      }
->    else
->      {
-> +#ifdef __sparc__
-> +      int vendor = 0, device_id = 0;
-> +      check_hba_identifiers(sysfs_path, &vendor, &device_id);
-> +
-> +      if (vendor == 0x1000) /* LSI Logic Vendor ID */
-> +        {
-> +           /* Over time different OF addressing schemes have been supported */
-> +           /* There is no generic addressing scheme that works across */
-> +           /* every HBA */
-> +          switch (device_id)
-> +            {
-> +            case 0x30: /* Rhea, Jasper 320, LSI53C1020/1030 */
-> +            case 0x50: /* SAS-1068E                         */
-> +            case 0x56: /* SAS-1064E                         */
-> +            case 0x58: /* Pandora SAS-1068E                 */
-> +            case 0x5d: /* Aspen, Invader, LSI SAS-3108      */
-> +            case 0x79: /* Niwot, SAS 2108                   */
 
-That really does not scale. Can we enumerate device aliases and take
-diskN and cdromN? So that we do not need to duplicate OBP logic?
+Yes it was, sorry about that, I rebased without thinking.  I'll drop=20
+this one.
+
+Josef
+
 
