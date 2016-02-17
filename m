@@ -1,30 +1,27 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aW5lf-0004As-M6
-	for mharc-grub-devel@gnu.org; Wed, 17 Feb 2016 12:19:59 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:38779)
+	id 1aW5lh-0004ED-A0
+	for mharc-grub-devel@gnu.org; Wed, 17 Feb 2016 12:20:01 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:38776)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1aW5lY-0003wR-Qy
+	(envelope-from <jgross@suse.com>) id 1aW5lY-0003wL-Pq
 	for grub-devel@gnu.org; Wed, 17 Feb 2016 12:19:54 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1aW5lW-0003lZ-1X
+	(envelope-from <jgross@suse.com>) id 1aW5lU-0003kH-Lu
 	for grub-devel@gnu.org; Wed, 17 Feb 2016 12:19:52 -0500
-Received: from mx2.suse.de ([195.135.220.15]:35320)
+Received: from mx2.suse.de ([195.135.220.15]:35255)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1aW5lV-0003ko-N4
-	for grub-devel@gnu.org; Wed, 17 Feb 2016 12:19:49 -0500
+	(envelope-from <jgross@suse.com>) id 1aW5lU-0003jt-Fy
+	for grub-devel@gnu.org; Wed, 17 Feb 2016 12:19:48 -0500
 X-Virus-Scanned: by amavisd-new at test-mx.suse.de
 Received: from relay1.suse.de (charybdis-ext.suse.de [195.135.220.254])
-	by mx2.suse.de (Postfix) with ESMTP id B1FFEAD88;
-	Wed, 17 Feb 2016 17:19:48 +0000 (UTC)
+	by mx2.suse.de (Postfix) with ESMTP id 3AB91ACB0;
+	Wed, 17 Feb 2016 17:19:46 +0000 (UTC)
 From: Juergen Gross <jgross@suse.com>
 To: grub-devel@gnu.org
-Subject: [PATCH v3 10/10] xen: add capability to load p2m list outside of
-	kernel mapping
-Date: Wed, 17 Feb 2016 18:19:37 +0100
-Message-Id: <1455729577-23702-11-git-send-email-jgross@suse.com>
+Subject: [PATCH v3 00/10] grub-xen: support booting huge pv-domains
+Date: Wed, 17 Feb 2016 18:19:27 +0100
+Message-Id: <1455729577-23702-1-git-send-email-jgross@suse.com>
 X-Mailer: git-send-email 2.6.2
-In-Reply-To: <1455729577-23702-1-git-send-email-jgross@suse.com>
-References: <1455729577-23702-1-git-send-email-jgross@suse.com>
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x (no
 	timestamps) [generic]
 X-Received-From: 195.135.220.15
@@ -42,144 +39,65 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 17 Feb 2016 17:19:55 -0000
+X-List-Received-Date: Wed, 17 Feb 2016 17:19:54 -0000
 
-Modern pvops linux kernels support a p2m list not covered by the
-kernel mapping. This capability is flagged by an elf-note specifying
-the virtual address the kernel is expecting the p2m list to be mapped
-to.
+The Xen hypervisor supports starting a dom0 with large memory (up to
+the TB range) by not including the initrd and p2m list in the initial
+kernel mapping. Especially the p2m list can grow larger than the
+available virtual space in the initial mapping.
 
-In case the elf-note is set by the kernel don't place the p2m list
-into the kernel mapping, but map it to the given address. This will
-allow to support domains with larger memory, as the kernel mapping is
-limited to 2GB and a domain with huge memory in the TB range will have
-a p2m list larger than this.
+The started kernel is indicating the support of each feature via
+elf notes.
 
-Signed-off-by: Juergen Gross <jgross@suse.com>
----
- grub-core/loader/i386/xen.c        | 53 +++++++++++++++++++++++++++++++-------
- grub-core/loader/i386/xen_fileXX.c |  4 +++
- include/grub/xen_file.h            |  2 ++
- 3 files changed, 50 insertions(+), 9 deletions(-)
+This series enables grub-xen to do the same as the hypervisor.
 
-diff --git a/grub-core/loader/i386/xen.c b/grub-core/loader/i386/xen.c
-index c514637..5b9bcd7 100644
---- a/grub-core/loader/i386/xen.c
-+++ b/grub-core/loader/i386/xen.c
-@@ -316,21 +316,47 @@ static grub_err_t
- grub_xen_p2m_alloc (void)
- {
-   grub_relocator_chunk_t ch;
--  grub_size_t p2msize;
-+  grub_size_t p2msize, p2malloc;
-   grub_err_t err;
-+  struct grub_xen_mapping *map;
-+
-+  map = xen_state.mappings + xen_state.n_mappings;
-+  p2msize = ALIGN_UP (sizeof (grub_xen_mfn_t) *
-+		      grub_xen_start_page_addr->nr_pages, PAGE_SIZE);
-+  if (xen_state.xen_inf.has_p2m_base)
-+    {
-+      err = get_pgtable_size (xen_state.xen_inf.p2m_base,
-+			      xen_state.xen_inf.p2m_base + p2msize,
-+			      (xen_state.max_addr + p2msize) >> PAGE_SHIFT);
-+      if (err)
-+	return err;
-+
-+      map->area.pfn_start = xen_state.max_addr >> PAGE_SHIFT;
-+      p2malloc = p2msize + page2offset (map->area.n_pt_pages);
-+      xen_state.n_mappings++;
-+      xen_state.next_start.mfn_list = xen_state.xen_inf.p2m_base;
-+      xen_state.next_start.first_p2m_pfn = map->area.pfn_start;
-+      xen_state.next_start.nr_p2m_frames = p2malloc >> PAGE_SHIFT;
-+    }
-+  else
-+    {
-+      xen_state.next_start.mfn_list =
-+	xen_state.max_addr + xen_state.xen_inf.virt_base;
-+      p2malloc = p2msize;
-+    }
- 
-   xen_state.state.mfn_list = xen_state.max_addr;
--  xen_state.next_start.mfn_list =
--    xen_state.max_addr + xen_state.xen_inf.virt_base;
--  p2msize = sizeof (grub_xen_mfn_t) * grub_xen_start_page_addr->nr_pages;
-   err = grub_relocator_alloc_chunk_addr (xen_state.relocator, &ch,
--					 xen_state.max_addr, p2msize);
-+					 xen_state.max_addr, p2malloc);
-   if (err)
-     return err;
-   xen_state.virt_mfn_list = get_virtual_current_address (ch);
-+  if (xen_state.xen_inf.has_p2m_base)
-+    map->where = (grub_uint64_t *) xen_state.virt_mfn_list +
-+		 p2msize / sizeof (grub_uint64_t);
-   grub_memcpy (xen_state.virt_mfn_list,
- 	       (void *) grub_xen_start_page_addr->mfn_list, p2msize);
--  xen_state.max_addr = ALIGN_UP (xen_state.max_addr + p2msize, PAGE_SIZE);
-+  xen_state.max_addr += p2malloc;
- 
-   return GRUB_ERR_NONE;
- }
-@@ -445,9 +471,12 @@ grub_xen_alloc_end (void)
-     return GRUB_ERR_NONE;
-   xen_state.alloc_end_called = 1;
- 
--  err = grub_xen_p2m_alloc ();
--  if (err)
--    return err;
-+  if (!xen_state.xen_inf.has_p2m_base)
-+    {
-+      err = grub_xen_p2m_alloc ();
-+      if (err)
-+	return err;
-+    }
-   err = grub_xen_special_alloc ();
-   if (err)
-     return err;
-@@ -472,6 +501,12 @@ grub_xen_boot (void)
-   err = grub_xen_alloc_end ();
-   if (err)
-     return err;
-+  if (xen_state.xen_inf.has_p2m_base)
-+    {
-+      err = grub_xen_p2m_alloc ();
-+      if (err)
-+	return err;
-+    }
- 
-   err = set_mfns (xen_state.console_pfn);
-   if (err)
-diff --git a/grub-core/loader/i386/xen_fileXX.c b/grub-core/loader/i386/xen_fileXX.c
-index d68634d..c92b807 100644
---- a/grub-core/loader/i386/xen_fileXX.c
-+++ b/grub-core/loader/i386/xen_fileXX.c
-@@ -259,6 +259,10 @@ parse_note (grub_elf_t elf, struct grub_xen_file_info *xi,
- 					  descsz == 2 ? 2 : 3) == 0)
- 	    xi->arch = GRUB_XEN_FILE_I386;
- 	  break;
-+	case XEN_ELFNOTE_INIT_P2M:
-+	  xi->p2m_base = grub_le_to_cpu_addr (*(Elf_Addr *) desc);
-+	  xi->has_p2m_base = 1;
-+	  break;
- 	case XEN_ELFNOTE_MOD_START_PFN:
- 	  xi->unmapped_initrd = !!grub_le_to_cpu32(*(grub_uint32_t *) desc);
- 	  break;
-diff --git a/include/grub/xen_file.h b/include/grub/xen_file.h
-index ed749fa..6587999 100644
---- a/include/grub/xen_file.h
-+++ b/include/grub/xen_file.h
-@@ -32,9 +32,11 @@ struct grub_xen_file_info
-   grub_uint64_t entry_point;
-   grub_uint64_t hypercall_page;
-   grub_uint64_t paddr_offset;
-+  grub_uint64_t p2m_base;
-   int has_hypercall_page;
-   int has_note;
-   int has_xen_guest;
-+  int has_p2m_base;
-   int extended_cr3;
-   int unmapped_initrd;
-   enum
+Tested with:
+- 32 bit domU (kernel not supporting unmapped initrd)
+- 32 bit domU (kernel supporting unmapped initrd)
+- 1 GB 64 bit domU (kernel supporting unmapped initrd, not p2m)
+- 1 GB 64 bit domU (kernel supporting unmapped initrd and p2m)
+- 900GB 64 bit domU (kernel supporting unmapped initrd and p2m)
+
+Changes in V3:
+- added new patch 1 (free memory in case of error) as requested by
+  Daniel Kiper
+- added new patch 2 (avoid global variables) as requested by Daniel Kiper
+- added new patch 3 (use constants for elf notes) as requested by Daniel Kiper
+- added new patch 4 (sync with new Xen headers) in order to use constants
+  in assembly code
+- modified patch 9 (was patch 5) to use constants instead of numbers and
+  added lots of comments to assembly code as requested by Daniel Kiper
+
+Changes in V2:
+- rebased patch 5 to current master
+
+Juergen Gross (10):
+  xen: make xen loader callable multiple times
+  xen: reduce number of global variables in xen loader
+  xen: add elfnote.h to avoid using numbers instead of constants
+  xen: synchronize xen header
+  xen: factor out p2m list allocation into separate function
+  xen: factor out allocation of special pages into separate function
+  xen: factor out allocation of page tables into separate function
+  xen: add capability to load initrd outside of initial mapping
+  xen: modify page table construction
+  xen: add capability to load p2m list outside of kernel mapping
+
+ grub-core/lib/i386/xen/relocator.S   |  87 ++--
+ grub-core/lib/x86_64/xen/relocator.S | 134 +++---
+ grub-core/lib/xen/relocator.c        |  25 +-
+ grub-core/loader/i386/xen.c          | 778 +++++++++++++++++++++++------------
+ grub-core/loader/i386/xen_fileXX.c   |  43 +-
+ include/grub/i386/memory.h           |   7 +
+ include/grub/xen/relocator.h         |   6 +-
+ include/grub/xen_file.h              |   3 +
+ include/xen/arch-x86/xen-x86_32.h    |  22 +-
+ include/xen/arch-x86/xen-x86_64.h    |   8 +-
+ include/xen/elfnote.h                | 281 +++++++++++++
+ include/xen/xen.h                    | 125 ++++--
+ 12 files changed, 1070 insertions(+), 449 deletions(-)
+ create mode 100644 include/xen/elfnote.h
+
 -- 
 2.6.2
 
