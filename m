@@ -1,66 +1,35 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aW5ZF-0007Qr-Kf
-	for mharc-grub-devel@gnu.org; Wed, 17 Feb 2016 12:07:09 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:35058)
+	id 1aW5lc-00042u-0A
+	for mharc-grub-devel@gnu.org; Wed, 17 Feb 2016 12:19:56 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:38778)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1aW5ZA-0007Qe-8n
-	for grub-devel@gnu.org; Wed, 17 Feb 2016 12:07:08 -0500
+	(envelope-from <jgross@suse.com>) id 1aW5lY-0003wQ-Q9
+	for grub-devel@gnu.org; Wed, 17 Feb 2016 12:19:54 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1aW5Z9-0000AB-5v
-	for grub-devel@gnu.org; Wed, 17 Feb 2016 12:07:04 -0500
-Received: from mail-wm0-x22f.google.com ([2a00:1450:400c:c09::22f]:36456)
+	(envelope-from <jgross@suse.com>) id 1aW5lV-0003kx-IH
+	for grub-devel@gnu.org; Wed, 17 Feb 2016 12:19:52 -0500
+Received: from mx2.suse.de ([195.135.220.15]:35312)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1aW5Z8-00009w-UT
-	for grub-devel@gnu.org; Wed, 17 Feb 2016 12:07:03 -0500
-Received: by mail-wm0-x22f.google.com with SMTP id g62so170976249wme.1
-	for <grub-devel@gnu.org>; Wed, 17 Feb 2016 09:07:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=subject:to:references:from:message-id:date:user-agent:mime-version
-	:in-reply-to:content-type;
-	bh=Y1RlKA4E7Sf+PlY5v3DzNdicot5qkWL/UGPKkGzYB6U=;
-	b=gde1+nEmAaXKjJygZb18X4uIivfi3g+fTiGzYRerqcddBB7h6W2j7ttEcaaqKofEgF
-	LGNt655WsvXM2o9KX71y1ptp2lQXyaPd4j4yG0uvTw++t/d3NxnXKYfma59ceeUV1BAa
-	L1WhnhhI4A+MrEweci5t8IpsdrzdeL9sEENvHj0cT8CPdwe/YUn0hlrRPpFoSeswidue
-	1VJenn0+EVlrAtVHrKLvgCBkRt/rdVvbSH41ZFYXyCUUziXTgjRUvVc0qiBt90Ll4ScU
-	SKNgUbOZ9LBLjmQ6936MaHVXlXom9e/MN+asZIdMcpcxANxXeeX1zl/MRFCdPoCRi6LA
-	9qTg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20130820;
-	h=x-gm-message-state:subject:to:references:from:message-id:date
-	:user-agent:mime-version:in-reply-to:content-type;
-	bh=Y1RlKA4E7Sf+PlY5v3DzNdicot5qkWL/UGPKkGzYB6U=;
-	b=X1WyqTJXKwhDSwyJFVZZj/6+lubOGue/6NER5edleheeZzV8H4JgF3eVS0yKWlAIgl
-	HbgjnjuyI/rXJOl1/na0SGWWM7FY1WJaXh4shdpAP/yDqVbJFtL76DgXnWvr8cKDmlXK
-	YiFSrePdxQm3AxEJTYflWEsB8L31w2XjKPQX7tK71QE+5aJWXZBCOioGGFk0mejVL4Sk
-	SX3+oN+I6vuZFKYWPVDXStPO9OJ3bSZhpFQ0+ap/kl3SzR9HRIT1sbgtE3WerOWvqHnW
-	CLUmrNXPuZXA4gjV4WpTwqzp7iSiXVz6zE/wZchKWmesPBj9L119BOG5XWlnxPrk+YkR
-	L08A==
-X-Gm-Message-State: AG10YOSiBOup9r97dLa6t0P7lK6u0+wDHti8qF5FW0x828fyyjePCWUH0KwyEikFTmkDnQ==
-X-Received: by 10.28.156.199 with SMTP id f190mr25751404wme.83.1455728822240; 
-	Wed, 17 Feb 2016 09:07:02 -0800 (PST)
-Received: from ?IPv6:2620:0:105f:fd00:a2a8:cdff:fe64:b3b5?
-	([2620:0:105f:fd00:a2a8:cdff:fe64:b3b5])
-	by smtp.gmail.com with ESMTPSA id
-	c136sm26279248wmd.3.2016.02.17.09.07.01 for <grub-devel@gnu.org>
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Wed, 17 Feb 2016 09:07:01 -0800 (PST)
-Subject: Re: Respect EFI block-io buffer alignment
-To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <20160217154825.GD1159@bivouac.eciton.net>
-	<56C49E90.3070307@gmail.com> <56C4A712.4090909@gmail.com>
-From: =?UTF-8?Q?Vladimir_'=cf=86-coder/phcoder'_Serbinenko?=
-	<phcoder@gmail.com>
-Message-ID: <56C4A8AE.8020302@gmail.com>
-Date: Wed, 17 Feb 2016 18:06:54 +0100
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
-	Icedove/38.6.0
-MIME-Version: 1.0
-In-Reply-To: <56C4A712.4090909@gmail.com>
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="MRmPKuW01I0SwsimOEaWBmqUHj0MVUPxl"
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2a00:1450:400c:c09::22f
+	(envelope-from <jgross@suse.com>) id 1aW5lV-0003kW-6w
+	for grub-devel@gnu.org; Wed, 17 Feb 2016 12:19:49 -0500
+X-Virus-Scanned: by amavisd-new at test-mx.suse.de
+Received: from relay2.suse.de (charybdis-ext.suse.de [195.135.220.254])
+	by mx2.suse.de (Postfix) with ESMTP id A9E2DAB9B;
+	Wed, 17 Feb 2016 17:19:47 +0000 (UTC)
+From: Juergen Gross <jgross@suse.com>
+To: grub-devel@gnu.org
+Subject: [PATCH v3 07/10] xen: factor out allocation of page tables into
+	separate function
+Date: Wed, 17 Feb 2016 18:19:34 +0100
+Message-Id: <1455729577-23702-8-git-send-email-jgross@suse.com>
+X-Mailer: git-send-email 2.6.2
+In-Reply-To: <1455729577-23702-1-git-send-email-jgross@suse.com>
+References: <1455729577-23702-1-git-send-email-jgross@suse.com>
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x (no
+	timestamps) [generic]
+X-Received-From: 195.135.220.15
+Cc: Juergen Gross <jgross@suse.com>, phcoder@gmail.com, daniel.kiper@oracle.com,
+	mchang@suse.com, xen-devel@lists.xen.org
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -73,70 +42,177 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 17 Feb 2016 17:07:08 -0000
+X-List-Received-Date: Wed, 17 Feb 2016 17:19:54 -0000
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---MRmPKuW01I0SwsimOEaWBmqUHj0MVUPxl
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Do the allocation of page tables in a separate function. This will
+allow to do the allocation at different times of the boot preparations
+depending on the features the kernel is supporting.
 
-On 17.02.2016 18:00, Andrei Borzenkov wrote:
-> 17.02.2016 19:23, Vladimir '=CF=86-coder/phcoder' Serbinenko =D0=BF=D0=B8=
-=D1=88=D0=B5=D1=82:
->> On 17.02.2016 16:48, Leif Lindholm wrote:
->>> This resolves a complete failure to access devices connected to the
->>> SATA port on the ARM ltd. Juno platform (apart from a violation of th=
-e
->>> UEFI block io protocol).
->>>
->>> The below is a bit of a hack, but I'd like some feedback on preferred=
+Signed-off-by: Juergen Gross <jgross@suse.com>
+---
+ grub-core/loader/i386/xen.c | 91 ++++++++++++++++++++++++++++-----------------
+ 1 file changed, 56 insertions(+), 35 deletions(-)
 
->>> solution before over(or under)engineering something.
->>>
->>> As far as I can tell, a struct_disk is only ever allocated in
->>> kern/disk.c, using grub_zalloc(). So the only reason for the horrid
->>> ifdefs is that there is no grub_memalign for EMU.
->>>
->>> Do I:
->>> - Keep the ifdefs?
->>> - Implement grub_memalign() for EMU?
->> You could insipire by grub_osdep_dl_memalign
->>> - Something else?
->>>
->> The code as-is will not work. Buf is passed from external call to
->> grub_disk_read and grub_disk_read tries to read in-place whenever
->> possible. There are 2 cases in current codebase when we need a special=
+diff --git a/grub-core/loader/i386/xen.c b/grub-core/loader/i386/xen.c
+index 69d0e65..3bcf4c8 100644
+--- a/grub-core/loader/i386/xen.c
++++ b/grub-core/loader/i386/xen.c
+@@ -51,6 +51,9 @@ struct xen_loader_state {
+   struct start_info *virt_start_info;
+   grub_xen_mfn_t console_pfn;
+   grub_uint64_t max_addr;
++  grub_uint64_t *virt_pgtable;
++  grub_uint64_t pgtbl_start;
++  grub_uint64_t pgtbl_end;
+   struct xen_multiboot_mod_list *module_info_page;
+   grub_uint64_t modules_target_start;
+   grub_size_t n_modules;
+@@ -110,17 +113,17 @@ get_pgtable_size (grub_uint64_t total_pages, grub_uint64_t virt_base)
+ 
+ static void
+ generate_page_table (grub_uint64_t *where, grub_uint64_t paging_start,
+-		     grub_uint64_t total_pages, grub_uint64_t virt_base,
+-		     grub_xen_mfn_t *mfn_list)
++		     grub_uint64_t paging_end, grub_uint64_t total_pages,
++		     grub_uint64_t virt_base, grub_xen_mfn_t *mfn_list)
+ {
+   if (!virt_base)
+-    total_pages++;
++    paging_end++;
+ 
+   grub_uint64_t lx[NUMBER_OF_LEVELS], lxs[NUMBER_OF_LEVELS];
+   grub_uint64_t nlx, nls, sz = 0;
+   int l;
+ 
+-  nlx = total_pages;
++  nlx = paging_end;
+   nls = virt_base >> PAGE_SHIFT;
+   for (l = 0; l < NUMBER_OF_LEVELS; l++)
+     {
+@@ -164,7 +167,7 @@ generate_page_table (grub_uint64_t *where, grub_uint64_t paging_start,
+   if (pr)
+     pg += POINTERS_PER_PAGE;
+ 
+-  for (j = 0; j < total_pages; j++)
++  for (j = 0; j < paging_end; j++)
+     {
+       if (j >= paging_start && j < lp)
+ 	pg[j + lxs[0]] = page2offset (mfn_list[j]) | 5;
+@@ -271,24 +274,12 @@ grub_xen_special_alloc (void)
+ }
+ 
+ static grub_err_t
+-grub_xen_boot (void)
++grub_xen_pt_alloc (void)
+ {
+   grub_relocator_chunk_t ch;
+   grub_err_t err;
+   grub_uint64_t nr_info_pages;
+   grub_uint64_t nr_pages, nr_pt_pages, nr_need_pages;
+-  struct gnttab_set_version gnttab_setver;
+-  grub_size_t i;
+-
+-  if (grub_xen_n_allocated_shared_pages)
+-    return grub_error (GRUB_ERR_BUG, "active grants");
+-
+-  err = grub_xen_p2m_alloc ();
+-  if (err)
+-    return err;
+-  err = grub_xen_special_alloc ();
+-  if (err)
+-    return err;
+ 
+   xen_state.next_start.pt_base =
+     xen_state.max_addr + xen_state.xen_inf.virt_base;
+@@ -309,31 +300,61 @@ grub_xen_boot (void)
+       nr_pages = nr_need_pages;
+     }
+ 
+-  grub_dprintf ("xen", "bootstrap domain %llx+%llx\n",
+-		(unsigned long long) xen_state.xen_inf.virt_base,
+-		(unsigned long long) page2offset (nr_pages));
+-
+   err = grub_relocator_alloc_chunk_addr (xen_state.relocator, &ch,
+ 					 xen_state.max_addr,
+ 					 page2offset (nr_pt_pages));
+   if (err)
+     return err;
+ 
+-  err = set_mfns (xen_state.console_pfn);
+-  if (err)
+-    return err;
+-
+-  generate_page_table (get_virtual_current_address (ch),
+-		       xen_state.max_addr >> PAGE_SHIFT, nr_pages,
+-		       xen_state.xen_inf.virt_base, xen_state.virt_mfn_list);
+-
++  xen_state.virt_pgtable = get_virtual_current_address (ch);
++  xen_state.pgtbl_start = xen_state.max_addr >> PAGE_SHIFT;
+   xen_state.max_addr += page2offset (nr_pt_pages);
+   xen_state.state.stack =
+     xen_state.max_addr + STACK_SIZE + xen_state.xen_inf.virt_base;
+-  xen_state.state.entry_point = xen_state.xen_inf.entry_point;
+-
+-  xen_state.next_start.nr_pt_frames = nr_pt_pages;
+   xen_state.state.paging_size = nr_pt_pages;
++  xen_state.next_start.nr_pt_frames = nr_pt_pages;
++  xen_state.max_addr = page2offset (nr_pages);
++  xen_state.pgtbl_end = nr_pages;
++
++  return GRUB_ERR_NONE;
++}
++
++static grub_err_t
++grub_xen_boot (void)
++{
++  grub_err_t err;
++  grub_uint64_t nr_pages;
++  struct gnttab_set_version gnttab_setver;
++  grub_size_t i;
++
++  if (grub_xen_n_allocated_shared_pages)
++    return grub_error (GRUB_ERR_BUG, "active grants");
++
++  err = grub_xen_p2m_alloc ();
++  if (err)
++    return err;
++  err = grub_xen_special_alloc ();
++  if (err)
++    return err;
++  err = grub_xen_pt_alloc ();
++  if (err)
++    return err;
++
++  err = set_mfns (xen_state.console_pfn);
++  if (err)
++    return err;
++
++  nr_pages = xen_state.max_addr >> PAGE_SHIFT;
++
++  grub_dprintf ("xen", "bootstrap domain %llx+%llx\n",
++		(unsigned long long) xen_state.xen_inf.virt_base,
++		(unsigned long long) page2offset (nr_pages));
++
++  generate_page_table (xen_state.virt_pgtable, xen_state.pgtbl_start,
++		       xen_state.pgtbl_end, nr_pages,
++		       xen_state.xen_inf.virt_base, xen_state.virt_mfn_list);
++
++  xen_state.state.entry_point = xen_state.xen_inf.entry_point;
+ 
+   *xen_state.virt_start_info = xen_state.next_start;
+ 
+@@ -348,8 +369,8 @@ grub_xen_boot (void)
+   return grub_relocator_xen_boot (xen_state.relocator, xen_state.state, nr_pages,
+ 				  xen_state.xen_inf.virt_base <
+ 				  PAGE_SIZE ? page2offset (nr_pages) : 0,
+-				  nr_pages - 1,
+-				  page2offset (nr_pages - 1) +
++				  xen_state.pgtbl_end - 1,
++				  page2offset (xen_state.pgtbl_end - 1) +
+ 				  xen_state.xen_inf.virt_base);
+ }
+ 
+-- 
+2.6.2
 
->=20
-> It can be changed to read into cache and copy in buf instead of read
-> into buf and copy in cache.
->=20
-This is often not very good idea as you lose buffering as you split
-transactions. This was a reason GRUB2 was slower than GRUB Legacy on
-some systems until it was rewritten to current code.
->=20
->=20
->=20
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->=20
-
-
-
---MRmPKuW01I0SwsimOEaWBmqUHj0MVUPxl
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v2
-
-iF4EAREKAAYFAlbEqK4ACgkQmBXlbbo5nOs87AD/fB1NEhyDk0Q58DDltTwcB2bD
-sSMVNTSxS1P1432wEyQBAJzBQtVoYpKyj5/0PZ3t6o/WgVOSZvBL0QwAGj/uyQ4s
-=ubcB
------END PGP SIGNATURE-----
-
---MRmPKuW01I0SwsimOEaWBmqUHj0MVUPxl--
 
