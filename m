@@ -1,26 +1,27 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aW5ll-0004K5-B4
-	for mharc-grub-devel@gnu.org; Wed, 17 Feb 2016 12:20:05 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:38785)
+	id 1aW5ll-0004L5-O6
+	for mharc-grub-devel@gnu.org; Wed, 17 Feb 2016 12:20:06 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:38784)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1aW5lY-0003wc-S4
-	for grub-devel@gnu.org; Wed, 17 Feb 2016 12:19:57 -0500
+	(envelope-from <jgross@suse.com>) id 1aW5lY-0003wa-RX
+	for grub-devel@gnu.org; Wed, 17 Feb 2016 12:19:58 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1aW5lV-0003l6-KR
+	(envelope-from <jgross@suse.com>) id 1aW5lV-0003kr-H0
 	for grub-devel@gnu.org; Wed, 17 Feb 2016 12:19:52 -0500
-Received: from mx2.suse.de ([195.135.220.15]:35256)
+Received: from mx2.suse.de ([195.135.220.15]:35313)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1aW5lV-0003ju-8S
+	(envelope-from <jgross@suse.com>) id 1aW5lV-0003kV-74
 	for grub-devel@gnu.org; Wed, 17 Feb 2016 12:19:49 -0500
 X-Virus-Scanned: by amavisd-new at test-mx.suse.de
-Received: from relay2.suse.de (charybdis-ext.suse.de [195.135.220.254])
-	by mx2.suse.de (Postfix) with ESMTP id 3C012ACD3;
-	Wed, 17 Feb 2016 17:19:46 +0000 (UTC)
+Received: from relay1.suse.de (charybdis-ext.suse.de [195.135.220.254])
+	by mx2.suse.de (Postfix) with ESMTP id 31364AD8B;
+	Wed, 17 Feb 2016 17:19:48 +0000 (UTC)
 From: Juergen Gross <jgross@suse.com>
 To: grub-devel@gnu.org
-Subject: [PATCH v3 01/10] xen: make xen loader callable multiple times
-Date: Wed, 17 Feb 2016 18:19:28 +0100
-Message-Id: <1455729577-23702-2-git-send-email-jgross@suse.com>
+Subject: [PATCH v3 08/10] xen: add capability to load initrd outside of
+	initial mapping
+Date: Wed, 17 Feb 2016 18:19:35 +0100
+Message-Id: <1455729577-23702-9-git-send-email-jgross@suse.com>
 X-Mailer: git-send-email 2.6.2
 In-Reply-To: <1455729577-23702-1-git-send-email-jgross@suse.com>
 References: <1455729577-23702-1-git-send-email-jgross@suse.com>
@@ -41,153 +42,158 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 17 Feb 2016 17:19:58 -0000
+X-List-Received-Date: Wed, 17 Feb 2016 17:19:59 -0000
 
-The loader for xen paravirtualized environment isn't callable multiple
-times as it won't free any memory in case of failure.
+Modern pvops linux kernels support an initrd not covered by the initial
+mapping. This capability is flagged by an elf-note.
 
-Call grub_relocator_unload() as other modules do it before allocating
-a new relocator or when unloading the module.
+In case the elf-note is set by the kernel don't place the initrd into
+the initial mapping. This will allow to load larger initrds and/or
+support domains with larger memory, as the initial mapping is limited
+to 2GB and it is containing the p2m list.
 
 Signed-off-by: Juergen Gross <jgross@suse.com>
 ---
- grub-core/loader/i386/xen.c        | 28 +++++++++++++++++++---------
- grub-core/loader/i386/xen_fileXX.c | 17 +++++++++++------
- 2 files changed, 30 insertions(+), 15 deletions(-)
+ grub-core/loader/i386/xen.c        | 61 ++++++++++++++++++++++++++++++--------
+ grub-core/loader/i386/xen_fileXX.c |  3 ++
+ include/grub/xen_file.h            |  1 +
+ 3 files changed, 52 insertions(+), 13 deletions(-)
 
 diff --git a/grub-core/loader/i386/xen.c b/grub-core/loader/i386/xen.c
-index c4d9689..ff7c553 100644
+index 3bcf4c8..7ac74f6 100644
 --- a/grub-core/loader/i386/xen.c
 +++ b/grub-core/loader/i386/xen.c
-@@ -316,11 +316,23 @@ grub_xen_boot (void)
- 				  xen_inf.virt_base);
+@@ -58,6 +58,7 @@ struct xen_loader_state {
+   grub_uint64_t modules_target_start;
+   grub_size_t n_modules;
+   int loaded;
++  int alloc_end_called;
+ };
+ 
+ static struct xen_loader_state xen_state;
+@@ -320,6 +321,28 @@ grub_xen_pt_alloc (void)
  }
  
-+static void
-+grub_xen_reset (void)
+ static grub_err_t
++grub_xen_alloc_end (void)
 +{
-+  grub_memset (&next_start, 0, sizeof (next_start));
-+  xen_module_info_page = NULL;
-+  n_modules = 0;
++  grub_err_t err;
 +
-+  grub_relocator_unload (relocator);
-+  relocator = NULL;
-+  loaded = 0;
++  if (xen_state.alloc_end_called)
++    return GRUB_ERR_NONE;
++  xen_state.alloc_end_called = 1;
++
++  err = grub_xen_p2m_alloc ();
++  if (err)
++    return err;
++  err = grub_xen_special_alloc ();
++  if (err)
++    return err;
++  err = grub_xen_pt_alloc ();
++  if (err)
++    return err;
++
++  return GRUB_ERR_NONE;
 +}
 +
- static grub_err_t
- grub_xen_unload (void)
++static grub_err_t
+ grub_xen_boot (void)
  {
-+  grub_xen_reset ();
-   grub_dl_unref (my_mod);
--  loaded = 0;
-   return GRUB_ERR_NONE;
- }
+   grub_err_t err;
+@@ -330,13 +353,7 @@ grub_xen_boot (void)
+   if (grub_xen_n_allocated_shared_pages)
+     return grub_error (GRUB_ERR_BUG, "active grants");
  
-@@ -403,10 +415,7 @@ grub_cmd_xen (grub_command_t cmd __attribute__ ((unused)),
+-  err = grub_xen_p2m_alloc ();
+-  if (err)
+-    return err;
+-  err = grub_xen_special_alloc ();
+-  if (err)
+-    return err;
+-  err = grub_xen_pt_alloc ();
++  err = grub_xen_alloc_end ();
+   if (err)
+     return err;
  
-   grub_loader_unset ();
+@@ -609,6 +626,13 @@ grub_cmd_initrd (grub_command_t cmd __attribute__ ((unused)),
+       goto fail;
+     }
  
--  grub_memset (&next_start, 0, sizeof (next_start));
++  if (xen_state.xen_inf.unmapped_initrd)
++    {
++      err = grub_xen_alloc_end ();
++      if (err)
++	goto fail;
++    }
++
+   if (grub_initrd_init (argc, argv, &initrd_ctx))
+     goto fail;
+ 
+@@ -626,14 +650,24 @@ grub_cmd_initrd (grub_command_t cmd __attribute__ ((unused)),
+ 	goto fail;
+     }
+ 
+-  xen_state.next_start.mod_start =
+-    xen_state.max_addr + xen_state.xen_inf.virt_base;
+-  xen_state.next_start.mod_len = size;
 -
--  xen_module_info_page = NULL;
--  n_modules = 0;
-+  grub_xen_reset ();
+-  xen_state.max_addr = ALIGN_UP (xen_state.max_addr + size, PAGE_SIZE);
++  if (xen_state.xen_inf.unmapped_initrd)
++    {
++      xen_state.next_start.flags |= SIF_MOD_START_PFN;
++      xen_state.next_start.mod_start = xen_state.max_addr >> PAGE_SHIFT;
++      xen_state.next_start.mod_len = size;
++    }
++  else
++    {
++      xen_state.next_start.mod_start =
++	xen_state.max_addr + xen_state.xen_inf.virt_base;
++      xen_state.next_start.mod_len = size;
++    }
  
-   grub_create_loader_cmdline (argc - 1, argv + 1,
- 			      (char *) next_start.cmd_line,
-@@ -503,16 +512,17 @@ grub_cmd_xen (grub_command_t cmd __attribute__ ((unused)),
-   goto fail;
+   grub_dprintf ("xen", "Initrd, addr=0x%x, size=0x%x\n",
+-		(unsigned) xen_state.next_start.mod_start, (unsigned) size);
++		(unsigned) (xen_state.max_addr + xen_state.xen_inf.virt_base),
++		(unsigned) size);
++
++  xen_state.max_addr = ALIGN_UP (xen_state.max_addr + size, PAGE_SIZE);
  
  fail:
-+  err = grub_errno;
+   grub_initrd_close (&initrd_ctx);
+@@ -685,6 +719,7 @@ grub_cmd_module (grub_command_t cmd __attribute__ ((unused)),
  
-   if (elf)
-     grub_elf_close (elf);
-   else if (file)
-     grub_file_close (file);
- 
--  if (grub_errno != GRUB_ERR_NONE)
--    loaded = 0;
-+  if (err != GRUB_ERR_NONE)
-+    grub_xen_reset ();
- 
--  return grub_errno;
-+  return err;
- }
- 
- static grub_err_t
-@@ -552,7 +562,7 @@ grub_cmd_initrd (grub_command_t cmd __attribute__ ((unused)),
+   if (!xen_state.module_info_page)
      {
-       err = grub_relocator_alloc_chunk_addr (relocator, &ch, max_addr, size);
-       if (err)
--	return err;
-+	goto fail;
- 
-       if (grub_initrd_load (&initrd_ctx, argv,
- 			    get_virtual_current_address (ch)))
++      xen_state.xen_inf.unmapped_initrd = 0;
+       xen_state.n_modules = 0;
+       xen_state.max_addr = ALIGN_UP (xen_state.max_addr, PAGE_SIZE);
+       xen_state.modules_target_start = xen_state.max_addr;
 diff --git a/grub-core/loader/i386/xen_fileXX.c b/grub-core/loader/i386/xen_fileXX.c
-index 1ba5649..5475819 100644
+index 1f7f71d..d68634d 100644
 --- a/grub-core/loader/i386/xen_fileXX.c
 +++ b/grub-core/loader/i386/xen_fileXX.c
-@@ -35,7 +35,8 @@ parse_xen_guest (grub_elf_t elf, struct grub_xen_file_info *xi,
-   if (grub_file_read (elf->file, buf, sz) != (grub_ssize_t) sz)
-     {
-       if (grub_errno)
--	return grub_errno;
-+	goto out;
-+      grub_free (buf);
-       return grub_error (GRUB_ERR_BAD_OS, N_("premature end of file %s"),
- 			 elf->file->name);
-     }
-@@ -123,14 +124,14 @@ parse_xen_guest (grub_elf_t elf, struct grub_xen_file_info *xi,
- 	{
- 	  xi->virt_base = grub_strtoull (ptr + sizeof ("VIRT_BASE=") - 1, &ptr, 16);
- 	  if (grub_errno)
--	    return grub_errno;
-+	    goto out;
- 	  continue;
- 	}
-       if (grub_strncmp (ptr, "VIRT_ENTRY=", sizeof ("VIRT_ENTRY=") - 1) == 0)
- 	{
- 	  xi->entry_point = grub_strtoull (ptr + sizeof ("VIRT_ENTRY=") - 1, &ptr, 16);
- 	  if (grub_errno)
--	    return grub_errno;
-+	    goto out;
- 	  continue;
- 	}
-       if (grub_strncmp (ptr, "HYPERCALL_PAGE=", sizeof ("HYPERCALL_PAGE=") - 1) == 0)
-@@ -138,7 +139,7 @@ parse_xen_guest (grub_elf_t elf, struct grub_xen_file_info *xi,
- 	  xi->hypercall_page = grub_strtoull (ptr + sizeof ("HYPERCALL_PAGE=") - 1, &ptr, 16);
- 	  xi->has_hypercall_page = 1;
- 	  if (grub_errno)
--	    return grub_errno;
-+	    goto out;
- 	  continue;
- 	}
-       if (grub_strncmp (ptr, "ELF_PADDR_OFFSET=", sizeof ("ELF_PADDR_OFFSET=") - 1) == 0)
-@@ -146,7 +147,7 @@ parse_xen_guest (grub_elf_t elf, struct grub_xen_file_info *xi,
- 	  xi->paddr_offset = grub_strtoull (ptr + sizeof ("ELF_PADDR_OFFSET=") - 1, &ptr, 16);
- 	  has_paddr = 1;
- 	  if (grub_errno)
--	    return grub_errno;
-+	    goto out;
- 	  continue;
- 	}
-     }
-@@ -154,7 +155,11 @@ parse_xen_guest (grub_elf_t elf, struct grub_xen_file_info *xi,
-     xi->hypercall_page = (xi->hypercall_page << 12) + xi->virt_base;
-   if (!has_paddr)
-     xi->paddr_offset = xi->virt_base;
--  return GRUB_ERR_NONE;
-+
-+out:
-+  grub_free (buf);
-+
-+  return grub_errno;
- }
- 
- #pragma GCC diagnostic ignored "-Wcast-align"
+@@ -259,6 +259,9 @@ parse_note (grub_elf_t elf, struct grub_xen_file_info *xi,
+ 					  descsz == 2 ? 2 : 3) == 0)
+ 	    xi->arch = GRUB_XEN_FILE_I386;
+ 	  break;
++	case XEN_ELFNOTE_MOD_START_PFN:
++	  xi->unmapped_initrd = !!grub_le_to_cpu32(*(grub_uint32_t *) desc);
++	  break;
+ 	default:
+ 	  grub_dprintf ("xen", "unknown note type %d\n", nh->n_type);
+ 	  break;
+diff --git a/include/grub/xen_file.h b/include/grub/xen_file.h
+index 4b2ccba..ed749fa 100644
+--- a/include/grub/xen_file.h
++++ b/include/grub/xen_file.h
+@@ -36,6 +36,7 @@ struct grub_xen_file_info
+   int has_note;
+   int has_xen_guest;
+   int extended_cr3;
++  int unmapped_initrd;
+   enum
+   {
+     GRUB_XEN_FILE_I386 = 1,
 -- 
 2.6.2
 
