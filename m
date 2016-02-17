@@ -1,55 +1,55 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aW81r-0006b3-4t
-	for mharc-grub-devel@gnu.org; Wed, 17 Feb 2016 14:44:51 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:47411)
+	id 1aW8Z0-0006s9-Bt
+	for mharc-grub-devel@gnu.org; Wed, 17 Feb 2016 15:19:06 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:58384)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1aW81j-0006aO-TM
-	for grub-devel@gnu.org; Wed, 17 Feb 2016 14:44:49 -0500
+	(envelope-from <amdunn@google.com>) id 1aW8Yx-0006r3-Ta
+	for grub-devel@gnu.org; Wed, 17 Feb 2016 15:19:05 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1aW81g-0003i2-NE
-	for grub-devel@gnu.org; Wed, 17 Feb 2016 14:44:43 -0500
-Received: from mail-wm0-x22a.google.com ([2a00:1450:400c:c09::22a]:36576)
+	(envelope-from <amdunn@google.com>) id 1aW8Yw-0003ob-C2
+	for grub-devel@gnu.org; Wed, 17 Feb 2016 15:19:03 -0500
+Received: from mail-vk0-x22f.google.com ([2607:f8b0:400c:c05::22f]:34590)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1aW81g-0003hy-F6
-	for grub-devel@gnu.org; Wed, 17 Feb 2016 14:44:40 -0500
-Received: by mail-wm0-x22a.google.com with SMTP id g62so177741006wme.1
-	for <grub-devel@gnu.org>; Wed, 17 Feb 2016 11:44:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linaro.org; s=google;
-	h=from:to:cc:subject:date:message-id:in-reply-to:references;
-	bh=BhroKE3WchIT6fENOpUxNTD04kn+7CJMq/UsFeUOvgs=;
-	b=JoAMYluvnxxdPoqnzD7y+NWCnp3QGD0l9AfWPTC6xu2Ixnqm7l224ulFoqEYe+ndgV
-	AUDbPktb8YRBD4eLge6P7S2oGZPtRw2FTN1STWfzhY3RYXqS/w6QDs7g4WlVdEJVQD/m
-	9K0WbrijIOHdD9+DKjTpBjNkQivtUVNYFtq9k=
+	(envelope-from <amdunn@google.com>) id 1aW8Yw-0003oW-4f
+	for grub-devel@gnu.org; Wed, 17 Feb 2016 15:19:02 -0500
+Received: by mail-vk0-x22f.google.com with SMTP id e185so25344828vkb.1
+	for <grub-devel@gnu.org>; Wed, 17 Feb 2016 12:19:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=20120113;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-type; bh=KK8KcghC7FxA+532rJhev8DFBCNHI6spfq+jv86U9Ts=;
+	b=bkHVACl99Cl3oVDMkgnzT8Gfu089PhAwwpdlST7qvmK1nAFHoSAn3Mz7cnFda8IGys
+	LM0UWA50CiiHRQgFpN0p1llYUQnx3jCAOYDtjmtr2JyvgPVU+yZoveFEOamCtsUlLbBo
+	UsbU7VTa4RYlZMDn1bTIiEk3FzNokg26wd3jbXl/8KtrJ32PXkyvuhfv4xcglPgbICyh
+	L6MD+mQ6WVrW+Mzyq+yy8E0chnO6IPp1zGHQPROxbQo3BA/ptfnNx1nNF6SZdU8+HUMC
+	33AusCJgK/Bmvd+WrTxWsZWMkr+9bvD88tSJLg8UGgGaUVx1SgJpa4sMs8Wm4kcUjHG6
+	dAug==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20130820;
-	h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
-	:references;
-	bh=BhroKE3WchIT6fENOpUxNTD04kn+7CJMq/UsFeUOvgs=;
-	b=Z4b0S1Cy52GXSsav6vH2QjwGL5zk8VNH2rp0DeRld7iL+MaM3KXBoE9M21xMIeKxDQ
-	x/KYiKjJGuYso4TDSFGalPemJ57y637/SzlxRoQu4BB92d++0qexV7c24Tow21/SzCNE
-	1PpfcSykSARZ+E7gYxW0FWxHav9cxy96pSXP+UYdUHiNRqJBgmPfKg3JtXNFm8ZjYhP+
-	LY5XXqZwWwucgejPao7+Op1HCevJrg9er7G2rM8IXwHRmPYZefPNVM6vvbczjpwHsRGl
-	vJPQwOpHGPLfuaU8nuhCfTpcbwSutmmi9L/OTcWau5PKqZWHyzvuQajmdSoUljCSUjQm
-	dJYQ==
-X-Gm-Message-State: AG10YOQRi5W85G0IpCe94VJ+IyA93wvWv4GDtupbY2+Wg6PLwF4IG5cnR8EhvyU8sQOzkrDG
-X-Received: by 10.194.76.211 with SMTP id m19mr4314045wjw.113.1455738279601;
-	Wed, 17 Feb 2016 11:44:39 -0800 (PST)
-Received: from mohikan.mushroom.smurfnet.nu
-	(cpc92308-cmbg19-2-0-cust814.5-4.cable.virginm.net. [82.24.251.47])
-	by smtp.gmail.com with ESMTPSA id g1sm33174191wmc.0.2016.02.17.11.44.38
-	(version=TLS1_2 cipher=ECDHE-RSA-AES128-SHA bits=128/128);
-	Wed, 17 Feb 2016 11:44:38 -0800 (PST)
-From: Leif Lindholm <leif.lindholm@linaro.org>
-To: grub-devel@gnu.org
-Subject: [PATCH] efidisk: Respect block_io_protocol buffer alignment
-Date: Wed, 17 Feb 2016 19:44:34 +0000
-Message-Id: <1455738274-20469-1-git-send-email-leif.lindholm@linaro.org>
-X-Mailer: git-send-email 2.1.4
-In-Reply-To: <56C49E90.3070307@gmail.com>
-References: <56C49E90.3070307@gmail.com>
+	h=x-gm-message-state:mime-version:in-reply-to:references:date
+	:message-id:subject:from:to:content-type;
+	bh=KK8KcghC7FxA+532rJhev8DFBCNHI6spfq+jv86U9Ts=;
+	b=Lo6522FMsPkjjuYsYavENXLRhlmSpE1JgBWe+XikvZJbHhUeOVGcWUNyqn8Pp9zdTG
+	2Vv9ttrE08IP/pDzAy3O761Sut772tfsUVHMiZ276hLDirqyLvPciP+2XU7C4kyweOaB
+	n11D8CUghu1k/UhgWKrl3DnblezQcLR0O12qvxyH88IhwPxEfXNk/WrAzlS+TUIlIWYo
+	gcGvy+or9wU4o9xaHDIJBJ2IVxS9Y6RHgdLw0P32OPA3yswu3OBs+9ZXSiaWc5lwmzVj
+	6ngvGbMUg5+/GrU/UAl/LK43wHTv04ZogAZXEILgu3CYV4hkIlI9IhmvDuIE2hxgjZTy
+	6k6w==
+X-Gm-Message-State: AG10YOSqV+3/ogTZVwvxgrP19vek2lpJS+3v69k1j5pPeLIneLtoh29BO56cdJZC1tcuIxjpnEdsVQa7NUIIoy3z
+MIME-Version: 1.0
+X-Received: by 10.31.52.147 with SMTP id b141mr3001704vka.82.1455740341541;
+	Wed, 17 Feb 2016 12:19:01 -0800 (PST)
+Received: by 10.31.33.151 with HTTP; Wed, 17 Feb 2016 12:19:01 -0800 (PST)
+In-Reply-To: <56C4A305.8010206@gmail.com>
+References: <CALKzxMRzdJuZj6vkTOJ_kh=M5dqTrQ2ocufx4kGaJsec573gTA@mail.gmail.com>
+	<56C4A305.8010206@gmail.com>
+Date: Wed, 17 Feb 2016 12:19:01 -0800
+Message-ID: <CALKzxMSMG2tA8TTSrWMnV0jEj65Oxhh1cL8S7ZOfp=+6wHfMKg@mail.gmail.com>
+Subject: Re: Behavior of file test operations on symlinks
+From: Alan Dunn <amdunn@google.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: multipart/alternative; boundary=001a1143f846f1a500052bfcf5ea
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2a00:1450:400c:c09::22a
-Cc: Jeremy Linton <jeremy.linton@arm.com>
+X-Received-From: 2607:f8b0:400c:c05::22f
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -62,79 +62,162 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 17 Feb 2016 19:44:49 -0000
+X-List-Received-Date: Wed, 17 Feb 2016 20:19:05 -0000
 
-Returned from the OpenProtocol operation, the grub_efi_block_io_media
-structure contains the io_align field, specifying the minimum alignment
-required for buffers used in any data transfers with the device.
+--001a1143f846f1a500052bfcf5ea
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-Make grub_efidisk_readwrite() allocate a temporary buffer, aligned to
-this boundary, if the buffer passed to it does not already meet the
-requirements.
+On Wed, Feb 17, 2016 at 8:42 AM, Andrei Borzenkov <arvidjaar@gmail.com>
+wrote:
 
-Reported-by: Jeremy Linton <jeremy.linton@arm.com>
----
+> 17.02.2016 03:34, Alan Dunn =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
+> > Hi folks,
+> >
+> > Apologies if the following has already come up on this list; I looked f=
+or
+> > it and could not find any mention of it.
+> >
+> > I noticed that in a GRUB script "[ -f <dangling symlink path> ]"
+> evaluates
+> > to true.  This is unlike the behavior of the "test" binary, in which it
+> > returns false: most file test operations dereference their symlinks
+> > recursively (i.e., strace on Linux reveals they use stat, which does
+> > this).  By contrast, "[ -s <dangling symlink path> ]" evaluates to fals=
+e,
+> > which seems inconsistent since if the file exists by -f, then it seems
+> like
+> > -f is referring to the symlink itself, which has non-zero file size.
+> >
+>
+> It looks rather side effect of implementation which looks for directory
+> entry.
+>
+> It is straightforward to fix it by just trying to grub_file_open() which
+> fails in this case. But the interesting question is semantic of both
+> tests with mandatory signature checking in place. I.e. if signature for
+> a file is invalid, should "test -s" and "test -f" still report true? I
+> suppose yes, because file still exists.
+>
+> > I was curious whether there is some motivation with respect to any
+> > deviations that GRUB has in interpreting file test operations in
+> comparison
+> > to the "test" binary, or whether this is considered a bug/thing that
+> should
+> > be improved in the documentation.  The GRUB manual (
+> > http://git.savannah.gnu.org/cgit/grub.git/tree/docs/grub.texi) only
+> > indicates that -f tests whether the "file exists and is not a directory=
+"
+>
+> Well, current behavior is compliant with this description (symlink does
+> exist and it is not directory), it is just not very useful in practice.
+> Actually implementing "test -h" is pretty trivial.
+>
+> > without specifying the symlink behavior (unlike "man test").
+> >
+>
+> I vote for changing it to follow symlink. Anyone has argument to keep
+> current behavior?
+>
 
-This modified version is contained entirely within the efidisk driver.
-There is some excessive copying going on, but it removes the risk of
-the changes interfering with other disk drivers.
+If I were going to design GRUB's behavior, I would make all file-related
+tests that GRUB implements (-d, -e, -f, -s, -nt, -ot) follow symlinks, like
+test in coreutils does, for consistency.  If that sounds reasonable to the
+list, I'm happy to try to produce such a patch.  Offhand, it seems like the
+basic strategy would be to modify get_fileinfo (in
+grub-core/commands/test.c) to follow symlinks.
 
- grub-core/disk/efi/efidisk.c | 37 ++++++++++++++++++++++++++++++++-----
- 1 file changed, 32 insertions(+), 5 deletions(-)
 
-diff --git a/grub-core/disk/efi/efidisk.c b/grub-core/disk/efi/efidisk.c
-index 1c00e3e..901133f 100644
---- a/grub-core/disk/efi/efidisk.c
-+++ b/grub-core/disk/efi/efidisk.c
-@@ -524,15 +524,42 @@ grub_efidisk_readwrite (struct grub_disk *disk, grub_disk_addr_t sector,
- {
-   struct grub_efidisk_data *d;
-   grub_efi_block_io_t *bio;
-+  grub_efi_status_t status;
-+  grub_size_t io_align, num_bytes;
-+  char *aligned_buf;
- 
-   d = disk->data;
-   bio = d->block_io;
- 
--  return efi_call_5 ((wr ? bio->write_blocks : bio->read_blocks), bio,
--		     bio->media->media_id,
--		     (grub_efi_uint64_t) sector,
--		     (grub_efi_uintn_t) size << disk->log_sector_size,
--		     buf);
-+  /* Set alignment to 1 if 0 specified */
-+  io_align = bio->media->io_align ? bio->media->io_align : 1;
-+  num_bytes = size << disk->log_sector_size;
-+
-+  if ((unsigned long) buf & (io_align - 1))
-+    {
-+      aligned_buf = grub_memalign (io_align, num_bytes);
-+      if (! aligned_buf)
-+	return GRUB_EFI_OUT_OF_RESOURCES;
-+      if (wr)
-+	grub_memcpy (aligned_buf, buf, num_bytes);
-+    }
-+  else
-+    {
-+      aligned_buf = buf;
-+    }
-+
-+  status =  efi_call_5 ((wr ? bio->write_blocks : bio->read_blocks), bio,
-+			bio->media->media_id, (grub_efi_uint64_t) sector,
-+			(grub_efi_uintn_t) num_bytes, aligned_buf);
-+
-+  if ((unsigned long) buf & (io_align - 1))
-+    {
-+      if (!wr)
-+	grub_memcpy (buf, aligned_buf, num_bytes);
-+      grub_free (aligned_buf);
-+    }
-+
-+  return status;
- }
- 
- static grub_err_t
--- 
-2.1.4
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
+--001a1143f846f1a500052bfcf5ea
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><div class=3D"gmail_extra"><div class=3D"gmail_quote">On W=
+ed, Feb 17, 2016 at 8:42 AM, Andrei Borzenkov <span dir=3D"ltr">&lt;<a href=
+=3D"mailto:arvidjaar@gmail.com" target=3D"_blank">arvidjaar@gmail.com</a>&g=
+t;</span> wrote:<br><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0=
+ .8ex;border-left:1px #ccc solid;padding-left:1ex">17.02.2016 03:34, Alan D=
+unn =D0=BF=D0=B8=D1=88=D0=B5=D1=82:<br>
+<span>&gt; Hi folks,<br>
+&gt;<br>
+&gt; Apologies if the following has already come up on this list; I looked =
+for<br>
+&gt; it and could not find any mention of it.<br>
+&gt;<br>
+&gt; I noticed that in a GRUB script &quot;[ -f &lt;dangling symlink path&g=
+t; ]&quot; evaluates<br>
+&gt; to true.=C2=A0 This is unlike the behavior of the &quot;test&quot; bin=
+ary, in which it<br>
+&gt; returns false: most file test operations dereference their symlinks<br=
+>
+&gt; recursively (i.e., strace on Linux reveals they use stat, which does<b=
+r>
+&gt; this).=C2=A0 By contrast, &quot;[ -s &lt;dangling symlink path&gt; ]&q=
+uot; evaluates to false,<br>
+&gt; which seems inconsistent since if the file exists by -f, then it seems=
+ like<br>
+&gt; -f is referring to the symlink itself, which has non-zero file size.<b=
+r>
+&gt;<br>
+<br>
+</span>It looks rather side effect of implementation which looks for direct=
+ory<br>
+entry.<br>
+<br>
+It is straightforward to fix it by just trying to grub_file_open() which<br=
+>
+fails in this case. But the interesting question is semantic of both<br>
+tests with mandatory signature checking in place. I.e. if signature for<br>
+a file is invalid, should &quot;test -s&quot; and &quot;test -f&quot; still=
+ report true? I<br>
+suppose yes, because file still exists.<br>
+<span><br>
+&gt; I was curious whether there is some motivation with respect to any<br>
+&gt; deviations that GRUB has in interpreting file test operations in compa=
+rison<br>
+&gt; to the &quot;test&quot; binary, or whether this is considered a bug/th=
+ing that should<br>
+&gt; be improved in the documentation.=C2=A0 The GRUB manual (<br>
+&gt; <a href=3D"http://git.savannah.gnu.org/cgit/grub.git/tree/docs/grub.te=
+xi" rel=3D"noreferrer" target=3D"_blank">http://git.savannah.gnu.org/cgit/g=
+rub.git/tree/docs/grub.texi</a>) only<br>
+&gt; indicates that -f tests whether the &quot;file exists and is not a dir=
+ectory&quot;<br>
+<br>
+</span>Well, current behavior is compliant with this description (symlink d=
+oes<br>
+exist and it is not directory), it is just not very useful in practice.<br>
+Actually implementing &quot;test -h&quot; is pretty trivial.<br>
+<span><br>
+&gt; without specifying the symlink behavior (unlike &quot;man test&quot;).=
+<br>
+&gt;<br>
+<br>
+</span>I vote for changing it to follow symlink. Anyone has argument to kee=
+p<br>
+current behavior?<br></blockquote><div><br></div><div>If I were going to de=
+sign GRUB&#39;s behavior, I would make all file-related tests that GRUB imp=
+lements (-d, -e, -f, -s, -nt, -ot) follow symlinks, like test in coreutils =
+does, for consistency.=C2=A0 If that sounds reasonable to the list, I&#39;m=
+ happy to try to produce such a patch.=C2=A0 Offhand, it seems like the bas=
+ic strategy would be to modify get_fileinfo (in grub-core/commands/test.c) =
+to follow symlinks.</div><div><br></div><blockquote class=3D"gmail_quote" s=
+tyle=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">
+<br>
+_______________________________________________<br>
+Grub-devel mailing list<br>
+<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank">Grub-devel@gnu.org<=
+/a><br>
+<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
+rrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/grub-devel</=
+a><br>
+</blockquote></div><br></div></div>
+
+--001a1143f846f1a500052bfcf5ea--
 
