@@ -1,44 +1,44 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aWLjF-0007Ic-61
-	for mharc-grub-devel@gnu.org; Thu, 18 Feb 2016 05:22:33 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:54338)
+	id 1aWLr4-0006dg-Jy
+	for mharc-grub-devel@gnu.org; Thu, 18 Feb 2016 05:30:38 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:56172)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1aWLjB-0007Hq-3J
-	for grub-devel@gnu.org; Thu, 18 Feb 2016 05:22:31 -0500
+	(envelope-from <daniel.kiper@oracle.com>) id 1aWLr0-0006WB-A7
+	for grub-devel@gnu.org; Thu, 18 Feb 2016 05:30:36 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1aWLj6-0005Fu-Vh
-	for grub-devel@gnu.org; Thu, 18 Feb 2016 05:22:29 -0500
-Received: from aserp1040.oracle.com ([141.146.126.69]:49361)
+	(envelope-from <daniel.kiper@oracle.com>) id 1aWLqw-0007P7-VQ
+	for grub-devel@gnu.org; Thu, 18 Feb 2016 05:30:34 -0500
+Received: from aserp1040.oracle.com ([141.146.126.69]:18218)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1aWLj6-0005Fl-Ld
-	for grub-devel@gnu.org; Thu, 18 Feb 2016 05:22:24 -0500
+	(envelope-from <daniel.kiper@oracle.com>) id 1aWLqw-0007P0-MN
+	for grub-devel@gnu.org; Thu, 18 Feb 2016 05:30:30 -0500
 Received: from userv0022.oracle.com (userv0022.oracle.com [156.151.31.74])
 	by aserp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
-	ESMTP id u1IAMMCC027452
+	ESMTP id u1IAUMdr004990
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Thu, 18 Feb 2016 10:22:23 GMT
-Received: from userv0122.oracle.com (userv0122.oracle.com [156.151.31.75])
-	by userv0022.oracle.com (8.14.4/8.13.8) with ESMTP id u1IAMMk3007467
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256
-	verify=FAIL); Thu, 18 Feb 2016 10:22:22 GMT
-Received: from abhmp0016.oracle.com (abhmp0016.oracle.com [141.146.116.22])
-	by userv0122.oracle.com (8.14.4/8.14.4) with ESMTP id u1IAMMLT005545;
-	Thu, 18 Feb 2016 10:22:22 GMT
+	Thu, 18 Feb 2016 10:30:23 GMT
+Received: from aserv0122.oracle.com (aserv0122.oracle.com [141.146.126.236])
+	by userv0022.oracle.com (8.14.4/8.13.8) with ESMTP id u1IAUMiu015880
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=FAIL);
+	Thu, 18 Feb 2016 10:30:22 GMT
+Received: from abhmp0001.oracle.com (abhmp0001.oracle.com [141.146.116.7])
+	by aserv0122.oracle.com (8.13.8/8.13.8) with ESMTP id u1IAUGKe008910;
+	Thu, 18 Feb 2016 10:30:21 GMT
 Received: from olila.local.net-space.pl (/10.175.243.210)
 	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Thu, 18 Feb 2016 02:22:21 -0800
-Date: Thu, 18 Feb 2016 11:22:10 +0100
+	with ESMTP ; Thu, 18 Feb 2016 02:30:15 -0800
+Date: Thu, 18 Feb 2016 11:30:11 +0100
 From: Daniel Kiper <daniel.kiper@oracle.com>
 To: Juergen Gross <jgross@suse.com>
-Subject: Re: [PATCH v3 02/10] xen: reduce number of global variables in xen
-	loader
-Message-ID: <20160218102210.GX3482@olila.local.net-space.pl>
+Subject: Re: [PATCH v3 03/10] xen: add elfnote.h to avoid using numbers
+	instead of constants
+Message-ID: <20160218103011.GY3482@olila.local.net-space.pl>
 References: <1455729577-23702-1-git-send-email-jgross@suse.com>
-	<1455729577-23702-3-git-send-email-jgross@suse.com>
+	<1455729577-23702-4-git-send-email-jgross@suse.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <1455729577-23702-3-git-send-email-jgross@suse.com>
+In-Reply-To: <1455729577-23702-4-git-send-email-jgross@suse.com>
 User-Agent: Mutt/1.5.21 (2010-09-15)
 X-Source-IP: userv0022.oracle.com [156.151.31.74]
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
@@ -57,455 +57,374 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 18 Feb 2016 10:22:32 -0000
+X-List-Received-Date: Thu, 18 Feb 2016 10:30:37 -0000
 
-On Wed, Feb 17, 2016 at 06:19:29PM +0100, Juergen Gross wrote:
-> The loader for xen paravirtualized environment is using lots of global
-> variables. Reduce the number by making them either local or by putting
-> them into a single state structure.
+On Wed, Feb 17, 2016 at 06:19:30PM +0100, Juergen Gross wrote:
+> Various features and parameters of a pv-kernel are specified via
+> elf notes in the kernel image. Those notes are part of the interface
+> between the Xen hypervisor and the kernel.
+>
+> Instead of using num,bers in the code when interpreting the elf notes
+> make use of the header supplied by Xen for that purpose.
 >
 > Signed-off-by: Juergen Gross <jgross@suse.com>
 
-Just two nitpicks but in general...
+Yummy! Just one nitpick.
 
 Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 
 > ---
->  grub-core/loader/i386/xen.c | 259 +++++++++++++++++++++++---------------------
->  1 file changed, 138 insertions(+), 121 deletions(-)
+>  grub-core/loader/i386/xen_fileXX.c |  19 +--
+>  include/xen/elfnote.h              | 281 +++++++++++++++++++++++++++++++++++++
+>  2 files changed, 291 insertions(+), 9 deletions(-)
+>  create mode 100644 include/xen/elfnote.h
 >
-> diff --git a/grub-core/loader/i386/xen.c b/grub-core/loader/i386/xen.c
-> index ff7c553..d5fe168 100644
-> --- a/grub-core/loader/i386/xen.c
-> +++ b/grub-core/loader/i386/xen.c
-> @@ -42,16 +42,20 @@
+> diff --git a/grub-core/loader/i386/xen_fileXX.c b/grub-core/loader/i386/xen_fileXX.c
+> index 5475819..1f7f71d 100644
+> --- a/grub-core/loader/i386/xen_fileXX.c
+> +++ b/grub-core/loader/i386/xen_fileXX.c
+> @@ -18,6 +18,7 @@
 >
->  GRUB_MOD_LICENSE ("GPLv3+");
->
-> -static struct grub_relocator *relocator = NULL;
-> -static grub_uint64_t max_addr;
-> +struct xen_loader_state {
-> +  struct grub_relocator *relocator;
-> +  struct start_info next_start;
-> +  struct grub_xen_file_info xen_inf;
-> +  grub_uint64_t max_addr;
-> +  struct xen_multiboot_mod_list *module_info_page;
-> +  grub_uint64_t modules_target_start;
-> +  grub_size_t n_modules;
-> +  int loaded;
-> +};
-> +
-> +static struct xen_loader_state xen_state;
-> +
->  static grub_dl_t my_mod;
-> -static int loaded = 0;
-> -static struct start_info next_start;
-> -static void *kern_chunk_src;
-> -static struct grub_xen_file_info xen_inf;
-> -static struct xen_multiboot_mod_list *xen_module_info_page;
-> -static grub_uint64_t modules_target_start;
-> -static grub_size_t n_modules;
->
->  #define PAGE_SIZE 4096
->  #define MAX_MODULES (PAGE_SIZE / sizeof (struct xen_multiboot_mod_list))
-> @@ -225,50 +229,55 @@ grub_xen_boot (void)
->    if (grub_xen_n_allocated_shared_pages)
->      return grub_error (GRUB_ERR_BUG, "active grants");
->
-> -  state.mfn_list = max_addr;
-> -  next_start.mfn_list = max_addr + xen_inf.virt_base;
-> -  next_start.first_p2m_pfn = max_addr >> PAGE_SHIFT;	/* Is this right? */
-> +  state.mfn_list = xen_state.max_addr;
-> +  xen_state.next_start.mfn_list =
-> +    xen_state.max_addr + xen_state.xen_inf.virt_base;
-> +  xen_state.next_start.first_p2m_pfn = xen_state.max_addr >> PAGE_SHIFT;
->    pgtsize = sizeof (grub_xen_mfn_t) * grub_xen_start_page_addr->nr_pages;
-> -  err = grub_relocator_alloc_chunk_addr (relocator, &ch, max_addr, pgtsize);
-> -  next_start.nr_p2m_frames = (pgtsize + PAGE_SIZE - 1) >> PAGE_SHIFT;
-> +  err = grub_relocator_alloc_chunk_addr (xen_state.relocator, &ch,
-> +					 xen_state.max_addr, pgtsize);
-> +  xen_state.next_start.nr_p2m_frames = (pgtsize + PAGE_SIZE - 1) >> PAGE_SHIFT;
->    if (err)
->      return err;
->    new_mfn_list = get_virtual_current_address (ch);
->    grub_memcpy (new_mfn_list,
->  	       (void *) grub_xen_start_page_addr->mfn_list, pgtsize);
-> -  max_addr = ALIGN_UP (max_addr + pgtsize, PAGE_SIZE);
-> +  xen_state.max_addr = ALIGN_UP (xen_state.max_addr + pgtsize, PAGE_SIZE);
->
-> -  err = grub_relocator_alloc_chunk_addr (relocator, &ch,
-> -					 max_addr, sizeof (next_start));
-> +  err = grub_relocator_alloc_chunk_addr (xen_state.relocator, &ch,
-> +					 xen_state.max_addr,
-> +					 sizeof (xen_state.next_start));
->    if (err)
->      return err;
-> -  state.start_info = max_addr + xen_inf.virt_base;
-> +  state.start_info = xen_state.max_addr + xen_state.xen_inf.virt_base;
->    nst = get_virtual_current_address (ch);
-> -  max_addr = ALIGN_UP (max_addr + sizeof (next_start), PAGE_SIZE);
-> +  xen_state.max_addr =
-> +    ALIGN_UP (xen_state.max_addr + sizeof (xen_state.next_start), PAGE_SIZE);
->
-> -  next_start.nr_pages = grub_xen_start_page_addr->nr_pages;
-> -  grub_memcpy (next_start.magic, grub_xen_start_page_addr->magic,
-> -	       sizeof (next_start.magic));
-> -  next_start.store_mfn = grub_xen_start_page_addr->store_mfn;
-> -  next_start.store_evtchn = grub_xen_start_page_addr->store_evtchn;
-> -  next_start.console.domU = grub_xen_start_page_addr->console.domU;
-> -  next_start.shared_info = grub_xen_start_page_addr->shared_info;
-> +  xen_state.next_start.nr_pages = grub_xen_start_page_addr->nr_pages;
-> +  grub_memcpy (xen_state.next_start.magic, grub_xen_start_page_addr->magic,
-> +	       sizeof (xen_state.next_start.magic));
-> +  xen_state.next_start.store_mfn = grub_xen_start_page_addr->store_mfn;
-> +  xen_state.next_start.store_evtchn = grub_xen_start_page_addr->store_evtchn;
-> +  xen_state.next_start.console.domU = grub_xen_start_page_addr->console.domU;
-> +  xen_state.next_start.shared_info = grub_xen_start_page_addr->shared_info;
->
-> -  err = set_mfns (new_mfn_list, max_addr >> PAGE_SHIFT);
-> +  err = set_mfns (new_mfn_list, xen_state.max_addr >> PAGE_SHIFT);
->    if (err)
->      return err;
-> -  max_addr += 2 * PAGE_SIZE;
-> +  xen_state.max_addr += 2 * PAGE_SIZE;
->
-> -  next_start.pt_base = max_addr + xen_inf.virt_base;
-> -  state.paging_start = max_addr >> PAGE_SHIFT;
-> +  xen_state.next_start.pt_base =
-> +    xen_state.max_addr + xen_state.xen_inf.virt_base;
-> +  state.paging_start = xen_state.max_addr >> PAGE_SHIFT;
->
-> -  nr_info_pages = max_addr >> PAGE_SHIFT;
-> +  nr_info_pages = xen_state.max_addr >> PAGE_SHIFT;
->    nr_pages = nr_info_pages;
->
->    while (1)
->      {
->        nr_pages = ALIGN_UP (nr_pages, (ALIGN_SIZE >> PAGE_SHIFT));
-> -      nr_pt_pages = get_pgtable_size (nr_pages, xen_inf.virt_base);
-> +      nr_pt_pages = get_pgtable_size (nr_pages, xen_state.xen_inf.virt_base);
->        nr_need_pages =
->  	nr_info_pages + nr_pt_pages +
->  	((ADDITIONAL_SIZE + STACK_SIZE) >> PAGE_SHIFT);
-> @@ -278,27 +287,28 @@ grub_xen_boot (void)
->      }
->
->    grub_dprintf ("xen", "bootstrap domain %llx+%llx\n",
-> -		(unsigned long long) xen_inf.virt_base,
-> +		(unsigned long long) xen_state.xen_inf.virt_base,
->  		(unsigned long long) page2offset (nr_pages));
->
-> -  err = grub_relocator_alloc_chunk_addr (relocator, &ch,
-> -					 max_addr, page2offset (nr_pt_pages));
-> +  err = grub_relocator_alloc_chunk_addr (xen_state.relocator, &ch,
-> +					 xen_state.max_addr,
-> +					 page2offset (nr_pt_pages));
->    if (err)
->      return err;
->
->    generate_page_table (get_virtual_current_address (ch),
-> -		       max_addr >> PAGE_SHIFT, nr_pages,
-> -		       xen_inf.virt_base, new_mfn_list);
-> +		       xen_state.max_addr >> PAGE_SHIFT, nr_pages,
-> +		       xen_state.xen_inf.virt_base, new_mfn_list);
->
-> -  max_addr += page2offset (nr_pt_pages);
-> -  state.stack = max_addr + STACK_SIZE + xen_inf.virt_base;
-> -  state.entry_point = xen_inf.entry_point;
-> +  xen_state.max_addr += page2offset (nr_pt_pages);
-> +  state.stack = xen_state.max_addr + STACK_SIZE + xen_state.xen_inf.virt_base;
-> +  state.entry_point = xen_state.xen_inf.entry_point;
->
-> -  next_start.nr_p2m_frames += nr_pt_pages;
-> -  next_start.nr_pt_frames = nr_pt_pages;
-> +  xen_state.next_start.nr_p2m_frames += nr_pt_pages;
-> +  xen_state.next_start.nr_pt_frames = nr_pt_pages;
->    state.paging_size = nr_pt_pages;
->
-> -  *nst = next_start;
-> +  *nst = xen_state.next_start;
->
->    grub_memset (&gnttab_setver, 0, sizeof (gnttab_setver));
->
-> @@ -308,24 +318,20 @@ grub_xen_boot (void)
->    for (i = 0; i < ARRAY_SIZE (grub_xen_shared_info->evtchn_pending); i++)
->      grub_xen_shared_info->evtchn_pending[i] = 0;
->
-> -  return grub_relocator_xen_boot (relocator, state, nr_pages,
-> -				  xen_inf.virt_base <
-> +  return grub_relocator_xen_boot (xen_state.relocator, state, nr_pages,
-> +				  xen_state.xen_inf.virt_base <
->  				  PAGE_SIZE ? page2offset (nr_pages) : 0,
->  				  nr_pages - 1,
->  				  page2offset (nr_pages - 1) +
-> -				  xen_inf.virt_base);
-> +				  xen_state.xen_inf.virt_base);
->  }
->
->  static void
->  grub_xen_reset (void)
->  {
-> -  grub_memset (&next_start, 0, sizeof (next_start));
-> -  xen_module_info_page = NULL;
-> -  n_modules = 0;
-> +  grub_relocator_unload (xen_state.relocator);
->
-> -  grub_relocator_unload (relocator);
-> -  relocator = NULL;
-> -  loaded = 0;
-> +  grub_memset (&xen_state, 0, sizeof (xen_state));
->  }
+>  #include <grub/xen_file.h>
+>  #include <grub/misc.h>
+> +#include <xen/elfnote.h>
 >
 >  static grub_err_t
-> @@ -409,17 +415,22 @@ grub_cmd_xen (grub_command_t cmd __attribute__ ((unused)),
->    grub_file_t file;
->    grub_elf_t elf;
->    grub_err_t err;
-> +  void *kern_chunk_src;
-> +  grub_relocator_chunk_t ch;
-> +  grub_addr_t kern_start;
-> +  grub_addr_t kern_end;
->
->    if (argc == 0)
->      return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("filename expected"));
->
-> +  /* Call grub_loader_unset early to avoid it being called by grub_loader_set */
->    grub_loader_unset ();
->
->    grub_xen_reset ();
->
->    grub_create_loader_cmdline (argc - 1, argv + 1,
-> -			      (char *) next_start.cmd_line,
-> -			      sizeof (next_start.cmd_line) - 1);
-> +			      (char *) xen_state.next_start.cmd_line,
-> +			      sizeof (xen_state.next_start.cmd_line) - 1);
->
->    file = grub_file_open (argv[0]);
->    if (!file)
-> @@ -429,85 +440,82 @@ grub_cmd_xen (grub_command_t cmd __attribute__ ((unused)),
->    if (!elf)
->      goto fail;
->
-> -  err = grub_xen_get_info (elf, &xen_inf);
-> +  err = grub_xen_get_info (elf, &xen_state.xen_inf);
->    if (err)
->      goto fail;
->  #ifdef __x86_64__
-> -  if (xen_inf.arch != GRUB_XEN_FILE_X86_64)
-> +  if (xen_state.xen_inf.arch != GRUB_XEN_FILE_X86_64)
->  #else
-> -  if (xen_inf.arch != GRUB_XEN_FILE_I386_PAE
-> -      && xen_inf.arch != GRUB_XEN_FILE_I386_PAE_BIMODE)
-> +  if (xen_state.xen_inf.arch != GRUB_XEN_FILE_I386_PAE
-> +      && xen_state.xen_inf.arch != GRUB_XEN_FILE_I386_PAE_BIMODE)
->  #endif
->      {
->        grub_error (GRUB_ERR_BAD_OS, "incompatible architecture: %d",
-> -		  xen_inf.arch);
-> +		  xen_state.xen_inf.arch);
->        goto fail;
->      }
->
-> -  if (xen_inf.virt_base & (PAGE_SIZE - 1))
-> +  if (xen_state.xen_inf.virt_base & (PAGE_SIZE - 1))
->      {
->        grub_error (GRUB_ERR_BAD_OS, "unaligned virt_base");
->        goto fail;
->      }
->    grub_dprintf ("xen", "virt_base = %llx, entry = %llx\n",
-> -		(unsigned long long) xen_inf.virt_base,
-> -		(unsigned long long) xen_inf.entry_point);
-> +		(unsigned long long) xen_state.xen_inf.virt_base,
-> +		(unsigned long long) xen_state.xen_inf.entry_point);
->
-> -  relocator = grub_relocator_new ();
-> -  if (!relocator)
-> +  xen_state.relocator = grub_relocator_new ();
-> +  if (!xen_state.relocator)
->      goto fail;
->
-> -  grub_relocator_chunk_t ch;
-> -  grub_addr_t kern_start = xen_inf.kern_start - xen_inf.paddr_offset;
-> -  grub_addr_t kern_end = xen_inf.kern_end - xen_inf.paddr_offset;
-> +  kern_start = xen_state.xen_inf.kern_start - xen_state.xen_inf.paddr_offset;
-> +  kern_end = xen_state.xen_inf.kern_end - xen_state.xen_inf.paddr_offset;
->
-> -  if (xen_inf.has_hypercall_page)
-> +  if (xen_state.xen_inf.has_hypercall_page)
->      {
->        grub_dprintf ("xen", "hypercall page at 0x%llx\n",
-> -		    (unsigned long long) xen_inf.hypercall_page);
-> -      if (xen_inf.hypercall_page - xen_inf.virt_base < kern_start)
-> -	kern_start = xen_inf.hypercall_page - xen_inf.virt_base;
-> -
-> -      if (xen_inf.hypercall_page - xen_inf.virt_base + PAGE_SIZE > kern_end)
-> -	kern_end = xen_inf.hypercall_page - xen_inf.virt_base + PAGE_SIZE;
-> +		    (unsigned long long) xen_state.xen_inf.hypercall_page);
-> +      kern_start = grub_min (kern_start, xen_state.xen_inf.hypercall_page -
-> +					 xen_state.xen_inf.virt_base);
-> +      kern_end = grub_max (kern_end, xen_state.xen_inf.hypercall_page -
-> +				     xen_state.xen_inf.virt_base + PAGE_SIZE);
->      }
->
-> -  max_addr = ALIGN_UP (kern_end, PAGE_SIZE);
-> +  xen_state.max_addr = ALIGN_UP (kern_end, PAGE_SIZE);
->
-> -  err = grub_relocator_alloc_chunk_addr (relocator, &ch, kern_start,
-> +  err = grub_relocator_alloc_chunk_addr (xen_state.relocator, &ch, kern_start,
->  					 kern_end - kern_start);
->    if (err)
->      goto fail;
->    kern_chunk_src = get_virtual_current_address (ch);
->
->    grub_dprintf ("xen", "paddr_offset = 0x%llx\n",
-> -		(unsigned long long) xen_inf.paddr_offset);
-> +		(unsigned long long) xen_state.xen_inf.paddr_offset);
->    grub_dprintf ("xen", "kern_start = 0x%llx, kern_end = 0x%llx\n",
-> -		(unsigned long long) xen_inf.kern_start,
-> -		(unsigned long long) xen_inf.kern_end);
-> +		(unsigned long long) xen_state.xen_inf.kern_start,
-> +		(unsigned long long) xen_state.xen_inf.kern_end);
->
->    err = grub_elfXX_load (elf, argv[0],
->  			 (grub_uint8_t *) kern_chunk_src - kern_start
-> -			 - xen_inf.paddr_offset, 0, 0, 0);
-> +			 - xen_state.xen_inf.paddr_offset, 0, 0, 0);
->
-> -  if (xen_inf.has_hypercall_page)
-> +  if (xen_state.xen_inf.has_hypercall_page)
->      {
->        unsigned i;
->        for (i = 0; i < PAGE_SIZE / HYPERCALL_INTERFACE_SIZE; i++)
->  	set_hypercall_interface ((grub_uint8_t *) kern_chunk_src +
->  				 i * HYPERCALL_INTERFACE_SIZE +
-> -				 xen_inf.hypercall_page - xen_inf.virt_base -
-> -				 kern_start, i);
-> +				 xen_state.xen_inf.hypercall_page -
-> +				 xen_state.xen_inf.virt_base - kern_start, i);
->      }
->
->    if (err)
->      goto fail;
->
->    grub_dl_ref (my_mod);
-> -  loaded = 1;
-> +  xen_state.loaded = 1;
->
->    grub_loader_set (grub_xen_boot, grub_xen_unload, 0);
-> -  loaded = 1;
->
->    goto fail;
->
-> @@ -540,14 +548,14 @@ grub_cmd_initrd (grub_command_t cmd __attribute__ ((unused)),
->        goto fail;
->      }
->
-> -  if (!loaded)
-> +  if (!xen_state.loaded)
->      {
->        grub_error (GRUB_ERR_BAD_ARGUMENT,
->  		  N_("you need to load the kernel first"));
->        goto fail;
->      }
->
-> -  if (next_start.mod_start || next_start.mod_len)
-> +  if (xen_state.next_start.mod_start || xen_state.next_start.mod_len)
->      {
->        grub_error (GRUB_ERR_BAD_ARGUMENT, N_("initrd already loaded"));
->        goto fail;
-> @@ -560,7 +568,8 @@ grub_cmd_initrd (grub_command_t cmd __attribute__ ((unused)),
->
->    if (size)
->      {
-> -      err = grub_relocator_alloc_chunk_addr (relocator, &ch, max_addr, size);
-> +      err = grub_relocator_alloc_chunk_addr (xen_state.relocator, &ch,
-> +					     xen_state.max_addr, size);
->        if (err)
->  	goto fail;
->
-> @@ -569,13 +578,14 @@ grub_cmd_initrd (grub_command_t cmd __attribute__ ((unused)),
->  	goto fail;
->      }
->
-> -  next_start.mod_start = max_addr + xen_inf.virt_base;
-> -  next_start.mod_len = size;
-> +  xen_state.next_start.mod_start =
-> +    xen_state.max_addr + xen_state.xen_inf.virt_base;
-> +  xen_state.next_start.mod_len = size;
->
-> -  max_addr = ALIGN_UP (max_addr + size, PAGE_SIZE);
-> +  xen_state.max_addr = ALIGN_UP (xen_state.max_addr + size, PAGE_SIZE);
->
->    grub_dprintf ("xen", "Initrd, addr=0x%x, size=0x%x\n",
-> -		(unsigned) next_start.mod_start, (unsigned) size);
-> +		(unsigned) xen_state.next_start.mod_start, (unsigned) size);
->
->  fail:
->    grub_initrd_close (&initrd_ctx);
-> @@ -607,45 +617,48 @@ grub_cmd_module (grub_command_t cmd __attribute__ ((unused)),
->    if (argc == 0)
->      return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("filename expected"));
->
-> -  if (!loaded)
-> +  if (!xen_state.loaded)
->      {
->        return grub_error (GRUB_ERR_BAD_ARGUMENT,
->  			 N_("you need to load the kernel first"));
->      }
->
-> -  if ((next_start.mod_start || next_start.mod_len) && !xen_module_info_page)
-> +  if ((xen_state.next_start.mod_start || xen_state.next_start.mod_len) &&
-> +      !xen_state.module_info_page)
->      {
->        return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("initrd already loaded"));
->      }
->
->    /* Leave one space for terminator.  */
-> -  if (n_modules >= MAX_MODULES - 1)
-> +  if (xen_state.n_modules >= MAX_MODULES - 1)
->      {
->        return grub_error (GRUB_ERR_BAD_ARGUMENT, "too many modules");
->      }
->
-> -  if (!xen_module_info_page)
-> +  if (!xen_state.module_info_page)
->      {
-> -      n_modules = 0;
-> -      max_addr = ALIGN_UP (max_addr, PAGE_SIZE);
-> -      modules_target_start = max_addr;
-> -      next_start.mod_start = max_addr + xen_inf.virt_base;
-> -      next_start.flags |= SIF_MULTIBOOT_MOD;
-> +      xen_state.n_modules = 0;
-> +      xen_state.max_addr = ALIGN_UP (xen_state.max_addr, PAGE_SIZE);
-> +      xen_state.modules_target_start = xen_state.max_addr;
-> +      xen_state.next_start.mod_start =
-> +	xen_state.max_addr + xen_state.xen_inf.virt_base;
+>  parse_xen_guest (grub_elf_t elf, struct grub_xen_file_info *xi,
+> @@ -201,35 +202,35 @@ parse_note (grub_elf_t elf, struct grub_xen_file_info *xi,
+>        xi->has_note = 1;
+>        switch (nh->n_type)
+>  	{
+> -	case 1:
+> +	case XEN_ELFNOTE_ENTRY:
+>  	  xi->entry_point = grub_le_to_cpu_addr (*(Elf_Addr *) desc);
+>  	  break;
+> -	case 2:
+> +	case XEN_ELFNOTE_HYPERCALL_PAGE:
+>  	  xi->hypercall_page = grub_le_to_cpu_addr (*(Elf_Addr *) desc);
+>  	  xi->has_hypercall_page = 1;
+>  	  break;
+> -	case 3:
+> +	case XEN_ELFNOTE_VIRT_BASE:
+>  	  xi->virt_base = grub_le_to_cpu_addr (*(Elf_Addr *) desc);
+>  	  break;
+> -	case 4:
+> +	case XEN_ELFNOTE_PADDR_OFFSET:
+>  	  xi->paddr_offset = grub_le_to_cpu_addr (*(Elf_Addr *) desc);
+>  	  break;
+> -	case 5:
+> +	case XEN_ELFNOTE_XEN_VERSION:
+>  	  grub_dprintf ("xen", "xenversion = `%s'\n", (char *) desc);
+>  	  break;
+> -	case 6:
+> +	case XEN_ELFNOTE_GUEST_OS:
+>  	  grub_dprintf ("xen", "name = `%s'\n", (char *) desc);
+>  	  break;
+> -	case 7:
+> +	case XEN_ELFNOTE_GUEST_VERSION:
+>  	  grub_dprintf ("xen", "version = `%s'\n", (char *) desc);
+>  	  break;
+> -	case 8:
+> +	case XEN_ELFNOTE_LOADER:
+>  	  if (descsz < 7
+>  	      || grub_memcmp (desc, "generic", descsz == 7 ? 7 : 8) != 0)
+>  	    return grub_error (GRUB_ERR_BAD_OS, "invalid loader");
+>  	  break;
+>  	  /* PAE */
+> -	case 9:
+> +	case XEN_ELFNOTE_PAE_MODE:
+>  	  grub_dprintf ("xen", "pae = `%s', %d, %d\n", (char *) desc,
+>  			xi->arch, descsz);
+>  	  if (xi->arch != GRUB_XEN_FILE_I386
+> diff --git a/include/xen/elfnote.h b/include/xen/elfnote.h
+> new file mode 100644
+> index 0000000..353985f
+> --- /dev/null
+> +++ b/include/xen/elfnote.h
+> @@ -0,0 +1,281 @@
+> +/******************************************************************************
+> + * elfnote.h
+> + *
+> + * Definitions used for the Xen ELF notes.
+> + *
+> + * Permission is hereby granted, free of charge, to any person obtaining a copy
+> + * of this software and associated documentation files (the "Software"), to
+> + * deal in the Software without restriction, including without limitation the
+> + * rights to use, copy, modify, merge, publish, distribute, sublicense, and/or
+> + * sell copies of the Software, and to permit persons to whom the Software is
+> + * furnished to do so, subject to the following conditions:
+> + *
+> + * The above copyright notice and this permission notice shall be included in
+> + * all copies or substantial portions of the Software.
+> + *
+> + * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+> + * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+> + * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+> + * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+> + * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+> + * FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+> + * DEALINGS IN THE SOFTWARE.
+> + *
+> + * Copyright (c) 2006, Ian Campbell, XenSource Ltd.
+> + */
+> +
+> +#ifndef __XEN_PUBLIC_ELFNOTE_H__
+> +#define __XEN_PUBLIC_ELFNOTE_H__
+> +
+> +/*
+> + * `incontents 200 elfnotes ELF notes
+> + *
+> + * The notes should live in a PT_NOTE segment and have "Xen" in the
+> + * name field.
+> + *
+> + * Numeric types are either 4 or 8 bytes depending on the content of
+> + * the desc field.
+> + *
+> + * LEGACY indicated the fields in the legacy __xen_guest string which
+> + * this a note type replaces.
+> + *
+> + * String values (for non-legacy) are NULL terminated ASCII, also known
+> + * as ASCIZ type.
+> + */
+> +
+> +/*
+> + * NAME=VALUE pair (string).
+> + */
+> +#define XEN_ELFNOTE_INFO           0
+> +
+> +/*
+> + * The virtual address of the entry point (numeric).
+> + *
+> + * LEGACY: VIRT_ENTRY
+> + */
+> +#define XEN_ELFNOTE_ENTRY          1
+> +
+> +/* The virtual address of the hypercall transfer page (numeric).
+> + *
+> + * LEGACY: HYPERCALL_PAGE. (n.b. legacy value is a physical page
+> + * number not a virtual address)
+> + */
+> +#define XEN_ELFNOTE_HYPERCALL_PAGE 2
+> +
+> +/* The virtual address where the kernel image should be mapped (numeric).
+> + *
+> + * Defaults to 0.
+> + *
+> + * LEGACY: VIRT_BASE
+> + */
+> +#define XEN_ELFNOTE_VIRT_BASE      3
+> +
+> +/*
+> + * The offset of the ELF paddr field from the actual required
+> + * pseudo-physical address (numeric).
+> + *
+> + * This is used to maintain backwards compatibility with older kernels
+> + * which wrote __PAGE_OFFSET into that field. This field defaults to 0
+> + * if not present.
+> + *
+> + * LEGACY: ELF_PADDR_OFFSET. (n.b. legacy default is VIRT_BASE)
+> + */
+> +#define XEN_ELFNOTE_PADDR_OFFSET   4
+> +
+> +/*
+> + * The version of Xen that we work with (string).
+> + *
+> + * LEGACY: XEN_VER
+> + */
+> +#define XEN_ELFNOTE_XEN_VERSION    5
+> +
+> +/*
+> + * The name of the guest operating system (string).
+> + *
+> + * LEGACY: GUEST_OS
+> + */
+> +#define XEN_ELFNOTE_GUEST_OS       6
+> +
+> +/*
+> + * The version of the guest operating system (string).
+> + *
+> + * LEGACY: GUEST_VER
+> + */
+> +#define XEN_ELFNOTE_GUEST_VERSION  7
+> +
+> +/*
+> + * The loader type (string).
+> + *
+> + * LEGACY: LOADER
+> + */
+> +#define XEN_ELFNOTE_LOADER         8
+> +
+> +/*
+> + * The kernel supports PAE (x86/32 only, string = "yes", "no" or
+> + * "bimodal").
+> + *
+> + * For compatibility with Xen 3.0.3 and earlier the "bimodal" setting
+> + * may be given as "yes,bimodal" which will cause older Xen to treat
+> + * this kernel as PAE.
+> + *
+> + * LEGACY: PAE (n.b. The legacy interface included a provision to
+> + * indicate 'extended-cr3' support allowing L3 page tables to be
+> + * placed above 4G. It is assumed that any kernel new enough to use
+> + * these ELF notes will include this and therefore "yes" here is
+> + * equivalent to "yes[entended-cr3]" in the __xen_guest interface.
+> + */
+> +#define XEN_ELFNOTE_PAE_MODE       9
+> +
+> +/*
+> + * The features supported/required by this kernel (string).
+> + *
+> + * The string must consist of a list of feature names (as given in
+> + * features.h, without the "XENFEAT_" prefix) separated by '|'
+> + * characters. If a feature is required for the kernel to function
+> + * then the feature name must be preceded by a '!' character.
+> + *
+> + * LEGACY: FEATURES
+> + */
+> +#define XEN_ELFNOTE_FEATURES      10
+> +
+> +/*
+> + * The kernel requires the symbol table to be loaded (string = "yes" or "no")
+> + * LEGACY: BSD_SYMTAB (n.b. The legacy treated the presence or absence
+> + * of this string as a boolean flag rather than requiring "yes" or
+> + * "no".
+> + */
+> +#define XEN_ELFNOTE_BSD_SYMTAB    11
+> +
+> +/*
+> + * The lowest address the hypervisor hole can begin at (numeric).
+> + *
+> + * This must not be set higher than HYPERVISOR_VIRT_START. Its presence
+> + * also indicates to the hypervisor that the kernel can deal with the
+> + * hole starting at a higher address.
+> + */
+> +#define XEN_ELFNOTE_HV_START_LOW  12
+> +
+> +/*
+> + * List of maddr_t-sized mask/value pairs describing how to recognize
+> + * (non-present) L1 page table entries carrying valid MFNs (numeric).
+> + */
+> +#define XEN_ELFNOTE_L1_MFN_VALID  13
+> +
+> +/*
+> + * Whether or not the guest supports cooperative suspend cancellation.
+> + * This is a numeric value.
+> + *
+> + * Default is 0
+> + */
+> +#define XEN_ELFNOTE_SUSPEND_CANCEL 14
+> +
+> +/*
+> + * The (non-default) location the initial phys-to-machine map should be
+> + * placed at by the hypervisor (Dom0) or the tools (DomU).
+> + * The kernel must be prepared for this mapping to be established using
+> + * large pages, despite such otherwise not being available to guests.
+> + * The kernel must also be able to handle the page table pages used for
+> + * this mapping not being accessible through the initial mapping.
+> + * (Only x86-64 supports this at present.)
+> + */
+> +#define XEN_ELFNOTE_INIT_P2M      15
+> +
+> +/*
+> + * Whether or not the guest can deal with being passed an initrd not
+> + * mapped through its initial page tables.
+> + */
+> +#define XEN_ELFNOTE_MOD_START_PFN 16
+> +
+> +/*
+> + * The features supported by this kernel (numeric).
+> + *
+> + * Other than XEN_ELFNOTE_FEATURES on pre-4.2 Xen, this note allows a
+> + * kernel to specify support for features that older hypervisors don't
+> + * know about. The set of features 4.2 and newer hypervisors will
+> + * consider supported by the kernel is the combination of the sets
+> + * specified through this and the string note.
+> + *
+> + * LEGACY: FEATURES
+> + */
+> +#define XEN_ELFNOTE_SUPPORTED_FEATURES 17
+> +
+> +/*
+> + * Physical entry point into the kernel.
+> + *
+> + * 32bit entry point into the kernel. When requested to launch the
+> + * guest kernel in a HVM container, Xen will use this entry point to
+> + * launch the guest in 32bit protected mode with paging disabled.
+> + * Ignored otherwise.
+> + */
+> +#define XEN_ELFNOTE_PHYS32_ENTRY 18
+> +
+> +/*
+> + * The number of the highest elfnote defined.
+> + */
+> +#define XEN_ELFNOTE_MAX XEN_ELFNOTE_PHYS32_ENTRY
+> +
+> +/*
+> + * System information exported through crash notes.
+> + *
+> + * The kexec / kdump code will create one XEN_ELFNOTE_CRASH_INFO
+> + * note in case of a system crash. This note will contain various
+> + * information about the system, see xen/include/xen/elfcore.h.
+> + */
+> +#define XEN_ELFNOTE_CRASH_INFO 0x1000001
+> +
+> +/*
+> + * System registers exported through crash notes.
+> + *
+> + * The kexec / kdump code will create one XEN_ELFNOTE_CRASH_REGS
+> + * note per cpu in case of a system crash. This note is architecture
+> + * specific and will contain registers not saved in the "CORE" note.
+> + * See xen/include/xen/elfcore.h for more information.
+> + */
+> +#define XEN_ELFNOTE_CRASH_REGS 0x1000002
+> +
+> +
+> +/*
+> + * xen dump-core none note.
+> + * xm dump-core code will create one XEN_ELFNOTE_DUMPCORE_NONE
+> + * in its dump file to indicate that the file is xen dump-core
+> + * file. This note doesn't have any other information.
+> + * See tools/libxc/xc_core.h for more information.
+> + */
+> +#define XEN_ELFNOTE_DUMPCORE_NONE               0x2000000
+> +
+> +/*
+> + * xen dump-core header note.
+> + * xm dump-core code will create one XEN_ELFNOTE_DUMPCORE_HEADER
+> + * in its dump file.
+> + * See tools/libxc/xc_core.h for more information.
+> + */
+> +#define XEN_ELFNOTE_DUMPCORE_HEADER             0x2000001
+> +
+> +/*
+> + * xen dump-core xen version note.
+> + * xm dump-core code will create one XEN_ELFNOTE_DUMPCORE_XEN_VERSION
+> + * in its dump file. It contains the xen version obtained via the
+> + * XENVER hypercall.
+> + * See tools/libxc/xc_core.h for more information.
+> + */
+> +#define XEN_ELFNOTE_DUMPCORE_XEN_VERSION        0x2000002
+> +
+> +/*
+> + * xen dump-core format version note.
+> + * xm dump-core code will create one XEN_ELFNOTE_DUMPCORE_FORMAT_VERSION
+> + * in its dump file. It contains a format version identifier.
+> + * See tools/libxc/xc_core.h for more information.
+> + */
+> +#define XEN_ELFNOTE_DUMPCORE_FORMAT_VERSION     0x2000003
+> +
+> +#endif /* __XEN_PUBLIC_ELFNOTE_H__ */
+> +
+> +/*
+> + * Local variables:
+> + * mode: C
+> + * c-file-style: "BSD"
+> + * c-basic-offset: 4
+> + * tab-width: 4
+> + * indent-tabs-mode: nil
+> + * End:
+> + */
 
-Lost one space.
-
-> +      xen_state.next_start.flags |= SIF_MULTIBOOT_MOD;
->
-> -      err = grub_relocator_alloc_chunk_addr (relocator, &ch,
-> -					     max_addr, MAX_MODULES
-> +      err = grub_relocator_alloc_chunk_addr (xen_state.relocator, &ch,
-> +					     xen_state.max_addr, MAX_MODULES
->  					     *
-> -					     sizeof (xen_module_info_page
-> +					     sizeof (xen_state.module_info_page
->  						     [0]));
->        if (err)
->  	return err;
-> -      xen_module_info_page = get_virtual_current_address (ch);
-> -      grub_memset (xen_module_info_page, 0, MAX_MODULES
-> -		   * sizeof (xen_module_info_page[0]));
-> -      max_addr += MAX_MODULES * sizeof (xen_module_info_page[0]);
-> +      xen_state.module_info_page = get_virtual_current_address (ch);
-> +      grub_memset (xen_state.module_info_page, 0, MAX_MODULES
-> +		   * sizeof (xen_state.module_info_page[0]));
-> +      xen_state.max_addr +=
-> +	MAX_MODULES * sizeof (xen_state.module_info_page[0]);
-
-Ditto.
+I am not sure that Emacs footer should be copied to GRUB2 source.
 
 Daniel
 
