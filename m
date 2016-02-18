@@ -1,52 +1,52 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aWSGE-0002NM-TU
-	for mharc-grub-devel@gnu.org; Thu, 18 Feb 2016 12:21:02 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:51192)
+	id 1aWSxJ-0002gI-Il
+	for mharc-grub-devel@gnu.org; Thu, 18 Feb 2016 13:05:33 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:49223)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1aWSGC-0002MU-1d
-	for grub-devel@gnu.org; Thu, 18 Feb 2016 12:21:01 -0500
+	(envelope-from <leif.lindholm@linaro.org>) id 1aWSxG-0002es-O6
+	for grub-devel@gnu.org; Thu, 18 Feb 2016 13:05:32 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1aWSG8-0006fx-QA
-	for grub-devel@gnu.org; Thu, 18 Feb 2016 12:20:59 -0500
-Received: from userp1040.oracle.com ([156.151.31.81]:41957)
+	(envelope-from <leif.lindholm@linaro.org>) id 1aWSxD-0004w5-Hg
+	for grub-devel@gnu.org; Thu, 18 Feb 2016 13:05:30 -0500
+Received: from mail-wm0-x232.google.com ([2a00:1450:400c:c09::232]:38721)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1aWSG8-0006f8-Hn
-	for grub-devel@gnu.org; Thu, 18 Feb 2016 12:20:56 -0500
-Received: from aserv0022.oracle.com (aserv0022.oracle.com [141.146.126.234])
-	by userp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
-	ESMTP id u1IHKoX7029467
-	(version=TLSv1 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK);
-	Thu, 18 Feb 2016 17:20:51 GMT
-Received: from aserv0122.oracle.com (aserv0122.oracle.com [141.146.126.236])
-	by aserv0022.oracle.com (8.13.8/8.13.8) with ESMTP id u1IHKolk014706
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=FAIL);
-	Thu, 18 Feb 2016 17:20:50 GMT
-Received: from abhmp0006.oracle.com (abhmp0006.oracle.com [141.146.116.12])
-	by aserv0122.oracle.com (8.13.8/8.13.8) with ESMTP id u1IHKitQ026071;
-	Thu, 18 Feb 2016 17:20:49 GMT
-Received: from olila.local.net-space.pl (/10.175.243.210)
-	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Thu, 18 Feb 2016 09:20:38 -0800
-Date: Thu, 18 Feb 2016 18:20:35 +0100
-From: Daniel Kiper <daniel.kiper@oracle.com>
-To: Juergen Gross <jgross@suse.com>
-Subject: Re: [PATCH v3 08/10] xen: add capability to load initrd outside of
-	initial mapping
-Message-ID: <20160218172035.GJ3482@olila.local.net-space.pl>
-References: <1455729577-23702-1-git-send-email-jgross@suse.com>
-	<1455729577-23702-9-git-send-email-jgross@suse.com>
-	<20160218111845.GD3482@olila.local.net-space.pl>
-	<56C5BC75.6010506@suse.com>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <56C5BC75.6010506@suse.com>
-User-Agent: Mutt/1.5.21 (2010-09-15)
-X-Source-IP: aserv0022.oracle.com [141.146.126.234]
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
-X-Received-From: 156.151.31.81
-Cc: grub-devel@gnu.org, phcoder@gmail.com, mchang@suse.com,
-	xen-devel@lists.xen.org
+	(envelope-from <leif.lindholm@linaro.org>) id 1aWSxD-0004vW-8g
+	for grub-devel@gnu.org; Thu, 18 Feb 2016 13:05:27 -0500
+Received: by mail-wm0-x232.google.com with SMTP id a4so37402996wme.1
+	for <grub-devel@gnu.org>; Thu, 18 Feb 2016 10:05:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linaro.org; s=google;
+	h=from:to:subject:date:message-id;
+	bh=OuVJrXvx/WvtDgIXpcXyYGAn7790sOXwu01ya5n8UWc=;
+	b=Y2DxMIvVhE50drnVMBzB3/cmzwWbc8pP3m3u9k6T6xG/3z+XN53iD4Q4RRsyBAAcQJ
+	TgavO8+D/OI7/cVbu/vzRKpIXFTxpNvBBL1fLfgL08UXvpTOdTgUk9N7wNalbgVBJ574
+	+DVaW0K0/KMvHFSbtBG55hL1tBFY0hcr4Fbng=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20130820;
+	h=x-gm-message-state:from:to:subject:date:message-id;
+	bh=OuVJrXvx/WvtDgIXpcXyYGAn7790sOXwu01ya5n8UWc=;
+	b=EAnsn/9QspLeAGtyDJKislpnXNiCaSS+GueTaRm/ApIzF02NULK/cHGjHmPPOnPQLq
+	mh0eEdyJ/UDTHyAsrKMNlWy0/Dx28X9TzzYTss99GTJsaLkIZeGYu5nmNpggXcJ7YS9/
+	wdYkzWXfL8Y5PNozsOyYhaGZ3guI1EyLE9GgFkKm/GaPQQNl92CdHgMvxIOHLE0RmT2d
+	QvfDsdMCTH0IuXYf9/RGIOp2djiQXvlKmP/3hEZFiVFtzYNzK+Q9mZtGXivBowQRlfZt
+	yzNeESTt9OkM8QEdDzGYjAI7r1WtcNA0EkInpffMhgea9nfGHcIniHrE9JaNZrFFi/Gg
+	C+Xg==
+X-Gm-Message-State: AG10YORD3KLInaIikty3tCMEnYKuDZiGrs6yUBHQMZlZt1WU1JqyFOMbRtsOaQEwF0HTcU6g
+X-Received: by 10.28.95.6 with SMTP id t6mr4460492wmb.59.1455818726261;
+	Thu, 18 Feb 2016 10:05:26 -0800 (PST)
+Received: from mohikan.mushroom.smurfnet.nu
+	(cpc92308-cmbg19-2-0-cust814.5-4.cable.virginm.net. [82.24.251.47])
+	by smtp.gmail.com with ESMTPSA id d9sm7608273wjf.43.2016.02.18.10.05.25
+	for <grub-devel@gnu.org>
+	(version=TLS1_2 cipher=ECDHE-RSA-AES128-SHA bits=128/128);
+	Thu, 18 Feb 2016 10:05:25 -0800 (PST)
+From: Leif Lindholm <leif.lindholm@linaro.org>
+To: grub-devel@gnu.org
+Subject: [PATCH] efidisk: Respect block_io_protocol buffer alignment
+Date: Thu, 18 Feb 2016 18:05:22 +0000
+Message-Id: <1455818722-21670-1-git-send-email-leif.lindholm@linaro.org>
+X-Mailer: git-send-email 2.1.4
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 2a00:1450:400c:c09::232
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -59,62 +59,99 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 18 Feb 2016 17:21:01 -0000
+X-List-Received-Date: Thu, 18 Feb 2016 18:05:32 -0000
 
-On Thu, Feb 18, 2016 at 01:43:33PM +0100, Juergen Gross wrote:
-> On 18/02/16 12:18, Daniel Kiper wrote:
-> > On Wed, Feb 17, 2016 at 06:19:35PM +0100, Juergen Gross wrote:
-> >> Modern pvops linux kernels support an initrd not covered by the initial
-> >> mapping. This capability is flagged by an elf-note.
-> >>
-> >> In case the elf-note is set by the kernel don't place the initrd into
-> >> the initial mapping. This will allow to load larger initrds and/or
-> >> support domains with larger memory, as the initial mapping is limited
-> >> to 2GB and it is containing the p2m list.
-> >>
-> >> Signed-off-by: Juergen Gross <jgross@suse.com>
-> >
-> > One nitpick.
-> >
-> > Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
-> >
-> >> ---
-> >>  grub-core/loader/i386/xen.c        | 61 ++++++++++++++++++++++++++++++--------
-> >>  grub-core/loader/i386/xen_fileXX.c |  3 ++
-> >>  include/grub/xen_file.h            |  1 +
-> >>  3 files changed, 52 insertions(+), 13 deletions(-)
-> >>
-> >> diff --git a/grub-core/loader/i386/xen.c b/grub-core/loader/i386/xen.c
-> >> index 3bcf4c8..7ac74f6 100644
-> >> --- a/grub-core/loader/i386/xen.c
-> >> +++ b/grub-core/loader/i386/xen.c
-> >> @@ -58,6 +58,7 @@ struct xen_loader_state {
-> >>    grub_uint64_t modules_target_start;
-> >>    grub_size_t n_modules;
-> >>    int loaded;
-> >> +  int alloc_end_called;
-> >>  };
-> >>
-> >>  static struct xen_loader_state xen_state;
-> >> @@ -320,6 +321,28 @@ grub_xen_pt_alloc (void)
-> >>  }
-> >>
-> >>  static grub_err_t
-> >> +grub_xen_alloc_end (void)
-> >
-> > Why is it called grub_xen_alloc_end()?
-> > Could we use just grub_xen_alloc()?
->
-> We could, of course. I just wanted to make clear that this function will
-> do the allocations needed to be at the end of the allocation process.
-> Naming it grub_xen_alloc() would make it occur to be a very basic
-> allocation function, which just isn't true. What about
-> grub_xen_alloc_rest()?
+Returned from the OpenProtocol operation, the grub_efi_block_io_media
+structure contains the io_align field, specifying the minimum alignment
+required for buffers used in any data transfers with the device.
 
-My order of preference is: grub_xen_alloc_final() or grub_xen_alloc_last() or
-grub_xen_alloc_end() or grub_xen_alloc_rest().
+Make grub_efidisk_readwrite() allocate a temporary buffer, aligned to
+this boundary, if the buffer passed to it does not already meet the
+requirements.
 
-Choose one which is best for you.
+Also sanity check the io_align field in grub_efidisk_open() for
+power-of-two-ness and bail if invalid.
 
-Daniel
+Reported-by: Jeremy Linton <jeremy.linton@arm.com>
+---
+
+v4 - Improved alignment checking as suggested by Vladimir, and moved
+     the error exit as requested by Andrei.
+
+ grub-core/disk/efi/efidisk.c | 48 +++++++++++++++++++++++++++++++++++++-------
+ 1 file changed, 41 insertions(+), 7 deletions(-)
+
+diff --git a/grub-core/disk/efi/efidisk.c b/grub-core/disk/efi/efidisk.c
+index 1c00e3e..e4f4c25 100644
+--- a/grub-core/disk/efi/efidisk.c
++++ b/grub-core/disk/efi/efidisk.c
+@@ -493,8 +493,15 @@ grub_efidisk_open (const char *name, struct grub_disk *disk)
+   m = d->block_io->media;
+   /* FIXME: Probably it is better to store the block size in the disk,
+      and total sectors should be replaced with total blocks.  */
+-  grub_dprintf ("efidisk", "m = %p, last block = %llx, block size = %x\n",
+-		m, (unsigned long long) m->last_block, m->block_size);
++  grub_dprintf ("efidisk",
++		"m = %p, last block = %llx, block size = %x, io align = %x\n",
++		m, (unsigned long long) m->last_block, m->block_size,
++		m->io_align);
++
++  /* Ensure required buffer alignment is a power of two (or is zero). */
++  if (m->io_align & (m->io_align - 1))
++    return grub_error (GRUB_ERR_IO, "invalid buffer alignment %d", m->io_align);
++
+   disk->total_sectors = m->last_block + 1;
+   /* Don't increase this value due to bug in some EFI.  */
+   disk->max_agglomerate = 0xa0000 >> (GRUB_DISK_CACHE_BITS + GRUB_DISK_SECTOR_BITS);
+@@ -524,15 +531,42 @@ grub_efidisk_readwrite (struct grub_disk *disk, grub_disk_addr_t sector,
+ {
+   struct grub_efidisk_data *d;
+   grub_efi_block_io_t *bio;
++  grub_efi_status_t status;
++  grub_size_t io_align, num_bytes;
++  char *aligned_buf;
+ 
+   d = disk->data;
+   bio = d->block_io;
+ 
+-  return efi_call_5 ((wr ? bio->write_blocks : bio->read_blocks), bio,
+-		     bio->media->media_id,
+-		     (grub_efi_uint64_t) sector,
+-		     (grub_efi_uintn_t) size << disk->log_sector_size,
+-		     buf);
++  /* Set alignment to 1 if 0 specified */
++  io_align = bio->media->io_align ? bio->media->io_align : 1;
++  num_bytes = size << disk->log_sector_size;
++
++  if ((grub_addr_t) buf & (io_align - 1))
++    {
++      aligned_buf = grub_memalign (io_align, num_bytes);
++      if (! aligned_buf)
++	return GRUB_EFI_OUT_OF_RESOURCES;
++      if (wr)
++	grub_memcpy (aligned_buf, buf, num_bytes);
++    }
++  else
++    {
++      aligned_buf = buf;
++    }
++
++  status =  efi_call_5 ((wr ? bio->write_blocks : bio->read_blocks), bio,
++			bio->media->media_id, (grub_efi_uint64_t) sector,
++			(grub_efi_uintn_t) num_bytes, aligned_buf);
++
++  if ((grub_addr_t) buf & (io_align - 1))
++    {
++      if (!wr)
++	grub_memcpy (buf, aligned_buf, num_bytes);
++      grub_free (aligned_buf);
++    }
++
++  return status;
+ }
+ 
+ static grub_err_t
+-- 
+2.1.4
+
 
