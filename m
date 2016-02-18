@@ -1,61 +1,63 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aWRlW-0000Ij-Dk
-	for mharc-grub-devel@gnu.org; Thu, 18 Feb 2016 11:49:18 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:58807)
+	id 1aWRrD-0008OB-J5
+	for mharc-grub-devel@gnu.org; Thu, 18 Feb 2016 11:55:11 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:34634)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1aWRlT-0000CI-Av
-	for grub-devel@gnu.org; Thu, 18 Feb 2016 11:49:16 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1aWRrB-0008It-26
+	for grub-devel@gnu.org; Thu, 18 Feb 2016 11:55:10 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1aWRlR-0005l9-OQ
-	for grub-devel@gnu.org; Thu, 18 Feb 2016 11:49:15 -0500
-Received: from mail-wm0-x230.google.com ([2a00:1450:400c:c09::230]:32915)
+	(envelope-from <arvidjaar@gmail.com>) id 1aWRr7-0000c9-2K
+	for grub-devel@gnu.org; Thu, 18 Feb 2016 11:55:09 -0500
+Received: from mail-lf0-x231.google.com ([2a00:1450:4010:c07::231]:34494)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1aWRlR-0005jw-F6
-	for grub-devel@gnu.org; Thu, 18 Feb 2016 11:49:13 -0500
-Received: by mail-wm0-x230.google.com with SMTP id g62so33889997wme.0
-	for <grub-devel@gnu.org>; Thu, 18 Feb 2016 08:49:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linaro.org; s=google;
-	h=date:from:to:subject:message-id:references:mime-version
-	:content-disposition:content-transfer-encoding:in-reply-to
-	:user-agent; bh=XEvIzSutebGR/vWyasuJ5Fm+2nTxaDDBNhtp6MyaOxA=;
-	b=j+/kEeU1fMBgV0J0B5ULSEUpwnYtXIxWTkzRahi6b+e5IkQHMSegHVj+vq4gVW0Tb0
-	AUe/6FmMMUmT4uzJ62RYns5aujOWVGMAeYFuoRkqHQkFQzkygGScDLKbIJ1g/5ELeIEP
-	8RimmOJrzw9y/tNucVxmpGinMevijZF/e9cec=
+	(envelope-from <arvidjaar@gmail.com>) id 1aWRr6-0000ZK-Mw
+	for grub-devel@gnu.org; Thu, 18 Feb 2016 11:55:05 -0500
+Received: by mail-lf0-x231.google.com with SMTP id j78so36783877lfb.1
+	for <grub-devel@gnu.org>; Thu, 18 Feb 2016 08:55:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=subject:to:references:from:message-id:date:user-agent:mime-version
+	:in-reply-to:content-type:content-transfer-encoding;
+	bh=3AZhZI8JSFtx7uBlzbSRxFCL6Nctqtvd0guMaX4PrQE=;
+	b=Kw7n77PQ7aTE0BV9Zt/JVlt4buno9wO49iozNb7NrDMRPAAs1SHXUAYWFkST7ecvaG
+	UfpdNDSS3YSvItjcNEOWULN0inpwSVXDk3z2wN6Zk5Qmc8/l3MuF0hE5MNKrq7yJq6ns
+	z2rLU/+bpnYJKl1SxMSVJrC33+df73fliinwhrTfvqk7DF3FwghaZ2kBGsluQDMRwajd
+	oX1mvdsOttbTEmCMGnw1WvaQifBmP20MH9z6Wpj/nPzolbtnUhNF+P1V9BJUOoSIgEvy
+	sIajWOZCWfFmItSjI84FkiFU8xteQOmqbDiiGW8vCG51QmaSD2iABeJjrpEif4XWIcAg
+	ttvg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20130820;
-	h=x-gm-message-state:date:from:to:subject:message-id:references
-	:mime-version:content-disposition:content-transfer-encoding
-	:in-reply-to:user-agent;
-	bh=XEvIzSutebGR/vWyasuJ5Fm+2nTxaDDBNhtp6MyaOxA=;
-	b=BhCmWndnWlVQHnRC3z4L9lc7PgluN+bnZ4nWOARz5GHtNEhbivZBYeE4yV76z21r7T
-	YZu62/623tpt63FYDDY/VHXXCu5Yv1SsLlBalqmRTOkYXfihyD5RXzo75qd/ErRV61gF
-	o7luYxUaRo6VtbOJMZw3sWGwIdCjHQ7BqG+xfmTWgwHkYYsjUrLYcY1MMDdBz9rnsgKK
-	S0tOVNp7hy3v9RCj4Ba0jRykQta5uwCDZATkgwyMlK8/cjNpW0kG8FG6LILU1bD7tAwv
-	zXzUShE8XiJAp1o3m2LVKjEmISTL91KRwD318HMJCddzSYtjrbUhD0OotPmTXxBBoARd
-	f8KA==
-X-Gm-Message-State: AG10YOQrIIDFnqnZUP/glPr6Klqk8/ggYsMcoCf67pgBMETx+rOA5h5bEOqNfMtuaNR7t5Gn
-X-Received: by 10.28.147.72 with SMTP id v69mr4149419wmd.79.1455814152376;
-	Thu, 18 Feb 2016 08:49:12 -0800 (PST)
-Received: from bivouac.eciton.net (bivouac.eciton.net.
-	[2a00:1098:0:86:1000:23:0:2]) by smtp.gmail.com with ESMTPSA id
-	g126sm3767088wmf.16.2016.02.18.08.49.11 for <grub-devel@gnu.org>
-	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Thu, 18 Feb 2016 08:49:11 -0800 (PST)
-Date: Thu, 18 Feb 2016 16:49:10 +0000
-From: Leif Lindholm <leif.lindholm@linaro.org>
-To: The development of GNU GRUB <grub-devel@gnu.org>
+	h=x-gm-message-state:subject:to:references:from:message-id:date
+	:user-agent:mime-version:in-reply-to:content-type
+	:content-transfer-encoding;
+	bh=3AZhZI8JSFtx7uBlzbSRxFCL6Nctqtvd0guMaX4PrQE=;
+	b=iPDtNcsFt/nDtsUy7F1wYN6lG0fAHZICYUpZYeWM5pfALXUbwwCg+mOT9yzzO2w+XG
+	MtVpbfFIeBLnHugBSKyb7GeeTVPSYpg1CCDDU1tbKhESwYFQkcOzloRjF6c1Lecc0fLK
+	HLnlIjDZepEuzRWBIGsqFNajh8+ggETJx/Oqk+hvRQ6gwmnQ6puOO1oyVZXl+2XiAJOV
+	zzulS6zxo/rqhD+8kz1D4KC2ptaRdfIlHUCCXUUVdbSlcPrfQ/teYlb1BWU5v6Tyds2r
+	7xA6lHaCA0LZHMbMun58E0+VBOie7eTRNdoakvLge77t73Rm1/TZyvBpw8m0kbYrbnoz
+	MOQw==
+X-Gm-Message-State: AG10YOTCk6DFPlqjLHKYI5BRuTUN4ojcWSnzU9PsKQUScWTNu0RokuosXuXN087ohLA2AQ==
+X-Received: by 10.25.163.73 with SMTP id m70mr3782198lfe.20.1455814501240;
+	Thu, 18 Feb 2016 08:55:01 -0800 (PST)
+Received: from [192.168.1.41] (ppp109-252-76-159.pppoe.spdop.ru.
+	[109.252.76.159])
+	by smtp.gmail.com with ESMTPSA id i2sm1018829lfd.43.2016.02.18.08.54.59
+	for <grub-devel@gnu.org> (version=TLSv1/SSLv3 cipher=OTHER);
+	Thu, 18 Feb 2016 08:55:00 -0800 (PST)
 Subject: Re: [PATCH] efidisk: Respect block_io_protocol buffer alignment
-Message-ID: <20160218164910.GH1159@bivouac.eciton.net>
+To: grub-devel@gnu.org
 References: <1455807659-21474-1-git-send-email-leif.lindholm@linaro.org>
-	<56C5E2FE.7080806@gmail.com>
+From: Andrei Borzenkov <arvidjaar@gmail.com>
+Message-ID: <56C5F763.2020008@gmail.com>
+Date: Thu, 18 Feb 2016 19:54:59 +0300
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
+	Thunderbird/38.5.1
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
+In-Reply-To: <1455807659-21474-1-git-send-email-leif.lindholm@linaro.org>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <56C5E2FE.7080806@gmail.com>
-User-Agent: Mutt/1.5.23 (2014-03-12)
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2a00:1450:400c:c09::230
+X-Received-From: 2a00:1450:4010:c07::231
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -68,54 +70,117 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 18 Feb 2016 16:49:16 -0000
+X-List-Received-Date: Thu, 18 Feb 2016 16:55:10 -0000
 
-On Thu, Feb 18, 2016 at 04:27:58PM +0100, Vladimir 'φ-coder/phcoder' Serbinenko wrote:
-> On 18.02.2016 16:00, Leif Lindholm wrote:
-> > --- a/grub-core/disk/efi/efidisk.c
-> > +++ b/grub-core/disk/efi/efidisk.c
-> > @@ -463,6 +463,7 @@ grub_efidisk_open (const char *name, struct grub_disk *disk)
-> >    int num;
-> >    struct grub_efidisk_data *d = 0;
-> >    grub_efi_block_io_media_t *m;
-> > +  unsigned long i = 0;
-> >  
-> >    grub_dprintf ("efidisk", "opening %s\n", name);
-> >  
-> > @@ -491,10 +492,21 @@ grub_efidisk_open (const char *name, struct grub_disk *disk)
-> >  
-> >    disk->id = ((num << GRUB_CHAR_BIT) | name[0]);
-> >    m = d->block_io->media;
-> > +  /* Ensure required buffer alignment is a power of two (or is zero). */
-> > +  do
-> > +    {
-> > +      if ((m->io_align & (1UL << i)) && (m->io_align & ~(1UL << i)))
-> > +	return grub_error (GRUB_ERR_IO, "invalid buffer alignment %d",
-> > +			   m->io_align);
-> > +    }
-> > +  while (++i < (sizeof (grub_addr_t) * 8));
-> > +
->
-> if (m->io_align & (m->io_align - 1)) { ...error handling... }
+18.02.2016 18:00, Leif Lindholm пишет:
+> Returned from the OpenProtocol operation, the grub_efi_block_io_media
+> structure contains the io_align field, specifying the minimum alignment
+> required for buffers used in any data transfers with the device.
+> 
+> Make grub_efidisk_readwrite() allocate a temporary buffer, aligned to
+> this boundary, if the buffer passed to it does not already meet the
+> requirements.
+> 
+> Also sanity check the io_align field in grub_efidisk_open() for
+> power-of-two-ness and bail if invalid.
+> 
+> Reported-by: Jeremy Linton <jeremy.linton@arm.com>
+> ---
+> 
+> v3 - Fixed up types and added a check on the io_align field, as per
+>      Andrei's comments.
+> 
+>  grub-core/disk/efi/efidisk.c | 53 ++++++++++++++++++++++++++++++++++++++------
+>  1 file changed, 46 insertions(+), 7 deletions(-)
+> 
+> diff --git a/grub-core/disk/efi/efidisk.c b/grub-core/disk/efi/efidisk.c
+> index 1c00e3e..c1afbe4 100644
+> --- a/grub-core/disk/efi/efidisk.c
+> +++ b/grub-core/disk/efi/efidisk.c
+> @@ -463,6 +463,7 @@ grub_efidisk_open (const char *name, struct grub_disk *disk)
+>    int num;
+>    struct grub_efidisk_data *d = 0;
+>    grub_efi_block_io_media_t *m;
+> +  unsigned long i = 0;
+>  
+>    grub_dprintf ("efidisk", "opening %s\n", name);
+>  
+> @@ -491,10 +492,21 @@ grub_efidisk_open (const char *name, struct grub_disk *disk)
+>  
+>    disk->id = ((num << GRUB_CHAR_BIT) | name[0]);
+>    m = d->block_io->media;
+> +  /* Ensure required buffer alignment is a power of two (or is zero). */
+> +  do
+> +    {
+> +      if ((m->io_align & (1UL << i)) && (m->io_align & ~(1UL << i)))
+> +	return grub_error (GRUB_ERR_IO, "invalid buffer alignment %d",
+> +			   m->io_align);
+> +    }
 
-Fair enough.
+Please move check and error return after grub_dprintf together with
+other checks so we can see what values cause failure.
 
-> > +  if ((grub_addr_t) buf & (io_align - 1))
-> > +    {
-> > +      aligned_buf = grub_memalign (io_align, num_bytes);
-> > +      if (! aligned_buf)
-> > +	return GRUB_EFI_OUT_OF_RESOURCES;
->
-> Rather than constantly allocating and deallocating perhaps we should
-> allocate maximum size and then always use the same buffer? See
-> max_agglomerate. We already limit to at most 640KiB per read on EFI due
-> to EFI bugs.
+> +  while (++i < (sizeof (grub_addr_t) * 8));
+> +
+>    /* FIXME: Probably it is better to store the block size in the disk,
+>       and total sectors should be replaced with total blocks.  */
+> -  grub_dprintf ("efidisk", "m = %p, last block = %llx, block size = %x\n",
+> -		m, (unsigned long long) m->last_block, m->block_size);
+> +  grub_dprintf ("efidisk",
+> +		"m = %p, last block = %llx, block size = %x, io align = %x\n",
+> +		m, (unsigned long long) m->last_block, m->block_size,
+> +		m->io_align);
+>    disk->total_sectors = m->last_block + 1;
+>    /* Don't increase this value due to bug in some EFI.  */
+>    disk->max_agglomerate = 0xa0000 >> (GRUB_DISK_CACHE_BITS + GRUB_DISK_SECTOR_BITS);
+> @@ -524,15 +536,42 @@ grub_efidisk_readwrite (struct grub_disk *disk, grub_disk_addr_t sector,
+>  {
+>    struct grub_efidisk_data *d;
+>    grub_efi_block_io_t *bio;
+> +  grub_efi_status_t status;
+> +  grub_size_t io_align, num_bytes;
+> +  char *aligned_buf;
+>  
+>    d = disk->data;
+>    bio = d->block_io;
+>  
+> -  return efi_call_5 ((wr ? bio->write_blocks : bio->read_blocks), bio,
+> -		     bio->media->media_id,
+> -		     (grub_efi_uint64_t) sector,
+> -		     (grub_efi_uintn_t) size << disk->log_sector_size,
+> -		     buf);
+> +  /* Set alignment to 1 if 0 specified */
+> +  io_align = bio->media->io_align ? bio->media->io_align : 1;
+> +  num_bytes = size << disk->log_sector_size;
+> +
+> +  if ((grub_addr_t) buf & (io_align - 1))
+> +    {
+> +      aligned_buf = grub_memalign (io_align, num_bytes);
+> +      if (! aligned_buf)
+> +	return GRUB_EFI_OUT_OF_RESOURCES;
+> +      if (wr)
+> +	grub_memcpy (aligned_buf, buf, num_bytes);
+> +    }
+> +  else
+> +    {
+> +      aligned_buf = buf;
+> +    }
+> +
+> +  status =  efi_call_5 ((wr ? bio->write_blocks : bio->read_blocks), bio,
+> +			bio->media->media_id, (grub_efi_uint64_t) sector,
+> +			(grub_efi_uintn_t) num_bytes, aligned_buf);
+> +
+> +  if ((grub_addr_t) buf & (io_align - 1))
+> +    {
+> +      if (!wr)
+> +	grub_memcpy (buf, aligned_buf, num_bytes);
+> +      grub_free (aligned_buf);
+> +    }
+> +
+> +  return status;
+>  }
+>  
+>  static grub_err_t
+> 
 
-It'd start getting a bit fiddly, since you may have different
-alignment requirements for different devices.
-Certainly not impossible, but could we make the code functional first
-and consider potential optimisations later?
-
-/
-    Leif
 
