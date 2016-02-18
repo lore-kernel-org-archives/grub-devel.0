@@ -1,49 +1,64 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aWLZw-0005ga-N0
-	for mharc-grub-devel@gnu.org; Thu, 18 Feb 2016 05:12:56 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:51925)
+	id 1aWLi4-0006M4-Fw
+	for mharc-grub-devel@gnu.org; Thu, 18 Feb 2016 05:21:20 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:53934)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1aWLZt-0005bj-4D
-	for grub-devel@gnu.org; Thu, 18 Feb 2016 05:12:54 -0500
+	(envelope-from <leif.lindholm@linaro.org>) id 1aWLi1-0006JI-Ti
+	for grub-devel@gnu.org; Thu, 18 Feb 2016 05:21:19 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1aWLZo-0002Z6-V5
-	for grub-devel@gnu.org; Thu, 18 Feb 2016 05:12:52 -0500
-Received: from userp1040.oracle.com ([156.151.31.81]:39797)
+	(envelope-from <leif.lindholm@linaro.org>) id 1aWLhz-0004nS-Qo
+	for grub-devel@gnu.org; Thu, 18 Feb 2016 05:21:17 -0500
+Received: from mail-wm0-x22a.google.com ([2a00:1450:400c:c09::22a]:35711)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1aWLZo-0002Yt-NM
-	for grub-devel@gnu.org; Thu, 18 Feb 2016 05:12:48 -0500
-Received: from aserv0022.oracle.com (aserv0022.oracle.com [141.146.126.234])
-	by userp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
-	ESMTP id u1IACfD5032154
-	(version=TLSv1 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK);
-	Thu, 18 Feb 2016 10:12:41 GMT
-Received: from aserv0122.oracle.com (aserv0122.oracle.com [141.146.126.236])
-	by aserv0022.oracle.com (8.13.8/8.13.8) with ESMTP id u1IACema013725
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=FAIL);
-	Thu, 18 Feb 2016 10:12:40 GMT
-Received: from abhmp0013.oracle.com (abhmp0013.oracle.com [141.146.116.19])
-	by aserv0122.oracle.com (8.13.8/8.13.8) with ESMTP id u1IACYeG001620;
-	Thu, 18 Feb 2016 10:12:39 GMT
-Received: from olila.local.net-space.pl (/10.175.243.210)
-	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Thu, 18 Feb 2016 02:12:33 -0800
-Date: Thu, 18 Feb 2016 11:12:29 +0100
-From: Daniel Kiper <daniel.kiper@oracle.com>
-To: Juergen Gross <jgross@suse.com>
-Subject: Re: [PATCH v3 01/10] xen: make xen loader callable multiple times
-Message-ID: <20160218101229.GW3482@olila.local.net-space.pl>
-References: <1455729577-23702-1-git-send-email-jgross@suse.com>
-	<1455729577-23702-2-git-send-email-jgross@suse.com>
+	(envelope-from <leif.lindholm@linaro.org>) id 1aWLhz-0004mm-D9
+	for grub-devel@gnu.org; Thu, 18 Feb 2016 05:21:15 -0500
+Received: by mail-wm0-x22a.google.com with SMTP id c200so19168546wme.0
+	for <grub-devel@gnu.org>; Thu, 18 Feb 2016 02:21:15 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linaro.org; s=google;
+	h=date:from:to:cc:subject:message-id:references:mime-version
+	:content-type:content-disposition:content-transfer-encoding
+	:in-reply-to:user-agent;
+	bh=nStoD32unXXmUXzwq3sD2lGMi8t7cz5g2qPBtpjyXLg=;
+	b=Dtyz489zdelPvC9KZL0gNvX+ob1mYztE13a5mjmUlrfdWc0xxLHRjxEUdgY/Exw9q3
+	kI8MnZNX5+tpOymZ6eXtFcUzjWAQYlkCiZOpfHAMLUnUV3UQynXbpip70jzwJ1xuP7Xe
+	Zg7rpzn2lHn0RRjoIJshs6/q9FTpaKKVLG9JI=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20130820;
+	h=x-gm-message-state:date:from:to:cc:subject:message-id:references
+	:mime-version:content-type:content-disposition
+	:content-transfer-encoding:in-reply-to:user-agent;
+	bh=nStoD32unXXmUXzwq3sD2lGMi8t7cz5g2qPBtpjyXLg=;
+	b=KjyqbfbfXGC6szTxGmN0iIZvsvCG+ZOaKFEUrV/5wpXB6KBjf9YyDShzqPtp2QySdA
+	vQ4LMLfuCZSZp8OjJIC6ZKwSrZ17UT7ZlkoSWlntWqmDz44Of9K/wuVXhKNLjgsEFutV
+	zuDXRCbb1fGOnHmt3YWSb/waaFMLqrMMS4P34tUeiGoS5Ra88YFg/cu4Pd6Ggel7d30C
+	/reQo0aAX3j2KVnnYIMylxRihs+TQkkN6Q//vAk9kTAvfrFzPKUdra4Qf61I9OxptlzX
+	5gQPGo0gn4fjbdv39zUoQwL/hZedi6QkwVnqpB3jKLoNFLg9mrhWHWe+IuvQw3u1mewE
+	+5zw==
+X-Gm-Message-State: AG10YOQNBeYcTmUwnxhcaLR5WLUq7TZVYQznJfWo58yOxREuz4AHZBGIBqGmp1bGufWMK7GI
+X-Received: by 10.194.47.133 with SMTP id d5mr7158399wjn.87.1455790874469;
+	Thu, 18 Feb 2016 02:21:14 -0800 (PST)
+Received: from bivouac.eciton.net (bivouac.eciton.net.
+	[2a00:1098:0:86:1000:23:0:2]) by smtp.gmail.com with ESMTPSA id
+	g126sm2232349wmf.16.2016.02.18.02.21.13
+	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Thu, 18 Feb 2016 02:21:13 -0800 (PST)
+Date: Thu, 18 Feb 2016 10:21:10 +0000
+From: Leif Lindholm <leif.lindholm@linaro.org>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: [PATCH] efidisk: Respect block_io_protocol buffer alignment
+Message-ID: <20160218102110.GF1159@bivouac.eciton.net>
+References: <56C49E90.3070307@gmail.com>
+	<1455738274-20469-1-git-send-email-leif.lindholm@linaro.org>
+	<56C53C26.5000406@gmail.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <1455729577-23702-2-git-send-email-jgross@suse.com>
-User-Agent: Mutt/1.5.21 (2010-09-15)
-X-Source-IP: aserv0022.oracle.com [141.146.126.234]
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
-X-Received-From: 156.151.31.81
-Cc: grub-devel@gnu.org, phcoder@gmail.com, mchang@suse.com,
-	xen-devel@lists.xen.org
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <56C53C26.5000406@gmail.com>
+User-Agent: Mutt/1.5.23 (2014-03-12)
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 2a00:1450:400c:c09::22a
+Cc: Jeremy Linton <jeremy.linton@arm.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -56,175 +71,107 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 18 Feb 2016 10:12:55 -0000
+X-List-Received-Date: Thu, 18 Feb 2016 10:21:19 -0000
 
-On Wed, Feb 17, 2016 at 06:19:28PM +0100, Juergen Gross wrote:
-> The loader for xen paravirtualized environment isn't callable multiple
-> times as it won't free any memory in case of failure.
->
-> Call grub_relocator_unload() as other modules do it before allocating
+On Thu, Feb 18, 2016 at 06:36:06AM +0300, Andrei Borzenkov wrote:
+> 17.02.2016 22:44, Leif Lindholm пишет:
+> > Returned from the OpenProtocol operation, the grub_efi_block_io_media
+> > structure contains the io_align field, specifying the minimum alignment
+> > required for buffers used in any data transfers with the device.
+> > 
+> > Make grub_efidisk_readwrite() allocate a temporary buffer, aligned to
+> > this boundary, if the buffer passed to it does not already meet the
+> > requirements.
+> > 
+> > Reported-by: Jeremy Linton <jeremy.linton@arm.com>
+> > ---
+> > 
+> > This modified version is contained entirely within the efidisk driver.
+> > There is some excessive copying going on, but it removes the risk of
+> > the changes interfering with other disk drivers.
+> > 
+> >  grub-core/disk/efi/efidisk.c | 37 ++++++++++++++++++++++++++++++++-----
+> >  1 file changed, 32 insertions(+), 5 deletions(-)
+> > 
+> > diff --git a/grub-core/disk/efi/efidisk.c b/grub-core/disk/efi/efidisk.c
+> > index 1c00e3e..901133f 100644
+> > --- a/grub-core/disk/efi/efidisk.c
+> > +++ b/grub-core/disk/efi/efidisk.c
+> > @@ -524,15 +524,42 @@ grub_efidisk_readwrite (struct grub_disk *disk, grub_disk_addr_t sector,
+> >  {
+> >    struct grub_efidisk_data *d;
+> >    grub_efi_block_io_t *bio;
+> > +  grub_efi_status_t status;
+> > +  grub_size_t io_align, num_bytes;
+> > +  char *aligned_buf;
+> >  
+> >    d = disk->data;
+> >    bio = d->block_io;
+> >  
+> > -  return efi_call_5 ((wr ? bio->write_blocks : bio->read_blocks), bio,
+> > -		     bio->media->media_id,
+> > -		     (grub_efi_uint64_t) sector,
+> > -		     (grub_efi_uintn_t) size << disk->log_sector_size,
+> > -		     buf);
+> > +  /* Set alignment to 1 if 0 specified */
+> > +  io_align = bio->media->io_align ? bio->media->io_align : 1;
+> 
+> We probably should sanity check that it is power of two in
+> grub_efidisk_open.
 
-Do you mean grub_xen_reset?
+The UEFI specification says:
+"IoAlign values of 0 and 1 mean that the buffer can be placed anywhere
+in memory. Otherwise, IoAlign must be a power of 2, and the
+requirement is that the start address of a buffer must be evenly
+divisible by IoAlign with no remainder."
 
-> a new relocator or when unloading the module.
->
-> Signed-off-by: Juergen Gross <jgross@suse.com>
-> ---
->  grub-core/loader/i386/xen.c        | 28 +++++++++++++++++++---------
->  grub-core/loader/i386/xen_fileXX.c | 17 +++++++++++------
->  2 files changed, 30 insertions(+), 15 deletions(-)
->
-> diff --git a/grub-core/loader/i386/xen.c b/grub-core/loader/i386/xen.c
-> index c4d9689..ff7c553 100644
-> --- a/grub-core/loader/i386/xen.c
-> +++ b/grub-core/loader/i386/xen.c
-> @@ -316,11 +316,23 @@ grub_xen_boot (void)
->  				  xen_inf.virt_base);
->  }
->
-> +static void
-> +grub_xen_reset (void)
-> +{
-> +  grub_memset (&next_start, 0, sizeof (next_start));
-> +  xen_module_info_page = NULL;
-> +  n_modules = 0;
-> +
-> +  grub_relocator_unload (relocator);
-> +  relocator = NULL;
-> +  loaded = 0;
-> +}
-> +
->  static grub_err_t
->  grub_xen_unload (void)
->  {
-> +  grub_xen_reset ();
->    grub_dl_unref (my_mod);
-> -  loaded = 0;
->    return GRUB_ERR_NONE;
->  }
->
-> @@ -403,10 +415,7 @@ grub_cmd_xen (grub_command_t cmd __attribute__ ((unused)),
->
->    grub_loader_unset ();
->
-> -  grub_memset (&next_start, 0, sizeof (next_start));
-> -
-> -  xen_module_info_page = NULL;
-> -  n_modules = 0;
-> +  grub_xen_reset ();
->
->    grub_create_loader_cmdline (argc - 1, argv + 1,
->  			      (char *) next_start.cmd_line,
-> @@ -503,16 +512,17 @@ grub_cmd_xen (grub_command_t cmd __attribute__ ((unused)),
->    goto fail;
->
->  fail:
-> +  err = grub_errno;
+So we certainly could sanity check it, but what's the fallback if
+firmware presents an invalid value? Scream loudly that things are
+likely to break and then bail out, or silently round up to the
+nearest power of two?
 
-I do not think this is needed.
+Of the two, the former seems more palatable.
 
->    if (elf)
->      grub_elf_close (elf);
->    else if (file)
->      grub_file_close (file);
->
-> -  if (grub_errno != GRUB_ERR_NONE)
-> -    loaded = 0;
-> +  if (err != GRUB_ERR_NONE)
-> +    grub_xen_reset ();
->
-> -  return grub_errno;
-> +  return err;
->  }
->
->  static grub_err_t
-> @@ -552,7 +562,7 @@ grub_cmd_initrd (grub_command_t cmd __attribute__ ((unused)),
->      {
->        err = grub_relocator_alloc_chunk_addr (relocator, &ch, max_addr, size);
->        if (err)
-> -	return err;
-> +	goto fail;
+> > +  num_bytes = size << disk->log_sector_size;
+> > +
+> > +  if ((unsigned long) buf & (io_align - 1))
+> 
+> grub_addr_t?
 
-It looks that this change should not be part of this patch.
+Yeah, sorry, got lost in refactoring.
 
->        if (grub_initrd_load (&initrd_ctx, argv,
->  			    get_virtual_current_address (ch)))
-> diff --git a/grub-core/loader/i386/xen_fileXX.c b/grub-core/loader/i386/xen_fileXX.c
-> index 1ba5649..5475819 100644
-> --- a/grub-core/loader/i386/xen_fileXX.c
-> +++ b/grub-core/loader/i386/xen_fileXX.c
-> @@ -35,7 +35,8 @@ parse_xen_guest (grub_elf_t elf, struct grub_xen_file_info *xi,
->    if (grub_file_read (elf->file, buf, sz) != (grub_ssize_t) sz)
->      {
->        if (grub_errno)
-> -	return grub_errno;
-> +	goto out;
-> +      grub_free (buf);
-
-Ditto.
-
->        return grub_error (GRUB_ERR_BAD_OS, N_("premature end of file %s"),
->  			 elf->file->name);
->      }
-> @@ -123,14 +124,14 @@ parse_xen_guest (grub_elf_t elf, struct grub_xen_file_info *xi,
->  	{
->  	  xi->virt_base = grub_strtoull (ptr + sizeof ("VIRT_BASE=") - 1, &ptr, 16);
->  	  if (grub_errno)
-> -	    return grub_errno;
-> +	    goto out;
-
-Ditto.
-
->  	  continue;
->  	}
->        if (grub_strncmp (ptr, "VIRT_ENTRY=", sizeof ("VIRT_ENTRY=") - 1) == 0)
->  	{
->  	  xi->entry_point = grub_strtoull (ptr + sizeof ("VIRT_ENTRY=") - 1, &ptr, 16);
->  	  if (grub_errno)
-> -	    return grub_errno;
-> +	    goto out;
-
-Ditto.
-
->  	  continue;
->  	}
->        if (grub_strncmp (ptr, "HYPERCALL_PAGE=", sizeof ("HYPERCALL_PAGE=") - 1) == 0)
-> @@ -138,7 +139,7 @@ parse_xen_guest (grub_elf_t elf, struct grub_xen_file_info *xi,
->  	  xi->hypercall_page = grub_strtoull (ptr + sizeof ("HYPERCALL_PAGE=") - 1, &ptr, 16);
->  	  xi->has_hypercall_page = 1;
->  	  if (grub_errno)
-> -	    return grub_errno;
-> +	    goto out;
-
-Ditto.
-
->  	  continue;
->  	}
->        if (grub_strncmp (ptr, "ELF_PADDR_OFFSET=", sizeof ("ELF_PADDR_OFFSET=") - 1) == 0)
-> @@ -146,7 +147,7 @@ parse_xen_guest (grub_elf_t elf, struct grub_xen_file_info *xi,
->  	  xi->paddr_offset = grub_strtoull (ptr + sizeof ("ELF_PADDR_OFFSET=") - 1, &ptr, 16);
->  	  has_paddr = 1;
->  	  if (grub_errno)
-> -	    return grub_errno;
-> +	    goto out;
-
-Ditto.
-
->  	  continue;
->  	}
->      }
-> @@ -154,7 +155,11 @@ parse_xen_guest (grub_elf_t elf, struct grub_xen_file_info *xi,
->      xi->hypercall_page = (xi->hypercall_page << 12) + xi->virt_base;
->    if (!has_paddr)
->      xi->paddr_offset = xi->virt_base;
-> -  return GRUB_ERR_NONE;
-> +
-> +out:
-> +  grub_free (buf);
-> +
-> +  return grub_errno;
-
-Make sense but this should be separate patch.
-
-Daniel
+> > +    {
+> > +      aligned_buf = grub_memalign (io_align, num_bytes);
+> > +      if (! aligned_buf)
+> > +	return GRUB_EFI_OUT_OF_RESOURCES;
+> > +      if (wr)
+> > +	grub_memcpy (aligned_buf, buf, num_bytes);
+> > +    }
+> > +  else
+> > +    {
+> > +      aligned_buf = buf;
+> > +    }
+> > +
+> > +  status =  efi_call_5 ((wr ? bio->write_blocks : bio->read_blocks), bio,
+> > +			bio->media->media_id, (grub_efi_uint64_t) sector,
+> > +			(grub_efi_uintn_t) num_bytes, aligned_buf);
+> > +
+> > +  if ((unsigned long) buf & (io_align - 1))
+> > +    {
+> > +      if (!wr)
+> > +	grub_memcpy (buf, aligned_buf, num_bytes);
+> > +      grub_free (aligned_buf);
+> > +    }
+> > +
+> > +  return status;
+> >  }
+> >  
+> >  static grub_err_t
+> > 
+> 
+> 
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
 
