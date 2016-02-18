@@ -1,65 +1,49 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aWFY3-0005Yz-0k
-	for mharc-grub-devel@gnu.org; Wed, 17 Feb 2016 22:46:35 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:41412)
+	id 1aWLZw-0005ga-N0
+	for mharc-grub-devel@gnu.org; Thu, 18 Feb 2016 05:12:56 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:51925)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1aWFXz-0005Wx-9e
-	for grub-devel@gnu.org; Wed, 17 Feb 2016 22:46:32 -0500
+	(envelope-from <daniel.kiper@oracle.com>) id 1aWLZt-0005bj-4D
+	for grub-devel@gnu.org; Thu, 18 Feb 2016 05:12:54 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1aWFXw-0002aA-34
-	for grub-devel@gnu.org; Wed, 17 Feb 2016 22:46:31 -0500
-Received: from mail-lf0-x22c.google.com ([2a00:1450:4010:c07::22c]:36031)
+	(envelope-from <daniel.kiper@oracle.com>) id 1aWLZo-0002Z6-V5
+	for grub-devel@gnu.org; Thu, 18 Feb 2016 05:12:52 -0500
+Received: from userp1040.oracle.com ([156.151.31.81]:39797)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1aWFXv-0002a5-Qt
-	for grub-devel@gnu.org; Wed, 17 Feb 2016 22:46:28 -0500
-Received: by mail-lf0-x22c.google.com with SMTP id 78so24027405lfy.3
-	for <grub-devel@gnu.org>; Wed, 17 Feb 2016 19:46:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=subject:to:references:from:message-id:date:user-agent:mime-version
-	:in-reply-to:content-type:content-transfer-encoding;
-	bh=A02CEB+zWeKHHYdrn9iXc8mCG9VmqkFvHWds/kjp6XE=;
-	b=aY1MPRel5E/dVQ9Ah+0uOgCOoSbBlWW1V/gnAbElLvOPKppmfQX0DkNv7sLPsb5UKO
-	DeGDCS2XH05Wg2e+zHQ7h516nlgrSbv6S2u0a3/vjaYydIEBEFRIwfFr4miA2RuXYOyu
-	sRsY9decB+YtOcnhv0ropxYP5ohbxQdCmYkx3HJG7EKGVh15pqlXTNW2oGj7tD/CdBQ1
-	XKcnmXsTsI5F6sadjiKej5SuzsvSBCXuCT6ENUzFwLRLsafXixr49Go1NsEcXM1t/euj
-	b6H/c2sMyL3h2nAqsUEYa9zcc87blkRvFd4WLbEekZ1asCm6fJVBkf5ggDCl/Eejq4R/
-	aqeQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20130820;
-	h=x-gm-message-state:subject:to:references:from:message-id:date
-	:user-agent:mime-version:in-reply-to:content-type
-	:content-transfer-encoding;
-	bh=A02CEB+zWeKHHYdrn9iXc8mCG9VmqkFvHWds/kjp6XE=;
-	b=EOaA1IbnwnijWEi8mZP/zGvUMpzcyUAsp2aYp6PZfFRsLrtVa1lA0jcTt4YbD28XfW
-	tzGwFkHdRKjTs67PRtCXvbK/e5Xf6KyFYtYNZwS6hij+s0cWN5FeOZ+7ttzIXg1YLP+I
-	QNs7+D1pN4AfBErl3z/DMl+X21QNQ1g2h6APETkAeoH6+rgQj2BPAMpOKIPd+FMJMl0q
-	Ni1pY4L741rBjnHbJwrKuoFljuxvBC2i2OxfdCjj6N1ecYeOUDBCrPKRTypoZWeWSrgc
-	xpOGYNtcnz86CLBUfgg+BNQkthW3p2i+uiQyBFg9LqhorgPklNbsFpRmbr2rwHJ0pPD2
-	5XWA==
-X-Gm-Message-State: AG10YOTU0rrJk77Y9JzNn6fdk125NAWjENjp2KouIjTp6iHGoRq1lZYf7vs35+X8vshLDQ==
-X-Received: by 10.25.209.83 with SMTP id i80mr2281276lfg.74.1455767186907;
-	Wed, 17 Feb 2016 19:46:26 -0800 (PST)
-Received: from [192.168.1.41] (ppp109-252-76-159.pppoe.spdop.ru.
-	[109.252.76.159])
-	by smtp.gmail.com with ESMTPSA id s75sm641575lfs.21.2016.02.17.19.46.25
-	for <grub-devel@gnu.org> (version=TLSv1/SSLv3 cipher=OTHER);
-	Wed, 17 Feb 2016 19:46:25 -0800 (PST)
-Subject: Re: Behavior of file test operations on symlinks
-To: grub-devel@gnu.org
-References: <CALKzxMRzdJuZj6vkTOJ_kh=M5dqTrQ2ocufx4kGaJsec573gTA@mail.gmail.com>
-	<56C4A305.8010206@gmail.com>
-	<CALKzxMSMG2tA8TTSrWMnV0jEj65Oxhh1cL8S7ZOfp=+6wHfMKg@mail.gmail.com>
-From: Andrei Borzenkov <arvidjaar@gmail.com>
-Message-ID: <56C53E91.5020705@gmail.com>
-Date: Thu, 18 Feb 2016 06:46:25 +0300
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
-	Thunderbird/38.5.1
+	(envelope-from <daniel.kiper@oracle.com>) id 1aWLZo-0002Yt-NM
+	for grub-devel@gnu.org; Thu, 18 Feb 2016 05:12:48 -0500
+Received: from aserv0022.oracle.com (aserv0022.oracle.com [141.146.126.234])
+	by userp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
+	ESMTP id u1IACfD5032154
+	(version=TLSv1 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK);
+	Thu, 18 Feb 2016 10:12:41 GMT
+Received: from aserv0122.oracle.com (aserv0122.oracle.com [141.146.126.236])
+	by aserv0022.oracle.com (8.13.8/8.13.8) with ESMTP id u1IACema013725
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=FAIL);
+	Thu, 18 Feb 2016 10:12:40 GMT
+Received: from abhmp0013.oracle.com (abhmp0013.oracle.com [141.146.116.19])
+	by aserv0122.oracle.com (8.13.8/8.13.8) with ESMTP id u1IACYeG001620;
+	Thu, 18 Feb 2016 10:12:39 GMT
+Received: from olila.local.net-space.pl (/10.175.243.210)
+	by default (Oracle Beehive Gateway v4.0)
+	with ESMTP ; Thu, 18 Feb 2016 02:12:33 -0800
+Date: Thu, 18 Feb 2016 11:12:29 +0100
+From: Daniel Kiper <daniel.kiper@oracle.com>
+To: Juergen Gross <jgross@suse.com>
+Subject: Re: [PATCH v3 01/10] xen: make xen loader callable multiple times
+Message-ID: <20160218101229.GW3482@olila.local.net-space.pl>
+References: <1455729577-23702-1-git-send-email-jgross@suse.com>
+	<1455729577-23702-2-git-send-email-jgross@suse.com>
 MIME-Version: 1.0
-In-Reply-To: <CALKzxMSMG2tA8TTSrWMnV0jEj65Oxhh1cL8S7ZOfp=+6wHfMKg@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2a00:1450:4010:c07::22c
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <1455729577-23702-2-git-send-email-jgross@suse.com>
+User-Agent: Mutt/1.5.21 (2010-09-15)
+X-Source-IP: aserv0022.oracle.com [141.146.126.234]
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
+X-Received-From: 156.151.31.81
+Cc: grub-devel@gnu.org, phcoder@gmail.com, mchang@suse.com,
+	xen-devel@lists.xen.org
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -72,67 +56,175 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 18 Feb 2016 03:46:32 -0000
+X-List-Received-Date: Thu, 18 Feb 2016 10:12:55 -0000
 
-17.02.2016 23:19, Alan Dunn пишет:
-> On Wed, Feb 17, 2016 at 8:42 AM, Andrei Borzenkov <arvidjaar@gmail.com>
-> wrote:
-> 
->> 17.02.2016 03:34, Alan Dunn пишет:
->>> Hi folks,
->>>
->>> Apologies if the following has already come up on this list; I looked for
->>> it and could not find any mention of it.
->>>
->>> I noticed that in a GRUB script "[ -f <dangling symlink path> ]"
->> evaluates
->>> to true.  This is unlike the behavior of the "test" binary, in which it
->>> returns false: most file test operations dereference their symlinks
->>> recursively (i.e., strace on Linux reveals they use stat, which does
->>> this).  By contrast, "[ -s <dangling symlink path> ]" evaluates to false,
->>> which seems inconsistent since if the file exists by -f, then it seems
->> like
->>> -f is referring to the symlink itself, which has non-zero file size.
->>>
->>
->> It looks rather side effect of implementation which looks for directory
->> entry.
->>
->> It is straightforward to fix it by just trying to grub_file_open() which
->> fails in this case. But the interesting question is semantic of both
->> tests with mandatory signature checking in place. I.e. if signature for
->> a file is invalid, should "test -s" and "test -f" still report true? I
->> suppose yes, because file still exists.
->>
->>> I was curious whether there is some motivation with respect to any
->>> deviations that GRUB has in interpreting file test operations in
->> comparison
->>> to the "test" binary, or whether this is considered a bug/thing that
->> should
->>> be improved in the documentation.  The GRUB manual (
->>> http://git.savannah.gnu.org/cgit/grub.git/tree/docs/grub.texi) only
->>> indicates that -f tests whether the "file exists and is not a directory"
->>
->> Well, current behavior is compliant with this description (symlink does
->> exist and it is not directory), it is just not very useful in practice.
->> Actually implementing "test -h" is pretty trivial.
->>
->>> without specifying the symlink behavior (unlike "man test").
->>>
->>
->> I vote for changing it to follow symlink. Anyone has argument to keep
->> current behavior?
->>
-> 
-> If I were going to design GRUB's behavior, I would make all file-related
-> tests that GRUB implements (-d, -e, -f, -s, -nt, -ot) follow symlinks, like
-> test in coreutils does, for consistency.  If that sounds reasonable to the
-> list, I'm happy to try to produce such a patch.  Offhand, it seems like the
-> basic strategy would be to modify get_fileinfo (in
-> grub-core/commands/test.c) to follow symlinks.
-> 
+On Wed, Feb 17, 2016 at 06:19:28PM +0100, Juergen Gross wrote:
+> The loader for xen paravirtualized environment isn't callable multiple
+> times as it won't free any memory in case of failure.
+>
+> Call grub_relocator_unload() as other modules do it before allocating
 
-It means reimplementing symlink traversal yet again and doing it pretty
-inefficiently. Storing mtime in struct grub_file and using
-grub_file_open seems to be the least evil.
+Do you mean grub_xen_reset?
+
+> a new relocator or when unloading the module.
+>
+> Signed-off-by: Juergen Gross <jgross@suse.com>
+> ---
+>  grub-core/loader/i386/xen.c        | 28 +++++++++++++++++++---------
+>  grub-core/loader/i386/xen_fileXX.c | 17 +++++++++++------
+>  2 files changed, 30 insertions(+), 15 deletions(-)
+>
+> diff --git a/grub-core/loader/i386/xen.c b/grub-core/loader/i386/xen.c
+> index c4d9689..ff7c553 100644
+> --- a/grub-core/loader/i386/xen.c
+> +++ b/grub-core/loader/i386/xen.c
+> @@ -316,11 +316,23 @@ grub_xen_boot (void)
+>  				  xen_inf.virt_base);
+>  }
+>
+> +static void
+> +grub_xen_reset (void)
+> +{
+> +  grub_memset (&next_start, 0, sizeof (next_start));
+> +  xen_module_info_page = NULL;
+> +  n_modules = 0;
+> +
+> +  grub_relocator_unload (relocator);
+> +  relocator = NULL;
+> +  loaded = 0;
+> +}
+> +
+>  static grub_err_t
+>  grub_xen_unload (void)
+>  {
+> +  grub_xen_reset ();
+>    grub_dl_unref (my_mod);
+> -  loaded = 0;
+>    return GRUB_ERR_NONE;
+>  }
+>
+> @@ -403,10 +415,7 @@ grub_cmd_xen (grub_command_t cmd __attribute__ ((unused)),
+>
+>    grub_loader_unset ();
+>
+> -  grub_memset (&next_start, 0, sizeof (next_start));
+> -
+> -  xen_module_info_page = NULL;
+> -  n_modules = 0;
+> +  grub_xen_reset ();
+>
+>    grub_create_loader_cmdline (argc - 1, argv + 1,
+>  			      (char *) next_start.cmd_line,
+> @@ -503,16 +512,17 @@ grub_cmd_xen (grub_command_t cmd __attribute__ ((unused)),
+>    goto fail;
+>
+>  fail:
+> +  err = grub_errno;
+
+I do not think this is needed.
+
+>    if (elf)
+>      grub_elf_close (elf);
+>    else if (file)
+>      grub_file_close (file);
+>
+> -  if (grub_errno != GRUB_ERR_NONE)
+> -    loaded = 0;
+> +  if (err != GRUB_ERR_NONE)
+> +    grub_xen_reset ();
+>
+> -  return grub_errno;
+> +  return err;
+>  }
+>
+>  static grub_err_t
+> @@ -552,7 +562,7 @@ grub_cmd_initrd (grub_command_t cmd __attribute__ ((unused)),
+>      {
+>        err = grub_relocator_alloc_chunk_addr (relocator, &ch, max_addr, size);
+>        if (err)
+> -	return err;
+> +	goto fail;
+
+It looks that this change should not be part of this patch.
+
+>        if (grub_initrd_load (&initrd_ctx, argv,
+>  			    get_virtual_current_address (ch)))
+> diff --git a/grub-core/loader/i386/xen_fileXX.c b/grub-core/loader/i386/xen_fileXX.c
+> index 1ba5649..5475819 100644
+> --- a/grub-core/loader/i386/xen_fileXX.c
+> +++ b/grub-core/loader/i386/xen_fileXX.c
+> @@ -35,7 +35,8 @@ parse_xen_guest (grub_elf_t elf, struct grub_xen_file_info *xi,
+>    if (grub_file_read (elf->file, buf, sz) != (grub_ssize_t) sz)
+>      {
+>        if (grub_errno)
+> -	return grub_errno;
+> +	goto out;
+> +      grub_free (buf);
+
+Ditto.
+
+>        return grub_error (GRUB_ERR_BAD_OS, N_("premature end of file %s"),
+>  			 elf->file->name);
+>      }
+> @@ -123,14 +124,14 @@ parse_xen_guest (grub_elf_t elf, struct grub_xen_file_info *xi,
+>  	{
+>  	  xi->virt_base = grub_strtoull (ptr + sizeof ("VIRT_BASE=") - 1, &ptr, 16);
+>  	  if (grub_errno)
+> -	    return grub_errno;
+> +	    goto out;
+
+Ditto.
+
+>  	  continue;
+>  	}
+>        if (grub_strncmp (ptr, "VIRT_ENTRY=", sizeof ("VIRT_ENTRY=") - 1) == 0)
+>  	{
+>  	  xi->entry_point = grub_strtoull (ptr + sizeof ("VIRT_ENTRY=") - 1, &ptr, 16);
+>  	  if (grub_errno)
+> -	    return grub_errno;
+> +	    goto out;
+
+Ditto.
+
+>  	  continue;
+>  	}
+>        if (grub_strncmp (ptr, "HYPERCALL_PAGE=", sizeof ("HYPERCALL_PAGE=") - 1) == 0)
+> @@ -138,7 +139,7 @@ parse_xen_guest (grub_elf_t elf, struct grub_xen_file_info *xi,
+>  	  xi->hypercall_page = grub_strtoull (ptr + sizeof ("HYPERCALL_PAGE=") - 1, &ptr, 16);
+>  	  xi->has_hypercall_page = 1;
+>  	  if (grub_errno)
+> -	    return grub_errno;
+> +	    goto out;
+
+Ditto.
+
+>  	  continue;
+>  	}
+>        if (grub_strncmp (ptr, "ELF_PADDR_OFFSET=", sizeof ("ELF_PADDR_OFFSET=") - 1) == 0)
+> @@ -146,7 +147,7 @@ parse_xen_guest (grub_elf_t elf, struct grub_xen_file_info *xi,
+>  	  xi->paddr_offset = grub_strtoull (ptr + sizeof ("ELF_PADDR_OFFSET=") - 1, &ptr, 16);
+>  	  has_paddr = 1;
+>  	  if (grub_errno)
+> -	    return grub_errno;
+> +	    goto out;
+
+Ditto.
+
+>  	  continue;
+>  	}
+>      }
+> @@ -154,7 +155,11 @@ parse_xen_guest (grub_elf_t elf, struct grub_xen_file_info *xi,
+>      xi->hypercall_page = (xi->hypercall_page << 12) + xi->virt_base;
+>    if (!has_paddr)
+>      xi->paddr_offset = xi->virt_base;
+> -  return GRUB_ERR_NONE;
+> +
+> +out:
+> +  grub_free (buf);
+> +
+> +  return grub_errno;
+
+Make sense but this should be separate patch.
+
+Daniel
 
