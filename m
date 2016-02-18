@@ -1,65 +1,49 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aWQV3-0008AW-GM
-	for mharc-grub-devel@gnu.org; Thu, 18 Feb 2016 10:28:13 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:46726)
+	id 1aWRcu-0006ad-6r
+	for mharc-grub-devel@gnu.org; Thu, 18 Feb 2016 11:40:24 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:53810)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1aWQV0-00089X-HT
-	for grub-devel@gnu.org; Thu, 18 Feb 2016 10:28:11 -0500
+	(envelope-from <daniel.kiper@oracle.com>) id 1aWRcp-0006VQ-CN
+	for grub-devel@gnu.org; Thu, 18 Feb 2016 11:40:21 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1aWQUz-00045n-CI
-	for grub-devel@gnu.org; Thu, 18 Feb 2016 10:28:10 -0500
-Received: from mail-wm0-x236.google.com ([2a00:1450:400c:c09::236]:34424)
+	(envelope-from <daniel.kiper@oracle.com>) id 1aWRck-0001K6-8A
+	for grub-devel@gnu.org; Thu, 18 Feb 2016 11:40:19 -0500
+Received: from userp1040.oracle.com ([156.151.31.81]:44449)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1aWQUz-00045N-1y
-	for grub-devel@gnu.org; Thu, 18 Feb 2016 10:28:09 -0500
-Received: by mail-wm0-x236.google.com with SMTP id b205so30148478wmb.1
-	for <grub-devel@gnu.org>; Thu, 18 Feb 2016 07:28:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=subject:to:references:from:message-id:date:user-agent:mime-version
-	:in-reply-to:content-type;
-	bh=Ek4VX0K0GbIJjRlUZce6BWztW4c0YBddgZ1e//LXbIY=;
-	b=owaYS8+8giI+9N9RnsG30Whas0tC+6v+04enNfNg8CZHY8w9OOcXJxsMyOAcs3CmTD
-	cJ8FSaN4dmoF9ygllYJ/Lzw8T3sFWTvZbL/OA1aV5w1EgGWpIG1YqSXxZmoC57KUo5z3
-	AF/7DSNgvCPthaplKsjQNzUVawY8+E5UJYcoNZUng7MFt4S088d7jE9UaYo16ZSpUWex
-	MsRgvuId/2gjQcgqSUBB79/UzifUcUttDPp2TEi0XViUSYrz3xHv9EEXh95Fz9MooTTV
-	wjPGSoElqodkuE3zAZUo1jYDnNkP1mbyoAv2dTYt0/1FpOz98gZcBSrs84ck5g2FDl6I
-	gSOg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20130820;
-	h=x-gm-message-state:subject:to:references:from:message-id:date
-	:user-agent:mime-version:in-reply-to:content-type;
-	bh=Ek4VX0K0GbIJjRlUZce6BWztW4c0YBddgZ1e//LXbIY=;
-	b=aHZ+ouLWoRYLuOyrjAqfaVWFb8IsLPNhJpM1j//vL9jeQ/HHzggOTiCIQ0NIFTT9v0
-	eiytVw713/GlsDLmxCQK20rmGWCTS7rw9IN6cX1FcN9O/rRUrh5x4KzmsX93/R47jh1N
-	Yq+x0pNMnvzMksatSz0LZ4IMW2Oxkr3YjdBgJJFNN13WPpdTk0SCsbWwWSV598tm3PYb
-	7sFBFb3YuHvyVBmvuOCibi4oS4nLhYVon08tGhk1uUHJ23vQGRlna8EtodQ6aIdynRQl
-	83vTSmtGQE/pVyfJ3reAZbf2n3ccMx2WspOXwIXc+QY1J43UXeAnjix6YBnmEmDo3+TC
-	O5kQ==
-X-Gm-Message-State: AG10YORVPywqR2vF/g3KJ8clJSf0U0RVUmNUyePYahHzYqFXfd7MYtdC4giUSeOKFtDgBw==
-X-Received: by 10.194.92.226 with SMTP id cp2mr7997554wjb.180.1455809288400;
-	Thu, 18 Feb 2016 07:28:08 -0800 (PST)
-Received: from ?IPv6:2620:0:105f:fd00:a2a8:cdff:fe64:b3b5?
-	([2620:0:105f:fd00:a2a8:cdff:fe64:b3b5])
-	by smtp.gmail.com with ESMTPSA id
-	bg1sm7066814wjc.27.2016.02.18.07.28.06 for <grub-devel@gnu.org>
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Thu, 18 Feb 2016 07:28:06 -0800 (PST)
-Subject: Re: [PATCH] efidisk: Respect block_io_protocol buffer alignment
-To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <1455807659-21474-1-git-send-email-leif.lindholm@linaro.org>
-From: =?UTF-8?Q?Vladimir_'=cf=86-coder/phcoder'_Serbinenko?=
-	<phcoder@gmail.com>
-Message-ID: <56C5E2FE.7080806@gmail.com>
-Date: Thu, 18 Feb 2016 16:27:58 +0100
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
-	Icedove/38.6.0
+	(envelope-from <daniel.kiper@oracle.com>) id 1aWRcj-0001K2-Ty
+	for grub-devel@gnu.org; Thu, 18 Feb 2016 11:40:14 -0500
+Received: from userv0022.oracle.com (userv0022.oracle.com [156.151.31.74])
+	by userp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
+	ESMTP id u1IGe7qU031815
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Thu, 18 Feb 2016 16:40:08 GMT
+Received: from aserv0121.oracle.com (aserv0121.oracle.com [141.146.126.235])
+	by userv0022.oracle.com (8.14.4/8.13.8) with ESMTP id u1IGe7p1014368
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=FAIL);
+	Thu, 18 Feb 2016 16:40:07 GMT
+Received: from abhmp0007.oracle.com (abhmp0007.oracle.com [141.146.116.13])
+	by aserv0121.oracle.com (8.13.8/8.13.8) with ESMTP id u1IGe5Uw026408;
+	Thu, 18 Feb 2016 16:40:07 GMT
+Received: from olila.local.net-space.pl (/10.175.243.210)
+	by default (Oracle Beehive Gateway v4.0)
+	with ESMTP ; Thu, 18 Feb 2016 08:40:04 -0800
+Date: Thu, 18 Feb 2016 17:40:01 +0100
+From: Daniel Kiper <daniel.kiper@oracle.com>
+To: Juergen Gross <jgross@suse.com>
+Subject: Re: [PATCH v3 09/10] xen: modify page table construction
+Message-ID: <20160218164001.GE3482@olila.local.net-space.pl>
+References: <1455729577-23702-1-git-send-email-jgross@suse.com>
+	<1455729577-23702-10-git-send-email-jgross@suse.com>
 MIME-Version: 1.0
-In-Reply-To: <1455807659-21474-1-git-send-email-leif.lindholm@linaro.org>
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="989BA5ORRxofaV9qoGVvQKTxS3J4NHoxP"
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2a00:1450:400c:c09::236
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <1455729577-23702-10-git-send-email-jgross@suse.com>
+User-Agent: Mutt/1.5.21 (2010-09-15)
+X-Source-IP: userv0022.oracle.com [156.151.31.74]
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
+X-Received-From: 156.151.31.81
+Cc: grub-devel@gnu.org, phcoder@gmail.com, mchang@suse.com,
+	xen-devel@lists.xen.org
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -72,153 +56,441 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 18 Feb 2016 15:28:11 -0000
+X-List-Received-Date: Thu, 18 Feb 2016 16:40:21 -0000
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---989BA5ORRxofaV9qoGVvQKTxS3J4NHoxP
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-
-On 18.02.2016 16:00, Leif Lindholm wrote:
-> Returned from the OpenProtocol operation, the grub_efi_block_io_media
-> structure contains the io_align field, specifying the minimum alignment=
-
-> required for buffers used in any data transfers with the device.
->=20
-> Make grub_efidisk_readwrite() allocate a temporary buffer, aligned to
-> this boundary, if the buffer passed to it does not already meet the
-> requirements.
->=20
-> Also sanity check the io_align field in grub_efidisk_open() for
-> power-of-two-ness and bail if invalid.
->=20
-> Reported-by: Jeremy Linton <jeremy.linton@arm.com>
+On Wed, Feb 17, 2016 at 06:19:36PM +0100, Juergen Gross wrote:
+> Modify the page table construction to allow multiple virtual regions
+> to be mapped. This is done as preparation for removing the p2m list
+> from the initial kernel mapping in order to support huge pv domains.
+>
+> This allows a cleaner approach for mapping the relocator page by
+> using this capability.
+>
+> The interface to the assembler level of the relocator has to be changed
+> in order to be able to process multiple page table areas.
+>
+> Signed-off-by: Juergen Gross <jgross@suse.com>
 > ---
->=20
-> v3 - Fixed up types and added a check on the io_align field, as per
->      Andrei's comments.
->=20
->  grub-core/disk/efi/efidisk.c | 53 ++++++++++++++++++++++++++++++++++++=
-++------
->  1 file changed, 46 insertions(+), 7 deletions(-)
->=20
-> diff --git a/grub-core/disk/efi/efidisk.c b/grub-core/disk/efi/efidisk.=
-c
-> index 1c00e3e..c1afbe4 100644
-> --- a/grub-core/disk/efi/efidisk.c
-> +++ b/grub-core/disk/efi/efidisk.c
-> @@ -463,6 +463,7 @@ grub_efidisk_open (const char *name, struct grub_di=
-sk *disk)
->    int num;
->    struct grub_efidisk_data *d =3D 0;
->    grub_efi_block_io_media_t *m;
-> +  unsigned long i =3D 0;
-> =20
->    grub_dprintf ("efidisk", "opening %s\n", name);
-> =20
-> @@ -491,10 +492,21 @@ grub_efidisk_open (const char *name, struct grub_=
-disk *disk)
-> =20
->    disk->id =3D ((num << GRUB_CHAR_BIT) | name[0]);
->    m =3D d->block_io->media;
-> +  /* Ensure required buffer alignment is a power of two (or is zero). =
-*/
-> +  do
-> +    {
-> +      if ((m->io_align & (1UL << i)) && (m->io_align & ~(1UL << i)))
-> +	return grub_error (GRUB_ERR_IO, "invalid buffer alignment %d",
-> +			   m->io_align);
-> +    }
-> +  while (++i < (sizeof (grub_addr_t) * 8));
+> V3: use constants instead of numbers as requested by Daniel Kiper
+>     add lots of comments to assembly code as requested by Daniel Kiper
+> ---
+>  grub-core/lib/i386/xen/relocator.S   |  87 ++++++----
+>  grub-core/lib/x86_64/xen/relocator.S | 134 ++++++---------
+>  grub-core/lib/xen/relocator.c        |  25 ++-
+>  grub-core/loader/i386/xen.c          | 325 ++++++++++++++++++++++++-----------
+>  include/grub/i386/memory.h           |   7 +
+>  include/grub/xen/relocator.h         |   6 +-
+>  6 files changed, 354 insertions(+), 230 deletions(-)
+>
+> diff --git a/grub-core/lib/i386/xen/relocator.S b/grub-core/lib/i386/xen/relocator.S
+> index 694a54c..f1c729e 100644
+> --- a/grub-core/lib/i386/xen/relocator.S
+> +++ b/grub-core/lib/i386/xen/relocator.S
+> @@ -16,6 +16,8 @@
+>   *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
+>   */
+>
+> +#include <grub/i386/memory.h>
+> +#include <grub/i386/types.h>
+>  #include <grub/symbol.h>
+>  #include <grub/xen.h>
+>
+> @@ -23,78 +25,86 @@
+>
+>  VARIABLE(grub_relocator_xen_remap_start)
+>  LOCAL(base):
+> -	/* mov imm32, %ebx */
+> +	/* Remap the remapper to it's new address. */
+> +	/* mov imm32, %ebx - %ebx: new virtual address of remapper */
+>  	.byte	0xbb
+>  VARIABLE(grub_relocator_xen_remapper_virt)
+>  	.long	0
+>
+> -	/* mov imm32, %ecx */
+> +	/* mov imm32, %ecx - %ecx: low part of page table entry */
+>  	.byte	0xb9
+>  VARIABLE(grub_relocator_xen_remapper_map)
+>  	.long	0
+>
+> -	/* mov imm32, %edx */
+> +	/* mov imm32, %edx  - %edx: high part of page table entry */
+>  	.byte	0xba
+>  VARIABLE(grub_relocator_xen_remapper_map_high)
+>  	.long	0
+>
+> -	movl	%ebx, %ebp
+> +	movl	%ebx, %ebp	/* %ebx is clobbered by hypercall */
+>
+> -	movl    $2, %esi
+> +	movl    $UVMF_INVLPG, %esi	/* esi: flags (inv. single entry) */
+>  	movl    $__HYPERVISOR_update_va_mapping, %eax
+>  	int     $0x82
+>
+>  	movl	%ebp, %ebx
+>  	addl   $(LOCAL(cont) - LOCAL(base)), %ebx
+>
+> -	jmp *%ebx
+> +	jmp *%ebx		/* Continue with new virtual address */
+>
+>  LOCAL(cont):
+> -	xorl	%eax, %eax
+> -	movl	%eax, %ebp
+> +	/* Modify mappings of new page tables to be read-only. */
+> +	/* mov imm32, %eax */
+> +	.byte	0xb8
+> +VARIABLE(grub_relocator_xen_paging_areas_addr)
+> +	.long	0
+> +	movl	%eax, %ebx
+>  1:
+> +	movl	0(%ebx), %ebp	/* Get start pfn of the current area */
+> +	movl	GRUB_TARGET_SIZEOF_LONG(%ebx), %ecx	/* Get # of pg tables */
+> +	testl	%ecx, %ecx	/* 0 -> last area reached */
+> +	jz	3f
+> +	addl	$(2 * GRUB_TARGET_SIZEOF_LONG), %ebx
+> +	movl	%ebx, %esp	/* Save current area pointer */
+>
+> +2:
+> +	movl	%ecx, %edi
+>  	/* mov imm32, %eax */
+>  	.byte	0xb8
+>  VARIABLE(grub_relocator_xen_mfn_list)
+>  	.long	0
+> -	movl	%eax, %edi
+> -	movl	%ebp, %eax
+> -	movl    0(%edi, %eax, 4), %ecx
+> -
+> -	/* mov imm32, %ebx */
+> -	.byte	0xbb
+> -VARIABLE(grub_relocator_xen_paging_start)
+> -	.long	0
+> -	shll	$12, %eax
+> -	addl	%eax, %ebx
+> +	movl    0(%eax, %ebp, 4), %ecx	/* mfn */
+> +	movl	%ebp, %ebx
+> +	shll	$PAGE_SHIFT, %ebx	/* virtual address (1:1 mapping) */
+>  	movl    %ecx, %edx
+> -	shll    $12,  %ecx
+> -	shrl    $20,  %edx
+> -	orl     $5, %ecx
+> -	movl    $2, %esi
+> +	shll    $PAGE_SHIFT,  %ecx	/* prepare pte low part */
+> +	shrl    $(32 - PAGE_SHIFT),  %edx	/* pte high part */
+> +	orl     $(GRUB_PAGE_PRESENT | GRUB_PAGE_USER), %ecx	/* pte low */
+> +	movl    $UVMF_INVLPG, %esi
+>  	movl    $__HYPERVISOR_update_va_mapping, %eax
+> -	int     $0x82
+> +	int     $0x82		/* parameters: eax, ebx, ecx, edx, esi */
+>
+> -	incl	%ebp
+> -	/* mov imm32, %ecx */
+> -	.byte	0xb9
+> -VARIABLE(grub_relocator_xen_paging_size)
+> -	.long	0
+> -	cmpl	%ebp, %ecx
+> +	incl	%ebp		/* next pfn */
+> +	movl	%edi, %ecx
+>
+> -	ja	1b
+> +	loop	2b
+>
+> +	mov	%esp, %ebx	/* restore area poniter */
+> +	jmp	1b
 > +
-if (m->io_align & (m->io_align - 1)) { ...error handling... }
-
->    /* FIXME: Probably it is better to store the block size in the disk,=
-
->       and total sectors should be replaced with total blocks.  */
-> -  grub_dprintf ("efidisk", "m =3D %p, last block =3D %llx, block size =
-=3D %x\n",
-> -		m, (unsigned long long) m->last_block, m->block_size);
-> +  grub_dprintf ("efidisk",
-> +		"m =3D %p, last block =3D %llx, block size =3D %x, io align =3D %x\n=
-",
-> +		m, (unsigned long long) m->last_block, m->block_size,
-> +		m->io_align);
->    disk->total_sectors =3D m->last_block + 1;
->    /* Don't increase this value due to bug in some EFI.  */
->    disk->max_agglomerate =3D 0xa0000 >> (GRUB_DISK_CACHE_BITS + GRUB_DI=
-SK_SECTOR_BITS);
-> @@ -524,15 +536,42 @@ grub_efidisk_readwrite (struct grub_disk *disk, g=
-rub_disk_addr_t sector,
->  {
->    struct grub_efidisk_data *d;
->    grub_efi_block_io_t *bio;
-> +  grub_efi_status_t status;
-> +  grub_size_t io_align, num_bytes;
-> +  char *aligned_buf;
-> =20
->    d =3D disk->data;
->    bio =3D d->block_io;
-> =20
-> -  return efi_call_5 ((wr ? bio->write_blocks : bio->read_blocks), bio,=
-
-> -		     bio->media->media_id,
-> -		     (grub_efi_uint64_t) sector,
-> -		     (grub_efi_uintn_t) size << disk->log_sector_size,
-> -		     buf);
-> +  /* Set alignment to 1 if 0 specified */
-> +  io_align =3D bio->media->io_align ? bio->media->io_align : 1;
-> +  num_bytes =3D size << disk->log_sector_size;
+> +3:
+> +	/* Switch page tables: pin new L3 pt, load cr3, unpin old L3. */
+>  	/* mov imm32, %ebx */
+>  	.byte	0xbb
+>  VARIABLE(grub_relocator_xen_mmu_op_addr)
+>  	.long  0
+> -	movl   $3, %ecx
+> -	movl   $0, %edx
+> -	movl   $0x7FF0, %esi
+> +	movl   $3, %ecx		/* 3 mmu ops */
+> +	movl   $0, %edx		/* pdone (not used) */
+> +	movl   $DOMID_SELF, %esi
+>  	movl   $__HYPERVISOR_mmuext_op, %eax
+>  	int     $0x82
+>
+> +	/* Continue in virtual kernel mapping. */
+>  	/* mov imm32, %eax */
+>  	.byte	0xb8
+>  VARIABLE(grub_relocator_xen_remap_continue)
+> @@ -102,6 +112,9 @@ VARIABLE(grub_relocator_xen_remap_continue)
+>
+>  	jmp *%eax
+>
+> +VARIABLE(grub_relocator_xen_paging_areas)
+> +	.long	0, 0, 0, 0, 0, 0, 0, 0
 > +
-> +  if ((grub_addr_t) buf & (io_align - 1))
-> +    {
-> +      aligned_buf =3D grub_memalign (io_align, num_bytes);
-> +      if (! aligned_buf)
-> +	return GRUB_EFI_OUT_OF_RESOURCES;
-Rather than constantly allocating and deallocating perhaps we should
-allocate maximum size and then always use the same buffer? See
-max_agglomerate. We already limit to at most 640KiB per read on EFI due
-to EFI bugs.
-> +      if (wr)
-> +	grub_memcpy (aligned_buf, buf, num_bytes);
-> +    }
-> +  else
-> +    {
-> +      aligned_buf =3D buf;
-> +    }
+>  VARIABLE(grub_relocator_xen_mmu_op)
+>  	.space 256
+>
+> @@ -109,6 +122,7 @@ VARIABLE(grub_relocator_xen_remap_end)
+>
+>
+>  VARIABLE(grub_relocator_xen_start)
+> +	/* Unmap old remapper area. */
+>  	/* mov imm32, %eax */
+>  	.byte	0xb8
+>  VARIABLE(grub_relocator_xen_remapper_virt2)
+> @@ -116,14 +130,14 @@ VARIABLE(grub_relocator_xen_remapper_virt2)
+>
+>  	movl    %eax, %edi
+>
+> -	xorl    %ecx, %ecx
+> +	xorl    %ecx, %ecx	/* Invalid pte */
+>  	xorl    %edx, %edx
+>
+> -	movl    $2, %esi
+> +	movl    $UVMF_INVLPG, %esi
+>  	movl    $__HYPERVISOR_update_va_mapping, %eax
+>  	int     $0x82
+>
+> -
+> +	/* Prepare registers for starting kernel. */
+>  	/* mov imm32, %eax */
+>  	.byte	0xb8
+>  VARIABLE(grub_relocator_xen_stack)
+> @@ -145,6 +159,7 @@ VARIABLE(grub_relocator_xen_start_info)
+>  VARIABLE(grub_relocator_xen_entry_point)
+>  	.long	0
+>
+> +	/* Now start the new kernel. */
+>  	jmp *%eax
+>
+>  VARIABLE(grub_relocator_xen_end)
+> diff --git a/grub-core/lib/x86_64/xen/relocator.S b/grub-core/lib/x86_64/xen/relocator.S
+> index 92e9e72..f5364ed 100644
+> --- a/grub-core/lib/x86_64/xen/relocator.S
+> +++ b/grub-core/lib/x86_64/xen/relocator.S
+> @@ -16,95 +16,85 @@
+>   *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
+>   */
+>
+> +#include <grub/x86_64/memory.h>
+> +#include <grub/x86_64/types.h>
+>  #include <grub/symbol.h>
+>  #include <grub/xen.h>
+>
+> +/* Macro to load an imm64 value stored by the C-part into %rax: */
+> +#define MOV_IMM64_RAX(var) .byte 0x48, 0xb8; VARIABLE(var); .quad 0
 > +
-> +  status =3D  efi_call_5 ((wr ? bio->write_blocks : bio->read_blocks),=
- bio,
-> +			bio->media->media_id, (grub_efi_uint64_t) sector,
-> +			(grub_efi_uintn_t) num_bytes, aligned_buf);
+>  	.p2align	4	/* force 16-byte alignment */
+>
+>  VARIABLE(grub_relocator_xen_remap_start)
+>  LOCAL(base):
+> -	/* mov imm64, %rax */
+> -	.byte 	0x48
+> -	.byte	0xb8
+> -VARIABLE(grub_relocator_xen_remapper_virt)
+> -	.quad	0
+> +	/* Remap the remapper to it's new address. */
+> +	MOV_IMM64_RAX(grub_relocator_xen_remapper_virt)
+>
+> -	movq    %rax, %rdi
+> -	movq    %rax, %rbx
+> +	movq    %rax, %rdi	/* %rdi: new virtual address of remapper */
+> +	movq    %rax, %rbx	/* Remember new virtual address */
+>
+> -	/* mov imm64, %rax */
+> -	.byte 	0x48
+> -	.byte	0xb8
+> -VARIABLE(grub_relocator_xen_remapper_map)
+> -	.quad	0
+> +	MOV_IMM64_RAX(grub_relocator_xen_remapper_map)
+>
+> -	movq    %rax, %rsi
+> +	movq    %rax, %rsi	/* %rsi: page table entry */
+>
+> -	movq    $2, %rdx
+> +	movq    $UVMF_INVLPG, %rdx	/* %rdx: flags (inv. single entry) */
+>  	movq    $__HYPERVISOR_update_va_mapping, %rax
+> -	syscall
+> +	syscall			/* Do the remap operation */
+>
+>  	addq   $(LOCAL(cont) - LOCAL(base)), %rbx
+>
+> -	jmp *%rbx
+> +	jmp *%rbx		/* Continue with new virtual address */
+>
+>  LOCAL(cont):
+> -
+> -	/* mov imm64, %rcx */
+> -	.byte 	0x48
+> -	.byte	0xb9
+> -VARIABLE(grub_relocator_xen_paging_size)
+> -	.quad	0
+> +	/* Modify mappings of new page tables to be read-only. */
+> +	MOV_IMM64_RAX(grub_relocator_xen_mfn_list)
+>
+> -	/* mov imm64, %rax */
+> -	.byte 	0x48
+> -	.byte	0xb8
+> -VARIABLE(grub_relocator_xen_paging_start)
+> -	.quad	0
+> +	movq	%rax, %rbx	/* %rbx is the base of the p2m list */
+> +	leaq	EXT_C(grub_relocator_xen_paging_areas) (%rip), %r8
+>
+> -	movq	%rax, %r12
+> -
+> -	/* mov imm64, %rax */
+> -	.byte 	0x48
+> -	.byte	0xb8
+> -VARIABLE(grub_relocator_xen_mfn_list)
+> -	.quad	0
+> -
+> -	movq	%rax, %rsi
+>  1:
+> +	movq	0(%r8), %r12	/* Get start pfn of the current area */
+> +	movq	GRUB_TARGET_SIZEOF_LONG(%r8), %rcx	/* Get # of pg tables */
+
+Use %r9 here and...
+
+> +	testq	%rcx, %rcx	/* 0 -> last area reached */
+> +	jz	3f
+> +2:
+>  	movq	%r12, %rdi
+> -	movq    %rsi, %rbx
+> -	movq    0(%rsi), %rsi
+> -	shlq    $12,  %rsi
+> -	orq     $5, %rsi
+> -	movq    $2, %rdx
+> -	movq    %rcx, %r9
+> +	shlq	$PAGE_SHIFT, %rdi	/* virtual address (1:1 mapping) */
+> +	movq    (%rbx, %r12, 8), %rsi	/* mfn */
+> +	shlq    $PAGE_SHIFT,  %rsi
+> +	orq     $(GRUB_PAGE_PRESENT | GRUB_PAGE_USER), %rsi	/* Build pte */
+> +	movq    $UVMF_INVLPG, %rdx
+> +	movq    %rcx, %r9	/* %rcx clobbered by hypercall */
+
+... you can avoid this...
+
+>  	movq    $__HYPERVISOR_update_va_mapping, %rax
+>  	syscall
+>
+>  	movq    %r9, %rcx
+
+and this...
+
+> -	addq    $8, %rbx
+> -	addq    $4096, %r12
+> -	movq    %rbx, %rsi
+> +	incq	%r12		/* next pfn */
+>
+> -	loop 1b
+> +	loop 2b
+>
+> -	leaq   LOCAL(mmu_op) (%rip), %rdi
+> -	movq   $3, %rsi
+> -	movq   $0, %rdx
+> -	movq   $0x7FF0, %r10
+> +	addq	$(2 * GRUB_TARGET_SIZEOF_LONG), %r8	/* next pg table area */
+> +	jmp	1b
 > +
-> +  if ((grub_addr_t) buf & (io_align - 1))
-> +    {
-> +      if (!wr)
-> +	grub_memcpy (buf, aligned_buf, num_bytes);
-> +      grub_free (aligned_buf);
-> +    }
+> +3:
+> +	/* Switch page tables: pin new L4 pt, load cr3, unpin old L4. */
+> +	leaq   EXT_C(grub_relocator_xen_mmu_op) (%rip), %rdi
+> +	movq   $3, %rsi		/* 3 mmu ops */
+> +	movq   $0, %rdx		/* pdone (not used) */
+> +	movq   $DOMID_SELF, %r10
+>  	movq   $__HYPERVISOR_mmuext_op, %rax
+>  	syscall
+>
+> -	/* mov imm64, %rax */
+> -	.byte 	0x48
+> -	.byte	0xb8
+> -VARIABLE(grub_relocator_xen_remap_continue)
+> -	.quad	0
+> +	/* Continue in virtual kernel mapping. */
+> +	MOV_IMM64_RAX(grub_relocator_xen_remap_continue)
+>
+>  	jmp *%rax
+>
+> -LOCAL(mmu_op):
+> +VARIABLE(grub_relocator_xen_paging_areas)
+> +	/* array of start, size pairs, size 0 is end marker */
+> +	.quad	0, 0, 0, 0, 0, 0, 0, 0
 > +
-> +  return status;
->  }
-> =20
->  static grub_err_t
->=20
+>  VARIABLE(grub_relocator_xen_mmu_op)
+>  	.space 256
+>
+> @@ -112,46 +102,32 @@ VARIABLE(grub_relocator_xen_remap_end)
+>
+>
+>  VARIABLE(grub_relocator_xen_start)
+> -	/* mov imm64, %rax */
+> -	.byte 	0x48
+> -	.byte	0xb8
+> -VARIABLE(grub_relocator_xen_remapper_virt2)
+> -	.quad	0
+> +	/* Unmap old remapper area. */
+> +	MOV_IMM64_RAX(grub_relocator_xen_remapper_virt2)
+>
+>  	movq    %rax, %rdi
+>
+> -	xorq    %rax, %rax
+> +	xorq    %rax, %rax	/* Invalid pte */
+>  	movq    %rax, %rsi
+>
+> -	movq    $2, %rdx
+> +	movq    $UVMF_INVLPG, %rdx
+>  	movq    $__HYPERVISOR_update_va_mapping, %rax
+>  	syscall
+>
+> -
+> -	/* mov imm64, %rax */
+> -	.byte 	0x48
+> -	.byte	0xb8
+> -VARIABLE(grub_relocator_xen_stack)
+> -	.quad	0
+> +	/* Prepare registers for starting kernel. */
+> +	MOV_IMM64_RAX(grub_relocator_xen_stack)
+>
+>  	movq	%rax, %rsp
+>
+> -	/* mov imm64, %rax */
+> -	.byte 	0x48
+> -	.byte	0xb8
+> -VARIABLE(grub_relocator_xen_start_info)
+> -	.quad	0
+> +	MOV_IMM64_RAX(grub_relocator_xen_start_info)
+>
+>  	movq	%rax, %rsi
+>
+>  	cld
+>
+> -	/* mov imm64, %rax */
+> -	.byte 	0x48
+> -	.byte	0xb8
+> -VARIABLE(grub_relocator_xen_entry_point)
+> -	.quad	0
+> +	MOV_IMM64_RAX(grub_relocator_xen_entry_point)
+>
+> +	/* Now start the new kernel. */
+>  	jmp *%rax
+>
+>  VARIABLE(grub_relocator_xen_end)
+> diff --git a/grub-core/lib/xen/relocator.c b/grub-core/lib/xen/relocator.c
+> index 8f427d3..250fbd4 100644
+> --- a/grub-core/lib/xen/relocator.c
+> +++ b/grub-core/lib/xen/relocator.c
+> @@ -36,15 +36,18 @@ extern grub_uint8_t grub_relocator_xen_remap_end;
+>  extern grub_xen_reg_t grub_relocator_xen_stack;
+>  extern grub_xen_reg_t grub_relocator_xen_start_info;
+>  extern grub_xen_reg_t grub_relocator_xen_entry_point;
+> -extern grub_xen_reg_t grub_relocator_xen_paging_start;
+> -extern grub_xen_reg_t grub_relocator_xen_paging_size;
+>  extern grub_xen_reg_t grub_relocator_xen_remapper_virt;
+>  extern grub_xen_reg_t grub_relocator_xen_remapper_virt2;
+>  extern grub_xen_reg_t grub_relocator_xen_remapper_map;
+>  extern grub_xen_reg_t grub_relocator_xen_mfn_list;
+> +extern struct {
+> +  grub_xen_reg_t start;
+> +  grub_xen_reg_t size;
+> +} grub_relocator_xen_paging_areas[XEN_MAX_MAPPINGS];
 
+Should not you add GRUB_PACKED here? Could you define type
+earlier and use it here?
 
-
---989BA5ORRxofaV9qoGVvQKTxS3J4NHoxP
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v2
-
-iF4EAREKAAYFAlbF4wYACgkQmBXlbbo5nOvxgQEAjg5st/oxGcflEJlJgj/otkAr
-dKi84K1tsBHLDApDy/QA/09tzPVjOOD8UDG0K67p6F22VP5Uz2RN67QpQSVT28Xy
-=2jeB
------END PGP SIGNATURE-----
-
---989BA5ORRxofaV9qoGVvQKTxS3J4NHoxP--
+Daniel
 
