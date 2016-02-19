@@ -1,42 +1,55 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aWdW4-0006oX-1w
-	for mharc-grub-devel@gnu.org; Fri, 19 Feb 2016 00:22:08 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:46066)
+	id 1aWnlZ-00069D-Iw
+	for mharc-grub-devel@gnu.org; Fri, 19 Feb 2016 11:18:49 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:46314)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1aWdW1-0006no-RK
-	for grub-devel@gnu.org; Fri, 19 Feb 2016 00:22:06 -0500
+	(envelope-from <leif.lindholm@linaro.org>) id 1aWnlX-00066A-6l
+	for grub-devel@gnu.org; Fri, 19 Feb 2016 11:18:48 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1aWdVw-0007rC-Pg
-	for grub-devel@gnu.org; Fri, 19 Feb 2016 00:22:05 -0500
-Received: from mx2.suse.de ([195.135.220.15]:39586)
+	(envelope-from <leif.lindholm@linaro.org>) id 1aWnlU-0005yq-4w
+	for grub-devel@gnu.org; Fri, 19 Feb 2016 11:18:47 -0500
+Received: from mail-wm0-x22e.google.com ([2a00:1450:400c:c09::22e]:34120)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1aWdVw-0007r3-Fd
-	for grub-devel@gnu.org; Fri, 19 Feb 2016 00:22:00 -0500
-X-Virus-Scanned: by amavisd-new at test-mx.suse.de
-Received: from relay1.suse.de (charybdis-ext.suse.de [195.135.220.254])
-	by mx2.suse.de (Postfix) with ESMTP id B93D1AAB4;
-	Fri, 19 Feb 2016 05:21:59 +0000 (UTC)
-Subject: Re: [PATCH v3 01/10] xen: make xen loader callable multiple times
-To: Daniel Kiper <daniel.kiper@oracle.com>
-References: <1455729577-23702-1-git-send-email-jgross@suse.com>
-	<1455729577-23702-2-git-send-email-jgross@suse.com>
-	<20160218101229.GW3482@olila.local.net-space.pl>
-	<56C59DB0.6020709@suse.com>
-	<20160218164933.GG3482@olila.local.net-space.pl>
-From: Juergen Gross <jgross@suse.com>
-Message-ID: <56C6A677.4020508@suse.com>
-Date: Fri, 19 Feb 2016 06:21:59 +0100
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
-	Thunderbird/38.6.0
-MIME-Version: 1.0
-In-Reply-To: <20160218164933.GG3482@olila.local.net-space.pl>
-Content-Type: text/plain; charset=windows-1252
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x (no
-	timestamps) [generic]
-X-Received-From: 195.135.220.15
-Cc: grub-devel@gnu.org, phcoder@gmail.com, mchang@suse.com,
-	xen-devel@lists.xen.org
+	(envelope-from <leif.lindholm@linaro.org>) id 1aWnlT-0005yh-Ta
+	for grub-devel@gnu.org; Fri, 19 Feb 2016 11:18:44 -0500
+Received: by mail-wm0-x22e.google.com with SMTP id b205so75036112wmb.1
+	for <grub-devel@gnu.org>; Fri, 19 Feb 2016 08:18:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linaro.org; s=google;
+	h=from:to:subject:date:message-id:in-reply-to:references;
+	bh=ZefRK3WzmY+GPF8+yPHGm4dCzXYEDId4VQJqV+z9fic=;
+	b=JqLGEKMC8iT2ECSvDPYsf+XBlPyAgtLnjbmuU0ziEUiLTL1ttQ42qxaz36tLVAooM6
+	QG0g7tBxTQ3UqbesKNvjFgNFDntdfs+F1TLdzg+m3lP2leNQp1Xb7bn4IdgDxbSYx8iB
+	zWaPSn+Z9Nt1I2fWUelF7Ac7hNBYf4nRNBpUA=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20130820;
+	h=x-gm-message-state:from:to:subject:date:message-id:in-reply-to
+	:references;
+	bh=ZefRK3WzmY+GPF8+yPHGm4dCzXYEDId4VQJqV+z9fic=;
+	b=a7CjPKMwWLvnss44OyTOonkgFtStL9JNYmAqBCIj89jA0RaxQgUeq3rhxnywRqpCb2
+	7zUxBhrdpgWmvv4jSuF5dvjQlAUf31gvi6etESuZ2SBNaXFvwTQp/Ogh2hoN9Vy7bB7o
+	3x3L/frjyWxbwS/9fuW3QEyvynqSzt3LYOM5HcflAbUamD5AULHBJsYza3u7OyJ2iWpq
+	SgvRGKB3ZIQgITvHrH293YgqZLbhBo4G9jgV0HNtz5OWNmc9u8+na9U0ZwAssAE2Aorw
+	ZaNm4NPLbkI3ScnRM+weCP2S71/wsm50ZKA0rfF9iV+xpudOpKQ2ofiMspZl/8+4y+6E
+	MtwA==
+X-Gm-Message-State: AG10YOQhNIi9t25wbWhuadKhlz1uc8xkcyqumwbMtrvNf73aAk5WsA+1Rp0EWVyr+UzLhAzJ
+X-Received: by 10.28.186.10 with SMTP id k10mr9430205wmf.99.1455898723318;
+	Fri, 19 Feb 2016 08:18:43 -0800 (PST)
+Received: from mohikan.mushroom.smurfnet.nu
+	(cpc92308-cmbg19-2-0-cust814.5-4.cable.virginm.net. [82.24.251.47])
+	by smtp.gmail.com with ESMTPSA id
+	t205sm8304703wmt.23.2016.02.19.08.18.42 for <grub-devel@gnu.org>
+	(version=TLS1_2 cipher=ECDHE-RSA-AES128-SHA bits=128/128);
+	Fri, 19 Feb 2016 08:18:42 -0800 (PST)
+From: Leif Lindholm <leif.lindholm@linaro.org>
+To: grub-devel@gnu.org
+Subject: [PATCH 1/2] disk: Add support for device-specific malloc function
+Date: Fri, 19 Feb 2016 16:18:33 +0000
+Message-Id: <1455898714-25127-2-git-send-email-leif.lindholm@linaro.org>
+X-Mailer: git-send-email 2.1.4
+In-Reply-To: <1455898714-25127-1-git-send-email-leif.lindholm@linaro.org>
+References: <1455898714-25127-1-git-send-email-leif.lindholm@linaro.org>
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 2a00:1450:400c:c09::22e
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -49,120 +62,79 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 19 Feb 2016 05:22:07 -0000
+X-List-Received-Date: Fri, 19 Feb 2016 16:18:48 -0000
 
-On 18/02/16 17:58, Daniel Kiper wrote:
-> On Thu, Feb 18, 2016 at 11:32:16AM +0100, Juergen Gross wrote:
->> On 18/02/16 11:12, Daniel Kiper wrote:
->>> On Wed, Feb 17, 2016 at 06:19:28PM +0100, Juergen Gross wrote:
->>>> The loader for xen paravirtualized environment isn't callable multiple
->>>> times as it won't free any memory in case of failure.
->>>>
->>>> Call grub_relocator_unload() as other modules do it before allocating
->>>
->>> Do you mean grub_xen_reset?
->>
->> No. I do want to call grub_relocator_unload() and I'm doing it in
->> grub_xen_reset(). Other modules don't call grub_xen_reset(). :-)
->>
->>>
->>>> a new relocator or when unloading the module.
->>>>
->>>> Signed-off-by: Juergen Gross <jgross@suse.com>
->>>> ---
->>>>  grub-core/loader/i386/xen.c        | 28 +++++++++++++++++++---------
->>>>  grub-core/loader/i386/xen_fileXX.c | 17 +++++++++++------
->>>>  2 files changed, 30 insertions(+), 15 deletions(-)
->>>>
->>>> diff --git a/grub-core/loader/i386/xen.c b/grub-core/loader/i386/xen.c
->>>> index c4d9689..ff7c553 100644
->>>> --- a/grub-core/loader/i386/xen.c
->>>> +++ b/grub-core/loader/i386/xen.c
->>>> @@ -316,11 +316,23 @@ grub_xen_boot (void)
->>>>  				  xen_inf.virt_base);
->>>>  }
->>>>
->>>> +static void
->>>> +grub_xen_reset (void)
->>>> +{
->>>> +  grub_memset (&next_start, 0, sizeof (next_start));
->>>> +  xen_module_info_page = NULL;
->>>> +  n_modules = 0;
->>>> +
->>>> +  grub_relocator_unload (relocator);
->>>> +  relocator = NULL;
->>>> +  loaded = 0;
->>>> +}
->>>> +
->>>>  static grub_err_t
->>>>  grub_xen_unload (void)
->>>>  {
->>>> +  grub_xen_reset ();
->>>>    grub_dl_unref (my_mod);
->>>> -  loaded = 0;
->>>>    return GRUB_ERR_NONE;
->>>>  }
->>>>
->>>> @@ -403,10 +415,7 @@ grub_cmd_xen (grub_command_t cmd __attribute__ ((unused)),
->>>>
->>>>    grub_loader_unset ();
->>>>
->>>> -  grub_memset (&next_start, 0, sizeof (next_start));
->>>> -
->>>> -  xen_module_info_page = NULL;
->>>> -  n_modules = 0;
->>>> +  grub_xen_reset ();
->>>>
->>>>    grub_create_loader_cmdline (argc - 1, argv + 1,
->>>>  			      (char *) next_start.cmd_line,
->>>> @@ -503,16 +512,17 @@ grub_cmd_xen (grub_command_t cmd __attribute__ ((unused)),
->>>>    goto fail;
->>>>
->>>>  fail:
->>>> +  err = grub_errno;
->>>
->>> I do not think this is needed.
->>
->> grub_elf_close() and others might clobber grub_errno.
-> 
-> OK, so, please say it in comment. It is not obvious.
+Some disk types have allocation requirements beyond normal grub_malloc.
+Add a function pointer to grub_disk_t and a wrapper function in
+kern/disk.c making use of that function if available, to enable these
+disk drivers to implement their own malloc.
+---
+ grub-core/kern/disk.c | 13 +++++++++++--
+ include/grub/disk.h   |  5 +++++
+ 2 files changed, 16 insertions(+), 2 deletions(-)
 
-Okay.
-
->>>>    if (elf)
->>>>      grub_elf_close (elf);
->>>>    else if (file)
->>>>      grub_file_close (file);
->>>>
->>>> -  if (grub_errno != GRUB_ERR_NONE)
->>>> -    loaded = 0;
->>>> +  if (err != GRUB_ERR_NONE)
->>>> +    grub_xen_reset ();
->>>>
->>>> -  return grub_errno;
->>>> +  return err;
->>>>  }
->>>>
->>>>  static grub_err_t
->>>> @@ -552,7 +562,7 @@ grub_cmd_initrd (grub_command_t cmd __attribute__ ((unused)),
->>>>      {
->>>>        err = grub_relocator_alloc_chunk_addr (relocator, &ch, max_addr, size);
->>>>        if (err)
->>>> -	return err;
->>>> +	goto fail;
->>>
->>> It looks that this change should not be part of this patch.
->>
->> Why not? It's correcting a memory leak in case of failure. Like the
->> other cases below, too. That's the purpose of this patch, after all.
-> 
-> OK but you are referring to grub_relocator_unload() in commit message
-> and below you are trying to fix different memory leak in the same patch.
-> So, I think everything below should be separate patch.
-
-Okay.
-
-
-Juergen
+diff --git a/grub-core/kern/disk.c b/grub-core/kern/disk.c
+index 789f8c0..e186586 100644
+--- a/grub-core/kern/disk.c
++++ b/grub-core/kern/disk.c
+@@ -184,6 +184,15 @@ find_part_sep (const char *name)
+   return NULL;
+ }
+ 
++static void *
++disk_malloc (struct grub_disk *disk, grub_size_t size)
++{
++  if (disk->malloc)
++    return disk->malloc (disk, size);
++
++  return grub_malloc (size);
++}
++
+ grub_disk_t
+ grub_disk_open (const char *name)
+ {
+@@ -331,7 +340,7 @@ grub_disk_read_small_real (grub_disk_t disk, grub_disk_addr_t sector,
+     }
+ 
+   /* Allocate a temporary buffer.  */
+-  tmp_buf = grub_malloc (GRUB_DISK_SECTOR_SIZE << GRUB_DISK_CACHE_BITS);
++  tmp_buf = disk_malloc (disk, GRUB_DISK_SECTOR_SIZE << GRUB_DISK_CACHE_BITS);
+   if (! tmp_buf)
+     return grub_errno;
+ 
+@@ -373,7 +382,7 @@ grub_disk_read_small_real (grub_disk_t disk, grub_disk_addr_t sector,
+     num = ((size + offset + (1ULL << (disk->log_sector_size))
+ 	    - 1) >> (disk->log_sector_size));
+ 
+-    tmp_buf = grub_malloc (num << disk->log_sector_size);
++    tmp_buf = disk_malloc (disk, num << disk->log_sector_size);
+     if (!tmp_buf)
+       return grub_errno;
+     
+diff --git a/include/grub/disk.h b/include/grub/disk.h
+index b385af8..0fdd779 100644
+--- a/include/grub/disk.h
++++ b/include/grub/disk.h
+@@ -111,6 +111,8 @@ typedef void (*grub_disk_read_hook_t) (grub_disk_addr_t sector,
+ 				       unsigned offset, unsigned length,
+ 				       void *data);
+ 
++typedef void *(*grub_disk_malloc_t) (struct grub_disk *disk, grub_size_t size);
++
+ /* Disk.  */
+ struct grub_disk
+ {
+@@ -144,6 +146,9 @@ struct grub_disk
+ 
+   /* Device-specific data.  */
+   void *data;
++
++  /* Device-specific malloc function. */
++  grub_disk_malloc_t malloc;
+ };
+ typedef struct grub_disk *grub_disk_t;
+ 
+-- 
+2.1.4
 
 
