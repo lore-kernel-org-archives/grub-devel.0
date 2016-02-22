@@ -1,38 +1,37 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aXqJw-0000cK-TT
-	for mharc-grub-devel@gnu.org; Mon, 22 Feb 2016 08:14:36 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:55286)
+	id 1aXqVQ-0003M1-Ni
+	for mharc-grub-devel@gnu.org; Mon, 22 Feb 2016 08:26:28 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:57574)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1aXqJq-0000bi-7c
-	for grub-devel@gnu.org; Mon, 22 Feb 2016 08:14:35 -0500
+	(envelope-from <jgross@suse.com>) id 1aXqVO-0003La-4d
+	for grub-devel@gnu.org; Mon, 22 Feb 2016 08:26:27 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1aXqJk-0004YH-MQ
-	for grub-devel@gnu.org; Mon, 22 Feb 2016 08:14:30 -0500
-Received: from mx2.suse.de ([195.135.220.15]:37863)
+	(envelope-from <jgross@suse.com>) id 1aXqVK-00073a-Uu
+	for grub-devel@gnu.org; Mon, 22 Feb 2016 08:26:26 -0500
+Received: from mx2.suse.de ([195.135.220.15]:38711)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1aXqJk-0004Y6-GI
-	for grub-devel@gnu.org; Mon, 22 Feb 2016 08:14:24 -0500
+	(envelope-from <jgross@suse.com>) id 1aXqVK-00073W-Jf
+	for grub-devel@gnu.org; Mon, 22 Feb 2016 08:26:22 -0500
 X-Virus-Scanned: by amavisd-new at test-mx.suse.de
-Received: from relay1.suse.de (charybdis-ext.suse.de [195.135.220.254])
-	by mx2.suse.de (Postfix) with ESMTP id DB3E1AC18;
-	Mon, 22 Feb 2016 13:14:22 +0000 (UTC)
-Subject: Re: [PATCH v4 10/11] xen: modify page table construction
+Received: from relay2.suse.de (charybdis-ext.suse.de [195.135.220.254])
+	by mx2.suse.de (Postfix) with ESMTP id 860B8AB9D;
+	Mon, 22 Feb 2016 13:26:21 +0000 (UTC)
+Subject: Re: [PATCH v4 09/11] xen: add capability to load initrd outside of
+	initial mapping
 To: Daniel Kiper <daniel.kiper@oracle.com>
 References: <1456120999-5639-1-git-send-email-jgross@suse.com>
-	<1456120999-5639-11-git-send-email-jgross@suse.com>
-	<20160222091748.GO3482@olila.local.net-space.pl>
-	<56CAD4E0.80304@suse.com>
-	<20160222121858.GQ3482@olila.local.net-space.pl>
-	<56CAFF66.1080709@suse.com>
-	<20160222124805.GS3482@olila.local.net-space.pl>
+	<1456120999-5639-10-git-send-email-jgross@suse.com>
+	<20160222084209.GN3482@olila.local.net-space.pl>
+	<56CAD26E.9090205@suse.com>
+	<20160222122411.GR3482@olila.local.net-space.pl>
 From: Juergen Gross <jgross@suse.com>
 X-Enigmail-Draft-Status: N1110
-Message-ID: <56CB09AE.3040301@suse.com>
-Date: Mon, 22 Feb 2016 14:14:22 +0100
+Message-ID: <56CB0C7D.1050909@suse.com>
+Date: Mon, 22 Feb 2016 14:26:21 +0100
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
 	Thunderbird/38.6.0
 MIME-Version: 1.0
-In-Reply-To: <20160222124805.GS3482@olila.local.net-space.pl>
+In-Reply-To: <20160222122411.GR3482@olila.local.net-space.pl>
 Content-Type: text/plain; charset=windows-1252
 Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x (no
@@ -52,63 +51,80 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 22 Feb 2016 13:14:35 -0000
+X-List-Received-Date: Mon, 22 Feb 2016 13:26:27 -0000
 
-On 22/02/16 13:48, Daniel Kiper wrote:
-> On Mon, Feb 22, 2016 at 01:30:30PM +0100, Juergen Gross wrote:
->> On 22/02/16 13:18, Daniel Kiper wrote:
->>> On Mon, Feb 22, 2016 at 10:29:04AM +0100, Juergen Gross wrote:
->>>> On 22/02/16 10:17, Daniel Kiper wrote:
->>>>> On Mon, Feb 22, 2016 at 07:03:18AM +0100, Juergen Gross wrote:
->>>>>> diff --git a/grub-core/lib/xen/relocator.c b/grub-core/lib/xen/relocator.c
->>>>>> index 8f427d3..a05b253 100644
->>>>>> --- a/grub-core/lib/xen/relocator.c
->>>>>> +++ b/grub-core/lib/xen/relocator.c
->>>>>> @@ -29,6 +29,11 @@
->>>>>>
->>>>>>  typedef grub_addr_t grub_xen_reg_t;
->>>>>>
->>>>>> +struct grub_relocator_xen_paging_area {
->>>>>> +  grub_xen_reg_t start;
->>>>>> +  grub_xen_reg_t size;
->>>>>> +};
->>>>>> +
->>>>>
->>>>> ... this should have GRUB_PACKED because compiler may
->>>>> add padding to align size member.
+On 22/02/16 13:24, Daniel Kiper wrote:
+> On Mon, Feb 22, 2016 at 10:18:38AM +0100, Juergen Gross wrote:
+>> On 22/02/16 09:42, Daniel Kiper wrote:
+>>> On Mon, Feb 22, 2016 at 07:03:17AM +0100, Juergen Gross wrote:
+>>>> Modern pvops linux kernels support an initrd not covered by the initial
+>>>> mapping. This capability is flagged by an elf-note.
 >>>>
->>>> Why would the compiler add padding to a structure containing two items
->>>> of the same type? I don't think the C standard would allow this.
+>>>> In case the elf-note is set by the kernel don't place the initrd into
+>>>> the initial mapping. This will allow to load larger initrds and/or
+>>>> support domains with larger memory, as the initial mapping is limited
+>>>> to 2GB and it is containing the p2m list.
 >>>>
->>>> grub_xen_reg_t is either unsigned (32 bit) or unsigned long (64 bit).
->>>> There is no way this could require any padding.
+>>>> Signed-off-by: Juergen Gross <jgross@suse.com>
+>>>> Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+>>>> ---
+>>>> V4: rename grub_xen_alloc_end() to grub_xen_alloc_final()
+>>>> ---
+>>>>  grub-core/loader/i386/xen.c        | 61 ++++++++++++++++++++++++++++++--------
+>>>>  grub-core/loader/i386/xen_fileXX.c |  3 ++
+>>>>  include/grub/xen_file.h            |  1 +
+>>>>  3 files changed, 52 insertions(+), 13 deletions(-)
+>>>>
+>>>> diff --git a/grub-core/loader/i386/xen.c b/grub-core/loader/i386/xen.c
+>>>> index 2e12763..22a94ae 100644
+>>>> --- a/grub-core/loader/i386/xen.c
+>>>> +++ b/grub-core/loader/i386/xen.c
+>>>> @@ -58,6 +58,7 @@ struct xen_loader_state {
+>>>>    grub_uint64_t modules_target_start;
+>>>>    grub_size_t n_modules;
+>>>>    int loaded;
+>>>> +  int alloc_end_called;
 >>>
->>> You are right but we should add this here just in case.
+>>> alloc_end_called -> alloc_final_called
+>>>
+>>>>  };
+>>>>
+>>>>  static struct xen_loader_state xen_state;
+>>>> @@ -320,6 +321,28 @@ grub_xen_pt_alloc (void)
+>>>>  }
+>>>>
+>>>>  static grub_err_t
+>>>> +grub_xen_alloc_final (void)
+>>>> +{
+>>>> +  grub_err_t err;
+>>>> +
+>>>> +  if (xen_state.alloc_end_called)
+>>>> +    return GRUB_ERR_NONE;
+>>>> +  xen_state.alloc_end_called = 1;
+>>>
+>>> This is not nice. What happens if grub_xen_p2m_alloc() allocate what
+>>> is needed and grub_xen_special_alloc() fails?
 >>
->> Sorry, I don't think this makes any sense. The C standard is very clear
->> in this case: a type requiring a special alignment has always a length
->> being a multiple of that alignment. Otherwise arrays wouldn't work.
+>> Then grub_xen_alloc_final will fail resulting in boot failure of the
+>> new kernel. The memory allocated by the single functions will be freed
+>> in case a new boot is attempted (patch 1 and 2).
+>>
+>>> Maybe grub_xen_p2m_alloc(), grub_xen_special_alloc() and grub_xen_pt_alloc()
+>>> should check itself that required regions are allocated properly
+>>> (if (something != NULL)) and do nothing if yes.
+>>
+>> Hmm, with grub_xen_reset() doing appropriate cleanups this would be an
+>> option. I think I'll change it as you are suggesting.
 > 
-> Sorry, I am not sure what do you mean by that.
+> It looks that we can completely avoid that stuff. I think that
+> grub_xen_alloc_final() should be called conditionally in both
+> places/cases. That is all.
 
-The size of any C type (no matter whether it is an integral type like
-"int" or a structure) has always the same alignment restriction as the
-type itself. So a type requiring 8 byte alignment will always have a
-size of a multiple of 8 bytes. This is mandatory for arrays to work, as
-otherwise either the elements wouldn't be placed consecutively in memory
-or the alignment restrictions wouldn't be obeyed for all elements.
-
-For our case it means that two structure elements of the same type will
-never require a padding between them, thus the annotation with "packed"
-can't serve any purpose.
-
-> 
->> Adding GRUB_PACKED would make the code less clear IMO. Finding such a
->> qualifier in some code I want to modify would make me search for the
->> reason for it which isn't existing.
-> 
-> If maintainers do not object I am not going to insist on that any longer.
+Hmm. I think this is less clear, especially taking patch 11 into
+account. And I wouldn't like to tie e.g. page table allocation to
+something like "if (!xen_state.virt_start_info)" which would result
+from that change, now that I've removed xen_state.alloc_end_called as
+you suggested.
 
 Juergen
-
 
