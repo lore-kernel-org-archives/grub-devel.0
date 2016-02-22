@@ -1,65 +1,64 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aXlN7-00032p-U2
-	for mharc-grub-devel@gnu.org; Mon, 22 Feb 2016 02:57:33 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:34867)
+	id 1aXlPh-0004b2-JJ
+	for mharc-grub-devel@gnu.org; Mon, 22 Feb 2016 03:00:13 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:35144)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1aXlN5-000306-MJ
-	for grub-devel@gnu.org; Mon, 22 Feb 2016 02:57:32 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1aXlPb-0004WK-32
+	for grub-devel@gnu.org; Mon, 22 Feb 2016 03:00:12 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1aXlN2-0006ag-7t
-	for grub-devel@gnu.org; Mon, 22 Feb 2016 02:57:31 -0500
-Received: from mail-lf0-x234.google.com ([2a00:1450:4010:c07::234]:34321)
+	(envelope-from <arvidjaar@gmail.com>) id 1aXlPX-0006l6-AL
+	for grub-devel@gnu.org; Mon, 22 Feb 2016 03:00:07 -0500
+Received: from mail-lf0-x232.google.com ([2a00:1450:4010:c07::232]:35352)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1aXlN1-0006ab-R6
-	for grub-devel@gnu.org; Mon, 22 Feb 2016 02:57:28 -0500
-Received: by mail-lf0-x234.google.com with SMTP id j78so88215892lfb.1
-	for <grub-devel@gnu.org>; Sun, 21 Feb 2016 23:57:27 -0800 (PST)
+	(envelope-from <arvidjaar@gmail.com>) id 1aXlPX-0006k6-2m
+	for grub-devel@gnu.org; Mon, 22 Feb 2016 03:00:03 -0500
+Received: by mail-lf0-x232.google.com with SMTP id l143so88380008lfe.2
+	for <grub-devel@gnu.org>; Mon, 22 Feb 2016 00:00:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=subject:to:references:from:message-id:date:user-agent:mime-version
 	:in-reply-to:content-type:content-transfer-encoding;
-	bh=YyNnz5Yx+KdI9ZCksCY3wDNZfomPtMSvkte82jfoHfc=;
-	b=QnZdLehLv03Uu+B+etBRNbIdfTsZYKK08+bK8RmAmTNUcIdUfnI0/tJPz4bQ69oo/s
-	d6IotNo7PhFgq5bvqQeVhoHZ7KwmQzqKPClYUkKWZIsdHlZ/MSfDDqnZmgj8CYGGvn09
-	z5x9s0F8MgHe+BxJFU/gqCwMRqfhDivfv/Wx+J4LDgLOfO0MSiUbtJxvWVtiSIOLbAUc
-	VaCnbOf3KXcg9Id+urF9ng2LFc1GjncqKuQluMDRIH5VtQmJPAdQg28bYoGUkSAqu7IY
-	dw5zmmpOJXNIpoI3QPFEmSuwhzPIkGEDIdf9NywGE9uaUpzkq5CsGiT/xafh+HP/tADN
-	bqhg==
+	bh=Enm/slLfW4w04zWvHGMz0tqshyEliv83JbVUfwpAoig=;
+	b=TLzFtQZt9CKHvJ1/BBpZnmCPYjQ2TlL4XpGOkhL1hxUlKPLHoY54ExJ7rshLjf/a/Q
+	NAODourGj0V1DwHcTDUwFKJisInbzmM9YHQuCd9SzioQ8N8yrdSyGI/8LddJ0CJnxz3L
+	/DozmolGx6jWD30GXFjrmQ29LXVOASz5lgV+Dgw0AIH2NRecHJGUj1d7p2W4L/hQy8la
+	eNcA9/N2zqvsXiTK3r+cDrYxsAN87sq/H9P9wIZ7H98rBJKTioHPxq4ZBNbp3TIqWGGj
+	Tj/2e/i5+hQUaFlvG9pEidQIN+lvy54UsrNZEqkLn0uPGkC9z6Jv6WzO6jrI0HV5+ZGX
+	aC+w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20130820;
 	h=x-gm-message-state:subject:to:references:from:message-id:date
 	:user-agent:mime-version:in-reply-to:content-type
 	:content-transfer-encoding;
-	bh=YyNnz5Yx+KdI9ZCksCY3wDNZfomPtMSvkte82jfoHfc=;
-	b=LJ/HybQ5+UkTpnPcCxAXxSK4QYlnC91580csW8e1b734/D6amceyqUIQiKLV3y1vFO
-	NN9Odr19j1HqUQa74GWBrO5wUhAk8emZGDNRfVsMUjYv4l6TR1hYPbzclg1usiHnysVN
-	lJ7y/i5HfqxjhtO5CnQUX8k2OY4xsoOoEapSex1JQMUTbE8kY2d/4PBMjCONRzkvbU0j
-	vrGRXYvWRGBbcAntRpj6xul3HA5PQv8RQjLMsQgQXD0HMUiFWQ9ic7iTggnFKyDAZXCD
-	kltScoLpWBsM49vsB//YsOzfCXoNtyXXeyeDaAbY1AbXa1y8piaJq6FKD1pHQ1QdwmQN
-	zg3Q==
-X-Gm-Message-State: AG10YORCzcx8bPM7rNnOcsJmDm3+sc5BYYJv19z1gZgWJcIbUQxibD3ReA5ZpfhGbwgpgg==
-X-Received: by 10.25.28.209 with SMTP id c200mr7997991lfc.29.1456127846965;
-	Sun, 21 Feb 2016 23:57:26 -0800 (PST)
+	bh=Enm/slLfW4w04zWvHGMz0tqshyEliv83JbVUfwpAoig=;
+	b=fgb1pQh10V8poYhNViKW8c6KY4GlKRi221mfXUHm7Dv6yyLY4pyF5tD9EM9Wgf45h+
+	GNk9Af8fhugT173gTwE8vuQkAXCFWoX8Y3SCYrDo/LuUdiwq+9Ue0RRv6lOngnEiLnrG
+	sX7ZU6sKeQaHYU82KbusXjGMm21qZO3LvE/C1TwQMWM1S/ngtHz/+ufixi69Tu1712L8
+	+0oZyAY+t2blYgu4AJrs7wFJNIckycAhCJzTMwyFCiA4Ujc37kaTk3UgUvz3tExEiWhm
+	63e+ssfv7GvRxYrnL/RVFLFqkUmoCx9izrBUf9OMkclWgViCLkS8RoTqn/AZJJldcv/P
+	7Q1Q==
+X-Gm-Message-State: AG10YOQ7ihO3xR9GKqcg7GrA06UwBtxAMHbZ5lW+jg4dVvaiCPEc5c10dZT/X25u3AbfnQ==
+X-Received: by 10.25.154.65 with SMTP id c62mr10479968lfe.54.1456128002237;
+	Mon, 22 Feb 2016 00:00:02 -0800 (PST)
 Received: from [192.168.1.41] (ppp109-252-76-159.pppoe.spdop.ru.
 	[109.252.76.159]) by smtp.gmail.com with ESMTPSA id
-	cc7sm3085207lbd.11.2016.02.21.23.57.25 for <grub-devel@gnu.org>
+	iy8sm3071982lbc.20.2016.02.22.00.00.00
 	(version=TLSv1/SSLv3 cipher=OTHER);
-	Sun, 21 Feb 2016 23:57:25 -0800 (PST)
-Subject: Re: [PATCH 1/2] disk: Add support for device-specific malloc function
-To: grub-devel@gnu.org
-References: <1455898714-25127-1-git-send-email-leif.lindholm@linaro.org>
-	<1455898714-25127-2-git-send-email-leif.lindholm@linaro.org>
+	Mon, 22 Feb 2016 00:00:01 -0800 (PST)
+Subject: Re: [PATCH v3] tcp: add window scaling and RTTM support
+To: Josef Bacik <jbacik@fb.com>, grub-devel@gnu.org, kernel-team@fb.com
+References: <1454351457-496174-1-git-send-email-jbacik@fb.com>
+	<56BF4E62.1040508@gmail.com> <56C61997.7090006@fb.com>
 From: Andrei Borzenkov <arvidjaar@gmail.com>
-X-Enigmail-Draft-Status: N1110
-Message-ID: <56CABF64.7020003@gmail.com>
-Date: Mon, 22 Feb 2016 10:57:24 +0300
+Message-ID: <56CAC000.3070903@gmail.com>
+Date: Mon, 22 Feb 2016 11:00:00 +0300
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
 	Thunderbird/38.5.1
 MIME-Version: 1.0
-In-Reply-To: <1455898714-25127-2-git-send-email-leif.lindholm@linaro.org>
-Content-Type: text/plain; charset=UTF-8
+In-Reply-To: <56C61997.7090006@fb.com>
+Content-Type: text/plain; charset=windows-1251
 Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2a00:1450:4010:c07::234
+X-Received-From: 2a00:1450:4010:c07::232
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -72,98 +71,18 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 22 Feb 2016 07:57:32 -0000
+X-List-Received-Date: Mon, 22 Feb 2016 08:00:13 -0000
 
-19.02.2016 19:18, Leif Lindholm РїРёС€РµС‚:
-> Some disk types have allocation requirements beyond normal grub_malloc.
-> Add a function pointer to grub_disk_t and a wrapper function in
-> kern/disk.c making use of that function if available, to enable these
-> disk drivers to implement their own malloc.
-
-The problem is not (only) grub_disk_read_small(), but this part in
-grub_disk_read:
-
-      if (agglomerate)
-        {
-          grub_disk_addr_t i;
-
-          err = (disk->dev->read) (disk, transform_sector (disk, sector),
-                                   agglomerate << (GRUB_DISK_CACHE_BITS
-                                                   + GRUB_DISK_SECTOR_BITS
-                                                   - disk->log_sector_size),
-                                   buf);
-
-which reads directly into user supplied buffer. May be we can allocate
-contiguous cache block here but put pointers to multiple chunks inside
-it. Possible implementation is to have second layer of reference counted
-memory blocks with cache entries containing pointer + offset into them.
-
-> ---
->  grub-core/kern/disk.c | 13 +++++++++++--
->  include/grub/disk.h   |  5 +++++
->  2 files changed, 16 insertions(+), 2 deletions(-)
+18.02.2016 22:20, Josef Bacik пишет:
+>>> +/* We set the default window size to 1mib. */
+>>> +#define DEFAULT_TCP_WINDOW_SIZE "1048576"
+>>
+>> Well ... I'm still unsure we should do it by default.
 > 
-> diff --git a/grub-core/kern/disk.c b/grub-core/kern/disk.c
-> index 789f8c0..e186586 100644
-> --- a/grub-core/kern/disk.c
-> +++ b/grub-core/kern/disk.c
-> @@ -184,6 +184,15 @@ find_part_sep (const char *name)
->    return NULL;
->  }
->  
-> +static void *
-> +disk_malloc (struct grub_disk *disk, grub_size_t size)
-> +{
-> +  if (disk->malloc)
-> +    return disk->malloc (disk, size);
-> +
-> +  return grub_malloc (size);
-> +}
-> +
->  grub_disk_t
->  grub_disk_open (const char *name)
->  {
-> @@ -331,7 +340,7 @@ grub_disk_read_small_real (grub_disk_t disk, grub_disk_addr_t sector,
->      }
->  
->    /* Allocate a temporary buffer.  */
-> -  tmp_buf = grub_malloc (GRUB_DISK_SECTOR_SIZE << GRUB_DISK_CACHE_BITS);
-> +  tmp_buf = disk_malloc (disk, GRUB_DISK_SECTOR_SIZE << GRUB_DISK_CACHE_BITS);
->    if (! tmp_buf)
->      return grub_errno;
->  
-> @@ -373,7 +382,7 @@ grub_disk_read_small_real (grub_disk_t disk, grub_disk_addr_t sector,
->      num = ((size + offset + (1ULL << (disk->log_sector_size))
->  	    - 1) >> (disk->log_sector_size));
->  
-> -    tmp_buf = grub_malloc (num << disk->log_sector_size);
-> +    tmp_buf = disk_malloc (disk, num << disk->log_sector_size);
->      if (!tmp_buf)
->        return grub_errno;
->      
-> diff --git a/include/grub/disk.h b/include/grub/disk.h
-> index b385af8..0fdd779 100644
-> --- a/include/grub/disk.h
-> +++ b/include/grub/disk.h
-> @@ -111,6 +111,8 @@ typedef void (*grub_disk_read_hook_t) (grub_disk_addr_t sector,
->  				       unsigned offset, unsigned length,
->  				       void *data);
->  
-> +typedef void *(*grub_disk_malloc_t) (struct grub_disk *disk, grub_size_t size);
-> +
->  /* Disk.  */
->  struct grub_disk
->  {
-> @@ -144,6 +146,9 @@ struct grub_disk
->  
->    /* Device-specific data.  */
->    void *data;
-> +
-> +  /* Device-specific malloc function. */
-> +  grub_disk_malloc_t malloc;
->  };
->  typedef struct grub_disk *grub_disk_t;
->  
-> 
+> Sorry I just now noticed you replied.  I'll fix up the rest of the
+> stuff.  And apparently we're the only ones doing netbooting so I feel
+> like we get to pick the default ;).
 
+Not really. netbooting is quite by many; but not everyone is doing it
+across continents :)
 
