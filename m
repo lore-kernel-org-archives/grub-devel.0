@@ -1,61 +1,64 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aXsbi-0001I5-4o
-	for mharc-grub-devel@gnu.org; Mon, 22 Feb 2016 10:41:06 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:34955)
+	id 1aXtmm-0002m6-03
+	for mharc-grub-devel@gnu.org; Mon, 22 Feb 2016 11:56:36 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:39442)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <fu.wei@linaro.org>) id 1aXsbf-0001Hg-G2
-	for grub-devel@gnu.org; Mon, 22 Feb 2016 10:41:04 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1aXtmj-0002fu-2X
+	for grub-devel@gnu.org; Mon, 22 Feb 2016 11:56:34 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <fu.wei@linaro.org>) id 1aXsbZ-0004mt-It
-	for grub-devel@gnu.org; Mon, 22 Feb 2016 10:41:03 -0500
-Received: from mail-oi0-x22b.google.com ([2607:f8b0:4003:c06::22b]:32838)
+	(envelope-from <arvidjaar@gmail.com>) id 1aXtmf-0003Hn-00
+	for grub-devel@gnu.org; Mon, 22 Feb 2016 11:56:33 -0500
+Received: from mail-lb0-x236.google.com ([2a00:1450:4010:c04::236]:36162)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <fu.wei@linaro.org>) id 1aXsbZ-0004mk-9G
-	for grub-devel@gnu.org; Mon, 22 Feb 2016 10:40:57 -0500
-Received: by mail-oi0-x22b.google.com with SMTP id j125so58081743oih.0
-	for <grub-devel@gnu.org>; Mon, 22 Feb 2016 07:40:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linaro.org; s=google;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:cc:content-type:content-transfer-encoding;
-	bh=8LE9qOBxVcDIQu4Im1mcxpRyqVkuxReb5u3cLrS/SFM=;
-	b=RUt0ay3hFRQO00zNZsJ8USXGw6eiHjPVk1FDiBuiMT1C8G4wGdEY3ZCAI6KzdExuwH
-	Awd8Xc6dah2keyv7ti0vgzp5usQL0jmBbijUI7zDRqw8D/J64JII/rEzGSHf6+QjaS8P
-	02Ryxxq3i7Nsdgv03cPK1QoRQZ53tvufjLydI=
+	(envelope-from <arvidjaar@gmail.com>) id 1aXtme-0003Hb-Fk
+	for grub-devel@gnu.org; Mon, 22 Feb 2016 11:56:28 -0500
+Received: by mail-lb0-x236.google.com with SMTP id x1so85556588lbj.3
+	for <grub-devel@gnu.org>; Mon, 22 Feb 2016 08:56:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=subject:to:references:from:message-id:date:user-agent:mime-version
+	:in-reply-to:content-type;
+	bh=OUprolOJzd6aS89C1FGbWmFRPbhQqEpnTMlS6EsbXjY=;
+	b=KT+noZ3E+Qx3w+87epOkCjEUZ5WYaIOI+MvB1BgugS6nqaiqMcH3/xZ6wTK4xhQoFP
+	mlxwHcq7vbKVRgAwAa8wNpBQK8Thyw+55hRydiNG1s6TRlNMtK/mWoLU2NkO10XS2Pvw
+	90SuKQXHbuVqsbtYwvVU9HHXKUJz38qWtvye/0vU5oF0xcl/4rEMlg59H7OHHLkSs+Uf
+	ppn/FQisOWuUlnbdeLtWAz97FcNb/vHa0mXaAtlsCy9DK1rsJ3CsuEjIlUWYLn75d2bJ
+	1KLf+1pLnW7xUdxtN/493WRFxLkMkIaiYGGMFXpJ8FPCZDHZ2PoiOr2uN19ING6ep+4R
+	inGg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20130820;
-	h=x-gm-message-state:mime-version:in-reply-to:references:date
-	:message-id:subject:from:to:cc:content-type
-	:content-transfer-encoding;
-	bh=8LE9qOBxVcDIQu4Im1mcxpRyqVkuxReb5u3cLrS/SFM=;
-	b=dJN4vW10KG6c31TiURMg3rvmslxaRjgtIo15iufpTj/0Got4cZyoXyOXKZn04yvi5f
-	N1JH8ecV+/+Y+Sou6L6koTd32Bn8YY0Vl2Pq24RDicMT03Cf6tof4orSkWlA36HlxSlI
-	C58qIb+S5FnLhTPlx+z3EECjpEjbKZl9aJkDV3FxwZLgOnzmnE9/SXQHVxAE9UepRuDg
-	wTP1idSbXEySPS+z6w0FypG7fKwhwqFPnSJLbUDxb56CtHKoAx0oLRqZaoqDfRAzF7i3
-	yJcATpKpdAVwP/iiWt77Up1tNiKbwF2J2UAmfpkXMOzWvIlCYx/3+mNd1n1h+TgPkELA
-	HIdQ==
-X-Gm-Message-State: AG10YORDuGMY0rTJg8qUJ0yXw0moIdaRmzBwZul1nnrfVEh8bqcLxF+0GZadKztWx//0wOdPOWBDaVD2ALQ0L+vQ
+	h=x-gm-message-state:subject:to:references:from:message-id:date
+	:user-agent:mime-version:in-reply-to:content-type;
+	bh=OUprolOJzd6aS89C1FGbWmFRPbhQqEpnTMlS6EsbXjY=;
+	b=cm5c0ooBhgf7Df1dAWKidMR+PUukmTXjRVcesU/d3Qjx10GbvpZ07aA0OJ8i2rIFHr
+	t3xvau4FHGxh25Ekdi2+eOdFX+i+cuSad4z2y71AS3k1ObveRcAJ2LGFU+dWbra1yCwm
+	U+PKe50+RYbChtHEsZpTu7Q8EB6t627CQBLTDYtb97Yqw4+pToPb0ipKF4UL1Jquh2N5
+	qatokXPyWgmkwy3YUHP+Yv+JsL39h0nUYehAHNsFNBdEwdQn1wjUGQ9hIJBaLtaPBjsP
+	Z2Eo3kcP7eXAP9N2R6xZVm1BzDS/hN7WbW0VVeXrv2SWg2MkLTSK+dfrbFwF5FXX7kzD
+	cfEQ==
+X-Gm-Message-State: AG10YOSV+huNP4gjr7JnKI2l3McvOXaOPOVsyIojtHtBI9OneSB9vTH2juSgdgTK4ws8bA==
+X-Received: by 10.112.137.129 with SMTP id qi1mr10467085lbb.31.1456160187613; 
+	Mon, 22 Feb 2016 08:56:27 -0800 (PST)
+Received: from [192.168.1.41] (ppp109-252-76-159.pppoe.spdop.ru.
+	[109.252.76.159]) by smtp.gmail.com with ESMTPSA id
+	un6sm1147977lbb.18.2016.02.22.08.56.26 for <grub-devel@gnu.org>
+	(version=TLSv1/SSLv3 cipher=OTHER);
+	Mon, 22 Feb 2016 08:56:26 -0800 (PST)
+Subject: Re: [PATCH 1/2] disk: Add support for device-specific malloc function
+To: grub-devel@gnu.org
+References: <1455898714-25127-1-git-send-email-leif.lindholm@linaro.org>
+	<1455898714-25127-2-git-send-email-leif.lindholm@linaro.org>
+	<56CABF64.7020003@gmail.com> <20160222140255.GO1159@bivouac.eciton.net>
+From: Andrei Borzenkov <arvidjaar@gmail.com>
+X-Enigmail-Draft-Status: N1110
+Message-ID: <56CB3DB9.4050102@gmail.com>
+Date: Mon, 22 Feb 2016 19:56:25 +0300
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
+	Thunderbird/38.5.1
 MIME-Version: 1.0
-X-Received: by 10.202.49.138 with SMTP id x132mr22784985oix.106.1456155656737; 
-	Mon, 22 Feb 2016 07:40:56 -0800 (PST)
-Received: by 10.202.71.3 with HTTP; Mon, 22 Feb 2016 07:40:56 -0800 (PST)
-In-Reply-To: <564498C6.40002@gmail.com>
-References: <56448F4A.2090609@gmail.com> <1447334827.18450.73.camel@citrix.com>
-	<564498C6.40002@gmail.com>
-Date: Mon, 22 Feb 2016 23:40:56 +0800
-Message-ID: <CADyBb7voqb=3WK8cvoC+=L9h=YOmBz3Mr5wN3+V6vnfLJ-KFXg@mail.gmail.com>
-Subject: Re: [Xen-devel] [PATCH GRUB] Allow initrd concatenation on ARM64
-From: Fu Wei <fu.wei@linaro.org>
-To: =?UTF-8?Q?Vladimir_=27=CF=86=2Dcoder=2Fphcoder=27_Serbinenko?=
-	<phcoder@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <20160222140255.GO1159@bivouac.eciton.net>
+Content-Type: multipart/mixed; boundary="------------000005050200020003020002"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2607:f8b0:4003:c06::22b
-Cc: The development of GRUB 2 <grub-devel@gnu.org>,
-	Julien Grall <julien.grall@linaro.org>,
-	Ian Campbell <ian.campbell@citrix.com>,
-	Leif Lindholm <leif.lindholm@linaro.org>,
-	"xen-devel@lists.xen.org" <xen-devel@lists.xen.org>
+X-Received-From: 2a00:1450:4010:c04::236
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -68,143 +71,316 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 22 Feb 2016 15:41:04 -0000
+X-List-Received-Date: Mon, 22 Feb 2016 16:56:34 -0000
 
-Hi Vladimir,
+This is a multi-part message in MIME format.
+--------------000005050200020003020002
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-Sorry for late response, I turned to work on other tasks and haven't
-sent the test resulted to you.
+22.02.2016 17:02, Leif Lindholm пишет:
+> On Mon, Feb 22, 2016 at 10:57:24AM +0300, Andrei Borzenkov wrote:
+>> 19.02.2016 19:18, Leif Lindholm пишет:
+>>> Some disk types have allocation requirements beyond normal grub_malloc.
+>>> Add a function pointer to grub_disk_t and a wrapper function in
+>>> kern/disk.c making use of that function if available, to enable these
+>>> disk drivers to implement their own malloc.
+>>
+>> The problem is not (only) grub_disk_read_small(), but this part in
+>> grub_disk_read:
+>>
+>>       if (agglomerate)
+>>         {
+>>           grub_disk_addr_t i;
+>>
+>>           err = (disk->dev->read) (disk, transform_sector (disk, sector),
+>>                                    agglomerate << (GRUB_DISK_CACHE_BITS
+>>                                                    + GRUB_DISK_SECTOR_BITS
+>>                                                    - disk->log_sector_size),
+>>                                    buf);
+>>
+>> which reads directly into user supplied buffer. May be we can allocate
+>> contiguous cache block here but put pointers to multiple chunks inside
+>> it. Possible implementation is to have second layer of reference counted
+>> memory blocks with cache entries containing pointer + offset into them.
+> 
+> Whoops!
+> 
+> Understood.
+> 
+> So how about merging the two concepts?
+> Including a patch to go with (after) the previous two to catch any
+> remaining unaligned accesses in grub_efidisk_readwrite().
+> With this applied, I get no fixups from a normal Linux boot (linux +
+> initrd), but see them when exploring filesystems from the command
+> line.
+> 
+> Whilst a bit clunky, this seems much short-term preferable to going
+> back and redesigning the disk subsystem to understand that alignment
+> matters. Although given the number of exceptions we seem to be
+> amassing, that does not sound like a bad idea for future.
+> 
 
-Last weekend I got a email from Julien about a xen boot problem on
-arm64, I just noticed that you have simplified the xen_boot.c to drop
-xen_linux, xen_initrd and xen_xsm.
+Could you test attached patch with your alignment fixes on top. This
+implements my idea of using shared buffers. Seems to work in naive testing.
 
-By this way, we still can boot xen on arm64 by loading modules in a
-specific order, and simplified the xen boot code.  I guess that is also
-a good way to make  a patch for updating boot entrance in grub.cfg.
 
-Is this still OK to update grub.cfg by this way:
-(1) in xen_boot.c
-  grub_env_set ("grub_xen_boot", "y");
-  grub_env_export ("grub_xen_boot");
 
-(2)in util/grub.d/20_linux_xen.in
+--------------000005050200020003020002
+Content-Type: text/x-patch;
+ name="disk-direct-cache-read.patch"
+Content-Transfer-Encoding: quoted-printable
+Content-Disposition: attachment;
+ filename="disk-direct-cache-read.patch"
 
-----
-diff --git a/util/grub.d/20_linux_xen.in b/util/grub.d/20_linux_xen.in
-index f532fb9..49aa709 100644
---- a/util/grub.d/20_linux_xen.in
-+++ b/util/grub.d/20_linux_xen.in
-@@ -120,16 +120,16 @@ linux_entry ()
-         else
-             xen_rm_opts=3D"no-real-mode edd=3Doff"
-         fi
-- multiboot ${rel_xen_dirname}/${xen_basename} placeholder ${xen_args}
-\${xen_rm_opts}
-+ ${multiboot_cmd} ${rel_xen_dirname}/${xen_basename} placeholder
-${xen_args} \${xen_rm_opts}
-  echo '$(echo "$lmessage" | grub_quote)'
-- module ${rel_dirname}/${basename} placeholder
-root=3D${linux_root_device_thisversion} ro ${args}
-+ ${module_linux_cmd} ${rel_dirname}/${basename} placeholder
-root=3D${linux_root_device_thisversion} ro ${args}
- EOF
-   if test -n "${initrd}" ; then
-     # TRANSLATORS: ramdisk isn't identifier. Should be translated.
-     message=3D"$(gettext_printf "Loading initial ramdisk ...")"
-     sed "s/^/$submenu_indentation/" << EOF
-  echo '$(echo "$message" | grub_quote)'
-- module --nounzip   ${rel_dirname}/${initrd}
-+ ${module_initrd_cmd}  ${rel_dirname}/${initrd}
- EOF
-   fi
-   sed "s/^/$submenu_indentation/" << EOF
-@@ -185,6 +185,16 @@ case "$machine" in
-     *) GENKERNEL_ARCH=3D"$machine" ;;
- esac
+From: Andrei Borzenkov <arvidjaar@gmail.com>
+Subject: [PATCH] disk: read into cache directly
 
-+if [ "x$grub_xen_boot" !=3D xy ]; then
-+ multiboot_cmd=3D"multiboot"
-+ module_linux_cmd=3D"module"
-+ module_initrd_cmd=3D"module --nounzip"
-+else
-+ multiboot_cmd=3D"xen_hypervisor"
-+ module_linux_cmd=3D"xen_module"
-+ module_initrd_cmd=3D"xen_module"
-+fi
+<patch description>
+
+---
+ grub-core/kern/disk.c | 94 ++++++++++++++++++++++++++++++---------------=
+------
+ grub-core/lib/disk.c  |  6 ++--
+ include/grub/disk.h   | 11 +++++-
+ 3 files changed, 69 insertions(+), 42 deletions(-)
+
+diff --git a/grub-core/kern/disk.c b/grub-core/kern/disk.c
+index 789f8c0..945c146 100644
+--- a/grub-core/kern/disk.c
++++ b/grub-core/kern/disk.c
+@@ -56,6 +56,20 @@ grub_err_t (*grub_disk_write_weak) (grub_disk_t disk,
+ #include "disk_common.c"
+=20
+ void
++grub_disk_cache_free (struct grub_cache_buffer *buf)
++{
++  if (!buf->count)
++    /* FIXME This means corruption; what can we do? */
++    return;
 +
- # Extra indentation to add to menu entries in a submenu. We're not in a su=
-bmenu
- # yet, so it's empty. In a submenu it will be equal to '\t' (one tab).
- submenu_indentation=3D""
-----
-
-(3)add xen_* aliases on x86,
-----
-diff --git a/grub-core/loader/i386/xen.c b/grub-core/loader/i386/xen.c
-index c4d9689..b88d51b 100644
---- a/grub-core/loader/i386/xen.c
-+++ b/grub-core/loader/i386/xen.c
-@@ -696,10 +696,14 @@ GRUB_MOD_INIT (xen)
-                                   0, N_("Load Linux."));
-   cmd_multiboot =3D grub_register_command ("multiboot", grub_cmd_xen,
-                                         0, N_("Load Linux."));
-+  cmd_multiboot =3D grub_register_command ("xen_hypervisor", grub_cmd_xen,
-+                                        0, N_("Load Linux."));
-   cmd_initrd =3D grub_register_command ("initrd", grub_cmd_initrd,
-                                      0, N_("Load initrd."));
-   cmd_module =3D grub_register_command ("module", grub_cmd_module,
-                                      0, N_("Load module."));
-+  cmd_module =3D grub_register_command ("xen_module", grub_cmd_module,
-+                                     0, N_("Load module."));
-   my_mod =3D mod;
++  if (!--buf->count)
++    {
++      grub_free (buf->data);
++      grub_free (buf);
++    }
++}
++
++void
+ grub_disk_cache_invalidate_all (void)
+ {
+   unsigned i;
+@@ -64,10 +78,10 @@ grub_disk_cache_invalidate_all (void)
+     {
+       struct grub_disk_cache *cache =3D grub_disk_cache_table + i;
+=20
+-      if (cache->data && ! cache->lock)
++      if (cache->buffer && ! cache->lock)
+ 	{
+-	  grub_free (cache->data);
+-	  cache->data =3D 0;
++	  grub_disk_cache_free (cache->buffer);
++	  cache->buffer =3D 0;
+ 	}
+     }
  }
-----
+@@ -82,14 +96,14 @@ grub_disk_cache_fetch (unsigned long dev_id, unsigned=
+ long disk_id,
+   cache_index =3D grub_disk_cache_get_index (dev_id, disk_id, sector);
+   cache =3D grub_disk_cache_table + cache_index;
+=20
+-  if (cache->dev_id =3D=3D dev_id && cache->disk_id =3D=3D disk_id
++  if (cache->buffer && cache->dev_id =3D=3D dev_id && cache->disk_id =3D=
+=3D disk_id
+       && cache->sector =3D=3D sector)
+     {
+       cache->lock =3D 1;
+ #if DISK_CACHE_STATS
+       grub_disk_cache_hits++;
+ #endif
+-      return cache->data;
++      return cache->buffer->data + cache->offset;
+     }
+=20
+ #if DISK_CACHE_STATS
+@@ -116,28 +130,35 @@ grub_disk_cache_unlock (unsigned long dev_id, unsig=
+ned long disk_id,
+=20
+ static grub_err_t
+ grub_disk_cache_store (unsigned long dev_id, unsigned long disk_id,
+-		       grub_disk_addr_t sector, const char *data)
++		       grub_disk_addr_t sector, grub_disk_addr_t n, char *data)
+ {
+-  unsigned cache_index;
+-  struct grub_disk_cache *cache;
++  struct grub_cache_buffer *buf;
++  grub_addr_t offset;
+=20
+-  cache_index =3D grub_disk_cache_get_index (dev_id, disk_id, sector);
+-  cache =3D grub_disk_cache_table + cache_index;
++  buf =3D grub_malloc (sizeof (*buf));
++  if (! buf)
++    return grub_errno;
++  buf->data =3D data;
++  buf->count =3D 0;
+=20
+-  cache->lock =3D 1;
+-  grub_free (cache->data);
+-  cache->data =3D 0;
+-  cache->lock =3D 0;
++  for (offset =3D 0 ; n > 0; sector +=3D GRUB_DISK_CACHE_SIZE, offset +=3D=
+ (GRUB_DISK_CACHE_SIZE * GRUB_DISK_SECTOR_SIZE), n--)
++    {
++      unsigned cache_index;
++      struct grub_disk_cache *cache;
+=20
+-  cache->data =3D grub_malloc (GRUB_DISK_SECTOR_SIZE << GRUB_DISK_CACHE_=
+BITS);
+-  if (! cache->data)
+-    return grub_errno;
++      cache_index =3D grub_disk_cache_get_index (dev_id, disk_id, sector=
+);
++      cache =3D grub_disk_cache_table + cache_index;
+=20
+-  grub_memcpy (cache->data, data,
+-	       GRUB_DISK_SECTOR_SIZE << GRUB_DISK_CACHE_BITS);
+-  cache->dev_id =3D dev_id;
+-  cache->disk_id =3D disk_id;
+-  cache->sector =3D sector;
++      cache->lock =3D 1;
++      grub_disk_cache_free (cache->buffer);
++      cache->buffer =3D buf;
++      cache->offset =3D offset;
++      buf->count++;
++      cache->lock =3D 0;
++      cache->dev_id =3D dev_id;
++      cache->disk_id =3D disk_id;
++      cache->sector =3D sector;
++    }
+=20
+   return GRUB_ERR_NONE;
+ }
+@@ -350,13 +371,11 @@ grub_disk_read_small_real (grub_disk_t disk, grub_d=
+isk_addr_t sector,
+ 	  /* Copy it and store it in the disk cache.  */
+ 	  grub_memcpy (buf, tmp_buf + offset, size);
+ 	  grub_disk_cache_store (disk->dev->id, disk->id,
+-				 sector, tmp_buf);
+-	  grub_free (tmp_buf);
++				 sector, 1, tmp_buf);
+ 	  return GRUB_ERR_NONE;
+ 	}
+     }
+=20
+-  grub_free (tmp_buf);
+   grub_errno =3D GRUB_ERR_NONE;
+=20
+   {
+@@ -373,10 +392,6 @@ grub_disk_read_small_real (grub_disk_t disk, grub_di=
+sk_addr_t sector,
+     num =3D ((size + offset + (1ULL << (disk->log_sector_size))
+ 	    - 1) >> (disk->log_sector_size));
+=20
+-    tmp_buf =3D grub_malloc (num << disk->log_sector_size);
+-    if (!tmp_buf)
+-      return grub_errno;
+-   =20
+     if ((disk->dev->read) (disk, transform_sector (disk, aligned_sector)=
+,
+ 			   num, tmp_buf))
+       {
+@@ -481,22 +496,25 @@ grub_disk_read (grub_disk_t disk, grub_disk_addr_t =
+sector,
+=20
+       if (agglomerate)
+ 	{
+-	  grub_disk_addr_t i;
++	  void *cache =3D grub_malloc (agglomerate << (GRUB_DISK_CACHE_BITS + G=
+RUB_DISK_SECTOR_BITS));
++	  if (!cache)
++	    return grub_errno;
+=20
+ 	  err =3D (disk->dev->read) (disk, transform_sector (disk, sector),
+ 				   agglomerate << (GRUB_DISK_CACHE_BITS
+ 						   + GRUB_DISK_SECTOR_BITS
+ 						   - disk->log_sector_size),
+-				   buf);
++				   cache);
+ 	  if (err)
+-	    return err;
++	    {
++	      grub_free (cache);
++	      return err;
++	    }
+ 	 =20
+-	  for (i =3D 0; i < agglomerate; i ++)
+-	    grub_disk_cache_store (disk->dev->id, disk->id,
+-				   sector + (i << GRUB_DISK_CACHE_BITS),
+-				   (char *) buf
+-				   + (i << (GRUB_DISK_CACHE_BITS
+-					    + GRUB_DISK_SECTOR_BITS)));
++	  grub_memcpy (buf, cache,
++		       agglomerate << (GRUB_DISK_CACHE_BITS + GRUB_DISK_SECTOR_BITS));=
 
-Please correct me if I misunderstand something, thanks for your help,  :-)
-and sorry for delay  :-(
-
-
-
-On 12 November 2015 at 21:48, Vladimir '=CF=86-coder/phcoder' Serbinenko
-<phcoder@gmail.com> wrote:
-> On 12.11.2015 14:27, Ian Campbell wrote:
->> On Thu, 2015-11-12 at 14:08 +0100, Vladimir '=CF=86-coder/phcoder' Serbi=
-nenko
->> wrote:
->>> While on it also change "xen_linux" to "xen_kernel" to be vendor-neutra=
-l
->>> Could someone test please? I only compile-tested it
->>
->> I was expecting this patch to include a change
->> to ./util/grub.d/20_linux_xen.in to update the naming there, but it look=
-s
->> like that aspect of the original series isn't in tree yet?
->>
-> We need to figure out what we should do on x86 wrt multiboot vs
-> multiboot2 before adapting 20_linux_xen
->> BTW, you have a stray "linux" in the description of the (now) xen_kernel
->> command.
->>
-> Fixed locally, thank you
->> Ian.
->>
->> .
->>
->
->
-
-
-
++	  grub_disk_cache_store (disk->dev->id, disk->id,
++				 sector, agglomerate, cache);
+=20
+=20
+ 	  if (disk->read_hook)
+diff --git a/grub-core/lib/disk.c b/grub-core/lib/disk.c
+index 0f18688..07fb117 100644
+--- a/grub-core/lib/disk.c
++++ b/grub-core/lib/disk.c
+@@ -42,11 +42,11 @@ grub_disk_cache_invalidate (unsigned long dev_id, uns=
+igned long disk_id,
+   cache =3D grub_disk_cache_table + cache_index;
+=20
+   if (cache->dev_id =3D=3D dev_id && cache->disk_id =3D=3D disk_id
+-      && cache->sector =3D=3D sector && cache->data)
++      && cache->sector =3D=3D sector && cache->buffer)
+     {
+       cache->lock =3D 1;
+-      grub_free (cache->data);
+-      cache->data =3D 0;
++      grub_disk_cache_free (cache->buffer);
++      cache->buffer =3D 0;
+       cache->lock =3D 0;
+     }
+ }
+diff --git a/include/grub/disk.h b/include/grub/disk.h
+index b385af8..9e60367 100644
+--- a/include/grub/disk.h
++++ b/include/grub/disk.h
+@@ -233,16 +233,25 @@ grub_stop_disk_firmware (void)
+     }
+ }
+=20
++struct grub_cache_buffer
++  {
++    char *data;
++    unsigned count;
++  };
++
+ /* Disk cache.  */
+ struct grub_disk_cache
+ {
+   enum grub_disk_dev_id dev_id;
+   unsigned long disk_id;
+   grub_disk_addr_t sector;
+-  char *data;
++  struct grub_cache_buffer *buffer;
++  grub_addr_t offset;
+   int lock;
+ };
+=20
++void EXPORT_FUNC(grub_disk_cache_free) (struct grub_cache_buffer *buf);
++
+ extern struct grub_disk_cache EXPORT_VAR(grub_disk_cache_table)[GRUB_DIS=
+K_CACHE_NUM];
+=20
+ #if defined (GRUB_UTIL)
 --=20
-Best regards,
+tg: (bc22096..) e/disk-cache-align (depends on: master)
 
-Fu Wei
-Software Engineer
-Red Hat Software (Beijing) Co.,Ltd.Shanghai Branch
-Ph: +86 21 61221326(direct)
-Ph: +86 186 2020 4684 (mobile)
-Room 1512, Regus One Corporate Avenue,Level 15,
-One Corporate Avenue,222 Hubin Road,Huangpu District,
-Shanghai,China 200021
+--------------000005050200020003020002--
 
