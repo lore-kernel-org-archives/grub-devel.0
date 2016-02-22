@@ -1,64 +1,67 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aXlPh-0004b2-JJ
-	for mharc-grub-devel@gnu.org; Mon, 22 Feb 2016 03:00:13 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:35144)
+	id 1aXlWZ-0003xe-6Q
+	for mharc-grub-devel@gnu.org; Mon, 22 Feb 2016 03:07:19 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:37183)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1aXlPb-0004WK-32
-	for grub-devel@gnu.org; Mon, 22 Feb 2016 03:00:12 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1aXlWW-0003tO-NP
+	for grub-devel@gnu.org; Mon, 22 Feb 2016 03:07:17 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1aXlPX-0006l6-AL
-	for grub-devel@gnu.org; Mon, 22 Feb 2016 03:00:07 -0500
-Received: from mail-lf0-x232.google.com ([2a00:1450:4010:c07::232]:35352)
+	(envelope-from <arvidjaar@gmail.com>) id 1aXlWS-0008Su-U7
+	for grub-devel@gnu.org; Mon, 22 Feb 2016 03:07:16 -0500
+Received: from mail-lb0-x22a.google.com ([2a00:1450:4010:c04::22a]:34011)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1aXlPX-0006k6-2m
-	for grub-devel@gnu.org; Mon, 22 Feb 2016 03:00:03 -0500
-Received: by mail-lf0-x232.google.com with SMTP id l143so88380008lfe.2
-	for <grub-devel@gnu.org>; Mon, 22 Feb 2016 00:00:02 -0800 (PST)
+	(envelope-from <arvidjaar@gmail.com>) id 1aXlWS-0008SU-KP
+	for grub-devel@gnu.org; Mon, 22 Feb 2016 03:07:12 -0500
+Received: by mail-lb0-x22a.google.com with SMTP id of3so77335265lbc.1
+	for <grub-devel@gnu.org>; Mon, 22 Feb 2016 00:07:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=subject:to:references:from:message-id:date:user-agent:mime-version
 	:in-reply-to:content-type:content-transfer-encoding;
-	bh=Enm/slLfW4w04zWvHGMz0tqshyEliv83JbVUfwpAoig=;
-	b=TLzFtQZt9CKHvJ1/BBpZnmCPYjQ2TlL4XpGOkhL1hxUlKPLHoY54ExJ7rshLjf/a/Q
-	NAODourGj0V1DwHcTDUwFKJisInbzmM9YHQuCd9SzioQ8N8yrdSyGI/8LddJ0CJnxz3L
-	/DozmolGx6jWD30GXFjrmQ29LXVOASz5lgV+Dgw0AIH2NRecHJGUj1d7p2W4L/hQy8la
-	eNcA9/N2zqvsXiTK3r+cDrYxsAN87sq/H9P9wIZ7H98rBJKTioHPxq4ZBNbp3TIqWGGj
-	Tj/2e/i5+hQUaFlvG9pEidQIN+lvy54UsrNZEqkLn0uPGkC9z6Jv6WzO6jrI0HV5+ZGX
-	aC+w==
+	bh=uZzZ6Lj91sVH2XldjSgH+MjUURL+wZZQAplaXGVFADw=;
+	b=0rtb+KaZJ74GPswO5rCNE2Dh07C+Au/TlmF0d7K20aQ2KAdjnhO5c8r2RKPNCS7crZ
+	fOtjAMP2bSrxmcbb8bkhfk5p2vc8HD/Vu8u5Chego3TYnOIHHoZWi62v2eM7xT5ESEPe
+	ekhyYjsr75R1WiPbDqqLysTgwV27EtzBmaW1RAjsWL2RI3GUGPE/w5kg4Xy9Hj8uRXcI
+	BQVlZ8rS/hQe5M1g7R9wbetQ1CcyFDKM7XYmZRcPzvZAFShS2RHDo9MnCxoZ+NfAuLZm
+	tZ7pYU8E8evgfVrF7vrvas0oPAr8fmq4F8PvkMKx2ys6KtI88Gnc/v4O4Jx33ExANcVj
+	z+yg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20130820;
 	h=x-gm-message-state:subject:to:references:from:message-id:date
 	:user-agent:mime-version:in-reply-to:content-type
 	:content-transfer-encoding;
-	bh=Enm/slLfW4w04zWvHGMz0tqshyEliv83JbVUfwpAoig=;
-	b=fgb1pQh10V8poYhNViKW8c6KY4GlKRi221mfXUHm7Dv6yyLY4pyF5tD9EM9Wgf45h+
-	GNk9Af8fhugT173gTwE8vuQkAXCFWoX8Y3SCYrDo/LuUdiwq+9Ue0RRv6lOngnEiLnrG
-	sX7ZU6sKeQaHYU82KbusXjGMm21qZO3LvE/C1TwQMWM1S/ngtHz/+ufixi69Tu1712L8
-	+0oZyAY+t2blYgu4AJrs7wFJNIckycAhCJzTMwyFCiA4Ujc37kaTk3UgUvz3tExEiWhm
-	63e+ssfv7GvRxYrnL/RVFLFqkUmoCx9izrBUf9OMkclWgViCLkS8RoTqn/AZJJldcv/P
-	7Q1Q==
-X-Gm-Message-State: AG10YOQ7ihO3xR9GKqcg7GrA06UwBtxAMHbZ5lW+jg4dVvaiCPEc5c10dZT/X25u3AbfnQ==
-X-Received: by 10.25.154.65 with SMTP id c62mr10479968lfe.54.1456128002237;
-	Mon, 22 Feb 2016 00:00:02 -0800 (PST)
+	bh=uZzZ6Lj91sVH2XldjSgH+MjUURL+wZZQAplaXGVFADw=;
+	b=Rcu9Xmi8ZIf0iET6OvZANh/MsZC+/eZeF1lQt4XkVtKhKLLkrEo7wX0IjR2AXHaEe5
+	a79ZlW9u9/MEeVlkAmg3hn9lCRs+FkyLOJ/YCj9k8JRIsN7R7nWn4w7OJFlA1bucyXwv
+	1z99Ds4bZNZ454RU4iyulKFU/HlezosYfJGy0KMRQ1B0aSVp90hizSRpGn2CjaOzhVmj
+	YQNA4Upiu8z5kjQP72Pp0bcsZkqB3t1F320xYw2czucb6mhoWO92bCvIetTXSa92H5HM
+	iQqKY7uu3Eyp1XpxWdmPCEekB4vu7uv1WUBY3ylJ5jTixEjcMQQYBKLzI+IfeHtPqXCY
+	Tvhw==
+X-Gm-Message-State: AG10YOSXv0JA0m4MLaY6z63eKy6eyFoxNOj4A7RKSqRysgtxFTV78oQ6b5rwrlubjdiT/g==
+X-Received: by 10.112.151.134 with SMTP id uq6mr7862604lbb.18.1456128431903;
+	Mon, 22 Feb 2016 00:07:11 -0800 (PST)
 Received: from [192.168.1.41] (ppp109-252-76-159.pppoe.spdop.ru.
-	[109.252.76.159]) by smtp.gmail.com with ESMTPSA id
-	iy8sm3071982lbc.20.2016.02.22.00.00.00
+	[109.252.76.159])
+	by smtp.gmail.com with ESMTPSA id h8sm3111133lbd.48.2016.02.22.00.07.10
 	(version=TLSv1/SSLv3 cipher=OTHER);
-	Mon, 22 Feb 2016 00:00:01 -0800 (PST)
-Subject: Re: [PATCH v3] tcp: add window scaling and RTTM support
-To: Josef Bacik <jbacik@fb.com>, grub-devel@gnu.org, kernel-team@fb.com
-References: <1454351457-496174-1-git-send-email-jbacik@fb.com>
-	<56BF4E62.1040508@gmail.com> <56C61997.7090006@fb.com>
+	Mon, 22 Feb 2016 00:07:11 -0800 (PST)
+Subject: Re: [PATCH V2] net: fix ipv6 routing
+To: The development of GNU GRUB <grub-devel@gnu.org>,
+	=?UTF-8?Q?Vladimir_'=cf=86-coder/phcoder'_Serbinenko?=
+	<phcoder@gmail.com>, kernel-team@fb.com
+References: <1440775489-21046-1-git-send-email-jbacik@fb.com>
+	<55FE817B.2020307@gmail.com> <56A22839.5030503@gmail.com>
+	<56A23AC5.8040404@fb.com>
 From: Andrei Borzenkov <arvidjaar@gmail.com>
-Message-ID: <56CAC000.3070903@gmail.com>
-Date: Mon, 22 Feb 2016 11:00:00 +0300
+Message-ID: <56CAC1AE.1080408@gmail.com>
+Date: Mon, 22 Feb 2016 11:07:10 +0300
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
 	Thunderbird/38.5.1
 MIME-Version: 1.0
-In-Reply-To: <56C61997.7090006@fb.com>
-Content-Type: text/plain; charset=windows-1251
+In-Reply-To: <56A23AC5.8040404@fb.com>
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2a00:1450:4010:c07::232
+X-Received-From: 2a00:1450:4010:c04::22a
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -71,18 +74,19 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 22 Feb 2016 08:00:13 -0000
+X-List-Received-Date: Mon, 22 Feb 2016 08:07:17 -0000
 
-18.02.2016 22:20, Josef Bacik ïèøåò:
->>> +/* We set the default window size to 1mib. */
->>> +#define DEFAULT_TCP_WINDOW_SIZE "1048576"
->>
->> Well ... I'm still unsure we should do it by default.
+22.01.2016 17:20, Josef Bacik Ð¿Ð¸ÑˆÐµÑ‚:
+> On 01/22/2016 08:01 AM, Vladimir 'Ï†-coder/phcoder' Serbinenko wrote:
+>> Were Andrey's comments ever adressed? Other than his comments the patch
+>> looks good.
 > 
-> Sorry I just now noticed you replied.  I'll fix up the rest of the
-> stuff.  And apparently we're the only ones doing netbooting so I feel
-> like we get to pick the default ;).
+> I haven't addressed them yet, had other issues come up and this is
+> working for us fine in production.  I'm getting a test environment set
+> up so I can make his changes and then verify nothing broke and then I'll
+> send a V3.  Thanks,
+> 
 
-Not really. netbooting is quite by many; but not everyone is doing it
-across continents :)
+I am confused - does patch series you sent later include updated version
+or not?
 
