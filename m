@@ -1,27 +1,30 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aXjal-0005X9-C8
-	for mharc-grub-devel@gnu.org; Mon, 22 Feb 2016 01:03:31 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:44097)
+	id 1aXjam-0005ZG-Gf
+	for mharc-grub-devel@gnu.org; Mon, 22 Feb 2016 01:03:32 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:44106)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1aXjaj-0005Tt-59
+	(envelope-from <jgross@suse.com>) id 1aXjaj-0005U4-6h
 	for grub-devel@gnu.org; Mon, 22 Feb 2016 01:03:30 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1aXjag-0000NX-3t
+	(envelope-from <jgross@suse.com>) id 1aXjag-0000ON-Si
 	for grub-devel@gnu.org; Mon, 22 Feb 2016 01:03:29 -0500
-Received: from mx2.suse.de ([195.135.220.15]:52923)
+Received: from mx2.suse.de ([195.135.220.15]:52970)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1aXjaf-0000N6-UH
+	(envelope-from <jgross@suse.com>) id 1aXjag-0000Nc-Fu
 	for grub-devel@gnu.org; Mon, 22 Feb 2016 01:03:26 -0500
 X-Virus-Scanned: by amavisd-new at test-mx.suse.de
 Received: from relay2.suse.de (charybdis-ext.suse.de [195.135.220.254])
-	by mx2.suse.de (Postfix) with ESMTP id 99410AC51;
-	Mon, 22 Feb 2016 06:03:23 +0000 (UTC)
+	by mx2.suse.de (Postfix) with ESMTP id 57213AD8B;
+	Mon, 22 Feb 2016 06:03:25 +0000 (UTC)
 From: Juergen Gross <jgross@suse.com>
 To: grub-devel@gnu.org
-Subject: [PATCH v4 00/11] grub-xen: support booting huge pv-domains
-Date: Mon, 22 Feb 2016 07:03:08 +0100
-Message-Id: <1456120999-5639-1-git-send-email-jgross@suse.com>
+Subject: [PATCH v4 08/11] xen: factor out allocation of page tables into
+	separate function
+Date: Mon, 22 Feb 2016 07:03:16 +0100
+Message-Id: <1456120999-5639-9-git-send-email-jgross@suse.com>
 X-Mailer: git-send-email 2.6.2
+In-Reply-To: <1456120999-5639-1-git-send-email-jgross@suse.com>
+References: <1456120999-5639-1-git-send-email-jgross@suse.com>
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x (no
 	timestamps) [generic]
 X-Received-From: 195.135.220.15
@@ -41,70 +44,175 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Mon, 22 Feb 2016 06:03:30 -0000
 
-The Xen hypervisor supports starting a dom0 with large memory (up to
-the TB range) by not including the initrd and p2m list in the initial
-kernel mapping. Especially the p2m list can grow larger than the
-available virtual space in the initial mapping.
+Do the allocation of page tables in a separate function. This will
+allow to do the allocation at different times of the boot preparations
+depending on the features the kernel is supporting.
 
-The started kernel is indicating the support of each feature via
-elf notes.
+Signed-off-by: Juergen Gross <jgross@suse.com>
+Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+---
+ grub-core/loader/i386/xen.c | 91 ++++++++++++++++++++++++++++-----------------
+ 1 file changed, 56 insertions(+), 35 deletions(-)
 
-This series enables grub-xen to do the same as the hypervisor.
-
-Tested with:
-- 32 bit domU (kernel not supporting unmapped initrd)
-- 32 bit domU (kernel supporting unmapped initrd)
-- 1 GB 64 bit domU (kernel supporting unmapped initrd, not p2m)
-- 1 GB 64 bit domU (kernel supporting unmapped initrd and p2m)
-- 900GB 64 bit domU (kernel supporting unmapped initrd and p2m)
-
-Changes in V4:
-- split patch 1 into two patches as requested by Daniel Kiper
-- patch 9 (was 8): rename grub_xen_alloc_end() as requested by Daniel Kiper
-- patch 10 (was 9): align variables in assembly sources,
-  use separate structure define as requested by Daniel Kiper
-
-Changes in V3:
-- added new patch 1 (free memory in case of error) as requested by
-  Daniel Kiper
-- added new patch 2 (avoid global variables) as requested by Daniel Kiper
-- added new patch 3 (use constants for elf notes) as requested by Daniel Kiper
-- added new patch 4 (sync with new Xen headers) in order to use constants
-  in assembly code
-- modified patch 9 (was patch 5) to use constants instead of numbers as
-  requested by Daniel Kiper
-
-Changes in V2:
-- rebased patch 5 to current master
-
-Juergen Gross (11):
-  xen: make xen loader callable multiple times
-  xen: avoid memleaks on error
-  xen: reduce number of global variables in xen loader
-  xen: add elfnote.h to avoid using numbers instead of constants
-  xen: synchronize xen header
-  xen: factor out p2m list allocation into separate function
-  xen: factor out allocation of special pages into separate function
-  xen: factor out allocation of page tables into separate function
-  xen: add capability to load initrd outside of initial mapping
-  xen: modify page table construction
-  xen: add capability to load p2m list outside of kernel mapping
-
- grub-core/lib/i386/xen/relocator.S   |  88 ++--
- grub-core/lib/x86_64/xen/relocator.S | 135 +++---
- grub-core/lib/xen/relocator.c        |  28 +-
- grub-core/loader/i386/xen.c          | 779 +++++++++++++++++++++++------------
- grub-core/loader/i386/xen_fileXX.c   |  43 +-
- include/grub/i386/memory.h           |   7 +
- include/grub/xen/relocator.h         |   6 +-
- include/grub/xen_file.h              |   3 +
- include/xen/arch-x86/xen-x86_32.h    |  22 +-
- include/xen/arch-x86/xen-x86_64.h    |   8 +-
- include/xen/elfnote.h                | 281 +++++++++++++
- include/xen/xen.h                    | 125 ++++--
- 12 files changed, 1076 insertions(+), 449 deletions(-)
- create mode 100644 include/xen/elfnote.h
-
+diff --git a/grub-core/loader/i386/xen.c b/grub-core/loader/i386/xen.c
+index a80c0f8..2e12763 100644
+--- a/grub-core/loader/i386/xen.c
++++ b/grub-core/loader/i386/xen.c
+@@ -51,6 +51,9 @@ struct xen_loader_state {
+   struct start_info *virt_start_info;
+   grub_xen_mfn_t console_pfn;
+   grub_uint64_t max_addr;
++  grub_uint64_t *virt_pgtable;
++  grub_uint64_t pgtbl_start;
++  grub_uint64_t pgtbl_end;
+   struct xen_multiboot_mod_list *module_info_page;
+   grub_uint64_t modules_target_start;
+   grub_size_t n_modules;
+@@ -110,17 +113,17 @@ get_pgtable_size (grub_uint64_t total_pages, grub_uint64_t virt_base)
+ 
+ static void
+ generate_page_table (grub_uint64_t *where, grub_uint64_t paging_start,
+-		     grub_uint64_t total_pages, grub_uint64_t virt_base,
+-		     grub_xen_mfn_t *mfn_list)
++		     grub_uint64_t paging_end, grub_uint64_t total_pages,
++		     grub_uint64_t virt_base, grub_xen_mfn_t *mfn_list)
+ {
+   if (!virt_base)
+-    total_pages++;
++    paging_end++;
+ 
+   grub_uint64_t lx[NUMBER_OF_LEVELS], lxs[NUMBER_OF_LEVELS];
+   grub_uint64_t nlx, nls, sz = 0;
+   int l;
+ 
+-  nlx = total_pages;
++  nlx = paging_end;
+   nls = virt_base >> PAGE_SHIFT;
+   for (l = 0; l < NUMBER_OF_LEVELS; l++)
+     {
+@@ -164,7 +167,7 @@ generate_page_table (grub_uint64_t *where, grub_uint64_t paging_start,
+   if (pr)
+     pg += POINTERS_PER_PAGE;
+ 
+-  for (j = 0; j < total_pages; j++)
++  for (j = 0; j < paging_end; j++)
+     {
+       if (j >= paging_start && j < lp)
+ 	pg[j + lxs[0]] = page2offset (mfn_list[j]) | 5;
+@@ -271,24 +274,12 @@ grub_xen_special_alloc (void)
+ }
+ 
+ static grub_err_t
+-grub_xen_boot (void)
++grub_xen_pt_alloc (void)
+ {
+   grub_relocator_chunk_t ch;
+   grub_err_t err;
+   grub_uint64_t nr_info_pages;
+   grub_uint64_t nr_pages, nr_pt_pages, nr_need_pages;
+-  struct gnttab_set_version gnttab_setver;
+-  grub_size_t i;
+-
+-  if (grub_xen_n_allocated_shared_pages)
+-    return grub_error (GRUB_ERR_BUG, "active grants");
+-
+-  err = grub_xen_p2m_alloc ();
+-  if (err)
+-    return err;
+-  err = grub_xen_special_alloc ();
+-  if (err)
+-    return err;
+ 
+   xen_state.next_start.pt_base =
+     xen_state.max_addr + xen_state.xen_inf.virt_base;
+@@ -309,31 +300,61 @@ grub_xen_boot (void)
+       nr_pages = nr_need_pages;
+     }
+ 
+-  grub_dprintf ("xen", "bootstrap domain %llx+%llx\n",
+-		(unsigned long long) xen_state.xen_inf.virt_base,
+-		(unsigned long long) page2offset (nr_pages));
+-
+   err = grub_relocator_alloc_chunk_addr (xen_state.relocator, &ch,
+ 					 xen_state.max_addr,
+ 					 page2offset (nr_pt_pages));
+   if (err)
+     return err;
+ 
+-  err = set_mfns (xen_state.console_pfn);
+-  if (err)
+-    return err;
+-
+-  generate_page_table (get_virtual_current_address (ch),
+-		       xen_state.max_addr >> PAGE_SHIFT, nr_pages,
+-		       xen_state.xen_inf.virt_base, xen_state.virt_mfn_list);
+-
++  xen_state.virt_pgtable = get_virtual_current_address (ch);
++  xen_state.pgtbl_start = xen_state.max_addr >> PAGE_SHIFT;
+   xen_state.max_addr += page2offset (nr_pt_pages);
+   xen_state.state.stack =
+     xen_state.max_addr + STACK_SIZE + xen_state.xen_inf.virt_base;
+-  xen_state.state.entry_point = xen_state.xen_inf.entry_point;
+-
+-  xen_state.next_start.nr_pt_frames = nr_pt_pages;
+   xen_state.state.paging_size = nr_pt_pages;
++  xen_state.next_start.nr_pt_frames = nr_pt_pages;
++  xen_state.max_addr = page2offset (nr_pages);
++  xen_state.pgtbl_end = nr_pages;
++
++  return GRUB_ERR_NONE;
++}
++
++static grub_err_t
++grub_xen_boot (void)
++{
++  grub_err_t err;
++  grub_uint64_t nr_pages;
++  struct gnttab_set_version gnttab_setver;
++  grub_size_t i;
++
++  if (grub_xen_n_allocated_shared_pages)
++    return grub_error (GRUB_ERR_BUG, "active grants");
++
++  err = grub_xen_p2m_alloc ();
++  if (err)
++    return err;
++  err = grub_xen_special_alloc ();
++  if (err)
++    return err;
++  err = grub_xen_pt_alloc ();
++  if (err)
++    return err;
++
++  err = set_mfns (xen_state.console_pfn);
++  if (err)
++    return err;
++
++  nr_pages = xen_state.max_addr >> PAGE_SHIFT;
++
++  grub_dprintf ("xen", "bootstrap domain %llx+%llx\n",
++		(unsigned long long) xen_state.xen_inf.virt_base,
++		(unsigned long long) page2offset (nr_pages));
++
++  generate_page_table (xen_state.virt_pgtable, xen_state.pgtbl_start,
++		       xen_state.pgtbl_end, nr_pages,
++		       xen_state.xen_inf.virt_base, xen_state.virt_mfn_list);
++
++  xen_state.state.entry_point = xen_state.xen_inf.entry_point;
+ 
+   *xen_state.virt_start_info = xen_state.next_start;
+ 
+@@ -348,8 +369,8 @@ grub_xen_boot (void)
+   return grub_relocator_xen_boot (xen_state.relocator, xen_state.state, nr_pages,
+ 				  xen_state.xen_inf.virt_base <
+ 				  PAGE_SIZE ? page2offset (nr_pages) : 0,
+-				  nr_pages - 1,
+-				  page2offset (nr_pages - 1) +
++				  xen_state.pgtbl_end - 1,
++				  page2offset (xen_state.pgtbl_end - 1) +
+ 				  xen_state.xen_inf.virt_base);
+ }
+ 
 -- 
 2.6.2
 
