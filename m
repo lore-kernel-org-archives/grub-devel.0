@@ -1,70 +1,41 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aXmkL-0006r1-VX
-	for mharc-grub-devel@gnu.org; Mon, 22 Feb 2016 04:25:38 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:52160)
+	id 1aXmnp-0001yT-Br
+	for mharc-grub-devel@gnu.org; Mon, 22 Feb 2016 04:29:13 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:53121)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1aXmkJ-0006ow-5D
-	for grub-devel@gnu.org; Mon, 22 Feb 2016 04:25:36 -0500
+	(envelope-from <jgross@suse.com>) id 1aXmnn-0001w7-7D
+	for grub-devel@gnu.org; Mon, 22 Feb 2016 04:29:12 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1aXmkE-0008Hi-0o
-	for grub-devel@gnu.org; Mon, 22 Feb 2016 04:25:34 -0500
-Received: from mail-lb0-x235.google.com ([2a00:1450:4010:c04::235]:36674)
+	(envelope-from <jgross@suse.com>) id 1aXmni-0000XW-9F
+	for grub-devel@gnu.org; Mon, 22 Feb 2016 04:29:11 -0500
+Received: from mx2.suse.de ([195.135.220.15]:40630)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1aXmkD-0008HS-P7
-	for grub-devel@gnu.org; Mon, 22 Feb 2016 04:25:29 -0500
-Received: by mail-lb0-x235.google.com with SMTP id x1so78312060lbj.3
-	for <grub-devel@gnu.org>; Mon, 22 Feb 2016 01:25:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=subject:to:references:cc:from:message-id:date:user-agent
-	:mime-version:in-reply-to:content-type:content-transfer-encoding;
-	bh=GfWnfBv8VH/LBi0zdOdnfDS/GLElvMkfR8sVSNfX/Kk=;
-	b=vUOQG8F4MT38c3kiFKlCUhbM+4mx3h7z0qjeko/GcKSbW4ztsn5KrWMRuqf0XstPKf
-	GdOnElxUbJvBLzfpLH45cBg6ZpHu2JyIOuapopbvSuTf/Jm1+7qEk6MXVz5xi8bIzUUa
-	TOkqdL174WjrtyqvmZiP8EOmEvxTnqciKspZjQgEtZOyd00+wpZx3JTeNomlH9SR//nU
-	p8DN9htEhZnSYjbo3xg1z7vggeNw/hGIGhAXDuKP1s2vNx3MAE9PMagkJ0CDiaKMiLv9
-	rWXmHocO7/JJ3s04MX8xxtqfWmBUS5FjMvGPGewNRp6Ijpk9ttwY0BcEu3HrABAUh5es
-	GgXA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20130820;
-	h=x-gm-message-state:subject:to:references:cc:from:message-id:date
-	:user-agent:mime-version:in-reply-to:content-type
-	:content-transfer-encoding;
-	bh=GfWnfBv8VH/LBi0zdOdnfDS/GLElvMkfR8sVSNfX/Kk=;
-	b=lDMLSkdpuVg+jXkQ0sYCeJoiCwzPwySEb9B8SgIwE4sUfjkQp1D7e5lc6gTdaIm4QR
-	IYhkIYDzYJ/ysfmfsz2KxKJe5lBY3wsdEWseNmYql8ytfamE0HlgHxyTyfz9GTjeGXBG
-	tsJfuA4/RdVFhQvI1tGF2SnUo31z4Mkl1e3DajCyVkxBoZk7F27ajDwVFH/2YzOjsYmj
-	XFzn2d92OwIcLQf3u1076lBSOccnxewBAXwfffQwbQkntLLIAHrZ+0SWa/4jVL/39twW
-	q1yKwZ+wTEI5/6Tpvr+QvQea+kJK5r1c47PAn7L5nHPuY2FtL3Fv6ElgdIhlhEhb9BVI
-	KGpQ==
-X-Gm-Message-State: AG10YOQB+hWRKXglBPflVcCcBgf1czg/5xovKfBibh494dilWN7crPlPBb01jk3ClNE10A==
-X-Received: by 10.112.140.169 with SMTP id rh9mr8278045lbb.69.1456133128957;
-	Mon, 22 Feb 2016 01:25:28 -0800 (PST)
-Received: from [192.168.1.41] (ppp109-252-76-159.pppoe.spdop.ru.
-	[109.252.76.159])
-	by smtp.gmail.com with ESMTPSA id h8sm3148762lbd.48.2016.02.22.01.25.27
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Mon, 22 Feb 2016 01:25:27 -0800 (PST)
-Subject: Re: [f2fs-dev] [PATCH v6] F2FS support
-To: Jaegeuk Kim <jaegeuk@kernel.org>
-References: <1427185140-41120-1-git-send-email-jaegeuk@kernel.org>
-	<20150403224908.GB25673@jaegeuk-mac02.mot.com>
-	<20151119212824.GA11666@jaegeuk.local> <566E7DAA.4010202@gmail.com>
-	<20151215003421.GD48918@jaegeuk.local>
-	<20151215181439.GA60773@jaegeuk.local>
-	<20160108194132.GA17464@jaegeuk.aosp>
-From: Andrei Borzenkov <arvidjaar@gmail.com>
-Message-ID: <56CAD406.3030508@gmail.com>
-Date: Mon, 22 Feb 2016 12:25:26 +0300
+	(envelope-from <jgross@suse.com>) id 1aXmnh-0000XM-VG
+	for grub-devel@gnu.org; Mon, 22 Feb 2016 04:29:06 -0500
+X-Virus-Scanned: by amavisd-new at test-mx.suse.de
+Received: from relay2.suse.de (charybdis-ext.suse.de [195.135.220.254])
+	by mx2.suse.de (Postfix) with ESMTP id BF31EAC0E;
+	Mon, 22 Feb 2016 09:29:04 +0000 (UTC)
+Subject: Re: [PATCH v4 10/11] xen: modify page table construction
+To: Daniel Kiper <daniel.kiper@oracle.com>
+References: <1456120999-5639-1-git-send-email-jgross@suse.com>
+	<1456120999-5639-11-git-send-email-jgross@suse.com>
+	<20160222091748.GO3482@olila.local.net-space.pl>
+From: Juergen Gross <jgross@suse.com>
+X-Enigmail-Draft-Status: N1110
+Message-ID: <56CAD4E0.80304@suse.com>
+Date: Mon, 22 Feb 2016 10:29:04 +0100
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
-	Thunderbird/38.5.1
+	Thunderbird/38.6.0
 MIME-Version: 1.0
-In-Reply-To: <20160108194132.GA17464@jaegeuk.aosp>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2a00:1450:4010:c04::235
-Cc: The development of GNU GRUB <grub-devel@gnu.org>,
-	linux-f2fs-devel@lists.sourceforge.net
+In-Reply-To: <20160222091748.GO3482@olila.local.net-space.pl>
+Content-Type: text/plain; charset=windows-1252
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x (no
+	timestamps) [generic]
+X-Received-From: 195.135.220.15
+Cc: grub-devel@gnu.org, phcoder@gmail.com, mchang@suse.com,
+	xen-devel@lists.xen.org
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -77,60 +48,87 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 22 Feb 2016 09:25:36 -0000
+X-List-Received-Date: Mon, 22 Feb 2016 09:29:12 -0000
 
-08.01.2016 22:41, Jaegeuk Kim пишет:
-> Change log from v5:
->  o fix build warning for ARM, reported by Michael Zimmermann
+On 22/02/16 10:17, Daniel Kiper wrote:
+> On Mon, Feb 22, 2016 at 07:03:18AM +0100, Juergen Gross wrote:
+>> Modify the page table construction to allow multiple virtual regions
+>> to be mapped. This is done as preparation for removing the p2m list
+>> from the initial kernel mapping in order to support huge pv domains.
+>>
+>> This allows a cleaner approach for mapping the relocator page by
+>> using this capability.
+>>
+>> The interface to the assembler level of the relocator has to be changed
+>> in order to be able to process multiple page table areas.
+>>
+>> Signed-off-by: Juergen Gross <jgross@suse.com>
+>> ---
+>> V4: align variables in assembly sources
+>>     use separate structure define as requested by Daniel Kiper
+>>
+>> V3: use constants instead of numbers as requested by Daniel Kiper
+>>     add lots of comments to assembly code as requested by Daniel Kiper
+>> ---
+>>  grub-core/lib/i386/xen/relocator.S   |  88 ++++++----
+>>  grub-core/lib/x86_64/xen/relocator.S | 135 ++++++---------
+>>  grub-core/lib/xen/relocator.c        |  28 ++-
+>>  grub-core/loader/i386/xen.c          | 325 ++++++++++++++++++++++++-----------
+>>  include/grub/i386/memory.h           |   7 +
+>>  include/grub/xen/relocator.h         |   6 +-
+>>  6 files changed, 359 insertions(+), 230 deletions(-)
+>>
+>> diff --git a/grub-core/lib/i386/xen/relocator.S b/grub-core/lib/i386/xen/relocator.S
+>> index 694a54c..f8d135a 100644
+>> --- a/grub-core/lib/i386/xen/relocator.S
+>> +++ b/grub-core/lib/i386/xen/relocator.S
+>> @@ -102,6 +112,10 @@ VARIABLE(grub_relocator_xen_remap_continue)
+>>
+>>  	jmp *%eax
+>>
+>> +	.p2align 2
 > 
-> Thanks to Michael for testing this patch.
-> 
-> -- >8 --
-> From 284fd66662a6d5e07770cc021c8f59b538471c35 Mon Sep 17 00:00:00 2001
-> From: Jaegeuk Kim <jaegeuk@kernel.org>
-> Date: Tue, 17 Nov 2015 12:45:13 -0800
-> Subject: [PATCH] F2FS support
-> 
-> "F2FS (Flash-Friendly File System) is flash-friendly file system which was merged
-> into Linux kernel v3.8 in 2013.
-> 
-> The motive for F2FS was to build a file system that from the start, takes into
-> account the characteristics of NAND flash memory-based storage devices (such as
-> solid-state disks, eMMC, and SD cards).
-> 
-> F2FS was designed on a basis of a log-structured file system approach, which
-> remedies some known issues of the older log structured file systems, such as
-> the snowball effect of wandering trees and high cleaning overhead. In addition,
-> since a NAND-based storage device shows different characteristics according to
-> its internal geometry or flash memory management scheme (such as the Flash
-> Translation Layer or FTL), it supports various parameters not only for
-> configuring on-disk layout, but also for selecting allocation and cleaning
-> algorithm.", quote by https://en.wikipedia.org/wiki/F2FS.
-> 
-> The source codes for F2FS are available from:
-> 
-> http://git.kernel.org/cgit/linux/kernel/git/jaegeuk/f2fs.git
-> http://git.kernel.org/cgit/linux/kernel/git/jaegeuk/f2fs-tools.git
-> 
+> I do not think this is needed but...
 
-Sorry for delay. I'm fine with it (with single nitpick, see below);
-Vladimir has final word whether this can be committed.
-...
+Even if the processor does allow unaligned loads: it's cleaner to
+avoid them.
 
-> +static grub_ssize_t
-> +grub_f2fs_read_file (grub_fshelp_node_t node,
-> +		grub_disk_read_hook_t read_hook, void *read_hook_data,
-> +		grub_off_t pos, grub_size_t len, char *buf)
-> +{
-> +  struct grub_f2fs_inode *inode = &node->inode.i;
-> +  grub_off_t filesize = grub_f2fs_file_size (inode);
-> +  char *inline_addr = __inline_addr (inode);
-> +
-> +  if (inode->i_inline & F2FS_INLINE_DATA)
-> +    {
-> +      if (pos > filesize || filesize > MAX_INLINE_DATA)
+> 
+>> diff --git a/grub-core/lib/x86_64/xen/relocator.S b/grub-core/lib/x86_64/xen/relocator.S
+>> index 92e9e72..38ae157 100644
+>> --- a/grub-core/lib/x86_64/xen/relocator.S
+>> +++ b/grub-core/lib/x86_64/xen/relocator.S
+>>
+>>  	jmp *%rax
+>>
+>> -LOCAL(mmu_op):
+>> +	.p2align 3
+> 
+> Ditto...
+> 
+>> diff --git a/grub-core/lib/xen/relocator.c b/grub-core/lib/xen/relocator.c
+>> index 8f427d3..a05b253 100644
+>> --- a/grub-core/lib/xen/relocator.c
+>> +++ b/grub-core/lib/xen/relocator.c
+>> @@ -29,6 +29,11 @@
+>>
+>>  typedef grub_addr_t grub_xen_reg_t;
+>>
+>> +struct grub_relocator_xen_paging_area {
+>> +  grub_xen_reg_t start;
+>> +  grub_xen_reg_t size;
+>> +};
+>> +
+> 
+> ... this should have GRUB_PACKED because compiler may
+> add padding to align size member.
 
-GRUB checks that pos < filesize before calling into fs so this is
-redundant. And filesize check is static so can be done in ->open.
+Why would the compiler add padding to a structure containing two items
+of the same type? I don't think the C standard would allow this.
+
+grub_xen_reg_t is either unsigned (32 bit) or unsigned long (64 bit).
+There is no way this could require any padding.
+
+Juergen
 
 
