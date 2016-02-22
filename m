@@ -1,26 +1,27 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aXjan-0005by-Oi
-	for mharc-grub-devel@gnu.org; Mon, 22 Feb 2016 01:03:33 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:44108)
+	id 1aXjao-0005dO-As
+	for mharc-grub-devel@gnu.org; Mon, 22 Feb 2016 01:03:34 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:44101)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1aXjaj-0005U6-6n
+	(envelope-from <jgross@suse.com>) id 1aXjaj-0005U1-6J
 	for grub-devel@gnu.org; Mon, 22 Feb 2016 01:03:30 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1aXjag-0000NS-4D
+	(envelope-from <jgross@suse.com>) id 1aXjag-0000OI-Sq
 	for grub-devel@gnu.org; Mon, 22 Feb 2016 01:03:29 -0500
-Received: from mx2.suse.de ([195.135.220.15]:52929)
+Received: from mx2.suse.de ([195.135.220.15]:52969)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1aXjaf-0000N7-Tt
+	(envelope-from <jgross@suse.com>) id 1aXjag-0000Nd-Fy
 	for grub-devel@gnu.org; Mon, 22 Feb 2016 01:03:26 -0500
 X-Virus-Scanned: by amavisd-new at test-mx.suse.de
-Received: from relay2.suse.de (charybdis-ext.suse.de [195.135.220.254])
-	by mx2.suse.de (Postfix) with ESMTP id E451BACBE;
-	Mon, 22 Feb 2016 06:03:23 +0000 (UTC)
+Received: from relay1.suse.de (charybdis-ext.suse.de [195.135.220.254])
+	by mx2.suse.de (Postfix) with ESMTP id 26A73AD88;
+	Mon, 22 Feb 2016 06:03:25 +0000 (UTC)
 From: Juergen Gross <jgross@suse.com>
 To: grub-devel@gnu.org
-Subject: [PATCH v4 02/11] xen: avoid memleaks on error
-Date: Mon, 22 Feb 2016 07:03:10 +0100
-Message-Id: <1456120999-5639-3-git-send-email-jgross@suse.com>
+Subject: [PATCH v4 07/11] xen: factor out allocation of special pages into
+	separate function
+Date: Mon, 22 Feb 2016 07:03:15 +0100
+Message-Id: <1456120999-5639-8-git-send-email-jgross@suse.com>
 X-Mailer: git-send-email 2.6.2
 In-Reply-To: <1456120999-5639-1-git-send-email-jgross@suse.com>
 References: <1456120999-5639-1-git-send-email-jgross@suse.com>
@@ -43,89 +44,118 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Mon, 22 Feb 2016 06:03:30 -0000
 
-When loading a Xen pv-kernel avoid memory leaks in case of errors.
+Do the allocation of special pages (start info, console and xenbus
+ring buffers) in a separate function. This will allow to do the
+allocation at different times of the boot preparations depending on
+the features the kernel is supporting.
 
 Signed-off-by: Juergen Gross <jgross@suse.com>
+Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 ---
- grub-core/loader/i386/xen.c        |  2 +-
- grub-core/loader/i386/xen_fileXX.c | 17 +++++++++++------
- 2 files changed, 12 insertions(+), 7 deletions(-)
+ grub-core/loader/i386/xen.c | 48 +++++++++++++++++++++++++++++----------------
+ 1 file changed, 31 insertions(+), 17 deletions(-)
 
 diff --git a/grub-core/loader/i386/xen.c b/grub-core/loader/i386/xen.c
-index 179e89c..f45f70f 100644
+index a2fd1f6..a80c0f8 100644
 --- a/grub-core/loader/i386/xen.c
 +++ b/grub-core/loader/i386/xen.c
-@@ -563,7 +563,7 @@ grub_cmd_initrd (grub_command_t cmd __attribute__ ((unused)),
-     {
-       err = grub_relocator_alloc_chunk_addr (relocator, &ch, max_addr, size);
-       if (err)
--	return err;
-+	goto fail;
- 
-       if (grub_initrd_load (&initrd_ctx, argv,
- 			    get_virtual_current_address (ch)))
-diff --git a/grub-core/loader/i386/xen_fileXX.c b/grub-core/loader/i386/xen_fileXX.c
-index 1ba5649..5475819 100644
---- a/grub-core/loader/i386/xen_fileXX.c
-+++ b/grub-core/loader/i386/xen_fileXX.c
-@@ -35,7 +35,8 @@ parse_xen_guest (grub_elf_t elf, struct grub_xen_file_info *xi,
-   if (grub_file_read (elf->file, buf, sz) != (grub_ssize_t) sz)
-     {
-       if (grub_errno)
--	return grub_errno;
-+	goto out;
-+      grub_free (buf);
-       return grub_error (GRUB_ERR_BAD_OS, N_("premature end of file %s"),
- 			 elf->file->name);
-     }
-@@ -123,14 +124,14 @@ parse_xen_guest (grub_elf_t elf, struct grub_xen_file_info *xi,
- 	{
- 	  xi->virt_base = grub_strtoull (ptr + sizeof ("VIRT_BASE=") - 1, &ptr, 16);
- 	  if (grub_errno)
--	    return grub_errno;
-+	    goto out;
- 	  continue;
- 	}
-       if (grub_strncmp (ptr, "VIRT_ENTRY=", sizeof ("VIRT_ENTRY=") - 1) == 0)
- 	{
- 	  xi->entry_point = grub_strtoull (ptr + sizeof ("VIRT_ENTRY=") - 1, &ptr, 16);
- 	  if (grub_errno)
--	    return grub_errno;
-+	    goto out;
- 	  continue;
- 	}
-       if (grub_strncmp (ptr, "HYPERCALL_PAGE=", sizeof ("HYPERCALL_PAGE=") - 1) == 0)
-@@ -138,7 +139,7 @@ parse_xen_guest (grub_elf_t elf, struct grub_xen_file_info *xi,
- 	  xi->hypercall_page = grub_strtoull (ptr + sizeof ("HYPERCALL_PAGE=") - 1, &ptr, 16);
- 	  xi->has_hypercall_page = 1;
- 	  if (grub_errno)
--	    return grub_errno;
-+	    goto out;
- 	  continue;
- 	}
-       if (grub_strncmp (ptr, "ELF_PADDR_OFFSET=", sizeof ("ELF_PADDR_OFFSET=") - 1) == 0)
-@@ -146,7 +147,7 @@ parse_xen_guest (grub_elf_t elf, struct grub_xen_file_info *xi,
- 	  xi->paddr_offset = grub_strtoull (ptr + sizeof ("ELF_PADDR_OFFSET=") - 1, &ptr, 16);
- 	  has_paddr = 1;
- 	  if (grub_errno)
--	    return grub_errno;
-+	    goto out;
- 	  continue;
- 	}
-     }
-@@ -154,7 +155,11 @@ parse_xen_guest (grub_elf_t elf, struct grub_xen_file_info *xi,
-     xi->hypercall_page = (xi->hypercall_page << 12) + xi->virt_base;
-   if (!has_paddr)
-     xi->paddr_offset = xi->virt_base;
--  return GRUB_ERR_NONE;
-+
-+out:
-+  grub_free (buf);
-+
-+  return grub_errno;
+@@ -48,6 +48,8 @@ struct xen_loader_state {
+   struct start_info next_start;
+   struct grub_xen_file_info xen_inf;
+   grub_xen_mfn_t *virt_mfn_list;
++  struct start_info *virt_start_info;
++  grub_xen_mfn_t console_pfn;
+   grub_uint64_t max_addr;
+   struct xen_multiboot_mod_list *module_info_page;
+   grub_uint64_t modules_target_start;
+@@ -240,22 +242,10 @@ grub_xen_p2m_alloc (void)
  }
  
- #pragma GCC diagnostic ignored "-Wcast-align"
+ static grub_err_t
+-grub_xen_boot (void)
++grub_xen_special_alloc (void)
+ {
+   grub_relocator_chunk_t ch;
+   grub_err_t err;
+-  struct start_info *nst;
+-  grub_uint64_t nr_info_pages;
+-  grub_uint64_t nr_pages, nr_pt_pages, nr_need_pages;
+-  struct gnttab_set_version gnttab_setver;
+-  grub_size_t i;
+-
+-  if (grub_xen_n_allocated_shared_pages)
+-    return grub_error (GRUB_ERR_BUG, "active grants");
+-
+-  err = grub_xen_p2m_alloc ();
+-  if (err)
+-    return err;
+ 
+   err = grub_relocator_alloc_chunk_addr (xen_state.relocator, &ch,
+ 					 xen_state.max_addr,
+@@ -263,9 +253,11 @@ grub_xen_boot (void)
+   if (err)
+     return err;
+   xen_state.state.start_info = xen_state.max_addr + xen_state.xen_inf.virt_base;
+-  nst = get_virtual_current_address (ch);
++  xen_state.virt_start_info = get_virtual_current_address (ch);
+   xen_state.max_addr =
+     ALIGN_UP (xen_state.max_addr + sizeof (xen_state.next_start), PAGE_SIZE);
++  xen_state.console_pfn = xen_state.max_addr >> PAGE_SHIFT;
++  xen_state.max_addr += 2 * PAGE_SIZE;
+ 
+   xen_state.next_start.nr_pages = grub_xen_start_page_addr->nr_pages;
+   grub_memcpy (xen_state.next_start.magic, grub_xen_start_page_addr->magic,
+@@ -275,10 +267,28 @@ grub_xen_boot (void)
+   xen_state.next_start.console.domU = grub_xen_start_page_addr->console.domU;
+   xen_state.next_start.shared_info = grub_xen_start_page_addr->shared_info;
+ 
+-  err = set_mfns (xen_state.max_addr >> PAGE_SHIFT);
++  return GRUB_ERR_NONE;
++}
++
++static grub_err_t
++grub_xen_boot (void)
++{
++  grub_relocator_chunk_t ch;
++  grub_err_t err;
++  grub_uint64_t nr_info_pages;
++  grub_uint64_t nr_pages, nr_pt_pages, nr_need_pages;
++  struct gnttab_set_version gnttab_setver;
++  grub_size_t i;
++
++  if (grub_xen_n_allocated_shared_pages)
++    return grub_error (GRUB_ERR_BUG, "active grants");
++
++  err = grub_xen_p2m_alloc ();
++  if (err)
++    return err;
++  err = grub_xen_special_alloc ();
+   if (err)
+     return err;
+-  xen_state.max_addr += 2 * PAGE_SIZE;
+ 
+   xen_state.next_start.pt_base =
+     xen_state.max_addr + xen_state.xen_inf.virt_base;
+@@ -309,6 +319,10 @@ grub_xen_boot (void)
+   if (err)
+     return err;
+ 
++  err = set_mfns (xen_state.console_pfn);
++  if (err)
++    return err;
++
+   generate_page_table (get_virtual_current_address (ch),
+ 		       xen_state.max_addr >> PAGE_SHIFT, nr_pages,
+ 		       xen_state.xen_inf.virt_base, xen_state.virt_mfn_list);
+@@ -321,7 +335,7 @@ grub_xen_boot (void)
+   xen_state.next_start.nr_pt_frames = nr_pt_pages;
+   xen_state.state.paging_size = nr_pt_pages;
+ 
+-  *nst = xen_state.next_start;
++  *xen_state.virt_start_info = xen_state.next_start;
+ 
+   grub_memset (&gnttab_setver, 0, sizeof (gnttab_setver));
+ 
 -- 
 2.6.2
 
