@@ -1,56 +1,58 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aYJGs-0000vI-40
-	for mharc-grub-devel@gnu.org; Tue, 23 Feb 2016 15:09:22 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:35209)
+	id 1aYL2s-0002NW-Ig
+	for mharc-grub-devel@gnu.org; Tue, 23 Feb 2016 17:03:02 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:36554)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1aYJGp-0000v9-Rk
-	for grub-devel@gnu.org; Tue, 23 Feb 2016 15:09:20 -0500
+	(envelope-from <prvs=18619c71f0=jbacik@fb.com>) id 1aYL2p-0002LU-Mk
+	for grub-devel@gnu.org; Tue, 23 Feb 2016 17:03:00 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1aYJGo-0002AM-OG
-	for grub-devel@gnu.org; Tue, 23 Feb 2016 15:09:19 -0500
-Received: from mail-wm0-x230.google.com ([2a00:1450:400c:c09::230]:33810)
+	(envelope-from <prvs=18619c71f0=jbacik@fb.com>) id 1aYL2m-0005sg-Fp
+	for grub-devel@gnu.org; Tue, 23 Feb 2016 17:02:59 -0500
+Received: from mx0a-00082601.pphosted.com ([67.231.145.42]:46787)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1aYJGo-0002AB-Hh
-	for grub-devel@gnu.org; Tue, 23 Feb 2016 15:09:18 -0500
-Received: by mail-wm0-x230.google.com with SMTP id b205so7809865wmb.1
-	for <grub-devel@gnu.org>; Tue, 23 Feb 2016 12:09:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-type; bh=G7QPfxXUoBgB1HS386d8iUjIE/l1cVudh/L2DlfB+Lc=;
-	b=zLIyw/J8FDmeVLwkrojdk0Te0ASSM0cxMyLRX86YB2vn9K2qNxyji5XX4pHR39kt8N
-	TpbGpOBXB8LNLqNvTOJE0iQTDnHMIxm7p1SUr2ccwxlSIEE+ZFdonvJcGKPV4nIdSH6w
-	2GH8TrXvn9I5sJKpf6E3EEqr0XJKYjZK9dRuporU+jpjWYr9cV0VcAmGPneeQfXY0Nyz
-	/sA1jQHl59FZ7q5Hwpmu0ArnB38KOgJy9TfL294smt+HhxHNLpsYWXnRL3xkZouDyu84
-	BRES9kAG363IHoFBghj/PD5wWaGfouYAqp3Vl6KAYxq0nmVcuXuGeUsI3aC1doGePccy
-	Ub5w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20130820;
-	h=x-gm-message-state:mime-version:in-reply-to:references:date
-	:message-id:subject:from:to:content-type;
-	bh=G7QPfxXUoBgB1HS386d8iUjIE/l1cVudh/L2DlfB+Lc=;
-	b=ijYykCt9oBFD/RY/UVcOUxGB1WQfnYdAm5uIqrfEm4BvE6G+d7QqJIqWFab2mhqgdR
-	iZHKhinS10F/V7lXjkkJEu4lu3YBddRGPfsJVlZ7xALTSDN/KUFwg3bL5LYFrPHdMKmi
-	s/Vq2Nzva0gDjoVTPUEitW4lVVMHzpjK26zOksDGKFN4Vv6c498Y9VkQErUnBCQVdZyT
-	R6orQPO41B3JTUB+dq4J/AUoU8HuDTfkggQDAp3huXChjc6F4c98Ye1BFNg567/9x5cc
-	Sh9n/f0NMZqola4vo3Ycm4FjFxJ5le3OvcnjqPsw9wcMQsFkBA8OzgIB+SIcqGXMsP35
-	EjgA==
-X-Gm-Message-State: AG10YORml5YJkNjzFegZyI3ys0c0IQHI/aXPwcvfJaMe39dKw6F50cS4ANziYYmZhfTdvnVk6uomTseTrLWsjg==
+	(envelope-from <prvs=18619c71f0=jbacik@fb.com>) id 1aYL2m-0005sX-7v
+	for grub-devel@gnu.org; Tue, 23 Feb 2016 17:02:56 -0500
+Received: from pps.filterd (m0044008.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.15.0.59/8.15.0.59) with SMTP id
+	u1NLx9ER024433; Tue, 23 Feb 2016 14:02:53 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=fb.com;
+	h=subject : to : references
+	: cc : from : message-id : date : mime-version : in-reply-to :
+	content-type : content-transfer-encoding; s=facebook;
+	bh=pvb/6cyqComjh9CBagatvm8NeRHdGiyeAX8BOyJdGYY=;
+	b=fZ4TdKcf3vGwEX9vWiJ5o2rGiFKHph/SI+CXbYz3ZHLrIaAbow1zqVq9h6727xs58PvK
+	GFPAFzx7fOztpyKmM7SRFnn0e/WUXRVqzB84Mp42jTbeVX2fWEruBWOLkisE8zwZwKzq
+	OysaQmb67QMdQasTdc6tJpaI3qJxbkimRJM= 
+Received: from mail.thefacebook.com ([199.201.64.23])
+	by mx0a-00082601.pphosted.com with ESMTP id 218wxm0hvy-1
+	(version=TLSv1/SSLv3 cipher=AES128-SHA bits=128 verify=NOT);
+	Tue, 23 Feb 2016 14:02:53 -0800
+Received: from localhost.localdomain (192.168.52.123) by mail.thefacebook.com
+	(192.168.16.23) with Microsoft SMTP Server (TLS) id 14.3.248.2;
+	Tue, 23 Feb 2016 14:02:48 -0800
+Subject: Re: [PATCH 10/14] dns: poll card between each dns request
+To: Andrei Borzenkov <arvidjaar@gmail.com>, The development of GNU GRUB
+	<grub-devel@gnu.org>
+References: <1455139268-3241273-1-git-send-email-jbacik@fb.com>
+	<1455139268-3241273-11-git-send-email-jbacik@fb.com>
+	<CAA91j0UrcunWzLFEAE3XhQ_wYu+W3_W98u9OduyKtFj4eF3iLg@mail.gmail.com>
+From: Josef Bacik <jbacik@fb.com>
+Message-ID: <56CCD707.5090505@fb.com>
+Date: Tue, 23 Feb 2016 17:02:47 -0500
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
+	Thunderbird/38.6.0
 MIME-Version: 1.0
-X-Received: by 10.194.121.136 with SMTP id lk8mr39858972wjb.92.1456258156326; 
-	Tue, 23 Feb 2016 12:09:16 -0800 (PST)
-Received: by 10.28.22.211 with HTTP; Tue, 23 Feb 2016 12:09:15 -0800 (PST)
-Received: by 10.28.22.211 with HTTP; Tue, 23 Feb 2016 12:09:15 -0800 (PST)
-In-Reply-To: <56CC97E4.6090100@gmail.com>
-References: <56CC35D6.4010108@gmail.com>
-	<56CC97E4.6090100@gmail.com>
-Date: Tue, 23 Feb 2016 21:09:15 +0100
-Message-ID: <CAEaD8JNMEEt3nCRBMg0tJhKxuGacFoGDQPgRAzeWiCYzf=-eHg@mail.gmail.com>
-Subject: Re: [PATCH] U-Boot self-relocatable images
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary=089e01227f421bf5e4052c7586d5
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2a00:1450:400c:c09::230
+In-Reply-To: <CAA91j0UrcunWzLFEAE3XhQ_wYu+W3_W98u9OduyKtFj4eF3iLg@mail.gmail.com>
+Content-Type: text/plain; charset="utf-8"; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Originating-IP: [192.168.52.123]
+X-Proofpoint-Spam-Reason: safe
+X-FB-Internal: Safe
+X-Proofpoint-Virus-Version: vendor=fsecure engine=2.50.10432:, ,
+	definitions=2016-02-23_12:, , signatures=0
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic]
+X-Received-From: 67.231.145.42
+Cc: Kernel Team <kernel-team@fb.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -63,78 +65,61 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 23 Feb 2016 20:09:21 -0000
+X-List-Received-Date: Tue, 23 Feb 2016 22:03:00 -0000
 
---089e01227f421bf5e4052c7586d5
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+On 02/15/2016 01:45 AM, Andrei Borzenkov wrote:
+> On Thu, Feb 11, 2016 at 12:21 AM, Josef Bacik <jbacik@fb.com> wrote:
+>> If we have dns servers that we prefer to get AAAA records from we'll send a
+>> packet and immediately check data.naddresses to see if we got a response.  If we
+>> didn't we'll then send a request for an A record, and _then_ we'll poll the
+>> card.  So if the DNS server doesn't respond between us sending the packet and
+>> checking data.naddresses we'll send a request for the A record and then poll the
+>> card.  Instead we need to make sure we poll after we issue each request to make
+>> sure we give the server enough time to respond to our initial request.
+>>
+>> Signed-off-by: Josef Bacik <jbacik@fb.com>
+>> ---
+>>   grub-core/net/dns.c | 2 +-
+>>   1 file changed, 1 insertion(+), 1 deletion(-)
+>>
+>> diff --git a/grub-core/net/dns.c b/grub-core/net/dns.c
+>> index 82a3307..86e609b 100644
+>> --- a/grub-core/net/dns.c
+>> +++ b/grub-core/net/dns.c
+>> @@ -587,12 +587,12 @@ grub_net_dns_lookup (const char *name,
+>>                     grub_errno = GRUB_ERR_NONE;
+>>                     err = err2;
+>>                   }
+>> +             grub_net_poll_cards (200, &data.stop);
+>
+> One consideration is that it will increase timeouts in case of
+> non-responsive servers, as now they are processed sequentially.
+>
+> But more importantly, this is still hit and miss - we rely on delivery
+> order which is non-deterministic. We really need to ask for all and
+> filter on receiving side. Two possible implementations are
+>
+> 1. Keep track of IPv4 and IPv6 answers separately; if non-preferred
+> answer is received, continue to wait for preferred one until timeout.
+>
+> 2. Queries for both A and AAAA in the same packet and filter out answers.
+>
+> The 2 looks better. It avoids extra timeouts (at least if we assume
+> that all DNS servers are equally authoritative) because as soon as we
+> get any response we can stop polling.
+>
+> This will also indirectly fix another reported issue as we now can
+> ignore any duplicate packet.
+>
+> Would you consider implementing it?
 
-Le 23 f=C3=A9vr. 2016 18:33, "Andrei Borzenkov" <arvidjaar@gmail.com> a =C3=
-=A9crit :
->
-> 23.02.2016 13:35, Vladimir '=CF=86-coder/phcoder' Serbinenko =D0=BF=D0=B8=
-=D1=88=D0=B5=D1=82:
-> > Currently to compile arm-uboot port for a different platform you need t=
-o
-> > relink it at new address with modifying source code. This set of patche=
-s
-> > changes to U-boot in-place loading and images that relocate themselves.
-> > I'd be interested in opinion of ARM guys
-> >
-> >
->
-> Does http://git.savannah.gnu.org/cgit/grub.git/log/?h=3Dphcoder/arm
-> contain the same set of patches?
->
-Not exactly. The branch goes further and adds arm-coreboot port. In local
-copy of that branch it supports veyron Chromebooks but I pushed only
-qemu-vexpress  part.
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->
+Got this all implemented, started testing it and it just wasn't working, 
+come to find out our dns server (also bind) doesn't support more than 
+one question per packet.  So instead I'm going to keep track of which 
+type my DNS servers support and only do those questions.  Updating the 
+cache is kind of a pain in the ass, I'll probably make it so we just 
+update in place the existing cache with the new answers.  Thanks,
 
---089e01227f421bf5e4052c7586d5
-Content-Type: text/html; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Josef
 
-<p dir=3D"ltr"><br>
-Le=C2=A023 f=C3=A9vr. 2016 18:33, &quot;Andrei Borzenkov&quot; &lt;<a href=
-=3D"mailto:arvidjaar@gmail.com">arvidjaar@gmail.com</a>&gt; a =C3=A9crit=C2=
-=A0:<br>
-&gt;<br>
-&gt; 23.02.2016 13:35, Vladimir &#39;=CF=86-coder/phcoder&#39; Serbinenko =
-=D0=BF=D0=B8=D1=88=D0=B5=D1=82:<br>
-&gt; &gt; Currently to compile arm-uboot port for a different platform you =
-need to<br>
-&gt; &gt; relink it at new address with modifying source code. This set of =
-patches<br>
-&gt; &gt; changes to U-boot in-place loading and images that relocate thems=
-elves.<br>
-&gt; &gt; I&#39;d be interested in opinion of ARM guys<br>
-&gt; &gt;<br>
-&gt; &gt;<br>
-&gt;<br>
-&gt; Does <a href=3D"http://git.savannah.gnu.org/cgit/grub.git/log/?h=3Dphc=
-oder/arm">http://git.savannah.gnu.org/cgit/grub.git/log/?h=3Dphcoder/arm</a=
-><br>
-&gt; contain the same set of patches?<br>
-&gt;<br>
-Not exactly. The branch goes further and adds arm-coreboot port. In local c=
-opy of that branch it supports veyron Chromebooks but I pushed only qemu-ve=
-xpress=C2=A0 part.<br>
-&gt;<br>
-&gt;<br>
-&gt; _______________________________________________<br>
-&gt; Grub-devel mailing list<br>
-&gt; <a href=3D"mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br>
-&gt; <a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel">https://=
-lists.gnu.org/mailman/listinfo/grub-devel</a><br>
-&gt;<br>
-</p>
-
---089e01227f421bf5e4052c7586d5--
 
