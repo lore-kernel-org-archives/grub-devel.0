@@ -1,59 +1,63 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aYDlp-0002V5-VP
-	for mharc-grub-devel@gnu.org; Tue, 23 Feb 2016 09:16:57 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:58476)
+	id 1aYGq9-00021o-R3
+	for mharc-grub-devel@gnu.org; Tue, 23 Feb 2016 12:33:37 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:38046)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <fu.wei@linaro.org>) id 1aYDlk-0002Ty-IE
-	for grub-devel@gnu.org; Tue, 23 Feb 2016 09:16:56 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1aYGq7-00021d-GS
+	for grub-devel@gnu.org; Tue, 23 Feb 2016 12:33:36 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <fu.wei@linaro.org>) id 1aYDlg-0007yA-Fh
-	for grub-devel@gnu.org; Tue, 23 Feb 2016 09:16:52 -0500
-Received: from mail-ob0-x235.google.com ([2607:f8b0:4003:c01::235]:33444)
+	(envelope-from <arvidjaar@gmail.com>) id 1aYGq2-00058q-I2
+	for grub-devel@gnu.org; Tue, 23 Feb 2016 12:33:35 -0500
+Received: from mail-lb0-x233.google.com ([2a00:1450:4010:c04::233]:36660)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <fu.wei@linaro.org>) id 1aYDlg-0007y3-83
-	for grub-devel@gnu.org; Tue, 23 Feb 2016 09:16:48 -0500
-Received: by mail-ob0-x235.google.com with SMTP id jq7so196463525obb.0
-	for <grub-devel@gnu.org>; Tue, 23 Feb 2016 06:16:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linaro.org; s=google;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:cc:content-type;
-	bh=/GfmUo3YMsMjb80ZpVgoATDVnPMyJqLzLcUNWSXtssU=;
-	b=SHGVTESDFsLSkJkDq/7khCskt8mlEc7JfRFCsIwD7ho8r0v0IGGXpc64kZFAiUSxvF
-	IIj5706563EHZA5DHaH9FLvvJaSg2DUHKqZG6U+fIQJi2n3TtDE2EH7jsDuaih5t/r+5
-	5Cxu5xg9fO/EEPOtr104+Wx4xECVICZFRFrVs=
+	(envelope-from <arvidjaar@gmail.com>) id 1aYGq2-00058j-9G
+	for grub-devel@gnu.org; Tue, 23 Feb 2016 12:33:30 -0500
+Received: by mail-lb0-x233.google.com with SMTP id x1so105038199lbj.3
+	for <grub-devel@gnu.org>; Tue, 23 Feb 2016 09:33:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=subject:to:references:from:message-id:date:user-agent:mime-version
+	:in-reply-to:content-type;
+	bh=r5yvHKMBhUGawDGaOk0AenbzFD9frA5RvZIu3+RbzOA=;
+	b=dlHS0Crt5aFAuVz9J2mQiBkRclhBQRDYMYNFAMt+CMwxYEdpa2PgUUjNru5bdqHsMO
+	Unalra0toSOElY23w0Avyvwmaxk1zPtdoK4RZXCb53CVWQu0lOeeeDOCF/sqIcKDyLy1
+	5RxgUos2svCyPZInNEB6M6NpnL1VCv5kBVkI7RcUww9A1Pde9cxdRDYYRdZKrs3l9S5p
+	8/AcbY4T+QIFfiiZPZEUieIbuhPPXlibw5FOzPluTB/gnU0sqQe4r+tSOD0OIMQ5cfHb
+	2Oo6DHFZhbCTzzUyTdVP5om4lg5ZJcjv5XA5Z6xmGMaUneliRr33o2RHrLbPOh/orh8t
+	n/LA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20130820;
-	h=x-gm-message-state:mime-version:in-reply-to:references:date
-	:message-id:subject:from:to:cc:content-type;
-	bh=/GfmUo3YMsMjb80ZpVgoATDVnPMyJqLzLcUNWSXtssU=;
-	b=f2ye0Lq0zg+eCIHE1vd0pApwCjrucAGrlALy0S65CFO1M4pxe+UoOhWVWQXAQZ/hTi
-	G7lpKTdHmKRN5iTlMv+ibAWt615KhNEVLu2++0fanVY5Ic5FugT4/9wn6Y4LDpygyqp2
-	EDdPwrGhE776kK6P3FNhYDrKGKJ/zCBoM1kauuO4BzUWRQKc5OuaYfv0yRgwOLKtkRn1
-	+0VUgGmRoVRRlEMVi3XSIBd7Bh2bvWZt2p283wZ8GaJp5/Y3tyDaSnQSXgEQ8RSpxjQa
-	n07SzGh/vhh2epbQeHxa536mk+yZbOHbCIZtYIxU9TR1kyhvJHTEEDix27VV7nrUMVZf
-	W/Yw==
-X-Gm-Message-State: AG10YOSBFb+x3fDLainPCc6Guf2HBALdz4n9lKcZjbLMhzzfQsmaa9kXWv4QGWX/HWSplfgI42MbFFxbZWXaQ/Ay
+	h=x-gm-message-state:subject:to:references:from:message-id:date
+	:user-agent:mime-version:in-reply-to:content-type;
+	bh=r5yvHKMBhUGawDGaOk0AenbzFD9frA5RvZIu3+RbzOA=;
+	b=T57nroZJOVLrXINhWpWOWLhk93TJ3bPog1Bok32opDOc3VE1hXL7xEmperEsJiUMAn
+	QNCnFvrrL3H+TmTMD8ZNq+LutvfTLjoUQxzr6iW3G9EWEwS07M3wFjob0uGmTY98RqU+
+	6gEDCgcc03wI5/1HPbSalGArKIt/qVsUy/Y+MMMUecnhZFrQhW9RibvxpQXT7fs6lewO
+	KkvBDgY7bwXW9GDLSqqoqSQMt0VBHXqXHDioD+vJLsinS6M/40IkHK6SxTWFIjxFkAV6
+	zWrG2Qoxigbd/jkrqom1Rg/BvsHhde/ndviLcD2OoJu9gouvvOdjN3CV+ZZUu+U4DNOQ
+	Ed7A==
+X-Gm-Message-State: AG10YOT36yGGyiR7Y4fydN5DXPUdaHhTjxlZK5ws40/D/sOyDZ+MJblwUEurl83gfHfjvg==
+X-Received: by 10.112.13.193 with SMTP id j1mr13334858lbc.24.1456248809508;
+	Tue, 23 Feb 2016 09:33:29 -0800 (PST)
+Received: from [192.168.1.41] (ppp109-252-76-159.pppoe.spdop.ru.
+	[109.252.76.159])
+	by smtp.gmail.com with ESMTPSA id wj2sm4112348lbb.5.2016.02.23.09.33.28
+	for <grub-devel@gnu.org> (version=TLSv1/SSLv3 cipher=OTHER);
+	Tue, 23 Feb 2016 09:33:28 -0800 (PST)
+Subject: Re: [PATCH] U-Boot self-relocatable images
+To: grub-devel@gnu.org
+References: <56CC35D6.4010108@gmail.com>
+From: Andrei Borzenkov <arvidjaar@gmail.com>
+Message-ID: <56CC97E4.6090100@gmail.com>
+Date: Tue, 23 Feb 2016 20:33:24 +0300
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
+	Thunderbird/38.5.1
 MIME-Version: 1.0
-X-Received: by 10.182.137.198 with SMTP id qk6mr27281043obb.5.1456237007429;
-	Tue, 23 Feb 2016 06:16:47 -0800 (PST)
-Received: by 10.202.71.3 with HTTP; Tue, 23 Feb 2016 06:16:47 -0800 (PST)
-In-Reply-To: <1456221631.6225.119.camel@citrix.com>
-References: <1455899332-9054-1-git-send-email-julien.grall@linaro.org>
-	<CADyBb7s=c9VYdgMpEVDhoF7FP8cOX-K+DOSpGXiUUWLaPY-3ng@mail.gmail.com>
-	<1456221631.6225.119.camel@citrix.com>
-Date: Tue, 23 Feb 2016 22:16:47 +0800
-Message-ID: <CADyBb7vShbYUwp5UpwB0asqGu61EHQpxJMZPoeMOi3aV1NmcBA@mail.gmail.com>
-Subject: Re: [PATCH] arm64: xen_boot: Fix xen boot using Grub on AARCH64
-From: Fu Wei <fu.wei@linaro.org>
-To: Ian Campbell <ian.campbell@citrix.com>
-Content-Type: text/plain; charset=UTF-8
+In-Reply-To: <56CC35D6.4010108@gmail.com>
+Content-Type: multipart/signed; micalg=pgp-sha1;
+	protocol="application/pgp-signature";
+	boundary="IgT4qW5xEo6OS4cEVhhwX4MpcJfD6sNEF"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2607:f8b0:4003:c01::235
-Cc: The development of GNU GRUB <grub-devel@gnu.org>,
-	Steve Capper <steve.capper@arm.com>,
-	Vladimir Serbinenko <phcoder@gmail.com>,
-	Julien Grall <julien.grall@linaro.org>,
-	xen-devel <xen-devel@lists.xen.org>, stefano.stabellini@citrix.com
+X-Received-From: 2a00:1450:4010:c04::233
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -66,88 +70,42 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 23 Feb 2016 14:16:56 -0000
+X-List-Received-Date: Tue, 23 Feb 2016 17:33:36 -0000
 
-Hi Ian
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+--IgT4qW5xEo6OS4cEVhhwX4MpcJfD6sNEF
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-On 23 February 2016 at 18:00, Ian Campbell <ian.campbell@citrix.com> wrote:
-> On Mon, 2016-02-22 at 17:29 +0800, Fu Wei wrote:
->> Hi Julien,
->>
->> On 20 February 2016 at 00:28, Julien Grall <julien.grall@linaro.org>
->> wrote:
->> > Xen is currently crashing because of malformed compatible property for
->> > the boot module. This is because the property string is not
->> > null-terminated as requested by the ePAR spec.
->> > ---
->> >  grub-core/loader/arm64/xen_boot.c | 2 +-
->> >  1 file changed, 1 insertion(+), 1 deletion(-)
->> >
->> > diff --git a/grub-core/loader/arm64/xen_boot.c b/grub-
->> > core/loader/arm64/xen_boot.c
->> > index a914eb8..8ae43d7 100644
->> > --- a/grub-core/loader/arm64/xen_boot.c
->> > +++ b/grub-core/loader/arm64/xen_boot.c
->> > @@ -156,7 +156,7 @@ prepare_xen_module_params (struct xen_boot_binary
->> > *module, void *xen_boot_fdt)
->> >        grub_fdt_add_subnode (xen_boot_fdt, chosen_node, module_name);
->> >
->> >    retval = grub_fdt_set_prop (xen_boot_fdt, module_node, "compatible",
->> > -                             MODULE_CUSTOM_COMPATIBLE,
->> > sizeof(MODULE_CUSTOM_COMPATIBLE) - 1);
->> > +                             MODULE_CUSTOM_COMPATIBLE,
->> > sizeof(MODULE_CUSTOM_COMPATIBLE));
->> >    if (retval)
->> >      return grub_error (GRUB_ERR_IO, "failed to update FDT");
->> >
->> > --
->> > 1.9.1
->>
->> I have tested it. yes, xen will crash without this patch.
->> Tested-by: Fu Wei <fu.wei@linaro.org>
->>
->> BTW, since Vladimir has simplified the xen boot code , and Now Xen
->> distinguishes modules by order.
->> ------
->> menuentry 'Foundation Model Xen test with initramfs' {
->>     xen_hypervisor /xen -- no-bootscrub console=dtuart conswitch=x
->> dtuart=serial0 dom0_mem=512M dom0_max_vcpus=2
->>     xen_module /dom0_kernel_Image console=hvc0 root=/dev/ram0 ro
->>     xen_module /dom0_initramfs.cpio
->>     xen_module /xsm
->>     devicetree /fvp-base-gicv2-psci.dtb
->> }
->> -----
->>
->> Maybe we should update doc to  coordinate with this change.
->>
->> And another problem is: How does XEN identify XSM?
->> Test with the config file above, I got "(XEN) MODULE[3]:
->> 00000008fabb4000 - 00000008fabb65e7 Unknown"
->
-> I must confess when Vlad proposed this change I thought Xen was able to
-> automatically probe for whether a module was an XSM module. Perhaps it is
-> either broken or that functionality never existed to start with?
->
+23.02.2016 13:35, Vladimir '=CF=86-coder/phcoder' Serbinenko =D0=BF=D0=B8=
+=D1=88=D0=B5=D1=82:
+> Currently to compile arm-uboot port for a different platform you need t=
+o
+> relink it at new address with modifying source code. This set of patche=
+s
+> changes to U-boot in-place loading and images that relocate themselves.=
 
-From the test result, it seems that the latest xen can NOT
-automatically probe XSM module, even we load xsm as the third module.
+> I'd be interested in opinion of ARM guys
+>=20
+>=20
 
-the test branch is master branch. Please correct me if I tested it in wrong way.
-
-> Ian.
+Does http://git.savannah.gnu.org/cgit/grub.git/log/?h=3Dphcoder/arm
+contain the same set of patches?
 
 
 
--- 
-Best regards,
+--IgT4qW5xEo6OS4cEVhhwX4MpcJfD6sNEF
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
 
-Fu Wei
-Software Engineer
-Red Hat Software (Beijing) Co.,Ltd.Shanghai Branch
-Ph: +86 21 61221326(direct)
-Ph: +86 186 2020 4684 (mobile)
-Room 1512, Regus One Corporate Avenue,Level 15,
-One Corporate Avenue,222 Hubin Road,Huangpu District,
-Shanghai,China 200021
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v2.0.22 (GNU/Linux)
+
+iEYEARECAAYFAlbMl+cACgkQR6LMutpd94y35gCcCxVQW4/93O7l+IdeBuxVOvxe
+oIYAnRMeh1MWGgBD8pPy2BPPsQTE2AUi
+=P7Mg
+-----END PGP SIGNATURE-----
+
+--IgT4qW5xEo6OS4cEVhhwX4MpcJfD6sNEF--
 
