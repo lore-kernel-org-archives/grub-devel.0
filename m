@@ -1,66 +1,41 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aY6F0-0007R0-B3
-	for mharc-grub-devel@gnu.org; Tue, 23 Feb 2016 01:14:34 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:36170)
+	id 1aY9lq-0006Br-Dz
+	for mharc-grub-devel@gnu.org; Tue, 23 Feb 2016 05:00:42 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:40251)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1aY6Et-0007Pn-P0
-	for grub-devel@gnu.org; Tue, 23 Feb 2016 01:14:32 -0500
+	(envelope-from <prvs=8546ee871=Ian.Campbell@citrix.com>)
+	id 1aY9lo-0006Ae-9Z
+	for grub-devel@gnu.org; Tue, 23 Feb 2016 05:00:41 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1aY6Eo-0004x5-P5
-	for grub-devel@gnu.org; Tue, 23 Feb 2016 01:14:27 -0500
-Received: from mail-lf0-x234.google.com ([2a00:1450:4010:c07::234]:33231)
+	(envelope-from <prvs=8546ee871=Ian.Campbell@citrix.com>)
+	id 1aY9lk-0004HN-Mw
+	for grub-devel@gnu.org; Tue, 23 Feb 2016 05:00:40 -0500
+Received: from smtp02.citrix.com ([66.165.176.63]:30162)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1aY6Eo-0004x0-DB
-	for grub-devel@gnu.org; Tue, 23 Feb 2016 01:14:22 -0500
-Received: by mail-lf0-x234.google.com with SMTP id m1so109574637lfg.0
-	for <grub-devel@gnu.org>; Mon, 22 Feb 2016 22:14:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=subject:to:references:from:message-id:date:user-agent:mime-version
-	:in-reply-to:content-type:content-transfer-encoding;
-	bh=4YiVqr6vOwuIDtGEWzqQ1Wgc6iPyMezAu9uNxF+fshE=;
-	b=qQ8l281HGra8f3G8tHMDH8XqnIzQhK71hCRs6JPYkDfuiQPni1uJ4Sh8UJa67hgBf/
-	L4GPv0283am1mqgHSqVJuPvIKwgq5TEgBAheINgQe1voeUTPjZqY9DDRxe4ALwyEU1pT
-	4hh0cjtisCZi94srOPNymk1TqNaYEwBtmS6ThHffQ33nH+hpGGOAVRtbCGNDr1pUzAvS
-	gHjnxYPLIxtIANxX8BTsYjCkE/e1y0bL/PuGPpBfcI+seb3fkLZ4bEq7EocCanMGq6Cy
-	9L1sA/9fUaOT4EpEJVxei0qMXs17Bg+dz+Z6Uk6vc69ULd20cyCSanL02pnIyM0AgDXj
-	09Bw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20130820;
-	h=x-gm-message-state:subject:to:references:from:message-id:date
-	:user-agent:mime-version:in-reply-to:content-type
-	:content-transfer-encoding;
-	bh=4YiVqr6vOwuIDtGEWzqQ1Wgc6iPyMezAu9uNxF+fshE=;
-	b=C5hFygrNpFerhxe2gqvQG4Eq5OHMwcb9Hdv0AwkCuuINdeqJKwSQTTg0TtP3j1Z//4
-	61ru3E6nlVUBpq/FaT8pWKPrk7ZlQ/lkRugYEbDb1vnd7iyZbhPL1y5lUnFrrjmi9Lw9
-	7CO1MzQ8sFqV9pJZJU5nEyEpqj7C/tsavOOowXXaS1TgxwG7U/jrz0JnFM0gxu4lnnuY
-	q1Q2+8BEFANH55ffw6NbO1QCWz1OwCxlyYvUQeKogr1vzwsXN/ylZMtvkte4iS+Iocpi
-	QrXjqEA0H90OLWvz6d5VeeWnlC5QSAcF0LPnkL83KcShfFmcTSPe7GTiL+YUEH8zgvT/
-	moHQ==
-X-Gm-Message-State: AG10YOQSleJOAQWMp3qGd8C5tbJcFVvdDjPnjAdyDShOedaWEZLqywIWJF7O3Gv6nLYvnw==
-X-Received: by 10.25.151.135 with SMTP id z129mr9617036lfd.122.1456208061698; 
-	Mon, 22 Feb 2016 22:14:21 -0800 (PST)
-Received: from [192.168.1.41] (ppp109-252-76-159.pppoe.spdop.ru.
-	[109.252.76.159]) by smtp.gmail.com with ESMTPSA id
-	i186sm2996636lfb.30.2016.02.22.22.14.20
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Mon, 22 Feb 2016 22:14:20 -0800 (PST)
-Subject: Re: multiboot_mmap_entry.zero isn't zero
-To: Wink Saville <wink@saville.com>,
-	The development of GNU GRUB <grub-devel@gnu.org>
-References: <CAKk8ispV-s2Ts7HCYLOUjucaSfNXMF0uM6n1eA18xkWYnmQ1rw@mail.gmail.com>
-	<56C028E2.5000502@gmail.com>
-	<CAKk8isrojCksNN4Y74npYY3WU4NnKEWWp5YOoj-mWygp_Vp=Og@mail.gmail.com>
-From: Andrei Borzenkov <arvidjaar@gmail.com>
-Message-ID: <56CBF8BB.6020201@gmail.com>
-Date: Tue, 23 Feb 2016 09:14:19 +0300
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
-	Thunderbird/38.5.1
+	(envelope-from <prvs=8546ee871=Ian.Campbell@citrix.com>)
+	id 1aY9lk-0004HB-Hf
+	for grub-devel@gnu.org; Tue, 23 Feb 2016 05:00:36 -0500
+X-IronPort-AV: E=Sophos;i="5.22,488,1449532800"; d="scan'208";a="340170106"
+Message-ID: <1456221631.6225.119.camel@citrix.com>
+Subject: Re: [PATCH] arm64: xen_boot: Fix xen boot using Grub on AARCH64
+From: Ian Campbell <ian.campbell@citrix.com>
+To: Fu Wei <fu.wei@linaro.org>, Julien Grall <julien.grall@linaro.org>
+Date: Tue, 23 Feb 2016 10:00:31 +0000
+In-Reply-To: <CADyBb7s=c9VYdgMpEVDhoF7FP8cOX-K+DOSpGXiUUWLaPY-3ng@mail.gmail.com>
+References: <1455899332-9054-1-git-send-email-julien.grall@linaro.org>
+	<CADyBb7s=c9VYdgMpEVDhoF7FP8cOX-K+DOSpGXiUUWLaPY-3ng@mail.gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+X-Mailer: Evolution 3.18.2-1 
 MIME-Version: 1.0
-In-Reply-To: <CAKk8isrojCksNN4Y74npYY3WU4NnKEWWp5YOoj-mWygp_Vp=Og@mail.gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2a00:1450:4010:c07::234
+Content-Transfer-Encoding: quoted-printable
+X-DLP: MIA1
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 66.165.176.63
+Cc: The development of GNU GRUB <grub-devel@gnu.org>,
+	Vladimir Serbinenko <phcoder@gmail.com>,
+	Steve Capper <steve.capper@arm.com>, stefano.stabellini@citrix.com,
+	xen-devel <xen-devel@lists.xen.org>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -73,100 +48,74 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 23 Feb 2016 06:14:32 -0000
+X-List-Received-Date: Tue, 23 Feb 2016 10:00:41 -0000
 
-14.02.2016 14:24, Wink Saville пишет:
-> I'm using multiboot2 and I see a zero field in grub/include/multiboot2.h:
-> 
-> struct multiboot_mmap_entry
-> {
->   multiboot_uint64_t addr;
->   multiboot_uint64_t len;
-> #define MULTIBOOT_MEMORY_AVAILABLE 1
-> #define MULTIBOOT_MEMORY_RESERVED 2
-> #define MULTIBOOT_MEMORY_ACPI_RECLAIMABLE       3
-> #define MULTIBOOT_MEMORY_NVS                    4
-> #define MULTIBOOT_MEMORY_BADRAM                 5
->   multiboot_uint32_t type;
->   multiboot_uint32_t zero;
-> } GRUB_PACKED;
-> typedef struct multiboot_mmap_entry multiboot_memory_map_t;
-> 
+On Mon, 2016-02-22 at 17:29 +0800, Fu Wei wrote:
+> Hi Julien,
+>=20
+> On 20 February 2016 at 00:28, Julien Grall <julien.grall@linaro.org>
+> wrote:
+> > Xen is currently crashing because of malformed compatible property for
+> > the boot module. This is because the property string is not
+> > null-terminated as requested by the ePAR spec.
+> > ---
+> > =C2=A0grub-core/loader/arm64/xen_boot.c | 2 +-
+> > =C2=A01 file changed, 1 insertion(+), 1 deletion(-)
+> >=20
+> > diff --git a/grub-core/loader/arm64/xen_boot.c b/grub-
+> > core/loader/arm64/xen_boot.c
+> > index a914eb8..8ae43d7 100644
+> > --- a/grub-core/loader/arm64/xen_boot.c
+> > +++ b/grub-core/loader/arm64/xen_boot.c
+> > @@ -156,7 +156,7 @@ prepare_xen_module_params (struct xen_boot_binary
+> > *module, void *xen_boot_fdt)
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0grub_fdt_add_subnode (xen_boo=
+t_fdt, chosen_node, module_name);
+> >=20
+> > =C2=A0=C2=A0=C2=A0retval =3D grub_fdt_set_prop (xen_boot_fdt, module_no=
+de, "compatible",
+> > -=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0MODULE_CUSTOM_COMPATIBLE,
+> > sizeof(MODULE_CUSTOM_COMPATIBLE) - 1);
+> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0MODULE_CUSTOM_COMPATIBLE,
+> > sizeof(MODULE_CUSTOM_COMPATIBLE));
+> > =C2=A0=C2=A0=C2=A0if (retval)
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0return grub_error (GRUB_ERR_IO, "failed t=
+o update FDT");
+> >=20
+> > --
+> > 1.9.1
+>=20
+> I have tested it. yes, xen will crash without this patch.
+> Tested-by: Fu Wei <fu.wei@linaro.org>
+>=20
+> BTW, since Vladimir has simplified the xen boot code , and Now Xen
+> distinguishes modules by order.
+> ------
+> menuentry 'Foundation Model Xen test with initramfs' {
+> =C2=A0=C2=A0=C2=A0=C2=A0xen_hypervisor /xen -- no-bootscrub console=3Ddtu=
+art conswitch=3Dx
+> dtuart=3Dserial0 dom0_mem=3D512M dom0_max_vcpus=3D2
+> =C2=A0=C2=A0=C2=A0=C2=A0xen_module /dom0_kernel_Image console=3Dhvc0 root=
+=3D/dev/ram0 ro
+> =C2=A0=C2=A0=C2=A0=C2=A0xen_module /dom0_initramfs.cpio
+> =C2=A0=C2=A0=C2=A0=C2=A0xen_module /xsm
+> =C2=A0=C2=A0=C2=A0=C2=A0devicetree /fvp-base-gicv2-psci.dtb
+> }
+> -----
+>=20
+> Maybe we should update doc to=C2=A0=C2=A0coordinate with this change.
+>=20
+> And another problem is: How does XEN identify XSM?
+> Test with the config file above, I got "(XEN) MODULE[3]:
+> 00000008fabb4000 - 00000008fabb65e7 Unknown"
 
-OK, I pushed fix (although documentation also says OS should ignore this
-field :) )
+I must confess when Vlad proposed this change I thought Xen was able to
+automatically probe for whether a module was an XSM module. Perhaps it is
+either broken or that functionality never existed to start with?
 
-> 
-> Although in grub/include/multiboot.h it does not exist:
-> 
-> struct multiboot_mmap_entry
-> {
->   multiboot_uint32_t size;
->   multiboot_uint64_t addr;
->   multiboot_uint64_t len;
-> #define MULTIBOOT_MEMORY_AVAILABLE 1
-> #define MULTIBOOT_MEMORY_RESERVED 2
-> #define MULTIBOOT_MEMORY_ACPI_RECLAIMABLE       3
-> #define MULTIBOOT_MEMORY_NVS                    4
-> #define MULTIBOOT_MEMORY_BADRAM                 5
->   multiboot_uint32_t type;
-> } GRUB_PACKED;
-> typedef struct multiboot_mmap_entry multiboot_memory_map_t;
-> 
-> 
-> On Sat, Feb 13, 2016 at 11:12 PM, Andrei Borzenkov <arvidjaar@gmail.com> wrote:
->> 14.02.2016 00:20, Wink Saville пишет:
->>> I'm processing multiboot_tag_mmap and the multiboot_mmap_entry.zero
->>> isn't zero. As best as I can tell grub isn't initializing it. Here is
->>> the code from grub-core/loader/i386/multiboot_mbi.c:
->>>
->>> /* Helper for grub_fill_multiboot_mmap.  */
->>> static int
->>> grub_fill_multiboot_mmap_iter (grub_uint64_t addr, grub_uint64_t size,
->>>        grub_memory_type_t type, void *data)
->>> {
->>>   struct multiboot_mmap_entry **mmap_entry = data;
->>>
->>>   (*mmap_entry)->addr = addr;
->>>   (*mmap_entry)->len = size;
->>>   (*mmap_entry)->type = type;
->>>   (*mmap_entry)->size = sizeof (struct multiboot_mmap_entry) - sizeof
->>> ((*mmap_entry)->size);
->>>   (*mmap_entry)++;
->>>
->>>   return 0;
->>> }
->>>
->>> And similar code in grub-core/loader/multiboot_mbi2.c:
->>>
->>> /* Helper for grub_fill_multiboot_mmap.  */
->>> static int
->>> grub_fill_multiboot_mmap_iter (grub_uint64_t addr, grub_uint64_t size,
->>>        grub_memory_type_t type, void *data)
->>> {
->>>   struct multiboot_mmap_entry **mmap_entry = data;
->>>
->>>   (*mmap_entry)->addr = addr;
->>>   (*mmap_entry)->len = size;
->>>   (*mmap_entry)->type = type;
->>>   (*mmap_entry)++;
->>>
->>>   return 0;
->>> }
->>>
->>> And I'd expect to see:
->>>
->>> (*mmap_entry)->zero = 0;
->>>
->>> Is there a reason its not being zeroed?
->>>
->>
->> Because it does not exist?
->>
->>
->> _______________________________________________
->> Grub-devel mailing list
->> Grub-devel@gnu.org
->> https://lists.gnu.org/mailman/listinfo/grub-devel
-
+Ian.
 
