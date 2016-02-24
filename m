@@ -1,50 +1,65 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aYeql-00007k-RW
-	for mharc-grub-devel@gnu.org; Wed, 24 Feb 2016 14:11:51 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:40150)
+	id 1aYes3-0000fr-Dq
+	for mharc-grub-devel@gnu.org; Wed, 24 Feb 2016 14:13:11 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:40800)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <prvs=1862620c78=jbacik@fb.com>) id 1aYeqf-00005S-QB
-	for grub-devel@gnu.org; Wed, 24 Feb 2016 14:11:50 -0500
+	(envelope-from <phcoder@gmail.com>) id 1aYes1-0000fi-K7
+	for grub-devel@gnu.org; Wed, 24 Feb 2016 14:13:10 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <prvs=1862620c78=jbacik@fb.com>) id 1aYeqb-0005pL-RA
-	for grub-devel@gnu.org; Wed, 24 Feb 2016 14:11:45 -0500
-Received: from mx0a-00082601.pphosted.com ([67.231.145.42]:5441)
+	(envelope-from <phcoder@gmail.com>) id 1aYes0-0006LO-Mh
+	for grub-devel@gnu.org; Wed, 24 Feb 2016 14:13:09 -0500
+Received: from mail-wm0-x231.google.com ([2a00:1450:400c:c09::231]:33962)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <prvs=1862620c78=jbacik@fb.com>) id 1aYeqb-0005pF-I1
-	for grub-devel@gnu.org; Wed, 24 Feb 2016 14:11:41 -0500
-Received: from pps.filterd (m0044012.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.15.0.59/8.15.0.59) with SMTP id
-	u1OJAHHq018322
-	for <grub-devel@gnu.org>; Wed, 24 Feb 2016 11:11:41 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=fb.com;
-	h=from : to : subject : date
-	: message-id : mime-version : content-type; s=facebook;
-	bh=AeegXCeGxf/Xu9bA/5nhwOuV4jmiysU/voAKT1mL5yE=;
-	b=okHw0CzhIgQiBzsvmdyCi5LptNJOfcAOKSxC0XRrUGhQR7sD/qx4Ic+FauPBYvCTH9h6
-	gKjN5pGLaWYcGOpg2mJqIzZ1JbqgRtAz+sAelyxIIupw1+uy984F0fyMAWhScjphY0Yw
-	Yaga6b36xd2B7WjWDEm2aeq0tEGC6r41xNc= 
-Received: from mail.thefacebook.com ([199.201.64.23])
-	by mx0a-00082601.pphosted.com with ESMTP id 219eef1cjt-1
-	(version=TLSv1/SSLv3 cipher=AES128-SHA bits=128 verify=NOT)
-	for <grub-devel@gnu.org>; Wed, 24 Feb 2016 11:11:41 -0800
-Received: from localhost (192.168.52.123) by mail.thefacebook.com
-	(192.168.16.24) with Microsoft SMTP Server (TLS) id 14.3.248.2;
-	Wed, 24 Feb 2016 11:11:38 -0800
-From: Josef Bacik <jbacik@fb.com>
-To: <kernel-team@fb.com>, <grub-devel@gnu.org>
-Subject: [PATCH] tcp: add mss option support
-Date: Wed, 24 Feb 2016 14:11:36 -0500
-Message-ID: <1456341096-13497-1-git-send-email-jbacik@fb.com>
-X-Mailer: git-send-email 2.5.0
+	(envelope-from <phcoder@gmail.com>) id 1aYes0-0006LI-Fw
+	for grub-devel@gnu.org; Wed, 24 Feb 2016 14:13:08 -0500
+Received: by mail-wm0-x231.google.com with SMTP id b205so2619170wmb.1
+	for <grub-devel@gnu.org>; Wed, 24 Feb 2016 11:13:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=subject:to:references:from:message-id:date:user-agent:mime-version
+	:in-reply-to:content-type;
+	bh=RFex89liqygCai0DmBF0nB/hNlqB+bNyk5ZyvpGcpbI=;
+	b=XaxAPgStdfERX4ZVemCdx4uaB0253czwF05emimY5CWq9BizrRkvmU3RqZ1CweX+O+
+	hdBepojQE7XNOjFv3uKnr52y9qFIBhHA+JPdVfqBsQaac2Ln7Lvwo9vJrNz5qyH3+0or
+	O73NZAv66nTbhChN6VOiTyGCFANbehrw6K1nsjyJOIFAnA/K42POZnb6Wnfvw+Q/RBpo
+	fTvpcSdP57IPDMzmyGgX6MoAGm0kY3id+9tZ7colBSXDSlOyoB9L5QdBRs2otFNicCCJ
+	xr+QdVzGeLrxaWmNyarWyQT1skHefBl88RQgUWtHyWgo/jFT+BaNHmTdwD0seea4ZWBR
+	zdIg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20130820;
+	h=x-gm-message-state:subject:to:references:from:message-id:date
+	:user-agent:mime-version:in-reply-to:content-type;
+	bh=RFex89liqygCai0DmBF0nB/hNlqB+bNyk5ZyvpGcpbI=;
+	b=jAX1gQiNWujQRoTVxYKJrT0PX2H7YRh7sHlrayd0RCO/sUYmdwUkWOzG579ONM+AM4
+	tDaEFdWdnP5PK7rhhid8SMUTVnzkg+kpVVg+tgI9A+TrLzImDhMc7ZF9dKQKdfYpCoYp
+	y3v6F+6EDwwD6VUyMLfBT6pkiLQLvOaMGVqsOeQSVqh9OlxZq8MLyT046cOz8YI05eRM
+	NuZWTl+D+A2h//1u6BekUDr/BEbsbqf1xi/+dRAR4E5CKlCK0gBdaMYUrLRYA9bZlitp
+	lkulVGxph+/xSDiWJ9XjtHGO/DIlrfErHXeCZmUuNN7qtBCq07QxoVSwds4mkqB/mkPC
+	N/Lg==
+X-Gm-Message-State: AG10YORUS/T9eDfA78Q8YKqSG5N5yAOz+kn7+1sPJkKXuWGQIYVuKZ2t+cRBLGgVTbR/SQ==
+X-Received: by 10.194.94.40 with SMTP id cz8mr40648112wjb.17.1456341187793;
+	Wed, 24 Feb 2016 11:13:07 -0800 (PST)
+Received: from ?IPv6:2620:0:105f:fd00:a2a8:cdff:fe64:b3b5?
+	([2620:0:105f:fd00:a2a8:cdff:fe64:b3b5])
+	by smtp.gmail.com with ESMTPSA id
+	xx3sm4339479wjc.32.2016.02.24.11.13.06 for <grub-devel@gnu.org>
+	(version=TLSv1/SSLv3 cipher=OTHER);
+	Wed, 24 Feb 2016 11:13:06 -0800 (PST)
+Subject: Re: aarch64 clang build failure
+To: The development of GNU GRUB <grub-devel@gnu.org>
+References: <56CDF57C.3080803@gmail.com>
+From: =?UTF-8?Q?Vladimir_'=cf=86-coder/phcoder'_Serbinenko?=
+	<phcoder@gmail.com>
+Message-ID: <56CE00BA.3070503@gmail.com>
+Date: Wed, 24 Feb 2016 20:12:58 +0100
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
+	Icedove/38.6.0
 MIME-Version: 1.0
-Content-Type: text/plain
-X-Originating-IP: [192.168.52.123]
-X-Proofpoint-Spam-Reason: safe
-X-FB-Internal: Safe
-X-Proofpoint-Virus-Version: vendor=fsecure engine=2.50.10432:, ,
-	definitions=2016-02-24_10:, , signatures=0
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic]
-X-Received-From: 67.231.145.42
+In-Reply-To: <56CDF57C.3080803@gmail.com>
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="b7neRX5j7BP0FPp09CoSoMrrlCvdtWJ1K"
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 2a00:1450:400c:c09::231
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -57,73 +72,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 24 Feb 2016 19:11:50 -0000
+X-List-Received-Date: Wed, 24 Feb 2016 19:13:10 -0000
 
-We were continuing to see transfer rates drop between datacenters that would
-result in timeouts, so I added the mss option and suddenly we went from ~200
-kb/s to ~100mb/s.  So seems like I probably should have started there rather
-than all these other options but whatever, now things are super awesome.
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+--b7neRX5j7BP0FPp09CoSoMrrlCvdtWJ1K
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Signed-off-by: Josef Bacik <jbacik@fb.com>
----
- grub-core/net/tcp.c | 15 ++++++++++++++-
- 1 file changed, 14 insertions(+), 1 deletion(-)
 
-diff --git a/grub-core/net/tcp.c b/grub-core/net/tcp.c
-index 6902c10..2d1706e 100644
---- a/grub-core/net/tcp.c
-+++ b/grub-core/net/tcp.c
-@@ -111,6 +111,7 @@ struct tcphdr
- 
- enum
-   {
-+    TCP_MSS_OPT = 2,
-     TCP_SCALE_OPT = 3,
-     TCP_TIMESTAMP_OPT = 8,
-   };
-@@ -134,6 +135,12 @@ struct tcp_timestamp_opt
-   grub_uint32_t tsecr;
- } GRUB_PACKED;
- 
-+struct tcp_mss_opt
-+{
-+  struct tcp_opt_hdr opt;
-+  grub_uint16_t mss;
-+} GRUB_PACKED;
-+
- struct tcp_pseudohdr
- {
-   grub_uint32_t src;
-@@ -620,6 +627,7 @@ grub_net_tcp_open (char *server,
-   struct tcphdr *tcph;
-   struct tcp_scale_opt *scale;
-   struct tcp_timestamp_opt *timestamp;
-+  struct tcp_mss_opt *mss;
-   int i;
-   grub_uint8_t *nbd;
-   grub_net_link_level_address_t ll_target_addr;
-@@ -659,7 +667,7 @@ grub_net_tcp_open (char *server,
-   socket->hook_data = hook_data;
- 
-   headersize = ALIGN_UP (sizeof (*tcph) + sizeof (*scale) +
--			 sizeof (*timestamp), 4);
-+			 sizeof (*timestamp) + sizeof (*mss), 4);
-   nb = grub_netbuff_alloc (headersize + 128);
-   if (!nb)
-     {
-@@ -718,6 +726,11 @@ grub_net_tcp_open (char *server,
-   timestamp->tsval = grub_cpu_to_be32 (grub_get_time_ms ());
-   timestamp->tsecr = 0;
- 
-+  mss = (struct tcp_mss_opt *)(timestamp + 1);
-+  mss->opt.kind = TCP_MSS_OPT;
-+  mss->opt.length = sizeof (struct tcp_mss_opt);
-+  mss->mss = grub_cpu_to_be16 (inf->card->mtu - 128 - sizeof (*tcph));
-+
-   tcph->checksum = grub_net_ip_transport_checksum (nb, GRUB_NET_IP_TCP,
- 						   &socket->inf->address,
- 						   &socket->out_nla);
--- 
-2.5.0
+On 24.02.2016 19:25, Andrei Borzenkov wrote:
+> TARGET_OBJ2ELF=3D sh genmod.sh moddep.lst disk.module
+> build-grub-module-verifier disk.mod
+> build-grub-module-verifier: error: unsupported relocation 0x10d.
+>=20
+https://llvm.org/bugs/show_bug.cgi?id=3D26030
 
+
+--b7neRX5j7BP0FPp09CoSoMrrlCvdtWJ1K
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v2
+
+iF4EAREKAAYFAlbOALsACgkQmBXlbbo5nOtwJAD/TilSjUeNEeY64jiSeLwW8y4q
+alqzLP2ZlHcYLEZzpG4BAIz7oopuMGMTV7ZeCdQfYRBWW5Z60rtn92OBH4GAgmxC
+=gWVv
+-----END PGP SIGNATURE-----
+
+--b7neRX5j7BP0FPp09CoSoMrrlCvdtWJ1K--
 
