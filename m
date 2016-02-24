@@ -1,65 +1,65 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aYdsk-0005Hf-Ha
-	for mharc-grub-devel@gnu.org; Wed, 24 Feb 2016 13:09:50 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:48620)
+	id 1aYdvK-0005nY-5o
+	for mharc-grub-devel@gnu.org; Wed, 24 Feb 2016 13:12:30 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:49284)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1aYdsi-0005HE-AU
-	for grub-devel@gnu.org; Wed, 24 Feb 2016 13:09:49 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1aYdvF-0005lO-02
+	for grub-devel@gnu.org; Wed, 24 Feb 2016 13:12:28 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1aYdsd-0004xt-BN
-	for grub-devel@gnu.org; Wed, 24 Feb 2016 13:09:48 -0500
-Received: from mail-lf0-x22d.google.com ([2a00:1450:4010:c07::22d]:34248)
+	(envelope-from <arvidjaar@gmail.com>) id 1aYdvA-0005rO-12
+	for grub-devel@gnu.org; Wed, 24 Feb 2016 13:12:24 -0500
+Received: from mail-lb0-x235.google.com ([2a00:1450:4010:c04::235]:34385)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1aYdsd-0004xe-2q
-	for grub-devel@gnu.org; Wed, 24 Feb 2016 13:09:43 -0500
-Received: by mail-lf0-x22d.google.com with SMTP id j78so17322980lfb.1
-	for <grub-devel@gnu.org>; Wed, 24 Feb 2016 10:09:43 -0800 (PST)
+	(envelope-from <arvidjaar@gmail.com>) id 1aYdv9-0005r7-Og
+	for grub-devel@gnu.org; Wed, 24 Feb 2016 13:12:19 -0500
+Received: by mail-lb0-x235.google.com with SMTP id of3so15166050lbc.1
+	for <grub-devel@gnu.org>; Wed, 24 Feb 2016 10:12:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=subject:to:references:cc:from:message-id:date:user-agent
 	:mime-version:in-reply-to:content-type:content-transfer-encoding;
-	bh=qp/us7ztqIAznNYlyy9e0lLZ90ZbidWy+DxtivitBH0=;
-	b=KknEqLWI/K1tjiCfKnV8pCgCDnYxRBcpwD/ZgW8L/5zpKHxOYYJqVmzO3Wx0YgHyCh
-	cdiJ6BFaErHs1b33X369M0jECVUA8zOpYOQme4k2spElLRl+EaN20jyNiFiUIxodIzKn
-	mHd1EEMb1qJhug6YKcS+ou2cZKeYpIYMa/IbzZVr2/9erv/hPiuXyZnNykz+WYadVALD
-	ZqcDsY+Eu/4XskbEDSBEdvGspg6rhFQcZD6P7LokPzewXix+qRASKIbpkPPcAyvfXCP+
-	bMtqJpX6VuKrbRZkik2grSBJvninnYXIs71jVfE9T7I7BHcBs7flV/aHUAyxodys2GXR
-	wbeg==
+	bh=O2S2L9MHQKBrf1gjGYc+58oWXDZHjb3XHWTfszrvyfs=;
+	b=E4OsRpugK/RELh6UBwi+nx0CJFg/rQjH05qaRtgerPfgpGu5/KDkMC2qSF1D6VZNF6
+	tOiqU6uOQ1CSiYeggQVDwkQx8+H6w1W7izo/3ihdL9sWcuGJ/L3M5Br82t+6G7AtuV54
+	O45Wa3+HD/tPK53mrmZapfny/uzEpNIHyWM789pcIujX+4Ykk0XJDtSp/1sgv9GRb8hK
+	L3j4YU3J7JanypCMxz42gZ2x9GIPLCaJ//zPlgOAuaK1eVjahuAFwJVTM+EzGSQx3LhL
+	H6IBIHieDXFZ/+c+Jm4st44VFwrMW7+ruDfDPlo1QE5JStLLumTeQr7z8yXFsH3e94jI
+	MmkA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20130820;
 	h=x-gm-message-state:subject:to:references:cc:from:message-id:date
 	:user-agent:mime-version:in-reply-to:content-type
 	:content-transfer-encoding;
-	bh=qp/us7ztqIAznNYlyy9e0lLZ90ZbidWy+DxtivitBH0=;
-	b=ZzPHnXjrir3JcJtcd4Em/jHQ9s6hwXgbyjOakH249kv+n+l5m46Kaquajp0nvgzozP
-	B4/LRyf1FQHANAJcbNaoLSBVQHRgM3Z9vuTA3BdHlWWkGhUz2BzwmWIlLHzN6zjIbiNx
-	xtxTWJbkmCEiuhB0QxmPhw3757RGVmZkoTa3p26ZDOqUP5072xDknoGMHKJ4xLGv8Xg6
-	xBEr4nRPnYtJLPR2G8+5/Ws9d60GbRmMEt4jXAL6cLTNW4ih8zrMgXPMdxwG13/QrGuW
-	p5/kch2jbmP253EpmZpbIPiVLt86kHWjqLZGWWZSBp8TYvH+KUbwtXv+ItcgB+ZawazA
-	PAGA==
-X-Gm-Message-State: AG10YOSGJ9gEzEeoBskYZlCx6jQcmCpZLD3XdX4l/wWBfHTSzjDldOmndjBb7BFBRXzcNw==
-X-Received: by 10.25.154.14 with SMTP id c14mr15712469lfe.35.1456337382286;
-	Wed, 24 Feb 2016 10:09:42 -0800 (PST)
+	bh=O2S2L9MHQKBrf1gjGYc+58oWXDZHjb3XHWTfszrvyfs=;
+	b=PEODk5eu9utUxw0A78QrbQj1x7xwPpZwx0h8DROkFftk44bf32Y5iCJruNP3aZmdmp
+	TZXDHGWGMMzRZQFAFXE/Y0+5Rsn8KOS+bSXDMY8K9Wx80rKXhDA8+lN9sK42uWc4nuHd
+	RRbt5RcD4fcy1XZiIXzKcBOI3QbORQi45lM2Qzm2w7u6L+GFl1dVO4nVibB0eqtF8mw2
+	6KVnEQtfJAUzikYvBnlwyzT7iWfOKzInauZkYoONttX4pHVIAKjgttkyOvRPffOAo2BG
+	NOMb6AQ7lUVITOJVbDRCbN+G7DFUxuBEMH/W+gNyFUO73W2f/m590G+GSWhKLqrg4spn
+	HECQ==
+X-Gm-Message-State: AG10YOSvPhOvvClxgHQwexs+/aqM7Rx6C5+3Umpx+EAFCej927FFsoN+GtpqxwHW3XLQzg==
+X-Received: by 10.112.166.100 with SMTP id zf4mr14980548lbb.58.1456337538921; 
+	Wed, 24 Feb 2016 10:12:18 -0800 (PST)
 Received: from [192.168.1.41] (ppp109-252-76-159.pppoe.spdop.ru.
 	[109.252.76.159])
-	by smtp.gmail.com with ESMTPSA id um4sm541327lbb.1.2016.02.24.10.09.40
+	by smtp.gmail.com with ESMTPSA id cc7sm530743lbd.11.2016.02.24.10.12.17
 	(version=TLSv1/SSLv3 cipher=OTHER);
-	Wed, 24 Feb 2016 10:09:41 -0800 (PST)
-Subject: Re: [PATCH 2/3] * util/grub.d/20_linux_xen.in: Add support of the
-	xen_boot command
+	Wed, 24 Feb 2016 10:12:18 -0800 (PST)
+Subject: Re: [PATCH 1/3] arm64: add grub_xen_boot env to indicate that we have
+	xen_* commands
 To: fu.wei@linaro.org, grub-devel@gnu.org, phcoder@gmail.com
 References: <1456336901-25708-1-git-send-email-fu.wei@linaro.org>
-	<1456336901-25708-3-git-send-email-fu.wei@linaro.org>
+	<1456336901-25708-2-git-send-email-fu.wei@linaro.org>
 From: Andrei Borzenkov <arvidjaar@gmail.com>
-Message-ID: <56CDF1E4.7010703@gmail.com>
-Date: Wed, 24 Feb 2016 21:09:40 +0300
+Message-ID: <56CDF280.3040602@gmail.com>
+Date: Wed, 24 Feb 2016 21:12:16 +0300
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
 	Thunderbird/38.5.1
 MIME-Version: 1.0
-In-Reply-To: <1456336901-25708-3-git-send-email-fu.wei@linaro.org>
+In-Reply-To: <1456336901-25708-2-git-send-email-fu.wei@linaro.org>
 Content-Type: text/plain; charset=windows-1251
 Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2a00:1450:4010:c07::22d
+X-Received-From: 2a00:1450:4010:c04::235
 Cc: xen-devel@lists.xensource.com, Ian.Campbell@citrix.com, jcm@redhat.com,
 	julien.grall@linaro.org, leif.lindholm@linaro.org,
 	linaro-uefi@lists.linaro.org
@@ -75,64 +75,49 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 24 Feb 2016 18:09:49 -0000
+X-List-Received-Date: Wed, 24 Feb 2016 18:12:28 -0000
 
 24.02.2016 21:01, fu.wei@linaro.org пишет:
 > From: Fu Wei <fu.wei@linaro.org>
 > 
-> This patch adds the support of xen_boot command:
->     xen_hypervisor
->     xen_module
-> 
 > Signed-off-by: Fu Wei <fu.wei@linaro.org>
 > ---
->  util/grub.d/20_linux_xen.in | 18 +++++++++++++++---
->  1 file changed, 15 insertions(+), 3 deletions(-)
+>  grub-core/loader/arm64/xen_boot.c | 8 ++++++++
+>  1 file changed, 8 insertions(+)
 > 
-> diff --git a/util/grub.d/20_linux_xen.in b/util/grub.d/20_linux_xen.in
-> index 46045db..f2a7e95 100644
-> --- a/util/grub.d/20_linux_xen.in
-> +++ b/util/grub.d/20_linux_xen.in
-> @@ -122,16 +122,28 @@ linux_entry ()
->          else
->              xen_rm_opts="no-real-mode edd=off"
->          fi
-> -	multiboot	${rel_xen_dirname}/${xen_basename} placeholder ${xen_args} \${xen_rm_opts}
-> +        if [ -f \$prefix/\$grub_cpu-\$grub_platform/xen_boot.mod ]; then
-> +            insmod xen_boot
-> +        fi
-> +        if [ "x\$grub_xen_boot" != xy ]; then
+> diff --git a/grub-core/loader/arm64/xen_boot.c b/grub-core/loader/arm64/xen_boot.c
+> index 8ae43d7..ef03111 100644
+> --- a/grub-core/loader/arm64/xen_boot.c
+> +++ b/grub-core/loader/arm64/xen_boot.c
+> @@ -20,6 +20,7 @@
+>  #include <grub/charset.h>
+>  #include <grub/command.h>
+>  #include <grub/err.h>
+> +#include <grub/env.h>
+>  #include <grub/file.h>
+>  #include <grub/fdt.h>
+>  #include <grub/list.h>
+> @@ -490,10 +491,17 @@ GRUB_MOD_INIT (xen_boot)
+>      grub_register_command ("xen_module", grub_cmd_xen_module, 0,
+>  			   N_("Load a xen module."));
+>    my_mod = mod;
+> +
+> +/* setup a env to indicate that
+> + * we have xen_* commands.
+> + */
+> +  grub_env_set ("grub_xen_boot", "y");
+> +  grub_env_export ("grub_xen_boot");
+>  }
 
-This should be feature test, see other mail.
+Please define feature for it, see grub-core/normal/main.c.
 
-> +            xen_loader="multiboot"
-> +            linux_loader="module"
-> +            initrd_loader="module --nounzip"
-> +        else
-> +            xen_loader="xen_hypervisor"
-> +            linux_loader="xen_module"
-> +            initrd_loader="xen_module"
-> +        fi
-
-xen_module will uncompress initrd (at least, as long as corresponding
-filters are loaded). This makes two commands incompatible. xen_module
-likely needs to support the same option.
-
-> +	\${xen_loader}	${rel_xen_dirname}/${xen_basename} placeholder ${xen_args} \${xen_rm_opts}
->  	echo	'$(echo "$lmessage" | grub_quote)'
-> -	module	${rel_dirname}/${basename} placeholder root=${linux_root_device_thisversion} ro ${args}
-> +	\${linux_loader}	${rel_dirname}/${basename} placeholder root=${linux_root_device_thisversion} ro ${args}
->  EOF
->    if test -n "${initrd}" ; then
->      # TRANSLATORS: ramdisk isn't identifier. Should be translated.
->      message="$(gettext_printf "Loading initial ramdisk ...")"
->      sed "s/^/$submenu_indentation/" << EOF
->  	echo	'$(echo "$message" | grub_quote)'
-> -	module	--nounzip   ${rel_dirname}/${initrd}
-> +	\${initrd_loader}	${rel_dirname}/${initrd}
->  EOF
->    fi
->    sed "s/^/$submenu_indentation/" << EOF
+>  
+>  GRUB_MOD_FINI (xen_boot)
+>  {
+>    grub_unregister_command (cmd_xen_hypervisor);
+>    grub_unregister_command (cmd_xen_module);
+> +  grub_env_unset ("grub_xen_boot");
+>  }
 > 
 
 
