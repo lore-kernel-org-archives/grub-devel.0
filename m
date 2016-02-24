@@ -1,64 +1,60 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aYZwn-0002HO-Hq
-	for mharc-grub-devel@gnu.org; Wed, 24 Feb 2016 08:57:45 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:57038)
+	id 1aYd1J-000151-Hs
+	for mharc-grub-devel@gnu.org; Wed, 24 Feb 2016 12:14:37 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:54867)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1aYZwl-0002Gi-He
-	for grub-devel@gnu.org; Wed, 24 Feb 2016 08:57:44 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1aYd1H-00013c-19
+	for grub-devel@gnu.org; Wed, 24 Feb 2016 12:14:36 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1aYZwk-0007te-Jj
-	for grub-devel@gnu.org; Wed, 24 Feb 2016 08:57:43 -0500
-Received: from mail-wm0-x230.google.com ([2a00:1450:400c:c09::230]:38705)
+	(envelope-from <arvidjaar@gmail.com>) id 1aYd1D-0002mA-QP
+	for grub-devel@gnu.org; Wed, 24 Feb 2016 12:14:34 -0500
+Received: from mail-lb0-x236.google.com ([2a00:1450:4010:c04::236]:35607)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1aYZwk-0007tE-BX
-	for grub-devel@gnu.org; Wed, 24 Feb 2016 08:57:42 -0500
-Received: by mail-wm0-x230.google.com with SMTP id a4so30937005wme.1
-	for <grub-devel@gnu.org>; Wed, 24 Feb 2016 05:57:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linaro.org; s=google;
-	h=date:from:to:subject:message-id:references:mime-version
-	:content-disposition:in-reply-to:user-agent;
-	bh=zgbtfIdITEXe+IXKY+gM3tqbYH6p9EnI/dJNNy5vHg4=;
-	b=Pss+DzAz8MXg7U5DT0LRJ5PwtJe4d6wA5DqBmwmIGQVTNRbTor811lXGYisSbAxxFG
-	ToPRoX2dujb2OVnofErnUrzZQjz/tu99DWn5x1X0BQWHZPwabYdH+q59NFDkn1kyiw/u
-	3Lg4sKx0lGMjkDCUkl2ryQTgdhWJdfOky7FNA=
+	(envelope-from <arvidjaar@gmail.com>) id 1aYd1D-0002m2-Hz
+	for grub-devel@gnu.org; Wed, 24 Feb 2016 12:14:31 -0500
+Received: by mail-lb0-x236.google.com with SMTP id bc4so14241760lbc.2
+	for <grub-devel@gnu.org>; Wed, 24 Feb 2016 09:14:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=to:from:subject:message-id:date:user-agent:mime-version
+	:content-type:content-transfer-encoding;
+	bh=uRbX+n48y0HPaeWB153JCMACpOZgUl+t1ChTHxNxt3o=;
+	b=vwytFyZkVhEEe+sqd7kBkEIX6nS3AOuXhUnhycNh+sRsAg/MaOq7d80iBEBzDNDjgu
+	nPDpIYt2zwCcr826KcXYI4lA92UsF63H1aZ42EPWvZi67BDjslMOZVfKoBLwb5bawx56
+	s40lrvW0Qwj68SIZ7UjmLZomipIY4cE0nWf8d2/ZNIncAAf3j00luk43JY+e8cm5n5wZ
+	4gX9Q4LfzhqHssZ5NBpVqWVb8AweealkBip9G05wLPiAORHWmNJT9G+veDb+4rQxGKJq
+	viZT7I3McBkdktWIEbgruaG1YXlcgE8wnU0QJ51oLJ/m2UN7326OG00fZtjMPCEOox0E
+	eP+A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20130820;
-	h=x-gm-message-state:date:from:to:subject:message-id:references
-	:mime-version:content-disposition:in-reply-to:user-agent;
-	bh=zgbtfIdITEXe+IXKY+gM3tqbYH6p9EnI/dJNNy5vHg4=;
-	b=nEGTC22qQVDxDiiZ1+9WhLLvU3nqVPbBHLE5U3be46RFPZU+yrdWo1F8j5M+U64XUs
-	11/GJltGskRkf9mx5LidLkZ5FzX8u/9nszrJLtOJz8uR7sMT9z21t3gwzw+k6ndMgR8p
-	UHTYZS37fT+2xKLLgSspaFriVPCcHUz/xTuA+mSzwCbB8AmNk3PVqVpEKh+e/xOaRVez
-	tgDhWkNKbnLCtvu1v8gTFZcHgvMyoTah9kZHLpd/qsm5kE7CfD1fX+iIddr22uNeluTK
-	F6YrG9X1gD3YCiza+b+uwjCAswmMclgfTd0uIMkVU39lqVAIaLO0OgbsYiRFe+4qN9DI
-	oqcg==
-X-Gm-Message-State: AG10YORueKEvgPRJcDf7gLaUVd6JJFWnMaCsL+2b7fTCXw+pUqrJqrTibVOQ8KUThSMmK9+m
-X-Received: by 10.28.97.135 with SMTP id v129mr24810508wmb.90.1456322261534;
-	Wed, 24 Feb 2016 05:57:41 -0800 (PST)
-Received: from bivouac.eciton.net (bivouac.eciton.net.
-	[2a00:1098:0:86:1000:23:0:2]) by smtp.gmail.com with ESMTPSA id
-	k4sm31572016wmc.12.2016.02.24.05.57.40 for <grub-devel@gnu.org>
-	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Wed, 24 Feb 2016 05:57:40 -0800 (PST)
-Date: Wed, 24 Feb 2016 13:57:38 +0000
-From: Leif Lindholm <leif.lindholm@linaro.org>
+	h=x-gm-message-state:to:from:subject:message-id:date:user-agent
+	:mime-version:content-type:content-transfer-encoding;
+	bh=uRbX+n48y0HPaeWB153JCMACpOZgUl+t1ChTHxNxt3o=;
+	b=nGqpbTZtU95dzSe/WfKgB+fT+I82W9dSCQqRbbPZ4mlBpPw1QVJkfyvGbH/cJozDeR
+	T5FlcmAFtLZ6Xly/NTRzVsiA82XxdrV91aIGkOXXz6asSZkpuSLFFAVd9755riXucuQM
+	KlIknk2taZu0CvbmRUhRM/CLW6+Kb18pkqx/28atcjrfjF1SVqg7j26zPhJtIz83+K24
+	H+6fdGI2gHEqbjeIb68N6qJCmjDZa2EkH1oRKv+6ddN682FzsvYw80PcCH4sr9MbR00O
+	kHC7aLqMrMhgR+CZkP9YLnYj57XDg8PWVdSxYLifjxEo5uVgECD52BUPE5B0zhRHxTI4
+	Emcg==
+X-Gm-Message-State: AG10YOTU6ddBiuAnSmW9Q90kygcQvBs0tbQQu+xSkCbVLDANagahnOUa75O26xi1NU5IrA==
+X-Received: by 10.112.171.100 with SMTP id at4mr14698721lbc.7.1456334070282;
+	Wed, 24 Feb 2016 09:14:30 -0800 (PST)
+Received: from [192.168.1.41] (ppp109-252-76-159.pppoe.spdop.ru.
+	[109.252.76.159])
+	by smtp.gmail.com with ESMTPSA id rh2sm503428lbb.36.2016.02.24.09.14.28
+	for <grub-devel@gnu.org> (version=TLSv1/SSLv3 cipher=OTHER);
+	Wed, 24 Feb 2016 09:14:29 -0800 (PST)
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH 1/2] disk: Add support for device-specific malloc function
-Message-ID: <20160224135738.GV1159@bivouac.eciton.net>
-References: <1455898714-25127-1-git-send-email-leif.lindholm@linaro.org>
-	<1455898714-25127-2-git-send-email-leif.lindholm@linaro.org>
-	<56CABF64.7020003@gmail.com>
-	<20160222140255.GO1159@bivouac.eciton.net>
-	<56CB3DB9.4050102@gmail.com>
-	<20160224115921.GU1159@bivouac.eciton.net>
-	<CAA91j0XqTGQ1jGB7AhJ7GKyn2EumdzYR+-SBty+uF3wz+oCj8Q@mail.gmail.com>
+From: Andrei Borzenkov <arvidjaar@gmail.com>
+Subject: How to chainload grub on different platforms?
+Message-ID: <56CDE4F4.9070903@gmail.com>
+Date: Wed, 24 Feb 2016 20:14:28 +0300
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
+	Thunderbird/38.5.1
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CAA91j0XqTGQ1jGB7AhJ7GKyn2EumdzYR+-SBty+uF3wz+oCj8Q@mail.gmail.com>
-User-Agent: Mutt/1.5.23 (2014-03-12)
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2a00:1450:400c:c09::230
+X-Received-From: 2a00:1450:4010:c04::236
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -71,30 +67,14 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 24 Feb 2016 13:57:44 -0000
+X-List-Received-Date: Wed, 24 Feb 2016 17:14:36 -0000
 
-On Wed, Feb 24, 2016 at 03:09:13PM +0300, Andrei Borzenkov wrote:
-> >> Could you test attached patch with your alignment fixes on top. This
-> >> implements my idea of using shared buffers. Seems to work in naive testing.
-> >
-> > Testing this with a grub-mkstandalone image, I get:
-> >
-> > kern/dl.c:556: flushing 0x10f1 bytes at 0x9ffb5ac20
-> > kern/dl.c:649: module name: tar
-> > kern/dl.c:650: init function: 0x9ffb5b220
-> > kern/disk.c:217: Opening `memdisk'...
-> > kern/fs.c:56: Detecting tarfs...
-> >
-> > And then spectacular crash in UEFI due to an EL2 translation fault.
-> 
-> To be sure - is it with my patch alone or with your patches? If some
-> more patches are used - could you send exact diff to trunk to avoid
-> misunderstanding?
+On x86 we can use multiboot (on in exceptional case chainload boot block).
 
-Double checked with only your patch on top of
-1b782e902e69516f82158203674d4951a40c82d4 (previously running with
-_only_ my alignment fixup in efidisk.c). Same behaviour.
+On EFI we can use chainloader to launch EFI binary.
 
-/
-    Leif
+What can we do on PowerPC? SPARC? ARM? MIPS?
+
+I think we really need some generic platform-independent interface to
+load another grub binary.
 
