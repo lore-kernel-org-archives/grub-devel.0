@@ -1,40 +1,40 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aYeqN-0008Eh-3b
-	for mharc-grub-devel@gnu.org; Wed, 24 Feb 2016 14:11:27 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:40029)
+	id 1aYeql-00007k-RW
+	for mharc-grub-devel@gnu.org; Wed, 24 Feb 2016 14:11:51 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:40150)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <prvs=1862620c78=jbacik@fb.com>) id 1aYeqK-0008EO-9i
-	for grub-devel@gnu.org; Wed, 24 Feb 2016 14:11:25 -0500
+	(envelope-from <prvs=1862620c78=jbacik@fb.com>) id 1aYeqf-00005S-QB
+	for grub-devel@gnu.org; Wed, 24 Feb 2016 14:11:50 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <prvs=1862620c78=jbacik@fb.com>) id 1aYeqF-0005ck-8Q
-	for grub-devel@gnu.org; Wed, 24 Feb 2016 14:11:24 -0500
-Received: from mx0a-00082601.pphosted.com ([67.231.145.42]:12048)
+	(envelope-from <prvs=1862620c78=jbacik@fb.com>) id 1aYeqb-0005pL-RA
+	for grub-devel@gnu.org; Wed, 24 Feb 2016 14:11:45 -0500
+Received: from mx0a-00082601.pphosted.com ([67.231.145.42]:5441)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <prvs=1862620c78=jbacik@fb.com>) id 1aYeqF-0005cD-0J
-	for grub-devel@gnu.org; Wed, 24 Feb 2016 14:11:19 -0500
+	(envelope-from <prvs=1862620c78=jbacik@fb.com>) id 1aYeqb-0005pF-I1
+	for grub-devel@gnu.org; Wed, 24 Feb 2016 14:11:41 -0500
 Received: from pps.filterd (m0044012.ppops.net [127.0.0.1])
 	by mx0a-00082601.pphosted.com (8.15.0.59/8.15.0.59) with SMTP id
-	u1OJAGWa018320
-	for <grub-devel@gnu.org>; Wed, 24 Feb 2016 11:11:18 -0800
+	u1OJAHHq018322
+	for <grub-devel@gnu.org>; Wed, 24 Feb 2016 11:11:41 -0800
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=fb.com;
 	h=from : to : subject : date
 	: message-id : mime-version : content-type; s=facebook;
-	bh=rMrJqpOeebWNwunxbw4pWoZC0hrjDthsBkFWzhjY9Xo=;
-	b=RP7ZlX5AyuCrhbPr+96JCLAtoEv4/tGQV+f7zCn5Jv2CVD+s77GQ4pzEQ9tOBi/2EeCz
-	Rn1mQyL8IAimGre5exk4OINBYZhxu/IGo+nEIn/V4GMBSbqDhSM9odpVgF859SkYejeJ
-	wd+qaw7ATCNPlCOHKTVR2xgDu2kdEgyKK5o= 
+	bh=AeegXCeGxf/Xu9bA/5nhwOuV4jmiysU/voAKT1mL5yE=;
+	b=okHw0CzhIgQiBzsvmdyCi5LptNJOfcAOKSxC0XRrUGhQR7sD/qx4Ic+FauPBYvCTH9h6
+	gKjN5pGLaWYcGOpg2mJqIzZ1JbqgRtAz+sAelyxIIupw1+uy984F0fyMAWhScjphY0Yw
+	Yaga6b36xd2B7WjWDEm2aeq0tEGC6r41xNc= 
 Received: from mail.thefacebook.com ([199.201.64.23])
-	by mx0a-00082601.pphosted.com with ESMTP id 219eef1cga-1
+	by mx0a-00082601.pphosted.com with ESMTP id 219eef1cjt-1
 	(version=TLSv1/SSLv3 cipher=AES128-SHA bits=128 verify=NOT)
-	for <grub-devel@gnu.org>; Wed, 24 Feb 2016 11:11:18 -0800
+	for <grub-devel@gnu.org>; Wed, 24 Feb 2016 11:11:41 -0800
 Received: from localhost (192.168.52.123) by mail.thefacebook.com
-	(192.168.16.20) with Microsoft SMTP Server (TLS) id 14.3.248.2;
-	Wed, 24 Feb 2016 11:11:13 -0800
+	(192.168.16.24) with Microsoft SMTP Server (TLS) id 14.3.248.2;
+	Wed, 24 Feb 2016 11:11:38 -0800
 From: Josef Bacik <jbacik@fb.com>
 To: <kernel-team@fb.com>, <grub-devel@gnu.org>
-Subject: [PATCH] dns: realloc address buffer after each packet
-Date: Wed, 24 Feb 2016 14:11:12 -0500
-Message-ID: <1456341072-13356-1-git-send-email-jbacik@fb.com>
+Subject: [PATCH] tcp: add mss option support
+Date: Wed, 24 Feb 2016 14:11:36 -0500
+Message-ID: <1456341096-13497-1-git-send-email-jbacik@fb.com>
 X-Mailer: git-send-email 2.5.0
 MIME-Version: 1.0
 Content-Type: text/plain
@@ -57,139 +57,72 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 24 Feb 2016 19:11:25 -0000
+X-List-Received-Date: Wed, 24 Feb 2016 19:11:50 -0000
 
-Sometimes DNS responses come in slower than we poll for them which can lead us
-to process multiple DNS packets which overflows the addresses array.  So instead
-realloc the array each time to make sure we are accounting for any answers we
-currently have in the address array.  We also move the caching of the addresses
-outside of the recv hook so we can be sure to cache all the responses at once
-instead of one packet at a time.  Thanks,
+We were continuing to see transfer rates drop between datacenters that would
+result in timeouts, so I added the mss option and suddenly we went from ~200
+kb/s to ~100mb/s.  So seems like I probably should have started there rather
+than all these other options but whatever, now things are super awesome.
 
 Signed-off-by: Josef Bacik <jbacik@fb.com>
 ---
- grub-core/net/dns.c | 65 ++++++++++++++++++++++++++++-------------------------
- 1 file changed, 34 insertions(+), 31 deletions(-)
+ grub-core/net/tcp.c | 15 ++++++++++++++-
+ 1 file changed, 14 insertions(+), 1 deletion(-)
 
-diff --git a/grub-core/net/dns.c b/grub-core/net/dns.c
-index 89741dd..d8258c6 100644
---- a/grub-core/net/dns.c
-+++ b/grub-core/net/dns.c
-@@ -109,11 +109,10 @@ struct recv_data
- {
-   grub_size_t *naddresses;
-   struct grub_net_network_level_address **addresses;
--  int cache;
-   grub_uint16_t id;
-+  grub_uint32_t ttl;
-   int dns_err;
-   char *name;
--  const char *oname;
-   int stop;
- };
+diff --git a/grub-core/net/tcp.c b/grub-core/net/tcp.c
+index 6902c10..2d1706e 100644
+--- a/grub-core/net/tcp.c
++++ b/grub-core/net/tcp.c
+@@ -111,6 +111,7 @@ struct tcphdr
  
-@@ -230,6 +229,7 @@ recv_hook (grub_net_udp_socket_t sock __attribute__ ((unused)),
- 	   struct grub_net_buff *nb,
- 	   void *data_)
+ enum
+   {
++    TCP_MSS_OPT = 2,
+     TCP_SCALE_OPT = 3,
+     TCP_TIMESTAMP_OPT = 8,
+   };
+@@ -134,6 +135,12 @@ struct tcp_timestamp_opt
+   grub_uint32_t tsecr;
+ } GRUB_PACKED;
+ 
++struct tcp_mss_opt
++{
++  struct tcp_opt_hdr opt;
++  grub_uint16_t mss;
++} GRUB_PACKED;
++
+ struct tcp_pseudohdr
  {
-+  struct grub_net_network_level_address *addresses;
-   struct dns_header *head;
-   struct recv_data *data = data_;
-   int i, j;
-@@ -276,14 +276,17 @@ recv_hook (grub_net_udp_socket_t sock __attribute__ ((unused)),
-       ptr++;
-       ptr += 4;
-     }
--  *data->addresses = grub_malloc (sizeof ((*data->addresses)[0])
--				 * grub_be_to_cpu16 (head->ancount));
--  if (!*data->addresses)
-+  addresses = grub_realloc (*data->addresses,
-+			    sizeof ((*data->addresses)[0])
-+			    * (grub_be_to_cpu16 (head->ancount)
-+			       + *data->naddresses));
-+  if (!addresses)
-     {
-       grub_errno = GRUB_ERR_NONE;
-       grub_netbuff_free (nb);
-       return GRUB_ERR_NONE;
-     }
-+  *data->addresses = addresses;
-   reparse_ptr = ptr;
-  reparse:
-   for (i = 0, ptr = reparse_ptr; i < grub_be_to_cpu16 (head->ancount); i++)
-@@ -386,31 +389,6 @@ recv_hook (grub_net_udp_socket_t sock __attribute__ ((unused)),
- 	}
-       ptr += length;
-     }
--  if (ttl_all && *data->naddresses && data->cache)
--    {
--      int h;
--      grub_dprintf ("dns", "caching for %d seconds\n", ttl_all);
--      h = hash (data->oname);
--      grub_free (dns_cache[h].name);
--      dns_cache[h].name = 0;
--      grub_free (dns_cache[h].addresses);
--      dns_cache[h].addresses = 0;
--      dns_cache[h].name = grub_strdup (data->oname);
--      dns_cache[h].naddresses = *data->naddresses;
--      dns_cache[h].addresses = grub_malloc (*data->naddresses
--					    * sizeof (dns_cache[h].addresses[0]));
--      dns_cache[h].limit_time = grub_get_time_ms () + 1000 * ttl_all;
--      if (!dns_cache[h].addresses || !dns_cache[h].name)
--	{
--	  grub_free (dns_cache[h].name);
--	  dns_cache[h].name = 0;
--	  grub_free (dns_cache[h].addresses);
--	  dns_cache[h].addresses = 0;
--	}
--      grub_memcpy (dns_cache[h].addresses, *data->addresses,
--		   *data->naddresses
--		   * sizeof (dns_cache[h].addresses[0]));
--    }
-   grub_netbuff_free (nb);
-   grub_free (redirect_save);
-   return GRUB_ERR_NONE;
-@@ -435,7 +413,7 @@ grub_net_dns_lookup (const char *name,
-   grub_uint8_t *qtypeptr;
-   grub_err_t err = GRUB_ERR_NONE;
-   struct recv_data data = {naddresses, addresses, cache,
--			   grub_cpu_to_be16 (id++), 0, 0, name, 0};
-+			   grub_cpu_to_be16 (id++), ~0U, 0, 0};
+   grub_uint32_t src;
+@@ -620,6 +627,7 @@ grub_net_tcp_open (char *server,
+   struct tcphdr *tcph;
+   struct tcp_scale_opt *scale;
+   struct tcp_timestamp_opt *timestamp;
++  struct tcp_mss_opt *mss;
+   int i;
    grub_uint8_t *nbd;
-   grub_size_t try_server = 0;
+   grub_net_link_level_address_t ll_target_addr;
+@@ -659,7 +667,7 @@ grub_net_tcp_open (char *server,
+   socket->hook_data = hook_data;
  
-@@ -602,6 +580,31 @@ grub_net_dns_lookup (const char *name,
-   
-   grub_free (sockets);
+   headersize = ALIGN_UP (sizeof (*tcph) + sizeof (*scale) +
+-			 sizeof (*timestamp), 4);
++			 sizeof (*timestamp) + sizeof (*mss), 4);
+   nb = grub_netbuff_alloc (headersize + 128);
+   if (!nb)
+     {
+@@ -718,6 +726,11 @@ grub_net_tcp_open (char *server,
+   timestamp->tsval = grub_cpu_to_be32 (grub_get_time_ms ());
+   timestamp->tsecr = 0;
  
-+  if (data.ttl && *data.naddresses && cache)
-+    {
-+      int h;
-+      grub_dprintf ("dns", "caching for %d seconds\n", data.ttl);
-+      h = hash (name);
-+      grub_free (dns_cache[h].name);
-+      dns_cache[h].name = 0;
-+      grub_free (dns_cache[h].addresses);
-+      dns_cache[h].addresses = 0;
-+      dns_cache[h].name = grub_strdup (name);
-+      dns_cache[h].naddresses = *data.naddresses;
-+      dns_cache[h].addresses = grub_malloc (*data.naddresses
-+					    * sizeof (dns_cache[h].addresses[0]));
-+      dns_cache[h].limit_time = grub_get_time_ms () + 1000 * data.ttl;
-+      if (!dns_cache[h].addresses || !dns_cache[h].name)
-+	{
-+	  grub_free (dns_cache[h].name);
-+	  dns_cache[h].name = 0;
-+	  grub_free (dns_cache[h].addresses);
-+	  dns_cache[h].addresses = 0;
-+	}
-+      grub_memcpy (dns_cache[h].addresses, *data.addresses,
-+		   *data.naddresses
-+		   * sizeof (dns_cache[h].addresses[0]));
-+    }
-   if (*data.naddresses)
-     return GRUB_ERR_NONE;
-   if (data.dns_err)
++  mss = (struct tcp_mss_opt *)(timestamp + 1);
++  mss->opt.kind = TCP_MSS_OPT;
++  mss->opt.length = sizeof (struct tcp_mss_opt);
++  mss->mss = grub_cpu_to_be16 (inf->card->mtu - 128 - sizeof (*tcph));
++
+   tcph->checksum = grub_net_ip_transport_checksum (nb, GRUB_NET_IP_TCP,
+ 						   &socket->inf->address,
+ 						   &socket->out_nla);
 -- 
 2.5.0
 
