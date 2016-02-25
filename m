@@ -1,34 +1,49 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aYuBF-0002Dx-O1
-	for mharc-grub-devel@gnu.org; Thu, 25 Feb 2016 06:34:01 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:58221)
+	id 1aYuoz-0005ak-1w
+	for mharc-grub-devel@gnu.org; Thu, 25 Feb 2016 07:15:05 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:42653)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1aYuB4-0001rv-PE
-	for grub-devel@gnu.org; Thu, 25 Feb 2016 06:33:55 -0500
+	(envelope-from <daniel.kiper@oracle.com>) id 1aYuow-0005ZT-JZ
+	for grub-devel@gnu.org; Thu, 25 Feb 2016 07:15:03 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1aYuB1-0000Cm-AE
-	for grub-devel@gnu.org; Thu, 25 Feb 2016 06:33:50 -0500
-Received: from mx2.suse.de ([195.135.220.15]:34162)
+	(envelope-from <daniel.kiper@oracle.com>) id 1aYuot-0003N0-Ey
+	for grub-devel@gnu.org; Thu, 25 Feb 2016 07:15:02 -0500
+Received: from userp1040.oracle.com ([156.151.31.81]:43643)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1aYuB1-0000C1-4l
-	for grub-devel@gnu.org; Thu, 25 Feb 2016 06:33:47 -0500
-X-Virus-Scanned: by amavisd-new at test-mx.suse.de
-Received: from relay1.suse.de (charybdis-ext.suse.de [195.135.220.254])
-	by mx2.suse.de (Postfix) with ESMTP id 457FCACB7;
-	Thu, 25 Feb 2016 11:33:45 +0000 (UTC)
-From: Juergen Gross <jgross@suse.com>
-To: grub-devel@gnu.org
-Subject: [PATCH v5 01/11] xen: make xen loader callable multiple times
-Date: Thu, 25 Feb 2016 12:33:27 +0100
-Message-Id: <1456400017-5789-2-git-send-email-jgross@suse.com>
-X-Mailer: git-send-email 2.6.2
-In-Reply-To: <1456400017-5789-1-git-send-email-jgross@suse.com>
+	(envelope-from <daniel.kiper@oracle.com>) id 1aYuot-0003MV-7K
+	for grub-devel@gnu.org; Thu, 25 Feb 2016 07:14:59 -0500
+Received: from userv0022.oracle.com (userv0022.oracle.com [156.151.31.74])
+	by userp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
+	ESMTP id u1PCEuIo032256
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Thu, 25 Feb 2016 12:14:56 GMT
+Received: from aserv0121.oracle.com (aserv0121.oracle.com [141.146.126.235])
+	by userv0022.oracle.com (8.14.4/8.13.8) with ESMTP id u1PCEt0k016725
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=FAIL);
+	Thu, 25 Feb 2016 12:14:55 GMT
+Received: from abhmp0002.oracle.com (abhmp0002.oracle.com [141.146.116.8])
+	by aserv0121.oracle.com (8.13.8/8.13.8) with ESMTP id u1PCEtSD012297;
+	Thu, 25 Feb 2016 12:14:55 GMT
+Received: from olila.local.net-space.pl (/10.175.171.82)
+	by default (Oracle Beehive Gateway v4.0)
+	with ESMTP ; Thu, 25 Feb 2016 04:14:54 -0800
+Date: Thu, 25 Feb 2016 13:14:50 +0100
+From: Daniel Kiper <daniel.kiper@oracle.com>
+To: Juergen Gross <jgross@suse.com>
+Subject: Re: [PATCH v5 02/11] xen: avoid memleaks on error
+Message-ID: <20160225121450.GA3482@olila.local.net-space.pl>
 References: <1456400017-5789-1-git-send-email-jgross@suse.com>
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x (no
-	timestamps) [generic]
-X-Received-From: 195.135.220.15
-Cc: Juergen Gross <jgross@suse.com>, phcoder@gmail.com, daniel.kiper@oracle.com,
-	mchang@suse.com, xen-devel@lists.xen.org
+	<1456400017-5789-3-git-send-email-jgross@suse.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <1456400017-5789-3-git-send-email-jgross@suse.com>
+User-Agent: Mutt/1.5.21 (2010-09-15)
+X-Source-IP: userv0022.oracle.com [156.151.31.74]
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
+X-Received-From: 156.151.31.81
+Cc: grub-devel@gnu.org, phcoder@gmail.com, mchang@suse.com,
+	xen-devel@lists.xen.org
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -41,87 +56,14 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 25 Feb 2016 11:33:56 -0000
+X-List-Received-Date: Thu, 25 Feb 2016 12:15:03 -0000
 
-The loader for xen paravirtualized environment isn't callable multiple
-times as it won't free any memory in case of failure.
+On Thu, Feb 25, 2016 at 12:33:28PM +0100, Juergen Gross wrote:
+> When loading a Xen pv-kernel avoid memory leaks in case of errors.
+>
+> Signed-off-by: Juergen Gross <jgross@suse.com>
 
-Call grub_relocator_unload() as other modules do it before allocating
-a new relocator or when unloading the module.
-
-Signed-off-by: Juergen Gross <jgross@suse.com>
 Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
----
-V4: split patch into two patches
-    add comment
----
- grub-core/loader/i386/xen.c | 27 +++++++++++++++++++--------
- 1 file changed, 19 insertions(+), 8 deletions(-)
 
-diff --git a/grub-core/loader/i386/xen.c b/grub-core/loader/i386/xen.c
-index c4d9689..179e89c 100644
---- a/grub-core/loader/i386/xen.c
-+++ b/grub-core/loader/i386/xen.c
-@@ -316,11 +316,23 @@ grub_xen_boot (void)
- 				  xen_inf.virt_base);
- }
- 
-+static void
-+grub_xen_reset (void)
-+{
-+  grub_memset (&next_start, 0, sizeof (next_start));
-+  xen_module_info_page = NULL;
-+  n_modules = 0;
-+
-+  grub_relocator_unload (relocator);
-+  relocator = NULL;
-+  loaded = 0;
-+}
-+
- static grub_err_t
- grub_xen_unload (void)
- {
-+  grub_xen_reset ();
-   grub_dl_unref (my_mod);
--  loaded = 0;
-   return GRUB_ERR_NONE;
- }
- 
-@@ -403,10 +415,7 @@ grub_cmd_xen (grub_command_t cmd __attribute__ ((unused)),
- 
-   grub_loader_unset ();
- 
--  grub_memset (&next_start, 0, sizeof (next_start));
--
--  xen_module_info_page = NULL;
--  n_modules = 0;
-+  grub_xen_reset ();
- 
-   grub_create_loader_cmdline (argc - 1, argv + 1,
- 			      (char *) next_start.cmd_line,
-@@ -503,16 +512,18 @@ grub_cmd_xen (grub_command_t cmd __attribute__ ((unused)),
-   goto fail;
- 
- fail:
-+  /* grub_errno might be clobbered by further calls, save the error reason. */
-+  err = grub_errno;
- 
-   if (elf)
-     grub_elf_close (elf);
-   else if (file)
-     grub_file_close (file);
- 
--  if (grub_errno != GRUB_ERR_NONE)
--    loaded = 0;
-+  if (err != GRUB_ERR_NONE)
-+    grub_xen_reset ();
- 
--  return grub_errno;
-+  return err;
- }
- 
- static grub_err_t
--- 
-2.6.2
-
+Daniel
 
