@@ -1,37 +1,33 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aYpak-0007hG-H3
-	for mharc-grub-devel@gnu.org; Thu, 25 Feb 2016 01:40:02 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:34394)
+	id 1aYpkj-0000zR-Ed
+	for mharc-grub-devel@gnu.org; Thu, 25 Feb 2016 01:50:21 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:36837)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <fu.wei@linaro.org>) id 1aYpai-0007eS-KY
-	for grub-devel@gnu.org; Thu, 25 Feb 2016 01:40:01 -0500
+	(envelope-from <fu.wei@linaro.org>) id 1aYpkh-0000z1-2d
+	for grub-devel@gnu.org; Thu, 25 Feb 2016 01:50:19 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <fu.wei@linaro.org>) id 1aYpah-00061g-Jd
-	for grub-devel@gnu.org; Thu, 25 Feb 2016 01:40:00 -0500
-Received: from mx1.redhat.com ([209.132.183.28]:48946)
+	(envelope-from <fu.wei@linaro.org>) id 1aYpkd-0000Op-2v
+	for grub-devel@gnu.org; Thu, 25 Feb 2016 01:50:19 -0500
+Received: from mx1.redhat.com ([209.132.183.28]:57579)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <fu.wei@linaro.org>) id 1aYpah-00061V-E5
-	for grub-devel@gnu.org; Thu, 25 Feb 2016 01:39:59 -0500
-Received: from int-mx13.intmail.prod.int.phx2.redhat.com
-	(int-mx13.intmail.prod.int.phx2.redhat.com [10.5.11.26])
-	by mx1.redhat.com (Postfix) with ESMTPS id ED36F13A528;
-	Thu, 25 Feb 2016 06:39:58 +0000 (UTC)
+	(envelope-from <fu.wei@linaro.org>) id 1aYpkc-0000Oh-Tj
+	for grub-devel@gnu.org; Thu, 25 Feb 2016 01:50:15 -0500
+Received: from int-mx11.intmail.prod.int.phx2.redhat.com
+	(int-mx11.intmail.prod.int.phx2.redhat.com [10.5.11.24])
+	by mx1.redhat.com (Postfix) with ESMTPS id 3D13AD0A8D;
+	Thu, 25 Feb 2016 06:50:14 +0000 (UTC)
 Received: from magi-f22.redhat.com (vpn1-5-16.pek2.redhat.com [10.72.5.16])
-	by int-mx13.intmail.prod.int.phx2.redhat.com (8.14.4/8.14.4) with ESMTP
-	id u1P6dK9x029254; Thu, 25 Feb 2016 01:39:50 -0500
+	by int-mx11.intmail.prod.int.phx2.redhat.com (8.14.4/8.14.4) with ESMTP
+	id u1P6o3Pv022248; Thu, 25 Feb 2016 01:50:05 -0500
 From: fu.wei@linaro.org
 To: grub-devel@gnu.org, arvidjaar@gmail.com, phcoder@gmail.com
-Subject: [PATCH v2 4/4] arm64: update the introduction of xen boot commands in
-	docs/grub.texi
-Date: Thu, 25 Feb 2016 14:39:15 +0800
-Message-Id: <1456382355-24614-5-git-send-email-fu.wei@linaro.org>
-In-Reply-To: <1456382355-24614-2-git-send-email-fu.wei@linaro.org>
-References: <1456382355-24614-2-git-send-email-fu.wei@linaro.org>
-X-Scanned-By: MIMEDefang 2.68 on 10.5.11.26
-X-Greylist: Sender IP whitelisted, not delayed by milter-greylist-4.5.16
-	(mx1.redhat.com [10.5.110.39]);
-	Thu, 25 Feb 2016 06:39:59 +0000 (UTC)
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+Subject: [PATCH v2 0/4] arm64,xen: add xen_boot support into grup-mkconfig
+Date: Thu, 25 Feb 2016 14:50:00 +0800
+Message-Id: <1456383000-25995-1-git-send-email-fu.wei@linaro.org>
+In-Reply-To: <=fu.wei@linaro.org>
+References: <=fu.wei@linaro.org>
+X-Scanned-By: MIMEDefang 2.68 on 10.5.11.24
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
 X-Received-From: 209.132.183.28
 Cc: xen-devel@lists.xensource.com, Ian.Campbell@citrix.com, jcm@redhat.com,
 	julien.grall@linaro.org, leif.lindholm@linaro.org,
@@ -48,79 +44,40 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 25 Feb 2016 06:40:01 -0000
+X-List-Received-Date: Thu, 25 Feb 2016 06:50:20 -0000
 
 From: Fu Wei <fu.wei@linaro.org>
 
-delete: xen_linux, xen_initrd, xen_xsm
-add: xen_module
+This patchset add xen_boot support into grup-mkconfig for
+generating xen boot entrances automatically
 
-This update bases on
-    commit 0edd750e50698854068358ea53528100a9192902
-    Author: Vladimir Serbinenko <phcoder@gmail.com>
-    Date:   Fri Jan 22 10:18:47 2016 +0100
+Also update the docs/grub.texi for new xen_boot commands.
 
-        xen_boot: Remove obsolete module type distinctions.
+This patchset has been tested on Foudation model with a bug fix:
+http://lists.gnu.org/archive/html/grub-devel/2016-02/msg00205.html
 
-Signed-off-by: Fu Wei <fu.wei@linaro.org>
----
- docs/grub.texi | 32 +++++++++-----------------------
- 1 file changed, 9 insertions(+), 23 deletions(-)
+ChangeLog:
+v2: add "--nounzip" option support in xen_module
+    use "feature_xen_boot" instead of "grub_xen_boot"
+    update the introduction of xen boot commands in docs/grub.texi
 
-diff --git a/docs/grub.texi b/docs/grub.texi
-index 82f6fa4..0f99c50 100644
---- a/docs/grub.texi
-+++ b/docs/grub.texi
-@@ -3861,9 +3861,7 @@ you forget a command, you can run the command @command{help}
- * videoinfo::                   List available video modes
- @comment * xen_*::              Xen boot commands
- * xen_hypervisor::              Load xen hypervisor binary
--* xen_linux::                   Load dom0 kernel for xen hypervisor
--* xen_initrd::                  Load dom0 initrd for dom0 kernel
--* xen_xsm::                     Load xen security module for xen hypervisor
-+* xen_module::                  Load xen modules for xen hypervisor
- @end menu
- 
- 
-@@ -5141,30 +5139,18 @@ verbatim as the @dfn{kernel command-line}. Any other binaries must be
- reloaded after using this command.
- @end deffn
- 
--@node xen_linux
--@subsection xen_linux
-+@node xen_module
-+@subsection xen_module
- 
--@deffn Command xen_linux file [arguments]
--Load a dom0 kernel image for xen hypervisor at the booting process of xen.
-+@deffn Command xen_module [--nounzip] file [arguments]
-+Load a module for xen hypervisor at the booting process of xen.
- The rest of the line is passed verbatim as the module command line.
-+Each module will be identified by the order in which the modules are added.
-+The 1st module: dom0 kernel image
-+The 2nd module: dom0 ramdisk
-+All subsequent modules: UNKNOW
- @end deffn
- 
--@node xen_initrd
--@subsection xen_initrd
--
--@deffn Command xen_initrd file
--Load a initrd image for dom0 kernel at the booting process of xen.
--@end deffn
--
--@node xen_xsm
--@subsection xen_xsm
--
--@deffn Command xen_xsm file
--Load a xen security module for xen hypervisor at the booting process of xen.
--See @uref{http://wiki.xen.org/wiki/XSM} for more detail.
--@end deffn
--
--
- @node Networking commands
- @section The list of networking commands
- 
+v1 :first upstream patchset:
+    http://lists.gnu.org/archive/html/grub-devel/2016-02/msg00264.html
+
+Fu Wei (4):
+  arm64: add "--nounzip" option support in xen_module command
+  * util/grub.d/20_linux_xen.in: Add xen_boot command support
+  i386,xen: Add xen_hypervisor and xen_module aliases for i386
+  arm64: update the introduction of xen boot commands in     
+    docs/grub.texi
+
+ docs/grub.texi                    | 32 +++++++++-----------------------
+ grub-core/loader/arm64/xen_boot.c | 17 +++++++++++++++++
+ grub-core/loader/i386/xen.c       |  7 +++++++
+ grub-core/normal/main.c           |  2 +-
+ util/grub.d/20_linux_xen.in       | 13 ++++++++++---
+ 5 files changed, 44 insertions(+), 27 deletions(-)
+
 -- 
 2.5.0
 
