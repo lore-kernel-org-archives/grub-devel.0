@@ -1,34 +1,37 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aYpaf-0007ZL-96
-	for mharc-grub-devel@gnu.org; Thu, 25 Feb 2016 01:39:57 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:34332)
+	id 1aYpak-0007hG-H3
+	for mharc-grub-devel@gnu.org; Thu, 25 Feb 2016 01:40:02 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:34394)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <fu.wei@linaro.org>) id 1aYpaZ-0007R0-Ao
-	for grub-devel@gnu.org; Thu, 25 Feb 2016 01:39:56 -0500
+	(envelope-from <fu.wei@linaro.org>) id 1aYpai-0007eS-KY
+	for grub-devel@gnu.org; Thu, 25 Feb 2016 01:40:01 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <fu.wei@linaro.org>) id 1aYpaY-0005yu-E2
-	for grub-devel@gnu.org; Thu, 25 Feb 2016 01:39:51 -0500
-Received: from mx1.redhat.com ([209.132.183.28]:59785)
+	(envelope-from <fu.wei@linaro.org>) id 1aYpah-00061g-Jd
+	for grub-devel@gnu.org; Thu, 25 Feb 2016 01:40:00 -0500
+Received: from mx1.redhat.com ([209.132.183.28]:48946)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <fu.wei@linaro.org>) id 1aYpaY-0005yp-8k
-	for grub-devel@gnu.org; Thu, 25 Feb 2016 01:39:50 -0500
+	(envelope-from <fu.wei@linaro.org>) id 1aYpah-00061V-E5
+	for grub-devel@gnu.org; Thu, 25 Feb 2016 01:39:59 -0500
 Received: from int-mx13.intmail.prod.int.phx2.redhat.com
 	(int-mx13.intmail.prod.int.phx2.redhat.com [10.5.11.26])
-	by mx1.redhat.com (Postfix) with ESMTPS id 7AADB341564;
-	Thu, 25 Feb 2016 06:39:49 +0000 (UTC)
+	by mx1.redhat.com (Postfix) with ESMTPS id ED36F13A528;
+	Thu, 25 Feb 2016 06:39:58 +0000 (UTC)
 Received: from magi-f22.redhat.com (vpn1-5-16.pek2.redhat.com [10.72.5.16])
 	by int-mx13.intmail.prod.int.phx2.redhat.com (8.14.4/8.14.4) with ESMTP
-	id u1P6dK9w029254; Thu, 25 Feb 2016 01:39:41 -0500
+	id u1P6dK9x029254; Thu, 25 Feb 2016 01:39:50 -0500
 From: fu.wei@linaro.org
 To: grub-devel@gnu.org, arvidjaar@gmail.com, phcoder@gmail.com
-Subject: [PATCH v2 3/4] i386,
-	xen: Add xen_hypervisor and xen_module aliases for i386
-Date: Thu, 25 Feb 2016 14:39:14 +0800
-Message-Id: <1456382355-24614-4-git-send-email-fu.wei@linaro.org>
+Subject: [PATCH v2 4/4] arm64: update the introduction of xen boot commands in
+	docs/grub.texi
+Date: Thu, 25 Feb 2016 14:39:15 +0800
+Message-Id: <1456382355-24614-5-git-send-email-fu.wei@linaro.org>
 In-Reply-To: <1456382355-24614-2-git-send-email-fu.wei@linaro.org>
 References: <1456382355-24614-2-git-send-email-fu.wei@linaro.org>
 X-Scanned-By: MIMEDefang 2.68 on 10.5.11.26
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
+X-Greylist: Sender IP whitelisted, not delayed by milter-greylist-4.5.16
+	(mx1.redhat.com [10.5.110.39]);
+	Thu, 25 Feb 2016 06:39:59 +0000 (UTC)
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 X-Received-From: 209.132.183.28
 Cc: xen-devel@lists.xensource.com, Ian.Campbell@citrix.com, jcm@redhat.com,
 	julien.grall@linaro.org, leif.lindholm@linaro.org,
@@ -45,49 +48,79 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 25 Feb 2016 06:39:56 -0000
+X-List-Received-Date: Thu, 25 Feb 2016 06:40:01 -0000
 
 From: Fu Wei <fu.wei@linaro.org>
 
+delete: xen_linux, xen_initrd, xen_xsm
+add: xen_module
+
+This update bases on
+    commit 0edd750e50698854068358ea53528100a9192902
+    Author: Vladimir Serbinenko <phcoder@gmail.com>
+    Date:   Fri Jan 22 10:18:47 2016 +0100
+
+        xen_boot: Remove obsolete module type distinctions.
+
 Signed-off-by: Fu Wei <fu.wei@linaro.org>
 ---
- grub-core/loader/i386/xen.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ docs/grub.texi | 32 +++++++++-----------------------
+ 1 file changed, 9 insertions(+), 23 deletions(-)
 
-diff --git a/grub-core/loader/i386/xen.c b/grub-core/loader/i386/xen.c
-index c4d9689..15b0727 100644
---- a/grub-core/loader/i386/xen.c
-+++ b/grub-core/loader/i386/xen.c
-@@ -689,6 +689,7 @@ fail:
- }
+diff --git a/docs/grub.texi b/docs/grub.texi
+index 82f6fa4..0f99c50 100644
+--- a/docs/grub.texi
++++ b/docs/grub.texi
+@@ -3861,9 +3861,7 @@ you forget a command, you can run the command @command{help}
+ * videoinfo::                   List available video modes
+ @comment * xen_*::              Xen boot commands
+ * xen_hypervisor::              Load xen hypervisor binary
+-* xen_linux::                   Load dom0 kernel for xen hypervisor
+-* xen_initrd::                  Load dom0 initrd for dom0 kernel
+-* xen_xsm::                     Load xen security module for xen hypervisor
++* xen_module::                  Load xen modules for xen hypervisor
+ @end menu
  
- static grub_command_t cmd_xen, cmd_initrd, cmd_module, cmd_multiboot;
-+static grub_command_t cmd_xen_hypervisor, cmd_xen_module;
  
- GRUB_MOD_INIT (xen)
- {
-@@ -696,10 +697,14 @@ GRUB_MOD_INIT (xen)
- 				   0, N_("Load Linux."));
-   cmd_multiboot = grub_register_command ("multiboot", grub_cmd_xen,
- 					 0, N_("Load Linux."));
-+  cmd_xen_hypervisor = grub_register_command ("xen_hypervisor", grub_cmd_xen,
-+					      0, N_("Load Linux."));
-   cmd_initrd = grub_register_command ("initrd", grub_cmd_initrd,
- 				      0, N_("Load initrd."));
-   cmd_module = grub_register_command ("module", grub_cmd_module,
- 				      0, N_("Load module."));
-+  cmd_xen_module = grub_register_command ("xen_module", grub_cmd_module,
-+				      0, N_("Load module."));
-   my_mod = mod;
- }
+@@ -5141,30 +5139,18 @@ verbatim as the @dfn{kernel command-line}. Any other binaries must be
+ reloaded after using this command.
+ @end deffn
  
-@@ -709,4 +714,6 @@ GRUB_MOD_FINI (xen)
-   grub_unregister_command (cmd_initrd);
-   grub_unregister_command (cmd_multiboot);
-   grub_unregister_command (cmd_module);
-+  grub_unregister_command (cmd_xen_module);
-+  grub_unregister_command (cmd_xen_hypervisor);
- }
+-@node xen_linux
+-@subsection xen_linux
++@node xen_module
++@subsection xen_module
+ 
+-@deffn Command xen_linux file [arguments]
+-Load a dom0 kernel image for xen hypervisor at the booting process of xen.
++@deffn Command xen_module [--nounzip] file [arguments]
++Load a module for xen hypervisor at the booting process of xen.
+ The rest of the line is passed verbatim as the module command line.
++Each module will be identified by the order in which the modules are added.
++The 1st module: dom0 kernel image
++The 2nd module: dom0 ramdisk
++All subsequent modules: UNKNOW
+ @end deffn
+ 
+-@node xen_initrd
+-@subsection xen_initrd
+-
+-@deffn Command xen_initrd file
+-Load a initrd image for dom0 kernel at the booting process of xen.
+-@end deffn
+-
+-@node xen_xsm
+-@subsection xen_xsm
+-
+-@deffn Command xen_xsm file
+-Load a xen security module for xen hypervisor at the booting process of xen.
+-See @uref{http://wiki.xen.org/wiki/XSM} for more detail.
+-@end deffn
+-
+-
+ @node Networking commands
+ @section The list of networking commands
+ 
 -- 
 2.5.0
 
