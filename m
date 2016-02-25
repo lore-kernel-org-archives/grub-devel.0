@@ -1,66 +1,72 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aYzs2-0001xJ-ST
-	for mharc-grub-devel@gnu.org; Thu, 25 Feb 2016 12:38:34 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:56448)
+	id 1aZ0jY-0002x9-As
+	for mharc-grub-devel@gnu.org; Thu, 25 Feb 2016 13:33:52 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:47476)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1aYzrz-0001tR-9i
-	for grub-devel@gnu.org; Thu, 25 Feb 2016 12:38:32 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1aZ0jV-0002w1-Jv
+	for grub-devel@gnu.org; Thu, 25 Feb 2016 13:33:50 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1aYzrw-0001Ls-4T
-	for grub-devel@gnu.org; Thu, 25 Feb 2016 12:38:31 -0500
-Received: from mail-lf0-x229.google.com ([2a00:1450:4010:c07::229]:33589)
+	(envelope-from <arvidjaar@gmail.com>) id 1aZ0jQ-0000sK-E7
+	for grub-devel@gnu.org; Thu, 25 Feb 2016 13:33:49 -0500
+Received: from mail-lb0-x232.google.com ([2a00:1450:4010:c04::232]:35435)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1aYzrv-0001Ln-SF
-	for grub-devel@gnu.org; Thu, 25 Feb 2016 12:38:28 -0500
-Received: by mail-lf0-x229.google.com with SMTP id m1so38062056lfg.0
-	for <grub-devel@gnu.org>; Thu, 25 Feb 2016 09:38:27 -0800 (PST)
+	(envelope-from <arvidjaar@gmail.com>) id 1aZ0jQ-0000sD-1J
+	for grub-devel@gnu.org; Thu, 25 Feb 2016 13:33:44 -0500
+Received: by mail-lb0-x232.google.com with SMTP id bc4so33969934lbc.2
+	for <grub-devel@gnu.org>; Thu, 25 Feb 2016 10:33:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=subject:to:references:cc:from:message-id:date:user-agent
 	:mime-version:in-reply-to:content-type:content-transfer-encoding;
-	bh=0w8lKCocHfzMpkZaErbDjdUL7OtyIln/LmhnUM2yKM4=;
-	b=z5bAaNiOeGMibFuZOHTCHJGDqgwxCpk/NbZL5GCRfHCmEmp61dImU0cS8Mo6WQayRW
-	+CrmGL67IP3q53mwgDDp5y+pk2noaHtZa1OJKpWX8M9bvVNbXWBe5YaGLTBO76wE2Ptt
-	g/fr8YK9k4zJnseFgquwuhqdmQL+KarL6/KETut4lOWAtO/XCNCl7crpjjSw5sI4++qA
-	DLKUQ9UX8aZEeLP/7YydR2VhCVHl4tyQnOZeoVrk9qMq4uAri3JMfwhh2MNNk9ggTcr1
-	k4BdOra1di/ZCzYGULRIGc8HSq5hDmX5mUTFrr4xi7fZGqAw+sn+Y9XCBXCI/wy5Ta/K
-	6jUA==
+	bh=ctcEdGXQlgRy2EFEaYUrNbIU1/FSR/2IXWiTxAZFp94=;
+	b=hWfA7LWMJ5d0oZ1m+CZQbSh255Rft55icwBIy8c2wLjsfHoRAh0CzRT+SLTS7/egPG
+	WVpEJb5QNg7zB3dNMINLyDK8UafwyWX3awnYKqvzeiLFHWFADQhgwwNQiZwPWKfiVuhU
+	4BBjrowO5sC2baPMJMMDLqoEMNgEHqI1c9K2XwEqQTQsaOyemPMhUKxlrzi49DgTMU7v
+	cnTRj9gcsMxzhYucyuX/k7exFJ5NZDc/M89jdLPTLKCvTK4QoFtCJdXJ+smmI2MUe95E
+	hHtNdqTxwIA4xmgomVPrPwokJQkbEQuMpPf9EMekDXmF34Vw5KCb46H1cHtbdVZsW+L1
+	HCWQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20130820;
 	h=x-gm-message-state:subject:to:references:cc:from:message-id:date
 	:user-agent:mime-version:in-reply-to:content-type
 	:content-transfer-encoding;
-	bh=0w8lKCocHfzMpkZaErbDjdUL7OtyIln/LmhnUM2yKM4=;
-	b=IMBXOIe7h8fV1uTsgm6Qz+GGIpPqNe/kzBxJJh3h76rmnqQ/E4cNago8wt7dJb4LdA
-	ikGE04rBa1iEAp0DC8OEOouTOgY5p2jt8/mYxiAX86IfH8pyv9pIf+TZiP2JSP6HcVwV
-	0x8fPFDfB2yHr7Ju7tJiePQui41M5R1dnQSJo/6CuuUfjdlvYUM8UQUwnxrdGKaYXnZz
-	5jzv+K5T87qekLMGuBfW71ne9OdbdZZr4eDv8hvkOpLpt1SNzb+aPKxF9mrgJ27wm2bB
-	g8FbEnefmZu95DH77zArOmgVyR7C4/BOmAs4sfv2EJjCt9kLwsevzk3eprmo1pMQXQZK
-	4Qrg==
-X-Gm-Message-State: AG10YOTXWPBy6x8IpYVCcENS4zmOWc2lgSLk76Srx8gEGPp2CSVvYnGZUirLTbtAbyoZig==
-X-Received: by 10.25.151.149 with SMTP id z143mr14793435lfd.72.1456421906954; 
-	Thu, 25 Feb 2016 09:38:26 -0800 (PST)
+	bh=ctcEdGXQlgRy2EFEaYUrNbIU1/FSR/2IXWiTxAZFp94=;
+	b=MJxfPFeWOy6grFP1Y0JFUNOCgulEUvVrQZddxMorehF90NKq5ZGTwSaN2ZUqjGhCDl
+	w27KroKM84w4hPWj56Sfc5fXxoJ9fgphtAXwfbQlQlZ2+yas1HB8sBHVGwPIRiXolWT5
+	FGCWHglvduN90c+jGv6K7W4nEHjkmlEnFoKxnYv0WZLZvxPM85Pj5BU2bgI/np/nn1Bq
+	y/Pw344tWSqmE3/w/x2LUMVVDVI2CavgkI3us+FAvz0SQX60GrsCSO+XMerqZsnM82ky
+	KpRaVSMPzRLJI+pcsIB1nwc223mcoqjInS/rxoPdLGaQlXXxCzQmqzW5gzS+Yq2uFFK6
+	pwnQ==
+X-Gm-Message-State: AG10YORZpQBHcUjT7HRyWc3zieBHfNWNJ9Xxrh43yIKYYgdVWD+cmLPPT40a1teNqcCOFQ==
+X-Received: by 10.112.63.231 with SMTP id j7mr719436lbs.52.1456425223088;
+	Thu, 25 Feb 2016 10:33:43 -0800 (PST)
 Received: from [192.168.1.41] (ppp109-252-76-159.pppoe.spdop.ru.
-	[109.252.76.159])
-	by smtp.gmail.com with ESMTPSA id i66sm1297771lfg.4.2016.02.25.09.38.25
+	[109.252.76.159]) by smtp.gmail.com with ESMTPSA id
+	z194sm1322411lfd.20.2016.02.25.10.33.40
 	(version=TLSv1/SSLv3 cipher=OTHER);
-	Thu, 25 Feb 2016 09:38:26 -0800 (PST)
-Subject: Re: [PATCH v4 02/11] xen: avoid memleaks on error
+	Thu, 25 Feb 2016 10:33:42 -0800 (PST)
+Subject: Re: [PATCH v4 10/11] xen: modify page table construction
 To: The development of GNU GRUB <grub-devel@gnu.org>,
-	Juergen Gross <jgross@suse.com>
+	Daniel Kiper <daniel.kiper@oracle.com>
 References: <1456120999-5639-1-git-send-email-jgross@suse.com>
-	<1456120999-5639-3-git-send-email-jgross@suse.com>
-	<20160222082432.GM3482@olila.local.net-space.pl>
+	<1456120999-5639-11-git-send-email-jgross@suse.com>
+	<20160222091748.GO3482@olila.local.net-space.pl>
+	<56CAD4E0.80304@suse.com>
+	<20160222121858.GQ3482@olila.local.net-space.pl>
+	<56CAFF66.1080709@suse.com>
+	<20160222124805.GS3482@olila.local.net-space.pl>
+	<56CB09AE.3040301@suse.com>
 From: Andrei Borzenkov <arvidjaar@gmail.com>
-Message-ID: <56CF3C10.40005@gmail.com>
-Date: Thu, 25 Feb 2016 20:38:24 +0300
+X-Enigmail-Draft-Status: N1110
+Message-ID: <56CF4903.6020304@gmail.com>
+Date: Thu, 25 Feb 2016 21:33:39 +0300
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
 	Thunderbird/38.5.1
 MIME-Version: 1.0
-In-Reply-To: <20160222082432.GM3482@olila.local.net-space.pl>
+In-Reply-To: <56CB09AE.3040301@suse.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2a00:1450:4010:c07::229
+X-Received-From: 2a00:1450:4010:c04::232
 Cc: phcoder@gmail.com, mchang@suse.com, xen-devel@lists.xen.org
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
@@ -74,28 +80,78 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 25 Feb 2016 17:38:32 -0000
+X-List-Received-Date: Thu, 25 Feb 2016 18:33:50 -0000
 
-22.02.2016 11:24, Daniel Kiper пишет:
+22.02.2016 16:14, Juergen Gross пишет:
+> On 22/02/16 13:48, Daniel Kiper wrote:
+>> On Mon, Feb 22, 2016 at 01:30:30PM +0100, Juergen Gross wrote:
+>>> On 22/02/16 13:18, Daniel Kiper wrote:
+>>>> On Mon, Feb 22, 2016 at 10:29:04AM +0100, Juergen Gross wrote:
+>>>>> On 22/02/16 10:17, Daniel Kiper wrote:
+>>>>>> On Mon, Feb 22, 2016 at 07:03:18AM +0100, Juergen Gross wrote:
+>>>>>>> diff --git a/grub-core/lib/xen/relocator.c b/grub-core/lib/xen/relocator.c
+>>>>>>> index 8f427d3..a05b253 100644
+>>>>>>> --- a/grub-core/lib/xen/relocator.c
+>>>>>>> +++ b/grub-core/lib/xen/relocator.c
+>>>>>>> @@ -29,6 +29,11 @@
+>>>>>>>
+>>>>>>>  typedef grub_addr_t grub_xen_reg_t;
+>>>>>>>
+>>>>>>> +struct grub_relocator_xen_paging_area {
+>>>>>>> +  grub_xen_reg_t start;
+>>>>>>> +  grub_xen_reg_t size;
+>>>>>>> +};
+>>>>>>> +
+>>>>>>
+>>>>>> ... this should have GRUB_PACKED because compiler may
+>>>>>> add padding to align size member.
+>>>>>
+>>>>> Why would the compiler add padding to a structure containing two items
+>>>>> of the same type? I don't think the C standard would allow this.
+>>>>>
+>>>>> grub_xen_reg_t is either unsigned (32 bit) or unsigned long (64 bit).
+>>>>> There is no way this could require any padding.
+>>>>
+>>>> You are right but we should add this here just in case.
+>>>
+>>> Sorry, I don't think this makes any sense. The C standard is very clear
+>>> in this case: a type requiring a special alignment has always a length
+>>> being a multiple of that alignment. Otherwise arrays wouldn't work.
+>>
+>> Sorry, I am not sure what do you mean by that.
 > 
-> Are you sure that grub_errno is always set to GRUB_ERR_NONE
-> if any GRUB2 function finished successfully?
+> The size of any C type (no matter whether it is an integral type like
+> "int" or a structure) has always the same alignment restriction as the
+> type itself. So a type requiring 8 byte alignment will always have a
+> size of a multiple of 8 bytes. This is mandatory for arrays to work, as
+> otherwise either the elements wouldn't be placed consecutively in memory
+> or the alignment restrictions wouldn't be obeyed for all elements.
+> 
 
-grub_errno is reset by command parser before command execution (or after
-previous command finished actually). During command execution there is
-no guarantee that this happens; sometimes grub_errno is explicitly reset
-to suppress subsequent errors but in general errors are just passed through.
+I too not follow how it is relevant to this case. We talk about internal
+padding between structure members, not between array elements.
 
-> Maybe you should
-> set initialize grub_errno with GRUB_ERR_NONE at the beginning
-> of parse_xen_guest()?
+> For our case it means that two structure elements of the same type will
+> never require a padding between them, thus the annotation with "packed"
+> can't serve any purpose.
 > 
-> Daniel
+
+Well, I am not aware of any requirement. Compiler may add arbitrary
+padding between structure elements; it is only prohibited to add padding
+at the beginning. Sure, it would be unusual, but never say "never" ...
+also should Xen ever be ported to architecture where types are not
+self-aligned it will become an issue.
+
+>>
+>>> Adding GRUB_PACKED would make the code less clear IMO. Finding such a
+>>> qualifier in some code I want to modify would make me search for the
+>>> reason for it which isn't existing.
+>>
+>> If maintainers do not object I am not going to insist on that any longer.
 > 
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
-> 
+
+It seems inconsistent through the code, really. But I think in this case
+it should be packed. It does not look like it is performance critical
+and it ensures we always match assembler code.
 
 
