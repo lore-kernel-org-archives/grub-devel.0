@@ -1,32 +1,37 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aYpaL-00074f-0M
-	for mharc-grub-devel@gnu.org; Thu, 25 Feb 2016 01:39:37 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:34194)
+	id 1aYpaW-0007LC-5x
+	for mharc-grub-devel@gnu.org; Thu, 25 Feb 2016 01:39:48 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:34276)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <fu.wei@linaro.org>) id 1aYpaI-00073q-Nh
-	for grub-devel@gnu.org; Thu, 25 Feb 2016 01:39:35 -0500
+	(envelope-from <fu.wei@linaro.org>) id 1aYpaT-0007Hq-Kq
+	for grub-devel@gnu.org; Thu, 25 Feb 2016 01:39:46 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <fu.wei@linaro.org>) id 1aYpaF-0005u8-Ry
-	for grub-devel@gnu.org; Thu, 25 Feb 2016 01:39:34 -0500
-Received: from mx1.redhat.com ([209.132.183.28]:59727)
+	(envelope-from <fu.wei@linaro.org>) id 1aYpaO-0005wh-Qk
+	for grub-devel@gnu.org; Thu, 25 Feb 2016 01:39:45 -0500
+Received: from mx1.redhat.com ([209.132.183.28]:58048)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <fu.wei@linaro.org>) id 1aYpaF-0005u3-Lw
-	for grub-devel@gnu.org; Thu, 25 Feb 2016 01:39:31 -0500
+	(envelope-from <fu.wei@linaro.org>) id 1aYpaO-0005wb-M1
+	for grub-devel@gnu.org; Thu, 25 Feb 2016 01:39:40 -0500
 Received: from int-mx13.intmail.prod.int.phx2.redhat.com
 	(int-mx13.intmail.prod.int.phx2.redhat.com [10.5.11.26])
-	by mx1.redhat.com (Postfix) with ESMTPS id D7AA6341563;
-	Thu, 25 Feb 2016 06:39:30 +0000 (UTC)
+	by mx1.redhat.com (Postfix) with ESMTPS id 382D0627CB;
+	Thu, 25 Feb 2016 06:39:40 +0000 (UTC)
 Received: from magi-f22.redhat.com (vpn1-5-16.pek2.redhat.com [10.72.5.16])
 	by int-mx13.intmail.prod.int.phx2.redhat.com (8.14.4/8.14.4) with ESMTP
-	id u1P6dK9u029254; Thu, 25 Feb 2016 01:39:22 -0500
+	id u1P6dK9v029254; Thu, 25 Feb 2016 01:39:31 -0500
 From: fu.wei@linaro.org
 To: grub-devel@gnu.org, arvidjaar@gmail.com, phcoder@gmail.com
-Subject: [PATCH v2 1/4] arm64: add "--nounzip" option support in xen_module
-	command
-Date: Thu, 25 Feb 2016 14:39:12 +0800
-Message-Id: <1456382355-24614-2-git-send-email-fu.wei@linaro.org>
+Subject: [PATCH v2 2/4] * util/grub.d/20_linux_xen.in: Add xen_boot command
+	support
+Date: Thu, 25 Feb 2016 14:39:13 +0800
+Message-Id: <1456382355-24614-3-git-send-email-fu.wei@linaro.org>
+In-Reply-To: <1456382355-24614-2-git-send-email-fu.wei@linaro.org>
+References: <1456382355-24614-2-git-send-email-fu.wei@linaro.org>
 X-Scanned-By: MIMEDefang 2.68 on 10.5.11.26
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
+X-Greylist: Sender IP whitelisted, not delayed by milter-greylist-4.5.16
+	(mx1.redhat.com [10.5.110.38]);
+	Thu, 25 Feb 2016 06:39:40 +0000 (UTC)
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 X-Received-From: 209.132.183.28
 Cc: xen-devel@lists.xensource.com, Ian.Campbell@citrix.com, jcm@redhat.com,
 	julien.grall@linaro.org, leif.lindholm@linaro.org,
@@ -43,61 +48,67 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 25 Feb 2016 06:39:35 -0000
+X-List-Received-Date: Thu, 25 Feb 2016 06:39:46 -0000
 
 From: Fu Wei <fu.wei@linaro.org>
 
-This patch adds "--nounzip" option support in order to
-be compatible with the module command of i386, then we can
-simplify grub-mkconfig support code.
+This patch adds the support of xen_boot command:
+    xen_hypervisor
+    xen_module
+
+Also add a new "feature_xen_boot" to indicate this grub support
+xen_boot command.
 
 Signed-off-by: Fu Wei <fu.wei@linaro.org>
 ---
- grub-core/loader/arm64/xen_boot.c | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+ grub-core/normal/main.c     |  2 +-
+ util/grub.d/20_linux_xen.in | 13 ++++++++++---
+ 2 files changed, 11 insertions(+), 4 deletions(-)
 
-diff --git a/grub-core/loader/arm64/xen_boot.c b/grub-core/loader/arm64/xen_boot.c
-index 8ae43d7..d63e631 100644
---- a/grub-core/loader/arm64/xen_boot.c
-+++ b/grub-core/loader/arm64/xen_boot.c
-@@ -20,6 +20,7 @@
- #include <grub/charset.h>
- #include <grub/command.h>
- #include <grub/err.h>
-+#include <grub/env.h>
- #include <grub/file.h>
- #include <grub/fdt.h>
- #include <grub/list.h>
-@@ -379,6 +380,20 @@ grub_cmd_xen_module (grub_command_t cmd __attribute__((unused)),
+diff --git a/grub-core/normal/main.c b/grub-core/normal/main.c
+index 78a70a8..3402a05 100644
+--- a/grub-core/normal/main.c
++++ b/grub-core/normal/main.c
+@@ -488,7 +488,7 @@ static const char *features[] = {
+   "feature_chainloader_bpb", "feature_ntldr", "feature_platform_search_hint",
+   "feature_default_font_path", "feature_all_video_module",
+   "feature_menuentry_id", "feature_menuentry_options", "feature_200_final",
+-  "feature_nativedisk_cmd", "feature_timeout_style"
++  "feature_nativedisk_cmd", "feature_timeout_style", "feature_xen_boot"
+ };
  
-   struct xen_boot_binary *module = NULL;
-   grub_file_t file = 0;
-+  int nounzip = 0;
-+
-+  if (!argc)
-+    {
-+      grub_error (GRUB_ERR_BAD_ARGUMENT, N_("filename expected"));
-+      goto fail;
-+    }
-+
-+  if (grub_strcmp (argv[0], "--nounzip") == 0)
-+    {
-+      argv++;
-+      argc--;
-+      nounzip = 1;
-+    }
- 
-   if (!argc)
-     {
-@@ -403,6 +418,8 @@ grub_cmd_xen_module (grub_command_t cmd __attribute__((unused)),
- 
-   grub_dprintf ("xen_loader", "Init module and node info\n");
- 
-+  if (nounzip)
-+    grub_file_filter_disable_compression ();
-   file = grub_file_open (argv[0]);
-   if (!file)
-     goto fail;
+ GRUB_MOD_INIT(normal)
+diff --git a/util/grub.d/20_linux_xen.in b/util/grub.d/20_linux_xen.in
+index 46045db..998ac21 100644
+--- a/util/grub.d/20_linux_xen.in
++++ b/util/grub.d/20_linux_xen.in
+@@ -122,16 +122,23 @@ linux_entry ()
+         else
+             xen_rm_opts="no-real-mode edd=off"
+         fi
+-	multiboot	${rel_xen_dirname}/${xen_basename} placeholder ${xen_args} \${xen_rm_opts}
++        if [ "x\$feature_xen_boot" != xy ]; then
++            xen_loader="multiboot"
++            module_loader="module"
++        else
++            xen_loader="xen_hypervisor"
++            module_loader="xen_module"
++        fi
++	\${xen_loader}	${rel_xen_dirname}/${xen_basename} placeholder ${xen_args} \${xen_rm_opts}
+ 	echo	'$(echo "$lmessage" | grub_quote)'
+-	module	${rel_dirname}/${basename} placeholder root=${linux_root_device_thisversion} ro ${args}
++	\${module_loader}	${rel_dirname}/${basename} placeholder root=${linux_root_device_thisversion} ro ${args}
+ EOF
+   if test -n "${initrd}" ; then
+     # TRANSLATORS: ramdisk isn't identifier. Should be translated.
+     message="$(gettext_printf "Loading initial ramdisk ...")"
+     sed "s/^/$submenu_indentation/" << EOF
+ 	echo	'$(echo "$message" | grub_quote)'
+-	module	--nounzip   ${rel_dirname}/${initrd}
++	\${module_loader} --nounzip	${rel_dirname}/${initrd}
+ EOF
+   fi
+   sed "s/^/$submenu_indentation/" << EOF
 -- 
 2.5.0
 
