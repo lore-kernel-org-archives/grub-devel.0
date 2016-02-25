@@ -1,67 +1,67 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aZBRb-0002Pm-Nl
-	for mharc-grub-devel@gnu.org; Fri, 26 Feb 2016 01:00:03 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:36730)
+	id 1aZCrv-00038k-NC
+	for mharc-grub-devel@gnu.org; Fri, 26 Feb 2016 02:31:19 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:37869)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <fu.wei@linaro.org>) id 1aZBRY-0002O8-Kt
-	for grub-devel@gnu.org; Fri, 26 Feb 2016 01:00:01 -0500
+	(envelope-from <cardoe@cardoe.com>) id 1aZ4NL-0001a4-T8
+	for grub-devel@gnu.org; Thu, 25 Feb 2016 17:27:12 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <fu.wei@linaro.org>) id 1aZBRW-0006Ha-PP
-	for grub-devel@gnu.org; Fri, 26 Feb 2016 01:00:00 -0500
-Received: from mail-oi0-x233.google.com ([2607:f8b0:4003:c06::233]:35083)
+	(envelope-from <cardoe@cardoe.com>) id 1aZ4NJ-00046X-0J
+	for grub-devel@gnu.org; Thu, 25 Feb 2016 17:27:11 -0500
+Received: from mail-yw0-x243.google.com ([2607:f8b0:4002:c05::243]:35197)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <fu.wei@linaro.org>) id 1aZBRW-0006HU-GE
-	for grub-devel@gnu.org; Fri, 26 Feb 2016 00:59:58 -0500
-Received: by mail-oi0-x233.google.com with SMTP id x21so55698573oix.2
-	for <grub-devel@gnu.org>; Thu, 25 Feb 2016 21:59:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linaro.org; s=google;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:cc:content-type:content-transfer-encoding;
-	bh=CSImA/nzxZ5wjMWImWBWSTTL5swvAGggHbxNvYx62/M=;
-	b=FiT89NEyzK2M/PNG7yfWUF0KRnCvD6pCTT8UOHHS+wT6r106mzWttVlKO/skeEMsSX
-	dbTD9GTSUv4l4eQGBPWTK8c4YdGcXQAk9qEF5aV5qnGVCuRVU90lJfA1kzw5HgYUYveX
-	d+q8avWNwWuCfJsqoQWCJSCURosEzizFZ1om0=
+	(envelope-from <cardoe@cardoe.com>) id 1aZ4NI-00044k-RN
+	for grub-devel@gnu.org; Thu, 25 Feb 2016 17:27:08 -0500
+Received: by mail-yw0-x243.google.com with SMTP id u200so3194357ywf.2
+	for <grub-devel@gnu.org>; Thu, 25 Feb 2016 14:27:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cardoe.com; s=google;
+	h=subject:to:references:cc:from:message-id:date:user-agent
+	:mime-version:in-reply-to:content-type;
+	bh=qgsR10hv2WUVv/JIGgzx4LPkqUrFKE7sc9qo7rI9OLM=;
+	b=LQcNEkx273yNu9agAFQvqp9Up87FnrpYF4wOh9x6Ms/9jl4OePEW9lCtcDMisyWGHU
+	Sd2ynx17EBClXi6uUsvbYrT+IpkXwN15ZxukNUqn7bUWLOGUFwNEhEyDe4krFi69/wz/
+	EuNpGLEQN80v3aCb1Y07ZrfjgvCtD6UtSrXlI=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20130820;
-	h=x-gm-message-state:mime-version:in-reply-to:references:date
-	:message-id:subject:from:to:cc:content-type
-	:content-transfer-encoding;
-	bh=CSImA/nzxZ5wjMWImWBWSTTL5swvAGggHbxNvYx62/M=;
-	b=ULAtGjGJ2Z8Zr9QUMpbZ0RwaEIqru+YjNrn0Rjwg3ThSlr9kb3CrbXWJm2eKpQ+RUg
-	WJfjZEgqTSwrzCVGnw87hVDmUdpMjJ34DtsK4SOdNEh52+KXvqyp9SHYcyqfiMPi68z3
-	a1H5jEpivzRchPFzs0YXtVmx+tTB2m5K3Hjex5r5YVU9c9UpTH/DsIqbRlOc7eEL7Z7M
-	j08Av2G4YWbo5ARheDfZkog12WcvT6dupsJGqhId9s9NZvUxU+PTEQ/43ie5lMl2KcbY
-	0vu6d2SqeH+rlTsopQkV5pmwjT2N2uAlEbeJV/s+v1RBZSAydpUI8metTycB23TKRZo1
-	cc+w==
-X-Gm-Message-State: AG10YOSgWaRcXQYVsrnbryF6ZKk72mzdctDFUioKghkQ90F1il2GWZB2H6XV5KUeG/x9E/g0jsWCXlSM0Mu4EGup
-MIME-Version: 1.0
-X-Received: by 10.202.49.138 with SMTP id x132mr39388554oix.106.1456466397901; 
-	Thu, 25 Feb 2016 21:59:57 -0800 (PST)
-Received: by 10.202.71.3 with HTTP; Thu, 25 Feb 2016 21:59:57 -0800 (PST)
-In-Reply-To: <B746781A-CAF2-44EA-A4FC-6EA962AD3172@gmail.com>
+	h=x-gm-message-state:subject:to:references:cc:from:message-id:date
+	:user-agent:mime-version:in-reply-to:content-type;
+	bh=qgsR10hv2WUVv/JIGgzx4LPkqUrFKE7sc9qo7rI9OLM=;
+	b=fuZw6KyGhkmQT4CGBeEUb51dtt4+K6q/aBU9ZTW5h/9a81A7JduaXNByRxagMDWfjf
+	5m4QbdFJ8pRKnfWaYVU3ztvurQzgHoPOD10mCZKVdWqdS//e7Ppx/d2ICRadUEiQeTbr
+	GzYGtUx5ik2EhcQPmYco+4/n6MnWcgI57xdpV9zx2w0Z8u1ves/SGfBSEbfiOAf/q60w
+	ZSSp9qiz8lnxvToLDWcGoUC2gWTgbYyrBGKtGtucL/+wwYRLFQfV/Sk4nt+Dy89nHn9g
+	T7wcavQ6T2D/ZrmMuOtvaiLGC3ToTYVV5+iFr1YA7FgQpv3rxWxG4gpLnd5yFFJjJSOi
+	iIBA==
+X-Gm-Message-State: AG10YOQDDagqyH/ygQlDD/KzJwcb3NPbR1e5lPoI3/clwHtutCSoplLNSUfEZXsFLtS/qA==
+X-Received: by 10.129.73.207 with SMTP id w198mr26870195ywa.223.1456439228129; 
+	Thu, 25 Feb 2016 14:27:08 -0800 (PST)
+Received: from doug-macbook.lan (c-68-34-224-206.hsd1.al.comcast.net.
+	[68.34.224.206]) by smtp.googlemail.com with ESMTPSA id
+	a65sm7631165ywg.38.2016.02.25.14.27.04
+	(version=TLSv1/SSLv3 cipher=OTHER);
+	Thu, 25 Feb 2016 14:27:05 -0800 (PST)
+Subject: Re: [Xen-devel] [PATCH v2 4/4] arm64: update the introduction of xen
+	boot commands in docs/grub.texi
+To: fu.wei@linaro.org, grub-devel@gnu.org, arvidjaar@gmail.com,
+	phcoder@gmail.com
 References: <1456382355-24614-2-git-send-email-fu.wei@linaro.org>
 	<1456382355-24614-5-git-send-email-fu.wei@linaro.org>
-	<56CF3B24.6030605@gmail.com>
-	<CADyBb7vaTc5dLvEsHi9-iK7mFRnKg5HL4YvdUzPp-ozXeFSXYA@mail.gmail.com>
-	<B746781A-CAF2-44EA-A4FC-6EA962AD3172@gmail.com>
-Date: Fri, 26 Feb 2016 13:59:57 +0800
-Message-ID: <CADyBb7sETqYE5xztcRHie_dpbQJGJHb95fRNvoM9DiZ214M6Ew@mail.gmail.com>
-Subject: Re: [PATCH v2 4/4] arm64: update the introduction of xen boot
-	commands in docs/grub.texi
-From: Fu Wei <fu.wei@linaro.org>
-To: Andrei Borzenkov <arvidjaar@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+From: Doug Goldstein <cardoe@cardoe.com>
+Message-ID: <56CF7FB3.8000901@cardoe.com>
+Date: Thu, 25 Feb 2016 16:26:59 -0600
+User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10.11; rv:38.0)
+	Gecko/20100101 Thunderbird/38.6.0
+MIME-Version: 1.0
+In-Reply-To: <1456382355-24614-5-git-send-email-fu.wei@linaro.org>
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="3FR089UA16SmLHdNcU14QEGnbpBCpfCUI"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2607:f8b0:4003:c06::233
-Cc: The development of GNU GRUB <grub-devel@gnu.org>,
-	"xen-devel@lists.xensource.com" <xen-devel@lists.xensource.com>,
-	Ian Campbell <Ian.Campbell@citrix.com>,
-	Vladimir Serbinenko <phcoder@gmail.com>,
-	Julien Grall <julien.grall@linaro.org>,
-	Leif Lindholm <leif.lindholm@linaro.org>,
-	Linaro UEFI Mailman List <linaro-uefi@lists.linaro.org>,
-	Jon Masters <jcm@redhat.com>
+X-Received-From: 2607:f8b0:4002:c05::243
+X-Mailman-Approved-At: Fri, 26 Feb 2016 02:31:17 -0500
+Cc: xen-devel@lists.xensource.com, Ian.Campbell@citrix.com, jcm@redhat.com,
+	julien.grall@linaro.org, leif.lindholm@linaro.org,
+	linaro-uefi@lists.linaro.org
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -74,173 +74,58 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 26 Feb 2016 06:00:02 -0000
+X-List-Received-Date: Thu, 25 Feb 2016 22:27:12 -0000
 
-Hi Andrei
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+--3FR089UA16SmLHdNcU14QEGnbpBCpfCUI
+Content-Type: text/plain; charset=windows-1252
+Content-Transfer-Encoding: quoted-printable
 
-On 26 February 2016 at 13:24, Andrei Borzenkov <arvidjaar@gmail.com> wrote:
->
->
-> =D0=9E=D1=82=D0=BF=D1=80=D0=B0=D0=B2=D0=BB=D0=B5=D0=BD=D0=BE =D1=81 iPhon=
-e
->
->> 26 =D1=84=D0=B5=D0=B2=D1=80. 2016 =D0=B3., =D0=B2 7:48, Fu Wei <fu.wei@l=
-inaro.org> =D0=BD=D0=B0=D0=BF=D0=B8=D1=81=D0=B0=D0=BB(=D0=B0):
->>
->> Hi Andrei
->>
->>> On 26 February 2016 at 01:34, Andrei Borzenkov <arvidjaar@gmail.com> wr=
-ote:
->>> 25.02.2016 09:39, fu.wei@linaro.org =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
->>>> From: Fu Wei <fu.wei@linaro.org>
->>>>
->>>> delete: xen_linux, xen_initrd, xen_xsm
->>>> add: xen_module
->>>>
->>>> This update bases on
->>>>    commit 0edd750e50698854068358ea53528100a9192902
->>>>    Author: Vladimir Serbinenko <phcoder@gmail.com>
->>>>    Date:   Fri Jan 22 10:18:47 2016 +0100
->>>>
->>>>        xen_boot: Remove obsolete module type distinctions.
->>>>
->>>> Signed-off-by: Fu Wei <fu.wei@linaro.org>
->>>> ---
->>>> docs/grub.texi | 32 +++++++++-----------------------
->>>> 1 file changed, 9 insertions(+), 23 deletions(-)
->>>>
->>>> diff --git a/docs/grub.texi b/docs/grub.texi
->>>> index 82f6fa4..0f99c50 100644
->>>> --- a/docs/grub.texi
->>>> +++ b/docs/grub.texi
->>>> @@ -3861,9 +3861,7 @@ you forget a command, you can run the command @c=
-ommand{help}
->>>> * videoinfo::                   List available video modes
->>>> @comment * xen_*::              Xen boot commands
->>>> * xen_hypervisor::              Load xen hypervisor binary
->>>> -* xen_linux::                   Load dom0 kernel for xen hypervisor
->>>> -* xen_initrd::                  Load dom0 initrd for dom0 kernel
->>>> -* xen_xsm::                     Load xen security module for xen hype=
-rvisor
->>>> +* xen_module::                  Load xen modules for xen hypervisor
->>>> @end menu
->>>>
->>>>
->>>> @@ -5141,30 +5139,18 @@ verbatim as the @dfn{kernel command-line}. Any=
- other binaries must be
->>>> reloaded after using this command.
->>>> @end deffn
->>>>
->>>> -@node xen_linux
->>>> -@subsection xen_linux
->>>> +@node xen_module
->>>> +@subsection xen_module
->>>>
->>>> -@deffn Command xen_linux file [arguments]
->>>> -Load a dom0 kernel image for xen hypervisor at the booting process of=
- xen.
->>>> +@deffn Command xen_module [--nounzip] file [arguments]
->>>> +Load a module for xen hypervisor at the booting process of xen.
->>>> The rest of the line is passed verbatim as the module command line.
->>>> +Each module will be identified by the order in which the modules are =
-added.
->>>> +The 1st module: dom0 kernel image
->>>> +The 2nd module: dom0 ramdisk
->>>> +All subsequent modules: UNKNOW
->>>> @end deffn
->>>
->>> Hmm ... from previous discussion I gathered that Xen can detect module
->>> type. What if there is no initrd for dom0? How can subsequent modules b=
-e
->>
->> Now , Xen detect module type by the order. (at least on ARM64).
->> I think i386 is using Multiboot(2) protocol, so maybe this order is
->> nothing to do with i386.
->>
->
-> Then we have obvious problem with your XSM patch (http://savannah.gnu.org=
-/bugs/?43420) - XSM may land as the first module. That's actually something=
- to solve on Xen side I think. It's just that so far we had just kernel and=
- initrd, so that was non issue.
+On 2/25/16 12:39 AM, fu.wei@linaro.org wrote:
+> From: Fu Wei <fu.wei@linaro.org>
+> -@deffn Command xen_linux file [arguments]
+> -Load a dom0 kernel image for xen hypervisor at the booting process of =
+xen.
+> +@deffn Command xen_module [--nounzip] file [arguments]
+> +Load a module for xen hypervisor at the booting process of xen.
+>  The rest of the line is passed verbatim as the module command line.
+> +Each module will be identified by the order in which the modules are a=
+dded.
+> +The 1st module: dom0 kernel image
+> +The 2nd module: dom0 ramdisk
+> +All subsequent modules: UNKNOW
 
-Oh, did you mean Wei Liu's patch?
-
-I guess XSM may land as the third module (or the module after linux
-kernel, if you don't have initrd)
-
-Yes, agree. (That's actually something to solve on Xen side)
-
-I guess xen can get xsm from a special initrd. so for now there is not
-big problem on xsm.
-
-Please correct me if I misunderstand something. :-)
-
-Thanks!
-
-Back to this patch, is that OK for you, or any suggestion?  Thanks !
-
->
->
->> so maybe we can say:
->> -----------------------------
->> On ARM64, each module will be identified by the order in which the
->> modules are added.
->> The 1st module: dom0 kernel image
->> The 2nd module: dom0 ramdisk (optional)
->> All subsequent modules: UNKNOWN
->>
->> On i386,  the modules will be identified by Multiboot(2) protocol.
->> -----------------------------
->>
->> Is that better?  please correct me if I miss something.
->>
->>> loaded then?
->>>
->>>> -@node xen_initrd
->>>> -@subsection xen_initrd
->>>> -
->>>> -@deffn Command xen_initrd file
->>>> -Load a initrd image for dom0 kernel at the booting process of xen.
->>>> -@end deffn
->>>> -
->>>> -@node xen_xsm
->>>> -@subsection xen_xsm
->>>> -
->>>> -@deffn Command xen_xsm file
->>>> -Load a xen security module for xen hypervisor at the booting process =
-of xen.
->>>> -See @uref{http://wiki.xen.org/wiki/XSM} for more detail.
->>>> -@end deffn
->>>> -
->>>> -
->>>> @node Networking commands
->>>> @section The list of networking commands
->>
->>
->>
->> --
->> Best regards,
->>
->> Fu Wei
->> Software Engineer
->> Red Hat Software (Beijing) Co.,Ltd.Shanghai Branch
->> Ph: +86 21 61221326(direct)
->> Ph: +86 186 2020 4684 (mobile)
->> Room 1512, Regus One Corporate Avenue,Level 15,
->> One Corporate Avenue,222 Hubin Road,Huangpu District,
->> Shanghai,China 200021
-
-
+Missing an 'N' at the end there. Probably worth mentioning that the
+ramdisk is optional as well.
 
 --=20
-Best regards,
+Doug Goldstein
 
-Fu Wei
-Software Engineer
-Red Hat Software (Beijing) Co.,Ltd.Shanghai Branch
-Ph: +86 21 61221326(direct)
-Ph: +86 186 2020 4684 (mobile)
-Room 1512, Regus One Corporate Avenue,Level 15,
-One Corporate Avenue,222 Hubin Road,Huangpu District,
-Shanghai,China 200021
+
+--3FR089UA16SmLHdNcU14QEGnbpBCpfCUI
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG/MacGPG2 v2.0
+
+iQJ8BAEBCgBmBQJWz3+1XxSAAAAAAC4AKGlzc3Vlci1mcHJAbm90YXRpb25zLm9w
+ZW5wZ3AuZmlmdGhob3JzZW1hbi5uZXRBNTM5MEQ2RTNFMTkyNzlCNzVDMzIwOTVB
+MkJDMDNEQzg3RUQxQkQ0AAoJEKK8A9yH7RvU9JgP/2ea0HhtDZiSgg+WZi/Gf3NR
+zCtGTxvL9SVghOTwGkXEs3wmzxJRmCfPviagYSabDyQpG9bn902x1JxPHUMOeF0n
+bnlaOPvLYLpVufiyIq3xSm2foGqrrHUSLCrrfYNcy5335Sgi5z5ZQSWMx4WzclVN
+NVfFZDDJyjjcmSzIaijNspX2IehEt0gz5eoJO66MScwy++oM7GM8Ep/0/Bk2AoF4
+6PYS9DbewASb9+sM+cA91BCL1TSNmniSnKh5Hn5R+W+6hDCILdud2u0kSk18DzA0
+P4CgTjnEXrWJEZxhBaPbonIKjr6bgMcs0jrSIciar8+uj/MOMm3PeAvSj1ZFFhGw
+XP3IByUYoemcvRPp3K0x37QITRdHgqS4oTs7OqZW8RYZibPkvtYTgXmeS3XcUdvz
+1jHTyLOSIDXke9dfQUf+vgTRITTAhZnA+r50TkGht/yfC/lX+3n3uQUPb3rhocUg
+iV46XJlRpMFosGQIC3eeo6iU/asMmkBgXSEIJAJnEDRZOV6ZHJ/aFDuY3OWtaCW5
+G2bv2c4WshXOWyumQ4xPE/5hgtroURzPdaeyjAGu2PI6Puocx9C/iO8PBLZxzzfG
+bl9PHTM1XqI4ElBbMCRIUSYPN1QAlDjhCL8ragXt31hCKh2KU/6EcZntAvvc/cR6
+2j3EV+Tg5J2RCakC36Xj
+=RILT
+-----END PGP SIGNATURE-----
+
+--3FR089UA16SmLHdNcU14QEGnbpBCpfCUI--
 
