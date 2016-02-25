@@ -1,64 +1,35 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aYppX-00026B-MK
-	for mharc-grub-devel@gnu.org; Thu, 25 Feb 2016 01:55:19 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:38587)
+	id 1aYuB8-0001xs-AY
+	for mharc-grub-devel@gnu.org; Thu, 25 Feb 2016 06:33:54 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:58220)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <fu.wei@linaro.org>) id 1aYppW-00025y-3j
-	for grub-devel@gnu.org; Thu, 25 Feb 2016 01:55:18 -0500
+	(envelope-from <jgross@suse.com>) id 1aYuB4-0001ru-Ol
+	for grub-devel@gnu.org; Thu, 25 Feb 2016 06:33:52 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <fu.wei@linaro.org>) id 1aYppV-0001pd-Bb
-	for grub-devel@gnu.org; Thu, 25 Feb 2016 01:55:18 -0500
-Received: from mail-oi0-x22d.google.com ([2607:f8b0:4003:c06::22d]:35640)
+	(envelope-from <jgross@suse.com>) id 1aYuB2-0000E2-H5
+	for grub-devel@gnu.org; Thu, 25 Feb 2016 06:33:50 -0500
+Received: from mx2.suse.de ([195.135.220.15]:34214)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <fu.wei@linaro.org>) id 1aYppU-0001pP-UN
-	for grub-devel@gnu.org; Thu, 25 Feb 2016 01:55:17 -0500
-Received: by mail-oi0-x22d.google.com with SMTP id x21so33862185oix.2
-	for <grub-devel@gnu.org>; Wed, 24 Feb 2016 22:55:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linaro.org; s=google;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:cc:content-type:content-transfer-encoding;
-	bh=y6R7hInCYWGHjRcY/EYKzob9+D/U3o7OldUtvubv898=;
-	b=O30BURFhFB+wXKzmRTCJvzcJ6i4JU0EXlfcm9ZR+xm8Ti06LQLqCjhu47hfsxIi3BB
-	3Ox1UVsVyrEvbdV04ObjV2X/+rCfC3nWkp2P247hmKzHM05FbN4DBnDMdLvvf5qfahGU
-	BckjJ+cGjIOTvmcNCWs9OSYXb6TfLL0A9KvaA=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20130820;
-	h=x-gm-message-state:mime-version:in-reply-to:references:date
-	:message-id:subject:from:to:cc:content-type
-	:content-transfer-encoding;
-	bh=y6R7hInCYWGHjRcY/EYKzob9+D/U3o7OldUtvubv898=;
-	b=JaBfAXmMA3PZSNZBOYt6LY5eQI6n2665tlGtA95JWi75QAkGJHzHq0j2mX5ljx40ef
-	RhQrWHZtahZIx4U6VK018o+0jcp1Ftt2TzTj2mgkdjrT6/b54aiKPEX1I2je2srMzKn/
-	ppV0MCq0B9bpHQFSXshjuRLiC/zU962YZwX3/N6vz0ZIyl9oLe/k8I0tcf4qauQGr6OY
-	IQxVOL2wWgahHFzYcKr/ls/qXLcfyABUKyFs1OxDamoNvpk+avV23GxBYpDbkLL+eEb5
-	n/d0m6AxoDlFdRmYL2mPyZnpCFGP4oj+hYtSvnXOyWrDQcc7vQyAEIwz3hrbTvFqy6qJ
-	HUfg==
-X-Gm-Message-State: AG10YORgjxkSBvx/y+5HPaYu9X9bElvPnrq1P6nMJKjhifpgoyS//1n8y6A2ZKU9JM2KdWEB9rTBA/NoSe8W1VqN
-MIME-Version: 1.0
-X-Received: by 10.202.49.138 with SMTP id x132mr34951139oix.106.1456383316231; 
-	Wed, 24 Feb 2016 22:55:16 -0800 (PST)
-Received: by 10.202.71.3 with HTTP; Wed, 24 Feb 2016 22:55:16 -0800 (PST)
-In-Reply-To: <56CDF280.3040602@gmail.com>
-References: <1456336901-25708-1-git-send-email-fu.wei@linaro.org>
-	<1456336901-25708-2-git-send-email-fu.wei@linaro.org>
-	<56CDF280.3040602@gmail.com>
-Date: Thu, 25 Feb 2016 14:55:16 +0800
-Message-ID: <CADyBb7vQbG_xjH7ETwxzkv2wMe33MZuo9ioRp=56kRoimfFPuA@mail.gmail.com>
-Subject: Re: [PATCH 1/3] arm64: add grub_xen_boot env to indicate that we have
-	xen_* commands
-From: Fu Wei <fu.wei@linaro.org>
-To: Andrei Borzenkov <arvidjaar@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2607:f8b0:4003:c06::22d
-Cc: The development of GNU GRUB <grub-devel@gnu.org>,
-	xen-devel@lists.xensource.com, Ian Campbell <Ian.Campbell@citrix.com>,
-	Vladimir Serbinenko <phcoder@gmail.com>,
-	Julien Grall <julien.grall@linaro.org>,
-	Leif Lindholm <leif.lindholm@linaro.org>,
-	Linaro UEFI Mailman List <linaro-uefi@lists.linaro.org>,
-	Jon Masters <jcm@redhat.com>
+	(envelope-from <jgross@suse.com>) id 1aYuB1-0000DB-Uw
+	for grub-devel@gnu.org; Thu, 25 Feb 2016 06:33:48 -0500
+X-Virus-Scanned: by amavisd-new at test-mx.suse.de
+Received: from relay1.suse.de (charybdis-ext.suse.de [195.135.220.254])
+	by mx2.suse.de (Postfix) with ESMTP id 23633AD55;
+	Thu, 25 Feb 2016 11:33:47 +0000 (UTC)
+From: Juergen Gross <jgross@suse.com>
+To: grub-devel@gnu.org
+Subject: [PATCH v5 09/11] xen: add capability to load initrd outside of
+	initial mapping
+Date: Thu, 25 Feb 2016 12:33:35 +0100
+Message-Id: <1456400017-5789-10-git-send-email-jgross@suse.com>
+X-Mailer: git-send-email 2.6.2
+In-Reply-To: <1456400017-5789-1-git-send-email-jgross@suse.com>
+References: <1456400017-5789-1-git-send-email-jgross@suse.com>
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x (no
+	timestamps) [generic]
+X-Received-From: 195.135.220.15
+Cc: Juergen Gross <jgross@suse.com>, phcoder@gmail.com, daniel.kiper@oracle.com,
+	mchang@suse.com, xen-devel@lists.xen.org
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -71,70 +42,181 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 25 Feb 2016 06:55:18 -0000
+X-List-Received-Date: Thu, 25 Feb 2016 11:33:52 -0000
 
-Hi Andrei.
+Modern pvops linux kernels support an initrd not covered by the initial
+mapping. This capability is flagged by an elf-note.
 
-On 25 February 2016 at 02:12, Andrei Borzenkov <arvidjaar@gmail.com> wrote:
-> 24.02.2016 21:01, fu.wei@linaro.org =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
->> From: Fu Wei <fu.wei@linaro.org>
->>
->> Signed-off-by: Fu Wei <fu.wei@linaro.org>
->> ---
->>  grub-core/loader/arm64/xen_boot.c | 8 ++++++++
->>  1 file changed, 8 insertions(+)
->>
->> diff --git a/grub-core/loader/arm64/xen_boot.c b/grub-core/loader/arm64/=
-xen_boot.c
->> index 8ae43d7..ef03111 100644
->> --- a/grub-core/loader/arm64/xen_boot.c
->> +++ b/grub-core/loader/arm64/xen_boot.c
->> @@ -20,6 +20,7 @@
->>  #include <grub/charset.h>
->>  #include <grub/command.h>
->>  #include <grub/err.h>
->> +#include <grub/env.h>
->>  #include <grub/file.h>
->>  #include <grub/fdt.h>
->>  #include <grub/list.h>
->> @@ -490,10 +491,17 @@ GRUB_MOD_INIT (xen_boot)
->>      grub_register_command ("xen_module", grub_cmd_xen_module, 0,
->>                          N_("Load a xen module."));
->>    my_mod =3D mod;
->> +
->> +/* setup a env to indicate that
->> + * we have xen_* commands.
->> + */
->> +  grub_env_set ("grub_xen_boot", "y");
->> +  grub_env_export ("grub_xen_boot");
->>  }
->
-> Please define feature for it, see grub-core/normal/main.c.
+In case the elf-note is set by the kernel don't place the initrd into
+the initial mapping. This will allow to load larger initrds and/or
+support domains with larger memory, as the initial mapping is limited
+to 2GB and it is containing the p2m list.
 
-Thanks for your suggestion
+Signed-off-by: Juergen Gross <jgross@suse.com>
+---
+V5: let call grub_xen_alloc_final() all subfunctions unconditionally
+    and let them decide whether they need to do anything
+V4: rename grub_xen_alloc_end() to grub_xen_alloc_final()
+---
+ grub-core/loader/i386/xen.c        | 65 ++++++++++++++++++++++++++++++--------
+ grub-core/loader/i386/xen_fileXX.c |  3 ++
+ include/grub/xen_file.h            |  1 +
+ 3 files changed, 56 insertions(+), 13 deletions(-)
 
->
->>
->>  GRUB_MOD_FINI (xen_boot)
->>  {
->>    grub_unregister_command (cmd_xen_hypervisor);
->>    grub_unregister_command (cmd_xen_module);
->> +  grub_env_unset ("grub_xen_boot");
->>  }
->>
->
+diff --git a/grub-core/loader/i386/xen.c b/grub-core/loader/i386/xen.c
+index 2e12763..466f0c0 100644
+--- a/grub-core/loader/i386/xen.c
++++ b/grub-core/loader/i386/xen.c
+@@ -228,6 +228,9 @@ grub_xen_p2m_alloc (void)
+   grub_size_t p2msize;
+   grub_err_t err;
+ 
++  if (xen_state.virt_mfn_list)
++    return GRUB_ERR_NONE;
++
+   xen_state.state.mfn_list = xen_state.max_addr;
+   xen_state.next_start.mfn_list =
+     xen_state.max_addr + xen_state.xen_inf.virt_base;
+@@ -250,6 +253,9 @@ grub_xen_special_alloc (void)
+   grub_relocator_chunk_t ch;
+   grub_err_t err;
+ 
++  if (xen_state.virt_start_info)
++    return GRUB_ERR_NONE;
++
+   err = grub_relocator_alloc_chunk_addr (xen_state.relocator, &ch,
+ 					 xen_state.max_addr,
+ 					 sizeof (xen_state.next_start));
+@@ -281,6 +287,9 @@ grub_xen_pt_alloc (void)
+   grub_uint64_t nr_info_pages;
+   grub_uint64_t nr_pages, nr_pt_pages, nr_need_pages;
+ 
++  if (xen_state.virt_pgtable)
++    return GRUB_ERR_NONE;
++
+   xen_state.next_start.pt_base =
+     xen_state.max_addr + xen_state.xen_inf.virt_base;
+   xen_state.state.paging_start = xen_state.max_addr >> PAGE_SHIFT;
+@@ -320,6 +329,24 @@ grub_xen_pt_alloc (void)
+ }
+ 
+ static grub_err_t
++grub_xen_alloc_final (void)
++{
++  grub_err_t err;
++
++  err = grub_xen_p2m_alloc ();
++  if (err)
++    return err;
++  err = grub_xen_special_alloc ();
++  if (err)
++    return err;
++  err = grub_xen_pt_alloc ();
++  if (err)
++    return err;
++
++  return GRUB_ERR_NONE;
++}
++
++static grub_err_t
+ grub_xen_boot (void)
+ {
+   grub_err_t err;
+@@ -330,13 +357,7 @@ grub_xen_boot (void)
+   if (grub_xen_n_allocated_shared_pages)
+     return grub_error (GRUB_ERR_BUG, "active grants");
+ 
+-  err = grub_xen_p2m_alloc ();
+-  if (err)
+-    return err;
+-  err = grub_xen_special_alloc ();
+-  if (err)
+-    return err;
+-  err = grub_xen_pt_alloc ();
++  err = grub_xen_alloc_final ();
+   if (err)
+     return err;
+ 
+@@ -610,6 +631,13 @@ grub_cmd_initrd (grub_command_t cmd __attribute__ ((unused)),
+       goto fail;
+     }
+ 
++  if (xen_state.xen_inf.unmapped_initrd)
++    {
++      err = grub_xen_alloc_final ();
++      if (err)
++	goto fail;
++    }
++
+   if (grub_initrd_init (argc, argv, &initrd_ctx))
+     goto fail;
+ 
+@@ -627,14 +655,24 @@ grub_cmd_initrd (grub_command_t cmd __attribute__ ((unused)),
+ 	goto fail;
+     }
+ 
+-  xen_state.next_start.mod_start =
+-    xen_state.max_addr + xen_state.xen_inf.virt_base;
+-  xen_state.next_start.mod_len = size;
+-
+-  xen_state.max_addr = ALIGN_UP (xen_state.max_addr + size, PAGE_SIZE);
++  if (xen_state.xen_inf.unmapped_initrd)
++    {
++      xen_state.next_start.flags |= SIF_MOD_START_PFN;
++      xen_state.next_start.mod_start = xen_state.max_addr >> PAGE_SHIFT;
++      xen_state.next_start.mod_len = size;
++    }
++  else
++    {
++      xen_state.next_start.mod_start =
++	xen_state.max_addr + xen_state.xen_inf.virt_base;
++      xen_state.next_start.mod_len = size;
++    }
+ 
+   grub_dprintf ("xen", "Initrd, addr=0x%x, size=0x%x\n",
+-		(unsigned) xen_state.next_start.mod_start, (unsigned) size);
++		(unsigned) (xen_state.max_addr + xen_state.xen_inf.virt_base),
++		(unsigned) size);
++
++  xen_state.max_addr = ALIGN_UP (xen_state.max_addr + size, PAGE_SIZE);
+ 
+ fail:
+   grub_initrd_close (&initrd_ctx);
+@@ -686,6 +724,7 @@ grub_cmd_module (grub_command_t cmd __attribute__ ((unused)),
+ 
+   if (!xen_state.module_info_page)
+     {
++      xen_state.xen_inf.unmapped_initrd = 0;
+       xen_state.n_modules = 0;
+       xen_state.max_addr = ALIGN_UP (xen_state.max_addr, PAGE_SIZE);
+       xen_state.modules_target_start = xen_state.max_addr;
+diff --git a/grub-core/loader/i386/xen_fileXX.c b/grub-core/loader/i386/xen_fileXX.c
+index 03215ca..8751174 100644
+--- a/grub-core/loader/i386/xen_fileXX.c
++++ b/grub-core/loader/i386/xen_fileXX.c
+@@ -261,6 +261,9 @@ parse_note (grub_elf_t elf, struct grub_xen_file_info *xi,
+ 					  descsz == 2 ? 2 : 3) == 0)
+ 	    xi->arch = GRUB_XEN_FILE_I386;
+ 	  break;
++	case XEN_ELFNOTE_MOD_START_PFN:
++	  xi->unmapped_initrd = !!grub_le_to_cpu32(*(grub_uint32_t *) desc);
++	  break;
+ 	default:
+ 	  grub_dprintf ("xen", "unknown note type %d\n", nh->n_type);
+ 	  break;
+diff --git a/include/grub/xen_file.h b/include/grub/xen_file.h
+index 4b2ccba..ed749fa 100644
+--- a/include/grub/xen_file.h
++++ b/include/grub/xen_file.h
+@@ -36,6 +36,7 @@ struct grub_xen_file_info
+   int has_note;
+   int has_xen_guest;
+   int extended_cr3;
++  int unmapped_initrd;
+   enum
+   {
+     GRUB_XEN_FILE_I386 = 1,
+-- 
+2.6.2
 
-
-
---=20
-Best regards,
-
-Fu Wei
-Software Engineer
-Red Hat Software (Beijing) Co.,Ltd.Shanghai Branch
-Ph: +86 21 61221326(direct)
-Ph: +86 186 2020 4684 (mobile)
-Room 1512, Regus One Corporate Avenue,Level 15,
-One Corporate Avenue,222 Hubin Road,Huangpu District,
-Shanghai,China 200021
 
