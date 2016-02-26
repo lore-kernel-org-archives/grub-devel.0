@@ -1,68 +1,59 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aZGNM-0002sc-M1
-	for mharc-grub-devel@gnu.org; Fri, 26 Feb 2016 06:16:00 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:60305)
+	id 1aZIQn-0000GR-A6
+	for mharc-grub-devel@gnu.org; Fri, 26 Feb 2016 08:27:41 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:36337)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <fu.wei@linaro.org>) id 1aZGNG-0002qQ-4Y
-	for grub-devel@gnu.org; Fri, 26 Feb 2016 06:15:59 -0500
+	(envelope-from <phcoder@gmail.com>) id 1aZIQk-0000GC-4Z
+	for grub-devel@gnu.org; Fri, 26 Feb 2016 08:27:39 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <fu.wei@linaro.org>) id 1aZGNF-0001rh-0Z
-	for grub-devel@gnu.org; Fri, 26 Feb 2016 06:15:54 -0500
-Received: from mail-ob0-x22a.google.com ([2607:f8b0:4003:c01::22a]:35040)
+	(envelope-from <phcoder@gmail.com>) id 1aZIQi-00089g-Qf
+	for grub-devel@gnu.org; Fri, 26 Feb 2016 08:27:38 -0500
+Received: from mail-wm0-x234.google.com ([2a00:1450:400c:c09::234]:38256)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <fu.wei@linaro.org>) id 1aZGNE-0001rc-QD
-	for grub-devel@gnu.org; Fri, 26 Feb 2016 06:15:52 -0500
-Received: by mail-ob0-x22a.google.com with SMTP id dm2so74587877obb.2
-	for <grub-devel@gnu.org>; Fri, 26 Feb 2016 03:15:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linaro.org; s=google;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:cc:content-transfer-encoding;
-	bh=LhxEGRtQphyHp4otN64x+MWLJPTipgSUb+E4DUw/BdQ=;
-	b=e3TezeAXWEhTG30QJKAr9icSouvM9XMzd3MJXCBehg0H+vw+iI1KA+Fs3pKuhq/sAV
-	fEJ2YFnl+ibRaIb7odNS8189Vji5iP3WdlwdjWjkum9wMdZasuOxqR6jDWllWw2+lsQr
-	SN39cVE/++WmzsQakqxtlRfVqOCI+E+emPP5Q=
+	(envelope-from <phcoder@gmail.com>) id 1aZIQi-00089a-G6
+	for grub-devel@gnu.org; Fri, 26 Feb 2016 08:27:36 -0500
+Received: by mail-wm0-x234.google.com with SMTP id a4so69939934wme.1
+	for <grub-devel@gnu.org>; Fri, 26 Feb 2016 05:27:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=mime-version:references:in-reply-to:from:date:message-id:subject:to; 
+	bh=aRXHTde0Z7tXrBVAWkbdTzQyRN6NWFClUJWPrhrE0Ro=;
+	b=DMZ6pzdwd9g+0gwaCcQhiGeBTaNZRZtr8oCOvgaLQK45q3e6xmsJNGpocz7920qlpt
+	ENwqoQMkUUjR0d/fZKQfbYPDzBO9/3n3RwB2aXtlcXxKR/ou1n3PHaYIJffwqebaSMkw
+	ZtaWk5WNwKbuvKjcxhQQ/+F147dLSNN/yrvmZm0P1spLHFQFvMmiA+o58+nVXN86r3x2
+	08IGxcFP1PKjTE5HENNGD/jcA2ppyYEwSNSFBz28OSwCXyLrlacbnDrnC2vRrgSqDU94
+	k+SnNQz6yN21TMhpyarQUMq9EFOq3Tj74hEBoZATySmVpGQF/1LMHQd3yC1TRf6y4BL/
+	XhcA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20130820;
-	h=x-gm-message-state:mime-version:in-reply-to:references:date
-	:message-id:subject:from:to:cc:content-transfer-encoding;
-	bh=LhxEGRtQphyHp4otN64x+MWLJPTipgSUb+E4DUw/BdQ=;
-	b=fQFIUPmDyycT0zb/qEYNlOzq+rHdNSlHlJ5AIPw5DmH4i4X63osE5MnO0pvt8qnNPf
-	osI19e+NCHly2pQi3Cy+Bu9GqLR0HF53OiOE/VGZR1pJMhbI+z1MP/4JghnbNVkWlPLb
-	U1mA4e+rGt75xddmR9TQI5ZlFMAAc+L3gqYrMmm8MVQJ+rkmobnHJ2WDCP56VQZGA/B/
-	FSC23GyAqBLkMY9maCRnPsjDMkk9KXkn8ShuM4cGwhdK1XdzKT/4f4S8DQQJg9YO2uAJ
-	bIuYHFGmeyyGnTevpQNmoNZjp0TokhFryXSCfsAhTNhhK1zM8HtYSw0Mph53G1kd2ILv
-	OLZQ==
-X-Gm-Message-State: AD7BkJIzI1ryOUiqaS8QAHGolDlRybVqjHk9/3ZFTidT1kUI6XI7rdPFJvLEb69iRK9XVAayr684z/PRST9J6293
+	h=x-gm-message-state:mime-version:references:in-reply-to:from:date
+	:message-id:subject:to;
+	bh=aRXHTde0Z7tXrBVAWkbdTzQyRN6NWFClUJWPrhrE0Ro=;
+	b=huc5iWbufypqSK2C6ObU1qOWTgpCyVq0NDGUovc8oKizX1RtBtCGJFSHp3I30DxLJf
+	M5tZK6nBJSNdB1xxs5CEmFiswcqy+9zHWUczVRkoddm8fK4CLnjz8YWZydanfP+n3eBs
+	Y7DYFnswMe4bYkwXn2Ym1bIEl7PQH/rbZ4LjbC0OB95ZZHhaNx2RX1tLirIc1QRDrnqW
+	k3sUr9tyYzOKPN0Lv7+MLbzc0VhJNIftmzii8KtNyDnNO8NwESnv0G7EKm5fag8vzkK0
+	ZaoFNdKGParkhFQhmcNEbPlrYlA5AbxzDupeu3YrJpgqwBYB05Educ3VlVLzGHUL5bW9
+	386w==
+X-Gm-Message-State: AD7BkJI1K22nJW9Vwzn8vpMU7J7EKe6/8ffOkWnbr1H1OLws75azzmqCXROleDd0jfz5jju812mXyLaq1+ffbg==
+X-Received: by 10.194.121.136 with SMTP id lk8mr1950464wjb.92.1456493255433;
+	Fri, 26 Feb 2016 05:27:35 -0800 (PST)
 MIME-Version: 1.0
-X-Received: by 10.60.155.97 with SMTP id vv1mr670438oeb.60.1456485352370; Fri,
-	26 Feb 2016 03:15:52 -0800 (PST)
-Received: by 10.202.71.3 with HTTP; Fri, 26 Feb 2016 03:15:52 -0800 (PST)
-In-Reply-To: <CAA91j0VgEP+gp53AUP9ypUArAbF4BogwUEBFHWPC6JpjG-y72w@mail.gmail.com>
-References: <1456382355-24614-2-git-send-email-fu.wei@linaro.org>
-	<1456382355-24614-5-git-send-email-fu.wei@linaro.org>
-	<56CF3B24.6030605@gmail.com>
-	<CADyBb7vaTc5dLvEsHi9-iK7mFRnKg5HL4YvdUzPp-ozXeFSXYA@mail.gmail.com>
-	<B746781A-CAF2-44EA-A4FC-6EA962AD3172@gmail.com>
-	<CADyBb7sETqYE5xztcRHie_dpbQJGJHb95fRNvoM9DiZ214M6Ew@mail.gmail.com>
-	<CAA91j0VgEP+gp53AUP9ypUArAbF4BogwUEBFHWPC6JpjG-y72w@mail.gmail.com>
-Date: Fri, 26 Feb 2016 19:15:52 +0800
-Message-ID: <CADyBb7tcxoPuS7oRo5KFYewQQ04pmV=cBkNPZs-9fqV3h8F7=w@mail.gmail.com>
-Subject: Re: [PATCH v2 4/4] arm64: update the introduction of xen boot
-	commands in docs/grub.texi
-From: Fu Wei <fu.wei@linaro.org>
-To: Andrei Borzenkov <arvidjaar@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+References: <1455898714-25127-1-git-send-email-leif.lindholm@linaro.org>
+	<1455898714-25127-2-git-send-email-leif.lindholm@linaro.org>
+	<56CABF64.7020003@gmail.com> <20160222140255.GO1159@bivouac.eciton.net>
+	<56CB3DB9.4050102@gmail.com> <20160224115921.GU1159@bivouac.eciton.net>
+	<CAA91j0XqTGQ1jGB7AhJ7GKyn2EumdzYR+-SBty+uF3wz+oCj8Q@mail.gmail.com>
+	<20160224135738.GV1159@bivouac.eciton.net> <56CDEB27.6060606@gmail.com>
+	<56CDFEB2.5010104@gmail.com>
+In-Reply-To: <56CDFEB2.5010104@gmail.com>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+Date: Fri, 26 Feb 2016 13:27:25 +0000
+Message-ID: <CAEaD8JPZv1mj7wV14zW0uNR_=8CrrrDgYnY0uzwxcNXRZ9s+AQ@mail.gmail.com>
+Subject: Re: [PATCH 1/2] disk: Add support for device-specific malloc function
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: multipart/alternative; boundary=089e01227f421ba248052cac43ce
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2607:f8b0:4003:c01::22a
-Cc: The development of GNU GRUB <grub-devel@gnu.org>,
-	"xen-devel@lists.xensource.com" <xen-devel@lists.xensource.com>,
-	Ian Campbell <Ian.Campbell@citrix.com>,
-	Vladimir Serbinenko <phcoder@gmail.com>,
-	Julien Grall <julien.grall@linaro.org>,
-	Leif Lindholm <leif.lindholm@linaro.org>,
-	Linaro UEFI Mailman List <linaro-uefi@lists.linaro.org>,
-	Jon Masters <jcm@redhat.com>
+X-Received-From: 2a00:1450:400c:c09::234
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -75,79 +66,178 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 26 Feb 2016 11:15:59 -0000
+X-List-Received-Date: Fri, 26 Feb 2016 13:27:39 -0000
 
-Hi Andrei,
+--089e01227f421ba248052cac43ce
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-On 26 February 2016 at 18:50, Andrei Borzenkov <arvidjaar@gmail.com> wrote:
-> On Fri, Feb 26, 2016 at 8:59 AM, Fu Wei <fu.wei@linaro.org> wrote:
->>>>>> +@subsection xen_module
->>>>>>
->>>>>> -@deffn Command xen_linux file [arguments]
->>>>>> -Load a dom0 kernel image for xen hypervisor at the booting process =
-of xen.
->>>>>> +@deffn Command xen_module [--nounzip] file [arguments]
->>>>>> +Load a module for xen hypervisor at the booting process of xen.
->>>>>> The rest of the line is passed verbatim as the module command line.
->>>>>> +Each module will be identified by the order in which the modules ar=
-e added.
->>>>>> +The 1st module: dom0 kernel image
->>>>>> +The 2nd module: dom0 ramdisk
->>>>>> +All subsequent modules: UNKNOW
->>>>>> @end deffn
->>>>>
->>>>> Hmm ... from previous discussion I gathered that Xen can detect modul=
-e
->>>>> type. What if there is no initrd for dom0? How can subsequent modules=
- be
->>>>
->>>> Now , Xen detect module type by the order. (at least on ARM64).
->>>> I think i386 is using Multiboot(2) protocol, so maybe this order is
->>>> nothing to do with i386.
->>>>
->>>
->>> Then we have obvious problem with your XSM patch (http://savannah.gnu.o=
-rg/bugs/?43420) - XSM may land as the first module. That's actually somethi=
-ng to solve on Xen side I think. It's just that so far we had just kernel a=
-nd initrd, so that was non issue.
->>
->> Oh, did you mean Wei Liu's patch?
->>
->> I guess XSM may land as the third module (or the module after linux
->> kernel, if you don't have initrd)
->>
->> Yes, agree. (That's actually something to solve on Xen side)
->>
->> I guess xen can get xsm from a special initrd. so for now there is not
->> big problem on xsm.
->>
->> Please correct me if I misunderstand something. :-)
->>
->> Thanks!
->>
->> Back to this patch, is that OK for you, or any suggestion?  Thanks !
->>
+Andrei, your patch is pretty complicated and would be a subject to putting
+into next branch because of its breakage potential. Issue at hand affects
+x86 as well. Can we split the solution from radical rework of disk.c with
+optimisations?
+
+Le mer. 24 f=C3=A9vr. 2016 20:04, Andrei Borzenkov <arvidjaar@gmail.com> a
+=C3=A9crit :
+
+> 24.02.2016 20:40, Andrei Borzenkov =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
+> > 24.02.2016 16:57, Leif Lindholm =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
+> >> On Wed, Feb 24, 2016 at 03:09:13PM +0300, Andrei Borzenkov wrote:
+> >>>>> Could you test attached patch with your alignment fixes on top. Thi=
+s
+> >>>>> implements my idea of using shared buffers. Seems to work in naive
+> testing.
+> >>>>
+> >>>> Testing this with a grub-mkstandalone image, I get:
+> >>>>
+> >>>> kern/dl.c:556: flushing 0x10f1 bytes at 0x9ffb5ac20
+> >>>> kern/dl.c:649: module name: tar
+> >>>> kern/dl.c:650: init function: 0x9ffb5b220
+> >>>> kern/disk.c:217: Opening `memdisk'...
+> >>>> kern/fs.c:56: Detecting tarfs...
+> >>>>
+> >>>> And then spectacular crash in UEFI due to an EL2 translation fault.
+> >>>
+> >>> To be sure - is it with my patch alone or with your patches? If some
+> >>> more patches are used - could you send exact diff to trunk to avoid
+> >>> misunderstanding?
+> >>
+> >> Double checked with only your patch on top of
+> >> 1b782e902e69516f82158203674d4951a40c82d4 (previously running with
+> >> _only_ my alignment fixup in efidisk.c). Same behaviour.
+> >
+> > I cannot reproduce it on x86_64 (also with mm-debug enabled) and I do
+> > not know how to load standalone image on ppc; is it possible to use QEM=
+U
+> > to run ARM64 (I assume you have it)? If not what are options to test it=
+?
+> >
+> > Anyway, there was one problem I fixed later (although I did not get any
+> > issue before as well), I attach updated version. Thank you for testing!
+> >
 >
-> Yes, as this is dedicated Xen loader we should document this mandatory
-> order - first module must be kernel image, second module must be
-> initrd. I do not think we need to mention possibility to load more
-> than two modules until there is clear understanding how it can be done
-> without initrd.
+> I still cannot reproduce it with either patch version using current GIT
+> QEMU + binary QEMU_EFI.fd from
+>
+> http://snapshots.linaro.org/components/kernel/leg-virt-tianocore-edk2-ups=
+tream/554/QEMU-AARCH64/RELEASE_GCC49/QEMU_EFI.fd
+> ;
+> I run it as
+>
+> aarch64-softmmu/qemu-system-aarch64  -m 1024 -cpu cortex-a57 -M virt
+> -bios ~/vm/QEMU_EFI.fd -cdrom /tmp/grub.iso -serial stdio
+>
+> Where grub.iso is built
+>
+> pkgdatadir=3D$PWD ./grub-mkstandalone -d grub-core -O arm64-efi -o
+> /tmp/grub.efi
+> pkgdatadir=3D$PWD ./grub-mkrescue -d grub-core -o /tmp/grub.iso
+> /grub.efi=3D/tmp/grub.efi
+>
+> and I do
+>
+> chainloader /grub.efi
+> boot
+>
+> after that.
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
-Great thanks for your review, I have updated and sent the v3 patchset,
-Hope I understood your suggestion correctly, Please check.  :-)
+--089e01227f421ba248052cac43ce
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
+Andrei, your patch is pretty complicated and would be a subject to putting =
+into next branch because of its breakage potential. Issue at hand affects x=
+86 as well. Can we split the solution from radical rework of disk.c with op=
+timisations?<br><br><div class=3D"gmail_quote"><div dir=3D"ltr">Le mer. 24 =
+f=C3=A9vr. 2016 20:04, Andrei Borzenkov &lt;<a href=3D"mailto:arvidjaar@gma=
+il.com">arvidjaar@gmail.com</a>&gt; a =C3=A9crit=C2=A0:<br></div><blockquot=
+e class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc sol=
+id;padding-left:1ex">24.02.2016 20:40, Andrei Borzenkov =D0=BF=D0=B8=D1=88=
+=D0=B5=D1=82:<br>
+&gt; 24.02.2016 16:57, Leif Lindholm =D0=BF=D0=B8=D1=88=D0=B5=D1=82:<br>
+&gt;&gt; On Wed, Feb 24, 2016 at 03:09:13PM +0300, Andrei Borzenkov wrote:<=
+br>
+&gt;&gt;&gt;&gt;&gt; Could you test attached patch with your alignment fixe=
+s on top. This<br>
+&gt;&gt;&gt;&gt;&gt; implements my idea of using shared buffers. Seems to w=
+ork in naive testing.<br>
+&gt;&gt;&gt;&gt;<br>
+&gt;&gt;&gt;&gt; Testing this with a grub-mkstandalone image, I get:<br>
+&gt;&gt;&gt;&gt;<br>
+&gt;&gt;&gt;&gt; kern/dl.c:556: flushing 0x10f1 bytes at 0x9ffb5ac20<br>
+&gt;&gt;&gt;&gt; kern/dl.c:649: module name: tar<br>
+&gt;&gt;&gt;&gt; kern/dl.c:650: init function: 0x9ffb5b220<br>
+&gt;&gt;&gt;&gt; kern/disk.c:217: Opening `memdisk&#39;...<br>
+&gt;&gt;&gt;&gt; kern/fs.c:56: Detecting tarfs...<br>
+&gt;&gt;&gt;&gt;<br>
+&gt;&gt;&gt;&gt; And then spectacular crash in UEFI due to an EL2 translati=
+on fault.<br>
+&gt;&gt;&gt;<br>
+&gt;&gt;&gt; To be sure - is it with my patch alone or with your patches? I=
+f some<br>
+&gt;&gt;&gt; more patches are used - could you send exact diff to trunk to =
+avoid<br>
+&gt;&gt;&gt; misunderstanding?<br>
+&gt;&gt;<br>
+&gt;&gt; Double checked with only your patch on top of<br>
+&gt;&gt; 1b782e902e69516f82158203674d4951a40c82d4 (previously running with<=
+br>
+&gt;&gt; _only_ my alignment fixup in efidisk.c). Same behaviour.<br>
+&gt;<br>
+&gt; I cannot reproduce it on x86_64 (also with mm-debug enabled) and I do<=
+br>
+&gt; not know how to load standalone image on ppc; is it possible to use QE=
+MU<br>
+&gt; to run ARM64 (I assume you have it)? If not what are options to test i=
+t?<br>
+&gt;<br>
+&gt; Anyway, there was one problem I fixed later (although I did not get an=
+y<br>
+&gt; issue before as well), I attach updated version. Thank you for testing=
+!<br>
+&gt;<br>
+<br>
+I still cannot reproduce it with either patch version using current GIT<br>
+QEMU + binary QEMU_EFI.fd from<br>
+<a href=3D"http://snapshots.linaro.org/components/kernel/leg-virt-tianocore=
+-edk2-upstream/554/QEMU-AARCH64/RELEASE_GCC49/QEMU_EFI.fd" rel=3D"noreferre=
+r" target=3D"_blank">http://snapshots.linaro.org/components/kernel/leg-virt=
+-tianocore-edk2-upstream/554/QEMU-AARCH64/RELEASE_GCC49/QEMU_EFI.fd</a>;<br=
+>
+I run it as<br>
+<br>
+aarch64-softmmu/qemu-system-aarch64=C2=A0 -m 1024 -cpu cortex-a57 -M virt<b=
+r>
+-bios ~/vm/QEMU_EFI.fd -cdrom /tmp/grub.iso -serial stdio<br>
+<br>
+Where grub.iso is built<br>
+<br>
+pkgdatadir=3D$PWD ./grub-mkstandalone -d grub-core -O arm64-efi -o<br>
+/tmp/grub.efi<br>
+pkgdatadir=3D$PWD ./grub-mkrescue -d grub-core -o /tmp/grub.iso<br>
+/grub.efi=3D/tmp/grub.efi<br>
+<br>
+and I do<br>
+<br>
+chainloader /grub.efi<br>
+boot<br>
+<br>
+after that.<br>
+<br>
+_______________________________________________<br>
+Grub-devel mailing list<br>
+<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank">Grub-devel@gnu.org<=
+/a><br>
+<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
+rrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/grub-devel</=
+a><br>
+</blockquote></div>
 
-
---=20
-Best regards,
-
-Fu Wei
-Software Engineer
-Red Hat Software (Beijing) Co.,Ltd.Shanghai Branch
-Ph: +86 21 61221326(direct)
-Ph: +86 186 2020 4684 (mobile)
-Room 1512, Regus One Corporate Avenue,Level 15,
-One Corporate Avenue,222 Hubin Road,Huangpu District,
-Shanghai,China 200021
+--089e01227f421ba248052cac43ce--
 
