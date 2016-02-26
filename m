@@ -1,59 +1,57 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aZIQn-0000GR-A6
-	for mharc-grub-devel@gnu.org; Fri, 26 Feb 2016 08:27:41 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:36337)
+	id 1aZIeb-0003gi-Gm
+	for mharc-grub-devel@gnu.org; Fri, 26 Feb 2016 08:41:57 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:40431)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1aZIQk-0000GC-4Z
-	for grub-devel@gnu.org; Fri, 26 Feb 2016 08:27:39 -0500
+	(envelope-from <phcoder@gmail.com>) id 1aZIeY-0003g6-EA
+	for grub-devel@gnu.org; Fri, 26 Feb 2016 08:41:55 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1aZIQi-00089g-Qf
-	for grub-devel@gnu.org; Fri, 26 Feb 2016 08:27:38 -0500
-Received: from mail-wm0-x234.google.com ([2a00:1450:400c:c09::234]:38256)
+	(envelope-from <phcoder@gmail.com>) id 1aZIeW-0003T9-Tv
+	for grub-devel@gnu.org; Fri, 26 Feb 2016 08:41:54 -0500
+Received: from mail-wm0-x22c.google.com ([2a00:1450:400c:c09::22c]:37856)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1aZIQi-00089a-G6
-	for grub-devel@gnu.org; Fri, 26 Feb 2016 08:27:36 -0500
-Received: by mail-wm0-x234.google.com with SMTP id a4so69939934wme.1
-	for <grub-devel@gnu.org>; Fri, 26 Feb 2016 05:27:36 -0800 (PST)
+	(envelope-from <phcoder@gmail.com>) id 1aZIeW-0003T5-JU
+	for grub-devel@gnu.org; Fri, 26 Feb 2016 08:41:52 -0500
+Received: by mail-wm0-x22c.google.com with SMTP id g62so70699881wme.0
+	for <grub-devel@gnu.org>; Fri, 26 Feb 2016 05:41:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=mime-version:references:in-reply-to:from:date:message-id:subject:to; 
-	bh=aRXHTde0Z7tXrBVAWkbdTzQyRN6NWFClUJWPrhrE0Ro=;
-	b=DMZ6pzdwd9g+0gwaCcQhiGeBTaNZRZtr8oCOvgaLQK45q3e6xmsJNGpocz7920qlpt
-	ENwqoQMkUUjR0d/fZKQfbYPDzBO9/3n3RwB2aXtlcXxKR/ou1n3PHaYIJffwqebaSMkw
-	ZtaWk5WNwKbuvKjcxhQQ/+F147dLSNN/yrvmZm0P1spLHFQFvMmiA+o58+nVXN86r3x2
-	08IGxcFP1PKjTE5HENNGD/jcA2ppyYEwSNSFBz28OSwCXyLrlacbnDrnC2vRrgSqDU94
-	k+SnNQz6yN21TMhpyarQUMq9EFOq3Tj74hEBoZATySmVpGQF/1LMHQd3yC1TRf6y4BL/
-	XhcA==
+	bh=Yy8PKCtTYQOP4Wrz6lxKfyvbnXHrLkFe1Aor0DXO8nw=;
+	b=cciwCBM9FQxGbFhMeqveRnbE0L3YoVPaH23XZ3AWLNae1OVJ21IqOR9Xa4VaHvl6lB
+	fUpoRgHGdkxlyyIrQ3f9q6d33xR2YesY8cIT+QnBXXAkAlDKNXibrcfwsih7SoF5W1wn
+	zIpN5bYFY7cM1bUcvpaplwOBaxnRDwUGHrNILK0O2mHH2frmYwYO2+wZvIkZQTyAxU5L
+	S93Ae0v0kGpzeTMSmxIA3QnhRRztQwPvhHxiXsjbPdq69tUGgh3prNs5EfS6bgMpgN6N
+	vJAIhljkSkXaINXIRqXT+3PEL1KERUuj7iqRuox6bddkFEJDMt2zKr4U7UcqqBTUtm7S
+	0N3Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20130820;
 	h=x-gm-message-state:mime-version:references:in-reply-to:from:date
 	:message-id:subject:to;
-	bh=aRXHTde0Z7tXrBVAWkbdTzQyRN6NWFClUJWPrhrE0Ro=;
-	b=huc5iWbufypqSK2C6ObU1qOWTgpCyVq0NDGUovc8oKizX1RtBtCGJFSHp3I30DxLJf
-	M5tZK6nBJSNdB1xxs5CEmFiswcqy+9zHWUczVRkoddm8fK4CLnjz8YWZydanfP+n3eBs
-	Y7DYFnswMe4bYkwXn2Ym1bIEl7PQH/rbZ4LjbC0OB95ZZHhaNx2RX1tLirIc1QRDrnqW
-	k3sUr9tyYzOKPN0Lv7+MLbzc0VhJNIftmzii8KtNyDnNO8NwESnv0G7EKm5fag8vzkK0
-	ZaoFNdKGParkhFQhmcNEbPlrYlA5AbxzDupeu3YrJpgqwBYB05Educ3VlVLzGHUL5bW9
-	386w==
-X-Gm-Message-State: AD7BkJI1K22nJW9Vwzn8vpMU7J7EKe6/8ffOkWnbr1H1OLws75azzmqCXROleDd0jfz5jju812mXyLaq1+ffbg==
-X-Received: by 10.194.121.136 with SMTP id lk8mr1950464wjb.92.1456493255433;
-	Fri, 26 Feb 2016 05:27:35 -0800 (PST)
+	bh=Yy8PKCtTYQOP4Wrz6lxKfyvbnXHrLkFe1Aor0DXO8nw=;
+	b=KAnxMe4bAFZqhz4ZgZrolbpr+j8KQhjuH2gnL0NWSKxWGiUVjB4gLHl1KoutBXhfEn
+	/XoijiQjnwRmoMuL0F8FzPIRAPCCLxtYec0OH1JQ9QNY5ydwk1pEO4hyyBX13Ux4WEIV
+	GGQ+jF42q8qhChOA9icHAVBSDkvstIgh5b7di7dlvBXSvZ2juTvGAxRmTXFk6hQQ9xJD
+	oJ9hjq6XGkX5rYLR4ehRCLXLQqt+mnUxgmmPCRNB/5SpBKYV07eyJf57L175TIXR98S9
+	sJUu+Sf/ZGdjPTbw6cCWwMv14bp8efVOvvzMT5M+Yd8eJAO5IGc3M7Juo33wHSMaGhm2
+	A9mQ==
+X-Gm-Message-State: AD7BkJIl7KEA5S4Jq+WiD4cFrwKwByZeRjt5Kb4BIK0z0G3r+MKxzmpNralkpkvAFIqsfUUbPJhLqBZ+sHLzlg==
+X-Received: by 10.28.227.134 with SMTP id a128mr3477001wmh.67.1456494111670;
+	Fri, 26 Feb 2016 05:41:51 -0800 (PST)
 MIME-Version: 1.0
-References: <1455898714-25127-1-git-send-email-leif.lindholm@linaro.org>
-	<1455898714-25127-2-git-send-email-leif.lindholm@linaro.org>
-	<56CABF64.7020003@gmail.com> <20160222140255.GO1159@bivouac.eciton.net>
-	<56CB3DB9.4050102@gmail.com> <20160224115921.GU1159@bivouac.eciton.net>
-	<CAA91j0XqTGQ1jGB7AhJ7GKyn2EumdzYR+-SBty+uF3wz+oCj8Q@mail.gmail.com>
-	<20160224135738.GV1159@bivouac.eciton.net> <56CDEB27.6060606@gmail.com>
-	<56CDFEB2.5010104@gmail.com>
-In-Reply-To: <56CDFEB2.5010104@gmail.com>
+References: <1454691380-8296-1-git-send-email-arvidjaar@gmail.com>
+	<56BDEC31.30409@gmail.com>
+	<CAA91j0W7ADgXRpc=1FC-ibR3a6uGfLCSnjWMJNA-Z4sF9aVOoQ@mail.gmail.com>
+	<56BDF101.80003@gmail.com> <56BEC202.2010100@gmail.com>
+In-Reply-To: <56BEC202.2010100@gmail.com>
 From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Fri, 26 Feb 2016 13:27:25 +0000
-Message-ID: <CAEaD8JPZv1mj7wV14zW0uNR_=8CrrrDgYnY0uzwxcNXRZ9s+AQ@mail.gmail.com>
-Subject: Re: [PATCH 1/2] disk: Add support for device-specific malloc function
+Date: Fri, 26 Feb 2016 13:41:42 +0000
+Message-ID: <CAEaD8JMtmBUZ6q54bBXKtYJM1rkkCH1quhce+jo-SiBYt0GJFA@mail.gmail.com>
+Subject: Re: [PATCH] efidisk: prevent errors from diskfilter scan of removable
+	drives
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary=089e01227f421ba248052cac43ce
+Content-Type: multipart/alternative; boundary=001a114b1cd024c7e0052cac7663
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2a00:1450:400c:c09::234
+X-Received-From: 2a00:1450:400c:c09::22c
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -66,80 +64,60 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 26 Feb 2016 13:27:39 -0000
+X-List-Received-Date: Fri, 26 Feb 2016 13:41:55 -0000
 
---089e01227f421ba248052cac43ce
+--001a114b1cd024c7e0052cac7663
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-Andrei, your patch is pretty complicated and would be a subject to putting
-into next branch because of its breakage potential. Issue at hand affects
-x86 as well. Can we split the solution from radical rework of disk.c with
-optimisations?
+Go ahead
 
-Le mer. 24 f=C3=A9vr. 2016 20:04, Andrei Borzenkov <arvidjaar@gmail.com> a
+Le sam. 13 f=C3=A9vr. 2016 06:41, Andrei Borzenkov <arvidjaar@gmail.com> a
 =C3=A9crit :
 
-> 24.02.2016 20:40, Andrei Borzenkov =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
-> > 24.02.2016 16:57, Leif Lindholm =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
-> >> On Wed, Feb 24, 2016 at 03:09:13PM +0300, Andrei Borzenkov wrote:
-> >>>>> Could you test attached patch with your alignment fixes on top. Thi=
-s
-> >>>>> implements my idea of using shared buffers. Seems to work in naive
-> testing.
+> 12.02.2016 17:49, Vladimir '=CF=86-coder/phcoder' Serbinenko =D0=BF=D0=B8=
+=D1=88=D0=B5=D1=82:
+> > On 12.02.2016 15:38, Andrei Borzenkov wrote:
+> >> On Fri, Feb 12, 2016 at 5:29 PM, Vladimir '=CF=86-coder/phcoder' Serbi=
+nenko
+> >> <phcoder@gmail.com> wrote:
+> >>> On 05.02.2016 17:56, Andrei Borzenkov wrote:
+> >>>> Map EFI_NO_MEDIA to GRUB_ERR_OUT_OF_RANGE that is ignored by
+> diskfilter. This
+> >>>> actually matches pretty close (we obviously attempt to read outside
+> of media)
+> >>>> and avoids adding more error codes.
 > >>>>
-> >>>> Testing this with a grub-mkstandalone image, I get:
+> >>>> This affects only internally initiated scans. If read/write from
+> removable is
+> >>>> explicitly requested, we still return an error and text explanation
+> is more
+> >>>> clear for user than generic error.
 > >>>>
-> >>>> kern/dl.c:556: flushing 0x10f1 bytes at 0x9ffb5ac20
-> >>>> kern/dl.c:649: module name: tar
-> >>>> kern/dl.c:650: init function: 0x9ffb5b220
-> >>>> kern/disk.c:217: Opening `memdisk'...
-> >>>> kern/fs.c:56: Detecting tarfs...
+> >>>> Reported and tested by Andreas Loew <Andreas.Loew@gmx.net>
 > >>>>
-> >>>> And then spectacular crash in UEFI due to an EL2 translation fault.
-> >>>
-> >>> To be sure - is it with my patch alone or with your patches? If some
-> >>> more patches are used - could you send exact diff to trunk to avoid
-> >>> misunderstanding?
+> >>> I feel like we should be fixing diskfilter. Consider another case: de=
+ad
+> >>> disk dangling on cable and returning mostly I/O errors
 > >>
-> >> Double checked with only your patch on top of
-> >> 1b782e902e69516f82158203674d4951a40c82d4 (previously running with
-> >> _only_ my alignment fixup in efidisk.c). Same behaviour.
-> >
-> > I cannot reproduce it on x86_64 (also with mm-debug enabled) and I do
-> > not know how to load standalone image on ppc; is it possible to use QEM=
-U
-> > to run ARM64 (I assume you have it)? If not what are options to test it=
-?
-> >
-> > Anyway, there was one problem I fixed later (although I did not get any
-> > issue before as well), I attach updated version. Thank you for testing!
-> >
+> >> Could you explain what do you mean? Removable media detection remains
+> >> valid case and cannot be solved without low level driver cooperation
+> >> anyway. If you mean some ratelimiting, this probably has to go into
+> >> core, not in diskfilter, but it looks orthogonal to this patch.
+> >>
+> > I mean what if we have a legitimately bad disk unrelated to any
+> > diskfilter VGs. If diskfilter is unable to read from it, it should stil=
+l
+> > be able to assemble VGs and skip failed disk
 >
-> I still cannot reproduce it with either patch version using current GIT
-> QEMU + binary QEMU_EFI.fd from
 >
-> http://snapshots.linaro.org/components/kernel/leg-virt-tianocore-edk2-ups=
-tream/554/QEMU-AARCH64/RELEASE_GCC49/QEMU_EFI.fd
-> ;
-> I run it as
+> There is probably misunderstanding. There is no problem assembling VGs;
+> diskfilter prints error and continues. The purpose of this patch is to
+> suppress error print when there is no error (media not present is not an
+> error when we scan for diskfilter devices).
 >
-> aarch64-softmmu/qemu-system-aarch64  -m 1024 -cpu cortex-a57 -M virt
-> -bios ~/vm/QEMU_EFI.fd -cdrom /tmp/grub.iso -serial stdio
->
-> Where grub.iso is built
->
-> pkgdatadir=3D$PWD ./grub-mkstandalone -d grub-core -O arm64-efi -o
-> /tmp/grub.efi
-> pkgdatadir=3D$PWD ./grub-mkrescue -d grub-core -o /tmp/grub.iso
-> /grub.efi=3D/tmp/grub.efi
->
-> and I do
->
-> chainloader /grub.efi
-> boot
->
-> after that.
+> This was not as cosmetic because on boot from within menu it would stop
+> telling user to press any key if there are removable devices.
 >
 > _______________________________________________
 > Grub-devel mailing list
@@ -147,88 +125,64 @@ tream/554/QEMU-AARCH64/RELEASE_GCC49/QEMU_EFI.fd
 > https://lists.gnu.org/mailman/listinfo/grub-devel
 >
 
---089e01227f421ba248052cac43ce
+--001a114b1cd024c7e0052cac7663
 Content-Type: text/html; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-Andrei, your patch is pretty complicated and would be a subject to putting =
-into next branch because of its breakage potential. Issue at hand affects x=
-86 as well. Can we split the solution from radical rework of disk.c with op=
-timisations?<br><br><div class=3D"gmail_quote"><div dir=3D"ltr">Le mer. 24 =
-f=C3=A9vr. 2016 20:04, Andrei Borzenkov &lt;<a href=3D"mailto:arvidjaar@gma=
-il.com">arvidjaar@gmail.com</a>&gt; a =C3=A9crit=C2=A0:<br></div><blockquot=
-e class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc sol=
-id;padding-left:1ex">24.02.2016 20:40, Andrei Borzenkov =D0=BF=D0=B8=D1=88=
-=D0=B5=D1=82:<br>
-&gt; 24.02.2016 16:57, Leif Lindholm =D0=BF=D0=B8=D1=88=D0=B5=D1=82:<br>
-&gt;&gt; On Wed, Feb 24, 2016 at 03:09:13PM +0300, Andrei Borzenkov wrote:<=
-br>
-&gt;&gt;&gt;&gt;&gt; Could you test attached patch with your alignment fixe=
-s on top. This<br>
-&gt;&gt;&gt;&gt;&gt; implements my idea of using shared buffers. Seems to w=
-ork in naive testing.<br>
+Go ahead<br><br><div class=3D"gmail_quote"><div dir=3D"ltr">Le sam. 13 f=C3=
+=A9vr. 2016 06:41, Andrei Borzenkov &lt;<a href=3D"mailto:arvidjaar@gmail.c=
+om">arvidjaar@gmail.com</a>&gt; a =C3=A9crit=C2=A0:<br></div><blockquote cl=
+ass=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;p=
+adding-left:1ex">12.02.2016 17:49, Vladimir &#39;=CF=86-coder/phcoder&#39; =
+Serbinenko =D0=BF=D0=B8=D1=88=D0=B5=D1=82:<br>
+&gt; On 12.02.2016 15:38, Andrei Borzenkov wrote:<br>
+&gt;&gt; On Fri, Feb 12, 2016 at 5:29 PM, Vladimir &#39;=CF=86-coder/phcode=
+r&#39; Serbinenko<br>
+&gt;&gt; &lt;<a href=3D"mailto:phcoder@gmail.com" target=3D"_blank">phcoder=
+@gmail.com</a>&gt; wrote:<br>
+&gt;&gt;&gt; On 05.02.2016 17:56, Andrei Borzenkov wrote:<br>
+&gt;&gt;&gt;&gt; Map EFI_NO_MEDIA to GRUB_ERR_OUT_OF_RANGE that is ignored =
+by diskfilter. This<br>
+&gt;&gt;&gt;&gt; actually matches pretty close (we obviously attempt to rea=
+d outside of media)<br>
+&gt;&gt;&gt;&gt; and avoids adding more error codes.<br>
 &gt;&gt;&gt;&gt;<br>
-&gt;&gt;&gt;&gt; Testing this with a grub-mkstandalone image, I get:<br>
+&gt;&gt;&gt;&gt; This affects only internally initiated scans. If read/writ=
+e from removable is<br>
+&gt;&gt;&gt;&gt; explicitly requested, we still return an error and text ex=
+planation is more<br>
+&gt;&gt;&gt;&gt; clear for user than generic error.<br>
 &gt;&gt;&gt;&gt;<br>
-&gt;&gt;&gt;&gt; kern/dl.c:556: flushing 0x10f1 bytes at 0x9ffb5ac20<br>
-&gt;&gt;&gt;&gt; kern/dl.c:649: module name: tar<br>
-&gt;&gt;&gt;&gt; kern/dl.c:650: init function: 0x9ffb5b220<br>
-&gt;&gt;&gt;&gt; kern/disk.c:217: Opening `memdisk&#39;...<br>
-&gt;&gt;&gt;&gt; kern/fs.c:56: Detecting tarfs...<br>
+&gt;&gt;&gt;&gt; Reported and tested by Andreas Loew &lt;<a href=3D"mailto:=
+Andreas.Loew@gmx.net" target=3D"_blank">Andreas.Loew@gmx.net</a>&gt;<br>
 &gt;&gt;&gt;&gt;<br>
-&gt;&gt;&gt;&gt; And then spectacular crash in UEFI due to an EL2 translati=
-on fault.<br>
-&gt;&gt;&gt;<br>
-&gt;&gt;&gt; To be sure - is it with my patch alone or with your patches? I=
-f some<br>
-&gt;&gt;&gt; more patches are used - could you send exact diff to trunk to =
-avoid<br>
-&gt;&gt;&gt; misunderstanding?<br>
+&gt;&gt;&gt; I feel like we should be fixing diskfilter. Consider another c=
+ase: dead<br>
+&gt;&gt;&gt; disk dangling on cable and returning mostly I/O errors<br>
 &gt;&gt;<br>
-&gt;&gt; Double checked with only your patch on top of<br>
-&gt;&gt; 1b782e902e69516f82158203674d4951a40c82d4 (previously running with<=
-br>
-&gt;&gt; _only_ my alignment fixup in efidisk.c). Same behaviour.<br>
-&gt;<br>
-&gt; I cannot reproduce it on x86_64 (also with mm-debug enabled) and I do<=
-br>
-&gt; not know how to load standalone image on ppc; is it possible to use QE=
-MU<br>
-&gt; to run ARM64 (I assume you have it)? If not what are options to test i=
-t?<br>
-&gt;<br>
-&gt; Anyway, there was one problem I fixed later (although I did not get an=
-y<br>
-&gt; issue before as well), I attach updated version. Thank you for testing=
-!<br>
-&gt;<br>
-<br>
-I still cannot reproduce it with either patch version using current GIT<br>
-QEMU + binary QEMU_EFI.fd from<br>
-<a href=3D"http://snapshots.linaro.org/components/kernel/leg-virt-tianocore=
--edk2-upstream/554/QEMU-AARCH64/RELEASE_GCC49/QEMU_EFI.fd" rel=3D"noreferre=
-r" target=3D"_blank">http://snapshots.linaro.org/components/kernel/leg-virt=
--tianocore-edk2-upstream/554/QEMU-AARCH64/RELEASE_GCC49/QEMU_EFI.fd</a>;<br=
+&gt;&gt; Could you explain what do you mean? Removable media detection rema=
+ins<br>
+&gt;&gt; valid case and cannot be solved without low level driver cooperati=
+on<br>
+&gt;&gt; anyway. If you mean some ratelimiting, this probably has to go int=
+o<br>
+&gt;&gt; core, not in diskfilter, but it looks orthogonal to this patch.<br=
 >
-I run it as<br>
+&gt;&gt;<br>
+&gt; I mean what if we have a legitimately bad disk unrelated to any<br>
+&gt; diskfilter VGs. If diskfilter is unable to read from it, it should sti=
+ll<br>
+&gt; be able to assemble VGs and skip failed disk<br>
 <br>
-aarch64-softmmu/qemu-system-aarch64=C2=A0 -m 1024 -cpu cortex-a57 -M virt<b=
-r>
--bios ~/vm/QEMU_EFI.fd -cdrom /tmp/grub.iso -serial stdio<br>
 <br>
-Where grub.iso is built<br>
+There is probably misunderstanding. There is no problem assembling VGs;<br>
+diskfilter prints error and continues. The purpose of this patch is to<br>
+suppress error print when there is no error (media not present is not an<br=
+>
+error when we scan for diskfilter devices).<br>
 <br>
-pkgdatadir=3D$PWD ./grub-mkstandalone -d grub-core -O arm64-efi -o<br>
-/tmp/grub.efi<br>
-pkgdatadir=3D$PWD ./grub-mkrescue -d grub-core -o /tmp/grub.iso<br>
-/grub.efi=3D/tmp/grub.efi<br>
-<br>
-and I do<br>
-<br>
-chainloader /grub.efi<br>
-boot<br>
-<br>
-after that.<br>
+This was not as cosmetic because on boot from within menu it would stop<br>
+telling user to press any key if there are removable devices.<br>
 <br>
 _______________________________________________<br>
 Grub-devel mailing list<br>
@@ -239,5 +193,5 @@ rrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/grub-devel</=
 a><br>
 </blockquote></div>
 
---089e01227f421ba248052cac43ce--
+--001a114b1cd024c7e0052cac7663--
 
