@@ -1,43 +1,64 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aZ6YJ-0007sh-V6
-	for mharc-grub-devel@gnu.org; Thu, 25 Feb 2016 19:46:39 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:35140)
+	id 1aZAKX-0000yv-2Y
+	for mharc-grub-devel@gnu.org; Thu, 25 Feb 2016 23:48:41 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:50779)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <dev@dettori.io>) id 1aZ6YH-0007s2-6G
-	for grub-devel@gnu.org; Thu, 25 Feb 2016 19:46:38 -0500
+	(envelope-from <fu.wei@linaro.org>) id 1aZAKT-0000w7-Sm
+	for grub-devel@gnu.org; Thu, 25 Feb 2016 23:48:38 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <dev@dettori.io>) id 1aZ6YD-0004yR-Ve
-	for grub-devel@gnu.org; Thu, 25 Feb 2016 19:46:37 -0500
-Received: from relay3-d.mail.gandi.net ([217.70.183.195]:59967)
+	(envelope-from <fu.wei@linaro.org>) id 1aZAKS-0004n5-Qp
+	for grub-devel@gnu.org; Thu, 25 Feb 2016 23:48:37 -0500
+Received: from mail-ob0-x233.google.com ([2607:f8b0:4003:c01::233]:35351)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <dev@dettori.io>) id 1aZ6YD-0004yL-LV
-	for grub-devel@gnu.org; Thu, 25 Feb 2016 19:46:33 -0500
-Received: from mfilter15-d.gandi.net (mfilter15-d.gandi.net [217.70.178.143])
-	by relay3-d.mail.gandi.net (Postfix) with ESMTP id 4B937A80C6
-	for <grub-devel@gnu.org>; Fri, 26 Feb 2016 01:46:31 +0100 (CET)
-X-Virus-Scanned: Debian amavisd-new at mfilter15-d.gandi.net
-Received: from relay3-d.mail.gandi.net ([IPv6:::ffff:217.70.183.195])
-	by mfilter15-d.gandi.net (mfilter15-d.gandi.net [::ffff:10.0.15.180])
-	(amavisd-new, port 10024)
-	with ESMTP id WXTgxFeAkqRh for <grub-devel@gnu.org>;
-	Fri, 26 Feb 2016 01:46:29 +0100 (CET)
-X-Originating-IP: 213.152.161.149
-Received: from [10.4.18.216] (unknown [213.152.161.149])
-	(Authenticated sender: dev@dettori.io)
-	by relay3-d.mail.gandi.net (Postfix) with ESMTPSA id 7FA41A80AA
-	for <grub-devel@gnu.org>; Fri, 26 Feb 2016 01:46:28 +0100 (CET)
-To: grub-devel@gnu.org
-From: Antonello Dettori <dev@dettori.io>
-Subject: [PATCH] coreboot: fix "make default_payload.elf"
-Message-ID: <56CFA06D.6050808@dettori.io>
-Date: Fri, 26 Feb 2016 00:46:37 +0000
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
-	Thunderbird/38.6.0
+	(envelope-from <fu.wei@linaro.org>) id 1aZAKS-0004mp-J7
+	for grub-devel@gnu.org; Thu, 25 Feb 2016 23:48:36 -0500
+Received: by mail-ob0-x233.google.com with SMTP id dm2so68299366obb.2
+	for <grub-devel@gnu.org>; Thu, 25 Feb 2016 20:48:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linaro.org; s=google;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:cc:content-type:content-transfer-encoding;
+	bh=QG7OIdb1wHUnsxA8HK3jUuFTWvxMEc5cWHmgWymJDsA=;
+	b=R8TnrPFiOXkZ4NwTfhA5sAWOetCA62aNwbatXr4kO4TqV6QG1OrBMXvoaAp/h00A4p
+	qpFp8SKJkTdpTEkwRcwZ2BOcY5raEWZag+ing3deW9wRzMIEnLa21Uy9etwZoPBPlf2b
+	nqUIOXbXrdIHjsEMbISSxQA7BmLcpfC/k4q8o=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20130820;
+	h=x-gm-message-state:mime-version:in-reply-to:references:date
+	:message-id:subject:from:to:cc:content-type
+	:content-transfer-encoding;
+	bh=QG7OIdb1wHUnsxA8HK3jUuFTWvxMEc5cWHmgWymJDsA=;
+	b=WccaNQElKPhLwwWz4HXA7UObJlYrVZSmTfStMIjXudDoN7THlO78yRr9rJ9o42uj4l
+	d2AkTjWpLGkchHQPltrBDf8aNjI4CKhYW/uLmXCLSmNTqLdanPd/qN9rrOEVh/z7nuaf
+	f0e3JjmROvKV5P9MsiCgLtkp1XWbJ+9ic5n/BEh9K8wA26AwFn4ZKMVrHGhhOC+Mh8oC
+	Ek06uZMHJsQJY3kdhaYMJ7OxEGejBT38/9awSzz7ndb8TZn8UQTES0g+9VoCeovKsHHw
+	aXgyHL85XVmrI8rjW4KdgVQ2wFPMIgualigtI/elmgGXAUsnnKVITBAG9HcrzrI6/rL8
+	UzjA==
+X-Gm-Message-State: AG10YOT34ioE+GrxhI5BsMnvRJI6qdqbrSDT99u6HVRRCstkfaSmcm41bMRxbjJ6FH/UbQhzCJA7bf1xhyfD0M4B
 MIME-Version: 1.0
-Content-Type: multipart/alternative;
-	boundary="------------080705080408040904070807"
+X-Received: by 10.182.81.9 with SMTP id v9mr39565806obx.44.1456462115756; Thu,
+	25 Feb 2016 20:48:35 -0800 (PST)
+Received: by 10.202.71.3 with HTTP; Thu, 25 Feb 2016 20:48:35 -0800 (PST)
+In-Reply-To: <56CF3B24.6030605@gmail.com>
+References: <1456382355-24614-2-git-send-email-fu.wei@linaro.org>
+	<1456382355-24614-5-git-send-email-fu.wei@linaro.org>
+	<56CF3B24.6030605@gmail.com>
+Date: Fri, 26 Feb 2016 12:48:35 +0800
+Message-ID: <CADyBb7vaTc5dLvEsHi9-iK7mFRnKg5HL4YvdUzPp-ozXeFSXYA@mail.gmail.com>
+Subject: Re: [PATCH v2 4/4] arm64: update the introduction of xen boot
+	commands in docs/grub.texi
+From: Fu Wei <fu.wei@linaro.org>
+To: Andrei Borzenkov <arvidjaar@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 217.70.183.195
+X-Received-From: 2607:f8b0:4003:c01::233
+Cc: The development of GNU GRUB <grub-devel@gnu.org>,
+	xen-devel@lists.xensource.com, Ian Campbell <Ian.Campbell@citrix.com>,
+	Vladimir Serbinenko <phcoder@gmail.com>,
+	Julien Grall <julien.grall@linaro.org>,
+	Leif Lindholm <leif.lindholm@linaro.org>,
+	Linaro UEFI Mailman List <linaro-uefi@lists.linaro.org>,
+	Jon Masters <jcm@redhat.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -50,99 +71,126 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 26 Feb 2016 00:46:38 -0000
+X-List-Received-Date: Fri, 26 Feb 2016 04:48:38 -0000
 
-This is a multi-part message in MIME format.
---------------080705080408040904070807
-Content-Type: text/plain; charset=utf-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Hi Andrei
 
-When building grub as a payload for coreboot the compiling stops at this 
-line:
-"rm: cannot remove 'default_payload.elf': No such file or directory" 
-(Full log <http://pastebin.com/vwjycq82>)
-It seems like it's trying to delete default_payload.elf before it is 
-even created without any apparent reason or explanation.
+On 26 February 2016 at 01:34, Andrei Borzenkov <arvidjaar@gmail.com> wrote:
+> 25.02.2016 09:39, fu.wei@linaro.org =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
+>> From: Fu Wei <fu.wei@linaro.org>
+>>
+>> delete: xen_linux, xen_initrd, xen_xsm
+>> add: xen_module
+>>
+>> This update bases on
+>>     commit 0edd750e50698854068358ea53528100a9192902
+>>     Author: Vladimir Serbinenko <phcoder@gmail.com>
+>>     Date:   Fri Jan 22 10:18:47 2016 +0100
+>>
+>>         xen_boot: Remove obsolete module type distinctions.
+>>
+>> Signed-off-by: Fu Wei <fu.wei@linaro.org>
+>> ---
+>>  docs/grub.texi | 32 +++++++++-----------------------
+>>  1 file changed, 9 insertions(+), 23 deletions(-)
+>>
+>> diff --git a/docs/grub.texi b/docs/grub.texi
+>> index 82f6fa4..0f99c50 100644
+>> --- a/docs/grub.texi
+>> +++ b/docs/grub.texi
+>> @@ -3861,9 +3861,7 @@ you forget a command, you can run the command @com=
+mand{help}
+>>  * videoinfo::                   List available video modes
+>>  @comment * xen_*::              Xen boot commands
+>>  * xen_hypervisor::              Load xen hypervisor binary
+>> -* xen_linux::                   Load dom0 kernel for xen hypervisor
+>> -* xen_initrd::                  Load dom0 initrd for dom0 kernel
+>> -* xen_xsm::                     Load xen security module for xen hyperv=
+isor
+>> +* xen_module::                  Load xen modules for xen hypervisor
+>>  @end menu
+>>
+>>
+>> @@ -5141,30 +5139,18 @@ verbatim as the @dfn{kernel command-line}. Any o=
+ther binaries must be
+>>  reloaded after using this command.
+>>  @end deffn
+>>
+>> -@node xen_linux
+>> -@subsection xen_linux
+>> +@node xen_module
+>> +@subsection xen_module
+>>
+>> -@deffn Command xen_linux file [arguments]
+>> -Load a dom0 kernel image for xen hypervisor at the booting process of x=
+en.
+>> +@deffn Command xen_module [--nounzip] file [arguments]
+>> +Load a module for xen hypervisor at the booting process of xen.
+>>  The rest of the line is passed verbatim as the module command line.
+>> +Each module will be identified by the order in which the modules are ad=
+ded.
+>> +The 1st module: dom0 kernel image
+>> +The 2nd module: dom0 ramdisk
+>> +All subsequent modules: UNKNOW
+>>  @end deffn
+>>
+>
+> Hmm ... from previous discussion I gathered that Xen can detect module
+> type. What if there is no initrd for dom0? How can subsequent modules be
 
-Tested, "make default_payload.elf" now works and the final executable 
-works as expected.
+Now , Xen detect module type by the order. (at least on ARM64).
+I think i386 is using Multiboot(2) protocol, so maybe this order is
+nothing to do with i386.
 
-Signed-off-by: Antonello Dettori <dev@dettori.io>
+so maybe we can say:
+-----------------------------
+On ARM64, each module will be identified by the order in which the
+modules are added.
+The 1st module: dom0 kernel image
+The 2nd module: dom0 ramdisk (optional)
+All subsequent modules: UNKNOWN
 
----
+On i386,  the modules will be identified by Multiboot(2) protocol.
+-----------------------------
 
-  Makefile.am | 1 -
-  1 file changed, 1 deletion(-)
+Is that better?  please correct me if I miss something.
 
-diff --git a/Makefile.am b/Makefile.am
-index 288e621..82154d8 100644
---- a/Makefile.am
-+++ b/Makefile.am
-@@ -410,7 +410,6 @@ bootcheck: $(BOOTCHECKS)
+> loaded then?
+>
+>> -@node xen_initrd
+>> -@subsection xen_initrd
+>> -
+>> -@deffn Command xen_initrd file
+>> -Load a initrd image for dom0 kernel at the booting process of xen.
+>> -@end deffn
+>> -
+>> -@node xen_xsm
+>> -@subsection xen_xsm
+>> -
+>> -@deffn Command xen_xsm file
+>> -Load a xen security module for xen hypervisor at the booting process of=
+ xen.
+>> -See @uref{http://wiki.xen.org/wiki/XSM} for more detail.
+>> -@end deffn
+>> -
+>> -
+>>  @node Networking commands
+>>  @section The list of networking commands
+>>
+>>
+>
 
-  if COND_i386_coreboot
-  default_payload.elf: grub-mkstandalone grub-mkimage FORCE
--    rm $@
-      pkgdatadir=. ./grub-mkstandalone --grub-mkimage=./grub-mkimage -O 
-i386-coreboot -o $@ --modules='ahci pata ehci uhci ohci usb_keyboard 
-usbms part_msdos ext2 fat at_keyboard part_gpt usbserial_usbdebug cbfs' 
---install-modules='ls linux search configfile normal cbtime cbls memrw 
-iorw minicmd lsmmap lspci halt reboot hexdump pcidump regexp setpci 
-lsacpi chain test serial multiboot cbmemc linux16 gzio echo help 
-syslinuxcfg xnu $(shell cat grub-core/fs.lst) password_pbkdf2 
-$(EXTRA_PAYLOAD_MODULES)' --fonts= --themes= --locales= -d grub-core/ 
-/boot/grub/grub.cfg=$(srcdir)/coreboot.cfg
-  endif
 
---------------080705080408040904070807
-Content-Type: text/html; charset=utf-8
-Content-Transfer-Encoding: 8bit
 
-<html>
-  <head>
+--=20
+Best regards,
 
-    <meta http-equiv="content-type" content="text/html; charset=utf-8">
-  </head>
-  <body bgcolor="#FFFFFF" text="#000000">
-    When building grub as a payload for coreboot the compiling stops at
-    this line:<br>
-    "rm: cannot remove 'default_payload.elf': No such file or directory"
-    (<a href="http://pastebin.com/vwjycq82">Full log</a>)<br>
-    It seems like it's trying to delete default_payload.elf before it is
-    even created without any apparent reason or explanation.<br>
-    <br>
-    Tested, "make default_payload.elf" now works and the final
-    executable works as expected.<br>
-    <br>
-    Signed-off-by: Antonello Dettori <a class="moz-txt-link-rfc2396E" href="mailto:dev@dettori.io">&lt;dev@dettori.io&gt;</a><br>
-    <br>
-    ---<br>
-    <br>
-     Makefile.am | 1 -<br>
-     1 file changed, 1 deletion(-)<br>
-    <br>
-    diff --git a/Makefile.am b/Makefile.am<br>
-    index 288e621..82154d8 100644<br>
-    --- a/Makefile.am<br>
-    +++ b/Makefile.am<br>
-    @@ -410,7 +410,6 @@ bootcheck: $(BOOTCHECKS)<br>
-     <br>
-     if COND_i386_coreboot<br>
-     default_payload.elf: grub-mkstandalone grub-mkimage FORCE<br>
-    -    rm $@<br>
-         pkgdatadir=. ./grub-mkstandalone --grub-mkimage=./grub-mkimage
-    -O i386-coreboot -o $@ --modules='ahci pata ehci uhci ohci
-    usb_keyboard usbms part_msdos ext2 fat at_keyboard part_gpt
-    usbserial_usbdebug cbfs' --install-modules='ls linux search
-    configfile normal cbtime cbls memrw iorw minicmd lsmmap lspci halt
-    reboot hexdump pcidump regexp setpci lsacpi chain test serial
-    multiboot cbmemc linux16 gzio echo help syslinuxcfg xnu $(shell cat
-    grub-core/fs.lst) password_pbkdf2 $(EXTRA_PAYLOAD_MODULES)' --fonts=
-    --themes= --locales= -d grub-core/
-    /boot/grub/grub.cfg=$(srcdir)/coreboot.cfg<br>
-     endif<br>
-  </body>
-</html>
-
---------------080705080408040904070807--
+Fu Wei
+Software Engineer
+Red Hat Software (Beijing) Co.,Ltd.Shanghai Branch
+Ph: +86 21 61221326(direct)
+Ph: +86 186 2020 4684 (mobile)
+Room 1512, Regus One Corporate Avenue,Level 15,
+One Corporate Avenue,222 Hubin Road,Huangpu District,
+Shanghai,China 200021
 
