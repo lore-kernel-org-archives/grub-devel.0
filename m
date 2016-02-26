@@ -1,67 +1,56 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aZCrv-00038k-NC
-	for mharc-grub-devel@gnu.org; Fri, 26 Feb 2016 02:31:19 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:37869)
+	id 1aZFXR-00062E-5u
+	for mharc-grub-devel@gnu.org; Fri, 26 Feb 2016 05:22:21 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:45545)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <cardoe@cardoe.com>) id 1aZ4NL-0001a4-T8
-	for grub-devel@gnu.org; Thu, 25 Feb 2016 17:27:12 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1aZFXO-0005y4-9E
+	for grub-devel@gnu.org; Fri, 26 Feb 2016 05:22:19 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <cardoe@cardoe.com>) id 1aZ4NJ-00046X-0J
-	for grub-devel@gnu.org; Thu, 25 Feb 2016 17:27:11 -0500
-Received: from mail-yw0-x243.google.com ([2607:f8b0:4002:c05::243]:35197)
+	(envelope-from <arvidjaar@gmail.com>) id 1aZFXM-0001ri-Q9
+	for grub-devel@gnu.org; Fri, 26 Feb 2016 05:22:18 -0500
+Received: from mail-ig0-x236.google.com ([2607:f8b0:4001:c05::236]:38024)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <cardoe@cardoe.com>) id 1aZ4NI-00044k-RN
-	for grub-devel@gnu.org; Thu, 25 Feb 2016 17:27:08 -0500
-Received: by mail-yw0-x243.google.com with SMTP id u200so3194357ywf.2
-	for <grub-devel@gnu.org>; Thu, 25 Feb 2016 14:27:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cardoe.com; s=google;
-	h=subject:to:references:cc:from:message-id:date:user-agent
-	:mime-version:in-reply-to:content-type;
-	bh=qgsR10hv2WUVv/JIGgzx4LPkqUrFKE7sc9qo7rI9OLM=;
-	b=LQcNEkx273yNu9agAFQvqp9Up87FnrpYF4wOh9x6Ms/9jl4OePEW9lCtcDMisyWGHU
-	Sd2ynx17EBClXi6uUsvbYrT+IpkXwN15ZxukNUqn7bUWLOGUFwNEhEyDe4krFi69/wz/
-	EuNpGLEQN80v3aCb1Y07ZrfjgvCtD6UtSrXlI=
+	(envelope-from <arvidjaar@gmail.com>) id 1aZFXM-0001rd-Ir
+	for grub-devel@gnu.org; Fri, 26 Feb 2016 05:22:16 -0500
+Received: by mail-ig0-x236.google.com with SMTP id y8so32826103igp.1
+	for <grub-devel@gnu.org>; Fri, 26 Feb 2016 02:22:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:cc; bh=eYzwGH4L4fxfrw7kAlS3l5udE/Rfy5E+Oh3HQ+Hrq1M=;
+	b=Zx1gYCeB1J1YhwKI/B49Y2dNh/ghn0HforTI5/m4O2bPesL/AMIzCiIWTJA0O676Ht
+	iO0fplBWn/E3l+ZxaYAmTr0nxFjMVNiHzjCvpejnOlwfuxmHrqE40Mdk2nUNhQFXtCEQ
+	hqK6+K0CZ9NMT6SvfP2y1vKlrepJ3ZXftdYBXQQ3b4J3DsEv7X56ygFSwhwDOp5CSMwX
+	rEokuutC6LKIdrhhTturjBQXt6oBHNcM+c5gUWePlc53QGMTAhxBqGr+ihWT6tzSyXme
+	TWB6IG08xVkNIFFCwldGqFPoCXSit9bA/K0y6K6uS525avbrbOyBBckKo6EXA3Zbtksc
+	Wmrg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20130820;
-	h=x-gm-message-state:subject:to:references:cc:from:message-id:date
-	:user-agent:mime-version:in-reply-to:content-type;
-	bh=qgsR10hv2WUVv/JIGgzx4LPkqUrFKE7sc9qo7rI9OLM=;
-	b=fuZw6KyGhkmQT4CGBeEUb51dtt4+K6q/aBU9ZTW5h/9a81A7JduaXNByRxagMDWfjf
-	5m4QbdFJ8pRKnfWaYVU3ztvurQzgHoPOD10mCZKVdWqdS//e7Ppx/d2ICRadUEiQeTbr
-	GzYGtUx5ik2EhcQPmYco+4/n6MnWcgI57xdpV9zx2w0Z8u1ves/SGfBSEbfiOAf/q60w
-	ZSSp9qiz8lnxvToLDWcGoUC2gWTgbYyrBGKtGtucL/+wwYRLFQfV/Sk4nt+Dy89nHn9g
-	T7wcavQ6T2D/ZrmMuOtvaiLGC3ToTYVV5+iFr1YA7FgQpv3rxWxG4gpLnd5yFFJjJSOi
-	iIBA==
-X-Gm-Message-State: AG10YOQDDagqyH/ygQlDD/KzJwcb3NPbR1e5lPoI3/clwHtutCSoplLNSUfEZXsFLtS/qA==
-X-Received: by 10.129.73.207 with SMTP id w198mr26870195ywa.223.1456439228129; 
-	Thu, 25 Feb 2016 14:27:08 -0800 (PST)
-Received: from doug-macbook.lan (c-68-34-224-206.hsd1.al.comcast.net.
-	[68.34.224.206]) by smtp.googlemail.com with ESMTPSA id
-	a65sm7631165ywg.38.2016.02.25.14.27.04
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Thu, 25 Feb 2016 14:27:05 -0800 (PST)
-Subject: Re: [Xen-devel] [PATCH v2 4/4] arm64: update the introduction of xen
-	boot commands in docs/grub.texi
-To: fu.wei@linaro.org, grub-devel@gnu.org, arvidjaar@gmail.com,
-	phcoder@gmail.com
-References: <1456382355-24614-2-git-send-email-fu.wei@linaro.org>
-	<1456382355-24614-5-git-send-email-fu.wei@linaro.org>
-From: Doug Goldstein <cardoe@cardoe.com>
-Message-ID: <56CF7FB3.8000901@cardoe.com>
-Date: Thu, 25 Feb 2016 16:26:59 -0600
-User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10.11; rv:38.0)
-	Gecko/20100101 Thunderbird/38.6.0
+	h=x-gm-message-state:mime-version:in-reply-to:references:date
+	:message-id:subject:from:to:cc;
+	bh=eYzwGH4L4fxfrw7kAlS3l5udE/Rfy5E+Oh3HQ+Hrq1M=;
+	b=V2PTiIczs3aaC/ZtDyaZkkG/vTZlbpYWUVbp+TYswpilmuiwr+sTYQ/4/iLOTggDqw
+	BK0wDiMM5VNLObmTxKXx1K5ExnXEozLwkaLNsEmcSddvk7swdTFHupEfpgxh7FSmRn5X
+	OFtV5R2pVMFjqIAr3+XTr5VeaaoyfKr+o96l44Q137TzcpKSzw/gwRBnpFyhGSZf8/ia
+	/y2Roa3OOQXrttpKuc2UA1irtezXoIdQJiOhskunoJjragEIxkxT6FR++XiocrNatUj/
+	0KdIFaIe/1nVYJy+uacCCKqI4gTgfmmf/gIU8nHSm2KHs1fyeEDtOAyvoDXWF/S2Mws5
+	+NjA==
+X-Gm-Message-State: AD7BkJIVHuKuyJ6sKEyn0y8Hai/+IwNtQZSdFtAbC3PJHPtM66JcnuNMDehojOnsJXaxOHEuxbNSQgYOIjxkSQ==
 MIME-Version: 1.0
-In-Reply-To: <1456382355-24614-5-git-send-email-fu.wei@linaro.org>
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature";
-	boundary="3FR089UA16SmLHdNcU14QEGnbpBCpfCUI"
+X-Received: by 10.50.55.71 with SMTP id q7mr1918402igp.27.1456482136106; Fri,
+	26 Feb 2016 02:22:16 -0800 (PST)
+Received: by 10.107.141.71 with HTTP; Fri, 26 Feb 2016 02:22:16 -0800 (PST)
+In-Reply-To: <1456341072-13356-1-git-send-email-jbacik@fb.com>
+References: <1456341072-13356-1-git-send-email-jbacik@fb.com>
+Date: Fri, 26 Feb 2016 13:22:16 +0300
+Message-ID: <CAA91j0XWh9C7GxmBGWPRhNnWU4u4LRM_ooRcup+qMSxY=r0ENg@mail.gmail.com>
+Subject: Re: [PATCH] dns: realloc address buffer after each packet
+From: Andrei Borzenkov <arvidjaar@gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>,
+	Josef Bacik <jbacik@fb.com>
+Content-Type: text/plain; charset=UTF-8
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2607:f8b0:4002:c05::243
-X-Mailman-Approved-At: Fri, 26 Feb 2016 02:31:17 -0500
-Cc: xen-devel@lists.xensource.com, Ian.Campbell@citrix.com, jcm@redhat.com,
-	julien.grall@linaro.org, leif.lindholm@linaro.org,
-	linaro-uefi@lists.linaro.org
+X-Received-From: 2607:f8b0:4001:c05::236
+Cc: Kernel Team <kernel-team@fb.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -74,58 +63,171 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 25 Feb 2016 22:27:12 -0000
+X-List-Received-Date: Fri, 26 Feb 2016 10:22:19 -0000
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---3FR089UA16SmLHdNcU14QEGnbpBCpfCUI
-Content-Type: text/plain; charset=windows-1252
-Content-Transfer-Encoding: quoted-printable
+On Wed, Feb 24, 2016 at 10:11 PM, Josef Bacik <jbacik@fb.com> wrote:
+> Sometimes DNS responses come in slower than we poll for them which can lead us
+> to process multiple DNS packets which overflows the addresses array.  So instead
+> realloc the array each time to make sure we are accounting for any answers we
+> currently have in the address array.  We also move the caching of the addresses
+> outside of the recv hook so we can be sure to cache all the responses at once
+> instead of one packet at a time.  Thanks,
+>
 
-On 2/25/16 12:39 AM, fu.wei@linaro.org wrote:
-> From: Fu Wei <fu.wei@linaro.org>
-> -@deffn Command xen_linux file [arguments]
-> -Load a dom0 kernel image for xen hypervisor at the booting process of =
-xen.
-> +@deffn Command xen_module [--nounzip] file [arguments]
-> +Load a module for xen hypervisor at the booting process of xen.
->  The rest of the line is passed verbatim as the module command line.
-> +Each module will be identified by the order in which the modules are a=
-dded.
-> +The 1st module: dom0 kernel image
-> +The 2nd module: dom0 ramdisk
-> +All subsequent modules: UNKNOW
+This still does not address the problem that we stop waiting for
+further packets as soon as we get any response, so we still depend on
+delivery order to get correct record.
 
-Missing an 'N' at the end there. Probably worth mentioning that the
-ramdisk is optional as well.
+What about following
 
---=20
-Doug Goldstein
+- send both A and AAAA query concurrently if requested
+- keep track of both requests (i.e. have data.id[2] and data.addresses[2])
+- reset request ID (or otherwise mark it as "received") as soon as we
+got reply. Note that reply may contain no addresses - NXDOMAIN is
+prerfectly valid - so condition should not be "got any record of type
+A or AAAA" as it is now but rather simply "got reply to request with
+id XX". This also allows us to implement negative caching at some
+point :)
+- return both A and AAAA results separately to grub_net_dns_lookup()
+- combine them in grub_net_dns_lookup() depending on preference - i.e.
+put either A or AAAA first in final result.
 
+This seems to cover all issues so far - we do not wait too long, we
+are guaranteed to get both A and AAAA if we request them and we return
+them in proper order for further processing.
 
---3FR089UA16SmLHdNcU14QEGnbpBCpfCUI
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+Do I miss something?
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG/MacGPG2 v2.0
-
-iQJ8BAEBCgBmBQJWz3+1XxSAAAAAAC4AKGlzc3Vlci1mcHJAbm90YXRpb25zLm9w
-ZW5wZ3AuZmlmdGhob3JzZW1hbi5uZXRBNTM5MEQ2RTNFMTkyNzlCNzVDMzIwOTVB
-MkJDMDNEQzg3RUQxQkQ0AAoJEKK8A9yH7RvU9JgP/2ea0HhtDZiSgg+WZi/Gf3NR
-zCtGTxvL9SVghOTwGkXEs3wmzxJRmCfPviagYSabDyQpG9bn902x1JxPHUMOeF0n
-bnlaOPvLYLpVufiyIq3xSm2foGqrrHUSLCrrfYNcy5335Sgi5z5ZQSWMx4WzclVN
-NVfFZDDJyjjcmSzIaijNspX2IehEt0gz5eoJO66MScwy++oM7GM8Ep/0/Bk2AoF4
-6PYS9DbewASb9+sM+cA91BCL1TSNmniSnKh5Hn5R+W+6hDCILdud2u0kSk18DzA0
-P4CgTjnEXrWJEZxhBaPbonIKjr6bgMcs0jrSIciar8+uj/MOMm3PeAvSj1ZFFhGw
-XP3IByUYoemcvRPp3K0x37QITRdHgqS4oTs7OqZW8RYZibPkvtYTgXmeS3XcUdvz
-1jHTyLOSIDXke9dfQUf+vgTRITTAhZnA+r50TkGht/yfC/lX+3n3uQUPb3rhocUg
-iV46XJlRpMFosGQIC3eeo6iU/asMmkBgXSEIJAJnEDRZOV6ZHJ/aFDuY3OWtaCW5
-G2bv2c4WshXOWyumQ4xPE/5hgtroURzPdaeyjAGu2PI6Puocx9C/iO8PBLZxzzfG
-bl9PHTM1XqI4ElBbMCRIUSYPN1QAlDjhCL8ragXt31hCKh2KU/6EcZntAvvc/cR6
-2j3EV+Tg5J2RCakC36Xj
-=RILT
------END PGP SIGNATURE-----
-
---3FR089UA16SmLHdNcU14QEGnbpBCpfCUI--
+> Signed-off-by: Josef Bacik <jbacik@fb.com>
+> ---
+>  grub-core/net/dns.c | 65 ++++++++++++++++++++++++++++-------------------------
+>  1 file changed, 34 insertions(+), 31 deletions(-)
+>
+> diff --git a/grub-core/net/dns.c b/grub-core/net/dns.c
+> index 89741dd..d8258c6 100644
+> --- a/grub-core/net/dns.c
+> +++ b/grub-core/net/dns.c
+> @@ -109,11 +109,10 @@ struct recv_data
+>  {
+>    grub_size_t *naddresses;
+>    struct grub_net_network_level_address **addresses;
+> -  int cache;
+>    grub_uint16_t id;
+> +  grub_uint32_t ttl;
+>    int dns_err;
+>    char *name;
+> -  const char *oname;
+>    int stop;
+>  };
+>
+> @@ -230,6 +229,7 @@ recv_hook (grub_net_udp_socket_t sock __attribute__ ((unused)),
+>            struct grub_net_buff *nb,
+>            void *data_)
+>  {
+> +  struct grub_net_network_level_address *addresses;
+>    struct dns_header *head;
+>    struct recv_data *data = data_;
+>    int i, j;
+> @@ -276,14 +276,17 @@ recv_hook (grub_net_udp_socket_t sock __attribute__ ((unused)),
+>        ptr++;
+>        ptr += 4;
+>      }
+> -  *data->addresses = grub_malloc (sizeof ((*data->addresses)[0])
+> -                                * grub_be_to_cpu16 (head->ancount));
+> -  if (!*data->addresses)
+> +  addresses = grub_realloc (*data->addresses,
+> +                           sizeof ((*data->addresses)[0])
+> +                           * (grub_be_to_cpu16 (head->ancount)
+> +                              + *data->naddresses));
+> +  if (!addresses)
+>      {
+>        grub_errno = GRUB_ERR_NONE;
+>        grub_netbuff_free (nb);
+>        return GRUB_ERR_NONE;
+>      }
+> +  *data->addresses = addresses;
+>    reparse_ptr = ptr;
+>   reparse:
+>    for (i = 0, ptr = reparse_ptr; i < grub_be_to_cpu16 (head->ancount); i++)
+> @@ -386,31 +389,6 @@ recv_hook (grub_net_udp_socket_t sock __attribute__ ((unused)),
+>         }
+>        ptr += length;
+>      }
+> -  if (ttl_all && *data->naddresses && data->cache)
+> -    {
+> -      int h;
+> -      grub_dprintf ("dns", "caching for %d seconds\n", ttl_all);
+> -      h = hash (data->oname);
+> -      grub_free (dns_cache[h].name);
+> -      dns_cache[h].name = 0;
+> -      grub_free (dns_cache[h].addresses);
+> -      dns_cache[h].addresses = 0;
+> -      dns_cache[h].name = grub_strdup (data->oname);
+> -      dns_cache[h].naddresses = *data->naddresses;
+> -      dns_cache[h].addresses = grub_malloc (*data->naddresses
+> -                                           * sizeof (dns_cache[h].addresses[0]));
+> -      dns_cache[h].limit_time = grub_get_time_ms () + 1000 * ttl_all;
+> -      if (!dns_cache[h].addresses || !dns_cache[h].name)
+> -       {
+> -         grub_free (dns_cache[h].name);
+> -         dns_cache[h].name = 0;
+> -         grub_free (dns_cache[h].addresses);
+> -         dns_cache[h].addresses = 0;
+> -       }
+> -      grub_memcpy (dns_cache[h].addresses, *data->addresses,
+> -                  *data->naddresses
+> -                  * sizeof (dns_cache[h].addresses[0]));
+> -    }
+>    grub_netbuff_free (nb);
+>    grub_free (redirect_save);
+>    return GRUB_ERR_NONE;
+> @@ -435,7 +413,7 @@ grub_net_dns_lookup (const char *name,
+>    grub_uint8_t *qtypeptr;
+>    grub_err_t err = GRUB_ERR_NONE;
+>    struct recv_data data = {naddresses, addresses, cache,
+> -                          grub_cpu_to_be16 (id++), 0, 0, name, 0};
+> +                          grub_cpu_to_be16 (id++), ~0U, 0, 0};
+>    grub_uint8_t *nbd;
+>    grub_size_t try_server = 0;
+>
+> @@ -602,6 +580,31 @@ grub_net_dns_lookup (const char *name,
+>
+>    grub_free (sockets);
+>
+> +  if (data.ttl && *data.naddresses && cache)
+> +    {
+> +      int h;
+> +      grub_dprintf ("dns", "caching for %d seconds\n", data.ttl);
+> +      h = hash (name);
+> +      grub_free (dns_cache[h].name);
+> +      dns_cache[h].name = 0;
+> +      grub_free (dns_cache[h].addresses);
+> +      dns_cache[h].addresses = 0;
+> +      dns_cache[h].name = grub_strdup (name);
+> +      dns_cache[h].naddresses = *data.naddresses;
+> +      dns_cache[h].addresses = grub_malloc (*data.naddresses
+> +                                           * sizeof (dns_cache[h].addresses[0]));
+> +      dns_cache[h].limit_time = grub_get_time_ms () + 1000 * data.ttl;
+> +      if (!dns_cache[h].addresses || !dns_cache[h].name)
+> +       {
+> +         grub_free (dns_cache[h].name);
+> +         dns_cache[h].name = 0;
+> +         grub_free (dns_cache[h].addresses);
+> +         dns_cache[h].addresses = 0;
+> +       }
+> +      grub_memcpy (dns_cache[h].addresses, *data.addresses,
+> +                  *data.naddresses
+> +                  * sizeof (dns_cache[h].addresses[0]));
+> +    }
+>    if (*data.naddresses)
+>      return GRUB_ERR_NONE;
+>    if (data.dns_err)
+> --
+> 2.5.0
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
 
