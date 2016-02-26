@@ -1,79 +1,64 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aZJ02-0005qy-Hf
-	for mharc-grub-devel@gnu.org; Fri, 26 Feb 2016 09:04:06 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:45775)
+	id 1aZJBt-0005WM-LY
+	for mharc-grub-devel@gnu.org; Fri, 26 Feb 2016 09:16:21 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:49487)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1aZIzz-0005mH-Qw
-	for grub-devel@gnu.org; Fri, 26 Feb 2016 09:04:04 -0500
+	(envelope-from <phcoder@gmail.com>) id 1aZJBr-0005Vt-6D
+	for grub-devel@gnu.org; Fri, 26 Feb 2016 09:16:19 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1aZIzt-0000vV-VD
-	for grub-devel@gnu.org; Fri, 26 Feb 2016 09:04:03 -0500
-Received: from mail-wm0-x241.google.com ([2a00:1450:400c:c09::241]:36763)
+	(envelope-from <phcoder@gmail.com>) id 1aZJBq-0004kY-5b
+	for grub-devel@gnu.org; Fri, 26 Feb 2016 09:16:19 -0500
+Received: from mail-wm0-x231.google.com ([2a00:1450:400c:c09::231]:36489)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1aZIzt-0000v8-LJ
-	for grub-devel@gnu.org; Fri, 26 Feb 2016 09:03:57 -0500
-Received: by mail-wm0-x241.google.com with SMTP id a4so9220907wme.3
-	for <grub-devel@gnu.org>; Fri, 26 Feb 2016 06:03:57 -0800 (PST)
+	(envelope-from <phcoder@gmail.com>) id 1aZJBp-0004jQ-Vh
+	for grub-devel@gnu.org; Fri, 26 Feb 2016 09:16:18 -0500
+Received: by mail-wm0-x231.google.com with SMTP id g62so74750768wme.1
+	for <grub-devel@gnu.org>; Fri, 26 Feb 2016 06:16:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=subject:to:references:cc:from:message-id:date:user-agent
-	:mime-version:in-reply-to;
-	bh=aLNNPAFnS9G4hpwDO+RUOf348b4qSmiYQAn994I5WcA=;
-	b=DtG3e8KoySpqg5GesXhCYGtTzlUWJ1ARtZvpHPm150kW45hV31g7P7WTBhYVTDnfAO
-	NSdz6RQ9qDrjTLDQPX/JKgV8Hogm1LA7434ouCKn65SUYLdw+iC6nCJkUdPRs5SrvUZ+
-	MaFdbK12txK4TM39Rx8/VCqJaSBpIKHPJN7QhXBloIrhJg6XHLdX8wRWm6ABXP+u6w1Q
-	8zFnvBKM0XKyXtgbi/l1GgE/7Ty+gbCBh/gvMBKj0dL2Soroy/BwiePVhzYvYZNNj+hy
-	N8ok8qjNb9/EEchz/5vaCxcHk4/Ra8LyxLmFzsXxcL/PdVKL/RF9zfoDH1iUT6OO+zEg
-	26oA==
+	h=subject:to:references:from:message-id:date:user-agent:mime-version
+	:in-reply-to; bh=zOeJQAKBPbqJdQbgsxXpWjK3zTESDVDZ1tN3Wc7kHd0=;
+	b=uHyFhvMAOgfBuh1MJEoiLgWGxOz7h5lsKe9mO03qlkgmwCr1Qs+7vDKULRneHrAG8x
+	SODWq8n/kvTMtVIy0h2OigQE4G0JiSxJaY7EVfYdR+ULD7EjOd/E9zJ98o80qZcD9+FF
+	K/88enxmAhGj+eS8NYrWQx6KTzuwXQsb1DGeVOBTpyLMQ+4kXRp2zjr+I8mfg2zX/coP
+	6YCHZ7+nZrYeMvIeQ0C/Zlzg+q6tcglF0jRdc/AlXxn1vriBHPjydQZ8pzw87KwxyNlb
+	MffqTMGhNbMifiJLPHTVAKp6ul+NFBygmoKKuoGntibDmIPQwfbK2LrKTK9iIADYcyaq
+	icvQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20130820;
-	h=x-gm-message-state:subject:to:references:cc:from:message-id:date
+	h=x-gm-message-state:subject:to:references:from:message-id:date
 	:user-agent:mime-version:in-reply-to;
-	bh=aLNNPAFnS9G4hpwDO+RUOf348b4qSmiYQAn994I5WcA=;
-	b=iUROSma+IDL99zRPjAVOS0gHR9S9pBmrnO/m/FhHMosWVc9/g/gI26mD1I/8kC6GWS
-	S1CNmSpaCaC3+5mxEP0XqcDSf9+e5S7zHTYGdVaA8fGaryWYxibxdHAX0bqGuL0b/RHN
-	F2drkjPYliOF25Gc1FYLOXzVsglyOl68r9R1vHys+TbKytzykqsD0exgCciyvSi804M8
-	ZvLJx4U2iwmSfs48ENbXhT+7M+5HjQohnxkywvciLr+kf6/LdYD7wFkNYq605/6boxiT
-	jAZlOYWObg7hCEmIG67kAL19bkDWJlBE6z+EsfHEUUZomrXFvesVTz8ZTTnRzL3VnC8t
-	yC7w==
-X-Gm-Message-State: AD7BkJJ6PX54ig2CxpPFzzLcT2buHYx3cSZKHLwHT1pu1k0ocULx9nZfKN72d4wcGVIWgQ==
-X-Received: by 10.194.71.135 with SMTP id v7mr1867694wju.135.1456495436945;
-	Fri, 26 Feb 2016 06:03:56 -0800 (PST)
+	bh=zOeJQAKBPbqJdQbgsxXpWjK3zTESDVDZ1tN3Wc7kHd0=;
+	b=TQBwBEjhjTz8lpakAMq6+tS1HTR8CJSNAH+RgrAQk9ROA9qKyCb6Face2OAXvcz/+z
+	G2jqMyZa+kmUzWh4bu9Vf9j8PbnoELGHxCnKjrohxiz6qMwva1/12sHxyEQbcjXfwkXl
+	TbK7pqifhXp+98VWHV4iKLlNt5DN6YdPA3fY5l61BRBN+BTnFC63rukLEAB0QDIWOzal
+	+DjiVFmArwNel0JKmIUdMMK35ODS2LxkjJDmRXijb9q4gPXL16ocmyR/aY/RoYn9SD4S
+	z2BlgSXwiBcum/6+2WQuG5e0xh+oV1WOOueDrf/DNDE4OEAn7kqXj6uhvxU9JJTcSiNr
+	FtYQ==
+X-Gm-Message-State: AD7BkJIRbalhhhSyOZpln6DtS7MyRDbKD8HLzPq/Z4Y/YHRM1D9nNBii9GE07fpty8UU5g==
+X-Received: by 10.194.3.110 with SMTP id b14mr1990330wjb.116.1456496177126;
+	Fri, 26 Feb 2016 06:16:17 -0800 (PST)
 Received: from ?IPv6:2620:0:105f:fd00:a2a8:cdff:fe64:b3b5?
 	([2620:0:105f:fd00:a2a8:cdff:fe64:b3b5])
 	by smtp.gmail.com with ESMTPSA id
-	p125sm3039938wmd.16.2016.02.26.06.03.55
+	fv6sm12661246wjc.12.2016.02.26.06.16.15 for <grub-devel@gnu.org>
 	(version=TLSv1/SSLv3 cipher=OTHER);
-	Fri, 26 Feb 2016 06:03:55 -0800 (PST)
-Subject: Re: [PATCH v2 4/4] arm64: update the introduction of xen boot
-	commands in docs/grub.texi
-To: Fu Wei <fu.wei@linaro.org>, Andrei Borzenkov <arvidjaar@gmail.com>
-References: <1456382355-24614-2-git-send-email-fu.wei@linaro.org>
-	<1456382355-24614-5-git-send-email-fu.wei@linaro.org>
-	<56CF3B24.6030605@gmail.com>
-	<CADyBb7vaTc5dLvEsHi9-iK7mFRnKg5HL4YvdUzPp-ozXeFSXYA@mail.gmail.com>
-	<B746781A-CAF2-44EA-A4FC-6EA962AD3172@gmail.com>
-	<CADyBb7sETqYE5xztcRHie_dpbQJGJHb95fRNvoM9DiZ214M6Ew@mail.gmail.com>
-	<CAA91j0VgEP+gp53AUP9ypUArAbF4BogwUEBFHWPC6JpjG-y72w@mail.gmail.com>
-	<CADyBb7tcxoPuS7oRo5KFYewQQ04pmV=cBkNPZs-9fqV3h8F7=w@mail.gmail.com>
+	Fri, 26 Feb 2016 06:16:16 -0800 (PST)
+Subject: Re: How to chainload grub on different platforms?
+To: The development of GNU GRUB <grub-devel@gnu.org>
+References: <56CDE4F4.9070903@gmail.com>
 From: =?UTF-8?Q?Vladimir_'=cf=86-coder/phcoder'_Serbinenko?=
 	<phcoder@gmail.com>
-Message-ID: <56D05B45.2050001@gmail.com>
-Date: Fri, 26 Feb 2016 15:03:49 +0100
+Message-ID: <56D05E2A.8070203@gmail.com>
+Date: Fri, 26 Feb 2016 15:16:10 +0100
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
 	Icedove/38.6.0
 MIME-Version: 1.0
-In-Reply-To: <CADyBb7tcxoPuS7oRo5KFYewQQ04pmV=cBkNPZs-9fqV3h8F7=w@mail.gmail.com>
+In-Reply-To: <56CDE4F4.9070903@gmail.com>
 Content-Type: multipart/signed; micalg=pgp-sha512;
 	protocol="application/pgp-signature";
-	boundary="PhsgC2RBUWwEP6JDmKb3PTphEQ2uofTnR"
+	boundary="PMq2UCpIcOSqwSSoLEx17dP9G6kpcoHNk"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2a00:1450:400c:c09::241
-Cc: The development of GNU GRUB <grub-devel@gnu.org>,
-	"xen-devel@lists.xensource.com" <xen-devel@lists.xensource.com>,
-	Ian Campbell <Ian.Campbell@citrix.com>, Jon Masters <jcm@redhat.com>,
-	Julien Grall <julien.grall@linaro.org>,
-	Leif Lindholm <leif.lindholm@linaro.org>,
-	Linaro UEFI Mailman List <linaro-uefi@lists.linaro.org>
+X-Received-From: 2a00:1450:400c:c09::231
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -86,88 +71,50 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 26 Feb 2016 14:04:05 -0000
+X-List-Received-Date: Fri, 26 Feb 2016 14:16:20 -0000
 
 This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---PhsgC2RBUWwEP6JDmKb3PTphEQ2uofTnR
+--PMq2UCpIcOSqwSSoLEx17dP9G6kpcoHNk
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-On 26.02.2016 12:15, Fu Wei wrote:
-> Hi Andrei,
+On 24.02.2016 18:14, Andrei Borzenkov wrote:
+> On x86 we can use multiboot (on in exceptional case chainload boot bloc=
+k).
 >=20
-> On 26 February 2016 at 18:50, Andrei Borzenkov <arvidjaar@gmail.com> wr=
-ote:
->> On Fri, Feb 26, 2016 at 8:59 AM, Fu Wei <fu.wei@linaro.org> wrote:
->>>>>>> +@subsection xen_module
->>>>>>>
->>>>>>> -@deffn Command xen_linux file [arguments]
->>>>>>> -Load a dom0 kernel image for xen hypervisor at the booting proce=
-ss of xen.
->>>>>>> +@deffn Command xen_module [--nounzip] file [arguments]
->>>>>>> +Load a module for xen hypervisor at the booting process of xen.
->>>>>>> The rest of the line is passed verbatim as the module command lin=
-e.
->>>>>>> +Each module will be identified by the order in which the modules=
- are added.
->>>>>>> +The 1st module: dom0 kernel image
->>>>>>> +The 2nd module: dom0 ramdisk
->>>>>>> +All subsequent modules: UNKNOW
->>>>>>> @end deffn
->>>>>>
->>>>>> Hmm ... from previous discussion I gathered that Xen can detect mo=
-dule
->>>>>> type. What if there is no initrd for dom0? How can subsequent modu=
-les be
->>>>>
->>>>> Now , Xen detect module type by the order. (at least on ARM64).
->>>>> I think i386 is using Multiboot(2) protocol, so maybe this order is=
+> On EFI we can use chainloader to launch EFI binary.
+>=20
+> What can we do on PowerPC? SPARC? ARM? MIPS?
+>=20
+> I think we really need some generic platform-independent interface to
+> load another grub binary.
+>=20
+Currently we have:
+pc: multiboot
+*-efi: chainloader
+i386-multiboot: multiboot
+*-coreboot: chainloader
+*-xen: linux
+mips-loongson: linux
+arm-uboot: linux
+Nothing:
+*-ieee1275
+mips(el)-arc
 
->>>>> nothing to do with i386.
->>>>>
->>>>
->>>> Then we have obvious problem with your XSM patch (http://savannah.gn=
-u.org/bugs/?43420) - XSM may land as the first module. That's actually so=
-mething to solve on Xen side I think. It's just that so far we had just k=
-ernel and initrd, so that was non issue.
->>>
->>> Oh, did you mean Wei Liu's patch?
->>>
->>> I guess XSM may land as the third module (or the module after linux
->>> kernel, if you don't have initrd)
->>>
->>> Yes, agree. (That's actually something to solve on Xen side)
->>>
->>> I guess xen can get xsm from a special initrd. so for now there is no=
-t
->>> big problem on xsm.
->>>
->>> Please correct me if I misunderstand something. :-)
->>>
->>> Thanks!
->>>
->>> Back to this patch, is that OK for you, or any suggestion?  Thanks !
->>>
->>
->> Yes, as this is dedicated Xen loader we should document this mandatory=
+Nothing, flash-only targets:
+i386-qemu
+mips-qemu_mips
 
->> order - first module must be kernel image, second module must be
->> initrd. I do not think we need to mention possibility to load more
->> than two modules until there is clear understanding how it can be done=
 
->> without initrd.
->=20
-> Great thanks for your review, I have updated and sent the v3 patchset,
-> Hope I understood your suggestion correctly, Please check.  :-)
->=20
-Your patches look fine. Let's wait for Andrei's opinion but I'm leaning
-to commit them
->=20
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
 >=20
 
 
 
---PhsgC2RBUWwEP6JDmKb3PTphEQ2uofTnR
+--PMq2UCpIcOSqwSSoLEx17dP9G6kpcoHNk
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="signature.asc"
@@ -175,10 +122,10 @@ Content-Disposition: attachment; filename="signature.asc"
 -----BEGIN PGP SIGNATURE-----
 Version: GnuPG v2
 
-iF4EAREKAAYFAlbQW0sACgkQmBXlbbo5nOv+NQEAo9uD3FAOq/I5cqSfRZYP7v5r
-FLKFJUzOMJ/SUrsHJ5UA/18nf1URczMsCqKWTSTu/yizCvI4670KDDVmTv1XTdlS
-=0ckn
+iF0EAREKAAYFAlbQXioACgkQmBXlbbo5nOugpwD4pB+rgXYOT5BGx+XNWgO62LPC
+Q7TluaT/TkLCDEmSWwD/UTYi7XB7x4u/xsvZdfkU9GXBK4HM/NuA1diP/ZvTWA4=
+=Ii9Q
 -----END PGP SIGNATURE-----
 
---PhsgC2RBUWwEP6JDmKb3PTphEQ2uofTnR--
+--PMq2UCpIcOSqwSSoLEx17dP9G6kpcoHNk--
 
