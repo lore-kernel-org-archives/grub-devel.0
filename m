@@ -1,46 +1,62 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aZa7k-0001YJ-DY
-	for mharc-grub-devel@gnu.org; Sat, 27 Feb 2016 03:21:12 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:41064)
+	id 1aZdor-0007zP-82
+	for mharc-grub-devel@gnu.org; Sat, 27 Feb 2016 07:17:57 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:50339)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <olaf@aepfle.de>) id 1aZa7i-0001VA-6N
-	for grub-devel@gnu.org; Sat, 27 Feb 2016 03:21:11 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1aZdoo-0007yr-5t
+	for grub-devel@gnu.org; Sat, 27 Feb 2016 07:17:54 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <olaf@aepfle.de>) id 1aZa7e-0006Jg-70
-	for grub-devel@gnu.org; Sat, 27 Feb 2016 03:21:10 -0500
-Received: from mo6-p00-ob.smtp.rzone.de ([2a01:238:20a:202:5300::8]:44690)
+	(envelope-from <arvidjaar@gmail.com>) id 1aZdok-00072y-VL
+	for grub-devel@gnu.org; Sat, 27 Feb 2016 07:17:54 -0500
+Received: from mail-lb0-x232.google.com ([2a00:1450:4010:c04::232]:34332)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <olaf@aepfle.de>) id 1aZa7d-0006Gh-TZ
-	for grub-devel@gnu.org; Sat, 27 Feb 2016 03:21:06 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1456561261; l=983;
-	s=domk; d=aepfle.de;
-	h=Content-Disposition:Content-Type:MIME-Version:Subject:To:From:Date;
-	bh=2TMaGFXSLXVYwIfqcXn4278Iq9SR7C5L7mV9qhDz7MY=;
-	b=xaEfQPuF8dmug9nk88VKGcQsLw3gJkqt3kWvEP4UJncm5otVMFUju6PdthGf9jF+zDv
-	e8IiQHmbnscXrZTWZ/c+srVW7c2xS1nWPN7zO2gbnmzkdiaguSJMGMaQWj5EbiZaf2ha+
-	EPA398xpDm2/NtmJq0op4hD2yqNX0CSUhv8=
-X-RZG-AUTH: :P2EQZWCpfu+qG7CngxMFH1J+yackYocTD1iAi8x+OWtqWFmrC5F/k87927WG
-X-RZG-CLASS-ID: mo00
-Received: from probook (aftr-185-17-204-37.dynamic.mnet-online.de
-	[185.17.204.37]) by smtp.strato.de (RZmta 37.19 DYNA|AUTH)
-	with ESMTPSA id h01f50s1R8KeobE
-	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (curve secp521r1
-	with 521 ECDH bits, eq. 15360 bits RSA))
-	(Client did not present a certificate) for <grub-devel@gnu.org>;
-	Sat, 27 Feb 2016 09:20:40 +0100 (CET)
-Received: by probook (Postfix, from userid 1000)
-	id 1B5565080E; Sat, 27 Feb 2016 09:20:39 +0100 (CET)
-Date: Sat, 27 Feb 2016 09:20:39 +0100
-From: Olaf Hering <olaf@aepfle.de>
+	(envelope-from <arvidjaar@gmail.com>) id 1aZdok-00072k-MX
+	for grub-devel@gnu.org; Sat, 27 Feb 2016 07:17:50 -0500
+Received: by mail-lb0-x232.google.com with SMTP id of3so59042633lbc.1
+	for <grub-devel@gnu.org>; Sat, 27 Feb 2016 04:17:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=subject:to:references:from:message-id:date:user-agent:mime-version
+	:in-reply-to:content-transfer-encoding;
+	bh=me3dS4KhKumtWwTXl1ahmJnPZIeUubCyYRqPWi48U2A=;
+	b=OZJ3m/MlemM0L1RfBYp21P7KJYbwdej4e4PrKijFldZ/1vBJGZLTzFhugt+NWXRtFM
+	2F8yP682OAZzPXpJ4vq6augw4x8AW9FldH+RVeTt/JVav05KwGXwVc001IIJjOOf9NCz
+	c9M/A6hyd4QEWk24aEs12IwrgmR9x4Kqit6zRiv82DKCA6rRd+nPHOg6Yon9qnQ7QOPo
+	Yu3LJzxOEFr7d1pc6BdZyF4H9UZVcPRS+xUxS0S9EnXiW2sumk5l22arb+LB0vHiFMgM
+	JdYcHG1+qESJOvf0vKNxANXzypciT+0P+6zkjaLWybaof5jUIifPxkHghoo8126ysg0b
+	36bg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20130820;
+	h=x-gm-message-state:subject:to:references:from:message-id:date
+	:user-agent:mime-version:in-reply-to:content-transfer-encoding;
+	bh=me3dS4KhKumtWwTXl1ahmJnPZIeUubCyYRqPWi48U2A=;
+	b=SN0IUhjxCc6OStZ0kf8q9v1QV3GNLp8cXP973qOnGE6e9KAJU7TMilzEiRB4kePSHk
+	aIBdZxKweFBsAIlHMJI3ZLuvmoD3YwNBBAIKPIrpmhN9nqTEUGLAeHamtMmS5sIc1yq4
+	WR32+ZMlXC0TzEliacdNPQgEe3x7P3wEwfdaktSDuqzJOwk0nNyodJxVgx7rpxVhrH9r
+	1mWWK2bAEeHzmSoFe2znrGHxVC0DiTOt0ou17DbmP4gbRYsmsuMWQRhliEc65IiudIsX
+	S6l5a5pZjNcgbtMh8xJdffrGZcgbDqlYBgFmZeAJE4/bI7weLs5hvPxMXXzOXH457u+0
+	vzzA==
+X-Gm-Message-State: AD7BkJJ2v7FqgZOEugtChyWZPVNDsr+CMk4Eoo0Foe766mgGOhCieoQStkmOmvbxBLMdEQ==
+X-Received: by 10.112.140.41 with SMTP id rd9mr2375274lbb.138.1456575469911;
+	Sat, 27 Feb 2016 04:17:49 -0800 (PST)
+Received: from [192.168.1.41] (ppp109-252-76-159.pppoe.spdop.ru.
+	[109.252.76.159])
+	by smtp.gmail.com with ESMTPSA id d11sm810544lfe.1.2016.02.27.04.17.48
+	for <grub-devel@gnu.org> (version=TLSv1/SSLv3 cipher=OTHER);
+	Sat, 27 Feb 2016 04:17:48 -0800 (PST)
+Subject: Re: EFI compile error in master
 To: grub-devel@gnu.org
-Subject: EFI compile error in master
-Message-ID: <20160227082039.GA5821@aepfle.de>
+References: <20160227082039.GA5821@aepfle.de>
+From: Andrei Borzenkov <arvidjaar@gmail.com>
+Message-ID: <56D193EB.6090503@gmail.com>
+Date: Sat, 27 Feb 2016 15:17:47 +0300
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
+	Thunderbird/38.5.1
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-User-Agent: Mutt/1.5.24 (6559)
+In-Reply-To: <20160227082039.GA5821@aepfle.de>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2a01:238:20a:202:5300::8
+X-Received-From: 2a00:1450:4010:c04::232
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -53,19 +69,20 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 27 Feb 2016 08:21:11 -0000
+X-List-Received-Date: Sat, 27 Feb 2016 12:17:55 -0000
 
-Between 15dfea8 and b00e4c2 a compile error was introduced:
+27.02.2016 11:20, Olaf Hering пишет:
+> Between 15dfea8 and b00e4c2 a compile error was introduced:
+> 
+> [  384s] ../../grub2-src/grub-core/disk/efi/efidisk.c:551:80: error: macro "N_" passed 2 arguments, but takes just 1
+> [  384s] ../../grub2-src/grub-core/disk/efi/efidisk.c: In function 'grub_efidisk_read':
+> [  384s] ../../grub2-src/grub-core/disk/efi/efidisk.c:551: error: 'N_' undeclared (first use in this function)
+> [  384s] ../../grub2-src/grub-core/disk/efi/efidisk.c:551: error: (Each undeclared identifier is reported only once
+> [  384s] ../../grub2-src/grub-core/disk/efi/efidisk.c:551: error: for each function it appears in.)
+> [  384s] ../../grub2-src/grub-core/disk/efi/efidisk.c:574:80: error: macro "N_" passed 2 arguments, but takes just 1
+> [  384s] ../../grub2-src/grub-core/disk/efi/efidisk.c: In function 'grub_efidisk_write':
+> [  384s] ../../grub2-src/grub-core/disk/efi/efidisk.c:574: error: 'N_' undeclared (first use in this function)
+> [  384s] make[3]: *** [disk/efi/kernel_exec-efidisk.o] Error 1
 
-[  384s] ../../grub2-src/grub-core/disk/efi/efidisk.c:551:80: error: macro "N_" passed 2 arguments, but takes just 1
-[  384s] ../../grub2-src/grub-core/disk/efi/efidisk.c: In function 'grub_efidisk_read':
-[  384s] ../../grub2-src/grub-core/disk/efi/efidisk.c:551: error: 'N_' undeclared (first use in this function)
-[  384s] ../../grub2-src/grub-core/disk/efi/efidisk.c:551: error: (Each undeclared identifier is reported only once
-[  384s] ../../grub2-src/grub-core/disk/efi/efidisk.c:551: error: for each function it appears in.)
-[  384s] ../../grub2-src/grub-core/disk/efi/efidisk.c:574:80: error: macro "N_" passed 2 arguments, but takes just 1
-[  384s] ../../grub2-src/grub-core/disk/efi/efidisk.c: In function 'grub_efidisk_write':
-[  384s] ../../grub2-src/grub-core/disk/efi/efidisk.c:574: error: 'N_' undeclared (first use in this function)
-[  384s] make[3]: *** [disk/efi/kernel_exec-efidisk.o] Error 1
-
-Olaf
+Fixed. Sorry.
 
