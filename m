@@ -1,71 +1,68 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aZiJA-0003uz-5x
-	for mharc-grub-devel@gnu.org; Sat, 27 Feb 2016 12:05:32 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:39835)
+	id 1aZidL-0007OH-31
+	for mharc-grub-devel@gnu.org; Sat, 27 Feb 2016 12:26:23 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:42758)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1aZiJ6-0003ue-T2
-	for grub-devel@gnu.org; Sat, 27 Feb 2016 12:05:29 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1aZidI-0007O4-Jk
+	for grub-devel@gnu.org; Sat, 27 Feb 2016 12:26:21 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1aZiJ3-0004Zd-LZ
-	for grub-devel@gnu.org; Sat, 27 Feb 2016 12:05:28 -0500
-Received: from mail-lb0-x233.google.com ([2a00:1450:4010:c04::233]:36546)
+	(envelope-from <arvidjaar@gmail.com>) id 1aZidF-000170-Da
+	for grub-devel@gnu.org; Sat, 27 Feb 2016 12:26:20 -0500
+Received: from mail-lf0-x22c.google.com ([2a00:1450:4010:c07::22c]:36781)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1aZiJ3-0004Yy-8z
-	for grub-devel@gnu.org; Sat, 27 Feb 2016 12:05:25 -0500
-Received: by mail-lb0-x233.google.com with SMTP id x1so60990891lbj.3
-	for <grub-devel@gnu.org>; Sat, 27 Feb 2016 09:05:25 -0800 (PST)
+	(envelope-from <arvidjaar@gmail.com>) id 1aZidF-000169-0v
+	for grub-devel@gnu.org; Sat, 27 Feb 2016 12:26:17 -0500
+Received: by mail-lf0-x22c.google.com with SMTP id l83so22805930lfd.3
+	for <grub-devel@gnu.org>; Sat, 27 Feb 2016 09:26:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=subject:to:references:cc:from:message-id:date:user-agent
 	:mime-version:in-reply-to:content-transfer-encoding;
-	bh=wL0roeNjwfaHgwj+p2ougdXApNtjmjCJveUTYp3xiqM=;
-	b=MF8Nu026UxEH8Htn1pojmY7z7r5/ytc/yevLuuBJ1BM4UsyLyDO0RAOy8vy6fAvthF
-	b/aYfqZJKZCcajQB6251jaJOvAgufxyZLhXZhHJidUAZLmnUmU5U5UI0euQVt1KTlGYD
-	yMUg84rP5G7vahp8P0qEAPE3+6jXLTz/lvT6cFvLjuUFHbpTnN++wMKMHzMJAZVvZ7NN
-	C+zl5f1jkVLtcD/4REeTikYTPTg5QqkZFU+A0fuaKahXqhPrsove1JUbvthIkQWSIdnt
-	4VkI9x4Gi73nIOZnjK30r21skdBUEdrL/gYjbs8dfPNI7Un8LfU8qbJ4tUBmxd4UucrY
-	LJGw==
+	bh=JzBA7p2G2+ffHvfkieha2xPQYCB8vU9qBmPqCm0fR0E=;
+	b=nL1Mu4nZUoqc8iNRAFMOiCjHzax/x7mxL9F+84KTZ+AyfGcNq0EmPtHAJJ2qXLp4qF
+	Ta7weO3H5OOsd7xnxd3JczUr/YUrI0kWNX8o3JYpRA8NK2udZUfqYomNNVi07sI7NjDa
+	8Md6dknRULHCUZE2Qerm3p/e0CG8zkJ8jgTFRMYdERxvcb7AABHwtDRwaHLofh2BhQce
+	JeNZdr1xOmBwgdkcWR/26/Eo4ExNk+tawaA/Us8ksRLP39FgUNMpaCVABiTiU92NgULm
+	I/Cn9PBDOB6tAXCIhDDJap7iiPHvMdUFyIgs7QgUSRl14oR2q45n2LKf/tH0R++zaa5D
+	rxyg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20130820;
 	h=x-gm-message-state:subject:to:references:cc:from:message-id:date
 	:user-agent:mime-version:in-reply-to:content-transfer-encoding;
-	bh=wL0roeNjwfaHgwj+p2ougdXApNtjmjCJveUTYp3xiqM=;
-	b=mzaJ3G/+dd/WX3E+htChyf+BrlSKjqghS7ZZxUCNvmHWaDGgASnYnVp/gfagrKcPch
-	d1Zije8Omk1lcye4g/u9dap1Cj6X90j1/zspjdsMApfb1fS/MwbmidvOydXU9SYmScEe
-	xNZ+jNKnUI07iZCDaB6wXKAOc8GszX2NzsWTfuZ7J+XJH/6QIMhD9Z+ecb2wSIBjh0dp
-	GYk321v7RBVk25dQr9JYDoYUfUATboxOlRDZMtCs31BREWOq+G4iZSahztXfww5dM2Eb
-	x+baug4BGiXW8i88DK+ETu3ThPnIXeWUPYCdSE3gasNgDyqVwCDSPJb7NHeQGvBfKLje
-	3qMw==
-X-Gm-Message-State: AD7BkJLvPVcxYMjja0pSVxPJXrydAeWUfD5EIApWnUsnbf+3a+IKljyFoGkbgeRh5Lkttw==
-X-Received: by 10.112.91.202 with SMTP id cg10mr2638579lbb.142.1456592724314; 
-	Sat, 27 Feb 2016 09:05:24 -0800 (PST)
+	bh=JzBA7p2G2+ffHvfkieha2xPQYCB8vU9qBmPqCm0fR0E=;
+	b=QTUpdj2QAbPceyf1aQ7k8VpnYbUO8noJDRUp5uXtf2BHMM3rA0XkNL8nmANMWYR3Yu
+	MEjspGzx/u3YM4ID/Cghg1JTenVmDl5S92aTwduBELm32PjVjPL3mZZNEWHK3lZnXugq
+	ycz3GFOTTroGQtkqK38nPR2mRBLVSLHNIJeljqnA51jj1rwX9JZmWcXnhjcbPpl3FBzp
+	mjYeeLWJqSfERr2r0JQcLAzl63hx345jL7LvxUfkGGtlSFU6gTVkcrOykEh2fbCzGOUe
+	o3kmXrrsvrJDvNuLyE9IvnZwolpVaXjOQNSqnlRASYmDH85eXWRd2zdzwBbkRYdgyCJ4
+	nqUA==
+X-Gm-Message-State: AD7BkJILugQcgfjIQmGQgjkLrkHNsPZtNo2Yhaf9ApWbKoCVnIiD+j44JPWMS/liKCoAYQ==
+X-Received: by 10.25.27.12 with SMTP id b12mr2723663lfb.97.1456593976185;
+	Sat, 27 Feb 2016 09:26:16 -0800 (PST)
 Received: from [192.168.1.41] (ppp109-252-76-159.pppoe.spdop.ru.
-	[109.252.76.159])
-	by smtp.gmail.com with ESMTPSA id i66sm2593271lfg.4.2016.02.27.09.05.22
+	[109.252.76.159]) by smtp.gmail.com with ESMTPSA id
+	zs6sm2098330lbb.38.2016.02.27.09.26.14
 	(version=TLSv1/SSLv3 cipher=OTHER);
-	Sat, 27 Feb 2016 09:05:23 -0800 (PST)
-Subject: Re: [PATCH] arm64: xen_boot: Fix xen boot using Grub on AARCH64
-To: The development of GNU GRUB <grub-devel@gnu.org>,
-	Ian Campbell <ian.campbell@citrix.com>
-References: <1455899332-9054-1-git-send-email-julien.grall@linaro.org>
-	<CADyBb7s=c9VYdgMpEVDhoF7FP8cOX-K+DOSpGXiUUWLaPY-3ng@mail.gmail.com>
-	<1456221631.6225.119.camel@citrix.com>
-	<CADyBb7vShbYUwp5UpwB0asqGu61EHQpxJMZPoeMOi3aV1NmcBA@mail.gmail.com>
+	Sat, 27 Feb 2016 09:26:15 -0800 (PST)
+Subject: Re: [PATCH v3 4/4] arm64: update the introduction of xen boot
+	commands in docs/grub.texi
+To: fu.wei@linaro.org, grub-devel@gnu.org, phcoder@gmail.com
+References: <1456485211-32695-1-git-send-email-fu.wei@linaro.org>
+	<1456485211-32695-5-git-send-email-fu.wei@linaro.org>
 From: Andrei Borzenkov <arvidjaar@gmail.com>
 X-Enigmail-Draft-Status: N1110
-Message-ID: <56D1D752.7050200@gmail.com>
-Date: Sat, 27 Feb 2016 20:05:22 +0300
+Message-ID: <56D1DC36.1020603@gmail.com>
+Date: Sat, 27 Feb 2016 20:26:14 +0300
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
 	Thunderbird/38.5.1
 MIME-Version: 1.0
-In-Reply-To: <CADyBb7vShbYUwp5UpwB0asqGu61EHQpxJMZPoeMOi3aV1NmcBA@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
+In-Reply-To: <1456485211-32695-5-git-send-email-fu.wei@linaro.org>
+Content-Type: text/plain; charset=windows-1251
 Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2a00:1450:4010:c04::233
-Cc: Vladimir Serbinenko <phcoder@gmail.com>,
-	Julien Grall <julien.grall@linaro.org>,
-	xen-devel <xen-devel@lists.xen.org>, stefano.stabellini@citrix.com,
-	Steve Capper <steve.capper@arm.com>
+X-Received-From: 2a00:1450:4010:c07::22c
+Cc: xen-devel@lists.xensource.com, Ian.Campbell@citrix.com, jcm@redhat.com,
+	julien.grall@linaro.org, leif.lindholm@linaro.org,
+	linaro-uefi@lists.linaro.org
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -78,84 +75,96 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 27 Feb 2016 17:05:30 -0000
+X-List-Received-Date: Sat, 27 Feb 2016 17:26:22 -0000
 
-23.02.2016 17:16, Fu Wei РїРёС€РµС‚:
-> Hi Ian
+26.02.2016 14:13, fu.wei@linaro.org пишет:
+> From: Fu Wei <fu.wei@linaro.org>
 > 
-> On 23 February 2016 at 18:00, Ian Campbell <ian.campbell@citrix.com> wrote:
->> On Mon, 2016-02-22 at 17:29 +0800, Fu Wei wrote:
->>> Hi Julien,
->>>
->>> On 20 February 2016 at 00:28, Julien Grall <julien.grall@linaro.org>
->>> wrote:
->>>> Xen is currently crashing because of malformed compatible property for
->>>> the boot module. This is because the property string is not
->>>> null-terminated as requested by the ePAR spec.
->>>> ---
->>>>  grub-core/loader/arm64/xen_boot.c | 2 +-
->>>>  1 file changed, 1 insertion(+), 1 deletion(-)
->>>>
->>>> diff --git a/grub-core/loader/arm64/xen_boot.c b/grub-
->>>> core/loader/arm64/xen_boot.c
->>>> index a914eb8..8ae43d7 100644
->>>> --- a/grub-core/loader/arm64/xen_boot.c
->>>> +++ b/grub-core/loader/arm64/xen_boot.c
->>>> @@ -156,7 +156,7 @@ prepare_xen_module_params (struct xen_boot_binary
->>>> *module, void *xen_boot_fdt)
->>>>        grub_fdt_add_subnode (xen_boot_fdt, chosen_node, module_name);
->>>>
->>>>    retval = grub_fdt_set_prop (xen_boot_fdt, module_node, "compatible",
->>>> -                             MODULE_CUSTOM_COMPATIBLE,
->>>> sizeof(MODULE_CUSTOM_COMPATIBLE) - 1);
->>>> +                             MODULE_CUSTOM_COMPATIBLE,
->>>> sizeof(MODULE_CUSTOM_COMPATIBLE));
->>>>    if (retval)
->>>>      return grub_error (GRUB_ERR_IO, "failed to update FDT");
->>>>
->>>> --
->>>> 1.9.1
->>>
->>> I have tested it. yes, xen will crash without this patch.
->>> Tested-by: Fu Wei <fu.wei@linaro.org>
->>>
->>> BTW, since Vladimir has simplified the xen boot code , and Now Xen
->>> distinguishes modules by order.
->>> ------
->>> menuentry 'Foundation Model Xen test with initramfs' {
->>>     xen_hypervisor /xen -- no-bootscrub console=dtuart conswitch=x
->>> dtuart=serial0 dom0_mem=512M dom0_max_vcpus=2
->>>     xen_module /dom0_kernel_Image console=hvc0 root=/dev/ram0 ro
->>>     xen_module /dom0_initramfs.cpio
->>>     xen_module /xsm
->>>     devicetree /fvp-base-gicv2-psci.dtb
->>> }
->>> -----
->>>
->>> Maybe we should update doc to  coordinate with this change.
->>>
->>> And another problem is: How does XEN identify XSM?
->>> Test with the config file above, I got "(XEN) MODULE[3]:
->>> 00000008fabb4000 - 00000008fabb65e7 Unknown"
->>
->> I must confess when Vlad proposed this change I thought Xen was able to
->> automatically probe for whether a module was an XSM module. Perhaps it is
->> either broken or that functionality never existed to start with?
->>
+> delete: xen_linux, xen_initrd, xen_xsm
+> add: xen_module
 > 
-> From the test result, it seems that the latest xen can NOT
-> automatically probe XSM module, even we load xsm as the third module.
+> This update bases on
+>     commit 0edd750e50698854068358ea53528100a9192902
+>     Author: Vladimir Serbinenko <phcoder@gmail.com>
+>     Date:   Fri Jan 22 10:18:47 2016 +0100
 > 
-> the test branch is master branch. Please correct me if I tested it in wrong way.
+>         xen_boot: Remove obsolete module type distinctions.
+> 
+> Signed-off-by: Fu Wei <fu.wei@linaro.org>
+> ---
+>  docs/grub.texi | 33 ++++++++++-----------------------
+>  1 file changed, 10 insertions(+), 23 deletions(-)
+> 
+> diff --git a/docs/grub.texi b/docs/grub.texi
+> index 82f6fa4..3fbdd99 100644
+> --- a/docs/grub.texi
+> +++ b/docs/grub.texi
+> @@ -3861,9 +3861,7 @@ you forget a command, you can run the command @command{help}
+>  * videoinfo::                   List available video modes
+>  @comment * xen_*::              Xen boot commands
+>  * xen_hypervisor::              Load xen hypervisor binary
+> -* xen_linux::                   Load dom0 kernel for xen hypervisor
+> -* xen_initrd::                  Load dom0 initrd for dom0 kernel
+> -* xen_xsm::                     Load xen security module for xen hypervisor
+> +* xen_module::                  Load xen modules for xen hypervisor
+>  @end menu
+>  
+>  
+> @@ -5141,30 +5139,19 @@ verbatim as the @dfn{kernel command-line}. Any other binaries must be
+>  reloaded after using this command.
+>  @end deffn
+>  
+> -@node xen_linux
+> -@subsection xen_linux
+> +@node xen_module
+> +@subsection xen_module
+>  
+> -@deffn Command xen_linux file [arguments]
+> -Load a dom0 kernel image for xen hypervisor at the booting process of xen.
+> +@deffn Command xen_module [--nounzip] file [arguments]
+> +Load a module for xen hypervisor at the booting process of xen.
+>  The rest of the line is passed verbatim as the module command line.
+
+==
+> +On i386,  the modules will be identified by Multiboot(2) protocol.
+> +On arm64, each module will be identified by the order in which the
+> +modules are added.
+
+I think it is better to skip it entirely. It is not really correct -
+neither multiboot protocol provides any module identification (Xen
+probes module types), nor is i386 using multiboot2, nor can all modules
+be probed, so order still matters. To avoid confusion I'd simply
+replaced the above three lines with
+
+Modules should be loaded in the following order:
+
+> +The 1st module: dom0 kernel image
+> +The 2nd module: dom0 ramdisk (optional)
+
+This covers both supported platforms without going into too deep
+details; if you and Vladimir are OK, I'll commit with this change.
+
+>  @end deffn
+>  
+> -@node xen_initrd
+> -@subsection xen_initrd
+> -
+> -@deffn Command xen_initrd file
+> -Load a initrd image for dom0 kernel at the booting process of xen.
+> -@end deffn
+> -
+> -@node xen_xsm
+> -@subsection xen_xsm
+> -
+> -@deffn Command xen_xsm file
+> -Load a xen security module for xen hypervisor at the booting process of xen.
+> -See @uref{http://wiki.xen.org/wiki/XSM} for more detail.
+> -@end deffn
+> -
+> -
+>  @node Networking commands
+>  @section The list of networking commands
+>  
 > 
 
-That's exactly what code looks like. I.e. XSM is recognized only if
-bootloader provided xen,xsm-policy compatible property.
-
-OTOH looking at xsm_dt_policy_init(), XSM module has defined magic and
-multiboot version actually detects module type based on this magic. So I
-think it makes sense to extend process_multiboot_node() to check for XSM
-magic in case of unknown modules. This will make ARM behavior compatible
-with x86. Otherwise we simply won't be able to load XSM on ARM at all,
-given current implementation in GRUB.
 
