@@ -1,46 +1,55 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aaMna-0004iT-PA
-	for mharc-grub-devel@gnu.org; Mon, 29 Feb 2016 07:19:38 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:37768)
+	id 1aaN3q-0007HX-Bi
+	for mharc-grub-devel@gnu.org; Mon, 29 Feb 2016 07:36:26 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:41568)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1aaMnY-0004fI-9X
-	for grub-devel@gnu.org; Mon, 29 Feb 2016 07:19:37 -0500
+	(envelope-from <fedora.dm0@gmail.com>) id 1aaN3j-0007GU-JZ
+	for grub-devel@gnu.org; Mon, 29 Feb 2016 07:36:25 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1aaMnV-0003tr-4r
-	for grub-devel@gnu.org; Mon, 29 Feb 2016 07:19:36 -0500
-Received: from mx2.suse.de ([195.135.220.15]:59654)
+	(envelope-from <fedora.dm0@gmail.com>) id 1aaN3i-0008Iv-NZ
+	for grub-devel@gnu.org; Mon, 29 Feb 2016 07:36:19 -0500
+Received: from mail-yw0-x241.google.com ([2607:f8b0:4002:c05::241]:36060)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1aaMnU-0003tn-QR
-	for grub-devel@gnu.org; Mon, 29 Feb 2016 07:19:33 -0500
-X-Virus-Scanned: by amavisd-new at test-mx.suse.de
-Received: from relay2.suse.de (charybdis-ext.suse.de [195.135.220.254])
-	by mx2.suse.de (Postfix) with ESMTP id 968A3ABB4;
-	Mon, 29 Feb 2016 12:19:31 +0000 (UTC)
-Subject: Re: [PATCH v4 10/11] xen: modify page table construction
-To: The development of GNU GRUB <grub-devel@gnu.org>,
-	Daniel Kiper <daniel.kiper@oracle.com>
-References: <1456120999-5639-1-git-send-email-jgross@suse.com>
-	<1456120999-5639-11-git-send-email-jgross@suse.com>
-	<20160222091748.GO3482@olila.local.net-space.pl>
-	<56CAD4E0.80304@suse.com>
-	<20160222121858.GQ3482@olila.local.net-space.pl>
-	<56CAFF66.1080709@suse.com>
-	<20160222124805.GS3482@olila.local.net-space.pl>
-	<56CB09AE.3040301@suse.com>
-	<56CF4903.6020304@gmail.com> <56D40BB6.6090904@suse.com>
-From: Juergen Gross <jgross@suse.com>
-Message-ID: <56D4374F.5050209@suse.com>
-Date: Mon, 29 Feb 2016 13:19:27 +0100
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
-	Thunderbird/38.6.0
+	(envelope-from <fedora.dm0@gmail.com>) id 1aaN3i-0008Ir-J4
+	for grub-devel@gnu.org; Mon, 29 Feb 2016 07:36:18 -0500
+Received: by mail-yw0-x241.google.com with SMTP id h80so7619420ywc.3
+	for <grub-devel@gnu.org>; Mon, 29 Feb 2016 04:36:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:cc; bh=aoHg2c99rjn3qM16tBC2NsJklFMXplM9XSd6MPkYiGw=;
+	b=BLBy2/DfuEaWO2ZOzabFxdowq+b/wDIAo4uHdvhDreq+HpCvuWgp3sy8dXWl1/0sNr
+	PGRMrQzyART5b3c7F3YOP/c16KOY8TbyCImPwolEWLveq8tm4Z1vs3zoLxpKeJyGxwYn
+	81nITta3ytXtvpgtd0T0ahkjIkhobX5pfQLX1uwvKAd/cdelYXpIz9heVj7RjfRJZc+u
+	eiAvZqMXybYjItTcsSutvr8KkJx9G5RlWppRMR5QYsi7V1IimrprTJCSGNbFRVE5u70i
+	tuoli2OaJVZhbyib3P5M3e6CA2h/hhEWNXYexfz2Q7Ww/dtIzmwgDhBAdVIBhUa8ZLo9
+	qGBQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20130820;
+	h=x-gm-message-state:mime-version:in-reply-to:references:date
+	:message-id:subject:from:to:cc;
+	bh=aoHg2c99rjn3qM16tBC2NsJklFMXplM9XSd6MPkYiGw=;
+	b=E9tY3+GFMyAE7c/uzAY3PkEzDQwtiXK6VUsVcz72/Mka5+oR9Zi30YSRruaTCmtOc+
+	mSOJKtXrbFcDz6hLaFVKrLGmbcqQJj47nNS7q8trsfLKl6Hf8Emcyexgr+mQF4Bfkgza
+	/4RDQ06kacMx8K9FD/8C6ttEWr0Nv0jrSyAOMPHpq6pUmVL4gGnQGRnM90ROSvr/lHhH
+	7Xv47V1PMFycF24LsnZWCrwAlc5P7Rg4y5vIYQ1RvatSbOlG8LND6BHK155q0NJ9sKF7
+	RiWCt8FYFmlMK5SGn5QRR+y4bY61pDY8ctj52x4lKzx2XIGltSZoGrtqlDmgSgt4ggNZ
+	gdwQ==
+X-Gm-Message-State: AD7BkJJdtbF11GKNHk90IkzWdjHglVPvrDRjCLPDQntt2wTW1Wg34JqMxA7/70G5TQ0JUuX8cswpVqXO/esN1w==
 MIME-Version: 1.0
-In-Reply-To: <56D40BB6.6090904@suse.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x (no
-	timestamps) [generic]
-X-Received-From: 195.135.220.15
-Cc: phcoder@gmail.com, mchang@suse.com, xen-devel@lists.xen.org
+X-Received: by 10.13.201.131 with SMTP id l125mr8987963ywd.150.1456749378027; 
+	Mon, 29 Feb 2016 04:36:18 -0800 (PST)
+Received: by 10.37.112.197 with HTTP; Mon, 29 Feb 2016 04:36:17 -0800 (PST)
+In-Reply-To: <87ziuv9oxd.fsf@gmail.com>
+References: <87ziuv9oxd.fsf@gmail.com>
+Date: Mon, 29 Feb 2016 07:36:17 -0500
+Message-ID: <CAEvUa7n=T=vpKw1D3xc5g9mK72a4qZ_bAfJNWBFRpLww3zpmRA@mail.gmail.com>
+Subject: Re: [PATCH v5 1/2] Define the SMBIOS3 entry point structure on EFI
+From: David Michael <fedora.dm0@gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset=UTF-8
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 2607:f8b0:4002:c05::241
+Cc: Vladimir Serbinenko <phcoder@gmail.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -53,98 +62,19 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 29 Feb 2016 12:19:37 -0000
+X-List-Received-Date: Mon, 29 Feb 2016 12:36:25 -0000
 
-On 29/02/16 10:13, Juergen Gross wrote:
-> On 25/02/16 19:33, Andrei Borzenkov wrote:
->> 22.02.2016 16:14, Juergen Gross =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
->>> On 22/02/16 13:48, Daniel Kiper wrote:
->>>> On Mon, Feb 22, 2016 at 01:30:30PM +0100, Juergen Gross wrote:
->>>>> On 22/02/16 13:18, Daniel Kiper wrote:
->>>>>> On Mon, Feb 22, 2016 at 10:29:04AM +0100, Juergen Gross wrote:
->>>>>>> On 22/02/16 10:17, Daniel Kiper wrote:
->>>>>>>> On Mon, Feb 22, 2016 at 07:03:18AM +0100, Juergen Gross wrote:
->>>>>>>>> diff --git a/grub-core/lib/xen/relocator.c b/grub-core/lib/xen/=
-relocator.c
->>>>>>>>> index 8f427d3..a05b253 100644
->>>>>>>>> --- a/grub-core/lib/xen/relocator.c
->>>>>>>>> +++ b/grub-core/lib/xen/relocator.c
->>>>>>>>> @@ -29,6 +29,11 @@
->>>>>>>>>
->>>>>>>>>  typedef grub_addr_t grub_xen_reg_t;
->>>>>>>>>
->>>>>>>>> +struct grub_relocator_xen_paging_area {
->>>>>>>>> +  grub_xen_reg_t start;
->>>>>>>>> +  grub_xen_reg_t size;
->>>>>>>>> +};
->>>>>>>>> +
->>>>>>>>
->>>>>>>> ... this should have GRUB_PACKED because compiler may
->>>>>>>> add padding to align size member.
->>>>>>>
->>>>>>> Why would the compiler add padding to a structure containing two =
-items
->>>>>>> of the same type? I don't think the C standard would allow this.
->>>>>>>
->>>>>>> grub_xen_reg_t is either unsigned (32 bit) or unsigned long (64 b=
-it).
->>>>>>> There is no way this could require any padding.
->>>>>>
->>>>>> You are right but we should add this here just in case.
->>>>>
->>>>> Sorry, I don't think this makes any sense. The C standard is very c=
-lear
->>>>> in this case: a type requiring a special alignment has always a len=
-gth
->>>>> being a multiple of that alignment. Otherwise arrays wouldn't work.
->>>>
->>>> Sorry, I am not sure what do you mean by that.
->>>
->>> The size of any C type (no matter whether it is an integral type like
->>> "int" or a structure) has always the same alignment restriction as th=
-e
->>> type itself. So a type requiring 8 byte alignment will always have a
->>> size of a multiple of 8 bytes. This is mandatory for arrays to work, =
-as
->>> otherwise either the elements wouldn't be placed consecutively in mem=
-ory
->>> or the alignment restrictions wouldn't be obeyed for all elements.
->>>
->>
->> I too not follow how it is relevant to this case. We talk about intern=
-al
->> padding between structure members, not between array elements.
->>
->>> For our case it means that two structure elements of the same type wi=
-ll
->>> never require a padding between them, thus the annotation with "packe=
-d"
->>> can't serve any purpose.
->>>
->>
->> Well, I am not aware of any requirement. Compiler may add arbitrary
->> padding between structure elements; it is only prohibited to add paddi=
-ng
->> at the beginning. Sure, it would be unusual, but never say "never" ...
->> also should Xen ever be ported to architecture where types are not
->> self-aligned it will become an issue.
->=20
-> So you are telling me that _all_ interfaces between e.g. Linux, grub2,
-> Xen and all wire protocols not attributed with "packed" are just wrong?
->=20
-> Sorry, I don't think this is true.
+On Sat, Feb 20, 2016 at 2:12 PM, David Michael <fedora.dm0@gmail.com> wrote:
+> This adds the GUID and includes it in the lsefisystab module.
 
-Okay, just found a reference: The x86 ABI states:
+Pinging to check if these two can make it into 2.02.
 
-Aggregates and Unions
----------------------
-Structures and unions assume the alignment of their most strictly
-aligned component. Each member is assigned to the lowest available
-offset with the appropriate alignment. The size of any object is always
-a multiple of the object=E2=80=98s alignment.
+Side note:  I was trying a CoreOS snapshot the other day and noticed
+they've applied these patches, so here is another use case for them.
 
-I don't think any x86 C-compiler will violate the x86 ABI.
+https://github.com/coreos/scripts/commit/1f7c749b2d9693bf6a85bcbdea7b8dd4065a0924
 
+Thanks.
 
-Juergen
+David
 
