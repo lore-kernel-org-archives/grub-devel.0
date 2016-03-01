@@ -1,56 +1,68 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aapkQ-0007Mx-L7
-	for mharc-grub-devel@gnu.org; Tue, 01 Mar 2016 14:14:18 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:57349)
+	id 1aapsg-00047y-GY
+	for mharc-grub-devel@gnu.org; Tue, 01 Mar 2016 14:22:50 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:59362)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1aapkO-0007Mj-5K
-	for grub-devel@gnu.org; Tue, 01 Mar 2016 14:14:17 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1aapsZ-00047f-7T
+	for grub-devel@gnu.org; Tue, 01 Mar 2016 14:22:48 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1aapkM-0003oG-Ss
-	for grub-devel@gnu.org; Tue, 01 Mar 2016 14:14:16 -0500
-Received: from mail-wm0-x229.google.com ([2a00:1450:400c:c09::229]:34086)
+	(envelope-from <arvidjaar@gmail.com>) id 1aapsV-0005t9-Q5
+	for grub-devel@gnu.org; Tue, 01 Mar 2016 14:22:43 -0500
+Received: from mail-lb0-x230.google.com ([2a00:1450:4010:c04::230]:33918)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1aapkM-0003nt-Io
-	for grub-devel@gnu.org; Tue, 01 Mar 2016 14:14:14 -0500
-Received: by mail-wm0-x229.google.com with SMTP id p65so49538478wmp.1
-	for <grub-devel@gnu.org>; Tue, 01 Mar 2016 11:14:14 -0800 (PST)
+	(envelope-from <arvidjaar@gmail.com>) id 1aapsV-0005sw-Cu
+	for grub-devel@gnu.org; Tue, 01 Mar 2016 14:22:39 -0500
+Received: by mail-lb0-x230.google.com with SMTP id of3so105116971lbc.1
+	for <grub-devel@gnu.org>; Tue, 01 Mar 2016 11:22:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:references:in-reply-to:from:date:message-id:subject:to; 
-	bh=/n/eSio/BRqGtdkN6IMlJDWrsz+g5lj4EbOETdsBR4k=;
-	b=bFV12geg9uSkd9R/jA7/x3Pz1h+kQNsQ+x6YlAhckxeFDuAPvnoYHHnhh8eE2o5zNh
-	u2W3MySsn7jo54FWc94UPupAMSh8GyQKG19Z4b2DlCB3bL0HoHR9euwKNC6ga0hlgEx7
-	9Hg6bQn23q2thlWp5cKMM20wAlMvOgGLi30UrJMA6ZB9p2SRm1TSmfrW3lJs+Bk9vYQt
-	dZ1cCpiTe51JGb7gkk7mqjubR8QOGD8R5oHs7cCgxhQewl6JuRDAo+pPrQ5W0jt0BbMM
-	v9A1CeyGfKRJx9xN6UGY48FS7pt8tUn72zH4cZmRBnMM+w87i8pN07SXlc0u3jfHAAoF
-	v8Cw==
+	h=subject:to:references:cc:from:message-id:date:user-agent
+	:mime-version:in-reply-to:content-transfer-encoding;
+	bh=zV8DlzixlkBffNXoIxU+XQI9wf6O/JaQmITvK2MQWAQ=;
+	b=X/aQMGNTldqtJ3UskeFunqt8dbCA0gyTjtflXwqtI8M0zc+w1IWvv6OnWMlDR8HBLv
+	vFiqOISGc8Yf6LWfzVSGd4DeRwePmaEeSymXb68uonkT+TdZTkCypZkahQSa7L/+maJa
+	MVmv2uXnoaWMwGoFmxVx2eh66SAP+VR16NMgLsDkVPjRc2fHg2YeqGgy6b26xAf3Ymx3
+	Pl6b487fBJYxkZQZG7h4WrhJcI8Dc5/vpAKvEfb0nugYLD7Indm9Fh7327y5D3y5Df0h
+	aJlgsxhTd42sEj32Oc+SHoHLo5uMsf/uD6a4TgUsYUTD+4a9f6azKL35c4GAb1Py3l1A
+	8Cdw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20130820;
-	h=x-gm-message-state:mime-version:references:in-reply-to:from:date
-	:message-id:subject:to;
-	bh=/n/eSio/BRqGtdkN6IMlJDWrsz+g5lj4EbOETdsBR4k=;
-	b=VUKlYQ/DB39NnZd9XjnKnI0UcS/CwCHwfuW+fcqUFufsbRFZ2Qzd2ykBs0A1N27L0m
-	ofMggWnbGsOX14zwe93A06MW6DvH+oqpM5H/KGFmYGdV19bVA1WB5oJVHgDjFaOI4plH
-	0T8eOsXT8coIez4xQNnYEDjI4bN0VlV5Zr4xKXODkW5qQ1RCW071GZgkya3x6nVOBgiH
-	5pvKESUDxzEf5wTyFr8x7X5Ubw5E7VnGyPxVYQtkjGLxZFHWaqtroohDhFNDB5gm8Zpn
-	c4zsPtRrdrkkTCY/xkDWXiWcOK4SHEL/yCNE07nPtZ2R3q/hfS5QCzl4i0zM2/q64++Q
-	1ARA==
-X-Gm-Message-State: AD7BkJK8fGZEmq5fn3wSwxN2yiKG0lVywqry2SV+fTRxgNlWl9jrAZ0GNeJqTA9Kowj4J0+0EarMvsB5tLvfnQ==
-X-Received: by 10.194.60.20 with SMTP id d20mr24881572wjr.109.1456859653601;
-	Tue, 01 Mar 2016 11:14:13 -0800 (PST)
+	h=x-gm-message-state:subject:to:references:cc:from:message-id:date
+	:user-agent:mime-version:in-reply-to:content-transfer-encoding;
+	bh=zV8DlzixlkBffNXoIxU+XQI9wf6O/JaQmITvK2MQWAQ=;
+	b=YbG+MNT5ZE2wwLmpXXaz7dZE3TPNLbMuIKEnO9JUSMQPVD6x2FKQH9G9AWopKXLaGh
+	8wyNpjLw4j2WzeWFH9werPRfhAJjwGX3Y5NL5QqZriqt9phEIxqlRP6jqr8GWKR1pI32
+	GuUImOaUgaXgrhya2yKoS2hHOX3x/GB6aWILKH/KuKlo5lCLExD+PtX/oT0sbu8sBkGJ
+	FjV+35TmGJWwLFmX+5sor3YPGy9Jk1A5LTeuyeiWv3azzvTA7AOvko9j0mSOFv4X1BL3
+	I0hCnuadvcrzCk/pU43Rn/qVrkw5I+Aj51BKotWFsT0EFqkVzgRO7xYZfpFyQ6IntxBu
+	wGqA==
+X-Gm-Message-State: AD7BkJJ+yJ4WV+I6AXZKrtKQ1Gn88pMeLoMJehZa4D9FofPlJKLxIxSE7J1Vpbz0+EwzVA==
+X-Received: by 10.112.137.41 with SMTP id qf9mr8540741lbb.140.1456860158476;
+	Tue, 01 Mar 2016 11:22:38 -0800 (PST)
+Received: from [192.168.1.41] (ppp109-252-76-159.pppoe.spdop.ru.
+	[109.252.76.159]) by smtp.gmail.com with ESMTPSA id
+	cc7sm5015908lbd.11.2016.03.01.11.22.37
+	(version=TLSv1/SSLv3 cipher=OTHER);
+	Tue, 01 Mar 2016 11:22:37 -0800 (PST)
+Subject: Re: [PATCH] dns: realloc address buffer after each packet
+To: Josef Bacik <jbacik@fb.com>,
+	The development of GNU GRUB <grub-devel@gnu.org>
+References: <1456341072-13356-1-git-send-email-jbacik@fb.com>
+	<CAA91j0XWh9C7GxmBGWPRhNnWU4u4LRM_ooRcup+qMSxY=r0ENg@mail.gmail.com>
+	<56D058B3.6060202@fb.com> <56D1DF39.5060005@gmail.com>
+	<56D5C572.3020600@fb.com>
+From: Andrei Borzenkov <arvidjaar@gmail.com>
+X-Enigmail-Draft-Status: N1110
+Message-ID: <56D5EBFC.7010504@gmail.com>
+Date: Tue, 1 Mar 2016 22:22:36 +0300
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
+	Thunderbird/38.5.1
 MIME-Version: 1.0
-References: <56D30278.1090204@gmail.com> <56D32316.5040806@gmail.com>
-	<56D323D3.7040909@gmail.com>
-	<CAEaD8JPE9tO6FFHn1UJQsotzfSg2BoXT3hRfoZNUd13PWNAYWw@mail.gmail.com>
-	<56D5E913.3090306@gmail.com>
-In-Reply-To: <56D5E913.3090306@gmail.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Tue, 01 Mar 2016 19:14:03 +0000
-Message-ID: <CAEaD8JNxbdXjUAnAZ-JvpPK1S0HZCTV-Nj78=Z8Fg2iDcEAmYg@mail.gmail.com>
-Subject: Re: 2.02~beta3 release
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary=047d7b86c8da240158052d019275
+In-Reply-To: <56D5C572.3020600@fb.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2a00:1450:400c:c09::229
+X-Received-From: 2a00:1450:4010:c04::230
+Cc: Kernel Team <kernel-team@fb.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -63,151 +75,97 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 01 Mar 2016 19:14:17 -0000
+X-List-Received-Date: Tue, 01 Mar 2016 19:22:48 -0000
 
---047d7b86c8da240158052d019275
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+01.03.2016 19:38, Josef Bacik пишет:
+> On 02/27/2016 12:39 PM, Andrei Borzenkov wrote:
+>> 26.02.2016 16:52, Josef Bacik пишет:
+>>> On 02/26/2016 05:22 AM, Andrei Borzenkov wrote:
+>>>> On Wed, Feb 24, 2016 at 10:11 PM, Josef Bacik <jbacik@fb.com> wrote:
+>>>>> Sometimes DNS responses come in slower than we poll for them which
+>>>>> can lead us
+>>>>> to process multiple DNS packets which overflows the addresses array.
+>>>>> So instead
+>>>>> realloc the array each time to make sure we are accounting for any
+>>>>> answers we
+>>>>> currently have in the address array.  We also move the caching of the
+>>>>> addresses
+>>>>> outside of the recv hook so we can be sure to cache all the responses
+>>>>> at once
+>>>>> instead of one packet at a time.  Thanks,
+>>>>>
+>>>>
+>>>> This still does not address the problem that we stop waiting for
+>>>> further packets as soon as we get any response, so we still depend on
+>>>> delivery order to get correct record.
+>>>>
+>>>> What about following
+>>>>
+>>>> - send both A and AAAA query concurrently if requested
+>>>> - keep track of both requests (i.e. have data.id[2] and
+>>>> data.addresses[2])
+>>>> - reset request ID (or otherwise mark it as "received") as soon as we
+>>>> got reply. Note that reply may contain no addresses - NXDOMAIN is
+>>>> prerfectly valid - so condition should not be "got any record of type
+>>>> A or AAAA" as it is now but rather simply "got reply to request with
+>>>> id XX". This also allows us to implement negative caching at some
+>>>> point :)
+>>>
+>>> So we check the rcode so a NXDOMAIN response will just be discarded, we
+>>> don't have to worry about this case.
+>>>
+>>>> - return both A and AAAA results separately to grub_net_dns_lookup()
+>>>> - combine them in grub_net_dns_lookup() depending on preference - i.e.
+>>>> put either A or AAAA first in final result.
+>>>>
+>>>> This seems to cover all issues so far - we do not wait too long, we
+>>>> are guaranteed to get both A and AAAA if we request them and we return
+>>>> them in proper order for further processing.
+>>>>
+>>>> Do I miss something?
+>>>>
+>>>
+>>> So my patch previous to this one changes it so DNS servers we get from
+>>> dhcp are bound to either ipv4 or ipv6, so the only way we get
+>>> PREFER_IPV* is if an admin sets it.
+>>
+>> In this case I do not follow why you want to collect multiple answers in
+>> the first place. The only reason for me was to make sure we have both A
+>> and AAAA replies; otherwise every reply packet is supposed to contain
+>> exactly the same content. Following this logic the right thing to do is
+>> to just drop all subsequent duplicated replies.
+> 
+> I don't want to collect multiple answers.  We bail as soon as we get an
+> answer we care about. 
 
-My mistake. I'm going to fix it
+No, we do not. In DNS receive hook we set stop condition and bail out
+when grub_net_poll_cards() checks it. But it checks it only after going
+through all active cards. Multiple DNS servers may be reachable through
+different cards so we can have multiple packets from different servers
+in the same iteration, before stop condition is checked. And even with
+single active card we may still get multiple packets even from single
+server in case replies were delayed because receive_packets() consumes
+multiple packets if present.
 
-Le mar. 1 mars 2016 20:10, Andrei Borzenkov <arvidjaar@gmail.com> a =C3=A9c=
-rit :
+> If a user sets --prefer-ipv6 then they must have
+> an environment that also gives them an ipv4 address so they can handle
+> an A record response.  I want to make sure that we only get both an A
+> and AAAA record when we have both kinds of ipvX interfaces, and if not
+> we bail as soon as we get one we want.
+> 
+>>
+>>>   So now the only time we'll get both
+>>> an A _and_ an AAAA record is if we have both types of interfaces on the
+>>> system, so it won't matter which answer is first as we'll be able to
+>>> send traffic to either.
+>>
+>> User can set preference using net_add_dns --prefer-ipvX | --only-ipvX.
+>> We should respect it.
+>>
+> 
+> And we still will, prefer means we try but we don't make guarantees and
+> the --only will work as it has always worked.  Thanks,
+> 
+> Josef
 
-> 29.02.2016 11:16, Vladimir 'phcoder' Serbinenko =D0=BF=D0=B8=D1=88=D0=B5=
-=D1=82:
-> > On Sunday, February 28, 2016, Andrei Borzenkov <arvidjaar@gmail.com>
-> wrote:
-> >
-> >> 28.02.2016 19:40, Andrei Borzenkov =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
-> >>> You forgot to tag GIT. I think we discussed that release tag should b=
-e
-> >>> signed, not sure if this is achievable.
-> >>
-> >> Oh, sorry, was confused that tag name pattern is different from beta2.
-> >> We should pick one rule and stick to it (I do not really care which).
-> >>
-> >> I added signed tag in both formats now. Thank you for reminder.
-> >
->
->
-> Something is strange.
->
-> bor@bor-Latitude-E5450:~/src/grub$ git log -n2 grub-2.02-beta3
-> commit b4fc7bc2fdfbcb726e9094d8b1848b393364de77
-> Merge: c4748ea 8207874
-> Author: Vladimir Serbinenko <phcoder@gmail.com>
-> Date:   Sun Feb 28 15:22:52 2016 +0100
->
->     Merge branch 'master' into next
->
-> commit 8207874e5d0d05159fd8c531c87f0f6e4653b8a6
-> Author: Vladimir Serbinenko <phcoder@gmail.com>
-> Date:   Sun Feb 28 03:07:41 2016 +0100
->
->     Release 2.02~beta3
->
-> bor@bor-Latitude-E5450:~/src/grub$ git log -n2 master
-> commit d017ea8ede3f76aaf6b6c9dabe3e96af0eebd395
-> Author: Andrei Borzenkov <arvidjaar@gmail.com>
-> Date:   Sun Feb 28 21:52:08 2016 +0300
->
->     NEWS update
->
-> commit 8207874e5d0d05159fd8c531c87f0f6e4653b8a6
-> Author: Vladimir Serbinenko <phcoder@gmail.com>
-> Date:   Sun Feb 28 03:07:41 2016 +0100
->
->     Release 2.02~beta3
->
->
-> I expected tag to point to commit
-> 8207874e5d0d05159fd8c531c87f0f6e4653b8a6 on master.
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->
-
---047d7b86c8da240158052d019275
-Content-Type: text/html; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-
-<p dir=3D"ltr">My mistake. I&#39;m going to fix it</p>
-<br><div class=3D"gmail_quote"><div dir=3D"ltr">Le mar. 1 mars 2016 20:10, =
-Andrei Borzenkov &lt;<a href=3D"mailto:arvidjaar@gmail.com">arvidjaar@gmail=
-.com</a>&gt; a =C3=A9crit=C2=A0:<br></div><blockquote class=3D"gmail_quote"=
- style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">29=
-.02.2016 11:16, Vladimir &#39;phcoder&#39; Serbinenko =D0=BF=D0=B8=D1=88=D0=
-=B5=D1=82:<br>
-&gt; On Sunday, February 28, 2016, Andrei Borzenkov &lt;<a href=3D"mailto:a=
-rvidjaar@gmail.com" target=3D"_blank">arvidjaar@gmail.com</a>&gt; wrote:<br=
->
-&gt;<br>
-&gt;&gt; 28.02.2016 19:40, Andrei Borzenkov =D0=BF=D0=B8=D1=88=D0=B5=D1=82:=
-<br>
-&gt;&gt;&gt; You forgot to tag GIT. I think we discussed that release tag s=
-hould be<br>
-&gt;&gt;&gt; signed, not sure if this is achievable.<br>
-&gt;&gt;<br>
-&gt;&gt; Oh, sorry, was confused that tag name pattern is different from be=
-ta2.<br>
-&gt;&gt; We should pick one rule and stick to it (I do not really care whic=
-h).<br>
-&gt;&gt;<br>
-&gt;&gt; I added signed tag in both formats now. Thank you for reminder.<br=
->
-&gt;<br>
-<br>
-<br>
-Something is strange.<br>
-<br>
-bor@bor-Latitude-E5450:~/src/grub$ git log -n2 grub-2.02-beta3<br>
-commit b4fc7bc2fdfbcb726e9094d8b1848b393364de77<br>
-Merge: c4748ea 8207874<br>
-Author: Vladimir Serbinenko &lt;<a href=3D"mailto:phcoder@gmail.com" target=
-=3D"_blank">phcoder@gmail.com</a>&gt;<br>
-Date:=C2=A0 =C2=A0Sun Feb 28 15:22:52 2016 +0100<br>
-<br>
-=C2=A0 =C2=A0 Merge branch &#39;master&#39; into next<br>
-<br>
-commit 8207874e5d0d05159fd8c531c87f0f6e4653b8a6<br>
-Author: Vladimir Serbinenko &lt;<a href=3D"mailto:phcoder@gmail.com" target=
-=3D"_blank">phcoder@gmail.com</a>&gt;<br>
-Date:=C2=A0 =C2=A0Sun Feb 28 03:07:41 2016 +0100<br>
-<br>
-=C2=A0 =C2=A0 Release 2.02~beta3<br>
-<br>
-bor@bor-Latitude-E5450:~/src/grub$ git log -n2 master<br>
-commit d017ea8ede3f76aaf6b6c9dabe3e96af0eebd395<br>
-Author: Andrei Borzenkov &lt;<a href=3D"mailto:arvidjaar@gmail.com" target=
-=3D"_blank">arvidjaar@gmail.com</a>&gt;<br>
-Date:=C2=A0 =C2=A0Sun Feb 28 21:52:08 2016 +0300<br>
-<br>
-=C2=A0 =C2=A0 NEWS update<br>
-<br>
-commit 8207874e5d0d05159fd8c531c87f0f6e4653b8a6<br>
-Author: Vladimir Serbinenko &lt;<a href=3D"mailto:phcoder@gmail.com" target=
-=3D"_blank">phcoder@gmail.com</a>&gt;<br>
-Date:=C2=A0 =C2=A0Sun Feb 28 03:07:41 2016 +0100<br>
-<br>
-=C2=A0 =C2=A0 Release 2.02~beta3<br>
-<br>
-<br>
-I expected tag to point to commit<br>
-8207874e5d0d05159fd8c531c87f0f6e4653b8a6 on master.<br>
-<br>
-<br>
-_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank">Grub-devel@gnu.org<=
-/a><br>
-<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
-rrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/grub-devel</=
-a><br>
-</blockquote></div>
-
---047d7b86c8da240158052d019275--
 
