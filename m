@@ -1,60 +1,61 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aanJZ-00054e-Mc
-	for mharc-grub-devel@gnu.org; Tue, 01 Mar 2016 11:38:25 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:55770)
+	id 1aanpp-0000p1-QW
+	for mharc-grub-devel@gnu.org; Tue, 01 Mar 2016 12:11:45 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:44189)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <prvs=2868403573=jbacik@fb.com>) id 1aanJW-00051H-Hn
-	for grub-devel@gnu.org; Tue, 01 Mar 2016 11:38:23 -0500
+	(envelope-from <leif.lindholm@linaro.org>) id 1aanpn-0000ot-Ji
+	for grub-devel@gnu.org; Tue, 01 Mar 2016 12:11:44 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <prvs=2868403573=jbacik@fb.com>) id 1aanJS-0001aF-7q
-	for grub-devel@gnu.org; Tue, 01 Mar 2016 11:38:22 -0500
-Received: from mx0a-00082601.pphosted.com ([67.231.145.42]:18947)
+	(envelope-from <leif.lindholm@linaro.org>) id 1aanph-0006OM-TF
+	for grub-devel@gnu.org; Tue, 01 Mar 2016 12:11:43 -0500
+Received: from mail-io0-x235.google.com ([2607:f8b0:4001:c06::235]:36529)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <prvs=2868403573=jbacik@fb.com>) id 1aanJR-0001Zb-Vs
-	for grub-devel@gnu.org; Tue, 01 Mar 2016 11:38:18 -0500
-Received: from pps.filterd (m0044012.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.15.0.59/8.15.0.59) with SMTP id
-	u21GZKtN030456; Tue, 1 Mar 2016 08:38:16 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=fb.com;
-	h=subject : to : references
-	: cc : from : message-id : date : mime-version : in-reply-to :
-	content-type : content-transfer-encoding; s=facebook;
-	bh=J8pBDepb6N7vnfG75r2MFgdqHIBXp+SGgK57iwxcEPw=;
-	b=AyP9ox6k8Pp/bwbUxk+6szHnhI9xTBUYQc0Kv7Dz6GX4mxWVzYRKnCnGnoO9XodMhTbA
-	LqQraF4VA9zBRAOfuiHf891EOZXwOBMhSU+iq93Z3HZxfTTvxr1WI7HBwW9NfYI9bQci
-	isfe/6xeiMX9O5FZN18UEs0M8v6sGG3KBec= 
-Received: from mail.thefacebook.com ([199.201.64.23])
-	by mx0a-00082601.pphosted.com with ESMTP id 21dd83rg8d-1
-	(version=TLSv1/SSLv3 cipher=AES128-SHA bits=128 verify=NOT);
-	Tue, 01 Mar 2016 08:38:16 -0800
-Received: from localhost.localdomain (192.168.52.123) by mail.thefacebook.com
-	(192.168.16.23) with Microsoft SMTP Server (TLS) id 14.3.248.2;
-	Tue, 1 Mar 2016 08:38:12 -0800
-Subject: Re: [PATCH] dns: realloc address buffer after each packet
-To: Andrei Borzenkov <arvidjaar@gmail.com>, The development of GNU GRUB
-	<grub-devel@gnu.org>
-References: <1456341072-13356-1-git-send-email-jbacik@fb.com>
-	<CAA91j0XWh9C7GxmBGWPRhNnWU4u4LRM_ooRcup+qMSxY=r0ENg@mail.gmail.com>
-	<56D058B3.6060202@fb.com> <56D1DF39.5060005@gmail.com>
-From: Josef Bacik <jbacik@fb.com>
-Message-ID: <56D5C572.3020600@fb.com>
-Date: Tue, 1 Mar 2016 11:38:10 -0500
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
-	Thunderbird/38.6.0
+	(envelope-from <leif.lindholm@linaro.org>) id 1aanph-0006OI-Mm
+	for grub-devel@gnu.org; Tue, 01 Mar 2016 12:11:37 -0500
+Received: by mail-io0-x235.google.com with SMTP id l127so229741103iof.3
+	for <grub-devel@gnu.org>; Tue, 01 Mar 2016 09:11:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linaro.org; s=google;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:content-transfer-encoding;
+	bh=VYbzTUvxqvqkGTpotp/mo3dqyMpgbU5Kn9rXA2db7tY=;
+	b=Nlkp3pxBmU1X5F31Q51UPd7DjEkcsHWNsHbYPZBAGbZf/QKgepN3Jw9mAtIWt0xbmB
+	7kGMxmOEwl/sIqi8uMvAMyARd6VJA8YdjIRkr24xE0rf1mJSWxMIDuxKQN1o9IvEqA85
+	mixXiOIRN+f+K0QVxtQfV12hBRo82Bf9cC6Gg=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20130820;
+	h=x-gm-message-state:mime-version:in-reply-to:references:date
+	:message-id:subject:from:to:content-transfer-encoding;
+	bh=VYbzTUvxqvqkGTpotp/mo3dqyMpgbU5Kn9rXA2db7tY=;
+	b=FrS6UwquzINAXneOWfhrHnxSTTu/LMiXVI8EztUpx6At2hBIwJ9UMdfY653hjp1nyb
+	xi7TqO+EZpFD9hSGO0NlKvY6GihuuK4Vso63qY0QHGXI7+UgF6bKSpU3ihtilsnweZ6n
+	N2ZYTHqtClFv4dDOanpI74ycL/DRN5pVUseyDQhFQb62ovRiVdiLQC51SZM18w0IkCwE
+	Q5206x+KulAWUl4sQJ6yb9h2Toy+Wpa+6osdsep2NwwGU8Lvnxe12G39+Xp/LSA7BnHw
+	FWZKypIBaw9XnracI/JRRf6vNRsSH+beD+mkfo+SE1weeXLxStcHP01TzHjKwheOK3kT
+	ArMw==
+X-Gm-Message-State: AG10YOS0SwNRu1miGUJ3c1CHwtwpsQ4BqSBUQWxtrWpgXDotGUK8IpC0axvWoVFgWLu18ayABygig0JIIFFqvtbn
 MIME-Version: 1.0
-In-Reply-To: <56D1DF39.5060005@gmail.com>
-Content-Type: text/plain; charset="utf-8"; format=flowed
-X-Originating-IP: [192.168.52.123]
-X-Proofpoint-Spam-Reason: safe
-X-FB-Internal: Safe
-X-Proofpoint-Virus-Version: vendor=fsecure engine=2.50.10432:, ,
-	definitions=2016-03-01_09:, , signatures=0
+X-Received: by 10.107.33.7 with SMTP id h7mr25624234ioh.30.1456852296957; Tue,
+	01 Mar 2016 09:11:36 -0800 (PST)
+Received: by 10.64.128.38 with HTTP; Tue, 1 Mar 2016 09:11:36 -0800 (PST)
+In-Reply-To: <56CDEB27.6060606@gmail.com>
+References: <1455898714-25127-1-git-send-email-leif.lindholm@linaro.org>
+	<1455898714-25127-2-git-send-email-leif.lindholm@linaro.org>
+	<56CABF64.7020003@gmail.com>
+	<20160222140255.GO1159@bivouac.eciton.net>
+	<56CB3DB9.4050102@gmail.com>
+	<20160224115921.GU1159@bivouac.eciton.net>
+	<CAA91j0XqTGQ1jGB7AhJ7GKyn2EumdzYR+-SBty+uF3wz+oCj8Q@mail.gmail.com>
+	<20160224135738.GV1159@bivouac.eciton.net>
+	<56CDEB27.6060606@gmail.com>
+Date: Tue, 1 Mar 2016 17:11:36 +0000
+Message-ID: <CAF7UmSwm3d79Yw4Wz+xwpP97e4re6rsqxkyB5+r8=J6z2F8K2Q@mail.gmail.com>
+Subject: Re: [PATCH 1/2] disk: Add support for device-specific malloc function
+From: Leif Lindholm <leif.lindholm@linaro.org>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
-X-MIME-Autoconverted: from 8bit to quoted-printable by
-	mx0a-00082601.pphosted.com id u21GZKtN030456
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic]
-X-Received-From: 67.231.145.42
-Cc: Kernel Team <kernel-team@fb.com>
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 2607:f8b0:4001:c06::235
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -67,90 +68,55 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 01 Mar 2016 16:38:23 -0000
+X-List-Received-Date: Tue, 01 Mar 2016 17:11:44 -0000
 
-On 02/27/2016 12:39 PM, Andrei Borzenkov wrote:
-> 26.02.2016 16:52, Josef Bacik =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
->> On 02/26/2016 05:22 AM, Andrei Borzenkov wrote:
->>> On Wed, Feb 24, 2016 at 10:11 PM, Josef Bacik <jbacik@fb.com> wrote:
->>>> Sometimes DNS responses come in slower than we poll for them which
->>>> can lead us
->>>> to process multiple DNS packets which overflows the addresses array.
->>>> So instead
->>>> realloc the array each time to make sure we are accounting for any
->>>> answers we
->>>> currently have in the address array.  We also move the caching of th=
-e
->>>> addresses
->>>> outside of the recv hook so we can be sure to cache all the response=
-s
->>>> at once
->>>> instead of one packet at a time.  Thanks,
+On 24 February 2016 at 17:40, Andrei Borzenkov <arvidjaar@gmail.com> wrote:
+> 24.02.2016 16:57, Leif Lindholm =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
+>> On Wed, Feb 24, 2016 at 03:09:13PM +0300, Andrei Borzenkov wrote:
+>>>>> Could you test attached patch with your alignment fixes on top. This
+>>>>> implements my idea of using shared buffers. Seems to work in naive te=
+sting.
 >>>>
+>>>> Testing this with a grub-mkstandalone image, I get:
+>>>>
+>>>> kern/dl.c:556: flushing 0x10f1 bytes at 0x9ffb5ac20
+>>>> kern/dl.c:649: module name: tar
+>>>> kern/dl.c:650: init function: 0x9ffb5b220
+>>>> kern/disk.c:217: Opening `memdisk'...
+>>>> kern/fs.c:56: Detecting tarfs...
+>>>>
+>>>> And then spectacular crash in UEFI due to an EL2 translation fault.
 >>>
->>> This still does not address the problem that we stop waiting for
->>> further packets as soon as we get any response, so we still depend on
->>> delivery order to get correct record.
->>>
->>> What about following
->>>
->>> - send both A and AAAA query concurrently if requested
->>> - keep track of both requests (i.e. have data.id[2] and
->>> data.addresses[2])
->>> - reset request ID (or otherwise mark it as "received") as soon as we
->>> got reply. Note that reply may contain no addresses - NXDOMAIN is
->>> prerfectly valid - so condition should not be "got any record of type
->>> A or AAAA" as it is now but rather simply "got reply to request with
->>> id XX". This also allows us to implement negative caching at some
->>> point :)
+>>> To be sure - is it with my patch alone or with your patches? If some
+>>> more patches are used - could you send exact diff to trunk to avoid
+>>> misunderstanding?
 >>
->> So we check the rcode so a NXDOMAIN response will just be discarded, w=
-e
->> don't have to worry about this case.
->>
->>> - return both A and AAAA results separately to grub_net_dns_lookup()
->>> - combine them in grub_net_dns_lookup() depending on preference - i.e.
->>> put either A or AAAA first in final result.
->>>
->>> This seems to cover all issues so far - we do not wait too long, we
->>> are guaranteed to get both A and AAAA if we request them and we retur=
-n
->>> them in proper order for further processing.
->>>
->>> Do I miss something?
->>>
->>
->> So my patch previous to this one changes it so DNS servers we get from
->> dhcp are bound to either ipv4 or ipv6, so the only way we get
->> PREFER_IPV* is if an admin sets it.
+>> Double checked with only your patch on top of
+>> 1b782e902e69516f82158203674d4951a40c82d4 (previously running with
+>> _only_ my alignment fixup in efidisk.c). Same behaviour.
 >
-> In this case I do not follow why you want to collect multiple answers i=
-n
-> the first place. The only reason for me was to make sure we have both A
-> and AAAA replies; otherwise every reply packet is supposed to contain
-> exactly the same content. Following this logic the right thing to do is
-> to just drop all subsequent duplicated replies.
-
-I don't want to collect multiple answers.  We bail as soon as we get an=20
-answer we care about.  If a user sets --prefer-ipv6 then they must have=20
-an environment that also gives them an ipv4 address so they can handle=20
-an A record response.  I want to make sure that we only get both an A=20
-and AAAA record when we have both kinds of ipvX interfaces, and if not=20
-we bail as soon as we get one we want.
-
+> I cannot reproduce it on x86_64 (also with mm-debug enabled) and I do
+> not know how to load standalone image on ppc; is it possible to use QEMU
+> to run ARM64 (I assume you have it)? If not what are options to test it?
 >
->>   So now the only time we'll get both
->> an A _and_ an AAAA record is if we have both types of interfaces on th=
-e
->> system, so it won't matter which answer is first as we'll be able to
->> send traffic to either.
->
-> User can set preference using net_add_dns --prefer-ipvX | --only-ipvX.
-> We should respect it.
->
+> Anyway, there was one problem I fixed later (although I did not get any
+> issue before as well), I attach updated version. Thank you for testing!
 
-And we still will, prefer means we try but we don't make guarantees and=20
-the --only will work as it has always worked.  Thanks,
+I can confirm that:
+1) The first patch exhibits no bad behaviour on QEMU [1].
+2) The second patch exhibits no bad behaviour on either QEMU nor HW.
 
-Josef
+This still generates fixups in efidisk for each call though.
+Could I rework my disk->malloc patch on top of this for 2.02 release?
+
+/
+    Leif
+
+[1] qemu-system-aarch64 -m 1024 -cpu cortex-a57 -M virt -bios
+QEMU_EFI.fd -nographic -hda fat:fat/
+With QEMU_EFI.fd from
+http://releases.linaro.org/components/kernel/uefi-linaro/16.02/debug/qemu64=
+/
+And fat/ being a directory holding the image generated with grub-mkstandalo=
+ne.
 
