@@ -1,73 +1,81 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aabMC-0002rU-Vy
-	for mharc-grub-devel@gnu.org; Mon, 29 Feb 2016 22:52:20 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:39203)
+	id 1aabWE-0004pE-3G
+	for mharc-grub-devel@gnu.org; Mon, 29 Feb 2016 23:02:42 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:41056)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1aabMA-0002r9-88
-	for grub-devel@gnu.org; Mon, 29 Feb 2016 22:52:19 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1aabWB-0004md-K5
+	for grub-devel@gnu.org; Mon, 29 Feb 2016 23:02:40 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1aabM7-0002Yg-1n
-	for grub-devel@gnu.org; Mon, 29 Feb 2016 22:52:18 -0500
-Received: from mail-lb0-x241.google.com ([2a00:1450:4010:c04::241]:36851)
+	(envelope-from <arvidjaar@gmail.com>) id 1aabW8-00046I-E7
+	for grub-devel@gnu.org; Mon, 29 Feb 2016 23:02:39 -0500
+Received: from mail-lf0-x243.google.com ([2a00:1450:4010:c07::243]:36699)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1aabM6-0002YC-G4
-	for grub-devel@gnu.org; Mon, 29 Feb 2016 22:52:14 -0500
-Received: by mail-lb0-x241.google.com with SMTP id gn5so6968775lbc.3
-	for <grub-devel@gnu.org>; Mon, 29 Feb 2016 19:52:13 -0800 (PST)
+	(envelope-from <arvidjaar@gmail.com>) id 1aabW7-00045x-S8
+	for grub-devel@gnu.org; Mon, 29 Feb 2016 23:02:36 -0500
+Received: by mail-lf0-x243.google.com with SMTP id h198so8045731lfh.3
+	for <grub-devel@gnu.org>; Mon, 29 Feb 2016 20:02:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=subject:to:references:cc:from:message-id:date:user-agent
 	:mime-version:in-reply-to:content-transfer-encoding;
-	bh=rywtIkYYP7CdJHIOt+Y0NF0T2fUyGDvwIIYn3txq+pk=;
-	b=ovq4L3AyETC1HHfldgOgoMiWmsQlgUaqS0Scsa5NoM56HTI/82WBKfJq5dEd5/bl68
-	TwMWRDDKcjDu1wGrNxSeuBV4DJSIbvyyvv+sXRoSPu8yFVcDFULgteJ+7RJbiaavJhXM
-	U1rlF701/rlkapZhWjoJ+xPhpiX2diSNc+OfMvzP0x2YNH0YvbbP5bblLUBM8CwW+Frv
-	CRlue+7QMnVNbF1lDnPetYQMIDlGfp0KUsyCiY2LdUiLchUsF2/Ef1RigJaYH3Aw4jD/
-	QxQq+CJSrThyEReBsgbDI+hIY7ARQmmJ5lbGJfmBuWQUUCsGoEfhVoroMnV/BDrJvV9V
-	NnSg==
+	bh=3TOtHHcKI8yRYC6Z+HLICTTlSNQCDuTLMWQW0c7blZs=;
+	b=pxcAkY15JhXfUxbnWzphjL41P2FFeFqBjtPE+Lt8a99YfSE7qyFdydlsXFaXDggLRh
+	utwzFzgaxb28vUVzPxQP8jA5fZ0sJbi8k59ImrC+kD5SUfr3qG2qysz2mXnh/XmtTJcW
+	3g3rtXhHNn9iJ8Ninp/wq1w3BG5A8g/Nt66GYXroa+n4dwodRK82SwEkN5kgXfV2d9Bm
+	uxo7eyhUwsPQeDBBcUrAJrTTa8GD+CeATz3dgobDNprq2uMuBfl5ZVDFrR9nBUUHWFsU
+	SMqcMAr8TNk9fyYJwC0+hGyW1up481QUO+oPZQi4RdFNIWUK410qTA0UDJ5HqpJd1U39
+	p5hw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20130820;
 	h=x-gm-message-state:subject:to:references:cc:from:message-id:date
 	:user-agent:mime-version:in-reply-to:content-transfer-encoding;
-	bh=rywtIkYYP7CdJHIOt+Y0NF0T2fUyGDvwIIYn3txq+pk=;
-	b=HmBGI7agNqwdZ3Wki/iJFNwdZ3SnjKVa8t01sD//kI21YCZeacSq1BG8kZs8duX97J
-	1Bf53K8do+LY6AJfqaQxAj6L1lc2o4ehy2+bskEaq8eGaEffPy0jCqI9AuKlYPoBsBbO
-	BGEDytgxTiwTiR+vEniOehzyipv06RGB0crMEphZVjBzbImmJbsH/4xUxNok7mPdWcuL
-	9/x4ZNUEfeiYagf+a4lcqQiqjBtUrT+7Zkky4eR/thTMvMV9xlnPF7oKaVkMBTfcsMdi
-	0g7JeBX18DAfC5UNaXZPqYo2C/KUDhMZo/D5tsbRZaENz+eCT0D1iaQdA/KoafCgRRA+
-	jnQQ==
-X-Gm-Message-State: AD7BkJKo3Jcd5OJusFNdMEu6Za4tHevwU5oCv1QDWU7D0Mw7C8SIUkWFJD3vQZgjqdjWgA==
-X-Received: by 10.112.73.69 with SMTP id j5mr5599254lbv.124.1456804332881;
-	Mon, 29 Feb 2016 19:52:12 -0800 (PST)
+	bh=3TOtHHcKI8yRYC6Z+HLICTTlSNQCDuTLMWQW0c7blZs=;
+	b=Yz3b78W/T5WZvF87gcjZS3T+5uqdgL43r6Kewu3sH0TlBk0fP7z6wQ6YC5cEuwMhgp
+	11OhTozubpGQh9Y0ek3/l8wCcDne5EmEMfT3J23LYZa4uN168utPfW9Zj7B9yz7Opslp
+	c9N1jLaLlF/zRux11W8T5mvihCQtuaEArDpeqKEoRRRwSxXoVJ3n8e/8QEYWA9t2y+oO
+	CZCbeI1NJAtxD1QMl3wD4HWGfZU0TupTjncT8BBocBKErKAhHvOUTMKZ5L9mtPGUNG3B
+	34O/J/c813VTcsMLvi3kAiQE7VQWaZzXU+yj3EjxxD4ljv4IbNpilMuFCwKIvUlO712n
+	B3bg==
+X-Gm-Message-State: AD7BkJJ+DCqRH9JcIGebzzeRoQnq+yadlvfI593k4G/jeC6uR38Tl0NfcNBgmRRvC1YCFw==
+X-Received: by 10.25.166.130 with SMTP id p124mr7259127lfe.120.1456804954526; 
+	Mon, 29 Feb 2016 20:02:34 -0800 (PST)
 Received: from [192.168.1.41] (ppp109-252-76-159.pppoe.spdop.ru.
 	[109.252.76.159]) by smtp.gmail.com with ESMTPSA id
-	ub6sm4460274lbb.17.2016.02.29.19.52.11
+	t12sm4480089lfe.46.2016.02.29.20.02.32
 	(version=TLSv1/SSLv3 cipher=OTHER);
-	Mon, 29 Feb 2016 19:52:11 -0800 (PST)
-Subject: Re: [PATCH v4 10/11] xen: modify page table construction
-To: The development of GNU GRUB <grub-devel@gnu.org>,
-	Daniel Kiper <daniel.kiper@oracle.com>
-References: <1456120999-5639-1-git-send-email-jgross@suse.com>
-	<1456120999-5639-11-git-send-email-jgross@suse.com>
-	<20160222091748.GO3482@olila.local.net-space.pl>
-	<56CAD4E0.80304@suse.com>
-	<20160222121858.GQ3482@olila.local.net-space.pl>
-	<56CAFF66.1080709@suse.com>
-	<20160222124805.GS3482@olila.local.net-space.pl>
-	<56CB09AE.3040301@suse.com>
-	<56CF4903.6020304@gmail.com> <56D40BB6.6090904@suse.com>
-	<56D4374F.5050209@suse.com>
+	Mon, 29 Feb 2016 20:02:33 -0800 (PST)
+Subject: Re: [PATCH v2 4/4] arm64: update the introduction of xen boot
+	commands in docs/grub.texi
+To: Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>
+References: <1456382355-24614-2-git-send-email-fu.wei@linaro.org>
+	<1456382355-24614-5-git-send-email-fu.wei@linaro.org>
+	<56CF3B24.6030605@gmail.com>
+	<CADyBb7vaTc5dLvEsHi9-iK7mFRnKg5HL4YvdUzPp-ozXeFSXYA@mail.gmail.com>
+	<B746781A-CAF2-44EA-A4FC-6EA962AD3172@gmail.com>
+	<CADyBb7sETqYE5xztcRHie_dpbQJGJHb95fRNvoM9DiZ214M6Ew@mail.gmail.com>
+	<CAA91j0VgEP+gp53AUP9ypUArAbF4BogwUEBFHWPC6JpjG-y72w@mail.gmail.com>
+	<CADyBb7tcxoPuS7oRo5KFYewQQ04pmV=cBkNPZs-9fqV3h8F7=w@mail.gmail.com>
+	<20160227203341.GM31035@char.us.oracle.com> <56D28149.30907@gmail.com>
+	<20160229144114.GC16364@char.us.oracle.com>
 From: Andrei Borzenkov <arvidjaar@gmail.com>
-Message-ID: <56D511EA.4000503@gmail.com>
-Date: Tue, 1 Mar 2016 06:52:10 +0300
+X-Enigmail-Draft-Status: N1110
+Message-ID: <56D51458.3090006@gmail.com>
+Date: Tue, 1 Mar 2016 07:02:32 +0300
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
 	Thunderbird/38.5.1
 MIME-Version: 1.0
-In-Reply-To: <56D4374F.5050209@suse.com>
+In-Reply-To: <20160229144114.GC16364@char.us.oracle.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2a00:1450:4010:c04::241
-Cc: phcoder@gmail.com, mchang@suse.com, xen-devel@lists.xen.org
+X-Received-From: 2a00:1450:4010:c07::243
+Cc: The development of GNU GRUB <grub-devel@gnu.org>,
+	"xen-devel@lists.xensource.com" <xen-devel@lists.xensource.com>,
+	Ian Campbell <Ian.Campbell@citrix.com>,
+	Vladimir Serbinenko <phcoder@gmail.com>,
+	Julien Grall <julien.grall@linaro.org>,
+	Leif Lindholm <leif.lindholm@linaro.org>,
+	Linaro UEFI Mailman List <linaro-uefi@lists.linaro.org>,
+	Jon Masters <jcm@redhat.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -80,88 +88,109 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 01 Mar 2016 03:52:19 -0000
+X-List-Received-Date: Tue, 01 Mar 2016 04:02:40 -0000
 
-29.02.2016 15:19, Juergen Gross пишет:
-> On 29/02/16 10:13, Juergen Gross wrote:
->> On 25/02/16 19:33, Andrei Borzenkov wrote:
->>> 22.02.2016 16:14, Juergen Gross пишет:
->>>> On 22/02/16 13:48, Daniel Kiper wrote:
->>>>> On Mon, Feb 22, 2016 at 01:30:30PM +0100, Juergen Gross wrote:
->>>>>> On 22/02/16 13:18, Daniel Kiper wrote:
->>>>>>> On Mon, Feb 22, 2016 at 10:29:04AM +0100, Juergen Gross wrote:
->>>>>>>> On 22/02/16 10:17, Daniel Kiper wrote:
->>>>>>>>> On Mon, Feb 22, 2016 at 07:03:18AM +0100, Juergen Gross wrote:
->>>>>>>>>> diff --git a/grub-core/lib/xen/relocator.c b/grub-core/lib/xen/relocator.c
->>>>>>>>>> index 8f427d3..a05b253 100644
->>>>>>>>>> --- a/grub-core/lib/xen/relocator.c
->>>>>>>>>> +++ b/grub-core/lib/xen/relocator.c
->>>>>>>>>> @@ -29,6 +29,11 @@
+29.02.2016 17:41, Konrad Rzeszutek Wilk пишет:
+> On Sun, Feb 28, 2016 at 08:10:33AM +0300, Andrei Borzenkov wrote:
+>> 27.02.2016 23:33, Konrad Rzeszutek Wilk пишет:
+>>> On Fri, Feb 26, 2016 at 07:15:52PM +0800, Fu Wei wrote:
+>>>> Hi Andrei,
+>>>>
+>>>> On 26 February 2016 at 18:50, Andrei Borzenkov <arvidjaar@gmail.com> wrote:
+>>>>> On Fri, Feb 26, 2016 at 8:59 AM, Fu Wei <fu.wei@linaro.org> wrote:
+>>>>>>>>>> +@subsection xen_module
 >>>>>>>>>>
->>>>>>>>>>  typedef grub_addr_t grub_xen_reg_t;
->>>>>>>>>>
->>>>>>>>>> +struct grub_relocator_xen_paging_area {
->>>>>>>>>> +  grub_xen_reg_t start;
->>>>>>>>>> +  grub_xen_reg_t size;
->>>>>>>>>> +};
->>>>>>>>>> +
+>>>>>>>>>> -@deffn Command xen_linux file [arguments]
+>>>>>>>>>> -Load a dom0 kernel image for xen hypervisor at the booting process of xen.
+>>>>>>>>>> +@deffn Command xen_module [--nounzip] file [arguments]
+>>>>>>>>>> +Load a module for xen hypervisor at the booting process of xen.
+>>>>>>>>>> The rest of the line is passed verbatim as the module command line.
+>>>>>>>>>> +Each module will be identified by the order in which the modules are added.
+>>>>>>>>>> +The 1st module: dom0 kernel image
+>>>>>>>>>> +The 2nd module: dom0 ramdisk
+>>>>>>>>>> +All subsequent modules: UNKNOW
+>>>>>>>>>> @end deffn
 >>>>>>>>>
->>>>>>>>> ... this should have GRUB_PACKED because compiler may
->>>>>>>>> add padding to align size member.
+>>>>>>>>> Hmm ... from previous discussion I gathered that Xen can detect module
+>>>>>>>>> type. What if there is no initrd for dom0? How can subsequent modules be
 >>>>>>>>
->>>>>>>> Why would the compiler add padding to a structure containing two items
->>>>>>>> of the same type? I don't think the C standard would allow this.
+>>>>>>>> Now , Xen detect module type by the order. (at least on ARM64).
+>>>>>>>> I think i386 is using Multiboot(2) protocol, so maybe this order is
+>>>>>>>> nothing to do with i386.
 >>>>>>>>
->>>>>>>> grub_xen_reg_t is either unsigned (32 bit) or unsigned long (64 bit).
->>>>>>>> There is no way this could require any padding.
 >>>>>>>
->>>>>>> You are right but we should add this here just in case.
+>>>>>>> Then we have obvious problem with your XSM patch (http://savannah.gnu.org/bugs/?43420) - XSM may land as the first module. That's actually something to solve on Xen side I think. It's just that so far we had just kernel and initrd, so that was non issue.
 >>>>>>
->>>>>> Sorry, I don't think this makes any sense. The C standard is very clear
->>>>>> in this case: a type requiring a special alignment has always a length
->>>>>> being a multiple of that alignment. Otherwise arrays wouldn't work.
+>>>>>> Oh, did you mean Wei Liu's patch?
+>>>>>>
+>>>>>> I guess XSM may land as the third module (or the module after linux
+>>>>>> kernel, if you don't have initrd)
+>>>>>>
+>>>>>> Yes, agree. (That's actually something to solve on Xen side)
+>>>>>>
+>>>>>> I guess xen can get xsm from a special initrd. so for now there is not
+>>>>>> big problem on xsm.
+>>>>>>
+>>>>>> Please correct me if I misunderstand something. :-)
+>>>>>>
+>>>>>> Thanks!
+>>>>>>
+>>>>>> Back to this patch, is that OK for you, or any suggestion?  Thanks !
+>>>>>>
 >>>>>
->>>>> Sorry, I am not sure what do you mean by that.
+>>>>> Yes, as this is dedicated Xen loader we should document this mandatory
+>>>>> order - first module must be kernel image, second module must be
+>>>>> initrd. I do not think we need to mention possibility to load more
+>>>>> than two modules until there is clear understanding how it can be done
+>>>>> without initrd.
 >>>>
->>>> The size of any C type (no matter whether it is an integral type like
->>>> "int" or a structure) has always the same alignment restriction as the
->>>> type itself. So a type requiring 8 byte alignment will always have a
->>>> size of a multiple of 8 bytes. This is mandatory for arrays to work, as
->>>> otherwise either the elements wouldn't be placed consecutively in memory
->>>> or the alignment restrictions wouldn't be obeyed for all elements.
->>>>
+>>>> Great thanks for your review, I have updated and sent the v3 patchset,
+>>>> Hope I understood your suggestion correctly, Please check.  :-)
 >>>
->>> I too not follow how it is relevant to this case. We talk about internal
->>> padding between structure members, not between array elements.
+>>> What if the initrd is catted to the kernel image (which you can
+>>> do on x86)? And then the 1st module is your XSM?
 >>>
->>>> For our case it means that two structure elements of the same type will
->>>> never require a padding between them, thus the annotation with "packed"
->>>> can't serve any purpose.
->>>>
->>>
->>> Well, I am not aware of any requirement. Compiler may add arbitrary
->>> padding between structure elements; it is only prohibited to add padding
->>> at the beginning. Sure, it would be unusual, but never say "never" ...
->>> also should Xen ever be ported to architecture where types are not
->>> self-aligned it will become an issue.
 >>
->> So you are telling me that _all_ interfaces between e.g. Linux, grub2,
->> Xen and all wire protocols not attributed with "packed" are just wrong?
->>
->> Sorry, I don't think this is true.
+>> On x86 Xen can detect microcode and xsm modules; the first unknown
 > 
-> Okay, just found a reference: The x86 ABI states:
-> 
-> Aggregates and Unions
-> ---------------------
-> Structures and unions assume the alignment of their most strictly
-> aligned component. Each member is assigned to the lowest available
-> offset with the appropriate alignment. The size of any object is always
-> a multiple of the object‘s alignment.
-> 
-> I don't think any x86 C-compiler will violate the x86 ABI.
+> 'can'. If you use 'ucode=scan' on the Xen command line. Otherwise it has
+> no clue.
 > 
 
-Thank you! I was not really objecting, more thinking loud, because I
-missed such explicit statemrnt. Could you post link?
+You can also pass ucode=N where N is module number ... but it goes
+off-topic. The current state is - it turned out that on ARM Xen is
+capable to "detect" only two types of modules - dom0 kernel and dom0
+initrd. The fact is that Xen on ARM has at least one more module type
+and it is not possible to reliably load it with current interface.
+
+> It actually would be just much nicer if Multiboot2 had some tag describing
+> this and Xen (or any other OS) could just parse it like that. But that is
+> just hand-waving, nice-to-do.
+> 
+
+It was decided that multiboot2 will not be used, and initial interface
+did pass module types from GRUB to Xen via FDT, but then it was changed
+to generic xen_module with explicit type specification.
+
+Personally I think that leaving detection of how to use module should be
+left to loaded program, and that modules should include enough
+information so that this can be done.
+
+> 
+>> module after that is assumed to be initrd (dom0 kernel always must be
+>> the very first module provided).
+> 
+> That is true.
+>>
+>> On arm there is no detection - module type is taken from FDT; if no
+>> module type is provided, the first unknown module is assumed to be
+>> kernel, the second - initrd.
+>>
+>> See also http://lists.gnu.org/archive/html/grub-devel/2016-02/msg00333.html
+>>
+>>> Is this .. order dependency written somewhere in a document? In the
+>>> Xen code-base that is?
+>>>
+>>
+
 
