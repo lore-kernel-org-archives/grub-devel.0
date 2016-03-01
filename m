@@ -1,29 +1,27 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aaf9P-0007bo-GT
-	for mharc-grub-devel@gnu.org; Tue, 01 Mar 2016 02:55:23 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:34126)
+	id 1aaf9Q-0007dh-Pf
+	for mharc-grub-devel@gnu.org; Tue, 01 Mar 2016 02:55:24 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:34124)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1aaf9O-0007bc-2h
-	for grub-devel@gnu.org; Tue, 01 Mar 2016 02:55:22 -0500
+	(envelope-from <jgross@suse.com>) id 1aaf9O-0007bb-2J
+	for grub-devel@gnu.org; Tue, 01 Mar 2016 02:55:23 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1aaf9L-0004FD-Aw
-	for grub-devel@gnu.org; Tue, 01 Mar 2016 02:55:21 -0500
-Received: from mx2.suse.de ([195.135.220.15]:45023)
+	(envelope-from <jgross@suse.com>) id 1aaf9K-0004Ey-R9
+	for grub-devel@gnu.org; Tue, 01 Mar 2016 02:55:22 -0500
+Received: from mx2.suse.de ([195.135.220.15]:45015)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1aaf9L-0004F4-52
-	for grub-devel@gnu.org; Tue, 01 Mar 2016 02:55:19 -0500
+	(envelope-from <jgross@suse.com>) id 1aaf9K-0004Es-KU
+	for grub-devel@gnu.org; Tue, 01 Mar 2016 02:55:18 -0500
 X-Virus-Scanned: by amavisd-new at test-mx.suse.de
-Received: from relay1.suse.de (charybdis-ext.suse.de [195.135.220.254])
-	by mx2.suse.de (Postfix) with ESMTP id 2ECDCABB0;
-	Tue,  1 Mar 2016 07:55:18 +0000 (UTC)
+Received: from relay2.suse.de (charybdis-ext.suse.de [195.135.220.254])
+	by mx2.suse.de (Postfix) with ESMTP id D8FCAAABB;
+	Tue,  1 Mar 2016 07:55:16 +0000 (UTC)
 From: Juergen Gross <jgross@suse.com>
 To: grub-devel@gnu.org
-Subject: [PATCH v6 01/11] xen: make xen loader callable multiple times
-Date: Tue,  1 Mar 2016 08:55:01 +0100
-Message-Id: <1456818911-21917-2-git-send-email-jgross@suse.com>
+Subject: [PATCH v6 00/11] grub-xen: support booting huge pv-domains
+Date: Tue,  1 Mar 2016 08:55:00 +0100
+Message-Id: <1456818911-21917-1-git-send-email-jgross@suse.com>
 X-Mailer: git-send-email 2.6.2
-In-Reply-To: <1456818911-21917-1-git-send-email-jgross@suse.com>
-References: <1456818911-21917-1-git-send-email-jgross@suse.com>
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x (no
 	timestamps) [generic]
 X-Received-From: 195.135.220.15
@@ -43,84 +41,80 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Tue, 01 Mar 2016 07:55:23 -0000
 
-The loader for xen paravirtualized environment isn't callable multiple
-times as it won't free any memory in case of failure.
+The Xen hypervisor supports starting a dom0 with large memory (up to
+the TB range) by not including the initrd and p2m list in the initial
+kernel mapping. Especially the p2m list can grow larger than the
+available virtual space in the initial mapping.
 
-Call grub_relocator_unload() as other modules do it before allocating
-a new relocator or when unloading the module.
+The started kernel is indicating the support of each feature via
+elf notes.
 
-Signed-off-by: Juergen Gross <jgross@suse.com>
-Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
----
-V4: split patch into two patches
-    add comment
----
- grub-core/loader/i386/xen.c | 27 +++++++++++++++++++--------
- 1 file changed, 19 insertions(+), 8 deletions(-)
+This series enables grub-xen to do the same as the hypervisor.
 
-diff --git a/grub-core/loader/i386/xen.c b/grub-core/loader/i386/xen.c
-index c4d9689..179e89c 100644
---- a/grub-core/loader/i386/xen.c
-+++ b/grub-core/loader/i386/xen.c
-@@ -316,11 +316,23 @@ grub_xen_boot (void)
- 				  xen_inf.virt_base);
- }
- 
-+static void
-+grub_xen_reset (void)
-+{
-+  grub_memset (&next_start, 0, sizeof (next_start));
-+  xen_module_info_page = NULL;
-+  n_modules = 0;
-+
-+  grub_relocator_unload (relocator);
-+  relocator = NULL;
-+  loaded = 0;
-+}
-+
- static grub_err_t
- grub_xen_unload (void)
- {
-+  grub_xen_reset ();
-   grub_dl_unref (my_mod);
--  loaded = 0;
-   return GRUB_ERR_NONE;
- }
- 
-@@ -403,10 +415,7 @@ grub_cmd_xen (grub_command_t cmd __attribute__ ((unused)),
- 
-   grub_loader_unset ();
- 
--  grub_memset (&next_start, 0, sizeof (next_start));
--
--  xen_module_info_page = NULL;
--  n_modules = 0;
-+  grub_xen_reset ();
- 
-   grub_create_loader_cmdline (argc - 1, argv + 1,
- 			      (char *) next_start.cmd_line,
-@@ -503,16 +512,18 @@ grub_cmd_xen (grub_command_t cmd __attribute__ ((unused)),
-   goto fail;
- 
- fail:
-+  /* grub_errno might be clobbered by further calls, save the error reason. */
-+  err = grub_errno;
- 
-   if (elf)
-     grub_elf_close (elf);
-   else if (file)
-     grub_file_close (file);
- 
--  if (grub_errno != GRUB_ERR_NONE)
--    loaded = 0;
-+  if (err != GRUB_ERR_NONE)
-+    grub_xen_reset ();
- 
--  return grub_errno;
-+  return err;
- }
- 
- static grub_err_t
+Tested with:
+- 32 bit domU (kernel not supporting unmapped initrd)
+- 32 bit domU (kernel supporting unmapped initrd)
+- 1 GB 64 bit domU (kernel supporting unmapped initrd, not p2m)
+- 1 GB 64 bit domU (kernel supporting unmapped initrd and p2m)
+- 900GB 64 bit domU (kernel supporting unmapped initrd and p2m)
+
+Changes in V6:
+- patch 9: rename grub_xen_alloc_final() as requested by Daniel Kiper
+
+Changes in V5:
+- patch 2: set grub_errno to GRUB_ERR_NONE to avoid false error reports as
+  requested by Daniel Kiper
+- patch 9: let call grub_xen_alloc_final() all subfunctions unconditionally
+  and let them decide whether they need to do anything as suggested by
+  Daniel Kiper
+
+Changes in V4:
+- split patch 1 into two patches as requested by Daniel Kiper
+- patch 9 (was 8): rename grub_xen_alloc_end() as requested by Daniel Kiper
+- patch 10 (was 9): align variables in assembly sources,
+  use separate structure define as requested by Daniel Kiper
+
+Changes in V3:
+- added new patch 1 (free memory in case of error) as requested by
+  Daniel Kiper
+- added new patch 2 (avoid global variables) as requested by Daniel Kiper
+- added new patch 3 (use constants for elf notes) as requested by Daniel Kiper
+- added new patch 4 (sync with new Xen headers) in order to use constants
+  in assembly code
+- modified patch 9 (was patch 5) to use constants instead of numbers as
+  requested by Daniel Kiper
+
+Changes in V2:
+- rebased patch 5 to current master
+
+Juergen Gross (11):
+  xen: make xen loader callable multiple times
+  xen: avoid memleaks on error
+  xen: reduce number of global variables in xen loader
+  xen: add elfnote.h to avoid using numbers instead of constants
+  xen: synchronize xen header
+  xen: factor out p2m list allocation into separate function
+  xen: factor out allocation of special pages into separate function
+  xen: factor out allocation of page tables into separate function
+  xen: add capability to load initrd outside of initial mapping
+  xen: modify page table construction
+  xen: add capability to load p2m list outside of kernel mapping
+
+ grub-core/lib/i386/xen/relocator.S   |  88 ++--
+ grub-core/lib/x86_64/xen/relocator.S | 135 +++---
+ grub-core/lib/xen/relocator.c        |  28 +-
+ grub-core/loader/i386/xen.c          | 782 +++++++++++++++++++++++------------
+ grub-core/loader/i386/xen_fileXX.c   |  45 +-
+ include/grub/i386/memory.h           |   7 +
+ include/grub/xen/relocator.h         |   6 +-
+ include/grub/xen_file.h              |   3 +
+ include/xen/arch-x86/xen-x86_32.h    |  22 +-
+ include/xen/arch-x86/xen-x86_64.h    |   8 +-
+ include/xen/elfnote.h                | 281 +++++++++++++
+ include/xen/xen.h                    | 125 ++++--
+ 12 files changed, 1081 insertions(+), 449 deletions(-)
+ create mode 100644 include/xen/elfnote.h
+
 -- 
 2.6.2
 
