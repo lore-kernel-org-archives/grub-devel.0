@@ -1,61 +1,65 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aaq0Q-0000ri-SM
-	for mharc-grub-devel@gnu.org; Tue, 01 Mar 2016 14:30:50 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:34764)
+	id 1aaq58-0002jn-JO
+	for mharc-grub-devel@gnu.org; Tue, 01 Mar 2016 14:35:42 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:36048)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <prvs=2868403573=jbacik@fb.com>) id 1aaq0O-0000pp-Hy
-	for grub-devel@gnu.org; Tue, 01 Mar 2016 14:30:49 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1aaq56-0002jR-0R
+	for grub-devel@gnu.org; Tue, 01 Mar 2016 14:35:41 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <prvs=2868403573=jbacik@fb.com>) id 1aaq0L-0008Db-OX
-	for grub-devel@gnu.org; Tue, 01 Mar 2016 14:30:48 -0500
-Received: from mx0b-00082601.pphosted.com ([67.231.153.30]:52575)
+	(envelope-from <arvidjaar@gmail.com>) id 1aaq53-0001Er-6X
+	for grub-devel@gnu.org; Tue, 01 Mar 2016 14:35:39 -0500
+Received: from mail-lf0-x22c.google.com ([2a00:1450:4010:c07::22c]:32870)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <prvs=2868403573=jbacik@fb.com>) id 1aaq0L-0008DE-Hf
-	for grub-devel@gnu.org; Tue, 01 Mar 2016 14:30:45 -0500
-Received: from pps.filterd (m0001255.ppops.net [127.0.0.1])
-	by mx0b-00082601.pphosted.com (8.15.0.59/8.15.0.59) with SMTP id
-	u21JSeQb011726; Tue, 1 Mar 2016 11:30:43 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=fb.com;
-	h=subject : to : references
-	: cc : from : message-id : date : mime-version : in-reply-to :
-	content-type : content-transfer-encoding; s=facebook;
-	bh=cqMvAiDBncYgQusGT3INBgT4vorf6ENTrGhl+1nTyIg=;
-	b=c6BHOrTsOYh2rtiKMdxDpbskgv7gQZxNwAp1FByizcNiv8YHNIjt702axgJrJSTrQ6/p
-	aNzAMpIUxFNncQoxrgwyxOMEF/RfBHvfFtUVwo+0VJk0IFPQIlApf+4/BioNvZRqy290
-	MU5sWWEPmfLvoCQ/vQ/tTZoWEcR+L4Qe9bM= 
-Received: from mail.thefacebook.com ([199.201.64.23])
-	by mx0b-00082601.pphosted.com with ESMTP id 21dgr7068c-1
-	(version=TLSv1/SSLv3 cipher=AES128-SHA bits=128 verify=NOT);
-	Tue, 01 Mar 2016 11:30:43 -0800
-Received: from localhost.localdomain (192.168.52.123) by mail.thefacebook.com
-	(192.168.16.16) with Microsoft SMTP Server (TLS) id 14.3.248.2;
-	Tue, 1 Mar 2016 11:30:37 -0800
-Subject: Re: [PATCH] dns: realloc address buffer after each packet
-To: Andrei Borzenkov <arvidjaar@gmail.com>, The development of GNU GRUB
-	<grub-devel@gnu.org>
-References: <1456341072-13356-1-git-send-email-jbacik@fb.com>
-	<CAA91j0XWh9C7GxmBGWPRhNnWU4u4LRM_ooRcup+qMSxY=r0ENg@mail.gmail.com>
-	<56D058B3.6060202@fb.com> <56D1DF39.5060005@gmail.com>
-	<56D5C572.3020600@fb.com> <56D5EBFC.7010504@gmail.com>
-From: Josef Bacik <jbacik@fb.com>
-Message-ID: <56D5EDDB.3000809@fb.com>
-Date: Tue, 1 Mar 2016 14:30:35 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1aaq52-0001Eb-Ja
+	for grub-devel@gnu.org; Tue, 01 Mar 2016 14:35:36 -0500
+Received: by mail-lf0-x22c.google.com with SMTP id v124so27441815lff.0
+	for <grub-devel@gnu.org>; Tue, 01 Mar 2016 11:35:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=subject:to:references:from:message-id:date:user-agent:mime-version
+	:in-reply-to:content-transfer-encoding;
+	bh=PQVBQLNOhTJGEAmJZuWQNTJ5CqfU4IQJZuR/nJOBu+Q=;
+	b=Vhz4u6/L1MZDX7/ydod6fh70VjGxiEqSIAWri3jUXJ4UALNo/1EIjVsLh6L9LJU0c+
+	ZCxcyAfpRA58Th1FfxiNMLmG67Qwp71ArP0jxx4jYq1NppWRrPgRFI5nAXMV/KNu39Is
+	xdxscmOpDyKcD5/7+NfkflxyPe/dOwutEZsNp7hm+hfkRV4Vf15Oe6sQcdi8CzMPAzOI
+	x2OOcuIHLfv8gopm96kooBapl4D29ypAOfFJrGJ765PsoCxmQeb8ya48aYtghphFxH1d
+	fagS2LQkor8TeX7eOGgdOa+JcJghGkCRKzduQD1Jz7H/u/ZAhhj/vDoHxAFwS1CUhpUP
+	ZgKQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20130820;
+	h=x-gm-message-state:subject:to:references:from:message-id:date
+	:user-agent:mime-version:in-reply-to:content-transfer-encoding;
+	bh=PQVBQLNOhTJGEAmJZuWQNTJ5CqfU4IQJZuR/nJOBu+Q=;
+	b=iFcJzrulqPeaV26yCm8U5oi/BiL+sxgMfgbOXOcWu/2pSIF5K7wTurBd1DaLBropGB
+	uF3zFN+t0KwjncJPxj9NlO+FvwYqimtfXn8l6qBEi9RLfzMqengYvg2lC3vYt9dSDu/M
+	796WROsQhFEyE/6uKJ6IrDVYXFqKg/3huLXMk2bfCYs74M3Z7V+YFM2okDWFhhEg+K2w
+	mrQLRF+sEAnupfnvBXSqGw8mSd4xErunWGhha7IOHXtFEP17d1gheIGQ349qSVn+hdJZ
+	PVliFa1+YIrfkVYsfo2/tduMLizti7qLDUuLcY1rRm1IXsm2Ky2Lp6mZLMvO3747Qwlw
+	NDTA==
+X-Gm-Message-State: AD7BkJJpfM9AMjbZq1uCd+G5a2rBCEPfKtnnwTY9My1reJStapDMnqkJQXLxdSHXDyLmQw==
+X-Received: by 10.25.213.196 with SMTP id m187mr8752502lfg.67.1456860935401;
+	Tue, 01 Mar 2016 11:35:35 -0800 (PST)
+Received: from [192.168.1.41] (ppp109-252-76-159.pppoe.spdop.ru.
+	[109.252.76.159])
+	by smtp.gmail.com with ESMTPSA id y3sm5010682lbk.40.2016.03.01.11.35.34
+	(version=TLSv1/SSLv3 cipher=OTHER);
+	Tue, 01 Mar 2016 11:35:34 -0800 (PST)
+Subject: Re: [PATCH] bootp: use the ipv* version given by the dhcp server
+To: Josef Bacik <jbacik@fb.com>,
+	The development of GNU GRUB <grub-devel@gnu.org>, kernel-team@fb.com
+References: <1456341036-13185-1-git-send-email-jbacik@fb.com>
+	<56D1E583.3090705@gmail.com> <56D5C49B.6060708@fb.com>
+From: Andrei Borzenkov <arvidjaar@gmail.com>
+X-Enigmail-Draft-Status: N1110
+Message-ID: <56D5EF05.90705@gmail.com>
+Date: Tue, 1 Mar 2016 22:35:33 +0300
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
-	Thunderbird/38.6.0
+	Thunderbird/38.5.1
 MIME-Version: 1.0
-In-Reply-To: <56D5EBFC.7010504@gmail.com>
-Content-Type: text/plain; charset="utf-8"; format=flowed
-X-Originating-IP: [192.168.52.123]
-X-Proofpoint-Spam-Reason: safe
-X-FB-Internal: Safe
-X-Proofpoint-Virus-Version: vendor=fsecure engine=2.50.10432:, ,
-	definitions=2016-03-01_09:, , signatures=0
-Content-Transfer-Encoding: quoted-printable
-X-MIME-Autoconverted: from 8bit to quoted-printable by
-	mx0b-00082601.pphosted.com id u21JSeQb011726
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic]
-X-Received-From: 67.231.153.30
-Cc: Kernel Team <kernel-team@fb.com>
+In-Reply-To: <56D5C49B.6060708@fb.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 2a00:1450:4010:c07::22c
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -68,101 +72,94 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 01 Mar 2016 19:30:50 -0000
+X-List-Received-Date: Tue, 01 Mar 2016 19:35:41 -0000
 
-On 03/01/2016 02:22 PM, Andrei Borzenkov wrote:
-> 01.03.2016 19:38, Josef Bacik =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
->> On 02/27/2016 12:39 PM, Andrei Borzenkov wrote:
->>> 26.02.2016 16:52, Josef Bacik =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
->>>> On 02/26/2016 05:22 AM, Andrei Borzenkov wrote:
->>>>> On Wed, Feb 24, 2016 at 10:11 PM, Josef Bacik <jbacik@fb.com> wrote=
-:
->>>>>> Sometimes DNS responses come in slower than we poll for them which
->>>>>> can lead us
->>>>>> to process multiple DNS packets which overflows the addresses arra=
-y.
->>>>>> So instead
->>>>>> realloc the array each time to make sure we are accounting for any
->>>>>> answers we
->>>>>> currently have in the address array.  We also move the caching of =
-the
->>>>>> addresses
->>>>>> outside of the recv hook so we can be sure to cache all the respon=
-ses
->>>>>> at once
->>>>>> instead of one packet at a time.  Thanks,
->>>>>>
->>>>>
->>>>> This still does not address the problem that we stop waiting for
->>>>> further packets as soon as we get any response, so we still depend =
-on
->>>>> delivery order to get correct record.
->>>>>
->>>>> What about following
->>>>>
->>>>> - send both A and AAAA query concurrently if requested
->>>>> - keep track of both requests (i.e. have data.id[2] and
->>>>> data.addresses[2])
->>>>> - reset request ID (or otherwise mark it as "received") as soon as =
-we
->>>>> got reply. Note that reply may contain no addresses - NXDOMAIN is
->>>>> prerfectly valid - so condition should not be "got any record of ty=
-pe
->>>>> A or AAAA" as it is now but rather simply "got reply to request wit=
-h
->>>>> id XX". This also allows us to implement negative caching at some
->>>>> point :)
->>>>
->>>> So we check the rcode so a NXDOMAIN response will just be discarded,=
- we
->>>> don't have to worry about this case.
->>>>
->>>>> - return both A and AAAA results separately to grub_net_dns_lookup(=
-)
->>>>> - combine them in grub_net_dns_lookup() depending on preference - i=
-.e.
->>>>> put either A or AAAA first in final result.
->>>>>
->>>>> This seems to cover all issues so far - we do not wait too long, we
->>>>> are guaranteed to get both A and AAAA if we request them and we ret=
-urn
->>>>> them in proper order for further processing.
->>>>>
->>>>> Do I miss something?
->>>>>
->>>>
->>>> So my patch previous to this one changes it so DNS servers we get fr=
-om
->>>> dhcp are bound to either ipv4 or ipv6, so the only way we get
->>>> PREFER_IPV* is if an admin sets it.
+01.03.2016 19:34, Josef Bacik пишет:
+> On 02/27/2016 01:05 PM, Andrei Borzenkov wrote:
+>> 24.02.2016 22:10, Josef Bacik пишет:
+>>> We were setting DNS_OPTION_PREVER_IPV* based on which version of the
+>>> dhcp
+>>> request we go back.  However this would mean that we would mistakenly
+>>> fall back
+>>> on ipv4 in an ipv6 only system, or vice versa.  For the sake of
+>>> simplicity lets
+>>> only use the ip version for the dns server we got in our dhcp
+>>> response.  Thanks,
 >>>
->>> In this case I do not follow why you want to collect multiple answers=
- in
->>> the first place. The only reason for me was to make sure we have both=
- A
->>> and AAAA replies; otherwise every reply packet is supposed to contain
->>> exactly the same content. Following this logic the right thing to do =
-is
->>> to just drop all subsequent duplicated replies.
+>>> Signed-off-by: Josef Bacik <jbacik@fb.com>
+>>> ---
+>>>   grub-core/net/bootp.c | 4 ++--
+>>>   1 file changed, 2 insertions(+), 2 deletions(-)
+>>>
+>>> diff --git a/grub-core/net/bootp.c b/grub-core/net/bootp.c
+>>> index 345ad7a..cde818c 100644
+>>> --- a/grub-core/net/bootp.c
+>>> +++ b/grub-core/net/bootp.c
+>>> @@ -95,7 +95,7 @@ parse_dhcp_vendor (const char *name, const void
+>>> *vend, int limit, int *mask)
+>>>           struct grub_net_network_level_address s;
+>>>           s.type = GRUB_NET_NETWORK_LEVEL_PROTOCOL_IPV4;
+>>>           s.ipv4 = grub_get_unaligned32 (ptr);
+>>> -        s.option = DNS_OPTION_PREFER_IPV4;
+>>> +        s.option = DNS_OPTION_IPV4;
+>>>           grub_net_add_dns_server (&s);
+>>>           ptr += 4;
+>>>             }
+>>> @@ -492,7 +492,7 @@ get_dhcpv6_dns_address (const struct
+>>> grub_net_dhcpv6_packet *packet,
+>>>         (la + i)->type = GRUB_NET_NETWORK_LEVEL_PROTOCOL_IPV6;
+>>>         (la + i)->ipv6[0] = grub_get_unaligned64 (pa);
+>>>         (la + i)->ipv6[1] = grub_get_unaligned64 (pa + 8);
+>>> -      (la + i)->option = DNS_OPTION_PREFER_IPV6;
+>>> +      (la + i)->option = DNS_OPTION_IPV6;
+>>>       }
+>>>
+>>>     *addr = la;
+>>>
 >>
->> I don't want to collect multiple answers.  We bail as soon as we get a=
-n
->> answer we care about.
->
-> No, we do not. In DNS receive hook we set stop condition and bail out
-> when grub_net_poll_cards() checks it. But it checks it only after going
-> through all active cards. Multiple DNS servers may be reachable through
-> different cards so we can have multiple packets from different servers
-> in the same iteration, before stop condition is checked. And even with
-> single active card we may still get multiple packets even from single
-> server in case replies were delayed because receive_packets() consumes
-> multiple packets if present.
->
+>> that's pretty radical behavior change. It may break existing
+>> configuration. As the only justification is side stepping issues in
+>> current DNS implementation I think we should rather fix implementation.
+>>
+> 
+> No, the justification is that if you have ipv6 only systems
+> "PREFER_IPV6" isn't the appropriate behavior.  The fact is you are only
+> going to get ipv6 dns servers from dhcpv6 responses and same for ipv4,
+> you don't want to "prefer", you want to bind it to the response you get
+> to avoid trying an incompatible ip version that you can't talk to.
+> 
 
-Sigh sorry I had my old patch in my head where I a) didn't add things to=20
-the cache if we had a preference and b) stopped once we set data->stop.=20
-  I'll fix this up.  Thanks,
+How do you know it is ipv6 only system? People are quite creative in
+grub.cfg and the fact that firmware boots over IPv6 does not mean
+grub.cfg cannot call net_bootp.
 
-Josef
+>> And even if it does not break things knowing that host has "other" IP
+>> and additional interface may be needed is IMHO more useful than getting
+>> confusing "host does not exist".
+>>
+> 
+> The end result is the same, you can't talk to it.  This is the same
+> behavior you get when you try to ping ipv6.google.com from a non-ipv6
+> system, it'll say it can't find the host, which is true,
 
+bor@bor-Latitude-E5450:~/obs/home:arvidjaar:grub2-next/grub2$ ping6
+ipv6.google.com
+connect: Network is unreachable
+
+ping is IPv4 only program so it asks for A only.
+
+> there is no way
+> we can talk to it so it can't see it.  This isn't going to break
+> existing setups at all,
+
+The question is not, whether it does not break something, but what does
+it fix? The bug is that we get IPv4 address when we asked for IPv6 if
+available. *That* is real bug and *that* should be fixed. This patch
+just hides it, sorry.
+
+> it just removes unexpected behavior in mixed and
+> ipv6 only environments.
+
+Well ... filtering DNS replies based on which interfaces are configured
+looks sensible; but that is topic for post-2.02.
 
