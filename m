@@ -1,27 +1,27 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aaf9c-0007y2-Pb
-	for mharc-grub-devel@gnu.org; Tue, 01 Mar 2016 02:55:36 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:34293)
+	id 1aaf9e-0007zi-9Y
+	for mharc-grub-devel@gnu.org; Tue, 01 Mar 2016 02:55:38 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:34280)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1aaf9a-0007vC-Cu
+	(envelope-from <jgross@suse.com>) id 1aaf9Z-0007uQ-QA
 	for grub-devel@gnu.org; Tue, 01 Mar 2016 02:55:35 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1aaf9Z-0004K7-9k
-	for grub-devel@gnu.org; Tue, 01 Mar 2016 02:55:34 -0500
-Received: from mx2.suse.de ([195.135.220.15]:45104)
-	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1aaf9Y-0004Jy-VQ
+	(envelope-from <jgross@suse.com>) id 1aaf9Y-0004Jm-LH
 	for grub-devel@gnu.org; Tue, 01 Mar 2016 02:55:33 -0500
+Received: from mx2.suse.de ([195.135.220.15]:45096)
+	by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <jgross@suse.com>) id 1aaf9Y-0004JO-9Z
+	for grub-devel@gnu.org; Tue, 01 Mar 2016 02:55:32 -0500
 X-Virus-Scanned: by amavisd-new at test-mx.suse.de
-Received: from relay1.suse.de (charybdis-ext.suse.de [195.135.220.254])
-	by mx2.suse.de (Postfix) with ESMTP id 025E7AC32;
-	Tue,  1 Mar 2016 07:55:32 +0000 (UTC)
+Received: from relay2.suse.de (charybdis-ext.suse.de [195.135.220.254])
+	by mx2.suse.de (Postfix) with ESMTP id 4F798ABB0;
+	Tue,  1 Mar 2016 07:55:31 +0000 (UTC)
 From: Juergen Gross <jgross@suse.com>
 To: grub-devel@gnu.org
-Subject: [PATCH v6 11/11] xen: add capability to load p2m list outside of
-	kernel mapping
-Date: Tue,  1 Mar 2016 08:55:11 +0100
-Message-Id: <1456818911-21917-12-git-send-email-jgross@suse.com>
+Subject: [PATCH v6 08/11] xen: factor out allocation of page tables into
+	separate function
+Date: Tue,  1 Mar 2016 08:55:08 +0100
+Message-Id: <1456818911-21917-9-git-send-email-jgross@suse.com>
 X-Mailer: git-send-email 2.6.2
 In-Reply-To: <1456818911-21917-1-git-send-email-jgross@suse.com>
 References: <1456818911-21917-1-git-send-email-jgross@suse.com>
@@ -44,146 +44,175 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Tue, 01 Mar 2016 07:55:35 -0000
 
-Modern pvops linux kernels support a p2m list not covered by the
-kernel mapping. This capability is flagged by an elf-note specifying
-the virtual address the kernel is expecting the p2m list to be mapped
-to.
-
-In case the elf-note is set by the kernel don't place the p2m list
-into the kernel mapping, but map it to the given address. This will
-allow to support domains with larger memory, as the kernel mapping is
-limited to 2GB and a domain with huge memory in the TB range will have
-a p2m list larger than this.
+Do the allocation of page tables in a separate function. This will
+allow to do the allocation at different times of the boot preparations
+depending on the features the kernel is supporting.
 
 Signed-off-by: Juergen Gross <jgross@suse.com>
 Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 ---
- grub-core/loader/i386/xen.c        | 53 +++++++++++++++++++++++++++++++-------
- grub-core/loader/i386/xen_fileXX.c |  4 +++
- include/grub/xen_file.h            |  2 ++
- 3 files changed, 50 insertions(+), 9 deletions(-)
+ grub-core/loader/i386/xen.c | 91 ++++++++++++++++++++++++++++-----------------
+ 1 file changed, 56 insertions(+), 35 deletions(-)
 
 diff --git a/grub-core/loader/i386/xen.c b/grub-core/loader/i386/xen.c
-index 18a7ca6..58cbcac 100644
+index a80c0f8..2e12763 100644
 --- a/grub-core/loader/i386/xen.c
 +++ b/grub-core/loader/i386/xen.c
-@@ -313,24 +313,50 @@ static grub_err_t
- grub_xen_p2m_alloc (void)
+@@ -51,6 +51,9 @@ struct xen_loader_state {
+   struct start_info *virt_start_info;
+   grub_xen_mfn_t console_pfn;
+   grub_uint64_t max_addr;
++  grub_uint64_t *virt_pgtable;
++  grub_uint64_t pgtbl_start;
++  grub_uint64_t pgtbl_end;
+   struct xen_multiboot_mod_list *module_info_page;
+   grub_uint64_t modules_target_start;
+   grub_size_t n_modules;
+@@ -110,17 +113,17 @@ get_pgtable_size (grub_uint64_t total_pages, grub_uint64_t virt_base)
+ 
+ static void
+ generate_page_table (grub_uint64_t *where, grub_uint64_t paging_start,
+-		     grub_uint64_t total_pages, grub_uint64_t virt_base,
+-		     grub_xen_mfn_t *mfn_list)
++		     grub_uint64_t paging_end, grub_uint64_t total_pages,
++		     grub_uint64_t virt_base, grub_xen_mfn_t *mfn_list)
+ {
+   if (!virt_base)
+-    total_pages++;
++    paging_end++;
+ 
+   grub_uint64_t lx[NUMBER_OF_LEVELS], lxs[NUMBER_OF_LEVELS];
+   grub_uint64_t nlx, nls, sz = 0;
+   int l;
+ 
+-  nlx = total_pages;
++  nlx = paging_end;
+   nls = virt_base >> PAGE_SHIFT;
+   for (l = 0; l < NUMBER_OF_LEVELS; l++)
+     {
+@@ -164,7 +167,7 @@ generate_page_table (grub_uint64_t *where, grub_uint64_t paging_start,
+   if (pr)
+     pg += POINTERS_PER_PAGE;
+ 
+-  for (j = 0; j < total_pages; j++)
++  for (j = 0; j < paging_end; j++)
+     {
+       if (j >= paging_start && j < lp)
+ 	pg[j + lxs[0]] = page2offset (mfn_list[j]) | 5;
+@@ -271,24 +274,12 @@ grub_xen_special_alloc (void)
+ }
+ 
+ static grub_err_t
+-grub_xen_boot (void)
++grub_xen_pt_alloc (void)
  {
    grub_relocator_chunk_t ch;
--  grub_size_t p2msize;
-+  grub_size_t p2msize, p2malloc;
    grub_err_t err;
-+  struct grub_xen_mapping *map;
- 
-   if (xen_state.virt_mfn_list)
-     return GRUB_ERR_NONE;
- 
-+  map = xen_state.mappings + xen_state.n_mappings;
-+  p2msize = ALIGN_UP (sizeof (grub_xen_mfn_t) *
-+		      grub_xen_start_page_addr->nr_pages, PAGE_SIZE);
-+  if (xen_state.xen_inf.has_p2m_base)
-+    {
-+      err = get_pgtable_size (xen_state.xen_inf.p2m_base,
-+			      xen_state.xen_inf.p2m_base + p2msize,
-+			      (xen_state.max_addr + p2msize) >> PAGE_SHIFT);
-+      if (err)
-+	return err;
-+
-+      map->area.pfn_start = xen_state.max_addr >> PAGE_SHIFT;
-+      p2malloc = p2msize + page2offset (map->area.n_pt_pages);
-+      xen_state.n_mappings++;
-+      xen_state.next_start.mfn_list = xen_state.xen_inf.p2m_base;
-+      xen_state.next_start.first_p2m_pfn = map->area.pfn_start;
-+      xen_state.next_start.nr_p2m_frames = p2malloc >> PAGE_SHIFT;
-+    }
-+  else
-+    {
-+      xen_state.next_start.mfn_list =
-+	xen_state.max_addr + xen_state.xen_inf.virt_base;
-+      p2malloc = p2msize;
-+    }
-+
-   xen_state.state.mfn_list = xen_state.max_addr;
--  xen_state.next_start.mfn_list =
--    xen_state.max_addr + xen_state.xen_inf.virt_base;
--  p2msize = sizeof (grub_xen_mfn_t) * grub_xen_start_page_addr->nr_pages;
-   err = grub_relocator_alloc_chunk_addr (xen_state.relocator, &ch,
--					 xen_state.max_addr, p2msize);
-+					 xen_state.max_addr, p2malloc);
-   if (err)
-     return err;
-   xen_state.virt_mfn_list = get_virtual_current_address (ch);
-+  if (xen_state.xen_inf.has_p2m_base)
-+    map->where = (grub_uint64_t *) xen_state.virt_mfn_list +
-+		 p2msize / sizeof (grub_uint64_t);
-   grub_memcpy (xen_state.virt_mfn_list,
- 	       (void *) grub_xen_start_page_addr->mfn_list, p2msize);
--  xen_state.max_addr = ALIGN_UP (xen_state.max_addr + p2msize, PAGE_SIZE);
-+  xen_state.max_addr += p2malloc;
- 
-   return GRUB_ERR_NONE;
- }
-@@ -448,9 +474,12 @@ grub_xen_alloc_boot_data (void)
- {
-   grub_err_t err;
- 
+   grub_uint64_t nr_info_pages;
+   grub_uint64_t nr_pages, nr_pt_pages, nr_need_pages;
+-  struct gnttab_set_version gnttab_setver;
+-  grub_size_t i;
+-
+-  if (grub_xen_n_allocated_shared_pages)
+-    return grub_error (GRUB_ERR_BUG, "active grants");
+-
 -  err = grub_xen_p2m_alloc ();
 -  if (err)
 -    return err;
-+  if (!xen_state.xen_inf.has_p2m_base)
-+    {
-+      err = grub_xen_p2m_alloc ();
-+      if (err)
-+	return err;
-+    }
-   err = grub_xen_special_alloc ();
-   if (err)
-     return err;
-@@ -475,6 +504,12 @@ grub_xen_boot (void)
-   err = grub_xen_alloc_boot_data ();
-   if (err)
-     return err;
-+  if (xen_state.xen_inf.has_p2m_base)
-+    {
-+      err = grub_xen_p2m_alloc ();
-+      if (err)
-+	return err;
-+    }
+-  err = grub_xen_special_alloc ();
+-  if (err)
+-    return err;
  
-   err = set_mfns (xen_state.console_pfn);
+   xen_state.next_start.pt_base =
+     xen_state.max_addr + xen_state.xen_inf.virt_base;
+@@ -309,31 +300,61 @@ grub_xen_boot (void)
+       nr_pages = nr_need_pages;
+     }
+ 
+-  grub_dprintf ("xen", "bootstrap domain %llx+%llx\n",
+-		(unsigned long long) xen_state.xen_inf.virt_base,
+-		(unsigned long long) page2offset (nr_pages));
+-
+   err = grub_relocator_alloc_chunk_addr (xen_state.relocator, &ch,
+ 					 xen_state.max_addr,
+ 					 page2offset (nr_pt_pages));
    if (err)
-diff --git a/grub-core/loader/i386/xen_fileXX.c b/grub-core/loader/i386/xen_fileXX.c
-index 8751174..fb66e66 100644
---- a/grub-core/loader/i386/xen_fileXX.c
-+++ b/grub-core/loader/i386/xen_fileXX.c
-@@ -261,6 +261,10 @@ parse_note (grub_elf_t elf, struct grub_xen_file_info *xi,
- 					  descsz == 2 ? 2 : 3) == 0)
- 	    xi->arch = GRUB_XEN_FILE_I386;
- 	  break;
-+	case XEN_ELFNOTE_INIT_P2M:
-+	  xi->p2m_base = grub_le_to_cpu_addr (*(Elf_Addr *) desc);
-+	  xi->has_p2m_base = 1;
-+	  break;
- 	case XEN_ELFNOTE_MOD_START_PFN:
- 	  xi->unmapped_initrd = !!grub_le_to_cpu32(*(grub_uint32_t *) desc);
- 	  break;
-diff --git a/include/grub/xen_file.h b/include/grub/xen_file.h
-index ed749fa..6587999 100644
---- a/include/grub/xen_file.h
-+++ b/include/grub/xen_file.h
-@@ -32,9 +32,11 @@ struct grub_xen_file_info
-   grub_uint64_t entry_point;
-   grub_uint64_t hypercall_page;
-   grub_uint64_t paddr_offset;
-+  grub_uint64_t p2m_base;
-   int has_hypercall_page;
-   int has_note;
-   int has_xen_guest;
-+  int has_p2m_base;
-   int extended_cr3;
-   int unmapped_initrd;
-   enum
+     return err;
+ 
+-  err = set_mfns (xen_state.console_pfn);
+-  if (err)
+-    return err;
+-
+-  generate_page_table (get_virtual_current_address (ch),
+-		       xen_state.max_addr >> PAGE_SHIFT, nr_pages,
+-		       xen_state.xen_inf.virt_base, xen_state.virt_mfn_list);
+-
++  xen_state.virt_pgtable = get_virtual_current_address (ch);
++  xen_state.pgtbl_start = xen_state.max_addr >> PAGE_SHIFT;
+   xen_state.max_addr += page2offset (nr_pt_pages);
+   xen_state.state.stack =
+     xen_state.max_addr + STACK_SIZE + xen_state.xen_inf.virt_base;
+-  xen_state.state.entry_point = xen_state.xen_inf.entry_point;
+-
+-  xen_state.next_start.nr_pt_frames = nr_pt_pages;
+   xen_state.state.paging_size = nr_pt_pages;
++  xen_state.next_start.nr_pt_frames = nr_pt_pages;
++  xen_state.max_addr = page2offset (nr_pages);
++  xen_state.pgtbl_end = nr_pages;
++
++  return GRUB_ERR_NONE;
++}
++
++static grub_err_t
++grub_xen_boot (void)
++{
++  grub_err_t err;
++  grub_uint64_t nr_pages;
++  struct gnttab_set_version gnttab_setver;
++  grub_size_t i;
++
++  if (grub_xen_n_allocated_shared_pages)
++    return grub_error (GRUB_ERR_BUG, "active grants");
++
++  err = grub_xen_p2m_alloc ();
++  if (err)
++    return err;
++  err = grub_xen_special_alloc ();
++  if (err)
++    return err;
++  err = grub_xen_pt_alloc ();
++  if (err)
++    return err;
++
++  err = set_mfns (xen_state.console_pfn);
++  if (err)
++    return err;
++
++  nr_pages = xen_state.max_addr >> PAGE_SHIFT;
++
++  grub_dprintf ("xen", "bootstrap domain %llx+%llx\n",
++		(unsigned long long) xen_state.xen_inf.virt_base,
++		(unsigned long long) page2offset (nr_pages));
++
++  generate_page_table (xen_state.virt_pgtable, xen_state.pgtbl_start,
++		       xen_state.pgtbl_end, nr_pages,
++		       xen_state.xen_inf.virt_base, xen_state.virt_mfn_list);
++
++  xen_state.state.entry_point = xen_state.xen_inf.entry_point;
+ 
+   *xen_state.virt_start_info = xen_state.next_start;
+ 
+@@ -348,8 +369,8 @@ grub_xen_boot (void)
+   return grub_relocator_xen_boot (xen_state.relocator, xen_state.state, nr_pages,
+ 				  xen_state.xen_inf.virt_base <
+ 				  PAGE_SIZE ? page2offset (nr_pages) : 0,
+-				  nr_pages - 1,
+-				  page2offset (nr_pages - 1) +
++				  xen_state.pgtbl_end - 1,
++				  page2offset (xen_state.pgtbl_end - 1) +
+ 				  xen_state.xen_inf.virt_base);
+ }
+ 
 -- 
 2.6.2
 
