@@ -1,27 +1,29 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aaf9Q-0007dh-Pf
-	for mharc-grub-devel@gnu.org; Tue, 01 Mar 2016 02:55:24 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:34124)
+	id 1aaf9R-0007fO-MA
+	for mharc-grub-devel@gnu.org; Tue, 01 Mar 2016 02:55:25 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:34123)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1aaf9O-0007bb-2J
+	(envelope-from <jgross@suse.com>) id 1aaf9O-0007ba-1r
 	for grub-devel@gnu.org; Tue, 01 Mar 2016 02:55:23 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1aaf9K-0004Ey-R9
+	(envelope-from <jgross@suse.com>) id 1aaf9N-0004FS-12
 	for grub-devel@gnu.org; Tue, 01 Mar 2016 02:55:22 -0500
-Received: from mx2.suse.de ([195.135.220.15]:45015)
+Received: from mx2.suse.de ([195.135.220.15]:45029)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1aaf9K-0004Es-KU
-	for grub-devel@gnu.org; Tue, 01 Mar 2016 02:55:18 -0500
+	(envelope-from <jgross@suse.com>) id 1aaf9M-0004FM-MS
+	for grub-devel@gnu.org; Tue, 01 Mar 2016 02:55:20 -0500
 X-Virus-Scanned: by amavisd-new at test-mx.suse.de
 Received: from relay2.suse.de (charybdis-ext.suse.de [195.135.220.254])
-	by mx2.suse.de (Postfix) with ESMTP id D8FCAAABB;
-	Tue,  1 Mar 2016 07:55:16 +0000 (UTC)
+	by mx2.suse.de (Postfix) with ESMTP id B36FFAC46;
+	Tue,  1 Mar 2016 07:55:19 +0000 (UTC)
 From: Juergen Gross <jgross@suse.com>
 To: grub-devel@gnu.org
-Subject: [PATCH v6 00/11] grub-xen: support booting huge pv-domains
-Date: Tue,  1 Mar 2016 08:55:00 +0100
-Message-Id: <1456818911-21917-1-git-send-email-jgross@suse.com>
+Subject: [PATCH v6 02/11] xen: avoid memleaks on error
+Date: Tue,  1 Mar 2016 08:55:02 +0100
+Message-Id: <1456818911-21917-3-git-send-email-jgross@suse.com>
 X-Mailer: git-send-email 2.6.2
+In-Reply-To: <1456818911-21917-1-git-send-email-jgross@suse.com>
+References: <1456818911-21917-1-git-send-email-jgross@suse.com>
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x (no
 	timestamps) [generic]
 X-Received-From: 195.135.220.15
@@ -41,80 +43,102 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Tue, 01 Mar 2016 07:55:23 -0000
 
-The Xen hypervisor supports starting a dom0 with large memory (up to
-the TB range) by not including the initrd and p2m list in the initial
-kernel mapping. Especially the p2m list can grow larger than the
-available virtual space in the initial mapping.
+When loading a Xen pv-kernel avoid memory leaks in case of errors.
 
-The started kernel is indicating the support of each feature via
-elf notes.
+Signed-off-by: Juergen Gross <jgross@suse.com>
+Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+---
+V5: set grub_errno to GRUB_ERR_NONE to avoid false error reports as requested
+    by Daniel Kiper
+---
+ grub-core/loader/i386/xen.c        |  2 +-
+ grub-core/loader/i386/xen_fileXX.c | 19 +++++++++++++------
+ 2 files changed, 14 insertions(+), 7 deletions(-)
 
-This series enables grub-xen to do the same as the hypervisor.
-
-Tested with:
-- 32 bit domU (kernel not supporting unmapped initrd)
-- 32 bit domU (kernel supporting unmapped initrd)
-- 1 GB 64 bit domU (kernel supporting unmapped initrd, not p2m)
-- 1 GB 64 bit domU (kernel supporting unmapped initrd and p2m)
-- 900GB 64 bit domU (kernel supporting unmapped initrd and p2m)
-
-Changes in V6:
-- patch 9: rename grub_xen_alloc_final() as requested by Daniel Kiper
-
-Changes in V5:
-- patch 2: set grub_errno to GRUB_ERR_NONE to avoid false error reports as
-  requested by Daniel Kiper
-- patch 9: let call grub_xen_alloc_final() all subfunctions unconditionally
-  and let them decide whether they need to do anything as suggested by
-  Daniel Kiper
-
-Changes in V4:
-- split patch 1 into two patches as requested by Daniel Kiper
-- patch 9 (was 8): rename grub_xen_alloc_end() as requested by Daniel Kiper
-- patch 10 (was 9): align variables in assembly sources,
-  use separate structure define as requested by Daniel Kiper
-
-Changes in V3:
-- added new patch 1 (free memory in case of error) as requested by
-  Daniel Kiper
-- added new patch 2 (avoid global variables) as requested by Daniel Kiper
-- added new patch 3 (use constants for elf notes) as requested by Daniel Kiper
-- added new patch 4 (sync with new Xen headers) in order to use constants
-  in assembly code
-- modified patch 9 (was patch 5) to use constants instead of numbers as
-  requested by Daniel Kiper
-
-Changes in V2:
-- rebased patch 5 to current master
-
-Juergen Gross (11):
-  xen: make xen loader callable multiple times
-  xen: avoid memleaks on error
-  xen: reduce number of global variables in xen loader
-  xen: add elfnote.h to avoid using numbers instead of constants
-  xen: synchronize xen header
-  xen: factor out p2m list allocation into separate function
-  xen: factor out allocation of special pages into separate function
-  xen: factor out allocation of page tables into separate function
-  xen: add capability to load initrd outside of initial mapping
-  xen: modify page table construction
-  xen: add capability to load p2m list outside of kernel mapping
-
- grub-core/lib/i386/xen/relocator.S   |  88 ++--
- grub-core/lib/x86_64/xen/relocator.S | 135 +++---
- grub-core/lib/xen/relocator.c        |  28 +-
- grub-core/loader/i386/xen.c          | 782 +++++++++++++++++++++++------------
- grub-core/loader/i386/xen_fileXX.c   |  45 +-
- include/grub/i386/memory.h           |   7 +
- include/grub/xen/relocator.h         |   6 +-
- include/grub/xen_file.h              |   3 +
- include/xen/arch-x86/xen-x86_32.h    |  22 +-
- include/xen/arch-x86/xen-x86_64.h    |   8 +-
- include/xen/elfnote.h                | 281 +++++++++++++
- include/xen/xen.h                    | 125 ++++--
- 12 files changed, 1081 insertions(+), 449 deletions(-)
- create mode 100644 include/xen/elfnote.h
-
+diff --git a/grub-core/loader/i386/xen.c b/grub-core/loader/i386/xen.c
+index 179e89c..f45f70f 100644
+--- a/grub-core/loader/i386/xen.c
++++ b/grub-core/loader/i386/xen.c
+@@ -563,7 +563,7 @@ grub_cmd_initrd (grub_command_t cmd __attribute__ ((unused)),
+     {
+       err = grub_relocator_alloc_chunk_addr (relocator, &ch, max_addr, size);
+       if (err)
+-	return err;
++	goto fail;
+ 
+       if (grub_initrd_load (&initrd_ctx, argv,
+ 			    get_virtual_current_address (ch)))
+diff --git a/grub-core/loader/i386/xen_fileXX.c b/grub-core/loader/i386/xen_fileXX.c
+index 1ba5649..36b40e4 100644
+--- a/grub-core/loader/i386/xen_fileXX.c
++++ b/grub-core/loader/i386/xen_fileXX.c
+@@ -26,6 +26,8 @@ parse_xen_guest (grub_elf_t elf, struct grub_xen_file_info *xi,
+   char *buf;
+   char *ptr;
+   int has_paddr = 0;
++
++  grub_errno = GRUB_ERR_NONE;
+   if (grub_file_seek (elf->file, off) == (grub_off_t) -1)
+     return grub_errno;
+   buf = grub_malloc (sz);
+@@ -35,7 +37,8 @@ parse_xen_guest (grub_elf_t elf, struct grub_xen_file_info *xi,
+   if (grub_file_read (elf->file, buf, sz) != (grub_ssize_t) sz)
+     {
+       if (grub_errno)
+-	return grub_errno;
++	goto out;
++      grub_free (buf);
+       return grub_error (GRUB_ERR_BAD_OS, N_("premature end of file %s"),
+ 			 elf->file->name);
+     }
+@@ -123,14 +126,14 @@ parse_xen_guest (grub_elf_t elf, struct grub_xen_file_info *xi,
+ 	{
+ 	  xi->virt_base = grub_strtoull (ptr + sizeof ("VIRT_BASE=") - 1, &ptr, 16);
+ 	  if (grub_errno)
+-	    return grub_errno;
++	    goto out;
+ 	  continue;
+ 	}
+       if (grub_strncmp (ptr, "VIRT_ENTRY=", sizeof ("VIRT_ENTRY=") - 1) == 0)
+ 	{
+ 	  xi->entry_point = grub_strtoull (ptr + sizeof ("VIRT_ENTRY=") - 1, &ptr, 16);
+ 	  if (grub_errno)
+-	    return grub_errno;
++	    goto out;
+ 	  continue;
+ 	}
+       if (grub_strncmp (ptr, "HYPERCALL_PAGE=", sizeof ("HYPERCALL_PAGE=") - 1) == 0)
+@@ -138,7 +141,7 @@ parse_xen_guest (grub_elf_t elf, struct grub_xen_file_info *xi,
+ 	  xi->hypercall_page = grub_strtoull (ptr + sizeof ("HYPERCALL_PAGE=") - 1, &ptr, 16);
+ 	  xi->has_hypercall_page = 1;
+ 	  if (grub_errno)
+-	    return grub_errno;
++	    goto out;
+ 	  continue;
+ 	}
+       if (grub_strncmp (ptr, "ELF_PADDR_OFFSET=", sizeof ("ELF_PADDR_OFFSET=") - 1) == 0)
+@@ -146,7 +149,7 @@ parse_xen_guest (grub_elf_t elf, struct grub_xen_file_info *xi,
+ 	  xi->paddr_offset = grub_strtoull (ptr + sizeof ("ELF_PADDR_OFFSET=") - 1, &ptr, 16);
+ 	  has_paddr = 1;
+ 	  if (grub_errno)
+-	    return grub_errno;
++	    goto out;
+ 	  continue;
+ 	}
+     }
+@@ -154,7 +157,11 @@ parse_xen_guest (grub_elf_t elf, struct grub_xen_file_info *xi,
+     xi->hypercall_page = (xi->hypercall_page << 12) + xi->virt_base;
+   if (!has_paddr)
+     xi->paddr_offset = xi->virt_base;
+-  return GRUB_ERR_NONE;
++
++out:
++  grub_free (buf);
++
++  return grub_errno;
+ }
+ 
+ #pragma GCC diagnostic ignored "-Wcast-align"
 -- 
 2.6.2
 
