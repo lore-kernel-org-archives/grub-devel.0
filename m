@@ -1,61 +1,56 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aanpp-0000p1-QW
-	for mharc-grub-devel@gnu.org; Tue, 01 Mar 2016 12:11:45 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:44189)
+	id 1aaoMb-0007J4-Q0
+	for mharc-grub-devel@gnu.org; Tue, 01 Mar 2016 12:45:37 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:53807)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1aanpn-0000ot-Ji
-	for grub-devel@gnu.org; Tue, 01 Mar 2016 12:11:44 -0500
+	(envelope-from <leif.lindholm@linaro.org>) id 1aaoK2-0005ry-10
+	for grub-devel@gnu.org; Tue, 01 Mar 2016 12:45:36 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1aanph-0006OM-TF
-	for grub-devel@gnu.org; Tue, 01 Mar 2016 12:11:43 -0500
-Received: from mail-io0-x235.google.com ([2607:f8b0:4001:c06::235]:36529)
+	(envelope-from <leif.lindholm@linaro.org>) id 1aaoIx-0007m9-Tk
+	for grub-devel@gnu.org; Tue, 01 Mar 2016 12:42:57 -0500
+Received: from mail-wm0-x22a.google.com ([2a00:1450:400c:c09::22a]:33563)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1aanph-0006OI-Mm
-	for grub-devel@gnu.org; Tue, 01 Mar 2016 12:11:37 -0500
-Received: by mail-io0-x235.google.com with SMTP id l127so229741103iof.3
-	for <grub-devel@gnu.org>; Tue, 01 Mar 2016 09:11:37 -0800 (PST)
+	(envelope-from <leif.lindholm@linaro.org>) id 1aaoIx-0007m5-Jo
+	for grub-devel@gnu.org; Tue, 01 Mar 2016 12:41:51 -0500
+Received: by mail-wm0-x22a.google.com with SMTP id l68so46299816wml.0
+	for <grub-devel@gnu.org>; Tue, 01 Mar 2016 09:41:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linaro.org; s=google;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:content-transfer-encoding;
-	bh=VYbzTUvxqvqkGTpotp/mo3dqyMpgbU5Kn9rXA2db7tY=;
-	b=Nlkp3pxBmU1X5F31Q51UPd7DjEkcsHWNsHbYPZBAGbZf/QKgepN3Jw9mAtIWt0xbmB
-	7kGMxmOEwl/sIqi8uMvAMyARd6VJA8YdjIRkr24xE0rf1mJSWxMIDuxKQN1o9IvEqA85
-	mixXiOIRN+f+K0QVxtQfV12hBRo82Bf9cC6Gg=
+	h=from:to:cc:subject:date:message-id:in-reply-to:references;
+	bh=qiKV42u/S2fmVWZ1Yo8E+YtGWK5Gm2TWD2NgO5KPAhY=;
+	b=XT2bor0JwAxf8tFERnaZa2Uy6YR7PirE64/bh4HvIkVV0pytseh96fqW9frHo2aJhL
+	0b6vJDb6l6QKMmfFYQNMSzdpxabU618hLwxKnaOUlydfJpzgQSP1MO3le/tFIwcDsnk8
+	HUkMagBb6offDXTXelOU5PB376Li2+nKG3KCs=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20130820;
-	h=x-gm-message-state:mime-version:in-reply-to:references:date
-	:message-id:subject:from:to:content-transfer-encoding;
-	bh=VYbzTUvxqvqkGTpotp/mo3dqyMpgbU5Kn9rXA2db7tY=;
-	b=FrS6UwquzINAXneOWfhrHnxSTTu/LMiXVI8EztUpx6At2hBIwJ9UMdfY653hjp1nyb
-	xi7TqO+EZpFD9hSGO0NlKvY6GihuuK4Vso63qY0QHGXI7+UgF6bKSpU3ihtilsnweZ6n
-	N2ZYTHqtClFv4dDOanpI74ycL/DRN5pVUseyDQhFQb62ovRiVdiLQC51SZM18w0IkCwE
-	Q5206x+KulAWUl4sQJ6yb9h2Toy+Wpa+6osdsep2NwwGU8Lvnxe12G39+Xp/LSA7BnHw
-	FWZKypIBaw9XnracI/JRRf6vNRsSH+beD+mkfo+SE1weeXLxStcHP01TzHjKwheOK3kT
-	ArMw==
-X-Gm-Message-State: AG10YOS0SwNRu1miGUJ3c1CHwtwpsQ4BqSBUQWxtrWpgXDotGUK8IpC0axvWoVFgWLu18ayABygig0JIIFFqvtbn
-MIME-Version: 1.0
-X-Received: by 10.107.33.7 with SMTP id h7mr25624234ioh.30.1456852296957; Tue,
-	01 Mar 2016 09:11:36 -0800 (PST)
-Received: by 10.64.128.38 with HTTP; Tue, 1 Mar 2016 09:11:36 -0800 (PST)
-In-Reply-To: <56CDEB27.6060606@gmail.com>
-References: <1455898714-25127-1-git-send-email-leif.lindholm@linaro.org>
-	<1455898714-25127-2-git-send-email-leif.lindholm@linaro.org>
-	<56CABF64.7020003@gmail.com>
-	<20160222140255.GO1159@bivouac.eciton.net>
-	<56CB3DB9.4050102@gmail.com>
-	<20160224115921.GU1159@bivouac.eciton.net>
-	<CAA91j0XqTGQ1jGB7AhJ7GKyn2EumdzYR+-SBty+uF3wz+oCj8Q@mail.gmail.com>
-	<20160224135738.GV1159@bivouac.eciton.net>
-	<56CDEB27.6060606@gmail.com>
-Date: Tue, 1 Mar 2016 17:11:36 +0000
-Message-ID: <CAF7UmSwm3d79Yw4Wz+xwpP97e4re6rsqxkyB5+r8=J6z2F8K2Q@mail.gmail.com>
-Subject: Re: [PATCH 1/2] disk: Add support for device-specific malloc function
+	h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
+	:references;
+	bh=qiKV42u/S2fmVWZ1Yo8E+YtGWK5Gm2TWD2NgO5KPAhY=;
+	b=lXx6N296mlnFV1KwHHSUoEkLRFt0lIXl+J62wv40MHzGpFQRCIMeDD/RD8/Bi5Nwih
+	5v1RmzDn8HLbj3Ds7Aa1o/dOJHal76/MhCJI/WxLy8o4KMJrz/6dAiEPVxZFS1zId68S
+	Wn3ObubneV/WAcIo5kq+s7YxvY/ta5RgrTEu5PKjBLONnKtKaq5Ff2SqOrN45iZhJj7l
+	FAkZCll5iKJUpdc2XXwS3li5e0+B4fcUk7wQaXLyZaN2btKWpGiPAoscm7kBOLaVg6x7
+	w9gPrfxJ6w/bIqceqM+PLNQOQz54raVOl/ACwL/yt00GI/WqLhkNxo618jzh18hULNmP
+	og9A==
+X-Gm-Message-State: AD7BkJJnMvEq2+0LETNcxWCqWxlAqmuI1xNIZPHT155xQhz8Ml5mIDpabHyM01G/OsvpD/PW
+X-Received: by 10.194.250.72 with SMTP id za8mr21387073wjc.4.1456854110951;
+	Tue, 01 Mar 2016 09:41:50 -0800 (PST)
+Received: from mohikan.mushroom.smurfnet.nu
+	(cpc92308-cmbg19-2-0-cust814.5-4.cable.virginm.net. [82.24.251.47])
+	by smtp.gmail.com with ESMTPSA id
+	fv6sm31974541wjc.12.2016.03.01.09.41.50
+	(version=TLS1_2 cipher=ECDHE-RSA-AES128-SHA bits=128/128);
+	Tue, 01 Mar 2016 09:41:50 -0800 (PST)
 From: Leif Lindholm <leif.lindholm@linaro.org>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+To: grub-devel@gnu.org
+Subject: [RFC 3/3] acpi: use grub_efi_find_config_table to find tables
+Date: Tue,  1 Mar 2016 17:41:43 +0000
+Message-Id: <1456854103-12095-4-git-send-email-leif.lindholm@linaro.org>
+X-Mailer: git-send-email 2.1.4
+In-Reply-To: <1456854103-12095-1-git-send-email-leif.lindholm@linaro.org>
+References: <1456854103-12095-1-git-send-email-leif.lindholm@linaro.org>
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2607:f8b0:4001:c06::235
+X-Received-From: 2a00:1450:400c:c09::22a
+Cc: Alexander Graf <agraf@suse.de>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -68,55 +63,59 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 01 Mar 2016 17:11:44 -0000
+X-List-Received-Date: Tue, 01 Mar 2016 17:45:36 -0000
 
-On 24 February 2016 at 17:40, Andrei Borzenkov <arvidjaar@gmail.com> wrote:
-> 24.02.2016 16:57, Leif Lindholm =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
->> On Wed, Feb 24, 2016 at 03:09:13PM +0300, Andrei Borzenkov wrote:
->>>>> Could you test attached patch with your alignment fixes on top. This
->>>>> implements my idea of using shared buffers. Seems to work in naive te=
-sting.
->>>>
->>>> Testing this with a grub-mkstandalone image, I get:
->>>>
->>>> kern/dl.c:556: flushing 0x10f1 bytes at 0x9ffb5ac20
->>>> kern/dl.c:649: module name: tar
->>>> kern/dl.c:650: init function: 0x9ffb5b220
->>>> kern/disk.c:217: Opening `memdisk'...
->>>> kern/fs.c:56: Detecting tarfs...
->>>>
->>>> And then spectacular crash in UEFI due to an EL2 translation fault.
->>>
->>> To be sure - is it with my patch alone or with your patches? If some
->>> more patches are used - could you send exact diff to trunk to avoid
->>> misunderstanding?
->>
->> Double checked with only your patch on top of
->> 1b782e902e69516f82158203674d4951a40c82d4 (previously running with
->> _only_ my alignment fixup in efidisk.c). Same behaviour.
->
-> I cannot reproduce it on x86_64 (also with mm-debug enabled) and I do
-> not know how to load standalone image on ppc; is it possible to use QEMU
-> to run ARM64 (I assume you have it)? If not what are options to test it?
->
-> Anyway, there was one problem I fixed later (although I did not get any
-> issue before as well), I attach updated version. Thank you for testing!
+Use new helper function rather than manually iterating through UEFI
+system table.
+---
+ grub-core/kern/efi/acpi.c | 28 ++++------------------------
+ 1 file changed, 4 insertions(+), 24 deletions(-)
 
-I can confirm that:
-1) The first patch exhibits no bad behaviour on QEMU [1].
-2) The second patch exhibits no bad behaviour on either QEMU nor HW.
+diff --git a/grub-core/kern/efi/acpi.c b/grub-core/kern/efi/acpi.c
+index 74f8cd1..523d682 100644
+--- a/grub-core/kern/efi/acpi.c
++++ b/grub-core/kern/efi/acpi.c
+@@ -25,35 +25,15 @@
+ struct grub_acpi_rsdp_v10 *
+ grub_machine_acpi_get_rsdpv1 (void)
+ {
+-  unsigned i;
+-  static grub_efi_packed_guid_t acpi_guid = GRUB_EFI_ACPI_TABLE_GUID;
++  static grub_efi_guid_t acpi_guid = GRUB_EFI_ACPI_TABLE_GUID;
+ 
+-  for (i = 0; i < grub_efi_system_table->num_table_entries; i++)
+-    {
+-      grub_efi_packed_guid_t *guid =
+-	&grub_efi_system_table->configuration_table[i].vendor_guid;
+-
+-      if (! grub_memcmp (guid, &acpi_guid, sizeof (grub_efi_packed_guid_t)))
+-	return (struct grub_acpi_rsdp_v10 *)
+-	  grub_efi_system_table->configuration_table[i].vendor_table;
+-    }
+-  return 0;
++  return grub_efi_find_config_table (&acpi_guid);
+ }
+ 
+ struct grub_acpi_rsdp_v20 *
+ grub_machine_acpi_get_rsdpv2 (void)
+ {
+-  unsigned i;
+-  static grub_efi_packed_guid_t acpi20_guid = GRUB_EFI_ACPI_20_TABLE_GUID;
+-
+-  for (i = 0; i < grub_efi_system_table->num_table_entries; i++)
+-    {
+-      grub_efi_packed_guid_t *guid =
+-	&grub_efi_system_table->configuration_table[i].vendor_guid;
++  static grub_efi_guid_t acpi20_guid = GRUB_EFI_ACPI_20_TABLE_GUID;
+ 
+-      if (! grub_memcmp (guid, &acpi20_guid, sizeof (grub_efi_packed_guid_t)))
+-	return (struct grub_acpi_rsdp_v20 *)
+-	  grub_efi_system_table->configuration_table[i].vendor_table;
+-    }
+-  return 0;
++  return grub_efi_find_config_table (&acpi20_guid);
+ }
+-- 
+2.1.4
 
-This still generates fixups in efidisk for each call though.
-Could I rework my disk->malloc patch on top of this for 2.02 release?
-
-/
-    Leif
-
-[1] qemu-system-aarch64 -m 1024 -cpu cortex-a57 -M virt -bios
-QEMU_EFI.fd -nographic -hda fat:fat/
-With QEMU_EFI.fd from
-http://releases.linaro.org/components/kernel/uefi-linaro/16.02/debug/qemu64=
-/
-And fat/ being a directory holding the image generated with grub-mkstandalo=
-ne.
 
