@@ -1,64 +1,50 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aaxkh-00048B-Ut
-	for mharc-grub-devel@gnu.org; Tue, 01 Mar 2016 22:47:07 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:47255)
+	id 1ab1es-0004fN-QS
+	for mharc-grub-devel@gnu.org; Wed, 02 Mar 2016 02:57:22 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:41708)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1aaxkf-00046C-NL
-	for grub-devel@gnu.org; Tue, 01 Mar 2016 22:47:06 -0500
+	(envelope-from <daniel.kiper@oracle.com>) id 1ab1eq-0004eO-7a
+	for grub-devel@gnu.org; Wed, 02 Mar 2016 02:57:21 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1aaxkW-0005VB-NL
-	for grub-devel@gnu.org; Tue, 01 Mar 2016 22:47:05 -0500
-Received: from mail-lb0-x229.google.com ([2a00:1450:4010:c04::229]:33098)
+	(envelope-from <daniel.kiper@oracle.com>) id 1ab1em-0001Yx-V7
+	for grub-devel@gnu.org; Wed, 02 Mar 2016 02:57:20 -0500
+Received: from aserp1040.oracle.com ([141.146.126.69]:37757)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1aaxkW-0005TK-E0
-	for grub-devel@gnu.org; Tue, 01 Mar 2016 22:46:56 -0500
-Received: by mail-lb0-x229.google.com with SMTP id k15so16543lbg.0
-	for <grub-devel@gnu.org>; Tue, 01 Mar 2016 19:46:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=subject:to:references:from:message-id:date:user-agent:mime-version
-	:in-reply-to:content-transfer-encoding;
-	bh=JQJgEY+3K72EhFI31ZoWgbrEWqdu6ESdhrR68UHv4eo=;
-	b=u9CjW5AmQwcBBe9Gl7R68Nks+bRRd2HPc40VQNOfupbW0RPdQs070vUylAch7CPMv4
-	ZOFKeYhZKP696VrP7isb+yyGVroiWXE+ao7tP/jzIyDP9aZ+lpo4vuZN8u+36FAgRZbh
-	dv+uxP9F4tAra9UlOayXYk1pM8Bg74/W88MRHbGgNWMacAO6Inqrw8m4sb4e5iHjyIe9
-	eHb78vGHJ/W6TmkLlbBczAaj6pbVsxQyeHxEIS3cR00+7Gw673qzQWWxeXbuCrFolRpj
-	F6h077tL4eEeJErdhYIxOlkQXRYOwfP0RAdqyNX1K6e0wfS/mWBV/s2x0Scv9rsPScRW
-	cKfQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20130820;
-	h=x-gm-message-state:subject:to:references:from:message-id:date
-	:user-agent:mime-version:in-reply-to:content-transfer-encoding;
-	bh=JQJgEY+3K72EhFI31ZoWgbrEWqdu6ESdhrR68UHv4eo=;
-	b=IWcX3n2P4G8JzHcPKXkV8/DCNsanPXG2ruXIXr0AXNTBeIh6wdtpbNu9ezNzmYCwRt
-	jx9r9v/PvMrEuNeCLhC7YBFQPagTEdc0r2dW4S5yzG4lYyh7owVuhE2Y4vCmz6P1+ELJ
-	XCefVBYAszJuoGJlbFK0LApRFzdg8snX/GBwZvoOejs9kF6au5fwWp8HvECHw2zPqRAI
-	ne9E05shjp6y/ET/Nkd3out4Dy1NAwCIvbApSp32zBsqvThA4EO1m/gQwWXBwUzL/Oyo
-	rUeNlVWd8SWiNxAnzK6yWn8cxgv91RNLDgMvtKmpGDuHJyMQm4vE7k3KwYiPwJQY7sqU
-	CBMQ==
-X-Gm-Message-State: AD7BkJK36ht4O6GIXQcPPVgi8z+gBFr3EbZApp7K7kYoFrsT3O+3bkkBI/bXju1TswwAQw==
-X-Received: by 10.112.132.5 with SMTP id oq5mr9000950lbb.16.1456890413460;
-	Tue, 01 Mar 2016 19:46:53 -0800 (PST)
-Received: from [192.168.1.41] (ppp109-252-76-159.pppoe.spdop.ru.
-	[109.252.76.159]) by smtp.gmail.com with ESMTPSA id
-	f134sm5416207lff.34.2016.03.01.19.46.52 for <grub-devel@gnu.org>
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Tue, 01 Mar 2016 19:46:52 -0800 (PST)
-Subject: Re: [PATCH v2 2/3] efidisk: implement alignment-respecting malloc
-	function
-To: grub-devel@gnu.org
-References: <1456877652-19389-1-git-send-email-leif.lindholm@linaro.org>
-	<1456877652-19389-3-git-send-email-leif.lindholm@linaro.org>
-From: Andrei Borzenkov <arvidjaar@gmail.com>
-Message-ID: <56D6622C.9030909@gmail.com>
-Date: Wed, 2 Mar 2016 06:46:52 +0300
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
-	Thunderbird/38.5.1
+	(envelope-from <daniel.kiper@oracle.com>) id 1ab1em-0001YU-Ok
+	for grub-devel@gnu.org; Wed, 02 Mar 2016 02:57:16 -0500
+Received: from aserv0022.oracle.com (aserv0022.oracle.com [141.146.126.234])
+	by aserp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
+	ESMTP id u227v8Re016461
+	(version=TLSv1 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK);
+	Wed, 2 Mar 2016 07:57:08 GMT
+Received: from userv0122.oracle.com (userv0122.oracle.com [156.151.31.75])
+	by aserv0022.oracle.com (8.13.8/8.13.8) with ESMTP id u227v8C2024393
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=FAIL);
+	Wed, 2 Mar 2016 07:57:08 GMT
+Received: from abhmp0007.oracle.com (abhmp0007.oracle.com [141.146.116.13])
+	by userv0122.oracle.com (8.14.4/8.14.4) with ESMTP id u227v7Q7029357;
+	Wed, 2 Mar 2016 07:57:07 GMT
+Received: from olila.local.net-space.pl (/10.175.177.75)
+	by default (Oracle Beehive Gateway v4.0)
+	with ESMTP ; Tue, 01 Mar 2016 23:57:06 -0800
+Date: Wed, 2 Mar 2016 08:56:56 +0100
+From: Daniel Kiper <daniel.kiper@oracle.com>
+To: Juergen Gross <jgross@suse.com>
+Subject: Re: [PATCH v6 09/11] xen: add capability to load initrd outside of
+	initial mapping
+Message-ID: <20160302075656.GG3500@olila.local.net-space.pl>
+References: <1456818911-21917-1-git-send-email-jgross@suse.com>
+	<1456818911-21917-10-git-send-email-jgross@suse.com>
 MIME-Version: 1.0
-In-Reply-To: <1456877652-19389-3-git-send-email-leif.lindholm@linaro.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2a00:1450:4010:c04::229
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <1456818911-21917-10-git-send-email-jgross@suse.com>
+User-Agent: Mutt/1.5.21 (2010-09-15)
+X-Source-IP: aserv0022.oracle.com [141.146.126.234]
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
+X-Received-From: 141.146.126.69
+Cc: grub-devel@gnu.org, phcoder@gmail.com, mchang@suse.com,
+	xen-devel@lists.xen.org
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -71,43 +57,151 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 02 Mar 2016 03:47:06 -0000
+X-List-Received-Date: Wed, 02 Mar 2016 07:57:21 -0000
 
-02.03.2016 03:14, Leif Lindholm пишет:
-> Implement a driver-specific malloc function that allocates a buffer
-> with the alignment specified by grub_efi_block_io_media structure.
+On Tue, Mar 01, 2016 at 08:55:09AM +0100, Juergen Gross wrote:
+> Modern pvops linux kernels support an initrd not covered by the initial
+> mapping. This capability is flagged by an elf-note.
+>
+> In case the elf-note is set by the kernel don't place the initrd into
+> the initial mapping. This will allow to load larger initrds and/or
+> support domains with larger memory, as the initial mapping is limited
+> to 2GB and it is containing the p2m list.
+>
+> Signed-off-by: Juergen Gross <jgross@suse.com>
+> Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 > ---
->  grub-core/disk/efi/efidisk.c | 8 ++++++++
->  1 file changed, 8 insertions(+)
-> 
-> diff --git a/grub-core/disk/efi/efidisk.c b/grub-core/disk/efi/efidisk.c
-> index 3b79f7b..ac99ea7 100644
-> --- a/grub-core/disk/efi/efidisk.c
-> +++ b/grub-core/disk/efi/efidisk.c
-> @@ -457,6 +457,13 @@ get_device (struct grub_efidisk_data *devices, int num)
->    return 0;
+> V6: rename grub_xen_alloc_final() to grub_xen_alloc_boot_data()
+> V5: let call grub_xen_alloc_final() all subfunctions unconditionally
+>     and let them decide whether they need to do anything
+> V4: rename grub_xen_alloc_end() to grub_xen_alloc_final()
+> ---
+>  grub-core/loader/i386/xen.c        | 66 ++++++++++++++++++++++++++++++--------
+>  grub-core/loader/i386/xen_fileXX.c |  3 ++
+>  include/grub/xen_file.h            |  1 +
+>  3 files changed, 57 insertions(+), 13 deletions(-)
+>
+> diff --git a/grub-core/loader/i386/xen.c b/grub-core/loader/i386/xen.c
+> index 2e12763..989a60b 100644
+> --- a/grub-core/loader/i386/xen.c
+> +++ b/grub-core/loader/i386/xen.c
+> @@ -228,6 +228,9 @@ grub_xen_p2m_alloc (void)
+>    grub_size_t p2msize;
+>    grub_err_t err;
+>
+> +  if (xen_state.virt_mfn_list)
+> +    return GRUB_ERR_NONE;
+> +
+>    xen_state.state.mfn_list = xen_state.max_addr;
+>    xen_state.next_start.mfn_list =
+>      xen_state.max_addr + xen_state.xen_inf.virt_base;
+> @@ -250,6 +253,9 @@ grub_xen_special_alloc (void)
+>    grub_relocator_chunk_t ch;
+>    grub_err_t err;
+>
+> +  if (xen_state.virt_start_info)
+> +    return GRUB_ERR_NONE;
+> +
+>    err = grub_relocator_alloc_chunk_addr (xen_state.relocator, &ch,
+>  					 xen_state.max_addr,
+>  					 sizeof (xen_state.next_start));
+> @@ -281,6 +287,9 @@ grub_xen_pt_alloc (void)
+>    grub_uint64_t nr_info_pages;
+>    grub_uint64_t nr_pages, nr_pt_pages, nr_need_pages;
+>
+> +  if (xen_state.virt_pgtable)
+> +    return GRUB_ERR_NONE;
+> +
+>    xen_state.next_start.pt_base =
+>      xen_state.max_addr + xen_state.xen_inf.virt_base;
+>    xen_state.state.paging_start = xen_state.max_addr >> PAGE_SHIFT;
+> @@ -319,6 +328,25 @@ grub_xen_pt_alloc (void)
+>    return GRUB_ERR_NONE;
 >  }
->  
-> +static void *
-> +aligned_malloc (struct grub_disk *disk, grub_size_t size)
+>
+> +/* Allocate all not yet allocated areas mapped by initial page tables. */
+> +static grub_err_t
+> +grub_xen_alloc_boot_data (void)
 > +{
-> +  struct grub_efidisk_data *d = disk->data;
-> +  return grub_memalign (d->block_io->media->io_align, size);
+> +  grub_err_t err;
+> +
+> +  err = grub_xen_p2m_alloc ();
+> +  if (err)
+> +    return err;
+> +  err = grub_xen_special_alloc ();
+> +  if (err)
+> +    return err;
+> +  err = grub_xen_pt_alloc ();
+> +  if (err)
+> +    return err;
+> +
+> +  return GRUB_ERR_NONE;
 > +}
 > +
 >  static grub_err_t
->  grub_efidisk_open (const char *name, struct grub_disk *disk)
+>  grub_xen_boot (void)
 >  {
-> @@ -512,6 +519,7 @@ grub_efidisk_open (const char *name, struct grub_disk *disk)
->         (1U << disk->log_sector_size) < m->block_size;
->         disk->log_sector_size++);
->    disk->data = d;
-> +  disk->malloc = aligned_malloc;
->  
->    grub_dprintf ("efidisk", "opening %s succeeded\n", name);
->  
-> 
+> @@ -330,13 +358,7 @@ grub_xen_boot (void)
+>    if (grub_xen_n_allocated_shared_pages)
+>      return grub_error (GRUB_ERR_BUG, "active grants");
+>
+> -  err = grub_xen_p2m_alloc ();
+> -  if (err)
+> -    return err;
+> -  err = grub_xen_special_alloc ();
+> -  if (err)
+> -    return err;
+> -  err = grub_xen_pt_alloc ();
+> +  err = grub_xen_alloc_boot_data ();
+>    if (err)
+>      return err;
+>
+> @@ -610,6 +632,13 @@ grub_cmd_initrd (grub_command_t cmd __attribute__ ((unused)),
+>        goto fail;
+>      }
+>
+> +  if (xen_state.xen_inf.unmapped_initrd)
+> +    {
+> +      err = grub_xen_alloc_boot_data ();
+> +      if (err)
+> +	goto fail;
+> +    }
+> +
+>    if (grub_initrd_init (argc, argv, &initrd_ctx))
+>      goto fail;
+>
+> @@ -627,14 +656,24 @@ grub_cmd_initrd (grub_command_t cmd __attribute__ ((unused)),
+>  	goto fail;
+>      }
+>
+> -  xen_state.next_start.mod_start =
+> -    xen_state.max_addr + xen_state.xen_inf.virt_base;
+> -  xen_state.next_start.mod_len = size;
 
+You forgot about leaving this as is...
 
-Did you drop sanity check in grub_efidisk_open intentionally?
+> -
+> -  xen_state.max_addr = ALIGN_UP (xen_state.max_addr + size, PAGE_SIZE);
+> +  if (xen_state.xen_inf.unmapped_initrd)
+> +    {
+> +      xen_state.next_start.flags |= SIF_MOD_START_PFN;
+> +      xen_state.next_start.mod_start = xen_state.max_addr >> PAGE_SHIFT;
+> +      xen_state.next_start.mod_len = size;
+
+Then you do not need this...
+
+> +    }
+> +  else
+> +    {
+> +      xen_state.next_start.mod_start =
+> +	xen_state.max_addr + xen_state.xen_inf.virt_base;
+> +      xen_state.next_start.mod_len = size;
+
+... nor this...
+
+> +    }
+
+... and even this curly brackets...
+
+Daniel
 
