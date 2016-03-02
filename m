@@ -1,52 +1,56 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ab3Je-0006zf-JI
-	for mharc-grub-devel@gnu.org; Wed, 02 Mar 2016 04:43:34 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:39101)
+	id 1ab3VR-0007tn-VG
+	for mharc-grub-devel@gnu.org; Wed, 02 Mar 2016 04:55:46 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:44527)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1ab3Jb-0006yV-Oa
-	for grub-devel@gnu.org; Wed, 02 Mar 2016 04:43:33 -0500
+	(envelope-from <phcoder@gmail.com>) id 1ab3VO-0007ta-Cy
+	for grub-devel@gnu.org; Wed, 02 Mar 2016 04:55:43 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1ab3JW-00042v-Kw
-	for grub-devel@gnu.org; Wed, 02 Mar 2016 04:43:31 -0500
-Received: from userp1040.oracle.com ([156.151.31.81]:45939)
+	(envelope-from <phcoder@gmail.com>) id 1ab3VN-0000GK-2w
+	for grub-devel@gnu.org; Wed, 02 Mar 2016 04:55:42 -0500
+Received: from mail-wm0-x22b.google.com ([2a00:1450:400c:c09::22b]:33737)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1ab3JW-00042j-Cl
-	for grub-devel@gnu.org; Wed, 02 Mar 2016 04:43:26 -0500
-Received: from userv0021.oracle.com (userv0021.oracle.com [156.151.31.71])
-	by userp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
-	ESMTP id u229hOAc030429
-	(version=TLSv1 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK);
-	Wed, 2 Mar 2016 09:43:24 GMT
-Received: from userv0122.oracle.com (userv0122.oracle.com [156.151.31.75])
-	by userv0021.oracle.com (8.13.8/8.13.8) with ESMTP id u229hOF1022868
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=FAIL);
-	Wed, 2 Mar 2016 09:43:24 GMT
-Received: from abhmp0013.oracle.com (abhmp0013.oracle.com [141.146.116.19])
-	by userv0122.oracle.com (8.14.4/8.14.4) with ESMTP id u229hMiC017797;
-	Wed, 2 Mar 2016 09:43:23 GMT
-Received: from olila.local.net-space.pl (/10.175.177.75)
-	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Wed, 02 Mar 2016 01:43:21 -0800
-Date: Wed, 2 Mar 2016 10:43:17 +0100
-From: Daniel Kiper <daniel.kiper@oracle.com>
-To: Juergen Gross <jgross@suse.com>
-Subject: Re: [PATCH v6 09/11] xen: add capability to load initrd outside of
-	initial mapping
-Message-ID: <20160302094317.GI3500@olila.local.net-space.pl>
-References: <1456818911-21917-1-git-send-email-jgross@suse.com>
-	<1456818911-21917-10-git-send-email-jgross@suse.com>
-	<20160302075656.GG3500@olila.local.net-space.pl>
-	<56D6A0DF.9030003@suse.com>
+	(envelope-from <phcoder@gmail.com>) id 1ab3VM-0000GG-OM
+	for grub-devel@gnu.org; Wed, 02 Mar 2016 04:55:41 -0500
+Received: by mail-wm0-x22b.google.com with SMTP id l68so72179363wml.0
+	for <grub-devel@gnu.org>; Wed, 02 Mar 2016 01:55:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=mime-version:references:in-reply-to:from:date:message-id:subject:to; 
+	bh=3EcMWEIATzYfzGbEG8bCkrxAxBIew6Q+YJBDb6UbD04=;
+	b=vvJFekNLGuyBfpdxKM7wAbxisEU7GPJynUyrQetOPrKnK2FNgqo+a2jAGLoG6QiPeg
+	v4PdgcYVLOKDlBK1fCL8450NycdlwZsYZKC5eEmEwyqpcL38a7HIylqgbt1CquZm9Xf3
+	1Ls3oP8r/2odT2oCydsr9m8vHJ2nSFtDa/XBPK7XUoEL9fHKMsEKng7Tbf1ZdQEKEF50
+	9iAyvn0VOLhnmMArxrNPCTk5bcYkE8pNDMBde+ZlJvJdVRHVmTE0kMGjRwObkGpz0wyT
+	rbvZ74D0zZR36z2kpkrSDEFXCi2Xo/Pofc4PfG9V0yvLJBgggSeYZO9WWns9Z7b3O/IP
+	1KaA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20130820;
+	h=x-gm-message-state:mime-version:references:in-reply-to:from:date
+	:message-id:subject:to;
+	bh=3EcMWEIATzYfzGbEG8bCkrxAxBIew6Q+YJBDb6UbD04=;
+	b=PX0MeE9Qfrw3szzivqSE6wBOgt6nY7ZpJzW93r400jXFYmjrMPDRjJNWu4qnoPJ3zr
+	tvYPFfobX1TJkNdvuXI4LjWHzjB8cQE7LGv1UQd/JEAEb+GdV0tqxKCky6Urmlg3ja20
+	5lstSlfbKIQVSkSMyiFFmORpXgZ9OT19wbPbZmL1MotbqKxD8Te/cV0kqEQUwEV6eL7B
+	4mTCV0OQiytq2p4ifwvKe78ZGsHnIhluEm5TKwiCMnQO8Wj/8rsM5BypeOpv53r7cATU
+	XG2kF8FQVx+Tfcci1Z9ZuVv5L28uRPQoKdU/SGWkPU6X24Krt2jXNavet5jDbTvQ/nxk
+	WeMQ==
+X-Gm-Message-State: AD7BkJJ3uXo/q/2n8TSxgQJwX1Op6bFQHyYxNW6ZK1bM4/OgF6ED2N1nYHIHZwhAe8QD2MqU0ENWxagE/C0FGA==
+X-Received: by 10.194.249.42 with SMTP id yr10mr25109729wjc.12.1456912539995; 
+	Wed, 02 Mar 2016 01:55:39 -0800 (PST)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <56D6A0DF.9030003@suse.com>
-User-Agent: Mutt/1.5.21 (2010-09-15)
-X-Source-IP: userv0021.oracle.com [156.151.31.71]
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
-X-Received-From: 156.151.31.81
-Cc: grub-devel@gnu.org, phcoder@gmail.com, mchang@suse.com,
-	xen-devel@lists.xen.org
+References: <1456877652-19389-1-git-send-email-leif.lindholm@linaro.org>
+	<1456877652-19389-4-git-send-email-leif.lindholm@linaro.org>
+	<CAEaD8JN3CU8cmQhVMOpPiGhr9caeoGAJ6PRzAf20yt-r5f_N=Q@mail.gmail.com>
+	<56D66206.8040201@gmail.com>
+In-Reply-To: <56D66206.8040201@gmail.com>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+Date: Wed, 02 Mar 2016 09:55:30 +0000
+Message-ID: <CAEaD8JNBjvoi2T47CgAYpNbJmpj9m86e9O5yX4AdRtPY0Kn5dQ@mail.gmail.com>
+Subject: Re: [PATCH v2 3/3] disk: read into cache directly
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: multipart/alternative; boundary=001a11c287066a567a052d0de2a4
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 2a00:1450:400c:c09::22b
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -59,160 +63,115 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 02 Mar 2016 09:43:33 -0000
+X-List-Received-Date: Wed, 02 Mar 2016 09:55:43 -0000
 
-On Wed, Mar 02, 2016 at 09:14:23AM +0100, Juergen Gross wrote:
-> On 02/03/16 08:56, Daniel Kiper wrote:
-> > On Tue, Mar 01, 2016 at 08:55:09AM +0100, Juergen Gross wrote:
-> >> Modern pvops linux kernels support an initrd not covered by the initial
-> >> mapping. This capability is flagged by an elf-note.
-> >>
-> >> In case the elf-note is set by the kernel don't place the initrd into
-> >> the initial mapping. This will allow to load larger initrds and/or
-> >> support domains with larger memory, as the initial mapping is limited
-> >> to 2GB and it is containing the p2m list.
-> >>
-> >> Signed-off-by: Juergen Gross <jgross@suse.com>
-> >> Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
-> >> ---
-> >> V6: rename grub_xen_alloc_final() to grub_xen_alloc_boot_data()
-> >> V5: let call grub_xen_alloc_final() all subfunctions unconditionally
-> >>     and let them decide whether they need to do anything
-> >> V4: rename grub_xen_alloc_end() to grub_xen_alloc_final()
-> >> ---
-> >>  grub-core/loader/i386/xen.c        | 66 ++++++++++++++++++++++++++++++--------
-> >>  grub-core/loader/i386/xen_fileXX.c |  3 ++
-> >>  include/grub/xen_file.h            |  1 +
-> >>  3 files changed, 57 insertions(+), 13 deletions(-)
-> >>
-> >> diff --git a/grub-core/loader/i386/xen.c b/grub-core/loader/i386/xen.c
-> >> index 2e12763..989a60b 100644
-> >> --- a/grub-core/loader/i386/xen.c
-> >> +++ b/grub-core/loader/i386/xen.c
-> >> @@ -228,6 +228,9 @@ grub_xen_p2m_alloc (void)
-> >>    grub_size_t p2msize;
-> >>    grub_err_t err;
-> >>
-> >> +  if (xen_state.virt_mfn_list)
-> >> +    return GRUB_ERR_NONE;
-> >> +
-> >>    xen_state.state.mfn_list = xen_state.max_addr;
-> >>    xen_state.next_start.mfn_list =
-> >>      xen_state.max_addr + xen_state.xen_inf.virt_base;
-> >> @@ -250,6 +253,9 @@ grub_xen_special_alloc (void)
-> >>    grub_relocator_chunk_t ch;
-> >>    grub_err_t err;
-> >>
-> >> +  if (xen_state.virt_start_info)
-> >> +    return GRUB_ERR_NONE;
-> >> +
-> >>    err = grub_relocator_alloc_chunk_addr (xen_state.relocator, &ch,
-> >>  					 xen_state.max_addr,
-> >>  					 sizeof (xen_state.next_start));
-> >> @@ -281,6 +287,9 @@ grub_xen_pt_alloc (void)
-> >>    grub_uint64_t nr_info_pages;
-> >>    grub_uint64_t nr_pages, nr_pt_pages, nr_need_pages;
-> >>
-> >> +  if (xen_state.virt_pgtable)
-> >> +    return GRUB_ERR_NONE;
-> >> +
-> >>    xen_state.next_start.pt_base =
-> >>      xen_state.max_addr + xen_state.xen_inf.virt_base;
-> >>    xen_state.state.paging_start = xen_state.max_addr >> PAGE_SHIFT;
-> >> @@ -319,6 +328,25 @@ grub_xen_pt_alloc (void)
-> >>    return GRUB_ERR_NONE;
-> >>  }
-> >>
-> >> +/* Allocate all not yet allocated areas mapped by initial page tables. */
-> >> +static grub_err_t
-> >> +grub_xen_alloc_boot_data (void)
-> >> +{
-> >> +  grub_err_t err;
-> >> +
-> >> +  err = grub_xen_p2m_alloc ();
-> >> +  if (err)
-> >> +    return err;
-> >> +  err = grub_xen_special_alloc ();
-> >> +  if (err)
-> >> +    return err;
-> >> +  err = grub_xen_pt_alloc ();
-> >> +  if (err)
-> >> +    return err;
-> >> +
-> >> +  return GRUB_ERR_NONE;
-> >> +}
-> >> +
-> >>  static grub_err_t
-> >>  grub_xen_boot (void)
-> >>  {
-> >> @@ -330,13 +358,7 @@ grub_xen_boot (void)
-> >>    if (grub_xen_n_allocated_shared_pages)
-> >>      return grub_error (GRUB_ERR_BUG, "active grants");
-> >>
-> >> -  err = grub_xen_p2m_alloc ();
-> >> -  if (err)
-> >> -    return err;
-> >> -  err = grub_xen_special_alloc ();
-> >> -  if (err)
-> >> -    return err;
-> >> -  err = grub_xen_pt_alloc ();
-> >> +  err = grub_xen_alloc_boot_data ();
-> >>    if (err)
-> >>      return err;
-> >>
-> >> @@ -610,6 +632,13 @@ grub_cmd_initrd (grub_command_t cmd __attribute__ ((unused)),
-> >>        goto fail;
-> >>      }
-> >>
-> >> +  if (xen_state.xen_inf.unmapped_initrd)
-> >> +    {
-> >> +      err = grub_xen_alloc_boot_data ();
-> >> +      if (err)
-> >> +	goto fail;
-> >> +    }
-> >> +
-> >>    if (grub_initrd_init (argc, argv, &initrd_ctx))
-> >>      goto fail;
-> >>
-> >> @@ -627,14 +656,24 @@ grub_cmd_initrd (grub_command_t cmd __attribute__ ((unused)),
-> >>  	goto fail;
-> >>      }
-> >>
-> >> -  xen_state.next_start.mod_start =
-> >> -    xen_state.max_addr + xen_state.xen_inf.virt_base;
-> >> -  xen_state.next_start.mod_len = size;
-> >
-> > You forgot about leaving this as is...
-> >
-> >> -
-> >> -  xen_state.max_addr = ALIGN_UP (xen_state.max_addr + size, PAGE_SIZE);
-> >> +  if (xen_state.xen_inf.unmapped_initrd)
-> >> +    {
-> >> +      xen_state.next_start.flags |= SIF_MOD_START_PFN;
-> >> +      xen_state.next_start.mod_start = xen_state.max_addr >> PAGE_SHIFT;
-> >> +      xen_state.next_start.mod_len = size;
-> >
-> > Then you do not need this...
-> >
-> >> +    }
-> >> +  else
-> >> +    {
-> >> +      xen_state.next_start.mod_start =
-> >> +	xen_state.max_addr + xen_state.xen_inf.virt_base;
-> >> +      xen_state.next_start.mod_len = size;
-> >
-> > ... nor this...
-> >
-> >> +    }
-> >
-> > ... and even this curly brackets...
+--001a11c287066a567a052d0de2a4
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+Le Wed, Mar 2, 2016 =C3=A0 4:46 AM, Andrei Borzenkov <arvidjaar@gmail.com> =
+a
+=C3=A9crit :
+
+> 02.03.2016 03:22, Vladimir 'phcoder' Serbinenko =D0=BF=D0=B8=D1=88=D0=B5=
+=D1=82:
+> > Is there any way this patch reclaims unused memory in case of partial
+> cache
+> > eviction?
 >
-> Hmm, I did this on purpose. I like it much more to have all assignments
-> to xen_state.next_start belonging logically together at one place. This
-> kind of documents that even for the unmapped case the size is still in
-> bytes even if the start is now a pfn.
+> Not yet, I wanted to make sure base looks sane first. Are there any
+> cases of partial eviction besides blocklist write?
+>
+> I mean that if you read directly 1M, then you invalidate 255 x 4K, then
+you really have only 4K of cache left but you still use 1M of RAM. This
+creates additional memory pressure. Good thing is that grub_malloc will
+invalidate whole cache and reclaim memory when it's unabkle to find any
+other spot but it still increases memory fragmentation as grub_malloc
+prefers squeezing before reclaiming memory.
 
-I am not convinced. I do not like it.
+> > If not it could potentially water lots of memory. One thing you
+> > need to consider is that initrd for Solaris can easily be 60% of total
+> RAM
+> > (300 MiB on 512MiB machine) What if requested read is bigger than risk
+> > cache size?
+> >
+>
+> Not sure I parse it; but yes, it puts more stress on cache by requiring
+> unfragmented memory. If we follow this route we need to gracefully fall
+> back to cache element size.
+>
+> Problem that in this case caller already has 300M of RAM in buffer it
+passed and you can't allocate another 300M as machine simply doesn't have
+so much RAM.
+What's the cost of core size of your approach? What's speed benefit between
+your approach and just fixing read_small like Leif proposes?
 
-Daniel
+> Do we have any reasonable chance to separate aligned and non-aligned
+> memory pools?
+>
+> How would you allocate 60% of RAM in single chunk in this arrangement?
+
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+>
+
+--001a11c287066a567a052d0de2a4
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><br><br><div class=3D"gmail_quote"><div dir=3D"ltr">Le=C2=
+=A0Wed, Mar 2, 2016 =C3=A0=C2=A04:46 AM, Andrei Borzenkov &lt;<a href=3D"ma=
+ilto:arvidjaar@gmail.com">arvidjaar@gmail.com</a>&gt; a =C3=A9crit=C2=A0:<b=
+r></div><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border=
+-left:1px #ccc solid;padding-left:1ex">02.03.2016 03:22, Vladimir &#39;phco=
+der&#39; Serbinenko =D0=BF=D0=B8=D1=88=D0=B5=D1=82:<br>
+&gt; Is there any way this patch reclaims unused memory in case of partial =
+cache<br>
+&gt; eviction?<br>
+<br>
+Not yet, I wanted to make sure base looks sane first. Are there any<br>
+cases of partial eviction besides blocklist write?<br>
+<br></blockquote><div>I mean that if you read directly 1M, then you invalid=
+ate 255 x 4K, then you really have only 4K of cache left but you still use =
+1M of RAM. This creates additional memory pressure. Good thing is that grub=
+_malloc will invalidate whole cache and reclaim memory when it&#39;s unabkl=
+e to find any other spot but it still increases memory fragmentation as gru=
+b_malloc prefers squeezing before reclaiming memory. =C2=A0</div><blockquot=
+e class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc sol=
+id;padding-left:1ex">
+&gt; If not it could potentially water lots of memory. One thing you<br>
+&gt; need to consider is that initrd for Solaris can easily be 60% of total=
+ RAM<br>
+&gt; (300 MiB on 512MiB machine) What if requested read is bigger than risk=
+<br>
+&gt; cache size?<br>
+&gt;<br>
+<br>
+Not sure I parse it; but yes, it puts more stress on cache by requiring<br>
+unfragmented memory. If we follow this route we need to gracefully fall<br>
+back to cache element size.<br>
+<br></blockquote><div>Problem that in this case caller already has 300M of =
+RAM in buffer it passed and you can&#39;t allocate another 300M as machine =
+simply doesn&#39;t have so much RAM.</div><div>What&#39;s the cost of core =
+size of your approach? What&#39;s speed benefit between your approach and j=
+ust fixing read_small like Leif proposes?=C2=A0</div><blockquote class=3D"g=
+mail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-l=
+eft:1ex">
+Do we have any reasonable chance to separate aligned and non-aligned<br>
+memory pools?<br>
+<br></blockquote><div>How would you allocate 60% of RAM in single chunk in =
+this arrangement?=C2=A0</div><blockquote class=3D"gmail_quote" style=3D"mar=
+gin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">
+_______________________________________________<br>
+Grub-devel mailing list<br>
+<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank">Grub-devel@gnu.org<=
+/a><br>
+<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
+rrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/grub-devel</=
+a><br>
+</blockquote></div></div>
+
+--001a11c287066a567a052d0de2a4--
 
