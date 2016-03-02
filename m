@@ -1,53 +1,47 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ab8JZ-0004hy-OP
-	for mharc-grub-devel@gnu.org; Wed, 02 Mar 2016 10:03:49 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:47072)
+	id 1ab8vl-00085p-Hm
+	for mharc-grub-devel@gnu.org; Wed, 02 Mar 2016 10:43:17 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:59922)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1ab8JU-0004hn-5O
-	for grub-devel@gnu.org; Wed, 02 Mar 2016 10:03:48 -0500
+	(envelope-from <jgross@suse.com>) id 1ab8vi-00084Z-8k
+	for grub-devel@gnu.org; Wed, 02 Mar 2016 10:43:15 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1ab8JP-0005US-FW
-	for grub-devel@gnu.org; Wed, 02 Mar 2016 10:03:44 -0500
-Received: from mail-wm0-x232.google.com ([2a00:1450:400c:c09::232]:35242)
+	(envelope-from <jgross@suse.com>) id 1ab8ve-00010X-7N
+	for grub-devel@gnu.org; Wed, 02 Mar 2016 10:43:14 -0500
+Received: from mx2.suse.de ([195.135.220.15]:45564)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1ab8JP-0005UJ-8g
-	for grub-devel@gnu.org; Wed, 02 Mar 2016 10:03:39 -0500
-Received: by mail-wm0-x232.google.com with SMTP id l68so89703707wml.0
-	for <grub-devel@gnu.org>; Wed, 02 Mar 2016 07:03:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:references:in-reply-to:from:date:message-id:subject:to; 
-	bh=LOHcKCqMGVRO41m6ODJwanvEF++mOM14ZiiZxYfjrHI=;
-	b=ozJKdC5jMEp0r6rkydgktPUk2r86S446bQxPX90LoHhPGvuFHOzJvNyHIyTf8Uk2MD
-	YFCxKLf1HXrcoogThl862PAfkCjlvADa1MUX1Sv1gv6LFOeteaROvJXZ02wa6Trkmu7z
-	umGnrOXG8WbzR0ccl0Q7eFpwGSnBpniby8bvKP3Xp4dfM9DroH1JgBOm9wL5tefX2/Sb
-	Qlb+pdQz7jLuQ8WEHa0gCSfw4GNG8ZX2Bl6MuEnPLqe2M8Pmmc278yuM69hhkGobZErr
-	6FSsa1Fzi5tjE6YDgRkAjgqCo5ilF2liSU4I9b0dNnDDE1fJ4nXZw7qQLlAZUywmfFgB
-	KSjQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20130820;
-	h=x-gm-message-state:mime-version:references:in-reply-to:from:date
-	:message-id:subject:to;
-	bh=LOHcKCqMGVRO41m6ODJwanvEF++mOM14ZiiZxYfjrHI=;
-	b=dzz6O/Mf9Ys9mVro+PYy/NWs9PwiyXoi7kxzVfap/jYdvIz6U58ShHCu2v2lH+1XHw
-	0Qu3vjo7wKcQV8yCmoL3jKGpExIZT7djw2kQbjIDdrOeeVT8AZG5IzsdNATzYxMnqT15
-	8BYniEk3rE5BCM+wGliaW75jT1unbSKiXJydfFfJjhR1KHPBwTt098W9aGHlAHLwmwpo
-	o+asTlZkYY15HtxbUSaOcLdLvBDlDyafT/UuAhOHiJ4aj8ybRl3N0sj0yk/uidzfgZz/
-	woiuaKOmxOb1IPOFLzhUBkAT57TK3smzdIqSlwLE98Nb6G7/4XbdNF/oo+UnxgpwMgiH
-	UXUg==
-X-Gm-Message-State: AD7BkJItv4LFQZlXSwvmHTlp+n/BwvRexrXZRLVdnOWPJPUKm3XQqj8dbiH7GlbB93JJEb3SIqyIbZq+iEHtiQ==
-X-Received: by 10.28.170.137 with SMTP id t131mr424313wme.32.1456931018539;
-	Wed, 02 Mar 2016 07:03:38 -0800 (PST)
+	(envelope-from <jgross@suse.com>) id 1ab8vd-00010B-U5
+	for grub-devel@gnu.org; Wed, 02 Mar 2016 10:43:10 -0500
+X-Virus-Scanned: by amavisd-new at test-mx.suse.de
+Received: from relay2.suse.de (charybdis-ext.suse.de [195.135.220.254])
+	by mx2.suse.de (Postfix) with ESMTP id 9E53BAD7D;
+	Wed,  2 Mar 2016 15:43:07 +0000 (UTC)
+Subject: Re: [PATCH v4 10/11] xen: modify page table construction
+To: Daniel Kiper <daniel.kiper@oracle.com>
+References: <1456120999-5639-11-git-send-email-jgross@suse.com>
+	<20160222091748.GO3482@olila.local.net-space.pl>
+	<56CAD4E0.80304@suse.com>
+	<20160222121858.GQ3482@olila.local.net-space.pl>
+	<56CAFF66.1080709@suse.com>
+	<20160222124805.GS3482@olila.local.net-space.pl>
+	<56CB09AE.3040301@suse.com>
+	<56CF4903.6020304@gmail.com> <56D40BB6.6090904@suse.com>
+	<56D4374F.5050209@suse.com>
+	<20160302091248.GH3500@olila.local.net-space.pl>
+From: Juergen Gross <jgross@suse.com>
+Message-ID: <56D70A0B.9000704@suse.com>
+Date: Wed, 2 Mar 2016 16:43:07 +0100
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
+	Thunderbird/38.6.0
 MIME-Version: 1.0
-References: <56D30278.1090204@gmail.com> <20160229144116.GA8123@redhat.com>
-In-Reply-To: <20160229144116.GA8123@redhat.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Wed, 02 Mar 2016 15:03:29 +0000
-Message-ID: <CAEaD8JP4KaBa8FPEet8gm4oS25O2WZf_Dpwo-A8kx30_4hzwnQ@mail.gmail.com>
-Subject: Re: 2.02~beta3 release
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary=001a1144250ed28888052d122fbc
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2a00:1450:400c:c09::232
+In-Reply-To: <20160302091248.GH3500@olila.local.net-space.pl>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x (no
+	timestamps) [generic]
+X-Received-From: 195.135.220.15
+Cc: The development of GNU GRUB <grub-devel@gnu.org>, mchang@suse.com,
+	xen-devel@lists.xen.org, phcoder@gmail.com
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -60,67 +54,171 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 02 Mar 2016 15:03:48 -0000
+X-List-Received-Date: Wed, 02 Mar 2016 15:43:15 -0000
 
---001a1144250ed28888052d122fbc
-Content-Type: text/plain; charset=UTF-8
+On 02/03/16 10:12, Daniel Kiper wrote:
+> On Mon, Feb 29, 2016 at 01:19:27PM +0100, Juergen Gross wrote:
+>> On 29/02/16 10:13, Juergen Gross wrote:
+>>> On 25/02/16 19:33, Andrei Borzenkov wrote:
+>>>> 22.02.2016 16:14, Juergen Gross =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
+>>>>> On 22/02/16 13:48, Daniel Kiper wrote:
+>>>>>> On Mon, Feb 22, 2016 at 01:30:30PM +0100, Juergen Gross wrote:
+>>>>>>> On 22/02/16 13:18, Daniel Kiper wrote:
+>>>>>>>> On Mon, Feb 22, 2016 at 10:29:04AM +0100, Juergen Gross wrote:
+>>>>>>>>> On 22/02/16 10:17, Daniel Kiper wrote:
+>>>>>>>>>> On Mon, Feb 22, 2016 at 07:03:18AM +0100, Juergen Gross wrote:
+>>>>>>>>>>> diff --git a/grub-core/lib/xen/relocator.c b/grub-core/lib/xe=
+n/relocator.c
+>>>>>>>>>>> index 8f427d3..a05b253 100644
+>>>>>>>>>>> --- a/grub-core/lib/xen/relocator.c
+>>>>>>>>>>> +++ b/grub-core/lib/xen/relocator.c
+>>>>>>>>>>> @@ -29,6 +29,11 @@
+>>>>>>>>>>>
+>>>>>>>>>>>  typedef grub_addr_t grub_xen_reg_t;
+>>>>>>>>>>>
+>>>>>>>>>>> +struct grub_relocator_xen_paging_area {
+>>>>>>>>>>> +  grub_xen_reg_t start;
+>>>>>>>>>>> +  grub_xen_reg_t size;
+>>>>>>>>>>> +};
+>>>>>>>>>>> +
+>>>>>>>>>>
+>>>>>>>>>> ... this should have GRUB_PACKED because compiler may
+>>>>>>>>>> add padding to align size member.
+>>>>>>>>>
+>>>>>>>>> Why would the compiler add padding to a structure containing tw=
+o items
+>>>>>>>>> of the same type? I don't think the C standard would allow this=
+.
+>>>>>>>>>
+>>>>>>>>> grub_xen_reg_t is either unsigned (32 bit) or unsigned long (64=
+ bit).
+>>>>>>>>> There is no way this could require any padding.
+>>>>>>>>
+>>>>>>>> You are right but we should add this here just in case.
+>>>>>>>
+>>>>>>> Sorry, I don't think this makes any sense. The C standard is very=
+ clear
+>>>>>>> in this case: a type requiring a special alignment has always a l=
+ength
+>>>>>>> being a multiple of that alignment. Otherwise arrays wouldn't wor=
+k.
+>>>>>>
+>>>>>> Sorry, I am not sure what do you mean by that.
+>>>>>
+>>>>> The size of any C type (no matter whether it is an integral type li=
+ke
+>>>>> "int" or a structure) has always the same alignment restriction as =
+the
+>>>>> type itself. So a type requiring 8 byte alignment will always have =
+a
+>>>>> size of a multiple of 8 bytes. This is mandatory for arrays to work=
+, as
+>>>>> otherwise either the elements wouldn't be placed consecutively in m=
+emory
+>>>>> or the alignment restrictions wouldn't be obeyed for all elements.
+>>>>>
+>>>>
+>>>> I too not follow how it is relevant to this case. We talk about inte=
+rnal
+>>>> padding between structure members, not between array elements.
+>>>>
+>>>>> For our case it means that two structure elements of the same type =
+will
+>>>>> never require a padding between them, thus the annotation with "pac=
+ked"
+>>>>> can't serve any purpose.
+>>>>>
+>>>>
+>>>> Well, I am not aware of any requirement. Compiler may add arbitrary
+>>>> padding between structure elements; it is only prohibited to add pad=
+ding
+>>>> at the beginning. Sure, it would be unusual, but never say "never" .=
+..
+>>>> also should Xen ever be ported to architecture where types are not
+>>>> self-aligned it will become an issue.
+>>>
+>>> So you are telling me that _all_ interfaces between e.g. Linux, grub2=
+,
+>>> Xen and all wire protocols not attributed with "packed" are just wron=
+g?
+>>>
+>>> Sorry, I don't think this is true.
+>>
+>> Okay, just found a reference: The x86 ABI states:
+>>
+>> Aggregates and Unions
+>> ---------------------
+>> Structures and unions assume the alignment of their most strictly
+>> aligned component. Each member is assigned to the lowest available
+>> offset with the appropriate alignment. The size of any object is alway=
+s
+>> a multiple of the object=E2=80=98s alignment.
+>>
+>> I don't think any x86 C-compiler will violate the x86 ABI.
+>=20
+> You just cited only part of paragraph. Here is full paragraph:
+>=20
+> [...]
+>=20
+> Aggregates and Unions
+>=20
+> Structures and unions assume the alignment of their most strictly align=
+ed component.
+> Each member is assigned to the lowest available offset with the appropr=
+iate
+> alignment. The size of any object is always a multiple of the object=E2=
+=80=98s alignment.
+> An array uses the same alignment as its elements, except that a local o=
+r global
+> array variable of length at least 16 bytes or a C99 variable-length arr=
+ay variable
+> always has alignment of at least 16 bytes.
+> Structure and union objects can require padding to meet size and alignm=
+ent
+> constraints. The contents of any padding is undefined.
+>=20
+> [...]
+>=20
+> Well, this is a bit hard to understand, so, please look here
+> http://www.catb.org/esr/structure-packing/#_structure_alignment_and_pad=
+ding
+> what can happen if struct has members with different sizes and you do
+> not use packed attribute.
+>=20
+> Luckily you use struct members with the same sizes, so, everything work=
+s.
 
->
-> onsider files
-> > http://alpha.gnu.org/gnu/grub/grub-2.02~beta3.tar.xz
-> > and signature at
-> > http://alpha.gnu.org/gnu/grub/grub-2.02~beta3.tar.xz.sig
->
-> Thanks, this is a great step.  What is the timeline we're planning to
-> follow?
->
-> I started a separate thread to collect pending tasks. I'd like to have
-list of tasks in 1 week. If it's not too large I hope to have rc1 one month
-from now and release in 2 months
+This wasn't luck, it was on purpose. ;-)
 
-> --
->         Peter
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->
+> However, if you/somebody will try to change grub_relocator_xen_paging_a=
+rea
+> layout and add a member with different size in the middle or the beginn=
+ing
+> of struct then suddenly everything will stop working. So, I think that =
+in
 
---001a1144250ed28888052d122fbc
-Content-Type: text/html; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Of course. It doesn't matter whether the sizes are different or where
+the new item is introduced. Every change of this structure needs to be
+reflected in the assembly file.
 
-<div dir=3D"ltr"><div class=3D"gmail_quote"><blockquote class=3D"gmail_quot=
-e" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">=
-onsider files<br>
-&gt; <a href=3D"http://alpha.gnu.org/gnu/grub/grub-2.02~beta3.tar.xz" rel=
-=3D"noreferrer" target=3D"_blank">http://alpha.gnu.org/gnu/grub/grub-2.02~b=
-eta3.tar.xz</a><br>
-&gt; and signature at<br>
-&gt; <a href=3D"http://alpha.gnu.org/gnu/grub/grub-2.02~beta3.tar.xz.sig" r=
-el=3D"noreferrer" target=3D"_blank">http://alpha.gnu.org/gnu/grub/grub-2.02=
-~beta3.tar.xz.sig</a><br>
-<br>
-Thanks, this is a great step.=C2=A0 What is the timeline we&#39;re planning=
- to<br>
-follow?<br>
-<br></blockquote><div>I started a separate thread to collect pending tasks.=
- I&#39;d like to have list of tasks in 1 week. If it&#39;s not too large I =
-hope to have rc1 one month from now and release in 2 months</div><blockquot=
-e class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc sol=
-id;padding-left:1ex">
---<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 Peter<br>
-<br>
-_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank">Grub-devel@gnu.org<=
-/a><br>
-<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
-rrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/grub-devel</=
-a><br>
-</blockquote></div></div>
+> cases when you create an interface between C and assembly using struct =
+you
+> should use packed attribute (or separate variables if it makes sense). =
+Even
+> if it works without it right now. Please do it to save your and others =
+time
+> for more useful things than debugging issues like lack of packed attr.
 
---001a1144250ed28888052d122fbc--
+I'm tired of this discussion. I'll add the packed attribute if you are
+insisting on it, even if I still don't see the need.
+
+> Additionally, I still think that you do not need alignment before
+> grub_relocator_xen_paging_area struct struct in assembly file.
+
+I don't need it. It's just "best practice" (why does the compiler
+align variables?). I'll drop those as well, just to get the patch in.
+
+
+Juergen
+
 
