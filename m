@@ -1,35 +1,48 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1abPiO-0007hx-2W
-	for mharc-grub-devel@gnu.org; Thu, 03 Mar 2016 04:38:36 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:45407)
+	id 1abTsq-0000WP-L6
+	for mharc-grub-devel@gnu.org; Thu, 03 Mar 2016 09:05:40 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:60750)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1abPiC-0007L3-Mf
-	for grub-devel@gnu.org; Thu, 03 Mar 2016 04:38:30 -0500
+	(envelope-from <daniel.kiper@oracle.com>) id 1abTsj-0000Kn-24
+	for grub-devel@gnu.org; Thu, 03 Mar 2016 09:05:38 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1abPiA-0004MH-Ad
-	for grub-devel@gnu.org; Thu, 03 Mar 2016 04:38:24 -0500
-Received: from mx2.suse.de ([195.135.220.15]:55518)
+	(envelope-from <daniel.kiper@oracle.com>) id 1abTse-0002R2-2J
+	for grub-devel@gnu.org; Thu, 03 Mar 2016 09:05:32 -0500
+Received: from aserp1040.oracle.com ([141.146.126.69]:19656)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1abPiA-0004Ln-0T
-	for grub-devel@gnu.org; Thu, 03 Mar 2016 04:38:22 -0500
-X-Virus-Scanned: by amavisd-new at test-mx.suse.de
-Received: from relay1.suse.de (charybdis-ext.suse.de [195.135.220.254])
-	by mx2.suse.de (Postfix) with ESMTP id 88B25ADC7;
-	Thu,  3 Mar 2016 09:38:20 +0000 (UTC)
-From: Juergen Gross <jgross@suse.com>
-To: grub-devel@gnu.org
-Subject: [PATCH v7 08/11] xen: factor out allocation of page tables into
-	separate function
-Date: Thu,  3 Mar 2016 10:38:13 +0100
-Message-Id: <1456997896-14063-9-git-send-email-jgross@suse.com>
-X-Mailer: git-send-email 2.6.2
-In-Reply-To: <1456997896-14063-1-git-send-email-jgross@suse.com>
+	(envelope-from <daniel.kiper@oracle.com>) id 1abTsd-0002QR-T1
+	for grub-devel@gnu.org; Thu, 03 Mar 2016 09:05:28 -0500
+Received: from userv0021.oracle.com (userv0021.oracle.com [156.151.31.71])
+	by aserp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
+	ESMTP id u23E5Nji023203
+	(version=TLSv1 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK);
+	Thu, 3 Mar 2016 14:05:24 GMT
+Received: from userv0122.oracle.com (userv0122.oracle.com [156.151.31.75])
+	by userv0021.oracle.com (8.13.8/8.13.8) with ESMTP id u23E5NkG022166
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=FAIL);
+	Thu, 3 Mar 2016 14:05:23 GMT
+Received: from abhmp0002.oracle.com (abhmp0002.oracle.com [141.146.116.8])
+	by userv0122.oracle.com (8.14.4/8.14.4) with ESMTP id u23E5N3u011064;
+	Thu, 3 Mar 2016 14:05:23 GMT
+Received: from olila.local.net-space.pl (/10.175.229.14)
+	by default (Oracle Beehive Gateway v4.0)
+	with ESMTP ; Thu, 03 Mar 2016 06:05:22 -0800
+Date: Thu, 3 Mar 2016 15:05:18 +0100
+From: Daniel Kiper <daniel.kiper@oracle.com>
+To: Juergen Gross <jgross@suse.com>
+Subject: Re: [PATCH v7 00/11] grub-xen: support booting huge pv-domains
+Message-ID: <20160303140518.GO3500@olila.local.net-space.pl>
 References: <1456997896-14063-1-git-send-email-jgross@suse.com>
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x (no
-	timestamps) [generic]
-X-Received-From: 195.135.220.15
-Cc: Juergen Gross <jgross@suse.com>, phcoder@gmail.com, daniel.kiper@oracle.com,
-	mchang@suse.com, xen-devel@lists.xen.org
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <1456997896-14063-1-git-send-email-jgross@suse.com>
+User-Agent: Mutt/1.5.21 (2010-09-15)
+X-Source-IP: userv0021.oracle.com [156.151.31.71]
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
+X-Received-From: 141.146.126.69
+Cc: grub-devel@gnu.org, phcoder@gmail.com, mchang@suse.com,
+	xen-devel@lists.xen.org
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -42,178 +55,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 03 Mar 2016 09:38:31 -0000
+X-List-Received-Date: Thu, 03 Mar 2016 14:05:39 -0000
 
-Do the allocation of page tables in a separate function. This will
-allow to do the allocation at different times of the boot preparations
-depending on the features the kernel is supporting.
+On Thu, Mar 03, 2016 at 10:38:05AM +0100, Juergen Gross wrote:
+> The Xen hypervisor supports starting a dom0 with large memory (up to
+> the TB range) by not including the initrd and p2m list in the initial
+> kernel mapping. Especially the p2m list can grow larger than the
+> available virtual space in the initial mapping.
+>
+> The started kernel is indicating the support of each feature via
+> elf notes.
+>
+> This series enables grub-xen to do the same as the hypervisor.
 
-Signed-off-by: Juergen Gross <jgross@suse.com>
-Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
----
- grub-core/loader/i386/xen.c | 91 ++++++++++++++++++++++++++++-----------------
- 1 file changed, 56 insertions(+), 35 deletions(-)
+Looks good to me. Thanks for doing the work!
 
-diff --git a/grub-core/loader/i386/xen.c b/grub-core/loader/i386/xen.c
-index a80c0f8..2e12763 100644
---- a/grub-core/loader/i386/xen.c
-+++ b/grub-core/loader/i386/xen.c
-@@ -51,6 +51,9 @@ struct xen_loader_state {
-   struct start_info *virt_start_info;
-   grub_xen_mfn_t console_pfn;
-   grub_uint64_t max_addr;
-+  grub_uint64_t *virt_pgtable;
-+  grub_uint64_t pgtbl_start;
-+  grub_uint64_t pgtbl_end;
-   struct xen_multiboot_mod_list *module_info_page;
-   grub_uint64_t modules_target_start;
-   grub_size_t n_modules;
-@@ -110,17 +113,17 @@ get_pgtable_size (grub_uint64_t total_pages, grub_uint64_t virt_base)
- 
- static void
- generate_page_table (grub_uint64_t *where, grub_uint64_t paging_start,
--		     grub_uint64_t total_pages, grub_uint64_t virt_base,
--		     grub_xen_mfn_t *mfn_list)
-+		     grub_uint64_t paging_end, grub_uint64_t total_pages,
-+		     grub_uint64_t virt_base, grub_xen_mfn_t *mfn_list)
- {
-   if (!virt_base)
--    total_pages++;
-+    paging_end++;
- 
-   grub_uint64_t lx[NUMBER_OF_LEVELS], lxs[NUMBER_OF_LEVELS];
-   grub_uint64_t nlx, nls, sz = 0;
-   int l;
- 
--  nlx = total_pages;
-+  nlx = paging_end;
-   nls = virt_base >> PAGE_SHIFT;
-   for (l = 0; l < NUMBER_OF_LEVELS; l++)
-     {
-@@ -164,7 +167,7 @@ generate_page_table (grub_uint64_t *where, grub_uint64_t paging_start,
-   if (pr)
-     pg += POINTERS_PER_PAGE;
- 
--  for (j = 0; j < total_pages; j++)
-+  for (j = 0; j < paging_end; j++)
-     {
-       if (j >= paging_start && j < lp)
- 	pg[j + lxs[0]] = page2offset (mfn_list[j]) | 5;
-@@ -271,24 +274,12 @@ grub_xen_special_alloc (void)
- }
- 
- static grub_err_t
--grub_xen_boot (void)
-+grub_xen_pt_alloc (void)
- {
-   grub_relocator_chunk_t ch;
-   grub_err_t err;
-   grub_uint64_t nr_info_pages;
-   grub_uint64_t nr_pages, nr_pt_pages, nr_need_pages;
--  struct gnttab_set_version gnttab_setver;
--  grub_size_t i;
--
--  if (grub_xen_n_allocated_shared_pages)
--    return grub_error (GRUB_ERR_BUG, "active grants");
--
--  err = grub_xen_p2m_alloc ();
--  if (err)
--    return err;
--  err = grub_xen_special_alloc ();
--  if (err)
--    return err;
- 
-   xen_state.next_start.pt_base =
-     xen_state.max_addr + xen_state.xen_inf.virt_base;
-@@ -309,31 +300,61 @@ grub_xen_boot (void)
-       nr_pages = nr_need_pages;
-     }
- 
--  grub_dprintf ("xen", "bootstrap domain %llx+%llx\n",
--		(unsigned long long) xen_state.xen_inf.virt_base,
--		(unsigned long long) page2offset (nr_pages));
--
-   err = grub_relocator_alloc_chunk_addr (xen_state.relocator, &ch,
- 					 xen_state.max_addr,
- 					 page2offset (nr_pt_pages));
-   if (err)
-     return err;
- 
--  err = set_mfns (xen_state.console_pfn);
--  if (err)
--    return err;
--
--  generate_page_table (get_virtual_current_address (ch),
--		       xen_state.max_addr >> PAGE_SHIFT, nr_pages,
--		       xen_state.xen_inf.virt_base, xen_state.virt_mfn_list);
--
-+  xen_state.virt_pgtable = get_virtual_current_address (ch);
-+  xen_state.pgtbl_start = xen_state.max_addr >> PAGE_SHIFT;
-   xen_state.max_addr += page2offset (nr_pt_pages);
-   xen_state.state.stack =
-     xen_state.max_addr + STACK_SIZE + xen_state.xen_inf.virt_base;
--  xen_state.state.entry_point = xen_state.xen_inf.entry_point;
--
--  xen_state.next_start.nr_pt_frames = nr_pt_pages;
-   xen_state.state.paging_size = nr_pt_pages;
-+  xen_state.next_start.nr_pt_frames = nr_pt_pages;
-+  xen_state.max_addr = page2offset (nr_pages);
-+  xen_state.pgtbl_end = nr_pages;
-+
-+  return GRUB_ERR_NONE;
-+}
-+
-+static grub_err_t
-+grub_xen_boot (void)
-+{
-+  grub_err_t err;
-+  grub_uint64_t nr_pages;
-+  struct gnttab_set_version gnttab_setver;
-+  grub_size_t i;
-+
-+  if (grub_xen_n_allocated_shared_pages)
-+    return grub_error (GRUB_ERR_BUG, "active grants");
-+
-+  err = grub_xen_p2m_alloc ();
-+  if (err)
-+    return err;
-+  err = grub_xen_special_alloc ();
-+  if (err)
-+    return err;
-+  err = grub_xen_pt_alloc ();
-+  if (err)
-+    return err;
-+
-+  err = set_mfns (xen_state.console_pfn);
-+  if (err)
-+    return err;
-+
-+  nr_pages = xen_state.max_addr >> PAGE_SHIFT;
-+
-+  grub_dprintf ("xen", "bootstrap domain %llx+%llx\n",
-+		(unsigned long long) xen_state.xen_inf.virt_base,
-+		(unsigned long long) page2offset (nr_pages));
-+
-+  generate_page_table (xen_state.virt_pgtable, xen_state.pgtbl_start,
-+		       xen_state.pgtbl_end, nr_pages,
-+		       xen_state.xen_inf.virt_base, xen_state.virt_mfn_list);
-+
-+  xen_state.state.entry_point = xen_state.xen_inf.entry_point;
- 
-   *xen_state.virt_start_info = xen_state.next_start;
- 
-@@ -348,8 +369,8 @@ grub_xen_boot (void)
-   return grub_relocator_xen_boot (xen_state.relocator, xen_state.state, nr_pages,
- 				  xen_state.xen_inf.virt_base <
- 				  PAGE_SIZE ? page2offset (nr_pages) : 0,
--				  nr_pages - 1,
--				  page2offset (nr_pages - 1) +
-+				  xen_state.pgtbl_end - 1,
-+				  page2offset (xen_state.pgtbl_end - 1) +
- 				  xen_state.xen_inf.virt_base);
- }
- 
--- 
-2.6.2
+I think that maybe it is worth trying to include this
+in 2.02 release. If you wish please ask about that
+in this http://lists.gnu.org/archive/html/grub-devel/2016-03/msg00047.html
+thread. CC me if you do that.
 
+Daniel
 
