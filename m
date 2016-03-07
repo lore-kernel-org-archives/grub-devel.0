@@ -1,59 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ad1xr-0004Gt-5v
-	for mharc-grub-devel@gnu.org; Mon, 07 Mar 2016 15:41:15 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:40292)
+	id 1ad1zQ-0004uT-IX
+	for mharc-grub-devel@gnu.org; Mon, 07 Mar 2016 15:42:52 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:40661)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1ad1xm-0004Ax-MN
-	for grub-devel@gnu.org; Mon, 07 Mar 2016 15:41:12 -0500
+	(envelope-from <phcoder@gmail.com>) id 1ad1zN-0004u9-Pc
+	for grub-devel@gnu.org; Mon, 07 Mar 2016 15:42:50 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1ad1xl-000709-3o
-	for grub-devel@gnu.org; Mon, 07 Mar 2016 15:41:10 -0500
-Received: from mail-wm0-x233.google.com ([2a00:1450:400c:c09::233]:33689)
+	(envelope-from <phcoder@gmail.com>) id 1ad1zM-0007bx-Qn
+	for grub-devel@gnu.org; Mon, 07 Mar 2016 15:42:49 -0500
+Received: from mail-wm0-x236.google.com ([2a00:1450:400c:c09::236]:37838)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1ad1xk-000700-P9
-	for grub-devel@gnu.org; Mon, 07 Mar 2016 15:41:09 -0500
-Received: by mail-wm0-x233.google.com with SMTP id l68so124323232wml.0
-	for <grub-devel@gnu.org>; Mon, 07 Mar 2016 12:41:08 -0800 (PST)
+	(envelope-from <phcoder@gmail.com>) id 1ad1zM-0007aq-Dr
+	for grub-devel@gnu.org; Mon, 07 Mar 2016 15:42:48 -0500
+Received: by mail-wm0-x236.google.com with SMTP id p65so1605903wmp.0
+	for <grub-devel@gnu.org>; Mon, 07 Mar 2016 12:42:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:references:in-reply-to:from:date:message-id:subject:to
-	:cc; bh=Igs8s/Owf0tu/bx6Gsf9eCPxkZHUhy5BcK9A8pFsuxs=;
-	b=FB0BnswfgO1/uuW9dLmwE7hwdGnkHWw2ZWlorIFYNqma/DNv1zAaoNr9f+wUAOFw9D
-	BjYxvrHGTBCqNDSyW923atklkECeGTSM8lZ49tBijnI5pmeAgGpONL5QKbV7TV+2/8WR
-	p0MXpXKZRjfZycB+JFgzAOPYmGxv+jqEkpUP6lSnDvrrHMu3s80s/z6aTlH9qosb/rTL
-	MqYZ8as15gdbLPxA4Jh+oFcgVgOs3RAwigtUmNg8OCmyedIKgzOttaRJUiQXzfaQ3Ftn
-	V9tph9UtSKMHeuTrWdMixgHKJc6lnOpmJ1DGa86pwyg2W0DwTpw+cY5jxN0o5To4/5ND
-	VsKw==
+	h=mime-version:references:in-reply-to:from:date:message-id:subject:to; 
+	bh=sZp/FoOVD7WJ096fZmCoCK9ixXliGKd/PGNkzErt+28=;
+	b=xXXuQXmSl6b8dvgE4S/IlZQhI7XkjLMcabRD+cyngx0dvEdEU9/UnzZ5erS18G19ry
+	Dh+vaR4eWM/paFht59rkPJEcYhB++TawFd03n/jzD2tO3aB5KnpCGH+mLv3FysfpRF3u
+	ArvgzIlVsRIzEYzjMxOIi+V8q8TtI/LBLe2ua7qJJt0ijaDEKd5by8G1yQ7+nCTCzZ+9
+	VXV0x+1iFCkYWubm7poPV7I13PcF3wJkrBN8jNfn2PF+OlERTe7mjLVhWKPF9OTlbtUA
+	pDUmeP9pig/CZClAjEpXpAlANLkIiZvH9RJQ87iIa40YqwHhupBxEVJnmZQUaEqKWU8v
+	PxSA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20130820;
 	h=x-gm-message-state:mime-version:references:in-reply-to:from:date
-	:message-id:subject:to:cc;
-	bh=Igs8s/Owf0tu/bx6Gsf9eCPxkZHUhy5BcK9A8pFsuxs=;
-	b=HFyQKtvw2Uh6K/rLrEnSMggpQJNx2W4ILsnlWU5xbId8+tR0Cn2vZv/6wSskDjKq0f
-	nJ19V6COj+JqlVJHQBkMUuAiPXTkU1oyBxV0J0SlTVSn7EBTBBHmJ5gW8xX86jQLrwaH
-	Ug5kLWFLVfUAKzAFiqLfJmVByyO4cFqFz0dzTiUkNEQTDoPJVOo0c1Cy9lYQHEjVPB10
-	mF+uHUSvGkUxanA9yjrV+ogKsEpCjU2cItjiBu/4UAc7Srudgl3uCpPOWycyN7Rhlx27
-	EBz/5W94FW7Op1Gsg2wfbsA510VU/bWeV1CK+oNgiYMaX053RGX+zLk28q2ENeIqvnXx
-	kUFA==
-X-Gm-Message-State: AD7BkJJLglT+K9EWKLweb95CiYdVjEuA5A4CwOeRTs/JKdir8wMqZnoKLweb+Wv/KLbSbX+D6p7AcqNXbOknxw==
-X-Received: by 10.28.170.137 with SMTP id t131mr15795481wme.32.1457383268091; 
-	Mon, 07 Mar 2016 12:41:08 -0800 (PST)
+	:message-id:subject:to;
+	bh=sZp/FoOVD7WJ096fZmCoCK9ixXliGKd/PGNkzErt+28=;
+	b=hseBfQsr9EEEuyGr8Mf4LhCttbM0idrktem+bQcAosxg9km2y6Nxx+DOjCNAjCahg8
+	fiNqkPD2m5E1P5sI776OdZu1+I15OdURmF5yVqpv2lZxOiShy09TZArbDovS8R5PnI40
+	qUEuLTI5Rhr3s/a9JR00SQb0x+sZjRi7bV+J5nBVctzb4h/KK/xBqtIWmOmLtDILOFvQ
+	q3oHUlxcZ6PcVMlGOva3Qotzr7J6K7BNQ3ikFRqqliIe6BPnaaPfg37GbOV+jvVusN96
+	fiAE0oVdy9ZKcRnfNMY4/RmCtm+s4yo1JxHfWsXiTNgKJBsJ3QyK2szetElIjBa7F4P9
+	U5OA==
+X-Gm-Message-State: AD7BkJJiQMi2aaequFEIPqYGb80A2wMoK+cSAAtMtR62g0657f+UFRg0vyhh5IXnuuoAtvNaobC5PaMEi2wWXA==
+X-Received: by 10.194.121.136 with SMTP id lk8mr27764345wjb.92.1457383367675; 
+	Mon, 07 Mar 2016 12:42:47 -0800 (PST)
 MIME-Version: 1.0
-References: <CAEaD8JPQdPkLWQjNpp2YX3KZJiFuA0bGKkNz7dzhVFHSYg068A@mail.gmail.com>
-	<20160304200641.GC27106@redhat.com> <56DA9AE8.3010006@gmail.com>
-	<20160307190016.GA13163@redhat.com>
-	<CAEaD8JOWrxf3pytScdZdzcrF1sLR4Fu1VVKgJd5ct3zDg3V4fw@mail.gmail.com>
-	<56DDE5B0.6080002@gmail.com>
-In-Reply-To: <56DDE5B0.6080002@gmail.com>
+References: <20160307133452.GC3500@olila.local.net-space.pl>
+In-Reply-To: <20160307133452.GC3500@olila.local.net-space.pl>
 From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Mon, 07 Mar 2016 20:40:58 +0000
-Message-ID: <CAEaD8JPuZq1Qqh43ZxOQa-gsY3fQkd_vpU4N_cDCU4BEBLPbHg@mail.gmail.com>
-Subject: Re: Bugs and tasks for 2.02[~rc1]
-To: Andrei Borzenkov <arvidjaar@gmail.com>, Peter Jones <pjones@redhat.com>
-Content-Type: multipart/alternative; boundary=001a1144250eff0d8c052d7b7b1a
+Date: Mon, 07 Mar 2016 20:42:38 +0000
+Message-ID: <CAEaD8JMO52e1E=Yj3NVpPp7pNmgLTGFh0GAjUqccvvXbKrJZmQ@mail.gmail.com>
+Subject: Re: multiboot2 structs and packed attribute
+To: Daniel Kiper <daniel.kiper@oracle.com>, arvidjaar@gmail.com,
+	grub-devel@gnu.org
+Content-Type: multipart/alternative; boundary=089e01227f42ee9896052d7b8164
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2a00:1450:400c:c09::233
-Cc: The development of GRUB 2 <grub-devel@gnu.org>,
-	Colin Watson <cjwatson@debian.org>
+X-Received-From: 2a00:1450:400c:c09::236
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -66,195 +61,52 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 07 Mar 2016 20:41:12 -0000
+X-List-Received-Date: Mon, 07 Mar 2016 20:42:50 -0000
 
---001a1144250eff0d8c052d7b7b1a
+--089e01227f42ee9896052d7b8164
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-Le lun. 7 mars 2016 21:33, Andrei Borzenkov <arvidjaar@gmail.com> a =C3=A9c=
+Le lun. 7 mars 2016 14:35, Daniel Kiper <daniel.kiper@oracle.com> a =C3=A9c=
 rit :
 
-> 07.03.2016 22:57, Vladimir 'phcoder' Serbinenko =D0=BF=D0=B8=D1=88=D0=B5=
-=D1=82:
-> >>
-> >>>>> I would also appreciate if distros would tell which patches they
-> would
-> >>>>> carry if 2.02 was released as it is now. If some patches are in mor=
-e
-> >> than 1
-> >>>>> distro we probably need to look into including them.
-> >>>>
-> >>>> Well, I have a bunch of patches that need to be clean up (or even
-> >>>> re-examined), and I've also got the secure-boot branch here:
-> >>>>
-> >>>> https://github.com/vathpela/grub2-fedora/tree/sb
-> >>>>
-> >>>> Which is all the patches distros should be carrying to work with
-> Secure
-> >>>> Boot correctly.  This branch is also recently rebased against master=
-,
-> >>>> though I'm not sure what the current thinking is regarding their pat=
-h
-> >>>> upstream.
-> >>>>
-> >>>
-> >>> Personally I'd rather include support for it. I'm tired of linux vs.
-> >>> linuxefi nightmare, and patches have been in the wild long enough.
-> >>
-> >> So what's the path forward, then?  Just make all efi use linuxefi, lik=
-e
-> >> linux vs linux16?  That's pretty close to what I've got already, excep=
-t
-> >> on arm where it's just "linux" in EFI mode as well.  But we could make
-> >> those aliases for the same thing on that platform easily enough.  Or d=
-o
-> >> you have something else in mind?
-> >
-> > RedHat/Fedora config is too platform-dependent and platform is detected
-> at
-> > mkconfig time rather than at runtime. This is a problem as runtime and
-> > mkconfig can be different. Case that I see often is coreboot failing du=
-e
-> to
-> > use of Linux16 (which is a valid protocol for coreboot and is used for
-> > memtest but Linux crashes with it) but other cases exist, like enabling
-> or
-> > disabling of SCM or moving disk to another computer. Can we fix this by
-> > introducing some helper to detect it on runtime? It can either be a
-> > function or a real command
-> >
+> Hi,
 >
-> Yes, of course, that was what I actually mean - get rid of special
-> linuxefi and just fold processing into standard linux command. We can
-> simply always call shim protocol if available on EFI; it should return
-> success if secure boot is disabled so should be transparent.
+> Does anybody know why only multiboot2 multiboot_mmap_entry struct
+> has packed attribute? Is it by design or by mistake? I think that
+> we should use packed attribute for every multiboot2 protocol related
+> struct. If not then we should probably remove this attribute from
+> multiboot_mmap_entry struct too. What do you think about that?
 >
-Can you point to some patch to estimate code size of this change? What if
-shim is not available? How big part of it is related to secure boot? Just
-changing Linux boot protocol doesn't need FSF involvement. Accepting secure
-boot might. I'd rather make verification framework and make secure boot
-just one client, so module for it can be easily carried by whoever chooses
-to implement it. But this is probably 2.03 material
+We put packed only when it changes relative offsets of members or size of
+the structure. Is it the case for structures you have in mind?
 
 >
-> What is really a problem (or at least rather more involved) is
-> chainloader. If secure boot is enabled, we effectively need to implement
-> complete relocation of PE binary, bypassing EFI. I remember several
-> interesting bugs in this code in openSUSE :)
->
-> One more thing is module load. Currently patches disable it and use only
-> modules included in core.img. I think we could relax it and allow module
-> loading from internal memory disk. This will allow distribute signed
-> image as grub-mkstanalone, making available full GRUB functionality.
->
-Again, I feel like it's something for verification framework
-
->
->
->
+> Daniel
 >
 
---001a1144250eff0d8c052d7b7b1a
+--089e01227f42ee9896052d7b8164
 Content-Type: text/html; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-<br><br><div class=3D"gmail_quote"><div dir=3D"ltr">Le lun. 7 mars 2016 21:=
-33, Andrei Borzenkov &lt;<a href=3D"mailto:arvidjaar@gmail.com">arvidjaar@g=
-mail.com</a>&gt; a =C3=A9crit=C2=A0:<br></div><blockquote class=3D"gmail_qu=
-ote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex=
-">07.03.2016 22:57, Vladimir &#39;phcoder&#39; Serbinenko =D0=BF=D0=B8=D1=
-=88=D0=B5=D1=82:<br>
-&gt;&gt;<br>
-&gt;&gt;&gt;&gt;&gt; I would also appreciate if distros would tell which pa=
-tches they would<br>
-&gt;&gt;&gt;&gt;&gt; carry if 2.02 was released as it is now. If some patch=
-es are in more<br>
-&gt;&gt; than 1<br>
-&gt;&gt;&gt;&gt;&gt; distro we probably need to look into including them.<b=
-r>
-&gt;&gt;&gt;&gt;<br>
-&gt;&gt;&gt;&gt; Well, I have a bunch of patches that need to be clean up (=
-or even<br>
-&gt;&gt;&gt;&gt; re-examined), and I&#39;ve also got the secure-boot branch=
- here:<br>
-&gt;&gt;&gt;&gt;<br>
-&gt;&gt;&gt;&gt; <a href=3D"https://github.com/vathpela/grub2-fedora/tree/s=
-b" rel=3D"noreferrer" target=3D"_blank">https://github.com/vathpela/grub2-f=
-edora/tree/sb</a><br>
-&gt;&gt;&gt;&gt;<br>
-&gt;&gt;&gt;&gt; Which is all the patches distros should be carrying to wor=
-k with Secure<br>
-&gt;&gt;&gt;&gt; Boot correctly.=C2=A0 This branch is also recently rebased=
- against master,<br>
-&gt;&gt;&gt;&gt; though I&#39;m not sure what the current thinking is regar=
-ding their path<br>
-&gt;&gt;&gt;&gt; upstream.<br>
-&gt;&gt;&gt;&gt;<br>
-&gt;&gt;&gt;<br>
-&gt;&gt;&gt; Personally I&#39;d rather include support for it. I&#39;m tire=
-d of linux vs.<br>
-&gt;&gt;&gt; linuxefi nightmare, and patches have been in the wild long eno=
-ugh.<br>
-&gt;&gt;<br>
-&gt;&gt; So what&#39;s the path forward, then?=C2=A0 Just make all efi use =
-linuxefi, like<br>
-&gt;&gt; linux vs linux16?=C2=A0 That&#39;s pretty close to what I&#39;ve g=
-ot already, except<br>
-&gt;&gt; on arm where it&#39;s just &quot;linux&quot; in EFI mode as well.=
-=C2=A0 But we could make<br>
-&gt;&gt; those aliases for the same thing on that platform easily enough.=
-=C2=A0 Or do<br>
-&gt;&gt; you have something else in mind?<br>
-&gt;<br>
-&gt; RedHat/Fedora config is too platform-dependent and platform is detecte=
-d at<br>
-&gt; mkconfig time rather than at runtime. This is a problem as runtime and=
+<br><br><div class=3D"gmail_quote"><div dir=3D"ltr">Le lun. 7 mars 2016 14:=
+35, Daniel Kiper &lt;<a href=3D"mailto:daniel.kiper@oracle.com">daniel.kipe=
+r@oracle.com</a>&gt; a =C3=A9crit=C2=A0:<br></div><blockquote class=3D"gmai=
+l_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left=
+:1ex">Hi,<br>
 <br>
-&gt; mkconfig can be different. Case that I see often is coreboot failing d=
-ue to<br>
-&gt; use of Linux16 (which is a valid protocol for coreboot and is used for=
+Does anybody know why only multiboot2 multiboot_mmap_entry struct<br>
+has packed attribute? Is it by design or by mistake? I think that<br>
+we should use packed attribute for every multiboot2 protocol related<br>
+struct. If not then we should probably remove this attribute from<br>
+multiboot_mmap_entry struct too. What do you think about that?<br></blockqu=
+ote></div><div>We put packed only when it changes relative offsets of membe=
+rs or size of the structure. Is it the case for structures you have in mind=
+?</div><div class=3D"gmail_quote"><blockquote class=3D"gmail_quote" style=
+=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">
 <br>
-&gt; memtest but Linux crashes with it) but other cases exist, like enablin=
-g or<br>
-&gt; disabling of SCM or moving disk to another computer. Can we fix this b=
-y<br>
-&gt; introducing some helper to detect it on runtime? It can either be a<br=
->
-&gt; function or a real command<br>
-&gt;<br>
-<br>
-Yes, of course, that was what I actually mean - get rid of special<br>
-linuxefi and just fold processing into standard linux command. We can<br>
-simply always call shim protocol if available on EFI; it should return<br>
-success if secure boot is disabled so should be transparent.<br></blockquot=
-e></div><div>Can you point to some patch to estimate code size of this chan=
-ge? What if shim is not available? How big part of it is related to secure =
-boot? Just changing Linux boot protocol doesn&#39;t need FSF involvement. A=
-ccepting secure boot might. I&#39;d rather make verification framework and =
-make secure boot just one client, so module for it can be easily carried by=
- whoever chooses to implement it. But this is probably 2.03 material</div><=
-div class=3D"gmail_quote"><blockquote class=3D"gmail_quote" style=3D"margin=
-:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">
-<br>
-What is really a problem (or at least rather more involved) is<br>
-chainloader. If secure boot is enabled, we effectively need to implement<br=
->
-complete relocation of PE binary, bypassing EFI. I remember several<br>
-interesting bugs in this code in openSUSE :)<br>
-<br>
-One more thing is module load. Currently patches disable it and use only<br=
->
-modules included in core.img. I think we could relax it and allow module<br=
->
-loading from internal memory disk. This will allow distribute signed<br>
-image as grub-mkstanalone, making available full GRUB functionality.<br></b=
-lockquote></div><div>Again, I feel like it&#39;s something for verification=
- framework</div><div class=3D"gmail_quote"><blockquote class=3D"gmail_quote=
-" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">
-<br><br>
-<br>
+Daniel<br>
 </blockquote></div>
 
---001a1144250eff0d8c052d7b7b1a--
+--089e01227f42ee9896052d7b8164--
 
