@@ -1,55 +1,59 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ad1xL-0003aP-2n
-	for mharc-grub-devel@gnu.org; Mon, 07 Mar 2016 15:40:43 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:40016)
+	id 1ad1xr-0004Gt-5v
+	for mharc-grub-devel@gnu.org; Mon, 07 Mar 2016 15:41:15 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:40292)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1ad1xH-0003aA-Sh
-	for grub-devel@gnu.org; Mon, 07 Mar 2016 15:40:41 -0500
+	(envelope-from <phcoder@gmail.com>) id 1ad1xm-0004Ax-MN
+	for grub-devel@gnu.org; Mon, 07 Mar 2016 15:41:12 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1ad1xE-0006q1-DX
-	for grub-devel@gnu.org; Mon, 07 Mar 2016 15:40:39 -0500
-Received: from mail-lb0-x230.google.com ([2a00:1450:4010:c04::230]:36108)
+	(envelope-from <phcoder@gmail.com>) id 1ad1xl-000709-3o
+	for grub-devel@gnu.org; Mon, 07 Mar 2016 15:41:10 -0500
+Received: from mail-wm0-x233.google.com ([2a00:1450:400c:c09::233]:33689)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1ad1xD-0006pl-Os
-	for grub-devel@gnu.org; Mon, 07 Mar 2016 15:40:36 -0500
-Received: by mail-lb0-x230.google.com with SMTP id x1so145016926lbj.3
-	for <grub-devel@gnu.org>; Mon, 07 Mar 2016 12:40:35 -0800 (PST)
+	(envelope-from <phcoder@gmail.com>) id 1ad1xk-000700-P9
+	for grub-devel@gnu.org; Mon, 07 Mar 2016 15:41:09 -0500
+Received: by mail-wm0-x233.google.com with SMTP id l68so124323232wml.0
+	for <grub-devel@gnu.org>; Mon, 07 Mar 2016 12:41:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=from:to:cc:subject:date:message-id;
-	bh=ehXgaITAOUbAmePoFIUQrq0UImYgU5kEkuIOAmO/aYA=;
-	b=v2IDr9yUUlERzg55j0vxX2WC/r8Ho3wnPzy/Mywdz0TzyOMX6FQiF6SaZnseFM9pcy
-	73JX6nPUudSblY3xLOTVepKS1knFitwCa2+Sd2mlPmgj2xlrSi4rGVyriCgfGuHo1Rno
-	5c+fB0oZxVKOx/pPY6aWb0RBHSv2aZhoLp3tbECseEqe0JT/xuBMijcihlnCD2PqGgnY
-	06UGxosgsBS1wQBD/ZmvQoJC6tYc1XnfEi141uvvCClK3HE8CHcQFjAC4mQBDi7y3pXC
-	s0EgXVILocWXZNZIGSwe7j4GMty4l077IBzm8fnGItFyf3hx6Q3FA1YCgDmuQkBUX4vB
-	qhnA==
+	h=mime-version:references:in-reply-to:from:date:message-id:subject:to
+	:cc; bh=Igs8s/Owf0tu/bx6Gsf9eCPxkZHUhy5BcK9A8pFsuxs=;
+	b=FB0BnswfgO1/uuW9dLmwE7hwdGnkHWw2ZWlorIFYNqma/DNv1zAaoNr9f+wUAOFw9D
+	BjYxvrHGTBCqNDSyW923atklkECeGTSM8lZ49tBijnI5pmeAgGpONL5QKbV7TV+2/8WR
+	p0MXpXKZRjfZycB+JFgzAOPYmGxv+jqEkpUP6lSnDvrrHMu3s80s/z6aTlH9qosb/rTL
+	MqYZ8as15gdbLPxA4Jh+oFcgVgOs3RAwigtUmNg8OCmyedIKgzOttaRJUiQXzfaQ3Ftn
+	V9tph9UtSKMHeuTrWdMixgHKJc6lnOpmJ1DGa86pwyg2W0DwTpw+cY5jxN0o5To4/5ND
+	VsKw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20130820;
-	h=x-gm-message-state:from:to:cc:subject:date:message-id;
-	bh=ehXgaITAOUbAmePoFIUQrq0UImYgU5kEkuIOAmO/aYA=;
-	b=CSBzxqz02mTtWDTw6RdWPWFjg2xPyVrjHZnfy0L1mVWm3kYEpt7TUf+NVP/PhM+SCD
-	+tk00QjoQJ5EfbvcCcuVbhFy15TpMNd56vL0nRWHYjblgSQ0bPtPwKDT2ZVo5Z7dd/4X
-	ooldWc8iHMgtInhvJuou5YzA4R4gS0H5Olcip8EfBBlzli2XLpd3cH3n1i7/w6ZeJ/tM
-	9YbpspiBr3/HOeH19jD8sfpVUIUuFSKcaottFlwZxSD7uPfnUoMyFSfZExBzeRTilkuG
-	m5X5eb2eNKcrDtJQWrdbHgiauQqkdcIXfujwnM/HtEVuU8DoDQwfarZn0RgHszDrlPBA
-	CyFw==
-X-Gm-Message-State: AD7BkJImZs8B55vJC2wVrvaQLOv6I55R+B6lvVRHMz1asMc7+G7vp1ju8w8NVu5+jrXqSg==
-X-Received: by 10.112.89.36 with SMTP id bl4mr8482070lbb.37.1457383234862;
-	Mon, 07 Mar 2016 12:40:34 -0800 (PST)
-Received: from localhost.localdomain (ppp109-252-76-159.pppoe.spdop.ru.
-	[109.252.76.159]) by smtp.gmail.com with ESMTPSA id
-	h192sm1517674lfb.45.2016.03.07.12.40.33
-	(version=TLS1_2 cipher=ECDHE-RSA-AES128-SHA bits=128/128);
-	Mon, 07 Mar 2016 12:40:34 -0800 (PST)
-From: Andrei Borzenkov <arvidjaar@gmail.com>
-To: grub-devel@gnu.org
-Subject: [PATCH] [next] net: VLAN cleanup
-Date: Mon,  7 Mar 2016 23:40:19 +0300
-Message-Id: <1457383219-3668-1-git-send-email-arvidjaar@gmail.com>
-X-Mailer: git-send-email 1.9.1
+	h=x-gm-message-state:mime-version:references:in-reply-to:from:date
+	:message-id:subject:to:cc;
+	bh=Igs8s/Owf0tu/bx6Gsf9eCPxkZHUhy5BcK9A8pFsuxs=;
+	b=HFyQKtvw2Uh6K/rLrEnSMggpQJNx2W4ILsnlWU5xbId8+tR0Cn2vZv/6wSskDjKq0f
+	nJ19V6COj+JqlVJHQBkMUuAiPXTkU1oyBxV0J0SlTVSn7EBTBBHmJ5gW8xX86jQLrwaH
+	Ug5kLWFLVfUAKzAFiqLfJmVByyO4cFqFz0dzTiUkNEQTDoPJVOo0c1Cy9lYQHEjVPB10
+	mF+uHUSvGkUxanA9yjrV+ogKsEpCjU2cItjiBu/4UAc7Srudgl3uCpPOWycyN7Rhlx27
+	EBz/5W94FW7Op1Gsg2wfbsA510VU/bWeV1CK+oNgiYMaX053RGX+zLk28q2ENeIqvnXx
+	kUFA==
+X-Gm-Message-State: AD7BkJJLglT+K9EWKLweb95CiYdVjEuA5A4CwOeRTs/JKdir8wMqZnoKLweb+Wv/KLbSbX+D6p7AcqNXbOknxw==
+X-Received: by 10.28.170.137 with SMTP id t131mr15795481wme.32.1457383268091; 
+	Mon, 07 Mar 2016 12:41:08 -0800 (PST)
+MIME-Version: 1.0
+References: <CAEaD8JPQdPkLWQjNpp2YX3KZJiFuA0bGKkNz7dzhVFHSYg068A@mail.gmail.com>
+	<20160304200641.GC27106@redhat.com> <56DA9AE8.3010006@gmail.com>
+	<20160307190016.GA13163@redhat.com>
+	<CAEaD8JOWrxf3pytScdZdzcrF1sLR4Fu1VVKgJd5ct3zDg3V4fw@mail.gmail.com>
+	<56DDE5B0.6080002@gmail.com>
+In-Reply-To: <56DDE5B0.6080002@gmail.com>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+Date: Mon, 07 Mar 2016 20:40:58 +0000
+Message-ID: <CAEaD8JPuZq1Qqh43ZxOQa-gsY3fQkd_vpU4N_cDCU4BEBLPbHg@mail.gmail.com>
+Subject: Re: Bugs and tasks for 2.02[~rc1]
+To: Andrei Borzenkov <arvidjaar@gmail.com>, Peter Jones <pjones@redhat.com>
+Content-Type: multipart/alternative; boundary=001a1144250eff0d8c052d7b7b1a
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2a00:1450:4010:c04::230
-Cc: Paulo Flabiano Smorigo <pfsmorigo@br.ibm.com>
+X-Received-From: 2a00:1450:400c:c09::233
+Cc: The development of GRUB 2 <grub-devel@gnu.org>,
+	Colin Watson <cjwatson@debian.org>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -62,370 +66,195 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 07 Mar 2016 20:40:42 -0000
+X-List-Received-Date: Mon, 07 Mar 2016 20:41:12 -0000
 
-- strip priority bits in received packets. We do not control them and need
-  to compare VLAN number only, which takes just 12 bits.
+--001a1144250eff0d8c052d7b7b1a
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-- store VLAN number and priority bits separately in interface structure.
+Le lun. 7 mars 2016 21:33, Andrei Borzenkov <arvidjaar@gmail.com> a =C3=A9c=
+rit :
 
-- fix VLAN comparison when searching for matching interface. We need to
-  continiue, not break out of loop, if VLAN number does not match.
+> 07.03.2016 22:57, Vladimir 'phcoder' Serbinenko =D0=BF=D0=B8=D1=88=D0=B5=
+=D1=82:
+> >>
+> >>>>> I would also appreciate if distros would tell which patches they
+> would
+> >>>>> carry if 2.02 was released as it is now. If some patches are in mor=
+e
+> >> than 1
+> >>>>> distro we probably need to look into including them.
+> >>>>
+> >>>> Well, I have a bunch of patches that need to be clean up (or even
+> >>>> re-examined), and I've also got the secure-boot branch here:
+> >>>>
+> >>>> https://github.com/vathpela/grub2-fedora/tree/sb
+> >>>>
+> >>>> Which is all the patches distros should be carrying to work with
+> Secure
+> >>>> Boot correctly.  This branch is also recently rebased against master=
+,
+> >>>> though I'm not sure what the current thinking is regarding their pat=
+h
+> >>>> upstream.
+> >>>>
+> >>>
+> >>> Personally I'd rather include support for it. I'm tired of linux vs.
+> >>> linuxefi nightmare, and patches have been in the wild long enough.
+> >>
+> >> So what's the path forward, then?  Just make all efi use linuxefi, lik=
+e
+> >> linux vs linux16?  That's pretty close to what I've got already, excep=
+t
+> >> on arm where it's just "linux" in EFI mode as well.  But we could make
+> >> those aliases for the same thing on that platform easily enough.  Or d=
+o
+> >> you have something else in mind?
+> >
+> > RedHat/Fedora config is too platform-dependent and platform is detected
+> at
+> > mkconfig time rather than at runtime. This is a problem as runtime and
+> > mkconfig can be different. Case that I see often is coreboot failing du=
+e
+> to
+> > use of Linux16 (which is a valid protocol for coreboot and is used for
+> > memtest but Linux crashes with it) but other cases exist, like enabling
+> or
+> > disabling of SCM or moving disk to another computer. Can we fix this by
+> > introducing some helper to detect it on runtime? It can either be a
+> > function or a real command
+> >
+>
+> Yes, of course, that was what I actually mean - get rid of special
+> linuxefi and just fold processing into standard linux command. We can
+> simply always call shim protocol if available on EFI; it should return
+> success if secure boot is disabled so should be transparent.
+>
+Can you point to some patch to estimate code size of this change? What if
+shim is not available? How big part of it is related to secure boot? Just
+changing Linux boot protocol doesn't need FSF involvement. Accepting secure
+boot might. I'd rather make verification framework and make secure boot
+just one client, so module for it can be easily carried by whoever chooses
+to implement it. But this is probably 2.03 material
 
-- add missing VLAN check in BOOTP/DHCP processing.
+>
+> What is really a problem (or at least rather more involved) is
+> chainloader. If secure boot is enabled, we effectively need to implement
+> complete relocation of PE binary, bypassing EFI. I remember several
+> interesting bugs in this code in openSUSE :)
+>
+> One more thing is module load. Currently patches disable it and use only
+> modules included in core.img. I think we could relax it and allow module
+> loading from internal memory disk. This will allow distribute signed
+> image as grub-mkstanalone, making available full GRUB functionality.
+>
+Again, I feel like it's something for verification framework
 
-- introduce 802.1Q header structure to avoid shuffling parts of packet around.
-  This streamlines code and makes it more clear.
+>
+>
+>
+>
 
-- remove misleading dprintf - non-matching VLAN is not really an error. It is
-  quite possible to have multiple interfaces on the same physical card with
-  different VLAN numbers.
+--001a1144250eff0d8c052d7b7b1a
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-- pass VLAN number by value, there is no need to use reference.
+<br><br><div class=3D"gmail_quote"><div dir=3D"ltr">Le lun. 7 mars 2016 21:=
+33, Andrei Borzenkov &lt;<a href=3D"mailto:arvidjaar@gmail.com">arvidjaar@g=
+mail.com</a>&gt; a =C3=A9crit=C2=A0:<br></div><blockquote class=3D"gmail_qu=
+ote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex=
+">07.03.2016 22:57, Vladimir &#39;phcoder&#39; Serbinenko =D0=BF=D0=B8=D1=
+=88=D0=B5=D1=82:<br>
+&gt;&gt;<br>
+&gt;&gt;&gt;&gt;&gt; I would also appreciate if distros would tell which pa=
+tches they would<br>
+&gt;&gt;&gt;&gt;&gt; carry if 2.02 was released as it is now. If some patch=
+es are in more<br>
+&gt;&gt; than 1<br>
+&gt;&gt;&gt;&gt;&gt; distro we probably need to look into including them.<b=
+r>
+&gt;&gt;&gt;&gt;<br>
+&gt;&gt;&gt;&gt; Well, I have a bunch of patches that need to be clean up (=
+or even<br>
+&gt;&gt;&gt;&gt; re-examined), and I&#39;ve also got the secure-boot branch=
+ here:<br>
+&gt;&gt;&gt;&gt;<br>
+&gt;&gt;&gt;&gt; <a href=3D"https://github.com/vathpela/grub2-fedora/tree/s=
+b" rel=3D"noreferrer" target=3D"_blank">https://github.com/vathpela/grub2-f=
+edora/tree/sb</a><br>
+&gt;&gt;&gt;&gt;<br>
+&gt;&gt;&gt;&gt; Which is all the patches distros should be carrying to wor=
+k with Secure<br>
+&gt;&gt;&gt;&gt; Boot correctly.=C2=A0 This branch is also recently rebased=
+ against master,<br>
+&gt;&gt;&gt;&gt; though I&#39;m not sure what the current thinking is regar=
+ding their path<br>
+&gt;&gt;&gt;&gt; upstream.<br>
+&gt;&gt;&gt;&gt;<br>
+&gt;&gt;&gt;<br>
+&gt;&gt;&gt; Personally I&#39;d rather include support for it. I&#39;m tire=
+d of linux vs.<br>
+&gt;&gt;&gt; linuxefi nightmare, and patches have been in the wild long eno=
+ugh.<br>
+&gt;&gt;<br>
+&gt;&gt; So what&#39;s the path forward, then?=C2=A0 Just make all efi use =
+linuxefi, like<br>
+&gt;&gt; linux vs linux16?=C2=A0 That&#39;s pretty close to what I&#39;ve g=
+ot already, except<br>
+&gt;&gt; on arm where it&#39;s just &quot;linux&quot; in EFI mode as well.=
+=C2=A0 But we could make<br>
+&gt;&gt; those aliases for the same thing on that platform easily enough.=
+=C2=A0 Or do<br>
+&gt;&gt; you have something else in mind?<br>
+&gt;<br>
+&gt; RedHat/Fedora config is too platform-dependent and platform is detecte=
+d at<br>
+&gt; mkconfig time rather than at runtime. This is a problem as runtime and=
+<br>
+&gt; mkconfig can be different. Case that I see often is coreboot failing d=
+ue to<br>
+&gt; use of Linux16 (which is a valid protocol for coreboot and is used for=
+<br>
+&gt; memtest but Linux crashes with it) but other cases exist, like enablin=
+g or<br>
+&gt; disabling of SCM or moving disk to another computer. Can we fix this b=
+y<br>
+&gt; introducing some helper to detect it on runtime? It can either be a<br=
+>
+&gt; function or a real command<br>
+&gt;<br>
+<br>
+Yes, of course, that was what I actually mean - get rid of special<br>
+linuxefi and just fold processing into standard linux command. We can<br>
+simply always call shim protocol if available on EFI; it should return<br>
+success if secure boot is disabled so should be transparent.<br></blockquot=
+e></div><div>Can you point to some patch to estimate code size of this chan=
+ge? What if shim is not available? How big part of it is related to secure =
+boot? Just changing Linux boot protocol doesn&#39;t need FSF involvement. A=
+ccepting secure boot might. I&#39;d rather make verification framework and =
+make secure boot just one client, so module for it can be easily carried by=
+ whoever chooses to implement it. But this is probably 2.03 material</div><=
+div class=3D"gmail_quote"><blockquote class=3D"gmail_quote" style=3D"margin=
+:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">
+<br>
+What is really a problem (or at least rather more involved) is<br>
+chainloader. If secure boot is enabled, we effectively need to implement<br=
+>
+complete relocation of PE binary, bypassing EFI. I remember several<br>
+interesting bugs in this code in openSUSE :)<br>
+<br>
+One more thing is module load. Currently patches disable it and use only<br=
+>
+modules included in core.img. I think we could relax it and allow module<br=
+>
+loading from internal memory disk. This will allow distribute signed<br>
+image as grub-mkstanalone, making available full GRUB functionality.<br></b=
+lockquote></div><div>Again, I feel like it&#39;s something for verification=
+ framework</div><div class=3D"gmail_quote"><blockquote class=3D"gmail_quote=
+" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">
+<br><br>
+<br>
+</blockquote></div>
 
-- print VLAN ID in net_ls_addr
-
----
- grub-core/net/arp.c                    | 10 ++---
- grub-core/net/drivers/ieee1275/ofnet.c |  4 +-
- grub-core/net/ethernet.c               | 79 +++++++++++++++++-----------------
- grub-core/net/ip.c                     | 21 ++++-----
- grub-core/net/net.c                    |  5 ++-
- include/grub/net.h                     |  3 +-
- include/grub/net/arp.h                 |  2 +-
- include/grub/net/ethernet.h            |  1 +
- include/grub/net/ip.h                  |  2 +-
- 9 files changed, 62 insertions(+), 65 deletions(-)
-
-diff --git a/grub-core/net/arp.c b/grub-core/net/arp.c
-index 54306e3..2c57032 100644
---- a/grub-core/net/arp.c
-+++ b/grub-core/net/arp.c
-@@ -112,7 +112,7 @@ grub_net_arp_send_request (struct grub_net_network_level_interface *inf,
- 
- grub_err_t
- grub_net_arp_receive (struct grub_net_buff *nb, struct grub_net_card *card,
--                      grub_uint16_t *vlantag)
-+                      grub_uint16_t vlantag)
- {
-   struct arppkt *arp_packet = (struct arppkt *) nb->data;
-   grub_net_network_level_address_t sender_addr, target_addr;
-@@ -139,12 +139,8 @@ grub_net_arp_receive (struct grub_net_buff *nb, struct grub_net_card *card,
-   FOR_NET_NETWORK_LEVEL_INTERFACES (inf)
-   {
-     /* Verify vlantag id */
--    if (inf->card == card && inf->vlantag != *vlantag)
--      {
--        grub_dprintf ("net", "invalid vlantag! %x != %x\n",
--                      inf->vlantag, *vlantag);
--        break;
--      }
-+    if (inf->vlantag != vlantag)
-+      continue;
- 
-     /* Am I the protocol address target? */
-     if (grub_net_addr_cmp (&inf->address, &target_addr) == 0
-diff --git a/grub-core/net/drivers/ieee1275/ofnet.c b/grub-core/net/drivers/ieee1275/ofnet.c
-index 9d83c9f..0283a51 100644
---- a/grub-core/net/drivers/ieee1275/ofnet.c
-+++ b/grub-core/net/drivers/ieee1275/ofnet.c
-@@ -212,10 +212,10 @@ grub_ieee1275_parse_bootargs (const char *devpath, char *bootpath,
-                                   hw_addr.mac, sizeof(hw_addr.mac), 0);
-       inter = grub_net_add_addr ((*card)->name, *card, &client_addr, &hw_addr,
-                                  flags);
--      inter->vlantag = vlantag;
-+      inter->vlantag = vlantag & 0xfff;
-+      inter->prio = vlantag & 0xf000;
-       grub_net_add_ipv4_local (inter,
-                           __builtin_ctz (~grub_le_to_cpu32 (subnet_mask.ipv4)));
--
-     }
- 
-   if (gateway_addr.ipv4 != 0)
-diff --git a/grub-core/net/ethernet.c b/grub-core/net/ethernet.c
-index 4d7ceed..3541d8c 100644
---- a/grub-core/net/ethernet.c
-+++ b/grub-core/net/ethernet.c
-@@ -36,6 +36,12 @@ struct etherhdr
-   grub_uint16_t type;
- } GRUB_PACKED;
- 
-+struct vlanhdr
-+{
-+  grub_uint16_t vtag;
-+  grub_uint16_t type;
-+} GRUB_PACKED;
-+
- struct llchdr
- {
-   grub_uint8_t dsap;
-@@ -56,18 +62,25 @@ send_ethernet_packet (struct grub_net_network_level_interface *inf,
- 		      grub_net_ethertype_t ethertype)
- {
-   struct etherhdr *eth;
-+  struct vlanhdr *vlan;
-   grub_err_t err;
--  grub_uint8_t etherhdr_size;
--  grub_uint16_t vlantag_id = VLANTAG_IDENTIFIER;
- 
--  etherhdr_size = sizeof (*eth);
--  COMPILE_TIME_ASSERT (sizeof (*eth) + 4 < GRUB_NET_MAX_LINK_HEADER_SIZE);
-+  COMPILE_TIME_ASSERT (sizeof (*eth) + sizeof (*vlan) < GRUB_NET_MAX_LINK_HEADER_SIZE);
- 
--  /* Increase ethernet header in case of vlantag */
--  if (inf->vlantag != 0)
--    etherhdr_size += 4;
-+  /* Add 802.1Q header in case of vlantag or priority */
-+  if (inf->vlantag || inf->prio)
-+    {
-+      err = grub_netbuff_push (nb, sizeof (*vlan));
-+      if (err)
-+	return err;
- 
--  err = grub_netbuff_push (nb, etherhdr_size);
-+      vlan = (struct vlanhdr *) nb->data;
-+      vlan->vtag = grub_cpu_to_be16 (inf->vlantag | inf->prio);
-+      vlan->type = grub_cpu_to_be16 (ethertype);
-+      ethertype = GRUB_NET_ETHERTYPE_802_1Q;
-+    }
-+
-+  err = grub_netbuff_push (nb, sizeof (*eth));
-   if (err)
-     return err;
-   eth = (struct etherhdr *) nb->data;
-@@ -84,19 +97,6 @@ send_ethernet_packet (struct grub_net_network_level_interface *inf,
- 	return err;
-       inf->card->opened = 1;
-     }
--
--  /* Check and add a vlan-tag if needed. */
--  if (inf->vlantag != 0)
--    {
--      /* Move eth type to the right */
--      grub_memcpy ((char *) nb->data + etherhdr_size - 2,
--                   (char *) nb->data + etherhdr_size - 6, 2);
--
--      /* Add the tag in the middle */
--      grub_memcpy ((char *) nb->data + etherhdr_size - 6, &vlantag_id, 2);
--      grub_memcpy ((char *) nb->data + etherhdr_size - 4, (char *) &(inf->vlantag), 2);
--    }
--
-   return inf->card->driver->send (inf->card, nb);
- }
- 
-@@ -105,33 +105,31 @@ grub_net_recv_ethernet_packet (struct grub_net_buff *nb,
- 			       struct grub_net_card *card)
- {
-   struct etherhdr *eth;
-+  struct vlanhdr *vlan;
-   struct llchdr *llch;
-   struct snaphdr *snaph;
-   grub_net_ethertype_t type;
-   grub_net_link_level_address_t hwaddress;
-   grub_net_link_level_address_t src_hwaddress;
-   grub_err_t err;
--  grub_uint8_t etherhdr_size = sizeof (*eth);
-   grub_uint16_t vlantag = 0;
- 
--
--  /* Check if a vlan-tag is present. If so, the ethernet header is 4 bytes */
--  /* longer than the original one. The vlantag id is extracted and the header */
--  /* is reseted to the original size. */
--  if (grub_get_unaligned16 (nb->data + etherhdr_size - 2) == VLANTAG_IDENTIFIER)
--    {
--      vlantag = grub_get_unaligned16 (nb->data + etherhdr_size);
--      etherhdr_size += 4;
--      /* Move eth type to the original position */
--      grub_memcpy((char *) nb->data + etherhdr_size - 6,
--                  (char *) nb->data + etherhdr_size - 2, 2);
--    }
--
-   eth = (struct etherhdr *) nb->data;
--  type = grub_be_to_cpu16 (eth->type);
--  err = grub_netbuff_pull (nb, etherhdr_size);
-+  err = grub_netbuff_pull (nb, sizeof (*eth));
-   if (err)
-     return err;
-+  type = grub_be_to_cpu16 (eth->type);
-+
-+  /* Check if a vlan-tag is present. */
-+  if (type == GRUB_NET_ETHERTYPE_802_1Q)
-+    {
-+      vlan = (struct vlanhdr *) nb->data;
-+      err = grub_netbuff_pull (nb, sizeof (*vlan));
-+      if (err)
-+	return err;
-+      vlantag = grub_be_to_cpu16 (vlan->vtag) & 0xfff;
-+      type = grub_be_to_cpu16 (vlan->type);
-+    }
- 
-   if (type <= 1500)
-     {
-@@ -157,14 +155,17 @@ grub_net_recv_ethernet_packet (struct grub_net_buff *nb,
-     {
-       /* ARP packet. */
-     case GRUB_NET_ETHERTYPE_ARP:
--      grub_net_arp_receive (nb, card, &vlantag);
-+      grub_net_arp_receive (nb, card, vlantag);
-       grub_netbuff_free (nb);
-       return GRUB_ERR_NONE;
-       /* IP packet.  */
-     case GRUB_NET_ETHERTYPE_IP:
-     case GRUB_NET_ETHERTYPE_IP6:
-       return grub_net_recv_ip_packets (nb, card, &hwaddress, &src_hwaddress,
--                                       &vlantag);
-+                                       vlantag);
-+    case GRUB_NET_ETHERTYPE_802_1Q:
-+      /* pacify compiler */
-+      break;
-     }
-   grub_netbuff_free (nb);
-   return GRUB_ERR_NONE;
-diff --git a/grub-core/net/ip.c b/grub-core/net/ip.c
-index ffdc760..afa35ef 100644
---- a/grub-core/net/ip.c
-+++ b/grub-core/net/ip.c
-@@ -228,7 +228,7 @@ handle_dgram (struct grub_net_buff *nb,
- 	      grub_net_ip_protocol_t proto,
- 	      const grub_net_network_level_address_t *source,
- 	      const grub_net_network_level_address_t *dest,
--              grub_uint16_t *vlantag,
-+              grub_uint16_t vlantag,
- 	      grub_uint8_t ttl)
- {
-   struct grub_net_network_level_interface *inf = NULL;
-@@ -274,6 +274,7 @@ handle_dgram (struct grub_net_buff *nb,
- 	
- 	FOR_NET_NETWORK_LEVEL_INTERFACES (inf)
- 	  if (inf->card == card
-+	      && inf->vlantag == vlantag
- 	      && inf->address.type == GRUB_NET_NETWORK_LEVEL_PROTOCOL_DHCP_RECV
- 	      && inf->hwaddress.type == GRUB_NET_LINK_LEVEL_PROTOCOL_ETHERNET
- 	      && grub_memcmp (inf->hwaddress.mac, &bootp->mac_addr,
-@@ -290,19 +291,15 @@ handle_dgram (struct grub_net_buff *nb,
- 
-   FOR_NET_NETWORK_LEVEL_INTERFACES (inf)
-   {
-+    /* Verify vlantag id */
-+    if (inf->vlantag != vlantag)
-+      continue;
-+
-     if (inf->card == card
- 	&& grub_net_addr_cmp (&inf->address, dest) == 0
- 	&& grub_net_hwaddr_cmp (&inf->hwaddress, hwaddress) == 0)
-       break;
- 
--    /* Verify vlantag id */
--    if (inf->card == card && inf->vlantag != *vlantag)
--      {
--        grub_dprintf ("net", "invalid vlantag! %x != %x\n",
--                      inf->vlantag, *vlantag);
--        break;
--      }
--
-     /* Solicited node multicast.  */
-     if (inf->card == card
- 	&& inf->address.type == GRUB_NET_NETWORK_LEVEL_PROTOCOL_IPV6
-@@ -392,7 +389,7 @@ grub_net_recv_ip4_packets (struct grub_net_buff *nb,
- 			   struct grub_net_card *card,
- 			   const grub_net_link_level_address_t *hwaddress,
- 			   const grub_net_link_level_address_t *src_hwaddress,
--                           grub_uint16_t *vlantag)
-+                           grub_uint16_t vlantag)
- {
-   struct iphdr *iph = (struct iphdr *) nb->data;
-   grub_err_t err;
-@@ -662,7 +659,7 @@ grub_net_recv_ip6_packets (struct grub_net_buff *nb,
- 			   struct grub_net_card *card,
- 			   const grub_net_link_level_address_t *hwaddress,
- 			   const grub_net_link_level_address_t *src_hwaddress,
--                           grub_uint16_t *vlantag)
-+                           grub_uint16_t vlantag)
- {
-   struct ip6hdr *iph = (struct ip6hdr *) nb->data;
-   grub_err_t err;
-@@ -721,7 +718,7 @@ grub_net_recv_ip_packets (struct grub_net_buff *nb,
- 			  struct grub_net_card *card,
- 			  const grub_net_link_level_address_t *hwaddress,
- 			  const grub_net_link_level_address_t *src_hwaddress,
--                          grub_uint16_t *vlantag)
-+                          grub_uint16_t vlantag)
- {
-   struct iphdr *iph = (struct iphdr *) nb->data;
- 
-diff --git a/grub-core/net/net.c b/grub-core/net/net.c
-index 9424595..40125e1 100644
---- a/grub-core/net/net.c
-+++ b/grub-core/net/net.c
-@@ -1247,7 +1247,10 @@ grub_cmd_listaddrs (struct grub_command *cmd __attribute__ ((unused)),
-     char bufn[GRUB_NET_MAX_STR_ADDR_LEN];
-     grub_net_hwaddr_to_str (&inf->hwaddress, bufh);
-     grub_net_addr_to_str (&inf->address, bufn);
--    grub_printf ("%s %s %s\n", inf->name, bufh, bufn);
-+    grub_printf ("%s %s %s", inf->name, bufh, bufn);
-+    if (inf->vlantag)
-+      grub_printf (" VID=%u", inf->vlantag);
-+    grub_printf ("\n");
-   }
-   return GRUB_ERR_NONE;
- }
-diff --git a/include/grub/net.h b/include/grub/net.h
-index 1096b24..20fb832 100644
---- a/include/grub/net.h
-+++ b/include/grub/net.h
-@@ -292,6 +292,7 @@ struct grub_net_network_level_interface
-   struct grub_net_bootp_packet *dhcp_ack;
-   grub_size_t dhcp_acklen;
-   grub_uint16_t vlantag;
-+  grub_uint16_t prio;
-   void *data;
- };
- 
-@@ -562,6 +563,4 @@ extern char *grub_net_default_server;
- #define GRUB_NET_INTERVAL 400
- #define GRUB_NET_INTERVAL_ADDITION 20
- 
--#define VLANTAG_IDENTIFIER 0x8100
--
- #endif /* ! GRUB_NET_HEADER */
-diff --git a/include/grub/net/arp.h b/include/grub/net/arp.h
-index 8d9d081..c82f3a2 100644
---- a/include/grub/net/arp.h
-+++ b/include/grub/net/arp.h
-@@ -23,7 +23,7 @@
- 
- extern grub_err_t grub_net_arp_receive (struct grub_net_buff *nb,
-                                         struct grub_net_card *card,
--                                        grub_uint16_t *vlantag);
-+                                        grub_uint16_t vlantag);
- 
- grub_err_t
- grub_net_arp_send_request (struct grub_net_network_level_interface *inf,
-diff --git a/include/grub/net/ethernet.h b/include/grub/net/ethernet.h
-index 23a935e..78c5ebc 100644
---- a/include/grub/net/ethernet.h
-+++ b/include/grub/net/ethernet.h
-@@ -27,6 +27,7 @@ typedef enum
-     GRUB_NET_ETHERTYPE_IP = 0x0800,
-     GRUB_NET_ETHERTYPE_ARP = 0x0806,
-     GRUB_NET_ETHERTYPE_IP6 = 0x86DD,
-+    GRUB_NET_ETHERTYPE_802_1Q = 0x8100,
-   } grub_net_ethertype_t;
- 
- grub_err_t 
-diff --git a/include/grub/net/ip.h b/include/grub/net/ip.h
-index ab9d68f..de934bd 100644
---- a/include/grub/net/ip.h
-+++ b/include/grub/net/ip.h
-@@ -49,7 +49,7 @@ grub_net_recv_ip_packets (struct grub_net_buff *nb,
- 			  struct grub_net_card *card,
- 			  const grub_net_link_level_address_t *hwaddress,
- 			  const grub_net_link_level_address_t *src_hwaddress,
--                          grub_uint16_t *vlantag);
-+                          grub_uint16_t vlantag);
- 
- grub_err_t
- grub_net_send_ip_packet (struct grub_net_network_level_interface *inf,
--- 
-tg: (b4fc7bc..) n/vlan-cleanup (depends on: next)
+--001a1144250eff0d8c052d7b7b1a--
 
