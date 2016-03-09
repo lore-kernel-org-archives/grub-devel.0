@@ -1,48 +1,53 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1adbjf-0002i8-So
-	for mharc-grub-devel@gnu.org; Wed, 09 Mar 2016 05:52:59 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:43774)
+	id 1addhc-0000l1-JC
+	for mharc-grub-devel@gnu.org; Wed, 09 Mar 2016 07:59:00 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:59682)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1adbjd-0002hL-Qq
-	for grub-devel@gnu.org; Wed, 09 Mar 2016 05:52:58 -0500
+	(envelope-from <julien.grall@arm.com>) id 1adZJk-0002QE-UU
+	for grub-devel@gnu.org; Wed, 09 Mar 2016 03:18:10 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1adbjZ-0003qK-NV
-	for grub-devel@gnu.org; Wed, 09 Mar 2016 05:52:57 -0500
-Received: from aserp1040.oracle.com ([141.146.126.69]:18720)
+	(envelope-from <julien.grall@arm.com>) id 1adZJf-0003Hm-H1
+	for grub-devel@gnu.org; Wed, 09 Mar 2016 03:18:04 -0500
+Received: from foss.arm.com ([217.140.101.70]:37516)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1adbjZ-0003qB-FS
-	for grub-devel@gnu.org; Wed, 09 Mar 2016 05:52:53 -0500
-Received: from userv0022.oracle.com (userv0022.oracle.com [156.151.31.74])
-	by aserp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
-	ESMTP id u29Aqmb8018415
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Wed, 9 Mar 2016 10:52:49 GMT
-Received: from aserv0121.oracle.com (aserv0121.oracle.com [141.146.126.235])
-	by userv0022.oracle.com (8.14.4/8.13.8) with ESMTP id u29Aql7m016137
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=FAIL);
-	Wed, 9 Mar 2016 10:52:48 GMT
-Received: from abhmp0008.oracle.com (abhmp0008.oracle.com [141.146.116.14])
-	by aserv0121.oracle.com (8.13.8/8.13.8) with ESMTP id u29Aqlvb021041;
-	Wed, 9 Mar 2016 10:52:47 GMT
-Received: from olila.local.net-space.pl (/10.175.200.144)
-	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Wed, 09 Mar 2016 02:52:47 -0800
-Date: Wed, 9 Mar 2016 11:52:43 +0100
-From: Daniel Kiper <daniel.kiper@oracle.com>
-To: Juergen Gross <jgross@suse.com>
-Subject: Re: Bugs and tasks for 2.02[~rc1]
-Message-ID: <20160309105243.GM3500@olila.local.net-space.pl>
-References: <56D84E75.8000405@suse.com>
+	(envelope-from <julien.grall@arm.com>) id 1adZJf-0003Hc-BI
+	for grub-devel@gnu.org; Wed, 09 Mar 2016 03:17:59 -0500
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.72.51.249])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 57AA349;
+	Wed,  9 Mar 2016 00:10:07 -0800 (PST)
+Received: from 172-4-178-98.lightspeed.rcsntx.sbcglobal.net
+	(usa-sjc-mx-foss1.foss.arm.com [217.140.101.70])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 905813F25E;
+	Wed,  9 Mar 2016 00:11:00 -0800 (PST)
+Subject: Re: [Xen-devel] [PATCH v3 4/4] arm64: update the introduction of xen
+	boot commands in docs/grub.texi
+To: Fu Wei <fu.wei@linaro.org>, Andrei Borzenkov <arvidjaar@gmail.com>
+References: <1456485211-32695-1-git-send-email-fu.wei@linaro.org>
+	<1456485211-32695-5-git-send-email-fu.wei@linaro.org>
+	<56D1DC36.1020603@gmail.com>
+	<CADyBb7twhey+DdauyMbZS8LieeB8WjdbU=G94zMi8Hc_yjuEUg@mail.gmail.com>
+	<CADyBb7uRe=m_LcGpNQNRf9jZa=-yEGRu-kzeR3Apv+xR7soCeQ@mail.gmail.com>
+	<56DE854C.9010506@gmail.com>
+	<CADyBb7uK9aGuBDCvG_Yv9BJwTx9uvbzxajkv-Hy8BibR3W=J+A@mail.gmail.com>
+From: Julien Grall <julien.grall@arm.com>
+Message-ID: <56DFDA8E.3090503@arm.com>
+Date: Wed, 9 Mar 2016 15:10:54 +0700
+User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10.11; rv:38.0)
+	Gecko/20100101 Thunderbird/38.6.0
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <56D84E75.8000405@suse.com>
-User-Agent: Mutt/1.5.21 (2010-09-15)
-X-Source-IP: userv0022.oracle.com [156.151.31.74]
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
-X-Received-From: 141.146.126.69
-Cc: arvidjaar@gmail.com, phcoder@gmail.com,
-	The development of GNU GRUB <grub-devel@gnu.org>
+In-Reply-To: <CADyBb7uK9aGuBDCvG_Yv9BJwTx9uvbzxajkv-Hy8BibR3W=J+A@mail.gmail.com>
+Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 217.140.101.70
+X-Mailman-Approved-At: Wed, 09 Mar 2016 07:58:59 -0500
+Cc: The development of GNU GRUB <grub-devel@gnu.org>,
+	xen-devel@lists.xensource.com, Ian Campbell <Ian.Campbell@citrix.com>,
+	Vladimir Serbinenko <phcoder@gmail.com>,
+	Julien Grall <julien.grall@linaro.org>,
+	Leif Lindholm <leif.lindholm@linaro.org>,
+	Linaro UEFI Mailman List <linaro-uefi@lists.linaro.org>,
+	Jon Masters <jcm@redhat.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -55,16 +60,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 09 Mar 2016 10:52:58 -0000
+X-List-Received-Date: Wed, 09 Mar 2016 08:18:10 -0000
 
-On Thu, Mar 03, 2016 at 03:47:17PM +0100, Juergen Gross wrote:
-> Hi Vladimir,
->
-> would it be possible to get "grub-xen: support booting huge pv-domains"
-> (http://lists.gnu.org/archive/html/grub-devel/2016-03/msg00071.html)
-> patch series into grub2 2.02?
+Hi,
 
-Andrei, Vladimir, what do you think about that?
+On 08/03/2016 23:37, Fu Wei wrote:
+> On 8 March 2016 at 14:54, Andrei Borzenkov <arvidjaar@gmail.com> wrote:
+> So speaking of loading additional modules/lack of initrd on ARM, I thinks that
+> will (only) affect loading XSM.
+> For this, I have discussed of that with Julien, I think :
+> (1) the first module must be kernel
+> (2) the second module must be initrd, if we have initrd
+> (3) Start from the 2nd module, XEN will detect that if the module is a XSM by
+> the XSM binary signature. if we get XSM as the second module, that
+> means we have not initrd.
 
-Daniel
+We need to update Xen for point (3). Fu Wei, could you send a patch for 
+this?
+
+> please correct me if I misunderstand it
+
+I'm fine with this plan, it matches the x86 behavior.
+
+Cheers,
+
+-- 
+Julien Grall
 
