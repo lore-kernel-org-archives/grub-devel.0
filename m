@@ -1,51 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aePvp-00022E-RP
-	for mharc-grub-devel@gnu.org; Fri, 11 Mar 2016 11:28:53 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:50385)
+	id 1aeQkv-0003lB-09
+	for mharc-grub-devel@gnu.org; Fri, 11 Mar 2016 12:21:41 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:38176)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <prvs=2878e451e1=jbacik@fb.com>) id 1aePvm-0001xJ-GU
-	for grub-devel@gnu.org; Fri, 11 Mar 2016 11:28:51 -0500
+	(envelope-from <phcoder@gmail.com>) id 1aeQkq-0003kC-US
+	for grub-devel@gnu.org; Fri, 11 Mar 2016 12:21:39 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <prvs=2878e451e1=jbacik@fb.com>) id 1aePvh-0001zh-Lm
-	for grub-devel@gnu.org; Fri, 11 Mar 2016 11:28:50 -0500
-Received: from mx0b-00082601.pphosted.com ([67.231.153.30]:8683)
+	(envelope-from <phcoder@gmail.com>) id 1aeQkp-0002PX-2P
+	for grub-devel@gnu.org; Fri, 11 Mar 2016 12:21:36 -0500
+Received: from mail-wm0-x232.google.com ([2a00:1450:400c:c09::232]:37380)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <prvs=2878e451e1=jbacik@fb.com>) id 1aePvh-0001za-Dv
-	for grub-devel@gnu.org; Fri, 11 Mar 2016 11:28:45 -0500
-Received: from pps.filterd (m0001303.ppops.net [127.0.0.1])
-	by m0001303.ppops.net (8.15.0.59/8.15.0.59) with SMTP id u2BGQqIR025018
-	for <grub-devel@gnu.org>; Fri, 11 Mar 2016 08:28:45 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=fb.com;
-	h=from : to : subject : date
-	: message-id : in-reply-to : references : mime-version : content-type; 
-	s=facebook; bh=rafAxc/YWofuALP/vEGO2IIlVXeXtpaTuwoJcWUomJg=;
-	b=WpAapCYVtoGcZOtc870/WOa2KPwAAjKW1ZY1SbEmrhmQZJR281qokWcxVn5cvMBNw0Sl
-	BrZPS4qmsN8S9bKSgiFstHDoPBUE+PU4DQG6JDXLmJrb5Q1UpFm+GetJZKEC2mdN8M+l
-	xm6JNhWPIWXluLf82q4woRzAkcP8I7RwGzg= 
-Received: from mail.thefacebook.com ([199.201.64.23])
-	by m0001303.ppops.net with ESMTP id 21kub11vss-1
-	(version=TLSv1/SSLv3 cipher=AES128-SHA bits=128 verify=NOT)
-	for <grub-devel@gnu.org>; Fri, 11 Mar 2016 08:28:45 -0800
-Received: from localhost (192.168.52.123) by mail.thefacebook.com
-	(192.168.16.24) with Microsoft SMTP Server (TLS) id 14.3.248.2;
-	Fri, 11 Mar 2016 08:28:41 -0800
-From: Josef Bacik <jbacik@fb.com>
-To: <kernel-team@fb.com>, <grub-devel@gnu.org>
-Subject: [PATCH 3/3] pxenet: process transmit interrupts when out of resources
-Date: Fri, 11 Mar 2016 11:28:35 -0500
-Message-ID: <1457713715-31708-3-git-send-email-jbacik@fb.com>
-X-Mailer: git-send-email 2.5.0
-In-Reply-To: <1457713715-31708-1-git-send-email-jbacik@fb.com>
-References: <1457713715-31708-1-git-send-email-jbacik@fb.com>
+	(envelope-from <phcoder@gmail.com>) id 1aeQko-0002Om-Mv
+	for grub-devel@gnu.org; Fri, 11 Mar 2016 12:21:34 -0500
+Received: by mail-wm0-x232.google.com with SMTP id p65so26178690wmp.0
+	for <grub-devel@gnu.org>; Fri, 11 Mar 2016 09:21:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=mime-version:date:message-id:subject:from:to:cc;
+	bh=rYnf3C40Ipasx9HDCNh8fvwg4iG8paD4vubvKN3Aw1s=;
+	b=ZFfFymIiXj1h/0T2zov8G3eNf5rE9cUC545G6JrBUnW9wW/4jzgelCGYjJmxd4EGag
+	FdUZK94qiZ+RHT5NA4xfOSPwr0X/gfHtk9gUXGa1kaSKMbVOp6qMtPwV8Mdb4hWLCb9C
+	nup2wM/sLA2nN/7sXxlv+EhWsViwVb2f9z4qj7ZeyYCv56HFnImd3Hv9gYZIRcKisCLg
+	ziQXDt2t6bNxwLkJX+X94AD1RUyGRUyxxrPkWv/VqBFezuvXf1luCnFgUHpVQ0VtRFJr
+	h20msSKFyzaDa7UogETEm3XUFIiK3A2P9Xc1AcuIiaDN31nTT1kSIYkWd/H1pS9pmOxv
+	/vNA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20130820;
+	h=x-gm-message-state:mime-version:date:message-id:subject:from:to:cc;
+	bh=rYnf3C40Ipasx9HDCNh8fvwg4iG8paD4vubvKN3Aw1s=;
+	b=iuHeRacmxSPakLpAgtTX8rmgkuNA4Bfgwjl0zyW9v2ADbAjQpVI3iUR2PscXXOBMhJ
+	Qp52yLlZlfC1Z5bCCAZ17BHTCadVMIGED2Ybvd0RO+DuKAcssUmvfy+KXtzWFoCBSwzZ
+	GRUPt9OIGcyUqqjtqqr8v8BSZdx2MonlYIhm61Etgbm7gN1LXAvo6www26pmUsiBAfvt
+	BjurngfJ0B1p0bfjKHxPs4tnilYJkpfih7nG2lhKqAKGrVCP0opVERg7wkTgyUy1qoVB
+	GIHeyENlAA/eH/ZTxsk3cd3XCyo486EJyPpvKBO1ASmyuIITgsCvZv1o3tvkIYWjdAg+
+	MFlQ==
+X-Gm-Message-State: AD7BkJJSHzYmO8CSAaFu4zV59BQXcy2qNUDCeVwCtkBn6AF/NS0WYKpSPtCEU1kZo0Ct33grxc4D2KTL0YiWtQ==
 MIME-Version: 1.0
-Content-Type: text/plain
-X-Originating-IP: [192.168.52.123]
-X-Proofpoint-Spam-Reason: safe
-X-FB-Internal: Safe
-X-Proofpoint-Virus-Version: vendor=fsecure engine=2.50.10432:, ,
-	definitions=2016-03-11_08:, , signatures=0
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic]
-X-Received-From: 67.231.153.30
+X-Received: by 10.28.93.79 with SMTP id r76mr4272550wmb.32.1457716869000; Fri,
+	11 Mar 2016 09:21:09 -0800 (PST)
+Received: by 10.28.22.211 with HTTP; Fri, 11 Mar 2016 09:21:08 -0800 (PST)
+Date: Fri, 11 Mar 2016 18:21:08 +0100
+Message-ID: <CAEaD8JPZ56kqZ+_=aaZFSZ=cyK2PJikud-dT9Kn+o_DV+BEHKw@mail.gmail.com>
+Subject: Fedora patches [was Re: Bugs and tasks for 2.02[~rc1]]
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+To: Peter Jones <pjones@redhat.com>
+Content-Type: multipart/alternative; boundary=001a1145b40c28f7f7052dc928e8
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 2a00:1450:400c:c09::232
+Cc: Andrey Borzenkov <arvidjaar@gmail.com>,
+	The development of GRUB 2 <grub-devel@gnu.org>,
+	Colin Watson <cjwatson@debian.org>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -58,243 +61,273 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 11 Mar 2016 16:28:52 -0000
+X-List-Received-Date: Fri, 11 Mar 2016 17:21:39 -0000
 
-We were hitting a problem in production where our bios based machines would
-sometimes timeout while pulling down either the kernel/initrd.  It turned out
-that sometimes we'd run out of transmit buffers and would then error out while
-sending packets.  This is because we don't actually have an interrupt handler in
-PXE, we just poll the card when we want to receive.  This works most of the
-time, but sometimes we end up with too many transmit interrupts pending and then
-we can't add new packets to the transmit buffers.
+--001a1145b40c28f7f7052dc928e8
+Content-Type: text/plain; charset=UTF-8
 
-So rework the whole ISR logic to be able to be called from both transmit and
-receive.  If we get OUT_OF_RESOURCES while trying to transmit then we can go
-through and process the interrupts and hope that leaves us with space to retry
-the transmit.  Unfortunately this puts us in a place where we can trip over a
-RECEIVE interrupt, so we have to process that interrupt and leave a netbuff
-behind for the next call into recv.
+On Friday, March 4, 2016, Peter Jones <pjones@redhat.com> wrote:
 
-With this patch we are now able to properly provision boxes suffering from this
-problem.  Thanks,
+> On Wed, Mar 02, 2016 at 03:01:03PM +0000, Vladimir 'phcoder' Serbinenko
+> wrote:
+> > Hello, all. I went through the list of bugs and created a shortlist of
+> bugs
+> > that need to be looked at for 2.02. I have marked them with
+> plan_release_id
+> > set to 2.02.
+> > Statistics: [1]
+> > Search (with loads of false positives unfortunately): [2]
+> > Not every bug there is a release blocker, for some of them it just would
+> be
+> > nice to know status before releasing. Some of them are probably already
+> > fixed.
+> >
+> > Additionally I created a category "Hardware specific" [3]. Bugs there are
+> > not release blockers but fixing them could benefit the release.
+>
+> In the interest of fixing them up eventually, here's a chunk
+> of ones that look reasonably well-suited for upstream without much work
+> on them, which I've rebased against your master branch today.
+>
+> https://github.com/vathpela/grub2-fedora/tree/for-upstream
+>
+> Most of these are not critical for this release - really only 3 of them.
+> Here are some notes on each; I can send them individually to the list if
+> you think it's worthwhile.
+>
+> There are only a couple that are "critical", and we really want in this
+> release:
+>
+> bf4d216 Fix crash on http
+> 78b3509 Update to minilzo-2.08
+> eaa05aa Failed config now returns exit code (#1252311)
+>
+Cherry-picked this one
 
-Signed-off-by: Josef Bacik <jbacik@fb.com>
----
- grub-core/net/drivers/i386/pc/pxe.c | 155 +++++++++++++++++++++++++-----------
- 1 file changed, 108 insertions(+), 47 deletions(-)
+>
+> Then these are just generic network handling patches:
+>
+> 836b528 DHCP client ID and UUID options added.
+>
+I didn't see it in for-upstream
 
-diff --git a/grub-core/net/drivers/i386/pc/pxe.c b/grub-core/net/drivers/i386/pc/pxe.c
-index 3f4152d..57445b7 100644
---- a/grub-core/net/drivers/i386/pc/pxe.c
-+++ b/grub-core/net/drivers/i386/pc/pxe.c
-@@ -166,16 +166,11 @@ grub_pxe_scan (void)
-   return bangpxe;
- }
- 
--static struct grub_net_buff *
--grub_pxe_recv (struct grub_net_card *dev __attribute__ ((unused)))
--{
--  struct grub_pxe_undi_isr *isr;
--  static int in_progress = 0;
--  grub_uint8_t *ptr, *end;
--  struct grub_net_buff *buf;
--
--  isr = (void *) GRUB_MEMORY_MACHINE_SCRATCH_ADDR;
-+static int in_progress = 0;
- 
-+static void
-+grub_pxe_process_isr (struct grub_pxe_undi_isr *isr)
-+{
-   if (!in_progress)
-     {
-       grub_memset (isr, 0, sizeof (*isr));
-@@ -186,13 +181,14 @@ grub_pxe_recv (struct grub_net_card *dev __attribute__ ((unused)))
- 	 breaks on intel cards.
-        */
-       if (isr->status)
--	{
--	  in_progress = 0;
--	  return NULL;
-+        {
-+	  grub_dprintf("net", "problem pulling isr %d\n", (int)isr->status);
-+	  return;
- 	}
-       grub_memset (isr, 0, sizeof (*isr));
-       isr->func_flag = GRUB_PXE_ISR_IN_PROCESS;
-       grub_pxe_call (GRUB_PXENV_UNDI_ISR, isr, pxe_rm_entry);
-+      in_progress = 1;
-     }
-   else
-     {
-@@ -200,18 +196,13 @@ grub_pxe_recv (struct grub_net_card *dev __attribute__ ((unused)))
-       isr->func_flag = GRUB_PXE_ISR_IN_GET_NEXT;
-       grub_pxe_call (GRUB_PXENV_UNDI_ISR, isr, pxe_rm_entry);
-     }
-+}
- 
--  while (isr->func_flag != GRUB_PXE_ISR_OUT_RECEIVE)
--    {
--      if (isr->status || isr->func_flag == GRUB_PXE_ISR_OUT_DONE)
--	{
--	  in_progress = 0;
--	  return NULL;
--	}
--      grub_memset (isr, 0, sizeof (*isr));
--      isr->func_flag = GRUB_PXE_ISR_IN_GET_NEXT;
--      grub_pxe_call (GRUB_PXENV_UNDI_ISR, isr, pxe_rm_entry);
--    }
-+static struct grub_net_buff *
-+grub_pxe_make_net_buff (struct grub_pxe_undi_isr *isr)
-+{
-+  struct grub_net_buff *buf;
-+  grub_uint8_t *ptr, *end;
- 
-   buf = grub_netbuff_alloc (isr->frame_len + 2);
-   if (!buf)
-@@ -230,48 +221,118 @@ grub_pxe_recv (struct grub_net_card *dev __attribute__ ((unused)))
-   ptr += isr->buffer_len;
-   while (ptr < end)
-     {
--      grub_memset (isr, 0, sizeof (*isr));
--      isr->func_flag = GRUB_PXE_ISR_IN_GET_NEXT;
--      grub_pxe_call (GRUB_PXENV_UNDI_ISR, isr, pxe_rm_entry);
-+      grub_pxe_process_isr (isr);
-       if (isr->status || isr->func_flag != GRUB_PXE_ISR_OUT_RECEIVE)
- 	{
--	  in_progress = 1;
-+	  grub_dprintf("net", "half processed packet\n");
- 	  grub_netbuff_free (buf);
- 	  return NULL;
- 	}
--
-       grub_memcpy (ptr, LINEAR (isr->buffer), isr->buffer_len);
-       ptr += isr->buffer_len;
-     }
--  in_progress = 1;
--
-   return buf;
- }
- 
-+static struct grub_net_buff *
-+grub_pxe_recv (struct grub_net_card *dev)
-+{
-+  struct grub_pxe_undi_isr *isr;
-+
-+  if (dev->data)
-+    {
-+      struct grub_net_buff *buf = dev->data;
-+      grub_dprintf("net", "Pulling existing receive packet\n");
-+      dev->data = NULL;
-+      return buf;
-+    }
-+
-+  isr = (void *) GRUB_MEMORY_MACHINE_SCRATCH_ADDR;
-+  grub_pxe_process_isr (isr);
-+  while (isr->func_flag != GRUB_PXE_ISR_OUT_RECEIVE)
-+    {
-+      if (isr->status || isr->func_flag == GRUB_PXE_ISR_OUT_DONE)
-+	{
-+	  if (isr->status)
-+	    grub_dprintf("net", "error pulling next %d\n", (int)isr->status);
-+	  in_progress = 0;
-+	  return 0;
-+	}
-+      grub_memset (isr, 0, sizeof (*isr));
-+      isr->func_flag = GRUB_PXE_ISR_IN_GET_NEXT;
-+      grub_pxe_call (GRUB_PXENV_UNDI_ISR, isr, pxe_rm_entry);
-+    }
-+  return grub_pxe_make_net_buff (isr);
-+}
-+
- static grub_err_t 
--grub_pxe_send (struct grub_net_card *dev __attribute__ ((unused)),
--	       struct grub_net_buff *pack)
-+grub_pxe_send (struct grub_net_card *dev, struct grub_net_buff *pack)
- {
-   struct grub_pxe_undi_transmit *trans;
-   struct grub_pxe_undi_tbd *tbd;
-   char *buf;
- 
--  trans = (void *) GRUB_MEMORY_MACHINE_SCRATCH_ADDR;
--  grub_memset (trans, 0, sizeof (*trans));
--  tbd = (void *) (GRUB_MEMORY_MACHINE_SCRATCH_ADDR + 128);
--  grub_memset (tbd, 0, sizeof (*tbd));
--  buf = (void *) (GRUB_MEMORY_MACHINE_SCRATCH_ADDR + 256);
--  grub_memcpy (buf, pack->data, pack->tail - pack->data);
--
--  trans->tbd = SEGOFS ((grub_addr_t) tbd);
--  trans->protocol = 0;
--  tbd->len = pack->tail - pack->data;
--  tbd->buf = SEGOFS ((grub_addr_t) buf);
--
--  grub_pxe_call (GRUB_PXENV_UNDI_TRANSMIT, trans, pxe_rm_entry);
--  if (trans->status)
--    return grub_error (GRUB_ERR_IO, N_("couldn't send network packet"));
-+  while (1)
-+    {
-+      int made_progress = 0;
-+
-+      trans = (void *) GRUB_MEMORY_MACHINE_SCRATCH_ADDR;
-+      grub_memset (trans, 0, sizeof (*trans));
-+      tbd = (void *) (GRUB_MEMORY_MACHINE_SCRATCH_ADDR + 128);
-+      grub_memset (tbd, 0, sizeof (*tbd));
-+      buf = (void *) (GRUB_MEMORY_MACHINE_SCRATCH_ADDR + 256);
-+      grub_memcpy (buf, pack->data, pack->tail - pack->data);
-+
-+      trans->tbd = SEGOFS ((grub_addr_t) tbd);
-+      trans->protocol = 0;
-+      tbd->len = pack->tail - pack->data;
-+      tbd->buf = SEGOFS ((grub_addr_t) buf);
-+
-+      grub_pxe_call (GRUB_PXENV_UNDI_TRANSMIT, trans, pxe_rm_entry);
-+      if (!trans->status)
-+	break;
-+      if (trans->status == GRUB_PXENV_STATUS_OUT_OF_RESOURCES)
-+	{
-+	  struct grub_pxe_undi_isr *isr;
-+
-+	  grub_dprintf("net", "Out of transmit buffers, processing "
-+		       "interrupts\n");
-+	  /* Process any outstanding transmit interrupts. */
-+	  isr = (void *) GRUB_MEMORY_MACHINE_SCRATCH_ADDR;
-+	  do
-+	    {
-+	      grub_pxe_process_isr (isr);
-+	      if (isr->status)
-+		{
-+		  grub_dprintf("net", "process interrupts errored %d,"
-+			       "made_progress %d\n", (int)isr->status, made_progress);
-+		  if (made_progress)
-+		    break;
-+		  else
-+		    goto out_err;
-+		}
-+	      if (isr->func_flag == GRUB_PXE_ISR_OUT_DONE)
-+		in_progress = 0;
-+	      made_progress = 1;
-+	    } while (isr->func_flag == GRUB_PXE_ISR_OUT_TRANSMIT);
-+
-+	  /* If we had a receive interrupt in the queue we need to copy this
-+	     buffer out otherwise we'll lose it. */
-+	  if (isr->func_flag == GRUB_PXE_ISR_OUT_RECEIVE)
-+	    {
-+	      if (dev->data)
-+		grub_dprintf("net", "dropping packet, already have a "
-+			     "pending packet.\n");
-+	      else
-+	        dev->data = grub_pxe_make_net_buff (isr);
-+	    }
-+	}
-+      else
-+        goto out_err;
-+    }
-   return 0;
-+out_err:
-+  return grub_error (GRUB_ERR_IO, N_("couldn't send network packet"));
- }
- 
- static void
+> eb1adf5 trim arp packets with abnormal size
+>
+ Didn't see it either but the last version I've seen just trims it at
+arbitrary size rather than checking size fields for sanity then, cutting at
+min (old_size, sum_of_all_size_fields) which is a proper solution. Can we
+get it cleaned up?
+
+>
+> And these are hardware specific.  They're not critical, in the sense
+> that I can keep carrying them if you have any problems and we can work
+> it out for the /next/ release.
+>
+> beee9fc Add vlan-tag support on IBM PPC machines
+> 93a6fae IBM client architecture (CAS) reboot support
+>
+This patch is bad. See how it reallocates script in cas_reboot but never
+modifies caller variable. Caller may acccess freed space. More high-level
+problem: can machine get stuck in CAS reboot cycle? How would user request
+GRUB not to respect the settings and go to console or menu instead?
+
+> 297d32d for ppc, reset console display attr when clear screen
+>
+ Why is this hardware-specific? Sounds like we miss setting of terminal
+mode to non-highlighted somewhere. On no other terminal cls resets
+highlight status. This changes user-visible behaviour.
+
+> 0ca5375 Disable GRUB video support for IBM power machines
+>
+> Are there IBM machines with display output or are they all servers? Can we
+be more fine-grained on disabling video?
+
+> 2f3c666 Add support for UEFI operating systems returned by os-prober
+>
+I'm interested in this one but it's not in for-upstream.
+
+> 05f2dc3 Make efi machines load an env block from a variable
+>
+
+
+
+> 1f1a695 Make "exit" take a return code.
+>
+I think that making exit behave differently on EFI is a bad thing. Look at
+how ridicoulous code for single-casing halt has got. No other platform uses
+exit with code either.
+
+>
+>
+> cb62c40 Mark po/exclude.pot as binary so git won't try to diff
+> nonprintables.
+>
+I don't see it in for-upstream
+
+> e0bb91a Fix bzr's ignore artificats in .gitignore
+>
+This one looks generally good. I think Andrei's suggestion for split is
+reasonable but not absolutely required. Just tell me which way to commit
+it.
+
+> ecaecc9 Add some __unused__ where gcc 5.x is more picky about it.
+>
+don't see it
+
+> e704140 Move bash completion script (#922997)
+>
+Can we keep old directory in case of missing pkg-config?
+
+> bc5d351 Allow "fallback" to include entries by title, not just number.
+>
+I share Andrei's concerns
+
+> 7401bf6 Honor a symlink when generating configuration by grub2-mkconfig
+>
+Cherry-picked it.
+
+> 5212412 Fix bad test on GRUB_DISABLE_SUBMENU.
+>
+Don't see it.
+
+> 73545c7 Add GRUB_DISABLE_UUID.
+>
+Don't see it
+
+
 -- 
-2.5.0
+Regards
+Vladimir 'phcoder' Serbinenko
 
+--001a1145b40c28f7f7052dc928e8
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+<br><br>On Friday, March 4, 2016, Peter Jones &lt;<a href=3D"mailto:pjones@=
+redhat.com">pjones@redhat.com</a>&gt; wrote:<br><blockquote class=3D"gmail_=
+quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1=
+ex">On Wed, Mar 02, 2016 at 03:01:03PM +0000, Vladimir &#39;phcoder&#39; Se=
+rbinenko wrote:<br>
+&gt; Hello, all. I went through the list of bugs and created a shortlist of=
+ bugs<br>
+&gt; that need to be looked at for 2.02. I have marked them with plan_relea=
+se_id<br>
+&gt; set to 2.02.<br>
+&gt; Statistics: [1]<br>
+&gt; Search (with loads of false positives unfortunately): [2]<br>
+&gt; Not every bug there is a release blocker, for some of them it just wou=
+ld be<br>
+&gt; nice to know status before releasing. Some of them are probably alread=
+y<br>
+&gt; fixed.<br>
+&gt;<br>
+&gt; Additionally I created a category &quot;Hardware specific&quot; [3]. B=
+ugs there are<br>
+&gt; not release blockers but fixing them could benefit the release.<br>
+<br>
+In the interest of fixing them up eventually, here&#39;s a chunk<br>
+of ones that look reasonably well-suited for upstream without much work<br>
+on them, which I&#39;ve rebased against your master branch today.<br>
+<br>
+<a href=3D"https://github.com/vathpela/grub2-fedora/tree/for-upstream" targ=
+et=3D"_blank">https://github.com/vathpela/grub2-fedora/tree/for-upstream</a=
+><br>
+<br>
+Most of these are not critical for this release - really only 3 of them.<br=
+>
+Here are some notes on each; I can send them individually to the list if<br=
+>
+you think it&#39;s worthwhile.<br>
+<br>
+There are only a couple that are &quot;critical&quot;, and we really want i=
+n this<br>
+release:<br>
+<br>
+bf4d216 Fix crash on http<br>
+78b3509 Update to minilzo-2.08<br>
+eaa05aa Failed config now returns exit code (#1252311)<br></blockquote><div=
+>Cherry-picked this one=C2=A0</div><blockquote class=3D"gmail_quote" style=
+=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">
+<br>
+Then these are just generic network handling patches:<br>
+<br>
+836b528 DHCP client ID and UUID options added.<br></blockquote><div>I didn&=
+#39;t see it in for-upstream=C2=A0</div><blockquote class=3D"gmail_quote" s=
+tyle=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">
+eb1adf5 trim arp packets with abnormal size<br></blockquote><div>=C2=A0Didn=
+&#39;t see it either but the last version I&#39;ve seen just trims it at ar=
+bitrary size rather than checking size fields for sanity then, cutting at m=
+in (old_size, sum_of_all_size_fields) which is a proper solution. Can we ge=
+t it cleaned up?</div><blockquote class=3D"gmail_quote" style=3D"margin:0 0=
+ 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">
+<br>
+And these are hardware specific.=C2=A0 They&#39;re not critical, in the sen=
+se<br>
+that I can keep carrying them if you have any problems and we can work<br>
+it out for the /next/ release.<br>
+<br>
+beee9fc Add vlan-tag support on IBM PPC machines<br>
+93a6fae IBM client architecture (CAS) reboot support<br></blockquote><div>T=
+his patch is bad. See how it reallocates script in cas_reboot but never mod=
+ifies caller variable. Caller may acccess freed space. More high-level prob=
+lem: can machine get stuck in CAS reboot cycle? How would user request GRUB=
+ not to respect the settings and go to console or menu instead?=C2=A0</div>=
+<blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1p=
+x #ccc solid;padding-left:1ex">
+297d32d for ppc, reset console display attr when clear screen<br></blockquo=
+te><div>=C2=A0Why is this hardware-specific? Sounds like we miss setting of=
+ terminal mode to non-highlighted somewhere. On no other terminal cls reset=
+s highlight status. This changes user-visible behaviour.</div><blockquote c=
+lass=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;=
+padding-left:1ex">
+0ca5375 Disable GRUB video support for IBM power machines<br>
+<br></blockquote><div>Are there IBM machines with display output or are the=
+y all servers? Can we be more fine-grained on disabling video?</div><blockq=
+uote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc =
+solid;padding-left:1ex">
+2f3c666 Add support for UEFI operating systems returned by os-prober<br></b=
+lockquote><div>I&#39;m interested in this one but it&#39;s not in for-upstr=
+eam.=C2=A0</div><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8e=
+x;border-left:1px #ccc solid;padding-left:1ex">
+05f2dc3 Make efi machines load an env block from a variable<br></blockquote=
+><div>=C2=A0</div><div>=C2=A0</div><blockquote class=3D"gmail_quote" style=
+=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">
+1f1a695 Make &quot;exit&quot; take a return code.<br></blockquote><div>I th=
+ink that making exit behave differently on EFI is a bad thing. Look at how =
+ridicoulous code for single-casing halt has got. No other platform uses exi=
+t with code either.=C2=A0</div><blockquote class=3D"gmail_quote" style=3D"m=
+argin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex"><br>
+<br>
+cb62c40 Mark po/exclude.pot as binary so git won&#39;t try to diff nonprint=
+ables.<br></blockquote><div>I don&#39;t see it in for-upstream=C2=A0</div><=
+blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px=
+ #ccc solid;padding-left:1ex">
+e0bb91a Fix bzr&#39;s ignore artificats in .gitignore<br></blockquote><div>=
+This one looks generally good. I think Andrei&#39;s suggestion for split is=
+ reasonable but not absolutely required. Just tell me which way to commit i=
+t.=C2=A0</div><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;=
+border-left:1px #ccc solid;padding-left:1ex">
+ecaecc9 Add some __unused__ where gcc 5.x is more picky about it.<br></bloc=
+kquote><div>don&#39;t see it=C2=A0</div><blockquote class=3D"gmail_quote" s=
+tyle=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">
+e704140 Move bash completion script (#922997)<br></blockquote><div>Can we k=
+eep old directory in case of missing pkg-config?=C2=A0</div><blockquote cla=
+ss=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;pa=
+dding-left:1ex">
+bc5d351 Allow &quot;fallback&quot; to include entries by title, not just nu=
+mber.<br></blockquote><div>I share Andrei&#39;s concerns=C2=A0</div><blockq=
+uote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc =
+solid;padding-left:1ex">
+7401bf6 Honor a symlink when generating configuration by grub2-mkconfig<br>=
+</blockquote><div>Cherry-picked it.=C2=A0</div><blockquote class=3D"gmail_q=
+uote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1e=
+x">
+5212412 Fix bad test on GRUB_DISABLE_SUBMENU.<br></blockquote><div>Don&#39;=
+t see it.=C2=A0</div><blockquote class=3D"gmail_quote" style=3D"margin:0 0 =
+0 .8ex;border-left:1px #ccc solid;padding-left:1ex">
+73545c7 Add GRUB_DISABLE_UUID.<br></blockquote><div>Don&#39;t see it=C2=A0<=
+/div><br><br>-- <br>Regards<br>Vladimir &#39;phcoder&#39; Serbinenko<br><br=
+>
+
+--001a1145b40c28f7f7052dc928e8--
 
