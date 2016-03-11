@@ -1,48 +1,49 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aeNap-0007s7-Ji
-	for mharc-grub-devel@gnu.org; Fri, 11 Mar 2016 08:59:03 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:46181)
+	id 1aeNaq-0007ss-37
+	for mharc-grub-devel@gnu.org; Fri, 11 Mar 2016 08:59:04 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:48157)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1aeMtg-0007m9-0Q
-	for grub-devel@gnu.org; Fri, 11 Mar 2016 08:14:29 -0500
+	(envelope-from <daniel.kiper@oracle.com>) id 1aeN2e-0004Q5-Bm
+	for grub-devel@gnu.org; Fri, 11 Mar 2016 08:23:45 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1aeMtc-0004JN-0M
-	for grub-devel@gnu.org; Fri, 11 Mar 2016 08:14:27 -0500
-Received: from aserp1040.oracle.com ([141.146.126.69]:51135)
+	(envelope-from <daniel.kiper@oracle.com>) id 1aeN2b-0007Kq-Kf
+	for grub-devel@gnu.org; Fri, 11 Mar 2016 08:23:44 -0500
+Received: from userp1040.oracle.com ([156.151.31.81]:28204)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1aeMtb-0004JA-QB
-	for grub-devel@gnu.org; Fri, 11 Mar 2016 08:14:23 -0500
-Received: from aserv0021.oracle.com (aserv0021.oracle.com [141.146.126.233])
-	by aserp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
-	ESMTP id u2BDEApE003199
+	(envelope-from <daniel.kiper@oracle.com>) id 1aeN2b-0007KH-EF
+	for grub-devel@gnu.org; Fri, 11 Mar 2016 08:23:41 -0500
+Received: from userv0021.oracle.com (userv0021.oracle.com [156.151.31.71])
+	by userp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
+	ESMTP id u2BDNYOG011025
 	(version=TLSv1 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK);
-	Fri, 11 Mar 2016 13:14:11 GMT
-Received: from aserv0122.oracle.com (aserv0122.oracle.com [141.146.126.236])
-	by aserv0021.oracle.com (8.13.8/8.13.8) with ESMTP id u2BDEAfl019251
+	Fri, 11 Mar 2016 13:23:34 GMT
+Received: from aserv0121.oracle.com (aserv0121.oracle.com [141.146.126.235])
+	by userv0021.oracle.com (8.13.8/8.13.8) with ESMTP id u2BDNXkU012347
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=FAIL);
-	Fri, 11 Mar 2016 13:14:10 GMT
-Received: from abhmp0017.oracle.com (abhmp0017.oracle.com [141.146.116.23])
-	by aserv0122.oracle.com (8.13.8/8.13.8) with ESMTP id u2BDE70b030761;
-	Fri, 11 Mar 2016 13:14:08 GMT
+	Fri, 11 Mar 2016 13:23:34 GMT
+Received: from abhmp0003.oracle.com (abhmp0003.oracle.com [141.146.116.9])
+	by aserv0121.oracle.com (8.13.8/8.13.8) with ESMTP id u2BDNX1r022489;
+	Fri, 11 Mar 2016 13:23:33 GMT
 Received: from olila.local.net-space.pl (/10.175.176.247)
 	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Fri, 11 Mar 2016 05:14:07 -0800
-Date: Fri, 11 Mar 2016 14:14:00 +0100
+	with ESMTP ; Fri, 11 Mar 2016 05:23:32 -0800
+Date: Fri, 11 Mar 2016 14:23:24 +0100
 From: Daniel Kiper <daniel.kiper@oracle.com>
 To: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Subject: Re: [GRUB2 PATCH v3 0/4] multiboot2: Add two extensions
-Message-ID: <20160311131400.GX3500@olila.local.net-space.pl>
+Subject: Re: [GRUB2 PATCH v3 1/4] i386/relocator: Add grub_relocator64_efi
+	relocator
+Message-ID: <20160311132324.GY3500@olila.local.net-space.pl>
 References: <1456937500-7855-1-git-send-email-daniel.kiper@oracle.com>
-	<20160309104838.GK3500@olila.local.net-space.pl>
-	<CAEaD8JP3A=-f_kZtSaWxoKeFTcAYNrprkwRPviMEyXan+Ne81g@mail.gmail.com>
+	<1456937500-7855-2-git-send-email-daniel.kiper@oracle.com>
+	<CAEaD8JOUj_dF5EwpCzYt8a3T76T3wOzfVCTOy=WLhvR5XqqyAw@mail.gmail.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <CAEaD8JP3A=-f_kZtSaWxoKeFTcAYNrprkwRPviMEyXan+Ne81g@mail.gmail.com>
+In-Reply-To: <CAEaD8JOUj_dF5EwpCzYt8a3T76T3wOzfVCTOy=WLhvR5XqqyAw@mail.gmail.com>
 User-Agent: Mutt/1.5.21 (2010-09-15)
-X-Source-IP: aserv0021.oracle.com [141.146.126.233]
+X-Source-IP: userv0021.oracle.com [156.151.31.71]
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
-X-Received-From: 141.146.126.69
+X-Received-From: 156.151.31.81
 X-Mailman-Approved-At: Fri, 11 Mar 2016 08:59:01 -0500
 Cc: "jgross@suse.com" <jgross@suse.com>,
 	"grub-devel@gnu.org" <grub-devel@gnu.org>,
@@ -74,45 +75,71 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 11 Mar 2016 13:14:29 -0000
+X-List-Received-Date: Fri, 11 Mar 2016 13:23:45 -0000
 
-On Fri, Mar 11, 2016 at 01:27:32PM +0100, Vladimir 'phcoder' Serbinenko wrote:
-> On Wednesday, March 9, 2016, Daniel Kiper <daniel.kiper@oracle.com> wrote:
+On Thu, Mar 10, 2016 at 09:23:23PM +0100, Vladimir 'phcoder' Serbinenko wrote:
+> On Wednesday, March 2, 2016, Daniel Kiper <daniel.kiper@oracle.com> wrote:
 >
-> > On Wed, Mar 02, 2016 at 05:51:36PM +0100, Daniel Kiper wrote:
-> > > Hi,
-> > >
-> > > This patch series:
-> > >   - enables EFI boot services usage in loaded images
-> > >     by multiboot2 protocol,
-> > >   - add support for multiboot2 protocol compatible
-> > >     relocatable images.
-> > >
-> > > Earlier versions of this patch series are extensively tested
-> > > and used internally at least in Oracle. It should be mentioned
-> > > that this release does not change any functionality introduced
-> > > by earlier releases. It just takes into account comments posted
-> > > by various people.
-> > >
-> > > Hmmm... Ugh... Cough... Is it possible to get this stuff
-> > > into 2.02 train?
+> > Add grub_relocator64_efi relocator. It will be used on EFI 64-bit platforms
+> > when multiboot2 compatible image requests MULTIBOOT_TAG_TYPE_EFI_BS.
+> > Relocator
+> > will set lower parts of %rax and %rbx accordingly to multiboot2
+> > specification.
+> > On the other hand processor mode, just before jumping into loaded image,
+> > will
+> > be set accordingly to Unified Extensible Firmware Interface Specification,
+> > Version 2.4 Errata B, section 2.3.4, x64 Platforms, boot services. This way
+> > loaded image will be able to use EFI boot services without any issues.
 > >
-> > Andrei, Vladimir, ping?
+> > If idea is accepted I will prepare grub_relocator32_efi relocator too.
+
+OK, as I can see idea in general is accepted. Do you want
+grub_relocator32_efi in 2.02 or 2.03 is OK?
+
+> > Signed-off-by: Daniel Kiper <daniel.kiper@oracle.com <javascript:;>>
+> > ---
+> > v3 - suggestions/fixes:
+> >    - reuse grub-core/lib/i386/relocator64.S code
+> >      instead of creating separate assembly file
+> >      (suggested by Vladimir 'phcoder' Serbinenko),
+> >    - grub_multiboot_boot() cleanup
+> >      (suggested by Vladimir 'phcoder' Serbinenko),
+> >    - reuse multiboot_header_tag_entry_address struct instead
+> >      of creating new one for EFI 64-bit entry point
+> >      (suggested by Vladimir 'phcoder' Serbinenko).
+> > ---
+> >  grub-core/lib/i386/relocator.c    |   48
+> > ++++++++++++++++++++++++++++++++++
+> >  grub-core/lib/i386/relocator64.S  |    3 +++
+> >  grub-core/loader/multiboot.c      |   51
+> > +++++++++++++++++++++++++++++++++----
+> >  grub-core/loader/multiboot_mbi2.c |   19 +++++++++++---
+> >  include/grub/i386/multiboot.h     |   11 ++++++++
+> >  include/grub/i386/relocator.h     |   21 +++++++++++++++
+> >  include/multiboot2.h              |    1 +
+> >  7 files changed, 145 insertions(+), 9 deletions(-)
 > >
-> They look reasonable for 2.02. Strictly speaking they're features but code
+> > diff --git a/grub-core/lib/i386/relocator.c
+> > b/grub-core/lib/i386/relocator.c
+> > index 71dd4f0..2b0c260 100644
+> > --- a/grub-core/lib/i386/relocator.c
+> > +++ b/grub-core/lib/i386/relocator.c
+> > @@ -69,6 +69,13 @@ extern grub_uint64_t grub_relocator64_rsi;
+> >  extern grub_addr_t grub_relocator64_cr3;
+> >  extern struct grub_i386_idt grub_relocator16_idt;
+> >
+> > +#ifdef GRUB_MACHINE_EFI
+> > +#ifdef __x86_64__
+> > +extern grub_uint8_t grub_relocator64_efi_start;
+> > +extern grub_uint8_t grub_relocator64_efi_end;
+> > +#endif
+> > +#endif
+> > +
+> >
+> Can we move this and all to a separate file to avoid too many #ifdef ?
 
-Great! Thanks a lot!
-
-> is well isolated and the alternative is painful. I answered the individual
-> mails with review.
-
-I have some questions which I send you shortly.
-
-> Is there a followup with updating multiboot2 docs?
-
-Do you want to have updated docs in 2.02?
-
-By the way, where is multiboot2 doc file, which I should update, in git tree?
+Do you think about grub-core/lib/i386/relocator-efi.c or something like that?
+If yes then I do not think it is a problem.
 
 Daniel
 
