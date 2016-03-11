@@ -1,55 +1,55 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aeGkX-0006Yb-Nj
-	for mharc-grub-devel@gnu.org; Fri, 11 Mar 2016 01:40:37 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:53512)
+	id 1aeHGv-0004JV-Pu
+	for mharc-grub-devel@gnu.org; Fri, 11 Mar 2016 02:14:05 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:58692)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <sigmaepsilon92@gmail.com>) id 1aeGkV-0006YC-4V
-	for grub-devel@gnu.org; Fri, 11 Mar 2016 01:40:36 -0500
+	(envelope-from <phcoder@gmail.com>) id 1aeHGt-0004JO-Rf
+	for grub-devel@gnu.org; Fri, 11 Mar 2016 02:14:04 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <sigmaepsilon92@gmail.com>) id 1aeGkT-00049m-SJ
-	for grub-devel@gnu.org; Fri, 11 Mar 2016 01:40:35 -0500
-Received: from mail-wm0-x22a.google.com ([2a00:1450:400c:c09::22a]:38566)
+	(envelope-from <phcoder@gmail.com>) id 1aeHGs-0003ti-Bi
+	for grub-devel@gnu.org; Fri, 11 Mar 2016 02:14:03 -0500
+Received: from mail-wm0-x234.google.com ([2a00:1450:400c:c09::234]:37222)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <sigmaepsilon92@gmail.com>) id 1aeGkT-00049i-Kl
-	for grub-devel@gnu.org; Fri, 11 Mar 2016 01:40:33 -0500
-Received: by mail-wm0-x22a.google.com with SMTP id l68so4708764wml.1
-	for <grub-devel@gnu.org>; Thu, 10 Mar 2016 22:40:33 -0800 (PST)
+	(envelope-from <phcoder@gmail.com>) id 1aeHGs-0003te-1U
+	for grub-devel@gnu.org; Fri, 11 Mar 2016 02:14:02 -0500
+Received: by mail-wm0-x234.google.com with SMTP id p65so5509806wmp.0
+	for <grub-devel@gnu.org>; Thu, 10 Mar 2016 23:14:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to; 
-	bh=w6ZNEIVcx/G9m5EODoHO/OHcSKE7ErzgtsiI13WFAkM=;
-	b=ESckfT9cmmN4KdoDjCozgwZ71+z1mOkniZbi7d4K3LlYnxt8+jB5LNridk2S6BuDqI
-	AQbMMeGA1eMgqmnsJtWA6dZAsjEOQ0F4gUM4xnIHiM06xTlBTi53YdNy3p1ghOGWDO6Z
-	ztp17jwLh32RS12SMAsfPKAANPvoyKgtaxH03bGOqvPgC7ToeaqDG4IANVYOorSnHICv
-	pF34GF+A6jOrp4HnqtWKW2rRoE+/g2eckPGQnFBrY3cI/E9rUUR2aKOQuNSFVBXsB8Ji
-	pIvnU4fCxbCOV6rSjj0fJvEgmraswTO7eGOKJksJwoeBrGLyy4dRig/Ixpry598IXetT
-	nkqQ==
+	h=mime-version:references:in-reply-to:from:date:message-id:subject:to; 
+	bh=3tDMhAVwdQAurXqv/eFYCw5C7uGxkYsWCwwJC+bVW+Q=;
+	b=aZGqnY2a4dfMTzTqeJnLzeH9jLoOm5FO3bpWrObUNBOgglLF+9G4Nt4+1kyfdmzw32
+	m93VJZpNXW2QeMvtZGbDHNTn6Spow0F/ka7MV/HX1lVN+xs47e7me1FF/uW+PaoItcq5
+	hN1ERaxeMzeZ+6D13/o5hB2Z7suL7if+XUIOy7U0zzueq4TEsp9AA5w6bEXRgJKg8YuT
+	ckgmrSv/igHyRF9LdexsAbJ3JyJv2UuoL4xqmTThgYe3R1LQHpWBmtKjg7DuklN5hKd+
+	l1JCBrVA1oK68eEiwIPVS6C1PmhVISFgvkGAjdjcQTwZbZfopT4iz8m+UG5q4Q73HTel
+	qbfA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20130820;
-	h=x-gm-message-state:mime-version:in-reply-to:references:date
-	:message-id:subject:from:to;
-	bh=w6ZNEIVcx/G9m5EODoHO/OHcSKE7ErzgtsiI13WFAkM=;
-	b=I9ZbRJBYf0ycwwxhu+uaPp8nOyX5WajlGW1GTixA2ZMRj3ksptwnEroe9b4Sfnkyyw
-	+dVDaGCvvZYpkh6jle7Poa5mDVujPfvHVjT+yZhSUqC78jWc8uT+BdjpZTo/g4n5b2Gi
-	pDb10XZFYRP453zyJ+K71gC1ZJk+0ocb5sGwb5hQOiKbxRIa+WylDL2ddR76sjWjBZQ8
-	gUows3GNjAqrHxhLy0YlzxIHWM8NrpYseDGpVhpcz4pinGkFBbmvonqnOwEUhJB8TL62
-	RgVOJ8h4dsTVSLGFMSXeQSWJcSIW0ZoGkJgxegxlhprCHGA4nUx7lhezk3EtEiExIhqM
-	34Fw==
-X-Gm-Message-State: AD7BkJKUqIwths+MwleOvSkK4ayunHhGrlc8RGGabyxiz9tAKe9FDLdUfJS9/Gp51WxfNkd0WJ4fwKobl+M9+g==
+	h=x-gm-message-state:mime-version:references:in-reply-to:from:date
+	:message-id:subject:to;
+	bh=3tDMhAVwdQAurXqv/eFYCw5C7uGxkYsWCwwJC+bVW+Q=;
+	b=I7SBF5mGvRfFVmVLz6qMcM6WdhDPjMMN679amVsv2738FoxukavXc6Nh5v98yHH72/
+	mOZgFs8rECOosUbYfeG4fucAfplzN2mTYiaCPpGFIWY8X9sKcZDeErho8Pp7X1kp1Dc8
+	fmUTqWnbh0oQy72LTYxyIBaevKA8EWMp+r5EP9guBGQ/PnktNRII6I3cI1Ku2ner+Lkr
+	nl7eQK6lii+uHOvtR3VXzSLqle74bd4plzU/kMoBHOxHjUZQWYYG9J7pNakslcXERs2S
+	O2ozNnOREFFmOvISltKZ+K5KsOsS6ffLzK1L6Aq9mftYH97LxlRdcXlwAG2LYUfQBERS
+	B7tw==
+X-Gm-Message-State: AD7BkJKQr7Yd2KujDMyIRhOb0RI0HwaYwvdThsT7c8Bt/HJ+pspDGYflyvepr9OkmD7OCHoXRTcLSKDNGt17NQ==
+X-Received: by 10.28.46.82 with SMTP id u79mr1118399wmu.67.1457680441456; Thu,
+	10 Mar 2016 23:14:01 -0800 (PST)
 MIME-Version: 1.0
-X-Received: by 10.28.107.80 with SMTP id g77mr920585wmc.18.1457678432715; Thu,
-	10 Mar 2016 22:40:32 -0800 (PST)
-Received: by 10.28.218.81 with HTTP; Thu, 10 Mar 2016 22:40:32 -0800 (PST)
-In-Reply-To: <CAEaD8JOME+UFUEyeFrgP8Sp3R_ZSf=J+3QpbCmma+bgVfW7eFw@mail.gmail.com>
-References: <56D72E50.8050408@gmail.com>
-	<CAEaD8JOME+UFUEyeFrgP8Sp3R_ZSf=J+3QpbCmma+bgVfW7eFw@mail.gmail.com>
-Date: Fri, 11 Mar 2016 07:40:32 +0100
-Message-ID: <CAN9vWDKH_48sXAw2-mpK-ZO2jeeC8ThCa7UGdkkdNhsdhDPGWg@mail.gmail.com>
-Subject: Re: Load arm-efi from within U-Boot
-From: Michael Zimmermann <sigmaepsilon92@gmail.com>
+References: <20160303073328.GA32595@leap-t5810.suse>
+	<56D87FB7.8070108@gmail.com>
+In-Reply-To: <56D87FB7.8070108@gmail.com>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+Date: Fri, 11 Mar 2016 07:13:51 +0000
+Message-ID: <CAEaD8JPCns1YETXmsDEawt+ZxOWSRGz3TKOvb9vRKio+TRAXjA@mail.gmail.com>
+Subject: Re: [PATCH] fix attempt to seek outside of the file error when
+	parsing xen ELF notes
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary=001a114768d22dc9eb052dc0359e
+Content-Type: multipart/alternative; boundary=001a11424060e8be2a052dc0ac9e
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2a00:1450:400c:c09::22a
+X-Received-From: 2a00:1450:400c:c09::234
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -62,88 +62,138 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 11 Mar 2016 06:40:36 -0000
+X-List-Received-Date: Fri, 11 Mar 2016 07:14:04 -0000
 
---001a114768d22dc9eb052dc0359e
+--001a11424060e8be2a052dc0ac9e
 Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-well you pushed the uboot relocation patch on Feb 27 and the uboot-efi
-patch was sent on Feb 26 :D :D :D
+Le jeu. 3 mars 2016 19:17, Andrei Borzenkov <arvidjaar@gmail.com> a =C3=A9c=
+rit :
 
-On Thu, Mar 10, 2016 at 9:29 PM, Vladimir 'phcoder' Serbinenko <
-phcoder@gmail.com> wrote:
+> 03.03.2016 10:33, Michael Chang =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
+> > The kernel bzImage payload length appears to be incorrectly minus by 4
+> when
+> > trying to grub_file_offset_open for the uncompressed vmlinux image. If
+> gzip
+> > used as compressor it will lead to the file->size read from offset of
+> crc32
+> > instead of the uncompressed image size.
+> >
+> > [1]
+> > http://www.onicos.com/staff/iz/formats/gzip.html
+> > ---
+> >  grub-core/loader/i386/xen_file.c | 4 ++--
+> >  1 file changed, 2 insertions(+), 2 deletions(-)
+> >
+> > diff --git a/grub-core/loader/i386/xen_file.c
+> b/grub-core/loader/i386/xen_file.c
+> > index 5836218..37f9ad8 100644
+> > --- a/grub-core/loader/i386/xen_file.c
+> > +++ b/grub-core/loader/i386/xen_file.c
+> > @@ -55,11 +55,11 @@ grub_xen_file (grub_file_t file)
+> >    grub_dprintf ("xen", "found bzimage payload 0x%llx-0x%llx\n",
+> >               (unsigned long long) (lh.setup_sects + 1) * 512
+> >               + lh.payload_offset,
+> > -             (unsigned long long) lh.payload_length - 4);
+> > +             (unsigned long long) lh.payload_length);
+> >
+> >    off_file =3D grub_file_offset_open (file, (lh.setup_sects + 1) * 512
+> >                                   + lh.payload_offset,
+> > -                                 lh.payload_length - 4);
+> > +                                 lh.payload_length);
+> >    if (!off_file)
+> >      goto fail;
+> >
+> >
+> Looks strange indeed. I wonder what was original intention, code looked
+> this way from the very beginning. May be it is required with some other
+> format?
+>
+I don't remember and I haven't kept the image I originally used for this.
+So I can't check if this doesn't break anything. But it looks like it fixes
+stuff, so I'm going to commit it
 
->
->
-> On Wednesday, March 2, 2016, Andrei Borzenkov <arvidjaar@gmail.com> wrote:
->
->> Interesting idea. It seems to be actually used by openSUSE ARM
->> maintainers.
->>
->> http://comments.gmane.org/gmane.comp.boot-loaders.u-boot/253414
->>
->>
->> What they say is not even true: arm-uboot is relocatable and AFAIR API is
-> used by *BSD as well
->
->> _______________________________________________
->> Grub-devel mailing list
->> Grub-devel@gnu.org
->> https://lists.gnu.org/mailman/listinfo/grub-devel
->>
->
->
-> --
-> Regards
-> Vladimir 'phcoder' Serbinenko
->
 >
 > _______________________________________________
 > Grub-devel mailing list
 > Grub-devel@gnu.org
 > https://lists.gnu.org/mailman/listinfo/grub-devel
 >
->
 
---001a114768d22dc9eb052dc0359e
+--001a11424060e8be2a052dc0ac9e
 Content-Type: text/html; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-<div dir=3D"ltr">well you pushed the uboot relocation patch on Feb=C2=A027 =
-and the uboot-efi patch was sent on Feb 26 :D :D :D</div><div class=3D"gmai=
-l_extra"><br><div class=3D"gmail_quote">On Thu, Mar 10, 2016 at 9:29 PM, Vl=
-adimir &#39;phcoder&#39; Serbinenko <span dir=3D"ltr">&lt;<a href=3D"mailto=
-:phcoder@gmail.com" target=3D"_blank">phcoder@gmail.com</a>&gt;</span> wrot=
-e:<br><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-l=
-eft:1px #ccc solid;padding-left:1ex"><span class=3D""><br><br>On Wednesday,=
- March 2, 2016, Andrei Borzenkov &lt;<a href=3D"mailto:arvidjaar@gmail.com"=
- target=3D"_blank">arvidjaar@gmail.com</a>&gt; wrote:<br><blockquote class=
-=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padd=
-ing-left:1ex">Interesting idea. It seems to be actually used by openSUSE AR=
-M maintainers.<br>
+<br><br><div class=3D"gmail_quote"><div dir=3D"ltr">Le jeu. 3 mars 2016 19:=
+17, Andrei Borzenkov &lt;<a href=3D"mailto:arvidjaar@gmail.com">arvidjaar@g=
+mail.com</a>&gt; a =C3=A9crit=C2=A0:<br></div><blockquote class=3D"gmail_qu=
+ote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex=
+">03.03.2016 10:33, Michael Chang =D0=BF=D0=B8=D1=88=D0=B5=D1=82:<br>
+&gt; The kernel bzImage payload length appears to be incorrectly minus by 4=
+ when<br>
+&gt; trying to grub_file_offset_open for the uncompressed vmlinux image. If=
+ gzip<br>
+&gt; used as compressor it will lead to the file-&gt;size read from offset =
+of crc32<br>
+&gt; instead of the uncompressed image size.<br>
+&gt;<br>
+&gt; [1]<br>
+&gt; <a href=3D"http://www.onicos.com/staff/iz/formats/gzip.html" rel=3D"no=
+referrer" target=3D"_blank">http://www.onicos.com/staff/iz/formats/gzip.htm=
+l</a><br>
+&gt; ---<br>
+&gt;=C2=A0 grub-core/loader/i386/xen_file.c | 4 ++--<br>
+&gt;=C2=A0 1 file changed, 2 insertions(+), 2 deletions(-)<br>
+&gt;<br>
+&gt; diff --git a/grub-core/loader/i386/xen_file.c b/grub-core/loader/i386/=
+xen_file.c<br>
+&gt; index 5836218..37f9ad8 100644<br>
+&gt; --- a/grub-core/loader/i386/xen_file.c<br>
+&gt; +++ b/grub-core/loader/i386/xen_file.c<br>
+&gt; @@ -55,11 +55,11 @@ grub_xen_file (grub_file_t file)<br>
+&gt;=C2=A0 =C2=A0 grub_dprintf (&quot;xen&quot;, &quot;found bzimage payloa=
+d 0x%llx-0x%llx\n&quot;,<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0(unsigned long l=
+ong) (lh.setup_sects + 1) * 512<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0+ lh.payload_off=
+set,<br>
+&gt; -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0(unsigned long long) =
+lh.payload_length - 4);<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0(unsigned long long) =
+lh.payload_length);<br>
+&gt;<br>
+&gt;=C2=A0 =C2=A0 off_file =3D grub_file_offset_open (file, (lh.setup_sects=
+ + 1) * 512<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0+ lh.payload_offset,=
 <br>
-<a href=3D"http://comments.gmane.org/gmane.comp.boot-loaders.u-boot/253414"=
- target=3D"_blank">http://comments.gmane.org/gmane.comp.boot-loaders.u-boot=
-/253414</a><br>
+&gt; -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
+ =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0lh.payload_length - 4);<br=
+>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
+ =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0lh.payload_length);<br>
+&gt;=C2=A0 =C2=A0 if (!off_file)<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 goto fail;<br>
+&gt;<br>
+&gt;<br>
+Looks strange indeed. I wonder what was original intention, code looked<br>
+this way from the very beginning. May be it is required with some other<br>
+format?<br></blockquote></div><div>I don&#39;t remember and I haven&#39;t k=
+ept the image I originally used for this. So I can&#39;t check if this does=
+n&#39;t break anything. But it looks like it fixes stuff, so I&#39;m going =
+to commit it</div><div class=3D"gmail_quote"><blockquote class=3D"gmail_quo=
+te" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex"=
+>
 <br>
-<br></blockquote></span><div>What they say is not even true: arm-uboot is r=
-elocatable and AFAIR API is used by *BSD as well=C2=A0</div><div class=3D"H=
-OEnZb"><div class=3D"h5"><blockquote class=3D"gmail_quote" style=3D"margin:=
-0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">
 _______________________________________________<br>
 Grub-devel mailing list<br>
-<a>Grub-devel@gnu.org</a><br>
-<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" target=3D"_bl=
-ank">https://lists.gnu.org/mailman/listinfo/grub-devel</a><br>
-</blockquote><br><br></div></div><span class=3D"HOEnZb"><font color=3D"#888=
-888">-- <br>Regards<br>Vladimir &#39;phcoder&#39; Serbinenko<br><br>
-</font></span><br>_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br>
+<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank">Grub-devel@gnu.org<=
+/a><br>
 <a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
 rrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/grub-devel</=
 a><br>
-<br></blockquote></div><br></div>
+</blockquote></div>
 
---001a114768d22dc9eb052dc0359e--
+--001a11424060e8be2a052dc0ac9e--
 
