@@ -1,49 +1,48 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aeNao-0007qL-Ed
-	for mharc-grub-devel@gnu.org; Fri, 11 Mar 2016 08:59:02 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:50203)
+	id 1aeNap-0007s7-Ji
+	for mharc-grub-devel@gnu.org; Fri, 11 Mar 2016 08:59:03 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:46181)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1aeN9I-0005w1-Am
-	for grub-devel@gnu.org; Fri, 11 Mar 2016 08:30:40 -0500
+	(envelope-from <daniel.kiper@oracle.com>) id 1aeMtg-0007m9-0Q
+	for grub-devel@gnu.org; Fri, 11 Mar 2016 08:14:29 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1aeN9F-0001Ch-Jm
-	for grub-devel@gnu.org; Fri, 11 Mar 2016 08:30:36 -0500
-Received: from userp1040.oracle.com ([156.151.31.81]:31697)
+	(envelope-from <daniel.kiper@oracle.com>) id 1aeMtc-0004JN-0M
+	for grub-devel@gnu.org; Fri, 11 Mar 2016 08:14:27 -0500
+Received: from aserp1040.oracle.com ([141.146.126.69]:51135)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1aeN9F-0001CN-12
-	for grub-devel@gnu.org; Fri, 11 Mar 2016 08:30:33 -0500
-Received: from aserv0022.oracle.com (aserv0022.oracle.com [141.146.126.234])
-	by userp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
-	ESMTP id u2BDULQC018841
+	(envelope-from <daniel.kiper@oracle.com>) id 1aeMtb-0004JA-QB
+	for grub-devel@gnu.org; Fri, 11 Mar 2016 08:14:23 -0500
+Received: from aserv0021.oracle.com (aserv0021.oracle.com [141.146.126.233])
+	by aserp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
+	ESMTP id u2BDEApE003199
 	(version=TLSv1 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK);
-	Fri, 11 Mar 2016 13:30:21 GMT
-Received: from userv0121.oracle.com (userv0121.oracle.com [156.151.31.72])
-	by aserv0022.oracle.com (8.13.8/8.13.8) with ESMTP id u2BDUKFc007688
+	Fri, 11 Mar 2016 13:14:11 GMT
+Received: from aserv0122.oracle.com (aserv0122.oracle.com [141.146.126.236])
+	by aserv0021.oracle.com (8.13.8/8.13.8) with ESMTP id u2BDEAfl019251
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=FAIL);
-	Fri, 11 Mar 2016 13:30:21 GMT
-Received: from abhmp0016.oracle.com (abhmp0016.oracle.com [141.146.116.22])
-	by userv0121.oracle.com (8.13.8/8.13.8) with ESMTP id u2BDUHct011516;
-	Fri, 11 Mar 2016 13:30:17 GMT
+	Fri, 11 Mar 2016 13:14:10 GMT
+Received: from abhmp0017.oracle.com (abhmp0017.oracle.com [141.146.116.23])
+	by aserv0122.oracle.com (8.13.8/8.13.8) with ESMTP id u2BDE70b030761;
+	Fri, 11 Mar 2016 13:14:08 GMT
 Received: from olila.local.net-space.pl (/10.175.176.247)
 	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Fri, 11 Mar 2016 05:30:17 -0800
-Date: Fri, 11 Mar 2016 14:30:10 +0100
+	with ESMTP ; Fri, 11 Mar 2016 05:14:07 -0800
+Date: Fri, 11 Mar 2016 14:14:00 +0100
 From: Daniel Kiper <daniel.kiper@oracle.com>
 To: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Subject: Re: [GRUB2 PATCH v3 3/4] multiboot2: Do not pass memory maps to
-	image if EFI boot services are enabled
-Message-ID: <20160311133010.GA3500@olila.local.net-space.pl>
+Subject: Re: [GRUB2 PATCH v3 0/4] multiboot2: Add two extensions
+Message-ID: <20160311131400.GX3500@olila.local.net-space.pl>
 References: <1456937500-7855-1-git-send-email-daniel.kiper@oracle.com>
-	<1456937500-7855-4-git-send-email-daniel.kiper@oracle.com>
-	<CAEaD8JNNQS-AgTAu=ZBVKnSRtr8TfA3Rymauhn6DktQu5XUX6g@mail.gmail.com>
+	<20160309104838.GK3500@olila.local.net-space.pl>
+	<CAEaD8JP3A=-f_kZtSaWxoKeFTcAYNrprkwRPviMEyXan+Ne81g@mail.gmail.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <CAEaD8JNNQS-AgTAu=ZBVKnSRtr8TfA3Rymauhn6DktQu5XUX6g@mail.gmail.com>
+In-Reply-To: <CAEaD8JP3A=-f_kZtSaWxoKeFTcAYNrprkwRPviMEyXan+Ne81g@mail.gmail.com>
 User-Agent: Mutt/1.5.21 (2010-09-15)
-X-Source-IP: aserv0022.oracle.com [141.146.126.234]
+X-Source-IP: aserv0021.oracle.com [141.146.126.233]
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
-X-Received-From: 156.151.31.81
+X-Received-From: 141.146.126.69
 X-Mailman-Approved-At: Fri, 11 Mar 2016 08:59:01 -0500
 Cc: "jgross@suse.com" <jgross@suse.com>,
 	"grub-devel@gnu.org" <grub-devel@gnu.org>,
@@ -75,24 +74,45 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 11 Mar 2016 13:30:40 -0000
+X-List-Received-Date: Fri, 11 Mar 2016 13:14:29 -0000
 
-On Thu, Mar 10, 2016 at 09:28:25PM +0100, Vladimir 'phcoder' Serbinenko wrote:
-> On Wednesday, March 2, 2016, Daniel Kiper <daniel.kiper@oracle.com> wrote:
+On Fri, Mar 11, 2016 at 01:27:32PM +0100, Vladimir 'phcoder' Serbinenko wrote:
+> On Wednesday, March 9, 2016, Daniel Kiper <daniel.kiper@oracle.com> wrote:
 >
-> > Do not pass memory maps to image if it asked for EFI boot services.
-> > Main reason for not providing maps is because they will likely be
-> > invalid. We do a few allocations after filling them, e.g. for relocator
-> > needs. Usually we do not care as we would already finish boot services.
-> > If we keep boot services then it is easier to not provide maps. However,
-> > if image needs memory maps and they are not provided by bootloader then
-> > it should get them itself just before ExitBootServices() call.
+> > On Wed, Mar 02, 2016 at 05:51:36PM +0100, Daniel Kiper wrote:
+> > > Hi,
+> > >
+> > > This patch series:
+> > >   - enables EFI boot services usage in loaded images
+> > >     by multiboot2 protocol,
+> > >   - add support for multiboot2 protocol compatible
+> > >     relocatable images.
+> > >
+> > > Earlier versions of this patch series are extensively tested
+> > > and used internally at least in Oracle. It should be mentioned
+> > > that this release does not change any functionality introduced
+> > > by earlier releases. It just takes into account comments posted
+> > > by various people.
+> > >
+> > > Hmmm... Ugh... Cough... Is it possible to get this stuff
+> > > into 2.02 train?
 > >
-> Patch gets too cluttered. Can you provide 2 variants: normal (for commit)
-> and with ignoring whitespaces (for review)
+> > Andrei, Vladimir, ping?
+> >
+> They look reasonable for 2.02. Strictly speaking they're features but code
 
-Sure thing! I will prepare whole updated patch series next week.
-I hope that it is OK for you.
+Great! Thanks a lot!
+
+> is well isolated and the alternative is painful. I answered the individual
+> mails with review.
+
+I have some questions which I send you shortly.
+
+> Is there a followup with updating multiboot2 docs?
+
+Do you want to have updated docs in 2.02?
+
+By the way, where is multiboot2 doc file, which I should update, in git tree?
 
 Daniel
 
