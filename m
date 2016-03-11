@@ -1,74 +1,58 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aeNar-0007wl-Qk
-	for mharc-grub-devel@gnu.org; Fri, 11 Mar 2016 08:59:05 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:35814)
+	id 1aePIM-0005i8-N0
+	for mharc-grub-devel@gnu.org; Fri, 11 Mar 2016 10:48:06 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:38439)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1aeMAI-0007Ed-GF
-	for grub-devel@gnu.org; Fri, 11 Mar 2016 07:27:39 -0500
+	(envelope-from <phcoder@gmail.com>) id 1aePIF-0005fS-Bv
+	for grub-devel@gnu.org; Fri, 11 Mar 2016 10:48:04 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1aeMAH-0006YY-Gr
-	for grub-devel@gnu.org; Fri, 11 Mar 2016 07:27:34 -0500
-Received: from mail-wm0-x242.google.com ([2a00:1450:400c:c09::242]:35777)
+	(envelope-from <phcoder@gmail.com>) id 1aePIE-0005VA-8o
+	for grub-devel@gnu.org; Fri, 11 Mar 2016 10:47:59 -0500
+Received: from mail-wm0-x22b.google.com ([2a00:1450:400c:c09::22b]:34298)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1aeMAH-0006YS-6F
-	for grub-devel@gnu.org; Fri, 11 Mar 2016 07:27:33 -0500
-Received: by mail-wm0-x242.google.com with SMTP id n205so2140290wmf.2
-	for <grub-devel@gnu.org>; Fri, 11 Mar 2016 04:27:33 -0800 (PST)
+	(envelope-from <phcoder@gmail.com>) id 1aePIE-0005Ud-0t
+	for grub-devel@gnu.org; Fri, 11 Mar 2016 10:47:58 -0500
+Received: by mail-wm0-x22b.google.com with SMTP id p65so23207796wmp.1
+	for <grub-devel@gnu.org>; Fri, 11 Mar 2016 07:47:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:cc; bh=qCVsl6RThOsyxkvWhzyPZiaf3Sv3LPsUHBR5/k2WvpY=;
-	b=rOpKwDaWxThbWsYOzqtXr6bP1u7XusCdr7cgrIK6PYv4KgiMDPwZSv5DwdNEn3jO/L
-	QSY1tHO7+kkTUEa7UtJHUZ/tCD/DlALsWdxtMxn48D8rqFZ08OWHeBN4p3s4uzgQZCEv
-	tyZjsJmh7fUhBUn8OdYoD4AaXeZq3nTrlXDMLeUL6C6t/EhZqFNWkU+p7kF1uA4+YHmK
-	+E3oMrk1am/tYTkZP35eStZQpt6uh5QPPZeunJmJlDOoXGYrAWgBz1lP6kXzmuA3K2SW
-	MLBZYrAiT+Rnkzk65bBN7tGNHVH4xb30TWiQ+X2boDcS67xUjYEGoDbt6CZl1e2qrAT5
-	PRdQ==
+	:cc; bh=7BWNoQt8tIQZdizbXDfMZ7ETc/71SIcxRsOCyg6Ihic=;
+	b=1ALzE08JvVmYCKonTuR6XMnQVo32M9M32oMT0DIv/2xPmYdLlIYbTitq4TQyTWEFPp
+	71guZ/mAoLvlf5JAvXDuRKSp8IivNPesKs5jaOb0E+G1MpocmVNeeuSZxQ9xGo6NaQ7k
+	KclrzEDIi3dwryHYGaqthDm6hLOCKnrUX99xaPi3nNSDhHyqsL44KdZjLJYMLFTwpIed
+	TyPfLHrm64lrackcimMxMYEWpNY5YxY9I+F8USHAdGM8+oJ96t0Dmt+RVPAl/uGNBJxn
+	2FPXAD2a4rS40fshGycuUWzpk4+trABPYmMhWeRxvF/v6tHPh9Ct0emxpq24J1Vz+2wo
+	qi1g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20130820;
 	h=x-gm-message-state:mime-version:in-reply-to:references:date
 	:message-id:subject:from:to:cc;
-	bh=qCVsl6RThOsyxkvWhzyPZiaf3Sv3LPsUHBR5/k2WvpY=;
-	b=ZAI3RFiM1GmHv1uBUSJUnHG3sZqGfW0nl1yNI3Nbt5rd/hTzxjbfyMwTZK2fvYn9kB
-	iO1hj0La2h1UgS6u2G+OwpOt455zU4mf8MinRwISJQqu+67y2Oio2fg2xu3QahCzdBtV
-	v+5CT+7uYowYXMWs8fypeEjCrO3Y6BBisi9dg5a4RJ+2qc/jLawvlv3jQ/HzV3x6nYCF
-	3e8bTGso6SCeAL5Qg6zgPTpqRg4mSH9vnxN+mygtIfAht3KDaBEm8qEcgK78FM3B7Squ
-	k7eyW/EApA4fe2V4lQFp5+2f6ju5kgI7yIsD5+muWNVJ52sOQsfFIcaCQzGCrFwao9r1
-	j64w==
-X-Gm-Message-State: AD7BkJIvpy9TDf4Pr7SU8y9gKp4JZREtyLnpf04GQigLmwtEicg/JGr1/BgdvikE5PlVMqd9QAP+Ic02bpPYVg==
+	bh=7BWNoQt8tIQZdizbXDfMZ7ETc/71SIcxRsOCyg6Ihic=;
+	b=M6U9LlUo198KDKmeXF+b50S3Wwh7ehRfXKSvakzKOrpoLsYmS/H7hoyfhvoQx2EC1j
+	BMTfHLPnNUyGEcqXa9pEMRUvSX9aL36XRqgpeV/fB15uw/u1TdKO4RjyJLidjNckwM37
+	fwXw1VyVKSjNFGN/z+FKyyF/u8fxGPsWISk66Mw2QRPCDOiWUEt7mX2B9CD4uXNOd015
+	JqDpS0jm681rxF8Ek/TOiq5S2IEeDCu9+i+pSwavzwDT2mGf48MR57hEFuJ2jYSsMZ5m
+	4Ab3LiLBMpVDo/kCuegKcGKea6ZEOjwPKS6uTpI9LOOKtd65BolSyuVROyZCee2hvBoi
+	/w+Q==
+X-Gm-Message-State: AD7BkJJgxII+SOz+9Xl3id1x1oStnYaFcdaXMU9HMpJD42ZPeAvPjZc8NhA9kijtrIg9+/F1TYrJx+xUFuVUKw==
 MIME-Version: 1.0
-X-Received: by 10.194.60.20 with SMTP id d20mr10468773wjr.109.1457699252398;
-	Fri, 11 Mar 2016 04:27:32 -0800 (PST)
-Received: by 10.28.22.211 with HTTP; Fri, 11 Mar 2016 04:27:32 -0800 (PST)
-In-Reply-To: <20160309104838.GK3500@olila.local.net-space.pl>
-References: <1456937500-7855-1-git-send-email-daniel.kiper@oracle.com>
-	<20160309104838.GK3500@olila.local.net-space.pl>
-Date: Fri, 11 Mar 2016 13:27:32 +0100
-Message-ID: <CAEaD8JP3A=-f_kZtSaWxoKeFTcAYNrprkwRPviMEyXan+Ne81g@mail.gmail.com>
-Subject: Re: [GRUB2 PATCH v3 0/4] multiboot2: Add two extensions
+X-Received: by 10.194.121.136 with SMTP id lk8mr11489691wjb.92.1457711277260; 
+	Fri, 11 Mar 2016 07:47:57 -0800 (PST)
+Received: by 10.28.22.211 with HTTP; Fri, 11 Mar 2016 07:47:57 -0800 (PST)
+In-Reply-To: <20160309105243.GM3500@olila.local.net-space.pl>
+References: <56D84E75.8000405@suse.com>
+	<20160309105243.GM3500@olila.local.net-space.pl>
+Date: Fri, 11 Mar 2016 16:47:57 +0100
+Message-ID: <CAEaD8JNjQkBObD4Nk39=M6=oFYc=wusW4F1nqYrxaCLHK0hD9Q@mail.gmail.com>
+Subject: Re: Bugs and tasks for 2.02[~rc1]
 From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
 To: Daniel Kiper <daniel.kiper@oracle.com>
-Content-Type: multipart/alternative; boundary=047d7b86c8da20f122052dc50eca
+Content-Type: multipart/alternative; boundary=089e01227f42ddca95052dc7da16
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2a00:1450:400c:c09::242
-X-Mailman-Approved-At: Fri, 11 Mar 2016 08:59:01 -0500
-Cc: "jgross@suse.com" <jgross@suse.com>,
-	"grub-devel@gnu.org" <grub-devel@gnu.org>,
-	"eric.snowberg@oracle.com" <eric.snowberg@oracle.com>,
+X-Received-From: 2a00:1450:400c:c09::22b
+Cc: Juergen Gross <jgross@suse.com>,
 	"arvidjaar@gmail.com" <arvidjaar@gmail.com>,
-	"andrew.cooper3@citrix.com" <andrew.cooper3@citrix.com>,
-	"cardoe@cardoe.com" <cardoe@cardoe.com>,
-	"pgnet.dev@gmail.com" <pgnet.dev@gmail.com>,
-	"roy.franz@linaro.org" <roy.franz@linaro.org>,
-	"ning.sun@intel.com" <ning.sun@intel.com>,
-	"david.vrabel@citrix.com" <david.vrabel@citrix.com>,
-	"jbeulich@suse.com" <jbeulich@suse.com>,
-	"stefano.stabellini@eu.citrix.com" <stefano.stabellini@eu.citrix.com>,
-	"xen-devel@lists.xenproject.org" <xen-devel@lists.xenproject.org>,
-	"qiaowei.ren@intel.com" <qiaowei.ren@intel.com>,
-	"richard.l.maliszewski@intel.com" <richard.l.maliszewski@intel.com>,
-	"gang.wei@intel.com" <gang.wei@intel.com>,
-	"fu.wei@linaro.org" <fu.wei@linaro.org>,
-	"seth.goldberg@oracle.com" <seth.goldberg@oracle.com>
+	The development of GNU GRUB <grub-devel@gnu.org>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -81,36 +65,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 11 Mar 2016 12:27:39 -0000
+X-List-Received-Date: Fri, 11 Mar 2016 15:48:05 -0000
 
---047d7b86c8da20f122052dc50eca
+--089e01227f42ddca95052dc7da16
 Content-Type: text/plain; charset=UTF-8
 
 On Wednesday, March 9, 2016, Daniel Kiper <daniel.kiper@oracle.com> wrote:
 
-> On Wed, Mar 02, 2016 at 05:51:36PM +0100, Daniel Kiper wrote:
-> > Hi,
+> On Thu, Mar 03, 2016 at 03:47:17PM +0100, Juergen Gross wrote:
+> > Hi Vladimir,
 > >
-> > This patch series:
-> >   - enables EFI boot services usage in loaded images
-> >     by multiboot2 protocol,
-> >   - add support for multiboot2 protocol compatible
-> >     relocatable images.
-> >
-> > Earlier versions of this patch series are extensively tested
-> > and used internally at least in Oracle. It should be mentioned
-> > that this release does not change any functionality introduced
-> > by earlier releases. It just takes into account comments posted
-> > by various people.
-> >
-> > Hmmm... Ugh... Cough... Is it possible to get this stuff
-> > into 2.02 train?
+> > would it be possible to get "grub-xen: support booting huge pv-domains"
+> > (http://lists.gnu.org/archive/html/grub-devel/2016-03/msg00071.html)
+> > patch series into grub2 2.02?
 >
-> Andrei, Vladimir, ping?
+> Andrei, Vladimir, what do you think about that?
 >
-They look reasonable for 2.02. Strictly speaking they're features but code
-is well isolated and the alternative is painful. I answered the individual
-mails with review. Is there a followup with updating multiboot2 docs?
+Can you help us estimate the impact of those changes? What is the current
+limit and what is the new limit? How common are the configurations between
+old and new limit?
 
 >
 > Daniel
@@ -121,42 +94,33 @@ mails with review. Is there a followup with updating multiboot2 docs?
 Regards
 Vladimir 'phcoder' Serbinenko
 
---047d7b86c8da20f122052dc50eca
+--089e01227f42ddca95052dc7da16
 Content-Type: text/html; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
 <br><br>On Wednesday, March 9, 2016, Daniel Kiper &lt;<a href=3D"mailto:dan=
 iel.kiper@oracle.com">daniel.kiper@oracle.com</a>&gt; wrote:<br><blockquote=
  class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc soli=
-d;padding-left:1ex">On Wed, Mar 02, 2016 at 05:51:36PM +0100, Daniel Kiper =
-wrote:<br>
-&gt; Hi,<br>
+d;padding-left:1ex">On Thu, Mar 03, 2016 at 03:47:17PM +0100, Juergen Gross=
+ wrote:<br>
+&gt; Hi Vladimir,<br>
 &gt;<br>
-&gt; This patch series:<br>
-&gt;=C2=A0 =C2=A0- enables EFI boot services usage in loaded images<br>
-&gt;=C2=A0 =C2=A0 =C2=A0by multiboot2 protocol,<br>
-&gt;=C2=A0 =C2=A0- add support for multiboot2 protocol compatible<br>
-&gt;=C2=A0 =C2=A0 =C2=A0relocatable images.<br>
-&gt;<br>
-&gt; Earlier versions of this patch series are extensively tested<br>
-&gt; and used internally at least in Oracle. It should be mentioned<br>
-&gt; that this release does not change any functionality introduced<br>
-&gt; by earlier releases. It just takes into account comments posted<br>
-&gt; by various people.<br>
-&gt;<br>
-&gt; Hmmm... Ugh... Cough... Is it possible to get this stuff<br>
-&gt; into 2.02 train?<br>
+&gt; would it be possible to get &quot;grub-xen: support booting huge pv-do=
+mains&quot;<br>
+&gt; (<a href=3D"http://lists.gnu.org/archive/html/grub-devel/2016-03/msg00=
+071.html" target=3D"_blank">http://lists.gnu.org/archive/html/grub-devel/20=
+16-03/msg00071.html</a>)<br>
+&gt; patch series into grub2 2.02?<br>
 <br>
-Andrei, Vladimir, ping?<br></blockquote><div>They look reasonable for 2.02.=
- Strictly speaking they&#39;re features but code is well isolated and the a=
-lternative is painful. I answered the individual mails with review. Is ther=
-e a followup with updating multiboot2 docs?=C2=A0</div><blockquote class=3D=
-"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding=
--left:1ex">
+Andrei, Vladimir, what do you think about that?<br></blockquote><div>Can yo=
+u help us estimate the impact of those changes? What is the current limit a=
+nd what is the new limit? How common are the configurations between old and=
+ new limit?=C2=A0</div><blockquote class=3D"gmail_quote" style=3D"margin:0 =
+0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">
 <br>
 Daniel<br>
 </blockquote><br><br>-- <br>Regards<br>Vladimir &#39;phcoder&#39; Serbinenk=
 o<br><br>
 
---047d7b86c8da20f122052dc50eca--
+--089e01227f42ddca95052dc7da16--
 
