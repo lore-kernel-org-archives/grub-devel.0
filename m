@@ -1,54 +1,55 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aeQkv-0003lB-09
-	for mharc-grub-devel@gnu.org; Fri, 11 Mar 2016 12:21:41 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:38176)
+	id 1aeQmc-0004Dj-Et
+	for mharc-grub-devel@gnu.org; Fri, 11 Mar 2016 12:23:26 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:38727)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1aeQkq-0003kC-US
-	for grub-devel@gnu.org; Fri, 11 Mar 2016 12:21:39 -0500
+	(envelope-from <phcoder@gmail.com>) id 1aeQma-0004DE-7z
+	for grub-devel@gnu.org; Fri, 11 Mar 2016 12:23:25 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1aeQkp-0002PX-2P
-	for grub-devel@gnu.org; Fri, 11 Mar 2016 12:21:36 -0500
-Received: from mail-wm0-x232.google.com ([2a00:1450:400c:c09::232]:37380)
+	(envelope-from <phcoder@gmail.com>) id 1aeQmY-0003G0-St
+	for grub-devel@gnu.org; Fri, 11 Mar 2016 12:23:24 -0500
+Received: from mail-wm0-x22a.google.com ([2a00:1450:400c:c09::22a]:35902)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1aeQko-0002Om-Mv
-	for grub-devel@gnu.org; Fri, 11 Mar 2016 12:21:34 -0500
-Received: by mail-wm0-x232.google.com with SMTP id p65so26178690wmp.0
-	for <grub-devel@gnu.org>; Fri, 11 Mar 2016 09:21:34 -0800 (PST)
+	(envelope-from <phcoder@gmail.com>) id 1aeQmY-0003Fn-Hu
+	for grub-devel@gnu.org; Fri, 11 Mar 2016 12:23:22 -0500
+Received: by mail-wm0-x22a.google.com with SMTP id n186so27941501wmn.1
+	for <grub-devel@gnu.org>; Fri, 11 Mar 2016 09:23:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:date:message-id:subject:from:to:cc;
-	bh=rYnf3C40Ipasx9HDCNh8fvwg4iG8paD4vubvKN3Aw1s=;
-	b=ZFfFymIiXj1h/0T2zov8G3eNf5rE9cUC545G6JrBUnW9wW/4jzgelCGYjJmxd4EGag
-	FdUZK94qiZ+RHT5NA4xfOSPwr0X/gfHtk9gUXGa1kaSKMbVOp6qMtPwV8Mdb4hWLCb9C
-	nup2wM/sLA2nN/7sXxlv+EhWsViwVb2f9z4qj7ZeyYCv56HFnImd3Hv9gYZIRcKisCLg
-	ziQXDt2t6bNxwLkJX+X94AD1RUyGRUyxxrPkWv/VqBFezuvXf1luCnFgUHpVQ0VtRFJr
-	h20msSKFyzaDa7UogETEm3XUFIiK3A2P9Xc1AcuIiaDN31nTT1kSIYkWd/H1pS9pmOxv
-	/vNA==
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:cc; bh=uhYVQ2urTmCssy0bEiiw2YSQfCEw78z+y1x6AvyE86g=;
+	b=EbcolWQTt9WDnQFriu/sA2HaqJa8LaVP7wdI8C0T0buzRh1hhPK/WiOt2aDzeP5ArE
+	2oDQEcB0BRkXy4av9FCHusH6vMNsU5w3dRGpeQxPaLETcZUxi4DCC/rzZfvo08gBnHA1
+	GWcynBiIwotfbeyMbcsLjiUnj+mv+A5L4z9hN18jYU7k3y92FiceUTwoC/GMgPN+kHHE
+	pVYoXGPZLFxMKSRvdlPw10GTNut3Mi/s3DR4meKtx+mfnz91BzszfylnvZ5lifKo6j11
+	tHEb659/pdArKqAAAIcxi1Dea9ZONImGw2dFCa1aAF3+xFmoHm+37ZkSa50z0znFHEXI
+	zuaA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20130820;
-	h=x-gm-message-state:mime-version:date:message-id:subject:from:to:cc;
-	bh=rYnf3C40Ipasx9HDCNh8fvwg4iG8paD4vubvKN3Aw1s=;
-	b=iuHeRacmxSPakLpAgtTX8rmgkuNA4Bfgwjl0zyW9v2ADbAjQpVI3iUR2PscXXOBMhJ
-	Qp52yLlZlfC1Z5bCCAZ17BHTCadVMIGED2Ybvd0RO+DuKAcssUmvfy+KXtzWFoCBSwzZ
-	GRUPt9OIGcyUqqjtqqr8v8BSZdx2MonlYIhm61Etgbm7gN1LXAvo6www26pmUsiBAfvt
-	BjurngfJ0B1p0bfjKHxPs4tnilYJkpfih7nG2lhKqAKGrVCP0opVERg7wkTgyUy1qoVB
-	GIHeyENlAA/eH/ZTxsk3cd3XCyo486EJyPpvKBO1ASmyuIITgsCvZv1o3tvkIYWjdAg+
-	MFlQ==
-X-Gm-Message-State: AD7BkJJSHzYmO8CSAaFu4zV59BQXcy2qNUDCeVwCtkBn6AF/NS0WYKpSPtCEU1kZo0Ct33grxc4D2KTL0YiWtQ==
+	h=x-gm-message-state:mime-version:in-reply-to:references:date
+	:message-id:subject:from:to:cc;
+	bh=uhYVQ2urTmCssy0bEiiw2YSQfCEw78z+y1x6AvyE86g=;
+	b=G3V5rrxy0SC1W8X0+cuiev5FV6pwr0B9k+omZao6/RJ9TB4Cxm/5euq1Xg4vKEnVk8
+	cwvl8ymGy2b6uyPVd8CFrmBMFQYMt+hHIm5n5xl1BQYKJZBH38gBB90DC6V+69tlfj5Y
+	JW3s906V/Zmab+HAktGYtN6r03WikV+oSgAO5IHXrlJsaPeskT4jAzuXTOfp+KaHUkAd
+	UClhSbcUDDOnszgp+sHVBulCBghoA2Hw3F8dzo6heCRPGtQdLtoUtOeuPsSbqQWMrBNH
+	SAYrIiaW/TQxmXdBZROsSLbnivUN/DlawW9E30GB41vJyhRmpxfNIiaFGLieW9XsgiOv
+	/Osg==
+X-Gm-Message-State: AD7BkJJzVTyI6Op2kPsiRYkp1dHl1pTvBWkUxSfiLmmwkVCMcxCawGJyLdT7wc+QUEdAoPQhwkhl/aVPtLzkmQ==
 MIME-Version: 1.0
-X-Received: by 10.28.93.79 with SMTP id r76mr4272550wmb.32.1457716869000; Fri,
-	11 Mar 2016 09:21:09 -0800 (PST)
-Received: by 10.28.22.211 with HTTP; Fri, 11 Mar 2016 09:21:08 -0800 (PST)
-Date: Fri, 11 Mar 2016 18:21:08 +0100
-Message-ID: <CAEaD8JPZ56kqZ+_=aaZFSZ=cyK2PJikud-dT9Kn+o_DV+BEHKw@mail.gmail.com>
-Subject: Fedora patches [was Re: Bugs and tasks for 2.02[~rc1]]
+X-Received: by 10.28.45.132 with SMTP id t126mr3952873wmt.86.1457717001944;
+	Fri, 11 Mar 2016 09:23:21 -0800 (PST)
+Received: by 10.28.22.211 with HTTP; Fri, 11 Mar 2016 09:23:21 -0800 (PST)
+In-Reply-To: <1457713715-31708-1-git-send-email-jbacik@fb.com>
+References: <1457713715-31708-1-git-send-email-jbacik@fb.com>
+Date: Fri, 11 Mar 2016 18:23:21 +0100
+Message-ID: <CAEaD8JN_vuGx6oz8+5Mch-GvXw4tTPYTU2zz9mhdZ1CZhnQ5Dw@mail.gmail.com>
+Subject: Re: [PATCH 1/3] push/pop errno in initrd read file path
 From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-To: Peter Jones <pjones@redhat.com>
-Content-Type: multipart/alternative; boundary=001a1145b40c28f7f7052dc928e8
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: multipart/alternative; boundary=001a1142283215876c052dc93094
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2a00:1450:400c:c09::232
-Cc: Andrey Borzenkov <arvidjaar@gmail.com>,
-	The development of GRUB 2 <grub-devel@gnu.org>,
-	Colin Watson <cjwatson@debian.org>
+X-Received-From: 2a00:1450:400c:c09::22a
+Cc: "kernel-team@fb.com" <kernel-team@fb.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -61,273 +62,148 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 11 Mar 2016 17:21:39 -0000
+X-List-Received-Date: Fri, 11 Mar 2016 17:23:25 -0000
 
---001a1145b40c28f7f7052dc928e8
+--001a1142283215876c052dc93094
 Content-Type: text/plain; charset=UTF-8
 
-On Friday, March 4, 2016, Peter Jones <pjones@redhat.com> wrote:
+On Friday, March 11, 2016, Josef Bacik <jbacik@fb.com> wrote:
 
-> On Wed, Mar 02, 2016 at 03:01:03PM +0000, Vladimir 'phcoder' Serbinenko
-> wrote:
-> > Hello, all. I went through the list of bugs and created a shortlist of
-> bugs
-> > that need to be looked at for 2.02. I have marked them with
-> plan_release_id
-> > set to 2.02.
-> > Statistics: [1]
-> > Search (with loads of false positives unfortunately): [2]
-> > Not every bug there is a release blocker, for some of them it just would
-> be
-> > nice to know status before releasing. Some of them are probably already
-> > fixed.
-> >
-> > Additionally I created a category "Hardware specific" [3]. Bugs there are
-> > not release blockers but fixing them could benefit the release.
+> If you try to load an initrd from http and it errors out we will free the
+> initrd
+> context but continue on because net_tcp_socket_close() will reset the
+> grub_errno
+> as will grub_initrd_close().  So we'll lose the errno and return
+> GRUB_ERR_NONE
+> instead of the original error.  Add push/pulls to the appropriate places
+> so we
+> don't lose our errno.  Thanks,
 >
-> In the interest of fixing them up eventually, here's a chunk
-> of ones that look reasonably well-suited for upstream without much work
-> on them, which I've rebased against your master branch today.
->
-> https://github.com/vathpela/grub2-fedora/tree/for-upstream
->
-> Most of these are not critical for this release - really only 3 of them.
-> Here are some notes on each; I can send them individually to the list if
-> you think it's worthwhile.
->
-> There are only a couple that are "critical", and we really want in this
-> release:
->
-> bf4d216 Fix crash on http
-> 78b3509 Update to minilzo-2.08
-> eaa05aa Failed config now returns exit code (#1252311)
->
-Cherry-picked this one
+Close functions shouldn't do this. Can you fix them instead? Also please
+add [2.02] to the subjectwhen appropriate, like in this case.
 
 >
-> Then these are just generic network handling patches:
+> Signed-off-by: Josef Bacik <jbacik@fb.com <javascript:;>>
+> ---
+>  grub-core/loader/linux.c | 2 ++
+>  grub-core/net/http.c     | 2 ++
+>  2 files changed, 4 insertions(+)
 >
-> 836b528 DHCP client ID and UUID options added.
+> diff --git a/grub-core/loader/linux.c b/grub-core/loader/linux.c
+> index be6fa0f..bd61ca2 100644
+> --- a/grub-core/loader/linux.c
+> +++ b/grub-core/loader/linux.c
+> @@ -202,7 +202,9 @@ grub_initrd_init (int argc, char *argv[],
+>        initrd_ctx->components[i].file = grub_file_open (fname);
+>        if (!initrd_ctx->components[i].file)
+>         {
+> +         grub_error_push ();
+>           grub_initrd_close (initrd_ctx);
+> +         grub_error_pop ();
+>           return grub_errno;
+>         }
+>        initrd_ctx->nfiles++;
+> diff --git a/grub-core/net/http.c b/grub-core/net/http.c
+> index 4684f8b..0eeb2f6 100644
+> --- a/grub-core/net/http.c
+> +++ b/grub-core/net/http.c
+> @@ -406,7 +406,9 @@ http_establish (struct grub_file *file, grub_off_t
+> offset, int initial)
+>    err = grub_net_send_tcp_packet (data->sock, nb, 1);
+>    if (err)
+>      {
+> +      grub_error_push ();
+>        grub_net_tcp_close (data->sock, GRUB_NET_TCP_ABORT);
+> +      grub_error_pop ();
+>        return err;
+>      }
 >
-I didn't see it in for-upstream
-
-> eb1adf5 trim arp packets with abnormal size
->
- Didn't see it either but the last version I've seen just trims it at
-arbitrary size rather than checking size fields for sanity then, cutting at
-min (old_size, sum_of_all_size_fields) which is a proper solution. Can we
-get it cleaned up?
-
->
-> And these are hardware specific.  They're not critical, in the sense
-> that I can keep carrying them if you have any problems and we can work
-> it out for the /next/ release.
->
-> beee9fc Add vlan-tag support on IBM PPC machines
-> 93a6fae IBM client architecture (CAS) reboot support
->
-This patch is bad. See how it reallocates script in cas_reboot but never
-modifies caller variable. Caller may acccess freed space. More high-level
-problem: can machine get stuck in CAS reboot cycle? How would user request
-GRUB not to respect the settings and go to console or menu instead?
-
-> 297d32d for ppc, reset console display attr when clear screen
->
- Why is this hardware-specific? Sounds like we miss setting of terminal
-mode to non-highlighted somewhere. On no other terminal cls resets
-highlight status. This changes user-visible behaviour.
-
-> 0ca5375 Disable GRUB video support for IBM power machines
->
-> Are there IBM machines with display output or are they all servers? Can we
-be more fine-grained on disabling video?
-
-> 2f3c666 Add support for UEFI operating systems returned by os-prober
->
-I'm interested in this one but it's not in for-upstream.
-
-> 05f2dc3 Make efi machines load an env block from a variable
->
-
-
-
-> 1f1a695 Make "exit" take a return code.
->
-I think that making exit behave differently on EFI is a bad thing. Look at
-how ridicoulous code for single-casing halt has got. No other platform uses
-exit with code either.
-
+> --
+> 2.5.0
 >
 >
-> cb62c40 Mark po/exclude.pot as binary so git won't try to diff
-> nonprintables.
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org <javascript:;>
+> https://lists.gnu.org/mailman/listinfo/grub-devel
 >
-I don't see it in for-upstream
-
-> e0bb91a Fix bzr's ignore artificats in .gitignore
->
-This one looks generally good. I think Andrei's suggestion for split is
-reasonable but not absolutely required. Just tell me which way to commit
-it.
-
-> ecaecc9 Add some __unused__ where gcc 5.x is more picky about it.
->
-don't see it
-
-> e704140 Move bash completion script (#922997)
->
-Can we keep old directory in case of missing pkg-config?
-
-> bc5d351 Allow "fallback" to include entries by title, not just number.
->
-I share Andrei's concerns
-
-> 7401bf6 Honor a symlink when generating configuration by grub2-mkconfig
->
-Cherry-picked it.
-
-> 5212412 Fix bad test on GRUB_DISABLE_SUBMENU.
->
-Don't see it.
-
-> 73545c7 Add GRUB_DISABLE_UUID.
->
-Don't see it
 
 
 -- 
 Regards
 Vladimir 'phcoder' Serbinenko
 
---001a1145b40c28f7f7052dc928e8
+--001a1142283215876c052dc93094
 Content-Type: text/html; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-<br><br>On Friday, March 4, 2016, Peter Jones &lt;<a href=3D"mailto:pjones@=
-redhat.com">pjones@redhat.com</a>&gt; wrote:<br><blockquote class=3D"gmail_=
-quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1=
-ex">On Wed, Mar 02, 2016 at 03:01:03PM +0000, Vladimir &#39;phcoder&#39; Se=
-rbinenko wrote:<br>
-&gt; Hello, all. I went through the list of bugs and created a shortlist of=
- bugs<br>
-&gt; that need to be looked at for 2.02. I have marked them with plan_relea=
-se_id<br>
-&gt; set to 2.02.<br>
-&gt; Statistics: [1]<br>
-&gt; Search (with loads of false positives unfortunately): [2]<br>
-&gt; Not every bug there is a release blocker, for some of them it just wou=
-ld be<br>
-&gt; nice to know status before releasing. Some of them are probably alread=
-y<br>
-&gt; fixed.<br>
-&gt;<br>
-&gt; Additionally I created a category &quot;Hardware specific&quot; [3]. B=
-ugs there are<br>
-&gt; not release blockers but fixing them could benefit the release.<br>
+<br><br>On Friday, March 11, 2016, Josef Bacik &lt;<a href=3D"mailto:jbacik=
+@fb.com">jbacik@fb.com</a>&gt; wrote:<br><blockquote class=3D"gmail_quote" =
+style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">If =
+you try to load an initrd from http and it errors out we will free the init=
+rd<br>
+context but continue on because net_tcp_socket_close() will reset the grub_=
+errno<br>
+as will grub_initrd_close().=C2=A0 So we&#39;ll lose the errno and return G=
+RUB_ERR_NONE<br>
+instead of the original error.=C2=A0 Add push/pulls to the appropriate plac=
+es so we<br>
+don&#39;t lose our errno.=C2=A0 Thanks,<br></blockquote><div>Close function=
+s shouldn&#39;t do this. Can you fix them instead? Also please add [2.02] t=
+o the subjectwhen appropriate, like in this case.=C2=A0</div><blockquote cl=
+ass=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;p=
+adding-left:1ex">
 <br>
-In the interest of fixing them up eventually, here&#39;s a chunk<br>
-of ones that look reasonably well-suited for upstream without much work<br>
-on them, which I&#39;ve rebased against your master branch today.<br>
+Signed-off-by: Josef Bacik &lt;<a href=3D"javascript:;" onclick=3D"_e(event=
+, &#39;cvml&#39;, &#39;jbacik@fb.com&#39;)">jbacik@fb.com</a>&gt;<br>
+---<br>
+=C2=A0grub-core/loader/linux.c | 2 ++<br>
+=C2=A0grub-core/net/http.c=C2=A0 =C2=A0 =C2=A0| 2 ++<br>
+=C2=A02 files changed, 4 insertions(+)<br>
 <br>
-<a href=3D"https://github.com/vathpela/grub2-fedora/tree/for-upstream" targ=
-et=3D"_blank">https://github.com/vathpela/grub2-fedora/tree/for-upstream</a=
-><br>
+diff --git a/grub-core/loader/linux.c b/grub-core/loader/linux.c<br>
+index be6fa0f..bd61ca2 100644<br>
+--- a/grub-core/loader/linux.c<br>
++++ b/grub-core/loader/linux.c<br>
+@@ -202,7 +202,9 @@ grub_initrd_init (int argc, char *argv[],<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0initrd_ctx-&gt;components[i].file =3D grub_file_=
+open (fname);<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0if (!initrd_ctx-&gt;components[i].file)<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 {<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0grub_error_push ();<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 grub_initrd_close (initrd_ctx);<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0grub_error_pop ();<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 return grub_errno;<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 }<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0initrd_ctx-&gt;nfiles++;<br>
+diff --git a/grub-core/net/http.c b/grub-core/net/http.c<br>
+index 4684f8b..0eeb2f6 100644<br>
+--- a/grub-core/net/http.c<br>
++++ b/grub-core/net/http.c<br>
+@@ -406,7 +406,9 @@ http_establish (struct grub_file *file, grub_off_t offs=
+et, int initial)<br>
+=C2=A0 =C2=A0err =3D grub_net_send_tcp_packet (data-&gt;sock, nb, 1);<br>
+=C2=A0 =C2=A0if (err)<br>
+=C2=A0 =C2=A0 =C2=A0{<br>
++=C2=A0 =C2=A0 =C2=A0 grub_error_push ();<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0grub_net_tcp_close (data-&gt;sock, GRUB_NET_TCP_=
+ABORT);<br>
++=C2=A0 =C2=A0 =C2=A0 grub_error_pop ();<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0return err;<br>
+=C2=A0 =C2=A0 =C2=A0}<br>
 <br>
-Most of these are not critical for this release - really only 3 of them.<br=
->
-Here are some notes on each; I can send them individually to the list if<br=
->
-you think it&#39;s worthwhile.<br>
+--<br>
+2.5.0<br>
 <br>
-There are only a couple that are &quot;critical&quot;, and we really want i=
-n this<br>
-release:<br>
 <br>
-bf4d216 Fix crash on http<br>
-78b3509 Update to minilzo-2.08<br>
-eaa05aa Failed config now returns exit code (#1252311)<br></blockquote><div=
->Cherry-picked this one=C2=A0</div><blockquote class=3D"gmail_quote" style=
-=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">
-<br>
-Then these are just generic network handling patches:<br>
-<br>
-836b528 DHCP client ID and UUID options added.<br></blockquote><div>I didn&=
-#39;t see it in for-upstream=C2=A0</div><blockquote class=3D"gmail_quote" s=
-tyle=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">
-eb1adf5 trim arp packets with abnormal size<br></blockquote><div>=C2=A0Didn=
-&#39;t see it either but the last version I&#39;ve seen just trims it at ar=
-bitrary size rather than checking size fields for sanity then, cutting at m=
-in (old_size, sum_of_all_size_fields) which is a proper solution. Can we ge=
-t it cleaned up?</div><blockquote class=3D"gmail_quote" style=3D"margin:0 0=
- 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">
-<br>
-And these are hardware specific.=C2=A0 They&#39;re not critical, in the sen=
-se<br>
-that I can keep carrying them if you have any problems and we can work<br>
-it out for the /next/ release.<br>
-<br>
-beee9fc Add vlan-tag support on IBM PPC machines<br>
-93a6fae IBM client architecture (CAS) reboot support<br></blockquote><div>T=
-his patch is bad. See how it reallocates script in cas_reboot but never mod=
-ifies caller variable. Caller may acccess freed space. More high-level prob=
-lem: can machine get stuck in CAS reboot cycle? How would user request GRUB=
- not to respect the settings and go to console or menu instead?=C2=A0</div>=
-<blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1p=
-x #ccc solid;padding-left:1ex">
-297d32d for ppc, reset console display attr when clear screen<br></blockquo=
-te><div>=C2=A0Why is this hardware-specific? Sounds like we miss setting of=
- terminal mode to non-highlighted somewhere. On no other terminal cls reset=
-s highlight status. This changes user-visible behaviour.</div><blockquote c=
-lass=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;=
-padding-left:1ex">
-0ca5375 Disable GRUB video support for IBM power machines<br>
-<br></blockquote><div>Are there IBM machines with display output or are the=
-y all servers? Can we be more fine-grained on disabling video?</div><blockq=
-uote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc =
-solid;padding-left:1ex">
-2f3c666 Add support for UEFI operating systems returned by os-prober<br></b=
-lockquote><div>I&#39;m interested in this one but it&#39;s not in for-upstr=
-eam.=C2=A0</div><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8e=
-x;border-left:1px #ccc solid;padding-left:1ex">
-05f2dc3 Make efi machines load an env block from a variable<br></blockquote=
-><div>=C2=A0</div><div>=C2=A0</div><blockquote class=3D"gmail_quote" style=
-=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">
-1f1a695 Make &quot;exit&quot; take a return code.<br></blockquote><div>I th=
-ink that making exit behave differently on EFI is a bad thing. Look at how =
-ridicoulous code for single-casing halt has got. No other platform uses exi=
-t with code either.=C2=A0</div><blockquote class=3D"gmail_quote" style=3D"m=
-argin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex"><br>
-<br>
-cb62c40 Mark po/exclude.pot as binary so git won&#39;t try to diff nonprint=
-ables.<br></blockquote><div>I don&#39;t see it in for-upstream=C2=A0</div><=
-blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px=
- #ccc solid;padding-left:1ex">
-e0bb91a Fix bzr&#39;s ignore artificats in .gitignore<br></blockquote><div>=
-This one looks generally good. I think Andrei&#39;s suggestion for split is=
- reasonable but not absolutely required. Just tell me which way to commit i=
-t.=C2=A0</div><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;=
-border-left:1px #ccc solid;padding-left:1ex">
-ecaecc9 Add some __unused__ where gcc 5.x is more picky about it.<br></bloc=
-kquote><div>don&#39;t see it=C2=A0</div><blockquote class=3D"gmail_quote" s=
-tyle=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">
-e704140 Move bash completion script (#922997)<br></blockquote><div>Can we k=
-eep old directory in case of missing pkg-config?=C2=A0</div><blockquote cla=
-ss=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;pa=
-dding-left:1ex">
-bc5d351 Allow &quot;fallback&quot; to include entries by title, not just nu=
-mber.<br></blockquote><div>I share Andrei&#39;s concerns=C2=A0</div><blockq=
-uote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc =
-solid;padding-left:1ex">
-7401bf6 Honor a symlink when generating configuration by grub2-mkconfig<br>=
-</blockquote><div>Cherry-picked it.=C2=A0</div><blockquote class=3D"gmail_q=
-uote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1e=
-x">
-5212412 Fix bad test on GRUB_DISABLE_SUBMENU.<br></blockquote><div>Don&#39;=
-t see it.=C2=A0</div><blockquote class=3D"gmail_quote" style=3D"margin:0 0 =
-0 .8ex;border-left:1px #ccc solid;padding-left:1ex">
-73545c7 Add GRUB_DISABLE_UUID.<br></blockquote><div>Don&#39;t see it=C2=A0<=
-/div><br><br>-- <br>Regards<br>Vladimir &#39;phcoder&#39; Serbinenko<br><br=
->
+_______________________________________________<br>
+Grub-devel mailing list<br>
+<a href=3D"javascript:;" onclick=3D"_e(event, &#39;cvml&#39;, &#39;Grub-dev=
+el@gnu.org&#39;)">Grub-devel@gnu.org</a><br>
+<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" target=3D"_bl=
+ank">https://lists.gnu.org/mailman/listinfo/grub-devel</a><br>
+</blockquote><br><br>-- <br>Regards<br>Vladimir &#39;phcoder&#39; Serbinenk=
+o<br><br>
 
---001a1145b40c28f7f7052dc928e8--
+--001a1142283215876c052dc93094--
 
