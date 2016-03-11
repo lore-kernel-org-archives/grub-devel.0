@@ -1,58 +1,58 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aeUu8-0006WZ-Lk
-	for mharc-grub-devel@gnu.org; Fri, 11 Mar 2016 16:47:28 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:35737)
+	id 1aeUu9-0006Xo-2L
+	for mharc-grub-devel@gnu.org; Fri, 11 Mar 2016 16:47:29 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:36037)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1aePBY-000780-Qb
-	for grub-devel@gnu.org; Fri, 11 Mar 2016 10:41:10 -0500
+	(envelope-from <phcoder@gmail.com>) id 1aePCv-0000hD-QD
+	for grub-devel@gnu.org; Fri, 11 Mar 2016 10:42:31 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1aePBX-0003GZ-E3
-	for grub-devel@gnu.org; Fri, 11 Mar 2016 10:41:04 -0500
-Received: from mail-wm0-x244.google.com ([2a00:1450:400c:c09::244]:35588)
+	(envelope-from <phcoder@gmail.com>) id 1aePCu-0003aQ-Ar
+	for grub-devel@gnu.org; Fri, 11 Mar 2016 10:42:29 -0500
+Received: from mail-wm0-x243.google.com ([2a00:1450:400c:c09::243]:32861)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1aePBX-0003FW-2l
-	for grub-devel@gnu.org; Fri, 11 Mar 2016 10:41:03 -0500
-Received: by mail-wm0-x244.google.com with SMTP id n205so3141959wmf.2
-	for <grub-devel@gnu.org>; Fri, 11 Mar 2016 07:41:02 -0800 (PST)
+	(envelope-from <phcoder@gmail.com>) id 1aePCu-0003aC-0I
+	for grub-devel@gnu.org; Fri, 11 Mar 2016 10:42:28 -0500
+Received: by mail-wm0-x243.google.com with SMTP id n186so3167986wmn.0
+	for <grub-devel@gnu.org>; Fri, 11 Mar 2016 07:42:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:cc; bh=TfBx1tom2WReAYdZ/W/ArrI8BbmO9Qg8eXIhNrQGHQI=;
-	b=te3u5vG4b4ibhebb6KBUgAxm2UU1+HA4UV5Q1K6UzYVpZxehcm8MOM7tRIUxXu+uwY
-	ZqBcgVhZtgmKsbEJdngF292q3XCWd2iqnQ+IQZtgJPOqxKErWB8OH/T8dS2wHrm041Wm
-	nciDPIuziarNbfvBE5fva8D1cEhT/e1vdCNLMiLKOvYAuKrZeiY+MVxBP5MxnZlrbA0U
-	yuKXapzi4dDW1dORxUpmFG8kkREmGI4v0uajcz88hDEUS5DeB5MFq+bdGR2eXCcaGoE9
-	Bpr4Eyiztw/OGgjp2lliTxYiG6ZC6nXBtVHkRmNf2HhGqAlSudVnQZrUnkSdSxa9UHLX
-	iJPA==
+	:cc; bh=R7j2Kbyw40r3CIS6oH8E9d6ZzmksHUxCg+ct8RBfGo4=;
+	b=x9zKcZxbgoTfAQeDArzKe/vVeao/OqzWZSdSf2ca2WmqmmvATJAqkG1qv1H8ZMbZvn
+	3ZtkVoD0mgyydl3EKOWI1Kdju/gxeWhs7+UQq+60UexRa1CWmFdTehj1um/LE+5/FD6r
+	nMJ1LmNqvuEx4VJuapSOjvOpm9l7nu4GByKZAouCJoCMZMwK6B/wiz6wtF84snEHBwxR
+	exOwLQocWgMhAVhNAqEo5GEKHu3Ce9mYLDSHa6t0hzlCpTOxU1V8jUPHPC209EtCaFu7
+	riDSFvA0bAe4/1ovVDoRV6nXtC1wQ5jpbTJXxTk17EioDpS2D/Xq1ucHZzsCHp5PQpuj
+	S7+g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20130820;
 	h=x-gm-message-state:mime-version:in-reply-to:references:date
 	:message-id:subject:from:to:cc;
-	bh=TfBx1tom2WReAYdZ/W/ArrI8BbmO9Qg8eXIhNrQGHQI=;
-	b=X993s0Ikc0ghzxy47dekqJMHxueRJIF6aLFUUnOi3HaEaT8irDAnxNnwshT7orM7I6
-	BjgafkGNtCf58Nz2Dw9d5ySJ0cuXgcySGnneSZc49MvH3WjI7sYZiMNGbNBN6zzQ2343
-	2fAZ2nXVSlA7klWRF/3tuM8T6jkTTycI630IsuOsTrObZYaij1NCpyisqEEl16FXnMV+
-	K6dtpEMX8gspLuo7Ss/HB0SnpmNpgmATuaPpsQQmkLRuPha9OmGsr8Pi5LNJKGR2sCbk
-	McNVovQJmg9ZPsyR4WwDdzHCofyPgqVsfxtNbaZtXUsw5ajVcsy5Pb8OfUACgCigq65a
-	W7gg==
-X-Gm-Message-State: AD7BkJKJ9Evv6BRb4I+Bkuy656MpLNY5/UNTWOF9RNKQNPD+qTdjvYf28HLe7p9jXM57blvkoNxIhPVzQZv7CA==
+	bh=R7j2Kbyw40r3CIS6oH8E9d6ZzmksHUxCg+ct8RBfGo4=;
+	b=fClp8290o7e4Y5osZZXhqi26XN8VfMFSWI9ZLEz4N+H17DN0CRhcO4c3Ia2Gckv9f/
+	9+y9BCyGb1TrORwI9ox+hckH9fk9YTS37XVvnOiVbIiEnyPeOq6TbELwHX3cVCAYcNWw
+	KJqg0UbpOYG67yB23EVeB2sPP+ZPz1a7j6FFoKdXTz8UT23+3co4QKxFcoWHZh31FF0L
+	aoIK1W0c+XuIMd1pnhqlwR2bujJjFtCbNY3AIjgsekS376AJdeYAt5Q9yI6OzmuVGl9S
+	dzHSX5c3mf8CuPlpP077VNNn7J8iGmHWcAkeExbog2jHLT9N1ssHTngdbbXmGHvUU1GX
+	hCXw==
+X-Gm-Message-State: AD7BkJJar2y2COwfumB/OdqXnw/Hk+cTKg3XdyJk41MW0cP/aOEsI36gPmox3FLYf1iXlEC5jGwy55qD+CpQ+Q==
 MIME-Version: 1.0
-X-Received: by 10.194.121.136 with SMTP id lk8mr11452928wjb.92.1457710862379; 
-	Fri, 11 Mar 2016 07:41:02 -0800 (PST)
-Received: by 10.28.22.211 with HTTP; Fri, 11 Mar 2016 07:41:02 -0800 (PST)
+X-Received: by 10.194.249.42 with SMTP id yr10mr10570678wjc.12.1457710947326; 
+	Fri, 11 Mar 2016 07:42:27 -0800 (PST)
+Received: by 10.28.22.211 with HTTP; Fri, 11 Mar 2016 07:42:27 -0800 (PST)
 In-Reply-To: <20160311132324.GY3500@olila.local.net-space.pl>
 References: <1456937500-7855-1-git-send-email-daniel.kiper@oracle.com>
 	<1456937500-7855-2-git-send-email-daniel.kiper@oracle.com>
 	<CAEaD8JOUj_dF5EwpCzYt8a3T76T3wOzfVCTOy=WLhvR5XqqyAw@mail.gmail.com>
 	<20160311132324.GY3500@olila.local.net-space.pl>
-Date: Fri, 11 Mar 2016 16:41:02 +0100
-Message-ID: <CAEaD8JPkDo70RrWybCJVN+9d8YuekOTfybDMaJ9iBsr1L_4R2A@mail.gmail.com>
+Date: Fri, 11 Mar 2016 16:42:27 +0100
+Message-ID: <CAEaD8JN3q0Pj7xiWmzyCcKDgdS9_UW0jCJpP8ws-EOiMNNvo1A@mail.gmail.com>
 Subject: Re: [GRUB2 PATCH v3 1/4] i386/relocator: Add grub_relocator64_efi
 	relocator
 From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
 To: Daniel Kiper <daniel.kiper@oracle.com>
-Content-Type: multipart/alternative; boundary=089e01227f422332f8052dc7c2b4
+Content-Type: multipart/alternative; boundary=001a11c28706336411052dc7c7bd
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2a00:1450:400c:c09::244
+X-Received-From: 2a00:1450:400c:c09::243
 X-Mailman-Approved-At: Fri, 11 Mar 2016 16:47:25 -0500
 Cc: "jgross@suse.com" <jgross@suse.com>,
 	"grub-devel@gnu.org" <grub-devel@gnu.org>,
@@ -84,9 +84,9 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 11 Mar 2016 15:41:11 -0000
+X-List-Received-Date: Fri, 11 Mar 2016 15:42:31 -0000
 
---089e01227f422332f8052dc7c2b4
+--001a11c28706336411052dc7c7bd
 Content-Type: text/plain; charset=UTF-8
 
 On Friday, March 11, 2016, Daniel Kiper <daniel.kiper@oracle.com> wrote:
@@ -115,6 +115,10 @@ On Friday, March 11, 2016, Daniel Kiper <daniel.kiper@oracle.com> wrote:
 >
 > OK, as I can see idea in general is accepted. Do you want
 > grub_relocator32_efi in 2.02 or 2.03 is OK?
+>
+Is there already a user for it? Or someone who is expected to adopt it
+shortly?
+
 >
 > > > Signed-off-by: Daniel Kiper <daniel.kiper@oracle.com <javascript:;>
 > <javascript:;>>
@@ -161,10 +165,6 @@ On Friday, March 11, 2016, Daniel Kiper <daniel.kiper@oracle.com> wrote:
 >
 > Do you think about grub-core/lib/i386/relocator-efi.c or something like
 > that?
->
- grub-core/lib/x86_64/efi/relocator.c would probably fit in naming scheme
-the best
-
 > If yes then I do not think it is a problem.
 >
 > Daniel
@@ -175,7 +175,7 @@ the best
 Regards
 Vladimir 'phcoder' Serbinenko
 
---089e01227f422332f8052dc7c2b4
+--001a11c28706336411052dc7c7bd
 Content-Type: text/html; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
@@ -210,7 +210,10 @@ sues.<br>
  too.<br>
 <br>
 OK, as I can see idea in general is accepted. Do you want<br>
-grub_relocator32_efi in 2.02 or 2.03 is OK?<br>
+grub_relocator32_efi in 2.02 or 2.03 is OK?<br></blockquote><div>Is there a=
+lready a user for it? Or someone who is expected to adopt it shortly?=C2=A0=
+</div><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-l=
+eft:1px #ccc solid;padding-left:1ex">
 <br>
 &gt; &gt; Signed-off-by: Daniel Kiper &lt;<a href=3D"javascript:;" onclick=
 =3D"_e(event, &#39;cvml&#39;, &#39;daniel.kiper@oracle.com&#39;)">daniel.ki=
@@ -271,14 +274,12 @@ inenko).<br>
 <br>
 <br>
 Do you think about grub-core/lib/i386/relocator-efi.c or something like tha=
-t?<br></blockquote><div>=C2=A0grub-core/lib/x86_64/efi/relocator.c would pr=
-obably fit in naming scheme the best</div><blockquote class=3D"gmail_quote"=
- style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">
+t?<br>
 If yes then I do not think it is a problem.<br>
 <br>
 Daniel<br>
 </blockquote><br><br>-- <br>Regards<br>Vladimir &#39;phcoder&#39; Serbinenk=
 o<br><br>
 
---089e01227f422332f8052dc7c2b4--
+--001a11c28706336411052dc7c7bd--
 
