@@ -1,61 +1,77 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aeTm8-0007jb-Os
-	for mharc-grub-devel@gnu.org; Fri, 11 Mar 2016 15:35:08 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:54082)
+	id 1aeUu8-0006XE-S7
+	for mharc-grub-devel@gnu.org; Fri, 11 Mar 2016 16:47:28 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:35243)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <prvs=2878e451e1=jbacik@fb.com>) id 1aeTm5-0007hg-S9
-	for grub-devel@gnu.org; Fri, 11 Mar 2016 15:35:06 -0500
+	(envelope-from <phcoder@gmail.com>) id 1aeP9w-0004m0-Ug
+	for grub-devel@gnu.org; Fri, 11 Mar 2016 10:39:26 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <prvs=2878e451e1=jbacik@fb.com>) id 1aeTm2-0007bC-Mc
-	for grub-devel@gnu.org; Fri, 11 Mar 2016 15:35:05 -0500
-Received: from mx0b-00082601.pphosted.com ([67.231.153.30]:62003)
+	(envelope-from <phcoder@gmail.com>) id 1aeP9u-0002h9-Vf
+	for grub-devel@gnu.org; Fri, 11 Mar 2016 10:39:24 -0500
+Received: from mail-wm0-x243.google.com ([2a00:1450:400c:c09::243]:33376)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <prvs=2878e451e1=jbacik@fb.com>) id 1aeTm2-0007aZ-Gs
-	for grub-devel@gnu.org; Fri, 11 Mar 2016 15:35:02 -0500
-Received: from pps.filterd (m0001303.ppops.net [127.0.0.1])
-	by m0001303.ppops.net (8.15.0.59/8.15.0.59) with SMTP id u2BKR1As001195;
-	Fri, 11 Mar 2016 12:35:00 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=fb.com;
-	h=subject : to : references
-	: cc : from : message-id : date : mime-version : in-reply-to :
-	content-type : content-transfer-encoding; s=facebook;
-	bh=UiSOq1BjdUWa+NgtBU3N3nQpSno+SGoWBKZDL0cRbiE=;
-	b=L1NrC/5Fn3dBsdC/uOLvqx6o3jiFl7iOwgoTm05fmasQII8Pc48H9Xre4AX9jVVf+saO
-	i4Al0DRpZYtJeb7TI3orJbKU8iL7icjOHm0IsAhOEvwHpflnIRfRAnlbtdWWuPtZTPPP
-	brzTknp8UI+r/q3bmIXphSBJXQveh0IwL4g= 
-Received: from mail.thefacebook.com ([199.201.64.23])
-	by m0001303.ppops.net with ESMTP id 21kub130xn-1
-	(version=TLSv1/SSLv3 cipher=AES128-SHA bits=128 verify=NOT);
-	Fri, 11 Mar 2016 12:35:00 -0800
-Received: from localhost.localdomain (192.168.54.13) by mail.thefacebook.com
-	(192.168.16.16) with Microsoft SMTP Server (TLS) id 14.3.248.2;
-	Fri, 11 Mar 2016 12:34:55 -0800
-Subject: Re: [PATCH 1/3] push/pop errno in initrd read file path
-To: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>,
-	The development of GRUB 2 <grub-devel@gnu.org>
-References: <1457713715-31708-1-git-send-email-jbacik@fb.com>
-	<CAEaD8JN_vuGx6oz8+5Mch-GvXw4tTPYTU2zz9mhdZ1CZhnQ5Dw@mail.gmail.com>
-	<56E30AD0.80702@fb.com>
-	<CAEaD8JOncu5WPNgCxOqAQ0zjcUpYMy8Y5nfjos65V3DfBJRJjw@mail.gmail.com>
-From: Josef Bacik <jbacik@fb.com>
-Message-ID: <56E32BEB.5050002@fb.com>
-Date: Fri, 11 Mar 2016 15:34:51 -0500
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
-	Thunderbird/38.6.0
+	(envelope-from <phcoder@gmail.com>) id 1aeP9u-0002gv-DO
+	for grub-devel@gnu.org; Fri, 11 Mar 2016 10:39:22 -0500
+Received: by mail-wm0-x243.google.com with SMTP id n186so3152427wmn.0
+	for <grub-devel@gnu.org>; Fri, 11 Mar 2016 07:39:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:cc; bh=Ybu8UubDLf+CEJQqXv9YQ4mpLsDClu8x7BXYiACux58=;
+	b=jZywYHFcFFVroQVWJpK2iWiWoHkFyyfIwZJuG1gzSKxI0x/M655hbBwX1+DEsPsW9x
+	6dDSO8tItDweBe16apAZHK2apV4rptkARVzKVyXAf7eHuJ028DufqXAaM8+lbMZCSvqU
+	1YSUSQuhS+jnTAAZ/G8w3ZgaVqUugAGDzVqxZiibqgSJewaxARrrAiyf4UIChz3GOOEL
+	wXahV7kyT7h7MjlEAzwRALexDqaXL0dJ+haQBbplPJG2WV+8b3jqAmPYA4S2c3PzlR4J
+	23UUMcGFVN1Rff5L97XucX80qLrJfion8C2ufPxGcGTnIxMhOd+H7RmFbWO6ldc0Su+u
+	54Iw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20130820;
+	h=x-gm-message-state:mime-version:in-reply-to:references:date
+	:message-id:subject:from:to:cc;
+	bh=Ybu8UubDLf+CEJQqXv9YQ4mpLsDClu8x7BXYiACux58=;
+	b=a5LG+ZUK2GKbEUNlIVL1Vwig3AHH4EPXZC4oDR4fg4DxTTTMPB4VMD+846kdErV4s/
+	Jq5V7dqujfsVUbtrwfRiP4Z4SDk92zwzHV0y41ec/KIxaVaeirGbTvyTvpnqsNNsyJXn
+	2c0eAUJCNowrC4NOSMhfRwMjPmuoN73QPMkOJWYEXap403queBcKs4MGUqT3/yMCmXzn
+	PiX6xyO1sZt3mfVVop9OMerdyFJzF0FGyTqCjegD4yZiiNEmw5AA4CXX6B6Pew4iBsN9
+	4JnKJwyJHe/Yihq4XUsogTmPlID1ExhpAQQsExaiMxMGq595DLEXhcX1ddhGzm76oFhB
+	B3/A==
+X-Gm-Message-State: AD7BkJJv/eVntsYmRmso+sLGLGMv66XpMcNErtClrWldjUwTMWUKDHB8zuurcnIkXpJwpZI8qSrrd279YN50ig==
 MIME-Version: 1.0
-In-Reply-To: <CAEaD8JOncu5WPNgCxOqAQ0zjcUpYMy8Y5nfjos65V3DfBJRJjw@mail.gmail.com>
-Content-Type: text/plain; charset="utf-8"; format=flowed
-X-Originating-IP: [192.168.54.13]
-X-Proofpoint-Spam-Reason: safe
-X-FB-Internal: Safe
-X-Proofpoint-Virus-Version: vendor=fsecure engine=2.50.10432:, ,
-	definitions=2016-03-11_10:, , signatures=0
-Content-Transfer-Encoding: quoted-printable
-X-MIME-Autoconverted: from 8bit to quoted-printable by m0001303.ppops.net id
-	u2BKR1As001195
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic]
-X-Received-From: 67.231.153.30
-Cc: kernel-team@fb.com
+X-Received: by 10.28.113.155 with SMTP id d27mr3760123wmi.67.1457710761351;
+	Fri, 11 Mar 2016 07:39:21 -0800 (PST)
+Received: by 10.28.22.211 with HTTP; Fri, 11 Mar 2016 07:39:21 -0800 (PST)
+In-Reply-To: <20160311132710.GZ3500@olila.local.net-space.pl>
+References: <1456937500-7855-1-git-send-email-daniel.kiper@oracle.com>
+	<1456937500-7855-3-git-send-email-daniel.kiper@oracle.com>
+	<CAEaD8JO_K74jVJFUAm2H9Ki7y-PQa8AM_Den9BDQYBEqvjLKPA@mail.gmail.com>
+	<20160311132710.GZ3500@olila.local.net-space.pl>
+Date: Fri, 11 Mar 2016 16:39:21 +0100
+Message-ID: <CAEaD8JP6Z29T0SLhKps1sN9aU8+-RioVLHGTYKWb0Sb9hZnd5g@mail.gmail.com>
+Subject: Re: [GRUB2 PATCH v3 2/4] multiboot2: Add tags used to pass
+	ImageHandle to loaded image
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+To: Daniel Kiper <daniel.kiper@oracle.com>
+Content-Type: multipart/alternative; boundary=001a1147cd9c1da341052dc7bce9
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 2a00:1450:400c:c09::243
+X-Mailman-Approved-At: Fri, 11 Mar 2016 16:47:25 -0500
+Cc: "jgross@suse.com" <jgross@suse.com>,
+	"grub-devel@gnu.org" <grub-devel@gnu.org>,
+	"eric.snowberg@oracle.com" <eric.snowberg@oracle.com>,
+	"arvidjaar@gmail.com" <arvidjaar@gmail.com>,
+	"andrew.cooper3@citrix.com" <andrew.cooper3@citrix.com>,
+	"cardoe@cardoe.com" <cardoe@cardoe.com>,
+	"pgnet.dev@gmail.com" <pgnet.dev@gmail.com>,
+	"roy.franz@linaro.org" <roy.franz@linaro.org>,
+	"ning.sun@intel.com" <ning.sun@intel.com>,
+	"david.vrabel@citrix.com" <david.vrabel@citrix.com>,
+	"jbeulich@suse.com" <jbeulich@suse.com>,
+	"stefano.stabellini@eu.citrix.com" <stefano.stabellini@eu.citrix.com>,
+	"xen-devel@lists.xenproject.org" <xen-devel@lists.xenproject.org>,
+	"qiaowei.ren@intel.com" <qiaowei.ren@intel.com>,
+	"richard.l.maliszewski@intel.com" <richard.l.maliszewski@intel.com>,
+	"gang.wei@intel.com" <gang.wei@intel.com>,
+	"fu.wei@linaro.org" <fu.wei@linaro.org>,
+	"seth.goldberg@oracle.com" <seth.goldberg@oracle.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -68,57 +84,372 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 11 Mar 2016 20:35:06 -0000
+X-List-Received-Date: Fri, 11 Mar 2016 15:39:27 -0000
 
-On 03/11/2016 02:34 PM, Vladimir 'phcoder' Serbinenko wrote:
->
->
-> Le ven. 11 mars 2016 19:13, Josef Bacik <jbacik@fb.com
-> <mailto:jbacik@fb.com>> a =C3=A9crit :
->
->     On 03/11/2016 12:23 PM, Vladimir 'phcoder' Serbinenko wrote:
->      >
->      >
->      > On Friday, March 11, 2016, Josef Bacik <jbacik@fb.com
->     <mailto:jbacik@fb.com>
->      > <mailto:jbacik@fb.com <mailto:jbacik@fb.com>>> wrote:
->      >
->      >     If you try to load an initrd from http and it errors out we =
-will
->      >     free the initrd
->      >     context but continue on because net_tcp_socket_close() will =
-reset
->      >     the grub_errno
->      >     as will grub_initrd_close().  So we'll lose the errno and re=
-turn
->      >     GRUB_ERR_NONE
->      >     instead of the original error.  Add push/pulls to the approp=
-riate
->      >     places so we
->      >     don't lose our errno.  Thanks,
->      >
->      > Close functions shouldn't do this. Can you fix them instead? Als=
-o
->     please
->      > add [2.02] to the subjectwhen appropriate, like in this case.
->      >
->
->     So do we not want close functions to do grub_error() at all?  Seems=
- like
->     there may be some cases where we want to know there was an error cl=
-osing
->     a tcp socket or the initrd?  Maybe not, just want to make sure befo=
-re I
->     go make these two functions void.
->
-> How can a failure occur in close routines? What can we do with the
-> failure anyway?
+--001a1147cd9c1da341052dc7bce9
+Content-Type: text/plain; charset=UTF-8
 
-So sending the FIN packet for the tcp close was failing for example.  I=20
-don't think we can do anything really, I just don't like doing a patch 4=20
-times, so I want to make sure turning these close functions into void's=20
-is ok.  Thanks,
+On Friday, March 11, 2016, Daniel Kiper <daniel.kiper@oracle.com> wrote:
 
-Josef
+> On Thu, Mar 10, 2016 at 09:26:06PM +0100, Vladimir 'phcoder' Serbinenko
+> wrote:
+> > On Wednesday, March 2, 2016, Daniel Kiper <daniel.kiper@oracle.com
+> <javascript:;>> wrote:
+> >
+> > > Add tags used to pass ImageHandle to loaded image if requested.
+> > > It is used by at least ExitBootServices() function.
+> > >
+> > > Signed-off-by: Daniel Kiper <daniel.kiper@oracle.com <javascript:;>
+> <javascript:;>>
+> > > ---
+> > > v3 - suggestions/fixes:
+> > >    - mbi EFI related stuff size calculation
+> > >      should depend on target architecture
+> > >      (suggested by Konrad Rzeszutek Wilk),
+> > >    - use plain type instead of pointer
+> > >      dereference as sizeof() argument
+> > >      (suggested by Konrad Rzeszutek Wilk),
+> > >    - improve commit message
+> > >      (suggested by Konrad Rzeszutek Wilk).
+> > > ---
+> > >  grub-core/loader/multiboot_mbi2.c |   50
+> > > ++++++++++++++++++++++++++++++-------
+> > >  include/multiboot2.h              |   16 ++++++++++++
+> > >  2 files changed, 57 insertions(+), 9 deletions(-)
+> > >
+> > > diff --git a/grub-core/loader/multiboot_mbi2.c
+> > > b/grub-core/loader/multiboot_mbi2.c
+> > > index a3dca90..7591edc 100644
+> > > --- a/grub-core/loader/multiboot_mbi2.c
+> > > +++ b/grub-core/loader/multiboot_mbi2.c
+> > > @@ -172,6 +172,8 @@ grub_multiboot_load (grub_file_t file, const char
+> > > *filename)
+> > >               case MULTIBOOT_TAG_TYPE_NETWORK:
+> > >               case MULTIBOOT_TAG_TYPE_EFI_MMAP:
+> > >               case MULTIBOOT_TAG_TYPE_EFI_BS:
+> > > +             case MULTIBOOT_TAG_TYPE_EFI32_IH:
+> > > +             case MULTIBOOT_TAG_TYPE_EFI64_IH:
+> > >                 break;
+> > >
+> > >               default:
+> > > @@ -407,16 +409,22 @@ grub_multiboot_get_mbi_size (void)
+> > >                  + grub_get_multiboot_mmap_count ()
+> > >                  * sizeof (struct multiboot_mmap_entry)),
+> > > MULTIBOOT_TAG_ALIGN)
+> > >      + ALIGN_UP (sizeof (struct multiboot_tag_framebuffer),
+> > > MULTIBOOT_TAG_ALIGN)
+> > > +#ifdef GRUB_MACHINE_EFI
+> > > +#ifdef __i386__
+> > >      + ALIGN_UP (sizeof (struct multiboot_tag_efi32),
+> MULTIBOOT_TAG_ALIGN)
+> > > +    + ALIGN_UP (sizeof (struct multiboot_tag_efi32_ih),
+> > > MULTIBOOT_TAG_ALIGN)
+> > > +#endif
+> > > +#ifdef __x86_64__
+> > >      + ALIGN_UP (sizeof (struct multiboot_tag_efi64),
+> MULTIBOOT_TAG_ALIGN)
+> > > +    + ALIGN_UP (sizeof (struct multiboot_tag_efi64_ih),
+> > > MULTIBOOT_TAG_ALIGN)
+> > > +#endif
+> > > +    + ALIGN_UP (sizeof (struct multiboot_tag_efi_mmap)
+> > > +               + efi_mmap_size, MULTIBOOT_TAG_ALIGN)
+> > > +#endif
+> > >
+> > It doesn't need to be exact. It's just an upper bound. Feel free to
+> > simplify knowing this, removing few #ifdef.
+>
+> OK.
+>
+> > >      + ALIGN_UP (sizeof (struct multiboot_tag_old_acpi)
+> > >                 + sizeof (struct grub_acpi_rsdp_v10),
+> MULTIBOOT_TAG_ALIGN)
+> > >      + acpiv2_size ()
+> > >      + net_size ()
+> > > -#ifdef GRUB_MACHINE_EFI
+> > > -    + ALIGN_UP (sizeof (struct multiboot_tag_efi_mmap)
+> > > -               + efi_mmap_size, MULTIBOOT_TAG_ALIGN)
+> > > -#endif
+> > >      + sizeof (struct multiboot_tag_vbe) + MULTIBOOT_TAG_ALIGN - 1
+> > >      + sizeof (struct multiboot_tag_apm) + MULTIBOOT_TAG_ALIGN - 1;
+> > >  }
+> > > @@ -907,11 +915,35 @@ grub_multiboot_make_mbi (grub_uint32_t *target)
+> > >
+> > >    if (keep_bs)
+> > >      {
+> > > -      struct multiboot_tag *tag = (struct multiboot_tag *) ptrorig;
+> > > -      tag->type = MULTIBOOT_TAG_TYPE_EFI_BS;
+> > > -      tag->size = sizeof (struct multiboot_tag);
+> > > -      ptrorig += ALIGN_UP (tag->size, MULTIBOOT_TAG_ALIGN)
+> > > -       / sizeof (grub_properly_aligned_t);
+> > > +      {
+> > > +       struct multiboot_tag *tag = (struct multiboot_tag *) ptrorig;
+> > > +       tag->type = MULTIBOOT_TAG_TYPE_EFI_BS;
+> > > +       tag->size = sizeof (struct multiboot_tag);
+> > > +       ptrorig += ALIGN_UP (tag->size, MULTIBOOT_TAG_ALIGN)
+> > > +         / sizeof (grub_properly_aligned_t);
+> > > +      }
+> > > +
+> > > +#ifdef __i386__
+> > > +      {
+> > > +       struct multiboot_tag_efi32_ih *tag = (struct
+> > > multiboot_tag_efi32_ih *) ptrorig;
+> > > +       tag->type = MULTIBOOT_TAG_TYPE_EFI32_IH;
+> > > +       tag->size = sizeof (struct multiboot_tag_efi32_ih);
+> > > +       tag->pointer = (grub_addr_t) grub_efi_image_handle;
+> > > +       ptrorig += ALIGN_UP (tag->size, MULTIBOOT_TAG_ALIGN)
+> > > +         / sizeof (grub_properly_aligned_t);
+> > > +      }
+> > > +#endif
+> > > +
+> > > +#ifdef __x86_64__
+> > > +      {
+> > > +       struct multiboot_tag_efi64_ih *tag = (struct
+> > > multiboot_tag_efi64_ih *) ptrorig;
+> > > +       tag->type = MULTIBOOT_TAG_TYPE_EFI64_IH;
+> > > +       tag->size = sizeof (struct multiboot_tag_efi64_ih);
+> > > +       tag->pointer = (grub_addr_t) grub_efi_image_handle;
+> > > +       ptrorig += ALIGN_UP (tag->size, MULTIBOOT_TAG_ALIGN)
+> > > +         / sizeof (grub_properly_aligned_t);
+> > > +      }
+> > > +#endif
+> > >      }
+> > >  #endif
+> > >
+> > > diff --git a/include/multiboot2.h b/include/multiboot2.h
+> > > index d96aa40..36a174f 100644
+> > > --- a/include/multiboot2.h
+> > > +++ b/include/multiboot2.h
+> > > @@ -60,6 +60,8 @@
+> > >  #define MULTIBOOT_TAG_TYPE_NETWORK           16
+> > >  #define MULTIBOOT_TAG_TYPE_EFI_MMAP          17
+> > >  #define MULTIBOOT_TAG_TYPE_EFI_BS            18
+> > > +#define MULTIBOOT_TAG_TYPE_EFI32_IH          19
+> > > +#define MULTIBOOT_TAG_TYPE_EFI64_IH          20
+> > >
+> > Is there a followup to define those in texi doc as well?
+>
+> No problem. Which one should I update?
+>
+It's in the branch 'multiboot2' in git:
+http://git.savannah.gnu.org/cgit/grub.git/tree/doc/multiboot.texi?h=multiboot2
 
+
+>
+> Daniel
+>
+
+
+-- 
+Regards
+Vladimir 'phcoder' Serbinenko
+
+--001a1147cd9c1da341052dc7bce9
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+<br><br>On Friday, March 11, 2016, Daniel Kiper &lt;<a href=3D"mailto:danie=
+l.kiper@oracle.com">daniel.kiper@oracle.com</a>&gt; wrote:<br><blockquote c=
+lass=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;=
+padding-left:1ex">On Thu, Mar 10, 2016 at 09:26:06PM +0100, Vladimir &#39;p=
+hcoder&#39; Serbinenko wrote:<br>
+&gt; On Wednesday, March 2, 2016, Daniel Kiper &lt;<a href=3D"javascript:;"=
+ onclick=3D"_e(event, &#39;cvml&#39;, &#39;daniel.kiper@oracle.com&#39;)">d=
+aniel.kiper@oracle.com</a>&gt; wrote:<br>
+&gt;<br>
+&gt; &gt; Add tags used to pass ImageHandle to loaded image if requested.<b=
+r>
+&gt; &gt; It is used by at least ExitBootServices() function.<br>
+&gt; &gt;<br>
+&gt; &gt; Signed-off-by: Daniel Kiper &lt;<a href=3D"javascript:;" onclick=
+=3D"_e(event, &#39;cvml&#39;, &#39;daniel.kiper@oracle.com&#39;)">daniel.ki=
+per@oracle.com</a> &lt;javascript:;&gt;&gt;<br>
+&gt; &gt; ---<br>
+&gt; &gt; v3 - suggestions/fixes:<br>
+&gt; &gt;=C2=A0 =C2=A0 - mbi EFI related stuff size calculation<br>
+&gt; &gt;=C2=A0 =C2=A0 =C2=A0 should depend on target architecture<br>
+&gt; &gt;=C2=A0 =C2=A0 =C2=A0 (suggested by Konrad Rzeszutek Wilk),<br>
+&gt; &gt;=C2=A0 =C2=A0 - use plain type instead of pointer<br>
+&gt; &gt;=C2=A0 =C2=A0 =C2=A0 dereference as sizeof() argument<br>
+&gt; &gt;=C2=A0 =C2=A0 =C2=A0 (suggested by Konrad Rzeszutek Wilk),<br>
+&gt; &gt;=C2=A0 =C2=A0 - improve commit message<br>
+&gt; &gt;=C2=A0 =C2=A0 =C2=A0 (suggested by Konrad Rzeszutek Wilk).<br>
+&gt; &gt; ---<br>
+&gt; &gt;=C2=A0 grub-core/loader/multiboot_mbi2.c |=C2=A0 =C2=A050<br>
+&gt; &gt; ++++++++++++++++++++++++++++++-------<br>
+&gt; &gt;=C2=A0 include/multiboot2.h=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 |=C2=A0 =C2=A016 ++++++++++++<br>
+&gt; &gt;=C2=A0 2 files changed, 57 insertions(+), 9 deletions(-)<br>
+&gt; &gt;<br>
+&gt; &gt; diff --git a/grub-core/loader/multiboot_mbi2.c<br>
+&gt; &gt; b/grub-core/loader/multiboot_mbi2.c<br>
+&gt; &gt; index a3dca90..7591edc 100644<br>
+&gt; &gt; --- a/grub-core/loader/multiboot_mbi2.c<br>
+&gt; &gt; +++ b/grub-core/loader/multiboot_mbi2.c<br>
+&gt; &gt; @@ -172,6 +172,8 @@ grub_multiboot_load (grub_file_t file, const =
+char<br>
+&gt; &gt; *filename)<br>
+&gt; &gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0case MULTIB=
+OOT_TAG_TYPE_NETWORK:<br>
+&gt; &gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0case MULTIB=
+OOT_TAG_TYPE_EFI_MMAP:<br>
+&gt; &gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0case MULTIB=
+OOT_TAG_TYPE_EFI_BS:<br>
+&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0case MULTIBOOT_T=
+AG_TYPE_EFI32_IH:<br>
+&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0case MULTIBOOT_T=
+AG_TYPE_EFI64_IH:<br>
+&gt; &gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0brea=
+k;<br>
+&gt; &gt;<br>
+&gt; &gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0default:<br=
+>
+&gt; &gt; @@ -407,16 +409,22 @@ grub_multiboot_get_mbi_size (void)<br>
+&gt; &gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 + g=
+rub_get_multiboot_mmap_count ()<br>
+&gt; &gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 * s=
+izeof (struct multiboot_mmap_entry)),<br>
+&gt; &gt; MULTIBOOT_TAG_ALIGN)<br>
+&gt; &gt;=C2=A0 =C2=A0 =C2=A0 + ALIGN_UP (sizeof (struct multiboot_tag_fram=
+ebuffer),<br>
+&gt; &gt; MULTIBOOT_TAG_ALIGN)<br>
+&gt; &gt; +#ifdef GRUB_MACHINE_EFI<br>
+&gt; &gt; +#ifdef __i386__<br>
+&gt; &gt;=C2=A0 =C2=A0 =C2=A0 + ALIGN_UP (sizeof (struct multiboot_tag_efi3=
+2), MULTIBOOT_TAG_ALIGN)<br>
+&gt; &gt; +=C2=A0 =C2=A0 + ALIGN_UP (sizeof (struct multiboot_tag_efi32_ih)=
+,<br>
+&gt; &gt; MULTIBOOT_TAG_ALIGN)<br>
+&gt; &gt; +#endif<br>
+&gt; &gt; +#ifdef __x86_64__<br>
+&gt; &gt;=C2=A0 =C2=A0 =C2=A0 + ALIGN_UP (sizeof (struct multiboot_tag_efi6=
+4), MULTIBOOT_TAG_ALIGN)<br>
+&gt; &gt; +=C2=A0 =C2=A0 + ALIGN_UP (sizeof (struct multiboot_tag_efi64_ih)=
+,<br>
+&gt; &gt; MULTIBOOT_TAG_ALIGN)<br>
+&gt; &gt; +#endif<br>
+&gt; &gt; +=C2=A0 =C2=A0 + ALIGN_UP (sizeof (struct multiboot_tag_efi_mmap)=
+<br>
+&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0+ efi_mma=
+p_size, MULTIBOOT_TAG_ALIGN)<br>
+&gt; &gt; +#endif<br>
+&gt; &gt;<br>
+&gt; It doesn&#39;t need to be exact. It&#39;s just an upper bound. Feel fr=
+ee to<br>
+&gt; simplify knowing this, removing few #ifdef.<br>
+<br>
+OK.<br>
+<br>
+&gt; &gt;=C2=A0 =C2=A0 =C2=A0 + ALIGN_UP (sizeof (struct multiboot_tag_old_=
+acpi)<br>
+&gt; &gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0+ si=
+zeof (struct grub_acpi_rsdp_v10), MULTIBOOT_TAG_ALIGN)<br>
+&gt; &gt;=C2=A0 =C2=A0 =C2=A0 + acpiv2_size ()<br>
+&gt; &gt;=C2=A0 =C2=A0 =C2=A0 + net_size ()<br>
+&gt; &gt; -#ifdef GRUB_MACHINE_EFI<br>
+&gt; &gt; -=C2=A0 =C2=A0 + ALIGN_UP (sizeof (struct multiboot_tag_efi_mmap)=
+<br>
+&gt; &gt; -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0+ efi_mma=
+p_size, MULTIBOOT_TAG_ALIGN)<br>
+&gt; &gt; -#endif<br>
+&gt; &gt;=C2=A0 =C2=A0 =C2=A0 + sizeof (struct multiboot_tag_vbe) + MULTIBO=
+OT_TAG_ALIGN - 1<br>
+&gt; &gt;=C2=A0 =C2=A0 =C2=A0 + sizeof (struct multiboot_tag_apm) + MULTIBO=
+OT_TAG_ALIGN - 1;<br>
+&gt; &gt;=C2=A0 }<br>
+&gt; &gt; @@ -907,11 +915,35 @@ grub_multiboot_make_mbi (grub_uint32_t *tar=
+get)<br>
+&gt; &gt;<br>
+&gt; &gt;=C2=A0 =C2=A0 if (keep_bs)<br>
+&gt; &gt;=C2=A0 =C2=A0 =C2=A0 {<br>
+&gt; &gt; -=C2=A0 =C2=A0 =C2=A0 struct multiboot_tag *tag =3D (struct multi=
+boot_tag *) ptrorig;<br>
+&gt; &gt; -=C2=A0 =C2=A0 =C2=A0 tag-&gt;type =3D MULTIBOOT_TAG_TYPE_EFI_BS;=
+<br>
+&gt; &gt; -=C2=A0 =C2=A0 =C2=A0 tag-&gt;size =3D sizeof (struct multiboot_t=
+ag);<br>
+&gt; &gt; -=C2=A0 =C2=A0 =C2=A0 ptrorig +=3D ALIGN_UP (tag-&gt;size, MULTIB=
+OOT_TAG_ALIGN)<br>
+&gt; &gt; -=C2=A0 =C2=A0 =C2=A0 =C2=A0/ sizeof (grub_properly_aligned_t);<b=
+r>
+&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 {<br>
+&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0struct multiboot_tag *tag =3D (struct=
+ multiboot_tag *) ptrorig;<br>
+&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0tag-&gt;type =3D MULTIBOOT_TAG_TYPE_E=
+FI_BS;<br>
+&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0tag-&gt;size =3D sizeof (struct multi=
+boot_tag);<br>
+&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0ptrorig +=3D ALIGN_UP (tag-&gt;size, =
+MULTIBOOT_TAG_ALIGN)<br>
+&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0/ sizeof (grub_properly_aligne=
+d_t);<br>
+&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 }<br>
+&gt; &gt; +<br>
+&gt; &gt; +#ifdef __i386__<br>
+&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 {<br>
+&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0struct multiboot_tag_efi32_ih *tag =
+=3D (struct<br>
+&gt; &gt; multiboot_tag_efi32_ih *) ptrorig;<br>
+&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0tag-&gt;type =3D MULTIBOOT_TAG_TYPE_E=
+FI32_IH;<br>
+&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0tag-&gt;size =3D sizeof (struct multi=
+boot_tag_efi32_ih);<br>
+&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0tag-&gt;pointer =3D (grub_addr_t) gru=
+b_efi_image_handle;<br>
+&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0ptrorig +=3D ALIGN_UP (tag-&gt;size, =
+MULTIBOOT_TAG_ALIGN)<br>
+&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0/ sizeof (grub_properly_aligne=
+d_t);<br>
+&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 }<br>
+&gt; &gt; +#endif<br>
+&gt; &gt; +<br>
+&gt; &gt; +#ifdef __x86_64__<br>
+&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 {<br>
+&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0struct multiboot_tag_efi64_ih *tag =
+=3D (struct<br>
+&gt; &gt; multiboot_tag_efi64_ih *) ptrorig;<br>
+&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0tag-&gt;type =3D MULTIBOOT_TAG_TYPE_E=
+FI64_IH;<br>
+&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0tag-&gt;size =3D sizeof (struct multi=
+boot_tag_efi64_ih);<br>
+&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0tag-&gt;pointer =3D (grub_addr_t) gru=
+b_efi_image_handle;<br>
+&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0ptrorig +=3D ALIGN_UP (tag-&gt;size, =
+MULTIBOOT_TAG_ALIGN)<br>
+&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0/ sizeof (grub_properly_aligne=
+d_t);<br>
+&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 }<br>
+&gt; &gt; +#endif<br>
+&gt; &gt;=C2=A0 =C2=A0 =C2=A0 }<br>
+&gt; &gt;=C2=A0 #endif<br>
+&gt; &gt;<br>
+&gt; &gt; diff --git a/include/multiboot2.h b/include/multiboot2.h<br>
+&gt; &gt; index d96aa40..36a174f 100644<br>
+&gt; &gt; --- a/include/multiboot2.h<br>
+&gt; &gt; +++ b/include/multiboot2.h<br>
+&gt; &gt; @@ -60,6 +60,8 @@<br>
+&gt; &gt;=C2=A0 #define MULTIBOOT_TAG_TYPE_NETWORK=C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A016<br>
+&gt; &gt;=C2=A0 #define MULTIBOOT_TAG_TYPE_EFI_MMAP=C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 17<br>
+&gt; &gt;=C2=A0 #define MULTIBOOT_TAG_TYPE_EFI_BS=C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 18<br>
+&gt; &gt; +#define MULTIBOOT_TAG_TYPE_EFI32_IH=C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 19<br>
+&gt; &gt; +#define MULTIBOOT_TAG_TYPE_EFI64_IH=C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 20<br>
+&gt; &gt;<br>
+&gt; Is there a followup to define those in texi doc as well?<br>
+<br>
+No problem. Which one should I update?<br></blockquote><div>It&#39;s in the=
+ branch &#39;multiboot2&#39; in git: <a href=3D"http://git.savannah.gnu.org=
+/cgit/grub.git/tree/doc/multiboot.texi?h=3Dmultiboot2">http://git.savannah.=
+gnu.org/cgit/grub.git/tree/doc/multiboot.texi?h=3Dmultiboot2</a>=C2=A0</div=
+><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1=
+px #ccc solid;padding-left:1ex">
+<br>
+Daniel<br>
+</blockquote><br><br>-- <br>Regards<br>Vladimir &#39;phcoder&#39; Serbinenk=
+o<br><br>
+
+--001a1147cd9c1da341052dc7bce9--
 
