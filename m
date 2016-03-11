@@ -1,58 +1,50 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aeUuC-0006eD-94
-	for mharc-grub-devel@gnu.org; Fri, 11 Mar 2016 16:47:32 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:46210)
+	id 1aeUuA-0006a2-59
+	for mharc-grub-devel@gnu.org; Fri, 11 Mar 2016 16:47:30 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:52337)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1aePgq-00026s-Pc
-	for grub-devel@gnu.org; Fri, 11 Mar 2016 11:13:25 -0500
+	(envelope-from <daniel.kiper@oracle.com>) id 1aePzj-0004IB-6Y
+	for grub-devel@gnu.org; Fri, 11 Mar 2016 11:32:55 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1aePgm-0005KN-QA
-	for grub-devel@gnu.org; Fri, 11 Mar 2016 11:13:24 -0500
-Received: from mail-wm0-x244.google.com ([2a00:1450:400c:c09::244]:33863)
+	(envelope-from <daniel.kiper@oracle.com>) id 1aePzf-00049u-R9
+	for grub-devel@gnu.org; Fri, 11 Mar 2016 11:32:55 -0500
+Received: from userp1040.oracle.com ([156.151.31.81]:42990)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1aePgm-0005Jt-82
-	for grub-devel@gnu.org; Fri, 11 Mar 2016 11:13:20 -0500
-Received: by mail-wm0-x244.google.com with SMTP id p65so3320706wmp.1
-	for <grub-devel@gnu.org>; Fri, 11 Mar 2016 08:13:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:cc; bh=nAJcyKsP1pIYeoxsCyXKP+zdB8RJzC+zk3FluXk2Ebc=;
-	b=arOoe4AnRy5EUHi8KEQyv9P9j2yu+1VNQJZMjk9M/b+VPAixNCa2+fw+Sbwiwbh+bi
-	wVm4Lxuhz1ITWCrpIhQJu/JGrmi079vUqgIXwh0Zbt+BkUm0yrdqIVHTcmQcuS9RRhsf
-	sAbEKXk4XymzsPHrFA6n9jwxxPBPPJatJDpYw/dGwC/+hJV2Jgxuq+3sKw85s1v5CDR7
-	+nDwSJdGgVIM6myGe+/q8BiazvzB6tQN4Pc6ZNWyOZ++KuOaAZ88PsoNEpmqhmcrn+Yy
-	jD0nTtESYK6B+wgUFQmaZ5TuJh9TFx5E3RAFI44a7bXNfCsaKaaokMKZ6uw42g2Vmh3+
-	5RXg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20130820;
-	h=x-gm-message-state:mime-version:in-reply-to:references:date
-	:message-id:subject:from:to:cc;
-	bh=nAJcyKsP1pIYeoxsCyXKP+zdB8RJzC+zk3FluXk2Ebc=;
-	b=IANJ+d89dd+EjkitnimFYUe3Ty/8M2szSgoWBhOxBxHIfVyCCQUPq3c1vgqPI7Xm5K
-	ojbgBlzVbUD4fmpH5pxvgwq8JtiQjazD3oKpCx7QQCTsAZkA3lChR8zCaC2z8ibTwwUQ
-	1ABppsV/MA87Mqv+oyH71YsHkxtEl1TkgcOr66sJcckXOmvR1vbPuCZt1TrruS0MoUCV
-	+fPIJfQCB4M49ypbNCsEnZhLPCXzrxI3IRvNp/Hyo6HaiWrLe+Dup4Xl2j5YvHl4SV+O
-	j88RR496IISZM2VznIUYOqpj2wniDEJ+J0J3SjrUCCZa/KIjKc38tyvI2xYkNhlqV/T9
-	yLXg==
-X-Gm-Message-State: AD7BkJIC0bFXuGEwP9mfAWiF/Pl5Te9VvTcbIwEsMzmq6I9T51AkEgXFiO56kBlc68nO04Pzkv2/Rj6gZ+SCYg==
-MIME-Version: 1.0
-X-Received: by 10.28.45.132 with SMTP id t126mr3619820wmt.86.1457712799655;
-	Fri, 11 Mar 2016 08:13:19 -0800 (PST)
-Received: by 10.28.22.211 with HTTP; Fri, 11 Mar 2016 08:13:19 -0800 (PST)
-In-Reply-To: <20160311160635.GB3500@olila.local.net-space.pl>
+	(envelope-from <daniel.kiper@oracle.com>) id 1aePzf-00049q-Jv
+	for grub-devel@gnu.org; Fri, 11 Mar 2016 11:32:51 -0500
+Received: from aserv0021.oracle.com (aserv0021.oracle.com [141.146.126.233])
+	by userp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
+	ESMTP id u2BGWeE1004383
+	(version=TLSv1 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK);
+	Fri, 11 Mar 2016 16:32:41 GMT
+Received: from aserv0121.oracle.com (aserv0121.oracle.com [141.146.126.235])
+	by aserv0021.oracle.com (8.13.8/8.13.8) with ESMTP id u2BGWeLx014169
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=FAIL);
+	Fri, 11 Mar 2016 16:32:40 GMT
+Received: from abhmp0004.oracle.com (abhmp0004.oracle.com [141.146.116.10])
+	by aserv0121.oracle.com (8.13.8/8.13.8) with ESMTP id u2BGWdDm026961;
+	Fri, 11 Mar 2016 16:32:40 GMT
+Received: from olila.local.net-space.pl (/10.175.176.247)
+	by default (Oracle Beehive Gateway v4.0)
+	with ESMTP ; Fri, 11 Mar 2016 08:32:39 -0800
+Date: Fri, 11 Mar 2016 17:32:33 +0100
+From: Daniel Kiper <daniel.kiper@oracle.com>
+To: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+Subject: Re: [GRUB2 PATCH v3 0/4] multiboot2: Add two extensions
+Message-ID: <20160311163233.GD3500@olila.local.net-space.pl>
 References: <1456937500-7855-1-git-send-email-daniel.kiper@oracle.com>
-	<1456937500-7855-5-git-send-email-daniel.kiper@oracle.com>
-	<CAEaD8JNoFgYTBbptLRf=vu4R9pdsD9U8hrKS5AMMaic9X0-bEg@mail.gmail.com>
-	<20160311160635.GB3500@olila.local.net-space.pl>
-Date: Fri, 11 Mar 2016 17:13:19 +0100
-Message-ID: <CAEaD8JN7AsoaG+cAdxbRbLN8BgDMS0W5JDU9UpFok081tyxx2A@mail.gmail.com>
-Subject: Re: [GRUB2 PATCH v3 4/4] multiboot2: Add support for relocatable
-	images
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-To: Daniel Kiper <daniel.kiper@oracle.com>
-Content-Type: multipart/alternative; boundary=001a114228329bb385052dc83511
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2a00:1450:400c:c09::244
+	<20160309104838.GK3500@olila.local.net-space.pl>
+	<CAEaD8JP3A=-f_kZtSaWxoKeFTcAYNrprkwRPviMEyXan+Ne81g@mail.gmail.com>
+	<20160311131400.GX3500@olila.local.net-space.pl>
+	<CAEaD8JOsY6DrGRcouuQ8hWQBU4V5S9B5DOCTYZD2Si1otAYeoA@mail.gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CAEaD8JOsY6DrGRcouuQ8hWQBU4V5S9B5DOCTYZD2Si1otAYeoA@mail.gmail.com>
+User-Agent: Mutt/1.5.21 (2010-09-15)
+X-Source-IP: aserv0021.oracle.com [141.146.126.233]
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
+X-Received-From: 156.151.31.81
 X-Mailman-Approved-At: Fri, 11 Mar 2016 16:47:25 -0500
 Cc: "jgross@suse.com" <jgross@suse.com>,
 	"grub-devel@gnu.org" <grub-devel@gnu.org>,
@@ -84,79 +76,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 11 Mar 2016 16:13:26 -0000
+X-List-Received-Date: Fri, 11 Mar 2016 16:32:56 -0000
 
---001a114228329bb385052dc83511
-Content-Type: text/plain; charset=UTF-8
+On Fri, Mar 11, 2016 at 04:44:00PM +0100, Vladimir 'phcoder' Serbinenko wrote:
 
->
->
-> > > +  if (relocatable)
-> > > +    {
-> > > +      if (base_addr > min_addr)
-> > > +       grub_multiboot_payload_eip += base_addr - min_addr;
-> > > +      else
-> > > +       grub_multiboot_payload_eip -= min_addr - base_addr;
-> > > +    }
-> > > +
-> > >
-> > Why is it relative to min_addr? Sounds like it should be just an offset
->
-> Ugh... IIRC, it has meaning but I forgot what. I will check it.
-> However, this means that I must put comment here.
->
+[...]
 
-Is it possible that you have confused link address and minimal loading
-address? How is entry usually specified in ELF? How do you suggest it
-should be done in mb headers?
+> multiboot2 spec is a rolling update.
 
->
-> > from base addr. What do ET_DYN files use?
->
-> I will take a look.
->
-> Daniel
->
+OK. So, I think that we should do this in that way:
+  - apply this patch series after polishing;
+    I hope that it will happen next week,
+  - update multiboot2 doc,
+  - add grub_relocator32_efi;
+    should it be 2.02 goal?
+  - agree and add support for ELF relocations;
+    should it be 2.02 goal?
 
+Does it make sense?
 
--- 
-Regards
-Vladimir 'phcoder' Serbinenko
-
---001a114228329bb385052dc83511
-Content-Type: text/html; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-
-<blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1p=
-x #ccc solid;padding-left:1ex"><br>
-&gt; &gt; +=C2=A0 if (relocatable)<br>
-&gt; &gt; +=C2=A0 =C2=A0 {<br>
-&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 if (base_addr &gt; min_addr)<br>
-&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0grub_multiboot_payload_eip +=3D base_=
-addr - min_addr;<br>
-&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 else<br>
-&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0grub_multiboot_payload_eip -=3D min_a=
-ddr - base_addr;<br>
-&gt; &gt; +=C2=A0 =C2=A0 }<br>
-&gt; &gt; +<br>
-&gt; &gt;<br>
-&gt; Why is it relative to min_addr? Sounds like it should be just an offse=
-t<br>
-<br>
-Ugh... IIRC, it has meaning but I forgot what. I will check it.<br>
-However, this means that I must put comment here.<br></blockquote><div>=C2=
-=A0</div><div>Is it possible that you have confused link address and minima=
-l loading address? How is entry usually specified in ELF? How do you sugges=
-t it should be done in mb headers?</div><blockquote class=3D"gmail_quote" s=
-tyle=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">
-<br>
-&gt; from base addr. What do ET_DYN files use?<br>
-<br>
-I will take a look.<br>
-<br>
-Daniel<br>
-</blockquote><br><br>-- <br>Regards<br>Vladimir &#39;phcoder&#39; Serbinenk=
-o<br><br>
-
---001a114228329bb385052dc83511--
+Daniel
 
