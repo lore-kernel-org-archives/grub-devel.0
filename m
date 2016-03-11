@@ -1,58 +1,58 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aeUu8-0006XE-S7
+	id 1aeUu8-0006WZ-Lk
 	for mharc-grub-devel@gnu.org; Fri, 11 Mar 2016 16:47:28 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:35243)
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:35737)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1aeP9w-0004m0-Ug
-	for grub-devel@gnu.org; Fri, 11 Mar 2016 10:39:26 -0500
+	(envelope-from <phcoder@gmail.com>) id 1aePBY-000780-Qb
+	for grub-devel@gnu.org; Fri, 11 Mar 2016 10:41:10 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1aeP9u-0002h9-Vf
-	for grub-devel@gnu.org; Fri, 11 Mar 2016 10:39:24 -0500
-Received: from mail-wm0-x243.google.com ([2a00:1450:400c:c09::243]:33376)
+	(envelope-from <phcoder@gmail.com>) id 1aePBX-0003GZ-E3
+	for grub-devel@gnu.org; Fri, 11 Mar 2016 10:41:04 -0500
+Received: from mail-wm0-x244.google.com ([2a00:1450:400c:c09::244]:35588)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1aeP9u-0002gv-DO
-	for grub-devel@gnu.org; Fri, 11 Mar 2016 10:39:22 -0500
-Received: by mail-wm0-x243.google.com with SMTP id n186so3152427wmn.0
-	for <grub-devel@gnu.org>; Fri, 11 Mar 2016 07:39:21 -0800 (PST)
+	(envelope-from <phcoder@gmail.com>) id 1aePBX-0003FW-2l
+	for grub-devel@gnu.org; Fri, 11 Mar 2016 10:41:03 -0500
+Received: by mail-wm0-x244.google.com with SMTP id n205so3141959wmf.2
+	for <grub-devel@gnu.org>; Fri, 11 Mar 2016 07:41:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:cc; bh=Ybu8UubDLf+CEJQqXv9YQ4mpLsDClu8x7BXYiACux58=;
-	b=jZywYHFcFFVroQVWJpK2iWiWoHkFyyfIwZJuG1gzSKxI0x/M655hbBwX1+DEsPsW9x
-	6dDSO8tItDweBe16apAZHK2apV4rptkARVzKVyXAf7eHuJ028DufqXAaM8+lbMZCSvqU
-	1YSUSQuhS+jnTAAZ/G8w3ZgaVqUugAGDzVqxZiibqgSJewaxARrrAiyf4UIChz3GOOEL
-	wXahV7kyT7h7MjlEAzwRALexDqaXL0dJ+haQBbplPJG2WV+8b3jqAmPYA4S2c3PzlR4J
-	23UUMcGFVN1Rff5L97XucX80qLrJfion8C2ufPxGcGTnIxMhOd+H7RmFbWO6ldc0Su+u
-	54Iw==
+	:cc; bh=TfBx1tom2WReAYdZ/W/ArrI8BbmO9Qg8eXIhNrQGHQI=;
+	b=te3u5vG4b4ibhebb6KBUgAxm2UU1+HA4UV5Q1K6UzYVpZxehcm8MOM7tRIUxXu+uwY
+	ZqBcgVhZtgmKsbEJdngF292q3XCWd2iqnQ+IQZtgJPOqxKErWB8OH/T8dS2wHrm041Wm
+	nciDPIuziarNbfvBE5fva8D1cEhT/e1vdCNLMiLKOvYAuKrZeiY+MVxBP5MxnZlrbA0U
+	yuKXapzi4dDW1dORxUpmFG8kkREmGI4v0uajcz88hDEUS5DeB5MFq+bdGR2eXCcaGoE9
+	Bpr4Eyiztw/OGgjp2lliTxYiG6ZC6nXBtVHkRmNf2HhGqAlSudVnQZrUnkSdSxa9UHLX
+	iJPA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20130820;
 	h=x-gm-message-state:mime-version:in-reply-to:references:date
 	:message-id:subject:from:to:cc;
-	bh=Ybu8UubDLf+CEJQqXv9YQ4mpLsDClu8x7BXYiACux58=;
-	b=a5LG+ZUK2GKbEUNlIVL1Vwig3AHH4EPXZC4oDR4fg4DxTTTMPB4VMD+846kdErV4s/
-	Jq5V7dqujfsVUbtrwfRiP4Z4SDk92zwzHV0y41ec/KIxaVaeirGbTvyTvpnqsNNsyJXn
-	2c0eAUJCNowrC4NOSMhfRwMjPmuoN73QPMkOJWYEXap403queBcKs4MGUqT3/yMCmXzn
-	PiX6xyO1sZt3mfVVop9OMerdyFJzF0FGyTqCjegD4yZiiNEmw5AA4CXX6B6Pew4iBsN9
-	4JnKJwyJHe/Yihq4XUsogTmPlID1ExhpAQQsExaiMxMGq595DLEXhcX1ddhGzm76oFhB
-	B3/A==
-X-Gm-Message-State: AD7BkJJv/eVntsYmRmso+sLGLGMv66XpMcNErtClrWldjUwTMWUKDHB8zuurcnIkXpJwpZI8qSrrd279YN50ig==
+	bh=TfBx1tom2WReAYdZ/W/ArrI8BbmO9Qg8eXIhNrQGHQI=;
+	b=X993s0Ikc0ghzxy47dekqJMHxueRJIF6aLFUUnOi3HaEaT8irDAnxNnwshT7orM7I6
+	BjgafkGNtCf58Nz2Dw9d5ySJ0cuXgcySGnneSZc49MvH3WjI7sYZiMNGbNBN6zzQ2343
+	2fAZ2nXVSlA7klWRF/3tuM8T6jkTTycI630IsuOsTrObZYaij1NCpyisqEEl16FXnMV+
+	K6dtpEMX8gspLuo7Ss/HB0SnpmNpgmATuaPpsQQmkLRuPha9OmGsr8Pi5LNJKGR2sCbk
+	McNVovQJmg9ZPsyR4WwDdzHCofyPgqVsfxtNbaZtXUsw5ajVcsy5Pb8OfUACgCigq65a
+	W7gg==
+X-Gm-Message-State: AD7BkJKJ9Evv6BRb4I+Bkuy656MpLNY5/UNTWOF9RNKQNPD+qTdjvYf28HLe7p9jXM57blvkoNxIhPVzQZv7CA==
 MIME-Version: 1.0
-X-Received: by 10.28.113.155 with SMTP id d27mr3760123wmi.67.1457710761351;
-	Fri, 11 Mar 2016 07:39:21 -0800 (PST)
-Received: by 10.28.22.211 with HTTP; Fri, 11 Mar 2016 07:39:21 -0800 (PST)
-In-Reply-To: <20160311132710.GZ3500@olila.local.net-space.pl>
+X-Received: by 10.194.121.136 with SMTP id lk8mr11452928wjb.92.1457710862379; 
+	Fri, 11 Mar 2016 07:41:02 -0800 (PST)
+Received: by 10.28.22.211 with HTTP; Fri, 11 Mar 2016 07:41:02 -0800 (PST)
+In-Reply-To: <20160311132324.GY3500@olila.local.net-space.pl>
 References: <1456937500-7855-1-git-send-email-daniel.kiper@oracle.com>
-	<1456937500-7855-3-git-send-email-daniel.kiper@oracle.com>
-	<CAEaD8JO_K74jVJFUAm2H9Ki7y-PQa8AM_Den9BDQYBEqvjLKPA@mail.gmail.com>
-	<20160311132710.GZ3500@olila.local.net-space.pl>
-Date: Fri, 11 Mar 2016 16:39:21 +0100
-Message-ID: <CAEaD8JP6Z29T0SLhKps1sN9aU8+-RioVLHGTYKWb0Sb9hZnd5g@mail.gmail.com>
-Subject: Re: [GRUB2 PATCH v3 2/4] multiboot2: Add tags used to pass
-	ImageHandle to loaded image
+	<1456937500-7855-2-git-send-email-daniel.kiper@oracle.com>
+	<CAEaD8JOUj_dF5EwpCzYt8a3T76T3wOzfVCTOy=WLhvR5XqqyAw@mail.gmail.com>
+	<20160311132324.GY3500@olila.local.net-space.pl>
+Date: Fri, 11 Mar 2016 16:41:02 +0100
+Message-ID: <CAEaD8JPkDo70RrWybCJVN+9d8YuekOTfybDMaJ9iBsr1L_4R2A@mail.gmail.com>
+Subject: Re: [GRUB2 PATCH v3 1/4] i386/relocator: Add grub_relocator64_efi
+	relocator
 From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
 To: Daniel Kiper <daniel.kiper@oracle.com>
-Content-Type: multipart/alternative; boundary=001a1147cd9c1da341052dc7bce9
+Content-Type: multipart/alternative; boundary=089e01227f422332f8052dc7c2b4
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2a00:1450:400c:c09::243
+X-Received-From: 2a00:1450:400c:c09::244
 X-Mailman-Approved-At: Fri, 11 Mar 2016 16:47:25 -0500
 Cc: "jgross@suse.com" <jgross@suse.com>,
 	"grub-devel@gnu.org" <grub-devel@gnu.org>,
@@ -84,156 +84,88 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 11 Mar 2016 15:39:27 -0000
+X-List-Received-Date: Fri, 11 Mar 2016 15:41:11 -0000
 
---001a1147cd9c1da341052dc7bce9
+--089e01227f422332f8052dc7c2b4
 Content-Type: text/plain; charset=UTF-8
 
 On Friday, March 11, 2016, Daniel Kiper <daniel.kiper@oracle.com> wrote:
 
-> On Thu, Mar 10, 2016 at 09:26:06PM +0100, Vladimir 'phcoder' Serbinenko
+> On Thu, Mar 10, 2016 at 09:23:23PM +0100, Vladimir 'phcoder' Serbinenko
 > wrote:
 > > On Wednesday, March 2, 2016, Daniel Kiper <daniel.kiper@oracle.com
 > <javascript:;>> wrote:
 > >
-> > > Add tags used to pass ImageHandle to loaded image if requested.
-> > > It is used by at least ExitBootServices() function.
+> > > Add grub_relocator64_efi relocator. It will be used on EFI 64-bit
+> platforms
+> > > when multiboot2 compatible image requests MULTIBOOT_TAG_TYPE_EFI_BS.
+> > > Relocator
+> > > will set lower parts of %rax and %rbx accordingly to multiboot2
+> > > specification.
+> > > On the other hand processor mode, just before jumping into loaded
+> image,
+> > > will
+> > > be set accordingly to Unified Extensible Firmware Interface
+> Specification,
+> > > Version 2.4 Errata B, section 2.3.4, x64 Platforms, boot services.
+> This way
+> > > loaded image will be able to use EFI boot services without any issues.
 > > >
+> > > If idea is accepted I will prepare grub_relocator32_efi relocator too.
+>
+> OK, as I can see idea in general is accepted. Do you want
+> grub_relocator32_efi in 2.02 or 2.03 is OK?
+>
 > > > Signed-off-by: Daniel Kiper <daniel.kiper@oracle.com <javascript:;>
 > <javascript:;>>
 > > > ---
 > > > v3 - suggestions/fixes:
-> > >    - mbi EFI related stuff size calculation
-> > >      should depend on target architecture
-> > >      (suggested by Konrad Rzeszutek Wilk),
-> > >    - use plain type instead of pointer
-> > >      dereference as sizeof() argument
-> > >      (suggested by Konrad Rzeszutek Wilk),
-> > >    - improve commit message
-> > >      (suggested by Konrad Rzeszutek Wilk).
+> > >    - reuse grub-core/lib/i386/relocator64.S code
+> > >      instead of creating separate assembly file
+> > >      (suggested by Vladimir 'phcoder' Serbinenko),
+> > >    - grub_multiboot_boot() cleanup
+> > >      (suggested by Vladimir 'phcoder' Serbinenko),
+> > >    - reuse multiboot_header_tag_entry_address struct instead
+> > >      of creating new one for EFI 64-bit entry point
+> > >      (suggested by Vladimir 'phcoder' Serbinenko).
 > > > ---
-> > >  grub-core/loader/multiboot_mbi2.c |   50
-> > > ++++++++++++++++++++++++++++++-------
-> > >  include/multiboot2.h              |   16 ++++++++++++
-> > >  2 files changed, 57 insertions(+), 9 deletions(-)
+> > >  grub-core/lib/i386/relocator.c    |   48
+> > > ++++++++++++++++++++++++++++++++++
+> > >  grub-core/lib/i386/relocator64.S  |    3 +++
+> > >  grub-core/loader/multiboot.c      |   51
+> > > +++++++++++++++++++++++++++++++++----
+> > >  grub-core/loader/multiboot_mbi2.c |   19 +++++++++++---
+> > >  include/grub/i386/multiboot.h     |   11 ++++++++
+> > >  include/grub/i386/relocator.h     |   21 +++++++++++++++
+> > >  include/multiboot2.h              |    1 +
+> > >  7 files changed, 145 insertions(+), 9 deletions(-)
 > > >
-> > > diff --git a/grub-core/loader/multiboot_mbi2.c
-> > > b/grub-core/loader/multiboot_mbi2.c
-> > > index a3dca90..7591edc 100644
-> > > --- a/grub-core/loader/multiboot_mbi2.c
-> > > +++ b/grub-core/loader/multiboot_mbi2.c
-> > > @@ -172,6 +172,8 @@ grub_multiboot_load (grub_file_t file, const char
-> > > *filename)
-> > >               case MULTIBOOT_TAG_TYPE_NETWORK:
-> > >               case MULTIBOOT_TAG_TYPE_EFI_MMAP:
-> > >               case MULTIBOOT_TAG_TYPE_EFI_BS:
-> > > +             case MULTIBOOT_TAG_TYPE_EFI32_IH:
-> > > +             case MULTIBOOT_TAG_TYPE_EFI64_IH:
-> > >                 break;
+> > > diff --git a/grub-core/lib/i386/relocator.c
+> > > b/grub-core/lib/i386/relocator.c
+> > > index 71dd4f0..2b0c260 100644
+> > > --- a/grub-core/lib/i386/relocator.c
+> > > +++ b/grub-core/lib/i386/relocator.c
+> > > @@ -69,6 +69,13 @@ extern grub_uint64_t grub_relocator64_rsi;
+> > >  extern grub_addr_t grub_relocator64_cr3;
+> > >  extern struct grub_i386_idt grub_relocator16_idt;
 > > >
-> > >               default:
-> > > @@ -407,16 +409,22 @@ grub_multiboot_get_mbi_size (void)
-> > >                  + grub_get_multiboot_mmap_count ()
-> > >                  * sizeof (struct multiboot_mmap_entry)),
-> > > MULTIBOOT_TAG_ALIGN)
-> > >      + ALIGN_UP (sizeof (struct multiboot_tag_framebuffer),
-> > > MULTIBOOT_TAG_ALIGN)
 > > > +#ifdef GRUB_MACHINE_EFI
-> > > +#ifdef __i386__
-> > >      + ALIGN_UP (sizeof (struct multiboot_tag_efi32),
-> MULTIBOOT_TAG_ALIGN)
-> > > +    + ALIGN_UP (sizeof (struct multiboot_tag_efi32_ih),
-> > > MULTIBOOT_TAG_ALIGN)
-> > > +#endif
 > > > +#ifdef __x86_64__
-> > >      + ALIGN_UP (sizeof (struct multiboot_tag_efi64),
-> MULTIBOOT_TAG_ALIGN)
-> > > +    + ALIGN_UP (sizeof (struct multiboot_tag_efi64_ih),
-> > > MULTIBOOT_TAG_ALIGN)
+> > > +extern grub_uint8_t grub_relocator64_efi_start;
+> > > +extern grub_uint8_t grub_relocator64_efi_end;
 > > > +#endif
-> > > +    + ALIGN_UP (sizeof (struct multiboot_tag_efi_mmap)
-> > > +               + efi_mmap_size, MULTIBOOT_TAG_ALIGN)
-> > > +#endif
-> > >
-> > It doesn't need to be exact. It's just an upper bound. Feel free to
-> > simplify knowing this, removing few #ifdef.
->
-> OK.
->
-> > >      + ALIGN_UP (sizeof (struct multiboot_tag_old_acpi)
-> > >                 + sizeof (struct grub_acpi_rsdp_v10),
-> MULTIBOOT_TAG_ALIGN)
-> > >      + acpiv2_size ()
-> > >      + net_size ()
-> > > -#ifdef GRUB_MACHINE_EFI
-> > > -    + ALIGN_UP (sizeof (struct multiboot_tag_efi_mmap)
-> > > -               + efi_mmap_size, MULTIBOOT_TAG_ALIGN)
-> > > -#endif
-> > >      + sizeof (struct multiboot_tag_vbe) + MULTIBOOT_TAG_ALIGN - 1
-> > >      + sizeof (struct multiboot_tag_apm) + MULTIBOOT_TAG_ALIGN - 1;
-> > >  }
-> > > @@ -907,11 +915,35 @@ grub_multiboot_make_mbi (grub_uint32_t *target)
-> > >
-> > >    if (keep_bs)
-> > >      {
-> > > -      struct multiboot_tag *tag = (struct multiboot_tag *) ptrorig;
-> > > -      tag->type = MULTIBOOT_TAG_TYPE_EFI_BS;
-> > > -      tag->size = sizeof (struct multiboot_tag);
-> > > -      ptrorig += ALIGN_UP (tag->size, MULTIBOOT_TAG_ALIGN)
-> > > -       / sizeof (grub_properly_aligned_t);
-> > > +      {
-> > > +       struct multiboot_tag *tag = (struct multiboot_tag *) ptrorig;
-> > > +       tag->type = MULTIBOOT_TAG_TYPE_EFI_BS;
-> > > +       tag->size = sizeof (struct multiboot_tag);
-> > > +       ptrorig += ALIGN_UP (tag->size, MULTIBOOT_TAG_ALIGN)
-> > > +         / sizeof (grub_properly_aligned_t);
-> > > +      }
-> > > +
-> > > +#ifdef __i386__
-> > > +      {
-> > > +       struct multiboot_tag_efi32_ih *tag = (struct
-> > > multiboot_tag_efi32_ih *) ptrorig;
-> > > +       tag->type = MULTIBOOT_TAG_TYPE_EFI32_IH;
-> > > +       tag->size = sizeof (struct multiboot_tag_efi32_ih);
-> > > +       tag->pointer = (grub_addr_t) grub_efi_image_handle;
-> > > +       ptrorig += ALIGN_UP (tag->size, MULTIBOOT_TAG_ALIGN)
-> > > +         / sizeof (grub_properly_aligned_t);
-> > > +      }
 > > > +#endif
 > > > +
-> > > +#ifdef __x86_64__
-> > > +      {
-> > > +       struct multiboot_tag_efi64_ih *tag = (struct
-> > > multiboot_tag_efi64_ih *) ptrorig;
-> > > +       tag->type = MULTIBOOT_TAG_TYPE_EFI64_IH;
-> > > +       tag->size = sizeof (struct multiboot_tag_efi64_ih);
-> > > +       tag->pointer = (grub_addr_t) grub_efi_image_handle;
-> > > +       ptrorig += ALIGN_UP (tag->size, MULTIBOOT_TAG_ALIGN)
-> > > +         / sizeof (grub_properly_aligned_t);
-> > > +      }
-> > > +#endif
-> > >      }
-> > >  #endif
 > > >
-> > > diff --git a/include/multiboot2.h b/include/multiboot2.h
-> > > index d96aa40..36a174f 100644
-> > > --- a/include/multiboot2.h
-> > > +++ b/include/multiboot2.h
-> > > @@ -60,6 +60,8 @@
-> > >  #define MULTIBOOT_TAG_TYPE_NETWORK           16
-> > >  #define MULTIBOOT_TAG_TYPE_EFI_MMAP          17
-> > >  #define MULTIBOOT_TAG_TYPE_EFI_BS            18
-> > > +#define MULTIBOOT_TAG_TYPE_EFI32_IH          19
-> > > +#define MULTIBOOT_TAG_TYPE_EFI64_IH          20
-> > >
-> > Is there a followup to define those in texi doc as well?
+> > Can we move this and all to a separate file to avoid too many #ifdef ?
 >
-> No problem. Which one should I update?
+> Do you think about grub-core/lib/i386/relocator-efi.c or something like
+> that?
 >
-It's in the branch 'multiboot2' in git:
-http://git.savannah.gnu.org/cgit/grub.git/tree/doc/multiboot.texi?h=multiboot2
+ grub-core/lib/x86_64/efi/relocator.c would probably fit in naming scheme
+the best
 
-
+> If yes then I do not think it is a problem.
 >
 > Daniel
 >
@@ -243,213 +175,110 @@ http://git.savannah.gnu.org/cgit/grub.git/tree/doc/multiboot.texi?h=multiboot2
 Regards
 Vladimir 'phcoder' Serbinenko
 
---001a1147cd9c1da341052dc7bce9
+--089e01227f422332f8052dc7c2b4
 Content-Type: text/html; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
 <br><br>On Friday, March 11, 2016, Daniel Kiper &lt;<a href=3D"mailto:danie=
 l.kiper@oracle.com">daniel.kiper@oracle.com</a>&gt; wrote:<br><blockquote c=
 lass=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;=
-padding-left:1ex">On Thu, Mar 10, 2016 at 09:26:06PM +0100, Vladimir &#39;p=
+padding-left:1ex">On Thu, Mar 10, 2016 at 09:23:23PM +0100, Vladimir &#39;p=
 hcoder&#39; Serbinenko wrote:<br>
 &gt; On Wednesday, March 2, 2016, Daniel Kiper &lt;<a href=3D"javascript:;"=
  onclick=3D"_e(event, &#39;cvml&#39;, &#39;daniel.kiper@oracle.com&#39;)">d=
 aniel.kiper@oracle.com</a>&gt; wrote:<br>
 &gt;<br>
-&gt; &gt; Add tags used to pass ImageHandle to loaded image if requested.<b=
+&gt; &gt; Add grub_relocator64_efi relocator. It will be used on EFI 64-bit=
+ platforms<br>
+&gt; &gt; when multiboot2 compatible image requests MULTIBOOT_TAG_TYPE_EFI_=
+BS.<br>
+&gt; &gt; Relocator<br>
+&gt; &gt; will set lower parts of %rax and %rbx accordingly to multiboot2<b=
 r>
-&gt; &gt; It is used by at least ExitBootServices() function.<br>
+&gt; &gt; specification.<br>
+&gt; &gt; On the other hand processor mode, just before jumping into loaded=
+ image,<br>
+&gt; &gt; will<br>
+&gt; &gt; be set accordingly to Unified Extensible Firmware Interface Speci=
+fication,<br>
+&gt; &gt; Version 2.4 Errata B, section 2.3.4, x64 Platforms, boot services=
+. This way<br>
+&gt; &gt; loaded image will be able to use EFI boot services without any is=
+sues.<br>
 &gt; &gt;<br>
+&gt; &gt; If idea is accepted I will prepare grub_relocator32_efi relocator=
+ too.<br>
+<br>
+OK, as I can see idea in general is accepted. Do you want<br>
+grub_relocator32_efi in 2.02 or 2.03 is OK?<br>
+<br>
 &gt; &gt; Signed-off-by: Daniel Kiper &lt;<a href=3D"javascript:;" onclick=
 =3D"_e(event, &#39;cvml&#39;, &#39;daniel.kiper@oracle.com&#39;)">daniel.ki=
 per@oracle.com</a> &lt;javascript:;&gt;&gt;<br>
 &gt; &gt; ---<br>
 &gt; &gt; v3 - suggestions/fixes:<br>
-&gt; &gt;=C2=A0 =C2=A0 - mbi EFI related stuff size calculation<br>
-&gt; &gt;=C2=A0 =C2=A0 =C2=A0 should depend on target architecture<br>
-&gt; &gt;=C2=A0 =C2=A0 =C2=A0 (suggested by Konrad Rzeszutek Wilk),<br>
-&gt; &gt;=C2=A0 =C2=A0 - use plain type instead of pointer<br>
-&gt; &gt;=C2=A0 =C2=A0 =C2=A0 dereference as sizeof() argument<br>
-&gt; &gt;=C2=A0 =C2=A0 =C2=A0 (suggested by Konrad Rzeszutek Wilk),<br>
-&gt; &gt;=C2=A0 =C2=A0 - improve commit message<br>
-&gt; &gt;=C2=A0 =C2=A0 =C2=A0 (suggested by Konrad Rzeszutek Wilk).<br>
-&gt; &gt; ---<br>
-&gt; &gt;=C2=A0 grub-core/loader/multiboot_mbi2.c |=C2=A0 =C2=A050<br>
-&gt; &gt; ++++++++++++++++++++++++++++++-------<br>
-&gt; &gt;=C2=A0 include/multiboot2.h=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 |=C2=A0 =C2=A016 ++++++++++++<br>
-&gt; &gt;=C2=A0 2 files changed, 57 insertions(+), 9 deletions(-)<br>
-&gt; &gt;<br>
-&gt; &gt; diff --git a/grub-core/loader/multiboot_mbi2.c<br>
-&gt; &gt; b/grub-core/loader/multiboot_mbi2.c<br>
-&gt; &gt; index a3dca90..7591edc 100644<br>
-&gt; &gt; --- a/grub-core/loader/multiboot_mbi2.c<br>
-&gt; &gt; +++ b/grub-core/loader/multiboot_mbi2.c<br>
-&gt; &gt; @@ -172,6 +172,8 @@ grub_multiboot_load (grub_file_t file, const =
-char<br>
-&gt; &gt; *filename)<br>
-&gt; &gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0case MULTIB=
-OOT_TAG_TYPE_NETWORK:<br>
-&gt; &gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0case MULTIB=
-OOT_TAG_TYPE_EFI_MMAP:<br>
-&gt; &gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0case MULTIB=
-OOT_TAG_TYPE_EFI_BS:<br>
-&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0case MULTIBOOT_T=
-AG_TYPE_EFI32_IH:<br>
-&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0case MULTIBOOT_T=
-AG_TYPE_EFI64_IH:<br>
-&gt; &gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0brea=
-k;<br>
-&gt; &gt;<br>
-&gt; &gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0default:<br=
+&gt; &gt;=C2=A0 =C2=A0 - reuse grub-core/lib/i386/relocator64.S code<br>
+&gt; &gt;=C2=A0 =C2=A0 =C2=A0 instead of creating separate assembly file<br=
 >
-&gt; &gt; @@ -407,16 +409,22 @@ grub_multiboot_get_mbi_size (void)<br>
-&gt; &gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 + g=
-rub_get_multiboot_mmap_count ()<br>
-&gt; &gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 * s=
-izeof (struct multiboot_mmap_entry)),<br>
-&gt; &gt; MULTIBOOT_TAG_ALIGN)<br>
-&gt; &gt;=C2=A0 =C2=A0 =C2=A0 + ALIGN_UP (sizeof (struct multiboot_tag_fram=
-ebuffer),<br>
-&gt; &gt; MULTIBOOT_TAG_ALIGN)<br>
+&gt; &gt;=C2=A0 =C2=A0 =C2=A0 (suggested by Vladimir &#39;phcoder&#39; Serb=
+inenko),<br>
+&gt; &gt;=C2=A0 =C2=A0 - grub_multiboot_boot() cleanup<br>
+&gt; &gt;=C2=A0 =C2=A0 =C2=A0 (suggested by Vladimir &#39;phcoder&#39; Serb=
+inenko),<br>
+&gt; &gt;=C2=A0 =C2=A0 - reuse multiboot_header_tag_entry_address struct in=
+stead<br>
+&gt; &gt;=C2=A0 =C2=A0 =C2=A0 of creating new one for EFI 64-bit entry poin=
+t<br>
+&gt; &gt;=C2=A0 =C2=A0 =C2=A0 (suggested by Vladimir &#39;phcoder&#39; Serb=
+inenko).<br>
+&gt; &gt; ---<br>
+&gt; &gt;=C2=A0 grub-core/lib/i386/relocator.c=C2=A0 =C2=A0 |=C2=A0 =C2=A04=
+8<br>
+&gt; &gt; ++++++++++++++++++++++++++++++++++<br>
+&gt; &gt;=C2=A0 grub-core/lib/i386/relocator64.S=C2=A0 |=C2=A0 =C2=A0 3 +++=
+<br>
+&gt; &gt;=C2=A0 grub-core/loader/multiboot.c=C2=A0 =C2=A0 =C2=A0 |=C2=A0 =
+=C2=A051<br>
+&gt; &gt; +++++++++++++++++++++++++++++++++----<br>
+&gt; &gt;=C2=A0 grub-core/loader/multiboot_mbi2.c |=C2=A0 =C2=A019 ++++++++=
++++---<br>
+&gt; &gt;=C2=A0 include/grub/i386/multiboot.h=C2=A0 =C2=A0 =C2=A0|=C2=A0 =
+=C2=A011 ++++++++<br>
+&gt; &gt;=C2=A0 include/grub/i386/relocator.h=C2=A0 =C2=A0 =C2=A0|=C2=A0 =
+=C2=A021 +++++++++++++++<br>
+&gt; &gt;=C2=A0 include/multiboot2.h=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 |=C2=A0 =C2=A0 1 +<br>
+&gt; &gt;=C2=A0 7 files changed, 145 insertions(+), 9 deletions(-)<br>
+&gt; &gt;<br>
+&gt; &gt; diff --git a/grub-core/lib/i386/relocator.c<br>
+&gt; &gt; b/grub-core/lib/i386/relocator.c<br>
+&gt; &gt; index 71dd4f0..2b0c260 100644<br>
+&gt; &gt; --- a/grub-core/lib/i386/relocator.c<br>
+&gt; &gt; +++ b/grub-core/lib/i386/relocator.c<br>
+&gt; &gt; @@ -69,6 +69,13 @@ extern grub_uint64_t grub_relocator64_rsi;<br>
+&gt; &gt;=C2=A0 extern grub_addr_t grub_relocator64_cr3;<br>
+&gt; &gt;=C2=A0 extern struct grub_i386_idt grub_relocator16_idt;<br>
+&gt; &gt;<br>
 &gt; &gt; +#ifdef GRUB_MACHINE_EFI<br>
-&gt; &gt; +#ifdef __i386__<br>
-&gt; &gt;=C2=A0 =C2=A0 =C2=A0 + ALIGN_UP (sizeof (struct multiboot_tag_efi3=
-2), MULTIBOOT_TAG_ALIGN)<br>
-&gt; &gt; +=C2=A0 =C2=A0 + ALIGN_UP (sizeof (struct multiboot_tag_efi32_ih)=
-,<br>
-&gt; &gt; MULTIBOOT_TAG_ALIGN)<br>
-&gt; &gt; +#endif<br>
 &gt; &gt; +#ifdef __x86_64__<br>
-&gt; &gt;=C2=A0 =C2=A0 =C2=A0 + ALIGN_UP (sizeof (struct multiboot_tag_efi6=
-4), MULTIBOOT_TAG_ALIGN)<br>
-&gt; &gt; +=C2=A0 =C2=A0 + ALIGN_UP (sizeof (struct multiboot_tag_efi64_ih)=
-,<br>
-&gt; &gt; MULTIBOOT_TAG_ALIGN)<br>
+&gt; &gt; +extern grub_uint8_t grub_relocator64_efi_start;<br>
+&gt; &gt; +extern grub_uint8_t grub_relocator64_efi_end;<br>
 &gt; &gt; +#endif<br>
-&gt; &gt; +=C2=A0 =C2=A0 + ALIGN_UP (sizeof (struct multiboot_tag_efi_mmap)=
-<br>
-&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0+ efi_mma=
-p_size, MULTIBOOT_TAG_ALIGN)<br>
-&gt; &gt; +#endif<br>
-&gt; &gt;<br>
-&gt; It doesn&#39;t need to be exact. It&#39;s just an upper bound. Feel fr=
-ee to<br>
-&gt; simplify knowing this, removing few #ifdef.<br>
-<br>
-OK.<br>
-<br>
-&gt; &gt;=C2=A0 =C2=A0 =C2=A0 + ALIGN_UP (sizeof (struct multiboot_tag_old_=
-acpi)<br>
-&gt; &gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0+ si=
-zeof (struct grub_acpi_rsdp_v10), MULTIBOOT_TAG_ALIGN)<br>
-&gt; &gt;=C2=A0 =C2=A0 =C2=A0 + acpiv2_size ()<br>
-&gt; &gt;=C2=A0 =C2=A0 =C2=A0 + net_size ()<br>
-&gt; &gt; -#ifdef GRUB_MACHINE_EFI<br>
-&gt; &gt; -=C2=A0 =C2=A0 + ALIGN_UP (sizeof (struct multiboot_tag_efi_mmap)=
-<br>
-&gt; &gt; -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0+ efi_mma=
-p_size, MULTIBOOT_TAG_ALIGN)<br>
-&gt; &gt; -#endif<br>
-&gt; &gt;=C2=A0 =C2=A0 =C2=A0 + sizeof (struct multiboot_tag_vbe) + MULTIBO=
-OT_TAG_ALIGN - 1<br>
-&gt; &gt;=C2=A0 =C2=A0 =C2=A0 + sizeof (struct multiboot_tag_apm) + MULTIBO=
-OT_TAG_ALIGN - 1;<br>
-&gt; &gt;=C2=A0 }<br>
-&gt; &gt; @@ -907,11 +915,35 @@ grub_multiboot_make_mbi (grub_uint32_t *tar=
-get)<br>
-&gt; &gt;<br>
-&gt; &gt;=C2=A0 =C2=A0 if (keep_bs)<br>
-&gt; &gt;=C2=A0 =C2=A0 =C2=A0 {<br>
-&gt; &gt; -=C2=A0 =C2=A0 =C2=A0 struct multiboot_tag *tag =3D (struct multi=
-boot_tag *) ptrorig;<br>
-&gt; &gt; -=C2=A0 =C2=A0 =C2=A0 tag-&gt;type =3D MULTIBOOT_TAG_TYPE_EFI_BS;=
-<br>
-&gt; &gt; -=C2=A0 =C2=A0 =C2=A0 tag-&gt;size =3D sizeof (struct multiboot_t=
-ag);<br>
-&gt; &gt; -=C2=A0 =C2=A0 =C2=A0 ptrorig +=3D ALIGN_UP (tag-&gt;size, MULTIB=
-OOT_TAG_ALIGN)<br>
-&gt; &gt; -=C2=A0 =C2=A0 =C2=A0 =C2=A0/ sizeof (grub_properly_aligned_t);<b=
-r>
-&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 {<br>
-&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0struct multiboot_tag *tag =3D (struct=
- multiboot_tag *) ptrorig;<br>
-&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0tag-&gt;type =3D MULTIBOOT_TAG_TYPE_E=
-FI_BS;<br>
-&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0tag-&gt;size =3D sizeof (struct multi=
-boot_tag);<br>
-&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0ptrorig +=3D ALIGN_UP (tag-&gt;size, =
-MULTIBOOT_TAG_ALIGN)<br>
-&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0/ sizeof (grub_properly_aligne=
-d_t);<br>
-&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 }<br>
-&gt; &gt; +<br>
-&gt; &gt; +#ifdef __i386__<br>
-&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 {<br>
-&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0struct multiboot_tag_efi32_ih *tag =
-=3D (struct<br>
-&gt; &gt; multiboot_tag_efi32_ih *) ptrorig;<br>
-&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0tag-&gt;type =3D MULTIBOOT_TAG_TYPE_E=
-FI32_IH;<br>
-&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0tag-&gt;size =3D sizeof (struct multi=
-boot_tag_efi32_ih);<br>
-&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0tag-&gt;pointer =3D (grub_addr_t) gru=
-b_efi_image_handle;<br>
-&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0ptrorig +=3D ALIGN_UP (tag-&gt;size, =
-MULTIBOOT_TAG_ALIGN)<br>
-&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0/ sizeof (grub_properly_aligne=
-d_t);<br>
-&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 }<br>
 &gt; &gt; +#endif<br>
 &gt; &gt; +<br>
-&gt; &gt; +#ifdef __x86_64__<br>
-&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 {<br>
-&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0struct multiboot_tag_efi64_ih *tag =
-=3D (struct<br>
-&gt; &gt; multiboot_tag_efi64_ih *) ptrorig;<br>
-&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0tag-&gt;type =3D MULTIBOOT_TAG_TYPE_E=
-FI64_IH;<br>
-&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0tag-&gt;size =3D sizeof (struct multi=
-boot_tag_efi64_ih);<br>
-&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0tag-&gt;pointer =3D (grub_addr_t) gru=
-b_efi_image_handle;<br>
-&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0ptrorig +=3D ALIGN_UP (tag-&gt;size, =
-MULTIBOOT_TAG_ALIGN)<br>
-&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0/ sizeof (grub_properly_aligne=
-d_t);<br>
-&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 }<br>
-&gt; &gt; +#endif<br>
-&gt; &gt;=C2=A0 =C2=A0 =C2=A0 }<br>
-&gt; &gt;=C2=A0 #endif<br>
 &gt; &gt;<br>
-&gt; &gt; diff --git a/include/multiboot2.h b/include/multiboot2.h<br>
-&gt; &gt; index d96aa40..36a174f 100644<br>
-&gt; &gt; --- a/include/multiboot2.h<br>
-&gt; &gt; +++ b/include/multiboot2.h<br>
-&gt; &gt; @@ -60,6 +60,8 @@<br>
-&gt; &gt;=C2=A0 #define MULTIBOOT_TAG_TYPE_NETWORK=C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A016<br>
-&gt; &gt;=C2=A0 #define MULTIBOOT_TAG_TYPE_EFI_MMAP=C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 17<br>
-&gt; &gt;=C2=A0 #define MULTIBOOT_TAG_TYPE_EFI_BS=C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 18<br>
-&gt; &gt; +#define MULTIBOOT_TAG_TYPE_EFI32_IH=C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 19<br>
-&gt; &gt; +#define MULTIBOOT_TAG_TYPE_EFI64_IH=C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 20<br>
-&gt; &gt;<br>
-&gt; Is there a followup to define those in texi doc as well?<br>
+&gt; Can we move this and all to a separate file to avoid too many #ifdef ?=
 <br>
-No problem. Which one should I update?<br></blockquote><div>It&#39;s in the=
- branch &#39;multiboot2&#39; in git: <a href=3D"http://git.savannah.gnu.org=
-/cgit/grub.git/tree/doc/multiboot.texi?h=3Dmultiboot2">http://git.savannah.=
-gnu.org/cgit/grub.git/tree/doc/multiboot.texi?h=3Dmultiboot2</a>=C2=A0</div=
-><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1=
-px #ccc solid;padding-left:1ex">
+<br>
+Do you think about grub-core/lib/i386/relocator-efi.c or something like tha=
+t?<br></blockquote><div>=C2=A0grub-core/lib/x86_64/efi/relocator.c would pr=
+obably fit in naming scheme the best</div><blockquote class=3D"gmail_quote"=
+ style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">
+If yes then I do not think it is a problem.<br>
 <br>
 Daniel<br>
 </blockquote><br><br>-- <br>Regards<br>Vladimir &#39;phcoder&#39; Serbinenk=
 o<br><br>
 
---001a1147cd9c1da341052dc7bce9--
+--089e01227f422332f8052dc7c2b4--
 
