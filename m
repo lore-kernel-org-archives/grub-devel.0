@@ -1,56 +1,50 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aePYd-0001LB-Ul
-	for mharc-grub-devel@gnu.org; Fri, 11 Mar 2016 11:04:56 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:43266)
+	id 1aePvm-0001wq-8M
+	for mharc-grub-devel@gnu.org; Fri, 11 Mar 2016 11:28:50 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:50367)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1aePYc-0001I6-Ae
-	for grub-devel@gnu.org; Fri, 11 Mar 2016 11:04:55 -0500
+	(envelope-from <prvs=2878e451e1=jbacik@fb.com>) id 1aePvj-0001vH-Gc
+	for grub-devel@gnu.org; Fri, 11 Mar 2016 11:28:48 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1aePYX-0002YV-9Z
-	for grub-devel@gnu.org; Fri, 11 Mar 2016 11:04:54 -0500
-Received: from mail-wm0-x22c.google.com ([2a00:1450:400c:c09::22c]:33675)
+	(envelope-from <prvs=2878e451e1=jbacik@fb.com>) id 1aePvf-0001z2-Bx
+	for grub-devel@gnu.org; Fri, 11 Mar 2016 11:28:47 -0500
+Received: from mx0a-00082601.pphosted.com ([67.231.145.42]:22911)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1aePYX-0002YO-2w
-	for grub-devel@gnu.org; Fri, 11 Mar 2016 11:04:49 -0500
-Received: by mail-wm0-x22c.google.com with SMTP id l68so23952952wml.0
-	for <grub-devel@gnu.org>; Fri, 11 Mar 2016 08:04:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:cc; bh=/nBrx9i0eHWNrd+uq0D1KPY9sUVZG9xytBSCJQKqMCE=;
-	b=JNbAzHBhK1NleYMSnjJEAtivw12rmgs2ZktQtzHjU52C+k6RUpqU2MM3gH1liJF3/K
-	IscTnK0EDmU/8ZyjpFWfgQVlX2uhgSJm+HPByklRqLcVXO0DqH8swpAyRCkkEEVba96N
-	qmzPmrzf3dWLw9CRzf4AoQ061H017fOCRI8bRZfLPfpcWVMlaFf5dfJhDSZ793WywAH0
-	PZALFBufUhZu5UcW5RTcY2UqrgfUGRvmx3sumcCtDaZIppQ3Him47we/3WhiNlidza+m
-	uMpOQ/kSlra8SlRD2DvizMGmRFO3sczhNj5meh6ZW78JL3uquYtAqlwiCUQjQDQRqLs8
-	eGNA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20130820;
-	h=x-gm-message-state:mime-version:in-reply-to:references:date
-	:message-id:subject:from:to:cc;
-	bh=/nBrx9i0eHWNrd+uq0D1KPY9sUVZG9xytBSCJQKqMCE=;
-	b=fGlKjLaK4gc0tefuAXQZA9nLELAJKnSoQOfLihc+7dV1LzJ7RApwZT6cFjsItsjyw1
-	/BRry8m6w/lvMnj9LsSXsuox7h5kcxsPuTyT/dLtJW+rlo93upZaRcb8VXeoExc9guiC
-	FqUYBKMzVNNz7/Wvtvcl+nxkm6Bq7fTLx7/jIKo7ZHxKQ4ZP8ICY7Nid2UA6fVthvy0k
-	IYGpq9yWY5uqbwRuy1WqFciYj8hfNNEnI7WqYEZKdlZG/1Tm+YiGtpnKFPN12itLq/9n
-	ZglFQ9RkkftNaWx+e0ae5VVvj/ASS3Ft5DtSrkwSi2Y+WTY8REiHXWazUL9HmA3whGZC
-	v2qA==
-X-Gm-Message-State: AD7BkJJYLba+glhjlD7kZWYmOiTPaltkKI6917I5+yQPqqPTZAVeui9+SKTtDDcPbYpzEnIrp209FFPmWI7fQw==
+	(envelope-from <prvs=2878e451e1=jbacik@fb.com>) id 1aePvf-0001yu-47
+	for grub-devel@gnu.org; Fri, 11 Mar 2016 11:28:43 -0500
+Received: from pps.filterd (m0044010.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.15.0.59/8.15.0.59) with SMTP id
+	u2BGPMtX003823
+	for <grub-devel@gnu.org>; Fri, 11 Mar 2016 08:28:40 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=fb.com;
+	h=from : to : subject : date
+	: message-id : mime-version : content-type; s=facebook;
+	bh=ifmXjKx1rrVZN16W1NI3uBdzt+Kpcsr7dUMin/yjD/U=;
+	b=Xm1sIOeWLTZR9IHEBdBC4RHHusq/T5evG4yiwxcZBW/FSQDtuy7fSuEk8HfHmri3atmD
+	KzmSx3nUoccTyRNP95IObn4UL/OfztWUlZJA/i5T1dHiBl2Fkj+vfxlQr7q8PQig1+y6
+	qa5kR/PJD5Y/5Za3ZDvHfFZSh8TqY/+BiUo= 
+Received: from mail.thefacebook.com ([199.201.64.23])
+	by mx0a-00082601.pphosted.com with ESMTP id 21kwmj15q7-1
+	(version=TLSv1/SSLv3 cipher=AES128-SHA bits=128 verify=NOT)
+	for <grub-devel@gnu.org>; Fri, 11 Mar 2016 08:28:40 -0800
+Received: from localhost (192.168.52.123) by mail.thefacebook.com
+	(192.168.16.20) with Microsoft SMTP Server (TLS) id 14.3.248.2;
+	Fri, 11 Mar 2016 08:28:37 -0800
+From: Josef Bacik <jbacik@fb.com>
+To: <kernel-team@fb.com>, <grub-devel@gnu.org>
+Subject: [PATCH 1/3] push/pop errno in initrd read file path
+Date: Fri, 11 Mar 2016 11:28:33 -0500
+Message-ID: <1457713715-31708-1-git-send-email-jbacik@fb.com>
+X-Mailer: git-send-email 2.5.0
 MIME-Version: 1.0
-X-Received: by 10.28.93.79 with SMTP id r76mr3874661wmb.32.1457712288334; Fri,
-	11 Mar 2016 08:04:48 -0800 (PST)
-Received: by 10.28.22.211 with HTTP; Fri, 11 Mar 2016 08:04:47 -0800 (PST)
-In-Reply-To: <20160309063845.GA20621@aepfle.de>
-References: <CAEaD8JPQdPkLWQjNpp2YX3KZJiFuA0bGKkNz7dzhVFHSYg068A@mail.gmail.com>
-	<20160309063845.GA20621@aepfle.de>
-Date: Fri, 11 Mar 2016 17:04:47 +0100
-Message-ID: <CAEaD8JOiDkfD82YqXu7FTuBXY7KxhM+rDygVQ=Ng5so3eKTG+g@mail.gmail.com>
-Subject: Re: Bugs and tasks for 2.02[~rc1]
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary=001a1145b40c218cf8052dc81704
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2a00:1450:400c:c09::22c
-Cc: Andrey Borzenkov <arvidjaar@gmail.com>, Colin Watson <cjwatson@debian.org>
+Content-Type: text/plain
+X-Originating-IP: [192.168.52.123]
+X-Proofpoint-Spam-Reason: safe
+X-FB-Internal: Safe
+X-Proofpoint-Virus-Version: vendor=fsecure engine=2.50.10432:, ,
+	definitions=2016-03-11_08:, , signatures=0
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic]
+X-Received-From: 67.231.145.42
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -63,72 +57,49 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 11 Mar 2016 16:04:55 -0000
+X-List-Received-Date: Fri, 11 Mar 2016 16:28:48 -0000
 
---001a1145b40c218cf8052dc81704
-Content-Type: text/plain; charset=UTF-8
+If you try to load an initrd from http and it errors out we will free the initrd
+context but continue on because net_tcp_socket_close() will reset the grub_errno
+as will grub_initrd_close().  So we'll lose the errno and return GRUB_ERR_NONE
+instead of the original error.  Add push/pulls to the appropriate places so we
+don't lose our errno.  Thanks,
 
-On Wednesday, March 9, 2016, Olaf Hering <olaf@aepfle.de> wrote:
+Signed-off-by: Josef Bacik <jbacik@fb.com>
+---
+ grub-core/loader/linux.c | 2 ++
+ grub-core/net/http.c     | 2 ++
+ 2 files changed, 4 insertions(+)
 
-> On Wed, Mar 02, Vladimir 'phcoder' Serbinenko wrote:
->
-> > I would like to come up with a complete list of 2.02 blockers in one
-> week time,
-> > so that we can have a reasonable timeline
->
-> Did anyone took the time to fix btrfs support (convert it from handling
-> btrfs as filesystem into that what it really is: a container of
-> subvolumes)?
->
-What is the problem with current approach? subvolume is little more than a
-directory from a point of view of read-only implementation
-
->
->
-> Olaf
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org <javascript:;>
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->
-
-
+diff --git a/grub-core/loader/linux.c b/grub-core/loader/linux.c
+index be6fa0f..bd61ca2 100644
+--- a/grub-core/loader/linux.c
++++ b/grub-core/loader/linux.c
+@@ -202,7 +202,9 @@ grub_initrd_init (int argc, char *argv[],
+       initrd_ctx->components[i].file = grub_file_open (fname);
+       if (!initrd_ctx->components[i].file)
+ 	{
++	  grub_error_push ();
+ 	  grub_initrd_close (initrd_ctx);
++	  grub_error_pop ();
+ 	  return grub_errno;
+ 	}
+       initrd_ctx->nfiles++;
+diff --git a/grub-core/net/http.c b/grub-core/net/http.c
+index 4684f8b..0eeb2f6 100644
+--- a/grub-core/net/http.c
++++ b/grub-core/net/http.c
+@@ -406,7 +406,9 @@ http_establish (struct grub_file *file, grub_off_t offset, int initial)
+   err = grub_net_send_tcp_packet (data->sock, nb, 1);
+   if (err)
+     {
++      grub_error_push ();
+       grub_net_tcp_close (data->sock, GRUB_NET_TCP_ABORT);
++      grub_error_pop ();
+       return err;
+     }
+ 
 -- 
-Regards
-Vladimir 'phcoder' Serbinenko
+2.5.0
 
---001a1145b40c218cf8052dc81704
-Content-Type: text/html; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-
-<br><br>On Wednesday, March 9, 2016, Olaf Hering &lt;<a href=3D"mailto:olaf=
-@aepfle.de">olaf@aepfle.de</a>&gt; wrote:<br><blockquote class=3D"gmail_quo=
-te" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex"=
->On Wed, Mar 02, Vladimir &#39;phcoder&#39; Serbinenko wrote:<br>
-<br>
-&gt; I would like to come up with a complete list of 2.02 blockers in one w=
-eek time,<br>
-&gt; so that we can have a reasonable timeline<br>
-<br>
-Did anyone took the time to fix btrfs support (convert it from handling<br>
-btrfs as filesystem into that what it really is: a container of subvolumes)=
-?<br></blockquote><div>What is the problem with current approach? subvolume=
- is little more than a directory from a point of view of read-only implemen=
-tation=C2=A0</div><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .=
-8ex;border-left:1px #ccc solid;padding-left:1ex">
-<br>
-<br>
-Olaf<br>
-<br>
-_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"javascript:;" onclick=3D"_e(event, &#39;cvml&#39;, &#39;Grub-dev=
-el@gnu.org&#39;)">Grub-devel@gnu.org</a><br>
-<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" target=3D"_bl=
-ank">https://lists.gnu.org/mailman/listinfo/grub-devel</a><br>
-</blockquote><br><br>-- <br>Regards<br>Vladimir &#39;phcoder&#39; Serbinenk=
-o<br><br>
-
---001a1145b40c218cf8052dc81704--
 
