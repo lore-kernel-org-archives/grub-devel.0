@@ -1,49 +1,59 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aeUu9-0006Z9-PF
-	for mharc-grub-devel@gnu.org; Fri, 11 Mar 2016 16:47:29 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:49255)
+	id 1aeUuA-0006ag-G5
+	for mharc-grub-devel@gnu.org; Fri, 11 Mar 2016 16:47:30 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:41181)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1aePqX-0000MN-Mw
-	for grub-devel@gnu.org; Fri, 11 Mar 2016 11:23:26 -0500
+	(envelope-from <phcoder@gmail.com>) id 1aeQwA-0007kL-43
+	for grub-devel@gnu.org; Fri, 11 Mar 2016 12:33:18 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1aePqT-00084O-Hc
-	for grub-devel@gnu.org; Fri, 11 Mar 2016 11:23:25 -0500
-Received: from aserp1040.oracle.com ([141.146.126.69]:28957)
+	(envelope-from <phcoder@gmail.com>) id 1aeQw9-0006IS-3e
+	for grub-devel@gnu.org; Fri, 11 Mar 2016 12:33:18 -0500
+Received: from mail-wm0-x242.google.com ([2a00:1450:400c:c09::242]:35589)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1aePqT-00083v-Ba
-	for grub-devel@gnu.org; Fri, 11 Mar 2016 11:23:21 -0500
-Received: from userv0022.oracle.com (userv0022.oracle.com [156.151.31.74])
-	by aserp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
-	ESMTP id u2BGNBpR032758
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Fri, 11 Mar 2016 16:23:12 GMT
-Received: from userv0122.oracle.com (userv0122.oracle.com [156.151.31.75])
-	by userv0022.oracle.com (8.14.4/8.13.8) with ESMTP id u2BGNB93002761
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256
-	verify=FAIL); Fri, 11 Mar 2016 16:23:11 GMT
-Received: from abhmp0015.oracle.com (abhmp0015.oracle.com [141.146.116.21])
-	by userv0122.oracle.com (8.14.4/8.14.4) with ESMTP id u2BGNAfP017116;
-	Fri, 11 Mar 2016 16:23:10 GMT
-Received: from olila.local.net-space.pl (/10.175.176.247)
-	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Fri, 11 Mar 2016 08:23:09 -0800
-Date: Fri, 11 Mar 2016 17:23:03 +0100
-From: Daniel Kiper <daniel.kiper@oracle.com>
-To: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Subject: Re: [GRUB2 PATCH v3 4/4] multiboot2: Add support for relocatable
-	images
-Message-ID: <20160311162303.GC3500@olila.local.net-space.pl>
-References: <1456937500-7855-1-git-send-email-daniel.kiper@oracle.com>
-	<1456937500-7855-5-git-send-email-daniel.kiper@oracle.com>
-	<CAEaD8JPKgV72W02UBeoqG-iSSTbisxAVhSzY6jGmB8bKZzMpRQ@mail.gmail.com>
+	(envelope-from <phcoder@gmail.com>) id 1aeQw8-0006IO-PA
+	for grub-devel@gnu.org; Fri, 11 Mar 2016 12:33:17 -0500
+Received: by mail-wm0-x242.google.com with SMTP id n205so3667936wmf.2
+	for <grub-devel@gnu.org>; Fri, 11 Mar 2016 09:33:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:cc; bh=Ix9TVIoJnxrR9/EuZQGgIs3DjzzwgzVWKsNk7METCaA=;
+	b=mmft2g0GdELab8OTbVsOu2ShyxgIqOXEGeM6v10no5fivncAaApAhictnfgL/U3tDU
+	2ubNXaxcmDrsrG59ysq2DEcQ7pjCoKQsLKbSLETKfAKTYd5mj5Li1zVOFwwmxGTzuemO
+	G9TZBj0q5tMWEQHqbQMWRcDNwjn/SYRwwMD6R/2Ok9UW/dW8uWi8mkPB3tkQbNXmE7Nw
+	8wmPyUkuEszzYywwXTzGqFkHs/Z1wLVQpwG2Cr0w/CfnJ134xzscibC9Dm3UchNCLyYC
+	cfx24Ns/oFJdAPoGGXCIRoTPk35cJJBUQ2wKffYUmgZ3n+cptpeyCMIgeUzHfQyxvSPX
+	sukQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20130820;
+	h=x-gm-message-state:mime-version:in-reply-to:references:date
+	:message-id:subject:from:to:cc;
+	bh=Ix9TVIoJnxrR9/EuZQGgIs3DjzzwgzVWKsNk7METCaA=;
+	b=SKTaO7WScU3NuhyO1ZZX6pQ7XIpgjYNscX3HompZqY2gXDwtj6cAcNlHooIwVADDLV
+	PIA2RqLySv+NEm83TD1P73KnQrFjvAjBLMt3+wrIZcldjZfLXhZ6mUjPTXyXmqCl6Iw6
+	FuKfRTbZ6VX+7u7Wnd6DastjMRc21sO81bY/4uCw6FkEe3kfeRvZ85uWZPp2PxcldbhC
+	maJze9BvOZ1NySnSk2+uIYzBvPnqlg19MqD0NnkBfqNwzz36Lyk8bMw11RYhS4rcT+xw
+	VdG6MeZDwxm3iPmTeOQ86+1kFGHlDBdgdDTNQKsHeuD6uLV8l8R0Tqf3lXUL2yuCqdCs
+	K2TQ==
+X-Gm-Message-State: AD7BkJLEdkyR6JDfZIMrBteTkbZ/S620Lrje7DVz4c4VTQODOEgfUHU80V9mnNL3xjQdOoBY2NEKtujOqvzjDA==
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CAEaD8JPKgV72W02UBeoqG-iSSTbisxAVhSzY6jGmB8bKZzMpRQ@mail.gmail.com>
-User-Agent: Mutt/1.5.21 (2010-09-15)
-X-Source-IP: userv0022.oracle.com [156.151.31.74]
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
-X-Received-From: 141.146.126.69
+X-Received: by 10.28.177.132 with SMTP id a126mr3985322wmf.86.1457717595954;
+	Fri, 11 Mar 2016 09:33:15 -0800 (PST)
+Received: by 10.28.22.211 with HTTP; Fri, 11 Mar 2016 09:33:15 -0800 (PST)
+In-Reply-To: <20160311163233.GD3500@olila.local.net-space.pl>
+References: <1456937500-7855-1-git-send-email-daniel.kiper@oracle.com>
+	<20160309104838.GK3500@olila.local.net-space.pl>
+	<CAEaD8JP3A=-f_kZtSaWxoKeFTcAYNrprkwRPviMEyXan+Ne81g@mail.gmail.com>
+	<20160311131400.GX3500@olila.local.net-space.pl>
+	<CAEaD8JOsY6DrGRcouuQ8hWQBU4V5S9B5DOCTYZD2Si1otAYeoA@mail.gmail.com>
+	<20160311163233.GD3500@olila.local.net-space.pl>
+Date: Fri, 11 Mar 2016 18:33:15 +0100
+Message-ID: <CAEaD8JM7rP5TC8zrW-LT1vdXaCCj4c5DiS-DnS+xwq4p3iyKPQ@mail.gmail.com>
+Subject: Re: [GRUB2 PATCH v3 0/4] multiboot2: Add two extensions
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+To: Daniel Kiper <daniel.kiper@oracle.com>
+Content-Type: multipart/alternative; boundary=001a114534c67d6657052dc95369
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 2a00:1450:400c:c09::242
 X-Mailman-Approved-At: Fri, 11 Mar 2016 16:47:25 -0500
 Cc: "jgross@suse.com" <jgross@suse.com>,
 	"grub-devel@gnu.org" <grub-devel@gnu.org>,
@@ -75,47 +85,85 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 11 Mar 2016 16:23:26 -0000
+X-List-Received-Date: Fri, 11 Mar 2016 17:33:19 -0000
 
-On Thu, Mar 10, 2016 at 09:44:31PM +0100, Vladimir 'phcoder' Serbinenko wrote:
-> On Wednesday, March 2, 2016, Daniel Kiper <daniel.kiper@oracle.com> wrote:
+--001a114534c67d6657052dc95369
+Content-Type: text/plain; charset=UTF-8
+
+On Friday, March 11, 2016, Daniel Kiper <daniel.kiper@oracle.com> wrote:
+
+> On Fri, Mar 11, 2016 at 04:44:00PM +0100, Vladimir 'phcoder' Serbinenko
+> wrote:
 >
-> > Currently multiboot2 protocol loads image exactly at address specified in
-> > ELF or multiboot2 header. This solution works quite well on legacy BIOS
-> > platforms. It is possible because memory regions are placed at predictable
-> > addresses (though I was not able to find any spec which says that it is
-> > strong requirement, so, it looks that it is just a goodwill of hardware
-> > designers). However, EFI platforms are more volatile. Even if required
-> > memory regions live at specific addresses then they are sometimes simply
-> > not free (e.g. used by boot/runtime services on Dell PowerEdge R820 and
-> > OVMF). This means that you are not able to simply set up final image
-> > destination on build time. You have to provide method to relocate image
-> > contents to real load address which is usually different than load address
-> > specified in ELF and multiboot2 headers.
-> >
-> > This patch provides all needed machinery to do self relocation in image
-> > code.
-> > First of all GRUB2 reads min_addr (min. load addr), max_addr (max. load
-> > addr),
-> > align (required image alignment), preference (it says which memory regions
-> > are
-> > preferred by image, e.g. none, low, high) from
-> > multiboot_header_tag_relocatable
-> > header tag contained in binary. Later loader tries to fulfill request (not
-> > only
-> > that one) and if it succeeds then it informs image about real load address
-> > via
-> > multiboot_tag_base_addr tag. At this stage GRUB2 role is finished. Starting
-> > from now executable must cope with relocations itself using whole static
-> > and dynamic knowledge provided by boot loader.
-> >
-> > This patch does not provide functionality which could do relocations using
-> > ELF relocation data.
+> [...]
 >
-> Can you add a check that image doesn't have any relocation entries? So that
-> we fail nicely rather than loading half-working binary?
+> > multiboot2 spec is a rolling update.
+>
+> OK. So, I think that we should do this in that way:
+>   - apply this patch series after polishing;
+>     I hope that it will happen next week,
 
-Make sense. I will do that.
+  - update multiboot2 doc,
+>   - add grub_relocator32_efi;
+>     should it be 2.02 goal?
+>
+Only if it's small
 
-Daniel
+>   - agree and add support for ELF relocations;
+>     should it be 2.02 goal?
+>
+Full ELF relocations are definitely not for 2.02
+
+>
+> Does it make sense?
+>
+yes
+
+>
+> Daniel
+>
+
+
+-- 
+Regards
+Vladimir 'phcoder' Serbinenko
+
+--001a114534c67d6657052dc95369
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+<br><br>On Friday, March 11, 2016, Daniel Kiper &lt;<a href=3D"mailto:danie=
+l.kiper@oracle.com">daniel.kiper@oracle.com</a>&gt; wrote:<br><blockquote c=
+lass=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;=
+padding-left:1ex">On Fri, Mar 11, 2016 at 04:44:00PM +0100, Vladimir &#39;p=
+hcoder&#39; Serbinenko wrote:<br>
+<br>
+[...]<br>
+<br>
+&gt; multiboot2 spec is a rolling update.<br>
+<br>
+OK. So, I think that we should do this in that way:<br>
+=C2=A0 - apply this patch series after polishing;<br>
+=C2=A0 =C2=A0 I hope that it will happen next week,=C2=A0</blockquote><bloc=
+kquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #cc=
+c solid;padding-left:1ex">
+=C2=A0 - update multiboot2 doc,<br>
+=C2=A0 - add grub_relocator32_efi;<br>
+=C2=A0 =C2=A0 should it be 2.02 goal?<br></blockquote><div>Only if it&#39;s=
+ small=C2=A0</div><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .=
+8ex;border-left:1px #ccc solid;padding-left:1ex">
+=C2=A0 - agree and add support for ELF relocations;<br>
+=C2=A0 =C2=A0 should it be 2.02 goal?<br></blockquote><div>Full ELF relocat=
+ions are definitely not for 2.02=C2=A0</div><blockquote class=3D"gmail_quot=
+e" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">
+<br>
+Does it make sense?<br></blockquote><div>yes=C2=A0</div><blockquote class=
+=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padd=
+ing-left:1ex">
+<br>
+Daniel<br>
+</blockquote><br><br>-- <br>Regards<br>Vladimir &#39;phcoder&#39; Serbinenk=
+o<br><br>
+
+--001a114534c67d6657052dc95369--
 
