@@ -1,57 +1,58 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aeUuB-0006dW-Tq
-	for mharc-grub-devel@gnu.org; Fri, 11 Mar 2016 16:47:31 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:36772)
+	id 1aeUuC-0006eD-94
+	for mharc-grub-devel@gnu.org; Fri, 11 Mar 2016 16:47:32 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:46210)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1aePEQ-00038r-A3
-	for grub-devel@gnu.org; Fri, 11 Mar 2016 10:44:03 -0500
+	(envelope-from <phcoder@gmail.com>) id 1aePgq-00026s-Pc
+	for grub-devel@gnu.org; Fri, 11 Mar 2016 11:13:25 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1aePEP-00047E-7q
-	for grub-devel@gnu.org; Fri, 11 Mar 2016 10:44:02 -0500
-Received: from mail-wm0-x242.google.com ([2a00:1450:400c:c09::242]:34491)
+	(envelope-from <phcoder@gmail.com>) id 1aePgm-0005KN-QA
+	for grub-devel@gnu.org; Fri, 11 Mar 2016 11:13:24 -0500
+Received: from mail-wm0-x244.google.com ([2a00:1450:400c:c09::244]:33863)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1aePEO-000474-U5
-	for grub-devel@gnu.org; Fri, 11 Mar 2016 10:44:01 -0500
-Received: by mail-wm0-x242.google.com with SMTP id p65so3177913wmp.1
-	for <grub-devel@gnu.org>; Fri, 11 Mar 2016 07:44:00 -0800 (PST)
+	(envelope-from <phcoder@gmail.com>) id 1aePgm-0005Jt-82
+	for grub-devel@gnu.org; Fri, 11 Mar 2016 11:13:20 -0500
+Received: by mail-wm0-x244.google.com with SMTP id p65so3320706wmp.1
+	for <grub-devel@gnu.org>; Fri, 11 Mar 2016 08:13:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:cc; bh=c0qYk+4/M3K9A1A2tPXT7+FnScWnDdw6fT/AB1HnBto=;
-	b=PwKWA1QwAyoxbu1AKUDG0UJmruMpPVLn/cAOi5Gv4VJJ+z8h/pTsG5clhs8Hvm8lll
-	O7VxEsm93taDlh3xWX0r2YG9o7pWqyDj9ujAU3FR+c8JjO23YOBQMXfn/J8tFsgzANdz
-	Pu9nXCFvxXBXrMnC1wGR45VOI9ZM2+9ttP71ScqO2wg2LctIrNatU6hPekzaa+IycxdK
-	MWj3nJz7nP+LXqzinhpWwq/KxkEMOJWKYcGlH5ltpaB7mwwxk7cBqA5+mIN9jaNTHT5d
-	M23Phv0NNWjIm7sqpdUGttRfGiWpA2iwEb6wK1iff1TdxBhMY5hOfUnIBhKDuKAWO2tQ
-	I5ZQ==
+	:cc; bh=nAJcyKsP1pIYeoxsCyXKP+zdB8RJzC+zk3FluXk2Ebc=;
+	b=arOoe4AnRy5EUHi8KEQyv9P9j2yu+1VNQJZMjk9M/b+VPAixNCa2+fw+Sbwiwbh+bi
+	wVm4Lxuhz1ITWCrpIhQJu/JGrmi079vUqgIXwh0Zbt+BkUm0yrdqIVHTcmQcuS9RRhsf
+	sAbEKXk4XymzsPHrFA6n9jwxxPBPPJatJDpYw/dGwC/+hJV2Jgxuq+3sKw85s1v5CDR7
+	+nDwSJdGgVIM6myGe+/q8BiazvzB6tQN4Pc6ZNWyOZ++KuOaAZ88PsoNEpmqhmcrn+Yy
+	jD0nTtESYK6B+wgUFQmaZ5TuJh9TFx5E3RAFI44a7bXNfCsaKaaokMKZ6uw42g2Vmh3+
+	5RXg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20130820;
 	h=x-gm-message-state:mime-version:in-reply-to:references:date
 	:message-id:subject:from:to:cc;
-	bh=c0qYk+4/M3K9A1A2tPXT7+FnScWnDdw6fT/AB1HnBto=;
-	b=cM9oLeSpIYYLFtLIn/YqNdPrGVCkqef60028cp7ZdnLZg7a4szyj0gxyammDbvJbVA
-	RuoPkdVos3Wno+H6zi6BN00b4OChAOhbrxgZW5K19jSpqS9VDAzSpTIWRvMzY+4BWgZd
-	TVmp2ZcrtYpoi4AwU6NFOuHYAASDBrKINkS63eiQfW96zCGroedvIgONCIRc3Uu4jqOM
-	dK81WQcpGUXulAgdq20JX2zcYehPib+yjCk1jJFPpJlMMEk1aZ1SAlt4k8wdPe416Eh6
-	mmlXI3Uv85pzSfBaHz2wt7n998MI96/b7IYbSacW+HUTJFK5nSURm585A6p6Duuu/7Wp
-	1Z/A==
-X-Gm-Message-State: AD7BkJLvTqjzu1Cmmi6MrsvE/Ca9DEUA68brz5ldZw/NrBIoDRgUre4NMsN+KG7s5Bsy6BD+AX3WbBS9eJN7OQ==
+	bh=nAJcyKsP1pIYeoxsCyXKP+zdB8RJzC+zk3FluXk2Ebc=;
+	b=IANJ+d89dd+EjkitnimFYUe3Ty/8M2szSgoWBhOxBxHIfVyCCQUPq3c1vgqPI7Xm5K
+	ojbgBlzVbUD4fmpH5pxvgwq8JtiQjazD3oKpCx7QQCTsAZkA3lChR8zCaC2z8ibTwwUQ
+	1ABppsV/MA87Mqv+oyH71YsHkxtEl1TkgcOr66sJcckXOmvR1vbPuCZt1TrruS0MoUCV
+	+fPIJfQCB4M49ypbNCsEnZhLPCXzrxI3IRvNp/Hyo6HaiWrLe+Dup4Xl2j5YvHl4SV+O
+	j88RR496IISZM2VznIUYOqpj2wniDEJ+J0J3SjrUCCZa/KIjKc38tyvI2xYkNhlqV/T9
+	yLXg==
+X-Gm-Message-State: AD7BkJIC0bFXuGEwP9mfAWiF/Pl5Te9VvTcbIwEsMzmq6I9T51AkEgXFiO56kBlc68nO04Pzkv2/Rj6gZ+SCYg==
 MIME-Version: 1.0
-X-Received: by 10.28.93.79 with SMTP id r76mr3762431wmb.32.1457711040232; Fri,
-	11 Mar 2016 07:44:00 -0800 (PST)
-Received: by 10.28.22.211 with HTTP; Fri, 11 Mar 2016 07:44:00 -0800 (PST)
-In-Reply-To: <20160311131400.GX3500@olila.local.net-space.pl>
+X-Received: by 10.28.45.132 with SMTP id t126mr3619820wmt.86.1457712799655;
+	Fri, 11 Mar 2016 08:13:19 -0800 (PST)
+Received: by 10.28.22.211 with HTTP; Fri, 11 Mar 2016 08:13:19 -0800 (PST)
+In-Reply-To: <20160311160635.GB3500@olila.local.net-space.pl>
 References: <1456937500-7855-1-git-send-email-daniel.kiper@oracle.com>
-	<20160309104838.GK3500@olila.local.net-space.pl>
-	<CAEaD8JP3A=-f_kZtSaWxoKeFTcAYNrprkwRPviMEyXan+Ne81g@mail.gmail.com>
-	<20160311131400.GX3500@olila.local.net-space.pl>
-Date: Fri, 11 Mar 2016 16:44:00 +0100
-Message-ID: <CAEaD8JOsY6DrGRcouuQ8hWQBU4V5S9B5DOCTYZD2Si1otAYeoA@mail.gmail.com>
-Subject: Re: [GRUB2 PATCH v3 0/4] multiboot2: Add two extensions
+	<1456937500-7855-5-git-send-email-daniel.kiper@oracle.com>
+	<CAEaD8JNoFgYTBbptLRf=vu4R9pdsD9U8hrKS5AMMaic9X0-bEg@mail.gmail.com>
+	<20160311160635.GB3500@olila.local.net-space.pl>
+Date: Fri, 11 Mar 2016 17:13:19 +0100
+Message-ID: <CAEaD8JN7AsoaG+cAdxbRbLN8BgDMS0W5JDU9UpFok081tyxx2A@mail.gmail.com>
+Subject: Re: [GRUB2 PATCH v3 4/4] multiboot2: Add support for relocatable
+	images
 From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
 To: Daniel Kiper <daniel.kiper@oracle.com>
-Content-Type: multipart/alternative; boundary=001a1145b40cbd05d1052dc7cc7e
+Content-Type: multipart/alternative; boundary=001a114228329bb385052dc83511
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2a00:1450:400c:c09::242
+X-Received-From: 2a00:1450:400c:c09::244
 X-Mailman-Approved-At: Fri, 11 Mar 2016 16:47:25 -0500
 Cc: "jgross@suse.com" <jgross@suse.com>,
 	"grub-devel@gnu.org" <grub-devel@gnu.org>,
@@ -83,58 +84,36 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 11 Mar 2016 15:44:03 -0000
+X-List-Received-Date: Fri, 11 Mar 2016 16:13:26 -0000
 
---001a1145b40cbd05d1052dc7cc7e
+--001a114228329bb385052dc83511
 Content-Type: text/plain; charset=UTF-8
 
-On Friday, March 11, 2016, Daniel Kiper <daniel.kiper@oracle.com> wrote:
+>
+>
+> > > +  if (relocatable)
+> > > +    {
+> > > +      if (base_addr > min_addr)
+> > > +       grub_multiboot_payload_eip += base_addr - min_addr;
+> > > +      else
+> > > +       grub_multiboot_payload_eip -= min_addr - base_addr;
+> > > +    }
+> > > +
+> > >
+> > Why is it relative to min_addr? Sounds like it should be just an offset
+>
+> Ugh... IIRC, it has meaning but I forgot what. I will check it.
+> However, this means that I must put comment here.
+>
 
-> On Fri, Mar 11, 2016 at 01:27:32PM +0100, Vladimir 'phcoder' Serbinenko
-> wrote:
-> > On Wednesday, March 9, 2016, Daniel Kiper <daniel.kiper@oracle.com
-> <javascript:;>> wrote:
-> >
-> > > On Wed, Mar 02, 2016 at 05:51:36PM +0100, Daniel Kiper wrote:
-> > > > Hi,
-> > > >
-> > > > This patch series:
-> > > >   - enables EFI boot services usage in loaded images
-> > > >     by multiboot2 protocol,
-> > > >   - add support for multiboot2 protocol compatible
-> > > >     relocatable images.
-> > > >
-> > > > Earlier versions of this patch series are extensively tested
-> > > > and used internally at least in Oracle. It should be mentioned
-> > > > that this release does not change any functionality introduced
-> > > > by earlier releases. It just takes into account comments posted
-> > > > by various people.
-> > > >
-> > > > Hmmm... Ugh... Cough... Is it possible to get this stuff
-> > > > into 2.02 train?
-> > >
-> > > Andrei, Vladimir, ping?
-> > >
-> > They look reasonable for 2.02. Strictly speaking they're features but
-> code
->
-> Great! Thanks a lot!
->
-> > is well isolated and the alternative is painful. I answered the
-> individual
-> > mails with review.
->
-> I have some questions which I send you shortly.
->
-> > Is there a followup with updating multiboot2 docs?
->
-> Do you want to have updated docs in 2.02?
->
-multiboot2 spec is a rolling update.
+Is it possible that you have confused link address and minimal loading
+address? How is entry usually specified in ELF? How do you suggest it
+should be done in mb headers?
 
 >
-> By the way, where is multiboot2 doc file, which I should update, in git
-> tree?
+> > from base addr. What do ET_DYN files use?
+>
+> I will take a look.
 >
 > Daniel
 >
@@ -144,68 +123,40 @@ multiboot2 spec is a rolling update.
 Regards
 Vladimir 'phcoder' Serbinenko
 
---001a1145b40cbd05d1052dc7cc7e
+--001a114228329bb385052dc83511
 Content-Type: text/html; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-<br><br>On Friday, March 11, 2016, Daniel Kiper &lt;<a href=3D"mailto:danie=
-l.kiper@oracle.com">daniel.kiper@oracle.com</a>&gt; wrote:<br><blockquote c=
-lass=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;=
-padding-left:1ex">On Fri, Mar 11, 2016 at 01:27:32PM +0100, Vladimir &#39;p=
-hcoder&#39; Serbinenko wrote:<br>
-&gt; On Wednesday, March 9, 2016, Daniel Kiper &lt;<a href=3D"javascript:;"=
- onclick=3D"_e(event, &#39;cvml&#39;, &#39;daniel.kiper@oracle.com&#39;)">d=
-aniel.kiper@oracle.com</a>&gt; wrote:<br>
-&gt;<br>
-&gt; &gt; On Wed, Mar 02, 2016 at 05:51:36PM +0100, Daniel Kiper wrote:<br>
-&gt; &gt; &gt; Hi,<br>
-&gt; &gt; &gt;<br>
-&gt; &gt; &gt; This patch series:<br>
-&gt; &gt; &gt;=C2=A0 =C2=A0- enables EFI boot services usage in loaded imag=
-es<br>
-&gt; &gt; &gt;=C2=A0 =C2=A0 =C2=A0by multiboot2 protocol,<br>
-&gt; &gt; &gt;=C2=A0 =C2=A0- add support for multiboot2 protocol compatible=
-<br>
-&gt; &gt; &gt;=C2=A0 =C2=A0 =C2=A0relocatable images.<br>
-&gt; &gt; &gt;<br>
-&gt; &gt; &gt; Earlier versions of this patch series are extensively tested=
-<br>
-&gt; &gt; &gt; and used internally at least in Oracle. It should be mention=
-ed<br>
-&gt; &gt; &gt; that this release does not change any functionality introduc=
-ed<br>
-&gt; &gt; &gt; by earlier releases. It just takes into account comments pos=
-ted<br>
-&gt; &gt; &gt; by various people.<br>
-&gt; &gt; &gt;<br>
-&gt; &gt; &gt; Hmmm... Ugh... Cough... Is it possible to get this stuff<br>
-&gt; &gt; &gt; into 2.02 train?<br>
+<blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1p=
+x #ccc solid;padding-left:1ex"><br>
+&gt; &gt; +=C2=A0 if (relocatable)<br>
+&gt; &gt; +=C2=A0 =C2=A0 {<br>
+&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 if (base_addr &gt; min_addr)<br>
+&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0grub_multiboot_payload_eip +=3D base_=
+addr - min_addr;<br>
+&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 else<br>
+&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0grub_multiboot_payload_eip -=3D min_a=
+ddr - base_addr;<br>
+&gt; &gt; +=C2=A0 =C2=A0 }<br>
+&gt; &gt; +<br>
 &gt; &gt;<br>
-&gt; &gt; Andrei, Vladimir, ping?<br>
-&gt; &gt;<br>
-&gt; They look reasonable for 2.02. Strictly speaking they&#39;re features =
-but code<br>
+&gt; Why is it relative to min_addr? Sounds like it should be just an offse=
+t<br>
 <br>
-Great! Thanks a lot!<br>
+Ugh... IIRC, it has meaning but I forgot what. I will check it.<br>
+However, this means that I must put comment here.<br></blockquote><div>=C2=
+=A0</div><div>Is it possible that you have confused link address and minima=
+l loading address? How is entry usually specified in ELF? How do you sugges=
+t it should be done in mb headers?</div><blockquote class=3D"gmail_quote" s=
+tyle=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">
 <br>
-&gt; is well isolated and the alternative is painful. I answered the indivi=
-dual<br>
-&gt; mails with review.<br>
+&gt; from base addr. What do ET_DYN files use?<br>
 <br>
-I have some questions which I send you shortly.<br>
-<br>
-&gt; Is there a followup with updating multiboot2 docs?<br>
-<br>
-Do you want to have updated docs in 2.02?<br></blockquote><div>multiboot2 s=
-pec is a rolling update.=C2=A0</div><blockquote class=3D"gmail_quote" style=
-=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">
-<br>
-By the way, where is multiboot2 doc file, which I should update, in git tre=
-e?<br>
+I will take a look.<br>
 <br>
 Daniel<br>
 </blockquote><br><br>-- <br>Regards<br>Vladimir &#39;phcoder&#39; Serbinenk=
 o<br><br>
 
---001a1145b40cbd05d1052dc7cc7e--
+--001a114228329bb385052dc83511--
 
