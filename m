@@ -1,70 +1,63 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aedYI-0006hq-JI
-	for mharc-grub-devel@gnu.org; Sat, 12 Mar 2016 02:01:30 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:40706)
+	id 1aeoI2-0003Ph-Iw
+	for mharc-grub-devel@gnu.org; Sat, 12 Mar 2016 13:29:26 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:42861)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1aedYH-0006hg-1b
-	for grub-devel@gnu.org; Sat, 12 Mar 2016 02:01:30 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1aeoHz-0003PC-6G
+	for grub-devel@gnu.org; Sat, 12 Mar 2016 13:29:24 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1aedYD-0002Py-Ri
-	for grub-devel@gnu.org; Sat, 12 Mar 2016 02:01:28 -0500
-Received: from mail-lb0-x241.google.com ([2a00:1450:4010:c04::241]:34893)
+	(envelope-from <arvidjaar@gmail.com>) id 1aeoHv-0002Zq-6C
+	for grub-devel@gnu.org; Sat, 12 Mar 2016 13:29:23 -0500
+Received: from mail-lb0-x232.google.com ([2a00:1450:4010:c04::232]:34396)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1aedYD-0002Ph-Jm
-	for grub-devel@gnu.org; Sat, 12 Mar 2016 02:01:25 -0500
-Received: by mail-lb0-x241.google.com with SMTP id wn5so653736lbb.2
-	for <grub-devel@gnu.org>; Fri, 11 Mar 2016 23:01:25 -0800 (PST)
+	(envelope-from <arvidjaar@gmail.com>)
+	id 1aeoHu-0002ZZ-O3; Sat, 12 Mar 2016 13:29:19 -0500
+Received: by mail-lb0-x232.google.com with SMTP id xr8so188258971lbb.1;
+	Sat, 12 Mar 2016 10:29:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=subject:to:references:cc:from:message-id:date:user-agent
-	:mime-version:in-reply-to:content-transfer-encoding;
-	bh=x/iDQgN8GNxJ+CTq4elcan6uzgdhN23gnnsEcZGPxC8=;
-	b=OIO3DIubfM41HmwTx9goQcnfKUeSWOHKdDnd8JhE7vNANH4dRUCzmATj5jstksKlAv
-	H5k5lBWDXZVX3OIBvuYMvqsXOmwhECa007M6F8GTOh0SYzchFYyYyedxJKHWyzyIDVfG
-	h9De1S6TWXTT41Y5VTBv29FjP4M4ONCflPwtfXWSnQidBf89OZ9CJZneHpsiFwnn9Pxl
-	QLcyU28mEF0FUKSknVZWG8pahl0xmSyKXX7/dYGnbL3sYQ3BFqQJaSI6RRDOzrWLCxAO
-	kOLabS4qZZWQLtlFXy4QFhpPfNYSYkdKOhUzysjRbIZzQRBhXfbmr5eZL4/qDcmdmexW
-	DDow==
+	h=subject:to:references:from:message-id:date:user-agent:mime-version
+	:in-reply-to; bh=Lt0tgtJr/CI6JpLH5VdRkFonj9BH1sfRvMHYjZ0wg/Q=;
+	b=hgXJLPH19c9xHYKj0fYsX7bHwxeSZIMke6t0wd7XcIpC2VjDTNyCvRR1MnUmVjg9Yi
+	guyoNN/YUhaTFQzUPCagqsABzR764kMOOd3P0uXiebCsaA7FczMrQtm/eWrfgXZtgyNp
+	LV+0nq15vjqstU6y6fCLsE82+SA2GSZHl60wdcH/aHXs2kWvR/b3aXQFuFHsfLYPNme+
+	W8SQzifiXAPT4UrxqUyLwF6WYnPkRQJGH9UzlJ+NoVEpl6a3OjZwz/fm4eGGMwFtVrEF
+	LdbIbAQCUUdkE5gOiBHfMOW0issTC41YmRn0OsbufXca9F0FKDWSsIW5G1J4OKW3RHgu
+	4rFw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20130820;
-	h=x-gm-message-state:subject:to:references:cc:from:message-id:date
-	:user-agent:mime-version:in-reply-to:content-transfer-encoding;
-	bh=x/iDQgN8GNxJ+CTq4elcan6uzgdhN23gnnsEcZGPxC8=;
-	b=k1nlJoUDlReD53kQWcwh9rCA4vj6EWffS3NhcijZso/EMBAnWHne73l9X2MimBkqSo
-	4/Jh9J3EDCElqm94aLWuUcEWz3XjK75DRlWMX+Mx2bTz/XB4Oh65kQrq8Q3kWqB1CW/a
-	ohXxIKQOWC0gv9SVkJVHzmVqIR0E2o5ebp3nV0MgAwFM+RU2L/CFc2WLBhfjVoJqJuQt
-	SoPg+ksv3N0HZzVfNzFJGPv+rUe6SpCFVx7YzaMiGjDBzDdEF410xtW1SdVgkg7UfVSj
-	n+E/2NOVQuTnEScgkd9aTfIiDRdK91kUY8BFWtSLteTbQb8MF6eeJE06sDPRQH2QtFek
-	r3lw==
-X-Gm-Message-State: AD7BkJIUZP+kjxVJSEr+fVHUoHsIgBFq9swnpBK7LlMqYxykPpCje+kO1GNggJg/O0l/fA==
-X-Received: by 10.25.154.65 with SMTP id c62mr4833425lfe.54.1457766084712;
-	Fri, 11 Mar 2016 23:01:24 -0800 (PST)
+	h=x-gm-message-state:subject:to:references:from:message-id:date
+	:user-agent:mime-version:in-reply-to;
+	bh=Lt0tgtJr/CI6JpLH5VdRkFonj9BH1sfRvMHYjZ0wg/Q=;
+	b=C6AGAtEg9yMKcXgFdu/w1ZbJlVSTYioYoEq8n9wprjx7oggVpJevHF2UCL6IjCVPXR
+	mZS/eaNOjDkN7cFD/7R19CZfmeljYiuYoSCov3GGx10sMw2VPQzc34POlB0KMQhEJnWG
+	7wA65OPYv5rwg9FdYzR4QGhodcX/Ulfb8SnyYxB2ddvry3KTX0CaBo5KjGax8NpoV7Jl
+	lNpQmzLpnQ/eCQKHl9xajaMQH4sxGxDiOxFbJ3h/eQTi74oeuzcXAHlL0SFapYYDF8Uw
+	09ju1S/tNDGiqVLiDyXMJ23bAuiNjjZb+MPT0ZT+4CRqfpsARWK3vyRdGXCUljI/wMmL
+	ZjnQ==
+X-Gm-Message-State: AD7BkJLs+r6AgKC4Gfju1DYt90/3o3Z27C3vtpvKHWtiQVT8Fih3UVVBwgzt8HfPa6mrNQ==
+X-Received: by 10.112.128.225 with SMTP id nr1mr5085390lbb.101.1457807357356; 
+	Sat, 12 Mar 2016 10:29:17 -0800 (PST)
 Received: from [192.168.1.42] (ppp109-252-76-159.pppoe.spdop.ru.
-	[109.252.76.159]) by smtp.gmail.com with ESMTPSA id
-	n185sm1870327lfd.11.2016.03.11.23.01.23
+	[109.252.76.159])
+	by smtp.gmail.com with ESMTPSA id h6sm2322858lbv.43.2016.03.12.10.29.15
 	(version=TLSv1/SSLv3 cipher=OTHER);
-	Fri, 11 Mar 2016 23:01:23 -0800 (PST)
-Subject: Re: [PATCH 1/3] push/pop errno in initrd read file path
-To: The development of GNU GRUB <grub-devel@gnu.org>,
-	Josef Bacik <jbacik@fb.com>
-References: <1457713715-31708-1-git-send-email-jbacik@fb.com>
-	<CAEaD8JN_vuGx6oz8+5Mch-GvXw4tTPYTU2zz9mhdZ1CZhnQ5Dw@mail.gmail.com>
-	<56E30AD0.80702@fb.com>
-	<CAEaD8JOncu5WPNgCxOqAQ0zjcUpYMy8Y5nfjos65V3DfBJRJjw@mail.gmail.com>
-	<56E32BEB.5050002@fb.com>
-	<CAEaD8JP0Xmpc4Aj_fk4_+DW45ov2Vj6g5KQaoe+QHbNffTMatw@mail.gmail.com>
+	Sat, 12 Mar 2016 10:29:16 -0800 (PST)
+Subject: Re: [openbsd] 2.02-beta3: build fails - getroot.c:(.text+0x2b):
+	undefined reference to `getrawpartition'
+To: Jiri B <jirib@devio.us>, bug-grub@gnu.org,
+	The development of GNU GRUB <grub-devel@gnu.org>
+References: <20160312165742.GR17281@wolfman.devio.us>
 From: Andrei Borzenkov <arvidjaar@gmail.com>
 X-Enigmail-Draft-Status: N1110
-Message-ID: <56E3BEC2.3040200@gmail.com>
-Date: Sat, 12 Mar 2016 10:01:22 +0300
+Message-ID: <56E45FFB.3070807@gmail.com>
+Date: Sat, 12 Mar 2016 21:29:15 +0300
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
 	Thunderbird/38.6.0
 MIME-Version: 1.0
-In-Reply-To: <CAEaD8JP0Xmpc4Aj_fk4_+DW45ov2Vj6g5KQaoe+QHbNffTMatw@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+In-Reply-To: <20160312165742.GR17281@wolfman.devio.us>
+Content-Type: multipart/mixed; boundary="------------080608030707030705050306"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2a00:1450:4010:c04::241
-Cc: "kernel-team@fb.com" <kernel-team@fb.com>
+X-Received-From: 2a00:1450:4010:c04::232
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -77,73 +70,122 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 12 Mar 2016 07:01:30 -0000
+X-List-Received-Date: Sat, 12 Mar 2016 18:29:24 -0000
 
-12.03.2016 01:00, Vladimir 'phcoder' Serbinenko пишет:
-> On Friday, March 11, 2016, Josef Bacik <jbacik@fb.com> wrote:
+This is a multi-part message in MIME format.
+--------------080608030707030705050306
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+12.03.2016 19:57, Jiri B пишет:
+> Hi,
 > 
->> On 03/11/2016 02:34 PM, Vladimir 'phcoder' Serbinenko wrote:
->>
->>>
->>>
->>> Le ven. 11 mars 2016 19:13, Josef Bacik <jbacik@fb.com
->>> <mailto:jbacik@fb.com>> a écrit :
->>>
->>>     On 03/11/2016 12:23 PM, Vladimir 'phcoder' Serbinenko wrote:
->>>      >
->>>      >
->>>      > On Friday, March 11, 2016, Josef Bacik <jbacik@fb.com
->>>     <mailto:jbacik@fb.com>
->>>      > <mailto:jbacik@fb.com <mailto:jbacik@fb.com>>> wrote:
->>>      >
->>>      >     If you try to load an initrd from http and it errors out we
->>> will
->>>      >     free the initrd
->>>      >     context but continue on because net_tcp_socket_close() will
->>> reset
->>>      >     the grub_errno
->>>      >     as will grub_initrd_close().  So we'll lose the errno and
->>> return
->>>      >     GRUB_ERR_NONE
->>>      >     instead of the original error.  Add push/pulls to the
->>> appropriate
->>>      >     places so we
->>>      >     don't lose our errno.  Thanks,
->>>      >
->>>      > Close functions shouldn't do this. Can you fix them instead? Also
->>>     please
->>>      > add [2.02] to the subjectwhen appropriate, like in this case.
->>>      >
->>>
->>>     So do we not want close functions to do grub_error() at all?  Seems
->>> like
->>>     there may be some cases where we want to know there was an error
->>> closing
->>>     a tcp socket or the initrd?  Maybe not, just want to make sure before
->>> I
->>>     go make these two functions void.
->>>
->>> How can a failure occur in close routines? What can we do with the
->>> failure anyway?
->>>
-
-It is not about problems in close routines themselves, but we call them
-to cleanup and lose errors that caused us to clean up.
-
->>
->> So sending the FIN packet for the tcp close was failing for example.  I
->> don't think we can do anything really, I just don't like doing a patch 4
->> times, so I want to make sure turning these close functions into void's is
->> ok.  Thanks,
->>
->> I prefer void close functions.  Give it another day and if nobody objects
-> by then, then it's fine for everyone.
+> I'm trying to build grub-2.02-beta3 on OpenBSD 5.9 amd64 and build
+> fails:
+> 
+> cc -Wall -W -Wshadow -Wpointer-arith -Wundef -Wchar-subscripts -Wcomment -Wdeprecated-declarations -Wdisabled-optimization -Wdiv-by-zero -Wfloat-equal -Wformat-extra-args -Wformat-security -Wformat-y2k -Wimplicit -Wimplicit-function-declaration -Wimplicit-int -Wmain -Wmissing-braces -Wmissing-format-attribute -Wmultichar -Wparentheses -Wreturn-type -Wsequence-point -Wshadow -Wsign-compare -Wswitch -Wtrigraphs -Wunknown-pragmas -Wunused -Wunused-function -Wunused-label -Wunused-parameter -Wunused-value  -Wunused-variable -Wwrite-strings -Wnested-externs -Wstrict-prototypes -Wcast-align  -Wextra -Wattributes -Wendif-labels -Winit-self -Wint-to-pointer-cast -Winvalid-pch -Wmissing-field-initializers -Wnonnull -Woverflow -Wvla -Wpointer-to-int-cast -Wstrict-aliasing -Wvariadic-macros -Wvolatile-register-var -Wpointer-sign -Wmissing-include-dirs -Wmissing-prototypes -Wmissing-declarations -Wformat=2 -Wno-undef -Wno-sign-compare -Wno-unused -Wno-unused-parameter -Wno-redundant-decls -Wno-
+unreachable-code -Wno-conversion  -O2 -pipe     -o grub-macbless util/grub_macbless-grub-macbless.o grub-core/osdep/grub_macbless-init.o grub-core/kern/emu/grub_macbless-argp_common.o  libgrubmods.a libgrubgcry.a libgrubkern.a grub-core/gnulib/libgnu.a /usr/local/lib/libintl.so.6.0 -L/usr/local/lib /usr/local/lib/libiconv.so.6.0 -lc -Wl,-rpath,/usr/local/lib      
+> libgrubkern.a(libgrubkern_a-hostdisk.o): In function `read_device_map':
+> hostdisk.c:(.text+0x7ab): warning: warning: strcpy() is almost always misused, please use strlcpy()
+> libgrubkern.a(libgrubkern_a-misc.o): In function `grub_util_get_path':
+> misc.c:(.text+0x12a): warning: warning: sprintf() is often misused, please use snprintf()
+> libgrubkern.a(libgrubkern_a-getroot.o): In function `grub_util_part_to_disk':
+> getroot.c:(.text+0x2b): undefined reference to `getrawpartition'
 > 
 
-May be I miss something obvious here - which close functions do you
-mean? grub_net_tcp_close() is void already, like is grub_initrd_close.
-So what exactly do you suggest to change?
+Does attached patch help?
 
-The problem is that we lose error indication from upper level protocols
-or preceding code every time we close file or socket due to previous error.
+> Plus, autogen.sh uses GNU options of find command, till now
+> I solved that this way:
+> 
+> --- autogen.sh.orig     Sat Mar 12 17:02:35 2016
+> +++ autogen.sh  Sat Mar 12 17:03:05 2016
+> @ -8,7 +8,7 @@ set -e
+>  export LC_COLLATE=C
+>  unset LC_ALL
+>  
+> -find . -iname '*.[ch]' ! -ipath './grub-core/lib/libgcrypt-grub/*' ! -ipath './build-aux/*' ! -ipath './grub-core/lib/libgcrypt/src/misc.c' ! -ipath './grub-core/lib/libgcrypt/src/global.c' ! -ipath './grub-core/lib/libgcrypt/src/secmem.c'  ! -ipath './util/grub-gen-widthspec.c' ! -ipath './util/grub-gen-asciih.c' |sort > po/POTFILES.in
+> +find . -iname '*.[ch]' ! -path './grub-core/lib/libgcrypt-grub/*' ! -path './build-aux/*' ! -path './grub-core/lib/libgcrypt/src/misc.c' ! -path './grub-core/lib/libgcrypt/src/global.c' ! -path './grub-core/lib/libgcrypt/src/secmem.c'  ! -path './util/grub-gen-widthspec.c' ! -path './util/grub-gen-asciih.c' |sort > po/POTFILES.in
+>  find util -iname '*.in' ! -name Makefile.in  |sort > po/POTFILES-shell.in
+>  
+
+Hmm ... we support building on Windows which is case insensitive. What
+are other options to compare full path name case insenstive?
+
+>  echo "Importing unicode..."
+> 
+> Another thing - 'INSTALL' file says >= autoconf 2.60 is needed but
+> it is >= 2.62 otherwise there is:
+> 
+>   "error: possibly undefined macro: AS_ECHO"
+> 
+
+Indeed. According to git log, AS_ECHO appeared first in 2.61a. What
+version you have?
+
+> IIRC there's also a difference between NetBSD and OpenBSD regarding
+> to disks. NetBSD uses eg. /dev/rwd0c for NetBSD part, /dev/rwd0d for
+> whole disk, OpenBSD uses 'c' for whole disk and 'd' has no special
+> reason.
+> 
+
+If I understand it correctly, getrawpartition() is supposed to handle it
+(i.e. return entire disk partition number). What exactly does not work?
+
+> Howto reproduce:
+> 1. OpenBSD 5.9 amd64 (snapshot; I have one cca month old)
+> 2. get grub-2.02-beta3
+> 3. autoconf-2.62, automake-1.10, python-2.7, gcc-4.9
+> 4. (replace 'ipath' with 'path' in autogen.sh, see above)
+> 5. put PYTHON in env pointing to python2.7
+> 6. build
+> 
+> Thanks for help.
+> 
+> j.
+> 
+> _______________________________________________
+> Bug-grub mailing list
+> Bug-grub@gnu.org
+> https://lists.gnu.org/mailman/listinfo/bug-grub
+> 
+
+
+--------------080608030707030705050306
+Content-Type: text/x-patch;
+ name="libutil.patch"
+Content-Transfer-Encoding: quoted-printable
+Content-Disposition: attachment;
+ filename="libutil.patch"
+
+From: Andrei Borzenkov <arvidjaar@gmail.com>
+Subject: [PATCH] Makefile.util.def: add $LIBINTL to grub-macbless flags
+
+Fixes compilation on Open BSD.
+
+Reported by Jiri B <jirib@devio.us>
+
+---
+ Makefile.util.def | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/Makefile.util.def b/Makefile.util.def
+index ed9b4c6..f9caccb 100644
+--- a/Makefile.util.def
++++ b/Makefile.util.def
+@@ -416,7 +416,7 @@ program =3D {
+   ldadd =3D libgrubgcry.a;
+   ldadd =3D libgrubkern.a;
+   ldadd =3D grub-core/gnulib/libgnu.a;
+-  ldadd =3D '$(LIBINTL) $(LIBDEVMAPPER) $(LIBZFS) $(LIBNVPAIR) $(LIBGEOM=
+)';
++  ldadd =3D '$(LIBINTL) $(LIBDEVMAPPER) $(LIBUTIL) $(LIBZFS) $(LIBNVPAIR=
+) $(LIBGEOM)';
+ };
+=20
+ data =3D {
+--=20
+tg: (3c3e96d..) u/bsd-libutil (depends on: master)
+
+--------------080608030707030705050306--
 
