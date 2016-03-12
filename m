@@ -1,60 +1,65 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aeV6g-0006K1-Th
-	for mharc-grub-devel@gnu.org; Fri, 11 Mar 2016 17:00:26 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:44849)
+	id 1aecv7-0007mx-KN
+	for mharc-grub-devel@gnu.org; Sat, 12 Mar 2016 01:21:01 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:34522)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1aeV6e-0006Ir-2r
-	for grub-devel@gnu.org; Fri, 11 Mar 2016 17:00:25 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1aecv4-0007ld-De
+	for grub-devel@gnu.org; Sat, 12 Mar 2016 01:20:59 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1aeV6c-0005wm-P1
-	for grub-devel@gnu.org; Fri, 11 Mar 2016 17:00:23 -0500
-Received: from mail-wm0-x234.google.com ([2a00:1450:400c:c09::234]:35581)
+	(envelope-from <arvidjaar@gmail.com>) id 1aecuz-0000Vp-Cw
+	for grub-devel@gnu.org; Sat, 12 Mar 2016 01:20:58 -0500
+Received: from mail-lb0-x243.google.com ([2a00:1450:4010:c04::243]:34141)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1aeV6c-0005wf-EW
-	for grub-devel@gnu.org; Fri, 11 Mar 2016 17:00:22 -0500
-Received: by mail-wm0-x234.google.com with SMTP id l68so36137799wml.0
-	for <grub-devel@gnu.org>; Fri, 11 Mar 2016 14:00:21 -0800 (PST)
+	(envelope-from <arvidjaar@gmail.com>) id 1aecuz-0000VW-00
+	for grub-devel@gnu.org; Sat, 12 Mar 2016 01:20:53 -0500
+Received: by mail-lb0-x243.google.com with SMTP id vk4so13629566lbb.1
+	for <grub-devel@gnu.org>; Fri, 11 Mar 2016 22:20:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:cc; bh=5KfNrXq+aj7KyjELnvuzgDGv3lgWNrn00OpSJukLaqY=;
-	b=tZgHG8TQTSIzaWB6H249LZi/+kbKhRhuE9zv8NTXXB8NXHabHsGs3TPu2ZuBcP06XZ
-	dEH5b+DeAZenyizimBA5MniaPCSeFTcy4zaqUQbKC4DkTP1SAnupWFVJ9DZzoRuv6qSA
-	DZ02jGq4YeqPdUwykMt3gNBZ/y9xtOdzIR9A+o9zWdaH51ZvWX5cJwX5+TersDWxjfEv
-	UWbHpg8xoaStDfUhQGCAeJXCG2axvmt94uZNLkP7IzPuyF92VR4qIpuHFFgVzQJIpNVb
-	RIJq9JRVw/J2LTcS7TBwFa1vqV3MvvxSRrmQy9uCX2sixWi3S5y9TzXnGhec9/LZVoW9
-	6MNw==
+	h=subject:to:references:from:message-id:date:user-agent:mime-version
+	:in-reply-to:content-transfer-encoding;
+	bh=jFtZOFbLgtx38n8BbWqBBYGMoj22yJnTjjh8xXMwG34=;
+	b=z63VYHNxGRQUo1ysPOLILxCa2XhrhCvQeUrputtcWuhCvFO44NmMEvcMclrkO6YwIM
+	qHWluv2MV/gYTNNizBXe94yLe7hTA4IT8uiZ1NQRDoKlDxtP0TsmrTnN7TFZDWLR6TYs
+	AyrcVySriuFvrOJv6QVuc2bl/ghWvHWJC8zO1HCAJiiDzcVq8C4n0jvCmfsxvZgoXTsU
+	iVVoo8m5fuVq41JqkrG9XfBjFGxHjsLtK40no9eVQhSP7W1TwdgzG31y6Qxa2I/G5pwM
+	3uY8FA0tzbIrJs2dvGJAqvjuHxRyK9OttXTGQK9lv79lbladixIz7k+FVfWOjLBk/Me9
+	T7EA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20130820;
-	h=x-gm-message-state:mime-version:in-reply-to:references:date
-	:message-id:subject:from:to:cc;
-	bh=5KfNrXq+aj7KyjELnvuzgDGv3lgWNrn00OpSJukLaqY=;
-	b=T2hZEk3Jse/fBkzOQ84QNE3RF02+b+xgifPxuQNpZq1TGjhHv8cJQFkOsl1JsTp9P4
-	a/0gcXKZQtzOJrLcOOv3aAMt8sY5kv5L+wGdZ9cobqs/StzvLuS+REhCkI2inGXUQ+Iu
-	elalSoM91EgZCUoFk21pWS37b5eAyo5EgqKzH+GE8Nx2Cl8ToWuSGSzUQ/hEZlu12J/Q
-	TXDyBwBq/T+pQi98zWt5IUsN5yd862XswFV9Gf86gPPn9hWUJupDA8rvUxMrYO7fTDLX
-	CQop3OJJRc2rB3ylnXqDlGwTgxvwe7O+Q9Yq3L3bfnyVicVfiOxRCYr77NmAN6VLPfmJ
-	LRZQ==
-X-Gm-Message-State: AD7BkJLSvLV02DujGC+6CdMXX1DxVcMwIy1w2Q2KH8SiBT4QuE8rRCNlP9wwnlG5tAZ+G1tIbY8Aby/bUN2yJg==
-MIME-Version: 1.0
-X-Received: by 10.28.177.132 with SMTP id a126mr4915907wmf.86.1457733621227;
-	Fri, 11 Mar 2016 14:00:21 -0800 (PST)
-Received: by 10.28.22.211 with HTTP; Fri, 11 Mar 2016 14:00:21 -0800 (PST)
-In-Reply-To: <56E32BEB.5050002@fb.com>
+	h=x-gm-message-state:subject:to:references:from:message-id:date
+	:user-agent:mime-version:in-reply-to:content-transfer-encoding;
+	bh=jFtZOFbLgtx38n8BbWqBBYGMoj22yJnTjjh8xXMwG34=;
+	b=Bf08oSTU43ksPJ0gm+xdegA2jDDuB8BIFccGd1qs9X4peLCMyO5D4YUdzG0EzX9WqK
+	WHRG2RYDHO/VOD8G+0G7Ub4XkxhWhmrR61kiWSuaTjMQvekbQwn0p1VHBl65oj1xxI3P
+	yB7zYwoRBjSXxzHT9pUrHEhKpvGwcpOxtlgrYZI1Z6zfpJucH1KGnfXX+D/zCqI4uzYE
+	5nqYyVJFTHR2hDhFKIJ3EXhs4gDY+9OHhakL1P3A2QnmqJNHDF6kxZQOONPBcjOMY+Z9
+	kKhdh/mjSAOtVu/ozShBoy39PwjpQ5W2irqixNYF3WjpRN0cnvGSoBaSr+vL46wOfrZA
+	kS0A==
+X-Gm-Message-State: AD7BkJJ5qjHOTpDm9MEETENyK6TCuVbgEMw43oY70OGlkooFHNT9gOccyCi5S5kfOy8MUQ==
+X-Received: by 10.112.166.3 with SMTP id zc3mr3530057lbb.129.1457763652118;
+	Fri, 11 Mar 2016 22:20:52 -0800 (PST)
+Received: from [192.168.1.42] (ppp109-252-76-159.pppoe.spdop.ru.
+	[109.252.76.159]) by smtp.gmail.com with ESMTPSA id
+	qn2sm1854309lbb.49.2016.03.11.22.20.50
+	(version=TLSv1/SSLv3 cipher=OTHER);
+	Fri, 11 Mar 2016 22:20:50 -0800 (PST)
+Subject: Re: [PATCH 3/3] pxenet: process transmit interrupts when out of
+	resources
+To: The development of GNU GRUB <grub-devel@gnu.org>, kernel-team@fb.com
 References: <1457713715-31708-1-git-send-email-jbacik@fb.com>
-	<CAEaD8JN_vuGx6oz8+5Mch-GvXw4tTPYTU2zz9mhdZ1CZhnQ5Dw@mail.gmail.com>
-	<56E30AD0.80702@fb.com>
-	<CAEaD8JOncu5WPNgCxOqAQ0zjcUpYMy8Y5nfjos65V3DfBJRJjw@mail.gmail.com>
-	<56E32BEB.5050002@fb.com>
-Date: Fri, 11 Mar 2016 23:00:21 +0100
-Message-ID: <CAEaD8JP0Xmpc4Aj_fk4_+DW45ov2Vj6g5KQaoe+QHbNffTMatw@mail.gmail.com>
-Subject: Re: [PATCH 1/3] push/pop errno in initrd read file path
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-To: Josef Bacik <jbacik@fb.com>
-Content-Type: multipart/alternative; boundary=001a114534c6aba71b052dcd0ef4
+	<1457713715-31708-3-git-send-email-jbacik@fb.com>
+From: Andrei Borzenkov <arvidjaar@gmail.com>
+X-Enigmail-Draft-Status: N1110
+Message-ID: <56E3B541.3050907@gmail.com>
+Date: Sat, 12 Mar 2016 09:20:49 +0300
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
+	Thunderbird/38.6.0
+MIME-Version: 1.0
+In-Reply-To: <1457713715-31708-3-git-send-email-jbacik@fb.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2a00:1450:400c:c09::234
-Cc: The development of GRUB 2 <grub-devel@gnu.org>,
-	"kernel-team@fb.com" <kernel-team@fb.com>
+X-Received-From: 2a00:1450:4010:c04::243
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -67,148 +72,259 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 11 Mar 2016 22:00:25 -0000
+X-List-Received-Date: Sat, 12 Mar 2016 06:21:00 -0000
 
---001a114534c6aba71b052dcd0ef4
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+11.03.2016 19:28, Josef Bacik пишет:
+> We were hitting a problem in production where our bios based machines would
+> sometimes timeout while pulling down either the kernel/initrd.  It turned out
+> that sometimes we'd run out of transmit buffers and would then error out while
+> sending packets.  This is because we don't actually have an interrupt handler in
+> PXE, we just poll the card when we want to receive.  This works most of the
+> time, but sometimes we end up with too many transmit interrupts pending and then
+> we can't add new packets to the transmit buffers.
+> 
+> So rework the whole ISR logic to be able to be called from both transmit and
+> receive.  If we get OUT_OF_RESOURCES while trying to transmit then we can go
+> through and process the interrupts and hope that leaves us with space to retry
+> the transmit.  Unfortunately this puts us in a place where we can trip over a
+> RECEIVE interrupt, so we have to process that interrupt and leave a netbuff
+> behind for the next call into recv.
+> 
+> With this patch we are now able to properly provision boxes suffering from this
+> problem.  Thanks,
+> 
+> Signed-off-by: Josef Bacik <jbacik@fb.com>
+> ---
+>  grub-core/net/drivers/i386/pc/pxe.c | 155 +++++++++++++++++++++++++-----------
+>  1 file changed, 108 insertions(+), 47 deletions(-)
+> 
+> diff --git a/grub-core/net/drivers/i386/pc/pxe.c b/grub-core/net/drivers/i386/pc/pxe.c
+> index 3f4152d..57445b7 100644
+> --- a/grub-core/net/drivers/i386/pc/pxe.c
+> +++ b/grub-core/net/drivers/i386/pc/pxe.c
+> @@ -166,16 +166,11 @@ grub_pxe_scan (void)
+>    return bangpxe;
+>  }
+>  
+> -static struct grub_net_buff *
+> -grub_pxe_recv (struct grub_net_card *dev __attribute__ ((unused)))
+> -{
+> -  struct grub_pxe_undi_isr *isr;
+> -  static int in_progress = 0;
+> -  grub_uint8_t *ptr, *end;
+> -  struct grub_net_buff *buf;
+> -
+> -  isr = (void *) GRUB_MEMORY_MACHINE_SCRATCH_ADDR;
+> +static int in_progress = 0;
+>  
 
-On Friday, March 11, 2016, Josef Bacik <jbacik@fb.com> wrote:
+You need to reset it in ->open or ->close.
 
-> On 03/11/2016 02:34 PM, Vladimir 'phcoder' Serbinenko wrote:
->
->>
->>
->> Le ven. 11 mars 2016 19:13, Josef Bacik <jbacik@fb.com
->> <mailto:jbacik@fb.com>> a =C3=A9crit :
->>
->>     On 03/11/2016 12:23 PM, Vladimir 'phcoder' Serbinenko wrote:
->>      >
->>      >
->>      > On Friday, March 11, 2016, Josef Bacik <jbacik@fb.com
->>     <mailto:jbacik@fb.com>
->>      > <mailto:jbacik@fb.com <mailto:jbacik@fb.com>>> wrote:
->>      >
->>      >     If you try to load an initrd from http and it errors out we
->> will
->>      >     free the initrd
->>      >     context but continue on because net_tcp_socket_close() will
->> reset
->>      >     the grub_errno
->>      >     as will grub_initrd_close().  So we'll lose the errno and
->> return
->>      >     GRUB_ERR_NONE
->>      >     instead of the original error.  Add push/pulls to the
->> appropriate
->>      >     places so we
->>      >     don't lose our errno.  Thanks,
->>      >
->>      > Close functions shouldn't do this. Can you fix them instead? Also
->>     please
->>      > add [2.02] to the subjectwhen appropriate, like in this case.
->>      >
->>
->>     So do we not want close functions to do grub_error() at all?  Seems
->> like
->>     there may be some cases where we want to know there was an error
->> closing
->>     a tcp socket or the initrd?  Maybe not, just want to make sure befor=
-e
->> I
->>     go make these two functions void.
->>
->> How can a failure occur in close routines? What can we do with the
->> failure anyway?
->>
->
-> So sending the FIN packet for the tcp close was failing for example.  I
-> don't think we can do anything really, I just don't like doing a patch 4
-> times, so I want to make sure turning these close functions into void's i=
-s
-> ok.  Thanks,
->
-> I prefer void close functions.  Give it another day and if nobody objects
-by then, then it's fine for everyone.
+> +static void
+> +grub_pxe_process_isr (struct grub_pxe_undi_isr *isr)
+> +{
+>    if (!in_progress)
+>      {
+>        grub_memset (isr, 0, sizeof (*isr));
+> @@ -186,13 +181,14 @@ grub_pxe_recv (struct grub_net_card *dev __attribute__ ((unused)))
+>  	 breaks on intel cards.
+>         */
+>        if (isr->status)
+> -	{
+> -	  in_progress = 0;
+> -	  return NULL;
+> +        {
+> +	  grub_dprintf("net", "problem pulling isr %d\n", (int)isr->status);
 
-> Josef
->
->
+"pxe" would be better for dedicated debugging, "net" is too generic. We
+can also set debug="pxe net" if needed. Also PXE spec lists status
+values as hex, would be better to print it this way too.
 
---=20
-Regards
-Vladimir 'phcoder' Serbinenko
+> +	  return;
+>  	}
+>        grub_memset (isr, 0, sizeof (*isr));
+>        isr->func_flag = GRUB_PXE_ISR_IN_PROCESS;
+>        grub_pxe_call (GRUB_PXENV_UNDI_ISR, isr, pxe_rm_entry);
+> +      in_progress = 1;
+>      }
+>    else
+>      {
+> @@ -200,18 +196,13 @@ grub_pxe_recv (struct grub_net_card *dev __attribute__ ((unused)))
+>        isr->func_flag = GRUB_PXE_ISR_IN_GET_NEXT;
+>        grub_pxe_call (GRUB_PXENV_UNDI_ISR, isr, pxe_rm_entry);
+>      }
+> +}
+>  
+> -  while (isr->func_flag != GRUB_PXE_ISR_OUT_RECEIVE)
+> -    {
+> -      if (isr->status || isr->func_flag == GRUB_PXE_ISR_OUT_DONE)
+> -	{
+> -	  in_progress = 0;
+> -	  return NULL;
+> -	}
+> -      grub_memset (isr, 0, sizeof (*isr));
+> -      isr->func_flag = GRUB_PXE_ISR_IN_GET_NEXT;
+> -      grub_pxe_call (GRUB_PXENV_UNDI_ISR, isr, pxe_rm_entry);
+> -    }
+> +static struct grub_net_buff *
+> +grub_pxe_make_net_buff (struct grub_pxe_undi_isr *isr)
+> +{
+> +  struct grub_net_buff *buf;
+> +  grub_uint8_t *ptr, *end;
+>  
+>    buf = grub_netbuff_alloc (isr->frame_len + 2);
+>    if (!buf)
+> @@ -230,48 +221,118 @@ grub_pxe_recv (struct grub_net_card *dev __attribute__ ((unused)))
+>    ptr += isr->buffer_len;
+>    while (ptr < end)
+>      {
+> -      grub_memset (isr, 0, sizeof (*isr));
+> -      isr->func_flag = GRUB_PXE_ISR_IN_GET_NEXT;
+> -      grub_pxe_call (GRUB_PXENV_UNDI_ISR, isr, pxe_rm_entry);
+> +      grub_pxe_process_isr (isr);
+>        if (isr->status || isr->func_flag != GRUB_PXE_ISR_OUT_RECEIVE)
+>  	{
+> -	  in_progress = 1;
+> +	  grub_dprintf("net", "half processed packet\n");
+>  	  grub_netbuff_free (buf);
+>  	  return NULL;
+>  	}
+> -
+>        grub_memcpy (ptr, LINEAR (isr->buffer), isr->buffer_len);
+>        ptr += isr->buffer_len;
+>      }
+> -  in_progress = 1;
+> -
+>    return buf;
+>  }
+>  
+> +static struct grub_net_buff *
+> +grub_pxe_recv (struct grub_net_card *dev)
+> +{
+> +  struct grub_pxe_undi_isr *isr;
+> +
+> +  if (dev->data)
+> +    {
+> +      struct grub_net_buff *buf = dev->data;
+> +      grub_dprintf("net", "Pulling existing receive packet\n");
+> +      dev->data = NULL;
+> +      return buf;
+> +    }
+> +
+> +  isr = (void *) GRUB_MEMORY_MACHINE_SCRATCH_ADDR;
+> +  grub_pxe_process_isr (isr);
+> +  while (isr->func_flag != GRUB_PXE_ISR_OUT_RECEIVE)
+> +    {
+> +      if (isr->status || isr->func_flag == GRUB_PXE_ISR_OUT_DONE)
+> +	{
+> +	  if (isr->status)
+> +	    grub_dprintf("net", "error pulling next %d\n", (int)isr->status);
+> +	  in_progress = 0;
+> +	  return 0;
+> +	}
+> +      grub_memset (isr, 0, sizeof (*isr));
+> +      isr->func_flag = GRUB_PXE_ISR_IN_GET_NEXT;
+> +      grub_pxe_call (GRUB_PXENV_UNDI_ISR, isr, pxe_rm_entry);
+> +    }
+> +  return grub_pxe_make_net_buff (isr);
+> +}
+> +
+>  static grub_err_t 
+> -grub_pxe_send (struct grub_net_card *dev __attribute__ ((unused)),
+> -	       struct grub_net_buff *pack)
+> +grub_pxe_send (struct grub_net_card *dev, struct grub_net_buff *pack)
+>  {
+>    struct grub_pxe_undi_transmit *trans;
+>    struct grub_pxe_undi_tbd *tbd;
+>    char *buf;
+>  
+> -  trans = (void *) GRUB_MEMORY_MACHINE_SCRATCH_ADDR;
+> -  grub_memset (trans, 0, sizeof (*trans));
+> -  tbd = (void *) (GRUB_MEMORY_MACHINE_SCRATCH_ADDR + 128);
+> -  grub_memset (tbd, 0, sizeof (*tbd));
+> -  buf = (void *) (GRUB_MEMORY_MACHINE_SCRATCH_ADDR + 256);
+> -  grub_memcpy (buf, pack->data, pack->tail - pack->data);
+> -
+> -  trans->tbd = SEGOFS ((grub_addr_t) tbd);
+> -  trans->protocol = 0;
+> -  tbd->len = pack->tail - pack->data;
+> -  tbd->buf = SEGOFS ((grub_addr_t) buf);
+> -
+> -  grub_pxe_call (GRUB_PXENV_UNDI_TRANSMIT, trans, pxe_rm_entry);
+> -  if (trans->status)
+> -    return grub_error (GRUB_ERR_IO, N_("couldn't send network packet"));
+> +  while (1)
+> +    {
+> +      int made_progress = 0;
+> +
+> +      trans = (void *) GRUB_MEMORY_MACHINE_SCRATCH_ADDR;
+> +      grub_memset (trans, 0, sizeof (*trans));
+> +      tbd = (void *) (GRUB_MEMORY_MACHINE_SCRATCH_ADDR + 128);
+> +      grub_memset (tbd, 0, sizeof (*tbd));
+> +      buf = (void *) (GRUB_MEMORY_MACHINE_SCRATCH_ADDR + 256);
+> +      grub_memcpy (buf, pack->data, pack->tail - pack->data);
+> +
+> +      trans->tbd = SEGOFS ((grub_addr_t) tbd);
+> +      trans->protocol = 0;
+> +      tbd->len = pack->tail - pack->data;
+> +      tbd->buf = SEGOFS ((grub_addr_t) buf);
+> +
+> +      grub_pxe_call (GRUB_PXENV_UNDI_TRANSMIT, trans, pxe_rm_entry);
+> +      if (!trans->status)
+> +	break;
 
---001a114534c6aba71b052dcd0ef4
-Content-Type: text/html; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+This looks like the only terminating condition. What if hardware is
+stuck and cannot make progress anymore and continues to return error here?
 
-<br><br>On Friday, March 11, 2016, Josef Bacik &lt;<a href=3D"mailto:jbacik=
-@fb.com">jbacik@fb.com</a>&gt; wrote:<br><blockquote class=3D"gmail_quote" =
-style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">On =
-03/11/2016 02:34 PM, Vladimir &#39;phcoder&#39; Serbinenko wrote:<br>
-<blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1p=
-x #ccc solid;padding-left:1ex">
-<br>
-<br>
-Le ven. 11 mars 2016 19:13, Josef Bacik &lt;<a>jbacik@fb.com</a><br>
-&lt;mailto:<a>jbacik@fb.com</a>&gt;&gt; a =C3=A9crit :<br>
-<br>
-=C2=A0 =C2=A0 On 03/11/2016 12:23 PM, Vladimir &#39;phcoder&#39; Serbinenko=
- wrote:<br>
-=C2=A0 =C2=A0 =C2=A0&gt;<br>
-=C2=A0 =C2=A0 =C2=A0&gt;<br>
-=C2=A0 =C2=A0 =C2=A0&gt; On Friday, March 11, 2016, Josef Bacik &lt;<a>jbac=
-ik@fb.com</a><br>
-=C2=A0 =C2=A0 &lt;mailto:<a>jbacik@fb.com</a>&gt;<br>
-=C2=A0 =C2=A0 =C2=A0&gt; &lt;mailto:<a>jbacik@fb.com</a> &lt;mailto:<a>jbac=
-ik@fb.com</a>&gt;&gt;&gt; wrote:<br>
-=C2=A0 =C2=A0 =C2=A0&gt;<br>
-=C2=A0 =C2=A0 =C2=A0&gt;=C2=A0 =C2=A0 =C2=A0If you try to load an initrd fr=
-om http and it errors out we will<br>
-=C2=A0 =C2=A0 =C2=A0&gt;=C2=A0 =C2=A0 =C2=A0free the initrd<br>
-=C2=A0 =C2=A0 =C2=A0&gt;=C2=A0 =C2=A0 =C2=A0context but continue on because=
- net_tcp_socket_close() will reset<br>
-=C2=A0 =C2=A0 =C2=A0&gt;=C2=A0 =C2=A0 =C2=A0the grub_errno<br>
-=C2=A0 =C2=A0 =C2=A0&gt;=C2=A0 =C2=A0 =C2=A0as will grub_initrd_close().=C2=
-=A0 So we&#39;ll lose the errno and return<br>
-=C2=A0 =C2=A0 =C2=A0&gt;=C2=A0 =C2=A0 =C2=A0GRUB_ERR_NONE<br>
-=C2=A0 =C2=A0 =C2=A0&gt;=C2=A0 =C2=A0 =C2=A0instead of the original error.=
-=C2=A0 Add push/pulls to the appropriate<br>
-=C2=A0 =C2=A0 =C2=A0&gt;=C2=A0 =C2=A0 =C2=A0places so we<br>
-=C2=A0 =C2=A0 =C2=A0&gt;=C2=A0 =C2=A0 =C2=A0don&#39;t lose our errno.=C2=A0=
- Thanks,<br>
-=C2=A0 =C2=A0 =C2=A0&gt;<br>
-=C2=A0 =C2=A0 =C2=A0&gt; Close functions shouldn&#39;t do this. Can you fix=
- them instead? Also<br>
-=C2=A0 =C2=A0 please<br>
-=C2=A0 =C2=A0 =C2=A0&gt; add [2.02] to the subjectwhen appropriate, like in=
- this case.<br>
-=C2=A0 =C2=A0 =C2=A0&gt;<br>
-<br>
-=C2=A0 =C2=A0 So do we not want close functions to do grub_error() at all?=
-=C2=A0 Seems like<br>
-=C2=A0 =C2=A0 there may be some cases where we want to know there was an er=
-ror closing<br>
-=C2=A0 =C2=A0 a tcp socket or the initrd?=C2=A0 Maybe not, just want to mak=
-e sure before I<br>
-=C2=A0 =C2=A0 go make these two functions void.<br>
-<br>
-How can a failure occur in close routines? What can we do with the<br>
-failure anyway?<br>
-</blockquote>
-<br>
-So sending the FIN packet for the tcp close was failing for example.=C2=A0 =
-I don&#39;t think we can do anything really, I just don&#39;t like doing a =
-patch 4 times, so I want to make sure turning these close functions into vo=
-id&#39;s is ok.=C2=A0 Thanks,<br>
-<br></blockquote><div>I prefer void close functions.=C2=A0 Give it another =
-day and if nobody objects by then, then it&#39;s fine for everyone.</div><b=
-lockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px =
-#ccc solid;padding-left:1ex">
-Josef<br>
-<br>
-</blockquote><br><br>-- <br>Regards<br>Vladimir &#39;phcoder&#39; Serbinenk=
-o<br><br>
+> +      if (trans->status == GRUB_PXENV_STATUS_OUT_OF_RESOURCES)
+> +	{
+> +	  struct grub_pxe_undi_isr *isr;
+> +
+> +	  grub_dprintf("net", "Out of transmit buffers, processing "
+> +		       "interrupts\n");
+> +	  /* Process any outstanding transmit interrupts. */
+> +	  isr = (void *) GRUB_MEMORY_MACHINE_SCRATCH_ADDR;
+> +	  do
+> +	    {
+> +	      grub_pxe_process_isr (isr);
+> +	      if (isr->status)
+> +		{
+> +		  grub_dprintf("net", "process interrupts errored %d,"
+> +			       "made_progress %d\n", (int)isr->status, made_progress);
+> +		  if (made_progress)
+> +		    break;
+> +		  else
+> +		    goto out_err;
+> +		}
+> +	      if (isr->func_flag == GRUB_PXE_ISR_OUT_DONE)
+> +		in_progress = 0;
+> +	      made_progress = 1;
+> +	    } while (isr->func_flag == GRUB_PXE_ISR_OUT_TRANSMIT);
+> +
+> +	  /* If we had a receive interrupt in the queue we need to copy this
+> +	     buffer out otherwise we'll lose it. */
+> +	  if (isr->func_flag == GRUB_PXE_ISR_OUT_RECEIVE)
 
---001a114534c6aba71b052dcd0ef4--
+It probably should check isr->status, we come here also if we got an
+error previously. Such packets are ignored everywhere else.
+
+> +	    {
+> +	      if (dev->data)
+> +		grub_dprintf("net", "dropping packet, already have a "
+> +			     "pending packet.\n");
+> +	      else
+> +	        dev->data = grub_pxe_make_net_buff (isr);
+> +	    }
+> +	}
+> +      else
+> +        goto out_err;
+> +    }
+>    return 0;
+> +out_err:
+> +  return grub_error (GRUB_ERR_IO, N_("couldn't send network packet"));
+>  }
+>  
+>  static void
+> 
+
 
