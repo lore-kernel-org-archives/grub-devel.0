@@ -1,64 +1,61 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1af0bb-00083L-Ec
-	for mharc-grub-devel@gnu.org; Sun, 13 Mar 2016 03:38:27 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:37523)
+	id 1af7Ft-0004IA-OG
+	for mharc-grub-devel@gnu.org; Sun, 13 Mar 2016 10:44:29 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:36476)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1af0bY-00082x-Ez
-	for grub-devel@gnu.org; Sun, 13 Mar 2016 03:38:25 -0400
+	(envelope-from <leif.lindholm@linaro.org>) id 1af7Fr-0004Ht-4s
+	for grub-devel@gnu.org; Sun, 13 Mar 2016 10:44:28 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1af0bV-00045w-8S
-	for grub-devel@gnu.org; Sun, 13 Mar 2016 03:38:24 -0400
-Received: from mail-lb0-x232.google.com ([2a00:1450:4010:c04::232]:33875)
+	(envelope-from <leif.lindholm@linaro.org>) id 1af7Fp-0001bV-Op
+	for grub-devel@gnu.org; Sun, 13 Mar 2016 10:44:27 -0400
+Received: from mail-wm0-x22d.google.com ([2a00:1450:400c:c09::22d]:36653)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1af0bU-00045p-Ri
-	for grub-devel@gnu.org; Sun, 13 Mar 2016 03:38:21 -0400
-Received: by mail-lb0-x232.google.com with SMTP id xr8so197955214lbb.1
-	for <grub-devel@gnu.org>; Sat, 12 Mar 2016 23:38:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=subject:references:to:from:message-id:date:user-agent:mime-version
-	:in-reply-to:content-transfer-encoding;
-	bh=jIA6xd0Us48CKtgx5nMmpQmwtlZk9sMBnj9uDwCZoM4=;
-	b=Ne5NgFIGXFsbaLPtBIV1cIbR442k1awYNZocnkPRB9F31CWKMGS1XROSknJckL4LBW
-	6bJSuN8qXjj19RoXxX3prLHIkmS+SGcHssnV3OKTuf3REtM0F8YXaidfMyugVWctV0Th
-	cujNl6SJ4ehfp4ZHcNCjk+j6MEgremz0FHoCjfpuo46tNOplaCpaqW9VbmYZWwhJKcdL
-	EEzPPP8M878M4NAUWVzpq2LbrW5i2RaaGdvCDMKUiD2RfTLDb3km8x5vSfgAC8LKIdk2
-	GCM7kYuQGz5z9zSdTowwd8lTd6PTDR0XECmXJ/AUpvwQyL7jeJk6RmCq+sV2gkGt+Y2P
-	vnHw==
+	(envelope-from <leif.lindholm@linaro.org>) id 1af7Fp-0001bP-GZ
+	for grub-devel@gnu.org; Sun, 13 Mar 2016 10:44:25 -0400
+Received: by mail-wm0-x22d.google.com with SMTP id n186so75765912wmn.1
+	for <grub-devel@gnu.org>; Sun, 13 Mar 2016 07:44:24 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linaro.org; s=google;
+	h=date:from:to:cc:subject:message-id:references:mime-version
+	:content-disposition:in-reply-to:user-agent;
+	bh=qr/Pl4QjA2E+vsnH4zJeMpGAtzWHtH0m7TFGmmd/5I4=;
+	b=Caqzjx5gFtH8QpJr7QH9GGZqFBCTaNKI5FN/OsE/y34uyn9BGlob28N2Vcm7IHXKCl
+	UU6lVAqQTB55PEqxsoauWckOR/udumYuEBJr862FIdYyIEj0s7wL5HUCBxhsDu+X+vlH
+	mc18UNytNt2I3Z6SweKTeDLBQgaR6bYOyLFDA=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20130820;
-	h=x-gm-message-state:subject:references:to:from:message-id:date
-	:user-agent:mime-version:in-reply-to:content-transfer-encoding;
-	bh=jIA6xd0Us48CKtgx5nMmpQmwtlZk9sMBnj9uDwCZoM4=;
-	b=TGKZTKYYIv3m0fCzUJTY7//zgUfNmEIiVu4O88+zBRIEn38DQOB/CsJXfyUywmi8jp
-	Un+iGAMG6jSQHHuh3810tbHTP7AuUPTFeIoHky6onB1ZN71OB0LiwSzwx5FbaTqYVmHF
-	0ooGXsfZju821jCD+YiHQJ6DaWatUKXY4Z6U4KSEI7vajkKlNBzq/R07454rh+t75I5R
-	86PZp2wG0eeEEahrDEFNG8120FDlwTEZoupVLq2J3N3x3pWce1P8FFKkeXmK9T2H03DS
-	JEsLAHdER/Tkg5/PiAqD21vnbzcjLHVw2+gZcYNubIdQY42KczDzGCmFl7OtlTKen7xv
-	G0FQ==
-X-Gm-Message-State: AD7BkJKC5KeGlrZdLPj2qUUn2TD+0TF5WPNVy3Cp037TnssbdBkT98jUdagFcTkcUJo57Q==
-X-Received: by 10.25.32.4 with SMTP id g4mr6483964lfg.14.1457854699739;
-	Sat, 12 Mar 2016 23:38:19 -0800 (PST)
-Received: from [192.168.1.42] (ppp109-252-76-159.pppoe.spdop.ru.
-	[109.252.76.159]) by smtp.gmail.com with ESMTPSA id
-	v140sm2715609lfd.24.2016.03.12.23.38.18 for <grub-devel@gnu.org>
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Sat, 12 Mar 2016 23:38:18 -0800 (PST)
-Subject: Unreachable code in mkimagexx (Fwd: New Defects reported by Coverity
-	Scan for GRUB)
-References: <56e50bb23d7a8_5d6aabd33094490@ss1435.mail>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-From: Andrei Borzenkov <arvidjaar@gmail.com>
-X-Forwarded-Message-Id: <56e50bb23d7a8_5d6aabd33094490@ss1435.mail>
-Message-ID: <56E518E9.3010304@gmail.com>
-Date: Sun, 13 Mar 2016 10:38:17 +0300
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
-	Thunderbird/38.6.0
+	h=x-gm-message-state:date:from:to:cc:subject:message-id:references
+	:mime-version:content-disposition:in-reply-to:user-agent;
+	bh=qr/Pl4QjA2E+vsnH4zJeMpGAtzWHtH0m7TFGmmd/5I4=;
+	b=SN7Wlf0r/joOVol1HpU2g4QoKszxLjZIvv4mpMNL/RVTWEj9zxFIbSqOeZs4aJWArx
+	TrC1rJNrq414lZiba6auTwSem4ZvDdjQfADJpPo1PZNU2+uxoo7CavAnqRpU1cNzZfPQ
+	Psa4ICspO+C9RdbHVHhoe+1o4wrrjbc2D0ZlbP2YQK2wEwgvET1vAULo4xKl6FFrP9ey
+	mmWYUfmHNVUbPT0YFbbWOrW0GMQAo5K+WahW5b5G0VqvJufWGlmMoRgQeizKtZz7eXM0
+	0JdLxA9CwZXA1YXaYqP5Qu7VpcugKJXbG4XFUvWAthaeRdGvlK6s63kvLVcQUYaxoQc4
+	dInQ==
+X-Gm-Message-State: AD7BkJJx50yoQLTNROrhWnfQTXvF93OdcDDX5rN4zrMjDAnFmhCGZv1l4pW65P4rGbOld/N4
+X-Received: by 10.194.189.71 with SMTP id gg7mr19922444wjc.127.1457880264202; 
+	Sun, 13 Mar 2016 07:44:24 -0700 (PDT)
+Received: from bivouac.eciton.net (bivouac.eciton.net.
+	[2a00:1098:0:86:1000:23:0:2]) by smtp.gmail.com with ESMTPSA id
+	cb2sm18045931wjc.16.2016.03.13.07.44.23
+	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Sun, 13 Mar 2016 07:44:23 -0700 (PDT)
+Date: Sun, 13 Mar 2016 14:44:19 +0000
+From: Leif Lindholm <leif.lindholm@linaro.org>
+To: Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>
+Subject: Re: [PATCH 2/2] arm efi: Use fdt from firmware when available
+Message-ID: <20160313144419.GT2904@bivouac.eciton.net>
+References: <1456701744-202295-1-git-send-email-agraf@suse.de>
+	<1456701744-202295-2-git-send-email-agraf@suse.de>
+	<CAEaD8JODzgukicqW4xQG25jJyR14Uw6AKBAS7rjveg18zBkjPQ@mail.gmail.com>
 MIME-Version: 1.0
-In-Reply-To: <56e50bb23d7a8_5d6aabd33094490@ss1435.mail>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CAEaD8JODzgukicqW4xQG25jJyR14Uw6AKBAS7rjveg18zBkjPQ@mail.gmail.com>
+User-Agent: Mutt/1.5.23 (2014-03-12)
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2a00:1450:4010:c04::232
+X-Received-From: 2a00:1450:400c:c09::22d
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -71,104 +68,71 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 13 Mar 2016 07:38:25 -0000
+X-List-Received-Date: Sun, 13 Mar 2016 14:44:28 -0000
 
+Apologies for delay, was busy at Linaro Connect during the week, and
+have been sleeping since I got back home yesterday.
 
-We probably need to #ifdef this section for MKIMAGE_ELF64 case only, it
-makes no sense to compile it for 32 bit target.
+This patch could with some stretch of the imagination be considered a
+bugfix for the arm-efi port.
 
-________________________________________________________________________________________________________
-*** CID 158599:    (DEADCODE)
-/util/grub-mkimagexx.c: 1317 in translate_relocation_pe()
-1311     	  break;
-1312     	}
-1313           break;
-1314         case EM_AARCH64:
-1315           switch (ELF_R_TYPE (info))
-1316     	{
->>>     CID 158599:    (DEADCODE)
->>>     Execution cannot reach this statement: "case 257U:".
-1317     	case R_AARCH64_ABS64:
-1318     	  {
-1319     	    ctx->current_address
-1320     	      = add_fixup_entry (&ctx->lst,
-1321     				 GRUB_PE32_REL_BASED_DIR64,
-1322     				 addr, 0, ctx->current_address,
-/util/grub-mkimagexx.c: 1331 in translate_relocation_pe()
-1325     	  break;
-1326     	  /* Relative relocations do not require fixup entries. */
-1327     	case R_AARCH64_CALL26:
-1328     	case R_AARCH64_JUMP26:
-1329     	  break;
-1330     	  /* Page-relative relocations do not require fixup entries. */
->>>     CID 158599:    (DEADCODE)
->>>     Execution cannot reach this statement: "case 275U:".
-1331     	case R_AARCH64_ADR_PREL_PG_HI21:
-1332     	  /* We page-align the whole kernel, so no need
-1333     	     for fixup entries.
-1334     	  */
-1335     	case R_AARCH64_ADD_ABS_LO12_NC:
-1336     	case R_AARCH64_LDST64_ABS_LO12_NC:
-/util/grub-mkimagexx.c: 1335 in translate_relocation_pe()
-1329     	  break;
-1330     	  /* Page-relative relocations do not require fixup entries. */
-1331     	case R_AARCH64_ADR_PREL_PG_HI21:
-1332     	  /* We page-align the whole kernel, so no need
-1333     	     for fixup entries.
-1334     	  */
->>>     CID 158599:    (DEADCODE)
->>>     Execution cannot reach this statement: "case 277U:".
-1335     	case R_AARCH64_ADD_ABS_LO12_NC:
-1336     	case R_AARCH64_LDST64_ABS_LO12_NC:
-1337     	  break;
-1338
-1339     	default:
-1340     	  grub_util_error (_("relocation 0x%x is not implemented yet"),
-/util/grub-mkimagexx.c: 1328 in translate_relocation_pe()
-1322     				 addr, 0, ctx->current_address,
-1323     				 image_target);
-1324     	  }
-1325     	  break;
-1326     	  /* Relative relocations do not require fixup entries. */
-1327     	case R_AARCH64_CALL26:
->>>     CID 158599:    (DEADCODE)
->>>     Execution cannot reach this statement: "case 282U:".
-1328     	case R_AARCH64_JUMP26:
-1329     	  break;
-1330     	  /* Page-relative relocations do not require fixup entries. */
-1331     	case R_AARCH64_ADR_PREL_PG_HI21:
-1332     	  /* We page-align the whole kernel, so no need
-1333     	     for fixup entries.
-/util/grub-mkimagexx.c: 1327 in translate_relocation_pe()
-1321     				 GRUB_PE32_REL_BASED_DIR64,
-1322     				 addr, 0, ctx->current_address,
-1323     				 image_target);
-1324     	  }
-1325     	  break;
-1326     	  /* Relative relocations do not require fixup entries. */
->>>     CID 158599:    (DEADCODE)
->>>     Execution cannot reach this statement: "case 283U:".
-1327     	case R_AARCH64_CALL26:
-1328     	case R_AARCH64_JUMP26:
-1329     	  break;
-1330     	  /* Page-relative relocations do not require fixup entries. */
-1331     	case R_AARCH64_ADR_PREL_PG_HI21:
-1332     	  /* We page-align the whole kernel, so no need
-/util/grub-mkimagexx.c: 1336 in translate_relocation_pe()
-1330     	  /* Page-relative relocations do not require fixup entries. */
-1331     	case R_AARCH64_ADR_PREL_PG_HI21:
-1332     	  /* We page-align the whole kernel, so no need
-1333     	     for fixup entries.
-1334     	  */
-1335     	case R_AARCH64_ADD_ABS_LO12_NC:
->>>     CID 158599:    (DEADCODE)
->>>     Execution cannot reach this statement: "case 286U:".
-1336     	case R_AARCH64_LDST64_ABS_LO12_NC:
-1337     	  break;
-1338
-1339     	default:
-1340     	  grub_util_error (_("relocation 0x%x is not implemented yet"),
-1341     			   (unsigned int) ELF_R_TYPE (info));
+I _should_ hack together an update to arm-efi to use the arm64 Linux
+loader (booting via the kernel EFI Stub) on kernels supporting it, but
+since this support only went into v4.5-rc1, there is a use-case for
+supporting both ways on 32-bit.
 
+That's basically a roundabout way of saying "I wish we could just drop
+the separate arm-efi Linux loader, but I don't think we can, and this
+improves it to make it work more like the stub loader does".
 
+Which is basically a roundabout way of saying "yes".
+
+/
+    Leif
+
+On Thu, Mar 10, 2016 at 09:00:32PM +0100, Vladimir 'phcoder' Serbinenko wrote:
+> Is it something relevant for 2.02 or not?
+> 
+> On Monday, February 29, 2016, Alexander Graf <agraf@suse.de> wrote:
+> 
+> > If EFI is nice enough to pass us an FDT using configuration tables on 32bit
+> > ARM, we should really try and make use of it.
+> >
+> > Signed-off-by: Alexander Graf <agraf@suse.de <javascript:;>>
+> > ---
+> >  include/grub/arm/linux.h | 6 +-----
+> >  1 file changed, 1 insertion(+), 5 deletions(-)
+> >
+> > diff --git a/include/grub/arm/linux.h b/include/grub/arm/linux.h
+> > index 059dbba..a66caad 100644
+> > --- a/include/grub/arm/linux.h
+> > +++ b/include/grub/arm/linux.h
+> > @@ -40,11 +40,7 @@
+> >  # define LINUX_PHYS_OFFSET        (0x00008000)
+> >  # define LINUX_INITRD_PHYS_OFFSET (LINUX_PHYS_OFFSET + 0x02000000)
+> >  # define LINUX_FDT_PHYS_OFFSET    (LINUX_INITRD_PHYS_OFFSET - 0x10000)
+> > -static inline grub_addr_t
+> > -grub_arm_firmware_get_boot_data (void)
+> > -{
+> > -  return 0;
+> > -}
+> > +# define grub_arm_firmware_get_boot_data
+> > (grub_addr_t)grub_efi_get_firmware_fdt
+> >  static inline grub_uint32_t
+> >  grub_arm_firmware_get_machine_type (void)
+> >  {
+> > --
+> > 1.8.5.6
+> >
+> >
+> > _______________________________________________
+> > Grub-devel mailing list
+> > Grub-devel@gnu.org <javascript:;>
+> > https://lists.gnu.org/mailman/listinfo/grub-devel
+> >
+> 
+> 
+> -- 
+> Regards
+> Vladimir 'phcoder' Serbinenko
 
