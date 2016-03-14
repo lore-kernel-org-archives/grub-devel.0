@@ -1,56 +1,69 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1afMVP-0002OO-UW
-	for mharc-grub-devel@gnu.org; Mon, 14 Mar 2016 03:01:31 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:45015)
+	id 1afQpx-0007p4-Gj
+	for mharc-grub-devel@gnu.org; Mon, 14 Mar 2016 07:39:01 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:42761)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1afMVN-0002NH-33
-	for grub-devel@gnu.org; Mon, 14 Mar 2016 03:01:30 -0400
+	(envelope-from <daniel.kiper@oracle.com>) id 1afQpu-0007l2-Ks
+	for grub-devel@gnu.org; Mon, 14 Mar 2016 07:38:59 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1afMVL-0002ZT-U9
-	for grub-devel@gnu.org; Mon, 14 Mar 2016 03:01:29 -0400
-Received: from mail-ig0-x231.google.com ([2607:f8b0:4001:c05::231]:33910)
+	(envelope-from <daniel.kiper@oracle.com>) id 1afQpr-00071a-E4
+	for grub-devel@gnu.org; Mon, 14 Mar 2016 07:38:58 -0400
+Received: from aserp1040.oracle.com ([141.146.126.69]:29507)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1afMVL-0002Yh-NI
-	for grub-devel@gnu.org; Mon, 14 Mar 2016 03:01:27 -0400
-Received: by mail-ig0-x231.google.com with SMTP id av4so55212874igc.1
-	for <grub-devel@gnu.org>; Mon, 14 Mar 2016 00:01:27 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to; 
-	bh=VAUHaEqWK5jCtJ042LNJB4M3zrCbjEEoBLA67KC9F9Q=;
-	b=hwW1u/Lw6upa1o8LbyWdPzG9DbIfUlWvOY0aZOmMt+2lfrOKb1X2KpCu+i99D+TSwI
-	nmJJK3ECIJTnQ75/e7uPVhcaexamZ/9gPg68TvhOxLGvSIoC/4ksBWUyevlI+FZOECsM
-	T3xL1s7WCZJE49V+1OkSKpWELfp503EERLesMQmOufkxCcJmpUdMt9ePPFw812EJnlgD
-	nR6FGiuGEmGBQGkhZcjprhtaTC1RqniN/g69f9MwYrPMOeQzBaJmZkWWcDaO9DjJnZ9V
-	jEXm3ygKYKreRk2280/8T+DNVYUUlB87BdnpaVdhVU2Owd1rFv9n9XTWyDm44L54RRM9
-	NG5Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20130820;
-	h=x-gm-message-state:mime-version:in-reply-to:references:date
-	:message-id:subject:from:to;
-	bh=VAUHaEqWK5jCtJ042LNJB4M3zrCbjEEoBLA67KC9F9Q=;
-	b=GKWUbt3C2C2HFQl3D3mWvgNDJWwLZX685yrJj/fRlFEP/eVbbPF22kqmWGQ9vA775P
-	qNBPFUMdfZwxh4/KC7iHrxPMlEw2jgk77nf/o5TZ0g1NN32UsdVg8sl+jQNMeBQlb+WT
-	lfD36r6hAxpJX3pzcLg8OZVWhTgKF2WjQKykLs8nEVivLSy8qoTTqyZYkwOSypA2M6pZ
-	3BF70xPpwZvS+V61r7YNn0FzlmK9g8D8M87jAnUQbyp1qk7nSZqAwhpc6J1Q8TIBtMG3
-	kqRe/3GOjUH0My2A8dggk5eba15FmbHUauUIAGyuKTbbkXHjdMiaEue/71L6ASNbY1lP
-	0OPA==
-X-Gm-Message-State: AD7BkJKg/jhdGenYG9/13eLNIKRKhxLnxdgElMbjRH509g/h8BLj8v7XGbgIi2y6fsGi9NP3O1e9qY1I8XdfDg==
+	(envelope-from <daniel.kiper@oracle.com>) id 1afQpr-00071O-8R
+	for grub-devel@gnu.org; Mon, 14 Mar 2016 07:38:55 -0400
+Received: from aserv0022.oracle.com (aserv0022.oracle.com [141.146.126.234])
+	by aserp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
+	ESMTP id u2EBce1f012169
+	(version=TLSv1 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK);
+	Mon, 14 Mar 2016 11:38:42 GMT
+Received: from aserv0122.oracle.com (aserv0122.oracle.com [141.146.126.236])
+	by aserv0022.oracle.com (8.13.8/8.13.8) with ESMTP id u2EBceYP023004
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=FAIL);
+	Mon, 14 Mar 2016 11:38:40 GMT
+Received: from abhmp0005.oracle.com (abhmp0005.oracle.com [141.146.116.11])
+	by aserv0122.oracle.com (8.13.8/8.13.8) with ESMTP id u2EBca43017367;
+	Mon, 14 Mar 2016 11:38:38 GMT
+Received: from olila.local.net-space.pl (/10.175.211.128)
+	by default (Oracle Beehive Gateway v4.0)
+	with ESMTP ; Mon, 14 Mar 2016 04:38:36 -0700
+Date: Mon, 14 Mar 2016 12:38:30 +0100
+From: Daniel Kiper <daniel.kiper@oracle.com>
+To: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+Subject: Re: [GRUB2 PATCH v3 4/4] multiboot2: Add support for relocatable
+	images
+Message-ID: <20160314113830.GQ3500@olila.local.net-space.pl>
+References: <1456937500-7855-1-git-send-email-daniel.kiper@oracle.com>
+	<1456937500-7855-5-git-send-email-daniel.kiper@oracle.com>
+	<CAEaD8JNoFgYTBbptLRf=vu4R9pdsD9U8hrKS5AMMaic9X0-bEg@mail.gmail.com>
+	<20160311160635.GB3500@olila.local.net-space.pl>
+	<CAEaD8JN7AsoaG+cAdxbRbLN8BgDMS0W5JDU9UpFok081tyxx2A@mail.gmail.com>
 MIME-Version: 1.0
-X-Received: by 10.50.79.167 with SMTP id k7mr15222087igx.27.1457938886309;
-	Mon, 14 Mar 2016 00:01:26 -0700 (PDT)
-Received: by 10.107.164.38 with HTTP; Mon, 14 Mar 2016 00:01:26 -0700 (PDT)
-In-Reply-To: <56E518E9.3010304@gmail.com>
-References: <56e50bb23d7a8_5d6aabd33094490@ss1435.mail>
-	<56E518E9.3010304@gmail.com>
-Date: Mon, 14 Mar 2016 10:01:26 +0300
-Message-ID: <CAA91j0UnEHFEBPVwXjsynhBSrwBRUyzX9NRSqETVpu+VnQuw=A@mail.gmail.com>
-Subject: Re: Unreachable code in mkimagexx (Fwd: New Defects reported by
-	Coverity Scan for GRUB)
-From: Andrei Borzenkov <arvidjaar@gmail.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2607:f8b0:4001:c05::231
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CAEaD8JN7AsoaG+cAdxbRbLN8BgDMS0W5JDU9UpFok081tyxx2A@mail.gmail.com>
+User-Agent: Mutt/1.5.21 (2010-09-15)
+X-Source-IP: aserv0022.oracle.com [141.146.126.234]
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
+X-Received-From: 141.146.126.69
+Cc: "jgross@suse.com" <jgross@suse.com>,
+	"grub-devel@gnu.org" <grub-devel@gnu.org>,
+	"eric.snowberg@oracle.com" <eric.snowberg@oracle.com>,
+	"arvidjaar@gmail.com" <arvidjaar@gmail.com>,
+	"andrew.cooper3@citrix.com" <andrew.cooper3@citrix.com>,
+	"cardoe@cardoe.com" <cardoe@cardoe.com>,
+	"pgnet.dev@gmail.com" <pgnet.dev@gmail.com>,
+	"roy.franz@linaro.org" <roy.franz@linaro.org>,
+	"ning.sun@intel.com" <ning.sun@intel.com>,
+	"david.vrabel@citrix.com" <david.vrabel@citrix.com>,
+	"jbeulich@suse.com" <jbeulich@suse.com>,
+	"stefano.stabellini@eu.citrix.com" <stefano.stabellini@eu.citrix.com>,
+	"xen-devel@lists.xenproject.org" <xen-devel@lists.xenproject.org>,
+	"qiaowei.ren@intel.com" <qiaowei.ren@intel.com>,
+	"richard.l.maliszewski@intel.com" <richard.l.maliszewski@intel.com>,
+	"gang.wei@intel.com" <gang.wei@intel.com>,
+	"fu.wei@linaro.org" <fu.wei@linaro.org>,
+	"seth.goldberg@oracle.com" <seth.goldberg@oracle.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -63,114 +76,43 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 14 Mar 2016 07:01:30 -0000
+X-List-Received-Date: Mon, 14 Mar 2016 11:38:59 -0000
 
-On Sun, Mar 13, 2016 at 10:38 AM, Andrei Borzenkov <arvidjaar@gmail.com> wrote:
+On Fri, Mar 11, 2016 at 05:13:19PM +0100, Vladimir 'phcoder' Serbinenko wrote:
+> > > > +  if (relocatable)
+> > > > +    {
+> > > > +      if (base_addr > min_addr)
+> > > > +       grub_multiboot_payload_eip += base_addr - min_addr;
+> > > > +      else
+> > > > +       grub_multiboot_payload_eip -= min_addr - base_addr;
+> > > > +    }
+> > > > +
+> > > >
+> > > Why is it relative to min_addr? Sounds like it should be just an offset
+> >
+> > Ugh... IIRC, it has meaning but I forgot what. I will check it.
+> > However, this means that I must put comment here.
+> >
 >
-> We probably need to #ifdef this section for MKIMAGE_ELF64 case only, it
-> makes no sense to compile it for 32 bit target.
->
+> Is it possible that you have confused link address and minimal loading address?
 
-Hmm ... why translate_relocation_pe, translate_relocation_raw and
-classify_raw_reloc are not target size specific in the first place?
-They take Elf_Addr parameters so cannot work for both 32 and 64 bit
-targets at the same time.
+Yep, you are right. Fortunately it is quite easy to fix and probably do not
+require any changes in Xen image.
 
+> How is entry usually specified in ELF?
 
+IIRC, there is no such thing per se. However, I think that
+we should calculate link base address using following formula:
 
+link_base_addr = ~0;
 
-> ________________________________________________________________________________________________________
-> *** CID 158599:    (DEADCODE)
-> /util/grub-mkimagexx.c: 1317 in translate_relocation_pe()
-> 1311              break;
-> 1312            }
-> 1313           break;
-> 1314         case EM_AARCH64:
-> 1315           switch (ELF_R_TYPE (info))
-> 1316            {
->>>>     CID 158599:    (DEADCODE)
->>>>     Execution cannot reach this statement: "case 257U:".
-> 1317            case R_AARCH64_ABS64:
-> 1318              {
-> 1319                ctx->current_address
-> 1320                  = add_fixup_entry (&ctx->lst,
-> 1321                                     GRUB_PE32_REL_BASED_DIR64,
-> 1322                                     addr, 0, ctx->current_address,
-> /util/grub-mkimagexx.c: 1331 in translate_relocation_pe()
-> 1325              break;
-> 1326              /* Relative relocations do not require fixup entries. */
-> 1327            case R_AARCH64_CALL26:
-> 1328            case R_AARCH64_JUMP26:
-> 1329              break;
-> 1330              /* Page-relative relocations do not require fixup entries. */
->>>>     CID 158599:    (DEADCODE)
->>>>     Execution cannot reach this statement: "case 275U:".
-> 1331            case R_AARCH64_ADR_PREL_PG_HI21:
-> 1332              /* We page-align the whole kernel, so no need
-> 1333                 for fixup entries.
-> 1334              */
-> 1335            case R_AARCH64_ADD_ABS_LO12_NC:
-> 1336            case R_AARCH64_LDST64_ABS_LO12_NC:
-> /util/grub-mkimagexx.c: 1335 in translate_relocation_pe()
-> 1329              break;
-> 1330              /* Page-relative relocations do not require fixup entries. */
-> 1331            case R_AARCH64_ADR_PREL_PG_HI21:
-> 1332              /* We page-align the whole kernel, so no need
-> 1333                 for fixup entries.
-> 1334              */
->>>>     CID 158599:    (DEADCODE)
->>>>     Execution cannot reach this statement: "case 277U:".
-> 1335            case R_AARCH64_ADD_ABS_LO12_NC:
-> 1336            case R_AARCH64_LDST64_ABS_LO12_NC:
-> 1337              break;
-> 1338
-> 1339            default:
-> 1340              grub_util_error (_("relocation 0x%x is not implemented yet"),
-> /util/grub-mkimagexx.c: 1328 in translate_relocation_pe()
-> 1322                                     addr, 0, ctx->current_address,
-> 1323                                     image_target);
-> 1324              }
-> 1325              break;
-> 1326              /* Relative relocations do not require fixup entries. */
-> 1327            case R_AARCH64_CALL26:
->>>>     CID 158599:    (DEADCODE)
->>>>     Execution cannot reach this statement: "case 282U:".
-> 1328            case R_AARCH64_JUMP26:
-> 1329              break;
-> 1330              /* Page-relative relocations do not require fixup entries. */
-> 1331            case R_AARCH64_ADR_PREL_PG_HI21:
-> 1332              /* We page-align the whole kernel, so no need
-> 1333                 for fixup entries.
-> /util/grub-mkimagexx.c: 1327 in translate_relocation_pe()
-> 1321                                     GRUB_PE32_REL_BASED_DIR64,
-> 1322                                     addr, 0, ctx->current_address,
-> 1323                                     image_target);
-> 1324              }
-> 1325              break;
-> 1326              /* Relative relocations do not require fixup entries. */
->>>>     CID 158599:    (DEADCODE)
->>>>     Execution cannot reach this statement: "case 283U:".
-> 1327            case R_AARCH64_CALL26:
-> 1328            case R_AARCH64_JUMP26:
-> 1329              break;
-> 1330              /* Page-relative relocations do not require fixup entries. */
-> 1331            case R_AARCH64_ADR_PREL_PG_HI21:
-> 1332              /* We page-align the whole kernel, so no need
-> /util/grub-mkimagexx.c: 1336 in translate_relocation_pe()
-> 1330              /* Page-relative relocations do not require fixup entries. */
-> 1331            case R_AARCH64_ADR_PREL_PG_HI21:
-> 1332              /* We page-align the whole kernel, so no need
-> 1333                 for fixup entries.
-> 1334              */
-> 1335            case R_AARCH64_ADD_ABS_LO12_NC:
->>>>     CID 158599:    (DEADCODE)
->>>>     Execution cannot reach this statement: "case 286U:".
-> 1336            case R_AARCH64_LDST64_ABS_LO12_NC:
-> 1337              break;
-> 1338
-> 1339            default:
-> 1340              grub_util_error (_("relocation 0x%x is not implemented yet"),
-> 1341                               (unsigned int) ELF_R_TYPE (info));
->
->
+for (i = 0; i < ehdr->e_phnum; i++)
+  link_base_addr = min(link_base_addr, phdr(i)->p_paddr);
+
+> How do you suggest it should be done in mb headers?
+
+I think that we can use multiboot_header_tag_address.load_addr
+as link_base_addr.
+
+Daniel
 
