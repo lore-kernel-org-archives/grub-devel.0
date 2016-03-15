@@ -1,41 +1,44 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1afqry-00057l-5f
+	id 1afqry-00058o-JI
 	for mharc-grub-devel@gnu.org; Tue, 15 Mar 2016 11:26:50 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:39566)
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:39584)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1afqrt-0004yX-EW
-	for grub-devel@gnu.org; Tue, 15 Mar 2016 11:26:46 -0400
+	(envelope-from <daniel.kiper@oracle.com>) id 1afqrv-00052d-DU
+	for grub-devel@gnu.org; Tue, 15 Mar 2016 11:26:48 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1afqrn-0006LF-Sf
-	for grub-devel@gnu.org; Tue, 15 Mar 2016 11:26:45 -0400
-Received: from userp1040.oracle.com ([156.151.31.81]:30189)
+	(envelope-from <daniel.kiper@oracle.com>) id 1afqrs-0006MV-2A
+	for grub-devel@gnu.org; Tue, 15 Mar 2016 11:26:47 -0400
+Received: from aserp1040.oracle.com ([141.146.126.69]:36197)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1afqrn-0006Ko-D3
-	for grub-devel@gnu.org; Tue, 15 Mar 2016 11:26:39 -0400
+	(envelope-from <daniel.kiper@oracle.com>) id 1afqrr-0006ME-S8
+	for grub-devel@gnu.org; Tue, 15 Mar 2016 11:26:43 -0400
 Received: from aserv0021.oracle.com (aserv0021.oracle.com [141.146.126.233])
-	by userp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
-	ESMTP id u2FFQQeC026648
+	by aserp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
+	ESMTP id u2FFQXF6007303
 	(version=TLSv1 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK);
-	Tue, 15 Mar 2016 15:26:26 GMT
+	Tue, 15 Mar 2016 15:26:33 GMT
 Received: from userv0122.oracle.com (userv0122.oracle.com [156.151.31.75])
-	by aserv0021.oracle.com (8.13.8/8.13.8) with ESMTP id u2FFQPpq021050
+	by aserv0021.oracle.com (8.13.8/8.13.8) with ESMTP id u2FFQX8J021469
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=FAIL);
-	Tue, 15 Mar 2016 15:26:25 GMT
+	Tue, 15 Mar 2016 15:26:33 GMT
 Received: from abhmp0019.oracle.com (abhmp0019.oracle.com [141.146.116.25])
-	by userv0122.oracle.com (8.14.4/8.14.4) with ESMTP id u2FFQNUe028583;
-	Tue, 15 Mar 2016 15:26:23 GMT
+	by userv0122.oracle.com (8.14.4/8.14.4) with ESMTP id u2FFQWWG028696;
+	Tue, 15 Mar 2016 15:26:32 GMT
 Received: from olila.local.net-space.pl (/10.175.228.51)
 	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Tue, 15 Mar 2016 08:26:23 -0700
+	with ESMTP ; Tue, 15 Mar 2016 08:26:31 -0700
 From: Daniel Kiper <daniel.kiper@oracle.com>
 To: xen-devel@lists.xenproject.org, grub-devel@gnu.org
-Subject: [GRUB2 PATCH v4 0/4] multiboot2: Add two extensions
-Date: Tue, 15 Mar 2016 16:25:57 +0100
-Message-Id: <1458055562-24950-1-git-send-email-daniel.kiper@oracle.com>
+Subject: [GRUB2 PATCH v4 2/4] multiboot2: Add tags used to pass ImageHandle to
+	loaded image
+Date: Tue, 15 Mar 2016 16:25:59 +0100
+Message-Id: <1458055562-24950-3-git-send-email-daniel.kiper@oracle.com>
 X-Mailer: git-send-email 1.7.10.4
+In-Reply-To: <1458055562-24950-1-git-send-email-daniel.kiper@oracle.com>
+References: <1458055562-24950-1-git-send-email-daniel.kiper@oracle.com>
 X-Source-IP: aserv0021.oracle.com [141.146.126.233]
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
-X-Received-From: 156.151.31.81
+X-Received-From: 141.146.126.69
 Cc: jgross@suse.com, eric.snowberg@oracle.com, arvidjaar@gmail.com,
 	andrew.cooper3@citrix.com, stefano.stabellini@eu.citrix.com,
 	cardoe@cardoe.com, pgnet.dev@gmail.com, roy.franz@linaro.org,
@@ -55,41 +58,138 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 15 Mar 2016 15:26:46 -0000
+X-List-Received-Date: Tue, 15 Mar 2016 15:26:48 -0000
 
-Hi,
+Add tags used to pass ImageHandle to loaded image if requested.
+It is used by at least ExitBootServices() function.
 
-This patch series:
-  - enables EFI boot services usage in loaded images
-    by multiboot2 protocol,
-  - add support for multiboot2 protocol compatible
-    relocatable images.
+Signed-off-by: Daniel Kiper <daniel.kiper@oracle.com>
+---
+v4 - suggestions/fixes:
+   - reduce number of #ifdefs in grub_multiboot_get_mbi_size()
+     (suggested by Vladimir 'phcoder' Serbinenko).
 
-Earlier versions of this patch series are extensively tested
-and used internally at least in Oracle. It should be mentioned
-that this release does not change any functionality introduced
-by earlier releases. It just takes into account comments posted
-by various people.
+v3 - suggestions/fixes:
+   - mbi EFI related stuff size calculation
+     should depend on target architecture
+     (suggested by Konrad Rzeszutek Wilk),
+   - use plain type instead of pointer
+     dereference as sizeof() argument
+     (suggested by Konrad Rzeszutek Wilk),
+   - improve commit message
+     (suggested by Konrad Rzeszutek Wilk).
+---
+ grub-core/loader/multiboot_mbi2.c |   42 ++++++++++++++++++++++++++++++-------
+ include/multiboot2.h              |   16 ++++++++++++++
+ 2 files changed, 51 insertions(+), 7 deletions(-)
 
-Daniel
-
- grub-core/Makefile.core.def           |    1 +
- grub-core/lib/i386/relocator64.S      |   11 ++++
- grub-core/lib/x86_64/efi/relocator.c  |   76 ++++++++++++++++++++++++++
- grub-core/loader/i386/multiboot_mbi.c |   13 ++++-
- grub-core/loader/multiboot.c          |   62 +++++++++++++++++----
- grub-core/loader/multiboot_elfxx.c    |   52 ++++++++++++------
- grub-core/loader/multiboot_mbi2.c     |  232 +++++++++++++++++++++++++++++++++++++++++++++++++++++++-----------------------
- include/grub/i386/multiboot.h         |   11 ++++
- include/grub/i386/relocator.h         |   21 +++++++
- include/grub/multiboot.h              |   22 +++++++-
- include/multiboot2.h                  |   41 ++++++++++++++
- 11 files changed, 441 insertions(+), 101 deletions(-)
-
-Daniel Kiper (4):
-      i386/relocator: Add grub_relocator64_efi relocator
-      multiboot2: Add tags used to pass ImageHandle to loaded image
-      multiboot2: Do not pass memory maps to image if EFI boot services are enabled
-      multiboot2: Add support for relocatable images
+diff --git a/grub-core/loader/multiboot_mbi2.c b/grub-core/loader/multiboot_mbi2.c
+index a3dca90..6c04402 100644
+--- a/grub-core/loader/multiboot_mbi2.c
++++ b/grub-core/loader/multiboot_mbi2.c
+@@ -172,6 +172,8 @@ grub_multiboot_load (grub_file_t file, const char *filename)
+ 	      case MULTIBOOT_TAG_TYPE_NETWORK:
+ 	      case MULTIBOOT_TAG_TYPE_EFI_MMAP:
+ 	      case MULTIBOOT_TAG_TYPE_EFI_BS:
++	      case MULTIBOOT_TAG_TYPE_EFI32_IH:
++	      case MULTIBOOT_TAG_TYPE_EFI64_IH:
+ 		break;
+ 
+ 	      default:
+@@ -407,13 +409,15 @@ grub_multiboot_get_mbi_size (void)
+ 		 + grub_get_multiboot_mmap_count ()
+ 		 * sizeof (struct multiboot_mmap_entry)), MULTIBOOT_TAG_ALIGN)
+     + ALIGN_UP (sizeof (struct multiboot_tag_framebuffer), MULTIBOOT_TAG_ALIGN)
+-    + ALIGN_UP (sizeof (struct multiboot_tag_efi32), MULTIBOOT_TAG_ALIGN)
+-    + ALIGN_UP (sizeof (struct multiboot_tag_efi64), MULTIBOOT_TAG_ALIGN)
+     + ALIGN_UP (sizeof (struct multiboot_tag_old_acpi)
+ 		+ sizeof (struct grub_acpi_rsdp_v10), MULTIBOOT_TAG_ALIGN)
+     + acpiv2_size ()
+     + net_size ()
+ #ifdef GRUB_MACHINE_EFI
++    + ALIGN_UP (sizeof (struct multiboot_tag_efi32), MULTIBOOT_TAG_ALIGN)
++    + ALIGN_UP (sizeof (struct multiboot_tag_efi32_ih), MULTIBOOT_TAG_ALIGN)
++    + ALIGN_UP (sizeof (struct multiboot_tag_efi64), MULTIBOOT_TAG_ALIGN)
++    + ALIGN_UP (sizeof (struct multiboot_tag_efi64_ih), MULTIBOOT_TAG_ALIGN)
+     + ALIGN_UP (sizeof (struct multiboot_tag_efi_mmap)
+ 		+ efi_mmap_size, MULTIBOOT_TAG_ALIGN)
+ #endif
+@@ -907,11 +911,35 @@ grub_multiboot_make_mbi (grub_uint32_t *target)
+ 
+   if (keep_bs)
+     {
+-      struct multiboot_tag *tag = (struct multiboot_tag *) ptrorig;
+-      tag->type = MULTIBOOT_TAG_TYPE_EFI_BS;
+-      tag->size = sizeof (struct multiboot_tag);
+-      ptrorig += ALIGN_UP (tag->size, MULTIBOOT_TAG_ALIGN)
+-	/ sizeof (grub_properly_aligned_t);
++      {
++	struct multiboot_tag *tag = (struct multiboot_tag *) ptrorig;
++	tag->type = MULTIBOOT_TAG_TYPE_EFI_BS;
++	tag->size = sizeof (struct multiboot_tag);
++	ptrorig += ALIGN_UP (tag->size, MULTIBOOT_TAG_ALIGN)
++	  / sizeof (grub_properly_aligned_t);
++      }
++
++#ifdef __i386__
++      {
++	struct multiboot_tag_efi32_ih *tag = (struct multiboot_tag_efi32_ih *) ptrorig;
++	tag->type = MULTIBOOT_TAG_TYPE_EFI32_IH;
++	tag->size = sizeof (struct multiboot_tag_efi32_ih);
++	tag->pointer = (grub_addr_t) grub_efi_image_handle;
++	ptrorig += ALIGN_UP (tag->size, MULTIBOOT_TAG_ALIGN)
++	  / sizeof (grub_properly_aligned_t);
++      }
++#endif
++
++#ifdef __x86_64__
++      {
++	struct multiboot_tag_efi64_ih *tag = (struct multiboot_tag_efi64_ih *) ptrorig;
++	tag->type = MULTIBOOT_TAG_TYPE_EFI64_IH;
++	tag->size = sizeof (struct multiboot_tag_efi64_ih);
++	tag->pointer = (grub_addr_t) grub_efi_image_handle;
++	ptrorig += ALIGN_UP (tag->size, MULTIBOOT_TAG_ALIGN)
++	  / sizeof (grub_properly_aligned_t);
++      }
++#endif
+     }
+ #endif
+ 
+diff --git a/include/multiboot2.h b/include/multiboot2.h
+index 46e7b71..f5bebe1 100644
+--- a/include/multiboot2.h
++++ b/include/multiboot2.h
+@@ -60,6 +60,8 @@
+ #define MULTIBOOT_TAG_TYPE_NETWORK           16
+ #define MULTIBOOT_TAG_TYPE_EFI_MMAP          17
+ #define MULTIBOOT_TAG_TYPE_EFI_BS            18
++#define MULTIBOOT_TAG_TYPE_EFI32_IH          19
++#define MULTIBOOT_TAG_TYPE_EFI64_IH          20
+ 
+ #define MULTIBOOT_HEADER_TAG_END  0
+ #define MULTIBOOT_HEADER_TAG_INFORMATION_REQUEST  1
+@@ -371,6 +373,20 @@ struct multiboot_tag_efi_mmap
+   multiboot_uint8_t efi_mmap[0];
+ }; 
+ 
++struct multiboot_tag_efi32_ih
++{
++  multiboot_uint32_t type;
++  multiboot_uint32_t size;
++  multiboot_uint32_t pointer;
++};
++
++struct multiboot_tag_efi64_ih
++{
++  multiboot_uint32_t type;
++  multiboot_uint32_t size;
++  multiboot_uint64_t pointer;
++};
++
+ #endif /* ! ASM_FILE */
+ 
+ #endif /* ! MULTIBOOT_HEADER */
+-- 
+1.7.10.4
 
 
