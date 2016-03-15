@@ -1,50 +1,74 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1afqsH-0005jq-4j
-	for mharc-grub-devel@gnu.org; Tue, 15 Mar 2016 11:27:09 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:39681)
+	id 1afrOg-0002Rw-4s
+	for mharc-grub-devel@gnu.org; Tue, 15 Mar 2016 12:00:38 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:53083)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1afqsB-0005Yg-CB
-	for grub-devel@gnu.org; Tue, 15 Mar 2016 11:27:06 -0400
+	(envelope-from <phcoder@gmail.com>) id 1afrOd-0002NC-CB
+	for grub-devel@gnu.org; Tue, 15 Mar 2016 12:00:36 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1afqs8-0006Te-0x
-	for grub-devel@gnu.org; Tue, 15 Mar 2016 11:27:03 -0400
-Received: from aserp1040.oracle.com ([141.146.126.69]:36417)
+	(envelope-from <phcoder@gmail.com>) id 1afrOc-0000GH-El
+	for grub-devel@gnu.org; Tue, 15 Mar 2016 12:00:35 -0400
+Received: from mail-wm0-x242.google.com ([2a00:1450:400c:c09::242]:35235)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1afqs7-0006Ta-Mt
-	for grub-devel@gnu.org; Tue, 15 Mar 2016 11:26:59 -0400
-Received: from aserv0021.oracle.com (aserv0021.oracle.com [141.146.126.233])
-	by aserp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
-	ESMTP id u2FFQnAS007599
-	(version=TLSv1 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK);
-	Tue, 15 Mar 2016 15:26:49 GMT
-Received: from userv0121.oracle.com (userv0121.oracle.com [156.151.31.72])
-	by aserv0021.oracle.com (8.13.8/8.13.8) with ESMTP id u2FFQnd8022342
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=FAIL);
-	Tue, 15 Mar 2016 15:26:49 GMT
-Received: from abhmp0019.oracle.com (abhmp0019.oracle.com [141.146.116.25])
-	by userv0121.oracle.com (8.13.8/8.13.8) with ESMTP id u2FFQkJO004119;
-	Tue, 15 Mar 2016 15:26:46 GMT
-Received: from olila.local.net-space.pl (/10.175.228.51)
-	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Tue, 15 Mar 2016 08:26:45 -0700
-From: Daniel Kiper <daniel.kiper@oracle.com>
-To: xen-devel@lists.xenproject.org, grub-devel@gnu.org
-Subject: [GRUB2 PATCH v4 4/4] multiboot2: Add support for relocatable images
-Date: Tue, 15 Mar 2016 16:26:02 +0100
-Message-Id: <1458055562-24950-6-git-send-email-daniel.kiper@oracle.com>
-X-Mailer: git-send-email 1.7.10.4
-In-Reply-To: <1458055562-24950-1-git-send-email-daniel.kiper@oracle.com>
+	(envelope-from <phcoder@gmail.com>) id 1afrOc-0000FZ-4r
+	for grub-devel@gnu.org; Tue, 15 Mar 2016 12:00:34 -0400
+Received: by mail-wm0-x242.google.com with SMTP id n205so4258155wmf.2
+	for <grub-devel@gnu.org>; Tue, 15 Mar 2016 09:00:33 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:cc; bh=k+0yQWwGyUwezZQqCuYeJZ68mOSWS9dLkqAP6vN8hCg=;
+	b=Ca/mDXUlewq9hQ+FtFFiqtoSfLJppWnv4gcP+gt4ylVExFPaw/YQqvN/4UyfHoM+WP
+	uZjswDpyAgrrHgg6skMkK49X8xYQXB0+PBjYBCpV6e1UQA/R3wwCaFG9h08dnbEt9v8e
+	N+brFsRN1Z8tUX7tSmpivdAxpfVhzvBcoZVXoLcisscztcFK8bvoHW5cPbi8oo0PYcDX
+	Rpn+ryv5oywSrdksUxokzvvpqRf1FnDfV4IZbFeoYtT/gJrpULl8pARhRUe5Of8POOCg
+	Okvs5168hglwjsKlWk5yTfItqRIv3toC0upmBbU3PCFtJ/rLVEWtB/OCp8D8fQwj0vJ7
+	971w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20130820;
+	h=x-gm-message-state:mime-version:in-reply-to:references:date
+	:message-id:subject:from:to:cc;
+	bh=k+0yQWwGyUwezZQqCuYeJZ68mOSWS9dLkqAP6vN8hCg=;
+	b=FHSURElS5zUfdWmYwyjdLMbbHEBGGOI6wEudGe/AJcoI6OCdjE94cc8MwKylQstrnZ
+	MHJPn8gIbq4a91CPbs1uiHLeK4Ph2B5Obzfj1KKfefndVRABcpqjANQxAVRJsH/mXUq6
+	Fc+5fQsO6SlVPwr7Z3ZngJX8MBML/DdGVo4x/kVNZXzSLWy9VKuz6YGkCgZX2QIPWG8d
+	W4Nd6k1i/5wXPDjzSrRaEvqWEGWBL98ork8ll5rmUCGonFBtnnqcixezT3JRkRhJ/Ad3
+	K6Y2lGp3ioC40E7+Rb50UNhlw8DLCSk9uNvQ9li005fssgjMkQvOnGtWGCEyucFBcnUf
+	DtzQ==
+X-Gm-Message-State: AD7BkJKZMA0I9/aFGggXP6uTOsn8GP5kshdqRDwfkZPq8JVsEn5FIhCaVW/UWnJ0FRNwJtN/4+8a/2rYKnOSGw==
+MIME-Version: 1.0
+X-Received: by 10.194.249.42 with SMTP id yr10mr31032830wjc.12.1458057633116; 
+	Tue, 15 Mar 2016 09:00:33 -0700 (PDT)
+Received: by 10.28.22.211 with HTTP; Tue, 15 Mar 2016 09:00:33 -0700 (PDT)
+In-Reply-To: <1458055562-24950-2-git-send-email-daniel.kiper@oracle.com>
 References: <1458055562-24950-1-git-send-email-daniel.kiper@oracle.com>
-X-Source-IP: aserv0021.oracle.com [141.146.126.233]
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
-X-Received-From: 141.146.126.69
-Cc: jgross@suse.com, eric.snowberg@oracle.com, arvidjaar@gmail.com,
-	andrew.cooper3@citrix.com, stefano.stabellini@eu.citrix.com,
-	cardoe@cardoe.com, pgnet.dev@gmail.com, roy.franz@linaro.org,
-	ning.sun@intel.com, david.vrabel@citrix.com, jbeulich@suse.com,
-	phcoder@gmail.com, qiaowei.ren@intel.com,
-	richard.l.maliszewski@intel.com, gang.wei@intel.com,
-	fu.wei@linaro.org, seth.goldberg@oracle.com
+	<1458055562-24950-2-git-send-email-daniel.kiper@oracle.com>
+Date: Tue, 15 Mar 2016 17:00:33 +0100
+Message-ID: <CAEaD8JO23MkxBVF7ZqL8pDDz_85Nof1kbMo-RtxMam8S2KOeOg@mail.gmail.com>
+Subject: Re: [GRUB2 PATCH v4 1/4] i386/relocator: Add grub_relocator64_efi
+	relocator
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+To: Daniel Kiper <daniel.kiper@oracle.com>
+Content-Type: multipart/alternative; boundary=001a11c2870648c026052e187f23
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 2a00:1450:400c:c09::242
+Cc: "jgross@suse.com" <jgross@suse.com>,
+	"grub-devel@gnu.org" <grub-devel@gnu.org>,
+	"eric.snowberg@oracle.com" <eric.snowberg@oracle.com>,
+	"arvidjaar@gmail.com" <arvidjaar@gmail.com>,
+	"andrew.cooper3@citrix.com" <andrew.cooper3@citrix.com>,
+	"cardoe@cardoe.com" <cardoe@cardoe.com>,
+	"pgnet.dev@gmail.com" <pgnet.dev@gmail.com>,
+	"roy.franz@linaro.org" <roy.franz@linaro.org>,
+	"ning.sun@intel.com" <ning.sun@intel.com>,
+	"david.vrabel@citrix.com" <david.vrabel@citrix.com>,
+	"jbeulich@suse.com" <jbeulich@suse.com>,
+	"stefano.stabellini@eu.citrix.com" <stefano.stabellini@eu.citrix.com>,
+	"xen-devel@lists.xenproject.org" <xen-devel@lists.xenproject.org>,
+	"qiaowei.ren@intel.com" <qiaowei.ren@intel.com>,
+	"richard.l.maliszewski@intel.com" <richard.l.maliszewski@intel.com>,
+	"gang.wei@intel.com" <gang.wei@intel.com>,
+	"fu.wei@linaro.org" <fu.wei@linaro.org>,
+	"seth.goldberg@oracle.com" <seth.goldberg@oracle.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -57,602 +81,69 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 15 Mar 2016 15:27:07 -0000
+X-List-Received-Date: Tue, 15 Mar 2016 16:00:36 -0000
 
-Currently multiboot2 protocol loads image exactly at address specified in
-ELF or multiboot2 header. This solution works quite well on legacy BIOS
-platforms. It is possible because memory regions are placed at predictable
-addresses (though I was not able to find any spec which says that it is
-strong requirement, so, it looks that it is just a goodwill of hardware
-designers). However, EFI platforms are more volatile. Even if required
-memory regions live at specific addresses then they are sometimes simply
-not free (e.g. used by boot/runtime services on Dell PowerEdge R820 and
-OVMF). This means that you are not able to just set up final image
-destination on build time. You have to provide method to relocate image
-contents to real load address which is usually different than load address
-specified in ELF and multiboot2 headers.
+--001a11c2870648c026052e187f23
+Content-Type: text/plain; charset=UTF-8
 
-This patch provides all needed machinery to do self relocation in image code.
-First of all GRUB2 reads min_addr (min. load addr), max_addr (max. load addr),
-align (required image alignment), preference (it says which memory regions are
-preferred by image, e.g. none, low, high) from multiboot_header_tag_relocatable
-header tag contained in binary (at this stage load addresses from multiboot2
-and/or ELF headers are ignored). Later loader tries to fulfill request (not only
-that one) and if it succeeds then it informs image about real load address via
-multiboot_tag_load_base_addr tag. At this stage GRUB2 role is finished. Starting
-from now executable must cope with relocations itself using whole static and
-dynamic knowledge provided by boot loader.
+Other than 2 typos (inline). Looks good. Let's give it a day if somebody
+wants to object, then I'll commit it
 
-This patch does not provide functionality which could do relocations using
-ELF relocation data. However, I was asked by Konrad Rzeszutek Wilk and Vladimir
-'phcoder' Serbinenko to investigate that thing. It looks that relevant machinery
-could be added to existing code (including this patch) without huge effort.
-Additionally, ELF relocation could live in parallel with self relocation provided
-by this patch. However, during research I realized that first of all we should
-establish the details how ELF relocatable image should look like and how it should
-be build. At least to build proper test/example files.
+>
+>         movq    %rax, %rsp
+>
+> +       /*
+> +        * Here is grub_relocator64_efi_start() entry point.
+> +        * Following code is shared between grub_relocator64_efi_start()
+> +        * and grub_relocator64_start().
+> +        *
+> +        * Think twice before changing anything below!!!
+> +        */
+>
+above?
 
-So, this patch just provides support for self relocatable images. If ELF file
-with relocs is loaded then GRUB2 complains loudly and ignores it. Support for
-such files will be added later.
+> +       /* Here grub_relocator64_efi_start() ends. Ufff... */
+> +VARIABLE(grub_relocator64_efi_end)
+> +
+>
+Probably without _start. Comment probably applies even more here than above.
+ Are you ok with me moving ends to the same place when comitting?  This
+would make the code less error-prone.
 
-This patch was tested with Xen image which uses that functionality. However, this Xen
-feature is still under development and new patchset will be released in about 3-4 weeks.
 
-Signed-off-by: Daniel Kiper <daniel.kiper@oracle.com>
----
-v4 - suggestions/fixes:
-   - pack grub_multiboot_load_elf() arguments into struct
-     (suggested by Juergen Gross, Konrad Rzeszutek Wilk
-     and Vladimir 'phcoder' Serbinenko),
-   - fix entry point address calculation
-     (suggested by Vladimir 'phcoder' Serbinenko),
-   - fail if ELF file has relocs sections
-     (suggested by Vladimir 'phcoder' Serbinenko).
-
-v3 - suggestions/fixes:
-   - reduce number of casts
-     (suggested by Konrad Rzeszutek Wilk),
-   - remove unneeded space at the end of line
-     (suggested by Konrad Rzeszutek Wilk),
-   - improve commit message
-     (suggested by Konrad Rzeszutek Wilk).
----
- grub-core/loader/i386/multiboot_mbi.c |   13 ++++-
- grub-core/loader/multiboot.c          |   11 ++--
- grub-core/loader/multiboot_elfxx.c    |   52 +++++++++++------
- grub-core/loader/multiboot_mbi2.c     |   98 ++++++++++++++++++++++++++-------
- include/grub/multiboot.h              |   22 +++++++-
- include/multiboot2.h                  |   24 ++++++++
- 6 files changed, 172 insertions(+), 48 deletions(-)
-
-diff --git a/grub-core/loader/i386/multiboot_mbi.c b/grub-core/loader/i386/multiboot_mbi.c
-index f60b702..fd7b41b 100644
---- a/grub-core/loader/i386/multiboot_mbi.c
-+++ b/grub-core/loader/i386/multiboot_mbi.c
-@@ -70,9 +70,18 @@ load_kernel (grub_file_t file, const char *filename,
- 	     char *buffer, struct multiboot_header *header)
- {
-   grub_err_t err;
-+  mbi_load_data_t mld;
-+
-+  mld.file = file;
-+  mld.filename = filename;
-+  mld.buffer = buffer;
-+  mld.mbi_ver = 1;
-+  mld.relocatable = 0;
-+  mld.avoid_efi_boot_services = 0;
-+
-   if (grub_multiboot_quirks & GRUB_MULTIBOOT_QUIRK_BAD_KLUDGE)
-     {
--      err = grub_multiboot_load_elf (file, filename, buffer);
-+      err = grub_multiboot_load_elf (&mld);
-       if (err == GRUB_ERR_NONE) {
- 	return GRUB_ERR_NONE;
-       }
-@@ -121,7 +130,7 @@ load_kernel (grub_file_t file, const char *filename,
-       return GRUB_ERR_NONE;
-     }
- 
--  return grub_multiboot_load_elf (file, filename, buffer);
-+  return grub_multiboot_load_elf (&mld);
- }
- 
- static struct multiboot_header *
-diff --git a/grub-core/loader/multiboot.c b/grub-core/loader/multiboot.c
-index 18038fd..bd9d5b3 100644
---- a/grub-core/loader/multiboot.c
-+++ b/grub-core/loader/multiboot.c
-@@ -207,13 +207,12 @@ static grub_uint64_t highest_load;
- 
- /* Load ELF32 or ELF64.  */
- grub_err_t
--grub_multiboot_load_elf (grub_file_t file, const char *filename,
--			 void *buffer)
-+grub_multiboot_load_elf (mbi_load_data_t *mld)
- {
--  if (grub_multiboot_is_elf32 (buffer))
--    return grub_multiboot_load_elf32 (file, filename, buffer);
--  else if (grub_multiboot_is_elf64 (buffer))
--    return grub_multiboot_load_elf64 (file, filename, buffer);
-+  if (grub_multiboot_is_elf32 (mld->buffer))
-+    return grub_multiboot_load_elf32 (mld);
-+  else if (grub_multiboot_is_elf64 (mld->buffer))
-+    return grub_multiboot_load_elf64 (mld);
- 
-   return grub_error (GRUB_ERR_UNKNOWN_OS, N_("invalid arch-dependent ELF magic"));
- }
-diff --git a/grub-core/loader/multiboot_elfxx.c b/grub-core/loader/multiboot_elfxx.c
-index e3a39b6..13b418e 100644
---- a/grub-core/loader/multiboot_elfxx.c
-+++ b/grub-core/loader/multiboot_elfxx.c
-@@ -51,9 +51,9 @@ CONCAT(grub_multiboot_is_elf, XX) (void *buffer)
- }
- 
- static grub_err_t
--CONCAT(grub_multiboot_load_elf, XX) (grub_file_t file, const char *filename, void *buffer)
-+CONCAT(grub_multiboot_load_elf, XX) (mbi_load_data_t *mld)
- {
--  Elf_Ehdr *ehdr = (Elf_Ehdr *) buffer;
-+  Elf_Ehdr *ehdr = (Elf_Ehdr *) mld->buffer;
-   char *phdr_base;
-   int i;
- 
-@@ -75,9 +75,11 @@ CONCAT(grub_multiboot_load_elf, XX) (grub_file_t file, const char *filename, voi
-   if (ehdr->e_phoff + (grub_uint32_t) ehdr->e_phnum * ehdr->e_phentsize > MULTIBOOT_SEARCH)
-     return grub_error (GRUB_ERR_BAD_OS, "program header at a too high offset");
- 
--  phdr_base = (char *) buffer + ehdr->e_phoff;
-+  phdr_base = (char *) mld->buffer + ehdr->e_phoff;
- #define phdr(i)			((Elf_Phdr *) (phdr_base + (i) * ehdr->e_phentsize))
- 
-+  mld->link_base_addr = ~0;
-+
-   /* Load every loadable segment in memory.  */
-   for (i = 0; i < ehdr->e_phnum; i++)
-     {
-@@ -89,34 +91,45 @@ CONCAT(grub_multiboot_load_elf, XX) (grub_file_t file, const char *filename, voi
- 	  if (phdr(i)->p_paddr + phdr(i)->p_memsz > highest_load)
- 	    highest_load = phdr(i)->p_paddr + phdr(i)->p_memsz;
- 
--	  grub_dprintf ("multiboot_loader", "segment %d: paddr=0x%lx, memsz=0x%lx, vaddr=0x%lx\n",
--			i, (long) phdr(i)->p_paddr, (long) phdr(i)->p_memsz, (long) phdr(i)->p_vaddr);
-+	  grub_dprintf ("multiboot_loader", "segment %d: paddr=0x%lx, memsz=0x%lx, vaddr=0x%lx,"
-+			"align=0x%lx, relocatable=%d, avoid_efi_boot_services=%d\n", i,
-+			(long) phdr(i)->p_paddr, (long) phdr(i)->p_memsz, (long) phdr(i)->p_vaddr,
-+			(long) mld->align, mld->relocatable, mld->avoid_efi_boot_services);
- 
- 	  {
- 	    grub_relocator_chunk_t ch;
--	    err = grub_relocator_alloc_chunk_addr (grub_multiboot_relocator, 
--						   &ch, phdr(i)->p_paddr,
--						   phdr(i)->p_memsz);
-+
-+	    if (mld->relocatable)
-+	      err = grub_relocator_alloc_chunk_align (grub_multiboot_relocator, &ch,
-+						      mld->min_addr, mld->max_addr - phdr(i)->p_memsz,
-+						      phdr(i)->p_memsz, mld->align ? mld->align : 1,
-+						      mld->preference, mld->avoid_efi_boot_services);
-+	    else
-+	      err = grub_relocator_alloc_chunk_addr (grub_multiboot_relocator,
-+						     &ch, phdr(i)->p_paddr,
-+						     phdr(i)->p_memsz);
- 	    if (err)
- 	      {
- 		grub_dprintf ("multiboot_loader", "Error loading phdr %d\n", i);
- 		return err;
- 	      }
-+	    mld->link_base_addr = grub_min (mld->link_base_addr, phdr(i)->p_paddr);
-+	    mld->load_base_addr = get_physical_target_address (ch);
- 	    source = get_virtual_current_address (ch);
- 	  }
- 
- 	  if (phdr(i)->p_filesz != 0)
- 	    {
--	      if (grub_file_seek (file, (grub_off_t) phdr(i)->p_offset)
-+	      if (grub_file_seek (mld->file, (grub_off_t) phdr(i)->p_offset)
- 		  == (grub_off_t) -1)
- 		return grub_errno;
- 
--	      if (grub_file_read (file, source, phdr(i)->p_filesz)
-+	      if (grub_file_read (mld->file, source, phdr(i)->p_filesz)
- 		  != (grub_ssize_t) phdr(i)->p_filesz)
- 		{
- 		  if (!grub_errno)
- 		    grub_error (GRUB_ERR_FILE_READ_ERROR, N_("premature end of file %s"),
--				filename);
-+				mld->filename);
- 		  return grub_errno;
- 		}
- 	    }
-@@ -168,18 +181,18 @@ CONCAT(grub_multiboot_load_elf, XX) (grub_file_t file, const char *filename, voi
-       if (!shdr)
- 	return grub_errno;
-       
--      if (grub_file_seek (file, ehdr->e_shoff) == (grub_off_t) -1)
-+      if (grub_file_seek (mld->file, ehdr->e_shoff) == (grub_off_t) -1)
- 	{
- 	  grub_free (shdr);
- 	  return grub_errno;
- 	}
- 
--      if (grub_file_read (file, shdr, (grub_uint32_t) ehdr->e_shnum * ehdr->e_shentsize)
-+      if (grub_file_read (mld->file, shdr, (grub_uint32_t) ehdr->e_shnum * ehdr->e_shentsize)
-               != (grub_ssize_t) ehdr->e_shnum * ehdr->e_shentsize)
- 	{
- 	  if (!grub_errno)
- 	    grub_error (GRUB_ERR_FILE_READ_ERROR, N_("premature end of file %s"),
--			filename);
-+			mld->filename);
- 	  return grub_errno;
- 	}
-       
-@@ -191,6 +204,9 @@ CONCAT(grub_multiboot_load_elf, XX) (grub_file_t file, const char *filename, voi
- 	  grub_addr_t target;
- 	  grub_err_t err;
- 
-+	  if (mld->mbi_ver >= 2 && (sh->sh_type == SHT_REL || sh->sh_type == SHT_RELA))
-+	    return grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET, "ELF files with relocs are not supported yet");
-+
- 	  /* This section is a loaded section,
- 	     so we don't care.  */
- 	  if (sh->sh_addr != 0)
-@@ -208,7 +224,7 @@ CONCAT(grub_multiboot_load_elf, XX) (grub_file_t file, const char *filename, voi
- 						    + 1, sh->sh_size,
- 						    sh->sh_addralign,
- 						    GRUB_RELOCATOR_PREFERENCE_NONE,
--						    0);
-+						    mld->avoid_efi_boot_services);
- 	    if (err)
- 	      {
- 		grub_dprintf ("multiboot_loader", "Error loading shdr %d\n", i);
-@@ -218,15 +234,15 @@ CONCAT(grub_multiboot_load_elf, XX) (grub_file_t file, const char *filename, voi
- 	    target = get_physical_target_address (ch);
- 	  }
- 
--	  if (grub_file_seek (file, sh->sh_offset) == (grub_off_t) -1)
-+	  if (grub_file_seek (mld->file, sh->sh_offset) == (grub_off_t) -1)
- 	    return grub_errno;
- 
--          if (grub_file_read (file, src, sh->sh_size)
-+          if (grub_file_read (mld->file, src, sh->sh_size)
-               != (grub_ssize_t) sh->sh_size)
- 	    {
- 	      if (!grub_errno)
- 		grub_error (GRUB_ERR_FILE_READ_ERROR, N_("premature end of file %s"),
--			    filename);
-+			    mld->filename);
- 	      return grub_errno;
- 	    }
- 	  sh->sh_addr = target;
-diff --git a/grub-core/loader/multiboot_mbi2.c b/grub-core/loader/multiboot_mbi2.c
-index ad1553b..ed7ca72 100644
---- a/grub-core/loader/multiboot_mbi2.c
-+++ b/grub-core/loader/multiboot_mbi2.c
-@@ -68,6 +68,7 @@ static grub_size_t elf_sec_num, elf_sec_entsize;
- static unsigned elf_sec_shstrndx;
- static void *elf_sections;
- static int keep_bs = 0;
-+static grub_uint32_t load_base_addr;
- 
- void
- grub_multiboot_add_elfsyms (grub_size_t num, grub_size_t entsize,
-@@ -101,36 +102,40 @@ find_header (grub_properly_aligned_t *buffer, grub_ssize_t len)
- grub_err_t
- grub_multiboot_load (grub_file_t file, const char *filename)
- {
--  grub_properly_aligned_t *buffer;
-   grub_ssize_t len;
-   struct multiboot_header *header;
-   grub_err_t err;
-   struct multiboot_header_tag *tag;
-   struct multiboot_header_tag_address *addr_tag = NULL;
-+  struct multiboot_header_tag_relocatable *rel_tag;
-   int entry_specified = 0, efi_entry_specified = 0;
-   grub_addr_t entry = 0, efi_entry = 0;
-   grub_uint32_t console_required = 0;
-   struct multiboot_header_tag_framebuffer *fbtag = NULL;
-   int accepted_consoles = GRUB_MULTIBOOT_CONSOLE_EGA_TEXT;
-+  mbi_load_data_t mld;
- 
--  buffer = grub_malloc (MULTIBOOT_SEARCH);
--  if (!buffer)
-+  mld.mbi_ver = 2;
-+  mld.relocatable = 0;
-+
-+  mld.buffer = grub_malloc (MULTIBOOT_SEARCH);
-+  if (!mld.buffer)
-     return grub_errno;
- 
--  len = grub_file_read (file, buffer, MULTIBOOT_SEARCH);
-+  len = grub_file_read (file, mld.buffer, MULTIBOOT_SEARCH);
-   if (len < 32)
-     {
--      grub_free (buffer);
-+      grub_free (mld.buffer);
-       return grub_error (GRUB_ERR_BAD_OS, N_("premature end of file %s"), filename);
-     }
- 
-   COMPILE_TIME_ASSERT (MULTIBOOT_HEADER_ALIGN % 4 == 0);
- 
--  header = find_header (buffer, len);
-+  header = find_header (mld.buffer, len);
- 
-   if (header == 0)
-     {
--      grub_free (buffer);
-+      grub_free (mld.buffer);
-       return grub_error (GRUB_ERR_BAD_ARGUMENT, "no multiboot header found");
-     }
- 
-@@ -174,10 +179,11 @@ grub_multiboot_load (grub_file_t file, const char *filename)
- 	      case MULTIBOOT_TAG_TYPE_EFI_BS:
- 	      case MULTIBOOT_TAG_TYPE_EFI32_IH:
- 	      case MULTIBOOT_TAG_TYPE_EFI64_IH:
-+	      case MULTIBOOT_TAG_TYPE_LOAD_BASE_ADDR:
- 		break;
- 
- 	      default:
--		grub_free (buffer);
-+		grub_free (mld.buffer);
- 		return grub_error (GRUB_ERR_UNKNOWN_OS,
- 				   "unsupported information tag: 0x%x",
- 				   request_tag->requests[i]);
-@@ -215,6 +221,27 @@ grub_multiboot_load (grub_file_t file, const char *filename)
- 	accepted_consoles |= GRUB_MULTIBOOT_CONSOLE_FRAMEBUFFER;
- 	break;
- 
-+      case MULTIBOOT_HEADER_TAG_RELOCATABLE:
-+	mld.relocatable = 1;
-+	rel_tag = (struct multiboot_header_tag_relocatable *) tag;
-+	mld.min_addr = rel_tag->min_addr;
-+	mld.max_addr = rel_tag->max_addr;
-+	mld.align = rel_tag->align;
-+	switch (rel_tag->preference)
-+	  {
-+	  case MULTIBOOT_LOAD_PREFERENCE_LOW:
-+	    mld.preference = GRUB_RELOCATOR_PREFERENCE_LOW;
-+	    break;
-+
-+	  case MULTIBOOT_LOAD_PREFERENCE_HIGH:
-+	    mld.preference = GRUB_RELOCATOR_PREFERENCE_HIGH;
-+	    break;
-+
-+	  default:
-+	    mld.preference = GRUB_RELOCATOR_PREFERENCE_NONE;
-+	  }
-+	break;
-+
- 	/* GRUB always page-aligns modules.  */
-       case MULTIBOOT_HEADER_TAG_MODULE_ALIGN:
- 	break;
-@@ -228,7 +255,7 @@ grub_multiboot_load (grub_file_t file, const char *filename)
-       default:
- 	if (! (tag->flags & MULTIBOOT_HEADER_TAG_OPTIONAL))
- 	  {
--	    grub_free (buffer);
-+	    grub_free (mld.buffer);
- 	    return grub_error (GRUB_ERR_UNKNOWN_OS,
- 			       "unsupported tag: 0x%x", tag->type);
- 	  }
-@@ -237,7 +264,7 @@ grub_multiboot_load (grub_file_t file, const char *filename)
- 
-   if (addr_tag && !entry_specified && !(keep_bs && efi_entry_specified))
-     {
--      grub_free (buffer);
-+      grub_free (mld.buffer);
-       return grub_error (GRUB_ERR_UNKNOWN_OS,
- 			 "load address tag without entry address tag");
-     }
-@@ -246,8 +273,8 @@ grub_multiboot_load (grub_file_t file, const char *filename)
-     {
-       grub_uint64_t load_addr = (addr_tag->load_addr + 1)
- 	? addr_tag->load_addr : (addr_tag->header_addr
--				 - ((char *) header - (char *) buffer));
--      int offset = ((char *) header - (char *) buffer -
-+				 - ((char *) header - (char *) mld.buffer));
-+      int offset = ((char *) header - (char *) mld.buffer -
- 	   (addr_tag->header_addr - load_addr));
-       int load_size = ((addr_tag->load_end_addr == 0) ? file->size - offset :
- 		       addr_tag->load_end_addr - addr_tag->load_addr);
-@@ -260,27 +287,35 @@ grub_multiboot_load (grub_file_t file, const char *filename)
-       else
- 	code_size = load_size;
- 
--      err = grub_relocator_alloc_chunk_addr (grub_multiboot_relocator, 
--					     &ch, load_addr,
--					     code_size);
-+      if (mld.relocatable)
-+	err = grub_relocator_alloc_chunk_align (grub_multiboot_relocator, &ch,
-+						mld.min_addr, mld.max_addr - code_size,
-+						code_size, mld.align ? mld.align : 1,
-+						mld.preference, keep_bs);
-+      else
-+	err = grub_relocator_alloc_chunk_addr (grub_multiboot_relocator,
-+					       &ch, load_addr,
-+					       code_size);
-       if (err)
- 	{
- 	  grub_dprintf ("multiboot_loader", "Error loading aout kludge\n");
--	  grub_free (buffer);
-+	  grub_free (mld.buffer);
- 	  return err;
- 	}
-+      mld.link_base_addr = load_addr;
-+      mld.load_base_addr = get_physical_target_address (ch);
-       source = get_virtual_current_address (ch);
- 
-       if ((grub_file_seek (file, offset)) == (grub_off_t) -1)
- 	{
--	  grub_free (buffer);
-+	  grub_free (mld.buffer);
- 	  return grub_errno;
- 	}
- 
-       grub_file_read (file, source, load_size);
-       if (grub_errno)
- 	{
--	  grub_free (buffer);
-+	  grub_free (mld.buffer);
- 	  return grub_errno;
- 	}
- 
-@@ -290,19 +325,32 @@ grub_multiboot_load (grub_file_t file, const char *filename)
-     }
-   else
-     {
--      err = grub_multiboot_load_elf (file, filename, buffer);
-+      mld.file = file;
-+      mld.filename = filename;
-+      mld.avoid_efi_boot_services = keep_bs;
-+      err = grub_multiboot_load_elf (&mld);
-       if (err)
- 	{
--	  grub_free (buffer);
-+	  grub_free (mld.buffer);
- 	  return err;
- 	}
-     }
- 
-+  load_base_addr = mld.load_base_addr;
-+
-   if (keep_bs && efi_entry_specified)
-     grub_multiboot_payload_eip = efi_entry;
-   else if (entry_specified)
-     grub_multiboot_payload_eip = entry;
- 
-+  if (mld.relocatable)
-+    {
-+      if (mld.load_base_addr >= mld.link_base_addr)
-+	grub_multiboot_payload_eip += mld.load_base_addr - mld.link_base_addr;
-+      else
-+	grub_multiboot_payload_eip -= mld.link_base_addr - mld.load_base_addr;
-+    }
-+
-   if (fbtag)
-     err = grub_multiboot_set_console (GRUB_MULTIBOOT_CONSOLE_FRAMEBUFFER,
- 				      accepted_consoles,
-@@ -411,6 +459,7 @@ grub_multiboot_get_mbi_size (void)
-     + ALIGN_UP (sizeof (struct multiboot_tag_framebuffer), MULTIBOOT_TAG_ALIGN)
-     + ALIGN_UP (sizeof (struct multiboot_tag_old_acpi)
- 		+ sizeof (struct grub_acpi_rsdp_v10), MULTIBOOT_TAG_ALIGN)
-+    + ALIGN_UP (sizeof (struct multiboot_tag_load_base_addr), MULTIBOOT_TAG_ALIGN)
-     + acpiv2_size ()
-     + net_size ()
- #ifdef GRUB_MACHINE_EFI
-@@ -694,6 +743,15 @@ grub_multiboot_make_mbi (grub_uint32_t *target)
-   ptrorig += (2 * sizeof (grub_uint32_t)) / sizeof (grub_properly_aligned_t);
- 
-   {
-+    struct multiboot_tag_load_base_addr *tag = (struct multiboot_tag_load_base_addr *) ptrorig;
-+    tag->type = MULTIBOOT_TAG_TYPE_LOAD_BASE_ADDR;
-+    tag->size = sizeof (struct multiboot_tag_load_base_addr);
-+    tag->load_base_addr = load_base_addr;
-+    ptrorig += ALIGN_UP (tag->size, MULTIBOOT_TAG_ALIGN)
-+       / sizeof (grub_properly_aligned_t);
-+  }
-+
-+  {
-     struct multiboot_tag_string *tag = (struct multiboot_tag_string *) ptrorig;
-     tag->type = MULTIBOOT_TAG_TYPE_CMDLINE;
-     tag->size = sizeof (struct multiboot_tag_string) + cmdline_size; 
-diff --git a/include/grub/multiboot.h b/include/grub/multiboot.h
-index e13c084..c96492b 100644
---- a/include/grub/multiboot.h
-+++ b/include/grub/multiboot.h
-@@ -91,10 +91,28 @@ grub_multiboot_set_console (int console_type, int accepted_consoles,
- 			    int console_required);
- grub_err_t
- grub_multiboot_load (grub_file_t file, const char *filename);
-+
-+struct mbi_load_data
-+{
-+  grub_file_t file;
-+  const char *filename;
-+  void *buffer;
-+  unsigned int mbi_ver;
-+  int relocatable;
-+  grub_uint32_t min_addr;
-+  grub_uint32_t max_addr;
-+  grub_size_t align;
-+  grub_uint32_t preference;
-+  grub_uint32_t link_base_addr;
-+  grub_uint32_t load_base_addr;
-+  int avoid_efi_boot_services;
-+};
-+typedef struct mbi_load_data mbi_load_data_t;
-+
- /* Load ELF32 or ELF64.  */
- grub_err_t
--grub_multiboot_load_elf (grub_file_t file, const char *filename,
--			 void *buffer);
-+grub_multiboot_load_elf (mbi_load_data_t *mld);
-+
- extern grub_size_t grub_multiboot_pure_size;
- extern grub_size_t grub_multiboot_alloc_mbi;
- extern grub_uint32_t grub_multiboot_payload_eip;
-diff --git a/include/multiboot2.h b/include/multiboot2.h
-index f5bebe1..5a3db5a 100644
---- a/include/multiboot2.h
-+++ b/include/multiboot2.h
-@@ -62,6 +62,7 @@
- #define MULTIBOOT_TAG_TYPE_EFI_BS            18
- #define MULTIBOOT_TAG_TYPE_EFI32_IH          19
- #define MULTIBOOT_TAG_TYPE_EFI64_IH          20
-+#define MULTIBOOT_TAG_TYPE_LOAD_BASE_ADDR    21
- 
- #define MULTIBOOT_HEADER_TAG_END  0
- #define MULTIBOOT_HEADER_TAG_INFORMATION_REQUEST  1
-@@ -72,11 +73,16 @@
- #define MULTIBOOT_HEADER_TAG_MODULE_ALIGN  6
- #define MULTIBOOT_HEADER_TAG_EFI_BS  7
- #define MULTIBOOT_HEADER_TAG_ENTRY_ADDRESS_EFI64  9
-+#define MULTIBOOT_HEADER_TAG_RELOCATABLE  10
- 
- #define MULTIBOOT_ARCHITECTURE_I386  0
- #define MULTIBOOT_ARCHITECTURE_MIPS32  4
- #define MULTIBOOT_HEADER_TAG_OPTIONAL 1
- 
-+#define MULTIBOOT_LOAD_PREFERENCE_NONE 0
-+#define MULTIBOOT_LOAD_PREFERENCE_LOW 1
-+#define MULTIBOOT_LOAD_PREFERENCE_HIGH 2
-+
- #define MULTIBOOT_CONSOLE_FLAGS_CONSOLE_REQUIRED 1
- #define MULTIBOOT_CONSOLE_FLAGS_EGA_TEXT_SUPPORTED 2
- 
-@@ -161,6 +167,17 @@ struct multiboot_header_tag_module_align
-   multiboot_uint32_t size;
- };
- 
-+struct multiboot_header_tag_relocatable
-+{
-+  multiboot_uint16_t type;
-+  multiboot_uint16_t flags;
-+  multiboot_uint32_t size;
-+  multiboot_uint32_t min_addr;
-+  multiboot_uint32_t max_addr;
-+  multiboot_uint32_t align;
-+  multiboot_uint32_t preference;
-+};
-+
- struct multiboot_color
- {
-   multiboot_uint8_t red;
-@@ -387,6 +404,13 @@ struct multiboot_tag_efi64_ih
-   multiboot_uint64_t pointer;
- };
- 
-+struct multiboot_tag_load_base_addr
-+{
-+  multiboot_uint32_t type;
-+  multiboot_uint32_t size;
-+  multiboot_uint32_t load_base_addr;
-+};
-+
- #endif /* ! ASM_FILE */
- 
- #endif /* ! MULTIBOOT_HEADER */
 -- 
-1.7.10.4
+Regards
+Vladimir 'phcoder' Serbinenko
 
+--001a11c2870648c026052e187f23
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+Other than 2 typos (inline). Looks good. Let&#39;s give it a day if somebod=
+y wants to object, then I&#39;ll commit it<br><blockquote class=3D"gmail_qu=
+ote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex=
+"><br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 movq=C2=A0 =C2=A0 %rax, %rsp<br>
+<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0/*<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 * Here is grub_relocator64_efi_start() entry p=
+oint.<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 * Following code is shared between grub_reloca=
+tor64_efi_start()<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 * and grub_relocator64_start().<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 *<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 * Think twice before changing anything below!!=
+!<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 */<br></blockquote><div>above?=C2=A0</div><blo=
+ckquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #c=
+cc solid;padding-left:1ex">+=C2=A0 =C2=A0 =C2=A0 =C2=A0/* Here grub_relocat=
+or64_efi_start() ends. Ufff... */<br>
++VARIABLE(grub_relocator64_efi_end)<br>
++<br></blockquote><div>Probably without _start. Comment probably applies ev=
+en more here than above.</div><div>=C2=A0Are you ok with me moving ends to =
+the same place when comitting?=C2=A0 This would make the code less error-pr=
+one.</div><br><br>-- <br>Regards<br>Vladimir &#39;phcoder&#39; Serbinenko<b=
+r><br>
+
+--001a11c2870648c026052e187f23--
 
