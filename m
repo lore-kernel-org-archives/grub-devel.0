@@ -1,58 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1afw44-0003lb-KB
-	for mharc-grub-devel@gnu.org; Tue, 15 Mar 2016 16:59:40 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:53486)
+	id 1afwjn-0008L2-L0
+	for mharc-grub-devel@gnu.org; Tue, 15 Mar 2016 17:42:47 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:37201)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1afw3y-0003dt-SV
-	for grub-devel@gnu.org; Tue, 15 Mar 2016 16:59:39 -0400
+	(envelope-from <daniel.kiper@oracle.com>) id 1afwjk-0008K2-DT
+	for grub-devel@gnu.org; Tue, 15 Mar 2016 17:42:45 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1afw3s-0005Ai-A8
-	for grub-devel@gnu.org; Tue, 15 Mar 2016 16:59:34 -0400
-Received: from userp1040.oracle.com ([156.151.31.81]:27127)
+	(envelope-from <daniel.kiper@oracle.com>) id 1afwjh-0008SF-7M
+	for grub-devel@gnu.org; Tue, 15 Mar 2016 17:42:44 -0400
+Received: from aserp1040.oracle.com ([141.146.126.69]:21119)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1afw3r-00059o-VU
-	for grub-devel@gnu.org; Tue, 15 Mar 2016 16:59:28 -0400
-Received: from aserv0021.oracle.com (aserv0021.oracle.com [141.146.126.233])
-	by userp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
-	ESMTP id u2FKxG1o022483
-	(version=TLSv1 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK);
-	Tue, 15 Mar 2016 20:59:17 GMT
+	(envelope-from <daniel.kiper@oracle.com>) id 1afwjh-0008Rx-0w
+	for grub-devel@gnu.org; Tue, 15 Mar 2016 17:42:41 -0400
+Received: from userv0022.oracle.com (userv0022.oracle.com [156.151.31.74])
+	by aserp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
+	ESMTP id u2FLgUSn030972
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Tue, 15 Mar 2016 21:42:31 GMT
 Received: from aserv0121.oracle.com (aserv0121.oracle.com [141.146.126.235])
-	by aserv0021.oracle.com (8.13.8/8.13.8) with ESMTP id u2FKxGmw025792
+	by userv0022.oracle.com (8.14.4/8.13.8) with ESMTP id u2FLgT06003339
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=FAIL);
-	Tue, 15 Mar 2016 20:59:16 GMT
-Received: from abhmp0017.oracle.com (abhmp0017.oracle.com [141.146.116.23])
-	by aserv0121.oracle.com (8.13.8/8.13.8) with ESMTP id u2FKxFYp008280;
-	Tue, 15 Mar 2016 20:59:16 GMT
+	Tue, 15 Mar 2016 21:42:29 GMT
+Received: from abhmp0018.oracle.com (abhmp0018.oracle.com [141.146.116.24])
+	by aserv0121.oracle.com (8.13.8/8.13.8) with ESMTP id u2FLgSaA029650;
+	Tue, 15 Mar 2016 21:42:28 GMT
 Received: from olila.local.net-space.pl (/10.175.228.51)
 	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Tue, 15 Mar 2016 13:59:15 -0700
-Date: Tue, 15 Mar 2016 21:59:08 +0100
+	with ESMTP ; Tue, 15 Mar 2016 14:42:28 -0700
+Date: Tue, 15 Mar 2016 22:42:21 +0100
 From: Daniel Kiper <daniel.kiper@oracle.com>
 To: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Subject: Re: [GRUB2 PATCH v4 3/4 - FOR REVIEW ONLY] multiboot2: Do not pass
-	memory maps to image if EFI boot services are enabled
-Message-ID: <20160315205908.GD31771@olila.local.net-space.pl>
+Subject: Re: [GRUB2 PATCH v4 4/4] multiboot2: Add support for relocatable
+	images
+Message-ID: <20160315214221.GE31771@olila.local.net-space.pl>
 References: <1458055562-24950-1-git-send-email-daniel.kiper@oracle.com>
-	<1458055562-24950-5-git-send-email-daniel.kiper@oracle.com>
-	<CAEaD8JP6BJQkrLSN+GgPDqYtiXMgq=A3CnhbVHv9xZ57x4NH6Q@mail.gmail.com>
-	<56E84F10.5080804@gmail.com>
-	<CAEaD8JMgHphk31781sFpZVcT5+Q+Sj1LGpNfvhr3cbT=+sU1Lg@mail.gmail.com>
+	<1458055562-24950-6-git-send-email-daniel.kiper@oracle.com>
+	<CAEaD8JOin-GSP8+kqC3bnS-_boKzvFgV-WoByLrkDOaeNThMGg@mail.gmail.com>
+	<CAEaD8JPS9cbmmS+a0pjCMboGTd-jkwCZp59KYpnEhOgpGva6zw@mail.gmail.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <CAEaD8JMgHphk31781sFpZVcT5+Q+Sj1LGpNfvhr3cbT=+sU1Lg@mail.gmail.com>
+In-Reply-To: <CAEaD8JPS9cbmmS+a0pjCMboGTd-jkwCZp59KYpnEhOgpGva6zw@mail.gmail.com>
 User-Agent: Mutt/1.5.21 (2010-09-15)
-X-Source-IP: aserv0021.oracle.com [141.146.126.233]
-Content-Transfer-Encoding: quoted-printable
-X-MIME-Autoconverted: from 8bit to quoted-printable by userp1040.oracle.com id
-	u2FKxG1o022483
+X-Source-IP: userv0022.oracle.com [156.151.31.74]
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
-X-Received-From: 156.151.31.81
+X-Received-From: 141.146.126.69
 Cc: "jgross@suse.com" <jgross@suse.com>,
-	"eric.snowberg@oracle.com" <eric.snowberg@oracle.com>,
 	"grub-devel@gnu.org" <grub-devel@gnu.org>,
-	Andrei Borzenkov <arvidjaar@gmail.com>,
+	"eric.snowberg@oracle.com" <eric.snowberg@oracle.com>,
+	"arvidjaar@gmail.com" <arvidjaar@gmail.com>,
 	"andrew.cooper3@citrix.com" <andrew.cooper3@citrix.com>,
 	"cardoe@cardoe.com" <cardoe@cardoe.com>,
 	"pgnet.dev@gmail.com" <pgnet.dev@gmail.com>,
@@ -79,103 +75,88 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 15 Mar 2016 20:59:39 -0000
+X-List-Received-Date: Tue, 15 Mar 2016 21:42:45 -0000
 
-On Tue, Mar 15, 2016 at 06:10:48PM +0000, Vladimir 'phcoder' Serbinenko w=
-rote:
-> Le mar. 15 mars 2016 19:06, Andrei Borzenkov <arvidjaar@gmail.com> a =C3=
-=A9crit :
-> > 15.03.2016 19:07, Vladimir 'phcoder' Serbinenko =D0=BF=D0=B8=D1=88=D0=
-=B5=D1=82:
-> > > Looks good. Let's give a day for others to comment. Is the second e=
-mail
-> > the
-> > > version for commit?
-> > >
-> > > On Tuesday, March 15, 2016, Daniel Kiper <daniel.kiper@oracle.com>
-> > wrote:
-> > >
-> > >> Do not pass memory maps to image if it asked for EFI boot services.
-> > >> Main reason for not providing maps is because they will likely be
-> > >> invalid. We do a few allocations after filling them, e.g. for relo=
-cator
-> > >> needs. Usually we do not care as we would already finish boot serv=
-ices.
-> > >> If we keep boot services then it is easier to not provide maps. Ho=
-wever,
-> > >> if image needs memory maps and they are not provided by bootloader=
- then
-> > >> it should get them itself just before ExitBootServices() call.
-> > >>
+On Tue, Mar 15, 2016 at 05:30:20PM +0100, Vladimir 'phcoder' Serbinenko wrote:
+> On Tuesday, March 15, 2016, Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>
+> wrote:
+>
 > >
-> > Are there any existing users of it that rely on memory map provided b=
-y
-> > bootloader? What if image explicitly requested non-optional memory ma=
-p?
-> > According to multiboot specification it is valid and bootloader must
-> > either provide requested information or fail load.
+> >> +           if (mld->relocatable)
+> >> +             err = grub_relocator_alloc_chunk_align
+> >> (grub_multiboot_relocator, &ch,
+> >> +                                                     mld->min_addr,
+> >> mld->max_addr - phdr(i)->p_memsz,
+> >> +                                                     phdr(i)->p_memsz,
+> >> mld->align ? mld->align : 1,
+> >> +                                                     mld->preference,
+> >> mld->avoid_efi_boot_services);
+> >> +           else
+> >> +             err = grub_relocator_alloc_chunk_addr
+> >> (grub_multiboot_relocator,
+> >> +                                                    &ch,
+> >> phdr(i)->p_paddr,
+> >> +                                                    phdr(i)->p_memsz);
+> >>
+> > I believe this is faulty if you have more than one PHDR. You load every
+
+Argh... You are right!
+
+> > PHDR individually to essentially random address. Pieces have no reasonable
+> > way to find each other. Moreover entry point calculation is also faulty.
+> > Imagine sth like this:
+> > PHDR 1M-2M
+> > PHDR 2M-5M
+> > Entry point 2.5M (in second PHDR)
+> > then if first PHDR is loaded to 1M and second to 10M then base and link
+> > addr are both 1M, so entry point will be calculated as 2.5M, which points
+> > to no segment. I see 2 solutions:
+> > 1) Look where entry falls in original layout, then adjust it in accordance
+> > with where this phdr will be loaded. This requires least efforts. Finding
+> > different PHDRs is still impossible but it will be possible in the future
+> > with relocations.
+
+It looks that we should store somewhere and export to image via relevant tags
+link addresses and load addresses. Hmmm... Maybe we should just provide load
+addresses to image. Image can have link addresses in its data. And this
+probably does not require huge changes.
+
+> > 2) Allocate a buffer of size highest - lowest and load everything into
+> > this buffer keeping relative offsets. If we do this, then we need to
+> > document if it's required for boorloader to behave this way or not. If it
+> > is, we can in future provide a tag to say that image is fine with
+> > rearrangement of PHDR, if it ever becomes relevant (I heavily doubt it).
+> > I guess that xen is a single phdr image and so essentially any code will
+> > work with it.
+> > This problem appears in couple of other places, I'll skip commenting on
+> > them explicitly.
 > >
-> I think you have a point. @Daniel, is current behavior a problem for yo=
-u?
+> I take back the part "requires least effort" for solution 1. Solution 2 is
+> probably simpler and less error-prone as developper doesn't control if
+> binutils decode to put several phdrs.
 
-Do you think about MULTIBOOT_HEADER_TAG_INFORMATION_REQUEST tag? If yes i=
-t
-looks that multiboot2 doc is a bit imprecise and/or GRUB2 code is wrong.
+#2 looks promising but what if PHDR_1 is at 1 MiB - 2 MiB and PHDR_2 is at
+808 MiB - 809 MiB? Then we will allocate more than 800 MiB just for an
+unusable hole. So, I think that we should go that way if solution #1
+is too complicated.
 
-multiboot2 doc says:
+> > +  if (mld.relocatable)
+> >> +    {
+> >> +      if (mld.load_base_addr >= mld.link_base_addr)
+> >> +       grub_multiboot_payload_eip += mld.load_base_addr -
+> >> mld.link_base_addr;
+> >> +      else
+> >> +       grub_multiboot_payload_eip -= mld.link_base_addr -
+> >> mld.load_base_addr;
+> >> +    }
+> >>
+> > Both branches are mathematically equivalent. Any reason to have if at all?
 
-[...]
-
-If this tag is present and =E2=80=98optional=E2=80=99 is set to =E2=80=98=
-0=E2=80=99 information conveyed by
-requested tag types must be present. If bootloader is unable to supply th=
-is
-information it must fail with an error
-Note: it doesn=E2=80=99t garantee that any tags of type =E2=80=98mbi_tag_=
-types=E2=80=99 will actually
-be present. E.g. on a videoless system even if you requested tag =E2=80=98=
-8=E2=80=99 no tags
-of type =E2=80=988=E2=80=99 will be present in mbi.
-
-[...]
-
-However, grub_multiboot_load() just looks for MULTIBOOT_HEADER_TAG_INFORM=
-ATION_REQUEST
-tag. If it exists and if =E2=80=98optional=E2=80=99 is set to =E2=80=980=E2=
-=80=99 then grub_multiboot_load() verify
-list of requested tags. If unknown value is found then multiboot2 command=
- fails
-with "grub_error (GRUB_ERR_UNKNOWN_OS, "unsupported information tag: 0x%x=
-", ...".
-I cannot find additional checks anywhere...
-
-So, AIUI, "If bootloader is unable to supply..." should be read as "If bo=
-otloader
-does not support..." or even "If bootloader do not understand..." or some=
-thing
-like that. This does not mean that bootloader must have requested data in=
- hand
-and provide it to image. It means that bootloader must understand what im=
-age ask for.
-And in this term my patch does not violate spec implied by implementation=
- (well,
-multiboot2 doc makes some confusion; see below). Image may ask/request fo=
-r any
-memory map. However, if a given map (or set of maps) is not available or =
-it could
-be provided but could make confusion in some cases then it can/should not=
- be provided.
-
-Anyway, I think that maybe multiboot2 doc should be fixed and more precis=
-e
-MULTIBOOT_HEADER_TAG_INFORMATION_REQUEST tag description should be provid=
-ed.
-Or GRUB2 implementation is wrong then...
-
-> Don't you just ignore the memory map in this case?
-
-Yes to some extent. However, I think that loader should not provide
-data which is known as (potentially) incorrect/faulty.
+Yep, you are right. However, it looks that real life (C?) is more complicated.
+I am trying to avoid wrap around here if mld.load_base_addr < mld.link_base_addr.
+If you look at C operator precedence then everything should work. However,
+I am not 100% sure that a given compiler will not optimize/break my stuff.
+So, maybe we should use signed 64-bit int here.
 
 Daniel
 
