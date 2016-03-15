@@ -1,66 +1,67 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1afuUH-0002dX-Mi
-	for mharc-grub-devel@gnu.org; Tue, 15 Mar 2016 15:18:37 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:55128)
+	id 1afv8m-00032G-O9
+	for mharc-grub-devel@gnu.org; Tue, 15 Mar 2016 16:00:28 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:37195)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1afuUG-0002cp-4z
-	for grub-devel@gnu.org; Tue, 15 Mar 2016 15:18:36 -0400
+	(envelope-from <daniel.kiper@oracle.com>) id 1afv8k-00031o-Np
+	for grub-devel@gnu.org; Tue, 15 Mar 2016 16:00:27 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1afuUA-00059Y-Ip
-	for grub-devel@gnu.org; Tue, 15 Mar 2016 15:18:36 -0400
-Received: from mail-lb0-x22f.google.com ([2a00:1450:4010:c04::22f]:36666)
+	(envelope-from <daniel.kiper@oracle.com>) id 1afv8b-0006vw-1L
+	for grub-devel@gnu.org; Tue, 15 Mar 2016 16:00:22 -0400
+Received: from aserp1040.oracle.com ([141.146.126.69]:33227)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1afuUA-00059U-Aa
-	for grub-devel@gnu.org; Tue, 15 Mar 2016 15:18:30 -0400
-Received: by mail-lb0-x22f.google.com with SMTP id x1so33633766lbj.3
-	for <grub-devel@gnu.org>; Tue, 15 Mar 2016 12:18:30 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=subject:to:references:cc:from:message-id:date:user-agent
-	:mime-version:in-reply-to:content-transfer-encoding;
-	bh=eSHJlTI6RYOkk2Q3pyjNWTuceeuGY44+DdKy5jLE7A4=;
-	b=mzwiGbJW6vUOD9HR6Rzlo/TwfGf7VxoVS2c0SbYMVFxh03GU46LuAFa4PDN6g8RuJq
-	qveX1hKahQoElnER1h36QR93iIRZm6sn7r5Mhi6a7UXfuBN08oz5Rt7DyCaCxwyNW7KP
-	vGOS6wmV10kFVCQpjP6uud0XtxJ35syLFI91VfFZLEbPr4/UwnTp/I9+ze7uBCecWvnr
-	iqK8pfj6SPCkoJ+cTDYkIUOeEcA2Q34rQj8jjGLWgH6JYOW0mPUbVolbUROMe62BlM5f
-	heA3LyJRiawgYYiiLwwHcoE/b8oKpe4c96xng8wpG7eJ0ItdMUQqa2kQA5BEhvF//aQ4
-	QR5Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20130820;
-	h=x-gm-message-state:subject:to:references:cc:from:message-id:date
-	:user-agent:mime-version:in-reply-to:content-transfer-encoding;
-	bh=eSHJlTI6RYOkk2Q3pyjNWTuceeuGY44+DdKy5jLE7A4=;
-	b=cpY6UjYISeNlT/b5X8qqrDpBsNN0+9tq4EOAYlqRBpvCJU19g8boG1SyQhPYOAvE5D
-	o3JOFa2Gl4Q86CimqvcJ9UWGgMQaspKpmBdOji6DNzV4cavg/Wlqq++3YrkhQXj/9tII
-	zxQ4dbE/LPWePT5bpozT6HTrDi/F70vbmNfSKKhTRABOELrFMJtjwpnc97ysya/LQpWd
-	tpc1Qq5BbN6gAR4/Y5qj4vWAjqbaQuIgsbw3QZ8IFD66uY0H2FDS/2wusZTubQWFtlCB
-	rCXVajiYalEqdF/smTV5qWMxIUDjdQHnYi0iB5Lnvt4FjnSJKxvPTZzea8DVKUmXBVac
-	7TUQ==
-X-Gm-Message-State: AD7BkJKXSKitVH+OYZ2S4zD6YM9J1IacFH8ib4evuxqD04Qg5AfEefSH3j92cnWT244YgQ==
-X-Received: by 10.112.235.5 with SMTP id ui5mr11027896lbc.111.1458069509539;
-	Tue, 15 Mar 2016 12:18:29 -0700 (PDT)
-Received: from [192.168.1.42] (ppp109-252-76-159.pppoe.spdop.ru.
-	[109.252.76.159]) by smtp.gmail.com with ESMTPSA id
-	gp6sm4448916lbc.44.2016.03.15.12.18.27
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Tue, 15 Mar 2016 12:18:28 -0700 (PDT)
-Subject: Re: 2.02-beta3 remove attempt to free stack space and initialize
-	variable before possible use
-To: Aaron Luft <aluft@lifesize.com>
-References: <37E3C737-047D-4F32-9A09-CC2F154C45DF@lifesize.com>
-	<56E6F655.8090207@gmail.com>
-	<90AB4A90-8A7B-429C-9EA7-B6E337A492EA@lifesize.com>
-From: Andrei Borzenkov <arvidjaar@gmail.com>
-Message-ID: <56E86003.7000002@gmail.com>
-Date: Tue, 15 Mar 2016 22:18:27 +0300
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
-	Thunderbird/38.6.0
+	(envelope-from <daniel.kiper@oracle.com>) id 1afv8a-0006vk-Re
+	for grub-devel@gnu.org; Tue, 15 Mar 2016 16:00:16 -0400
+Received: from aserv0022.oracle.com (aserv0022.oracle.com [141.146.126.234])
+	by aserp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
+	ESMTP id u2FK03jN031682
+	(version=TLSv1 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK);
+	Tue, 15 Mar 2016 20:00:03 GMT
+Received: from aserv0121.oracle.com (aserv0121.oracle.com [141.146.126.235])
+	by aserv0022.oracle.com (8.13.8/8.13.8) with ESMTP id u2FK02aY023320
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=FAIL);
+	Tue, 15 Mar 2016 20:00:02 GMT
+Received: from abhmp0002.oracle.com (abhmp0002.oracle.com [141.146.116.8])
+	by aserv0121.oracle.com (8.13.8/8.13.8) with ESMTP id u2FK02E8010653;
+	Tue, 15 Mar 2016 20:00:02 GMT
+Received: from olila.local.net-space.pl (/10.175.228.51)
+	by default (Oracle Beehive Gateway v4.0)
+	with ESMTP ; Tue, 15 Mar 2016 13:00:01 -0700
+Date: Tue, 15 Mar 2016 20:59:55 +0100
+From: Daniel Kiper <daniel.kiper@oracle.com>
+To: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+Subject: Re: [GRUB2 PATCH v4 1/4] i386/relocator: Add grub_relocator64_efi
+	relocator
+Message-ID: <20160315195955.GB31771@olila.local.net-space.pl>
+References: <1458055562-24950-1-git-send-email-daniel.kiper@oracle.com>
+	<1458055562-24950-2-git-send-email-daniel.kiper@oracle.com>
+	<CAEaD8JO23MkxBVF7ZqL8pDDz_85Nof1kbMo-RtxMam8S2KOeOg@mail.gmail.com>
 MIME-Version: 1.0
-In-Reply-To: <90AB4A90-8A7B-429C-9EA7-B6E337A492EA@lifesize.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2a00:1450:4010:c04::22f
-Cc: "grub-devel@gnu.org" <grub-devel@gnu.org>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CAEaD8JO23MkxBVF7ZqL8pDDz_85Nof1kbMo-RtxMam8S2KOeOg@mail.gmail.com>
+User-Agent: Mutt/1.5.21 (2010-09-15)
+X-Source-IP: aserv0022.oracle.com [141.146.126.234]
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
+X-Received-From: 141.146.126.69
+Cc: "jgross@suse.com" <jgross@suse.com>,
+	"grub-devel@gnu.org" <grub-devel@gnu.org>,
+	"eric.snowberg@oracle.com" <eric.snowberg@oracle.com>,
+	"arvidjaar@gmail.com" <arvidjaar@gmail.com>,
+	"andrew.cooper3@citrix.com" <andrew.cooper3@citrix.com>,
+	"cardoe@cardoe.com" <cardoe@cardoe.com>,
+	"pgnet.dev@gmail.com" <pgnet.dev@gmail.com>,
+	"roy.franz@linaro.org" <roy.franz@linaro.org>,
+	"ning.sun@intel.com" <ning.sun@intel.com>,
+	"david.vrabel@citrix.com" <david.vrabel@citrix.com>,
+	"jbeulich@suse.com" <jbeulich@suse.com>,
+	"stefano.stabellini@eu.citrix.com" <stefano.stabellini@eu.citrix.com>,
+	"xen-devel@lists.xenproject.org" <xen-devel@lists.xenproject.org>,
+	"qiaowei.ren@intel.com" <qiaowei.ren@intel.com>,
+	"richard.l.maliszewski@intel.com" <richard.l.maliszewski@intel.com>,
+	"gang.wei@intel.com" <gang.wei@intel.com>,
+	"fu.wei@linaro.org" <fu.wei@linaro.org>,
+	"seth.goldberg@oracle.com" <seth.goldberg@oracle.com>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -73,31 +74,53 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 15 Mar 2016 19:18:37 -0000
+X-List-Received-Date: Tue, 15 Mar 2016 20:00:27 -0000
 
-15.03.2016 00:21, Aaron Luft пишет:
-> 
->> On Mar 14, 2016, at 1:35 PM, Andrei Borzenkov <arvidjaar@gmail.com> wrote:
->> Yes, this is one correct. Please resend as attached patch generated by
->> "git format-patch" with suitable commit message. Do not expand tabs when
->> editing.
->>
-> Ok, attaching the patch to this mail.
-> 
+On Tue, Mar 15, 2016 at 05:00:33PM +0100, Vladimir 'phcoder' Serbinenko wrote:
+> Other than 2 typos (inline). Looks good. Let's give it a day if somebody
+> wants to object, then I'll commit it
+>
+> >
+> >         movq    %rax, %rsp
+> >
+> > +       /*
+> > +        * Here is grub_relocator64_efi_start() entry point.
+> > +        * Following code is shared between grub_relocator64_efi_start()
+> > +        * and grub_relocator64_start().
+> > +        *
+> > +        * Think twice before changing anything below!!!
+> > +        */
+> >
+> above?
 
-I committed the iso9660 patch adding commit message with some explanation.
+Why? Everything outside of grub_relocator64_efi_start (above
+grub_relocator64_efi_start) and grub_relocator64_efi_end (below
+grub_relocator64_efi_end) is used by one function. So, we can
+quite safely change anything there. However, everything between
+grub_relocator64_efi_start (__below__ grub_relocator64_efi_start
+label) and grub_relocator64_efi_end is owned by two functions. Hence,
+every change should take into account that. Am I missing something?
 
->>
->> Well ... it cannot really reach code where mdnobj is used if
->> grub_zfs_getmdnobj() fails but static analyzer may not know it.
->>
->> How do you compile it? I cannot reproduce it using gcc 5.3.1 nor did it
->> fail previously. Do you use non-standard compiler flags?
-> 
-> Yes, non-standard command line.
-> I found an extra -Wall that the standard build doesn't have.
-> 
+> > +       /* Here grub_relocator64_efi_start() ends. Ufff... */
+> > +VARIABLE(grub_relocator64_efi_end)
+> > +
+> >
+> Probably without _start. Comment probably applies even more here than above.
 
-We use -Wall always. The problem is apparently caused by using LTO.
-Could you upload somewhere full log of configure && make with this error?
+Nope, grub_relocator64_efi_start is entry point, so, grub_relocator64_efi_end
+label marks end of grub_relocator64_efi_start() func.
+
+>  Are you ok with me moving ends to the same place when comitting?  This
+
+If you wish. However, I think that grub_relocator64_efi_start() should
+contain only code/data which is really used by it. Otherwise, it could
+make some confusion. Why unused code/data is owned by grub_relocator64_efi_start()?
+Is by design or by mistake?
+
+> would make the code less error-prone.
+
+I am not convinced that it will be less error-prone then. If we wish
+that maybe we should not share code in that way... ;-)))
+
+Daniel
 
