@@ -1,68 +1,58 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1afwjn-0008L2-L0
-	for mharc-grub-devel@gnu.org; Tue, 15 Mar 2016 17:42:47 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:37201)
+	id 1afyZ6-0008H3-OS
+	for mharc-grub-devel@gnu.org; Tue, 15 Mar 2016 19:39:52 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:50664)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1afwjk-0008K2-DT
-	for grub-devel@gnu.org; Tue, 15 Mar 2016 17:42:45 -0400
+	(envelope-from <konrad@char.us.oracle.com>) id 1afyZ3-0008Fb-G0
+	for grub-devel@gnu.org; Tue, 15 Mar 2016 19:39:50 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1afwjh-0008SF-7M
-	for grub-devel@gnu.org; Tue, 15 Mar 2016 17:42:44 -0400
-Received: from aserp1040.oracle.com ([141.146.126.69]:21119)
+	(envelope-from <konrad@char.us.oracle.com>) id 1afyYy-0004XF-FG
+	for grub-devel@gnu.org; Tue, 15 Mar 2016 19:39:49 -0400
+Received: from userp1040.oracle.com ([156.151.31.81]:27760)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1afwjh-0008Rx-0w
-	for grub-devel@gnu.org; Tue, 15 Mar 2016 17:42:41 -0400
+	(envelope-from <konrad@char.us.oracle.com>) id 1afyYy-0004Wo-6z
+	for grub-devel@gnu.org; Tue, 15 Mar 2016 19:39:44 -0400
 Received: from userv0022.oracle.com (userv0022.oracle.com [156.151.31.74])
-	by aserp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
-	ESMTP id u2FLgUSn030972
+	by userp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
+	ESMTP id u2FNdWSt026821
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Tue, 15 Mar 2016 21:42:31 GMT
+	Tue, 15 Mar 2016 23:39:32 GMT
 Received: from aserv0121.oracle.com (aserv0121.oracle.com [141.146.126.235])
-	by userv0022.oracle.com (8.14.4/8.13.8) with ESMTP id u2FLgT06003339
+	by userv0022.oracle.com (8.14.4/8.13.8) with ESMTP id u2FNdV0V031551
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=FAIL);
-	Tue, 15 Mar 2016 21:42:29 GMT
-Received: from abhmp0018.oracle.com (abhmp0018.oracle.com [141.146.116.24])
-	by aserv0121.oracle.com (8.13.8/8.13.8) with ESMTP id u2FLgSaA029650;
-	Tue, 15 Mar 2016 21:42:28 GMT
-Received: from olila.local.net-space.pl (/10.175.228.51)
+	Tue, 15 Mar 2016 23:39:31 GMT
+Received: from abhmp0010.oracle.com (abhmp0010.oracle.com [141.146.116.16])
+	by aserv0121.oracle.com (8.13.8/8.13.8) with ESMTP id u2FNdUk9011381;
+	Tue, 15 Mar 2016 23:39:30 GMT
+Received: from char.us.oracle.com (/10.137.176.158)
 	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Tue, 15 Mar 2016 14:42:28 -0700
-Date: Tue, 15 Mar 2016 22:42:21 +0100
-From: Daniel Kiper <daniel.kiper@oracle.com>
-To: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Subject: Re: [GRUB2 PATCH v4 4/4] multiboot2: Add support for relocatable
-	images
-Message-ID: <20160315214221.GE31771@olila.local.net-space.pl>
+	with ESMTP ; Tue, 15 Mar 2016 16:39:30 -0700
+Received: by char.us.oracle.com (Postfix, from userid 1000)
+	id 845496A00B7; Tue, 15 Mar 2016 19:39:28 -0400 (EDT)
+Date: Tue, 15 Mar 2016 19:39:28 -0400
+From: Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>
+To: Daniel Kiper <daniel.kiper@oracle.com>
+Subject: Re: [GRUB2 PATCH v4 2/4] multiboot2: Add tags used to pass
+	ImageHandle to loaded image
+Message-ID: <20160315233928.GD29495@char.us.oracle.com>
 References: <1458055562-24950-1-git-send-email-daniel.kiper@oracle.com>
-	<1458055562-24950-6-git-send-email-daniel.kiper@oracle.com>
-	<CAEaD8JOin-GSP8+kqC3bnS-_boKzvFgV-WoByLrkDOaeNThMGg@mail.gmail.com>
-	<CAEaD8JPS9cbmmS+a0pjCMboGTd-jkwCZp59KYpnEhOgpGva6zw@mail.gmail.com>
+	<1458055562-24950-3-git-send-email-daniel.kiper@oracle.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <CAEaD8JPS9cbmmS+a0pjCMboGTd-jkwCZp59KYpnEhOgpGva6zw@mail.gmail.com>
-User-Agent: Mutt/1.5.21 (2010-09-15)
+In-Reply-To: <1458055562-24950-3-git-send-email-daniel.kiper@oracle.com>
+User-Agent: Mutt/1.5.24 (2015-08-30)
 X-Source-IP: userv0022.oracle.com [156.151.31.74]
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
-X-Received-From: 141.146.126.69
-Cc: "jgross@suse.com" <jgross@suse.com>,
-	"grub-devel@gnu.org" <grub-devel@gnu.org>,
-	"eric.snowberg@oracle.com" <eric.snowberg@oracle.com>,
-	"arvidjaar@gmail.com" <arvidjaar@gmail.com>,
-	"andrew.cooper3@citrix.com" <andrew.cooper3@citrix.com>,
-	"cardoe@cardoe.com" <cardoe@cardoe.com>,
-	"pgnet.dev@gmail.com" <pgnet.dev@gmail.com>,
-	"roy.franz@linaro.org" <roy.franz@linaro.org>,
-	"ning.sun@intel.com" <ning.sun@intel.com>,
-	"david.vrabel@citrix.com" <david.vrabel@citrix.com>,
-	"jbeulich@suse.com" <jbeulich@suse.com>,
-	"stefano.stabellini@eu.citrix.com" <stefano.stabellini@eu.citrix.com>,
-	"xen-devel@lists.xenproject.org" <xen-devel@lists.xenproject.org>,
-	"qiaowei.ren@intel.com" <qiaowei.ren@intel.com>,
-	"richard.l.maliszewski@intel.com" <richard.l.maliszewski@intel.com>,
-	"gang.wei@intel.com" <gang.wei@intel.com>,
-	"fu.wei@linaro.org" <fu.wei@linaro.org>,
-	"seth.goldberg@oracle.com" <seth.goldberg@oracle.com>
+X-Received-From: 156.151.31.81
+Cc: jgross@suse.com, grub-devel@gnu.org, eric.snowberg@oracle.com,
+	arvidjaar@gmail.com, andrew.cooper3@citrix.com,
+	stefano.stabellini@eu.citrix.com, cardoe@cardoe.com,
+	pgnet.dev@gmail.com, roy.franz@linaro.org, ning.sun@intel.com,
+	david.vrabel@citrix.com, jbeulich@suse.com, phcoder@gmail.com,
+	xen-devel@lists.xenproject.org, qiaowei.ren@intel.com,
+	richard.l.maliszewski@intel.com, gang.wei@intel.com,
+	fu.wei@linaro.org, seth.goldberg@oracle.com
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -75,88 +65,141 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 15 Mar 2016 21:42:45 -0000
+X-List-Received-Date: Tue, 15 Mar 2016 23:39:50 -0000
 
-On Tue, Mar 15, 2016 at 05:30:20PM +0100, Vladimir 'phcoder' Serbinenko wrote:
-> On Tuesday, March 15, 2016, Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>
-> wrote:
->
-> >
-> >> +           if (mld->relocatable)
-> >> +             err = grub_relocator_alloc_chunk_align
-> >> (grub_multiboot_relocator, &ch,
-> >> +                                                     mld->min_addr,
-> >> mld->max_addr - phdr(i)->p_memsz,
-> >> +                                                     phdr(i)->p_memsz,
-> >> mld->align ? mld->align : 1,
-> >> +                                                     mld->preference,
-> >> mld->avoid_efi_boot_services);
-> >> +           else
-> >> +             err = grub_relocator_alloc_chunk_addr
-> >> (grub_multiboot_relocator,
-> >> +                                                    &ch,
-> >> phdr(i)->p_paddr,
-> >> +                                                    phdr(i)->p_memsz);
-> >>
-> > I believe this is faulty if you have more than one PHDR. You load every
+On Tue, Mar 15, 2016 at 04:25:59PM +0100, Daniel Kiper wrote:
+> Add tags used to pass ImageHandle to loaded image if requested.
+> It is used by at least ExitBootServices() function.
+> 
+> Signed-off-by: Daniel Kiper <daniel.kiper@oracle.com>
 
-Argh... You are right!
-
-> > PHDR individually to essentially random address. Pieces have no reasonable
-> > way to find each other. Moreover entry point calculation is also faulty.
-> > Imagine sth like this:
-> > PHDR 1M-2M
-> > PHDR 2M-5M
-> > Entry point 2.5M (in second PHDR)
-> > then if first PHDR is loaded to 1M and second to 10M then base and link
-> > addr are both 1M, so entry point will be calculated as 2.5M, which points
-> > to no segment. I see 2 solutions:
-> > 1) Look where entry falls in original layout, then adjust it in accordance
-> > with where this phdr will be loaded. This requires least efforts. Finding
-> > different PHDRs is still impossible but it will be possible in the future
-> > with relocations.
-
-It looks that we should store somewhere and export to image via relevant tags
-link addresses and load addresses. Hmmm... Maybe we should just provide load
-addresses to image. Image can have link addresses in its data. And this
-probably does not require huge changes.
-
-> > 2) Allocate a buffer of size highest - lowest and load everything into
-> > this buffer keeping relative offsets. If we do this, then we need to
-> > document if it's required for boorloader to behave this way or not. If it
-> > is, we can in future provide a tag to say that image is fine with
-> > rearrangement of PHDR, if it ever becomes relevant (I heavily doubt it).
-> > I guess that xen is a single phdr image and so essentially any code will
-> > work with it.
-> > This problem appears in couple of other places, I'll skip commenting on
-> > them explicitly.
-> >
-> I take back the part "requires least effort" for solution 1. Solution 2 is
-> probably simpler and less error-prone as developper doesn't control if
-> binutils decode to put several phdrs.
-
-#2 looks promising but what if PHDR_1 is at 1 MiB - 2 MiB and PHDR_2 is at
-808 MiB - 809 MiB? Then we will allocate more than 800 MiB just for an
-unusable hole. So, I think that we should go that way if solution #1
-is too complicated.
-
-> > +  if (mld.relocatable)
-> >> +    {
-> >> +      if (mld.load_base_addr >= mld.link_base_addr)
-> >> +       grub_multiboot_payload_eip += mld.load_base_addr -
-> >> mld.link_base_addr;
-> >> +      else
-> >> +       grub_multiboot_payload_eip -= mld.link_base_addr -
-> >> mld.load_base_addr;
-> >> +    }
-> >>
-> > Both branches are mathematically equivalent. Any reason to have if at all?
-
-Yep, you are right. However, it looks that real life (C?) is more complicated.
-I am trying to avoid wrap around here if mld.load_base_addr < mld.link_base_addr.
-If you look at C operator precedence then everything should work. However,
-I am not 100% sure that a given compiler will not optimize/break my stuff.
-So, maybe we should use signed 64-bit int here.
-
-Daniel
+Reviewed-by: Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>
+> ---
+> v4 - suggestions/fixes:
+>    - reduce number of #ifdefs in grub_multiboot_get_mbi_size()
+>      (suggested by Vladimir 'phcoder' Serbinenko).
+> 
+> v3 - suggestions/fixes:
+>    - mbi EFI related stuff size calculation
+>      should depend on target architecture
+>      (suggested by Konrad Rzeszutek Wilk),
+>    - use plain type instead of pointer
+>      dereference as sizeof() argument
+>      (suggested by Konrad Rzeszutek Wilk),
+>    - improve commit message
+>      (suggested by Konrad Rzeszutek Wilk).
+> ---
+>  grub-core/loader/multiboot_mbi2.c |   42 ++++++++++++++++++++++++++++++-------
+>  include/multiboot2.h              |   16 ++++++++++++++
+>  2 files changed, 51 insertions(+), 7 deletions(-)
+> 
+> diff --git a/grub-core/loader/multiboot_mbi2.c b/grub-core/loader/multiboot_mbi2.c
+> index a3dca90..6c04402 100644
+> --- a/grub-core/loader/multiboot_mbi2.c
+> +++ b/grub-core/loader/multiboot_mbi2.c
+> @@ -172,6 +172,8 @@ grub_multiboot_load (grub_file_t file, const char *filename)
+>  	      case MULTIBOOT_TAG_TYPE_NETWORK:
+>  	      case MULTIBOOT_TAG_TYPE_EFI_MMAP:
+>  	      case MULTIBOOT_TAG_TYPE_EFI_BS:
+> +	      case MULTIBOOT_TAG_TYPE_EFI32_IH:
+> +	      case MULTIBOOT_TAG_TYPE_EFI64_IH:
+>  		break;
+>  
+>  	      default:
+> @@ -407,13 +409,15 @@ grub_multiboot_get_mbi_size (void)
+>  		 + grub_get_multiboot_mmap_count ()
+>  		 * sizeof (struct multiboot_mmap_entry)), MULTIBOOT_TAG_ALIGN)
+>      + ALIGN_UP (sizeof (struct multiboot_tag_framebuffer), MULTIBOOT_TAG_ALIGN)
+> -    + ALIGN_UP (sizeof (struct multiboot_tag_efi32), MULTIBOOT_TAG_ALIGN)
+> -    + ALIGN_UP (sizeof (struct multiboot_tag_efi64), MULTIBOOT_TAG_ALIGN)
+>      + ALIGN_UP (sizeof (struct multiboot_tag_old_acpi)
+>  		+ sizeof (struct grub_acpi_rsdp_v10), MULTIBOOT_TAG_ALIGN)
+>      + acpiv2_size ()
+>      + net_size ()
+>  #ifdef GRUB_MACHINE_EFI
+> +    + ALIGN_UP (sizeof (struct multiboot_tag_efi32), MULTIBOOT_TAG_ALIGN)
+> +    + ALIGN_UP (sizeof (struct multiboot_tag_efi32_ih), MULTIBOOT_TAG_ALIGN)
+> +    + ALIGN_UP (sizeof (struct multiboot_tag_efi64), MULTIBOOT_TAG_ALIGN)
+> +    + ALIGN_UP (sizeof (struct multiboot_tag_efi64_ih), MULTIBOOT_TAG_ALIGN)
+>      + ALIGN_UP (sizeof (struct multiboot_tag_efi_mmap)
+>  		+ efi_mmap_size, MULTIBOOT_TAG_ALIGN)
+>  #endif
+> @@ -907,11 +911,35 @@ grub_multiboot_make_mbi (grub_uint32_t *target)
+>  
+>    if (keep_bs)
+>      {
+> -      struct multiboot_tag *tag = (struct multiboot_tag *) ptrorig;
+> -      tag->type = MULTIBOOT_TAG_TYPE_EFI_BS;
+> -      tag->size = sizeof (struct multiboot_tag);
+> -      ptrorig += ALIGN_UP (tag->size, MULTIBOOT_TAG_ALIGN)
+> -	/ sizeof (grub_properly_aligned_t);
+> +      {
+> +	struct multiboot_tag *tag = (struct multiboot_tag *) ptrorig;
+> +	tag->type = MULTIBOOT_TAG_TYPE_EFI_BS;
+> +	tag->size = sizeof (struct multiboot_tag);
+> +	ptrorig += ALIGN_UP (tag->size, MULTIBOOT_TAG_ALIGN)
+> +	  / sizeof (grub_properly_aligned_t);
+> +      }
+> +
+> +#ifdef __i386__
+> +      {
+> +	struct multiboot_tag_efi32_ih *tag = (struct multiboot_tag_efi32_ih *) ptrorig;
+> +	tag->type = MULTIBOOT_TAG_TYPE_EFI32_IH;
+> +	tag->size = sizeof (struct multiboot_tag_efi32_ih);
+> +	tag->pointer = (grub_addr_t) grub_efi_image_handle;
+> +	ptrorig += ALIGN_UP (tag->size, MULTIBOOT_TAG_ALIGN)
+> +	  / sizeof (grub_properly_aligned_t);
+> +      }
+> +#endif
+> +
+> +#ifdef __x86_64__
+> +      {
+> +	struct multiboot_tag_efi64_ih *tag = (struct multiboot_tag_efi64_ih *) ptrorig;
+> +	tag->type = MULTIBOOT_TAG_TYPE_EFI64_IH;
+> +	tag->size = sizeof (struct multiboot_tag_efi64_ih);
+> +	tag->pointer = (grub_addr_t) grub_efi_image_handle;
+> +	ptrorig += ALIGN_UP (tag->size, MULTIBOOT_TAG_ALIGN)
+> +	  / sizeof (grub_properly_aligned_t);
+> +      }
+> +#endif
+>      }
+>  #endif
+>  
+> diff --git a/include/multiboot2.h b/include/multiboot2.h
+> index 46e7b71..f5bebe1 100644
+> --- a/include/multiboot2.h
+> +++ b/include/multiboot2.h
+> @@ -60,6 +60,8 @@
+>  #define MULTIBOOT_TAG_TYPE_NETWORK           16
+>  #define MULTIBOOT_TAG_TYPE_EFI_MMAP          17
+>  #define MULTIBOOT_TAG_TYPE_EFI_BS            18
+> +#define MULTIBOOT_TAG_TYPE_EFI32_IH          19
+> +#define MULTIBOOT_TAG_TYPE_EFI64_IH          20
+>  
+>  #define MULTIBOOT_HEADER_TAG_END  0
+>  #define MULTIBOOT_HEADER_TAG_INFORMATION_REQUEST  1
+> @@ -371,6 +373,20 @@ struct multiboot_tag_efi_mmap
+>    multiboot_uint8_t efi_mmap[0];
+>  }; 
+>  
+> +struct multiboot_tag_efi32_ih
+> +{
+> +  multiboot_uint32_t type;
+> +  multiboot_uint32_t size;
+> +  multiboot_uint32_t pointer;
+> +};
+> +
+> +struct multiboot_tag_efi64_ih
+> +{
+> +  multiboot_uint32_t type;
+> +  multiboot_uint32_t size;
+> +  multiboot_uint64_t pointer;
+> +};
+> +
+>  #endif /* ! ASM_FILE */
+>  
+>  #endif /* ! MULTIBOOT_HEADER */
+> -- 
+> 1.7.10.4
+> 
 
