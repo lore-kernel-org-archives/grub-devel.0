@@ -1,61 +1,65 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1afsjv-00016y-G5
-	for mharc-grub-devel@gnu.org; Tue, 15 Mar 2016 13:26:39 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:54060)
+	id 1afsvU-0003ta-Lv
+	for mharc-grub-devel@gnu.org; Tue, 15 Mar 2016 13:38:36 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:58456)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1afsjr-00014z-GN
-	for grub-devel@gnu.org; Tue, 15 Mar 2016 13:26:37 -0400
+	(envelope-from <phcoder@gmail.com>) id 1afsvS-0003qJ-Mu
+	for grub-devel@gnu.org; Tue, 15 Mar 2016 13:38:35 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1afsjq-0000ms-1v
-	for grub-devel@gnu.org; Tue, 15 Mar 2016 13:26:35 -0400
-Received: from mail-wm0-x22e.google.com ([2a00:1450:400c:c09::22e]:35199)
+	(envelope-from <phcoder@gmail.com>) id 1afsvR-00057V-VY
+	for grub-devel@gnu.org; Tue, 15 Mar 2016 13:38:34 -0400
+Received: from mail-wm0-x232.google.com ([2a00:1450:400c:c09::232]:38612)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1afsjp-0000mT-JT
-	for grub-devel@gnu.org; Tue, 15 Mar 2016 13:26:33 -0400
-Received: by mail-wm0-x22e.google.com with SMTP id l68so159688117wml.0
-	for <grub-devel@gnu.org>; Tue, 15 Mar 2016 10:26:33 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1afsvR-00057P-Nw
+	for grub-devel@gnu.org; Tue, 15 Mar 2016 13:38:33 -0400
+Received: by mail-wm0-x232.google.com with SMTP id l68so37408578wml.1
+	for <grub-devel@gnu.org>; Tue, 15 Mar 2016 10:38:33 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:references:in-reply-to:from:date:message-id:subject:to
-	:cc; bh=iWI0t4Pb4gGm3vN5EnljfReN2ifIMJcjTAcVkWlS3/8=;
-	b=Mub9gq4CGUTvCO+J8rleKLCQ0ZvOeiY9cVon2UPGgSyR44T53a4vP4Q8krJDPF3Gjd
-	XiqRLr9GmzETy9C3RRwGSC/nHz5UqUga/z1x4C6gMYTNt/09uL47nAruMO328+0024WI
-	0oD8E9zy/Va794xutJQJwQP3B0LlNX8aeh2CSwfk4lASmc3d1M58T3u0C99fHyf35cz4
-	tfohKkW4Zc6AkEZwWWKzyxfdrEz2TzUCeArIKVsL/rFAVCVqUKPyPnzWAmsA+O64E3Cq
-	fmzssV4/6B6BhMQDKb1gxXEGxxL1oFXujQ5frZ67G6ol1L+MUv8l0B3Gf4uwxieDmN2/
-	9OKQ==
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:cc; bh=tYKJQtvvETj10F5RU7HXkMjt64PB0kR8z4pPvtP/HHg=;
+	b=KDqTM3Y82miLWAcpMAGH27ZtmLawFlR0G0iOQq8yAwortLj8pbY9jHTIit1Vq4NVBo
+	7g2ABzgI1zJplw3bLL1EtTN+wxEeOSwyELp7I9pCkuwp2KTnbh6blMXJ4MA5IPg2l9f6
+	4z5pfa6jc0+IlzJ7e1CdjDGhZGPXSCBh7b/nZGlvipQjybwa9MhhvYLOIeRwJLyb5bF+
+	xCNiZYtmx0qenhjCQCoQKrzA9taIsZeuDFOBTOlUNlpKnWiUE/6ugysjKnLTbbw4C7o8
+	KxlSN+QoabP2Tw3WTInSg+Ak5ro9xnsViyFtvY2tG8hQ452djuv7OYW5HcUbj6KsV4AH
+	fOQw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20130820;
-	h=x-gm-message-state:mime-version:references:in-reply-to:from:date
-	:message-id:subject:to:cc;
-	bh=iWI0t4Pb4gGm3vN5EnljfReN2ifIMJcjTAcVkWlS3/8=;
-	b=gT2fYHeaS7OJfM/0qI1dG3Y0ndfuZXh3jTqemSkgA2CVOV2IarnCn4h42uYY2b8Q9D
-	uC2kK5+VFKwB7JibBEBTdQz7xr3HeuciBVHySiV1Dq0tGC1JtMVANKkkdhS8LuGxyw6d
-	0W6B4DjbsRh9yRAV1rOr3fKR16xPR7xZPLdyUUr6iqkihaf+u9JyX7GGq3qL+BLEow6P
-	x51AMqlX2fwGooO20hrvnWc+R8HqhZ1UGxxelsVeNEcw3q2NK9mZGKgEVZJ5KE3Gjf8N
-	qxfgpZlFmD+WgqrEiwPR0qWchkav4ZT2JWCojcPNSm7HDa4NMUtvjrKLTvRFy5SE2V3K
-	XDAA==
-X-Gm-Message-State: AD7BkJL0Km2KXfhIyQyl3QfnUvenW1nK0ru3IwsI5DwVUWOoUUnHQ1eSR7jKSdCv6szCsasH68ba9aEAhkkrOg==
-X-Received: by 10.194.249.42 with SMTP id yr10mr31471941wjc.12.1458062792639; 
-	Tue, 15 Mar 2016 10:26:32 -0700 (PDT)
+	h=x-gm-message-state:mime-version:in-reply-to:references:date
+	:message-id:subject:from:to:cc;
+	bh=tYKJQtvvETj10F5RU7HXkMjt64PB0kR8z4pPvtP/HHg=;
+	b=e27dcsTkyV4ELa0eNK1LPt2PCCppR/cltX83M2wpVjFdd6QZKSOWI06EsWUPrlF/i3
+	8Y6vIt5YkP/NVKFXg2ZkBXwfrqyI32hrDTfhrwGutCDEHeWiJceGhxIvbwPKXcXeb0dh
+	ZzZI1N9bX/46MEjbgvPB2n0lDUo+5Tm4d+cLasx7EFvb5kq/KjLrhC7/Fckz0zvW7gNP
+	vZHhpoGVUL7rfFBRo2KcHPRx/EKUJzi35C78I2zYbYhaeToM4dq0ktVkCAcMmwJPWwTx
+	CTMKSuqdVGJ/Q05nj4BqnHAfPqfKpw+rJBeleTuftHRk3Va6HczXDjzODpGrLu14RD6n
+	oq7w==
+X-Gm-Message-State: AD7BkJI/A8wmGa+EFkJvvLpKtXKA0+wl2gNj2XiRfu/Vc+jKl00+MJvsBy1DA+RKKCBN3RG63KxOV2Em9cxo2w==
 MIME-Version: 1.0
-References: <1457713715-31708-1-git-send-email-jbacik@fb.com>
-	<CAEaD8JN_vuGx6oz8+5Mch-GvXw4tTPYTU2zz9mhdZ1CZhnQ5Dw@mail.gmail.com>
-	<56E30AD0.80702@fb.com>
-	<CAEaD8JOncu5WPNgCxOqAQ0zjcUpYMy8Y5nfjos65V3DfBJRJjw@mail.gmail.com>
-	<56E32BEB.5050002@fb.com>
-	<CAEaD8JP0Xmpc4Aj_fk4_+DW45ov2Vj6g5KQaoe+QHbNffTMatw@mail.gmail.com>
-	<56E3BEC2.3040200@gmail.com>
-In-Reply-To: <56E3BEC2.3040200@gmail.com>
+X-Received: by 10.194.249.42 with SMTP id yr10mr31524209wjc.12.1458063513003; 
+	Tue, 15 Mar 2016 10:38:33 -0700 (PDT)
+Received: by 10.28.22.211 with HTTP; Tue, 15 Mar 2016 10:38:32 -0700 (PDT)
+In-Reply-To: <20160314151701.GF2619@codeblueprint.co.uk>
+References: <20160304200641.GC27106@redhat.com> <56DA9AE8.3010006@gmail.com>
+	<20160307190016.GA13163@redhat.com>
+	<CAEaD8JOWrxf3pytScdZdzcrF1sLR4Fu1VVKgJd5ct3zDg3V4fw@mail.gmail.com>
+	<56DDE5B0.6080002@gmail.com>
+	<CAEaD8JPuZq1Qqh43ZxOQa-gsY3fQkd_vpU4N_cDCU4BEBLPbHg@mail.gmail.com>
+	<56DDEB3D.4010505@gmail.com> <20160307211958.GF13163@redhat.com>
+	<20160307214259.GE27675@codeblueprint.co.uk>
+	<CAEaD8JMvDEgq_fOCWPXZVNcyemgt=XUHsH3LGupLykdKk2QN+A@mail.gmail.com>
+	<20160314151701.GF2619@codeblueprint.co.uk>
+Date: Tue, 15 Mar 2016 10:38:32 -0700
+Message-ID: <CAEaD8JODouzNSXqC2Wiq2ngMzaVS==AnAmj5+SCaBAzvf5S69w@mail.gmail.com>
+Subject: Re: Bugs and tasks for 2.02[~rc1]
 From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Tue, 15 Mar 2016 17:26:22 +0000
-Message-ID: <CAEaD8JOUdNVr6n6hRAobhHUmHAEb++55ux=2uUgg70T51QJG2Q@mail.gmail.com>
-Subject: Re: [PATCH 1/3] push/pop errno in initrd read file path
-To: The development of GNU GRUB <grub-devel@gnu.org>,
-	Josef Bacik <jbacik@fb.com>
-Content-Type: multipart/alternative; boundary=001a11c28706d0ccad052e19b229
+To: Matt Fleming <matt@codeblueprint.co.uk>
+Content-Type: text/plain; charset=UTF-8
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2a00:1450:400c:c09::22e
-Cc: "kernel-team@fb.com" <kernel-team@fb.com>
+X-Received-From: 2a00:1450:400c:c09::232
+Cc: Andrei Borzenkov <arvidjaar@gmail.com>,
+	The development of GRUB 2 <grub-devel@gnu.org>,
+	Colin Watson <cjwatson@debian.org>
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -68,233 +72,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 15 Mar 2016 17:26:37 -0000
+X-List-Received-Date: Tue, 15 Mar 2016 17:38:35 -0000
 
---001a11c28706d0ccad052e19b229
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Can somebody prepare a patch for this minimally changing current linux.c?
 
-Le Fri, Mar 11, 2016 =C3=A0 11:01 PM, Andrei Borzenkov <arvidjaar@gmail.com=
-> a
-=C3=A9crit :
+On Mon, Mar 14, 2016 at 8:17 AM, Matt Fleming <matt@codeblueprint.co.uk> wrote:
+> On Fri, 11 Mar, at 04:51:52PM, Vladimir 'phcoder' Serbinenko wrote:
+>>
+>> I'm ok with switching to EFI entry point for EFI platforms if plain 32-bit
+>> entry point stays available for platforms like coreboot. Can we agree on
+>> this?
+>
+> Yes, the legacy 32-bit entry points won't be going anywhere. They will
+> still be available.
 
-> 12.03.2016 01:00, Vladimir 'phcoder' Serbinenko =D0=BF=D0=B8=D1=88=D0=B5=
-=D1=82:
-> > On Friday, March 11, 2016, Josef Bacik <jbacik@fb.com> wrote:
-> >
-> >> On 03/11/2016 02:34 PM, Vladimir 'phcoder' Serbinenko wrote:
-> >>
-> >>>
-> >>>
-> >>> Le ven. 11 mars 2016 19:13, Josef Bacik <jbacik@fb.com
-> >>> <mailto:jbacik@fb.com>> a =C3=A9crit :
-> >>>
-> >>>     On 03/11/2016 12:23 PM, Vladimir 'phcoder' Serbinenko wrote:
-> >>>      >
-> >>>      >
-> >>>      > On Friday, March 11, 2016, Josef Bacik <jbacik@fb.com
-> >>>     <mailto:jbacik@fb.com>
-> >>>      > <mailto:jbacik@fb.com <mailto:jbacik@fb.com>>> wrote:
-> >>>      >
-> >>>      >     If you try to load an initrd from http and it errors out w=
-e
-> >>> will
-> >>>      >     free the initrd
-> >>>      >     context but continue on because net_tcp_socket_close() wil=
-l
-> >>> reset
-> >>>      >     the grub_errno
-> >>>      >     as will grub_initrd_close().  So we'll lose the errno and
-> >>> return
-> >>>      >     GRUB_ERR_NONE
-> >>>      >     instead of the original error.  Add push/pulls to the
-> >>> appropriate
-> >>>      >     places so we
-> >>>      >     don't lose our errno.  Thanks,
-> >>>      >
-> >>>      > Close functions shouldn't do this. Can you fix them instead?
-> Also
-> >>>     please
-> >>>      > add [2.02] to the subjectwhen appropriate, like in this case.
-> >>>      >
-> >>>
-> >>>     So do we not want close functions to do grub_error() at all?  See=
-ms
-> >>> like
-> >>>     there may be some cases where we want to know there was an error
-> >>> closing
-> >>>     a tcp socket or the initrd?  Maybe not, just want to make sure
-> before
-> >>> I
-> >>>     go make these two functions void.
-> >>>
-> >>> How can a failure occur in close routines? What can we do with the
-> >>> failure anyway?
-> >>>
->
-> It is not about problems in close routines themselves, but we call them
-> to cleanup and lose errors that caused us to clean up.
->
-> Yes, and if we don't put the logic to preserve errors in the close
-functions, we'll have to repeat this code at every call site which is
-error-prone and is code duplication.
 
-> >>
-> >> So sending the FIN packet for the tcp close was failing for example.  =
-I
-> >> don't think we can do anything really, I just don't like doing a patch=
- 4
-> >> times, so I want to make sure turning these close functions into void'=
-s
-> is
-> >> ok.  Thanks,
-> >>
-> >> I prefer void close functions.  Give it another day and if nobody
-> objects
-> > by then, then it's fine for everyone.
-> >
->
-> May be I miss something obvious here - which close functions do you
-> mean? grub_net_tcp_close() is void already, like is grub_initrd_close.
-> So what exactly do you suggest to change?
->
-I suggest to make them preserve grub_errno properly.
 
->
-> The problem is that we lose error indication from upper level protocols
-> or preceding code every time we close file or socket due to previous erro=
-r.
->
-Yes, and we need to change close routines, to preserve grub_errno
-
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->
-
---001a11c28706d0ccad052e19b229
-Content-Type: text/html; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"ltr"><br><br><div class=3D"gmail_quote"><div dir=3D"ltr">Le=C2=
-=A0Fri, Mar 11, 2016 =C3=A0=C2=A011:01 PM, Andrei Borzenkov &lt;<a href=3D"=
-mailto:arvidjaar@gmail.com">arvidjaar@gmail.com</a>&gt; a =C3=A9crit=C2=A0:=
-<br></div><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;bord=
-er-left:1px #ccc solid;padding-left:1ex">12.03.2016 01:00, Vladimir &#39;ph=
-coder&#39; Serbinenko =D0=BF=D0=B8=D1=88=D0=B5=D1=82:<br>
-&gt; On Friday, March 11, 2016, Josef Bacik &lt;<a href=3D"mailto:jbacik@fb=
-.com" target=3D"_blank">jbacik@fb.com</a>&gt; wrote:<br>
-&gt;<br>
-&gt;&gt; On 03/11/2016 02:34 PM, Vladimir &#39;phcoder&#39; Serbinenko wrot=
-e:<br>
-&gt;&gt;<br>
-&gt;&gt;&gt;<br>
-&gt;&gt;&gt;<br>
-&gt;&gt;&gt; Le ven. 11 mars 2016 19:13, Josef Bacik &lt;<a href=3D"mailto:=
-jbacik@fb.com" target=3D"_blank">jbacik@fb.com</a><br>
-&gt;&gt;&gt; &lt;mailto:<a href=3D"mailto:jbacik@fb.com" target=3D"_blank">=
-jbacik@fb.com</a>&gt;&gt; a =C3=A9crit :<br>
-&gt;&gt;&gt;<br>
-&gt;&gt;&gt;=C2=A0 =C2=A0 =C2=A0On 03/11/2016 12:23 PM, Vladimir &#39;phcod=
-er&#39; Serbinenko wrote:<br>
-&gt;&gt;&gt;=C2=A0 =C2=A0 =C2=A0 &gt;<br>
-&gt;&gt;&gt;=C2=A0 =C2=A0 =C2=A0 &gt;<br>
-&gt;&gt;&gt;=C2=A0 =C2=A0 =C2=A0 &gt; On Friday, March 11, 2016, Josef Baci=
-k &lt;<a href=3D"mailto:jbacik@fb.com" target=3D"_blank">jbacik@fb.com</a><=
-br>
-&gt;&gt;&gt;=C2=A0 =C2=A0 =C2=A0&lt;mailto:<a href=3D"mailto:jbacik@fb.com"=
- target=3D"_blank">jbacik@fb.com</a>&gt;<br>
-&gt;&gt;&gt;=C2=A0 =C2=A0 =C2=A0 &gt; &lt;mailto:<a href=3D"mailto:jbacik@f=
-b.com" target=3D"_blank">jbacik@fb.com</a> &lt;mailto:<a href=3D"mailto:jba=
-cik@fb.com" target=3D"_blank">jbacik@fb.com</a>&gt;&gt;&gt; wrote:<br>
-&gt;&gt;&gt;=C2=A0 =C2=A0 =C2=A0 &gt;<br>
-&gt;&gt;&gt;=C2=A0 =C2=A0 =C2=A0 &gt;=C2=A0 =C2=A0 =C2=A0If you try to load=
- an initrd from http and it errors out we<br>
-&gt;&gt;&gt; will<br>
-&gt;&gt;&gt;=C2=A0 =C2=A0 =C2=A0 &gt;=C2=A0 =C2=A0 =C2=A0free the initrd<br=
->
-&gt;&gt;&gt;=C2=A0 =C2=A0 =C2=A0 &gt;=C2=A0 =C2=A0 =C2=A0context but contin=
-ue on because net_tcp_socket_close() will<br>
-&gt;&gt;&gt; reset<br>
-&gt;&gt;&gt;=C2=A0 =C2=A0 =C2=A0 &gt;=C2=A0 =C2=A0 =C2=A0the grub_errno<br>
-&gt;&gt;&gt;=C2=A0 =C2=A0 =C2=A0 &gt;=C2=A0 =C2=A0 =C2=A0as will grub_initr=
-d_close().=C2=A0 So we&#39;ll lose the errno and<br>
-&gt;&gt;&gt; return<br>
-&gt;&gt;&gt;=C2=A0 =C2=A0 =C2=A0 &gt;=C2=A0 =C2=A0 =C2=A0GRUB_ERR_NONE<br>
-&gt;&gt;&gt;=C2=A0 =C2=A0 =C2=A0 &gt;=C2=A0 =C2=A0 =C2=A0instead of the ori=
-ginal error.=C2=A0 Add push/pulls to the<br>
-&gt;&gt;&gt; appropriate<br>
-&gt;&gt;&gt;=C2=A0 =C2=A0 =C2=A0 &gt;=C2=A0 =C2=A0 =C2=A0places so we<br>
-&gt;&gt;&gt;=C2=A0 =C2=A0 =C2=A0 &gt;=C2=A0 =C2=A0 =C2=A0don&#39;t lose our=
- errno.=C2=A0 Thanks,<br>
-&gt;&gt;&gt;=C2=A0 =C2=A0 =C2=A0 &gt;<br>
-&gt;&gt;&gt;=C2=A0 =C2=A0 =C2=A0 &gt; Close functions shouldn&#39;t do this=
-. Can you fix them instead? Also<br>
-&gt;&gt;&gt;=C2=A0 =C2=A0 =C2=A0please<br>
-&gt;&gt;&gt;=C2=A0 =C2=A0 =C2=A0 &gt; add [2.02] to the subjectwhen appropr=
-iate, like in this case.<br>
-&gt;&gt;&gt;=C2=A0 =C2=A0 =C2=A0 &gt;<br>
-&gt;&gt;&gt;<br>
-&gt;&gt;&gt;=C2=A0 =C2=A0 =C2=A0So do we not want close functions to do gru=
-b_error() at all?=C2=A0 Seems<br>
-&gt;&gt;&gt; like<br>
-&gt;&gt;&gt;=C2=A0 =C2=A0 =C2=A0there may be some cases where we want to kn=
-ow there was an error<br>
-&gt;&gt;&gt; closing<br>
-&gt;&gt;&gt;=C2=A0 =C2=A0 =C2=A0a tcp socket or the initrd?=C2=A0 Maybe not=
-, just want to make sure before<br>
-&gt;&gt;&gt; I<br>
-&gt;&gt;&gt;=C2=A0 =C2=A0 =C2=A0go make these two functions void.<br>
-&gt;&gt;&gt;<br>
-&gt;&gt;&gt; How can a failure occur in close routines? What can we do with=
- the<br>
-&gt;&gt;&gt; failure anyway?<br>
-&gt;&gt;&gt;<br>
-<br>
-It is not about problems in close routines themselves, but we call them<br>
-to cleanup and lose errors that caused us to clean up.<br>
-<br></blockquote><div>Yes, and if we don&#39;t put the logic to preserve er=
-rors in the close functions, we&#39;ll have to repeat this code at every ca=
-ll site which is error-prone and is code duplication.=C2=A0</div><blockquot=
-e class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc sol=
-id;padding-left:1ex">
-&gt;&gt;<br>
-&gt;&gt; So sending the FIN packet for the tcp close was failing for exampl=
-e.=C2=A0 I<br>
-&gt;&gt; don&#39;t think we can do anything really, I just don&#39;t like d=
-oing a patch 4<br>
-&gt;&gt; times, so I want to make sure turning these close functions into v=
-oid&#39;s is<br>
-&gt;&gt; ok.=C2=A0 Thanks,<br>
-&gt;&gt;<br>
-&gt;&gt; I prefer void close functions.=C2=A0 Give it another day and if no=
-body objects<br>
-&gt; by then, then it&#39;s fine for everyone.<br>
-&gt;<br>
-<br>
-May be I miss something obvious here - which close functions do you<br>
-mean? grub_net_tcp_close() is void already, like is grub_initrd_close.<br>
-So what exactly do you suggest to change?<br></blockquote><div>I suggest to=
- make them preserve grub_errno properly.=C2=A0</div><blockquote class=3D"gm=
-ail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-le=
-ft:1ex">
-<br>
-The problem is that we lose error indication from upper level protocols<br>
-or preceding code every time we close file or socket due to previous error.=
-<br></blockquote><div>Yes, and we need to change close routines, to preserv=
-e grub_errno=C2=A0</div><blockquote class=3D"gmail_quote" style=3D"margin:0=
- 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">
-<br>
-_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank">Grub-devel@gnu.org<=
-/a><br>
-<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
-rrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/grub-devel</=
-a><br>
-</blockquote></div></div>
-
---001a11c28706d0ccad052e19b229--
+-- 
+Regards
+Vladimir 'phcoder' Serbinenko
 
