@@ -1,48 +1,48 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1afyZ6-0008H3-OS
-	for mharc-grub-devel@gnu.org; Tue, 15 Mar 2016 19:39:52 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:50664)
+	id 1afyg8-0002zz-12
+	for mharc-grub-devel@gnu.org; Tue, 15 Mar 2016 19:47:08 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:54416)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <konrad@char.us.oracle.com>) id 1afyZ3-0008Fb-G0
-	for grub-devel@gnu.org; Tue, 15 Mar 2016 19:39:50 -0400
+	(envelope-from <konrad@char.us.oracle.com>) id 1afyg5-0002zZ-U0
+	for grub-devel@gnu.org; Tue, 15 Mar 2016 19:47:07 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <konrad@char.us.oracle.com>) id 1afyYy-0004XF-FG
-	for grub-devel@gnu.org; Tue, 15 Mar 2016 19:39:49 -0400
-Received: from userp1040.oracle.com ([156.151.31.81]:27760)
+	(envelope-from <konrad@char.us.oracle.com>) id 1afyg0-0008LB-Sr
+	for grub-devel@gnu.org; Tue, 15 Mar 2016 19:47:05 -0400
+Received: from userp1040.oracle.com ([156.151.31.81]:30136)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <konrad@char.us.oracle.com>) id 1afyYy-0004Wo-6z
-	for grub-devel@gnu.org; Tue, 15 Mar 2016 19:39:44 -0400
-Received: from userv0022.oracle.com (userv0022.oracle.com [156.151.31.74])
+	(envelope-from <konrad@char.us.oracle.com>) id 1afyg0-0008Ke-LK
+	for grub-devel@gnu.org; Tue, 15 Mar 2016 19:47:00 -0400
+Received: from userv0021.oracle.com (userv0021.oracle.com [156.151.31.71])
 	by userp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
-	ESMTP id u2FNdWSt026821
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Tue, 15 Mar 2016 23:39:32 GMT
-Received: from aserv0121.oracle.com (aserv0121.oracle.com [141.146.126.235])
-	by userv0022.oracle.com (8.14.4/8.13.8) with ESMTP id u2FNdV0V031551
+	ESMTP id u2FNko2N000557
+	(version=TLSv1 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK);
+	Tue, 15 Mar 2016 23:46:50 GMT
+Received: from aserv0122.oracle.com (aserv0122.oracle.com [141.146.126.236])
+	by userv0021.oracle.com (8.13.8/8.13.8) with ESMTP id u2FNknK9017921
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=FAIL);
-	Tue, 15 Mar 2016 23:39:31 GMT
-Received: from abhmp0010.oracle.com (abhmp0010.oracle.com [141.146.116.16])
-	by aserv0121.oracle.com (8.13.8/8.13.8) with ESMTP id u2FNdUk9011381;
-	Tue, 15 Mar 2016 23:39:30 GMT
+	Tue, 15 Mar 2016 23:46:49 GMT
+Received: from abhmp0002.oracle.com (abhmp0002.oracle.com [141.146.116.8])
+	by aserv0122.oracle.com (8.13.8/8.13.8) with ESMTP id u2FNkm78028307;
+	Tue, 15 Mar 2016 23:46:49 GMT
 Received: from char.us.oracle.com (/10.137.176.158)
 	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Tue, 15 Mar 2016 16:39:30 -0700
+	with ESMTP ; Tue, 15 Mar 2016 16:46:48 -0700
 Received: by char.us.oracle.com (Postfix, from userid 1000)
-	id 845496A00B7; Tue, 15 Mar 2016 19:39:28 -0400 (EDT)
-Date: Tue, 15 Mar 2016 19:39:28 -0400
+	id CCD586A00B7; Tue, 15 Mar 2016 19:46:46 -0400 (EDT)
+Date: Tue, 15 Mar 2016 19:46:46 -0400
 From: Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>
 To: Daniel Kiper <daniel.kiper@oracle.com>
-Subject: Re: [GRUB2 PATCH v4 2/4] multiboot2: Add tags used to pass
-	ImageHandle to loaded image
-Message-ID: <20160315233928.GD29495@char.us.oracle.com>
+Subject: Re: [GRUB2 PATCH v4 3/4 - FOR REVIEW ONLY] multiboot2: Do not pass
+	memory maps to image if EFI boot services are enabled
+Message-ID: <20160315234646.GE29495@char.us.oracle.com>
 References: <1458055562-24950-1-git-send-email-daniel.kiper@oracle.com>
-	<1458055562-24950-3-git-send-email-daniel.kiper@oracle.com>
+	<1458055562-24950-4-git-send-email-daniel.kiper@oracle.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <1458055562-24950-3-git-send-email-daniel.kiper@oracle.com>
+In-Reply-To: <1458055562-24950-4-git-send-email-daniel.kiper@oracle.com>
 User-Agent: Mutt/1.5.24 (2015-08-30)
-X-Source-IP: userv0022.oracle.com [156.151.31.74]
+X-Source-IP: userv0021.oracle.com [156.151.31.71]
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
 X-Received-From: 156.151.31.81
 Cc: jgross@suse.com, grub-devel@gnu.org, eric.snowberg@oracle.com,
@@ -65,140 +65,116 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 15 Mar 2016 23:39:50 -0000
+X-List-Received-Date: Tue, 15 Mar 2016 23:47:07 -0000
 
-On Tue, Mar 15, 2016 at 04:25:59PM +0100, Daniel Kiper wrote:
-> Add tags used to pass ImageHandle to loaded image if requested.
-> It is used by at least ExitBootServices() function.
+On Tue, Mar 15, 2016 at 04:26:00PM +0100, Daniel Kiper wrote:
+> Do not pass memory maps to image if it asked for EFI boot services.
+
+.. I would change this sentence a bit.
+
+If image requested EFI boot services then skip multiboot2 memory maps.
+
+> Main reason for not providing maps is because they will likely be
+> invalid. We do a few allocations after filling them, e.g. for relocator
+> needs. Usually we do not care as we would already finish boot services.
+
+s/would already finish/would have finished/ ?
+
+> If we keep boot services then it is easier to not provide maps. However,
+
+s/easier/safer?/
+
+> if image needs memory maps and they are not provided by bootloader then
+> it should get them itself just before ExitBootServices() call.
+
+s/them// ?
+
+That is making an assumption that the user of Multiboot2 + EFI will
+do this. Which is OK since only Xen is using it.. but is this
+inline with the spec? Can you ignore not providing this information?
+
+
+That aside - why not sync the multiboot memory map with what
+the EFI one will be? Or is it too to complex to move the memory map
+creation to a later phase of the bootup?
+
+Wish there was some multboot memory map flag indicating 'STALE-CHECK-EFI'..
+
+
 > 
 > Signed-off-by: Daniel Kiper <daniel.kiper@oracle.com>
-
-Reviewed-by: Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>
+> Reviewed-by: Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>
 > ---
-> v4 - suggestions/fixes:
->    - reduce number of #ifdefs in grub_multiboot_get_mbi_size()
->      (suggested by Vladimir 'phcoder' Serbinenko).
-> 
 > v3 - suggestions/fixes:
->    - mbi EFI related stuff size calculation
->      should depend on target architecture
->      (suggested by Konrad Rzeszutek Wilk),
->    - use plain type instead of pointer
->      dereference as sizeof() argument
->      (suggested by Konrad Rzeszutek Wilk),
 >    - improve commit message
->      (suggested by Konrad Rzeszutek Wilk).
+>      (suggested by Konrad Rzeszutek Wilk and Vladimir 'phcoder' Serbinenko).
 > ---
->  grub-core/loader/multiboot_mbi2.c |   42 ++++++++++++++++++++++++++++++-------
->  include/multiboot2.h              |   16 ++++++++++++++
->  2 files changed, 51 insertions(+), 7 deletions(-)
+>  grub-core/loader/multiboot_mbi2.c |   17 ++++++++---------
+>  1 file changed, 8 insertions(+), 9 deletions(-)
 > 
 > diff --git a/grub-core/loader/multiboot_mbi2.c b/grub-core/loader/multiboot_mbi2.c
-> index a3dca90..6c04402 100644
+> index 6c04402..ad1553b 100644
 > --- a/grub-core/loader/multiboot_mbi2.c
 > +++ b/grub-core/loader/multiboot_mbi2.c
-> @@ -172,6 +172,8 @@ grub_multiboot_load (grub_file_t file, const char *filename)
->  	      case MULTIBOOT_TAG_TYPE_NETWORK:
->  	      case MULTIBOOT_TAG_TYPE_EFI_MMAP:
->  	      case MULTIBOOT_TAG_TYPE_EFI_BS:
-> +	      case MULTIBOOT_TAG_TYPE_EFI32_IH:
-> +	      case MULTIBOOT_TAG_TYPE_EFI64_IH:
->  		break;
->  
->  	      default:
-> @@ -407,13 +409,15 @@ grub_multiboot_get_mbi_size (void)
->  		 + grub_get_multiboot_mmap_count ()
->  		 * sizeof (struct multiboot_mmap_entry)), MULTIBOOT_TAG_ALIGN)
->      + ALIGN_UP (sizeof (struct multiboot_tag_framebuffer), MULTIBOOT_TAG_ALIGN)
-> -    + ALIGN_UP (sizeof (struct multiboot_tag_efi32), MULTIBOOT_TAG_ALIGN)
-> -    + ALIGN_UP (sizeof (struct multiboot_tag_efi64), MULTIBOOT_TAG_ALIGN)
->      + ALIGN_UP (sizeof (struct multiboot_tag_old_acpi)
->  		+ sizeof (struct grub_acpi_rsdp_v10), MULTIBOOT_TAG_ALIGN)
->      + acpiv2_size ()
->      + net_size ()
+> @@ -390,7 +390,7 @@ static grub_size_t
+>  grub_multiboot_get_mbi_size (void)
+>  {
 >  #ifdef GRUB_MACHINE_EFI
-> +    + ALIGN_UP (sizeof (struct multiboot_tag_efi32), MULTIBOOT_TAG_ALIGN)
-> +    + ALIGN_UP (sizeof (struct multiboot_tag_efi32_ih), MULTIBOOT_TAG_ALIGN)
-> +    + ALIGN_UP (sizeof (struct multiboot_tag_efi64), MULTIBOOT_TAG_ALIGN)
-> +    + ALIGN_UP (sizeof (struct multiboot_tag_efi64_ih), MULTIBOOT_TAG_ALIGN)
->      + ALIGN_UP (sizeof (struct multiboot_tag_efi_mmap)
->  		+ efi_mmap_size, MULTIBOOT_TAG_ALIGN)
+> -  if (!efi_mmap_size)
+> +  if (!keep_bs && !efi_mmap_size)
+>      find_efi_mmap_size ();    
 >  #endif
-> @@ -907,11 +911,35 @@ grub_multiboot_make_mbi (grub_uint32_t *target)
+>    return 2 * sizeof (grub_uint32_t) + sizeof (struct multiboot_tag)
+> @@ -755,6 +755,7 @@ grub_multiboot_make_mbi (grub_uint32_t *target)
+>        }
+>    }
+>  
+> +  if (!keep_bs)
+>      {
+>        struct multiboot_tag_mmap *tag = (struct multiboot_tag_mmap *) ptrorig;
+>        grub_fill_multiboot_mmap (tag);
+> @@ -776,6 +777,7 @@ grub_multiboot_make_mbi (grub_uint32_t *target)
+>        / sizeof (grub_properly_aligned_t);
+>    }
+>  
+> +  if (!keep_bs)
+>      {
+>        struct multiboot_tag_basic_meminfo *tag
+>  	= (struct multiboot_tag_basic_meminfo *) ptrorig;
+> @@ -886,21 +888,17 @@ grub_multiboot_make_mbi (grub_uint32_t *target)
+>      grub_efi_uintn_t efi_desc_size;
+>      grub_efi_uint32_t efi_desc_version;
+>  
+> +    if (!keep_bs)
+> +      {
+>  	tag->type = MULTIBOOT_TAG_TYPE_EFI_MMAP;
+>  	tag->size = sizeof (*tag) + efi_mmap_size;
+>  
+> -    if (!keep_bs)
+>  	err = grub_efi_finish_boot_services (&efi_mmap_size, tag->efi_mmap, NULL,
+>  					     &efi_desc_size, &efi_desc_version);
+> -    else
+> -      {
+> -	if (grub_efi_get_memory_map (&efi_mmap_size, (void *) tag->efi_mmap,
+> -				     NULL,
+> -				     &efi_desc_size, &efi_desc_version) <= 0)
+> -	  err = grub_error (GRUB_ERR_IO, "couldn't retrieve memory map");
+> -      }
+> +
+>  	if (err)
+>  	  return err;
+> +
+>  	tag->descr_size = efi_desc_size;
+>  	tag->descr_vers = efi_desc_version;
+>  	tag->size = sizeof (*tag) + efi_mmap_size;
+> @@ -908,6 +906,7 @@ grub_multiboot_make_mbi (grub_uint32_t *target)
+>  	ptrorig += ALIGN_UP (tag->size, MULTIBOOT_TAG_ALIGN)
+>  	  / sizeof (grub_properly_aligned_t);
+>        }
+> +  }
 >  
 >    if (keep_bs)
 >      {
-> -      struct multiboot_tag *tag = (struct multiboot_tag *) ptrorig;
-> -      tag->type = MULTIBOOT_TAG_TYPE_EFI_BS;
-> -      tag->size = sizeof (struct multiboot_tag);
-> -      ptrorig += ALIGN_UP (tag->size, MULTIBOOT_TAG_ALIGN)
-> -	/ sizeof (grub_properly_aligned_t);
-> +      {
-> +	struct multiboot_tag *tag = (struct multiboot_tag *) ptrorig;
-> +	tag->type = MULTIBOOT_TAG_TYPE_EFI_BS;
-> +	tag->size = sizeof (struct multiboot_tag);
-> +	ptrorig += ALIGN_UP (tag->size, MULTIBOOT_TAG_ALIGN)
-> +	  / sizeof (grub_properly_aligned_t);
-> +      }
-> +
-> +#ifdef __i386__
-> +      {
-> +	struct multiboot_tag_efi32_ih *tag = (struct multiboot_tag_efi32_ih *) ptrorig;
-> +	tag->type = MULTIBOOT_TAG_TYPE_EFI32_IH;
-> +	tag->size = sizeof (struct multiboot_tag_efi32_ih);
-> +	tag->pointer = (grub_addr_t) grub_efi_image_handle;
-> +	ptrorig += ALIGN_UP (tag->size, MULTIBOOT_TAG_ALIGN)
-> +	  / sizeof (grub_properly_aligned_t);
-> +      }
-> +#endif
-> +
-> +#ifdef __x86_64__
-> +      {
-> +	struct multiboot_tag_efi64_ih *tag = (struct multiboot_tag_efi64_ih *) ptrorig;
-> +	tag->type = MULTIBOOT_TAG_TYPE_EFI64_IH;
-> +	tag->size = sizeof (struct multiboot_tag_efi64_ih);
-> +	tag->pointer = (grub_addr_t) grub_efi_image_handle;
-> +	ptrorig += ALIGN_UP (tag->size, MULTIBOOT_TAG_ALIGN)
-> +	  / sizeof (grub_properly_aligned_t);
-> +      }
-> +#endif
->      }
->  #endif
->  
-> diff --git a/include/multiboot2.h b/include/multiboot2.h
-> index 46e7b71..f5bebe1 100644
-> --- a/include/multiboot2.h
-> +++ b/include/multiboot2.h
-> @@ -60,6 +60,8 @@
->  #define MULTIBOOT_TAG_TYPE_NETWORK           16
->  #define MULTIBOOT_TAG_TYPE_EFI_MMAP          17
->  #define MULTIBOOT_TAG_TYPE_EFI_BS            18
-> +#define MULTIBOOT_TAG_TYPE_EFI32_IH          19
-> +#define MULTIBOOT_TAG_TYPE_EFI64_IH          20
->  
->  #define MULTIBOOT_HEADER_TAG_END  0
->  #define MULTIBOOT_HEADER_TAG_INFORMATION_REQUEST  1
-> @@ -371,6 +373,20 @@ struct multiboot_tag_efi_mmap
->    multiboot_uint8_t efi_mmap[0];
->  }; 
->  
-> +struct multiboot_tag_efi32_ih
-> +{
-> +  multiboot_uint32_t type;
-> +  multiboot_uint32_t size;
-> +  multiboot_uint32_t pointer;
-> +};
-> +
-> +struct multiboot_tag_efi64_ih
-> +{
-> +  multiboot_uint32_t type;
-> +  multiboot_uint32_t size;
-> +  multiboot_uint64_t pointer;
-> +};
-> +
->  #endif /* ! ASM_FILE */
->  
->  #endif /* ! MULTIBOOT_HEADER */
 > -- 
 > 1.7.10.4
 > 
