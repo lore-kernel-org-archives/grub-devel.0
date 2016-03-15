@@ -1,80 +1,51 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1afZw7-0007WA-HW
-	for mharc-grub-devel@gnu.org; Mon, 14 Mar 2016 17:21:59 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:39595)
+	id 1afqrw-00053o-7H
+	for mharc-grub-devel@gnu.org; Tue, 15 Mar 2016 11:26:48 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:39548)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <aluft@lifesize.com>) id 1afZw5-0007Vf-1x
-	for grub-devel@gnu.org; Mon, 14 Mar 2016 17:21:57 -0400
+	(envelope-from <daniel.kiper@oracle.com>) id 1afqrr-0004vz-W4
+	for grub-devel@gnu.org; Tue, 15 Mar 2016 11:26:46 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <aluft@lifesize.com>) id 1afZw0-0003ea-2p
-	for grub-devel@gnu.org; Mon, 14 Mar 2016 17:21:56 -0400
-Received: from mail-bn1bn0107.outbound.protection.outlook.com
-	([157.56.110.107]:37426
-	helo=na01-bn1-obe.outbound.protection.outlook.com)
+	(envelope-from <daniel.kiper@oracle.com>) id 1afqro-0006LU-FU
+	for grub-devel@gnu.org; Tue, 15 Mar 2016 11:26:43 -0400
+Received: from userp1040.oracle.com ([156.151.31.81]:30226)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <aluft@lifesize.com>) id 1afZvz-0003eV-Or
-	for grub-devel@gnu.org; Mon, 14 Mar 2016 17:21:52 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lifesize.onmicrosoft.com; s=selector1-lifesize-com;
-	h=From:To:Date:Subject:Message-ID:Content-Type:MIME-Version;
-	bh=h7RLVtrE9EHbId9pY844y5cilLJq4FZPYW7d+w2vL7M=;
-	b=C7BJ0qTdqf5GKcydiuOCZG9uhlJfwv3I6Vkk6Z7eo1DpWSzTs42o0sIAS4i+ldn1iWJK3HtCD/eMNEMLtlavJINA6AVnABVA5XGbdVpAN3GpCtOMaog65wr0XqsLoMIRb1j3MRaHDT1uTQbarSymHIGMU3KARLAbboN/mPMQ1UE=
-Received: from BLUPR15MB0420.namprd15.prod.outlook.com (10.163.214.153) by
-	BLUPR15MB0417.namprd15.prod.outlook.com (10.163.214.150) with Microsoft
-	SMTP Server (TLS) id 15.1.434.16; Mon, 14 Mar 2016 21:21:50 +0000
-Received: from BLUPR15MB0420.namprd15.prod.outlook.com ([10.163.214.153]) by
-	BLUPR15MB0420.namprd15.prod.outlook.com ([10.163.214.153]) with mapi id
-	15.01.0434.016; Mon, 14 Mar 2016 21:21:49 +0000
-From: Aaron Luft <aluft@lifesize.com>
-To: Andrei Borzenkov <arvidjaar@gmail.com>
-Subject: Re: 2.02-beta3 remove attempt to free stack space and initialize
-	variable before possible use
-Thread-Topic: 2.02-beta3 remove attempt to free stack space and initialize
-	variable before possible use
-Thread-Index: AQHRff7+EFuxryTmn06QAz0q9/xVMJ9ZM8GAgAA/S4A=
-Date: Mon, 14 Mar 2016 21:21:49 +0000
-Message-ID: <90AB4A90-8A7B-429C-9EA7-B6E337A492EA@lifesize.com>
-References: <37E3C737-047D-4F32-9A09-CC2F154C45DF@lifesize.com>
-	<56E6F655.8090207@gmail.com>
-In-Reply-To: <56E6F655.8090207@gmail.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: yes
-X-MS-TNEF-Correlator: 
-authentication-results: gmail.com; dkim=none (message not signed)
-	header.d=none; gmail.com;
-	dmarc=none action=none header.from=lifesize.com; 
-x-ms-exchange-messagesentrepresentingtype: 1
-x-originating-ip: [73.209.56.21]
-x-ms-office365-filtering-correlation-id: c085d30b-8daf-491d-6994-08d34c4ea7fd
-x-microsoft-exchange-diagnostics: 1; BLUPR15MB0417;
-	5:FFCPjfgLRJiUOmFoGNRpQi0IiDBKi33Cd1dvvLlSSdfU6fwdpzMoEx5qIX7F5Niwg4vVZYuKHITML5Mug0i2bUzqcJLBjKRfs0i3QHF/kdr6zsKnnk+4UJYJnm4K3fC70JM1cC5pja6enCzvdZjruQ==;
-	24:1zDwMkTYhVCeMnZQXAZciC8xbCJVaBoLQ/tCOt0nh1OYFQwFHRkp7PYiIS3b3sGM1iqnXBX5/Ps6EaONMUVMotFRPt5acw1BFBg8pifTrNk=
-x-microsoft-antispam: UriScan:;BCL:0;PCL:0;RULEID:;SRVR:BLUPR15MB0417;
-x-microsoft-antispam-prvs: <BLUPR15MB041717DEE337EB240E77DBCDDC880@BLUPR15MB0417.namprd15.prod.outlook.com>
-x-exchange-antispam-report-test: UriScan:;
-x-exchange-antispam-report-cfa-test: BCL:0; PCL:0;
-	RULEID:(102415293)(102615271)(601004)(2401047)(8121501046)(5005006)(10201501046)(3002001);
-	SRVR:BLUPR15MB0417; BCL:0; PCL:0; RULEID:; SRVR:BLUPR15MB0417; 
-x-forefront-prvs: 0881A7A935
-x-forefront-antispam-report: SFV:NSPM;
-	SFS:(10019020)(6009001)(24454002)(377454003)(2906002)(5008740100001)(76176999)(92566002)(4326007)(54356999)(81166005)(50986999)(99936001)(110136002)(82746002)(19580395003)(19580405001)(189998001)(5890100001)(86362001)(1096002)(1220700001)(3660700001)(6116002)(3280700002)(3846002)(102836003)(106116001)(586003)(1411001)(99286002)(2950100001)(2900100001)(122556002)(10400500002)(36756003)(83716003)(33656002)(5002640100001)(77096005)(87936001)(66066001)(104396002);
-	DIR:OUT; SFP:1102; SCL:1; SRVR:BLUPR15MB0417;
-	H:BLUPR15MB0420.namprd15.prod.outlook.com; FPR:; SPF:None;
-	MLV:sfv; LANG:en; 
-spamdiagnosticoutput: 1:23
-spamdiagnosticmetadata: NSPM
-Content-Type: multipart/mixed;
-	boundary="_002_90AB4A908A7B429C9EA7B6E337A492EAlifesizecom_"
-MIME-Version: 1.0
-X-OriginatorOrg: lifesize.com
-X-MS-Exchange-CrossTenant-originalarrivaltime: 14 Mar 2016 21:21:49.6434 (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 1d8e6215-577d-492c-9fe9-b3c9e7d65fdd
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BLUPR15MB0417
-X-detected-operating-system: by eggs.gnu.org: Windows 7 or 8
-X-Received-From: 157.56.110.107
-Cc: "grub-devel@gnu.org" <grub-devel@gnu.org>
+	(envelope-from <daniel.kiper@oracle.com>) id 1afqro-0006LJ-4d
+	for grub-devel@gnu.org; Tue, 15 Mar 2016 11:26:40 -0400
+Received: from aserv0022.oracle.com (aserv0022.oracle.com [141.146.126.234])
+	by userp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
+	ESMTP id u2FFQSvU026705
+	(version=TLSv1 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK);
+	Tue, 15 Mar 2016 15:26:30 GMT
+Received: from aserv0121.oracle.com (aserv0121.oracle.com [141.146.126.235])
+	by aserv0022.oracle.com (8.13.8/8.13.8) with ESMTP id u2FFQSFY000836
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=FAIL);
+	Tue, 15 Mar 2016 15:26:28 GMT
+Received: from abhmp0019.oracle.com (abhmp0019.oracle.com [141.146.116.25])
+	by aserv0121.oracle.com (8.13.8/8.13.8) with ESMTP id u2FFQRSS013412;
+	Tue, 15 Mar 2016 15:26:28 GMT
+Received: from olila.local.net-space.pl (/10.175.228.51)
+	by default (Oracle Beehive Gateway v4.0)
+	with ESMTP ; Tue, 15 Mar 2016 08:26:27 -0700
+From: Daniel Kiper <daniel.kiper@oracle.com>
+To: xen-devel@lists.xenproject.org, grub-devel@gnu.org
+Subject: [GRUB2 PATCH v4 1/4] i386/relocator: Add grub_relocator64_efi
+	relocator
+Date: Tue, 15 Mar 2016 16:25:58 +0100
+Message-Id: <1458055562-24950-2-git-send-email-daniel.kiper@oracle.com>
+X-Mailer: git-send-email 1.7.10.4
+In-Reply-To: <1458055562-24950-1-git-send-email-daniel.kiper@oracle.com>
+References: <1458055562-24950-1-git-send-email-daniel.kiper@oracle.com>
+X-Source-IP: aserv0022.oracle.com [141.146.126.234]
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
+X-Received-From: 156.151.31.81
+Cc: jgross@suse.com, eric.snowberg@oracle.com, arvidjaar@gmail.com,
+	andrew.cooper3@citrix.com, stefano.stabellini@eu.citrix.com,
+	cardoe@cardoe.com, pgnet.dev@gmail.com, roy.franz@linaro.org,
+	ning.sun@intel.com, david.vrabel@citrix.com, jbeulich@suse.com,
+	phcoder@gmail.com, qiaowei.ren@intel.com,
+	richard.l.maliszewski@intel.com, gang.wei@intel.com,
+	fu.wei@linaro.org, seth.goldberg@oracle.com
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -87,82 +58,368 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 14 Mar 2016 21:21:58 -0000
+X-List-Received-Date: Tue, 15 Mar 2016 15:26:46 -0000
 
---_002_90AB4A908A7B429C9EA7B6E337A492EAlifesizecom_
-Content-Type: text/plain; charset="us-ascii"
-Content-ID: <1D1460D0D28C0444927D6C368D289CC7@namprd15.prod.outlook.com>
-Content-Transfer-Encoding: quoted-printable
+Add grub_relocator64_efi relocator. It will be used on EFI 64-bit platforms
+when multiboot2 compatible image requests MULTIBOOT_TAG_TYPE_EFI_BS. Relocator
+will set lower parts of %rax and %rbx accordingly to multiboot2 specification.
+On the other hand processor mode, just before jumping into loaded image, will
+be set accordingly to Unified Extensible Firmware Interface Specification,
+Version 2.4 Errata B, section 2.3.4, x64 Platforms, boot services. This way
+loaded image will be able to use EFI boot services without any issues.
 
+Signed-off-by: Daniel Kiper <daniel.kiper@oracle.com>
+---
+v4 - suggestions/fixes:
+   - move EFI platform specific C code to separate file
+     (suggested by Vladimir 'phcoder' Serbinenko),
+   - add some comments
+     (suggested by Vladimir 'phcoder' Serbinenko).
 
-> On Mar 14, 2016, at 1:35 PM, Andrei Borzenkov <arvidjaar@gmail.com> wrote=
-:
-> Yes, this is one correct. Please resend as attached patch generated by
-> "git format-patch" with suitable commit message. Do not expand tabs when
-> editing.
->=20
-Ok, attaching the patch to this mail.
+v3 - suggestions/fixes:
+   - reuse grub-core/lib/i386/relocator64.S code
+     instead of creating separate assembly file
+     (suggested by Vladimir 'phcoder' Serbinenko),
+   - grub_multiboot_boot() cleanup
+     (suggested by Vladimir 'phcoder' Serbinenko),
+   - reuse multiboot_header_tag_entry_address struct instead
+     of creating new one for EFI 64-bit entry point
+     (suggested by Vladimir 'phcoder' Serbinenko).
+---
+ grub-core/Makefile.core.def          |    1 +
+ grub-core/lib/i386/relocator64.S     |   11 +++++
+ grub-core/lib/x86_64/efi/relocator.c |   76 ++++++++++++++++++++++++++++++++++
+ grub-core/loader/multiboot.c         |   51 ++++++++++++++++++++---
+ grub-core/loader/multiboot_mbi2.c    |   19 +++++++--
+ include/grub/i386/multiboot.h        |   11 +++++
+ include/grub/i386/relocator.h        |   21 ++++++++++
+ include/multiboot2.h                 |    1 +
+ 8 files changed, 182 insertions(+), 9 deletions(-)
+ create mode 100644 grub-core/lib/x86_64/efi/relocator.c
 
->=20
-> Well ... it cannot really reach code where mdnobj is used if
-> grub_zfs_getmdnobj() fails but static analyzer may not know it.
->=20
-> How do you compile it? I cannot reproduce it using gcc 5.3.1 nor did it
-> fail previously. Do you use non-standard compiler flags?
+diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
+index 58b4208..21ad0dd 100644
+--- a/grub-core/Makefile.core.def
++++ b/grub-core/Makefile.core.def
+@@ -1531,6 +1531,7 @@ module = {
+   i386_xen = lib/i386/xen/relocator.S;
+   x86_64_xen = lib/x86_64/xen/relocator.S;
+   xen = lib/i386/relocator_common_c.c;
++  x86_64_efi = lib/x86_64/efi/relocator.c;
+ 
+   extra_dist = lib/i386/relocator_common.S;
+   extra_dist = kern/powerpc/cache_flush.S;
+diff --git a/grub-core/lib/i386/relocator64.S b/grub-core/lib/i386/relocator64.S
+index e4648d8..75725cf 100644
+--- a/grub-core/lib/i386/relocator64.S
++++ b/grub-core/lib/i386/relocator64.S
+@@ -73,6 +73,14 @@ VARIABLE(grub_relocator64_rsp)
+ 
+ 	movq	%rax, %rsp
+ 
++	/*
++	 * Here is grub_relocator64_efi_start() entry point.
++	 * Following code is shared between grub_relocator64_efi_start()
++	 * and grub_relocator64_start().
++	 *
++	 * Think twice before changing anything below!!!
++	 */
++VARIABLE(grub_relocator64_efi_start)
+ 	/* mov imm64, %rax */
+ 	.byte 	0x48
+ 	.byte	0xb8
+@@ -120,6 +128,9 @@ LOCAL(jump_addr):
+ VARIABLE(grub_relocator64_rip)
+ 	.quad	0
+ 
++	/* Here grub_relocator64_efi_start() ends. Ufff... */
++VARIABLE(grub_relocator64_efi_end)
++
+ #ifndef __x86_64__
+ 	.p2align	4
+ LOCAL(gdt):
+diff --git a/grub-core/lib/x86_64/efi/relocator.c b/grub-core/lib/x86_64/efi/relocator.c
+new file mode 100644
+index 0000000..c93d061
+--- /dev/null
++++ b/grub-core/lib/x86_64/efi/relocator.c
+@@ -0,0 +1,76 @@
++/*
++ *  GRUB  --  GRand Unified Bootloader
++ *  Copyright (C) 2009  Free Software Foundation, Inc.
++ *  Copyright (C) 2016  Oracle and/or its affiliates. All rights reserved.
++ *
++ *  GRUB is free software: you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published by
++ *  the Free Software Foundation, either version 3 of the License, or
++ *  (at your option) any later version.
++ *
++ *  GRUB is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ *  GNU General Public License for more details.
++ *
++ *  You should have received a copy of the GNU General Public License
++ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
++ */
++
++#include <grub/mm.h>
++#include <grub/misc.h>
++
++#include <grub/types.h>
++#include <grub/err.h>
++
++#include <grub/i386/relocator.h>
++#include <grub/relocator_private.h>
++
++extern grub_uint64_t grub_relocator64_rax;
++extern grub_uint64_t grub_relocator64_rbx;
++extern grub_uint64_t grub_relocator64_rcx;
++extern grub_uint64_t grub_relocator64_rdx;
++extern grub_uint64_t grub_relocator64_rip;
++extern grub_uint64_t grub_relocator64_rsi;
++
++extern grub_uint8_t grub_relocator64_efi_start;
++extern grub_uint8_t grub_relocator64_efi_end;
++
++#define RELOCATOR_SIZEOF(x)	(&grub_relocator##x##_end - &grub_relocator##x##_start)
++
++grub_err_t
++grub_relocator64_efi_boot (struct grub_relocator *rel,
++			   struct grub_relocator64_efi_state state)
++{
++  grub_err_t err;
++  void *relst;
++  grub_relocator_chunk_t ch;
++
++  err = grub_relocator_alloc_chunk_align (rel, &ch, 0,
++					  0x40000000 - RELOCATOR_SIZEOF (64_efi),
++					  RELOCATOR_SIZEOF (64_efi), 16,
++					  GRUB_RELOCATOR_PREFERENCE_NONE, 1);
++  if (err)
++    return err;
++
++  /* Do not touch %rsp! It points to EFI created stack. */
++  grub_relocator64_rax = state.rax;
++  grub_relocator64_rbx = state.rbx;
++  grub_relocator64_rcx = state.rcx;
++  grub_relocator64_rdx = state.rdx;
++  grub_relocator64_rip = state.rip;
++  grub_relocator64_rsi = state.rsi;
++
++  grub_memmove (get_virtual_current_address (ch), &grub_relocator64_efi_start,
++		RELOCATOR_SIZEOF (64_efi));
++
++  err = grub_relocator_prepare_relocs (rel, get_physical_target_address (ch),
++				       &relst, NULL);
++  if (err)
++    return err;
++
++  ((void (*) (void)) relst) ();
++
++  /* Not reached.  */
++  return GRUB_ERR_NONE;
++}
+diff --git a/grub-core/loader/multiboot.c b/grub-core/loader/multiboot.c
+index 73aa0aa..18038fd 100644
+--- a/grub-core/loader/multiboot.c
++++ b/grub-core/loader/multiboot.c
+@@ -118,6 +118,48 @@ grub_multiboot_set_video_mode (void)
+   return err;
+ }
+ 
++#ifdef GRUB_MACHINE_EFI
++#ifdef __x86_64__
++#define grub_relocator_efi_boot		grub_relocator64_efi_boot
++#define grub_relocator_efi_state	grub_relocator64_efi_state
++#endif
++#endif
++
++#ifdef grub_relocator_efi_boot
++static void
++efi_boot (struct grub_relocator *rel,
++	  grub_uint32_t target)
++{
++  struct grub_relocator_efi_state state_efi = MULTIBOOT_EFI_INITIAL_STATE;
++
++  state_efi.MULTIBOOT_EFI_ENTRY_REGISTER = grub_multiboot_payload_eip;
++  state_efi.MULTIBOOT_EFI_MBI_REGISTER = target;
++
++  grub_relocator_efi_boot (rel, state_efi);
++}
++#else
++#define grub_efi_is_finished	1
++static void
++efi_boot (struct grub_relocator *rel __attribute__ ((unused)),
++	  grub_uint32_t target __attribute__ ((unused)))
++{
++}
++#endif
++
++#if defined (__i386__) || defined (__x86_64__)
++static void
++normal_boot (struct grub_relocator *rel, struct grub_relocator32_state state)
++{
++  grub_relocator32_boot (rel, state, 0);
++}
++#else
++static void
++normal_boot (struct grub_relocator *rel, struct grub_relocator32_state state)
++{
++  grub_relocator32_boot (rel, state);
++}
++#endif
++
+ static grub_err_t
+ grub_multiboot_boot (void)
+ {
+@@ -131,11 +173,10 @@ grub_multiboot_boot (void)
+   if (err)
+     return err;
+ 
+-#if defined (__i386__) || defined (__x86_64__)
+-  grub_relocator32_boot (grub_multiboot_relocator, state, 0);
+-#else
+-  grub_relocator32_boot (grub_multiboot_relocator, state);
+-#endif
++  if (grub_efi_is_finished)
++    normal_boot (grub_multiboot_relocator, state);
++  else
++    efi_boot (grub_multiboot_relocator, state.MULTIBOOT_MBI_REGISTER);
+ 
+   /* Not reached.  */
+   return GRUB_ERR_NONE;
+diff --git a/grub-core/loader/multiboot_mbi2.c b/grub-core/loader/multiboot_mbi2.c
+index f147d67..a3dca90 100644
+--- a/grub-core/loader/multiboot_mbi2.c
++++ b/grub-core/loader/multiboot_mbi2.c
+@@ -107,8 +107,8 @@ grub_multiboot_load (grub_file_t file, const char *filename)
+   grub_err_t err;
+   struct multiboot_header_tag *tag;
+   struct multiboot_header_tag_address *addr_tag = NULL;
+-  int entry_specified = 0;
+-  grub_addr_t entry = 0;
++  int entry_specified = 0, efi_entry_specified = 0;
++  grub_addr_t entry = 0, efi_entry = 0;
+   grub_uint32_t console_required = 0;
+   struct multiboot_header_tag_framebuffer *fbtag = NULL;
+   int accepted_consoles = GRUB_MULTIBOOT_CONSOLE_EGA_TEXT;
+@@ -192,6 +192,13 @@ grub_multiboot_load (grub_file_t file, const char *filename)
+ 	entry = ((struct multiboot_header_tag_entry_address *) tag)->entry_addr;
+ 	break;
+ 
++      case MULTIBOOT_HEADER_TAG_ENTRY_ADDRESS_EFI64:
++#if defined (GRUB_MACHINE_EFI) && defined (__x86_64__)
++	efi_entry_specified = 1;
++	efi_entry = ((struct multiboot_header_tag_entry_address *) tag)->entry_addr;
++#endif
++	break;
++
+       case MULTIBOOT_HEADER_TAG_CONSOLE_FLAGS:
+ 	if (!(((struct multiboot_header_tag_console_flags *) tag)->console_flags
+ 	    & MULTIBOOT_CONSOLE_FLAGS_EGA_TEXT_SUPPORTED))
+@@ -211,7 +218,9 @@ grub_multiboot_load (grub_file_t file, const char *filename)
+ 	break;
+ 
+       case MULTIBOOT_HEADER_TAG_EFI_BS:
++#ifdef GRUB_MACHINE_EFI
+ 	keep_bs = 1;
++#endif
+ 	break;
+ 
+       default:
+@@ -224,7 +233,7 @@ grub_multiboot_load (grub_file_t file, const char *filename)
+ 	break;
+       }
+ 
+-  if (addr_tag && !entry_specified)
++  if (addr_tag && !entry_specified && !(keep_bs && efi_entry_specified))
+     {
+       grub_free (buffer);
+       return grub_error (GRUB_ERR_UNKNOWN_OS,
+@@ -287,7 +296,9 @@ grub_multiboot_load (grub_file_t file, const char *filename)
+ 	}
+     }
+ 
+-  if (entry_specified)
++  if (keep_bs && efi_entry_specified)
++    grub_multiboot_payload_eip = efi_entry;
++  else if (entry_specified)
+     grub_multiboot_payload_eip = entry;
+ 
+   if (fbtag)
+diff --git a/include/grub/i386/multiboot.h b/include/grub/i386/multiboot.h
+index a1b9488..807a1de 100644
+--- a/include/grub/i386/multiboot.h
++++ b/include/grub/i386/multiboot.h
+@@ -30,6 +30,17 @@
+ #define MULTIBOOT_MBI_REGISTER ebx
+ #define MULTIBOOT_ARCHITECTURE_CURRENT MULTIBOOT_ARCHITECTURE_I386
+ 
++#ifdef GRUB_MACHINE_EFI
++#ifdef __x86_64__
++#define MULTIBOOT_EFI_INITIAL_STATE  { .rax = MULTIBOOT_BOOTLOADER_MAGIC,	\
++    .rcx = 0,									\
++    .rdx = 0,									\
++      }
++#define MULTIBOOT_EFI_ENTRY_REGISTER rip
++#define MULTIBOOT_EFI_MBI_REGISTER rbx
++#endif
++#endif
++
+ #define MULTIBOOT_ELF32_MACHINE EM_386
+ #define MULTIBOOT_ELF64_MACHINE EM_X86_64
+ 
+diff --git a/include/grub/i386/relocator.h b/include/grub/i386/relocator.h
+index 5f89a7e..2a56c3b 100644
+--- a/include/grub/i386/relocator.h
++++ b/include/grub/i386/relocator.h
+@@ -65,6 +65,20 @@ struct grub_relocator64_state
+   grub_addr_t cr3;
+ };
+ 
++#ifdef GRUB_MACHINE_EFI
++#ifdef __x86_64__
++struct grub_relocator64_efi_state
++{
++  grub_uint64_t rax;
++  grub_uint64_t rbx;
++  grub_uint64_t rcx;
++  grub_uint64_t rdx;
++  grub_uint64_t rip;
++  grub_uint64_t rsi;
++};
++#endif
++#endif
++
+ grub_err_t grub_relocator16_boot (struct grub_relocator *rel,
+ 				  struct grub_relocator16_state state);
+ 
+@@ -76,4 +90,11 @@ grub_err_t grub_relocator64_boot (struct grub_relocator *rel,
+ 				  struct grub_relocator64_state state,
+ 				  grub_addr_t min_addr, grub_addr_t max_addr);
+ 
++#ifdef GRUB_MACHINE_EFI
++#ifdef __x86_64__
++grub_err_t grub_relocator64_efi_boot (struct grub_relocator *rel,
++				      struct grub_relocator64_efi_state state);
++#endif
++#endif
++
+ #endif /* ! GRUB_RELOCATOR_CPU_HEADER */
+diff --git a/include/multiboot2.h b/include/multiboot2.h
+index 8b8c156..46e7b71 100644
+--- a/include/multiboot2.h
++++ b/include/multiboot2.h
+@@ -69,6 +69,7 @@
+ #define MULTIBOOT_HEADER_TAG_FRAMEBUFFER  5
+ #define MULTIBOOT_HEADER_TAG_MODULE_ALIGN  6
+ #define MULTIBOOT_HEADER_TAG_EFI_BS  7
++#define MULTIBOOT_HEADER_TAG_ENTRY_ADDRESS_EFI64  9
+ 
+ #define MULTIBOOT_ARCHITECTURE_I386  0
+ #define MULTIBOOT_ARCHITECTURE_MIPS32  4
+-- 
+1.7.10.4
 
-Yes, non-standard command line.
-I found an extra -Wall that the standard build doesn't have.
-
-Appreciate your comments and time,
-Aaron
-
-
---_002_90AB4A908A7B429C9EA7B6E337A492EAlifesizecom_
-Content-Type: application/octet-stream;
-	name="grub-dont-free-stack-plus-one.patch"
-Content-Description: grub-dont-free-stack-plus-one.patch
-Content-Disposition: attachment;
-	filename="grub-dont-free-stack-plus-one.patch"; size=1943;
-	creation-date="Mon, 14 Mar 2016 21:21:49 GMT";
-	modification-date="Mon, 14 Mar 2016 21:21:49 GMT"
-Content-ID: <7FAAAE5B0D8A0C4283721E4A6C8C6FEF@namprd15.prod.outlook.com>
-Content-Transfer-Encoding: base64
-
-RnJvbSBmZjdkYzI1NTBmMjg5ZjBlYWQzZTRlZTZhNzQwMDNiZTdjOTgxNTJmIE1vbiBTZXAgMTcg
-MDA6MDA6MDAgMjAwMQpGcm9tOiBBYXJvbiBMdWZ0IDxhbHVmdEBsaWZlc2l6ZS5jb20+CkRhdGU6
-IE1vbiwgMTQgTWFyIDIwMTYgMTY6NDg6MzMgLTA0MDAKU3ViamVjdDogW1BBVENIIDEvMl0gUmVt
-b3ZlIHRoZSB2YXJpYWJsZSBvbGRuYW1lIHdoaWNoIGlzIGF0dGVtcHRpbmcgdG8gZnJlZQogc3Rh
-Y2sgc3BhY2UuCgotLS0KIGdydWItY29yZS9mcy9pc285NjYwLmMgfCA4ICsrLS0tLS0tCiAxIGZp
-bGUgY2hhbmdlZCwgMiBpbnNlcnRpb25zKCspLCA2IGRlbGV0aW9ucygtKQoKZGlmZiAtLWdpdCBh
-L2dydWItY29yZS9mcy9pc285NjYwLmMgYi9ncnViLWNvcmUvZnMvaXNvOTY2MC5jCmluZGV4IDY3
-YTY3Y2YuLmM5YzgzNzQgMTAwNjQ0Ci0tLSBhL2dydWItY29yZS9mcy9pc285NjYwLmMKKysrIGIv
-Z3J1Yi1jb3JlL2ZzL2lzbzk2NjAuYwpAQCAtNzUwLDE5ICs3NTAsMTUgQEAgZ3J1Yl9pc285NjYw
-X2l0ZXJhdGVfZGlyIChncnViX2ZzaGVscF9ub2RlX3QgZGlyLAogCiAgICAgICAgIGlmIChkaXIt
-PmRhdGEtPmpvbGlldCAmJiAhY3R4LmZpbGVuYW1lKQogICAgICAgICAgIHsKLSAgICAgICAgICAg
-IGNoYXIgKm9sZG5hbWUsICpzZW1pY29sb247CisgICAgICAgICAgICBjaGFyICpzZW1pY29sb247
-CiAKLSAgICAgICAgICAgIG9sZG5hbWUgPSBuYW1lOwogICAgICAgICAgICAgY3R4LmZpbGVuYW1l
-ID0gZ3J1Yl9pc285NjYwX2NvbnZlcnRfc3RyaW5nCi0gICAgICAgICAgICAgICAgICAoKGdydWJf
-dWludDhfdCAqKSBvbGRuYW1lLCBkaXJlbnQubmFtZWxlbiA+PiAxKTsKKyAgICAgICAgICAgICAg
-ICAgICgoZ3J1Yl91aW50OF90ICopIG5hbWUsIGRpcmVudC5uYW1lbGVuID4+IDEpOwogCiAJICAg
-IHNlbWljb2xvbiA9IGdydWJfc3RycmNociAoY3R4LmZpbGVuYW1lLCAnOycpOwogCSAgICBpZiAo
-c2VtaWNvbG9uKQogCSAgICAgICpzZW1pY29sb24gPSAnXDAnOwogCi0gICAgICAgICAgICBpZiAo
-Y3R4LmZpbGVuYW1lX2FsbG9jKQotICAgICAgICAgICAgICBncnViX2ZyZWUgKG9sZG5hbWUpOwot
-CiAgICAgICAgICAgICBjdHguZmlsZW5hbWVfYWxsb2MgPSAxOwogICAgICAgICAgIH0KIAotLSAK
-Mi41LjAKCgpGcm9tIGM1MGY0MTY3YzU5YWRlZmQzMGE2MTc5ZmM5NjdmZWNmMzNjN2E4OTUgTW9u
-IFNlcCAxNyAwMDowMDowMCAyMDAxCkZyb206IEFhcm9uIEx1ZnQgPGFsdWZ0QGxpZmVzaXplLmNv
-bT4KRGF0ZTogTW9uLCAxNCBNYXIgMjAxNiAxNjo0ODo1NiAtMDQwMApTdWJqZWN0OiBbUEFUQ0gg
-Mi8yXSBJbml0aWFsaXplIHRoZSB2YWx1ZSBvZiBtZG5vYmogdG8gc2lsZW5jZSB0aGUgY29tcGls
-ZXIKIHdhcm5pbmcKCi0tLQogZ3J1Yi1jb3JlL2ZzL3pmcy96ZnNpbmZvLmMgfCAyICstCiAxIGZp
-bGUgY2hhbmdlZCwgMSBpbnNlcnRpb24oKyksIDEgZGVsZXRpb24oLSkKCmRpZmYgLS1naXQgYS9n
-cnViLWNvcmUvZnMvemZzL3pmc2luZm8uYyBiL2dydWItY29yZS9mcy96ZnMvemZzaW5mby5jCmlu
-ZGV4IGM4YTI4YWMuLjkyNmY5NjYgMTAwNjQ0Ci0tLSBhL2dydWItY29yZS9mcy96ZnMvemZzaW5m
-by5jCisrKyBiL2dydWItY29yZS9mcy96ZnMvemZzaW5mby5jCkBAIC0zNTIsNyArMzUyLDcgQEAg
-Z3J1Yl9jbWRfemZzX2Jvb3RmcyAoZ3J1Yl9jb21tYW5kX3QgY21kIF9fYXR0cmlidXRlX18gKCh1
-bnVzZWQpKSwgaW50IGFyZ2MsCiAgIGNoYXIgKmZzbmFtZTsKICAgY2hhciAqYm9vdGZzOwogICBj
-aGFyICpwb29sbmFtZTsKLSAgZ3J1Yl91aW50NjRfdCBtZG5vYmo7CisgIGdydWJfdWludDY0X3Qg
-bWRub2JqID0gMDsKIAogICBpZiAoYXJnYyA8IDEpCiAgICAgcmV0dXJuIGdydWJfZXJyb3IgKEdS
-VUJfRVJSX0JBRF9BUkdVTUVOVCwgTl8oIm9uZSBhcmd1bWVudCBleHBlY3RlZCIpKTsKLS0gCjIu
-NS4wCgo=
-
---_002_90AB4A908A7B429C9EA7B6E337A492EAlifesizecom_--
 
