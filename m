@@ -1,55 +1,67 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ag9Wl-0002W4-25
-	for mharc-grub-devel@gnu.org; Wed, 16 Mar 2016 07:22:11 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:48186)
+	id 1agAhk-0005cx-NS
+	for mharc-grub-devel@gnu.org; Wed, 16 Mar 2016 08:37:36 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:40539)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1ag9Wi-0002R8-2C
-	for grub-devel@gnu.org; Wed, 16 Mar 2016 07:22:09 -0400
+	(envelope-from <nikunj@linux.vnet.ibm.com>) id 1ag9CT-0004fd-Hb
+	for grub-devel@gnu.org; Wed, 16 Mar 2016 07:01:14 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1ag9Wh-0005Vg-6Q
-	for grub-devel@gnu.org; Wed, 16 Mar 2016 07:22:08 -0400
-Received: from mail-io0-x233.google.com ([2607:f8b0:4001:c06::233]:35504)
+	(envelope-from <nikunj@linux.vnet.ibm.com>) id 1ag9CQ-0006Xg-RP
+	for grub-devel@gnu.org; Wed, 16 Mar 2016 07:01:13 -0400
+Received: from e23smtp09.au.ibm.com ([202.81.31.142]:32828)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1ag9Wh-0005VU-2S
-	for grub-devel@gnu.org; Wed, 16 Mar 2016 07:22:07 -0400
-Received: by mail-io0-x233.google.com with SMTP id g203so55074148iof.2
-	for <grub-devel@gnu.org>; Wed, 16 Mar 2016 04:22:05 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to; 
-	bh=nJhKjiTfMVbYBnj2l/N16PP7ics9WP8EOcwWt8c/3Vs=;
-	b=U/9H5SqdgnC4YB4lucjyMyvWvQIG4SvqRRIefk/++yFgsfNDauVBcNy69ag+IqpMbY
-	wchmarGqqM7JkforedggkjdL+N+DjQHL7aBhkDciHd4BVsUn5Up/FvGGT/XLe7SvM8HX
-	cHCQ51SihlZNR5K2j8aUfpN/lQveywVfaM5LXWBZY3xx9sHnxbgJyfdcUAzm7TThI4Me
-	d5EUmFTtnw30KidRfpXBnfZpqR6Fmvc37u2VeJzFNACD7Nlk8dcmbtvibF2OMJ00auXz
-	wvXFIpbWIwoX1Yzu/W5eNWDRm0ElevAsbfFnyouLnHjwCT0yRvlFBrbLBXxZMvFEVyLs
-	jcAA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20130820;
-	h=x-gm-message-state:mime-version:in-reply-to:references:date
-	:message-id:subject:from:to;
-	bh=nJhKjiTfMVbYBnj2l/N16PP7ics9WP8EOcwWt8c/3Vs=;
-	b=Po4jP7KiWUDW+15dc6zpj3uLSOSJp5bIApGUSERKCJfD9nMboTtLWxPkFdVXMZOroG
-	SaeZsWGSOe0dE6f8+PS/D0UVY/tDHudyWtKI8FLLOWTvEPT5UysxtMi2kw3I+SFps3BP
-	ks8kPXi2IbJoz50sxrog9WcIttspT1ccqorWx1rzWlhC9Lf0oWwWkP60tHAszKqjGImd
-	Kq9nNMW5oB2Fin8rSVxwk9wqLzq0hN0fhP2WjqnfcgRn5rM2PeKU6+3uacaMo3Gn/3Kp
-	lCv+3glXIXsV8fu5+1LnazBT1dMGX0/MiNhDfpSXA9WqStg8fsCoxf0rQEi/ef2ydCJe
-	kpCQ==
-X-Gm-Message-State: AD7BkJKVxwB7NyrxZhDD3u0vFmYHm9OGxUoIgZBVzETjZhERfpzGKpDIa2H4wT032pwCOejJgoH1IFpZbeCFFw==
+	(envelope-from <nikunj@linux.vnet.ibm.com>) id 1ag9CQ-0006XG-7b
+	for grub-devel@gnu.org; Wed, 16 Mar 2016 07:01:10 -0400
+Received: from localhost
+	by e23smtp09.au.ibm.com with IBM ESMTP SMTP Gateway: Authorized Use
+	Only! Violators will be prosecuted
+	for <grub-devel@gnu.org> from <nikunj@linux.vnet.ibm.com>;
+	Wed, 16 Mar 2016 21:01:05 +1000
+Received: from d23dlp03.au.ibm.com (202.81.31.214)
+	by e23smtp09.au.ibm.com (202.81.31.206) with IBM ESMTP SMTP Gateway:
+	Authorized Use Only! Violators will be prosecuted; 
+	Wed, 16 Mar 2016 21:01:04 +1000
+X-IBM-Helo: d23dlp03.au.ibm.com
+X-IBM-MailFrom: nikunj@linux.vnet.ibm.com
+X-IBM-RcptTo: grub-devel@gnu.org
+Received: from d23relay06.au.ibm.com (d23relay06.au.ibm.com [9.185.63.219])
+	by d23dlp03.au.ibm.com (Postfix) with ESMTP id 6CA05357805E
+	for <grub-devel@gnu.org>; Wed, 16 Mar 2016 22:00:59 +1100 (EST)
+Received: from d23av03.au.ibm.com (d23av03.au.ibm.com [9.190.234.97])
+	by d23relay06.au.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
+	u2GB0p5h17891508
+	for <grub-devel@gnu.org>; Wed, 16 Mar 2016 22:00:59 +1100
+Received: from d23av03.au.ibm.com (localhost [127.0.0.1])
+	by d23av03.au.ibm.com (8.14.4/8.14.4/NCO v10.0 AVout) with ESMTP id
+	u2GB0Qo6002299
+	for <grub-devel@gnu.org>; Wed, 16 Mar 2016 22:00:27 +1100
+Received: from abhimanyu.in.ibm.com.vnet.linux.ibm.com (abhimanyu.in.ibm.com
+	[9.124.35.126] (may be forged))
+	by d23av03.au.ibm.com (8.14.4/8.14.4/NCO v10.0 AVin) with ESMTP id
+	u2GB0OXG001420
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256
+	verify=NO); Wed, 16 Mar 2016 22:00:25 +1100
+From: Nikunj A Dadhania <nikunj@linux.vnet.ibm.com>
+To: Andrei Borzenkov <arvidjaar@gmail.com>,
+	The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: [PATCH] bootp: set is_def while processing dhcp ack
+In-Reply-To: <CAA91j0XWFNL-ZrLOS2PkR0Kmbn=8Nji_Ju-YtzNgkyJZS8eLRg@mail.gmail.com>
+References: <1458117324-5685-1-git-send-email-nikunj@linux.vnet.ibm.com>
+	<CAA91j0VZ6oc4xjZQ_aP7zF3==TqUsdZtTPC=tJUnidBjsN6u7g@mail.gmail.com>
+	<87h9g63ey5.fsf@abhimanyu.in.ibm.com>
+	<CAA91j0XWFNL-ZrLOS2PkR0Kmbn=8Nji_Ju-YtzNgkyJZS8eLRg@mail.gmail.com>
+User-Agent: Notmuch/0.21 (http://notmuchmail.org) Emacs/24.5.1
+	(x86_64-redhat-linux-gnu)
+Date: Wed, 16 Mar 2016 16:30:00 +0530
+Message-ID: <87egba3cy7.fsf@abhimanyu.in.ibm.com>
 MIME-Version: 1.0
-X-Received: by 10.107.148.202 with SMTP id w193mr3438048iod.82.1458127325546; 
-	Wed, 16 Mar 2016 04:22:05 -0700 (PDT)
-Received: by 10.107.164.38 with HTTP; Wed, 16 Mar 2016 04:22:05 -0700 (PDT)
-In-Reply-To: <CAEaD8JMkJUh0-wm-X6-AQ3kQn+6cWeHKdJ3YR3pD-S_5pKuo6g@mail.gmail.com>
-References: <CAA91j0XKJLbGvJ1TDSXwjGo4bRkmk9hc88M5XsqEcB+5bJ0C7Q@mail.gmail.com>
-	<CAEaD8JMkJUh0-wm-X6-AQ3kQn+6cWeHKdJ3YR3pD-S_5pKuo6g@mail.gmail.com>
-Date: Wed, 16 Mar 2016 14:22:05 +0300
-Message-ID: <CAA91j0V0iUO=mMDa=XNV4Y53wHgsq3LDog57Ry1cVCHmNsRw2g@mail.gmail.com>
-Subject: Re: binutils 2.26: PIC vs. PIE
-From: Andrei Borzenkov <arvidjaar@gmail.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2607:f8b0:4001:c06::233
+Content-Type: text/plain
+X-TM-AS-MML: disable
+X-Content-Scanned: Fidelis XPS MAILER
+x-cbid: 16031611-0033-0000-0000-0000034200FB
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
+X-Received-From: 202.81.31.142
+Cc: mpe@ellerman.id.au
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -62,46 +74,103 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 16 Mar 2016 11:22:09 -0000
+X-List-Received-Date: Wed, 16 Mar 2016 12:37:34 -0000
 
-On Wed, Mar 16, 2016 at 1:47 PM, Vladimir 'phcoder' Serbinenko
-<phcoder@gmail.com> wrote:
->
->
-> On Wednesday, March 16, 2016, Andrei Borzenkov <arvidjaar@gmail.com> wrote:
+Andrei Borzenkov <arvidjaar@gmail.com> writes:
+
+> On Wed, Mar 16, 2016 at 1:16 PM, Nikunj A Dadhania
+> <nikunj@linux.vnet.ibm.com> wrote:
+>> Hi Andrei,
 >>
->> At least x86 32 bit kernel built with binutils 2.26 does not boot.
+>> Thanks for a quick review.
 >>
->> https://bugzilla.kernel.org/show_bug.cgi?id=114671
+>> Andrei Borzenkov <arvidjaar@gmail.com> writes:
+>>> On Wed, Mar 16, 2016 at 11:35 AM, Nikunj A Dadhania
+>>> <nikunj@linux.vnet.ibm.com> wrote:
+>>>> While testing netboot on ppc64, found that the grub_net_default_server
+>>>> is not set even when the dhcp response has sent the server IP. This would
+>>>> result in a failure during netbooting with following error:
+>>>>
+>>>> error: no server is specified.
+>>>>
+>>>> This patch sets the is_def variable which would result in setting the
+>>>> grub_net_default_server and then netboot from the server.
+>>>>
+>>>> Signed-off-by: Nikunj A Dadhania <nikunj@linux.vnet.ibm.com>
+>>>> ---
+>>>>  grub-core/net/bootp.c | 2 +-
+>>>>  1 file changed, 1 insertion(+), 1 deletion(-)
+>>>>
+>>>> diff --git a/grub-core/net/bootp.c b/grub-core/net/bootp.c
+>>>> index a088244..74b8b79 100644
+>>>> --- a/grub-core/net/bootp.c
+>>>> +++ b/grub-core/net/bootp.c
+>>>> @@ -278,7 +278,7 @@ grub_net_process_dhcp (struct grub_net_buff *nb,
+>>>>      }
+>>>>    grub_net_configure_by_dhcp_ack (name, card,
+>>>>                                   0, (const struct grub_net_bootp_packet *) nb->data,
+>>>> -                                 (nb->tail - nb->data), 0, 0, 0);
+>>>> +                                 (nb->tail - nb->data), 1, 0, 0);
+>>>
+>>> That's wrong, sorry. "is default" is intended to be used from initial
+>>> configuration based on information from firmware (i.e. - firmware does
+>>> PXE boot and we configure interface based on PXE packet firmware made
+>>> available for us).
 >>
->> I have a feeling that we may be affected as well (we do build with PIC
->> and we do use self relocating image and we do not use PIE).
+>>> If you call net_bootp manually,
+>>
+>> Thats what we are using in this current case, booting from the disk,
+>> and the grub.cfg has a netboot entry.
+>>
+>> menuentry 'Linux dev netboot' --class os {
+>>      insmod net
+>>      insmod ofnet
+>>      insmod tftp
+>>
+>>      net_bootp
+>>
+>>      echo 'Network status: '
+>>      net_ls_cards
+>>      net_ls_addr
+>>      net_ls_routes
+>>
+>>      echo 'Loading Linux ...'
+>>      linux  (tftp)/ubuntu-installer/ppc64el/vmlinux tasks=standard pkgsel/language-pack-patterns= pkgsel/install-language-support=false --- quiet
+>>      initrd     (tftp)/ubuntu-installer/ppc64el/initrd.gz
+>> }
+>>
 >
-> AFAICT we explicitly use -fno-PIC and don't use self-relocatable images on
-> x86. Do I miss sth?
+> OK, so you attempt to configure everything. The first obvious question
+> is - *which* interface should now become default?
+
+In this case I only had one interface. So thats the default.
+
+> Your patch would make them compete, whoever is the last would win.
+
+Oh ok. Will "net_bootp" try all the interfaces ?
+
+> We would need to define some mechanism to designate interface as "default" here.
+>
+>>> server is stored in environment variable net_<if>_dhcp_server_name;
+>>> you are free to use it as needed, e.g. set $root and $prefix.
+>>>
+>
+> You can already fetch this information from environment. Something like
+>
+> for i in 0 1 2 3 4 5; do
+>   eval "set ip=\$net_ofnet${i}_dhcp_server"
+>   if [ -n "$ip" ]; then
+>     set boot_from=tftp,$ip
+>     break
+>   fi
+> done
 >
 
-No, I did :) Thanks!
+Thanks, will try this out.
 
-> TARGET_CFLAGS="$TARGET_CFLAGS -fno-PIC"
->
->    TARGET_CFLAGS="$TARGET_CFLAGS -fno-PIC"
->
->    TARGET_CFLAGS="$TARGET_CFLAGS -fno-PIC"   TARGET_CFLAGS="$TARGET_CFLAGS
-> -fno-PIC"   TARGET_CFLAGS="$TARGET_CFLAGS -fno-PIC"
-> TARGET_CFLAGS="$TARGET_CFLAGS -fno-PIC"   TARGET_CFLAGS="$TARGET_CFLAGS
-> -fno-PIC"   TARGET_CFLAGS="$TARGET_CFLAGS -fno-PIC"
->
->
->
-> --
-> Regards
-> Vladimir 'phcoder' Serbinenko
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->
+> And later use ($boot_from) everywhere.
+
+Regards
+Nikunj
+
 
