@@ -1,59 +1,55 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ag9OR-0007k8-HJ
-	for mharc-grub-devel@gnu.org; Wed, 16 Mar 2016 07:13:35 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:44829)
+	id 1ag9Wl-0002W4-25
+	for mharc-grub-devel@gnu.org; Wed, 16 Mar 2016 07:22:11 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:48186)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1ag9OL-0007aG-1A
-	for grub-devel@gnu.org; Wed, 16 Mar 2016 07:13:33 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1ag9Wi-0002R8-2C
+	for grub-devel@gnu.org; Wed, 16 Mar 2016 07:22:09 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1ag9OK-0001ql-3w
-	for grub-devel@gnu.org; Wed, 16 Mar 2016 07:13:28 -0400
-Received: from mail-ig0-x231.google.com ([2607:f8b0:4001:c05::231]:34318)
+	(envelope-from <arvidjaar@gmail.com>) id 1ag9Wh-0005Vg-6Q
+	for grub-devel@gnu.org; Wed, 16 Mar 2016 07:22:08 -0400
+Received: from mail-io0-x233.google.com ([2607:f8b0:4001:c06::233]:35504)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1ag9OJ-0001qg-TC
-	for grub-devel@gnu.org; Wed, 16 Mar 2016 07:13:28 -0400
-Received: by mail-ig0-x231.google.com with SMTP id av4so113171238igc.1
-	for <grub-devel@gnu.org>; Wed, 16 Mar 2016 04:13:27 -0700 (PDT)
+	(envelope-from <arvidjaar@gmail.com>) id 1ag9Wh-0005VU-2S
+	for grub-devel@gnu.org; Wed, 16 Mar 2016 07:22:07 -0400
+Received: by mail-io0-x233.google.com with SMTP id g203so55074148iof.2
+	for <grub-devel@gnu.org>; Wed, 16 Mar 2016 04:22:05 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:cc; bh=NcSKtiMchHC9s6assnDGFA6IznTXSGQXoQpj1eN+mm4=;
-	b=jpicGKExLwemA7/yALHSOO+vWozTdO9gxOK7aYkGS9WCT9XhMQbFsfpAJii744WsHH
-	+oV4vpdrOn/lJ4urhYcN39n6FmmLHf2KDfl2/Vh+4Mgt/P6SK9wxiM8JED3J2H0oZIq8
-	7EUmyy7wEhUqqFhxienNaBtsxhErsCcqkKeg808vNDz7nGmSyuW0GK3d+v7aGPIkBqro
-	imBry+53dxKucu6SB7fYakK37N16epVnAhp7x/Jlec4tA0AV5cbdL8wtELXQ8kledC5D
-	s/88L5d822+67vlqUgRFu8DJsTQ6UWeHkdiImcPOMQkf3fnJ+CWfsuqMjWy1bISDkyu3
-	eq3w==
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to; 
+	bh=nJhKjiTfMVbYBnj2l/N16PP7ics9WP8EOcwWt8c/3Vs=;
+	b=U/9H5SqdgnC4YB4lucjyMyvWvQIG4SvqRRIefk/++yFgsfNDauVBcNy69ag+IqpMbY
+	wchmarGqqM7JkforedggkjdL+N+DjQHL7aBhkDciHd4BVsUn5Up/FvGGT/XLe7SvM8HX
+	cHCQ51SihlZNR5K2j8aUfpN/lQveywVfaM5LXWBZY3xx9sHnxbgJyfdcUAzm7TThI4Me
+	d5EUmFTtnw30KidRfpXBnfZpqR6Fmvc37u2VeJzFNACD7Nlk8dcmbtvibF2OMJ00auXz
+	wvXFIpbWIwoX1Yzu/W5eNWDRm0ElevAsbfFnyouLnHjwCT0yRvlFBrbLBXxZMvFEVyLs
+	jcAA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20130820;
 	h=x-gm-message-state:mime-version:in-reply-to:references:date
-	:message-id:subject:from:to:cc;
-	bh=NcSKtiMchHC9s6assnDGFA6IznTXSGQXoQpj1eN+mm4=;
-	b=ZA7nvZMz5er4h8LwDiWddaRgFkIIhZJZxsecZhkUN74v6n4jtr/YzBb+LqAfhIivig
-	sjvdVriCNtwzwBEuUw43FSW1kgACaVKAKP44QurcnlV1DMvfSw8GlqxJwqG5apJL4RyT
-	V50NPRZ9OJU3fRs4e+Vt3cFk2WwkaKnv4rqf9jwEt+HsQaV6VLaCTAl1hRrKyUKuqcFQ
-	HgEdA+caOEaCs4SIeC8f0zXHptroNZnuE5yklDGDeHiM4HrLriFlT3UHmWB7Ts2eVPbT
-	u9nhbLCcDkqvBLZKiKSTNUNdXnDFYHstIOFlCsbJPkZUE+DOVg0W04n9nDjXypaIc/4K
-	ymAw==
-X-Gm-Message-State: AD7BkJJSJhKWYQoSdyDAzaXKTbew8VOBzMt3KeWu7POrQPdGeuZPsMvB3Un3Y1+/ATyJrUxPqw24h6DTHC9YRA==
+	:message-id:subject:from:to;
+	bh=nJhKjiTfMVbYBnj2l/N16PP7ics9WP8EOcwWt8c/3Vs=;
+	b=Po4jP7KiWUDW+15dc6zpj3uLSOSJp5bIApGUSERKCJfD9nMboTtLWxPkFdVXMZOroG
+	SaeZsWGSOe0dE6f8+PS/D0UVY/tDHudyWtKI8FLLOWTvEPT5UysxtMi2kw3I+SFps3BP
+	ks8kPXi2IbJoz50sxrog9WcIttspT1ccqorWx1rzWlhC9Lf0oWwWkP60tHAszKqjGImd
+	Kq9nNMW5oB2Fin8rSVxwk9wqLzq0hN0fhP2WjqnfcgRn5rM2PeKU6+3uacaMo3Gn/3Kp
+	lCv+3glXIXsV8fu5+1LnazBT1dMGX0/MiNhDfpSXA9WqStg8fsCoxf0rQEi/ef2ydCJe
+	kpCQ==
+X-Gm-Message-State: AD7BkJKVxwB7NyrxZhDD3u0vFmYHm9OGxUoIgZBVzETjZhERfpzGKpDIa2H4wT032pwCOejJgoH1IFpZbeCFFw==
 MIME-Version: 1.0
-X-Received: by 10.50.65.68 with SMTP id v4mr4543356igs.82.1458126807423; Wed,
-	16 Mar 2016 04:13:27 -0700 (PDT)
-Received: by 10.107.164.38 with HTTP; Wed, 16 Mar 2016 04:13:27 -0700 (PDT)
-In-Reply-To: <87egba3cy7.fsf@abhimanyu.in.ibm.com>
-References: <1458117324-5685-1-git-send-email-nikunj@linux.vnet.ibm.com>
-	<CAA91j0VZ6oc4xjZQ_aP7zF3==TqUsdZtTPC=tJUnidBjsN6u7g@mail.gmail.com>
-	<87h9g63ey5.fsf@abhimanyu.in.ibm.com>
-	<CAA91j0XWFNL-ZrLOS2PkR0Kmbn=8Nji_Ju-YtzNgkyJZS8eLRg@mail.gmail.com>
-	<87egba3cy7.fsf@abhimanyu.in.ibm.com>
-Date: Wed, 16 Mar 2016 14:13:27 +0300
-Message-ID: <CAA91j0UMow_TjgRJCBV3RffM89_LuRjibD0RVFOYiPSeRLijXg@mail.gmail.com>
-Subject: Re: [PATCH] bootp: set is_def while processing dhcp ack
+X-Received: by 10.107.148.202 with SMTP id w193mr3438048iod.82.1458127325546; 
+	Wed, 16 Mar 2016 04:22:05 -0700 (PDT)
+Received: by 10.107.164.38 with HTTP; Wed, 16 Mar 2016 04:22:05 -0700 (PDT)
+In-Reply-To: <CAEaD8JMkJUh0-wm-X6-AQ3kQn+6cWeHKdJ3YR3pD-S_5pKuo6g@mail.gmail.com>
+References: <CAA91j0XKJLbGvJ1TDSXwjGo4bRkmk9hc88M5XsqEcB+5bJ0C7Q@mail.gmail.com>
+	<CAEaD8JMkJUh0-wm-X6-AQ3kQn+6cWeHKdJ3YR3pD-S_5pKuo6g@mail.gmail.com>
+Date: Wed, 16 Mar 2016 14:22:05 +0300
+Message-ID: <CAA91j0V0iUO=mMDa=XNV4Y53wHgsq3LDog57Ry1cVCHmNsRw2g@mail.gmail.com>
+Subject: Re: binutils 2.26: PIC vs. PIE
 From: Andrei Borzenkov <arvidjaar@gmail.com>
-To: Nikunj A Dadhania <nikunj@linux.vnet.ibm.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
 Content-Type: text/plain; charset=UTF-8
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2607:f8b0:4001:c05::231
-Cc: The development of GNU GRUB <grub-devel@gnu.org>, mpe@ellerman.id.au
+X-Received-From: 2607:f8b0:4001:c06::233
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -66,66 +62,46 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 16 Mar 2016 11:13:33 -0000
+X-List-Received-Date: Wed, 16 Mar 2016 11:22:09 -0000
 
-On Wed, Mar 16, 2016 at 2:00 PM, Nikunj A Dadhania
-<nikunj@linux.vnet.ibm.com> wrote:
->>>
->>> Thats what we are using in this current case, booting from the disk,
->>> and the grub.cfg has a netboot entry.
->>>
->>> menuentry 'Linux dev netboot' --class os {
->>>      insmod net
->>>      insmod ofnet
->>>      insmod tftp
->>>
->>>      net_bootp
->>>
->>>      echo 'Network status: '
->>>      net_ls_cards
->>>      net_ls_addr
->>>      net_ls_routes
->>>
->>>      echo 'Loading Linux ...'
->>>      linux  (tftp)/ubuntu-installer/ppc64el/vmlinux tasks=standard pkgsel/language-pack-patterns= pkgsel/install-language-support=false --- quiet
->>>      initrd     (tftp)/ubuntu-installer/ppc64el/initrd.gz
->>> }
->>>
+On Wed, Mar 16, 2016 at 1:47 PM, Vladimir 'phcoder' Serbinenko
+<phcoder@gmail.com> wrote:
+>
+>
+> On Wednesday, March 16, 2016, Andrei Borzenkov <arvidjaar@gmail.com> wrote:
 >>
->> OK, so you attempt to configure everything. The first obvious question
->> is - *which* interface should now become default?
+>> At least x86 32 bit kernel built with binutils 2.26 does not boot.
+>>
+>> https://bugzilla.kernel.org/show_bug.cgi?id=114671
+>>
+>> I have a feeling that we may be affected as well (we do build with PIC
+>> and we do use self relocating image and we do not use PIE).
 >
-> In this case I only had one interface. So thats the default.
->
->> Your patch would make them compete, whoever is the last would win.
->
-> Oh ok. Will "net_bootp" try all the interfaces ?
+> AFAICT we explicitly use -fno-PIC and don't use self-relocatable images on
+> x86. Do I miss sth?
 >
 
-Yes. It is even documented :)
+No, I did :) Thanks!
 
->> We would need to define some mechanism to designate interface as "default" here.
->>
->>>> server is stored in environment variable net_<if>_dhcp_server_name;
->>>> you are free to use it as needed, e.g. set $root and $prefix.
->>>>
->>
->> You can already fetch this information from environment. Something like
->>
->> for i in 0 1 2 3 4 5; do
->>   eval "set ip=\$net_ofnet${i}_dhcp_server"
->>   if [ -n "$ip" ]; then
->>     set boot_from=tftp,$ip
->>     break
->>   fi
->> done
->>
+> TARGET_CFLAGS="$TARGET_CFLAGS -fno-PIC"
 >
-> Thanks, will try this out.
+>    TARGET_CFLAGS="$TARGET_CFLAGS -fno-PIC"
 >
->> And later use ($boot_from) everywhere.
+>    TARGET_CFLAGS="$TARGET_CFLAGS -fno-PIC"   TARGET_CFLAGS="$TARGET_CFLAGS
+> -fno-PIC"   TARGET_CFLAGS="$TARGET_CFLAGS -fno-PIC"
+> TARGET_CFLAGS="$TARGET_CFLAGS -fno-PIC"   TARGET_CFLAGS="$TARGET_CFLAGS
+> -fno-PIC"   TARGET_CFLAGS="$TARGET_CFLAGS -fno-PIC"
 >
+>
+>
+> --
 > Regards
-> Nikunj
+> Vladimir 'phcoder' Serbinenko
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
 >
 
