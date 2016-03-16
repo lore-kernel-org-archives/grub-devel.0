@@ -1,55 +1,61 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ag8Vl-0005fZ-1V
-	for mharc-grub-devel@gnu.org; Wed, 16 Mar 2016 06:17:05 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:48344)
+	id 1ag8YV-00016e-Tj
+	for mharc-grub-devel@gnu.org; Wed, 16 Mar 2016 06:19:55 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:49268)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <tsoome@me.com>) id 1ag8Vi-0005cq-F5
-	for grub-devel@gnu.org; Wed, 16 Mar 2016 06:17:03 -0400
+	(envelope-from <nikunj@linux.vnet.ibm.com>) id 1ag8YS-000138-Lb
+	for grub-devel@gnu.org; Wed, 16 Mar 2016 06:19:53 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <tsoome@me.com>) id 1ag8Vc-00085G-H7
-	for grub-devel@gnu.org; Wed, 16 Mar 2016 06:17:02 -0400
-Received: from pv33p03im-asmtp002.me.com ([17.143.180.11]:37550)
+	(envelope-from <nikunj@linux.vnet.ibm.com>) id 1ag8YN-0000JL-Hw
+	for grub-devel@gnu.org; Wed, 16 Mar 2016 06:19:52 -0400
+Received: from e28smtp04.in.ibm.com ([125.16.236.4]:56718)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <tsoome@me.com>) id 1ag8Vc-000836-BS
-	for grub-devel@gnu.org; Wed, 16 Mar 2016 06:16:56 -0400
-Received: from [88.196.10.186] (186-10-196-88.dyn.estpak.ee [88.196.10.186])
-	by pv33p03im-asmtp002.me.com
-	(Oracle Communications Messaging Server 7.0.5.36.0 64bit (built Sep 8
-	2015))
-	with ESMTPSA id <0O44003HLN4FQW40@pv33p03im-asmtp002.me.com> for
-	grub-devel@gnu.org; Wed, 16 Mar 2016 10:16:42 +0000 (GMT)
-X-Proofpoint-Virus-Version: vendor=fsecure engine=2.50.10432:,,
-	definitions=2016-03-16_03:,, signatures=0
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 spamscore=0
-	clxscore=1011 suspectscore=0 malwarescore=0 phishscore=0 adultscore=0
-	bulkscore=0 classifier=spam adjust=0 reason=mlx scancount=1
-	engine=8.0.1-1510270003 definitions=main-1603160147
-Content-type: text/plain; charset=utf-8
-MIME-version: 1.0 (Mac OS X Mail 9.2 \(3112\))
-Subject: Re: [GRUB2 PATCH v4 3/4 - FOR REVIEW ONLY] multiboot2: Do not pass
-	memory maps to image if EFI boot services are enabled
-From: Toomas Soome <tsoome@me.com>
-In-reply-to: <20160316100214.GF31771@olila.local.net-space.pl>
-Date: Wed, 16 Mar 2016 12:14:37 +0200
-Content-transfer-encoding: quoted-printable
-Message-id: <D5F25A44-6157-46FB-B717-A7ED06FD01C8@me.com>
-References: <1458055562-24950-1-git-send-email-daniel.kiper@oracle.com>
-	<1458055562-24950-4-git-send-email-daniel.kiper@oracle.com>
-	<20160315234646.GE29495@char.us.oracle.com>
-	<20160316100214.GF31771@olila.local.net-space.pl>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-X-Mailer: Apple Mail (2.3112)
+	(envelope-from <nikunj@linux.vnet.ibm.com>) id 1ag8YM-0000In-RS
+	for grub-devel@gnu.org; Wed, 16 Mar 2016 06:19:47 -0400
+Received: from localhost
+	by e28smtp04.in.ibm.com with IBM ESMTP SMTP Gateway: Authorized Use
+	Only! Violators will be prosecuted
+	for <grub-devel@gnu.org> from <nikunj@linux.vnet.ibm.com>;
+	Wed, 16 Mar 2016 15:49:41 +0530
+Received: from d28relay02.in.ibm.com (9.184.220.59)
+	by e28smtp04.in.ibm.com (192.168.1.134) with IBM ESMTP SMTP Gateway:
+	Authorized Use Only! Violators will be prosecuted; 
+	Wed, 16 Mar 2016 15:48:34 +0530
+X-IBM-Helo: d28relay02.in.ibm.com
+X-IBM-MailFrom: nikunj@linux.vnet.ibm.com
+X-IBM-RcptTo: grub-devel@gnu.org
+Received: from d28av03.in.ibm.com (d28av03.in.ibm.com [9.184.220.65])
+	by d28relay02.in.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
+	u2GAGV4x58785844
+	for <grub-devel@gnu.org>; Wed, 16 Mar 2016 15:46:32 +0530
+Received: from d28av03.in.ibm.com (localhost [127.0.0.1])
+	by d28av03.in.ibm.com (8.14.4/8.14.4/NCO v10.0 AVout) with ESMTP id
+	u2GAGpSV003199
+	for <grub-devel@gnu.org>; Wed, 16 Mar 2016 15:46:53 +0530
+Received: from abhimanyu.in.ibm.com.vnet.linux.ibm.com (abhimanyu.in.ibm.com
+	[9.124.35.126] (may be forged))
+	by d28av03.in.ibm.com (8.14.4/8.14.4/NCO v10.0 AVin) with ESMTP id
+	u2GAGopk003111
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256
+	verify=NO); Wed, 16 Mar 2016 15:46:51 +0530
+From: Nikunj A Dadhania <nikunj@linux.vnet.ibm.com>
+To: Andrei Borzenkov <arvidjaar@gmail.com>,
+	The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: [PATCH] bootp: set is_def while processing dhcp ack
+In-Reply-To: <CAA91j0VZ6oc4xjZQ_aP7zF3==TqUsdZtTPC=tJUnidBjsN6u7g@mail.gmail.com>
+References: <1458117324-5685-1-git-send-email-nikunj@linux.vnet.ibm.com>
+	<CAA91j0VZ6oc4xjZQ_aP7zF3==TqUsdZtTPC=tJUnidBjsN6u7g@mail.gmail.com>
+User-Agent: Notmuch/0.21 (http://notmuchmail.org) Emacs/24.5.1
+	(x86_64-redhat-linux-gnu)
+Date: Wed, 16 Mar 2016 15:46:50 +0530
+Message-ID: <87h9g63ey5.fsf@abhimanyu.in.ibm.com>
+MIME-Version: 1.0
+Content-Type: text/plain
+X-TM-AS-MML: disable
+x-cbid: 16031610-0013-0000-0000-00000AE92155
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
-X-Received-From: 17.143.180.11
-Cc: jgross@suse.com, eric.snowberg@oracle.com, stefano.stabellini@eu.citrix.com,
-	Andrei Borzenkov <arvidjaar@gmail.com>,
-	andrew.cooper3@citrix.com, cardoe@cardoe.com,
-	pgnet.dev@gmail.com, roy.franz@linaro.org, ning.sun@intel.com,
-	david.vrabel@citrix.com, jbeulich@suse.com,
-	=?utf-8?Q?Vladimir_=27=CF=86-coder/phcoder=27_Serbinenko?=
-	<phcoder@gmail.com>, xen-devel@lists.xenproject.org,
-	qiaowei.ren@intel.com, richard.l.maliszewski@intel.com,
-	gang.wei@intel.com, fu.wei@linaro.org, seth.goldberg@oracle.com
+X-Received-From: 125.16.236.4
+Cc: mpe@ellerman.id.au
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -62,78 +68,94 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 16 Mar 2016 10:17:03 -0000
+X-List-Received-Date: Wed, 16 Mar 2016 10:19:53 -0000
 
+Hi Andrei,
 
-> On 16. m=C3=A4rts 2016, at 12:02, Daniel Kiper =
-<daniel.kiper@oracle.com> wrote:
->=20
-> On Tue, Mar 15, 2016 at 07:46:46PM -0400, Konrad Rzeszutek Wilk wrote:
->> On Tue, Mar 15, 2016 at 04:26:00PM +0100, Daniel Kiper wrote:
->>> Do not pass memory maps to image if it asked for EFI boot services.
->>=20
->> .. I would change this sentence a bit.
->>=20
->> If image requested EFI boot services then skip multiboot2 memory =
-maps.
->>=20
->>> Main reason for not providing maps is because they will likely be
->>> invalid. We do a few allocations after filling them, e.g. for =
-relocator
->>> needs. Usually we do not care as we would already finish boot =
-services.
->>=20
->> s/would already finish/would have finished/ ?
->>=20
->>> If we keep boot services then it is easier to not provide maps. =
-However,
->>=20
->> s/easier/safer?/
->>=20
->>> if image needs memory maps and they are not provided by bootloader =
-then
->>> it should get them itself just before ExitBootServices() call.
->>=20
->> s/them// ?
->>=20
->> That is making an assumption that the user of Multiboot2 + EFI will
->> do this. Which is OK since only Xen is using it.. but is this
->> inline with the spec? Can you ignore not providing this information?
->=20
-> AIUI, spec does not require that anything must be provided. Of course
-> on every platform GRUB2 should provide minimal set of system =
-information
-> to properly boot loaded image. However, docs does not say which set =
-make
-> sense or not. This is role of image to know what it requires to =
-properly
-> run on a given platform. And I think that it make sense.
->=20
->> That aside - why not sync the multiboot memory map with what
->> the EFI one will be? Or is it too to complex to move the memory map
->> creation to a later phase of the bootup?
->=20
-> IIRC, GRUB2 does some allocations after getting memory map and it is
-> quite complicated to change that.
->=20
->> Wish there was some multboot memory map flag indicating =
-'STALE-CHECK-EFI'..
->=20
-> Why provide map which is invalid and must be verified with something =
-else?
-> Let's ignore (do not provide) invalid data and use correct one without
-> any additional (unneeded) checks.
->=20
+Thanks for a quick review.
 
-If you are *not* calling exit efi boot services from grub, there is no =
-sense to provide EFI memory map at all, because to exit boot services =
-[from OS], you *have to* fetch current memory map to get the map key to =
-exit boot services.
+Andrei Borzenkov <arvidjaar@gmail.com> writes:
+> On Wed, Mar 16, 2016 at 11:35 AM, Nikunj A Dadhania
+> <nikunj@linux.vnet.ibm.com> wrote:
+>> While testing netboot on ppc64, found that the grub_net_default_server
+>> is not set even when the dhcp response has sent the server IP. This would
+>> result in a failure during netbooting with following error:
+>>
+>> error: no server is specified.
+>>
+>> This patch sets the is_def variable which would result in setting the
+>> grub_net_default_server and then netboot from the server.
+>>
+>> Signed-off-by: Nikunj A Dadhania <nikunj@linux.vnet.ibm.com>
+>> ---
+>>  grub-core/net/bootp.c | 2 +-
+>>  1 file changed, 1 insertion(+), 1 deletion(-)
+>>
+>> diff --git a/grub-core/net/bootp.c b/grub-core/net/bootp.c
+>> index a088244..74b8b79 100644
+>> --- a/grub-core/net/bootp.c
+>> +++ b/grub-core/net/bootp.c
+>> @@ -278,7 +278,7 @@ grub_net_process_dhcp (struct grub_net_buff *nb,
+>>      }
+>>    grub_net_configure_by_dhcp_ack (name, card,
+>>                                   0, (const struct grub_net_bootp_packet *) nb->data,
+>> -                                 (nb->tail - nb->data), 0, 0, 0);
+>> +                                 (nb->tail - nb->data), 1, 0, 0);
+>
+> That's wrong, sorry. "is default" is intended to be used from initial
+> configuration based on information from firmware (i.e. - firmware does
+> PXE boot and we configure interface based on PXE packet firmware made
+> available for us).
 
-basically it means, if BS is not disabled and grub is still providing =
-EFI memory map, the OS has to assume this map is not valid - which is =
-bad and better not to provide (potentially) invalid data in first place.
+> If you call net_bootp manually,
 
-rgds,=20
-toomas=
+Thats what we are using in this current case, booting from the disk,
+and the grub.cfg has a netboot entry.
+
+menuentry 'Linux dev netboot' --class os {
+     insmod net
+     insmod ofnet
+     insmod tftp
+
+     net_bootp
+
+     echo 'Network status: '
+     net_ls_cards
+     net_ls_addr
+     net_ls_routes
+
+     echo 'Loading Linux ...'
+     linux  (tftp)/ubuntu-installer/ppc64el/vmlinux tasks=standard pkgsel/language-pack-patterns= pkgsel/install-language-support=false --- quiet
+     initrd	(tftp)/ubuntu-installer/ppc64el/initrd.gz
+}
+
+> server is stored in environment variable net_<if>_dhcp_server_name;
+> you are free to use it as needed, e.g. set $root and $prefix.
+>
+> Does your platform use PXE or some other protocol for netboot?
+
+Its not exactly same as PXE, below link explains that in detail:
+
+https://www.ibm.com/developerworks/community/wikis/home?lang=en#!/wiki/W51a7ffcf4dfd_4b40_9d82_446ebc23c550/page/Netbooting%20on%20POWER%20-%20An%20Introduction
+
+Basically, a DHCP request is sent and in the DHCP ACK, we get the
+details of client-ip, bootfile (core.elf of grub), server-ip, netmask,
+etc. Later tftp is used to get the kernel/initrd images.
+
+During this case everything else gets parsed properly except the
+server-ip. Which was under the is_def case.
+
+> We may need to provide platform-specific network configuration
+> function that understands how to fetch information from firmware.
+
+This information is not there in the firmware. Its there in the DHCP-ACK
+packet. When the firmware does the netboot, we have most of the
+information encoded in the device tree and is parsed fine in grub.
+
+In this case we have a disk and one of the entry is to netboot, thats
+when it fails.
+
+Regards,
+Nikunj
+
 
