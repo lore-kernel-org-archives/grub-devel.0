@@ -1,55 +1,57 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ag85B-0001M9-5k
-	for mharc-grub-devel@gnu.org; Wed, 16 Mar 2016 05:49:37 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:42103)
+	id 1ag8Hs-0007SA-E8
+	for mharc-grub-devel@gnu.org; Wed, 16 Mar 2016 06:02:44 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:44867)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1ag852-0001AA-Jj
-	for grub-devel@gnu.org; Wed, 16 Mar 2016 05:49:34 -0400
+	(envelope-from <daniel.kiper@oracle.com>) id 1ag8Hk-0007Q5-Bz
+	for grub-devel@gnu.org; Wed, 16 Mar 2016 06:02:42 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1ag851-0006fI-Fj
-	for grub-devel@gnu.org; Wed, 16 Mar 2016 05:49:28 -0400
-Received: from mail-ig0-x233.google.com ([2607:f8b0:4001:c05::233]:36686)
+	(envelope-from <daniel.kiper@oracle.com>) id 1ag8Hh-00028K-3H
+	for grub-devel@gnu.org; Wed, 16 Mar 2016 06:02:36 -0400
+Received: from aserp1040.oracle.com ([141.146.126.69]:31474)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1ag851-0006fE-An
-	for grub-devel@gnu.org; Wed, 16 Mar 2016 05:49:27 -0400
-Received: by mail-ig0-x233.google.com with SMTP id nk17so89580489igb.1
-	for <grub-devel@gnu.org>; Wed, 16 Mar 2016 02:49:27 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
-	:cc; bh=svXTBF4pbjCRzffLhhn7mEJ/oCrWaCaPIsNv4IuyMJw=;
-	b=mZ+s4I+QrBnG0ysltipPwK9VoKFC9Z8d9iN4CKMAI5+GVet+xlWgx/ZrpTeKn0kz9R
-	Ou8LY62L05/YBTz5zy4g1AALX/ZWEfVzXZA1qk9iK1DU8hbojgKkpYwn1DCxhsiWZDqm
-	pG1C/IDGmIGyUd3srTuLGPccs6EAm/tuj1JidhlfT4ZCI1Wxw2Fd0lXe0zNT8s74wznv
-	+3RAUgI9/PBdtuI9dQ++NJUJIuH1setTiP5PJJBrjqtyuf8xx60suOC/dIfOFFtVAEK4
-	pYa0Vo0U/Si19ubbc34+YcjoA9Arv+cfM+XySrM2aNAv2rsJ+z6RKUbx3+FPkvWV9rdH
-	hSkQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20130820;
-	h=x-gm-message-state:mime-version:in-reply-to:references:date
-	:message-id:subject:from:to:cc;
-	bh=svXTBF4pbjCRzffLhhn7mEJ/oCrWaCaPIsNv4IuyMJw=;
-	b=hXBTETSanur4QSyVo46rtcSg4Yz80tSjQUlnmHnsOBTeY5tDwbkYdgzq6cwbTQ5KsZ
-	TE19jaxSpPpQQ8Sd98qii/jB7lmI1E8KdN3Kl2ka699ggKQwpBGRGP3Hg40dQWjieUzc
-	w83mezTWFaYuzBPrurNwcIA6REiunVNGfiBao8AqCDTsyzkO3oLT3NUtKDNwimIIdKzc
-	+Hyru0oxq8DM/q4h4b07L/cCngkT/n194lHagcavjRSb8rjKjNMQVsM553w6CcfpZ0rP
-	U6O+FwoOCoiHLTlcT1p7SomkauXnK9nlwAtvWpFVDE6LkQ7oeRCwr3fmZ3K01kdM+Vnk
-	Hf3g==
-X-Gm-Message-State: AD7BkJINvnKxr3u8rUcSgR1rPFek8V85wUVfrjzorZXIQeYv3u1zIo0gz0ZeRWQMkfY6s9pIRcGin8kVd+QU6w==
+	(envelope-from <daniel.kiper@oracle.com>) id 1ag8Hg-000288-T3
+	for grub-devel@gnu.org; Wed, 16 Mar 2016 06:02:33 -0400
+Received: from aserv0022.oracle.com (aserv0022.oracle.com [141.146.126.234])
+	by aserp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
+	ESMTP id u2GA2N8m015318
+	(version=TLSv1 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK);
+	Wed, 16 Mar 2016 10:02:23 GMT
+Received: from aserv0121.oracle.com (aserv0121.oracle.com [141.146.126.235])
+	by aserv0022.oracle.com (8.13.8/8.13.8) with ESMTP id u2GA2Mg0029289
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=FAIL);
+	Wed, 16 Mar 2016 10:02:23 GMT
+Received: from abhmp0011.oracle.com (abhmp0011.oracle.com [141.146.116.17])
+	by aserv0121.oracle.com (8.13.8/8.13.8) with ESMTP id u2GA2L2V006002;
+	Wed, 16 Mar 2016 10:02:21 GMT
+Received: from olila.local.net-space.pl (/10.175.192.181)
+	by default (Oracle Beehive Gateway v4.0)
+	with ESMTP ; Wed, 16 Mar 2016 03:02:21 -0700
+Date: Wed, 16 Mar 2016 11:02:14 +0100
+From: Daniel Kiper <daniel.kiper@oracle.com>
+To: Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>
+Subject: Re: [GRUB2 PATCH v4 3/4 - FOR REVIEW ONLY] multiboot2: Do not pass
+	memory maps to image if EFI boot services are enabled
+Message-ID: <20160316100214.GF31771@olila.local.net-space.pl>
+References: <1458055562-24950-1-git-send-email-daniel.kiper@oracle.com>
+	<1458055562-24950-4-git-send-email-daniel.kiper@oracle.com>
+	<20160315234646.GE29495@char.us.oracle.com>
 MIME-Version: 1.0
-X-Received: by 10.50.65.68 with SMTP id v4mr3930134igs.82.1458121766656; Wed,
-	16 Mar 2016 02:49:26 -0700 (PDT)
-Received: by 10.107.164.38 with HTTP; Wed, 16 Mar 2016 02:49:26 -0700 (PDT)
-In-Reply-To: <1458117324-5685-1-git-send-email-nikunj@linux.vnet.ibm.com>
-References: <1458117324-5685-1-git-send-email-nikunj@linux.vnet.ibm.com>
-Date: Wed, 16 Mar 2016 12:49:26 +0300
-Message-ID: <CAA91j0VZ6oc4xjZQ_aP7zF3==TqUsdZtTPC=tJUnidBjsN6u7g@mail.gmail.com>
-Subject: Re: [PATCH] bootp: set is_def while processing dhcp ack
-From: Andrei Borzenkov <arvidjaar@gmail.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2607:f8b0:4001:c05::233
-Cc: mpe@ellerman.id.au, nikunj@linux.vnet.ibm.com
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20160315234646.GE29495@char.us.oracle.com>
+User-Agent: Mutt/1.5.21 (2010-09-15)
+X-Source-IP: aserv0022.oracle.com [141.146.126.234]
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
+X-Received-From: 141.146.126.69
+Cc: jgross@suse.com, grub-devel@gnu.org, eric.snowberg@oracle.com,
+	arvidjaar@gmail.com, andrew.cooper3@citrix.com,
+	stefano.stabellini@eu.citrix.com, cardoe@cardoe.com,
+	pgnet.dev@gmail.com, roy.franz@linaro.org, ning.sun@intel.com,
+	david.vrabel@citrix.com, jbeulich@suse.com, phcoder@gmail.com,
+	xen-devel@lists.xenproject.org, qiaowei.ren@intel.com,
+	richard.l.maliszewski@intel.com, gang.wei@intel.com,
+	fu.wei@linaro.org, seth.goldberg@oracle.com
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -62,55 +64,53 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 16 Mar 2016 09:49:35 -0000
+X-List-Received-Date: Wed, 16 Mar 2016 10:02:42 -0000
 
-On Wed, Mar 16, 2016 at 11:35 AM, Nikunj A Dadhania
-<nikunj@linux.vnet.ibm.com> wrote:
-> While testing netboot on ppc64, found that the grub_net_default_server
-> is not set even when the dhcp response has sent the server IP. This would
-> result in a failure during netbooting with following error:
+On Tue, Mar 15, 2016 at 07:46:46PM -0400, Konrad Rzeszutek Wilk wrote:
+> On Tue, Mar 15, 2016 at 04:26:00PM +0100, Daniel Kiper wrote:
+> > Do not pass memory maps to image if it asked for EFI boot services.
 >
-> error: no server is specified.
+> .. I would change this sentence a bit.
 >
-> This patch sets the is_def variable which would result in setting the
-> grub_net_default_server and then netboot from the server.
+> If image requested EFI boot services then skip multiboot2 memory maps.
 >
-> Signed-off-by: Nikunj A Dadhania <nikunj@linux.vnet.ibm.com>
-> ---
->  grub-core/net/bootp.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
+> > Main reason for not providing maps is because they will likely be
+> > invalid. We do a few allocations after filling them, e.g. for relocator
+> > needs. Usually we do not care as we would already finish boot services.
 >
-> diff --git a/grub-core/net/bootp.c b/grub-core/net/bootp.c
-> index a088244..74b8b79 100644
-> --- a/grub-core/net/bootp.c
-> +++ b/grub-core/net/bootp.c
-> @@ -278,7 +278,7 @@ grub_net_process_dhcp (struct grub_net_buff *nb,
->      }
->    grub_net_configure_by_dhcp_ack (name, card,
->                                   0, (const struct grub_net_bootp_packet *) nb->data,
-> -                                 (nb->tail - nb->data), 0, 0, 0);
-> +                                 (nb->tail - nb->data), 1, 0, 0);
+> s/would already finish/would have finished/ ?
+>
+> > If we keep boot services then it is easier to not provide maps. However,
+>
+> s/easier/safer?/
+>
+> > if image needs memory maps and they are not provided by bootloader then
+> > it should get them itself just before ExitBootServices() call.
+>
+> s/them// ?
+>
+> That is making an assumption that the user of Multiboot2 + EFI will
+> do this. Which is OK since only Xen is using it.. but is this
+> inline with the spec? Can you ignore not providing this information?
 
-That's wrong, sorry. "is default" is intended to be used from initial
-configuration based on information from firmware (i.e. - firmware does
-PXE boot and we configure interface based on PXE packet firmware made
-available for us). If you call net_bootp manually, server is stored in
-environment variable net_<if>_dhcp_server_name; you are free to use it
-as needed, e.g. set $root and $prefix.
+AIUI, spec does not require that anything must be provided. Of course
+on every platform GRUB2 should provide minimal set of system information
+to properly boot loaded image. However, docs does not say which set make
+sense or not. This is role of image to know what it requires to properly
+run on a given platform. And I think that it make sense.
 
-Does your platform use PXE or some other protocol for netboot? We may
-need to provide platform-specific network configuration function that
-understands how to fetch information from firmware.
+> That aside - why not sync the multiboot memory map with what
+> the EFI one will be? Or is it too to complex to move the memory map
+> creation to a later phase of the bootup?
 
->    grub_free (name);
->    if (grub_errno)
->      grub_print_error ();
-> --
-> 2.5.0
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
+IIRC, GRUB2 does some allocations after getting memory map and it is
+quite complicated to change that.
+
+> Wish there was some multboot memory map flag indicating 'STALE-CHECK-EFI'..
+
+Why provide map which is invalid and must be verified with something else?
+Let's ignore (do not provide) invalid data and use correct one without
+any additional (unneeded) checks.
+
+Daniel
 
