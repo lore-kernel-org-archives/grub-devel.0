@@ -1,64 +1,70 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1agbSw-0003K0-27
-	for mharc-grub-devel@gnu.org; Thu, 17 Mar 2016 13:12:06 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:60326)
+	id 1agd8R-0002Be-4k
+	for mharc-grub-devel@gnu.org; Thu, 17 Mar 2016 14:59:03 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:48319)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1agbSq-000376-Ts
-	for grub-devel@gnu.org; Thu, 17 Mar 2016 13:12:04 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1agd8N-00024b-PE
+	for grub-devel@gnu.org; Thu, 17 Mar 2016 14:59:00 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1agbSm-0001J9-Q9
-	for grub-devel@gnu.org; Thu, 17 Mar 2016 13:12:00 -0400
-Received: from mail-lb0-x233.google.com ([2a00:1450:4010:c04::233]:36627)
+	(envelope-from <arvidjaar@gmail.com>) id 1agd8K-0007sW-JL
+	for grub-devel@gnu.org; Thu, 17 Mar 2016 14:58:59 -0400
+Received: from mail-lf0-x234.google.com ([2a00:1450:4010:c07::234]:36509)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1agbSm-0001J5-HI
-	for grub-devel@gnu.org; Thu, 17 Mar 2016 13:11:56 -0400
-Received: by mail-lb0-x233.google.com with SMTP id qe11so18368744lbc.3
-	for <grub-devel@gnu.org>; Thu, 17 Mar 2016 10:11:56 -0700 (PDT)
+	(envelope-from <arvidjaar@gmail.com>) id 1agd8K-0007sI-5I
+	for grub-devel@gnu.org; Thu, 17 Mar 2016 14:58:56 -0400
+Received: by mail-lf0-x234.google.com with SMTP id d82so3151057lfe.3
+	for <grub-devel@gnu.org>; Thu, 17 Mar 2016 11:58:55 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=subject:to:references:from:message-id:date:user-agent:mime-version
-	:in-reply-to:content-transfer-encoding;
-	bh=V8/2VxjCuqBPJXZtnQd0lDMbHR2OcU1RUdBwjkKesJ0=;
-	b=zJr8nAdXJ5ECKV1q36Y1xcpWNU6FL+b6OJZQt8Z13O7Fl7EprYGFEH9xLmDFCn1A0C
-	wW/kOmV8PUC65RWJ4fF6Wd/Uk0SGlkRCGNW5tfvjAGvUC402gQD3/7TOEhtOTnjDv21a
-	S5m0d9X2BQLqUg3mdRuUAEhesixIuk8ZKoJuVcneDh8oUykRlf9SSptzYHOsnT5CwAkM
-	UBvwmpImnLsO91DIXefG7YfJoSQFLQlHvWYyKx2bK30KKNJ+vpBHYeWY8vP0cJg2J/YJ
-	mlwm8rXOK9yL3bfbP9ActN6PYlJdw2SYakiGChklD5CNlIeoRdb1AYpFUczb24jYbKM6
-	7kFg==
+	h=subject:to:references:cc:from:message-id:date:user-agent
+	:mime-version:in-reply-to;
+	bh=KNHUmyQqZmLWQZmgXHlpMXy1rIKYP7/u361lsB5r+ac=;
+	b=QLdq2q+fj0wFNMTsrsoFQvZGboaNkjbBAvrPwBjszBdDz6+Sb9mKAwcc9xFSSNJZUO
+	Ns2PelzqjOCGXgCPDmxeveNhfg8OEuX8/PQ6XMsJTbwbf5WXg+DwG4cpMm2QrFBA2rcZ
+	4GKlQxbr2Hp8Qpe7DKeGVpVhwkx3kaTyrxk/E70YnXCqpdfAJoh7gagiO1/93lpEejqf
+	8qmQ1DwydSsK8eN3gK8Az910AUP34A2xm9OCJpjrf8/9UWeFOfqDHOgFGMrYii9LM/KG
+	Kgw6oXkjbNuEWcA0VG2fQm9Tjtjd/Q1z3djzuq3FrhADCBtx//c9s+IPDvJpnHDNQ7Ze
+	YDgg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20130820;
-	h=x-gm-message-state:subject:to:references:from:message-id:date
-	:user-agent:mime-version:in-reply-to:content-transfer-encoding;
-	bh=V8/2VxjCuqBPJXZtnQd0lDMbHR2OcU1RUdBwjkKesJ0=;
-	b=CZXrLiDTIiJR6sOFKZXV/vw+2CfEIfQzKWkoeP/WzPbwTewraX7mVhHjR/kgPoqCx2
-	TU6n1sO6/nwwLHaxLxY4LB9AHshxIWXbpn3ZEOIjahIqY0tCxm5jID4JCHBK2NQe5hFS
-	2a19Js6Xu/mQCotqnrYA86MAkBsQOUg7IGSPHGIrZUi3kNylM5F11ERsyuv9RfGqY9/1
-	9HxYnxLa4wpgB8fEkdv5wIz9ts18UnnzgvC1hJuSskGFKp8/7wmd0Uf10l1PvXEhgIkM
-	Cv2j7uvC7LLxs1i4y+BEweFZPk+0JLkOeaJYsW4PBL9aAa5Lc5PA5bmZanwq5bNDUMfh
-	cKyQ==
-X-Gm-Message-State: AD7BkJJhkR/DHeNk2ykhSTOCI+SjvW51OQ5wDl4iicWw2i8eNTwoQFH9bt33w7N3NNYOIQ==
-X-Received: by 10.112.55.200 with SMTP id u8mr3106766lbp.51.1458234715825;
-	Thu, 17 Mar 2016 10:11:55 -0700 (PDT)
+	h=x-gm-message-state:subject:to:references:cc:from:message-id:date
+	:user-agent:mime-version:in-reply-to;
+	bh=KNHUmyQqZmLWQZmgXHlpMXy1rIKYP7/u361lsB5r+ac=;
+	b=LxkIuJpe6z71JuiIImHNb8YnVqDVmZ1jdgGfnFJ6JxboCqwvAgPE2kMm5aMnPZcHs1
+	ixJ+3EzPKNY75iy/Xlg/zAqvWovDmRhiZSWLs58TsSTcS5colhibRzZOCT5jbC43lH18
+	Vz/eH61nSA9dPhoaBcCmNhkXfsvpN+o4x/8mibpbOMry4S80Td0QQK1VDVkxAYJy6c9F
+	3lvCd3xzEUexG7u9mPV3EEdQkiV5xtjDJwL/ckuF6nqQZ5L3brqU/BEGMv39qlUvGX45
+	Gyf4DqQNEtI7M05jU4JuXJe2GJx3qe//GyEcH4YDf8hPgBqQkllDq4eKWxB1HV6wzoRJ
+	FpzQ==
+X-Gm-Message-State: AD7BkJK0kLshpEBY4wPecLK51+bhRJelvnBZAT4AHpc6KO8VtN2AXLUqmcS6XolhdPxCyg==
+X-Received: by 10.25.209.83 with SMTP id i80mr4543619lfg.74.1458241135195;
+	Thu, 17 Mar 2016 11:58:55 -0700 (PDT)
 Received: from [192.168.1.42] (ppp109-252-76-159.pppoe.spdop.ru.
 	[109.252.76.159]) by smtp.gmail.com with ESMTPSA id
-	zw5sm1514601lbb.47.2016.03.17.10.11.53 for <grub-devel@gnu.org>
+	do4sm1606676lbc.35.2016.03.17.11.58.53
 	(version=TLSv1/SSLv3 cipher=OTHER);
-	Thu, 17 Mar 2016 10:11:54 -0700 (PDT)
-Subject: Re: [PATCH] getroot: Correctly handle missing btrfs device
-	identifiers.
-To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <026301d18063$842a3010$8c7e9030$@codenest.com>
+	Thu, 17 Mar 2016 11:58:54 -0700 (PDT)
+Subject: Re: [PATCH] bootp: set is_def while processing dhcp ack
+To: Nikunj A Dadhania <nikunj@linux.vnet.ibm.com>
+References: <1458117324-5685-1-git-send-email-nikunj@linux.vnet.ibm.com>
+	<CAA91j0VZ6oc4xjZQ_aP7zF3==TqUsdZtTPC=tJUnidBjsN6u7g@mail.gmail.com>
+	<87h9g63ey5.fsf@abhimanyu.in.ibm.com>
+	<CAA91j0XWFNL-ZrLOS2PkR0Kmbn=8Nji_Ju-YtzNgkyJZS8eLRg@mail.gmail.com>
+	<87a8lxwrw7.fsf@abhimanyu.in.ibm.com>
+	<CAA91j0ULT3brzX6uW8pm94eSNru37rdn9nnDpRfEkEj0rSVa_Q@mail.gmail.com>
+	<877fh1wmwl.fsf@abhimanyu.in.ibm.com>
+	<CAA91j0W_Z6=YpoS15X+8Ws7L4xb+wKW7C1Vd-69XzXPVMmCQFA@mail.gmail.com>
+	<871t79wl04.fsf@abhimanyu.in.ibm.com>
 From: Andrei Borzenkov <arvidjaar@gmail.com>
-X-Enigmail-Draft-Status: N1110
-Message-ID: <56EAE559.1080409@gmail.com>
-Date: Thu, 17 Mar 2016 20:11:53 +0300
+Message-ID: <56EAFE6C.2080701@gmail.com>
+Date: Thu, 17 Mar 2016 21:58:52 +0300
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
 	Thunderbird/38.6.0
 MIME-Version: 1.0
-In-Reply-To: <026301d18063$842a3010$8c7e9030$@codenest.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+In-Reply-To: <871t79wl04.fsf@abhimanyu.in.ibm.com>
+Content-Type: multipart/mixed; boundary="------------080802020803000801090809"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2a00:1450:4010:c04::233
+X-Received-From: 2a00:1450:4010:c07::234
+Cc: The development of GNU GRUB <grub-devel@gnu.org>, mpe@ellerman.id.au
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -71,81 +77,132 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 17 Mar 2016 17:12:05 -0000
+X-List-Received-Date: Thu, 17 Mar 2016 18:59:01 -0000
 
-17.03.2016 18:41, James Johnston РїРёС€РµС‚:
-> From 97bcb9eb8c34329a8ca1ec88fd89296e273ceb24 Mon Sep 17 00:00:00 2001
-> From: James Johnston <johnstonj.public@codenest.com>
-> Date: Thu, 17 Mar 2016 15:10:49 +0000
-> Subject: [PATCH] getroot: Correctly handle missing btrfs device identifiers.
+This is a multi-part message in MIME format.
+--------------080802020803000801090809
+Content-Type: text/plain; charset=windows-1251
+Content-Transfer-Encoding: 8bit
+
+17.03.2016 11:45, Nikunj A Dadhania пишет:
+> Andrei Borzenkov <arvidjaar@gmail.com> writes:
 > 
-> The btrfs driver's BTRFS_IOC_FS_INFO ioctl only tells you the maximum
-> device ID and the number of devices.  It does not tell you which
-> device IDs may no longer be allocated - for example, if a device is
-> later deleted from the file system, its device ID won't be allocated
-> any more.
+>> On Thu, Mar 17, 2016 at 11:04 AM, Nikunj A Dadhania
+>> <nikunj@linux.vnet.ibm.com> wrote:
+>>> net_default_interface=ofnet_net:dhcp
+>>> net_default_ip=(null)
+>>> net_default_mac=(null)
+>>> net_default_server=10.0.2.2
+>>> net_ofnet_net_dhcp_boot_file=ubuntu-installer/ppc64el/powerpc-ieee1275/core.elf
+>>> net_ofnet_net_dhcp_ip=10.0.2.15
+>>> net_ofnet_net_dhcp_mac=52:54:00:12:34:56
+>>
+>>
+>> OK, we probably need to export not only name, but also IP to match
+>> default case. Could you attach bootp reply packet?
 > 
-> You must then probe each device ID with BTRFS_IOC_DEV_INFO to see if
-> it is a valid device or not.  It is not an error condition for this
-> ioctl to return ENODEV: it seems to mean that the device was deleted
-> by the user.
+> Attached the pcap file, it has the request as well as the ack.
 > 
-
-Kernel returns ENODEV if device was not found; we do not know why it was
-not found. We need some other way to verify that all devices are
-actually present to preserve current behavior.
-
-Actually we probably need to handle redundant layout where non-essential
-devices are missing but that is another topic.
-
-> Signed-off-by: James Johnston <johnstonj.public@codenest.com>
-> ---
->  grub-core/osdep/linux/getroot.c | 26 ++++++++++++++++++++------
->  1 file changed, 20 insertions(+), 6 deletions(-)
-> 
-> diff --git a/grub-core/osdep/linux/getroot.c b/grub-core/osdep/linux/getroot.c
-> index 10480b6..852f3a2 100644
-> --- a/grub-core/osdep/linux/getroot.c
-> +++ b/grub-core/osdep/linux/getroot.c
-> @@ -242,15 +242,29 @@ grub_find_root_devices_from_btrfs (const char *dir)
->        struct btrfs_ioctl_dev_info_args devi;
->        memset (&devi, 0, sizeof (devi));
->        devi.devid = i;
-> +      /* We have to probe all possible device IDs, since btrfs doesn't
-> +	 give us a list of all the valid ones.  */
->        if (ioctl (fd, BTRFS_IOC_DEV_INFO, &devi) < 0)
->  	{
-> -	  close (fd);
-> -	  free (ret);
-> -	  return NULL;
-> +	  /* ENODEV is normal, e.g. if the first device is deleted from
-> +	     an array. */
-> +	  int last_error = errno;
-> +	  if (last_error != ENODEV)
-
-Why this temporary variable? Why you cannot check errno directly?
-
-> +	    {
-> +	      grub_util_warn(_("btrfs device info could not be read "
-> +			       "for %s, device %d: errno %d"), dir, i,
-> +			       last_error);
-> +	      close (fd);
-> +	      free (ret);
-> +	      return NULL;
-> +	    }
-> +	}
-> +      else
-> +	{
-> +	  ret[j++] = xstrdup ((char *) devi.path);
-> +	  if (j >= fsi.num_devices)
-> +	    break;
->  	}
-> -      ret[j++] = xstrdup ((char *) devi.path);
-> -      if (j >= fsi.num_devices)
-> -	break;
->      }
->    close (fd);
->    ret[j] = 0;
+>> I wonder if anyone ever seen or used net_if_dhcp_server_name variable;
+>> because net_boot sets interface name to card:dhcp, this actually
+>> becomes net_card_dhcp_dhcp_server_name. Someone would sure have
+>> noticed it.
 > 
 
+Please test attached patch. It sets net_<card>_dhcp_server_ip variable.
+
+We probably need to offer programmatic way to iterate through all cards
+in CLI. But as long as you have single card with known name it should be
+OK.
+
+--------------080802020803000801090809
+Content-Type: text/x-patch;
+ name="bootp_server_ip.patch"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: attachment;
+ filename="bootp_server_ip.patch"
+
+From: Andrei Borzenkov <arvidjaar@gmail.com>
+Subject: [PATCH] bootp: export server IP as environment variable
+
+
+
+---
+ grub-core/net/bootp.c | 34 ++++++++++++++++++++++------------
+ 1 file changed, 22 insertions(+), 12 deletions(-)
+
+diff --git a/grub-core/net/bootp.c b/grub-core/net/bootp.c
+index a088244..c70cc09 100644
+--- a/grub-core/net/bootp.c
++++ b/grub-core/net/bootp.c
+@@ -142,6 +142,7 @@ grub_net_configure_by_dhcp_ack (const char *name,
+   grub_net_link_level_address_t hwaddr;
+   struct grub_net_network_level_interface *inter;
+   int mask = -1;
++  char *server_ip = 0;
+ 
+   addr.type = GRUB_NET_NETWORK_LEVEL_PROTOCOL_IPV4;
+   addr.ipv4 = bp->your_ip;
+@@ -189,15 +190,27 @@ grub_net_configure_by_dhcp_ack (const char *name,
+   if (size > OFFSET_OF (boot_file, bp))
+     grub_env_set_net_property (name, "boot_file", bp->boot_file,
+                                sizeof (bp->boot_file));
++  if (bp->server_ip)
++    {
++      server_ip = grub_xasprintf ("%d.%d.%d.%d",
++				  ((grub_uint8_t *) &bp->server_ip)[0],
++				  ((grub_uint8_t *) &bp->server_ip)[1],
++				  ((grub_uint8_t *) &bp->server_ip)[2],
++				  ((grub_uint8_t *) &bp->server_ip)[3]);
++      grub_print_error ();
++    }
++
++  if (server_ip)
++    {
++      grub_env_set_net_property (name, "server_ip", server_ip, grub_strlen (server_ip));
++      grub_print_error ();
++    }
++
+   if (is_def)
+     grub_net_default_server = 0;
+-  if (is_def && !grub_net_default_server && bp->server_ip)
++  if (is_def && !grub_net_default_server && server_ip)
+     {
+-      grub_net_default_server = grub_xasprintf ("%d.%d.%d.%d",
+-						((grub_uint8_t *) &bp->server_ip)[0],
+-						((grub_uint8_t *) &bp->server_ip)[1],
+-						((grub_uint8_t *) &bp->server_ip)[2],
+-						((grub_uint8_t *) &bp->server_ip)[3]);
++      grub_net_default_server = grub_strdup (server_ip);
+       grub_print_error ();
+     }
+ 
+@@ -207,13 +220,9 @@ grub_net_configure_by_dhcp_ack (const char *name,
+       grub_env_export ("net_default_interface");
+     }
+ 
+-  if (device && !*device && bp->server_ip)
++  if (device && !*device && server_ip)
+     {
+-      *device = grub_xasprintf ("tftp,%d.%d.%d.%d",
+-				((grub_uint8_t *) &bp->server_ip)[0],
+-				((grub_uint8_t *) &bp->server_ip)[1],
+-				((grub_uint8_t *) &bp->server_ip)[2],
+-				((grub_uint8_t *) &bp->server_ip)[3]);
++      *device = grub_xasprintf ("tftp,%s", server_ip);
+       grub_print_error ();
+     }
+   if (size > OFFSET_OF (server_name, bp)
+@@ -260,6 +269,7 @@ grub_net_configure_by_dhcp_ack (const char *name,
+   else
+     grub_errno = GRUB_ERR_NONE;
+ 
++  grub_free (server_ip);
+   return inter;
+ }
+ 
+-- 
+tg: (76eac44..) u/bootp-server-ip (depends on: master)
+
+--------------080802020803000801090809--
 
