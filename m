@@ -1,47 +1,51 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1agUvR-0007HK-OP
-	for mharc-grub-devel@gnu.org; Thu, 17 Mar 2016 06:13:05 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:57796)
+	id 1agWTP-0004sD-4H
+	for mharc-grub-devel@gnu.org; Thu, 17 Mar 2016 07:52:15 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:49330)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jirib@devio.us>) id 1agUvL-00076r-RF
-	for grub-devel@gnu.org; Thu, 17 Mar 2016 06:13:03 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1agWTN-0004ri-1Y
+	for grub-devel@gnu.org; Thu, 17 Mar 2016 07:52:13 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jirib@devio.us>) id 1agUvK-0006dD-QU
-	for grub-devel@gnu.org; Thu, 17 Mar 2016 06:12:59 -0400
-Received: from wolfman.devio.us ([98.142.108.75]:6112)
+	(envelope-from <arvidjaar@gmail.com>) id 1agWTM-0000Fu-2U
+	for grub-devel@gnu.org; Thu, 17 Mar 2016 07:52:12 -0400
+Received: from mail-io0-x233.google.com ([2607:f8b0:4001:c06::233]:36409)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jirib@devio.us>)
-	id 1agUvG-0006bK-Ag; Thu, 17 Mar 2016 06:12:54 -0400
-Received: from localhost (localhost [127.0.0.1])
-	by wolfman.devio.us (Postfix) with ESMTP id AA445201DD2;
-	Thu, 17 Mar 2016 06:12:43 -0400 (EDT)
-X-Virus-Scanned: amavisd-new at devio.us
-Received: from wolfman.devio.us ([127.0.0.1])
-	by localhost (wolfman.devio.us [127.0.0.1]) (amavisd-new, port 10024)
-	with ESMTP id tec13ZCZ9eTZ; Thu, 17 Mar 2016 06:12:40 -0400 (EDT)
-Received: by wolfman.devio.us (Postfix, from userid 2589)
-	id 944CA201DCB; Thu, 17 Mar 2016 06:12:40 -0400 (EDT)
-Date: Thu, 17 Mar 2016 06:12:40 -0400
-To: Andrei Borzenkov <arvidjaar@gmail.com>
-Subject: Re: [openbsd] 2.02-beta3: build fails - getroot.c:(.text+0x2b):
-	undefined reference to `getrawpartition'
-Message-ID: <20160317101239.GY17281@wolfman.devio.us>
-References: <20160312165742.GR17281@wolfman.devio.us>
-	<56E45FFB.3070807@gmail.com>
-	<20160312195423.GS17281@wolfman.devio.us>
-	<56E4FD87.1040009@gmail.com>
-	<20160314181957.GV17281@wolfman.devio.us>
-	<56E706FC.4000905@gmail.com>
+	(envelope-from <arvidjaar@gmail.com>) id 1agWTL-0000Ep-Uh
+	for grub-devel@gnu.org; Thu, 17 Mar 2016 07:52:12 -0400
+Received: by mail-io0-x233.google.com with SMTP id g184so38326042ioa.3
+	for <grub-devel@gnu.org>; Thu, 17 Mar 2016 04:52:11 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=mime-version:date:message-id:subject:from:to;
+	bh=6p9vrnToD0nOejfgqeWb2foSu76mAT9eSH4PRes7wew=;
+	b=T+c4mcr8HrRVs4lsYvesAdQQTbFjAaZ2nzH9rHL23A/RE2VKyfozRJWsSK1UJb5HG2
+	Yz5ofTB5hoD70Zi3NJkwU2OrYuiWv0G2yAMHvwh/xi508jIVc4nH4Nf6ETUulQzc482s
+	TRKYNpKWXnH7mo8BAh7T/L7ES+r15D91CwRrR6tqpfo8LdC5H1VXCzHDwnN4cGnV3EzI
+	2qPQdZqCsBUeISDvXx/4JTkcTyh23KZrvlEP4noVA0Kr8UwVbXxyd6+/1iIfMrVm1fsF
+	pVGF1ePCncSDrU8F2eBqT5p9s7ZkSNWei5bhlqelKy9q7eSW22mMvPCq0uPS+ipnWHQ4
+	jLoQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20130820;
+	h=x-gm-message-state:mime-version:date:message-id:subject:from:to;
+	bh=6p9vrnToD0nOejfgqeWb2foSu76mAT9eSH4PRes7wew=;
+	b=i4enmTMdzeRI6RlclJdXe+ypArNhCJXia/LC76WGfY8D6g9AhVlodNIo6LmhIe5V6x
+	qa9rXlf6FKZ7mCPyE5/KTRa7RAK5OwgYw2Zx3XAiMF4Crl0VUfjh40odjy9yAg0TJnl8
+	WINOUklVhe0V+01qkoGBFOp1WretQjlwUUBT9BSmARLNRsrNqpk0C8/gC9eUORj8O3S4
+	BtH6DxzoOPXBHq9BzozmRycrR1TQBR1WhoygpS4C6YYzJmwOOwD7nHnX65p+j1wrNXnO
+	75jBJ8w6hfpVMG5iI+gs8+rPnzxVSa6rgdfrDtJvEYv++SHkC4H26WTE0xlWtZtiOhxn
+	ghuw==
+X-Gm-Message-State: AD7BkJItURJPkQ0GIbJMAvFYjoO+X4mIPR8GFktiynYr26JpjWYrZgiodPJoAFEsz+oth1SJi3A3PBveqpm8bw==
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <56E706FC.4000905@gmail.com>
-uFrom: Jiri B <jirib@devio.us>
-User-Agent: Mutt/1.5.23 (2014-03-12)
-From: jirib@devio.us (Jiri B)
-X-detected-operating-system: by eggs.gnu.org: OpenBSD 4.x-5.x
-X-Received-From: 98.142.108.75
-Cc: bug-grub@gnu.org, The development of GNU GRUB <grub-devel@gnu.org>
+X-Received: by 10.107.148.202 with SMTP id w193mr10338516iod.82.1458215531422; 
+	Thu, 17 Mar 2016 04:52:11 -0700 (PDT)
+Received: by 10.107.164.38 with HTTP; Thu, 17 Mar 2016 04:52:11 -0700 (PDT)
+Date: Thu, 17 Mar 2016 14:52:11 +0300
+Message-ID: <CAA91j0Wrxjm=jgjCzKVK-1HqW_Gs7HQXk9JdEicMzzjaJrWEvA@mail.gmail.com>
+Subject: soft-float test fails on gcc 4.4
+From: Andrei Borzenkov <arvidjaar@gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset=UTF-8
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 2607:f8b0:4001:c06::233
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -54,39 +58,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 17 Mar 2016 10:13:04 -0000
+X-List-Received-Date: Thu, 17 Mar 2016 11:52:14 -0000
 
-On Mon, Mar 14, 2016 at 09:46:20PM +0300, Andrei Borzenkov wrote:
-> >>> $ tar tzvf /home/jirib/openbsd/packages/amd64/all/grub-2.02-beta3.tgz | grep lzma_decompress
-> >>> -r-xr-xr-x  1 root     bin           3904 Jan  1  1970 lib/grub/i386-pc/lzma_decompress.image
-> >>> -r--r--r--  1 root     bin      134480024 Jan  1  1970 lib/grub/i386-pc/lzma_decompress.img
-> >> [...]
-> >> No. Something went wrong with section addresses/offsets. Please test
-> >> 2.02~beta2 - do you observe the same problem? Please upload
-> 
-> Did you test beta2?
+I noticed on CentOS
 
-Hi, sorry for delay. Yes I tried beta2, same result.
+[root@catsp-cent ~]# gcc --version
+gcc (GCC) 4.4.6 20120305 (Red Hat 4.4.6-4)
+Copyright (C) 2010 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
 
-> >> lzma_decompress.image. Where obcopy comes from (obcopy --version)? What
-> >> assembler is used?
-> > 
-> > $ objcopy -V
-> > GNU objcopy 2.17
-> > Copyright 2005 Free Software Foundation, Inc.
-> > This program is free software; you may redistribute it under the terms of
-> > the GNU General Public License.  This program has absolutely no warranty.
-> > [...]
-> 
-> I asked lzma_decompress.image, not img. img is too late.
 
-I apologize, I missed valid filename. So here as lzma_decompress.image from beta3
-(as beta2 got same huge img file).
+gcc: unrecognized option '-Xclang'
+gcc: unrecognized option '-Xclang'
+gcc: unrecognized option '-no-implicit-float'
+configure:25075: $? = 0
+configure:25082: result: -msoft-float -Xclang -msoft-float -Xclang
+-no-implicit-float
 
-http://afterboot.cz/pub/lzma_decompress.image
-SHA256 (lzma_decompress.image) = 3968a35c3fc2570cf1a888179433f23a7319d104c8622c71e501f4ba6ca38308
-
-Thank you for help.
-
-j.
+Which adds this string to compiler options. Not have idea how to fix
+it right now.
 
