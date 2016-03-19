@@ -1,62 +1,59 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ah0Oa-0005gi-E9
-	for mharc-grub-devel@gnu.org; Fri, 18 Mar 2016 15:49:16 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:37162)
+	id 1ah5IS-0004II-3Q
+	for mharc-grub-devel@gnu.org; Fri, 18 Mar 2016 21:03:16 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:39594)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1ah0OX-0005co-Iw
-	for grub-devel@gnu.org; Fri, 18 Mar 2016 15:49:14 -0400
+	(envelope-from <matthew.t.rivard@intel.com>) id 1ah5IP-0004I4-Br
+	for grub-devel@gnu.org; Fri, 18 Mar 2016 21:03:14 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1ah0OW-0003To-Dm
-	for grub-devel@gnu.org; Fri, 18 Mar 2016 15:49:13 -0400
-Received: from mail-wm0-x22b.google.com ([2a00:1450:400c:c09::22b]:34372)
+	(envelope-from <matthew.t.rivard@intel.com>) id 1ah5IM-0001Y5-64
+	for grub-devel@gnu.org; Fri, 18 Mar 2016 21:03:13 -0400
+Received: from mga02.intel.com ([134.134.136.20]:15576)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>)
-	id 1ah0OT-0003TK-Na; Fri, 18 Mar 2016 15:49:09 -0400
-Received: by mail-wm0-x22b.google.com with SMTP id p65so82736995wmp.1;
-	Fri, 18 Mar 2016 12:49:09 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:references:in-reply-to:from:date:message-id:subject:to
-	:cc; bh=8QZAFnmkS328xZU6I2H2+KCGXbdI9lkO/n/A+Jjm6Jk=;
-	b=o0uXZ++CkBouKCbQnEd/tw6PCGsqS/kkhSWBXDj9/yJv+2ld2NfbQIDOYFQ1vi7IIH
-	2CLWQd+sXKlxPxMzz4H9p3PUpEvDAsHHC9kwSktk/ieruu70aG86zNDlKbgBmh881VtJ
-	JV8o5j3BTqJCFiAu89DMZEf2CZ5zjaBArKrE0446kdOzEUzgGT4Rql/s7RlRMurPBQYC
-	OucCWerrna3rVApmBny4+6ObJDvOjxv//Y3t8z/8kwzmtQDn7WjMhXH7hEHwwtsfBuh0
-	afy1g/Idfcp7WMq1YS4c/3a2ZG4R0Mna2boEjbIJIuYCc1VDo6W0x4rPqZ8A43FZXGas
-	Jzeg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20130820;
-	h=x-gm-message-state:mime-version:references:in-reply-to:from:date
-	:message-id:subject:to:cc;
-	bh=8QZAFnmkS328xZU6I2H2+KCGXbdI9lkO/n/A+Jjm6Jk=;
-	b=iR5N7nXclauEQpUg/jAwy5lu2hpGxZDnjrKmx7UZK6GUgSpFW6J5eebqR3pFF5pSGL
-	Da4rsghvAv5AByVFdiFS++nHTG3pu5MO1ykUEEjj/dxBT0FTI8GFKOD5PUyAsf/q4MFC
-	4IhPIX3CcHoEUvuApPyuzIbB8MwP0xc5THBQqAWkIsqw7fEMTnpSjo79B+qX8wxFR2JN
-	FFagffuOfdcSe4DhssjfUXNRk81HxypbBcwEt+p1pNDxTGHIVStk7SslQzWIKRmUBqX1
-	yci+pzPCyul6ZMbx0ZBQnfPO8fh/uZvAy3N41ZQJSN4WmYzjCosIt5SI08jSydL6y3y2
-	e6rg==
-X-Gm-Message-State: AD7BkJIA2n20lBj9I/ZWAScOVMCnHHTsMcdCI4O96dSSQR7zLzyooM5quEJlG+wAAzqCYOLk62oP75w+Jec6Fw==
-X-Received: by 10.28.93.79 with SMTP id r76mr1159497wmb.32.1458330548678; Fri,
-	18 Mar 2016 12:49:08 -0700 (PDT)
+	(envelope-from <matthew.t.rivard@intel.com>) id 1ah5IL-0001XR-Sh
+	for grub-devel@gnu.org; Fri, 18 Mar 2016 21:03:10 -0400
+Received: from orsmga001.jf.intel.com ([10.7.209.18])
+	by orsmga101.jf.intel.com with ESMTP; 18 Mar 2016 18:03:04 -0700
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="5.24,357,1455004800"; d="scan'208";a="914350465"
+Received: from orsmsx105.amr.corp.intel.com ([10.22.225.132])
+	by orsmga001.jf.intel.com with ESMTP; 18 Mar 2016 18:03:04 -0700
+Received: from orsmsx151.amr.corp.intel.com (10.22.226.38) by
+	ORSMSX105.amr.corp.intel.com (10.22.225.132) with Microsoft SMTP Server
+	(TLS) id 14.3.248.2; Fri, 18 Mar 2016 18:03:03 -0700
+Received: from orsmsx102.amr.corp.intel.com ([169.254.3.42]) by
+	ORSMSX151.amr.corp.intel.com ([169.254.7.222]) with mapi id
+	14.03.0248.002; Fri, 18 Mar 2016 18:03:03 -0700
+From: "Rivard, Matthew T" <matthew.t.rivard@intel.com>
+To: Andrei Borzenkov <arvidjaar@gmail.com>, The development of GNU GRUB
+	<grub-devel@gnu.org>
+Subject: RE: [PATCH][WiP] native DHCPv4 support in net_bootp
+Thread-Topic: [PATCH][WiP] native DHCPv4 support in net_bootp
+Thread-Index: AQHRUT2a4mhbBciTHE6lW5iCJcrYkp9gU13A
+Date: Sat, 19 Mar 2016 01:03:03 +0000
+Message-ID: <EEEB59C9688B214382E250B0063276B97FF181@ORSMSX102.amr.corp.intel.com>
+References: <EEEB59C9688B214382E250B0063276B96CEE43@ORSMSX102.amr.corp.intel.com>
+	<55FB8A5F.6040404@gmail.com>
+	<EEEB59C9688B214382E250B0063276B96CF050@ORSMSX102.amr.corp.intel.com>
+	<561DF29D.70702@gmail.com>
+	<EEEB59C9688B214382E250B0063276B96EEFB8@ORSMSX102.amr.corp.intel.com>
+	<561E990D.90205@gmail.com>
+	<EEEB59C9688B214382E250B0063276B96EF03B@ORSMSX102.amr.corp.intel.com>
+	<561EB696.5070909@gmail.com> <569BB641.4040609@gmail.com>
+In-Reply-To: <569BB641.4040609@gmail.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+x-titus-metadata-40: eyJDYXRlZ29yeUxhYmVscyI6IiIsIk1ldGFkYXRhIjp7Im5zIjoiaHR0cDpcL1wvd3d3LnRpdHVzLmNvbVwvbnNcL0ludGVsMyIsImlkIjoiM2FmMjE5NzgtMjhhMi00NDM4LTgyZDEtMDI2NjcyYTQzYzFlIiwicHJvcHMiOlt7Im4iOiJDVFBDbGFzc2lmaWNhdGlvbiIsInZhbHMiOlt7InZhbHVlIjoiQ1RQX0lDIn1dfV19LCJTdWJqZWN0TGFiZWxzIjpbXSwiVE1DVmVyc2lvbiI6IjE1LjkuNi42IiwiVHJ1c3RlZExhYmVsSGFzaCI6IlVmbnJEaVZralkyaDZuQlhVamJYN0hIcmdtaHZSOVdzcDExY004WDllYmc9In0=
+x-ctpclassification: CTP_IC
+x-originating-ip: [10.22.254.140]
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 MIME-Version: 1.0
-References: <20160312195423.GS17281@wolfman.devio.us>
-	<56E4FD87.1040009@gmail.com>
-	<20160314181957.GV17281@wolfman.devio.us> <56E706FC.4000905@gmail.com>
-	<20160317101239.GY17281@wolfman.devio.us> <56EAD33C.2020805@gmail.com>
-	<CAEaD8JMs_H8bXes6jhKZ9NRvE5bo2g-V65enCcUZNotyoCQGsw@mail.gmail.com>
-	<56EAD654.9080509@gmail.com> <20160317205641.GB32407@wolfman.devio.us>
-	<56EB7577.2010503@gmail.com> <20160318130142.GE32407@wolfman.devio.us>
-	<56EC3279.2020909@gmail.com>
-In-Reply-To: <56EC3279.2020909@gmail.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Fri, 18 Mar 2016 19:48:58 +0000
-Message-ID: <CAEaD8JPNp=_bkS9Ovfkq6qf9ak0Ji94hHJ1BLPgGxHcg67Ez7Q@mail.gmail.com>
-Subject: Re: [openbsd] 2.02-beta3: build fails - getroot.c:(.text+0x2b):
-	undefined reference to `getrawpartition'
-To: Andrei Borzenkov <arvidjaar@gmail.com>, Jiri B <jirib@devio.us>
-Content-Type: multipart/alternative; boundary=001a1145b40c51b8f2052e580ab9
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2a00:1450:400c:c09::22b
-Cc: bug-grub@gnu.org, The development of GNU GRUB <grub-devel@gnu.org>
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 134.134.136.20
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -69,124 +66,43 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 18 Mar 2016 19:49:14 -0000
+X-List-Received-Date: Sat, 19 Mar 2016 01:03:14 -0000
 
---001a1145b40c51b8f2052e580ab9
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-
-If it solves the problem, go ahead
-
-Le ven. 18 mars 2016 17:53, Andrei Borzenkov <arvidjaar@gmail.com> a =C3=A9=
-crit :
-
-> 18.03.2016 16:01, Jiri B =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
-> > On Fri, Mar 18, 2016 at 06:26:47AM +0300, Andrei Borzenkov wrote:
-> >>> [...]
-> >>>   CFLAGS=3D-ftrampolines -fno-stack-protector -fno-pie -nopie
-> >>>
-> >>> So I gave it a try and it seems better (?)
-> >>>
-> >>> $ ls -l
-> /home/jirib/openbsd/pobj/grub-2.02-beta3/fake-amd64/usr/local/lib/grub/i3=
-86-pc/
-> lzma_decompress.im*
-> >>> -rwxr-xr-x  1 jirib  wheel  3068 Mar 17 21:45
-> /home/jirib/openbsd/pobj/grub-2.02-beta3/fake-amd64/usr/local/lib/grub/i3=
-86-pc/lzma_decompress.image*
-> >>> -rw-r--r--  1 jirib  wheel  2832 Mar 17 21:45
-> /home/jirib/openbsd/pobj/grub-2.02-beta3/fake-amd64/usr/local/lib/grub/i3=
-86-pc/lzma_decompress.img
-> >>>
-> >>> $ objdump -f
-> /home/jirib/openbsd/pobj/grub-2.02-beta3/fake-amd64/usr/local/lib/grub/i3=
-86-pc/lzma_decompress.image
-> >>>
-> >>>
-> /home/jirib/openbsd/pobj/grub-2.02-beta3/fake-amd64/usr/local/lib/grub/i3=
-86-pc/lzma_decompress.image:
->    file format elf32-i386
-> >>> architecture: i386, flags 0x00000002:
-> >>> EXEC_P
-> >>> start address 0x00008200
-> >>>
-> >>> It is OK?
-> >>>
-> >>
-> >> It certainly looks better than before. Does it actually work?
-> >>
-> >> We aready use -fno-PIE, looks like we need to explicitly check for
-> >> -fno-pie as well.
-> >
-> > I just booted OpenBSD from "native OpenBSD" grub2:
-> >
->
-> Good. Please test attached patch.
->
-> @Vladimir: I was unsure whether to add explicit -fpie test, but at the
-> end I do not see what it buys us. Both options have been introduced at
-> the same time and we want neither enabled. Current test covers both.
->
-> Is it OK to commit?
->
-
---001a1145b40c51b8f2052e580ab9
-Content-Type: text/html; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-
-<p dir=3D"ltr">If it solves the problem, go ahead</p>
-<br><div class=3D"gmail_quote"><div dir=3D"ltr">Le ven. 18 mars 2016 17:53,=
- Andrei Borzenkov &lt;<a href=3D"mailto:arvidjaar@gmail.com">arvidjaar@gmai=
-l.com</a>&gt; a =C3=A9crit=C2=A0:<br></div><blockquote class=3D"gmail_quote=
-" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">1=
-8.03.2016 16:01, Jiri B =D0=BF=D0=B8=D1=88=D0=B5=D1=82:<br>
-&gt; On Fri, Mar 18, 2016 at 06:26:47AM +0300, Andrei Borzenkov wrote:<br>
-&gt;&gt;&gt; [...]<br>
-&gt;&gt;&gt;=C2=A0 =C2=A0CFLAGS=3D-ftrampolines -fno-stack-protector -fno-p=
-ie -nopie<br>
-&gt;&gt;&gt;<br>
-&gt;&gt;&gt; So I gave it a try and it seems better (?)<br>
-&gt;&gt;&gt;<br>
-&gt;&gt;&gt; $ ls -l /home/jirib/openbsd/pobj/grub-2.02-beta3/fake-amd64/us=
-r/local/lib/grub/i386-pc/<a href=3D"http://lzma_decompress.im" rel=3D"noref=
-errer" target=3D"_blank">lzma_decompress.im</a>*<br>
-&gt;&gt;&gt; -rwxr-xr-x=C2=A0 1 jirib=C2=A0 wheel=C2=A0 3068 Mar 17 21:45 /=
-home/jirib/openbsd/pobj/grub-2.02-beta3/fake-amd64/usr/local/lib/grub/i386-=
-pc/lzma_decompress.image*<br>
-&gt;&gt;&gt; -rw-r--r--=C2=A0 1 jirib=C2=A0 wheel=C2=A0 2832 Mar 17 21:45 /=
-home/jirib/openbsd/pobj/grub-2.02-beta3/fake-amd64/usr/local/lib/grub/i386-=
-pc/lzma_decompress.img<br>
-&gt;&gt;&gt;<br>
-&gt;&gt;&gt; $ objdump -f /home/jirib/openbsd/pobj/grub-2.02-beta3/fake-amd=
-64/usr/local/lib/grub/i386-pc/lzma_decompress.image<br>
-&gt;&gt;&gt;<br>
-&gt;&gt;&gt; /home/jirib/openbsd/pobj/grub-2.02-beta3/fake-amd64/usr/local/=
-lib/grub/i386-pc/lzma_decompress.image:=C2=A0 =C2=A0 =C2=A0file format elf3=
-2-i386<br>
-&gt;&gt;&gt; architecture: i386, flags 0x00000002:<br>
-&gt;&gt;&gt; EXEC_P<br>
-&gt;&gt;&gt; start address 0x00008200<br>
-&gt;&gt;&gt;<br>
-&gt;&gt;&gt; It is OK?<br>
-&gt;&gt;&gt;<br>
-&gt;&gt;<br>
-&gt;&gt; It certainly looks better than before. Does it actually work?<br>
-&gt;&gt;<br>
-&gt;&gt; We aready use -fno-PIE, looks like we need to explicitly check for=
-<br>
-&gt;&gt; -fno-pie as well.<br>
-&gt;<br>
-&gt; I just booted OpenBSD from &quot;native OpenBSD&quot; grub2:<br>
-&gt;<br>
-<br>
-Good. Please test attached patch.<br>
-<br>
-@Vladimir: I was unsure whether to add explicit -fpie test, but at the<br>
-end I do not see what it buys us. Both options have been introduced at<br>
-the same time and we want neither enabled. Current test covers both.<br>
-<br>
-Is it OK to commit?<br>
-</blockquote></div>
-
---001a1145b40c51b8f2052e580ab9--
+VGhhbmtzIGZvciB0aGUgcGF0Y2gsIGZpbmFsbHkgaGFkIGFuIG9wcG9ydHVuaXR5IHRvIGFwcGx5
+IGl0IGFuZCB0ZXN0IGl0LiAgIEl0IGRpZCByZXF1aXJlIGRpc2FibGluZyAtV2Vycm9yIGluIG9y
+ZGVyIGZvciB0aGUgZGlmZiB0aGF0IHdhcyBvcmlnaW5hbGx5IHN1cHBsaWVkIHRvIGNvbXBpbGUs
+IGFzIHRoZXJlJ3MgYSBjb3VwbGUgb2YgdmFyaWFibGVzIHRoYXQgd2VyZSB0aHJvd2luZyB1bmlu
+aXRpYWxpemVkIHdhcm5pbmdzLiAgDQoNCg0KLS0tLS1PcmlnaW5hbCBNZXNzYWdlLS0tLS0NCkZy
+b206IEFuZHJlaSBCb3J6ZW5rb3YgW21haWx0bzphcnZpZGphYXJAZ21haWwuY29tXSANClNlbnQ6
+IFN1bmRheSwgSmFudWFyeSAxNywgMjAxNiA3OjQyIEFNDQpUbzogUml2YXJkLCBNYXR0aGV3IFQg
+PG1hdHRoZXcudC5yaXZhcmRAaW50ZWwuY29tPjsgVGhlIGRldmVsb3BtZW50IG9mIEdOVSBHUlVC
+IDxncnViLWRldmVsQGdudS5vcmc+DQpTdWJqZWN0OiBbUEFUQ0hdW1dpUF0gbmF0aXZlIERIQ1B2
+NCBzdXBwb3J0IGluIG5ldF9ib290cA0KDQoxNC4xMC4yMDE1IDIzOjA5LCBBbmRyZWkgQm9yemVu
+a292INC/0LjRiNC10YI6DQo+IDE0LjEwLjIwMTUgMjE6MDksIFJpdmFyZCwgTWF0dGhldyBUINC/
+0LjRiNC10YI6DQo+PiBKdXN0IGdvaW5nIGJ5IHRoZXNlIGRlZmluaXRpb25zIG9mIGJvb3RwIGFu
+ZCBkaGNwIGhlcmU6DQo+PiBodHRwczovL3RlY2huZXQubWljcm9zb2Z0LmNvbS9lbi11cy9saWJy
+YXJ5L2NjNzgxMjQzJTI4dj13cy4xMCUyOS5hc3ANCj4+IHgNCj4+DQo+PiBUaGUgbmV0X2Jvb3Rw
+IG9ubHkgd29ya3Mgd2l0aCBhIGJvb3RwIGVuYWJsZWQgc2NvcGUgb24gdGhlIGRoY3Agc2VydmVy
+DQo+PiBhZnRlciBjaGFpbmluZyBmcm9tIGlQWEUgdG8gZ3J1YjIuICAgV2l0aG91dCBhICJib290
+cCIgc2NvcGUgc2V0dXAgb24NCj4+IHRoZSBkaGNwLCBjYWxsaW5nIG5ldF9ib290cCBvbiB0aGUg
+YWRhcHRlciBmYWlscyB0byBnZXQgYW4gSVAgYWRkcmVzcy4NCj4+DQo+PiBTbywgSSBndWVzcyBJ
+IGNvdWxkIG1vcmUgY2xlYXJseSB3b3JkIHRoYXQgdGhlIGJvb3RwIHByb3RvY29sIHdvcmtzIA0K
+Pj4gd2hlbiBjYWxsaW5nIG5ldF9ib290cCwgYnV0IHN0YW5kYXJkIGRoY3AgaXNuJ3QuDQo+Pg0K
+PiANCj4gSG1tIC4uLiB5b3UgYXJlIHJpZ2h0OyB3ZSBhcmUgYWN0dWFsbHkgZG9pbmcgQk9PVFAg
+aGVyZSwgbm90IERIQ1AuDQo+IA0KDQpUaGlzIHBhdGNoIGFkZHMgc3VwcG9ydCBmb3IgbmF0aXZl
+IERIQ1B2NCBhbmQgcmVtb3ZlcyByZXF1aXJlbWVudCBmb3IgQk9PVFAgY29tcGF0aWJpbGl0eSBz
+dXBwb3J0IGluIERIQ1Agc2VydmVyLg0KDQpUaGlzIGlzIHdvcmsgaW4gcHJvZ3Jlc3MsIGJ1dCB0
+aGlzIHdvcmtzIGZvciBtZSBpbiB0ZXN0IGVudmlyb25tZW50Lg0KDQpQYXRjaCBjaGFuZ2VzIG5l
+dF9ib290cCB0byBpbXBsZW1lbnQgZnVsbCBESENQIHRyYW5zYWN0aW9uLiBpdCBzdGlsbCAvc2hv
+dWxkLyB3b3JrIHdpdGggQk9PVFAgcHVyZSBzZXJ2ZXIgKHVudGVzdGVkLCBJIGRvIG5vdCBoYXZl
+IG9uZSkuIEl0IGFsc28gcmUtaW1wbGVtZW50cyBvcHRpb24gcHJvY2Vzc2luZyB0byBzdXBwb3J0
+IG92ZXJsb2FkZWQgZmllbGRzIGFuZCBjb25zb2xpZGF0ZXMgaXQgaW4gb25lIHBsYWNlLg0KDQpX
+aGF0IGlzIGN1cnJlbnRseSBub3QgaW1wbGVtZW50ZWQNCg0KLSBwZXIgaW50ZXJmYWNlLCBwZXIg
+dHJhbnNhY3Rpb24gc3RhZ2UgcmV0cmFuc21pdCB0aW1lci4gV2lsbCBiZSBkb25lLg0KDQotIERI
+Q1Agc2VydmVyIHNlbGVjdGlvbi4gV2UgdGFrZSBmaXJzdCBESENQT0ZGRVIgb3IgQk9PVFBSRVBM
+WS4gTm8gcGxhbnMgdG8gaW1wbGVtZW50Lg0KDQotIERIQ1Agb3B0aW9uIGNvbmNhdGVuYXRpb24g
+KFJGQzMzOTYpLiBJIGRvIG5vdCBleHBlY3QgdG8gaGl0IGl0IGluIHJlYWwgbGlmZTsgY291bGQg
+YmUgaW1wbGVtZW50ZWQgcmVsYXRpdmVseSBlYXN5IGlmIG5lZWRlZC4NCg0KLSBjbGllbnQgaWRl
+bnRpZmllciAoUkZDNjg0MikuIEkgZG8gbm90IGV4cGVjdCB0byBoaXQgaXQgaW4gcmVhbCBsaWZl
+OyBjb3VsZCBiZSBhZGRlZCBlYXNpbHkgaWYgbmVlZGVkLg0K
 
