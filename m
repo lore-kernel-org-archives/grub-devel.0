@@ -1,38 +1,49 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1akqKc-0002uq-Mq
-	for mharc-grub-devel@gnu.org; Tue, 29 Mar 2016 05:53:02 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:51194)
+	id 1akqW4-0000RW-MR
+	for mharc-grub-devel@gnu.org; Tue, 29 Mar 2016 06:04:52 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:55557)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1akqKZ-0002ps-Fg
-	for grub-devel@gnu.org; Tue, 29 Mar 2016 05:53:00 -0400
+	(envelope-from <daniel.kiper@oracle.com>) id 1akqW1-0000LD-Bn
+	for grub-devel@gnu.org; Tue, 29 Mar 2016 06:04:50 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1akqKV-0006Sd-Dr
-	for grub-devel@gnu.org; Tue, 29 Mar 2016 05:52:59 -0400
-Received: from mx2.suse.de ([195.135.220.15]:35964)
+	(envelope-from <daniel.kiper@oracle.com>) id 1akqVy-0001VO-2F
+	for grub-devel@gnu.org; Tue, 29 Mar 2016 06:04:49 -0400
+Received: from aserp1040.oracle.com ([141.146.126.69]:49227)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1akqKV-0006SH-2H
-	for grub-devel@gnu.org; Tue, 29 Mar 2016 05:52:55 -0400
-X-Virus-Scanned: by amavisd-new at test-mx.suse.de
-Received: from relay1.suse.de (charybdis-ext.suse.de [195.135.220.254])
-	by mx2.suse.de (Postfix) with ESMTP id 83208AC46;
-	Tue, 29 Mar 2016 09:52:53 +0000 (UTC)
+	(envelope-from <daniel.kiper@oracle.com>) id 1akqVx-0001Ui-RR
+	for grub-devel@gnu.org; Tue, 29 Mar 2016 06:04:45 -0400
+Received: from aserv0022.oracle.com (aserv0022.oracle.com [141.146.126.234])
+	by aserp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
+	ESMTP id u2TA4gt7016549
+	(version=TLSv1 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK);
+	Tue, 29 Mar 2016 10:04:42 GMT
+Received: from userv0121.oracle.com (userv0121.oracle.com [156.151.31.72])
+	by aserv0022.oracle.com (8.13.8/8.13.8) with ESMTP id u2TA4ffk002074
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK);
+	Tue, 29 Mar 2016 10:04:42 GMT
+Received: from abhmp0010.oracle.com (abhmp0010.oracle.com [141.146.116.16])
+	by userv0121.oracle.com (8.13.8/8.13.8) with ESMTP id u2TA4fWV025243;
+	Tue, 29 Mar 2016 10:04:41 GMT
+Received: from olila.local.net-space.pl (/10.175.216.8)
+	by default (Oracle Beehive Gateway v4.0)
+	with ESMTP ; Tue, 29 Mar 2016 03:04:40 -0700
+Date: Tue, 29 Mar 2016 12:04:36 +0200
+From: Daniel Kiper <daniel.kiper@oracle.com>
+To: Juergen Gross <jgross@suse.com>
 Subject: Re: [PATCH v7 00/11] grub-xen: support booting huge pv-domains
-To: The development of GNU GRUB <grub-devel@gnu.org>
+Message-ID: <20160329100436.GU3489@olila.local.net-space.pl>
 References: <1456997896-14063-1-git-send-email-jgross@suse.com>
-From: Juergen Gross <jgross@suse.com>
-Message-ID: <56FA5074.90305@suse.com>
-Date: Tue, 29 Mar 2016 11:52:52 +0200
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
-	Thunderbird/38.7.0
+	<56FA5074.90305@suse.com>
 MIME-Version: 1.0
-In-Reply-To: <1456997896-14063-1-git-send-email-jgross@suse.com>
-Content-Type: text/plain; charset=windows-1252
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x (no
-	timestamps) [generic]
-X-Received-From: 195.135.220.15
-Cc: phcoder@gmail.com, daniel.kiper@oracle.com, mchang@suse.com,
-	xen-devel@lists.xen.org
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <56FA5074.90305@suse.com>
+User-Agent: Mutt/1.5.21 (2010-09-15)
+X-Source-IP: aserv0022.oracle.com [141.146.126.234]
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
+X-Received-From: 141.146.126.69
+Cc: The development of GNU GRUB <grub-devel@gnu.org>, mchang@suse.com,
+	xen-devel@lists.xen.org, phcoder@gmail.com
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.14
 Precedence: list
@@ -45,98 +56,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 29 Mar 2016 09:53:00 -0000
+X-List-Received-Date: Tue, 29 Mar 2016 10:04:50 -0000
 
-On 03/03/16 10:38, Juergen Gross wrote:
-> The Xen hypervisor supports starting a dom0 with large memory (up to
-> the TB range) by not including the initrd and p2m list in the initial
-> kernel mapping. Especially the p2m list can grow larger than the
-> available virtual space in the initial mapping.
-> 
-> The started kernel is indicating the support of each feature via
-> elf notes.
-> 
-> This series enables grub-xen to do the same as the hypervisor.
-> 
-> Tested with:
-> - 32 bit domU (kernel not supporting unmapped initrd)
-> - 32 bit domU (kernel supporting unmapped initrd)
-> - 1 GB 64 bit domU (kernel supporting unmapped initrd, not p2m)
-> - 1 GB 64 bit domU (kernel supporting unmapped initrd and p2m)
-> - 900GB 64 bit domU (kernel supporting unmapped initrd and p2m)
+On Tue, Mar 29, 2016 at 11:52:52AM +0200, Juergen Gross wrote:
+> On 03/03/16 10:38, Juergen Gross wrote:
+> > The Xen hypervisor supports starting a dom0 with large memory (up to
+> > the TB range) by not including the initrd and p2m list in the initial
+> > kernel mapping. Especially the p2m list can grow larger than the
+> > available virtual space in the initial mapping.
+> >
+> > The started kernel is indicating the support of each feature via
+> > elf notes.
+> >
+> > This series enables grub-xen to do the same as the hypervisor.
+> >
+> > Tested with:
+> > - 32 bit domU (kernel not supporting unmapped initrd)
+> > - 32 bit domU (kernel supporting unmapped initrd)
+> > - 1 GB 64 bit domU (kernel supporting unmapped initrd, not p2m)
+> > - 1 GB 64 bit domU (kernel supporting unmapped initrd and p2m)
+> > - 900GB 64 bit domU (kernel supporting unmapped initrd and p2m)
+>
+> There has been no reaction for these patches for nearly 4 weeks now.
+> Neither has there been any response regarding my request to include
+> it in 2.02.
 
-There has been no reaction for these patches for nearly 4 weeks now.
-Neither has there been any response regarding my request to include
-it in 2.02.
+It looks that it will be taken into 2.02. Please check this email:
+http://lists.gnu.org/archive/html/grub-devel/2016-03/msg00281.html
 
-I'd really appreciate some kind of comment.
-
-
-Juergen
-
-> 
-> Changes in V7:
-> - patch 9: set initrd size once instead of in if and else clause as requested
->   by Daniel Kiper
-> - patch 10: add GRUB_PACKED attribute to structure, drop alignments in assembly
->   files as requested by Daniel Kiper
-> 
-> Changes in V6:
-> - patch 9: rename grub_xen_alloc_final() as requested by Daniel Kiper
-> 
-> Changes in V5:
-> - patch 2: set grub_errno to GRUB_ERR_NONE to avoid false error reports as
->   requested by Daniel Kiper
-> - patch 9: let call grub_xen_alloc_final() all subfunctions unconditionally
->   and let them decide whether they need to do anything as suggested by
->   Daniel Kiper
-> 
-> Changes in V4:
-> - split patch 1 into two patches as requested by Daniel Kiper
-> - patch 9 (was 8): rename grub_xen_alloc_end() as requested by Daniel Kiper
-> - patch 10 (was 9): align variables in assembly sources,
->   use separate structure define as requested by Daniel Kiper
-> 
-> Changes in V3:
-> - added new patch 1 (free memory in case of error) as requested by
->   Daniel Kiper
-> - added new patch 2 (avoid global variables) as requested by Daniel Kiper
-> - added new patch 3 (use constants for elf notes) as requested by Daniel Kiper
-> - added new patch 4 (sync with new Xen headers) in order to use constants
->   in assembly code
-> - modified patch 9 (was patch 5) to use constants instead of numbers as
->   requested by Daniel Kiper
-> 
-> Changes in V2:
-> - rebased patch 5 to current master
-> 
-> Juergen Gross (11):
->   xen: make xen loader callable multiple times
->   xen: avoid memleaks on error
->   xen: reduce number of global variables in xen loader
->   xen: add elfnote.h to avoid using numbers instead of constants
->   xen: synchronize xen header
->   xen: factor out p2m list allocation into separate function
->   xen: factor out allocation of special pages into separate function
->   xen: factor out allocation of page tables into separate function
->   xen: add capability to load initrd outside of initial mapping
->   xen: modify page table construction
->   xen: add capability to load p2m list outside of kernel mapping
-> 
->  grub-core/lib/i386/xen/relocator.S   |  87 ++--
->  grub-core/lib/x86_64/xen/relocator.S | 134 +++---
->  grub-core/lib/xen/relocator.c        |  28 +-
->  grub-core/loader/i386/xen.c          | 778 +++++++++++++++++++++++------------
->  grub-core/loader/i386/xen_fileXX.c   |  45 +-
->  include/grub/i386/memory.h           |   7 +
->  include/grub/xen/relocator.h         |   6 +-
->  include/grub/xen_file.h              |   3 +
->  include/xen/arch-x86/xen-x86_32.h    |  22 +-
->  include/xen/arch-x86/xen-x86_64.h    |   8 +-
->  include/xen/elfnote.h                | 281 +++++++++++++
->  include/xen/xen.h                    | 125 ++++--
->  12 files changed, 1076 insertions(+), 448 deletions(-)
->  create mode 100644 include/xen/elfnote.h
-> 
-
+Daniel
 
