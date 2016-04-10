@@ -1,64 +1,57 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1apHcy-0005Mw-Om
-	for mharc-grub-devel@gnu.org; Sun, 10 Apr 2016 11:50:20 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:57438)
+	id 1apKCL-0006Dy-Tu
+	for mharc-grub-devel@gnu.org; Sun, 10 Apr 2016 14:35:01 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:60934)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <pete@akeo.ie>) id 1apHcw-0005JS-9S
-	for grub-devel@gnu.org; Sun, 10 Apr 2016 11:50:19 -0400
+	(envelope-from <ignat@cloudflare.com>) id 1apKCJ-0006B1-Ub
+	for grub-devel@gnu.org; Sun, 10 Apr 2016 14:35:00 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <pete@akeo.ie>) id 1apHcs-00071z-7n
-	for grub-devel@gnu.org; Sun, 10 Apr 2016 11:50:18 -0400
-Received: from mail-wm0-x22c.google.com ([2a00:1450:400c:c09::22c]:34531)
-	by eggs.gnu.org with esmtp (Exim 4.71) (envelope-from <pete@akeo.ie>)
-	id 1apHcr-00071r-VW
-	for grub-devel@gnu.org; Sun, 10 Apr 2016 11:50:14 -0400
-Received: by mail-wm0-x22c.google.com with SMTP id l6so116897220wml.1
-	for <grub-devel@gnu.org>; Sun, 10 Apr 2016 08:50:13 -0700 (PDT)
+	(envelope-from <ignat@cloudflare.com>) id 1apKCJ-0006Kk-29
+	for grub-devel@gnu.org; Sun, 10 Apr 2016 14:34:59 -0400
+Received: from mail-yw0-x236.google.com ([2607:f8b0:4002:c05::236]:34222)
+	by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <ignat@cloudflare.com>) id 1apKCI-0006KY-UE
+	for grub-devel@gnu.org; Sun, 10 Apr 2016 14:34:58 -0400
+Received: by mail-yw0-x236.google.com with SMTP id d68so185761636ywe.1
+	for <grub-devel@gnu.org>; Sun, 10 Apr 2016 11:34:58 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=akeo-ie.20150623.gappssmtp.com; s=20150623;
-	h=subject:references:from:to:message-id:date:user-agent:mime-version
-	:in-reply-to:content-transfer-encoding;
-	bh=AnSFyqA5sRj3+Ijm5p29wbS3xZPg3xZHzS5oq/O4ILE=;
-	b=B8SLVG+6LctQ3xXpazATL3jQ7mYlIQmLC7ezoPzLYvU26scQNLRUpCQW0AtTHkQIEs
-	chQZn2zoQ38vW4ESxdtKS6EL24VDon/C//ClJYRy2U2+fqFDRf2ZTPC05bkhIsrf58G2
-	ui2abySQMuPUQ3Dv1BvTTeyiWbNzwOgibAh5m/XYnJ8xu70fA6M+/qmU3j5bLXcGQNpb
-	fGHkGUv9udJOsDdO8+paf3PjlajVsdeLLXbZSINoqbG5VRuD59QFh3AuP77+8hq+ZWrq
-	5VUvMEHbSOHaK2xbFLD/H5R0nsm92HRQFrsIMKOD9n8kTGryNKo/zEbg7GazQr4VDyBu
-	XjQQ==
+	d=cloudflare.com; s=google;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to; 
+	bh=MIoDLRcdod8e7Res/4KwpSW9O2IIHKP1N1ghL5baFbY=;
+	b=SKjfgTRhTEhwwi4jlbGVRLXJArBzSwLBQANBUWipo5HssyLTAiXZhMD1dCHdKlxAOg
+	BZNfc25NvFTDncKL3M8WA6H7kjqAisPFQERu6fFE5fWxpvPFCOIMuH724KQOfAA64RTc
+	E8VuokbYOqi+l+r5syvz2QuhnDqXSl0ZqB6hY=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20130820;
-	h=x-gm-message-state:subject:references:from:to:message-id:date
-	:user-agent:mime-version:in-reply-to:content-transfer-encoding;
-	bh=AnSFyqA5sRj3+Ijm5p29wbS3xZPg3xZHzS5oq/O4ILE=;
-	b=kkGGcal/kkeFowR0nrW/x7Z4HO7bTbGm61iLpjUcGjX/8+Y9aEY7pdpaSRKBvA6jay
-	fa5IADjSGmwN3HVy4nRuhAM3V0BG5TuTZ7Rg/dRiKg2YoiWUFAXwMOlAqaosxMI/c+Ca
-	K0ljc2tzW22sIVtYgu/gGhImQrbAtxWhSBLtDid47p7vsRKN7a0RRUfiSc+FzEUzow2b
-	B7JYHRZlTfO8N89bN1tyDWJmfvHMHtFF14UBAZToRh5ksQdFmkqdyV96A+sPSsSFrw6x
-	kWfUw8nbM/rjuzWl5/3YrHZ1DA6xbhk9Ea/bpxpOLISsj2giQ20NLByK64LKKgheSKyI
-	L9CQ==
-X-Gm-Message-State: AD7BkJIoxJZ9Cts7W5OP59VNrdNj9g3njlVgF7ud7j3T7OQsD00+TociTo0OyNlgdAdGbw==
-X-Received: by 10.28.126.21 with SMTP id z21mr14317073wmc.73.1460303412975;
-	Sun, 10 Apr 2016 08:50:12 -0700 (PDT)
-Received: from [192.168.0.10] (gge44-1-78-198-200-53.fbx.proxad.net.
-	[78.198.200.53]) by smtp.googlemail.com with ESMTPSA id
-	i5sm23236660wja.23.2016.04.10.08.50.11 for <grub-devel@gnu.org>
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Sun, 10 Apr 2016 08:50:11 -0700 (PDT)
-Subject: Re: [PATCH] fs: remove implicit compiler calls to memset/memcpy
-References: <570A5AB8.7040901@akeo.ie>
-	<CAEaD8JNm61wut+sFkc104FP0pj-Y8FVa_dzpjEgGbRikxZ6vZw@mail.gmail.com>
-From: Pete Batard <pete@akeo.ie>
-To: grub-devel@gnu.org
-Message-ID: <570A7632.1060209@akeo.ie>
-Date: Sun, 10 Apr 2016 17:50:10 +0200
-User-Agent: Mozilla/5.0 (Windows NT 10.0; WOW64; rv:38.0) Gecko/20100101
-	Thunderbird/38.7.2
+	h=x-gm-message-state:mime-version:in-reply-to:references:date
+	:message-id:subject:from:to;
+	bh=MIoDLRcdod8e7Res/4KwpSW9O2IIHKP1N1ghL5baFbY=;
+	b=lGPjXXFdWu47h/BL6RH3SGbA36t98Bssi41SZP7cOZfbn83ZNmA9MMvNGyy37vqovP
+	+Myvz/ZGWWYRRTK6xXfpbdkcKhYXswt+FmOHoblW0VBxVLaM012VfN9VdO7Nj194LNTc
+	hY8mxNUGwNOPsT1gHZXBdbYNlvbbix3j3xi6/6XJ+rK53SX6ysaQ/Q0y7MLkPp7uaY6n
+	FsRZv0bJOcuxHXriE/yBfFioWV0A/aJH7xo+GUrLx3SHvJpD62aY0+s8zKeqe+I+Hn9X
+	UCMCRKpEDgGothC/7Z00F5izD9AneT49kU5d2DM21tfclq2ygWJNgIN23ekE4VUlcQ1q
+	jvuA==
+X-Gm-Message-State: AD7BkJJbwnSh0OC9McNPJ8OT/SeZhuzVRbqeUawIhtEtyEZhW6Vmhg19YN2XKu8sD8BX6k4BWxar93UgUP3RPTFI
 MIME-Version: 1.0
-In-Reply-To: <CAEaD8JNm61wut+sFkc104FP0pj-Y8FVa_dzpjEgGbRikxZ6vZw@mail.gmail.com>
-Content-Type: text/plain; charset=windows-1252; format=flowed
-Content-Transfer-Encoding: 7bit
+X-Received: by 10.13.212.200 with SMTP id w191mr10348701ywd.330.1460313298134; 
+	Sun, 10 Apr 2016 11:34:58 -0700 (PDT)
+Received: by 10.129.153.216 with HTTP; Sun, 10 Apr 2016 11:34:58 -0700 (PDT)
+In-Reply-To: <570884B6.2000302@gmail.com>
+References: <C91F0381-2C9A-4A8A-AEE4-4743F238D34B@cloudflare.com>
+	<56FB59AD.9020804@gmail.com>
+	<CALrw=nG2FmniQUb4hWG6g-O8rz_O5xsnBMYeMbV3RzTzvNooDg@mail.gmail.com>
+	<CAA91j0XHd4LAd3u=OYTK8Q=aHY4UBgLbKv75G87zaNMGc7ChQg@mail.gmail.com>
+	<C8482B7F-BC89-4927-A6F0-DE059B210638@cloudflare.com>
+	<570884B6.2000302@gmail.com>
+Date: Sun, 10 Apr 2016 19:34:58 +0100
+Message-ID: <CALrw=nFvZQsjiCZiVZt=RPw8iUtuteexVLXGErayuZ_1HUUgMQ@mail.gmail.com>
+Subject: Re: [PATCH] verify: search keyid in hashed signature subpackets
+From: Ignat Korchagin <ignat@cloudflare.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset=UTF-8
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2a00:1450:400c:c09::22c
+X-Received-From: 2607:f8b0:4002:c05::236
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -70,32 +63,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 10 Apr 2016 15:50:19 -0000
+X-List-Received-Date: Sun, 10 Apr 2016 18:35:00 -0000
 
-On 2016.04.10 16:30, Vladimir 'phcoder' Serbinenko wrote:
-> Why is the same solution not suitable for you?
+> TBH I still think that simply setting READBUF_SIZE to 64K is the simplest solution.
 
-That's the first thing I attempted, but the MSVC compiler is uncooperative.
+I would agree, but I was just a little concerned about allocating
+large buffer. I'm not sure whether GRUB is considered to be able to
+run on very resource constrained environments and it seemed that
+per-subpacket allocation is better. But if you are sure it is OK for
+64K buffer I can rewrite the code to allocate it once before using it.
 
-If you try to redefine memset/memcpy, you get the following compiler error:
+> Just sign files and send new signatures and keys, I will commit them.
 
-error C2169: '_memcpy' : Intrinsic function, cannot be defined
+Will send with updated patch.
 
-And of course, this means that you then have to link with the standard 
-Windows MSVC libraries, which creates issues when building UEFI drivers...
+> This does more than just searching for keyid, it also hashes content, so name is misleading.
 
-Apparently, there used to be a way to disable intrinsic functions with 
-older versions of Visual Studio (using a pragma), but this capability 
-was removed in the latest versions. Either that, or Microsoft does not 
-consider memcpy and friends as belonging to the general "intrinsic" 
-category that the compiler can disable.
+Any suggestions?
 
-This means that, right now, the only option available is to patch the 
-GRUB source.
+> So you allocate full subpacket length anyway. Why not set READBUF_SIZE to max size then from the very start?
 
-Regards,
-
-/Pete
-
-
+See the comment about large buffer. This does per-subpacket
+allocation, which should be less then overall subpacket length.
 
