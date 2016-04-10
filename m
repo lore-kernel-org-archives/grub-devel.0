@@ -1,53 +1,64 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1apGO0-0004QJ-NI
-	for mharc-grub-devel@gnu.org; Sun, 10 Apr 2016 10:30:48 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:39707)
+	id 1apHcy-0005Mw-Om
+	for mharc-grub-devel@gnu.org; Sun, 10 Apr 2016 11:50:20 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:57438)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1apGNx-0004MO-Te
-	for grub-devel@gnu.org; Sun, 10 Apr 2016 10:30:47 -0400
+	(envelope-from <pete@akeo.ie>) id 1apHcw-0005JS-9S
+	for grub-devel@gnu.org; Sun, 10 Apr 2016 11:50:19 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1apGNw-0006U3-KT
-	for grub-devel@gnu.org; Sun, 10 Apr 2016 10:30:45 -0400
-Received: from mail-wm0-x233.google.com ([2a00:1450:400c:c09::233]:34444)
-	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1apGNw-0006TQ-AI
-	for grub-devel@gnu.org; Sun, 10 Apr 2016 10:30:44 -0400
-Received: by mail-wm0-x233.google.com with SMTP id l6so115529798wml.1
-	for <grub-devel@gnu.org>; Sun, 10 Apr 2016 07:30:43 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:references:in-reply-to:from:date:message-id:subject:to; 
-	bh=i/OvFs5qbIbIEvZmGcbqQ0nC2A25b1RCs1m78IsSna4=;
-	b=QztIH/rOgSJ9/Rn1+DDHJe1yosUIfXX4MCYH92AZ35TMtRvPlZWbkP//tn7DpR7tU2
-	w0DnOuhqCFcW8CLV5ytUHI2jBQ5Juk6AMXLoCVQ9Cdgt48cz1XGzIP46xx/YFFwLVFF0
-	Wrv87OEe5W4BJpHN8gzLbKy+KwVjYauBxWaT+q9EiyH36lHiA3acfuzKTStYgPr+kYTc
-	8M/JdYdpuIVNpc/0Oc66TDEhviWsAANmWW14ocPC9WWhtaGCQnF0x3EQmCz3pVfpgWcQ
-	5SKTG9Xxfc/IMOMRwvPGeFbO3e4PNjb/DHu2d+Qtbg/00itrc1bX9HnN/KokwCCZu3Bf
-	wdlw==
+	(envelope-from <pete@akeo.ie>) id 1apHcs-00071z-7n
+	for grub-devel@gnu.org; Sun, 10 Apr 2016 11:50:18 -0400
+Received: from mail-wm0-x22c.google.com ([2a00:1450:400c:c09::22c]:34531)
+	by eggs.gnu.org with esmtp (Exim 4.71) (envelope-from <pete@akeo.ie>)
+	id 1apHcr-00071r-VW
+	for grub-devel@gnu.org; Sun, 10 Apr 2016 11:50:14 -0400
+Received: by mail-wm0-x22c.google.com with SMTP id l6so116897220wml.1
+	for <grub-devel@gnu.org>; Sun, 10 Apr 2016 08:50:13 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=akeo-ie.20150623.gappssmtp.com; s=20150623;
+	h=subject:references:from:to:message-id:date:user-agent:mime-version
+	:in-reply-to:content-transfer-encoding;
+	bh=AnSFyqA5sRj3+Ijm5p29wbS3xZPg3xZHzS5oq/O4ILE=;
+	b=B8SLVG+6LctQ3xXpazATL3jQ7mYlIQmLC7ezoPzLYvU26scQNLRUpCQW0AtTHkQIEs
+	chQZn2zoQ38vW4ESxdtKS6EL24VDon/C//ClJYRy2U2+fqFDRf2ZTPC05bkhIsrf58G2
+	ui2abySQMuPUQ3Dv1BvTTeyiWbNzwOgibAh5m/XYnJ8xu70fA6M+/qmU3j5bLXcGQNpb
+	fGHkGUv9udJOsDdO8+paf3PjlajVsdeLLXbZSINoqbG5VRuD59QFh3AuP77+8hq+ZWrq
+	5VUvMEHbSOHaK2xbFLD/H5R0nsm92HRQFrsIMKOD9n8kTGryNKo/zEbg7GazQr4VDyBu
+	XjQQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20130820;
-	h=x-gm-message-state:mime-version:references:in-reply-to:from:date
-	:message-id:subject:to;
-	bh=i/OvFs5qbIbIEvZmGcbqQ0nC2A25b1RCs1m78IsSna4=;
-	b=Wnr0+b3tIxEe0s81tg2893bmcIKWtTnYtpqYlXdEA49i0YkGTlaHbIwINk3hqLbn5y
-	P43pUZg/rO7UYdjJorvQj6CJfnKOUjsQj8r3vyJOTQnVvt9r2Shfm/UH4dVjfGhfsU9Q
-	sQlSG9+1srKpGM67WJKSRtIUWl1KhXbTPlVeEJaX6if66vh3fOLxXHJe8ZnV0sV5JupF
-	FI4JAKx9/+cYxoNWq491Ou0+sNnkGm9/19cuPXPHU9aCWuBRb5b9ON+/Ftq43Cv8Cnv7
-	o0wPFGLArV6uAfL09mUIq4MNkmi6pZgg0fZZFmdnXY5GDlw2UN9BEqtiL9vuw+SfZcZ7
-	yyvg==
-X-Gm-Message-State: AD7BkJItpybdp+YyUQFOylaz7MG8a//3nYimXd3a8zHwZQQUhdUlW32iYT5QTQn83nMr3kmuAml4auRlY9591g==
-X-Received: by 10.194.121.136 with SMTP id lk8mr20482471wjb.92.1460298643214; 
-	Sun, 10 Apr 2016 07:30:43 -0700 (PDT)
-MIME-Version: 1.0
-References: <570A5AB8.7040901@akeo.ie>
-In-Reply-To: <570A5AB8.7040901@akeo.ie>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Sun, 10 Apr 2016 14:30:33 +0000
-Message-ID: <CAEaD8JNm61wut+sFkc104FP0pj-Y8FVa_dzpjEgGbRikxZ6vZw@mail.gmail.com>
+	h=x-gm-message-state:subject:references:from:to:message-id:date
+	:user-agent:mime-version:in-reply-to:content-transfer-encoding;
+	bh=AnSFyqA5sRj3+Ijm5p29wbS3xZPg3xZHzS5oq/O4ILE=;
+	b=kkGGcal/kkeFowR0nrW/x7Z4HO7bTbGm61iLpjUcGjX/8+Y9aEY7pdpaSRKBvA6jay
+	fa5IADjSGmwN3HVy4nRuhAM3V0BG5TuTZ7Rg/dRiKg2YoiWUFAXwMOlAqaosxMI/c+Ca
+	K0ljc2tzW22sIVtYgu/gGhImQrbAtxWhSBLtDid47p7vsRKN7a0RRUfiSc+FzEUzow2b
+	B7JYHRZlTfO8N89bN1tyDWJmfvHMHtFF14UBAZToRh5ksQdFmkqdyV96A+sPSsSFrw6x
+	kWfUw8nbM/rjuzWl5/3YrHZ1DA6xbhk9Ea/bpxpOLISsj2giQ20NLByK64LKKgheSKyI
+	L9CQ==
+X-Gm-Message-State: AD7BkJIoxJZ9Cts7W5OP59VNrdNj9g3njlVgF7ud7j3T7OQsD00+TociTo0OyNlgdAdGbw==
+X-Received: by 10.28.126.21 with SMTP id z21mr14317073wmc.73.1460303412975;
+	Sun, 10 Apr 2016 08:50:12 -0700 (PDT)
+Received: from [192.168.0.10] (gge44-1-78-198-200-53.fbx.proxad.net.
+	[78.198.200.53]) by smtp.googlemail.com with ESMTPSA id
+	i5sm23236660wja.23.2016.04.10.08.50.11 for <grub-devel@gnu.org>
+	(version=TLSv1/SSLv3 cipher=OTHER);
+	Sun, 10 Apr 2016 08:50:11 -0700 (PDT)
 Subject: Re: [PATCH] fs: remove implicit compiler calls to memset/memcpy
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary=089e01227f42e519dc0530224563
+References: <570A5AB8.7040901@akeo.ie>
+	<CAEaD8JNm61wut+sFkc104FP0pj-Y8FVa_dzpjEgGbRikxZ6vZw@mail.gmail.com>
+From: Pete Batard <pete@akeo.ie>
+To: grub-devel@gnu.org
+Message-ID: <570A7632.1060209@akeo.ie>
+Date: Sun, 10 Apr 2016 17:50:10 +0200
+User-Agent: Mozilla/5.0 (Windows NT 10.0; WOW64; rv:38.0) Gecko/20100101
+	Thunderbird/38.7.2
+MIME-Version: 1.0
+In-Reply-To: <CAEaD8JNm61wut+sFkc104FP0pj-Y8FVa_dzpjEgGbRikxZ6vZw@mail.gmail.com>
+Content-Type: text/plain; charset=windows-1252; format=flowed
+Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2a00:1450:400c:c09::233
+X-Received-From: 2a00:1450:400c:c09::22c
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -59,127 +70,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 10 Apr 2016 14:30:47 -0000
+X-List-Received-Date: Sun, 10 Apr 2016 15:50:19 -0000
 
---089e01227f42e519dc0530224563
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+On 2016.04.10 16:30, Vladimir 'phcoder' Serbinenko wrote:
+> Why is the same solution not suitable for you?
 
-Le dim. 10 avr. 2016 15:53, Pete Batard <pete@akeo.ie> a =C3=A9crit :
+That's the first thing I attempted, but the MSVC compiler is uncooperative.
 
-> Hi,
->
-> I am using the GRUB codebase to build generic read-only EFI file system
-> drivers [1] and during that process, I found that some compilers (e.g.
-> MSVC, but most likely others) may insert implicit calls to memset/memcpy
-> when initializing or copying structure content, which defeats the use of
-> grub_memset/grub_memcpy as well as the avoidance of standard libraries.
->
-We alias memcpy/memset to their grub equivalents because of this. Why is
-the same solution not suitable for you? Where compiler inserts those
-references is unpredictable.
+If you try to redefine memset/memcpy, you get the following compiler error:
 
->
-> This patch ensures that grub_memset/grub_memcpy are used where required
-> in the file system sources (as well as some corollary files).
->
-> The patch also removes unnecessary trailing whitespaces for the affected
-> files.
->
-> A couple of additional notes:
->
-> * The patch also removes page breaks on some files as this is something
-> my git client (TortoiseGit) does automatically on its own and that
-> doesn't seem to be configurable. I do hope that this isn't a deal
-> breaker, as it would be a major PITA for me to rework patches to keep
-> the breaks in, and I kind of fail to see why we'd want to keep them in
-> the sources.
->
-> * Yes, the 'const char nl[2] =3D "\n";' in misc.h does generate an
-> implicit memcpy(), at least with MSVC for ARM. For what is worth, every
-> non whitespace change that was applied in this patch stems from looking
-> at the generated assembly, and isolating the memset/memcpy references.
->
-> * In zfs.c, you'll see that some function calls had to be modified to
-> get their parameters by reference, as passing them by value was also
-> generating implicit memcpy calls.
->
-> Regards,
->
-> /Pete
->
-> [1] https://github.com/pbatard/efifs
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->
+error C2169: '_memcpy' : Intrinsic function, cannot be defined
 
---089e01227f42e519dc0530224563
-Content-Type: text/html; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+And of course, this means that you then have to link with the standard 
+Windows MSVC libraries, which creates issues when building UEFI drivers...
 
-<br><br><div class=3D"gmail_quote"><div dir=3D"ltr">Le dim. 10 avr. 2016 15=
-:53, Pete Batard &lt;<a href=3D"mailto:pete@akeo.ie">pete@akeo.ie</a>&gt; a=
- =C3=A9crit=C2=A0:<br></div><blockquote class=3D"gmail_quote" style=3D"marg=
-in:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">Hi,<br>
-<br>
-I am using the GRUB codebase to build generic read-only EFI file system<br>
-drivers [1] and during that process, I found that some compilers (e.g.<br>
-MSVC, but most likely others) may insert implicit calls to memset/memcpy<br=
->
-when initializing or copying structure content, which defeats the use of<br=
->
-grub_memset/grub_memcpy as well as the avoidance of standard libraries.<br>=
-</blockquote></div><div>We alias memcpy/memset to their grub equivalents be=
-cause of this. Why is the same solution not suitable for you? Where compile=
-r inserts those references is unpredictable.=C2=A0</div><div class=3D"gmail=
-_quote"><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border=
--left:1px #ccc solid;padding-left:1ex">
-<br>
-This patch ensures that grub_memset/grub_memcpy are used where required<br>
-in the file system sources (as well as some corollary files).<br>
-<br>
-The patch also removes unnecessary trailing whitespaces for the affected<br=
->
-files.<br>
-<br>
-A couple of additional notes:<br>
-<br>
-* The patch also removes page breaks on some files as this is something<br>
-my git client (TortoiseGit) does automatically on its own and that<br>
-doesn&#39;t seem to be configurable. I do hope that this isn&#39;t a deal<b=
-r>
-breaker, as it would be a major PITA for me to rework patches to keep<br>
-the breaks in, and I kind of fail to see why we&#39;d want to keep them in<=
-br>
-the sources.<br>
-<br>
-* Yes, the &#39;const char nl[2] =3D &quot;\n&quot;;&#39; in misc.h does ge=
-nerate an<br>
-implicit memcpy(), at least with MSVC for ARM. For what is worth, every<br>
-non whitespace change that was applied in this patch stems from looking<br>
-at the generated assembly, and isolating the memset/memcpy references.<br>
-<br>
-* In zfs.c, you&#39;ll see that some function calls had to be modified to<b=
-r>
-get their parameters by reference, as passing them by value was also<br>
-generating implicit memcpy calls.<br>
-<br>
-Regards,<br>
-<br>
-/Pete<br>
-<br>
-[1] <a href=3D"https://github.com/pbatard/efifs" rel=3D"noreferrer" target=
-=3D"_blank">https://github.com/pbatard/efifs</a><br>
-_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank">Grub-devel@gnu.org<=
-/a><br>
-<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
-rrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/grub-devel</=
-a><br>
-</blockquote></div>
+Apparently, there used to be a way to disable intrinsic functions with 
+older versions of Visual Studio (using a pragma), but this capability 
+was removed in the latest versions. Either that, or Microsoft does not 
+consider memcpy and friends as belonging to the general "intrinsic" 
+category that the compiler can disable.
 
---089e01227f42e519dc0530224563--
+This means that, right now, the only option available is to patch the 
+GRUB source.
+
+Regards,
+
+/Pete
+
+
 
