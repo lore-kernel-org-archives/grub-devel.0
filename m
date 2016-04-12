@@ -1,43 +1,52 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1apxc7-0008OW-1Z
-	for mharc-grub-devel@gnu.org; Tue, 12 Apr 2016 08:40:15 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:59877)
+	id 1aq1Qi-0000Ut-Gl
+	for mharc-grub-devel@gnu.org; Tue, 12 Apr 2016 12:44:44 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:47661)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <stanislav.kholmanskikh@oracle.com>)
-	id 1apxc1-0008E2-O5
-	for grub-devel@gnu.org; Tue, 12 Apr 2016 08:40:13 -0400
+	(envelope-from <konrad@char.us.oracle.com>) id 1aq1Qg-0000S2-Da
+	for grub-devel@gnu.org; Tue, 12 Apr 2016 12:44:43 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <stanislav.kholmanskikh@oracle.com>)
-	id 1apxbw-0001mN-Gg
-	for grub-devel@gnu.org; Tue, 12 Apr 2016 08:40:09 -0400
-Received: from userp1040.oracle.com ([156.151.31.81]:46755)
+	(envelope-from <konrad@char.us.oracle.com>) id 1aq1Qd-00067p-5o
+	for grub-devel@gnu.org; Tue, 12 Apr 2016 12:44:42 -0400
+Received: from userp1040.oracle.com ([156.151.31.81]:36950)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <stanislav.kholmanskikh@oracle.com>)
-	id 1apxbw-0001m6-8U
-	for grub-devel@gnu.org; Tue, 12 Apr 2016 08:40:04 -0400
-Received: from aserv0022.oracle.com (aserv0022.oracle.com [141.146.126.234])
+	(envelope-from <konrad@char.us.oracle.com>) id 1aq1Qc-00067e-Ub
+	for grub-devel@gnu.org; Tue, 12 Apr 2016 12:44:39 -0400
+Received: from aserv0021.oracle.com (aserv0021.oracle.com [141.146.126.233])
 	by userp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
-	ESMTP id u3CCe1JU020738
-	(version=TLSv1 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK)
-	for <grub-devel@gnu.org>; Tue, 12 Apr 2016 12:40:02 GMT
+	ESMTP id u3CGiTe5022578
+	(version=TLSv1 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK);
+	Tue, 12 Apr 2016 16:44:30 GMT
 Received: from aserv0121.oracle.com (aserv0121.oracle.com [141.146.126.235])
-	by aserv0022.oracle.com (8.13.8/8.13.8) with ESMTP id u3CCe1VA007554
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK)
-	for <grub-devel@gnu.org>; Tue, 12 Apr 2016 12:40:01 GMT
+	by aserv0021.oracle.com (8.13.8/8.13.8) with ESMTP id u3CGiTUQ009166
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK);
+	Tue, 12 Apr 2016 16:44:29 GMT
 Received: from abhmp0016.oracle.com (abhmp0016.oracle.com [141.146.116.22])
-	by aserv0121.oracle.com (8.13.8/8.13.8) with ESMTP id u3CCe1Qi026827
-	for <grub-devel@gnu.org>; Tue, 12 Apr 2016 12:40:01 GMT
-Received: from kholmanskikh.ru.oracle.com (/10.162.81.53)
+	by aserv0121.oracle.com (8.13.8/8.13.8) with ESMTP id u3CGiSxS020816;
+	Tue, 12 Apr 2016 16:44:28 GMT
+Received: from char.us.oracle.com (/10.137.176.158)
 	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Tue, 12 Apr 2016 05:40:00 -0700
-From: Stanislav Kholmanskikh <stanislav.kholmanskikh@oracle.com>
-To: grub-devel@gnu.org
-Cc: vasily.isaenko@oracle.com
-Subject: [PATCH 1/2] ieee1275: alloc-mem and free-mem
-Date: Tue, 12 Apr 2016 15:39:55 +0300
-Message-Id: <1460464796-24738-1-git-send-email-stanislav.kholmanskikh@oracle.com>
-X-Mailer: git-send-email 1.7.1
-X-Source-IP: aserv0022.oracle.com [141.146.126.234]
+	with ESMTP ; Tue, 12 Apr 2016 09:44:28 -0700
+Received: by char.us.oracle.com (Postfix, from userid 1000)
+	id C14866A00F1; Tue, 12 Apr 2016 12:44:27 -0400 (EDT)
+Date: Tue, 12 Apr 2016 12:44:27 -0400
+From: Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>, fu.wei@linaro.org
+Cc: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>,
+	Colin Watson <cjwatson@debian.org>, Peter Jones <pjones@redhat.com>
+Subject: Re: Bugs and tasks for 2.02[~rc1]
+Message-ID: <20160412164427.GA5198@char.us.oracle.com>
+References: <CAEaD8JPQdPkLWQjNpp2YX3KZJiFuA0bGKkNz7dzhVFHSYg068A@mail.gmail.com>
+	<CAEaD8JPfxD4ToeYjkapUK-CkyFrQ-3XL8yK3aEoBC2QbeXvLtQ@mail.gmail.com>
+	<56F1A243.2010800@gmail.com>
+	<20160328145903.GF17944@char.us.oracle.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20160328145903.GF17944@char.us.oracle.com>
+User-Agent: Mutt/1.5.24 (2015-08-30)
+Content-Transfer-Encoding: quoted-printable
+X-Source-IP: aserv0021.oracle.com [141.146.126.233]
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
 X-Received-From: 156.151.31.81
 X-BeenThere: grub-devel@gnu.org
@@ -51,107 +60,48 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 12 Apr 2016 12:40:14 -0000
+X-List-Received-Date: Tue, 12 Apr 2016 16:44:43 -0000
 
-Add wrappers for memory allocation using
-alloc-mem and free-mem commands from the User Interface.
+On Mon, Mar 28, 2016 at 10:59:03AM -0400, Konrad Rzeszutek Wilk wrote:
+> ..snip..
+> > What about
+> >=20
+> > - disk IO buffer alignment for small read (I personally prefer the fi=
+rst
+> > version of Leif's patch that exposes alignment in core, it also allow=
+s
+> > us to print it in ls output)
+> >=20
+> > - F2FS support
+> >=20
+> > - SMBIOS patches
+> >=20
+> > - getroot: Correctly handle missing btrfs device identifiers.=E2=80=8B
+> >=20
+> > - arm64,xen: add xen_boot support into grup-mkconfig
+>=20
+> So .. what is involved in this? Xen is in its feature freeze window so =
+I am not
+> exactly sure if the corresponding Xen patches have been posted?
+>=20
+> Who is the author of these? (Not seeing it on the CC-list).
 
-Signed-off-by: Stanislav Kholmanskikh <stanislav.kholmanskikh@oracle.com>
----
- grub-core/kern/ieee1275/openfw.c |   68 ++++++++++++++++++++++++++++++++++++++
- include/grub/ieee1275/ieee1275.h |    2 +
- 2 files changed, 70 insertions(+), 0 deletions(-)
+And I believe the underlaying Xen pieces are in? (On Xen side it is
+"xen/arm64: check XSM Magic from the second unknown module." I believe).
 
-diff --git a/grub-core/kern/ieee1275/openfw.c b/grub-core/kern/ieee1275/openfw.c
-index ddb7783..35225ec 100644
---- a/grub-core/kern/ieee1275/openfw.c
-+++ b/grub-core/kern/ieee1275/openfw.c
-@@ -561,3 +561,71 @@ grub_ieee1275_canonicalise_devname (const char *path)
-   return NULL;
- }
- 
-+/* Allocate memory with alloc-mem */
-+void *
-+grub_ieee1275_alloc_mem (grub_size_t len)
-+{
-+  struct alloc_args
-+  {
-+    struct grub_ieee1275_common_hdr common;
-+    grub_ieee1275_cell_t method;
-+    grub_ieee1275_cell_t len;
-+    grub_ieee1275_cell_t catch;
-+    grub_ieee1275_cell_t result;
-+  }
-+  args;
-+
-+  if (grub_ieee1275_test_flag (GRUB_IEEE1275_FLAG_CANNOT_INTERPRET))
-+    {
-+      grub_error (GRUB_ERR_UNKNOWN_COMMAND, N_("interpret is not supported"));
-+      return NULL;
-+    }
-+
-+  INIT_IEEE1275_COMMON (&args.common, "interpret", 2, 2);
-+  args.len = len;
-+  args.method = (grub_ieee1275_cell_t) "alloc-mem";
-+
-+  if (IEEE1275_CALL_ENTRY_FN (&args) == -1
-+      || args.catch)
-+    {
-+      grub_error (GRUB_ERR_INVALID_COMMAND, N_("alloc-mem failed"));
-+      return NULL;
-+    }
-+  else
-+    return (void *)args.result;
-+}
-+
-+/* Free memory allocated by alloc-mem */
-+grub_err_t
-+grub_ieee1275_free_mem (void *addr, grub_size_t len)
-+{
-+  struct free_args
-+  {
-+    struct grub_ieee1275_common_hdr common;
-+    grub_ieee1275_cell_t method;
-+    grub_ieee1275_cell_t len;
-+    grub_ieee1275_cell_t addr;
-+    grub_ieee1275_cell_t catch;
-+  }
-+  args;
-+
-+  if (grub_ieee1275_test_flag (GRUB_IEEE1275_FLAG_CANNOT_INTERPRET))
-+    {
-+      grub_error (GRUB_ERR_UNKNOWN_COMMAND, N_("interpret is not supported"));
-+      return grub_errno;
-+    }
-+
-+  INIT_IEEE1275_COMMON (&args.common, "interpret", 3, 1);
-+  args.addr = (grub_ieee1275_cell_t)addr;
-+  args.len = len;
-+  args.method = (grub_ieee1275_cell_t) "free-mem";
-+
-+  if (IEEE1275_CALL_ENTRY_FN(&args) == -1
-+      || args.catch)
-+    {
-+      grub_error (GRUB_ERR_INVALID_COMMAND, N_("free-mem failed"));
-+      return grub_errno;
-+    }
-+
-+  return GRUB_ERR_NONE;
-+}
-diff --git a/include/grub/ieee1275/ieee1275.h b/include/grub/ieee1275/ieee1275.h
-index 8e42513..91510b3 100644
---- a/include/grub/ieee1275/ieee1275.h
-+++ b/include/grub/ieee1275/ieee1275.h
-@@ -234,6 +234,8 @@ int EXPORT_FUNC(grub_ieee1275_devalias_next) (struct grub_ieee1275_devalias *ali
- void EXPORT_FUNC(grub_ieee1275_children_peer) (struct grub_ieee1275_devalias *alias);
- void EXPORT_FUNC(grub_ieee1275_children_first) (const char *devpath,
- 						struct grub_ieee1275_devalias *alias);
-+void *EXPORT_FUNC(grub_ieee1275_alloc_mem) (grub_size_t len);
-+grub_err_t EXPORT_FUNC(grub_ieee1275_free_mem) (void * addr, grub_size_t len);
- 
- #define FOR_IEEE1275_DEVALIASES(alias) for (grub_ieee1275_devalias_init_iterator (&(alias)); grub_ieee1275_devalias_next (&(alias));)
- 
--- 
-1.7.1
+> >=20
+> > - [RFC] Add exitcode support=E2=80=8B (or, better, suggestion in this=
+ thread to
+> > change default exit code on EFI)
+> >=20
+> > - something also needs to be done about
+> > [PATCH] broken ESC navigation if authentication is used=E2=80=8B
+>=20
+> I would also add the multiboot2 from Daniel. I recall even seeing an em=
+ail
+> from Vladimir saying 'One more day and I will commit them' but I don't =
+see
+> them in the git tree?
 
+ping? They have been reviewed..
 
