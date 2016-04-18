@@ -1,51 +1,43 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1as9RS-0000H1-LD
-	for mharc-grub-devel@gnu.org; Mon, 18 Apr 2016 09:42:18 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:41095)
+	id 1asBAc-0008GO-Il
+	for mharc-grub-devel@gnu.org; Mon, 18 Apr 2016 11:33:02 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:47481)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <gatis.paeglis@gmail.com>) id 1as9RP-0000Av-HC
-	for grub-devel@gnu.org; Mon, 18 Apr 2016 09:42:16 -0400
+	(envelope-from <floppym@gentoo.org>) id 1asBAZ-0008Bt-TG
+	for grub-devel@gnu.org; Mon, 18 Apr 2016 11:33:00 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <gatis.paeglis@gmail.com>) id 1as9RO-0002DC-IN
-	for grub-devel@gnu.org; Mon, 18 Apr 2016 09:42:15 -0400
-Received: from mail-ob0-x22b.google.com ([2607:f8b0:4003:c01::22b]:36208)
-	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <gatis.paeglis@gmail.com>) id 1as9RO-0002Bs-Ba
-	for grub-devel@gnu.org; Mon, 18 Apr 2016 09:42:14 -0400
-Received: by mail-ob0-x22b.google.com with SMTP id j9so96668683obd.3
-	for <grub-devel@gnu.org>; Mon, 18 Apr 2016 06:42:13 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:date:message-id:subject:from:to;
-	bh=QpT55c8QCFHFlhwDIxo+34OAkdMg9KYa0zOilAgN1+c=;
-	b=03Wl2GVkgAkz2/WMYysY5zk5ejEmJROHR9QMok3TzA0LvbxSdSjwW4YzqZCbJj0gFx
-	3RUJZsTN8m8UaLWrR67KKER58rFlay/VNzN0axTDR1k3EIbvoMFjVQI4p1TTg9s6aA3v
-	fcH8/0aGPNcsU8zWuzZ1Akz/+D4jBa8v8w54k/NcoNqZTP0MirXsyMk7gTUuBADFlBA9
-	jURaNhRFmXkAfw6VNMvVrEYT+WwclRuhLhh+7DXdctY4/xhCFeD0Ztmc6Ihaln8A5ygR
-	kA33vKUz/QfRRYkpdZ5dGXcFk8iEKKa3CCVXRIwgUZEriyKIHyhpBp2jua+kRZ+b4fSh
-	jqRw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20130820;
-	h=x-gm-message-state:mime-version:date:message-id:subject:from:to;
-	bh=QpT55c8QCFHFlhwDIxo+34OAkdMg9KYa0zOilAgN1+c=;
-	b=Xt8i+2Y/G8qS4i57UdH6kSr+DrT3xrVpAIkYm6AgBpbkExYd16wUMJqTNWN6U6oUjS
-	uirTmXOGPeV5Z7wYp94JFA+OHMepLYvxy+CaZk9lzOTeVxhjEJLRXKtbQZXfr3jpjo3f
-	4HxjlF8zOWM/TJOkx6MSVts3XMLeAllNVOVOgMK5o3AHZK94pvQTr8d/5PqD5VUGmqoj
-	9qYAfDGqLEk7efs3u1Hz7gTu8q1o07CiObsssypUNKys4wL3J+gddhzTtL1snx2tCHCT
-	byYfa+Ss2BY9Sb5vn6QislmeU54jCsqbf47/Cb6cqtIpyZ+mbbtDIraviYvLWlVmOJaW
-	Kbgw==
-X-Gm-Message-State: AOPr4FUBhjL6JnD/7YiveQJWaefkqePXQbIaEVI5/9Y0YfAHO58S0Qp+y7xLXD+ce473KnFg7OUWcipuO1qr/Q==
+	(envelope-from <floppym@gentoo.org>) id 1asBAU-00064j-UQ
+	for grub-devel@gnu.org; Mon, 18 Apr 2016 11:32:59 -0400
+Received: from woodpecker.gentoo.org ([2001:470:ea4a:1:5054:ff:fec7:86e4]:41474
+	helo=smtp.gentoo.org) by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <floppym@gentoo.org>) id 1asBAU-00064X-Dk
+	for grub-devel@gnu.org; Mon, 18 Apr 2016 11:32:54 -0400
+Received: from mail-io0-f178.google.com (mail-io0-f178.google.com
+	[209.85.223.178])
+	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested) (Authenticated sender: floppym)
+	by smtp.gentoo.org (Postfix) with ESMTPSA id 8566B34097F
+	for <grub-devel@gnu.org>; Mon, 18 Apr 2016 15:32:51 +0000 (UTC)
+Received: by mail-io0-f178.google.com with SMTP id g185so198201611ioa.2
+	for <grub-devel@gnu.org>; Mon, 18 Apr 2016 08:32:51 -0700 (PDT)
+X-Gm-Message-State: AOPr4FWRr8ER6zGfoBSJpPMV0Z/X4/O98x6f4NYcbMId6tHyGvjDvFgCZstbPTcGeqmHFMMldYBJ7b+wfGxxeQ==
+X-Received: by 10.107.18.227 with SMTP id 96mr35631754ios.174.1460993569365;
+	Mon, 18 Apr 2016 08:32:49 -0700 (PDT)
 MIME-Version: 1.0
-X-Received: by 10.60.94.148 with SMTP id dc20mr16429479oeb.28.1460986933038;
-	Mon, 18 Apr 2016 06:42:13 -0700 (PDT)
-Received: by 10.202.192.4 with HTTP; Mon, 18 Apr 2016 06:42:13 -0700 (PDT)
-Date: Mon, 18 Apr 2016 15:42:13 +0200
-Message-ID: <CAAccQR1MhNfpGPvq5jL7D2gRCz9wyAvimfNoHqi7xCorK1Xr3Q@mail.gmail.com>
-Subject: GRUB and File System consistency check.
-From: gatis paeglis <gatis.paeglis@gmail.com>
-To: grub-devel@gnu.org
-Content-Type: multipart/alternative; boundary=089e011838c42a55c90530c287fa
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2607:f8b0:4003:c01::22b
+Received: by 10.79.8.196 with HTTP; Mon, 18 Apr 2016 08:32:29 -0700 (PDT)
+In-Reply-To: <1460917662-31103-1-git-send-email-floppym@gentoo.org>
+References: <5713C900.8070007@gmail.com>
+	<1460917662-31103-1-git-send-email-floppym@gentoo.org>
+From: Mike Gilbert <floppym@gentoo.org>
+Date: Mon, 18 Apr 2016 11:32:29 -0400
+X-Gmail-Original-Message-ID: <CAJ0EP41wO5nDp8BWoyfz-qVVCugcnk-h5SeMykiWHLVtGKPZew@mail.gmail.com>
+Message-ID: <CAJ0EP41wO5nDp8BWoyfz-qVVCugcnk-h5SeMykiWHLVtGKPZew@mail.gmail.com>
+Subject: Re: [PATCH v2] build: Use AC_HEADER_MAJOR to find device macros
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset=UTF-8
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 2001:470:ea4a:1:5054:ff:fec7:86e4
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -57,35 +49,19 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 18 Apr 2016 13:42:16 -0000
+X-List-Received-Date: Mon, 18 Apr 2016 15:33:00 -0000
 
---089e011838c42a55c90530c287fa
-Content-Type: text/plain; charset=UTF-8
+On Sun, Apr 17, 2016 at 2:27 PM, Mike Gilbert <floppym@gentoo.org> wrote:
+> Depending on the OS/libc, device macros are defined in different
+> headers.
+>
+> sys/mkdev.h - BSD, Sun
+> sys/sysmacros.h - glibc (Linux)
 
-Hello,
+It seems I was wrong about BSD; it is defined directly in sys/types.h
+on FreeBSD at least.
 
-I have one mystery that I can't find an answer to. I see that most distros
-keep kernel/initramfs images on the same partition as the root file system.
-Isn't this unsafe in a scenario where there is a power cut and then next
-time when booting, GRUB will be reading kernel/initramfs from an
-inconsistent file system?
+https://svnweb.freebsd.org/base/stable/10/sys/sys/types.h?revision=289107&view=markup#l360
 
-Is it FS drivers in GRUB that are responsible to replay that FS journal or
-a system builder should provide its own ad-hoc solution for ensuring FS
-consistency before GRUB attempts to read from it?
-
---089e011838c42a55c90530c287fa
-Content-Type: text/html; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"ltr">Hello,<br><div><br>I have one mystery that I can&#39;t fin=
-d an answer to. I see that most distros keep kernel/initramfs images on the=
- same partition as the root file system. Isn&#39;t this unsafe in a scenari=
-o where there is a power cut and then next time when booting, GRUB will be =
-reading kernel/initramfs from an inconsistent file system?<br><br>Is it FS =
-drivers in GRUB that are responsible to replay that FS journal or a system =
-builder should provide its own ad-hoc solution for ensuring FS consistency =
-before GRUB attempts to read from it?<br><br><br><br><br></div></div>
-
---089e011838c42a55c90530c287fa--
+Would you like me to revise the commit message again?
 
