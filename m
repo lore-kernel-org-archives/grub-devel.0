@@ -1,54 +1,66 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1as2Ox-00042e-9z
-	for mharc-grub-devel@gnu.org; Mon, 18 Apr 2016 02:11:15 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:40134)
+	id 1as6BY-0004ek-He
+	for mharc-grub-devel@gnu.org; Mon, 18 Apr 2016 06:13:40 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:52971)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1as2Ou-0003z1-Bd
-	for grub-devel@gnu.org; Mon, 18 Apr 2016 02:11:13 -0400
+	(envelope-from <pete@akeo.ie>) id 1as6BV-0004bZ-JT
+	for grub-devel@gnu.org; Mon, 18 Apr 2016 06:13:38 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1as2Os-0000sP-S2
-	for grub-devel@gnu.org; Mon, 18 Apr 2016 02:11:12 -0400
-Received: from mail-wm0-x234.google.com ([2a00:1450:400c:c09::234]:38748)
-	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1as2Os-0000sJ-Ht
-	for grub-devel@gnu.org; Mon, 18 Apr 2016 02:11:10 -0400
-Received: by mail-wm0-x234.google.com with SMTP id u206so107457064wme.1
-	for <grub-devel@gnu.org>; Sun, 17 Apr 2016 23:11:10 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:references:in-reply-to:from:date:message-id:subject:to; 
-	bh=zZs/emgtFGrvGmh5YF46z6/BjVdkXRJYDHXOuFvFxuM=;
-	b=Q9gCinlg9Pzwx+Ky876nXH6pF4ZYmQgtOiU6fMV3kIdtWiotGMDy0Wb2pFWhP85MaC
-	YU7P4thhAUJQOWzhV5PEBD7I8eadQGyAdlV+QvLOKiIhdeBDrzlQdCIjCWw/YawtWnrP
-	8YlEsxZ3o/0lMvBI8rkYL63XLyFbD7hv5R3ZLxH3NbV9w8Jt6dJOPPvzQKR+vqfVvZ17
-	MTTMye5FZk6Mmx2vTIcZhqgj5PtzlJ0gmQeH+Q9RjhIyNmzeeJAiWY9l2JqXjhc5hUHg
-	GWif/XU6uc1ue3+YdgZPPpPWEMLVHIpjOkmL3RUOw72CfSXGBzXXJssvKDPB/0GaAdob
-	4pEQ==
+	(envelope-from <pete@akeo.ie>) id 1as6BS-0003XQ-DV
+	for grub-devel@gnu.org; Mon, 18 Apr 2016 06:13:37 -0400
+Received: from mail-wm0-x231.google.com ([2a00:1450:400c:c09::231]:38234)
+	by eggs.gnu.org with esmtp (Exim 4.71) (envelope-from <pete@akeo.ie>)
+	id 1as6BS-0003XK-1z
+	for grub-devel@gnu.org; Mon, 18 Apr 2016 06:13:34 -0400
+Received: by mail-wm0-x231.google.com with SMTP id u206so116276921wme.1
+	for <grub-devel@gnu.org>; Mon, 18 Apr 2016 03:13:33 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=akeo-ie.20150623.gappssmtp.com; s=20150623;
+	h=subject:references:from:to:message-id:date:user-agent:mime-version
+	:in-reply-to:content-transfer-encoding;
+	bh=ckf+91A0DHJLaNZB1dYnVNiubeU8ntSvXWSUT8u17HU=;
+	b=yuRmPOAEpLNe7IBn2dRYxbuQmDL/C76mqxtUlH310WaLhYA64mm5HZ8EwYHIYQPxkM
+	MLifI7qLVeXUdUPNVlDSNI0s456ZgE4unT4x0b2hGFlsyw7ek6e8my+9aUyABZuEYs8Y
+	BIJ3hYkFH5NmeHfu8jStzf3TjWdPV6JzeajRYYZIZ03N9EVDnhdZLFBVZpMgSF1qd0L7
+	3Hr0YeptF6aFTc6tGiChmlu0/CV5vVINHOkAiiYJggwIurAQsg4O+snwfu2MuUh42713
+	5PFjjjuWlRo3Nm5G4heNsfcl66JLanRR04K0rrTZyO7acYL9S4I49+hBSzuGF8FL4nmn
+	xFQA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20130820;
-	h=x-gm-message-state:mime-version:references:in-reply-to:from:date
-	:message-id:subject:to;
-	bh=zZs/emgtFGrvGmh5YF46z6/BjVdkXRJYDHXOuFvFxuM=;
-	b=Kc2BC3LBdaaKtLp+6a3qocIGpUd4CjWalcX4DK+ksKudlBSOS48dEs2eIBvYyOgW9x
-	H/KKs/aibFH6pGyx2FfE34M872JDL37nDsGkBInFzbIOUKYKzVT4rlxaBCRPZhWwRzEf
-	X7DXTJPf5e980mAuWS2xDXPFfpWUXv/6ya+eaaQ+7wNQ2CqUshRMHhdo+PBW/iKsCZXH
-	Tk89W+AsN8uATJf1pUtIzvS1WugQRvvG/YYCOLuNK/RJOLCPWr+Ei7X7A1DDegpZ3Ykx
-	OWTa5lXinIAWLBBGXtFyHMy4h5axVE5RY7Vfy/HzUxWJZnvc2wGWOhdzns3vxCP3Bpdd
-	kAbg==
-X-Gm-Message-State: AOPr4FWuo9OleqllZfIaUurBm2Gvr0tatvXzqoHqCP832YtiCkph8mMRsNTRHwjn0lkNrGGdZCbuLRbz3XVL2Q==
-X-Received: by 10.194.21.65 with SMTP id t1mr34157255wje.12.1460959870003;
-	Sun, 17 Apr 2016 23:11:10 -0700 (PDT)
+	h=x-gm-message-state:subject:references:from:to:message-id:date
+	:user-agent:mime-version:in-reply-to:content-transfer-encoding;
+	bh=ckf+91A0DHJLaNZB1dYnVNiubeU8ntSvXWSUT8u17HU=;
+	b=k9Sbn1C8eouUr66SKoKrm0Al8bw+znq8WLJL2cbbPr2RSkgOkrIL2kuNoQ0WDIynDb
+	sUiPRst80dkXFfBKIfzXH4c0vgJgokMQGvHEF69ah/WXPg88obZQdLw6nZI7S21JXAxv
+	jxWsjlPToK+FFDRQzgLcoMRV63lyHLbTE3Q7PpFDaK+uKVPwXZnb4dDYQY/H2Au5DDl6
+	yO5O1oV08zajxT+eMCAtfBwVr+12Ux4Jh2GfZtEepIoF+yyGQN866HgXBClfEiz6zQdU
+	sEnJ8XMjNrgkctxyaH5FiabZPqh7/RODBrNW9ivwbNJrtrTbzZQL+Ss7B4bFrzAft/NK
+	whyA==
+X-Gm-Message-State: AOPr4FUTHcCNK1Tau6iFQJfHpaSZtwtGNoyxbS0AIdOxXRBD99YBc22Nck+peTCeahPQuQ==
+X-Received: by 10.28.172.132 with SMTP id v126mr18229121wme.28.1460974412638; 
+	Mon, 18 Apr 2016 03:13:32 -0700 (PDT)
+Received: from [192.168.0.10] (gge44-1-78-198-200-53.fbx.proxad.net.
+	[78.198.200.53]) by smtp.googlemail.com with ESMTPSA id
+	jq1sm1917182wjc.28.2016.04.18.03.13.31 for <grub-devel@gnu.org>
+	(version=TLSv1/SSLv3 cipher=OTHER);
+	Mon, 18 Apr 2016 03:13:31 -0700 (PDT)
+Subject: Re: [PATCH] fs: remove implicit compiler calls to memset/memcpy
+References: <570A5AB8.7040901@akeo.ie>
+	<CAEaD8JNm61wut+sFkc104FP0pj-Y8FVa_dzpjEgGbRikxZ6vZw@mail.gmail.com>
+	<570A7632.1060209@akeo.ie>
+	<CAEaD8JO2Yp3RTfNjjqReiHoi=eWxMzWG7qg9=7yBa+Ts0RtTJQ@mail.gmail.com>
+From: Pete Batard <pete@akeo.ie>
+To: grub-devel@gnu.org
+Message-ID: <5714B34A.6050501@akeo.ie>
+Date: Mon, 18 Apr 2016 12:13:30 +0200
+User-Agent: Mozilla/5.0 (Windows NT 10.0; WOW64; rv:38.0) Gecko/20100101
+	Thunderbird/38.7.2
 MIME-Version: 1.0
-References: <5713C900.8070007@gmail.com>
-	<1460917662-31103-1-git-send-email-floppym@gentoo.org>
-In-Reply-To: <1460917662-31103-1-git-send-email-floppym@gentoo.org>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Mon, 18 Apr 2016 06:11:00 +0000
-Message-ID: <CAEaD8JNh2TQff_PShaD9uP50-ntTH5DsMw+mXnpcFcy-+sNFbw@mail.gmail.com>
-Subject: Re: [PATCH v2] build: Use AC_HEADER_MAJOR to find device macros
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary=047d7b4504e41530f80530bc3ac0
+In-Reply-To: <CAEaD8JO2Yp3RTfNjjqReiHoi=eWxMzWG7qg9=7yBa+Ts0RtTJQ@mail.gmail.com>
+Content-Type: text/plain; charset=windows-1252; format=flowed
+Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2a00:1450:400c:c09::234
+X-Received-From: 2a00:1450:400c:c09::231
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -60,265 +72,74 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 18 Apr 2016 06:11:14 -0000
+X-List-Received-Date: Mon, 18 Apr 2016 10:13:39 -0000
 
---047d7b4504e41530f80530bc3ac0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+On 2016.04.18 07:50, Vladimir 'phcoder' Serbinenko wrote:
+> You can use asm to get around msvc limitations. Sth like
+>
+> .global memcpy
+> memcpy:
+>        jmp grub_memcpy
 
-Looks good to me. If Andrei is fine with it, I'll let him commit
+Yes I'm well aware I could try to create my own library (or equivalent) 
+that redefines memcpy/memset, using some workaround to avoid the MSVC 
+compiler error (if needed, I could create a compatible aliasing lib with 
+gcc). But that's something I'd prefer to avoid because it's never that 
+simple in the MSVC world, and I'm also compiling for multiple archs (x86 
+and ARM, possibly more in the future), which makes assembly workarounds 
+an annoyance. Besides, I already have to patch the GRUB source anyway, 
+with some MSVC specific quirks (some of which I doubt you guys would 
+like [1]), so adding some more to my current patch series to remove the 
+implicits is not exactly a big deal. But of course, I sure wouldn't mind 
+minimizing the amount of code I need to patch to use GRUB in my scope, 
+which is the whole point of this submission.
 
-Le Mon, Apr 18, 2016 =C3=A0 4:28 AM, Mike Gilbert <floppym@gentoo.org> a =
-=C3=A9crit :
+> Where implicit memcpy is inserted is pretty much unpredictable
 
-> Depending on the OS/libc, device macros are defined in different
-> headers.
->
-> sys/mkdev.h - BSD, Sun
-> sys/sysmacros.h - glibc (Linux)
->
-> glibc currently pulls sys/sysmacros.h into sys/types.h, but this may
-> change in a future release.
->
-> https://sourceware.org/ml/libc-alpha/2015-11/msg00253.html
-> ---
->  configure.ac                         | 3 ++-
->  grub-core/osdep/devmapper/getroot.c  | 6 ++++++
->  grub-core/osdep/devmapper/hostdisk.c | 5 +++++
->  grub-core/osdep/linux/getroot.c      | 6 ++++++
->  grub-core/osdep/unix/getroot.c       | 4 +++-
->  5 files changed, 22 insertions(+), 2 deletions(-)
->
-> diff --git a/configure.ac b/configure.ac
-> index 57e1713..9ddfc53 100644
-> --- a/configure.ac
-> +++ b/configure.ac
-> @@ -388,7 +388,8 @@ fi
->
->  # Check for functions and headers.
->  AC_CHECK_FUNCS(posix_memalign memalign getextmntent)
-> -AC_CHECK_HEADERS(sys/param.h sys/mount.h sys/mnttab.h sys/mkdev.h
-> limits.h)
-> +AC_CHECK_HEADERS(sys/param.h sys/mount.h sys/mnttab.h limits.h)
-> +AC_HEADER_MAJOR
->
->  AC_CHECK_MEMBERS([struct statfs.f_fstypename],,,[$ac_includes_default
->  #include <sys/param.h>
-> diff --git a/grub-core/osdep/devmapper/getroot.c
-> b/grub-core/osdep/devmapper/getroot.c
-> index 05eda50..72e5582 100644
-> --- a/grub-core/osdep/devmapper/getroot.c
-> +++ b/grub-core/osdep/devmapper/getroot.c
-> @@ -40,6 +40,12 @@
->  #include <limits.h>
->  #endif
->
-> +#if defined(MAJOR_IN_MKDEV)
-> +#include <sys/mkdev.h>
-> +#elif defined(MAJOR_IN_SYSMACROS)
-> +#include <sys/sysmacros.h>
-> +#endif
-> +
->  #include <libdevmapper.h>
->
->  #include <grub/types.h>
-> diff --git a/grub-core/osdep/devmapper/hostdisk.c
-> b/grub-core/osdep/devmapper/hostdisk.c
-> index 19c1101..a697bcb 100644
-> --- a/grub-core/osdep/devmapper/hostdisk.c
-> +++ b/grub-core/osdep/devmapper/hostdisk.c
-> @@ -24,6 +24,11 @@
->  #include <errno.h>
->  #include <limits.h>
->
-> +#if defined(MAJOR_IN_MKDEV)
-> +#include <sys/mkdev.h>
-> +#elif defined(MAJOR_IN_SYSMACROS)
-> +#include <sys/sysmacros.h>
-> +#endif
->
->  #ifdef HAVE_DEVICE_MAPPER
->  # include <libdevmapper.h>
-> diff --git a/grub-core/osdep/linux/getroot.c
-> b/grub-core/osdep/linux/getroot.c
-> index 10480b6..09e7e6e 100644
-> --- a/grub-core/osdep/linux/getroot.c
-> +++ b/grub-core/osdep/linux/getroot.c
-> @@ -35,6 +35,12 @@
->  #include <limits.h>
->  #endif
->
-> +#if defined(MAJOR_IN_MKDEV)
-> +#include <sys/mkdev.h>
-> +#elif defined(MAJOR_IN_SYSMACROS)
-> +#include <sys/sysmacros.h>
-> +#endif
-> +
->  #include <grub/types.h>
->  #include <sys/ioctl.h>         /* ioctl */
->  #include <sys/mount.h>
-> diff --git a/grub-core/osdep/unix/getroot.c
-> b/grub-core/osdep/unix/getroot.c
-> index 1079a91..4bf37b0 100644
-> --- a/grub-core/osdep/unix/getroot.c
-> +++ b/grub-core/osdep/unix/getroot.c
-> @@ -51,8 +51,10 @@
->  #endif
->
->  #include <sys/types.h>
-> -#if defined(HAVE_SYS_MKDEV_H)
-> +#if defined(MAJOR_IN_MKDEV)
->  #include <sys/mkdev.h>
-> +#elif defined(MAJOR_IN_SYSMACROS)
-> +#include <sys/sysmacros.h>
->  #endif
->
->  #if defined(HAVE_LIBZFS) && defined(HAVE_LIBNVPAIR)
-> --
-> 2.8.1
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->
+You're missing the purpose of my request. I'm not asking the GRUB 
+project to do anything about predicting where memset/memcpy are going 
+inserted, or even attempt to be preemptive about that in the future. I'm 
+simply asking it to address the ones that were isolated with 100% 
+accuracy (compiler flag to generate assembly with source + grep on said 
+assembly) from using the current GRUB source in the specific context 
+that I have.
+There's no "predictive" component in what I am requesting here, not even 
+an implied one.
 
---047d7b4504e41530f80530bc3ac0
-Content-Type: text/html; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+So, in case that is the crux of the issue, should this patch be 
+integrated, I am not asking any GRUB contributor to try to keep 
+conscious of or try to identify potential implicits as they go about 
+modifying fs or any other parts of the code. It is in fact of little 
+consequence if someone comes in and breaks the applied implicits removal 
+the day after it is applied, as I am using GRUB as a git submodule, 
+therefore it'll remain tied to the specific git rev where it isn't 
+broken. And if I try to update the submodule, and identify breakage, I 
+will of course submit a new patch to this list as needed.
 
-<div dir=3D"ltr">Looks good to me. If Andrei is fine with it, I&#39;ll let =
-him commit</div><br><div class=3D"gmail_quote"><div dir=3D"ltr">Le=C2=A0Mon=
-, Apr 18, 2016 =C3=A0=C2=A04:28 AM, Mike Gilbert &lt;<a href=3D"mailto:flop=
-pym@gentoo.org">floppym@gentoo.org</a>&gt; a =C3=A9crit=C2=A0:<br></div><bl=
-ockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #=
-ccc solid;padding-left:1ex">Depending on the OS/libc, device macros are def=
-ined in different<br>
-headers.<br>
-<br>
-sys/mkdev.h - BSD, Sun<br>
-sys/sysmacros.h - glibc (Linux)<br>
-<br>
-glibc currently pulls sys/sysmacros.h into sys/types.h, but this may<br>
-change in a future release.<br>
-<br>
-<a href=3D"https://sourceware.org/ml/libc-alpha/2015-11/msg00253.html" rel=
-=3D"noreferrer" target=3D"_blank">https://sourceware.org/ml/libc-alpha/2015=
--11/msg00253.html</a><br>
----<br>
-=C2=A0<a href=3D"http://configure.ac" rel=3D"noreferrer" target=3D"_blank">=
-configure.ac</a>=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0| 3 ++-<br>
-=C2=A0grub-core/osdep/devmapper/getroot.c=C2=A0 | 6 ++++++<br>
-=C2=A0grub-core/osdep/devmapper/hostdisk.c | 5 +++++<br>
-=C2=A0grub-core/osdep/linux/getroot.c=C2=A0 =C2=A0 =C2=A0 | 6 ++++++<br>
-=C2=A0grub-core/osdep/unix/getroot.c=C2=A0 =C2=A0 =C2=A0 =C2=A0| 4 +++-<br>
-=C2=A05 files changed, 22 insertions(+), 2 deletions(-)<br>
-<br>
-diff --git a/<a href=3D"http://configure.ac" rel=3D"noreferrer" target=3D"_=
-blank">configure.ac</a> b/<a href=3D"http://configure.ac" rel=3D"noreferrer=
-" target=3D"_blank">configure.ac</a><br>
-index 57e1713..9ddfc53 100644<br>
---- a/<a href=3D"http://configure.ac" rel=3D"noreferrer" target=3D"_blank">=
-configure.ac</a><br>
-+++ b/<a href=3D"http://configure.ac" rel=3D"noreferrer" target=3D"_blank">=
-configure.ac</a><br>
-@@ -388,7 +388,8 @@ fi<br>
-<br>
-=C2=A0# Check for functions and headers.<br>
-=C2=A0AC_CHECK_FUNCS(posix_memalign memalign getextmntent)<br>
--AC_CHECK_HEADERS(sys/param.h sys/mount.h sys/mnttab.h sys/mkdev.h limits.h=
-)<br>
-+AC_CHECK_HEADERS(sys/param.h sys/mount.h sys/mnttab.h limits.h)<br>
-+AC_HEADER_MAJOR<br>
-<br>
-=C2=A0AC_CHECK_MEMBERS([struct statfs.f_fstypename],,,[$ac_includes_default=
-<br>
-=C2=A0#include &lt;sys/param.h&gt;<br>
-diff --git a/grub-core/osdep/devmapper/getroot.c b/grub-core/osdep/devmappe=
-r/getroot.c<br>
-index 05eda50..72e5582 100644<br>
---- a/grub-core/osdep/devmapper/getroot.c<br>
-+++ b/grub-core/osdep/devmapper/getroot.c<br>
-@@ -40,6 +40,12 @@<br>
-=C2=A0#include &lt;limits.h&gt;<br>
-=C2=A0#endif<br>
-<br>
-+#if defined(MAJOR_IN_MKDEV)<br>
-+#include &lt;sys/mkdev.h&gt;<br>
-+#elif defined(MAJOR_IN_SYSMACROS)<br>
-+#include &lt;sys/sysmacros.h&gt;<br>
-+#endif<br>
-+<br>
-=C2=A0#include &lt;libdevmapper.h&gt;<br>
-<br>
-=C2=A0#include &lt;grub/types.h&gt;<br>
-diff --git a/grub-core/osdep/devmapper/hostdisk.c b/grub-core/osdep/devmapp=
-er/hostdisk.c<br>
-index 19c1101..a697bcb 100644<br>
---- a/grub-core/osdep/devmapper/hostdisk.c<br>
-+++ b/grub-core/osdep/devmapper/hostdisk.c<br>
-@@ -24,6 +24,11 @@<br>
-=C2=A0#include &lt;errno.h&gt;<br>
-=C2=A0#include &lt;limits.h&gt;<br>
-<br>
-+#if defined(MAJOR_IN_MKDEV)<br>
-+#include &lt;sys/mkdev.h&gt;<br>
-+#elif defined(MAJOR_IN_SYSMACROS)<br>
-+#include &lt;sys/sysmacros.h&gt;<br>
-+#endif<br>
-<br>
-=C2=A0#ifdef HAVE_DEVICE_MAPPER<br>
-=C2=A0# include &lt;libdevmapper.h&gt;<br>
-diff --git a/grub-core/osdep/linux/getroot.c b/grub-core/osdep/linux/getroo=
-t.c<br>
-index 10480b6..09e7e6e 100644<br>
---- a/grub-core/osdep/linux/getroot.c<br>
-+++ b/grub-core/osdep/linux/getroot.c<br>
-@@ -35,6 +35,12 @@<br>
-=C2=A0#include &lt;limits.h&gt;<br>
-=C2=A0#endif<br>
-<br>
-+#if defined(MAJOR_IN_MKDEV)<br>
-+#include &lt;sys/mkdev.h&gt;<br>
-+#elif defined(MAJOR_IN_SYSMACROS)<br>
-+#include &lt;sys/sysmacros.h&gt;<br>
-+#endif<br>
-+<br>
-=C2=A0#include &lt;grub/types.h&gt;<br>
-=C2=A0#include &lt;sys/ioctl.h&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0/* ioct=
-l */<br>
-=C2=A0#include &lt;sys/mount.h&gt;<br>
-diff --git a/grub-core/osdep/unix/getroot.c b/grub-core/osdep/unix/getroot.=
-c<br>
-index 1079a91..4bf37b0 100644<br>
---- a/grub-core/osdep/unix/getroot.c<br>
-+++ b/grub-core/osdep/unix/getroot.c<br>
-@@ -51,8 +51,10 @@<br>
-=C2=A0#endif<br>
-<br>
-=C2=A0#include &lt;sys/types.h&gt;<br>
--#if defined(HAVE_SYS_MKDEV_H)<br>
-+#if defined(MAJOR_IN_MKDEV)<br>
-=C2=A0#include &lt;sys/mkdev.h&gt;<br>
-+#elif defined(MAJOR_IN_SYSMACROS)<br>
-+#include &lt;sys/sysmacros.h&gt;<br>
-=C2=A0#endif<br>
-<br>
-=C2=A0#if defined(HAVE_LIBZFS) &amp;&amp; defined(HAVE_LIBNVPAIR)<br>
---<br>
-2.8.1<br>
-<br>
-<br>
-_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank">Grub-devel@gnu.org<=
-/a><br>
-<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
-rrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/grub-devel</=
-a><br>
-</blockquote></div>
+> and we're
+> not going to maintain memcpy-free environment because of this
 
---047d7b4504e41530f80530bc3ac0--
+Again, this is not what I am asking. This is a simple "you scratch my 
+back, I'll scratch yours" request, that, in a way, is pretty much akin 
+to asking the GRUB project to add extra parenthesis in _very specific_ 
+parts of source, to make it more palatable when these specific parts are 
+used with compilers that are not officially supported by the project, 
+and as a one-off thing (i.e. without asking for anyone to be tasked to 
+maintaining that new parenthesis layout going forward).
+
+If you want to say: "Well, we don't official support MSVC, so we're not 
+going to pick a patch that is essentially aimed at improving MSVC 
+support, especially if only applies to a limited set of sources", that's 
+fine with me.
+But please don't try to imply that the patch has a much larger scope 
+than it actually does, as your justification for rejection, or that it 
+is going to require any extra work/maintainance from GRUB contributors 
+once applied.
+
+Regards,
+
+/Pete
+
+[1] 
+https://github.com/pbatard/efifs/blob/master/0001-GRUB-fixes-for-MSVC-compilation-part-1.patch#L366-L410
 
