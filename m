@@ -1,64 +1,58 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1asMQr-0007ZZ-6Z
-	for mharc-grub-devel@gnu.org; Mon, 18 Apr 2016 23:34:33 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:49237)
+	id 1asWe0-0006Tt-Ih
+	for mharc-grub-devel@gnu.org; Tue, 19 Apr 2016 10:28:48 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:43609)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1asMQo-0007UJ-Hi
-	for grub-devel@gnu.org; Mon, 18 Apr 2016 23:34:31 -0400
+	(envelope-from <ignat@cloudflare.com>) id 1asWdu-0006A6-8u
+	for grub-devel@gnu.org; Tue, 19 Apr 2016 10:28:44 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1asMQl-0005j7-B9
-	for grub-devel@gnu.org; Mon, 18 Apr 2016 23:34:30 -0400
-Received: from mail-lf0-x229.google.com ([2a00:1450:4010:c07::229]:33022)
+	(envelope-from <ignat@cloudflare.com>) id 1asWdk-000219-Cm
+	for grub-devel@gnu.org; Tue, 19 Apr 2016 10:28:36 -0400
+Received: from mail-yw0-x236.google.com ([2607:f8b0:4002:c05::236]:35783)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>)
-	id 1asMQl-0005ix-3e; Mon, 18 Apr 2016 23:34:27 -0400
-Received: by mail-lf0-x229.google.com with SMTP id e190so4042901lfe.0;
-	Mon, 18 Apr 2016 20:34:26 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=subject:to:references:from:message-id:date:user-agent:mime-version
-	:in-reply-to:content-transfer-encoding;
-	bh=JSH9wFA5dyW8tgl51MivxmnQGzWxX1j6yrq932cVvy4=;
-	b=mR6mNkfCpDvpR1uCtbUtUkaD22+CuQ0PoLgZomieKtIL1zlfjvzY4fnuQ34qx035QH
-	UcsEnXB3Je18s7ivfWlW16A2KyeAk85UD1C7da+70L1GcNhtJJXn3/yws0uG4goEpbBj
-	ZC8oeXk9thNYxli+zEVVvMDSEOWt0nuS5O3+NZYpvb5FbhROXS9Kw/upp4Z3Ng8q67rD
-	wWxEBaTloWJpCp7fgwJBUNQJ/c1dtH+nfP2yHc6DFz/pgjJUR9AmOel0zEy/iIQLnGUp
-	Bwraby0GulDyhSF5IQ/o9tJcA770G8xFx3hvdrznRIilRz4qS+k1vjryOM+VAiIR6z/g
-	idfQ==
+	(envelope-from <ignat@cloudflare.com>) id 1asWdk-00020e-94
+	for grub-devel@gnu.org; Tue, 19 Apr 2016 10:28:32 -0400
+Received: by mail-yw0-x236.google.com with SMTP id g133so16673558ywb.2
+	for <grub-devel@gnu.org>; Tue, 19 Apr 2016 07:28:32 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=cloudflare.com; s=google;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to; 
+	bh=Rc2k9uZYNCrP9VID0Whxap9FYGOQNkG07XJdJe+Spo0=;
+	b=k7SRz7hmBhWcAmUkU2WpIiIes/nWoEuknZqAnEcplB4Gx/pdtLx3wrrvCAcGYX21Eu
+	neD44MvocCVj651kGeAj1TUgTtYOlBCYxUJlxwCOPDzx2qDY5E5BsbrQZyPGQFVCVIv3
+	W47Z0DKQNEZxit3XLhglk2a65g3VmeQynbRVk=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20130820;
-	h=x-gm-message-state:subject:to:references:from:message-id:date
-	:user-agent:mime-version:in-reply-to:content-transfer-encoding;
-	bh=JSH9wFA5dyW8tgl51MivxmnQGzWxX1j6yrq932cVvy4=;
-	b=m9z8wTuhZg2/4mBiAGagltPQhsg2bQK2wIvA+wxzNO0wj6uFyTR3xCIGPotIPu1Kkj
-	AQUnQK8ra/bpbaW7zkQLNs1JhInF/zjpUZhhlRmGahzIHFbkoGSX03V7KUgNZXiAkoVR
-	fj4nQWYBUCxv0dE23DPRP/HWptWimCOZ0ZtNJNqhtCIV+pgyQb+TzhdAIrpP95ODEwdO
-	16FdDjiTVdgJu8FkQJRICjNxX+ZDTJ/tMXwtic/6855/JUJJEVsHUlucLg1Ym2JasumT
-	m9BHLDufPYClZF8YRBOUfrhNlOJsgi7rEIJkI/eJO/vuBxQKowaYgNjnMHRbOMXxvvvi
-	/SvQ==
-X-Gm-Message-State: AOPr4FUPtrnr06moGgsgquW3JwFMqdFJ6wnUL/KbLeyfRfTsFeUmADh1bGuBpHsW/Eu1Ew==
-X-Received: by 10.25.10.216 with SMTP id 207mr244287lfk.44.1461036865381;
-	Mon, 18 Apr 2016 20:34:25 -0700 (PDT)
-Received: from [192.168.1.42] (ppp109-252-90-50.pppoe.spdop.ru.
-	[109.252.90.50]) by smtp.gmail.com with ESMTPSA id
-	rn10sm9149286lbb.41.2016.04.18.20.34.24
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Mon, 18 Apr 2016 20:34:24 -0700 (PDT)
-Subject: Re: Is objconv a requirement for building Grub?
-To: Eric Andrew Lewis <eric.andrew.lewis@gmail.com>, help-grub@gnu.org,
-	The development of GNU GRUB <grub-devel@gnu.org>
-References: <CAMi+fE=8sj9KLmT6WxaaZ8bA+yk_Q4Sa7+-ukiqJEk1PWPXfNA@mail.gmail.com>
-From: Andrei Borzenkov <arvidjaar@gmail.com>
-X-Enigmail-Draft-Status: N1110
-Message-ID: <5715A73F.3070404@gmail.com>
-Date: Tue, 19 Apr 2016 06:34:23 +0300
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
-	Thunderbird/38.6.0
+	h=x-gm-message-state:mime-version:in-reply-to:references:date
+	:message-id:subject:from:to;
+	bh=Rc2k9uZYNCrP9VID0Whxap9FYGOQNkG07XJdJe+Spo0=;
+	b=AfRa5qTnH4S/l9PuHUFqv9u0+r4IzaQlMtId7DvbHo23WX6RQPli0kLVazMnCnZeBv
+	G0COkuxO0llXrPylUSXLMoUwxuf3Ow/+gFY0wmX9IQ4Edxm6GlIqJqgBCZUqiYYf7FZ/
+	mgjyCkGA5q2VIk0pV8HN3nez2veGIllt8FW9fygcjbQRfOj4ozHr1O8c4f7vExo/Lk2g
+	b18BfGZP/TNRNnCmw3mvYn4qXQVweY9LYzINFLYyZhuObg8bofetPcsUkVex1qM41EI0
+	M9FUrlwiN/vBJCPnmaCxJHfy6uWhHEcrfb34A+PEaSyPwLacL/PNhNqHvtltrZHhyq7C
+	8DWg==
+X-Gm-Message-State: AOPr4FUY9U8UfdddPo+/YSNHeZQj4XGuWhivcuZfBIKSaFGfhu/WYQtVPYZqpJtycMRBbuquitUYeTXg3pwWRoep
 MIME-Version: 1.0
-In-Reply-To: <CAMi+fE=8sj9KLmT6WxaaZ8bA+yk_Q4Sa7+-ukiqJEk1PWPXfNA@mail.gmail.com>
+X-Received: by 10.13.205.69 with SMTP id p66mr1467211ywd.255.1461076111498;
+	Tue, 19 Apr 2016 07:28:31 -0700 (PDT)
+Received: by 10.129.129.195 with HTTP; Tue, 19 Apr 2016 07:28:31 -0700 (PDT)
+In-Reply-To: <CALrw=nFvZQsjiCZiVZt=RPw8iUtuteexVLXGErayuZ_1HUUgMQ@mail.gmail.com>
+References: <C91F0381-2C9A-4A8A-AEE4-4743F238D34B@cloudflare.com>
+	<56FB59AD.9020804@gmail.com>
+	<CALrw=nG2FmniQUb4hWG6g-O8rz_O5xsnBMYeMbV3RzTzvNooDg@mail.gmail.com>
+	<CAA91j0XHd4LAd3u=OYTK8Q=aHY4UBgLbKv75G87zaNMGc7ChQg@mail.gmail.com>
+	<C8482B7F-BC89-4927-A6F0-DE059B210638@cloudflare.com>
+	<570884B6.2000302@gmail.com>
+	<CALrw=nFvZQsjiCZiVZt=RPw8iUtuteexVLXGErayuZ_1HUUgMQ@mail.gmail.com>
+Date: Tue, 19 Apr 2016 15:28:31 +0100
+Message-ID: <CALrw=nHq+2kova4Lt+MawyF4+iaVHh4syVVYjkZgvNwweLpZ8Q@mail.gmail.com>
+Subject: Re: [PATCH] verify: search keyid in hashed signature subpackets
+From: Ignat Korchagin <ignat@cloudflare.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2a00:1450:4010:c07::229
+X-Received-From: 2607:f8b0:4002:c05::236
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -70,29 +64,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 19 Apr 2016 03:34:31 -0000
+X-List-Received-Date: Tue, 19 Apr 2016 14:28:45 -0000
 
-That's more in place on grub-devel.
+Was preparing test data for the above patch. I wanted to reuse files
+and keys in tests/file_filter. There are two files: keys and keys.pub.
+I assumed first one is private key, while the other one is public.
+However, it seems that keys is public as well. Is the test private key
+for this public key available?
 
-19.04.2016 03:27, Eric Andrew Lewis пишет:
-> I'm trying to build a patched version of Grub from source on a Mac. I've
-> installed all the requirements in the INSTALL file, but got an error while
-> running ./configure
-> 
-> configure: error: objconv not found which is required when building with
-> apple compiler
-
-obconv is used when using Apple linker instead of GNU ld (mesage is
-misleading here). If you installed all requirements, you should also
-have binutils which includes GNU ld and GCC. In this case any reason you
-do not use them?
-
-I suppose it is possible to build grub using native Apple cc/ld, in
-which case it probably becomes relevant.
-
-> I assume I should install objconv <http://www.agner.org/optimize/#objconv>?
-> If so, can we add this to the Requirements list?
-> 
-
-Sure, I just wonder if someone can name more specific version requirements.
+On Sun, Apr 10, 2016 at 7:34 PM, Ignat Korchagin <ignat@cloudflare.com> wrote:
+>> TBH I still think that simply setting READBUF_SIZE to 64K is the simplest solution.
+>
+> I would agree, but I was just a little concerned about allocating
+> large buffer. I'm not sure whether GRUB is considered to be able to
+> run on very resource constrained environments and it seemed that
+> per-subpacket allocation is better. But if you are sure it is OK for
+> 64K buffer I can rewrite the code to allocate it once before using it.
+>
+>> Just sign files and send new signatures and keys, I will commit them.
+>
+> Will send with updated patch.
+>
+>> This does more than just searching for keyid, it also hashes content, so name is misleading.
+>
+> Any suggestions?
+>
+>> So you allocate full subpacket length anyway. Why not set READBUF_SIZE to max size then from the very start?
+>
+> See the comment about large buffer. This does per-subpacket
+> allocation, which should be less then overall subpacket length.
 
