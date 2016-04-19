@@ -1,33 +1,52 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1asaN7-0006yX-VO
-	for mharc-grub-devel@gnu.org; Tue, 19 Apr 2016 14:27:37 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:38144)
+	id 1asb3I-0004cd-7b
+	for mharc-grub-devel@gnu.org; Tue, 19 Apr 2016 15:11:12 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:50813)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <floppym@gentoo.org>) id 1asaN4-0006tq-PR
-	for grub-devel@gnu.org; Tue, 19 Apr 2016 14:27:35 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1asb3F-0004Xs-IT
+	for grub-devel@gnu.org; Tue, 19 Apr 2016 15:11:10 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <floppym@gentoo.org>) id 1asaMz-0006ny-Pc
-	for grub-devel@gnu.org; Tue, 19 Apr 2016 14:27:34 -0400
-Received: from smtp.gentoo.org ([140.211.166.183]:47236)
+	(envelope-from <arvidjaar@gmail.com>) id 1asb3B-00025d-Dk
+	for grub-devel@gnu.org; Tue, 19 Apr 2016 15:11:09 -0400
+Received: from mail-io0-x22f.google.com ([2607:f8b0:4001:c06::22f]:35490)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <floppym@gentoo.org>) id 1asaMz-0006nE-Jv
-	for grub-devel@gnu.org; Tue, 19 Apr 2016 14:27:29 -0400
-Received: from naomi.gilbertsystems.net (d192-24-229-26.try.wideopenwest.com
-	[24.192.26.229])
-	(using TLSv1.2 with cipher ECDHE-RSA-AES128-SHA256 (128/128 bits))
-	(No client certificate requested) (Authenticated sender: floppym)
-	by smtp.gentoo.org (Postfix) with ESMTPSA id EAEAD3408EC
-	for <grub-devel@gnu.org>; Tue, 19 Apr 2016 18:27:25 +0000 (UTC)
-From: Mike Gilbert <floppym@gentoo.org>
-To: grub-devel@gnu.org
-Subject: [PATCH v3] build: Use AC_HEADER_MAJOR to find device macros
-Date: Tue, 19 Apr 2016 14:27:22 -0400
-Message-Id: <1461090442-5902-1-git-send-email-floppym@gentoo.org>
-X-Mailer: git-send-email 2.8.1
-In-Reply-To: <CAJ0EP41wO5nDp8BWoyfz-qVVCugcnk-h5SeMykiWHLVtGKPZew@mail.gmail.com>
-References: <CAJ0EP41wO5nDp8BWoyfz-qVVCugcnk-h5SeMykiWHLVtGKPZew@mail.gmail.com>
+	(envelope-from <arvidjaar@gmail.com>) id 1asb3B-00025Y-8I
+	for grub-devel@gnu.org; Tue, 19 Apr 2016 15:11:05 -0400
+Received: by mail-io0-x22f.google.com with SMTP id g185so29270721ioa.2
+	for <grub-devel@gnu.org>; Tue, 19 Apr 2016 12:11:05 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=mime-version:date:message-id:subject:from:to;
+	bh=sGtfFc9Hj885rFO0widtZo/soqC80ImwWw8ME2EjBAM=;
+	b=PYLgXaG89OUWe7muDFXuLvgcl+ckrpVG78EmO9543UytaSZFMRmjHtyTZsy+FA/fTx
+	uR2di75ITEjutYw/f5WCGPEzLaNZ+30ZxZgORlsY5LjeHifQ9erVUqp+K6Z4Gj9EyDL/
+	eHk/ILb7U+66RpMfqtP4motjk5/BkHytAqRmgavFz/FJv7hElKIQU0gXYOirDBN437vw
+	HR6AdBK+evF3nroPj06PEU4SSqJcCyYQ6lkYPREv5BnekqVMhCiFGIzUfz59sPWH5GfI
+	r05lGoDAyJUiMYmQ7iOw4gNWwd3zuq1WWxpPRKS4ReANY01ji+z7jYps6m77K6BDsARh
+	QdAw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20130820;
+	h=x-gm-message-state:mime-version:date:message-id:subject:from:to;
+	bh=sGtfFc9Hj885rFO0widtZo/soqC80ImwWw8ME2EjBAM=;
+	b=kSGTijsu6bxpprR0Hpdsb/L99/H1MsLfKqv81lxvBTgbkoznO1yxL3wEEfnwamu39T
+	qHJDLBXIpPEEp0fOzLgajufi3JFYitXSzpQma+tYvpqdvHERlHl2QNNEdxcj6jD8DWp0
+	l5egEi4NoiwJ8pvqLVoGJcBS5apKjkM4T3yd/O+LxcM7L8fiP/TIzczpBINNNpqtlxjY
+	gCD3y67458FKG5vd/5hmFQc3IkxVgHX5VoFJ4kyeZUSH0WYTJY4coHccnR2LsbCTtMet
+	WSWXm5I+ghUbXbaSWKg4iM44o2UcMTbU9P64Ux8pS8Plze18tqZrtIIXGEdp4NuMuWt7
+	oLSA==
+X-Gm-Message-State: AOPr4FVm2PRkacSUKKwW173c270jfDQ1AQQmcuGwaiZpLnnIWJGuveFfQKcCqYz7CQO5fS+R2EeK0H8DqakPYQ==
+MIME-Version: 1.0
+X-Received: by 10.107.147.9 with SMTP id v9mr5197816iod.38.1461093064760; Tue,
+	19 Apr 2016 12:11:04 -0700 (PDT)
+Received: by 10.107.16.218 with HTTP; Tue, 19 Apr 2016 12:11:04 -0700 (PDT)
+Date: Tue, 19 Apr 2016 23:11:04 +0400
+Message-ID: <CAA91j0VciCf-59GJAxohMvyzi4zudPuMSZi2dFkE3xOK27=80g@mail.gmail.com>
+Subject: error: relocation 0x2 is not module-local on OS X 10.7 using native
+	compiler
+From: Andrei Borzenkov <arvidjaar@gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset=UTF-8
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 140.211.166.183
+X-Received-From: 2607:f8b0:4001:c06::22f
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -39,108 +58,20 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 19 Apr 2016 18:27:36 -0000
+X-List-Received-Date: Tue, 19 Apr 2016 19:11:10 -0000
 
-Depending on the OS/libc, device macros are defined in different
-headers. This change ensures we include the right one.
+TARGET_OBJ2ELF= sh genmod.sh moddep.lst disk.module
+build-grub-module-verifier disk.mod
 
-sys/types.h - BSD
-sys/mkdev.h - Sun
-sys/sysmacros.h - glibc (Linux)
+Input file: disk.mod.tmp.bin, output file: disk.mod.tmp
+Converting from Mach-O Little Endian64 to ELF64
+Removing leading underscores from symbol names
+Changing leading underscores on section names to dot
 
-glibc currently pulls sys/sysmacros.h into sys/types.h, but this may
-change in a future release.
-
-https://sourceware.org/ml/libc-alpha/2015-11/msg00253.html
----
- configure.ac                         | 3 ++-
- grub-core/osdep/devmapper/getroot.c  | 6 ++++++
- grub-core/osdep/devmapper/hostdisk.c | 5 +++++
- grub-core/osdep/linux/getroot.c      | 6 ++++++
- grub-core/osdep/unix/getroot.c       | 4 +++-
- 5 files changed, 22 insertions(+), 2 deletions(-)
-
-diff --git a/configure.ac b/configure.ac
-index 57e1713..9ddfc53 100644
---- a/configure.ac
-+++ b/configure.ac
-@@ -388,7 +388,8 @@ fi
- 
- # Check for functions and headers.
- AC_CHECK_FUNCS(posix_memalign memalign getextmntent)
--AC_CHECK_HEADERS(sys/param.h sys/mount.h sys/mnttab.h sys/mkdev.h limits.h)
-+AC_CHECK_HEADERS(sys/param.h sys/mount.h sys/mnttab.h limits.h)
-+AC_HEADER_MAJOR
- 
- AC_CHECK_MEMBERS([struct statfs.f_fstypename],,,[$ac_includes_default
- #include <sys/param.h>
-diff --git a/grub-core/osdep/devmapper/getroot.c b/grub-core/osdep/devmapper/getroot.c
-index 05eda50..72e5582 100644
---- a/grub-core/osdep/devmapper/getroot.c
-+++ b/grub-core/osdep/devmapper/getroot.c
-@@ -40,6 +40,12 @@
- #include <limits.h>
- #endif
- 
-+#if defined(MAJOR_IN_MKDEV)
-+#include <sys/mkdev.h>
-+#elif defined(MAJOR_IN_SYSMACROS)
-+#include <sys/sysmacros.h>
-+#endif
-+
- #include <libdevmapper.h>
- 
- #include <grub/types.h>
-diff --git a/grub-core/osdep/devmapper/hostdisk.c b/grub-core/osdep/devmapper/hostdisk.c
-index 19c1101..a697bcb 100644
---- a/grub-core/osdep/devmapper/hostdisk.c
-+++ b/grub-core/osdep/devmapper/hostdisk.c
-@@ -24,6 +24,11 @@
- #include <errno.h>
- #include <limits.h>
- 
-+#if defined(MAJOR_IN_MKDEV)
-+#include <sys/mkdev.h>
-+#elif defined(MAJOR_IN_SYSMACROS)
-+#include <sys/sysmacros.h>
-+#endif
- 
- #ifdef HAVE_DEVICE_MAPPER
- # include <libdevmapper.h>
-diff --git a/grub-core/osdep/linux/getroot.c b/grub-core/osdep/linux/getroot.c
-index 10480b6..09e7e6e 100644
---- a/grub-core/osdep/linux/getroot.c
-+++ b/grub-core/osdep/linux/getroot.c
-@@ -35,6 +35,12 @@
- #include <limits.h>
- #endif
- 
-+#if defined(MAJOR_IN_MKDEV)
-+#include <sys/mkdev.h>
-+#elif defined(MAJOR_IN_SYSMACROS)
-+#include <sys/sysmacros.h>
-+#endif
-+
- #include <grub/types.h>
- #include <sys/ioctl.h>         /* ioctl */
- #include <sys/mount.h>
-diff --git a/grub-core/osdep/unix/getroot.c b/grub-core/osdep/unix/getroot.c
-index 1079a91..4bf37b0 100644
---- a/grub-core/osdep/unix/getroot.c
-+++ b/grub-core/osdep/unix/getroot.c
-@@ -51,8 +51,10 @@
- #endif
- 
- #include <sys/types.h>
--#if defined(HAVE_SYS_MKDEV_H)
-+#if defined(MAJOR_IN_MKDEV)
- #include <sys/mkdev.h>
-+#elif defined(MAJOR_IN_SYSMACROS)
-+#include <sys/sysmacros.h>
- #endif
- 
- #if defined(HAVE_LIBZFS) && defined(HAVE_LIBNVPAIR)
--- 
-2.8.1
-
+  0 Debug sections removed
+  0 Exception sections removed
+ 13 Changes in leading underscores on symbol names
+  7 Changes in leading characters on section names
+  2 Symbol names changed
+build-grub-module-verifier: error: relocation 0x2 is not module-local.
 
