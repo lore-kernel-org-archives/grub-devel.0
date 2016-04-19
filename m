@@ -1,43 +1,64 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1asBAc-0008GO-Il
-	for mharc-grub-devel@gnu.org; Mon, 18 Apr 2016 11:33:02 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:47481)
+	id 1asMQr-0007ZZ-6Z
+	for mharc-grub-devel@gnu.org; Mon, 18 Apr 2016 23:34:33 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:49237)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <floppym@gentoo.org>) id 1asBAZ-0008Bt-TG
-	for grub-devel@gnu.org; Mon, 18 Apr 2016 11:33:00 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1asMQo-0007UJ-Hi
+	for grub-devel@gnu.org; Mon, 18 Apr 2016 23:34:31 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <floppym@gentoo.org>) id 1asBAU-00064j-UQ
-	for grub-devel@gnu.org; Mon, 18 Apr 2016 11:32:59 -0400
-Received: from woodpecker.gentoo.org ([2001:470:ea4a:1:5054:ff:fec7:86e4]:41474
-	helo=smtp.gentoo.org) by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <floppym@gentoo.org>) id 1asBAU-00064X-Dk
-	for grub-devel@gnu.org; Mon, 18 Apr 2016 11:32:54 -0400
-Received: from mail-io0-f178.google.com (mail-io0-f178.google.com
-	[209.85.223.178])
-	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested) (Authenticated sender: floppym)
-	by smtp.gentoo.org (Postfix) with ESMTPSA id 8566B34097F
-	for <grub-devel@gnu.org>; Mon, 18 Apr 2016 15:32:51 +0000 (UTC)
-Received: by mail-io0-f178.google.com with SMTP id g185so198201611ioa.2
-	for <grub-devel@gnu.org>; Mon, 18 Apr 2016 08:32:51 -0700 (PDT)
-X-Gm-Message-State: AOPr4FWRr8ER6zGfoBSJpPMV0Z/X4/O98x6f4NYcbMId6tHyGvjDvFgCZstbPTcGeqmHFMMldYBJ7b+wfGxxeQ==
-X-Received: by 10.107.18.227 with SMTP id 96mr35631754ios.174.1460993569365;
-	Mon, 18 Apr 2016 08:32:49 -0700 (PDT)
+	(envelope-from <arvidjaar@gmail.com>) id 1asMQl-0005j7-B9
+	for grub-devel@gnu.org; Mon, 18 Apr 2016 23:34:30 -0400
+Received: from mail-lf0-x229.google.com ([2a00:1450:4010:c07::229]:33022)
+	by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <arvidjaar@gmail.com>)
+	id 1asMQl-0005ix-3e; Mon, 18 Apr 2016 23:34:27 -0400
+Received: by mail-lf0-x229.google.com with SMTP id e190so4042901lfe.0;
+	Mon, 18 Apr 2016 20:34:26 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=subject:to:references:from:message-id:date:user-agent:mime-version
+	:in-reply-to:content-transfer-encoding;
+	bh=JSH9wFA5dyW8tgl51MivxmnQGzWxX1j6yrq932cVvy4=;
+	b=mR6mNkfCpDvpR1uCtbUtUkaD22+CuQ0PoLgZomieKtIL1zlfjvzY4fnuQ34qx035QH
+	UcsEnXB3Je18s7ivfWlW16A2KyeAk85UD1C7da+70L1GcNhtJJXn3/yws0uG4goEpbBj
+	ZC8oeXk9thNYxli+zEVVvMDSEOWt0nuS5O3+NZYpvb5FbhROXS9Kw/upp4Z3Ng8q67rD
+	wWxEBaTloWJpCp7fgwJBUNQJ/c1dtH+nfP2yHc6DFz/pgjJUR9AmOel0zEy/iIQLnGUp
+	Bwraby0GulDyhSF5IQ/o9tJcA770G8xFx3hvdrznRIilRz4qS+k1vjryOM+VAiIR6z/g
+	idfQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20130820;
+	h=x-gm-message-state:subject:to:references:from:message-id:date
+	:user-agent:mime-version:in-reply-to:content-transfer-encoding;
+	bh=JSH9wFA5dyW8tgl51MivxmnQGzWxX1j6yrq932cVvy4=;
+	b=m9z8wTuhZg2/4mBiAGagltPQhsg2bQK2wIvA+wxzNO0wj6uFyTR3xCIGPotIPu1Kkj
+	AQUnQK8ra/bpbaW7zkQLNs1JhInF/zjpUZhhlRmGahzIHFbkoGSX03V7KUgNZXiAkoVR
+	fj4nQWYBUCxv0dE23DPRP/HWptWimCOZ0ZtNJNqhtCIV+pgyQb+TzhdAIrpP95ODEwdO
+	16FdDjiTVdgJu8FkQJRICjNxX+ZDTJ/tMXwtic/6855/JUJJEVsHUlucLg1Ym2JasumT
+	m9BHLDufPYClZF8YRBOUfrhNlOJsgi7rEIJkI/eJO/vuBxQKowaYgNjnMHRbOMXxvvvi
+	/SvQ==
+X-Gm-Message-State: AOPr4FUPtrnr06moGgsgquW3JwFMqdFJ6wnUL/KbLeyfRfTsFeUmADh1bGuBpHsW/Eu1Ew==
+X-Received: by 10.25.10.216 with SMTP id 207mr244287lfk.44.1461036865381;
+	Mon, 18 Apr 2016 20:34:25 -0700 (PDT)
+Received: from [192.168.1.42] (ppp109-252-90-50.pppoe.spdop.ru.
+	[109.252.90.50]) by smtp.gmail.com with ESMTPSA id
+	rn10sm9149286lbb.41.2016.04.18.20.34.24
+	(version=TLSv1/SSLv3 cipher=OTHER);
+	Mon, 18 Apr 2016 20:34:24 -0700 (PDT)
+Subject: Re: Is objconv a requirement for building Grub?
+To: Eric Andrew Lewis <eric.andrew.lewis@gmail.com>, help-grub@gnu.org,
+	The development of GNU GRUB <grub-devel@gnu.org>
+References: <CAMi+fE=8sj9KLmT6WxaaZ8bA+yk_Q4Sa7+-ukiqJEk1PWPXfNA@mail.gmail.com>
+From: Andrei Borzenkov <arvidjaar@gmail.com>
+X-Enigmail-Draft-Status: N1110
+Message-ID: <5715A73F.3070404@gmail.com>
+Date: Tue, 19 Apr 2016 06:34:23 +0300
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
+	Thunderbird/38.6.0
 MIME-Version: 1.0
-Received: by 10.79.8.196 with HTTP; Mon, 18 Apr 2016 08:32:29 -0700 (PDT)
-In-Reply-To: <1460917662-31103-1-git-send-email-floppym@gentoo.org>
-References: <5713C900.8070007@gmail.com>
-	<1460917662-31103-1-git-send-email-floppym@gentoo.org>
-From: Mike Gilbert <floppym@gentoo.org>
-Date: Mon, 18 Apr 2016 11:32:29 -0400
-X-Gmail-Original-Message-ID: <CAJ0EP41wO5nDp8BWoyfz-qVVCugcnk-h5SeMykiWHLVtGKPZew@mail.gmail.com>
-Message-ID: <CAJ0EP41wO5nDp8BWoyfz-qVVCugcnk-h5SeMykiWHLVtGKPZew@mail.gmail.com>
-Subject: Re: [PATCH v2] build: Use AC_HEADER_MAJOR to find device macros
-To: The development of GNU GRUB <grub-devel@gnu.org>
+In-Reply-To: <CAMi+fE=8sj9KLmT6WxaaZ8bA+yk_Q4Sa7+-ukiqJEk1PWPXfNA@mail.gmail.com>
 Content-Type: text/plain; charset=UTF-8
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 2001:470:ea4a:1:5054:ff:fec7:86e4
+Content-Transfer-Encoding: 8bit
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 2a00:1450:4010:c07::229
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -49,19 +70,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 18 Apr 2016 15:33:00 -0000
+X-List-Received-Date: Tue, 19 Apr 2016 03:34:31 -0000
 
-On Sun, Apr 17, 2016 at 2:27 PM, Mike Gilbert <floppym@gentoo.org> wrote:
-> Depending on the OS/libc, device macros are defined in different
-> headers.
->
-> sys/mkdev.h - BSD, Sun
-> sys/sysmacros.h - glibc (Linux)
+That's more in place on grub-devel.
 
-It seems I was wrong about BSD; it is defined directly in sys/types.h
-on FreeBSD at least.
+19.04.2016 03:27, Eric Andrew Lewis пишет:
+> I'm trying to build a patched version of Grub from source on a Mac. I've
+> installed all the requirements in the INSTALL file, but got an error while
+> running ./configure
+> 
+> configure: error: objconv not found which is required when building with
+> apple compiler
 
-https://svnweb.freebsd.org/base/stable/10/sys/sys/types.h?revision=289107&view=markup#l360
+obconv is used when using Apple linker instead of GNU ld (mesage is
+misleading here). If you installed all requirements, you should also
+have binutils which includes GNU ld and GCC. In this case any reason you
+do not use them?
 
-Would you like me to revise the commit message again?
+I suppose it is possible to build grub using native Apple cc/ld, in
+which case it probably becomes relevant.
+
+> I assume I should install objconv <http://www.agner.org/optimize/#objconv>?
+> If so, can we add this to the Requirements list?
+> 
+
+Sure, I just wonder if someone can name more specific version requirements.
 
