@@ -1,58 +1,57 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1asWe0-0006Tt-Ih
+	id 1asWe0-0006UI-Oj
 	for mharc-grub-devel@gnu.org; Tue, 19 Apr 2016 10:28:48 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:43609)
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:40715)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <ignat@cloudflare.com>) id 1asWdu-0006A6-8u
-	for grub-devel@gnu.org; Tue, 19 Apr 2016 10:28:44 -0400
+	(envelope-from <eric.andrew.lewis@gmail.com>) id 1asWUr-00083s-Vh
+	for grub-devel@gnu.org; Tue, 19 Apr 2016 10:19:22 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <ignat@cloudflare.com>) id 1asWdk-000219-Cm
-	for grub-devel@gnu.org; Tue, 19 Apr 2016 10:28:36 -0400
-Received: from mail-yw0-x236.google.com ([2607:f8b0:4002:c05::236]:35783)
+	(envelope-from <eric.andrew.lewis@gmail.com>) id 1asWUi-0004ae-6b
+	for grub-devel@gnu.org; Tue, 19 Apr 2016 10:19:21 -0400
+Received: from mail-io0-x235.google.com ([2607:f8b0:4001:c06::235]:33382)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <ignat@cloudflare.com>) id 1asWdk-00020e-94
-	for grub-devel@gnu.org; Tue, 19 Apr 2016 10:28:32 -0400
-Received: by mail-yw0-x236.google.com with SMTP id g133so16673558ywb.2
-	for <grub-devel@gnu.org>; Tue, 19 Apr 2016 07:28:32 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cloudflare.com; s=google;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to; 
-	bh=Rc2k9uZYNCrP9VID0Whxap9FYGOQNkG07XJdJe+Spo0=;
-	b=k7SRz7hmBhWcAmUkU2WpIiIes/nWoEuknZqAnEcplB4Gx/pdtLx3wrrvCAcGYX21Eu
-	neD44MvocCVj651kGeAj1TUgTtYOlBCYxUJlxwCOPDzx2qDY5E5BsbrQZyPGQFVCVIv3
-	W47Z0DKQNEZxit3XLhglk2a65g3VmeQynbRVk=
+	(envelope-from <eric.andrew.lewis@gmail.com>) id 1asWUi-0004aa-1c
+	for grub-devel@gnu.org; Tue, 19 Apr 2016 10:19:12 -0400
+Received: by mail-io0-x235.google.com with SMTP id f89so9979356ioi.0
+	for <grub-devel@gnu.org>; Tue, 19 Apr 2016 07:19:12 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=mime-version:in-reply-to:references:from:date:message-id:subject:to
+	:cc; bh=Aoonr+uee39KF/PStszBzbdVBTByNiZw5I7pTBo9+cE=;
+	b=digE8YtKX8I9dT4vmXtXiLDG8CDroh9NCinhbF51ltXrAtwij4eZH6UFLFn72qD8pO
+	obNGyGEqBzs0r8nDjlLBBz0BXOy4rlkP1SHsM7VipBNy8564L5gFcA8LV225Ahk3uT1H
+	byiiDeeyjYAfq1GypVgz/JOKYgW3lIqWFjutyCTNdDJiwFz+UOWUYhV4ZihhJdCkwu1h
+	4J6R9av0DnukO9FSWhR7DO2q/q+U1ATUS/k5Gip7mXCoGN4fki75Wh0clQhrOHYGkSQF
+	ySuU+hv5JTkG27eZ7Q35mzDl259nBJnq7zY7GL+ysSNg4YHY7iwF9S6Nkkc56WtEXs/M
+	+YNA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20130820;
-	h=x-gm-message-state:mime-version:in-reply-to:references:date
-	:message-id:subject:from:to;
-	bh=Rc2k9uZYNCrP9VID0Whxap9FYGOQNkG07XJdJe+Spo0=;
-	b=AfRa5qTnH4S/l9PuHUFqv9u0+r4IzaQlMtId7DvbHo23WX6RQPli0kLVazMnCnZeBv
-	G0COkuxO0llXrPylUSXLMoUwxuf3Ow/+gFY0wmX9IQ4Edxm6GlIqJqgBCZUqiYYf7FZ/
-	mgjyCkGA5q2VIk0pV8HN3nez2veGIllt8FW9fygcjbQRfOj4ozHr1O8c4f7vExo/Lk2g
-	b18BfGZP/TNRNnCmw3mvYn4qXQVweY9LYzINFLYyZhuObg8bofetPcsUkVex1qM41EI0
-	M9FUrlwiN/vBJCPnmaCxJHfy6uWhHEcrfb34A+PEaSyPwLacL/PNhNqHvtltrZHhyq7C
-	8DWg==
-X-Gm-Message-State: AOPr4FUY9U8UfdddPo+/YSNHeZQj4XGuWhivcuZfBIKSaFGfhu/WYQtVPYZqpJtycMRBbuquitUYeTXg3pwWRoep
+	h=x-gm-message-state:mime-version:in-reply-to:references:from:date
+	:message-id:subject:to:cc;
+	bh=Aoonr+uee39KF/PStszBzbdVBTByNiZw5I7pTBo9+cE=;
+	b=E7EEPXLxQMONgLicoTeTjEKol7DG/8pkoYAn4iUbpPdWYyPCeaoIcRwGnhDUFfx9Bt
+	uUOKjlawlv3BMBffvOp62x8wSYlEoD4vts2EBcLeOzRzdzCkVUpyBG2wBhWpBi8lUQYK
+	AX5pMJdibRlcRsV0hC+xHIo7zKmbPOGWGB5LWB16FDEgG4sW08zrCRtnC649s+t/gErJ
+	S2e5vs3QBWBRZswDfnXQarMAa9FtIhuN1UT72cCgMW0WBmS6OCG4Dc+C318eUz2AglJM
+	sURY7vKRfflLOxKMxLl6TpW0je+mW9XJDlx/Xg8qwHhvDgDF71hdUMoJVrPOB5L29eVd
+	Kx0A==
+X-Gm-Message-State: AOPr4FUFykyaESYu56nwPRmx/mQzpxwUeo81ySswMznV1SiJsTRq5QI96JWiF+1UWFvqkjS5eh3sONvzh8KoxQ==
+X-Received: by 10.107.26.201 with SMTP id a192mr4156707ioa.13.1461075551421;
+	Tue, 19 Apr 2016 07:19:11 -0700 (PDT)
 MIME-Version: 1.0
-X-Received: by 10.13.205.69 with SMTP id p66mr1467211ywd.255.1461076111498;
-	Tue, 19 Apr 2016 07:28:31 -0700 (PDT)
-Received: by 10.129.129.195 with HTTP; Tue, 19 Apr 2016 07:28:31 -0700 (PDT)
-In-Reply-To: <CALrw=nFvZQsjiCZiVZt=RPw8iUtuteexVLXGErayuZ_1HUUgMQ@mail.gmail.com>
-References: <C91F0381-2C9A-4A8A-AEE4-4743F238D34B@cloudflare.com>
-	<56FB59AD.9020804@gmail.com>
-	<CALrw=nG2FmniQUb4hWG6g-O8rz_O5xsnBMYeMbV3RzTzvNooDg@mail.gmail.com>
-	<CAA91j0XHd4LAd3u=OYTK8Q=aHY4UBgLbKv75G87zaNMGc7ChQg@mail.gmail.com>
-	<C8482B7F-BC89-4927-A6F0-DE059B210638@cloudflare.com>
-	<570884B6.2000302@gmail.com>
-	<CALrw=nFvZQsjiCZiVZt=RPw8iUtuteexVLXGErayuZ_1HUUgMQ@mail.gmail.com>
-Date: Tue, 19 Apr 2016 15:28:31 +0100
-Message-ID: <CALrw=nHq+2kova4Lt+MawyF4+iaVHh4syVVYjkZgvNwweLpZ8Q@mail.gmail.com>
-Subject: Re: [PATCH] verify: search keyid in hashed signature subpackets
-From: Ignat Korchagin <ignat@cloudflare.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
+Received: by 10.36.254.202 with HTTP; Tue, 19 Apr 2016 07:18:32 -0700 (PDT)
+In-Reply-To: <5715A73F.3070404@gmail.com>
+References: <CAMi+fE=8sj9KLmT6WxaaZ8bA+yk_Q4Sa7+-ukiqJEk1PWPXfNA@mail.gmail.com>
+	<5715A73F.3070404@gmail.com>
+From: Eric Andrew Lewis <eric.andrew.lewis@gmail.com>
+Date: Tue, 19 Apr 2016 10:18:32 -0400
+Message-ID: <CAMi+fEmDQLof-btpn+GQSJxiiPr98SP8Um+iLMPA4ZjRjiyTAw@mail.gmail.com>
+Subject: Re: Is objconv a requirement for building Grub?
+To: Andrei Borzenkov <arvidjaar@gmail.com>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: multipart/alternative; boundary=001a113ff0bc3b8c390530d7290f
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2607:f8b0:4002:c05::236
+X-Received-From: 2607:f8b0:4001:c06::235
+X-Mailman-Approved-At: Tue, 19 Apr 2016 10:28:46 -0400
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -64,33 +63,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 19 Apr 2016 14:28:45 -0000
+X-List-Received-Date: Tue, 19 Apr 2016 14:19:23 -0000
 
-Was preparing test data for the above patch. I wanted to reuse files
-and keys in tests/file_filter. There are two files: keys and keys.pub.
-I assumed first one is private key, while the other one is public.
-However, it seems that keys is public as well. Is the test private key
-for this public key available?
+--001a113ff0bc3b8c390530d7290f
+Content-Type: text/plain; charset=UTF-8
 
-On Sun, Apr 10, 2016 at 7:34 PM, Ignat Korchagin <ignat@cloudflare.com> wrote:
->> TBH I still think that simply setting READBUF_SIZE to 64K is the simplest solution.
->
-> I would agree, but I was just a little concerned about allocating
-> large buffer. I'm not sure whether GRUB is considered to be able to
-> run on very resource constrained environments and it seemed that
-> per-subpacket allocation is better. But if you are sure it is OK for
-> 64K buffer I can rewrite the code to allocate it once before using it.
->
->> Just sign files and send new signatures and keys, I will commit them.
->
-> Will send with updated patch.
->
->> This does more than just searching for keyid, it also hashes content, so name is misleading.
->
-> Any suggestions?
->
->> So you allocate full subpacket length anyway. Why not set READBUF_SIZE to max size then from the very start?
->
-> See the comment about large buffer. This does per-subpacket
-> allocation, which should be less then overall subpacket length.
+On Mon, Apr 18, 2016 at 11:34 PM, Andrei Borzenkov <arvidjaar@gmail.com>
+ wrote:
+> If you installed all requirements, you should also
+> have binutils which includes GNU ld and GCC. In this case any reason you
+> do not use them?
+
+I did install binutils and proceeded with the instructions in the INSTALL
+file. Should I have done differently?
+
+--001a113ff0bc3b8c390530d7290f
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><div>On Mon, Apr 18, 2016 at 11:34 PM, Andrei Borzenkov=C2=
+=A0<span dir=3D"ltr">&lt;<a href=3D"mailto:arvidjaar@gmail.com" target=3D"_=
+blank">arvidjaar@gmail.com</a>&gt;</span>=C2=A0wrote:<br></div>&gt;<span st=
+yle=3D"font-size:12.8px">=C2=A0If you installed all requirements, you shoul=
+d also</span><br style=3D"font-size:12.8px"><span style=3D"font-size:12.8px=
+">&gt; have binutils which includes GNU ld and GCC. In this case any reason=
+ you</span><br style=3D"font-size:12.8px"><span style=3D"font-size:12.8px">=
+&gt; do not use them?</span><div><br></div><div>I did install binutils and =
+proceeded with the instructions in the INSTALL file. Should I have done dif=
+ferently?</div></div>
+
+--001a113ff0bc3b8c390530d7290f--
 
