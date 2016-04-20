@@ -1,56 +1,75 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1asvwE-0003Fu-UM
-	for mharc-grub-devel@gnu.org; Wed, 20 Apr 2016 13:29:18 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:59008)
+	id 1aszFM-0003VL-4K
+	for mharc-grub-devel@gnu.org; Wed, 20 Apr 2016 17:01:16 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:42465)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1asvwC-0003BE-Gj
-	for grub-devel@gnu.org; Wed, 20 Apr 2016 13:29:17 -0400
+	(envelope-from <sakar.arora@nxp.com>) id 1astbd-0007kK-EY
+	for grub-devel@gnu.org; Wed, 20 Apr 2016 10:59:54 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1asvwB-00025r-JB
-	for grub-devel@gnu.org; Wed, 20 Apr 2016 13:29:16 -0400
-Received: from mail-ig0-x22e.google.com ([2607:f8b0:4001:c05::22e]:37037)
+	(envelope-from <sakar.arora@nxp.com>) id 1astbY-0000d7-7x
+	for grub-devel@gnu.org; Wed, 20 Apr 2016 10:59:53 -0400
+Received: from mail-db3on0070.outbound.protection.outlook.com
+	([157.55.234.70]:49568
+	helo=emea01-db3-obe.outbound.protection.outlook.com)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1asvwB-00025C-Bq
-	for grub-devel@gnu.org; Wed, 20 Apr 2016 13:29:15 -0400
-Received: by mail-ig0-x22e.google.com with SMTP id g8so56069310igr.0
-	for <grub-devel@gnu.org>; Wed, 20 Apr 2016 10:29:15 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to; 
-	bh=WmTNQxksg0kwk4nDbb7rG/dCCpg/1o5uIkNuzwG5TmA=;
-	b=CY4i/nhdYmr+i+XbEpZwILidfjVe6jxCarlFvOJ8VPcXgprGWv7+5TpMpKs4yx7E5A
-	0IFjU2UFtl/Y9nB8lYjeMXqzVqyRs0SSGBeQ+S2wMk0gckcQg5pGSjMcvMgYB0GMEuFS
-	TgNg0vZxfaAmuRcAjc7tl5qjVNl4w+i7vn7J5lE81DZwMkD3Rxn8bzax71fimtE5HJFd
-	pQ4WQR0vyP5ExG9qYYPenNu1TmmdZoleGXiaEGZbe9yuUa/OcV70PuVjSZQ3fMT6bA1D
-	2hGdgud2tnEfC0NvCdJ59yEXzULW+KW1L1vfBFsHqW1gpJzGuCq/QfByvs/4DCd7hBDJ
-	Ryrw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20130820;
-	h=x-gm-message-state:mime-version:in-reply-to:references:date
-	:message-id:subject:from:to;
-	bh=WmTNQxksg0kwk4nDbb7rG/dCCpg/1o5uIkNuzwG5TmA=;
-	b=QyUQ1jeV/2yMH5t9xCieXMv0mYH43NLrdhTCnnySKVQqyK0z+o4nQJ/B0bmskd8y4a
-	mf2R9kV+fhLn1P7DEKcbcoNWjKH+Nbm893s9Jmog6nyB2C4oKAkwHRILg3gWswBCwYoZ
-	1TvioUchg6fhpUDX0oJcs3MAf5BD5w41j0muz9rd1yi4VvLRCESPg7z3y1CaUk6/YWHV
-	prnypGiQoJOVi5hTkFwkb7g2A30+ZD3wHOCHfjJuWz/nrHMc41ebjTf0e0nT46uaXk0Z
-	IqAWToOVawK/N1rYvSml8g2aX2fAfDip4o94RQ0MsHPhohimAOOqO/5DuOze4l4no3oX
-	u4dQ==
-X-Gm-Message-State: AOPr4FXC1UUAE8j05vnfR4Ji5K87afJ8oxe2KcZBHVk4ENQgc1pi/7t6sv+wNGNzXHq4/UcRYgXcLkiL2G5yjQ==
+	(envelope-from <sakar.arora@nxp.com>) id 1astbX-0000cY-FS
+	for grub-devel@gnu.org; Wed, 20 Apr 2016 10:59:48 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com; 
+	s=selector1-nxp-com;
+	h=From:To:Date:Subject:Message-ID:Content-Type:MIME-Version;
+	bh=ktFrPlSXr0odfstBZSGSWVkwc/V05q1718RKqq+0o1I=;
+	b=ssxyNYuXx3y/DRM9rZ4evc/mbwl2wm4r8811lIp/IT7xIq3nSUOFQXMVmbDYMamHsz7+Z6PrKBLE+vwJXV6WwsnM0GCDcfu1gMHf3xmszSNv+Xs6ZPsFnI8rlswit3TSLiZ+xeDz4Q85HBMXv0kaarnozdI/fs1EV6Eq74Tuqqs=
+Received: from VI1PR04MB2173.eurprd04.prod.outlook.com (10.166.43.147) by
+	VI1PR04MB2173.eurprd04.prod.outlook.com (10.166.43.147) with Microsoft
+	SMTP Server (TLS) id 15.1.466.19; Wed, 20 Apr 2016 14:26:45 +0000
+Received: from VI1PR04MB2173.eurprd04.prod.outlook.com ([10.166.43.147]) by
+	VI1PR04MB2173.eurprd04.prod.outlook.com ([10.166.43.147]) with mapi id
+	15.01.0466.022; Wed, 20 Apr 2016 14:26:45 +0000
+From: Sakar Arora <sakar.arora@nxp.com>
+To: "grub-devel@gnu.org" <grub-devel@gnu.org>
+CC: Bhupesh Sharma <bhupesh.sharma@nxp.com>
+Subject: How to increase block size in grub/tftp?
+Thread-Topic: How to increase block size in grub/tftp?
+Thread-Index: AdGbEI/T06DR/+BeQXyrzbP1zf5dVw==
+Date: Wed, 20 Apr 2016 14:26:44 +0000
+Message-ID: <VI1PR04MB2173D06DEDB1BA8E8CCA61FFF86D0@VI1PR04MB2173.eurprd04.prod.outlook.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+authentication-results: gnu.org; dkim=none (message not signed)
+	header.d=none;gnu.org; dmarc=none action=none header.from=nxp.com;
+x-originating-ip: [192.88.169.1]
+x-ms-office365-filtering-correlation-id: a3586216-f4f7-432d-ebac-08d36927ccd2
+x-microsoft-exchange-diagnostics: 1; VI1PR04MB2173;
+	5:rUfyu0+eViZPycG76sfzJAzairL3KNx7lcHEAHjN2ZwCrPHkl5OjA8R/cIVdlW+BkhDD2Y2IGh+jSOdPGmez87uktuMO7fNUWCxTgik4a7Dz60EDCn6U4JJi7mvoNGiCoCinXx9TCAjc8id4lkbH2QOxbJbJxLbnhNlKb7D0ztF6E5fWpA4QZdZlTjJL/9az;
+	24:p835aM4rx4DJ3ERfGCzeVHANJPzaxoxggAKMXi/4lhLEqzwMgzaw7Cv6DWtHtucCGBu5157l4888wu0nAU1gvFiXoCwyce9TRqGoS95pwaQ=;
+	7:4exxXGQQC+i0LQvVEPuQBJ3YX/D8Q77kf2iEOua+zGt2r9S6Pz3RHGVNMExLfSa4/7DJ3yp/qdpkvOSV/dXoY12KVE+joGkOJ8OZMMmXKYS97b57xixH4hCLCQ5SlytKByT1EtOS9oOZXVzkG3+++/S54haD7VbTQi1sc/lC8DL6kgYhQAhrjTfd9fw+09MmXxxGMhmr3cmgr2ceEZS1/53ZqRGYqrHZ+IwTlvhnpyI=
+x-microsoft-antispam: UriScan:;BCL:0;PCL:0;RULEID:;SRVR:VI1PR04MB2173;
+x-microsoft-antispam-prvs: <VI1PR04MB2173307062A24F0442718192F86D0@VI1PR04MB2173.eurprd04.prod.outlook.com>
+x-exchange-antispam-report-test: UriScan:;
+x-exchange-antispam-report-cfa-test: BCL:0; PCL:0;
+	RULEID:(9101521026)(601004)(2401047)(8121501046)(5005006)(3002001)(10201501046)(6055026);
+	SRVR:VI1PR04MB2173; BCL:0; PCL:0; RULEID:; SRVR:VI1PR04MB2173; 
+x-forefront-prvs: 0918748D70
+x-forefront-antispam-report: SFV:NSPM;
+	SFS:(10009020)(6009001)(5008740100001)(5004730100002)(81166005)(66066001)(189998001)(77096005)(110136002)(229853001)(11100500001)(2351001)(5003600100002)(2906002)(33656002)(10400500002)(6116002)(54356999)(87936001)(92566002)(1220700001)(5640700001)(5002640100001)(122556002)(3846002)(4326007)(102836003)(50986999)(450100001)(2501003)(1096002)(9686002)(76576001)(74316001)(586003)(86362001);
+	DIR:OUT; SFP:1101; SCL:1; SRVR:VI1PR04MB2173;
+	H:VI1PR04MB2173.eurprd04.prod.outlook.com; FPR:; SPF:None;
+	MLV:sfv; LANG:en; 
+spamdiagnosticoutput: 1:23
+spamdiagnosticmetadata: NSPM
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 MIME-Version: 1.0
-X-Received: by 10.50.13.74 with SMTP id f10mr5079950igc.55.1461173354550; Wed,
-	20 Apr 2016 10:29:14 -0700 (PDT)
-Received: by 10.107.6.145 with HTTP; Wed, 20 Apr 2016 10:29:14 -0700 (PDT)
-In-Reply-To: <CAEaD8JNApcht7DHK8uCkrtj0Nrh4CRuRivBV7Y_sypQ-smpDTA@mail.gmail.com>
-References: <CAA91j0VciCf-59GJAxohMvyzi4zudPuMSZi2dFkE3xOK27=80g@mail.gmail.com>
-	<CAEaD8JNApcht7DHK8uCkrtj0Nrh4CRuRivBV7Y_sypQ-smpDTA@mail.gmail.com>
-Date: Wed, 20 Apr 2016 21:29:14 +0400
-Message-ID: <CAA91j0Upfy50RdCB9=8jmKw-Bou6Wf5u+1ELwwtHWzdj2Ee4Yw@mail.gmail.com>
-Subject: Re: error: relocation 0x2 is not module-local on OS X 10.7 using
-	native compiler
-From: Andrei Borzenkov <arvidjaar@gmail.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2607:f8b0:4001:c05::22e
+X-OriginatorOrg: nxp.com
+X-MS-Exchange-CrossTenant-originalarrivaltime: 20 Apr 2016 14:26:44.8981 (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI1PR04MB2173
+X-detected-operating-system: by eggs.gnu.org: Windows 7 or 8
+X-Received-From: 157.55.234.70
+X-Mailman-Approved-At: Wed, 20 Apr 2016 17:01:15 -0400
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -62,29 +81,12 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 20 Apr 2016 17:29:17 -0000
+X-List-Received-Date: Wed, 20 Apr 2016 14:59:54 -0000
 
-On Wed, Apr 20, 2016 at 1:53 AM, Vladimir 'phcoder' Serbinenko
-<phcoder@gmail.com> wrote:
-> What is the target platform? What is the result of mcmodel=large check?
->
-
-x86_64-efi and yes, check fails.
-
-conftest.c:1: error: code model 'large' not supported in the 64 bit mode
-
-I do not know if this is specific to Apple; but in this version Xcode
-compiler is based on gcc 4.2:
-
-i686-apple-darwin11-llvm-gcc-4.2 (GCC) 4.2.1 (Based on Apple Inc.
-build 5658) (LLVM build 2336.11.00)
-
-and the first version where large model is documented as working for
-x86 is gcc 4.3. Our INSTALL says minimal requirement is gcc 4.1.
-
-Note that run-time check did not necessary prevent module loading -
-only if modules were more than 2GB apart.
-
-So basically we need to either bump gcc version requirement, or relax
-verifier check.
+SGkNCg0KSSBoYXZlIGFuIGluaXRyZCBpbWFnZSA4NiBNQiBpbiBzaXplLg0KDQpOb3QgYWJsZSB0
+byB0ZnRwIGl0IHVzaW5nIGdydWIyLiBGb2xsb3dpbmcgbWVzc2FnZSBmcm9tIGF0ZnRwZCBzZXJ2
+ZXIgbG9nwqDihpINCi0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0t
+LS0tLS0tLS0tLQ0KUmVxdWVzdGVkIGZpbGUgdG8gYmlnLCBpbmNyZWFzZSBCTEtTSVpFDQotLS0t
+LS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0NCg0KSG93
+IHRvIGRvIEkgaW5jcmVhc2UgdGhlIEJMS1NJWkU/DQoNClRoYW5rcw0KU2FrYXINCg0KDQoNCg==
 
