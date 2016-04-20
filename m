@@ -1,56 +1,48 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1asdaB-0003KR-AS
-	for mharc-grub-devel@gnu.org; Tue, 19 Apr 2016 17:53:19 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:51725)
+	id 1asoVT-0000E4-3m
+	for mharc-grub-devel@gnu.org; Wed, 20 Apr 2016 05:33:11 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:56547)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1asda7-0003Dc-Sd
-	for grub-devel@gnu.org; Tue, 19 Apr 2016 17:53:16 -0400
+	(envelope-from <charles@dyfis.net>) id 1ashQv-0001ST-UI
+	for grub-devel@gnu.org; Tue, 19 Apr 2016 22:00:02 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1asda6-0008Pk-MI
-	for grub-devel@gnu.org; Tue, 19 Apr 2016 17:53:15 -0400
-Received: from mail-wm0-x232.google.com ([2a00:1450:400c:c09::232]:37721)
+	(envelope-from <charles@dyfis.net>) id 1ashQu-0000Y8-Mq
+	for grub-devel@gnu.org; Tue, 19 Apr 2016 22:00:01 -0400
+Received: from mail-io0-x22e.google.com ([2607:f8b0:4001:c06::22e]:36139)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1asda6-0008Pc-FW
-	for grub-devel@gnu.org; Tue, 19 Apr 2016 17:53:14 -0400
-Received: by mail-wm0-x232.google.com with SMTP id n3so52211117wmn.0
-	for <grub-devel@gnu.org>; Tue, 19 Apr 2016 14:53:13 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to; 
-	bh=7MIqb/J4hPZHRNUy/r2NSUMbhO9i3CtdlmHwhZWBvgo=;
-	b=fs2J75mcO1UAboeFaWcw/t5Xwx1p2GsDaZJurt56S72EbIUYjL9NqO9DAXw9LPXJTS
-	8pa6eemTsGA9LUANp21FCkZOF+M0QWxR5Q4cJHXiI3liRVnXZ5P1SF+TVt947ifma/vC
-	vP7oQFakeOhTnjVOkiYrccWg8vKQE7aIpLKvsCUMj32XUnS3Ig9/OjPesLZLRdvWifXQ
-	0Y2/5OPtGjqIjrjj0DC/8k6BxYn4ikYR1uOEFkVaUie2XI+/KROxrhqTIw3J4GInrwRS
-	0PZxnyOPH09WrqA6X6UCA8mOV7jEIkSJuTXHBQc2B/cQm17nowenbzRDX/8joB0TXBH/
-	onPw==
+	(envelope-from <charles@dyfis.net>) id 1ashQu-0000Y2-AS
+	for grub-devel@gnu.org; Tue, 19 Apr 2016 22:00:00 -0400
+Received: by mail-io0-x22e.google.com with SMTP id u185so38332267iod.3
+	for <grub-devel@gnu.org>; Tue, 19 Apr 2016 18:59:59 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dyfis.net; s=google;
+	h=mime-version:from:date:message-id:subject:to;
+	bh=FWTkzAi7d30qcdgvxshaOlfklBfhriukKA9GOhzxNdI=;
+	b=x5/lNZBKOLPKPEaDN/U0VeM0PxxUroJKSJe3HoLKdp3huBauv0TWgiS6suTSu4h9YK
+	mFQvLedIz7B0ds5SLgfu85zghnSuCABirTWCQqkAvwoG8v18rzpqk39w09T9V/nmaDf+
+	5FTDdjRBzoQxeQm3do+3vSugTke99NoDcWPuE=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20130820;
-	h=x-gm-message-state:mime-version:in-reply-to:references:date
-	:message-id:subject:from:to;
-	bh=7MIqb/J4hPZHRNUy/r2NSUMbhO9i3CtdlmHwhZWBvgo=;
-	b=KFNim91yOXfCua83w/JcRfxwvow0fT+rZPOiKl9UM/DFmRoS3sbOSnAk9dwwfdwzqj
-	RubjB6jTKPkA2W/mrfjHWFHbEt6veqgaHNMd28t2M/FooAwUzpuT/xVKHAYDc/2my97U
-	QT0QhiJhcGeOYNbkA7mvfFqVo3Xkw6T+/LcS59a1ex3GD/UEiMGiMnkkvu+48V5xB8PB
-	dVp+EOckFN49Oc+486urMAIlY8NhtQOCSIE8Ba00mlrSeaM0SJOjOOLuNf/gOApeqy7M
-	SB+gbG2NTwGZFGpQpMdw7eFI6e8yoc65o3oZ8hjaqvVKrUXDiREhNHxpP6eri7zkkO0e
-	SAXg==
-X-Gm-Message-State: AOPr4FUSJ4vSErvVrZUA7nfL7X5UQey8ICppRhklHKNlkp9qjPiwEv2tKq9pb4Wacz/3cXdY8/jj288kJYiDvQ==
+	h=x-gm-message-state:mime-version:from:date:message-id:subject:to;
+	bh=FWTkzAi7d30qcdgvxshaOlfklBfhriukKA9GOhzxNdI=;
+	b=CFN/qW+gwUXilhgMdB7+SASvD5H4yAnvh1s01CLAVZ3qbzFNmau+QhcmsaX9jfqQNo
+	d6UyI3TW4fnsfUU93LM2v40lpr7/CfYo0P3k9AIaJwipcuzsWELQDf68/5LCrGSYEGTY
+	zWi7oAUAX5r8sygnEZg7mk/10fY8B2iaAkdb58zaljzBiIp3ECe/wnJVR4jKjZk6HRfU
+	M5xLDl9UGPPcT5v/FGnlRdg3cAtQAE2WKZJUPV19R2mUFGyOtcVYSGSvCpikMgHp/Dw0
+	bLvg8RyeoYOlLc26cqVCuP42RQ3AevoZWkVsC1WvveisllxiAYQE3EZ0CkMAeu/5fbyR
+	nKEA==
+X-Gm-Message-State: AOPr4FUCBSCLKZUn6kFXeF1Lc56zu4gj5LyLPOhRl/tH0KrWQptV1H7uJsYMuVOsrgpJvUiyzQJHTjx0mPM8iA==
+X-Received: by 10.107.10.170 with SMTP id 42mr7299159iok.51.1461117598765;
+	Tue, 19 Apr 2016 18:59:58 -0700 (PDT)
 MIME-Version: 1.0
-X-Received: by 10.28.11.133 with SMTP id 127mr27346409wml.32.1461102793060;
-	Tue, 19 Apr 2016 14:53:13 -0700 (PDT)
-Received: by 10.28.139.194 with HTTP; Tue, 19 Apr 2016 14:53:12 -0700 (PDT)
-Received: by 10.28.139.194 with HTTP; Tue, 19 Apr 2016 14:53:12 -0700 (PDT)
-In-Reply-To: <CAA91j0VciCf-59GJAxohMvyzi4zudPuMSZi2dFkE3xOK27=80g@mail.gmail.com>
-References: <CAA91j0VciCf-59GJAxohMvyzi4zudPuMSZi2dFkE3xOK27=80g@mail.gmail.com>
-Date: Tue, 19 Apr 2016 23:53:12 +0200
-Message-ID: <CAEaD8JNApcht7DHK8uCkrtj0Nrh4CRuRivBV7Y_sypQ-smpDTA@mail.gmail.com>
-Subject: Re: error: relocation 0x2 is not module-local on OS X 10.7 using
-	native compiler
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary=001a114422bcf5f9620530dd801e
+From: Charles Duffy <charles@dyfis.net>
+Date: Wed, 20 Apr 2016 01:59:48 +0000
+Message-ID: <CAEHm_sgTgN8oVPy1VcqvBuginSBXQyQUegSJEq_70-nhDbRe4w@mail.gmail.com>
+Subject: verify not supporting all OpenPGP signature packets?
+To: grub-devel@gnu.org
+Content-Type: multipart/alternative; boundary=001a113f8bee73389b0530e0f382
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2a00:1450:400c:c09::232
+X-Received-From: 2607:f8b0:4001:c06::22e
+X-Mailman-Approved-At: Wed, 20 Apr 2016 05:33:08 -0400
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -62,69 +54,102 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 19 Apr 2016 21:53:16 -0000
+X-List-Received-Date: Wed, 20 Apr 2016 02:00:03 -0000
 
---001a114422bcf5f9620530dd801e
+--001a113f8bee73389b0530e0f382
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
 
-What is the target platform? What is the result of mcmodel=3Dlarge check?
-Le 20 avr. 2016 07:11, "Andrei Borzenkov" <arvidjaar@gmail.com> a =C3=A9cri=
-t :
+Howdy --
 
-> TARGET_OBJ2ELF=3D sh genmod.sh moddep.lst disk.module
-> build-grub-module-verifier disk.mod
->
-> Input file: disk.mod.tmp.bin, output file: disk.mod.tmp
-> Converting from Mach-O Little Endian64 to ELF64
-> Removing leading underscores from symbol names
-> Changing leading underscores on section names to dot
->
->   0 Debug sections removed
->   0 Exception sections removed
->  13 Changes in leading underscores on symbol names
->   7 Changes in leading characters on section names
->   2 Symbol names changed
-> build-grub-module-verifier: error: relocation 0x2 is not module-local.
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->
+When trying to validate a signature produced by the Go standard-library
+OpenPGP implementation, I get the following:
 
---001a114422bcf5f9620530dd801e
+grub> verify_detached /test /test.sig
+error: public key 00000000 not found.
+
+GnuPG verifies this same signature successfully. On investigation, there
+appear to be two differences, and I haven't yet narrowed down which one is
+relevant. Comparing the output of pgpdump between a working signature and a
+broken one:
+
+## This works in GnuPG but not GRUB2's verify
+New: Signature Packet(tag 2)(284 bytes)
+        Ver 4 - new
+        Sig type - Signature of a binary document(0x00).
+        Pub alg - RSA Encrypt or Sign(pub 1)
+        Hash alg - SHA256(hash 8)
+        Hashed Sub: signature creation time(sub 2)(4 bytes)
+                Time - Tue Apr 19 20:01:19 CDT 2016
+        Hashed Sub: issuer key ID(sub 16)(8 bytes)
+                Key ID - 0x18C4A5DFD888B456
+        Hash left 2 bytes - e8 64
+        RSA m^d mod n(2048 bits) - ...
+                -> PKCS-1
+
+## This works in both
+Old: Signature Packet(tag 2)(284 bytes)
+        Ver 4 - new
+        Sig type - Signature of a binary document(0x00).
+        Pub alg - RSA Encrypt or Sign(pub 1)
+        Hash alg - SHA1(hash 2)
+        Hashed Sub: signature creation time(sub 2)(4 bytes)
+                Time - Tue Apr 19 20:43:04 CDT 2016
+        Sub: issuer key ID(sub 16)(8 bytes)
+                Key ID - 0xD452F94A220096E4
+        Hash left 2 bytes - 43 69
+        RSA m^d mod n(2046 bits) - ...
+                -> PKCS-1
+
+The visible differences here (other than the hash algorithm, for which both
+are known to be supported) are whether the key id subpacket is hashed, and
+whether the 0x40 CTB flag is set.
+
+Is there any upstream knowledge here, so I don't go chasing down false
+paths?
+
+--001a113f8bee73389b0530e0f382
 Content-Type: text/html; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-<p dir=3D"ltr">What is the target platform? What is the result of mcmodel=
-=3Dlarge check?</p>
-<div class=3D"gmail_quote">Le=C2=A020 avr. 2016 07:11, &quot;Andrei Borzenk=
-ov&quot; &lt;<a href=3D"mailto:arvidjaar@gmail.com">arvidjaar@gmail.com</a>=
-&gt; a =C3=A9crit=C2=A0:<br type=3D"attribution"><blockquote class=3D"gmail=
-_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:=
-1ex">TARGET_OBJ2ELF=3D sh genmod.sh moddep.lst disk.module<br>
-build-grub-module-verifier disk.mod<br>
-<br>
-Input file: disk.mod.tmp.bin, output file: disk.mod.tmp<br>
-Converting from Mach-O Little Endian64 to ELF64<br>
-Removing leading underscores from symbol names<br>
-Changing leading underscores on section names to dot<br>
-<br>
-=C2=A0 0 Debug sections removed<br>
-=C2=A0 0 Exception sections removed<br>
-=C2=A013 Changes in leading underscores on symbol names<br>
-=C2=A0 7 Changes in leading characters on section names<br>
-=C2=A0 2 Symbol names changed<br>
-build-grub-module-verifier: error: relocation 0x2 is not module-local.<br>
-<br>
-_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br>
-<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
-rrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/grub-devel</=
-a><br>
-</blockquote></div>
+<div dir=3D"ltr">Howdy --<div><br></div><div>When trying to validate a sign=
+ature produced by the Go standard-library OpenPGP implementation, I get the=
+ following:</div><div><br></div><div>grub&gt; verify_detached /test /test.s=
+ig</div><div>error: public key 00000000 not found.</div><div><br></div><div=
+>GnuPG verifies this same signature successfully. On investigation, there a=
+ppear to be two differences, and I haven&#39;t yet narrowed down which one =
+is relevant.=C2=A0<span style=3D"line-height:1.5">Comparing the output of p=
+gpdump between a working signature and a broken one:</span></div><div><br><=
+/div><div>## This works in GnuPG but not GRUB2&#39;s verify</div><div><div>=
+New: Signature Packet(tag 2)(284 bytes)</div><div>=C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 Ver 4 - new</div><div>=C2=A0 =C2=A0 =C2=A0 =C2=A0 Sig type - Signature =
+of a binary document(0x00).</div><div>=C2=A0 =C2=A0 =C2=A0 =C2=A0 Pub alg -=
+ RSA Encrypt or Sign(pub 1)</div><div>=C2=A0 =C2=A0 =C2=A0 =C2=A0 Hash alg =
+- SHA256(hash 8)</div><div>=C2=A0 =C2=A0 =C2=A0 =C2=A0 Hashed Sub: signatur=
+e creation time(sub 2)(4 bytes)</div><div>=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 Time - Tue Apr 19 20:01:19 CDT 2016</div><div>=C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 Hashed Sub: issuer key ID(sub 16)(8 bytes)</div><d=
+iv>=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 Key ID - 0x18C4A=
+5DFD888B456</div><div>=C2=A0 =C2=A0 =C2=A0 =C2=A0 Hash left 2 bytes - e8 64=
+</div><div>=C2=A0 =C2=A0 =C2=A0 =C2=A0 RSA m^d mod n(2048 bits) - ...</div>=
+<div>=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 -&gt; PKCS-1</=
+div></div><div><br></div><div>## This works in both</div><div><div>Old: Sig=
+nature Packet(tag 2)(284 bytes)</div><div>=C2=A0 =C2=A0 =C2=A0 =C2=A0 Ver 4=
+ - new</div><div>=C2=A0 =C2=A0 =C2=A0 =C2=A0 Sig type - Signature of a bina=
+ry document(0x00).</div><div>=C2=A0 =C2=A0 =C2=A0 =C2=A0 Pub alg - RSA Encr=
+ypt or Sign(pub 1)</div><div>=C2=A0 =C2=A0 =C2=A0 =C2=A0 Hash alg - SHA1(ha=
+sh 2)</div><div>=C2=A0 =C2=A0 =C2=A0 =C2=A0 Hashed Sub: signature creation =
+time(sub 2)(4 bytes)</div><div>=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 Time - Tue Apr 19 20:43:04 CDT 2016</div><div>=C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 Sub: issuer key ID(sub 16)(8 bytes)</div><div>=C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 Key ID - 0xD452F94A220096E4</div>=
+<div>=C2=A0 =C2=A0 =C2=A0 =C2=A0 Hash left 2 bytes - 43 69</div><div>=C2=A0=
+ =C2=A0 =C2=A0 =C2=A0 RSA m^d mod n(2046 bits) - ...</div><div>=C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 -&gt; PKCS-1</div></div><div>=
+<br></div><div>The visible differences here (other than the hash algorithm,=
+ for which both are known to be supported) are whether the key id subpacket=
+ is hashed, and whether the 0x40 CTB flag is set.</div><div><br></div><div>=
+Is there any upstream knowledge here, so I don&#39;t go chasing down false =
+paths?</div></div>
 
---001a114422bcf5f9620530dd801e--
+--001a113f8bee73389b0530e0f382--
 
