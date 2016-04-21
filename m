@@ -1,75 +1,63 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aszFM-0003VL-4K
-	for mharc-grub-devel@gnu.org; Wed, 20 Apr 2016 17:01:16 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:42465)
+	id 1at5Ha-0006o9-TD
+	for mharc-grub-devel@gnu.org; Wed, 20 Apr 2016 23:27:58 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:44658)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <sakar.arora@nxp.com>) id 1astbd-0007kK-EY
-	for grub-devel@gnu.org; Wed, 20 Apr 2016 10:59:54 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1at5HX-0006d6-RR
+	for grub-devel@gnu.org; Wed, 20 Apr 2016 23:27:56 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <sakar.arora@nxp.com>) id 1astbY-0000d7-7x
-	for grub-devel@gnu.org; Wed, 20 Apr 2016 10:59:53 -0400
-Received: from mail-db3on0070.outbound.protection.outlook.com
-	([157.55.234.70]:49568
-	helo=emea01-db3-obe.outbound.protection.outlook.com)
+	(envelope-from <arvidjaar@gmail.com>) id 1at5HU-0006NS-MC
+	for grub-devel@gnu.org; Wed, 20 Apr 2016 23:27:55 -0400
+Received: from mail-lf0-x232.google.com ([2a00:1450:4010:c07::232]:35328)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <sakar.arora@nxp.com>) id 1astbX-0000cY-FS
-	for grub-devel@gnu.org; Wed, 20 Apr 2016 10:59:48 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com; 
-	s=selector1-nxp-com;
-	h=From:To:Date:Subject:Message-ID:Content-Type:MIME-Version;
-	bh=ktFrPlSXr0odfstBZSGSWVkwc/V05q1718RKqq+0o1I=;
-	b=ssxyNYuXx3y/DRM9rZ4evc/mbwl2wm4r8811lIp/IT7xIq3nSUOFQXMVmbDYMamHsz7+Z6PrKBLE+vwJXV6WwsnM0GCDcfu1gMHf3xmszSNv+Xs6ZPsFnI8rlswit3TSLiZ+xeDz4Q85HBMXv0kaarnozdI/fs1EV6Eq74Tuqqs=
-Received: from VI1PR04MB2173.eurprd04.prod.outlook.com (10.166.43.147) by
-	VI1PR04MB2173.eurprd04.prod.outlook.com (10.166.43.147) with Microsoft
-	SMTP Server (TLS) id 15.1.466.19; Wed, 20 Apr 2016 14:26:45 +0000
-Received: from VI1PR04MB2173.eurprd04.prod.outlook.com ([10.166.43.147]) by
-	VI1PR04MB2173.eurprd04.prod.outlook.com ([10.166.43.147]) with mapi id
-	15.01.0466.022; Wed, 20 Apr 2016 14:26:45 +0000
-From: Sakar Arora <sakar.arora@nxp.com>
-To: "grub-devel@gnu.org" <grub-devel@gnu.org>
-CC: Bhupesh Sharma <bhupesh.sharma@nxp.com>
-Subject: How to increase block size in grub/tftp?
-Thread-Topic: How to increase block size in grub/tftp?
-Thread-Index: AdGbEI/T06DR/+BeQXyrzbP1zf5dVw==
-Date: Wed, 20 Apr 2016 14:26:44 +0000
-Message-ID: <VI1PR04MB2173D06DEDB1BA8E8CCA61FFF86D0@VI1PR04MB2173.eurprd04.prod.outlook.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-authentication-results: gnu.org; dkim=none (message not signed)
-	header.d=none;gnu.org; dmarc=none action=none header.from=nxp.com;
-x-originating-ip: [192.88.169.1]
-x-ms-office365-filtering-correlation-id: a3586216-f4f7-432d-ebac-08d36927ccd2
-x-microsoft-exchange-diagnostics: 1; VI1PR04MB2173;
-	5:rUfyu0+eViZPycG76sfzJAzairL3KNx7lcHEAHjN2ZwCrPHkl5OjA8R/cIVdlW+BkhDD2Y2IGh+jSOdPGmez87uktuMO7fNUWCxTgik4a7Dz60EDCn6U4JJi7mvoNGiCoCinXx9TCAjc8id4lkbH2QOxbJbJxLbnhNlKb7D0ztF6E5fWpA4QZdZlTjJL/9az;
-	24:p835aM4rx4DJ3ERfGCzeVHANJPzaxoxggAKMXi/4lhLEqzwMgzaw7Cv6DWtHtucCGBu5157l4888wu0nAU1gvFiXoCwyce9TRqGoS95pwaQ=;
-	7:4exxXGQQC+i0LQvVEPuQBJ3YX/D8Q77kf2iEOua+zGt2r9S6Pz3RHGVNMExLfSa4/7DJ3yp/qdpkvOSV/dXoY12KVE+joGkOJ8OZMMmXKYS97b57xixH4hCLCQ5SlytKByT1EtOS9oOZXVzkG3+++/S54haD7VbTQi1sc/lC8DL6kgYhQAhrjTfd9fw+09MmXxxGMhmr3cmgr2ceEZS1/53ZqRGYqrHZ+IwTlvhnpyI=
-x-microsoft-antispam: UriScan:;BCL:0;PCL:0;RULEID:;SRVR:VI1PR04MB2173;
-x-microsoft-antispam-prvs: <VI1PR04MB2173307062A24F0442718192F86D0@VI1PR04MB2173.eurprd04.prod.outlook.com>
-x-exchange-antispam-report-test: UriScan:;
-x-exchange-antispam-report-cfa-test: BCL:0; PCL:0;
-	RULEID:(9101521026)(601004)(2401047)(8121501046)(5005006)(3002001)(10201501046)(6055026);
-	SRVR:VI1PR04MB2173; BCL:0; PCL:0; RULEID:; SRVR:VI1PR04MB2173; 
-x-forefront-prvs: 0918748D70
-x-forefront-antispam-report: SFV:NSPM;
-	SFS:(10009020)(6009001)(5008740100001)(5004730100002)(81166005)(66066001)(189998001)(77096005)(110136002)(229853001)(11100500001)(2351001)(5003600100002)(2906002)(33656002)(10400500002)(6116002)(54356999)(87936001)(92566002)(1220700001)(5640700001)(5002640100001)(122556002)(3846002)(4326007)(102836003)(50986999)(450100001)(2501003)(1096002)(9686002)(76576001)(74316001)(586003)(86362001);
-	DIR:OUT; SFP:1101; SCL:1; SRVR:VI1PR04MB2173;
-	H:VI1PR04MB2173.eurprd04.prod.outlook.com; FPR:; SPF:None;
-	MLV:sfv; LANG:en; 
-spamdiagnosticoutput: 1:23
-spamdiagnosticmetadata: NSPM
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+	(envelope-from <arvidjaar@gmail.com>) id 1at5HU-0006NH-BT
+	for grub-devel@gnu.org; Wed, 20 Apr 2016 23:27:52 -0400
+Received: by mail-lf0-x232.google.com with SMTP id c126so52666272lfb.2
+	for <grub-devel@gnu.org>; Wed, 20 Apr 2016 20:27:52 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=subject:to:references:cc:from:message-id:date:user-agent
+	:mime-version:in-reply-to:content-transfer-encoding;
+	bh=mVj3PV4gV/w/G8FDmemavohcym9beOhe+IOcGzkSG5o=;
+	b=qNk6lINZ5jFJbFszRt542aT3bD42+f2b7HHAlHHLfChOC9GJUTk5h95xulKF4LC/1n
+	C8oLcbQmgx2egoFCz6NKVz7x2ZyFJT4AwCMW0nDjMKYEHwdc6KsgAgX7tgroTjJwbyDG
+	Jz4GNbkZz0mKhcr4nEzmiYXUZyVA9of5LzZlPaplI49/IEP8d2oVDBjuAXLj6xwH6swV
+	Lukj1rQJlCUw9qxPGno0EIWrBH4rBIsdSOP+/qRbFarMMOooeE8eWHmohI1qcCUEGxxM
+	EI7eTVeLjfl4rg/5iC/ejgQDa0uQDrQ5Zs0yLEwpo88D9tB49AeKANmxNdZK9CnJgbqh
+	1btg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20130820;
+	h=x-gm-message-state:subject:to:references:cc:from:message-id:date
+	:user-agent:mime-version:in-reply-to:content-transfer-encoding;
+	bh=mVj3PV4gV/w/G8FDmemavohcym9beOhe+IOcGzkSG5o=;
+	b=ZF6X9Oz1HUVAvtspw2ATIO15sHJatMpKfE1l0fBIlhtUJCsmWVoNreO25H9Imd8Uqp
+	8rPRuejowvMuUn9RJORZPvh4tB8IgRFxADjP6ot+BbQBmSCVwWJHG4BBUcABESISjmw3
+	ocwws3P2A40DvpRtvlc38PUGBPTd9R1uInvvjX3UjbNjuaM+w3XPVHkghfy8W8OTC+s8
+	NBBX1eQ3fVhzbE+R4Kp/1eozpHHm9qzQKSYuiKaRdExz2qfKXPwmfnyLoOo1vMs0AcwM
+	KlojETDsjbYgJuP5o8eO0DDyrejS71mfsmGJ2LPVU0w0IpMEL/PkgrFLNUaBYUcEJuqZ
+	ePjg==
+X-Gm-Message-State: AOPr4FWHct+jjnBsdhVa72QPv7RR/2UjW792VFfobzSWqVmxvzrnTViQrFuFewsF1RXhRA==
+X-Received: by 10.25.44.72 with SMTP id s69mr5468001lfs.32.1461209271224;
+	Wed, 20 Apr 2016 20:27:51 -0700 (PDT)
+Received: from [192.168.1.42] (ppp109-252-90-50.pppoe.spdop.ru.
+	[109.252.90.50]) by smtp.gmail.com with ESMTPSA id
+	e185sm106655lfg.45.2016.04.20.20.27.49
+	(version=TLSv1/SSLv3 cipher=OTHER);
+	Wed, 20 Apr 2016 20:27:50 -0700 (PDT)
+Subject: Re: How to increase block size in grub/tftp?
+To: The development of GNU GRUB <grub-devel@gnu.org>
+References: <VI1PR04MB2173D06DEDB1BA8E8CCA61FFF86D0@VI1PR04MB2173.eurprd04.prod.outlook.com>
+Cc: Bhupesh Sharma <bhupesh.sharma@nxp.com>
+From: Andrei Borzenkov <arvidjaar@gmail.com>
+Message-ID: <571848B5.4060200@gmail.com>
+Date: Thu, 21 Apr 2016 06:27:49 +0300
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
+	Thunderbird/38.6.0
 MIME-Version: 1.0
-X-OriginatorOrg: nxp.com
-X-MS-Exchange-CrossTenant-originalarrivaltime: 20 Apr 2016 14:26:44.8981 (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI1PR04MB2173
-X-detected-operating-system: by eggs.gnu.org: Windows 7 or 8
-X-Received-From: 157.55.234.70
-X-Mailman-Approved-At: Wed, 20 Apr 2016 17:01:15 -0400
+In-Reply-To: <VI1PR04MB2173D06DEDB1BA8E8CCA61FFF86D0@VI1PR04MB2173.eurprd04.prod.outlook.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 2a00:1450:4010:c07::232
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -81,12 +69,21 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 20 Apr 2016 14:59:54 -0000
+X-List-Received-Date: Thu, 21 Apr 2016 03:27:56 -0000
 
-SGkNCg0KSSBoYXZlIGFuIGluaXRyZCBpbWFnZSA4NiBNQiBpbiBzaXplLg0KDQpOb3QgYWJsZSB0
-byB0ZnRwIGl0IHVzaW5nIGdydWIyLiBGb2xsb3dpbmcgbWVzc2FnZSBmcm9tIGF0ZnRwZCBzZXJ2
-ZXIgbG9nwqDihpINCi0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0t
-LS0tLS0tLS0tLQ0KUmVxdWVzdGVkIGZpbGUgdG8gYmlnLCBpbmNyZWFzZSBCTEtTSVpFDQotLS0t
-LS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0NCg0KSG93
-IHRvIGRvIEkgaW5jcmVhc2UgdGhlIEJMS1NJWkU/DQoNClRoYW5rcw0KU2FrYXINCg0KDQoNCg==
+20.04.2016 17:26, Sakar Arora пишет:
+> Hi
+> 
+> I have an initrd image 86 MB in size.
+> 
+> Not able to tftp it using grub2. Following message from atftpd server log →
+> ------------------------------------------------------
+> Requested file to big, increase BLKSIZE
+> ------------------------------------------------------
+> 
+> How to do I increase the BLKSIZE?
+> 
+
+You would need to recompile GRUB to request larger size, currently it
+requests 1024 bytes. See grub-core/net/tftp.c:tftp_open().
 
