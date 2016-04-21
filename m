@@ -1,40 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1atG1l-0001sy-Um
-	for mharc-grub-devel@gnu.org; Thu, 21 Apr 2016 10:56:22 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:36890)
+	id 1atGPQ-0003f3-S5
+	for mharc-grub-devel@gnu.org; Thu, 21 Apr 2016 11:20:48 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:44265)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <a4obmfyynyjaahcwbylaulqddmkhi@quarantine.de>)
-	id 1atG1i-0001bo-PM
-	for grub-devel@gnu.org; Thu, 21 Apr 2016 10:56:19 -0400
+	(envelope-from <wmknapik@gmail.com>) id 1atGPK-0003XA-Sd
+	for grub-devel@gnu.org; Thu, 21 Apr 2016 11:20:46 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <a4obmfyynyjaahcwbylaulqddmkhi@quarantine.de>)
-	id 1atG1d-0004zK-PW
-	for grub-devel@gnu.org; Thu, 21 Apr 2016 10:56:18 -0400
-Received: from mx.unixadm.org ([176.9.96.198]:38211)
+	(envelope-from <wmknapik@gmail.com>) id 1atGPJ-0003RG-Up
+	for grub-devel@gnu.org; Thu, 21 Apr 2016 11:20:42 -0400
+Received: from mail-lb0-x22a.google.com ([2a00:1450:4010:c04::22a]:35033)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <a4obmfyynyjaahcwbylaulqddmkhi@quarantine.de>)
-	id 1atG1d-0004zC-DE
-	for grub-devel@gnu.org; Thu, 21 Apr 2016 10:56:13 -0400
-Received: from pkueck-wired.lls.de-cix.net (46-31-127-234.guests.de-cix.net
-	[46.31.127.234])
-	(using TLSv1.2 with cipher ECDHE-RSA-AES256-SHA (256/256 bits))
-	(Client CN "phil", Issuer "Unixadm CA" (verified OK))
-	by mx.unixadm.org (Postfix) with ESMTPS id 80CCF232EF
-	for <grub-devel@gnu.org>; Thu, 21 Apr 2016 16:56:11 +0200 (CEST)
-DKIM-Filter: OpenDKIM Filter v2.10.3 mx.unixadm.org 80CCF232EF
-References: 
-Subject: Re: hdparm --security-unlock with password prompt
-To: grub-devel@gnu.org
-From: Philippe Kueck <a4obmfyynyjaahcwbylaulqddmkhi@quarantine.de>
-Message-ID: <5718EA09.700@quarantine.de>
-Date: Thu, 21 Apr 2016 16:56:09 +0200
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
-	Thunderbird/38.7.1
+	(envelope-from <wmknapik@gmail.com>) id 1atGPJ-0003QR-71
+	for grub-devel@gnu.org; Thu, 21 Apr 2016 11:20:41 -0400
+Received: by mail-lb0-x22a.google.com with SMTP id os9so28906757lbb.2
+	for <grub-devel@gnu.org>; Thu, 21 Apr 2016 08:20:41 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to; 
+	bh=MIfJoRXDNJDR5QpFhHIQTHstoWOW4Y7yo6Cm5oQh9eA=;
+	b=ZQeJ0ybQZ2Mc4Ut753jkIopLaDvyceWNTvBpANM2PC5X+pcy4ybwhvzhjiZArzcSKS
+	SaOWrKQo9O3CFWB+8gEsxMwrUPGlC5x9+AjWNwa904dYdvUJ39uHYO6wObisBBtef6Pt
+	svv67ftZq8lw7557a9Jcy+ozIDbNiqFDXkuBj3uqTrKkpdXEsrhyO12KKFOSnqhvSLTZ
+	gz5C57j2doe2dACiFIvcFOweThx9NM0wJJTPQXcc4mbV1oVYN4n43Aj1Il3B+kfdR3Nz
+	irw2/ESt6WdeJkwaslp9zuwSdePgnBwff52By/eMAgZsuALGT0VeQvYFffW4U5HEu9s+
+	B9Ew==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20130820;
+	h=x-gm-message-state:mime-version:in-reply-to:references:date
+	:message-id:subject:from:to;
+	bh=MIfJoRXDNJDR5QpFhHIQTHstoWOW4Y7yo6Cm5oQh9eA=;
+	b=DBulxZFcuvCOIkETxx+FmgB40C0JGTj7lHEDJVgDMzTphbF7HYAehLNkcI34pRmOOt
+	c+bVkyKTH9GDraRUGoFxUtNQSxzMexHapa36FV2/fIBeq7RhtW9KsOW75faqCA5djkHm
+	8qDK7jCvqKSzNtm1e1O6Rw+RLp1rwteHYwd8oChPW53alQ0CboGU/YgNMuml2i5sDq/u
+	JrVSv/ULVaVwktTEd4Sno/2Z6nf8HNeps/Xhsrk+PanhIfbaIg84G3yCqjTZnUc2isHL
+	nPl83cYR4xMCc5u11iyTlxqla1VGUQ43UPJg7yqV95ZOGYOsmb1SzkWjCa5zgv5I/CiX
+	9vvA==
+X-Gm-Message-State: AOPr4FVdaM4RLAEEqv2aLGOGXH1L4m/PxckaEpZrr+pUSRLXhLMoXOHqvjmrfGz7bH6y7U1u4TLsMk02UCB2xg==
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="------------040905060001030908050002"
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 176.9.96.198
+X-Received: by 10.112.53.168 with SMTP id c8mr6725742lbp.10.1461252039939;
+	Thu, 21 Apr 2016 08:20:39 -0700 (PDT)
+Received: by 10.114.237.194 with HTTP; Thu, 21 Apr 2016 08:20:39 -0700 (PDT)
+In-Reply-To: <5718EA09.700@quarantine.de>
+References: <5718EA09.700@quarantine.de>
+Date: Thu, 21 Apr 2016 17:20:39 +0200
+Message-ID: <CACsYzEBqrwFtEjZPXxjSqBOufDFG2-WzGZAmkw+Xocsk+17V6w@mail.gmail.com>
+Subject: Re: hdparm --security-unlock with password prompt
+From: W K <wmknapik@gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: multipart/alternative; boundary=001a1133d0ccc49d050531004089
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 2a00:1450:4010:c04::22a
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -46,147 +60,69 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 21 Apr 2016 14:56:20 -0000
+X-List-Received-Date: Thu, 21 Apr 2016 15:20:47 -0000
 
-This is a multi-part message in MIME format.
---------------040905060001030908050002
-Content-Type: text/plain; charset=utf-8
+--001a1133d0ccc49d050531004089
+Content-Type: text/plain; charset=UTF-8
+
+On Thu, Apr 21, 2016 at 4:56 PM, Philippe Kueck <
+a4obmfyynyjaahcwbylaulqddmkhi@quarantine.de> wrote:
+
+here's a patch for unlocking the ATA password from grub command line.
+
+
+Thanks a lot for replying Philippe.
+
+
+> As mentioned in [1] it does not prompt for a password at boot but enables
+> the hdparm module to support the security unlock feature.
+>
+
+Ah, right. Well, it's a start.
+
+I'm not really a C developer, so I can't supply a patch for the password
+prompt, but if we have anyone willing to take the time to add that
+functionality, that would be fantastic.
+
+Philippe - any chance you'd take that up ?;]
+
+
+> In case anyone asks, the patch is GPL.
+>
+
+I guess that works, right ?
+
+WK
+
+--001a1133d0ccc49d050531004089
+Content-Type: text/html; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-Hi all,
+<div dir=3D"ltr"><div class=3D"gmail_extra"><div class=3D"gmail_quote">On T=
+hu, Apr 21, 2016 at 4:56 PM, Philippe Kueck <span dir=3D"ltr">&lt;<a href=
+=3D"mailto:a4obmfyynyjaahcwbylaulqddmkhi@quarantine.de" target=3D"_blank">a=
+4obmfyynyjaahcwbylaulqddmkhi@quarantine.de</a>&gt;</span> wrote:</div><div =
+class=3D"gmail_quote"><br><blockquote class=3D"gmail_quote" style=3D"margin=
+:0px 0px 0px 0.8ex;border-left-width:1px;border-left-color:rgb(204,204,204)=
+;border-left-style:solid;padding-left:1ex">here&#39;s a patch for unlocking=
+ the ATA password from grub command line. </blockquote><div><br></div><div>=
+Thanks a lot for replying Philippe.</div><div>=C2=A0<br></div><blockquote c=
+lass=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left-width:1p=
+x;border-left-color:rgb(204,204,204);border-left-style:solid;padding-left:1=
+ex">As=C2=A0mentioned in [1] it does not prompt for a password at boot but =
+enables<br>
+the hdparm module to support the security unlock feature.<br></blockquote><=
+div><br></div><div>Ah, right. Well, it&#39;s a start.</div><div><br></div><=
+div>I&#39;m not really a C developer, so I can&#39;t supply a patch for the=
+ password prompt, but if we have anyone willing to take the time to add tha=
+t functionality, that would be fantastic.</div><div><br></div><div>Philippe=
+ - any chance you&#39;d take that up ?;]<br></div><div>=C2=A0</div><blockqu=
+ote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left-wid=
+th:1px;border-left-color:rgb(204,204,204);border-left-style:solid;padding-l=
+eft:1ex">
+In case anyone asks, the patch is GPL.<br></blockquote><div><br></div><div>=
+I guess that works, right ?</div><div><br></div><div>WK</div></div></div></=
+div>
 
-here's a patch for unlocking the ATA password from grub command line. As
-mentioned in [1] it does not prompt for a password at boot but enables
-the hdparm module to support the security unlock feature.
-In case anyone asks, the patch is GPL.
-
-Kind regards
-
-Philippe
-
-[1] https://www.unixadm.org/needful-things/ataunlock#using-grub2
-
---------------040905060001030908050002
-Content-Type: text/x-patch;
- name="0999-ATA-Security-Unlock.patch"
-Content-Transfer-Encoding: quoted-printable
-Content-Disposition: attachment;
- filename="0999-ATA-Security-Unlock.patch"
-
---- grub-2.02~beta2/grub-core/commands/hdparm.c.ataunlock
-+++ grub-2.02~beta2/grub-core/commands/hdparm.c
-@@ -34,6 +34,7 @@ static const struct grub_arg_option opti
- 			      "(1=3Dlow, ..., 254=3Dhigh, 255=3Doff)."),
- 			      0, ARG_TYPE_INT},
-   {"power",           'C', 0, N_("Display power mode."), 0, ARG_TYPE_NON=
-E},
-+  {"security-unlock", -1, 0, N_("Unlock ATA security."), 0, ARG_TYPE_STR=
-ING},
-   {"security-freeze", 'F', 0, N_("Freeze ATA security settings until res=
-et."),
- 			      0, ARG_TYPE_NONE},
-   {"health",          'H', 0, N_("Display SMART health status."), 0, ARG=
-_TYPE_NONE},
-@@ -66,7 +67,7 @@ static int quiet =3D 0;
- static grub_err_t
- grub_hdparm_do_ata_cmd (grub_ata_t ata, grub_uint8_t cmd,
- 			grub_uint8_t features, grub_uint8_t sectors,
--			void * buffer, int size)
-+			void * buffer, int size, int write)
- {
-   struct grub_disk_ata_pass_through_parms apt;
-   grub_memset (&apt, 0, sizeof (apt));
-@@ -78,6 +79,7 @@ grub_hdparm_do_ata_cmd (grub_ata_t ata,
-=20
-   apt.buffer =3D buffer;
-   apt.size =3D size;
-+  apt.write =3D write;
-=20
-   if (ata->dev->readwrite (ata, &apt, 0))
-     return grub_errno;
-@@ -136,7 +138,7 @@ grub_hdparm_simple_cmd (const char * msg
-   if (! quiet && msg)
-     grub_printf ("%s", msg);
-=20
--  grub_err_t err =3D grub_hdparm_do_ata_cmd (ata, cmd, 0, 0, NULL, 0);
-+  grub_err_t err =3D grub_hdparm_do_ata_cmd (ata, cmd, 0, 0, NULL, 0, 0)=
-;
-=20
-   if (! quiet && msg)
-     grub_printf ("%s\n", ! err ? "" : ": not supported");
-@@ -157,7 +159,7 @@ grub_hdparm_set_val_cmd (const char * ms
-     }
-=20
-   grub_err_t err =3D grub_hdparm_do_ata_cmd (ata, cmd, features, sectors=
-,
--					   NULL, 0);
-+					   NULL, 0, 0);
-=20
-   if (! quiet && msg)
-     grub_printf ("%s\n", ! err ? "" : ": not supported");
-@@ -274,6 +276,11 @@ static int get_int_arg (const struct gru
-   return (state->set ? (int)grub_strtoul (state->arg, 0, 0) : -1);
- }
-=20
-+static char get_string_arg (const struct grub_arg_list *state)
-+{
-+  return (state->set ? state->arg : "");
-+}
-+
- static grub_err_t
- grub_cmd_hdparm (grub_extcmd_context_t ctxt, int argc, char **args)
- {
-@@ -298,6 +305,7 @@ grub_cmd_hdparm (grub_extcmd_context_t c
-   int i =3D 0;
-   int apm          =3D get_int_arg (&state[i++]);
-   int power        =3D state[i++].set;
-+  char *passphrase =3D get_string_arg (&state[i++]);
-   int sec_freeze   =3D state[i++].set;
-   int health       =3D state[i++].set;
-   int aam          =3D get_int_arg (&state[i++]);
-@@ -368,6 +376,23 @@ grub_cmd_hdparm (grub_extcmd_context_t c
- 	grub_printf ("%s\n", err ? ": not supported" : "");
-     }
-=20
-+  if (grub_strcmp(passphrase, "") =3D=3D 0)
-+    {
-+      // security unlock data: 512 bytes
-+      // word 0: 0x00 user password, 0x01 master password
-+      // word 1-16: password (32 bytes)
-+      // word 17-255: reserved
-+      grub_uint16_t sudata[256];
-+      grub_memset (&sudata, 0, sizeof(sudata));
-+      grub_strncpy((char*)sudata+2, passphrase, 32);
-+      if (grub_hdparm_do_ata_cmd (ata, GRUB_ATA_CMD_SECURITY_UNLOCK,
-+		0, 1, sudata, sizeof(sudata), 1)) {
-+        if (! quiet) grub_printf ("Unlock failed\n");
-+      } else {
-+        if (! quiet) grub_printf ("Unlock succeeded\n");
-+      }
-+    }
-+
-   if (sec_freeze)
-     grub_hdparm_simple_cmd ("Freeze security settings", ata,
-                             GRUB_ATA_CMD_SECURITY_FREEZE_LOCK);
-@@ -377,7 +402,7 @@ grub_cmd_hdparm (grub_extcmd_context_t c
-     {
-       grub_uint16_t buf[GRUB_DISK_SECTOR_SIZE / 2];
-       if (grub_hdparm_do_ata_cmd (ata, GRUB_ATA_CMD_IDENTIFY_DEVICE,
--          0, 0, buf, sizeof (buf)))
-+          0, 0, buf, sizeof (buf), 0))
- 	grub_printf ("Cannot read ATA IDENTIFY data\n");
-       else
- 	{
---- grub-2.02~beta2/include/grub/ata.h.ataunlock
-+++ grub-2.02~beta2/include/grub/ata.h
-@@ -86,6 +86,7 @@ enum grub_ata_commands
-     GRUB_ATA_CMD_READ_SECTORS_DMA	=3D 0xc8,
-     GRUB_ATA_CMD_READ_SECTORS_DMA_EXT	=3D 0x25,
-=20
-+    GRUB_ATA_CMD_SECURITY_UNLOCK	=3D 0xf2,
-     GRUB_ATA_CMD_SECURITY_FREEZE_LOCK	=3D 0xf5,
-     GRUB_ATA_CMD_SET_FEATURES		=3D 0xef,
-     GRUB_ATA_CMD_SLEEP			=3D 0xe6,
-
---------------040905060001030908050002--
+--001a1133d0ccc49d050531004089--
 
