@@ -1,54 +1,67 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1atGPQ-0003f3-S5
-	for mharc-grub-devel@gnu.org; Thu, 21 Apr 2016 11:20:48 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:44265)
+	id 1atHrs-0006dK-5g
+	for mharc-grub-devel@gnu.org; Thu, 21 Apr 2016 12:54:16 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:40541)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <wmknapik@gmail.com>) id 1atGPK-0003XA-Sd
-	for grub-devel@gnu.org; Thu, 21 Apr 2016 11:20:46 -0400
+	(envelope-from <ignat@cloudflare.com>) id 1atHrm-0006SZ-IY
+	for grub-devel@gnu.org; Thu, 21 Apr 2016 12:54:14 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <wmknapik@gmail.com>) id 1atGPJ-0003RG-Up
-	for grub-devel@gnu.org; Thu, 21 Apr 2016 11:20:42 -0400
-Received: from mail-lb0-x22a.google.com ([2a00:1450:4010:c04::22a]:35033)
+	(envelope-from <ignat@cloudflare.com>) id 1atHrl-0004eA-BX
+	for grub-devel@gnu.org; Thu, 21 Apr 2016 12:54:10 -0400
+Received: from mail-wm0-x22f.google.com ([2a00:1450:400c:c09::22f]:38529)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <wmknapik@gmail.com>) id 1atGPJ-0003QR-71
-	for grub-devel@gnu.org; Thu, 21 Apr 2016 11:20:41 -0400
-Received: by mail-lb0-x22a.google.com with SMTP id os9so28906757lbb.2
-	for <grub-devel@gnu.org>; Thu, 21 Apr 2016 08:20:41 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to; 
-	bh=MIfJoRXDNJDR5QpFhHIQTHstoWOW4Y7yo6Cm5oQh9eA=;
-	b=ZQeJ0ybQZ2Mc4Ut753jkIopLaDvyceWNTvBpANM2PC5X+pcy4ybwhvzhjiZArzcSKS
-	SaOWrKQo9O3CFWB+8gEsxMwrUPGlC5x9+AjWNwa904dYdvUJ39uHYO6wObisBBtef6Pt
-	svv67ftZq8lw7557a9Jcy+ozIDbNiqFDXkuBj3uqTrKkpdXEsrhyO12KKFOSnqhvSLTZ
-	gz5C57j2doe2dACiFIvcFOweThx9NM0wJJTPQXcc4mbV1oVYN4n43Aj1Il3B+kfdR3Nz
-	irw2/ESt6WdeJkwaslp9zuwSdePgnBwff52By/eMAgZsuALGT0VeQvYFffW4U5HEu9s+
-	B9Ew==
+	(envelope-from <ignat@cloudflare.com>) id 1atHrl-0004dk-0r
+	for grub-devel@gnu.org; Thu, 21 Apr 2016 12:54:09 -0400
+Received: by mail-wm0-x22f.google.com with SMTP id u206so142537313wme.1
+	for <grub-devel@gnu.org>; Thu, 21 Apr 2016 09:54:08 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=cloudflare.com; s=google;
+	h=mime-version:subject:from:in-reply-to:date
+	:content-transfer-encoding:message-id:references:to;
+	bh=DzIVx5BnKYB82Qj5aMfz4OLuHHUWvZdowlA6dvLODOA=;
+	b=JmVbg124ZiYfKTfnwhoAZw6gTsZyWsePHjUKZLPlUqu4yOHfdcC/25nxKpKHVgcLf0
+	TE4QUiyYfJ9cYChado8f6/Jbi6fALJRGcOJCJT01/0x9mdVITpnueFwFVRqSXg6qg0pd
+	TnIRNQdVFbxQUhjm+SH7JX+G8khqX7d7ftJsY=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20130820;
-	h=x-gm-message-state:mime-version:in-reply-to:references:date
-	:message-id:subject:from:to;
-	bh=MIfJoRXDNJDR5QpFhHIQTHstoWOW4Y7yo6Cm5oQh9eA=;
-	b=DBulxZFcuvCOIkETxx+FmgB40C0JGTj7lHEDJVgDMzTphbF7HYAehLNkcI34pRmOOt
-	c+bVkyKTH9GDraRUGoFxUtNQSxzMexHapa36FV2/fIBeq7RhtW9KsOW75faqCA5djkHm
-	8qDK7jCvqKSzNtm1e1O6Rw+RLp1rwteHYwd8oChPW53alQ0CboGU/YgNMuml2i5sDq/u
-	JrVSv/ULVaVwktTEd4Sno/2Z6nf8HNeps/Xhsrk+PanhIfbaIg84G3yCqjTZnUc2isHL
-	nPl83cYR4xMCc5u11iyTlxqla1VGUQ43UPJg7yqV95ZOGYOsmb1SzkWjCa5zgv5I/CiX
-	9vvA==
-X-Gm-Message-State: AOPr4FVdaM4RLAEEqv2aLGOGXH1L4m/PxckaEpZrr+pUSRLXhLMoXOHqvjmrfGz7bH6y7U1u4TLsMk02UCB2xg==
-MIME-Version: 1.0
-X-Received: by 10.112.53.168 with SMTP id c8mr6725742lbp.10.1461252039939;
-	Thu, 21 Apr 2016 08:20:39 -0700 (PDT)
-Received: by 10.114.237.194 with HTTP; Thu, 21 Apr 2016 08:20:39 -0700 (PDT)
-In-Reply-To: <5718EA09.700@quarantine.de>
-References: <5718EA09.700@quarantine.de>
-Date: Thu, 21 Apr 2016 17:20:39 +0200
-Message-ID: <CACsYzEBqrwFtEjZPXxjSqBOufDFG2-WzGZAmkw+Xocsk+17V6w@mail.gmail.com>
-Subject: Re: hdparm --security-unlock with password prompt
-From: W K <wmknapik@gmail.com>
+	h=x-gm-message-state:mime-version:subject:from:in-reply-to:date
+	:content-transfer-encoding:message-id:references:to;
+	bh=DzIVx5BnKYB82Qj5aMfz4OLuHHUWvZdowlA6dvLODOA=;
+	b=RGpR7Lppff+chlu60S40v8sPb+YLqnhMZr//x8jse4ClUCVNl6+mB8VOTMA84DEFod
+	f0WuL0MebsJk/5JMMyBCttUUDtwcxctBaH4clEfdkQI1HJ2FKVNq7AF0BiV7HkMHC0UX
+	H4BB+38xJKEfWgL3REtu3RYlSZak5ERJuxMIoRr+JXE+dTll5tMdhVZWTsqOq4YHZt+U
+	Ffs3/lqjhEKdwpLsYuRUy+nh5Bp5NRKhyu6pZJlh4xif3HrpsBSuAZaHQhsTBx5zcast
+	IB88c8gu9mgB5Li2LQ/HCCBSKDirhq/1+u5oWjjYcZZ/Iyhe1vfiMz5RpgJiDZgKsXbm
+	Aq+g==
+X-Gm-Message-State: AOPr4FUoc1KDa95VBQppWOdA/it23tYX0zKUy0wGfd0H2CKrkPH3CcTVKV/I+kBNPT0NT1yf
+X-Received: by 10.28.212.71 with SMTP id l68mr38148673wmg.22.1461257647766;
+	Thu, 21 Apr 2016 09:54:07 -0700 (PDT)
+Received: from ?IPv6:2a06:98c0:1000:1200:54e9:93d8:552e:22a5?
+	([2a06:98c0:1000:1200:54e9:93d8:552e:22a5])
+	by smtp.gmail.com with ESMTPSA id gt7sm3742182wjc.1.2016.04.21.09.54.06
+	for <grub-devel@gnu.org>
+	(version=TLS1 cipher=ECDHE-RSA-AES128-SHA bits=128/128);
+	Thu, 21 Apr 2016 09:54:06 -0700 (PDT)
+Content-Type: text/plain; charset=us-ascii
+Mime-Version: 1.0 (Mac OS X Mail 9.3 \(3124\))
+Subject: Re: [PATCH] verify: search keyid in hashed signature subpackets
+From: Ignat Korchagin <ignat@cloudflare.com>
+In-Reply-To: <CALrw=nHq+2kova4Lt+MawyF4+iaVHh4syVVYjkZgvNwweLpZ8Q@mail.gmail.com>
+Date: Thu, 21 Apr 2016 17:54:07 +0100
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <46B0C4EA-6158-4F12-A6EE-D2903327C8DB@cloudflare.com>
+References: <C91F0381-2C9A-4A8A-AEE4-4743F238D34B@cloudflare.com>
+	<56FB59AD.9020804@gmail.com>
+	<CALrw=nG2FmniQUb4hWG6g-O8rz_O5xsnBMYeMbV3RzTzvNooDg@mail.gmail.com>
+	<CAA91j0XHd4LAd3u=OYTK8Q=aHY4UBgLbKv75G87zaNMGc7ChQg@mail.gmail.com>
+	<C8482B7F-BC89-4927-A6F0-DE059B210638@cloudflare.com>
+	<570884B6.2000302@gmail.com>
+	<CALrw=nFvZQsjiCZiVZt=RPw8iUtuteexVLXGErayuZ_1HUUgMQ@mail.gmail.com>
+	<CALrw=nHq+2kova4Lt+MawyF4+iaVHh4syVVYjkZgvNwweLpZ8Q@mail.gmail.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary=001a1133d0ccc49d050531004089
+X-Mailer: Apple Mail (2.3124)
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2a00:1450:4010:c04::22a
+X-Received-From: 2a00:1450:400c:c09::22f
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -60,69 +73,164 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 21 Apr 2016 15:20:47 -0000
+X-List-Received-Date: Thu, 21 Apr 2016 16:54:14 -0000
 
---001a1133d0ccc49d050531004089
-Content-Type: text/plain; charset=UTF-8
+Best of both worlds: I left the READBUF_SIZE as is for the rest of the =
+code, but rather reallocate the buffer with appropriate length for =
+subpackets specifically. Hashing is outside of the keyid search =
+function, so the name is good this time.
 
-On Thu, Apr 21, 2016 at 4:56 PM, Philippe Kueck <
-a4obmfyynyjaahcwbylaulqddmkhi@quarantine.de> wrote:
+Still did not get your response about PGP private test key. If it is not =
+available, I can regenerate it and resign all test files for future use.
 
-here's a patch for unlocking the ATA password from grub command line.
+diff --git a/grub-core/commands/verify.c b/grub-core/commands/verify.c
+index 4268eaa..91e1da6 100644
+--- a/grub-core/commands/verify.c
++++ b/grub-core/commands/verify.c
+@@ -445,6 +445,38 @@
+   return ret;
+ }
+=20
++static grub_uint64_t
++grub_subpacket_keyid_search (const grub_uint8_t * sub, grub_ssize_t =
+sub_len)
++{
++  const grub_uint8_t *ptr;
++  grub_uint32_t l;
++  grub_uint64_t keyid =3D 0;
++
++  for (ptr =3D sub; ptr < sub + sub_len; ptr +=3D l)
++    {
++      if (*ptr < 192)
++	l =3D *ptr++;
++      else if (*ptr < 255)
++	{
++	  if (ptr + 1 >=3D sub + sub_len)
++	    break;
++	  l =3D (((ptr[0] & ~192) << GRUB_CHAR_BIT) | ptr[1]) + 192;
++	  ptr +=3D 2;
++	}
++      else
++	{
++	  if (ptr + 5 >=3D sub + sub_len)
++	    break;
++	  l =3D grub_be_to_cpu32 (grub_get_unaligned32 (ptr + 1));
++	  ptr +=3D 5;
++	}
++      if (*ptr =3D=3D 0x10 && l >=3D 8)
++	keyid =3D grub_get_unaligned64 (ptr + 1);
++    }
++
++  return keyid;
++}
++
+ static grub_err_t
+ grub_verify_signature_real (char *buf, grub_size_t size,
+ 			    grub_file_t f, grub_file_t sig,
+@@ -529,20 +561,31 @@
+ 	    break;
+ 	  hash->write (context, readbuf, r);
+ 	}
++    grub_free (readbuf);
++
++    readbuf =3D grub_malloc (rem);
++    if (!readbuf)
++      goto fail;
+=20
+     hash->write (context, &v, sizeof (v));
+     hash->write (context, &v4, sizeof (v4));
+-    while (rem)
++
++    r =3D 0;
++    while (r < rem)
+       {
+-	r =3D grub_file_read (sig, readbuf,
+-			    rem < READBUF_SIZE ? rem : READBUF_SIZE);
+-	if (r < 0)
++	grub_ssize_t rr =3D grub_file_read (sig, readbuf + r, rem - r);
++	if (rr < 0)
+ 	  goto fail;
+-	if (r =3D=3D 0)
++	if (rr =3D=3D 0)
+ 	  break;
+-	hash->write (context, readbuf, r);
+-	rem -=3D r;
++	r +=3D rr;
+       }
++    if (r !=3D rem)
++      goto fail;
++    hash->write (context, readbuf, rem);
++    keyid =3D grub_subpacket_keyid_search (readbuf, rem);
++    grub_free (readbuf);
++
+     hash->write (context, &v, sizeof (v));
+     s =3D 0xff;
+     hash->write (context, &s, sizeof (s));
+@@ -550,40 +593,34 @@
+     r =3D grub_file_read (sig, &unhashed_sub, sizeof (unhashed_sub));
+     if (r !=3D sizeof (unhashed_sub))
+       goto fail;
+-    {
+-      grub_uint8_t *ptr;
+-      grub_uint32_t l;
+-      rem =3D grub_be_to_cpu16 (unhashed_sub);
+-      if (rem > READBUF_SIZE)
+-	goto fail;
+-      r =3D grub_file_read (sig, readbuf, rem);
+-      if (r !=3D rem)
+-	goto fail;
+-      for (ptr =3D readbuf; ptr < readbuf + rem; ptr +=3D l)
+-	{
+-	  if (*ptr < 192)
+-	    l =3D *ptr++;
+-	  else if (*ptr < 255)
+-	    {
+-	      if (ptr + 1 >=3D readbuf + rem)
+-		break;
+-	      l =3D (((ptr[0] & ~192) << GRUB_CHAR_BIT) | ptr[1]) + 192;
+-	      ptr +=3D 2;
+-	    }
+-	  else
+-	    {
+-	      if (ptr + 5 >=3D readbuf + rem)
+-		break;
+-	      l =3D grub_be_to_cpu32 (grub_get_unaligned32 (ptr + 1));
+-	      ptr +=3D 5;
+-	    }
+-	  if (*ptr =3D=3D 0x10 && l >=3D 8)
+-	    keyid =3D grub_get_unaligned64 (ptr + 1);
+-	}
+-    }
++    rem =3D grub_be_to_cpu16 (unhashed_sub);
++    readbuf =3D grub_malloc (rem);
++    if (!readbuf)
++      goto fail;
++
++    r =3D 0;
++    while (r < rem)
++      {
++	grub_ssize_t rr =3D grub_file_read (sig, readbuf + r, rem - r);
++	if (rr < 0)
++	  goto fail;
++	if (rr =3D=3D 0)
++	  break;
++	r +=3D rr;
++      }
++    if (r !=3D rem)
++      goto fail;
++
++    if (keyid =3D=3D 0)
++      keyid =3D grub_subpacket_keyid_search (readbuf, rem);
++    grub_free (readbuf);
+=20
+     hash->final (context);
+=20
++    readbuf =3D grub_zalloc (READBUF_SIZE);
++    if (!readbuf)
++      goto fail;
++
+     grub_dprintf ("crypt", "alive\n");
+=20
+     hval =3D hash->read (context);
 
-
-Thanks a lot for replying Philippe.
-
-
-> As mentioned in [1] it does not prompt for a password at boot but enables
-> the hdparm module to support the security unlock feature.
->
-
-Ah, right. Well, it's a start.
-
-I'm not really a C developer, so I can't supply a patch for the password
-prompt, but if we have anyone willing to take the time to add that
-functionality, that would be fantastic.
-
-Philippe - any chance you'd take that up ?;]
-
-
-> In case anyone asks, the patch is GPL.
->
-
-I guess that works, right ?
-
-WK
-
---001a1133d0ccc49d050531004089
-Content-Type: text/html; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"ltr"><div class=3D"gmail_extra"><div class=3D"gmail_quote">On T=
-hu, Apr 21, 2016 at 4:56 PM, Philippe Kueck <span dir=3D"ltr">&lt;<a href=
-=3D"mailto:a4obmfyynyjaahcwbylaulqddmkhi@quarantine.de" target=3D"_blank">a=
-4obmfyynyjaahcwbylaulqddmkhi@quarantine.de</a>&gt;</span> wrote:</div><div =
-class=3D"gmail_quote"><br><blockquote class=3D"gmail_quote" style=3D"margin=
-:0px 0px 0px 0.8ex;border-left-width:1px;border-left-color:rgb(204,204,204)=
-;border-left-style:solid;padding-left:1ex">here&#39;s a patch for unlocking=
- the ATA password from grub command line. </blockquote><div><br></div><div>=
-Thanks a lot for replying Philippe.</div><div>=C2=A0<br></div><blockquote c=
-lass=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left-width:1p=
-x;border-left-color:rgb(204,204,204);border-left-style:solid;padding-left:1=
-ex">As=C2=A0mentioned in [1] it does not prompt for a password at boot but =
-enables<br>
-the hdparm module to support the security unlock feature.<br></blockquote><=
-div><br></div><div>Ah, right. Well, it&#39;s a start.</div><div><br></div><=
-div>I&#39;m not really a C developer, so I can&#39;t supply a patch for the=
- password prompt, but if we have anyone willing to take the time to add tha=
-t functionality, that would be fantastic.</div><div><br></div><div>Philippe=
- - any chance you&#39;d take that up ?;]<br></div><div>=C2=A0</div><blockqu=
-ote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left-wid=
-th:1px;border-left-color:rgb(204,204,204);border-left-style:solid;padding-l=
-eft:1ex">
-In case anyone asks, the patch is GPL.<br></blockquote><div><br></div><div>=
-I guess that works, right ?</div><div><br></div><div>WK</div></div></div></=
-div>
-
---001a1133d0ccc49d050531004089--
 
