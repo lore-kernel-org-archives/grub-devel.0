@@ -1,41 +1,41 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1atQrX-00011V-LP
-	for mharc-grub-devel@gnu.org; Thu, 21 Apr 2016 22:30:31 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:52277)
+	id 1atQry-0001fI-91
+	for mharc-grub-devel@gnu.org; Thu, 21 Apr 2016 22:30:58 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:52543)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <chenzhihui244@msn.com>) id 1atQrU-0000xl-4K
-	for grub-devel@gnu.org; Thu, 21 Apr 2016 22:30:29 -0400
+	(envelope-from <chenzhihui244@msn.com>) id 1atQrv-0001bw-AQ
+	for grub-devel@gnu.org; Thu, 21 Apr 2016 22:30:57 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <chenzhihui244@msn.com>) id 1atQrQ-0006JD-QU
-	for grub-devel@gnu.org; Thu, 21 Apr 2016 22:30:28 -0400
-Received: from snt004-omc2s49.hotmail.com ([65.54.61.100]:64197)
+	(envelope-from <chenzhihui244@msn.com>) id 1atQrr-0006Yn-Uw
+	for grub-devel@gnu.org; Thu, 21 Apr 2016 22:30:55 -0400
+Received: from blu004-omc4s33.hotmail.com ([65.55.111.172]:49159)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <chenzhihui244@msn.com>) id 1atQrQ-0006Iq-Bb
-	for grub-devel@gnu.org; Thu, 21 Apr 2016 22:30:24 -0400
-Received: from APC01-PU1-obe.outbound.protection.outlook.com ([65.55.90.73])
-	by SNT004-OMC2S49.hotmail.com over TLS secured channel with
-	Microsoft SMTPSVC(7.5.7601.23008); Thu, 21 Apr 2016 19:30:23 -0700
+	(envelope-from <chenzhihui244@msn.com>) id 1atQrr-0006Ya-QK
+	for grub-devel@gnu.org; Thu, 21 Apr 2016 22:30:51 -0400
+Received: from APC01-SG2-obe.outbound.protection.outlook.com ([65.55.111.137])
+	by BLU004-OMC4S33.hotmail.com over TLS secured channel with
+	Microsoft SMTPSVC(7.5.7601.23008); Thu, 21 Apr 2016 19:30:51 -0700
 Received: from SG2APC01FT003.eop-APC01.prod.protection.outlook.com
-	(10.152.250.60) by SG2APC01HT027.eop-APC01.prod.protection.outlook.com
-	(10.152.251.187) with Microsoft SMTP Server (TLS) id 15.1.453.6;
-	Fri, 22 Apr 2016 02:30:22 +0000
+	(10.152.250.58) by SG2APC01HT131.eop-APC01.prod.protection.outlook.com
+	(10.152.251.53) with Microsoft SMTP Server (TLS) id 15.1.453.6;
+	Fri, 22 Apr 2016 02:30:39 +0000
 Received: from KL1PR06MB1141.apcprd06.prod.outlook.com (10.152.250.59) by
 	SG2APC01FT003.mail.protection.outlook.com (10.152.250.130) with
 	Microsoft
 	SMTP Server (TLS) id 15.1.453.6 via Frontend Transport; Fri, 22 Apr 2016
-	02:30:22 +0000
+	02:30:39 +0000
 Received: from KL1PR06MB1141.apcprd06.prod.outlook.com ([10.169.31.15]) by
 	KL1PR06MB1141.apcprd06.prod.outlook.com ([10.169.31.15]) with mapi id
-	15.01.0466.023; Fri, 22 Apr 2016 02:30:22 +0000
+	15.01.0466.023; Fri, 22 Apr 2016 02:30:38 +0000
 From: chen zhihui <chenzhihui244@msn.com>
 To: Andrei Borzenkov <arvidjaar@gmail.com>, The development of GNU GRUB
 	<grub-devel@gnu.org>
 CC: "jerome.forissier@linaro.org" <jerome.forissier@linaro.org>
 Subject: Re: [PATCH] efinet: get bootstrap info from proxy offer packet
 Thread-Topic: [PATCH] efinet: get bootstrap info from proxy offer packet
-Thread-Index: AQHRm6jrVokM7N6wAkCOPHbhgJRfn5+UZOcAgADhiYA=
-Date: Fri, 22 Apr 2016 02:30:22 +0000
-Message-ID: <KL1PR06MB1141D06130B31C9408FE9863F86F0@KL1PR06MB1141.apcprd06.prod.outlook.com>
+Thread-Index: AQHRm6jrVokM7N6wAkCOPHbhgJRfn5+UZOcAgADhnoA=
+Date: Fri, 22 Apr 2016 02:30:38 +0000
+Message-ID: <KL1PR06MB11416F19C0E65D65AD0AB8F4F86F0@KL1PR06MB1141.apcprd06.prod.outlook.com>
 References: <KL1PR06MB1141BCF659FD7622D3542592896E0@KL1PR06MB1141.apcprd06.prod.outlook.com>
 	<CAA91j0Vre0bi8pY7bzJ4ObstnuGrjqdPtOiMX2Y4QhFiTQHLDg@mail.gmail.com>
 In-Reply-To: <CAA91j0Vre0bi8pY7bzJ4ObstnuGrjqdPtOiMX2Y4QhFiTQHLDg@mail.gmail.com>
@@ -52,27 +52,27 @@ x-ms-exchange-messagesentrepresentingtype: 1
 x-eopattributedmessage: 0
 x-forefront-antispam-report: CIP:25.152.250.59; IPV:NLI; CTRY:GB; EFV:NLI;
 	SFV:NSPM; SFS:(10019020)(98900003); DIR:OUT; SFP:1102; SCL:1;
-	SRVR:SG2APC01HT027; H:KL1PR06MB1141.apcprd06.prod.outlook.com;
+	SRVR:SG2APC01HT131; H:KL1PR06MB1141.apcprd06.prod.outlook.com;
 	FPR:; SPF:SoftFail; MLV:ovrnspm; MX:1; A:1; LANG:en; 
-x-ms-office365-filtering-correlation-id: 92520d53-02ef-49b5-8184-08d36a560b11
+x-ms-office365-filtering-correlation-id: 418eadf8-e40a-4733-6160-08d36a561557
 x-microsoft-antispam: UriScan:; BCL:0; PCL:0; RULEID:(5061506196)(5061507196);
-	SRVR:SG2APC01HT027; 
+	SRVR:SG2APC01HT131; 
 x-exchange-antispam-report-cfa-test: BCL:0; PCL:0; RULEID:(432015012)(82015046);
-	SRVR:SG2APC01HT027; BCL:0; PCL:0; RULEID:; SRVR:SG2APC01HT027; 
+	SRVR:SG2APC01HT131; BCL:0; PCL:0; RULEID:; SRVR:SG2APC01HT131; 
 x-forefront-prvs: 0920602B08
 Content-Type: text/plain; charset="utf-8"
-Content-ID: <88FB1C81C1B9BC429DAC5971CBC96272@apcprd06.prod.outlook.com>
+Content-ID: <B325E8DBB35F5446A07B77CBD21AD877@apcprd06.prod.outlook.com>
 Content-Transfer-Encoding: base64
 MIME-Version: 1.0
 X-OriginatorOrg: outlook.com
-X-MS-Exchange-CrossTenant-originalarrivaltime: 22 Apr 2016 02:30:22.2302 (UTC)
+X-MS-Exchange-CrossTenant-originalarrivaltime: 22 Apr 2016 02:30:38.8091 (UTC)
 X-MS-Exchange-CrossTenant-fromentityheader: Internet
 X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SG2APC01HT027
-X-OriginalArrivalTime: 22 Apr 2016 02:30:23.0909 (UTC)
-	FILETIME=[EC6F7D50:01D19C3E]
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SG2APC01HT131
+X-OriginalArrivalTime: 22 Apr 2016 02:30:51.0419 (UTC)
+	FILETIME=[FCD52EB0:01D19C3E]
 X-detected-operating-system: by eggs.gnu.org: Windows 7 or 8 [fuzzy]
-X-Received-From: 65.54.61.100
+X-Received-From: 65.55.111.172
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -84,7 +84,7 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 22 Apr 2016 02:30:29 -0000
+X-List-Received-Date: Fri, 22 Apr 2016 02:30:57 -0000
 
 DQoNCk9uIDA0LzIxLzIwMTYgMDk6MDIgUE0sIEFuZHJlaSBCb3J6ZW5rb3Ygd3JvdGU6DQo+IE9u
 IFRodSwgQXByIDIxLCAyMDE2IGF0IDExOjM2IEFNLCBjaGVuIHpoaWh1aSA8Y2hlbnpoaWh1aTI0
