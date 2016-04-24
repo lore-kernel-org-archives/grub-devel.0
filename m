@@ -1,78 +1,63 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1atQry-0001fI-91
-	for mharc-grub-devel@gnu.org; Thu, 21 Apr 2016 22:30:58 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:52543)
+	id 1auCMN-0000B9-TA
+	for mharc-grub-devel@gnu.org; Sun, 24 Apr 2016 01:13:31 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:60970)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <chenzhihui244@msn.com>) id 1atQrv-0001bw-AQ
-	for grub-devel@gnu.org; Thu, 21 Apr 2016 22:30:57 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1auCML-00007R-MI
+	for grub-devel@gnu.org; Sun, 24 Apr 2016 01:13:30 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <chenzhihui244@msn.com>) id 1atQrr-0006Yn-Uw
-	for grub-devel@gnu.org; Thu, 21 Apr 2016 22:30:55 -0400
-Received: from blu004-omc4s33.hotmail.com ([65.55.111.172]:49159)
+	(envelope-from <arvidjaar@gmail.com>) id 1auCMG-0005M2-PC
+	for grub-devel@gnu.org; Sun, 24 Apr 2016 01:13:29 -0400
+Received: from mail-lf0-x244.google.com ([2a00:1450:4010:c07::244]:33541)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <chenzhihui244@msn.com>) id 1atQrr-0006Ya-QK
-	for grub-devel@gnu.org; Thu, 21 Apr 2016 22:30:51 -0400
-Received: from APC01-SG2-obe.outbound.protection.outlook.com ([65.55.111.137])
-	by BLU004-OMC4S33.hotmail.com over TLS secured channel with
-	Microsoft SMTPSVC(7.5.7601.23008); Thu, 21 Apr 2016 19:30:51 -0700
-Received: from SG2APC01FT003.eop-APC01.prod.protection.outlook.com
-	(10.152.250.58) by SG2APC01HT131.eop-APC01.prod.protection.outlook.com
-	(10.152.251.53) with Microsoft SMTP Server (TLS) id 15.1.453.6;
-	Fri, 22 Apr 2016 02:30:39 +0000
-Received: from KL1PR06MB1141.apcprd06.prod.outlook.com (10.152.250.59) by
-	SG2APC01FT003.mail.protection.outlook.com (10.152.250.130) with
-	Microsoft
-	SMTP Server (TLS) id 15.1.453.6 via Frontend Transport; Fri, 22 Apr 2016
-	02:30:39 +0000
-Received: from KL1PR06MB1141.apcprd06.prod.outlook.com ([10.169.31.15]) by
-	KL1PR06MB1141.apcprd06.prod.outlook.com ([10.169.31.15]) with mapi id
-	15.01.0466.023; Fri, 22 Apr 2016 02:30:38 +0000
-From: chen zhihui <chenzhihui244@msn.com>
-To: Andrei Borzenkov <arvidjaar@gmail.com>, The development of GNU GRUB
-	<grub-devel@gnu.org>
-CC: "jerome.forissier@linaro.org" <jerome.forissier@linaro.org>
-Subject: Re: [PATCH] efinet: get bootstrap info from proxy offer packet
-Thread-Topic: [PATCH] efinet: get bootstrap info from proxy offer packet
-Thread-Index: AQHRm6jrVokM7N6wAkCOPHbhgJRfn5+UZOcAgADhnoA=
-Date: Fri, 22 Apr 2016 02:30:38 +0000
-Message-ID: <KL1PR06MB11416F19C0E65D65AD0AB8F4F86F0@KL1PR06MB1141.apcprd06.prod.outlook.com>
-References: <KL1PR06MB1141BCF659FD7622D3542592896E0@KL1PR06MB1141.apcprd06.prod.outlook.com>
-	<CAA91j0Vre0bi8pY7bzJ4ObstnuGrjqdPtOiMX2Y4QhFiTQHLDg@mail.gmail.com>
-In-Reply-To: <CAA91j0Vre0bi8pY7bzJ4ObstnuGrjqdPtOiMX2Y4QhFiTQHLDg@mail.gmail.com>
-Accept-Language: zh-CN, en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-authentication-results: spf=softfail (sender IP is 25.152.250.59)
-	smtp.mailfrom=msn.com; gmail.com; dkim=none (message not signed)
-	header.d=none;gmail.com; dmarc=fail action=none header.from=msn.com;
-received-spf: SoftFail (protection.outlook.com: domain of transitioning
-	msn.com discourages use of 25.152.250.59 as permitted sender)
-x-ms-exchange-messagesentrepresentingtype: 1
-x-eopattributedmessage: 0
-x-forefront-antispam-report: CIP:25.152.250.59; IPV:NLI; CTRY:GB; EFV:NLI;
-	SFV:NSPM; SFS:(10019020)(98900003); DIR:OUT; SFP:1102; SCL:1;
-	SRVR:SG2APC01HT131; H:KL1PR06MB1141.apcprd06.prod.outlook.com;
-	FPR:; SPF:SoftFail; MLV:ovrnspm; MX:1; A:1; LANG:en; 
-x-ms-office365-filtering-correlation-id: 418eadf8-e40a-4733-6160-08d36a561557
-x-microsoft-antispam: UriScan:; BCL:0; PCL:0; RULEID:(5061506196)(5061507196);
-	SRVR:SG2APC01HT131; 
-x-exchange-antispam-report-cfa-test: BCL:0; PCL:0; RULEID:(432015012)(82015046);
-	SRVR:SG2APC01HT131; BCL:0; PCL:0; RULEID:; SRVR:SG2APC01HT131; 
-x-forefront-prvs: 0920602B08
-Content-Type: text/plain; charset="utf-8"
-Content-ID: <B325E8DBB35F5446A07B77CBD21AD877@apcprd06.prod.outlook.com>
-Content-Transfer-Encoding: base64
+	(envelope-from <arvidjaar@gmail.com>) id 1auCMG-0005Ly-6I
+	for grub-devel@gnu.org; Sun, 24 Apr 2016 01:13:24 -0400
+Received: by mail-lf0-x244.google.com with SMTP id p64so13262996lfg.0
+	for <grub-devel@gnu.org>; Sat, 23 Apr 2016 22:13:23 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=subject:to:references:from:message-id:date:user-agent:mime-version
+	:in-reply-to:content-transfer-encoding;
+	bh=WlT/H7RJ1I1DgYGuBmXrWgD0ttuCGiUWsp1y+cVqlzc=;
+	b=iXIQgwN0VQKqlcfHRcsdIQNhXxxCfE/gzDp+0DZ7t4UzxuznmJJN6vNdnSQeKYYR79
+	4eti2Xnda9g3GbigCIp1g6rLp9ZySTYLW5Q44X2Dx/A05CppI6tw8q6HS5iKueyZXRBr
+	YzWa8mT/No3VpXqVs5iIJ70OBwBOleC5yMGG0WNZI/3xO0N7XFlqgd/CgJ9rJMeVRZKu
+	kp6me1yBqw4Kuc3V0QOHh6dBY5PRg9xVrt4lJW3I1EXiv6FWgkV2Sz8KghSlILFhJ2bl
+	TqYbTuosOEL+O/fE3VW9U5sD50u7C20241abcwq0fRIBr3JeGLfkfmBGheWm85oTNcuI
+	z11A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20130820;
+	h=x-gm-message-state:subject:to:references:from:message-id:date
+	:user-agent:mime-version:in-reply-to:content-transfer-encoding;
+	bh=WlT/H7RJ1I1DgYGuBmXrWgD0ttuCGiUWsp1y+cVqlzc=;
+	b=ON0WX9cJZoyVZKxD2HXZFcOpwAJi2/62YLxwck7eXkzRDl8g0LJJw/HNOXVmD6CFlj
+	xj3M2z8z+nEMnlxGq8Y4kjSAEI+yTjA1JRQ53SvbFtauKfEzjKm44XHAw1TR8DPHYQuS
+	JmvSLIPFXDf2y+Y+qKQ/vGkK+dtUxwVhspC7g2ykkMfNIaq0y69DB82hF2zoO/k88DCg
+	2r8dTsA/wOfIQEIH7FHCw/eZh6B9BJQ9vy0sNVwQNjhuLw9YNYsL0eRSLeA+sUuVJBUE
+	IYdfa3D9ToaEOhFHh38di6UOlHJAqSvIjN42qGubXMvxC+pBX0NDsHhOM+J9ck6wjjLW
+	DJ+w==
+X-Gm-Message-State: AOPr4FWNG8WfaqwpoDNs07xzQ6/pqQOgdFkPMoSWYdLJyOoRZl9dDFnKvt5N+rwde1vR0w==
+X-Received: by 10.25.161.75 with SMTP id k72mr11941458lfe.86.1461474802583;
+	Sat, 23 Apr 2016 22:13:22 -0700 (PDT)
+Received: from [192.168.1.42] (ppp109-252-90-50.pppoe.spdop.ru.
+	[109.252.90.50])
+	by smtp.gmail.com with ESMTPSA id z21sm3146924lff.0.2016.04.23.22.13.21
+	for <grub-devel@gnu.org> (version=TLSv1/SSLv3 cipher=OTHER);
+	Sat, 23 Apr 2016 22:13:21 -0700 (PDT)
+Subject: Re: [PATCH v3] build: Use AC_HEADER_MAJOR to find device macros
+To: grub-devel@gnu.org
+References: <CAJ0EP41wO5nDp8BWoyfz-qVVCugcnk-h5SeMykiWHLVtGKPZew@mail.gmail.com>
+	<1461090442-5902-1-git-send-email-floppym@gentoo.org>
+From: Andrei Borzenkov <arvidjaar@gmail.com>
+Message-ID: <571C55F0.2040007@gmail.com>
+Date: Sun, 24 Apr 2016 08:13:20 +0300
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
+	Thunderbird/38.6.0
 MIME-Version: 1.0
-X-OriginatorOrg: outlook.com
-X-MS-Exchange-CrossTenant-originalarrivaltime: 22 Apr 2016 02:30:38.8091 (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Internet
-X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SG2APC01HT131
-X-OriginalArrivalTime: 22 Apr 2016 02:30:51.0419 (UTC)
-	FILETIME=[FCD52EB0:01D19C3E]
-X-detected-operating-system: by eggs.gnu.org: Windows 7 or 8 [fuzzy]
-X-Received-From: 65.55.111.172
+In-Reply-To: <1461090442-5902-1-git-send-email-floppym@gentoo.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 2a00:1450:4010:c07::244
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -84,156 +69,111 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 22 Apr 2016 02:30:57 -0000
+X-List-Received-Date: Sun, 24 Apr 2016 05:13:30 -0000
 
-DQoNCk9uIDA0LzIxLzIwMTYgMDk6MDIgUE0sIEFuZHJlaSBCb3J6ZW5rb3Ygd3JvdGU6DQo+IE9u
-IFRodSwgQXByIDIxLCAyMDE2IGF0IDExOjM2IEFNLCBjaGVuIHpoaWh1aSA8Y2hlbnpoaWh1aTI0
-NEBtc24uY29tPiB3cm90ZToNCj4+IEZyb206IGNoZW56aGlodWkgPGNoZW56aGlodWkyNDRAbXNu
-LmNvbT4NCj4+DQo+PiBCb290c3RyYXAgc2VydmVyIGlwIGFkZHJlc3MgYW5kIGJvb3QgZmlsZSBu
-YW1lIG1heWJlIGNvbWUgZnJvbQ0KPj4gYSBzZXBhcmF0ZSBwcm94eSBESENQIHNlcnZlciwgY2hl
-Y2sgdGhlIHByb3h5X29mZmVyIHBhY2tldCBpZg0KPj4gZmFpbGVkIHdpdGggZGhjcF9hY2sgcGFj
-a2V0Lg0KPj4NCj4gWWVzLCB0aGlzIGNhbWUgdXAgYmVmb3JlLiBUaGFuayB5b3UgZm9yIGEgcGF0
-Y2guIFRoaXMgaXMgbGlrZWx5DQo+IHBvc3QtMi4wMiBtYXRlcmlhbCB0aG91Z2guDQpUaGFua3Mg
-Zm9yIHlvdXIgY29tbWVudHMhDQo+DQo+PiBTaWduZWQtb2ZmLWJ5OiBjaGVuemhpaHVpIDxjaGVu
-emhpaHVpNEBodWF3ZWkuY29tPg0KPj4gVGVzdGVkLWJ5OiBKZXJvbWUgRm9yaXNzaWVyIDxqZXJv
-bWUuZm9yaXNzaWVyQGxpbmFyby5vcmc+DQo+PiAtLS0NCj4+ICAgZ3J1Yi1jb3JlL25ldC9ib290
-cC5jICAgICAgICAgICAgICB8IDE3MCArKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysr
-KystDQo+PiAgIGdydWItY29yZS9uZXQvZHJpdmVycy9lZmkvZWZpbmV0LmMgfCAgMjMgKysrKy0N
-Cj4+ICAgaW5jbHVkZS9ncnViL25ldC5oICAgICAgICAgICAgICAgICB8ICAxMCArKysNCj4+ICAg
-MyBmaWxlcyBjaGFuZ2VkLCAyMDAgaW5zZXJ0aW9ucygrKSwgMyBkZWxldGlvbnMoLSkNCj4+DQo+
-PiBkaWZmIC0tZ2l0IGEvZ3J1Yi1jb3JlL25ldC9ib290cC5jIGIvZ3J1Yi1jb3JlL25ldC9ib290
-cC5jDQo+PiBpbmRleCA0ZmRlYWMzLi41MmY0MDUxIDEwMDY0NA0KPj4gLS0tIGEvZ3J1Yi1jb3Jl
-L25ldC9ib290cC5jDQo+PiArKysgYi9ncnViLWNvcmUvbmV0L2Jvb3RwLmMNCj4+IEBAIC0xODYs
-NyArMTg2LDcgQEAgZ3J1Yl9uZXRfY29uZmlndXJlX2J5X2RoY3BfYWNrIChjb25zdCBjaGFyICpu
-YW1lLA0KPj4gICAgICAgfQ0KPj4gICAjZW5kaWYNCj4+DQo+PiAtICBpZiAoc2l6ZSA+IE9GRlNF
-VF9PRiAoYm9vdF9maWxlLCBicCkpDQo+PiArICBpZiAoc2l6ZSA+IE9GRlNFVF9PRiAoYm9vdF9m
-aWxlLCBicCkgJiYgYnAtPmJvb3RfZmlsZVswXSkNCj4+ICAgICAgIGdydWJfZW52X3NldF9uZXRf
-cHJvcGVydHkgKG5hbWUsICJib290X2ZpbGUiLCBicC0+Ym9vdF9maWxlLA0KPj4gICAgICAgICAg
-ICAgICAgICAgICAgICAgICAgICAgICAgc2l6ZW9mIChicC0+Ym9vdF9maWxlKSk7DQo+PiAgICAg
-aWYgKGlzX2RlZikNCj4+IEBAIC0yMzMsNyArMjMzLDcgQEAgZ3J1Yl9uZXRfY29uZmlndXJlX2J5
-X2RoY3BfYWNrIChjb25zdCBjaGFyICpuYW1lLA0KPj4gICAgICAgICAgfQ0KPj4gICAgICAgfQ0K
-Pj4NCj4+IC0gIGlmIChzaXplID4gT0ZGU0VUX09GIChib290X2ZpbGUsIGJwKSAmJiBwYXRoKQ0K
-Pj4gKyAgaWYgKHNpemUgPiBPRkZTRVRfT0YgKGJvb3RfZmlsZSwgYnApICYmIGJwLT5ib290X2Zp
-bGVbMF0gJiYgcGF0aCkNCj4+ICAgICAgIHsNCj4+ICAgICAgICAgKnBhdGggPSBncnViX3N0cm5k
-dXAgKGJwLT5ib290X2ZpbGUsIHNpemVvZiAoYnAtPmJvb3RfZmlsZSkpOw0KPj4gICAgICAgICBn
-cnViX3ByaW50X2Vycm9yICgpOw0KPj4gQEAgLTI2Myw2ICsyNjMsMTcyIEBAIGdydWJfbmV0X2Nv
-bmZpZ3VyZV9ieV9kaGNwX2FjayAoY29uc3QgY2hhciAqbmFtZSwNCj4+ICAgICByZXR1cm4gaW50
-ZXI7DQo+PiAgIH0NCj4+DQo+PiArc3RydWN0IGRoY3A0X3BhY2tldF9vcHRpb24gew0KPj4gKyAg
-ICAgICBncnViX3VpbnQ4X3QgY29kZTsNCj4+ICsgICAgICAgZ3J1Yl91aW50OF90IGxlbmd0aDsN
-Cj4+ICsgICAgICAgZ3J1Yl91aW50OF90IGRhdGFbMF07DQo+PiArfTsNCj4+ICsNCj4+ICsvKg0K
-Pj4gKyAqIEdldCBzcGVjaWZpZWQgb3B0aW9uIGZyb20gREhDUCBleHRlbnNpb24gZGF0YQ0KPj4g
-KyAqDQo+PiArICogZnJvbSBQeGVCY0RoY3AuYyBvZiBVRUZJDQo+PiArICoNCj4+ICsgKi8NCj4+
-ICtzdGF0aWMgc3RydWN0IGRoY3A0X3BhY2tldF9vcHRpb24gKg0KPj4gK2RoY3BfcHJveHlfZXh0
-ZW5zaW9uX29wdGlvbiAoY29uc3QgZ3J1Yl91aW50OF90ICpidWYsDQo+PiArICAgICAgICAgICAg
-ICAgZ3J1Yl9zaXplX3Qgc2l6ZSwNCj4+ICsgICAgICAgICAgICAgICBncnViX3VpbnQ4X3QgY29k
-ZSkNCj4+ICt7DQo+PiArICAgICAgIHN0cnVjdCBkaGNwNF9wYWNrZXRfb3B0aW9uICpvcHRpb24g
-PSAoc3RydWN0IGRoY3A0X3BhY2tldF9vcHRpb24gKilidWY7DQo+PiArICAgICAgIGdydWJfc2l6
-ZV90IG9mZnNldCA9IDA7DQo+PiArDQo+PiArICAgICAgIHdoaWxlIChvZmZzZXQgPCBzaXplICYm
-IG9wdGlvbi0+Y29kZSAhPSBHUlVCX05FVF9CT09UUF9FTkQpIHsNCj4gT0ssIGNvdWxkIHlvdSBw
-bGVhc2UgcmViYXNlIGl0IG9uIHRvcCBvZg0KPiBodHRwOi8vbGlzdHMuZ251Lm9yZy9hcmNoaXZl
-L2h0bWwvZ3J1Yi1kZXZlbC8yMDE2LTAzL21zZzAwMjgwLmh0bWwuIE9mDQo+IGNvdXJzZSBjb21t
-ZW50cyB0byB0aGlzIHBhdGNoIGFyZSB3ZWxjb21lLiBXaXRob3V0IGNvbW1lbnRzIGl0IHdpbGwN
-Cj4gbGFuZCBoZXJlIGF0IHNvbWUgcG9pbnQgYW5kIGl0IGltcGxlbWVudHMgREhDUCBvcHRpb25z
-IHByb2Nlc3NpbmcNCj4gYWxyZWFkeS4gSWYgeW91IGZpbmQgaXQgZWFzaWVyLCBJIGNhbiBjcmVh
-dGUgYnJhbmNoIHdpdGggdGhpcyBwYXRjaC4NCk5vIHRoYW5rcywgbWF5YmUgSSdsbCBzZW5kIHYy
-IHBhdGNoIHdoZW4geW91ciBwYXRjaCBpcyBhY2NlcHRlZCBieSB1cHN0cmVhbS4NCj4gLi4uDQo+
-PiArdm9pZA0KPj4gK2dydWJfbmV0X2NvbmZpZ3VyZV9ieV9wcm94eV9vZmZlciAoY29uc3Qgc3Ry
-dWN0IGdydWJfbmV0X2Jvb3RwX3BhY2tldCAqYnAsDQo+PiArICAgICAgICAgICAgICAgICAgICAg
-ICAgICAgICAgIGdydWJfc2l6ZV90IHNpemUsDQo+PiArICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgICAgIGNoYXIgKipkZXZpY2UsDQo+PiArICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
-IGNoYXIgKipwYXRoKQ0KPj4gK3sNCj4+ICsgICAgICAgY29uc3QgZ3J1Yl91aW50OF90ICpidWYg
-PSBicC0+dmVuZG9yICsgc2l6ZW9mIChncnViX3VpbnQzMl90KTsNCj4+ICsgICAgICAgZ3J1Yl91
-aW50MzJfdCBvcHRpb25fc2l6ZSA9DQo+PiArICAgICAgICAgICAgICAgc2l6ZSAtIE9GRlNFVF9P
-Rih2ZW5kb3IsIGJwKSAtIHNpemVvZiAoZ3J1Yl91aW50MzJfdCk7DQo+PiArICAgICAgIHN0cnVj
-dCBkaGNwNF9wYWNrZXRfb3B0aW9uICpvcHRpb247DQo+PiArDQo+PiArICAgICAgIGlmIChkZXZp
-Y2UgPT0gTlVMTCkNCj4+ICsgICAgICAgICAgICAgICByZXR1cm47DQo+PiArDQo+PiArICAgICAg
-IGlmICghcHJveHlfb2ZmZXJfaXNfdmFsaWQoYnAsIHNpemUpKQ0KPj4gKyAgICAgICAgICAgICAg
-IHJldHVybjsNCj4+ICsNCj4+ICsgICAgICAgaWYgKCEqZGV2aWNlICYmIGJwLT5zZXJ2ZXJfaXAp
-DQo+PiArICAgICAgIHsNCj4+ICsgICAgICAgICAgICAgICAqZGV2aWNlID0gZ3J1Yl94YXNwcmlu
-dGYgKCJ0ZnRwLCVkLiVkLiVkLiVkIiwNCj4+ICsgICAgICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgKChncnViX3VpbnQ4X3QgKikgJmJwLT5zZXJ2ZXJfaXApWzBdLA0KPj4gKyAgICAgICAgICAg
-ICAgICAgICAgICAgICAgICAgICAoKGdydWJfdWludDhfdCAqKSAmYnAtPnNlcnZlcl9pcClbMV0s
-DQo+PiArICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICgoZ3J1Yl91aW50OF90ICopICZi
-cC0+c2VydmVyX2lwKVsyXSwNCj4+ICsgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgKChn
-cnViX3VpbnQ4X3QgKikgJmJwLT5zZXJ2ZXJfaXApWzNdKTsNCj4+ICsgICAgICAgICAgICAgICBn
-cnViX3ByaW50X2Vycm9yICgpOw0KPj4gKyAgICAgICB9DQo+PiArDQo+PiArICAgICAgIG9wdGlv
-biA9IGRoY3BfcHJveHlfZXh0ZW5zaW9uX29wdGlvbihidWYsDQo+PiArICAgICAgICAgICAgICAg
-ICAgICAgICBvcHRpb25fc2l6ZSwgR1JVQl9ORVRfREhDUF9PVkVSTE9BRCk7DQo+PiArDQo+PiAr
-ICAgICAgIGlmICgob3B0aW9uID09IE5VTEwgfHwgb3B0aW9uLT5kYXRhWzBdID09IDEpICYmICEq
-ZGV2aWNlICYmIGJwLT5zZXJ2ZXJfbmFtZVswXSkNCj4+ICsgICAgICAgew0KPj4gKyAgICAgICAg
-ICAgICAgICpkZXZpY2UgPSBncnViX3hhc3ByaW50ZiAoInRmdHAsJXMiLCBicC0+c2VydmVyX25h
-bWUpOw0KPj4gKyAgICAgICAgICAgICAgIGdydWJfcHJpbnRfZXJyb3IgKCk7DQo+PiArICAgICAg
-IH0NCj4+ICsNCj4+ICsgICAgICAgaWYgKCEqZGV2aWNlKQ0KPj4gKyAgICAgICB7DQo+PiArICAg
-ICAgICAgICAgICAgb3B0aW9uID0gZGhjcF9wcm94eV9leHRlbnNpb25fb3B0aW9uKGJ1ZiwNCj4+
-ICsgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgb3B0aW9uX3NpemUsIEdSVUJfTkVUX0RI
-Q1BfU0VSVkVSX0lEKTsNCj4+ICsNCj4+ICsgICAgICAgICAgICAgICBpZiAob3B0aW9uKSB7DQo+
-PiArICAgICAgICAgICAgICAgICAgICAgICAqZGV2aWNlID0gZ3J1Yl94YXNwcmludGYoInRmdHAs
-JWQuJWQuJWQuJWQiLA0KPj4gKyAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
-IG9wdGlvbi0+ZGF0YVswXSwNCj4+ICsgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgICBvcHRpb24tPmRhdGFbMV0sDQo+PiArICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgICAgICAgb3B0aW9uLT5kYXRhWzJdLA0KPj4gKyAgICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgIG9wdGlvbi0+ZGF0YVszXSk7DQo+IERIQ1BfU0VSVkVSX0lEIChvcHRpb24g
-NTQpIGlzIGRlZmluZWQgZm9yIERIQ1AgY2xpZW50L3NlcnZlcg0KPiBjb21tdW5pY2F0aW9uIG9u
-bHkuIFRoZXJlIGlzIG5vIGltcGxpZWQgdXNhZ2Ugb2YgdGhpcyBvcHRpb24gYXMgbmV4dA0KPiBz
-ZXJ2ZXIgKGkuZS4gYm9vdCBzZXJ2ZXIpIHNvIEkgZG8gbm90IHRoaW5rIHRoaXMgaXMgY29ycmVj
-dC4NClllcywgSSdsbCByZW1vdmUgdGhpcyBpbiB2Mi4NCj4NCj4gLi4uDQo+PiBkaWZmIC0tZ2l0
-IGEvZ3J1Yi1jb3JlL25ldC9kcml2ZXJzL2VmaS9lZmluZXQuYyBiL2dydWItY29yZS9uZXQvZHJp
-dmVycy9lZmkvZWZpbmV0LmMNCj4+IGluZGV4IDUzODhmOTUuLmVmMGNjZDkgMTAwNjQ0DQo+PiAt
-LS0gYS9ncnViLWNvcmUvbmV0L2RyaXZlcnMvZWZpL2VmaW5ldC5jDQo+PiArKysgYi9ncnViLWNv
-cmUvbmV0L2RyaXZlcnMvZWZpL2VmaW5ldC5jDQo+PiBAQCAtMzM4LDYgKzMzOCw3IEBAIGdydWJf
-ZWZpX25ldF9jb25maWdfcmVhbCAoZ3J1Yl9lZmlfaGFuZGxlX3QgaG5kLCBjaGFyICoqZGV2aWNl
-LA0KPj4gICAgIEZPUl9ORVRfQ0FSRFMgKGNhcmQpDQo+PiAgICAgew0KPj4gICAgICAgZ3J1Yl9l
-ZmlfZGV2aWNlX3BhdGhfdCAqY2RwOw0KPj4gKyAgICAgICBzdHJ1Y3QgZ3J1Yl9uZXRfbmV0d29y
-a19sZXZlbF9pbnRlcmZhY2UgKmludGVyOw0KPj4gICAgICAgc3RydWN0IGdydWJfZWZpX3B4ZSAq
-cHhlOw0KPj4gICAgICAgc3RydWN0IGdydWJfZWZpX3B4ZV9tb2RlICpweGVfbW9kZTsNCj4+ICAg
-ICAgIGlmIChjYXJkLT5kcml2ZXIgIT0gJmVmaWRyaXZlcikNCj4+IEBAIC0zNzgsMTEgKzM3OSwz
-MSBAQCBncnViX2VmaV9uZXRfY29uZmlnX3JlYWwgKGdydWJfZWZpX2hhbmRsZV90IGhuZCwgY2hh
-ciAqKmRldmljZSwNCj4+ICAgICAgIGlmICghIHB4ZSkNCj4+ICAgICAgICAgY29udGludWU7DQo+
-PiAgICAgICBweGVfbW9kZSA9IHB4ZS0+bW9kZTsNCj4+IC0gICAgZ3J1Yl9uZXRfY29uZmlndXJl
-X2J5X2RoY3BfYWNrIChjYXJkLT5uYW1lLCBjYXJkLCAwLA0KPj4gKyAgICBpbnRlciA9IGdydWJf
-bmV0X2NvbmZpZ3VyZV9ieV9kaGNwX2FjayAoY2FyZC0+bmFtZSwgY2FyZCwgMCwNCj4+ICAgICAg
-ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAoc3RydWN0IGdydWJfbmV0X2Jvb3RwX3Bh
-Y2tldCAqKQ0KPj4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICZweGVfbW9k
-ZS0+ZGhjcF9hY2ssDQo+PiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgc2l6
-ZW9mIChweGVfbW9kZS0+ZGhjcF9hY2spLA0KPj4gICAgICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgICAgICAgIDEsIGRldmljZSwgcGF0aCk7DQo+PiArDQo+PiArICAgICAgIC8qDQo+PiArICAg
-ICAgICAqIEJvb3RzdHJhcCBzZXJ2ZXIgaXAgYWRkcmVzcyBhbmQgZmlsZSBuYW1lIG1heWJlDQo+
-PiArICAgICAgICAqIGNvbWUgZnJvbSBhIHNlcGFyYXRlIHByb3h5IERIQ1Agc2VydmVyLA0KPj4g
-KyAgICAgICAgKiBzbyBjaGVjayB0aGUgcHJveHlfb2ZmZXIgREhDUCBwYWNrZXQNCj4+ICsgICAg
-ICAgICoNCj4+ICsgICAgICAgICovDQo+PiArICAgICAgIGlmIChpbnRlciAmJiAqcGF0aCA9PSBO
-VUxMKSB7DQo+PiArICAgICAgICAgICAgICAgaWYgKCpkZXZpY2UpIHsNCj4+ICsgICAgICAgICAg
-ICAgICAgICAgICAgIGdydWJfZnJlZSgqZGV2aWNlKTsNCj4+ICsgICAgICAgICAgICAgICAgICAg
-ICAgICpkZXZpY2UgPSBOVUxMOw0KPj4gKyAgICAgICAgICAgICAgIH0NCj4+ICsNCj4+ICsgICAg
-ICAgICAgICAgICBncnViX25ldF9jb25maWd1cmVfYnlfcHJveHlfb2ZmZXIoDQo+PiArICAgICAg
-ICAgICAgICAgICAgICAgICAgICAgICAgIChzdHJ1Y3QgZ3J1Yl9uZXRfYm9vdHBfcGFja2V0ICop
-JnB4ZV9tb2RlLT5wcm94eV9vZmZlciwNCj4gUGxlYXNlIGNoZWNrIFByb3h5T2ZmZXJSZWNlaXZl
-ZCBhcyByZXF1aXJlZCBieSBVRUZJLiBJIGtub3cgd2UgZG8gbm90DQo+IGRvIGl0IGN1cnJlbnRs
-eSBidXQgbGV0J3MgZG8gaXQgcmlnaHQgYXQgbGVhc3QgaW4gbmV3IGNvZGUuDQpZb3UncmUgcmln
-aHQsIEknbGwgY2hhbmdlIGluIHYyDQo+DQo+PiArICAgICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgIHNpemVvZiAocHhlX21vZGUtPnByb3h5X29mZmVyKSwNCj4+ICsgICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgZGV2aWNlLA0KPj4gKyAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
-ICBwYXRoKTsNCj4+ICsgICAgICAgfQ0KPj4gKw0KPiBXZWxsLCB0aGlzIG9wZW5zIHVwIHRoZSBx
-dWVzdGlvbiBhYm91dCBwcmVjZWRlbmNlIG9mIGRhdGEgZnJvbQ0KPiBkaWZmZXJlbnQgcGFja2V0
-cy4gV2l0aCBteSBwYXRjaCAodGhhdCBhYnN0cmFjdHMgYXdheSBvcHRpb25zDQo+IHByb2Nlc3Np
-bmcpIHdlIGNhbiBhY3R1YWxseSBzaW1wbHkgcGFzcyBib3RoIHBhY2tldHMgYXQgb25jZSBhbmQg
-ZmV0Y2gNCj4gSVAgaW5mb3JtYXRpb24gZnJvbSAob3JpZ2luYWwpIERIQ1BBQ0sgYW5kIG90aGVy
-IGluZm9ybWF0aW9uIGZyb20NCj4gcHJveHkgREhDUE9GRkVSIGFzIHJlcXVpcmVkIChmYWxsaW5n
-IGJhY2sgdG8gREhDUEFDSyBpZiBwcm94eSBpcw0KPiBOVUxMKS4NCkdyZWF0ISBJZiB5b3UgY2Fu
-IGRvIHRoYXQgaW4geW91ciB2MyBwYXRjaCwgSSdsbCBoYXMgbm90aGluZyB0byBkby4NCj4+ICAg
-ICAgIHJldHVybjsNCj4+ICAgICB9DQo+PiAgIH0NCj4+IGRpZmYgLS1naXQgYS9pbmNsdWRlL2dy
-dWIvbmV0LmggYi9pbmNsdWRlL2dydWIvbmV0LmgNCj4+IGluZGV4IGI2MjY0M2EuLmYxMDdhMjMg
-MTAwNjQ0DQo+PiAtLS0gYS9pbmNsdWRlL2dydWIvbmV0LmgNCj4+ICsrKyBiL2luY2x1ZGUvZ3J1
-Yi9uZXQuaA0KPj4gQEAgLTQzMyw2ICs0MzMsMTAgQEAgZW51bQ0KPj4gICAgICAgR1JVQl9ORVRf
-Qk9PVFBfRE9NQUlOID0gMHgwZiwNCj4+ICAgICAgIEdSVUJfTkVUX0JPT1RQX1JPT1RfUEFUSCA9
-IDB4MTEsDQo+PiAgICAgICBHUlVCX05FVF9CT09UUF9FWFRFTlNJT05TX1BBVEggPSAweDEyLA0K
-Pj4gKyAgICAgICBHUlVCX05FVF9ESENQX09WRVJMT0FEID0gMHgzNCwNCj4+ICsgICAgICAgR1JV
-Ql9ORVRfREhDUF9TRVJWRVJfSUQgPSAweDM2LA0KPj4gKyAgICAgICBHUlVCX05FVF9ESENQX0NM
-QVNTX0lEID0gMHgzYywNCj4+ICsgICAgICAgR1JVQl9ORVRfREhDUF9CT09URklMRSA9IDB4NDMs
-DQo+IFBsZWFzZSB1c2UgZGVjaW1hbCBvcHRpb24gbnVtYmVycyBmb3IgYW55IG5ldyBvcHRpb24g
-eW91IGFkZC4gVGhleSBhcmUNCj4gZGVmaW5lZCBhcyBkZWNpbWFsIGluIFJGQyBhbmQgaXQgbWFr
-ZXMgaXQgZWFzaWVyIHRvIGNyb3NzLXJlZmVyZW5jZQ0KPiB3aXRoIFJGQyBsYXRlci4NCg0KT0su
-DQoNCi0tIA0KPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09DQpCZXN0
-IFJlZ2FyZHMNCg0K6ZmI5b+X6L6JKENoZW56aGlodWkpDQoNCuWNjuS4uua1t+aAneWbvueBtei9
-r+S7tuaetuaehOe7hA0KSHVhd2VpIEhpc2lsaWNvbiBUdXJpbmcgU29mdHdhcmUgQXJjaGl0ZWN0
-dXJlIFRlYW0NCmh0dHA6Ly93d3cuaGlzaWxpY29uLmNvbS8NCg0K
+19.04.2016 21:27, Mike Gilbert пишет:
+> Depending on the OS/libc, device macros are defined in different
+> headers. This change ensures we include the right one.
+> 
+> sys/types.h - BSD
+> sys/mkdev.h - Sun
+> sys/sysmacros.h - glibc (Linux)
+> 
+> glibc currently pulls sys/sysmacros.h into sys/types.h, but this may
+> change in a future release.
+> 
+> https://sourceware.org/ml/libc-alpha/2015-11/msg00253.html
+
+committed. Thanks!
+
+> ---
+>  configure.ac                         | 3 ++-
+>  grub-core/osdep/devmapper/getroot.c  | 6 ++++++
+>  grub-core/osdep/devmapper/hostdisk.c | 5 +++++
+>  grub-core/osdep/linux/getroot.c      | 6 ++++++
+>  grub-core/osdep/unix/getroot.c       | 4 +++-
+>  5 files changed, 22 insertions(+), 2 deletions(-)
+> 
+> diff --git a/configure.ac b/configure.ac
+> index 57e1713..9ddfc53 100644
+> --- a/configure.ac
+> +++ b/configure.ac
+> @@ -388,7 +388,8 @@ fi
+>  
+>  # Check for functions and headers.
+>  AC_CHECK_FUNCS(posix_memalign memalign getextmntent)
+> -AC_CHECK_HEADERS(sys/param.h sys/mount.h sys/mnttab.h sys/mkdev.h limits.h)
+> +AC_CHECK_HEADERS(sys/param.h sys/mount.h sys/mnttab.h limits.h)
+> +AC_HEADER_MAJOR
+>  
+>  AC_CHECK_MEMBERS([struct statfs.f_fstypename],,,[$ac_includes_default
+>  #include <sys/param.h>
+> diff --git a/grub-core/osdep/devmapper/getroot.c b/grub-core/osdep/devmapper/getroot.c
+> index 05eda50..72e5582 100644
+> --- a/grub-core/osdep/devmapper/getroot.c
+> +++ b/grub-core/osdep/devmapper/getroot.c
+> @@ -40,6 +40,12 @@
+>  #include <limits.h>
+>  #endif
+>  
+> +#if defined(MAJOR_IN_MKDEV)
+> +#include <sys/mkdev.h>
+> +#elif defined(MAJOR_IN_SYSMACROS)
+> +#include <sys/sysmacros.h>
+> +#endif
+> +
+>  #include <libdevmapper.h>
+>  
+>  #include <grub/types.h>
+> diff --git a/grub-core/osdep/devmapper/hostdisk.c b/grub-core/osdep/devmapper/hostdisk.c
+> index 19c1101..a697bcb 100644
+> --- a/grub-core/osdep/devmapper/hostdisk.c
+> +++ b/grub-core/osdep/devmapper/hostdisk.c
+> @@ -24,6 +24,11 @@
+>  #include <errno.h>
+>  #include <limits.h>
+>  
+> +#if defined(MAJOR_IN_MKDEV)
+> +#include <sys/mkdev.h>
+> +#elif defined(MAJOR_IN_SYSMACROS)
+> +#include <sys/sysmacros.h>
+> +#endif
+>  
+>  #ifdef HAVE_DEVICE_MAPPER
+>  # include <libdevmapper.h>
+> diff --git a/grub-core/osdep/linux/getroot.c b/grub-core/osdep/linux/getroot.c
+> index 10480b6..09e7e6e 100644
+> --- a/grub-core/osdep/linux/getroot.c
+> +++ b/grub-core/osdep/linux/getroot.c
+> @@ -35,6 +35,12 @@
+>  #include <limits.h>
+>  #endif
+>  
+> +#if defined(MAJOR_IN_MKDEV)
+> +#include <sys/mkdev.h>
+> +#elif defined(MAJOR_IN_SYSMACROS)
+> +#include <sys/sysmacros.h>
+> +#endif
+> +
+>  #include <grub/types.h>
+>  #include <sys/ioctl.h>         /* ioctl */
+>  #include <sys/mount.h>
+> diff --git a/grub-core/osdep/unix/getroot.c b/grub-core/osdep/unix/getroot.c
+> index 1079a91..4bf37b0 100644
+> --- a/grub-core/osdep/unix/getroot.c
+> +++ b/grub-core/osdep/unix/getroot.c
+> @@ -51,8 +51,10 @@
+>  #endif
+>  
+>  #include <sys/types.h>
+> -#if defined(HAVE_SYS_MKDEV_H)
+> +#if defined(MAJOR_IN_MKDEV)
+>  #include <sys/mkdev.h>
+> +#elif defined(MAJOR_IN_SYSMACROS)
+> +#include <sys/sysmacros.h>
+>  #endif
+>  
+>  #if defined(HAVE_LIBZFS) && defined(HAVE_LIBNVPAIR)
+> 
+
 
