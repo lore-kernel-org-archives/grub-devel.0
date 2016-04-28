@@ -1,50 +1,31 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1avqSd-0003AV-Sc
-	for mharc-grub-devel@gnu.org; Thu, 28 Apr 2016 14:14:47 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:58175)
+	id 1avrzG-0006Qh-Rc
+	for mharc-grub-devel@gnu.org; Thu, 28 Apr 2016 15:52:34 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:49542)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <prvs=492685235c=jbacik@fb.com>) id 1avqSc-00038X-54
-	for grub-devel@gnu.org; Thu, 28 Apr 2016 14:14:46 -0400
+	(envelope-from <sf@sfritsch.de>) id 1avrzE-0006My-Us
+	for grub-devel@gnu.org; Thu, 28 Apr 2016 15:52:33 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <prvs=492685235c=jbacik@fb.com>) id 1avqSX-0001oe-76
-	for grub-devel@gnu.org; Thu, 28 Apr 2016 14:14:46 -0400
-Received: from mx0a-00082601.pphosted.com ([67.231.145.42]:42169)
+	(envelope-from <sf@sfritsch.de>) id 1avrzB-00067E-MA
+	for grub-devel@gnu.org; Thu, 28 Apr 2016 15:52:32 -0400
+Received: from eru.sfritsch.de ([188.40.99.202]:54503)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <prvs=492685235c=jbacik@fb.com>) id 1avqSW-0001oR-V4
-	for grub-devel@gnu.org; Thu, 28 Apr 2016 14:14:41 -0400
-Received: from pps.filterd (m0044008.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.16.0.11/8.16.0.11) with SMTP id
-	u3SIBHAH020216
-	for <grub-devel@gnu.org>; Thu, 28 Apr 2016 11:14:38 -0700
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=fb.com;
-	h=from : to : subject : date
-	: message-id : mime-version : content-type; s=facebook;
-	bh=NguWAZECqR5i77FLq/l/ANJWf0hcBCnDk8WQJ0Ysssc=;
-	b=hXdOJHqmg2dYS40IZ0C5Tca2HxeHPEpCLd8j0Zs6rA0TlcODramCgI8v6D6k6c2ci4iu
-	GzHOseoOx78a+3eNKvemMRrGtipeJ6TJfA2sztqHaLJS1Trg/wRD3wk2DcLtM76hCw0x
-	lRygcwXIA29si2rjCwekoeLgGIWjkJ9W9m0= 
-Received: from mail.thefacebook.com ([199.201.64.23])
-	by mx0a-00082601.pphosted.com with ESMTP id 22kprv0cha-1
-	(version=TLSv1 cipher=AES128-SHA bits=128 verify=NOT)
-	for <grub-devel@gnu.org>; Thu, 28 Apr 2016 11:14:38 -0700
-Received: from localhost (192.168.52.123) by mail.thefacebook.com
-	(192.168.16.23) with Microsoft SMTP Server (TLS) id 14.3.248.2;
-	Thu, 28 Apr 2016 11:14:34 -0700
-From: Josef Bacik <jbacik@fb.com>
-To: <kernel-team@fb.com>, <grub-devel@gnu.org>
-Subject: [PATCH] efi term: open input console exlusively
-Date: Thu, 28 Apr 2016 14:14:33 -0400
-Message-ID: <1461867273-6292-1-git-send-email-jbacik@fb.com>
-X-Mailer: git-send-email 2.5.0
+	(envelope-from <sf@sfritsch.de>) id 1avrzB-000673-G2
+	for grub-devel@gnu.org; Thu, 28 Apr 2016 15:52:29 -0400
+Date: Thu, 28 Apr 2016 21:52:27 +0200 (CEST)
+From: Stefan Fritsch <sf@sfritsch.de>
+X-X-Sender: stf@eru.sfritsch.de
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: [PATCH] Rewrite and fix grub_bufio_read()
+In-Reply-To: <57224D3F.1080704@gmail.com>
+Message-ID: <alpine.DEB.2.11.1604282129550.23497@eru.sfritsch.de>
+References: <E1avkKa-0008CV-FO@eru.sfritsch.de> <57224D3F.1080704@gmail.com>
+User-Agent: Alpine 2.11 (DEB 23 2013-08-11)
 MIME-Version: 1.0
-Content-Type: text/plain
-X-Originating-IP: [192.168.52.123]
-X-Proofpoint-Spam-Reason: safe
-X-FB-Internal: Safe
-X-Proofpoint-Virus-Version: vendor=fsecure engine=2.50.10432:, ,
-	definitions=2016-04-28_08:, , signatures=0
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic]
-X-Received-From: 67.231.145.42
+Content-Type: MULTIPART/MIXED;
+	BOUNDARY="683461219-1682725850-1461873147=:23497"
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 188.40.99.202
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -56,34 +37,74 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 28 Apr 2016 18:14:47 -0000
+X-List-Received-Date: Thu, 28 Apr 2016 19:52:33 -0000
 
-We've had issues with a bunch of our EFI machines getting random console input
-from God knows where.  This stops our provisioning because the timeout countdown
-stops as it thinks we pressed a button, which we most certaintly did not.  So
-open the input console in exclusive mode to make sure only the guy behind the
-wheel gets to type.  With this patch we can no provision these weird machines.
-Thanks,
+  This message is in MIME format.  The first part should be readable text,
+  while the remaining parts are likely unreadable without MIME-aware tools.
 
-Signed-off-by: Josef Bacik <jbacik@fb.com>
----
- grub-core/term/efi/console.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+--683461219-1682725850-1461873147=:23497
+Content-Type: TEXT/PLAIN; charset=utf-8
+Content-Transfer-Encoding: 8BIT
 
-diff --git a/grub-core/term/efi/console.c b/grub-core/term/efi/console.c
-index 7d31095..5be8530 100644
---- a/grub-core/term/efi/console.c
-+++ b/grub-core/term/efi/console.c
-@@ -201,7 +201,7 @@ grub_efi_console_input_init (struct grub_term_input *term)
- 
-   text_input = grub_efi_open_protocol(grub_efi_system_table->console_in_handler,
- 				      &text_input_ex_guid,
--				      GRUB_EFI_OPEN_PROTOCOL_GET_PROTOCOL);
-+				      GRUB_EFI_OPEN_PROTOCOL_BY_EXCLUSIVE);
-   term->data = (void *)text_input;
- 
-   return 0;
--- 
-2.5.0
+On Thu, 28 Apr 2016, Andrei Borzenkov wrote:
 
+> 28.04.2016 14:11, Stefan Fritsch пишет:
+> > We had problems downloading large (10-100 MB) gziped files via http
+> > with grub. After some debugging, I think I have found the reason in
+> > grub_bufio_read, which leads to wrong data being passed on. This patch
+> > fixes the issues for me.  I did my tests with a somewhat older
+> > snapshot, but the bufio.c file is the same.
+> > 
+> 
+> Please send minimal patch that fixes bug in bufio so we can actually see
+> where the bug is and apply bug fix for 2.02. It is impossible to deduce
+> from your complete rewrite and this patch is too intrusive for 2.02
+> irrespectively of considerations below.
+> 
+> > Cheers,
+> > Stefan
+> > 
+> > The grub_bufio_read() had some issues:
+> > 
+> > * in the calculation of next_buf, it assumed that bufio->block_size is a
+> >   power of 2, which is not always the case (see code in grub_bufio_open()).
+> > 
+> 
+> All current callers set it to power of 2, although you are right that it
+> should verify it.
+
+No:
+
+  if ((size < 0) || ((unsigned) size > io->size))
+    size = ((io->size > GRUB_BUFIO_MAX_SIZE) ? GRUB_BUFIO_MAX_SIZE :
+            io->size);
+
+...
+
+  bufio->block_size = size;
+
+io->size is the file size. So at least for files < 32K (which is the size 
+that bufio is called with by the net layer), block_size is not a power of 
+2 but the size of the file. Then next_buf typically gets a value from 0 
+to 8.
+
+Though that should not cause wrong data and does not explain the problems 
+we have seen with large files.
+
+> 
+> > * it assumed that the len passed to grub_bufio_read() is not larger
+> >   than bufio->block_size. I have no idea if this is always true, but it
+> >   seems rather fragile to depend on that.
+> > 
+> 
+> Where do you got this impression from? It reads arbitrary size, there is
+> no assumption about len. Otherwise netboot had not worked at all. The
+> logic is - rest of previous buffer, direct read until farthest buffer
+> boundary, partial buffer read at the end. Low level file is responsible
+> for the second step, so there is no loop needed.
+
+You are right, I was misreading the second part of the code with the 
+direct read. Now I wonder why the patch helped with our problem. I will do 
+some more debugging.
+--683461219-1682725850-1461873147=:23497--
 
