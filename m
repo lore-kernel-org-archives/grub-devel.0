@@ -1,63 +1,63 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1avq4j-00075a-LV
-	for mharc-grub-devel@gnu.org; Thu, 28 Apr 2016 13:50:05 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:52438)
+	id 1avq9o-0005xA-UN
+	for mharc-grub-devel@gnu.org; Thu, 28 Apr 2016 13:55:20 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:53883)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1avq4d-0006yW-FL
-	for grub-devel@gnu.org; Thu, 28 Apr 2016 13:50:00 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1avq9m-0005u7-Ny
+	for grub-devel@gnu.org; Thu, 28 Apr 2016 13:55:19 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1avq4Z-0004d4-8j
-	for grub-devel@gnu.org; Thu, 28 Apr 2016 13:49:59 -0400
-Received: from mail-lf0-x232.google.com ([2a00:1450:4010:c07::232]:33298)
+	(envelope-from <arvidjaar@gmail.com>) id 1avq9j-0005bx-J8
+	for grub-devel@gnu.org; Thu, 28 Apr 2016 13:55:18 -0400
+Received: from mail-lf0-x229.google.com ([2a00:1450:4010:c07::229]:35156)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1avq4Y-0004c8-Rh
-	for grub-devel@gnu.org; Thu, 28 Apr 2016 13:49:55 -0400
-Received: by mail-lf0-x232.google.com with SMTP id y84so92529086lfc.0
-	for <grub-devel@gnu.org>; Thu, 28 Apr 2016 10:49:54 -0700 (PDT)
+	(envelope-from <arvidjaar@gmail.com>) id 1avq9j-0005bk-C4
+	for grub-devel@gnu.org; Thu, 28 Apr 2016 13:55:15 -0400
+Received: by mail-lf0-x229.google.com with SMTP id c126so105020704lfb.2
+	for <grub-devel@gnu.org>; Thu, 28 Apr 2016 10:55:15 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=subject:to:references:from:message-id:date:user-agent:mime-version
 	:in-reply-to:content-transfer-encoding;
-	bh=d4wMi4QgCbdSpnaxtV08CQbIOym63bWiWD8rJX9RAxY=;
-	b=y6QUK/1gne62qsAgycf6vgOsMITXDYLf8j+cMan+AK2G6jYNfjGFbQ/kLJLU56HYc7
-	9LbjZIidJ4ZuGqjOZiPSKLZfjYIN7SIj6/XhxewpVgMCw9Nx01VSq5spH28NFizNm1z6
-	ZCOUHMov0jopUdjVCTuts5plX/7K1nb/YX9mnLHPmivRHbT9vhA//6FjWd/YuCLclKt2
-	Ox1VyDSh0vf5WlfO3PeA5tO9l53JJ+MorPxYjnxAK/mxTsE6wmw6tUzifxy0u9pWqd0a
-	Vm3Nqkvj3gfJq5T/tKFHaZWAGMWbAaYx/zc8Z7hBoInfrrQYkJFmQVo63NNXGnv7azia
-	9nvw==
+	bh=qsUMpV2eMpZb/dT8T8K5+ngUJ8wkBhRA+58DMRQQ8Io=;
+	b=aaZTJlMRZIiict/5hOZf4bIT1BThj9RgMsOr1Oem1mF/Ad27YZVyIOQ3CyVK4moOen
+	EUCWyii+uH5TJ2EJdr9JWl6+Z0yDRGBwKXzAdByZYn7oZpWIh2aI1JG4e7giaDwOBR8U
+	QfAaL2Ouo+ruBtnIujKqTjxs1ZeEAiIHeVaT3PwA5EsX10QMmiSdVj2gY2lkkS0Ay+fY
+	xm9I2gYZLTZTNWQipOqnrFi5quU8aiF4gkkqJPLU/yWcwoYGnq5drJFY8ahPPytDpEN2
+	GkQ+1DNRCIZeL/41cS9nTcMTsM0ar6yhokdGpkynQHhdgXTka07chN563qEvAIfKn7SQ
+	MGHQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20130820;
 	h=x-gm-message-state:subject:to:references:from:message-id:date
 	:user-agent:mime-version:in-reply-to:content-transfer-encoding;
-	bh=d4wMi4QgCbdSpnaxtV08CQbIOym63bWiWD8rJX9RAxY=;
-	b=FtWeqTx7ymYl6PC8wCRMxPkwJQplxArlMk/p6HoNTGRJHlFT4yHAEmmsFWrbSXM/Lz
-	VQLEEqm7jkjCkV/sB6hMHO4Qbsr3ERZiiWODdz6UsRbbz7L7XLywzBRdoktNRmqENnQm
-	9aVqoxEWj8R0CVikD7pN4AxcxrFzKnVbSQ5NVV4aG2J9HVjBn3jG6u+ZmTtGR1DblpU6
-	kQX9t6w9nxjSNCxmgaDV/IZIU16Bse92l7rJLu0O6iU1O4pKUB75J2nd8DMsSKNRH+cC
-	+j1h43o3Uw5wLI8hU1Oj4ZitgEmFyW66xAxi3owSKWdWOlafEs3hKhavWt4S/cd0yBTr
-	Ze2w==
-X-Gm-Message-State: AOPr4FWVxZ5w20NFKdqBJkFsXnHc29tFuxAUrecT1RWOoSNgfMkPb0pjDy49bDIo0qhJCQ==
-X-Received: by 10.112.140.3 with SMTP id rc3mr6751609lbb.85.1461865793699;
-	Thu, 28 Apr 2016 10:49:53 -0700 (PDT)
+	bh=qsUMpV2eMpZb/dT8T8K5+ngUJ8wkBhRA+58DMRQQ8Io=;
+	b=iPBs+yLz02OmHQY0mhmS5xAIqt5htOUuP5HDDWWGiBIKNtskFaXEQ/MXzTW5iWYAWh
+	0Mz7dEZq/Sna2Y1tcU9V+zM+5V8ai6rIJxk+IkfdhAzrY3LuxZAYkgXvpViWtnvKefXn
+	FRq9QhFauWkXmuP64wUl1T3RVKNfKZAGF67VNciOwwpHgyk3bbv6I6IjpWD1793Vvp4U
+	CZ3GQG6g8H7f2C9D27XHTz37ah7oI+XovLMwFwaHR82YDcQwiZtYnGB6sBdJ18IjFkep
+	EzoXZmpuhWduq5QdxCTirCMxMTAPxv8E7LpxTB0kd+QyPqu+U5K00IxL1KnE6FSdWJGq
+	9S9A==
+X-Gm-Message-State: AOPr4FXRj5mLIcSGrinQBFQpfb5wkr7+L2lDzzCeChPPt3nc8ChMo/yp0SINcdoAZITNRg==
+X-Received: by 10.25.26.75 with SMTP id a72mr6589354lfa.17.1461866114399;
+	Thu, 28 Apr 2016 10:55:14 -0700 (PDT)
 Received: from [192.168.1.42] (ppp109-252-90-74.pppoe.spdop.ru.
 	[109.252.90.74]) by smtp.gmail.com with ESMTPSA id
-	ez1sm1805828lbc.29.2016.04.28.10.49.51 for <grub-devel@gnu.org>
+	wt10sm1817397lbb.25.2016.04.28.10.55.13 for <grub-devel@gnu.org>
 	(version=TLSv1/SSLv3 cipher=OTHER);
-	Thu, 28 Apr 2016 10:49:52 -0700 (PDT)
-Subject: Re: [PATCH] Rewrite and fix grub_bufio_read()
+	Thu, 28 Apr 2016 10:55:13 -0700 (PDT)
+Subject: Re: How to receive notification of a new (disk) device being
+	connected?
 To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <E1avkKa-0008CV-FO@eru.sfritsch.de>
+References: <3df1c98b8135d4f64b0f9c3a8fa02df6@iam.tj>
 From: Andrei Borzenkov <arvidjaar@gmail.com>
-X-Enigmail-Draft-Status: N1110
-Message-ID: <57224D3F.1080704@gmail.com>
-Date: Thu, 28 Apr 2016 20:49:51 +0300
+Message-ID: <57224E80.6060307@gmail.com>
+Date: Thu, 28 Apr 2016 20:55:12 +0300
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
 	Thunderbird/38.7.2
 MIME-Version: 1.0
-In-Reply-To: <E1avkKa-0008CV-FO@eru.sfritsch.de>
+In-Reply-To: <3df1c98b8135d4f64b0f9c3a8fa02df6@iam.tj>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2a00:1450:4010:c07::232
+X-Received-From: 2a00:1450:4010:c07::229
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -69,190 +69,35 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 28 Apr 2016 17:50:03 -0000
+X-List-Received-Date: Thu, 28 Apr 2016 17:55:19 -0000
 
-28.04.2016 14:11, Stefan Fritsch пишет:
-> We had problems downloading large (10-100 MB) gziped files via http
-> with grub. After some debugging, I think I have found the reason in
-> grub_bufio_read, which leads to wrong data being passed on. This patch
-> fixes the issues for me.  I did my tests with a somewhat older
-> snapshot, but the bufio.c file is the same.
+28.04.2016 16:03, TJ пишет:
+> I'm currently finalising a patch that adds key-file support to
+> cryptodisk::cryptomount and luks.
+> 
+> As well as being able to grub_device_iterate(hook,...) to search the
+> existing devices for the key-file the code needs to wait for TIMEOUT
+> seconds for additional (usually USB Mass Storage) devices to be
+> connected and when they are search them for the key-file.
+> 
+> Is there an existing mechanism to receive such notifications, or a
+> blocking call that returns if a device is connected or a timeout is hit?
 > 
 
-Please send minimal patch that fixes bug in bufio so we can actually see
-where the bug is and apply bug fix for 2.02. It is impossible to deduce
-from your complete rewrite and this patch is too intrusive for 2.02
-irrespectively of considerations below.
+No. GRUB depends on firmware for disk access and not every firmware
+supports hotplugging in the first place.
 
-> Cheers,
-> Stefan
+> Otherwise it looks like I'll have to track which devices are connected
+> when the TIMEOUT loop is first entered, grub_sleep(), then
+> grub_device_iterate() and see if the device list has any new entries.
 > 
-> The grub_bufio_read() had some issues:
-> 
-> * in the calculation of next_buf, it assumed that bufio->block_size is a
->   power of 2, which is not always the case (see code in grub_bufio_open()).
-> 
-
-All current callers set it to power of 2, although you are right that it
-should verify it.
-
-> * it assumed that the len passed to grub_bufio_read() is not larger
->   than bufio->block_size. I have no idea if this is always true, but it
->   seems rather fragile to depend on that.
+> Secondly: am I correct to think using grub_search_fs_file(keyfile_name,
+> variable_name, ...) is the correct way to search for the key-file across
+> all devices, or do I need to use a specific hint type to indicate all
+> devices should be searched?
 > 
 
-Where do you got this impression from? It reads arbitrary size, there is
-no assumption about len. Otherwise netboot had not worked at all. The
-logic is - rest of previous buffer, direct read until farthest buffer
-boundary, partial buffer read at the end. Low level file is responsible
-for the second step, so there is no loop needed.
-
-> * depending on the seek patterns, it can do much unbuffered reading
-> 
-
-Yes, if you read large chunk as in reading kernel or initrd it simply
-does direct read into provided buffer, thus avoiding extra memory copy.
-
-> This patch rewrites the function, making it more readable and fixing
-> these issues. It also loops until the requested amount of bytes has
-> been read.
-
-Well, your patch now adds extra copying of every block thus making it
-less efficient for large reads which are the primary objective. So I am
-afraid we cannot use this patch; but it would be great if you could
-provide analysis of problem you observed in current code, showing where
-and why it happens, so we could fix it.
-
-> ---
->  grub-core/io/bufio.c | 104 ++++++++++++++++++++-------------------------------
->  1 file changed, 40 insertions(+), 64 deletions(-)
-> 
-> diff --git a/grub-core/io/bufio.c b/grub-core/io/bufio.c
-> index 2243827..2ee96e4 100644
-> --- a/grub-core/io/bufio.c
-> +++ b/grub-core/io/bufio.c
-> @@ -103,81 +103,57 @@ static grub_ssize_t
->  grub_bufio_read (grub_file_t file, char *buf, grub_size_t len)
->  {
->    grub_size_t res = 0;
-> -  grub_off_t next_buf;
->    grub_bufio_t bufio = file->data;
->    grub_ssize_t really_read;
->  
-> -  if (file->size == GRUB_FILE_SIZE_UNKNOWN)
-> -    file->size = bufio->file->size;
-> -
-> -  /* First part: use whatever we already have in the buffer.  */
-> -  if ((file->offset >= bufio->buffer_at) &&
-> -      (file->offset < bufio->buffer_at + bufio->buffer_len))
-> +  while (len > 0)
->      {
-> -      grub_size_t n;
-> -      grub_uint64_t pos;
-> -
-> -      pos = file->offset - bufio->buffer_at;
-> -      n = bufio->buffer_len - pos;
-> -      if (n > len)
-> -        n = len;
-> -
-> -      grub_memcpy (buf, &bufio->buffer[pos], n);
-> -      len -= n;
-> -      res += n;
-> -
-> -      buf += n;
-> -    }
-> -  if (len == 0)
-> -    return res;
->  
-> -  /* Need to read some more.  */
-> -  next_buf = (file->offset + res + len - 1) & ~((grub_off_t) bufio->block_size - 1);
-> -  /* Now read between file->offset + res and bufio->buffer_at.  */
-> -  if (file->offset + res < next_buf)
-> -    {
-> -      grub_size_t read_now;
-> -      read_now = next_buf - (file->offset + res);
-> -      grub_file_seek (bufio->file, file->offset + res);
-> -      really_read = grub_file_read (bufio->file, buf, read_now);
-> -      if (really_read < 0)
-> -	return -1;
->        if (file->size == GRUB_FILE_SIZE_UNKNOWN)
->  	file->size = bufio->file->size;
-> -      len -= really_read;
-> -      buf += really_read;
-> -      res += really_read;
->  
-> -      /* Partial read. File ended unexpectedly. Save the last chunk in buffer.
-> -       */
-> -      if (really_read != (grub_ssize_t) read_now)
-> +      /* First part: use whatever we already have in the buffer.  */
-> +      if ((file->offset + res >= bufio->buffer_at) &&
-> +	  (file->offset + res < bufio->buffer_at + bufio->buffer_len))
->  	{
-> -	  bufio->buffer_len = really_read;
-> -	  if (bufio->buffer_len > bufio->block_size)
-> -	    bufio->buffer_len = bufio->block_size;
-> -	  bufio->buffer_at = file->offset + res - bufio->buffer_len;
-> -	  grub_memcpy (&bufio->buffer[0], buf - bufio->buffer_len,
-> -		       bufio->buffer_len);
-> -	  return res;
-> +	  grub_size_t n;
-> +	  grub_uint64_t pos;
-> +
-> +	  pos = file->offset + res - bufio->buffer_at;
-> +	  n = bufio->buffer_len - pos;
-> +	  if (n > len)
-> +	    n = len;
-> +
-> +	  grub_memcpy (buf, &bufio->buffer[pos], n);
-> +	  len -= n;
-> +	  res += n;
-> +
-> +	  buf += n;
->  	}
-> -    }
-> +      if (len == 0)
-> +	return res;
-> +
-> +      /* Need to read some more.  */
-> +
-> +      if ((file->offset + res < bufio->buffer_at) ||
-> +	  (file->offset + res >= bufio->buffer_at + bufio->block_size))
-> +        {
-> +	  /* There is no space left in the buffer, move start of buffer */
-> +	  bufio->buffer_at = file->offset + res;
-> +	  bufio->buffer_len = 0;
-> +        }
-> +
-> +      grub_file_seek (bufio->file, bufio->buffer_at + bufio->buffer_len);
->  
-> -  /* Read into buffer.  */
-> -  grub_file_seek (bufio->file, next_buf);
-> -  really_read = grub_file_read (bufio->file, bufio->buffer,
-> -				bufio->block_size);
-> -  if (really_read < 0)
-> -    return -1;
-> -  bufio->buffer_at = next_buf;
-> -  bufio->buffer_len = really_read;
-> -
-> -  if (file->size == GRUB_FILE_SIZE_UNKNOWN)
-> -    file->size = bufio->file->size;
-> -
-> -  if (len > bufio->buffer_len)
-> -    len = bufio->buffer_len;
-> -  grub_memcpy (buf, &bufio->buffer[file->offset + res - next_buf], len);
-> -  res += len;
-> +      really_read = grub_file_read (bufio->file, &bufio->buffer[bufio->buffer_len],
-> +				    bufio->block_size - bufio->buffer_len);
-> +
-> +      if (really_read < 0)
-> +	return -1;
-> +      if (really_read == 0)
-> +	return res;
-> +      bufio->buffer_len += really_read;
-> +    }
->  
->    return res;
->  }
-> 
-
+Hints are used to optimize search - if you can guess firmware device
+name, you avoid need to search across all devices. But it is in no way
+mandatory, and search should work without it.
 
