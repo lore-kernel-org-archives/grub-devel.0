@@ -1,61 +1,55 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1avtXl-0007zp-7P
-	for mharc-grub-devel@gnu.org; Thu, 28 Apr 2016 17:32:17 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:51043)
+	id 1avttO-00036R-MR
+	for mharc-grub-devel@gnu.org; Thu, 28 Apr 2016 17:54:38 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:57102)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <ignat@cloudflare.com>) id 1avtXj-0007xk-Df
-	for grub-devel@gnu.org; Thu, 28 Apr 2016 17:32:16 -0400
+	(envelope-from <phcoder@gmail.com>) id 1avttL-0002yN-5c
+	for grub-devel@gnu.org; Thu, 28 Apr 2016 17:54:36 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <ignat@cloudflare.com>) id 1avtXi-0004vc-77
-	for grub-devel@gnu.org; Thu, 28 Apr 2016 17:32:15 -0400
-Received: from mail-yw0-x22e.google.com ([2607:f8b0:4002:c05::22e]:35606)
+	(envelope-from <phcoder@gmail.com>) id 1avttK-0002br-0W
+	for grub-devel@gnu.org; Thu, 28 Apr 2016 17:54:35 -0400
+Received: from mail-wm0-x22c.google.com ([2a00:1450:400c:c09::22c]:36216)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <ignat@cloudflare.com>) id 1avtXi-0004vO-2k
-	for grub-devel@gnu.org; Thu, 28 Apr 2016 17:32:14 -0400
-Received: by mail-yw0-x22e.google.com with SMTP id g133so129468045ywb.2
-	for <grub-devel@gnu.org>; Thu, 28 Apr 2016 14:32:13 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cloudflare.com; s=google;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to; 
-	bh=K8u9NWwBqOO3kmRlcTT5NCM4ARmxCGbaLRW5hJ16KGU=;
-	b=CaWXDmMGT8uFCpfcdTdFyLIktTtkLU9SFE3u0/KPS78aQIOu1Jz+1iJg4O4vqhFGpu
-	MUpMVwRJu6D41VipDLlwnHAy6n6TQZiwnuohWqP5X9QU+uCfJFsvHDwQv9hXRtzuQhbA
-	OGOwVzVsamTnSEskM9jVCLChJ4piVRDUPUaJo=
+	(envelope-from <phcoder@gmail.com>) id 1avttJ-0002aD-QO
+	for grub-devel@gnu.org; Thu, 28 Apr 2016 17:54:33 -0400
+Received: by mail-wm0-x22c.google.com with SMTP id n129so5693494wmn.1
+	for <grub-devel@gnu.org>; Thu, 28 Apr 2016 14:54:32 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=mime-version:references:in-reply-to:from:date:message-id:subject:to; 
+	bh=Td/KUSGsFAuhr3oPyShF7H4XjvYa0ocbvIPF1xArPJI=;
+	b=DFOPgftRB1HA16l6hqQuYEfwfWPmecs7tWaArcMDH2ydnGKsVBIxtZ9vostNQvammH
+	Z5UdMvIIeP82OuYT3gfoyURfUlxnmhv6AfeyRfKAz27UJMNZQOfesZEp2irFcaKKerEA
+	zZMYt+PtZkUebpA/+uJZTjxy3OHiwz81VHIJ4yI4zvUC6dYz0SokDrYM4iIvtZqwrivF
+	OfHjxsjDTJ9hASrP5Us3m49+Z7dkIA/HDsFgKXrHTZSOmmjS63YS35S8iabEtCBASyjU
+	8m2jSwu0qwq9c1QEKOxqXwsyt7EdMpAQq64EIvpe3mkgxL5Idgl05mQw/EFl1fUVGKAz
+	MXXQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20130820;
-	h=x-gm-message-state:mime-version:in-reply-to:references:date
-	:message-id:subject:from:to;
-	bh=K8u9NWwBqOO3kmRlcTT5NCM4ARmxCGbaLRW5hJ16KGU=;
-	b=DedutwSgeFiorS+L+Q5wZ5j0rtYDgDviVFalFKGATatcJjEk/W2zVRIsNtCpMEY8DS
-	ojU/sxyohbJIZdDL8S3Op8XEcBVDjWExFW8mRROHdOIkA7XGH+nujmRPuR1hMrFqQpp7
-	emVAGrk1Ez5bO0ifa3Np6Cy3jFdehtNbBZtmFAhyQJ1sH9hyQxRe7HNb+aAYeEioLQEu
-	cLAP8BYIOCJ1NVg0pwoY/+J727WYlrMP+iwqxqoeHCaTyyA6G/X0/zX8mgDTWB+Xm98d
-	5/iOb4sn+mLmebxTPSdOXE6BSOPFvMOogTHtwPkniLp9Sgx8iv9KnjDZhfP/AnzGuuBE
-	Ee0Q==
-X-Gm-Message-State: AOPr4FXo3T4L/IiIuOOdo3EH+Nhc99HE3RWRppT8QztTgjTljbeicG6KoOquzfukFLPKeOgwMH/Tfd3h07wYoeFh
+	h=x-gm-message-state:mime-version:references:in-reply-to:from:date
+	:message-id:subject:to;
+	bh=Td/KUSGsFAuhr3oPyShF7H4XjvYa0ocbvIPF1xArPJI=;
+	b=ZNHj1BzDUaMBv8Zbjk0zPwvFm7kYv91TAYyXikmgobHye577uUsQ1/zEfrhkij75ys
+	OSbCRy+v86I1wOR5kI/xZI3Dl3pBtfFhWPzcnM8Jfg236R1L2rGH4AD1wIKld1r9342H
+	5LjeXs5uoPZpTd97nqQKUyrCHu+G9yT7QEGJcrJ07w10hc8udUd3GBFUcQtSSElf1llp
+	PfyX+ztNGKZzVdQ/Qgce1iITUv81G0cLxi/6W93PDLPBYj+DsRBriX/D0wOioYYQK2Qr
+	uamfHEMdP3PIpbdJBqxPm28uCbO5mDshLLHqRAaAtWvoURSY/qAQdRNYRFd2SjSdpq03
+	pEeA==
+X-Gm-Message-State: AOPr4FVfzf+ocQ5PJw3ZFxOtUWlwIsSmjZmW2TbWZzDYSXE8Ptw8tMfp/9P8JWWSb9WaZh1sPDDSoDNrwQDkKQ==
+X-Received: by 10.28.111.14 with SMTP id k14mr207029wmc.32.1461880471825; Thu,
+	28 Apr 2016 14:54:31 -0700 (PDT)
 MIME-Version: 1.0
-X-Received: by 10.13.252.197 with SMTP id m188mr9110617ywf.281.1461879133349; 
-	Thu, 28 Apr 2016 14:32:13 -0700 (PDT)
-Received: by 10.13.217.74 with HTTP; Thu, 28 Apr 2016 14:32:13 -0700 (PDT)
-In-Reply-To: <46B0C4EA-6158-4F12-A6EE-D2903327C8DB@cloudflare.com>
-References: <C91F0381-2C9A-4A8A-AEE4-4743F238D34B@cloudflare.com>
-	<56FB59AD.9020804@gmail.com>
-	<CALrw=nG2FmniQUb4hWG6g-O8rz_O5xsnBMYeMbV3RzTzvNooDg@mail.gmail.com>
-	<CAA91j0XHd4LAd3u=OYTK8Q=aHY4UBgLbKv75G87zaNMGc7ChQg@mail.gmail.com>
-	<C8482B7F-BC89-4927-A6F0-DE059B210638@cloudflare.com>
-	<570884B6.2000302@gmail.com>
-	<CALrw=nFvZQsjiCZiVZt=RPw8iUtuteexVLXGErayuZ_1HUUgMQ@mail.gmail.com>
-	<CALrw=nHq+2kova4Lt+MawyF4+iaVHh4syVVYjkZgvNwweLpZ8Q@mail.gmail.com>
-	<46B0C4EA-6158-4F12-A6EE-D2903327C8DB@cloudflare.com>
-Date: Thu, 28 Apr 2016 22:32:13 +0100
-Message-ID: <CALrw=nGOyceHTHX_BQd8en6Eb9S76BJ3dRvAZ-6SFZQ4AVy8xw@mail.gmail.com>
-Subject: Re: [PATCH] verify: search keyid in hashed signature subpackets
-From: Ignat Korchagin <ignat@cloudflare.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>,
-	Andrei Borzenkov <arvidjaar@gmail.com>
-Content-Type: text/plain; charset=UTF-8
+References: <E1avkKa-0008CV-FO@eru.sfritsch.de> <57224D3F.1080704@gmail.com>
+	<alpine.DEB.2.11.1604282129550.23497@eru.sfritsch.de>
+	<16066843.M6gESN7E00@k>
+In-Reply-To: <16066843.M6gESN7E00@k>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+Date: Thu, 28 Apr 2016 21:54:22 +0000
+Message-ID: <CAEaD8JNYjH1whOLxoqcU6hH2FM297KpQtREb3SE7kVZzk93KiA@mail.gmail.com>
+Subject: Re: gzio/http problem (was: [PATCH] Rewrite and fix grub_bufio_read())
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: multipart/alternative; boundary=001a1146a17e3a32260531929200
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2607:f8b0:4002:c05::22e
+X-Received-From: 2a00:1450:400c:c09::22c
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -67,162 +61,75 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 28 Apr 2016 21:32:16 -0000
+X-List-Received-Date: Thu, 28 Apr 2016 21:54:36 -0000
 
-Is this going to 2.02? I think it should, because it is a bug.
+--001a1146a17e3a32260531929200
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-On Thu, Apr 21, 2016 at 5:54 PM, Ignat Korchagin <ignat@cloudflare.com> wrote:
-> Best of both worlds: I left the READBUF_SIZE as is for the rest of the code, but rather reallocate the buffer with appropriate length for subpackets specifically. Hashing is outside of the keyid search function, so the name is good this time.
+HTTP code should never return short reads. The whole subsystem relies on
+never having short reads from any fs or network driver
+
+Le ven. 29 avr. 2016 09:30, Stefan Fritsch <sf@sfritsch.de> a =C3=A9crit :
+
+> On Thursday 28 April 2016 21:52:27, Stefan Fritsch wrote:
+> > You are right, I was misreading the second part of the code with
+> > the  direct read. Now I wonder why the patch helped with our
+> > problem. I will do some more debugging.
 >
-> Still did not get your response about PGP private test key. If it is not available, I can regenerate it and resign all test files for future use.
+> The real problem seems to be that http sometimes (depending on network
+> timing?) returns short reads but gzio does not check how many bytes
+> have actually been read. The looping in my patch for grub_bufio_read()
+> fixed this by never returning a short read.
 >
-> diff --git a/grub-core/commands/verify.c b/grub-core/commands/verify.c
-> index 4268eaa..91e1da6 100644
-> --- a/grub-core/commands/verify.c
-> +++ b/grub-core/commands/verify.c
-> @@ -445,6 +445,38 @@
->    return ret;
->  }
+> I guess two things should be fixed: gzio should check the return value
+> of grub_file_read(), and (assuming that other code depends on there
+> not being short reads, too) http should be fixed. Or maybe
+> grub_file_read() should get a loop that ensures that there are no
+> short reads?
 >
-> +static grub_uint64_t
-> +grub_subpacket_keyid_search (const grub_uint8_t * sub, grub_ssize_t sub_len)
-> +{
-> +  const grub_uint8_t *ptr;
-> +  grub_uint32_t l;
-> +  grub_uint64_t keyid = 0;
-> +
-> +  for (ptr = sub; ptr < sub + sub_len; ptr += l)
-> +    {
-> +      if (*ptr < 192)
-> +       l = *ptr++;
-> +      else if (*ptr < 255)
-> +       {
-> +         if (ptr + 1 >= sub + sub_len)
-> +           break;
-> +         l = (((ptr[0] & ~192) << GRUB_CHAR_BIT) | ptr[1]) + 192;
-> +         ptr += 2;
-> +       }
-> +      else
-> +       {
-> +         if (ptr + 5 >= sub + sub_len)
-> +           break;
-> +         l = grub_be_to_cpu32 (grub_get_unaligned32 (ptr + 1));
-> +         ptr += 5;
-> +       }
-> +      if (*ptr == 0x10 && l >= 8)
-> +       keyid = grub_get_unaligned64 (ptr + 1);
-> +    }
-> +
-> +  return keyid;
-> +}
-> +
->  static grub_err_t
->  grub_verify_signature_real (char *buf, grub_size_t size,
->                             grub_file_t f, grub_file_t sig,
-> @@ -529,20 +561,31 @@
->             break;
->           hash->write (context, readbuf, r);
->         }
-> +    grub_free (readbuf);
-> +
-> +    readbuf = grub_malloc (rem);
-> +    if (!readbuf)
-> +      goto fail;
 >
->      hash->write (context, &v, sizeof (v));
->      hash->write (context, &v4, sizeof (v4));
-> -    while (rem)
-> +
-> +    r = 0;
-> +    while (r < rem)
->        {
-> -       r = grub_file_read (sig, readbuf,
-> -                           rem < READBUF_SIZE ? rem : READBUF_SIZE);
-> -       if (r < 0)
-> +       grub_ssize_t rr = grub_file_read (sig, readbuf + r, rem - r);
-> +       if (rr < 0)
->           goto fail;
-> -       if (r == 0)
-> +       if (rr == 0)
->           break;
-> -       hash->write (context, readbuf, r);
-> -       rem -= r;
-> +       r += rr;
->        }
-> +    if (r != rem)
-> +      goto fail;
-> +    hash->write (context, readbuf, rem);
-> +    keyid = grub_subpacket_keyid_search (readbuf, rem);
-> +    grub_free (readbuf);
-> +
->      hash->write (context, &v, sizeof (v));
->      s = 0xff;
->      hash->write (context, &s, sizeof (s));
-> @@ -550,40 +593,34 @@
->      r = grub_file_read (sig, &unhashed_sub, sizeof (unhashed_sub));
->      if (r != sizeof (unhashed_sub))
->        goto fail;
-> -    {
-> -      grub_uint8_t *ptr;
-> -      grub_uint32_t l;
-> -      rem = grub_be_to_cpu16 (unhashed_sub);
-> -      if (rem > READBUF_SIZE)
-> -       goto fail;
-> -      r = grub_file_read (sig, readbuf, rem);
-> -      if (r != rem)
-> -       goto fail;
-> -      for (ptr = readbuf; ptr < readbuf + rem; ptr += l)
-> -       {
-> -         if (*ptr < 192)
-> -           l = *ptr++;
-> -         else if (*ptr < 255)
-> -           {
-> -             if (ptr + 1 >= readbuf + rem)
-> -               break;
-> -             l = (((ptr[0] & ~192) << GRUB_CHAR_BIT) | ptr[1]) + 192;
-> -             ptr += 2;
-> -           }
-> -         else
-> -           {
-> -             if (ptr + 5 >= readbuf + rem)
-> -               break;
-> -             l = grub_be_to_cpu32 (grub_get_unaligned32 (ptr + 1));
-> -             ptr += 5;
-> -           }
-> -         if (*ptr == 0x10 && l >= 8)
-> -           keyid = grub_get_unaligned64 (ptr + 1);
-> -       }
-> -    }
-> +    rem = grub_be_to_cpu16 (unhashed_sub);
-> +    readbuf = grub_malloc (rem);
-> +    if (!readbuf)
-> +      goto fail;
-> +
-> +    r = 0;
-> +    while (r < rem)
-> +      {
-> +       grub_ssize_t rr = grub_file_read (sig, readbuf + r, rem - r);
-> +       if (rr < 0)
-> +         goto fail;
-> +       if (rr == 0)
-> +         break;
-> +       r += rr;
-> +      }
-> +    if (r != rem)
-> +      goto fail;
-> +
-> +    if (keyid == 0)
-> +      keyid = grub_subpacket_keyid_search (readbuf, rem);
-> +    grub_free (readbuf);
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
 >
->      hash->final (context);
->
-> +    readbuf = grub_zalloc (READBUF_SIZE);
-> +    if (!readbuf)
-> +      goto fail;
-> +
->      grub_dprintf ("crypt", "alive\n");
->
->      hval = hash->read (context);
->
+
+--001a1146a17e3a32260531929200
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+<p dir=3D"ltr">HTTP code should never return short reads. The whole subsyst=
+em relies on never having short reads from any fs or network driver</p>
+<br><div class=3D"gmail_quote"><div dir=3D"ltr">Le ven. 29 avr. 2016 09:30,=
+ Stefan Fritsch &lt;<a href=3D"mailto:sf@sfritsch.de">sf@sfritsch.de</a>&gt=
+; a =C3=A9crit=C2=A0:<br></div><blockquote class=3D"gmail_quote" style=3D"m=
+argin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">On Thursday 2=
+8 April 2016 21:52:27, Stefan Fritsch wrote:<br>
+&gt; You are right, I was misreading the second part of the code with<br>
+&gt; the=C2=A0 direct read. Now I wonder why the patch helped with our<br>
+&gt; problem. I will do some more debugging.<br>
+<br>
+The real problem seems to be that http sometimes (depending on network<br>
+timing?) returns short reads but gzio does not check how many bytes<br>
+have actually been read. The looping in my patch for grub_bufio_read()<br>
+fixed this by never returning a short read.<br>
+<br>
+I guess two things should be fixed: gzio should check the return value<br>
+of grub_file_read(), and (assuming that other code depends on there<br>
+not being short reads, too) http should be fixed. Or maybe<br>
+grub_file_read() should get a loop that ensures that there are no<br>
+short reads?<br>
+<br>
+<br>
+_______________________________________________<br>
+Grub-devel mailing list<br>
+<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank">Grub-devel@gnu.org<=
+/a><br>
+<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
+rrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/grub-devel</=
+a><br>
+</blockquote></div>
+
+--001a1146a17e3a32260531929200--
 
