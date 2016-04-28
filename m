@@ -1,53 +1,31 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1avaJG-0000I4-8l
-	for mharc-grub-devel@gnu.org; Wed, 27 Apr 2016 21:00:02 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:59555)
+	id 1avjvF-0000jQ-C3
+	for mharc-grub-devel@gnu.org; Thu, 28 Apr 2016 07:15:53 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:53970)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <prvs=392640e065=aaronmiller@fb.com>)
-	id 1avaJE-0000FP-Cg
-	for grub-devel@gnu.org; Wed, 27 Apr 2016 21:00:01 -0400
+	(envelope-from <agraf@suse.de>) id 1avjuq-0000CM-Js
+	for grub-devel@gnu.org; Thu, 28 Apr 2016 07:15:51 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <prvs=392640e065=aaronmiller@fb.com>)
-	id 1avaJ9-00014o-Bm
-	for grub-devel@gnu.org; Wed, 27 Apr 2016 21:00:00 -0400
-Received: from mx0b-00082601.pphosted.com ([67.231.153.30]:63761)
+	(envelope-from <agraf@suse.de>) id 1avjuQ-0000iZ-PU
+	for grub-devel@gnu.org; Thu, 28 Apr 2016 07:15:28 -0400
+Received: from mx2.suse.de ([195.135.220.15]:42230)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <prvs=392640e065=aaronmiller@fb.com>)
-	id 1avaJ9-00013h-5K
-	for grub-devel@gnu.org; Wed, 27 Apr 2016 20:59:55 -0400
-Received: from pps.filterd (m0001255.ppops.net [127.0.0.1])
-	by mx0b-00082601.pphosted.com (8.16.0.11/8.16.0.11) with SMTP id
-	u3S0x0RG006801
-	for <grub-devel@gnu.org>; Wed, 27 Apr 2016 17:59:54 -0700
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=fb.com;
-	h=from : to : subject : date
-	: message-id : mime-version : content-type; s=facebook;
-	bh=VjbjptTlx7ncn6EW/r5jc6nevxBgis0kfrrA+FKQrLE=;
-	b=rOmdtcOsoz7B22WLkt1lKJz2R95m1xcurf8vQlgRO/7WN9MIohCbaFWpQMXTTgRN3kO5
-	hJyWDfUh/kDJ2TWEn3EjVmPK3C1YLzX2q4q6JlJW7T9zVMdlA0dl4YO5A50T7qRE15nR
-	73QAF7bhvAKTfbCbcF+9MmWhh102ZRMsmFs= 
-Received: from mail.thefacebook.com ([199.201.64.23])
-	by mx0b-00082601.pphosted.com with ESMTP id 22ju88crs7-1
-	(version=TLSv1 cipher=AES128-SHA bits=128 verify=NOT)
-	for <grub-devel@gnu.org>; Wed, 27 Apr 2016 17:59:54 -0700
-Received: from [192.168.64.1] (192.168.52.123) by mail.thefacebook.com
-	(192.168.16.22) with Microsoft SMTP Server (TLS) id 14.3.248.2;
-	Wed, 27 Apr 2016 17:59:52 -0700
-From: Aaron Miller <aaronmiller@fb.com>
-To: <grub-devel@gnu.org>
-Subject: [PATCH 2/2] net: read bracketed ipv6 addrs and port numbers
-Date: Wed, 27 Apr 2016 17:59:51 -0700
-Message-ID: <A9341E07-0773-4D7C-8B91-0E102B85EDFE@fb.com>
-MIME-Version: 1.0
-Content-Type: text/plain; format=flowed
-X-Mailer: MailMate (1.9.4r5234)
-X-Originating-IP: [192.168.52.123]
-X-Proofpoint-Spam-Reason: safe
-X-FB-Internal: Safe
-X-Proofpoint-Virus-Version: vendor=fsecure engine=2.50.10432:, ,
-	definitions=2016-04-27_14:, , signatures=0
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic]
-X-Received-From: 67.231.153.30
+	(envelope-from <agraf@suse.de>) id 1avjuQ-0000hS-DK
+	for grub-devel@gnu.org; Thu, 28 Apr 2016 07:15:02 -0400
+X-Virus-Scanned: by amavisd-new at test-mx.suse.de
+Received: from relay1.suse.de (charybdis-ext.suse.de [195.135.220.254])
+	by mx2.suse.de (Postfix) with ESMTP id 238F7ABB4
+	for <grub-devel@gnu.org>; Thu, 28 Apr 2016 11:14:58 +0000 (UTC)
+From: Alexander Graf <agraf@suse.de>
+To: grub-devel@gnu.org
+Cc: snwint@suse.de
+Subject: [PATCH v2] Add hidden menu entries
+Date: Thu, 28 Apr 2016 13:14:59 +0200
+Message-Id: <1461842099-104604-1-git-send-email-agraf@suse.de>
+X-Mailer: git-send-email 1.8.5.6
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x (no
+	timestamps) [generic]
+X-Received-From: 195.135.220.15
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -59,266 +37,243 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 28 Apr 2016 01:00:01 -0000
+X-List-Received-Date: Thu, 28 Apr 2016 11:15:51 -0000
 
-Allow specifying port numbers for http and tftp paths, and allow ipv6 
-addresses
-to be recognized with brackets around them, which is required to specify 
-a port
-number
+The menu infrastructure is quite powerful. It allows you to define menu
+entries that can contain arbitrary grub commands that can do a lot more
+than just boot kernel entries.
+
+For some of these it makes sense to hide them inside the normal menu
+though and instead have them available through hotkeys that get advertised
+differently. My main use case is to switch to the serial console when
+gfxterm is loaded.
+
+So this patch adds support for hidden menu entries that are accessible
+using hotkeys, but are not accessible in the grub menu.
+
+Signed-off-by: Alexander Graf <agraf@suse.de>
 
 ---
 
-This requires the stroull patch I've also submitted, to prevent ']' from 
-being
-read as the number 6.
+v1 -> v2:
 
-  grub-core/net/http.c | 21 ++++++++++---
-  grub-core/net/net.c  | 85 
-++++++++++++++++++++++++++++++++++++++++++++++++----
-  grub-core/net/tftp.c |  6 +++-
-  include/grub/net.h   |  1 +
-  4 files changed, 103 insertions(+), 10 deletions(-)
+  - fix default entry selection
+---
+ grub-core/commands/legacycfg.c |  4 ++--
+ grub-core/commands/menuentry.c | 18 ++++++++++++++----
+ grub-core/normal/menu.c        | 30 ++++++++++++++++++++++++++----
+ grub-core/normal/menu_text.c   |  4 ++++
+ include/grub/menu.h            |  2 ++
+ include/grub/normal.h          |  2 +-
+ 6 files changed, 49 insertions(+), 11 deletions(-)
 
-diff --git a/grub-core/net/http.c b/grub-core/net/http.c
-index 0eeb2f6..1b2765f 100644
---- a/grub-core/net/http.c
-+++ b/grub-core/net/http.c
-@@ -312,12 +312,14 @@ http_establish (struct grub_file *file, grub_off_t 
-offset, int initial)
-    int i;
-    struct grub_net_buff *nb;
-    grub_err_t err;
-+  char* server = file->device->net->server;
-+  int port = file->device->net->port;
-
-    nb = grub_netbuff_alloc (GRUB_NET_TCP_RESERVE_SIZE
-  			   + sizeof ("GET ") - 1
-  			   + grub_strlen (data->filename)
-  			   + sizeof (" HTTP/1.1\r\nHost: ") - 1
--			   + grub_strlen (file->device->net->server)
-+			   + grub_strlen (server) + sizeof (":XXXXXXXXXX")
-  			   + sizeof ("\r\nUser-Agent: " PACKAGE_STRING
-  				     "\r\n") - 1
-  			   + sizeof ("Range: bytes=XXXXXXXXXXXXXXXXXXXX"
-@@ -356,7 +358,7 @@ http_establish (struct grub_file *file, grub_off_t 
-offset, int initial)
-  	       sizeof (" HTTP/1.1\r\nHost: ") - 1);
-
-    ptr = nb->tail;
--  err = grub_netbuff_put (nb, grub_strlen (file->device->net->server));
-+  err = grub_netbuff_put (nb, grub_strlen (server));
-    if (err)
-      {
-        grub_netbuff_free (nb);
-@@ -365,6 +367,15 @@ http_establish (struct grub_file *file, grub_off_t 
-offset, int initial)
-    grub_memcpy (ptr, file->device->net->server,
-  	       grub_strlen (file->device->net->server));
-
-+  if (port)
-+    {
-+      ptr = nb->tail;
-+      grub_snprintf ((char *) ptr,
-+	  sizeof (":XXXXXXXXXX"),
-+	  ":%d",
-+	  port);
-+    }
+diff --git a/grub-core/commands/legacycfg.c b/grub-core/commands/legacycfg.c
+index dd9d9f1..b282c4f 100644
+--- a/grub-core/commands/legacycfg.c
++++ b/grub-core/commands/legacycfg.c
+@@ -133,7 +133,7 @@ legacy_file (const char *filename)
+ 	    args[0] = oldname;
+ 	    grub_normal_add_menu_entry (1, args, NULL, NULL, "legacy",
+ 					NULL, NULL,
+-					entrysrc, 0);
++					entrysrc, 0, 0);
+ 	    grub_free (args);
+ 	    entrysrc[0] = 0;
+ 	    grub_free (oldname);
+@@ -186,7 +186,7 @@ legacy_file (const char *filename)
+ 	}
+       args[0] = entryname;
+       grub_normal_add_menu_entry (1, args, NULL, NULL, NULL,
+-				  NULL, NULL, entrysrc, 0);
++				  NULL, NULL, entrysrc, 0, 0);
+       grub_free (args);
+     }
+ 
+diff --git a/grub-core/commands/menuentry.c b/grub-core/commands/menuentry.c
+index 58d4dad..d73bbc9 100644
+--- a/grub-core/commands/menuentry.c
++++ b/grub-core/commands/menuentry.c
+@@ -43,6 +43,8 @@ static const struct grub_arg_option options[] =
+        anyone can boot it.  */
+     {"unrestricted", 0, 0, N_("This entry can be booted by any user."),
+      0, ARG_TYPE_NONE},
++    {"hidden", 0, 0, N_("This entry is invisible in menus."),
++     0, ARG_TYPE_NONE},
+     {0, 0, 0, 0, 0, 0}
+   };
+ 
+@@ -78,7 +80,7 @@ grub_normal_add_menu_entry (int argc, const char **args,
+ 			    char **classes, const char *id,
+ 			    const char *users, const char *hotkey,
+ 			    const char *prefix, const char *sourcecode,
+-			    int submenu)
++			    int submenu, int hidden)
+ {
+   int menu_hotkey = 0;
+   char **menu_args = NULL;
+@@ -188,8 +190,11 @@ grub_normal_add_menu_entry (int argc, const char **args,
+   (*last)->args = menu_args;
+   (*last)->sourcecode = menu_sourcecode;
+   (*last)->submenu = submenu;
++  (*last)->hidden = hidden;
 +
-    ptr = nb->tail;
-    err = grub_netbuff_put (nb,
-  			  sizeof ("\r\nUser-Agent: " PACKAGE_STRING "\r\n")
-@@ -391,8 +402,10 @@ http_establish (struct grub_file *file, grub_off_t 
-offset, int initial)
-    grub_netbuff_put (nb, 2);
-    grub_memcpy (ptr, "\r\n", 2);
-
--  data->sock = grub_net_tcp_open (file->device->net->server,
--				  HTTP_PORT, http_receive,
-+  grub_dprintf ("http", "opening path %s on host %s TCP port %d\n",
-+		data->filename, server, port ? port : HTTP_PORT);
-+  data->sock = grub_net_tcp_open (server,
-+				  port ? port : HTTP_PORT, http_receive,
-  				  http_err, http_err,
-  				  file);
-    if (!data->sock)
-diff --git a/grub-core/net/net.c b/grub-core/net/net.c
-index 599a311..f0f968e 100644
---- a/grub-core/net/net.c
-+++ b/grub-core/net/net.c
-@@ -439,7 +439,12 @@ parse_ip6 (const char *val, grub_uint64_t *ip, 
-const char **rest)
-    grub_uint16_t newip[8];
-    const char *ptr = val;
-    int word, quaddot = -1;
-+  int bracketed = 0;
-
-+  if (ptr[0] == '[') {
-+    bracketed = 1;
-+    ptr++;
-+  }
-    if (ptr[0] == ':' && ptr[1] != ':')
-      return 0;
-    if (ptr[0] == ':')
-@@ -477,6 +482,9 @@ parse_ip6 (const char *val, grub_uint64_t *ip, const 
-char **rest)
-        grub_memset (&newip[quaddot], 0, (7 - word) * sizeof 
-(newip[0]));
-      }
-    grub_memcpy (ip, newip, 16);
-+  if (bracketed && *ptr == ']') {
-+    ptr++;
-+  }
-    if (rest)
-      *rest = ptr;
-    return 1;
-@@ -1262,8 +1270,10 @@ grub_net_open_real (const char *name)
-  {
-    grub_net_app_level_t proto;
-    const char *protname, *server;
-+  char *host;
-    grub_size_t protnamelen;
-    int try;
-+  int port = 0;
-
-    if (grub_strncmp (name, "pxe:", sizeof ("pxe:") - 1) == 0)
-      {
-@@ -1301,6 +1311,72 @@ grub_net_open_real (const char *name)
-        return NULL;
-      }
-
-+  char* port_start;
-+  // ipv6 or port specified?
-+  if ((port_start = grub_strchr (server, ':')))
-+  {
-+      char* ipv6_begin;
-+      if((ipv6_begin = grub_strchr (server, '[')))
-+	{
-+	  char* ipv6_end = grub_strchr (server, ']');
-+	  if(!ipv6_end)
-+	    {
-+	      grub_error (GRUB_ERR_NET_BAD_ADDRESS,
-+		      N_("mismatched [ in address"));
-+	      return NULL;
-+	    }
-+	  // port number after bracketed ipv6 addr
-+	  if(ipv6_end[1] == ':')
-+	    {
-+	      port = grub_strtoul (ipv6_end + 2, NULL, 10);
-+	      if(port > 65535)
-+		{
-+		  grub_error (GRUB_ERR_NET_BAD_ADDRESS,
-+			  N_("bad port number"));
-+		  return NULL;
-+		}
-+	    }
-+	  host = grub_strndup (ipv6_begin, (ipv6_end - ipv6_begin) + 1);
-+	}
-+      else
-+	{
-+	  if (grub_strchr (port_start + 1, ':'))
-+	    {
-+	      int iplen = grub_strlen (server);
-+	      // bracket bare ipv6 addrs
-+	      host = grub_malloc (iplen + 3);
-+	      if(!host)
-+		{
-+		  return NULL;
-+		}
-+	      host[0] = '[';
-+	      grub_memcpy (host + 1, server, iplen);
-+	      host[iplen + 1] = ']';
-+	      host[iplen + 2] = '\0';
-+	    }
-+	  else
-+	    {
-+	      // hostname:port or ipv4:port
-+	      port = grub_strtol (port_start + 1, NULL, 10);
-+	      if(port > 65535)
-+		{
-+		  grub_error (GRUB_ERR_NET_BAD_ADDRESS,
-+			  N_("bad port number"));
-+		  return NULL;
-+		}
-+	      host = grub_strndup (server, port_start - server);
-+	    }
-+	}
-+    }
-+  else
-+    {
-+      host = grub_strdup (server);
-+    }
-+  if (!host)
-+    {
-+      return NULL;
-+    }
++  if (!hidden)
++    menu->size++;
+ 
+-  menu->size++;
+   return GRUB_ERR_NONE;
+ 
+  fail:
+@@ -261,6 +266,7 @@ grub_cmd_menuentry (grub_extcmd_context_t ctxt, int argc, char **args)
+   unsigned len;
+   grub_err_t r;
+   const char *users;
++  int hidden = 0;
+ 
+   if (! argc)
+     return grub_error (GRUB_ERR_BAD_ARGUMENT, "missing arguments");
+@@ -278,6 +284,9 @@ grub_cmd_menuentry (grub_extcmd_context_t ctxt, int argc, char **args)
+   else
+     users = "";
+ 
++  if (ctxt->state[6].set)
++    hidden = 1;
 +
-    for (try = 0; try < 2; try++)
-      {
-        FOR_NET_APP_LEVEL (proto)
-@@ -1310,14 +1386,13 @@ grub_net_open_real (const char *name)
-  	  {
-  	    grub_net_t ret = grub_zalloc (sizeof (*ret));
-  	    if (!ret)
--	      return NULL;
--	    ret->protocol = proto;
--	    ret->server = grub_strdup (server);
--	    if (!ret->server)
-  	      {
--		grub_free (ret);
-+		grub_free (host);
-  		return NULL;
-  	      }
-+	    ret->protocol = proto;
-+	    ret->port = port;
-+	    ret->server = host;
-  	    ret->fs = &grub_net_fs;
-  	    return ret;
-  	  }
-diff --git a/grub-core/net/tftp.c b/grub-core/net/tftp.c
-index b241182..c55c6d7 100644
---- a/grub-core/net/tftp.c
-+++ b/grub-core/net/tftp.c
-@@ -317,6 +317,7 @@ tftp_open (struct grub_file *file, const char 
-*filename)
-    grub_err_t err;
-    grub_uint8_t *nbd;
-    grub_net_network_level_address_t addr;
-+  int port = file->device->net->port;
-
-    data = grub_zalloc (sizeof (*data));
-    if (!data)
-@@ -385,13 +386,16 @@ tftp_open (struct grub_file *file, const char 
-*filename)
-    err = grub_net_resolve_address (file->device->net->server, &addr);
-    if (err)
-      {
-+      grub_dprintf ("tftp", "file_size is %llu, block_size is %llu\n",
-+		    (unsigned long long)data->file_size,
-+		    (unsigned long long)data->block_size);
-        destroy_pq (data);
-        grub_free (data);
-        return err;
-      }
-
-    data->sock = grub_net_udp_open (addr,
--				  TFTP_SERVER_PORT, tftp_receive,
-+				  port ? port : TFTP_SERVER_PORT, tftp_receive,
-  				  file);
-    if (!data->sock)
-      {
-diff --git a/include/grub/net.h b/include/grub/net.h
-index 7e54f55..1cd8b2a 100644
---- a/include/grub/net.h
-+++ b/include/grub/net.h
-@@ -273,6 +273,7 @@ typedef struct grub_net
-  {
-    char *server;
-    char *name;
-+  int port;
-    grub_net_app_level_t protocol;
-    grub_net_packets_t packs;
-    grub_off_t offset;
+   if (! ctxt->script)
+     return grub_normal_add_menu_entry (argc, (const char **) args,
+ 				       (ctxt->state[0].set ? ctxt->state[0].args
+@@ -286,7 +295,8 @@ grub_cmd_menuentry (grub_extcmd_context_t ctxt, int argc, char **args)
+ 				       users,
+ 				       ctxt->state[2].arg, 0,
+ 				       ctxt->state[3].arg,
+-				       ctxt->extcmd->cmd->name[0] == 's');
++				       ctxt->extcmd->cmd->name[0] == 's',
++				       hidden);
+ 
+   src = args[argc - 1];
+   args[argc - 1] = NULL;
+@@ -303,7 +313,7 @@ grub_cmd_menuentry (grub_extcmd_context_t ctxt, int argc, char **args)
+ 				  ctxt->state[0].args, ctxt->state[4].arg,
+ 				  users,
+ 				  ctxt->state[2].arg, prefix, src + 1,
+-				  ctxt->extcmd->cmd->name[0] == 's');
++				  ctxt->extcmd->cmd->name[0] == 's', hidden);
+ 
+   src[len - 1] = ch;
+   args[argc - 1] = src;
+diff --git a/grub-core/normal/menu.c b/grub-core/normal/menu.c
+index 719e2fb..2a151fe 100644
+--- a/grub-core/normal/menu.c
++++ b/grub-core/normal/menu.c
+@@ -40,6 +40,8 @@
+ grub_err_t (*grub_gfxmenu_try_hook) (int entry, grub_menu_t menu,
+ 				     int nested) = NULL;
+ 
++#define MENU_INCLUDE_HIDDEN 0x10000
++
+ enum timeout_style {
+   TIMEOUT_STYLE_MENU,
+   TIMEOUT_STYLE_COUNTDOWN,
+@@ -80,8 +82,20 @@ grub_menu_get_entry (grub_menu_t menu, int no)
+ {
+   grub_menu_entry_t e;
+ 
+-  for (e = menu->entry_list; e && no > 0; e = e->next, no--)
+-    ;
++  if (no & MENU_INCLUDE_HIDDEN) {
++    no &= ~MENU_INCLUDE_HIDDEN;
++
++    for (e = menu->entry_list; e && no > 0; e = e->next, no--)
++      ;
++  } else {
++    for (e = menu->entry_list; e && no > 0; e = e->next, no--) {
++      /* Skip hidden entries */
++      while (e && e->hidden)
++        e = e->next;
++    }
++    while (e && e->hidden)
++      e = e->next;
++  }
+ 
+   return e;
+ }
+@@ -93,10 +107,10 @@ get_entry_index_by_hotkey (grub_menu_t menu, int hotkey)
+   grub_menu_entry_t entry;
+   int i;
+ 
+-  for (i = 0, entry = menu->entry_list; i < menu->size;
++  for (i = 0, entry = menu->entry_list; entry;
+        i++, entry = entry->next)
+     if (entry->hotkey == hotkey)
+-      return i;
++      return i | MENU_INCLUDE_HIDDEN;
+ 
+   return -1;
+ }
+@@ -510,6 +524,10 @@ get_entry_number (grub_menu_t menu, const char *name)
+       grub_menu_entry_t e = menu->entry_list;
+       int i;
+ 
++      /* Skip hidden entries */
++      while (e && e->hidden)
++	e = e->next;
++
+       grub_errno = GRUB_ERR_NONE;
+ 
+       for (i = 0; e; i++)
+@@ -521,6 +539,10 @@ get_entry_number (grub_menu_t menu, const char *name)
+ 	      break;
+ 	    }
+ 	  e = e->next;
++
++	  /* Skip hidden entries */
++	  while (e && e->hidden)
++	    e = e->next;
+ 	}
+ 
+       if (! e)
+diff --git a/grub-core/normal/menu_text.c b/grub-core/normal/menu_text.c
+index e22bb91..4ac2d6b 100644
+--- a/grub-core/normal/menu_text.c
++++ b/grub-core/normal/menu_text.c
+@@ -290,6 +290,10 @@ print_entries (grub_menu_t menu, const struct menu_viewer_data *data)
+ 		   e, data);
+       if (e)
+ 	e = e->next;
++
++      /* Skip hidden entries */
++      while (e && e->hidden)
++        e = e->next;
+     }
+ 
+   grub_term_gotoxy (data->term,
+diff --git a/include/grub/menu.h b/include/grub/menu.h
+index ee2b5e9..eb8a86b 100644
+--- a/include/grub/menu.h
++++ b/include/grub/menu.h
+@@ -58,6 +58,8 @@ struct grub_menu_entry
+ 
+   int submenu;
+ 
++  int hidden;
++
+   /* The next element.  */
+   struct grub_menu_entry *next;
+ };
+diff --git a/include/grub/normal.h b/include/grub/normal.h
+index 218cbab..bcb4124 100644
+--- a/include/grub/normal.h
++++ b/include/grub/normal.h
+@@ -145,7 +145,7 @@ grub_normal_add_menu_entry (int argc, const char **args, char **classes,
+ 			    const char *id,
+ 			    const char *users, const char *hotkey,
+ 			    const char *prefix, const char *sourcecode,
+-			    int submenu);
++			    int submenu, int hidden);
+ 
+ grub_err_t
+ grub_normal_set_password (const char *user, const char *password);
 -- 
-2.8.0.rc2
+1.8.5.6
+
 
