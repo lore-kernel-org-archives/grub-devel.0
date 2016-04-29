@@ -1,66 +1,55 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1avzjn-0003KV-6b
-	for mharc-grub-devel@gnu.org; Fri, 29 Apr 2016 00:09:07 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:35608)
+	id 1aw3sP-0003RO-UP
+	for mharc-grub-devel@gnu.org; Fri, 29 Apr 2016 04:34:17 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:45523)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1avzjk-0003He-MN
-	for grub-devel@gnu.org; Fri, 29 Apr 2016 00:09:05 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1aw3sL-0003MN-SF
+	for grub-devel@gnu.org; Fri, 29 Apr 2016 04:34:14 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1avzjf-0005uW-Td
-	for grub-devel@gnu.org; Fri, 29 Apr 2016 00:09:04 -0400
-Received: from mail-lf0-x231.google.com ([2a00:1450:4010:c07::231]:33595)
+	(envelope-from <arvidjaar@gmail.com>) id 1aw3sK-0003B6-Ti
+	for grub-devel@gnu.org; Fri, 29 Apr 2016 04:34:13 -0400
+Received: from mail-ig0-x231.google.com ([2607:f8b0:4001:c05::231]:34944)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1avzjf-0005uF-Lp
-	for grub-devel@gnu.org; Fri, 29 Apr 2016 00:08:59 -0400
-Received: by mail-lf0-x231.google.com with SMTP id y84so105417943lfc.0
-	for <grub-devel@gnu.org>; Thu, 28 Apr 2016 21:08:59 -0700 (PDT)
+	(envelope-from <arvidjaar@gmail.com>) id 1aw3sK-0003B2-QA
+	for grub-devel@gnu.org; Fri, 29 Apr 2016 04:34:12 -0400
+Received: by mail-ig0-x231.google.com with SMTP id bi2so15949869igb.0
+	for <grub-devel@gnu.org>; Fri, 29 Apr 2016 01:34:12 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=subject:to:references:from:message-id:date:user-agent:mime-version
-	:in-reply-to:content-transfer-encoding;
-	bh=ofRvAkgtfH1/nzx7LpsXE5F4s6z138rVCIlf7LyJoOo=;
-	b=sB9AHuispcuuv0KOXxowXZy+RtUNi2ty+2fJK+CsyHAyL9hlIH3olHGGYFbufpTKWY
-	xD5G0uewEMi+8ffqK9k8mDWi//8rTgfVOPdYQ9GksEj7SywFL4oENDzSgdo1x8EBYX09
-	wmadI18KmX/BlWDpQUFP3QjSGlWNJP3ZuLKyGBAdM6R0FzFAuZP46I5nHcArdt5wrUJv
-	GAcSFim73+qH7bwTuxGV7cYRCQ1M38gDB2+AutK4fingWdZzrHqbCxKtVR6/1pokPkip
-	HDqLU/15zWWr7YO9Ta6VI2ajWvxLMi2N5sNQovYup5PREhyyQMIXpMwQvACoQu2AzeBb
-	GMmw==
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:cc; bh=V8SxRk/AJIczCO2lvY/JEw70FDH6BA8kuXtv4sQmhhc=;
+	b=WlsDFlPlsHTq6hClAtLE7wHrB5sZ0PQcPMYtf+8Lrs1qg1feDb+BxStAzcvWhV1saT
+	/gUHZrUfBKWK6Wn0qfFCH1PGVRmeljVefs583qGl5k0nIXgR6DhjNXnfLXP68jmkjf/c
+	kMpO3FlewJGfKLLdOouk2X1cIYwQ+9w7wPRQd/tHg3Ot6b7ymPT2GhVEJQI5HZ1usf/U
+	0EwCxqyQP0vmNVik7gksWP0MHLu0G9ijaNOLZ6R+71DU9BXW/93rMnjl24yUMh5i5VDO
+	TGvdBDeVAY8Sl/JxUOG+wt1F5+LnJe59tqkW1zsL9RR3J504my2qnCiw8OJW21VaRRJb
+	om9g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20130820;
-	h=x-gm-message-state:subject:to:references:from:message-id:date
-	:user-agent:mime-version:in-reply-to:content-transfer-encoding;
-	bh=ofRvAkgtfH1/nzx7LpsXE5F4s6z138rVCIlf7LyJoOo=;
-	b=J7LjrSR+bLr6IOkaWicyDRgGnnF/O4bfSyxumy9o3JGDVVh5YVRzhugQKS5oa6X6oK
-	fn+JeqOlHPrGoiszirgmpuqBhMvTrNjd/Xa1blzeX5JZy7k7U4grHtm3uFeP0PbCGTRs
-	UcxIr8lURK4l4hKcs+jpuFH1xxCpvJzTaqKoDYGXMt8a6nZbXDAxhl35OCLuz/RxyvVa
-	mXOCzKXox39ptv1KOXPYNL5fYKpHXa+LmuPnt2MyKR+xqq/0u93BZCznOWpqe+ZUj4XS
-	xI55C2DT0BjmAMjnmuYRd5ln8xDxxid4RgTRkNHeoHLca5zGh2p51Fcf7kBCTGilgLng
-	RNUg==
-X-Gm-Message-State: AOPr4FXtSVDdLZwFFQMLgy6i16BNc84MFacoNVE00luHut0gX5AOBNs9edROoE9h5G5ewQ==
-X-Received: by 10.25.24.170 with SMTP id 42mr7968344lfy.47.1461902938524;
-	Thu, 28 Apr 2016 21:08:58 -0700 (PDT)
-Received: from [192.168.1.42] (ppp109-252-90-74.pppoe.spdop.ru.
-	[109.252.90.74]) by smtp.gmail.com with ESMTPSA id
-	sa9sm2039944lbb.38.2016.04.28.21.08.57 for <grub-devel@gnu.org>
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Thu, 28 Apr 2016 21:08:57 -0700 (PDT)
-Subject: Re: gzio/http problem
-To: grub-devel@gnu.org
-References: <E1avkKa-0008CV-FO@eru.sfritsch.de> <57224D3F.1080704@gmail.com>
-	<alpine.DEB.2.11.1604282129550.23497@eru.sfritsch.de>
-	<16066843.M6gESN7E00@k>
-	<CAEaD8JNYjH1whOLxoqcU6hH2FM297KpQtREb3SE7kVZzk93KiA@mail.gmail.com>
-From: Andrei Borzenkov <arvidjaar@gmail.com>
-X-Enigmail-Draft-Status: N1110
-Message-ID: <5722DE58.6020008@gmail.com>
-Date: Fri, 29 Apr 2016 07:08:56 +0300
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
-	Thunderbird/38.7.2
+	h=x-gm-message-state:mime-version:in-reply-to:references:date
+	:message-id:subject:from:to:cc;
+	bh=V8SxRk/AJIczCO2lvY/JEw70FDH6BA8kuXtv4sQmhhc=;
+	b=f50DzKGoGOJ0CFJOkPbuGzRVpJz7m6roT8+FFDX1vzmtjEpgJqXoViu/j+dzDB0wAc
+	ZLfCTKhWHdy4rKLa5y3pVp1ME3aUL0u9YfguqR8QrckM+1Iitp0zLPQGPLuizdtkyQII
+	EAyjNXB5os1U2EcimrtV/Wzgo3z0i0BCmHuwHpXoRo2wTnSH2T2mVO5ExDGrUgyDRIsQ
+	5OYxpX544LlYJbmrTduPIFykFiBhF+ywJ4SWl/V5jOQwBrz7xbkLIu41WJ4DzJhHzhaC
+	7dHlvYfzIACC98TZqe5eQQuRJxCW5VIGL9GCdLU8uIjtL2Sy0Lor/Eae5BwVMBo0k4dj
+	5/2g==
+X-Gm-Message-State: AOPr4FULkXtnVA9r6biR8NeL/m7yERHgXP/DDH43SY6aaiqRQNPfqOYIHfLLQxiEvMW92ueTu1x6H3LaYRxkWA==
 MIME-Version: 1.0
-In-Reply-To: <CAEaD8JNYjH1whOLxoqcU6hH2FM297KpQtREb3SE7kVZzk93KiA@mail.gmail.com>
+X-Received: by 10.50.227.131 with SMTP id sa3mr2954250igc.55.1461918852121;
+	Fri, 29 Apr 2016 01:34:12 -0700 (PDT)
+Received: by 10.107.6.145 with HTTP; Fri, 29 Apr 2016 01:34:12 -0700 (PDT)
+In-Reply-To: <CAKmxv4yy+KmOA_rOYNF3tF=VJtR6K=FPb3NUoCRYgf+HWGz5jw@mail.gmail.com>
+References: <CAKmxv4yy+KmOA_rOYNF3tF=VJtR6K=FPb3NUoCRYgf+HWGz5jw@mail.gmail.com>
+Date: Fri, 29 Apr 2016 11:34:12 +0300
+Message-ID: <CAA91j0W+o-2RKPf5mMmAdku4CJ1+055hWri6x8hQmyw6GoqqfA@mail.gmail.com>
+Subject: Re: talking grub?
+From: Andrei Borzenkov <arvidjaar@gmail.com>
+To: Majid Hussain <mhussaincov93@gmail.com>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2a00:1450:4010:c07::231
+X-Received-From: 2607:f8b0:4001:c05::231
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -72,61 +61,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 29 Apr 2016 04:09:05 -0000
+X-List-Received-Date: Fri, 29 Apr 2016 08:34:15 -0000
 
-29.04.2016 00:54, Vladimir 'phcoder' Serbinenko пишет:
-> HTTP code should never return short reads. The whole subsystem relies on
-> never having short reads from any fs or network driver
-> 
+Hi Majid,
 
-HTTP code never returns short reads itself. But it sets EOF on socket in
-case something bad happens, and in this case we return currently
-received data to caller in net core.
+currently grub includes audio output driver that outputs morse codes
+for characters and digits using built-in PC speaker. I am not aware of
+anyone working on full scale speech synthesizer, but I forward your
+mail to grub-devel for attention.
 
-      if (!net->eof)
-        {
-          try++;
-          grub_net_poll_cards (GRUB_NET_INTERVAL +
-                               (try * GRUB_NET_INTERVAL_ADDITION),
-&net->stall);
-        }
-      else
-        return total;
-
-Disallowing short reads means also we should also disallow files with
-unknown size. I think that's unrealistic.
-
-> Le ven. 29 avr. 2016 09:30, Stefan Fritsch <sf@sfritsch.de> a écrit :
-> 
->> On Thursday 28 April 2016 21:52:27, Stefan Fritsch wrote:
->>> You are right, I was misreading the second part of the code with
->>> the  direct read. Now I wonder why the patch helped with our
->>> problem. I will do some more debugging.
->>
->> The real problem seems to be that http sometimes (depending on network
->> timing?) returns short reads but gzio does not check how many bytes
->> have actually been read. The looping in my patch for grub_bufio_read()
->> fixed this by never returning a short read.
->>
->> I guess two things should be fixed: gzio should check the return value
->> of grub_file_read(), and (assuming that other code depends on there
->> not being short reads, too) http should be fixed. Or maybe
->> grub_file_read() should get a loop that ensures that there are no
->> short reads?
->>
->>
->> _______________________________________________
->> Grub-devel mailing list
->> Grub-devel@gnu.org
->> https://lists.gnu.org/mailman/listinfo/grub-devel
->>
-> 
-> 
-> 
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
-> 
-
+On Thu, Apr 28, 2016 at 9:06 PM, Majid Hussain <mhussaincov93@gmail.com> wrote:
+> hello there,
+> My name is majid hussain,
+> i'm blind.
+> would it be possable to have grub talk?
+> it would be very useful for me and the blind community who use linux
+> if this was possable.
+> it would make the boot menu accessible for instance :)
+>
+> i'm not sure how this could be done, but would be grateful if it could
+> be looked in to?
+> thank you for considdering my request and thank you for grub :)
+>
+> thank you for reading :)
+> Majid Hussain
 
