@@ -1,31 +1,60 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1aw7p9-0007qx-BF
-	for mharc-grub-devel@gnu.org; Fri, 29 Apr 2016 08:47:11 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:53208)
+	id 1awDqq-00058O-Ih
+	for mharc-grub-devel@gnu.org; Fri, 29 Apr 2016 15:13:20 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:34864)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <agraf@suse.de>) id 1aw7p1-0007e7-1q
-	for grub-devel@gnu.org; Fri, 29 Apr 2016 08:47:09 -0400
+	(envelope-from <prvs=4927452918=aaronmiller@fb.com>)
+	id 1awDqi-0004tb-OO
+	for grub-devel@gnu.org; Fri, 29 Apr 2016 15:13:19 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <agraf@suse.de>) id 1aw7oo-0005FW-F7
-	for grub-devel@gnu.org; Fri, 29 Apr 2016 08:46:57 -0400
-Received: from mx2.suse.de ([195.135.220.15]:33915)
+	(envelope-from <prvs=4927452918=aaronmiller@fb.com>)
+	id 1awDqW-0003pX-Ne
+	for grub-devel@gnu.org; Fri, 29 Apr 2016 15:13:07 -0400
+Received: from mx0b-00082601.pphosted.com ([67.231.153.30]:14630)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <agraf@suse.de>) id 1aw7on-0005DI-Oa
-	for grub-devel@gnu.org; Fri, 29 Apr 2016 08:46:50 -0400
-X-Virus-Scanned: by amavisd-new at test-mx.suse.de
-Received: from relay1.suse.de (charybdis-ext.suse.de [195.135.220.254])
-	by mx2.suse.de (Postfix) with ESMTP id D6363AC75
-	for <grub-devel@gnu.org>; Fri, 29 Apr 2016 12:46:36 +0000 (UTC)
-From: Alexander Graf <agraf@suse.de>
-To: grub-devel@gnu.org
-Cc: snwint@suse.de
-Subject: [PATCH v3] Add hidden menu entries
-Date: Fri, 29 Apr 2016 14:46:36 +0200
-Message-Id: <1461933996-31450-1-git-send-email-agraf@suse.de>
-X-Mailer: git-send-email 1.8.5.6
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x (no
-	timestamps) [generic]
-X-Received-From: 195.135.220.15
+	(envelope-from <prvs=4927452918=aaronmiller@fb.com>)
+	id 1awDqS-0003eI-Ua
+	for grub-devel@gnu.org; Fri, 29 Apr 2016 15:13:00 -0400
+Received: from pps.filterd (m0001303.ppops.net [127.0.0.1])
+	by m0001303.ppops.net (8.16.0.11/8.16.0.11) with SMTP id u3TJ8klC024296
+	for <grub-devel@gnu.org>; Fri, 29 Apr 2016 12:12:44 -0700
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=fb.com;
+	h=from : to : subject : date
+	: message-id : in-reply-to : references : mime-version : content-type :
+	content-transfer-encoding; s=facebook;
+	bh=8IUYQtWb1sjl+8nzZNNPs189Zoe6CERjOgM3lStE4/c=;
+	b=f6QDX6tN7YkBDYnMv2q7vM25yRBDcjWfEyiJ6C9z8+Nin2HyjEd4TxvRNTREXOA4oJR5
+	aJ9OEYS5W8nuABMvyku+rr+qRknaVoU7nZuMLgOOsXlvV/5Cyr82F0Jkn0Yh0yr/8gdE
+	QPhsakpBd5fCfKuZIoiFmtkZ0cL4JqVozYU= 
+Received: from mail.thefacebook.com ([199.201.64.23])
+	by m0001303.ppops.net with ESMTP id 22ktt2q2ha-1
+	(version=TLSv1 cipher=AES128-SHA bits=128 verify=NOT)
+	for <grub-devel@gnu.org>; Fri, 29 Apr 2016 12:12:44 -0700
+Received: from [192.168.64.1] (192.168.52.123) by mail.TheFacebook.com
+	(192.168.16.18) with Microsoft SMTP Server (TLS) id 14.3.248.2;
+	Fri, 29 Apr 2016 12:12:42 -0700
+From: Aaron Miller <aaronmiller@fb.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: [PATCH 1/2] misc: fix invalid character recongition in strto*l
+Date: Fri, 29 Apr 2016 12:12:42 -0700
+Message-ID: <0579F106-64A6-44F1-81B4-054EBFFABFC9@fb.com>
+In-Reply-To: <57224FF8.1010203@gmail.com>
+References: <63E370CE-24D3-45C8-AD09-506DFC023F35@fb.com>
+	<0EB0A511-382A-4B85-8F09-1163009CA653@fb.com>
+	<57224FF8.1010203@gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"; format=flowed
+X-Mailer: MailMate (1.9.4r5234)
+X-Originating-IP: [192.168.52.123]
+X-Proofpoint-Spam-Reason: safe
+X-FB-Internal: Safe
+X-Proofpoint-Virus-Version: vendor=fsecure engine=2.50.10432:, ,
+	definitions=2016-04-29_10:, , signatures=0
+Content-Transfer-Encoding: quoted-printable
+X-MIME-Autoconverted: from 8bit to quoted-printable by m0001303.ppops.net id
+	u3TJ8klC024296
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic]
+X-Received-From: 67.231.153.30
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -37,233 +66,73 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 29 Apr 2016 12:47:09 -0000
+X-List-Received-Date: Fri, 29 Apr 2016 19:13:19 -0000
 
-The menu infrastructure is quite powerful. It allows you to define menu
-entries that can contain arbitrary grub commands that can do a lot more
-than just boot kernel entries.
 
-For some of these it makes sense to hide them inside the normal menu
-though and instead have them available through hotkeys that get advertised
-differently. My main use case is to switch to the serial console when
-gfxterm is loaded.
 
-So this patch adds support for hidden menu entries that are accessible
-using hotkeys, but are not accessible in the grub menu.
+On 28 Apr 2016, at 11:01, Andrei Borzenkov wrote:
 
-Signed-off-by: Alexander Graf <agraf@suse.de>
+> 28.04.2016 03:53, Aaron Miller =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
+>> Would previously allow digits larger than the base and didn't check=20
+>> that
+>> subtracting the difference from 0-9 to lowercase letters for=20
+>> characters
+>> larger than 9 didn't result in a value lower than 9, which allowed=20
+>> the
+>> parses: ` =3D 9, _ =3D 8, ^ =3D 7, ] =3D 6, \ =3D 5, and [ =3D 4
+>
+> Does it cause any real problem (i.e. is it 2.02 material)?
+>
 
----
+With the later patch I sent (allowing port numbers including=20
+"[ipv6:addr]:port"), it is needed to keep something like "0000]" from=20
+being parsed as 6. I don't know of any case without that where it can=20
+cause a problem -- would be any case where a number being read is=20
+followed by any of `_^]\[
 
-v1 -> v2:
+>> ---
+>>
+>> Need to move the out-of-base check to *after* the outside [0-9]=20
+>> handling
+>> or this breaks.
+>>
+>>  grub-core/kern/misc.c | 4 +++-
+>>  1 file changed, 3 insertions(+), 1 deletion(-)
+>>
+>> diff --git a/grub-core/kern/misc.c b/grub-core/kern/misc.c
+>> index 906d2c2..3653d4d 100644
+>> --- a/grub-core/kern/misc.c
+>> +++ b/grub-core/kern/misc.c
+>> @@ -394,9 +394,11 @@ grub_strtoull (const char *str, char **end, int=20
+>> base)
+>>        if (digit > 9)
+>>      {
+>>        digit +=3D '0' - 'a' + 10;
+>> -      if (digit >=3D (unsigned long) base)
+>> +      if (digit >=3D (unsigned long) base || digit <=3D 9)
+>
+> base comparison becomes redundant here. And this needs comment
+> explaining digit <=3D 9 comparison for future reference.
+>
 
-  - fix default entry selection
+Will resend with a comment -- this and the below are both needed when=20
+for example base=3D8 and digit is '9' or '8' and should still be rejected=
+.=20
+digit <=3D 9 is needed to prevent the '` =3D 9, _ =3D 8, ^ =3D 7, ] =3D 6=
+, \ =3D 5,=20
+[ =3D 4' problem.
 
-v2 -> v3:
-
-  - replace "--hidden" parameter with new command "hiddenentry"
-
-diff --git a/grub-core/commands/legacycfg.c b/grub-core/commands/legacycfg.c
-index dd9d9f1..b282c4f 100644
---- a/grub-core/commands/legacycfg.c
-+++ b/grub-core/commands/legacycfg.c
-@@ -133,7 +133,7 @@ legacy_file (const char *filename)
- 	    args[0] = oldname;
- 	    grub_normal_add_menu_entry (1, args, NULL, NULL, "legacy",
- 					NULL, NULL,
--					entrysrc, 0);
-+					entrysrc, 0, 0);
- 	    grub_free (args);
- 	    entrysrc[0] = 0;
- 	    grub_free (oldname);
-@@ -186,7 +186,7 @@ legacy_file (const char *filename)
- 	}
-       args[0] = entryname;
-       grub_normal_add_menu_entry (1, args, NULL, NULL, NULL,
--				  NULL, NULL, entrysrc, 0);
-+				  NULL, NULL, entrysrc, 0, 0);
-       grub_free (args);
-     }
- 
-diff --git a/grub-core/commands/menuentry.c b/grub-core/commands/menuentry.c
-index 58d4dad..b4d6c31 100644
---- a/grub-core/commands/menuentry.c
-+++ b/grub-core/commands/menuentry.c
-@@ -78,7 +78,7 @@ grub_normal_add_menu_entry (int argc, const char **args,
- 			    char **classes, const char *id,
- 			    const char *users, const char *hotkey,
- 			    const char *prefix, const char *sourcecode,
--			    int submenu)
-+			    int submenu, int hidden)
- {
-   int menu_hotkey = 0;
-   char **menu_args = NULL;
-@@ -188,8 +188,11 @@ grub_normal_add_menu_entry (int argc, const char **args,
-   (*last)->args = menu_args;
-   (*last)->sourcecode = menu_sourcecode;
-   (*last)->submenu = submenu;
-+  (*last)->hidden = hidden;
-+
-+  if (!hidden)
-+    menu->size++;
- 
--  menu->size++;
-   return GRUB_ERR_NONE;
- 
-  fail:
-@@ -286,7 +289,8 @@ grub_cmd_menuentry (grub_extcmd_context_t ctxt, int argc, char **args)
- 				       users,
- 				       ctxt->state[2].arg, 0,
- 				       ctxt->state[3].arg,
--				       ctxt->extcmd->cmd->name[0] == 's');
-+				       ctxt->extcmd->cmd->name[0] == 's',
-+				       ctxt->extcmd->cmd->name[0] == 'h');
- 
-   src = args[argc - 1];
-   args[argc - 1] = NULL;
-@@ -303,7 +307,8 @@ grub_cmd_menuentry (grub_extcmd_context_t ctxt, int argc, char **args)
- 				  ctxt->state[0].args, ctxt->state[4].arg,
- 				  users,
- 				  ctxt->state[2].arg, prefix, src + 1,
--				  ctxt->extcmd->cmd->name[0] == 's');
-+				  ctxt->extcmd->cmd->name[0] == 's',
-+				  ctxt->extcmd->cmd->name[0] == 'h');
- 
-   src[len - 1] = ch;
-   args[argc - 1] = src;
-@@ -311,7 +316,7 @@ grub_cmd_menuentry (grub_extcmd_context_t ctxt, int argc, char **args)
-   return r;
- }
- 
--static grub_extcmd_t cmd, cmd_sub;
-+static grub_extcmd_t cmd, cmd_sub, cmd_hidden;
- 
- void
- grub_menu_init (void)
-@@ -327,6 +332,13 @@ grub_menu_init (void)
- 				  | GRUB_COMMAND_FLAG_EXTRACTOR,
- 				  N_("BLOCK"), N_("Define a submenu."),
- 				  options);
-+  cmd_hidden = grub_register_extcmd ("hiddenentry", grub_cmd_menuentry,
-+				     GRUB_COMMAND_FLAG_BLOCKS
-+				     | GRUB_COMMAND_ACCEPT_DASH
-+				     | GRUB_COMMAND_FLAG_EXTRACTOR,
-+				     N_("BLOCK"),
-+				     N_("Define a hidden menu entry."),
-+				     options);
- }
- 
- void
-diff --git a/grub-core/normal/menu.c b/grub-core/normal/menu.c
-index 719e2fb..2a151fe 100644
---- a/grub-core/normal/menu.c
-+++ b/grub-core/normal/menu.c
-@@ -40,6 +40,8 @@
- grub_err_t (*grub_gfxmenu_try_hook) (int entry, grub_menu_t menu,
- 				     int nested) = NULL;
- 
-+#define MENU_INCLUDE_HIDDEN 0x10000
-+
- enum timeout_style {
-   TIMEOUT_STYLE_MENU,
-   TIMEOUT_STYLE_COUNTDOWN,
-@@ -80,8 +82,20 @@ grub_menu_get_entry (grub_menu_t menu, int no)
- {
-   grub_menu_entry_t e;
- 
--  for (e = menu->entry_list; e && no > 0; e = e->next, no--)
--    ;
-+  if (no & MENU_INCLUDE_HIDDEN) {
-+    no &= ~MENU_INCLUDE_HIDDEN;
-+
-+    for (e = menu->entry_list; e && no > 0; e = e->next, no--)
-+      ;
-+  } else {
-+    for (e = menu->entry_list; e && no > 0; e = e->next, no--) {
-+      /* Skip hidden entries */
-+      while (e && e->hidden)
-+        e = e->next;
-+    }
-+    while (e && e->hidden)
-+      e = e->next;
-+  }
- 
-   return e;
- }
-@@ -93,10 +107,10 @@ get_entry_index_by_hotkey (grub_menu_t menu, int hotkey)
-   grub_menu_entry_t entry;
-   int i;
- 
--  for (i = 0, entry = menu->entry_list; i < menu->size;
-+  for (i = 0, entry = menu->entry_list; entry;
-        i++, entry = entry->next)
-     if (entry->hotkey == hotkey)
--      return i;
-+      return i | MENU_INCLUDE_HIDDEN;
- 
-   return -1;
- }
-@@ -510,6 +524,10 @@ get_entry_number (grub_menu_t menu, const char *name)
-       grub_menu_entry_t e = menu->entry_list;
-       int i;
- 
-+      /* Skip hidden entries */
-+      while (e && e->hidden)
-+	e = e->next;
-+
-       grub_errno = GRUB_ERR_NONE;
- 
-       for (i = 0; e; i++)
-@@ -521,6 +539,10 @@ get_entry_number (grub_menu_t menu, const char *name)
- 	      break;
- 	    }
- 	  e = e->next;
-+
-+	  /* Skip hidden entries */
-+	  while (e && e->hidden)
-+	    e = e->next;
- 	}
- 
-       if (! e)
-diff --git a/grub-core/normal/menu_text.c b/grub-core/normal/menu_text.c
-index e22bb91..4ac2d6b 100644
---- a/grub-core/normal/menu_text.c
-+++ b/grub-core/normal/menu_text.c
-@@ -290,6 +290,10 @@ print_entries (grub_menu_t menu, const struct menu_viewer_data *data)
- 		   e, data);
-       if (e)
- 	e = e->next;
-+
-+      /* Skip hidden entries */
-+      while (e && e->hidden)
-+        e = e->next;
-     }
- 
-   grub_term_gotoxy (data->term,
-diff --git a/include/grub/menu.h b/include/grub/menu.h
-index ee2b5e9..eb8a86b 100644
---- a/include/grub/menu.h
-+++ b/include/grub/menu.h
-@@ -58,6 +58,8 @@ struct grub_menu_entry
- 
-   int submenu;
- 
-+  int hidden;
-+
-   /* The next element.  */
-   struct grub_menu_entry *next;
- };
-diff --git a/include/grub/normal.h b/include/grub/normal.h
-index 218cbab..bcb4124 100644
---- a/include/grub/normal.h
-+++ b/include/grub/normal.h
-@@ -145,7 +145,7 @@ grub_normal_add_menu_entry (int argc, const char **args, char **classes,
- 			    const char *id,
- 			    const char *users, const char *hotkey,
- 			    const char *prefix, const char *sourcecode,
--			    int submenu);
-+			    int submenu, int hidden);
- 
- grub_err_t
- grub_normal_set_password (const char *user, const char *password);
+>>          break;
+>>      }
+>> +      if (digit >=3D (unsigned long) base)
+>> +    break;
+>>
+>>        found =3D 1;
+>>
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
 
