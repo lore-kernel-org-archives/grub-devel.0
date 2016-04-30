@@ -1,63 +1,51 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1awOZc-0001yA-CL
-	for mharc-grub-devel@gnu.org; Sat, 30 Apr 2016 02:40:16 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:54914)
+	id 1awRWP-0002Lr-Ao
+	for mharc-grub-devel@gnu.org; Sat, 30 Apr 2016 05:49:09 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:57873)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1awOZT-0001aw-Gf
-	for grub-devel@gnu.org; Sat, 30 Apr 2016 02:40:13 -0400
+	(envelope-from <amworsley@gmail.com>) id 1awRWH-00027O-3k
+	for grub-devel@gnu.org; Sat, 30 Apr 2016 05:49:07 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1awOZH-0002Fx-Ru
-	for grub-devel@gnu.org; Sat, 30 Apr 2016 02:40:02 -0400
-Received: from mail-lf0-x233.google.com ([2a00:1450:4010:c07::233]:34914)
+	(envelope-from <amworsley@gmail.com>) id 1awRW5-000556-El
+	for grub-devel@gnu.org; Sat, 30 Apr 2016 05:48:55 -0400
+Received: from mail-oi0-x22f.google.com ([2607:f8b0:4003:c06::22f]:33011)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1awOZG-00029k-Ib
-	for grub-devel@gnu.org; Sat, 30 Apr 2016 02:39:55 -0400
-Received: by mail-lf0-x233.google.com with SMTP id j8so7958709lfd.2
-	for <grub-devel@gnu.org>; Fri, 29 Apr 2016 23:39:40 -0700 (PDT)
+	(envelope-from <amworsley@gmail.com>) id 1awRW4-00050G-68
+	for grub-devel@gnu.org; Sat, 30 Apr 2016 05:48:49 -0400
+Received: by mail-oi0-x22f.google.com with SMTP id v145so110766152oie.0
+	for <grub-devel@gnu.org>; Sat, 30 Apr 2016 02:48:33 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=subject:to:references:from:message-id:date:user-agent:mime-version
-	:in-reply-to:content-transfer-encoding;
-	bh=oM6LY5vrhOf58/s9dGqV1UH9e9f/B0bT+FcFUl8D7iE=;
-	b=zBFN4e60JmFI6HlS0sa2hczNIOP159CgCiaUj+5tprxXo6bT2WbJv2ILt3rB4XYKf3
-	BEBi0GCYZWU652yQRweehUBXt9pe3O4ISRQRX1eoIPIHicXh67wcqzf118IwMO2dwvlT
-	kJR0KlGmwtu8pyU8E5rBmEQd0B8yVFtHLr8TgV1F/i6Bmz0UqwXYfIact4XZOyhyaUcK
-	lkq+SUzx4zPnP5fwFocQcPnJW4RnOyayRsy/ttsVqR12n6GeeVa/Bl0u0vZV8RWomTab
-	+mOImk6WeE8iCYsdrVgo0KnPM0cFq9rpr8j0xnClttLBrueHZ6aeMfS+6hgDjpbXIVzq
-	9D1w==
+	h=mime-version:date:message-id:subject:from:to;
+	bh=mb42hBOcrw++HPybzKCDhQLAwV3/AOrmRKEwQXD4ai0=;
+	b=QUDxj0m/T20eoDBkchIVv8lPVvEHnQitfZ2KFAu9zc0x2m5n7MBSdXZ1riB2F80oQc
+	wBCq5AzwxpiF3qtFCNo2HiObjechCVZD5SUyZ0VO+fxPTmgStY9qe5Z8rC2kdcMACrjV
+	HLFldXhW0FAfwj+y79djgrPrJ1wfe/XwFU5CIDwucD77MbQ/mf43wJARWsMmaGoBOJXK
+	KwjRQ+qQNysOzXGmw8ULnW6h68kk1JLTtVtqP3xO2ZSFKg7RdVfehcj3siBvk+zOmDBq
+	iyRea3dxN8MDkDRBPabkoJt87Nd+Gf3cMJUOa9E/EydEKetj+O3GHRyvyIcqV2vNAkQJ
+	g+Qw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20130820;
-	h=x-gm-message-state:subject:to:references:from:message-id:date
-	:user-agent:mime-version:in-reply-to:content-transfer-encoding;
-	bh=oM6LY5vrhOf58/s9dGqV1UH9e9f/B0bT+FcFUl8D7iE=;
-	b=NqG5JuGaKH0pBEjzH6Mh5cSnUU+JPy3GoZuVuAcoGyoJeWrn0YAPQyG9HHAV3d7Q58
-	ltUGPnGqwdMkLdiMrnwA+rsNQLUTiVUVu016SYClK4fmuFYFLcOIsM9kI0mJ/4TPvlwO
-	jQfnR0yJ10Eeq/cyREiFsEtDuSxnSmT7HEwbUKvWinxT8yu5m56PxeHp5NoBd4xtKCBk
-	hSLAaXYxNI3Oo4dKfsG8Lczm2UkB8Zp4lUKirxRSWr2FMxSBPOr5oevtS7UEoTzhKboz
-	Amlx550Xjp5Gq9hXlED71O81CsQAcFerPCLFm8cz07YgH+M9xbU/f5xjhnFone11d668
-	5eMg==
-X-Gm-Message-State: AOPr4FVM3gEz6qV1+I972oIP67u4rMnMUGo+W0l4fVsJjPKdx1P1m6WXiCxk4BeZ2AcJDw==
-X-Received: by 10.25.169.144 with SMTP id s138mr10792394lfe.108.1461998376611; 
-	Fri, 29 Apr 2016 23:39:36 -0700 (PDT)
-Received: from [192.168.1.42] (ppp109-252-90-74.pppoe.spdop.ru.
-	[109.252.90.74]) by smtp.gmail.com with ESMTPSA id
-	u133sm2264290lff.5.2016.04.29.23.39.35
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Fri, 29 Apr 2016 23:39:35 -0700 (PDT)
-Subject: Re: [PATCH] efi term: open input console exlusively
-To: The development of GNU GRUB <grub-devel@gnu.org>, kernel-team@fb.com
-References: <1461867273-6292-1-git-send-email-jbacik@fb.com>
-From: Andrei Borzenkov <arvidjaar@gmail.com>
-X-Enigmail-Draft-Status: N1110
-Message-ID: <57245326.80808@gmail.com>
-Date: Sat, 30 Apr 2016 09:39:34 +0300
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
-	Thunderbird/38.7.2
+	h=x-gm-message-state:mime-version:date:message-id:subject:from:to;
+	bh=mb42hBOcrw++HPybzKCDhQLAwV3/AOrmRKEwQXD4ai0=;
+	b=PzprcbrcP9gc9oRtlGbyVcbInDpDalJeCS7s4pTmiSVh6j8hhFS0wtlwhH5IAN/18G
+	h/DHAzAB9QSbX7DBFXEwy40aN3+nZyByfmSlBlbzh1ntEvJPjlGpxViOkkUT8MluzPmT
+	Laft7WEKnwwIuSSPABjZQOBcoXgj3EJSCFX9eK8j+N2Gmgf7nzck9jJ6rZMdB2t4J/4e
+	ptFdJ4QsYtE5UGfrt54lDRgF9lHnoPhSEXPEKvDAm1DWuy+s1/zoFdvVtanqIBzTFJBK
+	+N/3Gs3BikYZ212dsdACZBQh6ZpF20L46xrnpkBt4Hz6kUqcDQoDO4teGpO5Dj0NH8I2
+	F4HQ==
+X-Gm-Message-State: AOPr4FW2KgvcBSkvfHFVv0a/K79MrgQ69G08UqgY8MOz8BfChxn3Ene8EXSY/d0vC3SgFnD2uVMc0bnbeSaomQ==
 MIME-Version: 1.0
-In-Reply-To: <1461867273-6292-1-git-send-email-jbacik@fb.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+X-Received: by 10.202.219.196 with SMTP id s187mr11197358oig.167.1462009710208;
+	Sat, 30 Apr 2016 02:48:30 -0700 (PDT)
+Received: by 10.202.78.11 with HTTP; Sat, 30 Apr 2016 02:48:30 -0700 (PDT)
+Date: Sat, 30 Apr 2016 19:48:30 +1000
+Message-ID: <CA+Y=x3k=_3_cCyo06bBRYDT9TXbBUs3KOrUxR044J4RwE2YEnA@mail.gmail.com>
+Subject: man page improvements
+From: Andrew Worsley <amworsley@gmail.com>
+To: grub-devel@gnu.org
+Content-Type: multipart/alternative; boundary=001a113d22d46f70270531b0a9ff
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2a00:1450:4010:c07::233
+X-Received-From: 2607:f8b0:4003:c06::22f
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -69,44 +57,79 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 30 Apr 2016 06:40:13 -0000
+X-List-Received-Date: Sat, 30 Apr 2016 09:49:07 -0000
 
-28.04.2016 21:14, Josef Bacik пишет:
-> We've had issues with a bunch of our EFI machines getting random console input
-> from God knows where.  This stops our provisioning because the timeout countdown
-> stops as it thinks we pressed a button, which we most certaintly did not.  So
-> open the input console in exclusive mode to make sure only the guy behind the
-> wheel gets to type.
+--001a113d22d46f70270531b0a9ff
+Content-Type: text/plain; charset=UTF-8
 
-I do not understand how it can fix your issue except by unintentional
-side effect, sorry. Exclusive open will (attempt to) detach other
-*consumers* of this protocol, but he problem is related to suppliers.
+I would like to improve the man pages as they are very brief and not that
+helpful for in-experienced users who may be trying to do simple recoveries
+or setup from a recovery disk.
 
-While it is possible that some driver that opens console also somehow
-feeds input into it, it looks like too heavy hammer, sorry. We really
-need better understanding what happens here.
+I have discovered that the manual pages are auto-generated via help2man
+from the command usage information.
 
->  With this patch we can no provision these weird machines.
-> Thanks,
-> 
-> Signed-off-by: Josef Bacik <jbacik@fb.com>
-> ---
->  grub-core/term/efi/console.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/grub-core/term/efi/console.c b/grub-core/term/efi/console.c
-> index 7d31095..5be8530 100644
-> --- a/grub-core/term/efi/console.c
-> +++ b/grub-core/term/efi/console.c
-> @@ -201,7 +201,7 @@ grub_efi_console_input_init (struct grub_term_input *term)
->  
->    text_input = grub_efi_open_protocol(grub_efi_system_table->console_in_handler,
->  				      &text_input_ex_guid,
-> -				      GRUB_EFI_OPEN_PROTOCOL_GET_PROTOCOL);
-> +				      GRUB_EFI_OPEN_PROTOCOL_BY_EXCLUSIVE);
->    term->data = (void *)text_input;
->  
->    return 0;
-> 
+So not wanting to waste my time or other people I thought I should ask
+about what would be acceptable prior to do significant work.
 
+I understand that any extensions might create additional work for
+translators.
+
+I am suggesting either:
+
+1. A generic top level man page "grub.1 "which you get by running "man
+grub" that gives a summary of all the commands plus a brief summary on how
+to perform basic install and recovery.
+
+Or
+
+2. Extending the --help information of each command with a basic example or
+two of usage.
+
+Thanks
+
+Andrew
+
+--001a113d22d46f70270531b0a9ff
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><div class=3D"gmail_default" style=3D"font-family:courier =
+new,monospace;font-size:small">I would like to improve the man pages as the=
+y are very brief and not that helpful for in-experienced users who may be t=
+rying to do simple recoveries or setup from a recovery disk.</div><div clas=
+s=3D"gmail_default" style=3D"font-family:courier new,monospace;font-size:sm=
+all"><br></div><div class=3D"gmail_default" style=3D"font-family:courier ne=
+w,monospace;font-size:small">I have discovered that the manual pages are au=
+to-generated via help2man from the command usage information.</div><div cla=
+ss=3D"gmail_default" style=3D"font-family:courier new,monospace;font-size:s=
+mall"><br></div><div class=3D"gmail_default" style=3D"font-family:courier n=
+ew,monospace;font-size:small">So not wanting to waste my time or other peop=
+le I thought I should ask about what would be acceptable prior to do signif=
+icant work.</div><div class=3D"gmail_default" style=3D"font-family:courier =
+new,monospace;font-size:small"><br></div><div class=3D"gmail_default" style=
+=3D"font-family:courier new,monospace;font-size:small">I understand that an=
+y extensions might create additional work for translators.=C2=A0</div><div =
+class=3D"gmail_default" style=3D"font-family:courier new,monospace;font-siz=
+e:small"><br></div><div class=3D"gmail_default" style=3D"font-family:courie=
+r new,monospace;font-size:small">I am suggesting either:</div><div class=3D=
+"gmail_default" style=3D"font-family:courier new,monospace;font-size:small"=
+><br></div><div class=3D"gmail_default" style=3D"font-family:courier new,mo=
+nospace;font-size:small">1. A generic top level man page &quot;grub.1 &quot=
+;which you get by running &quot;man grub&quot; that gives a summary of all =
+the commands plus a brief summary on how to perform basic install and recov=
+ery.</div><div class=3D"gmail_default" style=3D"font-family:courier new,mon=
+ospace;font-size:small"><br></div><div class=3D"gmail_default" style=3D"fon=
+t-family:courier new,monospace;font-size:small">Or</div><div class=3D"gmail=
+_default" style=3D"font-family:courier new,monospace;font-size:small"><br><=
+/div><div class=3D"gmail_default" style=3D"font-family:courier new,monospac=
+e;font-size:small">2. Extending the --help information of each command with=
+ a basic example or two of usage.</div><div class=3D"gmail_default" style=
+=3D"font-family:courier new,monospace;font-size:small"><br></div><div class=
+=3D"gmail_default" style=3D"font-family:courier new,monospace;font-size:sma=
+ll">Thanks</div><div class=3D"gmail_default" style=3D"font-family:courier n=
+ew,monospace;font-size:small"><br></div><div class=3D"gmail_default" style=
+=3D"font-family:courier new,monospace;font-size:small">Andrew</div></div>
+
+--001a113d22d46f70270531b0a9ff--
 
