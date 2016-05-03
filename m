@@ -1,62 +1,50 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1axdW7-0001Gk-Gq
-	for mharc-grub-devel@gnu.org; Tue, 03 May 2016 12:49:47 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:53530)
+	id 1axhFX-00070G-NV
+	for mharc-grub-devel@gnu.org; Tue, 03 May 2016 16:48:55 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:49803)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1axdVz-000140-1p
-	for grub-devel@gnu.org; Tue, 03 May 2016 12:49:45 -0400
+	(envelope-from <nbishop@neverware.com>) id 1axhFO-0006iY-U7
+	for grub-devel@gnu.org; Tue, 03 May 2016 16:48:54 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1axdVn-0004TS-2O
-	for grub-devel@gnu.org; Tue, 03 May 2016 12:49:33 -0400
-Received: from mail-lf0-x235.google.com ([2a00:1450:4010:c07::235]:36524)
+	(envelope-from <nbishop@neverware.com>) id 1axhFC-0007pU-Sg
+	for grub-devel@gnu.org; Tue, 03 May 2016 16:48:41 -0400
+Received: from mail-yw0-x22a.google.com ([2607:f8b0:4002:c05::22a]:34128)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1axdVl-0004Lg-Fr
-	for grub-devel@gnu.org; Tue, 03 May 2016 12:49:26 -0400
-Received: by mail-lf0-x235.google.com with SMTP id u64so29159412lff.3
-	for <grub-devel@gnu.org>; Tue, 03 May 2016 09:49:08 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=subject:to:references:from:message-id:date:user-agent:mime-version
-	:in-reply-to:content-transfer-encoding;
-	bh=5irLBUVbBY9sBYmAwLfpHTp4WwoL7p2UZ8ar7vHb8xw=;
-	b=I3eG6wIUlnbq7MS+xn3eQcOFCYlGJZHqHm6yF9Llix/gs9myAp2fvvc0M/LmTNUlwN
-	SY+Bv4UGwn775rK6kEnxQfPxoTeOnR9DOoftNVLmOsfUVF++IvAXlksgYMIcfJz5BCJa
-	4zumOCCmlI8wZv4fKX1FYkxDQ9S+QuL6rercZeOWKEuCDmSo/I7nRj2bUj+hblrIVlOV
-	BFTX9OeiORp6sJNDhGvcUpw/zWg+C53+zW4KNDWaTwXLQdSmZXTLnEITc0LlV3gAqPad
-	nvbXKr7hAf0XhjtnQVDcMOL2/WZE9gfswh5IZkylR7pnc72u+8n4Wv73NUbxnq2IdpHC
-	c+kw==
+	(envelope-from <nbishop@neverware.com>) id 1axhFB-0007hr-Kg
+	for grub-devel@gnu.org; Tue, 03 May 2016 16:48:34 -0400
+Received: by mail-yw0-x22a.google.com with SMTP id j74so39783172ywg.1
+	for <grub-devel@gnu.org>; Tue, 03 May 2016 13:48:18 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=neverware.com; s=google;
+	h=mime-version:date:message-id:subject:from:to;
+	bh=KSy3M6zYds6HbpSSa8wYVvDPwg7HkkTM/DInzMGWzk0=;
+	b=ltCj3HuFMWMN0zUWNUc8wUWQj+OBPul34n2mYgxl1x+WS5YKp48QKw07PzR91lfexQ
+	ShvvLdZWGpkhjE24cK3O2RCN1rLKX5GUAZqRbB8uDUUu/R5YY9fXnwZqehHDEqScDxTY
+	uF3+s6tFrzmmgcscCkC4VB6u5Zoxw7QOjyGv0=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20130820;
-	h=x-gm-message-state:subject:to:references:from:message-id:date
-	:user-agent:mime-version:in-reply-to:content-transfer-encoding;
-	bh=5irLBUVbBY9sBYmAwLfpHTp4WwoL7p2UZ8ar7vHb8xw=;
-	b=kq+SLlul4+3FLEiNKv0RYjXGFo42ZV18uP6orsFSnYKeSIZmv7BaIv08qlfj6p1cVG
-	7rygSuYJmocqwfA71lSh8nbvcVk1dKj8LLSjeHjp9rV55zhJ4Sb3Gpv/ewMXMTzNIVyn
-	SpjLt5LPagAzmynvaXigA7Q5XkW9s5wJDW2oYDMqnQ48JY5r21VSVN3RiTXcxUMQIeIi
-	SBeCybUafJy8bwyTT8K9U4n+ORwuazuxrlNgp7VyFTXVV4WAc/EyABIObUViLjXrmHB7
-	3N39JHs1ZYjZCsNTppfGLbm8/dmHtziSHlU/H0upDsP98qMv6I21wwkT2spo0unj2KFM
-	v0XA==
-X-Gm-Message-State: AOPr4FWiBzSX7Zz2V/o6Ykqev9rOfDL6XfxW1GRljU2Haj95C4T5zaZChQ7NzPdNwlp2oA==
-X-Received: by 10.112.95.114 with SMTP id dj18mr1706231lbb.136.1462294144587; 
-	Tue, 03 May 2016 09:49:04 -0700 (PDT)
-Received: from [192.168.1.42] (ppp109-252-90-74.pppoe.spdop.ru.
-	[109.252.90.74])
-	by smtp.gmail.com with ESMTPSA id z1sm17104lbw.2.2016.05.03.09.49.03
-	for <grub-devel@gnu.org> (version=TLSv1/SSLv3 cipher=OTHER);
-	Tue, 03 May 2016 09:49:03 -0700 (PDT)
-Subject: Re: [PATCH] Implement checksum verification for gunzip
-To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <alpine.DEB.2.11.1605011429120.4698@eru.sfritsch.de>
-From: Andrei Borzenkov <arvidjaar@gmail.com>
-Message-ID: <5728D67F.2010208@gmail.com>
-Date: Tue, 3 May 2016 19:49:03 +0300
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
-	Thunderbird/38.7.2
+	h=x-gm-message-state:mime-version:date:message-id:subject:from:to;
+	bh=KSy3M6zYds6HbpSSa8wYVvDPwg7HkkTM/DInzMGWzk0=;
+	b=kTaG/bPq45w9o2chUXU0BFjZYTbPg7OVWxZXZVr7hOr9WKNJfF4SV5HYVz5vKkT/D/
+	7aLSOwe6xd/FuvH894O5i5s5WijrXCnCKo/FZXPHdNIz8/5tivJk3xMZ25MRwibN6vDU
+	16m+/44p+d6vg6xz6VI2B7G63he39rfobA7PEsvLKMgbzo5Kai68u/EFvwAnopfnMGLH
+	H+vHgXAcwAVHpFD4yDmqVq/h1u2O3ng299Qkqt3b1wcpNY8hdxEwKMc6Dt7OqjaRVbRE
+	oebm3Ni/vibP6mReal1l1/kfYf2g6WTwaArwZ91dW/kf/E6i5x2TgIcwj+CGkYog4+Vw
+	kMUw==
+X-Gm-Message-State: AOPr4FUmch4J3MXGUrLf6HXlZwyiBRut7DudNbIuX+AvViEYtV8To6HMRNxF9shz38tRyXW3vR2L94nDQVYjbQ==
 MIME-Version: 1.0
-In-Reply-To: <alpine.DEB.2.11.1605011429120.4698@eru.sfritsch.de>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+X-Received: by 10.176.3.146 with SMTP id 18mr2406803uau.78.1462308495077; Tue,
+	03 May 2016 13:48:15 -0700 (PDT)
+Received: by 10.31.234.67 with HTTP; Tue, 3 May 2016 13:48:15 -0700 (PDT)
+X-Originating-IP: [208.105.51.90]
+Date: Tue, 3 May 2016 16:48:15 -0400
+Message-ID: <CAB0M8MnXgkYsKYE9kmS4+OHL=YvJs+hQLNHXe+RsF0naR2X+tg@mail.gmail.com>
+Subject: [PATCH] Add gfxmenu theme option: boot_menu.reserve_space_for_n_items
+From: Nicholas Bishop <nbishop@neverware.com>
+To: grub-devel@gnu.org
+Content-Type: multipart/alternative; boundary=94eb2c092ab067457e0531f63a93
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2a00:1450:4010:c07::235
+X-Received-From: 2607:f8b0:4002:c05::22a
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -68,139 +56,157 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 03 May 2016 16:49:45 -0000
+X-List-Received-Date: Tue, 03 May 2016 20:48:54 -0000
 
-01.05.2016 15:32, Stefan Fritsch пишет:
-> This implements the crc32 check for the gzip format. Support for zlib's
-> adler checksum is not included, yet.
->     
+--94eb2c092ab067457e0531f63a93
+Content-Type: text/plain; charset=UTF-8
 
-That looks fine, but it is something for post 2.02. Ping if it gets forgot.
+This option removes a hardcoded value of three that prevented the
+boot_menu from being resized smaller than a certain height.
 
-> diff --git a/contrib/grub2/grub-core/io/gzio.c b/contrib/grub2/grub-core/io/gzio.c
-> index 0f2ea6b..432f0aa 100644
-> --- a/contrib/grub2/grub-core/io/gzio.c
-> +++ b/contrib/grub2/grub-core/io/gzio.c
-> @@ -43,6 +43,7 @@
->  #include <grub/dl.h>
->  #include <grub/deflate.h>
->  #include <grub/i18n.h>
-> +#include <grub/crypto.h>
->  
->  GRUB_MOD_LICENSE ("GPLv3+");
->  
-> @@ -94,6 +95,14 @@ struct grub_gzio
->    struct huft *tl;
->    /* The distance code table.  */
->    struct huft *td;
-> +  /* The checksum algorithm */
-> +  const gcry_md_spec_t *hdesc;
+The new option is called reserve_space_for_n_items and defaults to
+three, so themes that relied on the hardcoded value should continue to
+work unchanged.
+---
+ docs/grub.texi               |  5 +++++
+ grub-core/gfxmenu/gui_list.c | 14 +++++++++++++-
+ 2 files changed, 18 insertions(+), 1 deletion(-)
 
-Are different algorithms possible?
+diff --git a/docs/grub.texi b/docs/grub.texi
+index 82f6fa4..5143946 100644
+--- a/docs/grub.texi
++++ b/docs/grub.texi
+@@ -2285,6 +2285,11 @@ The following is a list of the components and the
+properties they support.
+       ``menu_w.png``, `menu_nw.png``, etc.)
+    @item item_pixmap_style
+       @tab The image file pattern for the item styled box.
++   @item reserve_space_for_n_items
++      @tab Limit the minimum size of the menu such that at least this
++      many items can be shown. The actual menu height may be taller if
++      the ``height`` property is set. Minimum value is zero. Default
++      is ``3``.
+    @item selected_item_pixmap_style
+       @tab The image file pattern for the selected item highlight styled
+box.
+    @item scrollbar
+diff --git a/grub-core/gfxmenu/gui_list.c b/grub-core/gfxmenu/gui_list.c
+index 01477cd..6e32d7e 100644
+--- a/grub-core/gfxmenu/gui_list.c
++++ b/grub-core/gfxmenu/gui_list.c
+@@ -53,6 +53,8 @@ struct grub_gui_list_impl
+   int selected_item_color_inherit;
+   grub_video_rgba_color_t selected_item_color;
 
-> +  /* The wanted checksum */
-> +  grub_uint32_t orig_checksum;
-> +  /* The uncompressed length */
-> +  grub_size_t orig_len;
-> +  /* Context for checksum calculation */
-> +  grub_uint8_t *hcontext;
->    /* The lookup bits for the literal/length code table. */
->    int bl;
->    /* The lookup bits for the distance code table.  */
-> @@ -180,7 +189,7 @@ test_gzip_header (grub_file_t file)
->      grub_uint8_t os_type;
->    } hdr;
->    grub_uint16_t extra_len;
-> -  grub_uint32_t orig_len;
-> +  grub_uint32_t crc32;
->    grub_gzio_t gzio = file->data;
->  
->    if (grub_file_tell (gzio->file) != 0)
-> @@ -215,12 +224,15 @@ test_gzip_header (grub_file_t file)
->  
->    /* FIXME: don't do this on not easily seekable files.  */
->    {
-> -    grub_file_seek (gzio->file, grub_file_size (gzio->file) - 4);
-> -    if (grub_file_read (gzio->file, &orig_len, 4) != 4)
-> +    grub_file_seek (gzio->file, grub_file_size (gzio->file) - 8);
-> +    if (grub_file_read (gzio->file, &crc32, 4) != 4)
-> +      return 0;
-> +    gzio->orig_checksum = grub_le_to_cpu32 (crc32);
-> +    if (grub_file_read (gzio->file, &gzio->orig_len, 4) != 4)
->        return 0;
->      /* FIXME: this does not handle files whose original size is over 4GB.
->         But how can we know the real original size?  */
-> -    file->size = grub_le_to_cpu32 (orig_len);
-> +    file->size = grub_le_to_cpu32 (gzio->orig_len);
->    }
->  
->    initialize_tables (gzio);
-> @@ -1095,7 +1107,23 @@ inflate_window (grub_gzio_t gzio)
->  
->    gzio->saved_offset += gzio->wp;
->  
-> -  /* XXX do CRC calculation here! */
-> +  if (gzio->hcontext)
-> +    {
-> +      gzio->hdesc->write (gzio->hcontext, gzio->slide, gzio->wp);
-> +
-> +      if (gzio->saved_offset == gzio->orig_len)
-> +	{
-> +	  grub_uint32_t csum;
-> +
-> +	  gzio->hdesc->final (gzio->hcontext);
-> +	  csum = *(grub_uint32_t *)gzio->hdesc->read (gzio->hcontext);
-> +	  csum = grub_be_to_cpu32 (csum);
-> +	  if (csum != gzio->orig_checksum)
-> +	    grub_error (GRUB_ERR_BAD_COMPRESSED_DATA,
-> +			"checksum mismatch %08x/%08x",
-> +			gzio->orig_checksum, csum);
-> +	}
-> +    }
->  }
->  
->  
-> @@ -1118,6 +1146,9 @@ initialize_tables (grub_gzio_t gzio)
->    huft_free (gzio->td);
->    gzio->tl = NULL;
->    gzio->td = NULL;
-> +
-> +  if (gzio->hcontext)
-> +    gzio->hdesc->init(gzio->hcontext);
->  }
->  
->  
-> @@ -1143,6 +1174,9 @@ grub_gzio_open (grub_file_t io, const char *name __attribute__ ((unused)))
->  
->    gzio->file = io;
->  
-> +  gzio->hdesc = GRUB_MD_CRC32;
-> +  gzio->hcontext = grub_malloc(gzio->hdesc->contextsize);
-> +
->    file->device = io->device;
->    file->data = gzio;
->    file->fs = &grub_gzio_fs;
-> @@ -1151,6 +1185,7 @@ grub_gzio_open (grub_file_t io, const char *name __attribute__ ((unused)))
->    if (! test_gzip_header (file))
->      {
->        grub_errno = GRUB_ERR_NONE;
-> +      grub_free (gzio->hcontext);
->        grub_free (gzio);
->        grub_free (file);
->        grub_file_seek (io, 0);
-> @@ -1287,6 +1322,7 @@ grub_gzio_close (grub_file_t file)
->    grub_file_close (gzio->file);
->    huft_free (gzio->tl);
->    huft_free (gzio->td);
-> +  grub_free (gzio->hcontext);
->    grub_free (gzio);
->  
->    /* No need to close the same device twice.  */
-> 
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
-> 
++  int reserve_space_for_n_items;
++
+   int draw_scrollbar;
+   int need_to_recreate_scrollbar;
+   char *scrollbar_frame_pattern;
+@@ -592,7 +594,7 @@ list_get_minimal_size (void *vself, unsigned *width,
+unsigned *height)
+       int boxpad = self->item_padding;
+       int item_vspace = self->item_spacing;
+       int item_height = self->item_height;
+-      int num_items = 3;
++      int num_items = self->reserve_space_for_n_items;
 
+       grub_gfxmenu_box_t box = self->menu_box;
+       int box_left_pad = box->get_left_pad (box);
+@@ -737,6 +739,14 @@ list_set_property (void *vself, const char *name,
+const char *value)
+     {
+       self->item_spacing = grub_strtol (value, 0, 10);
+     }
++  else if (grub_strcmp (name, "reserve_space_for_n_items") == 0)
++    {
++      self->reserve_space_for_n_items = grub_strtol (value, 0, 10);
++      if (self->reserve_space_for_n_items < 0)
++        {
++          self->reserve_space_for_n_items = 0;
++        }
++    }
+   else if (grub_strcmp (name, "visible") == 0)
+     {
+       self->visible = grub_strcmp (value, "false") != 0;
+@@ -914,6 +924,8 @@ grub_gui_list_new (void)
+   self->selected_item_color_inherit = 1;  /* Default to using the
+item_color.  */
+   self->selected_item_color = default_fg_color;
+
++  self->reserve_space_for_n_items = 3;
++
+   self->draw_scrollbar = 1;
+   self->need_to_recreate_scrollbar = 1;
+   self->scrollbar_frame = 0;
+-- 
+2.5.5
+
+--94eb2c092ab067457e0531f63a93
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><div>This option removes a hardcoded value of three that p=
+revented the</div><div>boot_menu from being resized smaller than a certain =
+height.</div><div><br></div><div>The new option is called reserve_space_for=
+_n_items and defaults to</div><div>three, so themes that relied on the hard=
+coded value should continue to</div><div>work unchanged.</div><div>---</div=
+><div>=C2=A0docs/grub.texi =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
+ | =C2=A05 +++++</div><div>=C2=A0grub-core/gfxmenu/gui_list.c | 14 ++++++++=
++++++-</div><div>=C2=A02 files changed, 18 insertions(+), 1 deletion(-)</di=
+v><div><br></div><div>diff --git a/docs/grub.texi b/docs/grub.texi</div><di=
+v>index 82f6fa4..5143946 100644</div><div>--- a/docs/grub.texi</div><div>++=
++ b/docs/grub.texi</div><div>@@ -2285,6 +2285,11 @@ The following is a list=
+ of the components and the properties they support.</div><div>=C2=A0 =C2=A0=
+ =C2=A0 =C2=A0``menu_w.png``, `menu_nw.png``, etc.)</div><div>=C2=A0 =C2=A0=
+ @item item_pixmap_style</div><div>=C2=A0 =C2=A0 =C2=A0 =C2=A0@tab The imag=
+e file pattern for the item styled box.</div><div>+ =C2=A0 @item reserve_sp=
+ace_for_n_items</div><div>+ =C2=A0 =C2=A0 =C2=A0@tab Limit the minimum size=
+ of the menu such that at least this</div><div>+ =C2=A0 =C2=A0 =C2=A0many i=
+tems can be shown. The actual menu height may be taller if</div><div>+ =C2=
+=A0 =C2=A0 =C2=A0the ``height`` property is set. Minimum value is zero. Def=
+ault</div><div>+ =C2=A0 =C2=A0 =C2=A0is ``3``.</div><div>=C2=A0 =C2=A0 @ite=
+m selected_item_pixmap_style</div><div>=C2=A0 =C2=A0 =C2=A0 =C2=A0@tab The =
+image file pattern for the selected item highlight styled box.</div><div>=
+=C2=A0 =C2=A0 @item scrollbar</div><div>diff --git a/grub-core/gfxmenu/gui_=
+list.c b/grub-core/gfxmenu/gui_list.c</div><div>index 01477cd..6e32d7e 1006=
+44</div><div>--- a/grub-core/gfxmenu/gui_list.c</div><div>+++ b/grub-core/g=
+fxmenu/gui_list.c</div><div>@@ -53,6 +53,8 @@ struct grub_gui_list_impl</di=
+v><div>=C2=A0 =C2=A0int selected_item_color_inherit;</div><div>=C2=A0 =C2=
+=A0grub_video_rgba_color_t selected_item_color;</div><div>=C2=A0</div><div>=
++ =C2=A0int reserve_space_for_n_items;</div><div>+</div><div>=C2=A0 =C2=A0i=
+nt draw_scrollbar;</div><div>=C2=A0 =C2=A0int need_to_recreate_scrollbar;</=
+div><div>=C2=A0 =C2=A0char *scrollbar_frame_pattern;</div><div>@@ -592,7 +5=
+94,7 @@ list_get_minimal_size (void *vself, unsigned *width, unsigned *heig=
+ht)</div><div>=C2=A0 =C2=A0 =C2=A0 =C2=A0int boxpad =3D self-&gt;item_paddi=
+ng;</div><div>=C2=A0 =C2=A0 =C2=A0 =C2=A0int item_vspace =3D self-&gt;item_=
+spacing;</div><div>=C2=A0 =C2=A0 =C2=A0 =C2=A0int item_height =3D self-&gt;=
+item_height;</div><div>- =C2=A0 =C2=A0 =C2=A0int num_items =3D 3;</div><div=
+>+ =C2=A0 =C2=A0 =C2=A0int num_items =3D self-&gt;reserve_space_for_n_items=
+;</div><div>=C2=A0</div><div>=C2=A0 =C2=A0 =C2=A0 =C2=A0grub_gfxmenu_box_t =
+box =3D self-&gt;menu_box;</div><div>=C2=A0 =C2=A0 =C2=A0 =C2=A0int box_lef=
+t_pad =3D box-&gt;get_left_pad (box);</div><div>@@ -737,6 +739,14 @@ list_s=
+et_property (void *vself, const char *name, const char *value)</div><div>=
+=C2=A0 =C2=A0 =C2=A0{</div><div>=C2=A0 =C2=A0 =C2=A0 =C2=A0self-&gt;item_sp=
+acing =3D grub_strtol (value, 0, 10);</div><div>=C2=A0 =C2=A0 =C2=A0}</div>=
+<div>+ =C2=A0else if (grub_strcmp (name, &quot;reserve_space_for_n_items&qu=
+ot;) =3D=3D 0)</div><div>+ =C2=A0 =C2=A0{</div><div>+ =C2=A0 =C2=A0 =C2=A0s=
+elf-&gt;reserve_space_for_n_items =3D grub_strtol (value, 0, 10);</div><div=
+>+ =C2=A0 =C2=A0 =C2=A0if (self-&gt;reserve_space_for_n_items &lt; 0)</div>=
+<div>+ =C2=A0 =C2=A0 =C2=A0 =C2=A0{</div><div>+ =C2=A0 =C2=A0 =C2=A0 =C2=A0=
+ =C2=A0self-&gt;reserve_space_for_n_items =3D 0;</div><div>+ =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0}</div><div>+ =C2=A0 =C2=A0}</div><div>=C2=A0 =C2=A0else if (g=
+rub_strcmp (name, &quot;visible&quot;) =3D=3D 0)</div><div>=C2=A0 =C2=A0 =
+=C2=A0{</div><div>=C2=A0 =C2=A0 =C2=A0 =C2=A0self-&gt;visible =3D grub_strc=
+mp (value, &quot;false&quot;) !=3D 0;</div><div>@@ -914,6 +924,8 @@ grub_gu=
+i_list_new (void)</div><div>=C2=A0 =C2=A0self-&gt;selected_item_color_inher=
+it =3D 1; =C2=A0/* Default to using the item_color. =C2=A0*/</div><div>=C2=
+=A0 =C2=A0self-&gt;selected_item_color =3D default_fg_color;</div><div>=C2=
+=A0</div><div>+ =C2=A0self-&gt;reserve_space_for_n_items =3D 3;</div><div>+=
+</div><div>=C2=A0 =C2=A0self-&gt;draw_scrollbar =3D 1;</div><div>=C2=A0 =C2=
+=A0self-&gt;need_to_recreate_scrollbar =3D 1;</div><div>=C2=A0 =C2=A0self-&=
+gt;scrollbar_frame =3D 0;</div><div>--=C2=A0</div><div>2.5.5</div><div><br>=
+</div></div>
+
+--94eb2c092ab067457e0531f63a93--
 
