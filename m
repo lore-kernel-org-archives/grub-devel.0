@@ -1,52 +1,34 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1az2pb-0004JT-AV
-	for mharc-grub-devel@gnu.org; Sat, 07 May 2016 10:03:43 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:55357)
+	id 1azGjH-0004io-Ls
+	for mharc-grub-devel@gnu.org; Sun, 08 May 2016 00:54:07 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:56296)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <amworsley@gmail.com>) id 1az2pY-0004Fv-EK
-	for grub-devel@gnu.org; Sat, 07 May 2016 10:03:41 -0400
+	(envelope-from <list@xenhideout.nl>) id 1azGjE-0004e5-58
+	for grub-devel@gnu.org; Sun, 08 May 2016 00:54:06 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <amworsley@gmail.com>) id 1az2pW-0007VR-Ey
-	for grub-devel@gnu.org; Sat, 07 May 2016 10:03:40 -0400
-Received: from mail-oi0-x241.google.com ([2607:f8b0:4003:c06::241]:33589)
+	(envelope-from <list@xenhideout.nl>) id 1azGj8-0005mk-UJ
+	for grub-devel@gnu.org; Sun, 08 May 2016 00:54:03 -0400
+Received: from smtpgw.dds.nl ([91.142.252.201]:19608 helo=smtp1.dds.nl)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <amworsley@gmail.com>) id 1az2pW-0007VL-78
-	for grub-devel@gnu.org; Sat, 07 May 2016 10:03:38 -0400
-Received: by mail-oi0-x241.google.com with SMTP id f63so21541444oig.0
-	for <grub-devel@gnu.org>; Sat, 07 May 2016 07:03:37 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:date:message-id:subject:from:to;
-	bh=/XOnptID7CqpVZ15tsBCATCNBNuU44qVmQAGAqNfCU8=;
-	b=STYaShocGeUwaQ8RuToKMwCk0Zhw5fpRbp7873IDsE8+xTMhPBUneKgJbHmPHyZArE
-	8B7zuLmiDdRW+WC5iNfAZEGk1DX2H0EBdSh6pHBAx6Lv1T5F8MgmtCVHpSoB9+eI5ulr
-	ffBoSGx0TDTC+7O3gKObJZjwmZCFJwmPLcNr/AfGQDkBRtvidpDTw5LeOJJFm+NkFi7a
-	IrKHGlqPMD9WUM9WdDNVqFdjN6rihLMrr0EMk4MDsY36kAlRsBTCV2VtBp6IVRsXQOXm
-	9eyzc/q1ivfsXQUN/gaiPwMDJe8MsiAScgude0kJouJJ6XP8DmwY2ZjOqBfJCKs//2wJ
-	DTeg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20130820;
-	h=x-gm-message-state:mime-version:date:message-id:subject:from:to;
-	bh=/XOnptID7CqpVZ15tsBCATCNBNuU44qVmQAGAqNfCU8=;
-	b=RWccn0JYOiprOPSyTljKKbITNKBkQLiemS3w5KkkX298tCvOYsv42CnNJVIWq/WFde
-	rI886GXPNgUpEHgcU6HTV8eds/loAv5UXsyw2BtRtDFcJLspTn4deO6DxbivdjjRFHtO
-	5WyuQWeGb27hM3ZYOqkM4WbXgghLLUtwBXemsIwXxeDK/GljORZ8GRDNfBQcg9N9jjbB
-	/kSnGPmly1p2raXEjfpF+zViyMLKGcexhJwACs1enKGCKHVPEWGkJ/EpIC0S2dWrFZr+
-	s2WNU490sXIHL5bJW8TXdXqRNA0/qXTfR3hKCLdja3v55T1XSl1wQd2HKABhKbe1Akw9
-	Lpcg==
-X-Gm-Message-State: AOPr4FUbzSgs8lJlboMWLOr7v5cK0fDjkBklN2WHyPn8ltIOq6CEoIrOzqvxRYeB1Ch/2rCq+igFffn6WYF5AA==
+	(envelope-from <list@xenhideout.nl>) id 1azGj8-0005m4-5h
+	for grub-devel@gnu.org; Sun, 08 May 2016 00:53:58 -0400
+Received: from webmail.dds.nl (app1.dds.nl [81.21.136.61])
+	by smtp1.dds.nl (Postfix) with ESMTP id ACA427FBF9
+	for <grub-devel@gnu.org>; Sun,  8 May 2016 06:53:52 +0200 (CEST)
 MIME-Version: 1.0
-X-Received: by 10.157.15.249 with SMTP id m54mr12420478otd.160.1462629817336; 
-	Sat, 07 May 2016 07:03:37 -0700 (PDT)
-Received: by 10.202.73.81 with HTTP; Sat, 7 May 2016 07:03:37 -0700 (PDT)
-Date: Sun, 8 May 2016 00:03:37 +1000
-Message-ID: <CA+Y=x3khah0D7_h=GU1C8uhuJ9rTsF0yzRWfWQzCPR6PoNfA6w@mail.gmail.com>
-Subject: [PATCH] Add a concise summary of grub-install to it's usage
-	information
-From: Andrew Worsley <amworsley@gmail.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary=001a1141dbceb3499b0532410ad8
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2607:f8b0:4003:c06::241
+Content-Type: multipart/mixed;
+ boundary="=_1adde9483f64f1cd786753f92bc5e89c"
+Date: Sun, 08 May 2016 06:53:52 +0200
+From: Dryden Personalis <list@xenhideout.nl>
+To: grub-devel@gnu.org
+Subject: [PATCH] Install to LVM PVs
+Message-ID: <baeaa6d800c3efa6c1557cae48caa0f2@dds.nl>
+X-Sender: list@xenhideout.nl
+User-Agent: Roundcube Webmail/1.1.5
+X-Virus-Scanned: clamav-milter 0.99.1 at smtp1
+X-Virus-Status: Clean
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic]
+X-Received-From: 91.142.252.201
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -58,182 +40,225 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 07 May 2016 14:03:42 -0000
+X-List-Received-Date: Sun, 08 May 2016 04:54:06 -0000
 
---001a1141dbceb3499b0532410ad8
-Content-Type: text/plain; charset=UTF-8
+--=_1adde9483f64f1cd786753f92bc5e89c
+Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=US-ASCII;
+ format=flowed
 
-Example patch grub-install - This is the sort of
-change I am proposing. I am not sure if this will survive gmail mangling
-but comments welcome as this is just a proposal for feed back.
+I updated this guy's patch to work with 2.02 beta 2, at least.
 
-Andrew
+I've just worked on the version that gets downloaded and unpacked on 
+Kubuntu / Ubuntu 16.04.
 
-This usage information will appear in it's generated man file and make it a
-lot more
-informative
----
- util/grub-install.c | 24 +++++++++++++++++++++---
- 1 file changed, 21 insertions(+), 3 deletions(-)
+One part of the patch didn't apply because apparently some tabs have 
+entered a file, namely grub-core/disk/lvm.c.
 
-diff --git a/util/grub-install.c b/util/grub-install.c
-index 6c89c2b..b7306ee 100644
---- a/util/grub-install.c
-+++ b/util/grub-install.c
-@@ -359,10 +359,28 @@ help_filter (int key, const char *text, void *input
-__attribute__ ((unused)))
-    install to.  */
- struct argp argp = {
-   options, argp_parser, N_("[OPTION] [INSTALL_DEVICE]"),
--  N_("Install GRUB on your drive.")"\v"
-+  N_("Install GRUB on the INSTALL_DEVICE drive."
-+  " Firstly it installs all modules and the generated boot menu script
-grub.cfg"
-+  " into the specified boot directory on INSTALL_DEVICE. When booting grub"
-+  " will read the grub.cfg script and load any modules it requests. These
-modules"
-+  " provide grub with extra functionalty such as graphics or the ability
-to read"
-+  " other filesystems on different devices. This allows grub to finally
-load the"
-+  " selected operating system. Secondly it will generate a core.img binary"
-+  " that can read the file system of the INSTALL_DEVICE and load"
-+  " files from it. This allows core.img to read and load the modules and
-scripts"
-+  " from /boot/grub. Then the grub-setup command is invoked to store
-core.img"
-+  " so that it is run by the system dependant boot process.")
-+
-+    "\v"
-   N_("INSTALL_DEVICE must be system device filename.\n"
--     "%s copies GRUB images into %s.  On some platforms, it"
--     " may also install GRUB into the boot sector."),
-+     "%s copies GRUB images into the boot directory %s.  On some
-platforms, it"
-+     " may also install GRUB into the boot sector. On legacy BIOS systems
-this"
-+     " is typically \"embedded\" in the 32K of blocks directly after the
-MBR"
-+     " or another dedicated partition. On EFI systems this may be a
-dedicated"
-+     " FAT partition or HFS+ partition for MAC based systems."
-+     " "
-+     " For more details run \"info grub Installation\""
-+     ),
-   NULL, help_filter, NULL
- };
+Another part didn't apply because code had been refactored from 
+grub-setup.c to setup.c.
 
--- 
-2.1.4
+I've only compiled with these extra packages:
 
---001a1141dbceb3499b0532410ad8
-Content-Type: text/html; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+- bison
+- flex
+- libdevmapper-dev
 
-<div dir=3D"ltr"><div class=3D"gmail_default" style=3D"font-family:&#39;cou=
-rier new&#39;,monospace;font-size:small">Example patch grub-install - This =
-is the sort of</div><div class=3D"gmail_default" style=3D"font-family:&#39;=
-courier new&#39;,monospace;font-size:small">change I am proposing. I am not=
- sure if this will survive gmail mangling but comments welcome as this is j=
-ust a proposal for feed back.</div><div class=3D"gmail_default" style=3D"fo=
-nt-family:&#39;courier new&#39;,monospace;font-size:small"><br></div><div c=
-lass=3D"gmail_default" style=3D"font-family:&#39;courier new&#39;,monospace=
-;font-size:small">Andrew=C2=A0</div><div class=3D"gmail_default" style=3D"f=
-ont-family:&#39;courier new&#39;,monospace;font-size:small"><br></div><div =
-class=3D"gmail_default" style=3D""><div class=3D"gmail_default" style=3D"">=
-<font face=3D"courier new, monospace">This usage information will appear in=
- it&#39;s generated man file and make it a lot more</font></div><div class=
-=3D"gmail_default" style=3D""><font face=3D"courier new, monospace">informa=
-tive</font></div><div class=3D"gmail_default" style=3D""><font face=3D"cour=
-ier new, monospace">---</font></div><div class=3D"gmail_default" style=3D""=
-><font face=3D"courier new, monospace">=C2=A0util/grub-install.c | 24 +++++=
-++++++++++++++++---</font></div><div class=3D"gmail_default" style=3D""><fo=
-nt face=3D"courier new, monospace">=C2=A01 file changed, 21 insertions(+), =
-3 deletions(-)</font></div><div class=3D"gmail_default" style=3D""><font fa=
-ce=3D"courier new, monospace"><br></font></div><div class=3D"gmail_default"=
- style=3D""><font face=3D"courier new, monospace">diff --git a/util/grub-in=
-stall.c b/util/grub-install.c</font></div><div class=3D"gmail_default" styl=
-e=3D""><font face=3D"courier new, monospace">index 6c89c2b..b7306ee 100644<=
-/font></div><div class=3D"gmail_default" style=3D""><font face=3D"courier n=
-ew, monospace">--- a/util/grub-install.c</font></div><div class=3D"gmail_de=
-fault" style=3D""><font face=3D"courier new, monospace">+++ b/util/grub-ins=
-tall.c</font></div><div class=3D"gmail_default" style=3D""><font face=3D"co=
-urier new, monospace">@@ -359,10 +359,28 @@ help_filter (int key, const cha=
-r *text, void *input __attribute__ ((unused)))</font></div><div class=3D"gm=
-ail_default" style=3D""><font face=3D"courier new, monospace">=C2=A0 =C2=A0=
- install to. =C2=A0*/</font></div><div class=3D"gmail_default" style=3D""><=
-font face=3D"courier new, monospace">=C2=A0struct argp argp =3D {</font></d=
-iv><div class=3D"gmail_default" style=3D""><font face=3D"courier new, monos=
-pace">=C2=A0 =C2=A0options, argp_parser, N_(&quot;[OPTION] [INSTALL_DEVICE]=
-&quot;),</font></div><div class=3D"gmail_default" style=3D""><font face=3D"=
-courier new, monospace">- =C2=A0N_(&quot;Install GRUB on your drive.&quot;)=
-&quot;\v&quot;</font></div><div class=3D"gmail_default" style=3D""><font fa=
-ce=3D"courier new, monospace">+ =C2=A0N_(&quot;Install GRUB on the INSTALL_=
-DEVICE drive.&quot;</font></div><div class=3D"gmail_default" style=3D""><fo=
-nt face=3D"courier new, monospace">+ =C2=A0&quot; Firstly it installs all m=
-odules and the generated boot menu script grub.cfg&quot;</font></div><div c=
-lass=3D"gmail_default" style=3D""><font face=3D"courier new, monospace">+ =
-=C2=A0&quot; into the specified boot directory on INSTALL_DEVICE. When boot=
-ing grub&quot;</font></div><div class=3D"gmail_default" style=3D""><font fa=
-ce=3D"courier new, monospace">+ =C2=A0&quot; will read the grub.cfg script =
-and load any modules it requests. These modules&quot;</font></div><div clas=
-s=3D"gmail_default" style=3D""><font face=3D"courier new, monospace">+ =C2=
-=A0&quot; provide grub with extra functionalty such as graphics or the abil=
-ity to read&quot;</font></div><div class=3D"gmail_default" style=3D""><font=
- face=3D"courier new, monospace">+ =C2=A0&quot; other filesystems on differ=
-ent devices. This allows grub to finally load the&quot;</font></div><div cl=
-ass=3D"gmail_default" style=3D""><font face=3D"courier new, monospace">+ =
-=C2=A0&quot; selected operating system. Secondly it will generate a core.im=
-g binary&quot;</font></div><div class=3D"gmail_default" style=3D""><font fa=
-ce=3D"courier new, monospace">+ =C2=A0&quot; that can read the file system =
-of the INSTALL_DEVICE and load&quot;</font></div><div class=3D"gmail_defaul=
-t" style=3D""><font face=3D"courier new, monospace">+ =C2=A0&quot; files fr=
-om it. This allows core.img to read and load the modules and scripts&quot;<=
-/font></div><div class=3D"gmail_default" style=3D""><font face=3D"courier n=
-ew, monospace">+ =C2=A0&quot; from /boot/grub. Then the grub-setup command =
-is invoked to store core.img&quot;</font></div><div class=3D"gmail_default"=
- style=3D""><font face=3D"courier new, monospace">+ =C2=A0&quot; so that it=
- is run by the system dependant boot process.&quot;)</font></div><div class=
-=3D"gmail_default" style=3D""><font face=3D"courier new, monospace">+</font=
-></div><div class=3D"gmail_default" style=3D""><font face=3D"courier new, m=
-onospace">+ =C2=A0 =C2=A0&quot;\v&quot;</font></div><div class=3D"gmail_def=
-ault" style=3D""><font face=3D"courier new, monospace">=C2=A0 =C2=A0N_(&quo=
-t;INSTALL_DEVICE must be system device filename.\n&quot;</font></div><div c=
-lass=3D"gmail_default" style=3D""><font face=3D"courier new, monospace">- =
-=C2=A0 =C2=A0 &quot;%s copies GRUB images into %s.=C2=A0 On some platforms,=
- it&quot;</font></div><div class=3D"gmail_default" style=3D""><font face=3D=
-"courier new, monospace">- =C2=A0 =C2=A0 &quot; may also install GRUB into =
-the boot sector.&quot;),=C2=A0</font></div><div class=3D"gmail_default" sty=
-le=3D""><font face=3D"courier new, monospace">+ =C2=A0 =C2=A0 &quot;%s copi=
-es GRUB images into the boot directory %s.=C2=A0 On some platforms, it&quot=
-;</font></div><div class=3D"gmail_default" style=3D""><font face=3D"courier=
- new, monospace">+ =C2=A0 =C2=A0 &quot; may also install GRUB into the boot=
- sector. On legacy BIOS systems this&quot;</font></div><div class=3D"gmail_=
-default" style=3D""><font face=3D"courier new, monospace">+ =C2=A0 =C2=A0 &=
-quot; is typically \&quot;embedded\&quot; in the 32K of blocks directly aft=
-er the MBR&quot;</font></div><div class=3D"gmail_default" style=3D""><font =
-face=3D"courier new, monospace">+ =C2=A0 =C2=A0 &quot; or another dedicated=
- partition. On EFI systems this may be a dedicated&quot;</font></div><div c=
-lass=3D"gmail_default" style=3D""><font face=3D"courier new, monospace">+ =
-=C2=A0 =C2=A0 &quot; FAT partition or HFS+ partition for MAC based systems.=
-&quot;</font></div><div class=3D"gmail_default" style=3D""><font face=3D"co=
-urier new, monospace">+ =C2=A0 =C2=A0 &quot; &quot;</font></div><div class=
-=3D"gmail_default" style=3D""><font face=3D"courier new, monospace">+ =C2=
-=A0 =C2=A0 &quot; For more details run \&quot;info grub Installation\&quot;=
-&quot;</font></div><div class=3D"gmail_default" style=3D""><font face=3D"co=
-urier new, monospace">+ =C2=A0 =C2=A0 ),</font></div><div class=3D"gmail_de=
-fault" style=3D""><font face=3D"courier new, monospace">=C2=A0 =C2=A0NULL, =
-help_filter, NULL</font></div><div class=3D"gmail_default" style=3D""><font=
- face=3D"courier new, monospace">=C2=A0};</font></div><div class=3D"gmail_d=
-efault" style=3D""><font face=3D"courier new, monospace">=C2=A0</font></div=
-><div class=3D"gmail_default" style=3D""><font face=3D"courier new, monospa=
-ce">--=C2=A0</font></div><div class=3D"gmail_default" style=3D""><font face=
-=3D"courier new, monospace">2.1.4</font></div><div style=3D"font-family:&#3=
-9;courier new&#39;,monospace;font-size:small"><br></div></div><div class=3D=
-"gmail_extra"><div class=3D"gmail_quote"><blockquote class=3D"gmail_quote" =
-style=3D"margin:0px 0px 0px 0.8ex;border-left-width:1px;border-left-style:s=
-olid;border-left-color:rgb(204,204,204);padding-left:1ex">
-</blockquote></div><br></div></div>
+and automake was also required. I've had to symlink the 1.15 executables 
+to 1.14.
 
---001a1141dbceb3499b0532410ad8--
+
+I'm not sure why the patch never made it into mainline grub, but back 
+then (2013) the argument was that it was doing something to an area that 
+was not meant for that.
+
+However LVM contains the --bootloaderareasize flag that seems to be 
+meant for this, and if you put it to 2048 sectors (or 1M) it ought to 
+work cq. just works.
+
+ie. pvcreate --bootloaderareasize 2048s /dev/sda, followed by, 
+grub-install /dev/sda, will just work and result in a bootable system 
+from that harddisk.
+
+I don't know if I can attach here, and I don't know what will happen 
+with tabs if I inline it.
+
+So I will attach first.
+
+Regards.
+
+
+ps. I did not test booting from the harddisk to a system on the 
+harddisk, but it boots a system on another device just fine, so I see no 
+reason why it wouldn't work.
+
+reference: 
+https://lists.gnu.org/archive/html/grub-devel/2013-09/msg00113.html
+--=_1adde9483f64f1cd786753f92bc5e89c
+Content-Transfer-Encoding: base64
+Content-Type: text/x-diff;
+ name=grub-install-to-partitionless-lvm-pv_2.02~beta2.patch
+Content-Disposition: attachment;
+ filename=grub-install-to-partitionless-lvm-pv_2.02~beta2.patch;
+ size=8957
+
+PT09IG1vZGlmaWVkIGZpbGUgJ2dydWItY29yZS9kaXNrL2x2bS5jJwotLS0gZ3J1Yi1jb3JlL2Rp
+c2svbHZtLmMgICAgICAgIDIwMTItMDYtMjUgMTU6NTI6MjAgKzAwMDAKKysrIGdydWItY29yZS9k
+aXNrL2x2bS5jICAgICAgICAyMDEzLTA5LTI1IDExOjAzOjIxICswMDAwCkBAIC05NSw2ICs5NSwz
+OCBAQAogICAgIH0KIH0KIAorc3RhdGljIHN0cnVjdCBncnViX2x2bV9wdl9oZWFkZXIgKgorZ3J1
+Yl9sdm1fZ2V0X3B2aChncnViX2Rpc2tfdCBkaXNrLCBjaGFyIGJ1ZltzdGF0aWMgR1JVQl9MVk1f
+TEFCRUxfU0laRV0pCit7CisgIHN0cnVjdCBncnViX2x2bV9sYWJlbF9oZWFkZXIgKmxoID0gKHN0
+cnVjdCBncnViX2x2bV9sYWJlbF9oZWFkZXIgKikgYnVmOworICB1bnNpZ25lZCBpbnQgaTsKKwor
+ICAvKiBTZWFyY2ggZm9yIGxhYmVsLiAqLworICBmb3IgKGkgPSAwOyBpIDwgR1JVQl9MVk1fTEFC
+RUxfU0NBTl9TRUNUT1JTOyBpKyspCisgICAgeworICAgICAgaWYgKGdydWJfZGlza19yZWFkIChk
+aXNrLCBpLCAwLCBHUlVCX0xWTV9MQUJFTF9TSVpFLCBidWYpKQorICAgICAgICByZXR1cm4gTlVM
+TDsKKworICAgICAgaWYgKCghIGdydWJfc3RybmNtcCAoKGNoYXIgKilsaC0+aWQsIEdSVUJfTFZN
+X0xBQkVMX0lELAorICAgICAgICAgICAgICAgICAgICAgICAgICBzaXplb2YgKGxoLT5pZCkpKQor
+ICAgICAgICAgJiYgKCEgZ3J1Yl9zdHJuY21wICgoY2hhciAqKWxoLT50eXBlLCBHUlVCX0xWTV9M
+Vk0yX0xBQkVMLAorICAgICAgICAgICAgICAgICAgICAgICAgICAgICBzaXplb2YgKGxoLT50eXBl
+KSkpKQorICAgICAgIGJyZWFrOworICAgIH0KKworICAvKiBSZXR1cm4gaWYgd2UgZGlkbid0IGZp
+bmQgYSBsYWJlbC4gKi8KKyAgaWYgKGkgPT0gR1JVQl9MVk1fTEFCRUxfU0NBTl9TRUNUT1JTKQor
+ICAgIHsKKyNpZmRlZiBHUlVCX1VUSUwKKyAgICAgIGdydWJfdXRpbF9pbmZvICgibm8gTFZNIHNp
+Z25hdHVyZSBmb3VuZCIpOworI2VuZGlmCisgICAgICByZXR1cm4gTlVMTDsKKyAgICB9CisKKyAg
+cmV0dXJuIChzdHJ1Y3QgZ3J1Yl9sdm1fcHZfaGVhZGVyICopIChidWYgKyBncnViX2xlX3RvX2Nw
+dTMyKGxoLT5vZmZzZXRfeGwpKTsKK30KKworCiBzdGF0aWMgc3RydWN0IGdydWJfZGlza2ZpbHRl
+cl92ZyAqIAogZ3J1Yl9sdm1fZGV0ZWN0IChncnViX2Rpc2tfdCBkaXNrLAogICAgICAgICAgICAg
+ICAgIHN0cnVjdCBncnViX2Rpc2tmaWx0ZXJfcHZfaWQgKmlkLApAQCAtMTAyLDExICsxMzQsMTAg
+QEAKIHsKICAgZ3J1Yl9lcnJfdCBlcnI7CiAgIGdydWJfdWludDY0X3QgbWRhX29mZnNldCwgbWRh
+X3NpemU7Ci0gIGNoYXIgYnVmW0dSVUJfTFZNX0xBQkVMX1NJWkVdOwogICBjaGFyIHZnX2lkW0dS
+VUJfTFZNX0lEX1NUUkxFTisxXTsKICAgY2hhciBwdl9pZFtHUlVCX0xWTV9JRF9TVFJMRU4rMV07
+CisgIGNoYXIgYnVmW0dSVUJfTFZNX0xBQkVMX1NJWkVdOwogICBjaGFyICptZXRhZGF0YWJ1Ziwg
+KnAsICpxLCAqdmduYW1lOwotICBzdHJ1Y3QgZ3J1Yl9sdm1fbGFiZWxfaGVhZGVyICpsaCA9IChz
+dHJ1Y3QgZ3J1Yl9sdm1fbGFiZWxfaGVhZGVyICopIGJ1ZjsKICAgc3RydWN0IGdydWJfbHZtX3B2
+X2hlYWRlciAqcHZoOwogICBzdHJ1Y3QgZ3J1Yl9sdm1fZGlza19sb2NuICpkbG9jbjsKICAgc3Ry
+dWN0IGdydWJfbHZtX21kYV9oZWFkZXIgKm1kYWg7CkBAIC0xMTUsMzAgKzE0Niw5IEBACiAgIHN0
+cnVjdCBncnViX2Rpc2tmaWx0ZXJfdmcgKnZnOwogICBzdHJ1Y3QgZ3J1Yl9kaXNrZmlsdGVyX3B2
+ICpwdjsKIAotICAvKiBTZWFyY2ggZm9yIGxhYmVsLiAqLwotICBmb3IgKGkgPSAwOyBpIDwgR1JV
+Ql9MVk1fTEFCRUxfU0NBTl9TRUNUT1JTOyBpKyspCi0gICAgewotICAgICAgZXJyID0gZ3J1Yl9k
+aXNrX3JlYWQgKGRpc2ssIGksIDAsIHNpemVvZihidWYpLCBidWYpOwotICAgICAgaWYgKGVycikK
+LQlnb3RvIGZhaWw7Ci0KLSAgICAgIGlmICgoISBncnViX3N0cm5jbXAgKChjaGFyICopbGgtPmlk
+LCBHUlVCX0xWTV9MQUJFTF9JRCwKLQkJCSAgIHNpemVvZiAobGgtPmlkKSkpCi0JICAmJiAoISBn
+cnViX3N0cm5jbXAgKChjaGFyICopbGgtPnR5cGUsIEdSVUJfTFZNX0xWTTJfTEFCRUwsCi0JCQkg
+ICAgICBzaXplb2YgKGxoLT50eXBlKSkpKQotCWJyZWFrOwotICAgIH0KLQotICAvKiBSZXR1cm4g
+aWYgd2UgZGlkbid0IGZpbmQgYSBsYWJlbC4gKi8KLSAgaWYgKGkgPT0gR1JVQl9MVk1fTEFCRUxf
+U0NBTl9TRUNUT1JTKQotICAgIHsKLSNpZmRlZiBHUlVCX1VUSUwKLSAgICAgIGdydWJfdXRpbF9p
+bmZvICgibm8gTFZNIHNpZ25hdHVyZSBmb3VuZCIpOwotI2VuZGlmCi0gICAgICBnb3RvIGZhaWw7
+Ci0gICAgfQotCi0gIHB2aCA9IChzdHJ1Y3QgZ3J1Yl9sdm1fcHZfaGVhZGVyICopIChidWYgKyBn
+cnViX2xlX3RvX2NwdTMyKGxoLT5vZmZzZXRfeGwpKTsKKyAgcHZoID0gZ3J1Yl9sdm1fZ2V0X3B2
+aChkaXNrLCBidWYpOworICBpZiAoISBwdmgpCisgICAgZ290byBmYWlsOwogCiAgIGZvciAoaSA9
+IDAsIGogPSAwOyBpIDwgR1JVQl9MVk1fSURfTEVOOyBpKyspCiAgICAgewpAQCAtMTUxLDcgKzE2
+MSw3IEBACiAgIGRsb2NuID0gcHZoLT5kaXNrX2FyZWFzX3hsOwogCiAgIGRsb2NuKys7Ci0gIC8q
+IElzIGl0IHBvc3NpYmxlIHRvIGhhdmUgbXVsdGlwbGUgZGF0YS9tZXRhZGF0YSBhcmVhcz8gSSBo
+YXZlbid0CisgIC8qIElzIGl0IHBvc3NpYmxlIHRvIGhhdmUgbXVsdGlwbGUgZGF0YSBhcmVhcz8g
+SSBoYXZlbid0CiAgICAgIHNlZW4gZGV2aWNlcyB0aGF0IGhhdmUgaXQuICovCiAgIGlmIChkbG9j
+bi0+b2Zmc2V0KQogICAgIHsKQEAgLTc0Niw2ICs3NTYsODggQEAKICAgcmV0dXJuIE5VTEw7CiB9
+CiAKKyNpZmRlZiBHUlVCX1VUSUwKK2ludAorZ3J1Yl91dGlsX2lzX2x2bShncnViX2Rpc2tfdCBk
+aXNrKQoreworICBzdHJ1Y3QgZ3J1Yl9kaXNrZmlsdGVyX3B2X2lkIGlkOworICBzdHJ1Y3QgZ3J1
+Yl9kaXNrZmlsdGVyX3ZnICp2ZzsKKyAgZ3J1Yl9kaXNrX2FkZHJfdCBzdGFydF9zZWN0b3I7Cisg
+IHZnID0gZ3J1Yl9sdm1fZGV0ZWN0KGRpc2ssICZpZCwgJnN0YXJ0X3NlY3Rvcik7CisgIGlmICgh
+IHZnKQorICAgIHJldHVybiAwOworICAvKiBkb24ndCBmcmVlIHRoZSB2ZywgaXQncyBoZWxkIGJ5
+IGdydWJfZGlza2ZpbHRlcl92Z19yZWdpc3RlciAqLworICBncnViX2ZyZWUoaWQudXVpZCk7Cisg
+IHJldHVybiAxOworfQorCitncnViX2Vycl90CitncnViX3V0aWxfbHZtX2VtYmVkIChzdHJ1Y3Qg
+Z3J1Yl9kaXNrICpkaXNrLCB1bnNpZ25lZCBpbnQgKm5zZWN0b3JzLAorICAgICAgICAgICAgICAg
+ICAgICB1bnNpZ25lZCBpbnQgbWF4X25zZWN0b3JzLAorICAgICAgICAgICAgICAgICAgICBncnVi
+X2VtYmVkX3R5cGVfdCBlbWJlZF90eXBlLAorICAgICAgICAgICAgICAgICAgICBncnViX2Rpc2tf
+YWRkcl90ICoqc2VjdG9ycykKK3sKKyAgY2hhciBidWZbR1JVQl9MVk1fTEFCRUxfU0laRV07Cisg
+IHN0cnVjdCBncnViX2x2bV9wdl9oZWFkZXIgKnB2aDsKKyAgc3RydWN0IGdydWJfbHZtX3B2X2hl
+YWRlcl9leHQgKnB2aF9leHQ7CisgIHN0cnVjdCBncnViX2Rpc2tmaWx0ZXJfcHYgKnB2ID0gTlVM
+TDsKKyAgc3RydWN0IGdydWJfZGlza2ZpbHRlcl92ZyAqdmcgPSBOVUxMOworICBzdHJ1Y3QgZ3J1
+Yl9sdm1fZGlza19sb2NuICpkbG9jbjsKKyAgZ3J1Yl91aW50NjRfdCBiYV9vZmZzZXQsIGJhX3Np
+emUsIGJhX3N0YXJ0X3NlY3RvcjsKKyAgdW5zaWduZWQgaW50IGk7CisKKyAgaWYgKGVtYmVkX3R5
+cGUgIT0gR1JVQl9FTUJFRF9QQ0JJT1MpCisgICAgcmV0dXJuIGdydWJfZXJyb3IgKEdSVUJfRVJS
+X05PVF9JTVBMRU1FTlRFRF9ZRVQsCisgICAgICAgICAgICAgICAgICAgICAgIkxWTSBjdXJlbnRs
+eSBzdXBwb3J0cyBvbmx5IFBDLUJJT1MgZW1iZWRkaW5nIik7CisgIGlmIChkaXNrLT5wYXJ0aXRp
+b24pCisgICAgcmV0dXJuIGdydWJfZXJyb3IgKEdSVUJfRVJSX0JVRywgImRpc2sgaXNuJ3QgTFZN
+Iik7CisgIHB2ID0gZ3J1Yl9kaXNrZmlsdGVyX2dldF9wdl9mcm9tX2Rpc2sgKGRpc2ssICZ2Zyk7
+CisgIGlmICghIHB2KQorICAgIHJldHVybiBncnViX2Vycm9yIChHUlVCX0VSUl9CVUcsICJkaXNr
+IGlzbid0IExWTSIpOworCisgIHB2aCA9IGdydWJfbHZtX2dldF9wdmgoZGlzaywgYnVmKTsKKyAg
+aWYgKCEgcHZoKQorICAgIHJldHVybiBncnViX2Vycm9yIChHUlVCX0VSUl9CVUcsICJkaXNrIGlz
+bid0IExWTSIpOworCisgIGRsb2NuID0gcHZoLT5kaXNrX2FyZWFzX3hsOworCisgIC8qIHNraXAg
+cGFzdCB0aGUgZGF0YSBhcmVhIGxpc3QgKi8KKyAgd2hpbGUgKGRsb2NuLT5vZmZzZXQpCisgICAg
+ZGxvY24rKzsKKyAgZGxvY24rKzsKKyAgLyogYW5kIHRoZSBtZXRhZGF0YSBhcmVhIGxpc3QgKi8K
+KyAgd2hpbGUgKGRsb2NuLT5vZmZzZXQpCisgICAgZGxvY24rKzsKKyAgZGxvY24rKzsKKworICBw
+dmhfZXh0ID0gKHN0cnVjdCBncnViX2x2bV9wdl9oZWFkZXJfZXh0KilkbG9jbjsKKyAgaWYgKCEg
+cHZoX2V4dC0+dmVyc2lvbl94bCkKKyAgICByZXR1cm4gZ3J1Yl9lcnJvciAoR1JVQl9FUlJfQlVH
+LCAiTFZNIFBWIGRvZXNuJ3QgaGF2ZSBhIGJvb3Rsb2FkZXIgYXJlYSIpOworCisgIGRsb2NuID0g
+cHZoX2V4dC0+ZGlza19hcmVhc194bDsKKyAgYmFfb2Zmc2V0ID0gZ3J1Yl9sZV90b19jcHU2NCAo
+ZGxvY24tPm9mZnNldCk7CisgIGJhX3NpemUgPSBncnViX2xlX3RvX2NwdTY0IChkbG9jbi0+c2l6
+ZSk7CisgIGlmICghIChiYV9vZmZzZXQgJiYgYmFfc2l6ZSkpCisgICAgcmV0dXJuIGdydWJfZXJy
+b3IgKEdSVUJfRVJSX0JVRywgIkxWTSBQViBkb2Vzbid0IGhhdmUgYSBib290bG9hZGVyIGFyZWEi
+KTsKKyAgLyogY291bGQgYmUgd29ya2VkIGFyb3VuZCB3aXRoIGV4dHJhIGFyaXRobWV0aWMgaWYg
+dGhpcyBhY3R1YWxseSBoYXBwZW5zICovCisgIGlmIChiYV9vZmZzZXQgJSBHUlVCX0RJU0tfU0VD
+VE9SX1NJWkUpCisgICAgcmV0dXJuIGdydWJfZXJyb3IgKAorICAgICAgR1JVQl9FUlJfQlVHLCAi
+TFZNIGJvb3Rsb2FkZXIgYXJlYSBpcyBpbXByb3Blcmx5IGFsaWduZWQiKTsKKyAgYmFfc3RhcnRf
+c2VjdG9yID0gYmFfb2Zmc2V0IC8gR1JVQl9ESVNLX1NFQ1RPUl9TSVpFOworCisgICpuc2VjdG9y
+cyA9IGJhX3NpemUgLyBHUlVCX0RJU0tfU0VDVE9SX1NJWkU7CisgIGlmICgqbnNlY3RvcnMgPiBt
+YXhfbnNlY3RvcnMpCisgICAgKm5zZWN0b3JzID0gbWF4X25zZWN0b3JzOworCisgICpzZWN0b3Jz
+ID0gZ3J1Yl9tYWxsb2MgKCpuc2VjdG9ycyAqIHNpemVvZiAoKipzZWN0b3JzKSk7CisgIGlmICgh
+KnNlY3RvcnMpCisgICAgcmV0dXJuIGdydWJfZXJybm87CisgIGZvciAoaSA9IDA7IGkgPCAqbnNl
+Y3RvcnM7IGkrKykKKyAgICAoKnNlY3RvcnMpW2ldID0gYmFfc3RhcnRfc2VjdG9yICsgaTsKKwor
+ICByZXR1cm4gR1JVQl9FUlJfTk9ORTsKK30KKyNlbmRpZgogDAogCiBzdGF0aWMgc3RydWN0IGdy
+dWJfZGlza2ZpbHRlciBncnViX2x2bV9kZXYgPSB7Cgo9PT0gbW9kaWZpZWQgZmlsZSAnaW5jbHVk
+ZS9ncnViL2Rpc2tmaWx0ZXIuaCcKLS0tIGluY2x1ZGUvZ3J1Yi9kaXNrZmlsdGVyLmggICAyMDEy
+LTA2LTI1IDE1OjM2OjUwICswMDAwCisrKyBpbmNsdWRlL2dydWIvZGlza2ZpbHRlci5oICAgMjAx
+My0wOS0yNSAwODo1OTowNSArMDAwMApAQCAtNzUsNiArNzUsOSBAQAogI2lmZGVmIEdSVUJfVVRJ
+TAogICBjaGFyICoqcGFydG1hcHM7CiAjZW5kaWYKKyAgLyogT3B0aW9uYWwgYm9vdGxvYWRlciBl
+bWJlZGRpbmcgYXJlYSAqLworICBncnViX3VpbnQ2NF90IGJhX29mZnNldDsKKyAgZ3J1Yl91aW50
+NjRfdCBiYV9zaXplOwogfTsKIAogc3RydWN0IGdydWJfZGlza2ZpbHRlcl9sdiB7Cgo9PT0gbW9k
+aWZpZWQgZmlsZSAnaW5jbHVkZS9ncnViL2VtdS9ob3N0ZGlzay5oJwotLS0gaW5jbHVkZS9ncnVi
+L2VtdS9ob3N0ZGlzay5oIDIwMTMtMDgtMjIgMTQ6NTA6MTIgKzAwMDAKKysrIGluY2x1ZGUvZ3J1
+Yi9lbXUvaG9zdGRpc2suaCAyMDEzLTA5LTI1IDA3OjU5OjA2ICswMDAwCkBAIC00NCw5ICs0NCwx
+NiBAQAogY2hhciAqCiBncnViX3V0aWxfZ2V0X2xkbSAoZ3J1Yl9kaXNrX3QgZGlzaywgZ3J1Yl9k
+aXNrX2FkZHJfdCBzdGFydCk7CiBpbnQKK2dydWJfdXRpbF9pc19sdm0gKGdydWJfZGlza190IGRp
+c2spOworaW50CiBncnViX3V0aWxfaXNfbGRtIChncnViX2Rpc2tfdCBkaXNrKTsKICNpZmRlZiBH
+UlVCX1VUSUwKIGdydWJfZXJyX3QKK2dydWJfdXRpbF9sdm1fZW1iZWQgKHN0cnVjdCBncnViX2Rp
+c2sgKmRpc2ssIHVuc2lnbmVkIGludCAqbnNlY3RvcnMsCisgICAgICAgICAgICAgICAgICAgIHVu
+c2lnbmVkIGludCBtYXhfbnNlY3RvcnMsCisgICAgICAgICAgICAgICAgICAgIGdydWJfZW1iZWRf
+dHlwZV90IGVtYmVkX3R5cGUsCisgICAgICAgICAgICAgICAgICAgIGdydWJfZGlza19hZGRyX3Qg
+KipzZWN0b3JzKTsKK2dydWJfZXJyX3QKIGdydWJfdXRpbF9sZG1fZW1iZWQgKHN0cnVjdCBncnVi
+X2Rpc2sgKmRpc2ssIHVuc2lnbmVkIGludCAqbnNlY3RvcnMsCiAgICAgICAgICAgICAgICAgICAg
+IHVuc2lnbmVkIGludCBtYXhfbnNlY3RvcnMsCiAgICAgICAgICAgICAgICAgICAgIGdydWJfZW1i
+ZWRfdHlwZV90IGVtYmVkX3R5cGUsCgo9PT0gbW9kaWZpZWQgZmlsZSAnaW5jbHVkZS9ncnViL2x2
+bS5oJwotLS0gaW5jbHVkZS9ncnViL2x2bS5oICAyMDEyLTAxLTI5IDEzOjI4OjAxICswMDAwCisr
+KyBpbmNsdWRlL2dydWIvbHZtLmggIDIwMTMtMDktMjUgMDg6MzI6MzEgKzAwMDAKQEAgLTYyLDYg
+KzYyLDEzIEBACiAgIHN0cnVjdCBncnViX2x2bV9kaXNrX2xvY24gZGlza19hcmVhc194bFswXTsg
+IC8qIFR3byBsaXN0cyAqLwogfSBfX2F0dHJpYnV0ZV9fICgocGFja2VkKSk7CiAKK3N0cnVjdCBn
+cnViX2x2bV9wdl9oZWFkZXJfZXh0IHsKKyAgZ3J1Yl91aW50MzJfdCB2ZXJzaW9uX3hsOworICBn
+cnViX3VpbnQzMl90IGZsYWdzX3hsOworICAvKiBOVUxMLXRlcm1pbmF0ZWQgbGlzdCBvZiBib290
+bG9hZGVyIGVtYmVkZGluZyBhcmVhcyAqLworICBzdHJ1Y3QgZ3J1Yl9sdm1fZGlza19sb2NuIGRp
+c2tfYXJlYXNfeGxbMF07Cit9IF9fYXR0cmlidXRlX18gKChwYWNrZWQpKTsKKwogI2RlZmluZSBH
+UlVCX0xWTV9GTVRUX01BR0lDICJcMDQwXDExNFwxMjZcMTE1XDA2MlwwNDBcMTcwXDEzM1wwNjVc
+MTAxXDA0NVwxNjJcMDYwXDExNlwwNTJcMDc2IgogI2RlZmluZSBHUlVCX0xWTV9GTVRUX1ZFUlNJ
+T04gMQogI2RlZmluZSBHUlVCX0xWTV9NREFfSEVBREVSX1NJWkUgNTEyCgo9PT0gbW9kaWZpZWQg
+ZmlsZSAndXRpbC9zZXR1cC5jJwotLS0gdXRpbC9zZXR1cC5jCTIwMTYtMDUtMDggMDE6MDA6MDAu
+MDAwMDAwMDAwICswMjAwCisrKyB1dGlsL3NldHVwLmMJMjAxNi0wNS0wOCAwMjowMDowMC4wMDAw
+MDAwMDAgKzAyMDAKQEAgLTM5MCw3ICszOTAsNyBAQAogICAgICAgLmNvbnRhaW5lciA9IGRlc3Rf
+ZGV2LT5kaXNrLT5wYXJ0aXRpb24sCiAgICAgICAubXVsdGlwbGVfcGFydG1hcHMgPSAwCiAgICAg
+fTsKLSAgICBpbnQgaXNfbGRtOworICAgIGludCBpc19sZG0sIGlzX2x2bTsKICAgICBncnViX2Vy
+cl90IGVycjsKICAgICBncnViX2Rpc2tfYWRkcl90ICpzZWN0b3JzOwogICAgIGludCBpOwpAQCAt
+NDIzLDggKzQyMyw5IEBACiAgICAgICBncnViX2Vycm5vID0gR1JVQl9FUlJfTk9ORTsKIAogICAg
+IGlzX2xkbSA9IGdydWJfdXRpbF9pc19sZG0gKGRlc3RfZGV2LT5kaXNrKTsKKyAgICBpc19sdm0g
+PSBncnViX3V0aWxfaXNfbHZtIChkZXN0X2Rldi0+ZGlzayk7CiAKLSAgICBpZiAoZnNfcHJvYmUp
+CisgICAgaWYgKCFpc19sdm0gJiYgZnNfcHJvYmUpCiAgICAgICB7CiAJaWYgKCFmcyAmJiAhY3R4
+LmRlc3RfcGFydG1hcCkKIAkgIGdydWJfdXRpbF9lcnJvciAoXygidW5hYmxlIHRvIGlkZW50aWZ5
+IGEgZmlsZXN5c3RlbSBpbiAlczsgc2FmZXR5IGNoZWNrIGNhbid0IGJlIHBlcmZvcm1lZCIpLApA
+QCAtNDYyLDcgKzQ2Myw3IEBACiAKICAgICAgIH0KIAotICAgIGlmICghIGN0eC5kZXN0X3BhcnRt
+YXAgJiYgISBmcyAmJiAhaXNfbGRtKQorICAgIGlmICghIGN0eC5kZXN0X3BhcnRtYXAgJiYgISBm
+cyAmJiAhaXNfbGRtICYmICFpc19sdm0pCiAgICAgICB7CiAJZ3J1Yl91dGlsX3dhcm4gKCIlcyIs
+IF8oIkF0dGVtcHRpbmcgdG8gaW5zdGFsbCBHUlVCIHRvIGEgcGFydGl0aW9ubGVzcyBkaXNrIG9y
+IHRvIGEgcGFydGl0aW9uLiAgVGhpcyBpcyBhIEJBRCBpZGVhLiIpKTsKIAlnb3RvIHVuYWJsZV90
+b19lbWJlZDsKQEAgLTQ5OSw3ICs1MDAsMTAgQEAKICAgICAgIG1heHNlYyA9ICgoMHg3ODAwMCAt
+IEdSVUJfS0VSTkVMX0kzODZfUENfTElOS19BRERSKQogCQk+PiBHUlVCX0RJU0tfU0VDVE9SX0JJ
+VFMpOwogCi0gICAgaWYgKGlzX2xkbSkKKyAgICBpZiAoaXNfbHZtKQorICAgICAgZXJyID0gZ3J1
+Yl91dGlsX2x2bV9lbWJlZCAoZGVzdF9kZXYtPmRpc2ssICZuc2VjLCBtYXhzZWMsCisgICAgICAg
+ICAgICAgICAgICAgICAgICAgICAgICAgIEdSVUJfRU1CRURfUENCSU9TLCAmc2VjdG9ycyk7Cisg
+ICAgZWxzZSBpZiAoaXNfbGRtKQogICAgICAgZXJyID0gZ3J1Yl91dGlsX2xkbV9lbWJlZCAoZGVz
+dF9kZXYtPmRpc2ssICZuc2VjLCBtYXhzZWMsCiAJCQkJIEdSVUJfRU1CRURfUENCSU9TLCAmc2Vj
+dG9ycyk7CiAgICAgZWxzZSBpZiAoY3R4LmRlc3RfcGFydG1hcCkKQEAgLTYwMiw3ICs2MDYsNyBA
+QAogCiAgIGlmIChkZXN0X2Rldi0+ZGlzay0+ZGV2LT5pZCAhPSByb290X2Rldi0+ZGlzay0+ZGV2
+LT5pZCkKICAgICBncnViX3V0aWxfZXJyb3IgKCIlcyIsIF8oImVtYmVkZGluZyBpcyBub3QgcG9z
+c2libGUsIGJ1dCB0aGlzIGlzIHJlcXVpcmVkIGZvciAiCi0JCQkgICAgICJSQUlEIGFuZCBMVk0g
+aW5zdGFsbCIpKTsKKwkJCSAgICAgIlJBSUQgaW5zdGFsbCIpKTsKIAogICB7CiAgICAgZ3J1Yl9m
+c190IGZzOwo=
+--=_1adde9483f64f1cd786753f92bc5e89c--
 
