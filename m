@@ -1,34 +1,63 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1azGjH-0004io-Ls
-	for mharc-grub-devel@gnu.org; Sun, 08 May 2016 00:54:07 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:56296)
+	id 1azHqP-000805-NL
+	for mharc-grub-devel@gnu.org; Sun, 08 May 2016 02:05:33 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:33301)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <list@xenhideout.nl>) id 1azGjE-0004e5-58
-	for grub-devel@gnu.org; Sun, 08 May 2016 00:54:06 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1azHqL-0007r1-Jb
+	for grub-devel@gnu.org; Sun, 08 May 2016 02:05:31 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <list@xenhideout.nl>) id 1azGj8-0005mk-UJ
-	for grub-devel@gnu.org; Sun, 08 May 2016 00:54:03 -0400
-Received: from smtpgw.dds.nl ([91.142.252.201]:19608 helo=smtp1.dds.nl)
+	(envelope-from <arvidjaar@gmail.com>) id 1azHqG-0000jp-DQ
+	for grub-devel@gnu.org; Sun, 08 May 2016 02:05:28 -0400
+Received: from mail-lf0-x241.google.com ([2a00:1450:4010:c07::241]:36778)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <list@xenhideout.nl>) id 1azGj8-0005m4-5h
-	for grub-devel@gnu.org; Sun, 08 May 2016 00:53:58 -0400
-Received: from webmail.dds.nl (app1.dds.nl [81.21.136.61])
-	by smtp1.dds.nl (Postfix) with ESMTP id ACA427FBF9
-	for <grub-devel@gnu.org>; Sun,  8 May 2016 06:53:52 +0200 (CEST)
+	(envelope-from <arvidjaar@gmail.com>) id 1azHqF-0000ji-Vw
+	for grub-devel@gnu.org; Sun, 08 May 2016 02:05:24 -0400
+Received: by mail-lf0-x241.google.com with SMTP id y84so17692391lfc.3
+	for <grub-devel@gnu.org>; Sat, 07 May 2016 23:05:23 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=subject:to:references:from:message-id:date:user-agent:mime-version
+	:in-reply-to:content-transfer-encoding;
+	bh=qSt3aShs80PpQF9qe2Tv/ePzK28MX57JmqTw4UeBBTU=;
+	b=MLFGfyNogj9Xf5HMOqlPhfPGxRQCUP7vbUHUTzi+FZuB8EFghZrJIwkVZsKNuCnK1w
+	oglA4WOjWCundzCaBa5KEe+8x/EYaCTJ4UeJG0vtaECWYf3limtWZ+ZCWC58txaYMt3x
+	a1Ki42DmPGOCb3ymDuO2ggJzMqChYTLIPMD51Cy/s9dcPEfb2fZDJ0Y/NJ74BG0DGFz7
+	MBJpRWcc4VyW6+Y/P21FVQ6sZmr9vfRCYTcA1qNLRvRMSbf1j7yPB9YjdQg4ZZO/Nf2N
+	9OFvPFg1McEctHRKVXHquG0pdNacKXkR773Bvjj99TX3A8QUNcDqji5Oyl6YPvSZoB4B
+	r2kg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20130820;
+	h=x-gm-message-state:subject:to:references:from:message-id:date
+	:user-agent:mime-version:in-reply-to:content-transfer-encoding;
+	bh=qSt3aShs80PpQF9qe2Tv/ePzK28MX57JmqTw4UeBBTU=;
+	b=IFbBw+hCKnqfRc4Nj2tf0zRoVQBZiJURI1BFweHrF9SueV6X7oyiBCQkSHVr/bVZQE
+	Vj+0Ebma7ygtsx0/YePWKPOAOPoPEe0Ahbs0eO0pcGqhf/53NCQmGkX367UogK7fl4Sp
+	QbU+x/rboDvdtyivdm1MnVuVTNNkEbTBjr8JXHoTuHFX79cA0720U/NsketwFK4lwR1j
+	oVjLEJ10JeW4rkv64JcsqjGO0tmsnbjAzAfKNzA1rx9l9p0+2OuBr1T9hd/NJ4td7HdC
+	rMLgxD59O1KkStLa0dknbx/YeBVvqeR/NqqYe7nawyGSutE28wLhSt8uNyrnV/6jMFtk
+	kDgg==
+X-Gm-Message-State: AOPr4FUPRnAhw930dI9YEW/82HIzQxmEX4DRp505ClwYjYNZs6pLYKp4o+H+R45wVJWjOw==
+X-Received: by 10.112.141.8 with SMTP id rk8mr12486899lbb.91.1462687522474;
+	Sat, 07 May 2016 23:05:22 -0700 (PDT)
+Received: from [192.168.1.42] (ppp109-252-90-74.pppoe.spdop.ru.
+	[109.252.90.74]) by smtp.gmail.com with ESMTPSA id
+	c20sm3880360lfb.21.2016.05.07.23.05.20 for <grub-devel@gnu.org>
+	(version=TLSv1/SSLv3 cipher=OTHER);
+	Sat, 07 May 2016 23:05:21 -0700 (PDT)
+Subject: Re: [PATCH] Install to LVM PVs
+To: The development of GNU GRUB <grub-devel@gnu.org>
+References: <baeaa6d800c3efa6c1557cae48caa0f2@dds.nl>
+From: Andrei Borzenkov <arvidjaar@gmail.com>
+X-Enigmail-Draft-Status: N1110
+Message-ID: <572ED720.30800@gmail.com>
+Date: Sun, 8 May 2016 09:05:20 +0300
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
+	Thunderbird/38.7.2
 MIME-Version: 1.0
-Content-Type: multipart/mixed;
- boundary="=_1adde9483f64f1cd786753f92bc5e89c"
-Date: Sun, 08 May 2016 06:53:52 +0200
-From: Dryden Personalis <list@xenhideout.nl>
-To: grub-devel@gnu.org
-Subject: [PATCH] Install to LVM PVs
-Message-ID: <baeaa6d800c3efa6c1557cae48caa0f2@dds.nl>
-X-Sender: list@xenhideout.nl
-User-Agent: Roundcube Webmail/1.1.5
-X-Virus-Scanned: clamav-milter 0.99.1 at smtp1
-X-Virus-Status: Clean
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic]
-X-Received-From: 91.142.252.201
+In-Reply-To: <baeaa6d800c3efa6c1557cae48caa0f2@dds.nl>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 2a00:1450:4010:c07::241
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -40,225 +69,406 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 08 May 2016 04:54:06 -0000
+X-List-Received-Date: Sun, 08 May 2016 06:05:32 -0000
 
---=_1adde9483f64f1cd786753f92bc5e89c
-Content-Transfer-Encoding: 7bit
-Content-Type: text/plain; charset=US-ASCII;
- format=flowed
+08.05.2016 07:53, Dryden Personalis пишет:
+> I updated this guy's patch to work with 2.02 beta 2, at least.
+> 
+> I've just worked on the version that gets downloaded and unpacked on
+> Kubuntu / Ubuntu 16.04.
+> 
+> One part of the patch didn't apply because apparently some tabs have
+> entered a file, namely grub-core/disk/lvm.c.
+> 
+> Another part didn't apply because code had been refactored from
+> grub-setup.c to setup.c.
+> 
+> I've only compiled with these extra packages:
+> 
+> - bison
+> - flex
+> - libdevmapper-dev
+> 
+> and automake was also required. I've had to symlink the 1.15 executables
+> to 1.14.
+> 
+> 
 
-I updated this guy's patch to work with 2.02 beta 2, at least.
+Did you actually test it by installing GRUB on PV? Does it boot? Did you
+test it both with unpartitioned disk and PV in partition?
 
-I've just worked on the version that gets downloaded and unpacked on 
-Kubuntu / Ubuntu 16.04.
+> I'm not sure why the patch never made it into mainline grub, but back
+> then (2013) the argument was that it was doing something to an area that
+> was not meant for that.
+> 
 
-One part of the patch didn't apply because apparently some tabs have 
-entered a file, namely grub-core/disk/lvm.c.
+Neither am I :) I understand that Vladimir had plans to stuff more
+information in this area (personally I'd like to use it for environment
+block as example) but just guessing. In any case, we really always can
+cut off part of this area by artificially reducing size.
 
-Another part didn't apply because code had been refactored from 
-grub-setup.c to setup.c.
+> However LVM contains the --bootloaderareasize flag that seems to be
+> meant for this, and if you put it to 2048 sectors (or 1M) it ought to
+> work cq. just works.
+> 
+> ie. pvcreate --bootloaderareasize 2048s /dev/sda, followed by,
+> grub-install /dev/sda, will just work and result in a bootable system
+> from that harddisk.
+> 
+> I don't know if I can attach here, and I don't know what will happen
+> with tabs if I inline it.
+> 
+> So I will attach first.
+> 
 
-I've only compiled with these extra packages:
+That's fine.
 
-- bison
-- flex
-- libdevmapper-dev
+> Regards.
+> 
+> 
+> ps. I did not test booting from the harddisk to a system on the
+> harddisk, but it boots a system on another device just fine, so I see no
+> reason why it wouldn't work.
+> 
+> reference:
+> https://lists.gnu.org/archive/html/grub-devel/2013-09/msg00113.html
+> 
 
-and automake was also required. I've had to symlink the 1.15 executables 
-to 1.14.
+> === modified file 'grub-core/disk/lvm.c'
+> --- grub-core/disk/lvm.c        2012-06-25 15:52:20 +0000
+> +++ grub-core/disk/lvm.c        2013-09-25 11:03:21 +0000
+> @@ -95,6 +95,38 @@
+>      }
+>  }
+>  
+> +static struct grub_lvm_pv_header *
+> +grub_lvm_get_pvh(grub_disk_t disk, char buf[static GRUB_LVM_LABEL_SIZE])
+> +{
+> +  struct grub_lvm_label_header *lh = (struct grub_lvm_label_header *) buf;
+> +  unsigned int i;
+> +
+> +  /* Search for label. */
+> +  for (i = 0; i < GRUB_LVM_LABEL_SCAN_SECTORS; i++)
+> +    {
+> +      if (grub_disk_read (disk, i, 0, GRUB_LVM_LABEL_SIZE, buf))
+> +        return NULL;
+> +
+> +      if ((! grub_strncmp ((char *)lh->id, GRUB_LVM_LABEL_ID,
+> +                          sizeof (lh->id)))
+> +         && (! grub_strncmp ((char *)lh->type, GRUB_LVM_LVM2_LABEL,
+> +                             sizeof (lh->type))))
+> +       break;
+> +    }
+> +
+> +  /* Return if we didn't find a label. */
+> +  if (i == GRUB_LVM_LABEL_SCAN_SECTORS)
+> +    {
+> +#ifdef GRUB_UTIL
+> +      grub_util_info ("no LVM signature found");
+> +#endif
+> +      return NULL;
+> +    }
+> +
+> +  return (struct grub_lvm_pv_header *) (buf + grub_le_to_cpu32(lh->offset_xl));
+> +}
+> +
+> +
+>  static struct grub_diskfilter_vg * 
+>  grub_lvm_detect (grub_disk_t disk,
+>                  struct grub_diskfilter_pv_id *id,
+> @@ -102,11 +134,10 @@
+>  {
+>    grub_err_t err;
+>    grub_uint64_t mda_offset, mda_size;
+> -  char buf[GRUB_LVM_LABEL_SIZE];
+>    char vg_id[GRUB_LVM_ID_STRLEN+1];
+>    char pv_id[GRUB_LVM_ID_STRLEN+1];
+> +  char buf[GRUB_LVM_LABEL_SIZE];
+
+Why reordering buf definition?
+
+>    char *metadatabuf, *p, *q, *vgname;
+> -  struct grub_lvm_label_header *lh = (struct grub_lvm_label_header *) buf;
+>    struct grub_lvm_pv_header *pvh;
+>    struct grub_lvm_disk_locn *dlocn;
+>    struct grub_lvm_mda_header *mdah;
+> @@ -115,30 +146,9 @@
+>    struct grub_diskfilter_vg *vg;
+>    struct grub_diskfilter_pv *pv;
+>  
+> -  /* Search for label. */
+> -  for (i = 0; i < GRUB_LVM_LABEL_SCAN_SECTORS; i++)
+> -    {
+> -      err = grub_disk_read (disk, i, 0, sizeof(buf), buf);
+> -      if (err)
+> -	goto fail;
+> -
+> -      if ((! grub_strncmp ((char *)lh->id, GRUB_LVM_LABEL_ID,
+> -			   sizeof (lh->id)))
+> -	  && (! grub_strncmp ((char *)lh->type, GRUB_LVM_LVM2_LABEL,
+> -			      sizeof (lh->type))))
+> -	break;
+> -    }
+> -
+> -  /* Return if we didn't find a label. */
+> -  if (i == GRUB_LVM_LABEL_SCAN_SECTORS)
+> -    {
+> -#ifdef GRUB_UTIL
+> -      grub_util_info ("no LVM signature found");
+> -#endif
+> -      goto fail;
+> -    }
+> -
+> -  pvh = (struct grub_lvm_pv_header *) (buf + grub_le_to_cpu32(lh->offset_xl));
+> +  pvh = grub_lvm_get_pvh(disk, buf);
+> +  if (! pvh)
+> +    goto fail;
+>  
+>    for (i = 0, j = 0; i < GRUB_LVM_ID_LEN; i++)
+>      {
+> @@ -151,7 +161,7 @@
+>    dlocn = pvh->disk_areas_xl;
+>  
+>    dlocn++;
+> -  /* Is it possible to have multiple data/metadata areas? I haven't
+> +  /* Is it possible to have multiple data areas? I haven't
+
+Could you explain why you deleted "metadata"?
+
+>       seen devices that have it. */
+>    if (dlocn->offset)
+>      {
+> @@ -746,6 +756,88 @@
+>    return NULL;
+>  }
+>  
+> +#ifdef GRUB_UTIL
+> +int
+> +grub_util_is_lvm(grub_disk_t disk)
+> +{
+> +  struct grub_diskfilter_pv_id id;
+> +  struct grub_diskfilter_vg *vg;
+> +  grub_disk_addr_t start_sector;
+> +  vg = grub_lvm_detect(disk, &id, &start_sector);
+> +  if (! vg)
+> +    return 0;
+> +  /* don't free the vg, it's held by grub_diskfilter_vg_register */
+> +  grub_free(id.uuid);
+> +  return 1;
+> +}
+> +
+
+This has side effect of adding duplicate VG definitions; this may later
+confuse grub. What about just checking array->driver for LVM? Go through
+registered arrays, find disk match and check array driver. See
+scan_disk_partition_iter () for example.
+
+> +grub_err_t
+> +grub_util_lvm_embed (struct grub_disk *disk, unsigned int *nsectors,
+> +                    unsigned int max_nsectors,
+> +                    grub_embed_type_t embed_type,
+> +                    grub_disk_addr_t **sectors)
+> +{
+> +  char buf[GRUB_LVM_LABEL_SIZE];
+> +  struct grub_lvm_pv_header *pvh;
+> +  struct grub_lvm_pv_header_ext *pvh_ext;
+> +  struct grub_diskfilter_pv *pv = NULL;
+> +  struct grub_diskfilter_vg *vg = NULL;
+> +  struct grub_lvm_disk_locn *dlocn;
+> +  grub_uint64_t ba_offset, ba_size, ba_start_sector;
+> +  unsigned int i;
+> +
+> +  if (embed_type != GRUB_EMBED_PCBIOS)
+> +    return grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET,
+> +                      "LVM curently supports only PC-BIOS embedding");
+> +  if (disk->partition)
+> +    return grub_error (GRUB_ERR_BUG, "disk isn't LVM");
+
+Why? What's wrong with PV on partition?
+
+> +  pv = grub_diskfilter_get_pv_from_disk (disk, &vg);
+> +  if (! pv)
+> +    return grub_error (GRUB_ERR_BUG, "disk isn't LVM");
+> +
+> +  pvh = grub_lvm_get_pvh(disk, buf);
+> +  if (! pvh)
+> +    return grub_error (GRUB_ERR_BUG, "disk isn't LVM");
+> +
+
+Please, more specific error message, so they are actually useful to
+identify what happened.
+
+None of those is bug; this should probably be GRUB_ERR_BAD_DEVICE.
+
+> +  dlocn = pvh->disk_areas_xl;
+> +
+> +  /* skip past the data area list */
+> +  while (dlocn->offset)
+> +    dlocn++;
+> +  dlocn++;
+> +  /* and the metadata area list */
+> +  while (dlocn->offset)
+> +    dlocn++;
+> +  dlocn++;
+> +
+> +  pvh_ext = (struct grub_lvm_pv_header_ext*)dlocn;
+> +  if (! pvh_ext->version_xl)
+> +    return grub_error (GRUB_ERR_BUG, "LVM PV doesn't have a bootloader area");
+> +
+
+Again, this is not a bug.
+
+> +  dlocn = pvh_ext->disk_areas_xl;
+> +  ba_offset = grub_le_to_cpu64 (dlocn->offset);
+> +  ba_size = grub_le_to_cpu64 (dlocn->size);
+> +  if (! (ba_offset && ba_size))
+> +    return grub_error (GRUB_ERR_BUG, "LVM PV doesn't have a bootloader area");
+
+And this.
+
+> +  /* could be worked around with extra arithmetic if this actually happens */
+> +  if (ba_offset % GRUB_DISK_SECTOR_SIZE)
+> +    return grub_error (
+> +      GRUB_ERR_BUG, "LVM bootloader area is improperly aligned");
+> +  ba_start_sector = ba_offset / GRUB_DISK_SECTOR_SIZE;
+> +
+> +  *nsectors = ba_size / GRUB_DISK_SECTOR_SIZE;
+> +  if (*nsectors > max_nsectors)
+> +    *nsectors = max_nsectors;
+> +
+> +  *sectors = grub_malloc (*nsectors * sizeof (**sectors));
+> +  if (!*sectors)
+> +    return grub_errno;
+> +  for (i = 0; i < *nsectors; i++)
+> +    (*sectors)[i] = ba_start_sector + i;
+> +
+> +  return GRUB_ERR_NONE;
+> +}
+> +#endif
+>  
+>  
+>  static struct grub_diskfilter grub_lvm_dev = {
+> 
+> === modified file 'include/grub/diskfilter.h'
+> --- include/grub/diskfilter.h   2012-06-25 15:36:50 +0000
+> +++ include/grub/diskfilter.h   2013-09-25 08:59:05 +0000
+> @@ -75,6 +75,9 @@
+>  #ifdef GRUB_UTIL
+>    char **partmaps;
+>  #endif
+> +  /* Optional bootloader embedding area */
+> +  grub_uint64_t ba_offset;
+> +  grub_uint64_t ba_size;
+>  };
+>  
+>  struct grub_diskfilter_lv {
+> 
+> === modified file 'include/grub/emu/hostdisk.h'
+> --- include/grub/emu/hostdisk.h 2013-08-22 14:50:12 +0000
+> +++ include/grub/emu/hostdisk.h 2013-09-25 07:59:06 +0000
+> @@ -44,9 +44,16 @@
+>  char *
+>  grub_util_get_ldm (grub_disk_t disk, grub_disk_addr_t start);
+>  int
+> +grub_util_is_lvm (grub_disk_t disk);
+> +int
+>  grub_util_is_ldm (grub_disk_t disk);
+>  #ifdef GRUB_UTIL
+>  grub_err_t
+> +grub_util_lvm_embed (struct grub_disk *disk, unsigned int *nsectors,
+> +                    unsigned int max_nsectors,
+> +                    grub_embed_type_t embed_type,
+> +                    grub_disk_addr_t **sectors);
+> +grub_err_t
+>  grub_util_ldm_embed (struct grub_disk *disk, unsigned int *nsectors,
+>                      unsigned int max_nsectors,
+>                      grub_embed_type_t embed_type,
+> 
+> === modified file 'include/grub/lvm.h'
+> --- include/grub/lvm.h  2012-01-29 13:28:01 +0000
+> +++ include/grub/lvm.h  2013-09-25 08:32:31 +0000
+> @@ -62,6 +62,13 @@
+>    struct grub_lvm_disk_locn disk_areas_xl[0];  /* Two lists */
+>  } __attribute__ ((packed));
+>  
+> +struct grub_lvm_pv_header_ext {
+> +  grub_uint32_t version_xl;
+> +  grub_uint32_t flags_xl;
+> +  /* NULL-terminated list of bootloader embedding areas */
+> +  struct grub_lvm_disk_locn disk_areas_xl[0];
+> +} __attribute__ ((packed));
+> +
+>  #define GRUB_LVM_FMTT_MAGIC "\040\114\126\115\062\040\170\133\065\101\045\162\060\116\052\076"
+>  #define GRUB_LVM_FMTT_VERSION 1
+>  #define GRUB_LVM_MDA_HEADER_SIZE 512
+> 
+> === modified file 'util/setup.c'
+> --- util/setup.c	2016-05-08 01:00:00.000000000 +0200
+> +++ util/setup.c	2016-05-08 02:00:00.000000000 +0200
+> @@ -390,7 +390,7 @@
+>        .container = dest_dev->disk->partition,
+>        .multiple_partmaps = 0
+>      };
+> -    int is_ldm;
+> +    int is_ldm, is_lvm;
+>      grub_err_t err;
+>      grub_disk_addr_t *sectors;
+>      int i;
+> @@ -423,8 +423,9 @@
+>        grub_errno = GRUB_ERR_NONE;
+>  
+>      is_ldm = grub_util_is_ldm (dest_dev->disk);
+> +    is_lvm = grub_util_is_lvm (dest_dev->disk);
+>  
+> -    if (fs_probe)
+> +    if (!is_lvm && fs_probe)
+
+No, we want to probe for FS here to eliminate corner case of both PV and
+FS metadata.
+
+>        {
+>  	if (!fs && !ctx.dest_partmap)
+>  	  grub_util_error (_("unable to identify a filesystem in %s; safety check can't be performed"),
+> @@ -462,7 +463,7 @@
+>  
+>        }
+>  
+> -    if (! ctx.dest_partmap && ! fs && !is_ldm)
+> +    if (! ctx.dest_partmap && ! fs && !is_ldm && !is_lvm)
+>        {
+>  	grub_util_warn ("%s", _("Attempting to install GRUB to a partitionless disk or to a partition.  This is a BAD idea."));
+>  	goto unable_to_embed;
+
+And you need to add check for LVM here
+
+    if (ctx.multiple_partmaps || (ctx.dest_partmap && fs) || (is_ldm && fs))
+      {
+        grub_util_warn ("%s", _("Attempting to install GRUB to a disk
+with multiple partition labels.  This is not supported yet."));
+        goto unable_to_embed;
+      }
 
 
-I'm not sure why the patch never made it into mainline grub, but back 
-then (2013) the argument was that it was doing something to an area that 
-was not meant for that.
+> @@ -499,7 +500,10 @@
+>        maxsec = ((0x78000 - GRUB_KERNEL_I386_PC_LINK_ADDR)
+>  		>> GRUB_DISK_SECTOR_BITS);
+>  
+> -    if (is_ldm)
+> +    if (is_lvm)
+> +      err = grub_util_lvm_embed (dest_dev->disk, &nsec, maxsec,
+> +                                GRUB_EMBED_PCBIOS, &sectors);
+> +    else if (is_ldm)
+>        err = grub_util_ldm_embed (dest_dev->disk, &nsec, maxsec,
+>  				 GRUB_EMBED_PCBIOS, &sectors);
+>      else if (ctx.dest_partmap)
+> @@ -602,7 +606,7 @@
+>  
+>    if (dest_dev->disk->dev->id != root_dev->disk->dev->id)
+>      grub_util_error ("%s", _("embedding is not possible, but this is required for "
+> -			     "RAID and LVM install"));
+> +			     "RAID install"));
+>  
+>    {
+>      grub_fs_t fs;
 
-However LVM contains the --bootloaderareasize flag that seems to be 
-meant for this, and if you put it to 2048 sectors (or 1M) it ought to 
-work cq. just works.
-
-ie. pvcreate --bootloaderareasize 2048s /dev/sda, followed by, 
-grub-install /dev/sda, will just work and result in a bootable system 
-from that harddisk.
-
-I don't know if I can attach here, and I don't know what will happen 
-with tabs if I inline it.
-
-So I will attach first.
-
-Regards.
-
-
-ps. I did not test booting from the harddisk to a system on the 
-harddisk, but it boots a system on another device just fine, so I see no 
-reason why it wouldn't work.
-
-reference: 
-https://lists.gnu.org/archive/html/grub-devel/2013-09/msg00113.html
---=_1adde9483f64f1cd786753f92bc5e89c
-Content-Transfer-Encoding: base64
-Content-Type: text/x-diff;
- name=grub-install-to-partitionless-lvm-pv_2.02~beta2.patch
-Content-Disposition: attachment;
- filename=grub-install-to-partitionless-lvm-pv_2.02~beta2.patch;
- size=8957
-
-PT09IG1vZGlmaWVkIGZpbGUgJ2dydWItY29yZS9kaXNrL2x2bS5jJwotLS0gZ3J1Yi1jb3JlL2Rp
-c2svbHZtLmMgICAgICAgIDIwMTItMDYtMjUgMTU6NTI6MjAgKzAwMDAKKysrIGdydWItY29yZS9k
-aXNrL2x2bS5jICAgICAgICAyMDEzLTA5LTI1IDExOjAzOjIxICswMDAwCkBAIC05NSw2ICs5NSwz
-OCBAQAogICAgIH0KIH0KIAorc3RhdGljIHN0cnVjdCBncnViX2x2bV9wdl9oZWFkZXIgKgorZ3J1
-Yl9sdm1fZ2V0X3B2aChncnViX2Rpc2tfdCBkaXNrLCBjaGFyIGJ1ZltzdGF0aWMgR1JVQl9MVk1f
-TEFCRUxfU0laRV0pCit7CisgIHN0cnVjdCBncnViX2x2bV9sYWJlbF9oZWFkZXIgKmxoID0gKHN0
-cnVjdCBncnViX2x2bV9sYWJlbF9oZWFkZXIgKikgYnVmOworICB1bnNpZ25lZCBpbnQgaTsKKwor
-ICAvKiBTZWFyY2ggZm9yIGxhYmVsLiAqLworICBmb3IgKGkgPSAwOyBpIDwgR1JVQl9MVk1fTEFC
-RUxfU0NBTl9TRUNUT1JTOyBpKyspCisgICAgeworICAgICAgaWYgKGdydWJfZGlza19yZWFkIChk
-aXNrLCBpLCAwLCBHUlVCX0xWTV9MQUJFTF9TSVpFLCBidWYpKQorICAgICAgICByZXR1cm4gTlVM
-TDsKKworICAgICAgaWYgKCghIGdydWJfc3RybmNtcCAoKGNoYXIgKilsaC0+aWQsIEdSVUJfTFZN
-X0xBQkVMX0lELAorICAgICAgICAgICAgICAgICAgICAgICAgICBzaXplb2YgKGxoLT5pZCkpKQor
-ICAgICAgICAgJiYgKCEgZ3J1Yl9zdHJuY21wICgoY2hhciAqKWxoLT50eXBlLCBHUlVCX0xWTV9M
-Vk0yX0xBQkVMLAorICAgICAgICAgICAgICAgICAgICAgICAgICAgICBzaXplb2YgKGxoLT50eXBl
-KSkpKQorICAgICAgIGJyZWFrOworICAgIH0KKworICAvKiBSZXR1cm4gaWYgd2UgZGlkbid0IGZp
-bmQgYSBsYWJlbC4gKi8KKyAgaWYgKGkgPT0gR1JVQl9MVk1fTEFCRUxfU0NBTl9TRUNUT1JTKQor
-ICAgIHsKKyNpZmRlZiBHUlVCX1VUSUwKKyAgICAgIGdydWJfdXRpbF9pbmZvICgibm8gTFZNIHNp
-Z25hdHVyZSBmb3VuZCIpOworI2VuZGlmCisgICAgICByZXR1cm4gTlVMTDsKKyAgICB9CisKKyAg
-cmV0dXJuIChzdHJ1Y3QgZ3J1Yl9sdm1fcHZfaGVhZGVyICopIChidWYgKyBncnViX2xlX3RvX2Nw
-dTMyKGxoLT5vZmZzZXRfeGwpKTsKK30KKworCiBzdGF0aWMgc3RydWN0IGdydWJfZGlza2ZpbHRl
-cl92ZyAqIAogZ3J1Yl9sdm1fZGV0ZWN0IChncnViX2Rpc2tfdCBkaXNrLAogICAgICAgICAgICAg
-ICAgIHN0cnVjdCBncnViX2Rpc2tmaWx0ZXJfcHZfaWQgKmlkLApAQCAtMTAyLDExICsxMzQsMTAg
-QEAKIHsKICAgZ3J1Yl9lcnJfdCBlcnI7CiAgIGdydWJfdWludDY0X3QgbWRhX29mZnNldCwgbWRh
-X3NpemU7Ci0gIGNoYXIgYnVmW0dSVUJfTFZNX0xBQkVMX1NJWkVdOwogICBjaGFyIHZnX2lkW0dS
-VUJfTFZNX0lEX1NUUkxFTisxXTsKICAgY2hhciBwdl9pZFtHUlVCX0xWTV9JRF9TVFJMRU4rMV07
-CisgIGNoYXIgYnVmW0dSVUJfTFZNX0xBQkVMX1NJWkVdOwogICBjaGFyICptZXRhZGF0YWJ1Ziwg
-KnAsICpxLCAqdmduYW1lOwotICBzdHJ1Y3QgZ3J1Yl9sdm1fbGFiZWxfaGVhZGVyICpsaCA9IChz
-dHJ1Y3QgZ3J1Yl9sdm1fbGFiZWxfaGVhZGVyICopIGJ1ZjsKICAgc3RydWN0IGdydWJfbHZtX3B2
-X2hlYWRlciAqcHZoOwogICBzdHJ1Y3QgZ3J1Yl9sdm1fZGlza19sb2NuICpkbG9jbjsKICAgc3Ry
-dWN0IGdydWJfbHZtX21kYV9oZWFkZXIgKm1kYWg7CkBAIC0xMTUsMzAgKzE0Niw5IEBACiAgIHN0
-cnVjdCBncnViX2Rpc2tmaWx0ZXJfdmcgKnZnOwogICBzdHJ1Y3QgZ3J1Yl9kaXNrZmlsdGVyX3B2
-ICpwdjsKIAotICAvKiBTZWFyY2ggZm9yIGxhYmVsLiAqLwotICBmb3IgKGkgPSAwOyBpIDwgR1JV
-Ql9MVk1fTEFCRUxfU0NBTl9TRUNUT1JTOyBpKyspCi0gICAgewotICAgICAgZXJyID0gZ3J1Yl9k
-aXNrX3JlYWQgKGRpc2ssIGksIDAsIHNpemVvZihidWYpLCBidWYpOwotICAgICAgaWYgKGVycikK
-LQlnb3RvIGZhaWw7Ci0KLSAgICAgIGlmICgoISBncnViX3N0cm5jbXAgKChjaGFyICopbGgtPmlk
-LCBHUlVCX0xWTV9MQUJFTF9JRCwKLQkJCSAgIHNpemVvZiAobGgtPmlkKSkpCi0JICAmJiAoISBn
-cnViX3N0cm5jbXAgKChjaGFyICopbGgtPnR5cGUsIEdSVUJfTFZNX0xWTTJfTEFCRUwsCi0JCQkg
-ICAgICBzaXplb2YgKGxoLT50eXBlKSkpKQotCWJyZWFrOwotICAgIH0KLQotICAvKiBSZXR1cm4g
-aWYgd2UgZGlkbid0IGZpbmQgYSBsYWJlbC4gKi8KLSAgaWYgKGkgPT0gR1JVQl9MVk1fTEFCRUxf
-U0NBTl9TRUNUT1JTKQotICAgIHsKLSNpZmRlZiBHUlVCX1VUSUwKLSAgICAgIGdydWJfdXRpbF9p
-bmZvICgibm8gTFZNIHNpZ25hdHVyZSBmb3VuZCIpOwotI2VuZGlmCi0gICAgICBnb3RvIGZhaWw7
-Ci0gICAgfQotCi0gIHB2aCA9IChzdHJ1Y3QgZ3J1Yl9sdm1fcHZfaGVhZGVyICopIChidWYgKyBn
-cnViX2xlX3RvX2NwdTMyKGxoLT5vZmZzZXRfeGwpKTsKKyAgcHZoID0gZ3J1Yl9sdm1fZ2V0X3B2
-aChkaXNrLCBidWYpOworICBpZiAoISBwdmgpCisgICAgZ290byBmYWlsOwogCiAgIGZvciAoaSA9
-IDAsIGogPSAwOyBpIDwgR1JVQl9MVk1fSURfTEVOOyBpKyspCiAgICAgewpAQCAtMTUxLDcgKzE2
-MSw3IEBACiAgIGRsb2NuID0gcHZoLT5kaXNrX2FyZWFzX3hsOwogCiAgIGRsb2NuKys7Ci0gIC8q
-IElzIGl0IHBvc3NpYmxlIHRvIGhhdmUgbXVsdGlwbGUgZGF0YS9tZXRhZGF0YSBhcmVhcz8gSSBo
-YXZlbid0CisgIC8qIElzIGl0IHBvc3NpYmxlIHRvIGhhdmUgbXVsdGlwbGUgZGF0YSBhcmVhcz8g
-SSBoYXZlbid0CiAgICAgIHNlZW4gZGV2aWNlcyB0aGF0IGhhdmUgaXQuICovCiAgIGlmIChkbG9j
-bi0+b2Zmc2V0KQogICAgIHsKQEAgLTc0Niw2ICs3NTYsODggQEAKICAgcmV0dXJuIE5VTEw7CiB9
-CiAKKyNpZmRlZiBHUlVCX1VUSUwKK2ludAorZ3J1Yl91dGlsX2lzX2x2bShncnViX2Rpc2tfdCBk
-aXNrKQoreworICBzdHJ1Y3QgZ3J1Yl9kaXNrZmlsdGVyX3B2X2lkIGlkOworICBzdHJ1Y3QgZ3J1
-Yl9kaXNrZmlsdGVyX3ZnICp2ZzsKKyAgZ3J1Yl9kaXNrX2FkZHJfdCBzdGFydF9zZWN0b3I7Cisg
-IHZnID0gZ3J1Yl9sdm1fZGV0ZWN0KGRpc2ssICZpZCwgJnN0YXJ0X3NlY3Rvcik7CisgIGlmICgh
-IHZnKQorICAgIHJldHVybiAwOworICAvKiBkb24ndCBmcmVlIHRoZSB2ZywgaXQncyBoZWxkIGJ5
-IGdydWJfZGlza2ZpbHRlcl92Z19yZWdpc3RlciAqLworICBncnViX2ZyZWUoaWQudXVpZCk7Cisg
-IHJldHVybiAxOworfQorCitncnViX2Vycl90CitncnViX3V0aWxfbHZtX2VtYmVkIChzdHJ1Y3Qg
-Z3J1Yl9kaXNrICpkaXNrLCB1bnNpZ25lZCBpbnQgKm5zZWN0b3JzLAorICAgICAgICAgICAgICAg
-ICAgICB1bnNpZ25lZCBpbnQgbWF4X25zZWN0b3JzLAorICAgICAgICAgICAgICAgICAgICBncnVi
-X2VtYmVkX3R5cGVfdCBlbWJlZF90eXBlLAorICAgICAgICAgICAgICAgICAgICBncnViX2Rpc2tf
-YWRkcl90ICoqc2VjdG9ycykKK3sKKyAgY2hhciBidWZbR1JVQl9MVk1fTEFCRUxfU0laRV07Cisg
-IHN0cnVjdCBncnViX2x2bV9wdl9oZWFkZXIgKnB2aDsKKyAgc3RydWN0IGdydWJfbHZtX3B2X2hl
-YWRlcl9leHQgKnB2aF9leHQ7CisgIHN0cnVjdCBncnViX2Rpc2tmaWx0ZXJfcHYgKnB2ID0gTlVM
-TDsKKyAgc3RydWN0IGdydWJfZGlza2ZpbHRlcl92ZyAqdmcgPSBOVUxMOworICBzdHJ1Y3QgZ3J1
-Yl9sdm1fZGlza19sb2NuICpkbG9jbjsKKyAgZ3J1Yl91aW50NjRfdCBiYV9vZmZzZXQsIGJhX3Np
-emUsIGJhX3N0YXJ0X3NlY3RvcjsKKyAgdW5zaWduZWQgaW50IGk7CisKKyAgaWYgKGVtYmVkX3R5
-cGUgIT0gR1JVQl9FTUJFRF9QQ0JJT1MpCisgICAgcmV0dXJuIGdydWJfZXJyb3IgKEdSVUJfRVJS
-X05PVF9JTVBMRU1FTlRFRF9ZRVQsCisgICAgICAgICAgICAgICAgICAgICAgIkxWTSBjdXJlbnRs
-eSBzdXBwb3J0cyBvbmx5IFBDLUJJT1MgZW1iZWRkaW5nIik7CisgIGlmIChkaXNrLT5wYXJ0aXRp
-b24pCisgICAgcmV0dXJuIGdydWJfZXJyb3IgKEdSVUJfRVJSX0JVRywgImRpc2sgaXNuJ3QgTFZN
-Iik7CisgIHB2ID0gZ3J1Yl9kaXNrZmlsdGVyX2dldF9wdl9mcm9tX2Rpc2sgKGRpc2ssICZ2Zyk7
-CisgIGlmICghIHB2KQorICAgIHJldHVybiBncnViX2Vycm9yIChHUlVCX0VSUl9CVUcsICJkaXNr
-IGlzbid0IExWTSIpOworCisgIHB2aCA9IGdydWJfbHZtX2dldF9wdmgoZGlzaywgYnVmKTsKKyAg
-aWYgKCEgcHZoKQorICAgIHJldHVybiBncnViX2Vycm9yIChHUlVCX0VSUl9CVUcsICJkaXNrIGlz
-bid0IExWTSIpOworCisgIGRsb2NuID0gcHZoLT5kaXNrX2FyZWFzX3hsOworCisgIC8qIHNraXAg
-cGFzdCB0aGUgZGF0YSBhcmVhIGxpc3QgKi8KKyAgd2hpbGUgKGRsb2NuLT5vZmZzZXQpCisgICAg
-ZGxvY24rKzsKKyAgZGxvY24rKzsKKyAgLyogYW5kIHRoZSBtZXRhZGF0YSBhcmVhIGxpc3QgKi8K
-KyAgd2hpbGUgKGRsb2NuLT5vZmZzZXQpCisgICAgZGxvY24rKzsKKyAgZGxvY24rKzsKKworICBw
-dmhfZXh0ID0gKHN0cnVjdCBncnViX2x2bV9wdl9oZWFkZXJfZXh0KilkbG9jbjsKKyAgaWYgKCEg
-cHZoX2V4dC0+dmVyc2lvbl94bCkKKyAgICByZXR1cm4gZ3J1Yl9lcnJvciAoR1JVQl9FUlJfQlVH
-LCAiTFZNIFBWIGRvZXNuJ3QgaGF2ZSBhIGJvb3Rsb2FkZXIgYXJlYSIpOworCisgIGRsb2NuID0g
-cHZoX2V4dC0+ZGlza19hcmVhc194bDsKKyAgYmFfb2Zmc2V0ID0gZ3J1Yl9sZV90b19jcHU2NCAo
-ZGxvY24tPm9mZnNldCk7CisgIGJhX3NpemUgPSBncnViX2xlX3RvX2NwdTY0IChkbG9jbi0+c2l6
-ZSk7CisgIGlmICghIChiYV9vZmZzZXQgJiYgYmFfc2l6ZSkpCisgICAgcmV0dXJuIGdydWJfZXJy
-b3IgKEdSVUJfRVJSX0JVRywgIkxWTSBQViBkb2Vzbid0IGhhdmUgYSBib290bG9hZGVyIGFyZWEi
-KTsKKyAgLyogY291bGQgYmUgd29ya2VkIGFyb3VuZCB3aXRoIGV4dHJhIGFyaXRobWV0aWMgaWYg
-dGhpcyBhY3R1YWxseSBoYXBwZW5zICovCisgIGlmIChiYV9vZmZzZXQgJSBHUlVCX0RJU0tfU0VD
-VE9SX1NJWkUpCisgICAgcmV0dXJuIGdydWJfZXJyb3IgKAorICAgICAgR1JVQl9FUlJfQlVHLCAi
-TFZNIGJvb3Rsb2FkZXIgYXJlYSBpcyBpbXByb3Blcmx5IGFsaWduZWQiKTsKKyAgYmFfc3RhcnRf
-c2VjdG9yID0gYmFfb2Zmc2V0IC8gR1JVQl9ESVNLX1NFQ1RPUl9TSVpFOworCisgICpuc2VjdG9y
-cyA9IGJhX3NpemUgLyBHUlVCX0RJU0tfU0VDVE9SX1NJWkU7CisgIGlmICgqbnNlY3RvcnMgPiBt
-YXhfbnNlY3RvcnMpCisgICAgKm5zZWN0b3JzID0gbWF4X25zZWN0b3JzOworCisgICpzZWN0b3Jz
-ID0gZ3J1Yl9tYWxsb2MgKCpuc2VjdG9ycyAqIHNpemVvZiAoKipzZWN0b3JzKSk7CisgIGlmICgh
-KnNlY3RvcnMpCisgICAgcmV0dXJuIGdydWJfZXJybm87CisgIGZvciAoaSA9IDA7IGkgPCAqbnNl
-Y3RvcnM7IGkrKykKKyAgICAoKnNlY3RvcnMpW2ldID0gYmFfc3RhcnRfc2VjdG9yICsgaTsKKwor
-ICByZXR1cm4gR1JVQl9FUlJfTk9ORTsKK30KKyNlbmRpZgogDAogCiBzdGF0aWMgc3RydWN0IGdy
-dWJfZGlza2ZpbHRlciBncnViX2x2bV9kZXYgPSB7Cgo9PT0gbW9kaWZpZWQgZmlsZSAnaW5jbHVk
-ZS9ncnViL2Rpc2tmaWx0ZXIuaCcKLS0tIGluY2x1ZGUvZ3J1Yi9kaXNrZmlsdGVyLmggICAyMDEy
-LTA2LTI1IDE1OjM2OjUwICswMDAwCisrKyBpbmNsdWRlL2dydWIvZGlza2ZpbHRlci5oICAgMjAx
-My0wOS0yNSAwODo1OTowNSArMDAwMApAQCAtNzUsNiArNzUsOSBAQAogI2lmZGVmIEdSVUJfVVRJ
-TAogICBjaGFyICoqcGFydG1hcHM7CiAjZW5kaWYKKyAgLyogT3B0aW9uYWwgYm9vdGxvYWRlciBl
-bWJlZGRpbmcgYXJlYSAqLworICBncnViX3VpbnQ2NF90IGJhX29mZnNldDsKKyAgZ3J1Yl91aW50
-NjRfdCBiYV9zaXplOwogfTsKIAogc3RydWN0IGdydWJfZGlza2ZpbHRlcl9sdiB7Cgo9PT0gbW9k
-aWZpZWQgZmlsZSAnaW5jbHVkZS9ncnViL2VtdS9ob3N0ZGlzay5oJwotLS0gaW5jbHVkZS9ncnVi
-L2VtdS9ob3N0ZGlzay5oIDIwMTMtMDgtMjIgMTQ6NTA6MTIgKzAwMDAKKysrIGluY2x1ZGUvZ3J1
-Yi9lbXUvaG9zdGRpc2suaCAyMDEzLTA5LTI1IDA3OjU5OjA2ICswMDAwCkBAIC00NCw5ICs0NCwx
-NiBAQAogY2hhciAqCiBncnViX3V0aWxfZ2V0X2xkbSAoZ3J1Yl9kaXNrX3QgZGlzaywgZ3J1Yl9k
-aXNrX2FkZHJfdCBzdGFydCk7CiBpbnQKK2dydWJfdXRpbF9pc19sdm0gKGdydWJfZGlza190IGRp
-c2spOworaW50CiBncnViX3V0aWxfaXNfbGRtIChncnViX2Rpc2tfdCBkaXNrKTsKICNpZmRlZiBH
-UlVCX1VUSUwKIGdydWJfZXJyX3QKK2dydWJfdXRpbF9sdm1fZW1iZWQgKHN0cnVjdCBncnViX2Rp
-c2sgKmRpc2ssIHVuc2lnbmVkIGludCAqbnNlY3RvcnMsCisgICAgICAgICAgICAgICAgICAgIHVu
-c2lnbmVkIGludCBtYXhfbnNlY3RvcnMsCisgICAgICAgICAgICAgICAgICAgIGdydWJfZW1iZWRf
-dHlwZV90IGVtYmVkX3R5cGUsCisgICAgICAgICAgICAgICAgICAgIGdydWJfZGlza19hZGRyX3Qg
-KipzZWN0b3JzKTsKK2dydWJfZXJyX3QKIGdydWJfdXRpbF9sZG1fZW1iZWQgKHN0cnVjdCBncnVi
-X2Rpc2sgKmRpc2ssIHVuc2lnbmVkIGludCAqbnNlY3RvcnMsCiAgICAgICAgICAgICAgICAgICAg
-IHVuc2lnbmVkIGludCBtYXhfbnNlY3RvcnMsCiAgICAgICAgICAgICAgICAgICAgIGdydWJfZW1i
-ZWRfdHlwZV90IGVtYmVkX3R5cGUsCgo9PT0gbW9kaWZpZWQgZmlsZSAnaW5jbHVkZS9ncnViL2x2
-bS5oJwotLS0gaW5jbHVkZS9ncnViL2x2bS5oICAyMDEyLTAxLTI5IDEzOjI4OjAxICswMDAwCisr
-KyBpbmNsdWRlL2dydWIvbHZtLmggIDIwMTMtMDktMjUgMDg6MzI6MzEgKzAwMDAKQEAgLTYyLDYg
-KzYyLDEzIEBACiAgIHN0cnVjdCBncnViX2x2bV9kaXNrX2xvY24gZGlza19hcmVhc194bFswXTsg
-IC8qIFR3byBsaXN0cyAqLwogfSBfX2F0dHJpYnV0ZV9fICgocGFja2VkKSk7CiAKK3N0cnVjdCBn
-cnViX2x2bV9wdl9oZWFkZXJfZXh0IHsKKyAgZ3J1Yl91aW50MzJfdCB2ZXJzaW9uX3hsOworICBn
-cnViX3VpbnQzMl90IGZsYWdzX3hsOworICAvKiBOVUxMLXRlcm1pbmF0ZWQgbGlzdCBvZiBib290
-bG9hZGVyIGVtYmVkZGluZyBhcmVhcyAqLworICBzdHJ1Y3QgZ3J1Yl9sdm1fZGlza19sb2NuIGRp
-c2tfYXJlYXNfeGxbMF07Cit9IF9fYXR0cmlidXRlX18gKChwYWNrZWQpKTsKKwogI2RlZmluZSBH
-UlVCX0xWTV9GTVRUX01BR0lDICJcMDQwXDExNFwxMjZcMTE1XDA2MlwwNDBcMTcwXDEzM1wwNjVc
-MTAxXDA0NVwxNjJcMDYwXDExNlwwNTJcMDc2IgogI2RlZmluZSBHUlVCX0xWTV9GTVRUX1ZFUlNJ
-T04gMQogI2RlZmluZSBHUlVCX0xWTV9NREFfSEVBREVSX1NJWkUgNTEyCgo9PT0gbW9kaWZpZWQg
-ZmlsZSAndXRpbC9zZXR1cC5jJwotLS0gdXRpbC9zZXR1cC5jCTIwMTYtMDUtMDggMDE6MDA6MDAu
-MDAwMDAwMDAwICswMjAwCisrKyB1dGlsL3NldHVwLmMJMjAxNi0wNS0wOCAwMjowMDowMC4wMDAw
-MDAwMDAgKzAyMDAKQEAgLTM5MCw3ICszOTAsNyBAQAogICAgICAgLmNvbnRhaW5lciA9IGRlc3Rf
-ZGV2LT5kaXNrLT5wYXJ0aXRpb24sCiAgICAgICAubXVsdGlwbGVfcGFydG1hcHMgPSAwCiAgICAg
-fTsKLSAgICBpbnQgaXNfbGRtOworICAgIGludCBpc19sZG0sIGlzX2x2bTsKICAgICBncnViX2Vy
-cl90IGVycjsKICAgICBncnViX2Rpc2tfYWRkcl90ICpzZWN0b3JzOwogICAgIGludCBpOwpAQCAt
-NDIzLDggKzQyMyw5IEBACiAgICAgICBncnViX2Vycm5vID0gR1JVQl9FUlJfTk9ORTsKIAogICAg
-IGlzX2xkbSA9IGdydWJfdXRpbF9pc19sZG0gKGRlc3RfZGV2LT5kaXNrKTsKKyAgICBpc19sdm0g
-PSBncnViX3V0aWxfaXNfbHZtIChkZXN0X2Rldi0+ZGlzayk7CiAKLSAgICBpZiAoZnNfcHJvYmUp
-CisgICAgaWYgKCFpc19sdm0gJiYgZnNfcHJvYmUpCiAgICAgICB7CiAJaWYgKCFmcyAmJiAhY3R4
-LmRlc3RfcGFydG1hcCkKIAkgIGdydWJfdXRpbF9lcnJvciAoXygidW5hYmxlIHRvIGlkZW50aWZ5
-IGEgZmlsZXN5c3RlbSBpbiAlczsgc2FmZXR5IGNoZWNrIGNhbid0IGJlIHBlcmZvcm1lZCIpLApA
-QCAtNDYyLDcgKzQ2Myw3IEBACiAKICAgICAgIH0KIAotICAgIGlmICghIGN0eC5kZXN0X3BhcnRt
-YXAgJiYgISBmcyAmJiAhaXNfbGRtKQorICAgIGlmICghIGN0eC5kZXN0X3BhcnRtYXAgJiYgISBm
-cyAmJiAhaXNfbGRtICYmICFpc19sdm0pCiAgICAgICB7CiAJZ3J1Yl91dGlsX3dhcm4gKCIlcyIs
-IF8oIkF0dGVtcHRpbmcgdG8gaW5zdGFsbCBHUlVCIHRvIGEgcGFydGl0aW9ubGVzcyBkaXNrIG9y
-IHRvIGEgcGFydGl0aW9uLiAgVGhpcyBpcyBhIEJBRCBpZGVhLiIpKTsKIAlnb3RvIHVuYWJsZV90
-b19lbWJlZDsKQEAgLTQ5OSw3ICs1MDAsMTAgQEAKICAgICAgIG1heHNlYyA9ICgoMHg3ODAwMCAt
-IEdSVUJfS0VSTkVMX0kzODZfUENfTElOS19BRERSKQogCQk+PiBHUlVCX0RJU0tfU0VDVE9SX0JJ
-VFMpOwogCi0gICAgaWYgKGlzX2xkbSkKKyAgICBpZiAoaXNfbHZtKQorICAgICAgZXJyID0gZ3J1
-Yl91dGlsX2x2bV9lbWJlZCAoZGVzdF9kZXYtPmRpc2ssICZuc2VjLCBtYXhzZWMsCisgICAgICAg
-ICAgICAgICAgICAgICAgICAgICAgICAgIEdSVUJfRU1CRURfUENCSU9TLCAmc2VjdG9ycyk7Cisg
-ICAgZWxzZSBpZiAoaXNfbGRtKQogICAgICAgZXJyID0gZ3J1Yl91dGlsX2xkbV9lbWJlZCAoZGVz
-dF9kZXYtPmRpc2ssICZuc2VjLCBtYXhzZWMsCiAJCQkJIEdSVUJfRU1CRURfUENCSU9TLCAmc2Vj
-dG9ycyk7CiAgICAgZWxzZSBpZiAoY3R4LmRlc3RfcGFydG1hcCkKQEAgLTYwMiw3ICs2MDYsNyBA
-QAogCiAgIGlmIChkZXN0X2Rldi0+ZGlzay0+ZGV2LT5pZCAhPSByb290X2Rldi0+ZGlzay0+ZGV2
-LT5pZCkKICAgICBncnViX3V0aWxfZXJyb3IgKCIlcyIsIF8oImVtYmVkZGluZyBpcyBub3QgcG9z
-c2libGUsIGJ1dCB0aGlzIGlzIHJlcXVpcmVkIGZvciAiCi0JCQkgICAgICJSQUlEIGFuZCBMVk0g
-aW5zdGFsbCIpKTsKKwkJCSAgICAgIlJBSUQgaW5zdGFsbCIpKTsKIAogICB7CiAgICAgZ3J1Yl9m
-c190IGZzOwo=
---=_1adde9483f64f1cd786753f92bc5e89c--
 
