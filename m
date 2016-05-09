@@ -1,39 +1,39 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1azglN-0008JZ-17
-	for mharc-grub-devel@gnu.org; Mon, 09 May 2016 04:42:01 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:58332)
-	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <list@xenhideout.nl>) id 1azglK-0008Gy-Ur
-	for grub-devel@gnu.org; Mon, 09 May 2016 04:41:59 -0400
+	id 1azhGi-0003Xo-LC
+	for mharc-grub-devel@gnu.org; Mon, 09 May 2016 05:14:24 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:52838)
+	by lists.gnu.org with esmtp (Exim 4.71) (envelope-from <xen@dds.nl>)
+	id 1azYm5-0002Mc-E8
+	for grub-devel@gnu.org; Sun, 08 May 2016 20:10:20 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <list@xenhideout.nl>) id 1azglE-0005US-PV
-	for grub-devel@gnu.org; Mon, 09 May 2016 04:41:57 -0400
-Received: from smtpgw.dds.nl ([91.142.252.201]:16009 helo=smtp1.dds.nl)
-	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <list@xenhideout.nl>) id 1azglE-0005To-Fz
-	for grub-devel@gnu.org; Mon, 09 May 2016 04:41:52 -0400
+	(envelope-from <xen@dds.nl>) id 1azYlw-0008Cc-QA
+	for grub-devel@gnu.org; Sun, 08 May 2016 20:10:12 -0400
+Received: from smtpgw.dds.nl ([91.142.252.201]:60655 helo=smtp1.dds.nl)
+	by eggs.gnu.org with esmtp (Exim 4.71) (envelope-from <xen@dds.nl>)
+	id 1azYlw-0008Bj-CJ
+	for grub-devel@gnu.org; Sun, 08 May 2016 20:10:04 -0400
 Received: from webmail.dds.nl (app1.dds.nl [81.21.136.61])
-	by smtp1.dds.nl (Postfix) with ESMTP id E5BD27FBF9
-	for <grub-devel@gnu.org>; Mon,  9 May 2016 10:41:46 +0200 (CEST)
+	by smtp1.dds.nl (Postfix) with ESMTP id 47BB67FB53
+	for <grub-devel@gnu.org>; Mon,  9 May 2016 02:10:00 +0200 (CEST)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII;
  format=flowed
 Content-Transfer-Encoding: 7bit
-Date: Mon, 09 May 2016 10:41:46 +0200
-From: Dryden Personalis <list@xenhideout.nl>
+Date: Mon, 09 May 2016 02:10:00 +0200
+From: Xen <xen@dds.nl>
 To: The development of GNU GRUB <grub-devel@gnu.org>
 Subject: Re: [PATCH] Install to LVM PVs
-In-Reply-To: <57302925.2000000@gmail.com>
+In-Reply-To: <572F0592.2010209@gmail.com>
 References: <baeaa6d800c3efa6c1557cae48caa0f2@dds.nl>
-	<572ED720.30800@gmail.com> <b0e98971a9db1d373f91d236a94644f5@dds.nl>
-	<57302925.2000000@gmail.com>
-Message-ID: <fe4753c68025fcb38fa99ae7ddf1e7ec@dds.nl>
-X-Sender: list@xenhideout.nl
+	<572F0592.2010209@gmail.com>
+Message-ID: <bbd10e2a012e6ad571caabbc90f1098b@dds.nl>
+X-Sender: xen@dds.nl
 User-Agent: Roundcube Webmail/1.1.5
 X-Virus-Scanned: clamav-milter 0.99.1 at smtp1
 X-Virus-Status: Clean
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic]
 X-Received-From: 91.142.252.201
+X-Mailman-Approved-At: Mon, 09 May 2016 05:14:23 -0400
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -45,34 +45,147 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 09 May 2016 08:41:59 -0000
+X-List-Received-Date: Mon, 09 May 2016 00:10:21 -0000
 
-Andrei Borzenkov schreef op 09-05-2016 8:07:
+Andrei Borzenkov schreef op 08-05-2016 11:23:
 
-> No, I do not want to change it at all. It should remain as is and 
-> always
-> probe for FS so that test below actually works
+> PV label may be in the first sector. In this case label will be
+> overwritten later by boot image. This needs additional check.
 
-But its output makes no sense, there cannot be a filesystem in a PV. It 
-could check for existence of VG AND LV AND filesystem but does it do 
-that right now?
+Pardon my last mail.
 
-Installing Grub is generally a non-destructive operation, apart from 
-overwriting the boot sector.
+ON OLD PV SIGNATURES
+--------------------
 
-Anyway my foot is hurting and I can't sit behind the computer, I will 
-just show the code at some point so to discuss that alright.
+If you have an old PV that had a boatloaderarea, then wiping and or 
+recreating the PV doesn't actually clear or reset or reformat that thing 
+so as to fail.
 
->> I take it you mean:
->> 
->> if (!is_lvm && (ctx.multiple_partmaps || (ctx.dest_partmap && fs) ||
->> (is_ldm && fs)))
->> 
-> 
-> I mean
-> 
-> if (ctx.multiple_partmaps || (ctx.dest_partmap && fs) || ((is_ldm ||
-> is_lvm) && fs))
+It is not necessary to have a VG in order to install grub to a PV.
 
-Yes, I realized. Sorry.
+However, if the VG code is not called (both grub_lvm_detect and 
+grub_diskfilter_get_pv_from_disk) then the code will not know how big 
+the bootloaderarea is going to be (or whether you have one) -- you still 
+don't need a VG, you just need to call that function the way this patch 
+is.
+
+Having or not having a VG in the PV makes no difference as to the 
+results of any operation.
+
+My code currently pretends that having a PV header is enough, and it 
+works out just fine. I have not exhaustively tested what happens if you 
+create a VG after (successfully booting) but I doubt it is going to give 
+issues.
+
+So the most important thing for this checking code currently is that the 
+PV is actually created on a clean disk, ie a simple:
+
+dd if=/dev/zero of=/dev/sda bs=1M count=20
+
+Will ensure correct behaviour.
+
+So it is possible to create a PV without a bootloaderarea on top of an 
+older PV that did have one, and the code will see the data structures of 
+the old one, but the real PV and its VGs will be based on the new one 
+(you can see the difference in that you lose an extent if you create or 
+remove an area of 4M).
+
+So the code is not entirely correct in that sense (And I do not 
+understand it yet at all) but in most cases it functions correctly.
+
+
+LOCATION OF SANITY CHECKING
+---------------------------
+
+Presently what I am doing is to let the code in setup.c only check the 
+basics, if a PV header is present, fine, let's get on with it. The 
+embedding code (in lvm.c) then checks whether everything is alright.
+
+The annoying part is that if (and only if) you have placed your PV 
+header in the first sector (the way we needed to prevent cq. check) it 
+can mean that some info message is going to be output multiple times. 
+Each time the checking function is called, it will see the header 
+sitting in the first sector, and output some message.
+
+Apart from that the error resolution is pretty outstanding currently.
+
+So I propose to:
+
+- not need any VG
+- is_lvm will return true if only a header is present
+- sanity checking is not done much in setup.c unless it is a call to 
+lvm.c
+
+
+If you really have zero sector PV header, currently the "info" message 
+will be output at least twice, and possibly trice:
+
+- in lvm_detect
+- in lvm_embed
+- in any checking function called from setup.c
+
+I have put a parameter to get_lvh that supresses the verbosity if zero.
+
+You will see.
+
+At this point the whole VG initialisation system for embedding is only 
+apparently needed to check the actual bootloaderarea.
+
+
+CURRENT RESULTS:
+----------------
+
+First off, booting works fine from a non-partition setup. I assume there 
+is no difference installing to a disk with a partition table and no LVM.
+
+Personally I cannot get Grub to install on /dev/sda1:
+
+error: cannot find a GRUB drive for /dev/sdal.  Check your device.map.
+
+
+Presently, this is the output if you try to install on a first-sector PV 
+without VG:
+
+info: Scanning for lvm devices on disk hostdisk//dev/sda.
+info: couldn't find ID
+info: LVM signature in first sector.
+warning: installing inside LVM PV, but its header is sitting in the 
+first sector; cannot install there.
+error: embedding is not possible, but this is required for LVM and RAID 
+install.
+
+Upon creating a volume group, LVM will actually restore the PV header to 
+the 2nd sector, if you've botched it.
+
+A zero sector (first sector) PV is just not reality.
+
+They are not recognized.
+
+
+Installing on a PV without bootloaderarea will result in:
+
+info: Scanning for lvm devices on disk hostdisk//dev/sda.
+info: Found array linux.
+info: Inserting hostdisk//dev/sda (+0,976773168) into linux (lvm)
+info: drive = 1.
+info: the size of hostdisk//dev/sda is 976773168.
+info: Scanning for DISKFILTER devices on disk hostdisk//dev/sda.
+warning: you have chosen to install inside an LVM PV, but it doesn't 
+have a bootloader area (check pvcreate --bootloaderareasize).
+error: embedding is not possible, but this is required for LVM and RAID 
+install.
+
+When a VG is present.
+
+I don't think it actually checks for the SIZE of the bootloaderarea but 
+that could easily be added I think.
+
+When you do the same without a VG:
+
+info: Scanning for lvm devices on disk hostdisk//dev/sda.
+info: couldn't find ID
+warning: you have chosen to install inside an LVM PV, but it doesn't 
+have a bootloader area (check pvcreate --bootloaderareasize).
+error: embedding is not possible, but this is required for LVM and RAID 
+install.
 
