@@ -1,49 +1,49 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1b1JW1-0002Yd-1v
-	for mharc-grub-devel@gnu.org; Fri, 13 May 2016 16:16:53 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:48661)
+	id 1b2FCQ-0006r5-5G
+	for mharc-grub-devel@gnu.org; Mon, 16 May 2016 05:52:30 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:43651)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <konrad@char.us.oracle.com>) id 1b1JVy-0002Ts-Bi
-	for grub-devel@gnu.org; Fri, 13 May 2016 16:16:51 -0400
+	(envelope-from <daniel.kiper@oracle.com>) id 1b2FCN-0006o8-Vy
+	for grub-devel@gnu.org; Mon, 16 May 2016 05:52:28 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <konrad@char.us.oracle.com>) id 1b1JVu-00008x-2X
-	for grub-devel@gnu.org; Fri, 13 May 2016 16:16:49 -0400
-Received: from userp1040.oracle.com ([156.151.31.81]:27954)
+	(envelope-from <daniel.kiper@oracle.com>) id 1b2FCJ-0002oQ-Nl
+	for grub-devel@gnu.org; Mon, 16 May 2016 05:52:26 -0400
+Received: from userp1040.oracle.com ([156.151.31.81]:20329)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <konrad@char.us.oracle.com>) id 1b1JVt-00008U-Q0
-	for grub-devel@gnu.org; Fri, 13 May 2016 16:16:46 -0400
+	(envelope-from <daniel.kiper@oracle.com>) id 1b2FCJ-0002oE-DV
+	for grub-devel@gnu.org; Mon, 16 May 2016 05:52:23 -0400
 Received: from userv0022.oracle.com (userv0022.oracle.com [156.151.31.74])
 	by userp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
-	ESMTP id u4DKGfg5018907
+	ESMTP id u4G9qFtW015171
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Fri, 13 May 2016 20:16:42 GMT
-Received: from aserv0122.oracle.com (aserv0122.oracle.com [141.146.126.236])
-	by userv0022.oracle.com (8.14.4/8.13.8) with ESMTP id u4DKGegb030812
+	Mon, 16 May 2016 09:52:15 GMT
+Received: from aserv0121.oracle.com (aserv0121.oracle.com [141.146.126.235])
+	by userv0022.oracle.com (8.14.4/8.13.8) with ESMTP id u4G9qEjM031797
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK);
-	Fri, 13 May 2016 20:16:40 GMT
-Received: from abhmp0015.oracle.com (abhmp0015.oracle.com [141.146.116.21])
-	by aserv0122.oracle.com (8.13.8/8.13.8) with ESMTP id u4DKGdrW004021;
-	Fri, 13 May 2016 20:16:39 GMT
-Received: from char.us.oracle.com (/10.137.176.158)
+	Mon, 16 May 2016 09:52:15 GMT
+Received: from abhmp0006.oracle.com (abhmp0006.oracle.com [141.146.116.12])
+	by aserv0121.oracle.com (8.13.8/8.13.8) with ESMTP id u4G9q8qv021352;
+	Mon, 16 May 2016 09:52:13 GMT
+Received: from olila.local.net-space.pl (/10.175.182.226)
 	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Fri, 13 May 2016 13:16:39 -0700
-Received: by char.us.oracle.com (Postfix, from userid 1000)
-	id 18D096A0111; Fri, 13 May 2016 16:16:38 -0400 (EDT)
-Date: Fri, 13 May 2016 16:16:38 -0400
-From: Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Cc: arvidjaar@gmail.com, phcoder@gmail.com, xen-devel@lists.xensource.com,
-	Ian.Campbell@citrix.com, jcm@redhat.com, julien.grall@linaro.org,
-	leif.lindholm@linaro.org, linaro-uefi@lists.linaro.org,
-	Fu Wei <fu.wei@linaro.org>
-Subject: Re: [PATCH v4 0/4]  arm64,xen: add xen_boot support into grup-mkconfig
-Message-ID: <20160513201638.GA20323@char.us.oracle.com>
-References: <1462889006-23671-1-git-send-email-fu.wei@linaro.org>
+	with ESMTP ; Mon, 16 May 2016 02:52:08 -0700
+Date: Mon, 16 May 2016 11:52:01 +0200
+From: Daniel Kiper <daniel.kiper@oracle.com>
+To: arvidjaar@gmail.com, phcoder@gmail.com, grub-devel@gnu.org
+Cc: andrew.cooper3@citrix.com, cardoe@cardoe.com, david.vrabel@citrix.com,
+	eric.snowberg@oracle.com, fu.wei@linaro.org, gang.wei@intel.com,
+	jgross@suse.com, konrad.wilk@oracle.com, ning.sun@intel.com,
+	pgnet.dev@gmail.com, qiaowei.ren@intel.com,
+	richard.l.maliszewski@intel.com, seth.goldberg@oracle.com,
+	xen-devel@lists.xenproject.org
+Subject: Re: [GRUB2 PATCH v6 0/4] multiboot2: Add two extensions
+Message-ID: <20160516095201.GS26469@olila.local.net-space.pl>
+References: <1459350380-29313-1-git-send-email-daniel.kiper@oracle.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <1462889006-23671-1-git-send-email-fu.wei@linaro.org>
-User-Agent: Mutt/1.5.24 (2015-08-30)
+In-Reply-To: <1459350380-29313-1-git-send-email-daniel.kiper@oracle.com>
+User-Agent: Mutt/1.5.21 (2010-09-15)
 X-Source-IP: userv0022.oracle.com [156.151.31.74]
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
 X-Received-From: 156.151.31.81
@@ -58,59 +58,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 13 May 2016 20:16:51 -0000
+X-List-Received-Date: Mon, 16 May 2016 09:52:29 -0000
 
-On Tue, May 10, 2016 at 10:03:22PM +0800, fu.wei@linaro.org wrote:
-> From: Fu Wei <fu.wei@linaro.org>
-> 
-> This patchset add xen_boot support into grup-mkconfig for
-> generating xen boot entrances automatically
-> 
+Hey,
 
-All of them look good to me.
+On Wed, Mar 30, 2016 at 05:06:15PM +0200, Daniel Kiper wrote:
+> Hi,
+>
+> This patch series:
+>   - enables EFI boot services usage in loaded images
+>     by multiboot2 protocol,
+>   - add support for multiboot2 protocol compatible
+>     relocatable images.
 
-Thanks!
-> Also update the docs/grub.texi for new xen_boot commands.
-> 
-> This patchset has been tested on Foudation model with a bug fix:
-> http://lists.gnu.org/archive/html/grub-devel/2016-02/msg00205.html
-> 
-> ChangeLog:
-> v4: http://lists.gnu.org/archive/html/grub-devel/2016-05/
->     according to the XSM loading mechanism of Xen(upstreamed),
->     update the introduction of xen_module commands in docs/grub.texi
-> 
-> v3: http://lists.gnu.org/archive/html/grub-devel/2016-02/msg00314.html
->     reorder the patches
->     update the introduction of xen_module commands in docs/grub.texi
-> 
-> v2: http://lists.gnu.org/archive/html/grub-devel/2016-02/msg00282.html
->     add "--nounzip" option support in xen_module
->     use "feature_xen_boot" instead of "grub_xen_boot"
->     update the introduction of xen boot commands in docs/grub.texi
-> 
-> v1 :first upstream patchset:
->     http://lists.gnu.org/archive/html/grub-devel/2016-02/msg00264.html
-> 
-> Fu Wei (4):
->   i386,xen: Add xen_hypervisor and xen_module aliases for i386
->   arm64: add "--nounzip" option support in xen_module command
->   * util/grub.d/20_linux_xen.in: Add xen_boot command support
->   arm64: update the introduction of xen boot commands in docs/grub.texi
-> 
->  docs/grub.texi                    | 33 ++++++++++-----------------------
->  grub-core/loader/arm64/xen_boot.c | 17 +++++++++++++++++
->  grub-core/loader/i386/xen.c       |  7 +++++++
->  grub-core/normal/main.c           |  2 +-
->  util/grub.d/20_linux_xen.in       | 13 ++++++++++---
->  5 files changed, 45 insertions(+), 27 deletions(-)
-> 
-> -- 
-> 2.5.5
-> 
-> 
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
+Any chance to get it merged soon?
+
+By the way, I am going to update multiboot2 proto doc and add description
+of new features introduced by this patch series. Should I base my work
+on multiboot2 branch found in git://git.savannah.gnu.org/grub.git?
+
+Daniel
 
