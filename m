@@ -1,51 +1,39 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1b2QWY-0001uL-68
-	for mharc-grub-devel@gnu.org; Mon, 16 May 2016 17:58:02 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:32814)
+	id 1b2jJG-0002ht-8F
+	for mharc-grub-devel@gnu.org; Tue, 17 May 2016 14:01:34 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:33587)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <bruno.doutriaux@gmail.com>) id 1b2QWV-0001p1-7T
-	for grub-devel@gnu.org; Mon, 16 May 2016 17:58:00 -0400
+	(envelope-from <list@xenhideout.nl>) id 1b2jJD-0002hC-5K
+	for grub-devel@gnu.org; Tue, 17 May 2016 14:01:32 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <bruno.doutriaux@gmail.com>) id 1b2QWT-0003No-0B
-	for grub-devel@gnu.org; Mon, 16 May 2016 17:57:58 -0400
-Received: from mail-wm0-x22d.google.com ([2a00:1450:400c:c09::22d]:36016)
+	(envelope-from <list@xenhideout.nl>) id 1b2jJ8-0006Q7-TE
+	for grub-devel@gnu.org; Tue, 17 May 2016 14:01:30 -0400
+Received: from smtp1.dds.nl ([91.142.252.201]:29903)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <bruno.doutriaux@gmail.com>) id 1b2QWS-0003Nf-PK
-	for grub-devel@gnu.org; Mon, 16 May 2016 17:57:56 -0400
-Received: by mail-wm0-x22d.google.com with SMTP id n129so117538423wmn.1
-	for <grub-devel@gnu.org>; Mon, 16 May 2016 14:57:56 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:date:message-id:subject:from:to;
-	bh=hdpiaw68ySXCdl5sGXfp6ocvd9eR26zgp3xWRBpiMtY=;
-	b=XtCw6/3KlCCZRHePsBQlA9OUZKpBicltNWhlIIvnaInUGcpwIUtiE0mGLuXjfVt9QF
-	YJbfNEEwnNbmLHmwRGYfb2XUPLIIbBY/Wnq5H/Wwik6rFz/yTWNi1uTh2cSsR7pU3gyG
-	LCdWN+OCNPRs00/l4oqJEpdGEvlGu41zg1gBLNo0P+h3O5UH2IkI5uVWXMqCaZSjV52w
-	yXgN39ggx/JGC0kFWi9O3OaqgP8Q6M93HqfGRlUNmeXE1FY8P150c145LFo66ZOqeaPW
-	gKJoBdhRRqPapaQXT37X8nav/YZS0KzR49Uwx2j0UGVkoL/bfi+xZXEiWLgUz7eSRWtJ
-	Kf6g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20130820;
-	h=x-gm-message-state:mime-version:date:message-id:subject:from:to;
-	bh=hdpiaw68ySXCdl5sGXfp6ocvd9eR26zgp3xWRBpiMtY=;
-	b=csZiQEyIS4M+2nzb5abMQJsN//ox873qH095SYotkcGwBX1hmkQ5scFWByec6REloA
-	7XLKxvrsT9fWXLVV0pd2n1a2pvr1D8XS2y+5for5TLKRSllTi/lI3SVNqC6Gmr3K+xKR
-	20ALl4xMfi4xZeBihumPaSXxNmA6tWGUjqHaHCWyLuI4PX5mwqQcG4SHzHRW4tnnvbxv
-	yOhR0KtuPvrRjIc1JOcaThu1ofsViLxwpBiESLqrCyfJuJnE5oxFy9Wou4OZvh5fSUHD
-	+FkxGQTsH3/O0tETl1+1hBzEEq+IUamBS3Hp2OIDkJ6H6YdnGEnPlJHGf/M1K2FCyy8d
-	QLRw==
-X-Gm-Message-State: AOPr4FUDREPX4yC8MqsxoORIkRtIwlugp7uzbCEoTNWE7+kOZrsZ7MOnHKNTQvtOK/LR7odZyvgJ3KzEwHCLMg==
+	(envelope-from <list@xenhideout.nl>) id 1b2jJ8-0006Pg-MW
+	for grub-devel@gnu.org; Tue, 17 May 2016 14:01:26 -0400
+Received: from webmail.dds.nl (app1.dds.nl [81.21.136.61])
+	by smtp1.dds.nl (Postfix) with ESMTP id C52207FC8C
+	for <grub-devel@gnu.org>; Tue, 17 May 2016 20:01:21 +0200 (CEST)
 MIME-Version: 1.0
-X-Received: by 10.28.54.33 with SMTP id d33mr21024416wma.62.1463435875692;
-	Mon, 16 May 2016 14:57:55 -0700 (PDT)
-Received: by 10.194.58.167 with HTTP; Mon, 16 May 2016 14:57:55 -0700 (PDT)
-Date: Mon, 16 May 2016 23:57:55 +0200
-Message-ID: <CAA1V=fF3cTxnY5RBthBwoKtwpR6PN=g2HHro67E9KutFOvQMag@mail.gmail.com>
-Subject: background image on grub
-From: Bruno Doutriaux - ABCD Informatique <bruno.doutriaux@gmail.com>
-To: grub-devel@gnu.org
-Content-Type: multipart/alternative; boundary=001a1143608c85b8b50532fcb72d
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2a00:1450:400c:c09::22d
+Content-Type: text/plain; charset=UTF-8;
+ format=flowed
+Date: Tue, 17 May 2016 20:01:21 +0200
+From: Dryden Personalis <list@xenhideout.nl>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: [PATCH] Install to LVM PVs
+In-Reply-To: <57302925.2000000@gmail.com>
+References: <baeaa6d800c3efa6c1557cae48caa0f2@dds.nl>
+	<572ED720.30800@gmail.com> <b0e98971a9db1d373f91d236a94644f5@dds.nl>
+	<57302925.2000000@gmail.com>
+Message-ID: <8754e20b9a1b8071704917d057092968@dds.nl>
+X-Sender: list@xenhideout.nl
+User-Agent: Roundcube Webmail/1.1.5
+X-Virus-Scanned: clamav-milter 0.99.1 at smtp1
+X-Virus-Status: Clean
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic]
+X-Received-From: 91.142.252.201
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -57,47 +45,100 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 16 May 2016 21:58:00 -0000
+X-List-Received-Date: Tue, 17 May 2016 18:01:32 -0000
 
---001a1143608c85b8b50532fcb72d
-Content-Type: text/plain; charset=UTF-8
-
-Hello,
-
-i've tried to use the linux softwre grub-optmizer to make it easy to edit
-my grub screen. but i was unable to put as background image a tux linux
-background image
-
-what should I do to make it possible to use this picture on the background
-image ?
+Andrei Borzenkov schreef op 09-05-2016 8:07:
 
 
-Cordialement,
------------------------------
-Bruno DOUTRIAUX
-03 27 40 22 66
-06 58 60 39 53
+I'm sorry, this email had gone missing from my system. I just found it=20
+back in the trash, after thinking I had already searched for it.
 
-<http://depannages-informatique.herobo.com>
+I'm not sure why no one responds anymore, of course Andrei was the only=20
+one to respond in the first place. I hope nothing is the matter with=20
+Andrei himself, I mean it could be personal circumstances.
 
---001a1143608c85b8b50532fcb72d
-Content-Type: text/html; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+I have basically implemented all suggestions, with just two questions=20
+that I would like to have answered:
 
-<div dir=3D"ltr"><div><div>Hello,<br><br></div>i&#39;ve tried to use the li=
-nux softwre grub-optmizer to make it easy to edit my grub screen. but i was=
- unable to put as background image a tux linux background image<br><br></di=
-v>what should I do to make it possible to use this picture on the backgroun=
-d image ?<br><br><br clear=3D"all"><div><div><div><div><div class=3D"gmail_=
-signature"><div dir=3D"ltr"><div><div dir=3D"ltr"><div><div dir=3D"ltr"><di=
-v><div dir=3D"ltr"><div><div dir=3D"ltr"><div><div dir=3D"ltr"><div><div di=
-r=3D"ltr"><div><div dir=3D"ltr"><div><div><div><div dir=3D"ltr"><div><div d=
-ir=3D"ltr">Cordialement,<br>-----------------------------<br>Bruno DOUTRIAU=
-X<br>03 27 40 22 66<br>06 58 60 39 53<br><br></div></div></div></div></div>
-<a href=3D"http://depannages-informatique.herobo.com" target=3D"_blank"></a=
-></div></div></div></div></div></div></div></div></div></div></div></div></=
-div></div></div></div></div></div>
-</div></div></div></div>
+- is it okay to drop the requirement of having a VG configured in the PV
+- is it okay to skip the FS-presence test in a LVM that cannot have it=20
+in any case?
 
---001a1143608c85b8b50532fcb72d--
+If the group or the ones in charge of this software would be willing to=20
+shed their light on these issues, I could at least make something that=20
+you would agree with, if it would be intended for real submission.
+
+So from my perspective the feature works, I tend to think these are the=20
+only choices to make, and perhaps additional safety checks are required=20
+to deal with the size of the bootloaderarea, which I can look into if=20
+needed.
+
+Presently I do not have the knowledge about the PV structure yet.
+
+I did not write the original patch, after all.
+
+I could easily test or demonstrate what would happen if the=20
+bootloaderareasize were really small; whether grub would overwrite=20
+essential structures if I did.
+
+I think safety is the biggest requirement here?
+
+As demonstrated, booting itself is not an issue except that I cannot=20
+test installing on partitions (at all) currently. I do not know why, but=20
+Grub on my system will not install on any partition whatsoever, not the=20
+new version, or the standard ubuntu version.
+
+I have still not installed my system again on that harddisk, still=20
+working off of a USB stick. ;-). So I am actually waiting with=20
+installing until people have indicated whether additional development or=20
+testing is required?
+
+I would hope to work with you on this.
+
+(Not just grub, I'm also worried about LVM thin safety, but that is=20
+another issue).
+
+I'm sorry if I seem not to understand how things work around here, or if=20
+I actually do not (understand). I have tried to reach Andrei off-list,=20
+but no response. But I've waited for a week, so I need to go and start=20
+doing something else if it is not going to happen anyway.
+
+So please.
+
+And regards, and thanks for cooperating (thus far) and of having been of=20
+help, in any case, regardless. Regards.
+
+
+
+> 08.05.2016 16:01, Dryden Personalis =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
+>>=20
+>>>> -    if (fs_probe)
+>>>> +    if (!is_lvm && fs_probe)
+>>>=20
+>>> No, we want to probe for FS here to eliminate corner case of both PV=20
+>>> and
+>>> FS metadata.
+>>=20
+>> You mean you want to change it to:
+>>=20
+>=20
+> No, I do not want to change it at all. It should remain as is and=20
+> always
+> probe for FS so that test below actually works
+> ...
+>>> And you need to add check for LVM here
+>>>=20
+>>>     if (ctx.multiple_partmaps || (ctx.dest_partmap && fs) || (is_ldm
+>>> && fs))
+>>=20
+>> I take it you mean:
+>>=20
+>> if (!is_lvm && (ctx.multiple_partmaps || (ctx.dest_partmap && fs) ||
+>> (is_ldm && fs)))
+>>=20
+>=20
+> I mean
+>=20
+> if (ctx.multiple_partmaps || (ctx.dest_partmap && fs) || ((is_ldm ||
+> is_lvm) && fs))
 
