@@ -1,47 +1,31 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1b39j5-0005rC-A8
-	for mharc-grub-devel@gnu.org; Wed, 18 May 2016 18:13:59 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:39893)
+	id 1b3O9P-0002ep-3t
+	for mharc-grub-devel@gnu.org; Thu, 19 May 2016 09:38:07 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:41916)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <charles@dyfis.net>) id 1b39j3-0005qz-7m
-	for grub-devel@gnu.org; Wed, 18 May 2016 18:13:58 -0400
+	(envelope-from <agraf@suse.de>) id 1b3O9I-0002dp-Vy
+	for grub-devel@gnu.org; Thu, 19 May 2016 09:38:06 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <charles@dyfis.net>) id 1b39j1-0007ir-8C
-	for grub-devel@gnu.org; Wed, 18 May 2016 18:13:56 -0400
-Received: from mail-ig0-x230.google.com ([2607:f8b0:4001:c05::230]:35396)
+	(envelope-from <agraf@suse.de>) id 1b3O9E-000613-13
+	for grub-devel@gnu.org; Thu, 19 May 2016 09:37:59 -0400
+Received: from mx2.suse.de ([195.135.220.15]:45512)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <charles@dyfis.net>) id 1b39j1-0007id-0j
-	for grub-devel@gnu.org; Wed, 18 May 2016 18:13:55 -0400
-Received: by mail-ig0-x230.google.com with SMTP id bi2so103956763igb.0
-	for <grub-devel@gnu.org>; Wed, 18 May 2016 15:13:54 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dyfis.net; s=google;
-	h=mime-version:from:date:message-id:subject:to;
-	bh=YnSlOwQk3OmA5SI/GLjKykBfHrhg0obrB0w2RqTiplc=;
-	b=swMamnBwbQ9GcPQEDnViCdBgWVPDeHwvxRcEKVsWY+T8pF/D709DnHjTE65oAHy3E4
-	B9TmF/0KaZc/jHiImEkfNTjfbSIWqkvZxC1qamX60z+0rw0PgcfvOAetuJk8Fk+Q6epC
-	qpU9b+f3FhwqhO/RNflk2PIeqRBRUEE98XPZ0=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20130820;
-	h=x-gm-message-state:mime-version:from:date:message-id:subject:to;
-	bh=YnSlOwQk3OmA5SI/GLjKykBfHrhg0obrB0w2RqTiplc=;
-	b=TB5kPcurjmctMUv46bOnqrgDLPSeaiL58hzMLF3ai2yuC1RcdUnpzkARhKpqsOQVq4
-	aQMLccbQSd86scn9lnO+j8Mvsm46hJt+Jzf5orU3Q+7hUPhr1X84wFOe3O4yWDLMbQJ2
-	0CZAi6Gpwd5DmBABwOhugzoJAm5nQ5+tYIN8pqnJKcvCb3CcOvH6TUJ8pK6VmqFwJzxO
-	mIN1+aEMsKsTRLO4Qjy0MBXtOQ49k8CmF47TTfdlCuJwPwok0hnTZ2+9OyIsqK3XLBre
-	Y88PzOH3I6eT6kUBNfXC38xzSv/iRZ2XB8OM5xgEqAz+ex+w3ZO+YCuHTEX4JciTv+Ia
-	aqsQ==
-X-Gm-Message-State: AOPr4FVQGTYgrK5kzfQS4s7I8wEX4tlUIDKSOxQ7mPTX9DPy9xeIQ1K5cGDe1XKsgV2v8O6TPBt4TJ+52taHGw==
-X-Received: by 10.50.154.162 with SMTP id vp2mr282357igb.15.1463609634014;
-	Wed, 18 May 2016 15:13:54 -0700 (PDT)
-MIME-Version: 1.0
-From: Charles Duffy <charles@dyfis.net>
-Date: Wed, 18 May 2016 22:13:44 +0000
-Message-ID: <CAEHm_shA+kLfr6VCnOMJNM46Fhurm8E=35Xed8gqUFWFtPYNkg@mail.gmail.com>
-Subject: Debugging modules built into a GRUB image w/ gdb
-To: "grub-devel@gnu.org" <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary=14dae93407f35379090533252ce9
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2607:f8b0:4001:c05::230
+	(envelope-from <agraf@suse.de>) id 1b3O9D-0005z2-OT
+	for grub-devel@gnu.org; Thu, 19 May 2016 09:37:55 -0400
+X-Virus-Scanned: by amavisd-new at test-mx.suse.de
+Received: from relay2.suse.de (charybdis-ext.suse.de [195.135.220.254])
+	by mx2.suse.de (Postfix) with ESMTP id 5F497AAB6
+	for <grub-devel@gnu.org>; Thu, 19 May 2016 13:37:52 +0000 (UTC)
+From: Alexander Graf <agraf@suse.de>
+To: grub-devel@gnu.org
+Cc: mchang@suse.com
+Subject: [PATCH] efi: Free malloc regions on exit
+Date: Thu, 19 May 2016 15:37:52 +0200
+Message-Id: <1463665072-32385-1-git-send-email-agraf@suse.de>
+X-Mailer: git-send-email 1.8.5.6
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x (no
+	timestamps) [generic]
+X-Received-From: 195.135.220.15
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -53,42 +37,92 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 18 May 2016 22:13:58 -0000
+X-List-Received-Date: Thu, 19 May 2016 13:38:06 -0000
 
---14dae93407f35379090533252ce9
-Content-Type: text/plain; charset=UTF-8
+When we exit grub, we don't free all the memory that we allocated earlier
+for our heap region. This can cause problems with setups where you try
+to descend the boot order using "exit" entries, such as PXE -> HD boot
+scenarios.
 
-Howdy --
+Signed-off-by: Alexander Graf <agraf@suse.de>
+---
+ grub-core/kern/efi/init.c |  1 +
+ grub-core/kern/efi/mm.c   | 24 ++++++++++++++++++++++++
+ include/grub/efi/efi.h    |  1 +
+ 3 files changed, 26 insertions(+)
 
-I'm trying to track down an issue encountered wherein a grub.cfg on a
-memdisk is only successfully loaded with check_signatures=no, despite
-grub_pubkey_open containing code which appears to explicitly exempt the
-case where io->device->disk->id == GRUB_DISK_DEVICE_MEMDISK_ID from
-enforcement.
+diff --git a/grub-core/kern/efi/init.c b/grub-core/kern/efi/init.c
+index e9c85de..b848014 100644
+--- a/grub-core/kern/efi/init.c
++++ b/grub-core/kern/efi/init.c
+@@ -77,4 +77,5 @@ grub_efi_fini (void)
+ {
+   grub_efidisk_fini ();
+   grub_console_fini ();
++  grub_efi_memory_fini ();
+ }
+diff --git a/grub-core/kern/efi/mm.c b/grub-core/kern/efi/mm.c
+index 20a47aa..4cd5971 100644
+--- a/grub-core/kern/efi/mm.c
++++ b/grub-core/kern/efi/mm.c
+@@ -49,6 +49,12 @@ static grub_efi_uintn_t finish_desc_size;
+ static grub_efi_uint32_t finish_desc_version;
+ int grub_efi_is_finished = 0;
+ 
++struct efi_allocation {
++	grub_uint64_t start_addr;
++	grub_uint64_t pages;
++} efi_allocated_memory[16];
++unsigned int efi_allocated_memory_idx = 0;
++
+ /* Allocate pages. Return the pointer to the first of allocated pages.  */
+ void *
+ grub_efi_allocate_pages (grub_efi_physical_address_t address,
+@@ -408,6 +414,13 @@ add_memory_regions (grub_efi_memory_descriptor_t *memory_map,
+ 		    (void *) ((grub_addr_t) start),
+ 		    (unsigned) pages);
+ 
++      /* Track up to 16 regions that we allocate from */
++      if (efi_allocated_memory_idx < ARRAY_SIZE(efi_allocated_memory)) {
++        efi_allocated_memory[efi_allocated_memory_idx].start_addr = start;
++        efi_allocated_memory[efi_allocated_memory_idx].pages = pages;
++        efi_allocated_memory_idx++;
++      }
++
+       grub_mm_init_region (addr, PAGES_TO_BYTES (pages));
+ 
+       required_pages -= pages;
+@@ -419,6 +432,17 @@ add_memory_regions (grub_efi_memory_descriptor_t *memory_map,
+     grub_fatal ("too little memory");
+ }
+ 
++void
++grub_efi_memory_fini (void)
++{
++  unsigned int i;
++
++  for (i = 0; i < efi_allocated_memory_idx; i++) {
++    grub_efi_free_pages (efi_allocated_memory[i].start_addr,
++                         efi_allocated_memory[i].pages);
++  }
++}
++
+ #if 0
+ /* Print the memory map.  */
+ static void
+diff --git a/include/grub/efi/efi.h b/include/grub/efi/efi.h
+index 0e6fd86..545e7ce 100644
+--- a/include/grub/efi/efi.h
++++ b/include/grub/efi/efi.h
+@@ -48,6 +48,7 @@ EXPORT_FUNC(grub_efi_get_memory_map) (grub_efi_uintn_t *memory_map_size,
+ 				      grub_efi_uintn_t *map_key,
+ 				      grub_efi_uintn_t *descriptor_size,
+ 				      grub_efi_uint32_t *descriptor_version);
++void grub_efi_memory_fini (void);
+ grub_efi_loaded_image_t *EXPORT_FUNC(grub_efi_get_loaded_image) (grub_efi_handle_t image_handle);
+ void EXPORT_FUNC(grub_efi_print_device_path) (grub_efi_device_path_t *dp);
+ char *EXPORT_FUNC(grub_efi_get_filename) (grub_efi_device_path_t *dp);
+-- 
+1.8.5.6
 
-My grub EFI binary is built with grub-mkimage, with a complete list of
-required module names passed on the command line. When I attach with gdb,
-grub_dl_head is a null pointer, so dump_module_sections never executes in
-load_all_modules, and I don't get symbols loaded -- particularly for
-verify.mod, that being of immediate interest.
-
-Pointers?
-
---14dae93407f35379090533252ce9
-Content-Type: text/html; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"ltr">Howdy --<div><br></div><div>I&#39;m trying to track down a=
-n issue encountered wherein a grub.cfg on a memdisk is only successfully lo=
-aded with check_signatures=3Dno, despite grub_pubkey_open containing code w=
-hich appears to explicitly exempt the case where io-&gt;device-&gt;disk-&gt=
-;id =3D=3D=C2=A0GRUB_DISK_DEVICE_MEMDISK_ID from enforcement.</div><div><br=
-></div><div>My grub EFI binary is built with grub-mkimage, with a complete =
-list of required module names passed on the command line. When I attach wit=
-h gdb, grub_dl_head is a null pointer, so dump_module_sections never execut=
-es in load_all_modules, and I don&#39;t get symbols loaded -- particularly =
-for verify.mod, that being of immediate interest.</div><div><br></div><div>=
-Pointers?</div></div>
-
---14dae93407f35379090533252ce9--
 
