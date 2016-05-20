@@ -1,31 +1,62 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1b3O9P-0002ep-3t
-	for mharc-grub-devel@gnu.org; Thu, 19 May 2016 09:38:07 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:41916)
+	id 1b3ZxN-00028L-37
+	for mharc-grub-devel@gnu.org; Thu, 19 May 2016 22:14:29 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:50447)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <agraf@suse.de>) id 1b3O9I-0002dp-Vy
-	for grub-devel@gnu.org; Thu, 19 May 2016 09:38:06 -0400
+	(envelope-from <fu.wei@linaro.org>) id 1b3ZxK-000277-LR
+	for grub-devel@gnu.org; Thu, 19 May 2016 22:14:27 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <agraf@suse.de>) id 1b3O9E-000613-13
-	for grub-devel@gnu.org; Thu, 19 May 2016 09:37:59 -0400
-Received: from mx2.suse.de ([195.135.220.15]:45512)
+	(envelope-from <fu.wei@linaro.org>) id 1b3ZxI-0004gk-8T
+	for grub-devel@gnu.org; Thu, 19 May 2016 22:14:25 -0400
+Received: from mail-oi0-x22b.google.com ([2607:f8b0:4003:c06::22b]:35660)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <agraf@suse.de>) id 1b3O9D-0005z2-OT
-	for grub-devel@gnu.org; Thu, 19 May 2016 09:37:55 -0400
-X-Virus-Scanned: by amavisd-new at test-mx.suse.de
-Received: from relay2.suse.de (charybdis-ext.suse.de [195.135.220.254])
-	by mx2.suse.de (Postfix) with ESMTP id 5F497AAB6
-	for <grub-devel@gnu.org>; Thu, 19 May 2016 13:37:52 +0000 (UTC)
-From: Alexander Graf <agraf@suse.de>
-To: grub-devel@gnu.org
-Cc: mchang@suse.com
-Subject: [PATCH] efi: Free malloc regions on exit
-Date: Thu, 19 May 2016 15:37:52 +0200
-Message-Id: <1463665072-32385-1-git-send-email-agraf@suse.de>
-X-Mailer: git-send-email 1.8.5.6
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x (no
-	timestamps) [generic]
-X-Received-From: 195.135.220.15
+	(envelope-from <fu.wei@linaro.org>) id 1b3ZxH-0004gd-RJ
+	for grub-devel@gnu.org; Thu, 19 May 2016 22:14:24 -0400
+Received: by mail-oi0-x22b.google.com with SMTP id x19so158605111oix.2
+	for <grub-devel@gnu.org>; Thu, 19 May 2016 19:14:22 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linaro.org; s=google;
+	h=mime-version:in-reply-to:references:date:message-id:subject:from:to
+	:cc; bh=IU+OLIjvUH0SF/L+U613gFg8pl+vB9M0FoQ1ir269aY=;
+	b=UllcInlnHimbIL+/RYH/HYIxsPeRhE4ISvB3eYXAjVTX321zVErkRG3PNuBFQ3pAci
+	YvNg6BMKny7RM3Abmzg4/QgkNvp5KLjL6x/QwDd06Vs2cqgXoBM07t2v7m9s2WroJXg7
+	i+Hkw6JCfxMzsG+1JrJdu0Ktf6r9avS9tCvbc=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20130820;
+	h=x-gm-message-state:mime-version:in-reply-to:references:date
+	:message-id:subject:from:to:cc;
+	bh=IU+OLIjvUH0SF/L+U613gFg8pl+vB9M0FoQ1ir269aY=;
+	b=B/pHmZY0Vm15CEkPxkiKTCt/crBK3bS/GQHDzTlK4sxdKD+f2P6htcnnYGWwWg2XfH
+	7fDIBiRYrYyEWctmJvBk3XGDc/6ysik4gc6N6qjcennr7mKWKzZjVZizVHBoboGjCcu4
+	4QAq469zaRFL0xqoJ1h/EB0DYMvz3XW80DL+XWEceYY0HJ+bW+qTJly5u7DZB++BQ89X
+	g8exOtGrolLoqwyuPDiwnYeFqooLaT7ZcxbBwh+JOnCq9/eGWABNKbrauULGJ4qrycIT
+	uRe+kCZt2Nr3kvIosI6CHE/OFL//1QLXPg9pCVCAcvSQvCH/lyASugwlqslP3uoLpkK4
+	02Yw==
+X-Gm-Message-State: AOPr4FVLjNoEvRG7yA12ZPWAwurd/2OaDTjtrlNkoCRdKVq1A7J9P7XW2dTOrmS/Ava9O7B/ZfLtmE6EYIkGUwge
+MIME-Version: 1.0
+X-Received: by 10.202.177.198 with SMTP id a189mr248221oif.37.1463710462454;
+	Thu, 19 May 2016 19:14:22 -0700 (PDT)
+Received: by 10.202.168.87 with HTTP; Thu, 19 May 2016 19:14:22 -0700 (PDT)
+In-Reply-To: <5739AED1.1020004@arm.com>
+References: <1462889006-23671-1-git-send-email-fu.wei@linaro.org>
+	<1462889006-23671-5-git-send-email-fu.wei@linaro.org>
+	<5739AED1.1020004@arm.com>
+Date: Fri, 20 May 2016 10:14:22 +0800
+Message-ID: <CADyBb7ugMfRfWEkn9oKK_n9cOHCrgnYD1sXu6Wmny6TuL1QYTQ@mail.gmail.com>
+Subject: Re: [Xen-devel] [PATCH v4 4/4] arm64: update the introduction of xen
+	boot commands in docs/grub.texi
+From: Fu Wei <fu.wei@linaro.org>
+To: Julien Grall <julien.grall@arm.com>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>,
+	Andrei Borzenkov <arvidjaar@gmail.com>, 
+	Vladimir Serbinenko <phcoder@gmail.com>, xen-devel@lists.xensource.com, 
+	Ian Campbell <Ian.Campbell@citrix.com>, Jon Masters <jcm@redhat.com>, 
+	Julien Grall <julien.grall@linaro.org>,
+	Leif Lindholm <leif.lindholm@linaro.org>, 
+	Linaro UEFI Mailman List <linaro-uefi@lists.linaro.org>,
+	Stefano Stabellini <sstabellini@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 2607:f8b0:4003:c06::22b
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -37,92 +68,112 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 19 May 2016 13:38:06 -0000
+X-List-Received-Date: Fri, 20 May 2016 02:14:27 -0000
 
-When we exit grub, we don't free all the memory that we allocated earlier
-for our heap region. This can cause problems with setups where you try
-to descend the boot order using "exit" entries, such as PXE -> HD boot
-scenarios.
+Hi Julien,
 
-Signed-off-by: Alexander Graf <agraf@suse.de>
----
- grub-core/kern/efi/init.c |  1 +
- grub-core/kern/efi/mm.c   | 24 ++++++++++++++++++++++++
- include/grub/efi/efi.h    |  1 +
- 3 files changed, 26 insertions(+)
+On 16 May 2016 at 19:28, Julien Grall <julien.grall@arm.com> wrote:
+> Hi Fu Wei,
+>
+> (CC Stefano)
+>
+>
+> On 10/05/16 15:03, fu.wei@linaro.org wrote:
+>>
+>> From: Fu Wei <fu.wei@linaro.org>
+>>
+>> delete: xen_linux, xen_initrd, xen_xsm
+>> add: xen_module
+>>
+>> This update bases on
+>>      commit 0edd750e50698854068358ea53528100a9192902
+>>      Author: Vladimir Serbinenko <phcoder@gmail.com>
+>>      Date:   Fri Jan 22 10:18:47 2016 +0100
+>>
+>>          xen_boot: Remove obsolete module type distinctions.
+>>
+>> Also bases on the module loading mechanism of Xen code:
+>> 488c2a8 docs/arm64: clarify the documention for loading XSM support
+>> 67831c4 docs/arm64: update the documentation for loading XSM support
+>> ca32012 xen/arm64: check XSM Magic from the second unknown module.
+>>
+>> Signed-off-by: Fu Wei <fu.wei@linaro.org>
+>> ---
+>>   docs/grub.texi | 33 ++++++++++-----------------------
+>>   1 file changed, 10 insertions(+), 23 deletions(-)
+>>
+>> diff --git a/docs/grub.texi b/docs/grub.texi
+>> index 82f6fa4..df6018a 100644
+>> --- a/docs/grub.texi
+>> +++ b/docs/grub.texi
+>> @@ -3861,9 +3861,7 @@ you forget a command, you can run the command
+>> @command{help}
+>>   * videoinfo::                   List available video modes
+>>   @comment * xen_*::              Xen boot commands
+>>   * xen_hypervisor::              Load xen hypervisor binary
+>> -* xen_linux::                   Load dom0 kernel for xen hypervisor
+>> -* xen_initrd::                  Load dom0 initrd for dom0 kernel
+>> -* xen_xsm::                     Load xen security module for xen
+>> hypervisor
+>> +* xen_module::                  Load xen modules for xen hypervisor
+>>   @end menu
+>>
+>>
+>> @@ -5141,30 +5139,19 @@ verbatim as the @dfn{kernel command-line}. Any
+>> other binaries must be
+>>   reloaded after using this command.
+>>   @end deffn
+>>
+>> -@node xen_linux
+>> -@subsection xen_linux
+>> +@node xen_module
+>> +@subsection xen_module
+>>
+>> -@deffn Command xen_linux file [arguments]
+>> -Load a dom0 kernel image for xen hypervisor at the booting process of
+>> xen.
+>> +@deffn Command xen_module [--nounzip] file [arguments]
+>> +Load a module for xen hypervisor at the booting process of xen.
+>>   The rest of the line is passed verbatim as the module command line.
+>> +Modules should be loaded in the following order:
+>> +The 1st module: dom0 kernel image
+>> +The 2nd module: dom0 ramdisk (optional, if the ramdisk is present, it
+>> must
+>> +always be the second module)
+>> +If the XSM is present, it can be loaded at any time after the 1st module.
+>
+>
+> I find the instruction confusing. You wrote that XSM can be loaded any time
+> after the 1st module, but just before you wrote that ramdisk should always
+> be the first one.
+>
+> What about:
+> "Modules should be loaded in the following order:
+>  - dom0 kernel image
+>  - dom0 ramdisk if present
+>  - XSM policy if present"
 
-diff --git a/grub-core/kern/efi/init.c b/grub-core/kern/efi/init.c
-index e9c85de..b848014 100644
---- a/grub-core/kern/efi/init.c
-+++ b/grub-core/kern/efi/init.c
-@@ -77,4 +77,5 @@ grub_efi_fini (void)
- {
-   grub_efidisk_fini ();
-   grub_console_fini ();
-+  grub_efi_memory_fini ();
- }
-diff --git a/grub-core/kern/efi/mm.c b/grub-core/kern/efi/mm.c
-index 20a47aa..4cd5971 100644
---- a/grub-core/kern/efi/mm.c
-+++ b/grub-core/kern/efi/mm.c
-@@ -49,6 +49,12 @@ static grub_efi_uintn_t finish_desc_size;
- static grub_efi_uint32_t finish_desc_version;
- int grub_efi_is_finished = 0;
- 
-+struct efi_allocation {
-+	grub_uint64_t start_addr;
-+	grub_uint64_t pages;
-+} efi_allocated_memory[16];
-+unsigned int efi_allocated_memory_idx = 0;
-+
- /* Allocate pages. Return the pointer to the first of allocated pages.  */
- void *
- grub_efi_allocate_pages (grub_efi_physical_address_t address,
-@@ -408,6 +414,13 @@ add_memory_regions (grub_efi_memory_descriptor_t *memory_map,
- 		    (void *) ((grub_addr_t) start),
- 		    (unsigned) pages);
- 
-+      /* Track up to 16 regions that we allocate from */
-+      if (efi_allocated_memory_idx < ARRAY_SIZE(efi_allocated_memory)) {
-+        efi_allocated_memory[efi_allocated_memory_idx].start_addr = start;
-+        efi_allocated_memory[efi_allocated_memory_idx].pages = pages;
-+        efi_allocated_memory_idx++;
-+      }
-+
-       grub_mm_init_region (addr, PAGES_TO_BYTES (pages));
- 
-       required_pages -= pages;
-@@ -419,6 +432,17 @@ add_memory_regions (grub_efi_memory_descriptor_t *memory_map,
-     grub_fatal ("too little memory");
- }
- 
-+void
-+grub_efi_memory_fini (void)
-+{
-+  unsigned int i;
-+
-+  for (i = 0; i < efi_allocated_memory_idx; i++) {
-+    grub_efi_free_pages (efi_allocated_memory[i].start_addr,
-+                         efi_allocated_memory[i].pages);
-+  }
-+}
-+
- #if 0
- /* Print the memory map.  */
- static void
-diff --git a/include/grub/efi/efi.h b/include/grub/efi/efi.h
-index 0e6fd86..545e7ce 100644
---- a/include/grub/efi/efi.h
-+++ b/include/grub/efi/efi.h
-@@ -48,6 +48,7 @@ EXPORT_FUNC(grub_efi_get_memory_map) (grub_efi_uintn_t *memory_map_size,
- 				      grub_efi_uintn_t *map_key,
- 				      grub_efi_uintn_t *descriptor_size,
- 				      grub_efi_uint32_t *descriptor_version);
-+void grub_efi_memory_fini (void);
- grub_efi_loaded_image_t *EXPORT_FUNC(grub_efi_get_loaded_image) (grub_efi_handle_t image_handle);
- void EXPORT_FUNC(grub_efi_print_device_path) (grub_efi_device_path_t *dp);
- char *EXPORT_FUNC(grub_efi_get_filename) (grub_efi_device_path_t *dp);
+yes, Thanks for your suggestion, it's simpler and less confused.
+
+will do.
+
+>
+> Regards,
+>
+> --
+> Julien Grall
+
+
+
 -- 
-1.8.5.6
+Best regards,
 
+Fu Wei
+Software Engineer
+Red Hat Software (Beijing) Co.,Ltd.Shanghai Branch
+Ph: +86 21 61221326(direct)
+Ph: +86 186 2020 4684 (mobile)
+Room 1512, Regus One Corporate Avenue,Level 15,
+One Corporate Avenue,222 Hubin Road,Huangpu District,
+Shanghai,China 200021
 
