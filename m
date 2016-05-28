@@ -1,52 +1,53 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1b6tfU-0007XI-B3
+	id 1b6tfU-0007XY-Fa
 	for mharc-grub-devel@gnu.org; Sun, 29 May 2016 01:53:44 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:47059)
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:47104)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <amworsley@gmail.com>) id 1b6mSA-0003UF-1R
-	for grub-devel@gnu.org; Sat, 28 May 2016 18:11:31 -0400
+	(envelope-from <amworsley@gmail.com>) id 1b6mST-0003Uz-Nr
+	for grub-devel@gnu.org; Sat, 28 May 2016 18:11:50 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <amworsley@gmail.com>) id 1b6mS6-0001GZ-Pz
-	for grub-devel@gnu.org; Sat, 28 May 2016 18:11:29 -0400
-Received: from mail-pa0-x241.google.com ([2607:f8b0:400e:c03::241]:34287)
+	(envelope-from <amworsley@gmail.com>) id 1b6mSP-0001Hf-FB
+	for grub-devel@gnu.org; Sat, 28 May 2016 18:11:48 -0400
+Received: from mail-pf0-x244.google.com ([2607:f8b0:400e:c00::244]:33735)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <amworsley@gmail.com>) id 1b6mS6-0001GV-JK
-	for grub-devel@gnu.org; Sat, 28 May 2016 18:11:26 -0400
-Received: by mail-pa0-x241.google.com with SMTP id x1so584643pav.1
-	for <grub-devel@gnu.org>; Sat, 28 May 2016 15:11:26 -0700 (PDT)
+	(envelope-from <amworsley@gmail.com>) id 1b6mSP-0001Hb-5B
+	for grub-devel@gnu.org; Sat, 28 May 2016 18:11:45 -0400
+Received: by mail-pf0-x244.google.com with SMTP id b124so17126565pfb.0
+	for <grub-devel@gnu.org>; Sat, 28 May 2016 15:11:45 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=message-id:from:date:subject;
-	bh=r/969Oi79abN1PQFniOcvAvJWYBW3qrib5njtU5wng8=;
-	b=GxIiYmk7qUjMFcTAiAyDP8O8bxq+WKdVuZ8E39L+e/haiEajuN0q1HueNOpbv53jtW
-	5ukmjFjkl+zn5z4m9N9p+JWIJ6H1oonduGV/3YWWYom+r62/AuVrudazrrW7MXP3HLDH
-	mw3ntMlhUvRNzP1m7RCWCTQMri6VzFgNgzrlD0fxyu3dsrcPpoQT5qOtrjfjg6UomclE
-	qZPdmg5Cl6EeAJuZ2fQ2REpqkJzzAKjmDILHO2Wnr/zMw977+RHzXuAGRJTI1+QoouU7
-	hnErJ4FX7ovVAHvH6cWxhI2TeY7lfvhp3hqq4Sp4JFMBRTuO3Clh0kVOumrocYag20VM
-	33Yg==
+	bh=KnBT5o+OftbjAvv20l/6DC9nNoUPbGqzmHEX49g+VxM=;
+	b=wwCX8eGFbT0k4ghmfFua0tW4dh5tpPyvbqxjOXNL7Og9y8bXop3hcVEvvlJE9KUkwQ
+	umV+RhgBvSPSxBWlKoVPOq5du5q5Dj5zkq9I1/MB5ugrpxtdjpPq+ld6uUhihi/9bMfd
+	cvK+iTMGQgxp68G8U+9yM7sVOF6FCm7PDcMTMK0D2ZhfAMC5LApuLQuBV2PyOTlYOQPa
+	cPWQavgddwa4Ebmxm2QExgVdkIYn1xQBlVUQ+lMX7PaKvbT0ZTbM6R2LK2JzL24aIkOt
+	QjAHoC6v54pr5SmaC8J1hjgs3IXFxKr5zpWcUC7ISUwz/yKhQK51esfKpEJRqdIPQgRi
+	t63A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20130820;
 	h=x-gm-message-state:message-id:from:date:subject;
-	bh=r/969Oi79abN1PQFniOcvAvJWYBW3qrib5njtU5wng8=;
-	b=K3vqXgBXCQTo6ODk5tdvHEmRex9HBhFeyNNLtPfvl8EozRBEv00h5C/HHyIIoEqX7l
-	9YE2/Lw3nNfrXwhpIN/8KHN+X59Sf8IIzXJTVo88S/FtILbbkkbWSL6QwMgzeQCA3rfn
-	FI4TDrKf7rLIXChxr6CMwmJ24R3KeQOF/QyJzn+r1I8oXhDAnQ3Ecw3g7hGRoOJU9dkz
-	Ese4JOcYPfHcDNKzz3dTWB5xReggtN7PWL3navUMpHGHVLGgfvQIX+PFNzh6VZJaBq5d
-	OoZWoLzWCMqAODNCuyhWhAYG69JIFGuhuXQYKZuW/lxXePUNjnrXZ0gC0CX6WkksXTPM
-	M+qQ==
-X-Gm-Message-State: ALyK8tJ2jMEA2zvYIaPch9flOOZszh/YsGnRaoNP/NII9O/R3jU27A3VYEDBraPsxKgPOA==
-X-Received: by 10.66.193.199 with SMTP id hq7mr33079709pac.6.1464473485445;
-	Sat, 28 May 2016 15:11:25 -0700 (PDT)
+	bh=KnBT5o+OftbjAvv20l/6DC9nNoUPbGqzmHEX49g+VxM=;
+	b=FYVeilFYleA8vLHoxTw6uNTXuM8rKSRCyo/NpQVNpWWV6hafny2TjSfUDCI4cWqQ7s
+	0tC9NdVeqwoBIf1L1zceMeNPTzZBlYGmzym9wCweKdHP6cxDf7C7ZrC+rl0bYE5MC1vB
+	CAax/9YIas6uz2zuafWH/1p/g4wlzp3JNBCsoNoB+jYl0LUa5lo6CQgCEWKVwfRtx9Wu
+	tl+qlbBCEvALPsqSP5V+Ee0OiAijooy8M1vVyM8t90jtyO9VruauxwxShhrtJ8mTq3cd
+	QjmOVCsLotxPEuv1H/8/njAWHzxP4m/DciVTdXpwRWLuAGbgp1bawJ/KrDDEGvWy1NDI
+	uI2g==
+X-Gm-Message-State: ALyK8tKTdFAHfvaPumqUY3tVHawgUiouT1esQwQ2qvXqeQmI0Ra7tK6YBCBv7q+OO9144A==
+X-Received: by 10.98.65.92 with SMTP id o89mr32643414pfa.72.1464473504461;
+	Sat, 28 May 2016 15:11:44 -0700 (PDT)
 Received: from localhost (27-32-189-129.static.tpgi.com.au. [27.32.189.129])
 	by smtp.gmail.com with ESMTPSA id
-	c82sm22742042pfd.42.2016.05.28.15.11.24 for <grub-devel@gnu.org>
+	b188sm21977698pfa.87.2016.05.28.15.11.43 for <grub-devel@gnu.org>
 	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Sat, 28 May 2016 15:11:24 -0700 (PDT)
-Message-ID: <574a178c.5508620a.b98a.5789@mx.google.com>
+	Sat, 28 May 2016 15:11:44 -0700 (PDT)
+Message-ID: <574a17a0.c534620a.9ba76.2890@mx.google.com>
 From: Andrew Worsley <amworsley@gmail.com>
-Subject: [PATCH 1/2] Extend grub-install usage information in man page
+Date: Sat, 28 May 2016 21:53:54 +1000
+Subject: [PATCH 2/2] Add --debug to set -x for a few grub commands
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2607:f8b0:400e:c03::241
-X-Mailman-Approved-At: Sun, 29 May 2016 01:53:42 -0400
+X-Received-From: 2607:f8b0:400e:c00::244
+X-Mailman-Approved-At: Sun, 29 May 2016 01:53:43 -0400
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -58,53 +59,95 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-Date: Sat, 28 May 2016 22:11:31 -0000
-X-Original-Date: Sat, 7 May 2016 23:39:03 +1000
-X-List-Received-Date: Sat, 28 May 2016 22:11:31 -0000
+X-List-Received-Date: Sat, 28 May 2016 22:11:51 -0000
 
-The usage information appears in it's generated man page. The current usage is
-very brief and results in a very inadequate man page. This adds a very minimal
-additional detail useful for novice and causal users.
 ---
- util/grub-install.c | 24 +++++++++++++++++++++---
- 1 file changed, 21 insertions(+), 3 deletions(-)
+ util/grub-kbdcomp.in     | 2 ++
+ util/grub-mkconfig.in    | 2 ++
+ util/grub-reboot.in      | 2 ++
+ util/grub-set-default.in | 2 ++
+ 4 files changed, 8 insertions(+)
 
-diff --git a/util/grub-install.c b/util/grub-install.c
-index 6c89c2b..b7306ee 100644
---- a/util/grub-install.c
-+++ b/util/grub-install.c
-@@ -359,10 +359,28 @@ help_filter (int key, const char *text, void *input __attribute__ ((unused)))
-    install to.  */
- struct argp argp = {
-   options, argp_parser, N_("[OPTION] [INSTALL_DEVICE]"),
--  N_("Install GRUB on your drive.")"\v"
-+  N_("Install GRUB on the INSTALL_DEVICE drive."
-+  " Firstly it installs all modules and the generated boot menu script grub.cfg"
-+  " into the specified boot directory on INSTALL_DEVICE. When booting grub"
-+  " will read the grub.cfg script and load any modules it requests. These modules"
-+  " provide grub with extra functionalty such as graphics or the ability to read"
-+  " other filesystems on different devices. This allows grub to finally load the"
-+  " selected operating system. Secondly it will generate a core.img binary"
-+  " that can read the file system of the INSTALL_DEVICE and load"
-+  " files from it. This allows core.img to read and load the modules and scripts"
-+  " from /boot/grub. Then the grub-setup command is invoked to store core.img"
-+  " so that it is run by the system dependant boot process.")
-+
-+    "\v"
-   N_("INSTALL_DEVICE must be system device filename.\n"
--     "%s copies GRUB images into %s.  On some platforms, it"
--     " may also install GRUB into the boot sector."), 
-+     "%s copies GRUB images into the boot directory %s.  On some platforms, it"
-+     " may also install GRUB into the boot sector. On legacy BIOS systems this"
-+     " is typically \"embedded\" in the 32K of blocks directly after the MBR"
-+     " or another dedicated partition. On EFI systems this may be a dedicated"
-+     " FAT partition or HFS+ partition for MAC based systems."
-+     " "
-+     " For more details run \"info grub Installation\""
-+     ),
-   NULL, help_filter, NULL
- };
+diff --git a/util/grub-kbdcomp.in b/util/grub-kbdcomp.in
+index a15ec24..74a3ffd 100644
+--- a/util/grub-kbdcomp.in
++++ b/util/grub-kbdcomp.in
+@@ -27,6 +27,7 @@ usage () {
+     print_option_help "-h, --help" "$(gettext "print this message and exit")"
+     print_option_help "-V, --version" "$(gettext "print the version information and exit")"
+     print_option_help "-o, --output=$(gettext FILE)" "$(gettext "save output in FILE [required]")"
++    print_option_help "-d, --debug" "$(gettext "print shell commands as they are run")"
+     echo
+     gettext_printf "%s generates a keyboard layout for GRUB using ckbcomp\n" "$self"
+     echo
+@@ -61,6 +62,7 @@ do
+ 	output=`argument $option "$@"`; shift ;;
+     --output=*)
+ 	output=`echo "$option" | sed 's/--output=//'` ;;
++        -d | --debug) set -x ;;
+     *)
+ 	ckbcomp_options="$ckbcomp_options $option";;
+     esac
+diff --git a/util/grub-mkconfig.in b/util/grub-mkconfig.in
+index f8496d2..2ce73a5 100644
+--- a/util/grub-mkconfig.in
++++ b/util/grub-mkconfig.in
+@@ -60,6 +60,7 @@ usage () {
+     print_option_help "-o, --output=$(gettext FILE)" "$(gettext "output generated config to FILE [default=stdout]")"
+     print_option_help "-h, --help" "$(gettext "print this message and exit")"
+     print_option_help "-v, --version" "$(gettext "print the version information and exit")"
++    print_option_help "-d, --debug" "$(gettext "print shell commands as they are run")"
+     echo
+     gettext "Report bugs to <bug-grub@gnu.org>."; echo
+ }
+@@ -88,6 +89,7 @@ do
+     -V | --version)
+ 	echo "$self (${PACKAGE_NAME}) ${PACKAGE_VERSION}"
+ 	exit 0 ;;
++    -d | --debug) set -x ;;
+     -o | --output)
+ 	grub_cfg=`argument $option "$@"`; shift;;
+     --output=*)
+diff --git a/util/grub-reboot.in b/util/grub-reboot.in
+index 4d4f757..c8fa19c 100644
+--- a/util/grub-reboot.in
++++ b/util/grub-reboot.in
+@@ -48,6 +48,7 @@ usage () {
+     gettext "Set the default boot menu entry for GRUB, for the next boot only."; echo
+     print_option_help "-h, --help" "$(gettext "print this message and exit")"
+     print_option_help "-V, --version" "$(gettext "print the version information and exit")"
++    print_option_help "-d, --debug" "$(gettext "print shell commands as they are run")"
+     dirmsg="$(gettext_printf "expect GRUB images under the directory DIR/%s instead of the %s directory" "@grubdirname@" "$grubdir")"
+     print_option_help "--boot-directory=$(gettext "DIR")" "$dirmsg"
+     echo
+@@ -84,6 +85,7 @@ do
+     -V | --version)
+ 	echo "$self (${PACKAGE_NAME}) ${PACKAGE_VERSION}"
+ 	exit 0 ;;
++    -d | --debug) set -x ;;
  
+ # Accept for compatibility
+     --root-directory)
+diff --git a/util/grub-set-default.in b/util/grub-set-default.in
+index 6036f81..ebc3ae9 100644
+--- a/util/grub-set-default.in
++++ b/util/grub-set-default.in
+@@ -50,6 +50,7 @@ usage () {
+     echo
+     print_option_help "-h, --help" "$(gettext "print this message and exit")"
+     print_option_help "-V, --version" "$(gettext "print the version information and exit")"
++    print_option_help "-d, --debug" "$(gettext "print shell commands as they are run")"
+     dirmsg="$(gettext_printf "expect GRUB images under the directory DIR/%s instead of the %s directory" "@grubdirname@" "$grubdir")"
+     print_option_help "--boot-directory=$(gettext "DIR")" "$dirmsg"
+     echo
+@@ -82,6 +83,7 @@ do
+     -V | --version)
+ 	echo "$self (${PACKAGE_NAME}) ${PACKAGE_VERSION}"
+ 	exit 0 ;;
++    -d | --debug) set -x ;;
+ 
+ # Accept for compatibility
+     --root-directory)
 -- 
 2.1.4
 
