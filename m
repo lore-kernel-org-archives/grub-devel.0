@@ -1,55 +1,51 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1b6xir-0002w2-6l
-	for mharc-grub-devel@gnu.org; Sun, 29 May 2016 06:13:29 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:58681)
+	id 1b8Y3g-0003L8-S0
+	for mharc-grub-devel@gnu.org; Thu, 02 Jun 2016 15:13:32 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:43942)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <amworsley@gmail.com>) id 1b6xio-0002vn-RD
-	for grub-devel@gnu.org; Sun, 29 May 2016 06:13:27 -0400
+	(envelope-from <mattroisang@gmail.com>) id 1b8Y3e-0003IO-8r
+	for grub-devel@gnu.org; Thu, 02 Jun 2016 15:13:31 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <amworsley@gmail.com>) id 1b6xim-0005vz-PR
-	for grub-devel@gnu.org; Sun, 29 May 2016 06:13:25 -0400
-Received: from mail-oi0-x230.google.com ([2607:f8b0:4003:c06::230]:35192)
+	(envelope-from <mattroisang@gmail.com>) id 1b8Y3d-0007Ys-9W
+	for grub-devel@gnu.org; Thu, 02 Jun 2016 15:13:30 -0400
+Received: from mail-io0-x22e.google.com ([2607:f8b0:4001:c06::22e]:34150)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <amworsley@gmail.com>) id 1b6xim-0005vq-Kq
-	for grub-devel@gnu.org; Sun, 29 May 2016 06:13:24 -0400
-Received: by mail-oi0-x230.google.com with SMTP id w184so226608543oiw.2
-	for <grub-devel@gnu.org>; Sun, 29 May 2016 03:13:24 -0700 (PDT)
+	(envelope-from <mattroisang@gmail.com>) id 1b8Y3d-0007YK-4U
+	for grub-devel@gnu.org; Thu, 02 Jun 2016 15:13:29 -0400
+Received: by mail-io0-x22e.google.com with SMTP id p194so55514289iod.1
+	for <grub-devel@gnu.org>; Thu, 02 Jun 2016 12:13:28 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:in-reply-to:references:date:message-id:subject:from:to; 
-	bh=A+6ozeAP8Bbrwba3xdsVhXjMfOoHqa2AF64sdwV1EBQ=;
-	b=b0fGvwVcCY3r51rI+s7zmQNZp/6drn6mIvtE+kb9blVkiWFuL8KZj+VkRZl6ij0GhX
-	6+KQm2JMsKjBAZAKaOhRVXetxpGOMOmdGiErGdtwbYV2AnU6dri3wwQ96Gm8w7MlicAv
-	lFwh9ozQdPdCnjnrHx8TKKvxC/R+ZBAOKeH/VBF3/eY04HI1UatB21DXW05aLijE7cjE
-	FyPnT/mOBRf2qe8kNHPB1rDaSEtP2DkF34QcBwjM/oXkJSnt1Degvsi76Q+9BzbGnJS7
-	K/c81h7nrWcZar3V7aS++VlgE9z2HKUanFxZTGFjZszLPyeTLOAKBkKE45mVNfXlj0+F
-	OnSA==
+	h=mime-version:date:message-id:subject:from:to;
+	bh=LfGIp9t1M56XaBbTRBCSRnaMC9XdpZ+m87SEQiePVMg=;
+	b=n/Bt+pUVue3A6YDj+4O5cO9CC1X2ihvrRc0wWM5kltetXFkrKPB7glqTNDBTOQR0Qc
+	cscmKKUEZ/vjo/dUn4wPrs2CAfUeQxFv1h6G2hKa7i9548O9wwpROl55mpPwjwKn3767
+	8E3TUAvU4Gnn2JUFcFFFuELwffRWsCTK2hgTb7EmyPzPjjTUsphINBDNODmBod6sag0Z
+	C/PNoe1gXwe9c1LjrZr10hfwWh6xwNsl5KNNjtkCNjG/ezedHO2k73Lkq9ZpDoCL/dmw
+	qV0NgJc0wHD9iRLC6AU3Z3zQCFLIMx/bTqZpt8IBF6zcEzKmBOLs12mZ1EYVePpvzcvS
+	Utog==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20130820;
-	h=x-gm-message-state:mime-version:in-reply-to:references:date
-	:message-id:subject:from:to;
-	bh=A+6ozeAP8Bbrwba3xdsVhXjMfOoHqa2AF64sdwV1EBQ=;
-	b=EHzRFUVmCNwwXtoPLp5DXIXyn/W+/dlDzZARafC4YzRBeFmYbm0UqdZo1LgEl7lKmy
-	bDKZRQYLprZSJJdRCqApkwi75zvT0d8wEdIQqGPqO8Yc77jbUnyKpMvH3z9f7cEb60Ol
-	V8eyjZqaw5tR5+Ikjz+5Fya5yx8u1EQ3vvfmf4RUteBFg9rLrEA9+58776T42HWDsZIf
-	TyWzN606+WaOCp7JwyWIjhtZx8w0r570rUZdtPaZBHydzj0atLWv38NBRGeH0+1hCoNc
-	YVgnNriSokSoWEMe7gL2zixSpwVv8KIBBfU2JktIukinwTI9AY+7uyPew945joCE/P7N
-	B9UA==
-X-Gm-Message-State: ALyK8tJV7gG0buc90L8oLbw2oDy4K4Q9AELrVTXjOPUxTUdOuQoO5GY3xH1JaAPc9Yo+gjOdk6jRgztO+fUD3g==
+	h=x-gm-message-state:mime-version:date:message-id:subject:from:to;
+	bh=LfGIp9t1M56XaBbTRBCSRnaMC9XdpZ+m87SEQiePVMg=;
+	b=QRWiPZVoYn6GewwTzHDi/884HhHp5nrFR8/NmjAVNw3lkty0B7qV/LC8RSuOdjtpg2
+	meyKfbrbnH1e4+TOBpDnUbXK3FA9NSV0rIdGFUcmlTfNaEq97n8WKARm27kwfBVHUV5j
+	HWoYURRZGh9DhYNrLt1dZcHme9kAHjrc7UiYuHuVsMZM6cjYIpVnp0Sa9/3XpLftaKVX
+	telBdczLxNc2m7JC0qRA4D4QM0euVt8/Z3dITenuc/09jbwq4PaCKt9giDa4Y+GGP3WM
+	rdY+2Ug8MZzRQdLaNVxW9rAqWfWvF1so87q2ZX5sWzO0vtS6OGhdPU6QKXpJLJ0fBaGZ
+	wpFQ==
+X-Gm-Message-State: ALyK8tKE7AVWOXh6wCfrFBgQEG3T25b4QL+bdULdOaqdm6DSke9DRWtHiI+1XzlmCatvvPfX6XFR6aVMnnRSnw==
 MIME-Version: 1.0
-X-Received: by 10.157.31.36 with SMTP id x33mr15960743otd.26.1464516804151;
-	Sun, 29 May 2016 03:13:24 -0700 (PDT)
-Received: by 10.202.190.66 with HTTP; Sun, 29 May 2016 03:13:24 -0700 (PDT)
-In-Reply-To: <CAEaD8JN=g8R9FOedrT6U4G3xUomYmVad09RPmX4LAS1Z=GHdVA@mail.gmail.com>
-References: <574a17a0.c534620a.9ba76.2890@mx.google.com>
-	<CAEaD8JN=g8R9FOedrT6U4G3xUomYmVad09RPmX4LAS1Z=GHdVA@mail.gmail.com>
-Date: Sun, 29 May 2016 20:13:24 +1000
-Message-ID: <CA+Y=x3no_sGXfoc1qhnb37VvKOcfR0ggxXO13AUF1n97ECSE3w@mail.gmail.com>
-Subject: Re: [PATCH 2/2] Add --debug to set -x for a few grub commands
-From: Andrew Worsley <amworsley@gmail.com>
+X-Received: by 10.107.162.131 with SMTP id l125mr456583ioe.84.1464894808418;
+	Thu, 02 Jun 2016 12:13:28 -0700 (PDT)
+Received: by 10.36.28.70 with HTTP; Thu, 2 Jun 2016 12:13:28 -0700 (PDT)
+Date: Thu, 2 Jun 2016 12:13:28 -0700
+Message-ID: <CAA0a8nUVvpiEsPKz7-1tR0KnvQ9AphiHsNgN3KWksVS9JKrmFw@mail.gmail.com>
+Subject: Question: How to force GRUB module dependency?
+From: Mat Troi <mattroisang@gmail.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: multipart/alternative; boundary=001a1140fabeb092df053450664d
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2607:f8b0:4003:c06::230
+X-Received-From: 2607:f8b0:4001:c06::22e
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -61,23 +57,38 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 29 May 2016 10:13:27 -0000
+X-List-Received-Date: Thu, 02 Jun 2016 19:13:31 -0000
 
-On 29 May 2016 at 16:34, Vladimir 'phcoder' Serbinenko
-<phcoder@gmail.com> wrote:
-> What is advantage compared with running scripts with bash -x script name ?
->
+--001a1140fabeb092df053450664d
+Content-Type: text/plain; charset=UTF-8
 
-For a naive user they may not even realise it is a shell script or
-that the running it via bash -x option will give a valuable debug
-output. I didn't until I did a bunch of work on it. It is an extremely
-simple addition but very helpful to understand is going on and gives
-useful debug reports.
+Hi,
 
-I was thinking that we could expand this to have a level with lower
-levels printing out settings of key variables and a high level
-generating the -x output. But I think at least having this debug
-output easily available is an easy but valuable improvement.
+If there are two modules that have the same function names.  Is there a way
+to force a 3rd module to pick up the right dependency?
 
-Andrew
+For example:
+Mod A and mod B both contain function_foo
+
+Mod C uses function_foo.
+
+Right now, mod C is using function_foo in mod B, is there a way I can force
+mod C to use function_foo in mod A?
+
+Thanks,
+Mat Troi
+
+--001a1140fabeb092df053450664d
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><div><div><div>Hi,<br><br></div>If there are two modules t=
+hat have the same function names.=C2=A0 Is there a way to force a 3rd modul=
+e to pick up the right dependency?<br><br></div><div>For example:<br></div>=
+<div>Mod A and mod B both contain function_foo<br><br></div><div>Mod C uses=
+ function_foo.<br><br></div><div>Right now, mod C is using function_foo in =
+mod B, is there a way I can force mod C to use function_foo in mod A?<br></=
+div><div><br></div>Thanks,<br></div>Mat Troi<br></div>
+
+--001a1140fabeb092df053450664d--
 
