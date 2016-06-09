@@ -1,41 +1,41 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1bB7YE-0003cv-1Y
-	for mharc-grub-devel@gnu.org; Thu, 09 Jun 2016 17:31:42 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:38704)
+	id 1bB7cy-0006Id-RC
+	for mharc-grub-devel@gnu.org; Thu, 09 Jun 2016 17:36:36 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:40230)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <amc96@hermes.cam.ac.uk>) id 1bB7YA-0003ah-Rr
-	for grub-devel@gnu.org; Thu, 09 Jun 2016 17:31:40 -0400
+	(envelope-from <amc96@hermes.cam.ac.uk>) id 1bB7cx-0006IW-0e
+	for grub-devel@gnu.org; Thu, 09 Jun 2016 17:36:36 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <amc96@hermes.cam.ac.uk>) id 1bB7Y4-0000mP-Mz
-	for grub-devel@gnu.org; Thu, 09 Jun 2016 17:31:37 -0400
-Received: from ppsw-33.csi.cam.ac.uk ([131.111.8.133]:49662)
+	(envelope-from <amc96@hermes.cam.ac.uk>) id 1bB7cq-0001y2-Tw
+	for grub-devel@gnu.org; Thu, 09 Jun 2016 17:36:33 -0400
+Received: from ppsw-33.csi.cam.ac.uk ([131.111.8.133]:52883)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <amc96@hermes.cam.ac.uk>) id 1bB7Y4-0000m4-Dn
-	for grub-devel@gnu.org; Thu, 09 Jun 2016 17:31:32 -0400
+	(envelope-from <amc96@hermes.cam.ac.uk>) id 1bB7cq-0001xr-Js
+	for grub-devel@gnu.org; Thu, 09 Jun 2016 17:36:28 -0400
 X-Cam-AntiVirus: no malware found
 X-Cam-ScannerInfo: http://www.cam.ac.uk/cs/email/scanner/
-Received: from host-92-20-240-11.as13285.net ([92.20.240.11]:49991
+Received: from host-92-20-240-11.as13285.net ([92.20.240.11]:50005
 	helo=[192.168.1.6])
 	by ppsw-33.csi.cam.ac.uk (smtp.hermes.cam.ac.uk [131.111.8.157]:587)
 	with esmtpsa (PLAIN:amc96) (TLSv1.2:ECDHE-RSA-AES128-GCM-SHA256:128)
-	id 1bB7Y1-000K2S-hr (Exim 4.86_36-e07b163)
-	(return-path <amc96@hermes.cam.ac.uk>); Thu, 09 Jun 2016 22:31:30 +0100
-Subject: Re: [MULTIBOOT2 DOC PATCH 04/10] multiboot2: Add description of
-	support for EFI boot services
+	id 1bB7cp-000PAo-gO (Exim 4.86_36-e07b163)
+	(return-path <amc96@hermes.cam.ac.uk>); Thu, 09 Jun 2016 22:36:27 +0100
+Subject: Re: [Xen-devel] [MULTIBOOT2 DOC PATCH 06/10] multiboot2: Add
+	description of support for relocatable images
 To: Daniel Kiper <daniel.kiper@oracle.com>, grub-devel@gnu.org,
 	xen-devel@lists.xenproject.org
 References: <1465504244-17175-1-git-send-email-daniel.kiper@oracle.com>
-	<1465504244-17175-5-git-send-email-daniel.kiper@oracle.com>
-Cc: arvidjaar@gmail.com, eric.snowberg@oracle.com, jgross@suse.com,
-	konrad.wilk@oracle.com, phcoder@gmail.com, seth.goldberg@oracle.com
+	<1465504244-17175-7-git-send-email-daniel.kiper@oracle.com>
+Cc: jgross@suse.com, eric.snowberg@oracle.com, arvidjaar@gmail.com,
+	seth.goldberg@oracle.com, phcoder@gmail.com
 From: Andrew Cooper <andrew.cooper3@citrix.com>
-Message-ID: <7f528bf6-cef9-cd71-1388-bf77da926197@citrix.com>
-Date: Thu, 9 Jun 2016 22:31:30 +0100
+Message-ID: <33053e4b-2c66-dc4f-6e5a-bfcb05bde590@citrix.com>
+Date: Thu, 9 Jun 2016 22:36:29 +0100
 User-Agent: Mozilla/5.0 (Windows NT 6.1; WOW64; rv:45.0) Gecko/20100101
 	Thunderbird/45.1.1
 MIME-Version: 1.0
-In-Reply-To: <1465504244-17175-5-git-send-email-daniel.kiper@oracle.com>
-Content-Type: text/plain; charset=windows-1252
+In-Reply-To: <1465504244-17175-7-git-send-email-daniel.kiper@oracle.com>
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 7bit
 Sender: Andrew Cooper <amc96@hermes.cam.ac.uk>
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
@@ -51,179 +51,172 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 09 Jun 2016 21:31:40 -0000
+X-List-Received-Date: Thu, 09 Jun 2016 21:36:36 -0000
 
 On 09/06/2016 21:30, Daniel Kiper wrote:
 > Signed-off-by: Daniel Kiper <daniel.kiper@oracle.com>
 > ---
->  doc/multiboot.texi |  108 +++++++++++++++++++++++++++++++++++++++++++++++++++-
->  doc/multiboot2.h   |    2 +
->  2 files changed, 108 insertions(+), 2 deletions(-)
+>  doc/multiboot.texi |   56 ++++++++++++++++++++++++++++++++++++++++++++++++++++
+>  doc/multiboot2.h   |   24 ++++++++++++++++++++++
+>  2 files changed, 80 insertions(+)
 >
 > diff --git a/doc/multiboot.texi b/doc/multiboot.texi
-> index e43df93..1583b76 100644
+> index 130176a..f1e0e09 100644
 > --- a/doc/multiboot.texi
 > +++ b/doc/multiboot.texi
-> @@ -534,6 +534,62 @@ The physical address to which the boot loader should jump in order to
->  start running the operating system.
->  @end table
+> @@ -359,6 +359,7 @@ executable header.
+>  * Console header tags::
+>  * Module alignment tag::
+>  * EFI boot services tag::
+> +* Relocatable header tag::
 >  
-> +@subsection EFI i386 entry address tag of Multiboot header
+>  @end menu
+>  
+> @@ -681,6 +682,47 @@ u32     | size = 8          |
+>  This tag indicates that payload supports starting without
+>  terminating boot services.
+>  
+> +@node Relocatable header tag
+> +@subsection Relocatable header tag
 > +
 > +@example
 > +@group
 > +        +-------------------+
-> +u16     | type = 8          |
+> +u16     | type = 10         |
 > +u16     | flags             |
-> +u32     | size              |
-> +u_virt  | entry_addr        |
+> +u32     | size = 24         |
+> +u32     | min_addr          |
+> +u32     | max_addr          |
+> +u32     | align             |
+> +u32     | preference        |
 > +        +-------------------+
 > +@end group
 > +@end example
 > +
-> +All of the address fields in this tag are physical addresses.
-> +The meaning of each is as follows:
+> +This tag indicates that image is relocatable.
+> +
+> +The meaning of each field is as follows:
 > +
 > +@table @code
+> +@item min_addr
+> +Lowest possible physical address at which image should be loaded.
+> +Boot loader cannot load any part of image below this address.
+
+"The bootloader".
+
 > +
-> +@item entry_addr
-> +The physical address to which the boot loader should jump in order to
-> +start running EFI i386 compatible operating system code.
+> +@item max_addr
+> +Highest possible physical address at which loaded image should end.
+> +Boot loader cannot load any part of image above this address.
+
+"The bootloader".
+
+> +
+> +@item align
+> +Image alignment in memory, e.g. 4096 (know on many machines as page).
+
+I would drop the qualification in brackets.  It isn't helpful to the
+intended audience.
+
+> +
+> +@item preference
+> +It contains load address placement suggestion for boot loader.
+> +Boot loader should follow it. @samp{0} means none, @samp{1} means
+> +load image at lowest possible address but not lower than min_addr
+> +and @samp{2} means load image at highest possible address but not
+> +higher than max_addr.
 > +@end table
 > +
-> +This tag is taken into account only on EFI i386 platforms
-> +when Multiboot image header contains EFI boot services tag.
-> +Then entry point specified in ELF header and the entry address
-> +tag of Multiboot header are ignored.
-> +
-> +@subsection EFI amd64 entry address tag of Multiboot header
-> +
+>  @node Machine state
+>  @section MIPS machine state
+>  
+> @@ -1309,6 +1351,20 @@ u64     | pointer           |
+>  This tag contains pointer to EFI amd64 image handle.
+>  Usually it is boot loader image handle.
+>  
+> +@subsection Image load base physical address
 > +@example
 > +@group
 > +        +-------------------+
-> +u16     | type = 9          |
-> +u16     | flags             |
-> +u32     | size              |
-> +u_virt  | entry_addr        |
+> +u32     | type = 21         |
+> +u32     | size = 12         |
+> +u32     | load_base_addr    |
 > +        +-------------------+
 > +@end group
 > +@end example
 > +
-> +All of the address fields in this tag are physical addresses.
-> +The meaning of each is as follows:
-
-A 64bit entry cannot possibly be a physical, as paging is mandatory.
-
-This is clearly supposed to be the entry virtual address, but it should
-not be conflated with the position of the image in RAM.  The chances of
-the two being the same is very small.
-
+> +This tag contains image load base physical address. It is
+> +provided only if image has relocatable header tag.
 > +
-> +@table @code
-> +
-> +@item entry_addr
-> +The physical address to which the boot loader should jump in order to
-> +start running EFI amd64 compatible operating system code.
-> +@end table
-> +
-> +This tag is taken into account only on EFI amd64 platforms
-> +when Multiboot image header contains EFI boot services tag.
-> +Then entry point specified in ELF header and the entry address
-> +tag of Multiboot header are ignored.
-> +
->  @node Console header tags
->  @subsection Flags tag
+>  @node Examples
+>  @chapter Examples
 >  
-> @@ -714,12 +770,60 @@ The OS image must leave interrupts disabled until it sets up its own
->  
->  On EFI system boot services must be terminated.
->  
-> +@section EFI i386 machine state with boot services enabled
-> +
-> +When the boot loader invokes the 32-bit operating system on EFI i386
-> +platform and EFI boot services tag together with EFI i386 entry address
-> +tag are present in the image Multiboot header, the machine must have the
-> +following state:
-> +
-> +@table @samp
-> +@item EAX
-> +Must contain the magic value @samp{0x36d76289}; the presence of this
-> +value indicates to the operating system that it was loaded by a
-> +Multiboot-compliant boot loader (e.g. as opposed to another type of
-
-Multiboot 2, not multiboot.
-
-> +boot loader that the operating system can also be loaded from).
-> +
-> +@item EBX
-> +Must contain the 32-bit physical address of the Multiboot
-> +information structure provided by the boot loader (@pxref{Boot
-> +information format}).
-> +@end table
-> +
-> +All other processor registers, flag bits and state are set accordingly
-> +to Unified Extensible Firmware Interface Specification, Version 2.6,
-> +section 2.3.2, IA-32 Platforms, boot services.
-> +
-> +@section EFI amd64 machine state with boot services enabled
-> +
-> +When the boot loader invokes the 64-bit operating system on EFI amd64
-> +platform and EFI boot services tag together with EFI amd64 entry address
-> +tag are present in the image Multiboot header, the machine must have the
-> +following state:
-> +
-> +@table @samp
-> +@item RAX
-> +Must contain the magic value @samp{0x36d76289}; the presence of this
-> +value indicates to the operating system that it was loaded by a
-> +Multiboot-compliant boot loader (e.g. as opposed to another type of
-
-Again, Multiboot 2.
-
-> +boot loader that the operating system can also be loaded from).
-> +
-> +@item RBX
-> +Must contain the 64-bit physical address of the Multiboot
-
-This is surely a virtual address, unless you expect a multiboot payload
-to edit its own pagetables before it can read the info structure.
-
-> +information structure provided by the boot loader (@pxref{Boot
-> +information format}).
-> +@end table
-> +
-> +All other processor registers, flag bits and state are set accordingly
-> +to Unified Extensible Firmware Interface Specification, Version 2.6,
-> +section 2.3.4, x64 Platforms, boot services.
-> +
->  @node Boot information format
->  @section Boot information
->  @subsection Boot information format
->  
-> -Upon entry to the operating system, the @code{EBX} register contains the
-> -physical address of a @dfn{Multiboot information} data structure,
-> +Upon entry to the operating system, the @code{R5/EBX/RBX} register contains
-> +the physical address of a @dfn{Multiboot information} data structure,
-
-Same here.
-
-~Andrew
-
->  through which the boot loader communicates vital information to the
->  operating system. The operating system can use or ignore any parts of
->  the structure as it chooses; all information passed by the boot loader
 > diff --git a/doc/multiboot2.h b/doc/multiboot2.h
-> index 78337f5..240400d 100644
+> index b85cb13..b181607 100644
 > --- a/doc/multiboot2.h
 > +++ b/doc/multiboot2.h
-> @@ -69,6 +69,8 @@
->  #define MULTIBOOT_HEADER_TAG_FRAMEBUFFER  5
->  #define MULTIBOOT_HEADER_TAG_MODULE_ALIGN  6
+> @@ -62,6 +62,7 @@
+>  #define MULTIBOOT_TAG_TYPE_EFI_BS            18
+>  #define MULTIBOOT_TAG_TYPE_EFI32_IH          19
+>  #define MULTIBOOT_TAG_TYPE_EFI64_IH          20
+> +#define MULTIBOOT_TAG_TYPE_LOAD_BASE_ADDR    21
+>  
+>  #define MULTIBOOT_HEADER_TAG_END  0
+>  #define MULTIBOOT_HEADER_TAG_INFORMATION_REQUEST  1
+> @@ -73,11 +74,16 @@
 >  #define MULTIBOOT_HEADER_TAG_EFI_BS        7
-> +#define MULTIBOOT_HEADER_TAG_ENTRY_ADDRESS_EFI32  8
-> +#define MULTIBOOT_HEADER_TAG_ENTRY_ADDRESS_EFI64  9
+>  #define MULTIBOOT_HEADER_TAG_ENTRY_ADDRESS_EFI32  8
+>  #define MULTIBOOT_HEADER_TAG_ENTRY_ADDRESS_EFI64  9
+> +#define MULTIBOOT_HEADER_TAG_RELOCATABLE  10
 >  
 >  #define MULTIBOOT_ARCHITECTURE_I386  0
 >  #define MULTIBOOT_ARCHITECTURE_MIPS32  4
+>  #define MULTIBOOT_HEADER_TAG_OPTIONAL 1
+>  
+> +#define MULTIBOOT_LOAD_PREFERENCE_NONE 0
+> +#define MULTIBOOT_LOAD_PREFERENCE_LOW 1
+> +#define MULTIBOOT_LOAD_PREFERENCE_HIGH 2
+> +
+>  #define MULTIBOOT_CONSOLE_FLAGS_CONSOLE_REQUIRED 1
+>  #define MULTIBOOT_CONSOLE_FLAGS_EGA_TEXT_SUPPORTED 2
+>  
+> @@ -162,6 +168,17 @@ struct multiboot_header_tag_module_align
+>    multiboot_uint32_t size;
+>  };
+>  
+> +struct multiboot_header_tag_relocatable
+> +{
+> +  multiboot_uint16_t type;
+> +  multiboot_uint16_t flags;
+> +  multiboot_uint32_t size;
+> +  multiboot_uint32_t min_addr;
+> +  multiboot_uint32_t max_addr;
+
+64bit multiboot2 payloads could reasonably expect to be able to have
+themselves relocated about the 4G boundary.
+
+~Andrew
+
+> +  multiboot_uint32_t align;
+> +  multiboot_uint32_t preference;
+> +};
+> +
+>  struct multiboot_color
+>  {
+>    multiboot_uint8_t red;
+> @@ -388,6 +405,13 @@ struct multiboot_tag_efi64_ih
+>    multiboot_uint64_t pointer;
+>  };
+>  
+> +struct multiboot_tag_load_base_addr
+> +{
+> +  multiboot_uint32_t type;
+> +  multiboot_uint32_t size;
+> +  multiboot_uint32_t load_base_addr;
+> +};
+> +
+>  #endif /* ! ASM_FILE */
+>  
+>  #endif /* ! MULTIBOOT_HEADER */
 
 
