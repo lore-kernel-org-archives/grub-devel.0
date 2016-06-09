@@ -1,47 +1,46 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1bB6co-0005NQ-6x
-	for mharc-grub-devel@gnu.org; Thu, 09 Jun 2016 16:32:22 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:51730)
+	id 1bB6cq-0005PQ-FF
+	for mharc-grub-devel@gnu.org; Thu, 09 Jun 2016 16:32:24 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:51758)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1bB6ch-0005Gq-NV
-	for grub-devel@gnu.org; Thu, 09 Jun 2016 16:32:20 -0400
+	(envelope-from <daniel.kiper@oracle.com>) id 1bB6cj-0005JC-HG
+	for grub-devel@gnu.org; Thu, 09 Jun 2016 16:32:22 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1bB6cb-00022G-Jt
-	for grub-devel@gnu.org; Thu, 09 Jun 2016 16:32:14 -0400
-Received: from aserp1040.oracle.com ([141.146.126.69]:19389)
+	(envelope-from <daniel.kiper@oracle.com>) id 1bB6cg-00023C-Ci
+	for grub-devel@gnu.org; Thu, 09 Jun 2016 16:32:17 -0400
+Received: from userp1040.oracle.com ([156.151.31.81]:33265)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1bB6cb-00022C-B5
-	for grub-devel@gnu.org; Thu, 09 Jun 2016 16:32:09 -0400
-Received: from userv0021.oracle.com (userv0021.oracle.com [156.151.31.71])
-	by aserp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
-	ESMTP id u59KW21n024753
-	(version=TLSv1 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK);
-	Thu, 9 Jun 2016 20:32:03 GMT
-Received: from aserv0122.oracle.com (aserv0122.oracle.com [141.146.126.236])
-	by userv0021.oracle.com (8.13.8/8.13.8) with ESMTP id u59KW2xu000367
+	(envelope-from <daniel.kiper@oracle.com>) id 1bB6cg-000232-3p
+	for grub-devel@gnu.org; Thu, 09 Jun 2016 16:32:14 -0400
+Received: from userv0022.oracle.com (userv0022.oracle.com [156.151.31.74])
+	by userp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
+	ESMTP id u59KWB5P032700
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Thu, 9 Jun 2016 20:32:11 GMT
+Received: from userv0121.oracle.com (userv0121.oracle.com [156.151.31.72])
+	by userv0022.oracle.com (8.14.4/8.13.8) with ESMTP id u59KWBpA020476
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK);
-	Thu, 9 Jun 2016 20:32:02 GMT
+	Thu, 9 Jun 2016 20:32:11 GMT
 Received: from abhmp0017.oracle.com (abhmp0017.oracle.com [141.146.116.23])
-	by aserv0122.oracle.com (8.13.8/8.13.8) with ESMTP id u59KVxaX030182;
-	Thu, 9 Jun 2016 20:32:00 GMT
+	by userv0121.oracle.com (8.13.8/8.13.8) with ESMTP id u59KWAqP003447;
+	Thu, 9 Jun 2016 20:32:10 GMT
 Received: from olila.local.net-space.pl (/10.175.235.163)
 	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Thu, 09 Jun 2016 13:31:58 -0700
+	with ESMTP ; Thu, 09 Jun 2016 13:32:10 -0700
 From: Daniel Kiper <daniel.kiper@oracle.com>
 To: grub-devel@gnu.org, xen-devel@lists.xenproject.org
 Cc: andrew.cooper3@citrix.com, arvidjaar@gmail.com, eric.snowberg@oracle.com, 
 	jgross@suse.com, konrad.wilk@oracle.com, phcoder@gmail.com,
 	seth.goldberg@oracle.com
-Subject: [MULTIBOOT2 DOC PATCH 07/10] multiboot2: Say that memory maps may not
-	be available on EFI platforms
-Date: Thu,  9 Jun 2016 22:30:41 +0200
-Message-Id: <1465504244-17175-8-git-send-email-daniel.kiper@oracle.com>
+Subject: [MULTIBOOT2 DOC PATCH 10/10] multiboot2: Bump version to 2.0
+Date: Thu,  9 Jun 2016 22:30:44 +0200
+Message-Id: <1465504244-17175-11-git-send-email-daniel.kiper@oracle.com>
 X-Mailer: git-send-email 1.7.10.4
 In-Reply-To: <1465504244-17175-1-git-send-email-daniel.kiper@oracle.com>
 References: <1465504244-17175-1-git-send-email-daniel.kiper@oracle.com>
-X-Source-IP: userv0021.oracle.com [156.151.31.71]
+X-Source-IP: userv0022.oracle.com [156.151.31.74]
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
-X-Received-From: 141.146.126.69
+X-Received-From: 156.151.31.81
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -53,49 +52,42 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 09 Jun 2016 20:32:21 -0000
+X-List-Received-Date: Thu, 09 Jun 2016 20:32:22 -0000
+
+.. and add 2016 to copyright.
 
 Signed-off-by: Daniel Kiper <daniel.kiper@oracle.com>
 ---
- doc/multiboot.texi |   11 +++++++++++
- 1 file changed, 11 insertions(+)
+ configure.ac       |    2 +-
+ doc/multiboot.texi |    2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
+diff --git a/configure.ac b/configure.ac
+index b11961d..585b37a 100644
+--- a/configure.ac
++++ b/configure.ac
+@@ -13,7 +13,7 @@ dnl LIABILITY OF ANY KIND FOR ANY DAMAGES WHATSOEVER RESULTING FROM THE
+ dnl USE OF THIS SOFTWARE.
+ 
+ AC_PREREQ(2.59)
+-AC_INIT([Multiboot], [1.6], [bug-grub@gnu.org])
++AC_INIT([Multiboot], [2.0], [bug-grub@gnu.org])
+ AC_CONFIG_SRCDIR([doc/multiboot.texi])
+ AC_CONFIG_HEADER([config.h])
+ AM_INIT_AUTOMAKE
 diff --git a/doc/multiboot.texi b/doc/multiboot.texi
-index f1e0e09..c81b2ea 100644
+index a25c223..350937f 100644
 --- a/doc/multiboot.texi
 +++ b/doc/multiboot.texi
-@@ -927,6 +927,10 @@ possible value for lower memory is 640 kilobytes. The value returned for
- upper memory is maximally the address of the first upper memory hole
- minus 1 megabyte. It is not guaranteed to be this value.
+@@ -20,7 +20,7 @@ Copyright @copyright{} 1995,96 Bryan Ford <baford@@cs.utah.edu>
  
-+This tag may not be provided by some boot loaders on EFI platforms if EFI
-+boot services are enabled and available for loaded image (EFI boot services
-+not terminated tag exists in Multiboot information structure).
-+
- @subsection BIOS Boot device
- @example
- @group
-@@ -1078,6 +1082,10 @@ indicated a reserved area.
- The map provided is guaranteed to list all standard @sc{ram} that should
- be available for normal use. This type however includes the regions occupied by kernel, mbi, segments and modules. Kernel must take care not to overwrite these regions.
+ Copyright @copyright{} 1995,96 Erich Stefan Boleyn <erich@@uruk.org>
  
-+This tag may not be provided by some boot loaders on EFI platforms if EFI
-+boot services are enabled and available for loaded image (EFI boot services
-+not terminated tag exists in Multiboot information structure).
-+
- @subsection Boot loader name
- @example
- @group
-@@ -1310,6 +1318,9 @@ u32     | descriptor version|
+-Copyright @copyright{} 1999,2000,2001,2002,2005,2006,2009,2010 Free Software Foundation, Inc.
++Copyright @copyright{} 1999,2000,2001,2002,2005,2006,2009,2010,2016 Free Software Foundation, Inc.
  
- This tag contains EFI memory map as per EFI specification.
- 
-+This tag may not be provided by some boot loaders on EFI platforms if EFI
-+boot services are enabled and available for loaded image (EFI boot services
-+not terminated tag exists in Multiboot information structure).
- 
- @subsection EFI boot services not terminated
- @example
+ @quotation
+ Permission is granted to make and distribute verbatim copies of
 -- 
 1.7.10.4
 
