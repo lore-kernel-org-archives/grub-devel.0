@@ -1,46 +1,44 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1bB6cq-0005PQ-FF
-	for mharc-grub-devel@gnu.org; Thu, 09 Jun 2016 16:32:24 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:51758)
+	id 1bB75s-000439-FS
+	for mharc-grub-devel@gnu.org; Thu, 09 Jun 2016 17:02:24 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:58948)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1bB6cj-0005JC-HG
-	for grub-devel@gnu.org; Thu, 09 Jun 2016 16:32:22 -0400
+	(envelope-from <amc96@hermes.cam.ac.uk>) id 1bB75q-00041h-Tz
+	for grub-devel@gnu.org; Thu, 09 Jun 2016 17:02:23 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1bB6cg-00023C-Ci
-	for grub-devel@gnu.org; Thu, 09 Jun 2016 16:32:17 -0400
-Received: from userp1040.oracle.com ([156.151.31.81]:33265)
+	(envelope-from <amc96@hermes.cam.ac.uk>) id 1bB75l-0001BA-S7
+	for grub-devel@gnu.org; Thu, 09 Jun 2016 17:02:21 -0400
+Received: from ppsw-33.csi.cam.ac.uk ([131.111.8.133]:57770)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1bB6cg-000232-3p
-	for grub-devel@gnu.org; Thu, 09 Jun 2016 16:32:14 -0400
-Received: from userv0022.oracle.com (userv0022.oracle.com [156.151.31.74])
-	by userp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
-	ESMTP id u59KWB5P032700
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Thu, 9 Jun 2016 20:32:11 GMT
-Received: from userv0121.oracle.com (userv0121.oracle.com [156.151.31.72])
-	by userv0022.oracle.com (8.14.4/8.13.8) with ESMTP id u59KWBpA020476
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK);
-	Thu, 9 Jun 2016 20:32:11 GMT
-Received: from abhmp0017.oracle.com (abhmp0017.oracle.com [141.146.116.23])
-	by userv0121.oracle.com (8.13.8/8.13.8) with ESMTP id u59KWAqP003447;
-	Thu, 9 Jun 2016 20:32:10 GMT
-Received: from olila.local.net-space.pl (/10.175.235.163)
-	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Thu, 09 Jun 2016 13:32:10 -0700
-From: Daniel Kiper <daniel.kiper@oracle.com>
-To: grub-devel@gnu.org, xen-devel@lists.xenproject.org
-Cc: andrew.cooper3@citrix.com, arvidjaar@gmail.com, eric.snowberg@oracle.com, 
-	jgross@suse.com, konrad.wilk@oracle.com, phcoder@gmail.com,
-	seth.goldberg@oracle.com
-Subject: [MULTIBOOT2 DOC PATCH 10/10] multiboot2: Bump version to 2.0
-Date: Thu,  9 Jun 2016 22:30:44 +0200
-Message-Id: <1465504244-17175-11-git-send-email-daniel.kiper@oracle.com>
-X-Mailer: git-send-email 1.7.10.4
-In-Reply-To: <1465504244-17175-1-git-send-email-daniel.kiper@oracle.com>
+	(envelope-from <amc96@hermes.cam.ac.uk>) id 1bB75l-0001Av-M7
+	for grub-devel@gnu.org; Thu, 09 Jun 2016 17:02:17 -0400
+X-Cam-AntiVirus: no malware found
+X-Cam-ScannerInfo: http://www.cam.ac.uk/cs/email/scanner/
+Received: from host-92-20-240-11.as13285.net ([92.20.240.11]:49889
+	helo=[192.168.1.6])
+	by ppsw-33.csi.cam.ac.uk (smtp.hermes.cam.ac.uk [131.111.8.157]:587)
+	with esmtpsa (PLAIN:amc96) (TLSv1.2:ECDHE-RSA-AES128-GCM-SHA256:128)
+	id 1bB75i-000rnE-gS (Exim 4.86_36-e07b163)
+	(return-path <amc96@hermes.cam.ac.uk>); Thu, 09 Jun 2016 22:02:14 +0100
+Subject: Re: [MULTIBOOT2 DOC PATCH 01/10] multiboot2: Remove redundant if
+To: Daniel Kiper <daniel.kiper@oracle.com>, grub-devel@gnu.org,
+	xen-devel@lists.xenproject.org
 References: <1465504244-17175-1-git-send-email-daniel.kiper@oracle.com>
-X-Source-IP: userv0022.oracle.com [156.151.31.74]
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
-X-Received-From: 156.151.31.81
+	<1465504244-17175-2-git-send-email-daniel.kiper@oracle.com>
+Cc: arvidjaar@gmail.com, eric.snowberg@oracle.com, jgross@suse.com,
+	konrad.wilk@oracle.com, phcoder@gmail.com, seth.goldberg@oracle.com
+From: Andrew Cooper <andrew.cooper3@citrix.com>
+Message-ID: <6d1249bd-29b7-83d6-636d-7e888f88aa17@citrix.com>
+Date: Thu, 9 Jun 2016 22:02:16 +0100
+User-Agent: Mozilla/5.0 (Windows NT 6.1; WOW64; rv:45.0) Gecko/20100101
+	Thunderbird/45.1.1
+MIME-Version: 1.0
+In-Reply-To: <1465504244-17175-2-git-send-email-daniel.kiper@oracle.com>
+Content-Type: text/plain; charset=windows-1252
+Content-Transfer-Encoding: 7bit
+Sender: Andrew Cooper <amc96@hermes.cam.ac.uk>
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
+X-Received-From: 131.111.8.133
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -52,43 +50,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 09 Jun 2016 20:32:22 -0000
+X-List-Received-Date: Thu, 09 Jun 2016 21:02:24 -0000
 
-.. and add 2016 to copyright.
+On 09/06/2016 21:30, Daniel Kiper wrote:
+> Signed-off-by: Daniel Kiper <daniel.kiper@oracle.com>
+> ---
+>  doc/multiboot.texi |    2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+>
+> diff --git a/doc/multiboot.texi b/doc/multiboot.texi
+> index 4b92918..27e5a2f 100644
+> --- a/doc/multiboot.texi
+> +++ b/doc/multiboot.texi
+> @@ -425,7 +425,7 @@ u32     | size              |
+>  
+>  @samp{type} is divided into 2 parts. Lower contains an identifier of contents of the rest of the tag.
+>  @samp{size} contains the size of tag including header fields.
+> -If bit @samp{0} of @samp{flags} (also known as @samp{optional}) is set if bootloader may ignore this tag if it 
+> +If bit @samp{0} of @samp{flags} (also known as @samp{optional}) is set bootloader may ignore this tag if it 
 
-Signed-off-by: Daniel Kiper <daniel.kiper@oracle.com>
----
- configure.ac       |    2 +-
- doc/multiboot.texi |    2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+As a native English speaker, I think you want to s/if/, the/ in this
+case.  Neither option currently parses.
 
-diff --git a/configure.ac b/configure.ac
-index b11961d..585b37a 100644
---- a/configure.ac
-+++ b/configure.ac
-@@ -13,7 +13,7 @@ dnl LIABILITY OF ANY KIND FOR ANY DAMAGES WHATSOEVER RESULTING FROM THE
- dnl USE OF THIS SOFTWARE.
- 
- AC_PREREQ(2.59)
--AC_INIT([Multiboot], [1.6], [bug-grub@gnu.org])
-+AC_INIT([Multiboot], [2.0], [bug-grub@gnu.org])
- AC_CONFIG_SRCDIR([doc/multiboot.texi])
- AC_CONFIG_HEADER([config.h])
- AM_INIT_AUTOMAKE
-diff --git a/doc/multiboot.texi b/doc/multiboot.texi
-index a25c223..350937f 100644
---- a/doc/multiboot.texi
-+++ b/doc/multiboot.texi
-@@ -20,7 +20,7 @@ Copyright @copyright{} 1995,96 Bryan Ford <baford@@cs.utah.edu>
- 
- Copyright @copyright{} 1995,96 Erich Stefan Boleyn <erich@@uruk.org>
- 
--Copyright @copyright{} 1999,2000,2001,2002,2005,2006,2009,2010 Free Software Foundation, Inc.
-+Copyright @copyright{} 1999,2000,2001,2002,2005,2006,2009,2010,2016 Free Software Foundation, Inc.
- 
- @quotation
- Permission is granted to make and distribute verbatim copies of
--- 
-1.7.10.4
+~Andrew
+
+>  lacks relevant support.
+>  Tags are terminated by a tag of type @samp{0} and size @samp{8}.
+>  
 
 
