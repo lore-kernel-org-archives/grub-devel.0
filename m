@@ -1,42 +1,44 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1b9sum-0007QP-43
-	for mharc-grub-devel@gnu.org; Mon, 06 Jun 2016 07:41:52 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:40283)
+	id 1bB6cD-0004yH-38
+	for mharc-grub-devel@gnu.org; Thu, 09 Jun 2016 16:31:45 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:51250)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <zen25000@zen.co.uk>) id 1b9suB-000724-9g
-	for grub-devel@gnu.org; Mon, 06 Jun 2016 07:41:50 -0400
+	(envelope-from <daniel.kiper@oracle.com>) id 1bB6cA-0004wj-Ob
+	for grub-devel@gnu.org; Thu, 09 Jun 2016 16:31:43 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <zen25000@zen.co.uk>) id 1b9su4-0006U4-Ca
-	for grub-devel@gnu.org; Mon, 06 Jun 2016 07:41:15 -0400
-Received: from rgout0306.bt.lon5.cpcloud.co.uk ([65.20.0.212]:1545)
+	(envelope-from <daniel.kiper@oracle.com>) id 1bB6c6-0001oW-IO
+	for grub-devel@gnu.org; Thu, 09 Jun 2016 16:31:41 -0400
+Received: from userp1040.oracle.com ([156.151.31.81]:32884)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <zen25000@zen.co.uk>) id 1b9su4-0006Ow-2v
-	for grub-devel@gnu.org; Mon, 06 Jun 2016 07:41:08 -0400
-Received: from [192.168.1.65] (86.147.56.237) by rgout03.bt.lon5.cpcloud.co.uk
-	(8.6.122.06) (authenticated as ashton.models@btinternet.com)
-	id 574D848B00FE22BA; Mon, 6 Jun 2016 12:20:40 +0100
-Reply-To: zen25000@zen.co.uk
-Subject: Re: grub-lnstall option (UEFI) for chainloading
-References: <5517EBD8.8070901@zen.co.uk>
-	<20150329161224.5192abb7@opensuse.site> <5519183F.2040509@gmail.com>
-	<CAA91j0Vq6CZd4i-8HfZA--=tS6vDtHLVRHkc3wddLyB3kr8GeA@mail.gmail.com>
-	<5571AA84.9060105@zen.co.uk> <20150606113831.44c54ebd@opensuse.site>
-	<55EE0413.6010800@zen.co.uk>
-	<CAA91j0WcnoPd-SOyH=r-DFnDhZimn=4MWNzThZB1RpwBzNmcrQ@mail.gmail.com>
-To: Andrei Borzenkov <arvidjaar@gmail.com>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
-From: Barry Jackson <zen25000@zen.co.uk>
-Message-ID: <0ac52603-f3bb-1c86-92a4-6a919defe797@zen.co.uk>
-Date: Mon, 6 Jun 2016 12:20:40 +0100
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:45.0) Gecko/20100101
-	Thunderbird/45.1.1
-MIME-Version: 1.0
-In-Reply-To: <CAA91j0WcnoPd-SOyH=r-DFnDhZimn=4MWNzThZB1RpwBzNmcrQ@mail.gmail.com>
-Content-Type: text/plain; charset=utf-8; format=flowed
-Content-Transfer-Encoding: Quoted-Printable
-X-detected-operating-system: by eggs.gnu.org: Windows NT kernel [generic]
-	[fuzzy]
-X-Received-From: 65.20.0.212
+	(envelope-from <daniel.kiper@oracle.com>) id 1bB6c6-0001na-9Y
+	for grub-devel@gnu.org; Thu, 09 Jun 2016 16:31:38 -0400
+Received: from userv0022.oracle.com (userv0022.oracle.com [156.151.31.74])
+	by userp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
+	ESMTP id u59KVXhq031866
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Thu, 9 Jun 2016 20:31:34 GMT
+Received: from userv0122.oracle.com (userv0122.oracle.com [156.151.31.75])
+	by userv0022.oracle.com (8.14.4/8.13.8) with ESMTP id u59KVXHZ018445
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256
+	verify=OK); Thu, 9 Jun 2016 20:31:33 GMT
+Received: from abhmp0017.oracle.com (abhmp0017.oracle.com [141.146.116.23])
+	by userv0122.oracle.com (8.14.4/8.14.4) with ESMTP id u59KVWLf031606;
+	Thu, 9 Jun 2016 20:31:33 GMT
+Received: from olila.local.net-space.pl (/10.175.235.163)
+	by default (Oracle Beehive Gateway v4.0)
+	with ESMTP ; Thu, 09 Jun 2016 13:31:32 -0700
+From: Daniel Kiper <daniel.kiper@oracle.com>
+To: grub-devel@gnu.org, xen-devel@lists.xenproject.org
+Cc: andrew.cooper3@citrix.com, arvidjaar@gmail.com, eric.snowberg@oracle.com, 
+	jgross@suse.com, konrad.wilk@oracle.com, phcoder@gmail.com,
+	seth.goldberg@oracle.com
+Subject: [MULTIBOOT2 DOC PATCH 00/10] multiboot2: Update documentation
+Date: Thu,  9 Jun 2016 22:30:34 +0200
+Message-Id: <1465504244-17175-1-git-send-email-daniel.kiper@oracle.com>
+X-Mailer: git-send-email 1.7.10.4
+X-Source-IP: userv0022.oracle.com [156.151.31.74]
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
+X-Received-From: 156.151.31.81
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -48,95 +50,35 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 06 Jun 2016 11:41:50 -0000
+X-List-Received-Date: Thu, 09 Jun 2016 20:31:43 -0000
 
-On 12/10/15 10:31, Andrei Borzenkov wrote:
-> On Tue, Sep 8, 2015 at 12:39 AM, Barry Jackson <zen25000@zen.co.uk> wro=
-te:
->> On 06/06/15 09:38, Andrei Borzenkov wrote:
->>>
->>> =D0=92 Fri, 05 Jun 2015 14:56:20 +0100
->>> Barry Jackson <zen25000@zen.co.uk> =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
->>
->>
->>>> Any progress on this?
->>>>
->>>
->>>
->>> Not really, sorry. Do you have any suggestion how such option should =
-be
->>> named?
->>>
->>
->> Sorry for delay - this got lost in the noise.
->>
->> Well something like --no-id-or-nvram ??
->>
->> Not really bothered about the name! :)
->
-> I was about to suggest a patch when I realized that this probably is
-> currently useless on EFI. I.e. to actually chainload grub on EFI it
-> must reside on a partition accessible by firmware which practically
-> means it should be ESP.
->
-> Unless someone submits patch to make grub2 EFI core.img multiboot2
-> compliant with tag to skip ExitBootServices.
->
-> Does chainloading from /boot/grub actually work for you on EFI? Could
-> you explain your configuration in more details?
->
+Hi,
 
-Sorry for the long delay I missed your reply. We could really do with a=20
-patch for this as Mageia 6 is in freeze. ;)
+This patch series adds descriptions of multiboot2 protocol new
+features and fixes some issues found here and there.
 
-Yes it works fine from a separate small grub2 partition.
+It applies to multiboot2 branch in GRUB2 git tree.
 
-The grub2 install to the small dedicated grub2 partition is installed by=20
-my script here: https://wiki.mageia.org/en/User_talk:Barjac
+Daniel
 
-This is my current grub.cfg created by the script:
+PS Please apply my GRUB2 patches which add above mentioned
+   features. They were posted at the of March.
 
-set default=3D"0"
-set timeout=3D10
+ configure.ac       |    2 +-
+ doc/multiboot.texi |  255 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++-------
+ doc/multiboot2.h   |   42 ++++++++++++++++
+ 3 files changed, 282 insertions(+), 17 deletions(-)
 
-if loadfont unicode ; then
-   set gfxmode=3D1024x768x32
-   insmod all_video
-   insmod gfxterm
-   set locale_dir=3D/locale
-   set lang=3Den_GB
-   insmod gettext
-fi
-terminal_output gfxterm
-insmod part_gpt
-insmod ext2
-
-# Theme
-insmod gfxmenu
-loadfont /grub2/themes/maggy/MageiaLogo-Bold-16.pf2
-loadfont /grub2/themes/maggy/MageiaLogo-Bold-20.pf2
-loadfont /grub2/themes/maggy/MageiaLogo-Bold-28.pf2
-loadfont /grub2/themes/maggy/MageiaLogo-Regular-20.pf2
-insmod png
-set theme=3D/grub2/themes/maggy/theme.txt
-export theme
-
-menuentry 'Mageia 6 on /dev/sda7' {
-search --no-floppy --fs-uuid --set=3Droot=20
-"a5ea7e67-7d24-4ecd-8271-fe662c87f258"
-chainloader /boot/grub2/x86_64-efi/core.efi
-}
-
-menuentry 'Mageia 5  on /dev/sda4' {
-search --no-floppy --fs-uuid --set=3Droot=20
-"6e0e6790-c318-4bbe-b3cf-e925391b4d16"
-chainloader /boot/grub2/x86_64-efi/core.efi
-}
-
-menuentry 'Mageia 6  on /dev/sda5' {
-search --no-floppy --fs-uuid --set=3Droot=20
-"18c8d8d4-dee6-4219-9dbf-a96d439ea76e"
-chainloader /boot/grub2/x86_64-efi/core.efi
-}
+Daniel Kiper (10):
+      multiboot2: Remove redundant if
+      multiboot2: Clarify meaning of information request header tag
+      multiboot2: Fix description of EFI boot services tag
+      multiboot2: Add description of support for EFI boot services
+      multiboot2: Add description of EFI image handle tags
+      multiboot2: Add description of support for relocatable images
+      multiboot2: Say that memory maps may not be available on EFI platforms
+      multiboot2: Add C structure alignment and padding consideration section
+      multiboot2: Add me to authors
+      multiboot2: Bump version to 2.0
 
 
