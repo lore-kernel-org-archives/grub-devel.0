@@ -1,40 +1,40 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1bB7e1-0006xE-1Y
-	for mharc-grub-devel@gnu.org; Thu, 09 Jun 2016 17:37:41 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:40700)
+	id 1bB86h-00016K-8K
+	for mharc-grub-devel@gnu.org; Thu, 09 Jun 2016 18:07:19 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:48722)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <amc96@hermes.cam.ac.uk>) id 1bB7dy-0006sw-4N
-	for grub-devel@gnu.org; Thu, 09 Jun 2016 17:37:39 -0400
+	(envelope-from <amc96@hermes.cam.ac.uk>) id 1bB86f-00016A-Sv
+	for grub-devel@gnu.org; Thu, 09 Jun 2016 18:07:18 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <amc96@hermes.cam.ac.uk>) id 1bB7dt-0002GE-0c
-	for grub-devel@gnu.org; Thu, 09 Jun 2016 17:37:38 -0400
-Received: from ppsw-43.csi.cam.ac.uk ([131.111.8.143]:36721)
+	(envelope-from <amc96@hermes.cam.ac.uk>) id 1bB86b-00021k-JW
+	for grub-devel@gnu.org; Thu, 09 Jun 2016 18:07:16 -0400
+Received: from ppsw-43.csi.cam.ac.uk ([131.111.8.143]:56643)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <amc96@hermes.cam.ac.uk>) id 1bB7ds-0002Fm-Qn
-	for grub-devel@gnu.org; Thu, 09 Jun 2016 17:37:32 -0400
+	(envelope-from <amc96@hermes.cam.ac.uk>) id 1bB86b-000211-DU
+	for grub-devel@gnu.org; Thu, 09 Jun 2016 18:07:13 -0400
 X-Cam-AntiVirus: no malware found
 X-Cam-ScannerInfo: http://www.cam.ac.uk/cs/email/scanner/
-Received: from host-92-20-240-11.as13285.net ([92.20.240.11]:50009
+Received: from host-92-20-240-11.as13285.net ([92.20.240.11]:50218
 	helo=[192.168.1.6])
 	by ppsw-43.csi.cam.ac.uk (smtp.hermes.cam.ac.uk [131.111.8.159]:587)
 	with esmtpsa (PLAIN:amc96) (TLSv1.2:ECDHE-RSA-AES128-GCM-SHA256:128)
-	id 1bB7dp-0002IT-n7 (Exim 4.86_36-e07b163)
-	(return-path <amc96@hermes.cam.ac.uk>); Thu, 09 Jun 2016 22:37:29 +0100
-Subject: Re: [MULTIBOOT2 DOC PATCH 07/10] multiboot2: Say that memory maps may
-	not be available on EFI platforms
+	id 1bB86Y-00079b-p6 (Exim 4.86_36-e07b163)
+	(return-path <amc96@hermes.cam.ac.uk>); Thu, 09 Jun 2016 23:07:11 +0100
+Subject: Re: [MULTIBOOT2 DOC PATCH 08/10] multiboot2: Add C structure
+	alignment and padding consideration section
 To: Daniel Kiper <daniel.kiper@oracle.com>, grub-devel@gnu.org,
 	xen-devel@lists.xenproject.org
 References: <1465504244-17175-1-git-send-email-daniel.kiper@oracle.com>
-	<1465504244-17175-8-git-send-email-daniel.kiper@oracle.com>
+	<1465504244-17175-9-git-send-email-daniel.kiper@oracle.com>
 Cc: arvidjaar@gmail.com, eric.snowberg@oracle.com, jgross@suse.com,
 	konrad.wilk@oracle.com, phcoder@gmail.com, seth.goldberg@oracle.com
 From: Andrew Cooper <andrew.cooper3@citrix.com>
-Message-ID: <045647d1-b60e-be5a-dea8-a39a7e625405@citrix.com>
-Date: Thu, 9 Jun 2016 22:37:30 +0100
+Message-ID: <1c1e54de-2f19-20b6-b8c8-229619b95038@citrix.com>
+Date: Thu, 9 Jun 2016 23:07:12 +0100
 User-Agent: Mozilla/5.0 (Windows NT 6.1; WOW64; rv:45.0) Gecko/20100101
 	Thunderbird/45.1.1
 MIME-Version: 1.0
-In-Reply-To: <1465504244-17175-8-git-send-email-daniel.kiper@oracle.com>
+In-Reply-To: <1465504244-17175-9-git-send-email-daniel.kiper@oracle.com>
 Content-Type: text/plain; charset=windows-1252
 Content-Transfer-Encoding: 7bit
 Sender: Andrew Cooper <amc96@hermes.cam.ac.uk>
@@ -51,54 +51,53 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 09 Jun 2016 21:37:39 -0000
+X-List-Received-Date: Thu, 09 Jun 2016 22:07:18 -0000
 
 On 09/06/2016 21:30, Daniel Kiper wrote:
 > Signed-off-by: Daniel Kiper <daniel.kiper@oracle.com>
 > ---
->  doc/multiboot.texi |   11 +++++++++++
->  1 file changed, 11 insertions(+)
+>  doc/multiboot.texi |   17 +++++++++++++++++
+>  1 file changed, 17 insertions(+)
 >
 > diff --git a/doc/multiboot.texi b/doc/multiboot.texi
-> index f1e0e09..c81b2ea 100644
+> index c81b2ea..bf02a1b 100644
 > --- a/doc/multiboot.texi
 > +++ b/doc/multiboot.texi
-> @@ -927,6 +927,10 @@ possible value for lower memory is 640 kilobytes. The value returned for
->  upper memory is maximally the address of the first upper memory hole
->  minus 1 megabyte. It is not guaranteed to be this value.
+> @@ -1384,6 +1384,7 @@ document, but are included for prospective operating system and boot
+>  loader writers.
 >  
-> +This tag may not be provided by some boot loaders on EFI platforms if EFI
-> +boot services are enabled and available for loaded image (EFI boot services
+>  @menu
+> +* C structure alignment and padding consideration::
+>  * Notes on PC::                 
+>  * BIOS device mapping techniques::  
+>  * Example OS code::             
+> @@ -1391,6 +1392,22 @@ loader writers.
+>  @end menu
+>  
+>  
+> +@node C structure alignment and padding consideration
+> +@section C structure alignment and padding consideration
+> +
+> +Many C compilers try to optimize memory accesses aligning structure
 
-"for the loaded".  And below.
+"by aligning"
+
+> +members properly. Usually they reach the goal by adding some padding.
+
+What does "properly" mean here?  The default padding will be specified
+by the default ABI the compiler conforms to.
+
+> +This is very useful thing in general. However, if you try to mix assembler
+> +with C or use C to implement structure low level access this behavior
+> +may lead, at least, to quite surprising results. Hence, compiler should
+> +be instructed to not optimize such accesses. Usually it is done by special
+> +attribute added to structure definition, e.g. GCC compatible sources use
+> +@samp{__attribute__ ((__packed__))} for this purpose. However, this is not
+> +required if it is known that its members are properly aligned and compiler
+> +does not do any optimization. Very good example of this is shown below in
+> +@file{multiboot2.h} file.
+
+I am not sure what you are trying to say.
 
 ~Andrew
-
-> +not terminated tag exists in Multiboot information structure).
-> +
->  @subsection BIOS Boot device
->  @example
->  @group
-> @@ -1078,6 +1082,10 @@ indicated a reserved area.
->  The map provided is guaranteed to list all standard @sc{ram} that should
->  be available for normal use. This type however includes the regions occupied by kernel, mbi, segments and modules. Kernel must take care not to overwrite these regions.
->  
-> +This tag may not be provided by some boot loaders on EFI platforms if EFI
-> +boot services are enabled and available for loaded image (EFI boot services
-> +not terminated tag exists in Multiboot information structure).
-> +
->  @subsection Boot loader name
->  @example
->  @group
-> @@ -1310,6 +1318,9 @@ u32     | descriptor version|
->  
->  This tag contains EFI memory map as per EFI specification.
->  
-> +This tag may not be provided by some boot loaders on EFI platforms if EFI
-> +boot services are enabled and available for loaded image (EFI boot services
-> +not terminated tag exists in Multiboot information structure).
->  
->  @subsection EFI boot services not terminated
->  @example
-
 
