@@ -1,52 +1,48 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1bBQhV-0005Dm-9Y
-	for mharc-grub-devel@gnu.org; Fri, 10 Jun 2016 13:58:33 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:60203)
+	id 1bCx6P-0004Yd-9z
+	for mharc-grub-devel@gnu.org; Tue, 14 Jun 2016 18:46:33 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:43757)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1bBQhS-00054M-Iz
-	for grub-devel@gnu.org; Fri, 10 Jun 2016 13:58:31 -0400
+	(envelope-from <resume-ib@mail.ru>) id 1bCvC6-0008Uy-H7
+	for grub-devel@gnu.org; Tue, 14 Jun 2016 16:44:19 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1bBQhN-0004K3-Kl
-	for grub-devel@gnu.org; Fri, 10 Jun 2016 13:58:29 -0400
-Received: from aserp1040.oracle.com ([141.146.126.69]:49814)
+	(envelope-from <resume-ib@mail.ru>) id 1bCvC3-0003Gz-7N
+	for grub-devel@gnu.org; Tue, 14 Jun 2016 16:44:18 -0400
+Received: from f389.i.mail.ru ([185.5.136.60]:37127)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1bBQhN-0004Jv-Bv
-	for grub-devel@gnu.org; Fri, 10 Jun 2016 13:58:25 -0400
-Received: from userv0022.oracle.com (userv0022.oracle.com [156.151.31.74])
-	by aserp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
-	ESMTP id u5AHwFvO013838
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Fri, 10 Jun 2016 17:58:15 GMT
-Received: from userv0122.oracle.com (userv0122.oracle.com [156.151.31.75])
-	by userv0022.oracle.com (8.14.4/8.13.8) with ESMTP id u5AHwE0r025666
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256
-	verify=OK); Fri, 10 Jun 2016 17:58:14 GMT
-Received: from abhmp0014.oracle.com (abhmp0014.oracle.com [141.146.116.20])
-	by userv0122.oracle.com (8.14.4/8.14.4) with ESMTP id u5AHwDEN005973;
-	Fri, 10 Jun 2016 17:58:14 GMT
-Received: from olila.local.net-space.pl (/10.175.176.23)
-	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Fri, 10 Jun 2016 10:58:13 -0700
-Date: Fri, 10 Jun 2016 19:58:08 +0200
-From: Daniel Kiper <daniel.kiper@oracle.com>
-To: Andrew Cooper <andrew.cooper3@citrix.com>
-Cc: grub-devel@gnu.org, xen-devel@lists.xenproject.org, arvidjaar@gmail.com,
-	eric.snowberg@oracle.com, jgross@suse.com, konrad.wilk@oracle.com,
-	phcoder@gmail.com, seth.goldberg@oracle.com
-Subject: Re: [MULTIBOOT2 DOC PATCH 08/10] multiboot2: Add C structure
-	alignment and padding consideration section
-Message-ID: <20160610175808.GF5490@olila.local.net-space.pl>
-References: <1465504244-17175-1-git-send-email-daniel.kiper@oracle.com>
-	<1465504244-17175-9-git-send-email-daniel.kiper@oracle.com>
-	<1c1e54de-2f19-20b6-b8c8-229619b95038@citrix.com>
+	(envelope-from <resume-ib@mail.ru>) id 1bCvC1-0003EQ-LT
+	for grub-devel@gnu.org; Tue, 14 Jun 2016 16:44:15 -0400
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mail.ru;
+	s=mail2; 
+	h=Content-Type:Message-ID:Reply-To:Date:MIME-Version:Subject:To:From;
+	bh=0QnLchVqykJ9zeb5fZs88KgFXZaNfRgDngPeyY51lyg=; 
+	b=jXDTXMAa/9rfTLYymo61JG1KSqMmp8FxCz00eQpGmTtiRm76Z2dWAd+8P1cA+uyr4U66fCwTGfKZrXJxrb5k67P9J79lg0RaTGIlaeE8rVDaVx9AbKyPGfYKMQ0lv7mauYhCvtIiZUuExt230S2PtrS+fT2qAMTX0J0qVX9f44c=;
+Received: from [87.99.93.229] (ident=mail)
+	by f389.i.mail.ru with local (envelope-from <resume-ib@mail.ru>)
+	id 1bCvBq-00057S-8K
+	for grub-devel@gnu.org; Tue, 14 Jun 2016 23:44:02 +0300
+Received: from [87.99.93.229] by e.mail.ru with HTTP;
+	Tue, 14 Jun 2016 23:44:02 +0300
+From: =?UTF-8?B?0JXQstCz0LXQvdC40Lkg0KHQvtCx0L7Qu9C10LI=?= <resume-ib@mail.ru>
+To: grub-devel@gnu.org
+Subject: =?UTF-8?B?R1JVQiBvcGVuIExVS1Mgd2l0aCBpbWFnZSBoZGQgRVNYaS4gSXQgaXMgcG9z?=
+	=?UTF-8?B?c2libGU/?=
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <1c1e54de-2f19-20b6-b8c8-229619b95038@citrix.com>
-User-Agent: Mutt/1.5.21 (2010-09-15)
-X-Source-IP: userv0022.oracle.com [156.151.31.74]
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
-X-Received-From: 141.146.126.69
+X-Mailer: Mail.Ru Mailer 1.0
+X-Originating-IP: [87.99.93.229]
+Date: Tue, 14 Jun 2016 23:44:02 +0300
+Reply-To: =?UTF-8?B?0JXQstCz0LXQvdC40Lkg0KHQvtCx0L7Qu9C10LI=?=
+	<resume-ib@mail.ru>
+X-Priority: 3 (Normal)
+Message-ID: <1465937042.655094749@f389.i.mail.ru>
+Content-Type: multipart/alternative;
+	boundary="--ALT--KuamVVPXiB6tzYOzZ7JCM9oQGZsaRqtB1465937042"
+X-Mras: OK
+X-Spam: undefined
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 185.5.136.60
+X-Mailman-Approved-At: Tue, 14 Jun 2016 18:46:32 -0400
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -58,68 +54,43 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 10 Jun 2016 17:58:31 -0000
+X-List-Received-Date: Tue, 14 Jun 2016 20:44:19 -0000
 
-On Thu, Jun 09, 2016 at 11:07:12PM +0100, Andrew Cooper wrote:
-> On 09/06/2016 21:30, Daniel Kiper wrote:
-> > Signed-off-by: Daniel Kiper <daniel.kiper@oracle.com>
-> > ---
-> >  doc/multiboot.texi |   17 +++++++++++++++++
-> >  1 file changed, 17 insertions(+)
-> >
-> > diff --git a/doc/multiboot.texi b/doc/multiboot.texi
-> > index c81b2ea..bf02a1b 100644
-> > --- a/doc/multiboot.texi
-> > +++ b/doc/multiboot.texi
-> > @@ -1384,6 +1384,7 @@ document, but are included for prospective operating system and boot
-> >  loader writers.
-> >
-> >  @menu
-> > +* C structure alignment and padding consideration::
-> >  * Notes on PC::
-> >  * BIOS device mapping techniques::
-> >  * Example OS code::
-> > @@ -1391,6 +1392,22 @@ loader writers.
-> >  @end menu
-> >
-> >
-> > +@node C structure alignment and padding consideration
-> > +@section C structure alignment and padding consideration
-> > +
-> > +Many C compilers try to optimize memory accesses aligning structure
->
-> "by aligning"
->
-> > +members properly. Usually they reach the goal by adding some padding.
->
-> What does "properly" mean here?  The default padding will be specified
-> by the default ABI the compiler conforms to.
 
-Right. I do not want to go into the details in this section and duplicate
-anything which is much better described somewhere else. So, that is why
-I use "properly" here. However, if you think that it can be phrased
-better then drop me a line.
+----ALT--KuamVVPXiB6tzYOzZ7JCM9oQGZsaRqtB1465937042
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: base64
 
-> > +This is very useful thing in general. However, if you try to mix assembler
-> > +with C or use C to implement structure low level access this behavior
-> > +may lead, at least, to quite surprising results. Hence, compiler should
-> > +be instructed to not optimize such accesses. Usually it is done by special
-> > +attribute added to structure definition, e.g. GCC compatible sources use
-> > +@samp{__attribute__ ((__packed__))} for this purpose. However, this is not
-> > +required if it is known that its members are properly aligned and compiler
-> > +does not do any optimization. Very good example of this is shown below in
-> > +@file{multiboot2.h} file.
->
-> I am not sure what you are trying to say.
+CkhlbGxvLgpQcm9tcHQgcGxlYXNlLCB3aGV0aGVyIGl0IGlzIHBvc3NpYmxlIHRvIGRvIHVzaW5n
+IHRoZSBncnViPwpJIGNvcGllZCB0aGUgaGRkIGluIHRoZSBwYXJ0aXRpb24gY29tbWFuZDogImRk
+IGlmPS9kZXYvc2RiIG9mPS9kZXYvc2RhMiIKQ2FuIGdydWIgb3BlbiAvZGV2L3NkYTIgYXMgYSBz
+ZXBhcmF0ZSBkZXZpY2Ugd2l0aCBpdHMgcGFydGl0aW9ucyBhbmQgdHJhbnNmZXIgY29udHJvbCBi
+YWNrLiBGb3IgZXhhbXBsZSBob3cgY2FuICJrcGFydHgiLgpUaGUgZ2VuZXJhbCBwcm9ibGVtIGlz
+IHRoaXM6IEkgd2FudCB0byBtYWtlIEVTWGkgb24gTFVLUyBlbmNyeXB0ZWQgcGFydGl0aW9uLgpF
+U1hpIGxvYWRlciBkb2VzIG5vdCBzdXBwb3J0IGx1a3MtZW5jcnlwdGVkLiBTbyBJIHdhbnQgdG8g
+a2VlcCBpbnN0YWxsZWQgRVNYaSBvbiBsdWtzIGVuY3J5cHRlZCBwYXJ0aXRpb24uIEkgd2FudCB0
+byBncnViIG9wZW5lZCBsdWtzIGVuY3J5cHRlZCBwYXJ0aXRpb24gYW5kIGJvb3QgRVNYaSBmcm9t
+IHRoZXJlLgpFU1hpIHVzZXMgbXVsdGlwbGUgcGFydGl0aW9ucyBmb3IgdGhlaXIgd29yay4KVGVs
+bCBtZSwgaXMgaXQgcG9zc2libGU/IElmIGl0IGlzIHBvc3NpYmxlIHRoYXQgZm9yIHRoaXMgdG8g
+YmUgZG9uZT8KVGhhbmsgeW91IQ==
 
-Do you refer to whole paragraph or last sentence?
+----ALT--KuamVVPXiB6tzYOzZ7JCM9oQGZsaRqtB1465937042
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: base64
 
-In general I would like to say that guys should pay attention to proper
-usage of struct construct in C and be aware that bad things may happen when
-they introduce new tags structs without __packed__ attribute. However, they
-also should be aware that __packed__ is not always required. And tag structs
-in multiboot2.h file does not contain __packed__ attribute because they are
-build in proper way. I hope that helps.
+CjxIVE1MPjxCT0RZPjxwPkhlbGxvLjxicj5Qcm9tcHQgcGxlYXNlLCB3aGV0aGVyIGl0IGlzIHBv
+c3NpYmxlIHRvIGRvIHVzaW5nIHRoZSBncnViPzxicj5JIGNvcGllZCB0aGUgaGRkIGluIHRoZSBw
+YXJ0aXRpb24gY29tbWFuZDogImRkIGlmPS9kZXYvc2RiIG9mPS9kZXYvc2RhMiI8YnI+Q2FuIGdy
+dWIgb3BlbiAvZGV2L3NkYTIgYXMgYSBzZXBhcmF0ZSBkZXZpY2Ugd2l0aCBpdHMgcGFydGl0aW9u
+cyBhbmQgdHJhbnNmZXIgY29udHJvbCBiYWNrLiBGb3IgZXhhbXBsZSBob3cgY2FuICJrcGFydHgi
+LjwvcD48cD5UaGUgZ2VuZXJhbCBwcm9ibGVtIGlzIHRoaXM6IEkgd2FudCB0byBtYWtlIEVTWGkg
+b24gTFVLUyBlbmNyeXB0ZWQgcGFydGl0aW9uLjxicj5FU1hpIGxvYWRlciBkb2VzIG5vdCBzdXBw
+b3J0IGx1a3MtZW5jcnlwdGVkLiBTbyBJIHdhbnQgdG8ga2VlcCBpbnN0YWxsZWQgRVNYaSBvbiBs
+dWtzIGVuY3J5cHRlZCBwYXJ0aXRpb24uIEkgd2FudCB0byBncnViIG9wZW5lZCBsdWtzIGVuY3J5
+cHRlZCBwYXJ0aXRpb24gYW5kIGJvb3QgRVNYaSBmcm9tIHRoZXJlLjxicj5FU1hpIHVzZXMgbXVs
+dGlwbGUgcGFydGl0aW9ucyBmb3IgdGhlaXIgd29yay48L3A+PHA+VGVsbCBtZSwgaXMgaXQgcG9z
+c2libGU/IElmIGl0IGlzIHBvc3NpYmxlIHRoYXQgZm9yIHRoaXMgdG8gYmUgZG9uZT88L3A+PHA+
+VGhhbmsgeW91ITwvcD48L0JPRFk+PC9IVE1MPgo=
 
-Daniel
+----ALT--KuamVVPXiB6tzYOzZ7JCM9oQGZsaRqtB1465937042--
 
