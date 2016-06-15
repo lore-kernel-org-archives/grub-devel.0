@@ -1,48 +1,43 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1bCx6P-0004Yd-9z
-	for mharc-grub-devel@gnu.org; Tue, 14 Jun 2016 18:46:33 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:43757)
+	id 1bDEv7-0004p7-8l
+	for mharc-grub-devel@gnu.org; Wed, 15 Jun 2016 13:48:05 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:36959)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <resume-ib@mail.ru>) id 1bCvC6-0008Uy-H7
-	for grub-devel@gnu.org; Tue, 14 Jun 2016 16:44:19 -0400
+	(envelope-from <ypid@riseup.net>) id 1bDEv0-0004jt-VC
+	for grub-devel@gnu.org; Wed, 15 Jun 2016 13:48:03 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <resume-ib@mail.ru>) id 1bCvC3-0003Gz-7N
-	for grub-devel@gnu.org; Tue, 14 Jun 2016 16:44:18 -0400
-Received: from f389.i.mail.ru ([185.5.136.60]:37127)
+	(envelope-from <ypid@riseup.net>) id 1bDEuw-0005RT-FT
+	for grub-devel@gnu.org; Wed, 15 Jun 2016 13:47:58 -0400
+Received: from mx1.riseup.net ([198.252.153.129]:36600)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <resume-ib@mail.ru>) id 1bCvC1-0003EQ-LT
-	for grub-devel@gnu.org; Tue, 14 Jun 2016 16:44:15 -0400
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mail.ru;
-	s=mail2; 
-	h=Content-Type:Message-ID:Reply-To:Date:MIME-Version:Subject:To:From;
-	bh=0QnLchVqykJ9zeb5fZs88KgFXZaNfRgDngPeyY51lyg=; 
-	b=jXDTXMAa/9rfTLYymo61JG1KSqMmp8FxCz00eQpGmTtiRm76Z2dWAd+8P1cA+uyr4U66fCwTGfKZrXJxrb5k67P9J79lg0RaTGIlaeE8rVDaVx9AbKyPGfYKMQ0lv7mauYhCvtIiZUuExt230S2PtrS+fT2qAMTX0J0qVX9f44c=;
-Received: from [87.99.93.229] (ident=mail)
-	by f389.i.mail.ru with local (envelope-from <resume-ib@mail.ru>)
-	id 1bCvBq-00057S-8K
-	for grub-devel@gnu.org; Tue, 14 Jun 2016 23:44:02 +0300
-Received: from [87.99.93.229] by e.mail.ru with HTTP;
-	Tue, 14 Jun 2016 23:44:02 +0300
-From: =?UTF-8?B?0JXQstCz0LXQvdC40Lkg0KHQvtCx0L7Qu9C10LI=?= <resume-ib@mail.ru>
+	(envelope-from <ypid@riseup.net>) id 1bDEuw-0005Qu-4E
+	for grub-devel@gnu.org; Wed, 15 Jun 2016 13:47:54 -0400
+Received: from cotinga.riseup.net (unknown [10.0.1.164])
+	(using TLSv1 with cipher ECDHE-RSA-AES256-SHA (256/256 bits))
+	(Client CN "*.riseup.net",
+	Issuer "COMODO RSA Domain Validation Secure Server CA" (verified OK))
+	by mx1.riseup.net (Postfix) with ESMTPS id A4D8C1A3A6C
+	for <grub-devel@gnu.org>; Wed, 15 Jun 2016 17:47:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=riseup.net; s=squak;
+	t=1466012872; bh=X66AJz8rISFXbwXr01zRHld0TJR2ZA/iulB3hwq53GM=;
+	h=Subject:To:References:From:Date:In-Reply-To:From;
+	b=UkMioQPsczVXlb1Q4bycJ2rBrledlLE9mg0yGAlUd6bCJ4i5YykAGBj+DXueU+gUW
+	a1XFekgaAdwoYNrIb/i3IBnAtx/syId5LmlXjI/r3YWnJuSuiHtn2i9hXCx17ssSKe
+	TnSxUBnf2zAJjDmf7qh0jQAx3e/RVkTS1mz85LmI=
+Received: from [127.0.0.1] (localhost [127.0.0.1]) (Authenticated sender: ypid)
+	with ESMTPSA id 2B4DB40304
+Subject: Re: GRUB open LUKS with image hdd ESXi. It is possible?
 To: grub-devel@gnu.org
-Subject: =?UTF-8?B?R1JVQiBvcGVuIExVS1Mgd2l0aCBpbWFnZSBoZGQgRVNYaS4gSXQgaXMgcG9z?=
-	=?UTF-8?B?c2libGU/?=
+References: <1465937042.655094749@f389.i.mail.ru>
+From: Robin Schneider <ypid@riseup.net>
+Message-ID: <57e89153-5bc3-a119-6a0a-8520c86760f8@riseup.net>
+Date: Wed, 15 Jun 2016 19:47:52 +0200
 MIME-Version: 1.0
-X-Mailer: Mail.Ru Mailer 1.0
-X-Originating-IP: [87.99.93.229]
-Date: Tue, 14 Jun 2016 23:44:02 +0300
-Reply-To: =?UTF-8?B?0JXQstCz0LXQvdC40Lkg0KHQvtCx0L7Qu9C10LI=?=
-	<resume-ib@mail.ru>
-X-Priority: 3 (Normal)
-Message-ID: <1465937042.655094749@f389.i.mail.ru>
-Content-Type: multipart/alternative;
-	boundary="--ALT--KuamVVPXiB6tzYOzZ7JCM9oQGZsaRqtB1465937042"
-X-Mras: OK
-X-Spam: undefined
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 185.5.136.60
-X-Mailman-Approved-At: Tue, 14 Jun 2016 18:46:32 -0400
+In-Reply-To: <1465937042.655094749@f389.i.mail.ru>
+Content-Type: text/plain; charset=windows-1252
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 198.252.153.129
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -54,43 +49,106 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 14 Jun 2016 20:44:19 -0000
+X-List-Received-Date: Wed, 15 Jun 2016 17:48:03 -0000
+
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
+
+On 14.06.2016 22:44, ??????? ??????? wrote:
+>=20
+> Hello. Prompt please, whether it is possible to do using the grub? I co=
+pied
+> the hdd in the partition command: "dd if=3D/dev/sdb of=3D/dev/sda2" Can=
+ grub
+> open /dev/sda2 as a separate device with its partitions and transfer
+> control back. For example how can "kpartx". The general problem is this=
+: I
+> want to make ESXi on LUKS encrypted partition. ESXi loader does not sup=
+port
+> luks-encrypted. So I want to keep installed ESXi on luks encrypted
+> partition. I want to grub opened luks encrypted partition and boot ESXi
+> from there. ESXi uses multiple partitions for their work. Tell me, is i=
+t
+> possible? If it is possible that for this to be done? Thank you!
 
 
-----ALT--KuamVVPXiB6tzYOzZ7JCM9oQGZsaRqtB1465937042
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: base64
+Hi.
 
-CkhlbGxvLgpQcm9tcHQgcGxlYXNlLCB3aGV0aGVyIGl0IGlzIHBvc3NpYmxlIHRvIGRvIHVzaW5n
-IHRoZSBncnViPwpJIGNvcGllZCB0aGUgaGRkIGluIHRoZSBwYXJ0aXRpb24gY29tbWFuZDogImRk
-IGlmPS9kZXYvc2RiIG9mPS9kZXYvc2RhMiIKQ2FuIGdydWIgb3BlbiAvZGV2L3NkYTIgYXMgYSBz
-ZXBhcmF0ZSBkZXZpY2Ugd2l0aCBpdHMgcGFydGl0aW9ucyBhbmQgdHJhbnNmZXIgY29udHJvbCBi
-YWNrLiBGb3IgZXhhbXBsZSBob3cgY2FuICJrcGFydHgiLgpUaGUgZ2VuZXJhbCBwcm9ibGVtIGlz
-IHRoaXM6IEkgd2FudCB0byBtYWtlIEVTWGkgb24gTFVLUyBlbmNyeXB0ZWQgcGFydGl0aW9uLgpF
-U1hpIGxvYWRlciBkb2VzIG5vdCBzdXBwb3J0IGx1a3MtZW5jcnlwdGVkLiBTbyBJIHdhbnQgdG8g
-a2VlcCBpbnN0YWxsZWQgRVNYaSBvbiBsdWtzIGVuY3J5cHRlZCBwYXJ0aXRpb24uIEkgd2FudCB0
-byBncnViIG9wZW5lZCBsdWtzIGVuY3J5cHRlZCBwYXJ0aXRpb24gYW5kIGJvb3QgRVNYaSBmcm9t
-IHRoZXJlLgpFU1hpIHVzZXMgbXVsdGlwbGUgcGFydGl0aW9ucyBmb3IgdGhlaXIgd29yay4KVGVs
-bCBtZSwgaXMgaXQgcG9zc2libGU/IElmIGl0IGlzIHBvc3NpYmxlIHRoYXQgZm9yIHRoaXMgdG8g
-YmUgZG9uZT8KVGhhbmsgeW91IQ==
+I am not directly involved in the GRUB project but I think I might be abl=
+e to
+contribute something to your question.
+About the first part. I have no idea if GRUB can natively handle a partit=
+ion
+which also starts with a partition table and use the inner partition. I g=
+uess
+the easiest way to do this would be to just fake the outer partition to
+include the partitions of /dev/sda2 or to specify the partition start and=
+ end
+somehow.
 
-----ALT--KuamVVPXiB6tzYOzZ7JCM9oQGZsaRqtB1465937042
-Content-Type: text/html; charset=utf-8
-Content-Transfer-Encoding: base64
+Anyway. Your main question seems to be how to run ESXi (proprietary hyper=
+visor
+by VMware) and potentially the data stores of it (where VMs images are st=
+ored)
+on a LUKS encrypted block device. To summarize, you intent to use GRUBs b=
+lock
+device encryption support to transparently handle the encryption/decrypti=
+on of
+/dev/sda2. As far as I understand it, GRUB would be able to decrypt/mount=
+ a
+partition in /dev/sda2 and load (to RAM) what ever executable is laying a=
+round
+there. The thing is that the next step would be to hand complete control =
+over
+to this loaded executable. At this point, GRUB is not running anymore and=
+ the
+ESXi kernel will be booting on the machine. Then, ESXi will try to find i=
+t=91s
+OS partition(s) (which will probably fail since it is encrypted).
+So in short. What you have been asking is not possible with GRUB.
+What might be possible in case you really want to use ESXi would be kind =
+of
+the [Blue Pill][1] approach. So you would start a small hypervisor before=
+ ESXi
+which does the encryption/decryption and then in that hypervisor start ES=
+Xi as
+its guest VM. I have never worked with nested virtualization but that cou=
+ld be
+interesting to see if that would work.
 
-CjxIVE1MPjxCT0RZPjxwPkhlbGxvLjxicj5Qcm9tcHQgcGxlYXNlLCB3aGV0aGVyIGl0IGlzIHBv
-c3NpYmxlIHRvIGRvIHVzaW5nIHRoZSBncnViPzxicj5JIGNvcGllZCB0aGUgaGRkIGluIHRoZSBw
-YXJ0aXRpb24gY29tbWFuZDogImRkIGlmPS9kZXYvc2RiIG9mPS9kZXYvc2RhMiI8YnI+Q2FuIGdy
-dWIgb3BlbiAvZGV2L3NkYTIgYXMgYSBzZXBhcmF0ZSBkZXZpY2Ugd2l0aCBpdHMgcGFydGl0aW9u
-cyBhbmQgdHJhbnNmZXIgY29udHJvbCBiYWNrLiBGb3IgZXhhbXBsZSBob3cgY2FuICJrcGFydHgi
-LjwvcD48cD5UaGUgZ2VuZXJhbCBwcm9ibGVtIGlzIHRoaXM6IEkgd2FudCB0byBtYWtlIEVTWGkg
-b24gTFVLUyBlbmNyeXB0ZWQgcGFydGl0aW9uLjxicj5FU1hpIGxvYWRlciBkb2VzIG5vdCBzdXBw
-b3J0IGx1a3MtZW5jcnlwdGVkLiBTbyBJIHdhbnQgdG8ga2VlcCBpbnN0YWxsZWQgRVNYaSBvbiBs
-dWtzIGVuY3J5cHRlZCBwYXJ0aXRpb24uIEkgd2FudCB0byBncnViIG9wZW5lZCBsdWtzIGVuY3J5
-cHRlZCBwYXJ0aXRpb24gYW5kIGJvb3QgRVNYaSBmcm9tIHRoZXJlLjxicj5FU1hpIHVzZXMgbXVs
-dGlwbGUgcGFydGl0aW9ucyBmb3IgdGhlaXIgd29yay48L3A+PHA+VGVsbCBtZSwgaXMgaXQgcG9z
-c2libGU/IElmIGl0IGlzIHBvc3NpYmxlIHRoYXQgZm9yIHRoaXMgdG8gYmUgZG9uZT88L3A+PHA+
-VGhhbmsgeW91ITwvcD48L0JPRFk+PC9IVE1MPgo=
+Now, having all that said. I guess you just want a encrypted hypervisor p=
+lus
+VMs. In that case just drop ESXi and use a hypervisor solution which supp=
+orts
+encryption out-of-the box. For example KVM with libvirt or Xen. In both c=
+ases,
+you would be able to setup FDE easily.
+You could also do the encryption in ESXi guests themselves. I am not sure=
+ but
+maybe ESXi also supports some kind of encryption, at least I haven=92t se=
+en such
+feature yet. But I am quite sure that would not include the complete syst=
+em.
 
-----ALT--KuamVVPXiB6tzYOzZ7JCM9oQGZsaRqtB1465937042--
+[1]: https://en.wikipedia.org/wiki/Blue_Pill_%28software%29
+
+- --=20
+Live long and prosper
+Robin `ypid` Schneider
+-----BEGIN PGP SIGNATURE-----
+
+iQIcBAEBCgAGBQJXYZTIAAoJEIb9mAu/GkD4WAAQAIZCUVjKiZSgGgCrZZXq9rw2
+3Y74+rq8iFTFl8rW5pXbMaG34h8/69MJBOZZnUt4QBVgNkE7bbYf9JxFjap/1PfR
+UbmUr/KlTOX0xEpig7zJOXkyohykE0X++wp7aytTzICFeyaiD7y1Md0fthtBuS2r
+gFXdFxy3t0FNHGuzGUzG8yG60HygL7lc/Wn+9hmqIIIInD3Nr3UxuXOMaC4thVSb
+ulLR3wwNxO/rP2uctnOYV0XRfMUkNpA28Oy02Rlen27QN3eNz8XE4Wt6BJxYLW5a
+FfwXiNUdNxazyUZc3t/eUSnsx7ukCbzR1oxCZrRWJr6MLcmPP/k+Qh4lKtp1qSet
+9Uu6biqdidXrgo8v1V+nY4bU8goMl/R2QMQPNBB60A1fexoHBONdl9csAkMgWZyi
+Yi/PsaNkq4Ah8yjpRo2FcFpKrM4lnZBeK4eWaeyV/gQ5i7GUodygEb7uEHSrRQJU
+JXkViLt3X4s+01aocsg0SbRLAY5nwHo2tG3SVcaSCn46Y4996aKcuVD1dk7mjpxi
+U5TjiWXROagC7b7y8psd4DseZSmu5ggo4bWqQdIijuNxRmjdBTXmLn6Expt+AogA
+xl916DBVSevQsLQD8Cj9OXJxBbmzEq/G4MJ7fbaKRrRilzYiKcsH+iuR1QPYTR1J
+Ajf7Vt8d0E59aXIfTazY
+=3DnQSV
+-----END PGP SIGNATURE-----
 
