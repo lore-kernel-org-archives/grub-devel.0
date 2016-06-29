@@ -1,45 +1,44 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1bINI5-0001lF-UU
-	for mharc-grub-devel@gnu.org; Wed, 29 Jun 2016 17:45:01 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:59548)
+	id 1bINI8-0001ml-94
+	for mharc-grub-devel@gnu.org; Wed, 29 Jun 2016 17:45:04 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:59560)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <eric.snowberg@oracle.com>) id 1bINI3-0001l8-G0
-	for grub-devel@gnu.org; Wed, 29 Jun 2016 17:45:00 -0400
+	(envelope-from <eric.snowberg@oracle.com>) id 1bINI6-0001lD-7E
+	for grub-devel@gnu.org; Wed, 29 Jun 2016 17:45:03 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <eric.snowberg@oracle.com>) id 1bINHz-00064o-DX
-	for grub-devel@gnu.org; Wed, 29 Jun 2016 17:44:58 -0400
-Received: from aserp1040.oracle.com ([141.146.126.69]:39539)
+	(envelope-from <eric.snowberg@oracle.com>) id 1bINI2-00065Q-2W
+	for grub-devel@gnu.org; Wed, 29 Jun 2016 17:45:01 -0400
+Received: from aserp1040.oracle.com ([141.146.126.69]:39553)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <eric.snowberg@oracle.com>) id 1bINHz-00064e-4o
-	for grub-devel@gnu.org; Wed, 29 Jun 2016 17:44:55 -0400
-Received: from userv0021.oracle.com (userv0021.oracle.com [156.151.31.71])
+	(envelope-from <eric.snowberg@oracle.com>) id 1bINI1-00065K-Q7
+	for grub-devel@gnu.org; Wed, 29 Jun 2016 17:44:57 -0400
+Received: from aserv0021.oracle.com (aserv0021.oracle.com [141.146.126.233])
 	by aserp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
-	ESMTP id u5TLiqi1002831
+	ESMTP id u5TLiuFV002849
 	(version=TLSv1 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK)
-	for <grub-devel@gnu.org>; Wed, 29 Jun 2016 21:44:53 GMT
-Received: from aserv0122.oracle.com (aserv0122.oracle.com [141.146.126.236])
-	by userv0021.oracle.com (8.13.8/8.13.8) with ESMTP id u5TLiqxF010422
+	for <grub-devel@gnu.org>; Wed, 29 Jun 2016 21:44:57 GMT
+Received: from userv0121.oracle.com (userv0121.oracle.com [156.151.31.72])
+	by aserv0021.oracle.com (8.13.8/8.13.8) with ESMTP id u5TLiu7H005925
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK)
-	for <grub-devel@gnu.org>; Wed, 29 Jun 2016 21:44:52 GMT
+	for <grub-devel@gnu.org>; Wed, 29 Jun 2016 21:44:56 GMT
 Received: from abhmp0005.oracle.com (abhmp0005.oracle.com [141.146.116.11])
-	by aserv0122.oracle.com (8.13.8/8.13.8) with ESMTP id u5TLiox6005367
-	for <grub-devel@gnu.org>; Wed, 29 Jun 2016 21:44:51 GMT
+	by userv0121.oracle.com (8.13.8/8.13.8) with ESMTP id u5TLitin020603
+	for <grub-devel@gnu.org>; Wed, 29 Jun 2016 21:44:56 GMT
 Received: from ca-qasparc20.us.oracle.com (/10.147.24.73)
 	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Wed, 29 Jun 2016 14:44:50 -0700
+	with ESMTP ; Wed, 29 Jun 2016 14:44:55 -0700
 From: Eric Snowberg <eric.snowberg@oracle.com>
 To: grub-devel@gnu.org
 Cc: Eric Snowberg <eric.snowberg@oracle.com>
-Subject: [PATCH 00/15] Add missing SPARC support
-Date: Wed, 29 Jun 2016 14:43:13 -0700
-Message-Id: <cover.1467232724.git.eric.snowberg@oracle.com>
+Subject: [PATCH 01/15] sparc64: fix OF path names for sun4v systems
+Date: Wed, 29 Jun 2016 14:43:14 -0700
+Message-Id: <be5ea0fc76515e903787007e47ca9c795d580e78.1467232724.git.eric.snowberg@oracle.com>
 X-Mailer: git-send-email 1.7.1
-MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-X-Source-IP: userv0021.oracle.com [156.151.31.71]
-Content-Transfer-Encoding: quoted-printable
-X-MIME-Autoconverted: from 8bit to quoted-printable by aserp1040.oracle.com id
-	u5TLiqi1002831
+In-Reply-To: <cover.1467232724.git.eric.snowberg@oracle.com>
+References: <cover.1467232724.git.eric.snowberg@oracle.com>
+In-Reply-To: <cover.1467232724.git.eric.snowberg@oracle.com>
+References: <cover.1467232724.git.eric.snowberg@oracle.com>
+X-Source-IP: aserv0021.oracle.com [141.146.126.233]
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
 X-Received-From: 141.146.126.69
 X-BeenThere: grub-devel@gnu.org
@@ -53,62 +52,222 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 29 Jun 2016 21:45:00 -0000
+X-List-Received-Date: Wed, 29 Jun 2016 21:45:03 -0000
 
-First set of patches to add sun4v SPARC support to grub.
+Fix the Open Firmware (OF) path property for sun4v SPARC systems. These
+platforms do not have a /sas/ within their path.  Over time
+different OF addressing schemes have been supported. There
+is no generic addressing scheme that works across every HBA.
 
-Major additions include:
+Signed-off-by: Eric Snowberg <eric.snowberg@oracle.com>
+---
+ grub-core/osdep/linux/ofpath.c |  162 +++++++++++++++++++++++++++++++++++++++-
+ 1 files changed, 160 insertions(+), 2 deletions(-)
 
-* Properly scan for both SAS and SCSI disks
-* Increasing boot performance
-* GPT support
-* NVMe support
-* Various bug fixes
-
-Before this patch, there isn=E2=80=99t a single SAS HBA that was enumerat=
-ed correctly=20
-on SPARC. I went back 10 years and believe I have added every HBA with OF=
-=20
-support.
-
-Without these patches, on larger systems, it took 15+ minutes to get
-to the grub menu.  Now it takes about a second.
-
-This code has been tested on T1, T2, T4, T5, and T7 hardware.
-
-Eric Snowberg (15):
-  sparc64: fix OF path names for sun4v systems
-  sparc64: Add blocklist GPT support for SPARC
-  grub-install: fix memory leak
-  sparc64: Use the correct disk name in core.img
-  ieee1275: fix segfault in grub-ofpathname
-  ieee1275: add nvme support within ofpath
-  ofdisk: memory corruption fix
-  ofdisk: move open logic
-  ieee1275: ofdisk - don't continue to query block-size after we have
-    it
-  ofdisk: refactor open logic
-  sparc64: boot performance improvements
-  ofdisk: only add aliases that exist
-  sparc64: add disks that don't have a devalias to the device list
-  parser: Remove escape from the state transitions
-  sparc64: ignore hypervisor reboot memory block device
-
- grub-core/disk/ieee1275/ofdisk.c           |  499 ++++++++++++++++++++++=
-+++---
- grub-core/kern/ieee1275/cmain.c            |    8 +
- grub-core/kern/ieee1275/ieee1275.c         |   88 +++++
- grub-core/kern/parser.c                    |    1 -
- grub-core/kern/sparc64/ieee1275/ieee1275.c |  111 ++++++
- grub-core/osdep/linux/blocklist.c          |    5 +
- grub-core/osdep/linux/ofpath.c             |  208 ++++++++++++-
- include/grub/emu/getroot.h                 |    2 +
- include/grub/ieee1275/ieee1275.h           |   13 +
- include/grub/sparc64/ieee1275/ieee1275.h   |    4 +
- util/grub-install.c                        |   14 +
- util/ieee1275/grub-ofpathname.c            |    4 +-
- util/probe.c                               |    2 +-
- util/setup.c                               |   12 +-
- 14 files changed, 910 insertions(+), 61 deletions(-)
+diff --git a/grub-core/osdep/linux/ofpath.c b/grub-core/osdep/linux/ofpath.c
+index a79682a..0994e08 100644
+--- a/grub-core/osdep/linux/ofpath.c
++++ b/grub-core/osdep/linux/ofpath.c
+@@ -38,6 +38,42 @@
+ #include <errno.h>
+ #include <ctype.h>
+ 
++typedef enum
++  {
++    GRUB_OFPATH_SPARC_PHY_ADDR = 1,
++    GRUB_OFPATH_SPARC_TGT_LUN,
++  } ofpath_sparc_addressing;
++
++struct ofpath_sparc_hba
++{
++  grub_uint32_t device_id;
++  ofpath_sparc_addressing addressing;
++};
++
++static struct ofpath_sparc_hba sparc_lsi_hba[] = {
++  /* Rhea, Jasper 320, LSI53C1020/1030 */
++  {0x30, GRUB_OFPATH_SPARC_TGT_LUN},
++  /* SAS-1068E */
++  {0x50, GRUB_OFPATH_SPARC_TGT_LUN},
++  /* SAS-1064E */
++  {0x56, GRUB_OFPATH_SPARC_TGT_LUN},
++  /* Pandora SAS-1068E */
++  {0x58, GRUB_OFPATH_SPARC_TGT_LUN},
++  /* Aspen, Invader, LSI SAS-3108 */
++  {0x5d, GRUB_OFPATH_SPARC_TGT_LUN},
++  /* Niwot, SAS 2108 */
++  {0x79, GRUB_OFPATH_SPARC_TGT_LUN},
++  /* Erie, Falcon, LSI SAS 2008 */
++  {0x72, GRUB_OFPATH_SPARC_PHY_ADDR},
++  /* LSI WarpDrive 6203 */
++  {0x7e, GRUB_OFPATH_SPARC_PHY_ADDR},
++  /* LSI SAS 2308 */
++  {0x87, GRUB_OFPATH_SPARC_PHY_ADDR},
++  /* LSI SAS 3008 */
++  {0x97, GRUB_OFPATH_SPARC_PHY_ADDR},
++  {0, 0}
++};
++
+ #ifdef OFPATH_STANDALONE
+ #define xmalloc malloc
+ void
+@@ -336,6 +372,85 @@ vendor_is_ATA(const char *path)
+ }
+ 
+ static void
++check_hba_identifiers(const char *sysfs_path, int *vendor, int *device_id)
++{
++  char *ed = strstr (sysfs_path, "host");
++  size_t path_size;
++  char *p = NULL, *path = NULL;
++  char buf[8];
++  int fd;
++
++  if (!ed)
++    return;
++
++  p = xstrdup (sysfs_path);
++  ed = strstr (p, "host");
++
++  if (!ed)
++    {
++      free (p);
++      return;
++    }
++  *ed = '\0';
++
++  path_size = (strlen (p) + sizeof("vendor"));
++  path = xmalloc (path_size);
++
++  if (!path)
++    {
++      free (p);
++      return;
++    }
++
++  snprintf (path, path_size, "%svendor", p);
++  fd = open (path, O_RDONLY);
++
++  if (fd < 0)
++    {
++      free (p);
++      free (path);
++      return;
++    }
++
++  memset (buf, 0, sizeof (buf));
++
++  if (read (fd, buf, sizeof (buf) - 1) < 0)
++    {
++      close (fd);
++      free (p);
++      free (path);
++      return;
++    }
++
++  close (fd);
++  sscanf (buf, "%x", vendor);
++  snprintf (path, path_size, "%sdevice", p);
++  fd = open (path, O_RDONLY);
++
++  if (fd < 0)
++    {
++      free (p);
++      free (path);
++      return;
++    }
++
++  memset (buf, 0, sizeof (buf));
++
++  if (read (fd, buf, sizeof (buf) - 1) < 0)
++    {
++      close (fd);
++      free (p);
++      free (path);
++      return;
++    }
++
++  close (fd);
++  sscanf (buf, "%x", device_id);
++  free (path);
++  free (p);
++}
++
++static void
+ check_sas (const char *sysfs_path, int *tgt, unsigned long int *sas_address)
+ {
+   char *ed = strstr (sysfs_path, "end_device");
+@@ -413,9 +528,11 @@ of_path_of_scsi(const char *sys_devname __attribute__((unused)), const char *dev
+     }
+ 
+   of_path = find_obppath(sysfs_path);
+-  free (sysfs_path);
+   if (!of_path)
+-    return NULL;
++    {
++      free (sysfs_path);
++      return NULL;
++    }
+ 
+   if (strstr (of_path, "qlc"))
+     strcat (of_path, "/fp@0,0");
+@@ -444,6 +561,45 @@ of_path_of_scsi(const char *sys_devname __attribute__((unused)), const char *dev
+     }
+   else
+     {
++#ifdef __sparc__
++      ofpath_sparc_addressing addressing = GRUB_OFPATH_SPARC_TGT_LUN;
++      int vendor = 0, device_id = 0;
++      char *optr = disk;
++
++      check_hba_identifiers (sysfs_path, &vendor, &device_id);
++
++      /* Over time different OF addressing schemes have been supported */
++      /* There is no generic addressing scheme that works across */
++      /* every HBA */
++      if (vendor == 0x1000) /* LSI Logic Vendor ID */
++        {
++          struct ofpath_sparc_hba *lsi_hba;
++
++          for (lsi_hba = sparc_lsi_hba; lsi_hba->device_id; lsi_hba++)
++            if (lsi_hba->device_id == device_id)
++              {
++                addressing = lsi_hba->addressing;
++                break;
++              }
++        }
++
++      if (addressing == GRUB_OFPATH_SPARC_PHY_ADDR)
++        optr += snprintf (disk, sizeof (disk), "/%s@p%x", disk_name, tgt);
++      else
++        optr += snprintf (disk, sizeof (disk), "/%s@%x", disk_name, tgt);
++
++      if (lun)
++        optr += snprintf (optr, sizeof (disk) - (optr - disk - 1), ",%x", lun);
++
++      if (*digit_string != '\0')
++        {
++          int part;
++
++          sscanf (digit_string, "%d", &part);
++          snprintf (optr, sizeof (disk) - (optr - disk - 1), ":%c", 'a'
++                    + (part - 1));
++        }
++#else
+       if (lun == 0)
+         {
+           int sas_id = 0;
+@@ -491,7 +647,9 @@ of_path_of_scsi(const char *sys_devname __attribute__((unused)), const char *dev
+             }
+ 	  free (lunstr);
+         }
++#endif
+     }
++  free (sysfs_path);
+   strcat(of_path, disk);
+   return of_path;
+ }
+-- 
+1.7.1
 
 
