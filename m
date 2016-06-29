@@ -1,62 +1,47 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1bErI7-0000CW-RX
-	for mharc-grub-devel@gnu.org; Mon, 20 Jun 2016 00:58:31 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:50972)
+	id 1bINI5-0001lF-UU
+	for mharc-grub-devel@gnu.org; Wed, 29 Jun 2016 17:45:01 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:59548)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <nvinson234@gmail.com>) id 1bEoAK-0002YB-Te
-	for grub-devel@gnu.org; Sun, 19 Jun 2016 21:38:17 -0400
+	(envelope-from <eric.snowberg@oracle.com>) id 1bINI3-0001l8-G0
+	for grub-devel@gnu.org; Wed, 29 Jun 2016 17:45:00 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <nvinson234@gmail.com>) id 1bEoAI-0007My-RD
-	for grub-devel@gnu.org; Sun, 19 Jun 2016 21:38:15 -0400
-Received: from mail-pa0-x244.google.com ([2607:f8b0:400e:c03::244]:34232)
+	(envelope-from <eric.snowberg@oracle.com>) id 1bINHz-00064o-DX
+	for grub-devel@gnu.org; Wed, 29 Jun 2016 17:44:58 -0400
+Received: from aserp1040.oracle.com ([141.146.126.69]:39539)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <nvinson234@gmail.com>) id 1bEoAI-0007Mq-KP
-	for grub-devel@gnu.org; Sun, 19 Jun 2016 21:38:14 -0400
-Received: by mail-pa0-x244.google.com with SMTP id us13so9762630pab.1
-	for <grub-devel@gnu.org>; Sun, 19 Jun 2016 18:38:14 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=from:to:cc:subject:date:message-id:in-reply-to:references
-	:in-reply-to:references;
-	bh=Yt4JxPSB8+tvUXaQoplLi4yaAdli6gBRZ4tN+lZoku0=;
-	b=0vFPQsOFbY/4q8L/prDluOMhOeyB7eb8HA4kYFuFXATbZkNJ93tKWvGIAZJxainDcj
-	xT6QZo9V+ybqJfNgLR6R6BX9N5jsGOFpLie5Rn98Zlf9JEvXH5NNF4j81Ovwnl3xruCq
-	+U7YPELwV3HcfvNKpNcBg9m/IdARjiLerMq0dArPAwn24msMkl5SEJysvFx6GXpgilCN
-	o3nQjSfKbATk9p2uVvEwLL15ltLGXoNZcwH9ZwNdQSkSQ5KU6y1FzhgW8Q8IIhc6zZSd
-	Rn1jJ+YU5AVmrZUJf/ySECKB3we6QT9mlvP3AGSpj+obttOiloV2WJubMuvXzl203fQo
-	RRmg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20130820;
-	h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
-	:references:in-reply-to:references;
-	bh=Yt4JxPSB8+tvUXaQoplLi4yaAdli6gBRZ4tN+lZoku0=;
-	b=eibAZPWPuimqQUJIDjygnNbyqzIs2zmqhTj36fP8fKzDxcWSKQNawOU4DPBMC6whOw
-	QmPAuzMQR3R9618dNLe+cg1hyNgtsCRR256/GdJFltr9MiMhCuMnZexTBijtbd+tD80/
-	8JrncF0a0a+/R5KzopgAD7EGjlf8LtGo+yUyThHc1w50Vl8x2f2kCf5Y2VpbP2K3gPP7
-	oKNsQBK3nMhZHIGC31/0VdSVF2N5C3D0zCyHq9nCrenZN8EEVeciIVUGCk6lJUDAKC4O
-	QQNq8lt1LIrlgoBqk0HdXKQ5kpVTmG+c60+lSiA2F8PnX/ZYwKeLTg7+DIG4DP6q3CHP
-	rgtw==
-X-Gm-Message-State: ALyK8tIzDk3aG3Mc1aW7B5GgqUs0MFfimjJDzNpMsFd/edqmru4nmA5Y1U3G3jq/1Lb/Vw==
-X-Received: by 10.66.222.202 with SMTP id qo10mr18208655pac.141.1466386693706; 
-	Sun, 19 Jun 2016 18:38:13 -0700 (PDT)
-Received: from localhost.localdomain ([2601:602:9c00:cf41:a15c:1ca:cdf1:57a3])
-	by smtp.googlemail.com with ESMTPSA id
-	81sm62391443pfo.74.2016.06.19.18.38.13
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Sun, 19 Jun 2016 18:38:13 -0700 (PDT)
-From: Nicholas Vinson <nvinson234@gmail.com>
+	(envelope-from <eric.snowberg@oracle.com>) id 1bINHz-00064e-4o
+	for grub-devel@gnu.org; Wed, 29 Jun 2016 17:44:55 -0400
+Received: from userv0021.oracle.com (userv0021.oracle.com [156.151.31.71])
+	by aserp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
+	ESMTP id u5TLiqi1002831
+	(version=TLSv1 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK)
+	for <grub-devel@gnu.org>; Wed, 29 Jun 2016 21:44:53 GMT
+Received: from aserv0122.oracle.com (aserv0122.oracle.com [141.146.126.236])
+	by userv0021.oracle.com (8.13.8/8.13.8) with ESMTP id u5TLiqxF010422
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK)
+	for <grub-devel@gnu.org>; Wed, 29 Jun 2016 21:44:52 GMT
+Received: from abhmp0005.oracle.com (abhmp0005.oracle.com [141.146.116.11])
+	by aserv0122.oracle.com (8.13.8/8.13.8) with ESMTP id u5TLiox6005367
+	for <grub-devel@gnu.org>; Wed, 29 Jun 2016 21:44:51 GMT
+Received: from ca-qasparc20.us.oracle.com (/10.147.24.73)
+	by default (Oracle Beehive Gateway v4.0)
+	with ESMTP ; Wed, 29 Jun 2016 14:44:50 -0700
+From: Eric Snowberg <eric.snowberg@oracle.com>
 To: grub-devel@gnu.org
-Cc: Nicholas Vinson <nvinson234@gmail.com>
-Subject: [GRUB PARTUUID PATCH 2/2] Update grub script template files
-Date: Sun, 19 Jun 2016 18:37:48 -0700
-Message-Id: <db158d26cd280c68e946072e80a14a54a4ed1eab.1466385925.git.nvinson234@gmail.com>
-X-Mailer: git-send-email 2.9.0
-In-Reply-To: <cover.1466385925.git.nvinson234@gmail.com>
-References: <cover.1466385925.git.nvinson234@gmail.com>
-In-Reply-To: <cover.1466385925.git.nvinson234@gmail.com>
-References: <cover.1466385925.git.nvinson234@gmail.com>
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2607:f8b0:400e:c03::244
-X-Mailman-Approved-At: Mon, 20 Jun 2016 00:58:26 -0400
+Cc: Eric Snowberg <eric.snowberg@oracle.com>
+Subject: [PATCH 00/15] Add missing SPARC support
+Date: Wed, 29 Jun 2016 14:43:13 -0700
+Message-Id: <cover.1467232724.git.eric.snowberg@oracle.com>
+X-Mailer: git-send-email 1.7.1
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+X-Source-IP: userv0021.oracle.com [156.151.31.71]
+Content-Transfer-Encoding: quoted-printable
+X-MIME-Autoconverted: from 8bit to quoted-printable by aserp1040.oracle.com id
+	u5TLiqi1002831
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
+X-Received-From: 141.146.126.69
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -68,60 +53,62 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 20 Jun 2016 01:38:18 -0000
+X-List-Received-Date: Wed, 29 Jun 2016 21:45:00 -0000
 
-Update grub-mkconfig.in and 10_linux.in to support grub-probe's new
-partuuid target.
+First set of patches to add sun4v SPARC support to grub.
 
-Signed-off-by: Nicholas Vinson <nvinson234@gmail.com>
----
- util/grub-mkconfig.in   |  2 ++
- util/grub.d/10_linux.in | 11 +++++++++--
- 2 files changed, 11 insertions(+), 2 deletions(-)
+Major additions include:
 
-diff --git a/util/grub-mkconfig.in b/util/grub-mkconfig.in
-index f8496d2..fc42462 100644
---- a/util/grub-mkconfig.in
-+++ b/util/grub-mkconfig.in
-@@ -134,6 +134,7 @@ fi
- # Device containing our userland.  Typically used for root= parameter.
- GRUB_DEVICE="`${grub_probe} --target=device /`"
- GRUB_DEVICE_UUID="`${grub_probe} --device ${GRUB_DEVICE} --target=fs_uuid 2> /dev/null`" || true
-+GRUB_DEVICE_PARTUUID="`${grub_probe} --device ${GRUB_DEVICE} --target=partuuid 2> /dev/null`" || true
- 
- # Device containing our /boot partition.  Usually the same as GRUB_DEVICE.
- GRUB_DEVICE_BOOT="`${grub_probe} --target=device /boot`"
-@@ -182,6 +183,7 @@ if [ "x${GRUB_ACTUAL_DEFAULT}" = "xsaved" ] ; then GRUB_ACTUAL_DEFAULT="`"${grub
- # override them.
- export GRUB_DEVICE \
-   GRUB_DEVICE_UUID \
-+  GRUB_DEVICE_PARTUUID \
-   GRUB_DEVICE_BOOT \
-   GRUB_DEVICE_BOOT_UUID \
-   GRUB_FS \
-diff --git a/util/grub.d/10_linux.in b/util/grub.d/10_linux.in
-index de9044c..8081fdb 100644
---- a/util/grub.d/10_linux.in
-+++ b/util/grub.d/10_linux.in
-@@ -220,8 +220,15 @@ while [ "x$list" != "x" ] ; do
-     gettext_printf "Found initrd image: %s\n" "${dirname}/${initrd}" >&2
-   elif test -z "${initramfs}" ; then
-     # "UUID=" and "ZFS=" magic is parsed by initrd or initramfs.  Since there's
--    # no initrd or builtin initramfs, it can't work here.
--    linux_root_device_thisversion=${GRUB_DEVICE}
-+    # no initrd or builtin initramfs, it can't work here.  However, if
-+    # GRUB_DEVICE_PARTUUID is not empty we can use that here if
-+    # GRUD_DISABLE_LINUX_UUID is not set to true.
-+    if [ "x${GRUB_DISABLE_LINUX_UUID}" != "xtrue" ]
-+        && [ "x${GRUB_DEVICE_PARTUUID}" != "x" ]; then
-+        linux_root_device_thisversion="PARTUUID=${GRUB_DEVICE_PARTUUID}"
-+    else
-+        linux_root_device_thisversion=${GRUB_DEVICE}
-+    fi
-   fi
- 
-   if [ "x$is_top_level" = xtrue ] && [ "x${GRUB_DISABLE_SUBMENU}" != xy ]; then
--- 
-2.9.0
+* Properly scan for both SAS and SCSI disks
+* Increasing boot performance
+* GPT support
+* NVMe support
+* Various bug fixes
+
+Before this patch, there isn=E2=80=99t a single SAS HBA that was enumerat=
+ed correctly=20
+on SPARC. I went back 10 years and believe I have added every HBA with OF=
+=20
+support.
+
+Without these patches, on larger systems, it took 15+ minutes to get
+to the grub menu.  Now it takes about a second.
+
+This code has been tested on T1, T2, T4, T5, and T7 hardware.
+
+Eric Snowberg (15):
+  sparc64: fix OF path names for sun4v systems
+  sparc64: Add blocklist GPT support for SPARC
+  grub-install: fix memory leak
+  sparc64: Use the correct disk name in core.img
+  ieee1275: fix segfault in grub-ofpathname
+  ieee1275: add nvme support within ofpath
+  ofdisk: memory corruption fix
+  ofdisk: move open logic
+  ieee1275: ofdisk - don't continue to query block-size after we have
+    it
+  ofdisk: refactor open logic
+  sparc64: boot performance improvements
+  ofdisk: only add aliases that exist
+  sparc64: add disks that don't have a devalias to the device list
+  parser: Remove escape from the state transitions
+  sparc64: ignore hypervisor reboot memory block device
+
+ grub-core/disk/ieee1275/ofdisk.c           |  499 ++++++++++++++++++++++=
++++---
+ grub-core/kern/ieee1275/cmain.c            |    8 +
+ grub-core/kern/ieee1275/ieee1275.c         |   88 +++++
+ grub-core/kern/parser.c                    |    1 -
+ grub-core/kern/sparc64/ieee1275/ieee1275.c |  111 ++++++
+ grub-core/osdep/linux/blocklist.c          |    5 +
+ grub-core/osdep/linux/ofpath.c             |  208 ++++++++++++-
+ include/grub/emu/getroot.h                 |    2 +
+ include/grub/ieee1275/ieee1275.h           |   13 +
+ include/grub/sparc64/ieee1275/ieee1275.h   |    4 +
+ util/grub-install.c                        |   14 +
+ util/ieee1275/grub-ofpathname.c            |    4 +-
+ util/probe.c                               |    2 +-
+ util/setup.c                               |   12 +-
+ 14 files changed, 910 insertions(+), 61 deletions(-)
 
 
