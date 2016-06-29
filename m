@@ -1,51 +1,47 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1bINIf-0003ll-Hu
+	id 1bINIf-0003n9-QF
 	for mharc-grub-devel@gnu.org; Wed, 29 Jun 2016 17:45:37 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:59842)
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:59798)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <eric.snowberg@oracle.com>) id 1bINId-0003as-Mc
+	(envelope-from <eric.snowberg@oracle.com>) id 1bINIb-0003GT-0k
 	for grub-devel@gnu.org; Wed, 29 Jun 2016 17:45:36 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <eric.snowberg@oracle.com>) id 1bINIZ-0006Gs-TS
-	for grub-devel@gnu.org; Wed, 29 Jun 2016 17:45:35 -0400
-Received: from aserp1040.oracle.com ([141.146.126.69]:39847)
+	(envelope-from <eric.snowberg@oracle.com>) id 1bINIY-0006GU-OA
+	for grub-devel@gnu.org; Wed, 29 Jun 2016 17:45:32 -0400
+Received: from userp1040.oracle.com ([156.151.31.81]:22830)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <eric.snowberg@oracle.com>) id 1bINIZ-0006Gk-MI
-	for grub-devel@gnu.org; Wed, 29 Jun 2016 17:45:31 -0400
-Received: from userv0022.oracle.com (userv0022.oracle.com [156.151.31.74])
-	by aserp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
-	ESMTP id u5TLjU9K003644
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK)
-	for <grub-devel@gnu.org>; Wed, 29 Jun 2016 21:45:31 GMT
-Received: from aserv0121.oracle.com (aserv0121.oracle.com [141.146.126.235])
-	by userv0022.oracle.com (8.14.4/8.13.8) with ESMTP id u5TLjUUd004920
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK)
-	for <grub-devel@gnu.org>; Wed, 29 Jun 2016 21:45:30 GMT
-Received: from abhmp0005.oracle.com (abhmp0005.oracle.com [141.146.116.11])
-	by aserv0121.oracle.com (8.13.8/8.13.8) with ESMTP id u5TLjTHr000412
+	(envelope-from <eric.snowberg@oracle.com>) id 1bINIY-0006GA-FB
+	for grub-devel@gnu.org; Wed, 29 Jun 2016 17:45:30 -0400
+Received: from aserv0022.oracle.com (aserv0022.oracle.com [141.146.126.234])
+	by userp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
+	ESMTP id u5TLjTOe024345
+	(version=TLSv1 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK)
 	for <grub-devel@gnu.org>; Wed, 29 Jun 2016 21:45:29 GMT
+Received: from aserv0122.oracle.com (aserv0122.oracle.com [141.146.126.236])
+	by aserv0022.oracle.com (8.13.8/8.13.8) with ESMTP id u5TLjT0R012348
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK)
+	for <grub-devel@gnu.org>; Wed, 29 Jun 2016 21:45:29 GMT
+Received: from abhmp0005.oracle.com (abhmp0005.oracle.com [141.146.116.11])
+	by aserv0122.oracle.com (8.13.8/8.13.8) with ESMTP id u5TLjQl4005534
+	for <grub-devel@gnu.org>; Wed, 29 Jun 2016 21:45:28 GMT
 Received: from ca-qasparc20.us.oracle.com (/10.147.24.73)
 	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Wed, 29 Jun 2016 14:45:29 -0700
+	with ESMTP ; Wed, 29 Jun 2016 14:45:26 -0700
 From: Eric Snowberg <eric.snowberg@oracle.com>
 To: grub-devel@gnu.org
 Cc: Eric Snowberg <eric.snowberg@oracle.com>
-Subject: [PATCH 14/15] parser: Remove escape from the state transitions
-Date: Wed, 29 Jun 2016 14:43:27 -0700
-Message-Id: <7a1820805e6008396e1a7ac841aff3f467341476.1467232725.git.eric.snowberg@oracle.com>
+Subject: [PATCH 13/15] sparc64: add disks that don't have a devalias to the
+	device list
+Date: Wed, 29 Jun 2016 14:43:26 -0700
+Message-Id: <355c5c9696211f9244aa29e2292f709aafca09a0.1467232725.git.eric.snowberg@oracle.com>
 X-Mailer: git-send-email 1.7.1
 In-Reply-To: <cover.1467232724.git.eric.snowberg@oracle.com>
 References: <cover.1467232724.git.eric.snowberg@oracle.com>
 In-Reply-To: <cover.1467232724.git.eric.snowberg@oracle.com>
 References: <cover.1467232724.git.eric.snowberg@oracle.com>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-X-Source-IP: userv0022.oracle.com [156.151.31.74]
-Content-Transfer-Encoding: quoted-printable
-X-MIME-Autoconverted: from 8bit to quoted-printable by aserp1040.oracle.com id
-	u5TLjU9K003644
+X-Source-IP: aserv0022.oracle.com [141.146.126.234]
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
-X-Received-From: 141.146.126.69
+X-Received-From: 156.151.31.81
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -59,63 +55,171 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Wed, 29 Jun 2016 21:45:36 -0000
 
-Remove GRUB_PARSER_STATE_ESC with state GRUB_PARSER_STATE_TEXT from
-the list of not allowed characters
-
-This fixes a problem where a properly escaped comma is in the disk path.
-
-For example: /pci@306/pci@1/LSI,mrsas@0/disk@0:a
-
-During grub install, the search.fs_uuid is correctly stored in the
-core.img.
-
-As seen here:
-
- 001e380: 7365 6172 6368 2e66 735f 7575 6964 2039  search.fs_uuid 9
- 001e390: 6462 6137 6333 362d 6431 6432 2d34 6163  dba7c36-d1d2-4ac
- 001e3a0: 642d 6135 3037 2d30 3634 6132 3462 3538  d-a507-064a24b58
- 001e3b0: 3666 3420 726f 6f74 2069 6565 6531 3237  6f4 root ieee127
- 001e3c0: 352f 2f70 6369 4033 3036 2f70 6369 4031  5//pci@306/pci@1
- 001e3d0: 2f4c 5349 5c2c 6d72 7361 7340 302f 6469  /LSI\,mrsas@0/di
- 001e3e0: 736b 4030 3a61 200a 7365 7420 7072 6566  sk@0:a .set pref
- 001e3f0: 6978 3d28 2472 6f6f 7429 272f 6772 7562  ix=3D($root)'/grub
- 001e400: 3227 0a00 0000 0000 0000 0003 0000 0010  2'..............
- 001e410: 2f67 7275 6232 0000                      /grub2..
-
-Before this change the following args would be sent to
-grub_cmd_do_search:
-
-key: 9dba7c36-d1d2-4acd-a507-064a24b586f4
-var: root
-hint: ieee1275//pci@306/pci@1/LSI,mrsas@0/disk@0:a
-
-The hint above is not correct.  It should be:
-
-hint: ieee1275//pci@306/pci@1/LSI\,mrsas@0/disk@0:a
-
-Later on, when it tries to use this disk, it incorrectly truncates
-the device name since the comma isn=E2=80=99t escaped and tries to do the
-grub_disk_open with ieee1275//pci@306/pci@1/LSI.
+Add ability for grub2 to be capable of booting from a disk that does not
+have a device alias. This patch will find all disks in the system and add
+them to the device list.
 
 Signed-off-by: Eric Snowberg <eric.snowberg@oracle.com>
 ---
- grub-core/kern/parser.c |    1 -
- 1 files changed, 0 insertions(+), 1 deletions(-)
+ grub-core/disk/ieee1275/ofdisk.c |  144 ++++++++++++++++++++++++++++++++++++++
+ 1 files changed, 144 insertions(+), 0 deletions(-)
 
-diff --git a/grub-core/kern/parser.c b/grub-core/kern/parser.c
-index 78175aa..be88baa 100644
---- a/grub-core/kern/parser.c
-+++ b/grub-core/kern/parser.c
-@@ -30,7 +30,6 @@ static struct grub_parser_state_transition state_transi=
-tions[] =3D {
-   {GRUB_PARSER_STATE_TEXT, GRUB_PARSER_STATE_QUOTE, '\'', 0},
-   {GRUB_PARSER_STATE_TEXT, GRUB_PARSER_STATE_DQUOTE, '\"', 0},
-   {GRUB_PARSER_STATE_TEXT, GRUB_PARSER_STATE_VAR, '$', 0},
--  {GRUB_PARSER_STATE_TEXT, GRUB_PARSER_STATE_ESC, '\\', 0},
-=20
-   {GRUB_PARSER_STATE_ESC, GRUB_PARSER_STATE_TEXT, 0, 1},
-=20
---=20
+diff --git a/grub-core/disk/ieee1275/ofdisk.c b/grub-core/disk/ieee1275/ofdisk.c
+index 42d038c..17d082b 100644
+--- a/grub-core/disk/ieee1275/ofdisk.c
++++ b/grub-core/disk/ieee1275/ofdisk.c
+@@ -376,6 +376,150 @@ dev_iterate (const struct grub_ieee1275_devalias *alias)
+       grub_free (table);
+       grub_free (buf);
+     }
++  else if (grub_strcmp (alias->type, "scsi-2") == 0)
++    {
++      grub_ieee1275_ihandle_t ihandle;
++      grub_ssize_t result;
++      char *buf, *bufptr;
++      grub_uint8_t tgt;
++
++      buf = grub_malloc (grub_strlen (alias->path) +
++                         sizeof ("/disk@00"));
++      if (!buf)
++        return;
++
++      bufptr = grub_stpcpy (buf, alias->path);
++      ihandle = ofdisk_hba_open (alias->path);
++
++      if (ihandle == 0)
++        {
++          grub_free (buf);
++          return;
++        }
++
++      for (tgt = 0; tgt <= 0xf; tgt++)
++        {
++          if (grub_ieee1275_set_address(ihandle, tgt, 0) == 0)
++            if (grub_ieee1275_no_data_command (ihandle, &ofdisk_tur,
++                                               &result) == 0)
++              if (result == 0)
++                {
++                  grub_snprintf (bufptr, sizeof ("/disk@00"),
++                                 "/disk@%" PRIxGRUB_UINT32_T, tgt);
++                  dev_iterate_real (buf, buf);
++                }
++        }
++
++      grub_free (buf);
++      return;
++    }
++  else if (grub_strcmp (alias->type, "scsi-sas") == 0)
++    {
++      grub_ieee1275_ihandle_t ihandle;
++      grub_uint32_t address_cells = 2;
++      grub_ieee1275_phandle_t root;
++      grub_ssize_t result;
++      char *buf, *bufptr;
++
++      buf = grub_malloc (grub_strlen (alias->path) +
++                         sizeof ("/disk@p1100"));
++
++      if (!buf)
++        return;
++
++      bufptr = grub_stpcpy (buf, alias->path);
++      bufptr = grub_stpcpy (bufptr, "/disk@");
++      ihandle = ofdisk_hba_open (alias->path);
++
++      if (ihandle == 0)
++        {
++          grub_free (buf);
++          return;
++        }
++
++      grub_ieee1275_finddevice (alias->path, &root);
++      grub_ieee1275_get_integer_property (root, "#address-cells", &address_cells,
++                                          sizeof address_cells, 0);
++      if (address_cells == 2)
++        {
++          grub_uint8_t tgt;
++
++          for (tgt = 0; tgt < 0xf; tgt++)
++            {
++              if (grub_ieee1275_set_address(ihandle, tgt, 0) == 0)
++                if (grub_ieee1275_no_data_command (ihandle, &ofdisk_tur,
++                                                   &result) == 0)
++                  if (result == 0)
++                    {
++                      grub_snprintf (bufptr, sizeof ("p1100"),
++                                     "%" PRIxGRUB_UINT32_T, tgt);
++                      dev_iterate_real (buf, buf);
++                    }
++            }
++        }
++      else if (address_cells == 4)
++        {
++          grub_uint16_t exp;
++          grub_uint8_t phy;
++
++          for (exp = 0; exp <= 0x100; exp+=0x100)
++            for (phy = 0; phy < 0xff; phy++)
++              {
++                grub_snprintf (bufptr, sizeof ("p1100"),
++                               "p%" PRIxGRUB_UINT32_T, exp | phy);
++                if (grub_ieee1275_set_sas_address (ihandle, bufptr, 0) == 0)
++                  if (grub_ieee1275_no_data_command (ihandle, &ofdisk_tur,
++                                                     &result) == 0)
++                    if (result == 0)
++                      dev_iterate_real (buf, buf);
++              }
++        }
++      grub_free (buf);
++      return;
++    }
++  else if (grub_strcmp (alias->type, "nvme") == 0)
++    {
++      char *buf;
++
++      buf = grub_malloc (IEEE1275_MAX_PATH_LEN);
++
++      if (!buf)
++        return;
++
++      grub_snprintf (buf, IEEE1275_MAX_PATH_LEN, "%s/disk@1", alias->path);
++      dev_iterate_real (buf, buf);
++      grub_free (buf);
++      return;
++    }
++  else if (grub_strcmp (alias->type, "scsi-usb") == 0)
++    {
++      grub_ieee1275_ihandle_t ihandle;
++      grub_ssize_t result;
++
++      ihandle = ofdisk_hba_open (alias->path);
++
++      if (ihandle == 0)
++        return;
++
++      if (grub_ieee1275_set_address (ihandle, 0, 0) == 0)
++        if (grub_ieee1275_no_data_command (ihandle, &ofdisk_tur, &result) == 0)
++          if (result == 0)
++            {
++              char *buf, *bufptr;
++
++              buf = grub_malloc (grub_strlen (alias->path) +
++                                 sizeof ("/disk@0"));
++
++              if (!buf)
++                return;
++
++              bufptr = grub_stpcpy (buf, alias->path);
++              grub_snprintf (bufptr, sizeof ("/disk@0"), "/disk@0");
++              dev_iterate_real (buf, buf);
++              grub_free (buf);
++            }
++      return;
++    }
+ 
+   if (!grub_ieee1275_test_flag (GRUB_IEEE1275_FLAG_NO_TREE_SCANNING_FOR_DISKS)
+       && grub_strcmp (alias->type, "block") == 0)
+-- 
 1.7.1
 
 
