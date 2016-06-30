@@ -1,46 +1,61 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1bINIi-000441-Pb
-	for mharc-grub-devel@gnu.org; Wed, 29 Jun 2016 17:45:40 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:59860)
+	id 1bIc7P-0000pv-F9
+	for mharc-grub-devel@gnu.org; Thu, 30 Jun 2016 09:34:59 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:49248)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <eric.snowberg@oracle.com>) id 1bINIe-0003ff-IW
-	for grub-devel@gnu.org; Wed, 29 Jun 2016 17:45:39 -0400
+	(envelope-from <basinilya@gmail.com>) id 1bIc7I-0000ik-Cq
+	for grub-devel@gnu.org; Thu, 30 Jun 2016 09:34:58 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <eric.snowberg@oracle.com>) id 1bINIb-0006HG-GA
-	for grub-devel@gnu.org; Wed, 29 Jun 2016 17:45:36 -0400
-Received: from userp1040.oracle.com ([156.151.31.81]:22857)
+	(envelope-from <basinilya@gmail.com>) id 1bIc7D-0001IK-Gx
+	for grub-devel@gnu.org; Thu, 30 Jun 2016 09:34:51 -0400
+Received: from mail-lf0-x233.google.com ([2a00:1450:4010:c07::233]:33433)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <eric.snowberg@oracle.com>) id 1bINIb-0006H7-7A
-	for grub-devel@gnu.org; Wed, 29 Jun 2016 17:45:33 -0400
-Received: from userv0022.oracle.com (userv0022.oracle.com [156.151.31.74])
-	by userp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
-	ESMTP id u5TLjW9F024385
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK)
-	for <grub-devel@gnu.org>; Wed, 29 Jun 2016 21:45:32 GMT
-Received: from userv0122.oracle.com (userv0122.oracle.com [156.151.31.75])
-	by userv0022.oracle.com (8.14.4/8.13.8) with ESMTP id u5TLjWf9005037
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256
-	verify=OK) for <grub-devel@gnu.org>; Wed, 29 Jun 2016 21:45:32 GMT
-Received: from abhmp0005.oracle.com (abhmp0005.oracle.com [141.146.116.11])
-	by userv0122.oracle.com (8.14.4/8.14.4) with ESMTP id u5TLjVS9022022
-	for <grub-devel@gnu.org>; Wed, 29 Jun 2016 21:45:32 GMT
-Received: from ca-qasparc20.us.oracle.com (/10.147.24.73)
-	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Wed, 29 Jun 2016 14:45:31 -0700
-From: Eric Snowberg <eric.snowberg@oracle.com>
+	(envelope-from <basinilya@gmail.com>) id 1bIc7D-0001IB-8v
+	for grub-devel@gnu.org; Thu, 30 Jun 2016 09:34:47 -0400
+Received: by mail-lf0-x233.google.com with SMTP id f6so55624051lfg.0
+	for <grub-devel@gnu.org>; Thu, 30 Jun 2016 06:34:46 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=to:from:subject:message-id:date:user-agent:mime-version
+	:content-transfer-encoding;
+	bh=2T18CA//q77a9gSZ0kaVuWBBRrS1M+0aSXEWj3Bu6R4=;
+	b=CXdYxKeBrwUddULFRs5BUJ2s7Hoca68b6KoSHFcJ28aykFVDIW2UFl1OQuwi5UCNdV
+	BODwBMFUxOtU93WhMQz8x79rHpdC42dyR8JiZl8QquTvCnIJecMbKSOnzpUmcArkx5I0
+	16jKUUaRLi7BvF0rt05lAx123pe04JwuTHaM5NFpgARVB6FSYUVjVSDMsorkoTFUwxv8
+	K6INGd3pKA7auqj8MT50EWK3giG7ob04TsvHGrimwEf6FXIHA43RiUnrGOGaytxt8ByW
+	XlQy0nTpi2rMCuumTV8emBjn9gxsYbZBnUrYxQ+rzJvvrN18uzGYWzNksmmUzSSaZN+v
+	wOvg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20130820;
+	h=x-gm-message-state:to:from:subject:message-id:date:user-agent
+	:mime-version:content-transfer-encoding;
+	bh=2T18CA//q77a9gSZ0kaVuWBBRrS1M+0aSXEWj3Bu6R4=;
+	b=GM+RUmesNcuPka180/WI8GIsgJhfjPafsAEj3TzMd+waj2bhYnNZrIJnTbwdSDZPK/
+	v9QcfGcTRCZaAvBSRu3N50F5q0KUFQeAPhZiJ9pJbH6cHvAH2MyR4x8SMjy99pfrqJe3
+	vT8EshTra3hePgx+xD/Q+4VUY18wj63fUK/9q2K2FVjVYDlwoGtjSb558GnzDRa754kw
+	4q2Xsg/qX9E5Wic07kcTjEIMR+4uUxt8Ds5+unUhKkN/cnF3yIdOmYXZlqjt8O0TBtNv
+	v61glW3re+UW1FF6ebk5A3frM6uvftMFHPWPOISqu5CeiC34Z96vGr8du8Ebv4aI6tQv
+	ebhA==
+X-Gm-Message-State: ALyK8tK8Yb3Nh8VsalsizcUpNYb3S3XlvD9i+JPHG/Ae+rVhUTqg3fgD2nrXHkdN5ykdmA==
+X-Received: by 10.25.15.159 with SMTP id 31mr5278647lfp.123.1467293685813;
+	Thu, 30 Jun 2016 06:34:45 -0700 (PDT)
+Received: from [64.233.161.16] (gate.reksoft.ru. [188.64.144.36])
+	by smtp.googlemail.com with ESMTPSA id
+	s87sm1494705lfg.46.2016.06.30.06.34.44 for <grub-devel@gnu.org>
+	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Thu, 30 Jun 2016 06:34:44 -0700 (PDT)
 To: grub-devel@gnu.org
-Cc: Eric Snowberg <eric.snowberg@oracle.com>
-Subject: [PATCH 15/15] sparc64: ignore hypervisor reboot memory block device
-Date: Wed, 29 Jun 2016 14:43:28 -0700
-Message-Id: <5a685c0f061e3b83cd1d231cd0eed30e966f5b9d.1467232725.git.eric.snowberg@oracle.com>
-X-Mailer: git-send-email 1.7.1
-In-Reply-To: <cover.1467232724.git.eric.snowberg@oracle.com>
-References: <cover.1467232724.git.eric.snowberg@oracle.com>
-In-Reply-To: <cover.1467232724.git.eric.snowberg@oracle.com>
-References: <cover.1467232724.git.eric.snowberg@oracle.com>
-X-Source-IP: userv0022.oracle.com [156.151.31.74]
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
-X-Received-From: 156.151.31.81
+From: Basin Ilya <basinilya@gmail.com>
+Subject: How to make a GRUB image file that can be chainloaded and will not
+	read the MBR gap?
+Message-ID: <1615b6e9-ba55-ca91-f044-b2b74cad95f3@gmail.com>
+Date: Thu, 30 Jun 2016 16:34:44 +0300
+User-Agent: Mozilla/5.0 (Windows NT 6.1; WOW64; rv:45.0) Gecko/20100101
+	Thunderbird/45.1.1
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 2a00:1450:4010:c07::233
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -52,59 +67,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 29 Jun 2016 21:45:39 -0000
+X-List-Received-Date: Thu, 30 Jun 2016 13:34:58 -0000
 
-Ignore the hypervisor's reboot memory block device. Newer sun4v hardware
-contain a block device for the hypervisor.  This block device should
-not be used by anyone else.
+Hi.
 
-Signed-off-by: Eric Snowberg <eric.snowberg@oracle.com>
----
- grub-core/disk/ieee1275/ofdisk.c |    3 +++
- grub-core/kern/ieee1275/cmain.c  |    1 +
- include/grub/ieee1275/ieee1275.h |    2 ++
- 3 files changed, 6 insertions(+), 0 deletions(-)
+I want to make my grub image file independent from the data in the MBR
+gap, i.e. I want to embed the generated core.img into my custom image file.
 
-diff --git a/grub-core/disk/ieee1275/ofdisk.c b/grub-core/disk/ieee1275/ofdisk.c
-index 17d082b..5405be8 100644
---- a/grub-core/disk/ieee1275/ofdisk.c
-+++ b/grub-core/disk/ieee1275/ofdisk.c
-@@ -524,6 +524,9 @@ dev_iterate (const struct grub_ieee1275_devalias *alias)
-   if (!grub_ieee1275_test_flag (GRUB_IEEE1275_FLAG_NO_TREE_SCANNING_FOR_DISKS)
-       && grub_strcmp (alias->type, "block") == 0)
-     {
-+      if (grub_ieee1275_test_flag (GRUB_IEEE1275_FLAG_IGNORE_REBOOT_DEV)
-+          && grub_strstr (alias->path, "reboot-memory"))
-+        return;
-       dev_iterate_real (alias->path, alias->path);
-       return;
-     }
-diff --git a/grub-core/kern/ieee1275/cmain.c b/grub-core/kern/ieee1275/cmain.c
-index 59271ae..844862f 100644
---- a/grub-core/kern/ieee1275/cmain.c
-+++ b/grub-core/kern/ieee1275/cmain.c
-@@ -113,6 +113,7 @@ grub_ieee1275_find_options (void)
- 	{
- 	  grub_ieee1275_set_flag (GRUB_IEEE1275_FLAG_CACHE_OPEN);
- 	  grub_ieee1275_set_flag (GRUB_IEEE1275_FLAG_VALIDATE_DEV_ALIASES);
-+	  grub_ieee1275_set_flag (GRUB_IEEE1275_FLAG_IGNORE_REBOOT_DEV);
- 	}
- 
-       for (ptr = tmp; ptr - tmp < actual; ptr += grub_strlen (ptr) + 1)
-diff --git a/include/grub/ieee1275/ieee1275.h b/include/grub/ieee1275/ieee1275.h
-index 7644956..fdd123d 100644
---- a/include/grub/ieee1275/ieee1275.h
-+++ b/include/grub/ieee1275/ieee1275.h
-@@ -150,6 +150,8 @@ enum grub_ieee1275_flag
-   GRUB_IEEE1275_FLAG_CACHE_OPEN,
- 
-   GRUB_IEEE1275_FLAG_VALIDATE_DEV_ALIASES,
-+
-+  GRUB_IEEE1275_FLAG_IGNORE_REBOOT_DEV,
- };
- 
- extern int EXPORT_FUNC(grub_ieee1275_test_flag) (enum grub_ieee1275_flag flag);
--- 
-1.7.1
+I have some questions:
 
+- Does the grub2 command "chainloader /foo.img" load the whole file or
+just the 1st 512 bytes?
+
+- Does a BOOTSECTOR entry in Windows boot manager load the whole file or
+just the 1st 512 bytes?
+
+If the answer to both questions is "yes", then a custom image can be
+made that will include core.img and a very simple boot sector, that will
+assume that core.img is already loaded. To my knowledge, neither of the
+images that ship with grub2 does that.
+
+What preparations should the custom boot sector do? At what offset
+should core.img be loaded and jumped to?
 
