@@ -1,50 +1,43 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1bK1W7-0001Nx-HD
-	for mharc-grub-devel@gnu.org; Mon, 04 Jul 2016 06:54:19 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:52145)
+	id 1bKNzJ-00022y-09
+	for mharc-grub-devel@gnu.org; Tue, 05 Jul 2016 06:53:57 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:42244)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1bK1W5-0001Nq-UO
-	for grub-devel@gnu.org; Mon, 04 Jul 2016 06:54:18 -0400
+	(envelope-from <julien.grall@arm.com>) id 1bKNzG-00021R-T9
+	for grub-devel@gnu.org; Tue, 05 Jul 2016 06:53:56 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1bK1W1-0002Ww-PM
-	for grub-devel@gnu.org; Mon, 04 Jul 2016 06:54:16 -0400
-Received: from aserp1040.oracle.com ([141.146.126.69]:50978)
+	(envelope-from <julien.grall@arm.com>) id 1bKNzC-0004OF-OY
+	for grub-devel@gnu.org; Tue, 05 Jul 2016 06:53:53 -0400
+Received: from foss.arm.com ([217.140.101.70]:50918)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1bK1W1-0002Ow-H2
-	for grub-devel@gnu.org; Mon, 04 Jul 2016 06:54:13 -0400
-Received: from aserv0021.oracle.com (aserv0021.oracle.com [141.146.126.233])
-	by aserp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
-	ESMTP id u64ArjCw017615
-	(version=TLSv1 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK);
-	Mon, 4 Jul 2016 10:53:45 GMT
-Received: from aserv0121.oracle.com (aserv0121.oracle.com [141.146.126.235])
-	by aserv0021.oracle.com (8.13.8/8.13.8) with ESMTP id u64Ari9K019965
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK);
-	Mon, 4 Jul 2016 10:53:44 GMT
-Received: from abhmp0002.oracle.com (abhmp0002.oracle.com [141.146.116.8])
-	by aserv0121.oracle.com (8.13.8/8.13.8) with ESMTP id u64ArhMr014521;
-	Mon, 4 Jul 2016 10:53:44 GMT
-Received: from olila.local.net-space.pl (/10.175.160.12)
-	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Mon, 04 Jul 2016 03:53:43 -0700
-Date: Mon, 4 Jul 2016 12:53:39 +0200
-From: Daniel Kiper <daniel.kiper@oracle.com>
-To: Juergen Gross <jgross@suse.com>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>, phcoder@gmail.com,
-	mchang@suse.com, xen-devel@lists.xen.org
-Subject: Re: [Xen-devel] [PATCH v7 00/11] grub-xen: support booting huge
-	pv-domains
-Message-ID: <20160704105339.GU24249@olila.local.net-space.pl>
-References: <1456997896-14063-1-git-send-email-jgross@suse.com>
-	<5734163F.6010801@suse.com> <577A3B6D.7060509@suse.com>
+	(envelope-from <julien.grall@arm.com>) id 1bKNzC-0004O6-I3
+	for grub-devel@gnu.org; Tue, 05 Jul 2016 06:53:50 -0400
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.72.51.249])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 050353A8;
+	Tue,  5 Jul 2016 03:49:26 -0700 (PDT)
+Received: from [10.1.215.28] (e108454-lin.cambridge.arm.com [10.1.215.28])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 391D73F21A;
+	Tue,  5 Jul 2016 03:48:26 -0700 (PDT)
+Subject: Re: [Xen-devel] [PATCH v4 0/4] arm64, xen: add xen_boot support into
+	grup-mkconfig
+To: fu.wei@linaro.org, grub-devel@gnu.org, arvidjaar@gmail.com,
+	phcoder@gmail.com
+References: <1462889006-23671-1-git-send-email-fu.wei@linaro.org>
+Cc: xen-devel@lists.xensource.com, Stefano Stabellini
+	<sstabellini@kernel.org>, jcm@redhat.com, julien.grall@linaro.org,
+	leif.lindholm@linaro.org, linaro-uefi@lists.linaro.org,
+	Steve Capper <Steve.Capper@arm.com>
+From: Julien Grall <julien.grall@arm.com>
+Message-ID: <577B9078.5060504@arm.com>
+Date: Tue, 5 Jul 2016 11:48:24 +0100
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
+	Thunderbird/38.8.0
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <577A3B6D.7060509@suse.com>
-User-Agent: Mutt/1.5.21 (2010-09-15)
-X-Source-IP: aserv0021.oracle.com [141.146.126.233]
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
-X-Received-From: 141.146.126.69
+In-Reply-To: <1462889006-23671-1-git-send-email-fu.wei@linaro.org>
+Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 217.140.101.70
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -56,20 +49,57 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 04 Jul 2016 10:54:18 -0000
+X-List-Received-Date: Tue, 05 Jul 2016 10:53:56 -0000
 
-On Mon, Jul 04, 2016 at 12:33:17PM +0200, Juergen Gross wrote:
-> On 12/05/16 07:35, Juergen Gross wrote:
-> > Gentle ping...
+Hi Fu Wei,
+
+What is the status of this series? IIRC the comments on this version 
+were minor.
+
+Regards,
+
+On 10/05/16 15:03, fu.wei@linaro.org wrote:
+> From: Fu Wei <fu.wei@linaro.org>
 >
-> Okay, now 4 months since posting the last version. Could it please be
-> included in a more timely manner?
+> This patchset add xen_boot support into grup-mkconfig for
+> generating xen boot entrances automatically
+>
+> Also update the docs/grub.texi for new xen_boot commands.
+>
+> This patchset has been tested on Foudation model with a bug fix:
+> http://lists.gnu.org/archive/html/grub-devel/2016-02/msg00205.html
+>
+> ChangeLog:
+> v4: http://lists.gnu.org/archive/html/grub-devel/2016-05/
+>      according to the XSM loading mechanism of Xen(upstreamed),
+>      update the introduction of xen_module commands in docs/grub.texi
+>
+> v3: http://lists.gnu.org/archive/html/grub-devel/2016-02/msg00314.html
+>      reorder the patches
+>      update the introduction of xen_module commands in docs/grub.texi
+>
+> v2: http://lists.gnu.org/archive/html/grub-devel/2016-02/msg00282.html
+>      add "--nounzip" option support in xen_module
+>      use "feature_xen_boot" instead of "grub_xen_boot"
+>      update the introduction of xen boot commands in docs/grub.texi
+>
+> v1 :first upstream patchset:
+>      http://lists.gnu.org/archive/html/grub-devel/2016-02/msg00264.html
+>
+> Fu Wei (4):
+>    i386,xen: Add xen_hypervisor and xen_module aliases for i386
+>    arm64: add "--nounzip" option support in xen_module command
+>    * util/grub.d/20_linux_xen.in: Add xen_boot command support
+>    arm64: update the introduction of xen boot commands in docs/grub.texi
+>
+>   docs/grub.texi                    | 33 ++++++++++-----------------------
+>   grub-core/loader/arm64/xen_boot.c | 17 +++++++++++++++++
+>   grub-core/loader/i386/xen.c       |  7 +++++++
+>   grub-core/normal/main.c           |  2 +-
+>   util/grub.d/20_linux_xen.in       | 13 ++++++++++---
+>   5 files changed, 45 insertions(+), 27 deletions(-)
+>
 
-Juergen and others, please be patient a bit longer. GNU, current maintainer,
-others and I are working on improving GRUB2 maintenance. It will take some
-time (2-4 weeks). We will drop more info when everything is established.
-
-Stay tuned...
-
-Daniel
+-- 
+Julien Grall
 
