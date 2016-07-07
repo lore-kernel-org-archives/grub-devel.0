@@ -1,45 +1,35 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1bKrD6-0001Kk-NZ
-	for mharc-grub-devel@gnu.org; Wed, 06 Jul 2016 14:06:08 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:56602)
+	id 1bL5SD-0003u2-Oe
+	for mharc-grub-devel@gnu.org; Thu, 07 Jul 2016 05:18:41 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:35271)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <julien.grall@arm.com>) id 1bKrD5-0001Ip-Ak
-	for grub-devel@gnu.org; Wed, 06 Jul 2016 14:06:08 -0400
+	(envelope-from <mchang@suse.com>) id 1bL5SB-0003sJ-Ps
+	for grub-devel@gnu.org; Thu, 07 Jul 2016 05:18:40 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <julien.grall@arm.com>) id 1bKrD0-0000L8-6r
-	for grub-devel@gnu.org; Wed, 06 Jul 2016 14:06:06 -0400
-Received: from foss.arm.com ([217.140.101.70]:58465)
+	(envelope-from <mchang@suse.com>) id 1bL5S8-0001RA-34
+	for grub-devel@gnu.org; Thu, 07 Jul 2016 05:18:38 -0400
+Received: from smtp.nue.novell.com ([195.135.221.5]:33125)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <julien.grall@arm.com>) id 1bKrD0-0000Ks-0s
-	for grub-devel@gnu.org; Wed, 06 Jul 2016 14:06:02 -0400
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.72.51.249])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 54ADA28;
-	Wed,  6 Jul 2016 11:06:59 -0700 (PDT)
-Received: from [10.1.215.28] (e108454-lin.cambridge.arm.com [10.1.215.28])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 6D7D93F213;
-	Wed,  6 Jul 2016 11:05:58 -0700 (PDT)
-Subject: Re: [Xen-devel] [PATCH v4 0/4] arm64, xen: add xen_boot support into
-	grup-mkconfig
-To: Fu Wei <fu.wei@linaro.org>
-References: <1462889006-23671-1-git-send-email-fu.wei@linaro.org>
-	<577B9078.5060504@arm.com>
-	<CADyBb7siapLHoW8v46s1Gv5N=s6b=-41o9ppQLMz7Yd-moRCGA@mail.gmail.com>
-Cc: grub-devel@gnu.org, arvidjaar@gmail.com,
-	Vladimir Serbinenko <phcoder@gmail.com>, xen-devel@lists.xensource.com, 
-	Stefano Stabellini <sstabellini@kernel.org>, Jon Masters <jcm@redhat.com>, 
-	julien.grall@linaro.org, Leif Lindholm <leif.lindholm@linaro.org>,
-	linaro-uefi@lists.linaro.org, Steve Capper <Steve.Capper@arm.com>
-From: Julien Grall <julien.grall@arm.com>
-Message-ID: <577D4885.3010408@arm.com>
-Date: Wed, 6 Jul 2016 19:05:57 +0100
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
-	Thunderbird/38.8.0
+	(envelope-from <mchang@suse.com>) id 1bL5S7-0001Qi-P8
+	for grub-devel@gnu.org; Thu, 07 Jul 2016 05:18:36 -0400
+Received: from nwb-ext-pat.microfocus.com ([10.120.13.103])
+	by smtp.nue.novell.com with ESMTP (TLS encrypted);
+	Thu, 07 Jul 2016 11:18:33 +0200
+Received: from linux-9gqx.suse.de (nwb-a10-snat.microfocus.com [10.120.13.201])
+	by nwb-ext-pat.microfocus.com with ESMTP (TLS encrypted);
+	Thu, 07 Jul 2016 10:18:25 +0100
+Date: Thu, 7 Jul 2016 17:18:17 +0800
+From: Michael Chang <mchang@suse.com>
+To: grub-devel@gnu.org
+Subject: [PATCH] dns: fix heap corruption
+Message-ID: <20160707091817.GA16571@linux-9gqx.suse.de>
+Mail-Followup-To: grub-devel@gnu.org
 MIME-Version: 1.0
-In-Reply-To: <CADyBb7siapLHoW8v46s1Gv5N=s6b=-41o9ppQLMz7Yd-moRCGA@mail.gmail.com>
-Content-Type: text/plain; charset=utf-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 217.140.101.70
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/1.5.24 (2015-08-30)
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
+X-Received-From: 195.135.221.5
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -51,24 +41,62 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 06 Jul 2016 18:06:08 -0000
+X-List-Received-Date: Thu, 07 Jul 2016 09:18:40 -0000
 
-Hi Fu Wei,
+Since commit f9d1b4422efb2c06e5472fb2c304712e2029796b I occasionally bumped
+into heap corruption problem during dns lookup.
 
-On 06/07/16 18:58, Fu Wei wrote:
-> On 5 July 2016 at 18:48, Julien Grall <julien.grall@arm.com> wrote:
->> Hi Fu Wei,
->>
->> What is the status of this series? IIRC the comments on this version were
->> minor.
->
-> Sorry, I missed the suggestion of docs, I have rebased them to latest
-> upstream grub and posted v5 just now.
+After tracing the issue, it looks the *data->addresses array is not correctly
+allocated. It need to hold accumulated dns look up result but not only the new
+result in new message. The heap corruption occured when appending new result to
+it.
 
-Thank you for the new series :). I will give a look tomorrow.
+This patch fixed the issue for me by reallocating the array if it found too
+small to hold all the result. 
 
-Cheers,
+Thanks,
 
---
-Julien Grall
+---
+ grub-core/net/dns.c | 23 +++++++++++++++++------
+ 1 file changed, 17 insertions(+), 6 deletions(-)
+
+diff --git a/grub-core/net/dns.c b/grub-core/net/dns.c
+index 89741dd..b8d8873 100644
+--- a/grub-core/net/dns.c
++++ b/grub-core/net/dns.c
+@@ -276,14 +276,25 @@ recv_hook (grub_net_udp_socket_t sock __attribute__ ((unused)),
+       ptr++;
+       ptr += 4;
+     }
+-  *data->addresses = grub_malloc (sizeof ((*data->addresses)[0])
+-				 * grub_be_to_cpu16 (head->ancount));
+-  if (!*data->addresses)
++
++  if (ALIGN_UP (grub_be_to_cpu16 (head->ancount) + *data->naddresses, 4) > ALIGN_UP (*data->naddresses, 4))
+     {
+-      grub_errno = GRUB_ERR_NONE;
+-      grub_netbuff_free (nb);
+-      return GRUB_ERR_NONE;
++      grub_net_network_level_address_t *old_addresses = *data->addresses;
++      *data->addresses = grub_malloc (sizeof ((*data->addresses)[0])
++				 * ALIGN_UP (grub_be_to_cpu16 (head->ancount) + *data->naddresses, 4));
++      if (!*data->addresses)
++	{
++	  grub_errno = GRUB_ERR_NONE;
++	  grub_netbuff_free (nb);
++	  return GRUB_ERR_NONE;
++	}
++      if (*data->naddresses)
++	{
++	  grub_memcpy (*data->addresses, old_addresses, sizeof ((*data->addresses)[0]) * (*data->naddresses));
++	  grub_free (old_addresses);
++	}
+     }
++
+   reparse_ptr = ptr;
+  reparse:
+   for (i = 0, ptr = reparse_ptr; i < grub_be_to_cpu16 (head->ancount); i++)
+-- 
+2.6.2
+
 
