@@ -1,80 +1,66 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1bMKZw-0004L2-Pi
-	for mharc-grub-devel@gnu.org; Sun, 10 Jul 2016 15:39:48 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:43825)
+	id 1bMStw-0000zi-7R
+	for mharc-grub-devel@gnu.org; Mon, 11 Jul 2016 00:33:00 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:54199)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <marcosfrm@outlook.com>) id 1bMKZu-0004Ks-VO
-	for grub-devel@gnu.org; Sun, 10 Jul 2016 15:39:47 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1bMStu-0000zb-JN
+	for grub-devel@gnu.org; Mon, 11 Jul 2016 00:32:59 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <marcosfrm@outlook.com>) id 1bMKZq-00023P-Q7
-	for grub-devel@gnu.org; Sun, 10 Jul 2016 15:39:45 -0400
-Received: from blu004-omc4s25.hotmail.com ([65.55.111.164]:51411)
+	(envelope-from <arvidjaar@gmail.com>) id 1bMStq-0005is-BE
+	for grub-devel@gnu.org; Mon, 11 Jul 2016 00:32:57 -0400
+Received: from mail-lf0-x22a.google.com ([2a00:1450:4010:c07::22a]:35387)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <marcosfrm@outlook.com>) id 1bMKZq-00023K-IW
-	for grub-devel@gnu.org; Sun, 10 Jul 2016 15:39:42 -0400
-Received: from NAM01-SN1-obe.outbound.protection.outlook.com ([65.55.111.136])
-	by BLU004-OMC4S25.hotmail.com over TLS secured channel with
-	Microsoft SMTPSVC(7.5.7601.23008); Sun, 10 Jul 2016 12:15:43 -0700
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
-	s=selector1; h=From:Date:Subject:Message-ID:Content-Type:MIME-Version; 
-	bh=Zsj6keDhCK8tgz2FpJ4xGPeTkfzIc/eRI69ObA25Drg=;
-	b=L6Kn0rDgnzB4o79W115BejumO2DX1kYblfr9rXgVa3E2uLvFa5gOgy3R6VYhPDlUF5MQhNze/EzD0oaHA6fktKSoAGLacSNpUeLJzaim8myP/AgfsMUrjf3DwuSsL8DVn/ToUCLVk7j5TEcFQjqBvXgf/14yILCQLQteSeHcXEyZdxcw621oQt59lWrvQQ/d9dR3h3GrLTNZDDHeLIizSUabiW6cjJ8IFqQmL+4dwaK1cesvWTPd+Orn4sLzFI7PU+zZJP1zu91rAyjdnQ+vI5xxLXXw7ikDXJmLSnN82VSKw9h2bASMkAKSCRUzGfglbL63FPc3ZThzocUh2I7fEg==
-Received: from BY2NAM01FT061.eop-nam01.prod.protection.outlook.com
-	(10.152.68.57) by BY2NAM01HT056.eop-nam01.prod.protection.outlook.com
-	(10.152.69.171) with Microsoft SMTP Server (TLS) id 15.1.523.9;
-	Sun, 10 Jul 2016 19:15:42 +0000
-Received: from BY2PR19MB0165.namprd19.prod.outlook.com (10.152.68.53) by
-	BY2NAM01FT061.mail.protection.outlook.com (10.152.68.251) with
-	Microsoft SMTP Server (TLS) id 15.1.523.9 via Frontend Transport;
-	Sun, 10 Jul 2016 19:15:42 +0000
-Received: from BY2PR19MB0165.namprd19.prod.outlook.com ([10.163.73.147]) by
-	BY2PR19MB0165.namprd19.prod.outlook.com ([10.163.73.147]) with mapi id
-	15.01.0528.026; Sun, 10 Jul 2016 19:15:42 +0000
-From: Marcos Mello <marcosfrm@outlook.com>
-To: Andrei Borzenkov <arvidjaar@gmail.com>, The development of GNU GRUB
-	<grub-devel@gnu.org>, "jack@suse.cz" <jack@suse.cz>
+	(envelope-from <arvidjaar@gmail.com>) id 1bMStq-0005io-34
+	for grub-devel@gnu.org; Mon, 11 Jul 2016 00:32:54 -0400
+Received: by mail-lf0-x22a.google.com with SMTP id f93so10240732lfi.2
+	for <grub-devel@gnu.org>; Sun, 10 Jul 2016 21:32:53 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=subject:to:references:from:message-id:date:user-agent:mime-version
+	:in-reply-to:content-transfer-encoding;
+	bh=yU3aLqRPF7y0CtDAMnIte5Uvmb+25OAZ1b6YgxupwL0=;
+	b=b37xF+epYmVHptKE9UK2uITP3kA4q4J/KbAemraq+/ey40kj8P2fRHkjT03Oy53hTq
+	1vKCirhP9ZRUudgPnW60sLm2+kfKX2sZDVKbDCrdLMBiB/kSFtDWTNMRUr35gkSCrRfl
+	m6D167JqB1kVXxCYiIdbrSn/zzLn8cq3MQZwT8/K4uYkMgzkBTVnkIRv1RSDO75lO59s
+	snrDSZatT/LerjRCTBvYBbNprpjpR5r9O2bQO1Sw26lGUnX86HuKUfXGAIDhxplRA3gE
+	GcQZkfWlHLI7m6njV4s3v0Ho5yE8MAC3ke2Pa7BSqjuM5b6KquYSP0h278p7MpojASml
+	Fm5A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20130820;
+	h=x-gm-message-state:subject:to:references:from:message-id:date
+	:user-agent:mime-version:in-reply-to:content-transfer-encoding;
+	bh=yU3aLqRPF7y0CtDAMnIte5Uvmb+25OAZ1b6YgxupwL0=;
+	b=CY1V18Rf4Dcg/DF/Vc+btpT0ftFSs5jejEffIKkHOtkmcvoLvF+hFHPawnw1yAfOgQ
+	rXuDwBMVwbBOFRUokmRv9jNNuWeyuUZRF1QTYm343E4SBvGYDuIzPPesLEpMoFR+7wxk
+	AUpxvRNRig+k3/byNRWLVusiuAO7GhTutoXFcremaoDUvuTOkhY7nkw+W9jdVfB1qjeR
+	QhC4vtSsgBOWjTfaYO+wBrswaoXsyZUvFos5qVnG1VhOkEdBnG33qy9EeE9YBFEQVcrg
+	+oVTzVEsSL3q9KWGFoabOjB9QpFLFL/tLRPSmFToRdRWfCAh2BxOdazSZlIjeziKdYxX
+	SniQ==
+X-Gm-Message-State: ALyK8tJm3bq6a7R1Z+khokuNBBGGdxBEako2gsNR3G/R7Q34DFBXN9JXv2zxRALKPvjtFA==
+X-Received: by 10.25.215.196 with SMTP id q65mr3774791lfi.98.1468211573314;
+	Sun, 10 Jul 2016 21:32:53 -0700 (PDT)
+Received: from [192.168.1.44] (ppp109-252-91-231.pppoe.spdop.ru.
+	[109.252.91.231]) by smtp.gmail.com with ESMTPSA id
+	r132sm10688616lfr.17.2016.07.10.21.32.51
+	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Sun, 10 Jul 2016 21:32:52 -0700 (PDT)
 Subject: Re: GRUB does not work when sb_meta_uuid is set on XFSv5
-Thread-Topic: GRUB does not work when sb_meta_uuid is set on XFSv5
-Thread-Index: AQHR13pbwUnGIIsBkEyoB1CcaGJX7KAO+/0AgAJ0/ICAAJvkTA==
-Date: Sun, 10 Jul 2016 19:15:42 +0000
-Message-ID: <BY2PR19MB016513A767720F7A54E3055FA43E0@BY2PR19MB0165.namprd19.prod.outlook.com>
+To: Marcos Mello <marcosfrm@outlook.com>,
+	The development of GNU GRUB <grub-devel@gnu.org>, "jack@suse.cz"
+	<jack@suse.cz>
 References: <BY2PR19MB0165BAFD20FAC56A4A0A04C9A43A0@BY2PR19MB0165.namprd19.prod.outlook.com>
-	<578009E2.3040606@gmail.com>,<57821983.1070907@gmail.com>
-In-Reply-To: <57821983.1070907@gmail.com>
-Accept-Language: pt-BR, en-US
-Content-Language: pt-BR
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-authentication-results: spf=softfail (sender IP is 25.152.68.53)
-	smtp.mailfrom=outlook.com; gmail.com; dkim=none (message not signed)
-	header.d=none; gmail.com; dmarc=fail action=none header.from=outlook.com;
-received-spf: SoftFail (protection.outlook.com: domain of transitioning
-	outlook.com discourages use of 25.152.68.53 as permitted sender)
-x-tmn: [mVyOgGb0gyXt0I0MXMCeDF8fLAEdLag+]
-x-eopattributedmessage: 0
-x-forefront-antispam-report: CIP:25.152.68.53; IPV:NLI; CTRY:GB; EFV:NLI;
-	SFV:NSPM; SFS:(10019020)(98900003); DIR:OUT; SFP:1102; SCL:1;
-	SRVR:BY2NAM01HT056; H:BY2PR19MB0165.namprd19.prod.outlook.com;
-	FPR:; SPF:None; CAT:NONE; LANG:en; CAT:NONE; 
-x-ms-office365-filtering-correlation-id: 9a037a95-4d96-4f76-0e32-08d3a8f69652
-x-microsoft-antispam: UriScan:; BCL:0; PCL:0;
-	RULEID:(1601124038)(5061506196)(5061507196)(1603103041)(1601125047);
-	SRVR:BY2NAM01HT056; 
-x-exchange-antispam-report-cfa-test: BCL:0; PCL:0; RULEID:(432015012)(82015046);
-	SRVR:BY2NAM01HT056; BCL:0; PCL:0; RULEID:; SRVR:BY2NAM01HT056; 
-x-forefront-prvs: 0999136621
-Content-Type: text/plain; charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
+	<578009E2.3040606@gmail.com> <57821983.1070907@gmail.com>
+	<BY2PR19MB016513A767720F7A54E3055FA43E0@BY2PR19MB0165.namprd19.prod.outlook.com>
+From: Andrei Borzenkov <arvidjaar@gmail.com>
+Message-ID: <57832173.2040800@gmail.com>
+Date: Mon, 11 Jul 2016 07:32:51 +0300
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
+	Thunderbird/38.8.0
 MIME-Version: 1.0
-X-OriginatorOrg: outlook.com
-X-MS-Exchange-CrossTenant-originalarrivaltime: 10 Jul 2016 19:15:42.4631 (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Internet
-X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BY2NAM01HT056
-X-OriginalArrivalTime: 10 Jul 2016 19:15:43.0970 (UTC)
-	FILETIME=[74A09C20:01D1DADF]
-X-detected-operating-system: by eggs.gnu.org: Windows 7 or 8 [fuzzy]
-X-Received-From: 65.55.111.164
+In-Reply-To: <BY2PR19MB016513A767720F7A54E3055FA43E0@BY2PR19MB0165.namprd19.prod.outlook.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 2a00:1450:4010:c07::22a
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -86,11 +72,15 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 10 Jul 2016 19:39:48 -0000
+X-List-Received-Date: Mon, 11 Jul 2016 04:32:59 -0000
 
->  @Marcos could you test this patch? Works for me.
-
-It works here too. Thanks.
-
-https://paste.fedoraproject.org/389736/
+10.07.2016 22:15, Marcos Mello пишет:
+>>  @Marcos could you test this patch? Works for me.
+> 
+> It works here too. Thanks.
+> 
+> https://paste.fedoraproject.org/389736/
+> 
+Does it also works at boot time (i.e. any issues in accessing this
+filesystem)?
 
