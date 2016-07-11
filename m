@@ -1,39 +1,82 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1bMUJf-0001uA-0n
-	for mharc-grub-devel@gnu.org; Mon, 11 Jul 2016 02:03:39 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:44837)
+	id 1bMXuE-0002rc-RA
+	for mharc-grub-devel@gnu.org; Mon, 11 Jul 2016 05:53:38 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:56472)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <mchang@suse.com>) id 1bMUJc-0001to-3a
-	for grub-devel@gnu.org; Mon, 11 Jul 2016 02:03:37 -0400
+	(envelope-from <marcosfrm@outlook.com>) id 1bMXuC-0002qd-DX
+	for grub-devel@gnu.org; Mon, 11 Jul 2016 05:53:37 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <mchang@suse.com>) id 1bMUJY-0005Mt-TT
-	for grub-devel@gnu.org; Mon, 11 Jul 2016 02:03:36 -0400
-Received: from smtp.nue.novell.com ([195.135.221.5]:44936)
+	(envelope-from <marcosfrm@outlook.com>) id 1bMXu7-0001wX-Dh
+	for grub-devel@gnu.org; Mon, 11 Jul 2016 05:53:35 -0400
+Received: from bay004-omc1s13.hotmail.com ([65.54.190.24]:61352)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <mchang@suse.com>) id 1bMUJY-0005MK-KG
-	for grub-devel@gnu.org; Mon, 11 Jul 2016 02:03:32 -0400
-Received: from nwb-ext-pat.microfocus.com ([10.120.13.103])
-	by smtp.nue.novell.com with ESMTP (TLS encrypted);
-	Mon, 11 Jul 2016 08:03:29 +0200
-Received: from linux-9gqx.suse.de (nwb-a10-snat.microfocus.com [10.120.13.201])
-	by nwb-ext-pat.microfocus.com with ESMTP (TLS encrypted);
-	Mon, 11 Jul 2016 07:03:08 +0100
-Date: Mon, 11 Jul 2016 14:02:59 +0800
-From: Michael Chang <mchang@suse.com>
-To: grub-devel@gnu.org
-Subject: Re: [PATCH] dns: fix heap corruption
-Message-ID: <20160711060259.GA26485@linux-9gqx.suse.de>
-Mail-Followup-To: grub-devel@gnu.org
-References: <20160707091817.GA16571@linux-9gqx.suse.de>
-	<578004FD.5020601@gmail.com>
+	(envelope-from <marcosfrm@outlook.com>) id 1bMXu7-0001va-0L
+	for grub-devel@gnu.org; Mon, 11 Jul 2016 05:53:31 -0400
+Received: from NAM01-SN1-obe.outbound.protection.outlook.com ([65.54.190.61])
+	by BAY004-OMC1S13.hotmail.com over TLS secured channel with
+	Microsoft SMTPSVC(7.5.7601.23008); Mon, 11 Jul 2016 02:53:30 -0700
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
+	s=selector1; h=From:Date:Subject:Message-ID:Content-Type:MIME-Version; 
+	bh=KHlbiR7gWwtgoxof40Wxbm6UM40z9X8fz7T40c3P77g=;
+	b=XazOYqsxCrbGFxbYlBF8lDS+ZS3HRHbRbfMjmDuL5G7L+LCp1D4ESSi3yjof+QXLE7tElTwN+teqwX+onI9+jHrreqj9x0PeB2E988ftbMhYS5TBgKepH61Oyg/9b1qNkPqexWDpcZbqUnY2xdPraHalT7qGtlfp+gqQZb2Xxk10/AC9NsZ5YI0mMM5HMYGuOJJoNd4W3/3VXpUAxQJ/bI1QfGa7LqUQLZ4oKb835bH/ys4z60SFMpDkK1mHSVtoA03t4mCnx6AsBnihu/7MO1DOogl6rDqrUAWCLo/byBjyRE2i3vYLoH6bF6jXErZyNmzCw41rin3iT5t/30JCGA==
+Received: from BN3NAM01FT034.eop-nam01.prod.protection.outlook.com
+	(10.152.66.57) by BN3NAM01HT204.eop-nam01.prod.protection.outlook.com
+	(10.152.67.18) with Microsoft SMTP Server (TLS) id 15.1.523.9;
+	Mon, 11 Jul 2016 09:53:29 +0000
+Received: from BY2PR19MB0165.namprd19.prod.outlook.com (10.152.66.58) by
+	BN3NAM01FT034.mail.protection.outlook.com (10.152.67.188) with
+	Microsoft SMTP Server (TLS) id 15.1.523.9 via Frontend Transport;
+	Mon, 11 Jul 2016 09:53:28 +0000
+Received: from BY2PR19MB0165.namprd19.prod.outlook.com ([10.163.73.147]) by
+	BY2PR19MB0165.namprd19.prod.outlook.com ([10.163.73.147]) with mapi id
+	15.01.0528.026; Mon, 11 Jul 2016 09:53:28 +0000
+From: Marcos Mello <marcosfrm@outlook.com>
+To: Andrei Borzenkov <arvidjaar@gmail.com>, The development of GNU GRUB
+	<grub-devel@gnu.org>, "jack@suse.cz" <jack@suse.cz>
+Subject: Re: GRUB does not work when sb_meta_uuid is set on XFSv5
+Thread-Topic: GRUB does not work when sb_meta_uuid is set on XFSv5
+Thread-Index: AQHR13pbwUnGIIsBkEyoB1CcaGJX7KAO+/0AgAJ0/ICAAJvkTIAAnr+AgABWvMw=
+Date: Mon, 11 Jul 2016 09:53:27 +0000
+Message-ID: <BY2PR19MB0165B61F010A6A869409ECA8A43F0@BY2PR19MB0165.namprd19.prod.outlook.com>
+References: <BY2PR19MB0165BAFD20FAC56A4A0A04C9A43A0@BY2PR19MB0165.namprd19.prod.outlook.com>
+	<578009E2.3040606@gmail.com> <57821983.1070907@gmail.com>
+	<BY2PR19MB016513A767720F7A54E3055FA43E0@BY2PR19MB0165.namprd19.prod.outlook.com>,
+	<57832173.2040800@gmail.com>
+In-Reply-To: <57832173.2040800@gmail.com>
+Accept-Language: pt-BR, en-US
+Content-Language: pt-BR
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+authentication-results: spf=softfail (sender IP is 25.152.66.58)
+	smtp.mailfrom=outlook.com; gmail.com; dkim=none (message not signed)
+	header.d=none; gmail.com; dmarc=fail action=none header.from=outlook.com;
+received-spf: SoftFail (protection.outlook.com: domain of transitioning
+	outlook.com discourages use of 25.152.66.58 as permitted sender)
+x-tmn: [sNpVU+BkHxT+CUS0uldvqr80DCQ0M3GU]
+x-eopattributedmessage: 0
+x-forefront-antispam-report: CIP:25.152.66.58; IPV:NLI; CTRY:GB; EFV:NLI;
+	SFV:NSPM; SFS:(10019020)(98900003); DIR:OUT; SFP:1102; SCL:1;
+	SRVR:BN3NAM01HT204; H:BY2PR19MB0165.namprd19.prod.outlook.com;
+	FPR:; SPF:None; CAT:NONE; LANG:en; CAT:NONE; 
+x-ms-office365-filtering-correlation-id: 7b69f750-0835-4279-d4b6-08d3a971355f
+x-microsoft-antispam: UriScan:; BCL:0; PCL:0;
+	RULEID:(1601124038)(5061506196)(5061507196)(1603103041)(1601125047);
+	SRVR:BN3NAM01HT204; 
+x-exchange-antispam-report-cfa-test: BCL:0; PCL:0; RULEID:(432015012)(82015046);
+	SRVR:BN3NAM01HT204; BCL:0; PCL:0; RULEID:; SRVR:BN3NAM01HT204; 
+x-forefront-prvs: 00003DBFE7
+Content-Type: text/plain; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <578004FD.5020601@gmail.com>
-User-Agent: Mutt/1.5.24 (2015-08-30)
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
-X-Received-From: 195.135.221.5
+X-OriginatorOrg: outlook.com
+X-MS-Exchange-CrossTenant-originalarrivaltime: 11 Jul 2016 09:53:27.9751 (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Internet
+X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BN3NAM01HT204
+X-OriginalArrivalTime: 11 Jul 2016 09:53:30.0168 (UTC)
+	FILETIME=[1420AB80:01D1DB5A]
+X-detected-operating-system: by eggs.gnu.org: Windows 7 or 8 [fuzzy]
+X-Received-From: 65.54.190.24
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -45,127 +88,10 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 11 Jul 2016 06:03:37 -0000
+X-List-Received-Date: Mon, 11 Jul 2016 09:53:37 -0000
 
-On Fri, Jul 08, 2016 at 10:54:37PM +0300, Andrei Borzenkov wrote:
-> 07.07.2016 12:18, Michael Chang пишет:
-> > Since commit f9d1b4422efb2c06e5472fb2c304712e2029796b I occasionally bumped
-> > into heap corruption problem during dns lookup.
-> > 
-> > After tracing the issue, it looks the *data->addresses array is not correctly
-> > allocated. It need to hold accumulated dns look up result but not only the new
-> > result in new message. The heap corruption occured when appending new result to
-> > it.
-> > 
-> > This patch fixed the issue for me by reallocating the array if it found too
-> > small to hold all the result. 
-> > 
-> 
-> I'm not sure. I think we discussed this with Josef back then. The code
-> apparently was assuming single response; and if we are going to collect
-> multiple answers, we need to filter out duplicates at least and also not
-> depend on packet order to select between A and AAAA.
+> Does it also works at boot time (i.e. any issues in accessing this
+> filesystem)?
 
-OK.
-
-> 
-> Does attached patch fix corruption for you? I think that is the least
-> intrusive as bug fix, and we need to revisit code to properly handle
-> multiple responses later.
-
-Yes, it does. I have tested several times to make sure it doesn't happen.
-
-Thanks for review.
-
-Michael
-
-> 
-> > Thanks,
-> > 
-> > ---
-> >  grub-core/net/dns.c | 23 +++++++++++++++++------
-> >  1 file changed, 17 insertions(+), 6 deletions(-)
-> > 
-> > diff --git a/grub-core/net/dns.c b/grub-core/net/dns.c
-> > index 89741dd..b8d8873 100644
-> > --- a/grub-core/net/dns.c
-> > +++ b/grub-core/net/dns.c
-> > @@ -276,14 +276,25 @@ recv_hook (grub_net_udp_socket_t sock __attribute__ ((unused)),
-> >        ptr++;
-> >        ptr += 4;
-> >      }
-> > -  *data->addresses = grub_malloc (sizeof ((*data->addresses)[0])
-> > -				 * grub_be_to_cpu16 (head->ancount));
-> > -  if (!*data->addresses)
-> > +
-> > +  if (ALIGN_UP (grub_be_to_cpu16 (head->ancount) + *data->naddresses, 4) > ALIGN_UP (*data->naddresses, 4))
-> >      {
-> > -      grub_errno = GRUB_ERR_NONE;
-> > -      grub_netbuff_free (nb);
-> > -      return GRUB_ERR_NONE;
-> > +      grub_net_network_level_address_t *old_addresses = *data->addresses;
-> > +      *data->addresses = grub_malloc (sizeof ((*data->addresses)[0])
-> > +				 * ALIGN_UP (grub_be_to_cpu16 (head->ancount) + *data->naddresses, 4));
-> > +      if (!*data->addresses)
-> > +	{
-> > +	  grub_errno = GRUB_ERR_NONE;
-> > +	  grub_netbuff_free (nb);
-> > +	  return GRUB_ERR_NONE;
-> > +	}
-> > +      if (*data->naddresses)
-> > +	{
-> > +	  grub_memcpy (*data->addresses, old_addresses, sizeof ((*data->addresses)[0]) * (*data->naddresses));
-> > +	  grub_free (old_addresses);
-> > +	}
-> >      }
-> > +
-> >    reparse_ptr = ptr;
-> >   reparse:
-> >    for (i = 0, ptr = reparse_ptr; i < grub_be_to_cpu16 (head->ancount); i++)
-> > 
-> 
-
-> From: Andrei Borzenkov <arvidjaar@gmail.com>
-> Subject: [PATCH] dns: out of bounds for data->addresses in recv_hook
-> 
-> We may get more than one response before exiting out of loop in
-> grub_net_dns_lookup. We never really use more than the very first
-> addresses during lookup so there is little point in collecting all
-> of them. Just quit early if we already have some reply.
-> 
-> Code needs serious redesign to actually collect multiple answers
-> and select the best fit according to requested type (IPv4 nr IPv6).
-> 
-> ---
->  grub-core/net/dns.c | 9 +++++++++
->  1 file changed, 9 insertions(+)
-> 
-> diff --git a/grub-core/net/dns.c b/grub-core/net/dns.c
-> index 89741dd..5d9afe0 100644
-> --- a/grub-core/net/dns.c
-> +++ b/grub-core/net/dns.c
-> @@ -238,6 +238,15 @@ recv_hook (grub_net_udp_socket_t sock __attribute__ ((unused)),
->    char *redirect_save = NULL;
->    grub_uint32_t ttl_all = ~0U;
->  
-> +  /* Code apparently assumed that only one packet is received as response.
-> +     We may get multiple responses due to network condition, so check here
-> +     and quit early. */
-> +  if (*data->addresses)
-> +    {
-> +      grub_netbuff_free (nb);
-> +      return GRUB_ERR_NONE;
-> +    }
-> +
->    head = (struct dns_header *) nb->data;
->    ptr = (grub_uint8_t *) (head + 1);
->    if (ptr >= nb->tail)
-> -- 
-> tg: (b524fa2..) u/dns-fix-naddresses-out-of-bounds (depends on: master)
-
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
-
+System boots normally. With and without meta_uuid.
 
