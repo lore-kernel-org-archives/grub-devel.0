@@ -1,42 +1,43 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1bMbNg-0005SL-DD
-	for mharc-grub-devel@gnu.org; Mon, 11 Jul 2016 09:36:16 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:52563)
+	id 1bMuhb-0004nm-BQ
+	for mharc-grub-devel@gnu.org; Tue, 12 Jul 2016 06:14:07 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:36287)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jack@suse.cz>) id 1bMZwy-0002aQ-Lk
-	for grub-devel@gnu.org; Mon, 11 Jul 2016 08:04:37 -0400
+	(envelope-from <julien.grall@arm.com>) id 1bMuhZ-0004ne-R9
+	for grub-devel@gnu.org; Tue, 12 Jul 2016 06:14:06 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jack@suse.cz>) id 1bMZwq-0001fV-1w
-	for grub-devel@gnu.org; Mon, 11 Jul 2016 08:04:31 -0400
-Received: from mx2.suse.de ([195.135.220.15]:56010)
-	by eggs.gnu.org with esmtp (Exim 4.71) (envelope-from <jack@suse.cz>)
-	id 1bMZwp-0001fG-Rf
-	for grub-devel@gnu.org; Mon, 11 Jul 2016 08:04:27 -0400
-X-Virus-Scanned: by amavisd-new at test-mx.suse.de
-Received: from relay2.suse.de (charybdis-ext.suse.de [195.135.220.254])
-	by mx2.suse.de (Postfix) with ESMTP id 3EC83AAB7;
-	Mon, 11 Jul 2016 12:04:26 +0000 (UTC)
-Received: by quack2.suse.cz (Postfix, from userid 1000)
-	id F40EF1E0ECC; Mon, 11 Jul 2016 14:04:24 +0200 (CEST)
-Date: Mon, 11 Jul 2016 14:04:24 +0200
-From: Jan Kara <jack@suse.cz>
-To: Andrei Borzenkov <arvidjaar@gmail.com>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>, jack@suse.cz,
-	marcosfrm@outlook.com
-Subject: Re: GRUB does not work when sb_meta_uuid is set on XFSv5
-Message-ID: <20160711120424.GL12410@quack2.suse.cz>
-References: <BY2PR19MB0165BAFD20FAC56A4A0A04C9A43A0@BY2PR19MB0165.namprd19.prod.outlook.com>
-	<578009E2.3040606@gmail.com> <57821983.1070907@gmail.com>
+	(envelope-from <julien.grall@arm.com>) id 1bMuhV-0007yT-LL
+	for grub-devel@gnu.org; Tue, 12 Jul 2016 06:14:04 -0400
+Received: from foss.arm.com ([217.140.101.70]:56900)
+	by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <julien.grall@arm.com>) id 1bMuhV-0007yL-FQ
+	for grub-devel@gnu.org; Tue, 12 Jul 2016 06:14:01 -0400
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.72.51.249])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 2432928;
+	Tue, 12 Jul 2016 03:15:03 -0700 (PDT)
+Received: from [10.1.215.28] (e108454-lin.cambridge.arm.com [10.1.215.28])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id B51423F387;
+	Tue, 12 Jul 2016 03:13:57 -0700 (PDT)
+Subject: Re: [PATCH v5 4/4] arm64: update the introduction of xen boot
+	commands in docs/grub.texi
+To: fu.wei@linaro.org, grub-devel@gnu.org, arvidjaar@gmail.com,
+	phcoder@gmail.com
+References: <1467827637-14508-1-git-send-email-fu.wei@linaro.org>
+	<1467827637-14508-5-git-send-email-fu.wei@linaro.org>
+Cc: linaro-uefi@lists.linaro.org, Ian.Campbell@citrix.com,
+	xen-devel@lists.xensource.com, jcm@redhat.com, leif.lindholm@linaro.org,
+	sstabellini@kernel.org
+From: Julien Grall <julien.grall@arm.com>
+Message-ID: <5784C2E4.1030607@arm.com>
+Date: Tue, 12 Jul 2016 11:13:56 +0100
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
+	Thunderbird/38.8.0
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <57821983.1070907@gmail.com>
-User-Agent: Mutt/1.5.24 (2015-08-30)
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x (no
-	timestamps) [generic]
-X-Received-From: 195.135.220.15
-X-Mailman-Approved-At: Mon, 11 Jul 2016 09:36:15 -0400
+In-Reply-To: <1467827637-14508-5-git-send-email-fu.wei@linaro.org>
+Content-Type: text/plain; charset=windows-1252; format=flowed
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 217.140.101.70
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -48,43 +49,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 11 Jul 2016 12:04:37 -0000
+X-List-Received-Date: Tue, 12 Jul 2016 10:14:06 -0000
 
-On Sun 10-07-16 12:46:43, Andrei Borzenkov wrote:
-> 08.07.2016 23:15, Andrei Borzenkov =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
-> > 06.07.2016 14:36, Marcos Mello =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
-> >> Background:
-> >>
-> >> Kernel 4.3
-> >> http://git.kernel.org/cgit/linux/kernel/git/torvalds/linux.git/commi=
-t/?id=3Dce748eaa65f2e9392ba82726503c8d994ffd6393
-> >>
-> >> xfsprogs 4.2.0
-> >> http://oss.sgi.com/cgi-bin/gitweb.cgi?p=3Dxfs/cmds/xfsprogs.git;a=3D=
-commit;h=3D9c4e12fb60c15dc9c5e54041c9679454b42cb23e
-> >>
-> >> I am using Xubuntu 16.04, which has 2.02-beta2 plus XFSv5 patches (1=
-570140,
-> >> a139188, d3ffeb9, b6e80c7, ff3c200, 049dcfa) backported.
-> >>
-> >> grub-install verbose output before "xfs_admin -U generate <dev>":
-> >>
-> >=20
-> > This is due to XFS_SB_FEAT_INCOMPAT_META_UUID bit set. Jan, is it eno=
-ugh
-> > to add this bit to XFS_SB_FEAT_INCOMPAT_SUPPORTED or we need extra co=
-de
-> > to support it?
-> >=20
-> >=20
->=20
-> As far as I can tell we do not need any extra support (until we start
-> actually check metadata UUID).
+Hi Fu Wei,
 
-Correct. The patch looks good to me.
+On 06/07/16 18:53, fu.wei@linaro.org wrote:
+> From: Fu Wei <fu.wei@linaro.org>
+>
+> delete: xen_linux, xen_initrd, xen_xsm
+> add: xen_module
+>
+> This update bases on
+>      commit 0edd750e50698854068358ea53528100a9192902
+>      Author: Vladimir Serbinenko <phcoder@gmail.com>
+>      Date:   Fri Jan 22 10:18:47 2016 +0100
+>
+>          xen_boot: Remove obsolete module type distinctions.
+>
+> Also bases on the module loading mechanism of Xen code:
+> 488c2a8 docs/arm64: clarify the documention for loading XSM support
+> 67831c4 docs/arm64: update the documentation for loading XSM support
+> ca32012 xen/arm64: check XSM Magic from the second unknown module.
+>
+> Signed-off-by: Fu Wei <fu.wei@linaro.org>
 
-								Honza
---=20
-Jan Kara <jack@suse.com>
-SUSE Labs, CR
+Reviewed-by: Julien Grall <julien.grall@arm.com>
+
+Regards,
+
+-- 
+Julien Grall
 
