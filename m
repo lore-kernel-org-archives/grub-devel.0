@@ -1,63 +1,43 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1bSHXQ-0006VU-Dj
-	for mharc-grub-devel@gnu.org; Wed, 27 Jul 2016 01:37:48 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:53069)
+	id 1bSOoY-00082u-1h
+	for mharc-grub-devel@gnu.org; Wed, 27 Jul 2016 09:23:58 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:34467)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1bSHXO-0006VJ-Ll
-	for grub-devel@gnu.org; Wed, 27 Jul 2016 01:37:47 -0400
+	(envelope-from <lukas@wunner.de>) id 1bSMtb-00045F-2U
+	for grub-devel@gnu.org; Wed, 27 Jul 2016 07:21:04 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1bSHXK-0003Ru-Il
-	for grub-devel@gnu.org; Wed, 27 Jul 2016 01:37:45 -0400
-Received: from mail-lf0-x229.google.com ([2a00:1450:4010:c07::229]:34877)
+	(envelope-from <lukas@wunner.de>) id 1bSMtW-0005qT-Mr
+	for grub-devel@gnu.org; Wed, 27 Jul 2016 07:21:02 -0400
+Received: from mailout1.hostsharing.net ([83.223.95.204]:59745)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1bSHXK-0003Rq-9S
-	for grub-devel@gnu.org; Wed, 27 Jul 2016 01:37:42 -0400
-Received: by mail-lf0-x229.google.com with SMTP id f93so19458653lfi.2
-	for <grub-devel@gnu.org>; Tue, 26 Jul 2016 22:37:41 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=subject:to:references:from:message-id:date:user-agent:mime-version
-	:in-reply-to:content-transfer-encoding;
-	bh=TNkouS8VsDM/eZiwxE3qav+TVGjVo7yCgMflA7mBQ1M=;
-	b=sxzFsbj8KyNHj6nUNNHzRyt1Me3NuzG0A2xT+KHq4V5A3vCaFKVVdVosfcIXfFfZ+h
-	PmYqUtzy2JZn6LtEoOv7F/E5N/4i5GtOh9+B8IZ7BUXtRWSWoGKnoDEhth8PuBbVzCia
-	aNMiwG/e9x7wIC1FEN3oT7ncy+oD3rtLXwZtB94mtSkiZoxjUpaHTNWjz4F2ag2kvTPd
-	CCduYRnqm0RqY4FKF2cW9J3I90qoGnnjjiC6xtqfXCZ7chE6tK6/FMRgQcAdRdOAIp7N
-	/XoGSmygdGzMInEvANYxIB/KzOiHN5XKpyQlRQoiMUN1tsEIkL2mKG3zeca4wSoCgJxI
-	O6qw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20130820;
-	h=x-gm-message-state:subject:to:references:from:message-id:date
-	:user-agent:mime-version:in-reply-to:content-transfer-encoding;
-	bh=TNkouS8VsDM/eZiwxE3qav+TVGjVo7yCgMflA7mBQ1M=;
-	b=b6/I98b88mOpKGFWBJcTj1HS8BpmjL0xrLiMUejvs3NQVrl/R6+E9sIKvYzd7Nj+if
-	eTxzl1SnHsCPGHk9vOC27TsjEKWRWKv0NkNtvbn9AEV37A0gLqeSQr74e1YlZAvUkYcn
-	HKfSVmknfs0U7on2yAq1yt5pUK8cTeUkmqBp/81iuVCmB9Oem3xudYQCihyaWrizOQkx
-	zzkAk9+IH/JWPPSVhRIYKeLZXdQllRGvxEAocfZ0c1EZTCYgbJgNxj5dXKdDyhSjcCXh
-	Ph7VyDCKhIW0KgjGxdn+suhRA+mzCNtx3z5U6nVpX9k64tlA80QEleZT1ubBxXthCmZy
-	BJhA==
-X-Gm-Message-State: AEkoousvG1CieTaOKUZzwWK9REWchJXz/EVKA9NBIE1fqcHuSRUctsZOu635kPLnlDl+LA==
-X-Received: by 10.46.0.5 with SMTP id 5mr10655379lja.59.1469597860883;
-	Tue, 26 Jul 2016 22:37:40 -0700 (PDT)
-Received: from [192.168.1.44] (ppp109-252-91-231.pppoe.spdop.ru.
-	[109.252.91.231])
-	by smtp.gmail.com with ESMTPSA id 136sm671522ljj.0.2016.07.26.22.37.39
-	for <grub-devel@gnu.org>
-	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Tue, 26 Jul 2016 22:37:40 -0700 (PDT)
-Subject: Re: Patch for German keyboard layout for the at_keyboard input
-To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <5738BDB1.2070005@posteo.org>
-From: Andrei Borzenkov <arvidjaar@gmail.com>
-Message-ID: <97ebcfd2-0d7b-e9cb-8462-ce15e8bcf659@gmail.com>
-Date: Wed, 27 Jul 2016 08:37:39 +0300
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:45.0) Gecko/20100101
-	Thunderbird/45.2.0
-MIME-Version: 1.0
-In-Reply-To: <5738BDB1.2070005@posteo.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+	(envelope-from <lukas@wunner.de>) id 1bSMtW-0005qG-BA
+	for grub-devel@gnu.org; Wed, 27 Jul 2016 07:20:58 -0400
+Received: from h08.hostsharing.net (h08.hostsharing.net [83.223.95.28])
+	(using TLSv1.2 with cipher AECDH-AES256-SHA (256/256 bits))
+	(No client certificate requested)
+	by mailout1.hostsharing.net (Postfix) with ESMTPS id 6475910191781;
+	Wed, 27 Jul 2016 13:20:57 +0200 (CEST)
+Received: from localhost (4-38-90-81.adsl.cmo.de [81.90.38.4])
+	(using TLSv1.2 with cipher ECDHE-RSA-AES128-SHA (128/128 bits))
+	(No client certificate requested)
+	by h08.hostsharing.net (Postfix) with ESMTPSA id 6FE16603E02A;
+	Wed, 27 Jul 2016 13:20:54 +0200 (CEST)
+X-Mailbox-Line: From 833d193b8a18b0afe168c515e9e56a857ece4bd1 Mon Sep 17
+	00:00:00 2001
+Message-Id: <833d193b8a18b0afe168c515e9e56a857ece4bd1.1469616641.git.lukas@wunner.de>
+In-Reply-To: <cover.1469616641.git.lukas@wunner.de>
+References: <cover.1469616641.git.lukas@wunner.de>
+From: Lukas Wunner <lukas@wunner.de>
+Date: Wed, 27 Jul 2016 13:20:41 +0200
+Subject: [PATCH 1/6] efi: Retrieve Apple device properties
+To: linux-efi@vger.kernel.org, Matt Fleming <matt@codeblueprint.co.uk>,
+	linux-kernel@vger.kernel.org
+Cc: Andreas Noever <andreas.noever@gmail.com>,
+	Pierre Moreau <pierre.morrow@free.fr>, reverser@put.as,
+	grub-devel@gnu.org, x86@kernel.org
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2a00:1450:4010:c07::229
+X-Received-From: 83.223.95.204
+X-Mailman-Approved-At: Wed, 27 Jul 2016 09:23:57 -0400
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -69,15 +49,210 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 27 Jul 2016 05:37:47 -0000
+X-List-Received-Date: Wed, 27 Jul 2016 11:21:04 -0000
 
-15.05.2016 21:19, fgndevelop пишет:
-> 
->  Also I patched at_keyboard.c. It has a minor typo, in line 91 both scancode 0x52 and
->  0x53 are mapped to the same GRUB_KEYBOARD_KEY_NUMDOT. This is wrong, scancode 0x52
->  has to be mapped to GRUB_KEYBOARD_KEY_NUM0 (as that's what it is).
-> 
+Retrieve device properties from EFI using Apple's proprietary protocol
+with GUID 91BD12FE-F6C3-44FB-A5B7-5122AB303AE0, which looks like this:
 
-set 2 was apparently reversed too. Applied, thanks!
+typedef struct {
+	unsigned long signature; /* 0x10000 */
+	efi_status_t (*get) (
+		IN struct apple_properties_protocol *this,
+		IN struct efi_generic_dev_path *device,
+		IN efi_char16_t *property_name,
+		OUT void *buffer,
+		IN OUT u32 *buffer_size);
+		/* EFI_SUCCESS, EFI_NOT_FOUND, EFI_BUFFER_TOO_SMALL */
+	efi_status_t (*set) (
+		IN struct apple_properties_protocol *this,
+		IN struct efi_generic_dev_path *device,
+		IN efi_char16_t *property_name,
+		IN void *property_value,
+		IN u32 property_value_len);
+		/* allocates copies of property name and value */
+		/* EFI_SUCCESS, EFI_OUT_OF_RESOURCES */
+	efi_status_t (*del) (
+		IN struct apple_properties_protocol *this,
+		IN struct efi_generic_dev_path *device,
+		IN efi_char16_t *property_name);
+		/* EFI_SUCCESS, EFI_NOT_FOUND */
+	efi_status_t (*get_all) (
+		IN struct apple_properties_protocol *this,
+		OUT void *buffer,
+		IN OUT u32 *buffer_size);
+		/* EFI_SUCCESS, EFI_BUFFER_TOO_SMALL */
+} apple_properties_protocol;
+
+Apple's EFI driver implementing this protocol, "AAPL,PathProperties",
+is a per-device key/value store which is populated by other EFI drivers.
+On macOS, these device properties are retrieved by the bootloader
+/usr/standalone/i386/boot.efi. The extension AppleACPIPlatform.kext
+subsequently merges them into the I/O Kit registry (see ioreg(8)) where
+they can be queried by other kernel extensions and user space.
+
+These device properties contain vital information which cannot be
+obtained any other way (e.g. Thunderbolt Device ROM). EFI drivers also
+use them to communicate the current device state so that OS drivers can
+pick up where EFI drivers left (e.g. GPU mode setting).
+
+The get_all() function conveniently fills a buffer with all properties
+in marshalled form which can be passed to the kernel as a setup_data
+payload. Note that the device properties will only be available if the
+kernel is booted with the efistub. Distros should adjust their
+installers to always use the efistub on Macs. grub with the "linux"
+directive will not work unless the functionality of this commit is
+duplicated in grub. (The "linuxefi" directive should work but is not
+included upstream as of this writing.)
+
+Thanks to osxreverser for this blog posting which was helpful in reverse
+engineering Apple's EFI drivers and bootloader:
+https://reverse.put.as/2016/06/25/apple-efi-firmware-passwords-and-the-scbo-myth/
+
+If someone at Apple is reading this, please note there's a memory leak
+in your implementation of the del() function as the property struct is
+freed but the name and value allocations are not.
+
+Cc: reverser@put.as
+Cc: grub-devel@gnu.org
+Cc: Matt Fleming <matt@codeblueprint.co.uk>
+Cc: Andreas Noever <andreas.noever@gmail.com>
+Tested-by: Lukas Wunner <lukas@wunner.de> [MacBookPro9,1]
+Tested-by: Pierre Moreau <pierre.morrow@free.fr> [MacBookPro11,3]
+Signed-off-by: Lukas Wunner <lukas@wunner.de>
+---
+ arch/x86/boot/compressed/eboot.c      | 55 +++++++++++++++++++++++++++++++++++
+ arch/x86/include/uapi/asm/bootparam.h |  1 +
+ include/linux/efi.h                   | 17 +++++++++++
+ 3 files changed, 73 insertions(+)
+
+diff --git a/arch/x86/boot/compressed/eboot.c b/arch/x86/boot/compressed/eboot.c
+index ff574da..7262ee4 100644
+--- a/arch/x86/boot/compressed/eboot.c
++++ b/arch/x86/boot/compressed/eboot.c
+@@ -571,6 +571,55 @@ free_handle:
+ 	efi_call_early(free_pool, pci_handle);
+ }
+ 
++static void retrieve_apple_device_properties(struct boot_params *params)
++{
++	efi_guid_t guid = APPLE_PROPERTIES_PROTOCOL_GUID;
++	struct setup_data *data, *new;
++	efi_status_t status;
++	void *properties;
++	u32 size = 0;
++
++	status = efi_early->call(
++			(unsigned long)sys_table->boottime->locate_protocol,
++			&guid, NULL, &properties);
++	if (status != EFI_SUCCESS)
++		return;
++
++	do {
++		status = efi_call_early(allocate_pool, EFI_LOADER_DATA,
++			size + sizeof(struct setup_data), &new);
++		if (status != EFI_SUCCESS) {
++			efi_printk(sys_table,
++				   "Failed to alloc mem for properties\n");
++			return;
++		}
++		status = efi_early->call(efi_early->is64 ?
++			((apple_properties_protocol_64 *)properties)->get_all :
++			((apple_properties_protocol_32 *)properties)->get_all,
++			properties, new->data, &size);
++		if (status == EFI_BUFFER_TOO_SMALL)
++			efi_call_early(free_pool, new);
++	} while (status == EFI_BUFFER_TOO_SMALL);
++
++	if (!size) {
++		efi_call_early(free_pool, new);
++		return;
++	}
++
++	new->type = SETUP_APPLE_PROPERTIES;
++	new->len  = size;
++	new->next = 0;
++
++	data = (struct setup_data *)(unsigned long)params->hdr.setup_data;
++	if (!data)
++		params->hdr.setup_data = (unsigned long)new;
++	else {
++		while (data->next)
++			data = (struct setup_data *)(unsigned long)data->next;
++		data->next = (unsigned long)new;
++	}
++}
++
+ static efi_status_t
+ setup_uga32(void **uga_handle, unsigned long size, u32 *width, u32 *height)
+ {
+@@ -1098,6 +1147,7 @@ free_mem_map:
+ struct boot_params *efi_main(struct efi_config *c,
+ 			     struct boot_params *boot_params)
+ {
++	efi_char16_t const apple[] = { 'A', 'p', 'p', 'l', 'e', 0 };
+ 	struct desc_ptr *gdt = NULL;
+ 	efi_loaded_image_t *image;
+ 	struct setup_header *hdr = &boot_params->hdr;
+@@ -1128,6 +1178,11 @@ struct boot_params *efi_main(struct efi_config *c,
+ 
+ 	setup_efi_pci(boot_params);
+ 
++	if (!memcmp((void *)sys_table->fw_vendor, apple, sizeof(apple))) {
++		if (IS_ENABLED(CONFIG_APPLE_PROPERTIES))
++			retrieve_apple_device_properties(boot_params);
++	}
++
+ 	status = efi_call_early(allocate_pool, EFI_LOADER_DATA,
+ 				sizeof(*gdt), (void **)&gdt);
+ 	if (status != EFI_SUCCESS) {
+diff --git a/arch/x86/include/uapi/asm/bootparam.h b/arch/x86/include/uapi/asm/bootparam.h
+index c18ce67..b10bf31 100644
+--- a/arch/x86/include/uapi/asm/bootparam.h
++++ b/arch/x86/include/uapi/asm/bootparam.h
+@@ -7,6 +7,7 @@
+ #define SETUP_DTB			2
+ #define SETUP_PCI			3
+ #define SETUP_EFI			4
++#define SETUP_APPLE_PROPERTIES		5
+ 
+ /* ram_size flags */
+ #define RAMDISK_IMAGE_START_MASK	0x07FF
+diff --git a/include/linux/efi.h b/include/linux/efi.h
+index 7f80a75..e53b4b2 100644
+--- a/include/linux/efi.h
++++ b/include/linux/efi.h
+@@ -432,6 +432,22 @@ typedef struct {
+ #define EFI_PCI_IO_ATTRIBUTE_VGA_PALETTE_IO_16 0x20000
+ #define EFI_PCI_IO_ATTRIBUTE_VGA_IO_16 0x40000
+ 
++typedef struct {
++	u32 signature;
++	u32 get;
++	u32 set;
++	u32 del;
++	u32 get_all;
++} apple_properties_protocol_32;
++
++typedef struct {
++	u64 signature;
++	u64 get;
++	u64 set;
++	u64 del;
++	u64 get_all;
++} apple_properties_protocol_64;
++
+ /*
+  * Types and defines for EFI ResetSystem
+  */
+@@ -580,6 +596,7 @@ void efi_native_runtime_setup(void);
+ #define EFI_RNG_PROTOCOL_GUID			EFI_GUID(0x3152bca5, 0xeade, 0x433d,  0x86, 0x2e, 0xc0, 0x1c, 0xdc, 0x29, 0x1f, 0x44)
+ #define EFI_MEMORY_ATTRIBUTES_TABLE_GUID	EFI_GUID(0xdcfa911d, 0x26eb, 0x469f,  0xa2, 0x20, 0x38, 0xb7, 0xdc, 0x46, 0x12, 0x20)
+ #define EFI_CONSOLE_OUT_DEVICE_GUID		EFI_GUID(0xd3b36f2c, 0xd551, 0x11d4,  0x9a, 0x46, 0x00, 0x90, 0x27, 0x3f, 0xc1, 0x4d)
++#define APPLE_PROPERTIES_PROTOCOL_GUID		EFI_GUID(0x91bd12fe, 0xf6c3, 0x44fb,  0xa5, 0xb7, 0x51, 0x22, 0xab, 0x30, 0x3a, 0xe0)
+ 
+ /*
+  * This GUID is used to pass to the kernel proper the struct screen_info
+-- 
+2.8.1
 
 
