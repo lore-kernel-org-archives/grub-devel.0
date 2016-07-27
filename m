@@ -1,84 +1,32 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1bSRds-00070Z-4a
-	for mharc-grub-devel@gnu.org; Wed, 27 Jul 2016 12:25:08 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:53347)
+	id 1bSWzA-0007i9-JE
+	for mharc-grub-devel@gnu.org; Wed, 27 Jul 2016 18:07:28 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:48180)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <marcosfrm@outlook.com>) id 1bSRdk-0006qq-TF
-	for grub-devel@gnu.org; Wed, 27 Jul 2016 12:25:06 -0400
+	(envelope-from <list@xenhideout.nl>) id 1bSWz8-0007gG-3D
+	for grub-devel@gnu.org; Wed, 27 Jul 2016 18:07:27 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <marcosfrm@outlook.com>) id 1bSRdf-0003nK-Hk
-	for grub-devel@gnu.org; Wed, 27 Jul 2016 12:25:00 -0400
-Received: from blu004-omc4s10.hotmail.com ([65.55.111.149]:49261)
+	(envelope-from <list@xenhideout.nl>) id 1bSWz2-0001MC-Sx
+	for grub-devel@gnu.org; Wed, 27 Jul 2016 18:07:25 -0400
+Received: from smtp2.dds.nl ([83.96.147.103]:44820)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <marcosfrm@outlook.com>) id 1bSRdf-0003ml-7l
-	for grub-devel@gnu.org; Wed, 27 Jul 2016 12:24:55 -0400
-Received: from NAM02-CY1-obe.outbound.protection.outlook.com ([65.55.111.135])
-	by BLU004-OMC4S10.hotmail.com over TLS secured channel with
-	Microsoft SMTPSVC(7.5.7601.23008); Wed, 27 Jul 2016 09:24:54 -0700
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
-	s=selector1; h=From:Date:Subject:Message-ID:Content-Type:MIME-Version; 
-	bh=RNV5ta7D0GrGNYAko5vVdl654N+bKm4AoJ6JM1fmzec=;
-	b=EfQPiYmEDImjUYMZ265ETiZgJpvFtOdGfvpELNyOizrP20/g+mXf0NMvt4zx2FUN+plH8ahIoEyaWLx86XsbaXKyxxZvKWFzA8zx4WSJcnvVGs843aGN4DMi1MsjVh4w6N8I6Pfw+bc0pIOqV/o3jIA7FiJJ6uKa5W6PT7zEoHUkqBPUeG78qphJTW5nuWC53Fq/uSmSrt3dct2Z1eSdQjf5ygD1cTmsGw4XCUgrsIuKhPEMPS5FXanJUm4JOvq+Z4D/CJb1Zx+y7Jn2AJLS3fZSR7z1R4n2Cko//P3k9FYkzXWZXLO2Q63SdCV3dKJNiytm7z8wGY6xFk5BJoSJqA==
-Received: from CY1NAM02FT059.eop-nam02.prod.protection.outlook.com
-	(10.152.74.56) by CY1NAM02HT099.eop-nam02.prod.protection.outlook.com
-	(10.152.74.208) with Microsoft SMTP Server (version=TLS1_2,
-	cipher=TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA384_P384) id 15.1.549.5;
-	Wed, 27 Jul 2016 16:24:53 +0000
-Received: from BY2PR19MB0165.namprd19.prod.outlook.com (10.152.74.58) by
-	CY1NAM02FT059.mail.protection.outlook.com (10.152.74.211) with
-	Microsoft SMTP Server (version=TLS1_2,
-	cipher=TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA384_P384) id
-	15.1.549.5 via Frontend Transport; Wed, 27 Jul 2016 16:24:50 +0000
-Received: from BY2PR19MB0165.namprd19.prod.outlook.com ([10.163.73.147]) by
-	BY2PR19MB0165.namprd19.prod.outlook.com ([10.163.73.147]) with mapi id
-	15.01.0549.016; Wed, 27 Jul 2016 16:24:45 +0000
-From: Marcos Mello <marcosfrm@outlook.com>
-To: "grub-devel@gnu.org" <grub-devel@gnu.org>
-Subject: XFSv5 with sparse inode chunks is not supported
-Thread-Topic: XFSv5 with sparse inode chunks is not supported
-Thread-Index: AQHR6CMTyvse5KfNSkag7XC05KA+rA==
-Date: Wed, 27 Jul 2016 16:24:45 +0000
-Message-ID: <BY2PR19MB0165FC23E5F7769C208C1EBCA40F0@BY2PR19MB0165.namprd19.prod.outlook.com>
-Accept-Language: pt-BR, en-US
-Content-Language: pt-BR
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-authentication-results: spf=softfail (sender IP is 10.152.74.58)
-	smtp.mailfrom=outlook.com; gnu.org; dkim=none (message not signed)
-	header.d=none; gnu.org; dmarc=fail action=none header.from=outlook.com; 
-received-spf: SoftFail (protection.outlook.com: domain of transitioning
-	outlook.com discourages use of 10.152.74.58 as permitted sender)
-x-tmn: [K7dqtQxVbudjopMcjYBGcxetEGolGLaC]
-x-eopattributedmessage: 0
-x-forefront-antispam-report: CIP:10.152.74.58; IPV:NLI; CTRY:; EFV:NLI;
-	SFV:NSPM; SFS:(10019020)(98900003); DIR:OUT; SFP:1102; SCL:1;
-	SRVR:CY1NAM02HT099; H:BY2PR19MB0165.namprd19.prod.outlook.com;
-	FPR:; SPF:None; LANG:en; 
-x-microsoft-exchange-diagnostics: 1; CY1NAM02HT099;
-	6:GmNyfJa5wVpekBf7xIHAVi3jQmafoYDFn4dA2C28H7BirQmtnZjeTAT4GJO2Ezn2ahiA4d/TH1vYqpiRc9tZfbdJsBYhJdGpgM5McMD8/wS/gQZbB1AFGWH57PVYO/H/CC31Hc0l4bgZ/zB3vjWVJyz8BbRyc66FWwkU2wk4XLDvZC64BWZGTmDi52isH7mYp5HmZUZA4qTBGr2jrRVZ64Viriu+cVX9ypcqROEV4LEWdMW4848pOtgo0ZWgR0PL5zm/xtPCO3cz57TPlzA7gDHPLx45tgNIh4WdKfl9c0s29YeGi7ChTEWQk4SuIevx;
-	5:+4XSLYwyBeJc55JEYrYjF9lYXlzf9H3WRxzyGRAsEdwiQtQilS9q93FmHakNULDTYEB3cLUyS64ftzPUSiAKvztycW8qj6Ix3ntIajpn8uoaB5lsPCcYX2YVevNVQHqbKDOYyyh8ZG15a6a3MeVkSQ==;
-	24:VKI0Nci+S3IWyFzWTPygpuNzaGmFmZFw17I2SZzER6PHiRWSsbjVq0C2wSkDjsLAj2sm9hom6erJ1s8kF9IKXMKco86paW1iunUhdkQqUY4=;
-	7:7zvHRzJEfXMZvG7cd4dUkjbX4A9iaIZtfFmSdpqefcIzq3zF9qIHHc7yEJZf3igXt5aFjB8b2Aa/bYy2oBzcPQthw/RbdDoBHI2X9Q6MqQ+W2ih1UPk6xEFoK7iwInOBKrNZYBlv1mnL6r1P5ojf8o/pz7YvbFdgbp3Md9ibnmIUlpmf9dd6jIStGanTEChxXxRbIOBACVAyoKjM5e38lcrPY+C2cHUeI6YLYh8trZ1jpJCzRNvV44aM366yg3SH
-x-ms-office365-filtering-correlation-id: 9f431a0f-d5e8-4106-112f-08d3b63a8595
-x-microsoft-antispam: UriScan:; BCL:0; PCL:0; RULEID:(1601124038)(1601125047);
-	SRVR:CY1NAM02HT099; 
-x-exchange-antispam-report-cfa-test: BCL:0; PCL:0; RULEID:(432015012)(82015046);
-	SRVR:CY1NAM02HT099; BCL:0; PCL:0; RULEID:; SRVR:CY1NAM02HT099; 
-x-forefront-prvs: 0016DEFF96
-spamdiagnosticoutput: 1:99
-spamdiagnosticmetadata: NSPM
-Content-Type: text/plain; charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
+	(envelope-from <list@xenhideout.nl>) id 1bSWz2-0001M2-M5
+	for grub-devel@gnu.org; Wed, 27 Jul 2016 18:07:20 -0400
+Received: from webmail.dds.nl (app1.dds.nl [81.21.136.61])
+	by smtp2.dds.nl (Postfix) with ESMTP id EF6A141A4618
+	for <grub-devel@gnu.org>; Thu, 28 Jul 2016 00:07:22 +0200 (CEST)
 MIME-Version: 1.0
-X-OriginatorOrg: outlook.com
-X-MS-Exchange-CrossTenant-originalarrivaltime: 27 Jul 2016 16:24:45.3217 (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Internet
-X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY1NAM02HT099
-X-OriginalArrivalTime: 27 Jul 2016 16:24:54.0655 (UTC)
-	FILETIME=[689500F0:01D1E823]
-X-detected-operating-system: by eggs.gnu.org: Windows 7 or 8 [fuzzy]
-X-Received-From: 65.55.111.149
+Content-Type: multipart/mixed;
+ boundary="=_8b21a8e5071a1a7feb3e127ee25b716f"
+Date: Thu, 28 Jul 2016 00:07:17 +0200
+From: Dryden Personalis <list@xenhideout.nl>
+To: Grub devel <grub-devel@gnu.org>
+Subject: my ongoing attempt...
+Message-ID: <dbb857bb45083454e8060e1377f5c21f@dds.nl>
+X-Sender: list@xenhideout.nl
+User-Agent: Roundcube Webmail/1.2.0
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 83.96.147.103
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -90,29 +38,99 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 27 Jul 2016 16:25:06 -0000
+X-List-Received-Date: Wed, 27 Jul 2016 22:07:27 -0000
 
-Another XFSv5 feature missing from GRUB, introduced by kernel 4.2 [1] and
-mkfs.xfs 4.2.0 (-i sparse=3D0|1) [2]. It is disabled by default in mkfs.xfs=
- up to
-current xfsprogs 4.7.0-rc and kernel code is experimental, thus not widely =
-used.
-But in kernel 4.8 will be marked as stable [3] and I guess mkfs.xfs will no=
-t
-take long to enable it by default.
+--=_8b21a8e5071a1a7feb3e127ee25b716f
+Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=US-ASCII;
+ format=flowed
 
-GRUB does not work with volumes created with "-i sparse=3D1":
-(Xubuntu 16.04, 2.02-beta2 plus 1570140, a139188, d3ffeb9, b6e80c7, ff3c200=
-,
-049dcfa)
+I was checking out the patch attempt I had done in May and rebasing it 
+on top of current Git.
 
-https://paste.fedoraproject.org/396243/
+There were lines in lvm.c I had thought about changing, just some 
+housekeeping so to speak.
 
-Savannah bug: http://savannah.gnu.org/bugs/?48645
+Turns out those very same things had already been changed by Andrei back 
+in May 2015:
 
-[1] https://git.kernel.org/cgit/linux/kernel/git/torvalds/linux.git/commit/=
-?id=3De5376fc15acdd6b03b6d5223391842717148f0d7
-[2] http://oss.sgi.com/cgi-bin/gitweb.cgi?p=3Dxfs/cmds/xfsprogs.git;a=3Dcom=
-mitdiff;h=3D6003fd816c2e0c4ec2b6352571e14765cca62d07
-[3] http://oss.sgi.com/archives/xfs/2016-07/msg00445.html=
+commit 5082ea618439fe59956d071777be0c9c74fbbcf5
+Author: Andrei Borzenkov <arvidjaar@---.--->
+Date:   Wed May 13 09:47:17 2015 +0300
+
+     remove extra newlines in grub_util_* strings
+
+     grub_util_{info,warn,error} already add trailing newlines, so remove
+     them from format strings. Also trailing full stops are already 
+added.
+
+
+
+But Ubuntu (16.04) still ships with a version older than that, 
+apparently.
+
+I would never have fathomed such a thing, my apologies.
+
+
+I also hope you don't mind me using a developer nick here. My real name 
+has the initials of B.S., which is no problem in Dutch, but not so nice 
+in English :P.
+
+One of many reasons I guess.
+
+Anyway I came across two minor things that should be no issue here:
+
+=====================
+
+diff --git a/include/grub/emu/hostdisk.h b/include/grub/emu/hostdisk.h
+index e006f0b..2eb0f0c 100644
+--- a/include/grub/emu/hostdisk.h
++++ b/include/grub/emu/hostdisk.h
+@@ -1,4 +1,4 @@
+-/* biosdisk.h - emulate biosdisk */
++/* hostdisk.h - emulate biosdisk */
+  /*
+   *  GRUB  --  GRand Unified Bootloader
+   *  Copyright (C) 2002,2007  Free Software Foundation, Inc.
+diff --git a/util/setup.c b/util/setup.c
+index 8aa5a39..902e4a9 100644
+--- a/util/setup.c
++++ b/util/setup.c
+@@ -1,4 +1,4 @@
+-/* grub-setup.c - make GRUB usable */
++/* setup.c - make GRUB usable */
+  /*
+   *  GRUB  --  GRand Unified Bootloader
+   *  Copyright (C) 
+1999,2000,2001,2002,2003,2004,2005,2006,2007,2008,2009,2010,2011  Free 
+Software Foundation, Inc.
+
+=====================
+
+But I don't know what "emulate biosdisk" should be ;-).
+
+Regards.
+
+--=_8b21a8e5071a1a7feb3e127ee25b716f
+Content-Transfer-Encoding: base64
+Content-Type: text/x-diff;
+ name=namechanges.patch
+Content-Disposition: attachment;
+ filename=namechanges.patch;
+ size=722
+
+ZGlmZiAtLWdpdCBhL2luY2x1ZGUvZ3J1Yi9lbXUvaG9zdGRpc2suaCBiL2luY2x1ZGUvZ3J1Yi9l
+bXUvaG9zdGRpc2suaAppbmRleCBlMDA2ZjBiLi4yZWIwZjBjIDEwMDY0NAotLS0gYS9pbmNsdWRl
+L2dydWIvZW11L2hvc3RkaXNrLmgKKysrIGIvaW5jbHVkZS9ncnViL2VtdS9ob3N0ZGlzay5oCkBA
+IC0xLDQgKzEsNCBAQAotLyogYmlvc2Rpc2suaCAtIGVtdWxhdGUgYmlvc2Rpc2sgKi8KKy8qIGhv
+c3RkaXNrLmggLSBlbXVsYXRlIGJpb3NkaXNrICovCiAvKgogICogIEdSVUIgIC0tICBHUmFuZCBV
+bmlmaWVkIEJvb3Rsb2FkZXIKICAqICBDb3B5cmlnaHQgKEMpIDIwMDIsMjAwNyAgRnJlZSBTb2Z0
+d2FyZSBGb3VuZGF0aW9uLCBJbmMuCmRpZmYgLS1naXQgYS91dGlsL3NldHVwLmMgYi91dGlsL3Nl
+dHVwLmMKaW5kZXggOGFhNWEzOS4uOTAyZTRhOSAxMDA2NDQKLS0tIGEvdXRpbC9zZXR1cC5jCisr
+KyBiL3V0aWwvc2V0dXAuYwpAQCAtMSw0ICsxLDQgQEAKLS8qIGdydWItc2V0dXAuYyAtIG1ha2Ug
+R1JVQiB1c2FibGUgKi8KKy8qIHNldHVwLmMgLSBtYWtlIEdSVUIgdXNhYmxlICovCiAvKgogICog
+IEdSVUIgIC0tICBHUmFuZCBVbmlmaWVkIEJvb3Rsb2FkZXIKICAqICBDb3B5cmlnaHQgKEMpIDE5
+OTksMjAwMCwyMDAxLDIwMDIsMjAwMywyMDA0LDIwMDUsMjAwNiwyMDA3LDIwMDgsMjAwOSwyMDEw
+LDIwMTEgIEZyZWUgU29mdHdhcmUgRm91bmRhdGlvbiwgSW5jLgo=
+--=_8b21a8e5071a1a7feb3e127ee25b716f--
 
