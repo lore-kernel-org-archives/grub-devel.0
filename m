@@ -1,32 +1,44 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1bSWzA-0007i9-JE
-	for mharc-grub-devel@gnu.org; Wed, 27 Jul 2016 18:07:28 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:48180)
+	id 1bSdu4-0005nN-Q8
+	for mharc-grub-devel@gnu.org; Thu, 28 Jul 2016 01:30:40 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:48259)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <list@xenhideout.nl>) id 1bSWz8-0007gG-3D
-	for grub-devel@gnu.org; Wed, 27 Jul 2016 18:07:27 -0400
+	(envelope-from <rjw@rjwysocki.net>) id 1bSYUZ-0004dl-4R
+	for grub-devel@gnu.org; Wed, 27 Jul 2016 19:44:00 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <list@xenhideout.nl>) id 1bSWz2-0001MC-Sx
-	for grub-devel@gnu.org; Wed, 27 Jul 2016 18:07:25 -0400
-Received: from smtp2.dds.nl ([83.96.147.103]:44820)
-	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <list@xenhideout.nl>) id 1bSWz2-0001M2-M5
-	for grub-devel@gnu.org; Wed, 27 Jul 2016 18:07:20 -0400
-Received: from webmail.dds.nl (app1.dds.nl [81.21.136.61])
-	by smtp2.dds.nl (Postfix) with ESMTP id EF6A141A4618
-	for <grub-devel@gnu.org>; Thu, 28 Jul 2016 00:07:22 +0200 (CEST)
+	(envelope-from <rjw@rjwysocki.net>) id 1bSYUW-0003Lr-0l
+	for grub-devel@gnu.org; Wed, 27 Jul 2016 19:43:59 -0400
+Received: from cloudserver094114.home.net.pl ([79.96.170.134]:51480)
+	by eggs.gnu.org with smtp (Exim 4.71)
+	(envelope-from <rjw@rjwysocki.net>) id 1bSYUV-0003Kc-QO
+	for grub-devel@gnu.org; Wed, 27 Jul 2016 19:43:55 -0400
+Received: from 217.96.254.150.ipv4.supernova.orange.pl (217.96.254.150) (HELO
+	vostro.rjw.lan)
+	by serwer1319399.home.pl (79.96.170.134) with SMTP (IdeaSmtpServer
+	v0.80.3) id 5a6660a95bf2e0a8; Thu, 28 Jul 2016 01:43:51 +0200
+From: "Rafael J. Wysocki" <rjw@rjwysocki.net>
+To: Lukas Wunner <lukas@wunner.de>
+Cc: linux-efi@vger.kernel.org, Matt Fleming <matt@codeblueprint.co.uk>,
+	linux-kernel@vger.kernel.org, Andreas Noever <andreas.noever@gmail.com>,
+	Pierre Moreau <pierre.morrow@free.fr>, reverser@put.as,
+	grub-devel@gnu.org, x86@kernel.org,
+	Aleksey Makarov <aleksey.makarov@linaro.org>,
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+	Mika Westerberg <mika.westerberg@linux.intel.com>,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Subject: Re: [PATCH 0/6] Apple device properties
+Date: Thu, 28 Jul 2016 01:48:56 +0200
+Message-ID: <1493376.2sRvJz6u6v@vostro.rjw.lan>
+User-Agent: KMail/4.11.5 (Linux/4.5.0-rc1+; KDE/4.11.5; x86_64; ; )
+In-Reply-To: <cover.1469616641.git.lukas@wunner.de>
+References: <cover.1469616641.git.lukas@wunner.de>
 MIME-Version: 1.0
-Content-Type: multipart/mixed;
- boundary="=_8b21a8e5071a1a7feb3e127ee25b716f"
-Date: Thu, 28 Jul 2016 00:07:17 +0200
-From: Dryden Personalis <list@xenhideout.nl>
-To: Grub devel <grub-devel@gnu.org>
-Subject: my ongoing attempt...
-Message-ID: <dbb857bb45083454e8060e1377f5c21f@dds.nl>
-X-Sender: list@xenhideout.nl
-User-Agent: Roundcube Webmail/1.2.0
+Content-Transfer-Encoding: 7Bit
+Content-Type: text/plain; charset="utf-8"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 83.96.147.103
+X-Received-From: 79.96.170.134
+X-Mailman-Approved-At: Thu, 28 Jul 2016 01:30:39 -0400
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -38,99 +50,21 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 27 Jul 2016 22:07:27 -0000
+X-List-Received-Date: Wed, 27 Jul 2016 23:44:00 -0000
 
---=_8b21a8e5071a1a7feb3e127ee25b716f
-Content-Transfer-Encoding: 7bit
-Content-Type: text/plain; charset=US-ASCII;
- format=flowed
+On Wednesday, July 27, 2016 01:20:41 PM Lukas Wunner wrote:
+> Apple EFI drivers supply device properties which are needed to support
+> Macs optimally.
+> 
+> This series extends the efistub to retrieve the device properties before
+> ExitBootServices is called (patch [1/6]). They are assigned to devices
+> in an fs_initcall (patch [5/6]). As a first use case, the Thunderbolt
+> driver is amended to take advantage of the Device ROM supplied by EFI
+> (patch [6/6]).
 
-I was checking out the patch attempt I had done in May and rebasing it 
-on top of current Git.
+Can you please CC the whole series to linux-acpi for easier/better review?
 
-There were lines in lvm.c I had thought about changing, just some 
-housekeeping so to speak.
+Thanks,
+Rafael
 
-Turns out those very same things had already been changed by Andrei back 
-in May 2015:
-
-commit 5082ea618439fe59956d071777be0c9c74fbbcf5
-Author: Andrei Borzenkov <arvidjaar@---.--->
-Date:   Wed May 13 09:47:17 2015 +0300
-
-     remove extra newlines in grub_util_* strings
-
-     grub_util_{info,warn,error} already add trailing newlines, so remove
-     them from format strings. Also trailing full stops are already 
-added.
-
-
-
-But Ubuntu (16.04) still ships with a version older than that, 
-apparently.
-
-I would never have fathomed such a thing, my apologies.
-
-
-I also hope you don't mind me using a developer nick here. My real name 
-has the initials of B.S., which is no problem in Dutch, but not so nice 
-in English :P.
-
-One of many reasons I guess.
-
-Anyway I came across two minor things that should be no issue here:
-
-=====================
-
-diff --git a/include/grub/emu/hostdisk.h b/include/grub/emu/hostdisk.h
-index e006f0b..2eb0f0c 100644
---- a/include/grub/emu/hostdisk.h
-+++ b/include/grub/emu/hostdisk.h
-@@ -1,4 +1,4 @@
--/* biosdisk.h - emulate biosdisk */
-+/* hostdisk.h - emulate biosdisk */
-  /*
-   *  GRUB  --  GRand Unified Bootloader
-   *  Copyright (C) 2002,2007  Free Software Foundation, Inc.
-diff --git a/util/setup.c b/util/setup.c
-index 8aa5a39..902e4a9 100644
---- a/util/setup.c
-+++ b/util/setup.c
-@@ -1,4 +1,4 @@
--/* grub-setup.c - make GRUB usable */
-+/* setup.c - make GRUB usable */
-  /*
-   *  GRUB  --  GRand Unified Bootloader
-   *  Copyright (C) 
-1999,2000,2001,2002,2003,2004,2005,2006,2007,2008,2009,2010,2011  Free 
-Software Foundation, Inc.
-
-=====================
-
-But I don't know what "emulate biosdisk" should be ;-).
-
-Regards.
-
---=_8b21a8e5071a1a7feb3e127ee25b716f
-Content-Transfer-Encoding: base64
-Content-Type: text/x-diff;
- name=namechanges.patch
-Content-Disposition: attachment;
- filename=namechanges.patch;
- size=722
-
-ZGlmZiAtLWdpdCBhL2luY2x1ZGUvZ3J1Yi9lbXUvaG9zdGRpc2suaCBiL2luY2x1ZGUvZ3J1Yi9l
-bXUvaG9zdGRpc2suaAppbmRleCBlMDA2ZjBiLi4yZWIwZjBjIDEwMDY0NAotLS0gYS9pbmNsdWRl
-L2dydWIvZW11L2hvc3RkaXNrLmgKKysrIGIvaW5jbHVkZS9ncnViL2VtdS9ob3N0ZGlzay5oCkBA
-IC0xLDQgKzEsNCBAQAotLyogYmlvc2Rpc2suaCAtIGVtdWxhdGUgYmlvc2Rpc2sgKi8KKy8qIGhv
-c3RkaXNrLmggLSBlbXVsYXRlIGJpb3NkaXNrICovCiAvKgogICogIEdSVUIgIC0tICBHUmFuZCBV
-bmlmaWVkIEJvb3Rsb2FkZXIKICAqICBDb3B5cmlnaHQgKEMpIDIwMDIsMjAwNyAgRnJlZSBTb2Z0
-d2FyZSBGb3VuZGF0aW9uLCBJbmMuCmRpZmYgLS1naXQgYS91dGlsL3NldHVwLmMgYi91dGlsL3Nl
-dHVwLmMKaW5kZXggOGFhNWEzOS4uOTAyZTRhOSAxMDA2NDQKLS0tIGEvdXRpbC9zZXR1cC5jCisr
-KyBiL3V0aWwvc2V0dXAuYwpAQCAtMSw0ICsxLDQgQEAKLS8qIGdydWItc2V0dXAuYyAtIG1ha2Ug
-R1JVQiB1c2FibGUgKi8KKy8qIHNldHVwLmMgLSBtYWtlIEdSVUIgdXNhYmxlICovCiAvKgogICog
-IEdSVUIgIC0tICBHUmFuZCBVbmlmaWVkIEJvb3Rsb2FkZXIKICAqICBDb3B5cmlnaHQgKEMpIDE5
-OTksMjAwMCwyMDAxLDIwMDIsMjAwMywyMDA0LDIwMDUsMjAwNiwyMDA3LDIwMDgsMjAwOSwyMDEw
-LDIwMTEgIEZyZWUgU29mdHdhcmUgRm91bmRhdGlvbiwgSW5jLgo=
---=_8b21a8e5071a1a7feb3e127ee25b716f--
 
