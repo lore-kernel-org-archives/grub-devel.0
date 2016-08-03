@@ -1,30 +1,30 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1bUpmO-0003uo-Vs
-	for mharc-grub-devel@gnu.org; Wed, 03 Aug 2016 02:35:49 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:58455)
+	id 1bUpmQ-0003vs-5t
+	for mharc-grub-devel@gnu.org; Wed, 03 Aug 2016 02:35:50 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:58461)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <mchang@suse.com>) id 1bUpmM-0003rc-Iq
+	(envelope-from <mchang@suse.com>) id 1bUpmM-0003rj-Mk
 	for grub-devel@gnu.org; Wed, 03 Aug 2016 02:35:47 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <mchang@suse.com>) id 1bUpmK-0007UN-GW
+	(envelope-from <mchang@suse.com>) id 1bUpmK-0007US-Hn
 	for grub-devel@gnu.org; Wed, 03 Aug 2016 02:35:45 -0400
-Received: from smtp.nue.novell.com ([195.135.221.5]:51695)
+Received: from smtp.nue.novell.com ([195.135.221.5]:36895)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <mchang@suse.com>) id 1bUpmK-0007U8-6K
+	(envelope-from <mchang@suse.com>) id 1bUpmK-0007UB-84
 	for grub-devel@gnu.org; Wed, 03 Aug 2016 02:35:44 -0400
 Received: from nwb-ext-pat.microfocus.com ([10.120.13.103])
 	by smtp.nue.novell.com with ESMTP (TLS encrypted);
 	Wed, 03 Aug 2016 08:35:43 +0200
 Received: from linux-9gqx.suse.de (nwb-a10-snat.microfocus.com [10.120.13.201])
 	by nwb-ext-pat.microfocus.com with ESMTP (NOT encrypted);
-	Wed, 03 Aug 2016 07:35:18 +0100
+	Wed, 03 Aug 2016 07:35:21 +0100
 From: Michael Chang <mchang@suse.com>
 To: Grub devel <grub-devel@gnu.org>
 Cc: Ken Lin <ken.lin@hpe.com>,
 	Michael Chang <mchang@suse.com>
-Subject: [PATCH 4/8] efinet: UEFI IPv6 PXE support
-Date: Wed,  3 Aug 2016 14:34:44 +0800
-Message-Id: <1470206088-16151-5-git-send-email-mchang@suse.com>
+Subject: [PATCH 5/8] grub.texi: Add net_bootp6 doument
+Date: Wed,  3 Aug 2016 14:34:45 +0800
+Message-Id: <1470206088-16151-6-git-send-email-mchang@suse.com>
 X-Mailer: git-send-email 2.6.6
 In-Reply-To: <1470206088-16151-1-git-send-email-mchang@suse.com>
 References: <1470206088-16151-1-git-send-email-mchang@suse.com>
@@ -43,125 +43,49 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Wed, 03 Aug 2016 06:35:47 -0000
 
-When grub2 image is booted from UEFI IPv6 PXE, the DHCPv6 Reply packet is
-cached in firmware buffer which can be obtained by PXE Base Code protocol. The
-network interface can be setup through the parameters in that obtained packet.
+Update grub documentation for net_bootp6 command.
 
 Signed-off-by: Michael Chang <mchang@suse.com>
 Signed-off-by: Ken Lin <ken.lin@hpe.com>
 ---
- grub-core/net/drivers/efi/efinet.c | 24 +++++++++++++----
- include/grub/efi/api.h             | 55 +++++++++++++++++++++++++++++++++++++-
- 2 files changed, 73 insertions(+), 6 deletions(-)
+ docs/grub.texi | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
 
-diff --git a/grub-core/net/drivers/efi/efinet.c b/grub-core/net/drivers/efi/efinet.c
-index 5388f95..fc90415 100644
---- a/grub-core/net/drivers/efi/efinet.c
-+++ b/grub-core/net/drivers/efi/efinet.c
-@@ -378,11 +378,25 @@ grub_efi_net_config_real (grub_efi_handle_t hnd, char **device,
-     if (! pxe)
-       continue;
-     pxe_mode = pxe->mode;
--    grub_net_configure_by_dhcp_ack (card->name, card, 0,
--				    (struct grub_net_bootp_packet *)
--				    &pxe_mode->dhcp_ack,
--				    sizeof (pxe_mode->dhcp_ack),
--				    1, device, path);
-+
-+    if (pxe_mode->using_ipv6)
-+      {
-+	grub_net_configure_by_dhcpv6_reply (card->name, card, 0,
-+					    (struct grub_net_dhcp6_packet *)
-+					    &pxe_mode->dhcp_ack,
-+					    sizeof (pxe_mode->dhcp_ack),
-+					    1, device, path);
-+	if (grub_errno)
-+	  grub_print_error ();
-+      }
-+    else
-+      {
-+	grub_net_configure_by_dhcp_ack (card->name, card, 0,
-+					(struct grub_net_bootp_packet *)
-+					&pxe_mode->dhcp_ack,
-+					sizeof (pxe_mode->dhcp_ack),
-+					1, device, path);
-+      }
-     return;
-   }
- }
-diff --git a/include/grub/efi/api.h b/include/grub/efi/api.h
-index c7c9f0e..92f9b5a 100644
---- a/include/grub/efi/api.h
-+++ b/include/grub/efi/api.h
-@@ -1452,14 +1452,67 @@ typedef struct grub_efi_simple_text_output_interface grub_efi_simple_text_output
+diff --git a/docs/grub.texi b/docs/grub.texi
+index 82f6fa4..60b4aa0 100644
+--- a/docs/grub.texi
++++ b/docs/grub.texi
+@@ -5173,6 +5173,7 @@ See @uref{http://wiki.xen.org/wiki/XSM} for more detail.
+ * net_add_dns::                 Add a DNS server
+ * net_add_route::               Add routing entry
+ * net_bootp::                   Perform a bootp autoconfiguration
++* net_bootp6::                  Perform a DHCPv6 autoconfiguration
+ * net_del_addr::                Remove IP address from interface
+ * net_del_dns::                 Remove a DNS server
+ * net_del_route::               Remove a route entry
+@@ -5254,6 +5255,22 @@ Sets environment variable @samp{net_}@var{<card>}@samp{_dhcp_extensionspath}
  
- typedef grub_uint8_t grub_efi_pxe_packet_t[1472];
+ @end deffn
  
-+typedef struct {
-+  grub_uint8_t addr[4];
-+} grub_efi_pxe_ipv4_address_t;
++@node net_bootp6
++@subsection net_bootp6
 +
-+typedef struct {
-+  grub_uint8_t addr[16];
-+} grub_efi_pxe_ipv6_address_t;
++@deffn Command net_bootp6 [@var{card}]
++Perform configuration of @var{card} using DHCPv6 protocol. If no card name is
++specified, try to configure all existing cards. If configuration was
++successful, interface with name @var{card}@samp{:dhcp6} and configured address
++is added to @var{card}.
 +
-+typedef struct {
-+  grub_uint8_t addr[32];
-+} grub_efi_pxe_mac_address_t;
++@table @samp
++@item 1 (Domain Name Server)
++Adds all servers from option value to the list of servers used during name
++resolution.
++@end table
 +
-+typedef union {
-+    grub_uint32_t addr[4];
-+    grub_efi_pxe_ipv4_address_t v4;
-+    grub_efi_pxe_ipv6_address_t v6;
-+} grub_efi_pxe_ip_address_t;
-+
-+#define GRUB_EFI_PXE_BASE_CODE_MAX_IPCNT 8
-+typedef struct {
-+    grub_uint8_t filters;
-+    grub_uint8_t ip_cnt;
-+    grub_uint16_t reserved;
-+    grub_efi_pxe_ip_address_t ip_list[GRUB_EFI_PXE_BASE_CODE_MAX_IPCNT];
-+} grub_efi_pxe_ip_filter_t;
-+
-+typedef struct {
-+    grub_efi_pxe_ip_address_t ip_addr;
-+    grub_efi_pxe_mac_address_t mac_addr;
-+} grub_efi_pxe_arp_entry_t;
-+
-+typedef struct {
-+    grub_efi_pxe_ip_address_t ip_addr;
-+    grub_efi_pxe_ip_address_t subnet_mask;
-+    grub_efi_pxe_ip_address_t gw_addr;
-+} grub_efi_pxe_route_entry_t;
-+
-+
-+#define GRUB_EFI_PXE_BASE_CODE_MAX_ARP_ENTRIES 8
-+#define GRUB_EFI_PXE_BASE_CODE_MAX_ROUTE_ENTRIES 8
-+
- typedef struct grub_efi_pxe_mode
- {
--  grub_uint8_t unused[52];
-+  grub_uint8_t started;
-+  grub_uint8_t ipv6_available;
-+  grub_uint8_t ipv6_supported;
-+  grub_uint8_t using_ipv6;
-+  grub_uint8_t unused[16];
-+  grub_efi_pxe_ip_address_t station_ip;
-+  grub_efi_pxe_ip_address_t subnet_mask;
-   grub_efi_pxe_packet_t dhcp_discover;
-   grub_efi_pxe_packet_t dhcp_ack;
-   grub_efi_pxe_packet_t proxy_offer;
-   grub_efi_pxe_packet_t pxe_discover;
-   grub_efi_pxe_packet_t pxe_reply;
-+  grub_efi_pxe_packet_t pxe_bis_reply;
-+  grub_efi_pxe_ip_filter_t ip_filter;
-+  grub_uint32_t arp_cache_entries;
-+  grub_efi_pxe_arp_entry_t arp_cache[GRUB_EFI_PXE_BASE_CODE_MAX_ARP_ENTRIES];
-+  grub_uint32_t route_table_entries;
-+  grub_efi_pxe_route_entry_t route_table[GRUB_EFI_PXE_BASE_CODE_MAX_ROUTE_ENTRIES];
- } grub_efi_pxe_mode_t;
++@end deffn
  
- typedef struct grub_efi_pxe
+ @node net_del_addr
+ @subsection net_del_addr
 -- 
 2.6.6
 
