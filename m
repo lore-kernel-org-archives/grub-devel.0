@@ -1,35 +1,57 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1bUpmX-00040l-72
-	for mharc-grub-devel@gnu.org; Wed, 03 Aug 2016 02:35:57 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:58495)
+	id 1bUrN2-0002ro-1y
+	for mharc-grub-devel@gnu.org; Wed, 03 Aug 2016 04:17:44 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:52978)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <mchang@suse.com>) id 1bUpmP-0003tc-1U
-	for grub-devel@gnu.org; Wed, 03 Aug 2016 02:35:55 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1bUrMy-0002pR-K0
+	for grub-devel@gnu.org; Wed, 03 Aug 2016 04:17:42 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <mchang@suse.com>) id 1bUpmK-0007UY-Iv
-	for grub-devel@gnu.org; Wed, 03 Aug 2016 02:35:48 -0400
-Received: from smtp.nue.novell.com ([195.135.221.5]:55874)
+	(envelope-from <arvidjaar@gmail.com>) id 1bUrMv-0004NN-Sb
+	for grub-devel@gnu.org; Wed, 03 Aug 2016 04:17:39 -0400
+Received: from mail-qk0-x242.google.com ([2607:f8b0:400d:c09::242]:34804)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <mchang@suse.com>) id 1bUpmK-0007U6-4A
-	for grub-devel@gnu.org; Wed, 03 Aug 2016 02:35:44 -0400
-Received: from nwb-ext-pat.microfocus.com ([10.120.13.103])
-	by smtp.nue.novell.com with ESMTP (TLS encrypted);
-	Wed, 03 Aug 2016 08:35:42 +0200
-Received: from linux-9gqx.suse.de (nwb-a10-snat.microfocus.com [10.120.13.201])
-	by nwb-ext-pat.microfocus.com with ESMTP (NOT encrypted);
-	Wed, 03 Aug 2016 07:35:15 +0100
-From: Michael Chang <mchang@suse.com>
-To: Grub devel <grub-devel@gnu.org>
-Cc: Ken Lin <ken.lin@hpe.com>,
-	Michael Chang <mchang@suse.com>
-Subject: [PATCH 3/8] bootp: New net_bootp6 command
-Date: Wed,  3 Aug 2016 14:34:43 +0800
-Message-Id: <1470206088-16151-4-git-send-email-mchang@suse.com>
-X-Mailer: git-send-email 2.6.6
-In-Reply-To: <1470206088-16151-1-git-send-email-mchang@suse.com>
+	(envelope-from <arvidjaar@gmail.com>) id 1bUrMv-0004NF-Mb
+	for grub-devel@gnu.org; Wed, 03 Aug 2016 04:17:37 -0400
+Received: by mail-qk0-x242.google.com with SMTP id s186so9767087qkb.1
+	for <grub-devel@gnu.org>; Wed, 03 Aug 2016 01:17:36 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=mime-version:in-reply-to:references:from:date:message-id:subject:to
+	:cc; bh=03b5yHMxITChHWJip0/EcS7/1rkUD0EN8a1ilhr8ivY=;
+	b=jdCr2Pi7k6FAffhLxlg5eq34i/RYDOKyNLCzYu7/x6hmJrw4/E0xNk9llSxIXwc25a
+	Cffb2peTKy1s2+S/Wr84nnLD4U6/uN24eECcmAsM9dBiVU+gC9PWl/23Fq4wtYDlcsQo
+	hQP6PWsdPZipg6M6qoThKaTnnZyQNPGbyjJw6yzDfqVvSX0bSTTDOpVIoSWbgrRhHaBU
+	p9RPiza1gGUsCTrAztBDciBsVaTEdhNzdZQepcLSu/THxNLoopySDyIcSGyzewILs1nH
+	ZFEKtVuQBiqju2QBn6LNK4IbFTHks5d+8d53YsECt3pAtXWyWfQ20aXEpuO67ovd4E6K
+	EBRA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20130820;
+	h=x-gm-message-state:mime-version:in-reply-to:references:from:date
+	:message-id:subject:to:cc;
+	bh=03b5yHMxITChHWJip0/EcS7/1rkUD0EN8a1ilhr8ivY=;
+	b=ekiWyEu52ncQ/eondV9A4qLy+//AE6HBG/RRY0HR7LKRv56yZEfJwlr07WBKTKoMgt
+	P73aKh7/kHSnrY5qnDxwqaNqYbqs8zcm1OOOoWJTy8vFoY0qEHRm1pwRFmRYjDZF63JF
+	0H7LRX12U0T24AMmae2f7i3OMlaz9GmzPCN6XeFSwHN8pydhyv1CCFrNRTuTK0Xv+0zs
+	0TSkX837h8dpYD+ylEeV66zF1B9i68eOJY0MQA+DXNoK+keo93n1irUrjaeZox02Zg8u
+	B+k2UJJfZ/plWjA5rpJuTZIeNocR9+NzxJW9lZGCb+Gldu3pJ4qFtFyLr9JHY6TWCbVP
+	L9jA==
+X-Gm-Message-State: AEkooutFUZPcdr3+cNBV8rQC1uNmM5Rj3dkdJawTO/3ZrbfmA5K11Dnr2j4ZQgIL1sEEtDb5/YafE5AjR9599g==
+X-Received: by 10.55.129.71 with SMTP id c68mr82174628qkd.174.1470212255814;
+	Wed, 03 Aug 2016 01:17:35 -0700 (PDT)
+MIME-Version: 1.0
+Received: by 10.200.49.65 with HTTP; Wed, 3 Aug 2016 01:17:35 -0700 (PDT)
+In-Reply-To: <1470206088-16151-3-git-send-email-mchang@suse.com>
 References: <1470206088-16151-1-git-send-email-mchang@suse.com>
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
-X-Received-From: 195.135.221.5
+	<1470206088-16151-3-git-send-email-mchang@suse.com>
+From: Andrei Borzenkov <arvidjaar@gmail.com>
+Date: Wed, 3 Aug 2016 11:17:35 +0300
+Message-ID: <CAA91j0UyfpLANSA9SzSZUst9Dd0QyY2cRhjjOz=aGb1+uKreJQ@mail.gmail.com>
+Subject: Re: [PATCH 2/8] net: read bracketed ipv6 addrs and port numbers
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Cc: Ken Lin <ken.lin@hpe.com>, Michael Chang <mchang@suse.com>,
+	aaronmiller@fb.com
+Content-Type: text/plain; charset=UTF-8
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 2607:f8b0:400d:c09::242
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -41,1119 +63,298 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 03 Aug 2016 06:35:55 -0000
+X-List-Received-Date: Wed, 03 Aug 2016 08:17:42 -0000
 
-Implement new net_bootp6 command for IPv6 network auto configuration via the
-DHCPv6 protocol (RFC3315).
+On Wed, Aug 3, 2016 at 9:34 AM, Michael Chang <mchang@suse.com> wrote:
+> From: Aaron Miller <aaronmiller@fb.com>
+>
+> Allow specifying port numbers for http and tftp paths, and allow ipv6 addresses
+> to be recognized with brackets around them, which is required to specify a port
+> number
+> ---
+>  grub-core/net/http.c | 21 ++++++++++---
+>  grub-core/net/net.c  | 86 +++++++++++++++++++++++++++++++++++++++++++++++++---
+>  grub-core/net/tftp.c |  6 +++-
+>  include/grub/net.h   |  1 +
+>  4 files changed, 104 insertions(+), 10 deletions(-)
+>
+> diff --git a/grub-core/net/http.c b/grub-core/net/http.c
+> index 5aa4ad3..f182d7b 100644
+> --- a/grub-core/net/http.c
+> +++ b/grub-core/net/http.c
+> @@ -312,12 +312,14 @@ http_establish (struct grub_file *file, grub_off_t offset, int initial)
+>    int i;
+>    struct grub_net_buff *nb;
+>    grub_err_t err;
+> +  char* server = file->device->net->server;
+> +  int port = file->device->net->port;
+>
+>    nb = grub_netbuff_alloc (GRUB_NET_TCP_RESERVE_SIZE
+>                            + sizeof ("GET ") - 1
+>                            + grub_strlen (data->filename)
+>                            + sizeof (" HTTP/1.1\r\nHost: ") - 1
+> -                          + grub_strlen (file->device->net->server)
+> +                          + grub_strlen (server) + sizeof (":XXXXXXXXXX")
 
-Signed-off-by: Michael Chang <mchang@suse.com>
-Signed-off-by: Ken Lin <ken.lin@hpe.com>
----
- grub-core/net/bootp.c | 908 +++++++++++++++++++++++++++++++++++++++++++++++++-
- grub-core/net/ip.c    |  39 +++
- include/grub/net.h    |  72 ++++
- 3 files changed, 1018 insertions(+), 1 deletion(-)
+I just wonder why so many X's; port is 16 bit so 5 digits at most + zero byte.
 
-diff --git a/grub-core/net/bootp.c b/grub-core/net/bootp.c
-index 189551a..81173b4 100644
---- a/grub-core/net/bootp.c
-+++ b/grub-core/net/bootp.c
-@@ -24,6 +24,98 @@
- #include <grub/net/netbuff.h>
- #include <grub/net/udp.h>
- #include <grub/datetime.h>
-+#include <grub/time.h>
-+#include <grub/list.h>
-+
-+static int
-+dissect_url (const char *url, char **proto, char **host, char **path)
-+{
-+  const char *p, *ps;
-+  grub_size_t l;
-+
-+  *proto = *host = *path = NULL;
-+  ps = p = url;
-+
-+  while ((p = grub_strchr (p, ':')))
-+    {
-+      if (grub_strlen (p) < sizeof ("://") - 1)
-+	break;
-+      if (grub_memcmp (p, "://", sizeof ("://") - 1) == 0)
-+	{
-+	  l = p - ps;
-+	  *proto = grub_malloc (l + 1);
-+	  if (!*proto)
-+	    {
-+	      grub_print_error ();
-+	      return 0;
-+	    }
-+
-+	  grub_memcpy (*proto, ps, l);
-+	  (*proto)[l] = '\0';
-+	  p +=  sizeof ("://") - 1;
-+	  break;
-+	}
-+      ++p;
-+    }
-+
-+  if (!*proto)
-+    {
-+      grub_dprintf ("bootp", "url: %s is not valid, protocol not found\n", url);
-+      return 0;
-+    }
-+
-+  ps = p;
-+  p = grub_strchr (p, '/');
-+
-+  if (!p)
-+    {
-+      grub_dprintf ("bootp", "url: %s is not valid, host/path not found\n", url);
-+      grub_free (*proto);
-+      *proto = NULL;
-+      return 0;
-+    }
-+
-+  l = p - ps;
-+
-+  if (l > 2 && ps[0] == '[' && ps[l - 1] == ']')
-+    {
-+      *host = grub_malloc (l - 1);
-+      if (!*host)
-+	{
-+	  grub_print_error ();
-+	  grub_free (*proto);
-+	  *proto = NULL;
-+	  return 0;
-+	}
-+      grub_memcpy (*host, ps + 1, l - 2);
-+      (*host)[l - 2] = 0;
-+    }
-+  else
-+    {
-+      *host = grub_malloc (l + 1);
-+      if (!*host)
-+	{
-+	  grub_print_error ();
-+	  grub_free (*proto);
-+	  *proto = NULL;
-+	  return 0;
-+	}
-+      grub_memcpy (*host, ps, l);
-+      (*host)[l] = 0;
-+    }
-+
-+  *path = grub_strdup (p);
-+  if (!*path)
-+    {
-+      grub_print_error ();
-+      grub_free (*host);
-+      grub_free (*proto);
-+      *host = NULL;
-+      *proto = NULL;
-+      return 0;
-+    }
-+  return 1;
-+}
- 
- static void
- parse_dhcp_vendor (const char *name, const void *vend, int limit, int *mask)
-@@ -266,6 +358,578 @@ grub_net_configure_by_dhcp_ack (const char *name,
-   return inter;
- }
- 
-+/* The default netbuff size for sending DHCPv6 packets which should be
-+   large enough to hold the information */
-+#define GRUB_DHCP6_DEFAULT_NETBUFF_ALLOC_SIZE 512
-+
-+struct grub_dhcp6_options
-+{
-+  grub_uint8_t *client_duid;
-+  grub_uint16_t client_duid_len;
-+  grub_uint8_t *server_duid;
-+  grub_uint16_t server_duid_len;
-+  grub_uint32_t iaid;
-+  grub_uint32_t t1;
-+  grub_uint32_t t2;
-+  grub_net_network_level_address_t *ia_addr;
-+  grub_uint32_t preferred_lifetime;
-+  grub_uint32_t valid_lifetime;
-+  grub_net_network_level_address_t *dns_server_addrs;
-+  grub_uint16_t num_dns_server;
-+  char *boot_file_proto;
-+  char *boot_file_server_ip;
-+  char *boot_file_path;
-+};
-+
-+typedef struct grub_dhcp6_options *grub_dhcp6_options_t;
-+
-+struct grub_dhcp6_session
-+{
-+  struct grub_dhcp6_session *next;
-+  struct grub_dhcp6_session **prev;
-+  grub_uint32_t iaid;
-+  grub_uint32_t transaction_id:24;
-+  grub_uint64_t start_time;
-+  struct grub_net_dhcp6_option_duid_ll duid;
-+  struct grub_net_network_level_interface *iface;
-+
-+  /* The associated dhcpv6 options */
-+  grub_dhcp6_options_t adv;
-+  grub_dhcp6_options_t reply;
-+};
-+
-+typedef struct grub_dhcp6_session *grub_dhcp6_session_t;
-+
-+typedef void (*dhcp6_option_hook_fn) (const struct grub_net_dhcp6_option *opt, void *data);
-+
-+static void
-+foreach_dhcp6_option (const struct grub_net_dhcp6_option *opt, grub_size_t size,
-+		      dhcp6_option_hook_fn hook, void *hook_data);
-+
-+static void
-+parse_dhcp6_iaaddr (const struct grub_net_dhcp6_option *opt, void *data)
-+{
-+  grub_dhcp6_options_t dhcp6 = (grub_dhcp6_options_t )data;
-+
-+  grub_uint16_t code = grub_be_to_cpu16 (opt->code);
-+  grub_uint16_t len = grub_be_to_cpu16 (opt->len);
-+
-+  if (code == GRUB_NET_DHCP6_OPTION_IAADDR)
-+    {
-+      const struct grub_net_dhcp6_option_iaaddr *iaaddr;
-+      iaaddr = (const struct grub_net_dhcp6_option_iaaddr *)opt->data;
-+
-+      if (len < sizeof (*iaaddr))
-+	{
-+	  grub_dprintf ("bootp", "DHCPv6: code %u with insufficient length %u\n", code, len);
-+	  return;
-+	}
-+      if (!dhcp6->ia_addr)
-+	{
-+	  dhcp6->ia_addr = grub_malloc (sizeof(*dhcp6->ia_addr));
-+	  dhcp6->ia_addr->type = GRUB_NET_NETWORK_LEVEL_PROTOCOL_IPV6;
-+	  dhcp6->ia_addr->ipv6[0] = grub_get_unaligned64 (iaaddr->addr);
-+	  dhcp6->ia_addr->ipv6[1] = grub_get_unaligned64 (iaaddr->addr + 8);
-+	  dhcp6->preferred_lifetime = grub_be_to_cpu32 (iaaddr->preferred_lifetime);
-+	  dhcp6->valid_lifetime = grub_be_to_cpu32 (iaaddr->valid_lifetime);
-+	}
-+    }
-+}
-+
-+static void
-+parse_dhcp6_option (const struct grub_net_dhcp6_option *opt, void *data)
-+{
-+  grub_dhcp6_options_t dhcp6 = (grub_dhcp6_options_t)data;
-+  grub_uint16_t code = grub_be_to_cpu16 (opt->code);
-+  grub_uint16_t len = grub_be_to_cpu16 (opt->len);
-+
-+  switch (code)
-+    {
-+      case GRUB_NET_DHCP6_OPTION_CLIENTID:
-+
-+	if (dhcp6->client_duid || !len)
-+	  {
-+	    grub_dprintf ("bootp", "Skipped DHCPv6 CLIENTID with length %u\n", len);
-+	    break;
-+	  }
-+	dhcp6->client_duid = grub_malloc (len);
-+	grub_memcpy (dhcp6->client_duid, opt->data, len);
-+	dhcp6->client_duid_len = len;
-+	break;
-+
-+      case GRUB_NET_DHCP6_OPTION_SERVERID:
-+
-+	if (dhcp6->server_duid || !len)
-+	  {
-+	    grub_dprintf ("bootp", "Skipped DHCPv6 SERVERID with length %u\n", len);
-+	    break;
-+	  }
-+	dhcp6->server_duid = grub_malloc (len);
-+	grub_memcpy (dhcp6->server_duid, opt->data, len);
-+	dhcp6->server_duid_len = len;
-+	break;
-+
-+      case GRUB_NET_DHCP6_OPTION_IA_NA:
-+	{
-+	  const struct grub_net_dhcp6_option_iana *ia_na;
-+	  grub_uint16_t data_len;
-+
-+	  if (dhcp6->iaid || len < sizeof (*ia_na))
-+	    {
-+	      grub_dprintf ("bootp", "Skipped DHCPv6 IA_NA with length %u\n", len);
-+	      break;
-+	    }
-+	  ia_na = (const struct grub_net_dhcp6_option_iana *)opt->data;
-+	  dhcp6->iaid = grub_be_to_cpu32 (ia_na->iaid);
-+	  dhcp6->t1 = grub_be_to_cpu32 (ia_na->t1);
-+	  dhcp6->t2 = grub_be_to_cpu32 (ia_na->t2);
-+
-+	  data_len = len - sizeof (*ia_na);
-+	  if (data_len)
-+	    foreach_dhcp6_option ((const struct grub_net_dhcp6_option *)ia_na->data, data_len, parse_dhcp6_iaaddr, dhcp6);
-+	}
-+	break;
-+
-+      case GRUB_NET_DHCP6_OPTION_DNS_SERVERS:
-+	{
-+	  const grub_uint8_t *po;
-+	  grub_uint16_t ln;
-+	  grub_net_network_level_address_t *la;
-+
-+	  if (!len || len & 0xf)
-+	    {
-+	      grub_dprintf ("bootp", "Skip invalid length DHCPv6 DNS_SERVERS \n");
-+	      break;
-+	    }
-+	  dhcp6->num_dns_server = ln = len >> 4;
-+	  dhcp6->dns_server_addrs = la = grub_zalloc (ln * sizeof (*la));
-+
-+	  for (po = opt->data; ln > 0; po += 0x10, la++, ln--)
-+	    {
-+	      la->type = GRUB_NET_NETWORK_LEVEL_PROTOCOL_IPV6;
-+	      la->ipv6[0] = grub_get_unaligned64 (po);
-+	      la->ipv6[1] = grub_get_unaligned64 (po + 8);
-+	      la->option = DNS_OPTION_PREFER_IPV6;
-+	    }
-+	}
-+	break;
-+
-+      case GRUB_NET_DHCP6_OPTION_BOOTFILE_URL:
-+	dissect_url ((const char *)opt->data,
-+		      &dhcp6->boot_file_proto,
-+		      &dhcp6->boot_file_server_ip,
-+		      &dhcp6->boot_file_path);
-+	break;
-+
-+      default:
-+	break;
-+    }
-+}
-+
-+static void
-+foreach_dhcp6_option (const struct grub_net_dhcp6_option *opt, grub_size_t size, dhcp6_option_hook_fn hook, void *hook_data)
-+{
-+  while (size)
-+    {
-+      grub_uint16_t code, len;
-+
-+      if (size < sizeof (*opt))
-+	{
-+	  grub_dprintf ("bootp", "DHCPv6: Options stopped with remaining size %" PRIxGRUB_SIZE "\n", size);
-+	  break;
-+	}
-+      size -= sizeof (*opt);
-+      len = grub_be_to_cpu16 (opt->len);
-+      code = grub_be_to_cpu16 (opt->code);
-+      if (size < len)
-+	{
-+	  grub_dprintf ("bootp", "DHCPv6: Options stopped at out of bound length %u for option %u\n", len, code);
-+	  break;
-+	}
-+      if (!len)
-+	{
-+	  grub_dprintf ("bootp", "DHCPv6: Options stopped at zero length option %u\n", code);
-+	  break;
-+	}
-+      else
-+	{
-+	  if (hook)
-+	    hook (opt, hook_data);
-+	  size -= len;
-+	  opt = (const struct grub_net_dhcp6_option *)((grub_uint8_t *)opt + len + sizeof (*opt));
-+	}
-+    }
-+}
-+
-+static grub_dhcp6_options_t
-+grub_dhcp6_options_get (const struct grub_net_dhcp6_packet *v6h,
-+			grub_size_t size)
-+{
-+  grub_dhcp6_options_t options;
-+
-+  if (size < sizeof (*v6h))
-+    {
-+      grub_error (GRUB_ERR_OUT_OF_RANGE, N_("DHCPv6 packet size too small"));
-+      return NULL;
-+    }
-+
-+  options = grub_zalloc (sizeof(*options));
-+  if (!options)
-+    return NULL;
-+
-+  foreach_dhcp6_option ((const struct grub_net_dhcp6_option *)v6h->dhcp_options,
-+		       size - sizeof (*v6h), parse_dhcp6_option, options);
-+
-+  return options;
-+}
-+
-+static void
-+grub_dhcp6_options_free (grub_dhcp6_options_t options)
-+{
-+  if (options->client_duid)
-+    grub_free (options->client_duid);
-+  if (options->server_duid)
-+    grub_free (options->server_duid);
-+  if (options->ia_addr)
-+    grub_free (options->ia_addr);
-+  if (options->dns_server_addrs)
-+    grub_free (options->dns_server_addrs);
-+  if (options->boot_file_proto)
-+    grub_free (options->boot_file_proto);
-+  if (options->boot_file_server_ip)
-+    grub_free (options->boot_file_server_ip);
-+  if (options->boot_file_path)
-+    grub_free (options->boot_file_path);
-+
-+  grub_free (options);
-+}
-+
-+static grub_dhcp6_session_t grub_dhcp6_sessions;
-+#define FOR_DHCP6_SESSIONS(var) FOR_LIST_ELEMENTS (var, grub_dhcp6_sessions)
-+
-+static void
-+grub_net_configure_by_dhcp6_info (const char *name,
-+	  struct grub_net_card *card,
-+	  grub_dhcp6_options_t dhcp6,
-+	  int is_def,
-+	  int flags,
-+	  struct grub_net_network_level_interface **ret_inf)
-+{
-+  grub_net_network_level_netaddress_t netaddr;
-+  struct grub_net_network_level_interface *inf;
-+
-+  if (dhcp6->ia_addr)
-+    {
-+      inf = grub_net_add_addr (name, card, dhcp6->ia_addr, &card->default_address, flags);
-+
-+      netaddr.type = GRUB_NET_NETWORK_LEVEL_PROTOCOL_IPV6;
-+      netaddr.ipv6.base[0] = dhcp6->ia_addr->ipv6[0];
-+      netaddr.ipv6.base[1] = 0;
-+      netaddr.ipv6.masksize = 64;
-+      grub_net_add_route (name, netaddr, inf);
-+
-+      if (ret_inf)
-+	*ret_inf = inf;
-+    }
-+
-+  if (dhcp6->dns_server_addrs)
-+    {
-+      grub_uint16_t i;
-+
-+      for (i = 0; i < dhcp6->num_dns_server; ++i)
-+	grub_net_add_dns_server (dhcp6->dns_server_addrs + i);
-+    }
-+
-+  if (dhcp6->boot_file_path)
-+    grub_env_set_net_property (name, "boot_file", dhcp6->boot_file_path,
-+			  grub_strlen (dhcp6->boot_file_path));
-+
-+  if (is_def && dhcp6->boot_file_server_ip)
-+    {
-+      grub_net_default_server = grub_strdup (dhcp6->boot_file_server_ip);
-+      grub_env_set ("net_default_interface", name);
-+      grub_env_export ("net_default_interface");
-+    }
-+}
-+
-+static void
-+grub_dhcp6_session_add (struct grub_net_network_level_interface *iface,
-+			grub_uint32_t iaid)
-+{
-+  grub_dhcp6_session_t se;
-+  struct grub_datetime date;
-+  grub_err_t err;
-+  grub_int32_t t = 0;
-+
-+  se = grub_malloc (sizeof (*se));
-+
-+  err = grub_get_datetime (&date);
-+  if (err || !grub_datetime2unixtime (&date, &t))
-+    {
-+      grub_errno = GRUB_ERR_NONE;
-+      t = 0;
-+    }
-+
-+  se->iface = iface;
-+  se->iaid = iaid;
-+  se->transaction_id = t;
-+  se->start_time = grub_get_time_ms ();
-+  se->duid.type = grub_cpu_to_be16_compile_time (3) ;
-+  se->duid.hw_type = grub_cpu_to_be16_compile_time (1);
-+  grub_memcpy (&se->duid.hwaddr, &iface->hwaddress.mac, sizeof (se->duid.hwaddr));
-+  se->adv = NULL;
-+  se->reply = NULL;
-+  grub_list_push (GRUB_AS_LIST_P (&grub_dhcp6_sessions), GRUB_AS_LIST (se));
-+}
-+
-+static void
-+grub_dhcp6_session_remove (grub_dhcp6_session_t se)
-+{
-+  grub_list_remove (GRUB_AS_LIST (se));
-+  if (se->adv)
-+    grub_dhcp6_options_free (se->adv);
-+  if (se->reply)
-+    grub_dhcp6_options_free (se->reply);
-+  grub_free (se);
-+}
-+
-+static void
-+grub_dhcp6_session_remove_all (void)
-+{
-+  grub_dhcp6_session_t se;
-+
-+  FOR_DHCP6_SESSIONS (se)
-+    {
-+      grub_dhcp6_session_remove (se);
-+      se = grub_dhcp6_sessions;
-+    }
-+}
-+
-+static grub_err_t
-+grub_dhcp6_session_configure_network (grub_dhcp6_session_t se)
-+{
-+  char *name;
-+
-+  name = grub_xasprintf ("%s:dhcp6", se->iface->card->name);
-+  if (!name)
-+    return grub_errno;
-+
-+  grub_net_configure_by_dhcp6_info (name, se->iface->card, se->reply, 1, 0, 0);
-+  grub_free (name);
-+
-+  return GRUB_ERR_NONE;
-+}
-+
-+static grub_err_t
-+grub_dhcp6_session_send_request (grub_dhcp6_session_t se)
-+{
-+  struct grub_net_buff *nb;
-+  struct grub_net_dhcp6_option *opt;
-+  struct grub_net_dhcp6_packet *v6h;
-+  struct grub_net_dhcp6_option_iana *ia_na;
-+  struct grub_net_dhcp6_option_iaaddr *iaaddr;
-+  struct udphdr *udph;
-+  grub_net_network_level_address_t multicast;
-+  grub_net_link_level_address_t ll_multicast;
-+  grub_uint64_t elapsed;
-+  struct grub_net_network_level_interface *inf = se->iface;
-+  grub_dhcp6_options_t dhcp6 = se->adv;
-+  grub_err_t err = GRUB_ERR_NONE;
-+
-+  multicast.type = GRUB_NET_NETWORK_LEVEL_PROTOCOL_IPV6;
-+  multicast.ipv6[0] = grub_cpu_to_be64_compile_time (0xff02ULL << 48);
-+  multicast.ipv6[1] = grub_cpu_to_be64_compile_time (0x10002ULL);
-+
-+  err = grub_net_link_layer_resolve (inf, &multicast, &ll_multicast);
-+  if (err)
-+    return err;
-+
-+  nb = grub_netbuff_alloc (GRUB_DHCP6_DEFAULT_NETBUFF_ALLOC_SIZE);
-+
-+  if (!nb)
-+    return grub_errno;
-+
-+  err = grub_netbuff_reserve (nb, GRUB_DHCP6_DEFAULT_NETBUFF_ALLOC_SIZE);
-+  if (err)
-+    {
-+      grub_netbuff_free (nb);
-+      return err;
-+    }
-+
-+  err = grub_netbuff_push (nb, dhcp6->client_duid_len + sizeof (*opt));
-+  if (err)
-+    {
-+      grub_netbuff_free (nb);
-+      return err;
-+    }
-+  opt = (struct grub_net_dhcp6_option *)nb->data;
-+  opt->code = grub_cpu_to_be16_compile_time (GRUB_NET_DHCP6_OPTION_CLIENTID);
-+  opt->len = grub_cpu_to_be16 (dhcp6->client_duid_len);
-+  grub_memcpy (opt->data, dhcp6->client_duid , dhcp6->client_duid_len);
-+
-+  err = grub_netbuff_push (nb, dhcp6->server_duid_len + sizeof (*opt));
-+  if (err)
-+    {
-+      grub_netbuff_free (nb);
-+      return err;
-+    }
-+  opt = (struct grub_net_dhcp6_option *)nb->data;
-+  opt->code = grub_cpu_to_be16_compile_time (GRUB_NET_DHCP6_OPTION_SERVERID);
-+  opt->len = grub_cpu_to_be16 (dhcp6->server_duid_len);
-+  grub_memcpy (opt->data, dhcp6->server_duid , dhcp6->server_duid_len);
-+
-+  err = grub_netbuff_push (nb, sizeof (*ia_na) + sizeof (*opt));
-+  if (err)
-+    {
-+      grub_netbuff_free (nb);
-+      return err;
-+    }
-+
-+  if (dhcp6->ia_addr)
-+    {
-+      err = grub_netbuff_push (nb, sizeof(*iaaddr) + sizeof (*opt));
-+      if (err)
-+	{
-+	  grub_netbuff_free (nb);
-+	  return err;
-+	}
-+    }
-+  opt = (struct grub_net_dhcp6_option *)nb->data;
-+  opt->code = grub_cpu_to_be16_compile_time (GRUB_NET_DHCP6_OPTION_IA_NA);
-+  opt->len = grub_cpu_to_be16 (sizeof (*ia_na));
-+  if (dhcp6->ia_addr)
-+    opt->len += grub_cpu_to_be16 (sizeof(*iaaddr) + sizeof (*opt));
-+
-+  ia_na = (struct grub_net_dhcp6_option_iana *)opt->data;
-+  ia_na->iaid = grub_cpu_to_be32 (dhcp6->iaid);
-+
-+  ia_na->t1 = grub_cpu_to_be32 (dhcp6->t1);
-+  ia_na->t2 = grub_cpu_to_be32 (dhcp6->t2);
-+
-+  if (dhcp6->ia_addr)
-+    {
-+      opt = (struct grub_net_dhcp6_option *)ia_na->data;
-+      opt->code = grub_cpu_to_be16_compile_time (GRUB_NET_DHCP6_OPTION_IAADDR);
-+      opt->len = grub_cpu_to_be16 (sizeof (*iaaddr));
-+      iaaddr = (struct grub_net_dhcp6_option_iaaddr *)opt->data;
-+      grub_set_unaligned64 (iaaddr->addr, dhcp6->ia_addr->ipv6[0]);
-+      grub_set_unaligned64 (iaaddr->addr + 8, dhcp6->ia_addr->ipv6[1]);
-+
-+      iaaddr->preferred_lifetime = grub_cpu_to_be32 (dhcp6->preferred_lifetime);
-+      iaaddr->valid_lifetime = grub_cpu_to_be32 (dhcp6->valid_lifetime);
-+    }
-+
-+  err = grub_netbuff_push (nb, sizeof (*opt) + 2 * sizeof (grub_uint16_t));
-+  if (err)
-+    {
-+      grub_netbuff_free (nb);
-+      return err;
-+    }
-+
-+  opt = (struct grub_net_dhcp6_option*) nb->data;
-+  opt->code = grub_cpu_to_be16_compile_time (GRUB_NET_DHCP6_OPTION_ORO);
-+  opt->len = grub_cpu_to_be16_compile_time (2 * sizeof (grub_uint16_t));
-+  grub_set_unaligned16 (opt->data, grub_cpu_to_be16_compile_time (GRUB_NET_DHCP6_OPTION_BOOTFILE_URL));
-+  grub_set_unaligned16 (opt->data + 2, grub_cpu_to_be16_compile_time (GRUB_NET_DHCP6_OPTION_DNS_SERVERS));
-+
-+  err = grub_netbuff_push (nb, sizeof (*opt) + sizeof (grub_uint16_t));
-+  if (err)
-+    {
-+      grub_netbuff_free (nb);
-+      return err;
-+    }
-+  opt = (struct grub_net_dhcp6_option*) nb->data;
-+  opt->code = grub_cpu_to_be16_compile_time (GRUB_NET_DHCP6_OPTION_ELAPSED_TIME);
-+  opt->len = grub_cpu_to_be16_compile_time (sizeof (grub_uint16_t));
-+
-+  /* the time is expressed in hundredths of a second */
-+  elapsed = grub_divmod64 (grub_get_time_ms () - se->start_time, 10, 0);
-+
-+  if (elapsed > 0xffff)
-+    elapsed = 0xffff;
-+
-+  grub_set_unaligned16 (opt->data,  grub_cpu_to_be16 ((grub_uint16_t)elapsed));
-+
-+  err = grub_netbuff_push (nb, sizeof (*v6h));
-+  if (err)
-+    {
-+      grub_netbuff_free (nb);
-+      return err;
-+    }
-+
-+  v6h = (struct grub_net_dhcp6_packet *) nb->data;
-+  v6h->message_type = GRUB_NET_DHCP6_REQUEST;
-+  v6h->transaction_id = se->transaction_id;
-+
-+  err = grub_netbuff_push (nb, sizeof (*udph));
-+  if (err)
-+    {
-+      grub_netbuff_free (nb);
-+      return err;
-+    }
-+
-+  udph = (struct udphdr *) nb->data;
-+  udph->src = grub_cpu_to_be16_compile_time (DHCP6_CLIENT_PORT);
-+  udph->dst = grub_cpu_to_be16_compile_time (DHCP6_SERVER_PORT);
-+  udph->chksum = 0;
-+  udph->len = grub_cpu_to_be16 (nb->tail - nb->data);
-+
-+  udph->chksum = grub_net_ip_transport_checksum (nb, GRUB_NET_IP_UDP,
-+						 &inf->address,
-+						 &multicast);
-+  err = grub_net_send_ip_packet (inf, &multicast, &ll_multicast, nb,
-+				 GRUB_NET_IP_UDP);
-+
-+  grub_netbuff_free (nb);
-+
-+  return err;
-+}
-+
-+struct grub_net_network_level_interface *
-+grub_net_configure_by_dhcpv6_reply (const char *name,
-+	struct grub_net_card *card,
-+	grub_net_interface_flags_t flags,
-+	const struct grub_net_dhcp6_packet *v6h,
-+	grub_size_t size,
-+	int is_def,
-+	char **device, char **path)
-+{
-+  struct grub_net_network_level_interface *inf;
-+  grub_dhcp6_options_t dhcp6;
-+
-+  dhcp6 = grub_dhcp6_options_get (v6h, size);
-+  if (!dhcp6)
-+    {
-+      grub_print_error ();
-+      return NULL;
-+    }
-+
-+  grub_net_configure_by_dhcp6_info (name, card, dhcp6, is_def, flags, &inf);
-+
-+  if (device && dhcp6->boot_file_proto && dhcp6->boot_file_server_ip)
-+    {
-+      *device = grub_xasprintf ("%s,%s", dhcp6->boot_file_proto, dhcp6->boot_file_server_ip);
-+      grub_print_error ();
-+    }
-+  if (path && dhcp6->boot_file_path)
-+    {
-+      *path = grub_strdup (dhcp6->boot_file_path);
-+      grub_print_error ();
-+      if (*path)
-+	{
-+	  char *slash;
-+	  slash = grub_strrchr (*path, '/');
-+	  if (slash)
-+	    *slash = 0;
-+	  else
-+	    **path = 0;
-+	}
-+    }
-+
-+  grub_dhcp6_options_free (dhcp6);
-+  return inf;
-+}
-+
- void
- grub_net_process_dhcp (struct grub_net_buff *nb,
- 		       struct grub_net_card *card)
-@@ -298,6 +962,77 @@ grub_net_process_dhcp (struct grub_net_buff *nb,
-     }
- }
- 
-+grub_err_t
-+grub_net_process_dhcp6 (struct grub_net_buff *nb,
-+			struct grub_net_card *card __attribute__ ((unused)))
-+{
-+  const struct grub_net_dhcp6_packet *v6h;
-+  grub_dhcp6_session_t se;
-+  grub_size_t size;
-+  grub_dhcp6_options_t options;
-+
-+  v6h = (const struct grub_net_dhcp6_packet *) nb->data;
-+  size = nb->tail - nb->data;
-+
-+  options = grub_dhcp6_options_get (v6h, size);
-+  if (!options)
-+    return grub_errno;
-+
-+  if (!options->client_duid || !options->server_duid || !options->ia_addr)
-+    {
-+      grub_dhcp6_options_free (options);
-+      return grub_error (GRUB_ERR_BAD_ARGUMENT, "Bad DHCPv6 Packet");
-+    }
-+
-+  FOR_DHCP6_SESSIONS (se)
-+    {
-+      if (se->transaction_id == v6h->transaction_id &&
-+	  grub_memcmp (options->client_duid, &se->duid, sizeof (se->duid)) == 0 &&
-+	  se->iaid == options->iaid)
-+	break;
-+    }
-+
-+  if (!se)
-+    {
-+      grub_dprintf ("bootp", "DHCPv6 session not found\n");
-+      grub_dhcp6_options_free (options);
-+      return GRUB_ERR_NONE;
-+    }
-+
-+  if (v6h->message_type == GRUB_NET_DHCP6_ADVERTISE)
-+    {
-+      if (se->adv)
-+	{
-+	  grub_dprintf ("bootp", "Skipped DHCPv6 Advertised .. \n");
-+	  grub_dhcp6_options_free (options);
-+	  return GRUB_ERR_NONE;
-+	}
-+
-+      se->adv = options;
-+      return grub_dhcp6_session_send_request (se);
-+    }
-+  else if (v6h->message_type == GRUB_NET_DHCP6_REPLY)
-+    {
-+      if (!se->adv)
-+	{
-+	  grub_dprintf ("bootp", "Skipped DHCPv6 Reply .. \n");
-+	  grub_dhcp6_options_free (options);
-+	  return GRUB_ERR_NONE;
-+	}
-+
-+      se->reply = options;
-+      grub_dhcp6_session_configure_network (se);
-+      grub_dhcp6_session_remove (se);
-+      return GRUB_ERR_NONE;
-+    }
-+  else
-+    {
-+      grub_dhcp6_options_free (options);
-+    }
-+
-+  return GRUB_ERR_NONE;
-+}
-+
- static char
- hexdigit (grub_uint8_t val)
- {
-@@ -578,7 +1313,174 @@ grub_cmd_bootp (struct grub_command *cmd __attribute__ ((unused)),
-   return err;
- }
- 
--static grub_command_t cmd_getdhcp, cmd_bootp;
-+static grub_err_t
-+grub_cmd_bootp6 (struct grub_command *cmd __attribute__ ((unused)),
-+		  int argc, char **args)
-+{
-+  struct grub_net_card *card;
-+  grub_uint32_t iaid = 0;
-+  int interval;
-+  grub_err_t err;
-+  grub_dhcp6_session_t se;
-+
-+  err = GRUB_ERR_NONE;
-+
-+  FOR_NET_CARDS (card)
-+  {
-+    struct grub_net_network_level_interface *iface;
-+
-+    if (argc > 0 && grub_strcmp (card->name, args[0]) != 0)
-+      continue;
-+
-+    iface = grub_net_ipv6_get_link_local (card, &card->default_address);
-+    if (!iface)
-+      {
-+	grub_dhcp6_session_remove_all ();
-+	return grub_errno;
-+      }
-+
-+    grub_dhcp6_session_add (iface, iaid++);
-+  }
-+
-+  for (interval = 200; interval < 10000; interval *= 2)
-+    {
-+      int done = 1;
-+
-+      FOR_DHCP6_SESSIONS (se)
-+	{
-+	  struct grub_net_buff *nb;
-+	  struct grub_net_dhcp6_option *opt;
-+	  struct grub_net_dhcp6_packet *v6h;
-+	  struct grub_net_dhcp6_option_duid_ll *duid;
-+	  struct grub_net_dhcp6_option_iana *ia_na;
-+	  grub_net_network_level_address_t multicast;
-+	  grub_net_link_level_address_t ll_multicast;
-+	  struct udphdr *udph;
-+
-+	  multicast.type = GRUB_NET_NETWORK_LEVEL_PROTOCOL_IPV6;
-+	  multicast.ipv6[0] = grub_cpu_to_be64_compile_time (0xff02ULL << 48);
-+	  multicast.ipv6[1] = grub_cpu_to_be64_compile_time (0x10002ULL);
-+
-+	  err = grub_net_link_layer_resolve (se->iface,
-+		    &multicast, &ll_multicast);
-+	  if (err)
-+	    {
-+	      grub_dhcp6_session_remove_all ();
-+	      return err;
-+	    }
-+
-+	  nb = grub_netbuff_alloc (GRUB_DHCP6_DEFAULT_NETBUFF_ALLOC_SIZE);
-+
-+	  if (!nb)
-+	    {
-+	      grub_dhcp6_session_remove_all ();
-+	      return grub_errno;
-+	    }
-+
-+	  err = grub_netbuff_reserve (nb, GRUB_DHCP6_DEFAULT_NETBUFF_ALLOC_SIZE);
-+	  if (err)
-+	    {
-+	      grub_dhcp6_session_remove_all ();
-+	      grub_netbuff_free (nb);
-+	      return err;
-+	    }
-+
-+	  err = grub_netbuff_push (nb, sizeof (*opt) + sizeof (grub_uint16_t));
-+	  if (err)
-+	    {
-+	      grub_dhcp6_session_remove_all ();
-+	      grub_netbuff_free (nb);
-+	      return err;
-+	    }
-+
-+	  opt = (struct grub_net_dhcp6_option *)nb->data;
-+	  opt->code = grub_cpu_to_be16_compile_time (GRUB_NET_DHCP6_OPTION_ELAPSED_TIME);
-+	  opt->len = grub_cpu_to_be16_compile_time (sizeof (grub_uint16_t));
-+	  grub_set_unaligned16 (opt->data, 0);
-+
-+	  err = grub_netbuff_push (nb, sizeof (*opt) + sizeof (*duid));
-+	  if (err)
-+	    {
-+	      grub_dhcp6_session_remove_all ();
-+	      grub_netbuff_free (nb);
-+	      return err;
-+	    }
-+
-+	  opt = (struct grub_net_dhcp6_option *)nb->data;
-+	  opt->code = grub_cpu_to_be16_compile_time (GRUB_NET_DHCP6_OPTION_CLIENTID);
-+	  opt->len = grub_cpu_to_be16 (sizeof (*duid));
-+
-+	  duid = (struct grub_net_dhcp6_option_duid_ll *) opt->data;
-+	  grub_memcpy (duid, &se->duid, sizeof (*duid));
-+
-+	  err = grub_netbuff_push (nb, sizeof (*opt) + sizeof (*ia_na));
-+	  if (err)
-+	    {
-+	      grub_dhcp6_session_remove_all ();
-+	      grub_netbuff_free (nb);
-+	      return err;
-+	    }
-+
-+	  opt = (struct grub_net_dhcp6_option *)nb->data;
-+	  opt->code = grub_cpu_to_be16_compile_time (GRUB_NET_DHCP6_OPTION_IA_NA);
-+	  opt->len = grub_cpu_to_be16 (sizeof (*ia_na));
-+	  ia_na = (struct grub_net_dhcp6_option_iana *)opt->data;
-+	  ia_na->iaid = grub_cpu_to_be32 (se->iaid);
-+	  ia_na->t1 = 0;
-+	  ia_na->t2 = 0;
-+
-+	  err = grub_netbuff_push (nb, sizeof (*v6h));
-+	  if (err)
-+	    {
-+	      grub_dhcp6_session_remove_all ();
-+	      grub_netbuff_free (nb);
-+	      return err;
-+	    }
-+
-+	  v6h = (struct grub_net_dhcp6_packet *)nb->data;
-+	  v6h->message_type = GRUB_NET_DHCP6_SOLICIT;
-+	  v6h->transaction_id = se->transaction_id;
-+
-+	  grub_netbuff_push (nb, sizeof (*udph));
-+
-+	  udph = (struct udphdr *) nb->data;
-+	  udph->src = grub_cpu_to_be16_compile_time (DHCP6_CLIENT_PORT);
-+	  udph->dst = grub_cpu_to_be16_compile_time (DHCP6_SERVER_PORT);
-+	  udph->chksum = 0;
-+	  udph->len = grub_cpu_to_be16 (nb->tail - nb->data);
-+
-+	  udph->chksum = grub_net_ip_transport_checksum (nb, GRUB_NET_IP_UDP,
-+			    &se->iface->address, &multicast);
-+
-+	  err = grub_net_send_ip_packet (se->iface, &multicast,
-+		    &ll_multicast, nb, GRUB_NET_IP_UDP);
-+	  done = 0;
-+	  grub_netbuff_free (nb);
-+
-+	  if (err)
-+	    {
-+	      grub_dhcp6_session_remove_all ();
-+	      return err;
-+	    }
-+	}
-+      if (!done)
-+	grub_net_poll_cards (interval, 0);
-+    }
-+
-+  FOR_DHCP6_SESSIONS (se)
-+    {
-+      grub_error_push ();
-+      err = grub_error (GRUB_ERR_FILE_NOT_FOUND,
-+			N_("couldn't autoconfigure %s"),
-+			se->iface->card->name);
-+    }
-+
-+  grub_dhcp6_session_remove_all ();
-+
-+  return err;
-+}
-+
-+static grub_command_t cmd_getdhcp, cmd_bootp, cmd_bootp6;
- 
- void
- grub_bootp_init (void)
-@@ -589,6 +1491,9 @@ grub_bootp_init (void)
-   cmd_getdhcp = grub_register_command ("net_get_dhcp_option", grub_cmd_dhcpopt,
- 				       N_("VAR INTERFACE NUMBER DESCRIPTION"),
- 				       N_("retrieve DHCP option and save it into VAR. If VAR is - then print the value."));
-+  cmd_bootp6 = grub_register_command ("net_bootp6", grub_cmd_bootp6,
-+				     N_("[CARD]"),
-+				     N_("perform a DHCPv6 autoconfiguration"));
- }
- 
- void
-@@ -596,4 +1501,5 @@ grub_bootp_fini (void)
- {
-   grub_unregister_command (cmd_getdhcp);
-   grub_unregister_command (cmd_bootp);
-+  grub_unregister_command (cmd_bootp6);
- }
-diff --git a/grub-core/net/ip.c b/grub-core/net/ip.c
-index 8c56baa..2a239b5 100644
---- a/grub-core/net/ip.c
-+++ b/grub-core/net/ip.c
-@@ -238,6 +238,45 @@ handle_dgram (struct grub_net_buff *nb,
-   {
-     struct udphdr *udph;
-     udph = (struct udphdr *) nb->data;
-+
-+    if (proto == GRUB_NET_IP_UDP && udph->dst == grub_cpu_to_be16_compile_time (DHCP6_CLIENT_PORT))
-+      {
-+	if (udph->chksum)
-+	  {
-+	    grub_uint16_t chk, expected;
-+	    chk = udph->chksum;
-+	    udph->chksum = 0;
-+	    expected = grub_net_ip_transport_checksum (nb,
-+						       GRUB_NET_IP_UDP,
-+						       source,
-+						       dest);
-+	    if (expected != chk)
-+	      {
-+		grub_dprintf ("net", "Invalid UDP checksum. "
-+			      "Expected %x, got %x\n",
-+			      grub_be_to_cpu16 (expected),
-+			      grub_be_to_cpu16 (chk));
-+		grub_netbuff_free (nb);
-+		return GRUB_ERR_NONE;
-+	      }
-+	    udph->chksum = chk;
-+	  }
-+
-+	err = grub_netbuff_pull (nb, sizeof (*udph));
-+	if (err)
-+	  {
-+	    grub_netbuff_free (nb);
-+	    return err;
-+	  }
-+
-+	err = grub_net_process_dhcp6 (nb, card);
-+	if (err)
-+	  grub_print_error ();
-+
-+	grub_netbuff_free (nb);
-+	return GRUB_ERR_NONE;
-+      }
-+
-     if (proto == GRUB_NET_IP_UDP && grub_be_to_cpu16 (udph->dst) == 68)
-       {
- 	const struct grub_net_bootp_packet *bootp;
-diff --git a/include/grub/net.h b/include/grub/net.h
-index ccc169c..38a3973 100644
---- a/include/grub/net.h
-+++ b/include/grub/net.h
-@@ -442,6 +442,66 @@ struct grub_net_bootp_packet
-   grub_uint8_t vendor[0];
- } GRUB_PACKED;
- 
-+struct grub_net_dhcp6_packet
-+{
-+  grub_uint32_t message_type:8;
-+  grub_uint32_t transaction_id:24;
-+  grub_uint8_t dhcp_options[0];
-+} GRUB_PACKED;
-+
-+struct grub_net_dhcp6_option {
-+  grub_uint16_t code;
-+  grub_uint16_t len;
-+  grub_uint8_t data[0];
-+} GRUB_PACKED;
-+
-+struct grub_net_dhcp6_option_iana {
-+  grub_uint32_t iaid;
-+  grub_uint32_t t1;
-+  grub_uint32_t t2;
-+  grub_uint8_t data[0];
-+} GRUB_PACKED;
-+
-+struct grub_net_dhcp6_option_iaaddr {
-+  grub_uint8_t addr[16];
-+  grub_uint32_t preferred_lifetime;
-+  grub_uint32_t valid_lifetime;
-+  grub_uint8_t data[0];
-+} GRUB_PACKED;
-+
-+struct grub_net_dhcp6_option_duid_ll
-+{
-+  grub_uint16_t type;
-+  grub_uint16_t hw_type;
-+  grub_uint8_t hwaddr[6];
-+} GRUB_PACKED;
-+
-+enum
-+  {
-+    GRUB_NET_DHCP6_SOLICIT = 1,
-+    GRUB_NET_DHCP6_ADVERTISE = 2,
-+    GRUB_NET_DHCP6_REQUEST = 3,
-+    GRUB_NET_DHCP6_REPLY = 7
-+  };
-+
-+enum
-+  {
-+    DHCP6_CLIENT_PORT = 546,
-+    DHCP6_SERVER_PORT = 547
-+  };
-+
-+enum
-+  {
-+    GRUB_NET_DHCP6_OPTION_CLIENTID = 1,
-+    GRUB_NET_DHCP6_OPTION_SERVERID = 2,
-+    GRUB_NET_DHCP6_OPTION_IA_NA = 3,
-+    GRUB_NET_DHCP6_OPTION_IAADDR = 5,
-+    GRUB_NET_DHCP6_OPTION_ORO = 6,
-+    GRUB_NET_DHCP6_OPTION_ELAPSED_TIME = 8,
-+    GRUB_NET_DHCP6_OPTION_DNS_SERVERS = 23,
-+    GRUB_NET_DHCP6_OPTION_BOOTFILE_URL = 59
-+  };
-+
- #define	GRUB_NET_BOOTP_RFC1048_MAGIC_0	0x63
- #define	GRUB_NET_BOOTP_RFC1048_MAGIC_1	0x82
- #define	GRUB_NET_BOOTP_RFC1048_MAGIC_2	0x53
-@@ -468,6 +528,14 @@ grub_net_configure_by_dhcp_ack (const char *name,
- 				grub_size_t size,
- 				int is_def, char **device, char **path);
- 
-+struct grub_net_network_level_interface *
-+grub_net_configure_by_dhcpv6_reply (const char *name,
-+				    struct grub_net_card *card,
-+				    grub_net_interface_flags_t flags,
-+				    const struct grub_net_dhcp6_packet *v6,
-+				    grub_size_t size,
-+				    int is_def, char **device, char **path);
-+
- grub_err_t
- grub_net_add_ipv4_local (struct grub_net_network_level_interface *inf,
- 			 int mask);
-@@ -476,6 +544,10 @@ void
- grub_net_process_dhcp (struct grub_net_buff *nb,
- 		       struct grub_net_card *card);
- 
-+grub_err_t
-+grub_net_process_dhcp6 (struct grub_net_buff *nb,
-+			struct grub_net_card *card);
-+
- int
- grub_net_hwaddr_cmp (const grub_net_link_level_address_t *a,
- 		     const grub_net_link_level_address_t *b);
--- 
-2.6.6
+>                            + sizeof ("\r\nUser-Agent: " PACKAGE_STRING
+>                                      "\r\n") - 1
+>                            + sizeof ("Range: bytes=XXXXXXXXXXXXXXXXXXXX"
+> @@ -356,7 +358,7 @@ http_establish (struct grub_file *file, grub_off_t offset, int initial)
+>                sizeof (" HTTP/1.1\r\nHost: ") - 1);
+>
+>    ptr = nb->tail;
+> -  err = grub_netbuff_put (nb, grub_strlen (file->device->net->server));
+> +  err = grub_netbuff_put (nb, grub_strlen (server));
+>    if (err)
+>      {
+>        grub_netbuff_free (nb);
+> @@ -365,6 +367,15 @@ http_establish (struct grub_file *file, grub_off_t offset, int initial)
+>    grub_memcpy (ptr, file->device->net->server,
+>                grub_strlen (file->device->net->server));
+>
+> +  if (port)
 
+As was discussed previously (probably in another version) zero is
+valid port number, although granted it is unusual. This applies also
+to all other cases below. It would probably be easier to simply always
+use port number.
+
+> +    {
+> +      ptr = nb->tail;
+> +      grub_snprintf ((char *) ptr,
+> +         sizeof (":XXXXXXXXXX"),
+> +         ":%d",
+> +         port);
+> +    }
+> +
+>    ptr = nb->tail;
+>    err = grub_netbuff_put (nb,
+>                           sizeof ("\r\nUser-Agent: " PACKAGE_STRING "\r\n")
+> @@ -390,8 +401,10 @@ http_establish (struct grub_file *file, grub_off_t offset, int initial)
+>    grub_netbuff_put (nb, 2);
+>    grub_memcpy (ptr, "\r\n", 2);
+>
+> -  data->sock = grub_net_tcp_open (file->device->net->server,
+> -                                 HTTP_PORT, http_receive,
+> +  grub_dprintf ("http", "opening path %s on host %s TCP port %d\n",
+> +               data->filename, server, port ? port : HTTP_PORT);
+> +  data->sock = grub_net_tcp_open (server,
+> +                                 port ? port : HTTP_PORT, http_receive,
+
+See above.
+
+>                                   http_err, http_err,
+>                                   file);
+>    if (!data->sock)
+> diff --git a/grub-core/net/net.c b/grub-core/net/net.c
+> index 10773fc..5cc0d2f 100644
+> --- a/grub-core/net/net.c
+> +++ b/grub-core/net/net.c
+> @@ -437,6 +437,12 @@ parse_ip6 (const char *val, grub_uint64_t *ip, const char **rest)
+>    grub_uint16_t newip[8];
+>    const char *ptr = val;
+>    int word, quaddot = -1;
+> +  int bracketed = 0;
+> +
+> +  if (ptr[0] == '[') {
+> +    bracketed = 1;
+> +    ptr++;
+> +  }
+>
+
+Bracketed IPv6 address is defined for use in URI. So it has to be
+parsed where URI is expected. As far as I can tell, the only reason
+for this in this patch is to allow ":" as port separator in net device
+syntax that can be avoided, see below.
+
+>    if (ptr[0] == ':' && ptr[1] != ':')
+>      return 0;
+> @@ -475,6 +481,9 @@ parse_ip6 (const char *val, grub_uint64_t *ip, const char **rest)
+>        grub_memset (&newip[quaddot], 0, (7 - word) * sizeof (newip[0]));
+>      }
+>    grub_memcpy (ip, newip, 16);
+> +  if (bracketed && *ptr == ']') {
+> +    ptr++;
+> +  }
+>    if (rest)
+>      *rest = ptr;
+>    return 1;
+> @@ -1260,8 +1269,10 @@ grub_net_open_real (const char *name)
+>  {
+>    grub_net_app_level_t proto;
+>    const char *protname, *server;
+> +  char *host;
+>    grub_size_t protnamelen;
+>    int try;
+> +  int port = 0;
+>
+>    if (grub_strncmp (name, "pxe:", sizeof ("pxe:") - 1) == 0)
+>      {
+> @@ -1299,6 +1310,72 @@ grub_net_open_real (const char *name)
+>        return NULL;
+>      }
+>
+> +  char* port_start;
+> +  /* ipv6 or port specified? */
+> +  if ((port_start = grub_strchr (server, ':')))
+
+I would probably prefer (proto,address[,port]) syntax to avoid all
+ambiguity. The question is, do we want to allow further extending
+syntax like user/password, but then we could simply allow empty port
+part.
+
+And if bracketed addresses should be supported, just parse them here.
+
+> +  {
+> +      char* ipv6_begin;
+> +      if((ipv6_begin = grub_strchr (server, '[')))
+> +       {
+> +         char* ipv6_end = grub_strchr (server, ']');
+> +         if(!ipv6_end)
+> +           {
+> +             grub_error (GRUB_ERR_NET_BAD_ADDRESS,
+> +                     N_("mismatched [ in address"));
+> +             return NULL;
+> +           }
+> +         /* port number after bracketed ipv6 addr */
+> +         if(ipv6_end[1] == ':')
+> +           {
+> +             port = grub_strtoul (ipv6_end + 2, NULL, 10);
+> +             if(port > 65535)
+> +               {
+> +                 grub_error (GRUB_ERR_NET_BAD_ADDRESS,
+> +                         N_("bad port number"));
+> +                 return NULL;
+> +               }
+> +           }
+> +         host = grub_strndup (ipv6_begin, (ipv6_end - ipv6_begin) + 1);
+
+This could just as well be ipv6_begin + 1, ipv6_end -1, right?
+
+> +       }
+> +      else
+> +       {
+> +         if (grub_strchr (port_start + 1, ':'))
+> +           {
+> +             int iplen = grub_strlen (server);
+> +             /* bracket bare ipv6 addrs */
+> +             host = grub_malloc (iplen + 3);
+> +             if(!host)
+> +               {
+> +                 return NULL;
+> +               }
+> +             host[0] = '[';
+> +             grub_memcpy (host + 1, server, iplen);
+> +             host[iplen + 1] = ']';
+> +             host[iplen + 2] = '\0';
+> +           }
+
+Why add brackets just to strip them as the very first step later?
+
+> +         else
+> +           {
+> +             /* hostname:port or ipv4:port */
+> +             port = grub_strtol (port_start + 1, NULL, 10);
+> +             if(port > 65535)
+> +               {
+> +                 grub_error (GRUB_ERR_NET_BAD_ADDRESS,
+> +                         N_("bad port number"));
+> +                 return NULL;
+> +               }
+> +             host = grub_strndup (server, port_start - server);
+> +           }
+> +       }
+> +    }
+> +  else
+> +    {
+> +      host = grub_strdup (server);
+> +    }
+> +  if (!host)
+> +    {
+> +      return NULL;
+> +    }
+> +
+>    for (try = 0; try < 2; try++)
+>      {
+>        FOR_NET_APP_LEVEL (proto)
+> @@ -1308,14 +1385,13 @@ grub_net_open_real (const char *name)
+>           {
+>             grub_net_t ret = grub_zalloc (sizeof (*ret));
+>             if (!ret)
+> -             return NULL;
+> -           ret->protocol = proto;
+> -           ret->server = grub_strdup (server);
+> -           if (!ret->server)
+>               {
+> -               grub_free (ret);
+> +               grub_free (host);
+>                 return NULL;
+>               }
+> +           ret->protocol = proto;
+> +           ret->port = port;
+
+May be we could define default port as part of grub_net_app_protocol.
+Then all logic to parse port will be localized here. Everything else
+just always has well defined port number.
+
+
+> +           ret->server = host;
+>             ret->fs = &grub_net_fs;
+>             return ret;
+>           }
+> diff --git a/grub-core/net/tftp.c b/grub-core/net/tftp.c
+> index 7d90bf6..a0817a0 100644
+> --- a/grub-core/net/tftp.c
+> +++ b/grub-core/net/tftp.c
+> @@ -314,6 +314,7 @@ tftp_open (struct grub_file *file, const char *filename)
+>    grub_err_t err;
+>    grub_uint8_t *nbd;
+>    grub_net_network_level_address_t addr;
+> +  int port = file->device->net->port;
+>
+>    data = grub_zalloc (sizeof (*data));
+>    if (!data)
+> @@ -382,13 +383,16 @@ tftp_open (struct grub_file *file, const char *filename)
+>    err = grub_net_resolve_address (file->device->net->server, &addr);
+>    if (err)
+>      {
+> +      grub_dprintf ("tftp", "file_size is %llu, block_size is %llu\n",
+> +                   (unsigned long long)data->file_size,
+> +                   (unsigned long long)data->block_size);
+>        destroy_pq (data);
+>        grub_free (data);
+>        return err;
+>      }
+>
+>    data->sock = grub_net_udp_open (addr,
+> -                                 TFTP_SERVER_PORT, tftp_receive,
+> +                                 port ? port : TFTP_SERVER_PORT, tftp_receive,
+
+See above about zero ports.
+
+>                                   file);
+>    if (!data->sock)
+>      {
+> diff --git a/include/grub/net.h b/include/grub/net.h
+> index 2192fa1..ccc169c 100644
+> --- a/include/grub/net.h
+> +++ b/include/grub/net.h
+> @@ -270,6 +270,7 @@ typedef struct grub_net
+>  {
+>    char *server;
+>    char *name;
+> +  int port;
+>    grub_net_app_level_t protocol;
+>    grub_net_packets_t packs;
+>    grub_off_t offset;
+> --
+> 2.6.6
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
 
