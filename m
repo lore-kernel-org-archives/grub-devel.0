@@ -1,30 +1,30 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1bUpmT-0003yd-Nl
-	for mharc-grub-devel@gnu.org; Wed, 03 Aug 2016 02:35:55 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:58476)
+	id 1bUpmX-00040Y-1K
+	for mharc-grub-devel@gnu.org; Wed, 03 Aug 2016 02:35:57 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:58493)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <mchang@suse.com>) id 1bUpmO-0003sk-4e
-	for grub-devel@gnu.org; Wed, 03 Aug 2016 02:35:52 -0400
+	(envelope-from <mchang@suse.com>) id 1bUpmO-0003tK-Oc
+	for grub-devel@gnu.org; Wed, 03 Aug 2016 02:35:53 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <mchang@suse.com>) id 1bUpmL-0007Ut-8v
+	(envelope-from <mchang@suse.com>) id 1bUpmL-0007V3-La
 	for grub-devel@gnu.org; Wed, 03 Aug 2016 02:35:47 -0400
-Received: from smtp.nue.novell.com ([195.135.221.5]:43628)
+Received: from smtp.nue.novell.com ([195.135.221.5]:33429)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <mchang@suse.com>) id 1bUpmK-0007UH-Qr
+	(envelope-from <mchang@suse.com>) id 1bUpmL-0007Ue-7w
 	for grub-devel@gnu.org; Wed, 03 Aug 2016 02:35:45 -0400
 Received: from nwb-ext-pat.microfocus.com ([10.120.13.103])
 	by smtp.nue.novell.com with ESMTP (TLS encrypted);
-	Wed, 03 Aug 2016 08:35:43 +0200
+	Wed, 03 Aug 2016 08:35:44 +0200
 Received: from linux-9gqx.suse.de (nwb-a10-snat.microfocus.com [10.120.13.201])
 	by nwb-ext-pat.microfocus.com with ESMTP (NOT encrypted);
-	Wed, 03 Aug 2016 07:35:26 +0100
+	Wed, 03 Aug 2016 07:35:29 +0100
 From: Michael Chang <mchang@suse.com>
 To: Grub devel <grub-devel@gnu.org>
 Cc: Ken Lin <ken.lin@hpe.com>,
 	Michael Chang <mchang@suse.com>
-Subject: [PATCH 7/8] efinet: Setting network from UEFI device path
-Date: Wed,  3 Aug 2016 14:34:47 +0800
-Message-Id: <1470206088-16151-8-git-send-email-mchang@suse.com>
+Subject: [PATCH 8/8] efinet: Setting DNS server from UEFI protocol
+Date: Wed,  3 Aug 2016 14:34:48 +0800
+Message-Id: <1470206088-16151-9-git-send-email-mchang@suse.com>
 X-Mailer: git-send-email 2.6.6
 In-Reply-To: <1470206088-16151-1-git-send-email-mchang@suse.com>
 References: <1470206088-16151-1-git-send-email-mchang@suse.com>
@@ -41,389 +41,340 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 03 Aug 2016 06:35:52 -0000
+X-List-Received-Date: Wed, 03 Aug 2016 06:35:53 -0000
 
-The PXE Base Code protocol used to obtain cached PXE DHCPACK packet is no
-longer provided for HTTP Boot. Instead, we have to get the HTTP boot
-information from the device path nodes defined in following UEFI Specification
-sections.
+In the URI device path node, any name rahter than address can be used for
+looking up the resources so that DNS service become needed to get answer of the
+name's address. Unfortunately the DNS is not defined in any of the device path
+nodes so that we use the EFI_IP4_CONFIG2_PROTOCOL and EFI_IP6_CONFIG_PROTOCOL
+to obtain it.
 
- 9.3.5.12 IPv4 Device Path
- 9.3.5.13 IPv6 Device Path
- 9.3.5.23 Uniform Resource Identifiers (URI) Device Path
+These two protcols are defined the sections of UEFI specification.
 
-This patch basically does:
+ 27.5 EFI IPv4 Configuration II Protocol
+ 27.7 EFI IPv6 Configuration Protocol
 
 include/grub/efi/api.h:
-Add new structure of Uniform Resource Identifiers (URI) Device Path
+Add new structure and protocol UUID of EFI_IP4_CONFIG2_PROTOCOL and
+EFI_IP6_CONFIG_PROTOCOL.
 
 grub-core/net/drivers/efi/efinet.c:
-Check if PXE Base Code is available, if not it will try to obtain the netboot
-information from the device path where the image booted from. The DHCPACK
-packet is recoverd from the information in device patch and feed into the same
-DHCP packet processing functions to ensure the network interface is setting up
-the same way it used to be.
+Use the EFI_IP4_CONFIG2_PROTOCOL and EFI_IP6_CONFIG_PROTOCOL to obtain the list
+of DNS server address for IPv4 and IPv6 respectively. The address of DNS
+servers is structured into DHCPACK packet and feed into the same DHCP packet
+processing functions to ensure the network interface is setting up the same way
+it used to be.
 
 Signed-off-by: Michael Chang <mchang@suse.com>
 Signed-off-by: Ken Lin <ken.lin@hpe.com>
 ---
- grub-core/net/drivers/efi/efinet.c | 268 +++++++++++++++++++++++++++++++++++--
- include/grub/efi/api.h             |  11 ++
- 2 files changed, 270 insertions(+), 9 deletions(-)
+ grub-core/net/drivers/efi/efinet.c | 163 +++++++++++++++++++++++++++++++++++++
+ include/grub/efi/api.h             |  76 +++++++++++++++++
+ 2 files changed, 239 insertions(+)
 
 diff --git a/grub-core/net/drivers/efi/efinet.c b/grub-core/net/drivers/efi/efinet.c
-index fc90415..2d3b00f 100644
+index 2d3b00f..82a28fb 100644
 --- a/grub-core/net/drivers/efi/efinet.c
 +++ b/grub-core/net/drivers/efi/efinet.c
-@@ -23,6 +23,7 @@
- #include <grub/efi/api.h>
- #include <grub/efi/efi.h>
- #include <grub/i18n.h>
-+#include <grub/net/netbuff.h>
+@@ -30,6 +30,8 @@ GRUB_MOD_LICENSE ("GPLv3+");
+ /* GUID.  */
+ static grub_efi_guid_t net_io_guid = GRUB_EFI_SIMPLE_NETWORK_GUID;
+ static grub_efi_guid_t pxe_io_guid = GRUB_EFI_PXE_GUID;
++static grub_efi_guid_t ip4_config_guid = GRUB_EFI_IP4_CONFIG2_PROTOCOL_GUID;
++static grub_efi_guid_t ip6_config_guid = GRUB_EFI_IP6_CONFIG_PROTOCOL_GUID;
  
- GRUB_MOD_LICENSE ("GPLv3+");
- 
-@@ -324,6 +325,221 @@ grub_efinet_findcards (void)
+ static grub_err_t
+ send_card_buffer (struct grub_net_card *dev,
+@@ -325,6 +327,125 @@ grub_efinet_findcards (void)
    grub_free (handles);
  }
  
-+static struct grub_net_buff *
-+grub_efinet_create_dhcp_ack_from_device_path (grub_efi_device_path_t *dp, int *use_ipv6)
++static grub_efi_handle_t
++grub_efi_locate_device_path (grub_efi_guid_t *protocol, grub_efi_device_path_t *device_path,
++			    grub_efi_device_path_t **r_device_path)
 +{
-+  grub_efi_uint16_t uri_len;
-+  grub_efi_device_path_t *ldp, *ddp;
-+  grub_efi_uri_device_path_t *uri_dp;
-+  struct grub_net_buff *nb;
-+  grub_err_t err;
++  grub_efi_handle_t handle;
++  grub_efi_status_t status;
 +
-+  ddp = grub_efi_duplicate_device_path (dp);
-+  ldp = grub_efi_find_last_device_path (ddp);
++  status = efi_call_3 (grub_efi_system_table->boot_services->locate_device_path,
++		      protocol, &device_path, &handle);
 +
-+  if (GRUB_EFI_DEVICE_PATH_TYPE (ldp) != GRUB_EFI_MESSAGING_DEVICE_PATH_TYPE
-+      || GRUB_EFI_DEVICE_PATH_SUBTYPE (ldp) != GRUB_EFI_URI_DEVICE_PATH_SUBTYPE)
-+    {
-+      grub_free (ddp);
-+      return NULL;
-+    }
++  if (status != GRUB_EFI_SUCCESS)
++    return 0;
 +
-+  uri_len = GRUB_EFI_DEVICE_PATH_LENGTH (ldp) > 4 ? GRUB_EFI_DEVICE_PATH_LENGTH (ldp) - 4  : 0;
++  if (r_device_path)
++    *r_device_path = device_path;
 +
-+  if (!uri_len)
-+    {
-+      grub_free (ddp);
-+      return NULL;
-+    }
-+
-+  uri_dp = (grub_efi_uri_device_path_t *) ldp;
-+
-+  ldp->type = GRUB_EFI_END_DEVICE_PATH_TYPE;
-+  ldp->subtype = GRUB_EFI_END_ENTIRE_DEVICE_PATH_SUBTYPE;
-+  ldp->length = sizeof (*ldp);
-+
-+  ldp = grub_efi_find_last_device_path (ddp);
-+
-+  if (GRUB_EFI_DEVICE_PATH_TYPE (ldp) != GRUB_EFI_MESSAGING_DEVICE_PATH_TYPE
-+      || (GRUB_EFI_DEVICE_PATH_SUBTYPE (ldp) != GRUB_EFI_IPV4_DEVICE_PATH_SUBTYPE
-+          && GRUB_EFI_DEVICE_PATH_SUBTYPE (ldp) != GRUB_EFI_IPV6_DEVICE_PATH_SUBTYPE))
-+    {
-+      grub_free (ddp);
-+      return NULL;
-+    }
-+
-+  nb = grub_netbuff_alloc (512);
-+  if (!nb)
-+    return NULL;
-+
-+  if (GRUB_EFI_DEVICE_PATH_SUBTYPE (ldp) == GRUB_EFI_IPV4_DEVICE_PATH_SUBTYPE)
-+    {
-+      grub_efi_ipv4_device_path_t *ipv4 = (grub_efi_ipv4_device_path_t *) ldp;
-+      struct grub_net_bootp_packet *bp;
-+      grub_uint8_t *ptr;
-+
-+      bp = (struct grub_net_bootp_packet *) nb->tail;
-+      err = grub_netbuff_put (nb, sizeof (*bp) + 4);
-+      if (err)
-+	{
-+	  grub_free (ddp);
-+	  grub_netbuff_free (nb);
-+	  return NULL;
-+	}
-+
-+      if (sizeof(bp->boot_file) < uri_len)
-+	{
-+	  grub_free (ddp);
-+	  grub_netbuff_free (nb);
-+	  return NULL;
-+	}
-+      grub_memcpy (bp->boot_file, uri_dp->uri, uri_len);
-+      grub_memcpy (&bp->your_ip, ipv4->local_ip_address, sizeof (bp->your_ip));
-+      grub_memcpy (&bp->server_ip, ipv4->remote_ip_address, sizeof (bp->server_ip));
-+
-+      bp->vendor[0] = GRUB_NET_BOOTP_RFC1048_MAGIC_0;
-+      bp->vendor[1] = GRUB_NET_BOOTP_RFC1048_MAGIC_1;
-+      bp->vendor[2] = GRUB_NET_BOOTP_RFC1048_MAGIC_2;
-+      bp->vendor[3] = GRUB_NET_BOOTP_RFC1048_MAGIC_3;
-+
-+      ptr = nb->tail;
-+      err = grub_netbuff_put (nb, sizeof (ipv4->subnet_mask) + 2);
-+      if (err)
-+	{
-+	  grub_free (ddp);
-+	  grub_netbuff_free (nb);
-+	  return NULL;
-+	}
-+      *ptr++ = GRUB_NET_BOOTP_NETMASK;
-+      *ptr++ = sizeof (ipv4->subnet_mask);
-+      grub_memcpy (ptr, ipv4->subnet_mask, sizeof (ipv4->subnet_mask));
-+
-+      ptr = nb->tail;
-+      err = grub_netbuff_put (nb, sizeof (ipv4->gateway_ip_address) + 2);
-+      if (err)
-+	{
-+	  grub_free (ddp);
-+	  grub_netbuff_free (nb);
-+	  return NULL;
-+	}
-+      *ptr++ = GRUB_NET_BOOTP_ROUTER;
-+      *ptr++ = sizeof (ipv4->gateway_ip_address);
-+      grub_memcpy (ptr, ipv4->gateway_ip_address, sizeof (ipv4->gateway_ip_address));
-+
-+      ptr = nb->tail;
-+      err = grub_netbuff_put (nb, sizeof ("HTTPClient") + 1);
-+      if (err)
-+	{
-+	  grub_free (ddp);
-+	  grub_netbuff_free (nb);
-+	  return NULL;
-+	}
-+      *ptr++ = GRUB_NET_BOOTP_VENDOR_CLASS_IDENTIFIER;
-+      *ptr++ = sizeof ("HTTPClient") - 1;
-+      grub_memcpy (ptr, "HTTPClient", sizeof ("HTTPClient") - 1);
-+
-+      ptr = nb->tail;
-+      err = grub_netbuff_put (nb, 1);
-+      if (err)
-+	{
-+	  grub_free (ddp);
-+	  grub_netbuff_free (nb);
-+	  return NULL;
-+	}
-+      *ptr = GRUB_NET_BOOTP_END;
-+      *use_ipv6 = 0;
-+
-+      ldp->type = GRUB_EFI_END_DEVICE_PATH_TYPE;
-+      ldp->subtype = GRUB_EFI_END_ENTIRE_DEVICE_PATH_SUBTYPE;
-+      ldp->length = sizeof (*ldp);
-+      ldp = grub_efi_find_last_device_path (ddp);
-+
-+      if (GRUB_EFI_DEVICE_PATH_SUBTYPE (ldp) ==  GRUB_EFI_MAC_ADDRESS_DEVICE_PATH_SUBTYPE)
-+	{
-+	  grub_efi_mac_address_device_path_t *mac = (grub_efi_mac_address_device_path_t *) ldp;
-+	  bp->hw_type = mac->if_type;
-+	  bp->hw_len = sizeof (bp->mac_addr);
-+	  grub_memcpy (bp->mac_addr, mac->mac_address, bp->hw_len);
-+	}
-+    }
-+  else
-+    {
-+      grub_efi_ipv6_device_path_t *ipv6 = (grub_efi_ipv6_device_path_t *) ldp;
-+
-+      struct grub_net_dhcp6_packet *d6p;
-+      struct grub_net_dhcp6_option *opt;
-+      struct grub_net_dhcp6_option_iana *iana;
-+      struct grub_net_dhcp6_option_iaaddr *iaaddr;
-+
-+      d6p = (struct grub_net_dhcp6_packet *)nb->tail;
-+      err = grub_netbuff_put (nb, sizeof(*d6p));
-+      if (err)
-+	{
-+	  grub_free (ddp);
-+	  grub_netbuff_free (nb);
-+	  return NULL;
-+	}
-+      d6p->message_type = GRUB_NET_DHCP6_REPLY;
-+
-+      opt = (struct grub_net_dhcp6_option *)nb->tail;
-+      err = grub_netbuff_put (nb, sizeof(*opt));
-+      if (err)
-+	{
-+	  grub_free (ddp);
-+	  grub_netbuff_free (nb);
-+	  return NULL;
-+	}
-+      opt->code = grub_cpu_to_be16_compile_time (GRUB_NET_DHCP6_OPTION_IA_NA);
-+      opt->len = grub_cpu_to_be16_compile_time (sizeof(*iana) + sizeof(*opt) + sizeof(*iaaddr));
-+
-+      err = grub_netbuff_put (nb, sizeof(*iana));
-+      if (err)
-+	{
-+	  grub_free (ddp);
-+	  grub_netbuff_free (nb);
-+	  return NULL;
-+	}
-+
-+      opt = (struct grub_net_dhcp6_option *)nb->tail;
-+      err = grub_netbuff_put (nb, sizeof(*opt));
-+      if (err)
-+	{
-+	  grub_free (ddp);
-+	  grub_netbuff_free (nb);
-+	  return NULL;
-+	}
-+      opt->code = grub_cpu_to_be16_compile_time (GRUB_NET_DHCP6_OPTION_IAADDR);
-+      opt->len = grub_cpu_to_be16_compile_time (sizeof (*iaaddr));
-+
-+      iaaddr = (struct grub_net_dhcp6_option_iaaddr *)nb->tail;
-+      err = grub_netbuff_put (nb, sizeof(*iaaddr));
-+      if (err)
-+	{
-+	  grub_free (ddp);
-+	  grub_netbuff_free (nb);
-+	  return NULL;
-+	}
-+      grub_memcpy (iaaddr->addr, ipv6->local_ip_address, sizeof(ipv6->local_ip_address));
-+
-+      opt = (struct grub_net_dhcp6_option *)nb->tail;
-+      err = grub_netbuff_put (nb, sizeof(*opt) + uri_len);
-+      if (err)
-+	{
-+	  grub_free (ddp);
-+	  grub_netbuff_free (nb);
-+	  return NULL;
-+	}
-+      opt->code = grub_cpu_to_be16_compile_time (GRUB_NET_DHCP6_OPTION_BOOTFILE_URL);
-+      opt->len = grub_cpu_to_be16 (uri_len);
-+      grub_memcpy (opt->data, uri_dp->uri, uri_len);
-+
-+      *use_ipv6 = 1;
-+    }
-+
-+  grub_free (ddp);
-+  return nb;
++  return handle;
 +}
 +
- static void
- grub_efi_net_config_real (grub_efi_handle_t hnd, char **device,
- 			  char **path)
-@@ -340,6 +556,11 @@ grub_efi_net_config_real (grub_efi_handle_t hnd, char **device,
-     grub_efi_device_path_t *cdp;
-     struct grub_efi_pxe *pxe;
-     struct grub_efi_pxe_mode *pxe_mode;
-+    grub_uint8_t *packet_buf;
-+    grub_size_t packet_bufsz ;
-+    int ipv6;
-+    struct grub_net_buff *nb = NULL;
++static grub_efi_ipv4_address_t *
++grub_dns_server_ip4_address (grub_efi_device_path_t *dp, grub_efi_uintn_t *num_dns)
++{
++  grub_efi_handle_t hnd;
++  grub_efi_status_t status;
++  grub_efi_ip4_config2_protocol_t *conf;
++  grub_efi_ipv4_address_t *addrs;
++  grub_efi_uintn_t data_size = 1 * sizeof (grub_efi_ipv4_address_t);
 +
-     if (card->driver != &efidriver)
-       continue;
-     cdp = grub_efi_get_device_path (card->efi_handle);
-@@ -359,11 +580,21 @@ grub_efi_net_config_real (grub_efi_handle_t hnd, char **device,
- 	ldp = grub_efi_find_last_device_path (dp);
- 	if (GRUB_EFI_DEVICE_PATH_TYPE (ldp) != GRUB_EFI_MESSAGING_DEVICE_PATH_TYPE
- 	    || (GRUB_EFI_DEVICE_PATH_SUBTYPE (ldp) != GRUB_EFI_IPV4_DEVICE_PATH_SUBTYPE
--		&& GRUB_EFI_DEVICE_PATH_SUBTYPE (ldp) != GRUB_EFI_IPV6_DEVICE_PATH_SUBTYPE))
-+		&& GRUB_EFI_DEVICE_PATH_SUBTYPE (ldp) != GRUB_EFI_IPV6_DEVICE_PATH_SUBTYPE
-+		&& GRUB_EFI_DEVICE_PATH_SUBTYPE (ldp) != GRUB_EFI_URI_DEVICE_PATH_SUBTYPE))
- 	  continue;
- 	dup_dp = grub_efi_duplicate_device_path (dp);
- 	if (!dup_dp)
- 	  continue;
++  hnd = grub_efi_locate_device_path (&ip4_config_guid, dp, NULL);
 +
-+	if (GRUB_EFI_DEVICE_PATH_SUBTYPE (ldp) == GRUB_EFI_URI_DEVICE_PATH_SUBTYPE)
-+	  {
-+	    dup_ldp = grub_efi_find_last_device_path (dup_dp);
-+	    dup_ldp->type = GRUB_EFI_END_DEVICE_PATH_TYPE;
-+	    dup_ldp->subtype = GRUB_EFI_END_ENTIRE_DEVICE_PATH_SUBTYPE;
-+	    dup_ldp->length = sizeof (*dup_ldp);
-+	  }
++  if (!hnd)
++    return 0;
 +
- 	dup_ldp = grub_efi_find_last_device_path (dup_dp);
- 	dup_ldp->type = GRUB_EFI_END_DEVICE_PATH_TYPE;
- 	dup_ldp->subtype = GRUB_EFI_END_ENTIRE_DEVICE_PATH_SUBTYPE;
-@@ -375,16 +606,31 @@ grub_efi_net_config_real (grub_efi_handle_t hnd, char **device,
-       }
-     pxe = grub_efi_open_protocol (hnd, &pxe_io_guid,
- 				  GRUB_EFI_OPEN_PROTOCOL_GET_PROTOCOL);
--    if (! pxe)
--      continue;
--    pxe_mode = pxe->mode;
-+    if (!pxe)
-+      {
-+	nb = grub_efinet_create_dhcp_ack_from_device_path (dp, &ipv6);
-+	if (!nb)
-+	  {
-+	    grub_print_error ();
-+	    continue;
-+	  }
-+	packet_buf = nb->head;
-+	packet_bufsz = nb->tail - nb->head;
-+      }
-+    else
-+      {
-+	pxe_mode = pxe->mode;
-+	packet_buf = (grub_uint8_t *) &pxe_mode->dhcp_ack;
-+	packet_bufsz = sizeof (pxe_mode->dhcp_ack);
-+	ipv6 = pxe_mode->using_ipv6;
-+      }
++  conf = grub_efi_open_protocol (hnd, &ip4_config_guid,
++				GRUB_EFI_OPEN_PROTOCOL_GET_PROTOCOL);
++
++  if (!conf)
++    return 0;
++
++  addrs  = grub_malloc (data_size);
++  if (!addrs)
++    return 0;
++
++  status = efi_call_4 (conf->get_data, conf,
++		      GRUB_EFI_IP4_CONFIG2_DATA_TYPE_DNSSERVER,
++		      &data_size, addrs);
++
++  if (status == GRUB_EFI_BUFFER_TOO_SMALL)
++    {
++      grub_free (addrs);
++      addrs  = grub_malloc (data_size);
++      if (!addrs)
++	return 0;
++
++      status = efi_call_4 (conf->get_data,  conf,
++			  GRUB_EFI_IP4_CONFIG2_DATA_TYPE_DNSSERVER,
++			  &data_size, addrs);
++    }
++
++  if (status != GRUB_EFI_SUCCESS)
++    {
++      grub_free (addrs);
++      return 0;
++    }
++
++  *num_dns = data_size / sizeof (grub_efi_ipv4_address_t);
++  return addrs;
++}
++
++static grub_efi_ipv6_address_t *
++grub_dns_server_ip6_address (grub_efi_device_path_t *dp, grub_efi_uintn_t *num_dns)
++{
++  grub_efi_handle_t hnd;
++  grub_efi_status_t status;
++  grub_efi_ip6_config_protocol_t *conf;
++  grub_efi_ipv6_address_t *addrs;
++  grub_efi_uintn_t data_size = 1 * sizeof (grub_efi_ipv6_address_t);
++
++  hnd = grub_efi_locate_device_path (&ip6_config_guid, dp, NULL);
++
++  if (!hnd)
++    return 0;
++
++  conf = grub_efi_open_protocol (hnd, &ip6_config_guid,
++				GRUB_EFI_OPEN_PROTOCOL_GET_PROTOCOL);
++
++  if (!conf)
++    return 0;
++
++  addrs  = grub_malloc (data_size);
++  if (!addrs)
++    return 0;
++
++  status = efi_call_4 (conf->get_data, conf,
++		      GRUB_EFI_IP6_CONFIG_DATA_TYPE_DNSSERVER,
++		      &data_size, addrs);
++
++  if (status == GRUB_EFI_BUFFER_TOO_SMALL)
++    {
++      grub_free (addrs);
++      addrs  = grub_malloc (data_size);
++      if (!addrs)
++	return 0;
++
++      status = efi_call_4 (conf->get_data,  conf,
++			  GRUB_EFI_IP6_CONFIG_DATA_TYPE_DNSSERVER,
++			  &data_size, addrs);
++    }
++
++  if (status != GRUB_EFI_SUCCESS)
++    {
++      grub_free (addrs);
++      return 0;
++    }
++
++  *num_dns = data_size / sizeof (grub_efi_ipv6_address_t);
++  return addrs;
++}
++
+ static struct grub_net_buff *
+ grub_efinet_create_dhcp_ack_from_device_path (grub_efi_device_path_t *dp, int *use_ipv6)
+ {
+@@ -377,6 +498,8 @@ grub_efinet_create_dhcp_ack_from_device_path (grub_efi_device_path_t *dp, int *u
+       grub_efi_ipv4_device_path_t *ipv4 = (grub_efi_ipv4_device_path_t *) ldp;
+       struct grub_net_bootp_packet *bp;
+       grub_uint8_t *ptr;
++      grub_efi_ipv4_address_t *dns;
++      grub_efi_uintn_t num_dns;
  
--    if (pxe_mode->using_ipv6)
-+    if (ipv6)
-       {
- 	grub_net_configure_by_dhcpv6_reply (card->name, card, 0,
- 					    (struct grub_net_dhcp6_packet *)
--					    &pxe_mode->dhcp_ack,
--					    sizeof (pxe_mode->dhcp_ack),
-+					    packet_buf,
-+					    packet_bufsz,
- 					    1, device, path);
- 	if (grub_errno)
- 	  grub_print_error ();
-@@ -393,10 +639,14 @@ grub_efi_net_config_real (grub_efi_handle_t hnd, char **device,
-       {
- 	grub_net_configure_by_dhcp_ack (card->name, card, 0,
- 					(struct grub_net_bootp_packet *)
--					&pxe_mode->dhcp_ack,
--					sizeof (pxe_mode->dhcp_ack),
-+					packet_buf,
-+					packet_bufsz,
- 					1, device, path);
-       }
+       bp = (struct grub_net_bootp_packet *) nb->tail;
+       err = grub_netbuff_put (nb, sizeof (*bp) + 4);
+@@ -438,6 +561,25 @@ grub_efinet_create_dhcp_ack_from_device_path (grub_efi_device_path_t *dp, int *u
+       *ptr++ = sizeof ("HTTPClient") - 1;
+       grub_memcpy (ptr, "HTTPClient", sizeof ("HTTPClient") - 1);
+ 
++      dns = grub_dns_server_ip4_address (dp, &num_dns);
++      if (dns)
++	{
++	  grub_efi_uintn_t size_dns = sizeof (*dns) * num_dns;
 +
-+    if (nb)
-+      grub_netbuff_free (nb);
++	  ptr = nb->tail;
++	  err = grub_netbuff_put (nb, size_dns + 2);
++	  if (err)
++	    {
++	      grub_free (ddp);
++	      grub_netbuff_free (nb);
++	      return NULL;
++	    }
++	  *ptr++ = GRUB_NET_BOOTP_DNS;
++	  *ptr++ = size_dns;
++	  grub_memcpy (ptr, dns, size_dns);
++	  grub_free (dns);
++	}
 +
-     return;
-   }
- }
+       ptr = nb->tail;
+       err = grub_netbuff_put (nb, 1);
+       if (err)
+@@ -470,6 +612,8 @@ grub_efinet_create_dhcp_ack_from_device_path (grub_efi_device_path_t *dp, int *u
+       struct grub_net_dhcp6_option *opt;
+       struct grub_net_dhcp6_option_iana *iana;
+       struct grub_net_dhcp6_option_iaaddr *iaaddr;
++      grub_efi_ipv6_address_t *dns;
++      grub_efi_uintn_t num_dns;
+ 
+       d6p = (struct grub_net_dhcp6_packet *)nb->tail;
+       err = grub_netbuff_put (nb, sizeof(*d6p));
+@@ -533,6 +677,25 @@ grub_efinet_create_dhcp_ack_from_device_path (grub_efi_device_path_t *dp, int *u
+       opt->len = grub_cpu_to_be16 (uri_len);
+       grub_memcpy (opt->data, uri_dp->uri, uri_len);
+ 
++      dns = grub_dns_server_ip6_address (dp, &num_dns);
++      if (dns)
++	{
++	  grub_efi_uintn_t size_dns = sizeof (*dns) * num_dns;
++
++	  opt = (struct grub_net_dhcp6_option *)nb->tail;
++	  err = grub_netbuff_put (nb, sizeof(*opt) + size_dns);
++	  if (err)
++	  {
++	    grub_free (ddp);
++	    grub_netbuff_free (nb);
++	    return NULL;
++	  }
++	  opt->code = grub_cpu_to_be16_compile_time (GRUB_NET_DHCP6_OPTION_DNS_SERVERS);
++	  opt->len = grub_cpu_to_be16 (size_dns);
++	  grub_memcpy (opt->data, dns, size_dns);
++	  grub_free (dns);
++	}
++
+       *use_ipv6 = 1;
+     }
+ 
 diff --git a/include/grub/efi/api.h b/include/grub/efi/api.h
-index 92f9b5a..d5a1256 100644
+index d5a1256..99ba068 100644
 --- a/include/grub/efi/api.h
 +++ b/include/grub/efi/api.h
-@@ -825,6 +825,8 @@ struct grub_efi_ipv4_device_path
-   grub_efi_uint16_t remote_port;
-   grub_efi_uint16_t protocol;
-   grub_efi_uint8_t static_ip_address;
-+  grub_efi_ipv4_address_t gateway_ip_address;
-+  grub_efi_ipv4_address_t subnet_mask;
- } GRUB_PACKED;
- typedef struct grub_efi_ipv4_device_path grub_efi_ipv4_device_path_t;
+@@ -334,6 +334,16 @@
+       { 0x8B, 0x8C, 0xE2, 0x1B, 0x01, 0xAE, 0xF2, 0xB7 } \
+   }
  
-@@ -879,6 +881,15 @@ struct grub_efi_sata_device_path
- } GRUB_PACKED;
- typedef struct grub_efi_sata_device_path grub_efi_sata_device_path_t;
- 
-+#define GRUB_EFI_URI_DEVICE_PATH_SUBTYPE		24
++#define GRUB_EFI_IP4_CONFIG2_PROTOCOL_GUID \
++  { 0x5b446ed1, 0xe30b, 0x4faa, \
++      { 0x87, 0x1a, 0x36, 0x54, 0xec, 0xa3, 0x60, 0x80 } \
++  }
 +
-+struct grub_efi_uri_device_path
++#define GRUB_EFI_IP6_CONFIG_PROTOCOL_GUID \
++  { 0x937fe521, 0x95ae, 0x4d1a, \
++      { 0x89, 0x29, 0x48, 0xbc, 0xd9, 0x0a, 0xd3, 0x1a } \
++  }
++
+ struct grub_efi_sal_system_table
+ {
+   grub_uint32_t signature;
+@@ -1749,6 +1759,72 @@ struct grub_efi_block_io
+ };
+ typedef struct grub_efi_block_io grub_efi_block_io_t;
+ 
++enum grub_efi_ip4_config2_data_type {
++  GRUB_EFI_IP4_CONFIG2_DATA_TYPE_INTERFACEINFO,
++  GRUB_EFI_IP4_CONFIG2_DATA_TYPE_POLICY,
++  GRUB_EFI_IP4_CONFIG2_DATA_TYPE_MANUAL_ADDRESS,
++  GRUB_EFI_IP4_CONFIG2_DATA_TYPE_GATEWAY,
++  GRUB_EFI_IP4_CONFIG2_DATA_TYPE_DNSSERVER,
++  GRUB_EFI_IP4_CONFIG2_DATA_TYPE_MAXIMUM
++};
++typedef enum grub_efi_ip4_config2_data_type grub_efi_ip4_config2_data_type_t;
++
++struct grub_efi_ip4_config2_protocol
 +{
-+  grub_efi_device_path_t header;
-+  grub_efi_uint8_t uri[0];
-+} GRUB_PACKED;
-+typedef struct grub_efi_uri_device_path grub_efi_uri_device_path_t;
++  grub_efi_status_t (*set_data) (struct grub_efi_ip4_config2_protocol *this,
++				 grub_efi_ip4_config2_data_type_t data_type,
++				 grub_efi_uintn_t data_size,
++				 void *data);
 +
- #define GRUB_EFI_VENDOR_MESSAGING_DEVICE_PATH_SUBTYPE	10
++  grub_efi_status_t (*get_data) (struct grub_efi_ip4_config2_protocol *this,
++				 grub_efi_ip4_config2_data_type_t data_type,
++				 grub_efi_uintn_t *data_size,
++				 void *data);
++
++  grub_efi_status_t (*register_data_notify) (struct grub_efi_ip4_config2_protocol *this,
++					     grub_efi_ip4_config2_data_type_t data_type,
++					     grub_efi_event_t event);
++
++  grub_efi_status_t (*unregister_datanotify) (struct grub_efi_ip4_config2_protocol *this,
++					     grub_efi_ip4_config2_data_type_t data_type,
++					     grub_efi_event_t event);
++};
++typedef struct grub_efi_ip4_config2_protocol grub_efi_ip4_config2_protocol_t;
++
++enum grub_efi_ip6_config_data_type {
++  GRUB_EFI_IP6_CONFIG_DATA_TYPE_INTERFACEINFO,
++  GRUB_EFI_IP6_CONFIG_DATA_TYPE_ALT_INTERFACEID,
++  GRUB_EFI_IP6_CONFIG_DATA_TYPE_POLICY,
++  GRUB_EFI_IP6_CONFIG_DATA_TYPE_DUP_ADDR_DETECT_TRANSMITS,
++  GRUB_EFI_IP6_CONFIG_DATA_TYPE_MANUAL_ADDRESS,
++  GRUB_EFI_IP6_CONFIG_DATA_TYPE_GATEWAY,
++  GRUB_EFI_IP6_CONFIG_DATA_TYPE_DNSSERVER,
++  GRUB_EFI_IP6_CONFIG_DATA_TYPE_MAXIMUM
++};
++typedef enum grub_efi_ip6_config_data_type grub_efi_ip6_config_data_type_t;
++
++struct grub_efi_ip6_config_protocol
++{
++  grub_efi_status_t (*set_data) (struct grub_efi_ip6_config_protocol *this,
++				 grub_efi_ip6_config_data_type_t data_type,
++				 grub_efi_uintn_t data_size,
++				 void *data);
++
++  grub_efi_status_t (*get_data) (struct grub_efi_ip6_config_protocol *this,
++				 grub_efi_ip6_config_data_type_t data_type,
++				 grub_efi_uintn_t *data_size,
++				 void *data);
++
++  grub_efi_status_t (*register_data_notify) (struct grub_efi_ip6_config_protocol *this,
++					     grub_efi_ip6_config_data_type_t data_type,
++					     grub_efi_event_t event);
++
++  grub_efi_status_t (*unregister_datanotify) (struct grub_efi_ip6_config_protocol *this,
++					     grub_efi_ip6_config_data_type_t data_type,
++					     grub_efi_event_t event);
++};
++typedef struct grub_efi_ip6_config_protocol grub_efi_ip6_config_protocol_t;
++
+ #if (GRUB_TARGET_SIZEOF_VOID_P == 4) || defined (__ia64__) \
+   || defined (__aarch64__) || defined (__MINGW64__) || defined (__CYGWIN__)
  
- /* Media Device Path.  */
 -- 
 2.6.6
 
