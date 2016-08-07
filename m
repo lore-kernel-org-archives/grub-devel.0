@@ -1,55 +1,59 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1bWDKa-0006da-9K
-	for mharc-grub-devel@gnu.org; Sat, 06 Aug 2016 21:56:48 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:44089)
+	id 1bWDKb-0006eR-FN
+	for mharc-grub-devel@gnu.org; Sat, 06 Aug 2016 21:56:49 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:44105)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <nvinson234@gmail.com>) id 1bWDKT-0006dE-LN
-	for grub-devel@gnu.org; Sat, 06 Aug 2016 21:56:43 -0400
+	(envelope-from <nvinson234@gmail.com>) id 1bWDKX-0006dK-Cg
+	for grub-devel@gnu.org; Sat, 06 Aug 2016 21:56:48 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <nvinson234@gmail.com>) id 1bWDKS-0003gP-D9
-	for grub-devel@gnu.org; Sat, 06 Aug 2016 21:56:41 -0400
-Received: from mail-pa0-x243.google.com ([2607:f8b0:400e:c03::243]:35076)
+	(envelope-from <nvinson234@gmail.com>) id 1bWDKS-0003gV-Q1
+	for grub-devel@gnu.org; Sat, 06 Aug 2016 21:56:42 -0400
+Received: from mail-pa0-x241.google.com ([2607:f8b0:400e:c03::241]:36747)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <nvinson234@gmail.com>) id 1bWDKS-0003gH-59
+	(envelope-from <nvinson234@gmail.com>) id 1bWDKS-0003gJ-F7
 	for grub-devel@gnu.org; Sat, 06 Aug 2016 21:56:40 -0400
-Received: by mail-pa0-x243.google.com with SMTP id cf3so21537053pad.2
-	for <grub-devel@gnu.org>; Sat, 06 Aug 2016 18:56:39 -0700 (PDT)
+Received: by mail-pa0-x241.google.com with SMTP id ez1so21595826pab.3
+	for <grub-devel@gnu.org>; Sat, 06 Aug 2016 18:56:40 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=from:to:cc:subject:date:message-id;
-	bh=PxX45lRDeSm8QVnf8lRv+rSCZTytPcAm1tjz1v1uqTo=;
-	b=Z2AeHfXMp1gB7X1Hd9DvuHvtmI4rCpkX3Xz3IdUvVl0BHeJzpLBeR2H9teL4jAJMrP
-	PpM0gqOqCku19LVHnWNjNf3QDQr+A1z2RtMgct0AP11HJuSCgVziijcsDGKcETCrdbgo
-	reM11Qs94fqIAl6kWI96dJZMZ30P7lX7tNCdDm8wXzq9hI6a8UkePut86mySr5lNND52
-	8QfeO+mezauj9KdhdGpGj48LEHFNyC5y/PAfdoJxZtbaziPSjoj7LNVMBIj7ZLDDvd/U
-	ssZYH+twe9UbjWg2JMme3rLQvOavnXtdoBDOXogIkOpcrVzYZy3UmUNzp0vWKeew58Id
-	bPog==
+	h=from:to:cc:subject:date:message-id:in-reply-to:references;
+	bh=tq/JsBkjq3Fzknbcsw8Iq3J/JRTcXjT0HnnSFnllZhI=;
+	b=mDRYXs9VUq1z/ibz4RfHjFHA4Her6iEX0GPNmQPXsrHN/CuTw9W3hVOCWcR+592R9X
+	BiPATjm6CDBVoLnEqaq2onDiAJGXpqaBlRUXroZilkFJQooicHGAlOia2PzRfzxce5wE
+	mX/ebQL1SGWfzE7dPCjkeGLd4NRfHWm4AePBJ9dfxmbjV2ulLAJDfpV9w67LgLOKztXW
+	tB/qHyUsG8hJhHlso223+aCv3fnwRDecpJcG5DHLcOoDjok4Xgd943JIVHH95xnBenae
+	1IH5jP4+deaAj6BcvzxCld25C5hZL3xlkRdvfolTXvQSw0wppiWyI6W3iCPmwEp4bl5/
+	Re8Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20130820;
-	h=x-gm-message-state:from:to:cc:subject:date:message-id;
-	bh=PxX45lRDeSm8QVnf8lRv+rSCZTytPcAm1tjz1v1uqTo=;
-	b=GfUtHI7m39l+XhoKIidItfemnXMdkf4bADRfJeZuWfQ2vQ52rQXnXHRO8oQC+yYiYl
-	GmaHXKRP7A6PPrNZ/RSxH4QPJng0RCTyqRutpcLbW6pHZYT8RibFU4ezihtfT5iTYvHR
-	mQzAIVOI0KMzfEBSyjJA4YzDjfhmHTX4slnBKTzrGIPT2ZVphrcyA61oPFrcOeCt4Sgi
-	Mhdyt/jsul1KdRQSv6Ie8WuQzFqiBiA1UTTJK1Gqi0kidAuhKdJwJB3D87wzjDlEWI2S
-	+4UU+2iCDPM4dx+MooQx6D8z5LPJybS/8yoEf1bJur0wrnLoqdJ0nemf5qV6Gu5a6ElJ
-	pPoQ==
-X-Gm-Message-State: AEkoout8YOObVrn7Rj8KlLS7B91KVv/6PyKAaPRlJYLIeU/Obk/v8eyh2j2IPiHSldL+5g==
-X-Received: by 10.66.158.104 with SMTP id wt8mr148609709pab.64.1470534998985; 
-	Sat, 06 Aug 2016 18:56:38 -0700 (PDT)
+	h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
+	:references;
+	bh=tq/JsBkjq3Fzknbcsw8Iq3J/JRTcXjT0HnnSFnllZhI=;
+	b=eZhWGTsJP8UluyrjKgs6P4dE1USQ9wlK+xpAVjhZyYBtzeZoqsGFhKQzeQUPQtBVn1
+	A6vHo2IWNZEcUTLDfnxifiA9BTxiQckHGgctlm1Wbj6Wzj1m+RNMTTbxAzV+RPP55qFU
+	nCGSJSmwDFXCtl6/6xJRkWo9qpLHNPzoQv1TLOAfizbttv7EMnoKlVGm57N81536mt73
+	8kKhwZJ1gR76oUWDiNnePwEdoFsDG5dFXUdwru0J8krhbQR7ZiMNgYye51/r+/+9Al6J
+	YCQ7WcGu357KRNxdHAw9GynIajgB4PKRuR5v1uw7q4li3ZfazntbOdmmPvATn2IHFoSk
+	IQBg==
+X-Gm-Message-State: AEkooutwDtsfQu2gZ2+1D3TbUheCI2BS0Ro72+Y3paErAP9+bsdHdLbzPJtNFr+1kL+f6Q==
+X-Received: by 10.66.90.34 with SMTP id bt2mr147878103pab.139.1470534999599;
+	Sat, 06 Aug 2016 18:56:39 -0700 (PDT)
 Received: from localhost.localdomain ([2601:602:9c00:cf41:a15c:1ca:cdf1:57a3])
 	by smtp.googlemail.com with ESMTPSA id
-	15sm37802061pfz.36.2016.08.06.18.56.38
+	15sm37802061pfz.36.2016.08.06.18.56.39
 	(version=TLS1_2 cipher=ECDHE-RSA-AES128-SHA bits=128/128);
-	Sat, 06 Aug 2016 18:56:38 -0700 (PDT)
+	Sat, 06 Aug 2016 18:56:39 -0700 (PDT)
 From: Nicholas Vinson <nvinson234@gmail.com>
 To: grub-devel@gnu.org
 Cc: Nicholas Vinson <nvinson234@gmail.com>
-Subject: [GRUB PARTUUID PATCH V2 0/2] Add PARTUUID detection support
-Date: Sat,  6 Aug 2016 18:56:30 -0700
-Message-Id: <20160807015632.32562-1-nvinson234@gmail.com>
+Subject: [GRUB PARTUUID PATCH V2 1/2] Add PARTUUID detection support to
+	grub-probe
+Date: Sat,  6 Aug 2016 18:56:31 -0700
+Message-Id: <20160807015632.32562-2-nvinson234@gmail.com>
 X-Mailer: git-send-email 2.9.2
+In-Reply-To: <20160807015632.32562-1-nvinson234@gmail.com>
+References: <20160807015632.32562-1-nvinson234@gmail.com>
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2607:f8b0:400e:c03::243
+X-Received-From: 2607:f8b0:400e:c03::241
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -61,75 +65,141 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 07 Aug 2016 01:56:43 -0000
+X-List-Received-Date: Sun, 07 Aug 2016 01:56:48 -0000
 
-Changes from Patch v1:
-    - Added GRUB_ENABLE_LINUX_PARTUUID variable description to grub.texi
+Add PARTUUID detection to grub-probe.  The grub-probe utility is used by
+grub-mkconfig to determine the filesystem [GU]UID, so updating it to be
+able to return partition [GU]UIDs seemed like the natural choice.  The
+other obvious choice was to rely on Linux userland tools and /dev file
+structure which would added to the runtime dependencies of grub-probe.
 
-    - Removed added gpt_part_guid copy logic from
-      grub_gpt_partition_map_iterate()
+Signed-off-by: Nicholas Vinson <nvinson234@gmail.com>
+---
+ util/grub-probe.c | 83 +++++++++++++++++++++++++++++++++++++++++++++----------
+ 1 file changed, 68 insertions(+), 15 deletions(-)
 
-    - Removed added NT disk signature copy logic from
-      grub_partition_msdos_iterate()
-
-    - Removed modifications to partition number increment logic
-
-    - Removed added guid union definition.
-
-    - Added GRUB_ENABLE_LINUX_PARTUUID to grub-mkconfig.in export list
-
-    - Moved PRINT_GPT_PARTTYPE printing logic to print_gpt_guid()
-      function in grub-probe.c
-
-    - Updated PRINT_GPT_PARTTYPE case to call print_gpt_guid() function
-      in grub-probe.c.
-
-    - Created probe_partuuid() function in grub-probe.c
-
-    - Updated print == PRINT_PARTUUID check logic in probe() to call
-      probe_partuuid().
-
-    - Updated UUID logic in 10_linux.in to enable root=PARTUUID feature
-      only if GRUB_DISABLE_LINUX_UUID is not set to true,
-      and GRUB_DEVICE_PARTUUID is not empty, GRUB_ENABLE_LINUX_PARTUUID
-      is set to true.
-
-Hello,
-
-This is a request to add PARTUUID detection support grub-probe for MBR
-and GPT partition schemes.  The Linux kernel supports mounting the root
-filesystem by Linux device name or by the Partition [GU]UID.  GRUB's
-mkconfig, however, currently only supports specifying the rootfs in the
-kernel command-line by Linux device name unless an initramfs is also
-present.  When an initramfs is present GRUB's mkconfig will set the
-kernel's root parameter value to either the Linux device name or to the
-filesystem [GU]UID.
-
-Therefore, the only way to protect a Linux system from failing to boot
-when its Linux storage device names change is to either manually edit
-grub.cfg or /etc/default/grub and append root=PARTUUID=xxx to the
-command-line or create an initramfs that understands how to mount
-devices by filesystem [G]UID and let grub-mkconfig pass the filesystem
-[GU]UID to the initramfs.
-
-The goal of this patch set is to enable root=PARTUUID=xxx support in
-grub-mkconfig, so that users don't have to manually edit
-/etc/default/grub or grub.cfg, or create an initramfs for the sole
-purpose of having a robust bootloader configuration for Linux.
-
-Thanks,
-Nicholas Vinson
-
-Nicholas Vinson (2):
-  Add PARTUUID detection support to grub-probe
-  Update grub script template files
-
- docs/grub.texi          | 13 ++++++++
- util/grub-mkconfig.in   |  3 ++
- util/grub-probe.c       | 83 ++++++++++++++++++++++++++++++++++++++++---------
- util/grub.d/10_linux.in | 13 ++++++--
- 4 files changed, 95 insertions(+), 17 deletions(-)
-
+diff --git a/util/grub-probe.c b/util/grub-probe.c
+index 8ac527d..97daac6 100644
+--- a/util/grub-probe.c
++++ b/util/grub-probe.c
+@@ -62,6 +62,7 @@ enum {
+   PRINT_DRIVE,
+   PRINT_DEVICE,
+   PRINT_PARTMAP,
++  PRINT_PARTUUID,
+   PRINT_ABSTRACTION,
+   PRINT_CRYPTODISK_UUID,
+   PRINT_HINT_STR,
+@@ -85,6 +86,7 @@ static const char *targets[] =
+     [PRINT_DRIVE]              = "drive",
+     [PRINT_DEVICE]             = "device",
+     [PRINT_PARTMAP]            = "partmap",
++    [PRINT_PARTUUID]           = "partuuid",
+     [PRINT_ABSTRACTION]        = "abstraction",
+     [PRINT_CRYPTODISK_UUID]    = "cryptodisk_uuid",
+     [PRINT_HINT_STR]           = "hints_string",
+@@ -168,6 +170,65 @@ probe_partmap (grub_disk_t disk, char delim)
+ }
+ 
+ static void
++print_gpt_guid(const struct grub_gpt_partentry gptdata)
++{
++  grub_gpt_part_type_t gpttype;
++  gpttype.data1 = grub_le_to_cpu32 (gptdata.type.data1);
++  gpttype.data2 = grub_le_to_cpu16 (gptdata.type.data2);
++  gpttype.data3 = grub_le_to_cpu16 (gptdata.type.data3);
++  grub_memcpy (gpttype.data4, gptdata.type.data4, 8);
++
++  grub_printf ("%08x-%04x-%04x-%02x%02x-%02x%02x%02x%02x%02x%02x",
++	       gpttype.data1, gpttype.data2, gpttype.data3, gpttype.data4[0],
++	       gpttype.data4[1], gpttype.data4[2], gpttype.data4[3],
++	       gpttype.data4[4], gpttype.data4[5], gpttype.data4[6],
++	       gpttype.data4[7]);
++}
++
++static void
++probe_partuuid (grub_disk_t disk, char delim)
++{
++  if (disk->partition)
++    {
++      if (strcmp(disk->partition->partmap->name, "gpt") == 0)
++	{
++	  const int guid_offset = 16;
++
++	  grub_partition_t p = disk->partition;
++	  struct grub_gpt_partentry gptdata;
++
++	  disk->partition = p->parent;
++
++	  if (grub_disk_read (disk, p->offset, p->index + guid_offset,
++			      sizeof(gptdata), &gptdata) == 0)
++	    print_gpt_guid (gptdata);
++
++	  disk->partition = p;
++	}
++      else if (strcmp(disk->partition->partmap->name, "msdos") == 0)
++	{
++	    /*
++	     * The partition GUID for MSDOS is the partition number (starting
++	     * with 1) prepended with the NT disk signature.
++	     */
++	    const int nt_disk_sig_offset = 440;
++	    grub_uint32_t nt_disk_sig;
++	    grub_partition_t p = disk->partition;
++
++	    disk->partition = p->parent;
++
++	    if (grub_disk_read (disk, 0, nt_disk_sig_offset, sizeof(nt_disk_sig),
++				&nt_disk_sig) == 0)
++	      {
++		nt_disk_sig = grub_le_to_cpu32(nt_disk_sig);
++		grub_printf ("%08x-%02x", nt_disk_sig, 1 + p->number);
++	      }
++	    disk->partition = p;
++	}
++    }
++}
++
++static void
+ probe_cryptodisk_uuid (grub_disk_t disk, char delim)
+ {
+   grub_disk_memberlist_t list = NULL, tmp;
+@@ -621,6 +682,12 @@ probe (const char *path, char **device_names, char delim)
+ 	/* Check if dev->disk itself is contained in a partmap.  */
+ 	probe_partmap (dev->disk, delim);
+ 
++      else if (print == PRINT_PARTUUID)
++	{
++	  probe_partuuid (dev->disk, delim);
++	  putchar (delim);
++	}
++
+       else if (print == PRINT_MSDOS_PARTTYPE)
+ 	{
+ 	  if (dev->disk->partition
+@@ -641,21 +708,7 @@ probe (const char *path, char **device_names, char delim)
+ 
+               if (grub_disk_read (dev->disk, p->offset, p->index,
+                                   sizeof (gptdata), &gptdata) == 0)
+-                {
+-                  grub_gpt_part_type_t gpttype;
+-                  gpttype.data1 = grub_le_to_cpu32 (gptdata.type.data1);
+-                  gpttype.data2 = grub_le_to_cpu16 (gptdata.type.data2);
+-                  gpttype.data3 = grub_le_to_cpu16 (gptdata.type.data3);
+-                  grub_memcpy (gpttype.data4, gptdata.type.data4, 8);
+-
+-                  grub_printf ("%08x-%04x-%04x-%02x%02x-%02x%02x%02x%02x%02x%02x",
+-                               gpttype.data1, gpttype.data2,
+-                               gpttype.data3, gpttype.data4[0], 
+-                               gpttype.data4[1], gpttype.data4[2],
+-                               gpttype.data4[3], gpttype.data4[4],
+-                               gpttype.data4[5], gpttype.data4[6],
+-                               gpttype.data4[7]);
+-                }
++		print_gpt_guid(gptdata);
+               dev->disk->partition = p;
+             }
+           putchar (delim);
 -- 
 2.9.2
 
