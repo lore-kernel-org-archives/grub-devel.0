@@ -1,42 +1,42 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1bWDKb-0006eR-FN
-	for mharc-grub-devel@gnu.org; Sat, 06 Aug 2016 21:56:49 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:44105)
+	id 1bWDKe-0006gl-KN
+	for mharc-grub-devel@gnu.org; Sat, 06 Aug 2016 21:56:52 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:44104)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <nvinson234@gmail.com>) id 1bWDKX-0006dK-Cg
-	for grub-devel@gnu.org; Sat, 06 Aug 2016 21:56:48 -0400
+	(envelope-from <nvinson234@gmail.com>) id 1bWDKX-0006dJ-U5
+	for grub-devel@gnu.org; Sat, 06 Aug 2016 21:56:51 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <nvinson234@gmail.com>) id 1bWDKS-0003gV-Q1
-	for grub-devel@gnu.org; Sat, 06 Aug 2016 21:56:42 -0400
-Received: from mail-pa0-x241.google.com ([2607:f8b0:400e:c03::241]:36747)
+	(envelope-from <nvinson234@gmail.com>) id 1bWDKT-0003gn-J8
+	for grub-devel@gnu.org; Sat, 06 Aug 2016 21:56:43 -0400
+Received: from mail-pa0-x242.google.com ([2607:f8b0:400e:c03::242]:36747)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <nvinson234@gmail.com>) id 1bWDKS-0003gJ-F7
-	for grub-devel@gnu.org; Sat, 06 Aug 2016 21:56:40 -0400
-Received: by mail-pa0-x241.google.com with SMTP id ez1so21595826pab.3
-	for <grub-devel@gnu.org>; Sat, 06 Aug 2016 18:56:40 -0700 (PDT)
+	(envelope-from <nvinson234@gmail.com>) id 1bWDKT-0003ga-8g
+	for grub-devel@gnu.org; Sat, 06 Aug 2016 21:56:41 -0400
+Received: by mail-pa0-x242.google.com with SMTP id ez1so21595840pab.3
+	for <grub-devel@gnu.org>; Sat, 06 Aug 2016 18:56:41 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=from:to:cc:subject:date:message-id:in-reply-to:references;
-	bh=tq/JsBkjq3Fzknbcsw8Iq3J/JRTcXjT0HnnSFnllZhI=;
-	b=mDRYXs9VUq1z/ibz4RfHjFHA4Her6iEX0GPNmQPXsrHN/CuTw9W3hVOCWcR+592R9X
-	BiPATjm6CDBVoLnEqaq2onDiAJGXpqaBlRUXroZilkFJQooicHGAlOia2PzRfzxce5wE
-	mX/ebQL1SGWfzE7dPCjkeGLd4NRfHWm4AePBJ9dfxmbjV2ulLAJDfpV9w67LgLOKztXW
-	tB/qHyUsG8hJhHlso223+aCv3fnwRDecpJcG5DHLcOoDjok4Xgd943JIVHH95xnBenae
-	1IH5jP4+deaAj6BcvzxCld25C5hZL3xlkRdvfolTXvQSw0wppiWyI6W3iCPmwEp4bl5/
-	Re8Q==
+	bh=BB1qlfxKlJR3Si4lvYTou4T/9pjdw4/XNDYepuUK6Bs=;
+	b=F07xcsfxApC1eCQdQWEeIeieYqw58T+yb4zNONR7nrneQJ01JxpldNeoO5y2hftqHs
+	AyLHq1MQFaGHd6inMHIUaEVl2aGt/c94yfU1/mUpOPBDTo2m2mPy2qLYzXhL10joOIqi
+	q+89/7YuzouvzY/K3BzIkFrksPvNToiR5JE/NflZzjAMj091Pohg9c2HzG1MP/uvd9o6
+	Xvuyzv5BJqsJcspt3G+x38kzOAAC7S/ClxLkikL4bc4Vt/eCEhqiTGHXRxJ83066XWCt
+	918Q0rbeIHkbgThaeRfcVHh5J/SqbMNr5qpR0RNVtUVILWzaB13sjB0oC2uSlafmxWAs
+	dsjA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20130820;
 	h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
 	:references;
-	bh=tq/JsBkjq3Fzknbcsw8Iq3J/JRTcXjT0HnnSFnllZhI=;
-	b=eZhWGTsJP8UluyrjKgs6P4dE1USQ9wlK+xpAVjhZyYBtzeZoqsGFhKQzeQUPQtBVn1
-	A6vHo2IWNZEcUTLDfnxifiA9BTxiQckHGgctlm1Wbj6Wzj1m+RNMTTbxAzV+RPP55qFU
-	nCGSJSmwDFXCtl6/6xJRkWo9qpLHNPzoQv1TLOAfizbttv7EMnoKlVGm57N81536mt73
-	8kKhwZJ1gR76oUWDiNnePwEdoFsDG5dFXUdwru0J8krhbQR7ZiMNgYye51/r+/+9Al6J
-	YCQ7WcGu357KRNxdHAw9GynIajgB4PKRuR5v1uw7q4li3ZfazntbOdmmPvATn2IHFoSk
-	IQBg==
-X-Gm-Message-State: AEkooutwDtsfQu2gZ2+1D3TbUheCI2BS0Ro72+Y3paErAP9+bsdHdLbzPJtNFr+1kL+f6Q==
-X-Received: by 10.66.90.34 with SMTP id bt2mr147878103pab.139.1470534999599;
-	Sat, 06 Aug 2016 18:56:39 -0700 (PDT)
+	bh=BB1qlfxKlJR3Si4lvYTou4T/9pjdw4/XNDYepuUK6Bs=;
+	b=gsmDR+4twnH71GIV5NivGbmq2JvmVK+U5OSCvYJt7ru6FFpkx/A51Not+ci5p/7yek
+	uFREtBmWMRBdH/PFDOIr/Xum/6MllYKdLdntls1++NVMjyMB0LiAHKgljXYz9V0/H9LD
+	EFpOdxOQVUme95IBT376EMJJDkJgWErHHSwR6XySaB2TUSXtYAkqt6+lzYkE+BGkGs9Q
+	UIENDR1vOH+PMOr7tpdZwgQwWd8/o1Id7SeNdu4XKtL1na3xNar5eylMKXndNs4JQ+4E
+	58ok8gYuPa4xsTYxaqgQVhf+pKC/UyISKlDG0LV4eeNZNjkPXhMZy9zusrhf4siKtfkE
+	kjGw==
+X-Gm-Message-State: AEkoouumispwcQ/7vrCKsIPE2rVABBTrNXQGMt/0IY8k3Jdu2uYXn3sn8yPLAhv9QHZtew==
+X-Received: by 10.66.162.4 with SMTP id xw4mr148668532pab.97.1470535000361;
+	Sat, 06 Aug 2016 18:56:40 -0700 (PDT)
 Received: from localhost.localdomain ([2601:602:9c00:cf41:a15c:1ca:cdf1:57a3])
 	by smtp.googlemail.com with ESMTPSA id
 	15sm37802061pfz.36.2016.08.06.18.56.39
@@ -45,15 +45,14 @@ Received: from localhost.localdomain ([2601:602:9c00:cf41:a15c:1ca:cdf1:57a3])
 From: Nicholas Vinson <nvinson234@gmail.com>
 To: grub-devel@gnu.org
 Cc: Nicholas Vinson <nvinson234@gmail.com>
-Subject: [GRUB PARTUUID PATCH V2 1/2] Add PARTUUID detection support to
-	grub-probe
-Date: Sat,  6 Aug 2016 18:56:31 -0700
-Message-Id: <20160807015632.32562-2-nvinson234@gmail.com>
+Subject: [GRUB PARTUUID PATCH V2 2/2] Update grub script template files
+Date: Sat,  6 Aug 2016 18:56:32 -0700
+Message-Id: <20160807015632.32562-3-nvinson234@gmail.com>
 X-Mailer: git-send-email 2.9.2
 In-Reply-To: <20160807015632.32562-1-nvinson234@gmail.com>
 References: <20160807015632.32562-1-nvinson234@gmail.com>
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2607:f8b0:400e:c03::241
+X-Received-From: 2607:f8b0:400e:c03::242
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -65,141 +64,94 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 07 Aug 2016 01:56:48 -0000
+X-List-Received-Date: Sun, 07 Aug 2016 01:56:51 -0000
 
-Add PARTUUID detection to grub-probe.  The grub-probe utility is used by
-grub-mkconfig to determine the filesystem [GU]UID, so updating it to be
-able to return partition [GU]UIDs seemed like the natural choice.  The
-other obvious choice was to rely on Linux userland tools and /dev file
-structure which would added to the runtime dependencies of grub-probe.
+Update grub-mkconfig.in and 10_linux.in to support grub-probe's new
+partuuid target.  Update grub.texi documenation.
 
 Signed-off-by: Nicholas Vinson <nvinson234@gmail.com>
 ---
- util/grub-probe.c | 83 +++++++++++++++++++++++++++++++++++++++++++++----------
- 1 file changed, 68 insertions(+), 15 deletions(-)
+ docs/grub.texi          | 13 +++++++++++++
+ util/grub-mkconfig.in   |  3 +++
+ util/grub.d/10_linux.in | 13 +++++++++++--
+ 3 files changed, 27 insertions(+), 2 deletions(-)
 
-diff --git a/util/grub-probe.c b/util/grub-probe.c
-index 8ac527d..97daac6 100644
---- a/util/grub-probe.c
-+++ b/util/grub-probe.c
-@@ -62,6 +62,7 @@ enum {
-   PRINT_DRIVE,
-   PRINT_DEVICE,
-   PRINT_PARTMAP,
-+  PRINT_PARTUUID,
-   PRINT_ABSTRACTION,
-   PRINT_CRYPTODISK_UUID,
-   PRINT_HINT_STR,
-@@ -85,6 +86,7 @@ static const char *targets[] =
-     [PRINT_DRIVE]              = "drive",
-     [PRINT_DEVICE]             = "device",
-     [PRINT_PARTMAP]            = "partmap",
-+    [PRINT_PARTUUID]           = "partuuid",
-     [PRINT_ABSTRACTION]        = "abstraction",
-     [PRINT_CRYPTODISK_UUID]    = "cryptodisk_uuid",
-     [PRINT_HINT_STR]           = "hints_string",
-@@ -168,6 +170,65 @@ probe_partmap (grub_disk_t disk, char delim)
- }
+diff --git a/docs/grub.texi b/docs/grub.texi
+index 82f6fa4..1f312c6 100644
+--- a/docs/grub.texi
++++ b/docs/grub.texi
+@@ -1405,6 +1405,19 @@ the Linux kernel, using a @samp{root=UUID=...} kernel parameter.  This is
+ usually more reliable, but in some cases it may not be appropriate.  To
+ disable the use of UUIDs, set this option to @samp{true}.
  
- static void
-+print_gpt_guid(const struct grub_gpt_partentry gptdata)
-+{
-+  grub_gpt_part_type_t gpttype;
-+  gpttype.data1 = grub_le_to_cpu32 (gptdata.type.data1);
-+  gpttype.data2 = grub_le_to_cpu16 (gptdata.type.data2);
-+  gpttype.data3 = grub_le_to_cpu16 (gptdata.type.data3);
-+  grub_memcpy (gpttype.data4, gptdata.type.data4, 8);
++@item GRUB_ENABLE_LINUX_PARTUUID
++Normally, when @command{grub-mkconfig} sets the @samp{root=UUID=...} kernel
++parameter, it selects a filesystem UUID.  This works well for Linux systems that
++boot using an initramfs as most implementations support mounting the root
++filesystem this way.  However for Linux systems that do not boot using an
++initramfs, @command{grub-mkconfig} defaults to setting the @samp{root=...}
++kernel parameter to the device name containing the root filesystem.  Setting
++this option to @samp{true} changes the behavior of @command{grub-mkconfig} so
++that it identifies the device containing the root filesystem by the partition
++UUID.  In order to use the @samp{root=PARTUUID=...} kernel parameter, the Linux
++kernel version must be at least 2.6.37 (3.10 for systems using the MSDOS
++partition scheme).
 +
-+  grub_printf ("%08x-%04x-%04x-%02x%02x-%02x%02x%02x%02x%02x%02x",
-+	       gpttype.data1, gpttype.data2, gpttype.data3, gpttype.data4[0],
-+	       gpttype.data4[1], gpttype.data4[2], gpttype.data4[3],
-+	       gpttype.data4[4], gpttype.data4[5], gpttype.data4[6],
-+	       gpttype.data4[7]);
-+}
-+
-+static void
-+probe_partuuid (grub_disk_t disk, char delim)
-+{
-+  if (disk->partition)
-+    {
-+      if (strcmp(disk->partition->partmap->name, "gpt") == 0)
-+	{
-+	  const int guid_offset = 16;
-+
-+	  grub_partition_t p = disk->partition;
-+	  struct grub_gpt_partentry gptdata;
-+
-+	  disk->partition = p->parent;
-+
-+	  if (grub_disk_read (disk, p->offset, p->index + guid_offset,
-+			      sizeof(gptdata), &gptdata) == 0)
-+	    print_gpt_guid (gptdata);
-+
-+	  disk->partition = p;
-+	}
-+      else if (strcmp(disk->partition->partmap->name, "msdos") == 0)
-+	{
-+	    /*
-+	     * The partition GUID for MSDOS is the partition number (starting
-+	     * with 1) prepended with the NT disk signature.
-+	     */
-+	    const int nt_disk_sig_offset = 440;
-+	    grub_uint32_t nt_disk_sig;
-+	    grub_partition_t p = disk->partition;
-+
-+	    disk->partition = p->parent;
-+
-+	    if (grub_disk_read (disk, 0, nt_disk_sig_offset, sizeof(nt_disk_sig),
-+				&nt_disk_sig) == 0)
-+	      {
-+		nt_disk_sig = grub_le_to_cpu32(nt_disk_sig);
-+		grub_printf ("%08x-%02x", nt_disk_sig, 1 + p->number);
-+	      }
-+	    disk->partition = p;
-+	}
-+    }
-+}
-+
-+static void
- probe_cryptodisk_uuid (grub_disk_t disk, char delim)
- {
-   grub_disk_memberlist_t list = NULL, tmp;
-@@ -621,6 +682,12 @@ probe (const char *path, char **device_names, char delim)
- 	/* Check if dev->disk itself is contained in a partmap.  */
- 	probe_partmap (dev->disk, delim);
+ @item GRUB_DISABLE_RECOVERY
+ If this option is set to @samp{true}, disable the generation of recovery
+ mode menu entries.
+diff --git a/util/grub-mkconfig.in b/util/grub-mkconfig.in
+index f8496d2..30ead59 100644
+--- a/util/grub-mkconfig.in
++++ b/util/grub-mkconfig.in
+@@ -134,6 +134,7 @@ fi
+ # Device containing our userland.  Typically used for root= parameter.
+ GRUB_DEVICE="`${grub_probe} --target=device /`"
+ GRUB_DEVICE_UUID="`${grub_probe} --device ${GRUB_DEVICE} --target=fs_uuid 2> /dev/null`" || true
++GRUB_DEVICE_PARTUUID="`${grub_probe} --device ${GRUB_DEVICE} --target=partuuid 2> /dev/null`" || true
  
-+      else if (print == PRINT_PARTUUID)
-+	{
-+	  probe_partuuid (dev->disk, delim);
-+	  putchar (delim);
-+	}
-+
-       else if (print == PRINT_MSDOS_PARTTYPE)
- 	{
- 	  if (dev->disk->partition
-@@ -641,21 +708,7 @@ probe (const char *path, char **device_names, char delim)
+ # Device containing our /boot partition.  Usually the same as GRUB_DEVICE.
+ GRUB_DEVICE_BOOT="`${grub_probe} --target=device /boot`"
+@@ -182,6 +183,7 @@ if [ "x${GRUB_ACTUAL_DEFAULT}" = "xsaved" ] ; then GRUB_ACTUAL_DEFAULT="`"${grub
+ # override them.
+ export GRUB_DEVICE \
+   GRUB_DEVICE_UUID \
++  GRUB_DEVICE_PARTUUID \
+   GRUB_DEVICE_BOOT \
+   GRUB_DEVICE_BOOT_UUID \
+   GRUB_FS \
+@@ -215,6 +217,7 @@ export GRUB_DEFAULT \
+   GRUB_TERMINAL_OUTPUT \
+   GRUB_SERIAL_COMMAND \
+   GRUB_DISABLE_LINUX_UUID \
++  GRUB_ENABLE_LINUX_PARTUUID \
+   GRUB_DISABLE_RECOVERY \
+   GRUB_VIDEO_BACKEND \
+   GRUB_GFXMODE \
+diff --git a/util/grub.d/10_linux.in b/util/grub.d/10_linux.in
+index de9044c..71675fa 100644
+--- a/util/grub.d/10_linux.in
++++ b/util/grub.d/10_linux.in
+@@ -220,8 +220,17 @@ while [ "x$list" != "x" ] ; do
+     gettext_printf "Found initrd image: %s\n" "${dirname}/${initrd}" >&2
+   elif test -z "${initramfs}" ; then
+     # "UUID=" and "ZFS=" magic is parsed by initrd or initramfs.  Since there's
+-    # no initrd or builtin initramfs, it can't work here.
+-    linux_root_device_thisversion=${GRUB_DEVICE}
++    # no initrd or builtin initramfs, it can't work here.  However, if
++    # GRUB_DEVICE_PARTUUID is not empty we can use that here if
++    # GRUD_DISABLE_LINUX_UUID is not set to true and GRUB_ENABLE_LINUX_PARTUUID
++    # is set to true.
++    if [ "x${GRUB_DISABLE_LINUX_UUID}" != "xtrue" ] \
++        && [ "x${GRUB_DEVICE_PARTUUID}" != "x" ]    \
++        && [ "x${GRUB_ENABLE_LINUX_PARTUUID}" = "xtrue" ] ; then
++        linux_root_device_thisversion="PARTUUID=${GRUB_DEVICE_PARTUUID}"
++    else
++        linux_root_device_thisversion=${GRUB_DEVICE}
++    fi
+   fi
  
-               if (grub_disk_read (dev->disk, p->offset, p->index,
-                                   sizeof (gptdata), &gptdata) == 0)
--                {
--                  grub_gpt_part_type_t gpttype;
--                  gpttype.data1 = grub_le_to_cpu32 (gptdata.type.data1);
--                  gpttype.data2 = grub_le_to_cpu16 (gptdata.type.data2);
--                  gpttype.data3 = grub_le_to_cpu16 (gptdata.type.data3);
--                  grub_memcpy (gpttype.data4, gptdata.type.data4, 8);
--
--                  grub_printf ("%08x-%04x-%04x-%02x%02x-%02x%02x%02x%02x%02x%02x",
--                               gpttype.data1, gpttype.data2,
--                               gpttype.data3, gpttype.data4[0], 
--                               gpttype.data4[1], gpttype.data4[2],
--                               gpttype.data4[3], gpttype.data4[4],
--                               gpttype.data4[5], gpttype.data4[6],
--                               gpttype.data4[7]);
--                }
-+		print_gpt_guid(gptdata);
-               dev->disk->partition = p;
-             }
-           putchar (delim);
+   if [ "x$is_top_level" = xtrue ] && [ "x${GRUB_DISABLE_SUBMENU}" != xy ]; then
 -- 
 2.9.2
 
