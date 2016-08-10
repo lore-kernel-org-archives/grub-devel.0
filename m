@@ -1,54 +1,55 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1bXURy-0007YB-Um
-	for mharc-grub-devel@gnu.org; Wed, 10 Aug 2016 10:25:42 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:55325)
+	id 1bXV54-0003Xl-Rs
+	for mharc-grub-devel@gnu.org; Wed, 10 Aug 2016 11:06:06 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:39532)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1bXURw-0007Uh-3D
-	for grub-devel@gnu.org; Wed, 10 Aug 2016 10:25:41 -0400
+	(envelope-from <phcoder@gmail.com>) id 1bXV50-0003Un-Sp
+	for grub-devel@gnu.org; Wed, 10 Aug 2016 11:06:04 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1bXURt-0006Il-M3
-	for grub-devel@gnu.org; Wed, 10 Aug 2016 10:25:38 -0400
-Received: from mail-wm0-x22a.google.com ([2a00:1450:400c:c09::22a]:38161)
+	(envelope-from <phcoder@gmail.com>) id 1bXV4y-0001im-5F
+	for grub-devel@gnu.org; Wed, 10 Aug 2016 11:06:01 -0400
+Received: from mail-wm0-x231.google.com ([2a00:1450:400c:c09::231]:36032)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1bXURt-0006IA-75
-	for grub-devel@gnu.org; Wed, 10 Aug 2016 10:25:37 -0400
-Received: by mail-wm0-x22a.google.com with SMTP id o80so107656541wme.1
-	for <grub-devel@gnu.org>; Wed, 10 Aug 2016 07:25:36 -0700 (PDT)
+	(envelope-from <phcoder@gmail.com>) id 1bXV4x-0001ho-Oe
+	for grub-devel@gnu.org; Wed, 10 Aug 2016 11:06:00 -0400
+Received: by mail-wm0-x231.google.com with SMTP id q128so99638268wma.1
+	for <grub-devel@gnu.org>; Wed, 10 Aug 2016 08:05:59 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=mime-version:references:in-reply-to:from:date:message-id:subject:to; 
-	bh=4XLpa+WWJQ/8jPLzQkZ+n3AU1k+J5lhSISUFa9s2QEY=;
-	b=TmUBNlKNyqTd/MRCaMPQnb8AS7bETvuqvgf3UnLri3H6Lwa9nBJoLtgtc9WkpuIvN3
-	Y1JeeBORFW75rQXpODZ/PhV3a0RlYaGE/QVAuN/FRNHlNMh8ZSmdR01OYOmUKD77G5zW
-	W7JNXXLyeJw2gQMApmBIJ6nJD0hHTvtNRuCTOiI2EiETlyIzIymHgeyrWYbBungV4f46
-	uREGYmYwNMJAOidmo9ll+KXs9CLuaKdhh5/MKgw2DR3v4qmLylYzxccC4Wvvvk+2ZGAd
-	cT2f6crG+2GH/4CV/Mq/DyMYjiMcZGox81FJuHj3ojf0JJKFh0Uz0XHUf2X5Bph4Sk48
-	Js6Q==
+	bh=VxuhHQoakOjEg+M5amy9J8cy9apbkv43mGWY/h1bce4=;
+	b=EHdqvaSY7vahvBiRVL3qgEAk1WujbMDc5ndyhFPoC7CZS8zbZY+bpH3vXMTPPsxY2z
+	2vSy5Hvru8RB/9o/nl1v5RKx2MATeFKWk/WwsI+kLhb5y1XNApBge0jfkOLo9Lp9GYDg
+	atQg+eM0jO3zvrf2Y85txzDRdNSaKC0jmhfbqwE8g6aYv+pE6ohB9kmKe6UeYwyfsHsX
+	C1Mp/pSTekR8+Ovcue91XWiHg3RFfa+dN/E+a2mxNeiQZQI20pb0ReiLxY/ClrXhlzuU
+	X7Z5INhsZPqv/pe6qNPCz9vQWRBmPTVwZlAzyUIoHozDPQy8xw9eTvYwMo3GtcxkedWA
+	/bsg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20130820;
 	h=x-gm-message-state:mime-version:references:in-reply-to:from:date
 	:message-id:subject:to;
-	bh=4XLpa+WWJQ/8jPLzQkZ+n3AU1k+J5lhSISUFa9s2QEY=;
-	b=BZimA23xl0/mfF74Cw2e8GthvKb1uqUBR4RfRq6OBHThYeYkzh40+iYMLJbiyLidhz
-	NZJzA5SBbbIYBqzF6sy5F2mpQ2GA41/vp/vB4PLfeO9vKOFSkWC547Wh5UsgVuIVXOK7
-	uIVpyqV0TtU8cO+KK2AZyoKYE/jSqz0wCOmL3c3WOPm9RKF/volYCJV8I/B5lmL4s6RE
-	l32CQkYmOlt32fkBIRSgJPXxqcIj6NbtK2PqXE2mypHuL0i8/M8GweN7eTlwz0QxBrNQ
-	D+9ytctDc2iMGEDG22WYN4k04Foy8XWAds4e+z5OGURAth7GGSnc4zhk2RigiranorQL
-	TIbA==
-X-Gm-Message-State: AEkooutW53LhPkUjewyUbk8GrU9Z06rG1W0F3DXoZbmfTFRbGHoibkDhWN7J7jsU79k/0pYvdncsI8w6pVgdBA==
-X-Received: by 10.28.95.67 with SMTP id t64mr3345262wmb.99.1470839135889; Wed,
-	10 Aug 2016 07:25:35 -0700 (PDT)
+	bh=VxuhHQoakOjEg+M5amy9J8cy9apbkv43mGWY/h1bce4=;
+	b=OF9eqaY5P9WH6rvCDkxpRZUxCVOK7RcUHRx8uP8UUXx4tNGL/j9/JDBZzucmpr+NyE
+	oS4WGm5p18IZOl79e52MogtcYNmjx1jtb2Rr7+vTF8PfkaNq0CDo3oGIZAe2z4PgWiqg
+	83j7Te+QG7Jr/eHNmtawF+CaQ0A7mUtwxlyQNJDEQQj2ByXqB/fO6MWRIsrd94DcBD6k
+	VLGBeOeDKonrcFXXfMlIqcGwKDoGJERzQ2TRRjNXqMJ0ed8qfXrA2rXKWMbNNjtvnO+m
+	5q328KpqGh2PA9XYDDFpvjCPWExOHDWF/U1bq5xfUl499cJua4+QZGgNQngDMx38eu/9
+	TE3w==
+X-Gm-Message-State: AEkoousT6SF7yrtCkaDp14ZJJOZKBdv7zSBPEKKCU1s6h/L+kk0dYWNO5B5duTDHeZ2dzsUJ3THyEFNr5/oD8Q==
+X-Received: by 10.194.166.37 with SMTP id zd5mr4441519wjb.170.1470841558812;
+	Wed, 10 Aug 2016 08:05:58 -0700 (PDT)
 MIME-Version: 1.0
-References: <9689f631-a099-9284-1929-e64dae08c5d8@oracle.com>
-	<CAA91j0U37BhuJ0p2684WoDn=pTTQt5E5eY7HR1cBqVfmnijQfg@mail.gmail.com>
-In-Reply-To: <CAA91j0U37BhuJ0p2684WoDn=pTTQt5E5eY7HR1cBqVfmnijQfg@mail.gmail.com>
+References: <CAA0a8nUVvpiEsPKz7-1tR0KnvQ9AphiHsNgN3KWksVS9JKrmFw@mail.gmail.com>
+	<CAEaD8JNXwR6nJMLEKaZNFmrLVebCywmsWg1ezpV=j8Fx0g6CGA@mail.gmail.com>
+	<c50f69f4-0f44-f9d2-f167-ac205ecb87de@snowmoose.com>
+In-Reply-To: <c50f69f4-0f44-f9d2-f167-ac205ecb87de@snowmoose.com>
 From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Wed, 10 Aug 2016 14:25:25 +0000
-Message-ID: <CAEaD8JOQHJoh7juzLGAL3CjB55Qd4j6Cyf-M3gj7n77tzdy8Mw@mail.gmail.com>
-Subject: Re: A black window pop out after I select a boot entry in grub2
+Date: Wed, 10 Aug 2016 15:05:48 +0000
+Message-ID: <CAEaD8JN8B0YEo47bPFi0Gqn0vO+NC=ssACCoiSV7Jw=OZCdbbg@mail.gmail.com>
+Subject: Re: Question: How to force GRUB module dependency?
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary=001a1148ebcc3777a20539b86cce
+Content-Type: multipart/alternative; boundary=089e01183a50a2558f0539b8fc05
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2a00:1450:400c:c09::22a
+X-Received-From: 2a00:1450:400c:c09::231
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -60,46 +61,55 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 10 Aug 2016 14:25:41 -0000
+X-List-Received-Date: Wed, 10 Aug 2016 15:06:04 -0000
 
---001a1148ebcc3777a20539b86cce
+--089e01183a50a2558f0539b8fc05
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-If no command outputs anything, terminal does not appear, so check that no
-output guess to terminal.
+Le Fri, Jun 3, 2016 =C3=A0 3:03 PM, Alan Perry <aperry@snowmoose.com> a =C3=
+=A9crit :
 
-Le mer. 10 ao=C3=BBt 2016 16:23, Andrei Borzenkov <arvidjaar@gmail.com> a =
-=C3=A9crit :
+> I think that I recognize this issue. There is a direct call into a
+> driver to get the device handle. If you want to substitute that driver,
+> then the substitute driver needs to have that same global function.
+>
+> There should be a better way to get that device handle than calling
+> directly into the driver.
+>
+Please provide more details. Device handle is something opaque on purpose
+and is only exposed in very limited manner. Which function do you have in
+mind?
 
-> On Tue, Aug 9, 2016 at 12:29 AM, Huangwei Fang <henry.fang@oracle.com>
-> wrote:
-> > Hi everyone,
+>
+> alan
+>
+> On 6/2/16 12:17 PM, Vladimir 'phcoder' Serbinenko wrote:
 > >
-> > When I boot a system, system takes me to the grub screen to select a bo=
-ot
-> > entry. After I choose a boot entry, a black window pops out within the
-> > colorful grub screen. In that window, it prints out the "Loading" boot
-> > archive message and the progress. That black window gives the bad visua=
-l
-> > part of booting a system. I was wondering how can I disable this black
-> > window pop out. Does anyone know how to do it or can provide any help?
+> > No. And you shouldn't have the 2 different global functions named. Why
+> > can't you just rename one of the functions?
+> >
+> >
+> > Le jeu. 2 juin 2016 21:16, Mat Troi <mattroisang@gmail.com
+> > <mailto:mattroisang@gmail.com>> a =C3=A9crit :
+> >
+> >     Hi,
+> >
+> >     If there are two modules that have the same function names.  Is
+> >     there a way to force a 3rd module to pick up the right dependency?
+> >
+> >     For example:
+> >     Mod A and mod B both contain function_foo
+> >
+> >     Mod C uses function_foo.
+> >
+> >     Right now, mod C is using function_foo in mod B, is there a way I
+> >     can force mod C to use function_foo in mod A?
+> >
+> >     Thanks,
+> >     Mat Troi
+> >
 >
-> This is terminal window (same you get when entering CLI) where
-> messages from commands are displayed (do not forget that menu entry is
-> simply list of commands, so you *are* entering CLI in a sense). There
-> is no way to disable it. Several years ago openSUSE tried to make it
-> transparent, effectively hiding it; patch was dropped although I'm
-> still not sure if this was some fundamental grub problem or simply
-> unfortunate theme design.
->
-> If you are interested you could try it if it works for you.
->
-> While completely removing it may be technically possible (do not open
-> terminal window and add dummy output that does nothing) I'm not sure
-> it is good idea. You want to see errors if booting fails. Actually you
-> want to see where you are stuck as well - so I'd rather add more
-> output (like marking end of initrd loading).
 >
 > _______________________________________________
 > Grub-devel mailing list
@@ -107,50 +117,60 @@ l
 > https://lists.gnu.org/mailman/listinfo/grub-devel
 >
 
---001a1148ebcc3777a20539b86cce
+--089e01183a50a2558f0539b8fc05
 Content-Type: text/html; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-<p dir=3D"ltr">If no command outputs anything, terminal does not appear, so=
- check that no output guess to terminal.</p>
-<br><div class=3D"gmail_quote"><div dir=3D"ltr">Le mer. 10 ao=C3=BBt 2016 1=
-6:23, Andrei Borzenkov &lt;<a href=3D"mailto:arvidjaar@gmail.com">arvidjaar=
-@gmail.com</a>&gt; a =C3=A9crit=C2=A0:<br></div><blockquote class=3D"gmail_=
-quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1=
-ex">On Tue, Aug 9, 2016 at 12:29 AM, Huangwei Fang &lt;<a href=3D"mailto:he=
-nry.fang@oracle.com" target=3D"_blank">henry.fang@oracle.com</a>&gt; wrote:=
+<div dir=3D"ltr"><br><br><div class=3D"gmail_quote"><div dir=3D"ltr">Le=C2=
+=A0Fri, Jun 3, 2016 =C3=A0=C2=A03:03 PM, Alan Perry &lt;<a href=3D"mailto:a=
+perry@snowmoose.com">aperry@snowmoose.com</a>&gt; a =C3=A9crit=C2=A0:<br></=
+div><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-lef=
+t:1px #ccc solid;padding-left:1ex">I think that I recognize this issue. The=
+re is a direct call into a<br>
+driver to get the device handle. If you want to substitute that driver,<br>
+then the substitute driver needs to have that same global function.<br>
 <br>
-&gt; Hi everyone,<br>
+There should be a better way to get that device handle than calling<br>
+directly into the driver.<br></blockquote><div>Please provide more details.=
+ Device handle is something opaque on purpose and is only exposed in very l=
+imited manner. Which function do you have in mind?=C2=A0</div><blockquote c=
+lass=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;=
+padding-left:1ex">
+<br>
+alan<br>
+<br>
+On 6/2/16 12:17 PM, Vladimir &#39;phcoder&#39; Serbinenko wrote:<br>
 &gt;<br>
-&gt; When I boot a system, system takes me to the grub screen to select a b=
-oot<br>
-&gt; entry. After I choose a boot entry, a black window pops out within the=
+&gt; No. And you shouldn&#39;t have the 2 different global functions named.=
+ Why<br>
+&gt; can&#39;t you just rename one of the functions?<br>
+&gt;<br>
+&gt;<br>
+&gt; Le jeu. 2 juin 2016 21:16, Mat Troi &lt;<a href=3D"mailto:mattroisang@=
+gmail.com" target=3D"_blank">mattroisang@gmail.com</a><br>
+&gt; &lt;mailto:<a href=3D"mailto:mattroisang@gmail.com" target=3D"_blank">=
+mattroisang@gmail.com</a>&gt;&gt; a =C3=A9crit :<br>
+&gt;<br>
+&gt;=C2=A0 =C2=A0 =C2=A0Hi,<br>
+&gt;<br>
+&gt;=C2=A0 =C2=A0 =C2=A0If there are two modules that have the same functio=
+n names.=C2=A0 Is<br>
+&gt;=C2=A0 =C2=A0 =C2=A0there a way to force a 3rd module to pick up the ri=
+ght dependency?<br>
+&gt;<br>
+&gt;=C2=A0 =C2=A0 =C2=A0For example:<br>
+&gt;=C2=A0 =C2=A0 =C2=A0Mod A and mod B both contain function_foo<br>
+&gt;<br>
+&gt;=C2=A0 =C2=A0 =C2=A0Mod C uses function_foo.<br>
+&gt;<br>
+&gt;=C2=A0 =C2=A0 =C2=A0Right now, mod C is using function_foo in mod B, is=
+ there a way I<br>
+&gt;=C2=A0 =C2=A0 =C2=A0can force mod C to use function_foo in mod A?<br>
+&gt;<br>
+&gt;=C2=A0 =C2=A0 =C2=A0Thanks,<br>
+&gt;=C2=A0 =C2=A0 =C2=A0Mat Troi<br>
+&gt;<br>
 <br>
-&gt; colorful grub screen. In that window, it prints out the &quot;Loading&=
-quot; boot<br>
-&gt; archive message and the progress. That black window gives the bad visu=
-al<br>
-&gt; part of booting a system. I was wondering how can I disable this black=
-<br>
-&gt; window pop out. Does anyone know how to do it or can provide any help?=
-<br>
-<br>
-This is terminal window (same you get when entering CLI) where<br>
-messages from commands are displayed (do not forget that menu entry is<br>
-simply list of commands, so you *are* entering CLI in a sense). There<br>
-is no way to disable it. Several years ago openSUSE tried to make it<br>
-transparent, effectively hiding it; patch was dropped although I&#39;m<br>
-still not sure if this was some fundamental grub problem or simply<br>
-unfortunate theme design.<br>
-<br>
-If you are interested you could try it if it works for you.<br>
-<br>
-While completely removing it may be technically possible (do not open<br>
-terminal window and add dummy output that does nothing) I&#39;m not sure<br=
->
-it is good idea. You want to see errors if booting fails. Actually you<br>
-want to see where you are stuck as well - so I&#39;d rather add more<br>
-output (like marking end of initrd loading).<br>
 <br>
 _______________________________________________<br>
 Grub-devel mailing list<br>
@@ -159,7 +179,7 @@ Grub-devel mailing list<br>
 <a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
 rrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/grub-devel</=
 a><br>
-</blockquote></div>
+</blockquote></div></div>
 
---001a1148ebcc3777a20539b86cce--
+--089e01183a50a2558f0539b8fc05--
 
