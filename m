@@ -1,47 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1bWsl3-0002Xv-7s
-	for mharc-grub-devel@gnu.org; Mon, 08 Aug 2016 18:10:53 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:47194)
+	id 1bXUKC-00077T-HW
+	for mharc-grub-devel@gnu.org; Wed, 10 Aug 2016 10:17:40 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:53582)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <henry.fang@oracle.com>) id 1bWs7l-00042m-Vj
-	for grub-devel@gnu.org; Mon, 08 Aug 2016 17:30:18 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1bXUKA-00073j-3Q
+	for grub-devel@gnu.org; Wed, 10 Aug 2016 10:17:39 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <henry.fang@oracle.com>) id 1bWs7g-0002HB-WD
-	for grub-devel@gnu.org; Mon, 08 Aug 2016 17:30:16 -0400
-Received: from userp1040.oracle.com ([156.151.31.81]:27706)
+	(envelope-from <arvidjaar@gmail.com>) id 1bXUK4-00044W-K0
+	for grub-devel@gnu.org; Wed, 10 Aug 2016 10:17:36 -0400
+Received: from mail-qk0-x234.google.com ([2607:f8b0:400d:c09::234]:33508)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <henry.fang@oracle.com>) id 1bWs7g-000268-Mg
-	for grub-devel@gnu.org; Mon, 08 Aug 2016 17:30:12 -0400
-Received: from userv0022.oracle.com (userv0022.oracle.com [156.151.31.74])
-	by userp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
-	ESMTP id u78LTmIs015569
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK)
-	for <grub-devel@gnu.org>; Mon, 8 Aug 2016 21:29:48 GMT
-Received: from aserv0122.oracle.com (aserv0122.oracle.com [141.146.126.236])
-	by userv0022.oracle.com (8.14.4/8.13.8) with ESMTP id u78LTlt4002743
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256
-	verify=OK) for <grub-devel@gnu.org>; Mon, 8 Aug 2016 21:29:48 GMT
-Received: from abhmp0002.oracle.com (abhmp0002.oracle.com [141.146.116.8])
-	by aserv0122.oracle.com (8.14.4/8.14.4) with ESMTP id u78LTlD9025709
-	for <grub-devel@gnu.org>; Mon, 8 Aug 2016 21:29:47 GMT
-Received: from [10.142.243.244] (/10.142.243.244)
-	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Mon, 08 Aug 2016 14:29:47 -0700
-To: grub-devel@gnu.org
-From: Huangwei Fang <henry.fang@oracle.com>
-Subject: A black window pop out after I select a boot entry in grub2
-Organization: Oracle Corporation
-Message-ID: <9689f631-a099-9284-1929-e64dae08c5d8@oracle.com>
-Date: Mon, 8 Aug 2016 14:29:52 -0700
-User-Agent: Mozilla/5.0 (Windows NT 6.1; WOW64; rv:45.0) Gecko/20100101
-	Thunderbird/45.2.0
+	(envelope-from <arvidjaar@gmail.com>) id 1bXUK4-00044E-Fr
+	for grub-devel@gnu.org; Wed, 10 Aug 2016 10:17:32 -0400
+Received: by mail-qk0-x234.google.com with SMTP id t7so44712703qkh.0
+	for <grub-devel@gnu.org>; Wed, 10 Aug 2016 07:17:32 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=mime-version:in-reply-to:references:from:date:message-id:subject:to; 
+	bh=UPeaIrgwTAZ2XD8BMCy6MCpqd/hBAtb3Zeuf2ivm/cM=;
+	b=ylxsfZt2lYKcYgS+vcj95nVVlCoWsdXFuPYu5UbCouBL7NmxxAlHjR1yPNBFiFgl4O
+	lkxv2Cytt5BHYVRpOInrS+DFCwqMzr0VKFTewCZmgyc8umnHG3tWUYhTmu5QD8kkojwg
+	KkPzDJUUbIhMBWhDr5rcTkxCDfap3WnL/Xx+iyJX8G5mB245CsPJAo0yFvTu7Vw22Bwz
+	GNz7//RPBU8bX+9qRnBxdcj9CtiLGnj/ZVQsVnzlGAjESakIhBB4vyCoC598QSLjdJtN
+	CJZRtwx3e9EMgb5kQ0yYeid/7MiQs5AhErlR/qU2u7+aJhLUWfJjK8R8bj8JxLrD+nOY
+	f+qg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20130820;
+	h=x-gm-message-state:mime-version:in-reply-to:references:from:date
+	:message-id:subject:to;
+	bh=UPeaIrgwTAZ2XD8BMCy6MCpqd/hBAtb3Zeuf2ivm/cM=;
+	b=bxau9Jd/DoccQMVqCTWvca1XUaVQxXHLilidKT9u2G1eS02YY+zGYM6zFUhKOKHV1g
+	wz78FazLvzaqjhTv4QxOgLCbx/y7I4EJFAovAoKkxoAoy0YR3NxYj+h+mlJKgG8CicOU
+	96C8BgqOQa9wlATlK0KVnd5YHsPymGWHzWcoYJpW8zX77HkdKDH+fT66acsD0XXGB00r
+	ufH2ElGpDZlJ4vgcdVBBrf7ZcKiTonRZevazXuOB29kdtkEryDI4EB/CGKc25zw/qT/L
+	mT8blrQV83ke5E3looqjpWmxdcROwq8va5+JucRH84HOfQ+8ZSqtv2IUIWTtF1OB3FwY
+	WsIg==
+X-Gm-Message-State: AEkoouuVflouqxdzCRpz+3Ui05YaYm4AdxLCy3cENiyZfRmpVO/fP23hOjqmtrq5gHGtzrGXxu6pGu+QvEm1lA==
+X-Received: by 10.55.175.3 with SMTP id y3mr4570438qke.150.1470838651962; Wed,
+	10 Aug 2016 07:17:31 -0700 (PDT)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Source-IP: userv0022.oracle.com [156.151.31.74]
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
-X-Received-From: 156.151.31.81
-X-Mailman-Approved-At: Mon, 08 Aug 2016 18:10:52 -0400
+Received: by 10.200.49.65 with HTTP; Wed, 10 Aug 2016 07:17:31 -0700 (PDT)
+In-Reply-To: <9689f631-a099-9284-1929-e64dae08c5d8@oracle.com>
+References: <9689f631-a099-9284-1929-e64dae08c5d8@oracle.com>
+From: Andrei Borzenkov <arvidjaar@gmail.com>
+Date: Wed, 10 Aug 2016 17:17:31 +0300
+Message-ID: <CAA91j0U37BhuJ0p2684WoDn=pTTQt5E5eY7HR1cBqVfmnijQfg@mail.gmail.com>
+Subject: Re: A black window pop out after I select a boot entry in grub2
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset=UTF-8
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 2607:f8b0:400d:c09::234
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -53,20 +60,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 08 Aug 2016 21:30:19 -0000
+X-List-Received-Date: Wed, 10 Aug 2016 14:17:39 -0000
 
-Hi everyone,
+On Tue, Aug 9, 2016 at 12:29 AM, Huangwei Fang <henry.fang@oracle.com> wrote:
+> Hi everyone,
+>
+> When I boot a system, system takes me to the grub screen to select a boot
+> entry. After I choose a boot entry, a black window pops out within the
+> colorful grub screen. In that window, it prints out the "Loading" boot
+> archive message and the progress. That black window gives the bad visual
+> part of booting a system. I was wondering how can I disable this black
+> window pop out. Does anyone know how to do it or can provide any help?
 
-When I boot a system, system takes me to the grub screen to select a 
-boot entry. After I choose a boot entry, a black window pops out within 
-the colorful grub screen. In that window, it prints out the "Loading" 
-boot archive message and the progress. That black window gives the bad 
-visual part of booting a system. I was wondering how can I disable this 
-black window pop out. Does anyone know how to do it or can provide any 
-help? Thanks in advance.
+This is terminal window (same you get when entering CLI) where
+messages from commands are displayed (do not forget that menu entry is
+simply list of commands, so you *are* entering CLI in a sense). There
+is no way to disable it. Several years ago openSUSE tried to make it
+transparent, effectively hiding it; patch was dropped although I'm
+still not sure if this was some fundamental grub problem or simply
+unfortunate theme design.
 
-Best,
+If you are interested you could try it if it works for you.
 
-Henry
-
+While completely removing it may be technically possible (do not open
+terminal window and add dummy output that does nothing) I'm not sure
+it is good idea. You want to see errors if booting fails. Actually you
+want to see where you are stuck as well - so I'd rather add more
+output (like marking end of initrd loading).
 
