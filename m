@@ -1,54 +1,46 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1bXrSk-0006MV-BB
-	for mharc-grub-devel@gnu.org; Thu, 11 Aug 2016 11:00:02 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:50446)
+	id 1bXw3t-0008Rm-7Z
+	for mharc-grub-devel@gnu.org; Thu, 11 Aug 2016 15:54:41 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:59319)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <fedora.dm0@gmail.com>) id 1bXrSc-0006Lw-SW
-	for grub-devel@gnu.org; Thu, 11 Aug 2016 11:00:01 -0400
+	(envelope-from <scdbackup@gmx.net>) id 1bXw3r-0008Re-Fh
+	for grub-devel@gnu.org; Thu, 11 Aug 2016 15:54:40 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <fedora.dm0@gmail.com>) id 1bXrSX-0008Ps-8P
-	for grub-devel@gnu.org; Thu, 11 Aug 2016 10:59:54 -0400
-Received: from mail-ua0-x22c.google.com ([2607:f8b0:400c:c08::22c]:34512)
+	(envelope-from <scdbackup@gmx.net>) id 1bXw3m-00010x-GH
+	for grub-devel@gnu.org; Thu, 11 Aug 2016 15:54:39 -0400
+Received: from mout.gmx.net ([212.227.15.18]:57288)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <fedora.dm0@gmail.com>) id 1bXrSX-0008P7-17
-	for grub-devel@gnu.org; Thu, 11 Aug 2016 10:59:49 -0400
-Received: by mail-ua0-x22c.google.com with SMTP id k90so10480917uak.1
-	for <grub-devel@gnu.org>; Thu, 11 Aug 2016 07:59:48 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:in-reply-to:references:from:date:message-id:subject:to; 
-	bh=hPMZeC3jBDx/zjToCCu/MTnMy7lLH27+wKk2LcgwU+c=;
-	b=FcEg9Sj4sJFskM+8y9I7riRngJmw8XLOKxp+NzDUUsY6dGdP91nzgRaBwFex+EU5Hq
-	bYfOqBQjlm0orwhqiXRyFhTl9MELtanMglvBjdeMIqENdgjwcWUWm370K6YCcbu3TeWA
-	b6vOLvZIeXDwWCnVLbToQvSnEr4E3Fw9EC4IrdaYsmt4GQXTTC0h9IkJt5aVxvwBjqXU
-	NvHWPg/4YcMkHyqm1sIyGzFmSHMGddJGcWmFMNvA24PbFlXK9cYmR6o57k841kwdPCG8
-	HuEGbQnKi23BwKNsxIfEiiZkYxzxX4O3xuT6xCBog9k01NrX8Q+TjRHFvV1hOuWY0vmh
-	yHKw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20130820;
-	h=x-gm-message-state:mime-version:in-reply-to:references:from:date
-	:message-id:subject:to;
-	bh=hPMZeC3jBDx/zjToCCu/MTnMy7lLH27+wKk2LcgwU+c=;
-	b=A3saU7Yi+dalRcPNOkQHryIkoLBsC5xqPKQMufk1zdWBEJCSlYjTwP/VILC1DD/EvW
-	lp/crLauBovGqh8Rqg4V6iUqUf9/lBmSUGQXj3BUKHVNIBoSSz5C5t9OGRqfJ8DVmkoH
-	jd/VTOsPpfOs2ocI3kR2ZEvOc6JJ/5Pae0FuRIMptvOg1R/0fUMhhwhEfNkh8UtNbWjx
-	Em0zoKVkPPhgAtRBHRZvFptw0IJTKpEzpyk+aEDUzu78QsyrHkJhKIv0Hrsym6D9wzvD
-	rBjSNpt5hnnj4ztZSCtcyga4f0YQhIIw4bkr750iZJezrIbSFHnLy6wptvGUjqS7JkUX
-	Ao7A==
-X-Gm-Message-State: AEkoouvWkAX8RGnkWchpomJNv/3Ja1tMPw6CuMSohUgNAqohN70pV6EWCLrKmA7vyXVijdFM6FDaw2mtt3BqEA==
-X-Received: by 10.31.128.80 with SMTP id b77mr4186754vkd.31.1470927587457;
-	Thu, 11 Aug 2016 07:59:47 -0700 (PDT)
-MIME-Version: 1.0
-Received: by 10.176.69.146 with HTTP; Thu, 11 Aug 2016 07:59:47 -0700 (PDT)
-In-Reply-To: <87h9armw0q.fsf@adirat.com>
-References: <87h9armw0q.fsf@adirat.com>
-From: David Michael <fedora.dm0@gmail.com>
-Date: Thu, 11 Aug 2016 07:59:47 -0700
-Message-ID: <CAEvUa7nrL7k8L9rYtSM+NmPgWjdzsNwNWSwrPV2WgVJWAZ1Pnw@mail.gmail.com>
-Subject: Re: State of SMBIOS patches
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
+	(envelope-from <scdbackup@gmx.net>) id 1bXw3m-00010J-62
+	for grub-devel@gnu.org; Thu, 11 Aug 2016 15:54:34 -0400
+Received: from scdbackup.webframe.org ([91.8.173.247]) by mail.gmx.com
+	(mrgmx002) with ESMTPSA (Nemesis) id 0MOx4J-1bc2Fs1TuR-006QQw for
+	<grub-devel@gnu.org>; Thu, 11 Aug 2016 21:54:31 +0200
+Date: Thu, 11 Aug 2016 21:55:59 +0200
+From: "Thomas Schmitt" <scdbackup@gmx.net>
+To: grub-devel@gnu.org
+Subject: Do grub-mkrescue GPT GUIDs need more entropy than --fs-uuid gets ?
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+Message-Id: <8455587854707933842@scdbackup.webframe.org>
+X-Provags-ID: V03:K0:IX2DQP5h5aXZm5EgduI4jQLTbkgGghOX1/uQZB0HSMSx7T9D569
+	zow4Oam3mAkiJpGcIuy2tlbNUJF4G28VRuytbN4qacwJHzFIyWTE9L3sIs9d8atHCFXjIjn
+	eh4PVZM5WPVS15i4BQrYJctcrULPt69S9AZZehn1sGIELjGEyFUXIEX7GJyL655We2ygjBV
+	jabMj3lgeaD8C2hgx3s8g==
+X-UI-Out-Filterresults: notjunk:1;V01:K0:s0+mXNpQHts=:Ku+2Y/18TezzHLuEY1w0Vn
+	3v6pBkDFVQvecmSQUikQswWJ4rvlpoy6JIRzd73QABy2J3/qtd2ZVqorsDrws/BIi39ZVZcTv
+	fanlXvPnX/k+oC3RBAcHsJWAGbgubtglrWC498rxKv7Ng0N6YwEZ6e/GwJKDfdgL0xLCtGpK/
+	61RRhdo95S/UBoSVvEGYVdlDDH4qTCY27sMUc3EYkFqgamHP79Ldhm4rawm1/hxFM3DCXJB2F
+	ErmBM+iyEk+3d06CXIguTxyMfbse34OH8mOkDYWln4Km1Ltx7nBxMCo+zT25Dxqz/1GyM6A/w
+	51DwzUTDt4+qbS05auEzpmuqN9+wYOHQpyzxc31HKIiNTTYan7TYzQprhzPyqwISTutgQg9D5
+	/868IyWPWXHDjqVfEDaARFasDohW9JsQiataUjtxc9JyJnGRdfUzqVR7sTQdAClvI5B1h7hUn
+	nmsYEkI5N7DPRl/Q4X83BJWlFy3CccnRn3BuZ7kMYeS2q7bpmup8Cz5QMoSpVTcnMWDtIkahO
+	iXK8QpIxh20ZRw9L0MtVt/2acxgR/P4v+IOgIfKYr6NnhBX8n1C1mJU57jXb6Jts1RrdpEnYo
+	eeZ+79YpR0cjCcZlw/+SpCJKZxJ3uVMTjr6V6CkSJgGFSkmOtVnvVnBwuIpfOzzPmUoqfIsaL
+	eS10laO7ortYYezHUF+4tAgBjyuD3yheNheKFW2m1VxgeNo/ZOstq/SZpgpXS3VW/foqCvHQq
+	vwRUJdnMsyiDfcQ7FyyJ9hHsRSKbmmfrCD9UIFUEqHi7yGrFi+tkaYeEFurITQBHSZY5ey7QR
+	9KD3I0Q
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2607:f8b0:400c:c08::22c
+X-Received-From: 212.227.15.18
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -60,17 +52,40 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 11 Aug 2016 15:00:01 -0000
+X-List-Received-Date: Thu, 11 Aug 2016 19:54:40 -0000
 
-On Thu, Aug 11, 2016 at 3:37 AM, Ioan-Adrian Ratiu <adrian.ratiu@ni.com> wrote:
-> What's the status of these patches? Do they need more work?
+Hi,
 
-I believe I've addressed all the comments the patches received with
-v6.  Last I've heard, the maintainer wants to wait until version 2.03
-to merge new features.  Hopefully someone can correct me if this is no
-longer the case and/or if the patches do have remaining issues.
+i am discussing with Chris Lamb on reproducible-builds@lists.alioth.debian.org
+how to make production of bootable ISOs reproducible. The last (yet known)
+obstacle are the pseudo-random GUIDs of the GPT which is produced for EFI
+bootability.
 
-Thanks.
+Up to this obstacle it turned out that it will suffice to use the same
+input file tree and the same overall timestamp with xorriso -as mkisofs
+option
+  --modification-date=YYYYMMDDhhmmsscc
+which was originally introduced for grub-mkrescue to match in grub.cfg
+  search --fs-uuid --set YYYY-MM-DD-hh-mm-ss-cc
 
-David
+I am now wondering whether it would be ok for grub-mkrescue if the GUIDs
+of the GPT would be derived reproducibly from this timestamp by default.
+(Currently they stem from /dev/urandom.)
+
+These GUIDs will of course be unique inside the GPT. But their entropy
+will be low and collisions with other ISOs could happen systematically
+because of nearly identical production times.
+Well, this can happen to the ISO 9660 --fs-uuid string under the same
+circumstances.
+
+
+So my question:
+Is there any reason known why the GPT GUID needs to have better randomness
+than the "search --fs-uuid" string ?
+
+
+Have a nice day :)
+
+Thomas
+
 
