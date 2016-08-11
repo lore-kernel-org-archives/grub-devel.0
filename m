@@ -1,38 +1,44 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1bXYKJ-0002eE-Tu
-	for mharc-grub-devel@gnu.org; Wed, 10 Aug 2016 14:34:03 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:55740)
+	id 1bXnO0-0006Gd-6r
+	for mharc-grub-devel@gnu.org; Thu, 11 Aug 2016 06:38:52 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:41009)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <list@xenhideout.nl>) id 1bXYKF-0002c6-QA
-	for grub-devel@gnu.org; Wed, 10 Aug 2016 14:34:02 -0400
+	(envelope-from <adrian.ratiu@ni.com>) id 1bXnNx-0006EL-JQ
+	for grub-devel@gnu.org; Thu, 11 Aug 2016 06:38:50 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <list@xenhideout.nl>) id 1bXYKE-0006eX-4y
-	for grub-devel@gnu.org; Wed, 10 Aug 2016 14:33:59 -0400
-Received: from smtp2.dds.nl ([83.96.147.103]:59244)
+	(envelope-from <adrian.ratiu@ni.com>) id 1bXnNu-00038A-FF
+	for grub-devel@gnu.org; Thu, 11 Aug 2016 06:38:49 -0400
+Received: from skprod3.natinst.com ([130.164.80.24]:47279 helo=ni.com)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <list@xenhideout.nl>) id 1bXYKD-0006dd-Q2
-	for grub-devel@gnu.org; Wed, 10 Aug 2016 14:33:57 -0400
-Received: from webmail.dds.nl (app1.dds.nl [81.21.136.61])
-	by smtp2.dds.nl (Postfix) with ESMTP id 7E92540B315D
-	for <grub-devel@gnu.org>; Wed, 10 Aug 2016 20:33:56 +0200 (CEST)
-MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII;
- format=flowed
-Content-Transfer-Encoding: 7bit
-Date: Wed, 10 Aug 2016 20:33:57 +0200
-From: Xen <list@xenhideout.nl>
+	(envelope-from <adrian.ratiu@ni.com>) id 1bXnNu-00034h-6t
+	for grub-devel@gnu.org; Thu, 11 Aug 2016 06:38:46 -0400
+Received: from us-aus-mgwout2.amer.corp.natinst.com (nb-snip2-1338.natinst.com
+	[130.164.19.135])
+	by us-aus-skprod3.natinst.com (8.15.0.59/8.15.0.59) with ESMTP id
+	u7BAcZ79022072
+	for <grub-devel@gnu.org>; Thu, 11 Aug 2016 05:38:35 -0500
+Received: from adi-pc-linux ([130.164.14.198])
+	by us-aus-mgwout2.amer.corp.natinst.com (Lotus Domino Release 8.5.3FP6
+	HF1218) with ESMTP id 2016081105383555-928504 ;
+	Thu, 11 Aug 2016 05:38:35 -0500 
+From: Ioan-Adrian Ratiu <adrian.ratiu@ni.com>
 To: grub-devel@gnu.org
-Subject: Re: A black window pop out after I select a boot entry in grub2
-In-Reply-To: <CAEaD8JMHhuPuY2L=OpGeYACyFF3RF9fZUiQNgoUrUs_k7zHzgQ@mail.gmail.com>
-References: <9689f631-a099-9284-1929-e64dae08c5d8@oracle.com>
-	<CAA91j0U37BhuJ0p2684WoDn=pTTQt5E5eY7HR1cBqVfmnijQfg@mail.gmail.com>
-	<0b4dde86a81cda9262c62c6e178ea520@dds.nl>
-	<CAEaD8JMHhuPuY2L=OpGeYACyFF3RF9fZUiQNgoUrUs_k7zHzgQ@mail.gmail.com>
-Message-ID: <d750fe58f3a54f7a071418a6bcab1360@dds.nl>
-X-Sender: list@xenhideout.nl
-User-Agent: Roundcube Webmail/1.2.0
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 83.96.147.103
+Subject: State of SMBIOS patches
+User-Agent: Notmuch/0.22.1 (https://notmuchmail.org) Emacs/25.1.50.1
+	(x86_64-unknown-linux-gnu)
+Date: Thu, 11 Aug 2016 13:37:25 +0300
+Message-ID: <87h9armw0q.fsf@adirat.com>
+MIME-Version: 1.0
+X-MIMETrack: Itemize by SMTP Server on US-AUS-MGWOut2/AUS/H/NIC(Release
+	8.5.3FP6 HF1218|December 12, 2014) at 08/11/2016 05:38:35 AM,
+	Serialize by Router on US-AUS-MGWOut2/AUS/H/NIC(Release 8.5.3FP6
+	HF1218|December 12, 2014) at 08/11/2016 05:38:35 AM,
+	Serialize complete at 08/11/2016 05:38:35 AM
+Content-Type: text/plain
+X-Proofpoint-Virus-Version: vendor=fsecure engine=2.50.10432:, ,
+	definitions=2016-08-11_07:, , signatures=0
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic]
+X-Received-From: 130.164.80.24
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -44,18 +50,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 10 Aug 2016 18:34:02 -0000
+X-List-Received-Date: Thu, 11 Aug 2016 10:38:50 -0000
 
-Vladimir 'phcoder' Serbinenko schreef op 10-08-2016 20:02:
+Hello
 
-> It's not about kernel but GRUB messages
+I also have usecases for the SMBIOS grub module posted at [1], mainly
+exposing chasis-specific BIOS info to multiple kernels through params.
 
-Right. Apologies then ;-).
+v6 was posted back in April and since then there's been no activity on
+mail/git other than someone also expressing his need for mainlining [2].
 
-Maybe if someone is not booting from a prompt or edited menu entry those 
-messages should not be displayed.
+What's the status of these patches? Do they need more work? I'd also
+love to see them mainlined and am willing to put some work twoards it if
+need be.
 
-"Booting command list" after all seems to be quite incomprehensible.
+Thank you,
+Ioan-Adrian
 
-Well unless you are a Grub developer perhaps.
+[1] http://lists.gnu.org/archive/html/grub-devel/2016-03/msg00119.html
+[2] http://lists.gnu.org/archive/html/grub-devel/2016-04/msg00020.html
 
