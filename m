@@ -1,44 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1bXnO0-0006Gd-6r
-	for mharc-grub-devel@gnu.org; Thu, 11 Aug 2016 06:38:52 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:41009)
+	id 1bXrSk-0006MV-BB
+	for mharc-grub-devel@gnu.org; Thu, 11 Aug 2016 11:00:02 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:50446)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <adrian.ratiu@ni.com>) id 1bXnNx-0006EL-JQ
-	for grub-devel@gnu.org; Thu, 11 Aug 2016 06:38:50 -0400
+	(envelope-from <fedora.dm0@gmail.com>) id 1bXrSc-0006Lw-SW
+	for grub-devel@gnu.org; Thu, 11 Aug 2016 11:00:01 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <adrian.ratiu@ni.com>) id 1bXnNu-00038A-FF
-	for grub-devel@gnu.org; Thu, 11 Aug 2016 06:38:49 -0400
-Received: from skprod3.natinst.com ([130.164.80.24]:47279 helo=ni.com)
+	(envelope-from <fedora.dm0@gmail.com>) id 1bXrSX-0008Ps-8P
+	for grub-devel@gnu.org; Thu, 11 Aug 2016 10:59:54 -0400
+Received: from mail-ua0-x22c.google.com ([2607:f8b0:400c:c08::22c]:34512)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <adrian.ratiu@ni.com>) id 1bXnNu-00034h-6t
-	for grub-devel@gnu.org; Thu, 11 Aug 2016 06:38:46 -0400
-Received: from us-aus-mgwout2.amer.corp.natinst.com (nb-snip2-1338.natinst.com
-	[130.164.19.135])
-	by us-aus-skprod3.natinst.com (8.15.0.59/8.15.0.59) with ESMTP id
-	u7BAcZ79022072
-	for <grub-devel@gnu.org>; Thu, 11 Aug 2016 05:38:35 -0500
-Received: from adi-pc-linux ([130.164.14.198])
-	by us-aus-mgwout2.amer.corp.natinst.com (Lotus Domino Release 8.5.3FP6
-	HF1218) with ESMTP id 2016081105383555-928504 ;
-	Thu, 11 Aug 2016 05:38:35 -0500 
-From: Ioan-Adrian Ratiu <adrian.ratiu@ni.com>
-To: grub-devel@gnu.org
-Subject: State of SMBIOS patches
-User-Agent: Notmuch/0.22.1 (https://notmuchmail.org) Emacs/25.1.50.1
-	(x86_64-unknown-linux-gnu)
-Date: Thu, 11 Aug 2016 13:37:25 +0300
-Message-ID: <87h9armw0q.fsf@adirat.com>
+	(envelope-from <fedora.dm0@gmail.com>) id 1bXrSX-0008P7-17
+	for grub-devel@gnu.org; Thu, 11 Aug 2016 10:59:49 -0400
+Received: by mail-ua0-x22c.google.com with SMTP id k90so10480917uak.1
+	for <grub-devel@gnu.org>; Thu, 11 Aug 2016 07:59:48 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=mime-version:in-reply-to:references:from:date:message-id:subject:to; 
+	bh=hPMZeC3jBDx/zjToCCu/MTnMy7lLH27+wKk2LcgwU+c=;
+	b=FcEg9Sj4sJFskM+8y9I7riRngJmw8XLOKxp+NzDUUsY6dGdP91nzgRaBwFex+EU5Hq
+	bYfOqBQjlm0orwhqiXRyFhTl9MELtanMglvBjdeMIqENdgjwcWUWm370K6YCcbu3TeWA
+	b6vOLvZIeXDwWCnVLbToQvSnEr4E3Fw9EC4IrdaYsmt4GQXTTC0h9IkJt5aVxvwBjqXU
+	NvHWPg/4YcMkHyqm1sIyGzFmSHMGddJGcWmFMNvA24PbFlXK9cYmR6o57k841kwdPCG8
+	HuEGbQnKi23BwKNsxIfEiiZkYxzxX4O3xuT6xCBog9k01NrX8Q+TjRHFvV1hOuWY0vmh
+	yHKw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20130820;
+	h=x-gm-message-state:mime-version:in-reply-to:references:from:date
+	:message-id:subject:to;
+	bh=hPMZeC3jBDx/zjToCCu/MTnMy7lLH27+wKk2LcgwU+c=;
+	b=A3saU7Yi+dalRcPNOkQHryIkoLBsC5xqPKQMufk1zdWBEJCSlYjTwP/VILC1DD/EvW
+	lp/crLauBovGqh8Rqg4V6iUqUf9/lBmSUGQXj3BUKHVNIBoSSz5C5t9OGRqfJ8DVmkoH
+	jd/VTOsPpfOs2ocI3kR2ZEvOc6JJ/5Pae0FuRIMptvOg1R/0fUMhhwhEfNkh8UtNbWjx
+	Em0zoKVkPPhgAtRBHRZvFptw0IJTKpEzpyk+aEDUzu78QsyrHkJhKIv0Hrsym6D9wzvD
+	rBjSNpt5hnnj4ztZSCtcyga4f0YQhIIw4bkr750iZJezrIbSFHnLy6wptvGUjqS7JkUX
+	Ao7A==
+X-Gm-Message-State: AEkoouvWkAX8RGnkWchpomJNv/3Ja1tMPw6CuMSohUgNAqohN70pV6EWCLrKmA7vyXVijdFM6FDaw2mtt3BqEA==
+X-Received: by 10.31.128.80 with SMTP id b77mr4186754vkd.31.1470927587457;
+	Thu, 11 Aug 2016 07:59:47 -0700 (PDT)
 MIME-Version: 1.0
-X-MIMETrack: Itemize by SMTP Server on US-AUS-MGWOut2/AUS/H/NIC(Release
-	8.5.3FP6 HF1218|December 12, 2014) at 08/11/2016 05:38:35 AM,
-	Serialize by Router on US-AUS-MGWOut2/AUS/H/NIC(Release 8.5.3FP6
-	HF1218|December 12, 2014) at 08/11/2016 05:38:35 AM,
-	Serialize complete at 08/11/2016 05:38:35 AM
-Content-Type: text/plain
-X-Proofpoint-Virus-Version: vendor=fsecure engine=2.50.10432:, ,
-	definitions=2016-08-11_07:, , signatures=0
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic]
-X-Received-From: 130.164.80.24
+Received: by 10.176.69.146 with HTTP; Thu, 11 Aug 2016 07:59:47 -0700 (PDT)
+In-Reply-To: <87h9armw0q.fsf@adirat.com>
+References: <87h9armw0q.fsf@adirat.com>
+From: David Michael <fedora.dm0@gmail.com>
+Date: Thu, 11 Aug 2016 07:59:47 -0700
+Message-ID: <CAEvUa7nrL7k8L9rYtSM+NmPgWjdzsNwNWSwrPV2WgVJWAZ1Pnw@mail.gmail.com>
+Subject: Re: State of SMBIOS patches
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset=UTF-8
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 2607:f8b0:400c:c08::22c
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -50,23 +60,17 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 11 Aug 2016 10:38:50 -0000
+X-List-Received-Date: Thu, 11 Aug 2016 15:00:01 -0000
 
-Hello
+On Thu, Aug 11, 2016 at 3:37 AM, Ioan-Adrian Ratiu <adrian.ratiu@ni.com> wrote:
+> What's the status of these patches? Do they need more work?
 
-I also have usecases for the SMBIOS grub module posted at [1], mainly
-exposing chasis-specific BIOS info to multiple kernels through params.
+I believe I've addressed all the comments the patches received with
+v6.  Last I've heard, the maintainer wants to wait until version 2.03
+to merge new features.  Hopefully someone can correct me if this is no
+longer the case and/or if the patches do have remaining issues.
 
-v6 was posted back in April and since then there's been no activity on
-mail/git other than someone also expressing his need for mainlining [2].
+Thanks.
 
-What's the status of these patches? Do they need more work? I'd also
-love to see them mainlined and am willing to put some work twoards it if
-need be.
-
-Thank you,
-Ioan-Adrian
-
-[1] http://lists.gnu.org/archive/html/grub-devel/2016-03/msg00119.html
-[2] http://lists.gnu.org/archive/html/grub-devel/2016-04/msg00020.html
+David
 
