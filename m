@@ -1,68 +1,48 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1bYpc5-0007pU-1e
-	for mharc-grub-devel@gnu.org; Sun, 14 Aug 2016 03:13:41 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:40025)
+	id 1bYr13-0004mU-4c
+	for mharc-grub-devel@gnu.org; Sun, 14 Aug 2016 04:43:33 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:50299)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1bYpc1-0007p9-Me
-	for grub-devel@gnu.org; Sun, 14 Aug 2016 03:13:39 -0400
+	(envelope-from <scdbackup@gmx.net>) id 1bYr0z-0004m6-US
+	for grub-devel@gnu.org; Sun, 14 Aug 2016 04:43:31 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1bYpbx-0007ox-DW
-	for grub-devel@gnu.org; Sun, 14 Aug 2016 03:13:36 -0400
-Received: from mail-wm0-x232.google.com ([2a00:1450:400c:c09::232]:36229)
+	(envelope-from <scdbackup@gmx.net>) id 1bYr0w-0005Db-Pd
+	for grub-devel@gnu.org; Sun, 14 Aug 2016 04:43:29 -0400
+Received: from mout.gmx.net ([212.227.15.15]:62062)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1bYpbx-0007or-2L
-	for grub-devel@gnu.org; Sun, 14 Aug 2016 03:13:33 -0400
-Received: by mail-wm0-x232.google.com with SMTP id q128so42933900wma.1
-	for <grub-devel@gnu.org>; Sun, 14 Aug 2016 00:13:33 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=subject:to:references:from:message-id:date:user-agent:mime-version
-	:in-reply-to:content-transfer-encoding;
-	bh=nPQoOy7B87It/pvd6CS3wCYpAlx7ECRPPhyUV/fkQdw=;
-	b=ubcZpr5Ciw4SI0iizos9ZtoqdUZ2/S9zn+w3mtFqTJLZ/afx0co1TaPX31e7r9aSCw
-	FB/bpgdgmFKNuVmLgkQeNo+PO/rzZZQnbx3e/cq7WicbMZik1pV3MaltjFy/K6faWypx
-	fzPJarlUK6zMU/NBHgIZkzwY0dWK2BuV7UbG8UuCIbr63d7JVSSSD5zqm68uQ686Ybf8
-	eYHa3Oo1vkWkcTc5NiACj8s+DheHHZXAYjx/DLPzl8w83XsxY1wK41PolIW5hlmYgGxN
-	lTDqPxneeTrEOWsgWU8QxcSFnZqsOPEY+A/H2veRNIbJuody6TKA9s/2AZSUg4/9phrH
-	/1Ug==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20130820;
-	h=x-gm-message-state:subject:to:references:from:message-id:date
-	:user-agent:mime-version:in-reply-to:content-transfer-encoding;
-	bh=nPQoOy7B87It/pvd6CS3wCYpAlx7ECRPPhyUV/fkQdw=;
-	b=OKTLNaaISrLRaeH5bhDuELvPuR5XkIn1aeuF1puoKThRwyN8yIvMeNUhpFXN3wk8kr
-	Hin0pkB/ZhzfzctcavF6B5dR89nqHl/EAaVt6dDGA/uUssxcAezjiRuwP+6RG6y0RaiQ
-	E+8mSDX/UADJHIZVSsyD13aw5tujkWRb1Kvl4sjbCto6g+NzR/Fd0X+Ir1i5pOoZQI9o
-	Bj65P8vtBf9/wMosgm3yLAIilFHa2M6zF3D1E5niB7mUC/S/ixWpH1X6Vj3HgMV66SJE
-	KJpBng6Rr1SkYqu5qeYsnH7b9hCbJOuDUq4iMoQ87LBPLubDWfScfuQEK+4B3rPyZOzY
-	ziXQ==
-X-Gm-Message-State: AEkooutGUd+TyuV467yfFe5TpSTJIg7H8g2UcusWbp2ia2W+I1QF7U99B404hit36gm++Q==
-X-Received: by 10.25.169.213 with SMTP id s204mr4004205lfe.57.1471158812232;
-	Sun, 14 Aug 2016 00:13:32 -0700 (PDT)
-Received: from [192.168.1.43] (ppp109-252-91-231.pppoe.spdop.ru.
-	[109.252.91.231])
-	by smtp.gmail.com with ESMTPSA id 136sm2785124ljj.0.2016.08.14.00.13.30
-	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Sun, 14 Aug 2016 00:13:31 -0700 (PDT)
-Subject: Re: Grub module to return partuuid of a device such as (hd0, gpt1) at
-	boot time
-To: Steve Kenton <skenton@ou.edu>,
-	The development of GNU GRUB <grub-devel@gnu.org>
-References: <cfd1e050-0f8d-839b-c8ba-41da915d2cb6@ou.edu>
-	<57AF593D.4090608@gmail.com>
-	<d638a911-0114-2155-dbf0-2b94ff1d581b@gmail.com>
-	<2dcb99b3-2755-66f3-9140-962454d33bb7@ou.edu>
-From: Andrei Borzenkov <arvidjaar@gmail.com>
-X-Enigmail-Draft-Status: N1110
-Message-ID: <d129b1b3-599f-44d6-42de-00ef93974e4a@gmail.com>
-Date: Sun, 14 Aug 2016 10:13:30 +0300
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:45.0) Gecko/20100101
-	Thunderbird/45.2.0
-MIME-Version: 1.0
-In-Reply-To: <2dcb99b3-2755-66f3-9140-962454d33bb7@ou.edu>
-Content-Type: text/plain; charset=utf-8
+	(envelope-from <scdbackup@gmx.net>) id 1bYr0w-0005CX-F2
+	for grub-devel@gnu.org; Sun, 14 Aug 2016 04:43:26 -0400
+Received: from scdbackup.webframe.org ([91.8.173.247]) by mail.gmx.com
+	(mrgmx003) with ESMTPSA (Nemesis) id 0MeP5b-1bqFRU33h1-00QCYD for
+	<grub-devel@gnu.org>; Sun, 14 Aug 2016 10:43:23 +0200
+Date: Sun, 14 Aug 2016 10:44:59 +0200
+From: "Thomas Schmitt" <scdbackup@gmx.net>
+To: grub-devel@gnu.org
+Subject: Re: Do grub-mkrescue GPT GUIDs need more entropy than --fs-uuid gets ?
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
+References: <ac45a775-3077-9b01-866d-2c2d5f2f63f2@gmail.com>
+In-Reply-To: <ac45a775-3077-9b01-866d-2c2d5f2f63f2@gmail.com>
+Message-Id: <21531588580023287865@scdbackup.webframe.org>
+X-Provags-ID: V03:K0:c4Z9DB88jWgID2cI5e4fKXLL/O1NV5ZMRtE2RY9yhBNcRBarfKm
+	4iN2KyO77Cj3xVjgVlMOb6VI1FSqoEt8z0lNWBhRgKgfulAIrQezRAXU9cf/csjar7t83ow
+	jMbkyqWKkflW0An/2F+z04jd/aL7t/ncA3wMQajavXswkcJvWFf5EICgecOGldAqJMiUCvx
+	YYfKarAkk9UcWylVczbFQ==
+X-UI-Out-Filterresults: notjunk:1;V01:K0:YKq2hMaRALQ=:styOrsugr9hNYouMM9mK7t
+	+JpOQmDO33sIhLFLx4emudKd8f9/INJXRHUKTy1g4p6pogOsVGE7fwh6nhLhkbK3GF0D/nrdj
+	oBbi+U2PUZnRkXz4VNcYJQYV5U5O9W0QSXgZqm4LjtRQ2nmjGBaHDMn2mpJs5hvFn+AjhRjpf
+	uhDS9yc7bqukeiEWMkiKBzGXoHxaj8nco4GeGj402vL3IPF98mnpXOvvNE0yB4F4u3dLLpeDH
+	7Q7gCPAZNtaVQs4elfawJkzxWNJnDHgiWr/49ZdsZpEMB3mFjNr4xQllBAFCoCRl5J+yJBx+I
+	W1lF9fke4yxClcVmwViBkZHCmdXJtxZM0siI6mX7BkvqwQ6GsSutCgv8/Ybf25u88O4dufp42
+	Alo5HsksDZulhssUrEYCUZ5mKD244ElKQ5ab/GPp8DHoVF7Lrw3pLww3hqhjFAposed0FdD7U
+	A0ueGtSJWx4wbjbqAGzkOflLP/UFoOPwXtDF7EFC+DyAjAttILVWrHFrt1JgZOvQkPP1OGWW4
+	nQEWZZ6s1R38SOhrOJrhLyN2i2uTdMLJKy+hWcNYZc9nEUsURQmu4LiZvnxx27yj34d9CJ1oh
+	Y9snEmP2WmZK4WtlC2LUbDRuaQyI1WIyIUcbzw7SMTT17t2P9iaTSUPCOlQ3j4Z7D80S9KGzq
+	HF6Zh8e2+iBnPkqNY0iHbRDHVwpKxVhp/Q390LdMA+TthM0lyh4n3qaYp74jnA/+g85+KEZiC
+	2RefaxRRxxTEjoDew1c5kAxl6cT4FC+yLZU9TdQbYGFOnj8sTJMJKumomR7UC+WjzXhNtCbxZ
+	I4VTbDU
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2a00:1450:400c:c09::232
+X-Received-From: 212.227.15.15
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -74,183 +54,70 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 14 Aug 2016 07:13:39 -0000
+X-List-Received-Date: Sun, 14 Aug 2016 08:43:31 -0000
 
-13.08.2016 23:25, Steve Kenton пишет:
-> My thought is to add a new command "partuuid" which takes a
+Hi,
 
-We have "probe" command and if implemented it should be integrated there.
+Andrei Borzenkov wrote:
+> as long as generated GUID has reasonable chance to be different from
+> any other GUID on the system where ISO was booted, it should be good.
+> For GRUB itself it does not matter anyway - it does not use GUID, so FS
+> UUID collision is worse problem.
 
-> drive&partition string and sets an environment variable to the partition
-> uuid (grub "partuuid" by default). Since grub always calls the load
-> drive "hd0" 
+That's the decisive point i gnaw on. Vladimir decided to use the low-entropy
+Volume Modification Date as --fs-uuid for grub-mkrescue ISOs. I understand
+it uses it for finding the device from where it booted.
 
-That's wrong in general.
+But other than with this GRUB specific interpretation, the GPT GUIDs have
+a meaning after GRUB completed its work of booting.
 
-> this can then be passed directly to the kernel as a command
-> line for the rootfs in many cases. Or search could be used to find the
-> drive and partuuid could be used to make it palatable to the kernel. For
-> example:
-> 
-> menuentry "Buildroot" {
->     set root=(hd0,gpt1)
->     partuuid $root partuuid
->     linux /boot/bzImage root=PARTUUID=$partuuid rootfstype=ext4
-> console=tty1 quiet splash=silent
-> }
-> 
-> Below is my first pass at a solution. It's really pseudo code since I
-> have not even tried to compile it yet. I was just getting familiar with
-> the grub environment since I've never tinkered with it before. Lot's of
-> cut and paste but I think it's pretty close.
-> 
-> Steve Kenton
-> 
-> 
-> /*
-> GUIDs are usually stored as 128-bit BE values, and are commonly
-> displayed as 32 hexadecimal digits
-> most commonly written in text as a sequence of hexadecimal digits
-> separated into five groups, such as:
-> 
->     3F2504E0-4F89-41D3-9A0C-0305E82C3301
-> 
 
-Usually GUIDs are displayed in lower case
+Meanwhile i found a strong reason not to rely on the low-entropy ids
+by default.
 
-> This text notation contains the following fields, separated by hyphens:
-> Hex digits     Description
-> 8     Data1
-> 4     Data2
-> 4     Data3
-> 4     Initial two bytes from Data4
-> 12     Remaining six bytes from Data4
-> 
-> For the first three fields, the most significant digit is on the left.
-> The last two fields are treated as eight separate bytes, each having
-> their most significant digit on the left, and they follow each other
-> from left to right. Note that the digit order of the fourth field may be
-> unexpected, since it is treated differently from the other fields in the
-> structure. This is sometimes known as "registry format".
+xorriso lists the --modification-date among the -as mkisofs options which
+it reports about existing bootable ISOs by:
 
-Not sure what it has to do with registry. For GPT GUID are pretty well
-defined by UEFI spec which in turn is based on RFC 4122.
+  xorriso -indev some_bootable.iso -report_system_area as_mkisofs
 
-> */
-> 
-> int main(int argc, char **argv) // example usage: partuuid "hd0,gpt1"
-> partuuid
-> {
-> 
->     char *name, *partnum, *var;
->     int number; // the partition # of interest
+These options are meant for helping to produce modified ISOs with the
+same boot equipment as the input ISO.
+So this is a use case where an ISO is not identical to its predecessor
+but needs to get the same --modification-date, in case GRUB is in the ISO.
 
-Please avoid C++ comments.
+This leads me to the decision not to base the GPT GUIDs on
+--modification-date by default.
+So those who are not in the business of reproducible ISOs will not
+experience a change. 
 
->     grub_disk_t disk;
->     grub_err_t err;
-> 
->     auto int NESTED_FUNC_ATTR find_partuuid(grub_disk_t disk, const
-> grub_partition_t p);
->     int NESTED_FUNC_ATTR find_partuuid(grub_disk_t disk, const
-> grub_partition_t p)
+For those users for whom it matters i will offer a constant option to use
+the modification timestamp:
 
-We got rid of nested functions years ago.
+  --gpt_disk_guid modification-date
 
->     {
->         struct grub_gpt_partentry entry;
->         int ret = true; // keep looking
-> 
->         if (grub_disk_read(disk, p->offset, p->index, sizeof(entry),
-> &entry))
->             ret = false; // EOF
->         else if (p->number == number) // number and var are in scope
-> from the outer function
->         {
->             char partuuid[37]; // 32 hex digits, 4 dashes and a NUL
-> 
->             partuuid = grub_xasprintf
-> ("%08X-%04X-%04X-%02X%02X-%02X%02X%02X%02X%02X%02X", // need to double
+but also the option to provide an externally generated GUID which gets
+generated once in good quality:
 
-grub internal implementation does not include upper case version.
+  $ uuidgen >guid_of_iso
 
-> check caps and endian-ness issues
->             grub_be_to_cpu32 (*(grub_uint32_t *) &entry.guid[0]),
->             grub_be_to_cpu16 (*(grub_uint16_t *) &entry.guid[4]),
->             grub_be_to_cpu16 (*(grub_uint16_t *) &entry.guid[6]),
->             entry.guid[7], entry.guid[8], // endian-ness does not matter
-> for single bytes
->             entry.guid[9], entry.guid[10], entry.guid[10],
-> entry.guid[10], entry.guid[10], entry.guid[10], entry.guid[10]);
->             err = grub_set_env(var, partuuid); // need to error check
->             ret = false; // found it, all done
->         }
-> 
->         return ret;
->     }
-> 
->     // Split disk and partition from the name string and get environment
-> variable name - need to error check
->     name = argv[1];
->     partnum = grub_strchr(name, ',') + 1;
->     var = argv[2]; // should default to "partuuid" if not supplied
->     while (*partnum && grub_isalpha(*partnum))
->         partnum++;
+and then re-used as often as needed and appropriate
 
-You can simply read partition info directly from disk, no need to
-iterate at all. grub_disk_open returns all needed information about
-partition location.
+  $ xorriso -as mkisofs ... --gpt_disk_guid $(cat guid_of_iso) ...
 
->     number = grub_strtoul(partnum, (char **) &partnum, 0) - 1; // need
-> to look at this function
->     if (disk = grub_disk_open(name)) // ignores partition if present in
+--------------------------------------------------------------------------
 
-You should return error if open fails, not silently ignore it. Not to
-mention, that it won't even compile because of warning that is treated
-as error.
+In order to be able to create reproducible ISOs, grub-mkrescue would need
+an option to set a user defined modification date which overrides
+  /* obtain date-based UUID.  */
+at
+  http://git.savannah.gnu.org/cgit/grub.git/tree/util/grub-mkrescue.c#n541
 
-> name string, NULL on failure
->         err = grub_gpt_partition_map_iterate(disk, find_partuuid);
-> 
+If EFI boot equipment is generated, the user would have to additionaly
+give one of above --gpt_disk_guid options as extra xorrisofs arguments.
 
-Linux supports synthetic "GUID" on MSDOS labels too. This should support
-it as well (even though I am not sure how useful they are).
 
->     return 0;
-> }
-> 
-> 
-> On 08/13/2016 06:40 PM, Andrei Borzenkov wrote:
->> 13.08.2016 20:30, adrian15 пишет:
->>> What's your use case?
->>>
->> Well, this has been requested before and this is supported by Linux
->> kernel. So as long as this does not increase core modules size (i.e. is
->> done outside of partition probing core) I think it will be OK.
->>
->>> adrian15
->>>
->>> El 12/08/16 a las 16:11, Steve Kenton escribió:
->>>> As far as I can tell there is no search module that can be used to get
->>>> the partuuid at boot time given a grub root device such as
->>>> (hd0,gtp1). I
->>>> think is would be a useful addition since the resulting partuuid could
->>>> be passed directly to the kernel as root=PARTUUID=xxx and it does not
->>>> seem like it should be hard to do. Am I missing something obvious? And,
->>>> before I jump end the deep end of the pool and try to write it, is
->>>> anyone else working on something similar?
->>>>
->> There was recent patch series that adds support for user-space
->> grub-probe. Would be good if implementation can be shared. I do not want
->> to add any special code to handle partitions UUID to core as this is
->> very special case of really one partition type only, used infrequently
->> and can be entirely handled by usual device iteration.
->>
->>>> Not subscribed, please cc me on reply.
->>>>
->> Not sure why, but whatever reply I chose Thunderbird and Gmail only
->> reply to list.
->>
-> 
+Have a nice day :)
+
+Thomas
 
 
