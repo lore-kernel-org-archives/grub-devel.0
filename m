@@ -1,48 +1,49 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1bYr13-0004mU-4c
-	for mharc-grub-devel@gnu.org; Sun, 14 Aug 2016 04:43:33 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:50299)
+	id 1bYrOx-0008A5-UM
+	for mharc-grub-devel@gnu.org; Sun, 14 Aug 2016 05:08:15 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:54031)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <scdbackup@gmx.net>) id 1bYr0z-0004m6-US
-	for grub-devel@gnu.org; Sun, 14 Aug 2016 04:43:31 -0400
+	(envelope-from <scdbackup@gmx.net>) id 1bYrOv-000899-LH
+	for grub-devel@gnu.org; Sun, 14 Aug 2016 05:08:14 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <scdbackup@gmx.net>) id 1bYr0w-0005Db-Pd
-	for grub-devel@gnu.org; Sun, 14 Aug 2016 04:43:29 -0400
-Received: from mout.gmx.net ([212.227.15.15]:62062)
+	(envelope-from <scdbackup@gmx.net>) id 1bYrOr-0000yx-Bc
+	for grub-devel@gnu.org; Sun, 14 Aug 2016 05:08:12 -0400
+Received: from mout.gmx.net ([212.227.17.20]:58546)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <scdbackup@gmx.net>) id 1bYr0w-0005CX-F2
-	for grub-devel@gnu.org; Sun, 14 Aug 2016 04:43:26 -0400
+	(envelope-from <scdbackup@gmx.net>) id 1bYrOr-0000yW-1A
+	for grub-devel@gnu.org; Sun, 14 Aug 2016 05:08:09 -0400
 Received: from scdbackup.webframe.org ([91.8.173.247]) by mail.gmx.com
-	(mrgmx003) with ESMTPSA (Nemesis) id 0MeP5b-1bqFRU33h1-00QCYD for
-	<grub-devel@gnu.org>; Sun, 14 Aug 2016 10:43:23 +0200
-Date: Sun, 14 Aug 2016 10:44:59 +0200
+	(mrgmx101) with ESMTPSA (Nemesis) id 0Mchyv-1bqntJ0TBZ-00Hvk1 for
+	<grub-devel@gnu.org>; Sun, 14 Aug 2016 11:08:08 +0200
+Date: Sun, 14 Aug 2016 11:09:43 +0200
 From: "Thomas Schmitt" <scdbackup@gmx.net>
 To: grub-devel@gnu.org
-Subject: Re: Do grub-mkrescue GPT GUIDs need more entropy than --fs-uuid gets ?
+Subject: Re: Grub module to return partuuid of a device such as (hd0,
+	gpt1) at boot time
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-References: <ac45a775-3077-9b01-866d-2c2d5f2f63f2@gmail.com>
-In-Reply-To: <ac45a775-3077-9b01-866d-2c2d5f2f63f2@gmail.com>
-Message-Id: <21531588580023287865@scdbackup.webframe.org>
-X-Provags-ID: V03:K0:c4Z9DB88jWgID2cI5e4fKXLL/O1NV5ZMRtE2RY9yhBNcRBarfKm
-	4iN2KyO77Cj3xVjgVlMOb6VI1FSqoEt8z0lNWBhRgKgfulAIrQezRAXU9cf/csjar7t83ow
-	jMbkyqWKkflW0An/2F+z04jd/aL7t/ncA3wMQajavXswkcJvWFf5EICgecOGldAqJMiUCvx
-	YYfKarAkk9UcWylVczbFQ==
-X-UI-Out-Filterresults: notjunk:1;V01:K0:YKq2hMaRALQ=:styOrsugr9hNYouMM9mK7t
-	+JpOQmDO33sIhLFLx4emudKd8f9/INJXRHUKTy1g4p6pogOsVGE7fwh6nhLhkbK3GF0D/nrdj
-	oBbi+U2PUZnRkXz4VNcYJQYV5U5O9W0QSXgZqm4LjtRQ2nmjGBaHDMn2mpJs5hvFn+AjhRjpf
-	uhDS9yc7bqukeiEWMkiKBzGXoHxaj8nco4GeGj402vL3IPF98mnpXOvvNE0yB4F4u3dLLpeDH
-	7Q7gCPAZNtaVQs4elfawJkzxWNJnDHgiWr/49ZdsZpEMB3mFjNr4xQllBAFCoCRl5J+yJBx+I
-	W1lF9fke4yxClcVmwViBkZHCmdXJtxZM0siI6mX7BkvqwQ6GsSutCgv8/Ybf25u88O4dufp42
-	Alo5HsksDZulhssUrEYCUZ5mKD244ElKQ5ab/GPp8DHoVF7Lrw3pLww3hqhjFAposed0FdD7U
-	A0ueGtSJWx4wbjbqAGzkOflLP/UFoOPwXtDF7EFC+DyAjAttILVWrHFrt1JgZOvQkPP1OGWW4
-	nQEWZZ6s1R38SOhrOJrhLyN2i2uTdMLJKy+hWcNYZc9nEUsURQmu4LiZvnxx27yj34d9CJ1oh
-	Y9snEmP2WmZK4WtlC2LUbDRuaQyI1WIyIUcbzw7SMTT17t2P9iaTSUPCOlQ3j4Z7D80S9KGzq
-	HF6Zh8e2+iBnPkqNY0iHbRDHVwpKxVhp/Q390LdMA+TthM0lyh4n3qaYp74jnA/+g85+KEZiC
-	2RefaxRRxxTEjoDew1c5kAxl6cT4FC+yLZU9TdQbYGFOnj8sTJMJKumomR7UC+WjzXhNtCbxZ
-	I4VTbDU
+References: <d129b1b3-599f-44d6-42de-00ef93974e4a@gmail.com>
+In-Reply-To: <d129b1b3-599f-44d6-42de-00ef93974e4a@gmail.com>
+Message-Id: <21921588586603194286@scdbackup.webframe.org>
+X-Provags-ID: V03:K0:InXVbtg1TodkJ7H+q+sr/YqbWLJSCP6S81AvlURuShxvpK7EXgW
+	d+5Y/45TiLwjX3qmriwHdp0Cq7vuH9qHLRhKcv9GiCKooMsCFZ2CRVGn1asb+RtVrjQbPji
+	j9grtf5DfgWAZnO9IgDFFJuwqZuiMVOp5c6LfgYQJVFbABh/y7y9zdJYJW10iXHL+tdedH9
+	T3xyeDgT/ymQLo4sfFaXA==
+X-UI-Out-Filterresults: notjunk:1;V01:K0:tJ1f7Bp9UC4=:NFwK+kw9TdiQ+7A1B+RCsy
+	gQ8p99mX8qZ7tQzD12b/RhqFXZC1RX5zaZUXzW8UGsZf9tMsKf40AVotSrSs76EurELbK77Bg
+	AV3TMCZ8wIBbEf0zXN0G7e3C4B6WTkwyrsT+jZUkEx61csqQjKMulK/OUWujPRd6J5kBgxbng
+	v0fluRfSEEypKtN1hoRuXq3Q5gX5kDVpiknFxzYum0xtR2Va6MgMvGWODYTesWzbCg7QrBuc/
+	jGVH3RcyjzIgySwd2dD99DmtGKDepSdHbj6tzNoaZE6IupQJxVaCGet0sc0GBXPGeYHWlMjWv
+	FLjPsJGpDBcwIyHLTryPJj7O2hknFvcky+CAkcibB3X1sqLAxSGNCHG6L1zwDErofcdFCxioh
+	C/LlqTQhjo400JoOUhkr651RJ3ykd3yZefGKEG3891ByhROYM8MOxTqMgfg1KchmHNwdHN75g
+	BrGWN4rYUpqvv0uqCGvFio5xhpJO6IYundd/WpRg0kq9aOgMoHK2EqQImjhzAn1bvKLEUXp8F
+	salP8Q8259dH/3XBiM5L+R7DEivQQTpYhQjmh335FPTWvm7BYZbJO0ZJtXGOCLp+vusBVePKZ
+	ToX6rjcOv32RLIs0aJBepZ1pV17o6rwQQCS7+yy3rVV6fiOVBlm7oETlenYpcuMKalAIDHkFx
+	hePzWe/ghyFnYVGIJJ312LBFi+T8okJcctbFL0PwME+fL1TFpD+oiFtietsSOaQLQZTjIn5bc
+	wo5r2Mdl+3Qd6fM3CnDo9vTXvx26y0HYp3o/e1cT2DXNT5wK04JSK3wNEWPmFE4uZNGK9vvmT
+	ye+pqkz
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 212.227.15.15
+X-Received-From: 212.227.17.20
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -54,66 +55,51 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 14 Aug 2016 08:43:31 -0000
+X-List-Received-Date: Sun, 14 Aug 2016 09:08:14 -0000
 
 Hi,
 
+after having freshly re-read the specs of UEFI and RFC4122,
+here is some nitpicking:
+
+Steve Kenton wrote:
+> >     3F2504E0-4F89-41D3-9A0C-0305E82C3301
+
 Andrei Borzenkov wrote:
-> as long as generated GUID has reasonable chance to be different from
-> any other GUID on the system where ISO was booted, it should be good.
-> For GRUB itself it does not matter anyway - it does not use GUID, so FS
-> UUID collision is worse problem.
+> Usually GUIDs are displayed in lower case
 
-That's the decisive point i gnaw on. Vladimir decided to use the low-entropy
-Volume Modification Date as --fs-uuid for grub-mkrescue ISOs. I understand
-it uses it for finding the device from where it booted.
-
-But other than with this GRUB specific interpretation, the GPT GUIDs have
-a meaning after GRUB completed its work of booting.
+RFC4122 prescribes to read them independently of case, but to produce
+them with lowercase letters.
 
 
-Meanwhile i found a strong reason not to rely on the low-entropy ids
-by default.
+> GPT GUID are pretty well defined by UEFI spec which in turn is
+> based on RFC 4122.
 
-xorriso lists the --modification-date among the -as mkisofs options which
-it reports about existing bootable ISOs by:
+UEFI 2.4 Appendix A claims to be in sync with RFC 4122. But that's
+obviously not true.
 
-  xorriso -indev some_bootable.iso -report_system_area as_mkisofs
+They seem to have evolved in parallel. UEFI only documents the GUID variant
+with MAC address and finely granulated timestamp, which imposes a privacy
+problem. Other sources blame Microsoft for it.
+RFC 4122 describes that variant with different endianness, a pseudo-random
+variant (which about everybody is using), and a variant with crypto-grade
+hash of user input. The abstract of RFC 4122 names Distributed Computing
+Environment by Open Software Foundation as ancestor of its definition.
 
-These options are meant for helping to produce modified ISOs with the
-same boot equipment as the input ISO.
-So this is a use case where an ISO is not identical to its predecessor
-but needs to get the same --modification-date, in case GRUB is in the ISO.
+While trying to grok the conversion from text format to binary format
+i could not reliably determine where to put the version nibble. RFC 4122
+prescribes big-endian representation of 16 bit "time_hi_and_version",
+whereas UEFI prescribes little-endian "TimeHighAndVersion".
 
-This leads me to the decision not to base the GPT GUIDs on
---modification-date by default.
-So those who are not in the business of reproducible ISOs will not
-experience a change. 
+uuidgen(1) obviously follows RFC 4122.
+xorriso currently generates them UEFI style but in next release will
+cowardly waste 4 bits of entropy by writing the nibble into both bytes.
 
-For those users for whom it matters i will offer a constant option to use
-the modification timestamp:
-
-  --gpt_disk_guid modification-date
-
-but also the option to provide an externally generated GUID which gets
-generated once in good quality:
-
-  $ uuidgen >guid_of_iso
-
-and then re-used as often as needed and appropriate
-
-  $ xorriso -as mkisofs ... --gpt_disk_guid $(cat guid_of_iso) ...
-
---------------------------------------------------------------------------
-
-In order to be able to create reproducible ISOs, grub-mkrescue would need
-an option to set a user defined modification date which overrides
-  /* obtain date-based UUID.  */
-at
-  http://git.savannah.gnu.org/cgit/grub.git/tree/util/grub-mkrescue.c#n541
-
-If EFI boot equipment is generated, the user would have to additionaly
-give one of above --gpt_disk_guid options as extra xorrisofs arguments.
+It seems that nobody interprets the entrails of GUIDs but rather everybody
+uses them as opaque byte strings.
+Nevertheless one has to expect byte swapping to happen when converting
+forth and back between text representation and binary representation
+by using different conversion software.
 
 
 Have a nice day :)
