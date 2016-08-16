@@ -1,49 +1,48 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1bZh0M-0006bP-AP
-	for mharc-grub-devel@gnu.org; Tue, 16 Aug 2016 12:14:18 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:41139)
+	id 1bZhqM-0002ul-PB
+	for mharc-grub-devel@gnu.org; Tue, 16 Aug 2016 13:08:02 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:51848)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <konrad.wilk@oracle.com>) id 1bZh0J-0006Xc-MH
-	for grub-devel@gnu.org; Tue, 16 Aug 2016 12:14:16 -0400
+	(envelope-from <scdbackup@gmx.net>) id 1bZhqJ-0002oO-TL
+	for grub-devel@gnu.org; Tue, 16 Aug 2016 13:08:00 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <konrad.wilk@oracle.com>) id 1bZh0F-0002S5-AX
-	for grub-devel@gnu.org; Tue, 16 Aug 2016 12:14:14 -0400
-Received: from userp1040.oracle.com ([156.151.31.81]:42881)
+	(envelope-from <scdbackup@gmx.net>) id 1bZhqF-0003wV-OU
+	for grub-devel@gnu.org; Tue, 16 Aug 2016 13:07:58 -0400
+Received: from mout.gmx.net ([212.227.15.15]:60770)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <konrad.wilk@oracle.com>) id 1bZh0F-0002RL-23
-	for grub-devel@gnu.org; Tue, 16 Aug 2016 12:14:11 -0400
-Received: from userv0022.oracle.com (userv0022.oracle.com [156.151.31.74])
-	by userp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
-	ESMTP id u7GGE896025146
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK)
-	for <grub-devel@gnu.org>; Tue, 16 Aug 2016 16:14:08 GMT
-Received: from aserv0121.oracle.com (aserv0121.oracle.com [141.146.126.235])
-	by userv0022.oracle.com (8.14.4/8.13.8) with ESMTP id u7GGE8Mk010434
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK)
-	for <grub-devel@gnu.org>; Tue, 16 Aug 2016 16:14:08 GMT
-Received: from abhmp0011.oracle.com (abhmp0011.oracle.com [141.146.116.17])
-	by aserv0121.oracle.com (8.13.8/8.13.8) with ESMTP id u7GGE7BE015845
-	for <grub-devel@gnu.org>; Tue, 16 Aug 2016 16:14:07 GMT
-Received: from char.us.oracle.com (/10.137.176.158)
-	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Tue, 16 Aug 2016 09:14:07 -0700
-Received: by char.us.oracle.com (Postfix, from userid 1000)
-	id 8D98B6A0DD2; Tue, 16 Aug 2016 12:14:06 -0400 (EDT)
-Date: Tue, 16 Aug 2016 12:14:06 -0400
-From: Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
+	(envelope-from <scdbackup@gmx.net>) id 1bZhqF-0003wG-EO
+	for grub-devel@gnu.org; Tue, 16 Aug 2016 13:07:55 -0400
+Received: from scdbackup.webframe.org ([91.8.173.247]) by mail.gmx.com
+	(mrgmx002) with ESMTPSA (Nemesis) id 0MSdz2-1bjZiH0xEK-00RXvY for
+	<grub-devel@gnu.org>; Tue, 16 Aug 2016 19:07:53 +0200
+Date: Tue, 16 Aug 2016 19:09:34 +0200
+From: "Thomas Schmitt" <scdbackup@gmx.net>
+To: grub-devel@gnu.org
 Subject: Re: New maintainers
-Message-ID: <20160816161406.GB9466@char.us.oracle.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 References: <CAEaD8JPc3R=rY5mZE_WQ87KDu7ERr6R=iuvOtwLafNM1eqXSWQ@mail.gmail.com>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 In-Reply-To: <CAEaD8JPc3R=rY5mZE_WQ87KDu7ERr6R=iuvOtwLafNM1eqXSWQ@mail.gmail.com>
-User-Agent: Mutt/1.6.2 (2016-07-01)
-Content-Transfer-Encoding: quoted-printable
-X-Source-IP: userv0022.oracle.com [156.151.31.74]
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
-X-Received-From: 156.151.31.81
+Message-Id: <6071588669938671154@scdbackup.webframe.org>
+X-Provags-ID: V03:K0:CAMjdnOsbWG/AWQP0RaG8ryZ1K3NlpVLzYeSZVNP3k2nz0ptqr9
+	TiSRHENBs+L/QQ4lAbKAC2NjtITdHfEsLtcIdBEmEhg/7eIwYX/4hNulb0oDfW7ZxFg87Z2
+	7AIuZWmbeyeDOoKcNIf0WXhd0TR+LQXD8uAM1OCWDGZbsdn2Y2JHADb9YjAcbRKZl29OLCs
+	hehOqGmR16ZcGt/vwc1yg==
+X-UI-Out-Filterresults: notjunk:1;V01:K0:M7nxJPznFxE=:3+dv4+tQHmQfFIXVSzp4sE
+	d1qjc5H8K43uE71k71qT4CR4Yb00S/wJu9lhrPZa5vERYuyZymOviMosmniH0y/ny1E5bE9X+
+	+FKH1jAL7yYJn/nBV8h2j9q6trDfAmtAeFhJXSnKPcLcVYBrvwvwUJKhtmIty6Zg30fvVH+Q2
+	GVD2kuvemI2UFWWa0uJUuzgAmE98bkCgOBx8quvpjaOAVGG7EAYzLuQsUayPn/RzPTgZuRH1p
+	tSQN7Xi7XP24LMjU6Y/TmOrk3TQb2Z0KT2bW55i2yMr0xPGJCUbNd8z4YwPhpmYORd8WSesD6
+	b10x+djnDQz5+SzxU1tLkRx4zt8kxv/1mFfEnfOs5QIWymFpp+1nTe0R/+T6Ra85O0Dn7i0hl
+	eGWFtmUiMjRc5xlCwkT+VwCgYLzMS9d0Wz/rWGmYWghW3F6/d64elrolfMXxi/jv8KUummnzn
+	JKcpfqzp7IDjw3+pwxNNqB5LrEawJf3dlI1KltjmdowJCQwp1GPAww08NNr7Cy6aeT8qs0AI6
+	P4bRu0r1dFk9A8E+m2QkdbFCyA9cb6Z3r79rqWAThdsBL1zt2HpPj1TQpUgzYlzc5mDDoM5uU
+	iiXZm6MVDigY1sEqNIMjIABaHJ8rztv0/7FQpr9ZFwasGOMZCWtm2F1xiJXUKBJ1MQbD4kzau
+	OM/+4M5G5330DLooeaGvDdSqErs/Mo2OmiU/zpFMPQ0NBIMgop9F8sGCqZqkf8tr3znuC5m/C
+	Te2DoXkPsL1oB8l6mKNu+nZriiL48UZhs4b6QTTAhacNbu4SGy6d4rx16v6oo8QwK+l6wUyY8
+	BPtCqxE
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 212.227.15.15
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -55,43 +54,18 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 16 Aug 2016 16:14:17 -0000
+X-List-Received-Date: Tue, 16 Aug 2016 17:08:00 -0000
 
-On Tue, Aug 16, 2016 at 03:32:12PM +0000, Vladimir 'phcoder' Serbinenko w=
-rote:
-> Hello, all. I=E2=80=99m delighted to announce that Daniel Kiper, Alexan=
-der
-> Burmashev and Alexei Borzenkov have accepted to become co-maintainers o=
-f
-> GNU GRUB.
-> This is great news. In last 2 years my availability was limited and GRU=
-B
-> has suffered a lot from this. I tried to find skillful volunteers to he=
-lp
-> with the situation but unfortunately this was a very difficult task. No=
-w
-> that it=E2=80=99s done I ask you all to give them a warm welcome in thi=
-s difficult
-> task and all the support.
-> I=E2=80=99ll be around to help with maintaining and will stay co-mainta=
-iner for
-> near future. If you have think you need me personally for anything feel
-> free to CC me directly. I=E2=80=99ll also be communicating with Daniel,=
- Alex and
-> Alex behind the scenes extensively.
->=20
-> Warm welcome and thank Alex, Alex and Daniel for taking on on this
-> difficult task
+Hi,
 
-Woohooo!!!!
+greetings to the new GNU GRUB maintainers !
 
-Congratulations!
+Alexei Borzenkov is already an efficient successor of Vladimir when
+it comes to the task of putting me back on track.
 
-> Vladimir
 
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
+Have a nice day :)
+
+Thomas
 
 
