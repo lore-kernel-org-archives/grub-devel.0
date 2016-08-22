@@ -1,57 +1,57 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1bbwI6-0000Xi-00
+	id 1bbwI6-0000Xu-5p
 	for mharc-grub-devel@gnu.org; Mon, 22 Aug 2016 16:57:54 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:56773)
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:56780)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1bbwI3-0000W6-1T
+	(envelope-from <leif.lindholm@linaro.org>) id 1bbwI3-0000WE-8Q
 	for grub-devel@gnu.org; Mon, 22 Aug 2016 16:57:52 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1bbwHx-00084w-0r
+	(envelope-from <leif.lindholm@linaro.org>) id 1bbwHx-00085V-SE
 	for grub-devel@gnu.org; Mon, 22 Aug 2016 16:57:51 -0400
-Received: from mail-wm0-x231.google.com ([2a00:1450:400c:c09::231]:36897)
+Received: from mail-wm0-x22b.google.com ([2a00:1450:400c:c09::22b]:35051)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1bbwHw-00084O-NG
-	for grub-devel@gnu.org; Mon, 22 Aug 2016 16:57:44 -0400
-Received: by mail-wm0-x231.google.com with SMTP id i5so164470878wmg.0
-	for <grub-devel@gnu.org>; Mon, 22 Aug 2016 13:57:44 -0700 (PDT)
+	(envelope-from <leif.lindholm@linaro.org>) id 1bbwHx-00085C-IV
+	for grub-devel@gnu.org; Mon, 22 Aug 2016 16:57:45 -0400
+Received: by mail-wm0-x22b.google.com with SMTP id f65so136985019wmi.0
+	for <grub-devel@gnu.org>; Mon, 22 Aug 2016 13:57:45 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linaro.org; s=google;
 	h=from:to:cc:subject:date:message-id:in-reply-to:references;
-	bh=cZolJaeymy6px5pXJ8Ca8Qit7h5tNF3j9TbAYne9QzQ=;
-	b=IHl44rzPYx2Q8iy9LCnjCxnh0kW3wa8HuAh7DwQpWB4jGRO2f08T0rnKNqLNGyDJBJ
-	8lz6Sw89ecKU8/M5wCRwCMNZFj9sZNYW56R9L7W70+B9M6ksp8OnW+oRG8KXawt8VW/G
-	XJQS8npExyOtNPdWhKjgdUzcF9uawi9xywLuA=
+	bh=gwNtivfsVGD+AizNvKbjD5OQNaEu/3Em/M1sIT0YxNU=;
+	b=Y7YKKy76zzOtpuFfMvTYUzIGxq2RCQLlJXcF9yH5vexGAug87pmTK4ULldp0x9H2NN
+	fZlBZyUcknL4qU3vWQTs1EaHWgyfFvnCGwd6yny+jFOSg8vRf0QRC2ieBa13+6uDm9Lw
+	bcXdVPUMfvYzDxXUoIG58FBkzK7cAhKiOzzoQ=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20130820;
 	h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
 	:references;
-	bh=cZolJaeymy6px5pXJ8Ca8Qit7h5tNF3j9TbAYne9QzQ=;
-	b=D/BH960WjGgb46UCmI6YAT8ehKHEPW4f1FPCu3745TpCQbdeFdP+Fa193hgaSyOKbf
-	4qmv2TQApDI8jtMtfgUzhGIhNGQ9YHccI0rV4DkZ7OAg5nUOYE2Zhi3Wnnb1nyLI2SZS
-	+IVRDqmRZKYp/fiWvBctzyMdRc8t7jizNtlsYA3vNtnaEQmJs+TEBB3YojRbgmU9Nqqx
-	8zDIegZJd+edobbSlLcNo6asWysbwQs8Ve9/8qgyLFR6FxHl4D9iWnQyNHXZGvlBcomO
-	SN3c5kwD3nPu3LFnKKH48WbIiHlBHNKAsQNTK8+dezEXADXVqPKVjM0eKEASWsFHJhzm
-	403g==
-X-Gm-Message-State: AEkoousCcyyM84jkeFuQwX8jT6z/voE8ML7KjuIB9LHewsQA7pXGnRyQM/0trceB3V4dd4Z9
-X-Received: by 10.28.14.68 with SMTP id 65mr18069476wmo.68.1471899463838;
-	Mon, 22 Aug 2016 13:57:43 -0700 (PDT)
+	bh=gwNtivfsVGD+AizNvKbjD5OQNaEu/3Em/M1sIT0YxNU=;
+	b=CuoKQ5oJ5ztrCi2p2KQT5iJwD4GrHrm069IDBhe/FWj70G27fEPdXvl0tDyz8nHFAb
+	SJgdDD187HKtnsTsTqFyVEw+3DUMO1upqmuuwn3yvE78grcwSapMNmaSevIKG/R4M7uq
+	6xJlXJSe6uCLHBniF1mkbF6MVf2bzgw1ADkW/PJvbR9We76Kk5iQToOUnqUrR6h0EFfC
+	/RYm2YMGYB7ieq6qu1mZwrwywvE+0+YN662Qbh0KSxXRdqPCBU1Z+4waHVOrbzZ5MrcI
+	Jn8T0hGjvfZN8wWc2lCJ5ah6ztGu8MPXDgC6ovxecmW+nxGgSE9HUvLIOpfNG+FKIk77
+	5n4Q==
+X-Gm-Message-State: AEkoous/JfYPrm0lhG+Oku1+dtc2f6sy7ITjjZaR1Y9RjaI7KrW5lT4Dyujk5xd/LN/sOhvE
+X-Received: by 10.194.135.205 with SMTP id pu13mr19320531wjb.37.1471899464642; 
+	Mon, 22 Aug 2016 13:57:44 -0700 (PDT)
 Received: from mohikan.mushroom.smurfnet.nu
 	(cpc92308-cmbg19-2-0-cust814.5-4.cable.virginm.net. [82.24.251.47])
 	by smtp.gmail.com with ESMTPSA id
 	p71sm23578958wmf.9.2016.08.22.13.57.43
 	(version=TLS1_2 cipher=ECDHE-RSA-AES128-SHA bits=128/128);
-	Mon, 22 Aug 2016 13:57:43 -0700 (PDT)
+	Mon, 22 Aug 2016 13:57:44 -0700 (PDT)
 From: Leif Lindholm <leif.lindholm@linaro.org>
 To: grub-devel@gnu.org
 Cc: pjones@redhat.com,
 	agraf@suse.de
-Subject: [PATCH 2/3] make arm64 linux loader more generic
-Date: Mon, 22 Aug 2016 21:57:39 +0100
-Message-Id: <1471899460-13596-3-git-send-email-leif.lindholm@linaro.org>
+Subject: [PATCH 3/3] Reuse arm64 efi linux loader for arm
+Date: Mon, 22 Aug 2016 21:57:40 +0100
+Message-Id: <1471899460-13596-4-git-send-email-leif.lindholm@linaro.org>
 X-Mailer: git-send-email 2.1.4
 In-Reply-To: <1471899460-13596-1-git-send-email-leif.lindholm@linaro.org>
 References: <1471899460-13596-1-git-send-email-leif.lindholm@linaro.org>
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2a00:1450:400c:c09::231
+X-Received-From: 2a00:1450:400c:c09::22b
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -65,215 +65,275 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Mon, 22 Aug 2016 20:57:52 -0000
 
-In order to enable reuse of the arm64 efi linux loader for arm,
-change a few function names and macros. Add a global definition
-of GRUB_PE32_MAGIC in grub/efi/pe32.h.
+The original 32-bit arm EFI Linux loader reused the 32-bit Linux
+loader for U-Boot. However, this meant it was not necessarily
+acting in an entirely UEFI-compliant fashion.
 
-Also make it possible to build for 32/64-bit architectures.
+Since EFI stub loader support for arm went into upstream Linux
+for 4.5, we can now reuse the same loader as is used on arm64.
 
-Also update the arm64 xen loader, since it depends on some of the
-functions in the linux loader.
+This results in some now-redundant code being dropped from the
+U-Boot loader. This also drops the ability to boot kernels without
+the efi stub support on 32-bit arm efi grub.
 ---
- grub-core/loader/arm64/linux.c    | 31 ++++++++++++++-----------------
- grub-core/loader/arm64/xen_boot.c | 12 ++++++------
- include/grub/arm64/linux.h        | 13 +++++--------
- include/grub/efi/pe32.h           |  2 ++
- 4 files changed, 27 insertions(+), 31 deletions(-)
+ grub-core/Makefile.core.def   |  5 +++--
+ grub-core/kern/arm/efi/misc.c | 30 ---------------------------
+ grub-core/loader/arm/linux.c  | 48 +++++--------------------------------------
+ include/grub/arm/efi/loader.h |  1 -
+ include/grub/arm/efi/memory.h |  3 +++
+ include/grub/arm/linux.h      | 43 +++++++++++++++++++-------------------
+ 6 files changed, 32 insertions(+), 98 deletions(-)
 
-diff --git a/grub-core/loader/arm64/linux.c b/grub-core/loader/arm64/linux.c
-index 02e4054..b52dbb0 100644
---- a/grub-core/loader/arm64/linux.c
-+++ b/grub-core/loader/arm64/linux.c
-@@ -48,18 +48,16 @@ static grub_addr_t initrd_start;
- static grub_addr_t initrd_end;
+diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
+index 89e338d..b8fb104 100644
+--- a/grub-core/Makefile.core.def
++++ b/grub-core/Makefile.core.def
+@@ -1665,7 +1665,8 @@ module = {
+   powerpc_ieee1275 = loader/powerpc/ieee1275/linux.c;
+   sparc64_ieee1275 = loader/sparc64/ieee1275/linux.c;
+   ia64_efi = loader/ia64/efi/linux.c;
+-  arm = loader/arm/linux.c;
++  arm_uboot = loader/arm/linux.c;
++  arm_efi = loader/arm64/linux.c;
+   arm64 = loader/arm64/linux.c;
+   common = loader/linux.c;
+   common = lib/cmdline.c;
+@@ -1674,7 +1675,7 @@ module = {
  
- grub_err_t
--grub_arm64_uefi_check_image (struct grub_arm64_linux_kernel_header * lh)
-+grub_efi_linux_check_image (struct grub_linux_kernel_header * lh)
- {
--  if (lh->magic != GRUB_ARM64_LINUX_MAGIC)
-+  if (lh->magic != GRUB_LINUX_MAGIC_SIGNATURE)
-     return grub_error(GRUB_ERR_BAD_OS, "invalid magic number");
- 
--  if ((lh->code0 & 0xffff) != GRUB_EFI_PE_MAGIC)
-+  if ((lh->code0 & 0xffff) != GRUB_PE32_MAGIC)
-     return grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET,
- 		       N_("plain image kernel not supported - rebuild with CONFIG_(U)EFI_STUB enabled"));
- 
-   grub_dprintf ("linux", "UEFI stub kernel:\n");
--  grub_dprintf ("linux", "text_offset = 0x%012llx\n",
--		(long long unsigned) lh->text_offset);
-   grub_dprintf ("linux", "PE/COFF header @ %08x\n", lh->hdr_offset);
- 
-   return GRUB_ERR_NONE;
-@@ -87,8 +85,8 @@ finalize_params_linux (void)
-   /* Set initrd info */
-   if (initrd_start && initrd_end > initrd_start)
-     {
--      grub_dprintf ("linux", "Initrd @ 0x%012lx-0x%012lx\n",
--		    initrd_start, initrd_end);
-+      grub_dprintf ("linux", "Initrd @ 0x%p-0x%p\n",
-+		    (void *) initrd_start, (void *) initrd_end);
- 
-       retval = grub_fdt_set_prop64 (fdt, node, "linux,initrd-start",
- 				    initrd_start);
-@@ -111,7 +109,7 @@ failure:
- }
- 
- grub_err_t
--grub_arm64_uefi_boot_image (grub_addr_t addr, grub_size_t size, char *args)
-+grub_efi_linux_boot_image (grub_addr_t addr, grub_size_t size, char *args)
- {
-   grub_efi_memory_mapped_device_path_t *mempath;
-   grub_efi_handle_t image_handle;
-@@ -163,7 +161,7 @@ grub_arm64_uefi_boot_image (grub_addr_t addr, grub_size_t size, char *args)
- 
-   /* When successful, not reached */
-   b->unload_image (image_handle);
--  grub_efi_free_pages ((grub_efi_physical_address_t) loaded_image->load_options,
-+  grub_efi_free_pages ((grub_addr_t) loaded_image->load_options,
- 		       GRUB_EFI_BYTES_TO_PAGES (loaded_image->load_options_size));
- 
-   return grub_errno;
-@@ -175,8 +173,8 @@ grub_linux_boot (void)
-   if (finalize_params_linux () != GRUB_ERR_NONE)
-     return grub_errno;
- 
--  return (grub_arm64_uefi_boot_image((grub_addr_t)kernel_addr,
--                                     kernel_size, linux_args));
-+  return (grub_efi_linux_boot_image((grub_addr_t)kernel_addr,
-+                                    kernel_size, linux_args));
- }
- 
- static grub_err_t
-@@ -190,7 +188,7 @@ grub_linux_unload (void)
-   initrd_start = initrd_end = 0;
-   grub_free (linux_args);
-   if (kernel_addr)
--    grub_efi_free_pages ((grub_efi_physical_address_t) kernel_addr,
-+    grub_efi_free_pages ((grub_addr_t) kernel_addr,
- 			 GRUB_EFI_BYTES_TO_PAGES (kernel_size));
-   grub_fdt_unload ();
-   return GRUB_ERR_NONE;
-@@ -242,8 +240,7 @@ grub_cmd_initrd (grub_command_t cmd __attribute__ ((unused)),
-  fail:
-   grub_initrd_close (&initrd_ctx);
-   if (initrd_mem && !initrd_start)
--    grub_efi_free_pages ((grub_efi_physical_address_t) initrd_mem,
--			 initrd_pages);
-+    grub_efi_free_pages ((grub_addr_t) initrd_mem, initrd_pages);
- 
-   return grub_errno;
- }
-@@ -253,7 +250,7 @@ grub_cmd_linux (grub_command_t cmd __attribute__ ((unused)),
- 		int argc, char *argv[])
- {
-   grub_file_t file = 0;
--  struct grub_arm64_linux_kernel_header lh;
-+  struct grub_linux_kernel_header lh;
- 
-   grub_dl_ref (my_mod);
- 
-@@ -272,7 +269,7 @@ grub_cmd_linux (grub_command_t cmd __attribute__ ((unused)),
-   if (grub_file_read (file, &lh, sizeof (lh)) < (long) sizeof (lh))
-     return grub_errno;
- 
--  if (grub_arm64_uefi_check_image (&lh) != GRUB_ERR_NONE)
-+  if (grub_efi_linux_check_image (&lh) != GRUB_ERR_NONE)
-     goto fail;
- 
-   grub_loader_unset();
-@@ -330,7 +327,7 @@ fail:
-     grub_free (linux_args);
- 
-   if (kernel_addr && !loaded)
--    grub_efi_free_pages ((grub_efi_physical_address_t) kernel_addr,
-+    grub_efi_free_pages ((grub_addr_t) kernel_addr,
- 			 GRUB_EFI_BYTES_TO_PAGES (kernel_size));
- 
-   return grub_errno;
-diff --git a/grub-core/loader/arm64/xen_boot.c b/grub-core/loader/arm64/xen_boot.c
-index 341805c..fa574ae 100644
---- a/grub-core/loader/arm64/xen_boot.c
-+++ b/grub-core/loader/arm64/xen_boot.c
-@@ -67,7 +67,7 @@ typedef enum module_type module_type_t;
- 
- struct xen_hypervisor_header
- {
--  struct grub_arm64_linux_kernel_header efi_head;
-+  struct grub_linux_kernel_header efi_head;
- 
-   /* This is always PE\0\0.  */
-   grub_uint8_t signature[GRUB_PE32_SIGNATURE_SIZE];
-@@ -254,9 +254,9 @@ xen_boot (void)
-   if (err)
-     return err;
- 
--  return grub_arm64_uefi_boot_image (xen_hypervisor->start,
--				     xen_hypervisor->size,
--				     xen_hypervisor->cmdline);
-+  return grub_efi_linux_boot_image (xen_hypervisor->start,
-+				    xen_hypervisor->size,
-+				    xen_hypervisor->cmdline);
- }
- 
- static void
-@@ -442,8 +442,8 @@ grub_cmd_xen_hypervisor (grub_command_t cmd __attribute__ ((unused)),
- 
-   if (grub_file_read (file, &sh, sizeof (sh)) != (long) sizeof (sh))
-     goto fail;
--  if (grub_arm64_uefi_check_image
--      ((struct grub_arm64_linux_kernel_header *) &sh) != GRUB_ERR_NONE)
-+  if (grub_efi_linux_check_image
-+      ((struct grub_linux_kernel_header *) &sh) != GRUB_ERR_NONE)
-     goto fail;
-   grub_file_seek (file, 0);
- 
-diff --git a/include/grub/arm64/linux.h b/include/grub/arm64/linux.h
-index 1ea2369..ab7696b 100644
---- a/include/grub/arm64/linux.h
-+++ b/include/grub/arm64/linux.h
-@@ -21,12 +21,10 @@
- 
- #include <grub/efi/efi.h>
- 
--#define GRUB_ARM64_LINUX_MAGIC 0x644d5241 /* 'ARM\x64' */
--
--#define GRUB_EFI_PE_MAGIC	0x5A4D
-+#define GRUB_LINUX_MAGIC_SIGNATURE 0x644d5241 /* 'ARM\x64' */
- 
- /* From linux/Documentation/arm64/booting.txt */
--struct grub_arm64_linux_kernel_header
-+struct grub_linux_kernel_header
- {
-   grub_uint32_t code0;		/* Executable code */
-   grub_uint32_t code1;		/* Executable code */
-@@ -40,9 +38,8 @@ struct grub_arm64_linux_kernel_header
-   grub_uint32_t hdr_offset;	/* Offset of PE/COFF header */
+ module = {
+   name = fdt;
+-  arm64 = loader/efi/fdt.c;
++  efi = loader/efi/fdt.c;
+   common = lib/fdt.c;
+   enable = fdt;
  };
+diff --git a/grub-core/kern/arm/efi/misc.c b/grub-core/kern/arm/efi/misc.c
+index 7cd4184..036f857 100644
+--- a/grub-core/kern/arm/efi/misc.c
++++ b/grub-core/kern/arm/efi/misc.c
+@@ -170,33 +170,3 @@ grub_efi_allocate_loader_memory (grub_uint32_t min_offset, grub_uint32_t size)
+   grub_free (mmap);
+   return NULL;
+ }
+-
+-grub_err_t
+-grub_efi_prepare_platform (void)
+-{
+-  grub_efi_uintn_t mmap_size;
+-  grub_efi_uintn_t map_key;
+-  grub_efi_uintn_t desc_size;
+-  grub_efi_uint32_t desc_version;
+-  grub_efi_memory_descriptor_t *mmap_buf;
+-  grub_err_t err;
+-
+-  /*
+-   * Cloned from IA64
+-   * Must be done after grub_machine_fini because map_key is used by
+-   *exit_boot_services.
+-   */
+-  mmap_size = find_mmap_size ();
+-  if (! mmap_size)
+-    return GRUB_ERR_OUT_OF_MEMORY;
+-  mmap_buf = grub_efi_allocate_pages (0, page_align (mmap_size) >> 12);
+-  if (! mmap_buf)
+-    return GRUB_ERR_OUT_OF_MEMORY;
+-
+-  err = grub_efi_finish_boot_services (&mmap_size, mmap_buf, &map_key,
+-				       &desc_size, &desc_version);
+-  if (err != GRUB_ERR_NONE)
+-    return err;
+-
+-  return GRUB_ERR_NONE;
+-}
+diff --git a/grub-core/loader/arm/linux.c b/grub-core/loader/arm/linux.c
+index 5b39f02..83c0e0d 100644
+--- a/grub-core/loader/arm/linux.c
++++ b/grub-core/loader/arm/linux.c
+@@ -46,9 +46,6 @@ static void *fdt_addr;
  
--grub_err_t grub_arm64_uefi_check_image (struct grub_arm64_linux_kernel_header
--                                        *lh);
--grub_err_t grub_arm64_uefi_boot_image (grub_addr_t addr, grub_size_t size,
--                                       char *args);
+ typedef void (*kernel_entry_t) (int, unsigned long, void *);
+ 
+-#define LINUX_ZIMAGE_OFFSET	0x24
+-#define LINUX_ZIMAGE_MAGIC	0x016f2818
+-
+ #define LINUX_PHYS_OFFSET        (0x00008000)
+ #define LINUX_INITRD_PHYS_OFFSET (LINUX_PHYS_OFFSET + 0x02000000)
+ #define LINUX_FDT_PHYS_OFFSET    (LINUX_INITRD_PHYS_OFFSET - 0x10000)
+@@ -274,15 +271,6 @@ linux_boot (void)
+    */
+   linuxmain = (kernel_entry_t) linux_addr;
+ 
+-#ifdef GRUB_MACHINE_EFI
+-  {
+-    grub_err_t err;
+-    err = grub_efi_prepare_platform();
+-    if (err != GRUB_ERR_NONE)
+-      return err;
+-  }
+-#endif
+-
+   grub_arm_disable_caches_mmu ();
+ 
+   linuxmain (0, machine_type, fdt_addr);
+@@ -296,17 +284,12 @@ linux_boot (void)
+ static grub_err_t
+ linux_load (const char *filename, grub_file_t file)
+ {
++  struct grub_linux_kernel_header *lh;
+   int size;
+ 
+   size = grub_file_size (file);
+ 
+-#ifdef GRUB_MACHINE_EFI
+-  linux_addr = (grub_addr_t) grub_efi_allocate_loader_memory (LINUX_PHYS_OFFSET, size);
+-  if (!linux_addr)
+-    return grub_errno;
+-#else
+   linux_addr = LINUX_ADDRESS;
+-#endif
+   grub_dprintf ("loader", "Loading Linux to 0x%08x\n",
+ 		(grub_addr_t) linux_addr);
+ 
+@@ -318,9 +301,10 @@ linux_load (const char *filename, grub_file_t file)
+       return grub_errno;
+     }
+ 
+-  if (size > LINUX_ZIMAGE_OFFSET + 4
+-      && *(grub_uint32_t *) (linux_addr + LINUX_ZIMAGE_OFFSET)
+-      == LINUX_ZIMAGE_MAGIC)
++  lh = (void *) linux_addr;
++
++  if ((grub_size_t) size > sizeof (*lh) &&
++      lh->magic == GRUB_LINUX_MAGIC_SIGNATURE)
+     ;
+   else if (size > 0x8000 && *(grub_uint32_t *) (linux_addr) == 0xea000006
+ 	   && machine_type == GRUB_ARM_MACHINE_TYPE_RASPBERRY_PI)
+@@ -410,20 +394,7 @@ grub_cmd_initrd (grub_command_t cmd __attribute__ ((unused)),
+ 
+   size = grub_get_initrd_size (&initrd_ctx);
+ 
+-#ifdef GRUB_MACHINE_EFI
+-  if (initrd_start)
+-    grub_efi_free_pages (initrd_start,
+-			 (initrd_end - initrd_start + 0xfff) >> 12);
+-  initrd_start = (grub_addr_t) grub_efi_allocate_loader_memory (LINUX_INITRD_PHYS_OFFSET, size);
+-
+-  if (!initrd_start)
+-    {
+-      grub_error (GRUB_ERR_OUT_OF_MEMORY, N_("out of memory"));
+-      goto fail;
+-    }
+-#else
+   initrd_start = LINUX_INITRD_ADDRESS;
+-#endif
+ 
+   grub_dprintf ("loader", "Loading initrd to 0x%08x\n",
+ 		(grub_addr_t) initrd_start);
+@@ -473,16 +444,7 @@ grub_cmd_devicetree (grub_command_t cmd __attribute__ ((unused)),
+       goto out;
+     }
+ 
+-#ifdef GRUB_MACHINE_EFI
+-  fdt_addr = grub_efi_allocate_loader_memory (LINUX_FDT_PHYS_OFFSET, size);
+-  if (!fdt_addr)
+-    {
+-      grub_error (GRUB_ERR_OUT_OF_MEMORY, N_("out of memory"));
+-      goto out;
+-    }
+-#else
+   fdt_addr = (void *) LINUX_FDT_ADDRESS;
+-#endif
+ 
+   grub_dprintf ("loader", "Loading device tree to 0x%08x\n",
+ 		(grub_addr_t) fdt_addr);
+diff --git a/include/grub/arm/efi/loader.h b/include/grub/arm/efi/loader.h
+index 4bab18e..1bcc79e 100644
+--- a/include/grub/arm/efi/loader.h
++++ b/include/grub/arm/efi/loader.h
+@@ -19,7 +19,6 @@
+ #ifndef GRUB_LOADER_MACHINE_HEADER
+ #define GRUB_LOADER_MACHINE_HEADER	1
+ 
+-grub_err_t EXPORT_FUNC (grub_efi_prepare_platform) (void);
+ void * EXPORT_FUNC (grub_efi_allocate_loader_memory) (grub_uint32_t min_offset,
+ 						      grub_uint32_t size);
+ 
+diff --git a/include/grub/arm/efi/memory.h b/include/grub/arm/efi/memory.h
+index 2c64918..986f656 100644
+--- a/include/grub/arm/efi/memory.h
++++ b/include/grub/arm/efi/memory.h
+@@ -3,4 +3,7 @@
+ 
+ #define GRUB_EFI_MAX_USABLE_ADDRESS 0xffffffff
+ 
++#define GRUB_EFI_PAGE_SHIFT	12
++#define GRUB_EFI_BYTES_TO_PAGES(bytes)   (((bytes) + 0xfff) >> GRUB_EFI_PAGE_SHIFT)
++
+ #endif /* ! GRUB_MEMORY_CPU_HEADER */
+diff --git a/include/grub/arm/linux.h b/include/grub/arm/linux.h
+index 059dbba..078eaa5 100644
+--- a/include/grub/arm/linux.h
++++ b/include/grub/arm/linux.h
+@@ -20,38 +20,37 @@
+ #ifndef GRUB_LINUX_CPU_HEADER
+ #define GRUB_LINUX_CPU_HEADER 1
+ 
+-#define LINUX_ZIMAGE_OFFSET 0x24
+-#define LINUX_ZIMAGE_MAGIC  0x016f2818
++#define GRUB_LINUX_MAGIC_SIGNATURE 0x016f2818
+ 
+-#include "system.h"
++struct grub_linux_kernel_header {
++  grub_uint32_t code0;
++  grub_uint32_t reserved1[8];
++  grub_uint32_t magic;
++  grub_uint32_t start; /* _start */
++  grub_uint32_t end;   /* _edata */
++  grub_uint32_t reserved2[4];
++  grub_uint32_t hdr_offset;
++};
+ 
+ #if defined GRUB_MACHINE_UBOOT
++
++# include "system.h"
+ # include <grub/uboot/uboot.h>
+ # define LINUX_ADDRESS        (start_of_ram + 0x8000)
+ # define LINUX_INITRD_ADDRESS (start_of_ram + 0x02000000)
+ # define LINUX_FDT_ADDRESS    (LINUX_INITRD_ADDRESS - 0x10000)
+ # define grub_arm_firmware_get_boot_data grub_uboot_get_boot_data
+ # define grub_arm_firmware_get_machine_type grub_uboot_get_machine_type
++# define FDT_ADDITIONAL_ENTRIES_SIZE	0x300
++
+ #elif defined GRUB_MACHINE_EFI
+-# include <grub/efi/efi.h>
+-# include <grub/machine/loader.h>
+-/* On UEFI platforms - load the images at the lowest available address not
+-   less than *_PHYS_OFFSET from the first available memory location. */
+-# define LINUX_PHYS_OFFSET        (0x00008000)
+-# define LINUX_INITRD_PHYS_OFFSET (LINUX_PHYS_OFFSET + 0x02000000)
+-# define LINUX_FDT_PHYS_OFFSET    (LINUX_INITRD_PHYS_OFFSET - 0x10000)
+-static inline grub_addr_t
+-grub_arm_firmware_get_boot_data (void)
+-{
+-  return 0;
+-}
+-static inline grub_uint32_t
+-grub_arm_firmware_get_machine_type (void)
+-{
+-  return GRUB_ARM_MACHINE_TYPE_FDT;
+-}
+-#endif
+ 
+-#define FDT_ADDITIONAL_ENTRIES_SIZE	0x300
++#include <grub/efi/efi.h>
++
 +grub_err_t grub_efi_linux_check_image (struct grub_linux_kernel_header *lh);
 +grub_err_t grub_efi_linux_boot_image (grub_addr_t addr, grub_size_t size,
-+                                      char *args);
++				      char *args);
++
++#endif
  
  #endif /* ! GRUB_LINUX_CPU_HEADER */
-diff --git a/include/grub/efi/pe32.h b/include/grub/efi/pe32.h
-index f79c36c..7d44732 100644
---- a/include/grub/efi/pe32.h
-+++ b/include/grub/efi/pe32.h
-@@ -45,6 +45,8 @@
- 
- #define GRUB_PE32_MSDOS_STUB_SIZE	0x80
- 
-+#define GRUB_PE32_MAGIC			0x5a4d
-+
- /* According to the spec, the minimal alignment is 512 bytes...
-    But some examples (such as EFI drivers in the Intel
-    Sample Implementation) use 32 bytes (0x20) instead, and it seems
 -- 
 2.1.4
 
