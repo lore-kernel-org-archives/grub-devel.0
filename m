@@ -1,53 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1bbaVb-0005vd-78
-	for mharc-grub-devel@gnu.org; Sun, 21 Aug 2016 17:42:23 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:37895)
+	id 1bbwI2-0000Vs-Qq
+	for mharc-grub-devel@gnu.org; Mon, 22 Aug 2016 16:57:50 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:56719)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1bbaVY-0005vT-WB
-	for grub-devel@gnu.org; Sun, 21 Aug 2016 17:42:22 -0400
+	(envelope-from <leif.lindholm@linaro.org>) id 1bbwHz-0000U9-VW
+	for grub-devel@gnu.org; Mon, 22 Aug 2016 16:57:48 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1bbaVW-0004Nm-No
-	for grub-devel@gnu.org; Sun, 21 Aug 2016 17:42:19 -0400
-Received: from mail-lf0-x22b.google.com ([2a00:1450:4010:c07::22b]:36143)
+	(envelope-from <leif.lindholm@linaro.org>) id 1bbwHv-00083k-NT
+	for grub-devel@gnu.org; Mon, 22 Aug 2016 16:57:46 -0400
+Received: from mail-wm0-x232.google.com ([2a00:1450:400c:c09::232]:38234)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1bbaVW-0004Nh-Fd
-	for grub-devel@gnu.org; Sun, 21 Aug 2016 17:42:18 -0400
-Received: by mail-lf0-x22b.google.com with SMTP id g62so65248632lfe.3
-	for <grub-devel@gnu.org>; Sun, 21 Aug 2016 14:42:17 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:references:in-reply-to:from:date:message-id:subject:to; 
-	bh=cJuWuSRrPBrcTvKhV8/sS30A7TLaFwiITTv5Umgq2qk=;
-	b=oFl29O9gO6eqaHfye4dz+1zhhClGV4D4NZyu5JpKsuVVbs4szEWAhgaq3vzabhR6x3
-	6IdjnTDJHoDEUUUWl4kOTeiFxEmply1iW8r71W1T82aQZ2gJHULpTwbI1RFllpcE622M
-	yv3i6TvGwk2vRSIZsTGq/QCqdN+Hv4NnoFxueDMEkV8WyyfdwA1nQzD8/TEprZ7paPEd
-	CmgrYu0ukW0vA/I1/f1KbrPrk6zMVGme435pD683Oaexz3vSpkiiGMBSYXzOKRF8qrFQ
-	JgwA9iiumFiHTgg9MfIeNzyJbtAuYRFtOVoW1TLzDzuLH4XLku8VV+UPjPPC2XzOfu7Y
-	QK+Q==
+	(envelope-from <leif.lindholm@linaro.org>) id 1bbwHv-000831-7q
+	for grub-devel@gnu.org; Mon, 22 Aug 2016 16:57:43 -0400
+Received: by mail-wm0-x232.google.com with SMTP id o80so164243117wme.1
+	for <grub-devel@gnu.org>; Mon, 22 Aug 2016 13:57:42 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linaro.org; s=google;
+	h=from:to:cc:subject:date:message-id;
+	bh=hkeJ7gOhzrfHOv3tkC3L2XcKSK4cps4xvwafnjgQhwY=;
+	b=LB9sPiiENs/U4OjoKgzZ9iM0vU/SMgoKl07PGmFV6cKYCw7VsA/jB/IAizqBxmREGQ
+	uh9MVWYGGj42nPkxy+o+EN/UcFbb2ZtUqq+17RJR1ViHL4/Rc+P7metTja86Vy0WEArd
+	giMb6jG7p+Ma6eAowUyWGrgxvFggPK3EmttZo=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20130820;
-	h=x-gm-message-state:mime-version:references:in-reply-to:from:date
-	:message-id:subject:to;
-	bh=cJuWuSRrPBrcTvKhV8/sS30A7TLaFwiITTv5Umgq2qk=;
-	b=WJkYZH3LWcREhJaxO+cA1R5fw9Ns9PRoTrkYd+yN88qXxQh9qMVP8yNAJWFaBcFl8N
-	u1G9LKHBaQ5NDSWCTKTyVdL9BNGyxllR2Ptc6CJr0pTMmHrd+xkwx0Pxuci6NoodFVRR
-	DHErrL3P9i8eY39zzE5gn1WBcR1xzbDQJjW5gVZuPe3+QHOYfNGqqW/zTqesZhpoLYxk
-	uArksONhgXn2OOXp3N7/5WoZpaia8C/0OnA3kcYFLdo7/sPC9ubQYThVzQk2Yb25393O
-	e2rVU5zf6III+UnK6qBrfs/HREj41x5/qtSpugJnO2KZE/aYknCqbO3zDFJipN7fRzWL
-	/2zA==
-X-Gm-Message-State: AEkoouvKskA4J7kQHXzKarzeWLbs6ig51O3C2Rhh2VgR5VKHvfa7DfeF2MvfAg6UZPTEDRGv0mDvDzXn3p2RrQ==
-X-Received: by 10.25.155.149 with SMTP id d143mr3678129lfe.121.1471815736863; 
-	Sun, 21 Aug 2016 14:42:16 -0700 (PDT)
-MIME-Version: 1.0
-References: <34138a6c-c9cb-4313-f3fd-adf6ef967256@ou.edu>
-In-Reply-To: <34138a6c-c9cb-4313-f3fd-adf6ef967256@ou.edu>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Sun, 21 Aug 2016 21:42:05 +0000
-Message-ID: <CAEaD8JNt793EQZPp+e=TgGVBa6XjTaQ5iQOYNcZu51xXqcEUVw@mail.gmail.com>
-Subject: Re: New Maintainers and Release Plans?
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary=001a11401fba2bb2b1053a9bcef9
+	h=x-gm-message-state:from:to:cc:subject:date:message-id;
+	bh=hkeJ7gOhzrfHOv3tkC3L2XcKSK4cps4xvwafnjgQhwY=;
+	b=DhRbo+ZuxS2di+hyC/269GqoCp7JVwy6Aem7N4kRnrM0fk5KJ3kizgagcs3eXKCB+a
+	saMKmqf3gyViYPrwKt7XtKYitzq/KZs8XUZroqR2chkaxGayP7VGkQMPp1hwoABAHWyI
+	obRyDWrl5325LwuKBrTvxno4lGWGEhSOqq7vGMI8iM+1NeSdEvhm1Hg5aALE/pfXrnHk
+	En2g2ANAow+Vlr/+6MYQuKi62MccxSXMqN/XHtlETA41gvmhyv80Li2zQekFh3/Sgxvf
+	I/FaTbBOi3ta4GDxdMcIs9icpPJdXwYO5nI5dkDmqQLEV4OhuPUWMXx31zozTmNjH1Uk
+	yehg==
+X-Gm-Message-State: AEkoouv92A9FVPT9E8SUBWoC+Tl4hp1ZRDwlwJeRRutqa3xWGnSw3EXbM7l+Vv+ZcBvi5LIa
+X-Received: by 10.194.135.179 with SMTP id pt19mr20390111wjb.157.1471899462124;
+	Mon, 22 Aug 2016 13:57:42 -0700 (PDT)
+Received: from mohikan.mushroom.smurfnet.nu
+	(cpc92308-cmbg19-2-0-cust814.5-4.cable.virginm.net. [82.24.251.47])
+	by smtp.gmail.com with ESMTPSA id
+	p71sm23578958wmf.9.2016.08.22.13.57.40
+	(version=TLS1_2 cipher=ECDHE-RSA-AES128-SHA bits=128/128);
+	Mon, 22 Aug 2016 13:57:41 -0700 (PDT)
+From: Leif Lindholm <leif.lindholm@linaro.org>
+To: grub-devel@gnu.org
+Cc: pjones@redhat.com,
+	agraf@suse.de
+Subject: [PATCH 0/3] share an efi Linux loader between arm and arm64
+Date: Mon, 22 Aug 2016 21:57:37 +0100
+Message-Id: <1471899460-13596-1-git-send-email-leif.lindholm@linaro.org>
+X-Mailer: git-send-email 2.1.4
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2a00:1450:4010:c07::22b
+X-Received-From: 2a00:1450:400c:c09::232
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -59,87 +60,50 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 21 Aug 2016 21:42:22 -0000
+X-List-Received-Date: Mon, 22 Aug 2016 20:57:49 -0000
 
---001a11401fba2bb2b1053a9bcef9
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Since we now have UEFI arm support in the upstream kernel, tweak the
+fdt module and the arm64 efi linux loader to be generically useful
+for both 64-bit and 32-bit platforms.
 
-Long release cycle is an accident, not a norm. We will discuss with 4
-maintainers what's the target release cycle will be
+1/3 turns the EFI bits of the fdt module into a generic feature
+    rather than just a part of the arm64 linux loader.
+2/3 updates the arm64 linux loader with some macros, structs and
+    type fixes to permit it to be used in a generic fashion. It
+    also updates the arm64 xen loader to align with the new
+    interfaces.
+3/3 migrates the 32-bit arm efi port to use this new generic linux
+    loader and fdt helpers. This _does_ in this form drop the
+    ability to load non-EFI-stub linux kernels on arm efi platforms
+    (but leaves U-Boot unchanged).
 
-Le dim. 21 ao=C3=BBt 2016 21:14, Steve Kenton <skenton@ou.edu> a =C3=A9crit=
- :
+Leif Lindholm (3):
+  move efi fdt helper library
+  make arm64 linux loader more generic
+  Reuse arm64 efi linux loader for arm
 
->  >>>We're actively working on merging outstanding bug fixes.
->
->  >>>We're specifically not adding any new features before release unless
-> there is a very good reason
->
->  >>>The features can go into next branch but are not a priority
->
-> <snip>
->
-> OK, fair enough although I think It could be argued that with MBR fading
-> away due to drives over 2TB and the corresponding increase in the use of
-> GPT labels that something as small and self contained as probe command
-> PARTUUID support might be "a good reason", especially given Grub's long
-> release cycles.
->
-> Your call of course,
->
-> Steve Kenton
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->
+ grub-core/Makefile.core.def       |   5 +-
+ grub-core/kern/arm/efi/misc.c     |  30 ------
+ grub-core/loader/arm/linux.c      |  48 +---------
+ grub-core/loader/arm64/fdt.c      | 185 -------------------------------------
+ grub-core/loader/arm64/linux.c    |  34 ++++---
+ grub-core/loader/arm64/xen_boot.c |  15 +--
+ grub-core/loader/efi/fdt.c        | 186 ++++++++++++++++++++++++++++++++++++++
+ include/grub/arm/efi/loader.h     |   1 -
+ include/grub/arm/efi/memory.h     |   3 +
+ include/grub/arm/linux.h          |  43 +++++----
+ include/grub/arm64/efi/memory.h   |   3 +
+ include/grub/arm64/fdtload.h      |  35 -------
+ include/grub/arm64/linux.h        |  13 +--
+ include/grub/efi/fdtload.h        |  32 +++++++
+ include/grub/efi/pe32.h           |   2 +
+ 15 files changed, 284 insertions(+), 351 deletions(-)
+ delete mode 100644 grub-core/loader/arm64/fdt.c
+ create mode 100644 grub-core/loader/efi/fdt.c
+ delete mode 100644 include/grub/arm64/fdtload.h
+ create mode 100644 include/grub/efi/fdtload.h
 
---001a11401fba2bb2b1053a9bcef9
-Content-Type: text/html; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+-- 
+2.1.4
 
-<p dir=3D"ltr">Long release cycle is an accident, not a norm. We will discu=
-ss with 4 maintainers what&#39;s the target release cycle will be</p>
-<br><div class=3D"gmail_quote"><div dir=3D"ltr">Le dim. 21 ao=C3=BBt 2016 2=
-1:14, Steve Kenton &lt;<a href=3D"mailto:skenton@ou.edu">skenton@ou.edu</a>=
-&gt; a =C3=A9crit=C2=A0:<br></div><blockquote class=3D"gmail_quote" style=
-=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">=C2=A0&g=
-t;&gt;&gt;We&#39;re actively working on merging outstanding bug fixes.<br>
-<br>
-=C2=A0&gt;&gt;&gt;We&#39;re specifically not adding any new features before=
- release unless<br>
-there is a very good reason<br>
-<br>
-=C2=A0&gt;&gt;&gt;The features can go into next branch but are not a priori=
-ty<br>
-<br>
-&lt;snip&gt;<br>
-<br>
-OK, fair enough although I think It could be argued that with MBR fading<br=
->
-away due to drives over 2TB and the corresponding increase in the use of<br=
->
-GPT labels that something as small and self contained as probe command<br>
-PARTUUID support might be &quot;a good reason&quot;, especially given Grub&=
-#39;s long<br>
-release cycles.<br>
-<br>
-Your call of course,<br>
-<br>
-Steve Kenton<br>
-<br>
-<br>
-_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank">Grub-devel@gnu.org<=
-/a><br>
-<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
-rrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/grub-devel</=
-a><br>
-</blockquote></div>
-
---001a11401fba2bb2b1053a9bcef9--
 
