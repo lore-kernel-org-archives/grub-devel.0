@@ -1,61 +1,65 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1bccai-0003jK-4N
-	for mharc-grub-devel@gnu.org; Wed, 24 Aug 2016 14:07:56 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:55957)
+	id 1bcdzC-0007ZC-SB
+	for mharc-grub-devel@gnu.org; Wed, 24 Aug 2016 15:37:18 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:45697)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <tsoome@me.com>) id 1bccae-0003hc-AT
-	for grub-devel@gnu.org; Wed, 24 Aug 2016 14:07:54 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1bcdzA-0007Z6-JD
+	for grub-devel@gnu.org; Wed, 24 Aug 2016 15:37:17 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <tsoome@me.com>) id 1bccab-0005HA-FK
-	for grub-devel@gnu.org; Wed, 24 Aug 2016 14:07:52 -0400
-Received: from st13p35im-asmtp004.me.com ([17.164.199.67]:35633)
+	(envelope-from <arvidjaar@gmail.com>) id 1bcdz7-00034S-Eu
+	for grub-devel@gnu.org; Wed, 24 Aug 2016 15:37:16 -0400
+Received: from mail-lf0-x241.google.com ([2a00:1450:4010:c07::241]:36160)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <tsoome@me.com>) id 1bccab-0005Gr-7G
-	for grub-devel@gnu.org; Wed, 24 Aug 2016 14:07:49 -0400
-Received: from process-dkim-sign-daemon.st13p35im-asmtp004.me.com by
-	st13p35im-asmtp004.me.com
-	(Oracle Communications Messaging Server 7.0.5.38.0 64bit (built Feb 26
-	2016))
-	id <0OCF00C00E2M0K00@st13p35im-asmtp004.me.com> for grub-devel@gnu.org;
-	Wed, 24 Aug 2016 18:07:47 +0000 (GMT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=me.com; s=4d515a;
-	t=1472062067; bh=JvcXhVzcDyJir1qmY3TzxSVEmx0/JcmV5SxkCjS56a0=;
-	h=Content-type:MIME-version:Subject:From:Date:Message-id:To;
-	b=OvW5J7UKL72NFzF424lmoKaWuxHPcJ7ewKgj7DBCyd9FYQLaBRnTFGxpscWO/HXe6
-	q0IjtHs78e5r0/pBAboWJh6Zc1fkF66v2If2Vb99rCoSj61kgGltTxAXYi7SSr2aqu
-	uMHX7QBuFI/I02ExDb8R8lYH1P9U56VD59IvSW2U61vtUn7I0NA+4hw0hNjR/x+lb5
-	AEDE+6VA/dGP59nbZjysWgUlKn8+pNKzxt/1NTEDHt2kRX0FvBU+gCjEBZkObF6xPg
-	DC1M5emeaM14ydKjRj+027TiyeUKItpILeeSUo7TNYOW9Wcm1rygcA8DXRLWL9ooLP
-	WcOsypNEc2ySw==
-Received: from nazgul.lan (220-90-235-80.dyn.estpak.ee [80.235.90.220])
-	by st13p35im-asmtp004.me.com
-	(Oracle Communications Messaging Server 7.0.5.38.0 64bit (built Feb 26
-	2016))
-	with ESMTPSA id <0OCF00OFTECV7V50@st13p35im-asmtp004.me.com>; Wed,
-	24 Aug 2016 18:07:47 +0000 (GMT)
-X-Proofpoint-Virus-Version: vendor=fsecure engine=2.50.10432:,,
-	definitions=2016-08-24_09:,, signatures=0
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 spamscore=0
-	clxscore=1011 suspectscore=8 malwarescore=0 phishscore=0 adultscore=0
-	bulkscore=0 classifier=spam adjust=0 reason=mlx scancount=1
-	engine=8.0.1-1603290000 definitions=main-1608240182
-Content-type: text/plain; charset=utf-8
-MIME-version: 1.0 (Mac OS X Mail 9.3 \(3124\))
-Subject: Re: [bug #48885] zfs_mount fails with `org.zfsonlinux:large_dnode`
-	enabled: Unsupported features in pool
-From: Toomas Soome <tsoome@me.com>
-In-reply-to: <ef1558f8-5ad3-17ea-0669-93d7dd201fdf@gmail.com>
-Date: Wed, 24 Aug 2016 21:07:43 +0300
-Cc: The development of GNU GRUB <grub-devel@gnu.org>,
-	Ned Bass <bass6@llnl.gov>, Brian Behlendorf <behlendorf1@llnl.gov>
-Content-transfer-encoding: quoted-printable
-Message-id: <E036F096-7C34-41F0-849E-80E792642501@me.com>
-References: <20160824-172152.sv105496.85466@savannah.gnu.org>
-	<ef1558f8-5ad3-17ea-0669-93d7dd201fdf@gmail.com>
-To: Andrei Borzenkov <arvidjaar@gmail.com>
-X-Mailer: Apple Mail (2.3124)
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
-X-Received-From: 17.164.199.67
+	(envelope-from <arvidjaar@gmail.com>) id 1bcdz7-00034O-7K
+	for grub-devel@gnu.org; Wed, 24 Aug 2016 15:37:13 -0400
+Received: by mail-lf0-x241.google.com with SMTP id 33so1376956lfw.3
+	for <grub-devel@gnu.org>; Wed, 24 Aug 2016 12:37:13 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=subject:to:references:from:message-id:date:user-agent:mime-version
+	:in-reply-to:content-transfer-encoding;
+	bh=Qv51YLc8Mc3tKRBH3Oylg0vYQjQOUGFZlYt3KCJ4q0g=;
+	b=m0Um2vN33l1uG4YAqpFCgfukwBZ+xgZsRzdKIlDdSVeqrhfRmltEoCSd91SM6ribXQ
+	28ZpuB/Q9UAhJIwCvsvkHLF59Xnh/qe46xtNVz3psnOML1DbbteVQbj/3HwDmmiUxTsk
+	HahF7K/ppYkn5b9CYiaXHFR4c7PMJ2dhvq2rTDIfdFumwVmS4VI9QPs/ysZ4HdeRdlDD
+	e34g7RgzzsboN7mmMXBOzvX6VMo3w1dBndi3BdPxey3qMqQg1DF4n091s3QEwPPntJ68
+	77vOsRhy8DGRSNXFQH0pgBZxiHdskWUbrP8oNMpGpjphLxjqQWtEmsv3dyPrm5zHwjYv
+	0hDw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20130820;
+	h=x-gm-message-state:subject:to:references:from:message-id:date
+	:user-agent:mime-version:in-reply-to:content-transfer-encoding;
+	bh=Qv51YLc8Mc3tKRBH3Oylg0vYQjQOUGFZlYt3KCJ4q0g=;
+	b=Wk/r3aVbcl98xHSuz10KE4DrtyGbFbOHnInSQohd3a3AF4XLiCQwZ9znHuqYa5ypfN
+	jE+Q/lM2vjdl2kTKQVF0cX7qIxwBp7axR7SVKT1je8IWysMkOtW+lIcesG77AbHy11+N
+	ZB5F67EOnz8N49Cc4omedLtuGe9eD32PmjVGg0bcl2vBxF3j0/sXYqi6S8YmzxEwjP8y
+	n4hZf/kfkqKC9hby/QCOBHl7VD4/Gt2c9nVdsmIbAzbcXmFJCUh7bvBn54ZYY0v/EuPN
+	oXx0skJZ1U9oQ/nzENpyCjrJQW20yDVvYS5ReZ88RXtTlnVBdWmOqEMSZKhVCGiobshp
+	Ht8A==
+X-Gm-Message-State: AE9vXwOAlgQEqFSMGr5b39KaqBLLgtJGMMV/Czvbaax5obV5kJYK8oCsnPOZhJ1KgRA0uA==
+X-Received: by 10.25.92.68 with SMTP id q65mr1166223lfb.71.1472067432016;
+	Wed, 24 Aug 2016 12:37:12 -0700 (PDT)
+Received: from [192.168.1.44] (ppp109-252-91-231.pppoe.spdop.ru.
+	[109.252.91.231])
+	by smtp.gmail.com with ESMTPSA id 90sm2274352lfw.30.2016.08.24.12.37.10
+	for <grub-devel@gnu.org>
+	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Wed, 24 Aug 2016 12:37:11 -0700 (PDT)
+Subject: Re: [PATCH] FAT/exFAT: Fix wrong size detection for files > 4GB
+To: grub-devel@gnu.org
+References: <1472045782-11346-1-git-send-email-carlo@caione.org>
+	<1472045782-11346-2-git-send-email-carlo@caione.org>
+From: Andrei Borzenkov <arvidjaar@gmail.com>
+X-Enigmail-Draft-Status: N1110
+Message-ID: <a57344b1-05e3-c7d0-f06d-1e1567bc7486@gmail.com>
+Date: Wed, 24 Aug 2016 22:37:10 +0300
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:45.0) Gecko/20100101
+	Thunderbird/45.2.0
+MIME-Version: 1.0
+In-Reply-To: <1472045782-11346-2-git-send-email-carlo@caione.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 2a00:1450:4010:c07::241
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -67,434 +71,45 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 24 Aug 2016 18:07:54 -0000
+X-List-Received-Date: Wed, 24 Aug 2016 19:37:17 -0000
 
+24.08.2016 16:36, Carlo Caione пишет:
+> From: Carlo Caione <carlo@endlessm.com>
+> 
+> For exFAT the file size can be > 4GB. The 'grub_fat_data' is still
+> marking the 'file_size' as grub_ssize_t that is always 32bit when
+> compiling for i386-pc also when using exFAT.
+> 
+> This is causing a problem when trying to open in loopback a > 4GB file
+> from an exFAT partition.
+> 
+> Fix this modifying the size of the 'file_size' according to the
+> MODE_EXFAT define.
+> 
+> Signed-off-by: Carlo Caione <carlo@endlessm.com>
+> ---
+>  grub-core/fs/fat.c | 6 +++++-
+>  1 file changed, 5 insertions(+), 1 deletion(-)
+> 
+> diff --git a/grub-core/fs/fat.c b/grub-core/fs/fat.c
+> index 79fe864..d5212c2 100644
+> --- a/grub-core/fs/fat.c
+> +++ b/grub-core/fs/fat.c
+> @@ -183,7 +183,11 @@ struct grub_fat_data
+>    grub_uint32_t num_clusters;
+>  
+>    grub_uint8_t attr;
+> -  grub_ssize_t file_size;
+> +#ifndef MODE_EXFAT
+> +  grub_uint32_t file_size;
+> +#else
+> +  grub_uint64_t file_size;
+> +#endif
+>    grub_uint32_t file_cluster;
+>    grub_uint32_t cur_cluster_num;
+>    grub_uint32_t cur_cluster;
+> 
 
-The commit itself is here:
-=
-https://github.com/zfsonlinux/zfs/commit/50c957f702ea6d08a634e42f73e8a4993=
-1dd8055
-
-But I took the liberty of adding =E2=80=9Cresponsible=E2=80=9D people to =
-CC: list - since this feature is zol specific, and I don=E2=80=99t have =
-any linux systems to test on, perhaps zol community can find some =
-resources to address this feature request:) Ned & Brian, can you help =
-please?:)
-
-rgds,
-toomas
-
-
-> On 24. aug 2016, at 20:54, Andrei Borzenkov <arvidjaar@gmail.com> =
-wrote:
->=20
-> Thomas, any idea? Does it need explicit support or we can simply list
-> this feature? Could you help with implementation? Thank you!
->=20
->=20
-> -------- =D0=9F=D0=B5=D1=80=D0=B5=D0=BD=D0=B0=D0=BF=D1=80=D0=B0=D0=B2=D0=
-=BB=D0=B5=D0=BD=D0=BD=D0=BE=D0=B5 =D1=81=D0=BE=D0=BE=D0=B1=D1=89=D0=B5=D0=BD=
-=D0=B8=D0=B5 --------
-> =D0=A2=D0=B5=D0=BC=D0=B0: [bug #48885] zfs_mount fails with =
-`org.zfsonlinux:large_dnode`
-> enabled: Unsupported features in pool
-> =D0=94=D0=B0=D1=82=D0=B0: Wed, 24 Aug 2016 17:21:55 +0000 (UTC)
-> =D0=9E=D1=82: Niklas Haas <INVALID.NOREPLY@gnu.org>
-> =D0=9A=D0=BE=D0=BC=D1=83: Niklas Haas <gnu@haasn.xyz>, =
-bug-grub@gnu.org
->=20
-> URL:
->  <http://savannah.gnu.org/bugs/?48885>
->=20
->                 Summary: zfs_mount fails with =
-`org.zfsonlinux:large_dnode`
-> enabled: Unsupported features in pool
->                 Project: GNU GRUB
->            Submitted by: haasn
->            Submitted on: Wed 24 Aug 2016 05:21:52 PM GMT
->                Category: Filesystem
->                Severity: Major
->                Priority: 5 - Normal
->              Item Group: None
->                  Status: None
->                 Privacy: Public
->             Assigned to: None
->         Originator Name:         Originator Email:
-> Open/Closed: Open
->         Discussion Lock: Any
->                 Release:                  Release: Git master
->         Reproducibility: Every Time
->         Planned Release: None
->=20
->    _______________________________________________________
->=20
-> Details:
->=20
->=20
->=20
-> # zpool get feature@large_dnode
-> NAME         PROPERTY             VALUE                SOURCE
-> zarathustra  feature@large_dnode  active               local
->=20
-> # grub-probe -vvvv /
-> ...
-> grub-core/kern/fs.c:56: Detecting zfs...
-> grub-core/osdep/hostdisk.c:416: opening the device `/dev/sdc1' in
-> open_device()
-> grub-core/fs/zfs/zfs.c:1192: label ok 0
-> grub-core/osdep/hostdisk.c:395: reusing open device `/dev/sdc1'
-> grub-core/fs/zfs/zfs.c:1007: check 2 passed
-> grub-core/fs/zfs/zfs.c:1018: check 3 passed
-> grub-core/fs/zfs/zfs.c:1025: check 4 passed
-> grub-core/fs/zfs/zfs.c:1035: check 6 passed
-> grub-core/fs/zfs/zfs.c:1043: check 7 passed
-> grub-core/fs/zfs/zfs.c:1054: check 8 passed
-> grub-core/fs/zfs/zfs.c:1064: check 9 passed
-> grub-core/fs/zfs/zfs.c:1086: check 11 passed
-> grub-core/fs/zfs/zfs.c:1112: check 10 passed
-> grub-core/fs/zfs/zfs.c:1128: str=3Dcom.delphix:embedded_data
-> grub-core/fs/zfs/zfs.c:1137: check 12 passed (feature flags)
-> grub-core/fs/zfs/zfs.c:1878: zio_read: E 0: size 2048/2048
-> grub-core/fs/zfs/zfs.c:1899: endian =3D -1
-> grub-core/fs/zfs/zfs.c:595: dva=3D8, b47f00
-> grub-core/osdep/hostdisk.c:395: reusing open device `/dev/sdc1'
-> grub-core/fs/zfs/zfs.c:2681: endian =3D -1, blkid=3D0
-> grub-core/fs/zfs/zfs.c:2023: endian =3D -1
-> grub-core/fs/zfs/zfs.c:2054: endian =3D -1
-> grub-core/fs/zfs/zfs.c:1878: zio_read: E 0: size 16384/4096
-> grub-core/fs/zfs/zfs.c:1899: endian =3D -1
-> grub-core/fs/zfs/zfs.c:595: dva=3D8, b47ef8
-> grub-core/osdep/hostdisk.c:395: reusing open device `/dev/sdc1'
-> grub-core/fs/zfs/zfs.c:2023: endian =3D 1
-> grub-core/fs/zfs/zfs.c:2049: endian =3D 1
-> grub-core/fs/zfs/zfs.c:1878: zio_read: E 0: size 16384/4096
-> grub-core/fs/zfs/zfs.c:1899: endian =3D 1
-> grub-core/fs/zfs/zfs.c:595: dva=3D8, b3fdd8
-> grub-core/osdep/hostdisk.c:395: reusing open device `/dev/sdc1'
-> grub-core/fs/zfs/zfs.c:2685: alive
-> grub-core/fs/zfs/zfs.c:2496: looking for 'features_for_read'
-> grub-core/fs/zfs/zfs.c:2023: endian =3D 1
-> grub-core/fs/zfs/zfs.c:2049: endian =3D 1
-> grub-core/fs/zfs/zfs.c:1878: zio_read: E 0: size 1024/1024
-> grub-core/fs/zfs/zfs.c:1899: endian =3D 1
-> grub-core/fs/zfs/zfs.c:595: dva=3D8, 8afdc8
-> grub-core/osdep/hostdisk.c:395: reusing open device `/dev/sdc1'
-> grub-core/fs/zfs/zfs.c:2506: zap read
-> grub-core/fs/zfs/zfs.c:2510: micro zap
-> grub-core/fs/zfs/zfs.c:2513: returned 0
-> grub-core/fs/zfs/zfs.c:2681: endian =3D -1, blkid=3D1
-> grub-core/fs/zfs/zfs.c:2023: endian =3D -1
-> grub-core/fs/zfs/zfs.c:2054: endian =3D -1
-> grub-core/fs/zfs/zfs.c:1878: zio_read: E 0: size 16384/4096
-> grub-core/fs/zfs/zfs.c:1899: endian =3D -1
-> grub-core/fs/zfs/zfs.c:595: dva=3D8, b47ef8
-> grub-core/fs/zfs/zfs.c:2023: endian =3D 1
-> grub-core/fs/zfs/zfs.c:2049: endian =3D 1
-> grub-core/fs/zfs/zfs.c:1878: zio_read: E 0: size 16384/4096
-> grub-core/fs/zfs/zfs.c:1899: endian =3D 1
-> grub-core/fs/zfs/zfs.c:595: dva=3D8, b47ee8
-> grub-core/fs/zfs/zfs.c:2685: alive
-> grub-core/fs/zfs/zfs.c:2023: endian =3D 1
-> grub-core/fs/zfs/zfs.c:2049: endian =3D 1
-> grub-core/fs/zfs/zfs.c:1878: zio_read: E 0: size 512/512
-> grub-core/fs/zfs/zfs.c:1899: endian =3D 1
-> grub-core/fs/zfs/zfs.c:595: dva=3D8, 8b00a0
-> grub-core/osdep/hostdisk.c:395: reusing open device `/dev/sdc1'
-> grub-core/fs/zfs/zfs.c:2112: zap: name =3D =
-com.delphix:extensible_dataset,
-> value
-> =3D 26, cd =3D 0
-> grub-core/fs/zfs/zfs.c:2112: zap: name =3D com.delphix:embedded_data,
-> value =3D 1,
-> cd =3D 0
-> grub-core/fs/zfs/zfs.c:2112: zap: name =3D org.open-zfs:large_blocks,
-> value =3D 0,
-> cd =3D 0
-> grub-core/fs/zfs/zfs.c:2112: zap: name =3D org.zfsonlinux:large_dnode, =
-value =3D
-> 26, cd =3D 0
-> grub-core/kern/fs.c:78: zfs detection failed.
-> ...
->=20
->=20
-> Aside: For some reason, the =E2=80=9CUnsupported features in pool=E2=80=9D=
- message doesn't
-> actually get printed. Don't ask me why, but I have stepped through
-> `zfs_mount`
-> in gdb and confirmed that it hits the following call:
->=20
->=20
->      grub_error (GRUB_ERR_BAD_FS, "Unsupported features in pool");
->=20
->=20
-> This issue is most likely due to the fact that `large_dnode` is not
-> listed in
-> the list of supported features in `static const char =
-*spa_feature_names[]`,
-> and therefore also probably doesn't work.
->=20
->=20
-> # grub-probe --version
-> grub-probe (GRUB) 2.02~beta3
->=20
-> # emerge --info grub
-> Portage 2.3.0 (python 2.7.12-final-0, hardened/linux/amd64, gcc-5.4.0,
-> glibc-2.23-r2, 4.7.1-hardened-gnu x86_64)
-> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
->                         System Settings
-> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-> System uname:
-> =
-Linux-4.7.1-hardened-gnu-x86_64-Intel-R-_Xeon-R-_CPU_E5-2670_0_@_2.60GHz-w=
-ith-gentoo-2.2
-> KiB Mem:    32907552 total,    786920 free
-> KiB Swap:          0 total,         0 free
-> Timestamp of repository gentoo: Tue, 23 Aug 2016 18:15:01 +0000
-> sh dash 0.5.9
-> ld GNU ld (Gentoo 2.26.1 p1.0) 2.26.1
-> app-shells/bash:          4.3_p46::gentoo
-> dev-lang/perl:            5.24.0-r1::gentoo
-> dev-lang/python:          2.7.12::gentoo, 3.4.5::gentoo, 3.5.2::gentoo
-> dev-util/cmake:           3.6.1::gentoo
-> dev-util/pkgconfig:       0.29.1::gentoo
-> sys-apps/baselayout:      2.2-r1::gentoo
-> sys-apps/openrc:          0.21.3::gentoo
-> sys-apps/sandbox:         2.10-r2::gentoo
-> sys-devel/autoconf:       2.13::gentoo, 2.69-r2::gentoo
-> sys-devel/automake:       1.11.6-r2::gentoo, 1.13.4-r1::gentoo,
-> 1.14.1-r1::gentoo, 1.15-r2::gentoo
-> sys-devel/binutils:       2.26.1::gentoo
-> sys-devel/gcc:            5.4.0::gentoo
-> sys-devel/gcc-config:     1.8-r1::gentoo
-> sys-devel/libtool:        2.4.6-r2::gentoo
-> sys-devel/make:           4.2.1::gentoo
-> sys-kernel/linux-headers: 4.7::gentoo (virtual/os-headers)
-> sys-libs/glibc:           2.23-r2::gentoo
-> Repositories:
->=20
-> gentoo
->    location: /usr/portage
->    sync-type: rsync
->    sync-uri: rsync://rsync.de.gentoo.org/gentoo-portage
->    priority: -1000
->=20
-> local_overlay
->    location: /usr/local/portage
->    masters: gentoo
->    priority: 0
->=20
-> deter
->    location: /var/lib/layman/deter
->    masters: gentoo
->    priority: 50
->=20
-> dotnet
->    location: /var/lib/layman/dotnet
->    masters: gentoo
->    priority: 50
->=20
-> emery
->    location: /var/lib/layman/emery
->    masters: gentoo
->    priority: 50
->=20
-> haskell
->    location: /var/lib/layman/haskell
->    masters: gentoo
->    priority: 50
->=20
-> kde
->    location: /var/lib/layman/kde
->    masters: gentoo
->    priority: 50
->=20
-> mva
->    location: /var/lib/layman/mva
->    masters: gentoo
->    priority: 50
->=20
-> palemoon
->    location: /var/lib/layman/palemoon
->    masters: gentoo
->    priority: 50
->=20
-> qt
->    location: /var/lib/layman/qt
->    masters: gentoo
->    priority: 50
->=20
-> sunrise
->    location: /var/lib/layman/sunrise
->    masters: gentoo
->    priority: 50
->=20
-> vapoursynth
->    location: /var/lib/layman/vapoursynth
->    masters: gentoo
->    priority: 50
->=20
-> ACCEPT_KEYWORDS=3D"amd64 ~amd64"
-> ACCEPT_LICENSE=3D"* -@EULA"
-> CBUILD=3D"x86_64-pc-linux-gnu"
-> CFLAGS=3D"-march=3Dnative -O2 -pipe"
-> CHOST=3D"x86_64-pc-linux-gnu"
-> CONFIG_PROTECT=3D"/etc /usr/share/config =
-/usr/share/gnupg/qualified.txt
-> /usr/share/i18n/locales"
-> CONFIG_PROTECT_MASK=3D"/etc/ca-certificates.conf /etc/env.d
-> /etc/fonts/fonts.conf /etc/gconf /etc/gentoo-release =
-/etc/revdep-rebuild
-> /etc/sandbox.d /etc/terminfo /etc/texmf/language.dat.d
-> /etc/texmf/language.def.d /etc/texmf/updmap.d /etc/texmf/web2c"
-> CXXFLAGS=3D"-march=3Dnative -O2 -pipe"
-> DISTDIR=3D"/var/cache/distfiles"
-> EMERGE_DEFAULT_OPTS=3D"--ask --ask-enter-invalid --alert --keep-going
-> --quiet-unmerge-warn --quiet-build --quiet-fail
-> --ignore-built-slot-operator-deps=3Dy --jobs=3D20 --load-average=3D16 =
---tree"
-> FCFLAGS=3D"-O2 -pipe"
-> FEATURES=3D"assume-digests binpkg-logs compressdebug
-> config-protect-if-modified
-> distlocks ebuild-locks fixlafiles installsources merge-sync news
-> parallel-fetch preserve-libs protect-owned sandbox sfperms splitdebug =
-strict
-> unknown-features-warn unmerge-logs unmerge-orphans usersandbox =
-usersync"
-> FFLAGS=3D"-O2 -pipe"
-> GENTOO_MIRRORS=3D"http://de-mirror.org/gentoo/ =
-http://gentoo.mneisen.org/
-> http://mirror.netcologne.de/gentoo/
-> http://ftp.halifax.rwth-aachen.de/gentoo/
-> http://ftp.spline.inf.fu-berlin.de/mirrors/gentoo/
-> http://ftp.uni-erlangen.de/pub/mirrors/gentoo
-> http://ftp-stud.hs-esslingen.de/pub/Mirrors/gentoo/"
-> LANG=3D"en_US.UTF-8"
-> LDFLAGS=3D"-Wl,-O1 -Wl,--as-needed"
-> MAKEOPTS=3D"--jobs=3D33"
-> PKGDIR=3D"/usr/portage/packages"
-> PORTAGE_CONFIGROOT=3D"/"
-> PORTAGE_RSYNC_OPTS=3D"--recursive --links --safe-links --perms --times
-> --omit-dir-times --compress --force --whole-file --delete --stats
-> --human-readable --timeout=3D180 --exclude=3D/distfiles =
---exclude=3D/local
-> --exclude=3D/packages --exclude=3D/.git"
-> PORTAGE_TMPDIR=3D"/var/tmp"
-> USE=3D"X a52 aac acl acpi amd64 aspell avx bash-completion bazaar =
-berkdb
-> branding btrfs bzip2 cairo caps cdr cjk clang cli color-management =
-cracklib
-> crypt cuda cvs cxx darcs dri dts dvd dvdr emboss encode exif fam =
-ffmpeg
-> firefox flac fontconfig gdbm gif git glamor gpg gpm gtk guile hardened =
-http2
-> iconv idn ipv6 jbig jpeg jpeg2k justify lcms ldap libnotify littlecms
-> llvm lua
-> lzma lzo mad mem-scramble mercurial mmx mmxext mng modules mp3 mp4 =
-mpeg
-> multilib ncurses nls nptl numa ogg opencl openexr opengl openmp otr =
-pam
-> pango
-> pax_kernel pcre pdf perl pie png polarssl ppds python qt qt3support =
-qt5
-> readline ruby sasl savedconfig sdl seccomp session socks socks5 spell
-> sse sse2
-> sse3 sse4 sse4_1 sse4_2 ssl ssp ssse3 subversion svg systemd tcpd =
-theora
-> threads tiff truetype tta udev unicode urandom usb vim vim-syntax =
-vorbis
-> wavpack wxwidgets x264 xattr xcb xetex xfs xft xml xtpax xvid xz zlib =
-zsh
-> zsh-completion" ABI_X86=3D"64 32" ALSA_CARDS=3D"ali5451 als4000 atiixp
-> atiixp-modem bt87x ca0106 cmipci emu10k1x ens1370 ens1371 es1938 =
-es1968
-> fm801
-> hda-intel intel8x0 intel8x0m maestro3 trident usb-audio via82xx
-> via82xx-modem
-> ymfpci" APACHE2_MODULES=3D"authn_core authz_core socache_shmcb unixd =
-actions
-> alias auth_basic authn_alias authn_anon authn_dbm authn_default =
-authn_file
-> authz_dbm authz_default authz_groupfile authz_host authz_owner =
-authz_user
-> autoindex cache cgi cgid dav dav_fs dav_lock deflate dir disk_cache =
-env
-> expires ext_filter file_cache filter headers include info log_config =
-logio
-> mem_cache mime mime_magic negotiation rewrite setenvif speling status
-> unique_id userdir usertrack vhost_alias" CALLIGRA_FEATURES=3D"krita"
-> CAMERAS=3D"ptp2" COLLECTD_PLUGINS=3D"df interface irq load memory =
-rrdtool swap
-> syslog" CPU_FLAGS_X86=3D"mmx sse sse2 sse3 ssse3 mmxext sse4 sse4_1 =
-sse4_2 avx
-> aes" DRACUT_MODULES=3D"btrfs" ELIBC=3D"glibc" GPSD_PROTOCOLS=3D"ashtech =
-aivdm
-> earthmate evermore fv18 garmin garmintxt gpsclock itrax mtk3301 nmea =
-ntrip
-> navcom oceanserver oldstyle oncore rtcm104v2 rtcm104v3 sirf superstar2
-> timing
-> tsip tripmate tnt ublox ubx" GRUB_PLATFORMS=3D"pc" =
-INPUT_DEVICES=3D"keyboard
-> mouse
-> evdev" KERNEL=3D"linux" L10N=3D"en" LCD_DEVICES=3D"bayrad cfontz =
-cfontz633 glk
-> hd44780 lb216 lcdm001 mtxorb ncurses text"
-> LIBREOFFICE_EXTENSIONS=3D"presenter-console presenter-minimizer" =
-LINGUAS=3D"en"
-> OFFICE_IMPLEMENTATION=3D"libreoffice" PHP_TARGETS=3D"php5-6"
-> PYTHON_SINGLE_TARGET=3D"python3_5" PYTHON_TARGETS=3D"python2_7 =
-python3_5"
-> RUBY_TARGETS=3D"ruby20 ruby21 ruby22 ruby23" USERLAND=3D"GNU"
-> XTABLES_ADDONS=3D"quota2 psd pknock lscan length2 ipv4options ipset =
-ipp2p
-> iface
-> geoip fuzzy condition tee tarpit sysrq steal rawnat logmark ipmark =
-dhcpmac
-> delude chaos account"
-> Unset:  CC, CPPFLAGS, CTARGET, CXX, INSTALL_MASK, LC_ALL,
-> PORTAGE_BUNZIP2_COMMAND, PORTAGE_COMPRESS, PORTAGE_COMPRESS_FLAGS,
-> PORTAGE_RSYNC_EXTRA_OPTS, USE_PYTHON
->=20
-> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
->                        Package Settings
-> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
->=20
-> sys-boot/grub-9999::gentoo was built with the following:
-> USE=3D"fonts libzfs multislot nls sdl themes truetype -debug
-> -device-mapper -doc
-> -efiemu -mount -static -test" ABI_X86=3D"64" GRUB_PLATFORMS=3D"pc =
--coreboot
-> -efi-32 -efi-64 -emu -ieee1275 -loongson -multiboot -qemu -qemu-mips =
--uboot
-> -xen -xen-32"
-> CFLAGS=3D""
-> LDFLAGS=3D""
->=20
->=20
->=20
->=20
->=20
->    _______________________________________________________
->=20
-> Reply to this item at:
->=20
->  <http://savannah.gnu.org/bugs/?48885>
->=20
-> _______________________________________________
->  Message sent via/by Savannah
->  http://savannah.gnu.org/
->=20
->=20
-> _______________________________________________
-> Bug-grub mailing list
-> Bug-grub@gnu.org
-> https://lists.gnu.org/mailman/listinfo/bug-grub
-
+Looks correct except I'd use conditon "ifdef MODE_EXFAT", negative
+condition looks strange in such cases.
 
