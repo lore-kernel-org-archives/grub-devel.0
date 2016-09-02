@@ -1,67 +1,39 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1bfc3Y-0005Di-IT
-	for mharc-grub-devel@gnu.org; Thu, 01 Sep 2016 20:10:04 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:56524)
+	id 1bfer7-0004Pu-I8
+	for mharc-grub-devel@gnu.org; Thu, 01 Sep 2016 23:09:25 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:57343)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <mathieu.trudel-lapierre@canonical.com>)
-	id 1bfYNj-0005I9-Db
-	for grub-devel@gnu.org; Thu, 01 Sep 2016 16:14:40 -0400
+	(envelope-from <mchang@suse.com>) id 1bfer4-0004Iu-QF
+	for grub-devel@gnu.org; Thu, 01 Sep 2016 23:09:23 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <mathieu.trudel-lapierre@canonical.com>)
-	id 1bfYNe-00055C-0r
-	for grub-devel@gnu.org; Thu, 01 Sep 2016 16:14:38 -0400
-Received: from mail-ua0-x236.google.com ([2607:f8b0:400c:c08::236]:35046)
+	(envelope-from <mchang@suse.com>) id 1bfeqz-0006h7-DJ
+	for grub-devel@gnu.org; Thu, 01 Sep 2016 23:09:21 -0400
+Received: from smtp.nue.novell.com ([195.135.221.5]:34596)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <mathieu.trudel-lapierre@canonical.com>)
-	id 1bfYNd-000556-RF
-	for grub-devel@gnu.org; Thu, 01 Sep 2016 16:14:33 -0400
-Received: by mail-ua0-x236.google.com with SMTP id i32so160352946uai.2
-	for <grub-devel@gnu.org>; Thu, 01 Sep 2016 13:14:33 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=canonical-com.20150623.gappssmtp.com; s=20150623;
-	h=from:mime-version:date:message-id:subject:to;
-	bh=FItdGeqtPpbv+/418tcBxhNOMNHQeu2oQW6Eainc9UY=;
-	b=s6hC+abJDijRz3olxnfKcVGUAPsOBm6umWlJJKy87hptUu+HXExJKXJJfnC51DrJfT
-	f44m14VT4pyc3LyZThUahrgdmndGFSUH0VXN7NkBSPMl+5+X+n2ViQFdGqIS2pEBze3I
-	BZb95/OVpJuD1zFkLd7VkrbXJmo3EDlSrjfQOhiUssYDpys2BrVe7EB6Q8MSKvKfOCyF
-	hq5Fp+AgaHNsis/kaCU2U3eVV3P9PcQbfT6nTiCav+/be5i2th7yN4sdgAwM2up+6eo8
-	7r2ihAMpNsx1YI46Z1Ifcl0koRzRkqEeX0cSkPQe5rTC3FAYlwE4HwBb5TUnl0pO+3UX
-	uukQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20130820;
-	h=x-gm-message-state:from:mime-version:date:message-id:subject:to;
-	bh=FItdGeqtPpbv+/418tcBxhNOMNHQeu2oQW6Eainc9UY=;
-	b=mp5QXBIJwg4OOxDQOYXPzNqTo7C61A4C1wk0vNjjbcP64nZO1rDPH04FqcjPzRkB4l
-	uL5NjIQPEx4+gNtcsbepktOo4vpb3bDRmC+ABommyhgKbIYXg0y78cen7NEjaMAByAyP
-	D2mKgee8OWChwjCVIxLTf8hDL1QmiVTqEjIjb6sN8nZw9gAY6U4yooh1fI7Tf7N4C32m
-	06kyD4jFoUZmENMsvlpADk08Diyg000IVSjBhgj6cmSc+nBo24Bvyztkyd8rl7xf2QrH
-	/jC/+LmY+SFdk5YPc/hE8DrMttrovxRVRVTT59AgELUIfWsBs4R3fR7x38cAyVMS6I0W
-	RnJw==
-X-Gm-Message-State: AE9vXwPHx6D5tZPKN+re+sW4JwRcUccO4WsCt9EqflF8K5ZxvNvO3/KkSmobihGm5aQvz7es
-X-Received: by 10.159.37.225 with SMTP id 88mr9423943uaf.130.1472760872690;
-	Thu, 01 Sep 2016 13:14:32 -0700 (PDT)
-Received: from mail-vk0-f53.google.com (mail-vk0-f53.google.com.
-	[209.85.213.53]) by smtp.gmail.com with ESMTPSA id
-	a192sm1117610vke.27.2016.09.01.13.14.32 for <grub-devel@gnu.org>
-	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Thu, 01 Sep 2016 13:14:32 -0700 (PDT)
-From: Mathieu Trudel-Lapierre <mathieu.trudel-lapierre@canonical.com>
-X-Google-Original-From: Mathieu Trudel-Lapierre <cyphermox@ubuntu.com>
-Received: by mail-vk0-f53.google.com with SMTP id v189so5641366vkv.1
-	for <grub-devel@gnu.org>; Thu, 01 Sep 2016 13:14:32 -0700 (PDT)
-X-Received: by 10.31.86.129 with SMTP id k123mr10641462vkb.111.1472760871784; 
-	Thu, 01 Sep 2016 13:14:31 -0700 (PDT)
+	(envelope-from <mchang@suse.com>) id 1bfeqz-0006fw-3D
+	for grub-devel@gnu.org; Thu, 01 Sep 2016 23:09:17 -0400
+Received: from nwb-ext-pat.microfocus.com ([10.120.13.103])
+	by smtp.nue.novell.com with ESMTP (TLS encrypted);
+	Fri, 02 Sep 2016 05:09:15 +0200
+Received: from linux-9gqx.suse.de (nwb-a10-snat.microfocus.com [10.120.13.201])
+	by nwb-ext-pat.microfocus.com with ESMTP (TLS encrypted);
+	Fri, 02 Sep 2016 04:08:48 +0100
+Date: Fri, 2 Sep 2016 11:08:40 +0800
+From: Michael Chang <mchang@suse.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Cc: Michael Matz <matz@suse.com>
+Subject: Re: Trouble booting EFI grub binaries built using binutils 2.27.
+Message-ID: <20160902030840.GB20307@linux-9gqx.suse.de>
+Mail-Followup-To: The development of GNU GRUB <grub-devel@gnu.org>,
+	Michael Matz <matz@suse.com>
+References: <CACfMzvr_cuf02-T3QZfOLtZ1rBqVLyj=7P00+ViqAHSBnMKHJQ@mail.gmail.com>
 MIME-Version: 1.0
-Received: by 10.103.26.67 with HTTP; Thu, 1 Sep 2016 13:14:31 -0700 (PDT)
-Date: Thu, 1 Sep 2016 16:14:31 -0400
-X-Gmail-Original-Message-ID: <CACfMzvr_cuf02-T3QZfOLtZ1rBqVLyj=7P00+ViqAHSBnMKHJQ@mail.gmail.com>
-Message-ID: <CACfMzvr_cuf02-T3QZfOLtZ1rBqVLyj=7P00+ViqAHSBnMKHJQ@mail.gmail.com>
-Subject: Trouble booting EFI grub binaries built using binutils 2.27.
-To: grub-devel@gnu.org
-Content-Type: multipart/alternative; boundary=001a114e1ca49a1d49053b77dc9d
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2607:f8b0:400c:c08::236
-X-Mailman-Approved-At: Thu, 01 Sep 2016 20:10:03 -0400
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CACfMzvr_cuf02-T3QZfOLtZ1rBqVLyj=7P00+ViqAHSBnMKHJQ@mail.gmail.com>
+User-Agent: Mutt/1.5.24 (2015-08-30)
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
+X-Received-From: 195.135.221.5
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -73,52 +45,42 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 01 Sep 2016 20:14:40 -0000
+X-List-Received-Date: Fri, 02 Sep 2016 03:09:23 -0000
 
---001a114e1ca49a1d49053b77dc9d
-Content-Type: text/plain; charset=UTF-8
+On Thu, Sep 01, 2016 at 04:14:31PM -0400, Mathieu Trudel-Lapierre wrote:
+> Hi,
+> 
+> Is anyone else having issues booting grub EFI images when grub has been
+> built using binutils 2.27?
+> 
+> The build completes successfully, but then I get the following error at
+> boot:
+> 
+> no symbol table
+> Aborted. Press any key to exit.
 
-Hi,
+I think you need this patch:
 
-Is anyone else having issues booting grub EFI images when grub has been
-built using binutils 2.27?
+http://git.savannah.gnu.org/cgit/grub.git/commit/?id=67dba97e4598eaf2deb14da044fbfb1c119cf76f
 
-The build completes successfully, but then I get the following error at
-boot:
+And more background info can be found in the discussion:
 
-no symbol table
-Aborted. Press any key to exit.
+https://lists.gnu.org/archive/html/grub-devel/2016-02/msg00011.html
 
-I don't have anything else to report unfortunately; but rebuilding with
-binutils 2.26.1 seems to work correctly. My best bet is that there is some
-difference in how things are done in objcopy, but I'm not sure.
+A caveat:
 
-Kindly,
+You might face build error on xen platform after, that all_videos module fails
+in grub-module-verifier which says no .symtab or .moddep sections found in it.
+The check could be overly too active, since it's possible that all_videos
+without both sections if the target platform don't have any video module
+supported. 
 
-Mathieu Trudel-Lapierre <cyphermox@ubuntu.com <mathieu.tl@gmail.com>>
-Freenode: cyphermox, Jabber: mathieu.tl@gmail.com
-4096R/65B58DA1 818A D123 0992 275B 23C2  CF89 C67B B4D6 65B5 8DA1
+In that we add a band-aided fix by relaxing the check in grub-module-verifier
 
---001a114e1ca49a1d49053b77dc9d
-Content-Type: text/html; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+https://build.opensuse.org/package/view_file/Base:System/grub2/grub2-accept-empty-module.patch?expand=1
 
-<div dir=3D"ltr"><div><div><div><div><div><div>Hi,<br><br></div>Is anyone e=
-lse having issues booting grub EFI images when grub has been built using bi=
-nutils 2.27?<br><br></div>The build completes successfully, but then I get =
-the following error at boot:<br><br></div>no symbol table<br></div>Aborted.=
- Press any key to exit.<br><br></div>I don&#39;t have anything else to repo=
-rt unfortunately; but rebuilding with binutils 2.26.1 seems to work correct=
-ly. My best bet is that there is some difference in how things are done in =
-objcopy, but I&#39;m not sure.<br><br></div>Kindly,<br><div><div><br clear=
-=3D"all"><div><div><div><div><div><div><div><div><div class=3D"gmail_signat=
-ure" data-smartmail=3D"gmail_signature"><div dir=3D"ltr"><span><div><div di=
-r=3D"ltr">Mathieu Trudel-Lapierre &lt;<a href=3D"mailto:mathieu.tl@gmail.co=
-m" target=3D"_blank">cyphermox@ubuntu.com</a>&gt;<br>Freenode: cyphermox, J=
-abber: <a href=3D"mailto:mathieu.tl@gmail.com" target=3D"_blank">mathieu.tl=
-@gmail.com</a><br>4096R/65B58DA1 818A D123 0992 275B 23C2 =C2=A0CF89 C67B B=
-4D6 65B5 8DA1</div></div></span></div></div></div>
-</div></div></div></div></div></div></div></div></div></div>
+CCed the patch author, and I think Andrei might be interested to have a look.
 
---001a114e1ca49a1d49053b77dc9d--
+Thanks,
+Michael
 
