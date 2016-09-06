@@ -1,39 +1,43 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1bgzl9-0002fY-2C
-	for mharc-grub-devel@gnu.org; Mon, 05 Sep 2016 15:40:47 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:56586)
-	by lists.gnu.org with esmtp (Exim 4.71) (envelope-from <ao2@ao2.it>)
-	id 1bgzl6-0002de-Hm
-	for grub-devel@gnu.org; Mon, 05 Sep 2016 15:40:45 -0400
+	id 1bhE35-0001Zw-9V
+	for mharc-grub-devel@gnu.org; Tue, 06 Sep 2016 06:56:15 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:51628)
+	by lists.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <julien.grall@arm.com>) id 1bhE33-0001YI-2G
+	for grub-devel@gnu.org; Tue, 06 Sep 2016 06:56:14 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <ao2@ao2.it>) id 1bgzl1-0001Hb-E2
-	for grub-devel@gnu.org; Mon, 05 Sep 2016 15:40:43 -0400
-Received: from ao2.it ([92.243.12.208]:42766)
-	by eggs.gnu.org with esmtp (Exim 4.71) (envelope-from <ao2@ao2.it>)
-	id 1bgzl1-0001EM-7b
-	for grub-devel@gnu.org; Mon, 05 Sep 2016 15:40:39 -0400
-Received: from localhost ([::1] helo=jcn) by ao2.it with smtp (Exim 4.84_2)
-	(envelope-from <ao2@ao2.it>)
-	id 1bgzkt-0003rn-0L; Mon, 05 Sep 2016 21:40:31 +0200
-Date: Mon, 5 Sep 2016 21:40:30 +0200
-From: Antonio Ospite <ao2@ao2.it>
-To: grub-devel@gnu.org
-Cc: Antonio Ospite <ao2@ao2.it>
-Subject: Re: [RFC PATCH 0/2] grub-probe: improve message when disk cannot be
-	opened
-Message-Id: <20160905214030.a28026a19199c9c0eccd5870@ao2.it>
-In-Reply-To: <20160823101728.18774-1-ao2@ao2.it>
-References: <20160823101728.18774-1-ao2@ao2.it>
-X-Mailer: Sylpheed 3.5.1 (GTK+ 2.24.30; x86_64-pc-linux-gnu)
-X-Face: z*RaLf`X<@C75u6Ig9}{oW$H; 1_\2t5)({*|jhM<pyWR#k60!#=#>/Vb;
-	]yA5<GWI5`6u&+ ; 6b'@y|8w"wB;
-	4/e!7wYYrcqdJFY,~%Gk_4]cq$Ei/7<j&N3ah(m`ku?pX.&+~:_/wC~dwn^)MizBG
-	!pE^+iDQQ1yC6^,)YDKkxDd!T>\I~93>J<_`<4)A{':UrE
-Mime-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+	(envelope-from <julien.grall@arm.com>) id 1bhE2y-0000RO-UZ
+	for grub-devel@gnu.org; Tue, 06 Sep 2016 06:56:12 -0400
+Received: from foss.arm.com ([217.140.101.70]:54102)
+	by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <julien.grall@arm.com>) id 1bhE2y-0000R0-OF
+	for grub-devel@gnu.org; Tue, 06 Sep 2016 06:56:08 -0400
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.72.51.249])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 33BC4BD7;
+	Tue,  6 Sep 2016 03:56:06 -0700 (PDT)
+Received: from [10.1.218.32] (e108454-lin.cambridge.arm.com [10.1.218.32])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id DA2C43F251;
+	Tue,  6 Sep 2016 03:56:04 -0700 (PDT)
+Subject: Re: [Xen-devel] [PATCH v6 0/4] arm64, xen: add xen_boot support into
+	grup-mkconfig
+To: Daniel Kiper <daniel.kiper@oracle.com>
+References: <1469524423-7082-1-git-send-email-fu.wei@linaro.org>
+	<5ecbd508-55b6-affe-73d9-8624b5b46b59@arm.com>
+	<20160901215103.GI20645@olila.local.net-space.pl>
+Cc: grub-devel@gnu.org, xen-devel@lists.xensource.com, jcm@redhat.com,
+	leif.lindholm@linaro.org, sstabellini@kernel.org,
+	linaro-uefi@lists.linaro.org, fu.wei@linaro.org
+From: Julien Grall <julien.grall@arm.com>
+Message-ID: <d15e25de-1fa7-9f57-a07f-c29b2f2afdc5@arm.com>
+Date: Tue, 6 Sep 2016 11:56:03 +0100
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:45.0) Gecko/20100101
+	Thunderbird/45.2.0
+MIME-Version: 1.0
+In-Reply-To: <20160901215103.GI20645@olila.local.net-space.pl>
+Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 92.243.12.208
+X-Received-From: 217.140.101.70
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -45,85 +49,50 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 05 Sep 2016 19:40:46 -0000
+X-List-Received-Date: Tue, 06 Sep 2016 10:56:14 -0000
 
-Ping.
 
-two weeks ago I sent the patches referenced in the message below and
-I haven't received a reply yet.
 
-Maybe sending them in the middle of August was not the best choice. :)
+On 01/09/16 22:51, Daniel Kiper wrote:
+> Hey Julien,
 
-Can anyone please take a look? Thanks.
+Hi Daniel,
 
-Ciao,
-   Antonio
+> On Thu, Sep 01, 2016 at 01:47:05PM +0100, Julien Grall wrote:
+>> We have a couple series (this series and [1]) to allow grub booting
+>> Xen on ARM that have been waiting on the GRUB ML for a while to be
+>> pushed.
+>>
+>> Those patches have been tested and already integrated in some
+>> distributions. It would be nice to get them in GRUB upstream.
+>
+> As I can see at least some of them listed here:
+> https://docs.google.com/document/d/1O6wveo1_WsAyEHMD041xMYvhDTDp3jQYzmqkgBx57HM/
+>
+> So, this is good sign. Currently, we are agreeing what should be
+> taken into 2.02 train. We are considering just most important things
+> and fixes. Hence, I am not able to promise that we include in 2.02
+> all ARM patches mentioned by you if they are not on the above list
+> right now. However, if it does not happen I will put them on the
+> list for release after 2.02 (assuming that they are OK).
 
-On Tue, 23 Aug 2016 12:17:26 +0200
-Antonio Ospite <ao2@ao2.it> wrote:
+So it looks like that this series is in the list. However, the patch [1] 
+is missing. It is a requirement for this series, without it Xen will 
+crash when booting with GRUB.
 
-> Hi,
-> 
-> right now when running grub-probe and the disk cannot be opened the
-> error message can be misleading, it always says "disk not found" but in
-> some case the disk may exist but the user has no permissions to open
-> it, see https://savannah.gnu.org/bugs/?42409
-> 
-> The message can be improved by propagating informations about the cause
-> of the failure from the bottom layers.
-> 
-> Please take a look at the patches in this series, I marked them RFC
-> because I am new to grub code and I am not sure that all the error paths
-> set a meaningful message, but I wanted some code to base the discussion
-> on.
-> 
-> Patch 1/2 aims to prevent overriding the error messages from the
-> disk->open() methods called in grub_disk_open().
-> 
-> Patch 2/2 exposes to the user the —now more informative— message from
-> grub_disk_open().
-> 
-> Before these changes I was getting this output when running grub-probe
-> with insufficient permissions:
-> 
->   $ LANG=C ./grub-probe /
->   ./grub-probe: warning: disk does not exist, so falling back to partition device /dev/sda1.
->   ./grub-probe: warning: disk does not exist, so falling back to partition device /dev/sda1.
->   ./grub-probe: warning: disk does not exist, so falling back to partition device /dev/sda1.
->   ./grub-probe: error: disk `hostdisk//dev/sda1' not found.
-> 
-> 
-> After the patches the reason of the failure is clearer:
-> 
->   $ LANG=C ./grub-probe /
->   ./grub-probe: warning: cannot open `/dev/sda': Permission denied, so falling back to partition device /dev/sda1.
->   ./grub-probe: warning: cannot open `/dev/sda': Permission denied, so falling back to partition device /dev/sda1.
->   ./grub-probe: warning: cannot open `/dev/sda': Permission denied, so falling back to partition device /dev/sda1.
->   ./grub-probe: error: cannot open `/dev/sda1': Permission denied.
-> 
-> 
-> As I said, this is the final effect I am aiming for but I am not 100%
-> sure my solution is complete.
-> 
-> Thanks,
->    Antonio
-> 
-> 
-> Antonio Ospite (2):
->   * grub-core/kern/disk.c: don't override grub_errmsg when
->     grub_disk_open fails
->   * util/getroot.c: improve error message when a disk cannot be opened
-> 
->  grub-core/kern/disk.c |  3 +--
->  util/getroot.c        | 15 +++++++++------
->  2 files changed, 10 insertions(+), 8 deletions(-)
-> 
+>
+>> Would it be possible for you to take a look?
+>
+> Sure thing. However, I am working on some stuff for Xen 4.8 and as
+> you may know deadline is quite close. So, I will take care of
+> GRUB2 things in the second half of September. Stay tuned...
+
+It is fine by me.
+
+Thank you,
+
+[1] https://lists.gnu.org/archive/html/grub-devel/2016-02/msg00205.html
 
 -- 
-Antonio Ospite
-http://ao2.it
-
-A: Because it messes up the order in which people normally read text.
-   See http://en.wikipedia.org/wiki/Posting_style
-Q: Why is top-posting such a bad thing?
+Julien Grall
 
