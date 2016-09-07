@@ -1,41 +1,79 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1bhaQw-0007r8-8F
-	for mharc-grub-devel@gnu.org; Wed, 07 Sep 2016 06:50:22 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:39049)
+	id 1bhdgi-0003hq-In
+	for mharc-grub-devel@gnu.org; Wed, 07 Sep 2016 10:18:52 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:58389)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <lukas@wunner.de>) id 1bhaQs-0007nX-CA
-	for grub-devel@gnu.org; Wed, 07 Sep 2016 06:50:21 -0400
+	(envelope-from <sakar.arora@nxp.com>) id 1bhdgf-0003fG-7Y
+	for grub-devel@gnu.org; Wed, 07 Sep 2016 10:18:50 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <lukas@wunner.de>) id 1bhaQp-0000oV-1S
-	for grub-devel@gnu.org; Wed, 07 Sep 2016 06:50:18 -0400
-Received: from mailout2.hostsharing.net ([83.223.90.233]:50491)
+	(envelope-from <sakar.arora@nxp.com>) id 1bhdga-0007x9-Pc
+	for grub-devel@gnu.org; Wed, 07 Sep 2016 10:18:48 -0400
+Received: from mail-db5eur01on0070.outbound.protection.outlook.com
+	([104.47.2.70]:1920
+	helo=EUR01-DB5-obe.outbound.protection.outlook.com)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <lukas@wunner.de>) id 1bhaQo-0000oN-NV
-	for grub-devel@gnu.org; Wed, 07 Sep 2016 06:50:14 -0400
-Received: from h08.hostsharing.net (h08.hostsharing.net [83.223.95.28])
-	(using TLSv1.2 with cipher AECDH-AES256-SHA (256/256 bits))
-	(No client certificate requested)
-	by mailout2.hostsharing.net (Postfix) with ESMTPS id 854B71018992C;
-	Wed,  7 Sep 2016 12:50:12 +0200 (CEST)
-Received: from localhost (4-38-90-81.adsl.cmo.de [81.90.38.4])
-	(using TLSv1.2 with cipher ECDHE-RSA-AES128-SHA (128/128 bits))
-	(No client certificate requested)
-	by h08.hostsharing.net (Postfix) with ESMTPSA id A46A36029ED4;
-	Wed,  7 Sep 2016 12:50:04 +0200 (CEST)
-X-Mailbox-Line: From 24d74127528c794a3863a5fd9de3cf9222bdef53 Mon Sep 17
-	00:00:00 2001
-Message-Id: <24d74127528c794a3863a5fd9de3cf9222bdef53.1473242067.git.lukas@wunner.de>
-In-Reply-To: <cover.1473242067.git.lukas@wunner.de>
-References: <cover.1473242067.git.lukas@wunner.de>
-From: Lukas Wunner <lukas@wunner.de>
-Date: Wed, 7 Sep 2016 12:49:18 +0200
-Subject: [PATCH v2 3/4] x86/efi: Retrieve and assign Apple device properties
-To: linux-efi@vger.kernel.org, Matt Fleming <matt@codeblueprint.co.uk>,
-	linux-kernel@vger.kernel.org
-Cc: Andreas Noever <andreas.noever@gmail.com>, grub-devel@gnu.org,
-	x86@kernel.org
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 83.223.90.233
+	(envelope-from <sakar.arora@nxp.com>) id 1bhdga-0007wF-Az
+	for grub-devel@gnu.org; Wed, 07 Sep 2016 10:18:44 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1; 
+	h=From:Date:Subject:Message-ID:Content-Type:MIME-Version;
+	bh=xh798hj+mk32bGd3mXMGsYaJhf0Vlxw776mpOVE10bI=;
+	b=AaCgvkUl6Cb4LCr1VT0TPpdt6Ikj8sybpeIGzVhkhN/y++03jgBeDErakQPansFFJ3sBJ2c6sxy5BlzFrP54ZhgOzkiL2tCc8qAnEWFWncInBs0iAEzrwXY5arOy/jNazoWhC7vuP3tZrFtjApTEBSMLqbkWzz3C7j7ExZdteqU=
+Received: from VI1PR04MB2173.eurprd04.prod.outlook.com (10.166.43.147) by
+	DB6PR0401MB2296.eurprd04.prod.outlook.com (10.168.54.145) with
+	Microsoft SMTP Server (version=TLS1_0,
+	cipher=TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA_P384) id
+	15.1.609.3; Wed, 7 Sep 2016 11:45:50 +0000
+Received: from VI1PR04MB2173.eurprd04.prod.outlook.com ([10.166.43.147]) by
+	VI1PR04MB2173.eurprd04.prod.outlook.com ([10.166.43.147]) with mapi id
+	15.01.0609.013; Wed, 7 Sep 2016 11:45:49 +0000
+From: Sakar Arora <sakar.arora@nxp.com>
+To: "grub-devel@gnu.org" <grub-devel@gnu.org>
+CC: Bhupesh Sharma <bhupesh.sharma@nxp.com>
+Subject: TFTP issue with large block sizes
+Thread-Topic: TFTP issue with large block sizes
+Thread-Index: AdII/UEYqqBVgte5RpGaOm8Uky9KZA==
+Date: Wed, 7 Sep 2016 11:45:49 +0000
+Message-ID: <VI1PR04MB217353DCD34AB8683C27699AF8F80@VI1PR04MB2173.eurprd04.prod.outlook.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+authentication-results: spf=none (sender IP is )
+	smtp.mailfrom=sakar.arora@nxp.com; 
+x-originating-ip: [192.88.169.1]
+x-ms-office365-filtering-correlation-id: 0571bab7-8962-43d1-6c5c-08d3d71483ad
+x-microsoft-exchange-diagnostics: 1; DB6PR0401MB2296;
+	6:P2sljR+uTRDxQ+3BqHk4HQTpAIR6yAhGVoQ3WEyb47zW/sZjPrzCCz4VLHu29hA5AepSvco3Q4XNIrwhfI32YgFKIj4JTSbcBgkKGho7XTTyjQLqJMXgrtOJJCrkGreqOjmAdkFxpkaAXeZo0OhIK/igLb12k12zuaHrIsYSVSHb9tqN3JRqWTR4XABF46Eac2ZhD888dVRVkB/NWtDSSPM1PIPiEWSjOoB3kPkjc3apN/7zNxcJaO7minRujgecA+X6ylC87pMELjZRSr4p5m+m8+GQMIc80at1MxHOzD1jgMuR2aZw4X930CFJFyZfeqd71Uu4oXvwCdulIMLpGQ==;
+	5:PogW59TR8X5yRmPMjyTfEeDI+awTYvY7WT2Eu/20kJCN2w9C9QErr3DJzKMBk8Te5mXLGJHltBMqya0Tvb3Jdag6nNwNcPymawAqu81/bFYjCyi8hTv5TKfAxa7hcUhpb81ILVF6/dtZvfd8iKMmoA==;
+	24:YT5nOXF5XnKaS/nJltNeR0pf4gt8ZOHn50uk840sO/Fqk6vyB3P6hPxDt95VpInMLy5Gybw+IZhNLhRkq91idBPaxYjkGc3naGoJfAVk824=;
+	7:VoHfvLE/t/zsl3yFBUklKm0khzurhDrvMXcXFYhfRncrhwye1o3+q6VvB9X8ptCwH2mIjvAZ2s8TkAJq2j1HKNuqtXK7Aw9LsYHWoDRm8kSEXNnPx+xIleCZJr1ULh7j3bEEV2QAouKYD+QhCbt3lgbDGJP6tqBGwSIDoMjynOvQ3KGRMVKmC5TP1Voy9Vk3sNiu/jAIHoLQxX+2JQjyOpZTvRr8fEEo9Z7WcmvOhoObd8rSqwH3ot4ZgnR64dgC
+x-microsoft-antispam: UriScan:;BCL:0;PCL:0;RULEID:;SRVR:DB6PR0401MB2296;
+x-microsoft-antispam-prvs: <DB6PR0401MB22969796BE37BA2951B6DE92F8F80@DB6PR0401MB2296.eurprd04.prod.outlook.com>
+x-exchange-antispam-report-test: UriScan:(21748063052155);
+x-exchange-antispam-report-cfa-test: BCL:0; PCL:0;
+	RULEID:(6040176)(601004)(2401047)(8121501046)(5005006)(10201501046)(3002001)(6055026);
+	SRVR:DB6PR0401MB2296; BCL:0; PCL:0; RULEID:;
+	SRVR:DB6PR0401MB2296; 
+x-forefront-prvs: 0058ABBBC7
+x-forefront-antispam-report: SFV:NSPM;
+	SFS:(10009020)(6009001)(7916002)(199003)(189002)(3846002)(16236675004)(101416001)(5660300001)(66066001)(54356999)(86362001)(8936002)(50986999)(76576001)(81156014)(189998001)(110136002)(7696003)(15975445007)(7846002)(9326002)(9686002)(81166006)(7736002)(106356001)(19580395003)(2501003)(74316002)(19300405004)(77096005)(790700001)(586003)(68736007)(2351001)(33656002)(229853001)(4326007)(5002640100001)(450100001)(102836003)(105586002)(2906002)(87936001)(97736004)(3660700001)(6116002)(19625215002)(122556002)(5640700001)(5630700001)(3280700002)(2900100001)(8676002)(10400500002)(92566002);
+	DIR:OUT; SFP:1101; SCL:1; SRVR:DB6PR0401MB2296;
+	H:VI1PR04MB2173.eurprd04.prod.outlook.com; FPR:; SPF:None;
+	PTR:InfoNoRecords; A:1; MX:1; LANG:en; 
+received-spf: None (protection.outlook.com: nxp.com does not designate
+	permitted sender hosts)
+spamdiagnosticoutput: 1:99
+spamdiagnosticmetadata: NSPM
+Content-Type: multipart/alternative;
+	boundary="_000_VI1PR04MB217353DCD34AB8683C27699AF8F80VI1PR04MB2173eurp_"
+MIME-Version: 1.0
+X-OriginatorOrg: nxp.com
+X-MS-Exchange-CrossTenant-originalarrivaltime: 07 Sep 2016 11:45:49.6799 (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB6PR0401MB2296
+X-detected-operating-system: by eggs.gnu.org: Windows 7 or 8 [fuzzy]
+X-Received-From: 104.47.2.70
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -47,573 +85,110 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 07 Sep 2016 10:50:21 -0000
+X-List-Received-Date: Wed, 07 Sep 2016 14:18:50 -0000
 
-Apple's EFI drivers supply device properties which are needed to support
-Macs optimally. They contain vital information which cannot be obtained
-any other way (e.g. Thunderbolt Device ROM). They're also used to convey
-the current device state so that OS drivers can pick up where EFI
-drivers left (e.g. GPU mode setting).
+--_000_VI1PR04MB217353DCD34AB8683C27699AF8F80VI1PR04MB2173eurp_
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 
-There's an EFI driver dubbed "AAPL,PathProperties" which implements a
-per-device key/value store. Other EFI drivers populate it using a custom
-protocol. The macOS bootloader /usr/standalone/i386/boot.efi retrieves
-the properties with the same protocol. The module AppleACPIPlatform.kext
-subsequently merges them into the I/O Kit registry (see ioreg(8)) where
-they can be queried by other kernel extensions and user space.
+Hi
 
-This commit extends the efistub to retrieve the device properties before
-ExitBootServices is called. It assigns them to devices in an fs_initcall
-so that they can be queried with the API in <linux/property.h>.
+The tftp block size is hardcoded in grub source code to 1024 bytes. I made =
+some changes to alter block size via grub environment variable to increase =
+tftp download speed.
+But I am facing reliability issues with large block sizes that lead to IP p=
+acket fragmentation, though the download speed does increase proportionatel=
+y with block size.
 
-Note that the device properties will only be available if the kernel is
-booted with the efistub. Distros should adjust their installers to
-always use the efistub on Macs. grub with the "linux" directive will not
-work unless the functionality of this commit is duplicated in grub.
-(The "linuxefi" directive should work but is not included upstream as of
-this writing.)
+Downloading kernel Image.gz via linux command fails at times with "timeout =
+reading ./Image.gz" error message. Has anybody else tried playing with the =
+tftp block size?
+What are your observations?
 
-The custom protocol has GUID 91BD12FE-F6C3-44FB-A5B7-5122AB303AE0 and
-looks like this:
+This is on grub master branch. Boot firmware is UEFI on aarch64.
 
-typedef struct {
-	unsigned long version; /* 0x10000 */
-	efi_status_t (*get) (
-		IN	struct apple_properties_protocol *this,
-		IN	struct efi_dev_path *device,
-		IN	efi_char16_t *property_name,
-		OUT	void *buffer,
-		IN OUT	u32 *buffer_len);
-		/* EFI_SUCCESS, EFI_NOT_FOUND, EFI_BUFFER_TOO_SMALL */
-	efi_status_t (*set) (
-		IN	struct apple_properties_protocol *this,
-		IN	struct efi_dev_path *device,
-		IN	efi_char16_t *property_name,
-		IN	void *property_value,
-		IN	u32 property_value_len);
-		/* allocates copies of property name and value */
-		/* EFI_SUCCESS, EFI_OUT_OF_RESOURCES */
-	efi_status_t (*del) (
-		IN	struct apple_properties_protocol *this,
-		IN	struct efi_dev_path *device,
-		IN	efi_char16_t *property_name);
-		/* EFI_SUCCESS, EFI_NOT_FOUND */
-	efi_status_t (*get_all) (
-		IN	struct apple_properties_protocol *this,
-		OUT	void *buffer,
-		IN OUT	u32 *buffer_len);
-		/* EFI_SUCCESS, EFI_BUFFER_TOO_SMALL */
-} apple_properties_protocol;
+Thanks
+Sakar
 
-Thanks to @osxreverser for this blog post which was helpful in reverse
-engineering Apple's EFI drivers and bootloader:
-https://reverse.put.as/2016/06/25/apple-efi-firmware-passwords-and-the-scbo-myth/
 
-If someone at Apple is reading this, please note there's a memory leak
-in your implementation of the del() function as the property struct is
-freed but the name and value allocations are not.
+--_000_VI1PR04MB217353DCD34AB8683C27699AF8F80VI1PR04MB2173eurp_
+Content-Type: text/html; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 
-Neither the macOS bootloader nor Apple's EFI drivers check the protocol
-version, but we do to avoid breakage if it's ever changed. It's been the
-same since at least OS X 10.6 (2009).
+<html xmlns:v=3D"urn:schemas-microsoft-com:vml" xmlns:o=3D"urn:schemas-micr=
+osoft-com:office:office" xmlns:w=3D"urn:schemas-microsoft-com:office:word" =
+xmlns:m=3D"http://schemas.microsoft.com/office/2004/12/omml" xmlns=3D"http:=
+//www.w3.org/TR/REC-html40">
+<head>
+<meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Dus-ascii"=
+>
+<meta name=3D"Generator" content=3D"Microsoft Word 15 (filtered medium)">
+<style><!--
+/* Font Definitions */
+@font-face
+	{font-family:"Cambria Math";
+	panose-1:2 4 5 3 5 4 6 3 2 4;}
+@font-face
+	{font-family:Calibri;
+	panose-1:2 15 5 2 2 2 4 3 2 4;}
+/* Style Definitions */
+p.MsoNormal, li.MsoNormal, div.MsoNormal
+	{margin:0in;
+	margin-bottom:.0001pt;
+	font-size:11.0pt;
+	font-family:"Calibri",sans-serif;}
+a:link, span.MsoHyperlink
+	{mso-style-priority:99;
+	color:#0563C1;
+	text-decoration:underline;}
+a:visited, span.MsoHyperlinkFollowed
+	{mso-style-priority:99;
+	color:#954F72;
+	text-decoration:underline;}
+span.EmailStyle17
+	{mso-style-type:personal-compose;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+.MsoChpDefault
+	{mso-style-type:export-only;
+	font-family:"Calibri",sans-serif;}
+@page WordSection1
+	{size:8.5in 11.0in;
+	margin:1.0in 1.0in 1.0in 1.0in;}
+div.WordSection1
+	{page:WordSection1;}
+--></style><!--[if gte mso 9]><xml>
+<o:shapedefaults v:ext=3D"edit" spidmax=3D"1026" />
+</xml><![endif]--><!--[if gte mso 9]><xml>
+<o:shapelayout v:ext=3D"edit">
+<o:idmap v:ext=3D"edit" data=3D"1" />
+</o:shapelayout></xml><![endif]-->
+</head>
+<body lang=3D"EN-US" link=3D"#0563C1" vlink=3D"#954F72">
+<div class=3D"WordSection1">
+<p class=3D"MsoNormal">Hi<o:p></o:p></p>
+<p class=3D"MsoNormal"><o:p>&nbsp;</o:p></p>
+<p class=3D"MsoNormal">The tftp block size is hardcoded in grub source code=
+ to 1024 bytes. I made some changes to alter block size via grub environmen=
+t variable to increase tftp download speed.<o:p></o:p></p>
+<p class=3D"MsoNormal">But I am facing reliability issues with large block =
+sizes that lead to IP packet fragmentation, though the download speed does =
+increase proportionately with block size.<o:p></o:p></p>
+<p class=3D"MsoNormal"><o:p>&nbsp;</o:p></p>
+<p class=3D"MsoNormal">Downloading kernel Image.gz via linux command fails =
+at times with &#8220;timeout reading ./Image.gz&#8221; error message. Has a=
+nybody else tried playing with the tftp block size?<o:p></o:p></p>
+<p class=3D"MsoNormal">What are your observations?<o:p></o:p></p>
+<p class=3D"MsoNormal"><o:p>&nbsp;</o:p></p>
+<p class=3D"MsoNormal">This is on grub master branch. Boot firmware is UEFI=
+ on aarch64.<o:p></o:p></p>
+<p class=3D"MsoNormal"><o:p>&nbsp;</o:p></p>
+<p class=3D"MsoNormal">Thanks<o:p></o:p></p>
+<p class=3D"MsoNormal">Sakar<o:p></o:p></p>
+<p class=3D"MsoNormal"><o:p>&nbsp;</o:p></p>
+</div>
+</body>
+</html>
 
-The get_all() function conveniently fills a buffer with all properties
-in marshalled form which can be passed to the kernel as a setup_data
-payload. The number of device properties is dynamic and can change
-between a first invocation of get_all() (to determine the buffer size)
-and a second invocation (to retrieve the actual buffer), hence the
-peculiar loop which does not finish until the buffer size settles.
-The macOS bootloader does the same.
-
-The setup_data payload is later on unmarshalled in an fs_initcall. The
-idea is that most buses instantiate devices in "subsys" initcall level
-and drivers are usually bound to these devices in "device" initcall
-level, so we assign the properties in-between, i.e. in "fs" initcall
-level.
-
-This assumes that devices to which properties pertain are instantiated
-from a "subsys" initcall or earlier. That should always be the case
-since on macOS, AppleACPIPlatformExpert::matchEFIDevicePath() only
-supports ACPI and PCI nodes and we've fully scanned those buses during
-"subsys" initcall level.
-
-The second assumption is that properties are only needed from a "device"
-initcall or later. Seems reasonable to me, but should this ever not work
-out, an alternative approach would be to store the property sets e.g. in
-a btree early during boot. Then whenever device_add() is called, an EFI
-Device Path would have to be constructed for the newly added device,
-and looked up in the btree. That way, the property set could be assigned
-to the device immediately on instantiation. And this would also work for
-devices instantiated in a deferred fashion. It seems like this approach
-would be more complicated and require more code. That doesn't seem
-justified without a specific use case.
-
-For comparison, the strategy on macOS is to assign properties to objects
-in the ACPI namespace (AppleACPIPlatformExpert::mergeEFIProperties()).
-That approach is definitely wrong as it fails for devices not present in
-the namespace: The NHI EFI driver supplies properties for attached
-Thunderbolt devices, yet on Macs with Thunderbolt 1 only one device
-level behind the host controller is described in the namespace.
-Consequently macOS cannot assign properties for chained devices. With
-Thunderbolt 2 they started to describe three device levels behind host
-controllers in the namespace but this grossly inflates the SSDT and
-still fails if the user daisy-chained more than three devices.
-
-We copy the property names and values from the setup_data payload to
-swappable virtual memory and afterwards make the payload available to
-the page allocator. This is just for the sake of good housekeeping, it
-wouldn't occupy a meaningful amount of physical memory (4444 bytes on my
-machine). Only the payload is freed, not the setup_data header since
-otherwise we'd break the list linkage and we cannot safely update the
-predecessor's ->next link because there's no locking for the list.
-
-The payload is currently not passed on to kexec'ed kernels, same for PCI
-ROMs retrieved by setup_efi_pci(). This can be added later if there is
-demand by amending setup_efi_state(). The payload can then no longer be
-made available to the page allocator of course.
-
-Cc: reverser@put.as
-Cc: grub-devel@gnu.org
-Cc: Matt Fleming <matt@codeblueprint.co.uk>
-Cc: Andreas Noever <andreas.noever@gmail.com>
-Tested-by: Lukas Wunner <lukas@wunner.de> [MacBookPro9,1]
-Tested-by: Pierre Moreau <pierre.morrow@free.fr> [MacBookPro11,3]
-Signed-off-by: Lukas Wunner <lukas@wunner.de>
----
- Documentation/kernel-parameters.txt     |   5 +
- arch/x86/boot/compressed/eboot.c        |  63 +++++++++
- arch/x86/include/uapi/asm/bootparam.h   |   1 +
- drivers/firmware/efi/Kconfig            |  13 ++
- drivers/firmware/efi/Makefile           |   1 +
- drivers/firmware/efi/apple-properties.c | 230 ++++++++++++++++++++++++++++++++
- include/linux/efi.h                     |  17 +++
- 7 files changed, 330 insertions(+)
- create mode 100644 drivers/firmware/efi/apple-properties.c
-
-diff --git a/Documentation/kernel-parameters.txt b/Documentation/kernel-parameters.txt
-index 82b42c9..d693fc3d 100644
---- a/Documentation/kernel-parameters.txt
-+++ b/Documentation/kernel-parameters.txt
-@@ -993,6 +993,11 @@ bytes respectively. Such letter suffixes can also be entirely omitted.
- 
- 	dscc4.setup=	[NET]
- 
-+	dump_apple_properties	[X86]
-+			Dump name and content of EFI device properties on
-+			x86 Macs.  Useful for driver authors to determine
-+			what data is available or for reverse-engineering.
-+
- 	dyndbg[="val"]		[KNL,DYNAMIC_DEBUG]
- 	module.dyndbg[="val"]
- 			Enable debug messages at boot time.  See
-diff --git a/arch/x86/boot/compressed/eboot.c b/arch/x86/boot/compressed/eboot.c
-index 447a6a2..1687770 100644
---- a/arch/x86/boot/compressed/eboot.c
-+++ b/arch/x86/boot/compressed/eboot.c
-@@ -537,6 +537,63 @@ free_handle:
- 	efi_call_early(free_pool, pci_handle);
- }
- 
-+static void retrieve_apple_device_properties(struct boot_params *params)
-+{
-+	efi_guid_t guid = APPLE_PROPERTIES_PROTOCOL_GUID;
-+	struct setup_data *data, *new;
-+	efi_status_t status;
-+	void *properties;
-+	u32 size = 0;
-+
-+	status = efi_call_early(locate_protocol, &guid, NULL, &properties);
-+	if (status != EFI_SUCCESS)
-+		return;
-+
-+	if ((efi_is_64bit() ?
-+			((apple_properties_protocol_64 *)properties)->version :
-+			((apple_properties_protocol_32 *)properties)->version)
-+								   != 0x10000) {
-+		efi_printk(sys_table, "Unsupported properties proto version\n");
-+		return;
-+	}
-+
-+	efi_early->call(efi_is_64bit() ?
-+			((apple_properties_protocol_64 *)properties)->get_all :
-+			((apple_properties_protocol_32 *)properties)->get_all,
-+			properties, NULL, &size);
-+	if (!size)
-+		return;
-+
-+	do {
-+		status = efi_call_early(allocate_pool, EFI_LOADER_DATA,
-+			size + sizeof(struct setup_data), &new);
-+		if (status != EFI_SUCCESS) {
-+			efi_printk(sys_table,
-+				   "Failed to alloc mem for properties\n");
-+			return;
-+		}
-+		status = efi_early->call(efi_is_64bit() ?
-+			((apple_properties_protocol_64 *)properties)->get_all :
-+			((apple_properties_protocol_32 *)properties)->get_all,
-+			properties, new->data, &size);
-+		if (status == EFI_BUFFER_TOO_SMALL)
-+			efi_call_early(free_pool, new);
-+	} while (status == EFI_BUFFER_TOO_SMALL);
-+
-+	new->type = SETUP_APPLE_PROPERTIES;
-+	new->len  = size;
-+	new->next = 0;
-+
-+	data = (struct setup_data *)(unsigned long)params->hdr.setup_data;
-+	if (!data)
-+		params->hdr.setup_data = (unsigned long)new;
-+	else {
-+		while (data->next)
-+			data = (struct setup_data *)(unsigned long)data->next;
-+		data->next = (unsigned long)new;
-+	}
-+}
-+
- static efi_status_t
- setup_uga32(void **uga_handle, unsigned long size, u32 *width, u32 *height)
- {
-@@ -1064,6 +1121,7 @@ free_mem_map:
- struct boot_params *efi_main(struct efi_config *c,
- 			     struct boot_params *boot_params)
- {
-+	efi_char16_t const apple[] = { 'A', 'p', 'p', 'l', 'e', 0 };
- 	struct desc_ptr *gdt = NULL;
- 	efi_loaded_image_t *image;
- 	struct setup_header *hdr = &boot_params->hdr;
-@@ -1094,6 +1152,11 @@ struct boot_params *efi_main(struct efi_config *c,
- 
- 	setup_efi_pci(boot_params);
- 
-+	if (!memcmp((void *)sys_table->fw_vendor, apple, sizeof(apple))) {
-+		if (IS_ENABLED(CONFIG_APPLE_PROPERTIES))
-+			retrieve_apple_device_properties(boot_params);
-+	}
-+
- 	status = efi_call_early(allocate_pool, EFI_LOADER_DATA,
- 				sizeof(*gdt), (void **)&gdt);
- 	if (status != EFI_SUCCESS) {
-diff --git a/arch/x86/include/uapi/asm/bootparam.h b/arch/x86/include/uapi/asm/bootparam.h
-index c18ce67..b10bf31 100644
---- a/arch/x86/include/uapi/asm/bootparam.h
-+++ b/arch/x86/include/uapi/asm/bootparam.h
-@@ -7,6 +7,7 @@
- #define SETUP_DTB			2
- #define SETUP_PCI			3
- #define SETUP_EFI			4
-+#define SETUP_APPLE_PROPERTIES		5
- 
- /* ram_size flags */
- #define RAMDISK_IMAGE_START_MASK	0x07FF
-diff --git a/drivers/firmware/efi/Kconfig b/drivers/firmware/efi/Kconfig
-index 893fda4..2e78b0b 100644
---- a/drivers/firmware/efi/Kconfig
-+++ b/drivers/firmware/efi/Kconfig
-@@ -129,6 +129,19 @@ config EFI_TEST
- 	  Say Y here to enable the runtime services support via /dev/efi_test.
- 	  If unsure, say N.
- 
-+config APPLE_PROPERTIES
-+	bool "Apple Device Properties"
-+	depends on EFI_STUB && X86
-+	select EFI_DEV_PATH_PARSER
-+	select UCS2_STRING
-+	help
-+	  Retrieve properties from EFI on Apple Macs and assign them to
-+	  devices, allowing for improved support of Apple hardware.
-+	  Properties that would otherwise be missing include the
-+	  Thunderbolt Device ROM and GPU configuration data.
-+
-+	  If unsure, say Y if you have a Mac.  Otherwise N.
-+
- endmenu
- 
- config UEFI_CPER
-diff --git a/drivers/firmware/efi/Makefile b/drivers/firmware/efi/Makefile
-index 3e91ae3..ad67342 100644
---- a/drivers/firmware/efi/Makefile
-+++ b/drivers/firmware/efi/Makefile
-@@ -22,6 +22,7 @@ obj-$(CONFIG_EFI_FAKE_MEMMAP)		+= fake_mem.o
- obj-$(CONFIG_EFI_BOOTLOADER_CONTROL)	+= efibc.o
- obj-$(CONFIG_EFI_TEST)			+= test/
- obj-$(CONFIG_EFI_DEV_PATH_PARSER)	+= dev-path-parser.o
-+obj-$(CONFIG_APPLE_PROPERTIES)		+= apple-properties.o
- 
- arm-obj-$(CONFIG_EFI)			:= arm-init.o arm-runtime.o
- obj-$(CONFIG_ARM)			+= $(arm-obj-y)
-diff --git a/drivers/firmware/efi/apple-properties.c b/drivers/firmware/efi/apple-properties.c
-new file mode 100644
-index 0000000..20959f6
---- /dev/null
-+++ b/drivers/firmware/efi/apple-properties.c
-@@ -0,0 +1,230 @@
-+/*
-+ * apple-properties.c - EFI device properties on Macs
-+ * Copyright (C) 2016 Lukas Wunner <lukas@wunner.de>
-+ *
-+ * This program is free software; you can redistribute it and/or modify
-+ * it under the terms of the GNU General Public License (version 2) as
-+ * published by the Free Software Foundation.
-+ *
-+ * This program is distributed in the hope that it will be useful,
-+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ * GNU General Public License for more details.
-+ *
-+ * You should have received a copy of the GNU General Public License
-+ * along with this program; if not, see <http://www.gnu.org/licenses/>.
-+ */
-+
-+#define pr_fmt(fmt) "apple-properties: " fmt
-+
-+#include <linux/bootmem.h>
-+#include <linux/dmi.h>
-+#include <linux/efi.h>
-+#include <linux/property.h>
-+#include <linux/slab.h>
-+#include <linux/ucs2_string.h>
-+#include <asm/setup.h>
-+
-+struct dev_header {
-+	u32 len;
-+	u32 prop_count;
-+	struct efi_dev_path path[0];
-+	/*
-+	 * followed by key/value pairs, each key and value preceded by u32 len,
-+	 * len includes itself, value may be empty (in which case its len is 4)
-+	 */
-+};
-+
-+struct properties_header {
-+	u32 len;
-+	u32 version;
-+	u32 dev_count;
-+	struct dev_header dev_header[0];
-+};
-+
-+
-+static bool dump_properties __initdata;
-+
-+static int __init dump_properties_enable(char *arg)
-+{
-+	dump_properties = true;
-+	return 0;
-+}
-+
-+__setup("dump_apple_properties", dump_properties_enable);
-+
-+
-+static u8 one __initdata = 1;
-+
-+static void __init unmarshal_key_value_pairs(struct dev_header *dev_header,
-+					     struct device *dev, void *ptr,
-+					     struct property_entry entry[])
-+{
-+	int i;
-+
-+	for (i = 0; i < dev_header->prop_count; i++) {
-+		int remaining = dev_header->len - (ptr - (void *)dev_header);
-+		u32 key_len, val_len;
-+		char *key;
-+
-+		if (sizeof(key_len) > remaining)
-+			break;
-+		key_len = *(typeof(key_len) *)ptr;
-+		if (key_len + sizeof(val_len) > remaining ||
-+		    key_len < sizeof(key_len) + sizeof(efi_char16_t) ||
-+		    *(efi_char16_t *)(ptr + sizeof(key_len)) == 0) {
-+			dev_err(dev, "invalid property name len at %#zx\n",
-+				ptr - (void *)dev_header);
-+			break;
-+		}
-+		val_len = *(typeof(val_len) *)(ptr + key_len);
-+		if (key_len + val_len > remaining ||
-+		    val_len < sizeof(val_len)) {
-+			dev_err(dev, "invalid property val len at %#zx\n",
-+				ptr - (void *)dev_header + key_len);
-+			break;
-+		}
-+
-+		key = kzalloc((key_len - sizeof(key_len)) * 4 + 1, GFP_KERNEL);
-+		if (!key) {
-+			dev_err(dev, "cannot allocate property name\n");
-+			break;
-+		}
-+		ucs2_as_utf8(key, ptr + sizeof(key_len),
-+			     key_len - sizeof(key_len));
-+
-+		entry[i].name = key;
-+		entry[i].is_array = true;
-+		entry[i].length = val_len - sizeof(val_len);
-+		entry[i].pointer.raw_data = ptr + key_len + sizeof(val_len);
-+		if (!entry[i].length) {
-+			/* driver core doesn't accept empty properties */
-+			entry[i].length = 1;
-+			entry[i].pointer.raw_data = &one;
-+		}
-+
-+		ptr += key_len + val_len;
-+
-+		if (dump_properties) {
-+			dev_info(dev, "property: %s\n", entry[i].name);
-+			print_hex_dump(KERN_INFO, pr_fmt(), DUMP_PREFIX_OFFSET,
-+				16, 1, entry[i].pointer.raw_data,
-+				entry[i].length, true);
-+		}
-+	}
-+
-+	if (i != dev_header->prop_count) {
-+		dev_err(dev, "got %d device properties, expected %u\n", i,
-+			dev_header->prop_count);
-+		print_hex_dump(KERN_ERR, pr_fmt(), DUMP_PREFIX_OFFSET,
-+			16, 1, dev_header, dev_header->len, true);
-+	} else
-+		dev_info(dev, "assigning %d device properties\n", i);
-+}
-+
-+static int __init unmarshal_devices(struct properties_header *properties)
-+{
-+	size_t offset = offsetof(struct properties_header, dev_header[0]);
-+
-+	while (offset + sizeof(struct dev_header) < properties->len) {
-+		struct dev_header *dev_header = (void *)properties + offset;
-+		struct property_entry *entry = NULL;
-+		struct device *dev;
-+		int ret, i;
-+		void *ptr;
-+
-+		if (offset + dev_header->len > properties->len) {
-+			pr_err("invalid len in dev_header at %#zx\n", offset);
-+			return -EINVAL;
-+		}
-+
-+		ptr = dev_header->path;
-+		ret = get_device_by_efi_path((struct efi_dev_path **)&ptr,
-+			       dev_header->len - sizeof(*dev_header), &dev);
-+		if (ret) {
-+			pr_err("device path parse error %d at %#zx:\n", ret,
-+			       ptr - (void *)dev_header);
-+			print_hex_dump(KERN_ERR, pr_fmt(), DUMP_PREFIX_OFFSET,
-+			       16, 1, dev_header, dev_header->len, true);
-+			goto skip_device;
-+		}
-+
-+		entry = kcalloc(dev_header->prop_count + 1, sizeof(*entry),
-+				GFP_KERNEL);
-+		if (!entry) {
-+			dev_err(dev, "cannot allocate properties\n");
-+			goto skip_device;
-+		}
-+
-+		unmarshal_key_value_pairs(dev_header, dev, ptr, entry);
-+		if (!entry[0].name)
-+			goto skip_device;
-+
-+		ret = device_add_properties(dev, entry); /* makes deep copy */
-+		if (ret)
-+			dev_err(dev, "error %d assigning properties\n", ret);
-+		for (i = 0; entry[i].name; i++)
-+			kfree(entry[i].name);
-+
-+skip_device:
-+		kfree(entry);
-+		put_device(dev);
-+		offset += dev_header->len;
-+	}
-+
-+	return 0;
-+}
-+
-+static int __init map_properties(void)
-+{
-+	struct properties_header *properties;
-+	struct setup_data *data;
-+	u32 data_len;
-+	u64 pa_data;
-+	int ret;
-+
-+	if (!dmi_match(DMI_SYS_VENDOR, "Apple Inc.") &&
-+	    !dmi_match(DMI_SYS_VENDOR, "Apple Computer, Inc."))
-+		return -ENODEV;
-+
-+	pa_data = boot_params.hdr.setup_data;
-+	while (pa_data) {
-+		data = ioremap(pa_data, sizeof(*data));
-+		if (!data) {
-+			pr_err("cannot map setup_data header\n");
-+			return -ENOMEM;
-+		}
-+
-+		if (data->type != SETUP_APPLE_PROPERTIES) {
-+			pa_data = data->next;
-+			iounmap(data);
-+			continue;
-+		}
-+
-+		data_len = data->len;
-+		iounmap(data);
-+		data = ioremap(pa_data, sizeof(*data) + data_len);
-+		if (!data) {
-+			pr_err("cannot map setup_data payload\n");
-+			return -ENOMEM;
-+		}
-+
-+		properties = (struct properties_header *)data->data;
-+		if (properties->version == 1)
-+			ret = unmarshal_devices(properties);
-+		else {
-+			pr_err("unsupported version:\n");
-+			print_hex_dump(KERN_ERR, pr_fmt(), DUMP_PREFIX_OFFSET,
-+			       16, 1, properties, properties->len, true);
-+			ret = -ENOTSUPP;
-+		}
-+
-+		data->len = 0;
-+		iounmap(data);
-+		free_bootmem_late(pa_data + sizeof(*data), data_len);
-+		return ret;
-+	}
-+	return 0;
-+}
-+
-+fs_initcall(map_properties);
-diff --git a/include/linux/efi.h b/include/linux/efi.h
-index 29ba93c..32f2f1f 100644
---- a/include/linux/efi.h
-+++ b/include/linux/efi.h
-@@ -434,6 +434,22 @@ typedef struct {
- #define EFI_PCI_IO_ATTRIBUTE_VGA_PALETTE_IO_16 0x20000
- #define EFI_PCI_IO_ATTRIBUTE_VGA_IO_16 0x40000
- 
-+typedef struct {
-+	u32 version;
-+	u32 get;
-+	u32 set;
-+	u32 del;
-+	u32 get_all;
-+} apple_properties_protocol_32;
-+
-+typedef struct {
-+	u64 version;
-+	u64 get;
-+	u64 set;
-+	u64 del;
-+	u64 get_all;
-+} apple_properties_protocol_64;
-+
- /*
-  * Types and defines for EFI ResetSystem
-  */
-@@ -582,6 +598,7 @@ void efi_native_runtime_setup(void);
- #define EFI_RNG_PROTOCOL_GUID			EFI_GUID(0x3152bca5, 0xeade, 0x433d,  0x86, 0x2e, 0xc0, 0x1c, 0xdc, 0x29, 0x1f, 0x44)
- #define EFI_MEMORY_ATTRIBUTES_TABLE_GUID	EFI_GUID(0xdcfa911d, 0x26eb, 0x469f,  0xa2, 0x20, 0x38, 0xb7, 0xdc, 0x46, 0x12, 0x20)
- #define EFI_CONSOLE_OUT_DEVICE_GUID		EFI_GUID(0xd3b36f2c, 0xd551, 0x11d4,  0x9a, 0x46, 0x00, 0x90, 0x27, 0x3f, 0xc1, 0x4d)
-+#define APPLE_PROPERTIES_PROTOCOL_GUID		EFI_GUID(0x91bd12fe, 0xf6c3, 0x44fb,  0xa5, 0xb7, 0x51, 0x22, 0xab, 0x30, 0x3a, 0xe0)
- 
- /*
-  * This GUID is used to pass to the kernel proper the struct screen_info
--- 
-2.9.3
-
+--_000_VI1PR04MB217353DCD34AB8683C27699AF8F80VI1PR04MB2173eurp_--
 
