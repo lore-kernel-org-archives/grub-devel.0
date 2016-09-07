@@ -1,43 +1,39 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1bhE35-0001Zw-9V
-	for mharc-grub-devel@gnu.org; Tue, 06 Sep 2016 06:56:15 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:51628)
+	id 1bhaPh-0006ic-Al
+	for mharc-grub-devel@gnu.org; Wed, 07 Sep 2016 06:49:05 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:38757)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <julien.grall@arm.com>) id 1bhE33-0001YI-2G
-	for grub-devel@gnu.org; Tue, 06 Sep 2016 06:56:14 -0400
+	(envelope-from <lukas@wunner.de>) id 1bhaPe-0006g6-Fp
+	for grub-devel@gnu.org; Wed, 07 Sep 2016 06:49:03 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <julien.grall@arm.com>) id 1bhE2y-0000RO-UZ
-	for grub-devel@gnu.org; Tue, 06 Sep 2016 06:56:12 -0400
-Received: from foss.arm.com ([217.140.101.70]:54102)
+	(envelope-from <lukas@wunner.de>) id 1bhaPb-0000VN-82
+	for grub-devel@gnu.org; Wed, 07 Sep 2016 06:49:02 -0400
+Received: from mailout3.hostsharing.net ([176.9.242.54]:45825)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <julien.grall@arm.com>) id 1bhE2y-0000R0-OF
-	for grub-devel@gnu.org; Tue, 06 Sep 2016 06:56:08 -0400
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.72.51.249])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 33BC4BD7;
-	Tue,  6 Sep 2016 03:56:06 -0700 (PDT)
-Received: from [10.1.218.32] (e108454-lin.cambridge.arm.com [10.1.218.32])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id DA2C43F251;
-	Tue,  6 Sep 2016 03:56:04 -0700 (PDT)
-Subject: Re: [Xen-devel] [PATCH v6 0/4] arm64, xen: add xen_boot support into
-	grup-mkconfig
-To: Daniel Kiper <daniel.kiper@oracle.com>
-References: <1469524423-7082-1-git-send-email-fu.wei@linaro.org>
-	<5ecbd508-55b6-affe-73d9-8624b5b46b59@arm.com>
-	<20160901215103.GI20645@olila.local.net-space.pl>
-Cc: grub-devel@gnu.org, xen-devel@lists.xensource.com, jcm@redhat.com,
-	leif.lindholm@linaro.org, sstabellini@kernel.org,
-	linaro-uefi@lists.linaro.org, fu.wei@linaro.org
-From: Julien Grall <julien.grall@arm.com>
-Message-ID: <d15e25de-1fa7-9f57-a07f-c29b2f2afdc5@arm.com>
-Date: Tue, 6 Sep 2016 11:56:03 +0100
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:45.0) Gecko/20100101
-	Thunderbird/45.2.0
-MIME-Version: 1.0
-In-Reply-To: <20160901215103.GI20645@olila.local.net-space.pl>
-Content-Type: text/plain; charset=utf-8; format=flowed
-Content-Transfer-Encoding: 7bit
+	(envelope-from <lukas@wunner.de>) id 1bhaPb-0000VE-1B
+	for grub-devel@gnu.org; Wed, 07 Sep 2016 06:48:59 -0400
+Received: from h08.hostsharing.net (h08.hostsharing.net [83.223.95.28])
+	(using TLSv1.2 with cipher AECDH-AES256-SHA (256/256 bits))
+	(No client certificate requested)
+	by mailout3.hostsharing.net (Postfix) with ESMTPS id CAB82101E9E7E;
+	Wed,  7 Sep 2016 12:48:54 +0200 (CEST)
+Received: from localhost (4-38-90-81.adsl.cmo.de [81.90.38.4])
+	(using TLSv1.2 with cipher ECDHE-RSA-AES128-SHA (128/128 bits))
+	(No client certificate requested)
+	by h08.hostsharing.net (Postfix) with ESMTPSA id 5BA39602934B;
+	Wed,  7 Sep 2016 12:48:53 +0200 (CEST)
+X-Mailbox-Line: From c7da04f16d1d4ed6a3767dfb1897532d20fd7b2f Mon Sep 17
+	00:00:00 2001
+Message-Id: <cover.1473242067.git.lukas@wunner.de>
+From: Lukas Wunner <lukas@wunner.de>
+Date: Wed, 7 Sep 2016 12:49:18 +0200
+Subject: [PATCH v2 0/4] Apple device properties
+To: linux-efi@vger.kernel.org, Matt Fleming <matt@codeblueprint.co.uk>,
+	linux-kernel@vger.kernel.org
+Cc: Andreas Noever <andreas.noever@gmail.com>, grub-devel@gnu.org,
+	x86@kernel.org
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 217.140.101.70
+X-Received-From: 176.9.242.54
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -49,50 +45,74 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 06 Sep 2016 10:56:14 -0000
+X-List-Received-Date: Wed, 07 Sep 2016 10:49:03 -0000
+
+Retrieve device properties from EFI on Macs before ExitBootServices is
+called and assign them to devices (patch [3/4]). The devices that
+properties pertain to are encoded as EFI Device Paths, so add a parser
+for these (patch [2/4]). As a first use case, amend the Thunderbolt driver
+to take advantage of the Device ROM supplied by EFI (patch [4/4]).
+
+Patch [1/4] is already queued in Rafael J. Wysocki's tree for 4.9 and is
+included here only because patch [2/4] wouldn't compile without it.
+
+The series also depends on these two patches which are already queued
+in Matt's tree for 4.9:
+
+- x86/efi: Optimize away setup_gop32/64 if unused
+  https://patchwork.kernel.org/patch/9315763/
+
+- x86/efi: Allow invocation of arbitrary boot services
+  https://patchwork.kernel.org/patch/9293371/
 
 
+Changes since v1:
 
-On 01/09/16 22:51, Daniel Kiper wrote:
-> Hey Julien,
+- Previously there were two separate patches for retrieving properties
+  and assigning them to devices. These are now squashed together in
+  patch [3/4]. (Requested by Matt Fleming.)
 
-Hi Daniel,
+- The version of the EFI properties protocol as well as the properties
+  payload is now checked.
 
-> On Thu, Sep 01, 2016 at 01:47:05PM +0100, Julien Grall wrote:
->> We have a couple series (this series and [1]) to allow grub booting
->> Xen on ARM that have been waiting on the GRUB ML for a while to be
->> pushed.
->>
->> Those patches have been tested and already integrated in some
->> distributions. It would be nice to get them in GRUB upstream.
->
-> As I can see at least some of them listed here:
-> https://docs.google.com/document/d/1O6wveo1_WsAyEHMD041xMYvhDTDp3jQYzmqkgBx57HM/
->
-> So, this is good sign. Currently, we are agreeing what should be
-> taken into 2.02 train. We are considering just most important things
-> and fixes. Hence, I am not able to promise that we include in 2.02
-> all ARM patches mentioned by you if they are not on the above list
-> right now. However, if it does not happen I will put them on the
-> list for release after 2.02 (assuming that they are OK).
+- Applied a bit of polish all over.
 
-So it looks like that this series is in the list. However, the patch [1] 
-is missing. It is a requirement for this series, without it Xen will 
-crash when booting with GRUB.
 
->
->> Would it be possible for you to take a look?
->
-> Sure thing. However, I am working on some stuff for Xen 4.8 and as
-> you may know deadline is quite close. So, I will take care of
-> GRUB2 things in the second half of September. Stay tuned...
+Link to v1:
+https://lkml.org/lkml/2016/7/27/218
 
-It is fine by me.
+Browseable on GitHub:
+https://github.com/l1k/linux/commits/apple_properties_v2
 
-Thank you,
+Thanks,
 
-[1] https://lists.gnu.org/archive/html/grub-devel/2016-02/msg00205.html
+Lukas
+
+
+Lukas Wunner (4):
+  ACPI / bus: Make acpi_get_first_physical_node() public
+  efi: Add device path parser
+  x86/efi: Retrieve and assign Apple device properties
+  thunderbolt: Use Device ROM retrieved from EFI
+
+ Documentation/kernel-parameters.txt     |   5 +
+ arch/x86/boot/compressed/eboot.c        |  63 +++++++++
+ arch/x86/include/uapi/asm/bootparam.h   |   1 +
+ drivers/acpi/internal.h                 |   1 -
+ drivers/firmware/efi/Kconfig            |  18 +++
+ drivers/firmware/efi/Makefile           |   2 +
+ drivers/firmware/efi/apple-properties.c | 230 ++++++++++++++++++++++++++++++++
+ drivers/firmware/efi/dev-path-parser.c  | 186 ++++++++++++++++++++++++++
+ drivers/thunderbolt/Kconfig             |   1 +
+ drivers/thunderbolt/eeprom.c            |  42 ++++++
+ drivers/thunderbolt/switch.c            |   2 +-
+ include/linux/acpi.h                    |   7 +
+ include/linux/efi.h                     |  38 ++++++
+ 13 files changed, 594 insertions(+), 2 deletions(-)
+ create mode 100644 drivers/firmware/efi/apple-properties.c
+ create mode 100644 drivers/firmware/efi/dev-path-parser.c
 
 -- 
-Julien Grall
+2.9.3
+
 
