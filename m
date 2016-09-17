@@ -1,51 +1,63 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1bl20s-0007Ib-LZ
-	for mharc-grub-devel@gnu.org; Fri, 16 Sep 2016 18:53:42 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:40045)
+	id 1bl8Ur-0000vA-SL
+	for mharc-grub-devel@gnu.org; Sat, 17 Sep 2016 01:49:05 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:34517)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <mattroisang@gmail.com>) id 1bl20q-0007HL-Gp
-	for grub-devel@gnu.org; Fri, 16 Sep 2016 18:53:41 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1bl8Uq-0000v4-Am
+	for grub-devel@gnu.org; Sat, 17 Sep 2016 01:49:05 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <mattroisang@gmail.com>) id 1bl20p-00028e-Qz
-	for grub-devel@gnu.org; Fri, 16 Sep 2016 18:53:40 -0400
-Received: from mail-it0-x233.google.com ([2607:f8b0:4001:c0b::233]:34988)
+	(envelope-from <arvidjaar@gmail.com>) id 1bl8Um-0002Ew-6l
+	for grub-devel@gnu.org; Sat, 17 Sep 2016 01:49:03 -0400
+Received: from mail-lf0-f43.google.com ([209.85.215.43]:33799)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <mattroisang@gmail.com>) id 1bl20p-00027k-LA
-	for grub-devel@gnu.org; Fri, 16 Sep 2016 18:53:39 -0400
-Received: by mail-it0-x233.google.com with SMTP id r192so27223947ita.0
-	for <grub-devel@gnu.org>; Fri, 16 Sep 2016 15:53:39 -0700 (PDT)
+	(envelope-from <arvidjaar@gmail.com>) id 1bl8Ul-0002Ee-VV
+	for grub-devel@gnu.org; Sat, 17 Sep 2016 01:49:00 -0400
+Received: by mail-lf0-f43.google.com with SMTP id y6so2824218lff.1
+	for <grub-devel@gnu.org>; Fri, 16 Sep 2016 22:48:59 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:from:date:message-id:subject:to;
-	bh=gIlW+dLqoSuiVQHfHlRn90WGLKurJgEv5PVjPhuIvQQ=;
-	b=r3WGvtgiDkgB0hz03uDKcdZVBs31fyM3iqOdJqYSPKbU7XC34rbsZlnakNgZfXDTnP
-	4OgEiydxNUsuJe4uxKdNiyzCE6Y9ILFyeXRfw2KIz4sgY+PZ5AnRmQ047AvjD12WzXZk
-	XCGX9hxokj77imzx/FvhmvnWMRv35igAtOiCmHP7DxoLKdTmaMlbu9oLz3JNVzwOUOEG
-	mF70e6ZA6cvb9ESx3mZlcN5OLFhsLDztxfTKHwcr3cPnKjIEXaE33vQEvI+NaH7Dqega
-	DWMcfbgDbbf7fWlgWSeC6cC4fl+klr24dAE5oHJzam7DSjn9FK2zuJv9nhRYBtJJpy8w
-	9Gyg==
+	h=subject:to:references:from:message-id:date:user-agent:mime-version
+	:in-reply-to:content-transfer-encoding;
+	bh=gyoqySx3efRee8nrDi+9Y1yTqODdaOJQmyKbuY7kTXA=;
+	b=pLRK7PMPpJMGV7O7cL/Sc9pyNJRErdhL5g4/t7EWYyk4Ca+dULJNyZuvuYkYzBFRp2
+	zEuOJCkqXO80FqvtKaooYINTFHQJGodu9DyV6SjkZzw53EgvtwL89FyLSegMR4Kqr/0l
+	8Yco9ZKilOmql2sycV0fhh7fH4AMH/rPDzXVfTBU5FnfMTi03EY8cZ7tSC8x2jMtmBms
+	X6tQkbtSPcsO/+T8wXHNdPk0LrKPf2CJt1Sx969H4Jdhkxy0Y4fYR8pCdBY0BzY01y7s
+	vRT9aWG9xAiLuG+KUQC29XQM0f/3Mq/Rx8j3DJajw5wUlcO8LmwJGG9MOux+A+sQoWeQ
+	Pc0w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20130820;
-	h=x-gm-message-state:mime-version:from:date:message-id:subject:to;
-	bh=gIlW+dLqoSuiVQHfHlRn90WGLKurJgEv5PVjPhuIvQQ=;
-	b=CaWZOzWefYBmGG9XAi7FX+AHXhmVIGuyqgekioWqOJSWCqX96zMCHYqhZx9ylWQ5hy
-	1OKxexiwREsiiAqqBvnqhM9B2mXp2Yyi7/7rJ4l6vrdQp276rs/GENnu4CMc0FwK2yza
-	PxiAkQqT76n/cMbu1JOExhahIKIHgmrKcG15V8KNE+rPxXahKt0fpia1nWUMiQfUCkiF
-	KT8VJx4i+BDIAzh19yRRLH3J54b0+QrnrYQqyYm5O+OKoT5inNi45DTGw9rBlQj58uj6
-	/PYQjnT9nJxB5eKi9MEoi83qUDrvN9RpXdKHIgRgBWXurjiFud663zliha8YdP3lAEp+
-	6Lbg==
-X-Gm-Message-State: AE9vXwN2wfT2OwUWjXyXF8gmNJ3kPJkx5soZWEoF4t0eohdwpp703mE2z5BAMM5gqSh0tKFLwyjlOPDeHkD5eQ==
-X-Received: by 10.36.127.87 with SMTP id r84mr7998715itc.4.1474066418760; Fri,
-	16 Sep 2016 15:53:38 -0700 (PDT)
-MIME-Version: 1.0
-Received: by 10.36.31.202 with HTTP; Fri, 16 Sep 2016 15:53:38 -0700 (PDT)
-From: Mat Troi <mattroisang@gmail.com>
-Date: Fri, 16 Sep 2016 15:53:38 -0700
-Message-ID: <CAA0a8nVrmw3RUe7rMZZ44S9_BbrxJ1SDn9jUZ65QZ0xb+7GWAg@mail.gmail.com>
-Subject: How to use grub regex?
+	h=x-gm-message-state:subject:to:references:from:message-id:date
+	:user-agent:mime-version:in-reply-to:content-transfer-encoding;
+	bh=gyoqySx3efRee8nrDi+9Y1yTqODdaOJQmyKbuY7kTXA=;
+	b=Vc6TTK7FR9RERlJzpv7/zFQXBlj51mWHcZwFO/9TqJffHB3GllsGffX8Acp6hJOkbu
+	dFwUFX4G635Wz+vcElGqfnG95x3Ufhl2dcc9g+vxx+JAfOUYqOqUKMgNJIQfq3DL9b/s
+	Y8T5/zBhSa50zmgWa6wuMskBUj3W3gyOEyy0RPbFxVqLPkGxkfzsEzztJc9aiylHaIaC
+	J0f4nlMsAfi3PuJCpGDdvK6YLFUvATM2aCtGS+0krWK8Yg0Ii7LwqsiJNCMCn7BjWiaT
+	8IN2YqLWCJpKIBcN1wF5T0KI/Wf0fOoOqt2Wfs0Y3htlyCHNk0PL6yqoR05uhppLy08b
+	M8GA==
+X-Gm-Message-State: AE9vXwPOhf/I2fXBQdiy2gsazP/H51qU/3ZoCtZaIiJhoXCvZvx2MGn28fw25dmltOKfrQ==
+X-Received: by 10.25.213.14 with SMTP id m14mr7522234lfg.55.1474091278308;
+	Fri, 16 Sep 2016 22:47:58 -0700 (PDT)
+Received: from [192.168.1.44] (ppp109-252-90-102.pppoe.spdop.ru.
+	[109.252.90.102]) by smtp.gmail.com with ESMTPSA id
+	184sm2992232lfz.22.2016.09.16.22.47.57 for <grub-devel@gnu.org>
+	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Fri, 16 Sep 2016 22:47:57 -0700 (PDT)
+Subject: Re: How to use grub regex?
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary=001a1147c756440230053ca7d5e8
+References: <CAA0a8nVrmw3RUe7rMZZ44S9_BbrxJ1SDn9jUZ65QZ0xb+7GWAg@mail.gmail.com>
+From: Andrei Borzenkov <arvidjaar@gmail.com>
+Message-ID: <d2d3733c-b383-b362-c5bd-840d716b10bc@gmail.com>
+Date: Sat, 17 Sep 2016 08:47:56 +0300
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:45.0) Gecko/20100101
+	Thunderbird/45.2.0
+MIME-Version: 1.0
+In-Reply-To: <CAA0a8nVrmw3RUe7rMZZ44S9_BbrxJ1SDn9jUZ65QZ0xb+7GWAg@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2607:f8b0:4001:c0b::233
+	[fuzzy]
+X-Received-From: 209.85.215.43
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -57,41 +69,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 16 Sep 2016 22:53:41 -0000
+X-List-Received-Date: Sat, 17 Sep 2016 05:49:05 -0000
 
---001a1147c756440230053ca7d5e8
-Content-Type: text/plain; charset=UTF-8
+17.09.2016 01:53, Mat Troi пишет:
+> Hi,
+> 
+> I want to find out if a string contain certain word in grub.  I am thinking
+> about using grub regex.
+> 
+> Problem:
+> set string = (hd0,gpt1)/blah/blah
+> I want to find if cd is in string, how do I do that?
+> 
+> 
+> I tried "regex --set=foo 'cd' $string
+> echo $foo
+> 
+> There isn't anything in foo, so I guess my regex is not correct.
+> 
 
-Hi,
-
-I want to find out if a string contain certain word in grub.  I am thinking
-about using grub regex.
-
-Problem:
-set string = (hd0,gpt1)/blah/blah
-I want to find if cd is in string, how do I do that?
-
-
-I tried "regex --set=foo 'cd' $string
-echo $foo
-
-There isn't anything in foo, so I guess my regex is not correct.
-
-Thanks,
-MT
-
---001a1147c756440230053ca7d5e8
-Content-Type: text/html; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"ltr"><div><div>Hi,<br><br></div>I want to find out if a string =
-contain certain word in grub.=C2=A0 I am thinking about using grub regex.<b=
-r><br></div><div>Problem:<br></div><div>set string =3D (hd0,gpt1)/blah/blah=
-<br></div><div>I want to find if cd is in string, how do I do that?<br></di=
-v><div><br><br></div><div>I tried &quot;regex --set=3Dfoo &#39;cd&#39; $str=
-ing<br></div><div>echo $foo<br><br></div><div>There isn&#39;t anything in f=
-oo, so I guess my regex is not correct.<br><br></div><div>Thanks,<br></div>=
-<div>MT<br></div></div>
-
---001a1147c756440230053ca7d5e8--
+You search for 'cd' and there is no occurrence of 'cd' in string; why do
+you expect anything to be returned?
 
