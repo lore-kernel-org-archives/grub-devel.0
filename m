@@ -1,55 +1,39 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1bl9LU-0006rV-0n
-	for mharc-grub-devel@gnu.org; Sat, 17 Sep 2016 02:43:28 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:46992)
+	id 1blf2Z-0003dX-Ur
+	for mharc-grub-devel@gnu.org; Sun, 18 Sep 2016 12:34:03 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:39877)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <bruno.doutriaux@gmail.com>) id 1bl9LR-0006rO-CT
-	for grub-devel@gnu.org; Sat, 17 Sep 2016 02:43:26 -0400
+	(envelope-from <cjwatson@ubuntu.com>) id 1blf2W-0003dQ-Oa
+	for grub-devel@gnu.org; Sun, 18 Sep 2016 12:34:02 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <bruno.doutriaux@gmail.com>) id 1bl9LM-0000vQ-02
-	for grub-devel@gnu.org; Sat, 17 Sep 2016 02:43:24 -0400
-Received: from mail-wm0-f46.google.com ([74.125.82.46]:33167)
+	(envelope-from <cjwatson@ubuntu.com>) id 1blf2S-0003Kt-FO
+	for grub-devel@gnu.org; Sun, 18 Sep 2016 12:33:59 -0400
+Received: from auth.a.painless.aa.net.uk ([90.155.4.51]:35311)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <bruno.doutriaux@gmail.com>) id 1bl9LL-0000vE-OS
-	for grub-devel@gnu.org; Sat, 17 Sep 2016 02:43:19 -0400
-Received: by mail-wm0-f46.google.com with SMTP id b187so14664100wme.0
-	for <grub-devel@gnu.org>; Fri, 16 Sep 2016 23:43:19 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:in-reply-to:references:from:date:message-id:subject:to; 
-	bh=MlP3poKDJsedb6nt/e6LoFO2bfXYJNpnnUSvZi1Vb78=;
-	b=OKkPW8ZZvlNspvOBc55v4ScYfruEH/GIhrDRuDnXK6HwB+q1tQiu+iTPCOV4EX1TNw
-	xIuucgSU9suyKi+cbYouxKD9pE00dp+RAwQsbDAcjNMlKYNgev3tyYVwy1Rgm9gOs+JI
-	cGGNUYXIvkWZNqpCNb2bzNdiWt9xYI18xQPzlh1pNvbovPjPVXV6TCp32vxwkA1DrE5N
-	j9cwj+NI9vdjZ/rEmSCg4lUAANmqZz+NiJ9JvtdO8Dbq8D2d+mPpGdAGD2RHb5zLg/re
-	sPiTG4kB56vtKxpSZdHhxWWY7Gw58aeHmAn9ENu9JxueBx2RbFPQcCeDaBzxDkvEflqY
-	/Q5Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20130820;
-	h=x-gm-message-state:mime-version:in-reply-to:references:from:date
-	:message-id:subject:to;
-	bh=MlP3poKDJsedb6nt/e6LoFO2bfXYJNpnnUSvZi1Vb78=;
-	b=XZAbPUlo5zqxj5p7Mcgz1Co/RnNHx0xdQG4+2vnxaBZBbuX5WgUX62o+Lyb41fP08L
-	GnqsnwbRW3qNQZJf6Ch7HFk4+kM5UKdpvpzG3VOY/zuwisdDdvHp6OwY7b7JQ2akkN+G
-	+0hkh3lQQlKR6Haw9JU8QP9lyuBD1j9Qelndnk25A8E4CPjw5eDx3R7Uk6XZNjp2FKNk
-	DxkpTHoGCm0QQRAcYdtVCtJ7FgqKuBiVsKfy/CLgZ2X6r7oSbIzVs5zWEKB8UprFMEtR
-	3s8PK9YI5t94x28ZAb6S7X+zAvOJFbnJsjR+2YIuTWVRTxReNxGuAhYdtVGJT3M0jlUL
-	ZzsQ==
-X-Gm-Message-State: AE9vXwNnVLbPbbpBxDxpjTB/T6ZtCsu9KBVuGbio8atUu3KjanQb15bzOZpJSfCjnszklzF5JgjNxyeU28zYWA==
-X-Received: by 10.194.201.230 with SMTP id kd6mr15286413wjc.167.1474094538538; 
-	Fri, 16 Sep 2016 23:42:18 -0700 (PDT)
+	(envelope-from <cjwatson@ubuntu.com>) id 1blf2S-0003Jw-5L
+	for grub-devel@gnu.org; Sun, 18 Sep 2016 12:33:56 -0400
+Received: from
+	3.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.4.1.b.e.2.f.f.b.0.b.8.0.1.0.0.2.ip6.arpa
+	([2001:8b0:bff2:eb14::3] helo=riva.pelham.vpn.ucam.org)
+	by a.painless.aa.net.uk with esmtps (TLSv1:AES128-SHA:128)
+	(Exim 4.77) (envelope-from <cjwatson@ubuntu.com>) id 1blf2R-0002l1-0m
+	for grub-devel@gnu.org; Sun, 18 Sep 2016 17:33:55 +0100
+Received: from ns1.pelham.vpn.ucam.org ([172.20.153.2] helo=riva.ucam.org)
+	by riva.pelham.vpn.ucam.org with esmtps
+	(TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128) (Exim 4.84_2)
+	(envelope-from <cjwatson@ubuntu.com>) id 1blf2M-0003CB-Kw
+	for grub-devel@gnu.org; Sun, 18 Sep 2016 17:33:50 +0100
+Date: Sun, 18 Sep 2016 17:33:49 +0100
+From: Colin Watson <cjwatson@ubuntu.com>
+To: grub-devel@gnu.org
+Subject: [PATCH] syslinux_test: Fix out-of-tree build handling
+Message-ID: <20160918163349.GA7218@riva.ucam.org>
 MIME-Version: 1.0
-Received: by 10.28.144.75 with HTTP; Fri, 16 Sep 2016 23:42:17 -0700 (PDT)
-In-Reply-To: <CAA0a8nVrmw3RUe7rMZZ44S9_BbrxJ1SDn9jUZ65QZ0xb+7GWAg@mail.gmail.com>
-References: <CAA0a8nVrmw3RUe7rMZZ44S9_BbrxJ1SDn9jUZ65QZ0xb+7GWAg@mail.gmail.com>
-From: Bruno Doutriaux - ABCD Informatique <bruno.doutriaux@gmail.com>
-Date: Sat, 17 Sep 2016 08:42:17 +0200
-Message-ID: <CAA1V=fF+Fhc7FSNFqBvSmjA9bmFD8P0pJvX-1ryQ5DJapD6w0w@mail.gmail.com>
-Subject: Re: How to use grub regex?
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary=047d7b87371c55c52f053cae6113
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-	[fuzzy]
-X-Received-From: 74.125.82.46
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/1.5.23 (2014-03-12)
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6.x
+X-Received-From: 90.155.4.51
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -61,86 +45,171 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 17 Sep 2016 06:43:26 -0000
+X-List-Received-Date: Sun, 18 Sep 2016 16:34:02 -0000
 
---047d7b87371c55c52f053cae6113
-Content-Type: text/plain; charset=UTF-8
+When doing out-of-tree builds, abs_top_srcdir may well contain ".."
+segments, and grub-syslinux2cfg canonicalises its --root argument.  As a
+result, the expansion of @abs_top_srcdir@ may not match what
+grub-syslinux2cfg produces.
 
-Hello,
+It's somewhat difficult to portably canonicalize a path in shell, and
+autoconf/automake don't offer any support for this.  But there's a much
+simpler option: copy the test data to a temporary directory and make
+substitutions in the expected output file based on that.
+---
+ Makefile.am                            |  6 ------
+ tests/syslinux/ubuntu10.04_grub.cfg.in | 30 +++++++++++++++---------------
+ tests/syslinux_test.in                 | 14 ++++++++++----
+ 3 files changed, 25 insertions(+), 25 deletions(-)
 
-what kind of behaviour do you search for in grub ? changing of directory or
-what ?
-
-Cordialement,
------------------------------
-Bruno DOUTRIAUX
-03 27 40 22 66
-06 58 60 39 53
-
-<http://depannages-informatique.herobo.com>
-
-2016-09-17 0:53 GMT+02:00 Mat Troi <mattroisang@gmail.com>:
-
-> Hi,
->
-> I want to find out if a string contain certain word in grub.  I am
-> thinking about using grub regex.
->
-> Problem:
-> set string = (hd0,gpt1)/blah/blah
-> I want to find if cd is in string, how do I do that?
->
->
-> I tried "regex --set=foo 'cd' $string
-> echo $foo
->
-> There isn't anything in foo, so I guess my regex is not correct.
->
-> Thanks,
-> MT
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->
->
-
---047d7b87371c55c52f053cae6113
-Content-Type: text/html; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"ltr"><div>Hello,<br><br></div>what kind of behaviour do you sea=
-rch for in grub ? changing of directory or what ?<br></div><div class=3D"gm=
-ail_extra"><br clear=3D"all"><div><div class=3D"gmail_signature" data-smart=
-mail=3D"gmail_signature"><div dir=3D"ltr"><div><div dir=3D"ltr"><div><div d=
-ir=3D"ltr"><div><div dir=3D"ltr"><div><div dir=3D"ltr"><div><div dir=3D"ltr=
-"><div><div dir=3D"ltr"><div><div dir=3D"ltr"><div><div><div><div dir=3D"lt=
-r"><div><div dir=3D"ltr">Cordialement,<br>-----------------------------<br>=
-Bruno DOUTRIAUX<br>03 27 40 22 66<br>06 58 60 39 53<br><br></div></div></di=
-v></div></div>
-<a href=3D"http://depannages-informatique.herobo.com" target=3D"_blank"></a=
-></div></div></div></div></div></div></div></div></div></div></div></div></=
-div></div></div></div></div></div>
-<br><div class=3D"gmail_quote">2016-09-17 0:53 GMT+02:00 Mat Troi <span dir=
-=3D"ltr">&lt;<a href=3D"mailto:mattroisang@gmail.com" target=3D"_blank">mat=
-troisang@gmail.com</a>&gt;</span>:<br><blockquote class=3D"gmail_quote" sty=
-le=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex"><div d=
-ir=3D"ltr"><div><div>Hi,<br><br></div>I want to find out if a string contai=
-n certain word in grub.=C2=A0 I am thinking about using grub regex.<br><br>=
-</div><div>Problem:<br></div><div>set string =3D (hd0,gpt1)/blah/blah<br></=
-div><div>I want to find if cd is in string, how do I do that?<br></div><div=
-><br><br></div><div>I tried &quot;regex --set=3Dfoo &#39;cd&#39; $string<br=
-></div><div>echo $foo<br><br></div><div>There isn&#39;t anything in foo, so=
- I guess my regex is not correct.<br><br></div><div>Thanks,<br></div><div>M=
-T<br></div></div>
-<br>______________________________<wbr>_________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br>
-<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
-rrer" target=3D"_blank">https://lists.gnu.org/mailman/<wbr>listinfo/grub-de=
-vel</a><br>
-<br></blockquote></div><br></div>
-
---047d7b87371c55c52f053cae6113--
+diff --git a/Makefile.am b/Makefile.am
+index 00a9663..bc90303 100644
+--- a/Makefile.am
++++ b/Makefile.am
+@@ -460,9 +460,3 @@ ChangeLog: FORCE
+ 	fi
+ 
+ EXTRA_DIST += ChangeLog ChangeLog-2015
+-
+-syslinux_test: $(top_builddir)/config.status tests/syslinux/ubuntu10.04_grub.cfg
+-
+-tests/syslinux/ubuntu10.04_grub.cfg: $(top_builddir)/config.status tests/syslinux/ubuntu10.04_grub.cfg.in
+-	(for x in tests/syslinux/ubuntu10.04_grub.cfg.in ; do cat $(srcdir)/"$$x"; done) | $(top_builddir)/config.status --file=$@:-
+-CLEANFILES += tests/syslinux/ubuntu10.04_grub.cfg
+diff --git a/tests/syslinux/ubuntu10.04_grub.cfg.in b/tests/syslinux/ubuntu10.04_grub.cfg.in
+index 846e4ac..f285afb 100644
+--- a/tests/syslinux/ubuntu10.04_grub.cfg.in
++++ b/tests/syslinux/ubuntu10.04_grub.cfg.in
+@@ -1,4 +1,4 @@
+-  background_image '@abs_top_srcdir@/tests/syslinux/ubuntu10.04/isolinux'/'splash.png'
++  background_image '@dir@/ubuntu10.04/isolinux'/'splash.png'
+ # D-I config version 2.0
+   # UNSUPPORTED command 'menu hshift 13'
+   # UNSUPPORTED command 'menu width 49'
+@@ -41,7 +41,7 @@ menuentry 'Test memory' --hotkey 'm' --id 'memtest' {
+   linux$linux_suffix '/'/'/install/mt86plus' 
+ }
+ menuentry 'Boot from first hard disk' --hotkey 'b' --id 'hd' {
+-# File (host)/@abs_top_srcdir@/tests/syslinux/ubuntu10.04/isolinux/gtk.cfg not found
++# File (host)/@dir@/ubuntu10.04/isolinux/gtk.cfg not found
+   # UNSUPPORTED command 'menu begin advanced'
+   # UNSUPPORTED command 'menu title Advanced options'
+   # UNSUPPORTED command 'menu color title	* #FFFFFFFF *'
+@@ -63,15 +63,15 @@ menuentry 'Boot from first hard disk' --hotkey 'b' --id 'hd' {
+ }
+ menuentry 'Back..' --hotkey 'b' --id 'mainmenu' {
+   # UNSUPPORTED command 'menu exit'
+-# File (host)/@abs_top_srcdir@/tests/syslinux/ubuntu10.04/isolinux/adgtk.cfg not found
++# File (host)/@dir@/ubuntu10.04/isolinux/adgtk.cfg not found
+   # UNSUPPORTED command 'menu end'
+   # UNSUPPORTED entry type 0
+ true;
+ }
+ menuentry 'Help' --hotkey 'h' --id 'help' {
+   # UNSUPPORTED command 'ui gfxboot bootlogo'
+-#'@abs_top_srcdir@/tests/syslinux/ubuntu10.04/isolinux'/'prompt.cfg' (host)@abs_top_srcdir@/tests/syslinux/ubuntu10.04/isolinux/prompt.cfg:
+-  background_image '@abs_top_srcdir@/tests/syslinux/ubuntu10.04/isolinux/'/'splash.png'
++#'@dir@/ubuntu10.04/isolinux'/'prompt.cfg' (host)@dir@/ubuntu10.04/isolinux/prompt.cfg:
++  background_image '@dir@/ubuntu10.04/isolinux/'/'splash.png'
+   # UNSUPPORTED command 'display f1.txt'
+   # UNSUPPORTED command 'menu hshift 13'
+   # UNSUPPORTED command 'menu width 49'
+@@ -114,7 +114,7 @@ menuentry 'Test memory' --hotkey 'm' --id 'memtest' {
+   linux$linux_suffix '/'/'/install/mt86plus' 
+ }
+ menuentry 'Boot from first hard disk' --hotkey 'b' --id 'hd' {
+-# File (host)/@abs_top_srcdir@/tests/syslinux/ubuntu10.04/isolinux//gtk.cfg not found
++# File (host)/@dir@/ubuntu10.04/isolinux//gtk.cfg not found
+   # UNSUPPORTED command 'menu begin advanced'
+   # UNSUPPORTED command 'menu title Advanced options'
+   # UNSUPPORTED command 'menu color title	* #FFFFFFFF *'
+@@ -136,14 +136,14 @@ menuentry 'Boot from first hard disk' --hotkey 'b' --id 'hd' {
+ }
+ menuentry 'Back..' --hotkey 'b' --id 'mainmenu' {
+   # UNSUPPORTED command 'menu exit'
+-# File (host)/@abs_top_srcdir@/tests/syslinux/ubuntu10.04/isolinux//adgtk.cfg not found
++# File (host)/@dir@/ubuntu10.04/isolinux//adgtk.cfg not found
+   # UNSUPPORTED command 'menu end'
+   # UNSUPPORTED entry type 0
+ true;
+ }
+ menuentry 'Help' --hotkey 'h' --id 'help' {
+-#'@abs_top_srcdir@/tests/syslinux/ubuntu10.04/isolinux/'/'prompt.cfg' (host)@abs_top_srcdir@/tests/syslinux/ubuntu10.04/isolinux/prompt.cfg:
+-  syslinux_configfile -r '/'/'/' -c '@abs_top_srcdir@/tests/syslinux/ubuntu10.04/isolinux/'/'' '@abs_top_srcdir@/tests/syslinux/ubuntu10.04/isolinux/'/'prompt.cfg'
++#'@dir@/ubuntu10.04/isolinux/'/'prompt.cfg' (host)@dir@/ubuntu10.04/isolinux/prompt.cfg:
++  syslinux_configfile -r '/'/'/' -c '@dir@/ubuntu10.04/isolinux/'/'' '@dir@/ubuntu10.04/isolinux/'/'prompt.cfg'
+ }
+ menuentry 'menu' --id 'menu' {
+   # UNSUPPORTED command 'f1 f1.txt'
+@@ -156,8 +156,8 @@ menuentry 'menu' --id 'menu' {
+   # UNSUPPORTED command 'f8 f8.txt'
+   # UNSUPPORTED command 'f9 f9.txt'
+   # UNSUPPORTED command 'f0 f10.txt'
+-#'@abs_top_srcdir@/tests/syslinux/ubuntu10.04/isolinux/'/'isolinux.cfg' (host)@abs_top_srcdir@/tests/syslinux/ubuntu10.04/isolinux/isolinux.cfg:
+-  background_image '@abs_top_srcdir@/tests/syslinux/ubuntu10.04/isolinux//'/'splash.png'
++#'@dir@/ubuntu10.04/isolinux/'/'isolinux.cfg' (host)@dir@/ubuntu10.04/isolinux/isolinux.cfg:
++  background_image '@dir@/ubuntu10.04/isolinux//'/'splash.png'
+ # D-I config version 2.0
+   # UNSUPPORTED command 'menu hshift 13'
+   # UNSUPPORTED command 'menu width 49'
+@@ -200,7 +200,7 @@ menuentry 'Test memory' --hotkey 'm' --id 'memtest' {
+   linux$linux_suffix '/'/'/install/mt86plus' 
+ }
+ menuentry 'Boot from first hard disk' --hotkey 'b' --id 'hd' {
+-# File (host)/@abs_top_srcdir@/tests/syslinux/ubuntu10.04/isolinux///gtk.cfg not found
++# File (host)/@dir@/ubuntu10.04/isolinux///gtk.cfg not found
+   # UNSUPPORTED command 'menu begin advanced'
+   # UNSUPPORTED command 'menu title Advanced options'
+   # UNSUPPORTED command 'menu color title	* #FFFFFFFF *'
+@@ -222,15 +222,15 @@ menuentry 'Boot from first hard disk' --hotkey 'b' --id 'hd' {
+ }
+ menuentry 'Back..' --hotkey 'b' --id 'mainmenu' {
+   # UNSUPPORTED command 'menu exit'
+-# File (host)/@abs_top_srcdir@/tests/syslinux/ubuntu10.04/isolinux///adgtk.cfg not found
++# File (host)/@dir@/ubuntu10.04/isolinux///adgtk.cfg not found
+   # UNSUPPORTED command 'menu end'
+   # UNSUPPORTED entry type 0
+ true;
+ }
+ menuentry 'Help' --hotkey 'h' --id 'help' {
+   # UNSUPPORTED command 'ui gfxboot bootlogo'
+-#'@abs_top_srcdir@/tests/syslinux/ubuntu10.04/isolinux//'/'prompt.cfg' (host)@abs_top_srcdir@/tests/syslinux/ubuntu10.04/isolinux/prompt.cfg:
+-  syslinux_configfile -r '/'/'/' -c '@abs_top_srcdir@/tests/syslinux/ubuntu10.04/isolinux//'/'' '@abs_top_srcdir@/tests/syslinux/ubuntu10.04/isolinux//'/'prompt.cfg'
++#'@dir@/ubuntu10.04/isolinux//'/'prompt.cfg' (host)@dir@/ubuntu10.04/isolinux/prompt.cfg:
++  syslinux_configfile -r '/'/'/' -c '@dir@/ubuntu10.04/isolinux//'/'' '@dir@/ubuntu10.04/isolinux//'/'prompt.cfg'
+ }
+ }
+ }
+diff --git a/tests/syslinux_test.in b/tests/syslinux_test.in
+index fc4edd8..4ba94c5 100644
+--- a/tests/syslinux_test.in
++++ b/tests/syslinux_test.in
+@@ -2,15 +2,21 @@
+ 
+ set -e
+ 
++tdir="`mktemp -d "${TMPDIR:-/tmp}/tmp.XXXXXXXXXX"`" || exit 1
+ outfile="`mktemp "${TMPDIR:-/tmp}/tmp.XXXXXXXXXX"`" || exit 1
+ 
+-"@builddir@/grub-syslinux2cfg" -r "@abs_top_srcdir@/tests/syslinux/ubuntu10.04" "@abs_top_srcdir@/tests/syslinux/ubuntu10.04/isolinux/isolinux.cfg" -o "$outfile"
++cp -a "@top_srcdir@/tests/syslinux/ubuntu10.04" "$tdir/ubuntu10.04"
+ 
+-echo "$outfile"
++"@builddir@/grub-syslinux2cfg" -r "$tdir/ubuntu10.04" "$tdir/ubuntu10.04/isolinux/isolinux.cfg" -o "$tdir/observed.cfg"
+ 
+-if ! diff -u "$outfile" "@builddir@/tests/syslinux/ubuntu10.04_grub.cfg"; then
++echo "$tdir/observed.cfg"
++
++sed -e "s,@dir@,$tdir,g" "@top_srcdir@/tests/syslinux/ubuntu10.04_grub.cfg.in" >"$tdir/expected.cfg"
++if ! diff -u "$tdir/observed.cfg" "$tdir/expected.cfg"; then
+   echo "Mismatch in ubuntu10.04"
+-  exit 1;
++  rm -rf "$tdir"
++  exit 1
+ fi
+ 
++rm -rf "$tdir"
+ exit 0
+-- 
+2.7.4
 
