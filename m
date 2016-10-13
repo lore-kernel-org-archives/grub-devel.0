@@ -1,79 +1,65 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1buRYa-0002WZ-Ue
-	for mharc-grub-devel@gnu.org; Wed, 12 Oct 2016 17:59:24 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:46203)
+	id 1buWcA-0006xU-AK
+	for mharc-grub-devel@gnu.org; Wed, 12 Oct 2016 23:23:26 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:46236)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <bhupesh.sharma@nxp.com>) id 1buRYY-0002WE-4H
-	for grub-devel@gnu.org; Wed, 12 Oct 2016 17:59:23 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1buWc8-0006xO-NZ
+	for grub-devel@gnu.org; Wed, 12 Oct 2016 23:23:25 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <bhupesh.sharma@nxp.com>) id 1buRYU-0006Dr-1C
-	for grub-devel@gnu.org; Wed, 12 Oct 2016 17:59:21 -0400
-Received: from mail-db5eur01on0089.outbound.protection.outlook.com
-	([104.47.2.89]:45839
-	helo=EUR01-DB5-obe.outbound.protection.outlook.com)
+	(envelope-from <arvidjaar@gmail.com>) id 1buWc4-0007HI-G7
+	for grub-devel@gnu.org; Wed, 12 Oct 2016 23:23:23 -0400
+Received: from mail-lf0-x243.google.com ([2a00:1450:4010:c07::243]:33355)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <bhupesh.sharma@nxp.com>) id 1buRYT-0006DV-GQ
-	for grub-devel@gnu.org; Wed, 12 Oct 2016 17:59:17 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1; 
-	h=From:Date:Subject:Message-ID:Content-Type:MIME-Version;
-	bh=8X+aXuA5gqQqw80ODRGwNjZVKaCRxzF1iWQhIuWv/Mc=;
-	b=hsxgP4s+Ua/9rD7chdHO3zToWWNoG2NyxLghPPQV8Kz4GiABo9XuOoQOTfmQyhCUqVHtHWDIR4UWAzGWeZXDlhTx0BjBobUTmilsLuiN+evUC+lr9rQNScDwu9zIpKEve/waPJeX+CoP4zmbPT9hXbQC45g3X5IAfiMRdzC2HiI=
-Received: from AM4PR0401MB2289.eurprd04.prod.outlook.com (10.165.45.12) by
-	VI1PR04MB2173.eurprd04.prod.outlook.com (10.166.43.147) with Microsoft
-	SMTP Server (version=TLS1_2,
-	cipher=TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA384_P384) id
-	15.1.659.8; Wed, 12 Oct 2016 11:25:58 +0000
-Received: from AM4PR0401MB2289.eurprd04.prod.outlook.com ([10.165.45.12]) by
-	AM4PR0401MB2289.eurprd04.prod.outlook.com ([10.165.45.12]) with mapi id
-	15.01.0659.020; Wed, 12 Oct 2016 11:25:59 +0000
-From: Bhupesh Sharma <bhupesh.sharma@nxp.com>
-To: "grub-devel@gnu.org" <grub-devel@gnu.org>
-CC: Sakar Arora <sakar.arora@nxp.com>, Sakar Arora <sakar.arora@nxp.com>
-Subject: RE: [PATCH] net/ip: Fix limit_time calculation in freeing old
+	(envelope-from <arvidjaar@gmail.com>) id 1buWc4-0007Fj-8E
+	for grub-devel@gnu.org; Wed, 12 Oct 2016 23:23:20 -0400
+Received: by mail-lf0-x243.google.com with SMTP id l131so7422582lfl.0
+	for <grub-devel@gnu.org>; Wed, 12 Oct 2016 20:23:17 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=subject:to:references:cc:from:message-id:date:user-agent
+	:mime-version:in-reply-to:content-transfer-encoding;
+	bh=rcrDVUnPspoxsKpN6OzKIPPeVpVUjhO4x+4BUMHLr/8=;
+	b=eqeFxRRqlpu37LvFpSgsxBdZuYLM/ag2IoCyCR+SCISMionk+Y3mlO/qIVONyuJNsZ
+	fR5QOC/zeos2AnJIm62Kur13/GU0UTp/uOOB4Dn7+XcOraOCnnYqXkXgcf3UNEM12BX7
+	WCtxiijVM7EMTNdzkWnHJxfzfOJnyKufkGlrHwdvWE1JLVqy87BFEUvID93VPCjJkJL1
+	eN167zCv78DRMCt6DUjVRwVf7XcVJu4itDfzD2A18u2okjokQmaWh24JTPOB3KyVGG9L
+	HFf6Lhun5Pbc6vq63YKzUlWfuZlqIayd18fUWzeU9nPThhjm3UqvHn2d0byB+DjIlm5q
+	DY8A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20130820;
+	h=x-gm-message-state:subject:to:references:cc:from:message-id:date
+	:user-agent:mime-version:in-reply-to:content-transfer-encoding;
+	bh=rcrDVUnPspoxsKpN6OzKIPPeVpVUjhO4x+4BUMHLr/8=;
+	b=g1zr7ib8U/y14hPUaQtMrAwVXeibSoyQm162W8vz+lxdSs9PpgX8w1KxPJBmLBF/Le
+	VbSNA1xdhZXrOr79dZe8+KENLCCpLFPMNogg/lFwEYrD4sv2BbAC+F4QggsJ4rHOQBrm
+	PsMBoDnrZknxv/BtG9NKpJupOg03rnqFQC9ANuWoIJ5qhV8SJyi7pf877JYWZQcowDpd
+	Z7zMi/DZB+0ONkV5Rt6oNBjP1+eK2BjhHLHwmFC6qHmNnlRMwCsCzIhy/LSbxxo9fEWJ
+	g3tRf3aYW+yDYHbU8dt1FTN2/joBUzGDp4p4St32l+pL9Cr/zyTQ9LgatcSSZi37IpBx
+	UQmg==
+X-Gm-Message-State: AA6/9RnCdb3WuVn9x6GPd8ykOxBmUK/t1CuYA3+0kV0PMzGhiwSUXPCJ+HXL3pUc3pf4og==
+X-Received: by 10.25.155.211 with SMTP id d202mr5479673lfe.129.1476328996930; 
+	Wed, 12 Oct 2016 20:23:16 -0700 (PDT)
+Received: from [192.168.1.44] (ppp109-252-90-102.pppoe.spdop.ru.
+	[109.252.90.102]) by smtp.gmail.com with ESMTPSA id
+	h73sm2970487lji.28.2016.10.12.20.23.15
+	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Wed, 12 Oct 2016 20:23:16 -0700 (PDT)
+Subject: Re: [PATCH] net/ip: Fix limit_time calculation in freeing old
 	fragments
-Thread-Topic: [PATCH] net/ip: Fix limit_time calculation in freeing old
-	fragments
-Thread-Index: AQHSGKIq1/5B5qG490uM1CEY9Dd+baCkxVPQ
-Date: Wed, 12 Oct 2016 11:25:58 +0000
-Message-ID: <AM4PR0401MB22898304E7CCE355C3D7B51D88DD0@AM4PR0401MB2289.eurprd04.prod.outlook.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
 References: <1474989937-25559-1-git-send-email-sakar.arora@nxp.com>
-In-Reply-To: <1474989937-25559-1-git-send-email-sakar.arora@nxp.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-authentication-results: spf=none (sender IP is )
-	smtp.mailfrom=bhupesh.sharma@nxp.com; 
-x-originating-ip: [192.88.169.1]
-x-ms-office365-filtering-correlation-id: fdd03322-59d3-4710-e1ac-08d3f2928a66
-x-microsoft-exchange-diagnostics: 1; VI1PR04MB2173;
-	7:IwZYNk2Fm+SzL0iSedg8sVh078aqWn0VtENRCSYBfPxoTOa5VeEIzSZlPQHSDgyw6sa/Zy33+buDua7RH+3X7H2uK5esT874QLNMrXy4roSNyy4tpVgfZ4Lg7BSrxBltPyvYOYTJQVG0EbIymnqYYc7Asmw6GLquZKNyuJDgpt5eZhq3y37ehdW5yEZo6I1N4xPR0kKdHMNaCZJLkOJQpS7DZgDW25+IE5TJZUZLBFoG5byG4KyB/K5GP4rkr5eHjSLruPBjOkqcmaJdCno+shX6Dny7+Owk9JxkBd+eCIS9HLExDAlAyuKqbYPHMzknYyCwNm3ZgKZC7siNl8uPKe4QJ9QuEOFUSgb0E5ztaJ8=
-x-microsoft-antispam: UriScan:;BCL:0;PCL:0;RULEID:;SRVR:VI1PR04MB2173;
-x-microsoft-antispam-prvs: <VI1PR04MB21738F8465DFEF3FBC0EAA8688DD0@VI1PR04MB2173.eurprd04.prod.outlook.com>
-x-exchange-antispam-report-test: UriScan:(22074186197030)(185117386973197);
-x-exchange-antispam-report-cfa-test: BCL:0; PCL:0;
-	RULEID:(6040176)(601004)(2401047)(8121501046)(5005006)(3002001)(10201501046)(6055026);
-	SRVR:VI1PR04MB2173; BCL:0; PCL:0; RULEID:; SRVR:VI1PR04MB2173; 
-x-forefront-prvs: 0093C80C01
-x-forefront-antispam-report: SFV:NSPM;
-	SFS:(10009020)(6009001)(7916002)(199003)(189002)(13464003)(377454003)(105586002)(8676002)(76576001)(3280700002)(87936001)(74316002)(81166006)(106116001)(2900100001)(3660700001)(106356001)(19580405001)(2351001)(7696004)(5002640100001)(2501003)(7846002)(19580395003)(33656002)(305945005)(6916009)(6116002)(102836003)(2950100002)(189998001)(68736007)(9686002)(3846002)(122556002)(2906002)(586003)(110136003)(5640700001)(86362001)(5660300001)(101416001)(81156014)(7736002)(450100001)(66066001)(97736004)(77096005)(92566002)(8936002)(4326007)(54356999)(76176999)(50986999)(10400500002);
-	DIR:OUT; SFP:1101; SCL:1; SRVR:VI1PR04MB2173;
-	H:AM4PR0401MB2289.eurprd04.prod.outlook.com; FPR:; SPF:None;
-	PTR:InfoNoRecords; A:1; MX:1; LANG:en; 
-received-spf: None (protection.outlook.com: nxp.com does not designate
-	permitted sender hosts)
-spamdiagnosticoutput: 1:99
-spamdiagnosticmetadata: NSPM
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+	<AM4PR0401MB22898304E7CCE355C3D7B51D88DD0@AM4PR0401MB2289.eurprd04.prod.outlook.com>
+Cc: Sakar Arora <sakar.arora@nxp.com>
+From: Andrei Borzenkov <arvidjaar@gmail.com>
+Message-ID: <3c66dda6-e9b1-993f-95b5-f7aac995a075@gmail.com>
+Date: Thu, 13 Oct 2016 06:23:15 +0300
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:45.0) Gecko/20100101
+	Thunderbird/45.3.0
 MIME-Version: 1.0
-X-OriginatorOrg: nxp.com
-X-MS-Exchange-CrossTenant-originalarrivaltime: 12 Oct 2016 11:25:58.8165 (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI1PR04MB2173
-X-detected-operating-system: by eggs.gnu.org: Windows 7 or 8 [fuzzy]
-X-Received-From: 104.47.2.89
+In-Reply-To: <AM4PR0401MB22898304E7CCE355C3D7B51D88DD0@AM4PR0401MB2289.eurprd04.prod.outlook.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 2a00:1450:4010:c07::243
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -85,52 +71,64 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 12 Oct 2016 21:59:23 -0000
+X-List-Received-Date: Thu, 13 Oct 2016 03:23:25 -0000
 
-Hi Grub maintainers,
+12.10.2016 14:25, Bhupesh Sharma пишет:
+> Hi Grub maintainers,
+> 
+> Ping.
+> 
+>> -----Original Message-----
+>> From: Sakar Arora [mailto:sakar.arora@nxp.com]
+>> Sent: Tuesday, September 27, 2016 8:56 PM
+>> To: grub-devel@gnu.org
+>> Cc: Bhupesh Sharma <bhupesh.sharma@nxp.com>; Sakar Arora
+>> <sakar.arora@nxp.com>
+>> Subject: [PATCH] net/ip: Fix limit_time calculation in freeing old
+>> fragments
+>>
 
-Ping.
+This message apparently was never delivered to list. Could you please
+resend patch so it can be applied (e.g. as attachment)? Thank you.
 
-> -----Original Message-----
-> From: Sakar Arora [mailto:sakar.arora@nxp.com]
-> Sent: Tuesday, September 27, 2016 8:56 PM
-> To: grub-devel@gnu.org
-> Cc: Bhupesh Sharma <bhupesh.sharma@nxp.com>; Sakar Arora
-> <sakar.arora@nxp.com>
-> Subject: [PATCH] net/ip: Fix limit_time calculation in freeing old
-> fragments
->=20
-> From: Sakar Arora <Sakar.Arora@nxp.com>
->=20
-> limit_time underflows when current time is less than 90000ms.
-> This causes packet fragments received during this time, i.e., till
-> 90000ms pass since timer init, to be rejected.
->=20
-> Hence, set it to 0 if its less than 90000.
->=20
-> Signed-off-by: Sakar Arora <Sakar.Arora@nxp.com>
-> ---
->  grub-core/net/ip.c | 4 +++-
->  1 file changed, 3 insertions(+), 1 deletion(-)
->=20
-> diff --git a/grub-core/net/ip.c b/grub-core/net/ip.c index
-> 8c56baa..4dae207 100644
-> --- a/grub-core/net/ip.c
-> +++ b/grub-core/net/ip.c
-> @@ -363,7 +363,9 @@ static void
->  free_old_fragments (void)
->  {
->    struct reassemble *rsm, **prev;
-> -  grub_uint64_t limit_time =3D grub_get_time_ms () - 90000;
-> +  grub_uint64_t limit_time =3D grub_get_time_ms ();
-> +
-> +  limit_time =3D (limit_time > 90000)?limit_time - 90000:0;
->=20
->    for (prev =3D &reassembles, rsm =3D *prev; rsm; rsm =3D *prev)
->      if (rsm->last_time < limit_time)
-> --
-> 1.9.1
+>> From: Sakar Arora <Sakar.Arora@nxp.com>
+>>
+>> limit_time underflows when current time is less than 90000ms.
+>> This causes packet fragments received during this time, i.e., till
+>> 90000ms pass since timer init, to be rejected.
+>>
+>> Hence, set it to 0 if its less than 90000.
+>>
+>> Signed-off-by: Sakar Arora <Sakar.Arora@nxp.com>
+>> ---
+>>  grub-core/net/ip.c | 4 +++-
+>>  1 file changed, 3 insertions(+), 1 deletion(-)
+>>
+>> diff --git a/grub-core/net/ip.c b/grub-core/net/ip.c index
+>> 8c56baa..4dae207 100644
+>> --- a/grub-core/net/ip.c
+>> +++ b/grub-core/net/ip.c
+>> @@ -363,7 +363,9 @@ static void
+>>  free_old_fragments (void)
+>>  {
+>>    struct reassemble *rsm, **prev;
+>> -  grub_uint64_t limit_time = grub_get_time_ms () - 90000;
+>> +  grub_uint64_t limit_time = grub_get_time_ms ();
+>> +
+>> +  limit_time = (limit_time > 90000)?limit_time - 90000:0;
+>>
+>>    for (prev = &reassembles, rsm = *prev; rsm; rsm = *prev)
+>>      if (rsm->last_time < limit_time)
+>> --
+>> 1.9.1
+> 
+> Regards,
+> Bhupesh
+> 
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+> 
 
-Regards,
-Bhupesh
 
