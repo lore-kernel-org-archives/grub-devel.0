@@ -1,42 +1,66 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1bwGSk-0003xX-04
-	for mharc-grub-devel@gnu.org; Mon, 17 Oct 2016 18:32:54 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:57934)
+	id 1bwYB2-0004w5-C1
+	for mharc-grub-devel@gnu.org; Tue, 18 Oct 2016 13:27:48 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:40320)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <cjwatson@ubuntu.com>) id 1bwGSi-0003xO-0d
-	for grub-devel@gnu.org; Mon, 17 Oct 2016 18:32:53 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1bwYAz-0004su-L9
+	for grub-devel@gnu.org; Tue, 18 Oct 2016 13:27:46 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <cjwatson@ubuntu.com>) id 1bwGSe-0002pX-0n
-	for grub-devel@gnu.org; Mon, 17 Oct 2016 18:32:51 -0400
-Received: from b.painless.aa.net.uk ([81.187.30.52]:35646)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <cjwatson@ubuntu.com>) id 1bwGSd-0002oF-RI
-	for grub-devel@gnu.org; Mon, 17 Oct 2016 18:32:47 -0400
-Received: from
-	3.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.4.1.b.e.2.f.f.b.0.b.8.0.1.0.0.2.ip6.arpa
-	([2001:8b0:bff2:eb14::3] helo=riva.pelham.vpn.ucam.org)
-	by b.painless.aa.net.uk with esmtps (TLSv1:AES128-SHA:128)
-	(Exim 4.77) (envelope-from <cjwatson@ubuntu.com>) id 1bwGSb-0002zG-5o
-	for grub-devel@gnu.org; Mon, 17 Oct 2016 23:32:47 +0100
-Received: from ns1.pelham.vpn.ucam.org ([172.20.153.2] helo=riva.ucam.org)
-	by riva.pelham.vpn.ucam.org with esmtps
-	(TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128) (Exim 4.84_2)
-	(envelope-from <cjwatson@ubuntu.com>) id 1bwGSX-0001OG-UD
-	for grub-devel@gnu.org; Mon, 17 Oct 2016 23:32:42 +0100
-Date: Mon, 17 Oct 2016 23:32:40 +0100
-From: Colin Watson <cjwatson@ubuntu.com>
-To: grub-devel@gnu.org
-Subject: Re: "Illegal Instruction" error in grub_script_comments
-Message-ID: <20161017223240.GA13916@riva.ucam.org>
-References: <CAP8WD_YrGj255VMrU=x_hQwJQ2H67cPAJKOKQfcaCreSjrLN2w@mail.gmail.com>
+	(envelope-from <arvidjaar@gmail.com>) id 1bwYAw-0003Us-WE
+	for grub-devel@gnu.org; Tue, 18 Oct 2016 13:27:45 -0400
+Received: from mail-lf0-x244.google.com ([2a00:1450:4010:c07::244]:32859)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+	(Exim 4.71) (envelope-from <arvidjaar@gmail.com>) id 1bwYAw-0003Um-O5
+	for grub-devel@gnu.org; Tue, 18 Oct 2016 13:27:42 -0400
+Received: by mail-lf0-x244.google.com with SMTP id l131so27266lfl.0
+	for <grub-devel@gnu.org>; Tue, 18 Oct 2016 10:27:42 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=subject:to:references:cc:from:message-id:date:user-agent
+	:mime-version:in-reply-to:content-transfer-encoding;
+	bh=7R4XKdnqt+NdO/wfXgANJu5r7N+4cI7X4y5+YEKX1Hk=;
+	b=eD8z69LlieS+rVcNZMlcme3GScfxUcYSBamsYoTgsz2CjwYL58b9UBQDzxXVkYCSoJ
+	SV1FqWAZ3NT+L2mhap5f7Wy20vuntXiB9F4Uka/Lqys6dkeV5MPzoxRWGwAbZ21xUtqL
+	MG9MDvq2dLNnnyDge8wCePJRWkgz7HtP8+kULdy86DcZr2OjC+5WHvX7LCAScdfEnA9b
+	ugai7HhrYy5QPvxKnR+FxYpsNTxyH8Rf1oY2apse1wW9PKLT+KmHTtIXZYccY5zbBR9M
+	rauyK9JPQKEef9E0he6aYjVPzqlu5UfyKL5xfjViwyVw6AgNSCvjW5rQedtgdVOmvAXi
+	TuJw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20130820;
+	h=x-gm-message-state:subject:to:references:cc:from:message-id:date
+	:user-agent:mime-version:in-reply-to:content-transfer-encoding;
+	bh=7R4XKdnqt+NdO/wfXgANJu5r7N+4cI7X4y5+YEKX1Hk=;
+	b=lP4NNKLhQF67d0vBr35OxW0Zdj/spwJQEXvFVd6EWKtEe/PK/zIERuulTaEDpoySO0
+	P8j6PQzlmNKF2XGKkASCeqy4bjFLb6ziGFdz2mJhH+EFWM97hrUTTj1zY6eRTO8UduAl
+	ap4dj7E9UBoKhH4PeUJI+unyw2Dsv+I0LtZQj9nDQwfveICMmza4P/IPQqfN0G9SKc0r
+	OvYLfp3g9Cqp5ttDqXMa60jEMmM4qNTCZ3VWlXUZ66ymQqIFz+TiOG5nHeVIPsjrG/EV
+	5y1dQ52Q+2I3iWgvErCxIrJwh/lJlmK9WVjOuYsnwbvYxJanlSWUFLKYhEGZAs5Dat4g
+	4/hw==
+X-Gm-Message-State: AA6/9Rlsyrdry8aWH9ea5lQGg8JjfMbbNzkaW6+jmMtX1nd50KbAATj0BDunVw/Yt0qHuw==
+X-Received: by 10.25.29.1 with SMTP id d1mr1721737lfd.121.1476811660986;
+	Tue, 18 Oct 2016 10:27:40 -0700 (PDT)
+Received: from [192.168.1.44] (ppp109-252-90-102.pppoe.spdop.ru.
+	[109.252.90.102])
+	by smtp.gmail.com with ESMTPSA id 206sm3137786ljj.0.2016.10.18.10.27.39
+	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Tue, 18 Oct 2016 10:27:40 -0700 (PDT)
+Subject: Re: [PATCH] net/ip: Fix limit_time calculation in freeing old
+	fragments
+To: The development of GNU GRUB <grub-devel@gnu.org>,
+	Sakar Arora <sakar.arora@nxp.com>
+References: <1476474982-7603-1-git-send-email-sakar.arora@nxp.com>
+	<VI1PR04MB2173DFA6AE234C8DF799A597F8D00@VI1PR04MB2173.eurprd04.prod.outlook.com>
+Cc: Bhupesh Sharma <bhupesh.sharma@nxp.com>
+From: Andrei Borzenkov <arvidjaar@gmail.com>
+Message-ID: <c293de9b-4a67-e11f-4583-b9af0eb38ac8@gmail.com>
+Date: Tue, 18 Oct 2016 20:27:37 +0300
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:45.0) Gecko/20100101
+	Thunderbird/45.3.0
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CAP8WD_YrGj255VMrU=x_hQwJQ2H67cPAJKOKQfcaCreSjrLN2w@mail.gmail.com>
-User-Agent: Mutt/1.5.23 (2014-03-12)
-X-Painless-Spam-Score: 1.2
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6.x
-X-Received-From: 81.187.30.52
+In-Reply-To: <VI1PR04MB2173DFA6AE234C8DF799A597F8D00@VI1PR04MB2173.eurprd04.prod.outlook.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 2a00:1450:4010:c07::244
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -48,29 +72,60 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 17 Oct 2016 22:32:53 -0000
+X-List-Received-Date: Tue, 18 Oct 2016 17:27:46 -0000
 
-On Mon, Oct 17, 2016 at 02:34:16PM -0400, tedheadster wrote:
-> I am building the older grub2-1.98+20100804 under the similarly old Debian
-> 'squeeze' distribution. However, I bet the error persists with newer
-> version. This is because I am building it on a true Intel 80486 and I don't
-> thing the compiler is building for the correct architecture.
+Committed with trivial formatting change. Thank you!
 
-If it is in fact the lack of an -march= option that's at fault, then
-that was fixed in 2.02~beta1:
+17.10.2016 08:30, Sakar Arora пишет:
+> Hi
+> 
+> Sending the below mentioned patch as an attachment. Please review.
+> 
+> Thanks,
+> Sakar
+> 
+> -----Original Message-----
+> From: Sakar Arora [mailto:sakar.arora@nxp.com] 
+> Sent: Saturday, October 15, 2016 1:26 AM
+> To: grub-devel@gnu.org
+> Cc: Bhupesh Sharma <bhupesh.sharma@nxp.com>; Sakar Arora <sakar.arora@nxp.com>
+> Subject: [PATCH] net/ip: Fix limit_time calculation in freeing old fragments
+> 
+> From: Sakar Arora <Sakar.Arora@nxp.com>
+> 
+> limit_time underflows when current time is less than 90000ms.
+> This causes packet fragments received during this time, i.e., till 90000ms pass since timer init, to be rejected.
+> 
+> Hence, set it to 0 if its less than 90000.
+> 
+> Signed-off-by: Sakar Arora <Sakar.Arora@nxp.com>
+> ---
+>  grub-core/net/ip.c | 4 +++-
+>  1 file changed, 3 insertions(+), 1 deletion(-)
+> 
+> diff --git a/grub-core/net/ip.c b/grub-core/net/ip.c index 8c56baa..4dae207 100644
+> --- a/grub-core/net/ip.c
+> +++ b/grub-core/net/ip.c
+> @@ -363,7 +363,9 @@ static void
+>  free_old_fragments (void)
+>  {
+>    struct reassemble *rsm, **prev;
+> -  grub_uint64_t limit_time = grub_get_time_ms () - 90000;
+> +  grub_uint64_t limit_time = grub_get_time_ms ();
+> +
+> +  limit_time = (limit_time > 90000)?limit_time - 90000:0;
+>  
+>    for (prev = &reassembles, rsm = *prev; rsm; rsm = *prev)
+>      if (rsm->last_time < limit_time)
+> --
+> 1.9.1
+> 
+> 
+> 
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+> 
 
-  http://git.savannah.gnu.org/cgit/grub.git/commit/?id=02663ee9d9cae806f90518bc4c89d31ae11b84e4
-
-(You may be best simply setting TARGET_CFLAGS='-march=i386 -Os' in the
-environment when running configure, rather than trying to regenerate
-configure with that patch.)
-
-If that doesn't do it, then it may be something more involved such as
-hand-written non-486-compatible assembly somewhere, which won't be cured
-by a compiler option.  GRUB is mostly in C, but something running at the
-level of a boot loader does tend to need at least a little bit of
-assembly to get itself going.
-
--- 
-Colin Watson                                       [cjwatson@ubuntu.com]
 
