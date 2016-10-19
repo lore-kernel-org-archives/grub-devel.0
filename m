@@ -1,58 +1,36 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1bwsfF-0005nC-3W
-	for mharc-grub-devel@gnu.org; Wed, 19 Oct 2016 11:20:21 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:36374)
+	id 1bwwCL-0001og-4S
+	for mharc-grub-devel@gnu.org; Wed, 19 Oct 2016 15:06:45 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:54092)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <carlo.caione@gmail.com>) id 1bwsfC-0005lV-P4
-	for grub-devel@gnu.org; Wed, 19 Oct 2016 11:20:19 -0400
+	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1bwwCJ-0001lq-DJ
+	for grub-devel@gnu.org; Wed, 19 Oct 2016 15:06:44 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <carlo.caione@gmail.com>) id 1bwsf7-0002U8-Px
-	for grub-devel@gnu.org; Wed, 19 Oct 2016 11:20:18 -0400
-Received: from mail-lf0-x241.google.com ([2a00:1450:4010:c07::241]:34084)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <carlo.caione@gmail.com>)
-	id 1bwsf7-0002T9-Ik
-	for grub-devel@gnu.org; Wed, 19 Oct 2016 11:20:13 -0400
-Received: by mail-lf0-x241.google.com with SMTP id x23so2552161lfi.1
-	for <grub-devel@gnu.org>; Wed, 19 Oct 2016 08:20:12 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=sender:from:to:cc:subject:date:message-id;
-	bh=cF7pFh5pV5r+ZC9nJgijKkCIhuN26iQ39+vKuCIuTfc=;
-	b=yjMMgTCDB9Pnr8NFAFlOMpTmgjVG3hp3KpQX91Aar2XPm8xvo2TOVdAKtK4USOluze
-	Aj4f0Yn9ZElQHcKiodvbAks9cQzf6tKALBqxxcg3bkv24zl62RHoH1dUrvI5/YdJSool
-	ZW0vQgf2DL1Jpdf3GVQRgz6iaaZvnjdhfinkiSC8B1IjyhPN/3B15h2KtSXARJFE11DQ
-	29VAMg02ORQM3PGzgehc9MD/W1f/lmj6fRzsoJJdPJTynO9VzabzH0SoRThObpCLU8mg
-	tK7CfENTj2WgVIDV4E7q8NElovW9lBkpnUmAR3OowepWl7dBfQAzn6Qzls5JnaoF5J8H
-	Govg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20130820;
-	h=x-gm-message-state:sender:from:to:cc:subject:date:message-id;
-	bh=cF7pFh5pV5r+ZC9nJgijKkCIhuN26iQ39+vKuCIuTfc=;
-	b=PvkH7acQuflcXkwaarYw7USoK3q2jpaff/eSke3/owwoGTm1SNQCBoMbLrlpjIURKR
-	49qd9Af0GO5j76H7Hnw/QRBYFIuC3Y0GGVlXuwhSvn7F81Gz6tqwRQ+b5A3N/vAtO7QC
-	tYrRdfqjd3q8FuPtG6ruovAi4bB+e7+K8YmVE+8HKP2MPd2ohO2abZLJxptrdQ2JZ7kQ
-	HdPTrpb6cWaObHK3U8Nf0kUfYkb01aDxtCl0SSCV0We/LjbYrf2pSMTylzUPAIR/pSVx
-	U5o5lW6bBNxJS5b2ECXUEwZ404HZgHWhFj7HgJkJvqzHIWHn16rM04Yy5jAGouH6irkp
-	qdsw==
-X-Gm-Message-State: AA6/9RkrORA92ia+VPqKTru/IIZXeNgt92ry8ClM7dl1+c9xMTPqb3Oy3bIBYOWezal1Wg==
-X-Received: by 10.194.83.166 with SMTP id r6mr4673773wjy.186.1476890410869;
-	Wed, 19 Oct 2016 08:20:10 -0700 (PDT)
-Received: from localhost.localdomain (2-238-57-164.ip242.fastwebnet.it.
-	[2.238.57.164]) by smtp.gmail.com with ESMTPSA id
-	wn5sm28188962wjb.42.2016.10.19.08.20.09
-	(version=TLS1_2 cipher=ECDHE-RSA-AES128-SHA bits=128/128);
-	Wed, 19 Oct 2016 08:20:09 -0700 (PDT)
-Sender: Carlo Caione <carlo.caione@gmail.com>
-From: Carlo Caione <carlo@caione.org>
-To: grub-devel@gnu.org,
-	linux@endlessm.com
-Cc: Carlo Caione <carlo@endlessm.com>
-Subject: [PATCH] exfat: Read the contiguous flag from the correct extension
-Date: Wed, 19 Oct 2016 17:20:02 +0200
-Message-Id: <1476890402-12496-1-git-send-email-carlo@caione.org>
-X-Mailer: git-send-email 2.7.4
+	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1bwwCF-00015Z-En
+	for grub-devel@gnu.org; Wed, 19 Oct 2016 15:06:43 -0400
+Received: from caffeine.csclub.uwaterloo.ca ([129.97.134.17]:48768)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <lsorense@csclub.uwaterloo.ca>)
+	id 1bwwCF-000159-BM
+	for grub-devel@gnu.org; Wed, 19 Oct 2016 15:06:39 -0400
+Received: by caffeine.csclub.uwaterloo.ca (Postfix, from userid 20367)
+	id EA214C0260; Wed, 19 Oct 2016 15:06:36 -0400 (EDT)
+Date: Wed, 19 Oct 2016 15:06:36 -0400
+To: Matthew Whitehead <mwhitehe@redhat.com>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: "Illegal Instruction" error in grub_script_comments
+Message-ID: <20161019190636.GJ20428@csclub.uwaterloo.ca>
+References: <CAP8WD_YrGj255VMrU=x_hQwJQ2H67cPAJKOKQfcaCreSjrLN2w@mail.gmail.com>
+	<20161018191208.GF20428@csclub.uwaterloo.ca>
+	<909472052.9545840.1476891128586.JavaMail.zimbra@redhat.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <909472052.9545840.1476891128586.JavaMail.zimbra@redhat.com>
+User-Agent: Mutt/1.5.23 (2014-03-12)
+From: lsorense@csclub.uwaterloo.ca (Lennart Sorensen)
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2a00:1450:4010:c07::241
+X-Received-From: 129.97.134.17
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -64,33 +42,54 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 19 Oct 2016 15:20:19 -0000
+X-List-Received-Date: Wed, 19 Oct 2016 19:06:44 -0000
 
-From: Carlo Caione <carlo@endlessm.com>
+On Wed, Oct 19, 2016 at 11:32:08AM -0400, Matthew Whitehead wrote:
+> Lennart,
+>   I think I found the problem. I don't know what kernel.img does, but I'm guessing it is an essential part of grub2, loading after the 1st and 2nd stage loaders? I disassembled the binary using 'objdump -D -b binary -m i386 kernel.img' and found several cases both of rdtsc and cpuid. Both of these instructions do not exist on first generation 80486 cpus. Here they are, and I've attached the full disassembly output.
+> 
+>     53a0:       85 c0                   test   %eax,%eax
+>     53a2:       74 6f                   je     0x5413
+>     53a4:       b8 01 00 00 00          mov    $0x1,%eax
+>     53a9:       0f a2                   cpuid
+>     53ab:       80 e2 10                and    $0x10,%dl
+>     53ae:       74 63                   je     0x5413
+>     53b0:       31 c0                   xor    %eax,%eax
+>     53b2:       0f a2                   cpuid
+>     53b4:       0f 31                   rdtsc
+>     53b6:       a3 48 67 01 00          mov    %eax,0x16748
+>     53bb:       89 15 4c 67 01 00       mov    %edx,0x1674c
+>     53c1:       31 c0                   xor    %eax,%eax
+>     53c3:       0f a2                   cpuid
+>     53c5:       0f 31                   rdtsc
+>     53c7:       89 c6                   mov    %eax,%esi
+>     53c9:       b8 ff ff 00 00          mov    $0xffff,%eax
+>     53ce:       89 d7                   mov    %edx,%edi
+>     53d0:       e8 83 00 00 00          call   0x5458
+>     53d5:       31 c0                   xor    %eax,%eax
+>     53d7:       0f a2                   cpuid
+>     53d9:       0f 31                   rdtsc
+>     53db:       89 45 e0                mov    %eax,-0x20(%ebp)
+>     53de:       8b 4d e0                mov    -0x20(%ebp),%ecx
+> ...
+>     5439:       31 c0                   xor    %eax,%eax
+>     543b:       0f a2                   cpuid
+>     543d:       0f 31                   rdtsc
+>     543f:       8b 0d 50 67 01 00       mov    0x16750,%ecx
+>     5445:       6a 00                   push   $0x0
+>     5447:       e8 8f dc ff ff          call   0x30db
+> 
+> How can we adjust the makefiles to include -march=i486 or something similar?
 
-dir.is_contiguous flag is being set reading into the wrong struct.
-This is causing a fragmented file not to be readable from an exfat
-partition since the NoFatChain bit is wrong. Fix this.
+I don't think that's likely to make a difference.
 
-Signed-off-by: Carlo Caione <carlo@endlessm.com>
----
- grub-core/fs/fat.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+The cpuid and rdtsc instructions are supposed to be protected by a check
+for whether cpuid is a valid instruction, so it should never try to run
+them unless that isn't working.
 
-diff --git a/grub-core/fs/fat.c b/grub-core/fs/fat.c
-index d5212c2..dd8850a 100644
---- a/grub-core/fs/fat.c
-+++ b/grub-core/fs/fat.c
-@@ -684,7 +684,7 @@ grub_fat_iterate_dir_next (grub_disk_t disk, struct grub_fat_data *data,
- 		  ctxt->dir.file_size
- 		    = grub_cpu_to_le64 (sec.type_specific.stream_extension.file_size);
- 		  ctxt->dir.have_stream = 1;
--		  ctxt->dir.is_contiguous = !!(dir.type_specific.stream_extension.flags
-+		  ctxt->dir.is_contiguous = !!(sec.type_specific.stream_extension.flags
- 					       & grub_cpu_to_le16_compile_time (FLAG_CONTIGUOUS));
- 		  break;
- 		case 0xc1:
+Would be interesting to see the failing test run under gdb in case it
+can point to what instruction is illegal and on what line.
+
 -- 
-2.7.4
-
+Len Sorensen
 
