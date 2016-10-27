@@ -1,54 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1bzlpb-0005GP-0Z
-	for mharc-grub-devel@gnu.org; Thu, 27 Oct 2016 10:38:59 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:58869)
+	id 1bzlun-00013E-6I
+	for mharc-grub-devel@gnu.org; Thu, 27 Oct 2016 10:44:21 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:60505)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1bzlpY-0005Ek-L3
-	for grub-devel@gnu.org; Thu, 27 Oct 2016 10:38:57 -0400
+	(envelope-from <daniel.kiper@oracle.com>) id 1bzlul-00011r-0q
+	for grub-devel@gnu.org; Thu, 27 Oct 2016 10:44:19 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1bzlpU-0006Oc-Le
-	for grub-devel@gnu.org; Thu, 27 Oct 2016 10:38:56 -0400
-Received: from aserp1040.oracle.com ([141.146.126.69]:51988)
+	(envelope-from <daniel.kiper@oracle.com>) id 1bzluh-00012R-1z
+	for grub-devel@gnu.org; Thu, 27 Oct 2016 10:44:19 -0400
+Received: from userp1040.oracle.com ([156.151.31.81]:18799)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
 	(Exim 4.71) (envelope-from <daniel.kiper@oracle.com>)
-	id 1bzlpU-0006NL-FO
-	for grub-devel@gnu.org; Thu, 27 Oct 2016 10:38:52 -0400
+	id 1bzlug-00010B-PT
+	for grub-devel@gnu.org; Thu, 27 Oct 2016 10:44:14 -0400
 Received: from userv0021.oracle.com (userv0021.oracle.com [156.151.31.71])
-	by aserp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
-	ESMTP id u9REcm2G011354
+	by userp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
+	ESMTP id u9REi9rU031837
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Thu, 27 Oct 2016 14:38:48 GMT
-Received: from aserv0121.oracle.com (aserv0121.oracle.com [141.146.126.235])
-	by userv0021.oracle.com (8.14.4/8.14.4) with ESMTP id u9REclIO019182
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK);
-	Thu, 27 Oct 2016 14:38:47 GMT
-Received: from abhmp0013.oracle.com (abhmp0013.oracle.com [141.146.116.19])
-	by aserv0121.oracle.com (8.13.8/8.13.8) with ESMTP id u9REcjps013861;
-	Thu, 27 Oct 2016 14:38:46 GMT
+	Thu, 27 Oct 2016 14:44:09 GMT
+Received: from userv0122.oracle.com (userv0122.oracle.com [156.151.31.75])
+	by userv0021.oracle.com (8.14.4/8.14.4) with ESMTP id u9REi9aQ006752
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256
+	verify=OK); Thu, 27 Oct 2016 14:44:09 GMT
+Received: from abhmp0019.oracle.com (abhmp0019.oracle.com [141.146.116.25])
+	by userv0122.oracle.com (8.14.4/8.14.4) with ESMTP id u9REi878025758;
+	Thu, 27 Oct 2016 14:44:08 GMT
 Received: from olila.local.net-space.pl (/10.175.192.85)
 	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Thu, 27 Oct 2016 07:38:44 -0700
-Date: Thu, 27 Oct 2016 16:38:40 +0200
+	with ESMTP ; Thu, 27 Oct 2016 07:44:07 -0700
+Date: Thu, 27 Oct 2016 16:43:59 +0200
 From: Daniel Kiper <daniel.kiper@oracle.com>
-To: Daniel Kiper <dkiper@net-space.pl>
-Cc: jgross@suse.com, phcoder@gmail.com, mchang@suse.com,
-	xen-devel@lists.xen.org, grub-devel@gnu.org
-Subject: Re: [Xen-devel] [PATCH v7 00/11] grub-xen: support booting huge
-	pv-domains
-Message-ID: <20161027143840.GV24377@olila.local.net-space.pl>
-References: <1456997896-14063-1-git-send-email-jgross@suse.com>
-	<5734163F.6010801@suse.com> <577A3B6D.7060509@suse.com>
-	<20160704105339.GU24249@olila.local.net-space.pl>
-	<4ac984e2-9a8a-a2d3-dc49-877337701711@suse.com>
-	<20161017065258.GA23035@router-fw-old.local.net-space.pl>
+To: xen-devel@lists.xenproject.org, grub-devel@gnu.org
+Cc: andrew.cooper3@citrix.com, arvidjaar@gmail.com, cardoe@cardoe.com,
+	david.vrabel@citrix.com, eric.snowberg@oracle.com, fu.wei@linaro.org,
+	gang.wei@intel.com, jbeulich@suse.com, jgross@suse.com,
+	konrad.wilk@oracle.com, ning.sun@intel.com, pgnet.dev@gmail.com,
+	phcoder@gmail.com, qiaowei.ren@intel.com,
+	richard.l.maliszewski@intel.com, seth.goldberg@oracle.com,
+	stefano.stabellini@eu.citrix.com
+Subject: Re: [GRUB2 PATCH v6 0/4] multiboot2: Add two extensions
+Message-ID: <20161027144359.GW24377@olila.local.net-space.pl>
+References: <1459350380-29313-1-git-send-email-daniel.kiper@oracle.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20161017065258.GA23035@router-fw-old.local.net-space.pl>
+In-Reply-To: <1459350380-29313-1-git-send-email-daniel.kiper@oracle.com>
 User-Agent: Mutt/1.5.21 (2010-09-15)
 X-Source-IP: userv0021.oracle.com [156.151.31.71]
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
-X-Received-From: 141.146.126.69
+X-Received-From: 156.151.31.81
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -60,32 +60,18 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 27 Oct 2016 14:38:57 -0000
+X-List-Received-Date: Thu, 27 Oct 2016 14:44:20 -0000
 
-Hi Juergen,
-
-On Mon, Oct 17, 2016 at 08:52:58AM +0200, Daniel Kiper wrote:
-> On Tue, Oct 11, 2016 at 04:00:58PM +0200, Juergen Gross wrote:
-> > On 04/07/16 12:53, Daniel Kiper wrote:
-> > > On Mon, Jul 04, 2016 at 12:33:17PM +0200, Juergen Gross wrote:
-> > >> On 12/05/16 07:35, Juergen Gross wrote:
-> > >>> Gentle ping...
-> > >>
-> > >> Okay, now 4 months since posting the last version. Could it please be
-> > >> included in a more timely manner?
-> > >
-> > > Juergen and others, please be patient a bit longer. GNU, current maintainer,
-> > > others and I are working on improving GRUB2 maintenance. It will take some
-> > > time (2-4 weeks). We will drop more info when everything is established.
-> > >
-> > > Stay tuned...
-> >
-> > Okay, 14 weeks have passed since then. Anything new?
+On Wed, Mar 30, 2016 at 05:06:15PM +0200, Daniel Kiper wrote:
+> Hi,
 >
-> I am clearing my backlog and I am going to commit all waiting patches,
-> including yours, in 2-3 weeks. Sorry for delays.
+> This patch series:
+>   - enables EFI boot services usage in loaded images
+>     by multiboot2 protocol,
+>   - add support for multiboot2 protocol compatible
+>     relocatable images.
 
-Applied... Sorry that you waited so long.
+FYI, applied...
 
 Daniel
 
