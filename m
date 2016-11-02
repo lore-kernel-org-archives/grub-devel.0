@@ -1,41 +1,35 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1c136f-0004kY-7U
-	for mharc-grub-devel@gnu.org; Sun, 30 Oct 2016 23:17:53 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:48891)
+	id 1c1ujz-0000uZ-Jc
+	for mharc-grub-devel@gnu.org; Wed, 02 Nov 2016 08:34:03 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:49185)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <mwhitehe@redhat.com>) id 1c136d-0004kS-7j
-	for grub-devel@gnu.org; Sun, 30 Oct 2016 23:17:51 -0400
+	(envelope-from <dkiper@net-space.pl>) id 1c1ujt-0000uN-5O
+	for grub-devel@gnu.org; Wed, 02 Nov 2016 08:34:02 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <mwhitehe@redhat.com>) id 1c136a-00057q-2X
-	for grub-devel@gnu.org; Sun, 30 Oct 2016 23:17:51 -0400
-Received: from mx5-phx2.redhat.com ([209.132.183.37]:36144)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <mwhitehe@redhat.com>) id 1c136Z-00057D-RQ
-	for grub-devel@gnu.org; Sun, 30 Oct 2016 23:17:48 -0400
-Received: from zmail12.collab.prod.int.phx2.redhat.com
-	(zmail12.collab.prod.int.phx2.redhat.com [10.5.83.14])
-	by mx5-phx2.redhat.com (8.14.4/8.14.4) with ESMTP id u9V3HgNX032026;
-	Sun, 30 Oct 2016 23:17:42 -0400
-Date: Sun, 30 Oct 2016 23:17:42 -0400 (EDT)
-From: Matthew Whitehead <mwhitehe@redhat.com>
-To: Lennart Sorensen <lsorense@csclub.uwaterloo.ca>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
-Message-ID: <1176343069.14464969.1477883862367.JavaMail.zimbra@redhat.com>
-In-Reply-To: <20161019190636.GJ20428@csclub.uwaterloo.ca>
-References: <CAP8WD_YrGj255VMrU=x_hQwJQ2H67cPAJKOKQfcaCreSjrLN2w@mail.gmail.com>
-	<20161018191208.GF20428@csclub.uwaterloo.ca>
-	<909472052.9545840.1476891128586.JavaMail.zimbra@redhat.com>
-	<20161019190636.GJ20428@csclub.uwaterloo.ca>
-Subject: Re: "Illegal Instruction" error in grub_script_comments
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 7bit
-X-Originating-IP: [10.10.48.85]
-X-Mailer: Zimbra 8.0.6_GA_5922 (ZimbraWebClient - FF38 (Linux)/8.0.6_GA_5922)
-Thread-Topic: "Illegal Instruction" error in grub_script_comments
-Thread-Index: l7PyKc9a6greHP6wJg4zTxhty23TSw==
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
-X-Received-From: 209.132.183.37
+	(envelope-from <dkiper@net-space.pl>) id 1c1ujq-0006cS-1Z
+	for grub-devel@gnu.org; Wed, 02 Nov 2016 08:33:57 -0400
+Received: from boksu.net-space.pl ([185.15.1.105]:55949)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
+	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1c1ujp-0006a7-MG
+	for grub-devel@gnu.org; Wed, 02 Nov 2016 08:33:53 -0400
+Received: (from localhost user: 'dkiper' uid#4000 fake: STDIN
+	(dkiper@boksu.net-space.pl)) by router-fw-old.local.net-space.pl
+	id S1654337AbcKBMdt (ORCPT <rfc822;grub-devel@gnu.org>);
+	Wed, 2 Nov 2016 13:33:49 +0100
+Date: Wed, 2 Nov 2016 13:33:49 +0100
+From: Daniel Kiper <dkiper@net-space.pl>
+To: grub-devel@gnu.org, linaro-uefi@lists.linaro.org,
+	xen-devel@lists.xensource.com
+Cc: arvidjaar@gmail.com, fu.wei@linaro.org, jcm@redhat.com,
+	julien.grall@linaro.org, leif.lindholm@linaro.org, phcoder@gmail.com
+Subject: GRUB ARM Xen patches
+Message-ID: <20161102123349.GA21819@router-fw-old.local.net-space.pl>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/1.3.28i
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 185.15.1.105
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -47,14 +41,21 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 31 Oct 2016 03:17:52 -0000
+X-List-Received-Date: Wed, 02 Nov 2016 12:34:02 -0000
 
-Lennart,
-  I was able to make some progress installing GRUB and Legacy GRUB onto my ancient 80486 computer. Right now I have Legacy GRUB installed as the primary boot loader on the MBR. From there I can boot GRUB via 'kernel /grub2/core.img'. 
+Hi,
 
-However, once I try to load a kernel it reports "cannot allocate real mode pages".  lsmmap reports "base_addr - 0x100000, length = 0x3fffc00, type = 0x1".
+Julien asked me to apply some GRUB ARM Xen patches. On the basis of
+his requested I identified following patch(es):
+  - [PATCH] arm64: xen_boot: Fix xen boot using Grub on AARCH64
+    https://lists.gnu.org/archive/html/grub-devel/2016-02/msg00205.html
+  - [PATCH v6 0/4] arm64,xen: add xen_boot support into grup-mkconfig
+    http://lists.gnu.org/archive/html/grub-devel/2016-07/msg00034.html
 
-What can I do to debug this further?
+Is this list complete or am I missing something?
 
-- Matthew
+I have some concerns and I wish to be sure that I comment relevant
+patch(es) and do not miss other required GRUB ARM Xen pieces.
+
+Daniel
 
