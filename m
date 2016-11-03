@@ -1,56 +1,40 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1c2JlD-0002p1-OC
-	for mharc-grub-devel@gnu.org; Thu, 03 Nov 2016 11:16:59 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:49095)
+	id 1c2JoI-0003dK-CT
+	for mharc-grub-devel@gnu.org; Thu, 03 Nov 2016 11:20:11 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:49872)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1c2JlB-0002nW-2e
-	for grub-devel@gnu.org; Thu, 03 Nov 2016 11:16:58 -0400
+	(envelope-from <dkiper@net-space.pl>) id 1c2JoC-0003Z7-SR
+	for grub-devel@gnu.org; Thu, 03 Nov 2016 11:20:09 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1c2JlA-0004WP-3N
-	for grub-devel@gnu.org; Thu, 03 Nov 2016 11:16:57 -0400
-Received: from mail-qk0-x231.google.com ([2607:f8b0:400d:c09::231]:34315)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <arvidjaar@gmail.com>)
-	id 1c2Jkx-0004Tm-FW; Thu, 03 Nov 2016 11:16:43 -0400
-Received: by mail-qk0-x231.google.com with SMTP id q130so61010005qke.1;
-	Thu, 03 Nov 2016 08:16:43 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:in-reply-to:references:from:date:message-id:subject:to
-	:cc; bh=n3rY7krdHU56aIhgdoETP5QuMgQEfSJAIQLLpMHL4H0=;
-	b=cMTw+U8Z70H7tXBImVIUjcrjRg6ij21wPb3GQYwT58YdisZ8LjIRoWDXjuIQtwuWv5
-	k4C7Z16aa7qcRFKf1Z1qnJ3Rlq9ITY1uScd8q+8fTm5GnyZYsRms8lDC8yKljYOaQR/S
-	Y8/GOvAbkOvqOye6yHjUI40TXVPqoYmLbA0XaHg3ZxRCjMtxqdvl8nUBz4ZnXBZWpnBi
-	wP2eks7AMHONOweqBWzdxckMBISb4bENzJuEI4XeksLz/OIezEgku3IBc3ZfreOOcfMu
-	8MtQp+LiDk/hx2yJPSXqatTL2VWNASmi3ZMrJmHqEm/pQyf0dz7x0A5RcZgiw8/Wp2r6
-	xSAQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20130820;
-	h=x-gm-message-state:mime-version:in-reply-to:references:from:date
-	:message-id:subject:to:cc;
-	bh=n3rY7krdHU56aIhgdoETP5QuMgQEfSJAIQLLpMHL4H0=;
-	b=gpZevejO2adDzZv5v1uu/EV/s8zsNWorZacdRk9PQn67BMCZOYTHUsJFCN8wN/1gZS
-	+TfRW9ciDUWrC7D3Q0fa7keu0hEz7dqvboFsn9lfFMDYmdqE6r7qDOq+09TVR0DXBEUX
-	fbUSTMup0WlnW4/xX7HhfYYiz1HfEThlbi2Y24T5wT4bU8DcMKzez2b0OonGumr8nxn0
-	XrEq5udJv0kbAIlUjhWiI5Q9yonM3Rnn7G8mSJ4o7X8K3eHPbEanL2ljf/dxrJtaHxzG
-	xGN+z6HW49hljfOa05+pPN58zEJqHbb/kpvQL4vQKluPy5AE0/gnKWD5b9QjxRt/eaUv
-	PmwA==
-X-Gm-Message-State: ABUngveJ3oh5bq91CUMinteiocq+pzxfOuFAWcrNhH6x3gH52N8HsdHq2LMlxuO4SvKgn4m7xbvjNV73rC8rcA==
-X-Received: by 10.55.94.135 with SMTP id s129mr5562958qkb.124.1478186202815;
-	Thu, 03 Nov 2016 08:16:42 -0700 (PDT)
-MIME-Version: 1.0
-Received: by 10.200.46.216 with HTTP; Thu, 3 Nov 2016 08:16:42 -0700 (PDT)
-In-Reply-To: <CAP=G5ieRUztQ=kaVg9oFOeAdqUvqgU=e8J7MJ1Si9QP1hGCThw@mail.gmail.com>
-References: <CAP=G5ieRUztQ=kaVg9oFOeAdqUvqgU=e8J7MJ1Si9QP1hGCThw@mail.gmail.com>
-From: Andrei Borzenkov <arvidjaar@gmail.com>
-Date: Thu, 3 Nov 2016 18:16:42 +0300
-Message-ID: <CAA91j0Ubz1xphVaO-8kTCEw3dVDLUSst+gHrY=6jcKRYQtOfww@mail.gmail.com>
-Subject: Re: Patch: Allow Ext4 partitions with encrypted directories.
-To: Samee Zahur <szahur@google.com>
-Cc: bug-grub <bug-grub@gnu.org>,
-	The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
+	(envelope-from <dkiper@net-space.pl>) id 1c2Jo8-0006JB-7u
+	for grub-devel@gnu.org; Thu, 03 Nov 2016 11:20:04 -0400
+Received: from boksu.net-space.pl ([185.15.1.105]:32960)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
+	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1c2Jo7-0006IS-Tq
+	for grub-devel@gnu.org; Thu, 03 Nov 2016 11:20:00 -0400
+Received: (from localhost user: 'dkiper' uid#4000 fake: STDIN
+	(dkiper@boksu.net-space.pl)) by router-fw-old.local.net-space.pl
+	id S1657010AbcKCPTz (ORCPT <rfc822;grub-devel@gnu.org>);
+	Thu, 3 Nov 2016 16:19:55 +0100
+Date: Thu, 3 Nov 2016 16:19:55 +0100
+From: Daniel Kiper <dkiper@net-space.pl>
+To: grub-devel@gnu.org, fu.wei@linaro.org
+Cc: arvidjaar@gmail.com, phcoder@gmail.com,
+	xen-devel@lists.xensource.com, jcm@redhat.com,
+	leif.lindholm@linaro.org, julien.grall@arm.com,
+	sstabellini@kernel.org, linaro-uefi@lists.linaro.org
+Subject: Re: [PATCH v6 3/4] * util/grub.d/20_linux_xen.in: Add xen_boot
+	command support
+Message-ID: <20161103151955.GD8022@router-fw-old.local.net-space.pl>
+References: <1469524423-7082-1-git-send-email-fu.wei@linaro.org>
+	<1469524423-7082-4-git-send-email-fu.wei@linaro.org>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <1469524423-7082-4-git-send-email-fu.wei@linaro.org>
+User-Agent: Mutt/1.3.28i
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2607:f8b0:400d:c09::231
+X-Received-From: 185.15.1.105
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -62,70 +46,53 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 03 Nov 2016 15:16:58 -0000
+X-List-Received-Date: Thu, 03 Nov 2016 15:20:09 -0000
 
-On Wed, Nov 2, 2016 at 12:22 AM, Samee Zahur <szahur@google.com> wrote:
-> Ext4 filesystem now allows users to choose directory trees to be stored
-> encrypted. However, GRUB refuses to boot from such partitions, even if none
-> of the boot-critical files are actually affected. The following patch fixes
-> this. It was tested on the latest release version of ext4.
+On Tue, Jul 26, 2016 at 05:13:42PM +0800, fu.wei@linaro.org wrote:
+> From: Fu Wei <fu.wei@linaro.org>
 >
-> Please let me know if more information is needed.
+> This patch adds the support of xen_boot command:
+>     xen_hypervisor
+>     xen_module
 >
-> diff --git a/grub-core/fs/ext2.c b/grub-core/fs/ext2.c
-> index cdce63b..eca10e4 100644
-> --- a/grub-core/fs/ext2.c
-> +++ b/grub-core/fs/ext2.c
-> @@ -2,6 +2,7 @@
->  /*
->   *  GRUB  --  GRand Unified Bootloader
->   *  Copyright (C) 2003,2004,2005,2007,2008,2009  Free Software Foundation,
-> Inc.
-> + *  Copyright (C) 2016 Google, Inc.
->   *
+> Also add a new "feature_xen_boot" to indicate this grub support
+> xen_boot command.
+>
+> Signed-off-by: Fu Wei <fu.wei@linaro.org>
+> ---
+>  grub-core/normal/main.c     |  2 +-
+>  util/grub.d/20_linux_xen.in | 13 ++++++++++---
+>  2 files changed, 11 insertions(+), 4 deletions(-)
+>
+> diff --git a/grub-core/normal/main.c b/grub-core/normal/main.c
+> index 78a70a8..3402a05 100644
+> --- a/grub-core/normal/main.c
+> +++ b/grub-core/normal/main.c
+> @@ -488,7 +488,7 @@ static const char *features[] = {
+>    "feature_chainloader_bpb", "feature_ntldr", "feature_platform_search_hint",
+>    "feature_default_font_path", "feature_all_video_module",
+>    "feature_menuentry_id", "feature_menuentry_options", "feature_200_final",
+> -  "feature_nativedisk_cmd", "feature_timeout_style"
+> +  "feature_nativedisk_cmd", "feature_timeout_style", "feature_xen_boot"
 
-Hmm ... I had to sign contributor agreement that transfers copyright
-to FSF. Not that I care personally but that may be problem ...
+I do not like it. This is not generic feature but ARM specific one.
+Hence, we should not announce it as generic stuff. Then...
 
->   *  GRUB is free software: you can redistribute it and/or modify
->   *  it under the terms of the GNU General Public License as published by
-> @@ -102,6 +103,7 @@ GRUB_MOD_LICENSE ("GPLv3+");
->  #define EXT4_FEATURE_INCOMPAT_64BIT            0x0080
->  #define EXT4_FEATURE_INCOMPAT_MMP              0x0100
->  #define EXT4_FEATURE_INCOMPAT_FLEX_BG          0x0200
-> +#define EXT4_FEATURE_INCOMPAT_ENCRYPT          0x10000
+>  };
 >
->  /* The set of back-incompatible features this driver DOES support. Add (OR)
->   * flags here as the related features are implemented into the driver.  */
-> @@ -120,9 +122,12 @@ GRUB_MOD_LICENSE ("GPLv3+");
->   * mmp:            Not really back-incompatible - was added as such to
->   *                 avoid multiple read-write mounts. Safe to ignore for
-> this
->   *                 RO driver.
-> + * encrypt:        We assume boot files are not encrypted (grub config,
-> kernel,
-> + *                 initramd etc.). If we are wrong, boot will fail as it
-> should.
->   */
+>  GRUB_MOD_INIT(normal)
+> diff --git a/util/grub.d/20_linux_xen.in b/util/grub.d/20_linux_xen.in
+> index c48af94..231e640 100644
+> --- a/util/grub.d/20_linux_xen.in
+> +++ b/util/grub.d/20_linux_xen.in
+> @@ -122,16 +122,23 @@ linux_entry ()
+>          else
+>              xen_rm_opts="no-real-mode edd=off"
+>          fi
+> -	multiboot	${rel_xen_dirname}/${xen_basename} placeholder ${xen_args} \${xen_rm_opts}
+> +        if [ "x\$feature_xen_boot" != xy ]; then
 
-Do not assume users won't try to access something else.
+...we should consult $grub_platform and/or $grub_cpu here.
 
->  #define EXT2_DRIVER_IGNORED_INCOMPAT ( EXT3_FEATURE_INCOMPAT_RECOVER \
-> -                                    | EXT4_FEATURE_INCOMPAT_MMP)
-> +                                    | EXT4_FEATURE_INCOMPAT_MMP     \
-> +                                    | EXT4_FEATURE_INCOMPAT_ENCRYPT)
->
-
-And what happens when grub does see encrypted content? Returning
-garbage is not an option here.
-
->
->  #define EXT3_JOURNAL_MAGIC_NUMBER      0xc03b3998U
->
->
-> _______________________________________________
-> Bug-grub mailing list
-> Bug-grub@gnu.org
-> https://lists.gnu.org/mailman/listinfo/bug-grub
->
+Daniel
 
