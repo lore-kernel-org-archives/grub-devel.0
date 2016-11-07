@@ -1,60 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1c3hj4-0001CA-EJ
-	for mharc-grub-devel@gnu.org; Mon, 07 Nov 2016 06:04:30 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:38763)
+	id 1c3kJP-0004xN-GS
+	for mharc-grub-devel@gnu.org; Mon, 07 Nov 2016 08:50:11 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:58692)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1c3hj1-0001Ax-J8
-	for grub-devel@gnu.org; Mon, 07 Nov 2016 06:04:28 -0500
+	(envelope-from <tedheadster@gmail.com>) id 1c3kJG-0004qy-UF
+	for grub-devel@gnu.org; Mon, 07 Nov 2016 08:50:09 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1c3hj0-0001DH-7h
-	for grub-devel@gnu.org; Mon, 07 Nov 2016 06:04:27 -0500
-Received: from mail-qk0-x243.google.com ([2607:f8b0:400d:c09::243]:36346)
+	(envelope-from <tedheadster@gmail.com>) id 1c3kJF-000564-EI
+	for grub-devel@gnu.org; Mon, 07 Nov 2016 08:50:03 -0500
+Received: from mail-yb0-x22d.google.com ([2607:f8b0:4002:c09::22d]:34508)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <arvidjaar@gmail.com>) id 1c3hj0-0001DC-3c
-	for grub-devel@gnu.org; Mon, 07 Nov 2016 06:04:26 -0500
-Received: by mail-qk0-x243.google.com with SMTP id h201so10577986qke.3
-	for <grub-devel@gnu.org>; Mon, 07 Nov 2016 03:04:25 -0800 (PST)
+	(Exim 4.71) (envelope-from <tedheadster@gmail.com>)
+	id 1c3kJF-00055v-9H
+	for grub-devel@gnu.org; Mon, 07 Nov 2016 08:50:01 -0500
+Received: by mail-yb0-x22d.google.com with SMTP id d59so16492937ybi.1
+	for <grub-devel@gnu.org>; Mon, 07 Nov 2016 05:50:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:in-reply-to:references:from:date:message-id:subject:to
-	:content-transfer-encoding;
-	bh=meoSdHqvCqKdm/whSFE5salY/rI4DQ9xRwnwGleimwU=;
-	b=gQP+ztp9XZ/6utLoBKjgFlhrl5d8GbbioEUdPqcs+NxeIMQUV69rIYKF9aeDWPoVx0
-	Uy5i9vPmyVYiMiw4kRQTnC8PpgXYEBvpgMNSYE3GwJCAgtgPuvVIP408z/OKmg6rs9H/
-	4aeewVQ0WkTVAT1l9SpAU7Kiio8K55G0O5ucaV8gF6TXpe9aLEb3slRpxJXEGBLmXWpj
-	iOO9cPf/KGNLELsBNmBy5Mp2NkJq+rjafdm6wMKpiYqa9mbDsgeEF4fOmnyyXTrAUl86
-	lsyv596h0TH3XqacJsyEUSwMs2nNd5MWfHnlt84uNJK0Qsj9wPOyMeuqgcyddkKJwEu7
-	//lw==
+	h=mime-version:reply-to:from:date:message-id:subject:to;
+	bh=CBNGWtYhb0le235ZMdWCo4rLbwZZ6NV0vmBpUR1qaRU=;
+	b=tbZEVcaI1tlQATaVmz8+agsLflJtdTcTBh8cp2t99ZIcigqAEuB3Zo0y6B+0DixyIH
+	7JWaLwjURfQ0LBjGGv6GLgRR5joyzXgp++01lb8MH/dJxEOkOirPEITmoH5Iq2L9bkKW
+	qvYAiCORWd0GqFA70TD7aITICK/rQfsuc/+MmI9rEd+BVHm35veqionOIx6iV70FPZ2c
+	F+wrFHQpot9MR2IbgLbQZnZ4FysP5rbFEHOnDcpSAZ54o5UjpzHi7GzFAmsOPCXspfwh
+	6MgE0lKNY93qFRbVFG5onwuzXZSdAW9Jj878DKeHJzB7Pd3JiGuOGygv216nqTkR2ZrP
+	73oQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20130820;
-	h=x-gm-message-state:mime-version:in-reply-to:references:from:date
-	:message-id:subject:to:content-transfer-encoding;
-	bh=meoSdHqvCqKdm/whSFE5salY/rI4DQ9xRwnwGleimwU=;
-	b=KJ2DiJdZNlq6jTbjgA6lZqCTZYwJNGf7RdHtmjkoB2gwzG7YwNpqO4jMTTna9EhUnZ
-	JvhJenDshZdJRO045Blj03IUa4LT+oDJg458dP1DotTt0++IPrMrmL+gMRQQDwmVS9Uu
-	0Un1VNrJOt39EoGClM5UcHbcHBkmjfNxiMpk6KjRRSIIUajfdXM4a81HhwyJS+avxRyn
-	1wQx//SHqU5wbd6UAL3+FID+2r7XvTf2I5/NJnYrnGoOKsNv6v7PUkyMWnuwhqazrIpB
-	CkeWCH1Hc20dqC3Jm+veOxtNQXD51+M/LbV5gWcXGy03b65zHuoI8cCiltLTIJP0EAnE
-	QoQQ==
-X-Gm-Message-State: ABUngvcJXt/6w8wJhQ6E2HovDN8ggLPYq9a5Dn9PXGjvQPr5nH5ZyRACJ2LDDaKtOjyTJhYCQ1XyK0XG9z87AA==
-X-Received: by 10.55.149.134 with SMTP id x128mr5431767qkd.263.1478516665077; 
-	Mon, 07 Nov 2016 03:04:25 -0800 (PST)
+	h=x-gm-message-state:mime-version:reply-to:from:date:message-id
+	:subject:to;
+	bh=CBNGWtYhb0le235ZMdWCo4rLbwZZ6NV0vmBpUR1qaRU=;
+	b=PVhaj7XRG77Q5WJf3AhXvjLJUAGGGb4eL2zMUeaUTFdfHuy8StAkOUx1vWDCIvlKHZ
+	ePXNQ9T0B9ghdBFOscM9/ayz44Gu6C4xZekYA1YIkvXRkNvWuCwetH80aRmwGKl+WFAo
+	TDoXyOoMAAcM4KnHYeidjcUa4vHB5hYfv2f0g7zXCYsDTpznvr7MJwf/ep3LZLczy5lW
+	0dP0Bts1dHB+JjyYqtX/vpoQRYSSitXr5mfwUM2GgPqc+PpMUfAmxjJ8OGeY7TDPZLB0
+	ElNCzWy4Als+BAngBHS1Eix3kJ9+jV7BVhofxoqXLvl4BLcV5COoGYWeGuc65GxypLGa
+	dJfQ==
+X-Gm-Message-State: ABUngvca9zZ5VOaHODahyT3ePyO37GOCDDDEsT2PfdR7zG4XKg2JpXFBUlLx4Hb1Jf8vRuRWD4tSaIk2KozD/A==
+X-Received: by 10.37.49.198 with SMTP id x189mr6047425ybx.39.1478526599907;
+	Mon, 07 Nov 2016 05:49:59 -0800 (PST)
 MIME-Version: 1.0
-Received: by 10.200.46.216 with HTTP; Mon, 7 Nov 2016 03:04:24 -0800 (PST)
-In-Reply-To: <150130c6-5eb9-66cc-462c-5b253fb63700@fatooh.org>
-References: <43313b6e-80c2-fafb-286b-47db8b180f6a@fatooh.org>
-	<08fec14a-a356-04c9-b135-80da3005efc3@gmail.com>
-	<3abef268-adaf-f324-94aa-6f97f7517ec0@fatooh.org>
-	<603e109a-e60a-0d2c-c246-4adaa022caef@gmail.com>
-	<150130c6-5eb9-66cc-462c-5b253fb63700@fatooh.org>
-From: Andrei Borzenkov <arvidjaar@gmail.com>
-Date: Mon, 7 Nov 2016 14:04:24 +0300
-Message-ID: <CAA91j0UzZ+kHpxzgJ5viqBYo3b-t8J=SJQye2MN=GXMqrKG3sQ@mail.gmail.com>
-Subject: Re: [PATCH] fix detection of non-LUKS CRYPT
-To: The development of GNU GRUB <grub-devel@gnu.org>
+Received: by 10.37.98.142 with HTTP; Mon, 7 Nov 2016 05:49:39 -0800 (PST)
+Reply-To: whiteheadm@acm.org
+From: tedheadster <tedheadster@gmail.com>
+Date: Mon, 7 Nov 2016 08:49:39 -0500
+Message-ID: <CAP8WD_bxGM--iZ22qvY60riX_N=XtTcAVUK_=ZmrnZppGWJPrg@mail.gmail.com>
+Subject: GRUB reboots system after loading kernel and initrd on 80486
+To: grub-devel@gnu.org
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2607:f8b0:400d:c09::243
+X-Received-From: 2607:f8b0:4002:c09::22d
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -66,97 +60,261 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 07 Nov 2016 11:04:28 -0000
+X-List-Received-Date: Mon, 07 Nov 2016 13:50:10 -0000
 
-On Mon, Nov 7, 2016 at 9:48 AM, Corey Hickey <bugfood-ml@fatooh.org> wrote:
-> On 2016-11-06 02:01, Andrei Borzenkov wrote:
->>
->> 06.11.2016 10:09, Corey Hickey =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
->>>
->>> On 2016-11-05 05:31, Andrei Borzenkov wrote:
->>>>>
->>>>> diff --git a/grub-core/osdep/devmapper/getroot.c
->>>>> b/grub-core/osdep/devmapper/getroot.c
->>>>> index 72e5582..a13a39c 100644
->>>>> --- a/grub-core/osdep/devmapper/getroot.c
->>>>> +++ b/grub-core/osdep/devmapper/getroot.c
->>>>> @@ -143,7 +143,7 @@ grub_util_get_dm_abstraction (const char *os_dev)
->>>>>        grub_free (uuid);
->>>>>        return GRUB_DEV_ABSTRACTION_LVM;
->>>>>      }
->>>>> -  if (strncmp (uuid, "CRYPT-LUKS1-", 4) =3D=3D 0)
->>>>> +  if (strncmp (uuid, "CRYPT-LUKS1-", 12) =3D=3D 0
->>>>
->>>>
->>>> Committed, thanks! We really need some wrapper around (strncmp (foo,
->>>> "bar", sizeof ("bar") - 1), but for now it is OK as bug fix.
->>>
->>>
->>> Excellent, you're welcome. That seemed like the most simple fix.
->>>
->>> I took a stab at adding such a wrapper, but there are a ton of files
->>> that could use it which I won't have a chance at being able to test. I
->>> can send in an untested patch if you want...
->>>
->>
->> Large scale replacement will have to wait until release, but we sure can
->> discuss (and add) macro itself. I'm leaning towards simple
->>
->> #define GRUB_IS_PREFIX(string,prefix) (strncmp((string), #prefix, sizeof
->> (#prefix) - 1) =3D=3D 0)
->>
->> Any other idea how to make it constant-safe?
->
->
-> I have to admit at this point that I never really got good at C, and most=
- of
-> that was years ago. If I understand correctly, though, the stringificatio=
-n
-> in your example macro makes "foo" into "\"foo\"", before sizeof() which
-> would not be suitable.
->
-> My initial idea matched your earlier example:
->
-> #define STARTS_WITH(s1, s2) (strncmp((s1), (s2), sizeof(s2) - 1) =3D=3D 0=
-)
->
-> Am I failing to see a use case where that breaks?
->
+GRUB developers,
+  I just installed GRUB 2.02~beta2-22+deb8u1 from the current Debian
+distribution. I am using it to boot an _old_ 80486 (squeeze)
+distribution on a second partition.
 
-char *prefix =3D "CRYPT-LUKS1-";
-sizeof (prefix) =3D=3D 4 or 8 depending on platform. Not 13 in any case.
+Legacy GRUB can load the old squeeze just fine. Current GRUB reboots
+the computer after attempting to boot the kernel.
 
-> The one bad thing I can see is that it can fail poorly if somebody revers=
-es
-> the arguments by mistake. In that case, sizeof(s2) returns the pointer si=
-ze
-> rather than the length of the string literal. I don't know how to enforce
-> that a macro argument be a string literal. An alternate idea is:
->
-> #define STARTS_WITH(s1, s2) (strncmp((s1), (s2), strlen(s2)) =3D=3D 0)
->
+I did a 'set debug=all' right before the 'linux' and 'initrd'
+commands. Below is the output.
 
-This adds additional overhead of function call instead of constant
-expression; unless we are sure gcc/clang are smart enough to reduce it
-for constant arguments.
+- Matthew
 
-> That should work with arguments in either order (though of course s2 is
-> expected to be smaller). I don't know of a drawback other than strlen
-> presumably being a bit slower, but I didn't get the impression any of the
-> code in question was performance-sensitive.
->
-
-For user space it probably does not matter much; but for boot time
-code it also increases code size and better be avoided.
-
-Even for user space it is called often so if we can reduce overhead,
-let's do it.
-
-> -Corey
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
+Loading Linux 3.19.0 ...
+script/script.c:65: free 0x3fd9690
+script/script.c:65: free 0x3fd96b0
+script/script.c:65: free 0x3fd96d0
+script/script.c:65: free 0x3fd9460
+script/script.c:65: free 0x3fd9490
+script/script.c:65: free 0x3fd94b0
+script/script.c:65: free 0x3fd94e0
+script/script.c:65: free 0x3fd9510
+script/script.c:65: free 0x3fd95d0
+script/script.c:65: free 0x3fd9640
+script/script.c:65: free 0x3fd9700
+script/script.c:65: free 0x3fd9720
+script/lexer.c:321: token 288 text [linux]
+script/script.c:50: malloc 0x3fd9600
+script/script.c:50: malloc 0x3fd95e0
+script/script.c:163: arglist
+script/script.c:50: malloc 0x3fd95b0
+script/lexer.c:321: token 289 text [/vmlinuz-3.19.0]
+script/script.c:50: malloc 0x3fd9450
+script/script.c:50: malloc 0x3fd9420
+script/script.c:163: arglist
+script/script.c:50: malloc 0x3fd93f0
+script/lexer.c:321: token 289 text
+[root=UUID=2f3af6c2-cccd-404e-9acd-
+284516364ab3]
+script/script.c:50: malloc 0x3fd92d0
+script/script.c:50: malloc 0x3fd9280
+script/script.c:163: arglist
+script/script.c:50: malloc 0x3fd9250
+script/lexer.c:321: token 288 text [ro]
+script/script.c:50: malloc 0x3fd9220
+script/script.c:50: malloc 0x3fd9200
+script/script.c:163: arglist
+script/script.c:50: malloc 0x3fd91d0
+script/lexer.c:321: token 259 text [
+]
+script/script.c:50: malloc 0x3fd91a0
+script/script.c:50: malloc 0x3fd9180
+script/script.c:198: cmdline
+script/script.c:50: malloc 0x3fd9150
+script/lexer.c:321: token 0 text []
+script/script.c:50: malloc 0x3fd9720
+script/script.c:50: malloc 0x3fd9700
+script/script.c:294: append command
+script/script.c:50: malloc 0x3fd96e0
+kern/disk.c:196: Opening `hd0,msdos1'...
+partmap/msdos.c:188: partition 0: flag 0x0, type 0x83, start 0x1, len 0xee6b2
+kern/fs.c:56: Detecting ext2...
+kern/disk.c:295: Closing `hd0'.
+kern/dl.c:600: module at 0x3fa25a0, size 0x3380
+kern/dl.c:624: relocating to 0x3fdee10
+kern/disk.c:196: Opening `hd0,msdos1'...
+partmap/msdos.c:188: partition 0: flag 0x0, type 0x83, start 0x1, len 0xee6b2
+kern/fs.c:56: Detecting ext2...
+kern/disk.c:295: Closing `hd0'.
+kern/dl.c:600: module at 0x3f9eb30, size 0x3a60
+kern/dl.c:624: relocating to 0x3fdc680
+kern/disk.c:196: Opening `hd0,msdos1'...
+partmap/msdos.c:188: partition 0: flag 0x0, type 0x83, start 0x1, len 0xee6b2
+kern/fs.c:56: Detecting ext2...
+kern/disk.c:295: Closing `hd0'.
+kern/dl.c:600: module at 0x3e6bc70, size 0x217c
+kern/dl.c:624: relocating to 0x3fdc510
+kern/dl.c:557: flushing 0x1f63 bytes at 0x3fd9840
+kern/dl.c:647: module name: mmap
+kern/dl.c:648: init function: 0x3fda869
+kern/dl.c:557: flushing 0x37d4 bytes at 0x3e6a610
+kern/dl.c:647: module name: relocator
+kern/dl.c:648: init function: 0x0
+kern/dl.c:557: flushing 0x357a bytes at 0x3f9f010
+kern/dl.c:647: module name: linux
+kern/dl.c:648: init function: 0x3fa002b
+kern/disk.c:196: Opening `hd0,msdos1'...
+partmap/msdos.c:188: partition 0: flag 0x0, type 0x83, start 0x1, len 0xee6b2
+kern/fs.c:56: Detecting ext2...
+lib/relocator.c:115: relocators_size=7
+lib/relocator.c:1385: chunks = 0x0
+lib/relocator.c:434: trying to allocate in 0x1000000-0x1000000 aligned 0x1 size
+0x882000
+lib/relocator.c:1411: Adjusted limits from 1000000-1000000 to 0-ffffffff
+lib/relocator.c:434: trying to allocate in 0x0-0xffffffff aligned 0x1 size
+0x882000
+lib/relocator.c:1186: allocated: 0x100000+0x882000
+lib/relocator.c:1466: relocators_size=7
+lib/relocator.c:1474: relocators_size=39
+lib/relocator.c:1480: cur = 0x4099ce0, next = 0x0
+loader/i386/linux.c:256: prot_mode_mem = 0x100000, prot_mode_target = 1000000,
+prot_size = 882000
+loader/i386/linux.c:915: bzImage, setup=0x3e00, size=0x882000
+kern/disk.c:295: Closing `hd0'.
+script/script.c:65: free 0x3fd96e0
+script/script.c:65: free 0x3fd9700
+script/script.c:65: free 0x3fd9720
+script/script.c:65: free 0x3fd9150
+script/script.c:65: free 0x3fd9180
+script/script.c:65: free 0x3fd91a0
+script/script.c:65: free 0x3fd91d0
+script/script.c:65: free 0x3fd9200
+script/script.c:65: free 0x3fd9220
+script/script.c:65: free 0x3fd9250
+script/script.c:65: free 0x3fd9280
+script/script.c:65: free 0x3fd92d0
+script/script.c:65: free 0x3fd93f0
+script/script.c:65: free 0x3fd9420
+script/script.c:65: free 0x3fd9450
+script/script.c:65: free 0x3fd95b0
+script/script.c:65: free 0x3fd95e0
+script/script.c:65: free 0x3fd9600
+script/lexer.c:321: token 288 text [echo]
+script/script.c:50: malloc 0x3fa37b0
+script/script.c:50: malloc 0x3fa3790
+script/script.c:163: arglist
+script/script.c:50: malloc 0x3fa3760
+script/lexer.c:321: token 289 text []
+script/script.c:50: malloc 0x3fa3600
+script/script.c:50: malloc 0x3fa35e0
+script/lexer.c:321: token 289 text [Loading initial ramdisk ...]
+script/script.c:50: malloc 0x3fa35b0
+script/script.c:50: malloc 0x3fa3570
+script/lexer.c:321: token 289 text []
+script/script.c:50: malloc 0x3fa36f0
+script/script.c:50: malloc 0x3fa3550
+script/script.c:163: arglist
+script/script.c:50: malloc 0x3fa3520
+script/lexer.c:321: token 259 text [
+]
+script/script.c:50: malloc 0x3fa34f0
+script/script.c:50: malloc 0x3fa34d0
+script/script.c:198: cmdline
+script/script.c:50: malloc 0x3fa34a0
+script/lexer.c:321: token 0 text []
+script/script.c:50: malloc 0x3fa3890
+script/script.c:50: malloc 0x3fa3870
+script/script.c:294: append command
+script/script.c:50: malloc 0x3fa3850
+Loading initial ramdisk ...
+script/script.c:65: free 0x3fa3850
+script/script.c:65: free 0x3fa3870
+script/script.c:65: free 0x3fa3890
+script/script.c:65: free 0x3fa34a0
+script/script.c:65: free 0x3fa34d0
+script/script.c:65: free 0x3fa34f0
+script/script.c:65: free 0x3fa3520
+script/script.c:65: free 0x3fa3550
+script/script.c:65: free 0x3fa36f0
+script/script.c:65: free 0x3fa3570
+script/script.c:65: free 0x3fa35b0
+script/script.c:65: free 0x3fa35e0
+script/script.c:65: free 0x3fa3600
+script/script.c:65: free 0x3fa3760
+script/script.c:65: free 0x3fa3790
+script/script.c:65: free 0x3fa37b0
+script/lexer.c:321: token 288 text [initrd]
+script/script.c:50: malloc 0x3fa37d0
+script/script.c:50: malloc 0x3fa37b0
+script/script.c:163: arglist
+script/script.c:50: malloc 0x3fa3780
+script/lexer.c:321: token 289 text [/initrd.img-3.19.0]
+script/script.c:50: malloc 0x3fa3620
+script/script.c:50: malloc 0x3fa35f0
+script/script.c:163: arglist
+script/script.c:50: malloc 0x3fa35c0
+script/lexer.c:321: token 259 text [
+]
+script/script.c:50: malloc 0x3fa3590
+script/script.c:50: malloc 0x3fa3570
+script/script.c:198: cmdline
+script/script.c:50: malloc 0x3fa3540
+script/lexer.c:321: token 0 text []
+script/script.c:50: malloc 0x3fa3890
+script/script.c:50: malloc 0x3fa3870
+script/script.c:294: append command
+script/script.c:50: malloc 0x3fa3850
+kern/disk.c:196: Opening `hd0,msdos1'...
+partmap/msdos.c:188: partition 0: flag 0x0, type 0x83, start 0x1, len 0xee6b2
+kern/fs.c:56: Detecting ext2...
+lib/relocator.c:1385: chunks = 0x4099ce0
+lib/relocator.c:434: trying to allocate in 0x1882000-0x37d62000 aligned 0x1000
+size 0x28dfc0
+lib/relocator.c:1186: allocated: 0x37a7000+0x28dfc0
+lib/relocator.c:1397: allocated 0x37a7000/0x37a7000
+lib/relocator.c:1398: chunks = 0x4099ce0
+loader/i386/linux.c:1167: Initrd, addr=0x37d62000, size=0x28dfc0
+kern/disk.c:295: Closing `hd0'.
+script/script.c:65: free 0x3fa3850
+script/script.c:65: free 0x3fa3870
+script/script.c:65: free 0x3fa3890
+script/script.c:65: free 0x3fa3540
+script/script.c:65: free 0x3fa3570
+script/script.c:65: free 0x3fa3590
+script/script.c:65: free 0x3fa35c0
+script/script.c:65: free 0x3fa35f0
+script/script.c:65: free 0x3fa3620
+script/script.c:65: free 0x3fa3780
+script/script.c:65: free 0x3fa37b0
+script/script.c:65: free 0x3fa37d0
+script/lexer.c:321: token 259 text [
+]
+script/script.c:50: malloc 0x3fa37f0
+script/script.c:50: malloc 0x3fa37d0
+script/lexer.c:321: token 0 text []
+script/script.c:50: malloc 0x3fa3890
+script/script.c:50: malloc 0x3fa37b0
+script/script.c:65: free 0x3fa37b0
+script/script.c:65: free 0x3fa3890
+script/script.c:65: free 0x3fa37d0
+script/script.c:65: free 0x3fa37f0
+loader/i386/linux.c:572: real_size = 5000, mmap_size = 2000
+loader/i386/linux.c:426: addr = 10000, size = 80000, need_size = 5000
+loader/i386/linux.c:584: real_mode_target = 8b000, real_size = 5000,
+efi_mmap_size = 0
+lib/relocator.c:1239: min_addr = 0x0, max_addr = 0x100000, target = 0x8b000
+lib/relocator.c:434: trying to allocate in 0x0-0xffffffff aligned 0x1 size
+0x5000
+lib/relocator.c:1186: allocated: 0x40ed220+0x5000
+lib/relocator.c:1275: allocated 0x40ed220/0x8b000
+lib/relocator.c:1293: relocators_size=39
+lib/relocator.c:1301: relocators_size=61
+lib/relocator.c:1308: cur = 0x3fe3eb0, next = 0x3fdc270
+loader/i386/linux.c:601: real_mode_mem = 0x40ed220
+loader/i386/linux.c:611: code32_start = 1000000
+lib/relocator.c:1385: chunks = 0x3fe3eb0
+lib/relocator.c:434: trying to allocate in 0x1000-0xffffff2f aligned 0x10 size
+0xd0
+lib/relocator.c:1186: allocated: 0x982000+0xd0
+lib/relocator.c:1397: allocated 0x982000/0x982000
+lib/relocator.c:1398: chunks = 0x3fe3eb0
+lib/relocator.c:1521: Preparing relocs (size=61)
+lib/relocator.c:434: trying to allocate in 0x0-0xffffffc3 aligned 0x1 size
+0x3d
+lib/relocator.c:1186: allocated: 0x9820d0+0x3d
+lib/relocator.c:1533: Relocs allocated at 0x9820d0
+lib/relocator.c:1548: chunk 0x982000->0x982000, 0xd0
+lib/relocator.c:1548: chunk 0x40ed220->0x8b000, 0x5000
+lib/relocator.c:1548: chunk 0x37a7000->0x37a7000, 0x28dfc0
+lib/relocator.c:1548: chunk 0x100000->0x1000000, 0x882000
+lib/relocator.c:1592: sorted chunk 0x100000->0x1000000, 0x882000
+lib/relocator.c:1592: sorted chunk 0x982000->0x982000, 0xd0
+lib/relocator.c:1592: sorted chunk 0x37a7000->0x37a7000, 0x28dfc0
+lib/relocator.c:1592: sorted chunk 0x40ed220->0x8b000, 0x5000
+(system reboots at this point)
 
