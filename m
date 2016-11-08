@@ -1,54 +1,59 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1c3kJP-0004xN-GS
-	for mharc-grub-devel@gnu.org; Mon, 07 Nov 2016 08:50:11 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:58692)
+	id 1c4C7K-0001qi-RC
+	for mharc-grub-devel@gnu.org; Tue, 08 Nov 2016 14:31:34 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:54988)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <tedheadster@gmail.com>) id 1c3kJG-0004qy-UF
-	for grub-devel@gnu.org; Mon, 07 Nov 2016 08:50:09 -0500
+	(envelope-from <szahur@google.com>) id 1c4C7H-0001oz-W7
+	for grub-devel@gnu.org; Tue, 08 Nov 2016 14:31:34 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <tedheadster@gmail.com>) id 1c3kJF-000564-EI
-	for grub-devel@gnu.org; Mon, 07 Nov 2016 08:50:03 -0500
-Received: from mail-yb0-x22d.google.com ([2607:f8b0:4002:c09::22d]:34508)
+	(envelope-from <szahur@google.com>) id 1c4C7G-0000NW-42
+	for grub-devel@gnu.org; Tue, 08 Nov 2016 14:31:32 -0500
+Received: from mail-wm0-x22d.google.com ([2a00:1450:400c:c09::22d]:38891)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <tedheadster@gmail.com>)
-	id 1c3kJF-00055v-9H
-	for grub-devel@gnu.org; Mon, 07 Nov 2016 08:50:01 -0500
-Received: by mail-yb0-x22d.google.com with SMTP id d59so16492937ybi.1
-	for <grub-devel@gnu.org>; Mon, 07 Nov 2016 05:50:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:reply-to:from:date:message-id:subject:to;
-	bh=CBNGWtYhb0le235ZMdWCo4rLbwZZ6NV0vmBpUR1qaRU=;
-	b=tbZEVcaI1tlQATaVmz8+agsLflJtdTcTBh8cp2t99ZIcigqAEuB3Zo0y6B+0DixyIH
-	7JWaLwjURfQ0LBjGGv6GLgRR5joyzXgp++01lb8MH/dJxEOkOirPEITmoH5Iq2L9bkKW
-	qvYAiCORWd0GqFA70TD7aITICK/rQfsuc/+MmI9rEd+BVHm35veqionOIx6iV70FPZ2c
-	F+wrFHQpot9MR2IbgLbQZnZ4FysP5rbFEHOnDcpSAZ54o5UjpzHi7GzFAmsOPCXspfwh
-	6MgE0lKNY93qFRbVFG5onwuzXZSdAW9Jj878DKeHJzB7Pd3JiGuOGygv216nqTkR2ZrP
-	73oQ==
+	(Exim 4.71) (envelope-from <szahur@google.com>) id 1c4C7F-0000Ly-OS
+	for grub-devel@gnu.org; Tue, 08 Nov 2016 14:31:30 -0500
+Received: by mail-wm0-x22d.google.com with SMTP id f82so201273362wmf.1
+	for <grub-devel@gnu.org>; Tue, 08 Nov 2016 11:31:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=20120113;
+	h=mime-version:in-reply-to:references:from:date:message-id:subject:to
+	:cc; bh=/0M9QihGM/v6TwkAxaS60spO/Mq8+Y+6N7mOyOW+4+k=;
+	b=DCrCTAVEI/HrqxFr9SP6fkVe5fE6csF7yZWurSdmfP2ZoHFl1sU/63g1ZskXreh5Vq
+	bkE8AJ+PNS1MewbDRTxHCYnwukH/b9e96Y+gDnb53TEtD23jQr9GMDU/S3/27CFqDefi
+	WJ0boaFhJmEGW/8TY8O1xzFM9i1j/f0yYnzB3llB6pnBlvF6lBRhgWFxH5JbGYWxN2YO
+	BCwjkQgk1VtIPomY6yObHYF31/KJAin1i3coI7ix/JPPdEIZ0KL/d72uhJx2giHb3n9C
+	OpKtMUBpMysqtevdUqM6qIJcmYrfO7j4hqqFNvuI6LCvr1v6J51Rd8XHEtkPr9U6c0Rl
+	YS9A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20130820;
-	h=x-gm-message-state:mime-version:reply-to:from:date:message-id
-	:subject:to;
-	bh=CBNGWtYhb0le235ZMdWCo4rLbwZZ6NV0vmBpUR1qaRU=;
-	b=PVhaj7XRG77Q5WJf3AhXvjLJUAGGGb4eL2zMUeaUTFdfHuy8StAkOUx1vWDCIvlKHZ
-	ePXNQ9T0B9ghdBFOscM9/ayz44Gu6C4xZekYA1YIkvXRkNvWuCwetH80aRmwGKl+WFAo
-	TDoXyOoMAAcM4KnHYeidjcUa4vHB5hYfv2f0g7zXCYsDTpznvr7MJwf/ep3LZLczy5lW
-	0dP0Bts1dHB+JjyYqtX/vpoQRYSSitXr5mfwUM2GgPqc+PpMUfAmxjJ8OGeY7TDPZLB0
-	ElNCzWy4Als+BAngBHS1Eix3kJ9+jV7BVhofxoqXLvl4BLcV5COoGYWeGuc65GxypLGa
-	dJfQ==
-X-Gm-Message-State: ABUngvca9zZ5VOaHODahyT3ePyO37GOCDDDEsT2PfdR7zG4XKg2JpXFBUlLx4Hb1Jf8vRuRWD4tSaIk2KozD/A==
-X-Received: by 10.37.49.198 with SMTP id x189mr6047425ybx.39.1478526599907;
-	Mon, 07 Nov 2016 05:49:59 -0800 (PST)
+	h=x-gm-message-state:mime-version:in-reply-to:references:from:date
+	:message-id:subject:to:cc;
+	bh=/0M9QihGM/v6TwkAxaS60spO/Mq8+Y+6N7mOyOW+4+k=;
+	b=iliO08V0Yd2Q7bQakX+1Xfbr0gCZhW/HYpm+vJSDmjTvU43wkr0Gsh5PWwEmZmGQNv
+	kyRPeLnrZrj7qGUPVanbB18QfqeWXa+WN0/G9E5CGCEG5oVokP9b6vZn8hYBuLgPNBEF
+	SkB4tJmmW1ZqCrE6puivvA902Q0jeo8tvb+J0KvOESqedrDT7VEr3IExpMyeHTnYymOK
+	bK5VROXoVzAuoTEztZNn/Ar5nv7XCegAvx58eXN0l9Q/U3anzjvrdr+rrJ3aOu1y7LXA
+	lsV87lP0B23eT1LKyrI9AY8tcoeJkeL8os3wYRas3v+65tIWfiDJ6JOs10wuTV5VCVHq
+	1zWg==
+X-Gm-Message-State: ABUngvdz3qLRJDd6z/sqFO5LSFYHo0N3DkDjRhUTvVM359QFFBir3ubgrLIAmKen2Unc7TC/BfSiO6xNh5SVXHka
+X-Received: by 10.28.45.142 with SMTP id t136mr6357272wmt.110.1478633487742;
+	Tue, 08 Nov 2016 11:31:27 -0800 (PST)
 MIME-Version: 1.0
-Received: by 10.37.98.142 with HTTP; Mon, 7 Nov 2016 05:49:39 -0800 (PST)
-Reply-To: whiteheadm@acm.org
-From: tedheadster <tedheadster@gmail.com>
-Date: Mon, 7 Nov 2016 08:49:39 -0500
-Message-ID: <CAP8WD_bxGM--iZ22qvY60riX_N=XtTcAVUK_=ZmrnZppGWJPrg@mail.gmail.com>
-Subject: GRUB reboots system after loading kernel and initrd on 80486
-To: grub-devel@gnu.org
-Content-Type: text/plain; charset=UTF-8
+Received: by 10.28.14.72 with HTTP; Tue, 8 Nov 2016 11:31:27 -0800 (PST)
+In-Reply-To: <ff7f1fd9-f487-0909-ab23-b5b8a767851f@gmail.com>
+References: <CAP=G5ieRUztQ=kaVg9oFOeAdqUvqgU=e8J7MJ1Si9QP1hGCThw@mail.gmail.com>
+	<CAA91j0Ubz1xphVaO-8kTCEw3dVDLUSst+gHrY=6jcKRYQtOfww@mail.gmail.com>
+	<CAP=G5icnk-kdsurFdP_5UcL5QNhr7SvWv0w7suG+j+mWvs9xSQ@mail.gmail.com>
+	<ff7f1fd9-f487-0909-ab23-b5b8a767851f@gmail.com>
+From: Samee Zahur <szahur@google.com>
+Date: Tue, 8 Nov 2016 11:31:27 -0800
+Message-ID: <CAP=G5idBZQPbEn0NMmjTwZv_mYT81c8xbix5F7Kq_+rTf2A2ZA@mail.gmail.com>
+Subject: Re: Patch: Allow Ext4 partitions with encrypted directories.
+To: Andrei Borzenkov <arvidjaar@gmail.com>
+Cc: bug-grub <bug-grub@gnu.org>,
+	The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: multipart/alternative; boundary=001a11423f44caa9690540cf2f95
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2607:f8b0:4002:c09::22d
+X-Received-From: 2a00:1450:400c:c09::22d
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -60,261 +65,323 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 07 Nov 2016 13:50:10 -0000
+X-List-Received-Date: Tue, 08 Nov 2016 19:31:34 -0000
 
-GRUB developers,
-  I just installed GRUB 2.02~beta2-22+deb8u1 from the current Debian
-distribution. I am using it to boot an _old_ 80486 (squeeze)
-distribution on a second partition.
+--001a11423f44caa9690540cf2f95
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-Legacy GRUB can load the old squeeze just fine. Current GRUB reboots
-the computer after attempting to boot the kernel.
+It should be possible, but I'm not sure if I can test that patch (both for
+lack of knowledge, and time constraints). I am happy to send the patch over
+if somebody else wants to take over testing it.
 
-I did a 'set debug=all' right before the 'linux' and 'initrd'
-commands. Below is the output.
+Here's what my patch would probably do:
+In grub-core/fs/ext2.c, at the end of grub_ext2_read_inode, it can test
+inode->flags to see if it's encrypted. If so, return some error code
+(suggestions?). I think that will do the trick, although I'm not familiar
+with grub enough to know for sure.
 
-- Matthew
+Testing: it requires creating scenario grub tries to access a file that it
+doesn't normally do during the boot process, and observe what the error is.
+Possibly using grub shell? Not sure.
 
-Loading Linux 3.19.0 ...
-script/script.c:65: free 0x3fd9690
-script/script.c:65: free 0x3fd96b0
-script/script.c:65: free 0x3fd96d0
-script/script.c:65: free 0x3fd9460
-script/script.c:65: free 0x3fd9490
-script/script.c:65: free 0x3fd94b0
-script/script.c:65: free 0x3fd94e0
-script/script.c:65: free 0x3fd9510
-script/script.c:65: free 0x3fd95d0
-script/script.c:65: free 0x3fd9640
-script/script.c:65: free 0x3fd9700
-script/script.c:65: free 0x3fd9720
-script/lexer.c:321: token 288 text [linux]
-script/script.c:50: malloc 0x3fd9600
-script/script.c:50: malloc 0x3fd95e0
-script/script.c:163: arglist
-script/script.c:50: malloc 0x3fd95b0
-script/lexer.c:321: token 289 text [/vmlinuz-3.19.0]
-script/script.c:50: malloc 0x3fd9450
-script/script.c:50: malloc 0x3fd9420
-script/script.c:163: arglist
-script/script.c:50: malloc 0x3fd93f0
-script/lexer.c:321: token 289 text
-[root=UUID=2f3af6c2-cccd-404e-9acd-
-284516364ab3]
-script/script.c:50: malloc 0x3fd92d0
-script/script.c:50: malloc 0x3fd9280
-script/script.c:163: arglist
-script/script.c:50: malloc 0x3fd9250
-script/lexer.c:321: token 288 text [ro]
-script/script.c:50: malloc 0x3fd9220
-script/script.c:50: malloc 0x3fd9200
-script/script.c:163: arglist
-script/script.c:50: malloc 0x3fd91d0
-script/lexer.c:321: token 259 text [
-]
-script/script.c:50: malloc 0x3fd91a0
-script/script.c:50: malloc 0x3fd9180
-script/script.c:198: cmdline
-script/script.c:50: malloc 0x3fd9150
-script/lexer.c:321: token 0 text []
-script/script.c:50: malloc 0x3fd9720
-script/script.c:50: malloc 0x3fd9700
-script/script.c:294: append command
-script/script.c:50: malloc 0x3fd96e0
-kern/disk.c:196: Opening `hd0,msdos1'...
-partmap/msdos.c:188: partition 0: flag 0x0, type 0x83, start 0x1, len 0xee6b2
-kern/fs.c:56: Detecting ext2...
-kern/disk.c:295: Closing `hd0'.
-kern/dl.c:600: module at 0x3fa25a0, size 0x3380
-kern/dl.c:624: relocating to 0x3fdee10
-kern/disk.c:196: Opening `hd0,msdos1'...
-partmap/msdos.c:188: partition 0: flag 0x0, type 0x83, start 0x1, len 0xee6b2
-kern/fs.c:56: Detecting ext2...
-kern/disk.c:295: Closing `hd0'.
-kern/dl.c:600: module at 0x3f9eb30, size 0x3a60
-kern/dl.c:624: relocating to 0x3fdc680
-kern/disk.c:196: Opening `hd0,msdos1'...
-partmap/msdos.c:188: partition 0: flag 0x0, type 0x83, start 0x1, len 0xee6b2
-kern/fs.c:56: Detecting ext2...
-kern/disk.c:295: Closing `hd0'.
-kern/dl.c:600: module at 0x3e6bc70, size 0x217c
-kern/dl.c:624: relocating to 0x3fdc510
-kern/dl.c:557: flushing 0x1f63 bytes at 0x3fd9840
-kern/dl.c:647: module name: mmap
-kern/dl.c:648: init function: 0x3fda869
-kern/dl.c:557: flushing 0x37d4 bytes at 0x3e6a610
-kern/dl.c:647: module name: relocator
-kern/dl.c:648: init function: 0x0
-kern/dl.c:557: flushing 0x357a bytes at 0x3f9f010
-kern/dl.c:647: module name: linux
-kern/dl.c:648: init function: 0x3fa002b
-kern/disk.c:196: Opening `hd0,msdos1'...
-partmap/msdos.c:188: partition 0: flag 0x0, type 0x83, start 0x1, len 0xee6b2
-kern/fs.c:56: Detecting ext2...
-lib/relocator.c:115: relocators_size=7
-lib/relocator.c:1385: chunks = 0x0
-lib/relocator.c:434: trying to allocate in 0x1000000-0x1000000 aligned 0x1 size
-0x882000
-lib/relocator.c:1411: Adjusted limits from 1000000-1000000 to 0-ffffffff
-lib/relocator.c:434: trying to allocate in 0x0-0xffffffff aligned 0x1 size
-0x882000
-lib/relocator.c:1186: allocated: 0x100000+0x882000
-lib/relocator.c:1466: relocators_size=7
-lib/relocator.c:1474: relocators_size=39
-lib/relocator.c:1480: cur = 0x4099ce0, next = 0x0
-loader/i386/linux.c:256: prot_mode_mem = 0x100000, prot_mode_target = 1000000,
-prot_size = 882000
-loader/i386/linux.c:915: bzImage, setup=0x3e00, size=0x882000
-kern/disk.c:295: Closing `hd0'.
-script/script.c:65: free 0x3fd96e0
-script/script.c:65: free 0x3fd9700
-script/script.c:65: free 0x3fd9720
-script/script.c:65: free 0x3fd9150
-script/script.c:65: free 0x3fd9180
-script/script.c:65: free 0x3fd91a0
-script/script.c:65: free 0x3fd91d0
-script/script.c:65: free 0x3fd9200
-script/script.c:65: free 0x3fd9220
-script/script.c:65: free 0x3fd9250
-script/script.c:65: free 0x3fd9280
-script/script.c:65: free 0x3fd92d0
-script/script.c:65: free 0x3fd93f0
-script/script.c:65: free 0x3fd9420
-script/script.c:65: free 0x3fd9450
-script/script.c:65: free 0x3fd95b0
-script/script.c:65: free 0x3fd95e0
-script/script.c:65: free 0x3fd9600
-script/lexer.c:321: token 288 text [echo]
-script/script.c:50: malloc 0x3fa37b0
-script/script.c:50: malloc 0x3fa3790
-script/script.c:163: arglist
-script/script.c:50: malloc 0x3fa3760
-script/lexer.c:321: token 289 text []
-script/script.c:50: malloc 0x3fa3600
-script/script.c:50: malloc 0x3fa35e0
-script/lexer.c:321: token 289 text [Loading initial ramdisk ...]
-script/script.c:50: malloc 0x3fa35b0
-script/script.c:50: malloc 0x3fa3570
-script/lexer.c:321: token 289 text []
-script/script.c:50: malloc 0x3fa36f0
-script/script.c:50: malloc 0x3fa3550
-script/script.c:163: arglist
-script/script.c:50: malloc 0x3fa3520
-script/lexer.c:321: token 259 text [
-]
-script/script.c:50: malloc 0x3fa34f0
-script/script.c:50: malloc 0x3fa34d0
-script/script.c:198: cmdline
-script/script.c:50: malloc 0x3fa34a0
-script/lexer.c:321: token 0 text []
-script/script.c:50: malloc 0x3fa3890
-script/script.c:50: malloc 0x3fa3870
-script/script.c:294: append command
-script/script.c:50: malloc 0x3fa3850
-Loading initial ramdisk ...
-script/script.c:65: free 0x3fa3850
-script/script.c:65: free 0x3fa3870
-script/script.c:65: free 0x3fa3890
-script/script.c:65: free 0x3fa34a0
-script/script.c:65: free 0x3fa34d0
-script/script.c:65: free 0x3fa34f0
-script/script.c:65: free 0x3fa3520
-script/script.c:65: free 0x3fa3550
-script/script.c:65: free 0x3fa36f0
-script/script.c:65: free 0x3fa3570
-script/script.c:65: free 0x3fa35b0
-script/script.c:65: free 0x3fa35e0
-script/script.c:65: free 0x3fa3600
-script/script.c:65: free 0x3fa3760
-script/script.c:65: free 0x3fa3790
-script/script.c:65: free 0x3fa37b0
-script/lexer.c:321: token 288 text [initrd]
-script/script.c:50: malloc 0x3fa37d0
-script/script.c:50: malloc 0x3fa37b0
-script/script.c:163: arglist
-script/script.c:50: malloc 0x3fa3780
-script/lexer.c:321: token 289 text [/initrd.img-3.19.0]
-script/script.c:50: malloc 0x3fa3620
-script/script.c:50: malloc 0x3fa35f0
-script/script.c:163: arglist
-script/script.c:50: malloc 0x3fa35c0
-script/lexer.c:321: token 259 text [
-]
-script/script.c:50: malloc 0x3fa3590
-script/script.c:50: malloc 0x3fa3570
-script/script.c:198: cmdline
-script/script.c:50: malloc 0x3fa3540
-script/lexer.c:321: token 0 text []
-script/script.c:50: malloc 0x3fa3890
-script/script.c:50: malloc 0x3fa3870
-script/script.c:294: append command
-script/script.c:50: malloc 0x3fa3850
-kern/disk.c:196: Opening `hd0,msdos1'...
-partmap/msdos.c:188: partition 0: flag 0x0, type 0x83, start 0x1, len 0xee6b2
-kern/fs.c:56: Detecting ext2...
-lib/relocator.c:1385: chunks = 0x4099ce0
-lib/relocator.c:434: trying to allocate in 0x1882000-0x37d62000 aligned 0x1000
-size 0x28dfc0
-lib/relocator.c:1186: allocated: 0x37a7000+0x28dfc0
-lib/relocator.c:1397: allocated 0x37a7000/0x37a7000
-lib/relocator.c:1398: chunks = 0x4099ce0
-loader/i386/linux.c:1167: Initrd, addr=0x37d62000, size=0x28dfc0
-kern/disk.c:295: Closing `hd0'.
-script/script.c:65: free 0x3fa3850
-script/script.c:65: free 0x3fa3870
-script/script.c:65: free 0x3fa3890
-script/script.c:65: free 0x3fa3540
-script/script.c:65: free 0x3fa3570
-script/script.c:65: free 0x3fa3590
-script/script.c:65: free 0x3fa35c0
-script/script.c:65: free 0x3fa35f0
-script/script.c:65: free 0x3fa3620
-script/script.c:65: free 0x3fa3780
-script/script.c:65: free 0x3fa37b0
-script/script.c:65: free 0x3fa37d0
-script/lexer.c:321: token 259 text [
-]
-script/script.c:50: malloc 0x3fa37f0
-script/script.c:50: malloc 0x3fa37d0
-script/lexer.c:321: token 0 text []
-script/script.c:50: malloc 0x3fa3890
-script/script.c:50: malloc 0x3fa37b0
-script/script.c:65: free 0x3fa37b0
-script/script.c:65: free 0x3fa3890
-script/script.c:65: free 0x3fa37d0
-script/script.c:65: free 0x3fa37f0
-loader/i386/linux.c:572: real_size = 5000, mmap_size = 2000
-loader/i386/linux.c:426: addr = 10000, size = 80000, need_size = 5000
-loader/i386/linux.c:584: real_mode_target = 8b000, real_size = 5000,
-efi_mmap_size = 0
-lib/relocator.c:1239: min_addr = 0x0, max_addr = 0x100000, target = 0x8b000
-lib/relocator.c:434: trying to allocate in 0x0-0xffffffff aligned 0x1 size
-0x5000
-lib/relocator.c:1186: allocated: 0x40ed220+0x5000
-lib/relocator.c:1275: allocated 0x40ed220/0x8b000
-lib/relocator.c:1293: relocators_size=39
-lib/relocator.c:1301: relocators_size=61
-lib/relocator.c:1308: cur = 0x3fe3eb0, next = 0x3fdc270
-loader/i386/linux.c:601: real_mode_mem = 0x40ed220
-loader/i386/linux.c:611: code32_start = 1000000
-lib/relocator.c:1385: chunks = 0x3fe3eb0
-lib/relocator.c:434: trying to allocate in 0x1000-0xffffff2f aligned 0x10 size
-0xd0
-lib/relocator.c:1186: allocated: 0x982000+0xd0
-lib/relocator.c:1397: allocated 0x982000/0x982000
-lib/relocator.c:1398: chunks = 0x3fe3eb0
-lib/relocator.c:1521: Preparing relocs (size=61)
-lib/relocator.c:434: trying to allocate in 0x0-0xffffffc3 aligned 0x1 size
-0x3d
-lib/relocator.c:1186: allocated: 0x9820d0+0x3d
-lib/relocator.c:1533: Relocs allocated at 0x9820d0
-lib/relocator.c:1548: chunk 0x982000->0x982000, 0xd0
-lib/relocator.c:1548: chunk 0x40ed220->0x8b000, 0x5000
-lib/relocator.c:1548: chunk 0x37a7000->0x37a7000, 0x28dfc0
-lib/relocator.c:1548: chunk 0x100000->0x1000000, 0x882000
-lib/relocator.c:1592: sorted chunk 0x100000->0x1000000, 0x882000
-lib/relocator.c:1592: sorted chunk 0x982000->0x982000, 0xd0
-lib/relocator.c:1592: sorted chunk 0x37a7000->0x37a7000, 0x28dfc0
-lib/relocator.c:1592: sorted chunk 0x40ed220->0x8b000, 0x5000
-(system reboots at this point)
+Status without any additional files, as things stand:
+I have tested on machines here, and things work without a problem. grub
+will not return garbage in the sense of arbitrary data from unknown blocks
+of disk ... it will return a valid, well-structured file with actual
+ciphertext. This was never a problem since, in our configuration, grub
+never tries to access files with names it doesn't recognize.
+
+So we can either:
+1) Have me send a patch for proper detection so that somebody else can test
+it.
+2) Accept the current patch as is, given I have already tested it.
+3) Ignore it, and not add this feature to grub at this point.
+
+Let me know what you want do.
+
+On Sun, Nov 6, 2016 at 12:08 AM, Andrei Borzenkov <arvidjaar@gmail.com>
+wrote:
+
+> 03.11.2016 20:24, Samee Zahur =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
+> >> Hmm ... I had to sign contributor agreement that transfers copyright
+> >> to FSF. Not that I care personally but that may be problem ...
+> >
+> > Yeah, I don't personally care either. If someone at FSF raises an issue=
+,
+> I
+> > can reach out to legal experts here. But this is not the first time
+> Google
+> > (C) has been checked into GRUB. We patch FSF GNU code all the time.
+> >
+> >> And what happens when grub does see encrypted content? Returning
+> >> garbage is not an option here.
+> >
+> > Good question. The files simply won't be found. The filenames are also
+> > garbled, so GRUB won't find the files it's looking for.
+> >
+>
+> Do you mean that if grub tries to open this garbled name it succeeds? Is
+> it possible to detect that directory is encrypted? Then we should refuse
+> to access this directory with clear explanation.
+>
+> > On Thu, Nov 3, 2016 at 8:16 AM, Andrei Borzenkov <arvidjaar@gmail.com>
+> > wrote:
+> >
+> >> On Wed, Nov 2, 2016 at 12:22 AM, Samee Zahur <szahur@google.com> wrote=
+:
+> >>> Ext4 filesystem now allows users to choose directory trees to be stor=
+ed
+> >>> encrypted. However, GRUB refuses to boot from such partitions, even i=
+f
+> >> none
+> >>> of the boot-critical files are actually affected. The following patch
+> >> fixes
+> >>> this. It was tested on the latest release version of ext4.
+> >>>
+> >>> Please let me know if more information is needed.
+> >>>
+> >>> diff --git a/grub-core/fs/ext2.c b/grub-core/fs/ext2.c
+> >>> index cdce63b..eca10e4 100644
+> >>> --- a/grub-core/fs/ext2.c
+> >>> +++ b/grub-core/fs/ext2.c
+> >>> @@ -2,6 +2,7 @@
+> >>>  /*
+> >>>   *  GRUB  --  GRand Unified Bootloader
+> >>>   *  Copyright (C) 2003,2004,2005,2007,2008,2009  Free Software
+> >> Foundation,
+> >>> Inc.
+> >>> + *  Copyright (C) 2016 Google, Inc.
+> >>>   *
+> >>
+> >> Hmm ... I had to sign contributor agreement that transfers copyright
+> >> to FSF. Not that I care personally but that may be problem ...
+> >>
+> >>>   *  GRUB is free software: you can redistribute it and/or modify
+> >>>   *  it under the terms of the GNU General Public License as publishe=
+d
+> by
+> >>> @@ -102,6 +103,7 @@ GRUB_MOD_LICENSE ("GPLv3+");
+> >>>  #define EXT4_FEATURE_INCOMPAT_64BIT            0x0080
+> >>>  #define EXT4_FEATURE_INCOMPAT_MMP              0x0100
+> >>>  #define EXT4_FEATURE_INCOMPAT_FLEX_BG          0x0200
+> >>> +#define EXT4_FEATURE_INCOMPAT_ENCRYPT          0x10000
+> >>>
+> >>>  /* The set of back-incompatible features this driver DOES support. A=
+dd
+> >> (OR)
+> >>>   * flags here as the related features are implemented into the drive=
+r.
+> >> */
+> >>> @@ -120,9 +122,12 @@ GRUB_MOD_LICENSE ("GPLv3+");
+> >>>   * mmp:            Not really back-incompatible - was added as such =
+to
+> >>>   *                 avoid multiple read-write mounts. Safe to ignore
+> for
+> >>> this
+> >>>   *                 RO driver.
+> >>> + * encrypt:        We assume boot files are not encrypted (grub
+> config,
+> >>> kernel,
+> >>> + *                 initramd etc.). If we are wrong, boot will fail a=
+s
+> it
+> >>> should.
+> >>>   */
+> >>
+> >> Do not assume users won't try to access something else.
+> >>
+> >>>  #define EXT2_DRIVER_IGNORED_INCOMPAT ( EXT3_FEATURE_INCOMPAT_RECOVER=
+ \
+> >>> -                                    | EXT4_FEATURE_INCOMPAT_MMP)
+> >>> +                                    | EXT4_FEATURE_INCOMPAT_MMP     =
+\
+> >>> +                                    | EXT4_FEATURE_INCOMPAT_ENCRYPT)
+> >>>
+> >>
+> >> And what happens when grub does see encrypted content? Returning
+> >> garbage is not an option here.
+> >>
+> >>>
+> >>>  #define EXT3_JOURNAL_MAGIC_NUMBER      0xc03b3998U
+> >>>
+> >>>
+> >>> _______________________________________________
+> >>> Bug-grub mailing list
+> >>> Bug-grub@gnu.org
+> >>> https://lists.gnu.org/mailman/listinfo/bug-grub
+> >>>
+> >>
+> >
+>
+>
+
+--001a11423f44caa9690540cf2f95
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr">It should be possible, but I&#39;m not sure if I can test =
+that patch (both for lack of knowledge, and time constraints). I am happy t=
+o send the patch over if somebody else wants to take over testing it.<div><=
+br></div><div>Here&#39;s what my patch would probably do:</div><div>In grub=
+-core/fs/ext2.c, at the end of grub_ext2_read_inode, it can test inode-&gt;=
+flags to see if it&#39;s encrypted. If so, return some error code (suggesti=
+ons?). I think that will do the trick, although I&#39;m not familiar with g=
+rub enough to know for sure.</div><div><br></div><div>Testing: it requires =
+creating scenario grub tries to access a file that it doesn&#39;t normally =
+do during the boot process, and observe what the error is. Possibly using g=
+rub shell? Not sure.</div><div><br></div><div>Status without any additional=
+ files, as things stand:</div><div>I have tested on machines here, and thin=
+gs work without a problem. grub will not return garbage in the sense of arb=
+itrary data from unknown blocks of disk ... it will return a valid, well-st=
+ructured file with actual ciphertext. This was never a problem since, in ou=
+r configuration, grub never tries to access files with names it doesn&#39;t=
+ recognize.=C2=A0</div><div><br></div><div>So we can either:</div><div>1) H=
+ave me send a patch for proper detection so that somebody else can test it.=
+</div><div>2) Accept the current patch as is, given I have already tested i=
+t.</div><div>3) Ignore it, and not add this feature to grub at this point.<=
+/div><div><br></div><div>Let me know what you want do.</div></div><div clas=
+s=3D"gmail_extra"><br><div class=3D"gmail_quote">On Sun, Nov 6, 2016 at 12:=
+08 AM, Andrei Borzenkov <span dir=3D"ltr">&lt;<a href=3D"mailto:arvidjaar@g=
+mail.com" target=3D"_blank">arvidjaar@gmail.com</a>&gt;</span> wrote:<br><b=
+lockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px =
+#ccc solid;padding-left:1ex">03.11.2016 20:24, Samee Zahur =D0=BF=D0=B8=D1=
+=88=D0=B5=D1=82:<br>
+<span class=3D"">&gt;&gt; Hmm ... I had to sign contributor agreement that =
+transfers copyright<br>
+&gt;&gt; to FSF. Not that I care personally but that may be problem ...<br>
+&gt;<br>
+&gt; Yeah, I don&#39;t personally care either. If someone at FSF raises an =
+issue, I<br>
+&gt; can reach out to legal experts here. But this is not the first time Go=
+ogle<br>
+&gt; (C) has been checked into GRUB. We patch FSF GNU code all the time.<br=
+>
+&gt;<br>
+&gt;&gt; And what happens when grub does see encrypted content? Returning<b=
+r>
+&gt;&gt; garbage is not an option here.<br>
+&gt;<br>
+&gt; Good question. The files simply won&#39;t be found. The filenames are =
+also<br>
+&gt; garbled, so GRUB won&#39;t find the files it&#39;s looking for.<br>
+&gt;<br>
+<br>
+</span>Do you mean that if grub tries to open this garbled name it succeeds=
+? Is<br>
+it possible to detect that directory is encrypted? Then we should refuse<br=
+>
+to access this directory with clear explanation.<br>
+<div class=3D"HOEnZb"><div class=3D"h5"><br>
+&gt; On Thu, Nov 3, 2016 at 8:16 AM, Andrei Borzenkov &lt;<a href=3D"mailto=
+:arvidjaar@gmail.com">arvidjaar@gmail.com</a>&gt;<br>
+&gt; wrote:<br>
+&gt;<br>
+&gt;&gt; On Wed, Nov 2, 2016 at 12:22 AM, Samee Zahur &lt;<a href=3D"mailto=
+:szahur@google.com">szahur@google.com</a>&gt; wrote:<br>
+&gt;&gt;&gt; Ext4 filesystem now allows users to choose directory trees to =
+be stored<br>
+&gt;&gt;&gt; encrypted. However, GRUB refuses to boot from such partitions,=
+ even if<br>
+&gt;&gt; none<br>
+&gt;&gt;&gt; of the boot-critical files are actually affected. The followin=
+g patch<br>
+&gt;&gt; fixes<br>
+&gt;&gt;&gt; this. It was tested on the latest release version of ext4.<br>
+&gt;&gt;&gt;<br>
+&gt;&gt;&gt; Please let me know if more information is needed.<br>
+&gt;&gt;&gt;<br>
+&gt;&gt;&gt; diff --git a/grub-core/fs/ext2.c b/grub-core/fs/ext2.c<br>
+&gt;&gt;&gt; index cdce63b..eca10e4 100644<br>
+&gt;&gt;&gt; --- a/grub-core/fs/ext2.c<br>
+&gt;&gt;&gt; +++ b/grub-core/fs/ext2.c<br>
+&gt;&gt;&gt; @@ -2,6 +2,7 @@<br>
+&gt;&gt;&gt;=C2=A0 /*<br>
+&gt;&gt;&gt;=C2=A0 =C2=A0*=C2=A0 GRUB=C2=A0 --=C2=A0 GRand Unified Bootload=
+er<br>
+&gt;&gt;&gt;=C2=A0 =C2=A0*=C2=A0 Copyright (C) 2003,2004,2005,2007,2008,200=
+9=C2=A0 Free Software<br>
+&gt;&gt; Foundation,<br>
+&gt;&gt;&gt; Inc.<br>
+&gt;&gt;&gt; + *=C2=A0 Copyright (C) 2016 Google, Inc.<br>
+&gt;&gt;&gt;=C2=A0 =C2=A0*<br>
+&gt;&gt;<br>
+&gt;&gt; Hmm ... I had to sign contributor agreement that transfers copyrig=
+ht<br>
+&gt;&gt; to FSF. Not that I care personally but that may be problem ...<br>
+&gt;&gt;<br>
+&gt;&gt;&gt;=C2=A0 =C2=A0*=C2=A0 GRUB is free software: you can redistribut=
+e it and/or modify<br>
+&gt;&gt;&gt;=C2=A0 =C2=A0*=C2=A0 it under the terms of the GNU General Publ=
+ic License as published by<br>
+&gt;&gt;&gt; @@ -102,6 +103,7 @@ GRUB_MOD_LICENSE (&quot;GPLv3+&quot;);<br>
+&gt;&gt;&gt;=C2=A0 #define EXT4_FEATURE_INCOMPAT_64BIT=C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 =C2=A0 0x0080<br>
+&gt;&gt;&gt;=C2=A0 #define EXT4_FEATURE_INCOMPAT_MMP=C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 0x0100<br>
+&gt;&gt;&gt;=C2=A0 #define EXT4_FEATURE_INCOMPAT_FLEX_BG=C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 0x0200<br>
+&gt;&gt;&gt; +#define EXT4_FEATURE_INCOMPAT_ENCRYPT=C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 0x10000<br>
+&gt;&gt;&gt;<br>
+&gt;&gt;&gt;=C2=A0 /* The set of back-incompatible features this driver DOE=
+S support. Add<br>
+&gt;&gt; (OR)<br>
+&gt;&gt;&gt;=C2=A0 =C2=A0* flags here as the related features are implement=
+ed into the driver.<br>
+&gt;&gt; */<br>
+&gt;&gt;&gt; @@ -120,9 +122,12 @@ GRUB_MOD_LICENSE (&quot;GPLv3+&quot;);<br=
+>
+&gt;&gt;&gt;=C2=A0 =C2=A0* mmp:=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 No=
+t really back-incompatible - was added as such to<br>
+&gt;&gt;&gt;=C2=A0 =C2=A0*=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0avoid multiple read-write mounts. Safe to ignore for<br>
+&gt;&gt;&gt; this<br>
+&gt;&gt;&gt;=C2=A0 =C2=A0*=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0RO driver.<br>
+&gt;&gt;&gt; + * encrypt:=C2=A0 =C2=A0 =C2=A0 =C2=A0 We assume boot files a=
+re not encrypted (grub config,<br>
+&gt;&gt;&gt; kernel,<br>
+&gt;&gt;&gt; + *=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0initramd etc.). If we are wrong, boot will fail as it<br>
+&gt;&gt;&gt; should.<br>
+&gt;&gt;&gt;=C2=A0 =C2=A0*/<br>
+&gt;&gt;<br>
+&gt;&gt; Do not assume users won&#39;t try to access something else.<br>
+&gt;&gt;<br>
+&gt;&gt;&gt;=C2=A0 #define EXT2_DRIVER_IGNORED_INCOMPAT ( EXT3_FEATURE_INCO=
+MPAT_RECOVER \<br>
+&gt;&gt;&gt; -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 | EXT4_F=
+EATURE_INCOMPAT_MMP)<br>
+&gt;&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 | EXT4_F=
+EATURE_INCOMPAT_MMP=C2=A0 =C2=A0 =C2=A0\<br>
+&gt;&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 | EXT4_F=
+EATURE_INCOMPAT_ENCRYPT)<br>
+&gt;&gt;&gt;<br>
+&gt;&gt;<br>
+&gt;&gt; And what happens when grub does see encrypted content? Returning<b=
+r>
+&gt;&gt; garbage is not an option here.<br>
+&gt;&gt;<br>
+&gt;&gt;&gt;<br>
+&gt;&gt;&gt;=C2=A0 #define EXT3_JOURNAL_MAGIC_NUMBER=C2=A0 =C2=A0 =C2=A0 0x=
+c03b3998U<br>
+&gt;&gt;&gt;<br>
+&gt;&gt;&gt;<br>
+&gt;&gt;&gt; ______________________________<wbr>_________________<br>
+&gt;&gt;&gt; Bug-grub mailing list<br>
+&gt;&gt;&gt; <a href=3D"mailto:Bug-grub@gnu.org">Bug-grub@gnu.org</a><br>
+&gt;&gt;&gt; <a href=3D"https://lists.gnu.org/mailman/listinfo/bug-grub" re=
+l=3D"noreferrer" target=3D"_blank">https://lists.gnu.org/mailman/<wbr>listi=
+nfo/bug-grub</a><br>
+&gt;&gt;&gt;<br>
+&gt;&gt;<br>
+&gt;<br>
+<br>
+</div></div></blockquote></div><br></div>
+
+--001a11423f44caa9690540cf2f95--
 
