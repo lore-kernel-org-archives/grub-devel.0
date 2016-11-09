@@ -1,33 +1,35 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1c4EoS-0001BO-Jv
-	for mharc-grub-devel@gnu.org; Tue, 08 Nov 2016 17:24:16 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:40453)
+	id 1c4Xtq-00067L-Fl
+	for mharc-grub-devel@gnu.org; Wed, 09 Nov 2016 13:47:06 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:49815)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <aaro.koskinen@iki.fi>) id 1c4EoR-0001B5-4A
-	for grub-devel@gnu.org; Tue, 08 Nov 2016 17:24:15 -0500
+	(envelope-from <dkiper@net-space.pl>) id 1c4Xtp-00066N-9A
+	for grub-devel@gnu.org; Wed, 09 Nov 2016 13:47:06 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <aaro.koskinen@iki.fi>) id 1c4EoN-0003pM-6t
-	for grub-devel@gnu.org; Tue, 08 Nov 2016 17:24:15 -0500
-Received: from emh03.mail.saunalahti.fi ([62.142.5.109]:51489)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <aaro.koskinen@iki.fi>)
-	id 1c4EoN-0003o2-0H
-	for grub-devel@gnu.org; Tue, 08 Nov 2016 17:24:11 -0500
-Received: from raspberrypi-2.musicnaut.iki.fi
-	(85-76-21-130-nat.elisa-mobile.fi [85.76.21.130])
-	by emh03.mail.saunalahti.fi (Postfix) with ESMTP id 713A6188839;
-	Wed,  9 Nov 2016 00:23:59 +0200 (EET)
-Date: Wed, 9 Nov 2016 00:23:59 +0200
-From: Aaro Koskinen <aaro.koskinen@iki.fi>
-To: grub-devel@gnu.org, Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>
-Subject: powerpc-ieee1275 and grub-mkfont dependency
-Message-ID: <20161108222359.mf2wanxahhajfwjh@raspberrypi-2.musicnaut.iki.fi>
-MIME-Version: 1.0
+	(envelope-from <dkiper@net-space.pl>) id 1c4Xtk-00074M-EK
+	for grub-devel@gnu.org; Wed, 09 Nov 2016 13:47:05 -0500
+Received: from boksu.net-space.pl ([185.15.1.105]:53901)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
+	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1c4Xtk-00072r-2i
+	for grub-devel@gnu.org; Wed, 09 Nov 2016 13:47:00 -0500
+Received: (from localhost user: 'dkiper' uid#4000 fake: STDIN
+	(dkiper@boksu.net-space.pl)) by router-fw-old.local.net-space.pl
+	id S1661720AbcKISqy (ORCPT <rfc822;grub-devel@gnu.org>);
+	Wed, 9 Nov 2016 19:46:54 +0100
+Date: Wed, 9 Nov 2016 19:46:54 +0100
+From: Daniel Kiper <dkiper@net-space.pl>
+To: aaro.koskinen@iki.fi
+Cc: phcoder@gmail.com, grub-devel@gnu.org
+Subject: Re: powerpc-ieee1275 and grub-mkfont dependency
+Message-ID: <20161109184654.GA30214@router-fw-old.local.net-space.pl>
+References: <20161108222359.mf2wanxahhajfwjh@raspberrypi-2.musicnaut.iki.fi>
+Mime-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-User-Agent: NeoMutt/20161014 (1.7.1)
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x
-X-Received-From: 62.142.5.109
+In-Reply-To: <20161108222359.mf2wanxahhajfwjh@raspberrypi-2.musicnaut.iki.fi>
+User-Agent: Mutt/1.3.28i
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 185.15.1.105
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -39,21 +41,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 08 Nov 2016 22:24:16 -0000
+X-List-Received-Date: Wed, 09 Nov 2016 18:47:06 -0000
 
-Hi,
+Hi Aaro,
 
-When upgrading from 2.00 to 2.02~beta3, I noticed that on powerpc it's
-no longer possible to build with --disable-grub-mkfont: ./configure
-forces it and complains about missing fontconfig etc.
+On Wed, Nov 09, 2016 at 12:23:59AM +0200, Aaro Koskinen wrote:
+> Hi,
+>
+> When upgrading from 2.00 to 2.02~beta3, I noticed that on powerpc it's
+> no longer possible to build with --disable-grub-mkfont: ./configure
+> forces it and complains about missing fontconfig etc.
+>
+> However, when I delete those checks from the configure script, I'm able
+> to build and install a working bootloader for my G4 & G5 Macs (with the
+> same functionality as with 2.00, using either OF console or serial).
+>
+> So I think those configure checks should be relaxed. I think it's overkill
+> to require fontconfig etc. stuff just to build a serial console bootloader
+> for G5 server.
 
-However, when I delete those checks from the configure script, I'm able
-to build and install a working bootloader for my G4 & G5 Macs (with the
-same functionality as with 2.00, using either OF console or serial).
+No problem. Could you send us a fix for this issue?
 
-So I think those configure checks should be relaxed. I think it's overkill
-to require fontconfig etc. stuff just to build a serial console bootloader
-for G5 server.
-
-A.
+Daniel
 
