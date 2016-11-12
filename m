@@ -1,51 +1,71 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1c5c4O-0007gx-Bh
-	for mharc-grub-devel@gnu.org; Sat, 12 Nov 2016 12:26:24 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:33766)
+	id 1c5fv8-00082L-Cx
+	for mharc-grub-devel@gnu.org; Sat, 12 Nov 2016 16:33:06 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:33499)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <hufman@gmail.com>) id 1c5c4L-0007ZK-U9
-	for grub-devel@gnu.org; Sat, 12 Nov 2016 12:26:23 -0500
+	(envelope-from <matt@console-pimps.org>) id 1c5fv5-000821-OJ
+	for grub-devel@gnu.org; Sat, 12 Nov 2016 16:33:04 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <hufman@gmail.com>) id 1c5c4K-0000Ck-Od
-	for grub-devel@gnu.org; Sat, 12 Nov 2016 12:26:21 -0500
-Received: from mail-oi0-x234.google.com ([2607:f8b0:4003:c06::234]:36823)
+	(envelope-from <matt@console-pimps.org>) id 1c5fv4-0005cl-Qf
+	for grub-devel@gnu.org; Sat, 12 Nov 2016 16:33:03 -0500
+Received: from mail-wm0-x22d.google.com ([2a00:1450:400c:c09::22d]:35476)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <hufman@gmail.com>) id 1c5c4K-0000C3-CK
-	for grub-devel@gnu.org; Sat, 12 Nov 2016 12:26:20 -0500
-Received: by mail-oi0-x234.google.com with SMTP id v84so18152187oie.3
-	for <grub-devel@gnu.org>; Sat, 12 Nov 2016 09:26:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:from:date:message-id:subject:to;
-	bh=UvzywsdrowrLYn5g8lxhKJNH8takLDWmiPidXXi8lFw=;
-	b=AZsLTNYUGj2aezuEV/ue1wbu9irQP696IDi3+nLUswx98nSUKgsRU8Jm7m2iaUIt9C
-	Z91epoEdgsJFCZNHURakN+jJmPk1warHCa3IOfbJvifQC4me0zLcZrpbU7ViP00XSGSH
-	7leZiRys9NUIOW0K2FbHmI7ySnyTwmsIr10mCWzVYrd8c7W2W93zixOFGcPnUMyAJgVg
-	+T6O3O2iInPq9Xmb4HAj9MKQ6Vip/Yv/ba8/CpEmYSBJaYBUzNyzWR5AdDi80VJ814mC
-	P2y56YA+6LAoxQBunsLO+rAuH2dDJo+qmgHux6xykI1ARaUJhiyVFpkXB79i5dedHWqb
-	uMYA==
+	(Exim 4.71) (envelope-from <matt@console-pimps.org>)
+	id 1c5fv4-0005VE-Kr
+	for grub-devel@gnu.org; Sat, 12 Nov 2016 16:33:02 -0500
+Received: by mail-wm0-x22d.google.com with SMTP id a197so36534783wmd.0
+	for <grub-devel@gnu.org>; Sat, 12 Nov 2016 13:32:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=codeblueprint-co-uk.20150623.gappssmtp.com; s=20150623;
+	h=from:to:cc:subject:date:message-id:mime-version
+	:content-transfer-encoding;
+	bh=qs+IknBKfQ/SC6H4/6/LxGqKAYxbgX03LLsQBdxbLbc=;
+	b=KCRRUmhdyxyXpyEryhJhnmb+wAouO2hBspAy7TS8d9QLIIrnl7ly+qJ2lMxO9wPBaf
+	TXcFC/BMtqFt6MiHC1AVv1ieQQrNa7aoROHSNCmrh0e3RRFf+fvvHCa0nm/K9YiEl5Hy
+	dTPP931TZLm8eg8JTT9scpvlymYOXg7+UKz3vxs0RR4k3ZwdeND0OBOJzQo7vNUhZcJe
+	p+i31jcU7EbEx43CgUcp16VzSxX1WR3/I5WGxJM3XwXr4iPJM84wjCI4wk5B3pKQSW8Q
+	JBB9CsFj9V2GQ+J2wthJMbipL0qgWTi8HIunFcnF/qvSQ0s/V1jtNBev0YeEtx7MYuys
+	m0rQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20130820;
-	h=x-gm-message-state:mime-version:from:date:message-id:subject:to;
-	bh=UvzywsdrowrLYn5g8lxhKJNH8takLDWmiPidXXi8lFw=;
-	b=TVrHFq9LBiotFekdXPx2eHuI/R+84Rnv7LoxaRXacBYU4TM7hc4Q5o/C2LrqWKCVnq
-	lUMRiNpupcbG48YceoT+bGMEW0sUv7O81Xznhh+z+Sddtad8xyg6C/G95B4/uYUtFvwX
-	E9Y7zSkHvsjb8TNE5Ewk4bBc/VFhnm9dEu0g9yXNk1PaKHHvQBBDlWtSGJ2SrjNNiPT1
-	9FSXXbAae8HSVrla/sPROJq3Swa3LQ16Abi5Y0hF2K08oLf/s3T6pjbrq0v8o3aLICUb
-	J8oKE68pQyctILAUohstqtq3CQ20LOZVFPReaB/sApD8zIyr7mvyxo4L+bP3alN+MosC
-	SU+w==
-X-Gm-Message-State: ABUngve8Xkozczos/YFfS2+FCmFKrDKZKR/bpikdDGrgCjCoSZ2X09F/fDn/jav0awu5hnXxC07MMDywdE8PDw==
-X-Received: by 10.202.187.10 with SMTP id l10mr2835434oif.191.1478971578216;
-	Sat, 12 Nov 2016 09:26:18 -0800 (PST)
+	h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
+	:content-transfer-encoding;
+	bh=qs+IknBKfQ/SC6H4/6/LxGqKAYxbgX03LLsQBdxbLbc=;
+	b=G/+JYQLzol5gyc+SUdG9UOi1Gv4lk8VfX1RUeq4KiE+QX4G31tkzQbUu3Ykn5IMLTS
+	KvAOaj75POe+mrV2Na8JcREz84FBIzCxmAIz2GirdDj8C1eZUexLmiAO0nGbIc5DOnpw
+	2xt4dso89f1inmc6PvSH/FA4CebMTMEwNdW2o6SYRp4dHOKezG7cE8gpnlALVw0c1Z4U
+	LxPY2EU3ZKWeS2L8veEK4oUzafBb+ntccbsVss5fugWc9+wtIjMYZyQAAJAxC7C/lN2E
+	/DePpW3SghJ+CBWU3Gabw+AuNULEn/300N6VO9bqItblLfd9nb+aIbmfT2BIUd3N3dY6
+	8Hrg==
+X-Gm-Message-State: ABUngveshKtjpEJA/Y2eBF8HzRUG7QkaOFSSfWsZ+8VRlBT38uYNB/bGtj61UPaEGp8rew==
+X-Received: by 10.28.194.135 with SMTP id s129mr4267695wmf.55.1478986358918;
+	Sat, 12 Nov 2016 13:32:38 -0800 (PST)
+Received: from localhost ([2a02:c7f:9225:4100:de53:60ff:fe39:5599])
+	by smtp.gmail.com with ESMTPSA id
+	js10sm19012603wjb.19.2016.11.12.13.32.38
+	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Sat, 12 Nov 2016 13:32:38 -0800 (PST)
+From: Matt Fleming <matt@codeblueprint.co.uk>
+To: Ingo Molnar <mingo@kernel.org>, Thomas Gleixner <tglx@linutronix.de>,
+	"H . Peter Anvin" <hpa@zytor.com>
+Cc: Matt Fleming <matt@codeblueprint.co.uk>,
+	Ard Biesheuvel <ard.biesheuvel@linaro.org>, linux-kernel@vger.kernel.org,
+	linux-efi@vger.kernel.org, Andreas Noever <andreas.noever@gmail.com>,
+	grub-devel@gnu.org, Kees Cook <keescook@chromium.org>,
+	Lukas Wunner <lukas@wunner.de>,
+	=?UTF-8?q?Pedro=20Vila=C3=A7a?= <reverser@put.as>,
+	Peter Jones <pjones@redhat.com>, Pierre Moreau <pierre.morrow@free.fr>,
+	Roy Franz <roy.franz@hpe.com>, Russell King <rmk+kernel@armlinux.org.uk>,
+	Will Deacon <will.deacon@arm.com>
+Subject: [GIT PULL 0/9] EFI changes for v4.10
+Date: Sat, 12 Nov 2016 21:32:28 +0000
+Message-Id: <20161112213237.8804-1-matt@codeblueprint.co.uk>
+X-Mailer: git-send-email 2.10.0
 MIME-Version: 1.0
-Received: by 10.157.29.146 with HTTP; Sat, 12 Nov 2016 09:26:17 -0800 (PST)
-From: Walter Huf <hufman@gmail.com>
-Date: Sat, 12 Nov 2016 09:26:17 -0800
-Message-ID: <CAFfisSxz7=6+3_45198omJRRO58Sa2aXX-dwguZToLHfrMyEBQ@mail.gmail.com>
-Subject: Patch: Improve HTTP time by sending Connection:close
-To: grub-devel@gnu.org
-Content-Type: multipart/alternative; boundary=001a113ce0408d782905411de70b
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2607:f8b0:4003:c06::234
+X-Received-From: 2a00:1450:400c:c09::22d
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -57,126 +77,78 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 12 Nov 2016 17:26:23 -0000
+X-List-Received-Date: Sat, 12 Nov 2016 21:33:04 -0000
 
---001a113ce0408d782905411de70b
-Content-Type: text/plain; charset=UTF-8
+Folks, please pull the following v4.10 material. There isn't a huge
+amount of stuff here. The biggest change is the EFI dev path parser
+code from Lukas to get thunderbolt working on his macbook.
 
-GRUB's HTTP module declares support for HTTP/1.1, which defaults to
-Connection:keepalive. At the end of the content, the server holds the TCP
-connection open waiting for the next request.
-It seems that grub_net_poll_cards() is watching for the HTTP module to set
-net->stall, and otherwise waits the full 400ms GRUB_NET_INTERVAL to return
-to processing. However, HTTP module only sets that flag in specific
-conditions:
+ [ The thunderbolt patch has been ACK'd by Andreas and given the OK to
+   take it through the EFI tree ]
 
-   - parse_line detects that we are at the end of downloading a chunked
-   Transfer-Encoding
-   - http_err detects a problem with the underlying TCP connection
-   - http_receive has queued 20 netbuffer packets for processing
+The following changes since commit a75dcb5848359f488c32c0aef8711d9bd37a77b8:
 
-If the file is small and takes less than 20 packets, and the server is not
-using chunked encoding, grub_net_poll_cards() will wait the full 400ms
-before continuing to process and finish the file download.
+  efi/efivar_ssdt_load: Don't return success on allocation failure (2016-10-18 17:11:20 +0200)
 
-This patch sets Connection:close, which will tell the server to close the
-connection as soon as it has finished sending the file. GRUB closes any
-connections that are left open (in http_seek), so it does not change
-performance. When the server disconnects, I think it triggers http_err and
-then quits out of grub_net_poll_cards early.
+are available in the git repository at:
 
----
-diff --git a/grub-core/net/http.c b/grub-core/net/http.c
-index 5aa4ad3..a5d64f6 100644
---- a/grub-core/net/http.c
-+++ b/grub-core/net/http.c
-@@ -318,6 +318,7 @@ http_establish (struct grub_file *file, grub_off_t
-offset, int initial)
-    + grub_strlen (data->filename)
-    + sizeof (" HTTP/1.1\r\nHost: ") - 1
-    + grub_strlen (file->device->net->server)
-+   + sizeof ("\r\nConnection: close") - 1
-    + sizeof ("\r\nUser-Agent: " PACKAGE_STRING
-      "\r\n") - 1
-    + sizeof ("Range: bytes=XXXXXXXXXXXXXXXXXXXX"
-@@ -366,6 +367,17 @@ http_establish (struct grub_file *file, grub_off_t
-offset, int initial)
-        grub_strlen (file->device->net->server));
+  git://git.kernel.org/pub/scm/linux/kernel/git/efi/efi.git tags/efi-next
 
-   ptr = nb->tail;
-+  err = grub_netbuff_put (nb,
-+  sizeof ("\r\nConnection: close")
-+  - 1);
-+  if (err)
-+    {
-+      grub_netbuff_free (nb);
-+      return err;
-+    }
-+  grub_memcpy (ptr, "\r\nConnection: close",
-+       sizeof ("\r\nConnection: close") - 1);
-+  ptr = nb->tail;
-   err = grub_netbuff_put (nb,
-   sizeof ("\r\nUser-Agent: " PACKAGE_STRING "\r\n")
-   - 1);
+for you to fetch changes up to 9110bc036062fcd31994a35540d63f8deed22efa:
 
---001a113ce0408d782905411de70b
-Content-Type: text/html; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+  thunderbolt: Use Device ROM retrieved from EFI (2016-11-12 21:14:43 +0000)
 
-<div dir=3D"ltr">GRUB&#39;s HTTP module declares support for HTTP/1.1, whic=
-h defaults to Connection:keepalive. At the end of the content, the server h=
-olds the TCP connection open waiting for the next request.<br><div>It seems=
- that=C2=A0grub_net_poll_cards() is watching for the HTTP module to set net=
--&gt;stall, and otherwise waits the full 400ms GRUB_NET_INTERVAL to return =
-to processing. However, HTTP module only sets that flag in specific conditi=
-ons:</div><div><ul><li>parse_line detects that we are at the end of downloa=
-ding a chunked Transfer-Encoding</li><li>http_err detects a problem with th=
-e underlying TCP connection</li><li>http_receive has queued 20 netbuffer pa=
-ckets for processing</li></ul><div>If the file is small and takes less than=
- 20 packets, and the server is not using chunked encoding, grub_net_poll_ca=
-rds() will wait the full 400ms before continuing to process and finish the =
-file download.</div></div><div><br></div><div>This patch sets Connection:cl=
-ose, which will tell the server to close the connection as soon as it has f=
-inished sending the file. GRUB closes any connections that are left open (i=
-n http_seek), so it does not change performance. When the server disconnect=
-s, I think it triggers http_err and then quits out of grub_net_poll_cards e=
-arly.</div><div><br></div><div>---</div><div><div>diff --git a/grub-core/ne=
-t/http.c b/grub-core/net/http.c</div><div>index 5aa4ad3..a5d64f6 100644</di=
-v><div>--- a/grub-core/net/http.c</div><div>+++ b/grub-core/net/http.c</div=
-><div>@@ -318,6 +318,7 @@ http_establish (struct grub_file *file, grub_off_=
-t offset, int initial)</div><div>=C2=A0<span class=3D"gmail-Apple-tab-span"=
- style=3D"white-space:pre">			</span> =C2=A0 + grub_strlen (data-&gt;filena=
-me)</div><div>=C2=A0<span class=3D"gmail-Apple-tab-span" style=3D"white-spa=
-ce:pre">			</span> =C2=A0 + sizeof (&quot; HTTP/1.1\r\nHost: &quot;) - 1</d=
-iv><div>=C2=A0<span class=3D"gmail-Apple-tab-span" style=3D"white-space:pre=
-">			</span> =C2=A0 + grub_strlen (file-&gt;device-&gt;net-&gt;server)</div=
-><div>+<span class=3D"gmail-Apple-tab-span" style=3D"white-space:pre">			</=
-span> =C2=A0 + sizeof (&quot;\r\nConnection: close&quot;) - 1</div><div>=C2=
-=A0<span class=3D"gmail-Apple-tab-span" style=3D"white-space:pre">			</span=
-> =C2=A0 + sizeof (&quot;\r\nUser-Agent: &quot; PACKAGE_STRING</div><div>=
-=C2=A0<span class=3D"gmail-Apple-tab-span" style=3D"white-space:pre">				</=
-span> =C2=A0 =C2=A0 &quot;\r\n&quot;) - 1</div><div>=C2=A0<span class=3D"gm=
-ail-Apple-tab-span" style=3D"white-space:pre">			</span> =C2=A0 + sizeof (&=
-quot;Range: bytes=3DXXXXXXXXXXXXXXXXXXXX&quot;</div><div>@@ -366,6 +367,17 =
-@@ http_establish (struct grub_file *file, grub_off_t offset, int initial)<=
-/div><div>=C2=A0<span class=3D"gmail-Apple-tab-span" style=3D"white-space:p=
-re">	</span> =C2=A0 =C2=A0 =C2=A0 grub_strlen (file-&gt;device-&gt;net-&gt;=
-server));</div><div>=C2=A0</div><div>=C2=A0 =C2=A0ptr =3D nb-&gt;tail;</div=
-><div>+ =C2=A0err =3D grub_netbuff_put (nb,</div><div>+<span class=3D"gmail=
--Apple-tab-span" style=3D"white-space:pre">			</span> =C2=A0sizeof (&quot;\=
-r\nConnection: close&quot;)</div><div>+<span class=3D"gmail-Apple-tab-span"=
- style=3D"white-space:pre">			</span> =C2=A0- 1);</div><div>+ =C2=A0if (err=
-)</div><div>+ =C2=A0 =C2=A0{</div><div>+ =C2=A0 =C2=A0 =C2=A0grub_netbuff_f=
-ree (nb);</div><div>+ =C2=A0 =C2=A0 =C2=A0return err;</div><div>+ =C2=A0 =
-=C2=A0}</div><div>+ =C2=A0grub_memcpy (ptr, &quot;\r\nConnection: close&quo=
-t;,</div><div>+<span class=3D"gmail-Apple-tab-span" style=3D"white-space:pr=
-e">	</span> =C2=A0 =C2=A0 =C2=A0 sizeof (&quot;\r\nConnection: close&quot;)=
- - 1);</div><div>+ =C2=A0ptr =3D nb-&gt;tail;</div><div>=C2=A0 =C2=A0err =
-=3D grub_netbuff_put (nb,=C2=A0</div><div>=C2=A0<span class=3D"gmail-Apple-=
-tab-span" style=3D"white-space:pre">			</span> =C2=A0sizeof (&quot;\r\nUser=
--Agent: &quot; PACKAGE_STRING &quot;\r\n&quot;)</div><div>=C2=A0<span class=
-=3D"gmail-Apple-tab-span" style=3D"white-space:pre">			</span> =C2=A0- 1);<=
-/div></div><div><br></div></div>
+----------------------------------------------------------------
+ * Fix an allocation bug in the generic EFI libstub where alignment
+   and adjusted size isn't taken into account - Roy Franz
 
---001a113ce0408d782905411de70b--
+ * Update the EFI MAINTAINERS entry to include ARM and arm64 files and
+   directories - Ard Biesheuvel
+
+ * Add new feature to seed the RNG from the stashed value returned by
+   EFI_RNG_PROTOCOL in EFI stub and wire up for ARM/arm64 - Ard Biesheuvel
+
+ * Retrieve Apple device properties from within the EFI stub to fully
+   support thunderbolt devices on Apple Macbooks - Lukas Wunner
+
+----------------------------------------------------------------
+Ard Biesheuvel (4):
+      MAINTAINERS: Add ARM and arm64 EFI specific files to EFI subsystem
+      efi: Add support for seeding the RNG from a UEFI config table
+      efi/libstub: Add random.c to ARM build
+      efi/arm*: libstub: Invoke EFI_RNG_PROTOCOL to seed the UEFI RNG table
+
+Lukas Wunner (4):
+      efi: Add device path parser
+      efi: Allow bitness-agnostic protocol calls
+      x86/efi: Retrieve and assign Apple device properties
+      thunderbolt: Use Device ROM retrieved from EFI
+
+Roy Franz (1):
+      efi/libstub: Fix allocation size calculations
+
+ Documentation/kernel-parameters.txt            |   5 +
+ MAINTAINERS                                    |   6 +-
+ arch/arm/include/asm/efi.h                     |   3 +
+ arch/arm64/include/asm/efi.h                   |   3 +
+ arch/x86/boot/compressed/eboot.c               |  65 +++++++
+ arch/x86/include/asm/efi.h                     |  16 +-
+ arch/x86/include/uapi/asm/bootparam.h          |   1 +
+ drivers/firmware/efi/Kconfig                   |  18 ++
+ drivers/firmware/efi/Makefile                  |   2 +
+ drivers/firmware/efi/apple-properties.c        | 248 +++++++++++++++++++++++++
+ drivers/firmware/efi/dev-path-parser.c         | 203 ++++++++++++++++++++
+ drivers/firmware/efi/efi.c                     |  72 +++++++
+ drivers/firmware/efi/libstub/Makefile          |   4 +-
+ drivers/firmware/efi/libstub/arm-stub.c        |   2 +
+ drivers/firmware/efi/libstub/efi-stub-helper.c |  33 ++--
+ drivers/firmware/efi/libstub/efistub.h         |  11 ++
+ drivers/firmware/efi/libstub/random.c          |  56 +++++-
+ drivers/thunderbolt/Kconfig                    |   1 +
+ drivers/thunderbolt/eeprom.c                   |  43 +++++
+ drivers/thunderbolt/switch.c                   |   2 +-
+ include/linux/efi.h                            |  46 +++++
+ 21 files changed, 808 insertions(+), 32 deletions(-)
+ create mode 100644 drivers/firmware/efi/apple-properties.c
+ create mode 100644 drivers/firmware/efi/dev-path-parser.c
 
