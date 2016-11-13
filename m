@@ -1,71 +1,60 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1c5fv8-00082L-Cx
-	for mharc-grub-devel@gnu.org; Sat, 12 Nov 2016 16:33:06 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:33499)
+	id 1c5qtq-0002Mu-4U
+	for mharc-grub-devel@gnu.org; Sun, 13 Nov 2016 04:16:30 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:41516)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <matt@console-pimps.org>) id 1c5fv5-000821-OJ
-	for grub-devel@gnu.org; Sat, 12 Nov 2016 16:33:04 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1c5qto-0002Mn-47
+	for grub-devel@gnu.org; Sun, 13 Nov 2016 04:16:29 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <matt@console-pimps.org>) id 1c5fv4-0005cl-Qf
-	for grub-devel@gnu.org; Sat, 12 Nov 2016 16:33:03 -0500
-Received: from mail-wm0-x22d.google.com ([2a00:1450:400c:c09::22d]:35476)
+	(envelope-from <arvidjaar@gmail.com>) id 1c5qtk-00044V-Vo
+	for grub-devel@gnu.org; Sun, 13 Nov 2016 04:16:28 -0500
+Received: from mail-lf0-x242.google.com ([2a00:1450:4010:c07::242]:35851)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <matt@console-pimps.org>)
-	id 1c5fv4-0005VE-Kr
-	for grub-devel@gnu.org; Sat, 12 Nov 2016 16:33:02 -0500
-Received: by mail-wm0-x22d.google.com with SMTP id a197so36534783wmd.0
-	for <grub-devel@gnu.org>; Sat, 12 Nov 2016 13:32:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=codeblueprint-co-uk.20150623.gappssmtp.com; s=20150623;
-	h=from:to:cc:subject:date:message-id:mime-version
+	(Exim 4.71) (envelope-from <arvidjaar@gmail.com>) id 1c5qtk-000445-KH
+	for grub-devel@gnu.org; Sun, 13 Nov 2016 04:16:24 -0500
+Received: by mail-lf0-x242.google.com with SMTP id o20so4395635lfg.3
+	for <grub-devel@gnu.org>; Sun, 13 Nov 2016 01:16:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=to:from:subject:message-id:date:user-agent:mime-version
 	:content-transfer-encoding;
-	bh=qs+IknBKfQ/SC6H4/6/LxGqKAYxbgX03LLsQBdxbLbc=;
-	b=KCRRUmhdyxyXpyEryhJhnmb+wAouO2hBspAy7TS8d9QLIIrnl7ly+qJ2lMxO9wPBaf
-	TXcFC/BMtqFt6MiHC1AVv1ieQQrNa7aoROHSNCmrh0e3RRFf+fvvHCa0nm/K9YiEl5Hy
-	dTPP931TZLm8eg8JTT9scpvlymYOXg7+UKz3vxs0RR4k3ZwdeND0OBOJzQo7vNUhZcJe
-	p+i31jcU7EbEx43CgUcp16VzSxX1WR3/I5WGxJM3XwXr4iPJM84wjCI4wk5B3pKQSW8Q
-	JBB9CsFj9V2GQ+J2wthJMbipL0qgWTi8HIunFcnF/qvSQ0s/V1jtNBev0YeEtx7MYuys
-	m0rQ==
+	bh=kC+QT3Ev0cdGiwKZipB6ZjBNItkUgSL6+S2L+u7oLl8=;
+	b=uKkysCL8nXZ9TuP6JbU51h/sbjqLPhpJI+kaKXbJ3No4ycIxRpqbP2D8CxLKNID+D7
+	RbCOIZX6hgA1aJyt/1otM4T8if/3A/Sm/fotDMM5RDKL5T3Uwv1ZcI0HtrH4OvrdCr8a
+	8wU2ZGR+pHo9yB4AGu4yqF8/na39AytvzvuwrocI4LnLGZv3vv7ezo5CjcVphtc1ME5f
+	70yqrXOOnOSdLLV/9S32Cr4vUuy8R/3Aku1pzp+z//UEi1QD3R+BOHDaxnVmwbHekVkH
+	ZAXQMyktWXl48plBbkYODCAIfHRaZvtNr3dU2zE+d97NAxe2RIHhpC8UKOvF+Sx1UCIy
+	fR9w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20130820;
-	h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
-	:content-transfer-encoding;
-	bh=qs+IknBKfQ/SC6H4/6/LxGqKAYxbgX03LLsQBdxbLbc=;
-	b=G/+JYQLzol5gyc+SUdG9UOi1Gv4lk8VfX1RUeq4KiE+QX4G31tkzQbUu3Ykn5IMLTS
-	KvAOaj75POe+mrV2Na8JcREz84FBIzCxmAIz2GirdDj8C1eZUexLmiAO0nGbIc5DOnpw
-	2xt4dso89f1inmc6PvSH/FA4CebMTMEwNdW2o6SYRp4dHOKezG7cE8gpnlALVw0c1Z4U
-	LxPY2EU3ZKWeS2L8veEK4oUzafBb+ntccbsVss5fugWc9+wtIjMYZyQAAJAxC7C/lN2E
-	/DePpW3SghJ+CBWU3Gabw+AuNULEn/300N6VO9bqItblLfd9nb+aIbmfT2BIUd3N3dY6
-	8Hrg==
-X-Gm-Message-State: ABUngveshKtjpEJA/Y2eBF8HzRUG7QkaOFSSfWsZ+8VRlBT38uYNB/bGtj61UPaEGp8rew==
-X-Received: by 10.28.194.135 with SMTP id s129mr4267695wmf.55.1478986358918;
-	Sat, 12 Nov 2016 13:32:38 -0800 (PST)
-Received: from localhost ([2a02:c7f:9225:4100:de53:60ff:fe39:5599])
-	by smtp.gmail.com with ESMTPSA id
-	js10sm19012603wjb.19.2016.11.12.13.32.38
+	h=x-gm-message-state:to:from:subject:message-id:date:user-agent
+	:mime-version:content-transfer-encoding;
+	bh=kC+QT3Ev0cdGiwKZipB6ZjBNItkUgSL6+S2L+u7oLl8=;
+	b=GoOSkixTcK++zIWDmIA0KqoipM5uN+RpkwWS/h9LvFvBZK+5V/sOMthtxE9TRTj9ve
+	TpRKVldatO+6yGNKietKyMC2XBbjpFd3XZEtQO6tsVsjq9y3GojGQtMd5/ukH7RTuwpw
+	aReo1wFtKUoacJkjoYKcbq6xMCSR1J39GEiwxTNP+vcic99QdasKp4FPDIF2Q/Nsy1vN
+	08/G6lZqwqTfOiH7uQjOY+XYHWdg9Cn/cR/udoPDHCBlBJOPWxD+XHAY2Dymm78h/Fvv
+	uf4AK7EWDlt9qUaftlEur4yUre0B8M84CdEdw+B4oNQAXDXDpMU26/1Fy58CHNHzv/yr
+	Gyvg==
+X-Gm-Message-State: ABUngvdA6aAL+gidduKh9PtQ7hOt/b8HwfQzn073CT/0b6JMalyvCWWqRREdPc/VWZcxAA==
+X-Received: by 10.25.93.84 with SMTP id p20mr1312395lfj.151.1479028581526;
+	Sun, 13 Nov 2016 01:16:21 -0800 (PST)
+Received: from [192.168.1.44] (ppp109-252-90-55.pppoe.spdop.ru.
+	[109.252.90.55]) by smtp.gmail.com with ESMTPSA id
+	c66sm3950764ljd.44.2016.11.13.01.16.20 for <grub-devel@gnu.org>
 	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Sat, 12 Nov 2016 13:32:38 -0800 (PST)
-From: Matt Fleming <matt@codeblueprint.co.uk>
-To: Ingo Molnar <mingo@kernel.org>, Thomas Gleixner <tglx@linutronix.de>,
-	"H . Peter Anvin" <hpa@zytor.com>
-Cc: Matt Fleming <matt@codeblueprint.co.uk>,
-	Ard Biesheuvel <ard.biesheuvel@linaro.org>, linux-kernel@vger.kernel.org,
-	linux-efi@vger.kernel.org, Andreas Noever <andreas.noever@gmail.com>,
-	grub-devel@gnu.org, Kees Cook <keescook@chromium.org>,
-	Lukas Wunner <lukas@wunner.de>,
-	=?UTF-8?q?Pedro=20Vila=C3=A7a?= <reverser@put.as>,
-	Peter Jones <pjones@redhat.com>, Pierre Moreau <pierre.morrow@free.fr>,
-	Roy Franz <roy.franz@hpe.com>, Russell King <rmk+kernel@armlinux.org.uk>,
-	Will Deacon <will.deacon@arm.com>
-Subject: [GIT PULL 0/9] EFI changes for v4.10
-Date: Sat, 12 Nov 2016 21:32:28 +0000
-Message-Id: <20161112213237.8804-1-matt@codeblueprint.co.uk>
-X-Mailer: git-send-email 2.10.0
+	Sun, 13 Nov 2016 01:16:20 -0800 (PST)
+To: The development of GNU GRUB <grub-devel@gnu.org>
+From: Andrei Borzenkov <arvidjaar@gmail.com>
+Subject: [RFD] Support for installing on XFS partition?
+Message-ID: <da85ac05-a404-bb23-5bdf-4fa81f78b556@gmail.com>
+Date: Sun, 13 Nov 2016 12:16:20 +0300
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:45.0) Gecko/20100101
+	Thunderbird/45.4.0
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2a00:1450:400c:c09::22d
+X-Received-From: 2a00:1450:4010:c07::242
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -77,78 +66,13 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 12 Nov 2016 21:33:04 -0000
+X-List-Received-Date: Sun, 13 Nov 2016 09:16:29 -0000
 
-Folks, please pull the following v4.10 material. There isn't a huge
-amount of stuff here. The biggest change is the EFI dev path parser
-code from Lukas to get thunderbolt working on his macbook.
-
- [ The thunderbolt patch has been ACK'd by Andreas and given the OK to
-   take it through the EFI tree ]
-
-The following changes since commit a75dcb5848359f488c32c0aef8711d9bd37a77b8:
-
-  efi/efivar_ssdt_load: Don't return success on allocation failure (2016-10-18 17:11:20 +0200)
-
-are available in the git repository at:
-
-  git://git.kernel.org/pub/scm/linux/kernel/git/efi/efi.git tags/efi-next
-
-for you to fetch changes up to 9110bc036062fcd31994a35540d63f8deed22efa:
-
-  thunderbolt: Use Device ROM retrieved from EFI (2016-11-12 21:14:43 +0000)
-
-----------------------------------------------------------------
- * Fix an allocation bug in the generic EFI libstub where alignment
-   and adjusted size isn't taken into account - Roy Franz
-
- * Update the EFI MAINTAINERS entry to include ARM and arm64 files and
-   directories - Ard Biesheuvel
-
- * Add new feature to seed the RNG from the stashed value returned by
-   EFI_RNG_PROTOCOL in EFI stub and wire up for ARM/arm64 - Ard Biesheuvel
-
- * Retrieve Apple device properties from within the EFI stub to fully
-   support thunderbolt devices on Apple Macbooks - Lukas Wunner
-
-----------------------------------------------------------------
-Ard Biesheuvel (4):
-      MAINTAINERS: Add ARM and arm64 EFI specific files to EFI subsystem
-      efi: Add support for seeding the RNG from a UEFI config table
-      efi/libstub: Add random.c to ARM build
-      efi/arm*: libstub: Invoke EFI_RNG_PROTOCOL to seed the UEFI RNG table
-
-Lukas Wunner (4):
-      efi: Add device path parser
-      efi: Allow bitness-agnostic protocol calls
-      x86/efi: Retrieve and assign Apple device properties
-      thunderbolt: Use Device ROM retrieved from EFI
-
-Roy Franz (1):
-      efi/libstub: Fix allocation size calculations
-
- Documentation/kernel-parameters.txt            |   5 +
- MAINTAINERS                                    |   6 +-
- arch/arm/include/asm/efi.h                     |   3 +
- arch/arm64/include/asm/efi.h                   |   3 +
- arch/x86/boot/compressed/eboot.c               |  65 +++++++
- arch/x86/include/asm/efi.h                     |  16 +-
- arch/x86/include/uapi/asm/bootparam.h          |   1 +
- drivers/firmware/efi/Kconfig                   |  18 ++
- drivers/firmware/efi/Makefile                  |   2 +
- drivers/firmware/efi/apple-properties.c        | 248 +++++++++++++++++++++++++
- drivers/firmware/efi/dev-path-parser.c         | 203 ++++++++++++++++++++
- drivers/firmware/efi/efi.c                     |  72 +++++++
- drivers/firmware/efi/libstub/Makefile          |   4 +-
- drivers/firmware/efi/libstub/arm-stub.c        |   2 +
- drivers/firmware/efi/libstub/efi-stub-helper.c |  33 ++--
- drivers/firmware/efi/libstub/efistub.h         |  11 ++
- drivers/firmware/efi/libstub/random.c          |  56 +++++-
- drivers/thunderbolt/Kconfig                    |   1 +
- drivers/thunderbolt/eeprom.c                   |  43 +++++
- drivers/thunderbolt/switch.c                   |   2 +-
- include/linux/efi.h                            |  46 +++++
- 21 files changed, 808 insertions(+), 32 deletions(-)
- create mode 100644 drivers/firmware/efi/apple-properties.c
- create mode 100644 drivers/firmware/efi/dev-path-parser.c
+Syslinux MBR supports booting off XFS partition by adjusting PBR offset
+(see
+http://repo.or.cz/syslinux.git/commit/4298786ca19e9121568ecd4cc8b79d276ccfd24a).
+Is it worth to support? This can only work if Syslinux MBR is actually
+installed, so it would give false sense success in all other cases. OTOH
+this could enable chainloading off XFS by explicitly loading PBR from
+this offset using - probably, any - bootloader.
 
