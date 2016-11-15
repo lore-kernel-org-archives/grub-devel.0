@@ -1,34 +1,42 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1c6bNp-0003g6-Sy
-	for mharc-grub-devel@gnu.org; Tue, 15 Nov 2016 05:54:33 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:40649)
+	id 1c6d4v-0003qn-Lh
+	for mharc-grub-devel@gnu.org; Tue, 15 Nov 2016 07:43:09 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:36850)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1c6bNn-0003f2-OB
-	for grub-devel@gnu.org; Tue, 15 Nov 2016 05:54:32 -0500
+	(envelope-from <dkiper@net-space.pl>) id 1c6d4s-0003qR-UO
+	for grub-devel@gnu.org; Tue, 15 Nov 2016 07:43:07 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1c6bNk-0003DK-N9
-	for grub-devel@gnu.org; Tue, 15 Nov 2016 05:54:31 -0500
-Received: from boksu.net-space.pl ([185.15.1.105]:50236)
+	(envelope-from <dkiper@net-space.pl>) id 1c6d4o-0007Wi-VP
+	for grub-devel@gnu.org; Tue, 15 Nov 2016 07:43:06 -0500
+Received: from boksu.net-space.pl ([185.15.1.105]:50905)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
-	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1c6bNk-0003CA-Cf
-	for grub-devel@gnu.org; Tue, 15 Nov 2016 05:54:28 -0500
+	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1c6d4o-0007WS-Kv
+	for grub-devel@gnu.org; Tue, 15 Nov 2016 07:43:02 -0500
 Received: (from localhost user: 'dkiper' uid#4000 fake: STDIN
 	(dkiper@boksu.net-space.pl)) by router-fw-old.local.net-space.pl
-	id S1666468AbcKOKyZ (ORCPT <rfc822;grub-devel@gnu.org>);
-	Tue, 15 Nov 2016 11:54:25 +0100
-Date: Tue, 15 Nov 2016 11:54:25 +0100
+	id S1666654AbcKOMm7 (ORCPT <rfc822;grub-devel@gnu.org>);
+	Tue, 15 Nov 2016 13:42:59 +0100
+Date: Tue, 15 Nov 2016 13:42:59 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
-To: arvidjaar@gmail.com, grub-devel@gnu.org
-Cc: dkiper@net-space.pl
-Subject: Re: grub translations outdated
-Message-ID: <20161115105425.GB16470@router-fw-old.local.net-space.pl>
-References: <75b786e9-da3a-35f7-e5e0-2af67e649523@gmail.com>
-	<20161102182559.GC21819@router-fw-old.local.net-space.pl>
-	<61d4229a-a52f-aba9-eccb-3141c37d5fcc@gmail.com>
+To: Andrei Borzenkov <arvidjaar@gmail.com>
+Cc: Daniel Kiper <dkiper@net-space.pl>, ignat@cloudflare.com,
+	grub-devel@gnu.org
+Subject: Re: [PATCH] verify: search keyid in hashed signature subpackets
+Message-ID: <20161115124259.GC16470@router-fw-old.local.net-space.pl>
+References: <CALrw=nG2FmniQUb4hWG6g-O8rz_O5xsnBMYeMbV3RzTzvNooDg@mail.gmail.com>
+	<CAA91j0XHd4LAd3u=OYTK8Q=aHY4UBgLbKv75G87zaNMGc7ChQg@mail.gmail.com>
+	<C8482B7F-BC89-4927-A6F0-DE059B210638@cloudflare.com>
+	<570884B6.2000302@gmail.com>
+	<CALrw=nFvZQsjiCZiVZt=RPw8iUtuteexVLXGErayuZ_1HUUgMQ@mail.gmail.com>
+	<CALrw=nHq+2kova4Lt+MawyF4+iaVHh4syVVYjkZgvNwweLpZ8Q@mail.gmail.com>
+	<46B0C4EA-6158-4F12-A6EE-D2903327C8DB@cloudflare.com>
+	<CALrw=nGOyceHTHX_BQd8en6Eb9S76BJ3dRvAZ-6SFZQ4AVy8xw@mail.gmail.com>
+	<20161110135022.GC8924@router-fw-old.local.net-space.pl>
+	<a85e9b72-408b-d525-8c0f-1e77c0d8d1ac@gmail.com>
 Mime-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <61d4229a-a52f-aba9-eccb-3141c37d5fcc@gmail.com>
+In-Reply-To: <a85e9b72-408b-d525-8c0f-1e77c0d8d1ac@gmail.com>
 User-Agent: Mutt/1.3.28i
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 X-Received-From: 185.15.1.105
@@ -43,23 +51,19 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 15 Nov 2016 10:54:32 -0000
+X-List-Received-Date: Tue, 15 Nov 2016 12:43:07 -0000
 
-On Sat, Nov 12, 2016 at 01:36:14PM +0300, Andrei Borzenkov wrote:
-> 02.11.2016 21:25, Daniel Kiper ??????????:
-> > On Sun, Oct 30, 2016 at 09:02:32PM +0300, Andrei Borzenkov wrote:
-> >> I noticed that translations at
-> >> http://translationproject.org/domain/grub.html stop with 2.02-beta2. How
-> >> translation templates for new releases are managed and appear on this site?
+On Sun, Nov 13, 2016 at 12:18:05PM +0300, Andrei Borzenkov wrote:
+> 10.11.2016 16:50, Daniel Kiper ??????????:
+> > On Thu, Apr 28, 2016 at 10:32:13PM +0100, Ignat Korchagin wrote:
+> >> Is this going to 2.02? I think it should, because it is a bug.
 > >
-> > Here you can find more info: http://translationproject.org/html/maintainers.html
+> > Andrei, could you take care of it?
 > >
 >
-> I know this link. The question was more - what is process on GRUB side.
+> Yes, I will. I'd also appreciate refreshed patch against current tree.
 
-Do you mean "Do we/(GRUB maintainers) care about that?" If yes then I think
-that we should have a bullet in release TODO list to send a notice to TP
-coordinators. No more no less.
+Great! Thanks a lot!
 
 Daniel
 
