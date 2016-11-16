@@ -1,41 +1,37 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1c6xX6-0007HQ-6I
-	for mharc-grub-devel@gnu.org; Wed, 16 Nov 2016 05:33:36 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:55742)
+	id 1c6xyB-0005HV-Hc
+	for mharc-grub-devel@gnu.org; Wed, 16 Nov 2016 06:01:35 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:60798)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <agraf@suse.de>) id 1c6xX4-0007HG-9R
-	for grub-devel@gnu.org; Wed, 16 Nov 2016 05:33:35 -0500
+	(envelope-from <dkiper@net-space.pl>) id 1c6xy5-0005G9-KU
+	for grub-devel@gnu.org; Wed, 16 Nov 2016 06:01:33 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <agraf@suse.de>) id 1c6xX1-00019K-5t
-	for grub-devel@gnu.org; Wed, 16 Nov 2016 05:33:34 -0500
-Received: from mx2.suse.de ([195.135.220.15]:43915)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <agraf@suse.de>) id 1c6xX0-00018y-O8
-	for grub-devel@gnu.org; Wed, 16 Nov 2016 05:33:31 -0500
-X-Virus-Scanned: by amavisd-new at test-mx.suse.de
-Received: from relay2.suse.de (charybdis-ext.suse.de [195.135.220.254])
-	by mx2.suse.de (Postfix) with ESMTP id 667F8ABD3;
-	Wed, 16 Nov 2016 10:33:28 +0000 (UTC)
-Subject: Re: [PATCH 1/2] arm64: Move firmware fdt search into global function
-To: Daniel Kiper <dkiper@net-space.pl>, grub-devel@gnu.org
-References: <1456701744-202295-1-git-send-email-agraf@suse.de>
-	<77c2cdca-3a1c-f5be-c60e-00a8051d047d@gmail.com>
-	<20161115210022.GG16470@router-fw-old.local.net-space.pl>
-	<40ae70b1-9aeb-1f5c-2cd3-8fef929d9103@suse.de>
-	<20161116102822.GJ16470@router-fw-old.local.net-space.pl>
-Cc: arvidjaar@gmail.com, leif.lindholm@linaro.org
-From: Alexander Graf <agraf@suse.de>
-Message-ID: <f07df9d1-7da9-a6c1-8c77-9e5908eebc61@suse.de>
-Date: Wed, 16 Nov 2016 11:33:26 +0100
-User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10.12; rv:45.0)
-	Gecko/20100101 Thunderbird/45.4.0
-MIME-Version: 1.0
-In-Reply-To: <20161116102822.GJ16470@router-fw-old.local.net-space.pl>
-Content-Type: text/plain; charset=windows-1252; format=flowed
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x (no
-	timestamps) [generic]
-X-Received-From: 195.135.220.15
+	(envelope-from <dkiper@net-space.pl>) id 1c6xy1-0001VV-8I
+	for grub-devel@gnu.org; Wed, 16 Nov 2016 06:01:29 -0500
+Received: from boksu.net-space.pl ([185.15.1.105]:54798)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
+	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1c6xy0-0001V5-V2
+	for grub-devel@gnu.org; Wed, 16 Nov 2016 06:01:25 -0500
+Received: (from localhost user: 'dkiper' uid#4000 fake: STDIN
+	(dkiper@boksu.net-space.pl)) by router-fw-old.local.net-space.pl
+	id S1665978AbcKPLBU (ORCPT <rfc822;grub-devel@gnu.org>);
+	Wed, 16 Nov 2016 12:01:20 +0100
+Date: Wed, 16 Nov 2016 12:01:20 +0100
+From: Daniel Kiper <dkiper@net-space.pl>
+To: arvidjaar@gmail.com, grub-devel@gnu.org
+Cc: dkiper@net-space.pl
+Subject: Re: [RFD] Support for installing on XFS partition?
+Message-ID: <20161116110120.GK16470@router-fw-old.local.net-space.pl>
+References: <da85ac05-a404-bb23-5bdf-4fa81f78b556@gmail.com>
+	<20161115203005.GE16470@router-fw-old.local.net-space.pl>
+	<2fcaaf35-93ce-ceb8-c714-46b52364e172@gmail.com>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <2fcaaf35-93ce-ceb8-c714-46b52364e172@gmail.com>
+User-Agent: Mutt/1.3.28i
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 185.15.1.105
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -47,91 +43,59 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 16 Nov 2016 10:33:35 -0000
+X-List-Received-Date: Wed, 16 Nov 2016 11:01:33 -0000
 
-
-
-On 16/11/2016 11:28, Daniel Kiper wrote:
-> On Tue, Nov 15, 2016 at 10:07:39PM +0100, Alexander Graf wrote:
->>
->>
->> On 15/11/2016 22:00, Daniel Kiper wrote:
->>> On Sat, Nov 12, 2016 at 12:03:33PM +0300, Andrei Borzenkov wrote:
->>>> 29.02.2016 02:22, Alexander Graf ??????????:
->>>>> Searching for a device tree that EFI passes to us via configuration
->>>>> tables
->>>>> is nothing architecture specific. Move it into generic code.
->>>>>
->>>>> Signed-off-by: Alexander Graf <agraf@suse.de>
->>>>> ---
->>>>> grub-core/kern/efi/init.c    | 22 ++++++++++++++++++++++
->>>>> grub-core/loader/arm64/fdt.c | 24 +-----------------------
->>>>> include/grub/efi/efi.h       |  2 ++
->>>>> 3 files changed, 25 insertions(+), 23 deletions(-)
->>>>>
->>>>> diff --git a/grub-core/kern/efi/init.c b/grub-core/kern/efi/init.c
->>>>> index e9c85de..fb90ecd 100644
->>>>> --- a/grub-core/kern/efi/init.c
->>>>> +++ b/grub-core/kern/efi/init.c
->>>>> @@ -72,6 +72,28 @@ grub_machine_get_bootlocation (char **device, char
->>>>> **path)
->>>>>     }
->>>>> }
->>>>>
->>>>> +void *
->>>>> +grub_efi_get_firmware_fdt (void)
->>>>> +{
->>>>> +  grub_efi_configuration_table_t *tables;
->>>>> +  grub_efi_guid_t fdt_guid = GRUB_EFI_DEVICE_TREE_GUID;
->>>>> +  void *firmware_fdt = NULL;
->>>>> +  unsigned int i;
->>>>> +
->>>>> +  /* Look for FDT in UEFI config tables. */
->>>>> +  tables = grub_efi_system_table->configuration_table;
->>>>> +
->>>>> +  for (i = 0; i < grub_efi_system_table->num_table_entries; i++)
->>>>> +    if (grub_memcmp (&tables[i].vendor_guid, &fdt_guid, sizeof
->>>>> (fdt_guid)) == 0)
->>>>> +      {
->>>>> +	firmware_fdt = tables[i].vendor_table;
->>>>> +	grub_dprintf ("linux", "found registered FDT @ %p\n", firmware_fdt);
->>>>> +	break;
->>>>> +      }
->>>>> +
->>>>> +  return firmware_fdt;
->>>>> +}
->>>>> +
->>>>
->>>> Is it relevant for x86? I cannot even find anything related to FDT or
->>>> "device tree" in UEFI spec, it falls under vendor extensions. What other
->>>> use it has except in Linux loader?
->>>>
->>>> I really fail to see why it should be moved into core until at least one
->>>> more non-trivial caller is present.
->>>
->>> Hmmm... It looks that I was too fast. TBH, I can agree to some extend.
->>> Should we revert this patch or just #ifdef relevant code? Revert seems
->>> better for me.
->>
->> Uh, the point of the function was to share code between 32bit and 64bit
->> arm platforms which are completely separate archs.
->>
->> There's also effort underway to run with device tree on x86:
->>
->>   https://plus.google.com/+ChristopherFriedt/posts/SfDifuC1xsR
+On Wed, Nov 16, 2016 at 06:51:10AM +0300, Andrei Borzenkov wrote:
+> 15.11.2016 23:30, Daniel Kiper ??????????:
+> > On Sun, Nov 13, 2016 at 12:16:20PM +0300, Andrei Borzenkov wrote:
+> >> Syslinux MBR supports booting off XFS partition by adjusting PBR offset
+> >> (see
+> >> http://repo.or.cz/syslinux.git/commit/4298786ca19e9121568ecd4cc8b79d276ccfd24a).
+> >> Is it worth to support? This can only work if Syslinux MBR is actually
+> >> installed, so it would give false sense success in all other cases. OTOH
+> >> this could enable chainloading off XFS by explicitly loading PBR from
+> >> this offset using - probably, any - bootloader.
+> >
+> > Make sense for me. However, I was not able to find anything/doc/spec which
+> > says that 4th sector is used for PBR in XFS. Could you point such thing?
+> > I would like to have some more details about that.
 >
-> OK but right know we build FDT code for every EFI platform. This
-> is not nice because not every EFI platform uses/knows FDT (at least
-> today). So, I think that we should revert that patch and then you
-> can provide another patch which puts FDT code in separate file, e.g.
-> grub-core/kern/efi/fdt.c build only on platforms supporting FDT.
-> Does it make sense?
+> commit a126f17f663c438ef264a459fa130951dbac780d
+> Author: Paulo Alcantara <pcacjr@zytor.com>
+> Date:   Fri Jun 8 16:20:15 2012 -0300
+>
+>     EXTLINUX: Initial XFS filesystem support
+>
+>     XFS filesystems are divided into a number of equally sized chunks called
+>     Allocation Groups (AGs). Each AG can almost be thought of as an
+>     individual filesystem that maintains its own's space usage.
+>
+>     Each AG has the following structure:
+>          - A super block describing the overall filesystem info
+>          - Free space management
+>          - Inode allocation and tracking
+>
+>     So, due to historical reasons (SGI IRIX's design of disk layouts), the
+>     first sector in the primary AG on XFS filesystems contains the
+>     superblock, which is a problem with bootloaders that rely on BIOSes
+> (that
+>     load VBRs which are located in the first sector of the partition).
+>
+>     This patch adds support to the EXTLINUX installer to be able to install
+>     Syslinux in an XFS partition, but with a limitation (temporarily) of
 
-It probably makes a lot more sense to move it to that file rather than 
-revert the patches, as this is patch 1/2 and you would have to revert 
-the actual 32bit arm enablement as well, breaking bisectability for 
-32bit arm.
+Hmmm... Do you have an idea why temporarily? Did they fix this issue
+in the mean time?
 
+>     relying on the filesystem block size being 4+ KiB, otherwise there won't
+>     be enough space to store the Syslinux boot sector in the blank area
+> around
+>     the 2048 to 4096 bytes of the primary AG/superblock.
 
-Alex
+So, as I expected, it is not official/(properly documented?) XFS super block usage.
+Does anybody discussed this with XFS maintainers? If yes then we can go SYSLINUX way.
+If no then we should agree this thing with them. And at least check XFS block size
+before installation.
+
+Daniel
 
