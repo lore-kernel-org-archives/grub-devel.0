@@ -1,32 +1,34 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1c7RxO-0000az-Pk
-	for mharc-grub-devel@gnu.org; Thu, 17 Nov 2016 14:02:46 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:39239)
+	id 1c7S16-00019r-MW
+	for mharc-grub-devel@gnu.org; Thu, 17 Nov 2016 14:06:36 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:39777)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1c7RxL-0000aq-WE
-	for grub-devel@gnu.org; Thu, 17 Nov 2016 14:02:45 -0500
+	(envelope-from <dkiper@net-space.pl>) id 1c7S14-00019N-Cn
+	for grub-devel@gnu.org; Thu, 17 Nov 2016 14:06:35 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1c7RxI-0006nU-SR
-	for grub-devel@gnu.org; Thu, 17 Nov 2016 14:02:44 -0500
-Received: from boksu.net-space.pl ([185.15.1.105]:35906)
+	(envelope-from <dkiper@net-space.pl>) id 1c7S10-0007qu-7f
+	for grub-devel@gnu.org; Thu, 17 Nov 2016 14:06:34 -0500
+Received: from boksu.net-space.pl ([185.15.1.105]:35941)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
-	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1c7RxI-0006nC-HE
-	for grub-devel@gnu.org; Thu, 17 Nov 2016 14:02:40 -0500
+	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1c7S0z-0007qk-SR
+	for grub-devel@gnu.org; Thu, 17 Nov 2016 14:06:30 -0500
 Received: (from localhost user: 'dkiper' uid#4000 fake: STDIN
 	(dkiper@boksu.net-space.pl)) by router-fw-old.local.net-space.pl
-	id S1669209AbcKQTCe (ORCPT <rfc822;grub-devel@gnu.org>);
-	Thu, 17 Nov 2016 20:02:34 +0100
-Date: Thu, 17 Nov 2016 20:02:34 +0100
+	id S1669414AbcKQTG2 (ORCPT <rfc822;grub-devel@gnu.org>);
+	Thu, 17 Nov 2016 20:06:28 +0100
+Date: Thu, 17 Nov 2016 20:06:28 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
 To: arvidjaar@gmail.com, phcoder@gmail.com, grub-devel@gnu.org
-Cc: nikunj@linux.vnet.ibm.com
-Subject: Re: [2.02][PATCH] bootp: export server IP as environment variable
-Message-ID: <20161117190234.GA7245@router-fw-old.local.net-space.pl>
-References: <1458322920-5131-1-git-send-email-arvidjaar@gmail.com>
+Cc: matthew.t.rivard@intel.com
+Subject: Re: [PATCH v2] bootp: add native DHCPv4 support
+Message-ID: <20161117190628.GB7245@router-fw-old.local.net-space.pl>
+References: <1458458983-29281-1-git-send-email-arvidjaar@gmail.com>
+	<1458671180-15616-1-git-send-email-arvidjaar@gmail.com>
+	<20160427153419.GB7359@leverpostej>
 Mime-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <1458322920-5131-1-git-send-email-arvidjaar@gmail.com>
+In-Reply-To: <20160427153419.GB7359@leverpostej>
 User-Agent: Mutt/1.3.28i
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 X-Received-From: 185.15.1.105
@@ -41,32 +43,45 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 17 Nov 2016 19:02:45 -0000
+X-List-Received-Date: Thu, 17 Nov 2016 19:06:35 -0000
 
-On Fri, Mar 18, 2016 at 08:42:00PM +0300, Andrei Borzenkov wrote:
-> Network boot autoconfiguration sets default server to next server IP
-> (siaddr) from BOOTP/DHCP reply, but manual configuration using net_bootp
-> exports only server name. Unfortunately semantic of server name is not
-> clearly defined. BOOTP RFC 951 defines it only for client request, and
-> DHCP RFC 1541 only mentions it, without any implied usage. It looks like
-> this field is mostly empty in server replies.
+On Wed, Apr 27, 2016 at 04:34:19PM +0100, Mark Rutland wrote:
+> Hi,
 >
-> Export next server IP as net_<interface>_server_ip variable. This allows
-> grub configuration script to set $root/$prefix based on information obtained
-> by net_bootp.
+> On Tue, Mar 22, 2016 at 09:26:20PM +0300, Andrei Borzenkov wrote:
+> > This patch adds support for native DHCPv4 and removes requirement for
+> > BOOTP compatibility support in DHCP server.
 >
-> Reported and tested by: Nikunj A Dadhania <nikunj@linux.vnet.ibm.com>
-> Cc: nikunj@linux.vnet.ibm.com
+> Sorry for the delay in testing this; I'd meant to take a look at this
+> but it managed to fall off my radar.
 >
-> ---
+> I've just given this a spin atop of 7a5b301e3adb8e05 ("build: Use
+> AC_HEADER_MAJOR to find device macros"), with a small conflict manually
+> fixed up (I assume that the NULL check for inter still stands).
 >
-> @Nikunj: cosmetic changes comparing with version you tested - no need to
-> allocate small buffer dynamically.
+> Otherwise, this seems to work perfectly for me in my BOOT-free work
+> environment on an AArch64 UEFI platform:
 >
-> @Vladimir: I think this is useful; I will update networking documentation
-> in followup patch.
+> grub> insmod efinet
+> grub> net_ls_cards
+> efinet0 00:02:f7:00:61:79
+> grub> net_dhcp efinet0
+> grub> net_default_server=10.1.205.151
+> grub> linux (tftp)/Image.gz
+> grub> boot
+> EFI stub: Booting Linux Kernel...
+> EFI stub: Using DTB from configuration table
+> EFI stub: Exiting boot services and installing virtual address map...
+> [    0.000000] Booting Linux on physical CPU 0x100
+> [    0.000000] Linux version 4.6.0-rc5-next-20160427+ (mark@leverpostej) (gcc version 5.1.1 20150608 (Linaro GCC 5.1-2015.08) ) #8 SMP PREEMPT Wed Apr 27 14:53:05 BST 2016
+> ...
+>
+> As previously, I don't have a BOOTP server to hand to test with; sorry
+> for not being able to test that.
+>
+> It would be great to see this committed!
 
-Vladimir, Andrei, could you take care of it?
+Vladimir, Andrei, should we take it into 2.02 train?
 
 Daniel
 
