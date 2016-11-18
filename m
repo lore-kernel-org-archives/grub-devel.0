@@ -1,63 +1,67 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1c7ndn-0006Da-Dy
-	for mharc-grub-devel@gnu.org; Fri, 18 Nov 2016 13:11:59 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:56729)
+	id 1c7nha-00084w-GU
+	for mharc-grub-devel@gnu.org; Fri, 18 Nov 2016 13:15:54 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:57520)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1c7ndl-0006DQ-NI
-	for grub-devel@gnu.org; Fri, 18 Nov 2016 13:11:58 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1c7nhY-00083x-OB
+	for grub-devel@gnu.org; Fri, 18 Nov 2016 13:15:53 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1c7ndg-0003S0-PY
-	for grub-devel@gnu.org; Fri, 18 Nov 2016 13:11:57 -0500
-Received: from mail-wm0-x244.google.com ([2a00:1450:400c:c09::244]:35653)
+	(envelope-from <arvidjaar@gmail.com>) id 1c7nhT-0004in-Pk
+	for grub-devel@gnu.org; Fri, 18 Nov 2016 13:15:52 -0500
+Received: from mail-wm0-x22a.google.com ([2a00:1450:400c:c09::22a]:37751)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <arvidjaar@gmail.com>) id 1c7ndg-0003R9-0h
-	for grub-devel@gnu.org; Fri, 18 Nov 2016 13:11:52 -0500
-Received: by mail-wm0-x244.google.com with SMTP id a20so8698282wme.2
-	for <grub-devel@gnu.org>; Fri, 18 Nov 2016 10:11:51 -0800 (PST)
+	(Exim 4.71) (envelope-from <arvidjaar@gmail.com>) id 1c7nhT-0004hf-DI
+	for grub-devel@gnu.org; Fri, 18 Nov 2016 13:15:47 -0500
+Received: by mail-wm0-x22a.google.com with SMTP id t79so53651198wmt.0
+	for <grub-devel@gnu.org>; Fri, 18 Nov 2016 10:15:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=subject:to:references:cc:from:message-id:date:user-agent
-	:mime-version:in-reply-to;
-	bh=hxouzctdVKLUY5qMmszzgoevutuKxgtq/EJtw7lztnQ=;
-	b=f4nG34X9aFVerXw5wAnaW0ZF5W2iPuPLmhODlEOFUCES7bdWzapmRhWAKtdu9jmhYZ
-	qLv3J+9oFHbD42edFG1xzhCRkc4hWB7MfDgcIL8VabvlF0FGacnH9m+t5/l8I1sGUT+8
-	Wbl4DQ/rP4QwZY4jPRzXtf4Ycc7v0hCPd5sl+2Efzdh90yKLzUHuNsXNpsjLPafdWHB7
-	lblIAhHOffjyDHE8nIPHNF3YcHU5j+dTR0cXueoy2nEtYZLdkLJhoV6mBRaB+u5H7fMA
-	QN9b421TySeCuPO312MBvXGs0BSLSaMuKcxHrH5nsqf/lw+NEVskH/Kwy/h7utSe2jpP
-	rgBQ==
+	:mime-version:in-reply-to:content-transfer-encoding;
+	bh=F6uKtBDQeS30zsGpua27h9xRaZ2HpCNSD2Wk8k7eqd4=;
+	b=VvoDD7lg9a4GGSA3Lk4uFZ3u0v0TOvDCYIUKbqyjIHkFA44qTfx+fWf9XEoeRcsE+r
+	BHE3e37rn+E80tl1Fq9gMuAXJRG9xDsoAivxMd2+RqvZH4lRYhbI4rTgbmCUKKa9AYoz
+	9DZvRRE16m0rmFinjooXavDFFcTCtFm2l6cHRX6QTRh1RtI2DD3phk5prPHrpkKDGxfc
+	FZWwiqIYkP3Db9w63ReJCBu7YrJ8inS1OZhT/uC9qEy79pjYIYRO6MX3utUh6t4LDAUK
+	cG1OL3PpgOkPqq4PbQuPvzGDrwOOv+PrGsU8DzH8SOk+OeclRuPYCptxjVwpSb2EaBSR
+	2q8w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20130820;
 	h=x-gm-message-state:subject:to:references:cc:from:message-id:date
-	:user-agent:mime-version:in-reply-to;
-	bh=hxouzctdVKLUY5qMmszzgoevutuKxgtq/EJtw7lztnQ=;
-	b=d57WsPrjWaXUbf19drZoxv4eVxtcccLZEa+yPPCt5xenezo6QopprUF9D1jUjSt+Xn
-	bl1oZIYZ8c7IPUUWkAruUqQrGg20eXZq95IrSnwwfqSeiJybfofYSNIaCTGN72LRXSIY
-	UkHDIWOe1LSIUABJr2v0cnXTbVyH/N1Kjqu5NMUApBhcLzldeDDTMDIe1NdMMHwk3D4V
-	9D6muZXj1cz22+Ha1sixYfV4Pb5R6CF9lVjeS338aRLxz77bF0jihwGSRa9zxBaTedw7
-	L1QDFzXnLnG3KCyvh6oRjhh+H+up+U2y2LFq4PrQ0comij6I0j3NYMjXkkWiCRgafy48
-	2qOw==
-X-Gm-Message-State: AKaTC01Vh/FacuP+J5U71lud2eMJ9Yn8URrqwUwsxAAdRVEuOVQKGMi13c+f5UUZP2RM+w==
-X-Received: by 10.46.71.140 with SMTP id u134mr628216lja.19.1479492708817;
-	Fri, 18 Nov 2016 10:11:48 -0800 (PST)
+	:user-agent:mime-version:in-reply-to:content-transfer-encoding;
+	bh=F6uKtBDQeS30zsGpua27h9xRaZ2HpCNSD2Wk8k7eqd4=;
+	b=Hn/Szr7K6aY9KO8UZhYJt2pIn1MoQPQqIcNJYXu9FEiS1UiZZrsX6PlnjO9sknm3aC
+	2GUiDCsVyK3dAGejtnuLDN5jn+HIsk3XNbW5IvwBzsKqLCXy/i0HtuZdyzcRPcfvIMh4
+	k2axqRLpmSAyJGoitMLOuzkGiCYWf0HB1QKZmquPFDjWT+Y6KfMzEWHrM+SkyQ4Ok9ZJ
+	Cfxn/FmlBdzbe39wpqhqF7beMCyl67rasN3GON/1bq7Xt+jMl1rriGF/U3tHvqq0esuQ
+	YGAvfzVqtsk9SKEW4FyuA0RsXTiRkv4vloJvZYrBDcwqr/HTdGZcpHwNGaFYOKQVuzXX
+	42Nw==
+X-Gm-Message-State: AKaTC03123H924QrYIw/rzMa9fX/VB62/6CwiADOgLyLewkjuUTfAoEYTNo/rTTbAUgcFA==
+X-Received: by 10.25.215.208 with SMTP id q77mr254000lfi.126.1479492944469;
+	Fri, 18 Nov 2016 10:15:44 -0800 (PST)
 Received: from [192.168.1.44] (ppp109-252-90-55.pppoe.spdop.ru.
 	[109.252.90.55]) by smtp.gmail.com with ESMTPSA id
-	l135sm2532388lfe.10.2016.11.18.10.11.47
+	f124sm2536098lff.34.2016.11.18.10.15.43
 	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Fri, 18 Nov 2016 10:11:48 -0800 (PST)
-Subject: Re: [2.02][PATCH] bootp: export server IP as environment variable
-To: Daniel Kiper <dkiper@net-space.pl>, phcoder@gmail.com, grub-devel@gnu.org
-References: <1458322920-5131-1-git-send-email-arvidjaar@gmail.com>
-	<20161117190234.GA7245@router-fw-old.local.net-space.pl>
-Cc: nikunj@linux.vnet.ibm.com
+	Fri, 18 Nov 2016 10:15:43 -0800 (PST)
+Subject: Re: [PATCH] disk/mdraid1x: Fix >2TB RAID detection with BIOS
+To: Robert LeBlanc <robert@leblancnet.us>
+References: <20161117200907.18342-1-robert@leblancnet.us>
+	<d84c54f4-0199-37d9-15c2-4442aac9c89d@gmail.com>
+	<CAANLjFp2L+8sHS5cDWT-wMb9wfqqit_qdEr82xvZHZaTiVoHRA@mail.gmail.com>
+	<3d20e6ef-8c14-fea3-84a7-96b28c648fef@gmail.com>
+	<CAANLjFpLuJVttcK+ZYr_6NS3KvH2=Vd1zbw06JBe_Z=TPc6DGQ@mail.gmail.com>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
 From: Andrei Borzenkov <arvidjaar@gmail.com>
-Message-ID: <8dcbe77f-6075-b4dc-933f-6b7a30be3742@gmail.com>
-Date: Fri, 18 Nov 2016 21:11:47 +0300
+Message-ID: <d76994da-21f3-c2cb-b824-1041a1153e73@gmail.com>
+Date: Fri, 18 Nov 2016 21:15:43 +0300
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:45.0) Gecko/20100101
 	Thunderbird/45.4.0
 MIME-Version: 1.0
-In-Reply-To: <20161117190234.GA7245@router-fw-old.local.net-space.pl>
-Content-Type: multipart/mixed; boundary="------------602790DCA2DAC36541622333"
+In-Reply-To: <CAANLjFpLuJVttcK+ZYr_6NS3KvH2=Vd1zbw06JBe_Z=TPc6DGQ@mail.gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2a00:1450:400c:c09::244
+X-Received-From: 2a00:1450:400c:c09::22a
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -69,167 +73,68 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 18 Nov 2016 18:11:58 -0000
+X-List-Received-Date: Fri, 18 Nov 2016 18:15:53 -0000
 
-This is a multi-part message in MIME format.
---------------602790DCA2DAC36541622333
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-
-17.11.2016 22:02, Daniel Kiper пишет:
-> On Fri, Mar 18, 2016 at 08:42:00PM +0300, Andrei Borzenkov wrote:
->> Network boot autoconfiguration sets default server to next server IP
->> (siaddr) from BOOTP/DHCP reply, but manual configuration using net_bootp
->> exports only server name. Unfortunately semantic of server name is not
->> clearly defined. BOOTP RFC 951 defines it only for client request, and
->> DHCP RFC 1541 only mentions it, without any implied usage. It looks like
->> this field is mostly empty in server replies.
+18.11.2016 21:06, Robert LeBlanc пишет:
+> On Fri, Nov 18, 2016 at 10:31 AM, Andrei Borzenkov <arvidjaar@gmail.com> wrote:
+>> 18.11.2016 19:49, Robert LeBlanc пишет:
+>>> Based on debug info, GRUB is requesting to read the end of the drive
+>>> to read the mdadm 1.0 superblock and gets the following message:
+>>>
+>>> kern/disk.c:421: Read out of range: sector 0x27fffffc8 (attempt to
+>>> read or write outside of disk 'hd0').
+>>>
 >>
->> Export next server IP as net_<interface>_server_ip variable. This allows
->> grub configuration script to set $root/$prefix based on information obtained
->> by net_bootp.
->>
->> Reported and tested by: Nikunj A Dadhania <nikunj@linux.vnet.ibm.com>
->> Cc: nikunj@linux.vnet.ibm.com
->>
->> ---
->>
->> @Nikunj: cosmetic changes comparing with version you tested - no need to
->> allocate small buffer dynamically.
->>
->> @Vladimir: I think this is useful; I will update networking documentation
->> in followup patch.
+>> Is MD RAID on whole disk or partition? What partition label - MBR or
+>> GPT? Could you post fdisk -l from Linux (if your fdisk does not support
+>> GPT, use "gdisk -l /dev/sdX")?
 > 
-> Vladimir, Andrei, could you take care of it?
+> # gdisk -l /dev/sda
+> GPT fdisk (gdisk) version 1.0.1
 > 
-> Daniel
+> Partition table scan:
+>  MBR: protective
+>  BSD: not present
+>  APM: not present
+>  GPT: present
+> 
+> Found valid GPT with protective MBR; using GPT.
+> Disk /dev/sda: 10737418240 sectors, 5.0 TiB
+> Logical sector size: 512 bytes
+> Disk identifier (GUID): 939F7AAD-AADD-481D-8896-DA0B4033C70C
+> Partition table holds up to 128 entries
+> First usable sector is 2048, last usable sector is 10737418206
+> Partitions will be aligned on 2048-sector boundaries
+> Total free space is 0 sectors (0 bytes)
+> 
+> Number  Start (sector)    End (sector)  Size       Code  Name
+>   1            2048            4095   1024.0 KiB  EF02
+>   2            4096     10737418206   5.0 TiB     FD00
+> 
+> partition # is a mdadm RAID 1 member partitioned as follows...
+> 
+> # sgdisk -l /dev/md123
+> # parted /dev/md123 print free
+> Model: Linux Software RAID Array (md)
+> Disk /dev/md123: 5497GB
+> Sector size (logical/physical): 512B/512B
+> Partition Table: gpt
+> Disk Flags:
+> 
+> Number  Start   End     Size    File system     Name  Flags
+>        17.4kB  1049kB  1031kB  Free Space
+> 1      1049kB  2097kB  1049kB                        bios_grub
+> 2      2097kB  5371MB  5369MB  linux-swap(v1)
+> 3      5371MB  6371MB  1000MB  ext2
+> 4      6371MB  5497GB  5491GB  ext4
+>        5497GB  5497GB  966kB   Free Space
+> 
+> /dev/sdb is partitioned identically to /dev/sda
 > 
 
-I added documentation (not worth separate patch); if there are no
-objections I commit.
+OK, could you please also show "ls -l" in grub CLI; if you cannot
+capture serial console, attach screenshot(s). You may want to "set
+pager=1" so output does not scroll off screen.
 
 
-
---------------602790DCA2DAC36541622333
-Content-Type: text/x-patch;
- name="bootp-server-ip.patch"
-Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment;
- filename="bootp-server-ip.patch"
-
-From: Andrei Borzenkov <arvidjaar@gmail.com>
-Subject: [2.02][PATCH] bootp: export server IP as environment variable
-
-Network boot autoconfiguration sets default server to next server IP
-(siaddr) from BOOTP/DHCP reply, but manual configuration using net_bootp
-exports only server name. Unfortunately semantic of server name is not
-clearly defined. BOOTP RFC 951 defines it only for client request, and
-DHCP RFC 1541 only mentions it, without any implied usage. It looks like
-this field is mostly empty in server replies.
-
-Export next server IP as net_<interface>_server_ip variable. This allows
-grub configuration script to set $root/$prefix based on information obtained
-by net_bootp.
-
-Reported and tested by: Nikunj A Dadhania <nikunj@linux.vnet.ibm.com>
-Cc: nikunj@linux.vnet.ibm.com
-
----
- docs/grub.texi        | 11 +++++++++++
- grub-core/net/bootp.c | 24 ++++++++++++++----------
- 2 files changed, 25 insertions(+), 10 deletions(-)
-
-diff --git a/docs/grub.texi b/docs/grub.texi
-index 82f6fa4..bb03875 100644
---- a/docs/grub.texi
-+++ b/docs/grub.texi
-@@ -2446,6 +2446,10 @@ The boot file name provided by DHCP.  Read-only.
- The name of the DHCP server responsible for these boot parameters.
- Read-only.
- 
-+@item net_@var{<interface>}_server_ip
-+The IP address of the next (usually, TFTP) server provided by DHCP.
-+Read-only.
-+
- @item net_default_interface
- Initially set to name of network interface that was used to load grub.
- Read-write, although setting it affects only interpretation of
-@@ -3062,6 +3066,7 @@ These variables have special meaning to GRUB.
- * net_@var{<interface>}_hostname::
- * net_@var{<interface>}_ip::
- * net_@var{<interface>}_mac::
-+* net_@var{<interface>}_server_ip::
- * net_@var{<interface>}_rootpath::
- * net_default_interface::
- * net_default_ip::
-@@ -3428,6 +3433,12 @@ The default is the value of @samp{color_normal} (@pxref{color_normal}).
- @xref{Network}.
- 
- 
-+@node net_@var{<interface>}_server_ip
-+@subsection net_@var{<interface>}_server_ip
-+
-+@xref{Network}.
-+
-+
- @node net_default_interface
- @subsection net_default_interface
- 
-diff --git a/grub-core/net/bootp.c b/grub-core/net/bootp.c
-index 189551a..6503840 100644
---- a/grub-core/net/bootp.c
-+++ b/grub-core/net/bootp.c
-@@ -142,6 +142,7 @@ grub_net_configure_by_dhcp_ack (const char *name,
-   grub_net_link_level_address_t hwaddr;
-   struct grub_net_network_level_interface *inter;
-   int mask = -1;
-+  char server_ip[sizeof ("xxx.xxx.xxx.xxx")];
- 
-   addr.type = GRUB_NET_NETWORK_LEVEL_PROTOCOL_IPV4;
-   addr.ipv4 = bp->your_ip;
-@@ -192,15 +193,22 @@ grub_net_configure_by_dhcp_ack (const char *name,
-   if (size > OFFSET_OF (boot_file, bp))
-     grub_env_set_net_property (name, "boot_file", bp->boot_file,
-                                sizeof (bp->boot_file));
-+  if (bp->server_ip)
-+    {
-+      grub_snprintf (server_ip, sizeof (server_ip), "%d.%d.%d.%d",
-+		     ((grub_uint8_t *) &bp->server_ip)[0],
-+		     ((grub_uint8_t *) &bp->server_ip)[1],
-+		     ((grub_uint8_t *) &bp->server_ip)[2],
-+		     ((grub_uint8_t *) &bp->server_ip)[3]);
-+      grub_env_set_net_property (name, "server_ip", server_ip, sizeof (server_ip));
-+      grub_print_error ();
-+    }
-+
-   if (is_def)
-     grub_net_default_server = 0;
-   if (is_def && !grub_net_default_server && bp->server_ip)
-     {
--      grub_net_default_server = grub_xasprintf ("%d.%d.%d.%d",
--						((grub_uint8_t *) &bp->server_ip)[0],
--						((grub_uint8_t *) &bp->server_ip)[1],
--						((grub_uint8_t *) &bp->server_ip)[2],
--						((grub_uint8_t *) &bp->server_ip)[3]);
-+      grub_net_default_server = grub_strdup (server_ip);
-       grub_print_error ();
-     }
- 
-@@ -212,11 +220,7 @@ grub_net_configure_by_dhcp_ack (const char *name,
- 
-   if (device && !*device && bp->server_ip)
-     {
--      *device = grub_xasprintf ("tftp,%d.%d.%d.%d",
--				((grub_uint8_t *) &bp->server_ip)[0],
--				((grub_uint8_t *) &bp->server_ip)[1],
--				((grub_uint8_t *) &bp->server_ip)[2],
--				((grub_uint8_t *) &bp->server_ip)[3]);
-+      *device = grub_xasprintf ("tftp,%s", server_ip);
-       grub_print_error ();
-     }
-   if (size > OFFSET_OF (server_name, bp)
--- 
-tg: (0d663b5..) u/bootp-server-ip (depends on: master)
-
---------------602790DCA2DAC36541622333--
 
