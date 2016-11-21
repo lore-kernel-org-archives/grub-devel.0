@@ -1,34 +1,36 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1c8wZg-0005MT-2y
-	for mharc-grub-devel@gnu.org; Mon, 21 Nov 2016 16:56:28 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:40169)
+	id 1c8wfH-0006Wj-VC
+	for mharc-grub-devel@gnu.org; Mon, 21 Nov 2016 17:02:15 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:41190)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1c8wZd-0005M2-Qg
-	for grub-devel@gnu.org; Mon, 21 Nov 2016 16:56:26 -0500
+	(envelope-from <dkiper@net-space.pl>) id 1c8wfF-0006WL-HE
+	for grub-devel@gnu.org; Mon, 21 Nov 2016 17:02:14 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1c8wZa-0000FF-Mu
-	for grub-devel@gnu.org; Mon, 21 Nov 2016 16:56:25 -0500
-Received: from boksu.net-space.pl ([185.15.1.105]:52682)
+	(envelope-from <dkiper@net-space.pl>) id 1c8wfA-0001uv-I1
+	for grub-devel@gnu.org; Mon, 21 Nov 2016 17:02:13 -0500
+Received: from boksu.net-space.pl ([185.15.1.105]:52719)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
-	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1c8wZa-0000Ez-Aq
-	for grub-devel@gnu.org; Mon, 21 Nov 2016 16:56:22 -0500
+	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1c8wfA-0001uh-5n
+	for grub-devel@gnu.org; Mon, 21 Nov 2016 17:02:08 -0500
 Received: (from localhost user: 'dkiper' uid#4000 fake: STDIN
 	(dkiper@boksu.net-space.pl)) by router-fw-old.local.net-space.pl
-	id S1671779AbcKUV4S (ORCPT <rfc822;grub-devel@gnu.org>);
-	Mon, 21 Nov 2016 22:56:18 +0100
-Date: Mon, 21 Nov 2016 22:56:18 +0100
+	id S1672245AbcKUWCF (ORCPT <rfc822;grub-devel@gnu.org>);
+	Mon, 21 Nov 2016 23:02:05 +0100
+Date: Mon, 21 Nov 2016 23:02:05 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
-To: agraf@suse.de, grub-devel@gnu.org
-Cc: arvidjaar@gmail.com, dkiper@net-space.pl, leif.lindholm@linaro.org
-Subject: Re: [PATCH v2] efi: Move fdt helper into own file
-Message-ID: <20161121215618.GE22877@router-fw-old.local.net-space.pl>
-References: <1479741782-125672-1-git-send-email-agraf@suse.de>
-	<4a6712d2-8f20-05cc-30a2-689dfac13ea1@gmail.com>
-	<5B39D505-9576-4A4C-B108-C0B0BE9FB7ED@suse.de>
+To: arvidjaar@gmail.com, grub-devel@gnu.org
+Cc: dkiper@net-space.pl, phcoder@gmail.com, nikunj@linux.vnet.ibm.com
+Subject: Re: [2.02][PATCH] bootp: export server IP as environment variable
+Message-ID: <20161121220205.GF22877@router-fw-old.local.net-space.pl>
+References: <1458322920-5131-1-git-send-email-arvidjaar@gmail.com>
+	<20161117190234.GA7245@router-fw-old.local.net-space.pl>
+	<8dcbe77f-6075-b4dc-933f-6b7a30be3742@gmail.com>
+	<20161121130948.GA22877@router-fw-old.local.net-space.pl>
+	<96d20900-fb5a-189b-d01b-c8cd041f248b@gmail.com>
 Mime-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <5B39D505-9576-4A4C-B108-C0B0BE9FB7ED@suse.de>
+In-Reply-To: <96d20900-fb5a-189b-d01b-c8cd041f248b@gmail.com>
 User-Agent: Mutt/1.3.28i
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 	[fuzzy]
@@ -44,66 +46,109 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 21 Nov 2016 21:56:26 -0000
+X-List-Received-Date: Mon, 21 Nov 2016 22:02:14 -0000
 
-On Mon, Nov 21, 2016 at 08:22:41PM +0100, Alexander Graf wrote:
-> > Am 21.11.2016 um 20:10 schrieb Andrei Borzenkov <arvidjaar@gmail.com>:
-> > 21.11.2016 18:23, Alexander Graf ?$B'a'Z'j'V'd:
-> >> We only support FDT files with EFI on arm and arm64 systems, not
-> >> on x86. So move the helper that finds a prepopulated FDT UUID
-> >> into its own file and only build it for architectures where it
-> >> also gets called.
+On Mon, Nov 21, 2016 at 10:52:24PM +0300, Andrei Borzenkov wrote:
+> 21.11.2016 16:09, Daniel Kiper ??????????:
+> > On Fri, Nov 18, 2016 at 09:11:47PM +0300, Andrei Borzenkov wrote:
+> >> 17.11.2016 22:02, Daniel Kiper ??????????:
+> >>> On Fri, Mar 18, 2016 at 08:42:00PM +0300, Andrei Borzenkov wrote:
+> >>>> Network boot autoconfiguration sets default server to next server IP
+> >>>> (siaddr) from BOOTP/DHCP reply, but manual configuration using net_bootp
+> >>>> exports only server name. Unfortunately semantic of server name is not
+> >>>> clearly defined. BOOTP RFC 951 defines it only for client request, and
+> >>>> DHCP RFC 1541 only mentions it, without any implied usage. It looks like
+> >>>> this field is mostly empty in server replies.
+> >>>>
+> >>>> Export next server IP as net_<interface>_server_ip variable. This allows
+> >>>> grub configuration script to set $root/$prefix based on information obtained
+> >>>> by net_bootp.
+> >>>>
+> >>>> Reported and tested by: Nikunj A Dadhania <nikunj@linux.vnet.ibm.com>
+> >>>> Cc: nikunj@linux.vnet.ibm.com
+> >>>>
+> >>>> ---
+> >>>>
+> >>>> @Nikunj: cosmetic changes comparing with version you tested - no need to
+> >>>> allocate small buffer dynamically.
+> >>>>
+> >>>> @Vladimir: I think this is useful; I will update networking documentation
+> >>>> in followup patch.
+> >>>
+> >>> Vladimir, Andrei, could you take care of it?
+> >>>
+> >>> Daniel
+> >>>
 > >>
-> >> Signed-off-by: Alexander Graf <agraf@suse.de>
+> >> I added documentation (not worth separate patch); if there are no
+> >> objections I commit.
+> >>
+> >>
+> >> From: Andrei Borzenkov <arvidjaar@gmail.com>
+> >> Subject: [2.02][PATCH] bootp: export server IP as environment variable
+> >>
+> >> Network boot autoconfiguration sets default server to next server IP
+> >> (siaddr) from BOOTP/DHCP reply, but manual configuration using net_bootp
+> >> exports only server name. Unfortunately semantic of server name is not
+> >> clearly defined. BOOTP RFC 951 defines it only for client request, and
+> >> DHCP RFC 1541 only mentions it, without any implied usage. It looks like
+> >> this field is mostly empty in server replies.
+> >>
+> >> Export next server IP as net_<interface>_server_ip variable. This allows
+> >> grub configuration script to set $root/$prefix based on information obtained
+> >> by net_bootp.
+> >>
+> >> Reported and tested by: Nikunj A Dadhania <nikunj@linux.vnet.ibm.com>
+> >> Cc: nikunj@linux.vnet.ibm.com
 > >>
 > >> ---
+> >>  docs/grub.texi        | 11 +++++++++++
+> >>  grub-core/net/bootp.c | 24 ++++++++++++++----------
+> >>  2 files changed, 25 insertions(+), 10 deletions(-)
 > >>
-> >> v1 -> v2:
+> >> diff --git a/docs/grub.texi b/docs/grub.texi
+> >> index 82f6fa4..bb03875 100644
+> >> --- a/docs/grub.texi
+> >> +++ b/docs/grub.texi
+> >> @@ -2446,6 +2446,10 @@ The boot file name provided by DHCP.  Read-only.
+> >>  The name of the DHCP server responsible for these boot parameters.
+> >>  Read-only.
 > >>
-> >>  - Remove unused header includes
-> >> ---
-> >> grub-core/Makefile.core.def |  2 ++
-> >> grub-core/kern/efi/fdt.c    | 44 ++++++++++++++++++++++++++++++++++++++++++++
-> >> grub-core/kern/efi/init.c   | 22 ----------------------
-> >> include/grub/efi/efi.h      |  2 ++
-> >> 4 files changed, 48 insertions(+), 22 deletions(-)
-> >> create mode 100644 grub-core/kern/efi/fdt.c
-> >>
-> >> diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
-> >> index 21ad0dd..2dfa22a 100644
-> >> --- a/grub-core/Makefile.core.def
-> >> +++ b/grub-core/Makefile.core.def
-> >> @@ -212,8 +212,10 @@ kernel = {
-> >>
-> >>   arm_efi = kern/arm/efi/init.c;
-> >>   arm_efi = kern/arm/efi/misc.c;
-> >> +  arm_efi = kern/efi/fdt.c;
-> >>
-> >>   arm64_efi = kern/arm64/efi/init.c;
-> >> +  arm64_efi = kern/efi/fdt.c;
-> >>
-> >>   i386_pc = kern/i386/pc/init.c;
-> >>   i386_pc = kern/i386/pc/mmap.c;
-> >> diff --git a/grub-core/kern/efi/fdt.c b/grub-core/kern/efi/fdt.c
-> >> new file mode 100644
-> >> index 0000000..f74d505
-> >> --- /dev/null
-> >> +++ b/grub-core/kern/efi/fdt.c
-> >> @@ -0,0 +1,44 @@
-> >> +/* fdt.c - EFI Flattened Device Tree interaction */
-> >> +/*
-> >> + *  GRUB  --  GRand Unified Bootloader
-> >> + *  Copyright (C) 2006,2007  Free Software Foundation, Inc.
-> >> + *
+> >> +@item net_@var{<interface>}_server_ip
+> >> +The IP address of the next (usually, TFTP) server provided by DHCP.
 > >
-> > What about this one? This is new file so it should be 2016.
+> > BOOTP instead of DHCP? However, then we should change DHCP everywhere too...
+> >
 >
-> As mentioned in the v1 reply, it's a split of an existing file,
-> so no new copyright was created. If you take a book and rip it
-> in half, copyright doesn't suddenly change either.
+> Yes. Sorry, it was probably my fault to refer to DHCP in the first place.
+>
+> >> +Read-only.
+> >> +
+> >>  @item net_default_interface
+> >>  Initially set to name of network interface that was used to load grub.
+> >>  Read-write, although setting it affects only interpretation of
+> >> @@ -3062,6 +3066,7 @@ These variables have special meaning to GRUB.
+> >>  * net_@var{<interface>}_hostname::
+> >>  * net_@var{<interface>}_ip::
+> >>  * net_@var{<interface>}_mac::
+> >> +* net_@var{<interface>}_server_ip::
+> >
+> > There is something known as net_default_server which contains next IP address.
+> > Should not we be more consistent and use "net_@var{<interface>}_server" instead
+> > of "net_@var{<interface>}_server_ip" here and there.
+> >
+>
+> Well, net_default_server is not really tied to any BOOTP/DHCP at all,
+> although it may be initially set based on content of ACK packet. I was
+> confused by dhcp_server_name, but they it is unrelated to next server.
+>
+> I'd rather used net_<interface>_next_server for clarity, both "server"
+> and "server_ip" are indeed too vague in this case.
 
-Make sense for me. If there are no more objections in 2-3 days
-I will apply this patch.
+net_<interface>_next_server is OK for me. Should not we introduce
+net_default_next_server as RO then too? At first its value will be
+equal net_default_server but only net_default_server could be
+changed by user. Does it make sense?
 
 Daniel
 
