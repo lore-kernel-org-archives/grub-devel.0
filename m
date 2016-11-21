@@ -1,37 +1,38 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1c8prD-0000nU-3a
-	for mharc-grub-devel@gnu.org; Mon, 21 Nov 2016 09:46:07 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:38721)
+	id 1c8qOQ-0008Ms-QL
+	for mharc-grub-devel@gnu.org; Mon, 21 Nov 2016 10:20:26 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:45959)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1c8pr9-0000m0-SR
-	for grub-devel@gnu.org; Mon, 21 Nov 2016 09:46:05 -0500
+	(envelope-from <agraf@suse.de>) id 1c8qOL-0008Kd-Vi
+	for grub-devel@gnu.org; Mon, 21 Nov 2016 10:20:23 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1c8pr6-0004d0-QJ
-	for grub-devel@gnu.org; Mon, 21 Nov 2016 09:46:03 -0500
-Received: from boksu.net-space.pl ([185.15.1.105]:49862)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
-	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1c8pr6-0004bW-EN
-	for grub-devel@gnu.org; Mon, 21 Nov 2016 09:46:00 -0500
-Received: (from localhost user: 'dkiper' uid#4000 fake: STDIN
-	(dkiper@boksu.net-space.pl)) by router-fw-old.local.net-space.pl
-	id S1671796AbcKUOp4 (ORCPT <rfc822;grub-devel@gnu.org>);
-	Mon, 21 Nov 2016 15:45:56 +0100
-Date: Mon, 21 Nov 2016 15:45:56 +0100
-From: Daniel Kiper <dkiper@net-space.pl>
-To: ignat@cloudflare.com, grub-devel@gnu.org
-Cc: arvidjaar@gmail.com
-Subject: Re: [PATCH] verify: search keyid in hashed signature subpackets
-	(repost)
-Message-ID: <20161121144556.GC22877@router-fw-old.local.net-space.pl>
-References: <1479470408-33746-1-git-send-email-ignat@cloudflare.com>
-Mime-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <1479470408-33746-1-git-send-email-ignat@cloudflare.com>
-User-Agent: Mutt/1.3.28i
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-	[fuzzy]
-X-Received-From: 185.15.1.105
+	(envelope-from <agraf@suse.de>) id 1c8qOI-0008T6-PB
+	for grub-devel@gnu.org; Mon, 21 Nov 2016 10:20:21 -0500
+Received: from mx2.suse.de ([195.135.220.15]:50114)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <agraf@suse.de>) id 1c8qOI-0008SU-7r
+	for grub-devel@gnu.org; Mon, 21 Nov 2016 10:20:18 -0500
+X-Virus-Scanned: by amavisd-new at test-mx.suse.de
+Received: from relay1.suse.de (charybdis-ext.suse.de [195.135.220.254])
+	by mx2.suse.de (Postfix) with ESMTP id 82062AB03;
+	Mon, 21 Nov 2016 15:20:14 +0000 (UTC)
+Subject: Re: [PATCH] efi: Move fdt helper into own file
+To: Daniel Kiper <dkiper@net-space.pl>, grub-devel@gnu.org
+References: <1479473407-13212-1-git-send-email-agraf@suse.de>
+	<20161121140836.GB22877@router-fw-old.local.net-space.pl>
+Cc: arvidjaar@gmail.com, leif.lindholm@linaro.org
+From: Alexander Graf <agraf@suse.de>
+Message-ID: <234fbf75-3d12-aabf-0445-ef9737fbc781@suse.de>
+Date: Mon, 21 Nov 2016 16:20:12 +0100
+User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10.12; rv:45.0)
+	Gecko/20100101 Thunderbird/45.4.0
+MIME-Version: 1.0
+In-Reply-To: <20161121140836.GB22877@router-fw-old.local.net-space.pl>
+Content-Type: text/plain; charset=windows-1252; format=flowed
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x (no
+	timestamps) [generic] [fuzzy]
+X-Received-From: 195.135.220.15
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -43,155 +44,186 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 21 Nov 2016 14:46:05 -0000
+X-List-Received-Date: Mon, 21 Nov 2016 15:20:25 -0000
 
-On Fri, Nov 18, 2016 at 12:00:08PM +0000, Ignat Korchagin wrote:
-> Reposting this, as requested by Daniel and rebasing on current tree.
+
+
+On 21/11/2016 15:08, Daniel Kiper wrote:
+> On Fri, Nov 18, 2016 at 01:50:07PM +0100, Alexander Graf wrote:
+>> We only support FDT files with EFI on arm and arm64 systems, not
+>> on x86. So move the helper that finds a prepopulated FDT UUID
+>> into its own file and only build it for architectures where it
+>> also gets called.
+>>
+>> Signed-off-by: Alexander Graf <agraf@suse.de>
+>> ---
+>>  grub-core/Makefile.core.def |  2 ++
+>>  grub-core/kern/efi/fdt.c    | 50 +++++++++++++++++++++++++++++++++++++++++++++
+>>  grub-core/kern/efi/init.c   | 22 --------------------
+>>  include/grub/efi/efi.h      |  2 ++
+>>  4 files changed, 54 insertions(+), 22 deletions(-)
+>>  create mode 100644 grub-core/kern/efi/fdt.c
+>>
+>> diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
+>> index 21ad0dd..2dfa22a 100644
+>> --- a/grub-core/Makefile.core.def
+>> +++ b/grub-core/Makefile.core.def
+>> @@ -212,8 +212,10 @@ kernel = {
+>>
+>>    arm_efi = kern/arm/efi/init.c;
+>>    arm_efi = kern/arm/efi/misc.c;
+>> +  arm_efi = kern/efi/fdt.c;
+>>
+>>    arm64_efi = kern/arm64/efi/init.c;
+>> +  arm64_efi = kern/efi/fdt.c;
+>>
+>>    i386_pc = kern/i386/pc/init.c;
+>>    i386_pc = kern/i386/pc/mmap.c;
+>> diff --git a/grub-core/kern/efi/fdt.c b/grub-core/kern/efi/fdt.c
+>> new file mode 100644
+>> index 0000000..74a3669
+>> --- /dev/null
+>> +++ b/grub-core/kern/efi/fdt.c
+>> @@ -0,0 +1,50 @@
+>> +/* fdt.c - EFI Flattened Device Tree interaction */
+>> +/*
+>> + *  GRUB  --  GRand Unified Bootloader
+>> + *  Copyright (C) 2006,2007  Free Software Foundation, Inc.
 >
-> Currently GRUB2 verify logic searches PGP keyid only in unhashed subpackets of PGP signature packet. As a result, signatures generated with GoLang openpgp package (https://godoc.org/golang.org/x/crypto/openpgp) could not be verified, because this package puts keyid in hashed subpackets and GRUB code never initializes the keyid variable, therefore is not able to find "verification key" with id 0x0.
+> 2016?
+
+I just copied the header of the old file, as I didn't contribute 
+anything new to it really. I don't think adding a new copyright header 
+just because I split a file is reasonable.
+
 >
-> Signed-off-by: Ignat Korchagin <ignat@cloudflare.com>
-> ---
->  grub-core/commands/verify.c | 115 +++++++++++++++++++++++++++++---------------
->  1 file changed, 76 insertions(+), 39 deletions(-)
+>> + *
+>> + *  GRUB is free software: you can redistribute it and/or modify
+>> + *  it under the terms of the GNU General Public License as published by
+>> + *  the Free Software Foundation, either version 3 of the License, or
+>> + *  (at your option) any later version.
+>> + *
+>> + *  GRUB is distributed in the hope that it will be useful,
+>> + *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+>> + *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+>> + *  GNU General Public License for more details.
+>> + *
+>> + *  You should have received a copy of the GNU General Public License
+>> + *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
+>> + */
+>> +
+>> +#include <grub/efi/efi.h>
+>> +#include <grub/efi/console.h>
+>> +#include <grub/efi/disk.h>
+>> +#include <grub/term.h>
+>> +#include <grub/misc.h>
+>> +#include <grub/env.h>
+>> +#include <grub/mm.h>
+>> +#include <grub/kernel.h>
 >
-> diff --git a/grub-core/commands/verify.c b/grub-core/commands/verify.c
-> index 67cb1c7..1b628b2 100644
-> --- a/grub-core/commands/verify.c
-> +++ b/grub-core/commands/verify.c
-> @@ -445,6 +445,38 @@ rsa_pad (gcry_mpi_t *hmpi, grub_uint8_t *hval,
->    return ret;
->  }
+> Do we really need all these headers here?
+
+Uh, probably not :). I'll condense them.
+
 >
-> +static grub_uint64_t
-> +grub_subpacket_keyid_search (const grub_uint8_t * sub, grub_ssize_t sub_len)
-> +{
-> +  const grub_uint8_t *ptr;
-> +  grub_uint32_t l;
-> +  grub_uint64_t keyid = 0;
-> +
-> +  for (ptr = sub; ptr < sub + sub_len; ptr += l)
-> +    {
-> +      if (*ptr < 192)
-
-Please define some constants and use them properly...
-
-> +        l = *ptr++;
-> +      else if (*ptr < 255)
-
-Ditto.
-
-> +        {
-> +          if (ptr + 1 >= sub + sub_len)
-> +            break;
-> +          l = (((ptr[0] & ~192) << GRUB_CHAR_BIT) | ptr[1]) + 192;
-
-Ditto.
-
-> +          ptr += 2;
-
-Ditto and below...
-
-> +        }
-> +      else
-> +        {
-> +          if (ptr + 5 >= sub + sub_len)
-> +            break;
-> +          l = grub_be_to_cpu32 (grub_get_unaligned32 (ptr + 1));
-> +          ptr += 5;
-> +        }
-> +      if (*ptr == 0x10 && l >= 8)
-> +        keyid = grub_get_unaligned64 (ptr + 1);
-> +    }
-> +
-> +  return keyid;
-> +}
-> +
->  static grub_err_t
->  grub_verify_signature_real (char *buf, grub_size_t size,
->  			    grub_file_t f, grub_file_t sig,
-> @@ -529,20 +561,31 @@ grub_verify_signature_real (char *buf, grub_size_t size,
->  	    break;
->  	  hash->write (context, readbuf, r);
->  	}
-> +    grub_free (readbuf);
-> +
-> +    readbuf = grub_malloc (rem);
-
-grub_zalloc()?
-
-> +    if (!readbuf)
-> +      goto fail;
+>> +void *
+>> +grub_efi_get_firmware_fdt (void)
+>> +{
+>> +  grub_efi_configuration_table_t *tables;
+>> +  grub_efi_guid_t fdt_guid = GRUB_EFI_DEVICE_TREE_GUID;
+>> +  void *firmware_fdt = NULL;
+>> +  unsigned int i;
+>> +
+>> +  /* Look for FDT in UEFI config tables. */
+>> +  tables = grub_efi_system_table->configuration_table;
+>> +
+>> +  for (i = 0; i < grub_efi_system_table->num_table_entries; i++)
+>> +    if (grub_memcmp (&tables[i].vendor_guid, &fdt_guid, sizeof (fdt_guid)) == 0)
+>> +      {
+>> +	firmware_fdt = tables[i].vendor_table;
+>> +	grub_dprintf ("linux", "found registered FDT @ %p\n", firmware_fdt);
+>> +	break;
+>> +      }
+>> +
+>> +  return firmware_fdt;
+>> +}
+>> +
+>> diff --git a/grub-core/kern/efi/init.c b/grub-core/kern/efi/init.c
+>> index fb90ecd..e9c85de 100644
+>> --- a/grub-core/kern/efi/init.c
+>> +++ b/grub-core/kern/efi/init.c
+>> @@ -72,28 +72,6 @@ grub_machine_get_bootlocation (char **device, char **path)
+>>      }
+>>  }
+>>
+>> -void *
+>> -grub_efi_get_firmware_fdt (void)
+>> -{
+>> -  grub_efi_configuration_table_t *tables;
+>> -  grub_efi_guid_t fdt_guid = GRUB_EFI_DEVICE_TREE_GUID;
+>> -  void *firmware_fdt = NULL;
+>> -  unsigned int i;
+>> -
+>> -  /* Look for FDT in UEFI config tables. */
+>> -  tables = grub_efi_system_table->configuration_table;
+>> -
+>> -  for (i = 0; i < grub_efi_system_table->num_table_entries; i++)
+>> -    if (grub_memcmp (&tables[i].vendor_guid, &fdt_guid, sizeof (fdt_guid)) == 0)
+>> -      {
+>> -	firmware_fdt = tables[i].vendor_table;
+>> -	grub_dprintf ("linux", "found registered FDT @ %p\n", firmware_fdt);
+>> -	break;
+>> -      }
+>> -
+>> -  return firmware_fdt;
+>> -}
+>> -
+>>  void
+>>  grub_efi_fini (void)
+>>  {
+>> diff --git a/include/grub/efi/efi.h b/include/grub/efi/efi.h
+>> index 2acf85e..e9c601f 100644
+>> --- a/include/grub/efi/efi.h
+>> +++ b/include/grub/efi/efi.h
+>> @@ -81,7 +81,9 @@ extern void (*EXPORT_VAR(grub_efi_net_config)) (grub_efi_handle_t hnd,
+>>  						char **device,
+>>  						char **path);
+>>
+>> +#if defined(__arm__) || defined(__aarch64__)
+>>  void *EXPORT_FUNC(grub_efi_get_firmware_fdt)(void);
 >
->      hash->write (context, &v, sizeof (v));
->      hash->write (context, &v4, sizeof (v4));
-> -    while (rem)
-> +
-> +    r = 0;
-> +    while (r < rem)
->        {
-> -	r = grub_file_read (sig, readbuf,
-> -			    rem < READBUF_SIZE ? rem : READBUF_SIZE);
-> -	if (r < 0)
-> -	  goto fail;
-> -	if (r == 0)
-> +        grub_ssize_t rr = grub_file_read (sig, readbuf + r, rem - r);
-> +        if (rr < 0)
-> +          goto fail;
-> +        if (rr == 0)
->  	  break;
-> -	hash->write (context, readbuf, r);
-> -	rem -= r;
-> +        r += rr;
->        }
-> +    if (r != rem)
-> +      goto fail;
-> +    hash->write (context, readbuf, rem);
-> +    keyid = grub_subpacket_keyid_search (readbuf, rem);
-> +    grub_free (readbuf);
-> +
->      hash->write (context, &v, sizeof (v));
->      s = 0xff;
->      hash->write (context, &s, sizeof (s));
-> @@ -550,40 +593,34 @@ grub_verify_signature_real (char *buf, grub_size_t size,
->      r = grub_file_read (sig, &unhashed_sub, sizeof (unhashed_sub));
->      if (r != sizeof (unhashed_sub))
->        goto fail;
-> -    {
-> -      grub_uint8_t *ptr;
-> -      grub_uint32_t l;
-> -      rem = grub_be_to_cpu16 (unhashed_sub);
-> -      if (rem > READBUF_SIZE)
-> -	goto fail;
-> -      r = grub_file_read (sig, readbuf, rem);
-> -      if (r != rem)
-> -	goto fail;
-> -      for (ptr = readbuf; ptr < readbuf + rem; ptr += l)
-> -	{
-> -	  if (*ptr < 192)
-> -	    l = *ptr++;
-> -	  else if (*ptr < 255)
-> -	    {
-> -	      if (ptr + 1 >= readbuf + rem)
-> -		break;
-> -	      l = (((ptr[0] & ~192) << GRUB_CHAR_BIT) | ptr[1]) + 192;
-> -	      ptr += 2;
-> -	    }
-> -	  else
-> -	    {
-> -	      if (ptr + 5 >= readbuf + rem)
-> -		break;
-> -	      l = grub_be_to_cpu32 (grub_get_unaligned32 (ptr + 1));
-> -	      ptr += 5;
-> -	    }
-> -	  if (*ptr == 0x10 && l >= 8)
-> -	    keyid = grub_get_unaligned64 (ptr + 1);
-> -	}
-> -    }
-> +    rem = grub_be_to_cpu16 (unhashed_sub);
-> +    readbuf = grub_malloc (rem);
+> It seems to me that #if defined(... is not needed here.
 
-grub_zalloc()?
+That's what I thought at first too. But if you leave it there, the 
+function will get exposed in some module loader magic even on non-arm 
+systems. I thought the goal of this patch was to remove any trace of 
+this function on non-arm builds:
 
-Daniel
+--- before	2016-11-21 16:18:47.654893320 +0100
++++ after	2016-11-21 16:19:23.203414706 +0100
+@@ -1,5 +1,15 @@
+  ./grub-core/kern/efi/fdt.c:grub_efi_get_firmware_fdt (void)
++./grub-core/symlist.c:      {"grub_efi_get_firmware_fdt", 
+grub_efi_get_firmware_fdt, 1},
++Binary file ./grub-core/kernel.exec matches
++./grub-core/kernel_syms.lst:defined kernel grub_efi_get_firmware_fdt
++Binary file ./grub-core/kernel_exec-symlist.o matches
+  ./grub-core/loader/arm64/fdt.c:    raw_fdt = grub_efi_get_firmware_fdt();
++./grub-core/syminfo.lst:defined kernel grub_efi_get_firmware_fdt
++Binary file ./grub-core/kernel.img matches
++./before:./grub-core/kern/efi/fdt.c:grub_efi_get_firmware_fdt (void)
++./before:./grub-core/loader/arm64/fdt.c:    raw_fdt = 
+grub_efi_get_firmware_fdt();
++./before:./include/grub/efi/efi.h:void 
+*EXPORT_FUNC(grub_efi_get_firmware_fdt)(void);
++./before:./include/grub/arm/linux.h:# define 
+grub_arm_firmware_get_boot_data (grub_addr_t)grub_efi_get_firmware_fdt
+  Binary file ./include/grub/efi/.efi.h.swp matches
+  ./include/grub/efi/efi.h:void 
+*EXPORT_FUNC(grub_efi_get_firmware_fdt)(void);
+  ./include/grub/arm/linux.h:# define grub_arm_firmware_get_boot_data 
+(grub_addr_t)grub_efi_get_firmware_fdt
+
+
+Alex
 
