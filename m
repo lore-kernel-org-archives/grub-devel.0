@@ -1,49 +1,40 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1c9RIo-00025T-JW
-	for mharc-grub-devel@gnu.org; Wed, 23 Nov 2016 01:45:06 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:37513)
+	id 1c9VY2-00012B-23
+	for mharc-grub-devel@gnu.org; Wed, 23 Nov 2016 06:17:06 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:33046)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <mchang@suse.com>) id 1c9RIl-000247-Gd
-	for grub-devel@gnu.org; Wed, 23 Nov 2016 01:45:05 -0500
+	(envelope-from <dkiper@net-space.pl>) id 1c9VXy-0000zj-AY
+	for grub-devel@gnu.org; Wed, 23 Nov 2016 06:17:04 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <mchang@suse.com>) id 1c9RIh-00025s-2P
-	for grub-devel@gnu.org; Wed, 23 Nov 2016 01:45:03 -0500
-Received: from smtp.nue.novell.com ([195.135.221.5]:57146)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <mchang@suse.com>) id 1c9RIg-00022g-Le
-	for grub-devel@gnu.org; Wed, 23 Nov 2016 01:44:58 -0500
-Received: from nwb-ext-pat.microfocus.com ([10.120.13.103])
-	by smtp.nue.novell.com with ESMTP (TLS encrypted);
-	Wed, 23 Nov 2016 07:44:56 +0100
-Received: from linux-9gqx.suse.de (nwb-a10-snat.microfocus.com [10.120.13.201])
-	by nwb-ext-pat.microfocus.com with ESMTP (TLS encrypted);
-	Wed, 23 Nov 2016 06:44:37 +0000
-Date: Wed, 23 Nov 2016 14:44:29 +0800
-From: Michael Chang <mchang@suse.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Cc: Daniel Kiper <dkiper@net-space.pl>,
-	Vladimir =?utf-8?Q?'=CF=86-coder=2Fphcoder'?= Serbinenko
-	<phcoder@gmail.com>, dann frazier <dann.frazier@canonical.com>
-Subject: Re: [PATCH v2] grub-file: fix segmentation fault
-Message-ID: <20161123064429.GA18160@linux-9gqx.suse.de>
-Mail-Followup-To: The development of GNU GRUB <grub-devel@gnu.org>,
-	Daniel Kiper <dkiper@net-space.pl>,
-	Vladimir =?utf-8?Q?'=CF=86-coder=2Fphcoder'?= Serbinenko
-	<phcoder@gmail.com>, 
-	dann frazier <dann.frazier@canonical.com>
-References: <20160412062412.GA16964@linux-9gqx.suse>
-	<20161117190849.GC7245@router-fw-old.local.net-space.pl>
-	<CAA91j0UqwL-m+zTAsTzSkwwYXhcAYQBPrxD0mmwTs3XW7ow4dw@mail.gmail.com>
-	<20161122071008.GD17065@linux-9gqx.suse.de>
-	<aaf00290-52fa-d646-4bd6-34a6620d1e13@gmail.com>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+	(envelope-from <dkiper@net-space.pl>) id 1c9VXt-0005Ld-MH
+	for grub-devel@gnu.org; Wed, 23 Nov 2016 06:17:02 -0500
+Received: from boksu.net-space.pl ([185.15.1.105]:60152)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
+	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1c9VXt-0005IL-5b
+	for grub-devel@gnu.org; Wed, 23 Nov 2016 06:16:57 -0500
+Received: (from localhost user: 'dkiper' uid#4000 fake: STDIN
+	(dkiper@boksu.net-space.pl)) by router-fw-old.local.net-space.pl
+	id S1673808AbcKWLQy (ORCPT <rfc822;grub-devel@gnu.org>);
+	Wed, 23 Nov 2016 12:16:54 +0100
+Date: Wed, 23 Nov 2016 12:16:54 +0100
+From: Daniel Kiper <dkiper@net-space.pl>
+To: vasily.isaenko@oracle.com, grub-devel@gnu.org
+Subject: Re: [PATCH 2/2] ofnet: implement a receive buffer
+Message-ID: <20161123111654.GA23218@router-fw-old.local.net-space.pl>
+References: <1460464796-24738-1-git-send-email-stanislav.kholmanskikh@oracle.com>
+	<1460464796-24738-2-git-send-email-stanislav.kholmanskikh@oracle.com>
+	<20161115223417.GI16470@router-fw-old.local.net-space.pl>
+	<582F0234.1080400@oracle.com>
+	<20161121214803.GD22877@router-fw-old.local.net-space.pl>
+	<58345159.3030709@oracle.com>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <aaf00290-52fa-d646-4bd6-34a6620d1e13@gmail.com>
-User-Agent: Mutt/1.5.24 (2015-08-30)
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [fuzzy]
-X-Received-From: 195.135.221.5
+In-Reply-To: <58345159.3030709@oracle.com>
+User-Agent: Mutt/1.3.28i
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+	[fuzzy]
+X-Received-From: 185.15.1.105
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -55,250 +46,258 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 23 Nov 2016 06:45:05 -0000
+X-List-Received-Date: Wed, 23 Nov 2016 11:17:04 -0000
 
-On Tue, Nov 22, 2016 at 09:39:43PM +0300, Andrei Borzenkov wrote:
-> 22.11.2016 10:10, Michael Chang пишет:
-> 
-> What about attached patch? It does not increase size of kernel.
+On Tue, Nov 22, 2016 at 05:08:25PM +0300, Stanislav Kholmanskikh wrote:
+> On 11/22/2016 12:48 AM, Daniel Kiper wrote:
+> > On Fri, Nov 18, 2016 at 04:29:24PM +0300, Stanislav Kholmanskikh wrote:
+> >> On 11/16/2016 01:34 AM, Daniel Kiper wrote:
+> >>> On Tue, Apr 12, 2016 at 03:39:56PM +0300, Stanislav Kholmanskikh wrote:
+> >>>> get_card_packet() from ofnet.c allocates a netbuff based on the device's MTU:
+> >>>>
+> >>>>   nb = grub_netbuff_alloc (dev->mtu + 64 + 2);
+> >>>>
+> >>>> In the case when the MTU is large, and the received packet is
+> >>>> relatively small, this leads to allocation of significantly more memory,
+> >>>> than it's required. An example could be transmission of TFTP packets
+> >>>> with 0x400 blksize via a network card with 0x10000 MTU.
+> >>>>
+> >>>> This patch implements a per-card receive buffer in a way similar to efinet.c,
+> >>>> and makes get_card_packet() allocate a netbuff of the received data size.
+> >>>
+> >>> Have you checked performance impact of this patch? It should not be
+> >>> meaningful but it is good to know.
+> >>
+> >> No. I didn't do performance testing.
+> >
+> > Please do.
+>
+> Ok. I'll check what I can do here.
 
-Just some nitpicks in comments and a potential leak in fail path (See below),
-otherwise LGTM.
+Great! Thnaks!
 
-> 
-> I am not thrilled as it does require more discipline from filter author.
-> OTOH we may find some way to consolidate boilerplate later.
+> >>>> Signed-off-by: Stanislav Kholmanskikh <stanislav.kholmanskikh@oracle.com>
+> >>>> ---
+> >>>>  grub-core/net/drivers/ieee1275/ofnet.c |  100 ++++++++++++++++++-------------
+> >>>>  1 files changed, 58 insertions(+), 42 deletions(-)
+> >>>>
+> >>>> diff --git a/grub-core/net/drivers/ieee1275/ofnet.c b/grub-core/net/drivers/ieee1275/ofnet.c
+> >>>> index 6bd3b92..09ec77e 100644
+> >>>> --- a/grub-core/net/drivers/ieee1275/ofnet.c
+> >>>> +++ b/grub-core/net/drivers/ieee1275/ofnet.c
+> >>>> @@ -85,24 +85,35 @@ get_card_packet (struct grub_net_card *dev)
+> >>>>    grub_uint64_t start_time;
+> >>>>    struct grub_net_buff *nb;
+> >>>>
+> >>>> -  nb = grub_netbuff_alloc (dev->mtu + 64 + 2);
+> >>>> +  start_time = grub_get_time_ms ();
+> >>>> +  do
+> >>>> +    rc = grub_ieee1275_read (data->handle, dev->rcvbuf, dev->rcvbufsize, &actual);
+> >>>> +  while ((actual <= 0 || rc < 0) && (grub_get_time_ms () - start_time < 200));
+> >>>
+> >>> Why 200? Please avoid using plain numbers if possible. Use constants. If it does
+> >>> not make sense then put comment which explains why this figure not another.
+> >>
+> >> The whole 'do while' construction is from the existing code, I only
+> >> modify the destination for the grub_ieee1275_read() call.
+> >
+> > OK but if you move such code around anyway do not leave it unreadable. Improve it
+> > by constants or comments.
+>
+> May I use a macro for this
+>
+> #define READ_TIMEOUT 200
+>
+> ?
 
-Yes, that's also why I tend to not touch the filter but trying to paper over it
-on the parent's side, to be less frustrated to the filter authors.
+It seems to me that it appears in one place, so, comment would be better here.
+Unfortunately, it looks that there is no explanation for that value in commit
+message... Ehhh... Could you check mail archive? If there is no such thing there
+then let's leave it as it. Though I do not like it.
 
-> 
-> @Dann, this also solves your concerns about layering violation in
-> progress module as side effect. Could you test this patch? Thank you!
+> >>> Additionally, are we sure that whole packet can be always stored in dev->rcvbuf?
+> >>
+> >> Code in search_net_devices() allocates the buffer to be of size:
+> >>
+> >> ALIGN_UP (card->mtu, 64) + 256;
+> >>
+> >> so, yes, it's capable to handle any valid packet size.
+> >
+> > Great but why this numbers?
+>
+> I have to admit that I can't answer to your question. :( I copied this
+> stuff from efi (for the receive buffer). The transmit buffer was already
+> of this size.
 
-I think this may deserve a separate patch (in file.c and progress.c) as it did
-not fixed by the segfault problem here. But that's all up to you, as
-consolidating all file->name related fix in one patch is nothing wrong.
+Ugh... Same as above...
 
-> From: Andrei Borzenkov <arvidjaar@gmail.com>
-> Subject: [PATCH] file: make sure file name is set when filters are used
-> 
-> In grub_file_open the file handle returned by file filters has no file->name
-> set which leads to segmentation fault later referenced by grub_elf_file. This
-> patch tries to fix the problem.
-> 
->  gdb --args ./grub-file --is-x86_64-xen-domu /boot/vmlinux-4.1.12-1-default.gz
-> 
->  (gdb) bt
->  #0  0x000000000047597e in grub_strlen (s=0x0) at ../grub-core/kern/misc.c:558
->  #1  0x00000000004757e2 in grub_strdup (s=0x0) at ../grub-core/kern/misc.c:463
->  #2  0x0000000000406418 in grub_elf_file (file=0x6dfb50, filename=0x0) at ../grub-core/kern/elf.c:89
->  #3  0x00000000004043b3 in grub_xen_file (file=0x6dfb50) at ../grub-core/loader/i386/xen_file.c:29
->  #4  0x0000000000403930 in grub_cmd_file (ctxt=0x7fffffffe120, argc=1, args=0x6dfa00) at ../grub-core/commands/file.c:425
->  #5  0x000000000047e178 in grub_extcmd_dispatcher (cmd=0x6df730, argc=2, args=0x6ddfb0, script=0x0) at ../grub-core/commands/extcmd.c:54
->  #6  0x000000000047e1d7 in grub_extcmd_dispatch (cmd=0x6df730, argc=2, args=0x6ddfb0) at ../grub-core/commands/extcmd.c:67
->  #7  0x0000000000402945 in main (argc=3, argv=0x7fffffffe2e8) at ../util/grub-file.c:102
->  (gdb) frame 3
->  #3  0x00000000004043b3 in grub_xen_file (file=0x6dfb50) at ../grub-core/loader/i386/xen_file.c:29
->  29        elf = grub_elf_file (file, file->name);
-> 
-> Initialize file->name early and make sure it is set in file structure returned
-> by each filter. Note that each filter must set it to NULL in its ->close method
-> to avoid double free.
-> 
-> It also makes redundant special case for net in progress module, because now file
-> name is set also for net files.
-> 
-> Reported by: Michael Chang <mchang@suse.com>
-> 
-> ---
->  grub-core/commands/verify.c | 1 +
->  grub-core/io/bufio.c        | 3 +++
->  grub-core/io/gzio.c         | 2 ++
->  grub-core/io/lzopio.c       | 2 ++
->  grub-core/io/offset.c       | 3 +++
->  grub-core/io/xzio.c         | 2 ++
->  grub-core/kern/file.c       | 5 ++---
->  grub-core/lib/progress.c    | 7 +------
->  8 files changed, 16 insertions(+), 9 deletions(-)
-> 
-> diff --git a/grub-core/commands/verify.c b/grub-core/commands/verify.c
-> index 67cb1c7..a959929 100644
-> --- a/grub-core/commands/verify.c
-> +++ b/grub-core/commands/verify.c
-> @@ -845,6 +845,7 @@ verified_close (struct grub_file *file)
->  
->    /* device and name are freed by parent */
->    file->device = 0;
-> +  /* Must set to NULL to prevent double free in grub_file_close */
+[...]
 
-As long as the comment is intended to make things more obvious, I'd suggest to
-address again it's for "parent's" grub_file_close and be more in line with
-previous comment has claimed.
+> >>>>  static struct grub_net_card_driver ofdriver =
+> >>>> @@ -294,6 +305,24 @@ grub_ieee1275_net_config_real (const char *devpath, char **device, char **path,
+> >>>>    }
+> >>>>  }
+> >>>>
+> >>>> +static void *
+> >>>> +ofnet_alloc_netbuf (grub_size_t len)
+> >>>> +{
+> >>>> +  if (grub_ieee1275_test_flag (GRUB_IEEE1275_FLAG_VIRT_TO_REAL_BROKEN))
+> >>>> +    return grub_ieee1275_alloc_mem (len);
+> >>>> +  else
+> >>>> +    return grub_malloc (len);
+> >
+> > It looks that it should be grub_zalloc() instead of grub_malloc() here.
+>
+> I have two reasons why I don't use grub_zalloc() here:
+>
+> 1. The buffer allocated with this function is written/read many times
+> while grub is working. We write some amount of bytes to the buffer, and
+> then read this amount of bytes. So I don't see why zeroing the buffer on
 
-Same applies for all similar comments below.
+I suppose that "this" == "same" here...
 
->    file->name = 0;
->  
->    return grub_errno;
-> diff --git a/grub-core/io/bufio.c b/grub-core/io/bufio.c
-> index 2243827..3a8a53c 100644
-> --- a/grub-core/io/bufio.c
-> +++ b/grub-core/io/bufio.c
-> @@ -72,6 +72,7 @@ grub_bufio_open (grub_file_t io, int size)
->    bufio->block_size = size;
->  
->    file->device = io->device;
-> +  file->name = io->name;
->    file->size = io->size;
->    file->data = bufio;
->    file->fs = &grub_bufio_fs;
-> @@ -191,6 +192,8 @@ grub_bufio_close (grub_file_t file)
->    grub_free (bufio);
->  
->    file->device = 0;
-> +  /* Must set to NULL to prevent double free in grub_file_close */
-> +  file->name = 0;
->  
->    return grub_errno;
+> allocation should matter.
+>
+> 2. In IEEE1275-1994 I do not see an explicit notice that memory
+> allocated with alloc-mem is zeroed. So for consistence of
+> ofnet_alloc_netbuf() I do not call grub_zalloc() there.
+
+Yep, I am aware of that. However, I am asking because you change
+currently exiting code behavior which uses grub_zalloc(). Maybe
+we should leave it as is (I am thinking about grub_zalloc()) but
+it is not very strong must. If you choose grub_malloc() please
+explain in commit message why you did it and why it is safe here.
+
+> >>>> +}
+> >>>> +
+> >>>> +static void
+> >>>> +ofnet_free_netbuf (void *addr, grub_size_t len)
+> >>>> +{
+> >>>> +  if (grub_ieee1275_test_flag (GRUB_IEEE1275_FLAG_VIRT_TO_REAL_BROKEN))
+> >>>> +    grub_ieee1275_free_mem (addr, len);
+> >>>> +  else
+> >>>> +    grub_free (addr);
+> >>>> +}
+> >>>> +
+> >>>>  static int
+> >>>>  search_net_devices (struct grub_ieee1275_devalias *alias)
+> >>>>  {
+> >>>> @@ -409,41 +438,21 @@ search_net_devices (struct grub_ieee1275_devalias *alias)
+> >>>>    card->default_address = lla;
+> >>>>
+> >>>>    card->txbufsize = ALIGN_UP (card->mtu, 64) + 256;
+> >>>> +  card->rcvbufsize = ALIGN_UP (card->mtu, 64) + 256;
+> >>>>
+> >>>> -  if (grub_ieee1275_test_flag (GRUB_IEEE1275_FLAG_VIRT_TO_REAL_BROKEN))
+> >>>> -    {
+> >>>> -      struct alloc_args
+> >>>> -      {
+> >>>> -	struct grub_ieee1275_common_hdr common;
+> >>>> -	grub_ieee1275_cell_t method;
+> >>>> -	grub_ieee1275_cell_t len;
+> >>>> -	grub_ieee1275_cell_t catch;
+> >>>> -	grub_ieee1275_cell_t result;
+> >>>> -      }
+> >>>> -      args;
+> >>>> -      INIT_IEEE1275_COMMON (&args.common, "interpret", 2, 2);
+> >>>> -      args.len = card->txbufsize;
+> >>>> -      args.method = (grub_ieee1275_cell_t) "alloc-mem";
+> >>>> -
+> >>>> -      if (IEEE1275_CALL_ENTRY_FN (&args) == -1
+> >>>> -	  || args.catch)
+> >>>> -	{
+> >>>> -	  card->txbuf = 0;
+> >>>> -	  grub_error (GRUB_ERR_OUT_OF_MEMORY, N_("out of memory"));
+> >>>> -	}
+> >>>> -      else
+> >>>> -	card->txbuf = (void *) args.result;
+> >>>> -    }
+> >>>> -  else
+> >>>> -    card->txbuf = grub_zalloc (card->txbufsize);
+> >>>> +  card->txbuf = ofnet_alloc_netbuf (card->txbufsize);
+> >>>>    if (!card->txbuf)
+> >>>> +    goto fail;
+> >>>> +
+> >>>> +  card->rcvbuf = ofnet_alloc_netbuf (card->rcvbufsize);
+> >>>> +  if (!card->rcvbuf)
+> >>>>      {
+> >>>> -      grub_free (ofdata->path);
+> >>>> -      grub_free (ofdata);
+> >>>> -      grub_free (card);
+> >>>> -      grub_print_error ();
+> >>>> -      return 0;
+> >>>> +      grub_error_push ();
+> >>>> +      ofnet_free_netbuf(card->txbuf, card->txbufsize);
+> >>>> +      grub_error_pop ();
+> >>>> +      goto fail;
+> >>>>      }
+> >
+> > Should not we free card->rcvbuf and/or card->txbuf if module is
+> > unloaded or something like that?
+>
+> Yes, I think so. Thanks for pointing at this.
+>
+> It's interesting that none of uboot, efi, ieee1275 drivers seems to care
+> of freeing the card data structure on module unload. All they do is
+> similar to:
+>
+> FOR_NET_CARDS_SAFE (card, next)
+>   if (the card is handled by us)
+>     grub_net_card_unregister (card);
+>
+> whereas from grub-core/net/net.c I don't see that
+> grub_net_card_unregister() frees memory.
+>
+> It seems that the job of freeing card's memory is expected to be handled
+> in drivers and none of the drivers care about it, excluding pxe, where
+> 'grub_pxe_card' is statically allocated. Or am I missing something?
+>
+> As for ieee1275 I'm thinking about something like:
+>
+> diff --git a/grub-core/net/drivers/ieee1275/ofnet.c
+> b/grub-core/net/drivers/ieee1275/ofnet.c
+> index 6bd3b92..12a4289 100644
+> --- a/grub-core/net/drivers/ieee1275/ofnet.c
+> +++ b/grub-core/net/drivers/ieee1275/ofnet.c
+> @@ -473,9 +473,28 @@ GRUB_MOD_INIT(ofnet)
+>  GRUB_MOD_FINI(ofnet)
+>  {
+>    struct grub_net_card *card, *next;
+> +  struct grub_ofnetcard_data *ofdata;
+>
+>    FOR_NET_CARDS_SAFE (card, next)
+>      if (card->driver && grub_strcmp (card->driver->name, "ofnet") == 0)
+> -      grub_net_card_unregister (card);
+> +      {
+> +       grub_net_card_unregister (card);
+> +
+> +       /*
+> +        * The fact that we are here means the card was successfully
+> +        * initialized in the past, so all the below pointers are valid,
+> +        * and we may free associated memory without checks.
+> +        */
+> +
+> +       ofdata = (struct grub_ofnetcard_data *) card->data;
+> +       grub_free (ofdata->path);
+> +       grub_free (ofdata->suffix);
+> +       grub_free (ofdata);
+> +
+> +       ofnet_free_netbuf (card->txbuf, card->txbufsize);
+> +       ofnet_free_netbuf (card->rcvbuf, card->rcvbufsize);
+> +
+> +       grub_free (card);
+> +      }
+>    grub_ieee1275_net_config = 0;
 >  }
-> diff --git a/grub-core/io/gzio.c b/grub-core/io/gzio.c
-> index 0f2ea6b..17dcbe3 100644
-> --- a/grub-core/io/gzio.c
-> +++ b/grub-core/io/gzio.c
-> @@ -1144,6 +1144,7 @@ grub_gzio_open (grub_file_t io, const char *name __attribute__ ((unused)))
->    gzio->file = io;
->  
->    file->device = io->device;
-> +  file->name = io->name;
->    file->data = gzio;
->    file->fs = &grub_gzio_fs;
->    file->not_easily_seekable = 1;
-> @@ -1291,6 +1292,7 @@ grub_gzio_close (grub_file_t file)
->  
->    /* No need to close the same device twice.  */
->    file->device = 0;
-> +  /* Must set to NULL to prevent double free in grub_file_close */
->    file->name = 0;
->  
->    return grub_errno;
-> diff --git a/grub-core/io/lzopio.c b/grub-core/io/lzopio.c
-> index 7559c6c..52acde4 100644
-> --- a/grub-core/io/lzopio.c
-> +++ b/grub-core/io/lzopio.c
-> @@ -427,6 +427,7 @@ grub_lzopio_open (grub_file_t io,
->    lzopio->file = io;
->  
->    file->device = io->device;
-> +  file->name = io->name;
->    file->data = lzopio;
->    file->fs = &grub_lzopio_fs;
->    file->size = GRUB_FILE_SIZE_UNKNOWN;
-> @@ -523,6 +524,7 @@ grub_lzopio_close (grub_file_t file)
->  
->    /* Device must not be closed twice.  */
->    file->device = 0;
-> +  /* Must set to NULL to prevent double free in grub_file_close */
->    file->name = 0;
->    return grub_errno;
->  }
-> diff --git a/grub-core/io/offset.c b/grub-core/io/offset.c
-> index ebed0eb..1de192e 100644
-> --- a/grub-core/io/offset.c
-> +++ b/grub-core/io/offset.c
-> @@ -46,6 +46,8 @@ grub_offset_close (grub_file_t file)
->  
->    /* No need to close the same device twice.  */
->    file->device = 0;
-> +  /* Must set to NULL to prevent double free in grub_file_close */
-> +  file->name = 0;
->  
->    return 0;
->  }
-> @@ -88,6 +90,7 @@ grub_file_offset_open (grub_file_t parent, grub_off_t start, grub_off_t size)
->    off_data->parent = parent;
->  
->    off_file->device = parent->device;
-> +  off_file->name = parent->name;
->    off_file->data = off_data;
->    off_file->fs = &grub_offset_fs;
->    off_file->size = size;
-> diff --git a/grub-core/io/xzio.c b/grub-core/io/xzio.c
-> index a3536ad..cdf6cef 100644
-> --- a/grub-core/io/xzio.c
-> +++ b/grub-core/io/xzio.c
-> @@ -189,6 +189,7 @@ grub_xzio_open (grub_file_t io,
->    xzio->file = io;
->  
->    file->device = io->device;
-> +  file->name = io->name;
->    file->data = xzio;
->    file->fs = &grub_xzio_fs;
->    file->size = GRUB_FILE_SIZE_UNKNOWN;
-> @@ -319,6 +320,7 @@ grub_xzio_close (grub_file_t file)
->  
->    /* Device must not be closed twice.  */
->    file->device = 0;
-> +  /* Must set to NULL to prevent double free in grub_file_close */
->    file->name = 0;
->    return grub_errno;
->  }
-> diff --git a/grub-core/kern/file.c b/grub-core/kern/file.c
-> index 668f893..dd6c28a 100644
-> --- a/grub-core/kern/file.c
-> +++ b/grub-core/kern/file.c
-> @@ -88,6 +88,8 @@ grub_file_open (const char *name)
->      goto fail;
->  
->    file->device = device;
-> +  file->name = grub_strdup (name);
-> +  grub_errno = GRUB_ERR_NONE;
->  
->    /* In case of relative pathnames and non-Unix systems (like Windows)
->     * name of host files may not start with `/'. Blocklists for host files
-> @@ -111,9 +113,6 @@ grub_file_open (const char *name)
->    if ((file->fs->open) (file, file_name) != GRUB_ERR_NONE)
->      goto fail;
->  
-> -  file->name = grub_strdup (name);
-> -  grub_errno = GRUB_ERR_NONE;
-> -
+>
+> (not tested)
+>
+> I think it deserves a separate patch. In one patch we are adding the
+> receive buffer, and in another we are making the ieee1275 driver to free
+> all card resources on unload.
 
-Well.. I think file->name now has to be free also in the "goto fail" path.
+Make sense for me. Could you do the same thing for other modules (at
+least for those mentioned by you) too? Of course in separate patches.
 
-Thanks,
-Michael
-
->    for (filter = 0; file && filter < ARRAY_SIZE (grub_file_filters_enabled);
->         filter++)
->      if (grub_file_filters_enabled[filter])
-> diff --git a/grub-core/lib/progress.c b/grub-core/lib/progress.c
-> index 4b7cbbc..c8efdb1 100644
-> --- a/grub-core/lib/progress.c
-> +++ b/grub-core/lib/progress.c
-> @@ -77,12 +77,7 @@ grub_file_progress_hook_real (grub_disk_addr_t sector __attribute__ ((unused)),
->  	percent = grub_divmod64 (100 * file->progress_offset,
->  				 file->size, 0);
->  
-> -      /* grub_net_fs_open() saves off partial file structure before name is initialized.
-> -         It already saves passed file name in net structure so just use it in this case.
-> -       */
-> -      if (file->device->net)
-> -	partial_file_name = grub_strrchr (file->device->net->name, '/');
-> -      else if (file->name) /* grub_file_open() may leave it as NULL */
-> +      if (file->name) /* grub_file_open() may leave it as NULL */
->  	partial_file_name = grub_strrchr (file->name, '/');
->        else
->  	partial_file_name = NULL;
-
-
-
-> -- 
-> tg: (c9a8d03..) u/file-filter-filename (depends on: master)
-
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
-
+Daniel
 
