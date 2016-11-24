@@ -1,51 +1,39 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1c9eiP-00087j-KI
-	for mharc-grub-devel@gnu.org; Wed, 23 Nov 2016 16:04:25 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:58016)
+	id 1c9qBx-0008JB-1v
+	for mharc-grub-devel@gnu.org; Thu, 24 Nov 2016 04:19:41 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:40990)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <hufman@gmail.com>) id 1c9eiN-00087b-J9
-	for grub-devel@gnu.org; Wed, 23 Nov 2016 16:04:24 -0500
+	(envelope-from <dkiper@net-space.pl>) id 1c9qBv-0008J5-NU
+	for grub-devel@gnu.org; Thu, 24 Nov 2016 04:19:40 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <hufman@gmail.com>) id 1c9eiM-00089n-L9
-	for grub-devel@gnu.org; Wed, 23 Nov 2016 16:04:23 -0500
-Received: from mail-oi0-x229.google.com ([2607:f8b0:4003:c06::229]:35666)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <hufman@gmail.com>) id 1c9eiM-00088x-Gh
-	for grub-devel@gnu.org; Wed, 23 Nov 2016 16:04:22 -0500
-Received: by mail-oi0-x229.google.com with SMTP id b126so29563974oia.2
-	for <grub-devel@gnu.org>; Wed, 23 Nov 2016 13:04:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:from:date:message-id:subject:to;
-	bh=iT6KjQl/138x6Nq3XJ+1lCuEm6A4d/fFNmVRqPL/FuM=;
-	b=1A73ipnn+QyO44p6b2/eKMCDRaWj3iW6ALa06wBTQg/ehQlu1JOm1CMoqbi7LXH/Ke
-	EZnNNMA3ZEBaagQ9QqcoMVJik3Zu2fdIekWA0oJfpFeSa0W7Z3Ds7E8hHP3ncHgdfRk8
-	apAVzqKXfuGomz0sCKBInUcJvnv7P29KFoOxOWlHmjYdr4CQYlR9LbawckE8TqgWQ+Jy
-	/lSH7KzUmZmaNQpl0OlcFL/KrawXCUCTRxqZvcb9fl0PUKrAADkv+HXBRwW3JlUckpI8
-	MsiTnSEzrYcCIoJ4Bh3forxU+Dc4+0dLMtHFR/yzhJp3T8Ayh8g4yS3YrbUUUSMC36O2
-	g9EA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20130820;
-	h=x-gm-message-state:mime-version:from:date:message-id:subject:to;
-	bh=iT6KjQl/138x6Nq3XJ+1lCuEm6A4d/fFNmVRqPL/FuM=;
-	b=gdMvuM4q1cCgRIK45QjJ0KLEsN8wPwNtUPYkZ/pth2Q5w0J41t+HD/sfbl0UPxXRBe
-	SrUoqPEzEsol8wBd6lttVslmKcjYWQy40FsDlh4IYEYcL+ouDupjuFbckQhZ55JjTGJs
-	GFzXfcWI4z9kVISKPCUZvGiOyySN/L1a52oHNkKjYn1Y3R5aiq7dId0wUu6n/mziWEHb
-	eTiWayqDSp23isCpI4LMeAYu+hLtMbMj31opCM7xvHIyL+WuhimwLb6GNGIEMAdByGR1
-	YHVbqeDea1gNFgfmFWG45Vx4G1hy8WVKQZCkzFuj+U/MHq7F+aCeGtN1QPdxjGzeb5k2
-	YHmQ==
-X-Gm-Message-State: AKaTC02qzFBb1dVCauYkdBszbYRAqz/e8HlkhSC461qi+O2iBgWHpdy/2LJvo98+gikqYvAOitBNpBsmayTAuw==
-X-Received: by 10.202.187.10 with SMTP id l10mr2487735oif.191.1479935060978;
-	Wed, 23 Nov 2016 13:04:20 -0800 (PST)
-MIME-Version: 1.0
-Received: by 10.157.29.146 with HTTP; Wed, 23 Nov 2016 13:04:20 -0800 (PST)
-From: Walter Huf <hufman@gmail.com>
-Date: Wed, 23 Nov 2016 13:04:20 -0800
-Message-ID: <CAFfisSzOga8_XBe2=9oDMq1tRQv=uPSELCqN6ncoCwD_JzD+jA@mail.gmail.com>
-Subject: Randomized TCP client ports
-To: grub-devel@gnu.org
-Content-Type: multipart/alternative; boundary=001a113ce04099b1160541fe3b6d
+	(envelope-from <dkiper@net-space.pl>) id 1c9qBq-00066y-R4
+	for grub-devel@gnu.org; Thu, 24 Nov 2016 04:19:39 -0500
+Received: from boksu.net-space.pl ([185.15.1.105]:37919)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
+	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1c9qBq-00066P-2C
+	for grub-devel@gnu.org; Thu, 24 Nov 2016 04:19:34 -0500
+Received: (from localhost user: 'dkiper' uid#4000 fake: STDIN
+	(dkiper@boksu.net-space.pl)) by router-fw-old.local.net-space.pl
+	id S1674835AbcKXJT3 (ORCPT <rfc822;grub-devel@gnu.org>);
+	Thu, 24 Nov 2016 10:19:29 +0100
+Date: Thu, 24 Nov 2016 10:19:29 +0100
+From: Daniel Kiper <dkiper@net-space.pl>
+To: agraf@suse.de, grub-devel@gnu.org
+Cc: arvidjaar@gmail.com, leif.lindholm@linaro.org, dkiper@net-space.pl
+Subject: Re: [PATCH v2] efi: Move fdt helper into own file
+Message-ID: <20161124091929.GA6886@router-fw-old.local.net-space.pl>
+References: <1479741782-125672-1-git-send-email-agraf@suse.de>
+	<4a6712d2-8f20-05cc-30a2-689dfac13ea1@gmail.com>
+	<5B39D505-9576-4A4C-B108-C0B0BE9FB7ED@suse.de>
+	<20161121215618.GE22877@router-fw-old.local.net-space.pl>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20161121215618.GE22877@router-fw-old.local.net-space.pl>
+User-Agent: Mutt/1.3.28i
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2607:f8b0:4003:c06::229
+	[fuzzy]
+X-Received-From: 185.15.1.105
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -57,40 +45,69 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 23 Nov 2016 21:04:24 -0000
+X-List-Received-Date: Thu, 24 Nov 2016 09:19:40 -0000
 
---001a113ce04099b1160541fe3b6d
-Content-Type: text/plain; charset=UTF-8
+On Mon, Nov 21, 2016 at 10:56:18PM +0100, Daniel Kiper wrote:
+> On Mon, Nov 21, 2016 at 08:22:41PM +0100, Alexander Graf wrote:
+> > > Am 21.11.2016 um 20:10 schrieb Andrei Borzenkov <arvidjaar@gmail.com>:
+> > > 21.11.2016 18:23, Alexander Graf ?$B'a'Z'j'V'd:
+> > >> We only support FDT files with EFI on arm and arm64 systems, not
+> > >> on x86. So move the helper that finds a prepopulated FDT UUID
+> > >> into its own file and only build it for architectures where it
+> > >> also gets called.
+> > >>
+> > >> Signed-off-by: Alexander Graf <agraf@suse.de>
+> > >>
+> > >> ---
+> > >>
+> > >> v1 -> v2:
+> > >>
+> > >>  - Remove unused header includes
+> > >> ---
+> > >> grub-core/Makefile.core.def |  2 ++
+> > >> grub-core/kern/efi/fdt.c    | 44 ++++++++++++++++++++++++++++++++++++++++++++
+> > >> grub-core/kern/efi/init.c   | 22 ----------------------
+> > >> include/grub/efi/efi.h      |  2 ++
+> > >> 4 files changed, 48 insertions(+), 22 deletions(-)
+> > >> create mode 100644 grub-core/kern/efi/fdt.c
+> > >>
+> > >> diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
+> > >> index 21ad0dd..2dfa22a 100644
+> > >> --- a/grub-core/Makefile.core.def
+> > >> +++ b/grub-core/Makefile.core.def
+> > >> @@ -212,8 +212,10 @@ kernel = {
+> > >>
+> > >>   arm_efi = kern/arm/efi/init.c;
+> > >>   arm_efi = kern/arm/efi/misc.c;
+> > >> +  arm_efi = kern/efi/fdt.c;
+> > >>
+> > >>   arm64_efi = kern/arm64/efi/init.c;
+> > >> +  arm64_efi = kern/efi/fdt.c;
+> > >>
+> > >>   i386_pc = kern/i386/pc/init.c;
+> > >>   i386_pc = kern/i386/pc/mmap.c;
+> > >> diff --git a/grub-core/kern/efi/fdt.c b/grub-core/kern/efi/fdt.c
+> > >> new file mode 100644
+> > >> index 0000000..f74d505
+> > >> --- /dev/null
+> > >> +++ b/grub-core/kern/efi/fdt.c
+> > >> @@ -0,0 +1,44 @@
+> > >> +/* fdt.c - EFI Flattened Device Tree interaction */
+> > >> +/*
+> > >> + *  GRUB  --  GRand Unified Bootloader
+> > >> + *  Copyright (C) 2006,2007  Free Software Foundation, Inc.
+> > >> + *
+> > >
+> > > What about this one? This is new file so it should be 2016.
+> >
+> > As mentioned in the v1 reply, it's a split of an existing file,
+> > so no new copyright was created. If you take a book and rip it
+> > in half, copyright doesn't suddenly change either.
+>
+> Make sense for me. If there are no more objections in 2-3 days
+> I will apply this patch.
 
-In the course of developing netboot menus, and rebooting my virtual machine
-often, I am running into a problem where Grub is reusing the same TCP
-client ports across reboots, and my server (because of TCP TIME_WAIT)
-objects to this.
+Done. Thanks for doing the work.
 
-I have a small change to set the initial client port based on
-grub_rtc_get_time_ms(), but I'm not sure if that functionality is available
-on all supported platforms. I'd like to provide a general contribution that
-works on all platforms.
-
-Is there a general way to get a pseudo-random integer that is different on
-each boot?
-
-Thank you very much!
-
---001a113ce04099b1160541fe3b6d
-Content-Type: text/html; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"ltr">In the course of developing netboot menus, and rebooting m=
-y virtual machine often, I am running into a problem where Grub is reusing =
-the same TCP client ports across reboots, and my server (because of TCP TIM=
-E_WAIT) objects to this.<div><br><div>I have a small change to set the init=
-ial client port based on grub_rtc_get_time_ms(), but I&#39;m not sure if th=
-at functionality is available on all supported platforms. I&#39;d like to p=
-rovide a general contribution that works on all platforms.</div><div><br></=
-div><div>Is there a general way to get a pseudo-random integer that is diff=
-erent on each boot?</div></div><div><br></div><div>Thank you very much!</di=
-v></div>
-
---001a113ce04099b1160541fe3b6d--
+Daniel
 
