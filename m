@@ -1,46 +1,46 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1cA0p8-0008U1-CF
+	id 1cA0p8-0008UN-N1
 	for mharc-grub-devel@gnu.org; Thu, 24 Nov 2016 15:40:50 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:33810)
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:33807)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1cA0p5-0008Rz-SW
+	(envelope-from <daniel.kiper@oracle.com>) id 1cA0p5-0008Ro-Ms
 	for grub-devel@gnu.org; Thu, 24 Nov 2016 15:40:48 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1cA0p1-000221-Qc
+	(envelope-from <daniel.kiper@oracle.com>) id 1cA0p4-00023W-RF
 	for grub-devel@gnu.org; Thu, 24 Nov 2016 15:40:47 -0500
-Received: from userp1040.oracle.com ([156.151.31.81]:30534)
+Received: from userp1040.oracle.com ([156.151.31.81]:30543)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
 	(Exim 4.71) (envelope-from <daniel.kiper@oracle.com>)
-	id 1cA0p1-00021F-ES
-	for grub-devel@gnu.org; Thu, 24 Nov 2016 15:40:43 -0500
-Received: from aserv0021.oracle.com (aserv0021.oracle.com [141.146.126.233])
+	id 1cA0p4-000236-JN
+	for grub-devel@gnu.org; Thu, 24 Nov 2016 15:40:46 -0500
+Received: from aserv0022.oracle.com (aserv0022.oracle.com [141.146.126.234])
 	by userp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
-	ESMTP id uAOKebpG012919
-	(version=TLSv1 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK);
-	Thu, 24 Nov 2016 20:40:37 GMT
-Received: from userv0122.oracle.com (userv0122.oracle.com [156.151.31.75])
-	by aserv0021.oracle.com (8.13.8/8.14.4) with ESMTP id uAOKeaVY000490
+	ESMTP id uAOKeepc012973
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Thu, 24 Nov 2016 20:40:41 GMT
+Received: from aserv0121.oracle.com (aserv0121.oracle.com [141.146.126.235])
+	by aserv0022.oracle.com (8.14.4/8.14.4) with ESMTP id uAOKeeLt008257
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK);
-	Thu, 24 Nov 2016 20:40:37 GMT
+	Thu, 24 Nov 2016 20:40:40 GMT
 Received: from abhmp0019.oracle.com (abhmp0019.oracle.com [141.146.116.25])
-	by userv0122.oracle.com (8.14.4/8.14.4) with ESMTP id uAOKeaeL025465;
-	Thu, 24 Nov 2016 20:40:36 GMT
+	by aserv0121.oracle.com (8.13.8/8.13.8) with ESMTP id uAOKecIi016752;
+	Thu, 24 Nov 2016 20:40:39 GMT
 Received: from olila.local.net-space.pl (/10.175.249.101)
 	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Thu, 24 Nov 2016 12:40:36 -0800
+	with ESMTP ; Thu, 24 Nov 2016 12:40:38 -0800
 From: Daniel Kiper <daniel.kiper@oracle.com>
 To: grub-devel@gnu.org, xen-devel@lists.xenproject.org
 Cc: andrew.cooper3@citrix.com, arvidjaar@gmail.com, eric.snowberg@oracle.com, 
 	jgross@suse.com, konrad.wilk@oracle.com, phcoder@gmail.com,
 	seth.goldberg@oracle.com
-Subject: [MULTIBOOT2 DOC PATCH v2 03/11] multiboot2: Clarify meaning of
-	information request header tag
-Date: Thu, 24 Nov 2016 21:40:02 +0100
-Message-Id: <1480020010-18421-4-git-send-email-daniel.kiper@oracle.com>
+Subject: [MULTIBOOT2 DOC PATCH v2 04/11] multiboot2: Fix description of EFI
+	boot services tag
+Date: Thu, 24 Nov 2016 21:40:03 +0100
+Message-Id: <1480020010-18421-5-git-send-email-daniel.kiper@oracle.com>
 X-Mailer: git-send-email 1.7.10.4
 In-Reply-To: <1480020010-18421-1-git-send-email-daniel.kiper@oracle.com>
 References: <1480020010-18421-1-git-send-email-daniel.kiper@oracle.com>
-X-Source-IP: aserv0021.oracle.com [141.146.126.233]
+X-Source-IP: aserv0022.oracle.com [141.146.126.234]
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
 	[fuzzy]
 X-Received-From: 156.151.31.81
@@ -55,51 +55,48 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 24 Nov 2016 20:40:49 -0000
+X-List-Received-Date: Thu, 24 Nov 2016 20:40:48 -0000
+
+Without this fix multiboot2 doc build fails. Additionally,
+add missing full stop at the end of sentence.
 
 Signed-off-by: Daniel Kiper <daniel.kiper@oracle.com>
 ---
-v2 - suggestions/fixes:
-   - rephrase some sentences
-     (suggested by Andrew Cooper),
-   - add missing the articles
-     (suggested by Andrew Cooper).
----
- doc/multiboot.texi |   20 ++++++++++++--------
- 1 file changed, 12 insertions(+), 8 deletions(-)
+ doc/multiboot.texi |    7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
 diff --git a/doc/multiboot.texi b/doc/multiboot.texi
-index c438b38..771aeab 100644
+index 771aeab..f0f167e 100644
 --- a/doc/multiboot.texi
 +++ b/doc/multiboot.texi
-@@ -443,15 +443,19 @@ u32[n]  | mbi_tag_types     |
- @end group
+@@ -358,6 +358,7 @@ executable header.
+ * Address header tag::       
+ * Console header tags::
+ * Module alignment tag::
++* EFI boot services tag::
+ 
+ @end menu
+ 
+@@ -608,8 +609,8 @@ u32     | size = 8          |
+ 
+ If this tag is present modules must be page aligned.
+ 
+-@node EFI boot services
+-@subsection EFI boot services
++@node EFI boot services tag
++@subsection EFI boot services tag
+ 
+ @example
+ @group
+@@ -622,7 +623,7 @@ u32     | size = 8          |
  @end example
  
--@samp{mbi_tag_types} is an array of u32 each one representing an information
--request
--If this tag is present and @samp{optional} is set to @samp{0} information
--conveyed by requested tag types must be present. If bootloader is unable
--to supply this information it must fail with an error
-+@samp{mbi_tag_types} is an array of u32's, each one representing an information request.
+ This tag indicates that payload supports starting without
+-terminating boot services
++terminating boot services.
  
--Note: it doesn't garantee that any tags of type @samp{mbi_tag_types} will
--actually be present. E.g. on a videoless system even if you requested tag
--@samp{8} no tags of type @samp{8} will be present in mbi.
-+If this tag is present and @samp{optional} is set to @samp{0}, the bootloader must
-+support the requested tag and be able to provide relevant information to the image
-+if it is available. If the bootloader does not understand the meaning of the requested
-+tag it must fail with an error. However, if it supports a given tag but the information
-+conveyed by it is not available the bootloader does not provide the requested tag in
-+the Multiboot2 information structure and passes control to the loaded image as usual.
-+
-+Note: The above means that there is no guarantee that any tags of type @samp{mbi_tag_types}
-+will actually be present. E.g. on a videoless system even if you requested tag @samp{8}
-+and the bootloader supports it, no tags of type @samp{8} will be present in the Multiboot2
-+information structure.
- 
- 
- @node Address header tag
+ @node Machine state
+ @section MIPS machine state
 -- 
 1.7.10.4
 
