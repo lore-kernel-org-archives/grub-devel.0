@@ -1,58 +1,42 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1cBJEY-00079M-My
-	for mharc-grub-devel@gnu.org; Mon, 28 Nov 2016 05:32:26 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:54940)
+	id 1cBO9N-00082E-Kg
+	for mharc-grub-devel@gnu.org; Mon, 28 Nov 2016 10:47:25 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:43678)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1cBJEX-00078J-7X
-	for grub-devel@gnu.org; Mon, 28 Nov 2016 05:32:26 -0500
+	(envelope-from <dkiper@net-space.pl>) id 1cBO9F-0007x9-CR
+	for grub-devel@gnu.org; Mon, 28 Nov 2016 10:47:23 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1cBJES-0003gJ-5s
-	for grub-devel@gnu.org; Mon, 28 Nov 2016 05:32:25 -0500
-Received: from mail-qt0-x22f.google.com ([2607:f8b0:400d:c0d::22f]:33303)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <arvidjaar@gmail.com>) id 1cBJER-0003fr-V9
-	for grub-devel@gnu.org; Mon, 28 Nov 2016 05:32:20 -0500
-Received: by mail-qt0-x22f.google.com with SMTP id p16so117640837qta.0
-	for <grub-devel@gnu.org>; Mon, 28 Nov 2016 02:32:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:in-reply-to:references:from:date:message-id:subject:to
-	:content-transfer-encoding;
-	bh=TMUJFjYQzVgT3Tmn6eHgeOB4iHaGBcKKzlhAoFNwHfI=;
-	b=fwVdDnFkCLn1kcUeytRmME2TdcEwrsyYTh3WRN/nwnse5hUTjte2TYzhjhMvA7lGlH
-	r8Wvpx6ZsceV9jRWhL4dmgcUo+xox5gmPaadqFUbXOcNLh0xzeinn5y3l1IxLflbsMFM
-	IlVj6uvcszGl16F1PH98M6zVYsreK2O0Vh4OjFczyWmDiBPG6VwLrdLAIaK1d5Ct9x70
-	Cwz5Jrjkg8UfTc96BACGdREazzt/hz3T+RvXT97sBjTb69c+EFNPkH26rJiEikDbQXHg
-	WlQSUJibk9YjPlbNfjjCiZK17BMfPKV2jm8omS2sq62l+FRoQzDEKpr+n3+a4iRAIHq5
-	4+QA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20130820;
-	h=x-gm-message-state:mime-version:in-reply-to:references:from:date
-	:message-id:subject:to:content-transfer-encoding;
-	bh=TMUJFjYQzVgT3Tmn6eHgeOB4iHaGBcKKzlhAoFNwHfI=;
-	b=J9b+LleHc04C3Hd/xK8jX3Uzk+licMh1fze2PRkUeidiQbkWO2n+JU/WaSCz9jt0XG
-	298jfCkZIWQIj4wWhH0qb0JzweRxQ+UgYOtLUtn4GFmJD9O8P+4S0iA0wwpiTsSujnzO
-	eeaI/QZW7ax/bWZZRUzzcZS4sGwaA+l6hztT7IoztWEI+71jtzkEcfS9AP3Gexb1gqCO
-	uUtCv6OAhJXdWQn3DYNhLO5jfC9e+VuxVRln/85Sm1gGMNQYDcszeWse9/hMCfmjiDtQ
-	xWayoac8BMJeyAyxdQQXOLLsJioZubnjOCWFel3WD7lWkHVpibHddVho3E6OjemK3E3y
-	plJA==
-X-Gm-Message-State: AKaTC03VtBrm+S+SuTXEmre/Gkbw2qh/A+kvYl/Vvj6PdRQx/rHzU/ggmR0JnwsPEDgoY7WY/QuI9mOSMykbtw==
-X-Received: by 10.200.46.129 with SMTP id h1mr17320415qta.277.1480329138204;
-	Mon, 28 Nov 2016 02:32:18 -0800 (PST)
-MIME-Version: 1.0
-Received: by 10.237.55.67 with HTTP; Mon, 28 Nov 2016 02:32:17 -0800 (PST)
-In-Reply-To: <CAEYzJUEiy6=cM==H4bVKxHY==_1AxaJqCkDeCpLO8icMCQHZ7Q@mail.gmail.com>
-References: <CAEYzJUG9ExzfAqaRCh0RDqSD89t0iJ0YyKKcUB=dZX3kzDXBOQ@mail.gmail.com>
-	<2832b6d2-cf7f-b8fe-340b-7dacb4b0dc98@gmail.com>
-	<CAEYzJUEiy6=cM==H4bVKxHY==_1AxaJqCkDeCpLO8icMCQHZ7Q@mail.gmail.com>
-From: Andrei Borzenkov <arvidjaar@gmail.com>
-Date: Mon, 28 Nov 2016 13:32:17 +0300
-Message-ID: <CAA91j0UJJp-X6eZm-i=AMLrr_wMbRdYpDdbKkVQ7H-KrVV9c=A@mail.gmail.com>
-Subject: Re: xHCI driver
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+	(envelope-from <dkiper@net-space.pl>) id 1cBO99-0005Jt-JU
+	for grub-devel@gnu.org; Mon, 28 Nov 2016 10:47:17 -0500
+Received: from boksu.net-space.pl ([185.15.1.105]:60244)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
+	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1cBO99-0005GT-7q
+	for grub-devel@gnu.org; Mon, 28 Nov 2016 10:47:11 -0500
+Received: (from localhost user: 'dkiper' uid#4000 fake: STDIN
+	(dkiper@boksu.net-space.pl)) by router-fw-old.local.net-space.pl
+	id S1677864AbcK1Pq5 (ORCPT <rfc822;grub-devel@gnu.org>);
+	Mon, 28 Nov 2016 16:46:57 +0100
+Date: Mon, 28 Nov 2016 16:46:57 +0100
+From: Daniel Kiper <dkiper@net-space.pl>
+To: tsoome@me.com, grub-devel@gnu.org
+Cc: jgross@suse.com, eric.snowberg@oracle.com,
+	Andrei Borzenkov <arvidjaar@gmail.com>,
+	andrew.cooper3@citrix.com, seth.goldberg@oracle.com,
+	phcoder@gmail.com, xen-devel@lists.xenproject.org
+Subject: Re: [MULTIBOOT2 DOC PATCH v2 05/11] multiboot2: Add description of
+	support for EFI boot services
+Message-ID: <20161128154657.GA1485@router-fw-old.local.net-space.pl>
+References: <1480020010-18421-1-git-send-email-daniel.kiper@oracle.com>
+	<1480020010-18421-6-git-send-email-daniel.kiper@oracle.com>
+	<BAA7C4EA-0E4D-4466-B9A0-2743D898DBE7@me.com>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <BAA7C4EA-0E4D-4466-B9A0-2743D898DBE7@me.com>
+User-Agent: Mutt/1.3.28i
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2607:f8b0:400d:c0d::22f
+	[fuzzy]
+X-Received-From: 185.15.1.105
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -64,55 +48,43 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 28 Nov 2016 10:32:26 -0000
+X-List-Received-Date: Mon, 28 Nov 2016 15:47:23 -0000
 
-On Mon, Nov 28, 2016 at 11:48 AM, Bj=C3=B8rn Forsman <bjorn.forsman@gmail.c=
-om> wrote:
-> On 26 November 2016 at 10:29, Andrei Borzenkov <arvidjaar@gmail.com> wrot=
-e:
->> 25.11.2016 15:43, Bj=C3=B8rn Forsman =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
->>> Hi GRUB developers,
->>>
->>> My name is Bj=C3=B8rn Forsman, first time poster. I've been tasked to m=
-ake
->>> an xHCI driver for GRUB at my $dayjob. The end goal is to have smart
->>> card (CCID) reader functionality. We already have a working CCID
->>> driver on top of EHCI. I have no prior experience with xHCI (nor EHCI
->>> for that matter), so this is quite the learning experience :-)
->>
->> What platforms do you target?
->
-> i386 PC platform.
->
+Hi Toomas,
 
-Yes, that is good example of what I mean.
+Thank you for comments.
 
->> Note that on most platforms grub relies on
->> firmware services to access devices, so those direct hardware access
->> drivers simply are not used.
->
-> You mean like (USB) disk access? Yes, I recently found out about that.
-> I wondered how GRUB was able to boot a Linux system on my USB 3.0
-> ports without xhci drivers, but then I learned about 1) all the stuff
-> that BIOS does and 2) how GRUB uses the BIOS to access disks
-> (${grub_src}/grub-core/disk/i386/pc/biosdisk.c).
->
+On Thu, Nov 24, 2016 at 11:47:48PM +0200, Toomas Soome wrote:
+> There is still the same confusion as with entry address tag 7; the diagram has
 
-As soon as you load any driver that touches hardware directly on PC
-BIOS platform, this driver disables disk access via biosdisk. Which in
-turn means that some features that rely on BIOS become unavailable
-(most prominent - chainloading of other loader code).
+I suppose that you thought about tag type 3.
 
-Effectively this means you switch to different platform that cannot be
-called "PC BIOS" anymore.
+> u_virt, yet the text does claim it is physical address. Sure, it is assumed the
+> identity mapping, but still those names are creating confusion.
 
-> For our project, smartcard reader over USB 3.0, we have to implement
-> that ourself. BIOS has support for that (AFAICT). (On the other hand,
-> looks like UEFI might have something.)
->
+If yes then I agree that u_virt should be changed to u_phys. Though maybe in
+longterm we should define tags for every architecture separately with types
+specific for a given architecture. Then we should avoid most of such confusions.
+I hope...
 
-Yes, UEFI specification lists smart card access protocol. I do not
-know whether this is actually implemented by vendors; but any
-implementation for grub should provide hardware independent part and
-driver to access card itself.
+> Moreover, the EFI32 and EFI64 have different address sizes (32 versus 64 bit),
+> yet there is the same type: u_virt - so it hints the upper part of the 64bit
+> address is ignored, but its not really clear from the text???
+
+It is clear that it should be u_phys or u32 for EFI i386. Though I am not sure
+about EFI amd64 right now. Potentially it could be u64. However, I assume (at
+least right now; and current GRUB implementation works in that way) that the boot
+loader cannot put any part of an image higher than 4 GiB - 1 (well, I agree that
+it should be mentioned in spec). Even on EFI amd64 platform. This is because still
+some of the image boot code can be executed in 32-bit mode. We have such situation
+in Xen. So, from this point of view 32-bit entry_addr in tag type 9 is sufficient.
+Though I can agree that we should anticipate support for full 64-bit images.
+I think that it is possible (but not implemented yet). We should add to spec tag
+which says: yes, I am 64-bit image. Then the image may provide relevant 64-bit
+equivalent tags (defined properly in spec). So, in this case we should have in spec
+another EFI amd64 tag which has 64-bit entry_addr. This way various boot code types
+(32-bit and 64-bit) may coexist without any issue in one image and boot loader may
+choose supported one. Does it make sense?
+
+Daniel
 
