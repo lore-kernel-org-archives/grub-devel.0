@@ -1,49 +1,64 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1cBjkB-0003u3-KA
-	for mharc-grub-devel@gnu.org; Tue, 29 Nov 2016 09:50:51 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:34272)
+	id 1cBlwl-0004sX-9r
+	for mharc-grub-devel@gnu.org; Tue, 29 Nov 2016 12:11:59 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:38132)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <grigore@arista.com>) id 1cBQWb-0007j0-3d
-	for grub-devel@gnu.org; Mon, 28 Nov 2016 13:19:34 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1cBlwe-0004rL-Vc
+	for grub-devel@gnu.org; Tue, 29 Nov 2016 12:11:57 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <grigore@arista.com>) id 1cBQWa-0000O7-1i
-	for grub-devel@gnu.org; Mon, 28 Nov 2016 13:19:33 -0500
-Received: from mail-io0-x22b.google.com ([2607:f8b0:4001:c06::22b]:34556)
+	(envelope-from <arvidjaar@gmail.com>) id 1cBlwZ-00087h-72
+	for grub-devel@gnu.org; Tue, 29 Nov 2016 12:11:52 -0500
+Received: from mail-lf0-x243.google.com ([2a00:1450:4010:c07::243]:33648)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <grigore@arista.com>) id 1cBQWZ-0000Ne-Qn
-	for grub-devel@gnu.org; Mon, 28 Nov 2016 13:19:31 -0500
-Received: by mail-io0-x22b.google.com with SMTP id c21so235826838ioj.1
-	for <grub-devel@gnu.org>; Mon, 28 Nov 2016 10:19:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arista.com; s=google;
-	h=mime-version:from:date:message-id:subject:to;
-	bh=ocWnGE7LVmzxXSY5aWb6LqGwlRiANafjdUOzoBg9YqI=;
-	b=PGiP0zs/XbQJNmqmkGoe3aM4KN7FarWQuoRiEtBGj4xnZExau8w9msgg84/nCDRn4K
-	trVk+AIyuPcpa+5gpv3T8lAtTvRl5ntnT71jOCk+NmeYqK3PHsWMHomSZWVaqjVfif33
-	5BVZe1x0i2N7AbMmTNbfsTdGJhAJ88BaVZIMo=
+	(Exim 4.71) (envelope-from <arvidjaar@gmail.com>) id 1cBlwY-00087J-TN
+	for grub-devel@gnu.org; Tue, 29 Nov 2016 12:11:47 -0500
+Received: by mail-lf0-x243.google.com with SMTP id 98so13262629lfs.0
+	for <grub-devel@gnu.org>; Tue, 29 Nov 2016 09:11:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=subject:to:references:from:message-id:date:user-agent:mime-version
+	:in-reply-to:content-transfer-encoding;
+	bh=M9nycsJkXBLvuqjDldk37IpqdgIkRUAAxUmiTHJvzEs=;
+	b=yMlr7EIyXviejSNLJ30mbxoctd1mpZBRk9y4exeMtIi8XcRhMagtGTikOCeq0mQ7HG
+	p3YLbb32cQ6Yijto3BGU/ZMRY2FiO8+rLe69A5cf+oAIHaiAy9SvGjjplSGoSj7bcJt/
+	GuZCmESf4Db2uF+imAV6NoSDSdzDiJeuqllNkXxuvJtoVmAWWauj/0WTG8PgLFvI8P4f
+	5eHNuGI0EFSTD5XwwJRAy+XJtpvprgMrpfPB50cu+6ZbdIirWuwsJEQaOBqvKZK79Tvn
+	bb6R/d5meAThnyIKcdGmpOjIY0kLnf922UEnWMYqxHzplBs9bfBC4xnET9nMcYeZ0WVs
+	DaFg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20130820;
-	h=x-gm-message-state:mime-version:from:date:message-id:subject:to;
-	bh=ocWnGE7LVmzxXSY5aWb6LqGwlRiANafjdUOzoBg9YqI=;
-	b=alMb5FFBn7u2FodxAfePyfPeUvbeDDDFBir5X3pWh8K6pHgAk1o1K/NlCRVC0uw+6h
-	CfP6TOs2qupDUk5dlpCFTfc0aSln/Kz8FNyIMP2MyYi9fQ6SlUYQ6xqK2qM11fFPPheq
-	o7AP/vSulGnAAMApfFzZ1mnyFbW6M2wXlh/Xe+KrV8GRTRDyq2siQ3IJXwoWto0TD7YM
-	oUWjc8MQZwtXcBclO/y9qZaoaexWVanzhpBBZ7/jZ4h2/JfPY3ngSaBthRefvaySqluY
-	IO+wMjOYHyo0INU9yFiZTY4ZJsXPiPV1eZnrP93z2TcKARzTtoTboikGdS/lDOgywyog
-	AwIw==
-X-Gm-Message-State: AKaTC02eiuHI7ZGjbhqkYHzWWfUqzCIPqozK55vOVY4XR7VdlDJLWRATZNpk7fsYH211xwYsSkSmRUXnIECRQDtJ
-X-Received: by 10.36.101.5 with SMTP id u5mr19701465itb.45.1480357166733; Mon,
-	28 Nov 2016 10:19:26 -0800 (PST)
+	h=x-gm-message-state:subject:to:references:from:message-id:date
+	:user-agent:mime-version:in-reply-to:content-transfer-encoding;
+	bh=M9nycsJkXBLvuqjDldk37IpqdgIkRUAAxUmiTHJvzEs=;
+	b=OItr0TPBKqswW0JihhKWvfEWIJFuYId7//Ju9Hd45rygo2vSpcVJjvwhkO9H7X70bB
+	oOVXZdsxEwl5jenrzTXJtgJQ1tW+MYv4QBWUZ313QlSE2CsXX9Fv6gzx+DV+SaICgepU
+	HBhdaHQTb30HDgylYcG32seBamD4ydtzkuN9kBvk1F0V5KbfH1k4s38NjCoDZmpSdqmO
+	BMFtSzasAPNZTiZwUwEYl14GpN15NhbjuFt8MOVgfZRhVtFNh/+peLndSO4t9dPNlNci
+	LuOeYkz773q80ts3fDw5DLUlH1Bye33Wz+PON/ExNB/1fShsbwzd3RPTOSYLKvhfnKCV
+	x+UQ==
+X-Gm-Message-State: AKaTC02gvnWgyD93N6OJvn5gnnSOcdBudG5lMp7Suklwsr4hJIWZ2zlZXeabhgkBVpjUIg==
+X-Received: by 10.25.24.159 with SMTP id 31mr11194191lfy.101.1480439504665;
+	Tue, 29 Nov 2016 09:11:44 -0800 (PST)
+Received: from [192.168.1.44] (ppp109-252-90-110.pppoe.spdop.ru.
+	[109.252.90.110]) by smtp.gmail.com with ESMTPSA id
+	m16sm13988319lfj.24.2016.11.29.09.11.43 for <grub-devel@gnu.org>
+	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Tue, 29 Nov 2016 09:11:43 -0800 (PST)
+Subject: Re: How to enable MM debugging?
+To: The development of GNU GRUB <grub-devel@gnu.org>
+References: <583D880B.6070905@oracle.com>
+	<CAA91j0UKTdEUR2RYPN77e5DKkteP7gH425eGF8R65Fm84xH+Vw@mail.gmail.com>
+	<583D9300.6010000@oracle.com>
+From: Andrei Borzenkov <arvidjaar@gmail.com>
+Message-ID: <e65a7daa-5636-c5e4-9276-0ee2c94d4c06@gmail.com>
+Date: Tue, 29 Nov 2016 20:11:43 +0300
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:45.0) Gecko/20100101
+	Thunderbird/45.4.0
 MIME-Version: 1.0
-Received: by 10.79.164.15 with HTTP; Mon, 28 Nov 2016 10:19:26 -0800 (PST)
-From: Grigore Lupescu <grigore@arista.com>
-Date: Mon, 28 Nov 2016 18:19:26 +0000
-Message-ID: <CAC=inJi=28DqNqUuF=an0OyDz7B+kQ3oyzzp7Q8+zAcqgs+zaQ@mail.gmail.com>
-Subject: Boot Linux through GRUB2 on AMD DB-FT3b-LC
-To: grub-devel@gnu.org
-Content-Type: multipart/alternative; boundary=001a1143e812107eb4054260839e
+In-Reply-To: <583D9300.6010000@oracle.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2607:f8b0:4001:c06::22b
-X-Mailman-Approved-At: Tue, 29 Nov 2016 09:50:50 -0500
+X-Received-From: 2a00:1450:4010:c07::243
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -55,79 +70,90 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 28 Nov 2016 18:19:34 -0000
+X-List-Received-Date: Tue, 29 Nov 2016 17:11:57 -0000
 
---001a1143e812107eb4054260839e
-Content-Type: text/plain; charset=UTF-8
+29.11.2016 17:38, Stanislav Kholmanskikh пишет:
+> 
+> 
+> On 11/29/2016 05:17 PM, Andrei Borzenkov wrote:
+>> On Tue, Nov 29, 2016 at 4:52 PM, Stanislav Kholmanskikh
+>> <stanislav.kholmanskikh@oracle.com> wrote:
+>>> Hi!
+>>>
+>>> Does anybody use MM debugging? If so, what is the recommended/working
+>>> way of enabling it?
+>>>
+>>> These steps do not work:
+>>>
+>>> 1. Run ./configure with '--enable-mm-debug'. It reports:
+>>>
+>>> With memory debugging: Yes
+>>>
+>>> 2. Then build and install the binaries, and install the boot loader
+>>>
+>>> 3. Then set 'grub_mm_debug=1' in the grub's prompt.
+>>>
+>>
+>> This environment variable is not used.
+>>
+>>> grub> set grub_mm_debug=1
+>>> grub> insmod ofnet
+>>> grub>
+>>>
+>>> During initialization, ofnet calls grub_malloc(), so I expect some debug
+>>> messages to be printed on 'insmod ofnet'.
+>>>
+>>> Am I missing something, or is it a bug?
+>>>
+>>
+>> Either patch grub to assign grub_mm_debug=1 in grub-core/kern/mm.c or
+>> create simple command to do it at run-time. The latter may be
+>> considered for inclusion, although honestly I am not sure how
+>> particular useful mm debugging is.
+> 
+> No, it doesn't help. Look:
+> 
+> stas@skholman-m7 grub]$ git diff grub-core/hello/hello.c
+> diff --git a/grub-core/hello/hello.c b/grub-core/hello/hello.c
+> index 456b7c3..c61bab8 100644
+> --- a/grub-core/hello/hello.c
+> +++ b/grub-core/hello/hello.c
+> @@ -34,6 +34,9 @@ grub_cmd_hello (grub_extcmd_context_t ctxt
+> __attribute__ ((unused)),
+>                 char **args __attribute__ ((unused)))
+>  {
+>    grub_printf ("%s\n", _("Hello World"));
+> +
+> +  grub_mm_debug = 0;
+> +
+>    return 0;
+>  }
+> 
+> [stas@skholman-m7 grub]$
+> 
+> fails to build with:
+> 
+> hello/hello.c: In function ‘grub_cmd_hello’:
+> hello/hello.c:38: error: ‘grub_mm_debug’ undeclared (first use in this
+> function)
+> hello/hello.c:38: error: (Each undeclared identifier is reported only once
+> hello/hello.c:38: error: for each function it appears in.)
+> 
+> whereas include/grub/mm.h is included.
+> 
 
-Hello,
+You need to guard use of grub_mm_debug using the same #ifdef as in
+include/grub/mm.h or simply include your command under #ifdef MM_DEBUG
+in grub-core/kern/mm.c.
 
-I am trying to run Linux through the GRUB2 payload. I am using Coreboot and
-AMD FT3B-LC and execute GRUB2 as a payload.
+> As for why I need this. I'm working on
+> 
+> http://lists.gnu.org/archive/html/grub-devel/2016-11/msg00124.html
+> 
+> in particular on that piece of code which is to free card memory on
+> module unload. And I'm considering enabling MM debugging as an
+> additional option to verify that I call grub_free() for all the required
+> buffers.
+> 
 
-I have the latest Coreboot/GRUB2 sources, set config accordingly in
-Coreboot, getting an image on HDMI and the GRUB2 payload is executing.
-In GRUB2 payload I seem to have an overflow issue possibly related to the
-*vga_text* mode. If I put a proprietary AMI BIOS, GRUB2 works without issue
-in gfxterm mode and boots Linux without issue.
-
-Using Coreboot every time the screen gets full of text, GRUB2 re-executes.
-If I though set the terminal_output to cbmemc then commands would execute
-but Linux still fails to execute - at the end GRUB2 would restart.
-
-Also the GRUB2 payload on Coreboot does see the drive/files and attempts to
-execute - I looks like a GRUB2/Coreboot config/code problem.
-
-I execute the below in GRUB2 (which work on AMI BIOS + GRUB2).
-grub> set root=(hd0,gpt2)
-grub> linux /boot/vmlinuz-3.13.0-29-generic root=/dev/sda2
-grub> initrd /boot/initrd.img-3.13.0-29-generic
-grub> boot
-
-1. Would anyone have any recommendation about the overflow in GRUB2 payload
-? (when executed through Coreboot)
-2. Any suggestions on debug the Linux boot given this board's limitations
-on output (HDMI only) in GRUB2 ?
-
-Thank you,
-Grigore
-
---001a1143e812107eb4054260839e
-Content-Type: text/html; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"ltr"><span style=3D"font-size:12.800000190734863px">Hello,</spa=
-n><div style=3D"font-size:12.800000190734863px"><br></div><div style=3D"fon=
-t-size:12.800000190734863px">I am trying to run Linux through the GRUB2 pay=
-load. I am using Coreboot and AMD FT3B-LC and execute GRUB2 as a payload.</=
-div><div style=3D"font-size:12.800000190734863px"><br></div><div style=3D"f=
-ont-size:12.800000190734863px">I have the latest Coreboot/GRUB2 sources, se=
-t config accordingly in Coreboot,=C2=A0getting an image on HDMI and the GRU=
-B2 payload is executing.</div><div style=3D"font-size:12.800000190734863px"=
->In GRUB2 payload I seem to have an overflow issue possibly related to the=
-=C2=A0<b>vga_text</b>=C2=A0mode. If I put a proprietary AMI BIOS, GRUB2 wor=
-ks without issue in=C2=A0gfxterm mode and boots Linux without issue.</div><=
-div style=3D"font-size:12.800000190734863px"><br></div><div style=3D"font-s=
-ize:12.800000190734863px">Using Coreboot every time the screen gets full of=
- text, GRUB2 re-executes. If I though set the=C2=A0terminal_output to cbmem=
-c then commands would execute but Linux still fails to execute - at the end=
- GRUB2 would restart.</div><div style=3D"font-size:12.800000190734863px"><b=
-r></div><div style=3D"font-size:12.800000190734863px">Also the GRUB2 payloa=
-d on Coreboot does see the drive/files and attempts to execute - I looks li=
-ke a GRUB2/Coreboot config/code problem.</div><div style=3D"font-size:12.80=
-0000190734863px"><br></div><div style=3D"font-size:12.800000190734863px">I =
-execute the below in GRUB2 (which work on AMI BIOS + GRUB2).</div><div styl=
-e=3D"font-size:12.800000190734863px"><div>grub&gt; set root=3D(hd0,gpt2)</d=
-iv><div>grub&gt; linux /boot/vmlinuz-3.13.0-29-<wbr>generic root=3D/dev/sda=
-2</div><div>grub&gt; initrd /boot/initrd.img-3.13.0-29-<wbr>generic</div><d=
-iv>grub&gt; boot</div></div><div style=3D"font-size:12.800000190734863px"><=
-br></div><div style=3D"font-size:12.800000190734863px">1. Would anyone have=
- any recommendation about the overflow in GRUB2 payload ? (when executed th=
-rough Coreboot)</div><div style=3D"font-size:12.800000190734863px">2. Any s=
-uggestions on debug the Linux boot given this board&#39;s limitations on ou=
-tput (HDMI only) in GRUB2 ?</div><div style=3D"font-size:12.800000190734863=
-px"><br></div><div style=3D"font-size:12.800000190734863px">Thank you,</div=
-><div style=3D"font-size:12.800000190734863px">Grigore</div></div>
-
---001a1143e812107eb4054260839e--
 
