@@ -1,55 +1,57 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1cC1sK-0005bk-UQ
-	for mharc-grub-devel@gnu.org; Wed, 30 Nov 2016 05:12:28 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:42379)
+	id 1cC1v2-000841-6p
+	for mharc-grub-devel@gnu.org; Wed, 30 Nov 2016 05:15:16 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:43787)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <bjorn.forsman@gmail.com>) id 1cC1sJ-0005ao-Q4
-	for grub-devel@gnu.org; Wed, 30 Nov 2016 05:12:28 -0500
+	(envelope-from <bjorn.forsman@gmail.com>) id 1cC1uz-00081z-Ro
+	for grub-devel@gnu.org; Wed, 30 Nov 2016 05:15:14 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <bjorn.forsman@gmail.com>) id 1cC1sJ-0002qC-2U
-	for grub-devel@gnu.org; Wed, 30 Nov 2016 05:12:27 -0500
-Received: from mail-wm0-x236.google.com ([2a00:1450:400c:c09::236]:33975)
+	(envelope-from <bjorn.forsman@gmail.com>) id 1cC1uz-0005IT-7f
+	for grub-devel@gnu.org; Wed, 30 Nov 2016 05:15:13 -0500
+Received: from mail-wm0-x235.google.com ([2a00:1450:400c:c09::235]:35178)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
 	(Exim 4.71) (envelope-from <bjorn.forsman@gmail.com>)
-	id 1cC1sI-0002oT-Ri
-	for grub-devel@gnu.org; Wed, 30 Nov 2016 05:12:27 -0500
-Received: by mail-wm0-x236.google.com with SMTP id u144so52838533wmu.1
-	for <grub-devel@gnu.org>; Wed, 30 Nov 2016 02:12:26 -0800 (PST)
+	id 1cC1uz-0005HX-17
+	for grub-devel@gnu.org; Wed, 30 Nov 2016 05:15:13 -0500
+Received: by mail-wm0-x235.google.com with SMTP id a197so263954031wmd.0
+	for <grub-devel@gnu.org>; Wed, 30 Nov 2016 02:15:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:from:date:message-id:subject:to
+	h=mime-version:in-reply-to:references:from:date:message-id:subject:to
 	:content-transfer-encoding;
-	bh=D89P1Dh0phxTvYZ6GDqOHXMVDxj/Kmfht7z7EEMj9x0=;
-	b=ToFthr9ifyQSJeFXPjAZUIcUdc9LayNdQXtS4+11+PiMdOPB4UHOH2NuwSHSLbpv8k
-	Gz+yQ/Ej+WCdxU/MjDVAucZZGAGJPsVA/NKsL5vd5Vb9oTpuTMT25Fn0CpBsUYnMowbx
-	+Xga3c8Qu4S2P3+GQpv5e95gmXGBMg3kl0EQ0QQXnE41IR6AW+YFBHCX1Uj6gGPo+Oau
-	5RdzufnZLBuzpowBM7DVt+WE/Gdjr0sjZTXOtQ0vpvH7/TdK8JVEFE5ToCaVN9cBRAY4
-	dC2xlfJp6Lud5RQCzmbG0c1bS3mpP+FRdo4ne1Jym19JxLPpmdry0sn+zqoLkdtgvkag
-	N6sQ==
+	bh=/qorJ+CoXkPPMUQXv8zWlsKcdJqdlKROs49WW9dpjwk=;
+	b=h7xyqK3wQfCTKDNrfvvr5IC8m6+P6/ILanp2NmsV5pQsE3bRpljtbgJm/4A/QH9hzw
+	XUqd6MuoiorbBvZHYZxkkxmSryyAzSsVy5Ad8M3wskx+XRKRG+ykNJ+MGDHvPV2xV1hP
+	sYcn/di4XGIApSoZZ4sRU/17U8RfTb4b7gBQG20qZUtbtW7ndpC8PzO5Zoy1Y4jLrcTr
+	eH10OzsXZE6M8KPsjKynzMULhTMy8Pge7SWWLN+4HqJLG/Ma+UbUk8I4D/MSZnW4TUmx
+	1UU9584pg5QbrAvxWPxD6cgUg454L1/HvvLY01OHOrKwGqllXjD/xCiGh54xQaNrW0Mz
+	0M5g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20130820;
-	h=x-gm-message-state:mime-version:from:date:message-id:subject:to
-	:content-transfer-encoding;
-	bh=D89P1Dh0phxTvYZ6GDqOHXMVDxj/Kmfht7z7EEMj9x0=;
-	b=IHkoxAvM5GiJm2B0RubwYvw3KNWDlTqjzVPa8c4p4/ukNGP4qe8ySDR/lO1FoXggP8
-	3lbwJ0a0cg0fEuZhg/MuP6qY2ly7C48+OKByHDmsT82m/X//J6byZATHDSxz2PweJ7Mk
-	mhUABnZjRA1T6x3mrulGOCQ0cE1SftQrjDKg9IQ089zj7UMEQuvLN6BaQUSOMVvRSpvk
-	ExODj6cmCO+z4wyiO4WgFxo76KA8eFC90l6e24OzL41mVDZB6AdjF3T1lmFgqkW9ICbD
-	iH8EzqRn34LKQvB2FccnquBuv6mzWYShFVKql/5r5lDxZT2TBwTMzcbDUWSjAsZSP8WE
-	z1KQ==
-X-Gm-Message-State: AKaTC0157NkJvB8uicMNZli90KTx0knkEdSaZkneSuIc70mwDP8BBo+c6sa9DRe4vy/2g+t0bSW0GmGitnm15Q==
-X-Received: by 10.28.133.144 with SMTP id h138mr29915616wmd.12.1480500745265; 
-	Wed, 30 Nov 2016 02:12:25 -0800 (PST)
+	h=x-gm-message-state:mime-version:in-reply-to:references:from:date
+	:message-id:subject:to:content-transfer-encoding;
+	bh=/qorJ+CoXkPPMUQXv8zWlsKcdJqdlKROs49WW9dpjwk=;
+	b=VIlaBaUMsohcRD3W+MrNa6h1xcIrsMvY3JfhNKP+WmWJIBt/BBu5r4GsgkobhmDEPE
+	vp5feMRw6Vs9qehUr02/FiAgOkib2fVGmLTFtyxrzoJLl0fCGhIo5USgdYeKhGNG5qB3
+	90RsE7sw484Wba8sIrO9y2YvGwe3/ZDP5VOyICh4YbYrnbaNL+rnxA2eoWtQXKD2/8AX
+	hcdtx1wxb2/ZPJlfX2LLXbX291XK/JbesUUO3iEJsZhX3UMXkdcZFZPSGYmsztJuDPaH
+	GZgN4cmSE4F35rbwTSFf/03dXcQoOT1M/p1ih0P0Cvi31ns6E5+JfT+e8OwSpMLE0H6x
+	OEIw==
+X-Gm-Message-State: AKaTC02SsPqTzJfJthz8VQou2SwW7OWFBvGaRdjb0Uye+h1xMiPeu2VgVb/Dgs+CR+auK6qOkxdh7kfviOumVg==
+X-Received: by 10.28.230.197 with SMTP id e66mr29391615wmi.12.1480500911824;
+	Wed, 30 Nov 2016 02:15:11 -0800 (PST)
 MIME-Version: 1.0
-Received: by 10.80.154.97 with HTTP; Wed, 30 Nov 2016 02:12:24 -0800 (PST)
+Received: by 10.80.154.97 with HTTP; Wed, 30 Nov 2016 02:15:11 -0800 (PST)
+In-Reply-To: <CAEYzJUFJgPEYTHw5-JWuuJHyyhAJzgDmaPVmF6oBvYgzKpMCog@mail.gmail.com>
+References: <CAEYzJUFJgPEYTHw5-JWuuJHyyhAJzgDmaPVmF6oBvYgzKpMCog@mail.gmail.com>
 From: =?UTF-8?Q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
-Date: Wed, 30 Nov 2016 11:12:24 +0100
-Message-ID: <CAEYzJUFJgPEYTHw5-JWuuJHyyhAJzgDmaPVmF6oBvYgzKpMCog@mail.gmail.com>
-Subject: Why is stdint.h so little used?
+Date: Wed, 30 Nov 2016 11:15:11 +0100
+Message-ID: <CAEYzJUGhNF-Lf+CbnJsdwUuaioXsHkEL6yqj+Pq5m7Zx34_d5g@mail.gmail.com>
+Subject: Re: Why is stdint.h so little used?
 To: The development of GNU GRUB <grub-devel@gnu.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2a00:1450:400c:c09::236
+X-Received-From: 2a00:1450:400c:c09::235
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -61,18 +63,20 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 30 Nov 2016 10:12:28 -0000
+X-List-Received-Date: Wed, 30 Nov 2016 10:15:14 -0000
 
-Hi all,
+On 30 November 2016 at 11:12, Bj=C3=B8rn Forsman <bjorn.forsman@gmail.com> =
+wrote:
+> Hi all,
+>
+> I see that grub has an stdint.h header in
+> grub-core/lib/posix_wrap/stdint.h. But hardly any code use it. Why is
+> that?
 
-I see that grub has an stdint.h header in
-grub-core/lib/posix_wrap/stdint.h. But hardly any code use it. Why is
-that?
-
-When projects have these custom types (e.g. grub_uint32_t) it just
-makes porting more difficult IMHO. I'm currently working on a xHCI
-driver for GRUB, and I'd like to use stdint.h types (where
-appropriate). Any objections?
+The only reason I can think of, in general, is if you want to support
+pre-C99 toolchains. But in GRUB's case, the stdint.h header is
+provided by the project's source code, so it'll always be available.
+Even for pre-C99 toolchains.
 
 Best regards,
 Bj=C3=B8rn Forsman
