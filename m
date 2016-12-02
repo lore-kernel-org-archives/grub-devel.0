@@ -1,64 +1,63 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1cCrbt-0004aZ-Qf
-	for mharc-grub-devel@gnu.org; Fri, 02 Dec 2016 12:26:57 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:57443)
+	id 1cCrnM-0001NL-EM
+	for mharc-grub-devel@gnu.org; Fri, 02 Dec 2016 12:38:48 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:33382)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1cCrbs-0004YG-0n
-	for grub-devel@gnu.org; Fri, 02 Dec 2016 12:26:57 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1cCrnK-0001MJ-Gg
+	for grub-devel@gnu.org; Fri, 02 Dec 2016 12:38:47 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1cCrbo-0006H5-Pj
-	for grub-devel@gnu.org; Fri, 02 Dec 2016 12:26:56 -0500
-Received: from mail-lf0-x236.google.com ([2a00:1450:4010:c07::236]:36680)
+	(envelope-from <arvidjaar@gmail.com>) id 1cCrnH-0002gX-Ux
+	for grub-devel@gnu.org; Fri, 02 Dec 2016 12:38:46 -0500
+Received: from mail-lf0-x233.google.com ([2a00:1450:4010:c07::233]:35453)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <arvidjaar@gmail.com>) id 1cCrbo-0006Fv-H5
-	for grub-devel@gnu.org; Fri, 02 Dec 2016 12:26:52 -0500
-Received: by mail-lf0-x236.google.com with SMTP id t196so200539825lff.3
-	for <grub-devel@gnu.org>; Fri, 02 Dec 2016 09:26:52 -0800 (PST)
+	(Exim 4.71) (envelope-from <arvidjaar@gmail.com>) id 1cCrnH-0002gP-Ko
+	for grub-devel@gnu.org; Fri, 02 Dec 2016 12:38:43 -0500
+Received: by mail-lf0-x233.google.com with SMTP id b14so200280836lfg.2
+	for <grub-devel@gnu.org>; Fri, 02 Dec 2016 09:38:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
 	h=subject:to:references:from:message-id:date:user-agent:mime-version
-	:in-reply-to:content-transfer-encoding;
-	bh=o+z/xUMFeQ9w0nDiBRdNDfQd531Milt3lj9C1CC3SYY=;
-	b=qv0Maj8v7ceQjd+s8od6e0qsXgjE2ex4cSRykJlXp8LH79xqN1utLUa9fNvD9i5gDm
-	EzMaLD24vQsRhnZmgO8wdf/wliJtnTXjDnEPgqIkRTdPBKfrL6pB1BGy9Fmkf+yWrW1S
-	Ox1iyiJkoLQv77xwD0lp6ih3URn7mamr6DUL3LiBwlQ9QkIstBuIyFXwzuBKmS5N7WeP
-	dCr5aBcnib8UQpXkQwofq1ubdbTi4tjtT6pHTPDkYjH0I5L2j42xJM2RqMrgtwZ1HMry
-	0yVWdHkcs99aUxVqMg/Hp2xMoM60dtFur37t8GGm8kfPRO/4IxQaiXoFffnp5x8eQtnh
-	/ghQ==
+	:in-reply-to; bh=lWRxqbxQ07VDJkyMOjD34zqBqoHIXgVRgAhlp8NiMB4=;
+	b=Shzslftg+82M1Qgq6sGo2wBXbjoMH1MlyM2DoDpoOIcEZvxIbj22w14U31R5Nno4f4
+	E12qD1AlmEd7s4UnhzF5er6NmLLDM8JZ30pJjnu4vBaviIHpY3XpMda1mGuZ7vIDSRFt
+	TBR/NkJZ7UZZYUQXRNSEKoj/XX8IKqVUVU55jcWKeR3VTr50NRk60uqLm0GXX1L6qlVG
+	5TAsS6S8e5X/RF5uFgO0aKp7nGr3U8n/xGBMkLuXJq2eLRLS43v0DdKdMi/GTRZaua0u
+	D1TroOvULh4HPz2PtJ8wJivbo0AuxpLG8kSAjVnFwXIRJHFpcZbsMj7uidftRiIHYCmN
+	DxZA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20130820;
 	h=x-gm-message-state:subject:to:references:from:message-id:date
-	:user-agent:mime-version:in-reply-to:content-transfer-encoding;
-	bh=o+z/xUMFeQ9w0nDiBRdNDfQd531Milt3lj9C1CC3SYY=;
-	b=abMoHE+GXVqBYe1jMxqc/HIzrRbSP30VesezWiFrPHA4arVb81Tn+5lcnHpbwXfPu+
-	T9DPQFWidhWBa6K/03WwNU0ALCkwuCKvutbPvlJaC59/VmYr2xqpdvmR8K0zdzCX0Pap
-	cTuGXLSM7yQjT69cNppJ2bhZGYQn3kKhrzW+sm0ryl7HEkyjBbMnKd+uI7UcUi+xX9vh
-	fehfv2DRaYFN6BYOdSSk4pU69+imGHTPzNAFKU/3X5I+Hv/mjX34uej1lfXLqB5ezmIb
-	BuIHg//11WRkUS5d8P1UwbN7aSZBCnOm4BpqsGy4MjOcgqOb3lzvisXLOCNszj4dvL/Y
-	D22g==
-X-Gm-Message-State: AKaTC02p5fKfD6GhXTpKS3ZsXSZNRlMCeRkHjlS6r1pBT3UfnZPfHuM9JRLZGCzn1mP95Q==
-X-Received: by 10.46.78.2 with SMTP id c2mr20826035ljb.62.1480699610716;
-	Fri, 02 Dec 2016 09:26:50 -0800 (PST)
+	:user-agent:mime-version:in-reply-to;
+	bh=lWRxqbxQ07VDJkyMOjD34zqBqoHIXgVRgAhlp8NiMB4=;
+	b=XwHF4fHRg9wqe+xZV8LQB5lORqfSw3YjH10QnkRZMjHx1rfA+0BdSCVgMHxJ6BNBYn
+	jtSABbUvOr6NfsWxMeSexti1UZLhQud+1cGDMLw0Bq814Kw49hYiUzPhPXcxu4gdWuTf
+	vaI+U23Dzjp7gik6mo2/9tTmyqXbCCrQ816yjO4464Ni8xz5WXhgVSZvgP7AXNgTkuGl
+	fe2cgcWx2mOTmnWZsFMwi8Qw9d+7LxbP3ccbhspvc+VJ4qgjiWN4yo/glgLnP/DeLylt
+	YD7DOjJn6v6npx9kCtECuygVlSSGH7j83tqvE+5dQPN5/DhgyuoYRyIaa2ralScuPW+f
+	Qy3Q==
+X-Gm-Message-State: AKaTC02z1iT697mvkEUvGSmiwvTeG6vA5+CJnPPZgZ2mMW4A4j6KVyenvK4fGhdRoRSKSg==
+X-Received: by 10.25.8.6 with SMTP id 6mr13931718lfi.48.1480700321360;
+	Fri, 02 Dec 2016 09:38:41 -0800 (PST)
 Received: from [192.168.1.44] (ppp109-252-90-110.pppoe.spdop.ru.
 	[109.252.90.110])
-	by smtp.gmail.com with ESMTPSA id z1sm916860lja.27.2016.12.02.09.26.50
+	by smtp.gmail.com with ESMTPSA id s7sm926441lja.14.2016.12.02.09.38.40
 	for <grub-devel@gnu.org>
 	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Fri, 02 Dec 2016 09:26:50 -0800 (PST)
-Subject: Re: Boot Linux through GRUB2 on AMD DB-FT3b-LC
+	Fri, 02 Dec 2016 09:38:40 -0800 (PST)
+Subject: Re: consumer of mtime in grub-mkstandalone.c:add_tar_file
 To: grub-devel@gnu.org
-References: <CAC=inJjUyodZ5xBBiXthpndVEdq=MP9bCtwZ2hkJUP0TQUx7aA@mail.gmail.com>
-	<CAC=inJg_Q_+cdeJxUG30tWKFnHTMPgA92ij71YNXctoa+XhrXg@mail.gmail.com>
+References: <20161202145154.GA8718@aepfle.de>
 From: Andrei Borzenkov <arvidjaar@gmail.com>
-Message-ID: <18dfd4a3-4bf5-2dce-57c3-8ab59f06d6b8@gmail.com>
-Date: Fri, 2 Dec 2016 20:26:49 +0300
+Message-ID: <e3982756-3887-7d3b-6efb-2c680a0ed52f@gmail.com>
+Date: Fri, 2 Dec 2016 20:38:36 +0300
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:45.0) Gecko/20100101
 	Thunderbird/45.4.0
 MIME-Version: 1.0
-In-Reply-To: <CAC=inJg_Q_+cdeJxUG30tWKFnHTMPgA92ij71YNXctoa+XhrXg@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+In-Reply-To: <20161202145154.GA8718@aepfle.de>
+Content-Type: multipart/signed; micalg=pgp-sha1;
+	protocol="application/pgp-signature";
+	boundary="IaKqp6mGpq6QSWHRHTc6mwBWJrK3wFtpW"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2a00:1450:4010:c07::236
+X-Received-From: 2a00:1450:4010:c07::233
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -70,57 +69,61 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 02 Dec 2016 17:26:57 -0000
+X-List-Received-Date: Fri, 02 Dec 2016 17:38:47 -0000
 
-02.12.2016 20:06, Grigore Lupescu пишет:
-> Restarting the config from scratch in Coreboot and setting Keep Vesa
-> framebuffer I am able to enter gfxterm in GRUB2.
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+--IaKqp6mGpq6QSWHRHTc6mwBWJrK3wFtpW
+Content-Type: multipart/mixed; boundary="VKfhMfwaBngSScCKWCVDhR40PpJH9x1vc"
+From: Andrei Borzenkov <arvidjaar@gmail.com>
+To: grub-devel@gnu.org
+Message-ID: <e3982756-3887-7d3b-6efb-2c680a0ed52f@gmail.com>
+Subject: Re: consumer of mtime in grub-mkstandalone.c:add_tar_file
+References: <20161202145154.GA8718@aepfle.de>
+In-Reply-To: <20161202145154.GA8718@aepfle.de>
 
-I assume "Keep Vesa framebuffer" is coreboot setting?
+--VKfhMfwaBngSScCKWCVDhR40PpJH9x1vc
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-> So at this point *gfxterm* is selected not *vga_text. *Linux is booting
-> without any issue now. Apparently the vga_text mode was the source of all
-> problems/limitations.
-> 
+02.12.2016 17:51, Olaf Hering =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
+> Who is the consumer of the tar archive generated in util/grub-mkstandal=
+one.c?
 
-We still want to fix it. I appreciate if you could try to determine more
-closely where the problem happens.
+It is stored as memory disk inside grub image and $prefix is set to
+point to it.
 
-> On Fri, Dec 2, 2016 at 3:28 PM, Grigore Lupescu <grigore@arista.com> wrote:
-> 
->> Hello Andrei,
->>
->> I managed to improve the status of the *vga_text* mode. So GRUB2 was
->> restarting when reaching the end of the screen. I traced this to the
->> *screen_read_char* which is issued when the *inc_y* == ROWS (this call
+> Why would that consumer need the current mtime of the added file?
 
-I am sorry, I do not understand it. Normally y should never exceed
-ROWS-1 (this is the last coordinate). And screen_read_char is called in
-a loop where y < ROWS - 1 and so (y + 1) will not exceed ROWS - 1 again.
+Well ... grub itself most likely does not (at least I do not remember
+any place where grub would depend on it). OTOH grub-mkstandalone
+provides for including of arbitrary files into archive and these files
+can be referenced by grub.cfg which also can be added to archive and
+contain arbitrary code (and theoretically also out-of-tree modules).
 
-How is it possible for y to be equal ROWS if you mean that?
+> It breaks what Debian sells as "reproducible builds".
+> I think the call to grub_util_get_mtime in add_tar_file should be remov=
+ed.
+>=20
 
->> would break GRUB2). I didn't go even further with the debug though. I just
->> clear the screen and set grub_curr_pos.y to 0 and by using set pager=1 I
+I think we could set fake mtime for grub own components (we already fake
+it in mkimage - STABLE_EMBEDDING_TIMESTAMP). For any additional file I
+would leave it up to user to set desired mtime in advance.
 
-Could you please attach your patch?
 
->> can browse with enter through all the output page by page. It's not ideal
->> but it was fast and practical.
->>
->> Linux though still doesn't boot. I am currently looking why the vga_text
->> mode is selected over gfxterm which is not even configured properly.
->>
->> Thanks,
->> Grigore
->>
-> 
-> 
-> 
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
-> 
+--VKfhMfwaBngSScCKWCVDhR40PpJH9x1vc--
 
+--IaKqp6mGpq6QSWHRHTc6mwBWJrK3wFtpW
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v2
+
+iEYEARECAAYFAlhBsZ0ACgkQR6LMutpd94xxlwCeKE2Dx5/SaqiJK5wGTblqONxX
+j9YAoK9ln0GWVDm8asQQANI39+tZEe9s
+=3jHk
+-----END PGP SIGNATURE-----
+
+--IaKqp6mGpq6QSWHRHTc6mwBWJrK3wFtpW--
 
