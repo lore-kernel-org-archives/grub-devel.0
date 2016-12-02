@@ -1,46 +1,48 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1cCpTn-0007X3-02
-	for mharc-grub-devel@gnu.org; Fri, 02 Dec 2016 10:10:27 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:43776)
+	id 1cCpTr-0007al-5b
+	for mharc-grub-devel@gnu.org; Fri, 02 Dec 2016 10:10:31 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:43784)
 	by lists.gnu.org with esmtp (Exim 4.71)
 	(envelope-from <stanislav.kholmanskikh@oracle.com>)
-	id 1cCpTk-0007V3-1g
-	for grub-devel@gnu.org; Fri, 02 Dec 2016 10:10:25 -0500
+	id 1cCpTl-0007Vf-6v
+	for grub-devel@gnu.org; Fri, 02 Dec 2016 10:10:29 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
 	(envelope-from <stanislav.kholmanskikh@oracle.com>)
-	id 1cCpTe-0000gW-2s
-	for grub-devel@gnu.org; Fri, 02 Dec 2016 10:10:23 -0500
-Received: from userp1040.oracle.com ([156.151.31.81]:17889)
+	id 1cCpTf-0000gz-1q
+	for grub-devel@gnu.org; Fri, 02 Dec 2016 10:10:25 -0500
+Received: from aserp1040.oracle.com ([141.146.126.69]:19030)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
 	(Exim 4.71) (envelope-from <stanislav.kholmanskikh@oracle.com>)
-	id 1cCpTd-0000fX-QH
+	id 1cCpTe-0000gK-Oa
 	for grub-devel@gnu.org; Fri, 02 Dec 2016 10:10:18 -0500
-Received: from userv0022.oracle.com (userv0022.oracle.com [156.151.31.74])
-	by userp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
-	ESMTP id uB2FADnB004668
+Received: from aserv0022.oracle.com (aserv0022.oracle.com [141.146.126.234])
+	by aserp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
+	ESMTP id uB2FAHCN024445
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK)
-	for <grub-devel@gnu.org>; Fri, 2 Dec 2016 15:10:14 GMT
-Received: from aserv0122.oracle.com (aserv0122.oracle.com [141.146.126.236])
-	by userv0022.oracle.com (8.14.4/8.14.4) with ESMTP id uB2FACJV010412
+	for <grub-devel@gnu.org>; Fri, 2 Dec 2016 15:10:17 GMT
+Received: from userv0121.oracle.com (userv0121.oracle.com [156.151.31.72])
+	by aserv0022.oracle.com (8.14.4/8.14.4) with ESMTP id uB2FAHMv028666
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256
-	verify=OK) for <grub-devel@gnu.org>; Fri, 2 Dec 2016 15:10:13 GMT
+	verify=OK) for <grub-devel@gnu.org>; Fri, 2 Dec 2016 15:10:17 GMT
 Received: from abhmp0018.oracle.com (abhmp0018.oracle.com [141.146.116.24])
-	by aserv0122.oracle.com (8.14.4/8.14.4) with ESMTP id uB2FACSG010212
-	for <grub-devel@gnu.org>; Fri, 2 Dec 2016 15:10:12 GMT
+	by userv0121.oracle.com (8.14.4/8.13.8) with ESMTP id uB2FAGcu005834
+	for <grub-devel@gnu.org>; Fri, 2 Dec 2016 15:10:16 GMT
 Received: from kholmanskikh.ru.oracle.com (/10.162.81.122)
 	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Fri, 02 Dec 2016 07:10:11 -0800
+	with ESMTP ; Fri, 02 Dec 2016 07:10:16 -0800
 From: Stanislav Kholmanskikh <stanislav.kholmanskikh@oracle.com>
 To: grub-devel@gnu.org
 Cc: vasily.isaenko@oracle.com
-Subject: [V2] Implementing the receive buffer for ofnet
-Date: Fri,  2 Dec 2016 18:10:01 +0300
-Message-Id: <1480691405-15118-1-git-send-email-stanislav.kholmanskikh@oracle.com>
+Subject: [PATCH V2 4/4] ofnet: implement the receive buffer
+Date: Fri,  2 Dec 2016 18:10:05 +0300
+Message-Id: <1480691405-15118-5-git-send-email-stanislav.kholmanskikh@oracle.com>
 X-Mailer: git-send-email 1.7.1
-X-Source-IP: userv0022.oracle.com [156.151.31.74]
+In-Reply-To: <1480691405-15118-1-git-send-email-stanislav.kholmanskikh@oracle.com>
+References: <1480691405-15118-1-git-send-email-stanislav.kholmanskikh@oracle.com>
+X-Source-IP: aserv0022.oracle.com [141.146.126.234]
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
 	[fuzzy]
-X-Received-From: 156.151.31.81
+X-Received-From: 141.146.126.69
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -52,41 +54,60 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 02 Dec 2016 15:10:25 -0000
+X-List-Received-Date: Fri, 02 Dec 2016 15:10:29 -0000
 
-Hi!
+get_card_packet() from ofnet.c allocates a netbuff based on the device's MTU:
 
-This is V2 of the series:
+ nb = grub_netbuff_alloc (dev->mtu + 64 + 2);
 
-http://lists.gnu.org/archive/html/grub-devel/2016-04/msg00015.html
+In the case when the MTU is large, and the received packet is
+relatively small, this leads to allocation of significantly more memory,
+than it's required. An example could be transmission of TFTP packets
+with 0x400 blksize via a network card with 0x10000 MTU.
 
-with the final aim of enabling the receive buffer in the ofnet module.
+This patch implements a per-card receive buffer in a way similar to efinet.c,
+and makes get_card_packet() allocate a netbuff of the received data size.
 
-The first version received a number of comments:
+Signed-off-by: Stanislav Kholmanskikh <stanislav.kholmanskikh@oracle.com>
+---
+ grub-core/net/drivers/ieee1275/ofnet.c |   50 ++++++++++++++++++++++---------
+ 1 files changed, 35 insertions(+), 15 deletions(-)
 
-http://lists.gnu.org/archive/html/grub-devel/2016-11/msg00054.html
-http://lists.gnu.org/archive/html/grub-devel/2016-11/msg00057.html
-
-and I tried to address them all in this new version.
-
-Summary of changes:
-
-1. The error check for grub_netbuff_reserve() moved into a separate patch.
-
-2. Previously, ofnet_alloc_netbuf() and ofnet_free_netbuf() were
-in one patch. I decided to split this patch into two:
- - one is for ofnet_alloc_netbuf()
- - the other is for ofnet_free_netbuf() + freeing memory on module onload
-
-This looks logical.
-
-The (IEEE1275..... || args.catch) expressions were made one-line.
-
-3. Added a patch to free the card memory on module unload
-
-4. In the last patch in get_card_packet() I decided to follow my original
-proposal:
-
+diff --git a/grub-core/net/drivers/ieee1275/ofnet.c b/grub-core/net/drivers/ieee1275/ofnet.c
+index 1f8ac9a..471b87b 100644
+--- a/grub-core/net/drivers/ieee1275/ofnet.c
++++ b/grub-core/net/drivers/ieee1275/ofnet.c
+@@ -85,9 +85,18 @@ get_card_packet (struct grub_net_card *dev)
+   grub_uint64_t start_time;
+   struct grub_net_buff *nb;
+ 
+-  nb = grub_netbuff_alloc (dev->mtu + 64 + 2);
++  start_time = grub_get_time_ms ();
++  do
++    rc = grub_ieee1275_read (data->handle, dev->rcvbuf, dev->rcvbufsize, &actual);
++  while ((actual <= 0 || rc < 0) && (grub_get_time_ms () - start_time < 200));
++
++  if (actual <= 0)
++    return NULL;
++
++  nb = grub_netbuff_alloc (actual + 2);
+   if (!nb)
+     return NULL;
++
+   /* Reserve 2 bytes so that 2 + 14/18 bytes of ethernet header is divisible
+      by 4. So that IP header is aligned on 4 bytes. */
+   if (grub_netbuff_reserve (nb, 2))
+@@ -96,17 +105,15 @@ get_card_packet (struct grub_net_card *dev)
+       return NULL;
+     }
+ 
+-  start_time = grub_get_time_ms ();
+-  do
+-    rc = grub_ieee1275_read (data->handle, nb->data, dev->mtu + 64, &actual);
+-  while ((actual <= 0 || rc < 0) && (grub_get_time_ms () - start_time < 200));
+-  if (actual > 0)
++  grub_memcpy (nb->data, dev->rcvbuf, actual);
++
 +  if (grub_netbuff_put (nb, actual))
      {
 -      grub_netbuff_put (nb, actual);
@@ -98,65 +119,59 @@ proposal:
 -  return NULL;
 +
 +  return nb;
-
-This, in my opinion, makes the code flow to be more consistent. Each 'if'
-in this function checks for an error and its code block is the code
-to be executed when the error happens. If everything is fine we reach
-the final statement of the function.
-
-5. As for the perfomance impact of the last patch in the series.
-
-On one LDOM I setup a TFTP server and put an initrd image of 1.1G size
-there.
-
-A different LDOM was used as a host to boot GRUB and ofnet. This LDOM
-had a network interface:
-
-{0} ok cd net0
-{0} ok .properties
-local-mac-address        00 14 4f f8 a9 dd
-max-frame-size           00004000
-address-bits             00000030
-reg                      00000000
-compatible               SUNW,sun4v-network
-device_type              network
-name                     network
-{0} ok
-
-i.e. the MTU is 0x4000.
-
-The two LDOMs were located at one physical host. Both were connected
-to one virtual switch.
-
-The test scenario was:
-1. Boot grub2 in the latter ldom
-2. Execute
- set root=tftp,ip_of_the_former_host
-3. Execute
- linux /vmlinuz
-   Otherwise the 'initrd' command won't work.
-
-4. Measure the time required for command:
- initrd /initrd.img
-   to complete.
-
-This test scenario was executed when the grub2 was compiled with the last
-patch in the series and when it was compiled without the patch. 3 iterations
-for each case.
-
-In both the cases the aveage time to load the 1.1G initrd was ~68 sec.
-
-I could not perform ths test scenario on my bare-metal machines. Their
-network adapters have the MTU of 0x10000 and even booting of core grub2 modules,
-like normal.mod, results in a series of:
-
-error: out of memory.
-error: out of memory.
-error: out of memory.
-
-This is without the receive buffer. With the receive buffer booting goes
-fine and loading of initrd also goes fine.
-
-Thanks.
+ }
+ 
+ static struct grub_net_card_driver ofdriver =
+@@ -498,16 +505,21 @@ search_net_devices (struct grub_ieee1275_devalias *alias)
+   card->default_address = lla;
+ 
+   card->txbufsize = ALIGN_UP (card->mtu, 64) + 256;
++  card->rcvbufsize = ALIGN_UP (card->mtu, 64) + 256;
+ 
+   card->txbuf = ofnet_alloc_netbuf (card->txbufsize);
+   if (!card->txbuf)
++    goto fail_netbuf;
++
++  card->rcvbuf = ofnet_alloc_netbuf (card->rcvbufsize);
++  if (!card->rcvbuf)
+     {
+-      grub_free (ofdata->path);
+-      grub_free (ofdata);
+-      grub_free (card);
+-      grub_print_error ();
+-      return 1;
++      grub_error_push ();
++      ofnet_free_netbuf(card->txbuf, card->txbufsize);
++      grub_error_pop ();
++      goto fail_netbuf;
+     }
++  
+   card->driver = NULL;
+   card->data = ofdata;
+   card->flags = 0;
+@@ -519,6 +531,13 @@ search_net_devices (struct grub_ieee1275_devalias *alias)
+   card->driver = &ofdriver;
+   grub_net_card_register (card);
+   return 0;
++
++fail_netbuf:
++  grub_free (ofdata->path);
++  grub_free (ofdata);
++  grub_free (card);
++  grub_print_error ();
++  return 1;
+ }
+ 
+ static void
+@@ -553,6 +572,7 @@ GRUB_MOD_FINI(ofnet)
+ 	grub_free (ofdata);
+ 
+ 	ofnet_free_netbuf (card->txbuf, card->txbufsize);
++	ofnet_free_netbuf (card->rcvbuf, card->rcvbufsize);
+ 
+ 	grub_free ((void *) card->name);
+ 	grub_free (card);
+-- 
+1.7.1
 
 
