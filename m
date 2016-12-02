@@ -1,66 +1,51 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1cCIdV-000432-Oh
-	for mharc-grub-devel@gnu.org; Wed, 30 Nov 2016 23:06:17 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:57569)
+	id 1cCj8q-0002Rp-NM
+	for mharc-grub-devel@gnu.org; Fri, 02 Dec 2016 03:24:24 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:50395)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1cCIdS-00041D-9B
-	for grub-devel@gnu.org; Wed, 30 Nov 2016 23:06:15 -0500
+	(envelope-from <lenohou@gmail.com>) id 1cCj8k-0002Ri-9O
+	for grub-devel@gnu.org; Fri, 02 Dec 2016 03:24:23 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1cCIdP-00072s-1A
-	for grub-devel@gnu.org; Wed, 30 Nov 2016 23:06:14 -0500
-Received: from mail-lf0-x236.google.com ([2a00:1450:4010:c07::236]:36762)
+	(envelope-from <lenohou@gmail.com>) id 1cCj8i-0001QM-UD
+	for grub-devel@gnu.org; Fri, 02 Dec 2016 03:24:18 -0500
+Received: from mail-io0-x244.google.com ([2607:f8b0:4001:c06::244]:36078)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <arvidjaar@gmail.com>) id 1cCIdO-00072i-P5
-	for grub-devel@gnu.org; Wed, 30 Nov 2016 23:06:10 -0500
-Received: by mail-lf0-x236.google.com with SMTP id t196so162398069lff.3
-	for <grub-devel@gnu.org>; Wed, 30 Nov 2016 20:06:10 -0800 (PST)
+	(Exim 4.71) (envelope-from <lenohou@gmail.com>) id 1cCj8i-0001Pg-Hi
+	for grub-devel@gnu.org; Fri, 02 Dec 2016 03:24:16 -0500
+Received: by mail-io0-x244.google.com with SMTP id s82so6196889ioi.3
+	for <grub-devel@gnu.org>; Fri, 02 Dec 2016 00:24:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=subject:to:references:cc:from:message-id:date:user-agent
-	:mime-version:in-reply-to;
-	bh=Pn0hrsPLuxNe7E8XZjQjzWpTL6kt3lSeXLOHeZxzHUc=;
-	b=sbl+FrIzMpgFIDfeliHSjUjQ2LSXOr4p5bcLpEHYH5Q3whMhpPrw+Hy9beA6GfMzJK
-	xtz+bv0C5KUifCSN6tdlRahF/DmdWodzPFaOOA4RXYSHW50lMewjt7+v1kqjkeA4iphE
-	yJVh3/7LKxY2yhp8mNLDYJL8X80pHnhM2A8SVwrj/N+x6eTkRH6/2TDhihlKUclQpTc6
-	LqgiJ5KdR3DXKeX1TpGThfKhdvsFAJpTdumM4tfBaHsxtm/h+j0mjNN+qzUc6W19FFQJ
-	+TLdyMOECbfaFZ53ZeD1PLlhlWcBlcNFi1ye02aSzEr8K0SMNvS9bTtNawJLO0KLQACp
-	tHKQ==
+	h=mime-version:from:date:message-id:subject:to;
+	bh=G8FOiZqj+MmsFZu3Dso0w340hi3H2RvIxgpJ6iWd8AU=;
+	b=JN3qX3mR8IGFh1DtDzf2k0EWaidzW/XxmD9emc4uDf/3H67cL0dTGeQbmi4D00eUiK
+	7NcP92MvgozITbDm6JGzLvm/fb2lbj3w4p2tRoJZXcYmlJX76/aOujcA6Xpg1IgEnMOZ
+	oAVN4Um1l2DeJRraV5Ti2+rGEKSMn0GBw0LwIgWCq65mbXTtKs6U1mnbEdK+2chRQJ3C
+	NPYyWexN3bBeWHjgFCLD0B1Z7FTt1kGiIhLXro06UNuejPfzCC/J8QFZ5HXDGp37IoxW
+	tAvKeQ8XIFV6Tada175MrB9olNPXt4fBMzw1MyH0ySxIttgnwdImVDrwpT2vetRlIp2z
+	+KhQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20130820;
-	h=x-gm-message-state:subject:to:references:cc:from:message-id:date
-	:user-agent:mime-version:in-reply-to;
-	bh=Pn0hrsPLuxNe7E8XZjQjzWpTL6kt3lSeXLOHeZxzHUc=;
-	b=e+SOTbFIOnusJyolGaDvqovynPmcsIdCjQ2qFazMR2BqFhVkqQIZqhOo2Ac12oboBJ
-	VRVV3hDnqU8YlYljc9Aa81PHpYoHjpbaip0nZycci21ZmFFz+hQTdXO8Vun9wnzz7o/R
-	L4hni5TqGNkM6/db3Mc19XHTQCeXf2Byew6D1xe61V6lF1RP42b01OervfoTSdUkbIuX
-	f8DDkndSFexi7fbLgdwKhQqynDoWVVL615Vuy+T/UlFvfyBcgnMyiFNNeXpTDI23kTCC
-	so+FFrc8TMBtjcrYNtrxaue1o8TsLmJSGtNfpuA7X5dKv/NeTANZRS6Cg/7swiQvfG7m
-	W73Q==
-X-Gm-Message-State: AKaTC03nclq/xNWQ3xt4myrmkof++ZFU+GM+aMsz1KGJ4WDNHAqJBkUCGBO2RF7pS5GGKg==
-X-Received: by 10.25.215.102 with SMTP id o99mr11021880lfg.57.1480565168984;
-	Wed, 30 Nov 2016 20:06:08 -0800 (PST)
-Received: from [192.168.1.44] (ppp109-252-90-110.pppoe.spdop.ru.
-	[109.252.90.110]) by smtp.gmail.com with ESMTPSA id
-	a79sm14927863lfe.48.2016.11.30.20.06.07
-	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Wed, 30 Nov 2016 20:06:08 -0800 (PST)
-Subject: Re: Fails to build with GCC from Debian Sid/unstable: `/usr/bin/ld:
-	-r and -pie may not be used together`
-To: Paul Menzel <paulepanter@users.sourceforge.net>
-References: <1480178885.8833.147.camel@users.sourceforge.net>
-	<b6ca9ac8-eb3b-24a7-c0f8-d212d2334aa2@gmail.com>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
-From: Andrei Borzenkov <arvidjaar@gmail.com>
-Message-ID: <43f4ed0c-fa5e-ac05-a7d1-2724bcd4d3d1@gmail.com>
-Date: Thu, 1 Dec 2016 07:06:06 +0300
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:45.0) Gecko/20100101
-	Thunderbird/45.4.0
+	h=x-gm-message-state:mime-version:from:date:message-id:subject:to;
+	bh=G8FOiZqj+MmsFZu3Dso0w340hi3H2RvIxgpJ6iWd8AU=;
+	b=nB411h0XmNb1ISPc2zKPhBWHbaJIvsPkJxnJDIWvmrwphBnZj5o2gKyHrcg2jltUJO
+	YJzGq6w6Wi4rAe2AN3b7ZpZUGgnmZ09zPBegN3fBygIDo2ZQ8l1DioLatUbW80aHut/v
+	MbPFjyGo7u5rMcTsRzwok/M5hPB3lqZUmJUcek+cDE5xfCPtGQM5/8IJK0RlX18eOqHB
+	Mv++MP5csGXyoGNBJSRuEx+xYiD4mAQe2L6AEh5WdSG/byc+ZrGDjfBDtGPRSGyTeL7l
+	xIsoG7v0k7XTWFz3qzom76euZVJ6RAVMPDLqWl1pIWUx9apR+CQDv7pomFrv1VxhoAX/
+	1xCQ==
+X-Gm-Message-State: AKaTC038pgCyHFnJxv2Qf8ALx2iG/D1cKz59ymVICtiXyXxcHMEuty5gF06n6E/chESOiACBovVSU4oztEHO7A==
+X-Received: by 10.107.156.75 with SMTP id f72mr38807364ioe.9.1480667054346;
+	Fri, 02 Dec 2016 00:24:14 -0800 (PST)
 MIME-Version: 1.0
-In-Reply-To: <b6ca9ac8-eb3b-24a7-c0f8-d212d2334aa2@gmail.com>
-Content-Type: multipart/signed; micalg=pgp-sha1;
-	protocol="application/pgp-signature";
-	boundary="tGktIfHCheMQwGt8LfsIQWiTKJ8KR5lRl"
+Received: by 10.79.151.79 with HTTP; Fri, 2 Dec 2016 00:23:54 -0800 (PST)
+From: Leno Hou <lenohou@gmail.com>
+Date: Fri, 2 Dec 2016 16:23:54 +0800
+Message-ID: <CAGQVrL8O=_gny=618Ri73mjOSpzgd7y-6YFB=FSO+DvsRwO8Vg@mail.gmail.com>
+Subject: Can cross building grub2 on X86 for target ppc64le platform?
+To: grub-devel@gnu.org
+Content-Type: multipart/alternative; boundary=001a11403f10ce18940542a8a9a7
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2a00:1450:4010:c07::236
+X-Received-From: 2607:f8b0:4001:c06::244
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -72,117 +57,126 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 01 Dec 2016 04:06:15 -0000
+X-List-Received-Date: Fri, 02 Dec 2016 08:24:23 -0000
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---tGktIfHCheMQwGt8LfsIQWiTKJ8KR5lRl
-Content-Type: multipart/mixed; boundary="xRGxR3UfjsotVdqFj2cn8qgC0PvFrsBbs"
-From: Andrei Borzenkov <arvidjaar@gmail.com>
-To: Paul Menzel <paulepanter@users.sourceforge.net>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
-Message-ID: <43f4ed0c-fa5e-ac05-a7d1-2724bcd4d3d1@gmail.com>
-Subject: Re: Fails to build with GCC from Debian Sid/unstable: `/usr/bin/ld:
- -r and -pie may not be used together`
-References: <1480178885.8833.147.camel@users.sourceforge.net>
- <b6ca9ac8-eb3b-24a7-c0f8-d212d2334aa2@gmail.com>
-In-Reply-To: <b6ca9ac8-eb3b-24a7-c0f8-d212d2334aa2@gmail.com>
+--001a11403f10ce18940542a8a9a7
+Content-Type: text/plain; charset=UTF-8
 
---xRGxR3UfjsotVdqFj2cn8qgC0PvFrsBbs
-Content-Type: text/plain; charset=utf-8
+Hi all,
+
+I have an ppc64le cross toolchain working on x86 which is
+powerpc64le-linux-gnu-gcc-5.0.
+Can I use this to build grub2 for ppc64le as below ? Thanks for your help !
+
+#grub-2.02_beta2_p20151217/configure --prefix=/usr
+--build=x86_64-pc-linux-gnu --host=powerpc64le-cros-linux-gnu
+--mandir=/usr/share/man --infodir=/usr/share/info --datadir=/usr/share
+--sysconfdir=/etc --localstatedir=/var/lib --disable-dependency-tracking
+--disable-silent-rules
+--docdir=/usr/share/doc/grub-2.02_beta2_p20151217-r10 --disable-werror
+--program-prefix= --libdir=/usr/lib
+--htmldir=/usr/share/doc/grub-2.02_beta2_p20151217-r10/html
+--disable-mm-debug --disable-grub-emu-usb --disable-device-mapper
+--disable-grub-mount --disable-nls --disable-grub-mkfont --disable-libzfs
+--disable-efiemu
+
+
+
+.......
+checking whether mbrtowc handles incomplete characters... (cached) guessing
+yes
+checking whether mbrtowc works as well as mbtowc... (cached) guessing yes
+checking whether wcrtomb return value is correct... guessing yes
+checking whether iswcntrl works... guessing yes
+checking for towlower... yes
+checking for wctype_t... yes
+checking for wctrans_t... yes
+checking whether wctype is declared without a macro... yes
+checking whether iswctype is declared without a macro... yes
+checking whether wctrans is declared without a macro... yes
+checking whether towctrans is declared without a macro... yes
+checking whether wcwidth is declared... (cached) yes
+checking whether wcwidth works reasonably in UTF-8 locales... (cached) yes
+checking for stdint.h... (cached) yes
+checking which extra warnings work...  -Wextra -Wattributes -Wendif-labels
+-Winit-self -Wint-to-pointer-cast -Winvalid-pch
+-Wmissing-field-initializers -Wnonnull -Woverflow -Wvla
+-Wpointer-to-int-cast -Wstrict-aliasing -Wvariadic-macros
+-Wvolatile-register-var -Wpointer-sign -Wmissing-include-dirs
+-Wmissing-prototypes -Wmissing-declarations -Wformat=2
+checking for powerpc64le-cros-linux-gnu-objcopy...
+powerpc64le-cros-linux-gnu-objcopy
+checking for powerpc64le-cros-linux-gnu-strip...
+powerpc64le-cros-linux-gnu-strip
+checking for powerpc64le-cros-linux-gnu-nm... powerpc64le-cros-linux-gnu-nm
+checking for powerpc64le-cros-linux-gnu-ranlib...
+powerpc64le-cros-linux-gnu-ranlib
+checking which extra warnings work...  -Wextra -Wattributes -Wendif-labels
+-Winit-self -Wint-to-pointer-cast -Winvalid-pch
+-Wmissing-field-initializers -Wnonnull -Woverflow -Wvla
+-Wpointer-to-int-cast -Wstrict-aliasing -Wvariadic-macros
+-Wvolatile-register-var -Wpointer-sign -Wmissing-include-dirs
+-Wmissing-prototypes -Wmissing-declarations -Wformat=2
+checking if compiling with clang... no
+checking for options to get big-endian compilation... no
+configure: error: could not force big-endian
+....
+
+*Leno Hou*
+E-mail :  lenohou@gmail.com
+
+--001a11403f10ce18940542a8a9a7
+Content-Type: text/html; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-Ping. Does proposed patch work for you?
+<div dir=3D"ltr"><div>Hi all,</div><div><br></div><div>I have an ppc64le cr=
+oss toolchain working on x86 which is powerpc64le-linux-gnu-gcc-5.0.</div><=
+div>Can I use this to build grub2 for ppc64le as below ? Thanks for your he=
+lp !</div><div><br></div><div>#grub-2.02_beta2_p20151217/configure --prefix=
+=3D/usr --build=3Dx86_64-pc-linux-gnu --host=3Dpowerpc64le-cros-linux-gnu -=
+-mandir=3D/usr/share/man --infodir=3D/usr/share/info --datadir=3D/usr/share=
+ --sysconfdir=3D/etc --localstatedir=3D/var/lib --disable-dependency-tracki=
+ng --disable-silent-rules --docdir=3D/usr/share/doc/grub-2.02_beta2_p201512=
+17-r10 --disable-werror --program-prefix=3D --libdir=3D/usr/lib --htmldir=
+=3D/usr/share/doc/grub-2.02_beta2_p20151217-r10/html --disable-mm-debug --d=
+isable-grub-emu-usb --disable-device-mapper --disable-grub-mount --disable-=
+nls --disable-grub-mkfont --disable-libzfs --disable-efiemu</div><div><br><=
+/div><div><br></div><div><br></div><div>.......</div><div><div>checking whe=
+ther mbrtowc handles incomplete characters... (cached) guessing yes</div><d=
+iv>checking whether mbrtowc works as well as mbtowc... (cached) guessing ye=
+s</div><div>checking whether wcrtomb return value is correct... guessing ye=
+s</div><div>checking whether iswcntrl works... guessing yes</div><div>check=
+ing for towlower... yes</div><div>checking for wctype_t... yes</div><div>ch=
+ecking for wctrans_t... yes</div><div>checking whether wctype is declared w=
+ithout a macro... yes</div><div>checking whether iswctype is declared witho=
+ut a macro... yes</div><div>checking whether wctrans is declared without a =
+macro... yes</div><div>checking whether towctrans is declared without a mac=
+ro... yes</div><div>checking whether wcwidth is declared... (cached) yes</d=
+iv><div>checking whether wcwidth works reasonably in UTF-8 locales... (cach=
+ed) yes</div><div>checking for stdint.h... (cached) yes</div><div>checking =
+which extra warnings work... =C2=A0-Wextra -Wattributes -Wendif-labels -Win=
+it-self -Wint-to-pointer-cast -Winvalid-pch -Wmissing-field-initializers -W=
+nonnull -Woverflow -Wvla -Wpointer-to-int-cast -Wstrict-aliasing -Wvariadic=
+-macros -Wvolatile-register-var -Wpointer-sign -Wmissing-include-dirs -Wmis=
+sing-prototypes -Wmissing-declarations -Wformat=3D2</div><div>checking for =
+powerpc64le-cros-linux-gnu-objcopy... powerpc64le-cros-linux-gnu-objcopy</d=
+iv><div>checking for powerpc64le-cros-linux-gnu-strip... powerpc64le-cros-l=
+inux-gnu-strip</div><div>checking for powerpc64le-cros-linux-gnu-nm... powe=
+rpc64le-cros-linux-gnu-nm</div><div>checking for powerpc64le-cros-linux-gnu=
+-ranlib... powerpc64le-cros-linux-gnu-ranlib</div><div>checking which extra=
+ warnings work... =C2=A0-Wextra -Wattributes -Wendif-labels -Winit-self -Wi=
+nt-to-pointer-cast -Winvalid-pch -Wmissing-field-initializers -Wnonnull -Wo=
+verflow -Wvla -Wpointer-to-int-cast -Wstrict-aliasing -Wvariadic-macros -Wv=
+olatile-register-var -Wpointer-sign -Wmissing-include-dirs -Wmissing-protot=
+ypes -Wmissing-declarations -Wformat=3D2</div><div>checking if compiling wi=
+th clang... no</div><div>checking for options to get big-endian compilation=
+... no</div><div>configure: error: could not force big-endian</div></div><d=
+iv>....</div><br clear=3D"all"><div><div class=3D"gmail_signature"><div dir=
+=3D"ltr"><div><div dir=3D"ltr"><font size=3D"4"><b>Leno Hou</b></font><div>=
+<font size=3D"2">E-mail : =C2=A0<a href=3D"mailto:lenohou@gmail.com" target=
+=3D"_blank">lenohou@gmail.com</a></font></div><div><br></div></div></div></=
+div></div></div>
+</div>
 
-26.11.2016 20:07, Andrei Borzenkov =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
-> 26.11.2016 19:48, Paul Menzel =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
->> Dear GRUB folks,
->>
->>
->> Using Debian Sid/unstable with GCC 6.2, which has PIE enabled by
->> default *in Debian* since some time [1], building GRUB for the platfor=
-m
->> *coreboot* fails.
->>
->> ```
->> $ gcc --version
->> gcc (Debian 6.2.1-5) 6.2.1 20161124
->> [=E2=80=A6]
->> $ ld --version
->> GNU ld (GNU Binutils for Debian) 2.27.51.20161124
->> [=E2=80=A6]
->> $ git log --oneline | head -1
->> 0d23457 efi: Move fdt helper into own file
->> $ ./autogen.sh
->> [=E2=80=A6]
->> $ mkdir build
->> $ cd build
->> $ ../configure --with-platform=3Dcoreboot
->> [=E2=80=A6]
->> $ make -j
->> [=E2=80=A6]
->> gcc -DHAVE_CONFIG_H -I. -I../../grub-core -I..  -Wall -W  -DGRUB_MACHI=
-NE_COREBOOT=3D1 -DGRUB_MACHINE=3DI386_COREBOOT -m32 -nostdinc -isystem /u=
-sr/lib/gcc/i686-linux-gnu/6/include -I../../include -I../include -DGRUB_F=
-ILE=3D\"bus/usb/serial/common.c\" -I. -I../../grub-core -I.. -I../.. -I..=
-/../include -I../include -I../../grub-core/lib/libgcrypt-grub/src/    -D_=
-FILE_OFFSET_BITS=3D64 -Os -Wall -W -Wshadow -Wpointer-arith -Wundef -Wcha=
-r-subscripts -Wcomment -Wdeprecated-declarations -Wdisabled-optimization =
--Wdiv-by-zero -Wfloat-equal -Wformat-extra-args -Wformat-security -Wforma=
-t-y2k -Wimplicit -Wimplicit-function-declaration -Wimplicit-int -Wmain -W=
-missing-braces -Wmissing-format-attribute -Wmultichar -Wparentheses -Wret=
-urn-type -Wsequence-point -Wshadow -Wsign-compare -Wswitch -Wtrigraphs -W=
-unknown-pragmas -Wunused -Wunused-function -Wunused-label -Wunused-parame=
-ter -Wunused-value  -Wunused-variable -Wwrite-strings -Wnested-externs -W=
-strict-prototypes -g -Wredundant-decls -Wmissing-prototypes -Wmissing-dec=
-larations  -Wextra -Wattributes -Wendif-labels -Winit-self -Wint-to-point=
-er-cast -Winvalid-pch -Wmissing-field-initializers -Wnonnull -Woverflow -=
-Wvla -Wpointer-to-int-cast -Wstrict-aliasing -Wvariadic-macros -Wvolatile=
--register-var -Wpointer-sign -Wmissing-include-dirs -Wmissing-prototypes =
--Wmissing-declarations -Wformat=3D2 -march=3Di386 -m32 -mrtd -mregparm=3D=
-3 -falign-jumps=3D1 -falign-loops=3D1 -falign-functions=3D1 -freg-struct-=
-return -mno-mmx -mno-sse -mno-sse2 -mno-sse3 -mno-3dnow -msoft-float -fno=
--dwarf2-cfi-asm -mno-stack-arg-probe -fno-asynchronous-unwind-tables -fno=
--unwind-tables -Qn -fno-PIE -fno-pie -fno-stack-protector -Wtrampolines -=
-Werror   -ffreestanding   -MT bus/usb/serial/usbserial_common_module-comm=
-on.o -MD -MP -MF bus/usb/serial/.deps-core/usbserial_common_module-common=
-=2ETpo -c -o bus/usb/serial/usbserial_common_module-common.o `test -f 'bu=
-s/usb/serial/common.c' || echo '../../grub-core/'`bus/usb/serial/common.c=
-
->> /usr/bin/ld: -r and -pie may not be used together
->> collect2: error: ld returned 1 exit status
->> Makefile:27010: die Regel f=C3=BCr Ziel =E2=80=9Etrig.module=E2=80=9C =
-scheiterte
->> make[3]: *** [trig.module] Fehler 1
->> make[3]: *** Es wird auf noch nicht beendete Prozesse gewartet...
->> [=E2=80=A6]
->> ```
->>
->> Should PIE be disabled explicitly?
->>
->>
->=20
-> Does patch in this message work for you?
->=20
-> http://lists.gnu.org/archive/html/bug-grub/2016-11/msg00011.html
->=20
->=20
-
-
-
---xRGxR3UfjsotVdqFj2cn8qgC0PvFrsBbs--
-
---tGktIfHCheMQwGt8LfsIQWiTKJ8KR5lRl
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v2
-
-iEYEARECAAYFAlg/oa8ACgkQR6LMutpd94xnHQCdH2pfw6DmwMfhlt5TCE884wOS
-Q0wAoKJfjo9/zqJ/+JBJOYGzhicEh6Nq
-=F1EC
------END PGP SIGNATURE-----
-
---tGktIfHCheMQwGt8LfsIQWiTKJ8KR5lRl--
+--001a11403f10ce18940542a8a9a7--
 
