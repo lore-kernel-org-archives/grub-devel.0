@@ -1,87 +1,48 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1cCw4f-0004F1-Bj
-	for mharc-grub-devel@gnu.org; Fri, 02 Dec 2016 17:12:57 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:54878)
+	id 1cD584-0001NM-N9
+	for mharc-grub-devel@gnu.org; Sat, 03 Dec 2016 02:53:04 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:53348)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <s.kelly86@hotmail.com>) id 1cCtRL-0006F2-8U
-	for grub-devel@gnu.org; Fri, 02 Dec 2016 14:24:12 -0500
+	(envelope-from <grigore@arista.com>) id 1cD582-0001Lp-J9
+	for grub-devel@gnu.org; Sat, 03 Dec 2016 02:53:03 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <s.kelly86@hotmail.com>) id 1cCtRI-0002Al-1G
-	for grub-devel@gnu.org; Fri, 02 Dec 2016 14:24:11 -0500
-Received: from snt004-omc3s36.hotmail.com ([65.55.90.175]:52896)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <s.kelly86@hotmail.com>)
-	id 1cCtRH-0002AO-O2
-	for grub-devel@gnu.org; Fri, 02 Dec 2016 14:24:07 -0500
-Received: from NAM02-BL2-obe.outbound.protection.outlook.com ([65.55.90.136])
-	by SNT004-OMC3S36.hotmail.com over TLS secured channel with
-	Microsoft SMTPSVC(7.5.7601.23008); Fri, 2 Dec 2016 11:04:04 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hotmail.com;
-	s=selector1; h=From:Date:Subject:Message-ID:Content-Type:MIME-Version; 
-	bh=pJuOD3SGljkbZQG1PyLRvGN23S+YHxh1grZyxDwdkEU=;
-	b=jXm44nGLtuARqXbp1bk3RQFYPDtavoiwFuoWnJijXoMAelrBRHUI++oiudcUJpzP1t6TpGxKvEIsL/BWEvh6D0gjcCjQdWmx2Oo76xty5RMChuUsAuyKUoEjGZWf15AXrhWfmRvLCdx7Yis1ZKWP8SEnKna96xM4LHFTXYM+46O3S7J8qqgODwv5gYe7h/YaNCgNsztPs7N7iccCtyL2qNzIvWynAKFelLDhNbn6iZxP/6ToKhAMfwv2PEaCXBAFZ0WZELoGlbCp3dw96E9r5q8Ea4MvUY29Curv4Nn+iPIpY4JzNcfcvWAiKIsp1MlTRjekYHqnyCKO0YIDCR2P2g==
-Received: from BL2NAM02FT038.eop-nam02.prod.protection.outlook.com
-	(10.152.76.52) by BL2NAM02HT019.eop-nam02.prod.protection.outlook.com
-	(10.152.76.103) with Microsoft SMTP Server (version=TLS1_2,
-	cipher=TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA384_P384) id 15.1.734.4;
-	Fri, 2 Dec 2016 19:04:03 +0000
-Received: from BLUPR12MB0610.namprd12.prod.outlook.com (10.152.76.57) by
-	BL2NAM02FT038.mail.protection.outlook.com (10.152.77.25) with Microsoft
-	SMTP Server (version=TLS1_2,
-	cipher=TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA384_P384) id
-	15.1.734.4 via Frontend Transport; Fri, 2 Dec 2016 19:04:03 +0000
-Received: from BLUPR12MB0610.namprd12.prod.outlook.com ([10.163.217.16]) by
-	BLUPR12MB0610.namprd12.prod.outlook.com ([10.163.217.16]) with mapi id
-	15.01.0761.012; Fri, 2 Dec 2016 19:04:03 +0000
-From: S Kelly <s.kelly86@hotmail.com>
-To: "grub-devel@gnu.org" <grub-devel@gnu.org>
-Subject: mailing list
-Thread-Topic: mailing list
-Thread-Index: AQHSTM7YSxGoo1ZorU2ahc7InT1Ikg==
-Date: Fri, 2 Dec 2016 19:04:03 +0000
-Message-ID: <BLUPR12MB06101FDBF8BFA9E8C5269974EB8E0@BLUPR12MB0610.namprd12.prod.outlook.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-authentication-results: gnu.org; dkim=none (message not signed)
-	header.d=none; gnu.org; dmarc=none action=none header.from=hotmail.com; 
-x-incomingtopheadermarker: OriginalChecksum:; UpperCasedChecksum:;
-	SizeAsReceived:7012; Count:34
-x-ms-exchange-messagesentrepresentingtype: 1
-x-incomingheadercount: 34
-x-eopattributedmessage: 0
-x-microsoft-exchange-diagnostics: 1; BL2NAM02HT019;
-	5:rjOKw/OCHRZMWh8JW1HSpyjh/ii4583pjs6pXq70cXz7+E38oEWKM1piFEAi8gRIWvsJXotjY8Q/eR9zYHBvM/tSejrVQ+nu0Ywa8U1br8q6Mry0Mrx2DgAxZ0ZzSvRiVeC+uLGnarijRj+CCI9gGQ==;
-	24:OY6XcLyqeY8wFtAVDyucfKjCR1RU8Lc8dM0UrWAXsefuhUumRRqyo8oxzvoTypY+4MxEyVFXpKWOItTRvWRWxlsHcuLWg28hjdgMiT/d5r0=;
-	7:ytxYcEDdSG+eXY7M4bs8BVcP32vaBclHlVTTj6nY/i96xS/7nMUyMflaQOu+/htP3fUj2h0EYQ5WcybvNKiCaF6Dvdx/qnTj2niuWMiBx8kNBafgp0gldRU4MB1ka0kPrtC6/iprjVGVd0QAiO91M7rSwblhPWktrY+CWQC1N1vTBAJJXzL9kf1h/hmcBrxVfmC+u5KGKrQEj3GLwzFEDz62AXCaVgF+6sQUDRrnRN45eHLrS4xpWxqpA+uoJTJGp8TPVVyb9aMh+yTAORcg3vD9Om0GJfFO90mGqlBspOg9xzM/+uiioziBZGXzHFCBHsRulne2wRMD9QApZsyMHZjYI4WiYNHEnDk3g/syV8M=
-x-forefront-antispam-report: EFV:NLI; SFV:NSPM; SFS:(10019020)(98900003);
-	DIR:OUT; SFP:1102; SCL:1; SRVR:BL2NAM02HT019;
-	H:BLUPR12MB0610.namprd12.prod.outlook.com; FPR:; SPF:None;
-	LANG:en; 
-x-ms-office365-filtering-correlation-id: 61194fb2-253b-4c3f-cf32-08d41ae5f96f
-x-microsoft-antispam: UriScan:; BCL:0; PCL:0;
-	RULEID:(22001)(1601124038)(5061506293)(5061507293)(1603103113)(1603101340)(1601125047);
-	SRVR:BL2NAM02HT019; 
-x-exchange-antispam-report-cfa-test: BCL:0; PCL:0; RULEID:(432015012)(82015046);
-	SRVR:BL2NAM02HT019; BCL:0; PCL:0; RULEID:; SRVR:BL2NAM02HT019; 
-x-forefront-prvs: 0144B30E41
-spamdiagnosticoutput: 1:99
-spamdiagnosticmetadata: NSPM
-Content-Type: text/plain; charset="utf-8"
-Content-ID: <FF333AF25C412A47ADADEB73657CA62B@namprd12.prod.outlook.com>
-Content-Transfer-Encoding: base64
+	(envelope-from <grigore@arista.com>) id 1cD581-0003Fz-K6
+	for grub-devel@gnu.org; Sat, 03 Dec 2016 02:53:02 -0500
+Received: from mail-io0-x230.google.com ([2607:f8b0:4001:c06::230]:36409)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+	(Exim 4.71) (envelope-from <grigore@arista.com>) id 1cD581-0003Fb-AD
+	for grub-devel@gnu.org; Sat, 03 Dec 2016 02:53:01 -0500
+Received: by mail-io0-x230.google.com with SMTP id m5so382662681ioe.3
+	for <grub-devel@gnu.org>; Fri, 02 Dec 2016 23:53:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arista.com; s=google;
+	h=mime-version:from:date:message-id:subject:to;
+	bh=xC/M9VFtSjbCmJV66TAPD2YvrNHvO/Zb2rKpz89pt+A=;
+	b=fSPWnwaCb1lpkg9VEenridSvoWQd95rtA15j8Y4s32YqCcNIoJoKS/6dilhRXtoF5l
+	7Mysa3DW/ulB65n2QskFJPbrjm50nsIwSxZSoYkZe6ttqaxEuTRtayxDyFbLjxYyhBYN
+	IPPIZ8+mVuZlGF0OylHF29TWr+huqoGPEzgWc=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20130820;
+	h=x-gm-message-state:mime-version:from:date:message-id:subject:to;
+	bh=xC/M9VFtSjbCmJV66TAPD2YvrNHvO/Zb2rKpz89pt+A=;
+	b=IPP92msfBoOT/sG9Kfvr99HURDfYybUALL7hsS0fZgfoydRX9efqoV8m0eRquIguF8
+	9G5+Ij/EEh/FOFpLDK/48V0I4cK0MFrs+b/v1MLwwU6VZsE9m/BTfrxuf1Qh8HAgyDwx
+	1rdMeo2gu4wqClo1SZsPFb3SwrhzaHeoQH/Mr4vm2Vi6hzrNen7s9bFJASDnjBzCwveI
+	YPoENnLxUWEy1vbWdZyGqjB7Y8QY09FTppLzhCcmbAV963PNBZlLuKIY8NmhWfqYEWa2
+	UVwHgDJv4GNU+YZrlh0i54MPlCEiKqaRgWPuo9CJixcROflJWmpBl5GOMq83MGIQNEg4
+	xGFQ==
+X-Gm-Message-State: AKaTC00bVeAvzNWOqNk1kJPLaFfecp4RkfPtnC4MgguQYOHfEt/0dAowF9cWQf/3bfCLbzPtkgaB2M7kPvYXgQOJ
+X-Received: by 10.107.165.149 with SMTP id o143mr41736270ioe.21.1480751579528; 
+	Fri, 02 Dec 2016 23:52:59 -0800 (PST)
 MIME-Version: 1.0
-X-OriginatorOrg: hotmail.com
-X-MS-Exchange-CrossTenant-originalarrivaltime: 02 Dec 2016 19:04:03.2077 (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Internet
-X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BL2NAM02HT019
-X-OriginalArrivalTime: 02 Dec 2016 19:04:04.0409 (UTC)
-	FILETIME=[D98DD290:01D24CCE]
-X-detected-operating-system: by eggs.gnu.org: Windows 7 or 8 [fuzzy]
-X-Received-From: 65.55.90.175
-X-Mailman-Approved-At: Fri, 02 Dec 2016 17:12:56 -0500
+Received: by 10.79.27.150 with HTTP; Fri, 2 Dec 2016 23:52:59 -0800 (PST)
+From: Grigore Lupescu <grigore@arista.com>
+Date: Sat, 3 Dec 2016 07:52:59 +0000
+Message-ID: <CAC=inJiS4N6pon7H95m9CXzCKGijznAREeAjCxUNpJ63fW6gLg@mail.gmail.com>
+Subject: Re: Boot Linux through GRUB2 on AMD DB-FT3b-LC
+To: grub-devel@gnu.org
+Content-Type: multipart/alternative; boundary=001a1141d474e645770542bc57b3
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 2607:f8b0:4001:c06::230
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -93,7 +54,88 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 02 Dec 2016 19:24:12 -0000
+X-List-Received-Date: Sat, 03 Dec 2016 07:53:03 -0000
 
-SGkuDQpJIGFtIGludGVyZXN0ZWQgaW4gbGVhcm5pbmcgbW9yZSBhYm91dCBHUlVCMi4NCg==
+--001a1141d474e645770542bc57b3
+Content-Type: text/plain; charset=UTF-8
+
+Hello Andrei,
+
+The "Keep VESA framebuffer" is a setting in Coreboot and without it the
+*gfxterm* mode is not properly configured or unusable. As a consequence
+*vga_text* mode is set which causes the restart issue and boot problems
+with Linux.
+
+Also as a consequence of the below error, by setting "set debug=all" GRUB2
+would output a lot of text and become unusable (with the below code) - as
+opposed to other modules where by setting "set pager=1" would make it quite
+usable.
+
+Regarding the restart issue I traced the cause to the function
+call screen_read_char() from ./grub-core/term/i386/pc/vga_text.c. This gets
+called when (grub_curr_pos.y == ROWS - 1) -- my bad on forgetting the -1.
+
+static void
+inc_y (void)
+{
+  grub_curr_pos.x = 0;
+  if (grub_curr_pos.y < ROWS - 1)
+    grub_curr_pos.y++;
+  else
+    {
+#if 0
+      int x, y;
+      for (y = 0; y < ROWS - 1; y++)
+        for (x = 0; x < COLS; x++)
+*          screen_write_char (x, y, screen_read_char (x, y + 1)); //
+restart happens on this call*
+      for (x = 0; x < COLS; x++)
+        screen_write_char (x, ROWS - 1, ' ' | (cur_color << 8));
+#else
+     int x, y;
+      for (y = 0; y < ROWS; y++)
+        for (x = 0; x < COLS; x++)
+          screen_write_char (x, y, ' ');
+        grub_curr_pos.y = 0;
+#endif
+    }
+}
+
+Regards,
+Grigore
+
+--001a1141d474e645770542bc57b3
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr">Hello Andrei,<div><br></div><div>The &quot;Keep VESA frame=
+buffer&quot; is a setting in Coreboot and without it the <b>gfxterm</b>=C2=
+=A0mode is not properly configured or unusable. As a consequence <b>vga_tex=
+t</b> mode is set which causes the restart issue and boot problems with Lin=
+ux.=C2=A0</div><div><br></div><div>Also as a consequence of the below error=
+, by setting &quot;set debug=3Dall&quot; GRUB2 would output a lot of text a=
+nd become unusable (with the below code) - as opposed to other modules wher=
+e by setting &quot;set pager=3D1&quot; would make it quite usable.</div><di=
+v><br></div><div>Regarding the restart issue I traced the cause to the func=
+tion call=C2=A0screen_read_char() from=C2=A0./grub-core/term/i386/pc/vga_te=
+xt.c. This gets called when (grub_curr_pos.y =3D=3D ROWS - 1) -- my bad on =
+forgetting the -1.</div><div><br></div><div><div>static void</div><div>inc_=
+y (void)</div><div>{</div><div>=C2=A0 grub_curr_pos.x =3D 0;</div><div>=C2=
+=A0 if (grub_curr_pos.y &lt; ROWS - 1)</div><div>=C2=A0 =C2=A0 grub_curr_po=
+s.y++;</div><div>=C2=A0 else</div><div>=C2=A0 =C2=A0 {</div><div>#if 0</div=
+><div>=C2=A0 =C2=A0 =C2=A0 int x, y;</div><div>=C2=A0 =C2=A0 =C2=A0 for (y =
+=3D 0; y &lt; ROWS - 1; y++)</div><div>=C2=A0 =C2=A0 =C2=A0 =C2=A0 for (x =
+=3D 0; x &lt; COLS; x++)</div><div><b>=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 sc=
+reen_write_char (x, y, screen_read_char (x, y + 1)); // restart happens on =
+this call</b></div><div>=C2=A0 =C2=A0 =C2=A0 for (x =3D 0; x &lt; COLS; x++=
+)</div><div>=C2=A0 =C2=A0 =C2=A0 =C2=A0 screen_write_char (x, ROWS - 1, &#3=
+9; &#39; | (cur_color &lt;&lt; 8));</div><div>#else</div><div>=C2=A0 =C2=A0=
+ =C2=A0int x, y;</div><div>=C2=A0 =C2=A0 =C2=A0 for (y =3D 0; y &lt; ROWS; =
+y++)</div><div>=C2=A0 =C2=A0 =C2=A0 =C2=A0 for (x =3D 0; x &lt; COLS; x++)<=
+/div><div>=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 screen_write_char (x, y, &#39;=
+ &#39;);</div><div>=C2=A0 =C2=A0 =C2=A0 =C2=A0 grub_curr_pos.y =3D 0;</div>=
+<div>#endif</div><div>=C2=A0 =C2=A0 }</div><div>}</div></div><div><br></div=
+><div>Regards,</div><div>Grigore</div><div><br></div></div>
+
+--001a1141d474e645770542bc57b3--
 
