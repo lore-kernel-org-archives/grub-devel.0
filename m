@@ -1,65 +1,41 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1cFmPZ-0007of-9S
-	for mharc-grub-devel@gnu.org; Sat, 10 Dec 2016 13:30:17 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:32875)
+	id 1cFnzD-0007nB-Ex
+	for mharc-grub-devel@gnu.org; Sat, 10 Dec 2016 15:11:11 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:44947)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1cFmPW-0007mv-Ag
-	for grub-devel@gnu.org; Sat, 10 Dec 2016 13:30:15 -0500
+	(envelope-from <motto@tresys.com>) id 1cFnzB-0007lV-8N
+	for grub-devel@gnu.org; Sat, 10 Dec 2016 15:11:10 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1cFmPT-00056G-67
-	for grub-devel@gnu.org; Sat, 10 Dec 2016 13:30:14 -0500
-Received: from mail-lf0-f66.google.com ([209.85.215.66]:33346)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <arvidjaar@gmail.com>) id 1cFmPS-00055v-Vp
-	for grub-devel@gnu.org; Sat, 10 Dec 2016 13:30:11 -0500
-Received: by mail-lf0-f66.google.com with SMTP id y21so2707044lfa.0
-	for <grub-devel@gnu.org>; Sat, 10 Dec 2016 10:30:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=subject:to:references:cc:from:message-id:date:user-agent
-	:mime-version:in-reply-to:content-transfer-encoding;
-	bh=NVisDXZ7chX7x/RhlfJqPHRCdrmBec8WcG6WePYcBWY=;
-	b=M28hJminFSN+XJR4Ey4U37j5CwwYOAhesuM5tbi7J+5COsUu5f1LLrophGEV0pUlN+
-	m9jSmkMYw/k8wqh7DqkIq5ym6FVLH4S9+7joS637QGcyLY4m4hQk+qrmlALjqjHOMVS9
-	RJt30klQzpAdHoC6AzyX26xofDk9cq9gQ6UDxEbCcu2Zyk7T2kwZDiUJt7bKAZHuLZf3
-	W3Icn4ECHr9doWjeYQvrbr2EgbXOaVLUC44u2tpspa0xvuk1xL+HrLwCULGKF6OZlRXR
-	B3SeKF2bY63UgRGuzgzSej4yL/NPMQ4HPBtSbDF8JgOCCx00rCtf0kVeSSTBVv8boeS2
-	Hh1A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20130820;
-	h=x-gm-message-state:subject:to:references:cc:from:message-id:date
-	:user-agent:mime-version:in-reply-to:content-transfer-encoding;
-	bh=NVisDXZ7chX7x/RhlfJqPHRCdrmBec8WcG6WePYcBWY=;
-	b=HpchkvtZr3gVa5Tq4geCaqOmuwdBDMuTUyjz8XXoOQbrMpmArFfLigd7ICAsiMPAX4
-	3Emq3aKPmeiz+NleWVja62WzNzxMwZrSDBX/S+qaiZVX6FRTVKDt0/Kb8kmpvLH19fWJ
-	wEwkDudtJgXx6nIAvoJm1mfiTRUhz9QwjdlFvwc2SdAOqLCPGbhmtKrE6HBTwZC+AAb5
-	0jpN9HyCWuN6dnTgbFVs+4PNNekaXWCiELUzNK3ZMvZ3/bn3kW5rjSLvPl3oFlVlWbj3
-	2NxZWXVKsDoaFWZ1Z9RyapiNbOgrzHJ169q2whc1sOHaLy/Bd2rzPPoDAVx2rn7i9pDK
-	ku3Q==
-X-Gm-Message-State: AKaTC020aEepsxDNAfO0qkYs2WrgJcQoprlbNRKJQwzR0LTBNehiWIPzeED7j3sxWUE0Og==
-X-Received: by 10.46.7.9 with SMTP id 9mr30726011ljh.75.1481394549522;
-	Sat, 10 Dec 2016 10:29:09 -0800 (PST)
-Received: from [192.168.1.44] (ppp109-252-90-110.pppoe.spdop.ru.
-	[109.252.90.110])
-	by smtp.gmail.com with ESMTPSA id 34sm7458077lja.25.2016.12.10.10.29.08
-	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Sat, 10 Dec 2016 10:29:09 -0800 (PST)
-Subject: Re: [PATCH V2 4/4] ofnet: implement the receive buffer
+	(envelope-from <motto@tresys.com>) id 1cFnz8-0005lC-0x
+	for grub-devel@gnu.org; Sat, 10 Dec 2016 15:11:09 -0500
+Received: from exchange10.columbia.tresys.com ([216.30.191.171]:7174)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <motto@tresys.com>) id 1cFnz7-0005kO-Rw
+	for grub-devel@gnu.org; Sat, 10 Dec 2016 15:11:05 -0500
+Received: from EXCHANGE10.columbia.tresys.com ([fe80::a0e1:774:67c5:8c21]) by
+	Exchange10.columbia.tresys.com ([fe80::a0e1:774:67c5:8c21%10]) with
+	mapi id 14.01.0438.000; Sat, 10 Dec 2016 14:50:46 -0500
+From: Mark Otto <motto@tresys.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: RE: [PATCH V2 4/4] ofnet: implement the receive buffer
+Thread-Topic: [PATCH V2 4/4] ofnet: implement the receive buffer
+Thread-Index: AQHSTK5orT/DraEm+EGO5/Vl8AHxlqEB4QsA///C5hA=
+Date: Sat, 10 Dec 2016 19:50:45 +0000
+Message-ID: <5C7E6F9722418B44A568F75605A22D5005A291C1@Exchange10.columbia.tresys.com>
 References: <1480691405-15118-1-git-send-email-stanislav.kholmanskikh@oracle.com>
 	<1480691405-15118-5-git-send-email-stanislav.kholmanskikh@oracle.com>
-Cc: vasily.isaenko@oracle.com
-From: Andrei Borzenkov <arvidjaar@gmail.com>
-Message-ID: <75eb18bf-ccd0-d3a3-ec3a-28f484e82dbc@gmail.com>
-Date: Sat, 10 Dec 2016 21:29:08 +0300
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:45.0) Gecko/20100101
-	Thunderbird/45.5.1
+	<75eb18bf-ccd0-d3a3-ec3a-28f484e82dbc@gmail.com>
+In-Reply-To: <75eb18bf-ccd0-d3a3-ec3a-28f484e82dbc@gmail.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+x-originating-ip: [192.168.143.138]
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 MIME-Version: 1.0
-In-Reply-To: <1480691405-15118-5-git-send-email-stanislav.kholmanskikh@oracle.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-	[fuzzy]
-X-Received-From: 209.85.215.66
+X-detected-operating-system: by eggs.gnu.org: Windows 7 or 8 [fuzzy]
+X-Received-From: 216.30.191.171
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -71,125 +47,87 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 10 Dec 2016 18:30:15 -0000
+X-List-Received-Date: Sat, 10 Dec 2016 20:11:10 -0000
 
-02.12.2016 18:10, Stanislav Kholmanskikh пишет:
-> get_card_packet() from ofnet.c allocates a netbuff based on the device's MTU:
-> 
->  nb = grub_netbuff_alloc (dev->mtu + 64 + 2);
-> 
-> In the case when the MTU is large, and the received packet is
-> relatively small, this leads to allocation of significantly more memory,
-> than it's required. An example could be transmission of TFTP packets
-> with 0x400 blksize via a network card with 0x10000 MTU.
-> 
-> This patch implements a per-card receive buffer in a way similar to efinet.c,
-> and makes get_card_packet() allocate a netbuff of the received data size.
-> 
-> Signed-off-by: Stanislav Kholmanskikh <stanislav.kholmanskikh@oracle.com>
-> ---
->  grub-core/net/drivers/ieee1275/ofnet.c |   50 ++++++++++++++++++++++---------
->  1 files changed, 35 insertions(+), 15 deletions(-)
-> 
-> diff --git a/grub-core/net/drivers/ieee1275/ofnet.c b/grub-core/net/drivers/ieee1275/ofnet.c
-> index 1f8ac9a..471b87b 100644
-> --- a/grub-core/net/drivers/ieee1275/ofnet.c
-> +++ b/grub-core/net/drivers/ieee1275/ofnet.c
-> @@ -85,9 +85,18 @@ get_card_packet (struct grub_net_card *dev)
->    grub_uint64_t start_time;
->    struct grub_net_buff *nb;
->  
-> -  nb = grub_netbuff_alloc (dev->mtu + 64 + 2);
-> +  start_time = grub_get_time_ms ();
-> +  do
-> +    rc = grub_ieee1275_read (data->handle, dev->rcvbuf, dev->rcvbufsize, &actual);
-> +  while ((actual <= 0 || rc < 0) && (grub_get_time_ms () - start_time < 200));
-> +
-> +  if (actual <= 0)
-> +    return NULL;
-> +
-> +  nb = grub_netbuff_alloc (actual + 2);
->    if (!nb)
->      return NULL;
-> +
->    /* Reserve 2 bytes so that 2 + 14/18 bytes of ethernet header is divisible
->       by 4. So that IP header is aligned on 4 bytes. */
->    if (grub_netbuff_reserve (nb, 2))
-> @@ -96,17 +105,15 @@ get_card_packet (struct grub_net_card *dev)
->        return NULL;
->      }
->  
-> -  start_time = grub_get_time_ms ();
-> -  do
-> -    rc = grub_ieee1275_read (data->handle, nb->data, dev->mtu + 64, &actual);
-> -  while ((actual <= 0 || rc < 0) && (grub_get_time_ms () - start_time < 200));
-> -  if (actual > 0)
-> +  grub_memcpy (nb->data, dev->rcvbuf, actual);
-> +
-> +  if (grub_netbuff_put (nb, actual))
->      {
-> -      grub_netbuff_put (nb, actual);
-> -      return nb;
-> +      grub_netbuff_free (nb);
-> +      return NULL;
->      }
-> -  grub_netbuff_free (nb);
-> -  return NULL;
-> +
-> +  return nb;
->  }
->  
->  static struct grub_net_card_driver ofdriver =
-> @@ -498,16 +505,21 @@ search_net_devices (struct grub_ieee1275_devalias *alias)
->    card->default_address = lla;
->  
->    card->txbufsize = ALIGN_UP (card->mtu, 64) + 256;
-> +  card->rcvbufsize = ALIGN_UP (card->mtu, 64) + 256;
->  
->    card->txbuf = ofnet_alloc_netbuf (card->txbufsize);
->    if (!card->txbuf)
-> +    goto fail_netbuf;
-> +
-> +  card->rcvbuf = ofnet_alloc_netbuf (card->rcvbufsize);
-> +  if (!card->rcvbuf)
->      {
-> -      grub_free (ofdata->path);
-> -      grub_free (ofdata);
-> -      grub_free (card);
-> -      grub_print_error ();
-> -      return 1;
-> +      grub_error_push ();
-> +      ofnet_free_netbuf(card->txbuf, card->txbufsize);
-> +      grub_error_pop ();
-> +      goto fail_netbuf;
->      }
-> +  
->    card->driver = NULL;
->    card->data = ofdata;
->    card->flags = 0;
-> @@ -519,6 +531,13 @@ search_net_devices (struct grub_ieee1275_devalias *alias)
->    card->driver = &ofdriver;
->    grub_net_card_register (card);
->    return 0;
-> +
-> +fail_netbuf:
-> +  grub_free (ofdata->path);
-> +  grub_free (ofdata);
-> +  grub_free (card);
-> +  grub_print_error ();
-> +  return 1;
->  }
->  
->  static void
-> @@ -553,6 +572,7 @@ GRUB_MOD_FINI(ofnet)
->  	grub_free (ofdata);
->  
->  	ofnet_free_netbuf (card->txbuf, card->txbufsize);
-> +	ofnet_free_netbuf (card->rcvbuf, card->rcvbufsize);
->  
->  	grub_free ((void *) card->name);
->  	grub_free (card);
-> 
-
-See comment to 3/4. Otherwise OK from my side.
+VW5kZXJzdG9vZC4NCg0KTWFyayBPdHRvDQpNYW5hZ2luZyBQcmluY2lwYWwsIFNlcnZpY2VzDQpQ
+OiA0MTAuMjkwLjE0MTEgeDE2MQ0KbW90dG9AdHJlc3lzLmNvbSB8IHRyZXN5cy5jb20NCg0KLS0t
+LS1PcmlnaW5hbCBNZXNzYWdlLS0tLS0NCkZyb206IEdydWItZGV2ZWwgW21haWx0bzpncnViLWRl
+dmVsLWJvdW5jZXMrbW90dG89dHJlc3lzLmNvbUBnbnUub3JnXSBPbiBCZWhhbGYgT2YgQW5kcmVp
+IEJvcnplbmtvdg0KU2VudDogU2F0dXJkYXksIERlY2VtYmVyIDEwLCAyMDE2IDE6MjkgUE0NClRv
+OiBUaGUgZGV2ZWxvcG1lbnQgb2YgR05VIEdSVUIgPGdydWItZGV2ZWxAZ251Lm9yZz4NCkNjOiB2
+YXNpbHkuaXNhZW5rb0BvcmFjbGUuY29tDQpTdWJqZWN0OiBSZTogW1BBVENIIFYyIDQvNF0gb2Zu
+ZXQ6IGltcGxlbWVudCB0aGUgcmVjZWl2ZSBidWZmZXINCg0KMDIuMTIuMjAxNiAxODoxMCwgU3Rh
+bmlzbGF2IEtob2xtYW5za2lraCDQv9C40YjQtdGCOg0KPiBnZXRfY2FyZF9wYWNrZXQoKSBmcm9t
+IG9mbmV0LmMgYWxsb2NhdGVzIGEgbmV0YnVmZiBiYXNlZCBvbiB0aGUgZGV2aWNlJ3MgTVRVOg0K
+PiANCj4gIG5iID0gZ3J1Yl9uZXRidWZmX2FsbG9jIChkZXYtPm10dSArIDY0ICsgMik7DQo+IA0K
+PiBJbiB0aGUgY2FzZSB3aGVuIHRoZSBNVFUgaXMgbGFyZ2UsIGFuZCB0aGUgcmVjZWl2ZWQgcGFj
+a2V0IGlzIA0KPiByZWxhdGl2ZWx5IHNtYWxsLCB0aGlzIGxlYWRzIHRvIGFsbG9jYXRpb24gb2Yg
+c2lnbmlmaWNhbnRseSBtb3JlIA0KPiBtZW1vcnksIHRoYW4gaXQncyByZXF1aXJlZC4gQW4gZXhh
+bXBsZSBjb3VsZCBiZSB0cmFuc21pc3Npb24gb2YgVEZUUCANCj4gcGFja2V0cyB3aXRoIDB4NDAw
+IGJsa3NpemUgdmlhIGEgbmV0d29yayBjYXJkIHdpdGggMHgxMDAwMCBNVFUuDQo+IA0KPiBUaGlz
+IHBhdGNoIGltcGxlbWVudHMgYSBwZXItY2FyZCByZWNlaXZlIGJ1ZmZlciBpbiBhIHdheSBzaW1p
+bGFyIHRvIA0KPiBlZmluZXQuYywgYW5kIG1ha2VzIGdldF9jYXJkX3BhY2tldCgpIGFsbG9jYXRl
+IGEgbmV0YnVmZiBvZiB0aGUgcmVjZWl2ZWQgZGF0YSBzaXplLg0KPiANCj4gU2lnbmVkLW9mZi1i
+eTogU3RhbmlzbGF2IEtob2xtYW5za2lraCANCj4gPHN0YW5pc2xhdi5raG9sbWFuc2tpa2hAb3Jh
+Y2xlLmNvbT4NCj4gLS0tDQo+ICBncnViLWNvcmUvbmV0L2RyaXZlcnMvaWVlZTEyNzUvb2ZuZXQu
+YyB8ICAgNTAgKysrKysrKysrKysrKysrKysrKysrKy0tLS0tLS0tLQ0KPiAgMSBmaWxlcyBjaGFu
+Z2VkLCAzNSBpbnNlcnRpb25zKCspLCAxNSBkZWxldGlvbnMoLSkNCj4gDQo+IGRpZmYgLS1naXQg
+YS9ncnViLWNvcmUvbmV0L2RyaXZlcnMvaWVlZTEyNzUvb2ZuZXQuYyANCj4gYi9ncnViLWNvcmUv
+bmV0L2RyaXZlcnMvaWVlZTEyNzUvb2ZuZXQuYw0KPiBpbmRleCAxZjhhYzlhLi40NzFiODdiIDEw
+MDY0NA0KPiAtLS0gYS9ncnViLWNvcmUvbmV0L2RyaXZlcnMvaWVlZTEyNzUvb2ZuZXQuYw0KPiAr
+KysgYi9ncnViLWNvcmUvbmV0L2RyaXZlcnMvaWVlZTEyNzUvb2ZuZXQuYw0KPiBAQCAtODUsOSAr
+ODUsMTggQEAgZ2V0X2NhcmRfcGFja2V0IChzdHJ1Y3QgZ3J1Yl9uZXRfY2FyZCAqZGV2KQ0KPiAg
+ICBncnViX3VpbnQ2NF90IHN0YXJ0X3RpbWU7DQo+ICAgIHN0cnVjdCBncnViX25ldF9idWZmICpu
+YjsNCj4gIA0KPiAtICBuYiA9IGdydWJfbmV0YnVmZl9hbGxvYyAoZGV2LT5tdHUgKyA2NCArIDIp
+Ow0KPiArICBzdGFydF90aW1lID0gZ3J1Yl9nZXRfdGltZV9tcyAoKTsNCj4gKyAgZG8NCj4gKyAg
+ICByYyA9IGdydWJfaWVlZTEyNzVfcmVhZCAoZGF0YS0+aGFuZGxlLCBkZXYtPnJjdmJ1ZiwgDQo+
+ICsgZGV2LT5yY3ZidWZzaXplLCAmYWN0dWFsKTsgIHdoaWxlICgoYWN0dWFsIDw9IDAgfHwgcmMg
+PCAwKSAmJiANCj4gKyAoZ3J1Yl9nZXRfdGltZV9tcyAoKSAtIHN0YXJ0X3RpbWUgPCAyMDApKTsN
+Cj4gKw0KPiArICBpZiAoYWN0dWFsIDw9IDApDQo+ICsgICAgcmV0dXJuIE5VTEw7DQo+ICsNCj4g
+KyAgbmIgPSBncnViX25ldGJ1ZmZfYWxsb2MgKGFjdHVhbCArIDIpOw0KPiAgICBpZiAoIW5iKQ0K
+PiAgICAgIHJldHVybiBOVUxMOw0KPiArDQo+ICAgIC8qIFJlc2VydmUgMiBieXRlcyBzbyB0aGF0
+IDIgKyAxNC8xOCBieXRlcyBvZiBldGhlcm5ldCBoZWFkZXIgaXMgZGl2aXNpYmxlDQo+ICAgICAg
+IGJ5IDQuIFNvIHRoYXQgSVAgaGVhZGVyIGlzIGFsaWduZWQgb24gNCBieXRlcy4gKi8NCj4gICAg
+aWYgKGdydWJfbmV0YnVmZl9yZXNlcnZlIChuYiwgMikpDQo+IEBAIC05NiwxNyArMTA1LDE1IEBA
+IGdldF9jYXJkX3BhY2tldCAoc3RydWN0IGdydWJfbmV0X2NhcmQgKmRldikNCj4gICAgICAgIHJl
+dHVybiBOVUxMOw0KPiAgICAgIH0NCj4gIA0KPiAtICBzdGFydF90aW1lID0gZ3J1Yl9nZXRfdGlt
+ZV9tcyAoKTsNCj4gLSAgZG8NCj4gLSAgICByYyA9IGdydWJfaWVlZTEyNzVfcmVhZCAoZGF0YS0+
+aGFuZGxlLCBuYi0+ZGF0YSwgZGV2LT5tdHUgKyA2NCwgJmFjdHVhbCk7DQo+IC0gIHdoaWxlICgo
+YWN0dWFsIDw9IDAgfHwgcmMgPCAwKSAmJiAoZ3J1Yl9nZXRfdGltZV9tcyAoKSAtIHN0YXJ0X3Rp
+bWUgDQo+IDwgMjAwKSk7DQo+IC0gIGlmIChhY3R1YWwgPiAwKQ0KPiArICBncnViX21lbWNweSAo
+bmItPmRhdGEsIGRldi0+cmN2YnVmLCBhY3R1YWwpOw0KPiArDQo+ICsgIGlmIChncnViX25ldGJ1
+ZmZfcHV0IChuYiwgYWN0dWFsKSkNCj4gICAgICB7DQo+IC0gICAgICBncnViX25ldGJ1ZmZfcHV0
+IChuYiwgYWN0dWFsKTsNCj4gLSAgICAgIHJldHVybiBuYjsNCj4gKyAgICAgIGdydWJfbmV0YnVm
+Zl9mcmVlIChuYik7DQo+ICsgICAgICByZXR1cm4gTlVMTDsNCj4gICAgICB9DQo+IC0gIGdydWJf
+bmV0YnVmZl9mcmVlIChuYik7DQo+IC0gIHJldHVybiBOVUxMOw0KPiArDQo+ICsgIHJldHVybiBu
+YjsNCj4gIH0NCj4gIA0KPiAgc3RhdGljIHN0cnVjdCBncnViX25ldF9jYXJkX2RyaXZlciBvZmRy
+aXZlciA9IEBAIC00OTgsMTYgKzUwNSwyMSBAQCANCj4gc2VhcmNoX25ldF9kZXZpY2VzIChzdHJ1
+Y3QgZ3J1Yl9pZWVlMTI3NV9kZXZhbGlhcyAqYWxpYXMpDQo+ICAgIGNhcmQtPmRlZmF1bHRfYWRk
+cmVzcyA9IGxsYTsNCj4gIA0KPiAgICBjYXJkLT50eGJ1ZnNpemUgPSBBTElHTl9VUCAoY2FyZC0+
+bXR1LCA2NCkgKyAyNTY7DQo+ICsgIGNhcmQtPnJjdmJ1ZnNpemUgPSBBTElHTl9VUCAoY2FyZC0+
+bXR1LCA2NCkgKyAyNTY7DQo+ICANCj4gICAgY2FyZC0+dHhidWYgPSBvZm5ldF9hbGxvY19uZXRi
+dWYgKGNhcmQtPnR4YnVmc2l6ZSk7DQo+ICAgIGlmICghY2FyZC0+dHhidWYpDQo+ICsgICAgZ290
+byBmYWlsX25ldGJ1ZjsNCj4gKw0KPiArICBjYXJkLT5yY3ZidWYgPSBvZm5ldF9hbGxvY19uZXRi
+dWYgKGNhcmQtPnJjdmJ1ZnNpemUpOyAgaWYgDQo+ICsgKCFjYXJkLT5yY3ZidWYpDQo+ICAgICAg
+ew0KPiAtICAgICAgZ3J1Yl9mcmVlIChvZmRhdGEtPnBhdGgpOw0KPiAtICAgICAgZ3J1Yl9mcmVl
+IChvZmRhdGEpOw0KPiAtICAgICAgZ3J1Yl9mcmVlIChjYXJkKTsNCj4gLSAgICAgIGdydWJfcHJp
+bnRfZXJyb3IgKCk7DQo+IC0gICAgICByZXR1cm4gMTsNCj4gKyAgICAgIGdydWJfZXJyb3JfcHVz
+aCAoKTsNCj4gKyAgICAgIG9mbmV0X2ZyZWVfbmV0YnVmKGNhcmQtPnR4YnVmLCBjYXJkLT50eGJ1
+ZnNpemUpOw0KPiArICAgICAgZ3J1Yl9lcnJvcl9wb3AgKCk7DQo+ICsgICAgICBnb3RvIGZhaWxf
+bmV0YnVmOw0KPiAgICAgIH0NCj4gKyAgDQo+ICAgIGNhcmQtPmRyaXZlciA9IE5VTEw7DQo+ICAg
+IGNhcmQtPmRhdGEgPSBvZmRhdGE7DQo+ICAgIGNhcmQtPmZsYWdzID0gMDsNCj4gQEAgLTUxOSw2
+ICs1MzEsMTMgQEAgc2VhcmNoX25ldF9kZXZpY2VzIChzdHJ1Y3QgZ3J1Yl9pZWVlMTI3NV9kZXZh
+bGlhcyAqYWxpYXMpDQo+ICAgIGNhcmQtPmRyaXZlciA9ICZvZmRyaXZlcjsNCj4gICAgZ3J1Yl9u
+ZXRfY2FyZF9yZWdpc3RlciAoY2FyZCk7DQo+ICAgIHJldHVybiAwOw0KPiArDQo+ICtmYWlsX25l
+dGJ1ZjoNCj4gKyAgZ3J1Yl9mcmVlIChvZmRhdGEtPnBhdGgpOw0KPiArICBncnViX2ZyZWUgKG9m
+ZGF0YSk7DQo+ICsgIGdydWJfZnJlZSAoY2FyZCk7DQo+ICsgIGdydWJfcHJpbnRfZXJyb3IgKCk7
+DQo+ICsgIHJldHVybiAxOw0KPiAgfQ0KPiAgDQo+ICBzdGF0aWMgdm9pZA0KPiBAQCAtNTUzLDYg
+KzU3Miw3IEBAIEdSVUJfTU9EX0ZJTkkob2ZuZXQpDQo+ICAJZ3J1Yl9mcmVlIChvZmRhdGEpOw0K
+PiAgDQo+ICAJb2ZuZXRfZnJlZV9uZXRidWYgKGNhcmQtPnR4YnVmLCBjYXJkLT50eGJ1ZnNpemUp
+Ow0KPiArCW9mbmV0X2ZyZWVfbmV0YnVmIChjYXJkLT5yY3ZidWYsIGNhcmQtPnJjdmJ1ZnNpemUp
+Ow0KPiAgDQo+ICAJZ3J1Yl9mcmVlICgodm9pZCAqKSBjYXJkLT5uYW1lKTsNCj4gIAlncnViX2Zy
+ZWUgKGNhcmQpOw0KPiANCg0KU2VlIGNvbW1lbnQgdG8gMy80LiBPdGhlcndpc2UgT0sgZnJvbSBt
+eSBzaWRlLg0KDQpfX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
+Xw0KR3J1Yi1kZXZlbCBtYWlsaW5nIGxpc3QNCkdydWItZGV2ZWxAZ251Lm9yZw0KaHR0cHM6Ly9s
+aXN0cy5nbnUub3JnL21haWxtYW4vbGlzdGluZm8vZ3J1Yi1kZXZlbA0K
 
