@@ -1,41 +1,59 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1cFnzD-0007nB-Ex
-	for mharc-grub-devel@gnu.org; Sat, 10 Dec 2016 15:11:11 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:44947)
+	id 1cG5UN-0002j3-2m
+	for mharc-grub-devel@gnu.org; Sun, 11 Dec 2016 09:52:31 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:50957)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <motto@tresys.com>) id 1cFnzB-0007lV-8N
-	for grub-devel@gnu.org; Sat, 10 Dec 2016 15:11:10 -0500
+	(envelope-from <ignat@cloudflare.com>) id 1cG5UK-0002is-42
+	for grub-devel@gnu.org; Sun, 11 Dec 2016 09:52:29 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <motto@tresys.com>) id 1cFnz8-0005lC-0x
-	for grub-devel@gnu.org; Sat, 10 Dec 2016 15:11:09 -0500
-Received: from exchange10.columbia.tresys.com ([216.30.191.171]:7174)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <motto@tresys.com>) id 1cFnz7-0005kO-Rw
-	for grub-devel@gnu.org; Sat, 10 Dec 2016 15:11:05 -0500
-Received: from EXCHANGE10.columbia.tresys.com ([fe80::a0e1:774:67c5:8c21]) by
-	Exchange10.columbia.tresys.com ([fe80::a0e1:774:67c5:8c21%10]) with
-	mapi id 14.01.0438.000; Sat, 10 Dec 2016 14:50:46 -0500
-From: Mark Otto <motto@tresys.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: RE: [PATCH V2 4/4] ofnet: implement the receive buffer
-Thread-Topic: [PATCH V2 4/4] ofnet: implement the receive buffer
-Thread-Index: AQHSTK5orT/DraEm+EGO5/Vl8AHxlqEB4QsA///C5hA=
-Date: Sat, 10 Dec 2016 19:50:45 +0000
-Message-ID: <5C7E6F9722418B44A568F75605A22D5005A291C1@Exchange10.columbia.tresys.com>
-References: <1480691405-15118-1-git-send-email-stanislav.kholmanskikh@oracle.com>
-	<1480691405-15118-5-git-send-email-stanislav.kholmanskikh@oracle.com>
-	<75eb18bf-ccd0-d3a3-ec3a-28f484e82dbc@gmail.com>
-In-Reply-To: <75eb18bf-ccd0-d3a3-ec3a-28f484e82dbc@gmail.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-x-originating-ip: [192.168.143.138]
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+	(envelope-from <ignat@cloudflare.com>) id 1cG5UG-0001Rk-0c
+	for grub-devel@gnu.org; Sun, 11 Dec 2016 09:52:28 -0500
+Received: from mail-qk0-f172.google.com ([209.85.220.172]:36843)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+	(Exim 4.71) (envelope-from <ignat@cloudflare.com>)
+	id 1cG5UF-0001Q1-Q4
+	for grub-devel@gnu.org; Sun, 11 Dec 2016 09:52:23 -0500
+Received: by mail-qk0-f172.google.com with SMTP id n21so61345852qka.3
+	for <grub-devel@gnu.org>; Sun, 11 Dec 2016 06:52:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=cloudflare.com; s=google;
+	h=mime-version:in-reply-to:references:from:date:message-id:subject:to
+	:cc:content-transfer-encoding;
+	bh=EmsnUAfbCkX7oTk0Dnk5PYbzIQzlR5tX6fkvT0FlxnM=;
+	b=Lg46JIBtdC1UWHyvXu4NbNlFDVNzZ77rQyIi2nE52NYzRvin9Xzig0sHqwEI1sZoFg
+	nZSezf+9rcS1aEvdEG6IaWBugDQYdaZHGLoGggRC9d25mzLuGEDQeLwjq41ZFVp2C/pY
+	Ma4EKSapepCMXG7mdS27C218G52EMIjcLibwg=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20130820;
+	h=x-gm-message-state:mime-version:in-reply-to:references:from:date
+	:message-id:subject:to:cc:content-transfer-encoding;
+	bh=EmsnUAfbCkX7oTk0Dnk5PYbzIQzlR5tX6fkvT0FlxnM=;
+	b=FG5oxzFrd39gb5BJ7tqVK/50KHfn2grjFiH7IJxAV8bWJl/87LmOZ2e11S4Bj2rymA
+	hqwL4QuDmj2XwBsklfeyS1OgxMHns6UmguMBAXtrWt7ySQJOc2sDIKhHcQ+vlW8w7dgj
+	eT0rAVWzUOq6JFb6wommGFbevnLnxOyk29VdoqbpOOp4uFMtQPw40XFrg3p367KCZt/o
+	EaRdn8lyu8pJV04RQwmecOHvY9IQAbthfrIDUcbMBz0PnZQBGWKL6or757nhc3qXAPL1
+	LM56SUwj7l4UupstAZMIrlfiRpXKELaYpm/4gvvZSVRkkNIW7VE0g1ozpZ9Q6UaeA2Eb
+	B39Q==
+X-Gm-Message-State: AKaTC00Dua4VXh7yXyVnPj9FW3+1Fwvi3VMMqBDtgH+m48pfw34zhBvw98Sz315u4Zy+GYmNtUEX8zoMJqoYYP9F
+X-Received: by 10.55.143.195 with SMTP id r186mr85110877qkd.152.1481467861195; 
+	Sun, 11 Dec 2016 06:51:01 -0800 (PST)
 MIME-Version: 1.0
-X-detected-operating-system: by eggs.gnu.org: Windows 7 or 8 [fuzzy]
-X-Received-From: 216.30.191.171
+Received: by 10.237.37.242 with HTTP; Sun, 11 Dec 2016 06:51:00 -0800 (PST)
+In-Reply-To: <e4b03c7f-2f8b-910c-54ac-949b4b759a88@gmail.com>
+References: <1480697919-23371-1-git-send-email-ignat@cloudflare.com>
+	<e4b03c7f-2f8b-910c-54ac-949b4b759a88@gmail.com>
+From: Ignat Korchagin <ignat@cloudflare.com>
+Date: Sun, 11 Dec 2016 14:51:00 +0000
+Message-ID: <CALrw=nH=ajqpqmBW31Zh53WMkHpOPc3K-nBcr_thE8h=v_fHOA@mail.gmail.com>
+Subject: Re: [PATCH v2] verify: search keyid in hashed signature subpackets
+To: Andrei Borzenkov <arvidjaar@gmail.com>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>,
+	Daniel Kiper <dkiper@net-space.pl>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+	[fuzzy]
+X-Received-From: 209.85.220.172
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -47,87 +65,279 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 10 Dec 2016 20:11:10 -0000
+X-List-Received-Date: Sun, 11 Dec 2016 14:52:29 -0000
 
-VW5kZXJzdG9vZC4NCg0KTWFyayBPdHRvDQpNYW5hZ2luZyBQcmluY2lwYWwsIFNlcnZpY2VzDQpQ
-OiA0MTAuMjkwLjE0MTEgeDE2MQ0KbW90dG9AdHJlc3lzLmNvbSB8IHRyZXN5cy5jb20NCg0KLS0t
-LS1PcmlnaW5hbCBNZXNzYWdlLS0tLS0NCkZyb206IEdydWItZGV2ZWwgW21haWx0bzpncnViLWRl
-dmVsLWJvdW5jZXMrbW90dG89dHJlc3lzLmNvbUBnbnUub3JnXSBPbiBCZWhhbGYgT2YgQW5kcmVp
-IEJvcnplbmtvdg0KU2VudDogU2F0dXJkYXksIERlY2VtYmVyIDEwLCAyMDE2IDE6MjkgUE0NClRv
-OiBUaGUgZGV2ZWxvcG1lbnQgb2YgR05VIEdSVUIgPGdydWItZGV2ZWxAZ251Lm9yZz4NCkNjOiB2
-YXNpbHkuaXNhZW5rb0BvcmFjbGUuY29tDQpTdWJqZWN0OiBSZTogW1BBVENIIFYyIDQvNF0gb2Zu
-ZXQ6IGltcGxlbWVudCB0aGUgcmVjZWl2ZSBidWZmZXINCg0KMDIuMTIuMjAxNiAxODoxMCwgU3Rh
-bmlzbGF2IEtob2xtYW5za2lraCDQv9C40YjQtdGCOg0KPiBnZXRfY2FyZF9wYWNrZXQoKSBmcm9t
-IG9mbmV0LmMgYWxsb2NhdGVzIGEgbmV0YnVmZiBiYXNlZCBvbiB0aGUgZGV2aWNlJ3MgTVRVOg0K
-PiANCj4gIG5iID0gZ3J1Yl9uZXRidWZmX2FsbG9jIChkZXYtPm10dSArIDY0ICsgMik7DQo+IA0K
-PiBJbiB0aGUgY2FzZSB3aGVuIHRoZSBNVFUgaXMgbGFyZ2UsIGFuZCB0aGUgcmVjZWl2ZWQgcGFj
-a2V0IGlzIA0KPiByZWxhdGl2ZWx5IHNtYWxsLCB0aGlzIGxlYWRzIHRvIGFsbG9jYXRpb24gb2Yg
-c2lnbmlmaWNhbnRseSBtb3JlIA0KPiBtZW1vcnksIHRoYW4gaXQncyByZXF1aXJlZC4gQW4gZXhh
-bXBsZSBjb3VsZCBiZSB0cmFuc21pc3Npb24gb2YgVEZUUCANCj4gcGFja2V0cyB3aXRoIDB4NDAw
-IGJsa3NpemUgdmlhIGEgbmV0d29yayBjYXJkIHdpdGggMHgxMDAwMCBNVFUuDQo+IA0KPiBUaGlz
-IHBhdGNoIGltcGxlbWVudHMgYSBwZXItY2FyZCByZWNlaXZlIGJ1ZmZlciBpbiBhIHdheSBzaW1p
-bGFyIHRvIA0KPiBlZmluZXQuYywgYW5kIG1ha2VzIGdldF9jYXJkX3BhY2tldCgpIGFsbG9jYXRl
-IGEgbmV0YnVmZiBvZiB0aGUgcmVjZWl2ZWQgZGF0YSBzaXplLg0KPiANCj4gU2lnbmVkLW9mZi1i
-eTogU3RhbmlzbGF2IEtob2xtYW5za2lraCANCj4gPHN0YW5pc2xhdi5raG9sbWFuc2tpa2hAb3Jh
-Y2xlLmNvbT4NCj4gLS0tDQo+ICBncnViLWNvcmUvbmV0L2RyaXZlcnMvaWVlZTEyNzUvb2ZuZXQu
-YyB8ICAgNTAgKysrKysrKysrKysrKysrKysrKysrKy0tLS0tLS0tLQ0KPiAgMSBmaWxlcyBjaGFu
-Z2VkLCAzNSBpbnNlcnRpb25zKCspLCAxNSBkZWxldGlvbnMoLSkNCj4gDQo+IGRpZmYgLS1naXQg
-YS9ncnViLWNvcmUvbmV0L2RyaXZlcnMvaWVlZTEyNzUvb2ZuZXQuYyANCj4gYi9ncnViLWNvcmUv
-bmV0L2RyaXZlcnMvaWVlZTEyNzUvb2ZuZXQuYw0KPiBpbmRleCAxZjhhYzlhLi40NzFiODdiIDEw
-MDY0NA0KPiAtLS0gYS9ncnViLWNvcmUvbmV0L2RyaXZlcnMvaWVlZTEyNzUvb2ZuZXQuYw0KPiAr
-KysgYi9ncnViLWNvcmUvbmV0L2RyaXZlcnMvaWVlZTEyNzUvb2ZuZXQuYw0KPiBAQCAtODUsOSAr
-ODUsMTggQEAgZ2V0X2NhcmRfcGFja2V0IChzdHJ1Y3QgZ3J1Yl9uZXRfY2FyZCAqZGV2KQ0KPiAg
-ICBncnViX3VpbnQ2NF90IHN0YXJ0X3RpbWU7DQo+ICAgIHN0cnVjdCBncnViX25ldF9idWZmICpu
-YjsNCj4gIA0KPiAtICBuYiA9IGdydWJfbmV0YnVmZl9hbGxvYyAoZGV2LT5tdHUgKyA2NCArIDIp
-Ow0KPiArICBzdGFydF90aW1lID0gZ3J1Yl9nZXRfdGltZV9tcyAoKTsNCj4gKyAgZG8NCj4gKyAg
-ICByYyA9IGdydWJfaWVlZTEyNzVfcmVhZCAoZGF0YS0+aGFuZGxlLCBkZXYtPnJjdmJ1ZiwgDQo+
-ICsgZGV2LT5yY3ZidWZzaXplLCAmYWN0dWFsKTsgIHdoaWxlICgoYWN0dWFsIDw9IDAgfHwgcmMg
-PCAwKSAmJiANCj4gKyAoZ3J1Yl9nZXRfdGltZV9tcyAoKSAtIHN0YXJ0X3RpbWUgPCAyMDApKTsN
-Cj4gKw0KPiArICBpZiAoYWN0dWFsIDw9IDApDQo+ICsgICAgcmV0dXJuIE5VTEw7DQo+ICsNCj4g
-KyAgbmIgPSBncnViX25ldGJ1ZmZfYWxsb2MgKGFjdHVhbCArIDIpOw0KPiAgICBpZiAoIW5iKQ0K
-PiAgICAgIHJldHVybiBOVUxMOw0KPiArDQo+ICAgIC8qIFJlc2VydmUgMiBieXRlcyBzbyB0aGF0
-IDIgKyAxNC8xOCBieXRlcyBvZiBldGhlcm5ldCBoZWFkZXIgaXMgZGl2aXNpYmxlDQo+ICAgICAg
-IGJ5IDQuIFNvIHRoYXQgSVAgaGVhZGVyIGlzIGFsaWduZWQgb24gNCBieXRlcy4gKi8NCj4gICAg
-aWYgKGdydWJfbmV0YnVmZl9yZXNlcnZlIChuYiwgMikpDQo+IEBAIC05NiwxNyArMTA1LDE1IEBA
-IGdldF9jYXJkX3BhY2tldCAoc3RydWN0IGdydWJfbmV0X2NhcmQgKmRldikNCj4gICAgICAgIHJl
-dHVybiBOVUxMOw0KPiAgICAgIH0NCj4gIA0KPiAtICBzdGFydF90aW1lID0gZ3J1Yl9nZXRfdGlt
-ZV9tcyAoKTsNCj4gLSAgZG8NCj4gLSAgICByYyA9IGdydWJfaWVlZTEyNzVfcmVhZCAoZGF0YS0+
-aGFuZGxlLCBuYi0+ZGF0YSwgZGV2LT5tdHUgKyA2NCwgJmFjdHVhbCk7DQo+IC0gIHdoaWxlICgo
-YWN0dWFsIDw9IDAgfHwgcmMgPCAwKSAmJiAoZ3J1Yl9nZXRfdGltZV9tcyAoKSAtIHN0YXJ0X3Rp
-bWUgDQo+IDwgMjAwKSk7DQo+IC0gIGlmIChhY3R1YWwgPiAwKQ0KPiArICBncnViX21lbWNweSAo
-bmItPmRhdGEsIGRldi0+cmN2YnVmLCBhY3R1YWwpOw0KPiArDQo+ICsgIGlmIChncnViX25ldGJ1
-ZmZfcHV0IChuYiwgYWN0dWFsKSkNCj4gICAgICB7DQo+IC0gICAgICBncnViX25ldGJ1ZmZfcHV0
-IChuYiwgYWN0dWFsKTsNCj4gLSAgICAgIHJldHVybiBuYjsNCj4gKyAgICAgIGdydWJfbmV0YnVm
-Zl9mcmVlIChuYik7DQo+ICsgICAgICByZXR1cm4gTlVMTDsNCj4gICAgICB9DQo+IC0gIGdydWJf
-bmV0YnVmZl9mcmVlIChuYik7DQo+IC0gIHJldHVybiBOVUxMOw0KPiArDQo+ICsgIHJldHVybiBu
-YjsNCj4gIH0NCj4gIA0KPiAgc3RhdGljIHN0cnVjdCBncnViX25ldF9jYXJkX2RyaXZlciBvZmRy
-aXZlciA9IEBAIC00OTgsMTYgKzUwNSwyMSBAQCANCj4gc2VhcmNoX25ldF9kZXZpY2VzIChzdHJ1
-Y3QgZ3J1Yl9pZWVlMTI3NV9kZXZhbGlhcyAqYWxpYXMpDQo+ICAgIGNhcmQtPmRlZmF1bHRfYWRk
-cmVzcyA9IGxsYTsNCj4gIA0KPiAgICBjYXJkLT50eGJ1ZnNpemUgPSBBTElHTl9VUCAoY2FyZC0+
-bXR1LCA2NCkgKyAyNTY7DQo+ICsgIGNhcmQtPnJjdmJ1ZnNpemUgPSBBTElHTl9VUCAoY2FyZC0+
-bXR1LCA2NCkgKyAyNTY7DQo+ICANCj4gICAgY2FyZC0+dHhidWYgPSBvZm5ldF9hbGxvY19uZXRi
-dWYgKGNhcmQtPnR4YnVmc2l6ZSk7DQo+ICAgIGlmICghY2FyZC0+dHhidWYpDQo+ICsgICAgZ290
-byBmYWlsX25ldGJ1ZjsNCj4gKw0KPiArICBjYXJkLT5yY3ZidWYgPSBvZm5ldF9hbGxvY19uZXRi
-dWYgKGNhcmQtPnJjdmJ1ZnNpemUpOyAgaWYgDQo+ICsgKCFjYXJkLT5yY3ZidWYpDQo+ICAgICAg
-ew0KPiAtICAgICAgZ3J1Yl9mcmVlIChvZmRhdGEtPnBhdGgpOw0KPiAtICAgICAgZ3J1Yl9mcmVl
-IChvZmRhdGEpOw0KPiAtICAgICAgZ3J1Yl9mcmVlIChjYXJkKTsNCj4gLSAgICAgIGdydWJfcHJp
-bnRfZXJyb3IgKCk7DQo+IC0gICAgICByZXR1cm4gMTsNCj4gKyAgICAgIGdydWJfZXJyb3JfcHVz
-aCAoKTsNCj4gKyAgICAgIG9mbmV0X2ZyZWVfbmV0YnVmKGNhcmQtPnR4YnVmLCBjYXJkLT50eGJ1
-ZnNpemUpOw0KPiArICAgICAgZ3J1Yl9lcnJvcl9wb3AgKCk7DQo+ICsgICAgICBnb3RvIGZhaWxf
-bmV0YnVmOw0KPiAgICAgIH0NCj4gKyAgDQo+ICAgIGNhcmQtPmRyaXZlciA9IE5VTEw7DQo+ICAg
-IGNhcmQtPmRhdGEgPSBvZmRhdGE7DQo+ICAgIGNhcmQtPmZsYWdzID0gMDsNCj4gQEAgLTUxOSw2
-ICs1MzEsMTMgQEAgc2VhcmNoX25ldF9kZXZpY2VzIChzdHJ1Y3QgZ3J1Yl9pZWVlMTI3NV9kZXZh
-bGlhcyAqYWxpYXMpDQo+ICAgIGNhcmQtPmRyaXZlciA9ICZvZmRyaXZlcjsNCj4gICAgZ3J1Yl9u
-ZXRfY2FyZF9yZWdpc3RlciAoY2FyZCk7DQo+ICAgIHJldHVybiAwOw0KPiArDQo+ICtmYWlsX25l
-dGJ1ZjoNCj4gKyAgZ3J1Yl9mcmVlIChvZmRhdGEtPnBhdGgpOw0KPiArICBncnViX2ZyZWUgKG9m
-ZGF0YSk7DQo+ICsgIGdydWJfZnJlZSAoY2FyZCk7DQo+ICsgIGdydWJfcHJpbnRfZXJyb3IgKCk7
-DQo+ICsgIHJldHVybiAxOw0KPiAgfQ0KPiAgDQo+ICBzdGF0aWMgdm9pZA0KPiBAQCAtNTUzLDYg
-KzU3Miw3IEBAIEdSVUJfTU9EX0ZJTkkob2ZuZXQpDQo+ICAJZ3J1Yl9mcmVlIChvZmRhdGEpOw0K
-PiAgDQo+ICAJb2ZuZXRfZnJlZV9uZXRidWYgKGNhcmQtPnR4YnVmLCBjYXJkLT50eGJ1ZnNpemUp
-Ow0KPiArCW9mbmV0X2ZyZWVfbmV0YnVmIChjYXJkLT5yY3ZidWYsIGNhcmQtPnJjdmJ1ZnNpemUp
-Ow0KPiAgDQo+ICAJZ3J1Yl9mcmVlICgodm9pZCAqKSBjYXJkLT5uYW1lKTsNCj4gIAlncnViX2Zy
-ZWUgKGNhcmQpOw0KPiANCg0KU2VlIGNvbW1lbnQgdG8gMy80LiBPdGhlcndpc2UgT0sgZnJvbSBt
-eSBzaWRlLg0KDQpfX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
-Xw0KR3J1Yi1kZXZlbCBtYWlsaW5nIGxpc3QNCkdydWItZGV2ZWxAZ251Lm9yZw0KaHR0cHM6Ly9s
-aXN0cy5nbnUub3JnL21haWxtYW4vbGlzdGluZm8vZ3J1Yi1kZXZlbA0K
+General thoughts:
+Just a reminder: this patch tries to fix a BUG in code, which was
+present from the introduction of this functionality and acknowledged
+for more than 9 month now. The goal of this patch is to fix it without
+introducing too much change. We are spending too much time "improving"
+things and forgetting that basic functionality is broken.
+
+Probably, most of us have experience working in software companies and
+the basic flow of any software development is:
+  - fix bugs
+  - improve
+  - goto step 1;
+So fixing bugs and improvements should be in separate steps. I do not
+think it is an excuse not to fix bugs for 9 month in the hope of
+improving code readability along the way. That should be a separate
+task. Unfortunately, I do not have time to continuously rebase the PR
+for each 1 month delay - GRUB is not my primary and even second
+responsibility at work. I'm just trying to be nice and contribute back
+what I found broken. But I'm just a regular user and I have to cut
+this time from my family to do this.
+
+Actually, IMHO, this whole file needs to be redone, so comments
+regarding "this or that unclear" applies to everything there. As I
+said multiple times, I almost did not introduce new code, but just
+refactored the existing one fix the issue. I'm not aware of any
+decisions made prior to this patch.
+
+Many times in this mailing list there were requests to be considerate
+that GRUB maintainers are very busy and cannot always act/respond
+quickly. But, guess what: this goes the other way around - GRUB
+contributors can be busy as well. If you make me rebase the patch each
+month with new not very relevant comments I will give up essentially.
+If you think the code needs improvements, you are free to ask me for a
+follow-up with general directions/requirements for what you think is
+wrong. But, please, make a little effort to fix the work already done.
+The patch is not that big, but to prepare it I had to spend time to
+read and understand the whole PGP RFC (and their data formats and
+encodings are not that simple I would say). And after 9 month I do not
+even remember the specifics.
+
+General thoughts on improving GRUB development:
+  - let's be tolerant to each other
+  - for God's sake, let's move to a modern code hosting with
+convenient modern workflows (PRs, reviews etc). Yes, previously you
+said that you want to be able to review patches on the phone, but I do
+not imagine you guys having not being able to do this with a
+reasonable smartphone. Because fighting with git send-mail and
+subverting my email 2-factor auth just to send a patch makes me (and
+probably many others) very sad (and insecure BTW)
+  - there should be no comments, like (taken from real-life) "I do not
+think this is a right name for this function". The right form would be
+"I do not think this is a right name for this function, how about <PUT
+YOUR PROPOSAL HERE>". We are not mind-readers and do not have full
+visibility into GRUB project.
+  - ...
+
+Sorry for the noise, but this is something which came up working on this...
+Specific patch comments below.
+
+On Sat, Dec 10, 2016 at 5:59 PM, Andrei Borzenkov <arvidjaar@gmail.com> wro=
+te:
+> 02.12.2016 19:58, Ignat Korchagin =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
+>> According to RFC 4880 5.2.3 only "Signature Creation Time" subpacket
+>> "MUST" be present in the hashed area. All other subpacket types may be p=
+resent
+>> either in hashed or unhashed areas. Currently GRUB assumes, that the "Is=
+suer"
+>> subpacket is in unhashed area (by default put there by gpg tool), but ot=
+her
+>> PGP implementations (like https://godoc.org/golang.org/x/crypto/openpgp)
+>> may put it in the hashed area.
+>> ---
+>>  grub-core/commands/verify.c | 122 ++++++++++++++++++++++++++++++-------=
+-------
+>>  1 file changed, 83 insertions(+), 39 deletions(-)
+>>
+>> diff --git a/grub-core/commands/verify.c b/grub-core/commands/verify.c
+>> index 67cb1c7..79b3826 100644
+>> --- a/grub-core/commands/verify.c
+>> +++ b/grub-core/commands/verify.c
+>> @@ -33,6 +33,9 @@
+>>
+>>  GRUB_MOD_LICENSE ("GPLv3+");
+>>
+>> +/* RFC 4880 5.2.3.1 */
+>> +#define OPENPGP_SIGNATURE_SUBPACKET_TYPE 16
+>> +
+>>  struct grub_verified
+>>  {
+>>    grub_file_t file;
+>> @@ -445,6 +448,42 @@ rsa_pad (gcry_mpi_t *hmpi, grub_uint8_t *hval,
+>>    return ret;
+>>  }
+>>
+>> +/*
+>> + * Parsing algorithm from RFC 4880 5.2.3.1
+>> + */
+>> +
+>> +static grub_uint64_t
+>> +grub_subpacket_keyid_search (const grub_uint8_t * sub, grub_ssize_t sub=
+_len)
+>> +{
+>> +  const grub_uint8_t *ptr;
+>> +  grub_uint32_t l;
+>> +  grub_uint64_t keyid =3D 0;
+>> +
+>> +  for (ptr =3D sub; ptr < sub + sub_len; ptr +=3D l)
+>> +    {
+>> +      if (*ptr < 192)
+>> +        l =3D *ptr++;
+>> +      else if (*ptr < 255)
+>> +        {
+>> +          if (ptr + 1 >=3D sub + sub_len)
+>> +            break;
+>> +          l =3D (((ptr[0] & ~192) << GRUB_CHAR_BIT) | ptr[1]) + 192;
+>> +          ptr +=3D 2;
+>> +        }
+>> +      else
+>> +        {
+>> +          if (ptr + 5 >=3D sub + sub_len)
+>> +            break;
+>> +          l =3D grub_be_to_cpu32 (grub_get_unaligned32 (ptr + 1));
+>> +          ptr +=3D 5;
+>> +        }
+>> +      if (*ptr =3D=3D OPENPGP_SIGNATURE_SUBPACKET_TYPE && l >=3D 8)
+>
+> Overflow check? ptr + 8 < ptr + sub_len
+
+This and more: this specific packet can be in the middle of "packet
+collection", but its length should be >=3D8. We do not want to
+potentially read data from subsequent packets (no overflow, but
+getting invalid data).
+>> +        keyid =3D grub_get_unaligned64 (ptr + 1);
+>> +    }
+>> +
+>> +  return keyid;
+>> +}
+>> +
+>>  static grub_err_t
+>>  grub_verify_signature_real (char *buf, grub_size_t size,
+>>                           grub_file_t f, grub_file_t sig,
+>> @@ -529,20 +568,31 @@ grub_verify_signature_real (char *buf, grub_size_t=
+ size,
+>>           break;
+>>         hash->write (context, readbuf, r);
+>>       }
+>> +    grub_free (readbuf);
+>> +
+>> +    readbuf =3D grub_malloc (rem);
+>> +    if (!readbuf)
+>> +      goto fail;
+>>
+>>      hash->write (context, &v, sizeof (v));
+>>      hash->write (context, &v4, sizeof (v4));
+>> -    while (rem)
+>> +
+>> +    r =3D 0;
+>> +    while (r < rem)
+>>        {
+>> -     r =3D grub_file_read (sig, readbuf,
+>> -                         rem < READBUF_SIZE ? rem : READBUF_SIZE);
+>> -     if (r < 0)
+>> -       goto fail;
+>> -     if (r =3D=3D 0)
+>> +        grub_ssize_t rr =3D grub_file_read (sig, readbuf + r, rem - r);
+>> +        if (rr < 0)
+>> +          goto fail;
+>> +        if (rr =3D=3D 0)
+>>         break;
+>> -     hash->write (context, readbuf, r);
+>> -     rem -=3D r;
+>> +        r +=3D rr;
+>>        }
+>> +    if (r !=3D rem)
+>> +      goto fail;
+>
+> I think this loop is overcomplicated. In all other places we assume that
+> short read from grub_file_read means error.
+>
+
+I remember I had justification for it, but do not remember what it is,
+because I wrote this 9 month ago.
+>> +    hash->write (context, readbuf, rem);
+>> +    keyid =3D grub_subpacket_keyid_search (readbuf, rem);
+>> +    grub_free (readbuf);
+>> +
+>>      hash->write (context, &v, sizeof (v));
+>>      s =3D 0xff;
+>>      hash->write (context, &s, sizeof (s));
+>> @@ -550,40 +600,34 @@ grub_verify_signature_real (char *buf, grub_size_t=
+ size,
+>>      r =3D grub_file_read (sig, &unhashed_sub, sizeof (unhashed_sub));
+>>      if (r !=3D sizeof (unhashed_sub))
+>>        goto fail;
+>> -    {
+>> -      grub_uint8_t *ptr;
+>> -      grub_uint32_t l;
+>> -      rem =3D grub_be_to_cpu16 (unhashed_sub);
+>> -      if (rem > READBUF_SIZE)
+>> -     goto fail;
+>> -      r =3D grub_file_read (sig, readbuf, rem);
+>> -      if (r !=3D rem)
+>> -     goto fail;
+>> -      for (ptr =3D readbuf; ptr < readbuf + rem; ptr +=3D l)
+>> -     {
+>> -       if (*ptr < 192)
+>> -         l =3D *ptr++;
+>> -       else if (*ptr < 255)
+>> -         {
+>> -           if (ptr + 1 >=3D readbuf + rem)
+>> -             break;
+>> -           l =3D (((ptr[0] & ~192) << GRUB_CHAR_BIT) | ptr[1]) + 192;
+>> -           ptr +=3D 2;
+>> -         }
+>> -       else
+>> -         {
+>> -           if (ptr + 5 >=3D readbuf + rem)
+>> -             break;
+>> -           l =3D grub_be_to_cpu32 (grub_get_unaligned32 (ptr + 1));
+>> -           ptr +=3D 5;
+>> -         }
+>> -       if (*ptr =3D=3D 0x10 && l >=3D 8)
+>> -         keyid =3D grub_get_unaligned64 (ptr + 1);
+>> -     }
+>> -    }
+>> +    rem =3D grub_be_to_cpu16 (unhashed_sub);
+>> +    readbuf =3D grub_malloc (rem);
+>> +    if (!readbuf)
+>> +      goto fail;
+>> +
+>> +    r =3D 0;
+>> +    while (r < rem)
+>> +      {
+>> +        grub_ssize_t rr =3D grub_file_read (sig, readbuf + r, rem - r);
+>> +        if (rr < 0)
+>> +          goto fail;
+>> +        if (rr =3D=3D 0)
+>> +          break;
+>> +        r +=3D rr;
+>> +      }
+>> +    if (r !=3D rem)
+>> +      goto fail;
+>> +
+>
+> Ditto.
+>
+
+Ditto.
+>> +    if (keyid =3D=3D 0)
+>> +      keyid =3D grub_subpacket_keyid_search (readbuf, rem);
+>> +    grub_free (readbuf);
+>>
+>>      hash->final (context);
+>>
+>> +    readbuf =3D grub_zalloc (READBUF_SIZE);
+>
+> No need to use grub_zalloc here, we did not zero buffer before as well.
+>
+
+We agreed previously that we should keep "what is correct" (your
+comment from 30 March 2016). Currently the function allocates the
+buffer with grub_zalloc (READBUF_SIZE). I changed buffer allocation
+for my code, but I have no idea about the assumptions of the code
+which follows. So, if previously, that code used buffer allocalted
+with grub_zalloc I do the same for compatibility.
+>> +    if (!readbuf)
+>> +      goto fail;
+>> +
+>>      grub_dprintf ("crypt", "alive\n");
+>>
+>>      hval =3D hash->read (context);
+>>
+>
 
