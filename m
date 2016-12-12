@@ -1,60 +1,56 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1cGNr3-0000sQ-Sx
-	for mharc-grub-devel@gnu.org; Mon, 12 Dec 2016 05:29:09 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:59911)
+	id 1cGNwB-0005Fh-L5
+	for mharc-grub-devel@gnu.org; Mon, 12 Dec 2016 05:34:27 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:34330)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1cGNqc-0000aU-FP
-	for grub-devel@gnu.org; Mon, 12 Dec 2016 05:28:43 -0500
+	(envelope-from <stanislav.kholmanskikh@oracle.com>)
+	id 1cGNw6-0005C6-VP
+	for grub-devel@gnu.org; Mon, 12 Dec 2016 05:34:25 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1cGNqX-0000Kr-HD
-	for grub-devel@gnu.org; Mon, 12 Dec 2016 05:28:42 -0500
-Received: from mail-qt0-f194.google.com ([209.85.216.194]:36594)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <arvidjaar@gmail.com>) id 1cGNqX-0000FH-Cv
-	for grub-devel@gnu.org; Mon, 12 Dec 2016 05:28:37 -0500
-Received: by mail-qt0-f194.google.com with SMTP id n34so9152274qtb.3
-	for <grub-devel@gnu.org>; Mon, 12 Dec 2016 02:28:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:in-reply-to:references:from:date:message-id:subject:to
-	:cc; bh=ZiF8ryJ71XbvK3VczGeg9u09qjpYwb0pYYxXf27IQ5w=;
-	b=X/7eJWUpuyAffnJivoJ4smz/ouikRxFAoJRqKOBXrSpjJ83k4mL01NyVvGZ9oA/e/Q
-	upghKFqq2IpALhVAJ3dSwMm0cw9U8kH6cey6J4djM9iG69sup3aoqc4i7kPhD48Pum3e
-	RnPaF61h9PyVel9ex/jN3TcHSMkOsCG30Hijvw2zRjx9nGLmsacUUgqU22Mak1npQzz8
-	t//pAzZdbFFp+I8QpGXdS0/YQSW8c0uwWG93LmbCnJG80I68no7FuszpGI/F3A3KlWVj
-	QTn4cRAen3kpw5wOZ9nSeZs7AZvdzJmo6NSpri3kLGYGoiACsLNNV+V0ndH8DD3Mrbfb
-	BYiQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20130820;
-	h=x-gm-message-state:mime-version:in-reply-to:references:from:date
-	:message-id:subject:to:cc;
-	bh=ZiF8ryJ71XbvK3VczGeg9u09qjpYwb0pYYxXf27IQ5w=;
-	b=EIAH6NZFDvWahVK/BW8dP+rfMhoFJhNCJ7bTlPiEyIQVri0113zA9FcUrQSgUaDswL
-	5yF2CS1slawYNYMrMnA9RW19bUl90cz39hRjGyBqwUsGFZowtHeR0iqzszoMY9jti0mh
-	Uz4z0GCF8dvvXuRG1e24GuuKqgRxWeD7Zo8rS5L5Tt4e+0q+mrSlujI8SFoZ7uqj6YJe
-	pjskm3iPk1Kt/lsku9gdicaOP8/S7XkR4xEOxGIwifTITv+mjfnGIvVaNpgw+3lhC+ch
-	wGrOP47/bwrbjU4g24Gl6s8OGCfPtO5CsWIM4dm0YPzcAS5H4j6m1aJP5ETYsEBmleiC
-	MUEg==
-X-Gm-Message-State: AKaTC02X2E0JsrNr0R0F6zWEtW+Neo7yvcofKgz10E1gtgNdY0oYuIR2ge1SlzvPlKW+sJ02bQBtyQaB3nvU3A==
-X-Received: by 10.200.37.7 with SMTP id 7mr90491748qtm.102.1481538435719; Mon,
-	12 Dec 2016 02:27:15 -0800 (PST)
-MIME-Version: 1.0
-Received: by 10.237.55.67 with HTTP; Mon, 12 Dec 2016 02:27:15 -0800 (PST)
-In-Reply-To: <584E7225.1020500@oracle.com>
-References: <1480691405-15118-1-git-send-email-stanislav.kholmanskikh@oracle.com>
-	<1480691405-15118-3-git-send-email-stanislav.kholmanskikh@oracle.com>
-	<20161205155204.GC6024@router-fw-old.local.net-space.pl>
-	<584E7225.1020500@oracle.com>
-From: Andrei Borzenkov <arvidjaar@gmail.com>
-Date: Mon, 12 Dec 2016 13:27:15 +0300
-Message-ID: <CAA91j0UwrGJiroY7Cvrux0CXO6253fCmVi7QByhTM1uhmUhN=A@mail.gmail.com>
-Subject: Re: [PATCH V2 2/4] ofnet: move the allocation of the transmit buffer
-	into a function
+	(envelope-from <stanislav.kholmanskikh@oracle.com>)
+	id 1cGNw3-0002OY-Fl
+	for grub-devel@gnu.org; Mon, 12 Dec 2016 05:34:22 -0500
+Received: from userp1040.oracle.com ([156.151.31.81]:40765)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <stanislav.kholmanskikh@oracle.com>)
+	id 1cGNw3-0002Nm-77
+	for grub-devel@gnu.org; Mon, 12 Dec 2016 05:34:19 -0500
+Received: from aserv0021.oracle.com (aserv0021.oracle.com [141.146.126.233])
+	by userp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
+	ESMTP id uBCAYHq4026648
+	(version=TLSv1 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK)
+	for <grub-devel@gnu.org>; Mon, 12 Dec 2016 10:34:17 GMT
+Received: from userv0122.oracle.com (userv0122.oracle.com [156.151.31.75])
+	by aserv0021.oracle.com (8.13.8/8.14.4) with ESMTP id uBCAYGOX025673
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK)
+	for <grub-devel@gnu.org>; Mon, 12 Dec 2016 10:34:17 GMT
+Received: from abhmp0005.oracle.com (abhmp0005.oracle.com [141.146.116.11])
+	by userv0122.oracle.com (8.14.4/8.14.4) with ESMTP id uBCAYGd6018186
+	for <grub-devel@gnu.org>; Mon, 12 Dec 2016 10:34:16 GMT
+Received: from [10.162.81.165] (/10.162.81.165)
+	by default (Oracle Beehive Gateway v4.0)
+	with ESMTP ; Mon, 12 Dec 2016 02:34:16 -0800
+Subject: Re: [PATCH V2 1/4] ofnet: add error check for grub_netbuff_reserve
 To: The development of GNU GRUB <grub-devel@gnu.org>
+References: <1480691405-15118-1-git-send-email-stanislav.kholmanskikh@oracle.com>
+	<1480691405-15118-2-git-send-email-stanislav.kholmanskikh@oracle.com>
+	<4bb922fb-7876-3cee-a6f9-a3410955f073@gmail.com>
 Cc: vasily.isaenko@oracle.com
-Content-Type: text/plain; charset=UTF-8
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+From: Stanislav Kholmanskikh <stanislav.kholmanskikh@oracle.com>
+Message-ID: <584E7D26.7070002@oracle.com>
+Date: Mon, 12 Dec 2016 13:34:14 +0300
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
+	Thunderbird/38.2.0
+MIME-Version: 1.0
+In-Reply-To: <4bb922fb-7876-3cee-a6f9-a3410955f073@gmail.com>
+Content-Type: text/plain; charset=utf-8
+X-Source-IP: aserv0021.oracle.com [141.146.126.233]
+Content-Transfer-Encoding: quoted-printable
+X-MIME-Autoconverted: from 8bit to quoted-printable by userp1040.oracle.com id
+	uBCAYHq4026648
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
 	[fuzzy]
-X-Received-From: 209.85.216.194
+X-Received-From: 156.151.31.81
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -66,193 +62,59 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 12 Dec 2016 10:28:44 -0000
+X-List-Received-Date: Mon, 12 Dec 2016 10:34:26 -0000
 
-While I agree with your reasons, it belongs to separate commit, and
-definitely is out of place if you say in commit message "I'm moving
-piece of code". Actually, it is not related to this patch series, so
-feel free to send this cleanup as separate patch.
 
-On Mon, Dec 12, 2016 at 12:47 PM, Stanislav Kholmanskikh
-<stanislav.kholmanskikh@oracle.com> wrote:
->
->
-> On 12/05/2016 06:52 PM, Daniel Kiper wrote:
->> On Fri, Dec 02, 2016 at 06:10:03PM +0300, Stanislav Kholmanskikh wrote:
->>> In the current code search_net_devices() uses the "alloc-mem" command
->>> from the IEEE1275 User Interface for allocation of the transmit buffer
->>> for the case when GRUB_IEEE1275_FLAG_VIRT_TO_REAL_BROKEN is set.
->>>
->>> I don't have hardware where this flag is set to verify if this
->>> workaround is still needed. However, further changes to ofnet will
->>> require to execute this workaround one more time. Therefore, to
->>> avoid possible duplication of code I'm moving this piece of
->>> code into a function.
->>>
->>> Signed-off-by: Stanislav Kholmanskikh <stanislav.kholmanskikh@oracle.com>
->>> ---
->>>  grub-core/net/drivers/ieee1275/ofnet.c |   71 ++++++++++++++++++++------------
->>>  1 files changed, 44 insertions(+), 27 deletions(-)
->>>
->>> diff --git a/grub-core/net/drivers/ieee1275/ofnet.c b/grub-core/net/drivers/ieee1275/ofnet.c
->>> index 8332d34..25559c8 100644
->>> --- a/grub-core/net/drivers/ieee1275/ofnet.c
->>> +++ b/grub-core/net/drivers/ieee1275/ofnet.c
->>> @@ -298,6 +298,48 @@ grub_ieee1275_net_config_real (const char *devpath, char **device, char **path,
->>>    }
->>>  }
->>>
->>> +/* Allocate memory with alloc-mem */
->>> +static void *
->>> +grub_ieee1275_alloc_mem (grub_size_t len)
->>> +{
->>> +  struct alloc_args
->>> +  {
->>> +    struct grub_ieee1275_common_hdr common;
->>> +    grub_ieee1275_cell_t method;
->>> +    grub_ieee1275_cell_t len;
->>> +    grub_ieee1275_cell_t catch;
->>> +    grub_ieee1275_cell_t result;
->>> +  }
->>> +  args;
->>> +
->>> +  if (grub_ieee1275_test_flag (GRUB_IEEE1275_FLAG_CANNOT_INTERPRET))
->>> +    {
->>> +      grub_error (GRUB_ERR_UNKNOWN_COMMAND, N_("interpret is not supported"));
->>> +      return NULL;
->>> +    }
->>> +
->>> +  INIT_IEEE1275_COMMON (&args.common, "interpret", 2, 2);
->>> +  args.len = len;
->>> +  args.method = (grub_ieee1275_cell_t) "alloc-mem";
->>> +
->>> +  if (IEEE1275_CALL_ENTRY_FN (&args) == -1 || args.catch)
->>> +    {
->>> +      grub_error (GRUB_ERR_INVALID_COMMAND, N_("alloc-mem failed"));
->>> +      return NULL;
->>> +    }
->>> +  else
->>> +    return (void *)args.result;
->>> +}
->>> +
->>> +static void *
->>> +ofnet_alloc_netbuf (grub_size_t len)
->>> +{
->>> +  if (grub_ieee1275_test_flag (GRUB_IEEE1275_FLAG_VIRT_TO_REAL_BROKEN))
->>> +    return grub_ieee1275_alloc_mem (len);
->>> +  else
->>> +    return grub_zalloc (len);
->>> +}
->>> +
->>>  static int
->>>  search_net_devices (struct grub_ieee1275_devalias *alias)
->>>  {
->>> @@ -414,39 +456,14 @@ search_net_devices (struct grub_ieee1275_devalias *alias)
->>>
->>>    card->txbufsize = ALIGN_UP (card->mtu, 64) + 256;
->>>
->>> -  if (grub_ieee1275_test_flag (GRUB_IEEE1275_FLAG_VIRT_TO_REAL_BROKEN))
->>> -    {
->>> -      struct alloc_args
->>> -      {
->>> -    struct grub_ieee1275_common_hdr common;
->>> -    grub_ieee1275_cell_t method;
->>> -    grub_ieee1275_cell_t len;
->>> -    grub_ieee1275_cell_t catch;
->>> -    grub_ieee1275_cell_t result;
->>> -      }
->>> -      args;
->>> -      INIT_IEEE1275_COMMON (&args.common, "interpret", 2, 2);
->>> -      args.len = card->txbufsize;
->>> -      args.method = (grub_ieee1275_cell_t) "alloc-mem";
->>> -
->>> -      if (IEEE1275_CALL_ENTRY_FN (&args) == -1
->>> -      || args.catch)
->>> -    {
->>> -      card->txbuf = 0;
->>> -      grub_error (GRUB_ERR_OUT_OF_MEMORY, N_("out of memory"));
->>> -    }
->>> -      else
->>> -    card->txbuf = (void *) args.result;
->>> -    }
->>> -  else
->>> -    card->txbuf = grub_zalloc (card->txbufsize);
->>> +  card->txbuf = ofnet_alloc_netbuf (card->txbufsize);
->>>    if (!card->txbuf)
->>>      {
->>>        grub_free (ofdata->path);
->>>        grub_free (ofdata);
->>>        grub_free (card);
->>>        grub_print_error ();
->>> -      return 0;
->>> +      return 1;
+
+On 12/10/2016 09:08 PM, Andrei Borzenkov wrote:
+> 02.12.2016 18:10, Stanislav Kholmanskikh =D0=BF=D0=B8=D1=88=D0=B5=D1=82=
+:
+>> Signed-off-by: Stanislav Kholmanskikh <stanislav.kholmanskikh@oracle.c=
+om>
+>> ---
+>>  grub-core/net/drivers/ieee1275/ofnet.c |    6 +++++-
+>>  1 files changed, 5 insertions(+), 1 deletions(-)
 >>
->> Hmmm... This looks like an error...
->
-> Look, here is what I see.
->
-> The search_net_devices() function is called from grub_ofnet_findcards() as:
->
-> grub_ieee1275_devices_iterate (search_net_devices);
->
-> The grub_ieee1275_devices_iterate(hook) function is defined in
-> grub-core/kern/ieee1275/openfw.c and what it does is basically calling
-> the hook for each IEEE1275 device in the tree until:
-> a) there are no more devices
-> b) the hook returns a value != 1
->
-> So if search_net_devices() returns 1 it means that further probing for
-> network cards is stopped.
->
-> I think that stopping further probes when a memory allocation function
-> fails is fine and it aligns with the existing code at the top of the
-> function, i.e. handling of the cases when allocating memory for 'card'
-> and 'ofdata' fails.
->
-> If I'm not mistaken, we may also need to update the block:
->
->   if (need_suffix)
->     ofdata->path = grub_malloc (grub_strlen (alias->path) + sizeof
-> (SUFFIX));
->   else
->     ofdata->path = grub_malloc (grub_strlen (alias->path) + 1);
->   if (!ofdata->path)
->     {
->       grub_print_error ();
->       return 0;
->     }
->
-> and add a 'return 1' + free some memory there.
->
-> As for the other block:
->
->   pprop = (grub_uint8_t *) &prop;
->   if (grub_ieee1275_get_property (devhandle, "mac-address",
->                                   pprop, sizeof(prop), &prop_size)
->       && grub_ieee1275_get_property (devhandle, "local-mac-address",
->                                      pprop, sizeof(prop), &prop_size))
->     {
->       grub_error (GRUB_ERR_IO, "Couldn't retrieve mac address.");
->       grub_print_error ();
->       return 0;
->     }
->
-> it seems we need to add free memory procedures here as well, but I'm not
-> sure we need to return 1 here.
->
->
->
+>> diff --git a/grub-core/net/drivers/ieee1275/ofnet.c b/grub-core/net/dr=
+ivers/ieee1275/ofnet.c
+>> index 6bd3b92..8332d34 100644
+>> --- a/grub-core/net/drivers/ieee1275/ofnet.c
+>> +++ b/grub-core/net/drivers/ieee1275/ofnet.c
+>> @@ -90,7 +90,11 @@ get_card_packet (struct grub_net_card *dev)
+>>      return NULL;
+>>    /* Reserve 2 bytes so that 2 + 14/18 bytes of ethernet header is di=
+visible
+>>       by 4. So that IP header is aligned on 4 bytes. */
+>> -  grub_netbuff_reserve (nb, 2);
+>> +  if (grub_netbuff_reserve (nb, 2))
+>> +    {
+>> +      grub_netbuff_free (nb);
+>> +      return NULL;
+>> +    }
+>> =20
+>>    start_time =3D grub_get_time_ms ();
+>>    do
 >>
->> Daniel
->>
->> _______________________________________________
->> Grub-devel mailing list
->> Grub-devel@gnu.org
->> https://lists.gnu.org/mailman/listinfo/grub-devel
->>
->
+>=20
+> We already account for this reserve when we allocate netbuf. So this is
+> redundant. May be short comment before grub_netbuf_alloc to explain how
+> we get at final size.
+
+So your message is that since nb =3D grub_netbuff_alloc(some_len + 2)
+succeeds (i.e. returns a valid buffer), then following
+grub_netbuff_reserve(nb, 2) will never fail and needs no check for
+error. Right?
+
+Personally I don't like skipping such checks, but if you insist on
+removing the check, then, I think, all other drivers should be updated
+as well, because they all have the check.
+
+Thanks.
+
+>=20
 > _______________________________________________
 > Grub-devel mailing list
 > Grub-devel@gnu.org
 > https://lists.gnu.org/mailman/listinfo/grub-devel
+>=20
 
