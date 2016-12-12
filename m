@@ -1,55 +1,46 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1cGRFd-0004mo-Uo
-	for mharc-grub-devel@gnu.org; Mon, 12 Dec 2016 09:06:45 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:47843)
+	id 1cGSKe-0000TB-3U
+	for mharc-grub-devel@gnu.org; Mon, 12 Dec 2016 10:16:00 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:58576)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1cGQyg-0004mO-RI
-	for grub-devel@gnu.org; Mon, 12 Dec 2016 08:49:16 -0500
+	(envelope-from <stanislav.kholmanskikh@oracle.com>)
+	id 1cGS8w-0004ne-2h
+	for grub-devel@gnu.org; Mon, 12 Dec 2016 10:03:55 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1cGQyd-0000ct-Fn
-	for grub-devel@gnu.org; Mon, 12 Dec 2016 08:49:14 -0500
-Received: from aserp1040.oracle.com ([141.146.126.69]:21961)
+	(envelope-from <stanislav.kholmanskikh@oracle.com>)
+	id 1cGS8s-0003d1-Ob
+	for grub-devel@gnu.org; Mon, 12 Dec 2016 10:03:54 -0500
+Received: from aserp1040.oracle.com ([141.146.126.69]:35837)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <daniel.kiper@oracle.com>)
-	id 1cGQyd-0000bq-9N
-	for grub-devel@gnu.org; Mon, 12 Dec 2016 08:49:11 -0500
-Received: from aserv0021.oracle.com (aserv0021.oracle.com [141.146.126.233])
+	(Exim 4.71) (envelope-from <stanislav.kholmanskikh@oracle.com>)
+	id 1cGS8s-0003bV-GY
+	for grub-devel@gnu.org; Mon, 12 Dec 2016 10:03:50 -0500
+Received: from userv0022.oracle.com (userv0022.oracle.com [156.151.31.74])
 	by aserp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
-	ESMTP id uBCDn5FH021563
-	(version=TLSv1 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK);
-	Mon, 12 Dec 2016 13:49:05 GMT
-Received: from aserv0121.oracle.com (aserv0121.oracle.com [141.146.126.235])
-	by aserv0021.oracle.com (8.13.8/8.14.4) with ESMTP id uBCDn5ke012226
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK);
-	Mon, 12 Dec 2016 13:49:05 GMT
-Received: from abhmp0006.oracle.com (abhmp0006.oracle.com [141.146.116.12])
-	by aserv0121.oracle.com (8.13.8/8.13.8) with ESMTP id uBCDn31h022753;
-	Mon, 12 Dec 2016 13:49:04 GMT
-Received: from olila.local.net-space.pl (/10.175.224.253)
+	ESMTP id uBCF3lNH019726
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK)
+	for <grub-devel@gnu.org>; Mon, 12 Dec 2016 15:03:48 GMT
+Received: from userv0121.oracle.com (userv0121.oracle.com [156.151.31.72])
+	by userv0022.oracle.com (8.14.4/8.14.4) with ESMTP id uBCF3lR8014828
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256
+	verify=OK) for <grub-devel@gnu.org>; Mon, 12 Dec 2016 15:03:47 GMT
+Received: from abhmp0007.oracle.com (abhmp0007.oracle.com [141.146.116.13])
+	by userv0121.oracle.com (8.14.4/8.13.8) with ESMTP id uBCF3lU4024029
+	for <grub-devel@gnu.org>; Mon, 12 Dec 2016 15:03:47 GMT
+Received: from kholmanskikh.ru.oracle.com (/10.162.81.165)
 	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Mon, 12 Dec 2016 05:49:02 -0800
-Date: Mon, 12 Dec 2016 14:48:49 +0100
-From: Daniel Kiper <daniel.kiper@oracle.com>
-To: Andrei Borzenkov <arvidjaar@gmail.com>
-Cc: grub-devel@gnu.org, xen-devel@lists.xenproject.org,
-	andrew.cooper3@citrix.com, eric.snowberg@oracle.com, jgross@suse.com,
-	konrad.wilk@oracle.com, phcoder@gmail.com, seth.goldberg@oracle.com,
-	tsoome@me.com
-Subject: Re: [MULTIBOOT2 DOC PATCH v3 01/13] multiboot2: Replace u_phys with
-	u32
-Message-ID: <20161212134849.GA20076@olila.local.net-space.pl>
-References: <1481064781-16949-1-git-send-email-daniel.kiper@oracle.com>
-	<1481064781-16949-2-git-send-email-daniel.kiper@oracle.com>
-	<05f42471-ac70-08a5-2599-499f54cf21a9@gmail.com>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <05f42471-ac70-08a5-2599-499f54cf21a9@gmail.com>
-User-Agent: Mutt/1.5.21 (2010-09-15)
-X-Source-IP: aserv0021.oracle.com [141.146.126.233]
-Content-Transfer-Encoding: quoted-printable
-X-MIME-Autoconverted: from 8bit to quoted-printable by aserp1040.oracle.com id
-	uBCDn5FH021563
+	with ESMTP ; Mon, 12 Dec 2016 07:03:46 -0800
+From: Stanislav Kholmanskikh <stanislav.kholmanskikh@oracle.com>
+To: grub-devel@gnu.org
+Cc: vasily.isaenko@oracle.com
+Subject: [PATCH V3 1/2] ofnet: move the allocation of the transmit buffer into
+	a function
+Date: Mon, 12 Dec 2016 18:03:38 +0300
+Message-Id: <1481555019-15777-2-git-send-email-stanislav.kholmanskikh@oracle.com>
+X-Mailer: git-send-email 1.7.1
+In-Reply-To: <1481555019-15777-1-git-send-email-stanislav.kholmanskikh@oracle.com>
+References: <1481555019-15777-1-git-send-email-stanislav.kholmanskikh@oracle.com>
+X-Source-IP: userv0022.oracle.com [156.151.31.74]
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
 	[fuzzy]
 X-Received-From: 141.146.126.69
@@ -64,48 +55,111 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 12 Dec 2016 13:49:16 -0000
+X-List-Received-Date: Mon, 12 Dec 2016 15:03:55 -0000
 
-On Sat, Dec 10, 2016 at 08:23:15PM +0300, Andrei Borzenkov wrote:
-> 07.12.2016 01:52, Daniel Kiper =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
-> > u_phys is used just in two places and sometimes it may confuse reader.
-> > Additionally, GRUB multiboot2 implementation does not use u_phys anyw=
-here.
-> > So, replace it with basic well defined and used in implementation u32=
- type.
-> >
-> > Signed-off-by: Daniel Kiper <daniel.kiper@oracle.com>
-> > ---
-> >  doc/multiboot.texi |   11 ++++-------
-> >  1 file changed, 4 insertions(+), 7 deletions(-)
-> >
-> > diff --git a/doc/multiboot.texi b/doc/multiboot.texi
-> > index 4b92918..2bda9b7 100644
-> > --- a/doc/multiboot.texi
-> > +++ b/doc/multiboot.texi
-> > @@ -299,9 +299,6 @@ little-endian, u32 is coded in little-endian.
-> >  The type of unsigned 64-bit data. Because the target architecture is
-> >  little-endian, u64 is coded in little-endian.
-> >
-> > -@item u_phys
-> > -The type of unsigned data of the same size as target architecture ph=
-ysical address size.
-> > -
-> >  @item u_virt
-> >  The type of unsigned data of the same size as target architecture vi=
-rtual address size.
-> >
->
-> So if I understand it correctly, any address used in multiboot2 is
-> limited to 32 bit, so anything that is relevant to boot protocol must
+In the current code search_net_devices() uses the "alloc-mem" command
+from the IEEE1275 User Interface for allocation of the transmit buffer
+for the case when GRUB_IEEE1275_FLAG_VIRT_TO_REAL_BROKEN is set.
 
-More or less. There are some exceptions when EFI x64 platforms come on th=
-e stage.
-It is described in spec.
+I don't have hardware where this flag is set to verify if this
+workaround is still needed. However, further changes to ofnet will
+require to execute this workaround one more time. Therefore, to
+avoid possible duplication of code I'm moving this piece of
+code into a function.
 
-> reside below 4G. Is my assumption correct?
+Signed-off-by: Stanislav Kholmanskikh <stanislav.kholmanskikh@oracle.com>
+---
+ grub-core/net/drivers/ieee1275/ofnet.c |   69 ++++++++++++++++++++------------
+ 1 files changed, 43 insertions(+), 26 deletions(-)
 
-Yep. More info you can find in patch #07.
+diff --git a/grub-core/net/drivers/ieee1275/ofnet.c b/grub-core/net/drivers/ieee1275/ofnet.c
+index 6bd3b92..cec0ccc 100644
+--- a/grub-core/net/drivers/ieee1275/ofnet.c
++++ b/grub-core/net/drivers/ieee1275/ofnet.c
+@@ -294,6 +294,48 @@ grub_ieee1275_net_config_real (const char *devpath, char **device, char **path,
+   }
+ }
+ 
++/* Allocate memory with alloc-mem */
++static void *
++grub_ieee1275_alloc_mem (grub_size_t len)
++{
++  struct alloc_args
++  {
++    struct grub_ieee1275_common_hdr common;
++    grub_ieee1275_cell_t method;
++    grub_ieee1275_cell_t len;
++    grub_ieee1275_cell_t catch;
++    grub_ieee1275_cell_t result;
++  }
++  args;
++
++  if (grub_ieee1275_test_flag (GRUB_IEEE1275_FLAG_CANNOT_INTERPRET))
++    {
++      grub_error (GRUB_ERR_UNKNOWN_COMMAND, N_("interpret is not supported"));
++      return NULL;
++    }
++
++  INIT_IEEE1275_COMMON (&args.common, "interpret", 2, 2);
++  args.len = len;
++  args.method = (grub_ieee1275_cell_t) "alloc-mem";
++
++  if (IEEE1275_CALL_ENTRY_FN (&args) == -1 || args.catch)
++    {
++      grub_error (GRUB_ERR_INVALID_COMMAND, N_("alloc-mem failed"));
++      return NULL;
++    }
++  else
++    return (void *)args.result;
++}
++
++static void *
++ofnet_alloc_netbuf (grub_size_t len)
++{
++  if (grub_ieee1275_test_flag (GRUB_IEEE1275_FLAG_VIRT_TO_REAL_BROKEN))
++    return grub_ieee1275_alloc_mem (len);
++  else
++    return grub_zalloc (len);
++}
++
+ static int
+ search_net_devices (struct grub_ieee1275_devalias *alias)
+ {
+@@ -410,32 +452,7 @@ search_net_devices (struct grub_ieee1275_devalias *alias)
+ 
+   card->txbufsize = ALIGN_UP (card->mtu, 64) + 256;
+ 
+-  if (grub_ieee1275_test_flag (GRUB_IEEE1275_FLAG_VIRT_TO_REAL_BROKEN))
+-    {
+-      struct alloc_args
+-      {
+-	struct grub_ieee1275_common_hdr common;
+-	grub_ieee1275_cell_t method;
+-	grub_ieee1275_cell_t len;
+-	grub_ieee1275_cell_t catch;
+-	grub_ieee1275_cell_t result;
+-      }
+-      args;
+-      INIT_IEEE1275_COMMON (&args.common, "interpret", 2, 2);
+-      args.len = card->txbufsize;
+-      args.method = (grub_ieee1275_cell_t) "alloc-mem";
+-
+-      if (IEEE1275_CALL_ENTRY_FN (&args) == -1
+-	  || args.catch)
+-	{
+-	  card->txbuf = 0;
+-	  grub_error (GRUB_ERR_OUT_OF_MEMORY, N_("out of memory"));
+-	}
+-      else
+-	card->txbuf = (void *) args.result;
+-    }
+-  else
+-    card->txbuf = grub_zalloc (card->txbufsize);
++  card->txbuf = ofnet_alloc_netbuf (card->txbufsize);
+   if (!card->txbuf)
+     {
+       grub_free (ofdata->path);
+-- 
+1.7.1
 
-Daniel
 
