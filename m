@@ -1,37 +1,42 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1cGUeI-0002WI-9N
-	for mharc-grub-devel@gnu.org; Mon, 12 Dec 2016 12:44:26 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:49819)
+	id 1cGvq0-0001N2-U6
+	for mharc-grub-devel@gnu.org; Tue, 13 Dec 2016 17:46:21 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:36762)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1cGTfH-0006MK-8A
-	for grub-devel@gnu.org; Mon, 12 Dec 2016 11:41:27 -0500
+	(envelope-from <paulepanter@users.sourceforge.net>)
+	id 1cGvpy-0001JS-8B
+	for grub-devel@gnu.org; Tue, 13 Dec 2016 17:46:19 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1cGTfB-0007Dl-If
-	for grub-devel@gnu.org; Mon, 12 Dec 2016 11:41:23 -0500
-Received: from boksu.net-space.pl ([185.15.1.105]:54974)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
-	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1cGTfB-0007D4-8s
-	for grub-devel@gnu.org; Mon, 12 Dec 2016 11:41:17 -0500
-Received: (from localhost user: 'dkiper' uid#4000 fake: STDIN
-	(dkiper@boksu.net-space.pl)) by router-fw-old.local.net-space.pl
-	id S1689673AbcLLQlP (ORCPT <rfc822;grub-devel@gnu.org>);
-	Mon, 12 Dec 2016 17:41:15 +0100
-Date: Mon, 12 Dec 2016 17:41:15 +0100
-From: Daniel Kiper <dkiper@net-space.pl>
-To: stanislav.kholmanskikh@oracle.com, grub-devel@gnu.org
-Cc: vasily.isaenko@oracle.com
-Subject: Re: [PATCH V3 2/2] ofnet: implement the receive buffer
-Message-ID: <20161212164115.GC6640@router-fw-old.local.net-space.pl>
-References: <1481555019-15777-1-git-send-email-stanislav.kholmanskikh@oracle.com>
-	<1481555019-15777-3-git-send-email-stanislav.kholmanskikh@oracle.com>
+	(envelope-from <paulepanter@users.sourceforge.net>)
+	id 1cGvpv-0004wI-5H
+	for grub-devel@gnu.org; Tue, 13 Dec 2016 17:46:18 -0500
+Received: from mail.gw90.de ([2a01:4f8:100:7463::3]:51051)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+	(Exim 4.71) (envelope-from <paulepanter@users.sourceforge.net>)
+	id 1cGvpu-0004u6-Ug
+	for grub-devel@gnu.org; Tue, 13 Dec 2016 17:46:15 -0500
+Received: from dslb-092-077-222-122.092.077.pools.vodafone-ip.de
+	([92.77.222.122] helo=mattotaupa)
+	by mail.gw90.de with esmtpsa (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+	(Exim 4.84_2) (envelope-from <paulepanter@users.sourceforge.net>)
+	id 1cGvpk-0007zl-Mw
+	for grub-devel@gnu.org; Tue, 13 Dec 2016 22:46:06 +0000
+Message-ID: <1481669155.14679.133.camel@users.sourceforge.net>
+Subject: Re: Fails to build with GCC from Debian Sid/unstable: `/usr/bin/ld:
+	-r and -pie may not be used together`
+From: Paul Menzel <paulepanter@users.sourceforge.net>
+To: grub-devel@gnu.org
+Date: Tue, 13 Dec 2016 23:45:55 +0100
+In-Reply-To: <b6ca9ac8-eb3b-24a7-c0f8-d212d2334aa2@gmail.com>
+References: <1480178885.8833.147.camel@users.sourceforge.net>
+	<b6ca9ac8-eb3b-24a7-c0f8-d212d2334aa2@gmail.com>
+Content-Type: multipart/signed; micalg="pgp-sha1";
+	protocol="application/pgp-signature"; 
+	boundary="=-dNcP5Mvtve72i5JiAjez"
+X-Mailer: Evolution 3.22.3-1 
 Mime-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <1481555019-15777-3-git-send-email-stanislav.kholmanskikh@oracle.com>
-User-Agent: Mutt/1.3.28i
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-	[fuzzy]
-X-Received-From: 185.15.1.105
+X-Received-From: 2a01:4f8:100:7463::3
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -43,24 +48,105 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 12 Dec 2016 16:41:27 -0000
+X-List-Received-Date: Tue, 13 Dec 2016 22:46:19 -0000
 
-On Mon, Dec 12, 2016 at 06:03:39PM +0300, Stanislav Kholmanskikh wrote:
-> get_card_packet() from ofnet.c allocates a netbuff based on the device's MTU:
->
->  nb = grub_netbuff_alloc (dev->mtu + 64 + 2);
->
-> In the case when the MTU is large, and the received packet is
-> relatively small, this leads to allocation of significantly more memory,
-> than it's required. An example could be transmission of TFTP packets
-> with 0x400 blksize via a network card with 0x10000 MTU.
->
-> This patch implements a per-card receive buffer in a way similar to efinet.c,
-> and makes get_card_packet() allocate a netbuff of the received data size.
->
-> Signed-off-by: Stanislav Kholmanskikh <stanislav.kholmanskikh@oracle.com>
 
-Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+--=-dNcP5Mvtve72i5JiAjez
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Daniel
+Dear Andrei,
+
+
+I am sorry for the late reply.
+
+
+Am Samstag, den 26.11.2016, 20:07 +0300 schrieb Andrei Borzenkov:
+> 26.11.2016 19:48, Paul Menzel =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
+
+> > Using Debian Sid/unstable with GCC 6.2, which has PIE enabled by
+> > default *in Debian* since some time [1], building GRUB for the platform
+> > *coreboot* fails.
+> >=20
+> > ```
+> > $ gcc --version
+> > gcc (Debian 6.2.1-5) 6.2.1 20161124
+> > [=E2=80=A6]
+> > $ ld --version
+> > GNU ld (GNU Binutils for Debian) 2.27.51.20161124
+> > [=E2=80=A6]
+> > $ git log --oneline | head -1
+> > 0d23457 efi: Move fdt helper into own file
+> > $ ./autogen.sh
+> > [=E2=80=A6]
+> > $ mkdir build
+> > $ cd build
+> > $ ../configure --with-platform=3Dcoreboot
+> > [=E2=80=A6]
+> > $ make -j
+> > [=E2=80=A6]
+> > gcc -DHAVE_CONFIG_H -I. -I../../grub-core -I..  -Wall -W  -DGRUB_MACHIN=
+E_COREBOOT=3D1 -DGRUB_MACHINE=3DI386_COREBOOT -m32 -nostdinc -isystem /usr/=
+lib/gcc/i686-linux-gnu/6/include -I../../include -I../include -DGRUB_FILE=
+=3D\"bus/usb/serial/common.c\" -I. -I../../grub-core -I.. -I../.. -I../../i=
+nclude -I../include -I../../grub-core/lib/libgcrypt-grub/src/    -D_FILE_OF=
+FSET_BITS=3D64 -Os -Wall -W -Wshadow -Wpointer-arith -Wundef -Wchar-subscri=
+pts -Wcomment -Wdeprecated-declarations -Wdisabled-optimization -Wdiv-by-ze=
+ro -Wfloat-equal -Wformat-extra-args -Wformat-security -Wformat-y2k -Wimpli=
+cit -Wimplicit-function-declaration -Wimplicit-int -Wmain -Wmissing-braces =
+-Wmissing-format-attribute -Wmultichar -Wparentheses -Wreturn-type -Wsequen=
+ce-point -Wshadow -Wsign-compare -Wswitch -Wtrigraphs -Wunknown-pragmas -Wu=
+nused -Wunused-function -Wunused-label -Wunused-parameter -Wunused-value  -=
+Wunused-variable -Wwrite-strings -Wnested-externs -Wstrict-prototypes -g -W=
+redundant-decls -Wmissing-prototypes -Wmissing-declarations  -Wextra -Wattr=
+ibutes -Wendif-labels -Winit-self -Wint-to-pointer-cast -Winvalid-pch -Wmis=
+sing-field-initializers -Wnonnull -Woverflow -Wvla -Wpointer-to-int-cast -W=
+strict-aliasing -Wvariadic-macros -Wvolatile-register-var -Wpointer-sign -W=
+missing-include-dirs -Wmissing-prototypes -Wmissing-declarations -Wformat=
+=3D2 -march=3Di386 -m32 -mrtd -mregparm=3D3 -falign-jumps=3D1 -falign-loops=
+=3D1 -falign-functions=3D1 -freg-struct-return -mno-mmx -mno-sse -mno-sse2 =
+-mno-sse3 -mno-3dnow -msoft-float -fno-dwarf2-cfi-asm -mno-stack-arg-probe =
+-fno-asynchronous-unwind-tables -fno-unwind-tables -Qn -fno-PIE -fno-pie -f=
+no-stack-protector -Wtrampolines -Werror   -ffreestanding   -MT bus/usb/ser=
+ial/usbserial_common_module-common.o -MD -MP -MF bus/usb/serial/.deps-core/=
+usbserial_common_module-common.Tpo -c -o bus/usb/serial/usbserial_common_mo=
+dule-common.o `test -f 'bus/usb/serial/common.c' || echo '../../grub-core/'=
+`bus/usb/serial/common.c
+> > /usr/bin/ld: -r and -pie may not be used together
+> > collect2: error: ld returned 1 exit status
+> > Makefile:27010: die Regel f=C3=BCr Ziel =E2=80=9Etrig.module=E2=80=9C s=
+cheiterte
+> > make[3]: *** [trig.module] Fehler 1
+> > make[3]: *** Es wird auf noch nicht beendete Prozesse gewartet...
+> > [=E2=80=A6]
+> > ```
+> >=20
+> > Should PIE be disabled explicitly?
+> >=20
+> >=20
+>=20
+> Does patch in this message work for you?
+>=20
+> http://lists.gnu.org/archive/html/bug-grub/2016-11/msg00011.html
+
+Yes, with this patch applied, I could successfully build GRUB.
+
+
+Thanks,
+
+PAul
+--=-dNcP5Mvtve72i5JiAjez
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: This is a digitally signed message part
+Content-Transfer-Encoding: 7bit
+
+-----BEGIN PGP SIGNATURE-----
+
+iF0EABECAB0WIQQ8+w9d414FAVARIpk9fVorbA4dWAUCWFB6JQAKCRA9fVorbA4d
+WEsaAJ9NkRm5vAQ0/XGSNtM2+aFBPy+acgCePgXLkUhZ8nKS+e/WlyLeHFjxxHM=
+=U1JE
+-----END PGP SIGNATURE-----
+
+--=-dNcP5Mvtve72i5JiAjez--
+
 
