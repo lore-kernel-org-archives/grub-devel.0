@@ -1,66 +1,59 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1cHDgl-0004DN-7P
-	for mharc-grub-devel@gnu.org; Wed, 14 Dec 2016 12:49:59 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:44925)
+	id 1cHZtA-0003R5-Md
+	for mharc-grub-devel@gnu.org; Thu, 15 Dec 2016 12:32:16 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:34758)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1cHDgi-0003uF-Ff
-	for grub-devel@gnu.org; Wed, 14 Dec 2016 12:49:58 -0500
+	(envelope-from <ignat@cloudflare.com>) id 1cHZt7-0003Cm-Ur
+	for grub-devel@gnu.org; Thu, 15 Dec 2016 12:32:15 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1cHDgf-00049j-BN
-	for grub-devel@gnu.org; Wed, 14 Dec 2016 12:49:56 -0500
-Received: from mail-wm0-f67.google.com ([74.125.82.67]:36669)
+	(envelope-from <ignat@cloudflare.com>) id 1cHZt3-0002EN-IQ
+	for grub-devel@gnu.org; Thu, 15 Dec 2016 12:32:13 -0500
+Received: from mail-qt0-f181.google.com ([209.85.216.181]:34480)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <arvidjaar@gmail.com>) id 1cHDgf-00047Z-5X
-	for grub-devel@gnu.org; Wed, 14 Dec 2016 12:49:53 -0500
-Received: by mail-wm0-f67.google.com with SMTP id m203so721961wma.3
-	for <grub-devel@gnu.org>; Wed, 14 Dec 2016 09:49:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=subject:to:references:from:message-id:date:user-agent:mime-version
-	:in-reply-to; bh=RV4Hs8pQ+zo/s/U4V3PTIrIkZPkHRG4vT9fKDbpesiY=;
-	b=kGDwhBxdHjaHZzL5/YGFr3VqWZ2YPTA3lVHYIL+yFGthZ7Fso/hNRmdCgD28Xinkkr
-	BPElXj6Dr53NL0Ca50Z2sto+dHaQy2DGe0JIC5GnaIz9VU5rQgG0Vi3mk5pAXv3hYdP+
-	O/MWi9ffXSne3MgS5dDgHlpzeiR2vlbKSL17/EIbhmYV2G3KG48dToDx+62Rb6C5ZZvS
-	ORTg89umnkeq4F5/QR9mUN0BbohkzX8qOcTkjctAT50cY/t5hmuwhlBE6L+KQzyR1ryC
-	9nWvisJ/W0iby14pCAOrm62APFUK45tJAzW+cJzeZu4tbLTcN9lM1X9E3HT90WApsGbC
-	aXHA==
+	(Exim 4.71) (envelope-from <ignat@cloudflare.com>)
+	id 1cHZt3-0001ul-Bn
+	for grub-devel@gnu.org; Thu, 15 Dec 2016 12:32:09 -0500
+Received: by mail-qt0-f181.google.com with SMTP id n6so63674262qtd.1
+	for <grub-devel@gnu.org>; Thu, 15 Dec 2016 09:31:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=cloudflare.com; s=google;
+	h=mime-version:in-reply-to:references:from:date:message-id:subject:to
+	:cc; bh=HnX0diPmXlS1ZNjoeNmDH4WQPEbUHdomWgKjY1tZB/8=;
+	b=h4yjkkVGkSOAvAYsQH8yagybwo2Gu8kqJlf+g4/XYpceIlGcElkPhW6m+/VRgA0S+9
+	zf0CKzpLMb17MC/lZIDaLmIkW8l/7R5Oep4J3mnyk3BRLmMYn94dehx2lKwGVDUCuBCj
+	k0HARca9OmXrPmvwBrQRvRNnz1slu7KzRtSlg=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20161025;
-	h=x-gm-message-state:subject:to:references:from:message-id:date
-	:user-agent:mime-version:in-reply-to;
-	bh=RV4Hs8pQ+zo/s/U4V3PTIrIkZPkHRG4vT9fKDbpesiY=;
-	b=R+8ZfHvqGIR4zgSlkasrYMSG5uEWTxlvmMiZI7N9Ts1ry/lGD40yAUesXeSGkvBn09
-	axr37BcS7lIFj1IGxeoJYlAzSOnKLT4f43NhA9vQQrAefaDuOTaaU74nxLcsCobyq/5i
-	t2fZU/Qug07l/IZ4Sy0tJ+fVxBvoxy5Ntyr7ybFJv61oEIEsEHG9crRbbnut9L5uZDj4
-	w4njTIm0Q/ZmjHwK9d8dyCpz53sbuM98PjTCICcNmAcU7OZ16tZGj8+B2gszFNDmQHbx
-	xvom7kILH6KybM3zjItGBYuss1dw+WJMWAabn+KbbLfQzFv0X49AuLhkUtnE8zCNHuTl
-	B/pQ==
-X-Gm-Message-State: AKaTC02++TfGyu7JzLFaV9FlvVs+z7J0fJ/Tp324Mx6tic/tcJ0F269A+DOUYgQj3OTf5A==
-X-Received: by 10.25.67.83 with SMTP id m19mr3699078lfj.137.1481737731704;
-	Wed, 14 Dec 2016 09:48:51 -0800 (PST)
-Received: from [192.168.1.44] (ppp109-252-90-110.pppoe.spdop.ru.
-	[109.252.90.110]) by smtp.gmail.com with ESMTPSA id
-	a63sm10646099ljb.46.2016.12.14.09.48.50 for <grub-devel@gnu.org>
-	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Wed, 14 Dec 2016 09:48:51 -0800 (PST)
-Subject: Re: Fails to build with GCC from Debian Sid/unstable: `/usr/bin/ld:
-	-r and -pie may not be used together`
-To: grub-devel@gnu.org
-References: <1480178885.8833.147.camel@users.sourceforge.net>
-	<b6ca9ac8-eb3b-24a7-c0f8-d212d2334aa2@gmail.com>
-	<1481669155.14679.133.camel@users.sourceforge.net>
-From: Andrei Borzenkov <arvidjaar@gmail.com>
-Message-ID: <9183ddd6-7872-a378-7caa-0343d1b7f7dd@gmail.com>
-Date: Wed, 14 Dec 2016 20:48:46 +0300
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:45.0) Gecko/20100101
-	Thunderbird/45.5.1
+	h=x-gm-message-state:mime-version:in-reply-to:references:from:date
+	:message-id:subject:to:cc;
+	bh=HnX0diPmXlS1ZNjoeNmDH4WQPEbUHdomWgKjY1tZB/8=;
+	b=NSOaTOArAY6KcQ2wEtIqcYjvPoHk8xCxVwZPLRNT4+vzPMX9EZOvmZBy05w2DsdE3f
+	9PcN/o1Ml7ont0LXSi7dYYX2dJmHQHHvWGpYV0OmmBbBUOcISGblxD9c+fKuvhDaAXAW
+	H9+Zo1/Z/k4YTVK/46LbLYTxhfxlkdWLQg4TdDC0RH0vh5KV/fBBLMgHCPtTpEaoLNHh
+	8/WaBoWwmqF2X8rlmvnkz+fidbHZdYV28J+jWFcPy9E/0a474p51/TgmJx5OSvPy5ihw
+	/AFPqT58PRIfOjqVgCh5bOjn5cP3mSyFXwEVduMH/d84Fd7p92kKcpSaij53aPbTbFE2
+	wB8w==
+X-Gm-Message-State: AIkVDXJsAqxuRYKwi9+37DTCKpj5C/eDAcpDPANHzIoRORxQp3TCWDegFIWrBgYkBGsYa3GG4LApNZco4GCvcahg
+X-Received: by 10.237.63.75 with SMTP id q11mr1948372qtf.189.1481823045956;
+	Thu, 15 Dec 2016 09:30:45 -0800 (PST)
 MIME-Version: 1.0
-In-Reply-To: <1481669155.14679.133.camel@users.sourceforge.net>
-Content-Type: multipart/signed; micalg=pgp-sha1;
-	protocol="application/pgp-signature";
-	boundary="2rVIRKEHhDiXVGR8h2Vigq8w8bDaC7Vl4"
+Received: by 10.237.37.242 with HTTP; Thu, 15 Dec 2016 09:30:45 -0800 (PST)
+In-Reply-To: <20161212132021.GA6640@router-fw-old.local.net-space.pl>
+References: <1480697919-23371-1-git-send-email-ignat@cloudflare.com>
+	<e4b03c7f-2f8b-910c-54ac-949b4b759a88@gmail.com>
+	<CALrw=nH=ajqpqmBW31Zh53WMkHpOPc3K-nBcr_thE8h=v_fHOA@mail.gmail.com>
+	<20161212132021.GA6640@router-fw-old.local.net-space.pl>
+From: Ignat Korchagin <ignat@cloudflare.com>
+Date: Thu, 15 Dec 2016 17:30:45 +0000
+Message-ID: <CALrw=nFyx97ErRy6xvvaTB_FpBYhmLcdUY5pMS9wkh6NNk-K0g@mail.gmail.com>
+Subject: Re: [PATCH v2] verify: search keyid in hashed signature subpackets
+To: Daniel Kiper <dkiper@net-space.pl>
+Cc: Andrei Borzenkov <arvidjaar@gmail.com>,
+	The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: multipart/alternative; boundary=001a114077b246638a0543b5d0de
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 	[fuzzy]
-X-Received-From: 74.125.82.67
+X-Received-From: 209.85.216.181
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -72,123 +65,133 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 14 Dec 2016 17:49:58 -0000
+X-List-Received-Date: Thu, 15 Dec 2016 17:32:15 -0000
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---2rVIRKEHhDiXVGR8h2Vigq8w8bDaC7Vl4
-Content-Type: multipart/mixed; boundary="Augs35h8AI26ndn3HoQQpi3TFFLt8lMu8"
-From: Andrei Borzenkov <arvidjaar@gmail.com>
-To: grub-devel@gnu.org
-Message-ID: <9183ddd6-7872-a378-7caa-0343d1b7f7dd@gmail.com>
-Subject: Re: Fails to build with GCC from Debian Sid/unstable: `/usr/bin/ld:
- -r and -pie may not be used together`
-References: <1480178885.8833.147.camel@users.sourceforge.net>
- <b6ca9ac8-eb3b-24a7-c0f8-d212d2334aa2@gmail.com>
- <1481669155.14679.133.camel@users.sourceforge.net>
-In-Reply-To: <1481669155.14679.133.camel@users.sourceforge.net>
-
---Augs35h8AI26ndn3HoQQpi3TFFLt8lMu8
+--001a114077b246638a0543b5d0de
 Content-Type: text/plain; charset=UTF-8
+
+Hi,
+
+> please be patient
+I'm not in a hurry. Like probably everyone else I have a fork repo where
+all changes are present. Just wanted to rely more on upstream in the future
+
+> Unfortunately it takes time especially if backlog is huge
+That is my point: if environment is more friendly, probably you would get
+more help in working through backlog
+
+But, anyway, back to the patch: I recovered some of the context of my code,
+so here are the details
+
+> I think this loop is overcomplicated. In all other places we assume that
+> short read from grub_file_read means error.
+This loop validates incorrect (or even bogus) signature format.
+The format should be (simplified) |total len|subpack1|subpack2|....
+Each subpacket has its own length specified as well
+This loop tries to verify that the overall processed packet length match.
+Since we we process arbitrary length here, I do not see a better approach
+
+As for other concerns I commented in my previous reply to the patch.
+
+Thank you.
+
+On Mon, Dec 12, 2016 at 1:20 PM, Daniel Kiper <dkiper@net-space.pl> wrote:
+
+> Hi Ignat,
+>
+> On Sun, Dec 11, 2016 at 02:51:00PM +0000, Ignat Korchagin wrote:
+> > General thoughts:
+> > Just a reminder: this patch tries to fix a BUG in code, which was
+> > present from the introduction of this functionality and acknowledged
+> > for more than 9 month now. The goal of this patch is to fix it without
+> > introducing too much change. We are spending too much time "improving"
+> > things and forgetting that basic functionality is broken.
+>
+> [...]
+>
+> Thank you for your work. I understand your POV but I think that Andrei's
+> questions
+> are valid too. I know that this sounds stupid but please be patient. We
+> are trying
+> to rectify all GRUB2 maintenance issues. Unfortunately it takes time
+> especially if
+> backlog is huge. Personally I can promise that I will do my best to get
+> your fixes
+> into 2.02 release. However, we need your support and a bit of
+> understanding too.
+>
+> Daniel
+>
+
+--001a114077b246638a0543b5d0de
+Content-Type: text/html; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-14.12.2016 01:45, Paul Menzel =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
-> Dear Andrei,
->=20
->=20
-> I am sorry for the late reply.
->=20
->=20
-> Am Samstag, den 26.11.2016, 20:07 +0300 schrieb Andrei Borzenkov:
->> 26.11.2016 19:48, Paul Menzel =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
->=20
->>> Using Debian Sid/unstable with GCC 6.2, which has PIE enabled by
->>> default *in Debian* since some time [1], building GRUB for the platfo=
-rm
->>> *coreboot* fails.
->>>
->>> ```
->>> $ gcc --version
->>> gcc (Debian 6.2.1-5) 6.2.1 20161124
->>> [=E2=80=A6]
->>> $ ld --version
->>> GNU ld (GNU Binutils for Debian) 2.27.51.20161124
->>> [=E2=80=A6]
->>> $ git log --oneline | head -1
->>> 0d23457 efi: Move fdt helper into own file
->>> $ ./autogen.sh
->>> [=E2=80=A6]
->>> $ mkdir build
->>> $ cd build
->>> $ ../configure --with-platform=3Dcoreboot
->>> [=E2=80=A6]
->>> $ make -j
->>> [=E2=80=A6]
->>> gcc -DHAVE_CONFIG_H -I. -I../../grub-core -I..  -Wall -W  -DGRUB_MACH=
-INE_COREBOOT=3D1 -DGRUB_MACHINE=3DI386_COREBOOT -m32 -nostdinc -isystem /=
-usr/lib/gcc/i686-linux-gnu/6/include -I../../include -I../include -DGRUB_=
-FILE=3D\"bus/usb/serial/common.c\" -I. -I../../grub-core -I.. -I../.. -I.=
-=2E/../include -I../include -I../../grub-core/lib/libgcrypt-grub/src/    =
--D_FILE_OFFSET_BITS=3D64 -Os -Wall -W -Wshadow -Wpointer-arith -Wundef -W=
-char-subscripts -Wcomment -Wdeprecated-declarations -Wdisabled-optimizati=
-on -Wdiv-by-zero -Wfloat-equal -Wformat-extra-args -Wformat-security -Wfo=
-rmat-y2k -Wimplicit -Wimplicit-function-declaration -Wimplicit-int -Wmain=
- -Wmissing-braces -Wmissing-format-attribute -Wmultichar -Wparentheses -W=
-return-type -Wsequence-point -Wshadow -Wsign-compare -Wswitch -Wtrigraphs=
- -Wunknown-pragmas -Wunused -Wunused-function -Wunused-label -Wunused-par=
-ameter -Wunused-value  -Wunused-variable -Wwrite-strings -Wnested-externs=
- -Wstrict-prototypes -g -Wredundant-decls -Wmissing-prototypes -Wmissing-=
-declarations  -Wextra -Wattributes -Wendif-labels -Winit-self -Wint-to-po=
-inter-cast -Winvalid-pch -Wmissing-field-initializers -Wnonnull -Woverflo=
-w -Wvla -Wpointer-to-int-cast -Wstrict-aliasing -Wvariadic-macros -Wvolat=
-ile-register-var -Wpointer-sign -Wmissing-include-dirs -Wmissing-prototyp=
-es -Wmissing-declarations -Wformat=3D2 -march=3Di386 -m32 -mrtd -mregparm=
-=3D3 -falign-jumps=3D1 -falign-loops=3D1 -falign-functions=3D1 -freg-stru=
-ct-return -mno-mmx -mno-sse -mno-sse2 -mno-sse3 -mno-3dnow -msoft-float -=
-fno-dwarf2-cfi-asm -mno-stack-arg-probe -fno-asynchronous-unwind-tables -=
-fno-unwind-tables -Qn -fno-PIE -fno-pie -fno-stack-protector -Wtrampoline=
-s -Werror   -ffreestanding   -MT bus/usb/serial/usbserial_common_module-c=
-ommon.o -MD -MP -MF bus/usb/serial/.deps-core/usbserial_common_module-com=
-mon.Tpo -c -o bus/usb/serial/usbserial_common_module-common.o `test -f 'b=
-us/usb/serial/common.c' || echo '../../grub-core/'`bus/usb/serial/common.=
-c
->>> /usr/bin/ld: -r and -pie may not be used together
->>> collect2: error: ld returned 1 exit status
->>> Makefile:27010: die Regel f=C3=BCr Ziel =E2=80=9Etrig.module=E2=80=9C=
- scheiterte
->>> make[3]: *** [trig.module] Fehler 1
->>> make[3]: *** Es wird auf noch nicht beendete Prozesse gewartet...
->>> [=E2=80=A6]
->>> ```
->>>
->>> Should PIE be disabled explicitly?
->>>
->>>
->>
->> Does patch in this message work for you?
->>
->> http://lists.gnu.org/archive/html/bug-grub/2016-11/msg00011.html
->=20
-> Yes, with this patch applied, I could successfully build GRUB.
->=20
->=20
+<div dir=3D"ltr">Hi,<div><br></div><div>&gt;=C2=A0<span style=3D"font-size:=
+12.8px">please be patient</span></div><div><span style=3D"font-size:12.8px"=
+>I&#39;m not in a hurry. Like probably everyone else I have a fork repo whe=
+re all changes are present. Just wanted to rely more on upstream in the fut=
+ure</span></div><div><br></div><div>&gt;=C2=A0<span style=3D"font-size:12.8=
+px">Unfortunately it takes time especially if=C2=A0</span><span style=3D"fo=
+nt-size:12.8px">backlog is huge</span></div><div><span style=3D"font-size:1=
+2.8px">That is my point: if environment is more friendly, probably you woul=
+d get more help in working through backlog</span></div><div><span style=3D"=
+font-size:12.8px"><br></span></div><div><span style=3D"font-size:12.8px">Bu=
+t, anyway, back to the patch: I recovered some of the context of my code, s=
+o here are the details</span></div><div><span style=3D"font-size:12.8px"><b=
+r></span></div><div><span style=3D"color:rgb(80,0,80);font-size:12.8px">&gt=
+; I think this loop is overcomplicated. In all other places we assume that<=
+/span><br style=3D"color:rgb(80,0,80);font-size:12.8px"><span style=3D"colo=
+r:rgb(80,0,80);font-size:12.8px">&gt; short read from grub_file_read means =
+error.</span></div><div><span style=3D"color:rgb(80,0,80);font-size:12.8px"=
+>This loop validates incorrect (or even bogus) signature format.</span></di=
+v><div><span style=3D"color:rgb(80,0,80);font-size:12.8px">The format shoul=
+d be (simplified) |total len|subpack1|subpack2|....</span></div><div><font =
+color=3D"#500050"><span style=3D"font-size:12.8px">Each subpacket has its o=
+wn length specified as well</span></font></div><div><font color=3D"#500050"=
+><span style=3D"font-size:12.8px">This loop tries to verify that the overal=
+l processed packet length match.</span></font></div><div><font color=3D"#50=
+0050"><span style=3D"font-size:12.8px">Since we we process arbitrary length=
+ here, I do not see a better approach</span></font></div><div><font color=
+=3D"#500050"><span style=3D"font-size:12.8px"><br></span></font></div><div>=
+<font color=3D"#500050"><span style=3D"font-size:12.8px">As for other conce=
+rns I commented in my previous reply to the patch.</span></font></div><div>=
+<font color=3D"#500050"><span style=3D"font-size:12.8px"><br></span></font>=
+</div><div><font color=3D"#500050"><span style=3D"font-size:12.8px">Thank y=
+ou.</span></font></div><div class=3D"gmail_extra"><br><div class=3D"gmail_q=
+uote">On Mon, Dec 12, 2016 at 1:20 PM, Daniel Kiper <span dir=3D"ltr">&lt;<=
+a href=3D"mailto:dkiper@net-space.pl" target=3D"_blank">dkiper@net-space.pl=
+</a>&gt;</span> wrote:<br><blockquote class=3D"gmail_quote" style=3D"margin=
+:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,204);padding-left:1ex"=
+>Hi Ignat,<br>
+<span class=3D"m_-3241768839966435030gmail-"><br>
+On Sun, Dec 11, 2016 at 02:51:00PM +0000, Ignat Korchagin wrote:<br>
+&gt; General thoughts:<br>
+&gt; Just a reminder: this patch tries to fix a BUG in code, which was<br>
+&gt; present from the introduction of this functionality and acknowledged<b=
+r>
+&gt; for more than 9 month now. The goal of this patch is to fix it without=
+<br>
+&gt; introducing too much change. We are spending too much time &quot;impro=
+ving&quot;<br>
+&gt; things and forgetting that basic functionality is broken.<br>
+<br>
+</span>[...]<br>
+<br>
+Thank you for your work. I understand your POV but I think that Andrei&#39;=
+s questions<br>
+are valid too. I know that this sounds stupid but please be patient. We are=
+ trying<br>
+to rectify all GRUB2 maintenance issues. Unfortunately it takes time especi=
+ally if<br>
+backlog is huge. Personally I can promise that I will do my best to get you=
+r fixes<br>
+into 2.02 release. However, we need your support and a bit of understanding=
+ too.<br>
+<span class=3D"m_-3241768839966435030gmail-HOEnZb"><font color=3D"#888888">=
+<br>
+Daniel<br>
+</font></span></blockquote></div><br></div></div>
 
-OK, committed.
-
-
---Augs35h8AI26ndn3HoQQpi3TFFLt8lMu8--
-
---2rVIRKEHhDiXVGR8h2Vigq8w8bDaC7Vl4
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v2
-
-iEYEARECAAYFAlhRhf8ACgkQR6LMutpd94xzdQCg0irdxyCFtmc3ib/BP4MzzkOs
-s5sAnRKI7hf5yiYgm5pDYN6xYaErohNA
-=PfNn
------END PGP SIGNATURE-----
-
---2rVIRKEHhDiXVGR8h2Vigq8w8bDaC7Vl4--
+--001a114077b246638a0543b5d0de--
 
