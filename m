@@ -1,65 +1,65 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1cIiGp-0000GP-EA
-	for mharc-grub-devel@gnu.org; Sun, 18 Dec 2016 15:41:23 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:54032)
+	id 1cIiKO-0001Dq-1Z
+	for mharc-grub-devel@gnu.org; Sun, 18 Dec 2016 15:45:04 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:54639)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1cIiGn-0000F7-7K
-	for grub-devel@gnu.org; Sun, 18 Dec 2016 15:41:22 -0500
+	(envelope-from <raj.khem@gmail.com>) id 1cIiKL-0001Dc-To
+	for grub-devel@gnu.org; Sun, 18 Dec 2016 15:45:02 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1cIiGk-0007li-7P
-	for grub-devel@gnu.org; Sun, 18 Dec 2016 15:41:21 -0500
-Received: from mail-lf0-x229.google.com ([2a00:1450:4010:c07::229]:33656)
+	(envelope-from <raj.khem@gmail.com>) id 1cIiKK-0000v9-Tj
+	for grub-devel@gnu.org; Sun, 18 Dec 2016 15:45:02 -0500
+Received: from mail-pg0-x236.google.com ([2607:f8b0:400e:c05::236]:33949)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <arvidjaar@gmail.com>) id 1cIiGj-0007kW-W3
-	for grub-devel@gnu.org; Sun, 18 Dec 2016 15:41:18 -0500
-Received: by mail-lf0-x229.google.com with SMTP id c13so41762579lfg.0
-	for <grub-devel@gnu.org>; Sun, 18 Dec 2016 12:41:17 -0800 (PST)
+	(Exim 4.71) (envelope-from <raj.khem@gmail.com>) id 1cIiKK-0000v1-Nv
+	for grub-devel@gnu.org; Sun, 18 Dec 2016 15:45:00 -0500
+Received: by mail-pg0-x236.google.com with SMTP id y62so392677pgy.1
+	for <grub-devel@gnu.org>; Sun, 18 Dec 2016 12:45:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
-	h=subject:to:references:cc:from:message-id:date:user-agent
-	:mime-version:in-reply-to:content-transfer-encoding;
-	bh=l+wcsU5lrw6k3h+w5o+VRiPoApfTXbsGzFo1JQYmwz8=;
-	b=ffzv6T5bc82tLUfXiW4NeK1Z9vyFcp6enBDGdI4NxRGDm4jfuzrjXseHGzpLsBOjGG
-	l4VtTMljRmWbLfqbuD5aYyG8miaeyzNX69W/H1tJO7HnRrAIdtwK07YIOrgmptf9Q8fv
-	78oWDl6zuUHNvDGNIoIzZAZaZhggcqtD2WopoWOJetzuAVK0461PxbNJ238JO75nLTtx
-	QW3Q+Eb85QKhbRasrh9qTt6+Vae/UnE02R7Gk3/7tVN8IjWhRO9wwdNawtErSbm2//h2
-	wVEFkcLdiEhH4HOnXFwRvR9u3OZLd4JLpw7K69QfvrCmpOyH0Lm/JRgzfOtkiDC1PEhP
-	4ANg==
+	h=from:message-id:mime-version:subject:date:in-reply-to:cc:to
+	:references; bh=pUgQQPJiL2AtL5pt6N+qNuavq6kV2rTX6rrF1RcrXak=;
+	b=iAyT9fO9LZAEcnotHkd24UiSt4ExajLC9fdTkHXEsN+f0NygbSxP6GrhiAspbpdssu
+	ZTS4czop42BsOtHoU8B4ZViMoTJYBXICZoiYvjiqUmc9Qp5zI+hXgSbOOCOnUkr4j2HR
+	Y8RtHG6Cy2XMy6v6owZhXtwrkpxnIGXX5X+vZvA+0OaNMuqVZyKGQlmyRD3b5Yc6BxaP
+	Ochg5nN/ZeoH7BJSfzBKIkVDacCiwQYlzjSPXTeRFcA9v25t0eq5wSN7Qt+ERpUc0Zn3
+	UvbcD/1CLOhk+trfPq+6w5iw7ixXKOtfPG0u0reU18W4NAinS9MXs5sH7negoqNq3hUD
+	H+6A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20161025;
-	h=x-gm-message-state:subject:to:references:cc:from:message-id:date
-	:user-agent:mime-version:in-reply-to:content-transfer-encoding;
-	bh=l+wcsU5lrw6k3h+w5o+VRiPoApfTXbsGzFo1JQYmwz8=;
-	b=qZQmKUwTpdAX7w9a467PLslKO5BfM/mJ0aKJBNa/HWn2KqgsBkhvOce5gkto2pKwz7
-	+OCqp9SfkyOwnpbLA6DNJztsUgxHCJ1cH6Yq59wxfl3aRF5vRVHXY+0mQSyF1SrwvzjL
-	XptwbsSlFN8TmCEdXl+HWnMUsjJ+rL+nZQKDSkXSQo8TN7Dc5sXd2X89AfsV4F/FVDN9
-	Fme/VhHewiuY2my97k0Ci/nJcx34c3WZmQpFueb9sKZoF3yITn1HGaRBN546G3w+13ra
-	c6YRy04w8xUF2newFcZ11DMxqNzs18aruzafWMruVXKMIAvTEUxhMK3Ksc5jW0cc/bW8
-	laeA==
-X-Gm-Message-State: AKaTC00q6lBXGKwbsES+WRa/buA/Hkq11cJIQmwD2KALDG9yqNq2BQtgzin4BC2G1BOoeQ==
-X-Received: by 10.25.10.6 with SMTP id 6mr3587682lfk.63.1482093676515;
-	Sun, 18 Dec 2016 12:41:16 -0800 (PST)
-Received: from [192.168.1.44] (ppp109-252-90-110.pppoe.spdop.ru.
-	[109.252.90.110]) by smtp.gmail.com with ESMTPSA id
-	x142sm3168913lfa.32.2016.12.18.12.41.15
+	h=x-gm-message-state:from:message-id:mime-version:subject:date
+	:in-reply-to:cc:to:references;
+	bh=pUgQQPJiL2AtL5pt6N+qNuavq6kV2rTX6rrF1RcrXak=;
+	b=AyWxlhDP1F0o7WZ7jxXumogRFssbR9ZopMSZ6Z9k+hclc+KGWhY6XVzK0It/a4zXp2
+	lJy8Wjh59pzzNmPzZeDNmqMj5vBHYjlVMmLWXWsL5grMRYwSywqlpYrhZ1irl+P0rpsW
+	io6i0dPeVc3m3ew9D0nTthG6xoZMtl1YGsr+AMix9KP8Rxxj5wMi58muywmDl70XGaJA
+	3DO50ZwF2AVyQ3TUBnxLJH32VLRQ1EeUdBUzRWd4iBWBsvSsXEQElU845cE/0U7mUgyy
+	N3aXCuDZV3neuCNAnq752q7ABxGKzaw+9iF8jEVtbj0/J5P8rdKGC3uFY3esLOJROgEK
+	f93A==
+X-Gm-Message-State: AKaTC03c78A72KYv4JA9HTudd7Wr1FRZGrZy6Rgqv27V//N1iLxhjMNwP+gozn2TJWe+xg==
+X-Received: by 10.84.148.203 with SMTP id y11mr28202410plg.29.1482093899683;
+	Sun, 18 Dec 2016 12:44:59 -0800 (PST)
+Received: from ?IPv6:2601:646:8882:b8c:b0a7:7837:b4d7:2ed0?
+	([2601:646:8882:b8c:b0a7:7837:b4d7:2ed0])
+	by smtp.gmail.com with ESMTPSA id
+	b126sm25963368pfg.52.2016.12.18.12.44.58
 	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Sun, 18 Dec 2016 12:41:16 -0800 (PST)
+	Sun, 18 Dec 2016 12:44:59 -0800 (PST)
+From: Khem Raj <raj.khem@gmail.com>
+Message-Id: <E81FE129-9809-4569-A636-C85FDE2A1C07@gmail.com>
+Content-Type: multipart/alternative;
+	boundary="Apple-Mail=_5FB2D4AE-C9AB-4ED2-930B-8671808D6F43"
+Mime-Version: 1.0 (Mac OS X Mail 10.2 \(3259\))
 Subject: Re: [PATCH] include sys/sysmacros.h for getting major() definition
-To: Khem Raj <raj.khem@gmail.com>
+Date: Sun, 18 Dec 2016 12:44:58 -0800
+In-Reply-To: <e7397ee7-4b73-db17-fde0-fb88b4a4cbcd@gmail.com>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
+To: Andrei Borzenkov <arvidjaar@gmail.com>
 References: <1482090557-15453-1-git-send-email-raj.khem@gmail.com>
 	<7403132d-12f4-a41f-7259-d2004c01350f@gmail.com>
 	<9DE3275F-0D26-4757-A74B-9FA574376DBE@gmail.com>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
-From: Andrei Borzenkov <arvidjaar@gmail.com>
-Message-ID: <e7397ee7-4b73-db17-fde0-fb88b4a4cbcd@gmail.com>
-Date: Sun, 18 Dec 2016 23:41:15 +0300
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:45.0) Gecko/20100101
-	Thunderbird/45.5.1
-MIME-Version: 1.0
-In-Reply-To: <9DE3275F-0D26-4757-A74B-9FA574376DBE@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
+	<e7397ee7-4b73-db17-fde0-fb88b4a4cbcd@gmail.com>
+X-Mailer: Apple Mail (2.3259)
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2a00:1450:4010:c07::229
+X-Received-From: 2607:f8b0:400e:c05::236
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -71,17 +71,72 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 18 Dec 2016 20:41:22 -0000
-
-18.12.2016 23:38, Khem Raj пишет:
-> 
-> Thanks for your review. On further investigation the issue seems to be autoconf related
-> with commit
-> http://git.savannah.gnu.org/cgit/grub.git/commit/?id=7a5b301e3adb8e054288518a325135a1883c1c6c <http://git.savannah.gnu.org/cgit/grub.git/commit/?id=7a5b301e3adb8e054288518a325135a1883c1c6c>
-> 
-> grub is using AC_HEADER_MAJOR to find this out, however the check is failing
-
-Please attach config.log.
+X-List-Received-Date: Sun, 18 Dec 2016 20:45:02 -0000
 
 
+--Apple-Mail=_5FB2D4AE-C9AB-4ED2-930B-8671808D6F43
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain;
+	charset=utf-8
+
+
+> On Dec 18, 2016, at 12:41 PM, Andrei Borzenkov <arvidjaar@gmail.com> =
+wrote:
+>=20
+> 18.12.2016 23:38, Khem Raj =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
+>>=20
+>> Thanks for your review. On further investigation the issue seems to =
+be autoconf related
+>> with commit
+>> =
+http://git.savannah.gnu.org/cgit/grub.git/commit/?id=3D7a5b301e3adb8e05428=
+8518a325135a1883c1c6c =
+<http://git.savannah.gnu.org/cgit/grub.git/commit/?id=3D7a5b301e3adb8e0542=
+88518a325135a1883c1c6c>
+>>=20
+>> grub is using AC_HEADER_MAJOR to find this out, however the check is =
+failing
+>=20
+> Please attach config.log.
+>=20
+>=20
+
+Its big so instead I pasted it here
+http://sprunge.us/DFBP <http://sprunge.us/DFBP>
+
+
+
+--Apple-Mail=_5FB2D4AE-C9AB-4ED2-930B-8671808D6F43
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/html;
+	charset=utf-8
+
+<html><head><meta http-equiv=3D"Content-Type" content=3D"text/html =
+charset=3Dutf-8"></head><body style=3D"word-wrap: break-word; =
+-webkit-nbsp-mode: space; -webkit-line-break: after-white-space;" =
+class=3D""><br class=3D""><div><blockquote type=3D"cite" class=3D""><div =
+class=3D"">On Dec 18, 2016, at 12:41 PM, Andrei Borzenkov &lt;<a =
+href=3D"mailto:arvidjaar@gmail.com" class=3D"">arvidjaar@gmail.com</a>&gt;=
+ wrote:</div><br class=3D"Apple-interchange-newline"><div class=3D""><div =
+class=3D"">18.12.2016 23:38, Khem Raj =D0=BF=D0=B8=D1=88=D0=B5=D1=82:<br =
+class=3D""><blockquote type=3D"cite" class=3D""><br class=3D"">Thanks =
+for your review. On further investigation the issue seems to be autoconf =
+related<br class=3D"">with commit<br class=3D""><a =
+href=3D"http://git.savannah.gnu.org/cgit/grub.git/commit/?id=3D7a5b301e3ad=
+b8e054288518a325135a1883c1c6c" =
+class=3D"">http://git.savannah.gnu.org/cgit/grub.git/commit/?id=3D7a5b301e=
+3adb8e054288518a325135a1883c1c6c</a> &lt;<a =
+href=3D"http://git.savannah.gnu.org/cgit/grub.git/commit/?id=3D7a5b301e3ad=
+b8e054288518a325135a1883c1c6c" =
+class=3D"">http://git.savannah.gnu.org/cgit/grub.git/commit/?id=3D7a5b301e=
+3adb8e054288518a325135a1883c1c6c</a>&gt;<br class=3D""><br class=3D"">grub=
+ is using AC_HEADER_MAJOR to find this out, however the check is =
+failing<br class=3D""></blockquote><br class=3D"">Please attach =
+config.log.<br class=3D""><br class=3D""><br =
+class=3D""></div></div></blockquote><br class=3D""></div><div>Its big so =
+instead I pasted it here</div><div><a href=3D"http://sprunge.us/DFBP" =
+class=3D"">http://sprunge.us/DFBP</a></div><div><br class=3D""></div><br =
+class=3D""></body></html>=
+
+--Apple-Mail=_5FB2D4AE-C9AB-4ED2-930B-8671808D6F43--
 
