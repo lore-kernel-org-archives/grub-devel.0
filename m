@@ -1,36 +1,36 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1cKLcn-0000k7-LX
+	id 1cKLcn-0000kT-TP
 	for mharc-grub-devel@gnu.org; Fri, 23 Dec 2016 03:54:49 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:47171)
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:47203)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <kengyu@hpe.com>) id 1cKLcY-0000e7-D1
-	for grub-devel@gnu.org; Fri, 23 Dec 2016 03:54:38 -0500
+	(envelope-from <kengyu@hpe.com>) id 1cKLcd-0000fm-DC
+	for grub-devel@gnu.org; Fri, 23 Dec 2016 03:54:42 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <kengyu@hpe.com>) id 1cKLcX-0005SV-9A
-	for grub-devel@gnu.org; Fri, 23 Dec 2016 03:54:34 -0500
-Received: from g2t2352.austin.hpe.com ([15.233.44.25]:44559)
+	(envelope-from <kengyu@hpe.com>) id 1cKLcb-0005UF-AH
+	for grub-devel@gnu.org; Fri, 23 Dec 2016 03:54:39 -0500
+Received: from g2t2354.austin.hpe.com ([15.233.44.27]:18295)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <kengyu@hpe.com>) id 1cKLcX-0005Rs-1Z
-	for grub-devel@gnu.org; Fri, 23 Dec 2016 03:54:33 -0500
+	(Exim 4.71) (envelope-from <kengyu@hpe.com>) id 1cKLcb-0005U1-1k
+	for grub-devel@gnu.org; Fri, 23 Dec 2016 03:54:37 -0500
 Received: from g2t2360.austin.hpecorp.net (g2t2360.austin.hpecorp.net
 	[16.196.225.135])
-	by g2t2352.austin.hpe.com (Postfix) with ESMTP id 311BC43;
-	Fri, 23 Dec 2016 08:54:32 +0000 (UTC)
+	by g2t2354.austin.hpe.com (Postfix) with ESMTP id 0F5B74E;
+	Fri, 23 Dec 2016 08:54:36 +0000 (UTC)
 Received: from hpe.com (hpe.asiapacific.hpqcorp.net [16.159.110.186])
-	by g2t2360.austin.hpecorp.net (Postfix) with ESMTP id AE07049;
-	Fri, 23 Dec 2016 08:54:31 +0000 (UTC)
+	by g2t2360.austin.hpecorp.net (Postfix) with ESMTP id 817FF3A;
+	Fri, 23 Dec 2016 08:54:35 +0000 (UTC)
 From: Keng-Yu Lin <kengyu@hpe.com>
 To: grub-devel@gnu.org
 Cc: mchang@suse.com, ken.lin@hpe.com, ljk@hpe.com, michael.ruan@hpe.com,
 	clayc@hpe.com, kengyu@hpe.com
-Subject: [PATCH v2 3/9] Add default port in grub_net_app_protocol
-Date: Fri, 23 Dec 2016 16:54:06 +0800
-Message-Id: <1482483252-8710-4-git-send-email-kengyu@hpe.com>
+Subject: [PATCH 5/9] efinet: UEFI IPv6 PXE support
+Date: Fri, 23 Dec 2016 16:54:08 +0800
+Message-Id: <1482483252-8710-6-git-send-email-kengyu@hpe.com>
 X-Mailer: git-send-email 2.7.4
 In-Reply-To: <1482483252-8710-1-git-send-email-kengyu@hpe.com>
 References: <1482483252-8710-1-git-send-email-kengyu@hpe.com>
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [fuzzy]
-X-Received-From: 15.233.44.25
+X-Received-From: 15.233.44.27
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -42,149 +42,129 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 23 Dec 2016 08:54:38 -0000
+X-List-Received-Date: Fri, 23 Dec 2016 08:54:42 -0000
 
-In this patch, it introduces port 80 as HTTP's default port,
-and port 69 as TFTP's default port.
+From: Michael Chang <mchang@suse.com>
 
-Signed-off-by: Keng-Yu Lin <kengyu@hpe.com>
+When grub2 image is booted from UEFI IPv6 PXE, the DHCPv6 Reply packet is
+cached in firmware buffer which can be obtained by PXE Base Code protocol. The
+network interface can be setup through the parameters in that obtained packet.
+
+Signed-off-by: Michael Chang <mchang@suse.com>
+Signed-off-by: Ken Lin <ken.lin@hpe.com>
 ---
- grub-core/net/http.c | 22 ++++++----------------
- grub-core/net/net.c  |  7 ++++++-
- grub-core/net/tftp.c |  5 ++++-
- include/grub/net.h   |  1 +
- 4 files changed, 17 insertions(+), 18 deletions(-)
+ grub-core/net/drivers/efi/efinet.c | 24 +++++++++++++----
+ include/grub/efi/api.h             | 55 +++++++++++++++++++++++++++++++++++++-
+ 2 files changed, 73 insertions(+), 6 deletions(-)
 
-diff --git a/grub-core/net/http.c b/grub-core/net/http.c
-index f182d7b..08f7580 100644
---- a/grub-core/net/http.c
-+++ b/grub-core/net/http.c
-@@ -29,11 +29,6 @@
+diff --git a/grub-core/net/drivers/efi/efinet.c b/grub-core/net/drivers/efi/efinet.c
+index 5388f95..fc90415 100644
+--- a/grub-core/net/drivers/efi/efinet.c
++++ b/grub-core/net/drivers/efi/efinet.c
+@@ -378,11 +378,25 @@ grub_efi_net_config_real (grub_efi_handle_t hnd, char **device,
+     if (! pxe)
+       continue;
+     pxe_mode = pxe->mode;
+-    grub_net_configure_by_dhcp_ack (card->name, card, 0,
+-				    (struct grub_net_bootp_packet *)
+-				    &pxe_mode->dhcp_ack,
+-				    sizeof (pxe_mode->dhcp_ack),
+-				    1, device, path);
++
++    if (pxe_mode->using_ipv6)
++      {
++	grub_net_configure_by_dhcpv6_reply (card->name, card, 0,
++					    (struct grub_net_dhcp6_packet *)
++					    &pxe_mode->dhcp_ack,
++					    sizeof (pxe_mode->dhcp_ack),
++					    1, device, path);
++	if (grub_errno)
++	  grub_print_error ();
++      }
++    else
++      {
++	grub_net_configure_by_dhcp_ack (card->name, card, 0,
++					(struct grub_net_bootp_packet *)
++					&pxe_mode->dhcp_ack,
++					sizeof (pxe_mode->dhcp_ack),
++					1, device, path);
++      }
+     return;
+   }
+ }
+diff --git a/include/grub/efi/api.h b/include/grub/efi/api.h
+index c7c9f0e..92f9b5a 100644
+--- a/include/grub/efi/api.h
++++ b/include/grub/efi/api.h
+@@ -1452,14 +1452,67 @@ typedef struct grub_efi_simple_text_output_interface grub_efi_simple_text_output
  
- GRUB_MOD_LICENSE ("GPLv3+");
+ typedef grub_uint8_t grub_efi_pxe_packet_t[1472];
  
--enum
--  {
--    HTTP_PORT = 80
--  };
--
- 
- typedef struct http_data
++typedef struct {
++  grub_uint8_t addr[4];
++} grub_efi_pxe_ipv4_address_t;
++
++typedef struct {
++  grub_uint8_t addr[16];
++} grub_efi_pxe_ipv6_address_t;
++
++typedef struct {
++  grub_uint8_t addr[32];
++} grub_efi_pxe_mac_address_t;
++
++typedef union {
++    grub_uint32_t addr[4];
++    grub_efi_pxe_ipv4_address_t v4;
++    grub_efi_pxe_ipv6_address_t v6;
++} grub_efi_pxe_ip_address_t;
++
++#define GRUB_EFI_PXE_BASE_CODE_MAX_IPCNT 8
++typedef struct {
++    grub_uint8_t filters;
++    grub_uint8_t ip_cnt;
++    grub_uint16_t reserved;
++    grub_efi_pxe_ip_address_t ip_list[GRUB_EFI_PXE_BASE_CODE_MAX_IPCNT];
++} grub_efi_pxe_ip_filter_t;
++
++typedef struct {
++    grub_efi_pxe_ip_address_t ip_addr;
++    grub_efi_pxe_mac_address_t mac_addr;
++} grub_efi_pxe_arp_entry_t;
++
++typedef struct {
++    grub_efi_pxe_ip_address_t ip_addr;
++    grub_efi_pxe_ip_address_t subnet_mask;
++    grub_efi_pxe_ip_address_t gw_addr;
++} grub_efi_pxe_route_entry_t;
++
++
++#define GRUB_EFI_PXE_BASE_CODE_MAX_ARP_ENTRIES 8
++#define GRUB_EFI_PXE_BASE_CODE_MAX_ROUTE_ENTRIES 8
++
+ typedef struct grub_efi_pxe_mode
  {
-@@ -319,7 +314,7 @@ http_establish (struct grub_file *file, grub_off_t offset, int initial)
- 			   + sizeof ("GET ") - 1
- 			   + grub_strlen (data->filename)
- 			   + sizeof (" HTTP/1.1\r\nHost: ") - 1
--			   + grub_strlen (server) + sizeof (":XXXXXXXXXX")
-+			   + grub_strlen (server) + sizeof (":XXXXX") /* 0~65535 */
- 			   + sizeof ("\r\nUser-Agent: " PACKAGE_STRING
- 				     "\r\n") - 1
- 			   + sizeof ("Range: bytes=XXXXXXXXXXXXXXXXXXXX"
-@@ -367,14 +362,8 @@ http_establish (struct grub_file *file, grub_off_t offset, int initial)
-   grub_memcpy (ptr, file->device->net->server,
- 	       grub_strlen (file->device->net->server));
+-  grub_uint8_t unused[52];
++  grub_uint8_t started;
++  grub_uint8_t ipv6_available;
++  grub_uint8_t ipv6_supported;
++  grub_uint8_t using_ipv6;
++  grub_uint8_t unused[16];
++  grub_efi_pxe_ip_address_t station_ip;
++  grub_efi_pxe_ip_address_t subnet_mask;
+   grub_efi_pxe_packet_t dhcp_discover;
+   grub_efi_pxe_packet_t dhcp_ack;
+   grub_efi_pxe_packet_t proxy_offer;
+   grub_efi_pxe_packet_t pxe_discover;
+   grub_efi_pxe_packet_t pxe_reply;
++  grub_efi_pxe_packet_t pxe_bis_reply;
++  grub_efi_pxe_ip_filter_t ip_filter;
++  grub_uint32_t arp_cache_entries;
++  grub_efi_pxe_arp_entry_t arp_cache[GRUB_EFI_PXE_BASE_CODE_MAX_ARP_ENTRIES];
++  grub_uint32_t route_table_entries;
++  grub_efi_pxe_route_entry_t route_table[GRUB_EFI_PXE_BASE_CODE_MAX_ROUTE_ENTRIES];
+ } grub_efi_pxe_mode_t;
  
--  if (port)
--    {
--      ptr = nb->tail;
--      grub_snprintf ((char *) ptr,
--	  sizeof (":XXXXXXXXXX"),
--	  ":%d",
--	  port);
--    }
-+  ptr = nb->tail;
-+  grub_snprintf ((char *) ptr, sizeof (":XXXXX"), ":%d", port);
- 
-   ptr = nb->tail;
-   err = grub_netbuff_put (nb, 
-@@ -402,9 +391,9 @@ http_establish (struct grub_file *file, grub_off_t offset, int initial)
-   grub_memcpy (ptr, "\r\n", 2);
- 
-   grub_dprintf ("http", "opening path %s on host %s TCP port %d\n",
--		data->filename, server, port ? port : HTTP_PORT);
-+		data->filename, server, port );
-   data->sock = grub_net_tcp_open (server,
--				  port ? port : HTTP_PORT, http_receive,
-+				  port, http_receive,
- 				  http_err, http_err,
- 				  file);
-   if (!data->sock)
-@@ -558,6 +547,7 @@ http_packets_pulled (struct grub_file *file)
- static struct grub_net_app_protocol grub_http_protocol = 
-   {
-     .name = "http",
-+    .default_port = 80,
-     .open = http_open,
-     .close = http_close,
-     .seek = http_seek,
-diff --git a/grub-core/net/net.c b/grub-core/net/net.c
-index 5cc0d2f..2b329ee 100644
---- a/grub-core/net/net.c
-+++ b/grub-core/net/net.c
-@@ -1272,7 +1272,7 @@ grub_net_open_real (const char *name)
-   char *host;
-   grub_size_t protnamelen;
-   int try;
--  int port = 0;
-+  int port = -1;
- 
-   if (grub_strncmp (name, "pxe:", sizeof ("pxe:") - 1) == 0)
-     {
-@@ -1341,6 +1341,10 @@ grub_net_open_real (const char *name)
- 	{
- 	  if (grub_strchr (port_start + 1, ':'))
- 	    {
-+	      /* If the second ':' is found and there is no '[' nor ']',
-+	         this indicates this is an ipv6 address without brackets.
-+	         Bracket the address here.
-+	       */
- 	      int iplen = grub_strlen (server);
- 	      /* bracket bare ipv6 addrs */
- 	      host = grub_malloc (iplen + 3);
-@@ -1390,6 +1394,7 @@ grub_net_open_real (const char *name)
- 		return NULL;
- 	      }
- 	    ret->protocol = proto;
-+	    if (port == -1) port = proto->default_port;
- 	    ret->port = port;
- 	    ret->server = host;
- 	    ret->fs = &grub_net_fs;
-diff --git a/grub-core/net/tftp.c b/grub-core/net/tftp.c
-index a0817a0..658921b 100644
---- a/grub-core/net/tftp.c
-+++ b/grub-core/net/tftp.c
-@@ -391,8 +391,10 @@ tftp_open (struct grub_file *file, const char *filename)
-       return err;
-     }
- 
-+  grub_dprintf ("tftp","opening host %s UDP port %d\n",
-+		    file->device->net->server, port);
-   data->sock = grub_net_udp_open (addr,
--				  port ? port : TFTP_SERVER_PORT, tftp_receive,
-+				  port, tftp_receive,
- 				  file);
-   if (!data->sock)
-     {
-@@ -492,6 +494,7 @@ tftp_packets_pulled (struct grub_file *file)
- static struct grub_net_app_protocol grub_tftp_protocol = 
-   {
-     .name = "tftp",
-+    .default_port = 69,
-     .open = tftp_open,
-     .close = tftp_close,
-     .packets_pulled = tftp_packets_pulled
-diff --git a/include/grub/net.h b/include/grub/net.h
-index ccc169c..d13ee61 100644
---- a/include/grub/net.h
-+++ b/include/grub/net.h
-@@ -257,6 +257,7 @@ struct grub_net_app_protocol
-   struct grub_net_app_protocol *next;
-   struct grub_net_app_protocol **prev;
-   const char *name;
-+  int default_port;
-   grub_err_t (*dir) (grub_device_t device, const char *path,
- 		     int (*hook) (const char *filename,
- 				  const struct grub_dirhook_info *info));
+ typedef struct grub_efi_pxe
 -- 
 2.7.4
 
