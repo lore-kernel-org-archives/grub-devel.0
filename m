@@ -1,34 +1,34 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1cLtOz-0007Qy-Go
-	for mharc-grub-devel@gnu.org; Tue, 27 Dec 2016 10:10:57 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:33629)
+	id 1cLtYf-0001Fa-IS
+	for mharc-grub-devel@gnu.org; Tue, 27 Dec 2016 10:20:57 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:35054)
 	by lists.gnu.org with esmtp (Exim 4.71)
 	(envelope-from <paulepanter@users.sourceforge.net>)
-	id 1cLtOx-0007Qe-NV
-	for grub-devel@gnu.org; Tue, 27 Dec 2016 10:10:56 -0500
+	id 1cLtYa-0001FE-Bu
+	for grub-devel@gnu.org; Tue, 27 Dec 2016 10:20:54 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
 	(envelope-from <paulepanter@users.sourceforge.net>)
-	id 1cLtOs-0006o3-QW
-	for grub-devel@gnu.org; Tue, 27 Dec 2016 10:10:55 -0500
-Received: from mail.gw90.de ([2a01:4f8:100:7463::3]:42995)
+	id 1cLtYW-0000wl-Vo
+	for grub-devel@gnu.org; Tue, 27 Dec 2016 10:20:52 -0500
+Received: from mail.gw90.de ([2a01:4f8:100:7463::3]:43012)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
 	(Exim 4.71) (envelope-from <paulepanter@users.sourceforge.net>)
-	id 1cLtOs-0006kX-7f
-	for grub-devel@gnu.org; Tue, 27 Dec 2016 10:10:50 -0500
+	id 1cLtYW-0000wb-Q7
+	for grub-devel@gnu.org; Tue, 27 Dec 2016 10:20:48 -0500
 Received: from ipservice-092-214-153-236.092.214.pools.vodafone-ip.de
 	([92.214.153.236] helo=mattotaupa)
 	by mail.gw90.de with esmtpsa (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
 	(Exim 4.84_2) (envelope-from <paulepanter@users.sourceforge.net>)
-	id 1cLtOh-0005wC-LU
-	for grub-devel@gnu.org; Tue, 27 Dec 2016 15:10:40 +0000
-Message-ID: <1482851432.3916.196.camel@users.sourceforge.net>
-Subject: Build error with clang 4.0
+	id 1cLtYT-0005ww-Vt
+	for grub-devel@gnu.org; Tue, 27 Dec 2016 15:20:46 +0000
+Message-ID: <1482852038.3916.198.camel@users.sourceforge.net>
+Subject: [PATCH] INSTALL: Remove spaces from blank line
 From: Paul Menzel <paulepanter@users.sourceforge.net>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Date: Tue, 27 Dec 2016 16:10:32 +0100
+Date: Tue, 27 Dec 2016 16:20:38 +0100
 Content-Type: multipart/signed; micalg="pgp-sha1";
 	protocol="application/pgp-signature"; 
-	boundary="=-rgtF2SD+M7M8UyWKzU8t"
+	boundary="=-o6Mwvn74cfkALVeLCE5v"
 X-Mailer: Evolution 3.22.3-1 
 Mime-Version: 1.0
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
@@ -44,54 +44,49 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 27 Dec 2016 15:10:56 -0000
+X-List-Received-Date: Tue, 27 Dec 2016 15:20:54 -0000
 
 
---=-rgtF2SD+M7M8UyWKzU8t
+--=-o6Mwvn74cfkALVeLCE5v
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: base64
+Content-Transfer-Encoding: quoted-printable
 
-RGVhciBHUlVCIGZvbGtzLAoKClVzaW5nIENsYW5nIDQuMCB0aGUgYnVpbGQgZmFpbHMgd2l0aCB0
-aGUgZXJyb3IgYmVsb3cuCgpgYGAKJCBzdWRvIGFwdCBpbnN0YWxsIGNsYW5nLTQuMCAjIERlYmlh
-biBTaWQvdW5zdGFibGUKJCBjbGFuZy00LjAgLS12ZXJzaW9uCmNsYW5nIHZlcnNpb24gNC4wLjAt
-c3ZuMjg2MjI1LTEgKHRydW5rKQpUYXJnZXQ6IGk2ODYtcGMtbGludXgtZ251ClRocmVhZCBtb2Rl
-bDogcG9zaXgKSW5zdGFsbGVkRGlyOiAvdXNyL2JpbgokIGdpdCBsb2cgLS1vbmVsaW5lIC0xCmNl
-OTU1NDljYyBlZmk6IHByb3Blcmx5IHRlcm1pbmF0ZSBmaWxlcGF0aCB3aXRoIE5VTEwgaW4gY2hh
-aW5sb2FkZXIKJCAuL2F1dG9jb25mLnNoCiQgQ0M9Y2xhbmctNC4wIC4uL2dydWIvY29uZmlndXJl
-IC0td2l0aC1wbGF0Zm9ybT1jb3JlYm9vdCAtLWVuYWJsZS1ib290LXRpbWUKJCBtYWtlIC1qClvi
-gKZdCi4uL2dydWIvZ3J1Yi1jb3JlL2ZzL2hmcy5jOjY5OToxMDogZXJyb3I6IHRha2luZyBhZGRy
-ZXNzIG9mIHBhY2tlZCBtZW1iZXIgJ2NhdGFsb2dfcmVjcycgb2YgY2xhc3Mgb3Igc3RydWN0dXJl
-ICdncnViX2hmc19zYmxvY2snIG1heSByZXN1bHQgaW4gYW4gdW5hbGlnbmVkIHBvaW50ZXIKwqDC
-oMKgwqDCoMKgdmFsdWUgWy1XZXJyb3IsLVdhZGRyZXNzLW9mLXBhY2tlZC1tZW1iZXJdCsKgwqDC
-oMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKg
-wqDCoMKgwqDCoMKgwqDCoMKgPyAoJmRhdGEtPnNibG9jay5jYXRhbG9nX3JlY3MpCsKgwqDCoMKg
-wqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDC
-oMKgwqDCoMKgwqDCoMKgwqDCoMKgwqBefn5+fn5+fn5+fn5+fn5+fn5+fn5+fn5+Ci4uL2dydWIv
-Z3J1Yi1jb3JlL2ZzL2hmcy5jOjcwMDoxMDogZXJyb3I6IHRha2luZyBhZGRyZXNzIG9mIHBhY2tl
-ZCBtZW1iZXIgJ2V4dGVudF9yZWNzJyBvZiBjbGFzcyBvciBzdHJ1Y3R1cmUgJ2dydWJfaGZzX3Ni
-bG9jaycgbWF5IHJlc3VsdCBpbiBhbiB1bmFsaWduZWQgcG9pbnRlcgrCoMKgwqDCoMKgwqB2YWx1
-ZSBbLVdlcnJvciwtV2FkZHJlc3Mtb2YtcGFja2VkLW1lbWJlcl0KwqDCoMKgwqDCoMKgwqDCoMKg
-wqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDC
-oMKgwqA6ICgmZGF0YS0+c2Jsb2NrLmV4dGVudF9yZWNzKSk7CsKgwqDCoMKgwqDCoMKgwqDCoMKg
-wqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDC
-oMKgwqDCoMKgwqBefn5+fn5+fn5+fn5+fn5+fn5+fn5+fn4KW+KApl0KYGBgCgpUaGUgYnVpbGQg
-c3VjY2VlZHMgdXNpbmcgZ2NjIChEZWJpYW4gNi4yLjEtNykgNi4yLjEgMjAxNjEyMTUsIHNvIEkg
-YW0KdW5zdXJlIGlmIHRoaXMgaXMgYSBDbGFuZyBpc3N1ZS4KCgpLaW5kIHJlZ2FyZHMsCgpQYXVs
+Date: Tue, 27 Dec 2016 16:15:34 +0100
 
+---
+=C2=A0INSTALL | 2 +-
+=C2=A01 file changed, 1 insertion(+), 1 deletion(-)
 
-
---=-rgtF2SD+M7M8UyWKzU8t
+diff --git a/INSTALL b/INSTALL
+index e5b081105..0c8ef51ec 100644
+--- a/INSTALL
++++ b/INSTALL
+@@ -101,7 +101,7 @@ The simplest way to compile this package is:
+=C2=A0
+=C2=A0=C2=A0=C2=A02. Skip this and following step if you use release tarbal=
+l and proceed to
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0step 4. If you want translations type `=
+./linguas.sh'.
+-=C2=A0=C2=A0
++
+=C2=A0=C2=A0=C2=A03. Type `./autogen.sh'.
+=C2=A0
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0* autogen.sh uses python. By default in=
+vocation is "python" but can be
+--=C2=A0
+2.11.0
+--=-o6Mwvn74cfkALVeLCE5v
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: This is a digitally signed message part
 Content-Transfer-Encoding: 7bit
 
 -----BEGIN PGP SIGNATURE-----
 
-iF0EABECAB0WIQQ8+w9d414FAVARIpk9fVorbA4dWAUCWGKEaAAKCRA9fVorbA4d
-WEd8AJ9YmfC3JWEp87PMIhK4ZGKVby/g5wCcDZPSGbQz+TILpiVm+eevMjE6/70=
-=1LDH
+iF0EABECAB0WIQQ8+w9d414FAVARIpk9fVorbA4dWAUCWGKGxwAKCRA9fVorbA4d
+WI5jAJ0bbUKiTwknmxV5gE9vS0/PhyIMmgCfRk7D/38+5vZCWR64y9DRtCq/lzc=
+=eZZn
 -----END PGP SIGNATURE-----
 
---=-rgtF2SD+M7M8UyWKzU8t--
+--=-o6Mwvn74cfkALVeLCE5v--
 
 
