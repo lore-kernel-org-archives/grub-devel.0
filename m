@@ -1,39 +1,39 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1cVovZ-0000AJ-At
-	for mharc-grub-devel@gnu.org; Mon, 23 Jan 2017 19:25:37 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:49872)
+	id 1cVp2W-00029U-DR
+	for mharc-grub-devel@gnu.org; Mon, 23 Jan 2017 19:32:48 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:51178)
 	by lists.gnu.org with esmtp (Exim 4.71)
 	(envelope-from <prvs=019756dbb8=mjg59@codon.org.uk>)
-	id 1cVovW-00009k-6C
-	for grub-devel@gnu.org; Mon, 23 Jan 2017 19:25:35 -0500
+	id 1cVp2T-00029I-JC
+	for grub-devel@gnu.org; Mon, 23 Jan 2017 19:32:46 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
 	(envelope-from <prvs=019756dbb8=mjg59@codon.org.uk>)
-	id 1cVovU-00058G-5j
-	for grub-devel@gnu.org; Mon, 23 Jan 2017 19:25:34 -0500
-Received: from cavan.codon.org.uk ([2a00:1098:0:80:1000:c:0:1]:56288)
+	id 1cVp2S-0007qg-55
+	for grub-devel@gnu.org; Mon, 23 Jan 2017 19:32:45 -0500
+Received: from cavan.codon.org.uk ([2a00:1098:0:80:1000:c:0:1]:56321)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_128_CBC_SHA1:16)
 	(Exim 4.71) (envelope-from <prvs=019756dbb8=mjg59@codon.org.uk>)
-	id 1cVovT-00057e-RN
-	for grub-devel@gnu.org; Mon, 23 Jan 2017 19:25:32 -0500
+	id 1cVp2R-0007p5-RZ
+	for grub-devel@gnu.org; Mon, 23 Jan 2017 19:32:44 -0500
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=codon.org.uk;
 	s=63138784; h=Subject:Message-Id:Date:Cc:To:From;
-	bh=30faZN7gLPEK2/pwTpypzkK7TCNkOFNVIsD5kzGzcnY=; 
-	b=A9h8Fe7y3n8ERZa9rhW1DSQ+03L0N+SIml+zvffMWFPMTBPtF2ZKVDqwMTmmNn3fl9XbxsTD+qJLxcnTJN+o9U1vO47e24kv2qCtOkh0Px/BgWFkiL6+oKuZ83bJb5vzlrMOev6LPx2iC+66/KU4XvmPgxNBslFayz9M7A//Xzo=;
+	bh=U2N8AG+L1rVHuIreQErrlRkrBkinie+a7s482JT+gMc=; 
+	b=hYM8GbgIQqyMXnoZd2sOMkPyRwqcotv3zZJr2+dNX8CwF+pd34HHOOaljUQ7JNOFq/t4RGe4jTnY8uOIMX/StpKH5EEAZlPfy3NGoSzN3yA7RNpvdFWWRZADxYY5Wto8DWacjXTMhxUQfOKGkMIL3tHWa7Bmxx9V4rn1FnHP600=;
 Received: from [2603:3024:1c06:3af3:3252:cbff:fee6:e579]
 	(helo=xps13-mjg59.libcore.so) by cavan.codon.org.uk with esmtpsa
 	(TLS1.2:DHE_RSA_AES_256_CBC_SHA256:256) (Exim 4.80)
 	(envelope-from <mjg59@codon.org.uk>)
-	id 1cVovI-0002Or-2G; Tue, 24 Jan 2017 00:25:23 +0000
+	id 1cVp2K-0002RH-VK; Tue, 24 Jan 2017 00:32:40 +0000
 From: Matthew Garrett <mjg59@coreos.com>
 To: grub-devel@gnu.org
 Cc: Matthew Garrett <mjg59@coreos.com>
-Date: Mon, 23 Jan 2017 16:25:06 -0800
-Message-Id: <20170124002506.24070-1-mjg59@coreos.com>
+Date: Mon, 23 Jan 2017 16:32:26 -0800
+Message-Id: <20170124003226.24445-1-mjg59@coreos.com>
 X-Mailer: git-send-email 2.9.3
 X-SA-Do-Not-Run: Yes
 X-SA-Exim-Connect-IP: 2603:3024:1c06:3af3:3252:cbff:fee6:e579
 X-SA-Exim-Mail-From: mjg59@codon.org.uk
-Subject: [PATCH] Add efi getenv command
+Subject: [PATCH] Add fwconfig command
 X-SA-Exim-Version: 4.2.1 (built Mon, 26 Dec 2011 16:54:46 +0000)
 X-SA-Exim-Scanned: Yes (on cavan.codon.org.uk)
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
@@ -49,70 +49,72 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 24 Jan 2017 00:25:35 -0000
+X-List-Received-Date: Tue, 24 Jan 2017 00:32:47 -0000
 
-Add a command to obtain the contents of EFI firmware variables.
+Add a command to read values from the qemu fwcfg store. This allows data
+to be passed from the qemu command line to grub.
+
+Example use:
+
+echo '(hd0,1)' >rootdev
+qemu -fw_cfg opt/rootdev,file=rootdev
+
+fwconfig opt/rootdev root
 ---
- docs/grub.texi                  |   7 ++
- grub-core/Makefile.core.def     |   7 ++
- grub-core/commands/efi/getenv.c | 153 ++++++++++++++++++++++++++++++++++++++++
- 3 files changed, 167 insertions(+)
- create mode 100644 grub-core/commands/efi/getenv.c
+ docs/grub.texi                |   6 +++
+ grub-core/Makefile.core.def   |   6 +++
+ grub-core/commands/fwconfig.c | 121 ++++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 133 insertions(+)
+ create mode 100644 grub-core/commands/fwconfig.c
 
 diff --git a/docs/grub.texi b/docs/grub.texi
-index b9ddb9b..4469638 100644
+index 4469638..4f8a378 100644
 --- a/docs/grub.texi
 +++ b/docs/grub.texi
 @@ -3818,6 +3818,7 @@ you forget a command, you can run the command @command{help}
  * eval::                        Evaluate agruments as GRUB commands
  * export::                      Export an environment variable
  * false::                       Do nothing, unsuccessfully
-+* getenv::                      Retrieve an EFI firmware variable
++* fwconfig::                    Retrieves a value from the qemu fwcfg store
+ * getenv::                      Retrieve an EFI firmware variable
  * gettext::                     Translate a string
  * gptsync::                     Fill an MBR based on GPT entries
- * halt::                        Shut down your computer
-@@ -4258,6 +4259,12 @@ Do nothing, unsuccessfully.  This is mainly useful in control constructs
+@@ -4259,6 +4260,11 @@ Do nothing, unsuccessfully.  This is mainly useful in control constructs
  such as @code{if} and @code{while} (@pxref{Shell-like scripting}).
  @end deffn
  
-+@node getenv
-+@subsection getenv
++@node fwconfig
++@subsection fwconig
++@deffn Command fwconfig fwpath envvar
++Retrieves @var{fwpath} from the qemu fwcfg store and stores it in @var{envvar}
 +
-+@deffn Command getenv [@option{-e}] [@option{-g}] envvar
-+Retrieves an EFI variable with the name provided by @option{-e} and the GUID
-+provied by @option{-g} and stores it in environment variable @var{envvar}
+ @node getenv
+ @subsection getenv
  
- @node gettext
- @subsection gettext
 diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
-index 2dfa22a..db77a7f 100644
+index db77a7f..f6b6f38 100644
 --- a/grub-core/Makefile.core.def
 +++ b/grub-core/Makefile.core.def
-@@ -817,6 +817,13 @@ module = {
+@@ -2362,3 +2362,9 @@ module = {
+   common = loader/i386/xen_file64.c;
+   extra_dist = loader/i386/xen_fileXX.c;
  };
- 
- module = {
-+  name = getenv;
-+  common = commands/efi/getenv.c;
-+  enable = i386_efi;
-+  enable = x86_64_efi;
-+};
 +
 +module = {
-   name = gptsync;
-   common = commands/gptsync.c;
- };
-diff --git a/grub-core/commands/efi/getenv.c b/grub-core/commands/efi/getenv.c
++  name = fwconfig;
++  common = commands/fwconfig.c;
++  enable = x86;
++};
+diff --git a/grub-core/commands/fwconfig.c b/grub-core/commands/fwconfig.c
 new file mode 100644
-index 0000000..5a829f5
+index 0000000..289d167
 --- /dev/null
-+++ b/grub-core/commands/efi/getenv.c
-@@ -0,0 +1,153 @@
-+/* getenv.c - retrieve EFI variables.  */
++++ b/grub-core/commands/fwconfig.c
+@@ -0,0 +1,121 @@
++/* fwconfig.c - command to read config from qemu fwconfig  */
 +/*
 + *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2009  Free Software Foundation, Inc.
-+ *  Copyright (C) 2014  CoreOS, Inc.
++ *  Copyright (C) 2015  CoreOS, Inc.
 + *
 + *  GRUB is free software: you can redistribute it and/or modify
 + *  it under the terms of the GNU General Public License as published by
@@ -128,138 +130,107 @@ index 0000000..5a829f5
 + *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
 + */
 +
-+#include <grub/efi/efi.h>
 +#include <grub/dl.h>
-+#include <grub/env.h>
-+#include <grub/err.h>
-+#include <grub/extcmd.h>
-+#include <grub/i18n.h>
 +#include <grub/misc.h>
++#include <grub/extcmd.h>
++#include <grub/env.h>
++#include <grub/cpu/io.h>
++#include <grub/i18n.h>
 +#include <grub/mm.h>
 +
 +GRUB_MOD_LICENSE ("GPLv3+");
 +
-+static const struct grub_arg_option options_getenv[] = {
-+  {"var-name", 'e', 0,
-+   N_("Environment variable to query"),
-+   N_("VARNAME"), ARG_TYPE_STRING},
-+  {"var-guid", 'g', 0,
-+   N_("GUID of environment variable to query"),
-+   N_("GUID"), ARG_TYPE_STRING},
-+  {"binary", 'b', 0,
-+   N_("Read binary data and represent it as hex"),
-+   0, ARG_TYPE_NONE},
-+  {0, 0, 0, 0, 0, 0}
++#define SELECTOR 0x510
++#define DATA 0x511
++
++#define SIGNATURE_INDEX 0x00
++#define DIRECTORY_INDEX 0x19
++
++static grub_extcmd_t cmd_read_fwconfig;
++
++struct grub_qemu_fwcfgfile {
++  grub_uint32_t size;
++  grub_uint16_t select;
++  grub_uint16_t reserved;
++  char name[56];
 +};
 +
-+enum options_getenv
-+{
-+  GETENV_VAR_NAME,
-+  GETENV_VAR_GUID,
-+  GETENV_BINARY,
-+};
++static const struct grub_arg_option options[] =
++  {
++    {0, 'v', 0, N_("Save read value into variable VARNAME."),
++     N_("VARNAME"), ARG_TYPE_STRING},
++    {0, 0, 0, 0, 0, 0}
++  };
 +
 +static grub_err_t
-+grub_cmd_getenv (grub_extcmd_context_t ctxt, int argc, char **args)
++grub_cmd_fwconfig (grub_extcmd_context_t ctxt, int argc, char **argv)
 +{
-+  struct grub_arg_list *state = ctxt->state;
-+  char *envvar = NULL, *guid = NULL, *bindata = NULL, *data = NULL;
-+  grub_size_t datasize;
-+  grub_efi_guid_t efi_var_guid;
-+  grub_efi_boolean_t binary = state[GETENV_BINARY].set;
-+  unsigned int i;
++  grub_uint32_t i, j, value = 0;
++  struct grub_qemu_fwcfgfile file;
++  char fwsig[4], signature[4] = { 'Q', 'E', 'M', 'U' };
 +
-+  if (!state[GETENV_VAR_NAME].set || !state[GETENV_VAR_GUID].set)
++  if (argc != 2)
++    return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("two arguments expected"));
++
++  /* Verify that we have meaningful hardware here */
++  grub_outw(SIGNATURE_INDEX, SELECTOR);
++  for (i=0; i<sizeof(fwsig); i++)
++      fwsig[i] = grub_inb(DATA);
++
++  if (grub_memcmp(fwsig, signature, sizeof(signature)) != 0)
++    return grub_error (GRUB_ERR_BAD_DEVICE, N_("invalid fwconfig hardware signature: got 0x%x%x%x%x"), fwsig[0], fwsig[1], fwsig[2], fwsig[3]);
++
++  /* Find out how many file entries we have */
++  grub_outw(DIRECTORY_INDEX, SELECTOR);
++  value = grub_inb(DATA) | grub_inb(DATA) << 8 | grub_inb(DATA) << 16 | grub_inb(DATA) << 24;
++  value = grub_be_to_cpu32(value);
++  /* Read the file description for each file */
++  for (i=0; i<value; i++)
 +    {
-+      grub_error (GRUB_ERR_INVALID_COMMAND, N_("-e and -g are required"));
-+      goto done;
++      for (j=0; j<sizeof(file); j++)
++	{
++	  ((char *)&file)[j] = grub_inb(DATA);
++	}
++      /* Check whether it matches what we're looking for, and if so read the file */
++      if (grub_strncmp(file.name, argv[0], sizeof(file.name)) == 0)
++	{
++	  grub_uint32_t filesize = grub_be_to_cpu32(file.size);
++	  grub_uint16_t location = grub_be_to_cpu16(file.select);
++	  char *data = grub_malloc(filesize+1);
++
++	  if (!data)
++	      return grub_error (GRUB_ERR_OUT_OF_MEMORY, N_("can't allocate buffer for data"));
++
++	  grub_outw(location, SELECTOR);
++	  for (j=0; j<filesize; j++)
++	    {
++	      data[j] = grub_inb(DATA);
++	    }
++
++	  data[filesize] = '\0';
++
++	  grub_env_set (argv[1], data);
++
++	  grub_free(data);
++	  return 0;
++	}
 +    }
 +
-+  if (argc != 1)
-+    {
-+      grub_error (GRUB_ERR_BAD_ARGUMENT, N_("unexpected arguments"));
-+      goto done;
-+    }
-+
-+  envvar = state[GETENV_VAR_NAME].arg;
-+  guid = state[GETENV_VAR_GUID].arg;
-+
-+  if (grub_strlen(guid) != 36 ||
-+      guid[8] != '-' ||
-+      guid[13] != '-' ||
-+      guid[18] != '-' ||
-+      guid[23] != '-')
-+    {
-+      grub_error (GRUB_ERR_BAD_ARGUMENT, N_("invalid GUID"));
-+      goto done;
-+    }
-+
-+  /* Forgive me father for I have sinned */
-+  guid[8] = 0;
-+  efi_var_guid.data1 = grub_strtoul(guid, NULL, 16);
-+  guid[13] = 0;
-+  efi_var_guid.data2 = grub_strtoul(guid + 9, NULL, 16);
-+  guid[18] = 0;
-+  efi_var_guid.data3 = grub_strtoul(guid + 14, NULL, 16);
-+  efi_var_guid.data4[7] = grub_strtoul(guid + 34, NULL, 16);
-+  guid[34] = 0;
-+  efi_var_guid.data4[6] = grub_strtoul(guid + 32, NULL, 16);
-+  guid[32] = 0;
-+  efi_var_guid.data4[5] = grub_strtoul(guid + 30, NULL, 16);
-+  guid[30] = 0;
-+  efi_var_guid.data4[4] = grub_strtoul(guid + 28, NULL, 16);
-+  guid[28] = 0;
-+  efi_var_guid.data4[3] = grub_strtoul(guid + 26, NULL, 16);
-+  guid[26] = 0;
-+  efi_var_guid.data4[2] = grub_strtoul(guid + 24, NULL, 16);
-+  guid[23] = 0;
-+  efi_var_guid.data4[1] = grub_strtoul(guid + 21, NULL, 16);
-+  guid[21] = 0;
-+  efi_var_guid.data4[0] = grub_strtoul(guid + 19, NULL, 16);
-+
-+  data = grub_efi_get_variable(envvar, &efi_var_guid, &datasize);
-+
-+  if (!data || !datasize)
-+    {
-+      grub_error (GRUB_ERR_FILE_NOT_FOUND, N_("No such variable"));
-+      goto done;
-+    }
-+
-+  if (binary)
-+    {
-+      bindata = grub_zalloc(datasize * 2 + 1);
-+      for (i=0; i<datasize; i++)
-+	  grub_snprintf(bindata + i*2, 3, "%02x", data[i]);
-+
-+      if (grub_env_set (args[0], bindata))
-+	goto done;
-+    }
-+  else if (grub_env_set (args[0], data))
-+    {
-+      goto done;
-+    }
-+
-+  grub_errno = GRUB_ERR_NONE;
-+
-+done:
-+  grub_free(bindata);
-+  grub_free(data);
-+  return grub_errno;
++  return grub_error (GRUB_ERR_FILE_NOT_FOUND, N_("couldn't find entry %s"), argv[0]);
 +}
 +
-+static grub_extcmd_t cmd_getenv;
-+
-+GRUB_MOD_INIT(getenv)
++GRUB_MOD_INIT(fwconfig)
 +{
-+  cmd_getenv = grub_register_extcmd ("getenv", grub_cmd_getenv, 0,
-+				   N_("-e envvar -g guidenv setvar"),
-+				   N_("Read a firmware environment variable"),
-+				   options_getenv);
++  cmd_read_fwconfig =
++    grub_register_extcmd ("fwconfig", grub_cmd_fwconfig, 0,
++			  N_("PATH VAR"),
++			  N_("Set VAR to the contents of fwconfig PATH"),
++			  options);
 +}
 +
-+GRUB_MOD_FINI(getenv)
++GRUB_MOD_FINI(fwconfig)
 +{
-+  grub_unregister_extcmd (cmd_getenv);
++  grub_unregister_extcmd (cmd_read_fwconfig);
 +}
 -- 
 2.9.3
