@@ -1,36 +1,58 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1cW7Ax-0005gR-Mk
-	for mharc-grub-devel@gnu.org; Tue, 24 Jan 2017 14:54:43 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:57450)
+	id 1cW83B-0006Ii-03
+	for mharc-grub-devel@gnu.org; Tue, 24 Jan 2017 15:50:45 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:43408)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1cW7Av-0005fm-RD
-	for grub-devel@gnu.org; Tue, 24 Jan 2017 14:54:42 -0500
+	(envelope-from <matthew.garrett@coreos.com>) id 1cW837-0006GL-8K
+	for grub-devel@gnu.org; Tue, 24 Jan 2017 15:50:43 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1cW7Ar-0000KE-11
-	for grub-devel@gnu.org; Tue, 24 Jan 2017 14:54:41 -0500
-Received: from boksu.net-space.pl ([185.15.1.105]:58359)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
-	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1cW7Aq-0000JX-Im
-	for grub-devel@gnu.org; Tue, 24 Jan 2017 14:54:36 -0500
-Received: (from localhost user: 'dkiper' uid#4000 fake: STDIN
-	(dkiper@boksu.net-space.pl)) by router-fw-old.local.net-space.pl
-	id S1741322AbdAXTtz (ORCPT <rfc822;grub-devel@gnu.org>);
-	Tue, 24 Jan 2017 20:49:55 +0100
-Date: Tue, 24 Jan 2017 20:49:55 +0100
-From: Daniel Kiper <dkiper@net-space.pl>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Cc: Matthew Garrett <mjg59@coreos.com>
-Subject: Re: [PATCH] Add fwconfig command
-Message-ID: <20170124194955.GA2777@router-fw-old.local.net-space.pl>
-References: <20170124003226.24445-1-mjg59@coreos.com>
-Mime-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20170124003226.24445-1-mjg59@coreos.com>
-User-Agent: Mutt/1.3.28i
+	(envelope-from <matthew.garrett@coreos.com>) id 1cW835-0001Ds-8U
+	for grub-devel@gnu.org; Tue, 24 Jan 2017 15:50:41 -0500
+Received: from mail-vk0-x234.google.com ([2607:f8b0:400c:c05::234]:36222)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+	(Exim 4.71) (envelope-from <matthew.garrett@coreos.com>)
+	id 1cW834-0001Do-Vx
+	for grub-devel@gnu.org; Tue, 24 Jan 2017 15:50:39 -0500
+Received: by mail-vk0-x234.google.com with SMTP id t8so120758788vke.3
+	for <grub-devel@gnu.org>; Tue, 24 Jan 2017 12:50:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=coreos.com; s=google;
+	h=mime-version:in-reply-to:references:from:date:message-id:subject:to
+	:cc:content-transfer-encoding;
+	bh=Lfe7nkiwA8KE6UvwpzRkGjhzCj1gvIaoF5SyqePY+1o=;
+	b=LRlND01T7OMt9wtis0gaDMFyOT+5v/DJSy/x6bp3QKJRMkmSnfooKAi7Arq73T6MN4
+	pQKLpj/AiAlvemEveFXssX8NyZfJvpKmH/LDWnHOQmZHd1BbNtsVoCTp7E82TDLmTSa2
+	aV2mQA0fRAzo1h7Kh1pajb/uVYknVsz1AHQ6I=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20161025;
+	h=x-gm-message-state:mime-version:in-reply-to:references:from:date
+	:message-id:subject:to:cc:content-transfer-encoding;
+	bh=Lfe7nkiwA8KE6UvwpzRkGjhzCj1gvIaoF5SyqePY+1o=;
+	b=K8fB9+9qqscZKvwDeEyj+C6gYVSOPLuya+vBemA14Vx186jLD+n8BaENcCOf85KIWd
+	kzlpLW5xTRW8bkvVjw+me0Vw47JS4xOdeAPcc4JT7Jh2aZKS3JuWDxfuIfmbqD8EvZZU
+	d1ULE3/bPUN6aVmbh+tFD3c3jqaMXzj+GvQeA590B0NkEx9xnKyAN8oP0b+tc6hQoCBu
+	leVEoYprPNneORq6+Cd81w5LRV8Czvp6iGxZRNgO6RdLdbCNf821CW6zF76cQqEr8lKy
+	PaU9M7mLulO2S/djWrFzLMGka/RG283RT7RSp7FLBHMvkDGgjOIrp/2VbgokhiGsvT/C
+	z4hA==
+X-Gm-Message-State: AIkVDXJNYfzmP1C42KeklUkgkcpSRZrHWADHC3T+uWS4AZ44S+OSxfcx985UW1Yj1OeGmECb43+eXpAhcCm5rmbO
+X-Received: by 10.31.56.205 with SMTP id f196mr17300394vka.61.1485291037779;
+	Tue, 24 Jan 2017 12:50:37 -0800 (PST)
+MIME-Version: 1.0
+Received: by 10.103.148.26 with HTTP; Tue, 24 Jan 2017 12:50:37 -0800 (PST)
+In-Reply-To: <411c7ef8-85a2-afd8-7446-0fd8d3d98616@gmail.com>
+References: <20170124003601.24612-1-mjg59@coreos.com>
+	<20170124003601.24612-5-mjg59@coreos.com>
+	<411c7ef8-85a2-afd8-7446-0fd8d3d98616@gmail.com>
+From: Matthew Garrett <mjg59@coreos.com>
+Date: Tue, 24 Jan 2017 12:50:37 -0800
+Message-ID: <CAPeXnHvEWz_3Dwmkqn+y3SBRKuQB=SdBK+4x-NmZnc1LbGagJA@mail.gmail.com>
+Subject: Re: [PATCH 4/4] Allow protocol to be separated from host with a
+	semicolon
+To: Andrei Borzenkov <arvidjaar@gmail.com>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-	[fuzzy]
-X-Received-From: 185.15.1.105
+X-Received-From: 2607:f8b0:400c:c05::234
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -42,100 +64,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 24 Jan 2017 19:54:42 -0000
+X-List-Received-Date: Tue, 24 Jan 2017 20:50:43 -0000
 
-On Mon, Jan 23, 2017 at 04:32:26PM -0800, Matthew Garrett wrote:
-> Add a command to read values from the qemu fwcfg store. This allows data
-> to be passed from the qemu command line to grub.
+On Mon, Jan 23, 2017 at 8:02 PM, Andrei Borzenkov <arvidjaar@gmail.com> wro=
+te:
+> 24.01.2017 03:36, Matthew Garrett =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
+>> Some DHCP servers (such as dnsmasq) tokenise parameters with commas, mak=
+ing
+>> it impossible to pass boot files with commas in them. Allow using a
 >
-> Example use:
->
-> echo '(hd0,1)' >rootdev
-> qemu -fw_cfg opt/rootdev,file=rootdev
->
-> fwconfig opt/rootdev root
+> grub_net_open() operates on devices, not files. Please give more details
+> about your problem.
 
-I think that this should be made clear that fwconfig command should be
-executed in GRUB not in shell. At least I understand it in that way.
-
-[...]
-
-> +static grub_err_t
-> +grub_cmd_fwconfig (grub_extcmd_context_t ctxt, int argc, char **argv)
-> +{
-> +  grub_uint32_t i, j, value = 0;
-> +  struct grub_qemu_fwcfgfile file;
-> +  char fwsig[4], signature[4] = { 'Q', 'E', 'M', 'U' };
-> +
-> +  if (argc != 2)
-> +    return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("two arguments expected"));
-> +
-> +  /* Verify that we have meaningful hardware here */
-> +  grub_outw(SIGNATURE_INDEX, SELECTOR);
-> +  for (i=0; i<sizeof(fwsig); i++)
-> +      fwsig[i] = grub_inb(DATA);
-> +
-> +  if (grub_memcmp(fwsig, signature, sizeof(signature)) != 0)
-> +    return grub_error (GRUB_ERR_BAD_DEVICE, N_("invalid fwconfig hardware signature: got 0x%x%x%x%x"), fwsig[0], fwsig[1], fwsig[2], fwsig[3]);
-
-Too long line. Could you wrap it?
-
-> +
-> +  /* Find out how many file entries we have */
-> +  grub_outw(DIRECTORY_INDEX, SELECTOR);
-> +  value = grub_inb(DATA) | grub_inb(DATA) << 8 | grub_inb(DATA) << 16 | grub_inb(DATA) << 24;
-
-Ditto.
-
-> +  value = grub_be_to_cpu32(value);
-> +  /* Read the file description for each file */
-> +  for (i=0; i<value; i++)
-> +    {
-> +      for (j=0; j<sizeof(file); j++)
-> +	{
-> +	  ((char *)&file)[j] = grub_inb(DATA);
-> +	}
-> +      /* Check whether it matches what we're looking for, and if so read the file */
-
-Ditto.
-
-> +      if (grub_strncmp(file.name, argv[0], sizeof(file.name)) == 0)
-> +	{
-> +	  grub_uint32_t filesize = grub_be_to_cpu32(file.size);
-> +	  grub_uint16_t location = grub_be_to_cpu16(file.select);
-> +	  char *data = grub_malloc(filesize+1);
-> +
-> +	  if (!data)
-> +	      return grub_error (GRUB_ERR_OUT_OF_MEMORY, N_("can't allocate buffer for data"));
-
-Ditto.
-
-> +
-> +	  grub_outw(location, SELECTOR);
-> +	  for (j=0; j<filesize; j++)
-> +	    {
-> +	      data[j] = grub_inb(DATA);
-> +	    }
-> +
-> +	  data[filesize] = '\0';
-> +
-> +	  grub_env_set (argv[1], data);
-> +
-> +	  grub_free(data);
-> +	  return 0;
-> +	}
-> +    }
-> +
-> +  return grub_error (GRUB_ERR_FILE_NOT_FOUND, N_("couldn't find entry %s"), argv[0]);
-
-Ditto.
-
-Additionally, could you be more in line with GRUB2 coding style?
-I know that it is not strictly defined but if you look at a few
-files you will catch what I mean.
-
-Though in general LGTM but this is not 2.02 material.
-I am adding this to my radar for next release.
-
-Daniel
+The DHCP server will return a string in the boot_file field. If you
+want to indicate that this file should be obtained over http, the
+easiest way to handle this is to provide a boot file in the form
+(http,host)filename. Unfortunately dnsmasq uses commas to tokenise its
+configuration parameters and there appears to be no way to override
+that, which makes it impossible to provide a boot file in this form.
+Allowing the use of an alternative character avoids this problem.
 
