@@ -1,42 +1,43 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1cVp62-0002c8-8J
-	for mharc-grub-devel@gnu.org; Mon, 23 Jan 2017 19:36:26 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:51731)
+	id 1cVp66-0002di-EX
+	for mharc-grub-devel@gnu.org; Mon, 23 Jan 2017 19:36:30 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:51757)
 	by lists.gnu.org with esmtp (Exim 4.71)
 	(envelope-from <prvs=019756dbb8=mjg59@codon.org.uk>)
-	id 1cVp5z-0002aS-I1
-	for grub-devel@gnu.org; Mon, 23 Jan 2017 19:36:24 -0500
+	id 1cVp63-0002cn-CM
+	for grub-devel@gnu.org; Mon, 23 Jan 2017 19:36:29 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
 	(envelope-from <prvs=019756dbb8=mjg59@codon.org.uk>)
-	id 1cVp5y-0000z1-NR
-	for grub-devel@gnu.org; Mon, 23 Jan 2017 19:36:23 -0500
-Received: from cavan.codon.org.uk ([2a00:1098:0:80:1000:c:0:1]:56354)
+	id 1cVp62-00010H-6C
+	for grub-devel@gnu.org; Mon, 23 Jan 2017 19:36:27 -0500
+Received: from cavan.codon.org.uk ([2a00:1098:0:80:1000:c:0:1]:56361)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_128_CBC_SHA1:16)
 	(Exim 4.71) (envelope-from <prvs=019756dbb8=mjg59@codon.org.uk>)
-	id 1cVp5y-0000yW-HE
-	for grub-devel@gnu.org; Mon, 23 Jan 2017 19:36:22 -0500
+	id 1cVp61-0000zs-Vy
+	for grub-devel@gnu.org; Mon, 23 Jan 2017 19:36:26 -0500
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=codon.org.uk;
 	s=63138784; 
 	h=Subject:References:In-Reply-To:Message-Id:Date:Cc:To:From;
-	bh=yAX2AQmL3+V5t+63a81oahRNj+x+w/8rHo/cwzsEcXc=; 
-	b=rDQh78M4yYRg9g+4rfxZ/6XV+XQNVA2KHlpy+hL3b/7ZnZuXMUS3M/Pr4aEqzZNjqidTU4Axc1TJcR1vkDBgirEHPfzaYiTTbRQoowvkfPEo7eFcH3MMmdC7tingq2AwaxQoMHxE308zPAdrDX58F3lHf7NR8PyDctdq2dRdk+A=;
+	bh=Oar/5GFmyLNB89nT6bhJ7Elzn/uifcL+x940kUBwI7A=; 
+	b=RdSRW10Ud8o36il2H3Bk3It2CZP2wHXCeN6KPKR/WU1tE1pL0wUlOBh4uzYgOaSdAngP+2BW41AcHmOQ/OvQr93s95o2OCqTB6f89wyEXQoYsW181MmTEJOx8nXzaytGpy7jUc0ORq4QjpBOkavHHWViMqu09rzc9W/jXggCH9c=;
 Received: from [2603:3024:1c06:3af3:3252:cbff:fee6:e579]
 	(helo=xps13-mjg59.libcore.so) by cavan.codon.org.uk with esmtpsa
 	(TLS1.2:DHE_RSA_AES_256_CBC_SHA256:256) (Exim 4.80)
 	(envelope-from <mjg59@codon.org.uk>)
-	id 1cVp5s-0002Sb-Tb; Tue, 24 Jan 2017 00:36:19 +0000
+	id 1cVp5w-0002Sb-9N; Tue, 24 Jan 2017 00:36:22 +0000
 From: Matthew Garrett <mjg59@coreos.com>
 To: grub-devel@gnu.org
 Cc: Matthew Garrett <mjg59@coreos.com>
-Date: Mon, 23 Jan 2017 16:35:58 -0800
-Message-Id: <20170124003601.24612-2-mjg59@coreos.com>
+Date: Mon, 23 Jan 2017 16:35:59 -0800
+Message-Id: <20170124003601.24612-3-mjg59@coreos.com>
 X-Mailer: git-send-email 2.9.3
 In-Reply-To: <20170124003601.24612-1-mjg59@coreos.com>
 References: <20170124003601.24612-1-mjg59@coreos.com>
 X-SA-Do-Not-Run: Yes
 X-SA-Exim-Connect-IP: 2603:3024:1c06:3af3:3252:cbff:fee6:e579
 X-SA-Exim-Mail-From: mjg59@codon.org.uk
-Subject: [PATCH 1/4] Allow non-default ports for HTTP requests
+Subject: [PATCH 2/4] Send a user class identifier in bootp requests and tag it
+	as DHCP discover
 X-SA-Exim-Version: 4.2.1 (built Mon, 26 Dec 2011 16:54:46 +0000)
 X-SA-Exim-Scanned: Yes (on cavan.codon.org.uk)
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
@@ -52,91 +53,88 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 24 Jan 2017 00:36:24 -0000
+X-List-Received-Date: Tue, 24 Jan 2017 00:36:29 -0000
 
-Add support for passing ports in HTTP requests. This takes the form of:
-(http,serverip:portnum)/file
+It's helpful to determine that a request was sent by grub in order to permit
+the server to provide different information at different stages of the boot
+process. Send GRUB2 as a type 77 DHCP option when sending bootp packets in
+order to make this possible and tag the request as a DHCP discover to
+convince servers to pay attention to it. Add the client architecture for
+good measure.
 ---
- grub-core/net/http.c |  8 ++++++--
- grub-core/net/net.c  | 10 +++++++++-
- include/grub/net.h   |  1 +
- 3 files changed, 16 insertions(+), 3 deletions(-)
+ grub-core/net/bootp.c | 42 +++++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 41 insertions(+), 1 deletion(-)
 
-diff --git a/grub-core/net/http.c b/grub-core/net/http.c
-index 5aa4ad3..389a78e 100644
---- a/grub-core/net/http.c
-+++ b/grub-core/net/http.c
-@@ -309,7 +309,7 @@ http_establish (struct grub_file *file, grub_off_t offset, int initial)
+diff --git a/grub-core/net/bootp.c b/grub-core/net/bootp.c
+index 9e2fdb7..0da8e24 100644
+--- a/grub-core/net/bootp.c
++++ b/grub-core/net/bootp.c
+@@ -25,6 +25,24 @@
+ #include <grub/net/udp.h>
+ #include <grub/datetime.h>
+ 
++#if !defined(GRUB_MACHINE_EFI) && (defined(__i386__) || defined(__x86_64__))
++#define GRUB_NET_BOOTP_ARCH 0x0000
++#elif defined(GRUB_MACHINE_EFI) && defined(__x86_64__)
++#define GRUB_NET_BOOTP_ARCH 0x0007
++#elif defined(GRUB_MACHINE_EFI) && defined(__aarch64__)
++#define GRUB_NET_BOOTP_ARCH 0x000B
++#else
++#error "unknown bootp architecture"
++#endif
++
++static grub_uint8_t dhcp_option_header[] = {GRUB_NET_BOOTP_RFC1048_MAGIC_0,
++					    GRUB_NET_BOOTP_RFC1048_MAGIC_1,
++					    GRUB_NET_BOOTP_RFC1048_MAGIC_2,
++					    GRUB_NET_BOOTP_RFC1048_MAGIC_3};
++static grub_uint8_t grub_userclass[] = {0x4D, 0x06, 0x05, 'G', 'R', 'U', 'B', '2'};
++static grub_uint8_t grub_dhcpdiscover[] = {0x35, 0x01, 0x01};
++static grub_uint8_t grub_dhcptime[] = {0x33, 0x04, 0x00, 0x00, 0x0e, 0x10};
++
+ static void
+ parse_dhcp_vendor (const char *name, const void *vend, int limit, int *mask)
  {
-   http_data_t data = file->data;
-   grub_uint8_t *ptr;
--  int i;
-+  int i, port;
-   struct grub_net_buff *nb;
-   grub_err_t err;
+@@ -499,10 +517,14 @@ grub_cmd_bootp (struct grub_command *cmd __attribute__ ((unused)),
+ 	  struct udphdr *udph;
+ 	  grub_net_network_level_address_t target;
+ 	  grub_net_link_level_address_t ll_target;
++	  grub_uint8_t *offset;
  
-@@ -390,8 +390,12 @@ http_establish (struct grub_file *file, grub_off_t offset, int initial)
-   grub_netbuff_put (nb, 2);
-   grub_memcpy (ptr, "\r\n", 2);
+ 	  if (!ifaces[j].prev)
+ 	    continue;
+-	  nb = grub_netbuff_alloc (sizeof (*pack) + 64 + 128);
++	  nb = grub_netbuff_alloc (sizeof (*pack) + sizeof(dhcp_option_header)
++				   + sizeof(grub_userclass)
++				   + sizeof(grub_dhcpdiscover)
++				   + sizeof(grub_dhcptime) + 64 + 128);
+ 	  if (!nb)
+ 	    {
+ 	      grub_netbuff_free (nb);
+@@ -536,6 +558,24 @@ grub_cmd_bootp (struct grub_command *cmd __attribute__ ((unused)),
+ 	  pack->seconds = grub_cpu_to_be16 (t);
  
-+  if (file->device->net->port)
-+    port = file->device->net->port;
-+  else
-+    port = HTTP_PORT;
-   data->sock = grub_net_tcp_open (file->device->net->server,
--				  HTTP_PORT, http_receive,
-+				  port, http_receive,
- 				  http_err, http_err,
- 				  file);
-   if (!data->sock)
-diff --git a/grub-core/net/net.c b/grub-core/net/net.c
-index 10773fc..585f4f7 100644
---- a/grub-core/net/net.c
-+++ b/grub-core/net/net.c
-@@ -1261,7 +1261,7 @@ grub_net_open_real (const char *name)
-   grub_net_app_level_t proto;
-   const char *protname, *server;
-   grub_size_t protnamelen;
--  int try;
-+  int try, port = 0;
+ 	  grub_memcpy (&pack->mac_addr, &ifaces[j].hwaddress.mac, 6); 
++	  offset = (grub_uint8_t *)&pack->vendor;
++	  grub_memcpy (offset, dhcp_option_header, sizeof(dhcp_option_header));
++	  offset += sizeof(dhcp_option_header);
++	  grub_memcpy (offset, grub_dhcpdiscover, sizeof(grub_dhcpdiscover));
++	  offset += sizeof(grub_dhcpdiscover);
++	  grub_memcpy (offset, grub_userclass, sizeof(grub_userclass));
++	  offset += sizeof(grub_userclass);
++	  grub_memcpy (offset, grub_dhcptime, sizeof(grub_dhcptime));
++
++	  /* insert Client System Architecture (option 93) */
++	  offset += sizeof(grub_dhcptime);
++	  offset[0] = 93;
++	  offset[1] = 2;
++	  offset[2] = (GRUB_NET_BOOTP_ARCH >> 8);
++	  offset[3] = (GRUB_NET_BOOTP_ARCH & 0xFF);
++
++	  /* option terminator */
++	  offset[4] = 255;
  
-   if (grub_strncmp (name, "pxe:", sizeof ("pxe:") - 1) == 0)
-     {
-@@ -1278,7 +1278,14 @@ grub_net_open_real (const char *name)
-   else
-     {
-       const char *comma;
-+      char *colon;
-       comma = grub_strchr (name, ',');
-+      colon = grub_strchr (name, ':');
-+      if (colon)
-+	{
-+	  port = (int) grub_strtol(colon+1, NULL, 10);
-+	  *colon = '\0';
-+	}
-       if (comma)
- 	{
- 	  protnamelen = comma - name;
-@@ -1310,6 +1317,7 @@ grub_net_open_real (const char *name)
- 	    if (!ret)
- 	      return NULL;
- 	    ret->protocol = proto;
-+	    ret->port = port;
- 	    ret->server = grub_strdup (server);
- 	    if (!ret->server)
- 	      {
-diff --git a/include/grub/net.h b/include/grub/net.h
-index 2192fa1..c517509 100644
---- a/include/grub/net.h
-+++ b/include/grub/net.h
-@@ -276,6 +276,7 @@ typedef struct grub_net
-   grub_fs_t fs;
-   int eof;
-   int stall;
-+  int port;
- } *grub_net_t;
+ 	  grub_netbuff_push (nb, sizeof (*udph));
  
- extern grub_net_t (*EXPORT_VAR (grub_net_open)) (const char *name);
 -- 
 2.9.3
 
