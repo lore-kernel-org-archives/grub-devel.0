@@ -1,47 +1,55 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1cVxdw-00017m-IO
-	for mharc-grub-devel@gnu.org; Tue, 24 Jan 2017 04:44:00 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:43785)
+	id 1cVxrb-0004ou-4K
+	for mharc-grub-devel@gnu.org; Tue, 24 Jan 2017 04:58:07 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:46051)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <prvs=0196bdc672=mjg59@codon.org.uk>)
-	id 1cVoNZ-0001gJ-Co
-	for grub-devel@gnu.org; Mon, 23 Jan 2017 18:50:30 -0500
+	(envelope-from <phcoder@gmail.com>) id 1cVxrY-0004kx-LG
+	for grub-devel@gnu.org; Tue, 24 Jan 2017 04:58:05 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <prvs=0196bdc672=mjg59@codon.org.uk>)
-	id 1cVoNY-00083P-Cy
-	for grub-devel@gnu.org; Mon, 23 Jan 2017 18:50:29 -0500
-Received: from cavan.codon.org.uk ([2a00:1098:0:80:1000:c:0:1]:55905)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <prvs=0196bdc672=mjg59@codon.org.uk>)
-	id 1cVoNY-000832-6p
-	for grub-devel@gnu.org; Mon, 23 Jan 2017 18:50:28 -0500
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=codon.org.uk;
-	s=63138784; 
-	h=Subject:References:In-Reply-To:Message-Id:Date:Cc:To:From;
-	bh=g9bFaw99Km0Nv3pqYqjO/E8F0urX2tSNS9ho48VF5mk=; 
-	b=BTsvT0P0XNmKQqSCeY2+Y8sqgKgjP9PIJMMb8vvFN2JHsjyVpxOdcoOoeY+JjzFcA5H+F/ZLtsM5N4dNddzyvkKjTRHwJViWT558gVw8w3Mq3N6oFn/nR/4MbtsVTO78wa3csLoWb+2HHBW3TJhgfsDPPgQ6Z5XiRUMrIer6DPM=;
-Received: from [2603:3024:1c06:3af3:3252:cbff:fee6:e579]
-	(helo=xps13-mjg59.libcore.so) by cavan.codon.org.uk with esmtpsa
-	(TLS1.2:DHE_RSA_AES_256_CBC_SHA256:256) (Exim 4.80)
-	(envelope-from <mjg59@codon.org.uk>)
-	id 1cVoNR-00028t-ML; Mon, 23 Jan 2017 23:50:24 +0000
-From: Matthew Garrett <mjg59@coreos.com>
-To: grub-devel@gnu.org
-Cc: Matthew Garrett <mjg59@coreos.com>
-Date: Mon, 23 Jan 2017 15:49:49 -0800
-Message-Id: <20170123234954.22689-3-mjg59@coreos.com>
-X-Mailer: git-send-email 2.9.3
-In-Reply-To: <20170123234954.22689-1-mjg59@coreos.com>
-References: <20170123234954.22689-1-mjg59@coreos.com>
-X-SA-Do-Not-Run: Yes
-X-SA-Exim-Connect-IP: 2603:3024:1c06:3af3:3252:cbff:fee6:e579
-X-SA-Exim-Mail-From: mjg59@codon.org.uk
-Subject: [PATCH 2/7] Rework linux command
-X-SA-Exim-Version: 4.2.1 (built Mon, 26 Dec 2011 16:54:46 +0000)
-X-SA-Exim-Scanned: Yes (on cavan.codon.org.uk)
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
-X-Received-From: 2a00:1098:0:80:1000:c:0:1
-X-Mailman-Approved-At: Tue, 24 Jan 2017 04:43:51 -0500
+	(envelope-from <phcoder@gmail.com>) id 1cVxrX-0006WM-87
+	for grub-devel@gnu.org; Tue, 24 Jan 2017 04:58:04 -0500
+Received: from mail-ua0-x243.google.com ([2607:f8b0:400c:c08::243]:33575)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+	(Exim 4.71) (envelope-from <phcoder@gmail.com>) id 1cVxrX-0006WI-2I
+	for grub-devel@gnu.org; Tue, 24 Jan 2017 04:58:03 -0500
+Received: by mail-ua0-x243.google.com with SMTP id d5so15844239uag.0
+	for <grub-devel@gnu.org>; Tue, 24 Jan 2017 01:58:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
+	h=mime-version:references:in-reply-to:from:date:message-id:subject:to; 
+	bh=p/iGnuC1DZewi6VbNEtYEmxshqL6mETkG5ayz0jjIzI=;
+	b=Zzed8Dt/rSo/YVYuSKzx8xBCzlsMq1M6xX2GM9KqVo9itbXl7qVA5cpu3MIROTVlli
+	y6w/aLfrGUKIKMuoLQYkKK0TT3kS8pM9ytKVikSYO2R2O/XFccG/MEewmiovjaKxZ4FW
+	bU0m3dtCpCIXo01M50vt4gHoIj4ZkQ3UV+q5qC6XaOd0Do8X0nwCLMB2Q1CFnX4ZziK4
+	QlzlaRJEnuuPFv92JW28Dri8E0KP1k2AXqO7Y/QLfJkvNz39PylWudhj8/ttEm/E5ngx
+	i0q7SN+gfhyaowU4Ge433Cd3iOjXhp4g/OcS3MBj1o6L8flTFUFCx5QYNsRBA+0ZXUUl
+	SfDw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20161025;
+	h=x-gm-message-state:mime-version:references:in-reply-to:from:date
+	:message-id:subject:to;
+	bh=p/iGnuC1DZewi6VbNEtYEmxshqL6mETkG5ayz0jjIzI=;
+	b=S5HKHrsKGH3l4le2W37VQNHdQvMiC51Ad4Fp39A0wZ5xH1khSCDKRsurM5FZGtPnZ2
+	nYUBKPo4SuO8ABjfady1gF+gYesfwzqBJmxJn7IrfiOaMcas8hFZhrxHRvts3gDwckr9
+	dEqmkEigJRN4rChXVQEwu6dx9vCK1QlZoef2aT/OwNYD/gKW+snKhXZ4zdLgHeyxysGj
+	+0VlM+v+eSRHgN3fbBGOyb1opms1BKQDbKUAzYQLIql0E2Y3/UrA3riQhvWsr/odddxW
+	BNH2oZbbCa9CxG3CwYStVGxnJZ1mIlNFicLNuerS8DlZa40PUnnvkYKt2PfelFugeLqi
+	DbLg==
+X-Gm-Message-State: AIkVDXJ7tWWRPGp/+c7VptpCktps9kyAR2FB4FlrlvJU0VBYyRfP4AqAh8lZEklq0RCSjoxzbhe1tGJzzWXPVg==
+X-Received: by 10.159.37.71 with SMTP id 65mr13891337uaz.134.1485251882167;
+	Tue, 24 Jan 2017 01:58:02 -0800 (PST)
+MIME-Version: 1.0
+References: <20161117200907.18342-1-robert@leblancnet.us>
+	<CAANLjFq9K1fJN5ufrfOyY3pbaeRPbShFz=HNTrVE-63zCXNuEw@mail.gmail.com>
+In-Reply-To: <CAANLjFq9K1fJN5ufrfOyY3pbaeRPbShFz=HNTrVE-63zCXNuEw@mail.gmail.com>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+Date: Tue, 24 Jan 2017 09:57:51 +0000
+Message-ID: <CAEaD8JMhg2aFcRyHcEvXTS2gXNLQqHZLwk3C92eB7UYGA7qiTQ@mail.gmail.com>
+Subject: Re: [PATCH] disk/mdraid1x: Fix >2TB RAID detection with BIOS
+To: The development of GNU GRUB <grub-devel@gnu.org>,
+	Robert LeBlanc <robert@leblancnet.us>
+Content-Type: multipart/alternative; boundary=94eb2c12308ad6b3580546d4263a
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 2607:f8b0:400c:c08::243
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -53,108 +61,158 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 23 Jan 2017 23:50:30 -0000
+X-List-Received-Date: Tue, 24 Jan 2017 09:58:06 -0000
 
-We want a single buffer that contains the entire kernel image in order to
-perform a TPM measurement. Allocate one and copy the entire kernel into it
-before pulling out the individual blocks later on.
----
- grub-core/loader/i386/linux.c | 34 +++++++++++++++++++++-------------
- 1 file changed, 21 insertions(+), 13 deletions(-)
+--94eb2c12308ad6b3580546d4263a
+Content-Type: text/plain; charset=UTF-8
 
-diff --git a/grub-core/loader/i386/linux.c b/grub-core/loader/i386/linux.c
-index b15b8cc..5e54ec9 100644
---- a/grub-core/loader/i386/linux.c
-+++ b/grub-core/loader/i386/linux.c
-@@ -680,12 +680,13 @@ grub_cmd_linux (grub_command_t cmd __attribute__ ((unused)),
-   grub_file_t file = 0;
-   struct linux_kernel_header lh;
-   grub_uint8_t setup_sects;
--  grub_size_t real_size, prot_size, prot_file_size;
-+  grub_size_t real_size, prot_size, prot_file_size, kernel_offset;
-   grub_ssize_t len;
-   int i;
-   grub_size_t align, min_align;
-   int relocatable;
-   grub_uint64_t preferred_address = GRUB_LINUX_BZIMAGE_ADDR;
-+  grub_uint8_t *kernel = NULL;
- 
-   grub_dl_ref (my_mod);
- 
-@@ -699,7 +700,15 @@ grub_cmd_linux (grub_command_t cmd __attribute__ ((unused)),
-   if (! file)
-     goto fail;
- 
--  if (grub_file_read (file, &lh, sizeof (lh)) != sizeof (lh))
-+  len = grub_file_size (file);
-+  kernel = grub_malloc (len);
-+  if (!kernel)
-+    {
-+      grub_error (GRUB_ERR_OUT_OF_MEMORY, N_("cannot allocate kernel buffer"));
-+      goto fail;
-+    }
-+
-+  if (grub_file_read (file, kernel, len) != len)
-     {
-       if (!grub_errno)
- 	grub_error (GRUB_ERR_BAD_OS, N_("premature end of file %s"),
-@@ -707,6 +716,9 @@ grub_cmd_linux (grub_command_t cmd __attribute__ ((unused)),
-       goto fail;
-     }
- 
-+  grub_memcpy (&lh, kernel, sizeof (lh));
-+  kernel_offset = sizeof (lh);
-+
-   if (lh.boot_flag != grub_cpu_to_le16_compile_time (0xaa55))
-     {
-       grub_error (GRUB_ERR_BAD_OS, "invalid magic number");
-@@ -806,13 +818,9 @@ grub_cmd_linux (grub_command_t cmd __attribute__ ((unused)),
-   linux_params.ps_mouse = linux_params.padding10 =  0;
- 
-   len = sizeof (linux_params) - sizeof (lh);
--  if (grub_file_read (file, (char *) &linux_params + sizeof (lh), len) != len)
--    {
--      if (!grub_errno)
--	grub_error (GRUB_ERR_BAD_OS, N_("premature end of file %s"),
--		    argv[0]);
--      goto fail;
--    }
-+
-+  grub_memcpy (&linux_params + sizeof (lh), kernel + kernel_offset, len);
-+  kernel_offset += len;
- 
-   linux_params.type_of_loader = GRUB_LINUX_BOOT_LOADER_TYPE;
- 
-@@ -871,7 +879,7 @@ grub_cmd_linux (grub_command_t cmd __attribute__ ((unused)),
- 
-   /* The other parameters are filled when booting.  */
- 
--  grub_file_seek (file, real_size + GRUB_DISK_SECTOR_SIZE);
-+  kernel_offset = real_size + GRUB_DISK_SECTOR_SIZE;
- 
-   grub_dprintf ("linux", "bzImage, setup=0x%x, size=0x%x\n",
- 		(unsigned) real_size, (unsigned) prot_size);
-@@ -1016,9 +1024,7 @@ grub_cmd_linux (grub_command_t cmd __attribute__ ((unused)),
- 			      - (sizeof (LINUX_IMAGE) - 1));
- 
-   len = prot_file_size;
--  if (grub_file_read (file, prot_mode_mem, len) != len && !grub_errno)
--    grub_error (GRUB_ERR_BAD_OS, N_("premature end of file %s"),
--		argv[0]);
-+  grub_memcpy (prot_mode_mem, kernel + kernel_offset, len);
- 
-   if (grub_errno == GRUB_ERR_NONE)
-     {
-@@ -1029,6 +1035,8 @@ grub_cmd_linux (grub_command_t cmd __attribute__ ((unused)),
- 
-  fail:
- 
-+  grub_free (kernel);
-+
-   if (file)
-     grub_file_close (file);
- 
--- 
-2.9.3
+This fix is buggy as you don't reset grub_errno on this path. Also you
+probably want to ignore only a single error type GRUB_ERR_OUT_OF_RANGE as
+others are likely still fatal.
 
+On Wed, 11 Jan 2017, 20:26 Robert LeBlanc <robert@leblancnet.us> wrote:
+
+> Can we get this fix merged in?
+>
+> Thanks
+> ----------------
+> Robert LeBlanc
+> PGP Fingerprint 79A2 9CA4 6CC4 45DD A904  C70E E654 3BB2 FA62 B9F1
+>
+>
+> On Thu, Nov 17, 2016 at 1:09 PM, Robert LeBlanc <robert@leblancnet.us>
+> wrote:
+> > When a mdadm RAID array is on a drive larger than 2TB, the array is not
+> > able to be detected and as such even if the array has a partition that
+> > holds /boot under the 2TB limit, it is unable to boot the machine. This
+> > is caused by metadata 1.0 being tested first which allocates the
+> > superblock at the end of the device. When it tries to access the end of
+> > the device it throws an error and the code returns without trying to
+> > find the superblock at other locations (metadata 1.1 and 1.2). This
+> > patch changes the error to not be fatal and allow for the checking for
+> > the other metadata versions and allowing the machine to boot as long as
+> > /boot is under the 2TB BIOS limit. This won't cause issues with 1.0
+> > metadata because GRUB is able to read the partitions from the front of
+> > the drive/partition without having to determine the data offset, since
+> > the data for metadata 1.0 starts at sector 0.
+> >
+> > Signed-off-by: Robert LeBlanc <robert@leblancnet.us>
+> > ---
+> >  grub-core/disk/mdraid1x_linux.c | 2 +-
+> >  1 file changed, 1 insertion(+), 1 deletion(-)
+> >
+> > diff --git a/grub-core/disk/mdraid1x_linux.c
+> b/grub-core/disk/mdraid1x_linux.c
+> > index 7cc80d3..cc7350c 100644
+> > --- a/grub-core/disk/mdraid1x_linux.c
+> > +++ b/grub-core/disk/mdraid1x_linux.c
+> > @@ -148,7 +148,7 @@ grub_mdraid_detect (grub_disk_t disk,
+> >
+> >        if (grub_disk_read (disk, sector, 0, sizeof (struct
+> grub_raid_super_1x),
+> >                           &sb))
+> > -       return NULL;
+> > +       continue;
+> >
+> >        if (sb.magic != grub_cpu_to_le32_compile_time (SB_MAGIC)
+> >           || grub_le_to_cpu64 (sb.super_offset) != sector)
+> > --
+> > 2.10.1
+> >
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+>
+
+--94eb2c12308ad6b3580546d4263a
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+This fix is buggy as you don&#39;t reset grub_errno on this path. Also you =
+probably want to ignore only a single error type GRUB_ERR_OUT_OF_RANGE as o=
+thers are likely still fatal.<br><br><div class=3D"gmail_quote"><div dir=3D=
+"ltr">On Wed, 11 Jan 2017, 20:26 Robert LeBlanc &lt;<a href=3D"mailto:rober=
+t@leblancnet.us">robert@leblancnet.us</a>&gt; wrote:<br></div><blockquote c=
+lass=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;=
+padding-left:1ex">Can we get this fix merged in?<br class=3D"gmail_msg">
+<br class=3D"gmail_msg">
+Thanks<br class=3D"gmail_msg">
+----------------<br class=3D"gmail_msg">
+Robert LeBlanc<br class=3D"gmail_msg">
+PGP Fingerprint 79A2 9CA4 6CC4 45DD A904=C2=A0 C70E E654 3BB2 FA62 B9F1<br =
+class=3D"gmail_msg">
+<br class=3D"gmail_msg">
+<br class=3D"gmail_msg">
+On Thu, Nov 17, 2016 at 1:09 PM, Robert LeBlanc &lt;<a href=3D"mailto:rober=
+t@leblancnet.us" class=3D"gmail_msg" target=3D"_blank">robert@leblancnet.us=
+</a>&gt; wrote:<br class=3D"gmail_msg">
+&gt; When a mdadm RAID array is on a drive larger than 2TB, the array is no=
+t<br class=3D"gmail_msg">
+&gt; able to be detected and as such even if the array has a partition that=
+<br class=3D"gmail_msg">
+&gt; holds /boot under the 2TB limit, it is unable to boot the machine. Thi=
+s<br class=3D"gmail_msg">
+&gt; is caused by metadata 1.0 being tested first which allocates the<br cl=
+ass=3D"gmail_msg">
+&gt; superblock at the end of the device. When it tries to access the end o=
+f<br class=3D"gmail_msg">
+&gt; the device it throws an error and the code returns without trying to<b=
+r class=3D"gmail_msg">
+&gt; find the superblock at other locations (metadata 1.1 and 1.2). This<br=
+ class=3D"gmail_msg">
+&gt; patch changes the error to not be fatal and allow for the checking for=
+<br class=3D"gmail_msg">
+&gt; the other metadata versions and allowing the machine to boot as long a=
+s<br class=3D"gmail_msg">
+&gt; /boot is under the 2TB BIOS limit. This won&#39;t cause issues with 1.=
+0<br class=3D"gmail_msg">
+&gt; metadata because GRUB is able to read the partitions from the front of=
+<br class=3D"gmail_msg">
+&gt; the drive/partition without having to determine the data offset, since=
+<br class=3D"gmail_msg">
+&gt; the data for metadata 1.0 starts at sector 0.<br class=3D"gmail_msg">
+&gt;<br class=3D"gmail_msg">
+&gt; Signed-off-by: Robert LeBlanc &lt;<a href=3D"mailto:robert@leblancnet.=
+us" class=3D"gmail_msg" target=3D"_blank">robert@leblancnet.us</a>&gt;<br c=
+lass=3D"gmail_msg">
+&gt; ---<br class=3D"gmail_msg">
+&gt;=C2=A0 grub-core/disk/mdraid1x_linux.c | 2 +-<br class=3D"gmail_msg">
+&gt;=C2=A0 1 file changed, 1 insertion(+), 1 deletion(-)<br class=3D"gmail_=
+msg">
+&gt;<br class=3D"gmail_msg">
+&gt; diff --git a/grub-core/disk/mdraid1x_linux.c b/grub-core/disk/mdraid1x=
+_linux.c<br class=3D"gmail_msg">
+&gt; index 7cc80d3..cc7350c 100644<br class=3D"gmail_msg">
+&gt; --- a/grub-core/disk/mdraid1x_linux.c<br class=3D"gmail_msg">
+&gt; +++ b/grub-core/disk/mdraid1x_linux.c<br class=3D"gmail_msg">
+&gt; @@ -148,7 +148,7 @@ grub_mdraid_detect (grub_disk_t disk,<br class=3D"=
+gmail_msg">
+&gt;<br class=3D"gmail_msg">
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 if (grub_disk_read (disk, sector, 0, sizeof=
+ (struct grub_raid_super_1x),<br class=3D"gmail_msg">
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 =C2=A0 =C2=A0&amp;sb))<br class=3D"gmail_msg">
+&gt; -=C2=A0 =C2=A0 =C2=A0 =C2=A0return NULL;<br class=3D"gmail_msg">
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0continue;<br class=3D"gmail_msg">
+&gt;<br class=3D"gmail_msg">
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 if (sb.magic !=3D grub_cpu_to_le32_compile_=
+time (SB_MAGIC)<br class=3D"gmail_msg">
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0|| grub_le_to_cpu64 (sb.super_=
+offset) !=3D sector)<br class=3D"gmail_msg">
+&gt; --<br class=3D"gmail_msg">
+&gt; 2.10.1<br class=3D"gmail_msg">
+&gt;<br class=3D"gmail_msg">
+<br class=3D"gmail_msg">
+_______________________________________________<br class=3D"gmail_msg">
+Grub-devel mailing list<br class=3D"gmail_msg">
+<a href=3D"mailto:Grub-devel@gnu.org" class=3D"gmail_msg" target=3D"_blank"=
+>Grub-devel@gnu.org</a><br class=3D"gmail_msg">
+<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
+rrer" class=3D"gmail_msg" target=3D"_blank">https://lists.gnu.org/mailman/l=
+istinfo/grub-devel</a><br class=3D"gmail_msg">
+</blockquote></div>
+
+--94eb2c12308ad6b3580546d4263a--
 
