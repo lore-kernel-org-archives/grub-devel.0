@@ -1,42 +1,42 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1cVp8m-0004H2-9D
-	for mharc-grub-devel@gnu.org; Mon, 23 Jan 2017 19:39:16 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:52424)
+	id 1cVp8p-0004Jp-GK
+	for mharc-grub-devel@gnu.org; Mon, 23 Jan 2017 19:39:19 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:52452)
 	by lists.gnu.org with esmtp (Exim 4.71)
 	(envelope-from <prvs=019756dbb8=mjg59@codon.org.uk>)
-	id 1cVp8k-0004Fg-GT
-	for grub-devel@gnu.org; Mon, 23 Jan 2017 19:39:15 -0500
+	id 1cVp8n-0004I6-F5
+	for grub-devel@gnu.org; Mon, 23 Jan 2017 19:39:18 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
 	(envelope-from <prvs=019756dbb8=mjg59@codon.org.uk>)
-	id 1cVp8j-0002J5-Pb
-	for grub-devel@gnu.org; Mon, 23 Jan 2017 19:39:14 -0500
-Received: from cavan.codon.org.uk ([2a00:1098:0:80:1000:c:0:1]:56466)
+	id 1cVp8m-0002K5-Me
+	for grub-devel@gnu.org; Mon, 23 Jan 2017 19:39:17 -0500
+Received: from cavan.codon.org.uk ([2a00:1098:0:80:1000:c:0:1]:56477)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_128_CBC_SHA1:16)
 	(Exim 4.71) (envelope-from <prvs=019756dbb8=mjg59@codon.org.uk>)
-	id 1cVp8j-0002IX-Ii
-	for grub-devel@gnu.org; Mon, 23 Jan 2017 19:39:13 -0500
+	id 1cVp8m-0002Js-FL
+	for grub-devel@gnu.org; Mon, 23 Jan 2017 19:39:16 -0500
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=codon.org.uk;
 	s=63138784; 
 	h=Subject:References:In-Reply-To:Message-Id:Date:Cc:To:From;
-	bh=xJozoFLQpVsulczlCSkMJ2dmjSdPeWzj14uEIX+boD0=; 
-	b=RSy5cGuh2uPkupbnkY8yxnSrK6kq9/5Zcx8QP91lDxYui3q9/alr7sQrXkh3XsNIBEoSqkDp7yjlaSll7Vtoql7HBr1COzIsOV6whYLlMgHIhpzR3xHZoAUWNCRlLxQIpFtsf23sCFNUPuTrzuihxpwJduYWiJjxDbqhn4PpsAg=;
+	bh=d8nY/89ff1M+p0AglYAkfztrQ3PhGYdTLTnhCv9y4Qo=; 
+	b=dMXxWK3fxNm3RNUYidoByI2XDh2Ea/cHzzC65lq70DVk9ogryQ14YDtt5YmtZP+AF83O6zv1PmILVe+mV6yq+w7PHIpsWj7r3vWPn+bClzDHoBP1ijeWbtQXIxSTRl0/2GWiRx6/SALK77VXI59ahMxQnFTqiKunjArua3oecSs=;
 Received: from [2603:3024:1c06:3af3:3252:cbff:fee6:e579]
 	(helo=xps13-mjg59.libcore.so) by cavan.codon.org.uk with esmtpsa
 	(TLS1.2:DHE_RSA_AES_256_CBC_SHA256:256) (Exim 4.80)
 	(envelope-from <mjg59@codon.org.uk>)
-	id 1cVp8f-0002UT-BW; Tue, 24 Jan 2017 00:39:11 +0000
+	id 1cVp8i-0002UT-K2; Tue, 24 Jan 2017 00:39:15 +0000
 From: Matthew Garrett <mjg59@coreos.com>
 To: grub-devel@gnu.org
-Cc: Matthew Garrett <mjg59@coreos.com>
-Date: Mon, 23 Jan 2017 16:38:26 -0800
-Message-Id: <20170124003828.24762-6-mjg59@coreos.com>
+Cc: Matthew Garrett <mjg59@srcf.ucam.org>
+Date: Mon, 23 Jan 2017 16:38:27 -0800
+Message-Id: <20170124003828.24762-7-mjg59@coreos.com>
 X-Mailer: git-send-email 2.9.3
 In-Reply-To: <20170124003828.24762-1-mjg59@coreos.com>
 References: <20170124003828.24762-1-mjg59@coreos.com>
 X-SA-Do-Not-Run: Yes
 X-SA-Exim-Connect-IP: 2603:3024:1c06:3af3:3252:cbff:fee6:e579
 X-SA-Exim-Mail-From: mjg59@codon.org.uk
-Subject: [PATCH 5/7] Measure the kernel commandline
+Subject: [PATCH 6/7] Measure commands
 X-SA-Exim-Version: 4.2.1 (built Mon, 26 Dec 2011 16:54:46 +0000)
 X-SA-Exim-Scanned: Yes (on cavan.codon.org.uk)
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
@@ -52,43 +52,65 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 24 Jan 2017 00:39:15 -0000
+X-List-Received-Date: Tue, 24 Jan 2017 00:39:18 -0000
 
-Measure the kernel commandline to ensure that it hasn't been modified
+From: Matthew Garrett <mjg59@srcf.ucam.org>
+
+Measure each command executed by grub, which includes script execution.
 ---
- grub-core/lib/cmdline.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ grub-core/script/execute.c | 25 +++++++++++++++++++++++--
+ 1 file changed, 23 insertions(+), 2 deletions(-)
 
-diff --git a/grub-core/lib/cmdline.c b/grub-core/lib/cmdline.c
-index d5e10ee..055b7aa 100644
---- a/grub-core/lib/cmdline.c
-+++ b/grub-core/lib/cmdline.c
-@@ -19,6 +19,7 @@
- 
- #include <grub/lib/cmdline.h>
- #include <grub/misc.h>
+diff --git a/grub-core/script/execute.c b/grub-core/script/execute.c
+index a8502d9..cf99410 100644
+--- a/grub-core/script/execute.c
++++ b/grub-core/script/execute.c
+@@ -27,6 +27,7 @@
+ #include <grub/normal.h>
+ #include <grub/extcmd.h>
+ #include <grub/i18n.h>
 +#include <grub/tpm.h>
  
- static unsigned int check_arg (char *c, int *has_space)
- {
-@@ -67,7 +68,7 @@ int grub_create_loader_cmdline (int argc, char *argv[], char *buf,
- {
-   int i, space;
-   unsigned int arg_size;
--  char *c;
-+  char *c, *orig = buf;
+ /* Max digits for a char is 3 (0xFF is 255), similarly for an int it
+    is sizeof (int) * 3, and one extra for a possible -ve sign.  */
+@@ -929,8 +930,9 @@ grub_script_execute_cmdline (struct grub_script_cmd *cmd)
+   grub_err_t ret = 0;
+   grub_script_function_t func = 0;
+   char errnobuf[18];
+-  char *cmdname;
+-  int argc;
++  char *cmdname, *cmdstring;
++  int argc, offset = 0, cmdlen = 0;
++  unsigned int i;
+   char **args;
+   int invert;
+   struct grub_script_argv argv = { 0, 0, 0 };
+@@ -939,6 +941,25 @@ grub_script_execute_cmdline (struct grub_script_cmd *cmd)
+   if (grub_script_arglist_to_argv (cmdline->arglist, &argv) || ! argv.args[0])
+     return grub_errno;
  
-   for (i = 0; i < argc; i++)
-     {
-@@ -104,5 +105,8 @@ int grub_create_loader_cmdline (int argc, char *argv[], char *buf,
- 
-   *buf = 0;
- 
-+  grub_tpm_measure ((void *)orig, grub_strlen (orig), GRUB_BINARY_PCR, "grub_kernel_cmdline", "Kernel Commandline");
-+  grub_print_error();
++  for (i = 0; i < argv.argc; i++) {
++	  cmdlen += grub_strlen (argv.args[i]) + 1;
++  }
 +
-   return i;
- }
++  cmdstring = grub_malloc (cmdlen);
++  if (!cmdstring)
++  {
++	  return grub_error (GRUB_ERR_OUT_OF_MEMORY,
++			     N_("cannot allocate command buffer"));
++  }
++
++  for (i = 0; i < argv.argc; i++) {
++	  offset += grub_snprintf (cmdstring + offset, cmdlen - offset, "%s ",
++				   argv.args[i]);
++  }
++  cmdstring[cmdlen-1]= '\0';
++  grub_tpm_measure ((unsigned char *)cmdstring, cmdlen, GRUB_ASCII_PCR, "grub_cmd", cmdstring);
++  grub_print_error();
++  grub_free(cmdstring);
+   invert = 0;
+   argc = argv.argc - 1;
+   args = argv.args + 1;
 -- 
 2.9.3
 
