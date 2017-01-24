@@ -1,55 +1,51 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1cVxrb-0004ou-4K
-	for mharc-grub-devel@gnu.org; Tue, 24 Jan 2017 04:58:07 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:46051)
+	id 1cW2Sq-0003f0-0Q
+	for mharc-grub-devel@gnu.org; Tue, 24 Jan 2017 09:52:52 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:43038)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1cVxrY-0004kx-LG
-	for grub-devel@gnu.org; Tue, 24 Jan 2017 04:58:05 -0500
+	(envelope-from <konrad.wilk@oracle.com>) id 1cW2Sl-0003Zf-6A
+	for grub-devel@gnu.org; Tue, 24 Jan 2017 09:52:51 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1cVxrX-0006WM-87
-	for grub-devel@gnu.org; Tue, 24 Jan 2017 04:58:04 -0500
-Received: from mail-ua0-x243.google.com ([2607:f8b0:400c:c08::243]:33575)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <phcoder@gmail.com>) id 1cVxrX-0006WI-2I
-	for grub-devel@gnu.org; Tue, 24 Jan 2017 04:58:03 -0500
-Received: by mail-ua0-x243.google.com with SMTP id d5so15844239uag.0
-	for <grub-devel@gnu.org>; Tue, 24 Jan 2017 01:58:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
-	h=mime-version:references:in-reply-to:from:date:message-id:subject:to; 
-	bh=p/iGnuC1DZewi6VbNEtYEmxshqL6mETkG5ayz0jjIzI=;
-	b=Zzed8Dt/rSo/YVYuSKzx8xBCzlsMq1M6xX2GM9KqVo9itbXl7qVA5cpu3MIROTVlli
-	y6w/aLfrGUKIKMuoLQYkKK0TT3kS8pM9ytKVikSYO2R2O/XFccG/MEewmiovjaKxZ4FW
-	bU0m3dtCpCIXo01M50vt4gHoIj4ZkQ3UV+q5qC6XaOd0Do8X0nwCLMB2Q1CFnX4ZziK4
-	QlzlaRJEnuuPFv92JW28Dri8E0KP1k2AXqO7Y/QLfJkvNz39PylWudhj8/ttEm/E5ngx
-	i0q7SN+gfhyaowU4Ge433Cd3iOjXhp4g/OcS3MBj1o6L8flTFUFCx5QYNsRBA+0ZXUUl
-	SfDw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20161025;
-	h=x-gm-message-state:mime-version:references:in-reply-to:from:date
-	:message-id:subject:to;
-	bh=p/iGnuC1DZewi6VbNEtYEmxshqL6mETkG5ayz0jjIzI=;
-	b=S5HKHrsKGH3l4le2W37VQNHdQvMiC51Ad4Fp39A0wZ5xH1khSCDKRsurM5FZGtPnZ2
-	nYUBKPo4SuO8ABjfady1gF+gYesfwzqBJmxJn7IrfiOaMcas8hFZhrxHRvts3gDwckr9
-	dEqmkEigJRN4rChXVQEwu6dx9vCK1QlZoef2aT/OwNYD/gKW+snKhXZ4zdLgHeyxysGj
-	+0VlM+v+eSRHgN3fbBGOyb1opms1BKQDbKUAzYQLIql0E2Y3/UrA3riQhvWsr/odddxW
-	BNH2oZbbCa9CxG3CwYStVGxnJZ1mIlNFicLNuerS8DlZa40PUnnvkYKt2PfelFugeLqi
-	DbLg==
-X-Gm-Message-State: AIkVDXJ7tWWRPGp/+c7VptpCktps9kyAR2FB4FlrlvJU0VBYyRfP4AqAh8lZEklq0RCSjoxzbhe1tGJzzWXPVg==
-X-Received: by 10.159.37.71 with SMTP id 65mr13891337uaz.134.1485251882167;
-	Tue, 24 Jan 2017 01:58:02 -0800 (PST)
+	(envelope-from <konrad.wilk@oracle.com>) id 1cW2Sg-0002Oo-9a
+	for grub-devel@gnu.org; Tue, 24 Jan 2017 09:52:47 -0500
+Received: from aserp1040.oracle.com ([141.146.126.69]:31428)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <konrad.wilk@oracle.com>)
+	id 1cW2Sg-0002Nw-0H
+	for grub-devel@gnu.org; Tue, 24 Jan 2017 09:52:42 -0500
+Received: from aserv0022.oracle.com (aserv0022.oracle.com [141.146.126.234])
+	by aserp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
+	ESMTP id v0OEqbnH032559
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Tue, 24 Jan 2017 14:52:38 GMT
+Received: from userv0122.oracle.com (userv0122.oracle.com [156.151.31.75])
+	by aserv0022.oracle.com (8.14.4/8.14.4) with ESMTP id v0OEqbkw004005
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256
+	verify=OK); Tue, 24 Jan 2017 14:52:37 GMT
+Received: from abhmp0018.oracle.com (abhmp0018.oracle.com [141.146.116.24])
+	by userv0122.oracle.com (8.14.4/8.14.4) with ESMTP id v0OEqaq8005692;
+	Tue, 24 Jan 2017 14:52:37 GMT
+Received: from char.us.oracle.com (/10.137.176.158)
+	by default (Oracle Beehive Gateway v4.0)
+	with ESMTP ; Tue, 24 Jan 2017 06:52:36 -0800
+Received: by char.us.oracle.com (Postfix, from userid 1000)
+	id B7FCB6A09E7; Tue, 24 Jan 2017 09:52:35 -0500 (EST)
+Date: Tue, 24 Jan 2017 09:52:35 -0500
+From: Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Cc: Matthew Garrett <mjg59@coreos.com>
+Subject: Re: [PATCH] Add fwconfig command
+Message-ID: <20170124145235.GE17957@char.us.oracle.com>
+References: <20170123234332.22379-1-mjg59@coreos.com>
 MIME-Version: 1.0
-References: <20161117200907.18342-1-robert@leblancnet.us>
-	<CAANLjFq9K1fJN5ufrfOyY3pbaeRPbShFz=HNTrVE-63zCXNuEw@mail.gmail.com>
-In-Reply-To: <CAANLjFq9K1fJN5ufrfOyY3pbaeRPbShFz=HNTrVE-63zCXNuEw@mail.gmail.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Tue, 24 Jan 2017 09:57:51 +0000
-Message-ID: <CAEaD8JMhg2aFcRyHcEvXTS2gXNLQqHZLwk3C92eB7UYGA7qiTQ@mail.gmail.com>
-Subject: Re: [PATCH] disk/mdraid1x: Fix >2TB RAID detection with BIOS
-To: The development of GNU GRUB <grub-devel@gnu.org>,
-	Robert LeBlanc <robert@leblancnet.us>
-Content-Type: multipart/alternative; boundary=94eb2c12308ad6b3580546d4263a
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2607:f8b0:400c:c08::243
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20170123234332.22379-1-mjg59@coreos.com>
+User-Agent: Mutt/1.7.1 (2016-10-04)
+X-Source-IP: aserv0022.oracle.com [141.146.126.234]
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
+	[fuzzy]
+X-Received-From: 141.146.126.69
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -61,158 +57,95 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 24 Jan 2017 09:58:06 -0000
+X-List-Received-Date: Tue, 24 Jan 2017 14:52:51 -0000
 
---94eb2c12308ad6b3580546d4263a
-Content-Type: text/plain; charset=UTF-8
+On Mon, Jan 23, 2017 at 03:43:32PM -0800, Matthew Garrett wrote:
+> Add a command to read values from the qemu fwcfg store. This allows data
+> to be passed from the qemu command line to grub.
+> 
+> Example use:
+> 
+> echo '(hd0,1)' >rootdev
+> qemu -fw_cfg opt/rootdev,file=rootdev
+> 
+> fwconfig opt/rootdev root
+> ---
+>  docs/grub.texi                |   6 +++
+>  grub-core/Makefile.core.def   |   6 +++
+>  grub-core/commands/fwconfig.c | 121 ++++++++++++++++++++++++++++++++++++++++++
+>  3 files changed, 133 insertions(+)
+>  create mode 100644 grub-core/commands/fwconfig.c
+> 
+> diff --git a/docs/grub.texi b/docs/grub.texi
+> index 4469638..4f8a378 100644
+> --- a/docs/grub.texi
+> +++ b/docs/grub.texi
+> @@ -3818,6 +3818,7 @@ you forget a command, you can run the command @command{help}
+>  * eval::                        Evaluate agruments as GRUB commands
+>  * export::                      Export an environment variable
+>  * false::                       Do nothing, unsuccessfully
+> +* fwconfig::                    Retrieves a value from the qemu fwcfg store
+>  * getenv::                      Retrieve an EFI firmware variable
+>  * gettext::                     Translate a string
+>  * gptsync::                     Fill an MBR based on GPT entries
+> @@ -4259,6 +4260,11 @@ Do nothing, unsuccessfully.  This is mainly useful in control constructs
+>  such as @code{if} and @code{while} (@pxref{Shell-like scripting}).
+>  @end deffn
+>  
+> +@node fwconfig
+> +@subsection fwconig
+> +@deffn Command fwconfig fwpath envvar
+> +Retrieves @var{fwpath} from the qemu fwcfg store and stores it in @var{envvar}
+> +
+>  @node getenv
+>  @subsection getenv
+>  
+> diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
+> index db77a7f..f6b6f38 100644
+> --- a/grub-core/Makefile.core.def
+> +++ b/grub-core/Makefile.core.def
+> @@ -2362,3 +2362,9 @@ module = {
+>    common = loader/i386/xen_file64.c;
+>    extra_dist = loader/i386/xen_fileXX.c;
+>  };
+> +
+> +module = {
+> +  name = fwconfig;
+> +  common = commands/fwconfig.c;
+> +  enable = x86;
+> +};
+> diff --git a/grub-core/commands/fwconfig.c b/grub-core/commands/fwconfig.c
+> new file mode 100644
+> index 0000000..289d167
+> --- /dev/null
+> +++ b/grub-core/commands/fwconfig.c
+> @@ -0,0 +1,121 @@
+> +/* fwconfig.c - command to read config from qemu fwconfig  */
+> +/*
+> + *  GRUB  --  GRand Unified Bootloader
+> + *  Copyright (C) 2015  CoreOS, Inc.
 
-This fix is buggy as you don't reset grub_errno on this path. Also you
-probably want to ignore only a single error type GRUB_ERR_OUT_OF_RANGE as
-others are likely still fatal.
 
-On Wed, 11 Jan 2017, 20:26 Robert LeBlanc <robert@leblancnet.us> wrote:
+Hmm, 
 
-> Can we get this fix merged in?
->
-> Thanks
-> ----------------
-> Robert LeBlanc
-> PGP Fingerprint 79A2 9CA4 6CC4 45DD A904  C70E E654 3BB2 FA62 B9F1
->
->
-> On Thu, Nov 17, 2016 at 1:09 PM, Robert LeBlanc <robert@leblancnet.us>
-> wrote:
-> > When a mdadm RAID array is on a drive larger than 2TB, the array is not
-> > able to be detected and as such even if the array has a partition that
-> > holds /boot under the 2TB limit, it is unable to boot the machine. This
-> > is caused by metadata 1.0 being tested first which allocates the
-> > superblock at the end of the device. When it tries to access the end of
-> > the device it throws an error and the code returns without trying to
-> > find the superblock at other locations (metadata 1.1 and 1.2). This
-> > patch changes the error to not be fatal and allow for the checking for
-> > the other metadata versions and allowing the machine to boot as long as
-> > /boot is under the 2TB BIOS limit. This won't cause issues with 1.0
-> > metadata because GRUB is able to read the partitions from the front of
-> > the drive/partition without having to determine the data offset, since
-> > the data for metadata 1.0 starts at sector 0.
-> >
-> > Signed-off-by: Robert LeBlanc <robert@leblancnet.us>
-> > ---
-> >  grub-core/disk/mdraid1x_linux.c | 2 +-
-> >  1 file changed, 1 insertion(+), 1 deletion(-)
-> >
-> > diff --git a/grub-core/disk/mdraid1x_linux.c
-> b/grub-core/disk/mdraid1x_linux.c
-> > index 7cc80d3..cc7350c 100644
-> > --- a/grub-core/disk/mdraid1x_linux.c
-> > +++ b/grub-core/disk/mdraid1x_linux.c
-> > @@ -148,7 +148,7 @@ grub_mdraid_detect (grub_disk_t disk,
-> >
-> >        if (grub_disk_read (disk, sector, 0, sizeof (struct
-> grub_raid_super_1x),
-> >                           &sb))
-> > -       return NULL;
-> > +       continue;
-> >
-> >        if (sb.magic != grub_cpu_to_le32_compile_time (SB_MAGIC)
-> >           || grub_le_to_cpu64 (sb.super_offset) != sector)
-> > --
-> > 2.10.1
-> >
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->
+See https://www.gnu.org/licenses/why-assign.html
 
---94eb2c12308ad6b3580546d4263a
-Content-Type: text/html; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
 
-This fix is buggy as you don&#39;t reset grub_errno on this path. Also you =
-probably want to ignore only a single error type GRUB_ERR_OUT_OF_RANGE as o=
-thers are likely still fatal.<br><br><div class=3D"gmail_quote"><div dir=3D=
-"ltr">On Wed, 11 Jan 2017, 20:26 Robert LeBlanc &lt;<a href=3D"mailto:rober=
-t@leblancnet.us">robert@leblancnet.us</a>&gt; wrote:<br></div><blockquote c=
-lass=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;=
-padding-left:1ex">Can we get this fix merged in?<br class=3D"gmail_msg">
-<br class=3D"gmail_msg">
-Thanks<br class=3D"gmail_msg">
-----------------<br class=3D"gmail_msg">
-Robert LeBlanc<br class=3D"gmail_msg">
-PGP Fingerprint 79A2 9CA4 6CC4 45DD A904=C2=A0 C70E E654 3BB2 FA62 B9F1<br =
-class=3D"gmail_msg">
-<br class=3D"gmail_msg">
-<br class=3D"gmail_msg">
-On Thu, Nov 17, 2016 at 1:09 PM, Robert LeBlanc &lt;<a href=3D"mailto:rober=
-t@leblancnet.us" class=3D"gmail_msg" target=3D"_blank">robert@leblancnet.us=
-</a>&gt; wrote:<br class=3D"gmail_msg">
-&gt; When a mdadm RAID array is on a drive larger than 2TB, the array is no=
-t<br class=3D"gmail_msg">
-&gt; able to be detected and as such even if the array has a partition that=
-<br class=3D"gmail_msg">
-&gt; holds /boot under the 2TB limit, it is unable to boot the machine. Thi=
-s<br class=3D"gmail_msg">
-&gt; is caused by metadata 1.0 being tested first which allocates the<br cl=
-ass=3D"gmail_msg">
-&gt; superblock at the end of the device. When it tries to access the end o=
-f<br class=3D"gmail_msg">
-&gt; the device it throws an error and the code returns without trying to<b=
-r class=3D"gmail_msg">
-&gt; find the superblock at other locations (metadata 1.1 and 1.2). This<br=
- class=3D"gmail_msg">
-&gt; patch changes the error to not be fatal and allow for the checking for=
-<br class=3D"gmail_msg">
-&gt; the other metadata versions and allowing the machine to boot as long a=
-s<br class=3D"gmail_msg">
-&gt; /boot is under the 2TB BIOS limit. This won&#39;t cause issues with 1.=
-0<br class=3D"gmail_msg">
-&gt; metadata because GRUB is able to read the partitions from the front of=
-<br class=3D"gmail_msg">
-&gt; the drive/partition without having to determine the data offset, since=
-<br class=3D"gmail_msg">
-&gt; the data for metadata 1.0 starts at sector 0.<br class=3D"gmail_msg">
-&gt;<br class=3D"gmail_msg">
-&gt; Signed-off-by: Robert LeBlanc &lt;<a href=3D"mailto:robert@leblancnet.=
-us" class=3D"gmail_msg" target=3D"_blank">robert@leblancnet.us</a>&gt;<br c=
-lass=3D"gmail_msg">
-&gt; ---<br class=3D"gmail_msg">
-&gt;=C2=A0 grub-core/disk/mdraid1x_linux.c | 2 +-<br class=3D"gmail_msg">
-&gt;=C2=A0 1 file changed, 1 insertion(+), 1 deletion(-)<br class=3D"gmail_=
-msg">
-&gt;<br class=3D"gmail_msg">
-&gt; diff --git a/grub-core/disk/mdraid1x_linux.c b/grub-core/disk/mdraid1x=
-_linux.c<br class=3D"gmail_msg">
-&gt; index 7cc80d3..cc7350c 100644<br class=3D"gmail_msg">
-&gt; --- a/grub-core/disk/mdraid1x_linux.c<br class=3D"gmail_msg">
-&gt; +++ b/grub-core/disk/mdraid1x_linux.c<br class=3D"gmail_msg">
-&gt; @@ -148,7 +148,7 @@ grub_mdraid_detect (grub_disk_t disk,<br class=3D"=
-gmail_msg">
-&gt;<br class=3D"gmail_msg">
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 if (grub_disk_read (disk, sector, 0, sizeof=
- (struct grub_raid_super_1x),<br class=3D"gmail_msg">
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 =C2=A0 =C2=A0&amp;sb))<br class=3D"gmail_msg">
-&gt; -=C2=A0 =C2=A0 =C2=A0 =C2=A0return NULL;<br class=3D"gmail_msg">
-&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0continue;<br class=3D"gmail_msg">
-&gt;<br class=3D"gmail_msg">
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 if (sb.magic !=3D grub_cpu_to_le32_compile_=
-time (SB_MAGIC)<br class=3D"gmail_msg">
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0|| grub_le_to_cpu64 (sb.super_=
-offset) !=3D sector)<br class=3D"gmail_msg">
-&gt; --<br class=3D"gmail_msg">
-&gt; 2.10.1<br class=3D"gmail_msg">
-&gt;<br class=3D"gmail_msg">
-<br class=3D"gmail_msg">
-_______________________________________________<br class=3D"gmail_msg">
-Grub-devel mailing list<br class=3D"gmail_msg">
-<a href=3D"mailto:Grub-devel@gnu.org" class=3D"gmail_msg" target=3D"_blank"=
->Grub-devel@gnu.org</a><br class=3D"gmail_msg">
-<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
-rrer" class=3D"gmail_msg" target=3D"_blank">https://lists.gnu.org/mailman/l=
-istinfo/grub-devel</a><br class=3D"gmail_msg">
-</blockquote></div>
+> + *
+> + *  GRUB is free software: you can redistribute it and/or modify
+> + *  it under the terms of the GNU General Public License as published by
+> + *  the Free Software Foundation, either version 3 of the License, or
+> + *  (at your option) any later version.
 
---94eb2c12308ad6b3580546d4263a--
+So what is your option here (see the 'at your option'). 
+
+> + *
+> + *  GRUB is distributed in the hope that it will be useful,
+> + *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+> + *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+> + *  GNU General Public License for more details.
+> + *
+> + *  You should have received a copy of the GNU General Public License
+> + *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
+> + */
 
