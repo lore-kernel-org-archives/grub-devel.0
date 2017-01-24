@@ -1,42 +1,42 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1cVp8g-0004Cs-3A
-	for mharc-grub-devel@gnu.org; Mon, 23 Jan 2017 19:39:10 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:52390)
+	id 1cVp8j-0004F4-Ty
+	for mharc-grub-devel@gnu.org; Mon, 23 Jan 2017 19:39:14 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:52406)
 	by lists.gnu.org with esmtp (Exim 4.71)
 	(envelope-from <prvs=019756dbb8=mjg59@codon.org.uk>)
-	id 1cVp8d-0004Aj-JV
-	for grub-devel@gnu.org; Mon, 23 Jan 2017 19:39:08 -0500
+	id 1cVp8g-0004DR-QJ
+	for grub-devel@gnu.org; Mon, 23 Jan 2017 19:39:11 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
 	(envelope-from <prvs=019756dbb8=mjg59@codon.org.uk>)
-	id 1cVp8c-0002Gd-NS
-	for grub-devel@gnu.org; Mon, 23 Jan 2017 19:39:07 -0500
-Received: from cavan.codon.org.uk ([2a00:1098:0:80:1000:c:0:1]:56451)
+	id 1cVp8g-0002Hl-0l
+	for grub-devel@gnu.org; Mon, 23 Jan 2017 19:39:10 -0500
+Received: from cavan.codon.org.uk ([2a00:1098:0:80:1000:c:0:1]:56458)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_128_CBC_SHA1:16)
 	(Exim 4.71) (envelope-from <prvs=019756dbb8=mjg59@codon.org.uk>)
-	id 1cVp8c-0002G9-Gw
-	for grub-devel@gnu.org; Mon, 23 Jan 2017 19:39:06 -0500
+	id 1cVp8f-0002HQ-QJ
+	for grub-devel@gnu.org; Mon, 23 Jan 2017 19:39:09 -0500
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=codon.org.uk;
 	s=63138784; 
 	h=Subject:References:In-Reply-To:Message-Id:Date:Cc:To:From;
-	bh=F++SBEH98/s4QuZzaHyLhdtv5MQT8OHLJoKeNYHqOfQ=; 
-	b=O7cRiJ6ck4Mt2crlt/upF3d8eaalUlrwsRTTLGd0eaZC8Pc1DlApe9zcnDeqW1ddQo7ivp/DHPyqal4vUuj58vzW9kPd48fxHhDoj9IFILGRZKrFDFTN62UC+hzCRYTjaDF2N4BQfu6URiXBUr/GPN/uiQrKquHokqj4DKFAaZI=;
+	bh=PszuPpDfy8GaRtwTJrve+cqtnYD91dv3KGiZfWxi/Hk=; 
+	b=eaiUhVZ65o3X2VnKcmUmJplLfk/sWrboBMCrwPdk0dWfIg2yQ+l1mNXjrQmFuLQx5ZdTd28jBB48o+xh70wv5ppPud70bjsloSM3FZuAQ0XWp87LvbVqT/ekPH4V/71xWAqSf6GV/HsUZ1IBh6+N9CFdKzMmHRBsXqQQlGtz6Mk=;
 Received: from [2603:3024:1c06:3af3:3252:cbff:fee6:e579]
 	(helo=xps13-mjg59.libcore.so) by cavan.codon.org.uk with esmtpsa
 	(TLS1.2:DHE_RSA_AES_256_CBC_SHA256:256) (Exim 4.80)
 	(envelope-from <mjg59@codon.org.uk>)
-	id 1cVp8Y-0002UT-E4; Tue, 24 Jan 2017 00:39:05 +0000
+	id 1cVp8b-0002UT-Vr; Tue, 24 Jan 2017 00:39:08 +0000
 From: Matthew Garrett <mjg59@coreos.com>
 To: grub-devel@gnu.org
 Cc: Matthew Garrett <mjg59@coreos.com>
-Date: Mon, 23 Jan 2017 16:38:24 -0800
-Message-Id: <20170124003828.24762-4-mjg59@coreos.com>
+Date: Mon, 23 Jan 2017 16:38:25 -0800
+Message-Id: <20170124003828.24762-5-mjg59@coreos.com>
 X-Mailer: git-send-email 2.9.3
 In-Reply-To: <20170124003828.24762-1-mjg59@coreos.com>
 References: <20170124003828.24762-1-mjg59@coreos.com>
 X-SA-Do-Not-Run: Yes
 X-SA-Exim-Connect-IP: 2603:3024:1c06:3af3:3252:cbff:fee6:e579
 X-SA-Exim-Mail-From: mjg59@codon.org.uk
-Subject: [PATCH 3/7] Rework linux16 command
+Subject: [PATCH 4/7] Measure kernel and initrd
 X-SA-Exim-Version: 4.2.1 (built Mon, 26 Dec 2011 16:54:46 +0000)
 X-SA-Exim-Scanned: Yes (on cavan.codon.org.uk)
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
@@ -52,101 +52,90 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 24 Jan 2017 00:39:08 -0000
+X-List-Received-Date: Tue, 24 Jan 2017 00:39:12 -0000
 
-We want a single buffer that contains the entire kernel image in order to
-perform a TPM measurement. Allocate one and copy the entire kernel int it
-before pulling out the individual blocks later on.
+Measure the kernel and initrd at load time
 ---
- grub-core/loader/i386/pc/linux.c | 34 +++++++++++++++++++++-------------
- 1 file changed, 21 insertions(+), 13 deletions(-)
+ grub-core/loader/i386/linux.c    | 6 ++++++
+ grub-core/loader/i386/pc/linux.c | 4 ++++
+ grub-core/loader/linux.c         | 3 +++
+ 3 files changed, 13 insertions(+)
 
-diff --git a/grub-core/loader/i386/pc/linux.c b/grub-core/loader/i386/pc/linux.c
-index a293b17..1ac9cd1 100644
---- a/grub-core/loader/i386/pc/linux.c
-+++ b/grub-core/loader/i386/pc/linux.c
-@@ -123,13 +123,14 @@ grub_cmd_linux (grub_command_t cmd __attribute__ ((unused)),
-   grub_file_t file = 0;
-   struct linux_kernel_header lh;
-   grub_uint8_t setup_sects;
--  grub_size_t real_size;
-+  grub_size_t real_size, kernel_offset = 0;
-   grub_ssize_t len;
-   int i;
-   char *grub_linux_prot_chunk;
-   int grub_linux_is_bzimage;
-   grub_addr_t grub_linux_prot_target;
-   grub_err_t err;
-+  grub_uint8_t *kernel = NULL;
+diff --git a/grub-core/loader/i386/linux.c b/grub-core/loader/i386/linux.c
+index 5e54ec9..6d8d3d6 100644
+--- a/grub-core/loader/i386/linux.c
++++ b/grub-core/loader/i386/linux.c
+@@ -35,6 +35,7 @@
+ #include <grub/i18n.h>
+ #include <grub/lib/cmdline.h>
+ #include <grub/linux.h>
++#include <grub/tpm.h>
  
-   grub_dl_ref (my_mod);
+ GRUB_MOD_LICENSE ("GPLv3+");
  
-@@ -143,7 +144,15 @@ grub_cmd_linux (grub_command_t cmd __attribute__ ((unused)),
-   if (! file)
-     goto fail;
- 
--  if (grub_file_read (file, &lh, sizeof (lh)) != sizeof (lh))
-+  len = grub_file_size (file);
-+  kernel = grub_malloc (len);
-+  if (!kernel)
-+    {
-+      grub_error (GRUB_ERR_OUT_OF_MEMORY, N_("cannot allocate kernel buffer"));
-+      goto fail;
-+    }
-+
-+  if (grub_file_read (file, kernel, len) != len)
-     {
-       if (!grub_errno)
- 	grub_error (GRUB_ERR_BAD_OS, N_("premature end of file %s"),
-@@ -151,6 +160,9 @@ grub_cmd_linux (grub_command_t cmd __attribute__ ((unused)),
+@@ -716,7 +717,11 @@ grub_cmd_linux (grub_command_t cmd __attribute__ ((unused)),
        goto fail;
      }
  
-+  grub_memcpy (&lh, kernel, sizeof (lh));
-+  kernel_offset = sizeof (lh);
++  grub_tpm_measure (kernel, len, GRUB_BINARY_PCR, "grub_linux", "Linux Kernel");
++  grub_print_error();
 +
+   grub_memcpy (&lh, kernel, sizeof (lh));
++
+   kernel_offset = sizeof (lh);
+ 
    if (lh.boot_flag != grub_cpu_to_le16_compile_time (0xaa55))
-     {
-       grub_error (GRUB_ERR_BAD_OS, "invalid magic number");
-@@ -314,13 +326,9 @@ grub_cmd_linux (grub_command_t cmd __attribute__ ((unused)),
-   grub_memmove (grub_linux_real_chunk, &lh, sizeof (lh));
+@@ -1025,6 +1030,7 @@ grub_cmd_linux (grub_command_t cmd __attribute__ ((unused)),
  
-   len = real_size + GRUB_DISK_SECTOR_SIZE - sizeof (lh);
--  if (grub_file_read (file, grub_linux_real_chunk + sizeof (lh), len) != len)
--    {
--      if (!grub_errno)
--	grub_error (GRUB_ERR_BAD_OS, N_("premature end of file %s"),
--		    argv[0]);
--      goto fail;
--    }
-+  grub_memcpy (grub_linux_real_chunk + sizeof (lh), kernel + kernel_offset,
-+	       len);
-+  kernel_offset += len;
- 
-   if (lh.header != grub_cpu_to_le32_compile_time (GRUB_LINUX_MAGIC_SIGNATURE)
-       || grub_le_to_cpu16 (lh.version) < 0x0200)
-@@ -355,10 +363,8 @@ grub_cmd_linux (grub_command_t cmd __attribute__ ((unused)),
-   }
- 
-   len = grub_linux16_prot_size;
--  if (grub_file_read (file, grub_linux_prot_chunk, grub_linux16_prot_size)
--      != (grub_ssize_t) grub_linux16_prot_size && !grub_errno)
--    grub_error (GRUB_ERR_BAD_OS, N_("premature end of file %s"),
--		argv[0]);
-+  grub_memcpy (grub_linux_prot_chunk, kernel + kernel_offset, len);
+   len = prot_file_size;
+   grub_memcpy (prot_mode_mem, kernel + kernel_offset, len);
 +  kernel_offset += len;
  
    if (grub_errno == GRUB_ERR_NONE)
      {
-@@ -368,6 +374,8 @@ grub_cmd_linux (grub_command_t cmd __attribute__ ((unused)),
+diff --git a/grub-core/loader/i386/pc/linux.c b/grub-core/loader/i386/pc/linux.c
+index 1ac9cd1..c6197a1 100644
+--- a/grub-core/loader/i386/pc/linux.c
++++ b/grub-core/loader/i386/pc/linux.c
+@@ -35,6 +35,7 @@
+ #include <grub/i386/floppy.h>
+ #include <grub/lib/cmdline.h>
+ #include <grub/linux.h>
++#include <grub/tpm.h>
  
-  fail:
+ GRUB_MOD_LICENSE ("GPLv3+");
  
-+  grub_free (kernel);
+@@ -160,6 +161,9 @@ grub_cmd_linux (grub_command_t cmd __attribute__ ((unused)),
+       goto fail;
+     }
+ 
++  grub_tpm_measure (kernel, len, GRUB_BINARY_PCR, "grub_linux16", "BIOS Linux Kernel");
++  grub_print_error();
 +
-   if (file)
-     grub_file_close (file);
+   grub_memcpy (&lh, kernel, sizeof (lh));
+   kernel_offset = sizeof (lh);
  
+diff --git a/grub-core/loader/linux.c b/grub-core/loader/linux.c
+index be6fa0f..8b5e6e0 100644
+--- a/grub-core/loader/linux.c
++++ b/grub-core/loader/linux.c
+@@ -4,6 +4,7 @@
+ #include <grub/misc.h>
+ #include <grub/file.h>
+ #include <grub/mm.h>
++#include <grub/tpm.h>
+ 
+ struct newc_head
+ {
+@@ -288,6 +289,8 @@ grub_initrd_load (struct grub_linux_initrd_context *initrd_ctx,
+ 	  grub_initrd_close (initrd_ctx);
+ 	  return grub_errno;
+ 	}
++      grub_tpm_measure (ptr, cursize, GRUB_BINARY_PCR, "grub_initrd", "Linux Initrd");
++      grub_print_error();
+       ptr += cursize;
+     }
+   if (newc)
 -- 
 2.9.3
 
