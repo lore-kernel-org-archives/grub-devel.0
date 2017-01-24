@@ -1,52 +1,65 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1cW49e-0004sP-0q
-	for mharc-grub-devel@gnu.org; Tue, 24 Jan 2017 11:41:10 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:46246)
+	id 1cW4YF-0006be-G0
+	for mharc-grub-devel@gnu.org; Tue, 24 Jan 2017 12:06:35 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:37578)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <konrad.wilk@oracle.com>) id 1cW49b-0004ra-8H
-	for grub-devel@gnu.org; Tue, 24 Jan 2017 11:41:08 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1cW4YC-0006XK-Vk
+	for grub-devel@gnu.org; Tue, 24 Jan 2017 12:06:33 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <konrad.wilk@oracle.com>) id 1cW49X-0008Fc-1c
-	for grub-devel@gnu.org; Tue, 24 Jan 2017 11:41:07 -0500
-Received: from userp1040.oracle.com ([156.151.31.81]:22357)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <konrad.wilk@oracle.com>)
-	id 1cW49W-0008Ev-Ok
-	for grub-devel@gnu.org; Tue, 24 Jan 2017 11:41:02 -0500
-Received: from aserv0021.oracle.com (aserv0021.oracle.com [141.146.126.233])
-	by userp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
-	ESMTP id v0OGexVM028138
-	(version=TLSv1 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK)
-	for <grub-devel@gnu.org>; Tue, 24 Jan 2017 16:41:00 GMT
-Received: from aserv0122.oracle.com (aserv0122.oracle.com [141.146.126.236])
-	by aserv0021.oracle.com (8.13.8/8.14.4) with ESMTP id v0OGexiT002695
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK)
-	for <grub-devel@gnu.org>; Tue, 24 Jan 2017 16:40:59 GMT
-Received: from abhmp0012.oracle.com (abhmp0012.oracle.com [141.146.116.18])
-	by aserv0122.oracle.com (8.14.4/8.14.4) with ESMTP id v0OGewJE025701
-	for <grub-devel@gnu.org>; Tue, 24 Jan 2017 16:40:59 GMT
-Received: from char.us.oracle.com (/10.137.176.158)
-	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Tue, 24 Jan 2017 08:40:58 -0800
-Received: by char.us.oracle.com (Postfix, from userid 1000)
-	id E2DDF6A09E7; Tue, 24 Jan 2017 11:40:57 -0500 (EST)
-Date: Tue, 24 Jan 2017 11:40:57 -0500
-From: Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH] Add fwconfig command
-Message-ID: <20170124164057.GK19379@char.us.oracle.com>
-References: <20170123234332.22379-1-mjg59@coreos.com>
-	<20170124145235.GE17957@char.us.oracle.com>
-	<20170124163603.GA973@riva.ucam.org>
+	(envelope-from <arvidjaar@gmail.com>) id 1cW4Y9-0003AV-RL
+	for grub-devel@gnu.org; Tue, 24 Jan 2017 12:06:32 -0500
+Received: from mail-lf0-x243.google.com ([2a00:1450:4010:c07::243]:34074)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+	(Exim 4.71) (envelope-from <arvidjaar@gmail.com>) id 1cW4Y9-00038b-Js
+	for grub-devel@gnu.org; Tue, 24 Jan 2017 12:06:29 -0500
+Received: by mail-lf0-x243.google.com with SMTP id q89so18225070lfi.1
+	for <grub-devel@gnu.org>; Tue, 24 Jan 2017 09:06:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
+	h=subject:to:references:cc:from:message-id:date:user-agent
+	:mime-version:in-reply-to:content-transfer-encoding;
+	bh=pVn4E+XyHUycKEVO/tJmvstO//sQPkeeOwgYNVm6dpc=;
+	b=FvyMTdUVjiZKAgNSzECQB5xkzWZj/xhb9VvURYxko9wkyUZ8nisATJmJqxw73mDmxH
+	TTyDhBzToWS1yYjaa4KKjx1tqkkwIfhw5EMsF0SM/fd3tTHgdlv47815w9TjA2LhHG3E
+	CFnCe6LC8SH3+vHDZpxZQCAVIAAkOKeGy1G+9lMzNlCiek8PTgKoMIdA3YvO6Tf6BoIf
+	vkG/i0qILqbCru9hqi5MrYdpLSMAFBe4FnJV1RIeZPbMiAb3VY0bV8nUE1Y3MEQ6lJgj
+	fL1dlyxssxgZm7630NL488yMTcgWlVuMBUR8MeXihvwGGilG76d/bQBsx0M2zOt2Actd
+	g/1A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20161025;
+	h=x-gm-message-state:subject:to:references:cc:from:message-id:date
+	:user-agent:mime-version:in-reply-to:content-transfer-encoding;
+	bh=pVn4E+XyHUycKEVO/tJmvstO//sQPkeeOwgYNVm6dpc=;
+	b=k/HLa1udF9dby6OYuY+ThWC7frLUOzzdtbAmg7PGyGQq9aET4SZZ4BjlqVPBtCE6e6
+	MB/4DK7+Jt6oeMEDqp5a4hcc0KXeuqsDNTfiCgTi2fxRgMpHJ/sn7pps3yeZQYQxpsIw
+	x9C/A4wYsHTTpNyqQDfO5nAxpdXdPY74+4wtNu1r/zSJnp2nY3JtpUzlpGJqCNYU5qxG
+	oDDDUKbdZ5DBbxeL9/1Dl++PUFbqMr+aYy5+wDq88ipZzaLPa2wdYyVrguEX3Nq1zQkt
+	v0+vXPjWhaVKsyul3YyJHi82Am1v0PYUfjVWiAJXic3Z2k8Rryb+PwjgUgTe27NlQ0mE
+	cKsA==
+X-Gm-Message-State: AIkVDXLt4sPJc8FVueP+OKZrZg44vlF/Ft7VNO1kwxl/q0pDzrJyS8vID3HZ7vLsGO2m0w==
+X-Received: by 10.25.21.96 with SMTP id l93mr11390302lfi.136.1485277588264;
+	Tue, 24 Jan 2017 09:06:28 -0800 (PST)
+Received: from [192.168.1.3] (ppp109-252-90-129.pppoe.spdop.ru.
+	[109.252.90.129]) by smtp.gmail.com with ESMTPSA id
+	h76sm7484164lfg.39.2017.01.24.09.06.27
+	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Tue, 24 Jan 2017 09:06:27 -0800 (PST)
+Subject: Re: [PATCH v2] osdep/linux: handle autofs entries in
+	/proc/self/mountinfo
+To: grub-devel@gnu.org
+References: <1484758044-6258-1-git-send-email-arvidjaar@gmail.com>
+	<1484843824-16723-1-git-send-email-arvidjaar@gmail.com>
+Cc: felix.von.s@posteo.de
+From: Andrei Borzenkov <arvidjaar@gmail.com>
+Message-ID: <048fc574-5c37-c9b2-188c-2e54d95a5a77@gmail.com>
+Date: Tue, 24 Jan 2017 20:06:27 +0300
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:45.0) Gecko/20100101
+	Thunderbird/45.5.1
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20170124163603.GA973@riva.ucam.org>
-User-Agent: Mutt/1.7.1 (2016-10-04)
-X-Source-IP: aserv0021.oracle.com [141.146.126.233]
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
-	[fuzzy]
-X-Received-From: 156.151.31.81
+In-Reply-To: <1484843824-16723-1-git-send-email-arvidjaar@gmail.com>
+Content-Type: text/plain; charset=windows-1251
+Content-Transfer-Encoding: 8bit
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 2a00:1450:4010:c07::243
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -58,35 +71,36 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 24 Jan 2017 16:41:08 -0000
+X-List-Received-Date: Tue, 24 Jan 2017 17:06:34 -0000
 
-On Tue, Jan 24, 2017 at 04:36:03PM +0000, Colin Watson wrote:
-> On Tue, Jan 24, 2017 at 09:52:35AM -0500, Konrad Rzeszutek Wilk wrote:
-> > On Mon, Jan 23, 2017 at 03:43:32PM -0800, Matthew Garrett wrote:
-> > > + *  GRUB is free software: you can redistribute it and/or modify
-> > > + *  it under the terms of the GNU General Public License as published by
-> > > + *  the Free Software Foundation, either version 3 of the License, or
-> > > + *  (at your option) any later version.
-> > 
-> > So what is your option here (see the 'at your option'). 
+19.01.2017 19:37, Andrei Borzenkov пишет:
+> These entries have placeholder for device name and so are useless for our
+> purpose. grub failed with something like
 > 
-> This language indicates that it's at the option of the person
-> redistributing or modifying it whether they do so under the terms of
-> version 3 or of some later version.  Matthew is not required to pick
-> one.
-
-I mean I am reading this and it sounds like that
-too but then this is an legal aggreement and those seem to
-operate on some weird rules.
-
-Does FSF have an unqualified answer to this?
-
+> grub-install: error: failed to get canonical path of `systemd-1'.
 > 
-> Also:
+> When we see autofs entry, record it (to keep parent-child relationship) but
+> continue to look for real mount. If it is found, we process it as usual. If
+> only autofs entry exists, attempt to trigger mount by opening mount point
+> and retry. Mount point itself is then kept open to avoid timeout.
 > 
->   <cjwatson@niejwein ~/src/gnu/grub2/git/grub (master=)>$ git grep 'at your option' | wc -l
->   1412
+> Recent systemd is by default using automount for /boot/efi so this should
+> become more popular problem on EFI systems.
+> 
+> Closes: 49942
+> 
+> ---
+> 
+> v2:
+>   - remove bogus autofs check in main mountinfo read loop, it was result of
+>     misunderstanding
+> 
+>   - consolidate cleanup code to avoid memory leak on retry.
+> 
+> If there are no objections in next days, I'll commit it. It was confirmed to
+> fix the problem.
+> 
 
-Which could mean that nobody reads that stuff and just copies
-and pastes.
+
+Committed.
 
