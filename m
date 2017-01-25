@@ -1,59 +1,67 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1cWJTF-00088l-OK
-	for mharc-grub-devel@gnu.org; Wed, 25 Jan 2017 04:02:25 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:39807)
+	id 1cWROu-000436-Fv
+	for mharc-grub-devel@gnu.org; Wed, 25 Jan 2017 12:30:28 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:41173)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <matthew.garrett@coreos.com>) id 1cWJTD-00088W-Mx
-	for grub-devel@gnu.org; Wed, 25 Jan 2017 04:02:24 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1cWROq-00040D-Mg
+	for grub-devel@gnu.org; Wed, 25 Jan 2017 12:30:25 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <matthew.garrett@coreos.com>) id 1cWJTC-00069o-Ua
-	for grub-devel@gnu.org; Wed, 25 Jan 2017 04:02:23 -0500
-Received: from mail-ua0-x229.google.com ([2607:f8b0:400c:c08::229]:34742)
+	(envelope-from <arvidjaar@gmail.com>) id 1cWROn-00024G-I8
+	for grub-devel@gnu.org; Wed, 25 Jan 2017 12:30:24 -0500
+Received: from mail-lf0-x241.google.com ([2a00:1450:4010:c07::241]:34928)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <matthew.garrett@coreos.com>)
-	id 1cWJTC-00069j-Qs
-	for grub-devel@gnu.org; Wed, 25 Jan 2017 04:02:22 -0500
-Received: by mail-ua0-x229.google.com with SMTP id 35so154273752uak.1
-	for <grub-devel@gnu.org>; Wed, 25 Jan 2017 01:02:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=coreos.com; s=google;
-	h=mime-version:in-reply-to:references:from:date:message-id:subject:to; 
-	bh=CTzaytWESyY+OtsWlhj/KXfjNqJlUuNiGx+umlm+Aqc=;
-	b=gu5kfsKtWW5HtbUwCp03m/Y119WSwfferIqGriXwkAB3wJ3qKpfS3Lb67iMPXhe31S
-	ENBx0PR3HcwQvK0A4bmgLZPcd16Ahh9A7OvYH7PFPep16xChmQ6UUSQpEFG3pYesalHn
-	UPg/u5fApIC2RZhvrTeVyixBpe/LePHN4y8CY=
+	(Exim 4.71) (envelope-from <arvidjaar@gmail.com>) id 1cWROn-00023u-AW
+	for grub-devel@gnu.org; Wed, 25 Jan 2017 12:30:21 -0500
+Received: by mail-lf0-x241.google.com with SMTP id v186so21783057lfa.2
+	for <grub-devel@gnu.org>; Wed, 25 Jan 2017 09:30:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
+	h=subject:to:references:cc:from:message-id:date:user-agent
+	:mime-version:in-reply-to:content-transfer-encoding;
+	bh=g6FOCfA0zjNtaKhoR/2FRTdba+vRKHAeHxT+nTQf9Tc=;
+	b=hVIcyCRexAwSaoPJxSrXKvI27HupIoGB8xmYqWWM+pl+oW7dURI0YjfxyAx0k0HDpG
+	d73lwoTcVNZjAzeMuClZ+iyv1AdlYa/wAMtcVpWTh60dp2oJddy9x8XMtElCzDZRhg7Q
+	Zub7k2i+CEGat7hQeNMeaOkajN37n4Sm5FVU95XOoZrTlzzqeu/Rpt0BzdOrru4Rs1XT
+	ZLghaHyaZPvhK1Qk22evr4o8QXU8EwJCuNN7m3vJND+gvh2c6AbD7Z7xTgpa53HAiLbY
+	7aGP+YKYlKR01FfLgJANhJCYtPP7trmi820WjK5ItvDAktyeu+MTuupr/Zl3946C72MI
+	Kimw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20161025;
-	h=x-gm-message-state:mime-version:in-reply-to:references:from:date
-	:message-id:subject:to;
-	bh=CTzaytWESyY+OtsWlhj/KXfjNqJlUuNiGx+umlm+Aqc=;
-	b=ixqSLeru5geGUv1K63FbUu/MFg+0p1LcItTzVoxgt+GOv+q0K+8ovDuK4kFEsnpxWB
-	WWKxS4w0VvlAaADgLxi/FHfi/aGJWW3QqyRIIl9DgpRvxwTrgiTFsKwdtJ1nS5SLVZhE
-	DUdd+3Q9P4ftwfkZXK4ZEgYAa7l+vDR4SSdH3jNAefJWdZymclqASFJzt8yT0B2dDjdU
-	I6xHPFFCS8w2MNGyJ+RwziLvRs1JR2uIxgOPsJxI4WhgjktRyrVcjne462UqREfuL+cm
-	ntEs6H7y+w0EAbq56/VEBEY1ccWJZafvcPcPsalSRDM7iXIRakYfDmdJPNFjx4gEFoQJ
-	Bv2A==
-X-Gm-Message-State: AIkVDXIKyz+cBhZVGzn4gNoBqbfUtFYSMa1UKuNjWMuV351CLB24eNYWvf9m4YmuNORfi4tuRNlgZfISmS5j54oO
-X-Received: by 10.176.5.134 with SMTP id e6mr20591587uae.108.1485334942000;
-	Wed, 25 Jan 2017 01:02:22 -0800 (PST)
-MIME-Version: 1.0
-Received: by 10.103.148.26 with HTTP; Wed, 25 Jan 2017 01:02:21 -0800 (PST)
-In-Reply-To: <20170125083517.GD16351@linux-9gqx.suse.de>
+	h=x-gm-message-state:subject:to:references:cc:from:message-id:date
+	:user-agent:mime-version:in-reply-to:content-transfer-encoding;
+	bh=g6FOCfA0zjNtaKhoR/2FRTdba+vRKHAeHxT+nTQf9Tc=;
+	b=KHfEkSRoukwVoAwYOa+ptPUd7HjvQJSmmmnbmaB4OUE8Ik6VczW8nfz4acANL14PU7
+	ocCkCIYnACvSskJyAaViUhc945gz5n04IoUS/Z/WvIypOLNFcVbhS5ncoiNAi34V3Blv
+	Tpcr+f80d2ArUhxD0RG+r6sAz0Q9lIRIPVjRM3jdz7MCO4PryP9OlJDhDrnI5CHSFRXB
+	pjCjAS86id8muczwBHFoFfkuuDEY53RNjJuC4my7xd6xWSYWa33DHG+2Dyuy16XgU9gv
+	qJHtXBTij/tDGHphZ2SjJYmA9Q34Nb9dIfJxoJDRDuukCrVMAAuO6fPW4PQNwR9bjSBm
+	/smg==
+X-Gm-Message-State: AIkVDXJpHQTCsj7uV3wW+xi7qOZCvE7m0JLzzG75Tr3CxZOVDieeipJSUs8gcN+mcSDMyQ==
+X-Received: by 10.25.201.71 with SMTP id z68mr11605249lff.3.1485365419513;
+	Wed, 25 Jan 2017 09:30:19 -0800 (PST)
+Received: from [192.168.1.3] (ppp109-252-90-129.pppoe.spdop.ru.
+	[109.252.90.129]) by smtp.gmail.com with ESMTPSA id
+	t23sm8618263ljd.30.2017.01.25.09.30.18
+	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Wed, 25 Jan 2017 09:30:18 -0800 (PST)
+Subject: Re: [PATCH 4/4] Allow protocol to be separated from host with a
+	semicolon
+To: Matthew Garrett <mjg59@coreos.com>
 References: <20170124003601.24612-1-mjg59@coreos.com>
 	<20170124003601.24612-5-mjg59@coreos.com>
 	<411c7ef8-85a2-afd8-7446-0fd8d3d98616@gmail.com>
 	<CAPeXnHvEWz_3Dwmkqn+y3SBRKuQB=SdBK+4x-NmZnc1LbGagJA@mail.gmail.com>
-	<20170125061847.GB16351@linux-9gqx.suse.de>
-	<CAPeXnHsg4e+F_do3oZU9g56MeHLabH0qTC6Hrj2GQB8-hnm3UA@mail.gmail.com>
-	<20170125083517.GD16351@linux-9gqx.suse.de>
-From: Matthew Garrett <mjg59@coreos.com>
-Date: Wed, 25 Jan 2017 01:02:21 -0800
-Message-ID: <CAPeXnHsgHiPuDbZv0if9og_eD3VX5QgqQd9yyrWHYP23dS8H_w@mail.gmail.com>
-Subject: Re: [PATCH 4/4] Allow protocol to be separated from host with a
-	semicolon
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
+From: Andrei Borzenkov <arvidjaar@gmail.com>
+Message-ID: <12615df1-0935-3e04-1520-42f780f42155@gmail.com>
+Date: Wed, 25 Jan 2017 20:30:18 +0300
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:45.0) Gecko/20100101
+	Thunderbird/45.5.1
+MIME-Version: 1.0
+In-Reply-To: <CAPeXnHvEWz_3Dwmkqn+y3SBRKuQB=SdBK+4x-NmZnc1LbGagJA@mail.gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2607:f8b0:400c:c08::229
+X-Received-From: 2a00:1450:4010:c07::241
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -65,27 +73,36 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 25 Jan 2017 09:02:24 -0000
+X-List-Received-Date: Wed, 25 Jan 2017 17:30:25 -0000
 
-On Wed, Jan 25, 2017 at 12:35 AM, Michael Chang <mchang@suse.com> wrote:
-> On Tue, Jan 24, 2017 at 10:21:22PM -0800, Matthew Garrett wrote:
->> We're passing the bootfile to grub in order to obtain further
->> configuration, so the firmware isn't relevant here.
->
-> I mean that firmware may not be involved for now but it may be helpful someday
-> to carry that very same config booted by firmware as is.
+24.01.2017 23:50, Matthew Garrett пишет:
+> On Mon, Jan 23, 2017 at 8:02 PM, Andrei Borzenkov <arvidjaar@gmail.com> wrote:
+>> 24.01.2017 03:36, Matthew Garrett пишет:
+>>> Some DHCP servers (such as dnsmasq) tokenise parameters with commas, making
+>>> it impossible to pass boot files with commas in them. Allow using a
+>>
+>> grub_net_open() operates on devices, not files. Please give more details
+>> about your problem.
+> 
+> The DHCP server will return a string in the boot_file field. If you
+> want to indicate that this file should be obtained over http, the
+> easiest way to handle this is to provide a boot file in the form
+> (http,host)filename. Unfortunately dnsmasq uses commas to tokenise its
+> configuration parameters and there appears to be no way to override
+> that, which makes it impossible to provide a boot file in this form.
 
-The information is there. If local configuration doesn't choose to do
-something that overrides it, it will stay there.
+Really?
 
-> And firmware did have implications to $prefix, if it's not been set, the value
-> would be the booted device and path pass by firmware. To keep from ABI
-> conflicts in modules loaded from elsewhere, you should not change it (in that
-> further configration) unless you know the modules will always be compatible in
-> new $prefix location.
+dnsmasq -d -z --dhcp-range=192.168.11.20,192.168.11.30 --dhcp-option
+option:bootfile-name,'(http,1.2.3.4)/foo/bar' -i eth1
 
-The DHCP server provided the initial copy of grub, so it should ensure
-that it only provides links to configuration that will provide
-compatible modules. This is no worse than supporting reading config
-fragments off disk that might redefine prefix.
+
+Bootstrap Protocol (ACK)
+...
+    Option: (67) Bootfile name
+        Length: 23
+        Bootfile name: (http,1.2.3.4)/foo/bar
+    Option: (255) End
+        Option End: 255
+
 
