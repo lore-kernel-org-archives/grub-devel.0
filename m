@@ -1,60 +1,60 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1cWVfB-0004I4-Fk
-	for mharc-grub-devel@gnu.org; Wed, 25 Jan 2017 17:03:33 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:34879)
+	id 1cWX4D-00027a-NK
+	for mharc-grub-devel@gnu.org; Wed, 25 Jan 2017 18:33:29 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:53927)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <robert@leblancnet.us>) id 1cWVf8-0004H1-Kp
-	for grub-devel@gnu.org; Wed, 25 Jan 2017 17:03:31 -0500
+	(envelope-from <matthew.garrett@coreos.com>) id 1cWX4B-00027T-UE
+	for grub-devel@gnu.org; Wed, 25 Jan 2017 18:33:28 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <robert@leblancnet.us>) id 1cWVf6-0007Oe-9x
-	for grub-devel@gnu.org; Wed, 25 Jan 2017 17:03:30 -0500
-Received: from mail-pg0-x244.google.com ([2607:f8b0:400e:c05::244]:35274)
+	(envelope-from <matthew.garrett@coreos.com>) id 1cWX4B-0006mc-0A
+	for grub-devel@gnu.org; Wed, 25 Jan 2017 18:33:28 -0500
+Received: from mail-ua0-x22d.google.com ([2607:f8b0:400c:c08::22d]:33411)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <robert@leblancnet.us>)
-	id 1cWVf6-0007Lk-4H
-	for grub-devel@gnu.org; Wed, 25 Jan 2017 17:03:28 -0500
-Received: by mail-pg0-x244.google.com with SMTP id 204so20721829pge.2
-	for <grub-devel@gnu.org>; Wed, 25 Jan 2017 14:03:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=leblancnet-us.20150623.gappssmtp.com; s=20150623;
-	h=from:to:cc:subject:date:message-id;
-	bh=KwDV105mqXLQ0SM4emYc83CPWYR2ASFQsnIGWZjhLBM=;
-	b=koE1O6LmPmscoxMWa9SRaM3rlvTH6Qon75lLeAP1KR/M5YDSPNqfYd+izGfB6KPihz
-	ns0Cf6X0ioeX7A4cbk/YLTgXdbd972X7WirISXY1xhb8fo+rEAhyMa+AqaNvQ0+DAkgb
-	2mJdsTzFsYFAGEyWML8Jt604DnLe3VXWlGkEImceaV2trncV/cL3FvFUvZvxqmvRBiK6
-	gKpXfvJYt1Iel+kevkqtofor3a4/XWtWE0pu5L8W1+qA5U8+5iJHF7L0IMVMPhsJxAfy
-	0UcgAd3QNn3c0cpeFcnpXCjFjacAm/A7TQj5J/duO9pBqowfQAWbyU9KakvzlRoWlriV
-	m0jw==
+	(Exim 4.71) (envelope-from <matthew.garrett@coreos.com>)
+	id 1cWX4A-0006mY-Qy
+	for grub-devel@gnu.org; Wed, 25 Jan 2017 18:33:26 -0500
+Received: by mail-ua0-x22d.google.com with SMTP id i68so170788209uad.0
+	for <grub-devel@gnu.org>; Wed, 25 Jan 2017 15:33:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=coreos.com; s=google;
+	h=mime-version:in-reply-to:references:from:date:message-id:subject:to
+	:cc:content-transfer-encoding;
+	bh=POouJ5gKo+QNUWo1bqSVp2SKMGMNCdjqm+ugVflFyvU=;
+	b=FX9vH2nGOYT98PrUkdFV6ZDC81PeI20rSBMToPqqW3+9uAPcC6L1pugRgSHJmH9LrQ
+	D8EvIjgnse8+vulXAwsDciTl5c9bW/wdr7R1wsa9WBNZ1O2A931/+LdDWkWUHbV5Rp4U
+	tGXLGEM48xiYw3I2KSe0BGBBIbBtcl9OqLEPs=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20161025;
-	h=x-gm-message-state:from:to:cc:subject:date:message-id;
-	bh=KwDV105mqXLQ0SM4emYc83CPWYR2ASFQsnIGWZjhLBM=;
-	b=bz0PQQQSpyURBswbLFcxx1RwDCVxGKVTmqyrTKiJM3iT1xWaZqsbVnkh1bS3tKeloE
-	N6Dr9YoLTyGhGEiluuC+Pd46NeA7FlUx8lqWk+F3y/54Bz6I8nKkTMv5DXQqovG9Hs+g
-	L6aSJu6d7/Iih0gAmeem7BGb2pC+Tyhfo8rF3AfSvzRKr0HEAM1GhVpgu4ebsZ+OsdFB
-	7sOUqPMnU0RxSM2GeUv+kFfb/R27HpP1k1swbeHGR862iquA26omEQZcE8sBE5RZ0Ref
-	1aZDFWJ/fkusxIq1U1QxbequspXfVpS7c6RN0hAQzDw4DpXxb72KbNBBXE9ZC3VY7qiN
-	7qyQ==
-X-Gm-Message-State: AIkVDXLjvl4vMVmbhzq+C0s5RHtt+ZycK7qOR6HJbK7IlhNQVLRzDbm6+j4nd/RV9rpTNg==
-X-Received: by 10.99.163.109 with SMTP id v45mr1657873pgn.39.1485381805271;
-	Wed, 25 Jan 2017 14:03:25 -0800 (PST)
-Received: from rleblanc-pc ([2604:ba00:2:1:3c8b:b5a9:a00d:771c])
-	by smtp.gmail.com with ESMTPSA id
-	u29sm3315846pfl.17.2017.01.25.14.03.24
-	(version=TLS1_2 cipher=ECDHE-RSA-CHACHA20-POLY1305 bits=256/256);
-	Wed, 25 Jan 2017 14:03:24 -0800 (PST)
-Received: from rleblanc by rleblanc-pc with local (Exim 4.88)
-	(envelope-from <rleblanc@rleblanc-pc>)
-	id 1cWVf1-0006Al-O5; Wed, 25 Jan 2017 15:03:23 -0700
-From: Robert LeBlanc <robert@leblancnet.us>
-To: grub-devel@gnu.org
-Cc: Robert LeBlanc <robert@leblancnet.us>
-Subject: [PATCH v3] disk/mdraid1x: Fix >2TB RAID detection with BIOS
-Date: Wed, 25 Jan 2017 15:02:46 -0700
-Message-Id: <20170125220246.23651-1-robert@leblancnet.us>
-X-Mailer: git-send-email 2.11.0
+	h=x-gm-message-state:mime-version:in-reply-to:references:from:date
+	:message-id:subject:to:cc:content-transfer-encoding;
+	bh=POouJ5gKo+QNUWo1bqSVp2SKMGMNCdjqm+ugVflFyvU=;
+	b=oHbz4Cd2gMbCyQWLn7+A68iYzVVruTFcsb0fUtfc0HZMcyFDUS5Gt14ux4RIXm4xsx
+	ia492/9AYPM7OTRdh7SSdXrukML0wEImHqPYd/4Oz2OA08ui5n3R8aswskkGlFfVDwQZ
+	nQWIDTzIhpYyJfBcCSGSaziYHZvejF3HbNcqY01d2ECrtjVcFXMbWaa4xG6ZNt/phS/+
+	TCMKi9BctNchaWoOYpKQJzfF5aWJ+t+B8rUxFpscU9rwmHMZrPnDr8UjuulM754S/2Zl
+	g2L7OitxXTziXHLoIvgMBLmo64ZGjagsr+Q8VLgOE43dFO7Iirj2iaE1L6dDAW+3aePC
+	tMfQ==
+X-Gm-Message-State: AIkVDXLMf7f9P6Ia7yRJsD0jqtYdGD4vEEk3S7z7v2Adw4zuOiC1Vk7sseA5OeiQrqKkRGggwqsoY46YN6YEAjZR
+X-Received: by 10.176.91.72 with SMTP id v8mr22515492uae.23.1485387206144;
+	Wed, 25 Jan 2017 15:33:26 -0800 (PST)
+MIME-Version: 1.0
+Received: by 10.103.148.26 with HTTP; Wed, 25 Jan 2017 15:33:25 -0800 (PST)
+In-Reply-To: <12615df1-0935-3e04-1520-42f780f42155@gmail.com>
+References: <20170124003601.24612-1-mjg59@coreos.com>
+	<20170124003601.24612-5-mjg59@coreos.com>
+	<411c7ef8-85a2-afd8-7446-0fd8d3d98616@gmail.com>
+	<CAPeXnHvEWz_3Dwmkqn+y3SBRKuQB=SdBK+4x-NmZnc1LbGagJA@mail.gmail.com>
+	<12615df1-0935-3e04-1520-42f780f42155@gmail.com>
+From: Matthew Garrett <mjg59@coreos.com>
+Date: Wed, 25 Jan 2017 15:33:25 -0800
+Message-ID: <CAPeXnHvDT1hvpfboSRu2Z_mbm33Hnj1=tB3bdp6WqbWSaqzTCQ@mail.gmail.com>
+Subject: Re: [PATCH 4/4] Allow protocol to be separated from host with a
+	semicolon
+To: Andrei Borzenkov <arvidjaar@gmail.com>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2607:f8b0:400e:c05::244
+X-Received-From: 2607:f8b0:400c:c08::22d
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -66,59 +66,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 25 Jan 2017 22:03:32 -0000
+X-List-Received-Date: Wed, 25 Jan 2017 23:33:28 -0000
 
-Changes in v3:
-  - Fix to return if not out of range instead of breaking out of the
-    loop.
+On Wed, Jan 25, 2017 at 9:30 AM, Andrei Borzenkov <arvidjaar@gmail.com> wro=
+te:
+> 24.01.2017 23:50, Matthew Garrett =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
+>> The DHCP server will return a string in the boot_file field. If you
+>> want to indicate that this file should be obtained over http, the
+>> easiest way to handle this is to provide a boot file in the form
+>> (http,host)filename. Unfortunately dnsmasq uses commas to tokenise its
+>> configuration parameters and there appears to be no way to override
+>> that, which makes it impossible to provide a boot file in this form.
+>
+> Really?
+>
+> dnsmasq -d -z --dhcp-range=3D192.168.11.20,192.168.11.30 --dhcp-option
+> option:bootfile-name,'(http,1.2.3.4)/foo/bar' -i eth1
+>
+>
+> Bootstrap Protocol (ACK)
+> ...
+>     Option: (67) Bootfile name
+>         Length: 23
+>         Bootfile name: (http,1.2.3.4)/foo/bar
+>     Option: (255) End
+>         Option End: 255
 
-Changes in v2:
-  - Only continue checking for other metadata versions if we get an out
-    of range error and reset grub_errno if we continue.
-
-When a mdadm RAID array is on a drive larger than 2TB, the array is not
-able to be detected and as such even if the array has a partition that
-holds /boot under the 2TB limit, it is unable to boot the machine. This
-is caused by metadata 1.0 being tested first which allocates the
-superblock at the end of the device. When it tries to access the end of
-the device it throws an error and the code returns without trying to
-find the superblock at other locations (metadata 1.1 and 1.2). This
-patch changes the error to not be fatal and allow for the checking for
-the other metadata versions and allowing the machine to boot as long as
-/boot is under the 2TB BIOS limit. This won't cause issues with 1.0
-metadata because GRUB is able to read the partitions from the front of
-the drive/partition without having to determine the data offset, since
-the data for metadata 1.0 starts at sector 0.
-
-Signed-off-by: Robert LeBlanc <robert@leblancnet.us>
----
- grub-core/disk/mdraid1x_linux.c | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
-
-diff --git a/grub-core/disk/mdraid1x_linux.c b/grub-core/disk/mdraid1x_linux.c
-index 7cc80d3df..f0aeb6829 100644
---- a/grub-core/disk/mdraid1x_linux.c
-+++ b/grub-core/disk/mdraid1x_linux.c
-@@ -148,7 +148,17 @@ grub_mdraid_detect (grub_disk_t disk,
- 
-       if (grub_disk_read (disk, sector, 0, sizeof (struct grub_raid_super_1x),
- 			  &sb))
--	return NULL;
-+	{
-+	  if (grub_errno == GRUB_ERR_OUT_OF_RANGE)
-+	    {
-+	      grub_errno = GRUB_ERR_NONE;
-+	      continue;
-+	    }
-+          else
-+	    {
-+	      return NULL;
-+	    }
-+	}
- 
-       if (sb.magic != grub_cpu_to_le32_compile_time (SB_MAGIC)
- 	  || grub_le_to_cpu64 (sb.super_offset) != sector)
--- 
-2.11.0
-
+Huh. Apparently I was very confused. Sorry about the waste of time!
 
