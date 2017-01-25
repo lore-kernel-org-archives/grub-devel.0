@@ -1,60 +1,43 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1cWInc-0007j5-9j
-	for mharc-grub-devel@gnu.org; Wed, 25 Jan 2017 03:19:24 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:54005)
+	id 1cWJ3V-0003RG-MY
+	for mharc-grub-devel@gnu.org; Wed, 25 Jan 2017 03:35:49 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:57559)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1cWInZ-0007it-JS
-	for grub-devel@gnu.org; Wed, 25 Jan 2017 03:19:22 -0500
+	(envelope-from <mchang@suse.com>) id 1cWJ3T-0003Qu-3x
+	for grub-devel@gnu.org; Wed, 25 Jan 2017 03:35:48 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1cWInY-0007yn-6N
-	for grub-devel@gnu.org; Wed, 25 Jan 2017 03:19:21 -0500
-Received: from mail-qt0-x244.google.com ([2607:f8b0:400d:c0d::244]:34629)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <arvidjaar@gmail.com>) id 1cWInY-0007yS-1d
-	for grub-devel@gnu.org; Wed, 25 Jan 2017 03:19:20 -0500
-Received: by mail-qt0-x244.google.com with SMTP id a29so29919750qtb.1
-	for <grub-devel@gnu.org>; Wed, 25 Jan 2017 00:19:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
-	h=mime-version:in-reply-to:references:from:date:message-id:subject:to; 
-	bh=piDNM3ebLoJ2LZ4H/HWB2+jvumLT2zvSIQj51OJuAX8=;
-	b=sh5ldQ7dTIFwlgxkzc53J4pEGrCX3z0lwhIg7GxJh2U25/zy9gCetMzeEqNBU+WLC0
-	b5t3NN9j8FIEGkrVDymlvS059pHGn6AQQITkVyqztdhVoQd2vG2iZSwWdn1rKpjNeDSU
-	Qohy7WjJ84bU2zTEsU0uf8Wdq68rQmufDSUqTmtBMOWtW9TC8nNy8aQc7bBBFmQc4XDg
-	FnjEYBH4iqoHd0IYZF3uTRwEYip424YcY/3B0KyUkZZmq8WjfpHGdjeuJqmDrvE9oB5A
-	WfZwxFFJqhJ9Kl1UPzt+aJTlt0T3wcvhfbK2KTGKBLNs1bjFuXsLEG6IF0nJfibaAfn/
-	u9xw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20161025;
-	h=x-gm-message-state:mime-version:in-reply-to:references:from:date
-	:message-id:subject:to;
-	bh=piDNM3ebLoJ2LZ4H/HWB2+jvumLT2zvSIQj51OJuAX8=;
-	b=tUU+xagKeoa4aKOeYYgxA+Glwu05KwY3QFwSYsQjoTOmc7RE+WBVGcZZ19MZ4bo8M4
-	R9Olcs5QZbc6nLZjtzF7x3aOyFTXlHa3+lgiIMUU3RuI4xAbzifC0yX3oxNF4gG8/xrR
-	v3Dn6hJkFpYPw3p9+gwyqs9EAViprS9W2OsViXfzDHY7GUAJVsl9Ha34sFoww9R43Joo
-	2NDc9gGRpUPm6Kmjh1WSe0q2/yHagBD/zzjpZXJRVX7HV+1z9FXDFimKToBx6X6P/8MM
-	w1OmzVlu7Vo32/JfoQX3+/GS9ZPyFaL07gJtNpCIuXnZQLSiu7xXUW83XBYOTdQH7S+g
-	KUmA==
-X-Gm-Message-State: AIkVDXIXXeAYrUumTtOodP0omR9bCLwQNvuhtUQ3JeqWYy2bJQFCXmFZztPUBNRom1jlkO3tH3m1fEdzFyc1Og==
-X-Received: by 10.200.51.100 with SMTP id u33mr32196943qta.110.1485332359421; 
-	Wed, 25 Jan 2017 00:19:19 -0800 (PST)
+	(envelope-from <mchang@suse.com>) id 1cWJ3O-0004mE-Rk
+	for grub-devel@gnu.org; Wed, 25 Jan 2017 03:35:47 -0500
+Received: from smtp.nue.novell.com ([195.135.221.5]:48969)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <mchang@suse.com>) id 1cWJ3O-0004lX-Ie
+	for grub-devel@gnu.org; Wed, 25 Jan 2017 03:35:42 -0500
+Received: from nwb-ext-pat.microfocus.com ([10.120.13.103])
+	by smtp.nue.novell.com with ESMTP (TLS encrypted);
+	Wed, 25 Jan 2017 09:35:40 +0100
+Received: from linux-9gqx.suse.de (nwb-a10-snat.microfocus.com [10.120.13.201])
+	by nwb-ext-pat.microfocus.com with ESMTP (TLS encrypted);
+	Wed, 25 Jan 2017 08:35:24 +0000
+Date: Wed, 25 Jan 2017 16:35:17 +0800
+From: Michael Chang <mchang@suse.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: [PATCH 4/4] Allow protocol to be separated from host with a
+	semicolon
+Message-ID: <20170125083517.GD16351@linux-9gqx.suse.de>
+Mail-Followup-To: The development of GNU GRUB <grub-devel@gnu.org>
+References: <20170124003601.24612-1-mjg59@coreos.com>
+	<20170124003601.24612-5-mjg59@coreos.com>
+	<411c7ef8-85a2-afd8-7446-0fd8d3d98616@gmail.com>
+	<CAPeXnHvEWz_3Dwmkqn+y3SBRKuQB=SdBK+4x-NmZnc1LbGagJA@mail.gmail.com>
+	<20170125061847.GB16351@linux-9gqx.suse.de>
+	<CAPeXnHsg4e+F_do3oZU9g56MeHLabH0qTC6Hrj2GQB8-hnm3UA@mail.gmail.com>
 MIME-Version: 1.0
-Received: by 10.200.41.245 with HTTP; Wed, 25 Jan 2017 00:19:19 -0800 (PST)
-In-Reply-To: <20170125080946.GC16351@linux-9gqx.suse.de>
-References: <1484874801-15420-1-git-send-email-ken.lin@hpe.com>
-	<CAA91j0VtpjBk2GzXUR8U_k4sOYpfu2KuNp0gRqwhvApDZCX+RQ@mail.gmail.com>
-	<20170125080946.GC16351@linux-9gqx.suse.de>
-From: Andrei Borzenkov <arvidjaar@gmail.com>
-Date: Wed, 25 Jan 2017 11:19:19 +0300
-Message-ID: <CAA91j0XBeKJRuw8JNRdrZNWZ-8PH3sDbMM=Ew-2b6C1V4QDBEg@mail.gmail.com>
-Subject: Re: [RFC 0/2] UEFI-based HTTP Boot
-To: The development of GNU GRUB <grub-devel@gnu.org>, Ken Lin <ken.lin@hpe.com>,
-	"Chang, Clay (HPS OE-Linux TDC)" <clayc@hpe.com>, kengyu@hpe.com,
-	ljk@hpe.com, 
-	"Ruan, Michael (HPS OE-Linux/VMware TDC)" <michael.ruan@hpe.com>
-Content-Type: text/plain; charset=UTF-8
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 2607:f8b0:400d:c0d::244
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CAPeXnHsg4e+F_do3oZU9g56MeHLabH0qTC6Hrj2GQB8-hnm3UA@mail.gmail.com>
+User-Agent: Mutt/1.5.24 (2015-08-30)
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [fuzzy]
+X-Received-From: 195.135.221.5
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -66,94 +49,39 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 25 Jan 2017 08:19:23 -0000
+X-List-Received-Date: Wed, 25 Jan 2017 08:35:48 -0000
 
-On Wed, Jan 25, 2017 at 11:09 AM, Michael Chang <mchang@suse.com> wrote:
-> On Fri, Jan 20, 2017 at 05:50:56PM +0300, Andrei Borzenkov wrote:
->> On Fri, Jan 20, 2017 at 4:13 AM, Ken Lin <ken.lin@hpe.com> wrote:
->> > This RFC patchset is stacked on the previous HTTP boot patchset:
->> > https://lists.gnu.org/archive/html/grub-devel/2016-12/msg00088.html
->> > It re-uses some code from it, e.g. the DCHPACK
->> > with vendor_class_identifier=HTTPClient.
->> >
->> > Instead of implementing HTTP and HTTPS boot totally from software,
->> > UEFI firmware already defines APIs for HTTP(s).
->> > Please check UEFI spec. 2.5 and plus for the detail:
->> >
->> > 28.6 EFI HTTP Protocols
->> >
->>
->> Without reviewing patches themselves - we usually prefer to rely on
->> firmware as little as possible. We already have HTTP support, so what
->> is missing in grub that requires what amounts to full
->> re-implementation? Cannot we rather fix our HTTP support instead? This
->> will automatically benefit all supported platforms, of which EFI is
->> just one.
->
-> Nothing wrong in providing firmware based approach in addition to grub's native
-> stack of getting the similar things done.
+On Tue, Jan 24, 2017 at 10:21:22PM -0800, Matthew Garrett wrote:
+> On Tue, Jan 24, 2017 at 10:18 PM, Michael Chang <mchang@suse.com> wrote:
+> > On Tue, Jan 24, 2017 at 12:50:37PM -0800, Matthew Garrett wrote:
+> >> The DHCP server will return a string in the boot_file field. If you
+> >> want to indicate that this file should be obtained over http, the
+> >> easiest way to handle this is to provide a boot file in the form
+> >> (http,host)filename. Unfortunately dnsmasq uses commas to tokenise its
+> >> configuration parameters and there appears to be no way to override
+> >> that, which makes it impossible to provide a boot file in this form.
+> >> Allowing the use of an alternative character avoids this problem.
+> >
+> > To my understanding, you can (and have to) use the url form in boot-file and
+> > specify vendor-class-identifier to "HTTPClient" to let the UEFI firmware knows
+> > this as a response to HTTP boot request and handle that boot-file accordingly,
+> > then continue with that url loaded and run as NBP.
+> 
+> We're passing the bootfile to grub in order to obtain further
+> configuration, so the firmware isn't relevant here.
 
-You cannot both shut off all layered protocols on physical adapter and
-makes use of these layered protocols. This will need to implement
-alternative networking stack first.
+I mean that firmware may not be involved for now but it may be helpful someday
+to carry that very same config booted by firmware as is.
 
-> And there's no prioity for what has
-> to be implemented first imho. Occasionally people would prefer firmware based
-> stack because they need new features it provides that haven't been worked out
-> in grub, such as the https or fibre networks, or simply to avoid bug from grub,
-> like the SNP woes among some UEFI box.
->
-> Thanks,
-> Michael
->
->>
->> > Then why two implementations? For older UEFI firmwares (UEFI 2.4 and older),
->> > the HTTP(s) APIs are not available. In the case,
->> > Grub can fall back to the software-based implementation.
->> > In the first patch of this patchset, grub-core/net/drivers/efi/efihttp.c:76 to 81
->> > is the code to query if the HTTP Protocol is supported by the UEFI firmware.
->> >
->> > This patchset was tested on QEMU+OVMF and it works flawlessly.
->> >
->> > The main goals of this RFC is to ask for opinions and suggestion to make
->> > the first patch modularized as much as possible.
->> > In the second patch, there is some codes related TCP re-transmission
->> > that need to pass by for the HTTP Boot to work.
->> >
->> > More details are described in the logs of each patch.
->> >
->> >
->> > Ken Lin (2):
->> >   net: add efihttp to do HTTP(S) Boot by UEFI HTTP Protocol
->> >   net: workaround to bypass corruption of the efihttp function pointer
->> >
->> >  grub-core/Makefile.core.def         |   1 +
->> >  grub-core/net/bootp.c               |   6 +
->> >  grub-core/net/drivers/efi/efihttp.c | 386 ++++++++++++++++++++++++++++++++++++
->> >  grub-core/net/drivers/efi/efinet.c  |   1 +
->> >  grub-core/net/net.c                 |  39 +++-
->> >  include/grub/efi/api.h              |  17 ++
->> >  include/grub/efi/http.h             | 221 +++++++++++++++++++++
->> >  include/grub/err.h                  |   3 +-
->> >  include/grub/net.h                  |   1 +
->> >  9 files changed, 672 insertions(+), 3 deletions(-)
->> >  create mode 100755 grub-core/net/drivers/efi/efihttp.c
->> >  create mode 100755 include/grub/efi/http.h
->> >
->> > --
->> > 2.7.4
->> >
->> >
->> > _______________________________________________
->> > Grub-devel mailing list
->> > Grub-devel@gnu.org
->> > https://lists.gnu.org/mailman/listinfo/grub-devel
->>
->> _______________________________________________
->> Grub-devel mailing list
->> Grub-devel@gnu.org
->> https://lists.gnu.org/mailman/listinfo/grub-devel
->
+And firmware did have implications to $prefix, if it's not been set, the value
+would be the booted device and path pass by firmware. To keep from ABI
+conflicts in modules loaded from elsewhere, you should not change it (in that
+further configration) unless you know the modules will always be compatible in
+new $prefix location.
+
+Thanks,
+Michael
+> 
 > _______________________________________________
 > Grub-devel mailing list
 > Grub-devel@gnu.org
