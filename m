@@ -1,60 +1,57 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1cWX4D-00027a-NK
-	for mharc-grub-devel@gnu.org; Wed, 25 Jan 2017 18:33:29 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:53927)
+	id 1cXDlK-0007W0-Fs
+	for mharc-grub-devel@gnu.org; Fri, 27 Jan 2017 16:08:50 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:59550)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <matthew.garrett@coreos.com>) id 1cWX4B-00027T-UE
-	for grub-devel@gnu.org; Wed, 25 Jan 2017 18:33:28 -0500
+	(envelope-from <phcoder@gmail.com>) id 1cXDlH-0007VN-59
+	for grub-devel@gnu.org; Fri, 27 Jan 2017 16:08:48 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <matthew.garrett@coreos.com>) id 1cWX4B-0006mc-0A
-	for grub-devel@gnu.org; Wed, 25 Jan 2017 18:33:28 -0500
-Received: from mail-ua0-x22d.google.com ([2607:f8b0:400c:c08::22d]:33411)
+	(envelope-from <phcoder@gmail.com>) id 1cXDlG-0005HQ-0B
+	for grub-devel@gnu.org; Fri, 27 Jan 2017 16:08:47 -0500
+Received: from mail-ua0-x233.google.com ([2607:f8b0:400c:c08::233]:33683)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <matthew.garrett@coreos.com>)
-	id 1cWX4A-0006mY-Qy
-	for grub-devel@gnu.org; Wed, 25 Jan 2017 18:33:26 -0500
-Received: by mail-ua0-x22d.google.com with SMTP id i68so170788209uad.0
-	for <grub-devel@gnu.org>; Wed, 25 Jan 2017 15:33:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=coreos.com; s=google;
-	h=mime-version:in-reply-to:references:from:date:message-id:subject:to
-	:cc:content-transfer-encoding;
-	bh=POouJ5gKo+QNUWo1bqSVp2SKMGMNCdjqm+ugVflFyvU=;
-	b=FX9vH2nGOYT98PrUkdFV6ZDC81PeI20rSBMToPqqW3+9uAPcC6L1pugRgSHJmH9LrQ
-	D8EvIjgnse8+vulXAwsDciTl5c9bW/wdr7R1wsa9WBNZ1O2A931/+LdDWkWUHbV5Rp4U
-	tGXLGEM48xiYw3I2KSe0BGBBIbBtcl9OqLEPs=
+	(Exim 4.71) (envelope-from <phcoder@gmail.com>) id 1cXDlF-0005HF-QG
+	for grub-devel@gnu.org; Fri, 27 Jan 2017 16:08:45 -0500
+Received: by mail-ua0-x233.google.com with SMTP id i68so213723228uad.0
+	for <grub-devel@gnu.org>; Fri, 27 Jan 2017 13:08:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
+	h=mime-version:references:in-reply-to:from:date:message-id:subject:to; 
+	bh=123L952MFA/mlISwwtsjo55ZbhWQPVCcAvtg02K2WVo=;
+	b=HC3wyyBuhwi75HfoyDVIpJ4S15aBKHABh/AkPhJwU/XyLC46kY7ayB2Fz/GY1QA+iT
+	WqOaM5F6rKdU1EsACgWQE//Zyd/XK/dutaFyj/7DNWIlV93+S4tvqwied8cXZmRXtcuq
+	+SmSo0F4QyQ0MyM0kJJozNfrb2ADFvrvfBRfAMgDz4G17azxmThp+CHcIQXlyy2tuq37
+	3HWv2EtsfkNtt0n3NSih7+AOoYeqyU8kE7V3PNSKnSGKp01RvocN/wrtcV8LFSvTxygm
+	GG7AADq7IlM45UATiYdK2BQajxVCxO70GqBZwBf6Qd+jYDq533xwxJuENqXi0vCyXlgT
+	eLVw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20161025;
-	h=x-gm-message-state:mime-version:in-reply-to:references:from:date
-	:message-id:subject:to:cc:content-transfer-encoding;
-	bh=POouJ5gKo+QNUWo1bqSVp2SKMGMNCdjqm+ugVflFyvU=;
-	b=oHbz4Cd2gMbCyQWLn7+A68iYzVVruTFcsb0fUtfc0HZMcyFDUS5Gt14ux4RIXm4xsx
-	ia492/9AYPM7OTRdh7SSdXrukML0wEImHqPYd/4Oz2OA08ui5n3R8aswskkGlFfVDwQZ
-	nQWIDTzIhpYyJfBcCSGSaziYHZvejF3HbNcqY01d2ECrtjVcFXMbWaa4xG6ZNt/phS/+
-	TCMKi9BctNchaWoOYpKQJzfF5aWJ+t+B8rUxFpscU9rwmHMZrPnDr8UjuulM754S/2Zl
-	g2L7OitxXTziXHLoIvgMBLmo64ZGjagsr+Q8VLgOE43dFO7Iirj2iaE1L6dDAW+3aePC
-	tMfQ==
-X-Gm-Message-State: AIkVDXLMf7f9P6Ia7yRJsD0jqtYdGD4vEEk3S7z7v2Adw4zuOiC1Vk7sseA5OeiQrqKkRGggwqsoY46YN6YEAjZR
-X-Received: by 10.176.91.72 with SMTP id v8mr22515492uae.23.1485387206144;
-	Wed, 25 Jan 2017 15:33:26 -0800 (PST)
+	h=x-gm-message-state:mime-version:references:in-reply-to:from:date
+	:message-id:subject:to;
+	bh=123L952MFA/mlISwwtsjo55ZbhWQPVCcAvtg02K2WVo=;
+	b=hB7vCgR/fapc2khWooVcFEi4oRnSX6QeulGPb5StZf6KUwJU4t+YaXfRxyAQ+06NAF
+	5cpz7lzH7VGPb3KLyTi7+dWha5hLq0ho/M8ZT/TM/lo4i3WRvja34Oz1UYYm+OrDYdZO
+	ef8jOSYUqQanA3k5HPsM8S+3meVMYRj6J3/B+sSOLANnCeoWNJhA9AJ3qYjEDsgo1ovb
+	lVHulsts18XbzHMXIhw4+LvpZ0mNVp4i7Rnoj/4Ogl4uUwKdGEo6apAxjzFR6ntXLQ5A
+	5/9s8RDacQYyTNkyjYEvdNJf3p8jNw2gt8e4LlGNsb4EAYJQDfCL5MTJU3iqKqw9czys
+	+iig==
+X-Gm-Message-State: AIkVDXKxw2i4q/d7Y6b9akRXwezv6Q6erKMd4fvXqxpQ64q3UNw5BiqpcirB5Yuq8/LOp9QWmsAw/kg9HsivPg==
+X-Received: by 10.176.3.35 with SMTP id 32mr4581890uat.163.1485551323621; Fri,
+	27 Jan 2017 13:08:43 -0800 (PST)
 MIME-Version: 1.0
-Received: by 10.103.148.26 with HTTP; Wed, 25 Jan 2017 15:33:25 -0800 (PST)
-In-Reply-To: <12615df1-0935-3e04-1520-42f780f42155@gmail.com>
-References: <20170124003601.24612-1-mjg59@coreos.com>
-	<20170124003601.24612-5-mjg59@coreos.com>
-	<411c7ef8-85a2-afd8-7446-0fd8d3d98616@gmail.com>
-	<CAPeXnHvEWz_3Dwmkqn+y3SBRKuQB=SdBK+4x-NmZnc1LbGagJA@mail.gmail.com>
-	<12615df1-0935-3e04-1520-42f780f42155@gmail.com>
-From: Matthew Garrett <mjg59@coreos.com>
-Date: Wed, 25 Jan 2017 15:33:25 -0800
-Message-ID: <CAPeXnHvDT1hvpfboSRu2Z_mbm33Hnj1=tB3bdp6WqbWSaqzTCQ@mail.gmail.com>
-Subject: Re: [PATCH 4/4] Allow protocol to be separated from host with a
-	semicolon
-To: Andrei Borzenkov <arvidjaar@gmail.com>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+References: <20170124003828.24762-1-mjg59@coreos.com>
+	<CAEaD8JOvBOos-tQWjF8XBuQnyA2O3rXdRfdT2QDYdwR4L+H-rw@mail.gmail.com>
+	<CAPeXnHt2Pa8u-e4FG+RnCAZvpyfsGjMMj9brpt=5qAGzwTff6w@mail.gmail.com>
+	<CAEaD8JO7mkz+oJU89iXcrtQiCM3i813C4J828U9o6d8AU7GQHg@mail.gmail.com>
+	<CAPeXnHtj-TLsnqPO95pLWo3UrQ1+S6ZGpa+tdzjtD7Rj-e-hhA@mail.gmail.com>
+In-Reply-To: <CAPeXnHtj-TLsnqPO95pLWo3UrQ1+S6ZGpa+tdzjtD7Rj-e-hhA@mail.gmail.com>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+Date: Fri, 27 Jan 2017 21:08:33 +0000
+Message-ID: <CAEaD8JPfk_QUVXbcFg1yN2-_Bdr0niyKW92xzn1BC7xSZ1gP+A@mail.gmail.com>
+Subject: Re: Support for TPM measurements on UEFI systems
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: multipart/alternative; boundary=001a11359e5ef0afad054719de06
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2607:f8b0:400c:c08::22d
+X-Received-From: 2607:f8b0:400c:c08::233
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -66,31 +63,63 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 25 Jan 2017 23:33:28 -0000
+X-List-Received-Date: Fri, 27 Jan 2017 21:08:48 -0000
 
-On Wed, Jan 25, 2017 at 9:30 AM, Andrei Borzenkov <arvidjaar@gmail.com> wro=
-te:
-> 24.01.2017 23:50, Matthew Garrett =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
->> The DHCP server will return a string in the boot_file field. If you
->> want to indicate that this file should be obtained over http, the
->> easiest way to handle this is to provide a boot file in the form
->> (http,host)filename. Unfortunately dnsmasq uses commas to tokenise its
->> configuration parameters and there appears to be no way to override
->> that, which makes it impossible to provide a boot file in this form.
->
-> Really?
->
-> dnsmasq -d -z --dhcp-range=3D192.168.11.20,192.168.11.30 --dhcp-option
-> option:bootfile-name,'(http,1.2.3.4)/foo/bar' -i eth1
->
->
-> Bootstrap Protocol (ACK)
-> ...
->     Option: (67) Bootfile name
->         Length: 23
->         Bootfile name: (http,1.2.3.4)/foo/bar
->     Option: (255) End
->         Option End: 255
+--001a11359e5ef0afad054719de06
+Content-Type: text/plain; charset=UTF-8
 
-Huh. Apparently I was very confused. Sorry about the waste of time!
+On Tue, 24 Jan 2017, 05:14 Matthew Garrett <mjg59@coreos.com> wrote:
+
+> On Mon, Jan 23, 2017 at 6:03 PM, Vladimir 'phcoder' Serbinenko
+> <phcoder@gmail.com> wrote:
+> > Ok. Good. Still, can we use verifiers framework ? We can adjust it if
+> > needed. Also it's still post-release material
+>
+> Where's the branch? I wasn't able to find it on Savannah.
+>
+I must have accidentally deleted it on the server. I'll reupload it when
+I'll have access to the laptop in question on Monday
+
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+>
+
+--001a11359e5ef0afad054719de06
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+<br><br><div class=3D"gmail_quote"><div dir=3D"ltr">On Tue, 24 Jan 2017, 05=
+:14 Matthew Garrett &lt;<a href=3D"mailto:mjg59@coreos.com">mjg59@coreos.co=
+m</a>&gt; wrote:<br></div><blockquote class=3D"gmail_quote" style=3D"margin=
+:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">On Mon, Jan 23, 20=
+17 at 6:03 PM, Vladimir &#39;phcoder&#39; Serbinenko<br class=3D"gmail_msg"=
+>
+&lt;<a href=3D"mailto:phcoder@gmail.com" class=3D"gmail_msg" target=3D"_bla=
+nk">phcoder@gmail.com</a>&gt; wrote:<br class=3D"gmail_msg">
+&gt; Ok. Good. Still, can we use verifiers framework ? We can adjust it if<=
+br class=3D"gmail_msg">
+&gt; needed. Also it&#39;s still post-release material<br class=3D"gmail_ms=
+g">
+<br class=3D"gmail_msg">
+Where&#39;s the branch? I wasn&#39;t able to find it on Savannah.<br class=
+=3D"gmail_msg"></blockquote></div><div>I must have accidentally deleted it =
+on the server. I&#39;ll reupload it when I&#39;ll have access to the laptop=
+ in question on Monday</div><div class=3D"gmail_quote"><blockquote class=3D=
+"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding=
+-left:1ex">
+<br><br class=3D"gmail_msg">
+_______________________________________________<br class=3D"gmail_msg">
+Grub-devel mailing list<br class=3D"gmail_msg">
+<a href=3D"mailto:Grub-devel@gnu.org" class=3D"gmail_msg" target=3D"_blank"=
+>Grub-devel@gnu.org</a><br class=3D"gmail_msg">
+<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
+rrer" class=3D"gmail_msg" target=3D"_blank">https://lists.gnu.org/mailman/l=
+istinfo/grub-devel</a><br class=3D"gmail_msg">
+</blockquote></div>
+
+--001a11359e5ef0afad054719de06--
 
