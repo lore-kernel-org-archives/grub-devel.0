@@ -1,64 +1,50 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1cXjKL-0005pf-Ej
-	for mharc-grub-devel@gnu.org; Sun, 29 Jan 2017 01:51:05 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:39017)
+	id 1cXlvJ-0001oi-7w
+	for mharc-grub-devel@gnu.org; Sun, 29 Jan 2017 04:37:25 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:52130)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1cXjKI-0005pS-WA
-	for grub-devel@gnu.org; Sun, 29 Jan 2017 01:51:03 -0500
+	(envelope-from <phcoder@gmail.com>) id 1cXlvH-0001gP-26
+	for grub-devel@gnu.org; Sun, 29 Jan 2017 04:37:24 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1cXjKF-0005Bc-UQ
-	for grub-devel@gnu.org; Sun, 29 Jan 2017 01:51:03 -0500
-Received: from mail-lf0-x243.google.com ([2a00:1450:4010:c07::243]:36140)
+	(envelope-from <phcoder@gmail.com>) id 1cXlvF-0001Ix-Vx
+	for grub-devel@gnu.org; Sun, 29 Jan 2017 04:37:23 -0500
+Received: from mail-vk0-x232.google.com ([2607:f8b0:400c:c05::232]:34159)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <arvidjaar@gmail.com>) id 1cXjKF-0005BV-Lg
-	for grub-devel@gnu.org; Sun, 29 Jan 2017 01:50:59 -0500
-Received: by mail-lf0-x243.google.com with SMTP id h65so28876368lfi.3
-	for <grub-devel@gnu.org>; Sat, 28 Jan 2017 22:50:58 -0800 (PST)
+	(Exim 4.71) (envelope-from <phcoder@gmail.com>) id 1cXlvF-0001IT-QV
+	for grub-devel@gnu.org; Sun, 29 Jan 2017 04:37:21 -0500
+Received: by mail-vk0-x232.google.com with SMTP id r136so200517447vke.1
+	for <grub-devel@gnu.org>; Sun, 29 Jan 2017 01:37:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
-	h=subject:to:references:cc:from:message-id:date:user-agent
-	:mime-version:in-reply-to:content-transfer-encoding;
-	bh=/UrH4+ggmr2NWYONbW3z/P1wjbNO575DvvjPQnGJTZ0=;
-	b=i8B5r/9h+Ed1AgCzFLFofvifwLi/SyMj021iC/JlQplG7S6IMemtH+2VHHF+2Zov22
-	RC1jmsVbqxnhShPODc5bnEYFKHYDxiRRgzw89UkVMCXfdHcsqyAAEwF4/JcpXp2V6W6M
-	t3x8jXm5PWJQM9LKJA8RO9Fcl2f7RhsDWw3SiE9CZA3hC5aYnxMc5+HxhAmIBAWDrue9
-	KSR3m+cWa3MXZb1V5W5ejhgC7Mr1oBTH06EkW/agJJnqpqftfZEsvVeVStaB7syRrW+K
-	jvGs+I+spTGg5t9hsoqYP089lgu49bO2Z8C8u3bXU/rPornBegIrfZBS5W2y86U2lFQx
-	ZGLQ==
+	h=mime-version:from:date:message-id:subject:to;
+	bh=f7SN8n89GxNHiSf44lcex3mipBIUorrz6tPSuUQ3umk=;
+	b=DbyjY1BesapyAwaCDwDcwCYNcc6vlH2YlsjIA7EXrDbp15ERa5cZe0S+j4bGjb/ZoC
+	4/5icCagqIc0wTWG0V2BiXcBiQYY1fwXv9VRqbCaQBdn9Q4H1y/nEB4glaNCZVYL/baX
+	xHVz4a2XEFHAfrrY+kx2hYC2m/NTS2107SbnhvrZaUj3pocsHdTbe6Tfk3Ftkw4sZSxF
+	prUpyuIWbD1k6j7Vsz8LlVUir//9GlR5oRNOaMjnGkc5PWWiH5O0aOi5UzZmtgIpulRe
+	zSV9jTTqYRe/xpEt0UfvGuOqiyH2dwHvHUaEom6jzi5rIODPWlAzOl9FlCtLGxbSeTrT
+	xvUg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20161025;
-	h=x-gm-message-state:subject:to:references:cc:from:message-id:date
-	:user-agent:mime-version:in-reply-to:content-transfer-encoding;
-	bh=/UrH4+ggmr2NWYONbW3z/P1wjbNO575DvvjPQnGJTZ0=;
-	b=UYzBylxukJ16Tz9NE1HVHI3/voquNWmSAE6uvUofU7yQvaGWWhQphuKhAaIBa8J/f4
-	JKwehUeNNXQLyZxQKJGqZLboRQy75J4bUIiwP9lM6I74YUe0gRIbJLbdwuCYkgZMumdz
-	u1KjHVoPSQ+NQSftEu13cJc9/XXmR2wJbp59VQsLmLu+lgNZY/PgnjMta73MP2eAYyUl
-	2uKQ7Db4j1Zc2+OLlX/lRH11iLOKl1ttxAlVsUsqyeVq3KH1hYxNRsc9MTJR3OAor95i
-	G3m5SrvuDyLMu26gn1nFNJNr+s9UR9CaeltVZUKiCt6bSrQ6h+Qme1ANBjTp3W4OBAVr
-	QADg==
-X-Gm-Message-State: AIkVDXIWCz8m0NSciU2p3gc58B1sdWdP2pN2G8290vI3j0u46soANMsRqz9cbfuEBOYlrA==
-X-Received: by 10.25.137.193 with SMTP id l184mr4431578lfd.31.1485672656783;
-	Sat, 28 Jan 2017 22:50:56 -0800 (PST)
-Received: from [192.168.1.3] (ppp109-252-90-129.pppoe.spdop.ru.
-	[109.252.90.129])
-	by smtp.gmail.com with ESMTPSA id 25sm2627934ljo.43.2017.01.28.22.50.55
-	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Sat, 28 Jan 2017 22:50:55 -0800 (PST)
-Subject: Re: [PATCH 1/4] Allow non-default ports for HTTP requests
-To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <20170124003601.24612-1-mjg59@coreos.com>
-	<20170124003601.24612-2-mjg59@coreos.com>
-Cc: Matthew Garrett <mjg59@coreos.com>
-From: Andrei Borzenkov <arvidjaar@gmail.com>
-Message-ID: <8091b9ae-a898-b4a0-3a20-5d1d38ad3552@gmail.com>
-Date: Sun, 29 Jan 2017 09:50:54 +0300
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:45.0) Gecko/20100101
-	Thunderbird/45.7.0
+	h=x-gm-message-state:mime-version:from:date:message-id:subject:to;
+	bh=f7SN8n89GxNHiSf44lcex3mipBIUorrz6tPSuUQ3umk=;
+	b=Uamh7XrQBcBA72K59TTD3NK2pjIt1EBAzf2C3Es2rxw+DFS8jgMIuWz3HQjn74ArfP
+	YzNpVZ9h+zifqxz+0tSzqd/k+KjM2p7rm99Uhm7z26Uv71UheMRbJQWZrqPaxzpmy4Uc
+	nbmx9GcOXLYgDf45CPi6e/AjznSvwSjn57rtW0QS4jMUJH5SVX2aZ9ekW4409d/sSOG1
+	z5vQlr1qeImBYZbHo94Y6LsAqT3/tPY356aAd7uQqMErb21nRuaHj5aScSU8G8N6nmsx
+	SV+2Tp77lpuOnpeQHWZgJblBRM/r48Ot+uezAeYpuV5Y6tg4y/rfYVOZAZqequGesaSN
+	Cx4w==
+X-Gm-Message-State: AIkVDXJtCJqnCvQnIvq8onv6ooUQ8gj5saWatc22wcWx8iQJT0HZ7OmV3D0rJBBRxxI3ju3B3XZslw1JOcf9fA==
+X-Received: by 10.31.13.76 with SMTP id 73mr7955153vkn.154.1485682639539; Sun,
+	29 Jan 2017 01:37:19 -0800 (PST)
 MIME-Version: 1.0
-In-Reply-To: <20170124003601.24612-2-mjg59@coreos.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+Date: Sun, 29 Jan 2017 09:37:09 +0000
+Message-ID: <CAEaD8JNQd7vdfcq=v4PZWv=x9ZPBm4zOs63K6P3sDLn09L7pUQ@mail.gmail.com>
+Subject: [PATCH] Ignore xen all_video module emptiness
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: multipart/mixed; boundary=001a11440db8fae80b054738713f
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2a00:1450:4010:c07::243
+X-Received-From: 2607:f8b0:400c:c05::232
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -70,85 +56,119 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 29 Jan 2017 06:51:04 -0000
+X-List-Received-Date: Sun, 29 Jan 2017 09:37:24 -0000
 
-24.01.2017 03:35, Matthew Garrett пишет:
-> Add support for passing ports in HTTP requests. This takes the form of:
-> (http,serverip:portnum)/file
-> ---
->  grub-core/net/http.c |  8 ++++++--
->  grub-core/net/net.c  | 10 +++++++++-
->  include/grub/net.h   |  1 +
->  3 files changed, 16 insertions(+), 3 deletions(-)
-> 
-> diff --git a/grub-core/net/http.c b/grub-core/net/http.c
-> index 5aa4ad3..389a78e 100644
-> --- a/grub-core/net/http.c
-> +++ b/grub-core/net/http.c
-> @@ -309,7 +309,7 @@ http_establish (struct grub_file *file, grub_off_t offset, int initial)
->  {
->    http_data_t data = file->data;
->    grub_uint8_t *ptr;
-> -  int i;
-> +  int i, port;
->    struct grub_net_buff *nb;
->    grub_err_t err;
->  
-> @@ -390,8 +390,12 @@ http_establish (struct grub_file *file, grub_off_t offset, int initial)
->    grub_netbuff_put (nb, 2);
->    grub_memcpy (ptr, "\r\n", 2);
->  
-> +  if (file->device->net->port)
+--001a11440db8fae80b054738713f
+Content-Type: multipart/alternative; boundary=001a11440db8fae804054738713d
 
-0 is valid port number (at least I am not aware of any RFC that
-prohibits its use).
+--001a11440db8fae804054738713d
+Content-Type: text/plain; charset=UTF-8
 
-> +    port = file->device->net->port;
-> +  else
-> +    port = HTTP_PORT;
->    data->sock = grub_net_tcp_open (file->device->net->server,
-> -				  HTTP_PORT, http_receive,
-> +				  port, http_receive,
->  				  http_err, http_err,
->  				  file);
->    if (!data->sock)
-> diff --git a/grub-core/net/net.c b/grub-core/net/net.c
-> index 10773fc..585f4f7 100644
-> --- a/grub-core/net/net.c
-> +++ b/grub-core/net/net.c
-> @@ -1261,7 +1261,7 @@ grub_net_open_real (const char *name)
->    grub_net_app_level_t proto;
->    const char *protname, *server;
->    grub_size_t protnamelen;
-> -  int try;
-> +  int try, port = 0;
->  
->    if (grub_strncmp (name, "pxe:", sizeof ("pxe:") - 1) == 0)
->      {
-> @@ -1278,7 +1278,14 @@ grub_net_open_real (const char *name)
->    else
->      {
->        const char *comma;
-> +      char *colon;
->        comma = grub_strchr (name, ',');
-> +      colon = grub_strchr (name, ':');
+Not tested yet. If there are no opposition I'll test and commit it.
 
-This conflicts with IPv6 addresses. Similar patches were already posted.
-I suggested using (proto,server,port). This also allows empty server and
-still using non-standard port.
+--001a11440db8fae804054738713d
+Content-Type: text/html; charset=UTF-8
 
-More general at some point we should hit authentication, and so may need
-to stuff user/password there. So we need to come up with extensible
-framework.
+Not tested yet. If there are no opposition I&#39;ll test and commit it.
 
-Putting everything in "server" string may work, but then we need to
-support IPv6 literals here - [fe80::1]:444 - at least, this is the only
-way to use server:port I see. Also, we probably need to support escaping
-of colons. Finally, speaking about user/password, we may need to support
+--001a11440db8fae804054738713d--
+--001a11440db8fae80b054738713f
+Content-Type: text/plain; charset=US-ASCII; name="xen.diff"
+Content-Disposition: attachment; filename="xen.diff"
+Content-Transfer-Encoding: base64
+Content-ID: <159e9954a424ecec2b21>
+X-Attachment-Id: 159e9954a424ecec2b21
 
-user:password@[fe80::1]:456
-
-May be using (net,proto=http,server=xxx,port=yyy,user=uuu,...) which
-allows adding arbitrary keywords at any time.
-
+ZGlmZiAtLWdpdCBhL2dydWItY29yZS9nZW5tb2Quc2guaW4gYi9ncnViLWNvcmUvZ2VubW9kLnNo
+LmluCmluZGV4IDE2NWJmYjAuLjEyMTA1ZjQgMTAwNjQ0Ci0tLSBhL2dydWItY29yZS9nZW5tb2Qu
+c2guaW4KKysrIGIvZ3J1Yi1jb3JlL2dlbm1vZC5zaC5pbgpAQCAtOTQsNiArOTQsNiBAQCBlbHNl
+CiAJcm0gLWYgJHRtcGZpbGUuYmluCiBmaQogaWYgdGVzdCB4QHBsYXRmb3JtQCAhPSB4ZW11OyB0
+aGVuCi0gICAgLi9idWlsZC1ncnViLW1vZHVsZS12ZXJpZmllckBCVUlMRF9FWEVFWFRAICR0bXBm
+aWxlIEB0YXJnZXRfY3B1QAorICAgIC4vYnVpbGQtZ3J1Yi1tb2R1bGUtdmVyaWZpZXJAQlVJTERf
+RVhFRVhUQCAkdG1wZmlsZSBAdGFyZ2V0X2NwdUAgQHBsYXRmb3JtQAogZmkKIG12ICR0bXBmaWxl
+ICRvdXRmaWxlCmRpZmYgLS1naXQgYS9pbmNsdWRlL2dydWIvbW9kdWxlX3ZlcmlmaWVyLmggYi9p
+bmNsdWRlL2dydWIvbW9kdWxlX3ZlcmlmaWVyLmgKaW5kZXggNmNkZGZmMy4uZjQ4NzBjYiAxMDA2
+NDQKLS0tIGEvaW5jbHVkZS9ncnViL21vZHVsZV92ZXJpZmllci5oCisrKyBiL2luY2x1ZGUvZ3J1
+Yi9tb2R1bGVfdmVyaWZpZXIuaApAQCAtMTYsNSArMTYsNSBAQCBzdHJ1Y3QgZ3J1Yl9tb2R1bGVf
+dmVyaWZpZXJfYXJjaCB7CiAgIGNvbnN0IGludCAqc2hvcnRfcmVsb2NhdGlvbnM7CiB9OwogCi12
+b2lkIGdydWJfbW9kdWxlX3ZlcmlmeTY0KHZvaWQgKm1vZHVsZV9pbWcsIHNpemVfdCBtb2R1bGVf
+c2l6ZSwgY29uc3Qgc3RydWN0IGdydWJfbW9kdWxlX3ZlcmlmaWVyX2FyY2ggKmFyY2gpOwotdm9p
+ZCBncnViX21vZHVsZV92ZXJpZnkzMih2b2lkICptb2R1bGVfaW1nLCBzaXplX3QgbW9kdWxlX3Np
+emUsIGNvbnN0IHN0cnVjdCBncnViX21vZHVsZV92ZXJpZmllcl9hcmNoICphcmNoKTsKK3ZvaWQg
+Z3J1Yl9tb2R1bGVfdmVyaWZ5NjQodm9pZCAqbW9kdWxlX2ltZywgc2l6ZV90IG1vZHVsZV9zaXpl
+LCBjb25zdCBzdHJ1Y3QgZ3J1Yl9tb2R1bGVfdmVyaWZpZXJfYXJjaCAqYXJjaCwgY29uc3QgY2hh
+ciAqKndoaXRlbGlzdF9lbXB0eSk7Cit2b2lkIGdydWJfbW9kdWxlX3ZlcmlmeTMyKHZvaWQgKm1v
+ZHVsZV9pbWcsIHNpemVfdCBtb2R1bGVfc2l6ZSwgY29uc3Qgc3RydWN0IGdydWJfbW9kdWxlX3Zl
+cmlmaWVyX2FyY2ggKmFyY2gsIGNvbnN0IGNoYXIgKip3aGl0ZWxpc3RfZW1wdHkpOwpkaWZmIC0t
+Z2l0IGEvdXRpbC9ncnViLW1vZHVsZS12ZXJpZmllci5jIGIvdXRpbC9ncnViLW1vZHVsZS12ZXJp
+Zmllci5jCmluZGV4IDQwNWM5MTEuLjU1ZjI5NTQgMTAwNjQ0Ci0tLSBhL3V0aWwvZ3J1Yi1tb2R1
+bGUtdmVyaWZpZXIuYworKysgYi91dGlsL2dydWItbW9kdWxlLXZlcmlmaWVyLmMKQEAgLTExNiwx
+NSArMTE2LDI3IEBAIHN0cnVjdCBncnViX21vZHVsZV92ZXJpZmllcl9hcmNoIGFyY2hzW10gPSB7
+CiAgIH0sCiB9OwogCitzdHJ1Y3QgcGxhdGZvcm1fd2hpdGVsaXN0IHsKKyAgY29uc3QgY2hhciAq
+YXJjaDsKKyAgY29uc3QgY2hhciAqcGxhdGZvcm07CisgIGNvbnN0IGNoYXIgKip3aGl0ZWxpc3Rf
+ZW1wdHk7Cit9OworCitzdGF0aWMgc3RydWN0IHBsYXRmb3JtX3doaXRlbGlzdCB3aGl0ZWxpc3Rz
+W10gPSB7CisgIHsiaTM4NiIsICJ4ZW4iLCAoY29uc3QgY2hhciAqW10pIHsiYWxsX3ZpZGVvIiwg
+MH19LAorICB7Ing4Nl82NCIsICJ4ZW4iLCAoY29uc3QgY2hhciAqW10pIHsiYWxsX3ZpZGVvIiwg
+MH19Cit9OworCiAKIGludAogbWFpbiAoaW50IGFyZ2MsIGNoYXIgKiphcmd2KQogewogICBzaXpl
+X3QgbW9kdWxlX3NpemU7Ci0gIHVuc2lnbmVkIGFyY2g7CisgIHVuc2lnbmVkIGFyY2gsIHdoaXRl
+bGlzdDsKKyAgY29uc3QgY2hhciAqKndoaXRlbGlzdF9lbXB0eSA9IDA7CiAgIGNoYXIgKm1vZHVs
+ZV9pbWc7Ci0gIGlmIChhcmdjICE9IDMpIHsKLSAgICBmcHJpbnRmIChzdGRlcnIsICJ1c2FnZTog
+JXMgRklMRSBBUkNIXG4iLCBhcmd2WzBdKTsKKyAgaWYgKGFyZ2MgIT0gNCkgeworICAgIGZwcmlu
+dGYgKHN0ZGVyciwgInVzYWdlOiAlcyBGSUxFIEFSQ0ggUExBVEZPUk1cbiIsIGFyZ3ZbMF0pOwog
+ICAgIHJldHVybiAxOwogICB9CiAKQEAgLTEzNCwxMSArMTQ2LDE4IEBAIG1haW4gKGludCBhcmdj
+LCBjaGFyICoqYXJndikKICAgaWYgKGFyY2ggPT0gQVJSQVlfU0laRShhcmNocykpCiAgICAgZ3J1
+Yl91dGlsX2Vycm9yKCJ1bmtub3duIGFyY2g6ICVzIiwgYXJndlsyXSk7CiAKKyAgZm9yICh3aGl0
+ZWxpc3QgPSAwOyB3aGl0ZWxpc3QgPCBBUlJBWV9TSVpFKHdoaXRlbGlzdHMpOyB3aGl0ZWxpc3Qr
+KykKKyAgICBpZiAoc3RyY21wKHdoaXRlbGlzdHNbd2hpdGVsaXN0XS5hcmNoLCBhcmd2WzJdKSA9
+PSAwCisJJiYgc3RyY21wKHdoaXRlbGlzdHNbd2hpdGVsaXN0XS5wbGF0Zm9ybSwgYXJndls0XSkg
+PT0gMCkKKyAgICAgIGJyZWFrOworICBpZiAod2hpdGVsaXN0ICE9IEFSUkFZX1NJWkUod2hpdGVs
+aXN0cykpCisgICAgd2hpdGVsaXN0X2VtcHR5ID0gd2hpdGVsaXN0c1t3aGl0ZWxpc3RdLndoaXRl
+bGlzdF9lbXB0eTsKKwogICBtb2R1bGVfc2l6ZSA9IGdydWJfdXRpbF9nZXRfaW1hZ2Vfc2l6ZSAo
+YXJndlsxXSk7CiAgIG1vZHVsZV9pbWcgPSBncnViX3V0aWxfcmVhZF9pbWFnZSAoYXJndlsxXSk7
+CiAgIGlmIChhcmNoc1thcmNoXS52b2lkcF9zaXplb2YgPT0gOCkKLSAgICBncnViX21vZHVsZV92
+ZXJpZnk2NChtb2R1bGVfaW1nLCBtb2R1bGVfc2l6ZSwgJmFyY2hzW2FyY2hdKTsKKyAgICBncnVi
+X21vZHVsZV92ZXJpZnk2NChtb2R1bGVfaW1nLCBtb2R1bGVfc2l6ZSwgJmFyY2hzW2FyY2hdLCB3
+aGl0ZWxpc3RfZW1wdHkpOwogICBlbHNlCi0gICAgZ3J1Yl9tb2R1bGVfdmVyaWZ5MzIobW9kdWxl
+X2ltZywgbW9kdWxlX3NpemUsICZhcmNoc1thcmNoXSk7CisgICAgZ3J1Yl9tb2R1bGVfdmVyaWZ5
+MzIobW9kdWxlX2ltZywgbW9kdWxlX3NpemUsICZhcmNoc1thcmNoXSwgd2hpdGVsaXN0X2VtcHR5
+KTsKICAgcmV0dXJuIDA7CiB9CmRpZmYgLS1naXQgYS91dGlsL2dydWItbW9kdWxlLXZlcmlmaWVy
+WFguYyBiL3V0aWwvZ3J1Yi1tb2R1bGUtdmVyaWZpZXJYWC5jCmluZGV4IDljMDRjYWEuLmM3OWMx
+Y2IgMTAwNjQ0Ci0tLSBhL3V0aWwvZ3J1Yi1tb2R1bGUtdmVyaWZpZXJYWC5jCisrKyBiL3V0aWwv
+Z3J1Yi1tb2R1bGUtdmVyaWZpZXJYWC5jCkBAIC0xODQsOCArMTg0LDI0IEBAIGdldF9zeW10YWIg
+KGNvbnN0IHN0cnVjdCBncnViX21vZHVsZV92ZXJpZmllcl9hcmNoICphcmNoLCBFbGZfRWhkciAq
+ZSwgRWxmX1dvcmQKICAgcmV0dXJuIHN5bTsKIH0KIAorc3RhdGljIGludAoraXNfd2hpdGVsaXN0
+ZWQgKGNvbnN0IGNoYXIgKm1vZG5hbWUsIGNvbnN0IGNoYXIgKip3aGl0ZWxpc3QpCit7CisgIGNv
+bnN0IGNoYXIgKipwdHI7CisgIGlmICghd2hpdGVsaXN0KQorICAgIHJldHVybiAwOworICBpZiAo
+IW1vZG5hbWUpCisgICAgcmV0dXJuIDA7CisgIGZvciAocHRyID0gd2hpdGVsaXN0OyAqcHRyOyBw
+dHIrKykKKyAgICBpZiAoc3RyY21wIChtb2RuYW1lLCAqcHRyKSA9PSAwKQorICAgICAgcmV0dXJu
+IDE7CisgIHJldHVybiAwOworfQorCiBzdGF0aWMgdm9pZAotY2hlY2tfc3ltYm9scyAoY29uc3Qg
+c3RydWN0IGdydWJfbW9kdWxlX3ZlcmlmaWVyX2FyY2ggKmFyY2gsIEVsZl9FaGRyICplKQorY2hl
+Y2tfc3ltYm9scyAoY29uc3Qgc3RydWN0IGdydWJfbW9kdWxlX3ZlcmlmaWVyX2FyY2ggKmFyY2gs
+CisJICAgICAgIEVsZl9FaGRyICplLCBjb25zdCBjaGFyICptb2RuYW1lLAorCSAgICAgICBjb25z
+dCBjaGFyICoqd2hpdGVsaXN0X2VtcHR5KQogewogICBFbGZfU3ltICpzeW07CiAgIEVsZl9Xb3Jk
+IHNpemUsIGVudHNpemU7CkBAIC0xOTYsNyArMjEyLDEyIEBAIGNoZWNrX3N5bWJvbHMgKGNvbnN0
+IHN0cnVjdCBncnViX21vZHVsZV92ZXJpZmllcl9hcmNoICphcmNoLCBFbGZfRWhkciAqZSkKICAg
+c3ltID0gZ2V0X3N5bXRhYiAoYXJjaCwgZSwgJnNpemUsICZlbnRzaXplKTsKICAgaWYgKCFzeW0p
+CiAgICAgewotICAgICAgRWxmX1NoZHIgKnMgPSBmaW5kX3NlY3Rpb24gKGFyY2gsIGUsICIubW9k
+ZGVwcyIpOworICAgICAgRWxmX1NoZHIgKnM7CisKKyAgICAgIGlmIChpc193aGl0ZWxpc3RlZCAo
+bW9kbmFtZSwgd2hpdGVsaXN0X2VtcHR5KSkKKwlyZXR1cm47CisKKyAgICAgIHMgPSBmaW5kX3Nl
+Y3Rpb24gKGFyY2gsIGUsICIubW9kZGVwcyIpOwogCiAgICAgICBpZiAoIXMpCiAJZ3J1Yl91dGls
+X2Vycm9yICgibm8gc3ltYm9sIHRhYmxlIGFuZCBubyAubW9kZGVwcyBzZWN0aW9uIik7CkBAIC0z
+MjQsNyArMzQ1LDkgQEAgY2hlY2tfcmVsb2NhdGlvbnMgKGNvbnN0IHN0cnVjdCBncnViX21vZHVs
+ZV92ZXJpZmllcl9hcmNoICphcmNoLCBFbGZfRWhkciAqZSkKIH0KIAogdm9pZAotU1VGRklYKGdy
+dWJfbW9kdWxlX3ZlcmlmeSkgKHZvaWQgKm1vZHVsZV9pbWcsIHNpemVfdCBzaXplLCBjb25zdCBz
+dHJ1Y3QgZ3J1Yl9tb2R1bGVfdmVyaWZpZXJfYXJjaCAqYXJjaCkKK1NVRkZJWChncnViX21vZHVs
+ZV92ZXJpZnkpICh2b2lkICptb2R1bGVfaW1nLCBzaXplX3Qgc2l6ZSwKKwkJCSAgICBjb25zdCBz
+dHJ1Y3QgZ3J1Yl9tb2R1bGVfdmVyaWZpZXJfYXJjaCAqYXJjaCwKKwkJCSAgICBjb25zdCBjaGFy
+ICoqd2hpdGVsaXN0X2VtcHR5KQogewogICBFbGZfRWhkciAqZSA9IG1vZHVsZV9pbWc7CiAKQEAg
+LTM2MSwxMSArMzg0LDE0IEBAIFNVRkZJWChncnViX21vZHVsZV92ZXJpZnkpICh2b2lkICptb2R1
+bGVfaW1nLCBzaXplX3Qgc2l6ZSwgY29uc3Qgc3RydWN0IGdydWJfbW9kCiAgIGNoZWNrX2xpY2Vu
+c2UgKGFyY2gsIGUpOwogCiAgIEVsZl9TaGRyICpzOworICBjb25zdCBjaGFyICptb2RuYW1lOwog
+CiAgIHMgPSBmaW5kX3NlY3Rpb24gKGFyY2gsIGUsICIubW9kbmFtZSIpOwogICBpZiAoIXMpCiAg
+ICAgZ3J1Yl91dGlsX2Vycm9yICgibm8gbW9kdWxlIG5hbWUgZm91bmQiKTsKIAotICBjaGVja19z
+eW1ib2xzKGFyY2gsIGUpOworICBtb2RuYW1lID0gKGNvbnN0IGNoYXIgKikgZSArIGdydWJfdGFy
+Z2V0X3RvX2hvc3QgKHMtPnNoX29mZnNldCk7CisKKyAgY2hlY2tfc3ltYm9scyhhcmNoLCBlLCBt
+b2RuYW1lLCB3aGl0ZWxpc3RfZW1wdHkpOwogICBjaGVja19yZWxvY2F0aW9ucyhhcmNoLCBlKTsK
+IH0K
+--001a11440db8fae80b054738713f--
 
