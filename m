@@ -1,32 +1,33 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1cZRbV-0003vR-17
-	for mharc-grub-devel@gnu.org; Thu, 02 Feb 2017 19:19:53 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:53542)
+	id 1cZRbm-00049H-5h
+	for mharc-grub-devel@gnu.org; Thu, 02 Feb 2017 19:20:10 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:40363)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <dkg@fifthhorseman.net>) id 1cZRbS-0003v3-Ey
-	for grub-devel@gnu.org; Thu, 02 Feb 2017 19:19:51 -0500
+	(envelope-from <dkg@fifthhorseman.net>) id 1cZQRN-0007p4-AO
+	for grub-devel@gnu.org; Thu, 02 Feb 2017 18:05:22 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <dkg@fifthhorseman.net>) id 1cZRbP-0003Pp-Ao
-	for grub-devel@gnu.org; Thu, 02 Feb 2017 19:19:50 -0500
-Received: from che.mayfirst.org ([162.247.75.118]:54330)
+	(envelope-from <dkg@fifthhorseman.net>) id 1cZQRJ-0007nV-Cp
+	for grub-devel@gnu.org; Thu, 02 Feb 2017 18:05:21 -0500
+Received: from che.mayfirst.org ([162.247.75.118]:54299)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <dkg@fifthhorseman.net>) id 1cZRbP-0003Pj-7E
-	for grub-devel@gnu.org; Thu, 02 Feb 2017 19:19:47 -0500
+	(envelope-from <dkg@fifthhorseman.net>) id 1cZQRJ-0007jW-9a
+	for grub-devel@gnu.org; Thu, 02 Feb 2017 18:05:17 -0500
 Received: from fifthhorseman.net (unknown [38.109.115.130])
-	by che.mayfirst.org (Postfix) with ESMTPSA id E0545F98C
-	for <grub-devel@gnu.org>; Thu,  2 Feb 2017 19:19:47 -0500 (EST)
+	by che.mayfirst.org (Postfix) with ESMTPSA id 4DBA4F98C
+	for <grub-devel@gnu.org>; Thu,  2 Feb 2017 18:05:13 -0500 (EST)
 Received: by fifthhorseman.net (Postfix, from userid 1000)
-	id 4DCEF20312; Thu,  2 Feb 2017 19:19:40 -0500 (EST)
+	id 0820B20337; Thu,  2 Feb 2017 18:05:09 -0500 (EST)
 From: Daniel Kahn Gillmor <dkg@fifthhorseman.net>
 To: grub-devel@gnu.org
 Subject: [PATCH] Clarify documentation for special environment variable
 	"default"
-Date: Thu,  2 Feb 2017 19:19:40 -0500
-Message-Id: <20170203001940.21274-1-dkg@fifthhorseman.net>
+Date: Thu,  2 Feb 2017 18:05:09 -0500
+Message-Id: <20170202230509.19666-1-dkg@fifthhorseman.net>
 X-Mailer: git-send-email 2.11.0
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 	[fuzzy]
 X-Received-From: 162.247.75.118
+X-Mailman-Approved-At: Thu, 02 Feb 2017 19:20:09 -0500
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -38,7 +39,7 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 03 Feb 2017 00:19:51 -0000
+X-List-Received-Date: Thu, 02 Feb 2017 23:05:22 -0000
 
 The current documentation for the special environment variable
 "default" is confusing and unclear.  This patch attempts to clean it
