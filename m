@@ -1,50 +1,32 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1cZP1e-0005Vv-Ma
-	for mharc-grub-devel@gnu.org; Thu, 02 Feb 2017 16:34:42 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:53028)
+	id 1cZRbV-0003vR-17
+	for mharc-grub-devel@gnu.org; Thu, 02 Feb 2017 19:19:53 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:53542)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1cZP1b-0005UN-Ri
-	for grub-devel@gnu.org; Thu, 02 Feb 2017 16:34:40 -0500
+	(envelope-from <dkg@fifthhorseman.net>) id 1cZRbS-0003v3-Ey
+	for grub-devel@gnu.org; Thu, 02 Feb 2017 19:19:51 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1cZP1W-0003y0-Cz
-	for grub-devel@gnu.org; Thu, 02 Feb 2017 16:34:39 -0500
-Received: from userp1040.oracle.com ([156.151.31.81]:45829)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <daniel.kiper@oracle.com>)
-	id 1cZP1W-0003xK-3g
-	for grub-devel@gnu.org; Thu, 02 Feb 2017 16:34:34 -0500
-Received: from userv0021.oracle.com (userv0021.oracle.com [156.151.31.71])
-	by userp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
-	ESMTP id v12LYVtn009236
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Thu, 2 Feb 2017 21:34:31 GMT
-Received: from userv0121.oracle.com (userv0121.oracle.com [156.151.31.72])
-	by userv0021.oracle.com (8.14.4/8.14.4) with ESMTP id v12LYVkB032605
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256
-	verify=OK); Thu, 2 Feb 2017 21:34:31 GMT
-Received: from abhmp0002.oracle.com (abhmp0002.oracle.com [141.146.116.8])
-	by userv0121.oracle.com (8.14.4/8.13.8) with ESMTP id v12LYUGE021335;
-	Thu, 2 Feb 2017 21:34:30 GMT
-Received: from olila.local.net-space.pl (/10.175.161.206)
-	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Thu, 02 Feb 2017 13:34:30 -0800
-Date: Thu, 2 Feb 2017 22:34:26 +0100
-From: Daniel Kiper <daniel.kiper@oracle.com>
+	(envelope-from <dkg@fifthhorseman.net>) id 1cZRbP-0003Pp-Ao
+	for grub-devel@gnu.org; Thu, 02 Feb 2017 19:19:50 -0500
+Received: from che.mayfirst.org ([162.247.75.118]:54330)
+	by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <dkg@fifthhorseman.net>) id 1cZRbP-0003Pj-7E
+	for grub-devel@gnu.org; Thu, 02 Feb 2017 19:19:47 -0500
+Received: from fifthhorseman.net (unknown [38.109.115.130])
+	by che.mayfirst.org (Postfix) with ESMTPSA id E0545F98C
+	for <grub-devel@gnu.org>; Thu,  2 Feb 2017 19:19:47 -0500 (EST)
+Received: by fifthhorseman.net (Postfix, from userid 1000)
+	id 4DCEF20312; Thu,  2 Feb 2017 19:19:40 -0500 (EST)
+From: Daniel Kahn Gillmor <dkg@fifthhorseman.net>
 To: grub-devel@gnu.org
-Cc: arvidjaar@gmail.com, konrad.wilk@oracle.com, phcoder@gmail.com
-Subject: Re: [PATCH] i386/relocator: Align stack in grub_relocator64_efi
-	relocator
-Message-ID: <20170202213426.GU16671@olila.local.net-space.pl>
-References: <1486045677-3515-1-git-send-email-daniel.kiper@oracle.com>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <1486045677-3515-1-git-send-email-daniel.kiper@oracle.com>
-User-Agent: Mutt/1.5.21 (2010-09-15)
-X-Source-IP: userv0021.oracle.com [156.151.31.71]
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
+Subject: [PATCH] Clarify documentation for special environment variable
+	"default"
+Date: Thu,  2 Feb 2017 19:19:40 -0500
+Message-Id: <20170203001940.21274-1-dkg@fifthhorseman.net>
+X-Mailer: git-send-email 2.11.0
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 	[fuzzy]
-X-Received-From: 156.151.31.81
+X-Received-From: 162.247.75.118
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -56,17 +38,65 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 02 Feb 2017 21:34:40 -0000
+X-List-Received-Date: Fri, 03 Feb 2017 00:19:51 -0000
 
-On Thu, Feb 02, 2017 at 03:27:57PM +0100, Daniel Kiper wrote:
-> Unified Extensible Firmware Interface Specification, Version 2.6,
-> section 2.3.4, x64 Platforms, boot services, says among others:
-> The stack must be 16-byte aligned. So, do it. Otherwise OS may
-> boot only by chance as it happens right now.
->
-> Signed-off-by: Daniel Kiper <daniel.kiper@oracle.com>
+The current documentation for the special environment variable
+"default" is confusing and unclear.  This patch attempts to clean it
+up.
 
-Commited!
+In particular, the current documentation refers to the "number or
+title", but then in the example it gives, the menu entries and
+submenus all have numbers *in* their title; furthermore, there is no
+example given about how to choose the number (e.g. does it start at 1
+or at 0?).
 
-Daniel
+Having a cleaner example and presenting both the numeric version and
+the title version will make it clearer.
+
+In my patch here i've tried to make it clear and understandable.  I've
+also assumed that the number counting starts at 1, but haven't
+verified that.  If that's wrong, please commit the corrected version
+:)
+
+Signed-off-by: Daniel Kahn Gillmor <dkg@fifthhorseman.net>
+---
+ docs/grub.texi | 20 ++++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
+
+diff --git a/docs/grub.texi b/docs/grub.texi
+index b9ddb9b8a..e868f045d 100644
+--- a/docs/grub.texi
++++ b/docs/grub.texi
+@@ -3242,18 +3242,18 @@ title of the menu entry itself, separated by @samp{>}.  For example, take
+ the following menu structure:
+ 
+ @example
+-Submenu 1
+-  Menu Entry 1
+-  Menu Entry 2
+-Submenu 2
+-  Submenu 3
+-    Menu Entry 3
+-    Menu Entry 4
+-  Menu Entry 5
++GNU/Hurd
++  Standard Boot
++  Rescue shell
++Other platforms
++  Minix
++    Version 3.4.0
++    Version 3.3.0
++  GRUB Invaders
+ @end example
+ 
+-``Menu Entry 3'' would then be identified as
+-@samp{Submenu 2>Submenu 3>Menu Entry 3}.
++The more recent release of Minix would then be identified as
++@samp{Other platforms>Minix>Version 3.4.0}, or as @samp{2>1>1}.
+ 
+ This variable is often set by @samp{GRUB_DEFAULT} (@pxref{Simple
+ configuration}), @command{grub-set-default}, or @command{grub-reboot}.
+-- 
+2.11.0
+
 
