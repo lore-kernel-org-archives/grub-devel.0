@@ -1,51 +1,50 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1cZjZ2-0003vU-E4
-	for mharc-grub-devel@gnu.org; Fri, 03 Feb 2017 14:30:32 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:36495)
+	id 1cZuaA-0004HS-BG
+	for mharc-grub-devel@gnu.org; Sat, 04 Feb 2017 02:16:26 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:46255)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <list@eworm.de>) id 1cZjZ0-0003vO-EU
-	for grub-devel@gnu.org; Fri, 03 Feb 2017 14:30:31 -0500
+	(envelope-from <phcoder@gmail.com>) id 1cZua7-0004H5-OX
+	for grub-devel@gnu.org; Sat, 04 Feb 2017 02:16:24 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <list@eworm.de>) id 1cZjYx-0003Ye-8h
-	for grub-devel@gnu.org; Fri, 03 Feb 2017 14:30:30 -0500
-Received: from mx.mylinuxtime.de ([148.251.109.235]:34712)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <list@eworm.de>) id 1cZjYw-0003YP-Vj
-	for grub-devel@gnu.org; Fri, 03 Feb 2017 14:30:27 -0500
-Received: from leda (unknown [IPv6:2001:470:1f0b:a5b:6257:18ff:fe7f:1598])
-	(using TLSv1.2 with cipher DHE-RSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by mx.mylinuxtime.de (Postfix) with ESMTPSA id 66D1A262B8;
-	Fri,  3 Feb 2017 20:30:24 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.10.3 mx.mylinuxtime.de 66D1A262B8
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=eworm.de; s=mail;
-	t=1486150224; bh=n22ArAZ8dMbchXeDBtMWFX58iNlZvt7Ss4NOcwEUnxg=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=FlpvYghpodEHmdL0c28VmgzC2RprgjXrJkOvauDf/jZ7O4IzkoY0TI8i8+yW2iGrf
-	P2j2keHhHIJQGa2kCSdiwPfuPRY/qYExg7lRwyM+RF4sVSekOeIfAZ875k/N5ArBnV
-	y17qFyzb4H7FPvIgKWJ/MbtgV8QZo46hll7tyKcs=
-Date: Fri, 3 Feb 2017 20:30:18 +0100
-From: Christian Hesse <list@eworm.de>
-To: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: truncated checksums.h
-Message-ID: <20170203203018.5a52932d@leda>
-In-Reply-To: <CAEaD8JNLDgs4o_z6qrUpLCzDmq6RhaE68V4aFO_xBJ4hr5HX7Q@mail.gmail.com>
-References: <20170203171337.1672a7c3@leda>
-	<CAEaD8JNLDgs4o_z6qrUpLCzDmq6RhaE68V4aFO_xBJ4hr5HX7Q@mail.gmail.com>
-X-Mailer: Claws Mail 3.14.1 (GTK+ 2.24.31; x86_64-unknown-linux-gnu)
-X-Face: %O:rCSk<c"<MpJ:yn<>HSKf7^4uF|FD$9$I0}g$nbnS1{DYPvs#:,~e`).mzj\$P9]V!WCveE/XdbL,L!{)6v%x4<jA|JaB-SKm74~Wa1m;
-	|\QFlOg>\Bt!b#{;
-	dS&h"7l=ow'^({02!2%XOugod|u*mYBVm-OS:VpZ"ZrRA4[Q&zye,^j;
-	ftj!Hxx\1@; LM)Pz)|B%1#sfF; s; ,N?*K*^)
-Face: iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAAGFBMVEUZFRFENy6KVTKEd23CiGHeqofJvrX4+vdHgItOAAAACXBIWXMAAA3XAAAN1wFCKJt4AAACUklEQVQ4y2VUTZeqMAxNxXG2Io5uGd64L35unbF9ax0b3OLxgFs4PcLff0lBHeb1QIq5uelNCEJNq/TIFGyeC+iugH0WJr+B1MvzWASpuP4CYHOB0VfoDdddwA7OIFQIEHjXDiCtV5e9QX0WMu8AG0mB7g7WP4GqeqVdsi4vv/5kFBvaF/zD7zDquL4DxbrDGDyAsgNYOsJOYzth4Q9ZF6iLV+6TLAT1pi2kuvgAtZxSjoG8cL+8vIn251uoe1OOEWwbIPU04gHsmMsoxyyhYsD2FdIigF1yxaVbBuSOCAlCoX324I7wNMhrO1bhOLsRoA6DC6wQ5eQiSG5BiWQfM4gN+uItQTRDMaJUhVbGyKWCuaaUGSVFVKpl4PdoDn3yY8J+YxQxyhlHfoYOyPgyDcO+cSQK6Bvabjcy2nwRo3pxgA8jslnCuYw23ESOzHAPYwo4ITNQMaOO+RGPEGhSlPEZBh2jmBEjQ5cKbxmr0ruAe/WCriUxW76I8T3h7vqY5VR5wXLdERodg2rHEzdxxk5KpXTL4FwnarvndKM5/MWDY5CuBBdQ+3/0ivsUJHicuHd+Xh3jOdBL+FjSGq4SPCwco+orpWlERRTNo7BHCvbNXFVSIQMp+P5QsIL9upmr8kMTUOfxEHoanwzKRcNAe76WbjBwex/RkdHu48xT5YqP70DaMOhBcTHmAVDxLaBdle93oJy1QKFUh2GXT4am+YH/GGel1CeI98GdMXsytjCKIq/9cMrlgxFCROv+3/BU1fijNpcVD6DxE8VfLBaxUGr1D5usgDYdjwiPAAAAAElFTkSuQmCC
+	(envelope-from <phcoder@gmail.com>) id 1cZua6-00085r-AZ
+	for grub-devel@gnu.org; Sat, 04 Feb 2017 02:16:23 -0500
+Received: from mail-vk0-x22b.google.com ([2607:f8b0:400c:c05::22b]:34702)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+	(Exim 4.71) (envelope-from <phcoder@gmail.com>) id 1cZua6-00085P-4u
+	for grub-devel@gnu.org; Sat, 04 Feb 2017 02:16:22 -0500
+Received: by mail-vk0-x22b.google.com with SMTP id r136so27356706vke.1
+	for <grub-devel@gnu.org>; Fri, 03 Feb 2017 23:16:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
+	h=mime-version:from:date:message-id:subject:to;
+	bh=rCVyUOBVA7yqRV/LTDgHkKdzhOgcOrDvk5aQeSuBwn8=;
+	b=jHiAEQo8bkyqqL/xKe1VrNb2bhuuSqi69CSjbB1DA89wqkwm4cVNRu5Sfh8ePnAHR/
+	GbPTE77+TxYNMsZFcaznSPpkInu/tw4gEuInMk7tvlM/34fBwxZzLbFICVVkfuF217Nb
+	bHJgZj6t5wCgL35G+Bx0/vISVVau3maP+uIO05Ioke6xi+/kNh5U6O4wJoj2tdFXoz+E
+	LyEOJvn5luzS+lLYc7RlH0FpoJ7M98YjxsuiLxTfJk0VIjsty4wbX8nJkwqS8HKsPVrT
+	f6yvOvXtTmBnrQgsrNlzcVm+kTONbamL8CWXQV0B6e1PiRcxaYhlwVnlwirmpwGsOUpN
+	8JrA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20161025;
+	h=x-gm-message-state:mime-version:from:date:message-id:subject:to;
+	bh=rCVyUOBVA7yqRV/LTDgHkKdzhOgcOrDvk5aQeSuBwn8=;
+	b=QHdI4rpic8QL7DBZZJzPjWVBkw0FF0N0zKU8lm92aYHCgCkSSQ0VQnEskdgkLGwC91
+	JbgPWdV42XdIoWxCiruIUPDeKRKlXSDhhTQ6hRCDUNul0lvD9JIUsS+A/5ic7pzGJRFZ
+	B+VrvFLqVJqOoB/rQyKuOTp5ZFMJFFtZe/A+u0KojyS+Rp4iOvwXoOHNfCNs0+mGW4W3
+	NLRZslsGjXmvK7xhP+4qsF59XzB0pIv+LvhSCghLv070wcr1tlDqv7mYlsS0WP+LMe2K
+	5026cVJ5gEc4yjNGX/XJGCb/duEccj+FzfZaH8kSNz/BDi4RA+ZPiG4CCOFBoy9xdHt3
+	6JZw==
+X-Gm-Message-State: AMke39mzpMXfmA4g/iTsMdWRXigJGk5WlMekQHRdM/+CyBizMVJDPruOd+r19pGZog3dDafxS5VK1XCTy+hzDA==
+X-Received: by 10.31.2.2 with SMTP id 2mr319309vkc.33.1486192581263; Fri, 03
+	Feb 2017 23:16:21 -0800 (PST)
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha256;
-	boundary="Sig_/ILmmIM7Z8zDIqVkobf_i9ie";
-	protocol="application/pgp-signature"
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+Date: Sat, 04 Feb 2017 07:16:10 +0000
+Message-ID: <CAEaD8JOzG2uNRO3sBfPz1D9wrZ7oMBJwNwnuidX8A-qm7BTY2A@mail.gmail.com>
+Subject: GRUB 2.02~rc1 release candidate
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: multipart/alternative; boundary=001a113dd902dfc7220547af2cca
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-	[fuzzy]
-X-Received-From: 148.251.109.235
+X-Received-From: 2607:f8b0:400c:c05::22b
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -57,39 +56,82 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 03 Feb 2017 19:30:31 -0000
+X-List-Received-Date: Sat, 04 Feb 2017 07:16:24 -0000
 
---Sig_/ILmmIM7Z8zDIqVkobf_i9ie
-Content-Type: text/plain; charset=US-ASCII
+--001a113dd902dfc7220547af2cca
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-"Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com> on Fri, 2017/02/03 16:2=
-1:
-> You're right. Looks like it got truncated. I'm going to repush when I get
-> to the hotel
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
 
-Thanks!
---=20
-main(a){char*c=3D/*    Schoene Gruesse                         */"B?IJj;MEH"
-"CX:;",b;for(a/*    Best regards             my address:    */=3D0;b=3Dc[a+=
-+];)
-putchar(b-1/(/*    Chris            cc -ox -xc - && ./x    */b/42*2-3)*42);}
+Hello, everyone. GRUB maintainers team is proud to announce 2.02~rc1 that
+we have just released. We=E2=80=99re not aware of any of the release-critic=
+al bugs
+but we=E2=80=99re sure that there are some so we need your help finding the=
+m.
 
---Sig_/ILmmIM7Z8zDIqVkobf_i9ie
-Content-Type: application/pgp-signature
-Content-Description: OpenPGP digital signature
+We would like to thank to all the people who have contributed to the
+project.
 
+The tarball is available at
+http://alpha.gnu.org/gnu/grub/grub-2.02~rc1.tar.xz and signature at
+http://alpha.gnu.org/gnu/grub/grub-2.02~rc1.tar.xz.sig
+
+Signed with the following fingerprint:
+ E53D 497F 3FA4 2AD8 C9B4  D1E8 35A9 3B74 E82E 4209
+
+It's also available as a signed tag grub-2.02-rc1 in official git
+repository.
+
+If you don't have xz support alternatively you may consider files
+http://alpha.gnu.org/gnu/grub/grub-2.02~rc1.tar.xz and signature at
+http://alpha.gnu.org/gnu/grub/grub-2.02~rc1.tar.xz.sig
+
+If you want a binary version for windows (i386-pc, i386-efi and x86_64-efi
+flavours) it=E2=80=99s available under
+http://alpha.gnu.org/gnu/grub/grub-2.02~rc1-for-windows.zip
+and signature at
+http://alpha.gnu.org/gnu/grub/grub-2.02~rc1-for-windows.zip.sig
 -----BEGIN PGP SIGNATURE-----
 
-iQEzBAEBCAAdFiEEXHmveYAHrRp+prOviUUh18yA9HYFAliU2koACgkQiUUh18yA
-9HZmvggAktBhTo3tarEJSuvYlbFy01hVPiBdHgBtjAN+c5fOSgHrwTLii2zXBXuX
-UYVNH4LPKsS85XxhwlEeJpE8CWgVdzU3WTTwiQ1Loo9n6gfExd7tDzjNlFluO323
-eLTAj2PVqdt46C+tm8ESYNVlRgbirk9UEz7mGJe6n9PG1myEe6j4rIof1mq2Oquk
-wPdksX4OX/VoINgEd8M5b9NPspnBTK26c1i5m/WKIyCu46pxB6GY13v9bzQOWQxJ
-Dlq0Aymv4+pug81c35ttalfRpezfZc5m+5nMI+i8jl73F0P92Q/ZKdjxh1tYAzXX
-U0ETkkm+QvzGVxxijwyvsvCnWcJ1dQ==
-=wVV3
+iF4EAREKAAYFAliVfbcACgkQNak7dOguQgmMpwEAoo6L3fjcMjYpKUDFqu/SbZ20
+2bgLWdNkkFbKDUZoX50A/RpXc2VKQBkCtOQmQ/Q5nVMW4y5WoCy3AbkSb59JjEDP
+=3D1Tny
 -----END PGP SIGNATURE-----
 
---Sig_/ILmmIM7Z8zDIqVkobf_i9ie--
+--001a113dd902dfc7220547af2cca
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><div>-----BEGIN PGP SIGNED MESSAGE-----</div><div>Hash: SH=
+A512</div><div><br></div><div>Hello, everyone. GRUB maintainers team is pro=
+ud to announce 2.02~rc1 that we have just released. We=E2=80=99re not aware=
+ of any of the release-critical bugs but we=E2=80=99re sure that there are =
+some so we need your help finding them.</div><div><br></div><div>We would l=
+ike to thank to all the people who have contributed to the project.</div><d=
+iv><br></div><div>The tarball is available at <a href=3D"http://alpha.gnu.o=
+rg/gnu/grub/grub-2.02~rc1.tar.xz">http://alpha.gnu.org/gnu/grub/grub-2.02~r=
+c1.tar.xz</a> and signature at <a href=3D"http://alpha.gnu.org/gnu/grub/gru=
+b-2.02~rc1.tar.xz.sig">http://alpha.gnu.org/gnu/grub/grub-2.02~rc1.tar.xz.s=
+ig</a></div><div><br></div><div>Signed with the following fingerprint:</div=
+><div>=C2=A0E53D 497F 3FA4 2AD8 C9B4 =C2=A0D1E8 35A9 3B74 E82E 4209</div><d=
+iv><br></div><div>It&#39;s also available as a signed tag grub-2.02-rc1 in =
+official git repository.</div><div><br></div><div>If you don&#39;t have xz =
+support alternatively you may consider files</div><div><a href=3D"http://al=
+pha.gnu.org/gnu/grub/grub-2.02~rc1.tar.xz">http://alpha.gnu.org/gnu/grub/gr=
+ub-2.02~rc1.tar.xz</a> and signature at <a href=3D"http://alpha.gnu.org/gnu=
+/grub/grub-2.02~rc1.tar.xz.sig">http://alpha.gnu.org/gnu/grub/grub-2.02~rc1=
+.tar.xz.sig</a></div><div><br></div><div>If you want a binary version for w=
+indows (i386-pc, i386-efi and x86_64-efi flavours) it=E2=80=99s available u=
+nder <a href=3D"http://alpha.gnu.org/gnu/grub/grub-2.02~rc1-for-windows.zip=
+">http://alpha.gnu.org/gnu/grub/grub-2.02~rc1-for-windows.zip</a></div><div=
+>and signature at</div><div><a href=3D"http://alpha.gnu.org/gnu/grub/grub-2=
+.02~rc1-for-windows.zip.sig">http://alpha.gnu.org/gnu/grub/grub-2.02~rc1-fo=
+r-windows.zip.sig</a></div><div>-----BEGIN PGP SIGNATURE-----</div><div><br=
+></div><div>iF4EAREKAAYFAliVfbcACgkQNak7dOguQgmMpwEAoo6L3fjcMjYpKUDFqu/SbZ2=
+0</div><div>2bgLWdNkkFbKDUZoX50A/RpXc2VKQBkCtOQmQ/Q5nVMW4y5WoCy3AbkSb59JjED=
+P</div><div>=3D1Tny</div><div>-----END PGP SIGNATURE-----</div></div>
+
+--001a113dd902dfc7220547af2cca--
 
