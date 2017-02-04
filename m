@@ -1,50 +1,61 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1cZuaA-0004HS-BG
-	for mharc-grub-devel@gnu.org; Sat, 04 Feb 2017 02:16:26 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:46255)
+	id 1ca3lD-0005Pa-9N
+	for mharc-grub-devel@gnu.org; Sat, 04 Feb 2017 12:04:27 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:36122)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1cZua7-0004H5-OX
-	for grub-devel@gnu.org; Sat, 04 Feb 2017 02:16:24 -0500
+	(envelope-from <scootergrisen@gmail.com>) id 1ca3lB-0005OU-Gw
+	for grub-devel@gnu.org; Sat, 04 Feb 2017 12:04:26 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1cZua6-00085r-AZ
-	for grub-devel@gnu.org; Sat, 04 Feb 2017 02:16:23 -0500
-Received: from mail-vk0-x22b.google.com ([2607:f8b0:400c:c05::22b]:34702)
+	(envelope-from <scootergrisen@gmail.com>) id 1ca3l8-0000kx-7N
+	for grub-devel@gnu.org; Sat, 04 Feb 2017 12:04:25 -0500
+Received: from mail-lf0-x243.google.com ([2a00:1450:4010:c07::243]:35251)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <phcoder@gmail.com>) id 1cZua6-00085P-4u
-	for grub-devel@gnu.org; Sat, 04 Feb 2017 02:16:22 -0500
-Received: by mail-vk0-x22b.google.com with SMTP id r136so27356706vke.1
-	for <grub-devel@gnu.org>; Fri, 03 Feb 2017 23:16:22 -0800 (PST)
+	(Exim 4.71) (envelope-from <scootergrisen@gmail.com>)
+	id 1ca3l7-0000jm-VR
+	for grub-devel@gnu.org; Sat, 04 Feb 2017 12:04:22 -0500
+Received: by mail-lf0-x243.google.com with SMTP id v186so612061lfa.2
+	for <grub-devel@gnu.org>; Sat, 04 Feb 2017 09:04:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
-	h=mime-version:from:date:message-id:subject:to;
-	bh=rCVyUOBVA7yqRV/LTDgHkKdzhOgcOrDvk5aQeSuBwn8=;
-	b=jHiAEQo8bkyqqL/xKe1VrNb2bhuuSqi69CSjbB1DA89wqkwm4cVNRu5Sfh8ePnAHR/
-	GbPTE77+TxYNMsZFcaznSPpkInu/tw4gEuInMk7tvlM/34fBwxZzLbFICVVkfuF217Nb
-	bHJgZj6t5wCgL35G+Bx0/vISVVau3maP+uIO05Ioke6xi+/kNh5U6O4wJoj2tdFXoz+E
-	LyEOJvn5luzS+lLYc7RlH0FpoJ7M98YjxsuiLxTfJk0VIjsty4wbX8nJkwqS8HKsPVrT
-	f6yvOvXtTmBnrQgsrNlzcVm+kTONbamL8CWXQV0B6e1PiRcxaYhlwVnlwirmpwGsOUpN
-	8JrA==
+	h=to:from:subject:message-id:date:user-agent:mime-version
+	:content-transfer-encoding;
+	bh=OO5UymJxVt1bNm1oZG1rGbeysMJeUqJZmvjgnrqI+QQ=;
+	b=clyCt+4kKCGgK311/EXHwbSBKH/M3YChyevtDMYWL3ueixgSa2zo9fPF1YznqLnMha
+	p94MIYmodXzlqI+TJU5U2vKe7DU4LAXpVDIqcUR5wHtCnlgKxZXzR+rulF92OVuOlQ2/
+	INnEeCVPqVX9l71iYCWXdqSkhvogNIdnN9502JUl2zltjDqjyWEZV1vnU0Da3jNc+nK5
+	ficu6BIAeIBN7zhr/SrnsYsBZOZB//e3aeT+Kgy0vgnRTBEMETqB4KouzsESeZ7n452D
+	PTIBnabqp/8lnQTtyrkJlcAV2QFZY/ZXB1+OaMVgzdW+GfCRUEx4T2KnRlBwXCZ0AAnJ
+	/l4A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20161025;
-	h=x-gm-message-state:mime-version:from:date:message-id:subject:to;
-	bh=rCVyUOBVA7yqRV/LTDgHkKdzhOgcOrDvk5aQeSuBwn8=;
-	b=QHdI4rpic8QL7DBZZJzPjWVBkw0FF0N0zKU8lm92aYHCgCkSSQ0VQnEskdgkLGwC91
-	JbgPWdV42XdIoWxCiruIUPDeKRKlXSDhhTQ6hRCDUNul0lvD9JIUsS+A/5ic7pzGJRFZ
-	B+VrvFLqVJqOoB/rQyKuOTp5ZFMJFFtZe/A+u0KojyS+Rp4iOvwXoOHNfCNs0+mGW4W3
-	NLRZslsGjXmvK7xhP+4qsF59XzB0pIv+LvhSCghLv070wcr1tlDqv7mYlsS0WP+LMe2K
-	5026cVJ5gEc4yjNGX/XJGCb/duEccj+FzfZaH8kSNz/BDi4RA+ZPiG4CCOFBoy9xdHt3
-	6JZw==
-X-Gm-Message-State: AMke39mzpMXfmA4g/iTsMdWRXigJGk5WlMekQHRdM/+CyBizMVJDPruOd+r19pGZog3dDafxS5VK1XCTy+hzDA==
-X-Received: by 10.31.2.2 with SMTP id 2mr319309vkc.33.1486192581263; Fri, 03
-	Feb 2017 23:16:21 -0800 (PST)
+	h=x-gm-message-state:to:from:subject:message-id:date:user-agent
+	:mime-version:content-transfer-encoding;
+	bh=OO5UymJxVt1bNm1oZG1rGbeysMJeUqJZmvjgnrqI+QQ=;
+	b=DFvhY3CyEyCnG+PNZLffjiTrV2P28s3bXGEv04MfRRT17r6eFck5Bv+uU7OfOtDSaJ
+	K5L5lIu6REKMi7sLQm+zn+OZML0etdLy11aDnNm3o604bG+z/3ioWmTV4z6NF9itJw5+
+	P081iPlzr8HyvaNblLFFvzRbkSTNKpSFVtNcgoXnBckHVzPzBAXXIFeGpgRSEr4uAmnU
+	n52PbfDUwsFMkOZKB2JhZSpzsgVQDQJxF4gekcUJgjB6d1boa0nFuPzjN5b+GvbMTVBM
+	lQz99sOdI+RXiHw4AmD6zDGPkK0YxnxjIalb41NRYNX+38Fvoeb/eY7gihkCgkAFw6ID
+	KeEA==
+X-Gm-Message-State: AIkVDXKK3o+61b0DYDoeB+/lSyFuUX1+82t2VK2ms3gJI3Dy1GN7ttutir/OO98RnjyD6Q==
+X-Received: by 10.25.203.6 with SMTP id b6mr808009lfg.145.1486227860156;
+	Sat, 04 Feb 2017 09:04:20 -0800 (PST)
+Received: from [10.0.0.3] (0x4dd584bb.adsl.cybercity.dk. [77.213.132.187])
+	by smtp.gmail.com with ESMTPSA id
+	t126sm8854697lff.31.2017.02.04.09.04.19 for <grub-devel@gnu.org>
+	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Sat, 04 Feb 2017 09:04:19 -0800 (PST)
+To: grub-devel@gnu.org
+From: scootergrisen <scootergrisen@gmail.com>
+Subject: Booting a system in a specific language
+Message-ID: <9d85e7be-6172-a3af-7646-bd3dd83256bd@gmail.com>
+Date: Sat, 4 Feb 2017 18:04:21 +0100
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:45.0) Gecko/20100101
+	Icedove/45.6.0
 MIME-Version: 1.0
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Sat, 04 Feb 2017 07:16:10 +0000
-Message-ID: <CAEaD8JOzG2uNRO3sBfPz1D9wrZ7oMBJwNwnuidX8A-qm7BTY2A@mail.gmail.com>
-Subject: GRUB 2.02~rc1 release candidate
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary=001a113dd902dfc7220547af2cca
+Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2607:f8b0:400c:c05::22b
+X-Received-From: 2a00:1450:4010:c07::243
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -56,82 +67,18 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 04 Feb 2017 07:16:24 -0000
+X-List-Received-Date: Sat, 04 Feb 2017 17:04:26 -0000
 
---001a113dd902dfc7220547af2cca
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+I test out different Linux distributions and some distributions offer to 
+select language during boot and some does not.
 
------BEGIN PGP SIGNED MESSAGE-----
-Hash: SHA512
+It helps when i can select language and keyboard layout etc. during boot 
+so i dont have to change the language etc. from inside GNOME or what ever.
 
-Hello, everyone. GRUB maintainers team is proud to announce 2.02~rc1 that
-we have just released. We=E2=80=99re not aware of any of the release-critic=
-al bugs
-but we=E2=80=99re sure that there are some so we need your help finding the=
-m.
+But does GRUB have anything to do about booting a system in a specific 
+language or does each distribution modify GRUB to be able to change 
+language.
 
-We would like to thank to all the people who have contributed to the
-project.
-
-The tarball is available at
-http://alpha.gnu.org/gnu/grub/grub-2.02~rc1.tar.xz and signature at
-http://alpha.gnu.org/gnu/grub/grub-2.02~rc1.tar.xz.sig
-
-Signed with the following fingerprint:
- E53D 497F 3FA4 2AD8 C9B4  D1E8 35A9 3B74 E82E 4209
-
-It's also available as a signed tag grub-2.02-rc1 in official git
-repository.
-
-If you don't have xz support alternatively you may consider files
-http://alpha.gnu.org/gnu/grub/grub-2.02~rc1.tar.xz and signature at
-http://alpha.gnu.org/gnu/grub/grub-2.02~rc1.tar.xz.sig
-
-If you want a binary version for windows (i386-pc, i386-efi and x86_64-efi
-flavours) it=E2=80=99s available under
-http://alpha.gnu.org/gnu/grub/grub-2.02~rc1-for-windows.zip
-and signature at
-http://alpha.gnu.org/gnu/grub/grub-2.02~rc1-for-windows.zip.sig
------BEGIN PGP SIGNATURE-----
-
-iF4EAREKAAYFAliVfbcACgkQNak7dOguQgmMpwEAoo6L3fjcMjYpKUDFqu/SbZ20
-2bgLWdNkkFbKDUZoX50A/RpXc2VKQBkCtOQmQ/Q5nVMW4y5WoCy3AbkSb59JjEDP
-=3D1Tny
------END PGP SIGNATURE-----
-
---001a113dd902dfc7220547af2cca
-Content-Type: text/html; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"ltr"><div>-----BEGIN PGP SIGNED MESSAGE-----</div><div>Hash: SH=
-A512</div><div><br></div><div>Hello, everyone. GRUB maintainers team is pro=
-ud to announce 2.02~rc1 that we have just released. We=E2=80=99re not aware=
- of any of the release-critical bugs but we=E2=80=99re sure that there are =
-some so we need your help finding them.</div><div><br></div><div>We would l=
-ike to thank to all the people who have contributed to the project.</div><d=
-iv><br></div><div>The tarball is available at <a href=3D"http://alpha.gnu.o=
-rg/gnu/grub/grub-2.02~rc1.tar.xz">http://alpha.gnu.org/gnu/grub/grub-2.02~r=
-c1.tar.xz</a> and signature at <a href=3D"http://alpha.gnu.org/gnu/grub/gru=
-b-2.02~rc1.tar.xz.sig">http://alpha.gnu.org/gnu/grub/grub-2.02~rc1.tar.xz.s=
-ig</a></div><div><br></div><div>Signed with the following fingerprint:</div=
-><div>=C2=A0E53D 497F 3FA4 2AD8 C9B4 =C2=A0D1E8 35A9 3B74 E82E 4209</div><d=
-iv><br></div><div>It&#39;s also available as a signed tag grub-2.02-rc1 in =
-official git repository.</div><div><br></div><div>If you don&#39;t have xz =
-support alternatively you may consider files</div><div><a href=3D"http://al=
-pha.gnu.org/gnu/grub/grub-2.02~rc1.tar.xz">http://alpha.gnu.org/gnu/grub/gr=
-ub-2.02~rc1.tar.xz</a> and signature at <a href=3D"http://alpha.gnu.org/gnu=
-/grub/grub-2.02~rc1.tar.xz.sig">http://alpha.gnu.org/gnu/grub/grub-2.02~rc1=
-.tar.xz.sig</a></div><div><br></div><div>If you want a binary version for w=
-indows (i386-pc, i386-efi and x86_64-efi flavours) it=E2=80=99s available u=
-nder <a href=3D"http://alpha.gnu.org/gnu/grub/grub-2.02~rc1-for-windows.zip=
-">http://alpha.gnu.org/gnu/grub/grub-2.02~rc1-for-windows.zip</a></div><div=
->and signature at</div><div><a href=3D"http://alpha.gnu.org/gnu/grub/grub-2=
-.02~rc1-for-windows.zip.sig">http://alpha.gnu.org/gnu/grub/grub-2.02~rc1-fo=
-r-windows.zip.sig</a></div><div>-----BEGIN PGP SIGNATURE-----</div><div><br=
-></div><div>iF4EAREKAAYFAliVfbcACgkQNak7dOguQgmMpwEAoo6L3fjcMjYpKUDFqu/SbZ2=
-0</div><div>2bgLWdNkkFbKDUZoX50A/RpXc2VKQBkCtOQmQ/Q5nVMW4y5WoCy3AbkSb59JjED=
-P</div><div>=3D1Tny</div><div>-----END PGP SIGNATURE-----</div></div>
-
---001a113dd902dfc7220547af2cca--
+Some distributions seem to be able to change the language of the GRUB 
+boot menu and some does not.
 
