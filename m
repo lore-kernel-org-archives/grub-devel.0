@@ -1,42 +1,42 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1caMr8-00079U-KN
-	for mharc-grub-devel@gnu.org; Sun, 05 Feb 2017 08:27:50 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:60576)
+	id 1caMrq-0007PN-9G
+	for mharc-grub-devel@gnu.org; Sun, 05 Feb 2017 08:28:34 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:60710)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1caMr5-00078y-Mh
-	for grub-devel@gnu.org; Sun, 05 Feb 2017 08:27:48 -0500
+	(envelope-from <phcoder@gmail.com>) id 1caMro-0007PE-LI
+	for grub-devel@gnu.org; Sun, 05 Feb 2017 08:28:33 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1caMr4-0007j7-PT
-	for grub-devel@gnu.org; Sun, 05 Feb 2017 08:27:47 -0500
-Received: from mail-ua0-x22e.google.com ([2607:f8b0:400c:c08::22e]:35485)
+	(envelope-from <phcoder@gmail.com>) id 1caMrn-0007y2-NC
+	for grub-devel@gnu.org; Sun, 05 Feb 2017 08:28:32 -0500
+Received: from mail-vk0-x235.google.com ([2607:f8b0:400c:c05::235]:36222)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <phcoder@gmail.com>) id 1caMr4-0007j2-KV
-	for grub-devel@gnu.org; Sun, 05 Feb 2017 08:27:46 -0500
-Received: by mail-ua0-x22e.google.com with SMTP id y9so44512081uae.2
-	for <grub-devel@gnu.org>; Sun, 05 Feb 2017 05:27:46 -0800 (PST)
+	(Exim 4.71) (envelope-from <phcoder@gmail.com>) id 1caMrn-0007xo-I1
+	for grub-devel@gnu.org; Sun, 05 Feb 2017 08:28:31 -0500
+Received: by mail-vk0-x235.google.com with SMTP id t8so41081231vke.3
+	for <grub-devel@gnu.org>; Sun, 05 Feb 2017 05:28:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
 	h=mime-version:references:in-reply-to:from:date:message-id:subject:to; 
-	bh=/Ruy1lKlUBe0u+H9ojvvjSy8B/tqgzwqncOTWAo7Gf8=;
-	b=uR0vw0u8CuOnQ7iwyQzje6eOfQ0SvyBhWwWJbvGL2iFA90v5haqdeCpCfOlEx5K6wf
-	UoGfW9DHL4mUy/xL5AGhGEU+Ru/Io7CWBvJccr/oKND4omgPvT35tnZSUfBEDQiFvUZA
-	uEq1JtXL5AitanPXIuXbBmpnSB3NVHQkJBTaUyWiAyjCo/i8OIAw4VhYzPw4dFqxhfbr
-	bPgOh2IRFqZKof4MQv3lDT+panyC9K9UCxFw6JxEQA7PS4NUzBXuf163GPxrRXXMyVLB
-	+Br6ePK2eMNmSENog9ULKzqRGvGVCoHs5373X6WVAQLcRUlOCaRUepjNbrk4iQAsA4ki
-	swsQ==
+	bh=kEGX/bZuI1V/HsRnYBTpVxUA1gf0R/8rzFBysKEYNas=;
+	b=nwf1G8006nZPb4g4wpJvcBarBjcrxXGuRJ2cX53M6+dQBxWKCzoJ5nM4u4niR0MPAh
+	y6KDNfG4/tHxMDzfVsCi/+9BEna555i+VJRGiMFAyY5OUjudrEe5b/fD9MHcJxzHtXWF
+	5YQ89jcT4kNBxLgM8LNEScnWzjZmCJHdYKJ54sENjMprNnzuWPglnouMt5QUrjxb2z6B
+	chSmsYMKJKZChYZ3/BOfTNNNZa8tpXe6Jfv+bPE3uvuqSKgGQmUQdOjW5WfgSGh67rIY
+	b0L86vw65qT4SMdSgLz7D/MmODLMd3osGtClTbsT965OET6Nr+E96ct03znFNlodtyPO
+	d1/Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20161025;
 	h=x-gm-message-state:mime-version:references:in-reply-to:from:date
 	:message-id:subject:to;
-	bh=/Ruy1lKlUBe0u+H9ojvvjSy8B/tqgzwqncOTWAo7Gf8=;
-	b=Y2Y9FvJoEnyVsYGWn853p7POVPYPpsYjFz7ctZrafCwAJnG+sFWiqNASSNppapwcdP
-	aZwQzv1dNm52Ux2+u4XPs9MxuiS0DfXChK4Jqr5igsm8vmzYuUREafYhYrvQvBIdNSDa
-	ua8dfwoL0aNvqYNG2ZYO3IzowPPeS8QSXwG/APBEeEvcQkRRcL/00WIFIbfMt7NDEkMW
-	UNGPiyS15TPjuaNfIAwGV4oJoW9BZCVrBGy9lzXYY6g8ss84N+RmAlKlfHH1AdatpYLn
-	6a1fiFJKjDYZw1Mvwja8+QPuY9T7wPx+DbL4UGhJOtd2qc9jZ2omhdV7A4k513d9ZRwS
-	s+VQ==
-X-Gm-Message-State: AIkVDXL2rt9+VbDAlwGqXBE0OavGIDPSBhpJKYtPnYwHUKI6OF7qs0M9541lAPcSi8XEMZDNcIoo9eAvKMEwaQ==
-X-Received: by 10.176.81.234 with SMTP id h39mr2949621uaa.83.1486301265551;
-	Sun, 05 Feb 2017 05:27:45 -0800 (PST)
+	bh=kEGX/bZuI1V/HsRnYBTpVxUA1gf0R/8rzFBysKEYNas=;
+	b=QUmKlX5ZCh2lX/fsTfHKqjmWiHlTjMW3nU9Hi1uIimd2xeQ9JFSwlZwPQUO0ZbTxrL
+	XSBsiIqcmlQuo5Kfc36I6zunYxqjPChEtwDDROH+/61iLQSazIs2VgemgznwHtW9HpCh
+	mjZv2UP7ODj4vOzUjeh+Kng3KYsJnlPPdVfkwZuLtY8Tq+BXQxsRn9y21KYuiy9EKiFf
+	Lbit5UrlsJQ09t6nz6cZkU6+ywSdYgUQKgGCu6lROdD8Ts/IRIEu1xaTYO+7jvZgQofn
+	3bAeN7kz5bTgJca4ZDob6D0oWc1L7fbRXUAxgqGvAiqNJ/XqGpNM+ETZt1z2ay+RKYey
+	h3jw==
+X-Gm-Message-State: AMke39mpXYYtGFTgda1LJxmvZCqW1uZgSu/GcTO4uCcTzNqwwqlDkrNpvjlQMekeH2il0IFiu6jRwIOGVnMrOw==
+X-Received: by 10.31.228.71 with SMTP id b68mr2752641vkh.141.1486301310864;
+	Sun, 05 Feb 2017 05:28:30 -0800 (PST)
 MIME-Version: 1.0
 References: <20170124003828.24762-1-mjg59@coreos.com>
 	<CAEaD8JOvBOos-tQWjF8XBuQnyA2O3rXdRfdT2QDYdwR4L+H-rw@mail.gmail.com>
@@ -45,15 +45,16 @@ References: <20170124003828.24762-1-mjg59@coreos.com>
 	<CAPeXnHtj-TLsnqPO95pLWo3UrQ1+S6ZGpa+tdzjtD7Rj-e-hhA@mail.gmail.com>
 	<CAEaD8JPfk_QUVXbcFg1yN2-_Bdr0niyKW92xzn1BC7xSZ1gP+A@mail.gmail.com>
 	<20170204212359.GA11656@srcf.ucam.org>
-In-Reply-To: <20170204212359.GA11656@srcf.ucam.org>
+	<CAEaD8JNkw386SMmADrC_EHj9GvmydW_ahDVgmo24yKQ+c0+x_g@mail.gmail.com>
+In-Reply-To: <CAEaD8JNkw386SMmADrC_EHj9GvmydW_ahDVgmo24yKQ+c0+x_g@mail.gmail.com>
 From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Sun, 05 Feb 2017 13:27:34 +0000
-Message-ID: <CAEaD8JNkw386SMmADrC_EHj9GvmydW_ahDVgmo24yKQ+c0+x_g@mail.gmail.com>
+Date: Sun, 05 Feb 2017 13:28:20 +0000
+Message-ID: <CAEaD8JO+U4-jmZ4p6iK9zcsEpNht5Hi69WzYuM4yEEKdkNwFjQ@mail.gmail.com>
 Subject: Re: Support for TPM measurements on UEFI systems
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary=94eb2c19204cf666730547c87aec
+Content-Type: multipart/alternative; boundary=94eb2c0949dea9d4310547c87d2d
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2607:f8b0:400c:c08::22e
+X-Received-From: 2607:f8b0:400c:c05::235
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -65,18 +66,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 05 Feb 2017 13:27:48 -0000
+X-List-Received-Date: Sun, 05 Feb 2017 13:28:33 -0000
 
---94eb2c19204cf666730547c87aec
+--94eb2c0949dea9d4310547c87d2d
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-Rebased and uploaded to branch phcoder/verifiers.
+See verify.h for the interface. Obviously if you need changes in the API,
+please say.
 
-Le Sat, Feb 4, 2017 =C3=A0 10:24 PM, Matthew Garrett <mjg59@srcf.ucam.org> =
-a
-=C3=A9crit :
+Le Sun, Feb 5, 2017 =C3=A0 2:27 PM, Vladimir 'phcoder' Serbinenko <
+phcoder@gmail.com> a =C3=A9crit :
 
+> Rebased and uploaded to branch phcoder/verifiers.
+>
+> Le Sat, Feb 4, 2017 =C3=A0 10:24 PM, Matthew Garrett <mjg59@srcf.ucam.org=
+> a
+> =C3=A9crit :
+>
 > On Fri, Jan 27, 2017 at 09:08:33PM +0000, Vladimir 'phcoder' Serbinenko
 > wrote:
 >
@@ -96,18 +103,27 @@ n
 > Grub-devel@gnu.org
 > https://lists.gnu.org/mailman/listinfo/grub-devel
 >
+>
 
---94eb2c19204cf666730547c87aec
+--94eb2c0949dea9d4310547c87d2d
 Content-Type: text/html; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-<div dir=3D"ltr">Rebased and uploaded to branch=C2=A0phcoder/verifiers.</di=
-v><br><div class=3D"gmail_quote"><div dir=3D"ltr">Le=C2=A0Sat, Feb 4, 2017 =
-=C3=A0=C2=A010:24 PM, Matthew Garrett &lt;<a href=3D"mailto:mjg59@srcf.ucam=
-.org">mjg59@srcf.ucam.org</a>&gt; a =C3=A9crit=C2=A0:<br></div><blockquote =
-class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid=
-;padding-left:1ex">On Fri, Jan 27, 2017 at 09:08:33PM +0000, Vladimir &#39;=
-phcoder&#39; Serbinenko wrote:<br class=3D"gmail_msg">
+<div dir=3D"ltr">See verify.h for the interface. Obviously if you need chan=
+ges in the API, please say.</div><br><div class=3D"gmail_quote"><div dir=3D=
+"ltr">Le=C2=A0Sun, Feb 5, 2017 =C3=A0=C2=A02:27 PM, Vladimir &#39;phcoder&#=
+39; Serbinenko &lt;<a href=3D"mailto:phcoder@gmail.com">phcoder@gmail.com</=
+a>&gt; a =C3=A9crit=C2=A0:<br></div><blockquote class=3D"gmail_quote" style=
+=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex"><div dir=
+=3D"ltr" class=3D"gmail_msg">Rebased and uploaded to branch=C2=A0phcoder/ve=
+rifiers.</div><br class=3D"gmail_msg"><div class=3D"gmail_quote gmail_msg">=
+<div dir=3D"ltr" class=3D"gmail_msg">Le=C2=A0Sat, Feb 4, 2017 =C3=A0=C2=A01=
+0:24 PM, Matthew Garrett &lt;<a href=3D"mailto:mjg59@srcf.ucam.org" class=
+=3D"gmail_msg" target=3D"_blank">mjg59@srcf.ucam.org</a>&gt; a =C3=A9crit=
+=C2=A0:<br class=3D"gmail_msg"></div><blockquote class=3D"gmail_quote gmail=
+_msg" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1e=
+x">On Fri, Jan 27, 2017 at 09:08:33PM +0000, Vladimir &#39;phcoder&#39; Ser=
+binenko wrote:<br class=3D"gmail_msg">
 <br class=3D"gmail_msg">
 &gt; I must have accidentally deleted it on the server. I&#39;ll reupload i=
 t when<br class=3D"gmail_msg">
@@ -129,7 +145,7 @@ Grub-devel mailing list<br class=3D"gmail_msg">
 <a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
 rrer" class=3D"gmail_msg" target=3D"_blank">https://lists.gnu.org/mailman/l=
 istinfo/grub-devel</a><br class=3D"gmail_msg">
-</blockquote></div>
+</blockquote></div></blockquote></div>
 
---94eb2c19204cf666730547c87aec--
+--94eb2c0949dea9d4310547c87d2d--
 
