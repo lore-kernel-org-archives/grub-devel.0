@@ -1,63 +1,59 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1cauL1-0006gZ-N2
-	for mharc-grub-devel@gnu.org; Mon, 06 Feb 2017 20:12:55 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:35466)
+	id 1cawpA-0007Et-4x
+	for mharc-grub-devel@gnu.org; Mon, 06 Feb 2017 22:52:12 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:33421)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1cauKy-0006eD-BX
-	for grub-devel@gnu.org; Mon, 06 Feb 2017 20:12:53 -0500
+	(envelope-from <robert@leblancnet.us>) id 1cawp8-0007En-3M
+	for grub-devel@gnu.org; Mon, 06 Feb 2017 22:52:11 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1cauKx-0001md-02
-	for grub-devel@gnu.org; Mon, 06 Feb 2017 20:12:52 -0500
-Received: from mail-ua0-x236.google.com ([2607:f8b0:400c:c08::236]:35769)
+	(envelope-from <robert@leblancnet.us>) id 1cawp7-00027g-3c
+	for grub-devel@gnu.org; Mon, 06 Feb 2017 22:52:10 -0500
+Received: from mail-ot0-x244.google.com ([2607:f8b0:4003:c0f::244]:34634)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <phcoder@gmail.com>) id 1cauKw-0001mO-Pb
-	for grub-devel@gnu.org; Mon, 06 Feb 2017 20:12:50 -0500
-Received: by mail-ua0-x236.google.com with SMTP id y9so74205891uae.2
-	for <grub-devel@gnu.org>; Mon, 06 Feb 2017 17:12:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
-	h=mime-version:references:in-reply-to:from:date:message-id:subject:to; 
-	bh=5Ohn0qWpXVprycl/d/4ady7fw3MCtBE2G9Dx4YIiSrg=;
-	b=p8UVwgajQte2I9FD0fxfobaJQ1gk27UTmhbEkbFaxtUcdswgzeLBRvjJoJc0hg/dk9
-	8XXZoOU/bH3ULQbzLHfWYqKatHkDpq85J1Nsi36HdMr++vnBKsyOQsrIYyOmP7t3ar+Y
-	N94fbY2+qT5LKrp1p59Or07HQLuqEVrNevMrSxgbA6WdgSYzKM6FccBftYSw3gmbNeiJ
-	/gTIp1c6+1qInbMBjGTHnPG9fXk7ihhtWHUBIm8Q4UvhO8n0wTq7eohhxeoG3ya8Au55
-	8VQkfNOFE+TfobjNJaL7POcYVbEhDi0hircUEM8BL0sS1xDGg4dyuH9np456Xuuq8ZrN
-	NvTA==
+	(Exim 4.71) (envelope-from <robert@leblancnet.us>)
+	id 1cawp6-000274-TX
+	for grub-devel@gnu.org; Mon, 06 Feb 2017 22:52:09 -0500
+Received: by mail-ot0-x244.google.com with SMTP id 73so12795226otj.1
+	for <grub-devel@gnu.org>; Mon, 06 Feb 2017 19:52:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=leblancnet-us.20150623.gappssmtp.com; s=20150623;
+	h=mime-version:in-reply-to:references:from:date:message-id:subject:to
+	:cc; bh=RuSXQsaFr+kJrgganM2G/hsg/58AoswxvcJsT419w50=;
+	b=TxgMnuoIY3odoStKolSCUahTBbtbANJvnY7QjxMAeE9bqNS+ep2x1P/OqjXQXSLF8V
+	vx/huqN3Y7wn32AtU5P2uG4mo/RCleBYmfblqNLE2GG3b7uJdxvBULQ/i8QLgSN9qKNJ
+	NzvYJ15Ygi9hb0iNqVXQmQrTGmJTt1WJLiEyrz/0icvSsesZOvXnHxhE6fdiaKH9wYYm
+	rTe8xufGyDh1YdjS+YHLmKF9A1B74AqE0nOVHASq7DPvXnmTGTwY5HI5gofgWP1NnhPK
+	L6UIbG8HrvUX/5rOCxx3Q/SllxKgZtorRGGUE95x/Fwy9yYW2SaVKIS52aSZfBOoCD4n
+	xUPw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20161025;
-	h=x-gm-message-state:mime-version:references:in-reply-to:from:date
-	:message-id:subject:to;
-	bh=5Ohn0qWpXVprycl/d/4ady7fw3MCtBE2G9Dx4YIiSrg=;
-	b=UET2++q1QXct+RMfqERyXhiOxDvYMa0JtwogNfU/16TacLPbBNoBc0rP6hK3kTNQ3a
-	0mTqZO4RWjwwtd7lyBJg39uCut3HO8VjT9HMB94Ixaf/WJry/gOIzZIhV4lUjcRftNRk
-	3hpR33OapcuFb8uyydkb2nWqpCwXoOoWoALuGfLKcwL8uAlqVNZKZ26cdhogNAkSDxFS
-	yl4e7cEo6Cnpc1CLNJGh2BkOhlRUhDheORoTXxqdkz0M6qfACKZzNloYECkAjjExVA4Q
-	zRL4Ssnutz6vwrc004CioUDraoU6y1E1j3I70VXWmwGz6xgtJOmo/wyP39SD0G0Fdm6C
-	reOA==
-X-Gm-Message-State: AIkVDXJu+23+n365NZgQxl1xfJg6IJS0+usYkTIAG3t2EBkQWuKKqnNstJzdN9Vl30s7J5J3atumlZa40rKTFQ==
-X-Received: by 10.176.67.193 with SMTP id l59mr6544625ual.0.1486429969840;
-	Mon, 06 Feb 2017 17:12:49 -0800 (PST)
+	h=x-gm-message-state:mime-version:in-reply-to:references:from:date
+	:message-id:subject:to:cc;
+	bh=RuSXQsaFr+kJrgganM2G/hsg/58AoswxvcJsT419w50=;
+	b=P9325PNW6BxOXcwILpjIv+/Nf9UgKfRiyzH8HRnm8dqtsQltj4jyz+l8I8IflTVyLq
+	8JHGdqFfal/8/xU6FY0vhCNqsYbEjzDA+j8exkVsOhHpmRACHICWE2J2SkiiXvMA6mWz
+	qDnGI8PJgYf6aqpv2yRI5cB/m2xE49QtvPvPiCjG776/fv8WqClnZkFiai/vCNRxrvHy
+	C/6lbs5eJdH2bhQ0GL5d3yXtpgHvZNPqJ3POQFIZMjF0F1yhQxaXXXME7uuczN4XlG22
+	LY4ZjvUkEz/oFKGVCDb4a1/7x6+cLj5FsSc3U4Upul8JXOlgMZCD4mPAgsIkAJSD/jtF
+	EPnw==
+X-Gm-Message-State: AIkVDXKFvSXEWJHdvWZ/dpFZ6A+e2WhOZ95gm/R3cALovXU39VpgEErBRCMF/tFhGwBm7+FueBn8US2xC2Uxbg==
+X-Received: by 10.157.56.27 with SMTP id i27mr7488732otc.160.1486439526287;
+	Mon, 06 Feb 2017 19:52:06 -0800 (PST)
 MIME-Version: 1.0
-References: <CAEaD8JOvBOos-tQWjF8XBuQnyA2O3rXdRfdT2QDYdwR4L+H-rw@mail.gmail.com>
-	<CAPeXnHt2Pa8u-e4FG+RnCAZvpyfsGjMMj9brpt=5qAGzwTff6w@mail.gmail.com>
-	<CAEaD8JO7mkz+oJU89iXcrtQiCM3i813C4J828U9o6d8AU7GQHg@mail.gmail.com>
-	<CAPeXnHtj-TLsnqPO95pLWo3UrQ1+S6ZGpa+tdzjtD7Rj-e-hhA@mail.gmail.com>
-	<CAEaD8JPfk_QUVXbcFg1yN2-_Bdr0niyKW92xzn1BC7xSZ1gP+A@mail.gmail.com>
-	<20170204212359.GA11656@srcf.ucam.org>
-	<CAEaD8JNkw386SMmADrC_EHj9GvmydW_ahDVgmo24yKQ+c0+x_g@mail.gmail.com>
-	<CAEaD8JO+U4-jmZ4p6iK9zcsEpNht5Hi69WzYuM4yEEKdkNwFjQ@mail.gmail.com>
-	<20170206164338.GA4484@srcf.ucam.org>
-	<CAEaD8JPpP2kqt9Ad7dnvi=23RJGFvOFv-Y3zVE3XqfJukcrpKg@mail.gmail.com>
-	<20170206221014.GB15789@srcf.ucam.org>
-In-Reply-To: <20170206221014.GB15789@srcf.ucam.org>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Tue, 07 Feb 2017 01:12:39 +0000
-Message-ID: <CAEaD8JM1WB4V7ezFp4UFKznuw+z3-SrHJLrh1j7i69-jz3W7UA@mail.gmail.com>
-Subject: Re: Support for TPM measurements on UEFI systems
+Received: by 10.182.128.199 with HTTP; Mon, 6 Feb 2017 19:52:05 -0800 (PST)
+X-Originating-IP: [2001:470:40ba:21:3ac4:8ae4:383f:9873]
+In-Reply-To: <20170125220246.23651-1-robert@leblancnet.us>
+References: <20170125220246.23651-1-robert@leblancnet.us>
+From: Robert LeBlanc <robert@leblancnet.us>
+Date: Mon, 6 Feb 2017 20:52:05 -0700
+Message-ID: <CAANLjFrOBgXNMk221apDmg16QGgzT1C=vdv0Ymmb+dOYzY41ng@mail.gmail.com>
+Subject: Re: [PATCH v3] disk/mdraid1x: Fix >2TB RAID detection with BIOS
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary=001a114bd27056009f0547e672cc
+Cc: Robert LeBlanc <robert@leblancnet.us>,
+	"Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+Content-Type: text/plain; charset=UTF-8
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2607:f8b0:400c:c08::236
+X-Received-From: 2607:f8b0:4003:c0f::244
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -69,148 +65,67 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 07 Feb 2017 01:12:53 -0000
+X-List-Received-Date: Tue, 07 Feb 2017 03:52:11 -0000
 
---001a114bd27056009f0547e672cc
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-
-Le Mon, Feb 6, 2017 =C3=A0 11:11 PM, Matthew Garrett <mjg59@srcf.ucam.org> =
-a
-=C3=A9crit :
-
-> On Mon, Feb 06, 2017 at 07:58:37PM +0000, Vladimir 'phcoder' Serbinenko
-> wrote:
-> > On Mon, 6 Feb 2017, 17:44 Matthew Garrett <mjg59@srcf.ucam.org> wrote:
-> >
-> > > On Sun, Feb 05, 2017 at 01:28:20PM +0000, Vladimir 'phcoder' Serbinen=
-ko
-> > > wrote:
-> > > > See verify.h for the interface. Obviously if you need changes in th=
-e
-> API,
-> > > > please say.
-> > >
-> > > I think that's a starting point, but it doesn't seem sufficient for
-> some
-> > > of the cases I care about. For instance, measuring boot state isn't
-> just
-> > > about the files that are read - we also need to measure the commands
-> > > that grub runs and the command line passed to the kernel, for instanc=
-e.
-> > >
-> > Those can be added as separate non-file verification hooks if they are
-> > needed.
+On Wed, Jan 25, 2017 at 3:02 PM, Robert LeBlanc <robert@leblancnet.us> wrote:
+> Changes in v3:
+>   - Fix to return if not out of range instead of breaking out of the
+>     loop.
 >
-> Ok. In that case I think this can probably work. I'll try porting it
-> over.
+> Changes in v2:
+>   - Only continue checking for other metadata versions if we get an out
+>     of range error and reset grub_errno if we continue.
 >
-I added string verification. Now it verifies kernel command line but can be
-extended to other stuff.
-
+> When a mdadm RAID array is on a drive larger than 2TB, the array is not
+> able to be detected and as such even if the array has a partition that
+> holds /boot under the 2TB limit, it is unable to boot the machine. This
+> is caused by metadata 1.0 being tested first which allocates the
+> superblock at the end of the device. When it tries to access the end of
+> the device it throws an error and the code returns without trying to
+> find the superblock at other locations (metadata 1.1 and 1.2). This
+> patch changes the error to not be fatal and allow for the checking for
+> the other metadata versions and allowing the machine to boot as long as
+> /boot is under the 2TB BIOS limit. This won't cause issues with 1.0
+> metadata because GRUB is able to read the partitions from the front of
+> the drive/partition without having to determine the data offset, since
+> the data for metadata 1.0 starts at sector 0.
 >
-> > > Ideally we'd also have more context available in order to make a bett=
-er
-> > > decision about which PCR to measure something into, but I can't think
-> of
-> > > a good way to do that simply by hooking open. That also seems to make
-> it
-> > > difficult to implement a handler that should only be verifying some
-> > > objects - for instance, a UEFI secure boot handler only wants to veri=
-fy
-> > > the kernel (or something that's chainloaded) and ignore everything
-> else.
-> > >
-> > This branch adds additional parameter to open that indicates what's the
-> > file will be used for (kernel, initrd, ...). In which cases doesn't it
-> > provide enough context?
+> Signed-off-by: Robert LeBlanc <robert@leblancnet.us>
+> ---
+>  grub-core/disk/mdraid1x_linux.c | 12 +++++++++++-
+>  1 file changed, 11 insertions(+), 1 deletion(-)
 >
-> Sorry, yes, I missed the previous commit. I think that's enough.
+> diff --git a/grub-core/disk/mdraid1x_linux.c b/grub-core/disk/mdraid1x_linux.c
+> index 7cc80d3df..f0aeb6829 100644
+> --- a/grub-core/disk/mdraid1x_linux.c
+> +++ b/grub-core/disk/mdraid1x_linux.c
+> @@ -148,7 +148,17 @@ grub_mdraid_detect (grub_disk_t disk,
 >
+>        if (grub_disk_read (disk, sector, 0, sizeof (struct grub_raid_super_1x),
+>                           &sb))
+> -       return NULL;
+> +       {
+> +         if (grub_errno == GRUB_ERR_OUT_OF_RANGE)
+> +           {
+> +             grub_errno = GRUB_ERR_NONE;
+> +             continue;
+> +           }
+> +          else
+> +           {
+> +             return NULL;
+> +           }
+> +       }
+>
+>        if (sb.magic != grub_cpu_to_le32_compile_time (SB_MAGIC)
+>           || grub_le_to_cpu64 (sb.super_offset) != sector)
 > --
-> Matthew Garrett | mjg59@srcf.ucam.org
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
+> 2.11.0
 >
 
---001a114bd27056009f0547e672cc
-Content-Type: text/html; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Vladimir,
 
-<div dir=3D"ltr"><br><br><div class=3D"gmail_quote"><div dir=3D"ltr">Le=C2=
-=A0Mon, Feb 6, 2017 =C3=A0=C2=A011:11 PM, Matthew Garrett &lt;<a href=3D"ma=
-ilto:mjg59@srcf.ucam.org">mjg59@srcf.ucam.org</a>&gt; a =C3=A9crit=C2=A0:<b=
-r></div><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border=
--left:1px #ccc solid;padding-left:1ex">On Mon, Feb 06, 2017 at 07:58:37PM +=
-0000, Vladimir &#39;phcoder&#39; Serbinenko wrote:<br class=3D"gmail_msg">
-&gt; On Mon, 6 Feb 2017, 17:44 Matthew Garrett &lt;<a href=3D"mailto:mjg59@=
-srcf.ucam.org" class=3D"gmail_msg" target=3D"_blank">mjg59@srcf.ucam.org</a=
->&gt; wrote:<br class=3D"gmail_msg">
-&gt;<br class=3D"gmail_msg">
-&gt; &gt; On Sun, Feb 05, 2017 at 01:28:20PM +0000, Vladimir &#39;phcoder&#=
-39; Serbinenko<br class=3D"gmail_msg">
-&gt; &gt; wrote:<br class=3D"gmail_msg">
-&gt; &gt; &gt; See verify.h for the interface. Obviously if you need change=
-s in the API,<br class=3D"gmail_msg">
-&gt; &gt; &gt; please say.<br class=3D"gmail_msg">
-&gt; &gt;<br class=3D"gmail_msg">
-&gt; &gt; I think that&#39;s a starting point, but it doesn&#39;t seem suff=
-icient for some<br class=3D"gmail_msg">
-&gt; &gt; of the cases I care about. For instance, measuring boot state isn=
-&#39;t just<br class=3D"gmail_msg">
-&gt; &gt; about the files that are read - we also need to measure the comma=
-nds<br class=3D"gmail_msg">
-&gt; &gt; that grub runs and the command line passed to the kernel, for ins=
-tance.<br class=3D"gmail_msg">
-&gt; &gt;<br class=3D"gmail_msg">
-&gt; Those can be added as separate non-file verification hooks if they are=
-<br class=3D"gmail_msg">
-&gt; needed.<br class=3D"gmail_msg">
-<br class=3D"gmail_msg">
-Ok. In that case I think this can probably work. I&#39;ll try porting it<br=
- class=3D"gmail_msg">
-over.<br class=3D"gmail_msg"></blockquote><div>I added string verification.=
- Now it verifies kernel command line but can be extended to other stuff.=C2=
-=A0</div><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;borde=
-r-left:1px #ccc solid;padding-left:1ex">
-<br class=3D"gmail_msg">
-&gt; &gt; Ideally we&#39;d also have more context available in order to mak=
-e a better<br class=3D"gmail_msg">
-&gt; &gt; decision about which PCR to measure something into, but I can&#39=
-;t think of<br class=3D"gmail_msg">
-&gt; &gt; a good way to do that simply by hooking open. That also seems to =
-make it<br class=3D"gmail_msg">
-&gt; &gt; difficult to implement a handler that should only be verifying so=
-me<br class=3D"gmail_msg">
-&gt; &gt; objects - for instance, a UEFI secure boot handler only wants to =
-verify<br class=3D"gmail_msg">
-&gt; &gt; the kernel (or something that&#39;s chainloaded) and ignore every=
-thing else.<br class=3D"gmail_msg">
-&gt; &gt;<br class=3D"gmail_msg">
-&gt; This branch adds additional parameter to open that indicates what&#39;=
-s the<br class=3D"gmail_msg">
-&gt; file will be used for (kernel, initrd, ...). In which cases doesn&#39;=
-t it<br class=3D"gmail_msg">
-&gt; provide enough context?<br class=3D"gmail_msg">
-<br class=3D"gmail_msg">
-Sorry, yes, I missed the previous commit. I think that&#39;s enough.<br cla=
-ss=3D"gmail_msg">
-<br class=3D"gmail_msg">
---<br class=3D"gmail_msg">
-Matthew Garrett | <a href=3D"mailto:mjg59@srcf.ucam.org" class=3D"gmail_msg=
-" target=3D"_blank">mjg59@srcf.ucam.org</a><br class=3D"gmail_msg">
-<br class=3D"gmail_msg">
-_______________________________________________<br class=3D"gmail_msg">
-Grub-devel mailing list<br class=3D"gmail_msg">
-<a href=3D"mailto:Grub-devel@gnu.org" class=3D"gmail_msg" target=3D"_blank"=
->Grub-devel@gnu.org</a><br class=3D"gmail_msg">
-<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
-rrer" class=3D"gmail_msg" target=3D"_blank">https://lists.gnu.org/mailman/l=
-istinfo/grub-devel</a><br class=3D"gmail_msg">
-</blockquote></div></div>
-
---001a114bd27056009f0547e672cc--
+Does this patch resolve your concerns?
+----------------
+Robert LeBlanc
+PGP Fingerprint 79A2 9CA4 6CC4 45DD A904  C70E E654 3BB2 FA62 B9F1
 
