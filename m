@@ -1,54 +1,62 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1cb4Sm-0002Xk-4a
-	for mharc-grub-devel@gnu.org; Tue, 07 Feb 2017 07:01:36 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:59948)
+	id 1cb63R-0003iX-It
+	for mharc-grub-devel@gnu.org; Tue, 07 Feb 2017 08:43:33 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:56618)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1cb4Sf-0002XC-Ei
-	for grub-devel@gnu.org; Tue, 07 Feb 2017 07:01:34 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1cb63M-0003iI-D9
+	for grub-devel@gnu.org; Tue, 07 Feb 2017 08:43:32 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1cb4Se-0006S4-6n
-	for grub-devel@gnu.org; Tue, 07 Feb 2017 07:01:29 -0500
-Received: from mail-vk0-x22b.google.com ([2607:f8b0:400c:c05::22b]:34937)
+	(envelope-from <arvidjaar@gmail.com>) id 1cb63H-0002dq-IG
+	for grub-devel@gnu.org; Tue, 07 Feb 2017 08:43:28 -0500
+Received: from mail-wm0-x233.google.com ([2a00:1450:400c:c09::233]:36324)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <phcoder@gmail.com>) id 1cb4Se-0006S0-2b
-	for grub-devel@gnu.org; Tue, 07 Feb 2017 07:01:28 -0500
-Received: by mail-vk0-x22b.google.com with SMTP id x75so75901848vke.2
-	for <grub-devel@gnu.org>; Tue, 07 Feb 2017 04:01:27 -0800 (PST)
+	(Exim 4.71) (envelope-from <arvidjaar@gmail.com>) id 1cb63H-0002dT-Bv
+	for grub-devel@gnu.org; Tue, 07 Feb 2017 08:43:23 -0500
+Received: by mail-wm0-x233.google.com with SMTP id c85so161512452wmi.1
+	for <grub-devel@gnu.org>; Tue, 07 Feb 2017 05:43:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
-	h=mime-version:references:in-reply-to:from:date:message-id:subject:to; 
-	bh=adkyMbObHO9899V3skibD0IlbcUhYiSIgPnwdkH7UpQ=;
-	b=fsIkNqS7fVYAszual9DR2U6kJCnRilX2qHz2HZRhwksL3Xy+zijJjzo/15X6+XO9b3
-	70NzYS+zG4l8qlIgcNDkadjDpDT9cQz40AiNMoPyN0gLpn7L2+PHoZtBpG6Lnb1+fLy2
-	FbpfhuRtCjvWjZORPqEZ+xGm/4TlEj8SjsDfhael6h2IAfagy40QKNot0lq76SUTD+6B
-	+J9+5QoxqwTSs8Utdjnqvyyg7Q7aRyVHJBhkWdc3XhLoNX00TpRkcGTJh8jwB+AxcUi4
-	YLgo8guKh4kvQbpsLPQouTNSuQiGpWGDAcrovq0k0VLh+OYgtg0yW3VfqHT65ZD6nOcS
-	FK3A==
+	h=from:content-transfer-encoding:mime-version:date:subject:message-id
+	:references:in-reply-to:to;
+	bh=IerHPerKJaveWyt6yfesG6NoBi2S5n9uMV03CSzd+xE=;
+	b=nXkaBdwTnTMqd9imaODhbgASQCnC1xQB5JLmDhT9H9sNV3HSXwR4cuhN46owReFM1L
+	w8IVuVkhPTKVUm7+M83Ki7Tk+n359oLi6em7oQMTXrh0kLZhIlShR/6DZHZXgLZO5IMz
+	7p4ESDwN0FD4srCbrMIXMgQ79ol7IE8/D06IgHhKW706aopZ6S0sRDHLNbGbbBypERs5
+	KaSSmYXD42zrJ9yQXv6GV3LGlAVpSSwgub86WwnzsyCn2wzthqtUCD3VEskAucBPwrzO
+	IEZo4oVL6OJ/OokDHN81p4+6flTuMwalZOUx3Z9SGMMB7tl3183ca6MTLvBMv0uLx9JS
+	OLXA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20161025;
-	h=x-gm-message-state:mime-version:references:in-reply-to:from:date
-	:message-id:subject:to;
-	bh=adkyMbObHO9899V3skibD0IlbcUhYiSIgPnwdkH7UpQ=;
-	b=UvL+pvr/BldZPijCQZGMEBSJH8jeIzoE4EzU7XflvDHnNKEcGrrAGo26iKB+cp50Lb
-	4Lb8ZBcBY1LDJAwwtm4Gtjt0iz36pWn2atPCQbIivf4cAkJPKE4zrAvicoOb5AJcj/oE
-	+ohUwclpXFgFTn7/5hQYV4uxMg/TedzDky9pOSlI4DI5vpy5o/eOdnHa3oAptaxOmWA0
-	zsXDGTF9rFjhA55mvYFlhRoHvcavXxSUnqToE9q17JFwWyJQH6a9tjwj7wUFgJP6qY5t
-	3Cs9McJNMfzVmSc5MZXq63CtjXP4dsBlGXo8eSiGOfYzR+NMkB8CSJ+m7iEbkpnDTEzc
-	Dlvg==
-X-Gm-Message-State: AMke39mz9t+Fai3MKY30lK6BzKd6BhbbNXTv03jVbPprzPIkz1OAOtev8pNqqmhrq0BjpZHht1w+vQidLGoiLg==
-X-Received: by 10.31.79.132 with SMTP id d126mr7030431vkb.24.1486468887005;
-	Tue, 07 Feb 2017 04:01:27 -0800 (PST)
-MIME-Version: 1.0
-References: <CAEaD8JPwUY5epqJ+=Qsmjx4C=aXJvAV2m6Ru7p1z_ndCQSpsAw@mail.gmail.com>
-	<398787D1-350B-4E21-92A6-696E23259F9C@gmail.com>
-In-Reply-To: <398787D1-350B-4E21-92A6-696E23259F9C@gmail.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Tue, 07 Feb 2017 12:01:16 +0000
-Message-ID: <CAEaD8JO753rBd=ksw01YzGP85YnAJTZuQhJUgsaoNkDOjVfvUg@mail.gmail.com>
-Subject: Re: xen: Fix parsing of XZ kernel.
+	h=x-gm-message-state:from:content-transfer-encoding:mime-version:date
+	:subject:message-id:references:in-reply-to:to;
+	bh=IerHPerKJaveWyt6yfesG6NoBi2S5n9uMV03CSzd+xE=;
+	b=apk9eUZH3o7ypXpuCpVV9XL49dl7IM+oZ4+I1AcPQMFvXAHqdGNcQT6/PV8diLUuCV
+	RCi1LOQ0mVDn20quO5We4BywgV8zEAlnjiA4xbssARVtKiuW3++E95nLSEEssM6eagX3
+	R+uV97fS2+hFuKfIksuruoz/Rg+rAlqhlfMLPLXDFNEMz/3eB0/Myt7YNh2X1Lw41JVu
+	K/kvA/m5G5aa71WPSn86vDpaPeFrPWkAn+OpwmIXIOV5YVr1KgrOCB6r2qvzhB33Qfn1
+	VUComsUrGxIv/7FOKg/GpjJrAAPmqDSP4CgJSSul3Jmnq5hYGstyQhvzfhINJEcovIOe
+	KLBw==
+X-Gm-Message-State: AIkVDXLlFztu7v9+9wHr4rHnS4/+dfaFXbi5SvnEWrCdBsxOyda6EYCASG/SgSdpyxx8/w==
+X-Received: by 10.223.150.84 with SMTP id c20mr14238688wra.178.1486475001917; 
+	Tue, 07 Feb 2017 05:43:21 -0800 (PST)
+Received: from [192.168.80.223] (mail.ictgmbh.net. [93.159.254.98])
+	by smtp.gmail.com with ESMTPSA id
+	198sm18909829wmn.11.2017.02.07.05.43.21 for <grub-devel@gnu.org>
+	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Tue, 07 Feb 2017 05:43:21 -0800 (PST)
+From: Andrei Borzenkov <arvidjaar@gmail.com>
+Content-Type: text/plain;
+	charset=koi8-r
+Content-Transfer-Encoding: quoted-printable
+Mime-Version: 1.0 (1.0)
+Date: Tue, 7 Feb 2017 14:43:20 +0100
+Subject: Re: xen: Fix handling of GRUB chainloading.
+Message-Id: <F3BF1CE2-82B0-46C3-8AF2-6F46C8A7FFED@gmail.com>
+References: <CAEaD8JNzCMQuLAKKR+rUFiJTr7dB3vPkOcOTFcaa0y6Bgxj_fQ@mail.gmail.com>
+In-Reply-To: <CAEaD8JNzCMQuLAKKR+rUFiJTr7dB3vPkOcOTFcaa0y6Bgxj_fQ@mail.gmail.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary=001a114dd4ccfacefb0547ef8139
+X-Mailer: iPhone Mail (14D27)
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2607:f8b0:400c:c05::22b
+X-Received-From: 2a00:1450:400c:c09::233
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -60,258 +68,55 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 07 Feb 2017 12:01:34 -0000
+X-List-Received-Date: Tue, 07 Feb 2017 13:43:32 -0000
 
---001a114dd4ccfacefb0547ef8139
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+I'm not familiar with code, so go ahead if you are sure it is bug fix.
 
-On Tue, 7 Feb 2017, 12:57 Andrei Borzenkov <arvidjaar@gmail.com> wrote:
+=EF=D4=D0=D2=C1=D7=CC=C5=CE=CF =D3 iPhone
 
->
->
-> =D0=9E=D1=82=D0=BF=D1=80=D0=B0=D0=B2=D0=BB=D0=B5=D0=BD=D0=BE =D1=81 iPhon=
-e
->
-> > 7 =D1=84=D0=B5=D0=B2=D1=80. 2017 =D0=B3., =D0=B2 0:51, Vladimir 'phcode=
-r' Serbinenko <
-> phcoder@gmail.com> =D0=BD=D0=B0=D0=BF=D0=B8=D1=81=D0=B0=D0=BB(=D0=B0):
-> >
-> > In case of xz, the uncompressed size is appended to xz data which
-> confuses
-> > our xz decompressor. Trim it.
-> >
-> > Daniel, Andrei, Alexander, do you agree that this should go into 2.02?
-> > ---
-> >  grub-core/loader/i386/xen_file.c | 30 ++++++++++++++++++++++++------
-> >  1 file changed, 24 insertions(+), 6 deletions(-)
-> >
-> > diff --git a/grub-core/loader/i386/xen_file.c
-> b/grub-core/loader/i386/xen_file.c
-> > index 37f9ad8..eabaf8f 100644
-> > --- a/grub-core/loader/i386/xen_file.c
-> > +++ b/grub-core/loader/i386/xen_file.c
-> > @@ -26,6 +26,8 @@ grub_xen_file (grub_file_t file)
-> >    grub_elf_t elf;
-> >    struct linux_kernel_header lh;
-> >    grub_file_t off_file;
-> > +  grub_uint32_t payload_offset, payload_length;
-> > +  grub_uint8_t magic[6];
-> >
-> >    elf =3D grub_elf_file (file, file->name);
-> >    if (elf)
-> > @@ -46,20 +48,36 @@ grub_xen_file (grub_file_t file)
-> >        return NULL;
-> >      }
-> >
-> > -  if (lh.payload_length < 4)
-> > +  payload_length =3D lh.payload_length;
-> > +  payload_offset =3D (lh.setup_sects + 1) * 512
-> > +    + lh.payload_offset;
-> > +
-> > +  if (payload_length < sizeof (magic))
-> >      {
-> >        grub_error (GRUB_ERR_BAD_OS, "payload too short");
-> >        return NULL;
-> >      }
-> >
-> >    grub_dprintf ("xen", "found bzimage payload 0x%llx-0x%llx\n",
-> > -             (unsigned long long) (lh.setup_sects + 1) * 512
-> > -             + lh.payload_offset,
-> > +             (unsigned long long) payload_offset,
-> >               (unsigned long long) lh.payload_length);
-> >
-> > -  off_file =3D grub_file_offset_open (file, (lh.setup_sects + 1) * 512
-> > -                                 + lh.payload_offset,
-> > -                                 lh.payload_length);
-> > +  grub_file_seek (file, payload_offset);
-> > +
-> > +  if (grub_file_read (file, &magic, sizeof (magic)) !=3D sizeof (magic=
-))
-> > +    {
-> > +      if (!grub_errno)
-> > +     grub_error (GRUB_ERR_BAD_OS, N_("premature end of file %s"),
-> > +                 file->name);
-> > +      goto fail;
-> > +    }
-> > +
-> > +  /* Kernel suffixes xz payload with their uncompressed size.
-> > +     Trim it.  */
-> > +  if (grub_memcmp (magic, "\3757zXZ\0", 6) =3D=3D 0)
->
-> s/6/sizeof (magic)/ and magic string should better be defined (do not we
-> use it already somewhere?)
-
-Ok for sizeof. As for define, it is defined in xz_stream.h but including it
-needs pulling of posix_wrap that I'd rather avoid. I will just have a
-different define.
-
->
-> ok otherwise
->
-> > +    payload_length -=3D 4;
-> > +  off_file =3D grub_file_offset_open (file, payload_offset,
-> > +                                 payload_length);
-> >    if (!off_file)
-> >      goto fail;
-> >
-> > --
-> > 2.9.3
-> >
-> > _______________________________________________
-> > Grub-devel mailing list
-> > Grub-devel@gnu.org
-> > https://lists.gnu.org/mailman/listinfo/grub-devel
->
+> 7 =C6=C5=D7=D2. 2017 =C7., =D7 0:50, Vladimir 'phcoder' Serbinenko <phcode=
+r@gmail.com> =CE=C1=D0=C9=D3=C1=CC(=C1):
+>=20
+> In case of GRUB we put remapper after domain pages and not at 0x0.
+> In this case we use max_addr to put remapper. Unfortunately we increment
+> max_addr as well in this case resulting in virt mapping mapping page
+> at old max_addr and trying to boot using new max_addr.
+>=20
+> Daniel, Andrei, Alexander, do you agree that it should go into 2.02?
+>=20
+> Closes 46014.
+> ---
+>  grub-core/loader/i386/xen.c | 4 +---
+>  1 file changed, 1 insertion(+), 3 deletions(-)
+>=20
+> diff --git a/grub-core/loader/i386/xen.c b/grub-core/loader/i386/xen.c
+> index 51d1ddd..3073f64 100644
+> --- a/grub-core/loader/i386/xen.c
+> +++ b/grub-core/loader/i386/xen.c
+> @@ -419,8 +419,6 @@ grub_xen_pt_alloc (void)
+>        try_virt_end =3D ALIGN_UP (xen_state.xen_inf.virt_base +
+>  			       page2offset (nr_need_pages) +
+>  			       ADDITIONAL_SIZE + STACK_SIZE, ALIGN_SIZE);
+> -      if (!xen_state.xen_inf.virt_base)
+> -	try_virt_end +=3D PAGE_SIZE;
+> =20
+>        err =3D get_pgtable_size (xen_state.xen_inf.virt_base, try_virt_end=
+,
+>  			      nr_info_pages);
+> @@ -433,7 +431,7 @@ grub_xen_pt_alloc (void)
+>        if (xen_state.xen_inf.virt_base)
+>  	err =3D get_pgtable_size (0, PAGE_SIZE, nr_need_pages);
+>        else
+> -	err =3D get_pgtable_size (try_virt_end - PAGE_SIZE, try_virt_end,
+> +	err =3D get_pgtable_size (try_virt_end, try_virt_end + PAGE_SIZE,
+>  				nr_need_pages);
+>        if (err)
+>  	return err;
+> --=20
+> 2.9.3
+>=20
 > _______________________________________________
 > Grub-devel mailing list
 > Grub-devel@gnu.org
 > https://lists.gnu.org/mailman/listinfo/grub-devel
->
-
---001a114dd4ccfacefb0547ef8139
-Content-Type: text/html; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-
-<br><br><div class=3D"gmail_quote"><div dir=3D"ltr">On Tue, 7 Feb 2017, 12:=
-57 Andrei Borzenkov &lt;<a href=3D"mailto:arvidjaar@gmail.com">arvidjaar@gm=
-ail.com</a>&gt; wrote:<br></div><blockquote class=3D"gmail_quote" style=3D"=
-margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex"><br class=3D=
-"gmail_msg">
-<br class=3D"gmail_msg">
-=D0=9E=D1=82=D0=BF=D1=80=D0=B0=D0=B2=D0=BB=D0=B5=D0=BD=D0=BE =D1=81 iPhone<=
-br class=3D"gmail_msg">
-<br class=3D"gmail_msg">
-&gt; 7 =D1=84=D0=B5=D0=B2=D1=80. 2017 =D0=B3., =D0=B2 0:51, Vladimir &#39;p=
-hcoder&#39; Serbinenko &lt;<a href=3D"mailto:phcoder@gmail.com" class=3D"gm=
-ail_msg" target=3D"_blank">phcoder@gmail.com</a>&gt; =D0=BD=D0=B0=D0=BF=D0=
-=B8=D1=81=D0=B0=D0=BB(=D0=B0):<br class=3D"gmail_msg">
-&gt;<br class=3D"gmail_msg">
-&gt; In case of xz, the uncompressed size is appended to xz data which conf=
-uses<br class=3D"gmail_msg">
-&gt; our xz decompressor. Trim it.<br class=3D"gmail_msg">
-&gt;<br class=3D"gmail_msg">
-&gt; Daniel, Andrei, Alexander, do you agree that this should go into 2.02?=
-<br class=3D"gmail_msg">
-&gt; ---<br class=3D"gmail_msg">
-&gt;=C2=A0 grub-core/loader/i386/xen_file.c | 30 ++++++++++++++++++++++++--=
-----<br class=3D"gmail_msg">
-&gt;=C2=A0 1 file changed, 24 insertions(+), 6 deletions(-)<br class=3D"gma=
-il_msg">
-&gt;<br class=3D"gmail_msg">
-&gt; diff --git a/grub-core/loader/i386/xen_file.c b/grub-core/loader/i386/=
-xen_file.c<br class=3D"gmail_msg">
-&gt; index 37f9ad8..eabaf8f 100644<br class=3D"gmail_msg">
-&gt; --- a/grub-core/loader/i386/xen_file.c<br class=3D"gmail_msg">
-&gt; +++ b/grub-core/loader/i386/xen_file.c<br class=3D"gmail_msg">
-&gt; @@ -26,6 +26,8 @@ grub_xen_file (grub_file_t file)<br class=3D"gmail_m=
-sg">
-&gt;=C2=A0 =C2=A0 grub_elf_t elf;<br class=3D"gmail_msg">
-&gt;=C2=A0 =C2=A0 struct linux_kernel_header lh;<br class=3D"gmail_msg">
-&gt;=C2=A0 =C2=A0 grub_file_t off_file;<br class=3D"gmail_msg">
-&gt; +=C2=A0 grub_uint32_t payload_offset, payload_length;<br class=3D"gmai=
-l_msg">
-&gt; +=C2=A0 grub_uint8_t magic[6];<br class=3D"gmail_msg">
-&gt;<br class=3D"gmail_msg">
-&gt;=C2=A0 =C2=A0 elf =3D grub_elf_file (file, file-&gt;name);<br class=3D"=
-gmail_msg">
-&gt;=C2=A0 =C2=A0 if (elf)<br class=3D"gmail_msg">
-&gt; @@ -46,20 +48,36 @@ grub_xen_file (grub_file_t file)<br class=3D"gmail=
-_msg">
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 return NULL;<br class=3D"gmail_msg">
-&gt;=C2=A0 =C2=A0 =C2=A0 }<br class=3D"gmail_msg">
-&gt;<br class=3D"gmail_msg">
-&gt; -=C2=A0 if (lh.payload_length &lt; 4)<br class=3D"gmail_msg">
-&gt; +=C2=A0 payload_length =3D lh.payload_length;<br class=3D"gmail_msg">
-&gt; +=C2=A0 payload_offset =3D (lh.setup_sects + 1) * 512<br class=3D"gmai=
-l_msg">
-&gt; +=C2=A0 =C2=A0 + lh.payload_offset;<br class=3D"gmail_msg">
-&gt; +<br class=3D"gmail_msg">
-&gt; +=C2=A0 if (payload_length &lt; sizeof (magic))<br class=3D"gmail_msg"=
->
-&gt;=C2=A0 =C2=A0 =C2=A0 {<br class=3D"gmail_msg">
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 grub_error (GRUB_ERR_BAD_OS, &quot;payload =
-too short&quot;);<br class=3D"gmail_msg">
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 return NULL;<br class=3D"gmail_msg">
-&gt;=C2=A0 =C2=A0 =C2=A0 }<br class=3D"gmail_msg">
-&gt;<br class=3D"gmail_msg">
-&gt;=C2=A0 =C2=A0 grub_dprintf (&quot;xen&quot;, &quot;found bzimage payloa=
-d 0x%llx-0x%llx\n&quot;,<br class=3D"gmail_msg">
-&gt; -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0(unsigned long long) =
-(lh.setup_sects + 1) * 512<br class=3D"gmail_msg">
-&gt; -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0+ lh.payload_offset,<=
-br class=3D"gmail_msg">
-&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0(unsigned long long) =
-payload_offset,<br class=3D"gmail_msg">
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0(unsigned long l=
-ong) lh.payload_length);<br class=3D"gmail_msg">
-&gt;<br class=3D"gmail_msg">
-&gt; -=C2=A0 off_file =3D grub_file_offset_open (file, (lh.setup_sects + 1)=
- * 512<br class=3D"gmail_msg">
-&gt; -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
- =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0+ lh.payload_offset,<br cl=
-ass=3D"gmail_msg">
-&gt; -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
- =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0lh.payload_length);<br cla=
-ss=3D"gmail_msg">
-&gt; +=C2=A0 grub_file_seek (file, payload_offset);<br class=3D"gmail_msg">
-&gt; +<br class=3D"gmail_msg">
-&gt; +=C2=A0 if (grub_file_read (file, &amp;magic, sizeof (magic)) !=3D siz=
-eof (magic))<br class=3D"gmail_msg">
-&gt; +=C2=A0 =C2=A0 {<br class=3D"gmail_msg">
-&gt; +=C2=A0 =C2=A0 =C2=A0 if (!grub_errno)<br class=3D"gmail_msg">
-&gt; +=C2=A0 =C2=A0 =C2=A0grub_error (GRUB_ERR_BAD_OS, N_(&quot;premature e=
-nd of file %s&quot;),<br class=3D"gmail_msg">
-&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0file-&g=
-t;name);<br class=3D"gmail_msg">
-&gt; +=C2=A0 =C2=A0 =C2=A0 goto fail;<br class=3D"gmail_msg">
-&gt; +=C2=A0 =C2=A0 }<br class=3D"gmail_msg">
-&gt; +<br class=3D"gmail_msg">
-&gt; +=C2=A0 /* Kernel suffixes xz payload with their uncompressed size.<br=
- class=3D"gmail_msg">
-&gt; +=C2=A0 =C2=A0 =C2=A0Trim it.=C2=A0 */<br class=3D"gmail_msg">
-&gt; +=C2=A0 if (grub_memcmp (magic, &quot;\3757zXZ\0&quot;, 6) =3D=3D 0)<b=
-r class=3D"gmail_msg">
-<br class=3D"gmail_msg">
-s/6/sizeof (magic)/ and magic string should better be defined (do not we us=
-e it already somewhere?)</blockquote></div><div>Ok for sizeof. As for defin=
-e, it is defined in xz_stream.h but including it needs pulling of posix_wra=
-p that I&#39;d rather avoid. I will just have a different define.</div><div=
- class=3D"gmail_quote"></div><div class=3D"gmail_quote"><blockquote class=
-=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padd=
-ing-left:1ex">
-<br class=3D"gmail_msg">
-ok otherwise<br class=3D"gmail_msg">
-<br class=3D"gmail_msg">
-&gt; +=C2=A0 =C2=A0 payload_length -=3D 4;<br class=3D"gmail_msg">
-&gt; +=C2=A0 off_file =3D grub_file_offset_open (file, payload_offset,<br c=
-lass=3D"gmail_msg">
-&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
- =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0payload_length);<br class=
-=3D"gmail_msg">
-&gt;=C2=A0 =C2=A0 if (!off_file)<br class=3D"gmail_msg">
-&gt;=C2=A0 =C2=A0 =C2=A0 goto fail;<br class=3D"gmail_msg">
-&gt;<br class=3D"gmail_msg">
-&gt; --<br class=3D"gmail_msg">
-&gt; 2.9.3<br class=3D"gmail_msg">
-&gt;<br class=3D"gmail_msg">
-&gt; _______________________________________________<br class=3D"gmail_msg"=
->
-&gt; Grub-devel mailing list<br class=3D"gmail_msg">
-&gt; <a href=3D"mailto:Grub-devel@gnu.org" class=3D"gmail_msg" target=3D"_b=
-lank">Grub-devel@gnu.org</a><br class=3D"gmail_msg">
-&gt; <a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"n=
-oreferrer" class=3D"gmail_msg" target=3D"_blank">https://lists.gnu.org/mail=
-man/listinfo/grub-devel</a><br class=3D"gmail_msg">
-<br class=3D"gmail_msg">
-_______________________________________________<br class=3D"gmail_msg">
-Grub-devel mailing list<br class=3D"gmail_msg">
-<a href=3D"mailto:Grub-devel@gnu.org" class=3D"gmail_msg" target=3D"_blank"=
->Grub-devel@gnu.org</a><br class=3D"gmail_msg">
-<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
-rrer" class=3D"gmail_msg" target=3D"_blank">https://lists.gnu.org/mailman/l=
-istinfo/grub-devel</a><br class=3D"gmail_msg">
-</blockquote></div>
-
---001a114dd4ccfacefb0547ef8139--
 
