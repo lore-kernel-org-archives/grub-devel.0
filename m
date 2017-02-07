@@ -1,47 +1,45 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1cawtT-0007jt-Ln
-	for mharc-grub-devel@gnu.org; Mon, 06 Feb 2017 22:56:39 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:33812)
+	id 1cb1Ji-0002C8-I3
+	for mharc-grub-devel@gnu.org; Tue, 07 Feb 2017 03:40:02 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:41241)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jonmccune@google.com>) id 1cawtR-0007iW-GD
-	for grub-devel@gnu.org; Mon, 06 Feb 2017 22:56:38 -0500
+	(envelope-from <phcoder@gmail.com>) id 1cb1Jf-00029Z-9P
+	for grub-devel@gnu.org; Tue, 07 Feb 2017 03:40:01 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jonmccune@google.com>) id 1cawtQ-0004Nd-HD
-	for grub-devel@gnu.org; Mon, 06 Feb 2017 22:56:37 -0500
-Received: from mail-yw0-x22b.google.com ([2607:f8b0:4002:c05::22b]:35084)
+	(envelope-from <phcoder@gmail.com>) id 1cb1Jd-0002yW-VU
+	for grub-devel@gnu.org; Tue, 07 Feb 2017 03:39:59 -0500
+Received: from mail-vk0-x22c.google.com ([2607:f8b0:400c:c05::22c]:34951)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <jonmccune@google.com>)
-	id 1cawtQ-0004NG-9y
-	for grub-devel@gnu.org; Mon, 06 Feb 2017 22:56:36 -0500
-Received: by mail-yw0-x22b.google.com with SMTP id l19so60265302ywc.2
-	for <grub-devel@gnu.org>; Mon, 06 Feb 2017 19:56:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=20161025;
-	h=mime-version:in-reply-to:references:from:date:message-id:subject:to; 
-	bh=izPHnOLYTaPW+RI3mVJBQvpiN9wiB237qGlWeGEDiUU=;
-	b=UFQRpwJQLbQU4bk3uuSBUOjWXlD42GlpBFO/51X+ygzxoF7RKNev34B5vL9Cljr7Yd
-	wlrAHh/H35NVUFow16ioWh035Mu93N0clJ4kyYA4l+2/EykmYtbAsKivq07ss7kLAO1x
-	Ep855mBbxHBQUsgCHh/HFViZmvqVnBiHD0qEtsxK6taHqflxKVc6Uk1raCy7vV8qMdEL
-	jAKGxwMb5D9xeyc4ESxAE4Hv33z+Y8kRt0t2eLwW/auVFBnNLQ5pYVrr9hhTo7pmgbXw
-	VGwpXJC17MJwvJ1ho9Zg3HAUvETza6fRKhQg8/olsoMkEVs9JpoG0oMKbg2fI3Hf4CnM
-	+FbA==
+	(Exim 4.71) (envelope-from <phcoder@gmail.com>) id 1cb1Jd-0002y2-PF
+	for grub-devel@gnu.org; Tue, 07 Feb 2017 03:39:57 -0500
+Received: by mail-vk0-x22c.google.com with SMTP id x75so72962864vke.2
+	for <grub-devel@gnu.org>; Tue, 07 Feb 2017 00:39:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
+	h=mime-version:references:in-reply-to:from:date:message-id:subject:to; 
+	bh=TsZLxne0xlfPqAWC+j0e2V6exrB74Zz/WsG7T+2p1bc=;
+	b=EljYhTNLcGbsZgUnDdu6sdS99vEwKgVMTMpZdpjMLa9cQ432WlGBfnzU6ZJrZueGn2
+	W3YUmAsvnLQOkuxwvqFoTpxJrJlmPJdoVlsBMV01dNN6b/dAnPZDxr4PYjzFqpn0eO3/
+	TVLZSWdxIOoh9XYENndpf5jW3aqsq4m6qmk5fbtaMGv+YBWvUlCjcaLiHec+s6Jwrpob
+	8Sv1gUWZvueYBY/JnncJG9lYzVMFZDpImvIpxhFXU/QRMHfhy0QHP/ncF9TvwIebsobd
+	PpkGevyWo2QLAEL8+UHMuXRHhxSFgL6TG0sMJMkf2M8Kro02aYjkuqifSjn8AKyItBSQ
+	7yyg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20161025;
-	h=x-gm-message-state:mime-version:in-reply-to:references:from:date
+	h=x-gm-message-state:mime-version:references:in-reply-to:from:date
 	:message-id:subject:to;
-	bh=izPHnOLYTaPW+RI3mVJBQvpiN9wiB237qGlWeGEDiUU=;
-	b=Ds/X2WuRyw4tzFBZU1dQuFH/7DMR8fczpZCJfHOf7Zeh2yLxZAYuuzGkHxqADVn657
-	0C3onGzTo1Bz3HaYO00wF9HOWFi0ccXoP15m0KHfzZdvIpsEYGEDQm7rSeBSUMjHYkCd
-	GxEieD4n+ieMseETZgF2M0K4eFbPqZzV44pPA79pz/j7ODb4fPX78ykI9HWdNyejtLLL
-	97ErrcNZuJ1EX1rxt2roxepPnBsmypkd5Q9668rrEwE0Z33xi67ffpaze3hnqGo5pYeh
-	qluXN1Pr7ywbV8FvoRiCMFo8/8eQ9YqKU/vr3GpIF+U95T+ubxBqgey59+ES9h+OM9NT
-	3/4w==
-X-Gm-Message-State: AIkVDXJheurRfI2o349TUyiMfdOUDuCWyPZqy17UC0fMWCE71SZPDUvtQpUF1cPwEnZgWTobpyZ6tkjWVAbS9svK
-X-Received: by 10.129.207.4 with SMTP id u4mr10885129ywi.12.1486439795133;
-	Mon, 06 Feb 2017 19:56:35 -0800 (PST)
+	bh=TsZLxne0xlfPqAWC+j0e2V6exrB74Zz/WsG7T+2p1bc=;
+	b=Z27Uc1JP/umfBbJSGkPGlRAtyeb58Z9imJLHjvQMDuwlu+tBrVQeEs+5o3pS79kOh/
+	GqvKaFQkqOjmgFOFmvYyk1G0ZN9LPBbaZrB6YpdkOrXstyElUQolc/flZb/X6SIr8IJz
+	22i6EOXOYf5frQ7bIisPm+7h4ZRoZzx4Jl87lF0wrjuifQ0AfBLwrQoc1h2X0tCEwUok
+	DfVwkDTniwepzbIHI75mRYVEiDQc2hUgPfnEm7l0dEl/iQWQzfXCeXS9Ikc9LW9/7a9D
+	wr78txNmYeltu6K7ssnXZCozlqYq4yrSTtFXSvjIgNXkqUqtdBm4FxYZ4YUy/RpYpJED
+	A7kQ==
+X-Gm-Message-State: AMke39l2ErfMZzptk4ETiFWrevUXmER6WxeTcQRf0emF+PRwHOXWYSD3n+IZ2+ZxdbncDkZFUGUI7Cns8MIkcQ==
+X-Received: by 10.31.21.84 with SMTP id 81mr6836128vkv.17.1486456797004; Tue,
+	07 Feb 2017 00:39:57 -0800 (PST)
 MIME-Version: 1.0
-Received: by 10.37.208.70 with HTTP; Mon, 6 Feb 2017 19:56:34 -0800 (PST)
-In-Reply-To: <20170206220459.GA15789@srcf.ucam.org>
-References: <CAEaD8JOvBOos-tQWjF8XBuQnyA2O3rXdRfdT2QDYdwR4L+H-rw@mail.gmail.com>
+References: <20170124003828.24762-1-mjg59@coreos.com>
+	<CAEaD8JOvBOos-tQWjF8XBuQnyA2O3rXdRfdT2QDYdwR4L+H-rw@mail.gmail.com>
 	<CAPeXnHt2Pa8u-e4FG+RnCAZvpyfsGjMMj9brpt=5qAGzwTff6w@mail.gmail.com>
 	<CAEaD8JO7mkz+oJU89iXcrtQiCM3i813C4J828U9o6d8AU7GQHg@mail.gmail.com>
 	<CAPeXnHtj-TLsnqPO95pLWo3UrQ1+S6ZGpa+tdzjtD7Rj-e-hhA@mail.gmail.com>
@@ -51,16 +49,15 @@ References: <CAEaD8JOvBOos-tQWjF8XBuQnyA2O3rXdRfdT2QDYdwR4L+H-rw@mail.gmail.com>
 	<CAEaD8JO+U4-jmZ4p6iK9zcsEpNht5Hi69WzYuM4yEEKdkNwFjQ@mail.gmail.com>
 	<20170206164338.GA4484@srcf.ucam.org>
 	<CADtfRCWQiUNaPYRZU2izOvMvfE1DnSBQb6e03XieSeYF-k=JJA@mail.gmail.com>
-	<20170206220459.GA15789@srcf.ucam.org>
-From: Jon McCune <jonmccune@google.com>
-Date: Mon, 6 Feb 2017 19:56:34 -0800
-Message-ID: <CADtfRCW-YGiEhUX30c0Z=f92izr3GNP=6dNnWKeKHp9KARXw0A@mail.gmail.com>
+In-Reply-To: <CADtfRCWQiUNaPYRZU2izOvMvfE1DnSBQb6e03XieSeYF-k=JJA@mail.gmail.com>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+Date: Tue, 07 Feb 2017 08:39:46 +0000
+Message-ID: <CAEaD8JMQ8j2kQhax71TAZ66mot8uqtf=ACcfi=ACK30icBsWhg@mail.gmail.com>
 Subject: Re: Support for TPM measurements on UEFI systems
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/signed; protocol="application/pkcs7-signature";
-	micalg=sha-256; boundary="94eb2c1a1358fcf4ec0547e8bb8c"
+Content-Type: multipart/alternative; boundary=001a114304885c0a130547ecb18d
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2607:f8b0:4002:c05::22b
+X-Received-From: 2607:f8b0:400c:c05::22c
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -72,186 +69,176 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 07 Feb 2017 03:56:38 -0000
+X-List-Received-Date: Tue, 07 Feb 2017 08:40:01 -0000
 
---94eb2c1a1358fcf4ec0547e8bb8c
-Content-Type: multipart/alternative; boundary=94eb2c1a1358f8830a0547e8bba9
-
---94eb2c1a1358f8830a0547e8bba9
+--001a114304885c0a130547ecb18d
 Content-Type: text/plain; charset=UTF-8
 
-On Mon, Feb 6, 2017 at 2:04 PM, Matthew Garrett <mjg59@srcf.ucam.org> wrote:
+On Mon, 6 Feb 2017, 18:55 Jon McCune <jonmccune@google.com> wrote:
 
-> On Mon, Feb 06, 2017 at 09:53:57AM -0800, Jon McCune wrote:
+> Matthew,
 >
-> > I'm not sure about measuring the commands that GRUB runs. GRUB's config
-> > file is a shell-like language, and measuring that file should give a
-> pretty
-> > good indication of its behavior. In the grey area between "what is code?"
-> > and "what is data?", making the case that grub.cfg is code seems
-> feasible,
-> > which greatly simplifies the work of whatever verifies attestations or
-> > binds/seals data. Although, implementations for these two don't really
-> seem
-> > to be in conflict so maybe GRUB could be configured one way or the other.
+> On Mon, Feb 6, 2017 at 8:43 AM, Matthew Garrett <mjg59@srcf.ucam.org>
+> wrote:
 >
-> I'm concerned that the language gives enough flexibility that we don't
-> know that for sure - for instance, if a regularly used command is
-> vulnerable to a buffer overflow, there's no way to determine whether
-> that occurred. Measuring each command before it's executed gives us some
-> further assurance in that respect.
-
-
-This is a good point. I'd still like to express a preference that it be
-optional.
-
-
-> Calculating the expected values is
-> still pretty easy, and if they're logged then you can have a regex-based
-> engine for remote validation.
+> On Sun, Feb 05, 2017 at 01:28:20PM +0000, Vladimir 'phcoder' Serbinenko
+> wrote:
+> > See verify.h for the interface. Obviously if you need changes in the API,
+> > please say.
+>
+> I think that's a starting point, but it doesn't seem sufficient for some
+> of the cases I care about. For instance, measuring boot state isn't just
+> about the files that are read - we also need to measure the commands
+> that grub runs
 >
 >
-Thanks,
--Jon
+> I'm not sure about measuring the commands that GRUB runs. GRUB's config
+> file is a shell-like language, and measuring that file should give a pretty
+> good indication of its behavior. In the grey area between "what is code?"
+> and "what is data?", making the case that grub.cfg is code seems feasible,
+> which greatly simplifies the work of whatever verifies attestations or
+> binds/seals data. Although, implementations for these two don't really seem
+> to be in conflict so maybe GRUB could be configured one way or the other.
+>
+Independently of this, it's still useful to have Linux command line to be
+exposed to verifier if it wants to see it. I can imagine verifier wanting
+to check Linux command line but not wanting to verify the grub config file.
 
---94eb2c1a1358f8830a0547e8bba9
+>
+> (I'm coming at this from the perspective of "gathering golden measurements
+> by just-run-it-and-see considered harmful".)
+>
+>
+> and the command line passed to the kernel, for instance.
+>
+>
+> Agreed.
+>
+>
+> Ideally we'd also have more context available in order to make a better
+> decision about which PCR to measure something into,
+>
+>
+> This is definitely interesting. Re: the scenario above, files could get
+> measured into one place. Commands executed could get measured into another.
+>
+>
+> but I can't think of
+> a good way to do that simply by hooking open. That also seems to make it
+> difficult to implement a handler that should only be verifying some
+> objects - for instance, a UEFI secure boot handler only wants to verify
+> the kernel (or something that's chainloaded) and ignore everything else.
+>
+>
+> Best,
+> -Jon
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+>
+
+--001a114304885c0a130547ecb18d
 Content-Type: text/html; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-<div dir=3D"ltr"><div class=3D"gmail_extra"><div class=3D"gmail_quote">On M=
-on, Feb 6, 2017 at 2:04 PM, Matthew Garrett <span dir=3D"ltr">&lt;<a href=
-=3D"mailto:mjg59@srcf.ucam.org" target=3D"_blank">mjg59@srcf.ucam.org</a>&g=
-t;</span> wrote:<br><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0=
- .8ex;border-left:1px #ccc solid;padding-left:1ex"><span class=3D"">On Mon,=
- Feb 06, 2017 at 09:53:57AM -0800, Jon McCune wrote:<br>
-<br>
-&gt; I&#39;m not sure about measuring the commands that GRUB runs. GRUB&#39=
-;s config<br>
-&gt; file is a shell-like language, and measuring that file should give a p=
-retty<br>
-&gt; good indication of its behavior. In the grey area between &quot;what i=
-s code?&quot;<br>
-&gt; and &quot;what is data?&quot;, making the case that grub.cfg is code s=
-eems feasible,<br>
-&gt; which greatly simplifies the work of whatever verifies attestations or=
-<br>
-&gt; binds/seals data. Although, implementations for these two don&#39;t re=
-ally seem<br>
-&gt; to be in conflict so maybe GRUB could be configured one way or the oth=
-er.<br>
-<br>
-</span>I&#39;m concerned that the language gives enough flexibility that we=
- don&#39;t<br>
-know that for sure - for instance, if a regularly used command is<br>
-vulnerable to a buffer overflow, there&#39;s no way to determine whether<br=
+<br><br><div class=3D"gmail_quote"><div dir=3D"ltr">On Mon, 6 Feb 2017, 18:=
+55 Jon McCune &lt;<a href=3D"mailto:jonmccune@google.com">jonmccune@google.=
+com</a>&gt; wrote:<br></div><blockquote class=3D"gmail_quote" style=3D"marg=
+in:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex"><div dir=3D"ltr"=
+ class=3D"gmail_msg"><div class=3D"gmail_extra gmail_msg"><div class=3D"gma=
+il_quote gmail_msg">Matthew,</div><div class=3D"gmail_quote gmail_msg"><br =
+class=3D"gmail_msg"></div><div class=3D"gmail_quote gmail_msg"></div></div>=
+</div><div dir=3D"ltr" class=3D"gmail_msg"><div class=3D"gmail_extra gmail_=
+msg"><div class=3D"gmail_quote gmail_msg">On Mon, Feb 6, 2017 at 8:43 AM, M=
+atthew Garrett <span dir=3D"ltr" class=3D"gmail_msg">&lt;<a href=3D"mailto:=
+mjg59@srcf.ucam.org" class=3D"gmail_msg" target=3D"_blank">mjg59@srcf.ucam.=
+org</a>&gt;</span> wrote:<br class=3D"gmail_msg"><blockquote class=3D"gmail=
+_quote gmail_msg" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;pad=
+ding-left:1ex"><span class=3D"gmail_msg">On Sun, Feb 05, 2017 at 01:28:20PM=
+ +0000, Vladimir &#39;phcoder&#39; Serbinenko wrote:<br class=3D"gmail_msg"=
 >
-that occurred. Measuring each command before it&#39;s executed gives us som=
-e<br>
-further assurance in that respect. </blockquote><div><br></div><div>This is=
- a good point. I&#39;d still like to express a preference that it be option=
-al.</div><div>=C2=A0</div><blockquote class=3D"gmail_quote" style=3D"margin=
-:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">Calculating the ex=
-pected values is<br>
-still pretty easy, and if they&#39;re logged then you can have a regex-base=
-d<br>
-engine for remote validation.<br>
-<div class=3D"HOEnZb"><div class=3D"h5"><br></div></div></blockquote><div><=
-br></div><div>Thanks,</div><div>-Jon</div><div>=C2=A0</div></div></div></di=
-v>
+&gt; See verify.h for the interface. Obviously if you need changes in the A=
+PI,<br class=3D"gmail_msg">
+&gt; please say.<br class=3D"gmail_msg">
+<br class=3D"gmail_msg">
+</span>I think that&#39;s a starting point, but it doesn&#39;t seem suffici=
+ent for some<br class=3D"gmail_msg">
+of the cases I care about. For instance, measuring boot state isn&#39;t jus=
+t<br class=3D"gmail_msg">
+about the files that are read - we also need to measure the commands<br cla=
+ss=3D"gmail_msg">
+that grub runs</blockquote><div class=3D"gmail_msg"><br class=3D"gmail_msg"=
+></div></div></div></div><div dir=3D"ltr" class=3D"gmail_msg"><div class=3D=
+"gmail_extra gmail_msg"><div class=3D"gmail_quote gmail_msg"><div class=3D"=
+gmail_msg">I&#39;m not sure about measuring the commands that GRUB runs. GR=
+UB&#39;s config file is a shell-like language, and measuring that file shou=
+ld give a pretty good indication of its behavior. In the grey area between =
+&quot;what is code?&quot; and &quot;what is data?&quot;, making the case th=
+at grub.cfg is code seems feasible, which greatly simplifies the work of wh=
+atever verifies attestations or binds/seals data. Although, implementations=
+ for these two don&#39;t really seem to be in conflict so maybe GRUB could =
+be configured one way or the other.</div></div></div></div></blockquote></d=
+iv><div>Independently of this, it&#39;s still useful to have Linux command =
+line to be exposed to verifier if it wants to see it. I can imagine verifie=
+r wanting to check Linux command line but not wanting to verify the grub co=
+nfig file.</div><div class=3D"gmail_quote"><blockquote class=3D"gmail_quote=
+" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex"><=
+div dir=3D"ltr" class=3D"gmail_msg"><div class=3D"gmail_extra gmail_msg"><d=
+iv class=3D"gmail_quote gmail_msg"><div class=3D"gmail_msg"><br class=3D"gm=
+ail_msg"></div><div class=3D"gmail_msg">(I&#39;m coming at this from the pe=
+rspective of &quot;gathering golden measurements by just-run-it-and-see con=
+sidered harmful&quot;.)</div></div></div></div><div dir=3D"ltr" class=3D"gm=
+ail_msg"><div class=3D"gmail_extra gmail_msg"><div class=3D"gmail_quote gma=
+il_msg"><div class=3D"gmail_msg">=C2=A0</div><blockquote class=3D"gmail_quo=
+te gmail_msg" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding=
+-left:1ex"> and the command line passed to the kernel, for instance.<br cla=
+ss=3D"gmail_msg"></blockquote><div class=3D"gmail_msg"><br class=3D"gmail_m=
+sg"></div></div></div></div><div dir=3D"ltr" class=3D"gmail_msg"><div class=
+=3D"gmail_extra gmail_msg"><div class=3D"gmail_quote gmail_msg"><div class=
+=3D"gmail_msg">Agreed.</div></div></div></div><div dir=3D"ltr" class=3D"gma=
+il_msg"><div class=3D"gmail_extra gmail_msg"><div class=3D"gmail_quote gmai=
+l_msg"><div class=3D"gmail_msg">=C2=A0</div><blockquote class=3D"gmail_quot=
+e gmail_msg" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-=
+left:1ex">
+Ideally we&#39;d also have more context available in order to make a better=
+<br class=3D"gmail_msg">
+decision about which PCR to measure something into, </blockquote><div class=
+=3D"gmail_msg"><br class=3D"gmail_msg"></div></div></div></div><div dir=3D"=
+ltr" class=3D"gmail_msg"><div class=3D"gmail_extra gmail_msg"><div class=3D=
+"gmail_quote gmail_msg"><div class=3D"gmail_msg">This is definitely interes=
+ting. Re: the scenario above, files could get measured into one place. Comm=
+ands executed could get measured into another.</div></div></div></div><div =
+dir=3D"ltr" class=3D"gmail_msg"><div class=3D"gmail_extra gmail_msg"><div c=
+lass=3D"gmail_quote gmail_msg"><div class=3D"gmail_msg">=C2=A0</div><blockq=
+uote class=3D"gmail_quote gmail_msg" style=3D"margin:0 0 0 .8ex;border-left=
+:1px #ccc solid;padding-left:1ex">but I can&#39;t think of<br class=3D"gmai=
+l_msg">
+a good way to do that simply by hooking open. That also seems to make it<br=
+ class=3D"gmail_msg">
+difficult to implement a handler that should only be verifying some<br clas=
+s=3D"gmail_msg">
+objects - for instance, a UEFI secure boot handler only wants to verify<br =
+class=3D"gmail_msg">
+the kernel (or something that&#39;s chainloaded) and ignore everything else=
+.<br class=3D"gmail_msg">
+<div class=3D"m_7914633294583759223HOEnZb gmail_msg"><div class=3D"m_791463=
+3294583759223h5 gmail_msg"><br class=3D"gmail_msg"></div></div></blockquote=
+><div class=3D"gmail_msg"><br class=3D"gmail_msg"></div></div></div></div><=
+div dir=3D"ltr" class=3D"gmail_msg"><div class=3D"gmail_extra gmail_msg"><d=
+iv class=3D"gmail_quote gmail_msg"><div class=3D"gmail_msg">Best,</div><div=
+ class=3D"gmail_msg">-Jon</div><div class=3D"gmail_msg"><br class=3D"gmail_=
+msg"></div><div class=3D"gmail_msg">=C2=A0</div></div></div></div>
+_______________________________________________<br class=3D"gmail_msg">
+Grub-devel mailing list<br class=3D"gmail_msg">
+<a href=3D"mailto:Grub-devel@gnu.org" class=3D"gmail_msg" target=3D"_blank"=
+>Grub-devel@gnu.org</a><br class=3D"gmail_msg">
+<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
+rrer" class=3D"gmail_msg" target=3D"_blank">https://lists.gnu.org/mailman/l=
+istinfo/grub-devel</a><br class=3D"gmail_msg">
+</blockquote></div>
 
---94eb2c1a1358f8830a0547e8bba9--
-
---94eb2c1a1358fcf4ec0547e8bb8c
-Content-Type: application/pkcs7-signature; name="smime.p7s"
-Content-Transfer-Encoding: base64
-Content-Disposition: attachment; filename="smime.p7s"
-Content-Description: S/MIME Cryptographic Signature
-
-MIIS7QYJKoZIhvcNAQcCoIIS3jCCEtoCAQExDzANBglghkgBZQMEAgEFADALBgkqhkiG9w0BBwGg
-ghBTMIIEXDCCA0SgAwIBAgIOSBtqDm4P/739RPqw/wcwDQYJKoZIhvcNAQELBQAwZDELMAkGA1UE
-BhMCQkUxGTAXBgNVBAoTEEdsb2JhbFNpZ24gbnYtc2ExOjA4BgNVBAMTMUdsb2JhbFNpZ24gUGVy
-c29uYWxTaWduIFBhcnRuZXJzIENBIC0gU0hBMjU2IC0gRzIwHhcNMTYwNjE1MDAwMDAwWhcNMjEw
-NjE1MDAwMDAwWjBMMQswCQYDVQQGEwJCRTEZMBcGA1UEChMQR2xvYmFsU2lnbiBudi1zYTEiMCAG
-A1UEAxMZR2xvYmFsU2lnbiBIViBTL01JTUUgQ0EgMTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCC
-AQoCggEBALR23lKtjlZW/17kthzYcMHHKFgywfc4vLIjfq42NmMWbXkNUabIgS8KX4PnIFsTlD6F
-GO2fqnsTygvYPFBSMX4OCFtJXoikP2CQlEvO7WooyE94tqmqD+w0YtyP2IB5j4KvOIeNv1Gbnnes
-BIUWLFxs1ERvYDhmk+OrvW7Vd8ZfpRJj71Rb+QQsUpkyTySaqALXnyztTDp1L5d1bABJN/bJbEU3
-Hf5FLrANmognIu+Npty6GrA6p3yKELzTsilOFmYNWg7L838NS2JbFOndl+ce89gM36CW7vyhszi6
-6LqqzJL8MsmkP53GGhf11YMP9EkmawYouMDP/PwQYhIiUO0CAwEAAaOCASIwggEeMA4GA1UdDwEB
-/wQEAwIBBjAdBgNVHSUEFjAUBggrBgEFBQcDAgYIKwYBBQUHAwQwEgYDVR0TAQH/BAgwBgEB/wIB
-ADAdBgNVHQ4EFgQUyzgSsMeZwHiSjLMhleb0JmLA4D8wHwYDVR0jBBgwFoAUJiSSix/TRK+xsBtt
-r+500ox4AAMwSwYDVR0fBEQwQjBAoD6gPIY6aHR0cDovL2NybC5nbG9iYWxzaWduLmNvbS9ncy9n
-c3BlcnNvbmFsc2lnbnB0bnJzc2hhMmcyLmNybDBMBgNVHSAERTBDMEEGCSsGAQQBoDIBKDA0MDIG
-CCsGAQUFBwIBFiZodHRwczovL3d3dy5nbG9iYWxzaWduLmNvbS9yZXBvc2l0b3J5LzANBgkqhkiG
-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
-QAYIKwYBBQUHMAKGNGh0dHA6Ly9zZWN1cmUuZ2xvYmFsc2lnbi5jb20vY2FjZXJ0L2dzaHZzbWlt
-ZWNhMS5jcnQwHQYDVR0OBBYEFND8Cuh052IjkwGMY3xRbifTJ4bSMB8GA1UdIwQYMBaAFMs4ErDH
-mcB4koyzIZXm9CZiwOA/MEwGA1UdIARFMEMwQQYJKwYBBAGgMgEoMDQwMgYIKwYBBQUHAgEWJmh0
-dHBzOi8vd3d3Lmdsb2JhbHNpZ24uY29tL3JlcG9zaXRvcnkvMDsGA1UdHwQ0MDIwMKAuoCyGKmh0
-dHA6Ly9jcmwuZ2xvYmFsc2lnbi5jb20vZ3NodnNtaW1lY2ExLmNybDAOBgNVHQ8BAf8EBAMCBaAw
-HQYDVR0lBBYwFAYIKwYBBQUHAwIGCCsGAQUFBwMEMA0GCSqGSIb3DQEBCwUAA4IBAQCVup5jbFsC
-hjHXWuz2cFB7ytX5LvM+NzEIcj4hGmAgBp3vrayR1LKkml5grjr+P6w+5HKFLIXrrL9X9X9sGDeP
-imhbWnm6d/h4BM7rx/ynSyfckpbvkSxEG6HXQGuYXrd34yU2RcL3EuCjgbZXLmMJb9lSwDAWlqmv
-VVWDYO6WrA/tN+4xRYm2uBP37vYtx2kB4RRdHU6I4XLj+VBMRRI+OLAB5oseCH/ZfnMrdHhVjA7M
-CUpa8o5l2btl07Np6OUuh1lOPLORtIn3+EFvBbk7a30vElQc5ZKFaT6dyENrX+CTxNYlSITNgWWI
-xivreJTNvjQ02hTNLil+WCd0FhwRMYICXjCCAloCAQEwXDBMMQswCQYDVQQGEwJCRTEZMBcGA1UE
-ChMQR2xvYmFsU2lnbiBudi1zYTEiMCAGA1UEAxMZR2xvYmFsU2lnbiBIViBTL01JTUUgQ0EgMQIM
-RvtLMEBKnbA6jMz0MA0GCWCGSAFlAwQCAQUAoIHUMC8GCSqGSIb3DQEJBDEiBCAF2+FstGOSx5UB
-ApWJdDIvbffKFc2/7SweuaO3JtxrEjAYBgkqhkiG9w0BCQMxCwYJKoZIhvcNAQcBMBwGCSqGSIb3
-DQEJBTEPFw0xNzAyMDcwMzU2MzVaMGkGCSqGSIb3DQEJDzFcMFowCwYJYIZIAWUDBAEqMAsGCWCG
-SAFlAwQBFjALBglghkgBZQMEAQIwCgYIKoZIhvcNAwcwCwYJKoZIhvcNAQEKMAsGCSqGSIb3DQEB
-BzALBglghkgBZQMEAgEwDQYJKoZIhvcNAQEBBQAEggEAhq/QYJBnxk4cULR/hcYsS/qMSP2bJYqD
-ehRtPv2SZj0h2a16yC7XWQd+mBDLQ0CYRjNfxBBPhJYY/3Wf13dfdepKC7WMb/jqSwzNBrEhkZld
-+fpLAxScklY2VdjfoMz7gyqZfvhaMTvHCBB2xifbdbNGolXWIRRDANrCKoYHm0jk+c09c+uUnS7X
-rZ0ik5yRqvHPE2PLYDVXA+o2BaUuNWi89alsxLVtI1DXORzGM2PSJ2cP0vsIbhPHMxX5eMNemSX8
-U6SSRPpwuWWe0bBCepTSousoBWtpW1p2yrlSlkldLrTnLOBJY8kse7E5JFoYSrEeiFySigw4jUUJ
-/578WA==
---94eb2c1a1358fcf4ec0547e8bb8c--
+--001a114304885c0a130547ecb18d--
 
