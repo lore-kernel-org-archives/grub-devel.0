@@ -1,50 +1,63 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1cat4w-0005Uh-4q
-	for mharc-grub-devel@gnu.org; Mon, 06 Feb 2017 18:52:14 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:49113)
+	id 1cauL1-0006gZ-N2
+	for mharc-grub-devel@gnu.org; Mon, 06 Feb 2017 20:12:55 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:35466)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1cat4q-0005UD-46
-	for grub-devel@gnu.org; Mon, 06 Feb 2017 18:52:12 -0500
+	(envelope-from <phcoder@gmail.com>) id 1cauKy-0006eD-BX
+	for grub-devel@gnu.org; Mon, 06 Feb 2017 20:12:53 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1cat4m-0005C4-8l
-	for grub-devel@gnu.org; Mon, 06 Feb 2017 18:52:08 -0500
-Received: from mail-vk0-x229.google.com ([2607:f8b0:400c:c05::229]:35537)
+	(envelope-from <phcoder@gmail.com>) id 1cauKx-0001md-02
+	for grub-devel@gnu.org; Mon, 06 Feb 2017 20:12:52 -0500
+Received: from mail-ua0-x236.google.com ([2607:f8b0:400c:c08::236]:35769)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <phcoder@gmail.com>) id 1cat4l-0005Bk-WF
-	for grub-devel@gnu.org; Mon, 06 Feb 2017 18:52:04 -0500
-Received: by mail-vk0-x229.google.com with SMTP id x75so67014540vke.2
-	for <grub-devel@gnu.org>; Mon, 06 Feb 2017 15:52:03 -0800 (PST)
+	(Exim 4.71) (envelope-from <phcoder@gmail.com>) id 1cauKw-0001mO-Pb
+	for grub-devel@gnu.org; Mon, 06 Feb 2017 20:12:50 -0500
+Received: by mail-ua0-x236.google.com with SMTP id y9so74205891uae.2
+	for <grub-devel@gnu.org>; Mon, 06 Feb 2017 17:12:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
-	h=mime-version:from:date:message-id:subject:to;
-	bh=mDFKb1d6S0byWf2U8KferD8OMozoUbtooWaXDcSDB8c=;
-	b=V/unIiMIzmQbALsNcTRIvkV1OxWI5k7DC0tCxWsSUCoGIu0VmhGKTfoyTq4IFDOykD
-	LZ2VKPCRG/PVMuNpV8l8lDh+13Nwk5fTciTE3ie37XqPRCr2sldIT9TCfo1xRkYCx9Ff
-	VsR9gPT1cRPa3IgR+SqhGmZY/Uxm8WiyqZUWVqcM9WNro/P/qDL9aVNR5ddwCTLOzVzQ
-	UUFWtQrb7ojhPcXF57sKx4aCUnMllS7gNzZV280BS3EOBlhoCUct9R4Qhn/+LOj7us4d
-	UjYAr/E2pC2xEN4Dj1EtWnokAIhQl5hEbQvL0vxidX5it2u+gUWDER6+f86tmVEhI9+K
-	yPpw==
+	h=mime-version:references:in-reply-to:from:date:message-id:subject:to; 
+	bh=5Ohn0qWpXVprycl/d/4ady7fw3MCtBE2G9Dx4YIiSrg=;
+	b=p8UVwgajQte2I9FD0fxfobaJQ1gk27UTmhbEkbFaxtUcdswgzeLBRvjJoJc0hg/dk9
+	8XXZoOU/bH3ULQbzLHfWYqKatHkDpq85J1Nsi36HdMr++vnBKsyOQsrIYyOmP7t3ar+Y
+	N94fbY2+qT5LKrp1p59Or07HQLuqEVrNevMrSxgbA6WdgSYzKM6FccBftYSw3gmbNeiJ
+	/gTIp1c6+1qInbMBjGTHnPG9fXk7ihhtWHUBIm8Q4UvhO8n0wTq7eohhxeoG3ya8Au55
+	8VQkfNOFE+TfobjNJaL7POcYVbEhDi0hircUEM8BL0sS1xDGg4dyuH9np456Xuuq8ZrN
+	NvTA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20161025;
-	h=x-gm-message-state:mime-version:from:date:message-id:subject:to;
-	bh=mDFKb1d6S0byWf2U8KferD8OMozoUbtooWaXDcSDB8c=;
-	b=O8Pd3iNv7xGvc2wsUP4kwwm/KEurGij4zLbC5grJi/5s/Fnha1FzJD1jj4A7DR/3Wa
-	i9ZrVrbMKyiWwNVagv/zDvCERrSVOUMMD0rD/uQ5JrAJeQiy/MjNAzaISbrolWrt5ApJ
-	j/GrFafAYHK03Bhb3esUBP7xtCNePswkMsXyWL/ExNKem6wu71IPSm+PrHiB6XZTSqFF
-	kuakpJqvZep7iexf22Amj34tYlNzTL4nR5zgXq88HohDEzeBQF61VfVbEK301YNtvLqt
-	cs0Pl3uS6HUat1ZzmsaOav/TkEc4hVslfQHZIF9Nh30j3L7qHHlnfUckTfVX8lIP+u1l
-	M4hQ==
-X-Gm-Message-State: AMke39kTh/0hfqAu6zfcx5vaPfSYgO8S/As8gn+h1o6vWZDagHNdWyCff+tglUj/yRR0S0+me3/EFHb4R8NxFg==
-X-Received: by 10.31.21.84 with SMTP id 81mr5997449vkv.17.1486425122964; Mon,
-	06 Feb 2017 15:52:02 -0800 (PST)
+	h=x-gm-message-state:mime-version:references:in-reply-to:from:date
+	:message-id:subject:to;
+	bh=5Ohn0qWpXVprycl/d/4ady7fw3MCtBE2G9Dx4YIiSrg=;
+	b=UET2++q1QXct+RMfqERyXhiOxDvYMa0JtwogNfU/16TacLPbBNoBc0rP6hK3kTNQ3a
+	0mTqZO4RWjwwtd7lyBJg39uCut3HO8VjT9HMB94Ixaf/WJry/gOIzZIhV4lUjcRftNRk
+	3hpR33OapcuFb8uyydkb2nWqpCwXoOoWoALuGfLKcwL8uAlqVNZKZ26cdhogNAkSDxFS
+	yl4e7cEo6Cnpc1CLNJGh2BkOhlRUhDheORoTXxqdkz0M6qfACKZzNloYECkAjjExVA4Q
+	zRL4Ssnutz6vwrc004CioUDraoU6y1E1j3I70VXWmwGz6xgtJOmo/wyP39SD0G0Fdm6C
+	reOA==
+X-Gm-Message-State: AIkVDXJu+23+n365NZgQxl1xfJg6IJS0+usYkTIAG3t2EBkQWuKKqnNstJzdN9Vl30s7J5J3atumlZa40rKTFQ==
+X-Received: by 10.176.67.193 with SMTP id l59mr6544625ual.0.1486429969840;
+	Mon, 06 Feb 2017 17:12:49 -0800 (PST)
 MIME-Version: 1.0
+References: <CAEaD8JOvBOos-tQWjF8XBuQnyA2O3rXdRfdT2QDYdwR4L+H-rw@mail.gmail.com>
+	<CAPeXnHt2Pa8u-e4FG+RnCAZvpyfsGjMMj9brpt=5qAGzwTff6w@mail.gmail.com>
+	<CAEaD8JO7mkz+oJU89iXcrtQiCM3i813C4J828U9o6d8AU7GQHg@mail.gmail.com>
+	<CAPeXnHtj-TLsnqPO95pLWo3UrQ1+S6ZGpa+tdzjtD7Rj-e-hhA@mail.gmail.com>
+	<CAEaD8JPfk_QUVXbcFg1yN2-_Bdr0niyKW92xzn1BC7xSZ1gP+A@mail.gmail.com>
+	<20170204212359.GA11656@srcf.ucam.org>
+	<CAEaD8JNkw386SMmADrC_EHj9GvmydW_ahDVgmo24yKQ+c0+x_g@mail.gmail.com>
+	<CAEaD8JO+U4-jmZ4p6iK9zcsEpNht5Hi69WzYuM4yEEKdkNwFjQ@mail.gmail.com>
+	<20170206164338.GA4484@srcf.ucam.org>
+	<CAEaD8JPpP2kqt9Ad7dnvi=23RJGFvOFv-Y3zVE3XqfJukcrpKg@mail.gmail.com>
+	<20170206221014.GB15789@srcf.ucam.org>
+In-Reply-To: <20170206221014.GB15789@srcf.ucam.org>
 From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Mon, 06 Feb 2017 23:51:52 +0000
-Message-ID: <CAEaD8JPwUY5epqJ+=Qsmjx4C=aXJvAV2m6Ru7p1z_ndCQSpsAw@mail.gmail.com>
-Subject: xen: Fix parsing of XZ kernel.
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary=001a11430488708bea0547e55158
+Date: Tue, 07 Feb 2017 01:12:39 +0000
+Message-ID: <CAEaD8JM1WB4V7ezFp4UFKznuw+z3-SrHJLrh1j7i69-jz3W7UA@mail.gmail.com>
+Subject: Re: Support for TPM measurements on UEFI systems
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: multipart/alternative; boundary=001a114bd27056009f0547e672cc
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2607:f8b0:400c:c05::229
+X-Received-From: 2607:f8b0:400c:c08::236
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -56,134 +69,148 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 06 Feb 2017 23:52:12 -0000
+X-List-Received-Date: Tue, 07 Feb 2017 01:12:53 -0000
 
---001a11430488708bea0547e55158
+--001a114bd27056009f0547e672cc
 Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-In case of xz, the uncompressed size is appended to xz data which confuses
-our xz decompressor. Trim it.
+Le Mon, Feb 6, 2017 =C3=A0 11:11 PM, Matthew Garrett <mjg59@srcf.ucam.org> =
+a
+=C3=A9crit :
 
-Daniel, Andrei, Alexander, do you agree that this should go into 2.02?
----
- grub-core/loader/i386/xen_file.c | 30 ++++++++++++++++++++++++------
- 1 file changed, 24 insertions(+), 6 deletions(-)
+> On Mon, Feb 06, 2017 at 07:58:37PM +0000, Vladimir 'phcoder' Serbinenko
+> wrote:
+> > On Mon, 6 Feb 2017, 17:44 Matthew Garrett <mjg59@srcf.ucam.org> wrote:
+> >
+> > > On Sun, Feb 05, 2017 at 01:28:20PM +0000, Vladimir 'phcoder' Serbinen=
+ko
+> > > wrote:
+> > > > See verify.h for the interface. Obviously if you need changes in th=
+e
+> API,
+> > > > please say.
+> > >
+> > > I think that's a starting point, but it doesn't seem sufficient for
+> some
+> > > of the cases I care about. For instance, measuring boot state isn't
+> just
+> > > about the files that are read - we also need to measure the commands
+> > > that grub runs and the command line passed to the kernel, for instanc=
+e.
+> > >
+> > Those can be added as separate non-file verification hooks if they are
+> > needed.
+>
+> Ok. In that case I think this can probably work. I'll try porting it
+> over.
+>
+I added string verification. Now it verifies kernel command line but can be
+extended to other stuff.
 
-diff --git a/grub-core/loader/i386/xen_file.c
-b/grub-core/loader/i386/xen_file.c
-index 37f9ad8..eabaf8f 100644
---- a/grub-core/loader/i386/xen_file.c
-+++ b/grub-core/loader/i386/xen_file.c
-@@ -26,6 +26,8 @@ grub_xen_file (grub_file_t file)
-   grub_elf_t elf;
-   struct linux_kernel_header lh;
-   grub_file_t off_file;
-+  grub_uint32_t payload_offset, payload_length;
-+  grub_uint8_t magic[6];
+>
+> > > Ideally we'd also have more context available in order to make a bett=
+er
+> > > decision about which PCR to measure something into, but I can't think
+> of
+> > > a good way to do that simply by hooking open. That also seems to make
+> it
+> > > difficult to implement a handler that should only be verifying some
+> > > objects - for instance, a UEFI secure boot handler only wants to veri=
+fy
+> > > the kernel (or something that's chainloaded) and ignore everything
+> else.
+> > >
+> > This branch adds additional parameter to open that indicates what's the
+> > file will be used for (kernel, initrd, ...). In which cases doesn't it
+> > provide enough context?
+>
+> Sorry, yes, I missed the previous commit. I think that's enough.
+>
+> --
+> Matthew Garrett | mjg59@srcf.ucam.org
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
-   elf = grub_elf_file (file, file->name);
-   if (elf)
-@@ -46,20 +48,36 @@ grub_xen_file (grub_file_t file)
-       return NULL;
-     }
-
--  if (lh.payload_length < 4)
-+  payload_length = lh.payload_length;
-+  payload_offset = (lh.setup_sects + 1) * 512
-+    + lh.payload_offset;
-+
-+  if (payload_length < sizeof (magic))
-     {
-       grub_error (GRUB_ERR_BAD_OS, "payload too short");
-       return NULL;
-     }
-
-   grub_dprintf ("xen", "found bzimage payload 0x%llx-0x%llx\n",
-- (unsigned long long) (lh.setup_sects + 1) * 512
-- + lh.payload_offset,
-+ (unsigned long long) payload_offset,
-  (unsigned long long) lh.payload_length);
-
--  off_file = grub_file_offset_open (file, (lh.setup_sects + 1) * 512
--    + lh.payload_offset,
--    lh.payload_length);
-+  grub_file_seek (file, payload_offset);
-+
-+  if (grub_file_read (file, &magic, sizeof (magic)) != sizeof (magic))
-+    {
-+      if (!grub_errno)
-+ grub_error (GRUB_ERR_BAD_OS, N_("premature end of file %s"),
-+    file->name);
-+      goto fail;
-+    }
-+
-+  /* Kernel suffixes xz payload with their uncompressed size.
-+     Trim it.  */
-+  if (grub_memcmp (magic, "\3757zXZ\0", 6) == 0)
-+    payload_length -= 4;
-+  off_file = grub_file_offset_open (file, payload_offset,
-+    payload_length);
-   if (!off_file)
-     goto fail;
-
--- 
-2.9.3
-
---001a11430488708bea0547e55158
+--001a114bd27056009f0547e672cc
 Content-Type: text/html; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-<div dir=3D"ltr"><div>In case of xz, the uncompressed size is appended to x=
-z data which confuses<br></div><div>our xz decompressor. Trim it.</div><div=
-><br></div><div>Daniel, Andrei, Alexander, do you agree that this should go=
- into 2.02?</div><div>---</div><div>=C2=A0grub-core/loader/i386/xen_file.c =
-| 30 ++++++++++++++++++++++++------</div><div>=C2=A01 file changed, 24 inse=
-rtions(+), 6 deletions(-)</div><div><br></div><div>diff --git a/grub-core/l=
-oader/i386/xen_file.c b/grub-core/loader/i386/xen_file.c</div><div>index 37=
-f9ad8..eabaf8f 100644</div><div>--- a/grub-core/loader/i386/xen_file.c</div=
-><div>+++ b/grub-core/loader/i386/xen_file.c</div><div>@@ -26,6 +26,8 @@ gr=
-ub_xen_file (grub_file_t file)</div><div>=C2=A0 =C2=A0grub_elf_t elf;</div>=
-<div>=C2=A0 =C2=A0struct linux_kernel_header lh;</div><div>=C2=A0 =C2=A0gru=
-b_file_t off_file;</div><div>+ =C2=A0grub_uint32_t payload_offset, payload_=
-length;</div><div>+ =C2=A0grub_uint8_t magic[6];</div><div>=C2=A0</div><div=
->=C2=A0 =C2=A0elf =3D grub_elf_file (file, file-&gt;name);</div><div>=C2=A0=
- =C2=A0if (elf)</div><div>@@ -46,20 +48,36 @@ grub_xen_file (grub_file_t fi=
-le)</div><div>=C2=A0 =C2=A0 =C2=A0 =C2=A0return NULL;</div><div>=C2=A0 =C2=
-=A0 =C2=A0}</div><div>=C2=A0</div><div>- =C2=A0if (lh.payload_length &lt; 4=
-)</div><div>+ =C2=A0payload_length =3D lh.payload_length;</div><div>+ =C2=
-=A0payload_offset =3D (lh.setup_sects + 1) * 512</div><div>+ =C2=A0 =C2=A0+=
- lh.payload_offset;</div><div>+</div><div>+ =C2=A0if (payload_length &lt; s=
-izeof (magic))</div><div>=C2=A0 =C2=A0 =C2=A0{</div><div>=C2=A0 =C2=A0 =C2=
-=A0 =C2=A0grub_error (GRUB_ERR_BAD_OS, &quot;payload too short&quot;);</div=
-><div>=C2=A0 =C2=A0 =C2=A0 =C2=A0return NULL;</div><div>=C2=A0 =C2=A0 =C2=
-=A0}</div><div>=C2=A0</div><div>=C2=A0 =C2=A0grub_dprintf (&quot;xen&quot;,=
- &quot;found bzimage payload 0x%llx-0x%llx\n&quot;,</div><div>-<span class=
-=3D"Apple-tab-span" style=3D"white-space:pre">		</span>(unsigned long long)=
- (lh.setup_sects + 1) * 512</div><div>-<span class=3D"Apple-tab-span" style=
-=3D"white-space:pre">		</span>+ lh.payload_offset,</div><div>+<span class=
-=3D"Apple-tab-span" style=3D"white-space:pre">		</span>(unsigned long long)=
- payload_offset,</div><div>=C2=A0<span class=3D"Apple-tab-span" style=3D"wh=
-ite-space:pre">		</span>(unsigned long long) lh.payload_length);</div><div>=
-=C2=A0</div><div>- =C2=A0off_file =3D grub_file_offset_open (file, (lh.setu=
-p_sects + 1) * 512</div><div>-<span class=3D"Apple-tab-span" style=3D"white=
--space:pre">				</span> =C2=A0 =C2=A0+ lh.payload_offset,</div><div>-<span =
-class=3D"Apple-tab-span" style=3D"white-space:pre">				</span> =C2=A0 =C2=
-=A0lh.payload_length);</div><div>+ =C2=A0grub_file_seek (file, payload_offs=
-et);</div><div>+</div><div>+ =C2=A0if (grub_file_read (file, &amp;magic, si=
-zeof (magic)) !=3D sizeof (magic))</div><div>+ =C2=A0 =C2=A0{</div><div>+ =
-=C2=A0 =C2=A0 =C2=A0if (!grub_errno)</div><div>+<span class=3D"Apple-tab-sp=
-an" style=3D"white-space:pre">	</span>grub_error (GRUB_ERR_BAD_OS, N_(&quot=
-;premature end of file %s&quot;),</div><div>+<span class=3D"Apple-tab-span"=
- style=3D"white-space:pre">		</span> =C2=A0 =C2=A0file-&gt;name);</div><div=
->+ =C2=A0 =C2=A0 =C2=A0goto fail;</div><div>+ =C2=A0 =C2=A0}</div><div>+</d=
-iv><div>+ =C2=A0/* Kernel suffixes xz payload with their uncompressed size.=
-</div><div>+ =C2=A0 =C2=A0 Trim it. =C2=A0*/</div><div>+ =C2=A0if (grub_mem=
-cmp (magic, &quot;\3757zXZ\0&quot;, 6) =3D=3D 0)</div><div>+ =C2=A0 =C2=A0p=
-ayload_length -=3D 4;</div><div>+ =C2=A0off_file =3D grub_file_offset_open =
-(file, payload_offset,</div><div>+<span class=3D"Apple-tab-span" style=3D"w=
-hite-space:pre">				</span> =C2=A0 =C2=A0payload_length);</div><div>=C2=A0 =
-=C2=A0if (!off_file)</div><div>=C2=A0 =C2=A0 =C2=A0goto fail;</div><div>=C2=
-=A0</div><div>--=C2=A0</div><div>2.9.3</div><div><br></div></div>
+<div dir=3D"ltr"><br><br><div class=3D"gmail_quote"><div dir=3D"ltr">Le=C2=
+=A0Mon, Feb 6, 2017 =C3=A0=C2=A011:11 PM, Matthew Garrett &lt;<a href=3D"ma=
+ilto:mjg59@srcf.ucam.org">mjg59@srcf.ucam.org</a>&gt; a =C3=A9crit=C2=A0:<b=
+r></div><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border=
+-left:1px #ccc solid;padding-left:1ex">On Mon, Feb 06, 2017 at 07:58:37PM +=
+0000, Vladimir &#39;phcoder&#39; Serbinenko wrote:<br class=3D"gmail_msg">
+&gt; On Mon, 6 Feb 2017, 17:44 Matthew Garrett &lt;<a href=3D"mailto:mjg59@=
+srcf.ucam.org" class=3D"gmail_msg" target=3D"_blank">mjg59@srcf.ucam.org</a=
+>&gt; wrote:<br class=3D"gmail_msg">
+&gt;<br class=3D"gmail_msg">
+&gt; &gt; On Sun, Feb 05, 2017 at 01:28:20PM +0000, Vladimir &#39;phcoder&#=
+39; Serbinenko<br class=3D"gmail_msg">
+&gt; &gt; wrote:<br class=3D"gmail_msg">
+&gt; &gt; &gt; See verify.h for the interface. Obviously if you need change=
+s in the API,<br class=3D"gmail_msg">
+&gt; &gt; &gt; please say.<br class=3D"gmail_msg">
+&gt; &gt;<br class=3D"gmail_msg">
+&gt; &gt; I think that&#39;s a starting point, but it doesn&#39;t seem suff=
+icient for some<br class=3D"gmail_msg">
+&gt; &gt; of the cases I care about. For instance, measuring boot state isn=
+&#39;t just<br class=3D"gmail_msg">
+&gt; &gt; about the files that are read - we also need to measure the comma=
+nds<br class=3D"gmail_msg">
+&gt; &gt; that grub runs and the command line passed to the kernel, for ins=
+tance.<br class=3D"gmail_msg">
+&gt; &gt;<br class=3D"gmail_msg">
+&gt; Those can be added as separate non-file verification hooks if they are=
+<br class=3D"gmail_msg">
+&gt; needed.<br class=3D"gmail_msg">
+<br class=3D"gmail_msg">
+Ok. In that case I think this can probably work. I&#39;ll try porting it<br=
+ class=3D"gmail_msg">
+over.<br class=3D"gmail_msg"></blockquote><div>I added string verification.=
+ Now it verifies kernel command line but can be extended to other stuff.=C2=
+=A0</div><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;borde=
+r-left:1px #ccc solid;padding-left:1ex">
+<br class=3D"gmail_msg">
+&gt; &gt; Ideally we&#39;d also have more context available in order to mak=
+e a better<br class=3D"gmail_msg">
+&gt; &gt; decision about which PCR to measure something into, but I can&#39=
+;t think of<br class=3D"gmail_msg">
+&gt; &gt; a good way to do that simply by hooking open. That also seems to =
+make it<br class=3D"gmail_msg">
+&gt; &gt; difficult to implement a handler that should only be verifying so=
+me<br class=3D"gmail_msg">
+&gt; &gt; objects - for instance, a UEFI secure boot handler only wants to =
+verify<br class=3D"gmail_msg">
+&gt; &gt; the kernel (or something that&#39;s chainloaded) and ignore every=
+thing else.<br class=3D"gmail_msg">
+&gt; &gt;<br class=3D"gmail_msg">
+&gt; This branch adds additional parameter to open that indicates what&#39;=
+s the<br class=3D"gmail_msg">
+&gt; file will be used for (kernel, initrd, ...). In which cases doesn&#39;=
+t it<br class=3D"gmail_msg">
+&gt; provide enough context?<br class=3D"gmail_msg">
+<br class=3D"gmail_msg">
+Sorry, yes, I missed the previous commit. I think that&#39;s enough.<br cla=
+ss=3D"gmail_msg">
+<br class=3D"gmail_msg">
+--<br class=3D"gmail_msg">
+Matthew Garrett | <a href=3D"mailto:mjg59@srcf.ucam.org" class=3D"gmail_msg=
+" target=3D"_blank">mjg59@srcf.ucam.org</a><br class=3D"gmail_msg">
+<br class=3D"gmail_msg">
+_______________________________________________<br class=3D"gmail_msg">
+Grub-devel mailing list<br class=3D"gmail_msg">
+<a href=3D"mailto:Grub-devel@gnu.org" class=3D"gmail_msg" target=3D"_blank"=
+>Grub-devel@gnu.org</a><br class=3D"gmail_msg">
+<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
+rrer" class=3D"gmail_msg" target=3D"_blank">https://lists.gnu.org/mailman/l=
+istinfo/grub-devel</a><br class=3D"gmail_msg">
+</blockquote></div></div>
 
---001a11430488708bea0547e55158--
+--001a114bd27056009f0547e672cc--
 
