@@ -1,41 +1,62 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1cbvU1-0008Ei-JW
-	for mharc-grub-devel@gnu.org; Thu, 09 Feb 2017 15:38:25 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:37903)
+	id 1cc3DC-0006ne-FG
+	for mharc-grub-devel@gnu.org; Thu, 09 Feb 2017 23:53:34 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:35107)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <93sam@debian.org>) id 1cbvTz-0008Ec-HT
-	for grub-devel@gnu.org; Thu, 09 Feb 2017 15:38:24 -0500
+	(envelope-from <bruce.dubbs@gmail.com>) id 1cc3DA-0006nR-DD
+	for grub-devel@gnu.org; Thu, 09 Feb 2017 23:53:33 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <93sam@debian.org>) id 1cbvTw-00043m-Eb
-	for grub-devel@gnu.org; Thu, 09 Feb 2017 15:38:23 -0500
-Received: from cheddar.halon.org.uk ([93.93.131.118]:39607)
+	(envelope-from <bruce.dubbs@gmail.com>) id 1cc3D7-0000jN-Ct
+	for grub-devel@gnu.org; Thu, 09 Feb 2017 23:53:32 -0500
+Received: from mail-oi0-x230.google.com ([2607:f8b0:4003:c06::230]:36622)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <93sam@debian.org>) id 1cbvTw-0003tg-7i
-	for grub-devel@gnu.org; Thu, 09 Feb 2017 15:38:20 -0500
-Received: from bsmtp by cheddar.halon.org.uk with local-bsmtp (Exim 4.84_2)
-	(envelope-from <93sam@debian.org>)
-	id 1cbvTl-0007ZQ-Ri; Thu, 09 Feb 2017 20:38:09 +0000
-Received: from steve by tack.mossbank.org.uk with local (Exim 4.84_2)
-	(envelope-from <93sam@debian.org>)
-	id 1cbvSp-0003LH-O4; Thu, 09 Feb 2017 20:37:11 +0000
-Date: Thu, 9 Feb 2017 20:37:11 +0000
-From: Steve McIntyre <93sam@debian.org>
-To: Andrei Borzenkov <arvidjaar@gmail.com>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH] Make grub-install check for errors from efibootmgr
-Message-ID: <20170209203705.GY12912@einval.com>
-References: <1485803091-13678-1-git-send-email-93sam@debian.org>
-	<86064712-98a6-0d06-4c53-b7889c3c3d26@gmail.com>
+	(Exim 4.71) (envelope-from <bruce.dubbs@gmail.com>)
+	id 1cc3D7-0000iV-8O
+	for grub-devel@gnu.org; Thu, 09 Feb 2017 23:53:29 -0500
+Received: by mail-oi0-x230.google.com with SMTP id u143so14785504oif.3
+	for <grub-devel@gnu.org>; Thu, 09 Feb 2017 20:53:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
+	h=to:from:subject:message-id:date:user-agent:mime-version
+	:content-transfer-encoding;
+	bh=9noh6+0viO7E0B5gi23A5YfLDwzkDHEuxWb2HFM1h3k=;
+	b=eg3hKL2TS2y6HhCYnU3HqfhwcJ/l8DVZn0/ARblaWgRRPJrlujF5tAuvBjiGGEXtJL
+	ePHyfcA7wLQtNFUgi7TOZA/gFuQWyrpizDmmDgfRQ5wsK99s50LsBs/SXzksQ1IbUuxC
+	32Oth3ckloekWyDM9ougAOfJ0IK70KYn1FDnaAHA/NWHXlyM0pw25MR8d26ljfjbjHc8
+	5G4bpzUuw7AFn458knJEfhbtaDAQRU8vJ68eMXeRzqXJQ9/pqQTYemxmSG5fpYShN0RX
+	oCJb8lIlYi1E7WWmt2OedyjqnIJEB3Ni969Uvk8jZvQnyyk6fH6I0kE+mQucVrD3W8qa
+	epOA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20161025;
+	h=x-gm-message-state:to:from:subject:message-id:date:user-agent
+	:mime-version:content-transfer-encoding;
+	bh=9noh6+0viO7E0B5gi23A5YfLDwzkDHEuxWb2HFM1h3k=;
+	b=Nf+BEh+ttqmHTMW3FEec5cmIsd/w3LU4q7zyzZpkqKAMwhBGHFEUG7BXPDe/SZ8aEK
+	d6fGSygiuHYgnA2LVb8IOSkphfIIE0Fz/CbTdwdZmRL07e99+POLs8BceZTArWDOL2EW
+	BSF/4baHSzC56u3UE1JoQceb+RYjfpqkRtxjSuaaXCOjnxDvfx18New3+Im/plPz3kEW
+	z94BEt17tv6V7fylBeMRdlMcnDB0rVvWO5Hu6DNhgkdqF3/3RVK2JA4cx8T6FSj+6QoH
+	wbnv6qeo9ZKrIVNxkasrZqUHF11mj6tzKLvTl1r16c5qAfl/Z6IUT4DUoVYn/RZ1tXin
+	zCLQ==
+X-Gm-Message-State: AMke39kfoGBmm54Lg7QFIYl1WjWrl1NsiUEUaC5mebverdYAwLJN7k4KFKrWHGzST53ucA==
+X-Received: by 10.202.72.23 with SMTP id v23mr3881583oia.116.1486702406923;
+	Thu, 09 Feb 2017 20:53:26 -0800 (PST)
+Received: from [192.168.0.76] (cpe-70-123-244-133.satx.res.rr.com.
+	[70.123.244.133])
+	by smtp.gmail.com with ESMTPSA id e69sm385345ote.7.2017.02.09.20.53.26
+	for <grub-devel@gnu.org>
+	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Thu, 09 Feb 2017 20:53:26 -0800 (PST)
+To: The development of GNU GRUB <grub-devel@gnu.org>
+From: Bruce Dubbs <bruce.dubbs@gmail.com>
+Subject: Grub 2.02
+Message-ID: <589D4740.3040903@gmail.com>
+Date: Thu, 9 Feb 2017 22:53:20 -0600
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:42.0) Gecko/20100101
+	Firefox/42.0 SeaMonkey/2.39
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <86064712-98a6-0d06-4c53-b7889c3c3d26@gmail.com>
-X-attached: none
-User-Agent: Mutt/1.5.23 (2014-03-12)
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-	[fuzzy]
-X-Received-From: 93.93.131.118
+X-Received-From: 2607:f8b0:4003:c06::230
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -47,58 +68,14 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 09 Feb 2017 20:38:24 -0000
+X-List-Received-Date: Fri, 10 Feb 2017 04:53:33 -0000
 
-On Thu, Feb 09, 2017 at 09:52:40PM +0300, Andrei Borzenkov wrote:
->30.01.2017 22:04, Steve McIntyre пишет:
->> Code is currently ignoring errors from efibootmgr, giving users
->> clearly bogus output like:
->> 
->>         Setting up grub-efi-amd64 (2.02~beta3-4) ...
->>         Installing for x86_64-efi platform.
->>         Could not delete variable: No space left on device
->>         Could not prepare Boot variable: No space left on device
->>         Installation finished. No error reported.
->> 
->> and then potentially unbootable systems. If efibootmgr fails,
->> grub-install should know that and report it!
->
->This looks more or less cosmetic to me. First, errors are displayed to
->user so it is not that user is not aware.
+Is there an estimated time frame for the release of the stable 2.02 
+version of grub?
 
-Maybe, maybe not - if this occurs in the middle of a set of package
-installations or upgrades on a system, text like this will get lost.
+The Linux From Scratch project is planning a new release around March 1st 
+and would really like to update to a grub stable release.
 
->Second, efibootmgr is more or less optional. This is convenient but
->by far not the only one possibility to use newly installed
->grub.
-
-If you're running on a UEFI system, this is anything *but* optional.
-
->Third, even successful execution of efibootmgr does not mean it will
->actually boot grub - there are enough systems out there that will
->simply ditch grub entry and replace it with hard coded Windows one.
-
-That's not an excuse for not catching errors on systems that *are*
-working.
-
->So I'm fine with changing "no error reported" to "efibootmgr invocation
->failed; check your firmware settings" or similar, but I am not sure we
->need to abort grub-install in this case. What exact problem do you solve
->by aborting?
-
-You pick up an error correctly, and report it upwards so that other
-programs calling grub-install can reliably check for errors, and maybe
-deal with those errors.
-
-I don't see why it's a problem to actually handle errors properly?
-
-In Debian we're seeing quite a few people reporting problems in this
-area. It would be better to catch and handle errors better here. See
-https://bugs.debian.org/852513 for an example.
-
--- 
-Steve McIntyre, Cambridge, UK.                                steve@einval.com
-You raise the blade, you make the change... You re-arrange me 'til I'm sane...
-
+   -- Bruce Dubbs
+      linuxfromscratch.org
 
