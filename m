@@ -1,63 +1,46 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ccZLf-00050S-U2
-	for mharc-grub-devel@gnu.org; Sat, 11 Feb 2017 10:12:27 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:59960)
+	id 1ccZZZ-0000VK-7J
+	for mharc-grub-devel@gnu.org; Sat, 11 Feb 2017 10:26:49 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:35052)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1ccZLc-0004yK-1w
-	for grub-devel@gnu.org; Sat, 11 Feb 2017 10:12:26 -0500
+	(envelope-from <andy@strugglers.net>) id 1ccZZW-0000VE-VD
+	for grub-devel@gnu.org; Sat, 11 Feb 2017 10:26:48 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1ccZLZ-00081q-Pi
-	for grub-devel@gnu.org; Sat, 11 Feb 2017 10:12:24 -0500
-Received: from mail-wr0-x234.google.com ([2a00:1450:400c:c0c::234]:34938)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <leif.lindholm@linaro.org>)
-	id 1ccZLZ-0007zq-Ex
-	for grub-devel@gnu.org; Sat, 11 Feb 2017 10:12:21 -0500
-Received: by mail-wr0-x234.google.com with SMTP id 89so126539201wrr.2
-	for <grub-devel@gnu.org>; Sat, 11 Feb 2017 07:12:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linaro.org; s=google;
-	h=date:from:to:cc:subject:message-id:references:mime-version
-	:content-disposition:content-transfer-encoding:in-reply-to
-	:user-agent; bh=qp3hDfnKhBaNkxUqqgLEH9YKMVED2sZlyVmoqGniPjU=;
-	b=aloSoaVcy2p/AZAIha7aW2H7LOshGH4NjBnj6nV8CL1dez2PjPBdoYFa39zUdFJftt
-	4b6Aksw6Ft7Zoz4eKeBwhd5HgBqo5wcAjMCMzkeqWMm3+lOCdNIFDSc8jtSpdLmZ896z
-	6umhYAvCsD3coOkzMELIXw/WFQSiOjxL2nD9s=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20161025;
-	h=x-gm-message-state:date:from:to:cc:subject:message-id:references
-	:mime-version:content-disposition:content-transfer-encoding
-	:in-reply-to:user-agent;
-	bh=qp3hDfnKhBaNkxUqqgLEH9YKMVED2sZlyVmoqGniPjU=;
-	b=N72tDNjEcj5SuztNP9Q9mba9/rG8G8YfKFPLBZspDz+e+KZ7ie5ZiExoNEyXAALZyE
-	E6fHhj8+W7XSi4hRZSYtOezs+0qNZJHBa3949ft+GFHFE5oHYEsJCVPs3unUqcWqsgu7
-	c6t5dDC+VOLYY3dngZK4RxkScIwSXoIWSkxFqbqW5HOXH1J0zTEIs0YaUKNK/kGfLqSb
-	HumEcBuZxNb9vRA0/hFa7DnysJUfol2GkinoVQ9zu2VkgpKQlQtdhOHXITW5Thitie/I
-	2GEXY+1Cc/a4IMQEyTHxHrqYZY6lF5h3OFQY+sbfRRopGk8lhlcU4CF8xYrFs5xADZJa
-	Av/g==
-X-Gm-Message-State: AMke39kUUvxTm/2M3KoNor8qOoi5UvuSrmdUXqTEP52mf03aAWp7VhMJ6Qk5K63Ys1ZXHp8Z
-X-Received: by 10.223.136.109 with SMTP id e42mr12478222wre.14.1486825938495; 
-	Sat, 11 Feb 2017 07:12:18 -0800 (PST)
-Received: from bivouac.eciton.net (bivouac.eciton.net.
-	[2a00:1098:0:86:1000:23:0:2]) by smtp.gmail.com with ESMTPSA id
-	n18sm3522592wra.64.2017.02.11.07.12.17
-	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Sat, 11 Feb 2017 07:12:17 -0800 (PST)
-Date: Sat, 11 Feb 2017 15:12:16 +0000
-From: Leif Lindholm <leif.lindholm@linaro.org>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Cc: Steve McIntyre <93sam@debian.org>
-Subject: Re: [PATCH] Make grub-install check for errors from efibootmgr
-Message-ID: <20170211151216.GT16034@bivouac.eciton.net>
-References: <1485803091-13678-1-git-send-email-93sam@debian.org>
-	<86064712-98a6-0d06-4c53-b7889c3c3d26@gmail.com>
+	(envelope-from <andy@strugglers.net>) id 1ccZZV-0002wc-I8
+	for grub-devel@gnu.org; Sat, 11 Feb 2017 10:26:46 -0500
+Received: from mail.bitfolk.com ([2001:ba8:1f1:f019::25]:36554)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <andy@strugglers.net>) id 1ccZZV-0002wC-7b
+	for grub-devel@gnu.org; Sat, 11 Feb 2017 10:26:45 -0500
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=bitfolk.com;
+	s=alpha; 
+	h=In-Reply-To:Content-Transfer-Encoding:Content-Type:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date;
+	bh=iAcy6HnnskgPLyCG/XcqiyoKRTyobuZ7ZDSQkVMVRhM=; 
+	b=UJFGwQSEAnG8PJi0yq2CGgAaFL1PajB2kEKXvu5LtuneUhrJU3PGnzmTAgpw5BDrZJ5Y70DVvPMYYKWclgDqwd0w6s+LEq8xmw/4xhnPvyoA4dMwDwullWCyP/hg1sHM//VEHwQYCVwt6mvGmCLEsCO/vVnG9VyYoI1FiAh7z/QhoToXP+PL9xHyhgBWvNOu44RgwZ/RK6z/rNWxw59d4a1/Zq5zCtyKz8ZQPBZrvkL0POnAp2NCBlaIiw5scw3Y0hDgv7N4M62xj/7YOZmtIHDed4AiOycTjeXavougXf26ew9P+vEMXaJkDEcB0BJq7wb0Y52RgPbbMyta3kpdNQ==;
+Received: from andy by mail.bitfolk.com with local (Exim 4.72)
+	(envelope-from <andy@strugglers.net>)
+	id 1ccZZT-00045t-VG; Sat, 11 Feb 2017 15:26:43 +0000
+Date: Sat, 11 Feb 2017 15:26:43 +0000
+From: Andy Smith <andy@strugglers.net>
+To: Andrei Borzenkov <arvidjaar@gmail.com>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: pvgrub2 legacy_configfile issues: /sbin/init exec error -8
+Message-ID: <20170211152643.GH1804@bitfolk.com>
+References: <20170211135314.GY21587@bitfolk.com>
+	<ea0a82ac-4879-df9c-8f00-64901dd4dbd6@gmail.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <86064712-98a6-0d06-4c53-b7889c3c3d26@gmail.com>
-User-Agent: Mutt/1.5.23 (2014-03-12)
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2a00:1450:400c:c0c::234
+In-Reply-To: <ea0a82ac-4879-df9c-8f00-64901dd4dbd6@gmail.com>
+OpenPGP: id=BF15490B; url=http://strugglers.net/~andy/pubkey.asc
+X-URL: http://strugglers.net/wiki/User:Andy
+User-Agent: Mutt/1.5.20 (2009-06-14)
+X-SA-Exim-Connect-IP: <locally generated>
+X-SA-Exim-Mail-From: andy@strugglers.net
+X-SA-Exim-Scanned: No (on mail.bitfolk.com); SAEximRunCond expanded to false
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6.x
+X-Received-From: 2001:ba8:1f1:f019::25
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -69,229 +52,64 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 11 Feb 2017 15:12:26 -0000
+X-List-Received-Date: Sat, 11 Feb 2017 15:26:48 -0000
 
-On Thu, Feb 09, 2017 at 09:52:40PM +0300, Andrei Borzenkov wrote:
-> 30.01.2017 22:04, Steve McIntyre пишет:
-> > Code is currently ignoring errors from efibootmgr, giving users
-> > clearly bogus output like:
-> > 
-> >         Setting up grub-efi-amd64 (2.02~beta3-4) ...
-> >         Installing for x86_64-efi platform.
-> >         Could not delete variable: No space left on device
-> >         Could not prepare Boot variable: No space left on device
-> >         Installation finished. No error reported.
-> > 
-> > and then potentially unbootable systems. If efibootmgr fails,
-> > grub-install should know that and report it!
-> 
-> This looks more or less cosmetic to me. First, errors are displayed to
-> user so it is not that user is not aware.
+Hi Andrei,
 
-I doubt most users pay any attention to what's printed during system
-installation if it finishes with a message saying it has completed
-successfully. Current grub-install behaviour prevents the installer
-system from automatically detecting when efibootmgr reports an error.
+On Sat, Feb 11, 2017 at 05:46:03PM +0300, Andrei Borzenkov wrote:
+> What happens if you load the same kernel manually in dom0?
 
-> Second, efibootmgr is more or
-> less optional. This is convenient but by far not the only one
-> possibility to use newly installed grub.
+When I do:
 
-Sure, and you can install grub-bios by hex-editing a bootsector and
-dd:ing it onto the drive. That doesn't make it a relevant installation
-method. There is one relevant installation method for UEFI systems,
-and it depends on efibootmgr.
+sudo /usr/lib/xen-4.4/bin/pygrub -n /dev/myvg/debtest1_xvda
 
-> Third, even successful
-> execution of efibootmgr does not mean it will actually boot grub - there
-> are enough systems out there that will simply ditch grub entry and
-> replace it with hard coded Windows one.
+I get:
 
-Not only is this factually incorrect (there is no hard-coded Windows
-entry, it's called the removable media path), it's beside the point.
+linux (kernel '<kernel:/boot/vmlinuz-3.16.0-4-amd64>')(ramdisk '<ramdisk:/boot/initrd.img-3.16.0-4-amd64>')(args 'root=UUID=38420e46-6123-477d-ba23-baeba8ac0d59 ro')
 
-There are some broken systems. Which as it happens Steve has
-implemented support in Debian for dealing with. That does not mean
-that the mechanism that works on the vast majority of them, _and_
-grub-install explicitly uses, should be considered some form of
-mythical creature.
+(as mentioned, if I boot it with pygrub then it works)
 
-> So I'm fine with changing "no error reported" to "efibootmgr invocation
-> failed; check your firmware settings" or similar, but I am not sure we
-> need to abort grub-install in this case. What exact problem do you solve
-> by aborting?
+Putting that directly in a Xen guest config file like:
 
-Giving the installation system the ability to automatically detect
-when the installation has verifiably failed and the system is left
-unbootable?
+$ sudo kpartx -va /dev/mapper/myvg-debtest1_xvda add map myvg-debtest1_xvda1 (253:29): 0 10483712 linear /dev/mapper/myvg-debtest1_xvda 2048
+$ sudo mount /dev/mapper/myvg-debtest1_xvda1 /mnt/xen
+$ sudo cp /mnt/xen/boot/vmlinuz-3.16.0-4-amd64 /tmp/kernel
+$ sudo cp /mnt/xen/boot/initrd.img-3.16.0-4-amd64 /tmp/initrd
+$ cat /etc/xen/debtest1.conf
+name       = "debtest1"
+memory     = 1024
+vcpus      = 2
+vif        = [ … ]
+kernel     = '/tmp/kernel'
+ramdisk    = '/tmp/initrd'
+extra      = 'root=UUID=38420e46-6123-477d-ba23-baeba8ac0d59 ro'
+disk       = [ "phy:/dev/myvg/debtest1_xvda,xvda,w",
+               "phy:/dev/myvg/debtest1_xvdb,xvdb,w",
+               "phy:/dev/myvg/debtest1_xvdc,xvdc,w" ]
+on_poweroff = "preserve"
+on_reboot   = "preserve"
+on_crash    = "preserve"
 
-I wouldn't have though that to be a controversial position.
+This boots fine.
 
-Regards,
+What also works with the configuration in dom0 as described in
+previous email:
 
-Leif
+- Installing grub-xen in guest and chainloading to that
 
-> > Signed-off-by: Steve McIntyre <93sam@debian.org>
-> > ---
-> >  grub-core/osdep/unix/platform.c | 24 +++++++++++++++---------
-> >  include/grub/util/install.h     |  2 +-
-> >  util/grub-install.c             | 14 +++++++++++---
-> >  3 files changed, 27 insertions(+), 13 deletions(-)
-> > 
-> > diff --git a/grub-core/osdep/unix/platform.c b/grub-core/osdep/unix/platform.c
-> > index 28cb37e..f9c376c 100644
-> > --- a/grub-core/osdep/unix/platform.c
-> > +++ b/grub-core/osdep/unix/platform.c
-> > @@ -78,19 +78,20 @@ get_ofpathname (const char *dev)
-> >  		   dev);
-> >  }
-> >  
-> > -static void
-> > +static int
-> >  grub_install_remove_efi_entries_by_distributor (const char *efi_distributor)
-> >  {
-> >    int fd;
-> >    pid_t pid = grub_util_exec_pipe ((const char * []){ "efibootmgr", NULL }, &fd);
-> >    char *line = NULL;
-> >    size_t len = 0;
-> > +  int error = 0;
-> >  
-> >    if (!pid)
-> >      {
-> >        grub_util_warn (_("Unable to open stream from %s: %s"),
-> >  		      "efibootmgr", strerror (errno));
-> > -      return;
-> > +      return errno;
-> >      }
-> >  
-> >    FILE *fp = fdopen (fd, "r");
-> > @@ -98,7 +99,7 @@ grub_install_remove_efi_entries_by_distributor (const char *efi_distributor)
-> >      {
-> >        grub_util_warn (_("Unable to open stream from %s: %s"),
-> >  		      "efibootmgr", strerror (errno));
-> > -      return;
-> > +      return errno;
-> >      }
-> >  
-> >    line = xmalloc (80);
-> > @@ -119,23 +120,25 @@ grub_install_remove_efi_entries_by_distributor (const char *efi_distributor)
-> >        bootnum = line + sizeof ("Boot") - 1;
-> >        bootnum[4] = '\0';
-> >        if (!verbosity)
-> > -	grub_util_exec ((const char * []){ "efibootmgr", "-q",
-> > +	error = grub_util_exec ((const char * []){ "efibootmgr", "-q",
-> >  	      "-b", bootnum,  "-B", NULL });
-> >        else
-> > -	grub_util_exec ((const char * []){ "efibootmgr",
-> > +	error = grub_util_exec ((const char * []){ "efibootmgr",
-> >  	      "-b", bootnum, "-B", NULL });
-> >      }
-> >  
-> >    free (line);
-> > +  return error;
-> >  }
-> >  
-> > -void
-> > +int
-> >  grub_install_register_efi (grub_device_t efidir_grub_dev,
-> >  			   const char *efifile_path,
-> >  			   const char *efi_distributor)
-> >  {
-> >    const char * efidir_disk;
-> >    int efidir_part;
-> > +  int error = 0;
-> >    efidir_disk = grub_util_biosdisk_get_osdev (efidir_grub_dev->disk);
-> >    efidir_part = efidir_grub_dev->disk->partition ? efidir_grub_dev->disk->partition->number + 1 : 1;
-> >  
-> > @@ -151,23 +154,26 @@ grub_install_register_efi (grub_device_t efidir_grub_dev,
-> >    grub_util_exec ((const char * []){ "modprobe", "-q", "efivars", NULL });
-> >  #endif
-> >    /* Delete old entries from the same distributor.  */
-> > -  grub_install_remove_efi_entries_by_distributor (efi_distributor);
-> > +  error = grub_install_remove_efi_entries_by_distributor (efi_distributor);
-> > +  if (error)
-> > +    return error;
-> >  
-> >    char *efidir_part_str = xasprintf ("%d", efidir_part);
-> >  
-> >    if (!verbosity)
-> > -    grub_util_exec ((const char * []){ "efibootmgr", "-q",
-> > +    error = grub_util_exec ((const char * []){ "efibootmgr", "-q",
-> >  	  "-c", "-d", efidir_disk,
-> >  	  "-p", efidir_part_str, "-w",
-> >  	  "-L", efi_distributor, "-l", 
-> >  	  efifile_path, NULL });
-> >    else
-> > -    grub_util_exec ((const char * []){ "efibootmgr",
-> > +    error = grub_util_exec ((const char * []){ "efibootmgr",
-> >  	  "-c", "-d", efidir_disk,
-> >  	  "-p", efidir_part_str, "-w",
-> >  	  "-L", efi_distributor, "-l", 
-> >  	  efifile_path, NULL });
-> >    free (efidir_part_str);
-> > +  return error;
-> >  }
-> >  
-> >  void
-> > diff --git a/include/grub/util/install.h b/include/grub/util/install.h
-> > index 9f517a1..58648e2 100644
-> > --- a/include/grub/util/install.h
-> > +++ b/include/grub/util/install.h
-> > @@ -209,7 +209,7 @@ grub_install_get_default_x86_platform (void);
-> >  const char *
-> >  grub_install_get_default_powerpc_machtype (void);
-> >  
-> > -void
-> > +int
-> >  grub_install_register_efi (grub_device_t efidir_grub_dev,
-> >  			   const char *efifile_path,
-> >  			   const char *efi_distributor);
-> > diff --git a/util/grub-install.c b/util/grub-install.c
-> > index d87d228..7a7e67e 100644
-> > --- a/util/grub-install.c
-> > +++ b/util/grub-install.c
-> > @@ -2002,9 +2002,13 @@ main (int argc, char *argv[])
-> >  	  if (!removable && update_nvram)
-> >  	    {
-> >  	      /* Try to make this image bootable using the EFI Boot Manager, if available.  */
-> > -	      grub_install_register_efi (efidir_grub_dev,
-> > +	      int error = 0;
-> > +	      error = grub_install_register_efi (efidir_grub_dev,
-> >  					 "\\System\\Library\\CoreServices",
-> >  					 efi_distributor);
-> > +	      if (error)
-> > +	        grub_util_error (_("efibootmgr failed to register the boot entry: %s"),
-> > +				 strerror (error));
-> >  	    }
-> >  
-> >  	  grub_device_close (ins_dev);
-> > @@ -2094,6 +2098,7 @@ main (int argc, char *argv[])
-> >  	{
-> >  	  char * efifile_path;
-> >  	  char * part;
-> > +	  int error = 0;
-> >  
-> >  	  /* Try to make this image bootable using the EFI Boot Manager, if available.  */
-> >  	  if (!efi_distributor || efi_distributor[0] == '\0')
-> > @@ -2110,8 +2115,11 @@ main (int argc, char *argv[])
-> >  			  efidir_grub_dev->disk->name,
-> >  			  (part ? ",": ""), (part ? : ""));
-> >  	  grub_free (part);
-> > -	  grub_install_register_efi (efidir_grub_dev,
-> > -				     efifile_path, efi_distributor);
-> > +	  error = grub_install_register_efi (efidir_grub_dev,
-> > +					     efifile_path, efi_distributor);
-> > +	  if (error)
-> > +	    grub_util_error (_("efibootmgr failed to register the boot entry: %s"),
-> > +			     strerror (error));
-> >  	}
-> >        break;
-> >  
-> > 
-> 
-> 
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
+- Installing grub-pc in guest and using "configfile
+  /boot/grub/grub.cfg"
+
+The only thing that I can't get working is "legacy_configfile
+/boot/grub/menu.lst"
+
+Here is what the config looks like if I interrupt the boot and go to
+edit it:
+
+set root='(hd0,1)'; set legacy_hdbias='0'
+legacy_kernel   '/boot/vmlinuz-3.16.0-4-amd64' '/boot/vmlinuz-3.16.0-4-amd64' 'root=UUID=38420e46-6123-477d-ba23-baeba8ac0d59' 'ro'
+legacy_initrd '/boot/initrd.img-3.16.0-4-amd64' '/boot/initrd.img-3.16.0-4-amd64'
+
+Cheers,
+Andy
 
