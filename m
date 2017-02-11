@@ -1,38 +1,38 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ccZZZ-0000VK-7J
-	for mharc-grub-devel@gnu.org; Sat, 11 Feb 2017 10:26:49 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:35052)
+	id 1ccbKm-0005l6-Sg
+	for mharc-grub-devel@gnu.org; Sat, 11 Feb 2017 12:19:40 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:51984)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <andy@strugglers.net>) id 1ccZZW-0000VE-VD
-	for grub-devel@gnu.org; Sat, 11 Feb 2017 10:26:48 -0500
+	(envelope-from <andy@strugglers.net>) id 1ccbKj-0005kc-Sq
+	for grub-devel@gnu.org; Sat, 11 Feb 2017 12:19:39 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <andy@strugglers.net>) id 1ccZZV-0002wc-I8
-	for grub-devel@gnu.org; Sat, 11 Feb 2017 10:26:46 -0500
-Received: from mail.bitfolk.com ([2001:ba8:1f1:f019::25]:36554)
+	(envelope-from <andy@strugglers.net>) id 1ccbKi-00024N-In
+	for grub-devel@gnu.org; Sat, 11 Feb 2017 12:19:37 -0500
+Received: from mail.bitfolk.com ([2001:ba8:1f1:f019::25]:35864)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <andy@strugglers.net>) id 1ccZZV-0002wC-7b
-	for grub-devel@gnu.org; Sat, 11 Feb 2017 10:26:45 -0500
+	(Exim 4.71) (envelope-from <andy@strugglers.net>) id 1ccbKi-00024B-94
+	for grub-devel@gnu.org; Sat, 11 Feb 2017 12:19:36 -0500
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=bitfolk.com;
 	s=alpha; 
-	h=In-Reply-To:Content-Transfer-Encoding:Content-Type:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date;
-	bh=iAcy6HnnskgPLyCG/XcqiyoKRTyobuZ7ZDSQkVMVRhM=; 
-	b=UJFGwQSEAnG8PJi0yq2CGgAaFL1PajB2kEKXvu5LtuneUhrJU3PGnzmTAgpw5BDrZJ5Y70DVvPMYYKWclgDqwd0w6s+LEq8xmw/4xhnPvyoA4dMwDwullWCyP/hg1sHM//VEHwQYCVwt6mvGmCLEsCO/vVnG9VyYoI1FiAh7z/QhoToXP+PL9xHyhgBWvNOu44RgwZ/RK6z/rNWxw59d4a1/Zq5zCtyKz8ZQPBZrvkL0POnAp2NCBlaIiw5scw3Y0hDgv7N4M62xj/7YOZmtIHDed4AiOycTjeXavougXf26ew9P+vEMXaJkDEcB0BJq7wb0Y52RgPbbMyta3kpdNQ==;
+	h=In-Reply-To:Content-Type:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date;
+	bh=gZL5mATe+tNB1U6U7xGTmraRi/X6v1pPCakjzMuLecY=; 
+	b=YPN0mUYCza8QUNbYb3ihALTido+ARQ7QMwVaG05RqxJdELbgDu0vtuM3FfU/Cek09xN5iG/+nXMbPpeQOB8P0Y4J7PFnWHxqNj9I/hBlIzeQsKllcv+lHeFe1hXndYmaEK+f1VFTJnFJai60b59h0du5Q7Au78rGj7THlaMEdi8DnDh4RnkNujfKxtY8DBarMJ8nEVi14bbEGMH8oujKSjzpgYk7QoXCtL9TQoNP9FC9RZCfULRyrQWf94D9hER3r6lWmqALaBAyLAvM9pFG5HSelqhml17UD/j7h/LuI33qbe3eUdZ9Z6xo5XCjNj2g0xyhdGO7kvJPHAVwVMV33w==;
 Received: from andy by mail.bitfolk.com with local (Exim 4.72)
 	(envelope-from <andy@strugglers.net>)
-	id 1ccZZT-00045t-VG; Sat, 11 Feb 2017 15:26:43 +0000
-Date: Sat, 11 Feb 2017 15:26:43 +0000
+	id 1ccbKg-000091-FM; Sat, 11 Feb 2017 17:19:34 +0000
+Date: Sat, 11 Feb 2017 17:19:34 +0000
 From: Andy Smith <andy@strugglers.net>
 To: Andrei Borzenkov <arvidjaar@gmail.com>
 Cc: The development of GNU GRUB <grub-devel@gnu.org>
 Subject: Re: pvgrub2 legacy_configfile issues: /sbin/init exec error -8
-Message-ID: <20170211152643.GH1804@bitfolk.com>
+Message-ID: <20170211171934.GJ1804@bitfolk.com>
 References: <20170211135314.GY21587@bitfolk.com>
 	<ea0a82ac-4879-df9c-8f00-64901dd4dbd6@gmail.com>
+	<20170211152643.GH1804@bitfolk.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <ea0a82ac-4879-df9c-8f00-64901dd4dbd6@gmail.com>
+In-Reply-To: <20170211152643.GH1804@bitfolk.com>
 OpenPGP: id=BF15490B; url=http://strugglers.net/~andy/pubkey.asc
 X-URL: http://strugglers.net/wiki/User:Andy
 User-Agent: Mutt/1.5.20 (2009-06-14)
@@ -52,64 +52,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 11 Feb 2017 15:26:48 -0000
+X-List-Received-Date: Sat, 11 Feb 2017 17:19:39 -0000
 
-Hi Andrei,
+Hello,
 
-On Sat, Feb 11, 2017 at 05:46:03PM +0300, Andrei Borzenkov wrote:
-> What happens if you load the same kernel manually in dom0?
+On Sat, Feb 11, 2017 at 03:26:43PM +0000, Andy Smith wrote:
+> Here is what the config looks like if I interrupt the boot and go to
+> edit it:
+> 
+> set root='(hd0,1)'; set legacy_hdbias='0'
+> legacy_kernel   '/boot/vmlinuz-3.16.0-4-amd64' '/boot/vmlinuz-3.16.0-4-amd64' 'root=UUID=38420e46-6123-477d-ba23-baeba8ac0d59' 'ro'
+> legacy_initrd '/boot/initrd.img-3.16.0-4-amd64' '/boot/initrd.img-3.16.0-4-amd64'
 
-When I do:
+Over on the xen-users list, Sarah Newman pointed out that the
+legacy_initrd line should not have a repeated argument:
 
-sudo /usr/lib/xen-4.4/bin/pygrub -n /dev/myvg/debtest1_xvda
+    https://lists.xenproject.org/archives/html/xen-users/2017-02/msg00029.html
 
-I get:
+If I edit away the repetition, so that the config line is:
 
-linux (kernel '<kernel:/boot/vmlinuz-3.16.0-4-amd64>')(ramdisk '<ramdisk:/boot/initrd.img-3.16.0-4-amd64>')(args 'root=UUID=38420e46-6123-477d-ba23-baeba8ac0d59 ro')
+legacy_initrd '/boot/initrd.img-3.16.0-4-amd64'
 
-(as mentioned, if I boot it with pygrub then it works)
+then this boots fine.
 
-Putting that directly in a Xen guest config file like:
+Should I report this in grub's bugzilla?
 
-$ sudo kpartx -va /dev/mapper/myvg-debtest1_xvda add map myvg-debtest1_xvda1 (253:29): 0 10483712 linear /dev/mapper/myvg-debtest1_xvda 2048
-$ sudo mount /dev/mapper/myvg-debtest1_xvda1 /mnt/xen
-$ sudo cp /mnt/xen/boot/vmlinuz-3.16.0-4-amd64 /tmp/kernel
-$ sudo cp /mnt/xen/boot/initrd.img-3.16.0-4-amd64 /tmp/initrd
-$ cat /etc/xen/debtest1.conf
-name       = "debtest1"
-memory     = 1024
-vcpus      = 2
-vif        = [ … ]
-kernel     = '/tmp/kernel'
-ramdisk    = '/tmp/initrd'
-extra      = 'root=UUID=38420e46-6123-477d-ba23-baeba8ac0d59 ro'
-disk       = [ "phy:/dev/myvg/debtest1_xvda,xvda,w",
-               "phy:/dev/myvg/debtest1_xvdb,xvdb,w",
-               "phy:/dev/myvg/debtest1_xvdc,xvdc,w" ]
-on_poweroff = "preserve"
-on_reboot   = "preserve"
-on_crash    = "preserve"
-
-This boots fine.
-
-What also works with the configuration in dom0 as described in
-previous email:
-
-- Installing grub-xen in guest and chainloading to that
-
-- Installing grub-pc in guest and using "configfile
-  /boot/grub/grub.cfg"
-
-The only thing that I can't get working is "legacy_configfile
-/boot/grub/menu.lst"
-
-Here is what the config looks like if I interrupt the boot and go to
-edit it:
-
-set root='(hd0,1)'; set legacy_hdbias='0'
-legacy_kernel   '/boot/vmlinuz-3.16.0-4-amd64' '/boot/vmlinuz-3.16.0-4-amd64' 'root=UUID=38420e46-6123-477d-ba23-baeba8ac0d59' 'ro'
-legacy_initrd '/boot/initrd.img-3.16.0-4-amd64' '/boot/initrd.img-3.16.0-4-amd64'
-
-Cheers,
+Thanks,
 Andy
 
