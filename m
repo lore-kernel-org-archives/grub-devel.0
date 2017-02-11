@@ -1,65 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1cccfY-00020H-BD
-	for mharc-grub-devel@gnu.org; Sat, 11 Feb 2017 13:45:12 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:36158)
+	id 1ccef6-0003Dg-IF
+	for mharc-grub-devel@gnu.org; Sat, 11 Feb 2017 15:52:52 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:56425)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1cccfW-0001yv-AD
-	for grub-devel@gnu.org; Sat, 11 Feb 2017 13:45:11 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1ccef4-0003CW-LV
+	for grub-devel@gnu.org; Sat, 11 Feb 2017 15:52:51 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1cccfT-00036H-93
-	for grub-devel@gnu.org; Sat, 11 Feb 2017 13:45:10 -0500
-Received: from mail-lf0-x243.google.com ([2a00:1450:4010:c07::243]:35673)
+	(envelope-from <arvidjaar@gmail.com>) id 1ccef1-0006yL-K5
+	for grub-devel@gnu.org; Sat, 11 Feb 2017 15:52:50 -0500
+Received: from mail-lf0-x241.google.com ([2a00:1450:4010:c07::241]:33101)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <arvidjaar@gmail.com>) id 1cccfT-00034X-1l
-	for grub-devel@gnu.org; Sat, 11 Feb 2017 13:45:07 -0500
-Received: by mail-lf0-x243.google.com with SMTP id v186so5320924lfa.2
-	for <grub-devel@gnu.org>; Sat, 11 Feb 2017 10:45:06 -0800 (PST)
+	(Exim 4.71) (envelope-from <arvidjaar@gmail.com>) id 1ccef1-0006xw-Cv
+	for grub-devel@gnu.org; Sat, 11 Feb 2017 15:52:47 -0500
+Received: by mail-lf0-x241.google.com with SMTP id x1so5508479lff.0
+	for <grub-devel@gnu.org>; Sat, 11 Feb 2017 12:52:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
-	h=subject:to:references:cc:from:message-id:date:user-agent
-	:mime-version:in-reply-to:content-transfer-encoding;
-	bh=Pxv8stArQQmVxyZWUQXOfHSPM2x86AOSJxsroG6fVmU=;
-	b=vRsGwF8r2pNCGceKldPOL+Y9JQiDDxtsCWuC8M5STlHngsAFXfy7Vduk5rglLnJlh/
-	7bSRkN5gBqIU7NZGIA4nOv0naWrrvcncpiwBYhrcwAbdL9tmLEbu+tIwTIzgSDNUknbk
-	k4B7AcbZ8qqbRMwTOZD5cxgmaiybA3rtLgoX/Opa3FbQN/KM4qv8whzXj/YpQDkckSyJ
-	odiZ0raO0k/B/y5gB2C4PSvxsfg2rHtTFAEzTsds22VP2ZBDzPazt5e8gzceqzayQEeA
-	WPDMypg4YIjndx64I+kVKeiWHaNht2u0qEbldMFnadPegAqYSxPauLYoPxpnzTAKgvAg
-	r6XQ==
+	h=from:to:subject:date:message-id;
+	bh=fgIj40LuH4tuTYVkcjo7I+5iAJKZqTAiZ2/Fce1vqxM=;
+	b=E4WjonvIhIiWuFrMol44yjj1Jo0T1q/gh2IINfe1j5iqUy6fkIPT8uxtf288ZtZHRH
+	B1/15Ibt1+/lJvA5h6ZskVWTBxBrQALr6P8bjVr6c/EAOYyW6EGi3shznZABJrGd4yTw
+	7g6ZaqTj2FTnCTjoUWjR6hjPy8fbd2qdap2GLlOkSD1XaxAE9IZacYeSWjYD+rxs1qPa
+	7torU/Q2hvzuzKAwzyXgDJFZfytc+InCJ+4W0wb5TzPY4aBkYupEZAWsPvNv4awNv2tl
+	BNkFcCluVO499dpdL7EFtodX9NH4LWGl5R0RQeWI2dFOUb3pGaKTTjT48RR7aVPgrFRi
+	uCXg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20161025;
-	h=x-gm-message-state:subject:to:references:cc:from:message-id:date
-	:user-agent:mime-version:in-reply-to:content-transfer-encoding;
-	bh=Pxv8stArQQmVxyZWUQXOfHSPM2x86AOSJxsroG6fVmU=;
-	b=q9LSqbl5G0K7PpKEy3iUXqN6P4NfmIIgc0H046bVYEWG/T6zchXCyiB9QG9ravewXH
-	1i36CPHT1Q2qn7Tye3zqk7TVOLq1DGDcSNIoN8HGrxWZmNtJxGzA15X76cPGTC9DWJPE
-	U/E52163y/8uoBSw9ahA3oxBorV8pZiTaa580hwjPDVgrz/0pveoahXxDyV58aE1Iwcd
-	VJA8BF7yR14gIE9L1M1uWtr5FdRuq4G86sVEjDvtl9cx1WV32OWCQlZinO8GkwtvZp9c
-	cxTtwIPSrv9a6g6qgnTAPcUeZso76MtfqbLcrixUrBDhXbFv8VTEUJmsRLZV+YFDik0r
-	ejiw==
-X-Gm-Message-State: AMke39muGQvyqA9w7cK5Cab44jchXliTxWB95IAxwFOKwyJLan4ywsj+vZ9OuC5P4CdkhQ==
-X-Received: by 10.46.69.7 with SMTP id s7mr5181467lja.44.1486838705230;
-	Sat, 11 Feb 2017 10:45:05 -0800 (PST)
-Received: from [192.168.1.6] (ppp109-252-90-129.pppoe.spdop.ru.
+	h=x-gm-message-state:from:to:subject:date:message-id;
+	bh=fgIj40LuH4tuTYVkcjo7I+5iAJKZqTAiZ2/Fce1vqxM=;
+	b=i/HROWENlrzkrsYYrXL8OT3Nas4txTARioE9w5x1jVEto+2Znxk+rnX+r1ivFyBSra
+	V/m5MKmKxL320/kO9rADxPmG9y48qCofSnc1GK+gXpNX5R4AlEfbHceAmrPgsy1Phh0R
+	iE0gzskOlitRSIhEcp97xEGNjC9sLvGXQWwoUtWasVUdcqf/00r/Y1iGLs4S2INlq1y4
+	zfZ/KWDPtHwdiQ0WqCX0ORF/XlFo8bk56YF2VDWcW6N4U9aznDXHO6KQbW2HI+fCC4WJ
+	YrQLNTVij3236K1EItp/gi2uxadqm6YMUzV+MFw0iD6nWIDae5t6LYXvOp6pPtSRGOcp
+	TzYw==
+X-Gm-Message-State: AMke39nc68RaZbBHHFTb181A84phEGkpQNDQydtWFolSMiaU7zeaVLBEmuKJcNwfeRSvVg==
+X-Received: by 10.25.56.21 with SMTP id f21mr1688448lfa.83.1486846365758;
+	Sat, 11 Feb 2017 12:52:45 -0800 (PST)
+Received: from localhost.localdomain (ppp109-252-90-129.pppoe.spdop.ru.
 	[109.252.90.129]) by smtp.gmail.com with ESMTPSA id
-	j123sm842427lfe.69.2017.02.11.10.45.04
-	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Sat, 11 Feb 2017 10:45:04 -0800 (PST)
-Subject: Re: pvgrub2 legacy_configfile issues: /sbin/init exec error -8
-To: Andy Smith <andy@strugglers.net>
-References: <20170211135314.GY21587@bitfolk.com>
-	<ea0a82ac-4879-df9c-8f00-64901dd4dbd6@gmail.com>
-	<20170211152643.GH1804@bitfolk.com> <20170211171934.GJ1804@bitfolk.com>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
+	v10sm1501683lja.14.2017.02.11.12.52.44 for <grub-devel@gnu.org>
+	(version=TLS1_2 cipher=ECDHE-RSA-AES128-SHA bits=128/128);
+	Sat, 11 Feb 2017 12:52:44 -0800 (PST)
 From: Andrei Borzenkov <arvidjaar@gmail.com>
-Message-ID: <c2aac08e-3249-c97f-ea41-be13c8c63991@gmail.com>
-Date: Sat, 11 Feb 2017 21:45:03 +0300
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:45.0) Gecko/20100101
-	Thunderbird/45.7.0
-MIME-Version: 1.0
-In-Reply-To: <20170211171934.GJ1804@bitfolk.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+To: grub-devel@gnu.org
+Subject: [PATCH] script: fix double free in lexer
+Date: Sat, 11 Feb 2017 23:52:39 +0300
+Message-Id: <1486846359-28406-1-git-send-email-arvidjaar@gmail.com>
+X-Mailer: git-send-email 2.7.4
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2a00:1450:4010:c07::243
+X-Received-From: 2a00:1450:4010:c07::241
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -71,42 +60,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 11 Feb 2017 18:45:11 -0000
+X-List-Received-Date: Sat, 11 Feb 2017 20:52:51 -0000
 
-11.02.2017 20:19, Andy Smith пишет:
-> Hello,
-> 
-> On Sat, Feb 11, 2017 at 03:26:43PM +0000, Andy Smith wrote:
->> Here is what the config looks like if I interrupt the boot and go to
->> edit it:
->>
->> set root='(hd0,1)'; set legacy_hdbias='0'
->> legacy_kernel   '/boot/vmlinuz-3.16.0-4-amd64' '/boot/vmlinuz-3.16.0-4-amd64' 'root=UUID=38420e46-6123-477d-ba23-baeba8ac0d59' 'ro'
->> legacy_initrd '/boot/initrd.img-3.16.0-4-amd64' '/boot/initrd.img-3.16.0-4-amd64'
-> 
-> Over on the xen-users list, Sarah Newman pointed out that the
-> legacy_initrd line should not have a repeated argument:
-> 
->     https://lists.xenproject.org/archives/html/xen-users/2017-02/msg00029.html
-> 
-> If I edit away the repetition, so that the config line is:
-> 
-> legacy_initrd '/boot/initrd.img-3.16.0-4-amd64'
-> 
-> then this boots fine.
-> 
+yylex_destroy() already frees scanner.
 
-This was explicitly added in commit
-9fb175ed9a48102543867f8006842628cc41217c. I do not understand the
-purpose of this (is there any requirement that multiboot kernel/module
-gets its name as the first parameter?)
+Found by: Coverity scan.
+CID: 176636
 
-@Vladimir? Either we need to revert this, or add similar handling to
-legacy_initrd, but I miss why we need it in the first place.
+---
+ grub-core/script/lexer.c | 1 -
+ 1 file changed, 1 deletion(-)
 
-> Should I report this in grub's bugzilla?
-> 
-
-Sure. Although I still wonder why it fails. I.e. kernel should simply
-extract the same initrd content twice, why it causes such effect?
+diff --git a/grub-core/script/lexer.c b/grub-core/script/lexer.c
+index 89cf677..c6bd317 100644
+--- a/grub-core/script/lexer.c
++++ b/grub-core/script/lexer.c
+@@ -251,7 +251,6 @@ grub_script_lexer_init (struct grub_parser_param *parser, char *script,
+     {
+       parser->lexerstate = 0;
+       yylex_destroy (lexerstate->yyscanner);
+-      grub_free (lexerstate->yyscanner);
+       grub_free (lexerstate->text);
+       grub_free (lexerstate);
+       return 0;
+-- 
+tg: (5298187..) coverity/176636 (depends on: master)
 
