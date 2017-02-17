@@ -1,56 +1,61 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1cegHa-0001qq-Vr
-	for mharc-grub-devel@gnu.org; Fri, 17 Feb 2017 06:00:59 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:55235)
+	id 1cepHV-0001af-IX
+	for mharc-grub-devel@gnu.org; Fri, 17 Feb 2017 15:37:29 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:58625)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <ignat@cloudflare.com>) id 1cegHY-0001pN-C0
-	for grub-devel@gnu.org; Fri, 17 Feb 2017 06:00:57 -0500
+	(envelope-from <adrian15sgd@gmail.com>) id 1cepHT-0001Yz-9l
+	for grub-devel@gnu.org; Fri, 17 Feb 2017 15:37:28 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <ignat@cloudflare.com>) id 1cegHW-0002z1-I0
-	for grub-devel@gnu.org; Fri, 17 Feb 2017 06:00:56 -0500
-Received: from mail-qk0-x22b.google.com ([2607:f8b0:400d:c09::22b]:35969)
+	(envelope-from <adrian15sgd@gmail.com>) id 1cepHQ-00040Y-3Z
+	for grub-devel@gnu.org; Fri, 17 Feb 2017 15:37:27 -0500
+Received: from mail-wr0-x236.google.com ([2a00:1450:400c:c0c::236]:34565)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <ignat@cloudflare.com>)
-	id 1cegHW-0002yj-Cg
-	for grub-devel@gnu.org; Fri, 17 Feb 2017 06:00:54 -0500
-Received: by mail-qk0-x22b.google.com with SMTP id 11so40363966qkl.3
-	for <grub-devel@gnu.org>; Fri, 17 Feb 2017 03:00:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cloudflare.com; s=google;
-	h=mime-version:in-reply-to:references:from:date:message-id:subject:to
-	:cc; bh=M3IgtCsjkHWqdaoPs0pi9ouUwp4Rbj3Ht137zz25D5E=;
-	b=wvF+UU5MfdNCXHZGuZF9xGBhoBoXLIQ+d50lBaOSbtNORcmMwrKSXLZEW+L4E8dOw2
-	tOIT+GUpt8WzxsN72b0xem6Ez5YC25ilbPn5tf2tGSh3LAGXVgsyB5WTReX6HkkYAYXF
-	nZ87xDGJ739ZJ2QT5nRRRZ7E3UvhcMoSGf/tg=
+	(Exim 4.71) (envelope-from <adrian15sgd@gmail.com>)
+	id 1cepHP-0003zv-T5
+	for grub-devel@gnu.org; Fri, 17 Feb 2017 15:37:24 -0500
+Received: by mail-wr0-x236.google.com with SMTP id z61so36075611wrc.1
+	for <grub-devel@gnu.org>; Fri, 17 Feb 2017 12:37:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
+	h=message-id:date:from:user-agent:mime-version:to:subject
+	:content-transfer-encoding;
+	bh=Eok//9ll8ES7vwc48yvVJ1O+z+JOry/UCtkG3+SKolY=;
+	b=Ox88XGASha8fcpHPTAXAAeuCNI9+dJSN8uyW51NcMZHSaCkAOu/mXTrK50c8+gKUSn
+	3igM7HJqNUpgFEirFSpCXjOhZkEnrDMZ16UUZa9CanguNTQUS18k3CPgg/B0IqM9ZyyS
+	0j64pvsDYjbyxWu5i48AEklgOYPsyaBsTAv+QAdc8TKO+MWL6dfRgeYOI4YKYPf5Oz6i
+	RBLTfojzf4D7vbG06LqFk0cTvrqw7MVvoU2bfV4Rg0DcLvSsiTOWpB0cTOxM2L+fSjge
+	to7nrr/AX2CHHNtqqH3w7rz130O/pYiMKmYeD5DTS9YvHGB7b35Bt5LtbIo4E+3hJDAQ
+	EdhQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20161025;
-	h=x-gm-message-state:mime-version:in-reply-to:references:from:date
-	:message-id:subject:to:cc;
-	bh=M3IgtCsjkHWqdaoPs0pi9ouUwp4Rbj3Ht137zz25D5E=;
-	b=LiXaxe8ZLx4OJHmtTUERjzRz6JXcYDtFCeXO9pLdHcsHF9cxTggjfEUFchv2iMYyqO
-	0NhOVugAkGCTcn1Q1F1+3EtajjJC9XkDe/WduXArkXlDOHZviWeCG9uAXTyI1GOuzMhk
-	BSaxclGDN+j7OUACh+WDSX6781b5eebEYJcphtnMav+mAdmAVQ8jE0UBUbPpS6YFJ48t
-	H+S8SsvrJ/dq+3F0/x/z90TvsBGW8IzvUrcVceyxqqPQv/1kwoDvseVCTuCgpkt9AxjI
-	FyB8m+O9eoOJ1RV/tHQXXP9DydWz+/ZK7OMSezovLVOZAUhkZzxAQQbLGkWyAwLUeyf9
-	lZRQ==
-X-Gm-Message-State: AMke39mwQkTYYGArVtJAkJ/xWy7hAmucQD3sj25X6z4FGzfVfd20ozci1wEjJpzSQxyRh9edZf4UQnRmjOoR99Eu
-X-Received: by 10.55.143.3 with SMTP id r3mr7108299qkd.152.1487329253238; Fri,
-	17 Feb 2017 03:00:53 -0800 (PST)
+	h=x-gm-message-state:message-id:date:from:user-agent:mime-version:to
+	:subject:content-transfer-encoding;
+	bh=Eok//9ll8ES7vwc48yvVJ1O+z+JOry/UCtkG3+SKolY=;
+	b=dLYB0N6t/mAO2QAQ4UGSwSqjqVxlhPVqKDmd5NPuD5fRZf7kxfCGyDUKX9pH2OuL7m
+	kXNvXZgxYdjIREYp+KUtSs3vPB9JzavrdPmlqCEdwPv8Kkx55j3GFQ7X5p6B8ylvlBwW
+	3KpjM1wJ+1dr04oSvyNqkiNhNCJM5lLRiTLXG915vtOtQUV9MvWemA0/84N9RElmIg2B
+	jPIonRQ/ZHLrPXEIg/iikAGsZnWznfDwDgQ9Vn6DZtUM3xkz3fUFs97akVK/dvyW9C6d
+	SvGVZFujZMJvQWRqUy+gzykRhp38dqPb55loIVcBFhcxmfLcwbz0GvUYSvlGRK+rNb5M
+	gR0A==
+X-Gm-Message-State: AMke39nYhTqnPEF60ozAuR2YUDyqIRBwNel0RkjuDrpKBXQG90DnF9Scj9GiDPrM0UjnZg==
+X-Received: by 10.223.163.136 with SMTP id l8mr8627438wrb.42.1487363842512;
+	Fri, 17 Feb 2017 12:37:22 -0800 (PST)
+Received: from [192.168.10.45] (79.red-193-152-181.dynamicip.rima-tde.net.
+	[193.152.181.79]) by smtp.gmail.com with ESMTPSA id
+	q4sm14268961wrc.35.2017.02.17.12.37.21 for <grub-devel@gnu.org>
+	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Fri, 17 Feb 2017 12:37:21 -0800 (PST)
+Message-ID: <58A75EFF.2010209@gmail.com>
+Date: Fri, 17 Feb 2017 21:37:19 +0100
+From: adrian15 <adrian15sgd@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:31.0) Gecko/20100101 Icedove/31.8.0
 MIME-Version: 1.0
-Received: by 10.237.60.67 with HTTP; Fri, 17 Feb 2017 03:00:52 -0800 (PST)
-In-Reply-To: <702eddb8-f354-00c3-4f83-c4af91c20a34@secunet.com>
-References: <aa5822cd-df9a-2827-91f8-0ab19de8d6a9@secunet.com>
-	<20170216220336.GA31716@router-fw-old.local.net-space.pl>
-	<702eddb8-f354-00c3-4f83-c4af91c20a34@secunet.com>
-From: Ignat Korchagin <ignat@cloudflare.com>
-Date: Fri, 17 Feb 2017 11:00:52 +0000
-Message-ID: <CALrw=nFWX-jpWWpPTFxN9xNU-yQy2BeXYaW+2u_oy6A0LpJRxA@mail.gmail.com>
-Subject: Re: UEFI secure boot
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Cc: Daniel Kiper <dkiper@net-space.pl>
-Content-Type: multipart/alternative; boundary=94eb2c083da6cdef2b0548b7d388
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Subject: Super Grub2 Disk 2.02s7 released (GRUB 2.02~rc1)
+Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2607:f8b0:400d:c09::22b
+X-Received-From: 2a00:1450:400c:c0c::236
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -62,156 +67,51 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 17 Feb 2017 11:00:58 -0000
+X-List-Received-Date: Fri, 17 Feb 2017 20:37:28 -0000
 
---94eb2c083da6cdef2b0548b7d388
-Content-Type: text/plain; charset=UTF-8
+Super Grub2 Disk 2.02s7 has been released.
+Downloads and more details here: 
+http://www.supergrubdisk.org/2017/02/17/super-grub2-disk-2-02s7-released/
 
-I tried to submit a patch some time ago, where you can get SecureBoot and
-SetupMode variables from GRUB shell and config file:
-http://lists.gnu.org/archive/html/grub-devel/2016-01/msg00078.html
+Super Grub2 Disk is a live cd that helps you to boot into most any 
+Operating System (OS) even if you cannot boot into it by normal means.
 
-It was abandoned for some reason.
+At its core it uses GRUB 2.
 
-Also, I think recent patches proposed by Matthew Garrett also allow to do
-this
+This last version features GRUB 2.02~rc1 which was recently announced.
 
-On Fri, Feb 17, 2017 at 8:17 AM, Dennis Wassenberg <
-dennis.wassenberg@secunet.com> wrote:
+   You can test GRUB in many ways, installing it on your system might be 
+one of them. Probably it's the best one because you hardly use GRUB as 
+if it was a live cd/usb. But sometimes this is not possible.
 
-> Hi, Daniel,
->
-> On 16.02.2017 23:03, Daniel Kiper wrote:
-> > On Thu, Feb 16, 2017 at 09:21:19AM +0100, Dennis Wassenberg wrote:
-> >> Hi all,
-> >>
-> >> I have a question regarding grub2 in relation with UEFI secure boot. I
-> >> do use a grub2 efi binary which is signed with sbsigntools. If the grub2
-> >> starts I think there is in general no information about that the grub2
-> >> is booted in secure boot environment.
-> >
-> > Why do you need that?
-> Just to show that it is booted in secure mode. In general there are only
-> a few devices which shows at the beginning that secureboot is active. So
-> maybe it makes sense to show it at the booted efi application. If a user
-> is interested in knowing if it is active or not he has to enter the
-> Setup. In case of Lenovo there it is not shown directly if secureboot is
-> active or not. At the secureboot tab there is shown that secureboot is
-> enabled or not and if secureboot is in custom mode or setup mode. I
-> believe that not every user known what this means. Thats why I think a
-> hint if secureboot is currently active or not would make sense.
-> >
-> >> Is there a possibility to show that in grub2? I found no way to do that.
-> >
-> > If there is an use case why not.
-> Would this be a use case?
-> >
-> >> Are you interested in having the possibility to show the uefi secure
-> >> boot status (e.g. EFI variable secureboot)?
-> >
-> > I am going to work on shim protocol verification for Multiboot2
-> > compatible images. I hope that it will be taken into GRUB2 2.03.
-> Ah ok.
-> >
-> > Daniel
->
-> Thank you for your response.
->
-> Best regards,
-> Dennis
-> >
-> > _______________________________________________
-> > Grub-devel mailing list
-> > Grub-devel@gnu.org
-> > https://lists.gnu.org/mailman/listinfo/grub-devel
-> >
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->
 
---94eb2c083da6cdef2b0548b7d388
-Content-Type: text/html; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
 
-<div dir=3D"ltr">I tried to submit a patch some time ago, where you can get=
- SecureBoot and SetupMode variables from GRUB shell and config file:<div><a=
- href=3D"http://lists.gnu.org/archive/html/grub-devel/2016-01/msg00078.html=
-">http://lists.gnu.org/archive/html/grub-devel/2016-01/msg00078.html</a><br=
-></div><div><br></div><div>It was abandoned for some reason.</div><div><br>=
-</div><div>Also, I think recent patches proposed by Matthew Garrett=C2=A0al=
-so allow to do this</div></div><div class=3D"gmail_extra"><br><div class=3D=
-"gmail_quote">On Fri, Feb 17, 2017 at 8:17 AM, Dennis Wassenberg <span dir=
-=3D"ltr">&lt;<a href=3D"mailto:dennis.wassenberg@secunet.com" target=3D"_bl=
-ank">dennis.wassenberg@secunet.com</a>&gt;</span> wrote:<br><blockquote cla=
-ss=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;pa=
-dding-left:1ex">Hi, Daniel,<br>
-<br>
-On 16.02.2017 23:03, Daniel Kiper wrote:<br>
-&gt; On Thu, Feb 16, 2017 at 09:21:19AM +0100, Dennis Wassenberg wrote:<br>
-&gt;&gt; Hi all,<br>
-&gt;&gt;<br>
-&gt;&gt; I have a question regarding grub2 in relation with UEFI secure boo=
-t. I<br>
-&gt;&gt; do use a grub2 efi binary which is signed with sbsigntools. If the=
- grub2<br>
-&gt;&gt; starts I think there is in general no information about that the g=
-rub2<br>
-&gt;&gt; is booted in secure boot environment.<br>
-&gt;<br>
-&gt; Why do you need that?<br>
-Just to show that it is booted in secure mode. In general there are only<br=
->
-a few devices which shows at the beginning that secureboot is active. So<br=
->
-maybe it makes sense to show it at the booted efi application. If a user<br=
->
-is interested in knowing if it is active or not he has to enter the<br>
-Setup. In case of Lenovo there it is not shown directly if secureboot is<br=
->
-active or not. At the secureboot tab there is shown that secureboot is<br>
-enabled or not and if secureboot is in custom mode or setup mode. I<br>
-believe that not every user known what this means. Thats why I think a<br>
-hint if secureboot is currently active or not would make sense.<br>
-&gt;<br>
-&gt;&gt; Is there a possibility to show that in grub2? I found no way to do=
- that.<br>
-&gt;<br>
-&gt; If there is an use case why not.<br>
-Would this be a use case?<br>
-&gt;<br>
-&gt;&gt; Are you interested in having the possibility to show the uefi secu=
-re<br>
-&gt;&gt; boot status (e.g. EFI variable secureboot)?<br>
-&gt;<br>
-&gt; I am going to work on shim protocol verification for Multiboot2<br>
-&gt; compatible images. I hope that it will be taken into GRUB2 2.03.<br>
-Ah ok.<br>
-&gt;<br>
-&gt; Daniel<br>
-<br>
-Thank you for your response.<br>
-<br>
-Best regards,<br>
-Dennis<br>
-&gt;<br>
-&gt; ______________________________<wbr>_________________<br>
-&gt; Grub-devel mailing list<br>
-&gt; <a href=3D"mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br>
-&gt; <a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"n=
-oreferrer" target=3D"_blank">https://lists.gnu.org/mailman/<wbr>listinfo/gr=
-ub-devel</a><br>
-&gt;<br>
-<br>
-______________________________<wbr>_________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br>
-<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
-rrer" target=3D"_blank">https://lists.gnu.org/mailman/<wbr>listinfo/grub-de=
-vel</a><br>
-</blockquote></div><br></div>
 
---94eb2c083da6cdef2b0548b7d388--
+   By the means of using Super Grub2 Disk, which it's a live cd/usb you 
+can easily test it and see if there are some problems on this version 
+without even touching your hard disk.
+
+   You probably want to use the options:
+* Boot manually...
+* grub.cfg (GRUB2 configuration files)
+
+to examine how GRUB 2.02~rc1 deals with your current grub.cfg file 
+compared to your current installed GRUB.
+
+
+
+
+   Disclaimer: Although we use upstream GRUB sources at 2.02~rc1 git tag 
+as a base for building Super Grub2 Disk this should not be considered as 
+an official GRUB release. If you ever report a bug based on your Super 
+Grub2 Disk 2.02s7 experience please mention it just in case the problem 
+might arise because of different ./configure switches used.
+
+   Note: In order to put Super Grub2 Disk image into a usb device use 
+'dd' command. Be aware that your usb device will be completely erased.
+
+adrian15
+-- 
+Support free software. Donate to Super Grub Disk. Apoya el software 
+libre. Dona a Super Grub Disk. http://www.supergrubdisk.org/donate/
 
