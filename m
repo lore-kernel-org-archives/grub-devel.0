@@ -1,43 +1,52 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1cfVGh-0007vJ-IH
-	for mharc-grub-devel@gnu.org; Sun, 19 Feb 2017 12:27:27 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:38278)
+	id 1cfszS-0005wZ-Nw
+	for mharc-grub-devel@gnu.org; Mon, 20 Feb 2017 13:47:14 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:39550)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <cjwatson@ubuntu.com>) id 1cfVGf-0007uv-8g
-	for grub-devel@gnu.org; Sun, 19 Feb 2017 12:27:26 -0500
+	(envelope-from <dkiper@net-space.pl>) id 1cfszQ-0005t6-Se
+	for grub-devel@gnu.org; Mon, 20 Feb 2017 13:47:14 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <cjwatson@ubuntu.com>) id 1cfVGb-0006tD-AD
-	for grub-devel@gnu.org; Sun, 19 Feb 2017 12:27:25 -0500
-Received: from b-painless.mh.aa.net.uk ([81.187.30.52]:48490)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <cjwatson@ubuntu.com>) id 1cfVGb-0006sz-4P
-	for grub-devel@gnu.org; Sun, 19 Feb 2017 12:27:21 -0500
-Received: from
-	3.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.4.1.b.e.2.f.f.b.0.b.8.0.1.0.0.2.ip6.arpa
-	([2001:8b0:bff2:eb14::3] helo=riva.pelham.vpn.ucam.org)
-	by b-painless.mh.aa.net.uk with esmtps
-	(TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128) (Exim 4.84_2)
-	(envelope-from <cjwatson@ubuntu.com>) id 1cfVGa-0006Uw-8l
-	for grub-devel@gnu.org; Sun, 19 Feb 2017 17:27:20 +0000
-Received: from ns1.pelham.vpn.ucam.org ([172.20.153.2] helo=riva.ucam.org)
-	by riva.pelham.vpn.ucam.org with esmtp (Exim 4.84_2)
-	(envelope-from <cjwatson@ubuntu.com>) id 1cfVGX-0002oD-CS
-	for grub-devel@gnu.org; Sun, 19 Feb 2017 17:27:17 +0000
-Date: Sun, 19 Feb 2017 17:27:17 +0000
-From: Colin Watson <cjwatson@ubuntu.com>
-To: grub-devel@gnu.org
-Subject: Re: kernel build still pulls in host includes even with -nostdinc
-Message-ID: <20170219172717.GA8796@riva.ucam.org>
-References: <ddaf2e0c-e8ba-fe59-4774-38426bcee865@gmail.com>
-	<CAEaD8JPXFF61YGLkwkzAoLv_YyGm2xZdB3RJbORWo7XB3Ky6aA@mail.gmail.com>
-MIME-Version: 1.0
+	(envelope-from <dkiper@net-space.pl>) id 1cfszN-0001cR-Pa
+	for grub-devel@gnu.org; Mon, 20 Feb 2017 13:47:12 -0500
+Received: from boksu.net-space.pl ([185.15.1.105]:47594)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
+	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1cfszN-0001c3-DD
+	for grub-devel@gnu.org; Mon, 20 Feb 2017 13:47:09 -0500
+Received: (from localhost user: 'dkiper' uid#4000 fake: STDIN
+	(dkiper@boksu.net-space.pl)) by router-fw-old.local.net-space.pl
+	id S1763039AbdBTSq6 (ORCPT <rfc822;grub-devel@gnu.org>);
+	Mon, 20 Feb 2017 19:46:58 +0100
+Date: Mon, 20 Feb 2017 19:46:58 +0100
+From: Daniel Kiper <dkiper@net-space.pl>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Cc: Daniel Kiper <dkiper@net-space.pl>, Juergen Gross <jgross@suse.com>,
+	"Michael S. Tsirkin" <mst@redhat.com>,
+	Matt Fleming <matt@codeblueprint.co.uk>, phcoder@gmail.com,
+	Daniel Kiper <daniel.kiper@oracle.com>, x86@kernel.org,
+	linux-kernel@vger.kernel.org, Alexander Graf <agraf@suse.de>,
+	arvidjaar@gmail.com, "Luis R. Rodriguez" <mcgrof@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>, Chao Peng <chao.p.peng@linux.intel.com>,
+	Al Viro <viro@zeniv.linux.org.uk>, Andy Lutomirski <luto@kernel.org>,
+	Josh Poimboeuf <jpoimboe@redhat.com>, Paolo Bonzini <pbonzini@redhat.com>,
+	Thomas Gleixner <tglx@linutronix.de>,
+	Borislav Petkov <bp@suse.de>, Amnon Ilan <ailan@redhat.com>,
+	Thomas Garnier <thgarnie@google.com>, konrad.wilk@oracle.com
+Subject: Re: [RFC PATCH] x86/boot: make ELF kernel multiboot-able
+Message-ID: <20170220184658.GA14469@router-fw-old.local.net-space.pl>
+References: <1487169716-58415-1-git-send-email-chao.p.peng@linux.intel.com>
+	<60323D2A-BB58-4112-B21C-62D7A483F2D3@zytor.com>
+	<20170215201336.GA24047@wotan.suse.de>
+	<CD624531-B4B4-4256-B854-76452AEB90D0@zytor.com>
+	<20170216232727.GB31716@router-fw-old.local.net-space.pl>
+	<1eba3218-c770-72e1-dd1c-e5a0f6046acd@zytor.com>
+Mime-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <CAEaD8JPXFF61YGLkwkzAoLv_YyGm2xZdB3RJbORWo7XB3Ky6aA@mail.gmail.com>
-User-Agent: Mutt/1.5.23 (2014-03-12)
+In-Reply-To: <1eba3218-c770-72e1-dd1c-e5a0f6046acd@zytor.com>
+User-Agent: Mutt/1.3.28i
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 	[fuzzy]
-X-Received-From: 81.187.30.52
+X-Received-From: 185.15.1.105
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -49,27 +58,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 19 Feb 2017 17:27:26 -0000
+X-List-Received-Date: Mon, 20 Feb 2017 18:47:14 -0000
 
-On Sun, Feb 19, 2017 at 09:02:50AM +0000, Vladimir 'phcoder' Serbinenko wrote:
-> On Sun, Feb 19, 2017, 07:41 Andrei Borzenkov <arvidjaar@gmail.com> wrote:
-> > Could someone comment on this?
-> >
-> > gcc -DHAVE_CONFIG_H -I. -I..  -Wall -W  -DGRUB_MACHINE_PCBIOS=1
-> > -DGRUB_MACHINE=I386_PC -m32 -nostdinc -isystem
-> > /usr/lib/gcc/x86_64-linux-gnu/5/include
-> >
-> > So we do have definitions from /usr/lib/gcc/x86_64-linux-gnu/5/include
-> > used.
-> >
-> > How harmless/harmful is it?
-> 
-> We use it for va_args definition and related macros. I don't think we want
-> to reimplement those
+On Thu, Feb 16, 2017 at 09:00:05PM -0800, H. Peter Anvin wrote:
+> On 02/16/17 15:27, Daniel Kiper wrote:
+> > That is obvious. Do you think that Multiboot/Multiboot2 protocols are
+> > substantially suboptimal?
+>
+> Yes.  They push a lot of things into the bootloader for no good reason,
 
-Yeah, I'd say that that include directory is really part of the compiler
-rather than part of the host system as such.
+I have not seen anything in Multiboot(2) specs which stipulates that every
+bootloader must implement all features. If somebody needs minimal Multiboot(2)
+compatible bootloader he/she can do that. Just parse Multiboot(2) header and
+provide, let's call it in that way, empty boot data. Is it difficult?
 
--- 
-Colin Watson                                       [cjwatson@ubuntu.com]
+> thus tying the kernel's hands and making the whole boot process more
+> fragile.
+
+Every kernel may take from the bootloader via Multiboot(2) what it needs.
+No more no less. There is no requirement to use all data provided by
+the bootloader.
+
+> It isn't either like Grub has been very good about keeping to any spec,
+> their own or others.
+
+Could you be more precise?
+
+Daniel
 
