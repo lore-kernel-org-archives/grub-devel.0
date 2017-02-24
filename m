@@ -1,62 +1,55 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ch9xG-0002L7-Dh
-	for mharc-grub-devel@gnu.org; Fri, 24 Feb 2017 02:06:14 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:50388)
+	id 1chAko-0007sV-QJ
+	for mharc-grub-devel@gnu.org; Fri, 24 Feb 2017 02:57:26 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:58523)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1ch9xD-0002Jd-UO
-	for grub-devel@gnu.org; Fri, 24 Feb 2017 02:06:12 -0500
+	(envelope-from <feng.tian@intel.com>) id 1chAUG-0003W7-Vg
+	for grub-devel@gnu.org; Fri, 24 Feb 2017 02:40:22 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1ch9x8-0008Pg-PX
-	for grub-devel@gnu.org; Fri, 24 Feb 2017 02:06:11 -0500
-Received: from mail-lf0-x235.google.com ([2a00:1450:4010:c07::235]:35440)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <arvidjaar@gmail.com>) id 1ch9x8-0008PU-Hx
-	for grub-devel@gnu.org; Fri, 24 Feb 2017 02:06:06 -0500
-Received: by mail-lf0-x235.google.com with SMTP id z127so5346909lfa.2
-	for <grub-devel@gnu.org>; Thu, 23 Feb 2017 23:06:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
-	h=to:from:subject:message-id:date:user-agent:mime-version
-	:content-transfer-encoding;
-	bh=OAnLIyEL9KpY/GOyCdisguUj5YSEyKtwydZdzhtuQnU=;
-	b=KzPRcVujNecnLZ3Oi3wg38Gpr7C1udUPwPRKAm46DtgkdJ3w/ndtf7WggOfk8juJ5C
-	5JmRMTvUXXyDeQNo9IJ3cfTWFT22aJU3brCW/fZ2Fo3iyLjnZnBo9YOBjQa8jYPXMSgW
-	JML0IGfiu3WMponWkhnu1M+soIG3rIm7pOEFEUxXhntEnyjHKRRhhKvnPw9xo+JOcJYE
-	ACv5XPi0LDN8Odvb1YBs1NRWYeyxZMszOXzepIXIVbasTFwZZtLx5YuEYTeUg8GKXEOz
-	3zm7BsvH3K5wRcvhjY+k4JrI3qZKcp8OtFAE8ptqNOBOt4Q42we0TLobspUzIxQzyPNb
-	IGeQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20161025;
-	h=x-gm-message-state:to:from:subject:message-id:date:user-agent
-	:mime-version:content-transfer-encoding;
-	bh=OAnLIyEL9KpY/GOyCdisguUj5YSEyKtwydZdzhtuQnU=;
-	b=k/sjx0KVhsA4Q+qZhS1r1CoMUh44GLDIYsue9W/wboJVnXe/pfPt+KHGWDX+yPwGq0
-	XjYzY9zLOVLWhwsNZdBwhwp2sKNylkofQ/d9qadlDGHpn3FNW/QtuJG8L6FxC0zw14QL
-	CpGrzzXSOb+CfA1hzErand8PgZVux+jllwJ9/nMR3ftCO6SVhRnB4MiwRkOSaefgo1hp
-	6tsDtB8ned9NCuB9Ms2zoEDC4bPA95Y69ovhhZefCxSaqRpqtJLmsshkIjx1S3igdSY9
-	S7gkXKEnlgECOu+kLFD+QX10qhZmJ3MKjb2EFeSfWB+/6/QxtVVxkkKzcgl6AWnqhnDy
-	AW7g==
-X-Gm-Message-State: AMke39lddSB7vzj7trplTq3FaRN3bJJewkBsPCYX0kcFHIuj7MKvboe5VIjqWELEZNh4nQ==
-X-Received: by 10.25.141.12 with SMTP id p12mr377568lfd.147.1487919964830;
-	Thu, 23 Feb 2017 23:06:04 -0800 (PST)
-Received: from [192.168.1.6] (ppp109-252-90-129.pppoe.spdop.ru.
-	[109.252.90.129])
-	by smtp.gmail.com with ESMTPSA id a11sm991506lfh.37.2017.02.23.23.06.03
-	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Thu, 23 Feb 2017 23:06:04 -0800 (PST)
-To: edk2-devel-01 <edk2-devel@ml01.01.org>,
-	The development of GNU GRUB <grub-devel@gnu.org>
-From: Andrei Borzenkov <arvidjaar@gmail.com>
-Subject: Should Path Name in File Path Media Device Path node be NULL
-	terminated?
-Message-ID: <4f2ae7ff-9e79-8fd7-5a09-0841e3f21d0c@gmail.com>
-Date: Fri, 24 Feb 2017 10:06:03 +0300
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:45.0) Gecko/20100101
-	Thunderbird/45.7.0
+	(envelope-from <feng.tian@intel.com>) id 1chAUD-0003Wn-Rc
+	for grub-devel@gnu.org; Fri, 24 Feb 2017 02:40:21 -0500
+Received: from mga02.intel.com ([134.134.136.20]:56260)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <feng.tian@intel.com>) id 1chAUD-0003Vz-IQ
+	for grub-devel@gnu.org; Fri, 24 Feb 2017 02:40:17 -0500
+Received: from fmsmga006.fm.intel.com ([10.253.24.20])
+	by orsmga101.jf.intel.com with ESMTP/TLS/DHE-RSA-AES256-GCM-SHA384;
+	23 Feb 2017 23:40:14 -0800
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="5.35,200,1484035200"; d="scan'208";a="69640979"
+Received: from fmsmsx107.amr.corp.intel.com ([10.18.124.205])
+	by fmsmga006.fm.intel.com with ESMTP; 23 Feb 2017 23:40:14 -0800
+Received: from shsmsx151.ccr.corp.intel.com (10.239.6.50) by
+	fmsmsx107.amr.corp.intel.com (10.18.124.205) with Microsoft SMTP Server
+	(TLS) id 14.3.248.2; Thu, 23 Feb 2017 23:40:14 -0800
+Received: from shsmsx101.ccr.corp.intel.com ([169.254.1.177]) by
+	SHSMSX151.ccr.corp.intel.com ([169.254.3.204]) with mapi id
+	14.03.0248.002; Fri, 24 Feb 2017 15:40:10 +0800
+From: "Tian, Feng" <feng.tian@intel.com>
+To: Andrei Borzenkov <arvidjaar@gmail.com>, edk2-devel-01
+	<edk2-devel@ml01.01.org>, The development of GNU GRUB <grub-devel@gnu.org>
+CC: "Tian, Feng" <feng.tian@intel.com>
+Subject: RE: [edk2] Should Path Name in File Path Media Device Path node be
+	NULL terminated?
+Thread-Topic: [edk2] Should Path Name in File Path Media Device Path node be
+	NULL terminated?
+Thread-Index: AQHSjmyL9KlRZ5+P7kqEfxlvbSfhkqF3xUmg
+Date: Fri, 24 Feb 2017 07:40:09 +0000
+Message-ID: <7F1BAD85ADEA444D97065A60D2E97EE5699B5245@SHSMSX101.ccr.corp.intel.com>
+References: <4f2ae7ff-9e79-8fd7-5a09-0841e3f21d0c@gmail.com>
+In-Reply-To: <4f2ae7ff-9e79-8fd7-5a09-0841e3f21d0c@gmail.com>
+Accept-Language: zh-CN, en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+x-originating-ip: [10.239.127.40]
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2a00:1450:4010:c07::235
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 134.134.136.20
+X-Mailman-Approved-At: Fri, 24 Feb 2017 02:57:25 -0500
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -68,23 +61,51 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 24 Feb 2017 07:06:12 -0000
+X-List-Received-Date: Fri, 24 Feb 2017 07:40:22 -0000
 
-Historically grub2 built image paths using two File Path nodes - one for
-directory and one for file name relative to directory. These nodes had
-path names that were not NULL terminated.
+UEFI spec clearly say:
 
-Recently we had bug report that secure boot using grub2 failed. It was
-tracked down to exactly the fact that paths were not NULL terminated.
+"Path Name" is A NULL-terminated Path string including directory and file n=
+ames. The length of this string n can be determined by
+subtracting 4 from the Length entry. A device path may contain one or more =
+of these nodes. Each node can optionally add a "\" separator to the beginni=
+ng and/or the end of the Path Name string. The complete path to a file can =
+be found by logically concatenating all the Path Name strings in the File P=
+ath Media Device Path nodes. This is typically used to describe the directo=
+ry path in one node, and the filename in another node.
+
+Thanks
+Feng
+
+-----Original Message-----
+From: edk2-devel [mailto:edk2-devel-bounces@lists.01.org] On Behalf Of Andr=
+ei Borzenkov
+Sent: Friday, February 24, 2017 3:06 PM
+To: edk2-devel-01 <edk2-devel@ml01.01.org>; The development of GNU GRUB <gr=
+ub-devel@gnu.org>
+Subject: [edk2] Should Path Name in File Path Media Device Path node be NUL=
+L terminated?
+
+Historically grub2 built image paths using two File Path nodes - one for di=
+rectory and one for file name relative to directory. These nodes had path n=
+ames that were not NULL terminated.
+
+Recently we had bug report that secure boot using grub2 failed. It was trac=
+ked down to exactly the fact that paths were not NULL terminated.
 See
-http://git.savannah.gnu.org/cgit/grub.git/commit/?id=ce95549cc54b5d6f494608a7c390dba3aab4fba7
+http://git.savannah.gnu.org/cgit/grub.git/commit/?id=3Dce95549cc54b5d6f4946=
+08a7c390dba3aab4fba7
 
-Unfortunately this caused another regression which looks like firmware
-truncating passed image path on first NULL
+Unfortunately this caused another regression which looks like firmware trun=
+cating passed image path on first NULL
 
-https://bugzilla.opensuse.org/show_bug.cgi?id=1026344
+https://bugzilla.opensuse.org/show_bug.cgi?id=3D1026344
 
-Could someone clarify what is expected by EFI spec? Should each Path
-Name (even intermediate) be NULL terminated, or spec intends to say that
-only full path must be NULL terminated?
+Could someone clarify what is expected by EFI spec? Should each Path Name (=
+even intermediate) be NULL terminated, or spec intends to say that only ful=
+l path must be NULL terminated?
+_______________________________________________
+edk2-devel mailing list
+edk2-devel@lists.01.org
+https://lists.01.org/mailman/listinfo/edk2-devel
 
