@@ -1,55 +1,62 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ch9mB-0005cy-9t
-	for mharc-grub-devel@gnu.org; Fri, 24 Feb 2017 01:54:47 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:47948)
+	id 1ch9xG-0002L7-Dh
+	for mharc-grub-devel@gnu.org; Fri, 24 Feb 2017 02:06:14 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:50388)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1ch9m8-0005bR-Pl
-	for grub-devel@gnu.org; Fri, 24 Feb 2017 01:54:46 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1ch9xD-0002Jd-UO
+	for grub-devel@gnu.org; Fri, 24 Feb 2017 02:06:12 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1ch9m5-0005D1-H4
-	for grub-devel@gnu.org; Fri, 24 Feb 2017 01:54:44 -0500
-Received: from mail-lf0-x243.google.com ([2a00:1450:4010:c07::243]:35812)
+	(envelope-from <arvidjaar@gmail.com>) id 1ch9x8-0008Pg-PX
+	for grub-devel@gnu.org; Fri, 24 Feb 2017 02:06:11 -0500
+Received: from mail-lf0-x235.google.com ([2a00:1450:4010:c07::235]:35440)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <arvidjaar@gmail.com>) id 1ch9m5-0005Ce-AS
-	for grub-devel@gnu.org; Fri, 24 Feb 2017 01:54:41 -0500
-Received: by mail-lf0-x243.google.com with SMTP id z127so825764lfa.2
-	for <grub-devel@gnu.org>; Thu, 23 Feb 2017 22:54:41 -0800 (PST)
+	(Exim 4.71) (envelope-from <arvidjaar@gmail.com>) id 1ch9x8-0008PU-Hx
+	for grub-devel@gnu.org; Fri, 24 Feb 2017 02:06:06 -0500
+Received: by mail-lf0-x235.google.com with SMTP id z127so5346909lfa.2
+	for <grub-devel@gnu.org>; Thu, 23 Feb 2017 23:06:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
-	h=from:to:cc:subject:date:message-id;
-	bh=cCCBBeF05ZpctQ1jFfaS+FKazmzmbIi328DPPQ7y/OE=;
-	b=a3sIvK6DBP4CahEJbfgzVeuD7FCN6eddWj9/P519lN8MRDJMiwWxyPSiBHcyWcRmUE
-	v8AESdICfFYBPBZsADts608M+8FgD0EbhxIWqPyUXd/jj/xXE6pysdybnuhG/uLE+AIb
-	GkKHj/rNUCry/2dJSnAk3TpTJwqDpbManZqugCA+ZLb8G5gCspk+WpIUGqPCw761zJJm
-	/Wqtb3qek129duTonCpom85p6UXBQ6+ph1Oht5xYLOWQ3gMDYUumVKBJbPZTtab4w+rD
-	NA0yQ+UllHuptPFRSSew7I1+0/EE9mTQ3xd9o4bd2YCEyxgP43vnEkJfpQmFDWd89XdM
-	3POg==
+	h=to:from:subject:message-id:date:user-agent:mime-version
+	:content-transfer-encoding;
+	bh=OAnLIyEL9KpY/GOyCdisguUj5YSEyKtwydZdzhtuQnU=;
+	b=KzPRcVujNecnLZ3Oi3wg38Gpr7C1udUPwPRKAm46DtgkdJ3w/ndtf7WggOfk8juJ5C
+	5JmRMTvUXXyDeQNo9IJ3cfTWFT22aJU3brCW/fZ2Fo3iyLjnZnBo9YOBjQa8jYPXMSgW
+	JML0IGfiu3WMponWkhnu1M+soIG3rIm7pOEFEUxXhntEnyjHKRRhhKvnPw9xo+JOcJYE
+	ACv5XPi0LDN8Odvb1YBs1NRWYeyxZMszOXzepIXIVbasTFwZZtLx5YuEYTeUg8GKXEOz
+	3zm7BsvH3K5wRcvhjY+k4JrI3qZKcp8OtFAE8ptqNOBOt4Q42we0TLobspUzIxQzyPNb
+	IGeQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20161025;
-	h=x-gm-message-state:from:to:cc:subject:date:message-id;
-	bh=cCCBBeF05ZpctQ1jFfaS+FKazmzmbIi328DPPQ7y/OE=;
-	b=kV4lktwo5G/ZRcg7MtERJwM6P2oiSFrt0kHWeZtKrJ3y0g4DJmKL6fCuBycrCmUBO0
-	aHrBMhok+r5R/ue+yIBjflsTpAHSrLTNTVE71NFJyL43VPWQa6vf/1Js7qXdBNSv1kL1
-	iF8kZ68NxkegX9RS35N8crJ95wDGxOKA3AbZsv2WuqclO5rtq1smCr/N5O6ZBr25lH3z
-	fJSrqjZSpabx3nmXRPLJCs/vTvpF6933mVW38V3Bj5npl8aKTcAhIfRHw8BkzLRFBxD5
-	kdXk6N+sLwvC0tdQUIwS4EqSACoaGpHEHAfEF55g9ZweUBpttGNACiGoy2LNe3KhWURh
-	cOvw==
-X-Gm-Message-State: AMke39kOp9W5zcG+n/TpydPMEPHlWeE85A+oG0tB3fuhWDrbB2k3wHRyzNpiVxPUZpTFAA==
-X-Received: by 10.46.69.137 with SMTP id s131mr254737lja.71.1487919279832;
-	Thu, 23 Feb 2017 22:54:39 -0800 (PST)
-Received: from localhost.localdomain (ppp109-252-90-129.pppoe.spdop.ru.
+	h=x-gm-message-state:to:from:subject:message-id:date:user-agent
+	:mime-version:content-transfer-encoding;
+	bh=OAnLIyEL9KpY/GOyCdisguUj5YSEyKtwydZdzhtuQnU=;
+	b=k/sjx0KVhsA4Q+qZhS1r1CoMUh44GLDIYsue9W/wboJVnXe/pfPt+KHGWDX+yPwGq0
+	XjYzY9zLOVLWhwsNZdBwhwp2sKNylkofQ/d9qadlDGHpn3FNW/QtuJG8L6FxC0zw14QL
+	CpGrzzXSOb+CfA1hzErand8PgZVux+jllwJ9/nMR3ftCO6SVhRnB4MiwRkOSaefgo1hp
+	6tsDtB8ned9NCuB9Ms2zoEDC4bPA95Y69ovhhZefCxSaqRpqtJLmsshkIjx1S3igdSY9
+	S7gkXKEnlgECOu+kLFD+QX10qhZmJ3MKjb2EFeSfWB+/6/QxtVVxkkKzcgl6AWnqhnDy
+	AW7g==
+X-Gm-Message-State: AMke39lddSB7vzj7trplTq3FaRN3bJJewkBsPCYX0kcFHIuj7MKvboe5VIjqWELEZNh4nQ==
+X-Received: by 10.25.141.12 with SMTP id p12mr377568lfd.147.1487919964830;
+	Thu, 23 Feb 2017 23:06:04 -0800 (PST)
+Received: from [192.168.1.6] (ppp109-252-90-129.pppoe.spdop.ru.
 	[109.252.90.129])
-	by smtp.gmail.com with ESMTPSA id r18sm1823288lff.4.2017.02.23.22.54.38
-	(version=TLS1_2 cipher=ECDHE-RSA-AES128-SHA bits=128/128);
-	Thu, 23 Feb 2017 22:54:39 -0800 (PST)
+	by smtp.gmail.com with ESMTPSA id a11sm991506lfh.37.2017.02.23.23.06.03
+	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Thu, 23 Feb 2017 23:06:04 -0800 (PST)
+To: edk2-devel-01 <edk2-devel@ml01.01.org>,
+	The development of GNU GRUB <grub-devel@gnu.org>
 From: Andrei Borzenkov <arvidjaar@gmail.com>
-To: grub-devel@gnu.org
-Cc: mchang@suse.com
-Subject: [PATCH RFC] efi/chainloader: build image path as single File Path
-Date: Fri, 24 Feb 2017 09:54:30 +0300
-Message-Id: <1487919270-26971-1-git-send-email-arvidjaar@gmail.com>
-X-Mailer: git-send-email 2.7.4
+Subject: Should Path Name in File Path Media Device Path node be NULL
+	terminated?
+Message-ID: <4f2ae7ff-9e79-8fd7-5a09-0841e3f21d0c@gmail.com>
+Date: Fri, 24 Feb 2017 10:06:03 +0300
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:45.0) Gecko/20100101
+	Thunderbird/45.7.0
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2a00:1450:4010:c07::243
+X-Received-From: 2a00:1450:4010:c07::235
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -61,73 +68,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 24 Feb 2017 06:54:46 -0000
+X-List-Received-Date: Fri, 24 Feb 2017 07:06:12 -0000
 
-According to EFI 9.3.6.4 File Path Media Device Path, Path Name is
+Historically grub2 built image paths using two File Path nodes - one for
+directory and one for file name relative to directory. These nodes had
+path names that were not NULL terminated.
 
-A NULL-terminated Path string including directory and file
-names.
+Recently we had bug report that secure boot using grub2 failed. It was
+tracked down to exactly the fact that paths were not NULL terminated.
+See
+http://git.savannah.gnu.org/cgit/grub.git/commit/?id=ce95549cc54b5d6f494608a7c390dba3aab4fba7
 
-EFI chainloader is using two File Path nodes for image name - directory and
-file. It appears that at least some firmware implementations interpret NULL
-terminated directory path as end of full pathname, thus truncating it.
+Unfortunately this caused another regression which looks like firmware
+truncating passed image path on first NULL
 
-OTOH leaving path names non-NULL terminated caused other errors (see
-commit ce95549cc54b5d6f494608a7c390dba3aab4fba7)
+https://bugzilla.opensuse.org/show_bug.cgi?id=1026344
 
-Use single File Path node containing both directory and file name to avoid it.
-
-See also https://bugzilla.opensuse.org/show_bug.cgi?id=1026344
-
----
-
-Anyone remembers why we build complete path using two nodes? As far as I can
-tell no other bootloader does it. I am really uneasy to do it now, but we have
-known bugs both with and without ce95549cc54b5d6f494608a7c390dba3aab4fba7 and
-this looks like the most straightforward fix.
-
- grub-core/loader/efi/chainloader.c | 16 +++++-----------
- 1 file changed, 5 insertions(+), 11 deletions(-)
-
-diff --git a/grub-core/loader/efi/chainloader.c b/grub-core/loader/efi/chainloader.c
-index adc8563..329dd57 100644
---- a/grub-core/loader/efi/chainloader.c
-+++ b/grub-core/loader/efi/chainloader.c
-@@ -158,29 +158,23 @@ make_file_path (grub_efi_device_path_t *dp, const char *filename)
-       d = GRUB_EFI_NEXT_DEVICE_PATH (d);
-     }
- 
--  /* File Path is NULL terminated. Allocate space for 2 extra characters */
--  /* FIXME why we split path in two components? */
-+  /* File Path is NULL terminated. Allocate space for extra character */
-   file_path = grub_malloc (size
--			   + ((grub_strlen (dir_start) + 2)
-+			   + ((grub_strlen (dir_start) + 1)
- 			      * GRUB_MAX_UTF16_PER_UTF8
- 			      * sizeof (grub_efi_char16_t))
--			   + sizeof (grub_efi_file_path_device_path_t) * 2);
-+			   + sizeof (grub_efi_file_path_device_path_t));
-   if (! file_path)
-     return 0;
- 
-   grub_memcpy (file_path, dp, size);
- 
--  /* Fill the file path for the directory.  */
-+  /* Fill the complete file path.  */
-   d = (grub_efi_device_path_t *) ((char *) file_path
- 				  + ((char *) d - (char *) dp));
-   grub_efi_print_device_path (d);
-   copy_file_path ((grub_efi_file_path_device_path_t *) d,
--		  dir_start, dir_end - dir_start);
--
--  /* Fill the file path for the file.  */
--  d = GRUB_EFI_NEXT_DEVICE_PATH (d);
--  copy_file_path ((grub_efi_file_path_device_path_t *) d,
--		  dir_end + 1, grub_strlen (dir_end + 1));
-+		  dir_start, grub_strlen (dir_start));
- 
-   /* Fill the end of device path nodes.  */
-   d = GRUB_EFI_NEXT_DEVICE_PATH (d);
--- 
-tg: (2fb8cd2..) u/use-single-file-path-in-efi-chainloader (depends on: master)
+Could someone clarify what is expected by EFI spec? Should each Path
+Name (even intermediate) be NULL terminated, or spec intends to say that
+only full path must be NULL terminated?
 
