@@ -1,70 +1,66 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1chUto-0004nM-Mk
-	for mharc-grub-devel@gnu.org; Sat, 25 Feb 2017 00:28:04 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:33322)
+	id 1chVAB-00028K-QX
+	for mharc-grub-devel@gnu.org; Sat, 25 Feb 2017 00:44:59 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:35294)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1chUtm-0004nA-FG
-	for grub-devel@gnu.org; Sat, 25 Feb 2017 00:28:03 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1chVA9-000276-PR
+	for grub-devel@gnu.org; Sat, 25 Feb 2017 00:44:58 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1chUtj-00063G-DI
-	for grub-devel@gnu.org; Sat, 25 Feb 2017 00:28:02 -0500
-Received: from mail-lf0-x244.google.com ([2a00:1450:4010:c07::244]:34155)
+	(envelope-from <arvidjaar@gmail.com>) id 1chVA6-0001rW-Nz
+	for grub-devel@gnu.org; Sat, 25 Feb 2017 00:44:57 -0500
+Received: from mail-lf0-x230.google.com ([2a00:1450:4010:c07::230]:36283)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <arvidjaar@gmail.com>) id 1chUtj-000635-5t
-	for grub-devel@gnu.org; Sat, 25 Feb 2017 00:27:59 -0500
-Received: by mail-lf0-x244.google.com with SMTP id a198so60249lfb.1
-	for <grub-devel@gnu.org>; Fri, 24 Feb 2017 21:27:59 -0800 (PST)
+	(Exim 4.71) (envelope-from <arvidjaar@gmail.com>) id 1chVA6-0001oA-Fy
+	for grub-devel@gnu.org; Sat, 25 Feb 2017 00:44:54 -0500
+Received: by mail-lf0-x230.google.com with SMTP id b80so16275809lfe.3
+	for <grub-devel@gnu.org>; Fri, 24 Feb 2017 21:44:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
-	h=subject:to:references:from:message-id:date:user-agent:mime-version
-	:in-reply-to:content-transfer-encoding;
-	bh=4sWi0JU6lOMrCSqQmgSJj5aBXAROXfNERokp3nc/gik=;
-	b=sQ20UcFf/AKQnuvsOuqSut0wHziNW8zIF0gk66DG2kNDG1gdZH2+EqXklYRT1vgq7B
-	JYyv5+T0BXgR4do6huy3Ym5xwSgzXZ/e/ilgGynY0VGHEKB7DIruFQcafycbABEJ2gD/
-	a/tT7TncjELtmwypAPriyYqzoKh0U3dXl4zn/4wIbiGxdh5PYDGmI7BIDDtK2ChVIRvy
-	tQupzsHUPr+Glk/H6SHpPDBSl0JOFb6+nX7YiWlr2zaUGkLEIiYCWbv9BNU8XqrsPXMl
-	R0OTSsJVb+bC3baLzHgLZ0NYsTYQl2GEZqon7aiTe85+xmxgcUHJO53PDe9YL1O5XKJj
-	TNzg==
+	h=subject:to:references:cc:from:message-id:date:user-agent
+	:mime-version:in-reply-to:content-transfer-encoding;
+	bh=aBdEN9d+TwTWlcd5/5CUXflcDeUkwQJP6gbeHtX2Aw0=;
+	b=JvOJ7NIq9gaZekKf0D05b1JeYvYC506taJ6m6Fi+J6a/RBMzug4eK1+8YBu8pZtLBc
+	1gFXLHmYbojAkDU6oTgB/gTYA21d3kLNNoAZ050F57QccyWrwO1PVkf4YLIVDomUsxbI
+	gVsVQpjEjybOEsMu5dVXVPqWTw5qHLZlFhGiUMn2ApWu0d8QNULXyMgQy1xeId6XxvqU
+	UOKvn4Y/vBPBiasuIB+fvFohyW/E+xIGhg5wTzRD/jaA+h+4b4clAmEDFAPa0PCDTba+
+	GtzsTsEHuVQJyNUia2kP3e3nRZHFSL4Ckc3pWrOYeGO37SQzaqgB79PZ69KZ2Hh41OY9
+	QQNA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20161025;
-	h=x-gm-message-state:subject:to:references:from:message-id:date
+	h=x-gm-message-state:subject:to:references:cc:from:message-id:date
 	:user-agent:mime-version:in-reply-to:content-transfer-encoding;
-	bh=4sWi0JU6lOMrCSqQmgSJj5aBXAROXfNERokp3nc/gik=;
-	b=KsDkPYe1XDZBOWrADM57f8h/V8PRR+O2g24pMJ663UJE2Obh7uFTeNeZmG9dUiVyrH
-	NnDmRblQZcXi/v2W9LJjFw9uzTePfPGNxh9V/XF0MkwgOWhUNxpOasGwss07CxWHXeiY
-	6zIbxVSWQOekvd1ym9X/T+brNTlLZ7SMTK3A3hg96Vqvr/kh9PGiCrH1ao0KMBF5Y9Cn
-	OC1/nw5sS7yYLl4GWkPnVbWFQvSRWOf8JIOY7+Ft2zrNTjZz5BXI6232mP2QoeGGZImw
-	PBcQVt+cYmRPrTOswjosYY/Qyu499GyXj8+LX6cV994Sc1VHQivejAh7o9Ongg5RjUWC
-	n9bw==
-X-Gm-Message-State: AMke39mLLyqN9fcS7ybHreymNQMwQZCI2bEC3ijEJKYH7/ci9dQ24pwMIDefgL+2E5Je0w==
-X-Received: by 10.46.13.9 with SMTP id 9mr1546122ljn.40.1488000477879;
-	Fri, 24 Feb 2017 21:27:57 -0800 (PST)
+	bh=aBdEN9d+TwTWlcd5/5CUXflcDeUkwQJP6gbeHtX2Aw0=;
+	b=roLeBDeaOTXFqegdh63j5qK+EKLOy8wAOROLadpJJh8qt0zIldGQiPb8kagQF/6sr6
+	JmM2fGyJGQwhtzeHOhPMKAn/emh7bft0i9+dMDqHXIXufBSsTD3kvHw8+lW94hUHSsTz
+	iF6KNyZvaBD4V1EItiDZhp0nhVgWV9DO6VrFT4lWHVyKICqJG2D/wv/OuOPlAsUM/ZCd
+	lVloK/OxdGjsryGuujMSk9xg/P2lDg4TQZa0GeK5LxfSI8BGTwMxSoASIpCZJ/OXHU/K
+	uVsF9cfgnvMEtD7hlBjXXBeHwJGSxaBheD6YF+YqJueaNzHSveLExzR820DbP8fLpxKV
+	xKYA==
+X-Gm-Message-State: AMke39mI8JrFw6wZblHor7azx7QEt0rgoHapjeZ/S28Gxp55LwgWdYTNbpsO0Ste1hMFyQ==
+X-Received: by 10.25.15.198 with SMTP id 67mr1599297lfp.53.1488001489507;
+	Fri, 24 Feb 2017 21:44:49 -0800 (PST)
 Received: from [192.168.1.6] (ppp109-252-90-129.pppoe.spdop.ru.
 	[109.252.90.129])
-	by smtp.gmail.com with ESMTPSA id v2sm9106317lja.31.2017.02.24.21.27.56
+	by smtp.gmail.com with ESMTPSA id c76sm620428ljd.44.2017.02.24.21.44.48
 	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Fri, 24 Feb 2017 21:27:56 -0800 (PST)
-Subject: Re: pvgrub2 legacy_configfile issues: /sbin/init exec error -8
-To: The development of GNU GRUB <grub-devel@gnu.org>,
-	Andy Smith <andy@strugglers.net>
-References: <20170211135314.GY21587@bitfolk.com>
-	<ea0a82ac-4879-df9c-8f00-64901dd4dbd6@gmail.com>
-	<20170211152643.GH1804@bitfolk.com> <20170211171934.GJ1804@bitfolk.com>
-	<c2aac08e-3249-c97f-ea41-be13c8c63991@gmail.com>
-	<CAEaD8JPFfFvRk8Vk9vYCqWd_aRYFS_BxwvVVbFi4oWGYGOYB1A@mail.gmail.com>
-	<b4fbe398-a79c-49f7-4da4-bdb9a32821c5@gmail.com>
-	<CAEaD8JOztgb3gHu5Y=LHieaSiPwKe45Mbjy6b29oNFq-rqTy1g@mail.gmail.com>
-	<CAEaD8JPLRvVroeDbt3skkF+Z1mMF+MpWi6=f+86srNaz4QJ5Xw@mail.gmail.com>
+	Fri, 24 Feb 2017 21:44:48 -0800 (PST)
+Subject: Re: [PATCH] efi: strip off final NULL from File Path in
+	grub_efi_get_filename
+To: The development of GNU GRUB <grub-devel@gnu.org>
+References: <1487919270-26971-1-git-send-email-arvidjaar@gmail.com>
+	<1487925820-32432-1-git-send-email-arvidjaar@gmail.com>
+	<CAEaD8JPeXxZ0uSZsuDn2aUzZeVD5mKEX52Y==_=Bes9=7Lds-Q@mail.gmail.com>
+Cc: mchang@suse.com
 From: Andrei Borzenkov <arvidjaar@gmail.com>
-Message-ID: <847c5cb3-e850-fa3b-a483-fb8b625d7816@gmail.com>
-Date: Sat, 25 Feb 2017 08:27:55 +0300
+Message-ID: <b2f5d27d-5318-3ac8-ae8c-2effd3c19f0b@gmail.com>
+Date: Sat, 25 Feb 2017 08:44:47 +0300
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:45.0) Gecko/20100101
 	Thunderbird/45.7.0
 MIME-Version: 1.0
-In-Reply-To: <CAEaD8JPLRvVroeDbt3skkF+Z1mMF+MpWi6=f+86srNaz4QJ5Xw@mail.gmail.com>
+In-Reply-To: <CAEaD8JPeXxZ0uSZsuDn2aUzZeVD5mKEX52Y==_=Bes9=7Lds-Q@mail.gmail.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2a00:1450:4010:c07::244
+X-Received-From: 2a00:1450:4010:c07::230
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -76,106 +72,45 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 25 Feb 2017 05:28:03 -0000
+X-List-Received-Date: Sat, 25 Feb 2017 05:44:59 -0000
 
-25.02.2017 02:22, Vladimir 'phcoder' Serbinenko пишет:
-> On Sun, Feb 12, 2017, 11:52 Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>
-> wrote:
+25.02.2017 02:21, Vladimir 'phcoder' Serbinenko пишет:
+> On Fri, Feb 24, 2017, 09:47 Andrei Borzenkov <arvidjaar@gmail.com> wrote:
 > 
+>> UEFI 2.6 9.3.6.4 File Path Media Device Path says that Path Name is
+>> "A NULL-terminated Path string including directory and file names".
 >>
+>> Strip final NULL from Path Name in each File Path node when constructing
+>> full path. To be on safe side, strip all of them.
 >>
->> On Sun, 12 Feb 2017, 08:06 Andrei Borzenkov <arvidjaar@gmail.com> wrote:
+>> Fixes failure chainloading grub from grub, when loaded grub truncates
+>> image path and does not find its grub.cfg.
 >>
->> 12.02.2017 00:07, Vladimir 'phcoder' Serbinenko пишет:
->> ...
->>>>
->>> For multiboot module old grub was passing module file name on module
->>> command line, so legacy_configfile should replicate this behaviour. But
->> in
->>> Linux case it shouldn't have ended up loading twice. We need additional
->>> code in legacy_initrd. Please try the attached patch
->>>
->> ...
->>>
->>>
->>> diff --git a/grub-core/commands/legacycfg.c
->> b/grub-core/commands/legacycfg.c
->>> index dd9d9f1..24546bf 100644
->>> --- a/grub-core/commands/legacycfg.c
->>> +++ b/grub-core/commands/legacycfg.c
->>> @@ -517,7 +517,7 @@ grub_cmd_legacy_initrd (struct grub_command *mycmd
->> __attribute__ ((unused)),
->>>  #endif
->>>                          );
->>>
->>> -      return cmd->func (cmd, argc, args);
->>> +      return cmd->func (cmd, argc ? argc - 1 : 0, args + 1);
+>> https://bugzilla.opensuse.org/show_bug.cgi?id=1026344
 >>
->> If the goal is to be compatible with legacy grub, it is not compatible
->> (nor was) - legacy grub "initrd" ignored all extra arguments to "initrd"
->> command while we attempt to load them as additional initrd components.
+>> This was triggered by commit ce95549cc54b5d6f494608a7c390dba3aab4fba7;
+>> before it we built Path Name without trailing NULL, and apparently all
+>> other bootloaders use single File Path node, thus not exposing this bug.
 >>
->> Nor did legacy grub attempt to quote command line for multiboot kernel
->> or modules.
+>> ---
+>> @Vladimir, @Daniel - this fixes regression in rc1 and is real fix for
+>> the mentioned problem (previous patch only fixed the case of grub - grub
+>> chainloading, this patch should properly parse image path also when called
+>> from other EFI application).
 >>
->> Agreed on both. That's why I said that previous patch is wrong and I'm
->> working on new one
->>
-> For first point, see attached patch.
-> Second point isn't a problem as legacycfg will already split along spaces
-> and hence quoting code will not be triggered.
+> I'm OK with this patch. Especially that it's unlikely to break anything. Is
+
+Committed.
+
+> the other patch still needed? If other loaders do it with a single path
+> element we should probably too, to avoid this kind of bugs. Question is
+> mostly whether it's rc1 material.
 > 
 
-It will.
+It is not needed. I would still consider it long term - it makes code
+less confusing and avoids probably less-utilized code paths elsewhere.
 
-      while (*c)
-        {
-          if (*c == '\\' || *c == '\'' || *c == '"')
-            *buf++ = '\\';
-          *buf++ = *c;
-          c++;
-        }
+It also demonstrates that we desperately need EFI boot tests. Much
+thanks to SUSE for setting up comprehensive test suite!
 
-In particular, this is a problem with Linux which does not interpret
-these quotes at all (it only supports " .... " without any way to escape
-nested `"'). That's something for post 2.02 now, but I still would like
-to know what was the reason for this code in the first place.
-
-> 
-> diff --git a/grub-core/commands/legacycfg.c b/grub-core/commands/legacycfg.c
-> index dd9d9f1..b32f3c7 100644
-> --- a/grub-core/commands/legacycfg.c
-> +++ b/grub-core/commands/legacycfg.c
-> @@ -517,7 +517,7 @@ grub_cmd_legacy_initrd (struct grub_command *mycmd
-> __attribute__ ((unused)),
-> #endif
-> );
-> 
-> - return cmd->func (cmd, argc, args);
-> + return cmd->func (cmd, argc ? 1 : 0, args);
-> }
-> if (kernel_type == MULTIBOOT)
-> {
-> 
-
-Looks OK as stop gap. @Andy, could you test it?	
-
-I still do not understand why initrd is parsed as TYPE_FILE_NO_CONSUME,
-nor why we handle multiboot kernel in legacy_initrd in the first place.
-Legacy grub only supported Linux kernel with initrd command.
-
-  switch (kernel_type)
-    {
-    case KERNEL_TYPE_LINUX:
-    case KERNEL_TYPE_BIG_LINUX:
-      if (! load_initrd (arg))
-        return 1;
-      break;
-
-    default:
-      errnum = ERR_NEED_LX_KERNEL;
-      return 1;
-    }
-
-Although this probably does not really matter now.
 
