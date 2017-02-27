@@ -1,55 +1,58 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ci9IS-0001of-B2
-	for mharc-grub-devel@gnu.org; Sun, 26 Feb 2017 19:36:12 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:50689)
+	id 1ci9KG-0002E3-HF
+	for mharc-grub-devel@gnu.org; Sun, 26 Feb 2017 19:38:04 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:50938)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1ci9IP-0001nU-IR
-	for grub-devel@gnu.org; Sun, 26 Feb 2017 19:36:11 -0500
+	(envelope-from <phcoder@gmail.com>) id 1ci9KD-0002Dk-Iz
+	for grub-devel@gnu.org; Sun, 26 Feb 2017 19:38:03 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1ci9IN-0003nC-OS
-	for grub-devel@gnu.org; Sun, 26 Feb 2017 19:36:09 -0500
-Received: from mail-ua0-x243.google.com ([2607:f8b0:400c:c08::243]:35560)
+	(envelope-from <phcoder@gmail.com>) id 1ci9KB-000418-U8
+	for grub-devel@gnu.org; Sun, 26 Feb 2017 19:38:01 -0500
+Received: from mail-ua0-x241.google.com ([2607:f8b0:400c:c08::241]:36652)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <phcoder@gmail.com>) id 1ci9IN-0003n7-Ii
-	for grub-devel@gnu.org; Sun, 26 Feb 2017 19:36:07 -0500
-Received: by mail-ua0-x243.google.com with SMTP id 40so5688328uau.2
-	for <grub-devel@gnu.org>; Sun, 26 Feb 2017 16:36:07 -0800 (PST)
+	(Exim 4.71) (envelope-from <phcoder@gmail.com>) id 1ci9KB-000414-O4
+	for grub-devel@gnu.org; Sun, 26 Feb 2017 19:37:59 -0500
+Received: by mail-ua0-x241.google.com with SMTP id j56so5647726uaa.3
+	for <grub-devel@gnu.org>; Sun, 26 Feb 2017 16:37:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
-	h=mime-version:references:in-reply-to:from:date:message-id:subject:to; 
-	bh=nb2TsxsPrmkS5mq3ga/4N5jAJWvy91M8lAEfiCkTBSk=;
-	b=jQlX1dQWV5GHTcuMg9M5nityORrmHwaYk/feGiaQFWNr6XgmzxthTCzYbNkkGbzXLR
-	nTC6kjH2dqtcJ/HKp15lIyzvOiuKoDGkaDqx+EsXjr4w8Q6oAGgH2rZiUdvzpq8WYU3i
-	eu3IChFTEscMKN0iu6eXPNEdTvWxJVAzDpOaftGNkvruh5pykpiZPXp1/g69Rja9gkza
-	6US+gqH5WvnLLfpTnuD9Xgw99x/6hKYmRnNScDILF0nE+Z1jxg3PTWl6l+K+UNSx4Q14
-	eSRlwj5gvKC9uRtoJJnJh4Qzoa3w7o5i5UmRkJFvrMp0bm40pksEEQsA8+tiMXdRxFru
-	7lOw==
+	h=mime-version:references:in-reply-to:from:date:message-id:subject:to
+	:cc; bh=5KIg7M5SD5tqPc594d5b3SvjGzggfD6NbZODbhH0foI=;
+	b=UqtB9pnUcbfwFKbiwOWeUn0WKJDTbMZqe3qsS8UAiIMXFx6I/z6BoNE5cN7HZ8LmIW
+	vwygdXJT741Qz4jUnur/9If3KdZGTHSSctM6G895RYfh8WqPbUn0Ye/TlKhWUR7gv50I
+	DyrW5duoeadfVTBHdrSN56BEX9HdHng200NQekJdddj8DgyaGlAO/hghMy8qen9k+mxu
+	w37GFlE3ldOWw22g4SEdBWERV+EB/g9Qqtd8/sqWq74QCoUgOLBt5GkrPaUOcqMxMwj5
+	yASMktgW/9ejomkWsusOj/2MZP3RhhOWeTFLLKCbzgYwBUNEf0ydfuXopL1LyAMyDS9a
+	MAqg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20161025;
 	h=x-gm-message-state:mime-version:references:in-reply-to:from:date
-	:message-id:subject:to;
-	bh=nb2TsxsPrmkS5mq3ga/4N5jAJWvy91M8lAEfiCkTBSk=;
-	b=MIWnzSDlaHGaeRCBPJq5zB63VkuiGK43bOIWTL1tIEVu84eTd4wF4lE6P2Jx3l/MWP
-	KKzCSmZERxm6DRZ6KbiX55b1gTQhEyXXG7diRXIWjU7teLspAFThoaXFxRo8rcU4yDCh
-	hF5ITD6OthX8hnlqQ6CHHqhgClcUvWovkMusAXyfjs76nt3UuHaMbwYyHttgc3tJDOxa
-	sdrb2CUXJRSzvjMa5SdxchG2XSTnzE5O+CnxQshe1NAH/rpq+P6s8WAcqOMEd0xL/U0O
-	hseOLH1uLDbz0cM+3eNSAlRRfo/s6iGS1uPNdg8ko62hL/tCmVShajvcvLSaBzz1yuv4
-	881Q==
-X-Gm-Message-State: AMke39l6IOcMLIcmRjFPSBveo0J/ln+cMFCerHMCYj+lOMFp14gOYWdlRQtqQFcA3WwB6gkAsWxpUDMCVD8xJA==
-X-Received: by 10.176.22.150 with SMTP id e22mr6165456uaf.170.1488155766688;
-	Sun, 26 Feb 2017 16:36:06 -0800 (PST)
+	:message-id:subject:to:cc;
+	bh=5KIg7M5SD5tqPc594d5b3SvjGzggfD6NbZODbhH0foI=;
+	b=W4yDpb6OrJHmrfneuv0JEz+MUl0jQ+IYOdRGGcaIa1rJ/O+QrQ0IaqaPyCxyLguL8U
+	aIKqiV8yRX+/gWEVhOS91vHl4O3iWovK8gHEeMHkP0DSnnW8KhCPeh2OQeKdGsgssozR
+	XDrS2EuOD3+UMXPSwZNXLdaNlNaPJqAklmDSn5MuGgUj31aQo7fMx2UpnS23G8dv6p62
+	is91NWiqpvNTJwNPbB2P/vc57wi4b8/9Rj56FfNV+xjk/ETUUPs9t/itjdmkuKE7Cs83
+	Xjj1LN/zIhPWmccFp7/JE1m4E4CmDfW58//0kb6ubRo9Fi0VXg+UefVfpGaq2KndJD9D
+	Np7A==
+X-Gm-Message-State: AMke39n4EEwz2My2sc/enMXbgXueE8MeJenvoysuvfOCPy41Y4AnjgFO/3W2xC8A4cPbXKgScCGJUmqFSV87Lg==
+X-Received: by 10.159.48.218 with SMTP id k26mr4921045uab.134.1488155879073;
+	Sun, 26 Feb 2017 16:37:59 -0800 (PST)
 MIME-Version: 1.0
-References: <20170227002055.5829-1-nvinson234@gmail.com>
-	<20170227002055.5829-5-nvinson234@gmail.com>
-In-Reply-To: <20170227002055.5829-5-nvinson234@gmail.com>
+References: <20170214180035.3461-1-skenton@ou.edu>
+	<CAEaD8JOz3M_6iFog5XD21xG4eaB6G8qVeUpMf_XRitWmADP+zA@mail.gmail.com>
+	<fbdd45a9-e7e1-70c6-b64c-6579c0c537f1@gmail.com>
+	<CAEaD8JOkEC1_Y+BBcBBUS36uJcfFVDQZPU7KYZxKvVOJd5BkxQ@mail.gmail.com>
+	<b887abcb-aaa5-f524-cf9a-fb5c9fdd88b9@gmail.com>
+In-Reply-To: <b887abcb-aaa5-f524-cf9a-fb5c9fdd88b9@gmail.com>
 From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Mon, 27 Feb 2017 00:35:56 +0000
-Message-ID: <CAEaD8JPByPuNDNRaW-YMGGQF9_W0upCE4Uda-MeMj2GCe5wi+w@mail.gmail.com>
-Subject: Re: [GRUB PARTUUID PATCH V3 4/5] Support both EFI and NT Disk
-	Signature for passing to kernel as root=PARTUUID=$val
-To: The development of GNU GRUB <grub-devel@gnu.org>, skenton@ou.edu
-Content-Type: multipart/alternative; boundary=f403045f8492d8112e05497843cd
+Date: Mon, 27 Feb 2017 00:37:48 +0000
+Message-ID: <CAEaD8JOC7fSLOtbKo+2LpPj_3qe0nY-MT7eZu367bh=0P=2U7w@mail.gmail.com>
+Subject: Re: [PATCH 1/1] add --partuuid to probe
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Cc: Steve Kenton <skenton@ou.edu>
+Content-Type: multipart/alternative; boundary=f403045dc5fa8af9120549784a4b
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2607:f8b0:400c:c08::243
+X-Received-From: 2607:f8b0:400c:c08::241
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -61,130 +64,159 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 27 Feb 2017 00:36:11 -0000
+X-List-Received-Date: Mon, 27 Feb 2017 00:38:03 -0000
 
---f403045f8492d8112e05497843cd
+--f403045dc5fa8af9120549784a4b
 Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-On Sun, Feb 26, 2017, 16:22 Nicholas Vinson <nvinson234@gmail.com> wrote:
+On Sat, Feb 18, 2017, 22:13 Andrei Borzenkov <arvidjaar@gmail.com> wrote:
 
-> From: Steve Kenton <address@hidden>
+> 15.02.2017 20:25, Vladimir 'phcoder' Serbinenko =D0=BF=D0=B8=D1=88=D0=B5=
+=D1=82:
+> > On Wed, Feb 15, 2017, 17:27 Andrei Borzenkov <arvidjaar@gmail.com>
+> wrote:
+> >
+> >> 15.02.2017 13:56, Vladimir 'phcoder' Serbinenko =D0=BF=D0=B8=D1=88=D0=
+=B5=D1=82:
+> >>> On Tue, Feb 14, 2017, 19:01 Steve Kenton <skenton@ou.edu> wrote:
+> >>>
+> >>>> Support both EFI and NT Disk Signature for passing to kernel as
+> >>>> root=3DPARTUUID=3D$val
+> >>>>
+> >>>> Signed-off-by: Steve Kenton <skenton@ou.edu>
+> >>>> ---
+> >>>> It's been six months so I thought I'd resend this so it does not get
+> >> lost
+> >>>> in case I get hit by a meteor or something before the next release
+> >>>>
+> >>>>  grub-core/commands/probe.c | 53
+> >>>> ++++++++++++++++++++++++++++++++++++++++++++++
+> >>>>  1 file changed, 53 insertions(+)
+> >>>>
+> >>>> diff --git a/grub-core/commands/probe.c b/grub-core/commands/probe.c
+> >>>> index cf2793e..3afc8b8 100644
+> >>>> --- a/grub-core/commands/probe.c
+> >>>> +++ b/grub-core/commands/probe.c
+> >>>> @@ -45,6 +45,7 @@ static const struct grub_arg_option options[] =3D
+> >>>>      {"fs",             'f', 0, N_("Determine filesystem type."), 0,
+> 0},
+> >>>>      {"fs-uuid",                'u', 0, N_("Determine filesystem
+> >> UUID."),
+> >>>> 0, 0},
+> >>>>      {"label",          'l', 0, N_("Determine filesystem label."), 0=
+,
+> >> 0},
+> >>>> +    {"partuuid",       'g', 0, N_("Determine partition GUID/UUID.")=
+,
+> 0,
+> >>>> 0}, /* GUID but Linux kernel calls it "PARTUUID" */
+> >>>>
+> >>> I like how it generalizes.
+> >>>
+> >>>>      {0, 0, 0, 0, 0, 0}
+> >>>>    };
+> >>>>
+> >>>> @@ -154,6 +155,58 @@ grub_cmd_probe (grub_extcmd_context_t ctxt, int
+> >> argc,
+> >>>> char **args)
+> >>>>        grub_device_close (dev);
+> >>>>        return GRUB_ERR_NONE;
+> >>>>      }
+> >>>> +  if (state[6].set)
+> >>>> +    {
+> >>>> +      char *partuuid =3D NULL; /* NULL to silence a spurious GCC
+> warning
+> >> */
+> >>>> +      grub_uint8_t diskbuf[16];
+> >>>> +      if (dev->disk && dev->disk->partition)
+> >>>> +       {
+> >>>> +         grub_partition_t p =3D dev->disk->partition;
+> >>>> +         if (!grub_strcmp (p->partmap->name, "msdos"))
+> >>>>
+> >>> Please use =3D=3D 0 rather than !
+> >>>
+> >>>> +           {
+> >>>> +             const int diskid_offset =3D 440; /* location in MBR */
+> >>>>
+> >>> Please get this from a common header rather than hard coding. I think
+> we
+> >>> have it in msdos.h
+> >>>
+> >>>> +             dev->disk->partition =3D p->parent;
+> >>>> +             /* little-endian 4-byte NT disk signature */
+> >>>> +             err =3D grub_disk_read (dev->disk, 0, diskid_offset, 4=
+,
+> >>>> diskbuf);
+> >>>> +             dev->disk->partition =3D p;
+> >>>> +             if (err)
+> >>>> +               return grub_errno;
+> >>>> +             partuuid =3D grub_xasprintf ("%02x%02x%02x%02x-%02x",
+> >>>> +                                        diskbuf[3], diskbuf[2],
+> >>>> diskbuf[1], diskbuf[0],
+> >>>> +                                        p->number + 1); /* one base=
+d
+> >>>> partition number */
+> >>>>
+> >>> This is not NT-style. NT uses partition offset. Who uses this format?
+> Are
+> >>
+> >> This is used by util-linux and Linux kernel.
+> >>
+> >>
+> >>  *      6) PARTUUID=3D00112233-4455-6677-8899-AABBCCDDEEFF representin=
+g
+> the
+> >>  *         unique id of a partition if the partition table provides it=
+.
+> >>  *         The UUID may be either an EFI/GPT UUID, or refer to an MSDO=
+S
+> >>  *         partition using the format SSSSSSSS-PP, where SSSSSSSS is a
+> >> zero-
+> >>  *         filled hex representation of the 32-bit "NT disk signature"=
+,
+> >> and PP
+> >>  *         is a zero-filled hex representation of the 1-based partitio=
+n
+> >> number.
+> >>
+> >>> you sure that partition numbers are synced with user? Even in presenc=
+e
+> of
+> >>> Solaris and bsd partitions.
+> >>>
+> >>
+> >> It is not clear what we should return for nested partition. I'm not su=
+re
+> >> whether linux kernel scans nested partitions at all in which case we
+> >> probably should follow the suite and assign PARTUUID to top-level
+> >> partitions only.
+> >>
+> > Linux scans nested partitions and it uses though numeration in dev/sdaX=
+,
+> in
+> > some cases shifting numbering of normal partitions. In those cases grub
+> and
+> > Linux numeration get out of sync
+> >
 >
-Please avoid resubmitting patches made by someone else in most cases. It
-obscures proper attribution. We can review his patch in his thread
+> Can you provide example?
 
+Bsd and Solaris partitions. I remember we had problem with numbering of
+those.
+
+> I tried to create nested partition table, but
+> Linux will not display it (actually attempt to "blockdev --rereadpt
+> /dev/vda5" fails with "Invalid argument").
 >
-> ---
->  grub-core/commands/probe.c | 59
-> ++++++++++++++++++++++++++++++++++++++++++++++
->  1 file changed, 59 insertions(+)
+>         if (!disk_part_scan_enabled(disk) || bdev !=3D bdev->bd_contains)
+>                 return -EINVAL;
 >
-> diff --git a/grub-core/commands/probe.c b/grub-core/commands/probe.c
-> index cf2793e1d..5dd1a6bc5 100644
-> --- a/grub-core/commands/probe.c
-> +++ b/grub-core/commands/probe.c
-> @@ -16,6 +16,7 @@
->   *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
->   */
+> Where bdev->bd_contains points to containing device for partition and to
+> itself for the whole disk.
 >
-> +#include <stddef.h>
->  #include <grub/types.h>
->  #include <grub/misc.h>
->  #include <grub/mm.h>
-> @@ -24,6 +25,8 @@
->  #include <grub/device.h>
->  #include <grub/disk.h>
->  #include <grub/partition.h>
-> +#include <grub/gpt_partition.h>
-> +#include <grub/i386/pc/boot.h>
->  #include <grub/net.h>
->  #include <grub/fs.h>
->  #include <grub/file.h>
-> @@ -45,6 +48,7 @@ static const struct grub_arg_option options[] =
->      {"fs",             'f', 0, N_("Determine filesystem type."), 0, 0},
->      {"fs-uuid",                'u', 0, N_("Determine filesystem UUID."),
-> 0, 0},
->      {"label",          'l', 0, N_("Determine filesystem label."), 0, 0},
-> +    {"partuuid",       'g', 0, N_("Determine partition GUID/UUID."), 0,
-> 0}, /* GUID but Linux kernel calls it "PARTUUID" */
->      {0, 0, 0, 0, 0, 0}
->    };
->
-> @@ -154,6 +158,61 @@ grub_cmd_probe (grub_extcmd_context_t ctxt, int argc,
-> char **args)
->        grub_device_close (dev);
->        return GRUB_ERR_NONE;
->      }
-> +  if (state[6].set)
-> +    {
-> +      char *partuuid = NULL; /* NULL to silence a spurious GCC warning */
-> +      /* Nested partitions are not supported for now. */
-> +      /* Non-nested partitions must have dev->disk->partition->parent ==
-> NULL */
-> +      if (dev->disk && dev->disk->partition &&
-> dev->disk->partition->parent == NULL)
-> +       {
-> +        grub_partition_t p = dev->disk->partition;
-> +        if (grub_strcmp (p->partmap->name, "msdos") == 0)
-> +          {
-> +             /* little-endian 4-byte NT disk id "GUID" in the MBR */
-> +             grub_uint8_t diskid[4];
-> +            dev->disk->partition = p->parent;
-> +            grub_uint32_t nt_disk_sig;
-> +            err = grub_disk_read (dev->disk, 0,
-> GRUB_BOOT_MACHINE_WINDOWS_NT_MAGIC, sizeof(diskid), diskid);
-> +            dev->disk->partition = p;
-> +            if (err)
-> +              return grub_errno;
-> +            /* partition numbers are one-based */
-> +            partuuid = grub_xasprintf ("%02x%02x%02x%02x-%02x",
-> +                                       diskid[3], diskid[2], diskid[1],
-> disk[0],
-> +                                       p->number + 1);
-> +          }
-> +        else if (grub_strcmp (p->partmap->name, "gpt") == 0)
-> +          {
-> +            struct grub_gpt_partentry e;
-> +            dev->disk->partition = p->parent;
-> +            err = grub_disk_read (dev->disk, p->offset, p->index, sizeof
-> e, &e);
-> +            dev->disk->partition = p;
-> +            if (err)
-> +              return grub_errno;
-> +
-> +            partuuid = grub_xasprintf
-> ("%02x%02x%02x%02x-%02x%02x-%02x%02x-%02x%02x-%02x%02x%02x%02x%02x%02x",
-> +                                       e.guid[3], e.guid[2], e.guid[1],
-> e.guid[0],
-> +                                       e.guid[5], e.guid[4],
-> +                                       e.guid[7], e.guid[6],
-> +                                       e.guid[8], e.guid[9],
-> +                                       e.guid[10], e.guid[11],
-> e.guid[12], e.guid[13], e.guid[14], e.guid[15]);
-> +          }
-> +        else
-> +          return grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET,
-> +                             N_("partition map %s does not support
-> partition UUIDs"),
-> +                             dev->disk->partition->partmap->name);
-> +       }
-> +      else
-> +       partuuid = grub_strdup (""); /* a freeable empty string */
-> +
-> +      if (state[0].set)
-> +       grub_env_set (state[0].arg, partuuid);
-> +      else
-> +       grub_printf ("%s", partuuid);
-> +      grub_free (partuuid);
-> +      grub_device_close (dev);
-> +      return GRUB_ERR_NONE;
-> +    }
->    grub_device_close (dev);
->    return grub_error (GRUB_ERR_BAD_ARGUMENT, "unrecognised target");
->  }
-> --
-> 2.12.0
->
+> As util-linux does not scan partition table itself, it does show these
+> nested partitions either.
 >
 > _______________________________________________
 > Grub-devel mailing list
@@ -192,181 +224,203 @@ obscures proper attribution. We can review his patch in his thread
 > https://lists.gnu.org/mailman/listinfo/grub-devel
 >
 
---f403045f8492d8112e05497843cd
+--f403045dc5fa8af9120549784a4b
 Content-Type: text/html; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-<br><br><div class=3D"gmail_quote"><div dir=3D"ltr">On Sun, Feb 26, 2017, 1=
-6:22 Nicholas Vinson &lt;<a href=3D"mailto:nvinson234@gmail.com">nvinson234=
-@gmail.com</a>&gt; wrote:<br></div><blockquote class=3D"gmail_quote" style=
-=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">From: St=
-eve Kenton &lt;address@hidden&gt;<br class=3D"gmail_msg"></blockquote></div=
-><div>Please avoid resubmitting patches made by someone else in most cases.=
- It obscures proper attribution. We can review his patch in his thread</div=
-><div class=3D"gmail_quote"><blockquote class=3D"gmail_quote" style=3D"marg=
-in:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">
-<br class=3D"gmail_msg">
----<br class=3D"gmail_msg">
-=C2=A0grub-core/commands/probe.c | 59 +++++++++++++++++++++++++++++++++++++=
-+++++++++<br class=3D"gmail_msg">
-=C2=A01 file changed, 59 insertions(+)<br class=3D"gmail_msg">
-<br class=3D"gmail_msg">
-diff --git a/grub-core/commands/probe.c b/grub-core/commands/probe.c<br cla=
+<br><br><div class=3D"gmail_quote"><div dir=3D"ltr">On Sat, Feb 18, 2017, 2=
+2:13 Andrei Borzenkov &lt;<a href=3D"mailto:arvidjaar@gmail.com">arvidjaar@=
+gmail.com</a>&gt; wrote:<br></div><blockquote class=3D"gmail_quote" style=
+=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">15.02.20=
+17 20:25, Vladimir &#39;phcoder&#39; Serbinenko =D0=BF=D0=B8=D1=88=D0=B5=D1=
+=82:<br class=3D"gmail_msg">
+&gt; On Wed, Feb 15, 2017, 17:27 Andrei Borzenkov &lt;<a href=3D"mailto:arv=
+idjaar@gmail.com" class=3D"gmail_msg" target=3D"_blank">arvidjaar@gmail.com=
+</a>&gt; wrote:<br class=3D"gmail_msg">
+&gt;<br class=3D"gmail_msg">
+&gt;&gt; 15.02.2017 13:56, Vladimir &#39;phcoder&#39; Serbinenko =D0=BF=D0=
+=B8=D1=88=D0=B5=D1=82:<br class=3D"gmail_msg">
+&gt;&gt;&gt; On Tue, Feb 14, 2017, 19:01 Steve Kenton &lt;<a href=3D"mailto=
+:skenton@ou.edu" class=3D"gmail_msg" target=3D"_blank">skenton@ou.edu</a>&g=
+t; wrote:<br class=3D"gmail_msg">
+&gt;&gt;&gt;<br class=3D"gmail_msg">
+&gt;&gt;&gt;&gt; Support both EFI and NT Disk Signature for passing to kern=
+el as<br class=3D"gmail_msg">
+&gt;&gt;&gt;&gt; root=3DPARTUUID=3D$val<br class=3D"gmail_msg">
+&gt;&gt;&gt;&gt;<br class=3D"gmail_msg">
+&gt;&gt;&gt;&gt; Signed-off-by: Steve Kenton &lt;<a href=3D"mailto:skenton@=
+ou.edu" class=3D"gmail_msg" target=3D"_blank">skenton@ou.edu</a>&gt;<br cla=
 ss=3D"gmail_msg">
-index cf2793e1d..5dd1a6bc5 100644<br class=3D"gmail_msg">
---- a/grub-core/commands/probe.c<br class=3D"gmail_msg">
-+++ b/grub-core/commands/probe.c<br class=3D"gmail_msg">
-@@ -16,6 +16,7 @@<br class=3D"gmail_msg">
-=C2=A0 *=C2=A0 along with GRUB.=C2=A0 If not, see &lt;<a href=3D"http://www=
-.gnu.org/licenses/" rel=3D"noreferrer" class=3D"gmail_msg" target=3D"_blank=
-">http://www.gnu.org/licenses/</a>&gt;.<br class=3D"gmail_msg">
-=C2=A0 */<br class=3D"gmail_msg">
-<br class=3D"gmail_msg">
-+#include &lt;stddef.h&gt;<br class=3D"gmail_msg">
-=C2=A0#include &lt;grub/types.h&gt;<br class=3D"gmail_msg">
-=C2=A0#include &lt;grub/misc.h&gt;<br class=3D"gmail_msg">
-=C2=A0#include &lt;grub/mm.h&gt;<br class=3D"gmail_msg">
-@@ -24,6 +25,8 @@<br class=3D"gmail_msg">
-=C2=A0#include &lt;grub/device.h&gt;<br class=3D"gmail_msg">
-=C2=A0#include &lt;grub/disk.h&gt;<br class=3D"gmail_msg">
-=C2=A0#include &lt;grub/partition.h&gt;<br class=3D"gmail_msg">
-+#include &lt;grub/gpt_partition.h&gt;<br class=3D"gmail_msg">
-+#include &lt;grub/i386/pc/boot.h&gt;<br class=3D"gmail_msg">
-=C2=A0#include &lt;grub/net.h&gt;<br class=3D"gmail_msg">
-=C2=A0#include &lt;grub/fs.h&gt;<br class=3D"gmail_msg">
-=C2=A0#include &lt;grub/file.h&gt;<br class=3D"gmail_msg">
-@@ -45,6 +48,7 @@ static const struct grub_arg_option options[] =3D<br clas=
-s=3D"gmail_msg">
-=C2=A0 =C2=A0 =C2=A0{&quot;fs&quot;,=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0&#39;f&#39;, 0, N_(&quot;Determine filesystem type.&quot;), 0, 0}=
-,<br class=3D"gmail_msg">
-=C2=A0 =C2=A0 =C2=A0{&quot;fs-uuid&quot;,=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
- =C2=A0 =C2=A0 =C2=A0 &#39;u&#39;, 0, N_(&quot;Determine filesystem UUID.&q=
-uot;), 0, 0},<br class=3D"gmail_msg">
-=C2=A0 =C2=A0 =C2=A0{&quot;label&quot;,=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 &=
-#39;l&#39;, 0, N_(&quot;Determine filesystem label.&quot;), 0, 0},<br class=
-=3D"gmail_msg">
-+=C2=A0 =C2=A0 {&quot;partuuid&quot;,=C2=A0 =C2=A0 =C2=A0 =C2=A0&#39;g&#39;=
-, 0, N_(&quot;Determine partition GUID/UUID.&quot;), 0, 0}, /* GUID but Lin=
-ux kernel calls it &quot;PARTUUID&quot; */<br class=3D"gmail_msg">
-=C2=A0 =C2=A0 =C2=A0{0, 0, 0, 0, 0, 0}<br class=3D"gmail_msg">
-=C2=A0 =C2=A0};<br class=3D"gmail_msg">
-<br class=3D"gmail_msg">
-@@ -154,6 +158,61 @@ grub_cmd_probe (grub_extcmd_context_t ctxt, int argc, =
-char **args)<br class=3D"gmail_msg">
-=C2=A0 =C2=A0 =C2=A0 =C2=A0grub_device_close (dev);<br class=3D"gmail_msg">
-=C2=A0 =C2=A0 =C2=A0 =C2=A0return GRUB_ERR_NONE;<br class=3D"gmail_msg">
-=C2=A0 =C2=A0 =C2=A0}<br class=3D"gmail_msg">
-+=C2=A0 if (state[6].set)<br class=3D"gmail_msg">
-+=C2=A0 =C2=A0 {<br class=3D"gmail_msg">
-+=C2=A0 =C2=A0 =C2=A0 char *partuuid =3D NULL; /* NULL to silence a spuriou=
-s GCC warning */<br class=3D"gmail_msg">
-+=C2=A0 =C2=A0 =C2=A0 /* Nested partitions are not supported for now. */<br=
- class=3D"gmail_msg">
-+=C2=A0 =C2=A0 =C2=A0 /* Non-nested partitions must have dev-&gt;disk-&gt;p=
-artition-&gt;parent =3D=3D NULL */<br class=3D"gmail_msg">
-+=C2=A0 =C2=A0 =C2=A0 if (dev-&gt;disk &amp;&amp; dev-&gt;disk-&gt;partitio=
-n &amp;&amp; dev-&gt;disk-&gt;partition-&gt;parent =3D=3D NULL)<br class=3D=
+&gt;&gt;&gt;&gt; ---<br class=3D"gmail_msg">
+&gt;&gt;&gt;&gt; It&#39;s been six months so I thought I&#39;d resend this =
+so it does not get<br class=3D"gmail_msg">
+&gt;&gt; lost<br class=3D"gmail_msg">
+&gt;&gt;&gt;&gt; in case I get hit by a meteor or something before the next=
+ release<br class=3D"gmail_msg">
+&gt;&gt;&gt;&gt;<br class=3D"gmail_msg">
+&gt;&gt;&gt;&gt;=C2=A0 grub-core/commands/probe.c | 53<br class=3D"gmail_ms=
+g">
+&gt;&gt;&gt;&gt; ++++++++++++++++++++++++++++++++++++++++++++++<br class=3D=
 "gmail_msg">
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0{<br class=3D"gmail_msg">
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 grub_partition_t p =3D dev-&gt;disk-&gt;partit=
-ion;<br class=3D"gmail_msg">
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 if (grub_strcmp (p-&gt;partmap-&gt;name, &quot=
-;msdos&quot;) =3D=3D 0)<br class=3D"gmail_msg">
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 {<br class=3D"gmail_msg">
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0/* little-endian 4-byte NT=
- disk id &quot;GUID&quot; in the MBR */<br class=3D"gmail_msg">
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0grub_uint8_t diskid[4];<br=
+&gt;&gt;&gt;&gt;=C2=A0 1 file changed, 53 insertions(+)<br class=3D"gmail_m=
+sg">
+&gt;&gt;&gt;&gt;<br class=3D"gmail_msg">
+&gt;&gt;&gt;&gt; diff --git a/grub-core/commands/probe.c b/grub-core/comman=
+ds/probe.c<br class=3D"gmail_msg">
+&gt;&gt;&gt;&gt; index cf2793e..3afc8b8 100644<br class=3D"gmail_msg">
+&gt;&gt;&gt;&gt; --- a/grub-core/commands/probe.c<br class=3D"gmail_msg">
+&gt;&gt;&gt;&gt; +++ b/grub-core/commands/probe.c<br class=3D"gmail_msg">
+&gt;&gt;&gt;&gt; @@ -45,6 +45,7 @@ static const struct grub_arg_option opti=
+ons[] =3D<br class=3D"gmail_msg">
+&gt;&gt;&gt;&gt;=C2=A0 =C2=A0 =C2=A0 {&quot;fs&quot;,=C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 =C2=A0 =C2=A0&#39;f&#39;, 0, N_(&quot;Determine filesystem ty=
+pe.&quot;), 0, 0},<br class=3D"gmail_msg">
+&gt;&gt;&gt;&gt;=C2=A0 =C2=A0 =C2=A0 {&quot;fs-uuid&quot;,=C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 &#39;u&#39;, 0, N_(&quot;Determine f=
+ilesystem<br class=3D"gmail_msg">
+&gt;&gt; UUID.&quot;),<br class=3D"gmail_msg">
+&gt;&gt;&gt;&gt; 0, 0},<br class=3D"gmail_msg">
+&gt;&gt;&gt;&gt;=C2=A0 =C2=A0 =C2=A0 {&quot;label&quot;,=C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 &#39;l&#39;, 0, N_(&quot;Determine filesystem label.&quot=
+;), 0,<br class=3D"gmail_msg">
+&gt;&gt; 0},<br class=3D"gmail_msg">
+&gt;&gt;&gt;&gt; +=C2=A0 =C2=A0 {&quot;partuuid&quot;,=C2=A0 =C2=A0 =C2=A0 =
+=C2=A0&#39;g&#39;, 0, N_(&quot;Determine partition GUID/UUID.&quot;), 0,<br=
  class=3D"gmail_msg">
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 dev-&gt;disk-&gt;partition =3D p=
--&gt;parent;<br class=3D"gmail_msg">
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 grub_uint32_t nt_disk_sig;<br cl=
-ass=3D"gmail_msg">
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 err =3D grub_disk_read (dev-&gt;=
-disk, 0, GRUB_BOOT_MACHINE_WINDOWS_NT_MAGIC, sizeof(diskid), diskid);<br cl=
-ass=3D"gmail_msg">
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 dev-&gt;disk-&gt;partition =3D p=
-;<br class=3D"gmail_msg">
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 if (err)<br class=3D"gmail_msg">
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 return grub_errno;<br cla=
+&gt;&gt;&gt;&gt; 0}, /* GUID but Linux kernel calls it &quot;PARTUUID&quot;=
+ */<br class=3D"gmail_msg">
+&gt;&gt;&gt;&gt;<br class=3D"gmail_msg">
+&gt;&gt;&gt; I like how it generalizes.<br class=3D"gmail_msg">
+&gt;&gt;&gt;<br class=3D"gmail_msg">
+&gt;&gt;&gt;&gt;=C2=A0 =C2=A0 =C2=A0 {0, 0, 0, 0, 0, 0}<br class=3D"gmail_m=
+sg">
+&gt;&gt;&gt;&gt;=C2=A0 =C2=A0 };<br class=3D"gmail_msg">
+&gt;&gt;&gt;&gt;<br class=3D"gmail_msg">
+&gt;&gt;&gt;&gt; @@ -154,6 +155,58 @@ grub_cmd_probe (grub_extcmd_context_t=
+ ctxt, int<br class=3D"gmail_msg">
+&gt;&gt; argc,<br class=3D"gmail_msg">
+&gt;&gt;&gt;&gt; char **args)<br class=3D"gmail_msg">
+&gt;&gt;&gt;&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 grub_device_close (dev);<br cla=
 ss=3D"gmail_msg">
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 /* partition numbers are one-bas=
-ed */<br class=3D"gmail_msg">
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 partuuid =3D grub_xasprintf (&qu=
-ot;%02x%02x%02x%02x-%02x&quot;,<br class=3D"gmail_msg">
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0diskid[3]=
-, diskid[2], diskid[1], disk[0],<br class=3D"gmail_msg">
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0p-&gt;num=
-ber + 1);<br class=3D"gmail_msg">
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 }<br class=3D"gmail_msg">
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 else if (grub_strcmp (p-&gt;partmap-&gt;name, =
-&quot;gpt&quot;) =3D=3D 0)<br class=3D"gmail_msg">
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 {<br class=3D"gmail_msg">
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 struct grub_gpt_partentry e;<br =
+&gt;&gt;&gt;&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 return GRUB_ERR_NONE;<br class=
+=3D"gmail_msg">
+&gt;&gt;&gt;&gt;=C2=A0 =C2=A0 =C2=A0 }<br class=3D"gmail_msg">
+&gt;&gt;&gt;&gt; +=C2=A0 if (state[6].set)<br class=3D"gmail_msg">
+&gt;&gt;&gt;&gt; +=C2=A0 =C2=A0 {<br class=3D"gmail_msg">
+&gt;&gt;&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 char *partuuid =3D NULL; /* NULL to =
+silence a spurious GCC warning<br class=3D"gmail_msg">
+&gt;&gt; */<br class=3D"gmail_msg">
+&gt;&gt;&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 grub_uint8_t diskbuf[16];<br class=
+=3D"gmail_msg">
+&gt;&gt;&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 if (dev-&gt;disk &amp;&amp; dev-&gt;=
+disk-&gt;partition)<br class=3D"gmail_msg">
+&gt;&gt;&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0{<br class=3D"gmail_msg">
+&gt;&gt;&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0grub_partition_t p =3D =
+dev-&gt;disk-&gt;partition;<br class=3D"gmail_msg">
+&gt;&gt;&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if (!grub_strcmp (p-&gt=
+;partmap-&gt;name, &quot;msdos&quot;))<br class=3D"gmail_msg">
+&gt;&gt;&gt;&gt;<br class=3D"gmail_msg">
+&gt;&gt;&gt; Please use =3D=3D 0 rather than !<br class=3D"gmail_msg">
+&gt;&gt;&gt;<br class=3D"gmail_msg">
+&gt;&gt;&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0{<br class=3D"gm=
+ail_msg">
+&gt;&gt;&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0const int=
+ diskid_offset =3D 440; /* location in MBR */<br class=3D"gmail_msg">
+&gt;&gt;&gt;&gt;<br class=3D"gmail_msg">
+&gt;&gt;&gt; Please get this from a common header rather than hard coding. =
+I think we<br class=3D"gmail_msg">
+&gt;&gt;&gt; have it in msdos.h<br class=3D"gmail_msg">
+&gt;&gt;&gt;<br class=3D"gmail_msg">
+&gt;&gt;&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0dev-&gt;d=
+isk-&gt;partition =3D p-&gt;parent;<br class=3D"gmail_msg">
+&gt;&gt;&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0/* little=
+-endian 4-byte NT disk signature */<br class=3D"gmail_msg">
+&gt;&gt;&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0err =3D g=
+rub_disk_read (dev-&gt;disk, 0, diskid_offset, 4,<br class=3D"gmail_msg">
+&gt;&gt;&gt;&gt; diskbuf);<br class=3D"gmail_msg">
+&gt;&gt;&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0dev-&gt;d=
+isk-&gt;partition =3D p;<br class=3D"gmail_msg">
+&gt;&gt;&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if (err)<=
+br class=3D"gmail_msg">
+&gt;&gt;&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0re=
+turn grub_errno;<br class=3D"gmail_msg">
+&gt;&gt;&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0partuuid =
+=3D grub_xasprintf (&quot;%02x%02x%02x%02x-%02x&quot;,<br class=3D"gmail_ms=
+g">
+&gt;&gt;&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 diskbuf[3], diskbuf[2],<br class=3D"gmail_msg">
+&gt;&gt;&gt;&gt; diskbuf[1], diskbuf[0],<br class=3D"gmail_msg">
+&gt;&gt;&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 p-&gt;number + 1); /* one based<br class=3D"gmail_msg">
+&gt;&gt;&gt;&gt; partition number */<br class=3D"gmail_msg">
+&gt;&gt;&gt;&gt;<br class=3D"gmail_msg">
+&gt;&gt;&gt; This is not NT-style. NT uses partition offset. Who uses this =
+format? Are<br class=3D"gmail_msg">
+&gt;&gt;<br class=3D"gmail_msg">
+&gt;&gt; This is used by util-linux and Linux kernel.<br class=3D"gmail_msg=
+">
+&gt;&gt;<br class=3D"gmail_msg">
+&gt;&gt;<br class=3D"gmail_msg">
+&gt;&gt;=C2=A0 *=C2=A0 =C2=A0 =C2=A0 6) PARTUUID=3D00112233-4455-6677-8899-=
+AABBCCDDEEFF representing the<br class=3D"gmail_msg">
+&gt;&gt;=C2=A0 *=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0unique id of a partition =
+if the partition table provides it.<br class=3D"gmail_msg">
+&gt;&gt;=C2=A0 *=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0The UUID may be either an=
+ EFI/GPT UUID, or refer to an MSDOS<br class=3D"gmail_msg">
+&gt;&gt;=C2=A0 *=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0partition using the forma=
+t SSSSSSSS-PP, where SSSSSSSS is a<br class=3D"gmail_msg">
+&gt;&gt; zero-<br class=3D"gmail_msg">
+&gt;&gt;=C2=A0 *=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0filled hex representation=
+ of the 32-bit &quot;NT disk signature&quot;,<br class=3D"gmail_msg">
+&gt;&gt; and PP<br class=3D"gmail_msg">
+&gt;&gt;=C2=A0 *=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0is a zero-filled hex repr=
+esentation of the 1-based partition<br class=3D"gmail_msg">
+&gt;&gt; number.<br class=3D"gmail_msg">
+&gt;&gt;<br class=3D"gmail_msg">
+&gt;&gt;&gt; you sure that partition numbers are synced with user? Even in =
+presence of<br class=3D"gmail_msg">
+&gt;&gt;&gt; Solaris and bsd partitions.<br class=3D"gmail_msg">
+&gt;&gt;&gt;<br class=3D"gmail_msg">
+&gt;&gt;<br class=3D"gmail_msg">
+&gt;&gt; It is not clear what we should return for nested partition. I&#39;=
+m not sure<br class=3D"gmail_msg">
+&gt;&gt; whether linux kernel scans nested partitions at all in which case =
+we<br class=3D"gmail_msg">
+&gt;&gt; probably should follow the suite and assign PARTUUID to top-level<=
+br class=3D"gmail_msg">
+&gt;&gt; partitions only.<br class=3D"gmail_msg">
+&gt;&gt;<br class=3D"gmail_msg">
+&gt; Linux scans nested partitions and it uses though numeration in dev/sda=
+X, in<br class=3D"gmail_msg">
+&gt; some cases shifting numbering of normal partitions. In those cases gru=
+b and<br class=3D"gmail_msg">
+&gt; Linux numeration get out of sync<br class=3D"gmail_msg">
+&gt;<br class=3D"gmail_msg">
+<br class=3D"gmail_msg">
+Can you provide example?</blockquote></div><div>Bsd and Solaris partitions.=
+ I remember we had problem with numbering of those.</div><div class=3D"gmai=
+l_quote"><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;borde=
+r-left:1px #ccc solid;padding-left:1ex"> I tried to create nested partition=
+ table, but<br class=3D"gmail_msg">
+Linux will not display it (actually attempt to &quot;blockdev --rereadpt<br=
+ class=3D"gmail_msg">
+/dev/vda5&quot; fails with &quot;Invalid argument&quot;).<br class=3D"gmail=
+_msg">
+<br class=3D"gmail_msg">
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 if (!disk_part_scan_enabled(disk) || bdev !=3D =
+bdev-&gt;bd_contains)<br class=3D"gmail_msg">
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 return -EINVAL;<br =
 class=3D"gmail_msg">
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 dev-&gt;disk-&gt;partition =3D p=
--&gt;parent;<br class=3D"gmail_msg">
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 err =3D grub_disk_read (dev-&gt;=
-disk, p-&gt;offset, p-&gt;index, sizeof e, &amp;e);<br class=3D"gmail_msg">
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 dev-&gt;disk-&gt;partition =3D p=
-;<br class=3D"gmail_msg">
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 if (err)<br class=3D"gmail_msg">
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 return grub_errno;<br cla=
-ss=3D"gmail_msg">
-+<br class=3D"gmail_msg">
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 partuuid =3D grub_xasprintf (&qu=
-ot;%02x%02x%02x%02x-%02x%02x-%02x%02x-%02x%02x-%02x%02x%02x%02x%02x%02x&quo=
-t;,<br class=3D"gmail_msg">
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0e.guid[3]=
-, e.guid[2], e.guid[1], e.guid[0],<br class=3D"gmail_msg">
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0e.guid[5]=
-, e.guid[4],<br class=3D"gmail_msg">
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0e.guid[7]=
-, e.guid[6],<br class=3D"gmail_msg">
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0e.guid[8]=
-, e.guid[9],<br class=3D"gmail_msg">
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0e.guid[10=
-], e.guid[11], e.guid[12], e.guid[13], e.guid[14], e.guid[15]);<br class=3D=
-"gmail_msg">
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 }<br class=3D"gmail_msg">
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 else<br class=3D"gmail_msg">
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 return grub_error (GRUB_ERR_NOT_IMPLEME=
-NTED_YET,<br class=3D"gmail_msg">
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0N_(&quot;partition map %s does not support p=
-artition UUIDs&quot;),<br class=3D"gmail_msg">
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0dev-&gt;disk-&gt;partition-&gt;partmap-&gt;n=
-ame);<br class=3D"gmail_msg">
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0}<br class=3D"gmail_msg">
-+=C2=A0 =C2=A0 =C2=A0 else<br class=3D"gmail_msg">
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0partuuid =3D grub_strdup (&quot;&quot;); /* a f=
-reeable empty string */<br class=3D"gmail_msg">
-+<br class=3D"gmail_msg">
-+=C2=A0 =C2=A0 =C2=A0 if (state[0].set)<br class=3D"gmail_msg">
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0grub_env_set (state[0].arg, partuuid);<br class=
-=3D"gmail_msg">
-+=C2=A0 =C2=A0 =C2=A0 else<br class=3D"gmail_msg">
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0grub_printf (&quot;%s&quot;, partuuid);<br clas=
-s=3D"gmail_msg">
-+=C2=A0 =C2=A0 =C2=A0 grub_free (partuuid);<br class=3D"gmail_msg">
-+=C2=A0 =C2=A0 =C2=A0 grub_device_close (dev);<br class=3D"gmail_msg">
-+=C2=A0 =C2=A0 =C2=A0 return GRUB_ERR_NONE;<br class=3D"gmail_msg">
-+=C2=A0 =C2=A0 }<br class=3D"gmail_msg">
-=C2=A0 =C2=A0grub_device_close (dev);<br class=3D"gmail_msg">
-=C2=A0 =C2=A0return grub_error (GRUB_ERR_BAD_ARGUMENT, &quot;unrecognised t=
-arget&quot;);<br class=3D"gmail_msg">
-=C2=A0}<br class=3D"gmail_msg">
---<br class=3D"gmail_msg">
-2.12.0<br class=3D"gmail_msg">
 <br class=3D"gmail_msg">
+Where bdev-&gt;bd_contains points to containing device for partition and to=
+<br class=3D"gmail_msg">
+itself for the whole disk.<br class=3D"gmail_msg">
+<br class=3D"gmail_msg">
+As util-linux does not scan partition table itself, it does show these<br c=
+lass=3D"gmail_msg">
+nested partitions either.<br class=3D"gmail_msg">
 <br class=3D"gmail_msg">
 _______________________________________________<br class=3D"gmail_msg">
 Grub-devel mailing list<br class=3D"gmail_msg">
@@ -377,5 +431,5 @@ rrer" class=3D"gmail_msg" target=3D"_blank">https://lists.gnu.org/mailman/l=
 istinfo/grub-devel</a><br class=3D"gmail_msg">
 </blockquote></div>
 
---f403045f8492d8112e05497843cd--
+--f403045dc5fa8af9120549784a4b--
 
