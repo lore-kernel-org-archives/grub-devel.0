@@ -1,66 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ciEGo-0003zr-1J
-	for mharc-grub-devel@gnu.org; Mon, 27 Feb 2017 00:54:50 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:41594)
+	id 1ciJUs-0005yp-Ks
+	for mharc-grub-devel@gnu.org; Mon, 27 Feb 2017 06:29:42 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:46896)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1ciEGk-0003yG-LI
-	for grub-devel@gnu.org; Mon, 27 Feb 2017 00:54:48 -0500
+	(envelope-from <nando4eva@ymail.com>) id 1ciJUq-0005wS-1J
+	for grub-devel@gnu.org; Mon, 27 Feb 2017 06:29:41 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1ciEGh-0007Mw-IN
-	for grub-devel@gnu.org; Mon, 27 Feb 2017 00:54:46 -0500
-Received: from mail-lf0-x244.google.com ([2a00:1450:4010:c07::244]:34707)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <arvidjaar@gmail.com>) id 1ciEGh-0007Mq-5x
-	for grub-devel@gnu.org; Mon, 27 Feb 2017 00:54:43 -0500
-Received: by mail-lf0-x244.google.com with SMTP id a198so2736051lfb.1
-	for <grub-devel@gnu.org>; Sun, 26 Feb 2017 21:54:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
-	h=mime-version:subject:from:in-reply-to:date:cc
-	:content-transfer-encoding:message-id:references:to;
-	bh=9PQ0BBgTxDUAIMVl1mRwyKZw6Aqug2vqp7uFLUO1eYs=;
-	b=ncvoMy5twPHWjI8CCIWfUJBgcbikHIXHzGdXWWREqrUvbkbirjZNQN0szQRY32u9SU
-	OKFpHYPssYiGbYG/bpoAnljJXNfk2svc8AEpk+O+vPrrvDJ2WXvRkAmSqZNaFtL2aq3K
-	f73gWuPypumO6rn5JBDacZ3aMuB6OLhR+xfxByabs8//ZN8PyEc6jHK1FRs2JuaYMkGG
-	1nXhnefuz3XeEpAUhj/cduH60EvutRPT6tln0d2JbvTTyS5XoxqlYQlvxxtLz6msmlrt
-	632iAlIXOU/Am9ZN7DuJFrFoIAE0oERyTAXvfRt+5j4Wesjwvf8oT+7cA0VSl7xgqZO0
-	kB4g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20161025;
-	h=x-gm-message-state:mime-version:subject:from:in-reply-to:date:cc
-	:content-transfer-encoding:message-id:references:to;
-	bh=9PQ0BBgTxDUAIMVl1mRwyKZw6Aqug2vqp7uFLUO1eYs=;
-	b=IuKTldnhCS4U7d7G+KwiC9iGwY21w3sFD68EtW1R38eZsd948DwRdasuXoahi5wCcA
-	Nc1ywj/UsHF/YhE8kRja2oisPjN1tkwnOrOb7w19SvA3LBx2jKkrIrynQH5B5MrkPHYV
-	zNmJK+39VQ5w75BSyjUC5Eo7CjG/LB7NVt2pHxnxI8kvClMa0DTYFWlhKCpuyMazNPKD
-	seeGcjF1B8huutZzaU/d8cpeJ99mSl4C+mcDIDIN0oSnEpi6bA4mRYjmSckWBKf7poUR
-	SIBitN4A0uR0LrwAGuEOBWpXGPmwQXz4US2DNh61gQeZH3qdBmKCSgbg33x/bkpru4aC
-	OQAQ==
-X-Gm-Message-State: AMke39mcumbuHd3sCFZyz5ibhTwTRmTGEuSW3bn8BiUQFZ5OWyYoZHFfcwGnrHtwXooQ3A==
-X-Received: by 10.46.77.29 with SMTP id a29mr3236561ljb.2.1488174881450;
-	Sun, 26 Feb 2017 21:54:41 -0800 (PST)
-Received: from [10.33.154.190] ([185.79.100.67])
-	by smtp.gmail.com with ESMTPSA id
-	b72sm3651360lfb.24.2017.02.26.21.54.40
-	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Sun, 26 Feb 2017 21:54:40 -0800 (PST)
-Content-Type: multipart/alternative;
-	boundary=Apple-Mail-A0FF682B-6518-4ECD-8044-76C6BE08A3A8
-Mime-Version: 1.0 (1.0)
-Subject: Re: [GRUB PARTUUID PATCH V3 4/5] Support both EFI and NT Disk
-	Signature for passing to kernel as root=PARTUUID=$val
-From: Andrei Borzenkov <arvidjaar@gmail.com>
-X-Mailer: iPhone Mail (14D27)
-In-Reply-To: <CAEaD8JPByPuNDNRaW-YMGGQF9_W0upCE4Uda-MeMj2GCe5wi+w@mail.gmail.com>
-Date: Mon, 27 Feb 2017 08:54:38 +0300
-Cc: skenton@ou.edu
-Content-Transfer-Encoding: 7bit
-Message-Id: <6E5F97D5-FA10-425C-B947-689F284CA19B@gmail.com>
-References: <20170227002055.5829-1-nvinson234@gmail.com>
-	<20170227002055.5829-5-nvinson234@gmail.com>
-	<CAEaD8JPByPuNDNRaW-YMGGQF9_W0upCE4Uda-MeMj2GCe5wi+w@mail.gmail.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2a00:1450:4010:c07::244
+	(envelope-from <nando4eva@ymail.com>) id 1ciJUm-0003DE-2l
+	for grub-devel@gnu.org; Mon, 27 Feb 2017 06:29:40 -0500
+Received: from nm30-vm6.bullet.mail.gq1.yahoo.com ([98.136.216.197]:53887)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_ARCFOUR_SHA1:16) (Exim 4.71)
+	(envelope-from <nando4eva@ymail.com>) id 1ciJUl-0003Cr-QG
+	for grub-devel@gnu.org; Mon, 27 Feb 2017 06:29:36 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ymail.com; s=s2048;
+	t=1488194973; bh=7/GQDdO/fyX2hB2fI6W06YfLZXYwAr3ZwueXSEGzOgA=;
+	h=Date:From:Reply-To:To:In-Reply-To:References:Subject:From:Subject;
+	b=eqMtsHaor3eXDeUGr4DLw+Wl86Fdi5mjimh7n+BT/MMibUX2UlBp6gg58i0pZ79sXw2FETbnUxsr5Qfc7sdymiGjuSwr6usFthiC3/rUZEiZ9XhF4pvd7Pqu2xIN4WsO9NXmmGNG4VdYaXi2U2r03TGk+4kzfFR/4y8AranhO/ZaFTnDzsFxQAm2hHJ0ehQAWRIgbgwSajTZ9nDNHd6VnL1yr5EUF0pvIOUQbg22manFS6uM7CHw1d1J/4inJobctFHda6pDY54JcxUKJaCyY/rbxlNGtkY25dZGTOlmN/lM1RqVsTy+gUAnOB6iII5p9LS4v6tFwimYot1mmA+WBg==
+Received: from [216.39.60.184] by nm30.bullet.mail.gq1.yahoo.com with NNFMP;
+	27 Feb 2017 11:29:33 -0000
+Received: from [98.137.12.224] by tm20.bullet.mail.gq1.yahoo.com with NNFMP;
+	27 Feb 2017 11:29:33 -0000
+Received: from [127.0.0.1] by omp1032.mail.gq1.yahoo.com with NNFMP;
+	27 Feb 2017 11:29:33 -0000
+X-Yahoo-Newman-Property: ymail-3
+X-Yahoo-Newman-Id: 850656.92362.bm@omp1032.mail.gq1.yahoo.com
+X-YMail-OSG: 65JW6y8VM1nQhCY5ZBjAttQ06cr.99r5xr0_cKO2Obs8SGhHgaoYxqhPNxlTjXP
+	8DNyVIg5WJXCCuhbpHVKXAdrgFwijeTtI8hOpKQsdBd2IrNNS8QR_qhhwT.9FANrGmujdeV6i3jB
+	R9rtl7Aktfeh0pPjNUyrKvHv4Y8NfXbVs56CvP9mQ2pVESEIEgUPL9jbFzI.drZ5OP7a0KofQiE_
+	2KH_LmIyhLmERD53EGSPsP5ORIz8aIBBsDmU2kq5NysJefDpUdxl0Ago9TfVShMY2UUxk0qWr4Du
+	FayQSfJA1Mn5EgBnEj5VUU9m2H_YC8R7jJs.MWUMGwuIxkdE1gbfmKhVUebJR3BYsXt1PijKS..2
+	ZEWcNxKiNY.VYTsSf.IyOvRJ9q7fs8fP0ZHucbskvJNz8ir3DczXGJKEjnwyXsO8p751m.XzBhf9
+	yejChfqBIE2p.VscuOWEIUjXzWD_C5RjXswL.w38qf6n3DE9v20W9osljZj_7ndxOHt91tJdidLB
+	e7KHNnfJx.mRktjSoQVerRjW87g9OvGUf8iNsTjhCkqrNcII-
+Received: from jws300053.mail.gq1.yahoo.com by
+	sendmailws111.mail.gq1.yahoo.com;
+	Mon, 27 Feb 2017 11:29:33 +0000; 1488194973.462
+Date: Mon, 27 Feb 2017 11:29:33 +0000 (UTC)
+From: Nando Eva <nando4eva@ymail.com>
+Reply-To: Nando Eva <nando4eva@ymail.com>
+To: "grub-devel@gnu.org" <grub-devel@gnu.org>
+Message-ID: <229125734.2281203.1488194973248@mail.yahoo.com>
+In-Reply-To: <1736729449.4676062.1487865639993@mail.yahoo.com>
+References: <1736729449.4676062.1487865639993.ref@mail.yahoo.com>
+	<1736729449.4676062.1487865639993@mail.yahoo.com>
+Subject: Re: Loading DSDT table using 'acpi' or some memory write command?
+MIME-Version: 1.0
+Content-Type: multipart/alternative; 
+	boundary="----=_Part_2281202_854382183.1488194973246"
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [fuzzy]
+X-Received-From: 98.136.216.197
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -72,357 +60,138 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 27 Feb 2017 05:54:48 -0000
+X-List-Received-Date: Mon, 27 Feb 2017 11:29:41 -0000
 
-
---Apple-Mail-A0FF682B-6518-4ECD-8044-76C6BE08A3A8
-Content-Type: text/plain;
-	charset=koi8-r
+------=_Part_2281202_854382183.1488194973246
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
+@Andrei Borzenkov, I've confirmed that any of the following do not alter th=
+e Win10 DSDT table across numerous Macbooks and my Dell E6540.
+
+acpi dsdt.amlacpi --load-only dsdt dsdt.amlacpi -2 dsdt.aml
+Followed by:
+chainloader /efi/Microsoft/Boot/bootmgfw.efi
+
+Clover has a DSDT override function and using it works on my Dell E6540. Ho=
+wever it does it by writing to the UEFI firmware volume, which for Macbooks=
+, has had one test instance of bricking the system.=20
+Any chance of a simple=C2=A0 'load_dsdt [file]' command that acquires the i=
+n-memory DSDT table address, checks it's size, then overwrites it with the =
+file name specified if it's the same size or smaller?=C2=A0=20
+
+Or some function to write a file to a memory location like 'write_byte'. Ma=
+ybe 'write_file'?
+
+Thank you,Nando
+=20
+
+    On Friday, 24 February 2017, 3:00, Nando Eva <nando4eva@ymail.com> wrot=
+e:
+=20
+
+ Hi grub-devel,
+I'm endeavouring to pre-load a modified DSDT table using grub2. The syntax =
+I've tried being as shown below, after which I chainload to Win10. This bei=
+ng done on a Dell E6540 with Win10 and grub 2.02 (or older.. tried many ver=
+sions, same result).
+
+acpi /efi/dsdt.amlacpi --load-table dsdt /efi/dsdt.amlchainloader /efi/Boot=
+/bootx64.efi
+Then I do 'acpidump -b' to peruse the DSDT table. In all cases, it remains =
+the same system BIOS one, not my modified /efi/dsdt.aml one.
+
+I've also set 'set debug=3Dall' and can see grub2 is reading my modified ds=
+dt file and doing memory writes.
+So two questions:
+1. Is 'acpi' not capable of loading a DSDT table for use with Win10?
+2. if that is the case, is there some 'memload' or 'writefromfile' type com=
+mand where I give a memory address and a file which grub2 can then write? T=
+he idea is simply to replace the existing DSDT at it's address with one giv=
+en by the file of same size or smaller.
+Thank you,Nando
 
 
-=EF=D4=D0=D2=C1=D7=CC=C5=CE=CF =D3 iPhone
-
-> 27 =C6=C5=D7=D2. 2017 =C7., =D7 3:35, Vladimir 'phcoder' Serbinenko <phcod=
-er@gmail.com> =CE=C1=D0=C9=D3=C1=CC(=C1):
->=20
->=20
->=20
->> On Sun, Feb 26, 2017, 16:22 Nicholas Vinson <nvinson234@gmail.com> wrote:=
-
->> From: Steve Kenton <address@hidden>
->=20
-> Please avoid resubmitting patches made by someone else in most cases. It o=
-bscures proper attribution. We can review his patch in his thread
 
 
-In defense, the idea of consolidated patch series was mine, so blame me if y=
-ou think it was wrong.
 
-
->>=20
->> ---
->>  grub-core/commands/probe.c | 59 ++++++++++++++++++++++++++++++++++++++++=
-++++++
->>  1 file changed, 59 insertions(+)
->>=20
->> diff --git a/grub-core/commands/probe.c b/grub-core/commands/probe.c
->> index cf2793e1d..5dd1a6bc5 100644
->> --- a/grub-core/commands/probe.c
->> +++ b/grub-core/commands/probe.c
->> @@ -16,6 +16,7 @@
->>   *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
->>   */
->>=20
->> +#include <stddef.h>
->>  #include <grub/types.h>
->>  #include <grub/misc.h>
->>  #include <grub/mm.h>
->> @@ -24,6 +25,8 @@
->>  #include <grub/device.h>
->>  #include <grub/disk.h>
->>  #include <grub/partition.h>
->> +#include <grub/gpt_partition.h>
->> +#include <grub/i386/pc/boot.h>
->>  #include <grub/net.h>
->>  #include <grub/fs.h>
->>  #include <grub/file.h>
->> @@ -45,6 +48,7 @@ static const struct grub_arg_option options[] =3D
->>      {"fs",             'f', 0, N_("Determine filesystem type."), 0, 0},
->>      {"fs-uuid",                'u', 0, N_("Determine filesystem UUID."),=
- 0, 0},
->>      {"label",          'l', 0, N_("Determine filesystem label."), 0, 0},=
-
->> +    {"partuuid",       'g', 0, N_("Determine partition GUID/UUID."), 0, 0=
-}, /* GUID but Linux kernel calls it "PARTUUID" */
->>      {0, 0, 0, 0, 0, 0}
->>    };
->>=20
->> @@ -154,6 +158,61 @@ grub_cmd_probe (grub_extcmd_context_t ctxt, int argc=
-, char **args)
->>        grub_device_close (dev);
->>        return GRUB_ERR_NONE;
->>      }
->> +  if (state[6].set)
->> +    {
->> +      char *partuuid =3D NULL; /* NULL to silence a spurious GCC warning=
- */
->> +      /* Nested partitions are not supported for now. */
->> +      /* Non-nested partitions must have dev->disk->partition->parent =3D=
-=3D NULL */
->> +      if (dev->disk && dev->disk->partition && dev->disk->partition->par=
-ent =3D=3D NULL)
->> +       {
->> +        grub_partition_t p =3D dev->disk->partition;
->> +        if (grub_strcmp (p->partmap->name, "msdos") =3D=3D 0)
->> +          {
->> +             /* little-endian 4-byte NT disk id "GUID" in the MBR */
->> +             grub_uint8_t diskid[4];
->> +            dev->disk->partition =3D p->parent;
->> +            grub_uint32_t nt_disk_sig;
->> +            err =3D grub_disk_read (dev->disk, 0, GRUB_BOOT_MACHINE_WIND=
-OWS_NT_MAGIC, sizeof(diskid), diskid);
->> +            dev->disk->partition =3D p;
->> +            if (err)
->> +              return grub_errno;
->> +            /* partition numbers are one-based */
->> +            partuuid =3D grub_xasprintf ("%02x%02x%02x%02x-%02x",
->> +                                       diskid[3], diskid[2], diskid[1], d=
-isk[0],
->> +                                       p->number + 1);
->> +          }
->> +        else if (grub_strcmp (p->partmap->name, "gpt") =3D=3D 0)
->> +          {
->> +            struct grub_gpt_partentry e;
->> +            dev->disk->partition =3D p->parent;
->> +            err =3D grub_disk_read (dev->disk, p->offset, p->index, size=
-of e, &e);
->> +            dev->disk->partition =3D p;
->> +            if (err)
->> +              return grub_errno;
->> +
->> +            partuuid =3D grub_xasprintf ("%02x%02x%02x%02x-%02x%02x-%02x=
-%02x-%02x%02x-%02x%02x%02x%02x%02x%02x",
->> +                                       e.guid[3], e.guid[2], e.guid[1], e=
-.guid[0],
->> +                                       e.guid[5], e.guid[4],
->> +                                       e.guid[7], e.guid[6],
->> +                                       e.guid[8], e.guid[9],
->> +                                       e.guid[10], e.guid[11], e.guid[12=
-], e.guid[13], e.guid[14], e.guid[15]);
->> +          }
->> +        else
->> +          return grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET,
->> +                             N_("partition map %s does not support parti=
-tion UUIDs"),
->> +                             dev->disk->partition->partmap->name);
->> +       }
->> +      else
->> +       partuuid =3D grub_strdup (""); /* a freeable empty string */
->> +
->> +      if (state[0].set)
->> +       grub_env_set (state[0].arg, partuuid);
->> +      else
->> +       grub_printf ("%s", partuuid);
->> +      grub_free (partuuid);
->> +      grub_device_close (dev);
->> +      return GRUB_ERR_NONE;
->> +    }
->>    grub_device_close (dev);
->>    return grub_error (GRUB_ERR_BAD_ARGUMENT, "unrecognised target");
->>  }
->> --
->> 2.12.0
->>=20
->>=20
->> _______________________________________________
->> Grub-devel mailing list
->> Grub-devel@gnu.org
->> https://lists.gnu.org/mailman/listinfo/grub-devel
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
-
---Apple-Mail-A0FF682B-6518-4ECD-8044-76C6BE08A3A8
-Content-Type: text/html;
-	charset=utf-8
+  =20
+------=_Part_2281202_854382183.1488194973246
+Content-Type: text/html; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-<html><head><meta http-equiv=3D"content-type" content=3D"text/html; charset=3D=
-utf-8"></head><body dir=3D"auto"><div><br><br>=D0=9E=D1=82=D0=BF=D1=80=D0=B0=
-=D0=B2=D0=BB=D0=B5=D0=BD=D0=BE =D1=81 iPhone</div><div><br>27 =D1=84=D0=B5=D0=
-=B2=D1=80. 2017 =D0=B3., =D0=B2 3:35, Vladimir 'phcoder' Serbinenko &lt;<a h=
-ref=3D"mailto:phcoder@gmail.com">phcoder@gmail.com</a>&gt; =D0=BD=D0=B0=D0=BF=
-=D0=B8=D1=81=D0=B0=D0=BB(=D0=B0):<br><br></div><blockquote type=3D"cite"><di=
-v><br><br><div class=3D"gmail_quote"><div dir=3D"ltr">On Sun, Feb 26, 2017, 1=
-6:22 Nicholas Vinson &lt;<a href=3D"mailto:nvinson234@gmail.com">nvinson234@=
-gmail.com</a>&gt; wrote:<br></div><blockquote class=3D"gmail_quote" style=3D=
-"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">From: Steve K=
-enton &lt;address@hidden&gt;<br class=3D"gmail_msg"></blockquote></div><div>=
-Please avoid resubmitting patches made by someone else in most cases. It obs=
-cures proper attribution. We can review his patch in his thread</div></div><=
-/blockquote><div><br></div><div><br></div><div>In defense, the idea of conso=
-lidated patch series was mine, so blame me if you think it was wrong.</div><=
-div><br></div><br><blockquote type=3D"cite"><div><div class=3D"gmail_quote">=
-<blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px=
- #ccc solid;padding-left:1ex">
-<br class=3D"gmail_msg">
----<br class=3D"gmail_msg">
-&nbsp;grub-core/commands/probe.c | 59 ++++++++++++++++++++++++++++++++++++++=
-++++++++<br class=3D"gmail_msg">
-&nbsp;1 file changed, 59 insertions(+)<br class=3D"gmail_msg">
-<br class=3D"gmail_msg">
-diff --git a/grub-core/commands/probe.c b/grub-core/commands/probe.c<br clas=
-s=3D"gmail_msg">
-index cf2793e1d..5dd1a6bc5 100644<br class=3D"gmail_msg">
---- a/grub-core/commands/probe.c<br class=3D"gmail_msg">
-+++ b/grub-core/commands/probe.c<br class=3D"gmail_msg">
-@@ -16,6 +16,7 @@<br class=3D"gmail_msg">
-&nbsp; *&nbsp; along with GRUB.&nbsp; If not, see &lt;<a href=3D"http://www.=
-gnu.org/licenses/" rel=3D"noreferrer" class=3D"gmail_msg" target=3D"_blank">=
-http://www.gnu.org/licenses/</a>&gt;.<br class=3D"gmail_msg">
-&nbsp; */<br class=3D"gmail_msg">
-<br class=3D"gmail_msg">
-+#include &lt;stddef.h&gt;<br class=3D"gmail_msg">
-&nbsp;#include &lt;grub/types.h&gt;<br class=3D"gmail_msg">
-&nbsp;#include &lt;grub/misc.h&gt;<br class=3D"gmail_msg">
-&nbsp;#include &lt;grub/mm.h&gt;<br class=3D"gmail_msg">
-@@ -24,6 +25,8 @@<br class=3D"gmail_msg">
-&nbsp;#include &lt;grub/device.h&gt;<br class=3D"gmail_msg">
-&nbsp;#include &lt;grub/disk.h&gt;<br class=3D"gmail_msg">
-&nbsp;#include &lt;grub/partition.h&gt;<br class=3D"gmail_msg">
-+#include &lt;grub/gpt_partition.h&gt;<br class=3D"gmail_msg">
-+#include &lt;grub/i386/pc/boot.h&gt;<br class=3D"gmail_msg">
-&nbsp;#include &lt;grub/net.h&gt;<br class=3D"gmail_msg">
-&nbsp;#include &lt;grub/fs.h&gt;<br class=3D"gmail_msg">
-&nbsp;#include &lt;grub/file.h&gt;<br class=3D"gmail_msg">
-@@ -45,6 +48,7 @@ static const struct grub_arg_option options[] =3D<br class=
-=3D"gmail_msg">
-&nbsp; &nbsp; &nbsp;{"fs",&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;'f=
-', 0, N_("Determine filesystem type."), 0, 0},<br class=3D"gmail_msg">
-&nbsp; &nbsp; &nbsp;{"fs-uuid",&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nb=
-sp; &nbsp; 'u', 0, N_("Determine filesystem UUID."), 0, 0},<br class=3D"gmai=
-l_msg">
-&nbsp; &nbsp; &nbsp;{"label",&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; 'l', 0, N_("=
-Determine filesystem label."), 0, 0},<br class=3D"gmail_msg">
-+&nbsp; &nbsp; {"partuuid",&nbsp; &nbsp; &nbsp; &nbsp;'g', 0, N_("Determine p=
-artition GUID/UUID."), 0, 0}, /* GUID but Linux kernel calls it "PARTUUID" *=
-/<br class=3D"gmail_msg">
-&nbsp; &nbsp; &nbsp;{0, 0, 0, 0, 0, 0}<br class=3D"gmail_msg">
-&nbsp; &nbsp;};<br class=3D"gmail_msg">
-<br class=3D"gmail_msg">
-@@ -154,6 +158,61 @@ grub_cmd_probe (grub_extcmd_context_t ctxt, int argc, c=
-har **args)<br class=3D"gmail_msg">
-&nbsp; &nbsp; &nbsp; &nbsp;grub_device_close (dev);<br class=3D"gmail_msg">
-&nbsp; &nbsp; &nbsp; &nbsp;return GRUB_ERR_NONE;<br class=3D"gmail_msg">
-&nbsp; &nbsp; &nbsp;}<br class=3D"gmail_msg">
-+&nbsp; if (state[6].set)<br class=3D"gmail_msg">
-+&nbsp; &nbsp; {<br class=3D"gmail_msg">
-+&nbsp; &nbsp; &nbsp; char *partuuid =3D NULL; /* NULL to silence a spurious=
- GCC warning */<br class=3D"gmail_msg">
-+&nbsp; &nbsp; &nbsp; /* Nested partitions are not supported for now. */<br c=
-lass=3D"gmail_msg">
-+&nbsp; &nbsp; &nbsp; /* Non-nested partitions must have dev-&gt;disk-&gt;pa=
-rtition-&gt;parent =3D=3D NULL */<br class=3D"gmail_msg">
-+&nbsp; &nbsp; &nbsp; if (dev-&gt;disk &amp;&amp; dev-&gt;disk-&gt;partition=
- &amp;&amp; dev-&gt;disk-&gt;partition-&gt;parent =3D=3D NULL)<br class=3D"g=
-mail_msg">
-+&nbsp; &nbsp; &nbsp; &nbsp;{<br class=3D"gmail_msg">
-+&nbsp; &nbsp; &nbsp; &nbsp; grub_partition_t p =3D dev-&gt;disk-&gt;partiti=
-on;<br class=3D"gmail_msg">
-+&nbsp; &nbsp; &nbsp; &nbsp; if (grub_strcmp (p-&gt;partmap-&gt;name, "msdos=
-") =3D=3D 0)<br class=3D"gmail_msg">
-+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {<br class=3D"gmail_msg">
-+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;/* little-endian 4-byte NT d=
-isk id "GUID" in the MBR */<br class=3D"gmail_msg">
-+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;grub_uint8_t diskid[4];<br c=
-lass=3D"gmail_msg">
-+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; dev-&gt;disk-&gt;partition =3D p-=
-&gt;parent;<br class=3D"gmail_msg">
-+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; grub_uint32_t nt_disk_sig;<br cla=
-ss=3D"gmail_msg">
-+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; err =3D grub_disk_read (dev-&gt;d=
-isk, 0, GRUB_BOOT_MACHINE_WINDOWS_NT_MAGIC, sizeof(diskid), diskid);<br clas=
-s=3D"gmail_msg">
-+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; dev-&gt;disk-&gt;partition =3D p;=
-<br class=3D"gmail_msg">
-+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; if (err)<br class=3D"gmail_msg">
-+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; return grub_errno;<br clas=
-s=3D"gmail_msg">
-+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; /* partition numbers are one-base=
-d */<br class=3D"gmail_msg">
-+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; partuuid =3D grub_xasprintf ("%02=
-x%02x%02x%02x-%02x",<br class=3D"gmail_msg">
-+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp=
-; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;diskid[3], d=
-iskid[2], diskid[1], disk[0],<br class=3D"gmail_msg">
-+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp=
-; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;p-&gt;number=
- + 1);<br class=3D"gmail_msg">
-+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; }<br class=3D"gmail_msg">
-+&nbsp; &nbsp; &nbsp; &nbsp; else if (grub_strcmp (p-&gt;partmap-&gt;name, "=
-gpt") =3D=3D 0)<br class=3D"gmail_msg">
-+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {<br class=3D"gmail_msg">
-+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; struct grub_gpt_partentry e;<br c=
-lass=3D"gmail_msg">
-+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; dev-&gt;disk-&gt;partition =3D p-=
-&gt;parent;<br class=3D"gmail_msg">
-+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; err =3D grub_disk_read (dev-&gt;d=
-isk, p-&gt;offset, p-&gt;index, sizeof e, &amp;e);<br class=3D"gmail_msg">
-+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; dev-&gt;disk-&gt;partition =3D p;=
-<br class=3D"gmail_msg">
-+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; if (err)<br class=3D"gmail_msg">
-+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; return grub_errno;<br clas=
-s=3D"gmail_msg">
-+<br class=3D"gmail_msg">
-+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; partuuid =3D grub_xasprintf ("%02=
-x%02x%02x%02x-%02x%02x-%02x%02x-%02x%02x-%02x%02x%02x%02x%02x%02x",<br class=
-=3D"gmail_msg">
-+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp=
-; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;e.guid[3], e=
-.guid[2], e.guid[1], e.guid[0],<br class=3D"gmail_msg">
-+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp=
-; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;e.guid[5], e=
-.guid[4],<br class=3D"gmail_msg">
-+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp=
-; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;e.guid[7], e=
-.guid[6],<br class=3D"gmail_msg">
-+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp=
-; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;e.guid[8], e=
-.guid[9],<br class=3D"gmail_msg">
-+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp=
-; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;e.guid[10], e=
-.guid[11], e.guid[12], e.guid[13], e.guid[14], e.guid[15]);<br class=3D"gmai=
-l_msg">
-+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; }<br class=3D"gmail_msg">
-+&nbsp; &nbsp; &nbsp; &nbsp; else<br class=3D"gmail_msg">
-+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; return grub_error (GRUB_ERR_NOT_IMPLEMEN=
-TED_YET,<br class=3D"gmail_msg">
-+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp=
-; &nbsp; &nbsp; &nbsp; &nbsp;N_("partition map %s does not support partition=
- UUIDs"),<br class=3D"gmail_msg">
-+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp=
-; &nbsp; &nbsp; &nbsp; &nbsp;dev-&gt;disk-&gt;partition-&gt;partmap-&gt;name=
-);<br class=3D"gmail_msg">
-+&nbsp; &nbsp; &nbsp; &nbsp;}<br class=3D"gmail_msg">
-+&nbsp; &nbsp; &nbsp; else<br class=3D"gmail_msg">
-+&nbsp; &nbsp; &nbsp; &nbsp;partuuid =3D grub_strdup (""); /* a freeable emp=
-ty string */<br class=3D"gmail_msg">
-+<br class=3D"gmail_msg">
-+&nbsp; &nbsp; &nbsp; if (state[0].set)<br class=3D"gmail_msg">
-+&nbsp; &nbsp; &nbsp; &nbsp;grub_env_set (state[0].arg, partuuid);<br class=3D=
-"gmail_msg">
-+&nbsp; &nbsp; &nbsp; else<br class=3D"gmail_msg">
-+&nbsp; &nbsp; &nbsp; &nbsp;grub_printf ("%s", partuuid);<br class=3D"gmail_=
-msg">
-+&nbsp; &nbsp; &nbsp; grub_free (partuuid);<br class=3D"gmail_msg">
-+&nbsp; &nbsp; &nbsp; grub_device_close (dev);<br class=3D"gmail_msg">
-+&nbsp; &nbsp; &nbsp; return GRUB_ERR_NONE;<br class=3D"gmail_msg">
-+&nbsp; &nbsp; }<br class=3D"gmail_msg">
-&nbsp; &nbsp;grub_device_close (dev);<br class=3D"gmail_msg">
-&nbsp; &nbsp;return grub_error (GRUB_ERR_BAD_ARGUMENT, "unrecognised target"=
-);<br class=3D"gmail_msg">
-&nbsp;}<br class=3D"gmail_msg">
---<br class=3D"gmail_msg">
-2.12.0<br class=3D"gmail_msg">
-<br class=3D"gmail_msg">
-<br class=3D"gmail_msg">
-_______________________________________________<br class=3D"gmail_msg">
-Grub-devel mailing list<br class=3D"gmail_msg">
-<a href=3D"mailto:Grub-devel@gnu.org" class=3D"gmail_msg" target=3D"_blank">=
-Grub-devel@gnu.org</a><br class=3D"gmail_msg">
-<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefer=
-rer" class=3D"gmail_msg" target=3D"_blank">https://lists.gnu.org/mailman/lis=
-tinfo/grub-devel</a><br class=3D"gmail_msg">
-</blockquote></div>
-</div></blockquote><blockquote type=3D"cite"><div><span>____________________=
-___________________________</span><br><span>Grub-devel mailing list</span><b=
-r><span><a href=3D"mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a></span><=
-br><span><a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel">https=
-://lists.gnu.org/mailman/listinfo/grub-devel</a></span><br></div></blockquot=
-e></body></html>=
-
---Apple-Mail-A0FF682B-6518-4ECD-8044-76C6BE08A3A8--
+<html><head></head><body><div style=3D"color:#000; background-color:#fff; f=
+ont-family:verdana, helvetica, sans-serif;font-size:13px"><div id=3D"yui_3_=
+16_0_1_1488194128290_20034">@Andrei Borzenkov, I've confirmed that any of t=
+he following do not alter the Win10 DSDT table across numerous Macbooks and=
+ my Dell E6540.<br></div><div id=3D"yui_3_16_0_1_1488194128290_20035"><br><=
+/div><div dir=3D"ltr" id=3D"yui_3_16_0_1_1488194128290_20039">acpi dsdt.aml=
+</div><div dir=3D"ltr" id=3D"yui_3_16_0_1_1488194128290_20040">acpi --load-=
+only dsdt dsdt.aml</div><div dir=3D"ltr" id=3D"yui_3_16_0_1_1488194128290_1=
+6725">acpi -2 dsdt.aml</div><div dir=3D"ltr" id=3D"yui_3_16_0_1_14881941282=
+90_20041"><br></div><div dir=3D"ltr" id=3D"yui_3_16_0_1_1488194128290_20049=
+">Followed by:<br></div><div dir=3D"ltr" id=3D"yui_3_16_0_1_1488194128290_2=
+0042">chainloader /efi/Microsoft/Boot/bootmgfw.efi<br></div><div id=3D"yui_=
+3_16_0_1_1488194128290_28331"><br></div><div id=3D"yui_3_16_0_1_14881941282=
+90_28305">Clover has a DSDT override function and using it works on my Dell=
+ E6540. However it does it by writing to the UEFI firmware volume, which fo=
+r Macbooks, has had one test instance of bricking the system. </div><div di=
+r=3D"ltr" id=3D"yui_3_16_0_1_1488194128290_28278"><br></div><div dir=3D"ltr=
+" id=3D"yui_3_16_0_1_1488194128290_28270">Any chance of a simple&nbsp; 'loa=
+d_dsdt [file]' command that acquires the in-memory DSDT table address, chec=
+ks it's size, then overwrites it with the file name specified if it's the s=
+ame size or smaller?&nbsp; <br></div><div id=3D"yui_3_16_0_1_1488194128290_=
+28271"><br></div><div id=3D"yui_3_16_0_1_1488194128290_33346">Or some funct=
+ion to write a file to a memory location like 'write_byte'. Maybe 'write_fi=
+le'?<br></div><div id=3D"yui_3_16_0_1_1488194128290_33347"><br></div><div i=
+d=3D"yui_3_16_0_1_1488194128290_28277">Thank you,</div><div id=3D"yui_3_16_=
+0_1_1488194128290_28272">Nando<br></div><div id=3D"yui_3_16_0_1_14881941282=
+90_28273"><span></span></div> <div class=3D"qtdSeparateBR"><br><br></div><d=
+iv class=3D"yahoo_quoted" style=3D"display: block;"> <div style=3D"font-fam=
+ily: verdana, helvetica, sans-serif; font-size: 13px;"> <div style=3D"font-=
+family: HelveticaNeue, Helvetica Neue, Helvetica, Arial, Lucida Grande, San=
+s-Serif; font-size: 16px;"> <div dir=3D"ltr"><font size=3D"2" face=3D"Arial=
+"> On Friday, 24 February 2017, 3:00, Nando Eva &lt;nando4eva@ymail.com&gt;=
+ wrote:<br></font></div>  <br><br> <div class=3D"y_msg_container"><div id=
+=3D"yiv9825118279"><div><div style=3D"color:#000;background-color:#fff;font=
+-family:verdana, helvetica, sans-serif;font-size:13px;"><div id=3D"yiv98251=
+18279yui_3_16_0_ym19_1_1487865048843_14530">Hi grub-devel,</div><div id=3D"=
+yiv9825118279yui_3_16_0_ym19_1_1487865048843_14531"><br></div><div dir=3D"l=
+tr" id=3D"yiv9825118279yui_3_16_0_ym19_1_1487865048843_14532">I'm endeavour=
+ing to pre-load a modified DSDT table using grub2. The syntax I've tried be=
+ing as shown below, after which I chainload to Win10. This being done on a =
+Dell E6540 with Win10 and grub 2.02 (or older.. tried many versions, same r=
+esult).<br></div><div dir=3D"ltr" id=3D"yiv9825118279yui_3_16_0_ym19_1_1487=
+865048843_14533"><br></div><div dir=3D"ltr" id=3D"yiv9825118279yui_3_16_0_y=
+m19_1_1487865048843_14534">acpi /efi/dsdt.aml</div><div dir=3D"ltr" id=3D"y=
+iv9825118279yui_3_16_0_ym19_1_1487865048843_14535">acpi --load-table dsdt /=
+efi/dsdt.aml</div><div dir=3D"ltr" id=3D"yiv9825118279yui_3_16_0_ym19_1_148=
+7865048843_14537">chainloader /efi/Boot/bootx64.efi</div><div dir=3D"ltr" i=
+d=3D"yiv9825118279yui_3_16_0_ym19_1_1487865048843_14538"><br></div><div dir=
+=3D"ltr" id=3D"yiv9825118279yui_3_16_0_ym19_1_1487865048843_14539">Then I d=
+o 'acpidump -b' to peruse the DSDT table. In all cases, it=20
+remains the same system BIOS one, not my modified /efi/dsdt.aml one.<br></d=
+iv><div dir=3D"ltr" id=3D"yiv9825118279yui_3_16_0_ym19_1_1487865048843_1454=
+0"><br></div><div dir=3D"ltr" id=3D"yiv9825118279yui_3_16_0_ym19_1_14878650=
+48843_14541">I've also set 'set debug=3Dall' and can see grub2 is reading m=
+y modified dsdt file and doing memory writes.</div><div dir=3D"ltr" id=3D"y=
+iv9825118279yui_3_16_0_ym19_1_1487865048843_14543"><br></div><div dir=3D"lt=
+r" id=3D"yiv9825118279yui_3_16_0_ym19_1_1487865048843_14562">So two questio=
+ns:</div><div dir=3D"ltr" id=3D"yiv9825118279yui_3_16_0_ym19_1_148786504884=
+3_14561"><br></div><div dir=3D"ltr" id=3D"yiv9825118279yui_3_16_0_ym19_1_14=
+87865048843_14544">1. Is 'acpi' not capable of loading a DSDT table for use=
+ with Win10?</div><div dir=3D"ltr" id=3D"yiv9825118279yui_3_16_0_ym19_1_148=
+7865048843_14545"><br></div><div dir=3D"ltr" id=3D"yiv9825118279yui_3_16_0_=
+ym19_1_1487865048843_14546">2. if that is the case, is there some 'memload'=
+ or 'writefromfile' type command where I give a memory address and a file w=
+hich grub2 can then write? The idea is simply to replace the existing DSDT =
+at it's address with one given by the file of same size or smaller.</div><d=
+iv dir=3D"ltr" id=3D"yiv9825118279yui_3_16_0_ym19_1_1487865048843_14547"><b=
+r></div><div dir=3D"ltr">Thank you,</div><div dir=3D"ltr" id=3D"yiv98251182=
+79yui_3_16_0_ym19_1_1487865048843_14560">Nando<br></div><div dir=3D"ltr" id=
+=3D"yiv9825118279yui_3_16_0_ym19_1_1487865048843_14551"><br></div><div dir=
+=3D"ltr" id=3D"yiv9825118279yui_3_16_0_ym19_1_1487865048843_14552"><br></di=
+v><div><br></div></div></div></div><br><br></div>  </div> </div>  </div></d=
+iv></body></html>
+------=_Part_2281202_854382183.1488194973246--
 
