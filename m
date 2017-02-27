@@ -1,56 +1,56 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ciMzL-0004aA-6c
-	for mharc-grub-devel@gnu.org; Mon, 27 Feb 2017 10:13:23 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:49995)
+	id 1ciN19-0006FP-JI
+	for mharc-grub-devel@gnu.org; Mon, 27 Feb 2017 10:15:15 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:50522)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1ciMzI-0004Xe-Fn
-	for grub-devel@gnu.org; Mon, 27 Feb 2017 10:13:21 -0500
+	(envelope-from <nando4eva@ymail.com>) id 1ciN17-0006DV-M1
+	for grub-devel@gnu.org; Mon, 27 Feb 2017 10:15:14 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1ciMzH-0005fs-6O
-	for grub-devel@gnu.org; Mon, 27 Feb 2017 10:13:20 -0500
-Received: from mail-ua0-x235.google.com ([2607:f8b0:400c:c08::235]:33599)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <phcoder@gmail.com>) id 1ciMzH-0005fm-0z
-	for grub-devel@gnu.org; Mon, 27 Feb 2017 10:13:19 -0500
-Received: by mail-ua0-x235.google.com with SMTP id e4so25088814uae.0
-	for <grub-devel@gnu.org>; Mon, 27 Feb 2017 07:13:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
-	h=mime-version:references:in-reply-to:from:date:message-id:subject:to; 
-	bh=tdDHmgU0tKYUS6IwAWxDfqTI35JpBYmSpl8HM2fmx2w=;
-	b=tdrQPGMv/fu9LQoAe7pLyBTvobrcfxV6zrIweSTm5/+nBo94PfNCmHMguR6GYy9YsC
-	fjRQ4BG7ikPeG7enMwrqqShQtxpZgbjZzNAde2mk+JRl5pGaTVXHMpwHpEKXl19ZXtKl
-	wiSlNwSGrEFt8Qw32uagalAhaNE4ygZCe8gaw+A1pBxYXYN0tR4nFo0QxjOw0qMDKMPU
-	hUtBdenfWQTa5zpJclUVuuw3reCf5d+x2L2SOBWErRu5o1FehGK803zBYT1alRzaJ+dq
-	RUUzZ7Dc7Yi75sqmEjzH9ZtrHBi4qa6KBJs90is85DhdPYl3TKYRAlTVrfZjjvQCJa1A
-	OOMw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20161025;
-	h=x-gm-message-state:mime-version:references:in-reply-to:from:date
-	:message-id:subject:to;
-	bh=tdDHmgU0tKYUS6IwAWxDfqTI35JpBYmSpl8HM2fmx2w=;
-	b=asmLIyERa5D+Zv1kYDJwpEwdnLwMDlqUl9Z8QqpkmlDLkrqqWlQR4/QxN0Z8rOaLmy
-	S4ZksbuKL3VHWRM1VqFl4bvFXaUDSQRCwyo6MBTlbAWxh5Fau1sHdyFuqvtyBeVZq6Xg
-	gumtpdHGV/tmposX0BauTigQpNm4hW8Go/cLy+DTLTl/+XLVvCYL5rQBsUtclk8VBFZF
-	suHh5cb2x1w2rID/ULfBvxD53UaRdmCSWe9d6SuPcGvI+qZWUt4h1QMPUPVDLdjzPqJh
-	iH4Wq4hfZiQM0nROen9PQ39xexCoH2xBwq/PwpjWhTYdGL9nf3yFiUt0kYe3AXmxRrt3
-	ERxw==
-X-Gm-Message-State: AMke39n5KnZc88HCyUSpUW+vw89WwWurnL/p3P41q5ObblBJHndS1wVMKLQ8Xepp1wNU/+wxowOzmBxJsjHjJg==
-X-Received: by 10.31.13.76 with SMTP id 73mr7111876vkn.154.1488208398170; Mon,
-	27 Feb 2017 07:13:18 -0800 (PST)
-MIME-Version: 1.0
+	(envelope-from <nando4eva@ymail.com>) id 1ciN11-0006AJ-Ky
+	for grub-devel@gnu.org; Mon, 27 Feb 2017 10:15:13 -0500
+Received: from nm11-vm3.bullet.mail.gq1.yahoo.com ([98.136.218.158]:36858)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_ARCFOUR_SHA1:16) (Exim 4.71)
+	(envelope-from <nando4eva@ymail.com>) id 1ciN11-000685-Cb
+	for grub-devel@gnu.org; Mon, 27 Feb 2017 10:15:07 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ymail.com; s=s2048;
+	t=1488208504; bh=etx4D9v6EmkXb9yBAqnZ00fQidkCgsE1v57VgcjFyKI=;
+	h=Date:From:Reply-To:To:In-Reply-To:References:Subject:From:Subject;
+	b=tP05jxj6AY2RowPo0nRhaFi+q6+EyPpIEH5Q0ZIU4OqXjqofXIpJdla40NwyDfOtKU5SGxbR6n+txg0XXkDKS0yu+lPRYAZx6zFN8mIAg+uyZJMPbvr45Sao6FMc+pQ61AJ1/ZII6mrvEtElc9TxgTDnuJSDEXOJb0FDskNhfYIVkuPjQbu3ng/VvTthJcSv33tpjZn+RQkf3+/nEseIXUnQMIW7pkQ1yHod1bQHChEXDk+jgkWC45NIiQAcFCCAaT2rNgDu5ZrL5pzkb6/JRMX4bfhZgG/rSLIMGjmoTIZVikxpPPpEO/dKAivRXVa/Bz/avks6wnKyhomFBpVb5Q==
+Received: from [98.137.12.174] by nm11.bullet.mail.gq1.yahoo.com with NNFMP;
+	27 Feb 2017 15:15:04 -0000
+Received: from [98.137.12.232] by tm13.bullet.mail.gq1.yahoo.com with NNFMP;
+	27 Feb 2017 15:15:04 -0000
+Received: from [127.0.0.1] by omp1040.mail.gq1.yahoo.com with NNFMP;
+	27 Feb 2017 15:15:04 -0000
+X-Yahoo-Newman-Property: ymail-3
+X-Yahoo-Newman-Id: 437360.66550.bm@omp1040.mail.gq1.yahoo.com
+X-YMail-OSG: QdAltOAVM1lGpOLrXIN8WV9jGhY0C_VPtWuBVS7KQO7Y2JSNxz_leVFxJqdgo1o
+	JThYkfKP7X6aNc93q6BJZhjjMlsiQvT5i.ix4QtA2n77A_XMrUOrRRpBTGRN6Ow8hEatvatJssoC
+	ax0Up14gRWh4ZcLM2wt8doUSL3WEWFt0RtFP_XzPkSewIPQHeptQOctG_LDaxql4LRxuUthLRd30
+	rFsjDqfPDv00NTJidCFT1DkMAf3YdT_Ai_KzbxFgjCqOCYZBINXUz0l73egY.rORFuz9zr_4mc.v
+	6uwXBR9VOpEJWJEgCs1cDOkxxMyUVK2TV8nArpHMeduRfWHzHzUBr9lGYQ3zcpYXJY7z2O7v9rQL
+	lqHCb4f9Dc5k.yr1gKO5cFMg4L_NiSDp0ppTd.ieLLvERYIz99nPjNs6ePQy5cVfFUtGXatrtJqQ
+	by00ZAc2.BNGOUAkaLDcPnGQpn_QrFFmdBAzTry75ynvbvU5az01LMKMBGhqBkNHbD0uRfQZgPLI
+	7Jl89N76g2pq0mdmcYHjY0Zx6a81QfAQ0qQeNsZXlp9zm6Y9fgoTTdkEaYxGGs0odJrPt6yLTADJ
+	85g--
+Received: from jws300026.mail.gq1.yahoo.com by
+	sendmailws146.mail.gq1.yahoo.com;
+	Mon, 27 Feb 2017 15:13:24 +0000; 1488208404.490
+Date: Mon, 27 Feb 2017 15:13:13 +0000 (UTC)
+From: Nando Eva <nando4eva@ymail.com>
+Reply-To: Nando Eva <nando4eva@ymail.com>
+To: "grub-devel@gnu.org" <grub-devel@gnu.org>
+Message-ID: <144480689.2460565.1488208393781@mail.yahoo.com>
+In-Reply-To: <229125734.2281203.1488194973248@mail.yahoo.com>
 References: <1736729449.4676062.1487865639993.ref@mail.yahoo.com>
 	<1736729449.4676062.1487865639993@mail.yahoo.com>
 	<229125734.2281203.1488194973248@mail.yahoo.com>
-	<CAA91j0W++RPBGF3f67=8q7W06RqT8p9ox2mLxeRfBMraNCRhcg@mail.gmail.com>
-In-Reply-To: <CAA91j0W++RPBGF3f67=8q7W06RqT8p9ox2mLxeRfBMraNCRhcg@mail.gmail.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Mon, 27 Feb 2017 15:13:07 +0000
-Message-ID: <CAEaD8JO_-d6v3qKVyQnBAN4bgfxBXF23P9xjMFeGtoBkbzvXLA@mail.gmail.com>
 Subject: Re: Loading DSDT table using 'acpi' or some memory write command?
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary=001a11440db8eccbbf05498484c5
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2607:f8b0:400c:c08::235
+MIME-Version: 1.0
+Content-Type: multipart/alternative; 
+	boundary="----=_Part_2460564_113552155.1488208393780"
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [fuzzy]
+X-Received-From: 98.136.218.158
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -62,108 +62,66 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 27 Feb 2017 15:13:21 -0000
+X-List-Received-Date: Mon, 27 Feb 2017 15:15:15 -0000
 
---001a11440db8eccbbf05498484c5
+------=_Part_2460564_113552155.1488208393780
 Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-I reproduced the bug. I'm investigating
+Andrei Borzenkov wrote:
+>> That's more or less what grub tries to do. We cannot really overwrite
+>> ACPI tables because they may be located in read-only memory, but it
+>> attempts to create EBDA and place new RSDP there and update EBDA
+>> address as well as update RSDP pointer in EFI system table. I would
+>> suggest trying to load something else (like Linux) and check whether
+>> it sees new or old table.
 
-On Mon, Feb 27, 2017, 05:53 Andrei Borzenkov <arvidjaar@gmail.com> wrote:
+This user had 'acpi' also fail to replace the FACS ACPI table on Linux:
+https://bbs.archlinux.org/viewtopic.php?id=190258 
 
-> On Mon, Feb 27, 2017 at 2:29 PM, Nando Eva <nando4eva@ymail.com> wrote:
-> > @Andrei Borzenkov, I've confirmed that any of the following do not alter
-> the
-> > Win10 DSDT table across numerous Macbooks and my Dell E6540.
-> >
-> > acpi dsdt.aml
-> > acpi --load-only dsdt dsdt.aml
-> > acpi -2 dsdt.aml
-> >
-> > Followed by:
-> > chainloader /efi/Microsoft/Boot/bootmgfw.efi
-> >
-> > Clover has a DSDT override function and using it works on my Dell E6540.
-> > However it does it by writing to the UEFI firmware volume, which for
-> > Macbooks, has had one test instance of bricking the system.
-> >
-> > Any chance of a simple  'load_dsdt [file]' command that acquires the
-> > in-memory DSDT table address, checks it's size, then overwrites it with
-> the
-> > file name specified if it's the same size or smaller?
-> >
->
-> That's more or less what grub tries to do. We cannot really overwrite
-> ACPI tables because they may be located in read-only memory, but it
-> attempts to create EBDA and place new RSDP there and update EBDA
-> address as well as update RSDP pointer in EFI system table. I would
-> suggest trying to load something else (like Linux) and check whether
-> it sees new or old table.
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->
+The DSDT I require is for Win10. Win10 has a registry override method to replace a DSDT but requires test signing mode to do it, along with some app restrictions/incompatibilities. 
 
---001a11440db8eccbbf05498484c5
+I require a pre-boot DSDT override method to overcome Win10 test signing mode AND have my required DSDT table loaded. Just need an in-memory DSDT subsitution tool to do it.  
+
+I have been able to accomplish this using MBR boot because the tools exist. For the more popular UEFI,I have yet to find a load-file-into-memory-location tool to make it possible. Only things are the multiboot file encapsulation, hexedit and write_dword. All not the right fit. 
+
+Any chance the grub-devel team can help out here with either a load-file-to-memory-location module/tool (where I need to find the address) or specifically one that does a in-memory DSDT override by overwriting the existing table? Of course, ppl with read-only memory can't use it just like I imagine would be the case with the current 'acpi' method. 
+
+Thank you,
+Nando
+
+------=_Part_2460564_113552155.1488208393780
 Content-Type: text/html; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-I reproduced the bug. I&#39;m investigating<br><br><div class=3D"gmail_quot=
-e"><div dir=3D"ltr">On Mon, Feb 27, 2017, 05:53 Andrei Borzenkov &lt;<a hre=
-f=3D"mailto:arvidjaar@gmail.com">arvidjaar@gmail.com</a>&gt; wrote:<br></di=
-v><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:=
-1px #ccc solid;padding-left:1ex">On Mon, Feb 27, 2017 at 2:29 PM, Nando Eva=
- &lt;<a href=3D"mailto:nando4eva@ymail.com" class=3D"gmail_msg" target=3D"_=
-blank">nando4eva@ymail.com</a>&gt; wrote:<br class=3D"gmail_msg">
-&gt; @Andrei Borzenkov, I&#39;ve confirmed that any of the following do not=
- alter the<br class=3D"gmail_msg">
-&gt; Win10 DSDT table across numerous Macbooks and my Dell E6540.<br class=
-=3D"gmail_msg">
-&gt;<br class=3D"gmail_msg">
-&gt; acpi dsdt.aml<br class=3D"gmail_msg">
-&gt; acpi --load-only dsdt dsdt.aml<br class=3D"gmail_msg">
-&gt; acpi -2 dsdt.aml<br class=3D"gmail_msg">
-&gt;<br class=3D"gmail_msg">
-&gt; Followed by:<br class=3D"gmail_msg">
-&gt; chainloader /efi/Microsoft/Boot/bootmgfw.efi<br class=3D"gmail_msg">
-&gt;<br class=3D"gmail_msg">
-&gt; Clover has a DSDT override function and using it works on my Dell E654=
-0.<br class=3D"gmail_msg">
-&gt; However it does it by writing to the UEFI firmware volume, which for<b=
-r class=3D"gmail_msg">
-&gt; Macbooks, has had one test instance of bricking the system.<br class=
-=3D"gmail_msg">
-&gt;<br class=3D"gmail_msg">
-&gt; Any chance of a simple=C2=A0 &#39;load_dsdt [file]&#39; command that a=
-cquires the<br class=3D"gmail_msg">
-&gt; in-memory DSDT table address, checks it&#39;s size, then overwrites it=
- with the<br class=3D"gmail_msg">
-&gt; file name specified if it&#39;s the same size or smaller?<br class=3D"=
-gmail_msg">
-&gt;<br class=3D"gmail_msg">
-<br class=3D"gmail_msg">
-That&#39;s more or less what grub tries to do. We cannot really overwrite<b=
-r class=3D"gmail_msg">
-ACPI tables because they may be located in read-only memory, but it<br clas=
-s=3D"gmail_msg">
-attempts to create EBDA and place new RSDP there and update EBDA<br class=
-=3D"gmail_msg">
-address as well as update RSDP pointer in EFI system table. I would<br clas=
-s=3D"gmail_msg">
-suggest trying to load something else (like Linux) and check whether<br cla=
-ss=3D"gmail_msg">
-it sees new or old table.<br class=3D"gmail_msg">
-<br class=3D"gmail_msg">
-_______________________________________________<br class=3D"gmail_msg">
-Grub-devel mailing list<br class=3D"gmail_msg">
-<a href=3D"mailto:Grub-devel@gnu.org" class=3D"gmail_msg" target=3D"_blank"=
->Grub-devel@gnu.org</a><br class=3D"gmail_msg">
-<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
-rrer" class=3D"gmail_msg" target=3D"_blank">https://lists.gnu.org/mailman/l=
-istinfo/grub-devel</a><br class=3D"gmail_msg">
-</blockquote></div>
-
---001a11440db8eccbbf05498484c5--
+<html><head></head><body><div style=3D"color:#000; background-color:#fff; f=
+ont-family:verdana, helvetica, sans-serif;font-size:13px"><pre id=3D"yui_3_=
+16_0_1_1488207280885_12820">Andrei Borzenkov wrote:<br>&gt;&gt; That's more=
+ or less what grub tries to do. We cannot really overwrite
+&gt;&gt; ACPI tables because they may be located in read-only memory, but i=
+t
+&gt;&gt; attempts to create EBDA and place new RSDP there and update EBDA
+&gt;&gt; address as well as update RSDP pointer in EFI system table. I woul=
+d
+&gt;&gt; suggest trying to load something else (like Linux) and check wheth=
+er
+&gt;&gt; it sees new or old table.<br><br>This user had 'acpi' also fail to=
+ replace the FACS ACPI table on Linux:<br><a href=3D"https://bbs.archlinux.=
+org/viewtopic.php?id=3D190258" id=3D"yui_3_16_0_1_1488207280885_21584">http=
+s://bbs.archlinux.org/viewtopic.php?id=3D190258</a> <br><br>The DSDT I requ=
+ire is for Win10. Win10 has a registry override method to replace a DSDT bu=
+t requires test signing mode to do it, along with some app restrictions/inc=
+ompatibilities. <br><br>I require a pre-boot DSDT override method to overco=
+me Win10 test signing mode AND have my required DSDT table loaded. Just nee=
+d an in-memory DSDT subsitution tool to do it.  <br><br>I have been able to=
+ accomplish this using MBR boot because the tools exist. For the more popul=
+ar UEFI,I have yet to find a load-file-into-memory-location tool to make it=
+ possible. Only things are the multiboot file encapsulation, hexedit and wr=
+ite_dword. All not the right fit. <br><br>Any chance the grub-devel team ca=
+n help out here with either a load-file-to-memory-location module/tool (whe=
+re I need to find the address) or specifically one that does a in-memory DS=
+DT override by overwriting the existing table? Of course, ppl with read-onl=
+y memory can't use it just like I imagine would be the case with the curren=
+t 'acpi' method. <br><br>Thank you,<br>Nando<br></pre></div></body></html>
+------=_Part_2460564_113552155.1488208393780--
 
