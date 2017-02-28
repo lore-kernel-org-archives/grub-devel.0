@@ -1,53 +1,57 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ciqN0-0004tO-8L
-	for mharc-grub-devel@gnu.org; Tue, 28 Feb 2017 17:35:46 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:36668)
+	id 1ciqN1-0004uE-2Z
+	for mharc-grub-devel@gnu.org; Tue, 28 Feb 2017 17:35:47 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:36706)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1ciqMw-0004qH-Vq
-	for grub-devel@gnu.org; Tue, 28 Feb 2017 17:35:44 -0500
+	(envelope-from <leif.lindholm@linaro.org>) id 1ciqMy-0004rW-Gk
+	for grub-devel@gnu.org; Tue, 28 Feb 2017 17:35:45 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1ciqMv-0004Xh-R6
-	for grub-devel@gnu.org; Tue, 28 Feb 2017 17:35:43 -0500
-Received: from mail-wm0-x22d.google.com ([2a00:1450:400c:c09::22d]:35394)
+	(envelope-from <leif.lindholm@linaro.org>) id 1ciqMx-0004YP-11
+	for grub-devel@gnu.org; Tue, 28 Feb 2017 17:35:44 -0500
+Received: from mail-wr0-x234.google.com ([2a00:1450:400c:c0c::234]:34852)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
 	(Exim 4.71) (envelope-from <leif.lindholm@linaro.org>)
-	id 1ciqMv-0004X0-LM
-	for grub-devel@gnu.org; Tue, 28 Feb 2017 17:35:41 -0500
-Received: by mail-wm0-x22d.google.com with SMTP id v186so96747030wmd.0
-	for <grub-devel@gnu.org>; Tue, 28 Feb 2017 14:35:40 -0800 (PST)
+	id 1ciqMw-0004Xu-OB
+	for grub-devel@gnu.org; Tue, 28 Feb 2017 17:35:42 -0500
+Received: by mail-wr0-x234.google.com with SMTP id g10so18364335wrg.2
+	for <grub-devel@gnu.org>; Tue, 28 Feb 2017 14:35:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linaro.org; s=google;
-	h=from:to:cc:subject:date:message-id;
-	bh=qFKXHXkd7arQQkTREGC29ak2IfG9E44twHkdC6x5aUg=;
-	b=iGWeNQFy7GNbGhqc46KvWWisSLBcq/Ccz5eHpJOL6b35OlG54Azj9N+sQBkwZFxHlK
-	Fj33oRNqraXZIdmGjg9EE82DQhfdlWHOy1YVQZUCNG3VGe+Vi5iW9BuCyqx8sTy1C/px
-	w/nPpreNJ8leL3OOdD7dS6xNm7hEc/llu1M3c=
+	h=from:to:cc:subject:date:message-id:in-reply-to:references;
+	bh=zYbDCIugu2TG0/MhE1kRglOw/XM5pDU6HGALJzUc4wM=;
+	b=cMv0lv6K4Yob13UHctyuOkJHctWHDqNNKAZW1yN2zFusGRs2MWFcLDEld5ZsrdxvnS
+	8dsNJ2e2Z0rVImCyQtX5QVq6eqeuGXh4JLFIE0tJJoojZyiGfposj27pCkg9lJkLABcW
+	sL/DT27Bi/jPjuzfT/E2Ws0FhgDQZaPNdxC2s=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20161025;
-	h=x-gm-message-state:from:to:cc:subject:date:message-id;
-	bh=qFKXHXkd7arQQkTREGC29ak2IfG9E44twHkdC6x5aUg=;
-	b=mJO6520BMIJLAQqMT5s1FFHoZThwasR8tmRC1r7nX6xHfscROpWhPz35zWx7qJLhTj
-	E+FhraDPJBeWITke7Ex7IK6i1PvlZZEFsT/La5kP0Bunnhdz4S2gi+9f2H2UlreNAnWh
-	wAs63fUGjyJ1685ncIAvq9MZ1qpLWpEBmB217HvKxhkGHEJJJpOVyM8d+0Mj4phScvnS
-	tLJCK5kuUJwg2ooX8z4qvg5YtTHwBwEpCNrfQK6H+ZsMUSZldFTk3nrxh/2K0s3I0wK8
-	JyEzGIFxRCTjRmoWdwiPHyUmCsmaAD1kMTW+O67FP6L153NwMDxl5jj8cTNCmZnufHbG
-	TX2g==
-X-Gm-Message-State: AMke39k20EYDqfOWHAwNcZ/BSS69tyxyLuShtAkFoTEZVA8hCMumUjutM2zcr0w/TQru1+E9
-X-Received: by 10.28.134.67 with SMTP id i64mr626786wmd.5.1488321338922;
-	Tue, 28 Feb 2017 14:35:38 -0800 (PST)
+	h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
+	:references;
+	bh=zYbDCIugu2TG0/MhE1kRglOw/XM5pDU6HGALJzUc4wM=;
+	b=ElNi7/1DWjxVC3wvjDVAVK/RXiKo6FSZdeEYpKl9bWgiAydS0tSG78u1JIfVTYVYTn
+	oJ7iLp7DVC8HEg14kk3WFsw1PtGnlC9K1ozpIOG9ga4u5looB7StkH40fA/CtYWwqqfc
+	rL09j3ccnIOJVyQxbAlnwGfBu1UFh2WWQ9KQbf23Jx0C5v/t55AQb2FoMpDiBM/wuRAT
+	/3XnDVYHwBjMM3Qx2l8DAphb559X32EnLGd8Bt/anFo1M1nYRHKpN12nhUehCUWzQULR
+	chhS+Mfzs1KhapJxXSKxi9JU2KlPqsb32/OO43DkQYXdmunKCAhmTUdI36iGwYulfHB4
+	Kacw==
+X-Gm-Message-State: AMke39njK2c2xWOKScQbR3YF48vW2yYsLI7NHrGxd02cIC1OrjYtfLsjibqXhJFo6uNOIs0j
+X-Received: by 10.223.154.225 with SMTP id a88mr4146542wrc.5.1488321341660;
+	Tue, 28 Feb 2017 14:35:41 -0800 (PST)
 Received: from mohikan.hemma.eciton.net ([2a01:348:6:8735:e23f:49ff:fe6d:9d26])
-	by smtp.gmail.com with ESMTPSA id 40sm4043391wry.22.2017.02.28.14.35.37
+	by smtp.gmail.com with ESMTPSA id 40sm4043391wry.22.2017.02.28.14.35.40
 	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Tue, 28 Feb 2017 14:35:38 -0800 (PST)
+	Tue, 28 Feb 2017 14:35:41 -0800 (PST)
 From: Leif Lindholm <leif.lindholm@linaro.org>
 To: grub-devel@gnu.org
 Cc: Alexander Graf <agraf@suse.de>, ard.biesheuvel@linaro.org,
 	Gerd Hoffmann <kraxel@redhat.com>, Laszlo Ersek <lersek@redhat.com>
-Subject: [PATCH 0/7] efi: improved correctness, arm unification, and cleanup
-Date: Tue, 28 Feb 2017 22:35:30 +0000
-Message-Id: <20170228223537.9685-1-leif.lindholm@linaro.org>
+Subject: [PATCH 3/7] efi: move fdt helper library
+Date: Tue, 28 Feb 2017 22:35:33 +0000
+Message-Id: <20170228223537.9685-4-leif.lindholm@linaro.org>
 X-Mailer: git-send-email 2.11.0
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2a00:1450:400c:c09::22d
+In-Reply-To: <20170228223537.9685-1-leif.lindholm@linaro.org>
+References: <20170228223537.9685-1-leif.lindholm@linaro.org>
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 2a00:1450:400c:c0c::234
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -59,74 +63,159 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 28 Feb 2017 22:35:44 -0000
+X-List-Received-Date: Tue, 28 Feb 2017 22:35:45 -0000
 
-This patch series is really three different ones, but they unite around
-the need for (and the implementation) of more flexible control of memory
-allocation on UEFI systems.
+There is nothing ARM64 (or even ARM) specific about the efi fdt
+helper library, which is used for locating or overriding a
+firmware-provided devicetree in a UEFI system - so move it to
+loader/efi for reuse.
 
-1: Adding new interfaces
-- A function for detecting the start address of RAM
-  Since ARM platforms have no standardised memory map, implement a
-  function that picks the lowest-address region supporting the
-  write-back cache atribute from the UEFI memory map.
-- Implement and expose a new memory allocation function giving access to
-  the allocation type and memory type arguments to the AllocatePages
-  boot service.
-
-2: ARM unificatios
-- The fdt helper library for arm64/efi is really an efi/fdt function.
-  So move it to neutral ground in loader/efi.
-- The arm64 efi linux loader was written for arm64 only, so clean it up a
-  bit with regards to 32/64-bit portability, and abstract out some
-  definitions and function prototypes.
-- Move the arm efi port to use the arm64 linux loader instead of the one
-  shared with the u-boot port. Clean up the u-boot loder by deleting the
-  efi-specific bits and other code only used by that.
-
-3: Correctness improvements
-- There are some restrictions on the placement of initrd images in
-  relation to the runtime kernel images, for both arm and arm64 - but the
-  arm64 one did not use to be explicitly documented (and only triggerable
-  on systems with > 40GB of RAM), and the u-boot loader always placed the
-  images nearly adjacent. Use the new interfaces to place the initrd as
-  approrpiate for each architecture.
-- The allocation of memory for the grub heap is done of memory type
-  GRUB_EFI_LOADER_DATA. Since UEFI can return memory with non-executable
-  mappings for this request, and modules are loaded onto the heap, change
-  this allocation GRUB_EFI_LOADER_CODE instead.
-
-Leif Lindholm (7):
-  efi: add grub_efi_get_dram_base() function for arm*
-  efi: refactor grub_efi_allocate_pages
-  efi: move fdt helper library
-  arm64: make efi linux loader more generic
-  arm: reuse arm64 linux loader on efi systems
-  efi: restrict arm/arm64 linux loader initrd placement
-  efi: change heap allocation type to GRUB_EFI_LOADER_CODE
-
- grub-core/Makefile.am                 |   1 -
- grub-core/Makefile.core.def           |   6 +-
- grub-core/kern/arm/efi/misc.c         | 202 ----------------------------------
- grub-core/kern/efi/mm.c               |  92 ++++++++++++----
- grub-core/loader/arm/linux.c          |  48 +-------
- grub-core/loader/arm64/linux.c        |  73 ++++++++----
- grub-core/loader/arm64/xen_boot.c     |  15 +--
- grub-core/loader/{arm64 => efi}/fdt.c |  11 +-
- include/grub/arm/efi/loader.h         |  26 -----
- include/grub/arm/efi/memory.h         |   3 +
- include/grub/arm/linux.h              |  30 ++---
- include/grub/arm64/efi/memory.h       |   3 +
- include/grub/arm64/linux.h            |  13 +--
- include/grub/efi/efi.h                |  10 ++
- include/grub/{arm64 => efi}/fdtload.h |   3 -
- include/grub/efi/pe32.h               |   2 +
- 16 files changed, 176 insertions(+), 362 deletions(-)
- delete mode 100644 grub-core/kern/arm/efi/misc.c
+Move the fdtload.h include file to grub/efi and move the (at least
+theoretically) machine dependent page size definitions to
+grub/machine/memory.h.
+---
+ grub-core/Makefile.core.def           |  2 +-
+ grub-core/loader/arm64/linux.c        |  3 ++-
+ grub-core/loader/arm64/xen_boot.c     |  3 ++-
+ grub-core/loader/{arm64 => efi}/fdt.c | 11 ++++++-----
+ include/grub/arm64/efi/memory.h       |  3 +++
+ include/grub/{arm64 => efi}/fdtload.h |  3 ---
+ 6 files changed, 14 insertions(+), 11 deletions(-)
  rename grub-core/loader/{arm64 => efi}/fdt.c (93%)
- delete mode 100644 include/grub/arm/efi/loader.h
  rename include/grub/{arm64 => efi}/fdtload.h (89%)
 
+diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
+index 2dfa22a92..2d8d8618d 100644
+--- a/grub-core/Makefile.core.def
++++ b/grub-core/Makefile.core.def
+@@ -1677,7 +1677,7 @@ module = {
+ 
+ module = {
+   name = fdt;
+-  arm64 = loader/arm64/fdt.c;
++  arm64 = loader/efi/fdt.c;
+   common = lib/fdt.c;
+   enable = fdt;
+ };
+diff --git a/grub-core/loader/arm64/linux.c b/grub-core/loader/arm64/linux.c
+index 9519d2e4d..02e405460 100644
+--- a/grub-core/loader/arm64/linux.c
++++ b/grub-core/loader/arm64/linux.c
+@@ -26,11 +26,12 @@
+ #include <grub/mm.h>
+ #include <grub/types.h>
+ #include <grub/cpu/linux.h>
+-#include <grub/cpu/fdtload.h>
+ #include <grub/efi/efi.h>
++#include <grub/efi/fdtload.h>
+ #include <grub/efi/pe32.h>
+ #include <grub/i18n.h>
+ #include <grub/lib/cmdline.h>
++#include <grub/machine/memory.h>
+ 
+ GRUB_MOD_LICENSE ("GPLv3+");
+ 
+diff --git a/grub-core/loader/arm64/xen_boot.c b/grub-core/loader/arm64/xen_boot.c
+index a914eb8e2..341805c50 100644
+--- a/grub-core/loader/arm64/xen_boot.c
++++ b/grub-core/loader/arm64/xen_boot.c
+@@ -27,12 +27,13 @@
+ #include <grub/misc.h>
+ #include <grub/mm.h>
+ #include <grub/types.h>
+-#include <grub/cpu/fdtload.h>
+ #include <grub/cpu/linux.h>
+ #include <grub/efi/efi.h>
++#include <grub/efi/fdtload.h>
+ #include <grub/efi/pe32.h>	/* required by struct xen_hypervisor_header */
+ #include <grub/i18n.h>
+ #include <grub/lib/cmdline.h>
++#include <grub/machine/memory.h>
+ 
+ GRUB_MOD_LICENSE ("GPLv3+");
+ 
+diff --git a/grub-core/loader/arm64/fdt.c b/grub-core/loader/efi/fdt.c
+similarity index 93%
+rename from grub-core/loader/arm64/fdt.c
+rename to grub-core/loader/efi/fdt.c
+index db49cf649..e2899c47b 100644
+--- a/grub-core/loader/arm64/fdt.c
++++ b/grub-core/loader/efi/fdt.c
+@@ -18,12 +18,13 @@
+ 
+ #include <grub/fdt.h>
+ #include <grub/mm.h>
+-#include <grub/cpu/fdtload.h>
+ #include <grub/err.h>
+ #include <grub/dl.h>
+ #include <grub/command.h>
+ #include <grub/file.h>
+ #include <grub/efi/efi.h>
++#include <grub/efi/fdtload.h>
++#include <grub/machine/memory.h>
+ 
+ static void *loaded_fdt;
+ static void *fdt;
+@@ -32,12 +33,12 @@ void *
+ grub_fdt_load (grub_size_t additional_size)
+ {
+   void *raw_fdt;
+-  grub_size_t size;
++  unsigned int size;
+ 
+   if (fdt)
+     {
+       size = GRUB_EFI_BYTES_TO_PAGES (grub_fdt_get_totalsize (fdt));
+-      grub_efi_free_pages ((grub_efi_physical_address_t) fdt, size);
++      grub_efi_free_pages ((grub_addr_t) fdt, size);
+     }
+ 
+   if (loaded_fdt)
+@@ -49,7 +50,7 @@ grub_fdt_load (grub_size_t additional_size)
+     raw_fdt ? grub_fdt_get_totalsize (raw_fdt) : GRUB_FDT_EMPTY_TREE_SZ;
+   size += additional_size;
+ 
+-  grub_dprintf ("linux", "allocating %ld bytes for fdt\n", size);
++  grub_dprintf ("linux", "allocating %d bytes for fdt\n", size);
+   fdt = grub_efi_allocate_pages (0, GRUB_EFI_BYTES_TO_PAGES (size));
+   if (!fdt)
+     return NULL;
+@@ -88,7 +89,7 @@ grub_fdt_unload (void) {
+   if (!fdt) {
+     return;
+   }
+-  grub_efi_free_pages ((grub_efi_physical_address_t) fdt,
++  grub_efi_free_pages ((grub_addr_t) fdt,
+ 		       GRUB_EFI_BYTES_TO_PAGES (grub_fdt_get_totalsize (fdt)));
+   fdt = NULL;
+ }
+diff --git a/include/grub/arm64/efi/memory.h b/include/grub/arm64/efi/memory.h
+index c6cb32417..9414b69e0 100644
+--- a/include/grub/arm64/efi/memory.h
++++ b/include/grub/arm64/efi/memory.h
+@@ -3,4 +3,7 @@
+ 
+ #define GRUB_EFI_MAX_USABLE_ADDRESS 0xffffffffffffULL
+ 
++#define GRUB_EFI_PAGE_SHIFT	12
++#define GRUB_EFI_BYTES_TO_PAGES(bytes)   (((bytes) + 0xfff) >> GRUB_EFI_PAGE_SHIFT)
++
+ #endif /* ! GRUB_MEMORY_CPU_HEADER */
+diff --git a/include/grub/arm64/fdtload.h b/include/grub/efi/fdtload.h
+similarity index 89%
+rename from include/grub/arm64/fdtload.h
+rename to include/grub/efi/fdtload.h
+index 7b9ddba91..713c9424d 100644
+--- a/include/grub/arm64/fdtload.h
++++ b/include/grub/efi/fdtload.h
+@@ -29,7 +29,4 @@ grub_fdt_unload (void);
+ grub_err_t
+ grub_fdt_install (void);
+ 
+-#define GRUB_EFI_PAGE_SHIFT	12
+-#define GRUB_EFI_BYTES_TO_PAGES(bytes)   (((bytes) + 0xfff) >> GRUB_EFI_PAGE_SHIFT)
+-
+ #endif
 -- 
 2.11.0
 
