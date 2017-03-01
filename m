@@ -1,55 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1cixXA-0008Fz-4P
-	for mharc-grub-devel@gnu.org; Wed, 01 Mar 2017 01:14:44 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:36975)
+	id 1cixXY-0008UB-ND
+	for mharc-grub-devel@gnu.org; Wed, 01 Mar 2017 01:15:08 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:37054)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <gailu96@gmail.com>) id 1cixX7-0008Fi-PF
-	for grub-devel@gnu.org; Wed, 01 Mar 2017 01:14:42 -0500
+	(envelope-from <gailu96@gmail.com>) id 1cixXU-0008QC-8E
+	for grub-devel@gnu.org; Wed, 01 Mar 2017 01:15:08 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <gailu96@gmail.com>) id 1cixX7-00034w-0o
-	for grub-devel@gnu.org; Wed, 01 Mar 2017 01:14:41 -0500
-Received: from mail-ua0-x235.google.com ([2607:f8b0:400c:c08::235]:33892)
+	(envelope-from <gailu96@gmail.com>) id 1cixXT-000396-0V
+	for grub-devel@gnu.org; Wed, 01 Mar 2017 01:15:04 -0500
+Received: from mail-vk0-x236.google.com ([2607:f8b0:400c:c05::236]:35150)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <gailu96@gmail.com>) id 1cixX6-00034s-SY
-	for grub-devel@gnu.org; Wed, 01 Mar 2017 01:14:40 -0500
-Received: by mail-ua0-x235.google.com with SMTP id f54so35019227uaa.1
-	for <grub-devel@gnu.org>; Tue, 28 Feb 2017 22:14:40 -0800 (PST)
+	(Exim 4.71) (envelope-from <gailu96@gmail.com>) id 1cixXS-000391-Rn
+	for grub-devel@gnu.org; Wed, 01 Mar 2017 01:15:02 -0500
+Received: by mail-vk0-x236.google.com with SMTP id x75so4085882vke.2
+	for <grub-devel@gnu.org>; Tue, 28 Feb 2017 22:15:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
 	h=mime-version:in-reply-to:references:from:date:message-id:subject:to; 
-	bh=/3ZLxWrVJtyoj0KLVXSsGg/RjGqSspXiQbKwtrJJA6Y=;
-	b=CgjU94n5KsqbltcAPilmoqJFVbpuvy9XjkdirKPjN/hlrS2kq6k316noZJSCBL10x3
-	3kDuTX70vHsuYUd1vYqUarWnT0k9mkDgcupv/5wm/iUE96nH+/LcnUdPCSAZXusSLQ7u
-	BYQszZzy9Ii25nCzMu/iArLZN9SOHRBT7zZvCu39J1vIbB8AGY3SCa/++D/+X2zdR83B
-	6By2iwxvsDKuamLUyechujVqjdJR9qri7hshP2WCYVAEwZ4yZkR8f8MGCoKQmrm3QrgL
-	M4aqQQCd6XCMVeNSd3jrNFKxrwghPSrNnazg/HmLvSPgsPz3r6rhhyLapUW/qmdXSUL+
-	DryA==
+	bh=1HbKlzO4owgFXslcK2cEsu0hPTBX1zvNETYdI6k0JhU=;
+	b=grBWxrFQFW0l9fwgxb3S8YhcTgsIvOs/nNpGqOUHfe0yZYXukxU0ethvGdAqrwgiOR
+	UFBUCnMX7WM34wjM2GB8kaTJTth3M0Xgj06NjVn6u3eNnw2QbSu2rGOSAF2fcXSgU6Xh
+	fEY7Yg5aGRBbBWL/TGrmdUr1I7tz20RC2lyibVmELnF2bzczi5qu7j/5qj0N2XNLM2Gy
+	6yKjgdf1zYdVVNM7vZLPb5U2/k26WlIKnMenf7tnGG3dkgoGUhY6aKzGjJV5kabnOqNX
+	/UuJahm9n7xY2hGgSVFueNrW3D+q77bI9Fz/CdpQB+qOC77MU04cCHB//QwD25pZPXsq
+	1eXQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20161025;
 	h=x-gm-message-state:mime-version:in-reply-to:references:from:date
 	:message-id:subject:to;
-	bh=/3ZLxWrVJtyoj0KLVXSsGg/RjGqSspXiQbKwtrJJA6Y=;
-	b=CBHtUZbc8X+Lvok6Ooz7SPuSDF+rhdNVwMo1dGBpCbhO1ck4orxrB67uRQRWhhWko2
-	15cfMkvMDeDzKoJE2d/as9GQNG9pG3cerA8z1jWO73SY4dhk6UNW210c4XkzXOZ/BRVH
-	ZuCVgqveFsAI+QNwvkfWLIjvOeZZYruUm7ZHEzlW0h9QY9ON1MmQm1Nod0O91Sz/ShUf
-	hvosm7ecPb4roz6XkmwCOMCuvGsv09USxoha6mpJGwpHzkuiLCwDKz1jsVjWzIysPPiI
-	lFnSeKPps+A4eDErAxO1EsQLzA3B2KNQdxjnRFTNfdqSmF6x8a7hwmrOGwWSPPqYNd78
-	0k/w==
-X-Gm-Message-State: AMke39nHQONRhcqLNdNtT5DOGvTEmhmHyYtGvuJW4KBZmBigu3KTuw9ibwdvHF75twToVtXyPHs3ZrfmHG4E5Q==
-X-Received: by 10.159.39.167 with SMTP id b36mr3126371uab.86.1488348880193;
-	Tue, 28 Feb 2017 22:14:40 -0800 (PST)
+	bh=1HbKlzO4owgFXslcK2cEsu0hPTBX1zvNETYdI6k0JhU=;
+	b=pDfI9eV3IK/YsRg3V6Sre7YWZ/v7jR9zDKHPVJHq7EbsDsRFg3DIlbhDj42qnbRmG8
+	o9YRif4Taj7vR1IGaMgaO71XmRIqgX/vz+yCMcriDCGrhd40Iq985ev+/mpqs3Ck0oyJ
+	pI21X7Kg+vARA3+7gqGz5TiLJ45Ix6JyytH7GpeaK3H4VafxMVcNZruOMbvfWSUf1KK4
+	20kUTyLNcp3ht2hb5zCRwMPQ10KN2f4YvHMQjD8KTJlQJcwOVPMAwPNbCUfn5ircaNKP
+	XHtZCBvjppix4XaAQNExKIyYQDxCepEZLE/vFhn5sJVTppOfArlInTZ4V3FmQ4f6Nn3b
+	YyJQ==
+X-Gm-Message-State: AMke39nmTkhhOQ25MxAytB2f08H2Tv09gA5VM4hB5tNV+zVtv8oJkiNZMQmvCKHVDaYzHiEpB+W0KJoMvds3XA==
+X-Received: by 10.31.136.210 with SMTP id k201mr2989424vkd.78.1488348902248;
+	Tue, 28 Feb 2017 22:15:02 -0800 (PST)
 MIME-Version: 1.0
-Received: by 10.159.54.240 with HTTP; Tue, 28 Feb 2017 22:14:39 -0800 (PST)
-In-Reply-To: <CAOifn+3gTwnp_u5Z_5DLcEX=XwWo6c_tC8GgzzvQvnYEqHsSBg@mail.gmail.com>
-References: <CAOifn+3gTwnp_u5Z_5DLcEX=XwWo6c_tC8GgzzvQvnYEqHsSBg@mail.gmail.com>
+Received: by 10.159.54.240 with HTTP; Tue, 28 Feb 2017 22:15:01 -0800 (PST)
+In-Reply-To: <CAOifn+0hvLNJvPBW-XRwDKUGNVOpxHKKKYEp4EYjKAKxOYO6Kw@mail.gmail.com>
+References: <CAOifn+0hvLNJvPBW-XRwDKUGNVOpxHKKKYEp4EYjKAKxOYO6Kw@mail.gmail.com>
 From: Gailu Singh <gailu96@gmail.com>
-Date: Wed, 1 Mar 2017 11:44:39 +0530
-Message-ID: <CAOifn+281=_+w9cvyU2ztEp=ix_o44aCG7RPuNuKsnAoVFNv+g@mail.gmail.com>
-Subject: Fwd: USB3.0 XHCI support on GRUB2
+Date: Wed, 1 Mar 2017 11:45:01 +0530
+Message-ID: <CAOifn+0ZbGJFgF916_kOLL-iRX5-Ca_49dR9hozPXoR5EBZWfw@mail.gmail.com>
+Subject: Fwd: 8250 memory mapped UART
 To: grub-devel@gnu.org
-Content-Type: multipart/alternative; boundary=94eb2c123ca44e51230549a53a55
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 2607:f8b0:400c:c08::235
+Content-Type: multipart/alternative; boundary=001a114125149edcac0549a53bef
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 2607:f8b0:400c:c05::236
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -61,34 +60,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 01 Mar 2017 06:14:42 -0000
+X-List-Received-Date: Wed, 01 Mar 2017 06:15:08 -0000
 
---94eb2c123ca44e51230549a53a55
+--001a114125149edcac0549a53bef
 Content-Type: text/plain; charset=UTF-8
 
 Hi Experts,
 
-Is there any development on XHCI support on GRUB2? New Intel boards (e.g.
-Apollo Lake) has only XHCI controller so none my USB device (keyboarrd,
-mass storage) works on GRUB2 on this board.
+I am using GRUB2 on intel apollo lake board. This board does not have IO
+mapped uart instead it has 8250 memory mapped UART.
 
-If there is any work going on, I can help with testing/development but
-don't know where to start from scratch.
+GRUB2 does not recognize memory mapped uart and gives error ("serial port
+COM0 not found). There is a 8250 memory mapped driver available in
+coreboot. Is it possible to port that driver to Grub2?
 
-Looking forward to your help.
+Thanks
 
---94eb2c123ca44e51230549a53a55
+--001a114125149edcac0549a53bef
 Content-Type: text/html; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
 <div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr">Hi Experts,<di=
-v><br></div><div>Is there any development on XHCI support on GRUB2? New Int=
-el boards (e.g. Apollo Lake) has only XHCI controller so none my USB device=
- (keyboarrd, mass storage) works on GRUB2 on this board.</div><div><br></di=
-v><div>If there is any work going on, I can help with testing/development b=
-ut don&#39;t know where to start from scratch.=C2=A0</div><div><br></div><d=
-iv>Looking forward to your help.</div></div>
+v><br></div><div>I am using GRUB2 on intel apollo lake board. This board do=
+es not have IO mapped uart instead it has 8250 memory mapped UART.=C2=A0</d=
+iv><div><br></div><div>GRUB2 does not recognize memory mapped uart and give=
+s error (&quot;serial port COM0 not found). There is a 8250 memory mapped d=
+river available in coreboot. Is it possible to port that driver to Grub2?</=
+div><div><br></div><div>Thanks</div></div>
 </div><br></div>
 
---94eb2c123ca44e51230549a53a55--
+--001a114125149edcac0549a53bef--
 
