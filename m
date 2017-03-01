@@ -1,56 +1,73 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ciqcq-000716-Ux
-	for mharc-grub-devel@gnu.org; Tue, 28 Feb 2017 17:52:09 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:41018)
+	id 1civ6c-0006Zv-P8
+	for mharc-grub-devel@gnu.org; Tue, 28 Feb 2017 22:39:10 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:37388)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1ciqcn-0006z9-Dt
-	for grub-devel@gnu.org; Tue, 28 Feb 2017 17:52:07 -0500
+	(envelope-from <arvidjaar@gmail.com>) id 1civ6a-0006ZK-5e
+	for grub-devel@gnu.org; Tue, 28 Feb 2017 22:39:09 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1ciqcl-0002Au-Uw
-	for grub-devel@gnu.org; Tue, 28 Feb 2017 17:52:05 -0500
-Received: from mail-ua0-x22e.google.com ([2607:f8b0:400c:c08::22e]:36219)
+	(envelope-from <arvidjaar@gmail.com>) id 1civ6X-000632-15
+	for grub-devel@gnu.org; Tue, 28 Feb 2017 22:39:08 -0500
+Received: from mail-lf0-x234.google.com ([2a00:1450:4010:c07::234]:33936)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <phcoder@gmail.com>) id 1ciqcl-0002An-P1
-	for grub-devel@gnu.org; Tue, 28 Feb 2017 17:52:03 -0500
-Received: by mail-ua0-x22e.google.com with SMTP id 72so30732696uaf.3
-	for <grub-devel@gnu.org>; Tue, 28 Feb 2017 14:52:03 -0800 (PST)
+	(Exim 4.71) (envelope-from <arvidjaar@gmail.com>) id 1civ6W-00062M-Q0
+	for grub-devel@gnu.org; Tue, 28 Feb 2017 22:39:04 -0500
+Received: by mail-lf0-x234.google.com with SMTP id k202so13801614lfe.1
+	for <grub-devel@gnu.org>; Tue, 28 Feb 2017 19:39:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
-	h=mime-version:references:in-reply-to:from:date:message-id:subject:to
-	:cc; bh=wxgBV4H3e3waUeOBUoDwLu+Vxg2zycfByk2NpwmOfCI=;
-	b=kCtMBG82G17xklCT73ZJhlsmhK+QBKSs0tcfS8mi/Jdk9codyim6XdY/AElJgopbFx
-	/6ctXyf0JoZ6XzVH0usp7qy09ELxZPtJNf6tIY5l1yQYwgQRzaJX9I1F9xZGH36wMw2p
-	2NxG0YJYas6+kaxs+8kJUp3e2cMPLpBtMcZpP2KK6F/AGidh9LfkueWqgWAx4SB319GX
-	OnlxuVYsOdUPkcVjn8TSBz8ZuLmIRW+FVZ3bzpmndBxcemGgE0EoAyOhQhLXhydMB8UU
-	bJHo79lmO3HyESm5GrE3slwR7+xR6Bwy+rWyLJE0AOgLoJGcTdGVKN0ecIHVVM+4PWNC
-	pCtg==
+	h=subject:to:references:from:message-id:date:user-agent:mime-version
+	:in-reply-to:content-transfer-encoding;
+	bh=J72XSRz7Rk5z2xj7lWArCAG3Y7OCeDiUjmsM29ntcac=;
+	b=a4KdmF8craz/j0gqeBXmBFjOopBeHsRJZte7IL4D7DMooHTaGq6sbHBive/cEqrxFE
+	ROzY/N5Lk2kgLv+nnki6adUSpVALQtBZ+E52txD/Z2ZokMx7BRvvE4Paa7UkRJfsXiL0
+	/hx1uwMDCiTAt4QMdTipETFiHGcDrja51x7F3n7xS3jcfV/n+1QboeAcm8zQr4cOk7gh
+	CmWhgv/7OzQ93ZPUFaDtC2I5ob3l+kNIpqxc0gVd/CYA4c6rgLF3KO/GphN0SvDfjEnt
+	jVPSSQDWT3P39sG4QF5ELVIU6Fbxw0ZYZ+hq8qzNz5kzCZf6ZJ1liWG7z17njzqjG46X
+	r/Gw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20161025;
-	h=x-gm-message-state:mime-version:references:in-reply-to:from:date
-	:message-id:subject:to:cc;
-	bh=wxgBV4H3e3waUeOBUoDwLu+Vxg2zycfByk2NpwmOfCI=;
-	b=SgIy3YL0oUQZ/zHxaozUWy44L6seSufor3DTvWQcwK6UvKfX2/g1+VT2x0HCLgJg7B
-	j7D2LouYeAhIKzThd9TXpdOPc8Bm2O8LlGBCh7cytWChrAgIks+lolfa6JWyEPIX9J4D
-	hMh9uX7zuBpAEIpT8PrtzkP+0KzlLfxPYYFrX7lm+1N8NJpeQjU99pfgZNgoor8JROdf
-	DgalQfpD+hpj8IxvnnNMxY4JpBAubQYzvCa5b6YkqI6gKkAngrAO1Y7r/UssJEArluzT
-	PnlVkDSE8fnIw/FT+BtA1T6Ld/1m2cKhKDPJa+WMfNP0LTpG8kt1F2dCQnv4D+h4M59H
-	NFcg==
-X-Gm-Message-State: AMke39kG3HPhKEu56UVfn/Yzlen22QcHFGTlf41s0ACzwBWlyDqwU6zK1kyHGfn6eGGLvKGBtsj8N+nyjVKLRQ==
-X-Received: by 10.176.3.81 with SMTP id 75mr1991410uat.163.1488322323023; Tue,
-	28 Feb 2017 14:52:03 -0800 (PST)
+	h=x-gm-message-state:subject:to:references:from:message-id:date
+	:user-agent:mime-version:in-reply-to:content-transfer-encoding;
+	bh=J72XSRz7Rk5z2xj7lWArCAG3Y7OCeDiUjmsM29ntcac=;
+	b=matoFzibr6oE9pnDRsID8+qxkNETwE4g4Ot3LGQfSLUZSLFQsQ/JnX+W725Cjsrz0Y
+	/wRdZivBU3cMbU4KXhhEJy+NK9JUkAJHvRqaiPIovhuUSTR6K4PCrMfYJKs2ALTS+6u5
+	WqjAT4FSzMsZ8VTxEUn3NqM7w4IS1Kq9exzRQYT0aifDB8rqA/lprEWGhXxxvl00SPqV
+	INfDrPAZ4v/rpBMQgZ5vLWs83O+n5h8s67ev+i+5JCc55yf5h7ZfX4AOJh0Be/iBr8EX
+	VRNtdKAYDymAzGXjsawmvEYna3AAWNaDZ9EhYk2G7RZcsY082tPgD7I1g4tXhr0mhQjR
+	WHGg==
+X-Gm-Message-State: AMke39lHHLuuCC+DIUh0TofOYZfG5ddPRPdl2zu2hBvLr/5pCBmsdDz6dkjNmvB0q8rAcg==
+X-Received: by 10.25.233.201 with SMTP id j70mr1888799lfk.20.1488339543090;
+	Tue, 28 Feb 2017 19:39:03 -0800 (PST)
+Received: from [192.168.1.6] (ppp109-252-90-129.pppoe.spdop.ru.
+	[109.252.90.129])
+	by smtp.gmail.com with ESMTPSA id 12sm785221lju.16.2017.02.28.19.39.02
+	for <grub-devel@gnu.org>
+	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Tue, 28 Feb 2017 19:39:02 -0800 (PST)
+Subject: Re: grub-probe for nested BSD partition on Linux
+To: grub-devel@gnu.org
+References: <CAEaD8JOkEC1_Y+BBcBBUS36uJcfFVDQZPU7KYZxKvVOJd5BkxQ@mail.gmail.com>
+	<b887abcb-aaa5-f524-cf9a-fb5c9fdd88b9@gmail.com>
+	<CAEaD8JOC7fSLOtbKo+2LpPj_3qe0nY-MT7eZu367bh=0P=2U7w@mail.gmail.com>
+	<2e48f17a-20d7-c9cb-2300-1bc5fec88f12@gmail.com>
+	<CAEaD8JM0_Knt03i2E25qTs5Npc1KXDnhso_3cpPXxANKjPn0Lw@mail.gmail.com>
+	<cbe1305b-c3df-e41f-1871-d912dd40f749@gmail.com>
+	<CAEaD8JOqUsos7KOd6Q0-dOze0tk=AifAbVFm8XyjvNCx9mZRsA@mail.gmail.com>
+	<e93cd9f3-4193-7550-ce2d-ea04d937dca2@gmail.com>
+	<20170228183141.GA31496@csclub.uwaterloo.ca>
+	<15e78e1d-9d62-5598-dcf9-dca40f85c633@gmail.com>
+	<20170228220534.GB31496@csclub.uwaterloo.ca>
+From: Andrei Borzenkov <arvidjaar@gmail.com>
+Message-ID: <5b921acd-bbce-a65c-04fc-93476b4bff80@gmail.com>
+Date: Wed, 1 Mar 2017 06:39:01 +0300
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:45.0) Gecko/20100101
+	Thunderbird/45.7.0
 MIME-Version: 1.0
-References: <20170228223537.9685-1-leif.lindholm@linaro.org>
-In-Reply-To: <20170228223537.9685-1-leif.lindholm@linaro.org>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Tue, 28 Feb 2017 22:51:51 +0000
-Message-ID: <CAEaD8JNY1nhbGJjjiNfwbyoDZ1dHLutcRgr7KNcWfp3kxHJDtA@mail.gmail.com>
-Subject: Re: [PATCH 0/7] efi: improved correctness, arm unification,
-	and cleanup
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Cc: Alexander Graf <agraf@suse.de>, Gerd Hoffmann <kraxel@redhat.com>,
-	Laszlo Ersek <lersek@redhat.com>, ard.biesheuvel@linaro.org
-Content-Type: multipart/alternative; boundary=001a1135208a600d2805499f0bda
+In-Reply-To: <20170228220534.GB31496@csclub.uwaterloo.ca>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2607:f8b0:400c:c08::22e
+X-Received-From: 2a00:1450:4010:c07::234
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -62,227 +79,63 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 28 Feb 2017 22:52:07 -0000
+X-List-Received-Date: Wed, 01 Mar 2017 03:39:09 -0000
 
---001a1135208a600d2805499f0bda
-Content-Type: text/plain; charset=UTF-8
+01.03.2017 01:05, Lennart Sorensen пишет:
+> On Tue, Feb 28, 2017 at 09:50:27PM +0300, Andrei Borzenkov wrote:
+>> 28.02.2017 21:31, Lennart Sorensen пишет:
+>>> On Tue, Feb 28, 2017 at 08:13:53PM +0300, Andrei Borzenkov wrote:
+>>>> Sorry? vda7 is 256M, how can you suddenly pretend it is 2G?
+>>>>
+>>>> 10:~ # fdisk -l /dev/vda
+>>>> Disk /dev/vda: 5 GiB, 5368709120 bytes, 10485760 sectors
+>>>> Units: sectors of 1 * 512 = 512 bytes
+>>>> Sector size (logical/physical): 512 bytes / 512 bytes
+>>>> I/O size (minimum/optimal): 512 bytes / 512 bytes
+>>>> Disklabel type: dos
+>>>> Disk identifier: 0x882b18da
+>>>>
+>>>> Device     Boot   Start      End Sectors  Size Id Type
+>>>> /dev/vda1          2048  2099199 2097152    1G 83 Linux
+>>>> /dev/vda2       2099200  6293503 4194304    2G a6 OpenBSD
+>>>> /dev/vda3       6293504 10485759 4192256    2G  5 Extended
+>>>> /dev/vda5       6295552  6819839  524288  256M 83 Linux
+>>>> /dev/vda6       6821888  7346175  524288  256M 83 Linux
+>>>> 10:~ # fdisk -l /dev/vda2
+>>>> Disk /dev/vda2: 2 GiB, 2147483648 bytes, 4194304 sectors
+>>>> Geometry: 16 heads, 63 sectors/track, 10402 cylinders
+>>>> Units: sectors of 1 * 512 = 512 bytes
+>>>> Sector size (logical/physical): 512 bytes / 512 bytes
+>>>> I/O size (minimum/optimal): 512 bytes / 512 bytes
+>>>> Disklabel type: bsd
+>>>>
+>>>> Slice   Start      End  Sectors  Size Type     Fsize Bsize Cpg
+>>>> a     2099200  2623488   524289  256M boot         0     0   0
+>>>> b     2099200  2623488   524289  256M unused       0     0   0
+>>>> c     2099200  6293503  4194304    2G unused       0     0   0
+>>>> d           0 10485215 10485216    5G unused       0     0   0
+>>>>
+>>>> Partition table entries are not in disk order.
+>>>
+>>> Well that does look mostly sane for an ancient BSD version.
+>>>
+>>
+>> In case I was not clear.
+>>
+>> BSD partition a is represented in Linux as /dev/vda7. grub-probe -t
+>> compatibility_hints -d /dev/vda7 returns hd0,msdos2 which is obviously
+>> wrong, because it refers to 2GB area on disk while partition /dev/vda7
+>> is just 256M. I would expect either hd0,msdos2,openbsd1 or nothing
+>> depending on whether such nested partition is supported.
+> 
+> Oh now I see what you mean.  Hmm, that is an interesting problem.
+> 
+> It seems FFS and UFS reserve either 1 or 8KB at the start for bootblock,
+> which I suppose would save the disklabel from being overwritten if using
+> one of those filesystems. 
 
-I will review your patches later. There might be some overlap with my "arm"
-branch. Can you have a look whether it diverges a lot?
+Solaris usually does not have issues with slice containing label as the
+first block. Native tools (UFS, ZFS, SVM) and non-native (Veritas) all
+preserve it. So I never considered it something unusual.
 
-On Tue, Feb 28, 2017, 14:48 Leif Lindholm <leif.lindholm@linaro.org> wrote:
-
-> This patch series is really three different ones, but they unite around
-> the need for (and the implementation) of more flexible control of memory
-> allocation on UEFI systems.
->
-> 1: Adding new interfaces
-> - A function for detecting the start address of RAM
->   Since ARM platforms have no standardised memory map, implement a
->   function that picks the lowest-address region supporting the
->   write-back cache atribute from the UEFI memory map.
-> - Implement and expose a new memory allocation function giving access to
->   the allocation type and memory type arguments to the AllocatePages
->   boot service.
->
-> 2: ARM unificatios
-> - The fdt helper library for arm64/efi is really an efi/fdt function.
->   So move it to neutral ground in loader/efi.
-> - The arm64 efi linux loader was written for arm64 only, so clean it up a
->   bit with regards to 32/64-bit portability, and abstract out some
->   definitions and function prototypes.
-> - Move the arm efi port to use the arm64 linux loader instead of the one
->   shared with the u-boot port. Clean up the u-boot loder by deleting the
->   efi-specific bits and other code only used by that.
->
-> 3: Correctness improvements
-> - There are some restrictions on the placement of initrd images in
->   relation to the runtime kernel images, for both arm and arm64 - but the
->   arm64 one did not use to be explicitly documented (and only triggerable
->   on systems with > 40GB of RAM), and the u-boot loader always placed the
->   images nearly adjacent. Use the new interfaces to place the initrd as
->   approrpiate for each architecture.
-> - The allocation of memory for the grub heap is done of memory type
->   GRUB_EFI_LOADER_DATA. Since UEFI can return memory with non-executable
->   mappings for this request, and modules are loaded onto the heap, change
->   this allocation GRUB_EFI_LOADER_CODE instead.
->
-> Leif Lindholm (7):
->   efi: add grub_efi_get_dram_base() function for arm*
->   efi: refactor grub_efi_allocate_pages
->   efi: move fdt helper library
->   arm64: make efi linux loader more generic
->   arm: reuse arm64 linux loader on efi systems
->   efi: restrict arm/arm64 linux loader initrd placement
->   efi: change heap allocation type to GRUB_EFI_LOADER_CODE
->
->  grub-core/Makefile.am                 |   1 -
->  grub-core/Makefile.core.def           |   6 +-
->  grub-core/kern/arm/efi/misc.c         | 202
-> ----------------------------------
->  grub-core/kern/efi/mm.c               |  92 ++++++++++++----
->  grub-core/loader/arm/linux.c          |  48 +-------
->  grub-core/loader/arm64/linux.c        |  73 ++++++++----
->  grub-core/loader/arm64/xen_boot.c     |  15 +--
->  grub-core/loader/{arm64 => efi}/fdt.c |  11 +-
->  include/grub/arm/efi/loader.h         |  26 -----
->  include/grub/arm/efi/memory.h         |   3 +
->  include/grub/arm/linux.h              |  30 ++---
->  include/grub/arm64/efi/memory.h       |   3 +
->  include/grub/arm64/linux.h            |  13 +--
->  include/grub/efi/efi.h                |  10 ++
->  include/grub/{arm64 => efi}/fdtload.h |   3 -
->  include/grub/efi/pe32.h               |   2 +
->  16 files changed, 176 insertions(+), 362 deletions(-)
->  delete mode 100644 grub-core/kern/arm/efi/misc.c
->  rename grub-core/loader/{arm64 => efi}/fdt.c (93%)
->  delete mode 100644 include/grub/arm/efi/loader.h
->  rename include/grub/{arm64 => efi}/fdtload.h (89%)
->
-> --
-> 2.11.0
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->
-
---001a1135208a600d2805499f0bda
-Content-Type: text/html; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-
-I will review your patches later. There might be some overlap with my &quot=
-;arm&quot; branch. Can you have a look whether it diverges a lot?<br><br><d=
-iv class=3D"gmail_quote"><div dir=3D"ltr">On Tue, Feb 28, 2017, 14:48 Leif =
-Lindholm &lt;<a href=3D"mailto:leif.lindholm@linaro.org">leif.lindholm@lina=
-ro.org</a>&gt; wrote:<br></div><blockquote class=3D"gmail_quote" style=3D"m=
-argin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">This patch se=
-ries is really three different ones, but they unite around<br class=3D"gmai=
-l_msg">
-the need for (and the implementation) of more flexible control of memory<br=
- class=3D"gmail_msg">
-allocation on UEFI systems.<br class=3D"gmail_msg">
-<br class=3D"gmail_msg">
-1: Adding new interfaces<br class=3D"gmail_msg">
-- A function for detecting the start address of RAM<br class=3D"gmail_msg">
-=C2=A0 Since ARM platforms have no standardised memory map, implement a<br =
-class=3D"gmail_msg">
-=C2=A0 function that picks the lowest-address region supporting the<br clas=
-s=3D"gmail_msg">
-=C2=A0 write-back cache atribute from the UEFI memory map.<br class=3D"gmai=
-l_msg">
-- Implement and expose a new memory allocation function giving access to<br=
- class=3D"gmail_msg">
-=C2=A0 the allocation type and memory type arguments to the AllocatePages<b=
-r class=3D"gmail_msg">
-=C2=A0 boot service.<br class=3D"gmail_msg">
-<br class=3D"gmail_msg">
-2: ARM unificatios<br class=3D"gmail_msg">
-- The fdt helper library for arm64/efi is really an efi/fdt function.<br cl=
-ass=3D"gmail_msg">
-=C2=A0 So move it to neutral ground in loader/efi.<br class=3D"gmail_msg">
-- The arm64 efi linux loader was written for arm64 only, so clean it up a<b=
-r class=3D"gmail_msg">
-=C2=A0 bit with regards to 32/64-bit portability, and abstract out some<br =
-class=3D"gmail_msg">
-=C2=A0 definitions and function prototypes.<br class=3D"gmail_msg">
-- Move the arm efi port to use the arm64 linux loader instead of the one<br=
- class=3D"gmail_msg">
-=C2=A0 shared with the u-boot port. Clean up the u-boot loder by deleting t=
-he<br class=3D"gmail_msg">
-=C2=A0 efi-specific bits and other code only used by that.<br class=3D"gmai=
-l_msg">
-<br class=3D"gmail_msg">
-3: Correctness improvements<br class=3D"gmail_msg">
-- There are some restrictions on the placement of initrd images in<br class=
-=3D"gmail_msg">
-=C2=A0 relation to the runtime kernel images, for both arm and arm64 - but =
-the<br class=3D"gmail_msg">
-=C2=A0 arm64 one did not use to be explicitly documented (and only triggera=
-ble<br class=3D"gmail_msg">
-=C2=A0 on systems with &gt; 40GB of RAM), and the u-boot loader always plac=
-ed the<br class=3D"gmail_msg">
-=C2=A0 images nearly adjacent. Use the new interfaces to place the initrd a=
-s<br class=3D"gmail_msg">
-=C2=A0 approrpiate for each architecture.<br class=3D"gmail_msg">
-- The allocation of memory for the grub heap is done of memory type<br clas=
-s=3D"gmail_msg">
-=C2=A0 GRUB_EFI_LOADER_DATA. Since UEFI can return memory with non-executab=
-le<br class=3D"gmail_msg">
-=C2=A0 mappings for this request, and modules are loaded onto the heap, cha=
-nge<br class=3D"gmail_msg">
-=C2=A0 this allocation GRUB_EFI_LOADER_CODE instead.<br class=3D"gmail_msg"=
->
-<br class=3D"gmail_msg">
-Leif Lindholm (7):<br class=3D"gmail_msg">
-=C2=A0 efi: add grub_efi_get_dram_base() function for arm*<br class=3D"gmai=
-l_msg">
-=C2=A0 efi: refactor grub_efi_allocate_pages<br class=3D"gmail_msg">
-=C2=A0 efi: move fdt helper library<br class=3D"gmail_msg">
-=C2=A0 arm64: make efi linux loader more generic<br class=3D"gmail_msg">
-=C2=A0 arm: reuse arm64 linux loader on efi systems<br class=3D"gmail_msg">
-=C2=A0 efi: restrict arm/arm64 linux loader initrd placement<br class=3D"gm=
-ail_msg">
-=C2=A0 efi: change heap allocation type to GRUB_EFI_LOADER_CODE<br class=3D=
-"gmail_msg">
-<br class=3D"gmail_msg">
-=C2=A0grub-core/Makefile.am=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
- =C2=A0 =C2=A0|=C2=A0 =C2=A01 -<br class=3D"gmail_msg">
-=C2=A0grub-core/Makefile.core.def=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0|=
-=C2=A0 =C2=A06 +-<br class=3D"gmail_msg">
-=C2=A0grub-core/kern/arm/efi/misc.c=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0| 202 =
-----------------------------------<br class=3D"gmail_msg">
-=C2=A0grub-core/kern/efi/mm.c=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0|=C2=A0 92 ++++++++++++----<br class=3D"gmail_msg">
-=C2=A0grub-core/loader/arm/linux.c=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 |=C2=
-=A0 48 +-------<br class=3D"gmail_msg">
-=C2=A0grub-core/loader/arm64/linux.c=C2=A0 =C2=A0 =C2=A0 =C2=A0 |=C2=A0 73 =
-++++++++----<br class=3D"gmail_msg">
-=C2=A0grub-core/loader/arm64/xen_boot.c=C2=A0 =C2=A0 =C2=A0|=C2=A0 15 +--<b=
-r class=3D"gmail_msg">
-=C2=A0grub-core/loader/{arm64 =3D&gt; efi}/fdt.c |=C2=A0 11 +-<br class=3D"=
-gmail_msg">
-=C2=A0include/grub/arm/efi/loader.h=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0|=C2=
-=A0 26 -----<br class=3D"gmail_msg">
-=C2=A0include/grub/arm/efi/memory.h=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0|=C2=
-=A0 =C2=A03 +<br class=3D"gmail_msg">
-=C2=A0include/grub/arm/linux.h=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 |=C2=A0 30 ++---<br class=3D"gmail_msg">
-=C2=A0include/grub/arm64/efi/memory.h=C2=A0 =C2=A0 =C2=A0 =C2=A0|=C2=A0 =C2=
-=A03 +<br class=3D"gmail_msg">
-=C2=A0include/grub/arm64/linux.h=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 |=
-=C2=A0 13 +--<br class=3D"gmail_msg">
-=C2=A0include/grub/efi/efi.h=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 |=C2=A0 10 ++<br class=3D"gmail_msg">
-=C2=A0include/grub/{arm64 =3D&gt; efi}/fdtload.h |=C2=A0 =C2=A03 -<br class=
-=3D"gmail_msg">
-=C2=A0include/grub/efi/pe32.h=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0|=C2=A0 =C2=A02 +<br class=3D"gmail_msg">
-=C2=A016 files changed, 176 insertions(+), 362 deletions(-)<br class=3D"gma=
-il_msg">
-=C2=A0delete mode 100644 grub-core/kern/arm/efi/misc.c<br class=3D"gmail_ms=
-g">
-=C2=A0rename grub-core/loader/{arm64 =3D&gt; efi}/fdt.c (93%)<br class=3D"g=
-mail_msg">
-=C2=A0delete mode 100644 include/grub/arm/efi/loader.h<br class=3D"gmail_ms=
-g">
-=C2=A0rename include/grub/{arm64 =3D&gt; efi}/fdtload.h (89%)<br class=3D"g=
-mail_msg">
-<br class=3D"gmail_msg">
---<br class=3D"gmail_msg">
-2.11.0<br class=3D"gmail_msg">
-<br class=3D"gmail_msg">
-<br class=3D"gmail_msg">
-_______________________________________________<br class=3D"gmail_msg">
-Grub-devel mailing list<br class=3D"gmail_msg">
-<a href=3D"mailto:Grub-devel@gnu.org" class=3D"gmail_msg" target=3D"_blank"=
->Grub-devel@gnu.org</a><br class=3D"gmail_msg">
-<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
-rrer" class=3D"gmail_msg" target=3D"_blank">https://lists.gnu.org/mailman/l=
-istinfo/grub-devel</a><br class=3D"gmail_msg">
-</blockquote></div>
-
---001a1135208a600d2805499f0bda--
 
