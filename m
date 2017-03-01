@@ -1,60 +1,45 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1cj1dd-0008Is-SX
-	for mharc-grub-devel@gnu.org; Wed, 01 Mar 2017 05:37:41 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:59845)
+	id 1cj1xM-0005At-Ax
+	for mharc-grub-devel@gnu.org; Wed, 01 Mar 2017 05:58:04 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:36302)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <bjorn.forsman@gmail.com>) id 1cj1db-0008G3-Aa
-	for grub-devel@gnu.org; Wed, 01 Mar 2017 05:37:40 -0500
+	(envelope-from <matthias.lange@kernkonzept.com>) id 1cj1xJ-0005AX-O8
+	for grub-devel@gnu.org; Wed, 01 Mar 2017 05:58:03 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <bjorn.forsman@gmail.com>) id 1cj1da-0004R9-Dm
-	for grub-devel@gnu.org; Wed, 01 Mar 2017 05:37:39 -0500
-Received: from mail-wm0-x234.google.com ([2a00:1450:400c:c09::234]:35402)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <bjorn.forsman@gmail.com>)
-	id 1cj1da-0004QY-6y
-	for grub-devel@gnu.org; Wed, 01 Mar 2017 05:37:38 -0500
-Received: by mail-wm0-x234.google.com with SMTP id v186so106519486wmd.0
-	for <grub-devel@gnu.org>; Wed, 01 Mar 2017 02:37:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
-	h=mime-version:in-reply-to:references:from:date:message-id:subject:to
-	:cc:content-transfer-encoding;
-	bh=+fyoF9weu4EnVbSIdIi4MbesLC2v3UlHfMdTzVEq0xE=;
-	b=lR7JK+zl4qtWOEyf2E+96KOdDBCAjJxksZZ+z0uMajCWjGZiCYmdXtGs6vELpB8ial
-	+Mo37zrN16GZ7o9A7KPWQotyUR77882YRin9JOzRPkYuGWipLXN2mUfJf0/s6dSrfI1e
-	rUBWRIiPp8qCc65LdITVkrBZfW0357pKgDOcKAFAsWpBlkluvlWAPVtCUKKS2bau1U0z
-	SfCouxLPTGZiugOMGD5Ybwfc3oUA6f+dULz+YYDS8bqG1Q/Midms5nesWv3vdRlfP/UR
-	U4uzBdnEf7LdcKK/tCkrmT0I7PCynSOEWbXbPxN8kzqC3pVUncAqfeh/tcjv0qMzbkah
-	5mmg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20161025;
-	h=x-gm-message-state:mime-version:in-reply-to:references:from:date
-	:message-id:subject:to:cc:content-transfer-encoding;
-	bh=+fyoF9weu4EnVbSIdIi4MbesLC2v3UlHfMdTzVEq0xE=;
-	b=Us9atYHP1mLXjJb+RBTC3qk4sBMhyDf/ZyOuZz9mJm6akVoDR1crTEJE/6dOFH8Ofn
-	WlHqVqqxMy3DFZPqtNnPM5Ltu0lxF+ySaQrLYR2FXU5Koi+VJL8knwIWGSRlpvdG09xP
-	sG0ivzi84bprcBs0xpQX86dxnt4qevxHwesuClL5qHjukW8d4BVCqwDJYEDWZS0lIH3M
-	rW5hmMQKPOuBeY2kyOGR0KRcqUkRdfajRKwfgEu4Y+LGBWckjO/I4fOS+nXX9kg6vZ3W
-	0vYMt+tlrEAoMWQPNAPO7KAO6u8J/IgWkMHqlka5DPtM5F9f04SCmP1SJhVQpcVRnlG0
-	ai1w==
-X-Gm-Message-State: AMke39liFGyd0ZH+Hk3tLI4Z02z1C75mUbLyHbeQRrw+oLNwV5vLW1pjOvyhCbY9xv19F4UWhkRsHVs0wH3TFA==
-X-Received: by 10.28.26.196 with SMTP id a187mr2621738wma.33.1488364655353;
-	Wed, 01 Mar 2017 02:37:35 -0800 (PST)
+	(envelope-from <matthias.lange@kernkonzept.com>) id 1cj1xF-0004FW-M1
+	for grub-devel@gnu.org; Wed, 01 Mar 2017 05:58:01 -0500
+Received: from os.inf.tu-dresden.de ([2002:8d4c:3001:48::99]:60444
+	helo=mx1.kernkonzept.com)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <matthias.lange@kernkonzept.com>)
+	id 1cj1xF-0004Eb-5C
+	for grub-devel@gnu.org; Wed, 01 Mar 2017 05:57:57 -0500
+Received: from [178.24.73.78] (helo=[10.22.3.41])
+	by mx1.kernkonzept.com with esmtpsa
+	(TLSv1.2:ECDHE-RSA-AES128-GCM-SHA256:128) (Exim 4.88)
+	id 1cj1xC-0006tC-DT; Wed, 01 Mar 2017 11:57:54 +0100
+Subject: Re: 8250 memory mapped UART
+To: Gailu Singh <gailu96@gmail.com>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
+References: <CAOifn+0hvLNJvPBW-XRwDKUGNVOpxHKKKYEp4EYjKAKxOYO6Kw@mail.gmail.com>
+	<CAOifn+0ZbGJFgF916_kOLL-iRX5-Ca_49dR9hozPXoR5EBZWfw@mail.gmail.com>
+	<CAA91j0UAK8ihK0hrHJsr8a+UQ78Ri6XgKHyvWu+6NrQgCF_zCA@mail.gmail.com>
+	<947f7550-489b-0d54-dd43-422f01fdc7c6@kernkonzept.com>
+	<CAOifn+0Uo4ynFES0D+MCzSRhd0r65Ovhp=DCEUTn7h3_UOCiyg@mail.gmail.com>
+	<CAOifn+3x-pSgR0Li+FpbNg0w9pNE69q=9SAmK4eDY4RSu10=bw@mail.gmail.com>
+	<CAOifn+0tYkNd13oeDdJQye0d1chSd3p2mCprCQ8PXEmd6AQoZQ@mail.gmail.com>
+From: Matthias Lange <matthias.lange@kernkonzept.com>
+Message-ID: <666bf4a9-4f91-985e-d526-3df19cba3697@kernkonzept.com>
+Date: Wed, 1 Mar 2017 11:57:53 +0100
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:45.0) Gecko/20100101
+	Thunderbird/45.7.0
 MIME-Version: 1.0
-Received: by 10.80.138.158 with HTTP; Wed, 1 Mar 2017 02:37:34 -0800 (PST)
-In-Reply-To: <CAA91j0UNn=3qjj92yNemx+kg6qCBAbCzc-EJLCQYsP5z4UZnWQ@mail.gmail.com>
-References: <CAOifn+3gTwnp_u5Z_5DLcEX=XwWo6c_tC8GgzzvQvnYEqHsSBg@mail.gmail.com>
-	<CAOifn+281=_+w9cvyU2ztEp=ix_o44aCG7RPuNuKsnAoVFNv+g@mail.gmail.com>
-	<CAA91j0UNn=3qjj92yNemx+kg6qCBAbCzc-EJLCQYsP5z4UZnWQ@mail.gmail.com>
-From: =?UTF-8?Q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
-Date: Wed, 1 Mar 2017 11:37:34 +0100
-Message-ID: <CAEYzJUH6UMEUv-_BzeBih+fs32qeX2qT4ktZ074uEHBXz87+YQ@mail.gmail.com>
-Subject: Re: USB3.0 XHCI support on GRUB2
-To: Andrei Borzenkov <arvidjaar@gmail.com>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>, gailu96@gmail.com
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2a00:1450:400c:c09::234
+In-Reply-To: <CAOifn+0tYkNd13oeDdJQye0d1chSd3p2mCprCQ8PXEmd6AQoZQ@mail.gmail.com>
+Content-Type: text/plain; charset=windows-1252
+Content-Transfer-Encoding: 8bit
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 2002:8d4c:3001:48::99
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -66,62 +51,101 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 01 Mar 2017 10:37:40 -0000
+X-List-Received-Date: Wed, 01 Mar 2017 10:58:03 -0000
 
-On 1 March 2017 at 07:57, Andrei Borzenkov <arvidjaar@gmail.com> wrote:
-> Yes, Bj=C3=B8rn Forsman intended to work on implementation.
+On 03/01/2017 11:32 AM, Gailu Singh wrote:
+> I checked coreboot where in the memory it is mapped and it seems to be
+> on PCIE. Relevant code from coreboot. So I am hopeful that patch will work.
+> ---------
+> uintptr_t uart_platform_base(int idx)
+> {
+> u8      *pcie;
+> u32      tmp;
+> idx  = idx & 3;
+> pcie = (u8 *)PCIE_MMIO(0, PCH_DEV_SLOT_UART, idx, 0);
+> tmp  = read32 (pcie + PCI_BASE_ADDRESS_0);
+> if (tmp == 0xFFFFFFFF) {
+> /* the device might be hidden */
+> return LPSS_UART_BASE_ADDRESS;
+> } else {
+> return (uintptr_t) (tmp & 0xFFFFFFF0);
+> }
+> } 
+> ---------
 
-So now is apparently a good time to tell you about the status of that
-implementation :-)
+This looks promising. Could you extract the PCI vendor and device ID
+please? My current implementation currently only supports OXSemi chips.
 
+>  I applied the patches and run make clean followed by make but build
+> failed as follows
+> ------------------------
+> cat syminfo.lst | sort | gawk -f ./genmoddep.awk > moddep.lst || (rm -f
+> moddep.lst; exit 1)
+> grub_ns8250_pci_mmio_init in serial is not defined
+> make[3]: *** [moddep.lst] Error 1
+> ------------------------
 
-The good:
+Hmmm, grub_ns8250_pci_mmio_init is defined in include/grub/serial.h.
+Could you check that please? I failed to reproduce your problem, maybe I
+did something different?
 
-I ported the xHCI driver from Coreboot / libpayload to GRUB. In basic
-tests, it works. (I tested a Lenovo G50-80 laptop with Intel Wildcat
-Point-LP USB xHCI controller [8086:9cb1].)
+(master checked out)
+/tmp/grub $ /path/to/grub-src/configure --with-platform=efi
+/tmp/grub $ make -j12 # success
+(applied my three patches)
+/tmp/grub $ make clean
+/tmp/grub $ make -j12 # success
 
+Matthias.
 
-The bad:
-
-The code doesn't support HUBs and completely hangs on one xHCI
-controller I tested (Intel NUC6i5SYH Skylake with Sunrise Point-LP
-xHCI USB controller [8086:9d2f]).
-
-The HUB problem is due to GRUB using a different code path for HUBs
-than normal devices. I implemented hooks for "control_transfer" and
-"bulk_transfer" in GRUB USB stack, because that required little
-changes and it made it easy to hook it up with the xHCI driver. But
-when GRUB sees a HUB, it uses the "old" setup_transfer code path which
-isn't implemented in the xHCI driver.
-
-I'm thinking the "hanging" issue (the controller never responds to a
-basic "NOP" command) is a problem with the Coreboot driver itself, or
-more specifically, the lack of a "quirk" handling for this controller.
-But blaming that driver doesn't fix it.
-
-About the implementation. I tried to change as little code as
-possible, both in GRUB and the Coreboot driver, thinking that it'd
-make maintenance easier. My reasoning was (perhaps wrongly?) that
-there is little help to get in the community, and if I reuse enough of
-the Coreboot driver, I can easiliy re-import the driver if/when they
-fix some bugs. This "change as little as possible" policy means that
-now the xHCI driver initializes and tracks some state that also GRUB
-USB stack does. It works but it's not something I think is good enough
-to integrate in mainline GRUB. (That's one of the reasons why I didn't
-tell you about the status earlier. I don't see how to make it "clean"
-enough for mainline. Also, the above issues are sort of blockers in
-themselves.)
-
-
-The ugly :-)
-
-https://github.com/bjornfor/grub/tree/add-coreboot-xhci-driver-2nd-attempt-=
-v2
-
-(I just cleaned up history and rebased on master, so it's less ugly
-than it was a few hours ago.)
-
-Best regards,
-Bj=C3=B8rn Forsman
+> On Wed, Mar 1, 2017 at 3:27 PM, Gailu Singh <gailu96@gmail.com
+> <mailto:gailu96@gmail.com>> wrote:
+> 
+>     Sorry for typo. I meant 8250 instead of 8050 in last email
+> 
+>     On Wed, Mar 1, 2017 at 3:21 PM, Gailu Singh <gailu96@gmail.com
+>     <mailto:gailu96@gmail.com>> wrote:
+> 
+>         My board is Intel Oxbohill CRB (Apollo lake). On my board UART
+>         are not connected to PCI. 
+> 
+>         I am using grub2 payload loaded by coreboot. UART works fine in
+>         coreboot by using memory mapped 8050 driver
+>         (https://github.com/coreboot/coreboot/blob/master/src/drivers/uart/uart8250mem.c
+>         <https://github.com/coreboot/coreboot/blob/master/src/drivers/uart/uart8250mem.c>),
+>         however when grub2 is loaded it refuses to recognize UART.
+> 
+> 
+> 
+>         On Wed, Mar 1, 2017 at 3:08 PM, Matthias Lange
+>         <matthias.lange@kernkonzept.com
+>         <mailto:matthias.lange@kernkonzept.com>> wrote:
+> 
+>             Hi,
+> 
+>             On 03/01/2017 08:00 AM, Andrei Borzenkov wrote:
+>             > please test patches from Matthias Lange
+>             >
+>             > https://lists.gnu.org/archive/html/grub-devel/2017-02/msg00104.html
+>             <https://lists.gnu.org/archive/html/grub-devel/2017-02/msg00104.html>
+>             >
+>             >
+>             > On Wed, Mar 1, 2017 at 9:15 AM, Gailu Singh <gailu96@gmail.com <mailto:gailu96@gmail.com>> wrote:
+>             >> Hi Experts,
+>             >>
+>             >> I am using GRUB2 on intel apollo lake board. This board does not have IO
+>             >> mapped uart instead it has 8250 memory mapped UART.
+> 
+>             Could you share some details about the board?
+> 
+>             >> GRUB2 does not recognize memory mapped uart and gives error ("serial port
+>             >> COM0 not found). There is a 8250 memory mapped driver available in coreboot.
+>             >> Is it possible to port that driver to Grub2?
+> 
+>             My patch set adds support for 8250 MMIO PCI cards. Is the
+>             UART on your
+>             board connected via PCI?
+> 
+>             Best,
+>             Matthias.
 
