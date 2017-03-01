@@ -1,64 +1,61 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1cj1Xe-0004jr-NU
-	for mharc-grub-devel@gnu.org; Wed, 01 Mar 2017 05:31:30 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:58341)
+	id 1cj1Yp-00053b-W8
+	for mharc-grub-devel@gnu.org; Wed, 01 Mar 2017 05:32:44 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:58572)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1cj1Xb-0004ik-MJ
-	for grub-devel@gnu.org; Wed, 01 Mar 2017 05:31:28 -0500
+	(envelope-from <gailu96@gmail.com>) id 1cj1Yo-00053R-0A
+	for grub-devel@gnu.org; Wed, 01 Mar 2017 05:32:43 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1cj1Xa-0003Di-BL
-	for grub-devel@gnu.org; Wed, 01 Mar 2017 05:31:27 -0500
-Received: from mail-wr0-x233.google.com ([2a00:1450:400c:c0c::233]:34548)
+	(envelope-from <gailu96@gmail.com>) id 1cj1Ym-0003T4-Kk
+	for grub-devel@gnu.org; Wed, 01 Mar 2017 05:32:42 -0500
+Received: from mail-vk0-x229.google.com ([2607:f8b0:400c:c05::229]:34168)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <leif.lindholm@linaro.org>)
-	id 1cj1Xa-0003DM-1y
-	for grub-devel@gnu.org; Wed, 01 Mar 2017 05:31:26 -0500
-Received: by mail-wr0-x233.google.com with SMTP id l37so26914820wrc.1
-	for <grub-devel@gnu.org>; Wed, 01 Mar 2017 02:31:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linaro.org; s=google;
-	h=date:from:to:cc:subject:message-id:references:mime-version
-	:content-disposition:in-reply-to:user-agent;
-	bh=9GexsAmmNys1xGYIWnr7WjR9nWivpToE34Zn9dNBAVs=;
-	b=QpnCbr0sXglNGZ17hH/bsqmVU2I/IxKaep7dRFsOEtXwpUBJxbfjcPym2DmuR9lJd9
-	cdKS7B3CKUp0kr+19DnzZ6Gx8Ol09FvIcV+bCYsteLiFOJp1PV3TjUj52/g9a/B4UB3Q
-	UZpsarMz0TzCehZjpntBsWr6WW5F5S41i1yNw=
+	(Exim 4.71) (envelope-from <gailu96@gmail.com>) id 1cj1Ym-0003T0-Es
+	for grub-devel@gnu.org; Wed, 01 Mar 2017 05:32:40 -0500
+Received: by mail-vk0-x229.google.com with SMTP id r136so6707696vke.1
+	for <grub-devel@gnu.org>; Wed, 01 Mar 2017 02:32:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
+	h=mime-version:in-reply-to:references:from:date:message-id:subject:to
+	:cc; bh=XbIXihQdCGHCPB9QeCqY0vmOZezxt6UqZ2FAAhwvg+8=;
+	b=Db29dNq0fDjlUaJm2WuiHG+wcTxoTP/Y32m27WLmqhM0ncilGNNilBaa4C5Htl/BYT
+	yv2mH96U+Dhn/wvIc+bEufXvcDyxbiuVeHT87Z1BgnCMPSKQXzSdxdEjinY2Ja5vEvRR
+	Dc8aiUaXIKG0u4YolmmS3ztOarX0/BtuRXyZlgdmRz0V0Ioh8XZNEMdmNh1SHlpJ+HLF
+	Lke2qOjUxuBJxz3f1NmB6lqPR90MdeqoPrNwHp1A3gnU1jRr1Fzcy9RbfGEmMy5I80lk
+	oeX4fQoJ/jo1wLk7veoOtgoqxccg0809bgqW/TSiQ/IOedTs+bibuaQD+mcMDae0W/W7
+	6HZg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20161025;
-	h=x-gm-message-state:date:from:to:cc:subject:message-id:references
-	:mime-version:content-disposition:in-reply-to:user-agent;
-	bh=9GexsAmmNys1xGYIWnr7WjR9nWivpToE34Zn9dNBAVs=;
-	b=PTLfk72JevghtFlm5aX40Jk+LUId18kZZEGd9fWVngF1k6+iuuVBHTG3XbiRTar/bz
-	d2Ska47I7q0hkQ40evo1uPaQ7XUYrxBHtylVV7yro01ZHWHXgPCgmgmYQ4D2cacgxrek
-	Q5l+IAp+5yH2TtINCQpmp1Y3TUipTSiAxwA5cq3NRT26io1UsEEQZEdr2T8DiT7+Negz
-	mQNeh1a84Lx/94A5u3HlDmuVxpjY6JHe5ihDThkPPBDLZGCVEdbWzaaC5ONaf/dPL5Jr
-	AFP1wZMOhNB3KvLfwwPW6r7rCi8oepmcwS8AJ12iaQhYmRu/u/mrdvBiMGP7Gw0VPprH
-	sPxg==
-X-Gm-Message-State: AMke39kttjf48TP1XstR0IQ/NneAt1fL9Wzhj2KSyaf387d9GTm0lzvrpuDuCo1LrNehXNZo
-X-Received: by 10.223.153.225 with SMTP id y88mr6296820wrb.81.1488364284773;
-	Wed, 01 Mar 2017 02:31:24 -0800 (PST)
-Received: from bivouac.eciton.net (bivouac.eciton.net.
-	[2a00:1098:0:86:1000:23:0:2])
-	by smtp.gmail.com with ESMTPSA id 35sm5941986wrj.4.2017.03.01.02.31.23
-	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Wed, 01 Mar 2017 02:31:23 -0800 (PST)
-Date: Wed, 1 Mar 2017 10:31:22 +0000
-From: Leif Lindholm <leif.lindholm@linaro.org>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Cc: ard.biesheuvel@linaro.org, Laszlo Ersek <lersek@redhat.com>,
-	Alexander Graf <agraf@suse.de>, Gerd Hoffmann <kraxel@redhat.com>
-Subject: Re: [PATCH 0/7] efi: improved correctness, arm unification, and
-	cleanup
-Message-ID: <20170301103122.GJ16034@bivouac.eciton.net>
-References: <20170228223537.9685-1-leif.lindholm@linaro.org>
-	<CAEaD8JNY1nhbGJjjiNfwbyoDZ1dHLutcRgr7KNcWfp3kxHJDtA@mail.gmail.com>
+	h=x-gm-message-state:mime-version:in-reply-to:references:from:date
+	:message-id:subject:to:cc;
+	bh=XbIXihQdCGHCPB9QeCqY0vmOZezxt6UqZ2FAAhwvg+8=;
+	b=iayJ5j6NL/kjVkickd/1a5b1SKoncSRCnLwFV+Us1ILqSrWB3J5ZR/iTQQ/L56E/es
+	Z0nziMxQfQ7oHfjCebswich9/sFtsOGnZ4CGLIeeUC8x5wGOVzS2G09nC6OKPCCHgCNR
+	ghsA4fnoadB1wCgOFa4OlaOrlhvY4eVpFZbFdCYCvohg2l2u41kUqpnSJDACgTvZwG0v
+	PfeeS3wBunY35ov//m108mzWPsGbodQKBm+ei3x2FsRUf2Ri+X1nRGMc6NBepAfJ+f4W
+	RqlV9IARHmWQH54C7U6Y9VQmoI6UUvbxOCxAJyec0rHcXvm4dfCpNWTrcJPgkiJ8v8oN
+	xLrg==
+X-Gm-Message-State: AMke39m2XrbrUNRFSgrFAPC3mqviLcirBsddQ214diHqyQCRDJYwRCEfj4fs5LXOe0d6ZtGIQi5rJV+QWLuUpA==
+X-Received: by 10.31.85.4 with SMTP id j4mr34430vkb.1.1488364359876; Wed, 01
+	Mar 2017 02:32:39 -0800 (PST)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CAEaD8JNY1nhbGJjjiNfwbyoDZ1dHLutcRgr7KNcWfp3kxHJDtA@mail.gmail.com>
-User-Agent: Mutt/1.5.23 (2014-03-12)
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 2a00:1450:400c:c0c::233
+Received: by 10.159.54.240 with HTTP; Wed, 1 Mar 2017 02:32:39 -0800 (PST)
+In-Reply-To: <CAOifn+3x-pSgR0Li+FpbNg0w9pNE69q=9SAmK4eDY4RSu10=bw@mail.gmail.com>
+References: <CAOifn+0hvLNJvPBW-XRwDKUGNVOpxHKKKYEp4EYjKAKxOYO6Kw@mail.gmail.com>
+	<CAOifn+0ZbGJFgF916_kOLL-iRX5-Ca_49dR9hozPXoR5EBZWfw@mail.gmail.com>
+	<CAA91j0UAK8ihK0hrHJsr8a+UQ78Ri6XgKHyvWu+6NrQgCF_zCA@mail.gmail.com>
+	<947f7550-489b-0d54-dd43-422f01fdc7c6@kernkonzept.com>
+	<CAOifn+0Uo4ynFES0D+MCzSRhd0r65Ovhp=DCEUTn7h3_UOCiyg@mail.gmail.com>
+	<CAOifn+3x-pSgR0Li+FpbNg0w9pNE69q=9SAmK4eDY4RSu10=bw@mail.gmail.com>
+From: Gailu Singh <gailu96@gmail.com>
+Date: Wed, 1 Mar 2017 16:02:39 +0530
+Message-ID: <CAOifn+0tYkNd13oeDdJQye0d1chSd3p2mCprCQ8PXEmd6AQoZQ@mail.gmail.com>
+Subject: Re: 8250 memory mapped UART
+To: Matthias Lange <matthias.lange@kernkonzept.com>
+Cc: Andrei Borzenkov <arvidjaar@gmail.com>,
+	The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: multipart/alternative; boundary=001a114e5abcf787190549a8d44a
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 2607:f8b0:400c:c05::229
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -70,108 +67,186 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 01 Mar 2017 10:31:29 -0000
+X-List-Received-Date: Wed, 01 Mar 2017 10:32:43 -0000
 
-On Tue, Feb 28, 2017 at 10:51:51PM +0000, Vladimir 'phcoder' Serbinenko wrote:
-> I will review your patches later. There might be some overlap with my "arm"
-> branch. Can you have a look whether it diverges a lot?
+--001a114e5abcf787190549a8d44a
+Content-Type: text/plain; charset=UTF-8
 
-Not a lot.
-2, 4, 6 and 7 apply cleanly if I merge the others manually.
+I checked coreboot where in the memory it is mapped and it seems to be on
+PCIE. Relevant code from coreboot. So I am hopeful that patch will work.
+---------
+uintptr_t uart_platform_base(int idx)
+{
+u8      *pcie;
+u32      tmp;
+idx  = idx & 3;
+pcie = (u8 *)PCIE_MMIO(0, PCH_DEV_SLOT_UART, idx, 0);
+tmp  = read32 (pcie + PCI_BASE_ADDRESS_0);
+if (tmp == 0xFFFFFFFF) {
+/* the device might be hidden */
+return LPSS_UART_BASE_ADDRESS;
+} else {
+return (uintptr_t) (tmp & 0xFFFFFFF0);
+}
+}
+---------
 
-1 fails on efi.h because 0d23457 isn't in your branch, and I think
-that's the reason 3 fails too.
+ I applied the patches and run make clean followed by make but build failed
+as follows
+------------------------
+cat syminfo.lst | sort | gawk -f ./genmoddep.awk > moddep.lst || (rm -f
+moddep.lst; exit 1)
+grub_ns8250_pci_mmio_init in serial is not defined
+make[3]: *** [moddep.lst] Error 1
+------------------------
 
-5 fails partly due to some of your fdt changes, but again not a hard
-manual fix.
 
-There is effectively no functional overlap.
+On Wed, Mar 1, 2017 at 3:27 PM, Gailu Singh <gailu96@gmail.com> wrote:
 
-/
-    Leif
+> Sorry for typo. I meant 8250 instead of 8050 in last email
+>
+> On Wed, Mar 1, 2017 at 3:21 PM, Gailu Singh <gailu96@gmail.com> wrote:
+>
+>> My board is Intel Oxbohill CRB (Apollo lake). On my board UART are not
+>> connected to PCI.
+>>
+>> I am using grub2 payload loaded by coreboot. UART works fine in coreboot
+>> by using memory mapped 8050 driver (https://github.com/coreboot/c
+>> oreboot/blob/master/src/drivers/uart/uart8250mem.c), however when grub2
+>> is loaded it refuses to recognize UART.
+>>
+>>
+>>
+>> On Wed, Mar 1, 2017 at 3:08 PM, Matthias Lange <
+>> matthias.lange@kernkonzept.com> wrote:
+>>
+>>> Hi,
+>>>
+>>> On 03/01/2017 08:00 AM, Andrei Borzenkov wrote:
+>>> > please test patches from Matthias Lange
+>>> >
+>>> > https://lists.gnu.org/archive/html/grub-devel/2017-02/msg00104.html
+>>> >
+>>> >
+>>> > On Wed, Mar 1, 2017 at 9:15 AM, Gailu Singh <gailu96@gmail.com> wrote:
+>>> >> Hi Experts,
+>>> >>
+>>> >> I am using GRUB2 on intel apollo lake board. This board does not have
+>>> IO
+>>> >> mapped uart instead it has 8250 memory mapped UART.
+>>>
+>>> Could you share some details about the board?
+>>>
+>>> >> GRUB2 does not recognize memory mapped uart and gives error ("serial
+>>> port
+>>> >> COM0 not found). There is a 8250 memory mapped driver available in
+>>> coreboot.
+>>> >> Is it possible to port that driver to Grub2?
+>>>
+>>> My patch set adds support for 8250 MMIO PCI cards. Is the UART on your
+>>> board connected via PCI?
+>>>
+>>> Best,
+>>> Matthias.
+>>>
+>>
+>>
+>
 
-> On Tue, Feb 28, 2017, 14:48 Leif Lindholm <leif.lindholm@linaro.org> wrote:
-> 
-> > This patch series is really three different ones, but they unite around
-> > the need for (and the implementation) of more flexible control of memory
-> > allocation on UEFI systems.
-> >
-> > 1: Adding new interfaces
-> > - A function for detecting the start address of RAM
-> >   Since ARM platforms have no standardised memory map, implement a
-> >   function that picks the lowest-address region supporting the
-> >   write-back cache atribute from the UEFI memory map.
-> > - Implement and expose a new memory allocation function giving access to
-> >   the allocation type and memory type arguments to the AllocatePages
-> >   boot service.
-> >
-> > 2: ARM unificatios
-> > - The fdt helper library for arm64/efi is really an efi/fdt function.
-> >   So move it to neutral ground in loader/efi.
-> > - The arm64 efi linux loader was written for arm64 only, so clean it up a
-> >   bit with regards to 32/64-bit portability, and abstract out some
-> >   definitions and function prototypes.
-> > - Move the arm efi port to use the arm64 linux loader instead of the one
-> >   shared with the u-boot port. Clean up the u-boot loder by deleting the
-> >   efi-specific bits and other code only used by that.
-> >
-> > 3: Correctness improvements
-> > - There are some restrictions on the placement of initrd images in
-> >   relation to the runtime kernel images, for both arm and arm64 - but the
-> >   arm64 one did not use to be explicitly documented (and only triggerable
-> >   on systems with > 40GB of RAM), and the u-boot loader always placed the
-> >   images nearly adjacent. Use the new interfaces to place the initrd as
-> >   approrpiate for each architecture.
-> > - The allocation of memory for the grub heap is done of memory type
-> >   GRUB_EFI_LOADER_DATA. Since UEFI can return memory with non-executable
-> >   mappings for this request, and modules are loaded onto the heap, change
-> >   this allocation GRUB_EFI_LOADER_CODE instead.
-> >
-> > Leif Lindholm (7):
-> >   efi: add grub_efi_get_dram_base() function for arm*
-> >   efi: refactor grub_efi_allocate_pages
-> >   efi: move fdt helper library
-> >   arm64: make efi linux loader more generic
-> >   arm: reuse arm64 linux loader on efi systems
-> >   efi: restrict arm/arm64 linux loader initrd placement
-> >   efi: change heap allocation type to GRUB_EFI_LOADER_CODE
-> >
-> >  grub-core/Makefile.am                 |   1 -
-> >  grub-core/Makefile.core.def           |   6 +-
-> >  grub-core/kern/arm/efi/misc.c         | 202
-> > ----------------------------------
-> >  grub-core/kern/efi/mm.c               |  92 ++++++++++++----
-> >  grub-core/loader/arm/linux.c          |  48 +-------
-> >  grub-core/loader/arm64/linux.c        |  73 ++++++++----
-> >  grub-core/loader/arm64/xen_boot.c     |  15 +--
-> >  grub-core/loader/{arm64 => efi}/fdt.c |  11 +-
-> >  include/grub/arm/efi/loader.h         |  26 -----
-> >  include/grub/arm/efi/memory.h         |   3 +
-> >  include/grub/arm/linux.h              |  30 ++---
-> >  include/grub/arm64/efi/memory.h       |   3 +
-> >  include/grub/arm64/linux.h            |  13 +--
-> >  include/grub/efi/efi.h                |  10 ++
-> >  include/grub/{arm64 => efi}/fdtload.h |   3 -
-> >  include/grub/efi/pe32.h               |   2 +
-> >  16 files changed, 176 insertions(+), 362 deletions(-)
-> >  delete mode 100644 grub-core/kern/arm/efi/misc.c
-> >  rename grub-core/loader/{arm64 => efi}/fdt.c (93%)
-> >  delete mode 100644 include/grub/arm/efi/loader.h
-> >  rename include/grub/{arm64 => efi}/fdtload.h (89%)
-> >
-> > --
-> > 2.11.0
-> >
-> >
-> > _______________________________________________
-> > Grub-devel mailing list
-> > Grub-devel@gnu.org
-> > https://lists.gnu.org/mailman/listinfo/grub-devel
-> >
+--001a114e5abcf787190549a8d44a
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
+<div dir=3D"ltr">I checked coreboot where in the memory it is mapped and it=
+ seems to be on PCIE. Relevant code from coreboot. So I am hopeful that pat=
+ch will work.<div><div>---------</div><div><div>uintptr_t uart_platform_bas=
+e(int idx)</div><div>{</div><div><span class=3D"gmail-Apple-tab-span" style=
+=3D"white-space:pre">	</span>u8 =C2=A0 =C2=A0 =C2=A0*pcie;</div><div><span =
+class=3D"gmail-Apple-tab-span" style=3D"white-space:pre">	</span>u32 =C2=A0=
+ =C2=A0 =C2=A0tmp;</div><div><span class=3D"gmail-Apple-tab-span" style=3D"=
+white-space:pre">		</span></div><div><span class=3D"gmail-Apple-tab-span" s=
+tyle=3D"white-space:pre">	</span>idx =C2=A0=3D idx &amp; 3;</div><div><span=
+ class=3D"gmail-Apple-tab-span" style=3D"white-space:pre">	</span>pcie =3D =
+(u8 *)PCIE_MMIO(0, PCH_DEV_SLOT_UART, idx, 0);<span class=3D"gmail-Apple-ta=
+b-span" style=3D"white-space:pre">	</span></div><div><span class=3D"gmail-A=
+pple-tab-span" style=3D"white-space:pre">	</span>tmp =C2=A0=3D read32 (pcie=
+ + PCI_BASE_ADDRESS_0);</div><div><span class=3D"gmail-Apple-tab-span" styl=
+e=3D"white-space:pre">		</span></div><div><span class=3D"gmail-Apple-tab-sp=
+an" style=3D"white-space:pre">	</span>if (tmp =3D=3D 0xFFFFFFFF) {</div><di=
+v><span class=3D"gmail-Apple-tab-span" style=3D"white-space:pre">		</span>/=
+* the device might be hidden */</div><div><span class=3D"gmail-Apple-tab-sp=
+an" style=3D"white-space:pre">		</span>return LPSS_UART_BASE_ADDRESS;</div>=
+<div><span class=3D"gmail-Apple-tab-span" style=3D"white-space:pre">	</span=
+>} else {</div><div><span class=3D"gmail-Apple-tab-span" style=3D"white-spa=
+ce:pre">		</span>return (uintptr_t) (tmp &amp; 0xFFFFFFF0);</div><div><span=
+ class=3D"gmail-Apple-tab-span" style=3D"white-space:pre">	</span>}<span cl=
+ass=3D"gmail-Apple-tab-span" style=3D"white-space:pre">	</span></div><div>}=
+<span class=3D"gmail-Apple-tab-span" style=3D"white-space:pre">	</span>=C2=
+=A0</div></div><div>---------<br></div></div><div><br></div><div>=C2=A0I ap=
+plied the patches and run make clean followed by make but build failed as f=
+ollows<br></div><div>------------------------</div><div><div>cat syminfo.ls=
+t | sort | gawk -f ./genmoddep.awk &gt; moddep.lst || (rm -f moddep.lst; ex=
+it 1)</div><div>grub_ns8250_pci_mmio_init in serial is not defined</div><di=
+v>make[3]: *** [moddep.lst] Error 1</div></div><div>-----------------------=
+-</div><div><br></div></div><div class=3D"gmail_extra"><br><div class=3D"gm=
+ail_quote">On Wed, Mar 1, 2017 at 3:27 PM, Gailu Singh <span dir=3D"ltr">&l=
+t;<a href=3D"mailto:gailu96@gmail.com" target=3D"_blank">gailu96@gmail.com<=
+/a>&gt;</span> wrote:<br><blockquote class=3D"gmail_quote" style=3D"margin:=
+0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex"><div dir=3D"ltr">So=
+rry for typo. I meant 8250 instead of 8050 in last email</div><div class=3D=
+"HOEnZb"><div class=3D"h5"><div class=3D"gmail_extra"><br><div class=3D"gma=
+il_quote">On Wed, Mar 1, 2017 at 3:21 PM, Gailu Singh <span dir=3D"ltr">&lt=
+;<a href=3D"mailto:gailu96@gmail.com" target=3D"_blank">gailu96@gmail.com</=
+a>&gt;</span> wrote:<br><blockquote class=3D"gmail_quote" style=3D"margin:0=
+ 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex"><div dir=3D"ltr">My =
+board is Intel Oxbohill CRB (Apollo lake). On my board UART are not connect=
+ed to PCI.=C2=A0<div><br></div><div>I am using grub2 payload loaded by core=
+boot. UART works fine in coreboot by using memory mapped 8050 driver (<a hr=
+ef=3D"https://github.com/coreboot/coreboot/blob/master/src/drivers/uart/uar=
+t8250mem.c" target=3D"_blank">https://github.com/coreboot/c<wbr>oreboot/blo=
+b/master/src/driver<wbr>s/uart/uart8250mem.c</a>), however when grub2 is lo=
+aded it refuses to recognize UART.</div><div><br></div><div><br></div></div=
+><div class=3D"m_5901909148057133854HOEnZb"><div class=3D"m_590190914805713=
+3854h5"><div class=3D"gmail_extra"><br><div class=3D"gmail_quote">On Wed, M=
+ar 1, 2017 at 3:08 PM, Matthias Lange <span dir=3D"ltr">&lt;<a href=3D"mail=
+to:matthias.lange@kernkonzept.com" target=3D"_blank">matthias.lange@kernkon=
+zept.co<wbr>m</a>&gt;</span> wrote:<br><blockquote class=3D"gmail_quote" st=
+yle=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">Hi,<b=
+r>
+<span><br>
+On 03/01/2017 08:00 AM, Andrei Borzenkov wrote:<br>
+&gt; please test patches from Matthias Lange<br>
+&gt;<br>
+&gt; <a href=3D"https://lists.gnu.org/archive/html/grub-devel/2017-02/msg00=
+104.html" rel=3D"noreferrer" target=3D"_blank">https://lists.gnu.org/archiv=
+e/<wbr>html/grub-devel/2017-02/msg001<wbr>04.html</a><br>
+&gt;<br>
+&gt;<br>
+&gt; On Wed, Mar 1, 2017 at 9:15 AM, Gailu Singh &lt;<a href=3D"mailto:gail=
+u96@gmail.com" target=3D"_blank">gailu96@gmail.com</a>&gt; wrote:<br>
+&gt;&gt; Hi Experts,<br>
+&gt;&gt;<br>
+&gt;&gt; I am using GRUB2 on intel apollo lake board. This board does not h=
+ave IO<br>
+&gt;&gt; mapped uart instead it has 8250 memory mapped UART.<br>
+<br>
+</span>Could you share some details about the board?<br>
+<span><br>
+&gt;&gt; GRUB2 does not recognize memory mapped uart and gives error (&quot=
+;serial port<br>
+&gt;&gt; COM0 not found). There is a 8250 memory mapped driver available in=
+ coreboot.<br>
+&gt;&gt; Is it possible to port that driver to Grub2?<br>
+<br>
+</span>My patch set adds support for 8250 MMIO PCI cards. Is the UART on yo=
+ur<br>
+board connected via PCI?<br>
+<br>
+Best,<br>
+Matthias.<br>
+</blockquote></div><br></div>
+</div></div></blockquote></div><br></div>
+</div></div></blockquote></div><br></div>
 
+--001a114e5abcf787190549a8d44a--
 
