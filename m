@@ -1,54 +1,55 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1cjYT3-00047d-C2
-	for mharc-grub-devel@gnu.org; Thu, 02 Mar 2017 16:40:57 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:34173)
+	id 1cjd9H-0007l4-Oh
+	for mharc-grub-devel@gnu.org; Thu, 02 Mar 2017 21:40:51 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:37298)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <robert@leblancnet.us>) id 1cjYT1-00047H-9K
-	for grub-devel@gnu.org; Thu, 02 Mar 2017 16:40:56 -0500
+	(envelope-from <jordan.uggla@gmail.com>) id 1cjd9F-0007ky-DQ
+	for grub-devel@gnu.org; Thu, 02 Mar 2017 21:40:50 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <robert@leblancnet.us>) id 1cjYT0-0000jg-Ds
-	for grub-devel@gnu.org; Thu, 02 Mar 2017 16:40:55 -0500
-Received: from mail-oi0-x230.google.com ([2607:f8b0:4003:c06::230]:36589)
+	(envelope-from <jordan.uggla@gmail.com>) id 1cjd9E-0000tZ-0B
+	for grub-devel@gnu.org; Thu, 02 Mar 2017 21:40:49 -0500
+Received: from mail-it0-x235.google.com ([2607:f8b0:4001:c0b::235]:33994)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <robert@leblancnet.us>)
-	id 1cjYT0-0000hc-3r
-	for grub-devel@gnu.org; Thu, 02 Mar 2017 16:40:54 -0500
-Received: by mail-oi0-x230.google.com with SMTP id f192so46612718oic.3
-	for <grub-devel@gnu.org>; Thu, 02 Mar 2017 13:40:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=leblancnet-us.20150623.gappssmtp.com; s=20150623;
-	h=mime-version:from:date:message-id:subject:to;
-	bh=inGb+wv80qfsMc1zNbeEjyCpWFt914ZtTVow7g9a4TY=;
-	b=eA5RmLtTPaDY5hN0rX8XfOIu3DUup62c4vgwQPJdr8pRHqujseT6ngPPHVxQLlbAKk
-	6C3eXZoNwx/zDtHeI71wkH8zkdubsR4UEz6adHwzJroH9j5MMJKaoLwqcq3GktAmYtGv
-	HteVrD5g2soOSX5gbu8xjRi9AoJ9tET5le3bNnCl1ZAo8qe+qEb8ynBIX9zZN3omrWsF
-	6gnl+ALdfspQDv5Hk0x3ssqmxGd2d4mYl0U8MKRF+lZUoXeiW+BbrAntc45uTZB498XT
-	oPrJ7HBmOWiHvwSqCuC0FFygvTc0/ZsHNUeyFYQiGIn66bORbFLdwi9Zx4eGKRCL2oBr
-	InjA==
+	(Exim 4.71) (envelope-from <jordan.uggla@gmail.com>)
+	id 1cjd9D-0000sr-Lf
+	for grub-devel@gnu.org; Thu, 02 Mar 2017 21:40:47 -0500
+Received: by mail-it0-x235.google.com with SMTP id n131so5239209itg.1
+	for <grub-devel@gnu.org>; Thu, 02 Mar 2017 18:40:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
+	h=mime-version:in-reply-to:references:from:date:message-id:subject:to; 
+	bh=otLbagSnLrL4PsjF6xum45CNBWWVBAtlnb6DQQLflf0=;
+	b=nbeggw0JzI/5lSJWXF9V+M9b8v3yBb+YpCPL/YpkT39DJwcnhDkU5/P5E61Rc2vc2N
+	DJbO1fIdqKo1p3I60KMghetjVMXTKGCOuJrdFLWNszBsUb7sj5LHOJi6DOfHCLT9C/UO
+	RgVGFhmlk4LTqgUno/HORmV1An9OYNPo2eFCJkCJM8bbB1bKq/NihIl4tf7Rv/nwzk9a
+	Fq10w+exq+3e8Ih+webzbb2PlFsqLeKbkdX/1wD4Jjlz0sUp/pn6HqNiYApC7ykG5FCL
+	wYz6+8yewjY08PAMAGw0JDztQ4SnCUGv+LSg1TFluQzpo/f+pjhQ7RhnE9hmy7oZxn6Q
+	PiaA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20161025;
-	h=x-gm-message-state:mime-version:from:date:message-id:subject:to;
-	bh=inGb+wv80qfsMc1zNbeEjyCpWFt914ZtTVow7g9a4TY=;
-	b=RJTr7Is5enm/G/80CNRWp/SAc8IUd8IZ/NESTlMKXBnKNaMcG6+ZUBds3c3ia+kdrV
-	J/PJ9hbzuSbhh4nYUexSvovMPgp+1lqxjSTFcxg2kHUFb/dWt300V4/OqXOwu2BZ3NZY
-	1PDnAeDgtrVwpuEnG3jas5J8qZfSuAOT+cHMyjF6WccLVHorKkPl7PIXFQOKXNoYhIc8
-	yYB1oU7QCij22AaK7uvAX7F6IH91x2R81Nik5m1/yJKhWdmrQfBBZTTkQZiK3hE8rCJM
-	O29WdB20C5YKfes8Q75G+Giw/pnffnQn8P71FxIZInPEGG30RqDQp56y93dlU8LfB0Fx
-	BYYw==
-X-Gm-Message-State: AMke39kh3x0SCGjr7dooF6wXSVbe/kRs+kwyH6HolgBKe8rTB9etCiK6Q24oDmqRQFkUFqdm0dpj6VZz7zrZMg==
-X-Received: by 10.202.117.81 with SMTP id q78mr7266871oic.182.1488490851300;
-	Thu, 02 Mar 2017 13:40:51 -0800 (PST)
+	h=x-gm-message-state:mime-version:in-reply-to:references:from:date
+	:message-id:subject:to;
+	bh=otLbagSnLrL4PsjF6xum45CNBWWVBAtlnb6DQQLflf0=;
+	b=f4jMa0R6zmjdYFT1HtyT3+yhTnv9hxkrlrXzEHVh6WDDpRKyezoqaQuDDj5viONfQ9
+	zDK33QercuQfS+TPi9di/xOpOpee+GRNppdu8na5lu3F+392SIWI4MxlG7laibKUMMXB
+	3LCJ9EFaGOLl7VbOoakkY3eo+rtzN7YefS2pafClyXOnPKsUz9hAwdfL+pGvoHpX3JT0
+	NCbgHlJePJn8EVD7+sSfahaKsPaExCdhJWQ+iml9/CVduKAI216O1P9MexyxgR8d3G/e
+	NPdM8FvTZSOn3XP52AiI3Omjmni21X98Tj7uqlJA1KaubiQA3ASTU4KaQp9Gi+fGqBAt
+	DiJA==
+X-Gm-Message-State: AMke39lpo64Xz9TFvhyPclxlIycNaHS6Qgp4sc5k43CcWJAzFB6KoR+pedh2Deapx7dWTo0ahOrnbf243N8Ngg==
+X-Received: by 10.36.160.75 with SMTP id o72mr1428669ite.18.1488508845201;
+	Thu, 02 Mar 2017 18:40:45 -0800 (PST)
 MIME-Version: 1.0
-Received: by 10.182.129.16 with HTTP; Thu, 2 Mar 2017 13:40:50 -0800 (PST)
-X-Originating-IP: [2604:ba00:2:1:9522:7c06:2385:72ab]
-From: Robert LeBlanc <robert@leblancnet.us>
-Date: Thu, 2 Mar 2017 14:40:50 -0700
-Message-ID: <CAANLjFoVbytniNFJeiA-ujcVdh2+=BbFrZ_ZL7127YiR=Padkg@mail.gmail.com>
-Subject: Menu for booting BTRFS snapshots
+Received: by 10.79.158.22 with HTTP; Thu, 2 Mar 2017 18:40:04 -0800 (PST)
+In-Reply-To: <CAANLjFoVbytniNFJeiA-ujcVdh2+=BbFrZ_ZL7127YiR=Padkg@mail.gmail.com>
+References: <CAANLjFoVbytniNFJeiA-ujcVdh2+=BbFrZ_ZL7127YiR=Padkg@mail.gmail.com>
+From: Jordan Uggla <jordan.uggla@gmail.com>
+Date: Thu, 2 Mar 2017 18:40:04 -0800
+Message-ID: <CAHh2SOT14+cs7=UwNQSuo2Jk3XX3fCNgPLPtVRM9Ux2bjYX8wg@mail.gmail.com>
+Subject: Re: Menu for booting BTRFS snapshots
 To: The development of GNU GRUB <grub-devel@gnu.org>
 Content-Type: text/plain; charset=UTF-8
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2607:f8b0:4003:c06::230
+X-Received-From: 2607:f8b0:4001:c0b::235
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -60,32 +61,72 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 02 Mar 2017 21:40:56 -0000
+X-List-Received-Date: Fri, 03 Mar 2017 02:40:50 -0000
 
-I'm trying to add some menuentry items to move between btrfs
-snapshots. I've added the following in the non-snapshot
-/etc/grub.d/40_custom.
+Grub's view of things at boot is necessarily different from the view
+from your booted GNU/Linux environment, and indeed if you dual boot
+two GNU/Linux OSs they will each mount each other's volumes to
+different areas. Presumably /snaps/ is a mountpoint where you have
+configured that your btrfs be mounted, with the right mount options
+such that you can access your snapshots. Grub's grub.cfg is read
+before any OS's fstab, so from grub's point of view "/snaps/" is most
+likely just an empty directory. In addition, grub's view of a btrfs
+filesystem starts at the top level subvolume so the path to that
+"/snaps/" directory from grub is likely /@/snaps/ (though it depends
+on the naming scheme you and your distribution have used). You will
+most likely notice this when looking at other paths in your grub.cfg
+(from parts generated by grub-mkconfig). Thankfully grub has a handy
+utility for helping you find the path that grub will need to access a
+file at boot, given the path to a file on your booted system:
+grub-mkrelpath.
 
-menuentry 'RXE Snapshot' {
-       load_env -f /snaps/rxe-boot/grub2/grubenv
-       configfile /snaps/rxe-boot/grub2/grub.cfg
-}
+TLDR: If you run "grub-mkrelpath /snaps/rxe-boot/grub2/grub.cfg" you
+will get as output the path that grub will need to access your
+grub.cfg at boot.
 
-It loads the config for my RXE snapshot, but in doesn't select the
-default menuentry as specified in the snapshot's grubenv. This makes
-it so that it won't boot automatically into a snapshot kernel (I
-created a 09_header file to add a noop menuentry that tells me I'm
-using the RXE snapshot config and that is what is selected). It
-doesn't matter if load_env is before or after configfile. Other than
-this, it works as expected.
 
-I don't think I can use chainload because it is a 'directory' on the
-btrfs file system.
+Also, if you're just reading from that grubenv to get a list of
+subvolumes, you should know that grub can iterate over files and
+directories using for loops and globbing just like bash, and so
+(depending on your exact layout of snapshots) you can most likely
+dynamically generate a menu with one entry per snapshot. And by
+dynamically I don't mean "re-run grub-mkconfig to generate a new
+grub.cfg", I mean they can literally be detected at boot by grub using
+grub-script.
 
-Any ideas on how to accomplish what I want?
+-- 
+Jordan Uggla (Jordan_U on irc.freenode.net)
 
-Thank you,
-----------------
-Robert LeBlanc
-PGP Fingerprint 79A2 9CA4 6CC4 45DD A904  C70E E654 3BB2 FA62 B9F1
+On Thu, Mar 2, 2017 at 1:40 PM, Robert LeBlanc <robert@leblancnet.us> wrote:
+> I'm trying to add some menuentry items to move between btrfs
+> snapshots. I've added the following in the non-snapshot
+> /etc/grub.d/40_custom.
+>
+> menuentry 'RXE Snapshot' {
+>        load_env -f /snaps/rxe-boot/grub2/grubenv
+>        configfile /snaps/rxe-boot/grub2/grub.cfg
+> }
+>
+> It loads the config for my RXE snapshot, but in doesn't select the
+> default menuentry as specified in the snapshot's grubenv. This makes
+> it so that it won't boot automatically into a snapshot kernel (I
+> created a 09_header file to add a noop menuentry that tells me I'm
+> using the RXE snapshot config and that is what is selected). It
+> doesn't matter if load_env is before or after configfile. Other than
+> this, it works as expected.
+>
+> I don't think I can use chainload because it is a 'directory' on the
+> btrfs file system.
+>
+> Any ideas on how to accomplish what I want?
+>
+> Thank you,
+> ----------------
+> Robert LeBlanc
+> PGP Fingerprint 79A2 9CA4 6CC4 45DD A904  C70E E654 3BB2 FA62 B9F1
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
 
