@@ -1,59 +1,59 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1cjy5x-00017y-1w
-	for mharc-grub-devel@gnu.org; Fri, 03 Mar 2017 20:02:49 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:40535)
+	id 1cjy6u-0001Oh-9i
+	for mharc-grub-devel@gnu.org; Fri, 03 Mar 2017 20:03:48 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:40699)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <robert@leblancnet.us>) id 1cjy5t-00017r-LK
-	for grub-devel@gnu.org; Fri, 03 Mar 2017 20:02:47 -0500
+	(envelope-from <robert@leblancnet.us>) id 1cjy6q-0001Oa-0H
+	for grub-devel@gnu.org; Fri, 03 Mar 2017 20:03:44 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <robert@leblancnet.us>) id 1cjy5s-0003Qv-3H
-	for grub-devel@gnu.org; Fri, 03 Mar 2017 20:02:45 -0500
-Received: from mail-ot0-x230.google.com ([2607:f8b0:4003:c0f::230]:34240)
+	(envelope-from <robert@leblancnet.us>) id 1cjy6p-0003XA-5t
+	for grub-devel@gnu.org; Fri, 03 Mar 2017 20:03:44 -0500
+Received: from mail-ot0-x234.google.com ([2607:f8b0:4003:c0f::234]:33283)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
 	(Exim 4.71) (envelope-from <robert@leblancnet.us>)
-	id 1cjy5r-0003Qj-SW
-	for grub-devel@gnu.org; Fri, 03 Mar 2017 20:02:44 -0500
-Received: by mail-ot0-x230.google.com with SMTP id o24so19874617otb.1
-	for <grub-devel@gnu.org>; Fri, 03 Mar 2017 17:02:41 -0800 (PST)
+	id 1cjy6p-0003X4-1m
+	for grub-devel@gnu.org; Fri, 03 Mar 2017 20:03:43 -0500
+Received: by mail-ot0-x234.google.com with SMTP id 19so13894014oti.0
+	for <grub-devel@gnu.org>; Fri, 03 Mar 2017 17:03:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=leblancnet-us.20150623.gappssmtp.com; s=20150623;
 	h=mime-version:in-reply-to:references:from:date:message-id:subject:to; 
-	bh=NIei1o+/0jra7Qst1Bv+KynQan1hHdReGCFAs99nsmA=;
-	b=HzcB9X18UBCu+MhHXI3cH5w/71DPNk/MrU1w4pMkTVhl2tXg3RlVZbZ8XLRWjH7iMj
-	CbCJIiavF6nR43rHsiSTSVswL8Nqgyy31r/86TuouH+T5nqBEwNaN/lnIWg+OBPAa+XB
-	VARehCdc7K5s9qBax0ziAqH0ULTanGJezus/Shj9mVf8rUMPqgTSptPl0ApDw3Rf6SnO
-	2GvHcWKbktZZjAtulMZtnCWkSGCTvRUjSy+x/Tt0Mb53gjAop6WGfC8m28LmNOaaXIxa
-	a3mIl3HVWYJm0+o+JSvc43Hu0AIroOhpkeVsS4N2FGFXdoyERbMro4IaAUapId6PGlRI
-	QYLQ==
+	bh=zBSGFeu8LaeVWA79Ivw1rOOa+iuZMWG8bTk0AnSA/kg=;
+	b=pjZ44cdJY5kqm5zGglE2S49vk/ySCU6lBON12CRl2gNy6spK3buhsGmRyICiF7MSBl
+	zfDZe55QtkkyiFGCmfcOyDl7q3P5mGmq34Tf9hz5ZGjhfyLSUmfsG10nE2UES0WlC5jT
+	2EwN3iQs/kYGLtKgHQAs/PEjBGPOXa4w8LIo5AR3kSwqALTg2IMfev3uXHKNqmWdE5qn
+	hw/Sk+8OhEdWcY+uC6a7MJ9aBrXvNDT67w6F3QWBlrIvj27msMQtCkE/gHEpHta7aRAF
+	wq7Ukso1+eqbd/C7S/3apWRV3ZGZ98LLO3LLviaL/1UAJuLhN58k8VsyZUkr827heNaC
+	/0fQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20161025;
 	h=x-gm-message-state:mime-version:in-reply-to:references:from:date
 	:message-id:subject:to;
-	bh=NIei1o+/0jra7Qst1Bv+KynQan1hHdReGCFAs99nsmA=;
-	b=fUOp+E2sPa6cdensRx/OLkmy4Zryu2eSq4K802guRS3sSTnZPRN6c2wuT4S0JWBiJB
-	ql2UHUmFdRYIw6TpeOHJvuae00PDmScYCiF5/RdXCe5CiRblJYlzSSD+V3/0dN/K2G41
-	z69gDBDaA4pAR84zoeoMmnriAzwZJALLIEiFNRqVPVcF+DzjyiDmV1Q7kx631IZAnQo0
-	oEQFefkgy3pw/UBjEBrUnmhPMAmP7ptcwhi5vJv1MDzj2ekb3kTIvEhA+u0tmh6Bet6g
-	6OniD8EbdeClC29airSquFt7tGspimYCUXBmKCMyKvO00MBDeQMPBJ0a2ofBUUuKg0he
-	jGpg==
-X-Gm-Message-State: AMke39leXn9EIYriD6qhf1RULjlfaqQVT7IKGv5do58wZEgG4HNWpIq6RatLDBww8rP6NfHSP2pYqk4oRdv+0g==
-X-Received: by 10.157.7.23 with SMTP id 23mr2646836ote.231.1488589360806; Fri,
-	03 Mar 2017 17:02:40 -0800 (PST)
+	bh=zBSGFeu8LaeVWA79Ivw1rOOa+iuZMWG8bTk0AnSA/kg=;
+	b=Z26ZEFhN1rohRUB9uYVlEKOGE9CI7d5bsDQQFk8j1bVjfFs/S84e6SrYTM2ANQRUEV
+	OmkA5lAVmGQm5YZxRRJ+ZWZ3J5cPUJSXAq/nUmHI59moPQZTlEoPtlMHNJ2P/tnPkgOY
+	CMcnws8aoX3S62bjcwnN1/7B+DTQVDvY5ZH+N9wZmcN9Q9kUODOOp82ggBOk5BD1/aNJ
+	XVkdqP55BgRiHFK4DEy0wgGG306a01sCak+t+5aO4ynuo8pcFXcK+e6LjVaFl+kA71S+
+	gg8dOiRc62xUs9VPlX5Xtp5LKss6aXZPGQqYQ7tR2QilKBY5C1tsfDnZUVEY59OMR8Do
+	XMNw==
+X-Gm-Message-State: AMke39mu9pQMOSBCnHIyfLVQhpKe1lDBjKLJC/+NJr8PoSPhLJiqZ2WcLwHt0yW5aUsqV+iiJNHBEkossCeJRw==
+X-Received: by 10.157.14.166 with SMTP id 35mr2796421otj.136.1488589422202;
+	Fri, 03 Mar 2017 17:03:42 -0800 (PST)
 MIME-Version: 1.0
-Received: by 10.182.129.16 with HTTP; Fri, 3 Mar 2017 17:02:40 -0800 (PST)
+Received: by 10.182.129.16 with HTTP; Fri, 3 Mar 2017 17:03:41 -0800 (PST)
 X-Originating-IP: [2001:470:40ba:21:3ac4:8ae4:383f:9873]
-In-Reply-To: <CAHh2SOT14+cs7=UwNQSuo2Jk3XX3fCNgPLPtVRM9Ux2bjYX8wg@mail.gmail.com>
+In-Reply-To: <c3cb7210-aa80-86d1-7b02-cfe5bba020c8@gmail.com>
 References: <CAANLjFoVbytniNFJeiA-ujcVdh2+=BbFrZ_ZL7127YiR=Padkg@mail.gmail.com>
-	<CAHh2SOT14+cs7=UwNQSuo2Jk3XX3fCNgPLPtVRM9Ux2bjYX8wg@mail.gmail.com>
+	<c3cb7210-aa80-86d1-7b02-cfe5bba020c8@gmail.com>
 From: Robert LeBlanc <robert@leblancnet.us>
-Date: Fri, 3 Mar 2017 18:02:40 -0700
-Message-ID: <CAANLjFqCD0dN1MX08b7w2SvtMwLPC6dWBV2jXFbWFKrUforX2g@mail.gmail.com>
+Date: Fri, 3 Mar 2017 18:03:41 -0700
+Message-ID: <CAANLjFqFAJUj_KhcCuhXpuY+73YonTXtnYO2QV9E3c5VvJZXsA@mail.gmail.com>
 Subject: Re: Menu for booting BTRFS snapshots
 To: The development of GNU GRUB <grub-devel@gnu.org>
 Content-Type: text/plain; charset=UTF-8
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 2607:f8b0:4003:c0f::230
+X-Received-From: 2607:f8b0:4003:c0f::234
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -65,192 +65,15 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 04 Mar 2017 01:02:47 -0000
+X-List-Received-Date: Sat, 04 Mar 2017 01:03:44 -0000
 
-On Thu, Mar 2, 2017 at 7:40 PM, Jordan Uggla <jordan.uggla@gmail.com> wrote:
-> Grub's view of things at boot is necessarily different from the view
-> from your booted GNU/Linux environment, and indeed if you dual boot
-> two GNU/Linux OSs they will each mount each other's volumes to
-> different areas. Presumably /snaps/ is a mountpoint where you have
-> configured that your btrfs be mounted, with the right mount options
-> such that you can access your snapshots. Grub's grub.cfg is read
-> before any OS's fstab, so from grub's point of view "/snaps/" is most
-> likely just an empty directory. In addition, grub's view of a btrfs
-> filesystem starts at the top level subvolume so the path to that
-> "/snaps/" directory from grub is likely /@/snaps/ (though it depends
-> on the naming scheme you and your distribution have used). You will
-> most likely notice this when looking at other paths in your grub.cfg
-> (from parts generated by grub-mkconfig). Thankfully grub has a handy
-> utility for helping you find the path that grub will need to access a
-> file at boot, given the path to a file on your booted system:
-> grub-mkrelpath.
+On Thu, Mar 2, 2017 at 8:34 PM, Andrei Borzenkov <arvidjaar@gmail.com> wrote:
+>> It loads the config for my RXE snapshot, but in doesn't select the
+>> default menuentry as specified in the snapshot's grubenv. This makes
 >
-> TLDR: If you run "grub-mkrelpath /snaps/rxe-boot/grub2/grub.cfg" you
-> will get as output the path that grub will need to access your
-> grub.cfg at boot.
->
->
-> Also, if you're just reading from that grubenv to get a list of
-> subvolumes, you should know that grub can iterate over files and
-> directories using for loops and globbing just like bash, and so
-> (depending on your exact layout of snapshots) you can most likely
-> dynamically generate a menu with one entry per snapshot. And by
-> dynamically I don't mean "re-run grub-mkconfig to generate a new
-> grub.cfg", I mean they can literally be detected at boot by grub using
-> grub-script.
+> What is exact "default" value in loaded grubenv?
 
-I understand what you are saying, but it doesn't match what I have
-because I didn't provide enough information, so let me rectify that.
-Here is my layout:
-
-/
-|-- root (subvolume)
-|-- boot (subvolume)
-|-- home (subvolume)
-|-- snaps (directory)
-|   |-- rxe-root (rw snap of /root)
-|   |-- rxe-boot (rw snap of /boot)
-|   |-- fresh-root (rw snap of /snaps-ro/fresh-root)
-|   `-- fresh-boot (rw snap of /snaps-ro/fresh-boot)
-`-- snaps-ro (directory)
-    |-- fresh-root (ro snap of /root)
-    `-- fresh-boot (ro snap of /boot)
-
-/etc/fstab (root subvolume)
-UUID=4b5cbe3a-57b8-444e-8f51-15e43c125a5d /
-btrfs   subvol=root     0 0
-UUID=4b5cbe3a-57b8-444e-8f51-15e43c125a5d /boot
-btrfs   subvol=boot     0 0
-UUID=4b5cbe3a-57b8-444e-8f51-15e43c125a5d /home
-btrfs   subvol=home     0 0
-UUID=a4e1eac9-930b-4000-9c88-4c54da9017b8 swap                    swap
-   defaults        0 0
-# Mount the complete btrfs in /mnt for ease.
-UUID=4b5cbe3a-57b8-444e-8f51-15e43c125a5d /mnt/btrfs
-btrfs   defaults        0 0
-
-The fsab mounts the root subvolume at /, the boot subvolume at /boot,
-the home subvolume at /home and the entire btrfs filesystem at
-/mnt/btrfs. That way I can access all the snapshots easily and copy
-using reflinks between any subvolumes. In each of the rw snapshots, I
-modify the fstab to mount the appropriate subvolume for root and boot.
-
-/etc/fstab (rxe-root snapshot)
-UUID=4b5cbe3a-57b8-444e-8f51-15e43c125a5d /
-btrfs   subvol=snaps/rxe-root     0 0
-UUID=4b5cbe3a-57b8-444e-8f51-15e43c125a5d /boot
-btrfs   subvol=snaps/rxe-boot     0 0
-UUID=4b5cbe3a-57b8-444e-8f51-15e43c125a5d /home
-btrfs   subvol=home     0 0
-UUID=a4e1eac9-930b-4000-9c88-4c54da9017b8 swap                    swap
-   defaults        0 0
-# Mount the complete btrfs in /mnt for ease.
-UUID=4b5cbe3a-57b8-444e-8f51-15e43c125a5d /mnt/btrfs
-btrfs   defaults        0 0
-
-Then in the rxe-boot snap I edit the /grub2/grub.cfg for one of the
-menuentry items so that it loads the vmlinz and initramfs from the
-snapshot directory and change the root value in the kernel command
-line. I then reboot the box, load the config file from the rxe-boot
-snap, boot into the edited menuentry. Once in the snapshot, I run
-grub2-mkconfig to update all the menuentry items with the snapshot
-path (it is smart enough to detect that it is now using a snapshot).
-Here is an updated menuentry that I use to boot the snapshot.
-
-menuentry 'CentOS Linux (4.9.13) 7 (Core)' --class centos --class
-gnu-linux --class gnu --class os --unrestricted $menuentry_id_option
-'gnulinux-4.9.13-advanced-4b5cbe3a-57b8-444e-8f
-51-15e43c125a5d' {
-       load_video
-       insmod gzio
-       insmod part_msdos
-       insmod btrfs
-       set root='hd0,msdos2'
-       if [ x$feature_platform_search_hint = xy ]; then
-         search --no-floppy --fs-uuid --set=root
---hint-bios=hd0,msdos2 --hint-efi=hd0,msdos2
---hint-baremetal=ahci0,msdos2 --hint='hd0,msdos2'
-4b5cbe3a-57b8-444e-8f51-15e43c125a5d
-       else
-         search --no-floppy --fs-uuid --set=root
-4b5cbe3a-57b8-444e-8f51-15e43c125a5d
-       fi
-       linux16 /snaps/rxe-boot/vmlinuz-4.9.13
-root=UUID=4b5cbe3a-57b8-444e-8f51-15e43c125a5d ro
-rootflags=subvol=snaps/rxe-root crashkernel=auto video=1024x768
-panic=1 consoleblank=0
-       initrd16 /snaps/rxe-boot/initramfs-4.9.13.img
-}
-
-When I boot the machine, to get to the snapshot kernels, I drop into a
-GRUB command line shell and run
-
-configfile /snaps/rxe-boot/grub2/grub.cfg
-
-And it loads up the menu that is configured for the snapshot and I can
-then select the edited menuentry and it boots up fine. I'm now trying
-to automate this process to some degree.
-
-So in the boot subvolume, I created a menuentry as specified in my
-previous email named 'RXE Snapshot'.
-
-menuentry 'RXE Snapshot' {
-       load_env -f /snaps/rxe-boot/grub2/grubenv
-       configfile /snaps/rxe-boot/grub2/grub.cfg
-}
-
-Then in the root subvolume, I run `grub2-set-default 'RXE Snapshot'`.
-In the snapshot, the /boot/grub2/grubenv has a specific menuentry
-specified. When I reboot the machine, 'RXE Snapshot' is correctly
-selected as expected. Once the 5 second timeout happens, it loads the
-config from the snapshot, but the correct menuentry is not selected
-based on the grubenv from the snapshot.
-
-/boot/grub2/grubenv (boot subvolume):
-# cat /mnt/btrfs/boot/grub2/grubenv
-# GRUB Environment Block
-saved_entry=RXE Snapshot
-######################################################################################################################################################################################
-######################################################################################################################################################################################
-######################################################################################################################################################################################
-######################################################################################################################################################################################
-######################################################################################################################################################################################
-##############################################
-
-/boot/grub2/grubenv (boot rxe-snapshot):
-# cat /mnt/btrfs/snaps/rxe-boot/grub2/grubenv
-# GRUB Environment Block
-saved_entry=CentOS Linux (4.9.13) 7 (Core)
-######################################################################################################################################################################################
-######################################################################################################################################################################################
-######################################################################################################################################################################################
-######################################################################################################################################################################################
-######################################################################################################################################################################################
-##############################################
-
-What I'm trying to accomplish is that when I load the configfile from
-a snapshot, that it will also select the right kernel based on the
-grubenv in _that_ snapshot. That way when I need to work in a
-snapshot, I set the boot subvolme to load the snapshot config using
-it's grubenv (ie. RXE Snapshot) . Then when I'm in the snapshot, if I
-need to boot into a new kernel in the snapshot to test something, I
-run grub2-set-default in the snapshot and type reboot and it will
-automatically load up the new kernel from the snapshot.
-
-I hope to achieve:
-
-boot -> boot subvolume grub menu -> 'RXE Snapshot' automatically
-selected -> rxe-boot grub menu -> 'New kernel' automatically selected
--> new snapshot kernel booted.
-
-Without needing any intervention from me. That way I don't have to
-have an IPMI session open to the server to select the correct snapshot
-kernel. Right now everything through 'rxe-boot grub menu' is working.
-Now I just need to get the right kernel for the snapshot selected.
-Running `load_env -f /snaps/rxe-boot/grub2/grubenv` in the 'RXE
-Snapshot' menuentry is not enough.
-
-I hope that helps clarify things.
+Please see my reply to Jordan which should have those details.
 
 ----------------
 Robert LeBlanc
