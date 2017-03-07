@@ -1,52 +1,62 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1clCIp-0005rj-Gs
-	for mharc-grub-devel@gnu.org; Tue, 07 Mar 2017 05:25:11 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:59503)
+	id 1clHVD-0000gF-FM
+	for mharc-grub-devel@gnu.org; Tue, 07 Mar 2017 10:58:19 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:48893)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <fuping.yu@huawei.com>) id 1cl4LT-000701-Mx
-	for grub-devel@gnu.org; Mon, 06 Mar 2017 20:55:24 -0500
+	(envelope-from <leif.lindholm@linaro.org>) id 1clHVB-0000eg-O6
+	for grub-devel@gnu.org; Tue, 07 Mar 2017 10:58:18 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <fuping.yu@huawei.com>) id 1cl4LQ-0006D3-MH
-	for grub-devel@gnu.org; Mon, 06 Mar 2017 20:55:23 -0500
-Received: from szxga01-in.huawei.com ([58.251.152.64]:58579)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_ARCFOUR_SHA1:16) (Exim 4.71)
-	(envelope-from <fuping.yu@huawei.com>) id 1cl4LP-0006Bp-Qb
-	for grub-devel@gnu.org; Mon, 06 Mar 2017 20:55:20 -0500
-Received: from 172.24.1.36 (EHLO nkgeml411-hub.china.huawei.com)
-	([172.24.1.36])
-	by szxrg01-dlp.huawei.com (MOS 4.3.7-GA FastPath queued)
-	with ESMTP id DZT27872; Tue, 07 Mar 2017 09:55:12 +0800 (CST)
-Received: from NKGEML513-MBS.china.huawei.com ([169.254.2.43]) by
-	nkgeml411-hub.china.huawei.com ([10.98.56.70]) with mapi id
-	14.03.0235.001; Tue, 7 Mar 2017 09:55:01 +0800
-From: Yufuping <fuping.yu@huawei.com>
-To: "grub-devel@gnu.org" <grub-devel@gnu.org>
-CC: yanjianlong <yanjianlong@huawei.com>
-Subject: Grub2: add UEFI support for accessing memory address above 4GB.
-Thread-Topic: Grub2: add UEFI support for accessing memory address above 4GB.
-Thread-Index: AdKW5bbZnMNhaZtgT+GHWIkkmA3jAwAAA98g
-Date: Tue, 7 Mar 2017 01:55:01 +0000
-Message-ID: <0F096E795C1FFC47A7AE6BB0F7A9C1764BDD05B1@nkgeml513-mbs.china.huawei.com>
+	(envelope-from <leif.lindholm@linaro.org>) id 1clHVA-00087y-Un
+	for grub-devel@gnu.org; Tue, 07 Mar 2017 10:58:17 -0500
+Received: from mail-wr0-x22f.google.com ([2a00:1450:400c:c0c::22f]:36215)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+	(Exim 4.71) (envelope-from <leif.lindholm@linaro.org>)
+	id 1clHVA-00087S-Od
+	for grub-devel@gnu.org; Tue, 07 Mar 2017 10:58:16 -0500
+Received: by mail-wr0-x22f.google.com with SMTP id u108so4478539wrb.3
+	for <grub-devel@gnu.org>; Tue, 07 Mar 2017 07:58:15 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linaro.org; s=google;
+	h=date:from:to:cc:subject:message-id:references:mime-version
+	:content-disposition:in-reply-to:user-agent;
+	bh=F4nVIcI1NASr0Th0QeZsvkRXLDzkaD1TIOIgN60JLP0=;
+	b=g/TPZGWmfT+9YbXQ4+pPyV5obqynW68gTM4y3Ebp7zW/t5B/r9X991NQhE7Lx3xrMK
+	Yt2TUrR0p9H2g2NyG1ML//nV4a3ndxb8iuxgnjuz0VmqVmd4KUtrZLO46mWwNTB37bpy
+	1AzFsD8UWNw1jAOGJYjos3OkLWERnpFzH14uw=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20161025;
+	h=x-gm-message-state:date:from:to:cc:subject:message-id:references
+	:mime-version:content-disposition:in-reply-to:user-agent;
+	bh=F4nVIcI1NASr0Th0QeZsvkRXLDzkaD1TIOIgN60JLP0=;
+	b=BzOQcxu2f/LCga7P6Ohxo6pgml9v7eIlo7nnrQhLL3VpwY8Lyb26k6Y8wlcnsdISiV
+	CNHxJptBAoj/Z55NW7gOvKBaP31V5vxplWOGTPs6uZ5DDvfwe1ulkMpYxlzIww95/lYR
+	SpJW2nR+I3caTZPDSPPvmcMxL3ynlwj6FH4S/XxDVvktj0e3QFVlD7sRPudKO0kEzr0I
+	VUlibN15aO6BAM7QAe9RbAm270ASXxrdR4mQS70PJG0twsuKOCeWe+98btQvhh9GoEs2
+	JSpJkbWGD5qexXvT05JdOeE85yymn6wc/pPo/i1iDdFEE4TByn+XBCwELC1qOjOAjZ0W
+	hcoQ==
+X-Gm-Message-State: AMke39n1bXeWno0Vrv16lK5zNb16r6c51x570nvT5VO6+XoRKCZTJgC47BcTf0368MTHkmBH
+X-Received: by 10.223.170.70 with SMTP id q6mr1022476wrd.162.1488902294116;
+	Tue, 07 Mar 2017 07:58:14 -0800 (PST)
+Received: from bivouac.eciton.net (bivouac.eciton.net.
+	[2a00:1098:0:86:1000:23:0:2]) by smtp.gmail.com with ESMTPSA id
+	m186sm13186510wmd.21.2017.03.07.07.58.13
+	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Tue, 07 Mar 2017 07:58:13 -0800 (PST)
+Date: Tue, 7 Mar 2017 15:58:11 +0000
+From: Leif Lindholm <leif.lindholm@linaro.org>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Cc: yanjianlong <yanjianlong@huawei.com>
+Subject: Re: Grub2: add UEFI support for accessing memory address above 4GB.
+Message-ID: <20170307155811.GM16034@bivouac.eciton.net>
 References: <E2038AA59DBA7C47A3E5F307432A734C3180A89E@DGGEMA505-MBS.china.huawei.com>
-In-Reply-To: <E2038AA59DBA7C47A3E5F307432A734C3180A89E@DGGEMA505-MBS.china.huawei.com>
-Accept-Language: zh-CN, en-US
-Content-Language: zh-CN
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-x-originating-ip: [10.78.71.123]
-Content-Type: multipart/alternative;
-	boundary="_000_0F096E795C1FFC47A7AE6BB0F7A9C1764BDD05B1nkgeml513mbschi_"
+	<0F096E795C1FFC47A7AE6BB0F7A9C1764BDD05B1@nkgeml513-mbs.china.huawei.com>
 MIME-Version: 1.0
-X-CFilter-Loop: Reflected
-X-Mirapoint-Virus-RAPID-Raw: score=unknown(0),
-	refid=str=0001.0A090201.58BE1300.0070, ss=1, re=0.000, recu=0.000,
-	reip=0.000, cl=1, cld=1, fgs=0, ip=169.254.2.43,
-	so=2013-06-18 04:22:30, dmn=2013-03-21 17:37:32
-X-Mirapoint-Loop-Id: 23d432f842d357a2a7917c43bd83e0e1
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
-	[fuzzy]
-X-Received-From: 58.251.152.64
-X-Mailman-Approved-At: Tue, 07 Mar 2017 05:25:11 -0500
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <0F096E795C1FFC47A7AE6BB0F7A9C1764BDD05B1@nkgeml513-mbs.china.huawei.com>
+User-Agent: Mutt/1.5.23 (2014-03-12)
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 2a00:1450:400c:c0c::22f
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -58,120 +68,36 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 07 Mar 2017 01:55:24 -0000
+X-List-Received-Date: Tue, 07 Mar 2017 15:58:18 -0000
 
---_000_0F096E795C1FFC47A7AE6BB0F7A9C1764BDD05B1nkgeml513mbschi_
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+On Tue, Mar 07, 2017 at 01:55:01AM +0000, Yufuping wrote:
+> Who can add the new feature for grub2:
+> Add UEFI support for accessing memory address above 4GB.
 
+Presumably you mean for x86_64?
+Since GRUB supports all 5 architectures currently supported by the
+UEFI specification, 3 of which are 64-bit, it is useful to be a bit
+more precise.
 
-Hi all,
+> When using grub2 as PXE downloading engine, grub2 can get initrd
+> file from network and put it to memory above 4GB.
 
-Who can add the new feature for grub2:
-Add UEFI support for accessing memory address above 4GB.
-When using grub2 as PXE downloading engine, grub2 can get initrd file from =
-network and put it to memory above 4GB.
-The feature should support UEFI BIOS boot mode.
-Thanks!
+I can think of nothing particularly related to PXE here.
+The x86_64 port currently sets GRUB_EFI_MAX_USABLE_ADDRESS to
+0xffffffff or 0x7fffffff, depending on toolchain configuration.
 
-Best Regard,
-Yanjianlong
+ARM64 sets it to 0xffffffffffffULL, and that works fine.
 
---_000_0F096E795C1FFC47A7AE6BB0F7A9C1764BDD05B1nkgeml513mbschi_
-Content-Type: text/html; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+I seem to recall that the x86_64 port was being restricted due to
+known bad firmware encountered in the past. It could be that it would
+be worth adding an option to configure for enabling access to higher
+addresses, alternatively for retaining compatibility with the broken
+systems.
 
-<html xmlns:v=3D"urn:schemas-microsoft-com:vml" xmlns:o=3D"urn:schemas-micr=
-osoft-com:office:office" xmlns:w=3D"urn:schemas-microsoft-com:office:word" =
-xmlns:m=3D"http://schemas.microsoft.com/office/2004/12/omml" xmlns=3D"http:=
-//www.w3.org/TR/REC-html40">
-<head>
-<meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Dus-ascii"=
->
-<meta name=3D"Generator" content=3D"Microsoft Word 12 (filtered medium)">
-<style><!--
-/* Font Definitions */
-@font-face
-	{font-family:SimSun;
-	panose-1:2 1 6 0 3 1 1 1 1 1;}
-@font-face
-	{font-family:"Cambria Math";
-	panose-1:2 4 5 3 5 4 6 3 2 4;}
-@font-face
-	{font-family:Calibri;
-	panose-1:2 15 5 2 2 2 4 3 2 4;}
-@font-face
-	{font-family:SimSun;
-	panose-1:2 1 6 0 3 1 1 1 1 1;}
-/* Style Definitions */
-p.MsoNormal, li.MsoNormal, div.MsoNormal
-	{margin:0cm;
-	margin-bottom:.0001pt;
-	text-align:justify;
-	font-size:10.5pt;
-	font-family:"Calibri","sans-serif";}
-a:link, span.MsoHyperlink
-	{mso-style-priority:99;
-	color:blue;
-	text-decoration:underline;}
-a:visited, span.MsoHyperlinkFollowed
-	{mso-style-priority:99;
-	color:purple;
-	text-decoration:underline;}
-span.EmailStyle17
-	{mso-style-type:personal;
-	font-family:"Calibri","sans-serif";
-	color:windowtext;}
-span.EmailStyle18
-	{mso-style-type:personal-reply;
-	font-family:"Calibri","sans-serif";
-	color:#1F497D;}
-.MsoChpDefault
-	{mso-style-type:export-only;
-	font-size:10.0pt;}
-@page WordSection1
-	{size:612.0pt 792.0pt;
-	margin:72.0pt 90.0pt 72.0pt 90.0pt;}
-div.WordSection1
-	{page:WordSection1;}
---></style><!--[if gte mso 9]><xml>
-<o:shapedefaults v:ext=3D"edit" spidmax=3D"1026" />
-</xml><![endif]--><!--[if gte mso 9]><xml>
-<o:shapelayout v:ext=3D"edit">
-<o:idmap v:ext=3D"edit" data=3D"1" />
-</o:shapelayout></xml><![endif]-->
-</head>
-<body lang=3D"ZH-CN" link=3D"blue" vlink=3D"purple" style=3D"text-justify-t=
-rim:punctuation">
-<div class=3D"WordSection1">
-<p class=3D"MsoNormal"><span lang=3D"EN-US"><o:p>&nbsp;</o:p></span></p>
-<p class=3D"MsoNormal"><span lang=3D"EN-US">Hi all,<o:p></o:p></span></p>
-<p class=3D"MsoNormal"><span lang=3D"EN-US"><o:p>&nbsp;</o:p></span></p>
-<p class=3D"MsoNormal" style=3D"text-indent:21.0pt"><span lang=3D"EN-US">Wh=
-o can add the new feature for grub2:<o:p></o:p></span></p>
-<p class=3D"MsoNormal" style=3D"text-indent:21.0pt"><span lang=3D"EN-US">Ad=
-d UEFI support for accessing memory address above 4GB.<o:p></o:p></span></p=
->
-<p class=3D"MsoNormal" style=3D"text-indent:21.0pt"><span lang=3D"EN-US">Wh=
-en using grub2 as PXE downloading engine, grub2 can get initrd file from ne=
-twork and put it to memory above 4GB.<o:p></o:p></span></p>
-<p class=3D"MsoNormal" style=3D"text-indent:21.0pt"><span lang=3D"EN-US">Th=
-e feature should support UEFI BIOS boot mode.<o:p></o:p></span></p>
-<p class=3D"MsoNormal" style=3D"text-indent:21.0pt"><span lang=3D"EN-US">Th=
-anks!<span style=3D"color:#1F497D">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbs=
-p;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&=
-nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbs=
-p;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-</span><o:p></o:p></span></p>
-<p class=3D"MsoNormal"><span lang=3D"EN-US"><o:p>&nbsp;</o:p></span></p>
-<p class=3D"MsoNormal"><span lang=3D"EN-US">Best Regard,<o:p></o:p></span><=
-/p>
-<p class=3D"MsoNormal"><span lang=3D"EN-US">Yanjianlong<o:p></o:p></span></=
-p>
-</div>
-</body>
-</html>
+> The feature should support UEFI BIOS boot mode.
 
---_000_0F096E795C1FFC47A7AE6BB0F7A9C1764BDD05B1nkgeml513mbschi_--
+I do not understand this statement.
 
+/
+    Leif
 
