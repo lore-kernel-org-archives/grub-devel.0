@@ -1,55 +1,39 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1cnGvA-0001J6-TI
-	for mharc-grub-devel@gnu.org; Sun, 12 Mar 2017 23:45:20 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:59368)
+	id 1cnckS-00008r-25
+	for mharc-grub-devel@gnu.org; Mon, 13 Mar 2017 23:03:44 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:59365)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1cnGv8-0001Ix-PJ
-	for grub-devel@gnu.org; Sun, 12 Mar 2017 23:45:19 -0400
+	(envelope-from <mchang@suse.com>) id 1cnckP-00007k-TD
+	for grub-devel@gnu.org; Mon, 13 Mar 2017 23:03:43 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1cnGv5-0006En-JN
-	for grub-devel@gnu.org; Sun, 12 Mar 2017 23:45:18 -0400
-Received: from mail-lf0-x242.google.com ([2a00:1450:4010:c07::242]:33513)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <arvidjaar@gmail.com>) id 1cnGv5-0006EY-Aj
-	for grub-devel@gnu.org; Sun, 12 Mar 2017 23:45:15 -0400
-Received: by mail-lf0-x242.google.com with SMTP id r36so10886692lfi.0
-	for <grub-devel@gnu.org>; Sun, 12 Mar 2017 20:45:13 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
-	h=from:to:cc:subject:date:message-id;
-	bh=fnajHBvXA4m2NXXu7u+P3UhhXX82DS8M2+EActfOeaY=;
-	b=EMwo7qfdUfBmKxPTLgsxQqV0gq8OLm5dpYz9jUR7EPc+fDic8735dgBRGEu+KOhJ7V
-	SzyyWoS5jJKRgzyFxYFeEjesiUlTYjEMfS4/EZLmagjOCGZ5uq9WwelXqu2hWRS90YgZ
-	iHnhnBer0H+XbZEL7EW1jb/Sg6J0uF4T98cwTKVVIUA6ajuCy5SfbPoSERsiobangI6H
-	OCZauObtg2kJndbTaSf7pDk2itb37NhsW5AjSU+UQl9cJkJ4Jp5E652fkoeVdpmVXXWW
-	Sc/0T5PMrvft8f0hgHTHrsZCirbiVegIAt7+bZAqPfusm0jQhL32RAXgltwQqOThRqyX
-	ECfA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20161025;
-	h=x-gm-message-state:from:to:cc:subject:date:message-id;
-	bh=fnajHBvXA4m2NXXu7u+P3UhhXX82DS8M2+EActfOeaY=;
-	b=aK3fCPGXB7raZKxRCOfM+fHGtjVrLKrsJUp40BoFXjKlOrNsQ5r4jxk8X8XWnKN/sG
-	BBoFJAhbFRp7lOY5987be+3qwlzHPX6gkexhbI6zfVQCLmF5f+r97BPLFYbaPty5XSQv
-	DJYgivpuz4XmmLkxJTCT+7DClnMWd+rJm9q7tiAun6WXYkacwQFv4807N0+5LP5WPatq
-	OrInshCulm9a7FeBpE+4gDxRy49wEilXyrX6gGa/offXPtzA+dkPMT4Ra97t9LkSWzkZ
-	PIisYQWkP7EcFukFtwCJ9gUDJbs/M2vpJWn06ErHrSFjTcinbtN+az2rpP5ihHWCpQ6J
-	awbQ==
-X-Gm-Message-State: AMke39m1oRjTCyfL6riwgcgDEv9W9edrwe6KuP1OmSUMO5T93JxchYUGB8sImVUkGxuGVw==
-X-Received: by 10.46.9.4 with SMTP id 4mr9502925ljj.23.1489376712306;
-	Sun, 12 Mar 2017 20:45:12 -0700 (PDT)
-Received: from localhost.localdomain (ppp109-252-90-38.pppoe.spdop.ru.
-	[109.252.90.38]) by smtp.gmail.com with ESMTPSA id
-	x190sm3353064lfa.13.2017.03.12.20.45.11
-	(version=TLS1_2 cipher=ECDHE-RSA-AES128-SHA bits=128/128);
-	Sun, 12 Mar 2017 20:45:11 -0700 (PDT)
-From: Andrei Borzenkov <arvidjaar@gmail.com>
-To: grub-devel@gnu.org
+	(envelope-from <mchang@suse.com>) id 1cnckM-0003Jd-KL
+	for grub-devel@gnu.org; Mon, 13 Mar 2017 23:03:41 -0400
+Received: from smtp.nue.novell.com ([195.135.221.5]:43904)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <mchang@suse.com>) id 1cnckM-0003H1-BS
+	for grub-devel@gnu.org; Mon, 13 Mar 2017 23:03:38 -0400
+Received: from emea4-mta.ukb.novell.com ([10.120.13.87])
+	by smtp.nue.novell.com with ESMTP (TLS encrypted);
+	Tue, 14 Mar 2017 04:03:35 +0100
+Received: from linux-9gqx.suse.de (nwb-a10-snat.microfocus.com [10.120.13.202])
+	by emea4-mta.ukb.novell.com with ESMTP (TLS encrypted);
+	Tue, 14 Mar 2017 03:03:13 +0000
+Date: Tue, 14 Mar 2017 11:03:07 +0800
+From: Michael Chang <mchang@suse.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
 Cc: jamin.collins@gmail.com
-Subject: [PATCH] disk/efi: skip iPXE dummy block devices
-Date: Mon, 13 Mar 2017 06:45:02 +0300
-Message-Id: <1489376702-5580-1-git-send-email-arvidjaar@gmail.com>
-X-Mailer: git-send-email 2.7.4
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2a00:1450:4010:c07::242
+Subject: Re: [PATCH] disk/efi: skip iPXE dummy block devices
+Message-ID: <20170314030307.GA27844@linux-9gqx.suse.de>
+Mail-Followup-To: The development of GNU GRUB <grub-devel@gnu.org>,
+	jamin.collins@gmail.com
+References: <1489376702-5580-1-git-send-email-arvidjaar@gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <1489376702-5580-1-git-send-email-arvidjaar@gmail.com>
+User-Agent: Mutt/1.5.24 (2015-08-30)
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [fuzzy]
+X-Received-From: 195.135.221.5
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -61,51 +45,64 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 13 Mar 2017 03:45:19 -0000
+X-List-Received-Date: Tue, 14 Mar 2017 03:03:43 -0000
 
-iPXE adds Simple File System Protocol to loaded image handle, as side
-effect it also adds Block IO protocol (according to comments, to work
-around some bugs in EDK2). GRUB assumes that every device with Block IO
-is disk and skips network initialization entirely. But iPXE Block IO
-implementation is just a stub which always fails for every operation
-so cannot be used. Attempt to detect and skip such devices.
+On Mon, Mar 13, 2017 at 06:45:02AM +0300, Andrei Borzenkov wrote:
+> iPXE adds Simple File System Protocol to loaded image handle, as side
+> effect it also adds Block IO protocol (according to comments, to work
+> around some bugs in EDK2). GRUB assumes that every device with Block IO
+> is disk and skips network initialization entirely. But iPXE Block IO
+> implementation is just a stub which always fails for every operation
+> so cannot be used. Attempt to detect and skip such devices.
+> 
+> We are using media ID which iPXE sets to "iPXE" and block IO size in
+> hope that no real device would announce 1B block ...
+> 
+> Closes: 50518
+> 
+> @Vladimir, @Daniel - this is probably 2.02 material. We cannot use
+> any device that advertises block size less than 512B anyway, so it
+> should not cause regression for disk boot.
+> 
+> It is my fault, I have seen it earlier but was busy with another problem
+> so just worked around it to continue testing.
+> 
+> ---
+>  grub-core/disk/efi/efidisk.c | 9 +++++++++
+>  1 file changed, 9 insertions(+)
+> 
+> diff --git a/grub-core/disk/efi/efidisk.c b/grub-core/disk/efi/efidisk.c
+> index 3b79f7b..47a4e99 100644
+> --- a/grub-core/disk/efi/efidisk.c
+> +++ b/grub-core/disk/efi/efidisk.c
+> @@ -80,6 +80,15 @@ make_devices (void)
+>  	/* This should not happen... Why?  */
+>  	continue;
+>  
+> +      /* iPXE adds stub Block IO protocol to loaded image device handle. It is
+> +         completely non-functional and simply returns an error for every method.
+> +	 So attempt to detect and skip it. Magic number is literal "iPXE" and
+> +	 check block size as well */
+> +      /* FIXME: shoud we close it? We do not do it elsewhere */
+> +      if (bio->media && bio->media->media_id == 0x69505845U &&
 
-We are using media ID which iPXE sets to "iPXE" and block IO size in
-hope that no real device would announce 1B block ...
+It seems that BE to LE conversion is required here as it tests for 'EXPi' on LE
+systems. 
 
-Closes: 50518
+Thanks,
+Michael
 
-@Vladimir, @Daniel - this is probably 2.02 material. We cannot use
-any device that advertises block size less than 512B anyway, so it
-should not cause regression for disk boot.
-
-It is my fault, I have seen it earlier but was busy with another problem
-so just worked around it to continue testing.
-
----
- grub-core/disk/efi/efidisk.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
-
-diff --git a/grub-core/disk/efi/efidisk.c b/grub-core/disk/efi/efidisk.c
-index 3b79f7b..47a4e99 100644
---- a/grub-core/disk/efi/efidisk.c
-+++ b/grub-core/disk/efi/efidisk.c
-@@ -80,6 +80,15 @@ make_devices (void)
- 	/* This should not happen... Why?  */
- 	continue;
- 
-+      /* iPXE adds stub Block IO protocol to loaded image device handle. It is
-+         completely non-functional and simply returns an error for every method.
-+	 So attempt to detect and skip it. Magic number is literal "iPXE" and
-+	 check block size as well */
-+      /* FIXME: shoud we close it? We do not do it elsewhere */
-+      if (bio->media && bio->media->media_id == 0x69505845U &&
-+	  bio->media->block_size == 1)
-+	  continue;
-+
-       d = grub_malloc (sizeof (*d));
-       if (! d)
- 	{
--- 
-tg: (bcf3c55..) bug/50518 (depends on: master)
+> +	  bio->media->block_size == 1)
+> +	  continue;
+> +
+>        d = grub_malloc (sizeof (*d));
+>        if (! d)
+>  	{
+> -- 
+> tg: (bcf3c55..) bug/50518 (depends on: master)
+> 
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
 
