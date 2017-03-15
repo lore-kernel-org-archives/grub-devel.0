@@ -1,42 +1,51 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1cneXH-0005Gn-AN
-	for mharc-grub-devel@gnu.org; Tue, 14 Mar 2017 00:58:15 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:54232)
+	id 1co7Vb-0001T0-8c
+	for mharc-grub-devel@gnu.org; Wed, 15 Mar 2017 07:54:27 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:38491)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <mchang@suse.com>) id 1cneXE-0005Gh-Vy
-	for grub-devel@gnu.org; Tue, 14 Mar 2017 00:58:14 -0400
+	(envelope-from <daniel.kiper@oracle.com>) id 1co7VY-0001RA-WB
+	for grub-devel@gnu.org; Wed, 15 Mar 2017 07:54:25 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <mchang@suse.com>) id 1cneXB-0005Xf-UP
-	for grub-devel@gnu.org; Tue, 14 Mar 2017 00:58:13 -0400
-Received: from smtp.nue.novell.com ([195.135.221.5]:37572)
+	(envelope-from <daniel.kiper@oracle.com>) id 1co7VU-0006AE-Qx
+	for grub-devel@gnu.org; Wed, 15 Mar 2017 07:54:25 -0400
+Received: from aserp1040.oracle.com ([141.146.126.69]:30130)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <mchang@suse.com>) id 1cneXB-0005XN-LL
-	for grub-devel@gnu.org; Tue, 14 Mar 2017 00:58:09 -0400
-Received: from emea4-mta.ukb.novell.com ([10.120.13.87])
-	by smtp.nue.novell.com with ESMTP (TLS encrypted);
-	Tue, 14 Mar 2017 05:58:07 +0100
-Received: from linux-9gqx.suse.de (nwb-a10-snat.microfocus.com [10.120.13.201])
-	by emea4-mta.ukb.novell.com with ESMTP (TLS encrypted);
-	Tue, 14 Mar 2017 04:57:57 +0000
-Date: Tue, 14 Mar 2017 12:57:50 +0800
-From: Michael Chang <mchang@suse.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Cc: jamin.collins@gmail.com
-Subject: Re: [PATCH] disk/efi: skip iPXE dummy block devices
-Message-ID: <20170314045750.GC27844@linux-9gqx.suse.de>
-Mail-Followup-To: The development of GNU GRUB <grub-devel@gnu.org>,
-	jamin.collins@gmail.com
-References: <1489376702-5580-1-git-send-email-arvidjaar@gmail.com>
-	<20170314030307.GA27844@linux-9gqx.suse.de>
-	<257751b4-373c-a151-8685-b33b3eb2215a@gmail.com>
+	(Exim 4.71) (envelope-from <daniel.kiper@oracle.com>)
+	id 1co7VU-00068F-Im
+	for grub-devel@gnu.org; Wed, 15 Mar 2017 07:54:20 -0400
+Received: from aserv0021.oracle.com (aserv0021.oracle.com [141.146.126.233])
+	by aserp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
+	ESMTP id v2FBsFOI000501
+	(version=TLSv1 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK);
+	Wed, 15 Mar 2017 11:54:16 GMT
+Received: from userv0122.oracle.com (userv0122.oracle.com [156.151.31.75])
+	by aserv0021.oracle.com (8.13.8/8.14.4) with ESMTP id v2FBsFYP031397
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=OK);
+	Wed, 15 Mar 2017 11:54:15 GMT
+Received: from abhmp0001.oracle.com (abhmp0001.oracle.com [141.146.116.7])
+	by userv0122.oracle.com (8.14.4/8.14.4) with ESMTP id v2FBsEgd032266;
+	Wed, 15 Mar 2017 11:54:14 GMT
+Received: from olila.local.net-space.pl (/10.175.161.19)
+	by default (Oracle Beehive Gateway v4.0)
+	with ESMTP ; Wed, 15 Mar 2017 04:54:14 -0700
+Date: Wed, 15 Mar 2017 12:54:10 +0100
+From: Daniel Kiper <daniel.kiper@oracle.com>
+To: Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>
+Cc: grub-devel@gnu.org, arvidjaar@gmail.com, phcoder@gmail.com,
+	safayet.ahmed@ge.com
+Subject: Re: [PATCH] multiboot2: Fix alignment of header tags
+Message-ID: <20170315115410.GP6346@olila.local.net-space.pl>
+References: <1489162438-6456-1-git-send-email-daniel.kiper@oracle.com>
+	<20170310162511.GA16876@char.us.oracle.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <257751b4-373c-a151-8685-b33b3eb2215a@gmail.com>
-User-Agent: Mutt/1.5.24 (2015-08-30)
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [fuzzy]
-X-Received-From: 195.135.221.5
+In-Reply-To: <20170310162511.GA16876@char.us.oracle.com>
+User-Agent: Mutt/1.5.21 (2010-09-15)
+X-Source-IP: aserv0021.oracle.com [141.146.126.233]
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
+	[fuzzy]
+X-Received-From: 141.146.126.69
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -48,99 +57,18 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 14 Mar 2017 04:58:14 -0000
+X-List-Received-Date: Wed, 15 Mar 2017 11:54:26 -0000
 
-On Tue, Mar 14, 2017 at 06:19:04AM +0300, Andrei Borzenkov wrote:
-> 14.03.2017 06:03, Michael Chang пишет:
-> > On Mon, Mar 13, 2017 at 06:45:02AM +0300, Andrei Borzenkov wrote:
-> >> iPXE adds Simple File System Protocol to loaded image handle, as side
-> >> effect it also adds Block IO protocol (according to comments, to work
-> >> around some bugs in EDK2). GRUB assumes that every device with Block IO
-> >> is disk and skips network initialization entirely. But iPXE Block IO
-> >> implementation is just a stub which always fails for every operation
-> >> so cannot be used. Attempt to detect and skip such devices.
-> >>
-> >> We are using media ID which iPXE sets to "iPXE" and block IO size in
-> >> hope that no real device would announce 1B block ...
-> >>
-> >> Closes: 50518
-> >>
-> >> @Vladimir, @Daniel - this is probably 2.02 material. We cannot use
-> >> any device that advertises block size less than 512B anyway, so it
-> >> should not cause regression for disk boot.
-> >>
-> >> It is my fault, I have seen it earlier but was busy with another problem
-> >> so just worked around it to continue testing.
-> >>
-> >> ---
-> >>  grub-core/disk/efi/efidisk.c | 9 +++++++++
-> >>  1 file changed, 9 insertions(+)
-> >>
-> >> diff --git a/grub-core/disk/efi/efidisk.c b/grub-core/disk/efi/efidisk.c
-> >> index 3b79f7b..47a4e99 100644
-> >> --- a/grub-core/disk/efi/efidisk.c
-> >> +++ b/grub-core/disk/efi/efidisk.c
-> >> @@ -80,6 +80,15 @@ make_devices (void)
-> >>  	/* This should not happen... Why?  */
-> >>  	continue;
-> >>  
-> >> +      /* iPXE adds stub Block IO protocol to loaded image device handle. It is
-> >> +         completely non-functional and simply returns an error for every method.
-> >> +	 So attempt to detect and skip it. Magic number is literal "iPXE" and
-> >> +	 check block size as well */
-> >> +      /* FIXME: shoud we close it? We do not do it elsewhere */
-> >> +      if (bio->media && bio->media->media_id == 0x69505845U &&
-> > 
-> > It seems that BE to LE conversion is required here as it tests for 'EXPi' on LE
-> > systems. 
-> > 
-> 
-> iPXE sets it to this literal number:
+On Fri, Mar 10, 2017 at 11:25:11AM -0500, Konrad Rzeszutek Wilk wrote:
+> On Fri, Mar 10, 2017 at 05:13:58PM +0100, Daniel Kiper wrote:
+> > Header tags have to be 8-bytes aligned. So, fix it.
+> > Additionally, mention header closing tag in the spec.
+> >
+> > Signed-off-by: Daniel Kiper <daniel.kiper@oracle.com>
+>
+> Reviewed-by: Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>
 
-Well. The comment said magic number is literal "iPXE" so that's what I am
-confused.
+Committed! Err... Sorry, I forgot to add your Reviewed-by.
 
-Thanks,
-Michael
-
-> 
-> #define EFI_MEDIA_ID_MAGIC 0x69505845
-> 
-> /** Dummy block I/O media */
-> static EFI_BLOCK_IO_MEDIA efi_block_io_media = {
->         .MediaId = EFI_MEDIA_ID_MAGIC,
->         .MediaPresent = TRUE,
->         .ReadOnly = TRUE,
->         .BlockSize = 1,
-> };
-> 
-> 
-> > Thanks,
-> > Michael
-> > 
-> >> +	  bio->media->block_size == 1)
-> >> +	  continue;
-> >> +
-> >>        d = grub_malloc (sizeof (*d));
-> >>        if (! d)
-> >>  	{
-> >> -- 
-> >> tg: (bcf3c55..) bug/50518 (depends on: master)
-> >>
-> >> _______________________________________________
-> >> Grub-devel mailing list
-> >> Grub-devel@gnu.org
-> >> https://lists.gnu.org/mailman/listinfo/grub-devel
-> > 
-> > _______________________________________________
-> > Grub-devel mailing list
-> > Grub-devel@gnu.org
-> > https://lists.gnu.org/mailman/listinfo/grub-devel
-> > 
-> 
-> 
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
+Daniel
 
