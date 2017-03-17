@@ -1,60 +1,64 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1coba2-0000zS-9l
-	for mharc-grub-devel@gnu.org; Thu, 16 Mar 2017 16:01:02 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:44198)
+	id 1coiYY-0006qc-HT
+	for mharc-grub-devel@gnu.org; Thu, 16 Mar 2017 23:27:58 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:59471)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <robert@leblancnet.us>) id 1coba0-0000z0-6X
-	for grub-devel@gnu.org; Thu, 16 Mar 2017 16:01:01 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1coiYS-0006jk-6q
+	for grub-devel@gnu.org; Thu, 16 Mar 2017 23:27:56 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <robert@leblancnet.us>) id 1cobZz-0002FY-42
-	for grub-devel@gnu.org; Thu, 16 Mar 2017 16:01:00 -0400
-Received: from mail-ot0-x242.google.com ([2607:f8b0:4003:c0f::242]:35920)
+	(envelope-from <arvidjaar@gmail.com>) id 1coiYN-0002dN-Ai
+	for grub-devel@gnu.org; Thu, 16 Mar 2017 23:27:52 -0400
+Received: from mail-lf0-x236.google.com ([2a00:1450:4010:c07::236]:33704)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <robert@leblancnet.us>)
-	id 1cobZy-0002F6-Sj
-	for grub-devel@gnu.org; Thu, 16 Mar 2017 16:00:59 -0400
-Received: by mail-ot0-x242.google.com with SMTP id i1so9482900ota.3
-	for <grub-devel@gnu.org>; Thu, 16 Mar 2017 13:00:58 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=leblancnet-us.20150623.gappssmtp.com; s=20150623;
-	h=mime-version:in-reply-to:references:from:date:message-id:subject:to
-	:cc; bh=J3XhWItuWpe4O1bi4b4BrDHj2gHtECKKIRDsqpi7Dqo=;
-	b=HvqanwEBngMRkmTYwh7uXBkMs+wDxD3V73TPZDAbq44/bxYEzL8j3qeu0L9EtGgkjb
-	4UjJ/ipmcC860D0Xl0JRq8FUWh0f3ENoFahqj7k03G3RTNvlahsYRLyEi3tZcEzg8MaF
-	OhmZPDEs7uSWAuZVkOHpS91vxP4D5N5Q5GvoCdB4+Psh3KSxIe2zq1/vcMhC4Zi47tIJ
-	eJQTB8u9Fzm+lvhd5+wwxXy3oWqQRFzR1PnQxNG3DomqHSX0IL5CRxhZEKv3k1ZQedfN
-	+hJR4sb57Bmr0/qcXaWc1i3EMV+JF9fN6J+yVQzQFJNtGd5CdK6lBH8IDWhQEL56I5Ka
-	uisw==
+	(Exim 4.71) (envelope-from <arvidjaar@gmail.com>) id 1coiYN-0002cp-2q
+	for grub-devel@gnu.org; Thu, 16 Mar 2017 23:27:47 -0400
+Received: by mail-lf0-x236.google.com with SMTP id a6so28042414lfa.0
+	for <grub-devel@gnu.org>; Thu, 16 Mar 2017 20:27:46 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
+	h=subject:to:references:from:message-id:date:user-agent:mime-version
+	:in-reply-to:content-transfer-encoding;
+	bh=4n6ofKR4UAhkci6Y8fg7Ner2MRRyf3xzj97QuDMSENk=;
+	b=noFCB5EwTvYzGjMIn8zmKnmENFquqpdcdUty/COLXvsmz4cPEIvVV+eIib4vi3U6D7
+	KFmxVKFBs8RXyidYCY9qSw+XMBG5FDghLrF4iLTpbl8yaSM0NfSCs0jB/Ia5hXYnFVwe
+	OnGQhoJws1JKAlj70Ozlf8Cth1F5e3VcBn65BgCoKBibHrt6rHJQAK2vAu+V4tSbnQpe
+	yrqgEWrF2GZMfgwn7bdwdt3fYHNO0EWY23KfwsScjZ+eqPTpN8Fv/YKAfd4vRRB35WcE
+	7TvhlwfmA1P1uCVWYjWksQGVKFddksc3G6JNsguGTbMcFLJFyO8KGg1+t3eVt67QgMz2
+	9eZw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20161025;
-	h=x-gm-message-state:mime-version:in-reply-to:references:from:date
-	:message-id:subject:to:cc;
-	bh=J3XhWItuWpe4O1bi4b4BrDHj2gHtECKKIRDsqpi7Dqo=;
-	b=Ib0B2L0cZ+W0R2PGO7g+QsZ3HXwnlRnG2dBe5vgzbLGsG0HasUbgXn40KXzzUot1BC
-	w7hW51+M0l+CwSIJacz1f384NPIxhIHlAEsoA+S/CrISpUgsz7MkgaZoMrp7q+gX9zmO
-	oE1izVEuWJbFLw6hAt40oqY9Ie4uJ0+17Y+zSm7mgcDxhL4jNjWh+Pmxf9+pmaR+PTgQ
-	DT+4Arq0fe8l2h6MzQYsKWZ7/fi3DYufI2OFnBCSLp7mhA264RXcXsxrkN+aIn3TWkWw
-	28zBNv+SFcO9nHXiu4f/s+3/KKgwmR4pTp5bY2O+4Ka7lYAwn7n0ZzVHmcbx3kL1HTKJ
-	46bg==
-X-Gm-Message-State: AFeK/H2+NHBYIP4Vl3DwYrslU5ZxnkaFOiIsjz3orUDbXmhU8XA7Ci+MfGzd45yNlbzcEOJjdIwnNFXQI5pP9Q==
-X-Received: by 10.202.86.82 with SMTP id k79mr5186162oib.150.1489694457239;
-	Thu, 16 Mar 2017 13:00:57 -0700 (PDT)
+	h=x-gm-message-state:subject:to:references:from:message-id:date
+	:user-agent:mime-version:in-reply-to:content-transfer-encoding;
+	bh=4n6ofKR4UAhkci6Y8fg7Ner2MRRyf3xzj97QuDMSENk=;
+	b=jC920okSPqocU7ULDbuUsj+X87D7rjaNqU3P7WEGk6+ao2y+hmK1JTQbZqJGFfTctm
+	aYYWJNDzP/F4UHraVsUuVeQcaG6W5IsZpOl+6GjwUL/lK8kBt9b80L6r69OzZhFttSGn
+	zLN4HpyD5OGWTNMzBXfe3DP6MokY0/kz6m0H/a+bJefG4bJZfyhqw6f70oboQlp4vauu
+	LkumV2DTiW2zNJohtkBAXb8ii4yBSfVFcJTx/F1045kRxmpq+U9VUCMQUi2/rfWqlxOS
+	SX/iPXpTpVpCbQwmKDvIieRHcRpZqIRemmMdifw+NS2uW+5v/GOXG5rKDinBJX/PlbDo
+	vxgg==
+X-Gm-Message-State: AFeK/H0gQH1gLJho592Ju14axAvVFBpEkcoE51BbqY71HLLOtSFTZr7HgVGWjY1UWWSURA==
+X-Received: by 10.46.14.1 with SMTP id 1mr4181706ljo.60.1489721265228;
+	Thu, 16 Mar 2017 20:27:45 -0700 (PDT)
+Received: from [192.168.1.6] (ppp109-252-90-38.pppoe.spdop.ru. [109.252.90.38])
+	by smtp.gmail.com with ESMTPSA id g4sm1237213lji.35.2017.03.16.20.27.44
+	for <grub-devel@gnu.org>
+	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Thu, 16 Mar 2017 20:27:44 -0700 (PDT)
+Subject: Re: cbfsdisk not found
+To: grub-devel@gnu.org
+References: <CAOifn+3JbejQo8i0-tBv2yrpy3DD1Y3hAxqLsed1WpHB+_2f9A@mail.gmail.com>
+	<CAEaD8JNXAbrPxBVOfTY_f49L5ZmpFVP9N4oqF29j_1wM0=4+KA@mail.gmail.com>
+	<CAOifn+3Q-89ZgVpU2kYoss3f1jvQ4_yE_1bLSqs3mJpLNVrYDw@mail.gmail.com>
+From: Andrei Borzenkov <arvidjaar@gmail.com>
+Message-ID: <46048ffe-91ee-0768-d629-f7093d8ab930@gmail.com>
+Date: Fri, 17 Mar 2017 06:27:43 +0300
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:45.0) Gecko/20100101
+	Thunderbird/45.7.0
 MIME-Version: 1.0
-Received: by 10.182.129.16 with HTTP; Thu, 16 Mar 2017 13:00:56 -0700 (PDT)
-X-Originating-IP: [2604:ba00:2:1:fcf1:b16e:4ac1:3fc6]
-In-Reply-To: <CAANLjFoYJGqxa9RAcvQAWRNjvuQRXd6gKB=d1SMviF3zUK3LVw@mail.gmail.com>
-References: <20170125220246.23651-1-robert@leblancnet.us>
-	<CAANLjFoYJGqxa9RAcvQAWRNjvuQRXd6gKB=d1SMviF3zUK3LVw@mail.gmail.com>
-From: Robert LeBlanc <robert@leblancnet.us>
-Date: Thu, 16 Mar 2017 14:00:56 -0600
-Message-ID: <CAANLjFrT6-3Pqmar6+D6_2Omx8zstVX1DTnXxT5qOpLOfLijvg@mail.gmail.com>
-Subject: Re: [PATCH v3] disk/mdraid1x: Fix >2TB RAID detection with BIOS
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Cc: Robert LeBlanc <robert@leblancnet.us>
+In-Reply-To: <CAOifn+3Q-89ZgVpU2kYoss3f1jvQ4_yE_1bLSqs3mJpLNVrYDw@mail.gmail.com>
 Content-Type: text/plain; charset=UTF-8
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 2607:f8b0:4003:c0f::242
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 2a00:1450:4010:c07::236
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -66,74 +70,88 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 16 Mar 2017 20:01:01 -0000
+X-List-Received-Date: Fri, 17 Mar 2017 03:27:56 -0000
 
-ping
-----------------
-Robert LeBlanc
-PGP Fingerprint 79A2 9CA4 6CC4 45DD A904  C70E E654 3BB2 FA62 B9F1
+16.03.2017 22:43, Gailu Singh пишет:
+>>> Try insmod cbfs
+> 
+>>
+> Trieed, it does not help. BTW cbfs is already included in my grub elf image
+> so I don't think I need to do insmod.
+> 
+> ./grub-mkstandalone --grub-mkimage=./grub-mkimage -O i386-coreboot -o
+> default_payload.elf --modules='ls ahci pata ehci uhci ohci usb_keyboard
+> usbms part_msdos ext2 fat at_keyboard part_gpt usbserial_usbdebug cbfs'
+> --install-modules='linux search configfile normal cbtime cbls memrw iorw
+> minicmd lsmmap lspci halt reboot hexdump pcidump regexp setpci lsacpi chain
+> test serial multiboot cbmemc linux16 gzio echo help syslinuxcfg xnu affs
+> afs bfs btrfs cbfs cpio cpio_be exfat ext2 fat hfs hfsplus iso9660 jfs
+> minix minix2 minix2_be minix3 minix3_be minix_be newc nilfs2 ntfs odc
+> procfs reiserfs romfs sfs squash4 tar udf ufs1 ufs1_be ufs2 xfs zfs
+> password_pbkdf2 ' --fonts= --themes= --locales= -d grub-core/
+> /boot/grub/grub.cfg=./coreboot.cfg
+> 
+> This must be something else. AFAIK memdisk itself resides in CBFS,
+> Strangely ls comman shows memdisk but not cbfsdisk
+> 
 
+This implies that cbfs address fails validation. Do not include cbfs in
+image, boot and run
 
-On Fri, Feb 24, 2017 at 10:01 AM, Robert LeBlanc <robert@leblancnet.us> wrote:
-> On Wed, Jan 25, 2017 at 3:02 PM, Robert LeBlanc <robert@leblancnet.us> wrote:
->> Changes in v3:
->>   - Fix to return if not out of range instead of breaking out of the
->>     loop.
+set debug=cbfs
+insmod cbfs
+
+What address it prints?
+
+> 
+> On Fri, Mar 17, 2017 at 12:52 AM, Vladimir 'phcoder' Serbinenko <
+> phcoder@gmail.com> wrote:
+> 
 >>
->> Changes in v2:
->>   - Only continue checking for other metadata versions if we get an out
->>     of range error and reset grub_errno if we continue.
 >>
->> When a mdadm RAID array is on a drive larger than 2TB, the array is not
->> able to be detected and as such even if the array has a partition that
->> holds /boot under the 2TB limit, it is unable to boot the machine. This
->> is caused by metadata 1.0 being tested first which allocates the
->> superblock at the end of the device. When it tries to access the end of
->> the device it throws an error and the code returns without trying to
->> find the superblock at other locations (metadata 1.1 and 1.2). This
->> patch changes the error to not be fatal and allow for the checking for
->> the other metadata versions and allowing the machine to boot as long as
->> /boot is under the 2TB BIOS limit. This won't cause issues with 1.0
->> metadata because GRUB is able to read the partitions from the front of
->> the drive/partition without having to determine the data offset, since
->> the data for metadata 1.0 starts at sector 0.
+>> On Thu, Mar 16, 2017, 12:18 Gailu Singh <gailu96@gmail.com> wrote:
 >>
->> Signed-off-by: Robert LeBlanc <robert@leblancnet.us>
->> ---
->>  grub-core/disk/mdraid1x_linux.c | 12 +++++++++++-
->>  1 file changed, 11 insertions(+), 1 deletion(-)
+>>> Hi Experts,
+>>>
+>>> I am using grub2 with coreboot and configured with --with-platform=coreboot.
+>>>
+>>>
+>>> I am able to load grub2 from coreboot. However when I run ls command, I
+>>> do not see cbfsdisk. ls only shows
+>>>
+>>> (memdisk) (ahci0) (ahci0,msdos1) (ahci0,msdos2)
+>>>
+>>> I have added file in the cbfs as follows and need to access it but when I
+>>> try (cbfsdisk)/myfile I get error disk 'cbfsdisk' not found.
+>>>
+>>> build/util/cbfstool/cbfstool build/coreboot.rom add -f myfile -n myfile
+>>> -t raw
+>>>
+>>> Any idea how to access myfile on cbfsdisk?
+>>>
+>> Try insmod cbfs
 >>
->> diff --git a/grub-core/disk/mdraid1x_linux.c b/grub-core/disk/mdraid1x_linux.c
->> index 7cc80d3df..f0aeb6829 100644
->> --- a/grub-core/disk/mdraid1x_linux.c
->> +++ b/grub-core/disk/mdraid1x_linux.c
->> @@ -148,7 +148,17 @@ grub_mdraid_detect (grub_disk_t disk,
+>>>
+>>> Thanks.
+>>> _______________________________________________
+>>> Grub-devel mailing list
+>>> Grub-devel@gnu.org
+>>> https://lists.gnu.org/mailman/listinfo/grub-devel
+>>>
 >>
->>        if (grub_disk_read (disk, sector, 0, sizeof (struct grub_raid_super_1x),
->>                           &sb))
->> -       return NULL;
->> +       {
->> +         if (grub_errno == GRUB_ERR_OUT_OF_RANGE)
->> +           {
->> +             grub_errno = GRUB_ERR_NONE;
->> +             continue;
->> +           }
->> +          else
->> +           {
->> +             return NULL;
->> +           }
->> +       }
+>> _______________________________________________
+>> Grub-devel mailing list
+>> Grub-devel@gnu.org
+>> https://lists.gnu.org/mailman/listinfo/grub-devel
 >>
->>        if (sb.magic != grub_cpu_to_le32_compile_time (SB_MAGIC)
->>           || grub_le_to_cpu64 (sb.super_offset) != sector)
->
->
-> Does this look okay? I'm not seeing this in patchworks to know what
-> the status is.
->
-> Thanks,
-> Robert LeBlanc
-> ----------------
-> Robert LeBlanc
-> PGP Fingerprint 79A2 9CA4 6CC4 45DD A904  C70E E654 3BB2 FA62 B9F1
+>>
+> 
+> 
+> 
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+> 
+
 
