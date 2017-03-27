@@ -1,64 +1,67 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1csXT0-0005xn-MV
-	for mharc-grub-devel@gnu.org; Mon, 27 Mar 2017 12:26:02 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:34983)
+	id 1csXvd-0000LL-1v
+	for mharc-grub-devel@gnu.org; Mon, 27 Mar 2017 12:55:37 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:42947)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1csXSy-0005wN-J0
-	for grub-devel@gnu.org; Mon, 27 Mar 2017 12:26:01 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1csXvZ-0000KJ-J2
+	for grub-devel@gnu.org; Mon, 27 Mar 2017 12:55:35 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1csXSt-0004QB-Lr
-	for grub-devel@gnu.org; Mon, 27 Mar 2017 12:26:00 -0400
-Received: from mail-lf0-x242.google.com ([2a00:1450:4010:c07::242]:35046)
+	(envelope-from <arvidjaar@gmail.com>) id 1csXvW-0003Ht-FN
+	for grub-devel@gnu.org; Mon, 27 Mar 2017 12:55:33 -0400
+Received: from mail-lf0-x22e.google.com ([2a00:1450:4010:c07::22e]:33941)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <arvidjaar@gmail.com>) id 1csXSt-0004OX-Am
-	for grub-devel@gnu.org; Mon, 27 Mar 2017 12:25:55 -0400
-Received: by mail-lf0-x242.google.com with SMTP id v2so7856313lfi.2
-	for <grub-devel@gnu.org>; Mon, 27 Mar 2017 09:25:55 -0700 (PDT)
+	(Exim 4.71) (envelope-from <arvidjaar@gmail.com>) id 1csXvW-0003GT-8Y
+	for grub-devel@gnu.org; Mon, 27 Mar 2017 12:55:30 -0400
+Received: by mail-lf0-x22e.google.com with SMTP id z15so25900401lfd.1
+	for <grub-devel@gnu.org>; Mon, 27 Mar 2017 09:55:30 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
-	h=subject:to:references:cc:from:message-id:date:user-agent
-	:mime-version:in-reply-to:content-transfer-encoding;
-	bh=po5FpxJ5H+rZPbkXEHLzq7gvDfSSVVZEN6wQgOULtW0=;
-	b=DObXHspW53Hk7HE28vk6eG3hLVIqih2DOwAQWD96Vp+Hkt7kzh0N8/TZmoFqM1AD95
-	m/EPIHFC8UU6IIg0FRmI7bbBs0gXLaZqRLtTdE6VngFTyPUg3vCUGYZ+FmTiXFpBy3Bm
-	LVtkHhKe+ZSUEfEWpWbVLTMxSPRmsY8V/guOIchXdRdZwQ0JFSiae8bR4MMdXOHEUQnS
-	4EU5RzvYggAU3xRF2lIHQNvvwhunaoMOn2K5t/kOYWIf/a6fyQXqj+ZiJwytcDkjitf3
-	tsDn+GjGR9Wmk1KA87myPzUvDYGSUwJdxTghGCLZ/RcjgRHz7mnaMgIJTN9QqV1L+W3W
-	wIug==
+	h=subject:to:references:from:message-id:date:user-agent:mime-version
+	:in-reply-to:content-transfer-encoding;
+	bh=g4+yJ7SIuIbFJXOmUriPEo5CSO2MXHZ2WHidkwlphRM=;
+	b=GEnwKNAryoaviiDGAjqGPa6je/9M/EW+iZFlCBXCFCCBASF9HYJybdZ0sxXAgnj7UC
+	zltp4wLCeESbd8wQMonk6uEb2YEpcu//oJcKMKCK5qZVvQduscFE8S4AZyy7Y+dS74F2
+	1xdiHXbzB2HWgsWFqCpd0IRLRuK9aFJ2wZ55qKUU/G6L7dwti8pL+Kk4GveG9vh4nh7p
+	KfW8RQuZDxP9frKBqy1YcZ5nys6Lp90EvttZgkkMPTOrskxlAKBNhBfGkZTr/nLS/6Pb
+	QJ2f6czf8MNephVY+TwibB9CqQRc0G5H1JtDoz4iDqT3q8G4aKfEHwoMiF+15rkfqmc8
+	702Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20161025;
-	h=x-gm-message-state:subject:to:references:cc:from:message-id:date
+	h=x-gm-message-state:subject:to:references:from:message-id:date
 	:user-agent:mime-version:in-reply-to:content-transfer-encoding;
-	bh=po5FpxJ5H+rZPbkXEHLzq7gvDfSSVVZEN6wQgOULtW0=;
-	b=jroRrxMM29S9Dm28dM0gW8y8+fW5Q0QNWM3w4IeTBmKcw8md/NwtfP24Gd4ej8Umu4
-	bcMLu76I1C9S6Rw7Lu3mqneYoHwiYdK3/x5hIAU3ZZxOawDMLTS9kW74o6wr/AM8ApoF
-	pZCWs4SFQOqVdK2TCOQmuqPbcnFJCtCZXTZ/eUs12JU2jVBQkpdpeM2LGqGnlpEEOUt3
-	GG650KImxRFZkUo6Uo7/5BQ+ewO983cYjiM0t9I7kFbPhdpcClpIJD6aBgCN61cOzJt1
-	A0EY6lwY0F/OWbuAw3xEfAeOZLV0/68aVDh7OQpXA6Vd0I4l+LKNv18kRU/ZWPsVGnOH
-	x3sg==
-X-Gm-Message-State: AFeK/H0TYVpA5hLicc3+L9r+GbluEDNi3CtoMXhR1pNPEcKwpCbNsxmUI37CP8cKHq2hiA==
-X-Received: by 10.25.43.205 with SMTP id r196mr10300338lfr.116.1490631954064; 
-	Mon, 27 Mar 2017 09:25:54 -0700 (PDT)
+	bh=g4+yJ7SIuIbFJXOmUriPEo5CSO2MXHZ2WHidkwlphRM=;
+	b=k7rpV2WrqUqT/6CiczGAbaCyPPRYXD7K6mYQbVE36/+VgqA7aQ09rE6EmZ1aBqkXhl
+	xkergVFWM8cTExV0hKT3EMJo0kvuyjrMG8TVjQe4nIMQlzbUYcP9P+BonSiZL6OGaB3F
+	iqJOdVdKeSL5151cMBwkpoqNcPt8SNx8P33B2tEtra/yW8eBwAkwyLauMNi4haaJLnmR
+	8NO9b3GUQlxM795p2Pov0wTyuqrv4dROBVRXwSJ64B848+TM3Vjgmo9wxNFBXHtFV1AA
+	14Xn/TBW18KnpGtii7FJuxGadmbIweAG78CCbnuqmON9qFV3UJzjRnzXmLgR8mEHx2ie
+	+pjA==
+X-Gm-Message-State: AFeK/H3/9mJvHreyXAgGx7PFEeBFlUmV8KWm/shJLnLaGyU1SWCAtEjCBnwB0HehLgTIJQ==
+X-Received: by 10.46.83.85 with SMTP id t21mr30385ljd.82.1490633727942;
+	Mon, 27 Mar 2017 09:55:27 -0700 (PDT)
 Received: from [192.168.1.6] (ppp109-252-90-38.pppoe.spdop.ru. [109.252.90.38])
-	by smtp.gmail.com with ESMTPSA id
-	g102sm201937lfi.38.2017.03.27.09.25.52
+	by smtp.gmail.com with ESMTPSA id s15sm212286ljd.27.2017.03.27.09.55.27
+	for <grub-devel@gnu.org>
 	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Mon, 27 Mar 2017 09:25:53 -0700 (PDT)
-Subject: Re: [weasel@debian.org: Bug#858832: calls efibootmgr with invalid
-	options]
+	Mon, 27 Mar 2017 09:55:27 -0700 (PDT)
+Subject: Re: Loading DSDT table using 'acpi' or some memory write command?
 To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <20170327124133.GG9002@riva.ucam.org>
-Cc: Peter Palfrader <weasel@debian.org>, 858832-forwarded@bugs.debian.org
+References: <1736729449.4676062.1487865639993.ref@mail.yahoo.com>
+	<1736729449.4676062.1487865639993@mail.yahoo.com>
+	<229125734.2281203.1488194973248@mail.yahoo.com>
+	<144480689.2460565.1488208393781@mail.yahoo.com>
+	<1893359760.2685777.1488219706759@mail.yahoo.com>
+	<967677258.4693596.1490623960099@mail.yahoo.com>
 From: Andrei Borzenkov <arvidjaar@gmail.com>
-Message-ID: <77c9256a-784f-2063-86c4-afa3990f6155@gmail.com>
-Date: Mon, 27 Mar 2017 19:25:52 +0300
+Message-ID: <8d3d1896-625b-97cf-b863-bf5d4b649f17@gmail.com>
+Date: Mon, 27 Mar 2017 19:55:26 +0300
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:45.0) Gecko/20100101
 	Thunderbird/45.8.0
 MIME-Version: 1.0
-In-Reply-To: <20170327124133.GG9002@riva.ucam.org>
+In-Reply-To: <967677258.4693596.1490623960099@mail.yahoo.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2a00:1450:4010:c07::242
+X-Received-From: 2a00:1450:4010:c07::22e
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -70,19 +73,47 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 27 Mar 2017 16:26:01 -0000
+X-List-Received-Date: Mon, 27 Mar 2017 16:55:35 -0000
 
-27.03.2017 15:41, Colin Watson пишет:
-> I guess that the attached bug happens because grub_install_register_efi
-> is called on non-biosdisk-ish systems but uses
-> grub_util_biosdisk_get_osdev to get an OS device name for
-> efidir_grub_dev->disk, which isn't going to work so well.  I'm a bit
-> rusty here - would anyone care to venture a guess at suitable
-> replacement code that would work on devices other than biosdisk?
+27.03.2017 17:12, Nando Eva пишет:
+> OK, I found the cause if the problem:
+> - the ACPI tables specified to the 'acpi' command are loaded to new addresses and a new RSDT and XSDT created with pointers to them. This can be confirmed by the 'lsacpi' command.
+> 
+> - the RSDP isn't updated to point to the new RSDT and XSDT. 
 > 
 
-"biosdisk" here means "firmware device", not necessary BIOS.
+How exactly do you find RSDP? On EFI RSDP should be retrieved from EFI
+Configuration Table, which grub tries to update. Please give as much
+details as possible.
 
-Where /boot/efi is located? Output of lsblk and "grub-probe -t device
-/boot/efi".
+> So when chainload the OS, the original RSDT and XSDT are referenced from the RSDP.
+> I'm now manually doing the 'acpi [DSDT]' table load, then a 'lsacpi -2' to find the new RSDT+XSDT addresses and updating the RSDP via two write_dword memory writes (though not doing checksum correction).
+
+Again - what address are you updating?
+
+> Can a pach be made for grub2 to correct this behaviour to be automated without such manual intervention? 
+
+We need to understand why it fails first. GRUB *does* attempt to
+override RSDP if it finds it.
+
+> Thank you,Nando 
+> 
+>     On Tuesday, 28 February 2017, 5:21, Nando Eva <nando4eva@ymail.com> wrote:
+>  
+> 
+>  Vladimir 'phcoder' Serbinenko wrote:
+> 
+> I reproduced the bug. I'm investigating
+> 
+>>> Apparently finish_boot_services rewrites acpi tables. It's possible to workaround this, possibly by using acpi table protocol. >> But it's certainely not for 2.02 at this point.
+> Thank you for investigating the issue. Earlier I did a test to check to see if UEFI chainloading was altering ACPI tables. I did this by:
+> 1. performing two grub2 "write_dword" console memory commands to enable ASPM in the ACPI FADT (FACP on my system) table as per http://smackerelofopinion.blogspot.com.au/2011/03/making-sense-of-pcie-aspm.html 
+> 
+> 2. then chainloaded from Grub2 to windows: chainloader /efi/Microsoft/Boot/bootmgfw.efi
+> The ASPM enabling change was there as found by using r-w everything and reported by 'powercfg /energy', indicating the UEFI chainloading isn't, at least for ACPI FADT (FACP), altering the in-memory table.
+> As the DSDT table is much larger, I can't really write_dword it. Hence asking for some other memory loading module.
+> As another lead, I found the mentioned finish_boot_services routine in mm.c, quoted below. Would you mind pointing out which code is rewriting the ACPI tables?
+
+The whole ACPI tables mangling happens in grub-core/commands/acpi.c
+
 
