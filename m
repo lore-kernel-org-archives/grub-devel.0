@@ -1,44 +1,38 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1csZQh-0005Ei-CU
-	for mharc-grub-devel@gnu.org; Mon, 27 Mar 2017 14:31:47 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:41473)
+	id 1cskhw-0001cP-NB
+	for mharc-grub-devel@gnu.org; Tue, 28 Mar 2017 02:34:20 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:46448)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1csZQe-0005DE-Kw
-	for grub-devel@gnu.org; Mon, 27 Mar 2017 14:31:45 -0400
+	(envelope-from <weasel@debian.org>) id 1cskhu-0001cA-E2
+	for grub-devel@gnu.org; Tue, 28 Mar 2017 02:34:19 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1csZQd-0008A1-Nx
-	for grub-devel@gnu.org; Mon, 27 Mar 2017 14:31:44 -0400
-Received: from caffeine.csclub.uwaterloo.ca
-	([2620:101:f000:4901:c5c:0:caff:e12e]:50839)
+	(envelope-from <weasel@debian.org>) id 1cskhr-00057P-8p
+	for grub-devel@gnu.org; Tue, 28 Mar 2017 02:34:18 -0400
+Received: from sarek.noreply.org ([213.235.231.205]:33077)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <lsorense@csclub.uwaterloo.ca>)
-	id 1csZQd-00089M-Kk
-	for grub-devel@gnu.org; Mon, 27 Mar 2017 14:31:43 -0400
-Received: by caffeine.csclub.uwaterloo.ca (Postfix, from userid 20367)
-	id 4430CC0086; Mon, 27 Mar 2017 14:31:42 -0400 (EDT)
-Date: Mon, 27 Mar 2017 14:31:42 -0400
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Cc: Matthias Lange <matthias.lange@kernkonzept.com>
-Subject: Re: 8250 memory mapped UART
-Message-ID: <20170327183141.GA11218@csclub.uwaterloo.ca>
-References: <947f7550-489b-0d54-dd43-422f01fdc7c6@kernkonzept.com>
-	<CAOifn+0Uo4ynFES0D+MCzSRhd0r65Ovhp=DCEUTn7h3_UOCiyg@mail.gmail.com>
-	<CAOifn+3x-pSgR0Li+FpbNg0w9pNE69q=9SAmK4eDY4RSu10=bw@mail.gmail.com>
-	<CAOifn+0tYkNd13oeDdJQye0d1chSd3p2mCprCQ8PXEmd6AQoZQ@mail.gmail.com>
-	<666bf4a9-4f91-985e-d526-3df19cba3697@kernkonzept.com>
-	<CAOifn+0vhXeFDzyp5N8QDsBwMv8j_v++ZP+REhOspOsBKipipg@mail.gmail.com>
-	<CAOifn+0UU6BcmOF4ib9WprXPA=yC1xn-peYFdOHuTbE4AbtOfg@mail.gmail.com>
-	<d6a70532-125a-5ea1-3265-6c38c096d88c@kernkonzept.com>
-	<CAOifn+3Z8q_ShD7Bi0NpfdfkrtCf_xYLrNEQePRN5K01yVp0pA@mail.gmail.com>
-	<CAOifn+2mny_M=enWVN0d3huUi=qdu0Wbx2yfVzH+uGnyL3d=sw@mail.gmail.com>
+	(Exim 4.71) (envelope-from <weasel@debian.org>) id 1cskhq-00057F-Uy
+	for grub-devel@gnu.org; Tue, 28 Mar 2017 02:34:15 -0400
+Received: by sarek.noreply.org (Postfix, from userid 1000)
+	id 4CE7EE01CB; Tue, 28 Mar 2017 06:34:11 +0000 (UTC)
+Date: Tue, 28 Mar 2017 06:34:11 +0000
+From: Peter Palfrader <weasel@debian.org>
+To: Andrei Borzenkov <arvidjaar@gmail.com>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>,
+	858832@bugs.debian.org
+Subject: Re: [weasel@debian.org: Bug#858832: calls efibootmgr with invalid
+	options]
+Message-ID: <20170328063411.GJ10005@sarek.noreply.org>
+References: <20170327124133.GG9002@riva.ucam.org>
+	<77c9256a-784f-2063-86c4-afa3990f6155@gmail.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <CAOifn+2mny_M=enWVN0d3huUi=qdu0Wbx2yfVzH+uGnyL3d=sw@mail.gmail.com>
+Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <77c9256a-784f-2063-86c4-afa3990f6155@gmail.com>
 User-Agent: Mutt/1.5.23 (2014-03-12)
-From: lsorense@csclub.uwaterloo.ca (Lennart Sorensen)
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2620:101:f000:4901:c5c:0:caff:e12e
+	[fuzzy]
+X-Received-From: 213.235.231.205
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -50,36 +44,104 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 27 Mar 2017 18:31:45 -0000
+X-List-Received-Date: Tue, 28 Mar 2017 06:34:19 -0000
 
-On Mon, Mar 27, 2017 at 11:29:48PM +0530, Gailu Singh wrote:
-> Can you please let me know how following three values are calculated in
-> your patch. I am trying to understand how do I change it for my board.
-> 
->       port->board.base_baud = 4000000;
->       port->board.port_offset = 0x200;
->       port->board.base_offset = 0x1000;
+On Mon, 27 Mar 2017, Andrei Borzenkov wrote:
 
-I would think this means:
+> 27.03.2017 15:41, Colin Watson =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
+> > I guess that the attached bug happens because grub_install_register_efi
+> > is called on non-biosdisk-ish systems but uses
+> > grub_util_biosdisk_get_osdev to get an OS device name for
+> > efidir_grub_dev->disk, which isn't going to work so well.  I'm a bit
+> > rusty here - would anyone care to venture a guess at suitable
+> > replacement code that would work on devices other than biosdisk?
+> >=20
+>=20
+> "biosdisk" here means "firmware device", not necessary BIOS.
+>=20
+> Where /boot/efi is located? Output of lsblk and "grub-probe -t device
+> /boot/efi".
 
-The configuration registers for the ports starts at the PCI base address
-of the device + 0x1000, and then each additional port is 0x200 above that
-(so port 2 would be at 0x1200 above the base address).
+} acker:~# df -h /boot/efi
+} Filesystem      Size  Used Avail Use% Mounted on
+} /dev/md2        953M  176K  953M   1% /boot/efi
+} acker:~# cat /proc/mdstat=20
+} Personalities : [raid1] [linear] [multipath] [raid0] [raid6] [raid5] [rai=
+d4] [raid10]=20
+} md1 : active (auto-read-only) raid1 sda3[0] sdb3[1]
+}       979565888 blocks super 1.2 [2/2] [UU]
+}       bitmap: 0/8 pages [0KB], 65536KB chunk
+}=20
+} md0 : active raid1 sdb2[1] sda2[0]
+}       19514368 blocks super 1.2 [2/2] [UU]
+}      =20
+} md2 : active raid1 sdb1[1] sda1[0]
+}       975808 blocks super 1.0 [2/2] [UU]
+}      =20
+} unused devices: <none>
+} acker:~# lsblk
+} NAME                                 MAJ:MIN RM   SIZE RO TYPE  MOUNTPOINT
+} sda                                    8:0    0 953.9G  0 disk =20
+} =E2=94=9C=E2=94=80sda1                                 8:1    0   953M  0=
+ part =20
+} =E2=94=82 =E2=94=94=E2=94=80md2                                9:2    0  =
+ 953M  0 raid1 /boot/efi
+} =E2=94=9C=E2=94=80sda2                                 8:2    0  18.6G  0=
+ part =20
+} =E2=94=82 =E2=94=94=E2=94=80md0                                9:0    0  =
+18.6G  0 raid1 /
+} =E2=94=94=E2=94=80sda3                                 8:3    0 934.3G  0=
+ part =20
+}   =E2=94=94=E2=94=80md1                                9:1    0 934.2G  0=
+ raid1=20
+}     =E2=94=9C=E2=94=80vg0-swap                       253:0    0    16G  0=
+ lvm   [SWAP]
+}     =E2=94=9C=E2=94=80vg0-OLD--arm--conova--02--root 253:1    0    20G  0=
+ lvm  =20
+}     =E2=94=9C=E2=94=80vg0-OLD--arm--conova--02--lvm  253:2    0    20G  0=
+ lvm  =20
+}     =E2=94=9C=E2=94=80vg0-OLD--arm--conova--02--swap 253:3    0    90G  0=
+ lvm  =20
+}     =E2=94=9C=E2=94=80vg0-arm--conova--02--root      253:4    0    20G  0=
+ lvm  =20
+}     =E2=94=9C=E2=94=80vg0-arm--conova--02--lvm       253:5    0    20G  0=
+ lvm  =20
+}     =E2=94=94=E2=94=80vg0-arm--conova--02--swap      253:6    0    90G  0=
+ lvm  =20
+} sdb                                    8:16   0 953.9G  0 disk =20
+} =E2=94=9C=E2=94=80sdb1                                 8:17   0   953M  0=
+ part =20
+} =E2=94=82 =E2=94=94=E2=94=80md2                                9:2    0  =
+ 953M  0 raid1 /boot/efi
+} =E2=94=9C=E2=94=80sdb2                                 8:18   0  18.6G  0=
+ part =20
+} =E2=94=82 =E2=94=94=E2=94=80md0                                9:0    0  =
+18.6G  0 raid1 /
+} =E2=94=94=E2=94=80sdb3                                 8:19   0 934.3G  0=
+ part =20
+}   =E2=94=94=E2=94=80md1                                9:1    0 934.2G  0=
+ raid1=20
+}     =E2=94=9C=E2=94=80vg0-swap                       253:0    0    16G  0=
+ lvm   [SWAP]
+}     =E2=94=9C=E2=94=80vg0-OLD--arm--conova--02--root 253:1    0    20G  0=
+ lvm  =20
+}     =E2=94=9C=E2=94=80vg0-OLD--arm--conova--02--lvm  253:2    0    20G  0=
+ lvm  =20
+}     =E2=94=9C=E2=94=80vg0-OLD--arm--conova--02--swap 253:3    0    90G  0=
+ lvm  =20
+}     =E2=94=9C=E2=94=80vg0-arm--conova--02--root      253:4    0    20G  0=
+ lvm  =20
+}     =E2=94=9C=E2=94=80vg0-arm--conova--02--lvm       253:5    0    20G  0=
+ lvm  =20
+}     =E2=94=94=E2=94=80vg0-arm--conova--02--swap      253:6    0    90G  0=
+ lvm  =20
+} acker:~# grub-probe -t device /boot/efi
+} /dev/md2
 
-A base_baud of 4000000 would normally mean the UART is fed from a 64MHz
-clock source.  Pretty sure every uart I have used, the base_baud was
-1/16th of the clock input (except some cases on the AM57xx where it
-uses 1/13th as far as I recall.  It's a bit odd sometimes).
-
-Many PC boards in the past have used either 1.8432MHz or sometimes
-14.7456 MHz, since that gives you perfect 115200 for the first one,
-and 921600 for the second one, as well as all integer divisions of those.
-After all with a base_baud of 4000000, a UART that only does integer
-divisions would give you 117647 when you ask for 115200, which is
-generally close enough.  Of course some newer designs allow fractional
-divisions and can hence generate rather good results even with a non
-ideal input clock.
-
--- 
-Len Sorensen
+Cheers,
+--=20
+                            |  .''`.       ** Debian **
+      Peter Palfrader       | : :' :      The  universal
+ https://www.palfrader.org/ | `. `'      Operating System
+                            |   `-    https://www.debian.org/
 
