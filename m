@@ -1,35 +1,65 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1csl9C-0005SD-6p
-	for mharc-grub-devel@gnu.org; Tue, 28 Mar 2017 03:02:30 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:52514)
+	id 1csvP8-0005xF-IG
+	for mharc-grub-devel@gnu.org; Tue, 28 Mar 2017 13:59:38 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:52781)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <mchang@suse.com>) id 1csl99-0005Rz-E8
-	for grub-devel@gnu.org; Tue, 28 Mar 2017 03:02:28 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1csvP6-0005wH-Ni
+	for grub-devel@gnu.org; Tue, 28 Mar 2017 13:59:37 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <mchang@suse.com>) id 1csl96-0005qa-AW
-	for grub-devel@gnu.org; Tue, 28 Mar 2017 03:02:27 -0400
-Received: from smtp.nue.novell.com ([195.135.221.5]:55402)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <mchang@suse.com>) id 1csl96-0005ms-0q
-	for grub-devel@gnu.org; Tue, 28 Mar 2017 03:02:24 -0400
-Received: from emea4-mta.ukb.novell.com ([10.120.13.87])
-	by smtp.nue.novell.com with ESMTP (TLS encrypted);
-	Tue, 28 Mar 2017 09:02:20 +0200
-Received: from linux-9gqx.suse.de (nwb-a10-snat.microfocus.com [10.120.13.202])
-	by emea4-mta.ukb.novell.com with ESMTP (TLS encrypted);
-	Tue, 28 Mar 2017 08:02:00 +0100
-Date: Tue, 28 Mar 2017 15:01:53 +0800
-From: Michael Chang <mchang@suse.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: [PATCH] Allocate LVM metadata buffer from raw contents
-Message-ID: <20170328070153.GA15758@linux-9gqx.suse.de>
-Mail-Followup-To: The development of GNU GRUB <grub-devel@gnu.org>
+	(envelope-from <arvidjaar@gmail.com>) id 1csvP3-0001ie-MJ
+	for grub-devel@gnu.org; Tue, 28 Mar 2017 13:59:36 -0400
+Received: from mail-lf0-x243.google.com ([2a00:1450:4010:c07::243]:36649)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+	(Exim 4.71) (envelope-from <arvidjaar@gmail.com>) id 1csvP3-0001iN-FZ
+	for grub-devel@gnu.org; Tue, 28 Mar 2017 13:59:33 -0400
+Received: by mail-lf0-x243.google.com with SMTP id n78so11207057lfi.3
+	for <grub-devel@gnu.org>; Tue, 28 Mar 2017 10:59:33 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
+	h=subject:to:references:cc:from:message-id:date:user-agent
+	:mime-version:in-reply-to:content-transfer-encoding;
+	bh=r2UYpQ2NvgVGm6ydEp/390B2K2lGgVu1GrDM1c/+/sc=;
+	b=QrW9z5hjuIuxu1paY0WKkOfYI26K97wNtzEgUzJT5KJEp8WjJ32z6IE3uK59EA2zpN
+	ZgD0tcFGpUJnqmKCe1LC8jn0SzTgHAozrWU4gZPNXpwo66xOBMm+MV2vVoACi8uFNmy2
+	pz8bjHoEiCYGiha2pLYyO1rnQ8AMserxgYML583174djkItX/jIkbVoyKNu5M3oD2HRU
+	2gyzu1WFJVUw/4caHHcnAPipOgn520eEivU6TLYno1PVxonYTUSWcbdACtOGAvj95Ddk
+	4eUmnFU+7/Kn0GnmbnzzUl1SQULMFgjhYtjan7QSexT+nggua50xZGa25eDZTNp+3NB6
+	34LA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20161025;
+	h=x-gm-message-state:subject:to:references:cc:from:message-id:date
+	:user-agent:mime-version:in-reply-to:content-transfer-encoding;
+	bh=r2UYpQ2NvgVGm6ydEp/390B2K2lGgVu1GrDM1c/+/sc=;
+	b=jJxdVCtcxkZwuqOHpKw6jpVz/qC5DeeJAMm2vaafGzd76KdvWuIrlxybPwb1VF5ce/
+	wXZo3AdTy/3XIHPaTvszOq5byYz1OmnZ0IZXreKSPiONexlV8jn33aHpVkCLVZkml19q
+	bBsizd9CuxI6vYccs11VyhTGkJ/A92Hkug3S7PXN6Hpy9OYK7xEktufmo5w/qHdQ6yz2
+	OHHl4zgTUsjN3vKtjdhezbxE/aMc59E0onlY3L6UhjeVSasuur0NXQ1JFa/eDeSVcvVC
+	tUMXH7oFFAwDwW91X1kOayZHlMeRt0uSYEqZG9QSFOiwtKOrcMR8khRHuWkKRy0upePb
+	FDpg==
+X-Gm-Message-State: AFeK/H3RxlRwA7CdUrDagEzOzGHPee6OTzpFa1UWMcveCZHTG7xZ0Xb2DQmwwsBp2gjQ0w==
+X-Received: by 10.25.166.149 with SMTP id p143mr11349454lfe.142.1490723971948; 
+	Tue, 28 Mar 2017 10:59:31 -0700 (PDT)
+Received: from [192.168.1.6] (ppp109-252-90-38.pppoe.spdop.ru. [109.252.90.38])
+	by smtp.gmail.com with ESMTPSA id c28sm812951lfh.49.2017.03.28.10.59.31
+	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Tue, 28 Mar 2017 10:59:31 -0700 (PDT)
+Subject: Re: [weasel@debian.org: Bug#858832: calls efibootmgr with invalid
+	options]
+To: Peter Palfrader <weasel@debian.org>
+References: <20170327124133.GG9002@riva.ucam.org>
+	<77c9256a-784f-2063-86c4-afa3990f6155@gmail.com>
+	<20170328063411.GJ10005@sarek.noreply.org>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>, 858832@bugs.debian.org
+From: Andrei Borzenkov <arvidjaar@gmail.com>
+Message-ID: <cd9d9dd1-37e5-32c8-915e-7fb7e346bf73@gmail.com>
+Date: Tue, 28 Mar 2017 20:59:30 +0300
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:45.0) Gecko/20100101
+	Thunderbird/45.8.0
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-User-Agent: Mutt/1.5.24 (2015-08-30)
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [fuzzy]
-X-Received-From: 195.135.221.5
+In-Reply-To: <20170328063411.GJ10005@sarek.noreply.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 2a00:1450:4010:c07::243
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -41,127 +71,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 28 Mar 2017 07:02:28 -0000
+X-List-Received-Date: Tue, 28 Mar 2017 17:59:37 -0000
 
-The size reserved for on disk LVM metadata area can be exceedingly large that
-may trigger out of memory error for allocating buffer based on it. Refine the
-buffer allocation to use size of raw LVM metadata contents and read them from
-within the metadata area as we only need to parse the JSON formatted contents
-rather than the entire metadata area. This reduced the size significantly and
-the likelihood to out of memory error.
----
- grub-core/disk/lvm.c | 65 ++++++++++++++++++++++++++++++++++++----------------
- 1 file changed, 45 insertions(+), 20 deletions(-)
+28.03.2017 09:34, Peter Palfrader пишет:
+> } /dev/md2        953M  176K  953M   1% /boot/efi
 
-diff --git a/grub-core/disk/lvm.c b/grub-core/disk/lvm.c
-index 7b265c7..47aae05 100644
---- a/grub-core/disk/lvm.c
-+++ b/grub-core/disk/lvm.c
-@@ -102,9 +102,11 @@ grub_lvm_detect (grub_disk_t disk,
- {
-   grub_err_t err;
-   grub_uint64_t mda_offset, mda_size;
-+  grub_uint64_t mda_raw_offset, mda_raw_size;
-   char buf[GRUB_LVM_LABEL_SIZE];
-   char vg_id[GRUB_LVM_ID_STRLEN+1];
-   char pv_id[GRUB_LVM_ID_STRLEN+1];
-+  char mdah_buf[sizeof (struct grub_lvm_mda_header) + sizeof (struct grub_lvm_raw_locn)];
-   char *metadatabuf, *p, *q, *vgname;
-   struct grub_lvm_label_header *lh = (struct grub_lvm_label_header *) buf;
-   struct grub_lvm_pv_header *pvh;
-@@ -167,21 +169,15 @@ grub_lvm_detect (grub_disk_t disk,
- 
-   dlocn++;
-   mda_offset = grub_le_to_cpu64 (dlocn->offset);
--  mda_size = grub_le_to_cpu64 (dlocn->size);
- 
-   /* It's possible to have multiple copies of metadata areas, we just use the
-      first one.  */
--
--  /* Allocate buffer space for the circular worst-case scenario. */
--  metadatabuf = grub_malloc (2 * mda_size);
--  if (! metadatabuf)
-+  err = grub_disk_read (disk, 0, mda_offset, sizeof (mdah_buf), mdah_buf);
-+  if (err)
-     goto fail;
- 
--  err = grub_disk_read (disk, 0, mda_offset, mda_size, metadatabuf);
--  if (err)
--    goto fail2;
-+  mdah = (struct grub_lvm_mda_header *) mdah_buf;
- 
--  mdah = (struct grub_lvm_mda_header *) metadatabuf;
-   if ((grub_strncmp ((char *)mdah->magic, GRUB_LVM_FMTT_MAGIC,
- 		     sizeof (mdah->magic)))
-       || (grub_le_to_cpu32 (mdah->version) != GRUB_LVM_FMTT_VERSION))
-@@ -191,26 +187,55 @@ grub_lvm_detect (grub_disk_t disk,
- #ifdef GRUB_UTIL
-       grub_util_info ("unknown LVM metadata header");
- #endif
--      goto fail2;
-+      goto fail;
-     }
- 
-   rlocn = mdah->raw_locns;
--  if (grub_le_to_cpu64 (rlocn->offset) + grub_le_to_cpu64 (rlocn->size) >
--      grub_le_to_cpu64 (mdah->size))
-+
-+  mda_size = grub_le_to_cpu64 (mdah->size);
-+  mda_raw_size = grub_le_to_cpu64 (rlocn->size);
-+  mda_raw_offset = grub_le_to_cpu64 (rlocn->offset);
-+
-+  metadatabuf = grub_malloc (mda_raw_size);
-+
-+  if (! metadatabuf)
-+    goto fail;
-+
-+  if (mda_raw_offset > mda_size)
-+    goto fail2;
-+
-+  if (mda_raw_offset + mda_raw_size > mda_size)
-     {
-+      err = grub_disk_read (disk, 0,
-+			    mda_offset + mda_raw_offset,
-+			    mda_size - mda_raw_offset,
-+			    metadatabuf);
-+      if (err)
-+	goto fail2;
-+
-       /* Metadata is circular. Copy the wrap in place. */
--      grub_memcpy (metadatabuf + mda_size,
--		   metadatabuf + GRUB_LVM_MDA_HEADER_SIZE,
--		   grub_le_to_cpu64 (rlocn->offset) +
--		   grub_le_to_cpu64 (rlocn->size) -
--		   grub_le_to_cpu64 (mdah->size));
-+      err = grub_disk_read (disk, 0,
-+			    mda_offset + GRUB_LVM_MDA_HEADER_SIZE,
-+			    mda_raw_offset + mda_raw_size - mda_size,
-+			    metadatabuf + mda_size - mda_raw_offset);
-+      if (err)
-+	goto fail2;
-+    }
-+  else
-+    {
-+      err = grub_disk_read (disk, 0,
-+			    mda_offset + mda_raw_offset,
-+			    mda_raw_size,
-+			    metadatabuf);
-+      if (err)
-+	goto fail2;
-     }
--  p = q = metadatabuf + grub_le_to_cpu64 (rlocn->offset);
-+  p = q = metadatabuf;
- 
--  while (*q != ' ' && q < metadatabuf + mda_size)
-+  while (*q != ' ' && q < metadatabuf + mda_raw_size)
-     q++;
- 
--  if (q == metadatabuf + mda_size)
-+  if (q == metadatabuf + mda_raw_size)
-     {
- #ifdef GRUB_UTIL
-       grub_util_info ("error parsing metadata");
--- 
-2.6.6
+Sorry, that's not going to work. Even assuming that grub can map from
+Linux MD to underlying physical device + partition (as that is what
+efibootmgr needs, we cannot simply pass /dev/md2 to it), this will
+obviously fail unless metadata is 0.90 or 1.0 (and current mdadm default
+is 1.2). And even if you are careful enough - EFI application is free to
+write to ESP, so unless you have EFI driver for Linux MD it is no go to
+try to mirror it, as you are never sure whether mirrors are identical
+after boot. And if you have EFI driver for Linux MD you need to modify
+efibootmgr to understand it.
 
+We need to return better error message here to explain what happens
+though, that's the actual bug.
+
+The (IMHO) correct way to handle ESP redundancy is to call "grub-install
+/path/to/first/ESP /path/to/second/ESP". I have half-finished patch
+allowing this, but it will need distributions cooperation to actually be
+useful.
 
