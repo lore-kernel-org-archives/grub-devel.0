@@ -1,57 +1,67 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1cuarL-0000qx-W5
-	for mharc-grub-devel@gnu.org; Sun, 02 Apr 2017 04:27:40 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:56230)
+	id 1cujsv-000451-Ri
+	for mharc-grub-devel@gnu.org; Sun, 02 Apr 2017 14:05:53 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:51584)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1cuarK-0000qq-5D
-	for grub-devel@gnu.org; Sun, 02 Apr 2017 04:27:39 -0400
+	(envelope-from <gailu96@gmail.com>) id 1cujss-00044n-JH
+	for grub-devel@gnu.org; Sun, 02 Apr 2017 14:05:52 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1cuarH-0001Bu-FO
-	for grub-devel@gnu.org; Sun, 02 Apr 2017 04:27:37 -0400
-Received: from mail-yb0-x242.google.com ([2607:f8b0:4002:c09::242]:33195)
+	(envelope-from <gailu96@gmail.com>) id 1cujsq-00080k-Jq
+	for grub-devel@gnu.org; Sun, 02 Apr 2017 14:05:50 -0400
+Received: from mail-vk0-x233.google.com ([2607:f8b0:400c:c05::233]:36802)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <phcoder@gmail.com>) id 1cuarH-00019D-8x
-	for grub-devel@gnu.org; Sun, 02 Apr 2017 04:27:35 -0400
-Received: by mail-yb0-x242.google.com with SMTP id k12so2216099ybf.0
-	for <grub-devel@gnu.org>; Sun, 02 Apr 2017 01:27:31 -0700 (PDT)
+	(Exim 4.71) (envelope-from <gailu96@gmail.com>) id 1cujsq-0007xu-DN
+	for grub-devel@gnu.org; Sun, 02 Apr 2017 14:05:48 -0400
+Received: by mail-vk0-x233.google.com with SMTP id s68so117738950vke.3
+	for <grub-devel@gnu.org>; Sun, 02 Apr 2017 11:05:46 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
-	h=mime-version:references:in-reply-to:from:date:message-id:subject:to
-	:cc; bh=2kUjN3VbYMMa9cTWgwIaoaDNZVSSvs+1NHmfsb72feo=;
-	b=Q5NITnptpKiSH3QNRt5ASboI80bMh4T6xMDMtNqCy6NjdqBSr+nRuUEnb+AO3RZ3IT
-	hnXML3mNjz71TZZ347vU4GDX8FlKkgzyDA+SVoFB54Ei2av8VyeU0F2yPiIRclCOQFkR
-	k6rvAZfAKFrr8OF8y86/RoX7Pw+tU+/nyNRgjggHF9yfnNsxFVqdUYoJapPp1+T26rSe
-	QM+ZEG0RUfasO0QBnhGd2Fw8faGqhebg1M+yfJhRKLLWbn+NyAGqsUW/QNjuurLHdDe0
-	jYzwMYh9qISQ7HRBZuOGv8KYN4pc0511pa8LbJVFFzdn07yv4eTxddyI2y6GDZ7RyUxJ
-	t89Q==
+	h=mime-version:in-reply-to:references:from:date:message-id:subject:to
+	:cc; bh=+jvNqa49bTxArfyIdQCQNi5LDaPXVSCG6/MTFbzfG/U=;
+	b=KIRLJ3gLZ4lqvSC9mQ8pZw8NZ3PuTvEHO7wbezbRBFi6wmwbKekaD+JHgBfp6fBYuO
+	WEeU4r5JN7VtiKrlMPZv3tt7WF4o00ZM4q1G5SRWZ7F9f+al7pqcbFePMIN0/V1xbSB9
+	wI/cMH9/7xqMcWULM/RDE3710K5KRmotEvJqNOh2ZISvB4FWQctmUnjFAzHr6w5PWQAx
+	PFJDyr7NdxXbke3Nb18Se5z89GELBmUC/hn4g+1frVov/m/4mGb1Ka/wt19jEu2yW7Kl
+	dzJfL4JU/XiNbO94phMnoOsyGsuwfwkhQpJ9IDAI2WEPzhOjAXuOgookR5b4X8qTcYKZ
+	7dAQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20161025;
-	h=x-gm-message-state:mime-version:references:in-reply-to:from:date
+	h=x-gm-message-state:mime-version:in-reply-to:references:from:date
 	:message-id:subject:to:cc;
-	bh=2kUjN3VbYMMa9cTWgwIaoaDNZVSSvs+1NHmfsb72feo=;
-	b=EVphVgwG4/64nFZ6L589SG3R99xl2CY7OaPKLaJ9J7AAxi+7sTqoBC3Mtdws5kc1bM
-	l0d+xIK+fjFuMePpxnIEdIlXAE1QXe5n5QDZQ5MnkDcfwfS3sVoj3N25oNAGQ5M/aAMS
-	GTqH5iCpemooCKhuL4e9rsuYBefpkLRFtgEH9ZU4Y9/GXOGgRbm17up8hI16jQll6smo
-	JAuoWcMHkJwKKVfYjiCKuZZd6963jdpd3T86/QeqqVYcLVI/eBFakwLwxr15r0+t/MuV
-	tAXQ+cJ5Y40Y0Gat5j7Imw7K8wckiwpzX8QLBImBLnu3z/P8MztwlEgBTLgVbwiEIW8V
-	ei5A==
-X-Gm-Message-State: AFeK/H39IGrJy/igl+gh4JfDcfEK3qaLmSk+DCnoO9sGqnNuTMzjr7EoJHU0yuONLoNv7jNun1Y6adfOprk4wA==
-X-Received: by 10.37.73.5 with SMTP id w5mr8163142yba.87.1491121650991; Sun,
-	02 Apr 2017 01:27:30 -0700 (PDT)
+	bh=+jvNqa49bTxArfyIdQCQNi5LDaPXVSCG6/MTFbzfG/U=;
+	b=BylVeiCE4b+0tArqUTdM7WCCxnILQ/3QKYnyH/7xAzY5SMm+stPwCvePy8UqP/gDhd
+	p/jMm04ZBb+6dh1HMC3pfS0KpXuIxWmg44MJOOpO53/dIiI2LPcff93kdxgbYG0AaJ4y
+	9cxVLsXrJuchv7n9X2Y/DMltKsMBxE3gUzL63OsvAzvZ6ZChGonyImLpKKJ2tS0DXp3U
+	dP5yMNmA7Y9cf+pKyxKltSyna2JF4c8mCLR+ERpegeV/V3O4uGLslWikMEZSO9yoJTe0
+	jA7E6enDZboDhcfEaUss8Ec/9R16WjpljIq+UieKHzc0XKMJyLnD9hQk8DJmdtXETNRT
+	GRCA==
+X-Gm-Message-State: AFeK/H3KV10eht3mSYdMjD+Tnzh42aJaGyH8amjpIedJl53Q8XnbZ3o1fmJQO+rLj969Hompc+XaRZrRArZR1g==
+X-Received: by 10.31.183.19 with SMTP id h19mr5074005vkf.110.1491156346125;
+	Sun, 02 Apr 2017 11:05:46 -0700 (PDT)
 MIME-Version: 1.0
-References: <d042fbf2-a614-a405-815b-73c7fe37af28@gmail.com>
-	<1491060259-3112-1-git-send-email-arvidjaar@gmail.com>
-In-Reply-To: <1491060259-3112-1-git-send-email-arvidjaar@gmail.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Sun, 02 Apr 2017 08:27:20 +0000
-Message-ID: <CAEaD8JN88fv1hCgYtY4BrDzgkHt2-ccPcSYcShZxJE3XMjGbfg@mail.gmail.com>
-Subject: Re: [PATCH] acpi: add missing efi_call wrapper to acpi command
-To: Andrey Borzenkov <arvidjaar@gmail.com>,
-	The development of GRUB 2 <grub-devel@gnu.org>
-Cc: Nando Eva <nando4eva@ymail.com>
-Content-Type: multipart/alternative; boundary=94eb2c0928d8530a6e054c2ad0d9
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 2607:f8b0:4002:c09::242
+Received: by 10.159.54.233 with HTTP; Sun, 2 Apr 2017 11:05:45 -0700 (PDT)
+In-Reply-To: <CAOifn+3FyCx=ALCnyUeAy8BiwbiBonUjj_MDR849NQbyY-1MeQ@mail.gmail.com>
+References: <CAOifn+3gTwnp_u5Z_5DLcEX=XwWo6c_tC8GgzzvQvnYEqHsSBg@mail.gmail.com>
+	<CAOifn+281=_+w9cvyU2ztEp=ix_o44aCG7RPuNuKsnAoVFNv+g@mail.gmail.com>
+	<CAA91j0UNn=3qjj92yNemx+kg6qCBAbCzc-EJLCQYsP5z4UZnWQ@mail.gmail.com>
+	<CAEYzJUH6UMEUv-_BzeBih+fs32qeX2qT4ktZ074uEHBXz87+YQ@mail.gmail.com>
+	<CAOifn+0M519+xF-pcM_dBtEWydHTwdQNgkz2u1O3AvaoG2O+CA@mail.gmail.com>
+	<fd49791b-dc92-fa6b-88d8-9e6e2428a69d@gmail.com>
+	<CAOifn+3Q=fdB1hEk2tceL26rDZm-d3eD-9Ddd9wZeszuTDo51g@mail.gmail.com>
+	<CAOifn+2tYtaX4ZE2xDagSOPHXsd+J5miGAPC1SB6bn5SDtGTaQ@mail.gmail.com>
+	<CAEYzJUFhKtPqVUL=CYf=zxro-YKgWPgULoaTDHqg2siq+YBNGA@mail.gmail.com>
+	<CAOifn+3=-xcd1wDPoxkEPfHOTHne=_a7UA8R1qjvJRpgNGZgLg@mail.gmail.com>
+	<CAEYzJUHqEynNPatwXm79zHw13VcrwsHNxq6dYZOEhBijD1tTSw@mail.gmail.com>
+	<CAOifn+3FyCx=ALCnyUeAy8BiwbiBonUjj_MDR849NQbyY-1MeQ@mail.gmail.com>
+From: Gailu Singh <gailu96@gmail.com>
+Date: Sun, 2 Apr 2017 23:35:45 +0530
+Message-ID: <CAOifn+3y3E-ZE9_nWCtPMdX3KJNyyb5cmWY5egJaOApzpSQRAQ@mail.gmail.com>
+Subject: Re: USB3.0 XHCI support on GRUB2
+To: =?UTF-8?Q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+Cc: Andrei Borzenkov <arvidjaar@gmail.com>,
+	The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: multipart/alternative; boundary=001a1143a44a50c489054c32e48a
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 2607:f8b0:400c:c05::233
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -63,153 +73,264 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 02 Apr 2017 08:27:39 -0000
+X-List-Received-Date: Sun, 02 Apr 2017 18:05:52 -0000
 
---94eb2c0928d8530a6e054c2ad0d9
+--001a1143a44a50c489054c32e48a
 Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-On Sat, Apr 1, 2017, 05:24 Andrei Borzenkov <arvidjaar@gmail.com> wrote:
+Hi Bj=C3=B8rn,
 
-> Fixed loading of ACPI tables on EFI (side effect was apparent memory
-> corruption ranging from unpredictable behavior to system reset).
->
-> Reported by Nando Eva <nando4eva@ymail.com>
->
-> ---
->
-> @Nando: please test this patch. It fixed loading for me at least on
-> QEMU/OVMF. It conflicts with lsacpi patch, but you can actually
-> verify that RSDP was updated by using "lsefisystab" in grub.
->
-> @Vladimir: this looks like 2.02 material as it was obviously wrong.
->
-Agreed, go ahead.
+This is to confirm you that xhci worked fine on my board with pen drive
+though still my usb keyboard is not working but that is not so critical and
+will look in to that later. It was the problem at my end while including
+the module in my elf image.
 
-> It does not fix weird behavior on physical system (loss of partitions
-> afetr loading table using "acpi"); unfortunately, I cannot reproduce
-> it in QEMU which makes it rather hard to debug. This smells like yet
-> another meory corruption.
+Thanks for your great effort on this.
+
+Need some input on naming convention though. when I run ls command I find
+that usb pen drive pluged in to same port is sometime listed as usb1, on
+next reboot usb7, sometime usb5 and so on. Is there a way to fix that usb
+plugged in to same port is always listed as same on every power recycle.
+
+in grub menu if I specify (usb1) next time menu does not work automatically
+and I need to edit it on nearly every power cycle, occasionally it is
+listed with same name as in last power cycle.
+
+Thank you once again for taking initiative on this feature.
+
+On Mon, Mar 6, 2017 at 3:28 PM, Gailu Singh <gailu96@gmail.com> wrote:
+
+> Though I get shell but I am unable to use it as keyboard is not working
+> and serial console also does not work because board has only memory mappe=
+d
+> UART not supported in grub
 >
-> Also our ACPI table mangling code is not clean (e.g. Linux reports
-> FACS two times). Note that ACPI says normal and extended addresses
-> (i.e. DSDT/XDSDT and FACS/XFACS) are mutually exclusive, while we
-> set both to non-zero. This strictly speaking violates specs.
+> There seems to be two controller with vendor and device id as follows
+> 8086:5aa8
+> 8086:5aaa
 >
->  grub-core/commands/acpi.c | 8 ++++----
->  1 file changed, 4 insertions(+), 4 deletions(-)
+> This is based on lspci output on Linux
 >
-> diff --git a/grub-core/commands/acpi.c b/grub-core/commands/acpi.c
-> index b5c2f27..9f02f22 100644
-> --- a/grub-core/commands/acpi.c
-> +++ b/grub-core/commands/acpi.c
-> @@ -761,10 +761,10 @@ grub_cmd_acpi (struct grub_extcmd_context *ctxt, int
-> argc, char **args)
->      struct grub_efi_guid acpi = GRUB_EFI_ACPI_TABLE_GUID;
->      struct grub_efi_guid acpi20 = GRUB_EFI_ACPI_20_TABLE_GUID;
+> root@localhost:~# lspci -nn
+> 00:00.0 Host bridge [0600]: Intel Corporation Device [8086:5af0] (rev 0b)
+> 00:00.1 Signal processing controller [1180]: Intel Corporation Device
+> [8086:5a8c] (rev 0b)
+> 00:02.0 VGA compatible controller [0300]: Intel Corporation Device
+> [8086:5a84] (rev 0b)
+> 00:0e.0 Audio device [0403]: Intel Corporation Device [8086:5a98] (rev 0b=
+)
+> 00:0f.0 Communication controller [0780]: Intel Corporation Device
+> [8086:5a9a] (rev 0b)
+> 00:11.0 Unclassified device [0050]: Intel Corporation Device [8086:5aa2]
+> (rev 0b)
+> 00:12.0 SATA controller [0106]: Intel Corporation Device [8086:5ae3] (rev
+> 0b)
+> 00:13.0 PCI bridge [0604]: Intel Corporation Device [8086:5ad8] (rev fb)
+> 00:13.2 PCI bridge [0604]: Intel Corporation Device [8086:5ada] (rev fb)
+> 00:13.3 PCI bridge [0604]: Intel Corporation Device [8086:5adb] (rev fb)
+> 00:14.0 PCI bridge [0604]: Intel Corporation Device [8086:5ad6] (rev fb)
+> 00:14.1 PCI bridge [0604]: Intel Corporation Device [8086:5ad7] (rev fb)
+> 00:15.0 USB controller [0c03]: Intel Corporation Device [8086:5aa8] (rev
+> 0b)
+> 00:15.1 USB controller [0c03]: Intel Corporation Device [8086:5aaa] (rev
+> 0b)
+> 00:16.0 Signal processing controller [1180]: Intel Corporation Device
+> [8086:5aac] (rev 0b)
+> 00:16.1 Signal processing controller [1180]: Intel Corporation Device
+> [8086:5aae] (rev 0b)
+> 00:16.2 Signal processing controller [1180]: Intel Corporation Device
+> [8086:5ab0] (rev 0b)
+> 00:16.3 Signal processing controller [1180]: Intel Corporation Device
+> [8086:5ab2] (rev 0b)
+> 00:17.0 Signal processing controller [1180]: Intel Corporation Device
+> [8086:5ab4] (rev 0b)
+> 00:17.1 Signal processing controller [1180]: Intel Corporation Device
+> [8086:5ab6] (rev 0b)
+> 00:17.2 Signal processing controller [1180]: Intel Corporation Device
+> [8086:5ab8] (rev 0b)
+> 00:17.3 Signal processing controller [1180]: Intel Corporation Device
+> [8086:5aba] (rev 0b)
+> 00:18.0 Signal processing controller [1180]: Intel Corporation Device
+> [8086:5abc] (rev 0b)
+> 00:18.1 Signal processing controller [1180]: Intel Corporation Device
+> [8086:5abe] (rev 0b)
+> 00:18.2 Signal processing controller [1180]: Intel Corporation Device
+> [8086:5ac0] (rev 0b)
+> 00:18.3 Signal processing controller [1180]: Intel Corporation Device
+> [8086:5aee] (rev 0b)
+> 00:19.0 Signal processing controller [1180]: Intel Corporation Device
+> [8086:5ac2] (rev 0b)
+> 00:19.1 Signal processing controller [1180]: Intel Corporation Device
+> [8086:5ac4] (rev 0b)
+> 00:19.2 Signal processing controller [1180]: Intel Corporation Device
+> [8086:5ac6] (rev 0b)
+> 00:1b.0 SD Host controller [0805]: Intel Corporation Device [8086:5aca]
+> (rev 0b)
+> 00:1c.0 SD Host controller [0805]: Intel Corporation Device [8086:5acc]
+> (rev 0b)
+> 00:1e.0 SD Host controller [0805]: Intel Corporation Device [8086:5ad0]
+> (rev 0b)
+> 00:1f.0 ISA bridge [0601]: Intel Corporation Device [8086:5ae8] (rev 0b)
+> 00:1f.1 SMBus [0c05]: Intel Corporation Device [8086:5ad4] (rev 0b)
+> 02:00.0 Ethernet controller [0200]: Intel Corporation I210 Gigabit Networ=
+k
+> Connection [8086:157b] (rev 03)
+> root@localhost:~#
 >
-> -    grub_efi_system_table->boot_services->install_configuration_table
-> -      (&acpi20, grub_acpi_get_rsdpv2 ());
-> -    grub_efi_system_table->boot_services->install_configuration_table
-> -      (&acpi, grub_acpi_get_rsdpv1 ());
-> +    efi_call_2
-> (grub_efi_system_table->boot_services->install_configuration_table,
-> +      &acpi20, grub_acpi_get_rsdpv2 ());
-> +    efi_call_2
-> (grub_efi_system_table->boot_services->install_configuration_table,
-> +      &acpi, grub_acpi_get_rsdpv1 ());
->    }
->  #endif
+> On Mon, Mar 6, 2017 at 3:13 PM, Bj=C3=B8rn Forsman <bjorn.forsman@gmail.c=
+om>
+> wrote:
 >
-> --
-> tg: (8014b7b..) u/acpi-efi_call (depends on: master)
+>> On 5 March 2017 at 18:22, Gailu Singh <gailu96@gmail.com> wrote:
+>> > git clone https://github.com/bjornfor/grub/
+>> > git checkout add-coreboot-xhci-driver-2nd-attempt-v2
+>> > ./autogen.sh
+>> > ./configure --with-platform=3Dcoreboot
+>> > make
+>> > ------------------
+>> >
+>> > BTW I changed the include directive in C files just to compile it and
+>> would
+>> > like to update that I included xhci module in grub.elf but there is no
+>> sign
+>> > of life on USB keyboard that is connected to USB3.0 on Intel Oxbohill
+>> CRB
+>> > (Apollolake SOC).
+>>
+>> Just for reference, what is the PCI product and device ID of that
+>> controller? If you get to the grub shell, type "xhci" to view it.
+>>
+>> Best regards,
+>> Bj=C3=B8rn Forsman
+>>
+>
 >
 
---94eb2c0928d8530a6e054c2ad0d9
+--001a1143a44a50c489054c32e48a
 Content-Type: text/html; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-<br><br><div class=3D"gmail_quote"><div dir=3D"ltr">On Sat, Apr 1, 2017, 05=
-:24 Andrei Borzenkov &lt;<a href=3D"mailto:arvidjaar@gmail.com">arvidjaar@g=
-mail.com</a>&gt; wrote:<br></div><blockquote class=3D"gmail_quote" style=3D=
-"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">Fixed loadi=
-ng of ACPI tables on EFI (side effect was apparent memory<br class=3D"gmail=
-_msg">
-corruption ranging from unpredictable behavior to system reset).<br class=
-=3D"gmail_msg">
-<br class=3D"gmail_msg">
-Reported by Nando Eva &lt;<a href=3D"mailto:nando4eva@ymail.com" class=3D"g=
-mail_msg" target=3D"_blank">nando4eva@ymail.com</a>&gt;<br class=3D"gmail_m=
-sg">
-<br class=3D"gmail_msg">
----<br class=3D"gmail_msg">
-<br class=3D"gmail_msg">
-@Nando: please test this patch. It fixed loading for me at least on<br clas=
-s=3D"gmail_msg">
-QEMU/OVMF. It conflicts with lsacpi patch, but you can actually<br class=3D=
-"gmail_msg">
-verify that RSDP was updated by using &quot;lsefisystab&quot; in grub.<br c=
-lass=3D"gmail_msg">
-<br class=3D"gmail_msg">
-@Vladimir: this looks like 2.02 material as it was obviously wrong.<br clas=
-s=3D"gmail_msg"></blockquote></div><div>Agreed, go ahead.</div><div class=
-=3D"gmail_quote"><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8=
-ex;border-left:1px #ccc solid;padding-left:1ex">
-It does not fix weird behavior on physical system (loss of partitions<br cl=
-ass=3D"gmail_msg">
-afetr loading table using &quot;acpi&quot;); unfortunately, I cannot reprod=
-uce<br class=3D"gmail_msg">
-it in QEMU which makes it rather hard to debug. This smells like yet<br cla=
-ss=3D"gmail_msg">
-another meory corruption.<br class=3D"gmail_msg">
-<br class=3D"gmail_msg">
-Also our ACPI table mangling code is not clean (e.g. Linux reports<br class=
-=3D"gmail_msg">
-FACS two times). Note that ACPI says normal and extended addresses<br class=
-=3D"gmail_msg">
-(i.e. DSDT/XDSDT and FACS/XFACS) are mutually exclusive, while we<br class=
-=3D"gmail_msg">
-set both to non-zero. This strictly speaking violates specs.<br class=3D"gm=
-ail_msg">
-<br class=3D"gmail_msg">
-=C2=A0grub-core/commands/acpi.c | 8 ++++----<br class=3D"gmail_msg">
-=C2=A01 file changed, 4 insertions(+), 4 deletions(-)<br class=3D"gmail_msg=
-">
-<br class=3D"gmail_msg">
-diff --git a/grub-core/commands/acpi.c b/grub-core/commands/acpi.c<br class=
-=3D"gmail_msg">
-index b5c2f27..9f02f22 100644<br class=3D"gmail_msg">
---- a/grub-core/commands/acpi.c<br class=3D"gmail_msg">
-+++ b/grub-core/commands/acpi.c<br class=3D"gmail_msg">
-@@ -761,10 +761,10 @@ grub_cmd_acpi (struct grub_extcmd_context *ctxt, int =
-argc, char **args)<br class=3D"gmail_msg">
-=C2=A0 =C2=A0 =C2=A0struct grub_efi_guid acpi =3D GRUB_EFI_ACPI_TABLE_GUID;=
-<br class=3D"gmail_msg">
-=C2=A0 =C2=A0 =C2=A0struct grub_efi_guid acpi20 =3D GRUB_EFI_ACPI_20_TABLE_=
-GUID;<br class=3D"gmail_msg">
-<br class=3D"gmail_msg">
--=C2=A0 =C2=A0 grub_efi_system_table-&gt;boot_services-&gt;install_configur=
-ation_table<br class=3D"gmail_msg">
--=C2=A0 =C2=A0 =C2=A0 (&amp;acpi20, grub_acpi_get_rsdpv2 ());<br class=3D"g=
-mail_msg">
--=C2=A0 =C2=A0 grub_efi_system_table-&gt;boot_services-&gt;install_configur=
-ation_table<br class=3D"gmail_msg">
--=C2=A0 =C2=A0 =C2=A0 (&amp;acpi, grub_acpi_get_rsdpv1 ());<br class=3D"gma=
-il_msg">
-+=C2=A0 =C2=A0 efi_call_2 (grub_efi_system_table-&gt;boot_services-&gt;inst=
-all_configuration_table,<br class=3D"gmail_msg">
-+=C2=A0 =C2=A0 =C2=A0 &amp;acpi20, grub_acpi_get_rsdpv2 ());<br class=3D"gm=
-ail_msg">
-+=C2=A0 =C2=A0 efi_call_2 (grub_efi_system_table-&gt;boot_services-&gt;inst=
-all_configuration_table,<br class=3D"gmail_msg">
-+=C2=A0 =C2=A0 =C2=A0 &amp;acpi, grub_acpi_get_rsdpv1 ());<br class=3D"gmai=
-l_msg">
-=C2=A0 =C2=A0}<br class=3D"gmail_msg">
-=C2=A0#endif<br class=3D"gmail_msg">
-<br class=3D"gmail_msg">
---<br class=3D"gmail_msg">
-tg: (8014b7b..) u/acpi-efi_call (depends on: master)<br class=3D"gmail_msg"=
+<div dir=3D"ltr">Hi=C2=A0<span style=3D"font-size:12.8px">Bj=C3=B8rn,</span=
+><div><span style=3D"font-size:12.8px"><br></span></div><div><span style=3D=
+"font-size:12.8px">This is to confirm you that xhci worked fine on my board=
+ with pen drive though still my usb keyboard is not working but that is not=
+ so critical and will look in to that later. It was the problem at my end w=
+hile including the module in my elf image.=C2=A0</span></div><div><span sty=
+le=3D"font-size:12.8px"><br></span></div><div><span style=3D"font-size:12.8=
+px">Thanks for your great effort on this.</span></div><div><span style=3D"f=
+ont-size:12.8px"><br></span></div><div>Need some input on naming convention=
+ though. when I run ls command I find that usb pen drive pluged in to same =
+port is sometime listed as usb1, on next reboot usb7, sometime usb5 and so =
+on. Is there a way to fix that usb plugged in to same port is always listed=
+ as same on every power recycle.</div><div><br></div><div>in grub menu if I=
+ specify (usb1) next time menu does not work automatically and I need to ed=
+it it on nearly every power cycle, occasionally it is listed with same name=
+ as in last power cycle.</div><div><br></div><div>Thank you once again for =
+taking initiative on this feature.=C2=A0<br></div></div><div class=3D"gmail=
+_extra"><br><div class=3D"gmail_quote">On Mon, Mar 6, 2017 at 3:28 PM, Gail=
+u Singh <span dir=3D"ltr">&lt;<a href=3D"mailto:gailu96@gmail.com" target=
+=3D"_blank">gailu96@gmail.com</a>&gt;</span> wrote:<br><blockquote class=3D=
+"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding=
+-left:1ex"><div dir=3D"ltr"><div>Though I get shell but I am unable to use =
+it as keyboard is not working and serial console also does not work because=
+ board has only memory mapped UART not supported in grub</div><div><br></di=
+v><div>There seems to be two controller with vendor and device id as follow=
+s</div><div><span style=3D"font-size:12.8px">8086:5aa8</span><br></div><div=
+><span style=3D"font-size:12.8px">8086:5aaa</span><span style=3D"font-size:=
+12.8px"><br></span></div><div><span style=3D"font-size:12.8px"><br></span><=
+/div><div><span style=3D"font-size:12.8px">This is based on lspci output on=
+ Linux</span></div><div><br></div><div><div style=3D"font-size:12.8px">root=
+@localhost:~# lspci -nn</div><div style=3D"font-size:12.8px">00:00.0 Host b=
+ridge [0600]: Intel Corporation Device [8086:5af0] (rev 0b)</div><div style=
+=3D"font-size:12.8px">00:00.1 Signal processing controller [1180]: Intel Co=
+rporation Device [8086:5a8c] (rev 0b)</div><div style=3D"font-size:12.8px">=
+00:02.0 VGA compatible controller [0300]: Intel Corporation Device [8086:5a=
+84] (rev 0b)</div><div style=3D"font-size:12.8px">00:0e.0 Audio device [040=
+3]: Intel Corporation Device [8086:5a98] (rev 0b)</div><div style=3D"font-s=
+ize:12.8px">00:0f.0 Communication controller [0780]: Intel Corporation Devi=
+ce [8086:5a9a] (rev 0b)</div><div style=3D"font-size:12.8px">00:11.0 Unclas=
+sified device [0050]: Intel Corporation Device [8086:5aa2] (rev 0b)</div><d=
+iv style=3D"font-size:12.8px">00:12.0 SATA controller [0106]: Intel Corpora=
+tion Device [8086:5ae3] (rev 0b)</div><div style=3D"font-size:12.8px">00:13=
+.0 PCI bridge [0604]: Intel Corporation Device [8086:5ad8] (rev fb)</div><d=
+iv style=3D"font-size:12.8px">00:13.2 PCI bridge [0604]: Intel Corporation =
+Device [8086:5ada] (rev fb)</div><div style=3D"font-size:12.8px">00:13.3 PC=
+I bridge [0604]: Intel Corporation Device [8086:5adb] (rev fb)</div><div st=
+yle=3D"font-size:12.8px">00:14.0 PCI bridge [0604]: Intel Corporation Devic=
+e [8086:5ad6] (rev fb)</div><div style=3D"font-size:12.8px">00:14.1 PCI bri=
+dge [0604]: Intel Corporation Device [8086:5ad7] (rev fb)</div><div style=
+=3D"font-size:12.8px">00:15.0 USB controller [0c03]: Intel Corporation Devi=
+ce [8086:5aa8] (rev 0b)</div><div style=3D"font-size:12.8px">00:15.1 USB co=
+ntroller [0c03]: Intel Corporation Device [8086:5aaa] (rev 0b)</div><div st=
+yle=3D"font-size:12.8px">00:16.0 Signal processing controller [1180]: Intel=
+ Corporation Device [8086:5aac] (rev 0b)</div><div style=3D"font-size:12.8p=
+x">00:16.1 Signal processing controller [1180]: Intel Corporation Device [8=
+086:5aae] (rev 0b)</div><div style=3D"font-size:12.8px">00:16.2 Signal proc=
+essing controller [1180]: Intel Corporation Device [8086:5ab0] (rev 0b)</di=
+v><div style=3D"font-size:12.8px">00:16.3 Signal processing controller [118=
+0]: Intel Corporation Device [8086:5ab2] (rev 0b)</div><div style=3D"font-s=
+ize:12.8px">00:17.0 Signal processing controller [1180]: Intel Corporation =
+Device [8086:5ab4] (rev 0b)</div><div style=3D"font-size:12.8px">00:17.1 Si=
+gnal processing controller [1180]: Intel Corporation Device [8086:5ab6] (re=
+v 0b)</div><div style=3D"font-size:12.8px">00:17.2 Signal processing contro=
+ller [1180]: Intel Corporation Device [8086:5ab8] (rev 0b)</div><div style=
+=3D"font-size:12.8px">00:17.3 Signal processing controller [1180]: Intel Co=
+rporation Device [8086:5aba] (rev 0b)</div><div style=3D"font-size:12.8px">=
+00:18.0 Signal processing controller [1180]: Intel Corporation Device [8086=
+:5abc] (rev 0b)</div><div style=3D"font-size:12.8px">00:18.1 Signal process=
+ing controller [1180]: Intel Corporation Device [8086:5abe] (rev 0b)</div><=
+div style=3D"font-size:12.8px">00:18.2 Signal processing controller [1180]:=
+ Intel Corporation Device [8086:5ac0] (rev 0b)</div><div style=3D"font-size=
+:12.8px">00:18.3 Signal processing controller [1180]: Intel Corporation Dev=
+ice [8086:5aee] (rev 0b)</div><div style=3D"font-size:12.8px">00:19.0 Signa=
+l processing controller [1180]: Intel Corporation Device [8086:5ac2] (rev 0=
+b)</div><div style=3D"font-size:12.8px">00:19.1 Signal processing controlle=
+r [1180]: Intel Corporation Device [8086:5ac4] (rev 0b)</div><div style=3D"=
+font-size:12.8px">00:19.2 Signal processing controller [1180]: Intel Corpor=
+ation Device [8086:5ac6] (rev 0b)</div><div style=3D"font-size:12.8px">00:1=
+b.0 SD Host controller [0805]: Intel Corporation Device [8086:5aca] (rev 0b=
+)</div><div style=3D"font-size:12.8px">00:1c.0 SD Host controller [0805]: I=
+ntel Corporation Device [8086:5acc] (rev 0b)</div><div style=3D"font-size:1=
+2.8px">00:1e.0 SD Host controller [0805]: Intel Corporation Device [8086:5a=
+d0] (rev 0b)</div><div style=3D"font-size:12.8px">00:1f.0 ISA bridge [0601]=
+: Intel Corporation Device [8086:5ae8] (rev 0b)</div><div style=3D"font-siz=
+e:12.8px">00:1f.1 SMBus [0c05]: Intel Corporation Device [8086:5ad4] (rev 0=
+b)</div><div style=3D"font-size:12.8px">02:00.0 Ethernet controller [0200]:=
+ Intel Corporation I210 Gigabit Network Connection [8086:157b] (rev 03)</di=
+v><div style=3D"font-size:12.8px">root@localhost:~#</div></div></div><div c=
+lass=3D"HOEnZb"><div class=3D"h5"><div class=3D"gmail_extra"><br><div class=
+=3D"gmail_quote">On Mon, Mar 6, 2017 at 3:13 PM, Bj=C3=B8rn Forsman <span d=
+ir=3D"ltr">&lt;<a href=3D"mailto:bjorn.forsman@gmail.com" target=3D"_blank"=
+>bjorn.forsman@gmail.com</a>&gt;</span> wrote:<br><blockquote class=3D"gmai=
+l_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left=
+:1ex"><span>On 5 March 2017 at 18:22, Gailu Singh &lt;<a href=3D"mailto:gai=
+lu96@gmail.com" target=3D"_blank">gailu96@gmail.com</a>&gt; wrote:<br>
+&gt; git clone <a href=3D"https://github.com/bjornfor/grub/" rel=3D"norefer=
+rer" target=3D"_blank">https://github.com/bjornfor/gr<wbr>ub/</a><br>
+&gt; git checkout add-coreboot-xhci-driver-2nd-a<wbr>ttempt-v2<br>
+&gt; ./autogen.sh<br>
+&gt; ./configure --with-platform=3Dcoreboot<br>
+&gt; make<br>
+&gt; ------------------<br>
+&gt;<br>
+&gt; BTW I changed the include directive in C files just to compile it and =
+would<br>
+&gt; like to update that I included xhci module in grub.elf but there is no=
+ sign<br>
+&gt; of life on USB keyboard that is connected to USB3.0 on Intel Oxbohill =
+CRB<br>
+&gt; (Apollolake SOC).<br>
+<br>
+</span>Just for reference, what is the PCI product and device ID of that<br=
 >
-</blockquote></div>
+controller? If you get to the grub shell, type &quot;xhci&quot; to view it.=
+<br>
+<br>
+Best regards,<br>
+Bj=C3=B8rn Forsman<br>
+</blockquote></div><br></div>
+</div></div></blockquote></div><br></div>
 
---94eb2c0928d8530a6e054c2ad0d9--
+--001a1143a44a50c489054c32e48a--
 
