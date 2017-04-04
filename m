@@ -1,63 +1,68 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1cvRJG-0002wf-IZ
-	for mharc-grub-devel@gnu.org; Tue, 04 Apr 2017 12:27:58 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:54471)
+	id 1cvT1y-0000uB-VY
+	for mharc-grub-devel@gnu.org; Tue, 04 Apr 2017 14:18:14 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:34603)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1cvRJE-0002wW-QK
-	for grub-devel@gnu.org; Tue, 04 Apr 2017 12:27:57 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1cvT1w-0000u2-HE
+	for grub-devel@gnu.org; Tue, 04 Apr 2017 14:18:13 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1cvRJB-0005PO-Nt
-	for grub-devel@gnu.org; Tue, 04 Apr 2017 12:27:56 -0400
-Received: from mail-lf0-x241.google.com ([2a00:1450:4010:c07::241]:32936)
+	(envelope-from <arvidjaar@gmail.com>) id 1cvT1s-0007V4-Gw
+	for grub-devel@gnu.org; Tue, 04 Apr 2017 14:18:12 -0400
+Received: from mail-lf0-x231.google.com ([2a00:1450:4010:c07::231]:33011)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <arvidjaar@gmail.com>) id 1cvRJB-0005Om-GW
-	for grub-devel@gnu.org; Tue, 04 Apr 2017 12:27:53 -0400
-Received: by mail-lf0-x241.google.com with SMTP id r36so15984913lfi.0
-	for <grub-devel@gnu.org>; Tue, 04 Apr 2017 09:27:53 -0700 (PDT)
+	(Exim 4.71) (envelope-from <arvidjaar@gmail.com>) id 1cvT1s-0007Uq-99
+	for grub-devel@gnu.org; Tue, 04 Apr 2017 14:18:08 -0400
+Received: by mail-lf0-x231.google.com with SMTP id h125so97587250lfe.0
+	for <grub-devel@gnu.org>; Tue, 04 Apr 2017 11:18:08 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
 	h=subject:to:references:from:message-id:date:user-agent:mime-version
-	:in-reply-to:content-transfer-encoding;
-	bh=WFbh6FGpY41B1h47JpM2/w8YVc6GXJAByMZTCpwHo7U=;
-	b=eeoP+2oYvog/YLL1NjvGVLGtIVQFMHiaqQYCyzbhjhBbpDfu8ZZLpmYDQ9926N7Gfr
-	1CmlmfpmAesblsV1El0xFOFMlmfE+X6vLdfO8cV/8CzxLgs+UVn9omyWp3ldtVwA8703
-	eIn/W+f5GFnK47+x3HQEtp9vg7QO5JU08TShwnhzsEGqUGmHbpATWrqjWloWLCEz0Hvn
-	uAGvwoUP1pclyDu4whYwv1+tVBzRqMqIqQU9yzm77xbZhPS/A9sT4fdqJz7yVuOAfc5t
-	xCV79HJE4LGMG8TXf18oomOM42MN1NHSTB1FAtOnlI4GBz8GzBSa0dM3UNCD0sr+rGcU
-	ZGVw==
+	:in-reply-to; bh=z6v0LTcr+uU1xA2fbQrAosO4AtmsEEZSjnetUdgXF44=;
+	b=hqMKas7o+q479Ci6bcqisDTDtskz+02EfATFyUCdbOR0U8cfgjUsBu68pPvVwc6LMG
+	iW6UNYFwDBQqmD9OWA8smvIFU/VOTtcPnFalowCeGwAEtQodsQbCsLMimeZKSpZPjisw
+	n7R456SL4BZSmZVVsoadi+Mdsibn+gVBWXRMVFJn0abccRfs30F3eWVRlRX0cUcnBHRR
+	iSplOCXQ/kh4t/N26+Bvo735nSNX5PghK/yGw8ksc/F/Wrk2Put6hI1MYMv6FoKAN0Ag
+	27iQasvME28a+QKGR1x5e0Uk1mZzJUANeSvm59YV35KcdYKEohH1eXSzL3Ol6k9u83H1
+	2lCg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20161025;
 	h=x-gm-message-state:subject:to:references:from:message-id:date
-	:user-agent:mime-version:in-reply-to:content-transfer-encoding;
-	bh=WFbh6FGpY41B1h47JpM2/w8YVc6GXJAByMZTCpwHo7U=;
-	b=MQ6+B2++ntWWIW52dH5jW7ym3rxoQOm3itKJlj4RMrb9ozj/G7ukhwmVsMIp5g8s9H
-	pRi8BKtxPaB/iVRvIltHkWbIIS8NJVlFC4x9qYy1fScxLc1OS9xUfVchf9u5HDboGbuQ
-	yde4xEqODWGiFk6FNxz9oTY4w2SSMXY/KJhESRo5k1DRmJnel1NW3Y5gfUb+0SBxD55w
-	SmatJmWWiiVE11reJCHbSwFC9Y53x6c1nGxaWc5q5LjOx7vGdaURKVPJQ0fxp7uzSmrM
-	zzDbDYeIyF96lwimC1emDyik3fX/dah58rbEIv1Z7j37QRcfWJqA2ZInlpHQElNsHWBp
-	cSiA==
-X-Gm-Message-State: AFeK/H2vt5hzxeUVcE9WnRprjRDi70ZDM7Tdi2EYehDL/RrnX/tXlVG0sDA9qo0X+Li+tQ==
-X-Received: by 10.25.201.74 with SMTP id z71mr7740091lff.108.1491323271514;
-	Tue, 04 Apr 2017 09:27:51 -0700 (PDT)
+	:user-agent:mime-version:in-reply-to;
+	bh=z6v0LTcr+uU1xA2fbQrAosO4AtmsEEZSjnetUdgXF44=;
+	b=Ah+dwTuRQW4F9wQus6cQu58vrF61bbYxLP/EjU44GEj9uKyGpxei7EypVCD2oXX6al
+	vbfORcexcwrwUdFEksclZpP0P6PKqWqfya746HVKQDNeXr+XtxcMd+0sjqWUSFgeNVtU
+	5yXYWUxRSxKy+rOeCxf7uaw5+rsBBHl1JFTbqrSAv/FH++2eLLvwQyWEY89emsnr9Z3+
+	fY31qtNCgJO2PqjNopXjMKALKQUYKawWQdgZOusj73pdrQDBRsV2BJeoPlqPNZd+9R0o
+	/TOadNoBpm1vo850j6c2pyBep8cF9zLh+3SZ1ymEgyXvEncWy/Mdk/NThlKhsGbBihXQ
+	llgg==
+X-Gm-Message-State: AFeK/H2UZtYZg6GBpAejElUQPntfz97jvjHSDvZgX8RcaS2o9BiaH0DQwQEBIwy9EjHJnA==
+X-Received: by 10.25.89.135 with SMTP id n129mr6779435lfb.180.1491329886632;
+	Tue, 04 Apr 2017 11:18:06 -0700 (PDT)
 Received: from [192.168.1.6] (ppp109-252-90-38.pppoe.spdop.ru. [109.252.90.38])
 	by smtp.gmail.com with ESMTPSA id
-	v30sm3192468ljd.65.2017.04.04.09.27.50 for <grub-devel@gnu.org>
+	b75sm3250373lfh.36.2017.04.04.11.18.05 for <grub-devel@gnu.org>
 	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Tue, 04 Apr 2017 09:27:50 -0700 (PDT)
-Subject: Re: [PATCH] btrfs: avoid "used uninitialized" error with GCC7
-To: grub-devel@gnu.org
-References: <1490978526-13303-1-git-send-email-arvidjaar@gmail.com>
-	<CAEaD8JNmPeJKX4RekgjsSnLCpLUSYanQ7S2JB6huCCZhDA9rZw@mail.gmail.com>
+	Tue, 04 Apr 2017 11:18:05 -0700 (PDT)
+Subject: [PATCH] acpi: do not attempt to create EBDA on EFI (was: Loading DSDT
+	table using 'acpi' or some memory write command?)
+To: The development of GNU GRUB <grub-devel@gnu.org>
+References: <1736729449.4676062.1487865639993.ref@mail.yahoo.com>
+	<1736729449.4676062.1487865639993@mail.yahoo.com>
+	<229125734.2281203.1488194973248@mail.yahoo.com>
+	<144480689.2460565.1488208393781@mail.yahoo.com>
+	<1893359760.2685777.1488219706759@mail.yahoo.com>
+	<967677258.4693596.1490623960099@mail.yahoo.com>
+	<1390664917.8322220.1490809510437@mail.yahoo.com>
+	<d042fbf2-a614-a405-815b-73c7fe37af28@gmail.com>
 From: Andrei Borzenkov <arvidjaar@gmail.com>
-Message-ID: <fa4851bf-ff68-32ba-b98d-d15de7842f73@gmail.com>
-Date: Tue, 4 Apr 2017 19:27:49 +0300
+Message-ID: <b11a23ba-57b2-6095-d4e1-1126f9f4e065@gmail.com>
+Date: Tue, 4 Apr 2017 21:18:04 +0300
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:45.0) Gecko/20100101
 	Thunderbird/45.8.0
 MIME-Version: 1.0
-In-Reply-To: <CAEaD8JNmPeJKX4RekgjsSnLCpLUSYanQ7S2JB6huCCZhDA9rZw@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+In-Reply-To: <d042fbf2-a614-a405-815b-73c7fe37af28@gmail.com>
+Content-Type: multipart/mixed; boundary="------------54C178CB5FA36A4B0FA1A4B8"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2a00:1450:4010:c07::241
+X-Received-From: 2a00:1450:4010:c07::231
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -69,22 +74,66 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 04 Apr 2017 16:27:57 -0000
+X-List-Received-Date: Tue, 04 Apr 2017 18:18:13 -0000
 
-03.04.2017 11:59, Vladimir 'phcoder' Serbinenko пишет:
-> On Fri, Mar 31, 2017, 06:43 Andrei Borzenkov <arvidjaar@gmail.com> wrote:
+This is a multi-part message in MIME format.
+--------------54C178CB5FA36A4B0FA1A4B8
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+01.04.2017 12:09, Andrei Borzenkov пишет:
 > 
->> sblock was local and so considered new variable on every loop
->> iteration.
->>
->> While on it, dynamically allocate buffer to reduce stack usage.
->>
-> Looks good. Did you check all instances sizeof, so we don't have sizeof of
-> pointer?
-> Did you check return paths for free'ing on all of them?
+> I also have rather weird issue that after "acpi dsdt.aml" I lose
+> partitions (only hard disk itself is visible). This is on real hardware
+> (Dell Latitude E5450).
+> 
 > 
 
-There is one common return path, but I committed light version that just
-moves variable out of loop; will commit full version after release.
+Anyone knows why we attempt to write to some arbitrary memory location
+on EFI in the first place?
 
+--------------54C178CB5FA36A4B0FA1A4B8
+Content-Type: text/x-patch;
+ name="acpi-no-ebda-on-efi.patch"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: attachment;
+ filename="acpi-no-ebda-on-efi.patch"
+
+From: Andrei Borzenkov <arvidjaar@gmail.com>
+Subject: [PATCH] acpi: do not attempt to create EBDA on EFI
+
+There is no gurantee that BDA or EBDA on EFI exists; blindly writing
+into memory will likely corrupt it. This fixed problem on Dell Latitude
+E5450, where after loading ACPI table GRUB "lost" all disk partitions.
+
+---
+ grub-core/commands/acpi.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/grub-core/commands/acpi.c b/grub-core/commands/acpi.c
+index 9f02f22..a395d74 100644
+--- a/grub-core/commands/acpi.c
++++ b/grub-core/commands/acpi.c
+@@ -119,7 +119,7 @@ grub_acpi_get_rsdpv1 (void)
+   return grub_machine_acpi_get_rsdpv1 ();
+ }
+ 
+-#if defined (__i386__) || defined (__x86_64__)
++#if defined (__i386__) && !defined (GRUB_MACHINE_EFI)
+ 
+ static inline int
+ iszero (grub_uint8_t *reg, int size)
+@@ -741,7 +741,7 @@ grub_cmd_acpi (struct grub_extcmd_context *ctxt, int argc, char **args)
+     }
+   acpi_tables = 0;
+ 
+-#if defined (__i386__) || defined (__x86_64__)
++#if defined (__i386__) && !defined (GRUB_MACHINE_EFI)
+   if (! state[9].set)
+     {
+       grub_err_t err;
+-- 
+tg: (007f0b4..) u/acpi-skip-ebda-on-efi (depends on: master)
+
+--------------54C178CB5FA36A4B0FA1A4B8--
 
