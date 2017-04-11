@@ -1,58 +1,44 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1cxggS-0002Y7-UQ
-	for mharc-grub-devel@gnu.org; Mon, 10 Apr 2017 17:17:12 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:49908)
+	id 1cxnzw-0003aY-TM
+	for mharc-grub-devel@gnu.org; Tue, 11 Apr 2017 01:05:48 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:56497)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <pali.rohar@gmail.com>) id 1cxeAM-00073j-OX
-	for grub-devel@gnu.org; Mon, 10 Apr 2017 14:35:56 -0400
+	(envelope-from <mat628@protonmail.com>) id 1cxnzt-0003a8-Lw
+	for grub-devel@gnu.org; Tue, 11 Apr 2017 01:05:47 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <pali.rohar@gmail.com>) id 1cxeAJ-0002dm-IT
-	for grub-devel@gnu.org; Mon, 10 Apr 2017 14:35:54 -0400
-Received: from mail-wr0-x244.google.com ([2a00:1450:400c:c0c::244]:35313)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <pali.rohar@gmail.com>)
-	id 1cxeAJ-0002cy-9v
-	for grub-devel@gnu.org; Mon, 10 Apr 2017 14:35:51 -0400
-Received: by mail-wr0-x244.google.com with SMTP id l44so2863840wrc.2
-	for <grub-devel@gnu.org>; Mon, 10 Apr 2017 11:35:49 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
-	h=from:to:cc:subject:date:message-id;
-	bh=G9H+FXCJkMXdklOaAddvZqPo2gvHgECLpohih2QuXiE=;
-	b=rsOoeLYcI+Yw6GF4NrjJaTYNf8KmOQUyVI/cxfw4XzGxoA5CiNdswXB9vNhW1rHBaZ
-	WNsVb1OdqAan+9kSsZ4Wi7LP0iy5uVoD/aDfqbUw8LjpabpqLXBQp5K7E6632XTEgCWb
-	+ZXcUnW9edWpwZ5FJBOwmAPBMDRgcYPYW2GN4hQPR3fmykDyjMunNKGPJ9mV4+6BKw/k
-	5uul2E1hQMoYOPfn1Csc+vrF9lTUckSDS95BspnNjQlJBR9/OQEOLmNW9vNOnX6eIpN7
-	0jEfidNqYZq8+NWGhTKacd8xbIrXY5Hn+Sbn/6tWpOQH59WCXKS6ZmK+u4GAksFqdrfo
-	DWgw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20161025;
-	h=x-gm-message-state:from:to:cc:subject:date:message-id;
-	bh=G9H+FXCJkMXdklOaAddvZqPo2gvHgECLpohih2QuXiE=;
-	b=uSaLwvrsPp5D/a65HjNLeZDh+ADAs3tVv+iFUS1kuMeCRM/rzv+F9TkBHslVn9MnG4
-	b7g60c0TtbMOHGufF9IV4D9limFU0ZWlokr4xzq0hBYwldLjhVdJdcBgTAV/3b4SoHky
-	E/y0STyGJqIkrr+ugG2rT5k4r4HN5bLHdEX8aVzKsIRoneZzz3bdFSyjRyvT0nQHQWt0
-	Hm/qqSJdX69SbW9L3P2DCdPVFrn3BHPf8CWQu6oKsBPDH6PkQqguwQ3mOGhQz16NvJJC
-	5zGVZMhEuFDCFWEXJq6v+nBs1kSiNhQ4WZdaeDkPi6N8ZZhhaH6IcnC5jZBQNd7nrYV2
-	POww==
-X-Gm-Message-State: AN3rC/6a0HyTvwQqMwwdLHhc6XIIZ+qldM8IPwy1BMAkgk0qgaAgMfqtBio9tH4nsCTBvQ==
-X-Received: by 10.223.135.84 with SMTP id 20mr6777119wrz.199.1491849348410;
-	Mon, 10 Apr 2017 11:35:48 -0700 (PDT)
-Received: from Pali-Latitude.lan (pali.kolej.mff.cuni.cz. [78.128.193.202])
-	by smtp.gmail.com with ESMTPSA id
-	x1sm18320259wrd.63.2017.04.10.11.35.46
-	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Mon, 10 Apr 2017 11:35:47 -0700 (PDT)
-From: =?UTF-8?q?Pali=20Roh=C3=A1r?= <pali.rohar@gmail.com>
-To: grub-devel@gnu.org
-Cc: =?UTF-8?q?Pali=20Roh=C3=A1r?= <pali.rohar@gmail.com>
-Subject: [PATCH] * grub-core/fs/udf.c: Add support for UUID
-Date: Mon, 10 Apr 2017 20:35:30 +0200
-Message-Id: <1491849330-10140-1-git-send-email-pali.rohar@gmail.com>
-X-Mailer: git-send-email 1.7.9.5
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 2a00:1450:400c:c0c::244
-X-Mailman-Approved-At: Mon, 10 Apr 2017 17:17:11 -0400
+	(envelope-from <mat628@protonmail.com>) id 1cxnzq-0003LQ-Fb
+	for grub-devel@gnu.org; Tue, 11 Apr 2017 01:05:45 -0400
+Received: from mail3.protonmail.ch ([185.70.40.25]:55580)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <mat628@protonmail.com>)
+	id 1cxnzp-0003Kh-RI; Tue, 11 Apr 2017 01:05:42 -0400
+Date: Tue, 11 Apr 2017 01:05:35 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=default; t=1491887138;
+	bh=SQcTFI5wYC3UdG1YCVxrjkpKfw2yYd0KDSE3ctDB7rs=;
+	h=To:From:Cc:Reply-To:Subject:In-Reply-To:References:Feedback-ID:
+	From;
+	b=nqQ24PjWv8ZItdkwKSdpU6mMUQ2905vf5XZWKMPOG7cl721TdQwfZRm7fDb9m+P5C
+	MdNSRnEYeLIRJcc9oDsOhZTIzbWuwokKQ2C7wdPZq155FFM+hag9VE8yd2yjHPPcDW
+	yen5DwZ5e8+qVfrWqf47ebmzEkNmWwGhAZ04uk4Y=
+To: Xen <list@xenhideout.nl>
+From: Mat628 <mat628@protonmail.com>
+Cc: "help-grub@gnu.org" <help-grub@gnu.org>,
+	The development of GNU GRUB <grub-devel@gnu.org>
+Reply-To: Mat628 <mat628@protonmail.com>
+Subject: Re: Support for plain dm-crypt and detached LUKS header
+Message-ID: <1YxCKR6Qq2mTCuezc571cruS9GZ4fUSsZfHROujIzgLxEAbIWWf9vyuLxakXFEGjFUFV7byActfYDl0QZBNfKqCmgv4PIw2DYdbwwyrxfXA=@protonmail.com>
+In-Reply-To: <1bc0f195bbb6b33a9491fedb95e6148e@xenhideout.nl>
+References: <4gDHpwpSsh5XJ-vHQwcowPqEhqLjNLizrokGB4Tb3SlFV--IOCSIYmogammiHB3CmC1AL9Qa1GLO_05eZeTZoHEKBbyoDDUCk3ImfTGDy98=@protonmail.com>
+	<c25df770-8fe1-a05d-3e2c-400bd8d21eec@gmail.com>
+	<f9qJ4z5XNoOcoiBBHnlaS7MGO2qFm1L76kJOkcZp4NyxwK0ewADyGSfsIslMPjTaagzy7XwutNKZ9Y7ZesiJk0lz1BF7_Fk9VDncP9qdlrY=@protonmail.com>
+	<1bc0f195bbb6b33a9491fedb95e6148e@xenhideout.nl>
+Feedback-ID: OBFzOOUY5MIDQtIqff-brRH7ohkfVDXpy0t6nL8CBxs2gTwkbLj-JLABrcOD1XfWaN7OJ86ofzU-fgM2NoIGKw==:Ext:ProtonMail
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+	boundary="b1_d9599c18792249207e272b313d062ea5"
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic] [fuzzy]
+X-Received-From: 185.70.40.25
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -64,224 +50,160 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 10 Apr 2017 18:35:56 -0000
+X-List-Received-Date: Tue, 11 Apr 2017 05:05:47 -0000
 
-Use same algorithm as in libblkid from util-linux.
----
- grub-core/fs/udf.c |  136 ++++++++++++++++++++++++++++++++++++++++++++++++++--
- 1 file changed, 131 insertions(+), 5 deletions(-)
+This is a multi-part message in MIME format.
 
-diff --git a/grub-core/fs/udf.c b/grub-core/fs/udf.c
-index 839bff8..a4baa4c 100644
---- a/grub-core/fs/udf.c
-+++ b/grub-core/fs/udf.c
-@@ -321,6 +321,32 @@ struct grub_udf_partmap
-   };
- } GRUB_PACKED;
- 
-+struct grub_udf_pvd
-+{
-+  struct grub_udf_tag tag;
-+  grub_uint32_t seq_num;
-+  grub_uint32_t pvd_num;
-+  grub_uint8_t ident[32];
-+  grub_uint16_t vol_seq_num;
-+  grub_uint16_t max_vol_seq_num;
-+  grub_uint16_t interchange_level;
-+  grub_uint16_t max_interchange_level;
-+  grub_uint32_t charset_list;
-+  grub_uint32_t max_charset_list;
-+  grub_uint8_t volset_ident[128];
-+  struct grub_udf_charspec desc_charset;
-+  struct grub_udf_charspec expl_charset;
-+  struct grub_udf_extent_ad vol_abstract;
-+  struct grub_udf_extent_ad vol_copyright;
-+  struct grub_udf_regid app_ident;
-+  struct grub_udf_timestamp recording_time;
-+  struct grub_udf_regid imp_ident;
-+  grub_uint8_t imp_use[64];
-+  grub_uint32_t pred_vds_loc;
-+  grub_uint16_t flags;
-+  grub_uint8_t reserved[22];
-+} GRUB_PACKED;
-+
- struct grub_udf_lvd
- {
-   struct grub_udf_tag tag;
-@@ -348,6 +374,7 @@ struct grub_udf_aed
- struct grub_udf_data
- {
-   grub_disk_t disk;
-+  struct grub_udf_pvd pvd;
-   struct grub_udf_lvd lvd;
-   struct grub_udf_pd pds[GRUB_UDF_MAX_PDS];
-   struct grub_udf_partmap *pms[GRUB_UDF_MAX_PMS];
-@@ -692,7 +719,17 @@ grub_udf_mount (grub_disk_t disk)
- 	}
- 
-       tag.tag_ident = U16 (tag.tag_ident);
--      if (tag.tag_ident == GRUB_UDF_TAG_IDENT_PD)
-+      if (tag.tag_ident == GRUB_UDF_TAG_IDENT_PVD)
-+	{
-+	  if (grub_disk_read (disk, block << lbshift, 0,
-+			      sizeof (struct grub_udf_pvd),
-+			      &data->pvd))
-+	    {
-+	      grub_error (GRUB_ERR_BAD_FS, "not an UDF filesystem");
-+	      goto fail;
-+	    }
-+	}
-+      else if (tag.tag_ident == GRUB_UDF_TAG_IDENT_PD)
- 	{
- 	  if (data->npd >= GRUB_UDF_MAX_PDS)
- 	    {
-@@ -821,7 +858,7 @@ grub_udf_get_cluster_sector (grub_disk_t disk, grub_uint64_t *sec_per_lcn)
- #endif
- 
- static char *
--read_string (const grub_uint8_t *raw, grub_size_t sz, char *outbuf)
-+read_string (const grub_uint8_t *raw, grub_size_t sz, char *outbuf, int normalize_utf8)
- {
-   grub_uint16_t *utf16 = NULL;
-   grub_size_t utf16len = 0;
-@@ -832,6 +869,15 @@ read_string (const grub_uint8_t *raw, grub_size_t sz, char *outbuf)
-   if (raw[0] != 8 && raw[0] != 16)
-     return NULL;
- 
-+  if (raw[0] == 8 && !normalize_utf8)
-+    {
-+      if (!outbuf)
-+        outbuf = grub_strndup ((char *)raw + 1, sz - 1);
-+      else
-+        grub_memcpy (outbuf, raw + 1, sz - 1);
-+      return outbuf;
-+    }
-+
-   if (raw[0] == 8)
-     {
-       unsigned i;
-@@ -923,7 +969,7 @@ grub_udf_iterate_dir (grub_fshelp_node_t dir,
- 		  != dirent.file_ident_length)
- 		return 0;
- 
--	      filename = read_string (raw, dirent.file_ident_length, 0);
-+	      filename = read_string (raw, dirent.file_ident_length, 0, 1);
- 	      if (!filename)
- 		grub_print_error ();
- 
-@@ -1009,7 +1055,7 @@ grub_udf_read_symlink (grub_fshelp_node_t node)
- 	  /* in 4 + n bytes. out, at most: 1 + 2 * n bytes.  */
- 	  if (optr != out)
- 	    *optr++ = '/';
--	  if (!read_string (ptr + 4, s - 4, optr))
-+	  if (!read_string (ptr + 4, s - 4, optr, 1))
- 	    goto fail;
- 	  optr += grub_strlen (optr);
- 	  break;
-@@ -1197,7 +1243,7 @@ grub_udf_label (grub_device_t device, char **label)
- 
-   if (data)
-     {
--      *label = read_string (data->lvd.ident, sizeof (data->lvd.ident), 0);
-+      *label = read_string (data->lvd.ident, sizeof (data->lvd.ident), 0, 1);
-       grub_free (data);
-     }
-   else
-@@ -1206,6 +1252,85 @@ grub_udf_label (grub_device_t device, char **label)
-   return grub_errno;
- }
- 
-+static char *
-+gen_uuid_from_volset (char *volset_ident)
-+{
-+  grub_size_t i;
-+  grub_size_t len;
-+  grub_size_t binpos;
-+  grub_uint8_t buf[17];
-+  char *uuid;
-+
-+  len = grub_strlen (volset_ident);
-+  if (len < 8)
-+    return NULL;
-+
-+  uuid = grub_malloc (17);
-+  if (!uuid)
-+    return NULL;
-+
-+  if (len > 16)
-+    len = 16;
-+
-+  grub_memset (buf, 0, sizeof (buf));
-+  grub_memcpy (buf, volset_ident, len);
-+
-+  binpos = 16;
-+  for (i = 0; i < len; ++i)
-+    {
-+      if (!grub_isalnum (buf[i]))
-+        {
-+          binpos = i;
-+          break;
-+        }
-+    }
-+
-+  if (binpos < 8)
-+    {
-+      grub_snprintf (uuid, 17, "%02x%02x%02x%02x%02x%02x%02x%02x",
-+                    buf[0], buf[1], buf[2], buf[3],
-+                    buf[4], buf[5], buf[6], buf[7]);
-+    }
-+  else if (binpos < 16)
-+    {
-+      grub_memcpy (uuid, buf, 8);
-+      grub_snprintf (uuid+8, 9, "%02x%02x%02x%02x",
-+                    buf[8], buf[9], buf[10], buf[11]);
-+    }
-+  else
-+    {
-+      grub_memcpy (uuid, buf, 16);
-+      uuid[16] = 0;
-+    }
-+
-+  return uuid;
-+}
-+
-+static grub_err_t
-+grub_udf_uuid (grub_device_t device, char **uuid)
-+{
-+  char *volset_ident;
-+  struct grub_udf_data *data;
-+  data = grub_udf_mount (device->disk);
-+
-+  if (data)
-+    {
-+      volset_ident = read_string (data->pvd.volset_ident, sizeof (data->pvd.volset_ident), 0, 0);
-+      if (volset_ident)
-+        {
-+          *uuid = gen_uuid_from_volset (volset_ident);
-+          grub_free (volset_ident);
-+        }
-+      else
-+        *uuid = 0;
-+      grub_free (data);
-+    }
-+  else
-+    *uuid = 0;
-+
-+  return grub_errno;
-+}
-+
- static struct grub_fs grub_udf_fs = {
-   .name = "udf",
-   .dir = grub_udf_dir,
-@@ -1213,6 +1338,7 @@ static struct grub_fs grub_udf_fs = {
-   .read = grub_udf_read,
-   .close = grub_udf_close,
-   .label = grub_udf_label,
-+  .uuid = grub_udf_uuid,
- #ifdef GRUB_UTIL
-   .reserved_first_sector = 1,
-   .blocklist_install = 1,
--- 
-1.7.9.5
+--b1_d9599c18792249207e272b313d062ea5
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: base64
+
+Pkkgd291bGQgcGVyc29uYWxseSBhc3N1bWUgdGhhdCBzb21ldGhpbmcgY291bGQgYmUgZG9uZSBp
+biB0aGUgZGVkaWNhdGVkIC9ldGMvZ3J1Yi5kLyBkaXJlY3RvcmllcyB0aGF0IHdvdWxkIGFsbG93
+IGdydWItbWtjb25maWcgdG8gZnVuY3Rpb24gYXMgcmVxdWlyZWQgd2l0aG91dCBjaGFuZ2luZyBh
+bnl0aGluZyB0byBpdD8KClhlbiwgdGhhdCBpcyBwcm9iYWJseSBwb3NzaWJsZSwgYnV0IEkgY2hv
+c2UgdG8gbW9kaWZ5IGdydWItbWtjb25maWdfbGliLmluIGJlY2F1c2UgdGhhdCBpcyB3aGVyZSB0
+aGUgb3JpZ2luYWwgY29kZSB0byBtb3VudCBhIGNyeXB0b2Rpc2sgaXMgZWNob2VkIHRvIGdydWIu
+Y2ZnLgoKVW5tb2RpZmllZCBncnViLTIuMDItcmMyIGdydWItbWtjb25maWdfbGliLmluCgpwcmVw
+YXJlX2dydWJfdG9fYWNjZXNzX2RldmljZSAoKQp7Ci4KLgouCmlmIFsgeCRHUlVCX0VOQUJMRV9D
+UllQVE9ESVNLID0geHkgXTsgdGhlbgpmb3IgdXVpZCBpbiBgIiR7Z3J1Yl9wcm9iZX0iIC0tZGV2
+aWNlICRAIC0tdGFyZ2V0PWNyeXB0b2Rpc2tfdXVpZGA7IGRvCmVjaG8gImNyeXB0b21vdW50IC11
+ICR1dWlkIgpkb25lCmZpCi0tLS0tLS0tLS0tLS0tLS0KImNyeXB0b21vdW50IC11ICR1dWlkIiBp
+cyBlY2hvZWQgaW50byBncnViLmNmZyBhcyBzZWVuIGJlbG93Ci0tLS0tLS0tLS0tLS0tLS0KCm1l
+bnVlbnRyeSAnVWJ1bnR1IEdOVS9MaW51eCd7CmxvYWRfdmlkZW8Kc2V0IGdmeHBheWxvYWQ9a2Vl
+cAppbnNtb2QgZ3ppbwppbnNtb2QgcGFydF9tc2RvcwppbnNtb2QgY3J5cHRvZGlzawppbnNtb2Qg
+bHVrcwppbnNtb2QgZ2NyeV9yaWpuZGFlbAppbnNtb2QgZ2NyeV9yaWpuZGFlbAppbnNtb2QgZ2Ny
+eV9zaGExCmluc21vZCBsdm0KaW5zbW9kIGV4dDIKY3J5cHRvbW91bnQgLXUgZjgwNGI3ZDI0ZWMz
+NDYwYWFhNDViMGJjZDhkMjk0YWMKc2V0IHJvb3Q9J2x2bWlkL21pNWlQby1yN3JOLVJaNW4tb0Q1
+TS03VU5BLWVzcHQtWTVKQ3JYLwotLS0tLS0tLS0tLS0tLS0tCgpOb3cgd2l0aCBteSBtb2RpZmll
+ZCBncnViLW1rY29uZmlnX2xpYi5pbiBpdCByZXBsYWNlcyBhbGwgaW5zdGFuY2VzIG9mICJjcnlw
+dG9tb3VudCAtdSAkdXVpZCIgd2l0aCB0aGUgY29udGVudHMgb2YgbWF0dGxlX29wdHMuY2ZnIGJ5
+IGVjaG9pbmcgdGhlIGNvbnRlbnRzIGluc3RlYWQgb2YgZWNob2luZyAiY3J5cHRvbW91bnQgLXUg
+JHV1aWQiLiBOb3cgdG8gZG8gdGhlIHNhbWUgYXMgYWJvdmUgYnV0IGZvciBhIExVS1MgZGV2aWNl
+IHdpdGggZGV0YWNoZWQgaGVhZGVyLgoKbWF0dGxlX29wdHMuY2ZnIGZpbGUgY29udGVudHMgLS0+
+CgpzZWFyY2gucHRfdXVpZCAxMjM0NTY3OC0wMSBsdWtzX2RldmljZQpzZWFyY2guZnNfdXVpZCAx
+MjM0LTU2NzggdXNiX3dpdGhfaGVhZGVyX2ZpbGUKY3J5cHRvbW91bnQgLS1oZWFkZXI9KCR1c2Jf
+d2l0aF9oZWFkZXJfZmlsZSkvaGVhZGVyLmJpbiAoJGx1a3NfZGV2aWNlKQotLS0tLS0tLS0tLS0t
+LS0tCnByZXBhcmVfZ3J1Yl90b19hY2Nlc3NfZGV2aWNlICgpCnsKLgouCi4KaWYgWyB4JEdSVUJf
+RU5BQkxFX0NSWVBUT0RJU0sgPSB4eSBdOyB0aGVuCmlmIFsgeCRHUlVCX0VOQUJMRV9DUllQVE9E
+SVNLX01BVFRMRV9PUFRTID0geHkgXTsgdGhlbgouCi4KLgppZiB0ZXN0IC1mICIke3ByZWZpeH0v
+ZXRjL21hdHRsZV9vcHRzLmNmZyI7IHRoZW4Kd2hpbGUgcmVhZCAtciBXSE9MRV9GSUxFOyBkbyBl
+Y2hvICIkV0hPTEVfRklMRSIgOyBkb25lIDwgJHtwcmVmaXh9L2V0Yy9tYXR0bGVfb3B0cy5jZmcK
+ZWxzZQpnZXR0ZXh0X3ByaW50ZiAiRXJyb3I6IGNhbm5vdCBvcGVuICVzXG4iICIke3ByZWZpeH0v
+ZXRjL21hdHRsZV9vcHRzLmNmZyIgMT4mMgpleGl0IDEKZmkKZWxzZQpmb3IgdXVpZCBpbiBgIiR7
+Z3J1Yl9wcm9iZX0iIC0tZGV2aWNlICRAIC0tdGFyZ2V0PWNyeXB0b2Rpc2tfdXVpZGA7IGRvCmVj
+aG8gImNyeXB0b21vdW50IC11ICR1dWlkIgpkb25lCmZpCmZpCi0tLS0tLS0tLS0tLS0tLS0KZ3J1
+Yi5jZmcKLS0tLS0tLS0tLS0tLS0tLQptZW51ZW50cnkgJ1VidW50dSBHTlUvTGludXgnIHsKbG9h
+ZF92aWRlbwpzZXQgZ2Z4cGF5bG9hZD1rZWVwCmluc21vZCBnemlvCmluc21vZCBwYXJ0X21zZG9z
+Cmluc21vZCBjcnlwdG9kaXNrCmluc21vZCBsdWtzCmluc21vZCBnY3J5X3Jpam5kYWVsCmluc21v
+ZCBnY3J5X3Jpam5kYWVsCmluc21vZCBnY3J5X3NoYTEKaW5zbW9kIGx2bQppbnNtb2QgZXh0Mgpz
+ZWFyY2gucHRfdXVpZCAxMjM0NTY3OC0wMSBsdWtzX2RldmljZQpzZWFyY2guZnNfdXVpZCAxMjM0
+LTU2NzggdXNiX3dpdGhfaGVhZGVyX2ZpbGUKY3J5cHRvbW91bnQgLS1oZWFkZXI9KCR1c2Jfd2l0
+aF9oZWFkZXJfZmlsZSkvaGVhZGVyLmJpbiAoJGx1a3NfZGV2aWNlKQpzZXQgcm9vdD0nbHZtaWQv
+bWk1aVBvLXI3ck4tUlo1bi1vRDVNLTdVTkEtZXNwdC1ZNUpDclgvCi0tLS0tLS0tLS0tLS0tLS0K
+ClRoZSBncnViLmNmZyBpcyB0aGUgc2FtZSwgaW5jbHVkaW5nIGxvYWRlZCBtb2R1bGVzLCB3aXRo
+IHRoZSBvbmx5IGRpZmZlcmVuY2UgZnJvbSBtYXR0bGVfb3B0cy5jZmcu
+
+
+--b1_d9599c18792249207e272b313d062ea5
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: base64
+
+PGRpdj4mZ3Q7SSB3b3VsZCBwZXJzb25hbGx5IGFzc3VtZSB0aGF0IHNvbWV0aGluZyBjb3VsZCBi
+ZSBkb25lIGluIHRoZSBkZWRpY2F0ZWQgL2V0Yy9ncnViLmQvIGRpcmVjdG9yaWVzIHRoYXQgd291
+bGQgYWxsb3cgZ3J1Yi1ta2NvbmZpZyB0byBmdW5jdGlvbiBhcyByZXF1aXJlZCB3aXRob3V0IGNo
+YW5naW5nIGFueXRoaW5nIHRvIGl0PyAmbmJzcDs8YnI+PC9kaXY+PGRpdj48YnI+PC9kaXY+PGRp
+dj5YZW4sIHRoYXQgaXMgcHJvYmFibHkgcG9zc2libGUsIGJ1dCBJIGNob3NlIHRvIG1vZGlmeSBn
+cnViLW1rY29uZmlnX2xpYi5pbiBiZWNhdXNlIHRoYXQgaXMgd2hlcmUgdGhlIG9yaWdpbmFsIGNv
+ZGUgdG8gbW91bnQgYSBjcnlwdG9kaXNrIGlzIGVjaG9lZCB0byBncnViLmNmZy4gPGJyPjwvZGl2
+PjxkaXY+PGJyPjwvZGl2PjxkaXY+VW5tb2RpZmllZCBncnViLTIuMDItcmMyIGdydWItbWtjb25m
+aWdfbGliLmluPGJyPjwvZGl2PjxkaXY+PGJyPjwvZGl2PjxkaXY+cHJlcGFyZV9ncnViX3RvX2Fj
+Y2Vzc19kZXZpY2UgKCk8YnI+PC9kaXY+PGRpdj57PGJyPjwvZGl2PjxkaXY+Ljxicj48L2Rpdj48
+ZGl2Pi48YnI+PC9kaXY+PGRpdj4uPGJyPjwvZGl2PjxkaXY+aWYgWyB4JEdSVUJfRU5BQkxFX0NS
+WVBUT0RJU0sgPSB4eSBdOyB0aGVuPGJyPjwvZGl2PjxkaXY+Jm5ic3A7Jm5ic3A7Jm5ic3A7Jm5i
+c3A7Jm5ic3A7IGZvciB1dWlkIGluIGAiJHtncnViX3Byb2JlfSIgLS1kZXZpY2UgJEAgLS10YXJn
+ZXQ9Y3J5cHRvZGlza191dWlkYDsgZG88YnI+PC9kaXY+PGRpdj4mbmJzcDsmbmJzcDsgJm5ic3A7
+Jm5ic3A7IGVjaG8gImNyeXB0b21vdW50IC11ICR1dWlkIjxicj48L2Rpdj48ZGl2PiZuYnNwOyZu
+YnNwOyZuYnNwOyZuYnNwOyZuYnNwOyBkb25lPGJyPjwvZGl2PjxkaXY+Jm5ic3A7IGZpPGJyPjwv
+ZGl2PjxkaXY+LS0tLS0tLS0tLS0tLS0tLTxicj48L2Rpdj48ZGl2PiJjcnlwdG9tb3VudCAtdSAk
+dXVpZCIgaXMgZWNob2VkIGludG8gZ3J1Yi5jZmcgYXMgc2VlbiBiZWxvdzxicj48L2Rpdj48ZGl2
+Pi0tLS0tLS0tLS0tLS0tLS08YnI+PC9kaXY+PGRpdj48YnI+PC9kaXY+PGRpdj5tZW51ZW50cnkg
+J1VidW50dSBHTlUvTGludXgnezxicj48L2Rpdj48ZGl2PiZuYnNwOyZuYnNwOyAmbmJzcDtsb2Fk
+X3ZpZGVvPGJyPjwvZGl2PjxkaXY+Jm5ic3A7Jm5ic3A7ICZuYnNwO3NldCBnZnhwYXlsb2FkPWtl
+ZXA8YnI+PC9kaXY+PGRpdj4mbmJzcDsmbmJzcDsgJm5ic3A7aW5zbW9kIGd6aW88YnI+PC9kaXY+
+PGRpdj4mbmJzcDsmbmJzcDsgJm5ic3A7aW5zbW9kIHBhcnRfbXNkb3M8YnI+PC9kaXY+PGRpdj4m
+bmJzcDsmbmJzcDsgJm5ic3A7aW5zbW9kIGNyeXB0b2Rpc2s8YnI+PC9kaXY+PGRpdj4mbmJzcDsm
+bmJzcDsgJm5ic3A7aW5zbW9kIGx1a3M8YnI+PC9kaXY+PGRpdj4mbmJzcDsmbmJzcDsgJm5ic3A7
+aW5zbW9kIGdjcnlfcmlqbmRhZWw8YnI+PC9kaXY+PGRpdj4mbmJzcDsmbmJzcDsgJm5ic3A7aW5z
+bW9kIGdjcnlfcmlqbmRhZWw8YnI+PC9kaXY+PGRpdj4mbmJzcDsmbmJzcDsgJm5ic3A7aW5zbW9k
+IGdjcnlfc2hhMTxicj48L2Rpdj48ZGl2PiZuYnNwOyZuYnNwOyAmbmJzcDtpbnNtb2QgbHZtPGJy
+PjwvZGl2PjxkaXY+Jm5ic3A7Jm5ic3A7ICZuYnNwO2luc21vZCBleHQyPGJyPjwvZGl2PjxkaXY+
+Jm5ic3A7Jm5ic3A7ICZuYnNwO2NyeXB0b21vdW50IC11IGY4MDRiN2QyNGVjMzQ2MGFhYTQ1YjBi
+Y2Q4ZDI5NGFjPGJyPjwvZGl2PjxkaXY+Jm5ic3A7Jm5ic3A7ICZuYnNwO3NldCByb290PSdsdm1p
+ZC9taTVpUG8tcjdyTi1SWjVuLW9ENU0tN1VOQS1lc3B0LVk1SkNyWC88YnI+PC9kaXY+PGRpdj4t
+LS0tLS0tLS0tLS0tLS0tPGJyPjwvZGl2PjxkaXY+PGJyPjwvZGl2PjxkaXY+Tm93IHdpdGggbXkg
+bW9kaWZpZWQgZ3J1Yi1ta2NvbmZpZ19saWIuaW4gaXQgcmVwbGFjZXMgYWxsIGluc3RhbmNlcyBv
+ZiAiY3J5cHRvbW91bnQgLXUgJHV1aWQiIHdpdGggdGhlIGNvbnRlbnRzIG9mIG1hdHRsZV9vcHRz
+LmNmZyBieSBlY2hvaW5nIHRoZSBjb250ZW50cyBpbnN0ZWFkIG9mIGVjaG9pbmcgImNyeXB0b21v
+dW50IC11ICR1dWlkIi4gTm93IHRvIGRvIHRoZSBzYW1lIGFzIGFib3ZlIGJ1dCBmb3IgYSBMVUtT
+IGRldmljZSB3aXRoIGRldGFjaGVkIGhlYWRlci48YnI+PC9kaXY+PGRpdj48YnI+PC9kaXY+PGRp
+dj5tYXR0bGVfb3B0cy5jZmcgZmlsZSBjb250ZW50cyAtLSZndDs8YnI+PC9kaXY+PGRpdj48YnI+
+PC9kaXY+PGRpdj5zZWFyY2gucHRfdXVpZCAxMjM0NTY3OC0wMSBsdWtzX2RldmljZTxicj48L2Rp
+dj48ZGl2PnNlYXJjaC5mc191dWlkIDEyMzQtNTY3OCB1c2Jfd2l0aF9oZWFkZXJfZmlsZTxicj48
+L2Rpdj48ZGl2PmNyeXB0b21vdW50IC0taGVhZGVyPSgkdXNiX3dpdGhfaGVhZGVyX2ZpbGUpL2hl
+YWRlci5iaW4gKCRsdWtzX2RldmljZSk8YnI+PC9kaXY+PGRpdj4tLS0tLS0tLS0tLS0tLS0tPGJy
+PjwvZGl2PjxkaXY+cHJlcGFyZV9ncnViX3RvX2FjY2Vzc19kZXZpY2UgKCk8YnI+PC9kaXY+PGRp
+dj57PGJyPjwvZGl2PjxkaXY+Ljxicj48L2Rpdj48ZGl2Pi48YnI+PC9kaXY+PGRpdj4uPGJyPjwv
+ZGl2PjxkaXY+aWYgWyB4JEdSVUJfRU5BQkxFX0NSWVBUT0RJU0sgPSB4eSBdOyB0aGVuPGJyPjwv
+ZGl2PjxkaXY+Jm5ic3A7Jm5ic3A7Jm5ic3A7Jm5ic3A7Jm5ic3A7IGlmIFsgeCRHUlVCX0VOQUJM
+RV9DUllQVE9ESVNLX01BVFRMRV9PUFRTID0geHkgXTsgdGhlbjxicj48L2Rpdj48ZGl2PiZuYnNw
+OyZuYnNwOyZuYnNwOyZuYnNwOyZuYnNwOyZuYnNwOyZuYnNwOyZuYnNwOyZuYnNwOyAuPGJyPjwv
+ZGl2PjxkaXY+Jm5ic3A7Jm5ic3A7Jm5ic3A7Jm5ic3A7Jm5ic3A7Jm5ic3A7Jm5ic3A7Jm5ic3A7
+Jm5ic3A7IC48YnI+PC9kaXY+PGRpdj4mbmJzcDsmbmJzcDsmbmJzcDsmbmJzcDsmbmJzcDsmbmJz
+cDsmbmJzcDsmbmJzcDsmbmJzcDsgLjxicj48L2Rpdj48ZGl2PiZuYnNwOyZuYnNwOyZuYnNwOyZu
+YnNwOyZuYnNwOyZuYnNwOyZuYnNwOyZuYnNwOyZuYnNwOyBpZiB0ZXN0IC1mICIke3ByZWZpeH0v
+ZXRjL21hdHRsZV9vcHRzLmNmZyI7IHRoZW48YnI+PC9kaXY+PGRpdj4mbmJzcDsmbmJzcDsmbmJz
+cDsmbmJzcDsmbmJzcDsmbmJzcDsmbmJzcDsmbmJzcDsmbmJzcDsmbmJzcDsmbmJzcDsgd2hpbGUg
+cmVhZCAtciBXSE9MRV9GSUxFOyBkbyBlY2hvICIkV0hPTEVfRklMRSIgOyBkb25lICZsdDsgJHtw
+cmVmaXh9L2V0Yy9tYXR0bGVfb3B0cy5jZmc8YnI+PC9kaXY+PGRpdj4mbmJzcDsmbmJzcDsmbmJz
+cDsmbmJzcDsmbmJzcDsmbmJzcDsmbmJzcDsmbmJzcDsmbmJzcDsgZWxzZTxicj48L2Rpdj48ZGl2
+PiZuYnNwOyZuYnNwOyZuYnNwOyZuYnNwOyZuYnNwOyZuYnNwOyZuYnNwOyZuYnNwOyZuYnNwOyZu
+YnNwOyZuYnNwOyBnZXR0ZXh0X3ByaW50ZiAiRXJyb3I6IGNhbm5vdCBvcGVuICVzXG4iICIke3By
+ZWZpeH0vZXRjL21hdHRsZV9vcHRzLmNmZyIgMSZndDsmYW1wOzI8YnI+PC9kaXY+PGRpdj4mbmJz
+cDsmbmJzcDsmbmJzcDsmbmJzcDsmbmJzcDsmbmJzcDsmbmJzcDsmbmJzcDsmbmJzcDsmbmJzcDsm
+bmJzcDsgZXhpdCAxPGJyPjwvZGl2PjxkaXY+Jm5ic3A7Jm5ic3A7Jm5ic3A7Jm5ic3A7Jm5ic3A7
+Jm5ic3A7Jm5ic3A7Jm5ic3A7Jm5ic3A7IGZpPGJyPjwvZGl2PjxkaXY+Jm5ic3A7Jm5ic3A7Jm5i
+c3A7Jm5ic3A7Jm5ic3A7IGVsc2U8YnI+PC9kaXY+PGRpdj4mbmJzcDsmbmJzcDsmbmJzcDsmbmJz
+cDsmbmJzcDsmbmJzcDsmbmJzcDsgZm9yIHV1aWQgaW4gYCIke2dydWJfcHJvYmV9IiAtLWRldmlj
+ZSAkQCAtLXRhcmdldD1jcnlwdG9kaXNrX3V1aWRgOyBkbzxicj48L2Rpdj48ZGl2PiZuYnNwOyZu
+YnNwOyZuYnNwOyZuYnNwOyZuYnNwOyZuYnNwOyZuYnNwOyZuYnNwOyZuYnNwOyBlY2hvICJjcnlw
+dG9tb3VudCAtdSAkdXVpZCI8YnI+PC9kaXY+PGRpdj4mbmJzcDsmbmJzcDsmbmJzcDsmbmJzcDsm
+bmJzcDsmbmJzcDsmbmJzcDsgZG9uZTxicj48L2Rpdj48ZGl2PiZuYnNwOyZuYnNwOyZuYnNwOyZu
+YnNwOyZuYnNwOyBmaTxicj48L2Rpdj48ZGl2PiZuYnNwOyBmaTxicj48L2Rpdj48ZGl2Pi0tLS0t
+LS0tLS0tLS0tLS08YnI+PC9kaXY+PGRpdj5ncnViLmNmZzxicj48L2Rpdj48ZGl2Pi0tLS0tLS0t
+LS0tLS0tLS08YnI+PC9kaXY+PGRpdj5tZW51ZW50cnkgJ1VidW50dSBHTlUvTGludXgnIHs8YnI+
+PC9kaXY+PGRpdj4mbmJzcDsmbmJzcDsgJm5ic3A7bG9hZF92aWRlbzxicj48L2Rpdj48ZGl2PiZu
+YnNwOyZuYnNwOyAmbmJzcDtzZXQgZ2Z4cGF5bG9hZD1rZWVwPGJyPjwvZGl2PjxkaXY+Jm5ic3A7
+Jm5ic3A7ICZuYnNwO2luc21vZCBnemlvPGJyPjwvZGl2PjxkaXY+Jm5ic3A7Jm5ic3A7ICZuYnNw
+O2luc21vZCBwYXJ0X21zZG9zPGJyPjwvZGl2PjxkaXY+Jm5ic3A7Jm5ic3A7ICZuYnNwO2luc21v
+ZCBjcnlwdG9kaXNrPGJyPjwvZGl2PjxkaXY+Jm5ic3A7Jm5ic3A7ICZuYnNwO2luc21vZCBsdWtz
+PGJyPjwvZGl2PjxkaXY+Jm5ic3A7Jm5ic3A7ICZuYnNwO2luc21vZCBnY3J5X3Jpam5kYWVsPGJy
+PjwvZGl2PjxkaXY+Jm5ic3A7Jm5ic3A7ICZuYnNwO2luc21vZCBnY3J5X3Jpam5kYWVsPGJyPjwv
+ZGl2PjxkaXY+Jm5ic3A7Jm5ic3A7ICZuYnNwO2luc21vZCBnY3J5X3NoYTE8YnI+PC9kaXY+PGRp
+dj4mbmJzcDsmbmJzcDsgJm5ic3A7aW5zbW9kIGx2bTxicj48L2Rpdj48ZGl2PiZuYnNwOyZuYnNw
+OyAmbmJzcDtpbnNtb2QgZXh0Mjxicj48L2Rpdj48ZGl2PiZuYnNwOyZuYnNwOyZuYnNwOyBzZWFy
+Y2gucHRfdXVpZCAxMjM0NTY3OC0wMSBsdWtzX2RldmljZTxicj48L2Rpdj48ZGl2PiZuYnNwOyZu
+YnNwOyZuYnNwOyBzZWFyY2guZnNfdXVpZCAxMjM0LTU2NzggdXNiX3dpdGhfaGVhZGVyX2ZpbGU8
+YnI+PC9kaXY+PGRpdj4mbmJzcDsmbmJzcDsmbmJzcDsgY3J5cHRvbW91bnQgLS1oZWFkZXI9KCR1
+c2Jfd2l0aF9oZWFkZXJfZmlsZSkvaGVhZGVyLmJpbiAoJGx1a3NfZGV2aWNlKTxicj48L2Rpdj48
+ZGl2PiZuYnNwOyZuYnNwOyAmbmJzcDtzZXQgcm9vdD0nbHZtaWQvbWk1aVBvLXI3ck4tUlo1bi1v
+RDVNLTdVTkEtZXNwdC1ZNUpDclgvPGJyPjwvZGl2PjxkaXY+LS0tLS0tLS0tLS0tLS0tLTxicj48
+L2Rpdj48ZGl2Pjxicj48L2Rpdj48ZGl2PlRoZSBncnViLmNmZyBpcyB0aGUgc2FtZSwgaW5jbHVk
+aW5nIGxvYWRlZCBtb2R1bGVzLCB3aXRoIHRoZSBvbmx5IGRpZmZlcmVuY2UgZnJvbSBtYXR0bGVf
+b3B0cy5jZmcuPGJyPjwvZGl2PjxkaXY+PGJyPjwvZGl2Pg==
+
+
+
+--b1_d9599c18792249207e272b313d062ea5--
 
 
