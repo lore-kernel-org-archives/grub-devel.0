@@ -1,44 +1,62 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1cxoHX-00056u-Ob
-	for mharc-grub-devel@gnu.org; Tue, 11 Apr 2017 01:23:59 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:58910)
+	id 1cy5BT-0003ja-K3
+	for mharc-grub-devel@gnu.org; Tue, 11 Apr 2017 19:26:51 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:60550)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <mat628@protonmail.com>) id 1cxoHW-00056n-93
-	for grub-devel@gnu.org; Tue, 11 Apr 2017 01:23:59 -0400
+	(envelope-from <leslie.satenstein@gmail.com>) id 1cy3hj-0005aW-UR
+	for grub-devel@gnu.org; Tue, 11 Apr 2017 17:52:04 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <mat628@protonmail.com>) id 1cxoHR-0001bE-9P
-	for grub-devel@gnu.org; Tue, 11 Apr 2017 01:23:58 -0400
-Received: from mail3.protonmail.ch ([185.70.40.25]:48139)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <mat628@protonmail.com>)
-	id 1cxoHQ-0001b3-Ug; Tue, 11 Apr 2017 01:23:53 -0400
-Date: Tue, 11 Apr 2017 01:23:45 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=default; t=1491888230;
-	bh=Ug1q5AiIUmGR34TCtzQGJkXNcLlnkjWl0ZbYjTbvdGU=;
-	h=To:From:Cc:Reply-To:Subject:In-Reply-To:References:Feedback-ID:
-	From;
-	b=OWNnHnQHrWG8NTn8wVmNSQCgWe7PV/ul3fK+gbgkijNUaecShiB2PJbvcayVHLzdw
-	ab6MkZCRe0MftphQBU5GRplOueo9hHW6q5wSswZsSn3wIBWMDgEu5jsQHP9N744R+f
-	GxDyRJ6uzRM8qHojkCz8mXTR6gmM4yFGthUy05ow=
-To: Xen <list@xenhideout.nl>
-From: Mat628 <mat628@protonmail.com>
-Cc: "help-grub@gnu.org" <help-grub@gnu.org>,
-	The development of GNU GRUB <grub-devel@gnu.org>
-Reply-To: Mat628 <mat628@protonmail.com>
-Subject: Re: Support for plain dm-crypt and detached LUKS header
-Message-ID: <rHzOkQOHBpSad3XAgZImmYwS8wcV-8XVwwEtjWBhyFH2n8X3XUe7JyDdx70FoRTKfsqHQUQpLIbfdNmx7RH2VUlV5Gkjdn_RItNZDRR6Nm8=@protonmail.com>
-In-Reply-To: <1bc0f195bbb6b33a9491fedb95e6148e@xenhideout.nl>
-References: <4gDHpwpSsh5XJ-vHQwcowPqEhqLjNLizrokGB4Tb3SlFV--IOCSIYmogammiHB3CmC1AL9Qa1GLO_05eZeTZoHEKBbyoDDUCk3ImfTGDy98=@protonmail.com>
-	<c25df770-8fe1-a05d-3e2c-400bd8d21eec@gmail.com>
-	<f9qJ4z5XNoOcoiBBHnlaS7MGO2qFm1L76kJOkcZp4NyxwK0ewADyGSfsIslMPjTaagzy7XwutNKZ9Y7ZesiJk0lz1BF7_Fk9VDncP9qdlrY=@protonmail.com>
-	<1bc0f195bbb6b33a9491fedb95e6148e@xenhideout.nl>
-Feedback-ID: OBFzOOUY5MIDQtIqff-brRH7ohkfVDXpy0t6nL8CBxs2gTwkbLj-JLABrcOD1XfWaN7OJ86ofzU-fgM2NoIGKw==:Ext:ProtonMail
-MIME-Version: 1.0
-Content-Type: multipart/alternative;
-	boundary="b1_67e8f9348c7588818469e836230c1070"
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic] [fuzzy]
-X-Received-From: 185.70.40.25
+	(envelope-from <leslie.satenstein@gmail.com>) id 1cy3hg-0001td-4K
+	for grub-devel@gnu.org; Tue, 11 Apr 2017 17:52:04 -0400
+Received: from mail-io0-x234.google.com ([2607:f8b0:4001:c06::234]:34210)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+	(Exim 4.71) (envelope-from <leslie.satenstein@gmail.com>)
+	id 1cy3hf-0001tL-Vl
+	for grub-devel@gnu.org; Tue, 11 Apr 2017 17:52:00 -0400
+Received: by mail-io0-x234.google.com with SMTP id a103so20097652ioj.1
+	for <grub-devel@gnu.org>; Tue, 11 Apr 2017 14:51:58 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
+	h=message-id:subject:from:to:date:mime-version
+	:content-transfer-encoding;
+	bh=TntKPBeGDRVIiaiVHAEU8WZbKRmv8HKVgB4SmbzWEOA=;
+	b=vQyx7e1kvuTc+JJWvxaeMHcLUin6mK2NaCtYsDtvtF5OsRlNCCUiN9v6RY13ILwA2w
+	vn1noOE+/D3fycaO2fNdIfXVEg9+sBnU9rvSnwwWwZoyK+Pe6WTGv1+Eekkc45PDiMep
+	xb+r/d52E3a0SsOVSbqksru0w88AimMKz+LicmZ+cpqtSTaZNxKT6AmO8s8T3mbRHwGd
+	nu1LOSd2F7DV15RFJnKaXq/tUjm5269s1SLz3rFRVtgWtrFtSmcsSh0unVvTkZElgfuL
+	kKXMdQzwJKa12Hrn1/zqbtmWF6ZDFF0/hJTgqKZOpJ+BRczqq7lLtz7gSJ+BgvQUP37y
+	/wqA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20161025;
+	h=x-gm-message-state:message-id:subject:from:to:date:mime-version
+	:content-transfer-encoding;
+	bh=TntKPBeGDRVIiaiVHAEU8WZbKRmv8HKVgB4SmbzWEOA=;
+	b=uLp6KFcL5Skrph5nC4n4tBAlW02i0Y6b9w4mU4giDCr4xhcZ+8KTwVCIyGd7H10zBx
+	vETm25Li8+hfkzkOZZKQWW3jvmsVteqy6+U1QJ1kD+Gz3ycVcVPS02Yl81crVX7WNudg
+	WN4aD7+PMq/YrqQjWdbcU8dJQ7jZ0Nkb2J9tZOqafHoGeF69k+/UMBW4x1DT67j/uWOY
+	B+BiAFAXZvKkuJ9eSbYJRjYWdoXkMJPKh+gS2nBSpJS8BSmx9HDdY0zJgKc8qN+vUh7x
+	hbH0RjVJceDTnJRvjzRDZD0hffPv3kRV8xhuRrTN9G1Hr9q5zKk8iBx74oFqhXH9FzKB
+	cHMQ==
+X-Gm-Message-State: AN3rC/4m+BHHhMfnOglpBKxRloqTt/lCvgqJ/moA+KmKjvrOlfgTKFV2b2IWCI/plYEbkw==
+X-Received: by 10.107.135.163 with SMTP id r35mr22749658ioi.36.1491947517637; 
+	Tue, 11 Apr 2017 14:51:57 -0700 (PDT)
+Received: from RFRemix (mtrlpq4706w-lp140-01-174-89-81-240.dsl.bell.ca.
+	[174.89.81.240]) by smtp.googlemail.com with ESMTPSA id
+	f63sm1485672ita.26.2017.04.11.14.51.56 for <grub-devel@gnu.org>
+	(version=TLS1_2 cipher=ECDHE-RSA-CHACHA20-POLY1305 bits=256/256);
+	Tue, 11 Apr 2017 14:51:57 -0700 (PDT)
+Message-ID: <1491947516.31748.4.camel@gmail.com>
+Subject: Grub2, can the following be done
+From: Leslie Satenstein <leslie.satenstein@gmail.com>
+To: grub-devel@gnu.org
+Date: Tue, 11 Apr 2017 17:51:56 -0400
+Content-Type: text/plain; charset="UTF-8"
+X-Mailer: Evolution 3.22.6 (3.22.6-2.fc25) 
+Mime-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 2607:f8b0:4001:c06::234
+X-Mailman-Approved-At: Tue, 11 Apr 2017 19:26:49 -0400
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -50,86 +68,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 11 Apr 2017 05:23:59 -0000
+X-List-Received-Date: Tue, 11 Apr 2017 21:52:05 -0000
 
-This is a multi-part message in MIME format.
-
---b1_67e8f9348c7588818469e836230c1070
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: base64
-
-PkFtIEkgY29ycmVjdCBpbiBzdGF0aW5nIHRoYXQgeW91ciBwYXRjaGVzIHdvdWxkIG9ubHkgcmVx
-dWlyZToKCj4tIGNvbW1hbmQgbGluZSBvcHRpb25zIG9uIGVhY2ggaW52b2NhdGlvbiBvZiBncnVi
-LWluc3RhbGwgdG8gcmVmZXJlbmNlIGEgY29uZmlnIGZpbGUgb2Ygc29ydHMgLSBhIGNvbmZpZyBm
-aWxlIGluIGEgZGVkaWNhdGVkIGRpcmVjdG9yeSB0aGF0IHdvdWxkIGFsbG93IHRoaXMgY29uZmln
-IHRvIHBlcnNpc3QKClhlbiwgeWVzIHlvdSBhcmUgY29ycmVjdC4gVGhlIGNvbmZpZyBmaWxlICgk
-e3ByZWZpeH0vZXRjL21hdHRsZV9vcHRzLmNmZykgcGVyc2lzdHMgaW4gdGhhdCBkaXJlY3Rvcnkg
-YW5kIGlzIG9wZW5lZCBpbiAicmVhZC1vbmx5IiBtb2RlIGJ5IGJvdGggZ3J1Yi1pbnN0YWxsIGFu
-ZCBncnViLW1rY29uZmlnIGF1dG9tYXRpY2FsbHkuCgpPbmNlIHRoZSBjb25maWcgZmlsZSBoYXMg
-YmVlbiBzZXQgZm9yIGEgcGFydGljdWxhciBzZXR1cCBpdCBkb2VzIG5vdCBuZWVkIHRvIGJlIG1v
-ZGlmaWVkLgoKRXhhbXBsZToKVG8gaW5zdGFsbCBncnViIHRvIC9ib290L2dydWIgb24gdGhlIE9T
-IHJvb3RmcyBvZiBhIExVS1MgZGV2aWNlIChkZXYvc2RhMSkgd2l0aCBkZXRhY2hlZCBoZWFkZXIg
-ZmlsZSAoL21udC91c2Ivc2RhMV9oZWFkZXIuYmluKSBhbmQgaGF2ZSBib290LmltZyBhbmQgY29y
-ZS5pbWcgb24gdXNiICgvZGV2L3NkYikKCi0tLS0tLS0tLS0tLS0tLS0KbW91bnQgL2Rldi9zZGIx
-IC9tbnQvdXNiCmdydWItaW5zdGFsbCAtLWNyeXB0by1kZXZpY2U9L2Rldi9zZGExIC0tY3J5cHRv
-LWhlYWRlcj0vbW50L3VzYi9zZGExX2hlYWRlci5iaW4gL2Rldi9zZGIKCi0tLS0tLS0tLS0tLS0t
-LS0KVGhlbiBmb3IgZ3J1Yi1ta2NvbmZpZyB0byBhdXRvLWdlbmVyYXRlIGdydWIuY2ZnIHRvIC9i
-b290L2dydWIKCi0tLS0tLS0tLS0tLS0tLS0KZ3J1Yi1ta2NvbmZpZyAtbyAvYm9vdC9ncnViL2dy
-dWIuY2ZnCgotLS0tLS0tLS0tLS0tLS0tCgpUaGF0IGlzIGFsbCB0aGF0IHdvdWxkIGJlIHJlcXVp
-cmVkIG9mIHRoZSB1c2VyIGZvciBlYWNoIGludm9jYXRpb24gb2YgZ3J1Yi1pbnN0YWxsIGFuZCBn
-cnViLW1rY29uZmlnLgoKVGhlIGNvbnRlbnRzIG9mIG1hdHRsZV9vcHRzLmNmZyBhcmUgZnByaW50
-ZidlZCBpbnRvIGxvYWQuY2ZnIHdoaWNoIGlzIGluc2lkZSBjb3JlLmltZy4KClNpbXBseSBwdXQg
-b25lIHRoaW5nIG15IHBhdGNoZXMgY2FuIGRvIGlzICJyZWNvbm5lY3QiIHRoZSBkZXRhY2hlZCBo
-ZWFkZXIgdG8gdGhlIExVS1MgZGV2aWNlIChvbmx5IGluIG1lbW9yeSwgdGhlIGhlYWRlciBpcyBu
-b3Qgd3JvdGUgYmFjayB0byB0aGUgZGlzaykgYW5kIGZyb20gdGhhdCBwb2ludCBvbiBncnViLXV0
-aWxzIHdpbGwgYmUgYWJsZSB0byB0cmVhdCB0aGUgTFVLUyBkZXZpY2UgYXMgbm9ybWFsLgoKYmVz
-dCByZWdhcmRzLAoKbWF0dAoKcC5zLiBJIGhvcGUgdGhlIGZvcm1hdHRpbmcgd2FzIGEgYml0IGJl
-dHRlciB0aGlzIHRpbWUu
+Current-Setup
+=============
+SYSTEM-A Grub2 >-----+ Points to A,B,C,D,E 
+                     +-->SYSTEM-B Grub2 Points to B,A,C,D,E
+                     +-->SYSTEM-C Grub2 Points to C,A,B,D,E
+                     +-->SYSTEM-D Grub2 Points to D,A,B,C,E
+                     +-->SYSTEM-E Grub2 Points to E,A,B,C,D
+                     
+Problem
+=======
+any update to A,B.C.D.E needs a recreation of grub.cfg for each (all)
+the others
 
 
---b1_67e8f9348c7588818469e836230c1070
-Content-Type: text/html; charset=UTF-8
-Content-Transfer-Encoding: base64
+Is it possible to do the following?
 
-PGRpdj48YnI+PC9kaXY+PGRpdj4mZ3Q7QW0gSSBjb3JyZWN0IGluIHN0YXRpbmcgdGhhdCB5b3Vy
-IHBhdGNoZXMgd291bGQgb25seSByZXF1aXJlOjxicj48L2Rpdj48ZGl2Pjxicj48L2Rpdj48ZGl2
-PiZndDstIGNvbW1hbmQgbGluZSBvcHRpb25zIG9uIGVhY2ggaW52b2NhdGlvbiBvZiBncnViLWlu
-c3RhbGwgdG8gcmVmZXJlbmNlIGEgY29uZmlnIGZpbGUgb2Ygc29ydHMgLSBhIGNvbmZpZyBmaWxl
-IGluIGEgZGVkaWNhdGVkIGRpcmVjdG9yeSB0aGF0IHdvdWxkIGFsbG93IHRoaXMgY29uZmlnIHRv
-IHBlcnNpc3QgPGJyPjwvZGl2PjxkaXY+PGJyPjwvZGl2PjxkaXY+WGVuLCB5ZXMgeW91IGFyZSBj
-b3JyZWN0LiBUaGUgY29uZmlnIGZpbGUgKCR7cHJlZml4fS9ldGMvbWF0dGxlX29wdHMuY2ZnKSBw
-ZXJzaXN0cyBpbiB0aGF0IGRpcmVjdG9yeSBhbmQgaXMgb3BlbmVkIGluICJyZWFkLW9ubHkiIG1v
-ZGUgYnkgYm90aCBncnViLWluc3RhbGwgYW5kIGdydWItbWtjb25maWcgYXV0b21hdGljYWxseS48
-YnI+PC9kaXY+PGRpdj48YnI+PC9kaXY+PGRpdj5PbmNlIHRoZSBjb25maWcgZmlsZSBoYXMgYmVl
-biBzZXQgZm9yIGEgcGFydGljdWxhciBzZXR1cCBpdCBkb2VzIG5vdCBuZWVkIHRvIGJlIG1vZGlm
-aWVkLjxicj48L2Rpdj48ZGl2Pjxicj48L2Rpdj48ZGl2PkV4YW1wbGU6PGJyPjwvZGl2PjxkaXY+
-VG8gaW5zdGFsbCBncnViIHRvIC9ib290L2dydWIgb24gdGhlIE9TIHJvb3RmcyBvZiBhIExVS1Mg
-ZGV2aWNlIChkZXYvc2RhMSkgd2l0aCBkZXRhY2hlZCBoZWFkZXIgZmlsZSAoL21udC91c2Ivc2Rh
-MV9oZWFkZXIuYmluKSBhbmQgaGF2ZSBib290LmltZyBhbmQgY29yZS5pbWcgb24gdXNiICgvZGV2
-L3NkYik8YnI+PC9kaXY+PGRpdj48YnI+PC9kaXY+PGRpdj4tLS0tLS0tLS0tLS0tLS0tPGJyPjwv
-ZGl2PjxkaXY+bW91bnQgL2Rldi9zZGIxIC9tbnQvdXNiPGJyPjwvZGl2PjxkaXY+Z3J1Yi1pbnN0
-YWxsIC0tY3J5cHRvLWRldmljZT0vZGV2L3NkYTEgLS1jcnlwdG8taGVhZGVyPS9tbnQvdXNiL3Nk
-YTFfaGVhZGVyLmJpbiAvZGV2L3NkYjxicj48L2Rpdj48ZGl2Pjxicj48L2Rpdj48ZGl2Pi0tLS0t
-LS0tLS0tLS0tLS08YnI+PC9kaXY+PGRpdj5UaGVuIGZvciBncnViLW1rY29uZmlnIHRvIGF1dG8t
-Z2VuZXJhdGUgZ3J1Yi5jZmcgdG8gL2Jvb3QvZ3J1Yjxicj48L2Rpdj48ZGl2Pjxicj48L2Rpdj48
-ZGl2Pi0tLS0tLS0tLS0tLS0tLS08YnI+PC9kaXY+PGRpdj5ncnViLW1rY29uZmlnIC1vIC9ib290
-L2dydWIvZ3J1Yi5jZmc8YnI+PC9kaXY+PGRpdj48YnI+PC9kaXY+PGRpdj4tLS0tLS0tLS0tLS0t
-LS0tPGJyPjwvZGl2PjxkaXY+PGJyPjwvZGl2PjxkaXY+VGhhdCBpcyBhbGwgdGhhdCB3b3VsZCBi
-ZSByZXF1aXJlZCBvZiB0aGUgdXNlciBmb3IgZWFjaCBpbnZvY2F0aW9uIG9mIGdydWItaW5zdGFs
-bCBhbmQgZ3J1Yi1ta2NvbmZpZy48YnI+PC9kaXY+PGRpdj48YnI+PC9kaXY+PGRpdj5UaGUgY29u
-dGVudHMgb2YgbWF0dGxlX29wdHMuY2ZnIGFyZSBmcHJpbnRmJ2VkIGludG8gbG9hZC5jZmcgd2hp
-Y2ggaXMgaW5zaWRlIGNvcmUuaW1nLjxicj48L2Rpdj48ZGl2Pjxicj48L2Rpdj48ZGl2PlNpbXBs
-eSBwdXQgb25lIHRoaW5nIG15IHBhdGNoZXMgY2FuIGRvIGlzICJyZWNvbm5lY3QiIHRoZSBkZXRh
-Y2hlZCBoZWFkZXIgdG8gdGhlIExVS1MgZGV2aWNlIChvbmx5IGluIG1lbW9yeSwgdGhlIGhlYWRl
-ciBpcyBub3Qgd3JvdGUgYmFjayB0byB0aGUgZGlzaykgYW5kIGZyb20gdGhhdCBwb2ludCBvbiBn
-cnViLXV0aWxzIHdpbGwgYmUgYWJsZSB0byB0cmVhdCB0aGUgTFVLUyBkZXZpY2UgYXMgbm9ybWFs
-Ljxicj48L2Rpdj48ZGl2Pjxicj48L2Rpdj48ZGl2PmJlc3QgcmVnYXJkcyw8YnI+PC9kaXY+PGRp
-dj48YnI+PC9kaXY+PGRpdj5tYXR0PGJyPjwvZGl2PjxkaXY+PGJyPjwvZGl2PjxkaXY+cC5zLiBJ
-IGhvcGUgdGhlIGZvcm1hdHRpbmcgd2FzIGEgYml0IGJldHRlciB0aGlzIHRpbWUuPGJyPjwvZGl2
-Pg==
+SYSTEM-A Grub2 >-----+A,[MASTER=Grub2]     
+                     +-->SYSTEM-B Grub2 Points to B,[MASTER=Grub2]
+                     +-->SYSTEM-C Grub2 Points to C,[MASTER=Grub2]
+                     +-->SYSTEM-D Grub2 Points to D,[MASTER=Grub2]
+                     +-->SYSTEM-E Grub2 Points to E,[MASTER=Grub2]
 
+[Master-Grub2]
+     Copy of all Grub.cfgs, neatly organized?
 
+Any update of any system must also update MASTER-GRUB2
 
---b1_67e8f9348c7588818469e836230c1070--
 
 
