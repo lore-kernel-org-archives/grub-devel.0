@@ -1,53 +1,64 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1cy5DR-0004Mh-B8
-	for mharc-grub-devel@gnu.org; Tue, 11 Apr 2017 19:28:53 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:51417)
+	id 1cy8vM-0003W3-Vl
+	for mharc-grub-devel@gnu.org; Tue, 11 Apr 2017 23:26:29 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:60218)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1cy5DO-0004MX-3s
-	for grub-devel@gnu.org; Tue, 11 Apr 2017 19:28:51 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1cy8vJ-0003Vv-JV
+	for grub-devel@gnu.org; Tue, 11 Apr 2017 23:26:26 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1cy5DM-0000ad-OD
-	for grub-devel@gnu.org; Tue, 11 Apr 2017 19:28:50 -0400
-Received: from mail-yw0-x229.google.com ([2607:f8b0:4002:c05::229]:35272)
+	(envelope-from <arvidjaar@gmail.com>) id 1cy8vG-0007Gg-Cv
+	for grub-devel@gnu.org; Tue, 11 Apr 2017 23:26:25 -0400
+Received: from mail-lf0-x22d.google.com ([2a00:1450:4010:c07::22d]:34545)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <phcoder@gmail.com>) id 1cy5DM-0000a0-Ip
-	for grub-devel@gnu.org; Tue, 11 Apr 2017 19:28:48 -0400
-Received: by mail-yw0-x229.google.com with SMTP id r128so5291635ywg.2
-	for <grub-devel@gnu.org>; Tue, 11 Apr 2017 16:28:47 -0700 (PDT)
+	(Exim 4.71) (envelope-from <arvidjaar@gmail.com>) id 1cy8vG-0007GW-3R
+	for grub-devel@gnu.org; Tue, 11 Apr 2017 23:26:22 -0400
+Received: by mail-lf0-x22d.google.com with SMTP id t144so7654245lff.1
+	for <grub-devel@gnu.org>; Tue, 11 Apr 2017 20:26:21 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
-	h=mime-version:references:in-reply-to:from:date:message-id:subject:to; 
-	bh=pu+dARbjb9MGw8TTfJsFTRKbHW8VS+iVa3IsB5aGl8I=;
-	b=dPyDkq/0ILQXJJtvZrsC52NGBo8y2h2dYwhtbczvFcD10R6FtxnxvUf5+H4U8us68/
-	1gYgScHbI7yjHWPrqBRNzXi/9/GcLsPkTg1CI6Hms/iMurDgaSTLklEdLFABlyRISCFw
-	E0yQ1VKY73oRXnzFy3/5xpQK/rQYYl+TXt1piPEQLSex8mqIG/i5IX5k8BSbEQnlYzge
-	Uyx8f4aZ72x/mo9uS0nGEs4h7U0B6M8jxEL2xTkXxt2o7pRg9IYGAirHpNlwKHrUAB3v
-	q4QYh7/kNn4HxvthLEo2f0jEtZ53oP2bavxWWN5E5SNmCc25cdNg55XC9FhAREpodnYC
-	Ax8g==
+	h=subject:to:references:from:message-id:date:user-agent:mime-version
+	:in-reply-to:content-transfer-encoding;
+	bh=IXtnECbneVLnFDD/EJb3hnR68V93TK9Sc/kft+ZEIIE=;
+	b=MizWBn7XKCy5OppkiKTFp8GAHit2EIdQufcNkYo3EWllzRMOPI5IOlaLXU71rm05Bg
+	36j/dUFfWR7ZidtfqnJyfCttWyvOTveFqRXuqJyaEwhyjnxVsKTvyUbO3/05Gje/KNmF
+	hvp5l6sMq2rd0c433X7PQPzQRI/iVqy2qsW8CH6AQ1IvUazqwdAx3HOlifkvu15wld4s
+	CSxzoV427t0al4e/jgbWVdAlxp87GvJxBzf+RK30f25Gwq54DRmbtn+fFudINvf6DfeY
+	i1ZdxLOsORX+yJP1gDW+mRWAj0ngPvOw7/rN+LS1cnelLCJb1vqGuh9h3SSoCKRyZwKe
+	ZA9w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20161025;
-	h=x-gm-message-state:mime-version:references:in-reply-to:from:date
-	:message-id:subject:to;
-	bh=pu+dARbjb9MGw8TTfJsFTRKbHW8VS+iVa3IsB5aGl8I=;
-	b=jT0N3IPIjj/WVETxHJszgkgdUklos1SHUE1Fnw/HtsUOL5jm+Tu4xVBd2AtdabDFkB
-	Ys8i5CS/6pMiSr4Bj2Wx34KA8Y7q9Ezp3LkrG6O7D9Rh/FYyLYXUUeI3rVWL6ookSFja
-	kWxl5Reqq039br076R4zK4pWRWaHOf45iBNDCe766WW7e8Qg76Pll4eqZsnR8JtXsd0z
-	NoKB5ezKtj19+9W503qEfGr1daUmk+5JctZacmO5PSvqdh5jC5U1PLlVxS/K0+VBxpI9
-	ogVN8TNyl7EyrbGoLxHN7OgB/VJfWIn+prjUS1hRlcVpunUQLBKNxyLxbsWiUxHb/qi/
-	ReeA==
-X-Gm-Message-State: AN3rC/7bRmXCOGt/Whg4SFGYteNm+C9uBWMELx8tx7CJPXUyNwjhlwaaSRsyewC2JeiLCO7PDjz8nF8EBcyj5g==
-X-Received: by 10.129.173.23 with SMTP id l23mr6028727ywh.28.1491953326151;
-	Tue, 11 Apr 2017 16:28:46 -0700 (PDT)
-MIME-Version: 1.0
-References: <1491947516.31748.4.camel@gmail.com>
-In-Reply-To: <1491947516.31748.4.camel@gmail.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Tue, 11 Apr 2017 23:28:35 +0000
-Message-ID: <CAEaD8JNcgJzTt5+5Fcg7aF8tTq8wtVPMXtY11PGpRjj=9RLDsA@mail.gmail.com>
+	h=x-gm-message-state:subject:to:references:from:message-id:date
+	:user-agent:mime-version:in-reply-to:content-transfer-encoding;
+	bh=IXtnECbneVLnFDD/EJb3hnR68V93TK9Sc/kft+ZEIIE=;
+	b=ZMWVsfhapfUrxjPRlGpeyt4X6lIkfcH/6FyMdMYFsL6sPKOLVOuL+KRH2G0+Ct/ihm
+	Mtgx8gG4ulps7aIgUSeH5TNKUDUW17m6CJ4I5OC6jAFaFSJM75foeuC4K6cnzDgmgR+Q
+	D/ZLwPBIlQojLDRpADLjKpONynsxfbsR3kuOE2YpcZd/WuGPvCCQ5gaopei1BhM07G/D
+	Mizq8ETzH5tSmpT7nK5HBgYjQyjulwumMniqIwTeOlnsQmWkqPiY/IpYtiDVbImqtQpK
+	bF+8U/1kCR38QKVtn4NC2qMh8Li/EI3412x3GcUHsODfSa8i5G8ZZG5ib3QHZFFkgxtW
+	AhRQ==
+X-Gm-Message-State: AN3rC/4EgE3/Uu89+K+UkoQpnyNAdQsVQL3BWMr07NWh6SPD1nRhEvbWJI+Zz2MHTmOQgg==
+X-Received: by 10.25.92.82 with SMTP id q79mr6115714lfb.121.1491967580487;
+	Tue, 11 Apr 2017 20:26:20 -0700 (PDT)
+Received: from [192.168.1.5] (ppp109-252-90-38.pppoe.spdop.ru. [109.252.90.38])
+	by smtp.gmail.com with ESMTPSA id 207sm355130ljj.56.2017.04.11.20.26.19
+	for <grub-devel@gnu.org>
+	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Tue, 11 Apr 2017 20:26:19 -0700 (PDT)
 Subject: Re: Grub2, can the following be done
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary=f403045f6e4206db53054cec7462
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2607:f8b0:4002:c05::229
+To: grub-devel@gnu.org
+References: <1491947516.31748.4.camel@gmail.com>
+	<CAEaD8JNcgJzTt5+5Fcg7aF8tTq8wtVPMXtY11PGpRjj=9RLDsA@mail.gmail.com>
+From: Andrei Borzenkov <arvidjaar@gmail.com>
+Message-ID: <19ced075-c8ea-d5bd-489e-5e57a87bd9d5@gmail.com>
+Date: Wed, 12 Apr 2017 06:26:18 +0300
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:45.0) Gecko/20100101
+	Thunderbird/45.8.0
+MIME-Version: 1.0
+In-Reply-To: <CAEaD8JNcgJzTt5+5Fcg7aF8tTq8wtVPMXtY11PGpRjj=9RLDsA@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 2a00:1450:4010:c07::22d
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -59,118 +70,93 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 11 Apr 2017 23:28:51 -0000
+X-List-Received-Date: Wed, 12 Apr 2017 03:26:26 -0000
 
---f403045f6e4206db53054cec7462
-Content-Type: text/plain; charset=UTF-8
+12.04.2017 02:28, Vladimir 'phcoder' Serbinenko пишет:
+> I documented this in the manual. See "standalone multi-OS setup"
+> 
 
-I documented this in the manual. See "standalone multi-OS setup"
+There is no such section. You probably mean Configuration - Multi-boot
+manual config.
 
-On Wed, Apr 12, 2017, 09:27 Leslie Satenstein <leslie.satenstein@gmail.com>
-wrote:
+Unfortunately this is not as simple.
 
-> Current-Setup
-> =============
-> SYSTEM-A Grub2 >-----+ Points to A,B,C,D,E
->                      +-->SYSTEM-B Grub2 Points to B,A,C,D,E
->                      +-->SYSTEM-C Grub2 Points to C,A,B,D,E
->                      +-->SYSTEM-D Grub2 Points to D,A,B,C,E
->                      +-->SYSTEM-E Grub2 Points to E,A,B,C,D
->
-> Problem
-> =======
-> any update to A,B.C.D.E needs a recreation of grub.cfg for each (all)
-> the others
->
->
-> Is it possible to do the following?
->
-> SYSTEM-A Grub2 >-----+A,[MASTER=Grub2]
->                      +-->SYSTEM-B Grub2 Points to B,[MASTER=Grub2]
->                      +-->SYSTEM-C Grub2 Points to C,[MASTER=Grub2]
->                      +-->SYSTEM-D Grub2 Points to D,[MASTER=Grub2]
->                      +-->SYSTEM-E Grub2 Points to E,[MASTER=Grub2]
->
-> [Master-Grub2]
->      Copy of all Grub.cfgs, neatly organized?
->
-> Any update of any system must also update MASTER-GRUB2
->
->
->
+1. Sourcing full configuration file from another distribution is not
+safe. It may refer to components (modules, fonts, themes, ...) not
+present in "parent" grub. We do not change $prefix when executing
+different config. And even if we did we cannot obviously load modules
+from completely different build.
+
+2. The most generic is to load another GRUB, but for now there is no
+cross-platform method to do it. Chainloader, multiboot, efi - pick your
+choice. We probably need platform independent "grub" loader that
+resolves to whatever method is valid for current platform.
+
+For PCBIOS having each distribution install its GRUB in own partition
+and chainloading it is well understood and established practice, but it
+makes it rather hard to auto-detect and incorporate such boot blocks.
+
+For EFI the problem starts already with the fact that we are using
+distribution name as \EFI subdirectory, so it is impossible to install
+several instances of the same distribution side by side. Some (like
+SUSE) expose GRUB_DISTRIBUTOR in system configuration tools, but as it
+is also used to build menu, we get something like
+
+openSUSE_1 with linux ...
+
+which is not ideal either. We probably need to have separate
+configuration option for subdirectory that can be then set to something
+like \EFI\<distro>\<UUID> where UUID is machine UUID or even simply root
+filesystem.
+
+Of course existence of secure boot and shim do not make auto-detection
+easier.
+
+
+> On Wed, Apr 12, 2017, 09:27 Leslie Satenstein <leslie.satenstein@gmail.com>
+> wrote:
+> 
+>> Current-Setup
+>> =============
+>> SYSTEM-A Grub2 >-----+ Points to A,B,C,D,E
+>>                      +-->SYSTEM-B Grub2 Points to B,A,C,D,E
+>>                      +-->SYSTEM-C Grub2 Points to C,A,B,D,E
+>>                      +-->SYSTEM-D Grub2 Points to D,A,B,C,E
+>>                      +-->SYSTEM-E Grub2 Points to E,A,B,C,D
+>>
+>> Problem
+>> =======
+>> any update to A,B.C.D.E needs a recreation of grub.cfg for each (all)
+>> the others
+>>
+>>
+>> Is it possible to do the following?
+>>
+>> SYSTEM-A Grub2 >-----+A,[MASTER=Grub2]
+>>                      +-->SYSTEM-B Grub2 Points to B,[MASTER=Grub2]
+>>                      +-->SYSTEM-C Grub2 Points to C,[MASTER=Grub2]
+>>                      +-->SYSTEM-D Grub2 Points to D,[MASTER=Grub2]
+>>                      +-->SYSTEM-E Grub2 Points to E,[MASTER=Grub2]
+>>
+>> [Master-Grub2]
+>>      Copy of all Grub.cfgs, neatly organized?
+>>
+>> Any update of any system must also update MASTER-GRUB2
+>>
+>>
+>>
+>> _______________________________________________
+>> Grub-devel mailing list
+>> Grub-devel@gnu.org
+>> https://lists.gnu.org/mailman/listinfo/grub-devel
+>>
+> 
+> 
+> 
 > _______________________________________________
 > Grub-devel mailing list
 > Grub-devel@gnu.org
 > https://lists.gnu.org/mailman/listinfo/grub-devel
->
+> 
 
---f403045f6e4206db53054cec7462
-Content-Type: text/html; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-
-I documented this in the manual. See &quot;standalone multi-OS setup&quot;<=
-br><br><div class=3D"gmail_quote"><div dir=3D"ltr">On Wed, Apr 12, 2017, 09=
-:27 Leslie Satenstein &lt;<a href=3D"mailto:leslie.satenstein@gmail.com">le=
-slie.satenstein@gmail.com</a>&gt; wrote:<br></div><blockquote class=3D"gmai=
-l_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left=
-:1ex">Current-Setup<br class=3D"gmail_msg">
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D<br class=3D"gmail_msg">
-SYSTEM-A Grub2 &gt;-----+ Points to A,B,C,D,E=C2=A0<br class=3D"gmail_msg">
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0+--&gt;SYSTEM-B Grub2 Po=
-ints to B,A,C,D,E<br class=3D"gmail_msg">
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0+--&gt;SYSTEM-C Grub2 Po=
-ints to C,A,B,D,E<br class=3D"gmail_msg">
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0+--&gt;SYSTEM-D Grub2 Po=
-ints to D,A,B,C,E<br class=3D"gmail_msg">
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0+--&gt;SYSTEM-E Grub2 Po=
-ints to E,A,B,C,D<br class=3D"gmail_msg">
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0<br class=3D"gmail_msg">
-Problem<br class=3D"gmail_msg">
-=3D=3D=3D=3D=3D=3D=3D<br class=3D"gmail_msg">
-any update to A,B.C.D.E needs a recreation of grub.cfg for each (all)<br cl=
-ass=3D"gmail_msg">
-the others<br class=3D"gmail_msg">
-<br class=3D"gmail_msg">
-<br class=3D"gmail_msg">
-Is it possible to do the following?<br class=3D"gmail_msg">
-<br class=3D"gmail_msg">
-SYSTEM-A Grub2 &gt;-----+A,[MASTER=3DGrub2]=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0<b=
-r class=3D"gmail_msg">
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0+--&gt;SYSTEM-B Grub2 Po=
-ints to B,[MASTER=3DGrub2]<br class=3D"gmail_msg">
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0+--&gt;SYSTEM-C Grub2 Po=
-ints to C,[MASTER=3DGrub2]<br class=3D"gmail_msg">
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0+--&gt;SYSTEM-D Grub2 Po=
-ints to D,[MASTER=3DGrub2]<br class=3D"gmail_msg">
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0+--&gt;SYSTEM-E Grub2 Po=
-ints to E,[MASTER=3DGrub2]<br class=3D"gmail_msg">
-<br class=3D"gmail_msg">
-[Master-Grub2]<br class=3D"gmail_msg">
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0Copy of all Grub.cfgs, neatly organized?<br c=
-lass=3D"gmail_msg">
-<br class=3D"gmail_msg">
-Any update of any system must also update MASTER-GRUB2<br class=3D"gmail_ms=
-g">
-<br class=3D"gmail_msg">
-<br class=3D"gmail_msg">
-<br class=3D"gmail_msg">
-_______________________________________________<br class=3D"gmail_msg">
-Grub-devel mailing list<br class=3D"gmail_msg">
-<a href=3D"mailto:Grub-devel@gnu.org" class=3D"gmail_msg" target=3D"_blank"=
->Grub-devel@gnu.org</a><br class=3D"gmail_msg">
-<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
-rrer" class=3D"gmail_msg" target=3D"_blank">https://lists.gnu.org/mailman/l=
-istinfo/grub-devel</a><br class=3D"gmail_msg">
-</blockquote></div>
-
---f403045f6e4206db53054cec7462--
 
