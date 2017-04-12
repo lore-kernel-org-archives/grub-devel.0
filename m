@@ -1,67 +1,63 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1cyMj3-0005N9-Tx
-	for mharc-grub-devel@gnu.org; Wed, 12 Apr 2017 14:10:41 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:51554)
+	id 1cyMxJ-0008TF-Ov
+	for mharc-grub-devel@gnu.org; Wed, 12 Apr 2017 14:25:25 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:55186)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <brad.mouring@ni.com>) id 1cyMj1-0005LY-Kq
-	for grub-devel@gnu.org; Wed, 12 Apr 2017 14:10:40 -0400
+	(envelope-from <nicole.king464@gmail.com>) id 1cyMxH-0008Sy-MN
+	for grub-devel@gnu.org; Wed, 12 Apr 2017 14:25:24 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <brad.mouring@ni.com>) id 1cyMiw-0005xJ-Kx
-	for grub-devel@gnu.org; Wed, 12 Apr 2017 14:10:39 -0400
-Received: from mx0a-00010702.pphosted.com ([148.163.156.75]:48999
-	helo=mx0b-00010702.pphosted.com)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <brad.mouring@ni.com>) id 1cyMiw-0005wv-C6
-	for grub-devel@gnu.org; Wed, 12 Apr 2017 14:10:34 -0400
-Received: from pps.filterd (m0098780.ppops.net [127.0.0.1])
-	by mx0a-00010702.pphosted.com (8.16.0.20/8.16.0.20) with SMTP id
-	v3CHuC5s014838
-	for <grub-devel@gnu.org>; Wed, 12 Apr 2017 13:10:32 -0500
-Received: from ni.com (skprod2.natinst.com [130.164.80.23])
-	by mx0a-00010702.pphosted.com with ESMTP id 29sh9m4vy0-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256
-	verify=NOT) for <grub-devel@gnu.org>; Wed, 12 Apr 2017 13:10:32 -0500
-Received: from us-aus-exch1.ni.corp.natinst.com
-	(us-aus-exch1.ni.corp.natinst.com [130.164.68.11])
-	by us-aus-skprod2.natinst.com (8.16.0.17/8.16.0.17) with ESMTPS id
-	v3CIAV4X011350
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-SHA384 bits=256 verify=NOT)
-	for <grub-devel@gnu.org>; Wed, 12 Apr 2017 13:10:31 -0500
-Received: from us-aus-exhub1.ni.corp.natinst.com (130.164.68.41) by
-	us-aus-exch1.ni.corp.natinst.com (130.164.68.11) with Microsoft SMTP
-	Server (TLS) id 15.0.1156.6; Wed, 12 Apr 2017 13:10:29 -0500
-Received: from ni.com (130.164.49.7) by us-aus-exhub1.ni.corp.natinst.com
-	(130.164.68.41) with Microsoft SMTP Server id 15.0.1156.6 via Frontend
-	Transport; Wed, 12 Apr 2017 13:10:30 -0500
-Received: by ni.com (sSMTP sendmail emulation); Wed, 12 Apr 2017 13:10:29 -0500
-From: Brad Mouring <brad.mouring@ni.com>
-To: <grub-devel@gnu.org>
-CC: Brad Mouring <brad.mouring@ni.com>
-Subject: [RFC][PATCH] cmd: test: Add bitwise AND, document the feature
-Date: Wed, 12 Apr 2017 13:10:25 -0500
-Message-ID: <20170412181025.15643-1-brad.mouring@ni.com>
-X-Mailer: git-send-email 2.9.0
+	(envelope-from <nicole.king464@gmail.com>) id 1cyMxD-0001nI-O3
+	for grub-devel@gnu.org; Wed, 12 Apr 2017 14:25:23 -0400
+Received: from mail-wm0-x22a.google.com ([2a00:1450:400c:c09::22a]:33728)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+	(Exim 4.71) (envelope-from <nicole.king464@gmail.com>)
+	id 1cyMxD-0001mn-9G
+	for grub-devel@gnu.org; Wed, 12 Apr 2017 14:25:19 -0400
+Received: by mail-wm0-x22a.google.com with SMTP id y18so505472wmh.0
+	for <grub-devel@gnu.org>; Wed, 12 Apr 2017 11:25:19 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
+	h=subject:to:references:from:message-id:date:user-agent:mime-version
+	:in-reply-to:content-transfer-encoding;
+	bh=GQVU9J32+sgRvkQkLATCiHRHCNqX5/UWVQoORACZ7ZU=;
+	b=N8ENWomb86AV3wICS5i3grWbY7Z2RNOvOO0HV4m0u/vWWq9I4vabX9MAZOM9NO+P7a
+	c+PKjHJgwOg+OaTCm/FqrSnjLVfFEGhG9uqc2MIH3V6aszGMpigAo9gJFA/gZlfCGa8X
+	eIV0afKxjA/NeHF6bSVX7qFyKUPj3I1qcySunX1Zrq8dvs7buqyHWVDSYUvYdbN1JsVP
+	yWe/HBgkI3fxT35UOjP9LvcbPM7FZQeRjEN/z32iMe55zJEF0yvjnnvgSgt5itnA7zsb
+	Tb6wNvPi6WKYZdFrKZ0XH7CHyGAQ+X18A1fVPV2f3DrjledHAP5aVtSgMlPGZUEoubUv
+	4tyg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20161025;
+	h=x-gm-message-state:subject:to:references:from:message-id:date
+	:user-agent:mime-version:in-reply-to:content-transfer-encoding;
+	bh=GQVU9J32+sgRvkQkLATCiHRHCNqX5/UWVQoORACZ7ZU=;
+	b=aquiCLiH1C36z4veVVC3OFn3jfC+FIbklWB+njYBoWdUO/WvJhkO1aw9tWX/CvtC6H
+	CZOqamFLjO/uzN1wzcaI0mOIMBMZBqfCyQxzmJoG7VTRY+PkmcM8uB9FyVk5gtHa3y78
+	aw2SpfiE6+pIyjZoSxm5sMUGTho2CKSS4GM/LQR3IZUvxSJyR+zKYF7AqSUVOQy++36C
+	1RRA/kUxKrAr3gPMl28QM8JIM+YUw/x/FV/OsBNrRj6S1QD5s/5MyxtmaBIqPYMahLO2
+	0mzhN+xsemZ/uer9Lat6AL87qa2Bd6llOR5bbZH/siVcH/NvVkn0LsIjlHoBzIay41+K
+	9Muw==
+X-Gm-Message-State: AN3rC/5UCrPXvH8Mbqgnsw90KQtJy5MbMbeOxdR/1avUYRpYW4rNR3cYOrmZg6euamR1AQ==
+X-Received: by 10.28.47.15 with SMTP id v15mr4133493wmv.116.1492021517968;
+	Wed, 12 Apr 2017 11:25:17 -0700 (PDT)
+Received: from [192.168.254.200] (82-69-89-171.dsl.in-addr.zen.co.uk.
+	[82.69.89.171]) by smtp.googlemail.com with ESMTPSA id
+	o71sm11269410wrb.47.2017.04.12.11.25.16 for <grub-devel@gnu.org>
+	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Wed, 12 Apr 2017 11:25:17 -0700 (PDT)
+Subject: Re: Contributions
+To: grub-devel@gnu.org
+References: <mailman.37.1492012806.25481.grub-devel@gnu.org>
+From: Nicole <nicole.king464@gmail.com>
+Message-ID: <b8a0d3f7-6e88-5058-5b90-6036d721770c@gmail.com>
+Date: Wed, 12 Apr 2017 19:25:16 +0100
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:45.0) Gecko/20100101
+	Thunderbird/45.8.0
 MIME-Version: 1.0
-Content-Type: text/plain
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 spamscore=0
-	suspectscore=1
-	malwarescore=0 phishscore=0 adultscore=0 bulkscore=0 classifier=spam
-	adjust=0 reason=mlx scancount=1 engine=8.0.1-1702020001
-	definitions=main-1703280066
-X-Proofpoint-Virus-Version: vendor=nai engine=5600 definitions=5800
-	signatures=585085
-X-Proofpoint-Virus-Version: vendor=fsecure engine=2.50.10432:, ,
-	definitions=2017-04-12_14:, , signatures=0
-X-Proofpoint-Spam-Details: rule=outbound_policy_notspam policy=outbound_policy
-	score=30
-	priorityscore=1501 malwarescore=0 suspectscore=4 phishscore=0
-	bulkscore=0
-	spamscore=0 clxscore=1011 lowpriorityscore=0 impostorscore=0
-	adultscore=0
-	classifier=spam adjust=30 reason=mlx scancount=1
-	engine=8.0.1-1702020001 definitions=main-1704120148
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic] [fuzzy]
-X-Received-From: 148.163.156.75
+In-Reply-To: <mailman.37.1492012806.25481.grub-devel@gnu.org>
+Content-Type: text/plain; charset=windows-1252; format=flowed
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 2a00:1450:400c:c09::22a
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -73,57 +69,15 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 12 Apr 2017 18:10:40 -0000
+X-List-Received-Date: Wed, 12 Apr 2017 18:25:24 -0000
 
-Currently, there is not a good way to control script flow based on
-bitwise values. This initially led to NI adding the ability to read
-a specific bit from a port-mapped register to control bootflow.
+I've looked carefully at both the parser and the lexer. It's a long 
+while since I've used either of these tools, but I can find no reference 
+to anything that does arithmetic. The only instance of plus signs that I 
+can find are in the regular expressions and in the C code. There appears 
+to be no provision to recognise a "$((" - the parser seems to expect 
+only a variable name (with or without enclosing braces). "$[" is used 
+for arrays in bash - in any case the lexer doesn't recognise it.
 
-Here, we add a more generic ability to test the bitwise AND of a
-value available to the grub scripting environment. This obviates the
-need for the inbit command (which is currently OOT).
-
-Signed-off-by: Brad Mouring <brad.mouring@ni.com>
----
- docs/grub.texi            |  2 ++
- grub-core/commands/test.c | 10 ++++++++++
- 2 files changed, 12 insertions(+)
-
-diff --git a/docs/grub.texi b/docs/grub.texi
-index 82f6fa4..f28063e 100644
---- a/docs/grub.texi
-+++ b/docs/grub.texi
-@@ -5019,6 +5019,8 @@ the strings are not equal
- @var{integer1} is less than @var{integer2}
- @item @var{integer1} @code{-ne} @var{integer2}
- @var{integer1} is not equal to @var{integer2}
-+@item @var{integer1} @code{-bwa} @var{integer2}
-+Performs a bitwise AND between @var{integer1} and @var{integer2}
- @item @var{prefix}@var{integer1} @code{-pgt} @var{prefix}@var{integer2}
- @var{integer1} is greater than @var{integer2} after stripping off common non-numeric @var{prefix}.
- @item @var{prefix}@var{integer1} @code{-plt} @var{prefix}@var{integer2}
-diff --git a/grub-core/commands/test.c b/grub-core/commands/test.c
-index 5f06642..af4fad7 100644
---- a/grub-core/commands/test.c
-+++ b/grub-core/commands/test.c
-@@ -290,6 +290,16 @@ test_parse (char **args, int *argn, int argc)
- 	      continue;
- 	    }
- 
-+	  /* GRUB extension: bitwise AND */
-+	  if (grub_strcmp (args[*argn + 1], "-bwa") == 0)
-+	    {
-+	      update_val (grub_strtoul (args[*argn], 0, 0)
-+			  & grub_strtoul (args[*argn + 2], 0, 0), &ctx);
-+	      (*argn) += 3;
-+	      continue;
-+	    }
-+
-+
- 	  /* -nt and -ot tests. GRUB extension: when doing -?t<bias> bias
- 	     will be added to the first mtime. */
- 	  if (grub_memcmp (args[*argn + 1], "-nt", 3) == 0
--- 
-2.9.0
-
+Nicole
 
