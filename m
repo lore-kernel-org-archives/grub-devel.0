@@ -1,37 +1,64 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1czLMZ-00048h-AD
-	for mharc-grub-devel@gnu.org; Sat, 15 Apr 2017 06:55:31 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:59926)
+	id 1czLjE-0006uD-Pg
+	for mharc-grub-devel@gnu.org; Sat, 15 Apr 2017 07:18:56 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:34879)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <mat628@protonmail.com>) id 1czLMX-00047T-01
-	for grub-devel@gnu.org; Sat, 15 Apr 2017 06:55:30 -0400
+	(envelope-from <arvidjaar@gmail.com>) id 1czLjD-0006u7-6J
+	for grub-devel@gnu.org; Sat, 15 Apr 2017 07:18:56 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <mat628@protonmail.com>) id 1czLMT-0002UQ-L1
-	for grub-devel@gnu.org; Sat, 15 Apr 2017 06:55:28 -0400
-Received: from mail3.protonmail.ch ([185.70.40.25]:64802)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <mat628@protonmail.com>)
-	id 1czLMT-0002T6-6F
-	for grub-devel@gnu.org; Sat, 15 Apr 2017 06:55:25 -0400
-Date: Sat, 15 Apr 2017 06:55:19 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=default; t=1492253722;
-	bh=TqhZHlT01+e44RmQXXbPpDTbHKx9ZGsLMOQkAH1jMwg=;
-	h=To:From:Reply-To:Subject:Feedback-ID:From;
-	b=cFify3jjhLrEbtJTzRQet8dMazSRiYDATASfkfOKj3CFwJnliivlOdtObeRR7GXlQ
-	KrCECCywi+CMEv6kWt4QWjaQagToPfVbWHhoo6FcOTPMSCTQvmiNWHDcm3LDicGuqw
-	xeiNOP48CoY0z1IaTpZAzcgoqw7mgj7vImjrUouo=
-To: The development of GNU GRUB <grub-devel@gnu.org>
-From: Mat628 <mat628@protonmail.com>
-Reply-To: Mat628 <mat628@protonmail.com>
-Subject: Support for search by disk id module
-Message-ID: <7x2E7Enw9wkilxMD6FwVNb3TiLsX1pyyVtpr1RneBvfyNYokTJDktwHaa-8emGHsIkpLA2XsTxayMG5w05TDui1cY3TjQhc9os-_4kNbqc0=@protonmail.com>
-Feedback-ID: OBFzOOUY5MIDQtIqff-brRH7ohkfVDXpy0t6nL8CBxs2gTwkbLj-JLABrcOD1XfWaN7OJ86ofzU-fgM2NoIGKw==:Ext:ProtonMail
+	(envelope-from <arvidjaar@gmail.com>) id 1czLj9-0000Xa-V7
+	for grub-devel@gnu.org; Sat, 15 Apr 2017 07:18:55 -0400
+Received: from mail-lf0-x22f.google.com ([2a00:1450:4010:c07::22f]:33088)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+	(Exim 4.71) (envelope-from <arvidjaar@gmail.com>) id 1czLj9-0000XJ-NZ
+	for grub-devel@gnu.org; Sat, 15 Apr 2017 07:18:51 -0400
+Received: by mail-lf0-x22f.google.com with SMTP id 88so2939040lfr.0
+	for <grub-devel@gnu.org>; Sat, 15 Apr 2017 04:18:51 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
+	h=subject:to:references:from:message-id:date:user-agent:mime-version
+	:in-reply-to:content-transfer-encoding;
+	bh=js+jGs9sAO6ludCFA6Y0LErkg4CKZCOQ2KKtZpXIELY=;
+	b=Rx6dcy/5UI0rkSM0X5JTQVFgHy6088Nxlnu9DYbIBc5DHlf1Pl+R5yAI2YU1XppX/k
+	952Dy3IpfQfekD8NXf/FoydXU9Ryhh8c5GjQDYeOa4Lowmvk9sPLmqBGX3MQjhz7hxVQ
+	TOihB7vJJkzmFBXa4VKADz5pPP6gqLKWEk722heg8EDCWPHh/rFJxqT2d9L3JJlNTB5y
+	KPYTKOJqSbMugpwXcNWO6Fw6Tk6hFN1wmY2TsWGrmg2IpIJdX7+ex4ntssk9KxzttShr
+	pDQyz/37N8J9290anqpnA/xcpi5QawCJtZ5ct/ws22qaSbjrzM+muzXd1E1MhwapbnJ4
+	qVgQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20161025;
+	h=x-gm-message-state:subject:to:references:from:message-id:date
+	:user-agent:mime-version:in-reply-to:content-transfer-encoding;
+	bh=js+jGs9sAO6ludCFA6Y0LErkg4CKZCOQ2KKtZpXIELY=;
+	b=OpBKzwZoP2IGKdzN/PgWp1WdUysBCXJgBYqT/ddkV3QXMfSfrcSoSOMtN+uvN72dys
+	I0IZK/jQBGLOkScdn6ENfjTJ5OH6JHYrzp7mDGEMdRYum+d8Dfao/TQIOtk6Oq2YR10D
+	/CKLLUv6AvQb+xBg051IBKxNMyiws30g71TDSRzvrY1xdAXZzRyw2wP0UMIunSFrjKkW
+	/ZUj2i1/mZfqD99NnMRLbHXNhyGm3cr3dvYanb/Qnrbb++smdljVZSo7s6CdVGx8BDJJ
+	UDt4wZensKOfGlby3twURXZIhVLalqqKjQRAqYTFj0bC7DzTIfxLkQc3Fz3eew0ZgoKL
+	Aa3A==
+X-Gm-Message-State: AN3rC/4Bqlh3epI4xPHzf5MSA3QXwdpJujyHHIGVoEf84RVMv/9lTMlG
+	SEpNrAWuYc1ur88Y
+X-Received: by 10.46.13.18 with SMTP id 18mr509253ljn.37.1492255130083;
+	Sat, 15 Apr 2017 04:18:50 -0700 (PDT)
+Received: from [192.168.1.5] (ppp109-252-90-38.pppoe.spdop.ru. [109.252.90.38])
+	by smtp.gmail.com with ESMTPSA id 24sm183240ljv.62.2017.04.15.04.18.49
+	for <grub-devel@gnu.org>
+	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Sat, 15 Apr 2017 04:18:49 -0700 (PDT)
+Subject: Re: Support for search by disk id module
+To: grub-devel@gnu.org
+References: <7x2E7Enw9wkilxMD6FwVNb3TiLsX1pyyVtpr1RneBvfyNYokTJDktwHaa-8emGHsIkpLA2XsTxayMG5w05TDui1cY3TjQhc9os-_4kNbqc0=@protonmail.com>
+From: Andrei Borzenkov <arvidjaar@gmail.com>
+Message-ID: <579d86e5-328b-d6a4-be82-7a85d07c408d@gmail.com>
+Date: Sat, 15 Apr 2017 14:18:48 +0300
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:45.0) Gecko/20100101
+	Thunderbird/45.8.0
 MIME-Version: 1.0
-Content-Type: multipart/alternative;
-	boundary="b1_b9380b41e8f5bcbefbeacc81bb93957c"
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic] [fuzzy]
-X-Received-From: 185.70.40.25
+In-Reply-To: <7x2E7Enw9wkilxMD6FwVNb3TiLsX1pyyVtpr1RneBvfyNYokTJDktwHaa-8emGHsIkpLA2XsTxayMG5w05TDui1cY3TjQhc9os-_4kNbqc0=@protonmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 2a00:1450:4010:c07::22f
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -43,66 +70,53 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 15 Apr 2017 10:55:30 -0000
+X-List-Received-Date: Sat, 15 Apr 2017 11:18:56 -0000
 
-This is a multi-part message in MIME format.
+15.04.2017 13:55, Mat628 пишет:
+> Hi,
+> 
+> I wanted to verify/clarify what would be an acceptable format for a disk id to be used as a search parameter for a module to return the associated device.
+> 
+> Where on Linux, devices are mapped to a hardware specific path.
+> For hard disks it is
+> 
+> type-product_serial(-partition#)
+> 
 
---b1_b9380b41e8f5bcbefbeacc81bb93957c
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: base64
-
-SGksCgpJIHdhbnRlZCB0byB2ZXJpZnkvY2xhcmlmeSB3aGF0IHdvdWxkIGJlIGFuIGFjY2VwdGFi
-bGUgZm9ybWF0IGZvciBhIGRpc2sgaWQgdG8gYmUgdXNlZCBhcyBhIHNlYXJjaCBwYXJhbWV0ZXIg
-Zm9yIGEgbW9kdWxlIHRvIHJldHVybiB0aGUgYXNzb2NpYXRlZCBkZXZpY2UuCgpXaGVyZSBvbiBM
-aW51eCwgZGV2aWNlcyBhcmUgbWFwcGVkIHRvIGEgaGFyZHdhcmUgc3BlY2lmaWMgcGF0aC4KRm9y
-IGhhcmQgZGlza3MgaXQgaXMKCnR5cGUtcHJvZHVjdF9zZXJpYWwoLXBhcnRpdGlvbiMpCgphdGEt
-U1Q0MjQ0MzM0M0RSXzZHRTIzWTA5CmF0YS1TVDQyNDQzMzQzRFJfNkdFMjNZMDktcGFydDEKCkJ1
-dCBmb3IgYSBVU0IgZmxhc2ggZHJpdmUgaXQgaXMKCnR5cGUtdmVuZG9yX3Byb2R1Y3Rfc2VyaWFs
-LSg/cGh5c2ljYWwgaWQ/KS0ocGFydCMpCgp1c2ItU2FuRGlza19VbHRyYV80RTUzMzI0MzQ1NjU3
-ODc4ODc2NTQzLTA6MC1wYXJ0MQoKd2hlcmUgcHJvZHVjdCA9IG1vZGVsIG5hbWUKCldvdWxkIGl0
-IGJlIG9rYXkgdG8gc2hvcnRlbiB0aGlzIGZvciBVU0IgZmxhc2ggZHJpdmUgdG8KCnR5cGUtcHJv
-ZHVjdF9zZXJpYWwtKHBhcnQjKSA/Cgp1c2ItVWx0cmFfNEU1MzMyNDM0NTY1Nzg3ODg3NjU0My1w
-YXJ0MQoKVG8gaGVscCBrZWVwIGl0IHRvIGEgbWluaW1hbCBhbW91bnQgb2YgY2hhcmFjdGVycyB0
-aGUgdXNlciB3b3VsZCBoYXZlIHRvIHR5cGUuIFdoaWxlIGVuc3VyaW5nIHRoZSBzaG9ydGVuZWQg
-dmVyc2lvbiB3b3VsZCBub3QgaW1wYWN0IGl0cyByZWxpYWJpbGl0eSB0byByZXR1cm4gdGhlIGNv
-cnJlY3QgZGV2aWNlLiBFdmVuIHRoZSAndHlwZScgY291bGQgYmUgcmVtb3ZlZCBpZiB0aGF0IGlz
-IG9rYXkgd2l0aCB5b3U/CgpCZXN0IHJlZ2FyZHMsCgpNYXR0
+There is no established standard and this changed over time. GRUB uses
+platform firmware to access devices, so it can only use information
+firmware exports. In general we have no way to query for this information.
 
 
---b1_b9380b41e8f5bcbefbeacc81bb93957c
-Content-Type: text/html; charset=UTF-8
-Content-Transfer-Encoding: base64
-
-PGRpdj5IaSw8YnI+PC9kaXY+PGRpdj4mbmJzcDs8YnI+PC9kaXY+PGRpdj5JIHdhbnRlZCB0byB2
-ZXJpZnkvY2xhcmlmeSB3aGF0IHdvdWxkIGJlIGFuIGFjY2VwdGFibGUgZm9ybWF0IGZvciBhIGRp
-c2sgaWQgdG8gYmUgdXNlZCBhcyBhIHNlYXJjaCBwYXJhbWV0ZXIgZm9yIGEgbW9kdWxlIHRvIHJl
-dHVybiB0aGUgYXNzb2NpYXRlZCBkZXZpY2UuPGJyPjwvZGl2PjxkaXY+PGJyPjwvZGl2PjxkaXY+
-V2hlcmUgb24gTGludXgsIGRldmljZXMgYXJlIG1hcHBlZCB0byBhIGhhcmR3YXJlIHNwZWNpZmlj
-IHBhdGguPGJyPjwvZGl2PjxkaXY+Rm9yIGhhcmQgZGlza3MgaXQgaXMgPGJyPjwvZGl2PjxkaXY+
-PGJyPjwvZGl2PjxkaXY+Jm5ic3A7Jm5ic3A7Jm5ic3A7IHR5cGUtcHJvZHVjdF9zZXJpYWwoLXBh
-cnRpdGlvbiMpICZuYnNwOzxicj48L2Rpdj48ZGl2PiZuYnNwOzxicj48L2Rpdj48ZGl2PiZuYnNw
-OyZuYnNwOyZuYnNwOyBhdGEtU1Q0MjQ0MzM0M0RSXzZHRTIzWTA5IDxicj48L2Rpdj48ZGl2PiZu
-YnNwOyZuYnNwOyZuYnNwOyBhdGEtU1Q0MjQ0MzM0M0RSXzZHRTIzWTA5LXBhcnQxPGJyPjwvZGl2
-PjxkaXY+PGJyPjwvZGl2PjxkaXY+QnV0IGZvciBhIFVTQiBmbGFzaCBkcml2ZSBpdCBpcyA8YnI+
-PC9kaXY+PGRpdj4mbmJzcDs8YnI+PC9kaXY+PGRpdj4mbmJzcDsmbmJzcDsmbmJzcDsgdHlwZS12
-ZW5kb3JfcHJvZHVjdF9zZXJpYWwtKD9waHlzaWNhbCBpZD8pLShwYXJ0Iyk8YnI+PC9kaXY+PGRp
-dj4mbmJzcDs8YnI+PC9kaXY+PGRpdj4mbmJzcDsmbmJzcDsmbmJzcDsgdXNiLVNhbkRpc2tfVWx0
-cmFfNEU1MzMyNDM0NTY1Nzg3ODg3NjU0My0wOjAtcGFydDEgPGJyPjwvZGl2PjxkaXY+PGJyPjwv
-ZGl2PjxkaXY+d2hlcmUgcHJvZHVjdCA9IG1vZGVsIG5hbWU8YnI+PC9kaXY+PGRpdj48YnI+PC9k
-aXY+PGRpdj5Xb3VsZCBpdCBiZSBva2F5IHRvIHNob3J0ZW4gdGhpcyBmb3IgVVNCIGZsYXNoIGRy
-aXZlIHRvPGJyPjwvZGl2PjxkaXY+PGJyPjwvZGl2PjxkaXY+Jm5ic3A7Jm5ic3A7Jm5ic3A7Jm5i
-c3A7Jm5ic3A7Jm5ic3A7Jm5ic3A7IHR5cGUtcHJvZHVjdF9zZXJpYWwtKHBhcnQjKSZuYnNwOyA/
-PGJyPjwvZGl2PjxkaXY+PGJyPjwvZGl2PjxkaXY+Jm5ic3A7Jm5ic3A7Jm5ic3A7IHVzYi1VbHRy
-YV80RTUzMzI0MzQ1NjU3ODc4ODc2NTQzLXBhcnQxPGJyPjwvZGl2PjxkaXY+PGJyPjwvZGl2Pjxk
-aXY+VG8gaGVscCBrZWVwIGl0IHRvIGEgbWluaW1hbCBhbW91bnQgb2YgY2hhcmFjdGVycyB0aGUg
-dXNlciB3b3VsZCBoYXZlIHRvIHR5cGUuIFdoaWxlIGVuc3VyaW5nIHRoZSBzaG9ydGVuZWQgdmVy
-c2lvbiB3b3VsZCBub3QgaW1wYWN0IGl0cyByZWxpYWJpbGl0eSB0byByZXR1cm4gdGhlIGNvcnJl
-Y3QgZGV2aWNlLiBFdmVuIHRoZSAndHlwZScgY291bGQgYmUgcmVtb3ZlZCBpZiB0aGF0IGlzIG9r
-YXkgd2l0aCB5b3U/PGJyPjwvZGl2PjxkaXY+PGJyPjwvZGl2PjxkaXY+QmVzdCByZWdhcmRzLDxi
-cj48L2Rpdj48ZGl2Pjxicj48L2Rpdj48ZGl2Pk1hdHQ8YnI+PC9kaXY+
-
-
-
---b1_b9380b41e8f5bcbefbeacc81bb93957c--
+> ata-ST42443343DR_6GE23Y09
+> ata-ST42443343DR_6GE23Y09-part1
+> 
+> But for a USB flash drive it is
+> 
+> type-vendor_product_serial-(?physical id?)-(part#)
+> 
+> usb-SanDisk_Ultra_4E53324345657878876543-0:0-part1
+> 
+> where product = model name
+> 
+> Would it be okay to shorten this for USB flash drive to
+> 
+> type-product_serial-(part#) ?
+> 
+> usb-Ultra_4E53324345657878876543-part1
+> 
+> To help keep it to a minimal amount of characters the user would have to type. While ensuring the shortened version would not impact its reliability to return the correct device. Even the 'type' could be removed if that is okay with you?
+> 
+> Best regards,
+> 
+> Matt
+> 
+> 
+> 
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+> 
 
 
