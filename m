@@ -1,66 +1,42 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1czM2G-0001sj-AH
-	for mharc-grub-devel@gnu.org; Sat, 15 Apr 2017 07:38:36 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:39473)
+	id 1czMHf-0004Cc-SD
+	for mharc-grub-devel@gnu.org; Sat, 15 Apr 2017 07:54:31 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:41281)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1czM2E-0001sc-BS
-	for grub-devel@gnu.org; Sat, 15 Apr 2017 07:38:35 -0400
+	(envelope-from <mat628@protonmail.com>) id 1czMHd-0004C2-4w
+	for grub-devel@gnu.org; Sat, 15 Apr 2017 07:54:30 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <arvidjaar@gmail.com>) id 1czM2B-00039K-9X
-	for grub-devel@gnu.org; Sat, 15 Apr 2017 07:38:34 -0400
-Received: from mail-lf0-x232.google.com ([2a00:1450:4010:c07::232]:34539)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <arvidjaar@gmail.com>) id 1czM2B-00038C-0b
-	for grub-devel@gnu.org; Sat, 15 Apr 2017 07:38:31 -0400
-Received: by mail-lf0-x232.google.com with SMTP id t144so50165708lff.1
-	for <grub-devel@gnu.org>; Sat, 15 Apr 2017 04:38:30 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
-	h=subject:to:references:from:message-id:date:user-agent:mime-version
-	:in-reply-to:content-transfer-encoding;
-	bh=M8dOGHFtlIu+Ku7+Poxr5OMSN34xbtcUSelyQDuxjKg=;
-	b=dnGdaKp9K5oaLZj/Z/4gsrUtMtgkxdJft7Nz+pHdfMU+Ty5yrA3VBzNhkNst4Xp0VP
-	AZaPkjKhCeJkHAK1EJEk6wVQSdSW1Y6CvYWsHLTI3QAR9cvSuI12Y1pKZUgugDVe7ZmB
-	KXtWI1TxegYUZcxhSql9GIRmod07GNvMPk6L4gB7+H6ScrJQZdu2jwY2xmGQtXK63Z4m
-	/ZjG/e9IkcZiyvuSahK0C8USgjzfG3sHggYcPDQyVYgzwLja18JyvCHVMT89GGbMWN6e
-	WQPGRcdpmmk+hi9wdjn7LCvMEv9R5SgHtw42aN3xyyPDDbA6kL39r9dBqGZ0OHPz7ytU
-	5/SA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20161025;
-	h=x-gm-message-state:subject:to:references:from:message-id:date
-	:user-agent:mime-version:in-reply-to:content-transfer-encoding;
-	bh=M8dOGHFtlIu+Ku7+Poxr5OMSN34xbtcUSelyQDuxjKg=;
-	b=OTnmZ6gNyMPs1DO8i3kiKb82TBLukcpsrzHKqdwrNrxnE0UMMfSBmt9ohoR4K22tnv
-	0MXqkcXItAHcZ9vsVScMC7BddcXwYNGpvqtQkEq8Qx2L5Ylqgb4+hL8u+I52U9gdSJet
-	5tm2AGzmbrS3zyskliPIgGJhdOKhhEYHoLGL84nU7p6qR3GO1cWFhc5p5hDtaQndMVv8
-	QeD+NDxg/hkE7fRfRbZk6E4kIPWdRh1Dz5JS798DgBJGYG2UrxcB0R9CpYjsfQs2Obgf
-	o25QD5IZqdiksLgvY3g0jF8bQPH+AZJ0uIQUVE98yJyJ9EF9Lqa972feJ2iGllcLCYM6
-	gsMg==
-X-Gm-Message-State: AN3rC/6M/1f34q9WRSQTeJAHh/2eprE2l/7FCXFCKhoW5fCj7HFkERD1
-	9pMKNSGlyNSKbBoo
-X-Received: by 10.25.209.20 with SMTP id i20mr583395lfg.49.1492256309401;
-	Sat, 15 Apr 2017 04:38:29 -0700 (PDT)
-Received: from [192.168.1.5] (ppp109-252-90-38.pppoe.spdop.ru. [109.252.90.38])
-	by smtp.gmail.com with ESMTPSA id r38sm903372lfi.67.2017.04.15.04.38.28
-	for <grub-devel@gnu.org>
-	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Sat, 15 Apr 2017 04:38:28 -0700 (PDT)
+	(envelope-from <mat628@protonmail.com>) id 1czMHa-0004JN-3J
+	for grub-devel@gnu.org; Sat, 15 Apr 2017 07:54:29 -0400
+Received: from mail3.protonmail.ch ([185.70.40.25]:21437)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <mat628@protonmail.com>)
+	id 1czMHZ-0004J9-Jr
+	for grub-devel@gnu.org; Sat, 15 Apr 2017 07:54:26 -0400
+Date: Sat, 15 Apr 2017 07:54:17 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=default; t=1492257262;
+	bh=I9U0xHQs2SHAdNMrw1mteqUEklZCh6X8nzRnE3VZyro=;
+	h=To:From:Reply-To:Subject:In-Reply-To:References:Feedback-ID:From;
+	b=hyij2prOXAPWISbSlujcTFdBwq+z429fvex5Riwwc8OWLBKHb4a2Emr8ou8QK0fD7
+	GljIMPLaRgg53Rrow1QlRIv3Qw6AruymuFFvMTXBuPoemP6pq0uvwIxDcFbIH6N89/
+	yR6i7VO+zMn08R4X1xxAfGDQtH95Nb3EbQYb+W6o=
+To: The development of GNU GRUB <grub-devel@gnu.org>
+From: Mat628 <mat628@protonmail.com>
+Reply-To: Mat628 <mat628@protonmail.com>
 Subject: Re: Support for search by disk id module
-To: grub-devel@gnu.org
+Message-ID: <Nx-bBBAA3coY2jsPp7Q6cVAVi7hcYtfgbb1l7bHf7gMILSQGRpiW03UG5vgwXYvp1vJwLIqIaOkQ2SqHjH4H9J3F_RFveiB_TQfhuc7GbJ4=@protonmail.com>
+In-Reply-To: <CAEaD8JP1Rgm+_3Z6AD2B+vj+2MV9ndjxovijDi5Z+z9SC+A3EQ@mail.gmail.com>
 References: <7x2E7Enw9wkilxMD6FwVNb3TiLsX1pyyVtpr1RneBvfyNYokTJDktwHaa-8emGHsIkpLA2XsTxayMG5w05TDui1cY3TjQhc9os-_4kNbqc0=@protonmail.com>
 	<579d86e5-328b-d6a4-be82-7a85d07c408d@gmail.com>
 	<1rgXSGE-RNMpBC3hmgI3Wgz-suJglz3d2aMl3lEYOcPsz5t9nOiHqgDGcMsWwY0IRySjwLtEfu4v5w6cAb6DGHWwYbLCPty85gl-lbkMRXs=@protonmail.com>
-From: Andrei Borzenkov <arvidjaar@gmail.com>
-Message-ID: <18def57b-5996-5080-c235-40e4f6760a77@gmail.com>
-Date: Sat, 15 Apr 2017 14:38:28 +0300
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:45.0) Gecko/20100101
-	Thunderbird/45.8.0
+	<CAEaD8JP1Rgm+_3Z6AD2B+vj+2MV9ndjxovijDi5Z+z9SC+A3EQ@mail.gmail.com>
+Feedback-ID: OBFzOOUY5MIDQtIqff-brRH7ohkfVDXpy0t6nL8CBxs2gTwkbLj-JLABrcOD1XfWaN7OJ86ofzU-fgM2NoIGKw==:Ext:ProtonMail
 MIME-Version: 1.0
-In-Reply-To: <1rgXSGE-RNMpBC3hmgI3Wgz-suJglz3d2aMl3lEYOcPsz5t9nOiHqgDGcMsWwY0IRySjwLtEfu4v5w6cAb6DGHWwYbLCPty85gl-lbkMRXs=@protonmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 2a00:1450:4010:c07::232
+Content-Type: multipart/alternative;
+	boundary="b1_1523d6885bc82f8e0808d771f7dce150"
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic] [fuzzy]
+X-Received-From: 185.70.40.25
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -72,20 +48,59 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 15 Apr 2017 11:38:35 -0000
+X-List-Received-Date: Sat, 15 Apr 2017 11:54:30 -0000
 
-15.04.2017 14:27, Mat628 пишет:
-> There is no established standard and this changed over time. GRUB uses
-> platform firmware to access devices, so it can only use information
-> firmware exports. In general we have no way to query for this information.
-> 
-> Would it be considered acceptable to call nativedisk.mod to allow for query
-> of this information? i.e. instead of hd0 it would ata0 or usb0.
-> 
+This is a multi-part message in MIME format.
 
-a) You cannot really "call into" nativedisk; it replaces biosdisk which
-has some consequences, like not being able to load anything that relies
-on BIOS (most obvious is chainloading)
+--b1_1523d6885bc82f8e0808d771f7dce150
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: base64
 
-b) any solution should work for all platforms, not only i386-pc.
+Tm8uIE5hdGl2ZWRpc2sgc29sdmVzIHNvbWUgdmVyeSBzcGVjaWZpYyBwcm9ibGVtcy4gSXQncyBu
+b3QgZm9yIGdlbmVyYWwgdXNlCk9rYXkgdGhlIHJlYXNvbiBJIHdhcyBhc2tpbmcgaXMgdG8gaGVs
+cCBzb2x2ZSB0aGUgcHJvYmxlbSBvZiByZWxpYWJseSBmaW5kaW5nIHRoZSBjb3JyZWN0IGRldmlj
+ZSBmb3IgYSBMVUtTIGRldmljZSB3aXRoIGRldGFjaGVkIGhlYWRlci4gSSBwcmV2aW91c2x5IHdy
+b3RlIGEgc2VhcmNoIGJ5IGRpc2svcGFydCBVVUlEL0dVSUQgbW9kdWxlIHdoaWNoIHJldHVybmVk
+IHRoZSBkZXZpY2Ugd2hlbiBnaXZlbiB0aGUgZGlzay9wYXJ0IFVVSUQvR1VJRCBmb3IgZWl0aGVy
+IGFuICdNU0RPUycgb3IgJ0dQVCcgdHlwZSBwYXJ0aXRpb24gb3IgYSAnYmlvc2Rpc2snIG9yICdl
+ZmlkaXNrJyB3aXRoIHRoZSBwYXJ0aXRpb24gdHlwZXMgcmVzcGVjdGZ1bGx5LgoKSSBub3cgaGF2
+ZSBhIHdvcmtpbmcgc2VhcmNoIGJ5IGRpc2sgaWQgbW9kdWxlIGZvciBhbiAnYXRhJyBvciAndXNi
+JyBkaXNrIHRoYXQgd2lsbCByZXR1cm4gdGhlIGRldmljZSB3aGVuIGdpdmVuIHRoZSBkaXNrIGlk
+LiBJIHdhcyBhbHNvIGFibGUgdG8gYWRkIHRoZXNlIGNvbW1hbmRzIGRpcmVjdGx5IHRvIGNyeXB0
+b2Rpc2suIEFuZCBoYXZlIHN1Y2Nlc3NmdWxseSBiZWVuIGFibGUgdG8gbW91bnQgdXNpbmcKCmlu
+c21vZCBuYXRpdmVkaXNrCmNyeXB0b21vdW50IC0tZGlza2lkIGF0YS1TVDQyNDQzMzQzRFJfNkdF
+MjNZMDktcGFydDEKCklmIHRoZSB1c2VyIGhhcyBhIExVS1MgZGV2aWNlIHdpdGggYSBkZXRhY2hl
+ZCBoZWFkZXIgb3IgcGxhaW4gZG0tY3J5cHQgZGV2aWNlIHdvdWxkIHlvdSBjb25zaWRlciB0aGF0
+IHRvIGJlIG1vcmUgb2YgYSBzcGVjaWZpYyB1c2UgY2FzZT8=
+
+
+--b1_1523d6885bc82f8e0808d771f7dce150
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: base64
+
+PGRpdj48YnI+PC9kaXY+PGJsb2NrcXVvdGUgdHlwZT0iY2l0ZSIgY2xhc3M9InByb3Rvbm1haWxf
+cXVvdGUiPjxkaXY+Tm8uIE5hdGl2ZWRpc2sgc29sdmVzIHNvbWUgdmVyeSBzcGVjaWZpYyBwcm9i
+bGVtcy4gSXQncyBub3QgZm9yIGdlbmVyYWwgdXNlPGJyPjwvZGl2PjwvYmxvY2txdW90ZT48ZGl2
+Pk9rYXkgdGhlIHJlYXNvbiBJIHdhcyBhc2tpbmcgaXMgdG8gaGVscCBzb2x2ZSB0aGUgcHJvYmxl
+bSBvZiByZWxpYWJseSBmaW5kaW5nIHRoZSBjb3JyZWN0IGRldmljZSBmb3IgYSBMVUtTIGRldmlj
+ZSB3aXRoIGRldGFjaGVkIGhlYWRlci4gSSBwcmV2aW91c2x5IHdyb3RlIGEgc2VhcmNoIGJ5IGRp
+c2svcGFydCBVVUlEL0dVSUQgbW9kdWxlIHdoaWNoIHJldHVybmVkIHRoZSBkZXZpY2Ugd2hlbiBn
+aXZlbiB0aGUgZGlzay9wYXJ0IFVVSUQvR1VJRCBmb3IgZWl0aGVyIGFuICdNU0RPUycgb3IgJ0dQ
+VCcgdHlwZSBwYXJ0aXRpb24gb3ImbmJzcDsgYSAnYmlvc2Rpc2snIG9yICdlZmlkaXNrJyZuYnNw
+OyB3aXRoIHRoZSBwYXJ0aXRpb24gdHlwZXMgcmVzcGVjdGZ1bGx5LiA8YnI+PC9kaXY+PGRpdj48
+YnI+PC9kaXY+PGRpdj5JIG5vdyBoYXZlIGEgd29ya2luZyBzZWFyY2ggYnkgZGlzayBpZCBtb2R1
+bGUgZm9yIGFuICdhdGEnIG9yICd1c2InIGRpc2sgdGhhdCB3aWxsIHJldHVybiB0aGUgZGV2aWNl
+IHdoZW4gZ2l2ZW4gdGhlIGRpc2sgaWQuIEkgd2FzIGFsc28gYWJsZSB0byBhZGQgdGhlc2UgY29t
+bWFuZHMgZGlyZWN0bHkgdG8gY3J5cHRvZGlzay4gQW5kIGhhdmUgc3VjY2Vzc2Z1bGx5IGJlZW4g
+YWJsZSB0byBtb3VudCB1c2luZyA8YnI+PC9kaXY+PGRpdj48YnI+PC9kaXY+PGRpdj5pbnNtb2Qg
+bmF0aXZlZGlzazxicj48L2Rpdj48ZGl2PmNyeXB0b21vdW50IC0tZGlza2lkIGF0YS1TVDQyNDQz
+MzQzRFJfNkdFMjNZMDktcGFydDE8YnI+PC9kaXY+PGRpdj48YnI+PC9kaXY+PGRpdj5JZiB0aGUg
+dXNlciBoYXMgYSBMVUtTIGRldmljZSB3aXRoIGEgZGV0YWNoZWQgaGVhZGVyIG9yIHBsYWluIGRt
+LWNyeXB0IGRldmljZSB3b3VsZCB5b3UgY29uc2lkZXIgdGhhdCB0byBiZSBtb3JlIG9mIGEgc3Bl
+Y2lmaWMgdXNlIGNhc2U/IDxicj48L2Rpdj4=
+
+
+
+--b1_1523d6885bc82f8e0808d771f7dce150--
+
 
