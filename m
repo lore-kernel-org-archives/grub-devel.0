@@ -1,67 +1,67 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1d2L1l-0007gG-4E
-	for mharc-grub-devel@gnu.org; Sun, 23 Apr 2017 13:10:25 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:33101)
+	id 1d2OCQ-0005Nr-Vm
+	for mharc-grub-devel@gnu.org; Sun, 23 Apr 2017 16:33:38 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:36864)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <bruce.dubbs@gmail.com>) id 1d2L1i-0007g8-7i
-	for grub-devel@gnu.org; Sun, 23 Apr 2017 13:10:23 -0400
+	(envelope-from <adrian15sgd@gmail.com>) id 1d2OCO-0005NR-Np
+	for grub-devel@gnu.org; Sun, 23 Apr 2017 16:33:38 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <bruce.dubbs@gmail.com>) id 1d2L1e-0001a9-Tc
-	for grub-devel@gnu.org; Sun, 23 Apr 2017 13:10:22 -0400
-Received: from mail-io0-x231.google.com ([2607:f8b0:4001:c06::231]:35467)
+	(envelope-from <adrian15sgd@gmail.com>) id 1d2OCL-0002zb-HY
+	for grub-devel@gnu.org; Sun, 23 Apr 2017 16:33:36 -0400
+Received: from mail-wr0-x229.google.com ([2a00:1450:400c:c0c::229]:35357)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <bruce.dubbs@gmail.com>)
-	id 1d2L1e-0001Zb-Ol
-	for grub-devel@gnu.org; Sun, 23 Apr 2017 13:10:18 -0400
-Received: by mail-io0-x231.google.com with SMTP id r16so155258298ioi.2
-	for <grub-devel@gnu.org>; Sun, 23 Apr 2017 10:10:17 -0700 (PDT)
+	(Exim 4.71) (envelope-from <adrian15sgd@gmail.com>)
+	id 1d2OCL-0002zN-AS
+	for grub-devel@gnu.org; Sun, 23 Apr 2017 16:33:33 -0400
+Received: by mail-wr0-x229.google.com with SMTP id z52so39337777wrc.2
+	for <grub-devel@gnu.org>; Sun, 23 Apr 2017 13:33:33 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
-	h=subject:to:references:from:message-id:date:user-agent:mime-version
+	h=message-id:date:from:user-agent:mime-version:to:subject:references
 	:in-reply-to:content-transfer-encoding;
-	bh=XPfqcU37wR5I6Mw8hhyC+ymQ5yeCNM+cT8ILmC89O1U=;
-	b=L6dt2dShfYpRztKBGzbxAMGzfUQCnInDiXINSjImkyGUt/hTo6Mk9scvFTQNE214Xc
-	Zd54ECzGItdbfAZor3t+xLzEzUKunhPVdAKhUQXLHsYAYyAi+r8OFImHG7l0ukP1Tx/Q
-	antFmEyQ87M/HQgDkdv9pzELfvpQnm6PmeY/WhBhhLUEN7b6ZmP7Am/hNJUs+l3Avn50
-	za6bjgckHW3hmRiAF76bdyrTd1zGUaQOgkyWwNBLmXFtC6sKIcYNs7t5iviLwe3qKyxX
-	FtQzyrXtWGUrzaFOETIvP2VOHIm/5Q/kvHmrVRdk+Js1WSEfUoFg9KO6N6TV9G3EJEcK
-	5ecw==
+	bh=/KXIkfbsK0shW/6U9c2bBI9gB+z/dsJ1Zj1+xVfAl84=;
+	b=QIhrDdbpHHZVUX3VSyDaZHbAQ5tDhuGBjKaJojwOeA0s0uxWjyuhFchGFjRoyY0DfU
+	re2aKoFedJVm0gUYDIxG85dfTBT9rwNhxRcFvavXaxeOWxA3ZSt/qFUfsKYamaRR2Bpu
+	hx1J749JsSo3L2gEeJwouBMVN1e/8sBsech/trHCbkFY3phBHpBL2FBd/DAkrPeTQx3G
+	iv0f1VXT3U2awxiT8kjncPO6GSiq+cxjT7y2P2woIDIubT8i74U6T0Yb0lmWob67VYdW
+	tTf4zUBNL850KV2JeB0Xxsi4xrDNZfb7YtlAsR3i8o+G7QrNVyceaVTf3jWGVy9MBXkB
+	6Mqg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20161025;
-	h=x-gm-message-state:subject:to:references:from:message-id:date
-	:user-agent:mime-version:in-reply-to:content-transfer-encoding;
-	bh=XPfqcU37wR5I6Mw8hhyC+ymQ5yeCNM+cT8ILmC89O1U=;
-	b=uchbZGe2Vjyb5jwEMixQlQG+suGn595mTmZvufUdEwj8IMcbIQnD1Jo2NdQ+xdIxmp
-	27uJcOHZGHv8PxpQ4x+sAZpWdySJT4eHFmRQsx5rkg/DqWb4yCwAiSwg9RTpkucIYMbb
-	zZQ16vLUzp96Ru3ipDYx4YZKjSvnS2Mg812x2cdVZOJw9vInJgSOj/fErtiZEAV23PBX
-	yG27GNIPdEbf3+wF7BklfvdofapjAk5CXb7iUjdAgMs10OdxKpughdBWqk8U2oIOk9b7
-	M96TR6Xztg00zBCGraxf3c+1a+wZ334+cSH6p0Z0icSS8MFQO607xb/ms6/iiWyPwTJD
-	YPPQ==
-X-Gm-Message-State: AN3rC/5Q/L9zOTWKtQ/Xq2KhK63txjuKm16fB7eb+W5C1lUxnbiydp+I
-	xlvti7C5romr3D2A
-X-Received: by 10.157.1.2 with SMTP id 2mr12011767otu.168.1492967416387;
-	Sun, 23 Apr 2017 10:10:16 -0700 (PDT)
-Received: from [192.168.0.76] (cpe-70-123-251-100.satx.res.rr.com.
-	[70.123.251.100]) by smtp.gmail.com with ESMTPSA id
-	d198sm7106397oig.20.2017.04.23.10.10.15 for <grub-devel@gnu.org>
+	h=x-gm-message-state:message-id:date:from:user-agent:mime-version:to
+	:subject:references:in-reply-to:content-transfer-encoding;
+	bh=/KXIkfbsK0shW/6U9c2bBI9gB+z/dsJ1Zj1+xVfAl84=;
+	b=Nlj1HwX/+KPnkYGibu977XPrxKsa5ek3dbXKEzo5o8fNXbieqa554/OZliGLpTWQMQ
+	D3WgL5Rh2Vh+VsDQRjdpDaLlwSC0XGeuyRhEH85fvXiLOs2wcsBxp1ffFU6GTipN7n/X
+	JStEP7SZy6zxyvoBOZqL9B91f+YGDIWrAPrxketcmq+5IG9KCNSiqK2HWOotuW7TQiyt
+	aKDkySrEL3Hoc/8aIyT/vKqrA0FEai4L3MHEx0jiT1W89kZPNWFsKVyI/zslaK5jc743
+	AT97UI86bjY9InmFFpS2WnFsT0AvaYcSe9zVKE5ZuW4n/YtaflqsgLPVEXgxewLp2iX5
+	Tvpw==
+X-Gm-Message-State: AN3rC/6HKYhECAn7nOT5GFKQ3rTc2iFOU7GaQqHRXe7cS/rIVwyZQLQW
+	zi+PNyLjxXt9eOxu
+X-Received: by 10.223.147.225 with SMTP id 88mr3146699wrp.146.1492979611801;
+	Sun, 23 Apr 2017 13:33:31 -0700 (PDT)
+Received: from [192.168.10.45] (48.red-83-32-58.dynamicip.rima-tde.net.
+	[83.32.58.48])
+	by smtp.gmail.com with ESMTPSA id 75sm11381859wmp.2.2017.04.23.13.33.30
+	for <grub-devel@gnu.org>
 	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Sun, 23 Apr 2017 10:10:15 -0700 (PDT)
-Subject: Re: grub2-common: grub.cfg gains wrong root settings for multi-OS
-	system
-To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <21df0a9e-3270-25d0-f05c-1b4e1c426a0c@gmail.com>
-	<4d48cdcb-78aa-b1da-054f-2a50463a8995@gmail.com>
-From: Bruce Dubbs <bruce.dubbs@gmail.com>
-Message-ID: <58FCDFF7.9030203@gmail.com>
-Date: Sun, 23 Apr 2017 12:10:15 -0500
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:42.0) Gecko/20100101
-	Firefox/42.0 SeaMonkey/2.39
+	Sun, 23 Apr 2017 13:33:31 -0700 (PDT)
+Message-ID: <58FD0F98.5080508@gmail.com>
+Date: Sun, 23 Apr 2017 22:33:28 +0200
+From: adrian15 <adrian15sgd@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:31.0) Gecko/20100101 Icedove/31.8.0
 MIME-Version: 1.0
-In-Reply-To: <4d48cdcb-78aa-b1da-054f-2a50463a8995@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+To: grub-devel@gnu.org
+Subject: Re: grub-install deleting long UEFI entries bug ?
+References: <58FBFB47.80603@gmail.com>	<f4dc97c5-f2a4-b7b6-2a04-db06434a28f0@gmail.com>	<CAGkQCM2M81SSeqHdKN=Z26KBnZuXSX-gGos-fcPNU7764fNFNA@mail.gmail.com>
+	<bcef12e8-0367-af07-3570-3f13222ec7d2@gmail.com>
+In-Reply-To: <bcef12e8-0367-af07-3570-3f13222ec7d2@gmail.com>
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 2607:f8b0:4001:c06::231
+X-Received-From: 2a00:1450:400c:c0c::229
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -73,31 +73,125 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 23 Apr 2017 17:10:23 -0000
+X-List-Received-Date: Sun, 23 Apr 2017 20:33:38 -0000
 
-Andrei Borzenkov wrote:
-> 23.04.2017 08:43, Ralph Ronnquist пишет:
->> For all installs, I made it mount /dev/sda1 at /boot but only the
->> first install formatted it.
->
-> Shared /boot never worked reliably. With or without grub. Sorry.
+El 23/04/17 a las 10:45, Andrei Borzenkov escribió:
+> 23.04.2017 11:21, adrian15 adrian15 пишет:
+>> 2017-04-23 6:36 GMT+02:00 Andrei Borzenkov <arvidjaar@gmail.com>:
+>>
+>>> 23.04.2017 03:54, adrian15 пишет:
+>>>> grub-install seems to be deleting long UEFI entries
+>>>>
+>>>> (*) What the bug is
+>>>>
+>>>> * Add an UEFI entry with this label (Remove the single quotes):
+>>>>  '(Rescapp added) \EFI\ubuntu\MokManager.efi'
+>>>>
+>>>> Example:
+>>>>
+>>>> efibootmgr -c \
+>>>>  -d /dev/sda \
+>>>>  -p 2 \
+>>>>  -L '(Rescapp added) \EFI\ubuntu\MokManager.efi' \
+>>>>  -l '\EFI\ubuntu\MokManager.efi'
+>>>>
+>>>> * Run grub-install /dev/sda or maybe just grub-install
+>>>>
+>>>> I expect the newly added uefi entry to be there.
+>>>> What I find is that the entry has been lost or deleted!
+>>>>
+>>>
+>>> What is value of GRUB_DISTRIBUTOR in /etc/default/grub?
+>>>
+>>
+>> After evaluating the bash expression the GRUB_DISTRIBUTOR value is Ubuntu.
+>>
+> 
+> Yes, historically grub did case insensitive substring search. This
+> probably is wrong, we should just take everything after boot number
+> literally.
 
-It works perfectly if you don't use grub-mkconfig.  For those using 
-multiple kernels/partitions, grub.config can be quite simple to maintain 
-with an editor.
+I see, like removing what you are about to add I guess.
+The problem that I see is that efibootmgr output (even if --verbose
+switch) it's not machine readable.
 
-http://www.linuxfromscratch.org/lfs/view/stable/chapter08/grub.html
+I guess efibootmgr itself would need an specific switch in order to
+produce output suitable for scripts. Another option is include some of
+the efibootmgr functionality/libraries into grub itself.
 
-That page shows a 7 line grub.cfg.  For a new system you only need to add:
+Maybe there's something on upstream's efibootmgr. Not a clue about that.
+I have only checked Debian stretch's efibootmgr. I might ask about it in
+debian-efi mailing list.
 
-menuentry "New title" {
-         linux   /<kernel-name> root=/dev/<partition> ro
-}
+> ...
+>> 1) First of all this matches all the line:
+>>
+>> if (!strcasestr (line, efi_distributor))
+>> continue;
+>>
+>> That means that if you add a custom label which matches the efi distributor
+>> then it gets removed. I think that's what happened to me. I would prefer
+>> something more precise that would check the complete efi file path agains
+>> e.g. EFI/vendor/ .
+>>
+>> 2) Then there's:
+>>
+>>       if (grub_memcmp (line, "Boot", sizeof ("Boot") - 1) != 0
+>>  || line[sizeof ("Boot") - 1] < '0'
+>>  || line[sizeof ("Boot") - 1] > '9')
+>> continue;
+>>
+>> which might be wrong because of 0 and 9 and maybe not because of the array
+>> indexes.
+>>
+>> Let's go into details about that.
+>>
+>> 2.1) Boot0000 First entry
+>> BootA000 Second entry
+>>
+>> Shouldn't the look for A to F hexadecimal letters too?
+>>
+> 
+> Yes. Patches are welcome for both problems. Second one is actually bug
+> fix so should be independent.
+> 
+>> And...
 
-An initrd line is only needed if you need an initial ram disk.
+Well, I think just checking 0 to 9 in the first character is a good
+compromise.
 
-You do need to keep a backup as distros always want to overwrite grub.cfg 
-by running grub-mkconfig.
+Some outputs have: BootCurrent . So 'BootC' can be found in e.g.
+'BootC001' too. So that would be adding another problem because
+'BootCurrent' would be considered as a right entry.
 
-   -- Bruce
+Just checking the first character leaves place for 16^3 = (2^4)^3
+= 2 ^ (4 * 3 ) = 2 ^12 =  4096 .
+
+That should be enough for most of the usecases.
+
+
+>>
+>> 2.2) line[sizeof ("Boot") - 1] < '0'
+>>
+>> Am I doing it right?
+>>
+>> sizeof ("Boot") = 4
+>>
+> 
+> It is 5.
+Ok, yes, sizeof is not length so... it shows what it takes to save it.
+So... 4 bytes and the 'finish string byte' so that makes 5.
+
+
+Well, I have finally decided not to put the full path to efi file and
+only the basename of it. That will avoid custom entries being suddenly
+removed by grub-install.
+
+Thank you for your feedback.
+
+
+adrian15
+-- 
+Support free software. Donate to Super Grub Disk. Apoya el software
+libre. Dona a Super Grub Disk. http://www.supergrubdisk.org/donate/
 
