@@ -1,54 +1,70 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1d2szR-0000yw-2p
-	for mharc-grub-devel@gnu.org; Tue, 25 Apr 2017 01:26:17 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:58311)
+	id 1d34zy-00017m-Kp
+	for mharc-grub-devel@gnu.org; Tue, 25 Apr 2017 14:15:38 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:44958)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1d2szO-0000yl-TB
-	for grub-devel@gnu.org; Tue, 25 Apr 2017 01:26:15 -0400
+	(envelope-from <jwerner@google.com>) id 1d34zw-00017Z-JY
+	for grub-devel@gnu.org; Tue, 25 Apr 2017 14:15:37 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1d2szO-0000fA-4m
-	for grub-devel@gnu.org; Tue, 25 Apr 2017 01:26:14 -0400
-Received: from mail-yb0-x22b.google.com ([2607:f8b0:4002:c09::22b]:33742)
+	(envelope-from <jwerner@google.com>) id 1d34zv-0005Kj-GI
+	for grub-devel@gnu.org; Tue, 25 Apr 2017 14:15:36 -0400
+Received: from mail-it0-x22a.google.com ([2607:f8b0:4001:c0b::22a]:36804)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <phcoder@gmail.com>) id 1d2szN-0000er-VK
-	for grub-devel@gnu.org; Tue, 25 Apr 2017 01:26:14 -0400
-Received: by mail-yb0-x22b.google.com with SMTP id 81so65386251ybp.0
-	for <grub-devel@gnu.org>; Mon, 24 Apr 2017 22:26:13 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
-	h=mime-version:from:date:message-id:subject:to;
-	bh=CUMYVnio0iCxzFitO6gK+gngNeo5ZX3+kBrP+rAvb0Q=;
-	b=QiCc7KrmS3k68jMqs6BZ/RvszTm+N1TIM8v87EwQSZ7xlpY5SpFQFApSSF5q4TZidH
-	4OkBAnJJgSs2P/O3/tDGbuqIeJthZM+ud0yVLLKmIgHTAA1mTdOPShWQphTd61auTbhA
-	AIWAVEfSlKb2caXfBpdEJX7csI30nCzLIdtFZJUR1kn3ZitdRzwqfTqnhAthUd990tkO
-	Wl+PYHnDSCMq5z+vX72rGQhsiSEXcM7plIP4cBM/VZ4e1jv4eaVPKkP2ebtVjE8m0ghM
-	ri2AS0ykvXZl2C+RfOafp4FgxBRLicG/13quwnFEFltEhuxsa3wZ5EkHw+TTqetvKjGa
-	nPrQ==
+	(Exim 4.71) (envelope-from <jwerner@google.com>) id 1d34zv-0005KY-83
+	for grub-devel@gnu.org; Tue, 25 Apr 2017 14:15:35 -0400
+Received: by mail-it0-x22a.google.com with SMTP id g66so24408287ite.1
+	for <grub-devel@gnu.org>; Tue, 25 Apr 2017 11:15:35 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=20161025;
+	h=mime-version:sender:in-reply-to:references:from:date:message-id
+	:subject:to:cc;
+	bh=zNblbiHLXSSGKG7YSvW9JGDeR8g9YfwrDFnfUS+RU+o=;
+	b=OE7k4/p5FHzDAK/EMSrq7EOYQ7XbOjkqHRR8hZmJXAVU4pBz8L+VCtZLpSDyhqPJJU
+	7FHrzK8Ra4R83aXNlthifReYMgbhZnGaYlsP7adgQRxWwdEWpX3XLw3dkoIfaow5/T8D
+	hdy+144Sradh985ykuq+wHzm/2URr2gpA8pOfln2V9tXR5yP4cr249rjjpUdgPjM+SVf
+	Kxvmb0emUfwDqjc7L9YqbUGS3l7mmO9/tQb6iVlMjwNwwl25nKskFRvp5vO0Dco3DIpP
+	oe+a6fhdQ8b/oXSwv/Z5FdoRC4VT5gED+RO+5pL4p0KZYFOdAnhMx1njSQqBXtU9P/wy
+	G9gQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=chromium.org; s=google;
+	h=mime-version:sender:in-reply-to:references:from:date:message-id
+	:subject:to:cc;
+	bh=zNblbiHLXSSGKG7YSvW9JGDeR8g9YfwrDFnfUS+RU+o=;
+	b=VFPMUIkbk9eUv8RVmmQ3QR7MXKu7RxDc3mnN/JuGrTSDqGwCVtdQ3dPlkh8lvB7FVH
+	lMbifW+OmPM9FF9iNlP3F9qNWi5rkbQyk6jmvnY4xUFmcfWWj7B+8b/drJf2jWT5BwPW
+	JNEo1ySwoiTVL0jqicaHy6W3DiO1j0nCGJBGE=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20161025;
-	h=x-gm-message-state:mime-version:from:date:message-id:subject:to;
-	bh=CUMYVnio0iCxzFitO6gK+gngNeo5ZX3+kBrP+rAvb0Q=;
-	b=P2jRxXHXocCzUdRJlqr1iVGLLV9t8Eo9MPjc2xl0ta3rZh0ttMexwNgcS3QD/W2eQL
-	B57BG+WCbmbXQMGOKiuac7b6hPWOSJx8D+ePCWVTATM/k55mntWmw9aiI2/SUuNRK4EY
-	nAte1kEk2pLwsAVy8o8xkVGoaGcP+90c/ybx4eWandA9XxoJYOzuX38dxo6rqMLVDBQg
-	R2jDu7Mn2+aaydVNH+IH1Z9hduXy5qr9vgwVtHkQpChw3RxEM1fRS51sJk39kRal6vZS
-	Mgb8gUw7QaZFnsqdKly+KVXbQwInpM6ez2SQYNVE3+hb1aeLWdjU37HTC8lw1Iig32YI
-	KbAQ==
-X-Gm-Message-State: AN3rC/4pAk33YZPaJfssJblioU0maBqk0c/YQRLrQo4GYCTcYWQbtLwe
-	qTvUVJIb0RIr0XuuDooIS5bpSVHPkA==
-X-Received: by 10.37.164.3 with SMTP id f3mr7675902ybi.182.1493097973103; Mon,
-	24 Apr 2017 22:26:13 -0700 (PDT)
+	h=x-gm-message-state:mime-version:sender:in-reply-to:references:from
+	:date:message-id:subject:to:cc;
+	bh=zNblbiHLXSSGKG7YSvW9JGDeR8g9YfwrDFnfUS+RU+o=;
+	b=TfwB8MjasuCblyIosdjh6Deyn1egywzA8FTxv1P+fSUud1SxOCeZZYLwJ0jYEUqHtw
+	gytOHdvKNhhWCGbHSEBwrLktemHw1faH0cACJ45h3S517EKA2PaVkMF4XSFLRTzioWkV
+	MJcDolhv0GxoyhO33gz4NJrvd7vMx6KNwCmeorzevTDajD5QiEKeGo5Hvoz8/gQUvpH4
+	nXTN4wOsJlK6OMhPdcQqNO4FBneV4NM4K7ONXpfP0cszq5NzR4C/IGb9HLrdg0yw8EQC
+	HWvWm06OxExSz/dV1R62IGir9xOY9/WWNJsIjlCNX44mgtkSUXb5Pt+mqK+joZbw4Qqu
+	3GbQ==
+X-Gm-Message-State: AN3rC/7PzQ7szbrHl76s6UD7H1hSv3+8+40MbO+V94eb7fYnigm1U9Nu
+	IUsJTu24nltfuY2lHAo5qaqUkaTNftvQ
+X-Received: by 10.36.98.21 with SMTP id d21mr1982147itc.94.1493144134202; Tue,
+	25 Apr 2017 11:15:34 -0700 (PDT)
 MIME-Version: 1.0
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Tue, 25 Apr 2017 05:26:02 +0000
-Message-ID: <CAEaD8JM464KJ7CUM5hbJtbJEOcvd0q-DNX_W9deE4prhjDoy-A@mail.gmail.com>
+Sender: jwerner@google.com
+Received: by 10.36.54.20 with HTTP; Tue, 25 Apr 2017 11:15:32 -0700 (PDT)
+In-Reply-To: <CAEaD8JM464KJ7CUM5hbJtbJEOcvd0q-DNX_W9deE4prhjDoy-A@mail.gmail.com>
+References: <CAEaD8JM464KJ7CUM5hbJtbJEOcvd0q-DNX_W9deE4prhjDoy-A@mail.gmail.com>
+From: Julius Werner <jwerner@chromium.org>
+Date: Tue, 25 Apr 2017 11:15:32 -0700
+X-Google-Sender-Auth: gsJ6Vl8jRa2JQ15Nsdw1-XP038M
+Message-ID: <CAODwPW9rjYg9SKu=AFxF0BoZQRdNBZL5wt-zcxN_PQ7wJmnXGA@mail.gmail.com>
 Subject: Re: [coreboot] RFC: Changing CBMEM console to run as a persistent
 	ring-buffer
-To: jwerner@chromium.org, The development of GRUB 2 <grub-devel@gnu.org>, 
+To: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+Cc: Julius Werner <jwerner@chromium.org>,
+	The development of GRUB 2 <grub-devel@gnu.org>, 
 	coreboot <coreboot@coreboot.org>
-Content-Type: multipart/alternative; boundary=f403045c665e4d408e054df6f6a7
+Content-Type: multipart/alternative; boundary=001a113f6a24b85989054e01b5e1
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 2607:f8b0:4002:c09::22b
+X-Received-From: 2607:f8b0:4001:c0b::22a
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -60,30 +76,81 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 25 Apr 2017 05:26:15 -0000
+X-List-Received-Date: Tue, 25 Apr 2017 18:15:37 -0000
 
---f403045c665e4d408e054df6f6a7
+--001a113f6a24b85989054e01b5e1
 Content-Type: text/plain; charset=UTF-8
 
-I'm very concerned with compatibility. You can't guarantee that coreboot
-and payload match. And in case of mismatch you get a memory corruption that
-is very hard to trace. Can we please change signature of cbmem entry?
+>
+> I'm very concerned with compatibility. You can't guarantee that coreboot
+> and payload match. And in case of mismatch you get a memory corruption that
+> is very hard to trace. Can we please change signature of cbmem entry?
 
-You mentioned having trouble building GRUB. Can you detail those?
-What do you mean by not having hardware supported by grub-coreboot?
-Grub-coreboot should work on all coreboot-supported boards.
 
---f403045c665e4d408e054df6f6a7
+I would rather allow older implementations to continue working as best as
+possible. Changing the signature would mean that an old payload (or 'cbmem'
+command line tool, etc.) couldn't interoperate at all with the console. The
+changes I made are as backwards-compatible as possible: in many cases (e.g.
+before the console rolled over once) the old payload will continue working
+just fine. If the console did roll over, the old payload can no longer
+append lines and may print existing contents out of order. It will never
+access invalid memory, though. (You may have been worried about bit 31 I'm
+setting in the "cursor" field, but all existing implementations were
+already required to check (cursor < size) before trusting the cursor to be
+accessible since the old console would continue counting characters even
+after the buffer filled up.)
+
+
+> You mentioned having trouble building GRUB. Can you detail those?
+> What do you mean by not having hardware supported by grub-coreboot?
+> Grub-coreboot should work on all coreboot-supported boards.
+>
+
+I am able to build it, I just had to figure out how and install some
+dependencies. But I tried booting it on an HP Chromebook 14 2013 (falco)
+and it doesn't seem to recognize my keyboard and will reboot a few seconds
+after displaying the GRUB console. (Most of the devices I have are ARM
+unfortunately, which I'm assuming it doesn't support since all the coreboot
+code is in i386 directories? And even if it did, it probably wouldn't have
+a keyboard driver for them either. I assume there's no way to make it run
+over the UART instead?)
+
+--001a113f6a24b85989054e01b5e1
 Content-Type: text/html; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-<span>I&#39;m very concerned with compatibility. You can&#39;t guarantee th=
-at coreboot and payload match. And in case of mismatch you get a memory cor=
-ruption that is very hard to trace. Can we please change signature of cbmem=
- entry?</span><div><br></div><div>You mentioned having trouble building GRU=
+<div dir=3D"ltr"><div class=3D"gmail_extra"><div class=3D"gmail_quote"><blo=
+ckquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #c=
+cc solid;padding-left:1ex"><span>I&#39;m very concerned with compatibility.=
+ You can&#39;t guarantee that coreboot and payload match. And in case of mi=
+smatch you get a memory corruption that is very hard to trace. Can we pleas=
+e change signature of cbmem entry?</span></blockquote><div><br></div><div>I=
+ would rather allow older implementations to continue working as best as po=
+ssible. Changing the signature would mean that an old payload (or &#39;cbme=
+m&#39; command line tool, etc.) couldn&#39;t interoperate at all with the c=
+onsole. The changes I made are as backwards-compatible as possible: in many=
+ cases (e.g. before the console rolled over once) the old payload will cont=
+inue working just fine. If the console did roll over, the old payload can n=
+o longer append lines and may print existing contents out of order. It will=
+ never access invalid memory, though. (You may have been worried about bit =
+31 I&#39;m setting in the &quot;cursor&quot; field, but all existing implem=
+entations were already required to check (cursor &lt; size) before trusting=
+ the cursor to be accessible since the old console would continue counting =
+characters even after the buffer filled up.)=C2=A0</div><div>=C2=A0</div><b=
+lockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px =
+#ccc solid;padding-left:1ex"><div>You mentioned having trouble building GRU=
 B. Can you detail those?</div><div>What do you mean by not having hardware =
 supported by grub-coreboot? Grub-coreboot should work on all coreboot-suppo=
 rted boards.</div>
+</blockquote></div><br></div><div class=3D"gmail_extra">I am able to build =
+it, I just had to figure out how and install some dependencies. But I tried=
+ booting it on an HP Chromebook 14 2013 (falco) and it doesn&#39;t seem to =
+recognize my keyboard and will reboot a few seconds after displaying the GR=
+UB console. (Most of the devices I have are ARM unfortunately, which I&#39;=
+m assuming it doesn&#39;t support since all the coreboot code is in i386 di=
+rectories? And even if it did, it probably wouldn&#39;t have a keyboard dri=
+ver for them either. I assume there&#39;s no way to make it run over the UA=
+RT instead?)</div></div>
 
---f403045c665e4d408e054df6f6a7--
+--001a113f6a24b85989054e01b5e1--
 
