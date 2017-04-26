@@ -1,30 +1,52 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1d3HlR-0000Kz-Mz
-	for mharc-grub-devel@gnu.org; Wed, 26 Apr 2017 03:53:29 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:41511)
+	id 1d3L6c-0001wR-98
+	for mharc-grub-devel@gnu.org; Wed, 26 Apr 2017 07:27:34 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:39329)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <lzhong@suse.com>) id 1d3HlN-0000Je-SY
-	for grub-devel@gnu.org; Wed, 26 Apr 2017 03:53:28 -0400
+	(envelope-from <phcoder@gmail.com>) id 1d3L6Z-0001ox-4A
+	for grub-devel@gnu.org; Wed, 26 Apr 2017 07:27:32 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <lzhong@suse.com>) id 1d3HlJ-0004mo-Vd
-	for grub-devel@gnu.org; Wed, 26 Apr 2017 03:53:25 -0400
-Received: from prv3-mh.provo.novell.com ([137.65.250.26]:54124)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <lzhong@suse.com>) id 1d3HlJ-0004mD-MH
-	for grub-devel@gnu.org; Wed, 26 Apr 2017 03:53:21 -0400
-Received: from l3.com (prv-ext-foundry1int.gns.novell.com [137.65.251.240])
-	by prv3-mh.provo.novell.com with ESMTP (TLS encrypted);
-	Wed, 26 Apr 2017 01:53:04 -0600
-From: Lidong Zhong <lzhong@suse.com>
-To: grub-devel@gnu.org
-Cc: mchang@suse.com
-Subject: [PATCH] diskfilter: implementation of processing no metadata recorded
-	in PV
-Date: Wed, 26 Apr 2017 15:52:40 +0800
-Message-Id: <20170426075240.16971-1-lzhong@suse.com>
-X-Mailer: git-send-email 2.12.0
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [fuzzy]
-X-Received-From: 137.65.250.26
+	(envelope-from <phcoder@gmail.com>) id 1d3L6Y-0000q9-0u
+	for grub-devel@gnu.org; Wed, 26 Apr 2017 07:27:31 -0400
+Received: from mail-yw0-x22c.google.com ([2607:f8b0:4002:c05::22c]:36820)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+	(Exim 4.71) (envelope-from <phcoder@gmail.com>) id 1d3L6X-0000pm-Qu
+	for grub-devel@gnu.org; Wed, 26 Apr 2017 07:27:29 -0400
+Received: by mail-yw0-x22c.google.com with SMTP id l18so49533255ywh.3
+	for <grub-devel@gnu.org>; Wed, 26 Apr 2017 04:27:29 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
+	h=mime-version:from:date:message-id:subject:to;
+	bh=AHD8Jx06B8rOXpK0JDkh9dXISEvMWetgJcM4M4RBIn0=;
+	b=U5VcIa3tWjRRfd/MAuet9m9cchiQAiIDCXJjuDdGqPQtGjdgNGvTj9z2lSqX1XjbF3
+	iCHZG/liptKtg5xRCLENfjpXbgxE5ii9ob8+dYfdV4bEfgFPhi8lBSVrG9zTI/N9O7rn
+	eqrnbtkEGW3g4mkWKS0H/s164/heyujdmRXmmtPtCRl9PjFKHW4qsPk1nwXGaiwLzsOj
+	4vvPaZC3pDnX86UzNSrlP6wKZ6A/YRUJ8FIpSurC0Rw5hr0eBsyszfboNqhuHDh1f98v
+	dFQNNjPRiiX2JMI3cGKHHTC2fy4Lw9lEgY5VttfN0ATaJXhrAO7NECbl4tv9CCPcQQdA
+	vJ5g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20161025;
+	h=x-gm-message-state:mime-version:from:date:message-id:subject:to;
+	bh=AHD8Jx06B8rOXpK0JDkh9dXISEvMWetgJcM4M4RBIn0=;
+	b=q76at+NA+yh5BH6M2ECXTRhW56sKE7GP/kr88dG2jiYY2CqKtz3lHKU4GAHbC72z0E
+	7e2qmWfkeectpJFi2Y3ltcZnwgIua7BAP58S6Lc2mkNtZdmsnUC3N7ZBsNLVJbq69Z/q
+	yhcEPeX2VMH38VBmTXeYo3bsBzw8oY/Grp74juiVEuuIWY5t1Oav2dBE9fTwlfa/o8na
+	lG9koFv26ZIR97RstaHlmEB7S7mQniYtn8WKZSbgQhkovRf10asoSLVQ5XZipzsIw9d0
+	AcwbUwykamz8AzAIBAnCtny22GxunxHKBgN9xxsRAVf4Ym4l2/uWQNGxV6fRmJdwRDtr
+	tVbg==
+X-Gm-Message-State: AN3rC/71/WCXygtuSbjo5rnE628vIDbx26LLIZcdN0dCnzysKfSoQ1Q2
+	Zy4/DedrlT1n+2dDBlc3wBxqGqMrx6aR
+X-Received: by 10.129.74.212 with SMTP id x203mr13906147ywa.297.1493206048941; 
+	Wed, 26 Apr 2017 04:27:28 -0700 (PDT)
+MIME-Version: 1.0
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+Date: Wed, 26 Apr 2017 11:27:18 +0000
+Message-ID: <CAEaD8JM_qQ4OtdU1NSVH=ePOF5SOFxsxFkaTaWJKByigDWJCFg@mail.gmail.com>
+Subject: GRUB 2.02 release
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: multipart/alternative; boundary=001a114d79781fabf5054e1020be
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 2607:f8b0:4002:c05::22c
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -36,240 +58,86 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 26 Apr 2017 07:53:28 -0000
+X-List-Received-Date: Wed, 26 Apr 2017 11:27:32 -0000
 
-If one PV underlying the root LV is created with no metadata, such as
+--001a114d79781fabf5054e1020be
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-pvcreate --metadatacopies 0 /dev/sda
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
 
-then we could get a lot of error messages when generating a new
-configuration file.
+Hello everyone. GRUB maintainers team is proud to announce GRUB 2.02 that
+we have just released. This release contains fixes for bugs uncovered in
+2.02~rc2 and updated translations.
 
-Generating grub configuration file ...
-error: unknown LVM metadata header.
-error: unknown LVM metadata header.
-/usr/sbin/grub2-probe: warning: Couldn't find physical volume `pv1'.
-Some modules may be missing from core image..
-(For details, please refer to
- https://bugzilla.suse.com/show_bug.cgi?id=1027526)
+Full list of new features since release 2.00 is available in NEWS file.
+This includes improvements to GUI system originally introduced several
+versions ago. You just need to enable gfxmenu. We also introduced new
+platforms like arm, arm64, Xen and improved coreboot support.
 
-When one labelled PV which dose not have any metadata is found, we put
-it into a global grub_detached_pv list. and we search all the PVs in the
-current array list to check if it is a member of grub_detached_pv list.
-So we can know if the PV is really missing or just without metadata.
+We would like to thank all the people who have contributed to the project.
 
-Signed-off-by: Lidong Zhong <lzhong@suse.com>
----
- grub-core/disk/diskfilter.c | 100 ++++++++++++++++++++++++++++++++++++++++++++
- grub-core/disk/lvm.c        |  15 ++++---
- include/grub/diskfilter.h   |   9 ++++
- 3 files changed, 119 insertions(+), 5 deletions(-)
+The tarball is available at http://ftp.gnu.org/gnu/grub/grub-2.02.tar.xz
+and signature at http://ftp.gnu.org/gnu/grub/grub-2.02.tar.xz.sig
 
-diff --git a/grub-core/disk/diskfilter.c b/grub-core/disk/diskfilter.c
-index 6f901c0ad..674440576 100644
---- a/grub-core/disk/diskfilter.c
-+++ b/grub-core/disk/diskfilter.c
-@@ -28,11 +28,13 @@
- #include <grub/i18n.h>
- #include <grub/util/misc.h>
- #endif
-+#include <grub/lvm.h>
- 
- GRUB_MOD_LICENSE ("GPLv3+");
- 
- /* Linked list of DISKFILTER arrays. */
- static struct grub_diskfilter_vg *array_list;
-+static struct grub_detached_pv *detached_pv_list;
- grub_raid5_recover_func_t grub_raid5_recover_func;
- grub_raid6_recover_func_t grub_raid6_recover_func;
- grub_diskfilter_t grub_diskfilter_list;
-@@ -43,6 +45,7 @@ static struct grub_diskfilter_lv *
- find_lv (const char *name);
- static int is_lv_readable (struct grub_diskfilter_lv *lv, int easily);
- 
-+#define FOR_DETACHED_PVS(var) for (var = detached_pv_list; var; var = var->next)
- 
- 
- static grub_err_t
-@@ -132,6 +135,7 @@ scan_disk_partition_iter (grub_disk_t disk, grub_partition_t p, void *data)
-   grub_disk_addr_t start_sector;
-   struct grub_diskfilter_pv_id id;
-   grub_diskfilter_t diskfilter;
-+  struct grub_detached_pv *pv;
- 
-   grub_dprintf ("diskfilter", "Scanning for DISKFILTER devices on disk %s\n",
- 		name);
-@@ -168,6 +172,28 @@ scan_disk_partition_iter (grub_disk_t disk, grub_partition_t p, void *data)
- 	    grub_free (id.uuid);
- 	  return 0;
- 	}
-+    /*insert the special LVM PV into detached_pv_list*/
-+    if (!arr && (id.uuidlen > 0) && (grub_strcmp(diskfilter->name, "lvm") == 0))
-+      {
-+        pv = grub_zalloc(sizeof(*pv));
-+        if (!pv)
-+          return 1;
-+        pv->id.uuid = grub_malloc(GRUB_LVM_ID_STRLEN);
-+        if (!pv->id.uuid)
-+          goto fail_id;
-+        grub_memcpy(pv->id.uuid, id.uuid, GRUB_LVM_ID_STRLEN);
-+        pv->id.uuidlen = GRUB_LVM_ID_STRLEN;
-+        /*It's safe to save disk into this standalone pv list*/
-+        pv->disk = grub_disk_open(name);
-+        if (!pv->disk)
-+          goto fail_id;
-+        pv->diskfilter = diskfilter;
-+        grub_list_push (GRUB_AS_LIST_P (&detached_pv_list),
-+                       GRUB_AS_LIST(pv));
-+#ifdef GRUB_UTIL
-+	    grub_util_info ("adding disk%s into detached pv list", name);
-+#endif
-+        } 
-       if (arr && id.uuidlen)
- 	grub_free (id.uuid);
- 
-@@ -180,6 +206,63 @@ scan_disk_partition_iter (grub_disk_t disk, grub_partition_t p, void *data)
-     }
- 
-   return 0;
-+fail_id:
-+  grub_free(pv);
-+  return 1;
-+}
-+
-+static int 
-+process_detached_pv_list(void)
-+{
-+  struct grub_diskfilter_vg *arr;
-+  struct grub_diskfilter_pv *pv1;
-+  struct grub_detached_pv *pv2;
-+  unsigned found = 0;
-+
-+  for (arr = array_list; arr != NULL; arr = arr->next)
-+    {
-+      for (pv1 = arr->pvs; pv1; pv1 = pv1->next)
-+        {
-+          if (pv1->disk)
-+            continue;
-+          FOR_DETACHED_PVS(pv2)
-+            {
-+              if (pv2->id.uuidlen == pv1->id.uuidlen && 
-+                    !grub_memcmp(pv2->id.uuid, pv1->id.uuid, pv1->id.uuidlen))
-+                {
-+                  if (insert_array(pv2->disk, &(pv2->id), arr, -1, pv2->diskfilter))
-+                    return grub_errno;
-+                  else
-+                    {
-+#ifdef GRUB_UTIL
-+      grub_util_info ("found disk %s in standalone pv list", pv1->disk->name);
-+#endif
-+	               found = 1;
-+                       break; 
-+                    }
-+               }
-+            }
-+          /*remove pv2 from the list*/
-+          if (found)
-+            {
-+#ifdef GRUB_UTIL
-+      grub_util_info ("removing disk %s from standalone pv list", pv1->disk->name);
-+#endif
-+              grub_list_remove(GRUB_AS_LIST (pv2));
-+              if (pv2->id.uuidlen)
-+                {
-+                   pv2->id.uuidlen = 0;
-+                   grub_free(pv2->id.uuid);
-+                }
-+              grub_disk_close(pv2->disk);
-+              grub_free(pv2);
-+              break;
-+            }
-+        }
-+      if (found)
-+        break;
-+    }
-+  return 0;
- }
- 
- static int
-@@ -206,6 +289,9 @@ scan_disk (const char *name, int accept_diskfilter)
-   grub_partition_iterate (disk, scan_disk_partition_iter, (void *) name);
-   grub_disk_close (disk);
-   scan_depth--;
-+  
-+  /*process the detached_pv_list*/
-+  process_detached_pv_list();
-   return 0;
- }
- 
-@@ -1249,6 +1335,20 @@ insert_array (grub_disk_t disk, const struct grub_diskfilter_pv_id *id,
- static void
- free_array (void)
- {
-+  while(detached_pv_list)
-+    {
-+      struct grub_detached_pv *pv;
-+      pv = detached_pv_list;
-+      detached_pv_list = detached_pv_list->next;
-+#ifdef GRUB_UTIL
-+      grub_util_warn (_("Couldn't find disk for physical volume `%s'."
-+	"Some LVs may not work normally."),pv->disk->name);
-+#endif
-+      if (pv->id.uuidlen)
-+        grub_free(pv->id.uuid);
-+      grub_disk_close(pv->disk);
-+      grub_free(pv);
-+    }
-   while (array_list)
-     {
-       struct grub_diskfilter_vg *vg;
-diff --git a/grub-core/disk/lvm.c b/grub-core/disk/lvm.c
-index 7b265c780..091ed7d5a 100644
---- a/grub-core/disk/lvm.c
-+++ b/grub-core/disk/lvm.c
-@@ -186,11 +186,16 @@ grub_lvm_detect (grub_disk_t disk,
- 		     sizeof (mdah->magic)))
-       || (grub_le_to_cpu32 (mdah->version) != GRUB_LVM_FMTT_VERSION))
-     {
--      grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET,
--		  "unknown LVM metadata header");
--#ifdef GRUB_UTIL
--      grub_util_info ("unknown LVM metadata header");
--#endif
-+      /*
-+       * It's not necessarily an error. There is no metadata recorded when
-+       * PV is created with pvmetadatacopies set to zero. We need to process
-+       * this kind of PV seperately.
-+       */
-+      id->uuid = grub_malloc(GRUB_LVM_ID_STRLEN);
-+      if (!id->uuid)
-+        goto fail2;
-+      grub_memcpy(id->uuid, pv_id, GRUB_LVM_ID_STRLEN);
-+      id->uuidlen = GRUB_LVM_ID_STRLEN;
-       goto fail2;
-     }
- 
-diff --git a/include/grub/diskfilter.h b/include/grub/diskfilter.h
-index d89273c1b..6e2138a25 100644
---- a/include/grub/diskfilter.h
-+++ b/include/grub/diskfilter.h
-@@ -148,6 +148,15 @@ struct grub_diskfilter
- typedef struct grub_diskfilter *grub_diskfilter_t;
- 
- extern grub_diskfilter_t grub_diskfilter_list;
-+
-+struct grub_detached_pv {
-+  struct grub_detached_pv *next;
-+  struct grub_detached_pv **prev;
-+  struct grub_diskfilter_pv_id id;
-+  grub_disk_t disk;
-+  grub_diskfilter_t diskfilter;
-+} ;
-+
- static inline void
- grub_diskfilter_register_front (grub_diskfilter_t diskfilter)
- {
--- 
-2.12.0
+Release is signed with the following fingerprint:
+ E53D 497F 3FA4 2AD8 C9B4  D1E8 35A9 3B74 E82E 4209
 
+It's also available as a signed tag grub-2.02 in official git repository.
+
+If you don't have xz support alternatively you may consider files
+http://ftp.gnu.org/gnu/grub/grub-2.02.tar.gz and signature at
+http://ftp.gnu.org/gnu/grub/grub-2.02.tar.gz.sig
+
+If you want a binary version for windows (i386-pc, i386-efi and x86_64-efi
+flavours) it=E2=80=99s available under
+http://ftp.gnu.org/gnu/grub/grub-2.02-for-windows.zip
+and signature at
+http://ftp.gnu.org/gnu/grub/grub-2.02-for-windows.zip.sig
+-----BEGIN PGP SIGNATURE-----
+
+iHUEAREKAB0WIQTlPUl/P6Qq2Mm00eg1qTt06C5CCQUCWQCDFgAKCRA1qTt06C5C
+CZ+SAP0bKc6USuTTg4g34K3f/BqAkbt+UMpRBIxJQyagWHOi4wD9HVRW82RcoFab
+X/EMfBOdn+9geZI2NCYLrFSIWg8vU3I=3D
+=3Dby2N
+-----END PGP SIGNATURE-----
+
+--001a114d79781fabf5054e1020be
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><div>-----BEGIN PGP SIGNED MESSAGE-----</div><div>Hash: SH=
+A512</div><div><br></div><div>Hello everyone. GRUB maintainers team is prou=
+d to announce GRUB 2.02 that we have just released. This release contains f=
+ixes for bugs uncovered in 2.02~rc2 and updated translations.</div><div><br=
+></div><div>Full list of new features since release 2.00 is available in NE=
+WS file. This includes improvements to GUI system originally introduced sev=
+eral versions ago. You just need to enable gfxmenu. We also introduced new =
+platforms like arm, arm64, Xen and improved coreboot support.</div><div><br=
+></div><div>We would like to thank all the people who have contributed to t=
+he project.</div><div><br></div><div>The tarball is available at <a href=3D=
+"http://ftp.gnu.org/gnu/grub/grub-2.02.tar.xz">http://ftp.gnu.org/gnu/grub/=
+grub-2.02.tar.xz</a> and signature at <a href=3D"http://ftp.gnu.org/gnu/gru=
+b/grub-2.02.tar.xz.sig">http://ftp.gnu.org/gnu/grub/grub-2.02.tar.xz.sig</a=
+></div><div><br></div><div>Release is signed with the following fingerprint=
+:</div><div>=C2=A0E53D 497F 3FA4 2AD8 C9B4 =C2=A0D1E8 35A9 3B74 E82E 4209</=
+div><div><br></div><div>It&#39;s also available as a signed tag grub-2.02 i=
+n official git repository.</div><div><br></div><div>If you don&#39;t have x=
+z support alternatively you may consider files</div><div><a href=3D"http://=
+ftp.gnu.org/gnu/grub/grub-2.02.tar.gz">http://ftp.gnu.org/gnu/grub/grub-2.0=
+2.tar.gz</a> and signature at <a href=3D"http://ftp.gnu.org/gnu/grub/grub-2=
+.02.tar.gz.sig">http://ftp.gnu.org/gnu/grub/grub-2.02.tar.gz.sig</a></div><=
+div><br></div><div>If you want a binary version for windows (i386-pc, i386-=
+efi and x86_64-efi flavours) it=E2=80=99s available under <a href=3D"http:/=
+/ftp.gnu.org/gnu/grub/grub-2.02-for-windows.zip">http://ftp.gnu.org/gnu/gru=
+b/grub-2.02-for-windows.zip</a></div><div>and signature at</div><div><a hre=
+f=3D"http://ftp.gnu.org/gnu/grub/grub-2.02-for-windows.zip.sig">http://ftp.=
+gnu.org/gnu/grub/grub-2.02-for-windows.zip.sig</a></div><div>-----BEGIN PGP=
+ SIGNATURE-----</div><div><br></div><div>iHUEAREKAB0WIQTlPUl/P6Qq2Mm00eg1qT=
+t06C5CCQUCWQCDFgAKCRA1qTt06C5C</div><div>CZ+SAP0bKc6USuTTg4g34K3f/BqAkbt+UM=
+pRBIxJQyagWHOi4wD9HVRW82RcoFab</div><div>X/EMfBOdn+9geZI2NCYLrFSIWg8vU3I=3D=
+</div><div>=3Dby2N</div><div>-----END PGP SIGNATURE-----</div></div>
+
+--001a114d79781fabf5054e1020be--
 
