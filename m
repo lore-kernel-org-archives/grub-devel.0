@@ -1,40 +1,50 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1d43T9-0005LX-FX
-	for mharc-grub-devel@gnu.org; Fri, 28 Apr 2017 06:49:47 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:49096)
-	by lists.gnu.org with esmtp (Exim 4.71) (envelope-from <ao2@ao2.it>)
-	id 1d43T6-0005LQ-Vh
-	for grub-devel@gnu.org; Fri, 28 Apr 2017 06:49:46 -0400
+	id 1d5RtX-00049Y-SA
+	for mharc-grub-devel@gnu.org; Tue, 02 May 2017 03:06:47 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:59622)
+	by lists.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <fu.wei@linaro.org>) id 1d5RtU-00049E-DO
+	for grub-devel@gnu.org; Tue, 02 May 2017 03:06:46 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <ao2@ao2.it>) id 1d43T3-0004Ls-0g
-	for grub-devel@gnu.org; Fri, 28 Apr 2017 06:49:45 -0400
-Received: from ao2.it ([92.243.12.208]:47406)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <ao2@ao2.it>) id 1d43T2-0004Jw-QZ
-	for grub-devel@gnu.org; Fri, 28 Apr 2017 06:49:40 -0400
-Received: from localhost ([::1] helo=jcn) by ao2.it with smtp (Exim 4.84_2)
-	(envelope-from <ao2@ao2.it>)
-	id 1d43Su-0005Dw-87; Fri, 28 Apr 2017 12:49:32 +0200
-Date: Fri, 28 Apr 2017 12:49:31 +0200
-From: Antonio Ospite <ao2@ao2.it>
-To: grub-devel@gnu.org
-Cc: Antonio Ospite <ao2@ao2.it>
-Subject: Re: [RFC PATCH 0/2] grub-probe: improve message when disk cannot be
-	opened
-Message-Id: <20170428124931.d8a7a5a2e02fbebb138a78d7@ao2.it>
-In-Reply-To: <20160823101728.18774-1-ao2@ao2.it>
-References: <20160823101728.18774-1-ao2@ao2.it>
-X-Mailer: Sylpheed 3.5.1 (GTK+ 2.24.31; x86_64-pc-linux-gnu)
-X-Face: z*RaLf`X<@C75u6Ig9}{oW$H; 1_\2t5)({*|jhM<pyWR#k60!#=#>/Vb;
-	]yA5<GWI5`6u&+ ; 6b'@y|8w"wB;
-	4/e!7wYYrcqdJFY,~%Gk_4]cq$Ei/7<j&N3ah(m`ku?pX.&+~:_/wC~dwn^)MizBG
-	!pE^+iDQQ1yC6^,)YDKkxDd!T>\I~93>J<_`<4)A{':UrE
-Mime-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+	(envelope-from <fu.wei@linaro.org>) id 1d5RtR-0007Gx-8O
+	for grub-devel@gnu.org; Tue, 02 May 2017 03:06:44 -0400
+Received: from mx1.redhat.com ([209.132.183.28]:52082)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <fu.wei@linaro.org>) id 1d5RtR-0007GX-2w
+	for grub-devel@gnu.org; Tue, 02 May 2017 03:06:41 -0400
+Received: from smtp.corp.redhat.com (int-mx01.intmail.prod.int.phx2.redhat.com
+	[10.5.11.11])
+	(using TLSv1.2 with cipher AECDH-AES256-SHA (256/256 bits))
+	(No client certificate requested)
+	by mx1.redhat.com (Postfix) with ESMTPS id 16F1AC499D;
+	Tue,  2 May 2017 07:06:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.3.2 mx1.redhat.com 16F1AC499D
+Authentication-Results: ext-mx03.extmail.prod.ext.phx2.redhat.com;
+	dmarc=fail (p=none dis=none) header.from=linaro.org
+Authentication-Results: ext-mx03.extmail.prod.ext.phx2.redhat.com;
+	spf=fail smtp.mailfrom=fu.wei@linaro.org
+DKIM-Filter: OpenDKIM Filter v2.11.0 mx1.redhat.com 16F1AC499D
+Received: from Rei-Ayanami.localdomain.com (ovpn-8-44.pek2.redhat.com
+	[10.72.8.44])
+	by smtp.corp.redhat.com (Postfix) with ESMTP id 6FE805C46E;
+	Tue,  2 May 2017 07:06:32 +0000 (UTC)
+From: fu.wei@linaro.org
+To: dkiper@net-space.pl, grub-devel@gnu.org, arvidjaar@gmail.com,
+	phcoder@gmail.com
+Cc: linaro-uefi@lists.linaro.org, Ian.Campbell@citrix.com,
+	julien.grall@arm.com, xen-devel@lists.xensource.com, jcm@redhat.com,
+	leif.lindholm@linaro.org, sstabellini@kernel.org,
+	Fu Wei <fu.wei@linaro.org>
+Subject: [PATCH v7 0/3] arm64,xen: add xen_boot support into grup-mkconfig
+Date: Tue,  2 May 2017 15:06:24 +0800
+Message-Id: <20170502070627.11389-1-fu.wei@linaro.org>
+X-Scanned-By: MIMEDefang 2.79 on 10.5.11.11
+X-Greylist: Sender IP whitelisted, not delayed by milter-greylist-4.5.16
+	(mx1.redhat.com [10.5.110.27]);
+	Tue, 02 May 2017 07:06:39 +0000 (UTC)
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 	[fuzzy]
-X-Received-From: 92.243.12.208
+X-Received-From: 209.132.183.28
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -46,88 +56,58 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 28 Apr 2017 10:49:46 -0000
+X-List-Received-Date: Tue, 02 May 2017 07:06:46 -0000
 
-On Tue, 23 Aug 2016 12:17:26 +0200
-Antonio Ospite <ao2@ao2.it> wrote:
+From: Fu Wei <fu.wei@linaro.org>
 
-> Hi,
-> 
-> right now when running grub-probe and the disk cannot be opened the
-> error message can be misleading, it always says "disk not found" but in
-> some case the disk may exist but the user has no permissions to open
-> it, see https://savannah.gnu.org/bugs/?42409
->
+This patchset add xen_boot support into grup-mkconfig for
+generating xen boot entrances automatically
 
-Ping.
+Also update the docs/grub.texi for new xen_boot commands.
 
-Now that grub 2.02 has been released maybe there is a chance that
-someone looks at this issue?
+ChangeLog:
+v7: http://lists.gnu.org/archive/html/grub-devel/2017-05/
+    Delete patch 0001(v6) which is wrong.
+    Improve the commit message of 0002(v6).
+    Use "machine" variable instead of "feature_xen_boot" mechanism to
+    determine which xen boot commands we should use.
+    Update the introduction of xen_module commands in docs/grub.texi,
+    emphasize xen_hypervisor and xen_module are only for AArch64.
 
-The two patches from this thread still apply to the current master
-branch.
+v6: http://lists.gnu.org/archive/html/grub-devel/2016-07/msg00034.html
+    Fix Coding style of util/grub.d/20_linux_xen.in, use soft tab.
 
-I can resend them if needed.
+v5: http://lists.gnu.org/archive/html/grub-devel/2016-07/msg00008.html
+    Update the introduction of xen_module commands in docs/grub.texi,
+    according to the suggestion from Julien Grall
 
-Thanks,
-   Antonio
+v4: http://lists.gnu.org/archive/html/grub-devel/2016-05/
+    according to the XSM loading mechanism of Xen(upstreamed),
+    update the introduction of xen_module commands in docs/grub.texi
 
-> The message can be improved by propagating informations about the cause
-> of the failure from the bottom layers.
-> 
-> Please take a look at the patches in this series, I marked them RFC
-> because I am new to grub code and I am not sure that all the error paths
-> set a meaningful message, but I wanted some code to base the discussion
-> on.
-> 
-> Patch 1/2 aims to prevent overriding the error messages from the
-> disk->open() methods called in grub_disk_open().
-> 
-> Patch 2/2 exposes to the user the —now more informative— message from
-> grub_disk_open().
-> 
-> Before these changes I was getting this output when running grub-probe
-> with insufficient permissions:
-> 
->   $ LANG=C ./grub-probe /
->   ./grub-probe: warning: disk does not exist, so falling back to partition device /dev/sda1.
->   ./grub-probe: warning: disk does not exist, so falling back to partition device /dev/sda1.
->   ./grub-probe: warning: disk does not exist, so falling back to partition device /dev/sda1.
->   ./grub-probe: error: disk `hostdisk//dev/sda1' not found.
-> 
-> 
-> After the patches the reason of the failure is clearer:
-> 
->   $ LANG=C ./grub-probe /
->   ./grub-probe: warning: cannot open `/dev/sda': Permission denied, so falling back to partition device /dev/sda1.
->   ./grub-probe: warning: cannot open `/dev/sda': Permission denied, so falling back to partition device /dev/sda1.
->   ./grub-probe: warning: cannot open `/dev/sda': Permission denied, so falling back to partition device /dev/sda1.
->   ./grub-probe: error: cannot open `/dev/sda1': Permission denied.
-> 
-> 
-> As I said, this is the final effect I am aiming for but I am not 100%
-> sure my solution is complete.
-> 
-> Thanks,
->    Antonio
-> 
-> 
-> Antonio Ospite (2):
->   * grub-core/kern/disk.c: don't override grub_errmsg when
->     grub_disk_open fails
->   * util/getroot.c: improve error message when a disk cannot be opened
-> 
->  grub-core/kern/disk.c |  3 +--
->  util/getroot.c        | 15 +++++++++------
->  2 files changed, 10 insertions(+), 8 deletions(-)
-> 
+v3: http://lists.gnu.org/archive/html/grub-devel/2016-02/msg00314.html
+    reorder the patches
+    update the introduction of xen_module commands in docs/grub.texi
+
+v2: http://lists.gnu.org/archive/html/grub-devel/2016-02/msg00282.html
+    add "--nounzip" option support in xen_module
+    use "feature_xen_boot" instead of "grub_xen_boot"
+    update the introduction of xen boot commands in docs/grub.texi
+
+v1 :first upstream patchset:
+    http://lists.gnu.org/archive/html/grub-devel/2016-02/msg00264.html
+Fu Wei (3):
+  arm64: add "--nounzip" option support in xen_module command
+  * util/grub.d/20_linux_xen.in: Add xen_boot command support for
+    aarch64
+  arm64: update the introduction of xen boot commands in docs/grub.texi
+
+ docs/grub.texi                    | 38 +++++++++++++-------------------------
+ grub-core/loader/arm64/xen_boot.c | 17 +++++++++++++++++
+ util/grub.d/20_linux_xen.in       | 13 ++++++++++---
+ 3 files changed, 40 insertions(+), 28 deletions(-)
 
 -- 
-Antonio Ospite
-https://ao2.it
-https://twitter.com/ao2it
+2.9.3
 
-A: Because it messes up the order in which people normally read text.
-   See http://en.wikipedia.org/wiki/Posting_style
-Q: Why is top-posting such a bad thing?
 
