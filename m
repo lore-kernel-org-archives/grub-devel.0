@@ -1,53 +1,60 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1d5Rtt-0004Ot-6J
-	for mharc-grub-devel@gnu.org; Tue, 02 May 2017 03:07:09 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:59838)
+	id 1d5SB2-0002Kd-9s
+	for mharc-grub-devel@gnu.org; Tue, 02 May 2017 03:24:52 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:43322)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <fu.wei@linaro.org>) id 1d5Rtn-0004KY-Vg
-	for grub-devel@gnu.org; Tue, 02 May 2017 03:07:08 -0400
+	(envelope-from <fu.wei@linaro.org>) id 1d5SAz-0002KQ-UU
+	for grub-devel@gnu.org; Tue, 02 May 2017 03:24:51 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <fu.wei@linaro.org>) id 1d5Rtj-0007PM-Qs
-	for grub-devel@gnu.org; Tue, 02 May 2017 03:07:03 -0400
-Received: from mx1.redhat.com ([209.132.183.28]:14414)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <fu.wei@linaro.org>) id 1d5Rtj-0007OG-Gm
-	for grub-devel@gnu.org; Tue, 02 May 2017 03:06:59 -0400
-Received: from smtp.corp.redhat.com (int-mx01.intmail.prod.int.phx2.redhat.com
-	[10.5.11.11])
-	(using TLSv1.2 with cipher AECDH-AES256-SHA (256/256 bits))
-	(No client certificate requested)
-	by mx1.redhat.com (Postfix) with ESMTPS id 33FC3DFB64;
-	Tue,  2 May 2017 07:06:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.3.2 mx1.redhat.com 33FC3DFB64
-Authentication-Results: ext-mx06.extmail.prod.ext.phx2.redhat.com;
-	dmarc=fail (p=none dis=none) header.from=linaro.org
-Authentication-Results: ext-mx06.extmail.prod.ext.phx2.redhat.com;
-	spf=fail smtp.mailfrom=fu.wei@linaro.org
-DKIM-Filter: OpenDKIM Filter v2.11.0 mx1.redhat.com 33FC3DFB64
-Received: from Rei-Ayanami.localdomain.com (ovpn-8-44.pek2.redhat.com
-	[10.72.8.44])
-	by smtp.corp.redhat.com (Postfix) with ESMTP id 9E3327EF43;
-	Tue,  2 May 2017 07:06:53 +0000 (UTC)
-From: fu.wei@linaro.org
-To: dkiper@net-space.pl, grub-devel@gnu.org, arvidjaar@gmail.com,
-	phcoder@gmail.com
-Cc: linaro-uefi@lists.linaro.org, Ian.Campbell@citrix.com,
-	julien.grall@arm.com, xen-devel@lists.xensource.com, jcm@redhat.com,
-	leif.lindholm@linaro.org, sstabellini@kernel.org,
-	Fu Wei <fu.wei@linaro.org>
-Subject: [PATCH v7 3/3] arm64: update the introduction of xen boot commands in
-	docs/grub.texi
-Date: Tue,  2 May 2017 15:06:27 +0800
-Message-Id: <20170502070627.11389-4-fu.wei@linaro.org>
+	(envelope-from <fu.wei@linaro.org>) id 1d5SAy-0000xd-QU
+	for grub-devel@gnu.org; Tue, 02 May 2017 03:24:49 -0400
+Received: from mail-it0-x231.google.com ([2607:f8b0:4001:c0b::231]:38156)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+	(Exim 4.71) (envelope-from <fu.wei@linaro.org>) id 1d5SAy-0000xL-LQ
+	for grub-devel@gnu.org; Tue, 02 May 2017 03:24:48 -0400
+Received: by mail-it0-x231.google.com with SMTP id e65so4352905ita.1
+	for <grub-devel@gnu.org>; Tue, 02 May 2017 00:24:48 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linaro.org; s=google;
+	h=mime-version:in-reply-to:references:from:date:message-id:subject:to
+	:cc; bh=BQHql1xFGBZ8j2RNWmKwyyBS6f+dCGdt7nR5llV00xI=;
+	b=VVGSpZ0ubnlgK9GxP3TPqlCWfiPIRmzpHgt5YagYFqmJSitBRd6w4ACOFEMcWQfvPk
+	i4PQ4mzIEwj2wr+BAZb6fh6ABZLDuvvht/nkMomTpxXlfyVoeDDrcDl4QiA73rHoLuVJ
+	XvRqGNllA6JbXogplPKLqrFmMt0fRH6W1QmhM=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20161025;
+	h=x-gm-message-state:mime-version:in-reply-to:references:from:date
+	:message-id:subject:to:cc;
+	bh=BQHql1xFGBZ8j2RNWmKwyyBS6f+dCGdt7nR5llV00xI=;
+	b=atAy8zgoSOp1+NAaAPRGgIYUvVN8QRqE7E6ffjP0W77NMLdK1nkvnMn0QCfwK9leW6
+	FrFzJtYxzaeoLLLlPr/T5cYkomOKuRhh9/y+/jEuwUm/mJF2lG+Cc09Hv6j6PJP2Ucrb
+	S7FXXxSJrvn8bEwt8QgqqtPDwEsu7UTyhwVj5EE1jiytZJOJoczB84tms5NO4+SwC2uF
+	AHts9fjWeci7KwRQpLUCvgTY4/GIQ1gTofYGlOosSbChffPIg1lV1mAqnBbU1pPrVXbD
+	7X5ha2QWVhuQTvfPuKzO13dLdgaQjogXx9Y62XRgc6r2/n5QCkLknIDlTrUIpFjB4D89
+	qHkw==
+X-Gm-Message-State: AN3rC/4RQD2JS3162znrpGJj6KUcsxyh0/O3nNtvvaEHk8p687kIkDyC
+	8hzuNtvl8BMnA4lkal0juqALT4kZmONi
+X-Received: by 10.36.87.84 with SMTP id u81mr9384636ita.40.1493709887831; Tue,
+	02 May 2017 00:24:47 -0700 (PDT)
+MIME-Version: 1.0
+Received: by 10.79.142.137 with HTTP; Tue, 2 May 2017 00:24:47 -0700 (PDT)
 In-Reply-To: <20170502070627.11389-1-fu.wei@linaro.org>
 References: <20170502070627.11389-1-fu.wei@linaro.org>
-X-Scanned-By: MIMEDefang 2.79 on 10.5.11.11
-X-Greylist: Sender IP whitelisted, not delayed by milter-greylist-4.5.16
-	(mx1.redhat.com [10.5.110.30]);
-	Tue, 02 May 2017 07:06:58 +0000 (UTC)
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-	[fuzzy]
-X-Received-From: 209.132.183.28
+From: Fu Wei <fu.wei@linaro.org>
+Date: Tue, 2 May 2017 15:24:47 +0800
+Message-ID: <CADyBb7vNAsid2CAirvegshec3O4b2m1ED-k64CaVZe=mbe4WHA@mail.gmail.com>
+Subject: Re: [PATCH v7 0/3] arm64, xen: add xen_boot support into grup-mkconfig
+To: dkiper@net-space.pl, The development of GNU GRUB <grub-devel@gnu.org>,
+	arvidjaar@gmail.com, Vladimir Serbinenko <phcoder@gmail.com>
+Cc: Linaro UEFI Mailman List <linaro-uefi@lists.linaro.org>,
+	Julien Grall <julien.grall@arm.com>, 
+	xen-devel@lists.xensource.com, Jon Masters <jcm@redhat.com>, 
+	Leif Lindholm <leif.lindholm@linaro.org>,
+	Stefano Stabellini <sstabellini@kernel.org>, 
+	Fu Wei <fu.wei@linaro.org>, ian.campbell@docker.com
+Content-Type: text/plain; charset=UTF-8
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 2607:f8b0:4001:c0b::231
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -59,94 +66,74 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 02 May 2017 07:07:08 -0000
+X-List-Received-Date: Tue, 02 May 2017 07:24:51 -0000
 
-From: Fu Wei <fu.wei@linaro.org>
+Sorry for the typo
 
-delete: xen_linux, xen_initrd, xen_xsm
-add: xen_module
+On 2 May 2017 at 15:06,  <fu.wei@linaro.org> wrote:
+> From: Fu Wei <fu.wei@linaro.org>
+>
+> This patchset add xen_boot support into grup-mkconfig for
+                                                                   ^
+grub2-mkconfig
+Also in the subject.
 
-This update bases on
-    commit 0edd750e50698854068358ea53528100a9192902
-    Author: Vladimir Serbinenko <phcoder@gmail.com>
-    Date:   Fri Jan 22 10:18:47 2016 +0100
+> generating xen boot entrances automatically
+>
+> Also update the docs/grub.texi for new xen_boot commands.
+>
+> ChangeLog:
+> v7: http://lists.gnu.org/archive/html/grub-devel/2017-05/
+>     Delete patch 0001(v6) which is wrong.
+>     Improve the commit message of 0002(v6).
+>     Use "machine" variable instead of "feature_xen_boot" mechanism to
+>     determine which xen boot commands we should use.
+>     Update the introduction of xen_module commands in docs/grub.texi,
+>     emphasize xen_hypervisor and xen_module are only for AArch64.
+>
+> v6: http://lists.gnu.org/archive/html/grub-devel/2016-07/msg00034.html
+>     Fix Coding style of util/grub.d/20_linux_xen.in, use soft tab.
+>
+> v5: http://lists.gnu.org/archive/html/grub-devel/2016-07/msg00008.html
+>     Update the introduction of xen_module commands in docs/grub.texi,
+>     according to the suggestion from Julien Grall
+>
+> v4: http://lists.gnu.org/archive/html/grub-devel/2016-05/
+>     according to the XSM loading mechanism of Xen(upstreamed),
+>     update the introduction of xen_module commands in docs/grub.texi
+>
+> v3: http://lists.gnu.org/archive/html/grub-devel/2016-02/msg00314.html
+>     reorder the patches
+>     update the introduction of xen_module commands in docs/grub.texi
+>
+> v2: http://lists.gnu.org/archive/html/grub-devel/2016-02/msg00282.html
+>     add "--nounzip" option support in xen_module
+>     use "feature_xen_boot" instead of "grub_xen_boot"
+>     update the introduction of xen boot commands in docs/grub.texi
+>
+> v1 :first upstream patchset:
+>     http://lists.gnu.org/archive/html/grub-devel/2016-02/msg00264.html
+> Fu Wei (3):
+>   arm64: add "--nounzip" option support in xen_module command
+>   * util/grub.d/20_linux_xen.in: Add xen_boot command support for
+>     aarch64
+>   arm64: update the introduction of xen boot commands in docs/grub.texi
+>
+>  docs/grub.texi                    | 38 +++++++++++++-------------------------
+>  grub-core/loader/arm64/xen_boot.c | 17 +++++++++++++++++
+>  util/grub.d/20_linux_xen.in       | 13 ++++++++++---
+>  3 files changed, 40 insertions(+), 28 deletions(-)
+>
+> --
+> 2.9.3
+>
 
-        xen_boot: Remove obsolete module type distinctions.
 
-Also bases on the module loading mechanism of Xen code:
-488c2a8 docs/arm64: clarify the documention for loading XSM support
-67831c4 docs/arm64: update the documentation for loading XSM support
-ca32012 xen/arm64: check XSM Magic from the second unknown module.
 
-Signed-off-by: Fu Wei <fu.wei@linaro.org>
-Reviewed-by: Julien Grall <julien.grall@arm.com>
----
- docs/grub.texi | 38 +++++++++++++-------------------------
- 1 file changed, 13 insertions(+), 25 deletions(-)
-
-diff --git a/docs/grub.texi b/docs/grub.texi
-index e935af3..a0c4b9e 100644
---- a/docs/grub.texi
-+++ b/docs/grub.texi
-@@ -3873,11 +3873,9 @@ you forget a command, you can run the command @command{help}
- @comment * vbeinfo::                     List available video modes
- * verify_detached::             Verify detached digital signature
- * videoinfo::                   List available video modes
--@comment * xen_*::              Xen boot commands
--* xen_hypervisor::              Load xen hypervisor binary
--* xen_linux::                   Load dom0 kernel for xen hypervisor
--* xen_initrd::                  Load dom0 initrd for dom0 kernel
--* xen_xsm::                     Load xen security module for xen hypervisor
-+@comment * xen_*::              Xen boot commands for AArch64
-+* xen_hypervisor::              Load xen hypervisor binary (only on AArch64)
-+* xen_module::                  Load xen modules for xen hypervisor (only on AArch64)
- @end menu
- 
- 
-@@ -5153,32 +5151,22 @@ List available video modes. If resolution is given, show only matching modes.
- Load a Xen hypervisor binary from @var{file}. The rest of the line is passed
- verbatim as the @dfn{kernel command-line}. Any other binaries must be
- reloaded after using this command.
-+This command is only available on AArch64 systems.
- @end deffn
- 
--@node xen_linux
--@subsection xen_linux
-+@node xen_module
-+@subsection xen_module
- 
--@deffn Command xen_linux file [arguments]
--Load a dom0 kernel image for xen hypervisor at the booting process of xen.
-+@deffn Command xen_module [--nounzip] file [arguments]
-+Load a module for xen hypervisor at the booting process of xen.
- The rest of the line is passed verbatim as the module command line.
-+Modules should be loaded in the following order:
-+ - dom0 kernel image
-+ - dom0 ramdisk if present
-+ - XSM policy if present
-+This command is only available on AArch64 systems.
- @end deffn
- 
--@node xen_initrd
--@subsection xen_initrd
--
--@deffn Command xen_initrd file
--Load a initrd image for dom0 kernel at the booting process of xen.
--@end deffn
--
--@node xen_xsm
--@subsection xen_xsm
--
--@deffn Command xen_xsm file
--Load a xen security module for xen hypervisor at the booting process of xen.
--See @uref{http://wiki.xen.org/wiki/XSM} for more detail.
--@end deffn
--
--
- @node Networking commands
- @section The list of networking commands
- 
 -- 
-2.9.3
+Best regards,
 
+Fu Wei
+Software Engineer
+Red Hat
 
