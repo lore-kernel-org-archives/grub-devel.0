@@ -1,66 +1,61 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1d7vjE-0006QU-My
-	for mharc-grub-devel@gnu.org; Mon, 08 May 2017 23:22:24 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:55309)
+	id 1d7z4W-00085O-Kw
+	for mharc-grub-devel@gnu.org; Tue, 09 May 2017 02:56:36 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:54353)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <nvinson234@gmail.com>) id 1d7vjC-0006MV-6m
-	for grub-devel@gnu.org; Mon, 08 May 2017 23:22:23 -0400
+	(envelope-from <phcoder@gmail.com>) id 1d7z4T-00084z-OU
+	for grub-devel@gnu.org; Tue, 09 May 2017 02:56:34 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <nvinson234@gmail.com>) id 1d7vjB-00034S-0j
-	for grub-devel@gnu.org; Mon, 08 May 2017 23:22:22 -0400
-Received: from mail-pf0-x243.google.com ([2607:f8b0:400e:c00::243]:32845)
+	(envelope-from <phcoder@gmail.com>) id 1d7z4S-0003kt-PU
+	for grub-devel@gnu.org; Tue, 09 May 2017 02:56:33 -0400
+Received: from mail-yw0-x243.google.com ([2607:f8b0:4002:c05::243]:34319)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <nvinson234@gmail.com>)
-	id 1d7vjA-00034A-Oj
-	for grub-devel@gnu.org; Mon, 08 May 2017 23:22:20 -0400
-Received: by mail-pf0-x243.google.com with SMTP id b23so12085898pfc.0
-	for <grub-devel@gnu.org>; Mon, 08 May 2017 20:22:20 -0700 (PDT)
+	(Exim 4.71) (envelope-from <phcoder@gmail.com>) id 1d7z4S-0003ki-In
+	for grub-devel@gnu.org; Tue, 09 May 2017 02:56:32 -0400
+Received: by mail-yw0-x243.google.com with SMTP id 17so6715014ywk.1
+	for <grub-devel@gnu.org>; Mon, 08 May 2017 23:56:32 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
-	h=subject:from:to:references:message-id:date:user-agent:mime-version
-	:in-reply-to; bh=hdLef/fWwVtmNzEnG49jRXPRPdLq6l69UaUTd6algm4=;
-	b=Pp/4fWRpixgpvCEEvv5nYDSUSi7Q5XMmVhmLRdOfRuJHdsXqQ4Iq/njSMtBg5XGpoR
-	f6tA3y54JRraJxIjSAp5kxyj7mcIEAU8wiRi5zWaZY1HrN9NQVy0SJ2rtTAMpf1WxO7u
-	ZOeAUWSsbRI0GbGxtUyNIDFzAgfwoe6pinIbBZjq/IfzV272zvYrNGBu/jz/AKzLqtyG
-	ktGYGTL5XSLuuUiQThT5jubQY+2JMHP41eqtOpOl8yDgGMGd664/rSLyHCSmu/KFT3Ew
-	DxajTfYViRkHp5FhUm8gNoZ5H7NQklxNivdPdC3bNbACDJK91ktFEvcPafO8zuV4zRzD
-	5ArQ==
+	h=mime-version:references:in-reply-to:from:date:message-id:subject:to
+	:cc; bh=9c9Hn2JcqHej6XMNuhEWMoCbwNOXBSKOKSQgG1362KE=;
+	b=b7vMns4WO9f5RwaKai2ViU0/RgZWWdaRFYnV0RMFl4VnyIwkVqvtPmx4bstPEJ9r3v
+	OveCbhzZvIRwsclbDuyUVIJrLgp/1dRJ8gDSj0Y4uR7iBLMwMQxHiiC615klJfnTGuG4
+	Zk9BFsVI1MnIDwILa2jbMux5VYoKNM0OliAKzeJpuT3VCcPf6lV/ezNr57dBrUpHwg8n
+	nRrF9fVf0NePIeZvGLWWHcvI3GVKUZSdMPUizK5inlZ+14ka3h6pc+WzUYQGIaNT20ge
+	SZdUPCP2X8zfBwVFDUXiRBfkf8k1IKj/dtUgsi2RjYlW251iaHdABcy930fg9LiDPpZ6
+	2ZvA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20161025;
-	h=x-gm-message-state:subject:from:to:references:message-id:date
-	:user-agent:mime-version:in-reply-to;
-	bh=hdLef/fWwVtmNzEnG49jRXPRPdLq6l69UaUTd6algm4=;
-	b=nQiIJ87bnn1+Vqyi7tGRVFSgSsCkE++kQD9ErUPuSAs6aGAsSN2tPlaUS9AMYl9Oc/
-	ltSOlspHN18lDTB7Wgoq/yj2IxdpDGxdbDJKPSH0hG4eOPGCLjrYl1zrEKD8i+zUgne7
-	7MCWdD2zYb5CGxTL4S1RqEJwvr9RVJGzwmM+rJJ2rrupD1/omIJx/LdF62lHKB86Zn8r
-	J8sCh0IJb8mCzqIcWF037DWk8TiJ8Pq6PmO3Dy8uzxVJyrH3r9sunvqqmSENV16P90bN
-	2YFwb93s9uKLKntlqmGpM7fAXWoue2c7e54xq2Fq9nyld4dxvt63iHt9y4kdtYiX+w/e
-	W/lQ==
-X-Gm-Message-State: AN3rC/5UB4/Hpm7tY+xa9tKvVeNvK3gmad5QEHYsdX06BYaoVqvgdifM
-	MERd2j49exISdA==
-X-Received: by 10.98.200.23 with SMTP id z23mr34364949pff.18.1494300139555;
-	Mon, 08 May 2017 20:22:19 -0700 (PDT)
-Received: from ?IPv6:2601:602:9c01:e86a:2ec2:3a19:cd81:76ab?
-	([2601:602:9c01:e86a:2ec2:3a19:cd81:76ab])
-	by smtp.googlemail.com with ESMTPSA id
-	e64sm25963620pfl.49.2017.05.08.20.22.17
-	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Mon, 08 May 2017 20:22:18 -0700 (PDT)
-Subject: Re: [GRUB PARTUUID PATCH V3 0/5] Add PARTUUID detection support
-From: Nick Vinson <nvinson234@gmail.com>
-To: skenton@ou.edu, grub-devel@gnu.org
-References: <20170227002055.5829-1-nvinson234@gmail.com>
-Message-ID: <7a024367-ea2b-2233-3429-5984d6730373@gmail.com>
-Date: Mon, 8 May 2017 20:22:12 -0700
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:52.0) Gecko/20100101
-	Thunderbird/52.1.0
+	h=x-gm-message-state:mime-version:references:in-reply-to:from:date
+	:message-id:subject:to:cc;
+	bh=9c9Hn2JcqHej6XMNuhEWMoCbwNOXBSKOKSQgG1362KE=;
+	b=K341G/pLlsEI9wrspDJ/crq5r2yBgRl6R/YaAtL/ZCu4wXKRsW6VEkCM3ZkpEeXQg8
+	e43iaktv667I2bVgYrH4JXX5atzhGodxanE7r6QJjvbTi0Umm+mv5udvkH0HYpYJt28q
+	p/Q6/CnFlsQcHA6l9JDBR19MrRvfgJjeV3gAvwueu5vSGaiCUcOHKhOBpJ5fExdG/qBc
+	K1H9wvE5aCbUnpTieSQxIwdRUFQiq45xb8gx5NydL6S9au+qF+sjieYjIEEJd/bodvby
+	378iZSiVIzCXDzrfVSa5kIX6KU+C39qFHbudOZZfqZrehOZ9ws55dB73k//97w9/5KG0
+	iFxQ==
+X-Gm-Message-State: AODbwcBaZaC8/4xZzhIUJVSXOaSh3mDGCJQVchauHO1vZdcVc7jHCXY0
+	UYDqy+OYaCY9B1WaeGWBSXF93iUGyg==
+X-Received: by 10.129.160.207 with SMTP id x198mr14183824ywg.253.1494312991765;
+	Mon, 08 May 2017 23:56:31 -0700 (PDT)
 MIME-Version: 1.0
-In-Reply-To: <20170227002055.5829-1-nvinson234@gmail.com>
-Content-Type: multipart/signed; micalg=pgp-sha256;
-	protocol="application/pgp-signature";
-	boundary="aaG62Oxu0CBV6qrpOmepvf5xUiNuXKENl"
+References: <20170502070627.11389-1-fu.wei@linaro.org>
+	<20170502070627.11389-2-fu.wei@linaro.org>
+In-Reply-To: <20170502070627.11389-2-fu.wei@linaro.org>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+Date: Tue, 09 May 2017 06:56:20 +0000
+Message-ID: <CAEaD8JN8cSOKSNqpjWFhgVu5f0c6efi0nqjsW7hyy65GiuH8Hg@mail.gmail.com>
+Subject: Re: [PATCH v7 1/3] arm64: add "--nounzip" option support in
+	xen_module command
+To: fu.wei@linaro.org, dkiper@net-space.pl, grub-devel@gnu.org, 
+	arvidjaar@gmail.com
+Cc: linaro-uefi@lists.linaro.org, Ian.Campbell@citrix.com, 
+	julien.grall@arm.com, xen-devel@lists.xensource.com, jcm@redhat.com, 
+	leif.lindholm@linaro.org, sstabellini@kernel.org
+Content-Type: multipart/alternative; boundary=94eb2c07f6680eb9f7054f11db91
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 2607:f8b0:400e:c00::243
+X-Received-From: 2607:f8b0:4002:c05::243
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -72,174 +67,159 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 09 May 2017 03:22:23 -0000
+X-List-Received-Date: Tue, 09 May 2017 06:56:35 -0000
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---aaG62Oxu0CBV6qrpOmepvf5xUiNuXKENl
-Content-Type: multipart/mixed; boundary="ICgoMNAMM2moSqs6NTDcU5orowNUWE4Qt";
- protected-headers="v1"
-From: Nick Vinson <nvinson234@gmail.com>
-To: skenton@ou.edu, grub-devel@gnu.org
-Message-ID: <7a024367-ea2b-2233-3429-5984d6730373@gmail.com>
-Subject: Re: [GRUB PARTUUID PATCH V3 0/5] Add PARTUUID detection support
-References: <20170227002055.5829-1-nvinson234@gmail.com>
-In-Reply-To: <20170227002055.5829-1-nvinson234@gmail.com>
-
---ICgoMNAMM2moSqs6NTDcU5orowNUWE4Qt
-Content-Type: text/plain; charset=utf-8
-Content-Language: en-GB
+--94eb2c07f6680eb9f7054f11db91
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-I would like to remind grub-devel of this patch set.  Since the last
-time I submitted this, Flex-2.6.4 has been released, so Part 1 of this
-patch set can now be dropped.  Part 5 is optional and can be removed if
-the development team does not approve of its changes.
+Le Tue, May 2, 2017 =C3=A0 9:06 AM, <fu.wei@linaro.org> a =C3=A9crit :
 
-Finally, this is the version that included Steve Kenton's work as
-requested by Andrei Borzenkov.  Steve Kenton's work is Part #4.
+> From: Fu Wei <fu.wei@linaro.org>
+>
+> This patch adds "--nounzip" option support in order to
+> be compatible with the module command of multiboot on other architecture,
+> by this way we can simplify grub-mkconfig support code.
+>
+> This patch also allow us to use zip compressed module(like Linux kernel
+> "vmlinuz*" for Dom0).
+>
+> Signed-off-by: Fu Wei <fu.wei@linaro.org>
+> ---
+>  grub-core/loader/arm64/xen_boot.c | 17 +++++++++++++++++
+>  1 file changed, 17 insertions(+)
+>
+> diff --git a/grub-core/loader/arm64/xen_boot.c
+> b/grub-core/loader/arm64/xen_boot.c
+> index a914eb8..0878364 100644
+> --- a/grub-core/loader/arm64/xen_boot.c
+> +++ b/grub-core/loader/arm64/xen_boot.c
+> @@ -20,6 +20,7 @@
+>  #include <grub/charset.h>
+>  #include <grub/command.h>
+>  #include <grub/err.h>
+> +#include <grub/env.h>
+>
+This looks like spurious hunk.
 
-If necessary, I can resubmit the patch set with parts 1 and 4 (and 5)
-removed.
+>  #include <grub/file.h>
+>  #include <grub/fdt.h>
+>  #include <grub/list.h>
+> @@ -379,6 +380,20 @@ grub_cmd_xen_module (grub_command_t cmd
+> __attribute__((unused)),
+>
+>    struct xen_boot_binary *module =3D NULL;
+>    grub_file_t file =3D 0;
+> +  int nounzip =3D 0;
+> +
+> +  if (!argc)
+> +    {
+> +      grub_error (GRUB_ERR_BAD_ARGUMENT, N_("filename expected"));
+> +      goto fail;
+> +    }
+> +
+> +  if (grub_strcmp (argv[0], "--nounzip") =3D=3D 0)
+> +    {
+> +      argv++;
+> +      argc--;
+> +      nounzip =3D 1;
+> +    }
+>
+>    if (!argc)
+>      {
+> @@ -403,6 +418,8 @@ grub_cmd_xen_module (grub_command_t cmd
+> __attribute__((unused)),
+>
+>    grub_dprintf ("xen_loader", "Init module and node info\n");
+>
+> +  if (nounzip)
+> +    grub_file_filter_disable_compression ();
+>    file =3D grub_file_open (argv[0]);
+>    if (!file)
+>      goto fail;
+> --
+> 2.9.3
+>
+>
 
-Please let me know how you would like me to proceed.
+--94eb2c07f6680eb9f7054f11db91
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-Thanks,
-Nicholas Vinson
+<div dir=3D"ltr"><br><br><div class=3D"gmail_quote"><div dir=3D"ltr">Le=C2=
+=A0Tue, May 2, 2017 =C3=A0=C2=A09:06 AM, &lt;<a href=3D"mailto:fu.wei@linar=
+o.org">fu.wei@linaro.org</a>&gt; a =C3=A9crit=C2=A0:<br></div><blockquote c=
+lass=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;=
+padding-left:1ex">From: Fu Wei &lt;<a href=3D"mailto:fu.wei@linaro.org" tar=
+get=3D"_blank">fu.wei@linaro.org</a>&gt;<br>
+<br>
+This patch adds &quot;--nounzip&quot; option support in order to<br>
+be compatible with the module command of multiboot on other architecture,<b=
+r>
+by this way we can simplify grub-mkconfig support code.<br>
+<br>
+This patch also allow us to use zip compressed module(like Linux kernel<br>
+&quot;vmlinuz*&quot; for Dom0).<br>
+<br>
+Signed-off-by: Fu Wei &lt;<a href=3D"mailto:fu.wei@linaro.org" target=3D"_b=
+lank">fu.wei@linaro.org</a>&gt;<br>
+---<br>
+=C2=A0grub-core/loader/arm64/xen_boot.c | 17 +++++++++++++++++<br>
+=C2=A01 file changed, 17 insertions(+)<br>
+<br>
+diff --git a/grub-core/loader/arm64/xen_boot.c b/grub-core/loader/arm64/xen=
+_boot.c<br>
+index a914eb8..0878364 100644<br>
+--- a/grub-core/loader/arm64/xen_boot.c<br>
++++ b/grub-core/loader/arm64/xen_boot.c<br>
+@@ -20,6 +20,7 @@<br>
+=C2=A0#include &lt;grub/charset.h&gt;<br>
+=C2=A0#include &lt;grub/command.h&gt;<br>
+=C2=A0#include &lt;grub/err.h&gt;<br>
++#include &lt;grub/env.h&gt;<br></blockquote><div>This looks like spurious =
+hunk.=C2=A0</div><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8=
+ex;border-left:1px #ccc solid;padding-left:1ex">
+=C2=A0#include &lt;grub/file.h&gt;<br>
+=C2=A0#include &lt;grub/fdt.h&gt;<br>
+=C2=A0#include &lt;grub/list.h&gt;<br>
+@@ -379,6 +380,20 @@ grub_cmd_xen_module (grub_command_t cmd __attribute__(=
+(unused)),<br>
+<br>
+=C2=A0 =C2=A0struct xen_boot_binary *module =3D NULL;<br>
+=C2=A0 =C2=A0grub_file_t file =3D 0;<br>
++=C2=A0 int nounzip =3D 0;<br>
++<br>
++=C2=A0 if (!argc)<br>
++=C2=A0 =C2=A0 {<br>
++=C2=A0 =C2=A0 =C2=A0 grub_error (GRUB_ERR_BAD_ARGUMENT, N_(&quot;filename =
+expected&quot;));<br>
++=C2=A0 =C2=A0 =C2=A0 goto fail;<br>
++=C2=A0 =C2=A0 }<br>
++<br>
++=C2=A0 if (grub_strcmp (argv[0], &quot;--nounzip&quot;) =3D=3D 0)<br>
++=C2=A0 =C2=A0 {<br>
++=C2=A0 =C2=A0 =C2=A0 argv++;<br>
++=C2=A0 =C2=A0 =C2=A0 argc--;<br>
++=C2=A0 =C2=A0 =C2=A0 nounzip =3D 1;<br>
++=C2=A0 =C2=A0 }<br>
+<br>
+=C2=A0 =C2=A0if (!argc)<br>
+=C2=A0 =C2=A0 =C2=A0{<br>
+@@ -403,6 +418,8 @@ grub_cmd_xen_module (grub_command_t cmd __attribute__((=
+unused)),<br>
+<br>
+=C2=A0 =C2=A0grub_dprintf (&quot;xen_loader&quot;, &quot;Init module and no=
+de info\n&quot;);<br>
+<br>
++=C2=A0 if (nounzip)<br>
++=C2=A0 =C2=A0 grub_file_filter_disable_compression ();<br>
+=C2=A0 =C2=A0file =3D grub_file_open (argv[0]);<br>
+=C2=A0 =C2=A0if (!file)<br>
+=C2=A0 =C2=A0 =C2=A0goto fail;<br>
+--<br>
+2.9.3<br>
+<br>
+</blockquote></div></div>
 
-On 02/26/2017 04:20 PM, Nicholas Vinson wrote:
-> Changes from Patch v2:
->     - Added flex-2.6.3 compatibility patch
->=20
->     - Fixed a GPT partition read error
->=20
->     - Added Steve Kenton's patch
->=20
->     - Changed struct grub_part_gpt_type name to struct
->       grub_part_gpt_part_guid
->=20
->     - Changed grub_part_gpt_type_t typedef name to grub_part_gpt_guid_t=
-
->=20
->     - Added sprint_gpt_guid to Steve Kenton's patch
->=20
->     - Updated v1 and Steve Kenton's patch to use similar methods when
->       reading partition GUIDs.
->=20
-> Changes from Patch v1:
->     - Added GRUB_ENABLE_LINUX_PARTUUID variable description to grub.tex=
-i
->=20
->     - Removed added gpt_part_guid copy logic from
->       grub_gpt_partition_map_iterate()
->=20
->     - Removed added NT disk signature copy logic from
->       grub_partition_msdos_iterate()
->=20
->     - Removed modifications to partition number increment logic
->=20
->     - Removed added guid union definition.
->=20
->     - Added GRUB_ENABLE_LINUX_PARTUUID to grub-mkconfig.in export list
->=20
->     - Moved PRINT_GPT_PARTTYPE printing logic to print_gpt_guid()
->       function in grub-probe.c
->=20
->     - Updated PRINT_GPT_PARTTYPE case to call print_gpt_guid() function=
-
->       in grub-probe.c.
->=20
->     - Created probe_partuuid() function in grub-probe.c
->=20
->     - Updated print =3D=3D PRINT_PARTUUID check logic in probe() to cal=
-l
->       probe_partuuid().
->=20
->     - Updated UUID logic in 10_linux.in to enable root=3DPARTUUID featu=
-re
->       only if GRUB_DISABLE_LINUX_UUID is not set to true,
->       and GRUB_DEVICE_PARTUUID is not empty, GRUB_ENABLE_LINUX_PARTUUID=
-
->       is set to true.
->=20
-> Hello,
->=20
-> This is a request to add PARTUUID detection support grub-probe for MBR
-> and GPT partition schemes.  The Linux kernel supports mounting the root=
-
-> filesystem by Linux device name or by the Partition [GU]UID.  GRUB's
-> mkconfig, however, currently only supports specifying the rootfs in the=
-
-> kernel command-line by Linux device name unless an initramfs is also
-> present.  When an initramfs is present GRUB's mkconfig will set the
-> kernel's root parameter value to either the Linux device name or to the=
-
-> filesystem [GU]UID.
->=20
-> Therefore, the only way to protect a Linux system from failing to boot
-> when its Linux storage device names change is to either manually edit
-> grub.cfg or /etc/default/grub and append root=3DPARTUUID=3Dxxx to the
-> command-line or create an initramfs that understands how to mount
-> devices by filesystem [G]UID and let grub-mkconfig pass the filesystem
-> [GU]UID to the initramfs.
->=20
-> The goal of this patch set is to enable root=3DPARTUUID=3Dxxx support i=
-n
-> grub-mkconfig, so that users don't have to manually edit
-> /etc/default/grub or grub.cfg, or create an initramfs for the sole
-> purpose of having a robust bootloader configuration for Linux.
->=20
-> Thanks,
-> Nicholas Vinson
->=20
-> Nicholas Vinson (4):
->   Fix flex-2.6.3 incompatbility issue
->   Add PARTUUID detection support to grub-probe
->   Update grub script template files
->   Harmonize patches
->=20
-> Steve Kenton (1):
->   Support both EFI and NT Disk Signature for passing to kernel as
->     root=3DPARTUUID=3D$val
->=20
->  docs/grub.texi               | 13 +++++++
->  grub-core/commands/probe.c   | 78 ++++++++++++++++++++++++++++++++++++=
-++++++
->  grub-core/disk/ldm.c         |  2 +-
->  grub-core/partmap/gpt.c      |  4 +--
->  grub-core/script/yylex.l     | 22 +++++++++---
->  include/grub/gpt_partition.h |  8 ++---
->  util/grub-install.c          |  2 +-
->  util/grub-mkconfig.in        |  3 ++
->  util/grub-probe.c            | 81 ++++++++++++++++++++++++++++++++++++=
---------
->  util/grub.d/10_linux.in      | 13 +++++--
->  10 files changed, 197 insertions(+), 29 deletions(-)
->=20
-
-
---ICgoMNAMM2moSqs6NTDcU5orowNUWE4Qt--
-
---aaG62Oxu0CBV6qrpOmepvf5xUiNuXKENl
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAEBCAAdFiEEczDTDnZxlTLnbyK/I0TYj6JBO78FAlkRNeQACgkQI0TYj6JB
-O78fbQ//RCHgWoOMYysOPN+ctWoZUwqJMq7+cF2aTo3sqBubmpB/X1UmjQqa39h1
-yjjbJb//10It5Is4KIo/3dtxfwdFwfK5pswXuxl26N79yaqtAhyC0j2scDlYPwOc
-BtFz56TXtkoivUFQDHO4ISCIaQtMUfdJ2uJz3aEtpeXU4fZBBtnzxovnA1uk3LFu
-14UXRPbdH2yb86unGZwAJjW6Ns8mFLe2O+3HfF1o+ItW9veiuaBpwccmgzo2GtyI
-zJEPNxVftnB/mX9z8eF4YYVCvsclRzbukYNMBJ/aMCV50svxEB9YaGxXjoCcUTEh
-elyQYpyeraZYsFlaSG/BUfmO+E1hM05RbTwa0MoEXMMBb4/TgpdxDsQ1pOWu604N
-1e6A0dcY0NTSaYuXGcTwd+9jt5PltZlrviEZSX3ntYlkMOZo3Mh8EkAHAntLXQ7y
-d3oSECeismFEJwksqPWd5WrYVWn4gAkeAPr0UX0h52XM+malpqpkWYl7aaBm9eZr
-DgtvtC80otN+Qt7nWKijtZFT+gaaDwKTALIIMHDoVDXQOUFWb4rvzV2iG1yRAMwT
-a2WCAvbN1XYkZOJWNlNRmKQ4Itx7c++x9kMu+LPcoDpVpXfcahA+RhZz053DIVha
-fKnRcz3jggo2csPGbO/UoFzDz9OV2hG8G94ZL9Rf+1QAcJc2y74=
-=wd9J
------END PGP SIGNATURE-----
-
---aaG62Oxu0CBV6qrpOmepvf5xUiNuXKENl--
+--94eb2c07f6680eb9f7054f11db91--
 
