@@ -1,59 +1,59 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1d8GW5-0004sa-PW
-	for mharc-grub-devel@gnu.org; Tue, 09 May 2017 21:34:13 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:44526)
+	id 1d8JiM-0008Si-BG
+	for mharc-grub-devel@gnu.org; Wed, 10 May 2017 00:59:06 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:52927)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <fedora.dm0@gmail.com>) id 1d8GW4-0004sK-25
-	for grub-devel@gnu.org; Tue, 09 May 2017 21:34:12 -0400
+	(envelope-from <Dennis.Wassenberg@secunet.com>) id 1d8JiJ-0008SY-KD
+	for grub-devel@gnu.org; Wed, 10 May 2017 00:59:04 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <fedora.dm0@gmail.com>) id 1d8GW3-0008Kc-Eg
-	for grub-devel@gnu.org; Tue, 09 May 2017 21:34:12 -0400
-Received: from mail-oi0-x22e.google.com ([2607:f8b0:4003:c06::22e]:32777)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <fedora.dm0@gmail.com>)
-	id 1d8GW3-0008Gg-9w
-	for grub-devel@gnu.org; Tue, 09 May 2017 21:34:11 -0400
-Received: by mail-oi0-x22e.google.com with SMTP id w10so20406908oif.0
-	for <grub-devel@gnu.org>; Tue, 09 May 2017 18:34:10 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
-	h=mime-version:in-reply-to:references:from:date:message-id:subject:to
-	:cc; bh=g9hIk9LMdwwScse7TbGxA1FwwkifKPAzjeM1IWReDrI=;
-	b=mEdF4OAjF7biBwKq8wPjtxIPlztsIcoI7H7cSH/LujimuBVhNBvyMzvOPFLrJ9UNrp
-	fg+96+yYPJjR9RO1p1od2qcDCzZJiXLnJEB1nKA79WEJabZfeU9nh4RrVFF1Uiv0mfiF
-	9J0f0j2IP8lD+irn6d9S0lB3wDal6rcJaVo4UtcUirMOOiLmewYcmbXK3njWU5gjBrFb
-	zM0DQHtjz1ER+ZuCFODM8GEe4/PYjVve7AG6RZXk7M9MqReibsXYcJu1iXatz9zNgFk4
-	HOOqv8LpD/1ZKnxzKouy7WkjScqdhevcqKKnCJdDVNpcQpWz8Ax8s0We6ea+iNUE/gZM
-	i/OQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20161025;
-	h=x-gm-message-state:mime-version:in-reply-to:references:from:date
-	:message-id:subject:to:cc;
-	bh=g9hIk9LMdwwScse7TbGxA1FwwkifKPAzjeM1IWReDrI=;
-	b=MI0ub1CjdqI0UmrXEjh+nSWJAfbqwH13UK+WmflGvCmfRj5Qsrk/avmumH6rNLdqXh
-	MEAmmNtP/WFuHsU+FuSAtoL42cMAk6sY3glwhnLmGs7ZlqES0/4FpOrOxEYEJV7DiGKV
-	ayBZ0I3ALLZXj/ZBLQJbi2mGam4tGQZ+6kzSzbAYbysyd0j4t13Lnur6w8lFYPzEgY/P
-	ziIQwXIcvEIwvgSPCZGHUTpth3RgXwEvtaQAK0ImaNpF3F9pzkSj2wsWtDy3BZ+9i9P6
-	chgTOZgMthjXkX9qKae1aOhVsY4WpkfE3s0Y3UG4psqgWo4kM00XV+OcMIbAuD713iQs
-	NDiQ==
-X-Gm-Message-State: AODbwcCgMdb6zTbczs0Df1R9ljdk5Ja6mOQ8/OEYWLBcFxEUf3x/Cmqb
-	xW/OY8kessVCwc3wIxVMP227a+QgZg==
-X-Received: by 10.202.237.82 with SMTP id l79mr1195650oih.121.1494380050310;
-	Tue, 09 May 2017 18:34:10 -0700 (PDT)
-MIME-Version: 1.0
-Received: by 10.157.9.102 with HTTP; Tue, 9 May 2017 18:34:09 -0700 (PDT)
-In-Reply-To: <87wppcuv09.fsf@gmail.com>
-References: <87wppcuv09.fsf@gmail.com>
-From: David Michael <fedora.dm0@gmail.com>
-Date: Tue, 9 May 2017 18:34:09 -0700
-Message-ID: <CAEvUa7kOgPG6wCNNXCzF+XJX=XiXD0FxPH=xRYjF5MG=JnWdhw@mail.gmail.com>
+	(envelope-from <Dennis.Wassenberg@secunet.com>) id 1d8JiG-0003oF-JT
+	for grub-devel@gnu.org; Wed, 10 May 2017 00:59:03 -0400
+Received: from a.mx.secunet.com ([62.96.220.36]:50138)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <Dennis.Wassenberg@secunet.com>)
+	id 1d8JiG-0003nk-CF
+	for grub-devel@gnu.org; Wed, 10 May 2017 00:59:00 -0400
+Received: from localhost (localhost [127.0.0.1])
+	by a.mx.secunet.com (Postfix) with ESMTP id 275962006C;
+	Wed, 10 May 2017 06:58:57 +0200 (CEST)
+X-Virus-Scanned: by secunet
+Received: from a.mx.secunet.com ([127.0.0.1])
+	by localhost (a.mx.secunet.com [127.0.0.1]) (amavisd-new, port 10024)
+	with ESMTP id agjEOkUXzXT0; Wed, 10 May 2017 06:58:55 +0200 (CEST)
+Received: from mail-essen-01.secunet.de (mail-essen-01.secunet.de
+	[10.53.40.204])
+	(using TLSv1 with cipher ECDHE-RSA-AES256-SHA (256/256 bits))
+	(No client certificate requested)
+	by a.mx.secunet.com (Postfix) with ESMTPS id 242672005E;
+	Wed, 10 May 2017 06:58:55 +0200 (CEST)
+Received: from [10.182.7.39] (10.182.7.39) by mail-essen-01.secunet.de
+	(10.53.40.204) with Microsoft SMTP Server (TLS) id 14.3.319.2;
+	Wed, 10 May 2017 06:58:54 +0200
 Subject: Re: [PATCH v6 2/2] Add a module for retrieving SMBIOS information
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Cc: =?UTF-8?Q?Vladimir_=27=CF=86=2Dcoder=2Fphcoder=27_Serbinenko?=
-	<phcoder@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 2607:f8b0:4003:c06::22e
+References: <87wppcuv09.fsf@gmail.com>
+	<CAEvUa7kOgPG6wCNNXCzF+XJX=XiXD0FxPH=xRYjF5MG=JnWdhw@mail.gmail.com>
+CC: =?UTF-8?Q?Vladimir_'=cf=86-coder/phcoder'_Serbinenko?= <phcoder@gmail.com>
+From: Dennis Wassenberg <dennis.wassenberg@secunet.com>
+Organization: secunet Security Networks
+Message-ID: <e4e9bc2b-c4cd-9b90-6d9a-5138448074d2@secunet.com>
+Date: Wed, 10 May 2017 06:53:58 +0200
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:45.0) Gecko/20100101
+	Thunderbird/45.8.0
+MIME-Version: 1.0
+In-Reply-To: <CAEvUa7kOgPG6wCNNXCzF+XJX=XiXD0FxPH=xRYjF5MG=JnWdhw@mail.gmail.com>
+Content-Type: text/plain; charset="windows-1252"
+X-Originating-IP: [10.182.7.39]
+X-G-Data-MailSecurity-for-Exchange-State: 0
+X-G-Data-MailSecurity-for-Exchange-Error: 0
+X-G-Data-MailSecurity-for-Exchange-Sender: 23
+X-G-Data-MailSecurity-for-Exchange-Server: d65e63f7-5c15-413f-8f63-c0d707471c93
+X-EXCLAIMER-MD-CONFIG: 2c86f778-e09b-4440-8b15-867914633a10
+X-G-Data-MailSecurity-for-Exchange-Guid: 8DA08F55-146A-42D1-8ACD-E9D37D8764DC
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+	[fuzzy]
+X-Received-From: 62.96.220.36
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -65,17 +65,36 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 10 May 2017 01:34:12 -0000
+X-List-Received-Date: Wed, 10 May 2017 04:59:04 -0000
 
 Hi,
 
-Bumping this thread, since it looks like new features are being
-applied again, and the patch still seems to apply cleanly.  Is there
-still interest in this module?  I didn't see any changes requested
-with v6, but let me know if you'd like me to resend it (or the small
-patch 1/2 for defining the UUID).
+from my side there is a big interest in this module.
 
-Thanks.
+I use it to detect specific hardware platforms. Dependant on the
+hardware platforms there are several decisions in how to boot the
+kernel. Thats why I would be pleased if these two patches will be
+integrated into upstream grub2.
 
-David
+Best regards,
+
+Dennis
+On 10.05.2017 03:34, David Michael wrote:
+> Hi,
+>=20
+> Bumping this thread, since it looks like new features are being
+> applied again, and the patch still seems to apply cleanly.  Is there
+> still interest in this module?  I didn't see any changes requested
+> with v6, but let me know if you'd like me to resend it (or the small
+> patch 1/2 for defining the UUID).
+>=20
+> Thanks.
+>=20
+> David
+>=20
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+>=20
 
