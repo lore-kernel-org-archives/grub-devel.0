@@ -1,60 +1,57 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1d8a61-0004fi-Tn
-	for mharc-grub-devel@gnu.org; Wed, 10 May 2017 18:28:37 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:49876)
+	id 1d8aJU-0007js-7V
+	for mharc-grub-devel@gnu.org; Wed, 10 May 2017 18:42:32 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:55500)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jonmccune@google.com>) id 1d8a5z-0004fP-Kg
-	for grub-devel@gnu.org; Wed, 10 May 2017 18:28:36 -0400
+	(envelope-from <phcoder@gmail.com>) id 1d8aJR-0007jl-65
+	for grub-devel@gnu.org; Wed, 10 May 2017 18:42:30 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jonmccune@google.com>) id 1d8a5y-0003Uo-Gh
-	for grub-devel@gnu.org; Wed, 10 May 2017 18:28:35 -0400
-Received: from mail-yw0-x22e.google.com ([2607:f8b0:4002:c05::22e]:33768)
+	(envelope-from <phcoder@gmail.com>) id 1d8aJP-00046H-P2
+	for grub-devel@gnu.org; Wed, 10 May 2017 18:42:29 -0400
+Received: from mail-yb0-x234.google.com ([2607:f8b0:4002:c09::234]:36314)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <jonmccune@google.com>)
-	id 1d8a5y-0003Ub-8x
-	for grub-devel@gnu.org; Wed, 10 May 2017 18:28:34 -0400
-Received: by mail-yw0-x22e.google.com with SMTP id 203so4892877ywe.0
-	for <grub-devel@gnu.org>; Wed, 10 May 2017 15:28:33 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=20161025;
-	h=mime-version:in-reply-to:references:from:date:message-id:subject:to; 
-	bh=WZWQrYKPYxDxbFtOblrZci4sK6tb6X8VI7R8f3vC3yg=;
-	b=KD8rXkFQXPvhuXtHSMN12VfKhFS8UrQv2S7TCo4crxVYvZUaag2aU85A+vOf9vGTJv
-	ri6RbugY24icV7IK9JBe6Ch6XL2SzhrApcfvNSJUxpPzEuh/uH5rSOdccIV9CCCXLZSj
-	9n3+8Lnbjhxz4K35hLcCA3j+ABqP9Ago25PoC2Fj6YPjh1dzStxpLNdAJ77GnhKjpiNI
-	DLJ4io6xmMx//BUL3DRBU0OnAn5uI6RZAwrMlfxztqsmOnvbcLcgD2RbEbOElTl3DkIg
-	rknadMj8gnoaLN7WbtwbYRvjWr6Osmop9Ylm5BSI8AkGHokWUyVZSmY9pzd8XDXrg83L
-	Ty7w==
+	(Exim 4.71) (envelope-from <phcoder@gmail.com>) id 1d8aJP-000464-Ja
+	for grub-devel@gnu.org; Wed, 10 May 2017 18:42:27 -0400
+Received: by mail-yb0-x234.google.com with SMTP id s22so2480175ybe.3
+	for <grub-devel@gnu.org>; Wed, 10 May 2017 15:42:27 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
+	h=mime-version:references:in-reply-to:from:date:message-id:subject:to
+	:cc; bh=0jAUiayuuQnvYa+2TWCbWZZkwt9KpfVYnUdX8CtQLSw=;
+	b=pJCRPzBYAt8Eyknm8Ne09M1pXQQD7PQwCk6a+QMMXeLGA0HZRVxLafCXszFoI8+TRn
+	Le9aobupqJ9Qn/pUJ9BLYkOxcFYcbkEqUNx61p/H1+/Jc5UTtgEUgNIj0qsw1Ntammvt
+	jJESClVW3HrBygFDT3OOYlxjlug8fMYnPAF3qSLDUuUDbRz83kLXsxiFz0OYtqvWBQnH
+	j5CmpsDJKZxtBydoh71X/PNsv5z1vDW8gDQmBE2EbqfJHhvRwaZL6xzT/kbvkUXN3O4j
+	HYVybhrQJd6YVP/YBGmVIy4L+eiwLH9T+cOp25d3WPOytsCDEcQequGLTflfh23NJU/R
+	JhWg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20161025;
-	h=x-gm-message-state:mime-version:in-reply-to:references:from:date
-	:message-id:subject:to;
-	bh=WZWQrYKPYxDxbFtOblrZci4sK6tb6X8VI7R8f3vC3yg=;
-	b=LBR9CoBqNTLOgperejmza5gTpTzlt4t3nV3OO7hSECDOtORM4L+0S3fCOPxa9Ayanq
-	k35mZXrjPuSCZPeA5VdeWGd/GjKtJ3sKbh1CcuJIMyvFdMQnsrtmGBEyBaq4sXpMTZhi
-	O+6PXOe1AU6WJ0rFTZEI5pJ68QOzc0gx7MnkcRxLhBIjxJ09Xkm8erqUwY/vCdPuysT8
-	BbOrK3h2xsbA+Ogo/gvsvPnBAlMggCkQ4ozKfHcDqkc/QxQXX72uvgV2WhPFQ1J0OPUw
-	IQvGD01DRBwypnrjcrlcdEoku4pHHA5NrCd+F5XbfcDrhoW3ushvukaoZ9cR0vt+9kEk
-	Gshg==
-X-Gm-Message-State: AODbwcAlXeV7AjGmqrUTqaKfekunH7nq2/VzbT5YIiXq/Zyl886EwNmr
-	2Wr1Sozdtp0FByqOXyqaGFcRU0jk25VeRF6Ckg==
-X-Received: by 10.129.160.197 with SMTP id x188mr7221210ywg.98.1494455312892; 
-	Wed, 10 May 2017 15:28:32 -0700 (PDT)
+	h=x-gm-message-state:mime-version:references:in-reply-to:from:date
+	:message-id:subject:to:cc;
+	bh=0jAUiayuuQnvYa+2TWCbWZZkwt9KpfVYnUdX8CtQLSw=;
+	b=Aqp7oESyRftkN8O0LmhvxCdBEoOt7RWsSafe8PPWMRDAXhLdHfrziyLRANJvz2gteC
+	ayiDz5GOo1PUScWOhQJdo5cy+7X+qHFORP7kdxAc/shRi8gVCTIk0MUv7t9SEJzlV4+M
+	VnrQOc8iql8BMmla1nNxGVbnCOikSa/RM8ZIgBpEQyLtiFBpHHVciTxFPZ7OwA1RBqQA
+	YgpiXpTxIPrDRedt3RS3ifFrVYXElk9wVFoMW6nSZxjVd0meoZJ4GPyt9byVp8YI+myr
+	2FkXJk7+WHWVpY1u4ChOrC7V9n1ap6SMl3sIrF6ope7CBlnQhZM6b38XcYovYFwSjktV
+	GOQw==
+X-Gm-Message-State: AODbwcBjrITHP2tJQb6RxKfTw9QduzgFQWpoRVlnGYcnNG9CHD7Tjl/S
+	j/5gJjyEQcuYBDzsDPGrzitqcRDBxg==
+X-Received: by 10.37.196.69 with SMTP id u66mr7152493ybf.11.1494456146915;
+	Wed, 10 May 2017 15:42:26 -0700 (PDT)
 MIME-Version: 1.0
-Received: by 10.37.202.194 with HTTP; Wed, 10 May 2017 15:28:32 -0700 (PDT)
-In-Reply-To: <CAEaD8JNTGfss9XryvFA81oPEPT8pSUk98stKnywnPsJoE2NTHg@mail.gmail.com>
-References: <trinity-7abc752f-131c-4917-a665-834ba7258f49-1481058219089@3capp-mailcom-bs08>
-	<cfc4a409-00e1-c756-9b71-ac6a1265b94b@gmail.com>
-	<CAEaD8JNTGfss9XryvFA81oPEPT8pSUk98stKnywnPsJoE2NTHg@mail.gmail.com>
-From: Jon McCune <jonmccune@google.com>
-Date: Wed, 10 May 2017 15:28:32 -0700
-Message-ID: <CADtfRCXp56Ds_Y=Oab-J1Ovb0x0dtpQWiiyRt1gn6+mLedjJEA@mail.gmail.com>
-Subject: Re: edif / create files from a grub module
+References: <cover.1467232724.git.eric.snowberg@oracle.com>
+	<96643090207a64ea6be92fe09f17db96e2a8fff9.1467232724.git.eric.snowberg@oracle.com>
+In-Reply-To: <96643090207a64ea6be92fe09f17db96e2a8fff9.1467232724.git.eric.snowberg@oracle.com>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+Date: Wed, 10 May 2017 22:42:16 +0000
+Message-ID: <CAEaD8JPYuiPA4DJzpd=Ab2T=ZsApX6oXQ+bEPhqzg+TnWBV7PA@mail.gmail.com>
+Subject: Re: [PATCH 02/15] sparc64: Add blocklist GPT support for SPARC
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/signed; protocol="application/pkcs7-signature";
-	micalg=sha-256; boundary="94eb2c085912158c86054f32fe3c"
+Cc: Eric Snowberg <eric.snowberg@oracle.com>
+Content-Type: multipart/alternative; boundary=94eb2c054ae4c4f788054f332f8b
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 2607:f8b0:4002:c05::22e
+X-Received-From: 2607:f8b0:4002:c09::234
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -66,235 +63,221 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 10 May 2017 22:28:37 -0000
+X-List-Received-Date: Wed, 10 May 2017 22:42:31 -0000
 
---94eb2c085912158c86054f32fe3c
-Content-Type: multipart/alternative; boundary=94eb2c0859120f383e054f32fe97
-
---94eb2c0859120f383e054f32fe97
+--94eb2c054ae4c4f788054f332f8b
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
 
-Jean-Francois,
+On Wed, Jun 29, 2016, 23:47 Eric Snowberg <eric.snowberg@oracle.com> wrote:
 
-It's possible to write one's grub.cfg to save GRUB environment variables in
-pre-existing GRUB environment variable files on an ext4 filesystem. What
-types of sanity-checking are you looking to do? It may be possible to
-achieve what you want with just these mechanisms.
+> Add block-list GPT support for SPARC.  The OBP "load" and "boot" methods
+> are partition aware and neither command can see the partition table. Also
+> neither command can address the entire physical disk. When the install
+> happens,
+> grub generates the block-list entries based on the beginning of the
+> physical
+> disk, not the beginning of the parition. This patch fixes the block-list
+> entries so they match what OBP expects during boot for a GPT disk.
+>
+> T5 and above now supports GPT as well as VTOC.
+>
+> This patch has been tested on T5-2 and newer SPARC systems.
+>
+> Signed-off-by: Eric Snowberg <eric.snowberg@oracle.com>
+> ---
+>  grub-core/osdep/linux/blocklist.c |    5 +++++
+>  util/setup.c                      |   12 +++++++++---
+>  2 files changed, 14 insertions(+), 3 deletions(-)
+>
+> diff --git a/grub-core/osdep/linux/blocklist.c
+> b/grub-core/osdep/linux/blocklist.c
+> index c77d608..caf8d4e 100644
+> --- a/grub-core/osdep/linux/blocklist.c
+> +++ b/grub-core/osdep/linux/blocklist.c
+> @@ -58,6 +58,11 @@ grub_install_get_blocklist (grub_device_t root_dev,
+>    struct fiemap fie1;
+>    int fd;
+>
+> +#ifdef __sparc__
+> +  if (grub_strstr (container->partmap->name, "gpt"))
+> +    container_start = 0;
+> +#endif
+> +
+>
+This makes ifdef conditional on platform of the tool, not of the binaries
+and they can be different. Also there are several implementations of
+blocklist retrieving for different platform. This condition needs to be
+detected and adjusted for in the caller (setup)
 
--Jon
-
-
-On Wed, May 10, 2017 at 3:13 PM, Vladimir 'phcoder' Serbinenko <
-phcoder@gmail.com> wrote:
-
+>    /* Write the first two sectors of the core image onto the disk.  */
+>    grub_util_info ("opening the core image `%s'", core_path);
+>    fd = open (core_path, O_RDONLY);
+> diff --git a/util/setup.c b/util/setup.c
+> index 8aa5a39..5908498 100644
+> --- a/util/setup.c
+> +++ b/util/setup.c
+> @@ -721,15 +721,21 @@ unable_to_embed:
+>    {
+>      char *buf, *ptr = core_img;
+>      size_t len = core_size;
+> -    grub_uint64_t blk;
+> +    grub_uint64_t blk, offset = 0;
+>      grub_partition_t container = core_dev->disk->partition;
+>      grub_err_t err;
 >
+>      core_dev->disk->partition = 0;
+> +#ifdef GRUB_SETUP_SPARC64
+> +    {
+> +      if (grub_strstr (container->partmap->name, "gpt"))
+> +        offset = grub_partition_get_start (container);
+> +    }
+> +#endif
 >
-> On Sat, Dec 10, 2016, 18:29 Andrei Borzenkov <arvidjaar@gmail.com> wrote:
+>      buf = xmalloc (core_size);
+>      blk = bl.first_sector;
+> -    err = grub_disk_read (core_dev->disk, blk, 0, GRUB_DISK_SECTOR_SIZE,
+> buf);
+> +    err = grub_disk_read (core_dev->disk, blk + offset, 0,
+> GRUB_DISK_SECTOR_SIZE, buf);
+>      if (err)
+>        grub_util_error (_("cannot read `%s': %s"), core_dev->disk->name,
+>                        grub_errmsg);
+> @@ -748,7 +754,7 @@ unable_to_embed:
+>         if (cur > len)
+>           cur = len;
 >
->> 07.12.2016 00:03, Jean-Francois Le Breton =D0=BF=D0=B8=D1=88=D0=B5=D1=82=
-:
->> > Hello,
->> >      I would like to add some checks and modifications to the Linux
->> command line
->> > before booting the OS.
->> >      So I am considering writing a grub module which will modify some
->> grub.cfg
->> > parameters according to data retreived somewhere on dedicated hardware=
-.
->> >       I just realized that it was not possible to write files (on EFI
->> partition
->> > or EXT4 partition).
->> >       Is there an available patch to allow file modifications ?
->> >       I am using grubx64.efi + my module.
->>
->> There is no write support in GRUB nor am I aware of any plans to add
->> one.
+> -       err = grub_disk_read (core_dev->disk, blk, 0, cur, buf);
+> +       err = grub_disk_read (core_dev->disk, blk + offset, 0, cur, buf);
+>         if (err)
+>           grub_util_error (_("cannot read `%s': %s"), core_dev->disk->name,
+>                            grub_errmsg);
+> --
+> 1.7.1
 >
-> This is not just lack of plans. Writing to FS structures is inherently
-> dangerous abd may result in FS corruption. So for safety reasons we rejec=
-t
-> writes to FS except in very controlled ways.
->
->> The only limited possibility is overwriting of existing file using
->> blocklists as long as it resides on plain device (no RAID/volume
->> manager/crypto/etc).
->
->
->>
->>
->> _______________________________________________
->> Grub-devel mailing list
->> Grub-devel@gnu.org
->> https://lists.gnu.org/mailman/listinfo/grub-devel
->>
 >
 > _______________________________________________
 > Grub-devel mailing list
 > Grub-devel@gnu.org
 > https://lists.gnu.org/mailman/listinfo/grub-devel
 >
->
 
---94eb2c0859120f383e054f32fe97
+--94eb2c054ae4c4f788054f332f8b
 Content-Type: text/html; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-<div dir=3D"ltr"><div>Jean-Francois,<br></div><div><br></div>It&#39;s possi=
-ble to write one&#39;s grub.cfg to save GRUB environment variables in pre-e=
-xisting GRUB environment variable files on an ext4 filesystem. What types o=
-f sanity-checking are you looking to do? It may be possible to achieve what=
- you want with just these mechanisms.<div><br></div><div>-Jon</div><div><br=
-></div></div><div class=3D"gmail_extra"><br><div class=3D"gmail_quote">On W=
-ed, May 10, 2017 at 3:13 PM, Vladimir &#39;phcoder&#39; Serbinenko <span di=
-r=3D"ltr">&lt;<a href=3D"mailto:phcoder@gmail.com" target=3D"_blank">phcode=
-r@gmail.com</a>&gt;</span> wrote:<br><blockquote class=3D"gmail_quote" styl=
-e=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex"><span c=
-lass=3D""><br><br><div class=3D"gmail_quote"><div dir=3D"ltr">On Sat, Dec 1=
-0, 2016, 18:29 Andrei Borzenkov &lt;<a href=3D"mailto:arvidjaar@gmail.com" =
-target=3D"_blank">arvidjaar@gmail.com</a>&gt; wrote:<br></div><blockquote c=
-lass=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;=
-padding-left:1ex">07.12.2016 00:03, Jean-Francois Le Breton =D0=BF=D0=B8=D1=
-=88=D0=B5=D1=82:<br>
-&gt; Hello,<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 I would like to add some checks and modifications =
-to the Linux command line<br>
-&gt; before booting the OS.<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 So I am considering writing a grub module which wi=
-ll modify some grub.cfg<br>
-&gt; parameters according to data retreived somewhere on dedicated hardware=
-.<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0I just realized that it was not possible to =
-write files (on EFI partition<br>
-&gt; or EXT4 partition).<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0Is there an available patch to allow file mo=
-difications ?<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0I am using grubx64.efi + my module.<br>
+<br><br><div class=3D"gmail_quote"><div dir=3D"ltr">On Wed, Jun 29, 2016, 2=
+3:47 Eric Snowberg &lt;<a href=3D"mailto:eric.snowberg@oracle.com">eric.sno=
+wberg@oracle.com</a>&gt; wrote:<br></div><blockquote class=3D"gmail_quote" =
+style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">Add=
+ block-list GPT support for SPARC.=C2=A0 The OBP &quot;load&quot; and &quot=
+;boot&quot; methods<br>
+are partition aware and neither command can see the partition table. Also<b=
+r>
+neither command can address the entire physical disk. When the install happ=
+ens,<br>
+grub generates the block-list entries based on the beginning of the physica=
+l<br>
+disk, not the beginning of the parition. This patch fixes the block-list<br=
+>
+entries so they match what OBP expects during boot for a GPT disk.<br>
 <br>
-There is no write support in GRUB nor am I aware of any plans to add<br>
-one.</blockquote></div></span><div>This is not just lack of plans. Writing =
-to FS structures is inherently dangerous abd may result in FS corruption. S=
-o for safety reasons we reject writes to FS except in very controlled ways.=
-</div><div class=3D"HOEnZb"><div class=3D"h5"><div class=3D"gmail_quote"><b=
-lockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px =
-#ccc solid;padding-left:1ex"> The only limited possibility is overwriting o=
-f existing file using<br>
-blocklists as long as it resides on plain device (no RAID/volume<br>
-manager/crypto/etc).</blockquote></div><div class=3D"gmail_quote"><blockquo=
-te class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc so=
-lid;padding-left:1ex">
+T5 and above now supports GPT as well as VTOC.<br>
+<br>
+This patch has been tested on T5-2 and newer SPARC systems.<br>
+<br>
+Signed-off-by: Eric Snowberg &lt;<a href=3D"mailto:eric.snowberg@oracle.com=
+" target=3D"_blank">eric.snowberg@oracle.com</a>&gt;<br>
+---<br>
+=C2=A0grub-core/osdep/linux/blocklist.c |=C2=A0 =C2=A0 5 +++++<br>
+=C2=A0util/setup.c=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 =C2=A0 |=C2=A0 =C2=A012 +++++++++---<br>
+=C2=A02 files changed, 14 insertions(+), 3 deletions(-)<br>
+<br>
+diff --git a/grub-core/osdep/linux/blocklist.c b/grub-core/osdep/linux/bloc=
+klist.c<br>
+index c77d608..caf8d4e 100644<br>
+--- a/grub-core/osdep/linux/blocklist.c<br>
++++ b/grub-core/osdep/linux/blocklist.c<br>
+@@ -58,6 +58,11 @@ grub_install_get_blocklist (grub_device_t root_dev,<br>
+=C2=A0 =C2=A0struct fiemap fie1;<br>
+=C2=A0 =C2=A0int fd;<br>
+<br>
++#ifdef __sparc__<br>
++=C2=A0 if (grub_strstr (container-&gt;partmap-&gt;name, &quot;gpt&quot;))<=
+br>
++=C2=A0 =C2=A0 container_start =3D 0;<br>
++#endif<br>
++<br></blockquote></div><div>This makes ifdef conditional on platform of th=
+e tool, not of the binaries and they can be different. Also there are sever=
+al implementations of blocklist retrieving for different platform. This con=
+dition needs to be detected and adjusted for in the caller (setup)</div><di=
+v class=3D"gmail_quote"><blockquote class=3D"gmail_quote" style=3D"margin:0=
+ 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">
+=C2=A0 =C2=A0/* Write the first two sectors of the core image onto the disk=
+.=C2=A0 */<br>
+=C2=A0 =C2=A0grub_util_info (&quot;opening the core image `%s&#39;&quot;, c=
+ore_path);<br>
+=C2=A0 =C2=A0fd =3D open (core_path, O_RDONLY);<br>
+diff --git a/util/setup.c b/util/setup.c<br>
+index 8aa5a39..5908498 100644<br>
+--- a/util/setup.c<br>
++++ b/util/setup.c<br>
+@@ -721,15 +721,21 @@ unable_to_embed:<br>
+=C2=A0 =C2=A0{<br>
+=C2=A0 =C2=A0 =C2=A0char *buf, *ptr =3D core_img;<br>
+=C2=A0 =C2=A0 =C2=A0size_t len =3D core_size;<br>
+-=C2=A0 =C2=A0 grub_uint64_t blk;<br>
++=C2=A0 =C2=A0 grub_uint64_t blk, offset =3D 0;<br>
+=C2=A0 =C2=A0 =C2=A0grub_partition_t container =3D core_dev-&gt;disk-&gt;pa=
+rtition;<br>
+=C2=A0 =C2=A0 =C2=A0grub_err_t err;<br>
+<br>
+=C2=A0 =C2=A0 =C2=A0core_dev-&gt;disk-&gt;partition =3D 0;<br>
++#ifdef GRUB_SETUP_SPARC64<br>
++=C2=A0 =C2=A0 {<br>
++=C2=A0 =C2=A0 =C2=A0 if (grub_strstr (container-&gt;partmap-&gt;name, &quo=
+t;gpt&quot;))<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 offset =3D grub_partition_get_start (container=
+);<br>
++=C2=A0 =C2=A0 }<br>
++#endif<br>
+<br>
+=C2=A0 =C2=A0 =C2=A0buf =3D xmalloc (core_size);<br>
+=C2=A0 =C2=A0 =C2=A0blk =3D bl.first_sector;<br>
+-=C2=A0 =C2=A0 err =3D grub_disk_read (core_dev-&gt;disk, blk, 0, GRUB_DISK=
+_SECTOR_SIZE, buf);<br>
++=C2=A0 =C2=A0 err =3D grub_disk_read (core_dev-&gt;disk, blk + offset, 0, =
+GRUB_DISK_SECTOR_SIZE, buf);<br>
+=C2=A0 =C2=A0 =C2=A0if (err)<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0grub_util_error (_(&quot;cannot read `%s&#39;: %=
+s&quot;), core_dev-&gt;disk-&gt;name,<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0grub_errmsg);<br>
+@@ -748,7 +754,7 @@ unable_to_embed:<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 if (cur &gt; len)<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 cur =3D len;<br>
+<br>
+-=C2=A0 =C2=A0 =C2=A0 =C2=A0err =3D grub_disk_read (core_dev-&gt;disk, blk,=
+ 0, cur, buf);<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0err =3D grub_disk_read (core_dev-&gt;disk, blk =
++ offset, 0, cur, buf);<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 if (err)<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 grub_util_error (_(&quot;cannot read `%s=
+&#39;: %s&quot;), core_dev-&gt;disk-&gt;name,<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0grub_errmsg);<br>
+--<br>
+1.7.1<br>
 <br>
 <br>
-<br>
-______________________________<wbr>_________________<br>
+_______________________________________________<br>
 Grub-devel mailing list<br>
 <a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank">Grub-devel@gnu.org<=
 /a><br>
 <a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
-rrer" target=3D"_blank">https://lists.gnu.org/mailman/<wbr>listinfo/grub-de=
-vel</a><br>
+rrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/grub-devel</=
+a><br>
 </blockquote></div>
-</div></div><br>______________________________<wbr>_________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br>
-<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
-rrer" target=3D"_blank">https://lists.gnu.org/mailman/<wbr>listinfo/grub-de=
-vel</a><br>
-<br></blockquote></div><br></div>
 
---94eb2c0859120f383e054f32fe97--
-
---94eb2c085912158c86054f32fe3c
-Content-Type: application/pkcs7-signature; name="smime.p7s"
-Content-Transfer-Encoding: base64
-Content-Disposition: attachment; filename="smime.p7s"
-Content-Description: S/MIME Cryptographic Signature
-
-MIIS7QYJKoZIhvcNAQcCoIIS3jCCEtoCAQExDzANBglghkgBZQMEAgEFADALBgkqhkiG9w0BBwGg
-ghBTMIIEXDCCA0SgAwIBAgIOSBtqDm4P/739RPqw/wcwDQYJKoZIhvcNAQELBQAwZDELMAkGA1UE
-BhMCQkUxGTAXBgNVBAoTEEdsb2JhbFNpZ24gbnYtc2ExOjA4BgNVBAMTMUdsb2JhbFNpZ24gUGVy
-c29uYWxTaWduIFBhcnRuZXJzIENBIC0gU0hBMjU2IC0gRzIwHhcNMTYwNjE1MDAwMDAwWhcNMjEw
-NjE1MDAwMDAwWjBMMQswCQYDVQQGEwJCRTEZMBcGA1UEChMQR2xvYmFsU2lnbiBudi1zYTEiMCAG
-A1UEAxMZR2xvYmFsU2lnbiBIViBTL01JTUUgQ0EgMTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCC
-AQoCggEBALR23lKtjlZW/17kthzYcMHHKFgywfc4vLIjfq42NmMWbXkNUabIgS8KX4PnIFsTlD6F
-GO2fqnsTygvYPFBSMX4OCFtJXoikP2CQlEvO7WooyE94tqmqD+w0YtyP2IB5j4KvOIeNv1Gbnnes
-BIUWLFxs1ERvYDhmk+OrvW7Vd8ZfpRJj71Rb+QQsUpkyTySaqALXnyztTDp1L5d1bABJN/bJbEU3
-Hf5FLrANmognIu+Npty6GrA6p3yKELzTsilOFmYNWg7L838NS2JbFOndl+ce89gM36CW7vyhszi6
-6LqqzJL8MsmkP53GGhf11YMP9EkmawYouMDP/PwQYhIiUO0CAwEAAaOCASIwggEeMA4GA1UdDwEB
-/wQEAwIBBjAdBgNVHSUEFjAUBggrBgEFBQcDAgYIKwYBBQUHAwQwEgYDVR0TAQH/BAgwBgEB/wIB
-ADAdBgNVHQ4EFgQUyzgSsMeZwHiSjLMhleb0JmLA4D8wHwYDVR0jBBgwFoAUJiSSix/TRK+xsBtt
-r+500ox4AAMwSwYDVR0fBEQwQjBAoD6gPIY6aHR0cDovL2NybC5nbG9iYWxzaWduLmNvbS9ncy9n
-c3BlcnNvbmFsc2lnbnB0bnJzc2hhMmcyLmNybDBMBgNVHSAERTBDMEEGCSsGAQQBoDIBKDA0MDIG
-CCsGAQUFBwIBFiZodHRwczovL3d3dy5nbG9iYWxzaWduLmNvbS9yZXBvc2l0b3J5LzANBgkqhkiG
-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
-QAYIKwYBBQUHMAKGNGh0dHA6Ly9zZWN1cmUuZ2xvYmFsc2lnbi5jb20vY2FjZXJ0L2dzaHZzbWlt
-ZWNhMS5jcnQwHQYDVR0OBBYEFGbZ8QmteZ5hispMk+9r4MrTQhYaMB8GA1UdIwQYMBaAFMs4ErDH
-mcB4koyzIZXm9CZiwOA/MEwGA1UdIARFMEMwQQYJKwYBBAGgMgEoMDQwMgYIKwYBBQUHAgEWJmh0
-dHBzOi8vd3d3Lmdsb2JhbHNpZ24uY29tL3JlcG9zaXRvcnkvMDsGA1UdHwQ0MDIwMKAuoCyGKmh0
-dHA6Ly9jcmwuZ2xvYmFsc2lnbi5jb20vZ3NodnNtaW1lY2ExLmNybDAOBgNVHQ8BAf8EBAMCBaAw
-HQYDVR0lBBYwFAYIKwYBBQUHAwIGCCsGAQUFBwMEMA0GCSqGSIb3DQEBCwUAA4IBAQBOzWdaIDLr
-0CKGF5nZLWSt3f+uqrW8pMFKgQdB5aECrz6WXtPYlW/G0/C7hcjgTIWG8GdAr9112h5fW4lbr5+q
-ElE3XYL46bQhxQW5Nyqe3DW7Do9Isw+5QyPywt0RNgZKGA/PY0PyrV4q2U4AGf3fG+QFYvtU3jd6
-eGkMxCFgQX+Tj96vqksgL/ikoJh1+juLFCRC+Z5wjC7lZlbWEyg521bo/nRca3eaUwTlIopIcS+c
-FvQqNgjQXw03/QlZbtZ5rsr3FPxePD8kCPswIEEsl9vuB039RanUCFn0ESfRiqekykYOoAubHs/s
-TFjyKLcXyMVnsEDp415Cz4DZRi/pMYICXjCCAloCAQEwXDBMMQswCQYDVQQGEwJCRTEZMBcGA1UE
-ChMQR2xvYmFsU2lnbiBudi1zYTEiMCAGA1UEAxMZR2xvYmFsU2lnbiBIViBTL01JTUUgQ0EgMQIM
-cTz00aJSwzoBIbVFMA0GCWCGSAFlAwQCAQUAoIHUMC8GCSqGSIb3DQEJBDEiBCDvAf4Jvv3cq/2e
-wUBSDHQOjobJLQX6wJQ9yfjk1SlW+zAYBgkqhkiG9w0BCQMxCwYJKoZIhvcNAQcBMBwGCSqGSIb3
-DQEJBTEPFw0xNzA1MTAyMjI4MzNaMGkGCSqGSIb3DQEJDzFcMFowCwYJYIZIAWUDBAEqMAsGCWCG
-SAFlAwQBFjALBglghkgBZQMEAQIwCgYIKoZIhvcNAwcwCwYJKoZIhvcNAQEKMAsGCSqGSIb3DQEB
-BzALBglghkgBZQMEAgEwDQYJKoZIhvcNAQEBBQAEggEAlsQJ5Ts+QqKqHUMgQ724SZ8J5SPdVb/l
-3qHg8R/wE4xbh+BNg90Nb8vXhGm45qI5Yp2z/wG9zuHIO3PfT0MUbPDfOIoVuzih7IQU9yq0AyuQ
-d0X7tkGyOwUPM0QTn1qZndltVoVgrBZhWG9mZ0UBBOSX9gsriKkF/chT4amwV43GZJlGzZGMcne1
-fFe0uhCCR3KI0rP6rneMOtN/NG31oY7BiGu1qrIOH68E9Ge1vc+T9LVXBBgKj2x+L+Z1dPSWb/yo
-GwgStw3uuzmwjH653a9iLv0Cc7qOf/WFu4s42iAKpghgsiae06xLm6PH9Wj2akjJYjU8w/lB2QnB
-W/IwfQ==
---94eb2c085912158c86054f32fe3c--
+--94eb2c054ae4c4f788054f332f8b--
 
