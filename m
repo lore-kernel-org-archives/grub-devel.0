@@ -1,53 +1,70 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1d8dTx-00080z-3y
-	for mharc-grub-devel@gnu.org; Wed, 10 May 2017 22:05:33 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:34873)
+	id 1d8log-0001nQ-0w
+	for mharc-grub-devel@gnu.org; Thu, 11 May 2017 06:59:30 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:56132)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <eric.snowberg@oracle.com>) id 1d8dTu-00080s-NO
-	for grub-devel@gnu.org; Wed, 10 May 2017 22:05:32 -0400
+	(envelope-from <pali.rohar@gmail.com>) id 1d8lod-0001mh-7d
+	for grub-devel@gnu.org; Thu, 11 May 2017 06:59:29 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <eric.snowberg@oracle.com>) id 1d8dTr-0003iR-Ii
-	for grub-devel@gnu.org; Wed, 10 May 2017 22:05:30 -0400
-Received: from aserp1040.oracle.com ([141.146.126.69]:23896)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <eric.snowberg@oracle.com>)
-	id 1d8dTr-0003hv-6S
-	for grub-devel@gnu.org; Wed, 10 May 2017 22:05:27 -0400
-Received: from userv0022.oracle.com (userv0022.oracle.com [156.151.31.74])
-	by aserp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
-	ESMTP id v4B25OfU010584
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK)
-	for <grub-devel@gnu.org>; Thu, 11 May 2017 02:05:25 GMT
-Received: from aserv0122.oracle.com (aserv0122.oracle.com [141.146.126.236])
-	by userv0022.oracle.com (8.14.4/8.14.4) with ESMTP id v4B25OJs016769
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256
-	verify=OK) for <grub-devel@gnu.org>; Thu, 11 May 2017 02:05:24 GMT
-Received: from abhmp0009.oracle.com (abhmp0009.oracle.com [141.146.116.15])
-	by aserv0122.oracle.com (8.14.4/8.14.4) with ESMTP id v4B25Nle013909
-	for <grub-devel@gnu.org>; Thu, 11 May 2017 02:05:24 GMT
-Received: from dhcp-adc-twvpn-3-vpnpool-10-154-122-126.vpn.oracle.com
-	(/10.154.122.126) by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Wed, 10 May 2017 19:05:23 -0700
+	(envelope-from <pali.rohar@gmail.com>) id 1d8loZ-000200-AB
+	for grub-devel@gnu.org; Thu, 11 May 2017 06:59:27 -0400
+Received: from mail-wm0-x244.google.com ([2a00:1450:400c:c09::244]:35790)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+	(Exim 4.71) (envelope-from <pali.rohar@gmail.com>)
+	id 1d8loZ-0001z2-4e
+	for grub-devel@gnu.org; Thu, 11 May 2017 06:59:23 -0400
+Received: by mail-wm0-x244.google.com with SMTP id v4so6111869wmb.2
+	for <grub-devel@gnu.org>; Thu, 11 May 2017 03:59:22 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
+	h=date:from:to:cc:subject:message-id:reply-to:references:mime-version
+	:content-disposition:content-transfer-encoding:in-reply-to
+	:user-agent; bh=zQIRxdIhp7kieo6uL6ioDxMnM6d0jdll0Rc1+aA+cV8=;
+	b=L5I400LQyAARUx8kA2xAisyKcdYB8k4ost++ck0g9NqJ0sMDRLIMtXotL46cZvjzah
+	gAYpLGr8E8KXwNHmVIFev52gSnEj5LaRMGWUUHvK2uRwDe5t5s/ytDekmPy+fQ2u+Rz+
+	7m6+Rn+lCYbndEmY9VgBAT3H1fljgiK947sV6cBJCHpkIsrNSY0RCByem/7sX6fPGOJb
+	kKJcwaBMcFiSiMHbS8j5jPIU31J4Fl7fVlRNVAI/VDy1a8DgDPfC8Lj+XF1f0n7n+wkw
+	nGo67Jt8ZplU9BZyo/9G6rotSdJcwt3QX/gqzXfpisnL22a8GNMtlsC2koLTTGPmMaSF
+	KNZw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20161025;
+	h=x-gm-message-state:date:from:to:cc:subject:message-id:reply-to
+	:references:mime-version:content-disposition
+	:content-transfer-encoding:in-reply-to:user-agent;
+	bh=zQIRxdIhp7kieo6uL6ioDxMnM6d0jdll0Rc1+aA+cV8=;
+	b=JBtHIpSSC7c0PNB4Xfp6eswHh9t3LaN/jqbmecT8tRq3jSY0T4QLPFan0jPmjuEqCn
+	n6nFnNgnejOjZhAGhB8U2pWzXlCmACuE1LWpCpV0jn2/L2rLF8cg51JuQ1NSu/uAzoB3
+	TnFBSTOlB5+e2cC84qRLabnxk0IwBNBR2V1zZVXVUnedQT3y3R9IyNM1UneW5rL6jJsy
+	x79PybAFbBvm+ThAbixCluLV0sN3zt7m9G+1xROf+42pFOEmqVyTnsnELwhejofJLufz
+	uDnowTKhkpTnTsdvCDDiO/MgEorE7NtYukZf4kq1zGS0Qz1/r31AS4c6br1lwf060Wfb
+	2FlA==
+X-Gm-Message-State: AODbwcDCV1979DNCMVd18AD2/C2ZYLu+rqENJt3FS6V73sc8/CR5gyRh
+	3hWc5V44A1742Q==
+X-Received: by 10.28.168.3 with SMTP id r3mr4193945wme.33.1494500361661;
+	Thu, 11 May 2017 03:59:21 -0700 (PDT)
+Received: from pali (atrey.karlin.mff.cuni.cz. [195.113.26.193])
+	by smtp.gmail.com with ESMTPSA id
+	q140sm263306wmb.14.2017.05.11.03.59.20
+	(version=TLS1_2 cipher=AES128-SHA bits=128/128);
+	Thu, 11 May 2017 03:59:20 -0700 (PDT)
+Date: Thu, 11 May 2017 12:59:20 +0200
+From: Pali =?utf-8?B?Um9ow6Fy?= <pali.rohar@gmail.com>
+To: Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: [PATCH] * grub-core/fs/udf.c: Add support for UUID
+Message-ID: <20170511105920.GG9912@pali>
+Reply-To: Pali =?utf-8?B?Um9ow6Fy?= <pali.rohar@gmail.com>
+References: <1491849330-10140-1-git-send-email-pali.rohar@gmail.com>
+	<CAEaD8JM7T8KPz1UFmJwsq7bNAKmAbWVYQFxpXTNZxzYz_6hr-w@mail.gmail.com>
+	<201705081624.24841@pali>
+MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
-Mime-Version: 1.0 (Mac OS X Mail 9.3 \(3124\))
-Subject: Re: [PATCH 02/15] sparc64: Add blocklist GPT support for SPARC
-From: Eric Snowberg <eric.snowberg@oracle.com>
-In-Reply-To: <CAEaD8JM+J79SLoRELhxyPgbcG_5Dcub04h+J46APMkk2UPQtpw@mail.gmail.com>
-Date: Wed, 10 May 2017 20:05:22 -0600
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <CC5336C5-97E6-4416-BC10-29C2F31E0D26@oracle.com>
-References: <cover.1467232724.git.eric.snowberg@oracle.com>
-	<96643090207a64ea6be92fe09f17db96e2a8fff9.1467232724.git.eric.snowberg@oracle.com>
-	<CAEaD8JPYuiPA4DJzpd=Ab2T=ZsApX6oXQ+bEPhqzg+TnWBV7PA@mail.gmail.com>
-	<F4D9FC48-DAB3-45BB-86BF-FF86A62F8E1C@oracle.com>
-	<CAEaD8JOdtOo2KaA-851cFWGFPm0vrMs4+1F6HtB3aNkQLeG7AA@mail.gmail.com>
-	<CAEaD8JM+J79SLoRELhxyPgbcG_5Dcub04h+J46APMkk2UPQtpw@mail.gmail.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-X-Mailer: Apple Mail (2.3124)
-X-Source-IP: userv0022.oracle.com [156.151.31.74]
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
-	[fuzzy]
-X-Received-From: 141.146.126.69
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <201705081624.24841@pali>
+User-Agent: Mutt/1.5.23.1 (2014-03-12)
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 2a00:1450:400c:c09::244
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -59,154 +76,64 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 11 May 2017 02:05:32 -0000
+X-List-Received-Date: Thu, 11 May 2017 10:59:29 -0000
 
+On Monday 08 May 2017 16:24:24 Pali Rohár wrote:
+> On Monday 08 May 2017 15:13:28 Vladimir 'phcoder' Serbinenko wrote:
+> > On Mon, Apr 10, 2017, 23:17 Pali Rohár <pali.rohar@gmail.com> wrote:
+> > > char *outbuf, int normalize_utf8)
+> > 
+> > Normalize isn't the right word. And it's not utf-8 but latin1 (called
+> > compressed utf-16 by udf docs).
+> 
+> Without this patch part read_string() expects that input string is 
+> either utf-8 or utf-16 in that compressed osta form. If input string is 
+> marked with leading 0x8 but contains invalid UTF-8 sequence (like chars 
+> 80-FF) then it is treated as Latin1 and converted to UTF-8 in output. So 
+> input "\x80" is returned as "\xC2\x80".
+> 
+> What I need is to do not do this Latin1 --> UTF-8 conversion if input is 
+> marked with leading 0x8 and stay it in binary/raw/octets form. This is 
+> due to older versions of mkudffs which put into volset string not 
+> conforming to osta spec. libblkid do not do that "\x80" --> "\xC2\x80" 
+> conversion too so it is better to have same algorithm for providing UUID 
+> on running system (blkid on Linux) and in bootloader (Grub2).
+> 
+> > Are you sure you handle utf-16 case correctly? What is the expected
+> > behavior in those cases? Ideally you may want to just parse raw
+> > string in caller
+> 
+> If volsetid is stored according to osta spec, then it is handed 
+> correctly (both UTF-8 and UTF-16).
+> 
+> > > +  binpos = 16;
+> > > +  for (i = 0; i < len; ++i)
+> > > +    {
+> > > +      if (!grub_isalnum (buf[i]))
+> > 
+> > That looks real weird. What if first byte of UUID is 'a'? What if
+> > alnum part contains non-English chars.
 
-> On May 10, 2017, at 6:40 PM, Vladimir 'phcoder' Serbinenko =
-<phcoder@gmail.com> wrote:
->=20
->=20
->=20
-> On Thu, May 11, 2017, 02:37 Vladimir 'phcoder' Serbinenko =
-<phcoder@gmail.com> wrote:
->=20
->=20
-> On Thu, May 11, 2017, 01:21 Eric Snowberg <eric.snowberg@oracle.com> =
-wrote:
->=20
-> > On May 10, 2017, at 4:42 PM, Vladimir 'phcoder' Serbinenko =
-<phcoder@gmail.com> wrote:
-> >
-> >
-> >
-> > On Wed, Jun 29, 2016, 23:47 Eric Snowberg <eric.snowberg@oracle.com> =
-wrote:
-> > Add block-list GPT support for SPARC.  The OBP "load" and "boot" =
-methods
-> > are partition aware and neither command can see the partition table. =
-Also
-> > neither command can address the entire physical disk. When the =
-install happens,
-> > grub generates the block-list entries based on the beginning of the =
-physical
-> > disk, not the beginning of the parition. This patch fixes the =
-block-list
-> > entries so they match what OBP expects during boot for a GPT disk.
-> >
-> > T5 and above now supports GPT as well as VTOC.
-> >
-> > This patch has been tested on T5-2 and newer SPARC systems.
-> >
-> > Signed-off-by: Eric Snowberg <eric.snowberg@oracle.com>
-> > ---
-> >  grub-core/osdep/linux/blocklist.c |    5 +++++
-> >  util/setup.c                      |   12 +++++++++---
-> >  2 files changed, 14 insertions(+), 3 deletions(-)
-> >
-> > diff --git a/grub-core/osdep/linux/blocklist.c =
-b/grub-core/osdep/linux/blocklist.c
-> > index c77d608..caf8d4e 100644
-> > --- a/grub-core/osdep/linux/blocklist.c
-> > +++ b/grub-core/osdep/linux/blocklist.c
-> > @@ -58,6 +58,11 @@ grub_install_get_blocklist (grub_device_t =
-root_dev,
-> >    struct fiemap fie1;
-> >    int fd;
-> >
-> > +#ifdef __sparc__
-> > +  if (grub_strstr (container->partmap->name, "gpt"))
-> > +    container_start =3D 0;
-> > +#endif
-> > +
-> > This makes ifdef conditional on platform of the tool, not of the =
-binaries and they can be different.
->=20
-> Exactly, they are different, that is why the ifdef was added for =
-SPARC.  The tool was putting the wrong value into the binary.
-> No. What I mean is that someone with x86 cpu fan prepare a disk for =
-sparc64. He would compile tools for x86 and binaries for sparc64. With =
-your code tool will end up with wrong offsets.
->=20
-> > Also there are several implementations of blocklist retrieving for =
-different platform. This condition needs to be detected and adjusted for =
-in the caller (setup)
->=20
-> How do you recommend I adjusted it in the setup when container_start =
-is obtained from grub_partition_get_start?
-> Just subtract partition offset in save_blocklists or its caller
-> Sorry, I meant *not* its caller
+Hm... check rather should be that buf[i] contains hexadecimal digit, not
+arbitrary letter. But in most cases it is hexadecimal digit...
 
-Ok, I=E2=80=99ll make that change and send an updated patch.
+> > I have to admit I don't get what expected behaviour is. Can you
+> > elaborate on this and enable UUID test in udf_test to check that
+> > UUID matches blkid?
+> 
+> According to osta spec, first 16 characters of volsetid are unique and 
+> remaining anything. First 8 characters are hexadecimal representation of 
+> 32bit timestamp and remaining 8 implementation free (but still are 
+> unique). Therefore those first 16 characters we use for generating UUID.
+> Again some generators of UDF disks do not put there hexadecimal number, 
+> but some garbage (sometimes not valid UTF-8...) so this code generates 
+> alphanumeric UUID from input with fact that in most cases is input 
+> hexadecimal (so used as is).
+> 
+> If you have other idea how to deal with this, let me know...
+> 
 
->=20
->=20
-> >    /* Write the first two sectors of the core image onto the disk.  =
-*/
-> >    grub_util_info ("opening the core image `%s'", core_path);
-> >    fd =3D open (core_path, O_RDONLY);
-> > diff --git a/util/setup.c b/util/setup.c
-> > index 8aa5a39..5908498 100644
-> > --- a/util/setup.c
-> > +++ b/util/setup.c
-> > @@ -721,15 +721,21 @@ unable_to_embed:
-> >    {
-> >      char *buf, *ptr =3D core_img;
-> >      size_t len =3D core_size;
-> > -    grub_uint64_t blk;
-> > +    grub_uint64_t blk, offset =3D 0;
-> >      grub_partition_t container =3D core_dev->disk->partition;
-> >      grub_err_t err;
-> >
-> >      core_dev->disk->partition =3D 0;
-> > +#ifdef GRUB_SETUP_SPARC64
-> > +    {
-> > +      if (grub_strstr (container->partmap->name, "gpt"))
-> > +        offset =3D grub_partition_get_start (container);
-> > +    }
-> > +#endif
-> >
-> >      buf =3D xmalloc (core_size);
-> >      blk =3D bl.first_sector;
-> > -    err =3D grub_disk_read (core_dev->disk, blk, 0, =
-GRUB_DISK_SECTOR_SIZE, buf);
-> > +    err =3D grub_disk_read (core_dev->disk, blk + offset, 0, =
-GRUB_DISK_SECTOR_SIZE, buf);
-> >      if (err)
-> >        grub_util_error (_("cannot read `%s': %s"), =
-core_dev->disk->name,
-> >                        grub_errmsg);
-> > @@ -748,7 +754,7 @@ unable_to_embed:
-> >         if (cur > len)
-> >           cur =3D len;
-> >
-> > -       err =3D grub_disk_read (core_dev->disk, blk, 0, cur, buf);
-> > +       err =3D grub_disk_read (core_dev->disk, blk + offset, 0, =
-cur, buf);
-> >         if (err)
-> >           grub_util_error (_("cannot read `%s': %s"), =
-core_dev->disk->name,
-> >                            grub_errmsg);
-> > --
-> > 1.7.1
-> >
-> >
-> > _______________________________________________
-> > Grub-devel mailing list
-> > Grub-devel@gnu.org
-> > https://lists.gnu.org/mailman/listinfo/grub-devel
-> > _______________________________________________
-> > Grub-devel mailing list
-> > Grub-devel@gnu.org
-> > https://lists.gnu.org/mailman/listinfo/grub-devel
->=20
->=20
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
-
+-- 
+Pali Rohár
+pali.rohar@gmail.com
 
