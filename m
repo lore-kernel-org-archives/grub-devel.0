@@ -1,64 +1,62 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1d9wLj-0001IJ-W0
-	for mharc-grub-devel@gnu.org; Sun, 14 May 2017 12:26:28 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:45368)
+	id 1d9xju-0001xe-KK
+	for mharc-grub-devel@gnu.org; Sun, 14 May 2017 13:55:30 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:56493)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <nvinson234@gmail.com>) id 1d9wLh-0001GM-GJ
-	for grub-devel@gnu.org; Sun, 14 May 2017 12:26:26 -0400
+	(envelope-from <zaphod@berentweb.com>) id 1d9xjs-0001xG-5a
+	for grub-devel@gnu.org; Sun, 14 May 2017 13:55:29 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <nvinson234@gmail.com>) id 1d9wLg-0003cG-D4
-	for grub-devel@gnu.org; Sun, 14 May 2017 12:26:25 -0400
-Received: from mail-pf0-x244.google.com ([2607:f8b0:400e:c00::244]:35419)
+	(envelope-from <zaphod@berentweb.com>) id 1d9xjo-0007LD-SD
+	for grub-devel@gnu.org; Sun, 14 May 2017 13:55:28 -0400
+Received: from mail-oi0-x236.google.com ([2607:f8b0:4003:c06::236]:33067)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <nvinson234@gmail.com>)
-	id 1d9wLg-0003bc-8E
-	for grub-devel@gnu.org; Sun, 14 May 2017 12:26:24 -0400
-Received: by mail-pf0-x244.google.com with SMTP id u26so12768291pfd.2
-	for <grub-devel@gnu.org>; Sun, 14 May 2017 09:26:24 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
-	h=from:to:cc:subject:date:message-id:in-reply-to:references
-	:in-reply-to:references;
-	bh=pk8hjM5Gx9A1LC3YyL1xsrnT0enTdOT9HND9XnUEJ2c=;
-	b=T80dgLwp4D6dQugIR5x9BYHP5/PQnSkn+UKNyKdJlrYs4jYAhuBPSRHmucbMqkSERF
-	XcJPg9+evLvVALxsvrtPyCL9PYefvZG6EC4upc8S17F9oUU4nMKEXC4pyYV42G5Uv0GD
-	KWERSYGIAfAnas5s1eVU2+A7UB1A9bUUxULFXquCC8bFdLyZMo2vUocBWIR6DZv58MIs
-	9R8YrXk3eOoFlTtWDVCRBLk7IrnmccI1bSG+0OV/CA5ZlzioMHz0ECDyFIPA2fqHk2sw
-	43Voyd9dZQPeVvfTkg37fOjlFfUYO2BgejZUWFccacMneerivrde7ZcxDKnUwGgLCDYD
-	zFow==
+	(Exim 4.71) (envelope-from <zaphod@berentweb.com>)
+	id 1d9xjo-0007Ha-LT
+	for grub-devel@gnu.org; Sun, 14 May 2017 13:55:24 -0400
+Received: by mail-oi0-x236.google.com with SMTP id w10so109481057oif.0
+	for <grub-devel@gnu.org>; Sun, 14 May 2017 10:55:22 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=berentweb-com.20150623.gappssmtp.com; s=20150623;
+	h=sender:date:from:to:subject:message-id:mime-version
+	:content-transfer-encoding;
+	bh=N7mr3At5QzPfnGyex0dqse6N/32Oz9Ve1eE2kApn0z0=;
+	b=yzCkolcaO9ryzQ5pYpq31Y10TWYLl0r55ETMKha6GQLOBdRhmkXo9GFPvJlTJsurxz
+	PX+NHRazgheq+q0SFTLCLzgLh2EC2yaVvQfeJ6a2M689FJO8df54o/jTQ4J76dznnSzh
+	uhQ4nuEcfxgHGTiEreXzlUCLNGGnbmaZ1Tw2wM5SEhS03fjPJKbrLabLPWP2FzfWUO76
+	hrOy1FX8NAkgnOV3eJe0z1fvdY4i08mu7DwaPuOwwS7C3bEUUOJoIeV0P+g0avoQYVVT
+	cwKUf9zWqIRyzqhVCpAXDyVbN6lSxDmewXDsUO80TzO7dfHVjcFX+Hzp7v1dg4UXoyxI
+	ez9A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20161025;
-	h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
-	:references:in-reply-to:references;
-	bh=pk8hjM5Gx9A1LC3YyL1xsrnT0enTdOT9HND9XnUEJ2c=;
-	b=d1jpNyaalE/CdvokcmKOAQCULWoGxI5oUt3FCRyZlzjA59S0c4qzXrQR1+RikFRtbE
-	1U1lUxjrchJxp/jRVyav9JiDPKq8+7P5Qa/c2y5FBOK1dL+XFIeQkD1KioK2sBphU4O1
-	+RaCFewBpovIQJqK+epaLwVwCxuKvaqG5U0ZHhTjY6yo0FGH5HhBgqrIS4W70fQavhpJ
-	4RbNMcRmuP7BCSo4qi9qspTImGqjgDZ3dtQowzJ5OOz0ZgUQbTOytVMuGmL5SRG5Gu0L
-	gTMQX8/L8zNDRV4SklY5kS7pM0uVYZgGcJElGWMuiGoN0Sq9y7uZy1z0HAEZq23JGbNE
-	vdmA==
-X-Gm-Message-State: AODbwcCeF7vIBaV7rdRfJ/1PcpR7M48ItyrCIUpdKrC2vx9hUOrzvnIU
-	id1iHCWtBI28q4PK
-X-Received: by 10.84.194.165 with SMTP id h34mr2848153pld.65.1494779182916;
-	Sun, 14 May 2017 09:26:22 -0700 (PDT)
-Received: from localhost.localdomain ([2601:602:9c01:e86a:2ec2:3a19:cd81:76ab])
-	by smtp.googlemail.com with ESMTPSA id
-	s18sm16060921pfi.16.2017.05.14.09.26.21
-	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Sun, 14 May 2017 09:26:21 -0700 (PDT)
-From: Nicholas Vinson <nvinson234@gmail.com>
-To: grub-devel@gnu.org
-Cc: skenton@ou.edu
-Subject: [GRUB PARTUUID PATCH V4 3/3] Update grub script template files
-Date: Sun, 14 May 2017 09:26:13 -0700
-Message-Id: <223451a1c68c8e44b81b0d281cdfb85227aeb502.1494742247.git.nvinson234@gmail.com>
-X-Mailer: git-send-email 2.13.0
-In-Reply-To: <cover.1494742247.git.nvinson234@gmail.com>
-References: <cover.1494742247.git.nvinson234@gmail.com>
-In-Reply-To: <cover.1494742247.git.nvinson234@gmail.com>
-References: <cover.1494742247.git.nvinson234@gmail.com>
+	h=x-gm-message-state:sender:date:from:to:subject:message-id
+	:mime-version:content-transfer-encoding;
+	bh=N7mr3At5QzPfnGyex0dqse6N/32Oz9Ve1eE2kApn0z0=;
+	b=WowyJ/o9ESbryrWSQHT9wUpVDOzV5uoq+y/ihrYnEy8TiLBWHoyga7pz/Qrv/a4OrL
+	4CGU3KSzTGM4cRyrYImcapbZVLDaYYFKgtOnMW3a/OwU+TiQG1fcG43eqMwHQn2IuReM
+	xmQtcyrUq9icy0J9AxO8scHtcpkvmSH1n/hc9n7boGfSyiEEBhQVWM1t2Ydper726iYs
+	v43NblqRVo5G25T6eXVv5s60DFgbPeZ8tWUFUaXpKkz/84OA4+G5i6YcqxX12T8SP2H1
+	Y4525g0GsEfDh8bgTF923hbRsEDFJO7cD26CcWKXHWLdTo2b6cNr6dhAKHqWbvezfwKk
+	2Ieg==
+X-Gm-Message-State: AODbwcCib1bNgY6PDBamYMLrR4r20TQTU9oR9JbRjUeCrywNmdOh8ibQ
+	RjxG4GJR/rV11wpR
+X-Received: by 10.202.199.214 with SMTP id x205mr1031737oif.156.1494784521897; 
+	Sun, 14 May 2017 10:55:21 -0700 (PDT)
+Received: from rsbsd ([24.133.238.42]) by smtp.gmail.com with ESMTPSA id
+	y71sm4462256oie.18.2017.05.14.10.55.19 for <grub-devel@gnu.org>
+	(version=TLS1_2 cipher=ECDHE-RSA-CHACHA20-POLY1305 bits=256/256);
+	Sun, 14 May 2017 10:55:20 -0700 (PDT)
+Sender: "Raif S. Berent" <rsb@berentweb.com>
+Date: Sun, 14 May 2017 20:54:47 +0300
+From: Beeblebrox <zaphod@berentweb.com>
+To: <grub-devel@gnu.org>
+Subject: configure options when building from source
+Message-ID: <20170514205447.1cde2dde@rsbsd>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 2607:f8b0:400e:c00::244
+X-Received-From: 2607:f8b0:4003:c06::236
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -70,93 +68,47 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 14 May 2017 16:26:26 -0000
+X-List-Received-Date: Sun, 14 May 2017 17:55:29 -0000
 
-Update grub-mkconfig.in and 10_linux.in to support grub-probe's new
-partuuid target.  Update grub.texi documenation.
----
- docs/grub.texi          | 13 +++++++++++++
- util/grub-mkconfig.in   |  3 +++
- util/grub.d/10_linux.in | 13 +++++++++++--
- 3 files changed, 27 insertions(+), 2 deletions(-)
+Hello, building Grub from source on FreeBSD with
+./autogen.sh --disable-efiemu --disable-nls
+./configure  --disable-efiemu --disable-nls
 
-diff --git a/docs/grub.texi b/docs/grub.texi
-index e935af33e..289b202df 100644
---- a/docs/grub.texi
-+++ b/docs/grub.texi
-@@ -1405,6 +1405,19 @@ the Linux kernel, using a @samp{root=UUID=...} kernel parameter.  This is
- usually more reliable, but in some cases it may not be appropriate.  To
- disable the use of UUIDs, set this option to @samp{true}.
- 
-+@item GRUB_ENABLE_LINUX_PARTUUID
-+Normally, when @command{grub-mkconfig} sets the @samp{root=UUID=...} kernel
-+parameter, it selects a filesystem UUID.  This works well for Linux systems that
-+boot using an initramfs as most implementations support mounting the root
-+filesystem this way.  However for Linux systems that do not boot using an
-+initramfs, @command{grub-mkconfig} defaults to setting the @samp{root=...}
-+kernel parameter to the device name containing the root filesystem.  Setting
-+this option to @samp{true} changes the behavior of @command{grub-mkconfig} so
-+that it identifies the device containing the root filesystem by the partition
-+UUID.  In order to use the @samp{root=PARTUUID=...} kernel parameter, the Linux
-+kernel version must be at least 2.6.37 (3.10 for systems using the MSDOS
-+partition scheme).
-+
- @item GRUB_DISABLE_RECOVERY
- If this option is set to @samp{true}, disable the generation of recovery
- mode menu entries.
-diff --git a/util/grub-mkconfig.in b/util/grub-mkconfig.in
-index f8496d28b..30ead59e1 100644
---- a/util/grub-mkconfig.in
-+++ b/util/grub-mkconfig.in
-@@ -134,6 +134,7 @@ fi
- # Device containing our userland.  Typically used for root= parameter.
- GRUB_DEVICE="`${grub_probe} --target=device /`"
- GRUB_DEVICE_UUID="`${grub_probe} --device ${GRUB_DEVICE} --target=fs_uuid 2> /dev/null`" || true
-+GRUB_DEVICE_PARTUUID="`${grub_probe} --device ${GRUB_DEVICE} --target=partuuid 2> /dev/null`" || true
- 
- # Device containing our /boot partition.  Usually the same as GRUB_DEVICE.
- GRUB_DEVICE_BOOT="`${grub_probe} --target=device /boot`"
-@@ -182,6 +183,7 @@ if [ "x${GRUB_ACTUAL_DEFAULT}" = "xsaved" ] ; then GRUB_ACTUAL_DEFAULT="`"${grub
- # override them.
- export GRUB_DEVICE \
-   GRUB_DEVICE_UUID \
-+  GRUB_DEVICE_PARTUUID \
-   GRUB_DEVICE_BOOT \
-   GRUB_DEVICE_BOOT_UUID \
-   GRUB_FS \
-@@ -215,6 +217,7 @@ export GRUB_DEFAULT \
-   GRUB_TERMINAL_OUTPUT \
-   GRUB_SERIAL_COMMAND \
-   GRUB_DISABLE_LINUX_UUID \
-+  GRUB_ENABLE_LINUX_PARTUUID \
-   GRUB_DISABLE_RECOVERY \
-   GRUB_VIDEO_BACKEND \
-   GRUB_GFXMODE \
-diff --git a/util/grub.d/10_linux.in b/util/grub.d/10_linux.in
-index de9044c7f..71675fac6 100644
---- a/util/grub.d/10_linux.in
-+++ b/util/grub.d/10_linux.in
-@@ -220,8 +220,17 @@ while [ "x$list" != "x" ] ; do
-     gettext_printf "Found initrd image: %s\n" "${dirname}/${initrd}" >&2
-   elif test -z "${initramfs}" ; then
-     # "UUID=" and "ZFS=" magic is parsed by initrd or initramfs.  Since there's
--    # no initrd or builtin initramfs, it can't work here.
--    linux_root_device_thisversion=${GRUB_DEVICE}
-+    # no initrd or builtin initramfs, it can't work here.  However, if
-+    # GRUB_DEVICE_PARTUUID is not empty we can use that here if
-+    # GRUD_DISABLE_LINUX_UUID is not set to true and GRUB_ENABLE_LINUX_PARTUUID
-+    # is set to true.
-+    if [ "x${GRUB_DISABLE_LINUX_UUID}" != "xtrue" ] \
-+        && [ "x${GRUB_DEVICE_PARTUUID}" != "x" ]    \
-+        && [ "x${GRUB_ENABLE_LINUX_PARTUUID}" = "xtrue" ] ; then
-+        linux_root_device_thisversion="PARTUUID=${GRUB_DEVICE_PARTUUID}"
-+    else
-+        linux_root_device_thisversion=${GRUB_DEVICE}
-+    fi
-   fi
- 
-   if [ "x$is_top_level" = xtrue ] && [ "x${GRUB_DISABLE_SUBMENU}" != xy ]; then
--- 
-2.13.0
+The resulting config is below
+GRUB2 will be compiled with following components:
+Platform: i386-pc
+With devmapper support: No (need libdevmapper header)
+With memory debugging: No
+With disk cache statistics: No
+With boot time statistics: No
+efiemu runtime: No
+grub-mkfont: Yes
+grub-mount: No (need FUSE library)
+starfield theme: No (No DejaVu found)
+With libzfs support: Yes
+Build-time grub-mkfont: No (no fonts)
+Without unifont (no build-time grub-mkfont)
+With liblzma from -llzma (support for XZ-compressed mips images)
 
+I was unable to find documentation regarding config, so How can I:
+
+* Enable grub-mount, grub-mkfont, unifont ?
+All requirements (fuse, dejavu, fonts) are on the system. Is there a flag I=
+ must use? Most probably the path searched by Grub is different than on Lin=
+ux. Where should I correct those?
+
+* For starfield do I need to download a sepaarate repo?
+
+* I install Grub as "gmake install DESTDIR=3D/usr/local/opt"
+But trying for example "# grub-kbdcomp" I get:
+-> cannot open /usr/local/share/grub/grub-mkconfig_lib: No such file or dir=
+ectory
+
+* I need to generate mknetdir for pxe with UEFI option as well. Above confi=
+g does not seem to have UEFI capability enabled - am I wrong?
+
+Thanks & Regards
+--=20
+FreeBSD_amd64_12-Current_RadeonKMS
+Please CC my email when responding, mail from list is not delivered.
 
