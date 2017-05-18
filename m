@@ -1,50 +1,43 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1dBSZz-0005I8-5l
-	for mharc-grub-devel@gnu.org; Thu, 18 May 2017 17:03:27 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:52844)
+	id 1dBSc1-0005kQ-Gp
+	for mharc-grub-devel@gnu.org; Thu, 18 May 2017 17:05:33 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:53440)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1dBSZw-0005Hj-Jt
-	for grub-devel@gnu.org; Thu, 18 May 2017 17:03:25 -0400
+	(envelope-from <dkiper@net-space.pl>) id 1dBSby-0005jk-NG
+	for grub-devel@gnu.org; Thu, 18 May 2017 17:05:31 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1dBSZt-0007oD-Gc
-	for grub-devel@gnu.org; Thu, 18 May 2017 17:03:24 -0400
-Received: from userp1040.oracle.com ([156.151.31.81]:50309)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <daniel.kiper@oracle.com>)
-	id 1dBSZt-0007nh-7g
-	for grub-devel@gnu.org; Thu, 18 May 2017 17:03:21 -0400
-Received: from userv0021.oracle.com (userv0021.oracle.com [156.151.31.71])
-	by userp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
-	ESMTP id v4IL3HsM030905
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Thu, 18 May 2017 21:03:17 GMT
-Received: from userv0122.oracle.com (userv0122.oracle.com [156.151.31.75])
-	by userv0021.oracle.com (8.14.4/8.14.4) with ESMTP id v4IL3GHf026509
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256
-	verify=OK); Thu, 18 May 2017 21:03:17 GMT
-Received: from abhmp0008.oracle.com (abhmp0008.oracle.com [141.146.116.14])
-	by userv0122.oracle.com (8.14.4/8.14.4) with ESMTP id v4IL3Gqu003292;
-	Thu, 18 May 2017 21:03:16 GMT
-Received: from olila.local.net-space.pl (/10.175.244.137)
-	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Thu, 18 May 2017 14:03:16 -0700
-Date: Thu, 18 May 2017 23:03:12 +0200
-From: Daniel Kiper <daniel.kiper@oracle.com>
-To: Eric Snowberg <eric.snowberg@oracle.com>
-Cc: phcoder@gmail.com, grub-devel@gnu.org
-Subject: Re: [PATCH] sparc64: close cdboot ihandle
-Message-ID: <20170518210312.GG30364@olila.local.net-space.pl>
-References: <873374165dbf92cae0765dbef1067b633f2fecfa.1494553058.git.eric.snowberg@oracle.com>
-	<20170512091620.GW30364@olila.local.net-space.pl>
-MIME-Version: 1.0
+	(envelope-from <dkiper@net-space.pl>) id 1dBSbv-0008Md-Iz
+	for grub-devel@gnu.org; Thu, 18 May 2017 17:05:30 -0400
+Received: from boksu.net-space.pl ([185.15.1.105]:47341)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
+	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1dBSbv-0008M1-6B
+	for grub-devel@gnu.org; Thu, 18 May 2017 17:05:27 -0400
+Received: (from localhost user: 'dkiper' uid#4000 fake: STDIN
+	(dkiper@boksu.net-space.pl)) by router-fw-old.local.net-space.pl
+	id S1783186AbdERVFN (ORCPT <rfc822;grub-devel@gnu.org>);
+	Thu, 18 May 2017 23:05:13 +0200
+Date: Thu, 18 May 2017 23:05:13 +0200
+From: Daniel Kiper <dkiper@net-space.pl>
+To: Daniel Kiper <dkiper@net-space.pl>
+Cc: Julien Grall <julien.grall@arm.com>, fu.wei@linaro.org,
+	grub-devel@gnu.org, arvidjaar@gmail.com, phcoder@gmail.com,
+	linaro-uefi@lists.linaro.org, ian.campbell@docker.com,
+	xen-devel@lists.xensource.com, jcm@redhat.com,
+	leif.lindholm@linaro.org, sstabellini@kernel.org
+Subject: Re: [PATCH v8 0/3] arm64, xen: add xen_boot support into grub-mkconfig
+Message-ID: <20170518210513.GA1204@router-fw-old.local.net-space.pl>
+References: <20170514074347.18787-1-fu.wei@linaro.org>
+	<20170515133834.GA26883@router-fw-old.local.net-space.pl>
+	<5dc7212b-a1e6-b10d-8691-e97d31a113fe@arm.com>
+	<20170515134655.GA27088@router-fw-old.local.net-space.pl>
+Mime-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20170512091620.GW30364@olila.local.net-space.pl>
-User-Agent: Mutt/1.5.21 (2010-09-15)
-X-Source-IP: userv0021.oracle.com [156.151.31.71]
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
+In-Reply-To: <20170515134655.GA27088@router-fw-old.local.net-space.pl>
+User-Agent: Mutt/1.3.28i
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 	[fuzzy]
-X-Received-From: 156.151.31.81
+X-Received-From: 185.15.1.105
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -56,19 +49,36 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 18 May 2017 21:03:25 -0000
+X-List-Received-Date: Thu, 18 May 2017 21:05:31 -0000
 
-On Fri, May 12, 2017 at 11:16:20AM +0200, Daniel Kiper wrote:
-> On Thu, May 11, 2017 at 06:42:23PM -0700, Eric Snowberg wrote:
-> > The ihandle is left open with a cd-core image.  This will cause a delay
-> > booting grub from a virtual cdrom in a LDOM.  It will also cause problems
-> > as Linux boots, since it expects the ihandle to be closed during init.
-> >
-> > Orabug: 25911275
-> >
-> > Signed-off-by: Eric Snowberg <eric.snowberg@oracle.com>
+On Mon, May 15, 2017 at 03:46:55PM +0200, Daniel Kiper wrote:
+> Hi Julien,
 >
-> Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+> On Mon, May 15, 2017 at 02:43:28PM +0100, Julien Grall wrote:
+> > Hi Daniel,
+> >
+> > On 15/05/17 14:38, Daniel Kiper wrote:
+> > >On Sun, May 14, 2017 at 03:43:44PM +0800, fu.wei@linaro.org wrote:
+> > >>From: Fu Wei <fu.wei@linaro.org>
+> > >>
+> > >>This patchset add xen_boot support into grub-mkconfig for
+> > >>generating xen boot entrances automatically
+> > >>
+> > >>Also update the docs/grub.texi for new xen_boot commands.
+> > >
+> > >LGTM, if there are no objections I will commit it at the end
+> > >of this week or the beginning of next one.
+> >
+> > Thank you!
+> >
+> > Can you also please commit patch [1] which has been sitting on the grub
+> > ML for more than a year? This is preventing to boot Xen ARM with GRUB.
+> >
+> > Cheers,
+> >
+> > [1] https://lists.gnu.org/archive/html/grub-devel/2016-02/msg00205.html
+>
+> Will do with this patch series.
 
 Committed...
 
