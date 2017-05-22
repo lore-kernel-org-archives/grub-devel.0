@@ -1,49 +1,55 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1dCkkF-0000Qu-2A
-	for mharc-grub-devel@gnu.org; Mon, 22 May 2017 06:39:23 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:34061)
+	id 1dCoUB-0007If-A9
+	for mharc-grub-devel@gnu.org; Mon, 22 May 2017 10:39:03 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:59331)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1dCkkD-0000Qm-3S
-	for grub-devel@gnu.org; Mon, 22 May 2017 06:39:22 -0400
+	(envelope-from <deshpande.v.pranav@gmail.com>) id 1dCkWk-0006P9-P3
+	for grub-devel@gnu.org; Mon, 22 May 2017 06:25:27 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1dCkkA-00018w-1y
-	for grub-devel@gnu.org; Mon, 22 May 2017 06:39:21 -0400
-Received: from userp1040.oracle.com ([156.151.31.81]:16974)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <daniel.kiper@oracle.com>)
-	id 1dCkk9-00018R-O5
-	for grub-devel@gnu.org; Mon, 22 May 2017 06:39:17 -0400
-Received: from userv0021.oracle.com (userv0021.oracle.com [156.151.31.71])
-	by userp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
-	ESMTP id v4MAdC4M011674
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 22 May 2017 10:39:12 GMT
-Received: from aserv0122.oracle.com (aserv0122.oracle.com [141.146.126.236])
-	by userv0021.oracle.com (8.14.4/8.14.4) with ESMTP id v4MAdCg8022972
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256
-	verify=OK); Mon, 22 May 2017 10:39:12 GMT
-Received: from abhmp0016.oracle.com (abhmp0016.oracle.com [141.146.116.22])
-	by aserv0122.oracle.com (8.14.4/8.14.4) with ESMTP id v4MAdBwO027825;
-	Mon, 22 May 2017 10:39:11 GMT
-Received: from olila.local.net-space.pl (/10.175.199.137)
-	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Mon, 22 May 2017 03:39:10 -0700
-Date: Mon, 22 May 2017 12:39:06 +0200
-From: Daniel Kiper <daniel.kiper@oracle.com>
-To: Eric Snowberg <eric.snowberg@oracle.com>
-Cc: grub-devel@gnu.org, phcoder@gmail.com
-Subject: Re: [PATCH] sparc64: Don't use devspec to determine the OBP path
-Message-ID: <20170522103906.GL30364@olila.local.net-space.pl>
-References: <1495149022-744961-1-git-send-email-eric.snowberg@oracle.com>
+	(envelope-from <deshpande.v.pranav@gmail.com>) id 1dCkWk-00044E-3H
+	for grub-devel@gnu.org; Mon, 22 May 2017 06:25:26 -0400
+Received: from mail-ua0-x236.google.com ([2607:f8b0:400c:c08::236]:35377)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+	(Exim 4.71) (envelope-from <deshpande.v.pranav@gmail.com>)
+	id 1dCkWj-00043l-UI
+	for grub-devel@gnu.org; Mon, 22 May 2017 06:25:26 -0400
+Received: by mail-ua0-x236.google.com with SMTP id y4so49922483uay.2
+	for <grub-devel@gnu.org>; Mon, 22 May 2017 03:25:25 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
+	h=mime-version:from:date:message-id:subject:to;
+	bh=fNQyz2sfGlghha+74hFCaEd4iA+U6osDCPe+pdaci6s=;
+	b=nvR4Xo2aJHrufHmnK6xxUTi3asbTNmesumLNuN+wRDYqX4k905xe8A76QL1D+FrZxl
+	YSUcpmlOkNj2wRi1c9sGqgSp1grQh9vkEBc80B35OcB7mk2hzlV3m3jp5DT7fAnvNU+S
+	bsmncYZIXtC0G5aSCyQcve6C9/UvB3+7a250AsKbj9pvnqS6KdtefM/t0i+lNFcPr/ZB
+	CEDrug0SkuoYee1G7Hohahzx3lf6a+AIf04A3KdFO5cUF1GBkSiNOVp9TXYW+1b4Q7Am
+	vznynqdfp+sAGtjZwoU6F1VO9rAXgdrctfcIgX5FOFlP4uvWJlXw61UF6Uio5Kx1wEzc
+	fN+A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20161025;
+	h=x-gm-message-state:mime-version:from:date:message-id:subject:to;
+	bh=fNQyz2sfGlghha+74hFCaEd4iA+U6osDCPe+pdaci6s=;
+	b=NlwFvH5L5Vu1tlNCMC8p0oNf8RcMLoxV5AOhrPuR0DTI2AuyiGca/2Ta3uhjd2taDA
+	GexTHznIqVY4V5IKPPynDIO98MOr2UGttturpAobRjR/HFJDb18YD14KC6aSLLI27Gff
+	o6Fl1SqvPP1LKEs6EMU1v0nCL9gUdLQWn/QDMyGQWAGLhv3ammJnLF3WbsMLRbs38unq
+	oyMlOcmGVeFifkQOrMpCvcBWzXGkFJtT63M7ekKBaacuPqXK0lLFznLnRHQBdLUQOPmr
+	fdEDTon13JpQOAk+jIa4Z4M/s0hKCYlg7hdzF98VFIedXcvcc1O8kAVb2+02AFOFCjdt
+	jANw==
+X-Gm-Message-State: AODbwcAZUZHGNW9nmeIao7RoUz+AVZmb+kYY3+UKFQRxrljjEcEl6nSd
+	d6SFsDnMo/UlTDTiot4jBdyHc8QlvSjS
+X-Received: by 10.176.94.133 with SMTP id y5mr12426152uag.150.1495448724755;
+	Mon, 22 May 2017 03:25:24 -0700 (PDT)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <1495149022-744961-1-git-send-email-eric.snowberg@oracle.com>
-User-Agent: Mutt/1.5.21 (2010-09-15)
-X-Source-IP: userv0021.oracle.com [156.151.31.71]
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
-	[fuzzy]
-X-Received-From: 156.151.31.81
+Received: by 10.176.90.197 with HTTP; Mon, 22 May 2017 03:25:24 -0700 (PDT)
+From: Pranav Deshpande <deshpande.v.pranav@gmail.com>
+Date: Mon, 22 May 2017 15:55:24 +0530
+Message-ID: <CANFkxP+CmCK97o2Bf0RbLTT+6m4cJe274K5_yFeEqP3SWbxMtA@mail.gmail.com>
+Subject: Interested in contributing to GRUB
+To: grub-devel@gnu.org
+Content-Type: multipart/alternative; boundary="f403043c568404df6805501a4af6"
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 2607:f8b0:400c:c08::236
+X-Mailman-Approved-At: Mon, 22 May 2017 10:39:02 -0400
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -55,30 +61,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 22 May 2017 10:39:22 -0000
+X-List-Received-Date: Mon, 22 May 2017 10:25:27 -0000
 
-On Thu, May 18, 2017 at 05:10:22PM -0600, Eric Snowberg wrote:
-> Don't use devspec to determine the OBP path on SPARC hardware.  Within all
-> versions of Linux on SPARC, the devspec returns one of three values:
-> "none", "vnet-port", or "vdisk".  Unlike on PPC, none of these values
-> are useful in determining the OBP path.
->
-> Before this patch grub-ofpathname always returned the wrong value
-> for a virtual disk. For example:
->
-> % grub-ofpathname /dev/vdiskc2
-> vdisk/disk@2:b
->
-> After this patch it now returns the correct value:
->
-> % grub-ofpathname /dev/vdiskc2
-> /virtual-devices@100/channel-devices@200/disk@2:b
->
-> Orabug: 24459765
->
-> Signed-off-by: Eric Snowberg <eric.snowberg@oracle.com>
+--f403043c568404df6805501a4af6
+Content-Type: text/plain; charset="UTF-8"
 
-Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+Hello everyone,
+I am a student and interested in contributing to GRUB.
 
-Daniel
+Any advice on how to begin? How do I understand the code base? Could you
+point me out a few simple bugs?
+
+Regards,
+Pranav.
+
+--f403043c568404df6805501a4af6
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><div><div><div><div>Hello everyone,<br></div>I am a studen=
+t and interested in contributing to GRUB.<br><br></div>Any advice on how to=
+ begin? How do I understand the code base? Could you point me out a few sim=
+ple bugs? <br><br></div>Regards,<br></div>Pranav.<br></div>
+
+--f403043c568404df6805501a4af6--
 
