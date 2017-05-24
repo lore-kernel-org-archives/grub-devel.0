@@ -1,62 +1,71 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1dDUa7-0006jm-34
-	for mharc-grub-devel@gnu.org; Wed, 24 May 2017 07:35:59 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:51458)
+	id 1dDYC4-00006H-Kp
+	for mharc-grub-devel@gnu.org; Wed, 24 May 2017 11:27:24 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:38541)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1dDUa4-0006hB-MP
-	for grub-devel@gnu.org; Wed, 24 May 2017 07:35:57 -0400
+	(envelope-from <adrian15sgd@gmail.com>) id 1dDYC1-0008Vl-J7
+	for grub-devel@gnu.org; Wed, 24 May 2017 11:27:22 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1dDUa3-0000AY-O4
-	for grub-devel@gnu.org; Wed, 24 May 2017 07:35:56 -0400
-Received: from mail-wm0-x22c.google.com ([2a00:1450:400c:c09::22c]:35314)
+	(envelope-from <adrian15sgd@gmail.com>) id 1dDYC0-0000fX-FD
+	for grub-devel@gnu.org; Wed, 24 May 2017 11:27:21 -0400
+Received: from mail-yw0-x236.google.com ([2607:f8b0:4002:c05::236]:36126)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <leif.lindholm@linaro.org>)
-	id 1dDUa3-00009p-BA
-	for grub-devel@gnu.org; Wed, 24 May 2017 07:35:55 -0400
-Received: by mail-wm0-x22c.google.com with SMTP id b84so61781838wmh.0
-	for <grub-devel@gnu.org>; Wed, 24 May 2017 04:35:55 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linaro.org; s=google;
-	h=date:from:to:subject:message-id:references:mime-version
-	:content-disposition:in-reply-to:user-agent;
-	bh=XEXO3oDZr0da5b5jshqrh9ZMH9+TpTwA9XxfGe4iprg=;
-	b=QJ0TS1K/NUHduBEiPSi8WetQPV8M8Jl2g+QnzeCYSZK8yL7XaWlZ0qfXGocMEvSv5Z
-	GScOf2kgrvRiXQhq1U8jidd1Fhp9VZuTK9p5JBv330dfUKSN7j2Dru+MTBDEMT3dXnFz
-	76t9d/7+EhU7GjzdsBcWA3Rt1XEoDUqEMbyes=
+	(Exim 4.71) (envelope-from <adrian15sgd@gmail.com>)
+	id 1dDYC0-0000eS-9Q
+	for grub-devel@gnu.org; Wed, 24 May 2017 11:27:20 -0400
+Received: by mail-yw0-x236.google.com with SMTP id b68so90891220ywe.3
+	for <grub-devel@gnu.org>; Wed, 24 May 2017 08:27:20 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
+	h=mime-version:in-reply-to:references:from:date:message-id:subject:to; 
+	bh=HarAzsx3NcmG8kXBF7DVOLMpejUN9pvc8aoXyw8xhFE=;
+	b=ScZYvPhrDHfdKwlGOkacoL7bo1SLbTHUfQ/KIPfGfKacSQ1HBb8xehb8MDOTGKFFOE
+	5duRxDKOtqqV6mmhXRXIypQk3NeoA+sE6H8fvtQClDiqXL4Bb+DliASe200GnoqNsFCe
+	BUjKLOmjeE9/GqIu5ZHd1wku8Q/J2inJr83OWV29mIKLKWT/c4IPcyUnoq4s2EhofHlX
+	TtLHfWowB92Pd9GKaFMz+JNH6GxY5Nc67cmkYet+Rx6DnnuR8CN7tM1AjXPExaliLT5J
+	gYspUb5FtauWCX5pHMa+0d5xHa4xlYZmPVn5WTe+hxnqHZEeLMkkFwGFmZZDnoRLD99C
+	O/FA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20161025;
-	h=x-gm-message-state:date:from:to:subject:message-id:references
-	:mime-version:content-disposition:in-reply-to:user-agent;
-	bh=XEXO3oDZr0da5b5jshqrh9ZMH9+TpTwA9XxfGe4iprg=;
-	b=VQXzQeOtd9mx6zZzLOnkOIi/ndfmPWSOOlEO3r2qHQUHEHTDiRWN1F9YQ+48V2nI2K
-	HhwVUnJG39sSa0Pe0eW3JRMSLGSSM3j7vCNjRYOLD6hWwkNDJ/Ka5pXCh7Aj+WP7HWHs
-	UTB0oel84AmgR8Xj/FvBS14xij2hzRCHOIa5jirEYjDHbPjyaS6F9Pk+MVu7kMiT/URj
-	UKVKu719CFgEdgTx+Cq/PUwiux+sXb9oXRkxh2O3v7Ewpt0vuDh8Yv1od3I/y/4DOcRc
-	UMr1A2aXJ+zaqjZ2mlfQm/J26DqcgFckmEHE+XxHC/V+LDTpHP9ZgvCQ9Pccm+F+ynQf
-	yfmA==
-X-Gm-Message-State: AODbwcDk4HtCUF6IM206iHm66xBiYG8bj/kd9YKnvonOqnMXwcUDnY4h
-	4Ly8a2TS+0KIsN0stUhNtQ==
-X-Received: by 10.223.133.97 with SMTP id 88mr18870251wrh.166.1495625753739;
-	Wed, 24 May 2017 04:35:53 -0700 (PDT)
-Received: from bivouac.eciton.net (bivouac.eciton.net.
-	[2a00:1098:0:86:1000:23:0:2]) by smtp.gmail.com with ESMTPSA id
-	u76sm5337412wrb.27.2017.05.24.04.35.53 for <grub-devel@gnu.org>
-	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Wed, 24 May 2017 04:35:53 -0700 (PDT)
-Date: Wed, 24 May 2017 12:35:51 +0100
-From: Leif Lindholm <leif.lindholm@linaro.org>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: "arm_coreboot: Support DMA" breaks arm64
-Message-ID: <20170524113551.GF32240@bivouac.eciton.net>
-References: <CAF7UmSw0GfWDiLEwf2f6JnWrJ-Qpx3Rp1OZJ-DNUJx1VrerX3w@mail.gmail.com>
-	<CAEaD8JNBu87EbiWZYGREkeZYF+6fnOFrkKhxEW5doWfb7zUQhQ@mail.gmail.com>
+	h=x-gm-message-state:mime-version:in-reply-to:references:from:date
+	:message-id:subject:to;
+	bh=HarAzsx3NcmG8kXBF7DVOLMpejUN9pvc8aoXyw8xhFE=;
+	b=eVPafE4as6+J5ifs2WuJGaR31NQPRSiERm3YGy0fsRFhj7nJu4C32CE0PPq9BiLsgL
+	Sif7aJ96zC1gDrqlIhr0ktDyRs7ujW+zUpf9ywY2cypEfDX8J8VpstZmkxwZzRgumr+8
+	K7Q5RIYuZUTCYuq/F2UBywk3U/v/DlBVnFeFuedTJcBvPcTCA88p+VvwhzVNXijLL/Yu
+	b3HaapDahg5ivUo8oo0d0Ry/580YmFGvuOHMNm8YJ7sxBbAO01x7zkUndivqGRg3uqBa
+	9OAmLECh6m12PeVuc9TqRoCHoqT901i51lCz5QEb71kzc7HcR3UYiS0JAygkADzxtqJl
+	gf3w==
+X-Gm-Message-State: AODbwcAZtQpEj3bSeoVfAHHMn1dli5ujtvUwrBUFA/x3Htry2Jjj8kW9
+	rve1GmkXdf4lcyJAqQldSKFV0ba0SgGM
+X-Received: by 10.129.145.69 with SMTP id i66mr27045279ywg.229.1495639639198; 
+	Wed, 24 May 2017 08:27:19 -0700 (PDT)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CAEaD8JNBu87EbiWZYGREkeZYF+6fnOFrkKhxEW5doWfb7zUQhQ@mail.gmail.com>
-User-Agent: Mutt/1.5.23 (2014-03-12)
+Received: by 10.129.153.85 with HTTP; Wed, 24 May 2017 08:27:18 -0700 (PDT)
+In-Reply-To: <CAOv0b7mLCjnpnx3Q+NWRn5-5av6cPh5yOBs1PwRywY2Lg0g4fA@mail.gmail.com>
+References: <CAOv0b7mgZT0jWyVdsiWyB6huFNSS7oX=JaHBwat_y72fY0giZQ@mail.gmail.com>
+	<CAOv0b7=Y+QcTnyk1RSdHH-AViDsBVOXuPpPPEtVGPk7B6mjb8A@mail.gmail.com>
+	<CAOv0b7mzxgEKUQ-DNRNzMvkWLBpJC-N8NytzbCd6-VfdJNaO5g@mail.gmail.com>
+	<CAOv0b7=gFq=OMCc26bH2rU8vksdfz=UWrfS4ouT5sZHNCCB3Yw@mail.gmail.com>
+	<CAOv0b7=qzZTxsDRamL0WZ4zgSE19WQcwNay8EDyCGxgOM=69zw@mail.gmail.com>
+	<CAOv0b7ki1pit5HXHDnt3+JD_N-sqFETcoj6_4=K2C7+p6M6sdw@mail.gmail.com>
+	<CAOv0b7nRdsG3Jo8qmWPBS00x_Yo1K6oSL+9Mga8svzEftQw38Q@mail.gmail.com>
+	<CAOv0b7=jzD3XrmrbVCE=DHiPw6EPoPGVhsvRiY=s4Rx=GTPNzw@mail.gmail.com>
+	<CAOv0b7k2PKmGuj3Tno0L8pyG-80jwAR1afw4=+hnx89eSCPdLA@mail.gmail.com>
+	<CAOv0b7nMgs6Rckf9Cu7Vm0Eh1mHVVy1C=87ETE3ObLZO5KkFnQ@mail.gmail.com>
+	<CAOv0b7k3vojft09vnwy59BOPyh+WN2zLDL_OK3u4GP0xqmSWcg@mail.gmail.com>
+	<CAOv0b7ninTJ4v=p=45dv52zG-L-nRs5oriu5WiJeJqH2K6k6Sg@mail.gmail.com>
+	<CAOv0b7moEWmK2P7z9DKjG-C_GZYZdjZ8jRZY=AifCsqT8pxxbQ@mail.gmail.com>
+	<CAOv0b7nKyQgwcek0LWsGfaxxKLNoZm5ADw=jx7acB+ytDi2rvA@mail.gmail.com>
+	<CAOv0b7mLCjnpnx3Q+NWRn5-5av6cPh5yOBs1PwRywY2Lg0g4fA@mail.gmail.com>
+From: adrian15 adrian15 <adrian15sgd@gmail.com>
+Date: Wed, 24 May 2017 17:27:18 +0200
+Message-ID: <CAGkQCM0FQoCsPry9Ke=hxhSLQ-Cyzt4xB+OrT5=iPyORHQvYow@mail.gmail.com>
+Subject: Re: Adding spoken lenguages to the menu
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: multipart/alternative; boundary="001a114f8f5a68175d055046bd25"
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 2a00:1450:400c:c09::22c
+X-Received-From: 2607:f8b0:4002:c05::236
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -68,33 +77,105 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 24 May 2017 11:35:57 -0000
+X-List-Received-Date: Wed, 24 May 2017 15:27:22 -0000
 
-Apologies for delay, got knocked out by a bad cold.
+--001a114f8f5a68175d055046bd25
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Thu, May 11, 2017 at 06:33:34PM +0000, Vladimir 'phcoder' Serbinenko wrote:
-> > Thoughts?
-> >
-> I don't think that functions in cache.h are used outside of kernel on arm64
-> currently. We can just remove cache.h from the list of exported headers
+Hi Pol,
 
-That's true. So, would something like the below be acceptable?
+  I think we already do this in Super Grub2 Disk (
+https://github.com/supergrub/supergrub ) .
 
-/
-    Leif
+I did not implement the translation system myself so I don't know how
+exactly you would apply to a bare GNU/Grub system. Our translation
+documentation is here:
+https://github.com/supergrub/supergrub/blob/master/TRANSLATION .
+As far as I understand GNU/GRUB supports the use of PO files and by using
+$"some text" you make that text translatable depending on the $lang
+variable value.
 
-diff --git a/grub-core/Makefile.am b/grub-core/Makefile.am
-index 1045138..622f946 100644
---- a/grub-core/Makefile.am
-+++ b/grub-core/Makefile.am
-@@ -66,7 +66,9 @@ CLEANFILES += grub_script.yy.c grub_script.yy.h
+Probably the GNU/GRUB documentation has a chapter on menues translation too=
+.
 
- include $(srcdir)/Makefile.core.am
 
-+if !COND_arm64
- KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/cache.h
-+endif
- KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/command.h
- KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/device.h
- KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/disk.h
+2017-05-23 11:18 GMT+02:00 Pol Destroyerrocket <polmarcetsarda@gmail.com>:
+
+> Hi everyone who's taking the time to read this.
+>
+> First I should say that this is just an idea and I haven't read the whole
+> code yet
+>
+> The idea is to add a option to grub.cfg to select a language (default
+> English USA) to change the text displayed on the default menu.
+>
+> I will start working=E2=80=8B actively on it when summer arrives, because=
+ I'm a
+> student without any time for projects during the year.
+>
+> Any kind of help, documentation or advice will be appreciated=E2=80=8B!
+>
+> Thank you for your time!
+>
+> Pol M.
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+>
+>
+
+
+--=20
+Support free software. Donate to Super Grub Disk. Apoya el software libre.
+Dona a Super Grub Disk. http://www.supergrubdisk.org/index.php?pid=3D10
+
+--001a114f8f5a68175d055046bd25
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr">Hi Pol,<div><br></div><div>=C2=A0 I think we already do th=
+is in Super Grub2 Disk (=C2=A0<a href=3D"https://github.com/supergrub/super=
+grub">https://github.com/supergrub/supergrub</a> ) .</div><div><br></div><d=
+iv>I did not implement the translation system myself so I don&#39;t know ho=
+w exactly you would apply to a bare GNU/Grub system. Our translation docume=
+ntation is here:=C2=A0<a href=3D"https://github.com/supergrub/supergrub/blo=
+b/master/TRANSLATION">https://github.com/supergrub/supergrub/blob/master/TR=
+ANSLATION</a> .</div><div>As far as I understand GNU/GRUB supports the use =
+of PO files and by using $&quot;some text&quot; you make that text translat=
+able depending on the $lang variable value.</div><div><br></div><div>Probab=
+ly the GNU/GRUB documentation has a chapter on menues translation too.</div=
+><div><br></div></div><div class=3D"gmail_extra"><br><div class=3D"gmail_qu=
+ote">2017-05-23 11:18 GMT+02:00 Pol Destroyerrocket <span dir=3D"ltr">&lt;<=
+a href=3D"mailto:polmarcetsarda@gmail.com" target=3D"_blank">polmarcetsarda=
+@gmail.com</a>&gt;</span>:<br><blockquote class=3D"gmail_quote" style=3D"ma=
+rgin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex"><div dir=3D"au=
+to">Hi everyone who&#39;s taking the time to read this.<div dir=3D"auto"><b=
+r></div><div dir=3D"auto">First I should say that this is just an idea and =
+I haven&#39;t read the whole code yet</div><div dir=3D"auto"><br></div><div=
+ dir=3D"auto">The idea is to add a option to grub.cfg to select a language =
+(default English USA) to change the text displayed on the default menu.</di=
+v><div dir=3D"auto"><br></div><div dir=3D"auto">I will start working=E2=80=
+=8B actively on it when summer arrives, because I&#39;m a student without a=
+ny time for projects during the year.</div><div dir=3D"auto"><br></div><div=
+ dir=3D"auto">Any kind of help, documentation or advice will be appreciated=
+=E2=80=8B!</div><div dir=3D"auto"><br></div><div dir=3D"auto">Thank you for=
+ your time!</div><div dir=3D"auto"><br></div><div dir=3D"auto">Pol M.</div>=
+</div>
+<br>______________________________<wbr>_________________<br>
+Grub-devel mailing list<br>
+<a href=3D"mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br>
+<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
+rrer" target=3D"_blank">https://lists.gnu.org/mailman/<wbr>listinfo/grub-de=
+vel</a><br>
+<br></blockquote></div><br><br clear=3D"all"><div><br></div>-- <br><div cla=
+ss=3D"gmail_signature" data-smartmail=3D"gmail_signature">Support free soft=
+ware. Donate to Super Grub Disk. Apoya el software libre. Dona a Super Grub=
+ Disk. <a href=3D"http://www.supergrubdisk.org/index.php?pid=3D10" target=
+=3D"_blank">http://www.supergrubdisk.org/index.php?pid=3D10</a></div>
+</div>
+
+--001a114f8f5a68175d055046bd25--
 
