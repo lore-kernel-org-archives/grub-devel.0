@@ -1,63 +1,57 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1dFj44-0007HD-4x
-	for mharc-grub-devel@gnu.org; Tue, 30 May 2017 11:28:08 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:42737)
+	id 1dFjfq-0005mc-9b
+	for mharc-grub-devel@gnu.org; Tue, 30 May 2017 12:07:10 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:56447)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1dFj42-0007F8-7G
-	for grub-devel@gnu.org; Tue, 30 May 2017 11:28:07 -0400
+	(envelope-from <phcoder@gmail.com>) id 1dFjfl-0005iW-Si
+	for grub-devel@gnu.org; Tue, 30 May 2017 12:07:06 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1dFj41-0003xS-7A
-	for grub-devel@gnu.org; Tue, 30 May 2017 11:28:06 -0400
-Received: from mail-wm0-x229.google.com ([2a00:1450:400c:c09::229]:35506)
+	(envelope-from <phcoder@gmail.com>) id 1dFjfk-0007r9-QU
+	for grub-devel@gnu.org; Tue, 30 May 2017 12:07:05 -0400
+Received: from mail-yw0-x22f.google.com ([2607:f8b0:4002:c05::22f]:35745)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <leif.lindholm@linaro.org>)
-	id 1dFj40-0003wB-W6
-	for grub-devel@gnu.org; Tue, 30 May 2017 11:28:05 -0400
-Received: by mail-wm0-x229.google.com with SMTP id b84so95336787wmh.0
-	for <grub-devel@gnu.org>; Tue, 30 May 2017 08:28:04 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linaro.org; s=google;
-	h=date:from:to:subject:message-id:references:mime-version
-	:content-disposition:in-reply-to:user-agent;
-	bh=gBKr0LkM8U0mPn9lS49KAZ/ysRoUp8hLxRWDpYsPN9k=;
-	b=eUatzkMk8ldUV901CoHkxL/zlWyIGaiwS4x4jnhYQmTThSjHC+46szJ7yL8+lcLf1f
-	XCMedItLVyiV1yN001QLkTFrjTt72la/lzBD7y8DvWCjaJWF920ObgbBYFUQ10903nLn
-	tPB41B7Qv8cWBP0RG69MVPIrD+JFYQEL/3WcA=
+	(Exim 4.71) (envelope-from <phcoder@gmail.com>) id 1dFjfk-0007r0-Lj
+	for grub-devel@gnu.org; Tue, 30 May 2017 12:07:04 -0400
+Received: by mail-yw0-x22f.google.com with SMTP id l74so42086583ywe.2
+	for <grub-devel@gnu.org>; Tue, 30 May 2017 09:07:04 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
+	h=mime-version:references:in-reply-to:from:date:message-id:subject:to; 
+	bh=/3X97xwbQnv8U4DMZOeFE6RhHjeFlmSyPbhpCzutvsg=;
+	b=iwoEQ7XksQJ4I8HqRWKdfYSeqBnQnjHhcizcL60fRNtZwW9slHDcD4DpussjSzkT0a
+	u+8M5dpApk+cwtqhBIsjP6O92B+7smo7bYpncV74RLLJo+FFXRLfhhon+4Uvzkg31IBh
+	tu5PYrauAPfGlv3QtrkRbw1cAUEGp5fRUx16PfBSm5BOyF7lQZkFbzBT1SnyoJ1PsCkS
+	DjTTO7uHDnFgELG0+fOSsC8t99Am/UDkYft+9sLOW6kysG8rLympn9F9QSn5KRjZb9hf
+	CQylxZjZ2n4S0UtD1urNgwGa/4ee0I1K2/1cw8ONe8ZqVA+GJjtraNtJlSA3MbDffgMs
+	Hfcw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20161025;
-	h=x-gm-message-state:date:from:to:subject:message-id:references
-	:mime-version:content-disposition:in-reply-to:user-agent;
-	bh=gBKr0LkM8U0mPn9lS49KAZ/ysRoUp8hLxRWDpYsPN9k=;
-	b=lIs8q4HiJ0FrsC4GCJqwcn1ueiF9/V5dj0Bk/E5fAYLGOBiH2P/QLAnSie22NN9yop
-	QLm8tjZkegrpoPhI48Wbq/Ctkxk4vv3jSEbfTJUJZeRp30NM4UcajEIfcYQ+vk2KVbZL
-	lmoquccZHDsHQP+Z4nDmDYArIJjTubc2U9FgV+56DBjg1Tmflruy32fXWwLu/eSSoB+B
-	OwF0P7zqqHLPhIR2IJVL7VsOpxqk+NnNGbla3Q9e+2WpCRSZLLxaUtnPHLXPYgNZo+64
-	aRc+VNhvTAWUd5GqF67h+jJwlTZKMVuk6R4bwOD7pGjbsGokNEd/hjjlsr/DTbMp52HG
-	XafA==
-X-Gm-Message-State: AODbwcA8MRVgVuA+Ol9PtsMADNaVXz7qhU9Tk6TylTRLsjeSHwOQeTSx
-	Uo5YTZJa9xrboRztFA1Bow==
-X-Received: by 10.28.131.15 with SMTP id f15mr2053546wmd.47.1496158083429;
-	Tue, 30 May 2017 08:28:03 -0700 (PDT)
-Received: from bivouac.eciton.net (bivouac.eciton.net.
-	[2a00:1098:0:86:1000:23:0:2]) by smtp.gmail.com with ESMTPSA id
-	p139sm12990634wmg.14.2017.05.30.08.28.02 for <grub-devel@gnu.org>
-	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Tue, 30 May 2017 08:28:02 -0700 (PDT)
-Date: Tue, 30 May 2017 16:28:01 +0100
-From: Leif Lindholm <leif.lindholm@linaro.org>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: "arm_coreboot: Support DMA" breaks arm64
-Message-ID: <20170530152801.GN32240@bivouac.eciton.net>
+	h=x-gm-message-state:mime-version:references:in-reply-to:from:date
+	:message-id:subject:to;
+	bh=/3X97xwbQnv8U4DMZOeFE6RhHjeFlmSyPbhpCzutvsg=;
+	b=YhTRT82Ij2zogWnhyU4Wicauj/GG/Zbb+yA9QWNIwa8QzBDCnIFPrIP9MTClFqy2wk
+	S7u/s2BcBGv0XFQOiZwUooNQ2JYFtJC7sFKgNHM1AX4XRwOzN3YtaGdEKB9sPX23UnB1
+	PtHI3BhQZBjqzUCQkf7METEMI2A9t8LQE/5bmrd8B831HDShJElbeQpog2Z30eAfCL2U
+	rdRme/pBVpUAYFxjszXp3jnCEoB6VKVc3e3oxNl41VWwNqRojycOuLFo83fgkK2/5rxE
+	RaIUz9k/KVlu8Tw3E1ny7SNcNlU4DrNZPlQaw1iIVPlKFzyJj62GFp+uCu/DVfA7XJDE
+	89WQ==
+X-Gm-Message-State: AODbwcAV5zw4L0FAwM1DI/9siTE/FnN5TIiKBztgQuk9ODe/t7kz6q2U
+	zIx61zwwi/Etc5UxodU/szJXjpdAnbtp
+X-Received: by 10.13.251.196 with SMTP id l187mr13066106ywf.78.1496160423388; 
+	Tue, 30 May 2017 09:07:03 -0700 (PDT)
+MIME-Version: 1.0
 References: <CAF7UmSw0GfWDiLEwf2f6JnWrJ-Qpx3Rp1OZJ-DNUJx1VrerX3w@mail.gmail.com>
 	<CAEaD8JNBu87EbiWZYGREkeZYF+6fnOFrkKhxEW5doWfb7zUQhQ@mail.gmail.com>
 	<20170524113551.GF32240@bivouac.eciton.net>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
 In-Reply-To: <20170524113551.GF32240@bivouac.eciton.net>
-User-Agent: Mutt/1.5.23 (2014-03-12)
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+Date: Tue, 30 May 2017 16:06:52 +0000
+Message-ID: <CAEaD8JO36xqScQEu=p7+MV=ucUCNYbEPoyoFEbWZHDCf7yaGXQ@mail.gmail.com>
+Subject: Re: "arm_coreboot: Support DMA" breaks arm64
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: multipart/alternative; boundary="94eb2c080a129065490550bffe0d"
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 2a00:1450:400c:c09::229
+X-Received-From: 2607:f8b0:4002:c05::22f
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -69,40 +63,99 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 30 May 2017 15:28:07 -0000
+X-List-Received-Date: Tue, 30 May 2017 16:07:08 -0000
 
-On Wed, May 24, 2017 at 12:35:51PM +0100, Leif Lindholm wrote:
+--94eb2c080a129065490550bffe0d
+Content-Type: text/plain; charset="UTF-8"
+
+LGTM
+
+On Wed, May 24, 2017, 13:36 Leif Lindholm <leif.lindholm@linaro.org> wrote:
+
 > Apologies for delay, got knocked out by a bad cold.
-> 
-> On Thu, May 11, 2017 at 06:33:34PM +0000, Vladimir 'phcoder' Serbinenko wrote:
+>
+> On Thu, May 11, 2017 at 06:33:34PM +0000, Vladimir 'phcoder' Serbinenko
+> wrote:
 > > > Thoughts?
 > > >
-> > I don't think that functions in cache.h are used outside of kernel on arm64
+> > I don't think that functions in cache.h are used outside of kernel on
+> arm64
 > > currently. We can just remove cache.h from the list of exported headers
-> 
+>
 > That's true. So, would something like the below be acceptable?
-
-Or would a new AM_CONDITIONAL be preferable?
-Once the 32/64-bit ARM UEFI linux loaders are unified, the same change
-should probably be made for the 32-bit port, so there is a case for
-doing it that way.
-Maybe COND_efi? Although that could require a workaround for ia64.
-
-/
-    Leif
-
+>
+> /
+>     Leif
+>
 > diff --git a/grub-core/Makefile.am b/grub-core/Makefile.am
 > index 1045138..622f946 100644
 > --- a/grub-core/Makefile.am
 > +++ b/grub-core/Makefile.am
 > @@ -66,7 +66,9 @@ CLEANFILES += grub_script.yy.c grub_script.yy.h
-> 
+>
 >  include $(srcdir)/Makefile.core.am
-> 
+>
 > +if !COND_arm64
 >  KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/cache.h
 > +endif
 >  KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/command.h
 >  KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/device.h
 >  KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/disk.h
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+>
+
+--94eb2c080a129065490550bffe0d
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+LGTM<br><br><div class=3D"gmail_quote"><div dir=3D"ltr">On Wed, May 24, 201=
+7, 13:36 Leif Lindholm &lt;<a href=3D"mailto:leif.lindholm@linaro.org">leif=
+.lindholm@linaro.org</a>&gt; wrote:<br></div><blockquote class=3D"gmail_quo=
+te" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex"=
+>Apologies for delay, got knocked out by a bad cold.<br>
+<br>
+On Thu, May 11, 2017 at 06:33:34PM +0000, Vladimir &#39;phcoder&#39; Serbin=
+enko wrote:<br>
+&gt; &gt; Thoughts?<br>
+&gt; &gt;<br>
+&gt; I don&#39;t think that functions in cache.h are used outside of kernel=
+ on arm64<br>
+&gt; currently. We can just remove cache.h from the list of exported header=
+s<br>
+<br>
+That&#39;s true. So, would something like the below be acceptable?<br>
+<br>
+/<br>
+=C2=A0 =C2=A0 Leif<br>
+<br>
+diff --git a/grub-core/Makefile.am b/grub-core/Makefile.am<br>
+index 1045138..622f946 100644<br>
+--- a/grub-core/Makefile.am<br>
++++ b/grub-core/Makefile.am<br>
+@@ -66,7 +66,9 @@ CLEANFILES +=3D grub_script.yy.c grub_script.yy.h<br>
+<br>
+=C2=A0include $(srcdir)/<a href=3D"http://Makefile.core.am" rel=3D"noreferr=
+er" target=3D"_blank">Makefile.core.am</a><br>
+<br>
++if !COND_arm64<br>
+=C2=A0KERNEL_HEADER_FILES +=3D $(top_srcdir)/include/grub/cache.h<br>
++endif<br>
+=C2=A0KERNEL_HEADER_FILES +=3D $(top_srcdir)/include/grub/command.h<br>
+=C2=A0KERNEL_HEADER_FILES +=3D $(top_srcdir)/include/grub/device.h<br>
+=C2=A0KERNEL_HEADER_FILES +=3D $(top_srcdir)/include/grub/disk.h<br>
+<br>
+_______________________________________________<br>
+Grub-devel mailing list<br>
+<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank">Grub-devel@gnu.org<=
+/a><br>
+<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
+rrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/grub-devel</=
+a><br>
+</blockquote></div>
+
+--94eb2c080a129065490550bffe0d--
 
