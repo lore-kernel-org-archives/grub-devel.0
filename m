@@ -1,74 +1,53 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1dGFSZ-00037l-UV
-	for mharc-grub-devel@gnu.org; Wed, 31 May 2017 22:03:35 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:58715)
+	id 1dGk1S-0003vy-Oe
+	for mharc-grub-devel@gnu.org; Fri, 02 Jun 2017 06:41:38 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:57298)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jordan.uggla@gmail.com>) id 1dGFSX-00036Q-6z
-	for grub-devel@gnu.org; Wed, 31 May 2017 22:03:34 -0400
+	(envelope-from <daniel.kiper@oracle.com>) id 1dGk1Q-0003vr-7I
+	for grub-devel@gnu.org; Fri, 02 Jun 2017 06:41:37 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jordan.uggla@gmail.com>) id 1dGFSV-0001CY-Q0
-	for grub-devel@gnu.org; Wed, 31 May 2017 22:03:33 -0400
-Received: from mail-io0-x231.google.com ([2607:f8b0:4001:c06::231]:33388)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <jordan.uggla@gmail.com>)
-	id 1dGFSV-0001C2-LT
-	for grub-devel@gnu.org; Wed, 31 May 2017 22:03:31 -0400
-Received: by mail-io0-x231.google.com with SMTP id p24so25296353ioi.0
-	for <grub-devel@gnu.org>; Wed, 31 May 2017 19:03:28 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
-	h=mime-version:in-reply-to:references:from:date:message-id:subject:to
-	:content-transfer-encoding;
-	bh=+POdsXcMFlRF+ADoM7Yuxwf6vc/RFzPnTlIUMsQFzek=;
-	b=EWAnwx1DkviHWXxGvOVyPslXEUtHj7mDlMOwcs8t3Wm33aSxE+yquhbJggbFh7c0rz
-	DD9TjemFRQae3hu4OkXDUsoQ24lHzQaZBP6p7CtbAWtVmJV1m2H3ulGQxcorHQlc+cc4
-	bvQ5lbXODWXvMP4xARQCWRDBwdVN2VfZucAqwqBva5pwNu7j8S+jEsheZxJrA4L1UJRe
-	WOsmnF4tQN3psZZNm3YbZB18JTIqfrfanG2kVIDr2fog7fJWzuq7P4wAHpci8ivfwJaw
-	XgY4Yh5AS5w+MneOnDQkEOBL2SWY7WdK8B4MkgpPfNdeLmm0lRS6HYSBST43qtzvJh2o
-	Klig==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20161025;
-	h=x-gm-message-state:mime-version:in-reply-to:references:from:date
-	:message-id:subject:to:content-transfer-encoding;
-	bh=+POdsXcMFlRF+ADoM7Yuxwf6vc/RFzPnTlIUMsQFzek=;
-	b=ZfWedP+IuPg7+a6Q7XSi7UDzq9pD7ptDnHn/iowBpXq/WS4/TydUylZDOEvOUFrHKs
-	qLpkfZFBeX3quH9N3ZJRssEbz4ywSNY5r1g73+d9Pb34oHySzdXB0DUiY8nZ5s1EGvfT
-	6ApFhBq6Ad1C8UHf1CgWKBc2uDwViIgq7Sp2kL48eHt5ezQYMYdr3wwd0CWiZqXmiBl5
-	ECoUNgG5iktDaRe0xX7i81RFDYtzfpjZmzsNdLRrJwr+6bimVCd/GM3XFOFGMDAH31fc
-	lE4HdP6jJfxAQrzQVvtCXd1lB8cS+rTDFJedhblNzucpgRg266znNPwWKTpyq6OwQeMz
-	zcPA==
-X-Gm-Message-State: AODbwcASPnXs7BuAlsZKEVAEEv6XYux3M2yLmMH5aDk64ID1Htd14N5V
-	w6JJvRSCoVDuaohFAYl4OUCSy7yCrcc2
-X-Received: by 10.107.187.135 with SMTP id l129mr24683766iof.219.1496282607416;
-	Wed, 31 May 2017 19:03:27 -0700 (PDT)
+	(envelope-from <daniel.kiper@oracle.com>) id 1dGk1N-0003by-3M
+	for grub-devel@gnu.org; Fri, 02 Jun 2017 06:41:36 -0400
+Received: from aserp1040.oracle.com ([141.146.126.69]:31231)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <daniel.kiper@oracle.com>)
+	id 1dGk1M-0003YX-QN
+	for grub-devel@gnu.org; Fri, 02 Jun 2017 06:41:33 -0400
+Received: from aserv0022.oracle.com (aserv0022.oracle.com [141.146.126.234])
+	by aserp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
+	ESMTP id v52AfRNB029785
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Fri, 2 Jun 2017 10:41:27 GMT
+Received: from userv0121.oracle.com (userv0121.oracle.com [156.151.31.72])
+	by aserv0022.oracle.com (8.14.4/8.14.4) with ESMTP id v52AfQZx031869
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256
+	verify=OK); Fri, 2 Jun 2017 10:41:27 GMT
+Received: from abhmp0008.oracle.com (abhmp0008.oracle.com [141.146.116.14])
+	by userv0121.oracle.com (8.14.4/8.13.8) with ESMTP id v52AfQEp005726;
+	Fri, 2 Jun 2017 10:41:26 GMT
+Received: from olila.local.net-space.pl (/10.175.213.193)
+	by default (Oracle Beehive Gateway v4.0)
+	with ESMTP ; Fri, 02 Jun 2017 03:41:25 -0700
+Date: Fri, 2 Jun 2017 12:41:21 +0200
+From: Daniel Kiper <daniel.kiper@oracle.com>
+To: Eric Snowberg <eric.snowberg@oracle.com>
+Cc: grub-devel@gnu.org, phcoder@gmail.com, alexander.burmashev@oracle.com,
+	arvidjaar@gmail.com
+Subject: Re: [PATCH] parser: Remove escape from the state transitions
+Message-ID: <20170602104121.GI19333@olila.local.net-space.pl>
+References: <1496182072-146693-1-git-send-email-eric.snowberg@oracle.com>
 MIME-Version: 1.0
-Received: by 10.79.68.2 with HTTP; Wed, 31 May 2017 19:02:46 -0700 (PDT)
-In-Reply-To: <CAGkQCM0FQoCsPry9Ke=hxhSLQ-Cyzt4xB+OrT5=iPyORHQvYow@mail.gmail.com>
-References: <CAOv0b7mgZT0jWyVdsiWyB6huFNSS7oX=JaHBwat_y72fY0giZQ@mail.gmail.com>
-	<CAOv0b7=Y+QcTnyk1RSdHH-AViDsBVOXuPpPPEtVGPk7B6mjb8A@mail.gmail.com>
-	<CAOv0b7mzxgEKUQ-DNRNzMvkWLBpJC-N8NytzbCd6-VfdJNaO5g@mail.gmail.com>
-	<CAOv0b7=gFq=OMCc26bH2rU8vksdfz=UWrfS4ouT5sZHNCCB3Yw@mail.gmail.com>
-	<CAOv0b7=qzZTxsDRamL0WZ4zgSE19WQcwNay8EDyCGxgOM=69zw@mail.gmail.com>
-	<CAOv0b7ki1pit5HXHDnt3+JD_N-sqFETcoj6_4=K2C7+p6M6sdw@mail.gmail.com>
-	<CAOv0b7nRdsG3Jo8qmWPBS00x_Yo1K6oSL+9Mga8svzEftQw38Q@mail.gmail.com>
-	<CAOv0b7=jzD3XrmrbVCE=DHiPw6EPoPGVhsvRiY=s4Rx=GTPNzw@mail.gmail.com>
-	<CAOv0b7k2PKmGuj3Tno0L8pyG-80jwAR1afw4=+hnx89eSCPdLA@mail.gmail.com>
-	<CAOv0b7nMgs6Rckf9Cu7Vm0Eh1mHVVy1C=87ETE3ObLZO5KkFnQ@mail.gmail.com>
-	<CAOv0b7k3vojft09vnwy59BOPyh+WN2zLDL_OK3u4GP0xqmSWcg@mail.gmail.com>
-	<CAOv0b7ninTJ4v=p=45dv52zG-L-nRs5oriu5WiJeJqH2K6k6Sg@mail.gmail.com>
-	<CAOv0b7moEWmK2P7z9DKjG-C_GZYZdjZ8jRZY=AifCsqT8pxxbQ@mail.gmail.com>
-	<CAOv0b7nKyQgwcek0LWsGfaxxKLNoZm5ADw=jx7acB+ytDi2rvA@mail.gmail.com>
-	<CAOv0b7mLCjnpnx3Q+NWRn5-5av6cPh5yOBs1PwRywY2Lg0g4fA@mail.gmail.com>
-	<CAGkQCM0FQoCsPry9Ke=hxhSLQ-Cyzt4xB+OrT5=iPyORHQvYow@mail.gmail.com>
-From: Jordan Uggla <jordan.uggla@gmail.com>
-Date: Wed, 31 May 2017 19:02:46 -0700
-Message-ID: <CAHh2SORiQKKnj8D=tBdq8MPKbAbz-2Xi=0esa5Ues-pR3CJ6vQ@mail.gmail.com>
-Subject: Re: Adding spoken lenguages to the menu
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <1496182072-146693-1-git-send-email-eric.snowberg@oracle.com>
+User-Agent: Mutt/1.5.21 (2010-09-15)
+X-Source-IP: aserv0022.oracle.com [141.146.126.234]
 Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 2607:f8b0:4001:c06::231
+X-MIME-Autoconverted: from 8bit to quoted-printable by aserp1040.oracle.com id
+	v52AfRNB029785
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
+	[fuzzy]
+X-Received-From: 141.146.126.69
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -80,146 +59,72 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 01 Jun 2017 02:03:34 -0000
+X-List-Received-Date: Fri, 02 Jun 2017 10:41:37 -0000
 
-On Wed, May 24, 2017 at 8:27 AM, adrian15 adrian15
-<adrian15sgd@gmail.com> wrote:
-> Hi Pol,
+On Tue, May 30, 2017 at 04:07:52PM -0600, Eric Snowberg wrote:
+> Remove GRUB_PARSER_STATE_ESC with state GRUB_PARSER_STATE_TEXT from
+> the list of not allowed characters.
 >
->   I think we already do this in Super Grub2 Disk (
-> https://github.com/supergrub/supergrub ) .
+> This fixes a problem where a properly escaped comma is in the disk path.
 >
-> I did not implement the translation system myself so I don't know how
-> exactly you would apply to a bare GNU/Grub system. Our translation
-> documentation is here:
-> https://github.com/supergrub/supergrub/blob/master/TRANSLATION .
-> As far as I understand GNU/GRUB supports the use of PO files and by using
-> $"some text" you make that text translatable depending on the $lang varia=
-ble
-> value.
+> For example: /pci@306/pci@1/LSI,mrsas@0/disk@0:a
 >
-> Probably the GNU/GRUB documentation has a chapter on menues translation t=
-oo.
+> During grub install, the search.fs_uuid is correctly stored in the
+> core.img.
+>
+> As seen here:
+>
+>  001e380: 7365 6172 6368 2e66 735f 7575 6964 2039  search.fs_uuid 9
+>  001e390: 6462 6137 6333 362d 6431 6432 2d34 6163  dba7c36-d1d2-4ac
+>  001e3a0: 642d 6135 3037 2d30 3634 6132 3462 3538  d-a507-064a24b58
+>  001e3b0: 3666 3420 726f 6f74 2069 6565 6531 3237  6f4 root ieee127
+>  001e3c0: 352f 2f70 6369 4033 3036 2f70 6369 4031  5//pci@306/pci@1
+>  001e3d0: 2f4c 5349 5c2c 6d72 7361 7340 302f 6469  /LSI\,mrsas@0/di
+>  001e3e0: 736b 4030 3a61 200a 7365 7420 7072 6566  sk@0:a .set pref
+>  001e3f0: 6978 3d28 2472 6f6f 7429 272f 6772 7562  ix=3D($root)'/grub
+>  001e400: 3227 0a00 0000 0000 0000 0003 0000 0010  2'..............
+>  001e410: 2f67 7275 6232 0000                      /grub2..
+>
+> Before this change the following args would be sent to
+> grub_cmd_do_search:
+>
+> key: 9dba7c36-d1d2-4acd-a507-064a24b586f4
+> var: root
+> hint: ieee1275//pci@306/pci@1/LSI,mrsas@0/disk@0:a
+>
+> The hint above is not correct.  It should be:
+>
+> hint: ieee1275//pci@306/pci@1/LSI\,mrsas@0/disk@0:a
+>
+> Later on, when it tries to use this disk, it incorrectly truncates
+> the device name since the comma isn=E2=80=99t escaped and tries to do t=
+he
+> grub_disk_open with ieee1275//pci@306/pci@1/LSI.
+>
+> Signed-off-by: Eric Snowberg <eric.snowberg@oracle.com>
+> ---
+>  grub-core/kern/parser.c |    1 -
+>  1 files changed, 0 insertions(+), 1 deletions(-)
+>
+> diff --git a/grub-core/kern/parser.c b/grub-core/kern/parser.c
+> index 78175aa..be88baa 100644
+> --- a/grub-core/kern/parser.c
+> +++ b/grub-core/kern/parser.c
+> @@ -30,7 +30,6 @@ static struct grub_parser_state_transition state_tran=
+sitions[] =3D {
+>    {GRUB_PARSER_STATE_TEXT, GRUB_PARSER_STATE_QUOTE, '\'', 0},
+>    {GRUB_PARSER_STATE_TEXT, GRUB_PARSER_STATE_DQUOTE, '\"', 0},
+>    {GRUB_PARSER_STATE_TEXT, GRUB_PARSER_STATE_VAR, '$', 0},
+> -  {GRUB_PARSER_STATE_TEXT, GRUB_PARSER_STATE_ESC, '\\', 0},
 
-Indeed, Super GRUB2 Disk allows you to change language at the main
-menu and have all menus, and messages from grub, be translated into
-the chosen language. I implemented this support and would be happy to
-help you implement the same for upstream grub. SG2D uses unpatched
-upstream grub (at least last I checked) and so the infrastructure is
-already there. In fact, to get all of grub's interface other than the
-menu to be translated all you need to do is change the $lang
-environment variable.
+I have a feeling that this way you break parser for everybody. Could you
+explain why it is valid for all? Or if issue is specific for SPARC only
+please fix it in SPARC related code (e.g. store unescaped form in core.im=
+g).
+I would prefer to not touch this file if we fix something only for one pl=
+atform.
 
-I haven't looked at this for years and I don't have time to check the
-code at the moment, but from memory here are the areas that need
-changing to be able to select a language at the grub menu:
+Daniel
 
-1: Right now translation of menuentries is done at grub-mkconfig time
-rather than boot time. All other messages (like error messages, the
-text above and below the menu, etc) are actually already translated at
-boot time using gettext. grub-script (the language grub.cfgs are
-written in) supports gettext as well, though currently that support is
-not used with the grub-mkconfig generated grub.cfg. The support for
-gettext in grub-script is used with the $"Some string to translate
-here" syntax. For example as long as the Spanish locale (stored in
-es.mo) has the string "Enable GRUB2's LVM support" translated then the
-following code:
-
-echo $"Enable GRUB2's LVM support"
-
-Will print "Activa soporte LVM de GRUB2"
-
-(Which is an example menuentry title from Super GRUB2 Disk.)
-
-This is the same syntax supported by bash, but most people
-(rightfully) don't use it due to security issues. grub-script's
-implementation was made to avoid those security problems by (possibly
-among other things) limiting it so that the only variables that can be
-expanded from the translated string (msgstr) are variables that are
-included in the string found in the source code (msgid).
-
-So "all" you need to do, is replace the areas of grub-mkconfig that
-spit out menuentry titles (and the few strings echoed in the grub.cfg)
-so that rather than using gettext and expanding variable in
-/etc/grub.d/10_linux variables to output a grub.cfg entry like:
-
-menuentry "Debian GNU/Linux mit Linux 4.11" { ...
-
-You would make grub-mkconfig output a set of lines like:
-
-grub_distributor=3D"Debian"
-linux_version=3D"4.11"
-menuentry $"$grub_distributor GNU/Linux with Linux $linux_version" { ...
-
-Which, with lang=3Dde, would show "Debian GNU/Linux mit Linux 4.11" in
-the grub menu, and with lang=3Des might show "Debian GNU/Linux con Linux
-4.11".
-
-Major obstacles I foresee in this are
-
-1: This will be yet another layer of shell quoting within shell
-quoting from grub-mkconfig. This will have readability, stability
-(things shouldn't break when an msgstr includes a quotation mark) and
-security implications. We've had multiple problems related to properly
-escaping quotes in translations in grub-mkconfig in the past. Let's
-try not to repeat that mistake again.
-
-2: Readability of the grub.cfg. I think that we can all agree that
-menuentry $"$grub_distributor GNU/Linux with Linux $linux_version" is
-not fun to read. grub-mkconfig already creates a grub.cfg that is very
-intimidating and hard to understand for grub users. I think the long
-complicated grub.cfgs created by grub-mkconfig are a large part of why
-people think that grub is "too complicated". I hope that there is some
-way to achieve translation at boot time without making the situation
-of grub.cfg readability much worse than it already is.
-
-3: In my above example I added two variables, $grub_distributor and
-$linux_version. We're likely going to need to have a discussion about
-namespacing variables used in the grub.cfg so that we don't get
-conflicts with people's additions in places like custom.cfg. Also, you
-should be on the lookout for security implications of expanding
-variables even if you do get all of the quoting correct in the
-grub-mkconfig step.
-
-4: menuentry creates a new context for environment variables, similar
-to a subshell / subprocess in bash. That means that if you want to
-change $lang in a menuentry, the following will alone will *not* work:
-
-lang=3Den
-menuentry "Espa=C3=B1ol" {
-  lang=3Des
-}
-
-because your menuentry will create a new context with a *copy* of
-$lang, will change that copy, then will exit destroying the changed
-copy and leaving you back with $lang having a value of "en". Super
-GRUB2 Disk works around this by using configfile within the menuentry
-to re-load the grub.cfg within the new context. This means that if you
-change languages 20 times you will be 21 layers deep in submenus and
-contexts (which users will only notice if they press escape to go to
-the previous menu, or possibly cause an overflow if they're really
-ambitious). I figured that was good enough for SG2D, but it's probably
-not good enough for upstream grub. Now that I've said all that, it
-looks like $lang may be special in this regard since quick test showed
-that such a menuentry actually *did* successfully change the language
-used for grub's interface. This may be a bug, or may be me
-misunderstanding something.
-
-5: Even if the above weren't the case, I can't see how re-executing
-the grub.cfg after a language change can be avoided since you need to
-re-run each menuentry command such that the title will expand to the
-new different translation.
-
-I don't have a lot of free time at the moment (I shouldn't have spent
-it on this message in the first place to be honest) but I'll try to
-help when I can and if you want to take code from Super GRUB2 Disk
-that I wrote I am willing to say that my copyright assignment to grub
-covers that code as well. That said 1: I Am Not A Lawer, 2: Do *not*
-copy any code from SG2D or anywhere else without clearly stating where
-it came from when you submit it to grub.
-
-I hope that helps and I really hope you're able to add this feature!
-
---=20
-Jordan Uggla (Jordan_U on irc.freenode.net)
+PS Next time please CC on the patch Alex and Andrei too.
 
