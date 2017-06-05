@@ -1,53 +1,64 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1dGk1S-0003vy-Oe
-	for mharc-grub-devel@gnu.org; Fri, 02 Jun 2017 06:41:38 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:57298)
+	id 1dHp3G-00033a-ID
+	for mharc-grub-devel@gnu.org; Mon, 05 Jun 2017 06:15:58 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:39502)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1dGk1Q-0003vr-7I
-	for grub-devel@gnu.org; Fri, 02 Jun 2017 06:41:37 -0400
+	(envelope-from <leif.lindholm@linaro.org>) id 1dHp3E-00032G-6E
+	for grub-devel@gnu.org; Mon, 05 Jun 2017 06:15:57 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1dGk1N-0003by-3M
-	for grub-devel@gnu.org; Fri, 02 Jun 2017 06:41:36 -0400
-Received: from aserp1040.oracle.com ([141.146.126.69]:31231)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <daniel.kiper@oracle.com>)
-	id 1dGk1M-0003YX-QN
-	for grub-devel@gnu.org; Fri, 02 Jun 2017 06:41:33 -0400
-Received: from aserv0022.oracle.com (aserv0022.oracle.com [141.146.126.234])
-	by aserp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
-	ESMTP id v52AfRNB029785
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Fri, 2 Jun 2017 10:41:27 GMT
-Received: from userv0121.oracle.com (userv0121.oracle.com [156.151.31.72])
-	by aserv0022.oracle.com (8.14.4/8.14.4) with ESMTP id v52AfQZx031869
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256
-	verify=OK); Fri, 2 Jun 2017 10:41:27 GMT
-Received: from abhmp0008.oracle.com (abhmp0008.oracle.com [141.146.116.14])
-	by userv0121.oracle.com (8.14.4/8.13.8) with ESMTP id v52AfQEp005726;
-	Fri, 2 Jun 2017 10:41:26 GMT
-Received: from olila.local.net-space.pl (/10.175.213.193)
-	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Fri, 02 Jun 2017 03:41:25 -0700
-Date: Fri, 2 Jun 2017 12:41:21 +0200
-From: Daniel Kiper <daniel.kiper@oracle.com>
-To: Eric Snowberg <eric.snowberg@oracle.com>
-Cc: grub-devel@gnu.org, phcoder@gmail.com, alexander.burmashev@oracle.com,
-	arvidjaar@gmail.com
-Subject: Re: [PATCH] parser: Remove escape from the state transitions
-Message-ID: <20170602104121.GI19333@olila.local.net-space.pl>
-References: <1496182072-146693-1-git-send-email-eric.snowberg@oracle.com>
+	(envelope-from <leif.lindholm@linaro.org>) id 1dHp3D-0005Ac-2i
+	for grub-devel@gnu.org; Mon, 05 Jun 2017 06:15:56 -0400
+Received: from mail-wm0-x236.google.com ([2a00:1450:400c:c09::236]:38799)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+	(Exim 4.71) (envelope-from <leif.lindholm@linaro.org>)
+	id 1dHp3C-00058F-SH
+	for grub-devel@gnu.org; Mon, 05 Jun 2017 06:15:54 -0400
+Received: by mail-wm0-x236.google.com with SMTP id n195so71799883wmg.1
+	for <grub-devel@gnu.org>; Mon, 05 Jun 2017 03:15:53 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linaro.org; s=google;
+	h=date:from:to:subject:message-id:references:mime-version
+	:content-disposition:in-reply-to:user-agent;
+	bh=kb/p9FlIakgFvXzkK+Firn085mSKLeYSNcIwcSx8qgU=;
+	b=QbB7yYPcWaAnwD3fVciPK7ZwAItS+3un5qHUzgB//KMCZ96Z6ENXu5gfe+g5KA/Xw+
+	Y/xc/uNiOh5Jk/vVNaCe8aC11RfWlHjVuFNSoONT0lpj3eYrmTszG5U+1ZbP7HdG72qX
+	SwGiBKzOSIOfx82crQxDewo0omBGtyB09Y1EM=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20161025;
+	h=x-gm-message-state:date:from:to:subject:message-id:references
+	:mime-version:content-disposition:in-reply-to:user-agent;
+	bh=kb/p9FlIakgFvXzkK+Firn085mSKLeYSNcIwcSx8qgU=;
+	b=ftwDtvZDxp+UmNrIvH+/3lLTFz3xkBCErjdMccJ8PCOe1rBWZK9qV8iN6yXG56PNwM
+	HALHtM/jf43HxDXJPdPo/nLTpzvuCt7DajrVpUKU88igXHdHR69NBLgQUtbmVrDeFAiO
+	bnxt0CP6J4uqdLfDOZ563pyIIFf0AxAHl2F4G9irPZJcc7J9dNWzkAViLiLO45yvY7vf
+	raG9rfj8LrgTbqPsSBizZlglWmfOITLLjUsuSoXzYQPDG8BGv/mxJzPRlfZ9zhgchgoy
+	JDuOMgoA84UCFdVA9XgsFPAAxuCTdDvcqTuJ/6lI+ftWJf4KTcV7Xv803fREIXCXSy8N
+	7qpQ==
+X-Gm-Message-State: AODbwcC65kHDIWMkW1N/LR+/CuUmBjYsOQQxT32wAzoPCcoClY38DGQh
+	/7I71bzFr2KWBl6Jh9MX/g==
+X-Received: by 10.28.55.84 with SMTP id e81mr7586237wma.36.1496657751969;
+	Mon, 05 Jun 2017 03:15:51 -0700 (PDT)
+Received: from bivouac.eciton.net (bivouac.eciton.net.
+	[2a00:1098:0:86:1000:23:0:2]) by smtp.gmail.com with ESMTPSA id
+	y17sm41342629wrb.39.2017.06.05.03.15.51 for <grub-devel@gnu.org>
+	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Mon, 05 Jun 2017 03:15:51 -0700 (PDT)
+Date: Mon, 5 Jun 2017 11:15:49 +0100
+From: Leif Lindholm <leif.lindholm@linaro.org>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: "arm_coreboot: Support DMA" breaks arm64
+Message-ID: <20170605101549.GQ7556@bivouac.eciton.net>
+References: <CAF7UmSw0GfWDiLEwf2f6JnWrJ-Qpx3Rp1OZJ-DNUJx1VrerX3w@mail.gmail.com>
+	<CAEaD8JNBu87EbiWZYGREkeZYF+6fnOFrkKhxEW5doWfb7zUQhQ@mail.gmail.com>
+	<20170524113551.GF32240@bivouac.eciton.net>
+	<CAEaD8JO36xqScQEu=p7+MV=ucUCNYbEPoyoFEbWZHDCf7yaGXQ@mail.gmail.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <1496182072-146693-1-git-send-email-eric.snowberg@oracle.com>
-User-Agent: Mutt/1.5.21 (2010-09-15)
-X-Source-IP: aserv0022.oracle.com [141.146.126.234]
-Content-Transfer-Encoding: quoted-printable
-X-MIME-Autoconverted: from 8bit to quoted-printable by aserp1040.oracle.com id
-	v52AfRNB029785
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
-	[fuzzy]
-X-Received-From: 141.146.126.69
+In-Reply-To: <CAEaD8JO36xqScQEu=p7+MV=ucUCNYbEPoyoFEbWZHDCf7yaGXQ@mail.gmail.com>
+User-Agent: Mutt/1.5.23 (2014-03-12)
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 2a00:1450:400c:c09::236
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -59,72 +70,40 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 02 Jun 2017 10:41:37 -0000
+X-List-Received-Date: Mon, 05 Jun 2017 10:15:57 -0000
 
-On Tue, May 30, 2017 at 04:07:52PM -0600, Eric Snowberg wrote:
-> Remove GRUB_PARSER_STATE_ESC with state GRUB_PARSER_STATE_TEXT from
-> the list of not allowed characters.
->
-> This fixes a problem where a properly escaped comma is in the disk path.
->
-> For example: /pci@306/pci@1/LSI,mrsas@0/disk@0:a
->
-> During grub install, the search.fs_uuid is correctly stored in the
-> core.img.
->
-> As seen here:
->
->  001e380: 7365 6172 6368 2e66 735f 7575 6964 2039  search.fs_uuid 9
->  001e390: 6462 6137 6333 362d 6431 6432 2d34 6163  dba7c36-d1d2-4ac
->  001e3a0: 642d 6135 3037 2d30 3634 6132 3462 3538  d-a507-064a24b58
->  001e3b0: 3666 3420 726f 6f74 2069 6565 6531 3237  6f4 root ieee127
->  001e3c0: 352f 2f70 6369 4033 3036 2f70 6369 4031  5//pci@306/pci@1
->  001e3d0: 2f4c 5349 5c2c 6d72 7361 7340 302f 6469  /LSI\,mrsas@0/di
->  001e3e0: 736b 4030 3a61 200a 7365 7420 7072 6566  sk@0:a .set pref
->  001e3f0: 6978 3d28 2472 6f6f 7429 272f 6772 7562  ix=3D($root)'/grub
->  001e400: 3227 0a00 0000 0000 0000 0003 0000 0010  2'..............
->  001e410: 2f67 7275 6232 0000                      /grub2..
->
-> Before this change the following args would be sent to
-> grub_cmd_do_search:
->
-> key: 9dba7c36-d1d2-4acd-a507-064a24b586f4
-> var: root
-> hint: ieee1275//pci@306/pci@1/LSI,mrsas@0/disk@0:a
->
-> The hint above is not correct.  It should be:
->
-> hint: ieee1275//pci@306/pci@1/LSI\,mrsas@0/disk@0:a
->
-> Later on, when it tries to use this disk, it incorrectly truncates
-> the device name since the comma isn=E2=80=99t escaped and tries to do t=
-he
-> grub_disk_open with ieee1275//pci@306/pci@1/LSI.
->
-> Signed-off-by: Eric Snowberg <eric.snowberg@oracle.com>
-> ---
->  grub-core/kern/parser.c |    1 -
->  1 files changed, 0 insertions(+), 1 deletions(-)
->
-> diff --git a/grub-core/kern/parser.c b/grub-core/kern/parser.c
-> index 78175aa..be88baa 100644
-> --- a/grub-core/kern/parser.c
-> +++ b/grub-core/kern/parser.c
-> @@ -30,7 +30,6 @@ static struct grub_parser_state_transition state_tran=
-sitions[] =3D {
->    {GRUB_PARSER_STATE_TEXT, GRUB_PARSER_STATE_QUOTE, '\'', 0},
->    {GRUB_PARSER_STATE_TEXT, GRUB_PARSER_STATE_DQUOTE, '\"', 0},
->    {GRUB_PARSER_STATE_TEXT, GRUB_PARSER_STATE_VAR, '$', 0},
-> -  {GRUB_PARSER_STATE_TEXT, GRUB_PARSER_STATE_ESC, '\\', 0},
+On Tue, May 30, 2017 at 04:06:52PM +0000, Vladimir 'phcoder' Serbinenko wrote:
+> LGTM
 
-I have a feeling that this way you break parser for everybody. Could you
-explain why it is valid for all? Or if issue is specific for SPARC only
-please fix it in SPARC related code (e.g. store unescaped form in core.im=
-g).
-I would prefer to not touch this file if we fix something only for one pl=
-atform.
+Thanks - so am I OK to push the following?:
 
-Daniel
+From bb9aa73e172ee284d9b41a0a4657154c355d6f63 Mon Sep 17 00:00:00 2001
+From: Leif Lindholm <leif.lindholm@linaro.org>
+Date: Mon, 5 Jun 2017 10:47:35 +0100
+Subject: [PATCH] arm64: don't export cache.h
 
-PS Next time please CC on the patch Alex and Andrei too.
+arm64 does not implement grub_arch_sync_dma_caches(), which causes an
+error when running grub-mkimage due to the missing exported symbol.
+Make the exporting of cache.h conditional on !COND_arm64.
+---
+ grub-core/Makefile.am | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/grub-core/Makefile.am b/grub-core/Makefile.am
+index 1045138..622f946 100644
+--- a/grub-core/Makefile.am
++++ b/grub-core/Makefile.am
+@@ -66,7 +66,9 @@ CLEANFILES += grub_script.yy.c grub_script.yy.h
+ 
+ include $(srcdir)/Makefile.core.am
+ 
++if !COND_arm64
+ KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/cache.h
++endif
+ KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/command.h
+ KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/device.h
+ KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/disk.h
+-- 
+2.1.4
+
 
