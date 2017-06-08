@@ -1,56 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1dIijx-0006q9-3Q
-	for mharc-grub-devel@gnu.org; Wed, 07 Jun 2017 17:43:45 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:51230)
+	id 1dJ20t-0002H1-9m
+	for mharc-grub-devel@gnu.org; Thu, 08 Jun 2017 14:18:31 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:38494)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <eric.snowberg@oracle.com>) id 1dIiju-0006pl-9e
-	for grub-devel@gnu.org; Wed, 07 Jun 2017 17:43:43 -0400
+	(envelope-from <gailu96@gmail.com>) id 1dJ20q-0002GO-6x
+	for grub-devel@gnu.org; Thu, 08 Jun 2017 14:18:30 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <eric.snowberg@oracle.com>) id 1dIijr-0005xd-65
-	for grub-devel@gnu.org; Wed, 07 Jun 2017 17:43:42 -0400
-Received: from aserp1040.oracle.com ([141.146.126.69]:20541)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <eric.snowberg@oracle.com>)
-	id 1dIijq-0005xW-Ra
-	for grub-devel@gnu.org; Wed, 07 Jun 2017 17:43:39 -0400
-Received: from aserv0022.oracle.com (aserv0022.oracle.com [141.146.126.234])
-	by aserp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
-	ESMTP id v57Lhag1002473
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Wed, 7 Jun 2017 21:43:36 GMT
-Received: from userv0121.oracle.com (userv0121.oracle.com [156.151.31.72])
-	by aserv0022.oracle.com (8.14.4/8.14.4) with ESMTP id v57LhZ4Q009992
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256
-	verify=OK); Wed, 7 Jun 2017 21:43:36 GMT
-Received: from abhmp0003.oracle.com (abhmp0003.oracle.com [141.146.116.9])
-	by userv0121.oracle.com (8.14.4/8.13.8) with ESMTP id v57LhZL6029073;
-	Wed, 7 Jun 2017 21:43:35 GMT
-Received: from dhcp-adc-twvpn-3-vpnpool-10-154-102-121.vpn.oracle.com
-	(/10.154.102.121) by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Wed, 07 Jun 2017 14:43:35 -0700
-Content-Type: text/plain; charset=utf-8
-Mime-Version: 1.0 (Mac OS X Mail 9.3 \(3124\))
-Subject: Re: [PATCH] parser: Remove escape from the state transitions
-From: Eric Snowberg <eric.snowberg@oracle.com>
-In-Reply-To: <20170607213657.GI711@olila.local.net-space.pl>
-Date: Wed, 7 Jun 2017 15:43:34 -0600
-Cc: The development of GNU GRUB <grub-devel@gnu.org>,
-	"Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>,
-	alexander.burmashev@oracle.com, arvidjaar@gmail.com
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <37A8B0CB-420C-4811-9B41-6099E65021A2@oracle.com>
-References: <1496182072-146693-1-git-send-email-eric.snowberg@oracle.com>
-	<20170602104121.GI19333@olila.local.net-space.pl>
-	<EEF3A6F7-DB71-4EE2-828F-D451260C77C6@oracle.com>
-	<20170607192331.GH711@olila.local.net-space.pl>
-	<026D638D-7E2A-4C74-BF4E-6201897E0C08@oracle.com>
-	<20170607213657.GI711@olila.local.net-space.pl>
-To: Daniel Kiper <daniel.kiper@oracle.com>
-X-Mailer: Apple Mail (2.3124)
-X-Source-IP: aserv0022.oracle.com [141.146.126.234]
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
-	[fuzzy]
-X-Received-From: 141.146.126.69
+	(envelope-from <gailu96@gmail.com>) id 1dJ20o-0001Hl-A9
+	for grub-devel@gnu.org; Thu, 08 Jun 2017 14:18:28 -0400
+Received: from mail-ua0-x22d.google.com ([2607:f8b0:400c:c08::22d]:35850)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+	(Exim 4.71) (envelope-from <gailu96@gmail.com>) id 1dJ20o-0001GF-2g
+	for grub-devel@gnu.org; Thu, 08 Jun 2017 14:18:26 -0400
+Received: by mail-ua0-x22d.google.com with SMTP id h39so23525335uaa.3
+	for <grub-devel@gnu.org>; Thu, 08 Jun 2017 11:18:24 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
+	h=mime-version:from:date:message-id:subject:to;
+	bh=X/7fUOs/DHVpPa2bxf34aaJ4UZb2xtuW5uqHxo/NgMo=;
+	b=OwrVmWfp3H7NpkpxTXOYkos7lV/adxt8++oMF2ILOBW7zCtsycTzTMagE4pjkgSSnM
+	BYKdvMCcdDYVGMGg3QaT6bLr8zqd8Vc3xLW2mreTreYJB9OLbcOSZHlvsyeo4KUlyg2v
+	1vYZ5+DPmFvnvDmzCWr2N8b2BhEBLzy72s+kxDQ1DY4tfR0QkmO999uA+rtYO9uSbdks
+	3VSoITIKDpzilEMJlN3y4sQMS9tjiVgEczLsyfauXK4zRy7ZlrcHMW7ZR/Y8fqdgrsw3
+	rNDzAr1eymF8vioxTIZd0S1I21YIk4wBm5vbC2Rq8qqNAWJHoE+Kq914HeJocQwABtWn
+	ChkA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20161025;
+	h=x-gm-message-state:mime-version:from:date:message-id:subject:to;
+	bh=X/7fUOs/DHVpPa2bxf34aaJ4UZb2xtuW5uqHxo/NgMo=;
+	b=AVmExXYddj+ZndHChWxCAbnxD5LEQD1V6KK4Al6yzeHYlFjBHOnvCrUvI1rxT6M/jp
+	6NVI/YgVTztjBQLvfPqfulwisCfYZmWcN9JMX3ww/gbrgJHW91fXglJUunGCw16sSZIA
+	xdxyZo+cA+loUe80VQtew8GX7gzopIvixm+LuT8Kb0YMNZYfK6mcfIex6VvFgVnV2fBb
+	vuJOcpJVSc0LFNUXDadE75CxPZDzULraezf8AAk24sBNeVWQmmy3zJk6mofPzcejLZhX
+	36rVvvKp5ebMSKvCXM3w7XHiG8f+fM2tPZnhF4LetKbK47Om3djwfjIEQx/GyvK2E+ug
+	1eeQ==
+X-Gm-Message-State: AODbwcCKQleigOGlY7qm6mNhfwV+iN/xPbtG4HuSSkG/N7Oj19BdypaQ
+	gnCzxqEzNbkT/cqdfupWUFNsQftI2Fz+
+X-Received: by 10.159.41.66 with SMTP id t60mr22295742uat.35.1496945903684;
+	Thu, 08 Jun 2017 11:18:23 -0700 (PDT)
+MIME-Version: 1.0
+Received: by 10.159.37.234 with HTTP; Thu, 8 Jun 2017 11:18:23 -0700 (PDT)
+From: Gailu Singh <gailu96@gmail.com>
+Date: Thu, 8 Jun 2017 23:48:23 +0530
+Message-ID: <CAOifn+3D9D4+XXbSgtzmd75wd_UDdPpZrtzXxtetAP6nKN2=Gg@mail.gmail.com>
+Subject: Grub fails to detect CBFS when CONFIG_ROM_SIZE and CONFIG_CBFS_SIZE
+	are same in coreboot
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: multipart/alternative; boundary="001a114bf1ecd65490055176e083"
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 2607:f8b0:400c:c08::22d
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -62,125 +60,272 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 07 Jun 2017 21:43:43 -0000
+X-List-Received-Date: Thu, 08 Jun 2017 18:18:30 -0000
 
+--001a114bf1ecd65490055176e083
+Content-Type: text/plain; charset="UTF-8"
 
-> On Jun 7, 2017, at 3:36 PM, Daniel Kiper <daniel.kiper@oracle.com> =
-wrote:
->=20
-> On Wed, Jun 07, 2017 at 02:48:04PM -0600, Eric Snowberg wrote:
->>> On Jun 7, 2017, at 1:23 PM, Daniel Kiper <daniel.kiper@oracle.com> =
-wrote:
->>> On Mon, Jun 05, 2017 at 08:29:47AM -0600, Eric Snowberg wrote:
->>>>> On Jun 2, 2017, at 4:41 AM, Daniel Kiper <daniel.kiper@oracle.com> =
-wrote:
->>>>> On Tue, May 30, 2017 at 04:07:52PM -0600, Eric Snowberg wrote:
->>>>>> Remove GRUB_PARSER_STATE_ESC with state GRUB_PARSER_STATE_TEXT =
-from
->>>>>> the list of not allowed characters.
->>>>>>=20
->>>>>> This fixes a problem where a properly escaped comma is in the =
-disk path.
->>>>>>=20
->>>>>> For example: /pci@306/pci@1/LSI,mrsas@0/disk@0:a
->>>>>>=20
->>>>>> During grub install, the search.fs_uuid is correctly stored in =
-the
->>>>>> core.img.
->>>>>>=20
->>>>>> As seen here:
->>>>>>=20
->>>>>> 001e380: 7365 6172 6368 2e66 735f 7575 6964 2039  search.fs_uuid =
-9
->>>>>> 001e390: 6462 6137 6333 362d 6431 6432 2d34 6163  =
-dba7c36-d1d2-4ac
->>>>>> 001e3a0: 642d 6135 3037 2d30 3634 6132 3462 3538  =
-d-a507-064a24b58
->>>>>> 001e3b0: 3666 3420 726f 6f74 2069 6565 6531 3237  6f4 root =
-ieee127
->>>>>> 001e3c0: 352f 2f70 6369 4033 3036 2f70 6369 4031  =
-5//pci@306/pci@1
->>>>>> 001e3d0: 2f4c 5349 5c2c 6d72 7361 7340 302f 6469  =
-/LSI\,mrsas@0/di
->>>>>> 001e3e0: 736b 4030 3a61 200a 7365 7420 7072 6566  sk@0:a .set =
-pref
->>>>>> 001e3f0: 6978 3d28 2472 6f6f 7429 272f 6772 7562  =
-ix=3D($root)'/grub
->>>>>> 001e400: 3227 0a00 0000 0000 0000 0003 0000 0010  =
-2'..............
->>>>>> 001e410: 2f67 7275 6232 0000                      /grub2..
->>>>>>=20
->>>>>> Before this change the following args would be sent to
->>>>>> grub_cmd_do_search:
->>>>>>=20
->>>>>> key: 9dba7c36-d1d2-4acd-a507-064a24b586f4
->>>>>> var: root
->>>>>> hint: ieee1275//pci@306/pci@1/LSI,mrsas@0/disk@0:a
->>>>>>=20
->>>>>> The hint above is not correct.  It should be:
->>>>>>=20
->>>>>> hint: ieee1275//pci@306/pci@1/LSI\,mrsas@0/disk@0:a
->>>>>>=20
->>>>>> Later on, when it tries to use this disk, it incorrectly =
-truncates
->>>>>> the device name since the comma isn=E2=80=99t escaped and tries =
-to do the
->>>>>> grub_disk_open with ieee1275//pci@306/pci@1/LSI.
->>>>>>=20
->>>>>> Signed-off-by: Eric Snowberg <eric.snowberg@oracle.com>
->>>>>> ---
->>>>>> grub-core/kern/parser.c |    1 -
->>>>>> 1 files changed, 0 insertions(+), 1 deletions(-)
->>>>>>=20
->>>>>> diff --git a/grub-core/kern/parser.c b/grub-core/kern/parser.c
->>>>>> index 78175aa..be88baa 100644
->>>>>> --- a/grub-core/kern/parser.c
->>>>>> +++ b/grub-core/kern/parser.c
->>>>>> @@ -30,7 +30,6 @@ static struct grub_parser_state_transition =
-state_transitions[] =3D {
->>>>>> {GRUB_PARSER_STATE_TEXT, GRUB_PARSER_STATE_QUOTE, '\'', 0},
->>>>>> {GRUB_PARSER_STATE_TEXT, GRUB_PARSER_STATE_DQUOTE, '\"', 0},
->>>>>> {GRUB_PARSER_STATE_TEXT, GRUB_PARSER_STATE_VAR, '$', 0},
->>>>>> -  {GRUB_PARSER_STATE_TEXT, GRUB_PARSER_STATE_ESC, '\\', 0},
->>>>>=20
->>>>> I have a feeling that this way you break parser for everybody.
->>>>=20
->>>> Can you explain what would break on other platforms with this =
-change?
->>>=20
->>> After your patch embedded config is parsed incorrectly, e.g. "set =
-a=3D\f"
->>> sets $a to "\f" instead of "f=E2=80=9D.
->>=20
->> That is a useful config?
->=20
-> Sorry, I do not understand the question.
->=20
->>>>> Could you explain why it is valid for all?
->>>>=20
->>>> Any platform containing a device with a comma in it would have the
->>>> problem I identified above.
->>>=20
->>> So, I think that you should store unescaped strings in core.img if =
-it is required.
->>=20
->> Throughout GRUB a comma is escaped unless it is before a partition =
-number.
->> If I store it unescaped in the core.img I would still have the same =
-problem
->> above when going into grub_disk_open.
->=20
-> I understand that this can be a problem for you and I am happy that =
-you wish
-> to fix it. However, I do not accept breakage of the parser as a =
-solution for
-> this problem. At least in such form (by the way, even if we assume =
-that patch
-> is correct it seems to me incomplete after closer look). Sorry. So, I =
-am looking
-> forward for another patch(es) which properly fixes the issue.
+Hi Experts,
 
-Could you provide a recommendation on how to fix it then?
+When I try to configure CBFS_SIZE and ROM_SIZE to be same in coreboot, grub
+fails to detect CBFS file system. If I keep min 64KB difference between
+ROM_SIZE and CBFS_SIZE then it works fine.
 
+Can someone please explain why can't I have ROM_SIZE and CBFS_SIZE to be
+same.
 
+Below are the debug prints (debug="fs")
+
+grub> debug="fs"
+grub> ls (cbfsdisk)
+kern/fs.c:56: Detecting affs...
+kern/fs.c:78: affs detection failed.
+kern/fs.c:56: Detecting afs...
+kern/fs.c:78: afs detection failed.
+kern/fs.c:56: Detecting bfs...
+kern/fs.c:78: bfs detection failed.
+kern/fs.c:56: Detecting btrfs...
+kern/fs.c:78: btrfs detection failed.
+kern/fs.c:56: Detecting cpiofs...
+kern/fs.c:78: cpiofs detection failed.
+kern/fs.c:56: Detecting cpiofs_be...
+kern/fs.c:78: cpiofs_be detection failed.
+kern/fs.c:56: Detecting exfat...
+kern/fs.c:78: exfat detection failed.
+kern/fs.c:56: Detecting hfs...
+kern/fs.c:78: hfs detection failed.
+kern/fs.c:56: Detecting hfsplus...
+kern/fs.c:78: hfsplus detection failed.
+kern/fs.c:56: Detecting iso9660...
+kern/fs.c:78: iso9660 detection failed.
+kern/fs.c:56: Detecting jfs...
+kern/fs.c:78: jfs detection failed.
+kern/fs.c:56: Detecting minix...
+kern/fs.c:78: minix detection failed.
+kern/fs.c:56: Detecting minix2...
+kern/fs.c:78: minix2 detection failed.
+kern/fs.c:56: Detecting minix2_be...
+kern/fs.c:78: minix2_be detection failed.
+kern/fs.c:56: Detecting minix3...
+kern/fs.c:78: minix3 detection failed.
+kern/fs.c:56: Detecting minix3_be...
+kern/fs.c:78: minix3_be detection failed.
+kern/fs.c:56: Detecting minix_be...
+kern/fs.c:78: minix_be detection failed.
+kern/fs.c:56: Detecting newc...
+kern/fs.c:78: newc detection failed.
+kern/fs.c:56: Detecting nilfs2...
+kern/fs.c:78: nilfs2 detection failed.
+kern/fs.c:56: Detecting ntfs...
+kern/fs.c:78: ntfs detection failed.
+kern/fs.c:56: Detecting odc...
+kern/fs.c:78: odc detection failed.
+kern/fs.c:56: Detecting procfs...
+kern/fs.c:78: procfs detection failed.
+kern/fs.c:56: Detecting reiserfs...
+kern/fs.c:78: reiserfs detection failed.
+kern/fs.c:56: Detecting romfs...
+kern/fs.c:78: romfs detection failed.
+kern/fs.c:56: Detecting sfs...
+kern/fs.c:78: sfs detection failed.
+kern/fs.c:56: Detecting squash4...
+kern/fs.c:78: squash4 detection failed.
+kern/fs.c:56: Detecting udf...
+kern/fs.c:78: udf detection failed.
+kern/fs.c:56: Detecting ufs1...
+kern/fs.c:78: ufs1 detection failed.
+kern/fs.c:56: Detecting ufs1_be...
+kern/fs.c:78: ufs1_be detection failed.
+kern/fs.c:56: Detecting ufs2...
+kern/fs.c:78: ufs2 detection failed.
+kern/fs.c:56: Detecting xfs...
+kern/fs.c:78: xfs detection failed.
+kern/fs.c:56: Detecting zfs...
+kern/fs.c:78: zfs detection failed.
+kern/fs.c:56: Detecting tarfs...
+kern/fs.c:78: tarfs detection failed.
+kern/fs.c:56: Detecting cbfs...
+kern/fs.c:78: cbfs detection failed.
+kern/fs.c:56: Detecting fat...
+kern/fs.c:78: fat detection failed.
+kern/fs.c:56: Detecting ext2...
+kern/fs.c:78: ext2 detection failed.
+Device cbfsdisk: kern/fs.c:56: Detecting affs...
+kern/fs.c:78: affs detection failed.
+kern/fs.c:56: Detecting afs...
+kern/fs.c:78: afs detection failed.
+kern/fs.c:56: Detecting bfs...
+kern/fs.c:78: bfs detection failed.
+kern/fs.c:56: Detecting btrfs...
+kern/fs.c:78: btrfs detection failed.
+kern/fs.c:56: Detecting cpiofs...
+kern/fs.c:78: cpiofs detection failed.
+kern/fs.c:56: Detecting cpiofs_be...
+kern/fs.c:78: cpiofs_be detection failed.
+kern/fs.c:56: Detecting exfat...
+kern/fs.c:78: exfat detection failed.
+kern/fs.c:56: Detecting hfs...
+kern/fs.c:78: hfs detection failed.
+kern/fs.c:56: Detecting hfsplus...
+kern/fs.c:78: hfsplus detection failed.
+kern/fs.c:56: Detecting iso9660...
+kern/fs.c:78: iso9660 detection failed.
+kern/fs.c:56: Detecting jfs...
+kern/fs.c:78: jfs detection failed.
+kern/fs.c:56: Detecting minix...
+kern/fs.c:78: minix detection failed.
+kern/fs.c:56: Detecting minix2...
+kern/fs.c:78: minix2 detection failed.
+kern/fs.c:56: Detecting minix2_be...
+kern/fs.c:78: minix2_be detection failed.
+kern/fs.c:56: Detecting minix3...
+kern/fs.c:78: minix3 detection failed.
+kern/fs.c:56: Detecting minix3_be...
+kern/fs.c:78: minix3_be detection failed.
+kern/fs.c:56: Detecting minix_be...
+kern/fs.c:78: minix_be detection failed.
+kern/fs.c:56: Detecting newc...
+kern/fs.c:78: newc detection failed.
+kern/fs.c:56: Detecting nilfs2...
+kern/fs.c:78: nilfs2 detection failed.
+kern/fs.c:56: Detecting ntfs...
+kern/fs.c:78: ntfs detection failed.
+kern/fs.c:56: Detecting odc...
+kern/fs.c:78: odc detection failed.
+kern/fs.c:56: Detecting procfs...
+kern/fs.c:78: procfs detection failed.
+kern/fs.c:56: Detecting reiserfs...
+kern/fs.c:78: reiserfs detection failed.
+kern/fs.c:56: Detecting romfs...
+kern/fs.c:78: romfs detection failed.
+kern/fs.c:56: Detecting sfs...
+kern/fs.c:78: sfs detection failed.
+kern/fs.c:56: Detecting squash4...
+kern/fs.c:78: squash4 detection failed.
+kern/fs.c:56: Detecting udf...
+kern/fs.c:78: udf detection failed.
+kern/fs.c:56: Detecting ufs1...
+kern/fs.c:78: ufs1 detection failed.
+kern/fs.c:56: Detecting ufs1_be...
+kern/fs.c:78: ufs1_be detection failed.
+kern/fs.c:56: Detecting ufs2...
+kern/fs.c:78: ufs2 detection failed.
+kern/fs.c:56: Detecting xfs...
+kern/fs.c:78: xfs detection failed.
+kern/fs.c:56: Detecting zfs...
+kern/fs.c:78: zfs detection failed.
+kern/fs.c:56: Detecting tarfs...
+kern/fs.c:78: tarfs detection failed.
+kern/fs.c:56: Detecting cbfs...
+kern/fs.c:78: cbfs detection failed.
+kern/fs.c:56: Detecting fat...
+kern/fs.c:78: fat detection failed.
+kern/fs.c:56: Detecting ext2...
+kern/fs.c:78: ext2 detection failed.
+No known filesystem detected - Sector size 512B - Total size 13024KiB
+grub>
+
+--001a114bf1ecd65490055176e083
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr">Hi Experts,<div><br></div><div>When I try to configure CBF=
+S_SIZE and ROM_SIZE to be same in coreboot, grub fails to detect CBFS file =
+system. If I keep min 64KB difference between ROM_SIZE and CBFS_SIZE then i=
+t works fine.=C2=A0</div><div><br></div><div>Can someone please explain why=
+ can&#39;t I have ROM_SIZE and CBFS_SIZE to be same.</div><div><br></div><d=
+iv>Below are the debug prints (debug=3D&quot;fs&quot;)</div><div><br></div>=
+<div><div>grub&gt; debug=3D&quot;fs&quot;</div><div>grub&gt; ls (cbfsdisk)<=
+/div><div>kern/fs.c:56: Detecting affs...</div><div>kern/fs.c:78: affs dete=
+ction failed.</div><div>kern/fs.c:56: Detecting afs...</div><div>kern/fs.c:=
+78: afs detection failed.</div><div>kern/fs.c:56: Detecting bfs...</div><di=
+v>kern/fs.c:78: bfs detection failed.</div><div>kern/fs.c:56: Detecting btr=
+fs...</div><div>kern/fs.c:78: btrfs detection failed.</div><div>kern/fs.c:5=
+6: Detecting cpiofs...</div><div>kern/fs.c:78: cpiofs detection failed.</di=
+v><div>kern/fs.c:56: Detecting cpiofs_be...</div><div>kern/fs.c:78: cpiofs_=
+be detection failed.</div><div>kern/fs.c:56: Detecting exfat...</div><div>k=
+ern/fs.c:78: exfat detection failed.</div><div>kern/fs.c:56: Detecting hfs.=
+..</div><div>kern/fs.c:78: hfs detection failed.</div><div>kern/fs.c:56: De=
+tecting hfsplus...</div><div>kern/fs.c:78: hfsplus detection failed.</div><=
+div>kern/fs.c:56: Detecting iso9660...</div><div>kern/fs.c:78: iso9660 dete=
+ction failed.</div><div>kern/fs.c:56: Detecting jfs...</div><div>kern/fs.c:=
+78: jfs detection failed.</div><div>kern/fs.c:56: Detecting minix...</div><=
+div>kern/fs.c:78: minix detection failed.</div><div>kern/fs.c:56: Detecting=
+ minix2...</div><div>kern/fs.c:78: minix2 detection failed.</div><div>kern/=
+fs.c:56: Detecting minix2_be...</div><div>kern/fs.c:78: minix2_be detection=
+ failed.</div><div>kern/fs.c:56: Detecting minix3...</div><div>kern/fs.c:78=
+: minix3 detection failed.</div><div>kern/fs.c:56: Detecting minix3_be...</=
+div><div>kern/fs.c:78: minix3_be detection failed.</div><div>kern/fs.c:56: =
+Detecting minix_be...</div><div>kern/fs.c:78: minix_be detection failed.</d=
+iv><div>kern/fs.c:56: Detecting newc...</div><div>kern/fs.c:78: newc detect=
+ion failed.</div><div>kern/fs.c:56: Detecting nilfs2...</div><div>kern/fs.c=
+:78: nilfs2 detection failed.</div><div>kern/fs.c:56: Detecting ntfs...</di=
+v><div>kern/fs.c:78: ntfs detection failed.</div><div>kern/fs.c:56: Detecti=
+ng odc...</div><div>kern/fs.c:78: odc detection failed.</div><div>kern/fs.c=
+:56: Detecting procfs...</div><div>kern/fs.c:78: procfs detection failed.</=
+div><div>kern/fs.c:56: Detecting reiserfs...</div><div>kern/fs.c:78: reiser=
+fs detection failed.</div><div>kern/fs.c:56: Detecting romfs...</div><div>k=
+ern/fs.c:78: romfs detection failed.</div><div>kern/fs.c:56: Detecting sfs.=
+..</div><div>kern/fs.c:78: sfs detection failed.</div><div>kern/fs.c:56: De=
+tecting squash4...</div><div>kern/fs.c:78: squash4 detection failed.</div><=
+div>kern/fs.c:56: Detecting udf...</div><div>kern/fs.c:78: udf detection fa=
+iled.</div><div>kern/fs.c:56: Detecting ufs1...</div><div>kern/fs.c:78: ufs=
+1 detection failed.</div><div>kern/fs.c:56: Detecting ufs1_be...</div><div>=
+kern/fs.c:78: ufs1_be detection failed.</div><div>kern/fs.c:56: Detecting u=
+fs2...</div><div>kern/fs.c:78: ufs2 detection failed.</div><div>kern/fs.c:5=
+6: Detecting xfs...</div><div>kern/fs.c:78: xfs detection failed.</div><div=
+>kern/fs.c:56: Detecting zfs...</div><div>kern/fs.c:78: zfs detection faile=
+d.</div><div>kern/fs.c:56: Detecting tarfs...</div><div>kern/fs.c:78: tarfs=
+ detection failed.</div><div>kern/fs.c:56: Detecting cbfs...</div><div>kern=
+/fs.c:78: cbfs detection failed.</div><div>kern/fs.c:56: Detecting fat...</=
+div><div>kern/fs.c:78: fat detection failed.</div><div>kern/fs.c:56: Detect=
+ing ext2...</div><div>kern/fs.c:78: ext2 detection failed.</div><div>Device=
+ cbfsdisk: kern/fs.c:56: Detecting affs...</div><div>kern/fs.c:78: affs det=
+ection failed.</div><div>kern/fs.c:56: Detecting afs...</div><div>kern/fs.c=
+:78: afs detection failed.</div><div>kern/fs.c:56: Detecting bfs...</div><d=
+iv>kern/fs.c:78: bfs detection failed.</div><div>kern/fs.c:56: Detecting bt=
+rfs...</div><div>kern/fs.c:78: btrfs detection failed.</div><div>kern/fs.c:=
+56: Detecting cpiofs...</div><div>kern/fs.c:78: cpiofs detection failed.</d=
+iv><div>kern/fs.c:56: Detecting cpiofs_be...</div><div>kern/fs.c:78: cpiofs=
+_be detection failed.</div><div>kern/fs.c:56: Detecting exfat...</div><div>=
+kern/fs.c:78: exfat detection failed.</div><div>kern/fs.c:56: Detecting hfs=
+...</div><div>kern/fs.c:78: hfs detection failed.</div><div>kern/fs.c:56: D=
+etecting hfsplus...</div><div>kern/fs.c:78: hfsplus detection failed.</div>=
+<div>kern/fs.c:56: Detecting iso9660...</div><div>kern/fs.c:78: iso9660 det=
+ection failed.</div><div>kern/fs.c:56: Detecting jfs...</div><div>kern/fs.c=
+:78: jfs detection failed.</div><div>kern/fs.c:56: Detecting minix...</div>=
+<div>kern/fs.c:78: minix detection failed.</div><div>kern/fs.c:56: Detectin=
+g minix2...</div><div>kern/fs.c:78: minix2 detection failed.</div><div>kern=
+/fs.c:56: Detecting minix2_be...</div><div>kern/fs.c:78: minix2_be detectio=
+n failed.</div><div>kern/fs.c:56: Detecting minix3...</div><div>kern/fs.c:7=
+8: minix3 detection failed.</div><div>kern/fs.c:56: Detecting minix3_be...<=
+/div><div>kern/fs.c:78: minix3_be detection failed.</div><div>kern/fs.c:56:=
+ Detecting minix_be...</div><div>kern/fs.c:78: minix_be detection failed.</=
+div><div>kern/fs.c:56: Detecting newc...</div><div>kern/fs.c:78: newc detec=
+tion failed.</div><div>kern/fs.c:56: Detecting nilfs2...</div><div>kern/fs.=
+c:78: nilfs2 detection failed.</div><div>kern/fs.c:56: Detecting ntfs...</d=
+iv><div>kern/fs.c:78: ntfs detection failed.</div><div>kern/fs.c:56: Detect=
+ing odc...</div><div>kern/fs.c:78: odc detection failed.</div><div>kern/fs.=
+c:56: Detecting procfs...</div><div>kern/fs.c:78: procfs detection failed.<=
+/div><div>kern/fs.c:56: Detecting reiserfs...</div><div>kern/fs.c:78: reise=
+rfs detection failed.</div><div>kern/fs.c:56: Detecting romfs...</div><div>=
+kern/fs.c:78: romfs detection failed.</div><div>kern/fs.c:56: Detecting sfs=
+...</div><div>kern/fs.c:78: sfs detection failed.</div><div>kern/fs.c:56: D=
+etecting squash4...</div><div>kern/fs.c:78: squash4 detection failed.</div>=
+<div>kern/fs.c:56: Detecting udf...</div><div>kern/fs.c:78: udf detection f=
+ailed.</div><div>kern/fs.c:56: Detecting ufs1...</div><div>kern/fs.c:78: uf=
+s1 detection failed.</div><div>kern/fs.c:56: Detecting ufs1_be...</div><div=
+>kern/fs.c:78: ufs1_be detection failed.</div><div>kern/fs.c:56: Detecting =
+ufs2...</div><div>kern/fs.c:78: ufs2 detection failed.</div><div>kern/fs.c:=
+56: Detecting xfs...</div><div>kern/fs.c:78: xfs detection failed.</div><di=
+v>kern/fs.c:56: Detecting zfs...</div><div>kern/fs.c:78: zfs detection fail=
+ed.</div><div>kern/fs.c:56: Detecting tarfs...</div><div>kern/fs.c:78: tarf=
+s detection failed.</div><div>kern/fs.c:56: Detecting cbfs...</div><div>ker=
+n/fs.c:78: cbfs detection failed.</div><div>kern/fs.c:56: Detecting fat...<=
+/div><div>kern/fs.c:78: fat detection failed.</div><div>kern/fs.c:56: Detec=
+ting ext2...</div><div>kern/fs.c:78: ext2 detection failed.</div><div>No kn=
+own filesystem detected - Sector size 512B - Total size 13024KiB</div><div>=
+grub&gt;</div></div><div><br></div></div>
+
+--001a114bf1ecd65490055176e083--
 
