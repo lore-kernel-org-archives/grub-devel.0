@@ -1,66 +1,59 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1dKB4i-000781-Dx
-	for mharc-grub-devel@gnu.org; Sun, 11 Jun 2017 18:11:12 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:56232)
+	id 1dKQl0-0000wa-To
+	for mharc-grub-devel@gnu.org; Mon, 12 Jun 2017 10:55:54 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:58223)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <ubuntu@rossfamily.co.uk>) id 1dKB4g-00077u-Lo
-	for grub-devel@gnu.org; Sun, 11 Jun 2017 18:11:11 -0400
+	(envelope-from <leif.lindholm@linaro.org>) id 1dKQky-0000tz-9G
+	for grub-devel@gnu.org; Mon, 12 Jun 2017 10:55:53 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <ubuntu@rossfamily.co.uk>) id 1dKB4d-0004Hb-IJ
-	for grub-devel@gnu.org; Sun, 11 Jun 2017 18:11:10 -0400
-Received: from mail-wr0-x236.google.com ([2a00:1450:400c:c0c::236]:36714)
+	(envelope-from <leif.lindholm@linaro.org>) id 1dKQkw-0000uW-RS
+	for grub-devel@gnu.org; Mon, 12 Jun 2017 10:55:52 -0400
+Received: from mail-wr0-x230.google.com ([2a00:1450:400c:c0c::230]:34081)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <ubuntu@rossfamily.co.uk>)
-	id 1dKB4d-0004HR-8u
-	for grub-devel@gnu.org; Sun, 11 Jun 2017 18:11:07 -0400
-Received: by mail-wr0-x236.google.com with SMTP id v111so78356991wrc.3
-	for <grub-devel@gnu.org>; Sun, 11 Jun 2017 15:11:05 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=rossfamily-co-uk.20150623.gappssmtp.com; s=20150623;
-	h=sender:to:from:subject:message-id:date:user-agent:mime-version
-	:content-language:content-transfer-encoding;
-	bh=rLcTuTZfOXsHH2DwNp6Kt152caJVBMBb2ZqnYR4ntUw=;
-	b=uKmH3ZNj0hIDo4LIs5D8mOWcHwHMt7A34CCm3xu8e+BV8zIJhSImFa3Scr2+NPuZek
-	x20ufLbIbXx1Svp5/V9TKPe5y+4zKkV/YrbFLnrt/Rymp8B+wNcVLfp1UWWP4jG8jfh/
-	74wqT3QXBIZB5ock2rNgbqwLoYEKHkouVMrQp1LA5vJ98e4Odm5XPRXgQwjJGmuYc8Um
-	0kUrz4X7kKnBHjWBz0/MFV1Zl0lzeiV4PEp+CILZrul8owoG28AIPsxpunpPLVMvP5MG
-	1UcDpocg36+dzFU9AGO3dNHsJRiX4dP3FonVL9ntC1YbU9KfkKXXVguyHnSx95WmRgFp
-	fmZw==
+	(Exim 4.71) (envelope-from <leif.lindholm@linaro.org>)
+	id 1dKQkw-0000uF-JS
+	for grub-devel@gnu.org; Mon, 12 Jun 2017 10:55:50 -0400
+Received: by mail-wr0-x230.google.com with SMTP id g76so98958289wrd.1
+	for <grub-devel@gnu.org>; Mon, 12 Jun 2017 07:55:50 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linaro.org; s=google;
+	h=from:to:cc:subject:date:message-id:in-reply-to:references;
+	bh=FmPKJ6T6RMiB7ad1iiASLo3pTNH6PHIoIgPwTf6I7iI=;
+	b=hiF6eJ6m1VxDBbCQytP88I/FIB7CJyHRQEcUYxhViQZvDkwhRtrlZiZKdko6NMQVEa
+	TNIpU9VGFqNyXpuYMZei1aYnJ72QuWgzEnAChLxALy4QkHAF9i1oXKI/FoFYWpVTIBU+
+	qF6XgOKiDufrl5i8UsHUPwkrqmhb1+OeJoZHw=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20161025;
-	h=x-gm-message-state:sender:to:from:subject:message-id:date
-	:user-agent:mime-version:content-language:content-transfer-encoding;
-	bh=rLcTuTZfOXsHH2DwNp6Kt152caJVBMBb2ZqnYR4ntUw=;
-	b=qSKhduwX4sJLuAHY59uUu96uXoGOPeTbK5VylefvjFG0t06xHom+VWfErD63YHxFJq
-	TSwoSd4kpOYJoB54wHlWh9hoJUfspBHQHqEzGZohDtqtx9L5KF3N04E4nDcHtj/Ilo8Y
-	L9TmJb4p0kgJ5vnacEYJWSIAu/rL0Q5iQ5eXeAE3mh6emDahUT+3Ra8jr8QmjsgPfV3v
-	JM9VrKPdNB8S6G8pBuxZtQS/SQ7oiaVgqjQlI3+V43s/GEw668m0vSgT+EamU1c0B9we
-	/H6PF6gMnaXyq3vx6xdm/TaML93RGRnf1/87if6vQYlwVVz/jYyN4j7Po2ozga9PcE39
-	ofBg==
-X-Gm-Message-State: AODbwcA/l7j3F2+lMKRqyBiGD3mXRqaJtXxP7cU0S8iWzj+80C2ZZbDK
-	qRTFAq8yuLp1mTWvOJqbbw==
-X-Received: by 10.223.177.213 with SMTP id r21mr4759268wra.121.1497219064398; 
-	Sun, 11 Jun 2017 15:11:04 -0700 (PDT)
-Received: from [192.168.1.57] (host-92-20-203-228.as13285.net. [92.20.203.228])
-	by smtp.googlemail.com with ESMTPSA id
-	g3sm16892445wrd.11.2017.06.11.15.11.03 for <grub-devel@gnu.org>
+	h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
+	:references;
+	bh=FmPKJ6T6RMiB7ad1iiASLo3pTNH6PHIoIgPwTf6I7iI=;
+	b=SvmvuIxKO8B8pyGxUMuELAd0kI3BrHwbqpfwv5mtW3AEJoV6LqNyzeZ2WwFJUa8B+z
+	89jlLsGLfYIy0+G1bOeiqdEx4DcW7cd+/xZiF7WiS9ZMicTeBW/wO8bdP3TO0sJv+WQr
+	SS7K+gU1C/DX6JmnHGVl6wNm6Mne1KOm/a6G6opAmD6WZC8WC3PK9miL+oURZhwFgF3I
+	dDvbRYCi6febEBjQC/+fuUHTJ6t1khNlPAggJDhw7OvFK8KuxN52JKKsPUYWBA/o4CwB
+	1YacG8FdTz/m56S8D0174/cC99g2mJsx5U3Qqb8bBFvogglTnE9M7LO/6am6w7Y8Wbjy
+	bi5Q==
+X-Gm-Message-State: AKS2vOxcES5olbTOsYX95AMR9PjwBaBQ/ILI8d2h8cenUwbuZTarpG5l
+	ccmabRiA4RsHMfxvX32ADw==
+X-Received: by 10.223.169.203 with SMTP id b69mr8521361wrd.1.1497279344453;
+	Mon, 12 Jun 2017 07:55:44 -0700 (PDT)
+Received: from mohikan.hemma.eciton.net
+	(cpc92316-cmbg19-2-0-cust118.5-4.cable.virginm.net. [82.12.0.119])
+	by smtp.gmail.com with ESMTPSA id s140sm7722wmd.1.2017.06.12.07.55.43
 	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Sun, 11 Jun 2017 15:11:03 -0700 (PDT)
-Sender: Andrew Ross <andrew@rossfamily.co.uk>
+	Mon, 12 Jun 2017 07:55:43 -0700 (PDT)
+From: Leif Lindholm <leif.lindholm@linaro.org>
 To: grub-devel@gnu.org
-From: Andrew Ross <ubuntu@rossfamily.co.uk>
-Subject: Writing support for Yubikey in Grub?
-Message-ID: <bda43bbe-873c-56d1-e01a-e099f2f87dea@rossfamily.co.uk>
-Date: Sun, 11 Jun 2017 23:11:02 +0100
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:52.0) Gecko/20100101
-	Thunderbird/52.1.1
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8; format=flowed
-Content-Language: en-GB
-Content-Transfer-Encoding: 7bit
+Cc: agraf@suse.de, kraxel@redhat.com, lersek@redhat.com,
+	ard.biesheuvel@linaro.org
+Subject: [PATCH 1/7] efi: add grub_efi_get_dram_base() function for arm*
+Date: Mon, 12 Jun 2017 15:53:35 +0100
+Message-Id: <20170612145341.3351-2-leif.lindholm@linaro.org>
+X-Mailer: git-send-email 2.11.0
+In-Reply-To: <20170612145341.3351-1-leif.lindholm@linaro.org>
+References: <20170612145341.3351-1-leif.lindholm@linaro.org>
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 2a00:1450:400c:c0c::236
+X-Received-From: 2a00:1450:400c:c0c::230
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -72,55 +65,84 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 11 Jun 2017 22:11:11 -0000
+X-List-Received-Date: Mon, 12 Jun 2017 14:55:53 -0000
 
-I'm contemplating an attempt at writing a module to enable use of the 
-challenge-response feature of the Yubikey to provide part of the 
-passphrase for a luks partition, using grub to do the initial 
-decryption. I'm after some advice on whether this is going to be 
-impossible or not.
+Since ARM platforms do not have a common memory map, add a helper
+function that finds the lowest address region with the EFI_MEMORY_WB
+attribute set in the UEFI memory map.
 
-The device is a USB token, and appears with a few different device 
-descriptors. The one I'll need is the HID one:
+Required for the arm/arm64 linux loader to restrict the initrd
+location to where it will be accessible by the kernel at runtime.
 
-     Interface Descriptor:
-       bLength                 9
-       bDescriptorType         4
-       bInterfaceNumber        1
-       bAlternateSetting       0
-       bNumEndpoints           2
-       bInterfaceClass         3 Human Interface Device
-       bInterfaceSubClass      0 No Subclass
-       bInterfaceProtocol      0 None
-       iInterface              0
-         HID Device Descriptor:
-           bLength                 9
-           bDescriptorType        33
-           bcdHID               1.10
-           bCountryCode            0 Not supported
-           bNumDescriptors         1
-           bDescriptorType        34 Report
-           wDescriptorLength      34
+Signed-off-by: Leif Lindholm <leif.lindholm@linaro.org>
+---
+ grub-core/kern/efi/mm.c | 42 ++++++++++++++++++++++++++++++++++++++++++
+ include/grub/efi/efi.h  |  1 +
+ 2 files changed, 43 insertions(+)
 
-In the libusb version of the code, the main API calls that are used 
-(along with the ones to find the devices, etc) are:
-usb_claim_interface
-usb_control_msg
-usb_release_interface
-
-Obviously I'll need to replace these with some code just using grub2 
-apis. It looks like the usb_keyboard module might already have some 
-support for HID devices. And grub_usb_control_msg looks like the 
-equivalent to usb_control_msg.
-
-So, do you think this is realistic? I'll start by trying to expose the 
-challenge-response as a function before worrying about using it for the 
-actual crypt.
-
-Also, any tips on debugging this without endless rebooting gratefully 
-received.
-
-Thanks,
-Andy
+diff --git a/grub-core/kern/efi/mm.c b/grub-core/kern/efi/mm.c
+index 20a47aaf5..460a4b763 100644
+--- a/grub-core/kern/efi/mm.c
++++ b/grub-core/kern/efi/mm.c
+@@ -525,3 +525,45 @@ grub_efi_mm_init (void)
+   grub_efi_free_pages ((grub_addr_t) memory_map,
+ 		       2 * BYTES_TO_PAGES (MEMORY_MAP_SIZE));
+ }
++
++#if defined (__arm__) || defined (__aarch64__)
++grub_err_t
++grub_efi_get_dram_base(grub_addr_t *base_addr)
++{
++  grub_efi_memory_descriptor_t *memory_map;
++  grub_efi_memory_descriptor_t *desc;
++  grub_efi_uintn_t mmap_size;
++  grub_efi_uintn_t desc_size;
++
++  mmap_size = (1 << GRUB_EFI_PAGE_SHIFT);
++  while (1)
++    {
++      int ret;
++
++      memory_map = grub_malloc (mmap_size);
++      if (! memory_map)
++        return GRUB_ERR_OUT_OF_MEMORY;
++      ret = grub_efi_get_memory_map (&mmap_size, memory_map, NULL,
++				     &desc_size, NULL);
++      if (ret > 0)
++	break;
++
++      grub_free (memory_map);
++      if (ret == 0)
++	return GRUB_ERR_BUG;
++
++      mmap_size += (1 << GRUB_EFI_PAGE_SHIFT);
++    }
++
++  for (desc = memory_map, *base_addr = GRUB_UINT_MAX;
++       (grub_addr_t) desc < ((grub_addr_t) memory_map + mmap_size);
++       desc = NEXT_MEMORY_DESCRIPTOR (desc, desc_size))
++    {
++      if (desc->attribute & GRUB_EFI_MEMORY_WB)
++	if (desc->physical_start < *base_addr)
++	  *base_addr = desc->physical_start;
++    }
++
++  return GRUB_ERR_NONE;
++}
++#endif
+diff --git a/include/grub/efi/efi.h b/include/grub/efi/efi.h
+index e9c601f34..845fc2438 100644
+--- a/include/grub/efi/efi.h
++++ b/include/grub/efi/efi.h
+@@ -83,6 +83,7 @@ extern void (*EXPORT_VAR(grub_efi_net_config)) (grub_efi_handle_t hnd,
+ 
+ #if defined(__arm__) || defined(__aarch64__)
+ void *EXPORT_FUNC(grub_efi_get_firmware_fdt)(void);
++grub_err_t EXPORT_FUNC(grub_efi_get_dram_base)(grub_addr_t *);
+ #endif
+ 
+ grub_addr_t grub_efi_modules_addr (void);
+-- 
+2.11.0
 
 
