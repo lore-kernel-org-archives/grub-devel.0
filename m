@@ -1,50 +1,55 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1dNId8-0005ao-C8
-	for mharc-grub-devel@gnu.org; Tue, 20 Jun 2017 08:51:38 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:48003)
+	id 1dNe5W-0003ZY-M9
+	for mharc-grub-devel@gnu.org; Wed, 21 Jun 2017 07:46:22 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:46996)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <scdbackup@gmx.net>) id 1dNId5-0005YR-P2
-	for grub-devel@gnu.org; Tue, 20 Jun 2017 08:51:36 -0400
+	(envelope-from <javierm@redhat.com>) id 1dNe5U-0003Ye-5H
+	for grub-devel@gnu.org; Wed, 21 Jun 2017 07:46:21 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <scdbackup@gmx.net>) id 1dNId0-0005jK-Sb
-	for grub-devel@gnu.org; Tue, 20 Jun 2017 08:51:35 -0400
-Received: from mout.gmx.net ([212.227.17.21]:51934)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <scdbackup@gmx.net>) id 1dNId0-0005in-Gb
-	for grub-devel@gnu.org; Tue, 20 Jun 2017 08:51:30 -0400
-Received: from scdbackup.webframe.org ([87.167.207.232]) by mail.gmx.com
-	(mrgmx103 [212.227.17.168]) with ESMTPSA (Nemesis) id
-	0MKHik-1dOx3M2s9G-001iBR; Tue, 20 Jun 2017 14:51:22 +0200
-Date: Tue, 20 Jun 2017 14:51:40 +0200
-From: "Thomas Schmitt" <scdbackup@gmx.net>
-To: grub-devel@gnu.org
-Subject: Re: Problems with recent Debian GNU/Hurd ISO GRUB menu graphics
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Cc: sthibault@debian.org
-References: <CAEaD8JPRovdXMXMxfoXuL+LBsZfTd3WMQnuoOiNFLHb=FAzTPw@mail.gmail.com>
-In-Reply-To: <CAEaD8JPRovdXMXMxfoXuL+LBsZfTd3WMQnuoOiNFLHb=FAzTPw@mail.gmail.com>
-Message-Id: <8745770453856407364@scdbackup.webframe.org>
-X-Provags-ID: V03:K0:3CGMaMfigzrOaojEDu31rDnzbwUJVQ9xYm20e37wwm+hpe0j9A2
-	r++fPDrUB3FzqzTtIGYtfl2G/wlBUFyxcuKH1ZXlhNA6g1E30vT7r4hZ/DfT9OzwZjIVB0G
-	uVJm4782aY2X2r4zrC4rVunB6CqGqfJ1+eDbGJNmnkIrY8mUZzlHpZt4oYIFW/2TQ1Xx9KS
-	jPGexkMaJk5kgju87vUzw==
-X-UI-Out-Filterresults: notjunk:1;V01:K0:NpcjFCR256U=:fi3LmM4dkdmhwAQzXCBZVo
-	KhYwJ+pAZPRu6FaywJgOhv2HfDCvYMvlRPRjr6qS9wXEX/uIZzf6FPGgJEe1sSudhxqqD1vsk
-	qqgiuDC3WMB8EIQDLXuBNtNf5ZrOjw4/1wTQn5ktErNbhCmkwxpOuBYbixTvV7vw4BkvyN/qd
-	p0dDMh45WBrNbUM4TE+VOHdEeI0E4tiICDLPRxnKPES4keLMR2H4n0gkBe747H7xX7Iq+FnO+
-	re3wYA8KM2XKlVB4WhZvhA0Nx2iABAReGxWRiELeM6fvFipBXPybOhUpemByYyhdHes0f5nv4
-	rLF4jV+vpTPy9kI2ctsyBQ/EG4aBTPfdJtxo+hOpuczAzpV7Y/pajj4IBY8vUg0yhoqRKMVzD
-	gNPlB1H7Ln+z6UT4VPHGOoUpSwrF0VzCCWdTVvyqzqpqCN4X2+16Grk66ZdujgZxD6SRKL2Ov
-	/3cYlS9Ld/cJVrCbckmeRgzX9aSW4PaGBm7LqkpQnhuiaaS/ddldN+U2fb3L0nOI1qtXJjdk1
-	Av6dQykA6jkYAq8prKCzdmJqqt7k4KR9up0YZmdMLqG20VLNgw4b1Ezu0DS0Tzc5lUnmgb72V
-	n+RZ0HXrGc406qd3g26kkEDUQMiMM2vNjsKvhvzldf6T6J2TT9SQUpE7pTlPuioYWitloh4gd
-	DbM2dNsdqBrnXTtrPkbSx/0Ai48yYP4+3i7SYcpZTNq80PYuYknmeldsfASglDdee1MZ8eqI7
-	TCfbJt6znKW2xBWk6J/S7NrS2reVd5F3dclzaBU1CHalLjQ7gtPGb4BkSnRxaV5ZHbFRNF+4E
-	YQvYNqL
+	(envelope-from <javierm@redhat.com>) id 1dNe5R-0000t6-0V
+	for grub-devel@gnu.org; Wed, 21 Jun 2017 07:46:20 -0400
+Received: from mx1.redhat.com ([209.132.183.28]:48330)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <javierm@redhat.com>) id 1dNe5Q-0000sd-OK
+	for grub-devel@gnu.org; Wed, 21 Jun 2017 07:46:16 -0400
+Received: from smtp.corp.redhat.com (int-mx04.intmail.prod.int.phx2.redhat.com
+	[10.5.11.14])
+	(using TLSv1.2 with cipher AECDH-AES256-SHA (256/256 bits))
+	(No client certificate requested)
+	by mx1.redhat.com (Postfix) with ESMTPS id B76E7C04B303;
+	Wed, 21 Jun 2017 11:46:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.3.2 mx1.redhat.com B76E7C04B303
+Authentication-Results: ext-mx07.extmail.prod.ext.phx2.redhat.com;
+	dmarc=none (p=none dis=none) header.from=redhat.com
+Authentication-Results: ext-mx07.extmail.prod.ext.phx2.redhat.com;
+	spf=pass smtp.mailfrom=javierm@redhat.com
+DKIM-Filter: OpenDKIM Filter v2.11.0 mx1.redhat.com B76E7C04B303
+Received: from [10.36.117.190] (ovpn-117-190.ams2.redhat.com [10.36.117.190])
+	by smtp.corp.redhat.com (Postfix) with ESMTP id A9E136C1EA;
+	Wed, 21 Jun 2017 11:46:13 +0000 (UTC)
+Subject: Re: [PATCH 3/3] Core TPM support
+From: Javier Martinez Canillas <javierm@redhat.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>,
+	Matthew Garrett <mjg59@google.com>
+References: <20170615002102.123757-1-mjg59@google.com>
+	<20170615002102.123757-4-mjg59@google.com>
+	<88a4eb73-a76b-0afe-c3d6-8be2a2fa0e2c@redhat.com>
+Message-ID: <98e18103-21c0-e380-31b3-3abae6ab5326@redhat.com>
+Date: Wed, 21 Jun 2017 13:46:12 +0200
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:52.0) Gecko/20100101
+	Thunderbird/52.1.0
+MIME-Version: 1.0
+In-Reply-To: <88a4eb73-a76b-0afe-c3d6-8be2a2fa0e2c@redhat.com>
+Content-Type: text/plain; charset=utf-8
+Content-Language: en-US
+X-Scanned-By: MIMEDefang 2.79 on 10.5.11.14
+X-Greylist: Sender IP whitelisted, not delayed by milter-greylist-4.5.16
+	(mx1.redhat.com [10.5.110.31]);
+	Wed, 21 Jun 2017 11:46:14 +0000 (UTC)
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 	[fuzzy]
-X-Received-From: 212.227.17.21
+X-Received-From: 209.132.183.28
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -56,141 +61,163 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 20 Jun 2017 12:51:36 -0000
+X-List-Received-Date: Wed, 21 Jun 2017 11:46:21 -0000
 
-Hi,
+Hello Matthew,
 
-Vladimir 'phcoder' Serbinenko wrote:
-> Those are only for floppies with old BIOS. If your image is over 2.88 MiB
-> and thus never useful on floppies, it's safe to overwrite.
+On 06/16/2017 03:51 PM, Javier Martinez Canillas wrote:
+>=20
+> I've tested your patches (plus the verify framework) today on a Lenovo
+> Thinkpad X1 Carbon with 2 different setups:
+>=20
 
-This explains why it looks like somewhat plausible executable code
-and why i386-pc/boot.img of Debian 8 is in the state it is in.
+I've tested today building your patches --with-platform=3Dpc instead of e=
+fi,
+and found a build error due the grub_tpm_init() function being defined tw=
+ice.
+I'm using the following patch [0] on top of yours to avoid this issue.
 
-I meanwhile was courageous enough on my own to try with zeroized partition
-table and with a repacked ISO using --protective-msdos-label.
-Both booted with qemu -hda with purposefully erased El Torito boot record,
-just to be sure.
+But I noticed that you have a new verifier_tpm_module branch [1], that in=
+stead
+of having the TPM support in-kernel, has it as an external module. And is=
+ only
+enabled for efi, so this problem won't happen on that new branch.
 
+You should remove though the grub_tpm_init() prototype, stub and in fact =
+all
+the GRUB_MACHINE_EFI #ifdefery in that new branch since it's unused now I=
+IUC.
 
-i wrote:
-> > - Is it known that GRUB graphics and SeaBIOS or OVMF do not go
-> >   well together ?
+[0]:
+From 8e8ae3d0fb3b9b5a914359b48bb9e893b6113aa4 Mon Sep 17 00:00:00 2001
+From: Javier Martinez Canillas <javierm@redhat.com>
+Date: Wed, 21 Jun 2017 12:29:38 +0200
+Subject: [PATCH 1/1] Only build TPM support for x86 EFI platforms
+MIME-Version: 1.0
+Content-Type: text/plain; charset=3DUTF-8
+Content-Transfer-Encoding: 8bit
 
-> Never had such problems but it sounds like a problem with doublebuffering.
-> Can you disable double buffering and try again
+There's only TPM support for x86 EFI platforms for now. So instead of
+unconditionally add the TPM headers and source files, add it on a per
+platform basis if TPM is supported. This also prevents the following
+compile error when building a x86 pc platform:
 
-Only if you instruct me how to do this. {:)
+In file included from kern/tpm.c:5:0:
+../include/grub/tpm.h: In function =E2=80=98grub_tpm_init=E2=80=99:
+../include/grub/tpm.h:76:1: warning: no return statement in function retu=
+rning non-void [-Wreturn-type]
+ static inline grub_err_t grub_tpm_init(void) {};
+ ^~~~~~
+kern/tpm.c: At top level:
+kern/tpm.c:77:1: error: redefinition of =E2=80=98grub_tpm_init=E2=80=99
+ grub_tpm_init (void)
+ ^~~~~~~~~~~~~
+In file included from kern/tpm.c:5:0:
+../include/grub/tpm.h:76:26: note: previous definition of =E2=80=98grub_t=
+pm_init=E2=80=99 was here
+ static inline grub_err_t grub_tpm_init(void) {};
 
-For example i could repack the ISO with a modified boot/grub/grub.cfg.
-Currently it has this content:
----------------------------------------------------------------------
-set cd=$root
-set default=3
-set timeout=-1
+Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
+---
+ grub-core/Makefile.am       |  3 ++-
+ grub-core/Makefile.core.def |  2 +-
+ include/grub/tpm.h          | 20 --------------------
+ 3 files changed, 3 insertions(+), 22 deletions(-)
 
-insmod multiboot
-insmod cpuid
-insmod echo
-insmod gzio
-insmod minicmd
-insmod normal
-insmod chain
+diff --git a/grub-core/Makefile.am b/grub-core/Makefile.am
+index cc641bc36a0f..36f006f135a8 100644
+--- a/grub-core/Makefile.am
++++ b/grub-core/Makefile.am
+@@ -92,7 +92,6 @@ KERNEL_HEADER_FILES +=3D $(top_srcdir)/include/grub/ter=
+m.h
+ KERNEL_HEADER_FILES +=3D $(top_srcdir)/include/grub/time.h
+ KERNEL_HEADER_FILES +=3D $(top_srcdir)/include/grub/mm_private.h
+ KERNEL_HEADER_FILES +=3D $(top_srcdir)/include/grub/net.h
+-KERNEL_HEADER_FILES +=3D $(top_srcdir)/include/grub/tpm.h
+ KERNEL_HEADER_FILES +=3D $(top_srcdir)/include/grub/memory.h
+ KERNEL_HEADER_FILES +=3D $(top_srcdir)/include/grub/verify.h
+=20
+@@ -110,6 +109,7 @@ KERNEL_HEADER_FILES +=3D $(top_srcdir)/include/grub/i=
+386/tsc.h
+ KERNEL_HEADER_FILES +=3D $(top_srcdir)/include/grub/acpi.h
+ KERNEL_HEADER_FILES +=3D $(top_srcdir)/include/grub/pci.h
+ KERNEL_HEADER_FILES +=3D $(top_srcdir)/include/grub/i386/pmtimer.h
++KERNEL_HEADER_FILES +=3D $(top_srcdir)/include/grub/tpm.h
+ endif
+=20
+ if COND_i386_coreboot
+@@ -166,6 +166,7 @@ KERNEL_HEADER_FILES +=3D $(top_srcdir)/include/grub/i=
+386/tsc.h
+ KERNEL_HEADER_FILES +=3D $(top_srcdir)/include/grub/pci.h
+ KERNEL_HEADER_FILES +=3D $(top_srcdir)/include/grub/acpi.h
+ KERNEL_HEADER_FILES +=3D $(top_srcdir)/include/grub/i386/pmtimer.h
++KERNEL_HEADER_FILES +=3D $(top_srcdir)/include/grub/tpm.h
+ endif
+=20
+ if COND_ia64_efi
+diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
+index 2bdb6cafde2d..bfbe7c97a6cb 100644
+--- a/grub-core/Makefile.core.def
++++ b/grub-core/Makefile.core.def
+@@ -129,7 +129,6 @@ kernel =3D {
+   common =3D kern/rescue_parser.c;
+   common =3D kern/rescue_reader.c;
+   common =3D kern/term.c;
+-  common =3D kern/tpm.c;
+   common =3D kern/verifiers.c;
+=20
+   noemu =3D kern/compiler-rt.c;
+@@ -194,6 +193,7 @@ kernel =3D {
+   efi =3D kern/acpi.c;
+   efi =3D kern/efi/acpi.c;
+   efi =3D kern/efi/tpm.c;
++  efi =3D kern/tpm.c;
+   i386_coreboot =3D kern/i386/pc/acpi.c;
+   i386_multiboot =3D kern/i386/pc/acpi.c;
+   i386_coreboot =3D kern/acpi.c;
+diff --git a/include/grub/tpm.h b/include/grub/tpm.h
+index dd905b8299d9..320b6d0a5897 100644
+--- a/include/grub/tpm.h
++++ b/include/grub/tpm.h
+@@ -66,29 +66,9 @@ typedef struct {
+ grub_err_t EXPORT_FUNC(grub_tpm_measure) (unsigned char *buf, grub_size_=
+t size,
+ 					  grub_uint8_t pcr,
+ 					  const char *description);
+-#if defined (GRUB_MACHINE_EFI)
+ grub_err_t grub_tpm_init(void);
+ grub_err_t grub_tpm_execute(PassThroughToTPM_InputParamBlock *inbuf,
+ 			    PassThroughToTPM_OutputParamBlock *outbuf);
+ grub_err_t grub_tpm_log_event(unsigned char *buf, grub_size_t size,
+ 			      grub_uint8_t pcr, const char *description);
+-#else
+-static inline grub_err_t grub_tpm_init(void) {};
+-
+-static inline grub_err_t grub_tpm_execute(
+-	PassThroughToTPM_InputParamBlock *inbuf __attribute__ ((unused)),
+-	PassThroughToTPM_OutputParamBlock *outbuf __attribute__ ((unused)))
+-{
+-	return 0;
+-};
+-static inline grub_err_t grub_tpm_log_event(
+-	unsigned char *buf __attribute__ ((unused)),
+-	grub_size_t size __attribute__ ((unused)),
+-	grub_uint8_t pcr __attribute__ ((unused)),
+-	const char *description __attribute__ ((unused)))
+-{
+-	return 0;
+-};
+-#endif
+-
+ #endif
+--=20
+2.13.0
 
-if loadfont /boot/grub/font.pf2 ; then
-        set gfxmode=640x480
-        insmod vbe
-        insmod gfxterm
-        terminal_output gfxterm
-fi
+[1]: https://github.com/mjg59/grub/commits/verifier_tpm_module
 
-insmod png
-if background_image /boot/grub/splash.png ; then
-        set color_normal=white/black
-        set color_highlight=black/white
-else
-        set menu_color_normal=cyan/blue
-        set menu_color_highlight=white/blue
-fi
-
-insmod play
-play 960 440 1 0 4 440 1
-
-menuentry "Debian GNU/Hurd installer boot menu" {
-        true
-}
-
-menuentry "" {
-        true
-}
-
-function boot_one {
-        echo "Loading ..."
-        set root=$cd
-        multiboot /boot/kernel/gnumach.gz $options
-        module --nounzip /boot/${gtk}initrd.gz initrd '$(ramdisk-create)'
-        module /boot/kernel/ext2fs.static ext2fs \
-                        --multiboot-command-line='${kernel-command-line}' \
-                        --host-priv-port='${host-port}' \
-                        --device-master-port='${device-port}' \
-                        --exec-server-task='${exec-task}' -T typed gunzip:device:rd0 \
-                        '$(task-create)' '$(task-resume)'
-        module /boot/kernel/exec.static exec '$(exec-task=task-create)'
-}
-
-menuentry "Text install" {
-        set options="TERM=mach-gnu-color"
-        boot_one
-}
-
-menuentry "Pseudo-graphical install" {
-        set options="GTK_NOVESA=1 VGA_OPTIONS=--font-width=9"
-        boot_one
-}
-
-menuentry "Pseudo-graphical install with CJK support" {
-        set options="GTK_NOVESA=1 VGA_OPTIONS=--font-width=8"
-        boot_one
-}
-
-menuentry "Graphical install" {
-        set options=""
-        if test -e /boot/gtk ; then
-                set gtk="gtk/"
-        else
-                set gtk=""
-        fi
-        boot_one
-}
-
-menuentry "Automated install" {
-        set options="auto=true priority=critical TERM=mach-gnu-color"
-        boot_one
-}
-
-menuentry "Expert install" {
-        set options="priority=low TERM=mach-gnu-color"
-        boot_one
-}
-
-menuentry "Rescue mode" {
-        set options="rescue/enable=true"
-        boot_one
-}
-
-menuentry "" {
-        true
-}
-
-menuentry "Boot from first hard disk" {
-        set root=hd0
-        chainloader +1
-}
----------------------------------------------------------------------
-
-
-Have a nice day :)
-
-Thomas
-
+Best regards,
+--=20
+Javier Martinez Canillas
+Software Engineer - Desktop Hardware Enablement
+Red Hat
 
