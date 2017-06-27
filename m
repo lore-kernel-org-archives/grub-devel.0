@@ -1,47 +1,45 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1dPp9Q-0008KS-Mb
-	for mharc-grub-devel@gnu.org; Tue, 27 Jun 2017 07:59:24 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:57802)
+	id 1dPr2z-0004Qp-Mt
+	for mharc-grub-devel@gnu.org; Tue, 27 Jun 2017 10:00:53 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:36005)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <far@illumenos.com>) id 1dPp9P-0008Jf-5m
-	for grub-devel@gnu.org; Tue, 27 Jun 2017 07:59:23 -0400
+	(envelope-from <Hilbert_Tu@pegatroncorp.com>) id 1dPnMB-0004qh-RP
+	for grub-devel@gnu.org; Tue, 27 Jun 2017 06:04:29 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <far@illumenos.com>) id 1dPp9K-00087r-Ce
-	for grub-devel@gnu.org; Tue, 27 Jun 2017 07:59:23 -0400
-Received: from mail.illumenos.com ([46.101.240.157]:50609)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <far@illumenos.com>) id 1dPp9K-00087X-1V
-	for grub-devel@gnu.org; Tue, 27 Jun 2017 07:59:18 -0400
-Received: from [192.168.1.33] (217-162-97-158.dynamic.hispeed.ch
-	[217.162.97.158]); 
-	by mail.illumenos.com (OpenSMTPD) with ESMTPSA id cf2cd346;
-	TLS version=TLSv1/SSLv3 cipher=ECDHE-RSA-AES256-SHA bits=256 verify=NO; 
-	Tue, 27 Jun 2017 11:59:13 +0000 (UTC)
-Content-Type: multipart/signed;
-	boundary="Apple-Mail=_895D1C20-CED1-4B1A-B656-585D002DBF58";
-	protocol="application/pkcs7-signature"; micalg=sha1
-Mime-Version: 1.0 (Mac OS X Mail 7.3 \(1878.6\))
-Subject: Re: Possible regression in e2fsprogs-1.43.4  [RESOLVED]
-From: Felipe A Rodriguez <far@illumenos.com>
-In-Reply-To: <20170627015338.5heipzrsmp4dwsmd@thunk.org>
-Date: Tue, 27 Jun 2017 13:58:44 +0200
-Cc: Christian Hesse <list@eworm.de>,
-	The development of GNU GRUB <grub-devel@gnu.org>,
-	linux-ext4@vger.kernel.org
-Message-Id: <ECAB3A47-1686-4D31-B26E-6930DFB31B0E@illumenos.com>
-References: <B2DFC17F-1CFC-410E-9449-2393D51C700B@illumenos.com>
-	<20170623195318.cfs4ftpmy5nhcccy@thunk.org>
-	<20170623232935.13fa4688@leda>
-	<048DD704-9937-4E2F-9BBD-2430CB734E2D@illumenos.com>
-	<F43FD2C9-608B-4D5E-A61A-749993688E61@illumenos.com>
-	<20170626024019.hni2k6uwfb7sknaw@thunk.org>
-	<53DF6A08-AA60-4A9C-BD29-46475DAB528A@illumenos.com>
-	<20170627015338.5heipzrsmp4dwsmd@thunk.org>
-To: Theodore Ts'o <tytso@mit.edu>
-X-Mailer: Apple Mail (2.1878.6)
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-	[fuzzy]
-X-Received-From: 46.101.240.157
+	(envelope-from <Hilbert_Tu@pegatroncorp.com>) id 1dPnM6-00081Q-Ts
+	for grub-devel@gnu.org; Tue, 27 Jun 2017 06:04:27 -0400
+Received: from ms.pegatroncorp.com ([210.80.80.195]:37971)
+	by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <Hilbert_Tu@pegatroncorp.com>) id 1dPnM5-0007yC-TC
+	for grub-devel@gnu.org; Tue, 27 Jun 2017 06:04:22 -0400
+Received: from unknown (HELO PTW-EX-CASHUB12.PEGA.CORP.PEGATRON)
+	([172.18.6.20])
+	by ms.pegatroncorp.com with ESMTP; 27 Jun 2017 18:04:16 +0800
+Received: from PTW-EX-36.PEGA.CORP.PEGATRON ([fe80::a402:b7:13e9:f91c]) by
+	PTW-EX-CASHUB12.PEGA.CORP.PEGATRON ([::1]) with mapi id 14.03.0279.002;
+	Tue, 27 Jun 2017 18:04:15 +0800
+From: =?big5?B?SGlsYmVydCBUdSin+brNrfVfUGVnYXRyb24p?=
+	<Hilbert_Tu@pegatroncorp.com>
+To: "grub-devel@gnu.org" <grub-devel@gnu.org>
+CC: =?big5?B?SmFjazMgSHVhbmcotsClw7PHX1BlZ2F0cm9uKQ==?=
+	<Jack3_Huang@pegatroncorp.com>
+Subject: no login prompt for the serial com port
+Thread-Topic: no login prompt for the serial com port
+Thread-Index: AdLvKlfG1VeUhcPsS2mep0/nXENtcw==
+Date: Tue, 27 Jun 2017 10:04:15 +0000
+Message-ID: <9EFDF862436D5041AD8D822C06211F1501477A17@PTW-EX-36.PEGA.CORP.PEGATRON>
+Accept-Language: zh-TW, en-US
+Content-Language: zh-TW
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+x-originating-ip: [10.193.181.16]
+Content-Type: multipart/alternative;
+	boundary="_000_9EFDF862436D5041AD8D822C06211F1501477A17PTWEX36PEGACORP_"
+MIME-Version: 1.0
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 210.80.80.195
+X-Mailman-Approved-At: Tue, 27 Jun 2017 10:00:52 -0400
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -53,78 +51,162 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 27 Jun 2017 11:59:24 -0000
+X-List-Received-Date: Tue, 27 Jun 2017 10:04:29 -0000
 
-
---Apple-Mail=_895D1C20-CED1-4B1A-B656-585D002DBF58
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain;
-	charset=us-ascii
-
-On Jun 27, 2017, at 3:53 AM, Theodore Ts'o <tytso@mit.edu> wrote:
-
-> On Mon, Jun 26, 2017 at 08:46:48AM +0200, Felipe A Rodriguez wrote:
->>> So when you say that enabling the 64-bit file system feature causes =
-a
->>> regression by causing Grub to fail to be able to read the root file
->>> system, I have to respectfully disagree.  I do it all the time when =
-I
->>> reboot my kernel, and it Works For Me...
->>=20
->> Huh ???  I indicated GRUB 2.00 stopped working with the upgrade to =
-1.43.4, but GRUB 2.02 works fine.
->=20
-> You originally said:
->=20
-> On Sat, Jun 10, 2017 at 04:00:20PM +0200, Felipe A Rodriguez wrote:
->> Upgrading from e2fsprogs-1.42.13 to e2fsprogs-1.43.4 causes the boot
->> loader to fail (unknown filesystem error) on the x86_64 VM I use for
->> initial testing.  I traced the problem to changes in the e2fsprogs
->> configuration file which now sets 64 bit flags.  I tried upgrading
->> to GRUB 2.02 but that did not resolve the problem.
-> ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
->=20
-> In your follow up, you didn't bother line wrapping your message, so I
-> misparsed the sentence where you stated "Grub 2.02 does resolve the
-> problem" because it was burried in a several hundred character long
-> line.  My apologies.
->=20
-> 					- Ted
-
-No problem.  My thanks to you and all others who contributed to =
-e2fsprogs and GRUB dev.
-
-
-Felipe
-
-
---Apple-Mail=_895D1C20-CED1-4B1A-B656-585D002DBF58
-Content-Disposition: attachment;
-	filename=smime.p7s
-Content-Type: application/pkcs7-signature;
-	name=smime.p7s
+--_000_9EFDF862436D5041AD8D822C06211F1501477A17PTWEX36PEGACORP_
+Content-Type: text/plain; charset="big5"
 Content-Transfer-Encoding: base64
 
-MIAGCSqGSIb3DQEHAqCAMIACAQExCzAJBgUrDgMCGgUAMIAGCSqGSIb3DQEHAQAAoIICfzCCAnsw
-ggHkoAMCAQICCqanDr1kz71qujMwDQYJKoZIhvcNAQEFBQAwbjEZMBcGA1UEAxMQRmVsaXBlIFJv
-ZHJpZ3VlejETMBEGA1UEChMKRkJBUiBmaWxlcjENMAsGA1UECxMERkJBUjEgMB4GCSqGSIb3DQEJ
-ARYRZmFyQGlsbHVtZW5vcy5jb20xCzAJBgNVBAYTAlVTMB4XDTE0MDIyMjIxMDcyNFoXDTE5MDIy
-MjIxMDcyNFowbjEZMBcGA1UEAxMQRmVsaXBlIFJvZHJpZ3VlejETMBEGA1UEChMKRkJBUiBmaWxl
-cjENMAsGA1UECxMERkJBUjEgMB4GCSqGSIb3DQEJARYRZmFyQGlsbHVtZW5vcy5jb20xCzAJBgNV
-BAYTAlVTMIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDgPLXDCrdOkVKK2699h0EDXjw1+eRJ
-Q8q7sMKF8DgriyscXRCCDMwn+FlE32VZFMwBorYHxG7Y5rHV92Rw1Vo5/miyOm9yBC0SJ0AZL5CL
-sl10walw2x14YtLJx23QyMLrjIfN5SNYYNMer53Cx5G5bsfhXtxT4RTDH0TfgoEQAQIDAQABoyAw
-HjAPBgkqhkiG9y8BAQoEAgUAMAsGA1UdDwQEAwIDmDANBgkqhkiG9w0BAQUFAAOBgQA2J7u2FSZr
-jgKJk8moqKjQHW8OiD0lR5nSCAK1KPWiHX2Lqp4Rf7tBGnHXkW6PqC2bNcSJelmJnl3cHHb65A8x
-GWBx1euk1GPiX1wWYXufnMzVdE+yIb1CB+spbEZEFivwqwacxC3wh7CRC3Ar8EHO6f2SMKNzzGFI
-RlRdlDzpcjGCAYEwggF9AgEBMHwwbjEZMBcGA1UEAxMQRmVsaXBlIFJvZHJpZ3VlejETMBEGA1UE
-ChMKRkJBUiBmaWxlcjENMAsGA1UECxMERkJBUjEgMB4GCSqGSIb3DQEJARYRZmFyQGlsbHVtZW5v
-cy5jb20xCzAJBgNVBAYTAlVTAgqmpw69ZM+9arozMAkGBSsOAwIaBQCgXTAYBgkqhkiG9w0BCQMx
-CwYJKoZIhvcNAQcBMBwGCSqGSIb3DQEJBTEPFw0xNzA2MjcxMTU4NDVaMCMGCSqGSIb3DQEJBDEW
-BBQ+SjbOFpkU7i1yJUTb1Eq/rPDEwDANBgkqhkiG9w0BAQEFAASBgGuIw2tflZIHIRGbJlzMp5YM
-feDz8/RKHLc8PvdyqUzHyxVSwf9C9rXrvWGBGf+lezb221pANwXKZx/XLd4O/RgRn+WRkHL45kM0
-1jB8t3QFBZsD8fzYszrXgdLzqXZ3dGNNdRGKySZkmcb/zdyaCvijfwipCx9gF5UgywQVmpeuAAAA
-AAAA
+SGkgdGhlcmUsDQoNCkkgdXNlIGdydWIgYXMgY29yZWJvb3ShpnMgcGF5bG9hZCBhbmQgc3VjY2Vz
+c2Z1bGx5IGdldCB0aGUgoadncnViPqGoIHByb21wdC4gVGhlbiBJIHVzZSBmb2xsb3dpbmcgY29t
+bWFuZHMgdHJ5IHRvIGJyaW5nLXVwIG15IGxpbnV4IGtlcm5lbDoNCg0Kc2V0IGlzb2ZpbGU9Ii9j
+b3JlLWltYWdlLW1pbmltYWwtbW9ob25wZWFrNjQuaXNvIg0KbG9vcGJhY2sgbG9vcCAodXNiMCwx
+KSRpc29maWxlDQpsaW51eCAobG9vcCkvdm1saW51eiByb290PS9kZXYvcmFtMCBpc28tc2Nhbi9m
+aWxlbmFtZT0ke2lzb2ZpbGV9IGNvbnNvbGU9dHR5MSBjb25zb2xlPXR0eVMxLDExNTIwMG44ICBy
+YW1kaXNrX3NpemU9MTAyNDAwDQppbml0cmQgKGxvb3ApL2luaXRyZA0KYm9vdA0KDQpUaGUgYm9v
+dCBwcm9jZXNzIHdhcyBzdWNjZXNzZnVsIHVudGlsIHRoZSBsYXN0IHN0ZXAgYW5kIGJlZm9yZSBk
+aXNwbGF5aW5nIGxvZ2luIHByb21wdCwgb25seSBvbmUgYmxpbmtpbmcgY3Vyc29yIGxlZnQuIEkg
+ZXhwZWN0IGl0IHdhcyByZWRpcmVjdGVkIHRvIG90aGVyIHNlcmlhbCBwb3J0IGJ1dCBJIGRvbqGm
+dCBrbm93IGhvdyB0byBjb25uZWN0IHRvIGl0LiBGb2xsb3dpbmcgaXMgbXkgZ3J1Yi5jZmc6DQoN
+CnNlcmlhbCAtLXVuaXQ9MSAtLXNwZWVkPTExNTIwMCAtLXdvcmQ9OCAtLXBhcml0eT1ubyAtLXN0
+b3A9MQ0KdGVybWluYWxfaW5wdXQgLS1hcHBlbmQgIHNlcmlhbA0KdGVybWluYWxfb3V0cHV0IC0t
+YXBwZW5kIHNlcmlhbA0KDQojDQojIFNhbXBsZSBHUlVCIGNvbmZpZ3VyYXRpb24gZmlsZQ0KIw0K
+DQplY2hvICdIZWxsbyB3b3JsZCEnDQojIEJvb3QgYXV0b21hdGljYWxseSBhZnRlciAzMCBzZWNz
+Lg0Kc2V0IHRpbWVvdXQ9MzANCg0KSXMgdGhlcmUgc29tZW9uZSB0aGF0IGNhbiBoZWxwPyBUaGFu
+a3MuDQoNCi1IaWxiZXJ0DQpUaGlzIGUtbWFpbCBhbmQgaXRzIGF0dGFjaG1lbnQgbWF5IGNvbnRh
+aW4gUEVHQVRST04gQ29ycCBpbmZvcm1hdGlvbiB0aGF0IGlzIGNvbmZpZGVudGlhbCBvciBwcml2
+aWxlZ2VkLCBhbmQgYXJlIHNvbGVseSBmb3IgdGhlIHVzZSBvZiB0aGUgaW5kaXZpZHVhbCB0byB3
+aG9tIHRoaXMgZS1tYWlsIGlzIGFkZHJlc3NlZC4gSWYgeW91IGFyZSBub3QgdGhlIGludGVuZGVk
+IHJlY2lwaWVudCBvciBoYXZlIHJlY2VpdmVkIGl0IGFjY2lkZW50YWxseSwgcGxlYXNlIGltbWVk
+aWF0ZWx5IG5vdGlmeSB0aGUgc2VuZGVyIGJ5IHJlcGx5IGUtbWFpbCBhbmQgZGVzdHJveSBhbGwg
+Y29waWVzIG9mIHRoaXMgZW1haWwgYW5kIGl0cyBhdHRhY2htZW50LiBQbGVhc2UgYmUgYWR2aXNl
+ZCB0aGF0IGFueSB1bmF1dGhvcml6ZWQgdXNlLCBkaXNjbG9zdXJlLCBkaXN0cmlidXRpb24gb3Ig
+Y29weWluZyBvZiB0aGlzIGVtYWlsIG9yIGl0cyBhdHRhY2htZW50IGlzIHN0cmljdGx5IHByb2hp
+Yml0ZWQuDQo=
 
---Apple-Mail=_895D1C20-CED1-4B1A-B656-585D002DBF58--
+--_000_9EFDF862436D5041AD8D822C06211F1501477A17PTWEX36PEGACORP_
+Content-Type: text/html; charset="big5"
+Content-Transfer-Encoding: quoted-printable
+
+<html xmlns:v=3D"urn:schemas-microsoft-com:vml" xmlns:o=3D"urn:schemas-micr=
+osoft-com:office:office" xmlns:w=3D"urn:schemas-microsoft-com:office:word" =
+xmlns:m=3D"http://schemas.microsoft.com/office/2004/12/omml" xmlns=3D"http:=
+//www.w3.org/TR/REC-html40">
+<head>
+<meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Dbig5">
+<meta name=3D"Generator" content=3D"Microsoft Word 14 (filtered medium)">
+<style><!--
+/* Font Definitions */
+@font-face
+	{font-family:=B7s=B2=D3=A9=FA=C5=E9;
+	panose-1:2 2 5 0 0 0 0 0 0 0;}
+@font-face
+	{font-family:=B7s=B2=D3=A9=FA=C5=E9;
+	panose-1:2 2 5 0 0 0 0 0 0 0;}
+@font-face
+	{font-family:Calibri;
+	panose-1:2 15 5 2 2 2 4 3 2 4;}
+@font-face
+	{font-family:"\@=B7s=B2=D3=A9=FA=C5=E9";
+	panose-1:2 2 5 0 0 0 0 0 0 0;}
+/* Style Definitions */
+p.MsoNormal, li.MsoNormal, div.MsoNormal
+	{margin:0cm;
+	margin-bottom:.0001pt;
+	font-size:12.0pt;
+	font-family:"Calibri","sans-serif";}
+a:link, span.MsoHyperlink
+	{mso-style-priority:99;
+	color:blue;
+	text-decoration:underline;}
+a:visited, span.MsoHyperlinkFollowed
+	{mso-style-priority:99;
+	color:purple;
+	text-decoration:underline;}
+span.EmailStyle17
+	{mso-style-type:personal-compose;
+	font-family:"Calibri","sans-serif";
+	color:windowtext;}
+.MsoChpDefault
+	{mso-style-type:export-only;
+	font-family:"Calibri","sans-serif";}
+/* Page Definitions */
+@page WordSection1
+	{size:612.0pt 792.0pt;
+	margin:72.0pt 90.0pt 72.0pt 90.0pt;}
+div.WordSection1
+	{page:WordSection1;}
+--></style><!--[if gte mso 9]><xml>
+<o:shapedefaults v:ext=3D"edit" spidmax=3D"1026" />
+</xml><![endif]--><!--[if gte mso 9]><xml>
+<o:shapelayout v:ext=3D"edit">
+<o:idmap v:ext=3D"edit" data=3D"1" />
+</o:shapelayout></xml><![endif]-->
+</head>
+<body lang=3D"ZH-TW" link=3D"blue" vlink=3D"purple" style=3D"text-justify-t=
+rim:punctuation">
+<div class=3D"WordSection1">
+<p class=3D"MsoNormal"><span lang=3D"EN-US">Hi there,<o:p></o:p></span></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-US"><o:p>&nbsp;</o:p></span></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-US">I use grub as coreboot=A1=A6s p=
+ayload and successfully get the =A1=A7grub&gt;=A1=A8 prompt. Then I use fol=
+lowing commands try to bring-up my linux kernel:<o:p></o:p></span></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-US"><o:p>&nbsp;</o:p></span></p>
+<p class=3D"MsoNormal"><i><span lang=3D"EN-US">set isofile=3D&quot;/core-im=
+age-minimal-mohonpeak64.iso&quot;<o:p></o:p></span></i></p>
+<p class=3D"MsoNormal"><i><span lang=3D"EN-US">loopback loop (usb0,1)$isofi=
+le<o:p></o:p></span></i></p>
+<p class=3D"MsoNormal"><i><span lang=3D"EN-US">linux (loop)/vmlinuz root=3D=
+/dev/ram0 iso-scan/filename=3D${isofile} console=3Dtty1 console=3DttyS1,115=
+200n8&nbsp; ramdisk_size=3D102400<o:p></o:p></span></i></p>
+<p class=3D"MsoNormal"><i><span lang=3D"EN-US">initrd (loop)/initrd<o:p></o=
+:p></span></i></p>
+<p class=3D"MsoNormal"><i><span lang=3D"EN-US">boot<o:p></o:p></span></i></=
+p>
+<p class=3D"MsoNormal"><span lang=3D"EN-US"><o:p>&nbsp;</o:p></span></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-US">The boot process was successful=
+ until the last step and before displaying login prompt, only one blinking =
+cursor left. I expect it was redirected to other serial port but I don=A1=
+=A6t know how to connect to it. Following is
+ my grub.cfg:<o:p></o:p></span></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-US"><o:p>&nbsp;</o:p></span></p>
+<p class=3D"MsoNormal"><i><span lang=3D"EN-US">serial --unit=3D1 --speed=3D=
+115200 --word=3D8 --parity=3Dno --stop=3D1<o:p></o:p></span></i></p>
+<p class=3D"MsoNormal"><i><span lang=3D"EN-US">terminal_input --append&nbsp=
+; serial<o:p></o:p></span></i></p>
+<p class=3D"MsoNormal"><i><span lang=3D"EN-US">terminal_output --append ser=
+ial<o:p></o:p></span></i></p>
+<p class=3D"MsoNormal"><i><span lang=3D"EN-US"><o:p>&nbsp;</o:p></span></i>=
+</p>
+<p class=3D"MsoNormal"><i><span lang=3D"EN-US">#<o:p></o:p></span></i></p>
+<p class=3D"MsoNormal"><i><span lang=3D"EN-US"># Sample GRUB configuration =
+file<o:p></o:p></span></i></p>
+<p class=3D"MsoNormal"><i><span lang=3D"EN-US">#<o:p></o:p></span></i></p>
+<p class=3D"MsoNormal"><i><span lang=3D"EN-US"><o:p>&nbsp;</o:p></span></i>=
+</p>
+<p class=3D"MsoNormal"><i><span lang=3D"EN-US">echo 'Hello world!'<o:p></o:=
+p></span></i></p>
+<p class=3D"MsoNormal"><i><span lang=3D"EN-US"># Boot automatically after 3=
+0 secs.<o:p></o:p></span></i></p>
+<p class=3D"MsoNormal"><i><span lang=3D"EN-US">set timeout=3D30<o:p></o:p><=
+/span></i></p>
+<p class=3D"MsoNormal"><i><span lang=3D"EN-US"><o:p>&nbsp;</o:p></span></i>=
+</p>
+<p class=3D"MsoNormal"><span lang=3D"EN-US">Is there someone that can help?=
+ Thanks.<o:p></o:p></span></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-US"><o:p>&nbsp;</o:p></span></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-US">-Hilbert<o:p></o:p></span></p>
+</div>
+This e-mail and its attachment may contain PEGATRON Corp information that i=
+s confidential or privileged, and are solely for the use of the individual =
+to whom this e-mail is addressed. If you are not the intended recipient or =
+have received it accidentally, please
+ immediately notify the sender by reply e-mail and destroy all copies of th=
+is email and its attachment. Please be advised that any unauthorized use, d=
+isclosure, distribution or copying of this email or its attachment is stric=
+tly prohibited.
+</body>
+</html>
+
+--_000_9EFDF862436D5041AD8D822C06211F1501477A17PTWEX36PEGACORP_--
 
