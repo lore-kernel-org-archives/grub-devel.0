@@ -1,69 +1,64 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1dRcEo-0006y7-O4
-	for mharc-grub-devel@gnu.org; Sun, 02 Jul 2017 06:36:22 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:60658)
+	id 1dSRvH-0006eR-FM
+	for mharc-grub-devel@gnu.org; Tue, 04 Jul 2017 13:47:39 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:50868)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <pali.rohar@gmail.com>) id 1dRcEm-0006xg-8F
-	for grub-devel@gnu.org; Sun, 02 Jul 2017 06:36:21 -0400
+	(envelope-from <leif.lindholm@linaro.org>) id 1dSRvE-0006eL-In
+	for grub-devel@gnu.org; Tue, 04 Jul 2017 13:47:37 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <pali.rohar@gmail.com>) id 1dRcEh-0007nj-BT
-	for grub-devel@gnu.org; Sun, 02 Jul 2017 06:36:20 -0400
-Received: from mail-wm0-x244.google.com ([2a00:1450:400c:c09::244]:36288)
+	(envelope-from <leif.lindholm@linaro.org>) id 1dSRvD-0001dG-Aa
+	for grub-devel@gnu.org; Tue, 04 Jul 2017 13:47:36 -0400
+Received: from mail-wr0-x22b.google.com ([2a00:1450:400c:c0c::22b]:34806)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <pali.rohar@gmail.com>)
-	id 1dRcEh-0007kz-4u
-	for grub-devel@gnu.org; Sun, 02 Jul 2017 06:36:15 -0400
-Received: by mail-wm0-x244.google.com with SMTP id y5so15333166wmh.3
-	for <grub-devel@gnu.org>; Sun, 02 Jul 2017 03:36:13 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
-	h=from:reply-to:to:subject:date:user-agent:references:in-reply-to
-	:mime-version:content-transfer-encoding:message-id;
-	bh=RssJvgwYyP47hGbYxISVjhvy090N3cP2mGUMmGWzI2Q=;
-	b=bI6tx2+jIOvaDULhqtH0FL45bVG4zCxbu2HQDK8XhjVDnPCCw+Jtra651oDLFc5YN7
-	SLZKGn392C9tFsPIAc5mlDlOA7FtbdRok+B0rhKUTxitNbrFKKVQlm1ZAibXkstN9xsx
-	2jq7trZntewIa8S9Wi37f54y8iXHkvpiSNSHW18ql8UQKuDQm0vJ8/T8RFwurn1Z2tPo
-	VZQcBpT7MbBCG3ZPBD0jD/r4gofTvHCt6H/0mfUabMOungpLu39JpMXYvTqyfSfLzRZS
-	ki1X8214T7BIVqII0/Y0YlrGJzk4B/OLYAFy87xvhdsAhgwNKmzvpMTYAsmevxT5qF2Z
-	m5LA==
+	(Exim 4.71) (envelope-from <leif.lindholm@linaro.org>)
+	id 1dSRvD-0001af-1p
+	for grub-devel@gnu.org; Tue, 04 Jul 2017 13:47:35 -0400
+Received: by mail-wr0-x22b.google.com with SMTP id 77so252331495wrb.1
+	for <grub-devel@gnu.org>; Tue, 04 Jul 2017 10:47:33 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linaro.org; s=google;
+	h=date:from:to:cc:subject:message-id:references:mime-version
+	:content-disposition:content-transfer-encoding:in-reply-to
+	:user-agent; bh=XuqNn1nbipptsl5RMKlvlqC2CMit8jgC4kDWNIMl9FI=;
+	b=HWW4fsFvgd/MQEaoJ9U3PERTJN1K3VjSJ3qzmEcXVROzoE4Ce81UyZihxHsV0OSFWy
+	iDmKpn90UcBlTL1Jvxz4hMNzM+P3rY5rTEqGdN+jJh36HGxr62nz+XulrvSnpSWQX2HQ
+	yT2aLXQhXZW+RLlfM+QsSrV372MiqnkDICODU=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20161025;
-	h=x-gm-message-state:from:reply-to:to:subject:date:user-agent
-	:references:in-reply-to:mime-version:content-transfer-encoding
-	:message-id;
-	bh=RssJvgwYyP47hGbYxISVjhvy090N3cP2mGUMmGWzI2Q=;
-	b=q6o66nbaopWFKyxGrFXngaVUBD/4iYAXuysna/jGlOGfkWJMOT/mly09kNRQxGJ7ti
-	oJXqKTziJ5SEiX7VnBYy19/ZrvHsCchfBlm6UicYXHunDAjU+IdCjW3laQRcdur1JoJa
-	EnJl841dJSl/7G/IjGcNEB1/73F9BuzuAvybf1SjS86+/CXR6vPscaZzW+81f+sZsGMA
-	hrelVc0PwAW6JKzut6ApdQGe0XPaTBCNht/NNtAA1YiKiKxtkZavVVuxz/fzg/q5rqN2
-	KpWxSp8thA4IzPeYlgWUjQltVt8wtlCtuIVX7Ctmvj/rc5jdVtte2GOlz3fuAX4SXxLA
-	Wo6Q==
-X-Gm-Message-State: AKS2vOwIr8OyTMrng1BvGn+7stFyCjSrQyU1X2YQm1O8Fzy16aHyx5ti
-	Kpgund/LQ/0/52Rz
-X-Received: by 10.28.199.200 with SMTP id x191mr10941838wmf.94.1498991771910; 
-	Sun, 02 Jul 2017 03:36:11 -0700 (PDT)
-Received: from pali-latitude.localnet (pali.kolej.mff.cuni.cz.
-	[78.128.193.202]) by smtp.gmail.com with ESMTPSA id
-	f128sm1895006wmd.34.2017.07.02.03.36.10 for <grub-devel@gnu.org>
-	(version=TLS1 cipher=ECDHE-RSA-AES128-SHA bits=128/128);
-	Sun, 02 Jul 2017 03:36:10 -0700 (PDT)
-From: Pali =?utf-8?q?Roh=C3=A1r?= <pali.rohar@gmail.com>
-Reply-To: Pali =?utf-8?q?Roh=C3=A1r?= <pali.rohar@gmail.com>,
-	grub-devel@gnu.org
-To: grub-devel@gnu.org
-Subject: Re: [PATCH] * grub-core/fs/udf.c: Fix reading label,
-	lvd.ident is dstring
-Date: Sun, 2 Jul 2017 12:36:09 +0200
-User-Agent: KMail/1.13.7 (Linux/3.13.0-117-generic; KDE/4.14.2; x86_64; ; )
-References: <1498134797-11903-1-git-send-email-pali.rohar@gmail.com>
-In-Reply-To: <1498134797-11903-1-git-send-email-pali.rohar@gmail.com>
+	h=x-gm-message-state:date:from:to:cc:subject:message-id:references
+	:mime-version:content-disposition:content-transfer-encoding
+	:in-reply-to:user-agent;
+	bh=XuqNn1nbipptsl5RMKlvlqC2CMit8jgC4kDWNIMl9FI=;
+	b=DbxpWgxH338X46k6mjebZUvw3SclAVUlcYYyp6pk9azi1exYi5GhSSJ3K5zvSiEQ0o
+	nJZR56+xc5glMCvcjymM8MSUtwtFtaGoB0hgN+QFyYvjrV+47ax5MjHiWLtzswtlr1It
+	wNkE+039/nw5eZmC/jiTqYAkkDv70NDiJVd+pYx/jtYbLS+cROix0Z3fYRpmUmlbS485
+	+3Dvulw9jhXP+c93vF+OWQveeiSXbUhr0qUazyU4eoKImLTC4xzzoM7r7taUxGTKvROb
+	8JFhURg6aMdqWNeL4IOoz+tro2DLGuSeoOxUio4wIWGYeayf7lYbaPNnQsadp/he/ZEO
+	qctA==
+X-Gm-Message-State: AKS2vOy9F9sJEHA/Bgo1kkJd+ThXokSfeBMqvEnTa+Oc7209b+dAZdeQ
+	VCziokpIUS7/+EFhpIMSDg==
+X-Received: by 10.223.174.147 with SMTP id y19mr40445900wrc.155.1499190452169; 
+	Tue, 04 Jul 2017 10:47:32 -0700 (PDT)
+Received: from bivouac.eciton.net (bivouac.eciton.net.
+	[2a00:1098:0:86:1000:23:0:2]) by smtp.gmail.com with ESMTPSA id
+	k45sm21246380wrk.45.2017.07.04.10.47.31
+	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Tue, 04 Jul 2017 10:47:31 -0700 (PDT)
+Date: Tue, 4 Jul 2017 18:47:30 +0100
+From: Leif Lindholm <leif.lindholm@linaro.org>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Cc: Paul Menzel <paulepanter@users.sourceforge.net>
+Subject: Re: Build failure on ppc64le
+Message-ID: <20170704174730.GU26676@bivouac.eciton.net>
+References: <1498912865.1696.18.camel@users.sourceforge.net>
 MIME-Version: 1.0
-Content-Type: multipart/signed; boundary="nextPart8155266.xuc3PER1GH";
-	protocol="application/pgp-signature"; micalg=pgp-sha1
-Content-Transfer-Encoding: 7bit
-Message-Id: <201707021236.09793@pali>
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <1498912865.1696.18.camel@users.sourceforge.net>
+User-Agent: Mutt/1.5.23 (2014-03-12)
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 2a00:1450:400c:c09::244
+X-Received-From: 2a00:1450:400c:c0c::22b
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -75,85 +70,84 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 02 Jul 2017 10:36:21 -0000
+X-List-Received-Date: Tue, 04 Jul 2017 17:47:37 -0000
 
---nextPart8155266.xuc3PER1GH
-Content-Type: Text/Plain;
-  charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
-
-On Thursday 22 June 2017 14:33:17 Pali Roh=C3=A1r wrote:
-> UDF dstring has stored length in the last byte of buffer. Therefore
-> last byte is not part of recorded characters. And empty string in
-> dstring is encoded as empty buffer, including first byte
-> (compression id).
-> ---
-> I'm not sure how Grub2 should handle empty label. Current patch set
-> empty buffer for empty label. But it is possible to ignore and do not
-> set label in this case at all.
-> ---
-
-Hi! Any comments on this patch? Specially how to deal with empty labels?
-
->  grub-core/fs/udf.c |   21 ++++++++++++++++++++-
->  1 file changed, 20 insertions(+), 1 deletion(-)
+On Sat, Jul 01, 2017 at 02:41:05PM +0200, Paul Menzel wrote:
+> Dear GRUB folks,
 >=20
-> diff --git a/grub-core/fs/udf.c b/grub-core/fs/udf.c
-> index 839bff8..e7a4d4e 100644
-> --- a/grub-core/fs/udf.c
-> +++ b/grub-core/fs/udf.c
-> @@ -860,6 +860,25 @@ read_string (const grub_uint8_t *raw,
-> grub_size_t sz, char *outbuf) return outbuf;
->  }
+> Building GRUB at commit 7346682 (Allow GRUB to mount ext2/3/4
+> filesystems that have the encryption feature.)=C2=A0for the platform
+> `powerpc-ieee1275` with Ubuntu 16.04.02 LTS (Xenial Xerus) on such a
+> machine (ppc64le), fails with the error below.
 >=20
-> +static char *
-> +read_dstring (const grub_uint8_t *raw, grub_size_t sz, char *outbuf)
-> +{
-> +  grub_size_t len;
-> +
-> +  if (raw[0] =3D=3D 0)
-> +    {
-> +      if (!outbuf)
-> +        outbuf =3D grub_malloc (1);
-> +      outbuf[0] =3D 0;
-> +      return outbuf;
-> +    }
-> +
-> +  len =3D raw[sz - 1];
-> +  if (len > sz - 1)
-> +    len =3D sz - 1;
-> +  return read_string (raw, len, outbuf);
-> +}
-> +
->  static int
->  grub_udf_iterate_dir (grub_fshelp_node_t dir,
->  		      grub_fshelp_iterate_dir_hook_t hook, void *hook_data)
-> @@ -1197,7 +1216,7 @@ grub_udf_label (grub_device_t device, char
-> **label)
->=20
->    if (data)
->      {
-> -      *label =3D read_string (data->lvd.ident, sizeof
-> (data->lvd.ident), 0); +      *label =3D read_dstring
-> (data->lvd.ident, sizeof (data->lvd.ident), 0); grub_free (data);
->      }
->    else
+> ```
+> $ ./autogen.sh
+> $ ./configure
+> $ make
+> [=E2=80=A6]
+> gcc -Os -Wall -W -Wshadow -Wpointer-arith -Wundef -Wchar-subscripts -Wcom=
+ment -Wdeprecated-declarations -Wdisabled-optimization -Wdiv-by-zero -Wfloa=
+t-equal -Wformat-extra-args -Wformat-security -Wformat-y2k -Wimplicit -Wimp=
+licit-function-declaration -Wimplicit-int -Wmain -Wmissing-braces -Wmissing=
+-format-attribute -Wmultichar -Wparentheses -Wreturn-type -Wsequence-point =
+-Wshadow -Wsign-compare -Wswitch -Wtrigraphs -Wunknown-pragmas -Wunused -Wu=
+nused-function -Wunused-label -Wunused-parameter -Wunused-value=C2=A0=C2=A0=
+-Wunused-variable -Wwrite-strings -Wnested-externs -Wstrict-prototypes -g -=
+Wredundant-decls -Wmissing-prototypes -Wmissing-declarations -Wcast-align=
+=C2=A0=C2=A0-Wextra -Wattributes -Wendif-labels -Winit-self -Wint-to-pointe=
+r-cast -Winvalid-pch -Wmissing-field-initializers -Wnonnull -Woverflow -Wvl=
+a -Wpointer-to-int-cast -Wstrict-aliasing -Wvariadic-macros -Wvolatile-regi=
+ster-var -Wpointer-sign -Wmissing-include-dirs -Wmissing-prototypes -Wmissi=
+ng-declarations -Wformat=3D2 -mbig-endian -m32 -freg-struct-return -msoft-f=
+loat -fno-dwarf2-cfi-asm -fno-asynchronous-unwind-tables -fno-unwind-tables=
+ -Qn -fno-stack-protector -Wtrampolines -Werror=C2=A0=C2=A0-mcpu=3Dpowerpc =
+-ffreestanding=C2=A0=C2=A0=C2=A0-mbig-endian -m32 -Wl,--build-id=3Dnone=C2=
+=A0=C2=A0-nostdlib -Wl,-N -Wl,-Ttext,0x200000=C2=A0=C2=A0=C2=A0-o kernel.ex=
+ec kern/powerpc/ieee1275/kernel_exec-startup.o kern/powerpc/kernel_exec-cac=
+he.o kern/powerpc/kernel_exec-dl.o kern/powerpc/kernel_exec-compiler-rt.o d=
+isk/ieee1275/kernel_exec-ofdisk.o kern/ieee1275/kernel_exec-cmain.o kern/ie=
+ee1275/kernel_exec-ieee1275.o kern/ieee1275/kernel_exec-mmap.o kern/ieee127=
+5/kernel_exec-openfw.o term/ieee1275/kernel_exec-console.o kern/ieee1275/ke=
+rnel_exec-init.o term/kernel_exec-terminfo.o term/kernel_exec-tparm.o comma=
+nds/kernel_exec-extcmd.o lib/kernel_exec-arg.o kern/kernel_exec-compiler-rt=
+=2Eo kern/kernel_exec-mm.o kern/kernel_exec-time.o kern/generic/kernel_exec=
+-millisleep.o kern/kernel_exec-command.o kern/kernel_exec-corecmd.o kern/ke=
+rnel_exec-device.o kern/kernel_exec-disk.o kern/kernel_exec-dl.o kern/kerne=
+l_exec-env.o kern/kernel_exec-err.o kern/kernel_exec-file.o kern/kernel_exe=
+c-fs.o kern/kernel_exec-list.o kern/kernel_exec-main.o kern/kernel_exec-mis=
+c.o kern/kernel_exec-parser.o kern/kernel_exec-partition.o kern/kernel_exec=
+-rescue_parser.o kern/kernel_exec-rescue_reader.o kern/kernel_exec-term.o k=
+ernel_exec-symlist.o
+> kernel_exec-symlist.o:(.data+0x214): undefined reference to `grub_arch_sy=
+nc_dma_caches'
+> collect2: error: ld returned 1 exit status
+> [=E2=80=A6]
+> ```
 
-=2D-=20
-Pali Roh=C3=A1r
-pali.rohar@gmail.com
+Yeah, this is related to the same change that broke arm64:
+http://lists.gnu.org/archive/html/grub-devel/2017-05/msg00043.html
 
---nextPart8155266.xuc3PER1GH
-Content-Type: application/pgp-signature; name=signature.asc 
-Content-Description: This is a digitally signed message part.
+If ppc64le does not require any manual DMA cache synchronization,
+you could probably just add something like:
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.11 (GNU/Linux)
+diff --git a/include/grub/cache.h b/include/grub/cache.h
+index 1c98ce270..c99316e09 100644
+--- a/include/grub/cache.h
++++ b/include/grub/cache.h
+@@ -34,7 +34,8 @@ void EXPORT_FUNC(grub_arch_sync_caches) (void
+*address, grub_size_t len);
+ #endif
 
-iEYEABECAAYFAllYzJkACgkQi/DJPQPkQ1JBhQCgps7e+ok2ol7KsQnmJzm5Wff1
-9n8AoLHdVBI0b1bpq+ZLMoOowjJPJ3T1
-=kQAe
------END PGP SIGNATURE-----
+ #ifndef GRUB_MACHINE_EMU
+ -#if defined (__i386__) || defined (__x86_64__)
+ +#if defined (__i386__) || defined (__x86_64__) || (defined (__PPC64__) &&=
+ \
+ + defined (__LITTLE_ENDIAN__))
+   static inline void
+   grub_arch_sync_dma_caches (volatile void *address __attribute__ ((unused=
+)),
+                              grub_size_t len __attribute__ ((unused)))
 
---nextPart8155266.xuc3PER1GH--
+/
+    Leif
 
