@@ -1,56 +1,95 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1dStse-00034G-IU
-	for mharc-grub-devel@gnu.org; Wed, 05 Jul 2017 19:38:48 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:48694)
+	id 1dT0eB-0000yl-S0
+	for mharc-grub-devel@gnu.org; Thu, 06 Jul 2017 02:52:19 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:43979)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1dStsb-00033s-VI
-	for grub-devel@gnu.org; Wed, 05 Jul 2017 19:38:47 -0400
+	(envelope-from <keng-yu.lin@hpe.com>) id 1dT0e9-0000yc-Qx
+	for grub-devel@gnu.org; Thu, 06 Jul 2017 02:52:18 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1dStsa-0002xd-Bv
-	for grub-devel@gnu.org; Wed, 05 Jul 2017 19:38:46 -0400
-Received: from mail-yb0-x22a.google.com ([2607:f8b0:4002:c09::22a]:33838)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <phcoder@gmail.com>) id 1dStsa-0002uz-4r
-	for grub-devel@gnu.org; Wed, 05 Jul 2017 19:38:44 -0400
-Received: by mail-yb0-x22a.google.com with SMTP id e201so1195961ybb.1
-	for <grub-devel@gnu.org>; Wed, 05 Jul 2017 16:38:42 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
-	h=mime-version:references:in-reply-to:from:date:message-id:subject:to; 
-	bh=HsLWACdsiAglaOZxO9qJmPHNKO8GrmAKJIW8ZBA7Zpw=;
-	b=BeWCq07FocSdzJbxBJmvIqpkZpnF3t0YqpJ+UVpkdj35rmQWkhzSNoq7CxRa6PvGOz
-	ivmZ6/FO0NaueRFH+GTLCRWpW8xVtfuzLxPoRpsbaAy8jWIiwzO9SC11i08jf6vGoDyJ
-	c2GkygKU7YL6N0b8x5SlNpmp0Ee79wpwAuzuptdFpDYEc50tjPUf80Ave8uyv5SphAxr
-	j29AtbvJirqU5gBT6EWtI2K6lLMPKOX6PTJFzTz2V9xHEd488FEzrb1zWYrFIU8P3qdQ
-	BEujkhPKcMyfYOvW9Ij5rcwT0PhIao2HWZkHQQSSEyFYKoMCFP75QtqoGiAJc4QE4ZQk
-	B/FQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20161025;
-	h=x-gm-message-state:mime-version:references:in-reply-to:from:date
-	:message-id:subject:to;
-	bh=HsLWACdsiAglaOZxO9qJmPHNKO8GrmAKJIW8ZBA7Zpw=;
-	b=gCdzOwDTRIoJRvOOhER52jvffgYMwqzXmp2LLLDgoKVD7Tg4BEghY/Zopa3SArPyUR
-	B+vARp2ZPWSmVviTRvnQcsTdx/D5YARy9Zo9BtHH161AmV4DdVtQmEcSrEhh4PXgPeBn
-	4XnX8YPHZLeR5NpJaIXYwXSi4Yks4gypb+yDHHkyatNo8kzRZ0PdOUgKkVM0AsVh4ctD
-	0q3MJXm8N39BM1cHp5TiVV3kyRtaEhd7Ep/+HTHM3nPE5sszQUFPJzzJdMKO86fCZT6p
-	rtxh9SHcY6/SBMp/Na/KQV5dkz5w0bW5eBzWz3nfW/HzXPzjaFUhJ+iddw0d+7faErnN
-	1gwg==
-X-Gm-Message-State: AIVw112dTuHXo0f/zMPTyW57GTRFKBBhOnZd5dRnzKLPTsa+7gjDdnjL
-	4CssdnhT5yB7pbhuY9OOG+Ro5CIEFJtR
-X-Received: by 10.37.75.198 with SMTP id y189mr463994yba.225.1499297921367;
-	Wed, 05 Jul 2017 16:38:41 -0700 (PDT)
-MIME-Version: 1.0
-References: <1498912865.1696.18.camel@users.sourceforge.net>
-	<20170704174730.GU26676@bivouac.eciton.net>
-In-Reply-To: <20170704174730.GU26676@bivouac.eciton.net>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Wed, 05 Jul 2017 23:38:30 +0000
-Message-ID: <CAEaD8JP09zJ3-UZ=V_JEcdhFOccmsjJPoStRcopjQd1t2kYyjg@mail.gmail.com>
-Subject: Re: Build failure on ppc64le
+	(envelope-from <keng-yu.lin@hpe.com>) id 1dT0e5-00081o-UJ
+	for grub-devel@gnu.org; Thu, 06 Jul 2017 02:52:17 -0400
+Received: from g9t5009.houston.hpe.com ([15.241.48.73]:46575)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <keng-yu.lin@hpe.com>) id 1dT0e5-0007yZ-K8
+	for grub-devel@gnu.org; Thu, 06 Jul 2017 02:52:13 -0400
+Received: from G2W6310.americas.hpqcorp.net (g2w6310.austin.hp.com
+	[16.197.64.52])
+	(using TLSv1.2 with cipher ECDHE-RSA-AES256-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by g9t5009.houston.hpe.com (Postfix) with ESMTPS id 3794843;
+	Thu,  6 Jul 2017 06:52:05 +0000 (UTC)
+Received: from G4W9121.americas.hpqcorp.net (2002:10d2:1510::10d2:1510) by
+	G2W6310.americas.hpqcorp.net (2002:10c5:4034::10c5:4034) with Microsoft
+	SMTP Server (TLS) id 15.0.1178.4; Thu, 6 Jul 2017 06:52:04 +0000
+Received: from NAM02-BL2-obe.outbound.protection.outlook.com (15.241.52.12) by
+	G4W9121.americas.hpqcorp.net (16.210.21.16) with Microsoft SMTP
+	Server (TLS)
+	id 15.0.1178.4 via Frontend Transport; Thu, 6 Jul 2017 06:52:04 +0000
+Received: from DF4PR84MB0106.NAMPRD84.PROD.OUTLOOK.COM (10.162.192.16) by
+	DF4PR84MB0044.NAMPRD84.PROD.OUTLOOK.COM (10.162.192.146) with Microsoft
+	SMTP Server (version=TLS1_2,
+	cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256_P256) id
+	15.1.1240.13; Thu, 6 Jul 2017 06:52:03 +0000
+Received: from DF4PR84MB0106.NAMPRD84.PROD.OUTLOOK.COM ([10.162.192.16]) by
+	DF4PR84MB0106.NAMPRD84.PROD.OUTLOOK.COM ([10.162.192.16]) with mapi id
+	15.01.1220.018; Thu, 6 Jul 2017 06:52:02 +0000
+From: "Lin, Keng-Yu" <keng-yu.lin@hpe.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary="94eb2c094476044ac105539a80a1"
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 2607:f8b0:4002:c09::22a
+CC: "Knippers, Linda" <linda.knippers@hpe.com>, "arvidjaar@gmail.com"
+	<arvidjaar@gmail.com>, "phcoder@gmail.com" <phcoder@gmail.com>, "Chang,
+	Clay
+	(HPS OE-Linux TDC)" <clayc@hpe.com>, "Ruan, Michael (HPS OE-Linux/VMware
+	TDC)" <michael.ruan@hpe.com>, "mchang@suse.com" <mchang@suse.com>
+Subject: RE: [PATCH v2 0/9] Add UEFI HTTP Boot support for IPv4 and IPv6
+Thread-Topic: [PATCH v2 0/9] Add UEFI HTTP Boot support for IPv4 and IPv6
+Thread-Index: AQHSXPo1yqL0JOJdi0qAsCD/4Vu29KE69FEQgAATxICBDIR1sA==
+Date: Thu, 6 Jul 2017 06:52:02 +0000
+Message-ID: <DF4PR84MB010625ECFDF493D2B8AD4559ABD50@DF4PR84MB0106.NAMPRD84.PROD.OUTLOOK.COM>
+References: <1482483252-8710-1-git-send-email-kengyu@hpe.com>
+	<TU4PR84MB0254541DEC7F767D9244282BAB7D0@TU4PR84MB0254.NAMPRD84.PROD.OUTLOOK.COM>
+	<20170116101219.GO23864@olila.local.net-space.pl>
+In-Reply-To: <20170116101219.GO23864@olila.local.net-space.pl>
+Accept-Language: en-US, zh-TW
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+authentication-results: gnu.org; dkim=none (message not signed)
+	header.d=none;gnu.org; dmarc=none action=none header.from=hpe.com;
+x-originating-ip: [16.242.247.131]
+x-ms-publictraffictype: Email
+x-microsoft-exchange-diagnostics: 1; DF4PR84MB0044;
+	7:ydH1X5NezbIOsflrd+6uhgd7GWt5X02E1/SpUeETfxBg/RS5Czw46DdMMKSnfHTWHhxZ67ORmUUpriT8gTCBJVuoLdQGBku1vK/c2TS1QYK8gK4fM88lQ6J/VcUK24L9NihGi/qzXsiB9kOfSHixtPHyfznN8K7k5wfYm/nKH+SX55yf13n/ODjZIR7OFV5sBssaiRK/nd3KSDnujZ19WQycpURTh2ctezj4lWVwPJ2wMx3NGXdCALmH8KCxQ/xwgKakt394a1HIvIDX+1tHFz+yC+hluQfSUILiNPVTSCnCWZYE8W1d1ntdPThHPvN4uIkUis3xAyBEEDYUbcPTcxrKQkSA9Ala+YZUKJf5w0xrD4FCj3ppcjWtqgyfmmGBh8J5LCU/R+K5qGf/C9PQU0+MHMBFXiGCJeyp4FcqMZACQtfwVBR935H6YeX4QSYWn8vbYX1nv4f1V0Fsy4wSiXag57yh4NjrxwiFK1Z4p+hOix34ZgorwzeGk8CrSVmmuZNUIPkkL9IwX782l+FGN0EtAD3zjweinA5YRveAAB8qNc5g34IvafysxItZI7ieTx23KBsTDFMRCoyprpeW5lpFJMmAYanE909WfSK3dSJNtauT/Yf6NerUJdLNbN8iIVHUsZhGwtGG13gGcvDuCV1sBq4tiTQ9mhjrQTfQ9X2UUgIgxi+Gc54ay7FgjcazmtRVAlLWpp9afrCRw+EWnBqQt5JPO3w5SwKxfRP2kj21jsQDVOgbNnMzAv7Jbm9gNAVjy6S1ZEobjFw49iPuSLJvYJW1M/tOTjLpohIntE4=
+x-forefront-antispam-report: SFV:SKI; SCL:-1SFV:NSPM;
+	SFS:(10019020)(6009001)(39400400002)(39850400002)(39860400002)(39410400002)(39450400003)(39840400002)(33656002)(345774005)(3660700001)(189998001)(25786009)(3280700002)(7696004)(2906002)(5660300001)(2900100001)(53936002)(81166006)(8676002)(7736002)(38730400002)(39060400002)(6246003)(8936002)(110136004)(102836003)(6116002)(3846002)(4326008)(74316002)(6436002)(6506006)(9686003)(54906002)(55016002)(305945005)(14454004)(66066001)(77096006)(478600001)(86362001)(229853002)(6916009)(54356999)(76176999)(50986999)(2950100002)(217873001);
+	DIR:OUT; SFP:1102; SCL:1; SRVR:DF4PR84MB0044;
+	H:DF4PR84MB0106.NAMPRD84.PROD.OUTLOOK.COM; FPR:; SPF:None;
+	MLV:ovrnspm; PTR:InfoNoRecords; LANG:en; 
+x-ms-office365-filtering-correlation-id: 2cec5014-cdca-4cbe-9e13-08d4c43b81c6
+x-ms-office365-filtering-ht: Tenant
+x-microsoft-antispam: UriScan:; BCL:0; PCL:0;
+	RULEID:(300000500095)(300135000095)(300000501095)(300135300095)(22001)(300000502095)(300135100095)(2017030254075)(48565401081)(300000503095)(300135400095)(2017052603031)(201703131423075)(201703031133081)(201702281549075)(300000504095)(300135200095)(300000505095)(300135600095)(300000506095)(300135500095);
+	SRVR:DF4PR84MB0044; 
+x-ms-traffictypediagnostic: DF4PR84MB0044:
+x-microsoft-antispam-prvs: <DF4PR84MB0044B4DCCDA68578EEC6A90AABD50@DF4PR84MB0044.NAMPRD84.PROD.OUTLOOK.COM>
+x-exchange-antispam-report-test: UriScan:(133145235818549)(236129657087228)(209349559609743); 
+x-exchange-antispam-report-cfa-test: BCL:0; PCL:0;
+	RULEID:(100000700101)(100105000095)(100000701101)(100105300095)(100000702101)(100105100095)(6040450)(601004)(2401047)(5005006)(8121501046)(3002001)(10201501046)(100000703101)(100105400095)(93006095)(93001095)(6055026)(6041248)(201703131423075)(201702281528075)(201703061421075)(201703061406153)(20161123558100)(20161123562025)(20161123560025)(20161123555025)(20161123564025)(6072148)(100000704101)(100105200095)(100000705101)(100105500095);
+	SRVR:DF4PR84MB0044; BCL:0; PCL:0;
+	RULEID:(100000800101)(100110000095)(100000801101)(100110300095)(100000802101)(100110100095)(100000803101)(100110400095)(100000804101)(100110200095)(100000805101)(100110500095);
+	SRVR:DF4PR84MB0044; 
+x-forefront-prvs: 03607C04F0
+spamdiagnosticoutput: 1:99
+spamdiagnosticmetadata: NSPM
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+X-MS-Exchange-CrossTenant-originalarrivaltime: 06 Jul 2017 06:52:02.3755 (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 105b2061-b669-4b31-92ac-24d304d195dc
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DF4PR84MB0044
+X-OriginatorOrg: hpe.com
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [fuzzy]
+X-Received-From: 15.241.48.73
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -62,217 +101,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 05 Jul 2017 23:38:47 -0000
+X-List-Received-Date: Thu, 06 Jul 2017 06:52:18 -0000
 
---94eb2c094476044ac105539a80a1
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+> Hi Keng-Yu,
+>
+> Sorry for late reply but I clearing my backlog after long vacation.
+>
+>
+> Thank you for doing the work. Unfortunately it is too late to put it into=
+ 2.02 release (I hope it will happen at the end of February or at beginning=
+ of March). I am adding this patch set to review > after release.
+> Please be patient.
+>
+> Daniel
 
-On Tue, Jul 4, 2017, 19:48 Leif Lindholm <leif.lindholm@linaro.org> wrote:
+Hi Daniel:
+  Wonder if there is any chance to get this patchset moving on.
+  This patchset was well tested on both Qemu/EDK2 and some real HPE ProLian=
+t Gen10 machines.
+  (check the cover letter for more details.)
 
-> On Sat, Jul 01, 2017 at 02:41:05PM +0200, Paul Menzel wrote:
-> > Dear GRUB folks,
-> >
-> > Building GRUB at commit 7346682 (Allow GRUB to mount ext2/3/4
-> > filesystems that have the encryption feature.) for the platform
-> > `powerpc-ieee1275` with Ubuntu 16.04.02 LTS (Xenial Xerus) on such a
-> > machine (ppc64le), fails with the error below.
-> >
-> > ```
-> > $ ./autogen.sh
-> > $ ./configure
-> > $ make
-> > [=E2=80=A6]
-> > gcc -Os -Wall -W -Wshadow -Wpointer-arith -Wundef -Wchar-subscripts
-> -Wcomment -Wdeprecated-declarations -Wdisabled-optimization -Wdiv-by-zero
-> -Wfloat-equal -Wformat-extra-args -Wformat-security -Wformat-y2k -Wimplic=
-it
-> -Wimplicit-function-declaration -Wimplicit-int -Wmain -Wmissing-braces
-> -Wmissing-format-attribute -Wmultichar -Wparentheses -Wreturn-type
-> -Wsequence-point -Wshadow -Wsign-compare -Wswitch -Wtrigraphs
-> -Wunknown-pragmas -Wunused -Wunused-function -Wunused-label
-> -Wunused-parameter -Wunused-value  -Wunused-variable -Wwrite-strings
-> -Wnested-externs -Wstrict-prototypes -g -Wredundant-decls
-> -Wmissing-prototypes -Wmissing-declarations -Wcast-align  -Wextra
-> -Wattributes -Wendif-labels -Winit-self -Wint-to-pointer-cast -Winvalid-p=
-ch
-> -Wmissing-field-initializers -Wnonnull -Woverflow -Wvla
-> -Wpointer-to-int-cast -Wstrict-aliasing -Wvariadic-macros
-> -Wvolatile-register-var -Wpointer-sign -Wmissing-include-dirs
-> -Wmissing-prototypes -Wmissing-declarations -Wformat=3D2 -mbig-endian -m3=
-2
-> -freg-struct-return -msoft-float -fno-dwarf2-cfi-asm
-> -fno-asynchronous-unwind-tables -fno-unwind-tables -Qn -fno-stack-protect=
-or
-> -Wtrampolines -Werror  -mcpu=3Dpowerpc -ffreestanding   -mbig-endian -m32
-> -Wl,--build-id=3Dnone  -nostdlib -Wl,-N -Wl,-Ttext,0x200000   -o kernel.e=
-xec
-> kern/powerpc/ieee1275/kernel_exec-startup.o
-> kern/powerpc/kernel_exec-cache.o kern/powerpc/kernel_exec-dl.o
-> kern/powerpc/kernel_exec-compiler-rt.o disk/ieee1275/kernel_exec-ofdisk.o
-> kern/ieee1275/kernel_exec-cmain.o kern/ieee1275/kernel_exec-ieee1275.o
-> kern/ieee1275/kernel_exec-mmap.o kern/ieee1275/kernel_exec-openfw.o
-> term/ieee1275/kernel_exec-console.o kern/ieee1275/kernel_exec-init.o
-> term/kernel_exec-terminfo.o term/kernel_exec-tparm.o
-> commands/kernel_exec-extcmd.o lib/kernel_exec-arg.o
-> kern/kernel_exec-compiler-rt.o kern/kernel_exec-mm.o
-> kern/kernel_exec-time.o kern/generic/kernel_exec-millisleep.o
-> kern/kernel_exec-command.o kern/kernel_exec-corecmd.o
-> kern/kernel_exec-device.o kern/kernel_exec-disk.o kern/kernel_exec-dl.o
-> kern/kernel_exec-env.o kern/kernel_exec-err.o kern/kernel_exec-file.o
-> kern/kernel_exec-fs.o kern/kernel_exec-list.o kern/kernel_exec-main.o
-> kern/kernel_exec-misc.o kern/kernel_exec-parser.o
-> kern/kernel_exec-partition.o kern/kernel_exec-rescue_parser.o
-> kern/kernel_exec-rescue_reader.o kern/kernel_exec-term.o
-> kernel_exec-symlist.o
-> > kernel_exec-symlist.o:(.data+0x214): undefined reference to
-> `grub_arch_sync_dma_caches'
-> > collect2: error: ld returned 1 exit status
-> > [=E2=80=A6]
-> > ```
->
-> Yeah, this is related to the same change that broke arm64:
-> http://lists.gnu.org/archive/html/grub-devel/2017-05/msg00043.html
->
-> If ppc64le does not require any manual DMA cache synchronization,
-> you could probably just add something like:
->
-> diff --git a/include/grub/cache.h b/include/grub/cache.h
-> index 1c98ce270..c99316e09 100644
-> --- a/include/grub/cache.h
-> +++ b/include/grub/cache.h
-> @@ -34,7 +34,8 @@ void EXPORT_FUNC(grub_arch_sync_caches) (void
-> *address, grub_size_t len);
->  #endif
->
->  #ifndef GRUB_MACHINE_EMU
->  -#if defined (__i386__) || defined (__x86_64__)
->  +#if defined (__i386__) || defined (__x86_64__) || (defined (__PPC64__)
-> && \
->  + defined (__LITTLE_ENDIAN__))
->
-Grub core isn't built for ppc64le but ppc. So it needs to be __ppc__. But
-better solution is not to attempt to export unused function
+  Let me know if there is anything further I can help. :-)
 
->    static inline void
->    grub_arch_sync_dma_caches (volatile void *address __attribute__
-> ((unused)),
->                               grub_size_t len __attribute__ ((unused)))
->
-> /
->     Leif
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->
-
---94eb2c094476044ac105539a80a1
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<br><br><div class=3D"gmail_quote"><div dir=3D"ltr">On Tue, Jul 4, 2017, 19=
-:48 Leif Lindholm &lt;<a href=3D"mailto:leif.lindholm@linaro.org">leif.lind=
-holm@linaro.org</a>&gt; wrote:<br></div><blockquote class=3D"gmail_quote" s=
-tyle=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">On S=
-at, Jul 01, 2017 at 02:41:05PM +0200, Paul Menzel wrote:<br>
-&gt; Dear GRUB folks,<br>
-&gt;<br>
-&gt; Building GRUB at commit 7346682 (Allow GRUB to mount ext2/3/4<br>
-&gt; filesystems that have the encryption feature.)=C2=A0for the platform<b=
-r>
-&gt; `powerpc-ieee1275` with Ubuntu 16.04.02 LTS (Xenial Xerus) on such a<b=
-r>
-&gt; machine (ppc64le), fails with the error below.<br>
-&gt;<br>
-&gt; ```<br>
-&gt; $ ./autogen.sh<br>
-&gt; $ ./configure<br>
-&gt; $ make<br>
-&gt; [=E2=80=A6]<br>
-&gt; gcc -Os -Wall -W -Wshadow -Wpointer-arith -Wundef -Wchar-subscripts -W=
-comment -Wdeprecated-declarations -Wdisabled-optimization -Wdiv-by-zero -Wf=
-loat-equal -Wformat-extra-args -Wformat-security -Wformat-y2k -Wimplicit -W=
-implicit-function-declaration -Wimplicit-int -Wmain -Wmissing-braces -Wmiss=
-ing-format-attribute -Wmultichar -Wparentheses -Wreturn-type -Wsequence-poi=
-nt -Wshadow -Wsign-compare -Wswitch -Wtrigraphs -Wunknown-pragmas -Wunused =
--Wunused-function -Wunused-label -Wunused-parameter -Wunused-value=C2=A0=C2=
-=A0-Wunused-variable -Wwrite-strings -Wnested-externs -Wstrict-prototypes -=
-g -Wredundant-decls -Wmissing-prototypes -Wmissing-declarations -Wcast-alig=
-n=C2=A0=C2=A0-Wextra -Wattributes -Wendif-labels -Winit-self -Wint-to-point=
-er-cast -Winvalid-pch -Wmissing-field-initializers -Wnonnull -Woverflow -Wv=
-la -Wpointer-to-int-cast -Wstrict-aliasing -Wvariadic-macros -Wvolatile-reg=
-ister-var -Wpointer-sign -Wmissing-include-dirs -Wmissing-prototypes -Wmiss=
-ing-declarations -Wformat=3D2 -mbig-endian -m32 -freg-struct-return -msoft-=
-float -fno-dwarf2-cfi-asm -fno-asynchronous-unwind-tables -fno-unwind-table=
-s -Qn -fno-stack-protector -Wtrampolines -Werror=C2=A0=C2=A0-mcpu=3Dpowerpc=
- -ffreestanding=C2=A0=C2=A0=C2=A0-mbig-endian -m32 -Wl,--build-id=3Dnone=C2=
-=A0=C2=A0-nostdlib -Wl,-N -Wl,-Ttext,0x200000=C2=A0=C2=A0=C2=A0-o kernel.ex=
-ec kern/powerpc/ieee1275/kernel_exec-startup.o kern/powerpc/kernel_exec-cac=
-he.o kern/powerpc/kernel_exec-dl.o kern/powerpc/kernel_exec-compiler-rt.o d=
-isk/ieee1275/kernel_exec-ofdisk.o kern/ieee1275/kernel_exec-cmain.o kern/ie=
-ee1275/kernel_exec-ieee1275.o kern/ieee1275/kernel_exec-mmap.o kern/ieee127=
-5/kernel_exec-openfw.o term/ieee1275/kernel_exec-console.o kern/ieee1275/ke=
-rnel_exec-init.o term/kernel_exec-terminfo.o term/kernel_exec-tparm.o comma=
-nds/kernel_exec-extcmd.o lib/kernel_exec-arg.o kern/kernel_exec-compiler-rt=
-.o kern/kernel_exec-mm.o kern/kernel_exec-time.o kern/generic/kernel_exec-m=
-illisleep.o kern/kernel_exec-command.o kern/kernel_exec-corecmd.o kern/kern=
-el_exec-device.o kern/kernel_exec-disk.o kern/kernel_exec-dl.o kern/kernel_=
-exec-env.o kern/kernel_exec-err.o kern/kernel_exec-file.o kern/kernel_exec-=
-fs.o kern/kernel_exec-list.o kern/kernel_exec-main.o kern/kernel_exec-misc.=
-o kern/kernel_exec-parser.o kern/kernel_exec-partition.o kern/kernel_exec-r=
-escue_parser.o kern/kernel_exec-rescue_reader.o kern/kernel_exec-term.o ker=
-nel_exec-symlist.o<br>
-&gt; kernel_exec-symlist.o:(.data+0x214): undefined reference to `grub_arch=
-_sync_dma_caches&#39;<br>
-&gt; collect2: error: ld returned 1 exit status<br>
-&gt; [=E2=80=A6]<br>
-&gt; ```<br>
-<br>
-Yeah, this is related to the same change that broke arm64:<br>
-<a href=3D"http://lists.gnu.org/archive/html/grub-devel/2017-05/msg00043.ht=
-ml" rel=3D"noreferrer" target=3D"_blank">http://lists.gnu.org/archive/html/=
-grub-devel/2017-05/msg00043.html</a><br>
-<br>
-If ppc64le does not require any manual DMA cache synchronization,<br>
-you could probably just add something like:<br>
-<br>
-diff --git a/include/grub/cache.h b/include/grub/cache.h<br>
-index 1c98ce270..c99316e09 100644<br>
---- a/include/grub/cache.h<br>
-+++ b/include/grub/cache.h<br>
-@@ -34,7 +34,8 @@ void EXPORT_FUNC(grub_arch_sync_caches) (void<br>
-*address, grub_size_t len);<br>
-=C2=A0#endif<br>
-<br>
-=C2=A0#ifndef GRUB_MACHINE_EMU<br>
-=C2=A0-#if defined (__i386__) || defined (__x86_64__)<br>
-=C2=A0+#if defined (__i386__) || defined (__x86_64__) || (defined (__PPC64_=
-_) &amp;&amp; \<br>
-=C2=A0+ defined (__LITTLE_ENDIAN__))<br></blockquote></div><div>Grub core i=
-sn&#39;t built for ppc64le but ppc. So it needs to be __ppc__. But better s=
-olution is not to attempt to export unused function</div><div class=3D"gmai=
-l_quote"><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;borde=
-r-left:1px #ccc solid;padding-left:1ex">
-=C2=A0 =C2=A0static inline void<br>
-=C2=A0 =C2=A0grub_arch_sync_dma_caches (volatile void *address __attribute_=
-_ ((unused)),<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 grub_size_t len __attribute__ ((unused)))<b=
-r>
-<br>
-/<br>
-=C2=A0 =C2=A0 Leif<br>
-<br>
-_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank">Grub-devel@gnu.org<=
-/a><br>
-<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
-rrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/grub-devel</=
-a><br>
-</blockquote></div>
-
---94eb2c094476044ac105539a80a1--
+  Thanks,
+-kengyu
 
