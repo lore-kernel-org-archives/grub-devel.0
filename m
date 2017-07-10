@@ -1,50 +1,55 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1dUVf0-0001Ll-90
-	for mharc-grub-devel@gnu.org; Mon, 10 Jul 2017 06:11:22 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:57317)
+	id 1dUdYl-0005Nq-DM
+	for mharc-grub-devel@gnu.org; Mon, 10 Jul 2017 14:37:27 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:60172)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <mchang@suse.com>) id 1dUVex-0001LU-Ro
-	for grub-devel@gnu.org; Mon, 10 Jul 2017 06:11:21 -0400
+	(envelope-from <rafaelrodrigues.machado@gmail.com>)
+	id 1dUdYj-0005M7-2n
+	for Grub-devel@gnu.org; Mon, 10 Jul 2017 14:37:25 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <mchang@suse.com>) id 1dUVeu-0004mV-NK
-	for grub-devel@gnu.org; Mon, 10 Jul 2017 06:11:19 -0400
-Received: from smtp.nue.novell.com ([195.135.221.5]:50420)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <mchang@suse.com>) id 1dUVeu-0004l5-Bu
-	for grub-devel@gnu.org; Mon, 10 Jul 2017 06:11:16 -0400
-Received: from emea4-mta.ukb.novell.com ([10.120.13.87])
-	by smtp.nue.novell.com with ESMTP (TLS encrypted);
-	Mon, 10 Jul 2017 12:11:13 +0200
-Received: from linux-9gqx.suse.de (nwb-a10-snat.microfocus.com [10.120.13.201])
-	by emea4-mta.ukb.novell.com with ESMTP (TLS encrypted);
-	Mon, 10 Jul 2017 11:10:41 +0100
-Date: Mon, 10 Jul 2017 18:10:34 +0800
-From: Michael Chang <mchang@suse.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Cc: "Knippers, Linda" <linda.knippers@hpe.com>,
-	"arvidjaar@gmail.com" <arvidjaar@gmail.com>,
-	"phcoder@gmail.com" <phcoder@gmail.com>,
-	"Chang, Clay (HPS OE-Linux TDC)" <clayc@hpe.com>,
-	"Ruan, Michael (HPS OE-Linux/VMware TDC)" <michael.ruan@hpe.com>
-Subject: Re: [PATCH v2 0/9] Add UEFI HTTP Boot support for IPv4 and IPv6
-Message-ID: <20170710101034.GE26571@linux-9gqx.suse.de>
-Mail-Followup-To: The development of GNU GRUB <grub-devel@gnu.org>,
-	"Knippers, Linda" <linda.knippers@hpe.com>,
-	"arvidjaar@gmail.com" <arvidjaar@gmail.com>,
-	"phcoder@gmail.com" <phcoder@gmail.com>,
-	"Chang, Clay (HPS OE-Linux TDC)" <clayc@hpe.com>,
-	"Ruan, Michael (HPS OE-Linux/VMware TDC)" <michael.ruan@hpe.com>
-References: <1482483252-8710-1-git-send-email-kengyu@hpe.com>
-	<TU4PR84MB0254541DEC7F767D9244282BAB7D0@TU4PR84MB0254.NAMPRD84.PROD.OUTLOOK.COM>
-	<20170116101219.GO23864@olila.local.net-space.pl>
-	<DF4PR84MB010625ECFDF493D2B8AD4559ABD50@DF4PR84MB0106.NAMPRD84.PROD.OUTLOOK.COM>
+	(envelope-from <rafaelrodrigues.machado@gmail.com>)
+	id 1dUdYe-00061q-39
+	for Grub-devel@gnu.org; Mon, 10 Jul 2017 14:37:25 -0400
+Received: from mail-ua0-f178.google.com ([209.85.217.178]:35169)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+	(Exim 4.71) (envelope-from <rafaelrodrigues.machado@gmail.com>)
+	id 1dUdYd-0005nD-U9
+	for Grub-devel@gnu.org; Mon, 10 Jul 2017 14:37:20 -0400
+Received: by mail-ua0-f178.google.com with SMTP id j53so59911481uaa.2
+	for <Grub-devel@gnu.org>; Mon, 10 Jul 2017 11:36:57 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
+	h=mime-version:from:date:message-id:subject:to;
+	bh=bNHI8Z7ck2FIX4uvUq0hObzNmqUstpLl913Xfd6hsds=;
+	b=OERTfeWVTBVfsRaAo8grcNmMmgguYrbpoaQMpYzB84B6zSCE/+lSQi98aXfr53G7p+
+	tWOtxgrHIx8Qm4tzV4a7MA4dt7ib+BIqQxcHN0HL6WkUDNB1vQYajLBTa0IZhHa6lpT9
+	2T2ByBvG+k1tcRyJMgkYiPAlHjTQPN81EBVZVPBeFHpDtq2gxnS52BWogZi2+ZTBRUBt
+	CsHfkJK9tkeGT1TN6pnGYoUeGqTo8g8soRSo1Svs9gLFo1UOu7vejF7LbjHQgXolKmIX
+	i2dd148G9jNx4h+9aH1lue5zhTc7yCUttDFrqy5lVLBPmM5H/YdUhJUr3C2Eo4SFGqlN
+	FXbw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20161025;
+	h=x-gm-message-state:mime-version:from:date:message-id:subject:to;
+	bh=bNHI8Z7ck2FIX4uvUq0hObzNmqUstpLl913Xfd6hsds=;
+	b=W5SOV7JWcJZfpXNA3MPiBPB5mmtqw+7NhFZ4FyEgWUZZ5Jqzeae+11EV7sjswJIjoz
+	uE/zobBcSgbodVX2Hp3Y/5poV95Yq9kb96Y/FEZIKHwNmwOiD9Z740z/VekAHkCaJvQg
+	9KgLjIxjVLGffTkEmz/lqOZugmwTI9cq7oYW6DQykHsKphLmrtAqFsGoTb/z2MiZ3JB6
+	GreRv8tteiwjryKF+9SXfVuQqIVWvX8dS3gOC3PfObBchdyMlWp3hZdNzRz32n8vRWqN
+	glJ7rXkVAnMG5mhQ8+9ILGHl6KRcMG+jHeWAIzNr5u0+F/tfLfSYePfxwRM6L5lN78+z
+	j68g==
+X-Gm-Message-State: AIVw110OydqBrz7S+dYTPmkttbKjrRCHMnyh2y9fL/QR2TNg99rnvaC6
+	80zDcDWceeNsGy9v0+w8W8KPj7Toig==
+X-Received: by 10.176.92.103 with SMTP id a39mr7790907uag.88.1499711756356;
+	Mon, 10 Jul 2017 11:35:56 -0700 (PDT)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <DF4PR84MB010625ECFDF493D2B8AD4559ABD50@DF4PR84MB0106.NAMPRD84.PROD.OUTLOOK.COM>
-User-Agent: Mutt/1.5.24 (2015-08-30)
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [fuzzy]
-X-Received-From: 195.135.221.5
+From: Rafael Machado <rafaelrodrigues.machado@gmail.com>
+Date: Mon, 10 Jul 2017 18:35:45 +0000
+Message-ID: <CACgnt78wCzNMW-Qr57jvBRnhzwMi+0DthkJF-+NKVH=-XiBb5g@mail.gmail.com>
+Subject: Decrypt AES(rijndael) file
+To: Grub-devel@gnu.org
+Content-Type: multipart/alternative; boundary="f403043eebd080d08d0553fadaaa"
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+	[fuzzy]
+X-Received-From: 209.85.217.178
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -56,55 +61,47 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 10 Jul 2017 10:11:21 -0000
+X-List-Received-Date: Mon, 10 Jul 2017 18:37:26 -0000
 
-On Thu, Jul 06, 2017 at 06:52:02AM +0000, Lin, Keng-Yu wrote:
-> > Hi Keng-Yu,
-> >
-> > Sorry for late reply but I clearing my backlog after long vacation.
-> >
-> >
-> > Thank you for doing the work. Unfortunately it is too late to put it into 2.02 release (I hope it will happen at the end of February or at beginning of March). I am adding this patch set to review > after release.
-> > Please be patient.
-> >
-> > Daniel
-> 
-> Hi Daniel:
->   Wonder if there is any chance to get this patchset moving on.
->   This patchset was well tested on both Qemu/EDK2 and some real HPE ProLiant Gen10 machines.
->   (check the cover letter for more details.)
+--f403043eebd080d08d0553fadaaa
+Content-Type: text/plain; charset="UTF-8"
 
-How many test case did you perform on this patch. More specifically, did you
-verify how does it work with existing network commands
+Hi everyone
 
- https://www.gnu.org/software/grub/manual/grub.html#Networking-commands
+I need to find a way to decrypt a file at grub, and this file is encrypted
+as AES256 (rijndael).
 
-And also environment variables related to network
+As far as I could check at grub source code, there is a lib
+(lib/libgcrypt-grub/cipher/rijndael.c), that implements this algorithm, for
+encryption and decryption.
 
-  https://www.gnu.org/software/grub/manual/grub.html#Network
+Is there any existing command that I could do this decryption? (I tried but
+didn't find anything like this. Just partitions decryption seems to be
+supported, not files decryption.)
 
-I think the patch is good at running grub booted directly by UEFI http load
-file protocol, assuming the UEFI Handle has configured network protocol down
-the road before handing over to grub. But that may not satisfied the user as
-they get used to have more than that already.
- 
-Practically grub can work out more (sophisticated) scenario by exercising the
-network commands to configure the network interface one way or the other, and
-obviously the patch did not route the same commands to UEFI network stack,
-which is regarded as functional regression as it did not apply on UEFI
-protocol.
+I was able to compile grub and insmod the gcry_rijndael.mod, but was not
+able to do anything with this mod (command). Is there any dependence this
+mod need to have installed to make something?
 
-Thanks,
-Michael
+Thanks and Regards
+Rafael Machado
 
-> 	
->   Let me know if there is anything further I can help. :-)
-> 
->   Thanks,
-> -kengyu
-> 
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
+--f403043eebd080d08d0553fadaaa
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr">Hi everyone<div><br></div><div>I need to find a way to dec=
+rypt a file at grub, and this file is encrypted as AES256 (rijndael).</div>=
+<div><br></div><div>As far as I could check at grub source code, there is a=
+ lib (lib/libgcrypt-grub/cipher/rijndael.c), that implements this algorithm=
+, for encryption and decryption.</div><div><br></div><div>Is there any exis=
+ting command that I could do this decryption? (I tried but didn&#39;t find =
+anything like this. Just partitions decryption seems to be supported, not f=
+iles decryption.)</div><div><br></div><div>I was able to compile grub and i=
+nsmod the gcry_rijndael.mod, but was not able to do anything with this mod =
+(command). Is there any dependence this mod need to have installed to make =
+something?</div><div><br></div><div>Thanks and Regards</div><div>Rafael Mac=
+hado</div></div>
+
+--f403043eebd080d08d0553fadaaa--
 
