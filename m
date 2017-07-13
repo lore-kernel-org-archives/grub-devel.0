@@ -1,49 +1,49 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1dVXeB-00044F-5G
-	for mharc-grub-devel@gnu.org; Thu, 13 Jul 2017 02:30:47 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:35165)
+	id 1dVXeE-00046k-DH
+	for mharc-grub-devel@gnu.org; Thu, 13 Jul 2017 02:30:50 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:53020)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <r.miyagi@shaw.ca>) id 1dVRZ3-0000ux-Fq
-	for grub-devel@gnu.org; Wed, 12 Jul 2017 20:01:06 -0400
+	(envelope-from <r.miyagi@shaw.ca>) id 1dVS8l-0007CY-9a
+	for grub-devel@gnu.org; Wed, 12 Jul 2017 20:38:00 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <r.miyagi@shaw.ca>) id 1dVRYy-0007eC-6f
-	for grub-devel@gnu.org; Wed, 12 Jul 2017 20:01:05 -0400
-Received: from smtp-out-no.shaw.ca ([64.59.134.9]:38487)
+	(envelope-from <r.miyagi@shaw.ca>) id 1dVS8h-0001OW-Mg
+	for grub-devel@gnu.org; Wed, 12 Jul 2017 20:37:59 -0400
+Received: from smtp-out-no.shaw.ca ([64.59.134.13]:57684)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <r.miyagi@shaw.ca>) id 1dVRYw-0007Xq-2b
-	for grub-devel@gnu.org; Wed, 12 Jul 2017 20:01:00 -0400
+	(Exim 4.71) (envelope-from <r.miyagi@shaw.ca>) id 1dVS8f-0001NO-VI
+	for grub-devel@gnu.org; Wed, 12 Jul 2017 20:37:55 -0400
 Received: from [192.168.0.10] ([24.68.204.78]) by shaw.ca with SMTP
-	id VRYldU58TM9gtVRYmdrvFJ; Wed, 12 Jul 2017 18:00:53 -0600
+	id VS8ZdUKuSM9gtVS8bds1uv; Wed, 12 Jul 2017 18:37:52 -0600
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=shaw.ca;
-	s=s20150330; t=1499904053;
-	bh=KR82qrole5H7pkS/bUpy6y25bDOs0+iapB62a2H3Zgw=;
+	s=s20150330; t=1499906272;
+	bh=uwh1dd2oCxSo6QEm61FtvTDxwMzNycm+jY6kP0XAJxo=;
 	h=To:From:Subject:Date;
-	b=WAygoIjN3Twkt4FauMQ/82Y9w7adGewOOazryaWpqsTu9OUvW2sknwIFBLPMqw6/9
-	dV8d47wJIZgLqzsck3k/0bzSfsI8YniighO/gmDUN7MjGwyTAHGIm+sD3cw0WOLusP
-	cZm9nrWfk6xRgCkU2dsdk5hcJBb1tyIjEhqbhMqQFW0cHHSQjWFOMqFeoTlkXX5y0v
-	hSZDdLetl7Cz3MDekWlfepJ0KDrylMertIO4yrgupirV63xrWTt+dkJsuNUrlj1mIr
-	VGL3wY3scHmDF2xFOTu6zNpaXhsDi1k8vKPgy36W0UQUC6vKbxVddwOPWKkboNFHHH
-	HW/DRnnHC0jKQ==
+	b=EqrQYXAzTOMGOyLsy8l2UABZ9fO+qIwZILi+XTNG7WuW075pTZzcvXOit2UAxFi+S
+	H3ERVnoBOULsQ1w3BzWpZheeDICNJCRVnkKHF9dnsfqzcGEQMD0Cl1ysrX9ex63q6k
+	BQPnsLhouwvaaNtBL1MXBhv8fXapummkkFE1TbW0Q3ytysC7e2zqo9bMhDnNd9RU3h
+	D/7OcDSM++qMwo66NbWu9ggKnHX3wIWv8iwVPTGepPaDl7mPqRejKd68m1eF69ySjo
+	wxtPBdWtrnTxnwCXapbfkVI5cYoQj7/e279+2dVP23S5UHlQezfSnM/p5SwhFMB8e5
+	E9F7Md4tNuLzw==
 X-Authority-Analysis: v=2.2 cv=a+JAzQaF c=1 sm=1 tr=0
 	a=VlH5CurqmEZGb8LrLFBtJQ==:117 a=VlH5CurqmEZGb8LrLFBtJQ==:17
-	a=x7bEGLp0ZPQA:10 a=r77TgQKjGQsHNAKrUKIA:9 a=8iPknc77kzls-4y17KcA:9
+	a=x7bEGLp0ZPQA:10 a=r77TgQKjGQsHNAKrUKIA:9 a=4KaxQKf6gbwPdtaJFIIA:9
 	a=QEXdDO2ut3YA:10 a=5-UAUi_eSrrVT7AdnZwA:9 a=AAsUA8lUMYYA:10
 	a=sNuy_aXDAQMA:10
 To: grub-devel@gnu.org
 From: "Mr. Miyagi" <r.miyagi@shaw.ca>
-Subject: Boot strap coded mostly in C
-Message-ID: <6212f8b8-b380-2f1a-247d-f6338b032ea1@shaw.ca>
-Date: Wed, 12 Jul 2017 17:00:47 -0700
+Subject: Boot strap written mostly in C
+Message-ID: <9ddaaa5c-0341-c093-256f-af57bd39d4e5@shaw.ca>
+Date: Wed, 12 Jul 2017 17:37:47 -0700
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:52.0) Gecko/20100101
 	Thunderbird/52.2.1
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="------------ECB1C48DD6EB0B129A9C9327"
+Content-Type: multipart/mixed; boundary="------------2F92C1EB0FBFE44F90B883F5"
 Content-Language: en-US
-X-CMAE-Envelope: MS4wfItN7K2MwEAF6RGu4pdsE22r4SL5BOVpp2RucGfK35PcfPngkFjdau06pHfetOu6+JPYWUYyDuPxxwv01yviE0383LN28nIrgtDgckV1qo7ii+IbQbiK
-	NJEqCgPSiFo/VFBVjakQTNmpdWi2wso6q67y5YFibp92jlAGW/uDdgwF
+X-CMAE-Envelope: MS4wfNLdXwQXCT9EZuOCMrnY/e5svCSPGsQR8y0+XTO4C80oSi6ychiwYNs2fYy3AHc8k1Nwgd4LZ7cclXN1VJW4NphBUJ44aTNztfXGj7+iWEyANC7pkar8
+	JxUfXO+IrvKq6tcYG6BpfSigT7KM4lsTAq3Ph1wE7Jt9HxgxRrKdVoxX
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [fuzzy]
-X-Received-From: 64.59.134.9
-X-Mailman-Approved-At: Thu, 13 Jul 2017 02:30:46 -0400
+X-Received-From: 64.59.134.13
+X-Mailman-Approved-At: Thu, 13 Jul 2017 02:30:49 -0400
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -55,25 +55,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 13 Jul 2017 00:01:06 -0000
+X-List-Received-Date: Thu, 13 Jul 2017 00:38:00 -0000
 
 This is a multi-part message in MIME format.
---------------ECB1C48DD6EB0B129A9C9327
+--------------2F92C1EB0FBFE44F90B883F5
 Content-Type: text/plain; charset=utf-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-Hello Everybody;
+Hello everybody;
 
-I have just implemented a boot sector program and second stage program 
-written almost entirely in C using the -Os option of GCC.  I am 
-wondering if this is a good idea, and if so, if it would be practical to 
-use for GRUB's bootstrap procedure. Please see the attached file for 
-more information.
+I have recently written some boot strap code mostly written in C (and 
+using the command line option `-Os' of GCC).  I am wondering if this is 
+a good idea, and, if so, if it would be practical for use in GRUB.  
+Please see the attached file for more information.
+
+
 
 Robin.
 
 
---------------ECB1C48DD6EB0B129A9C9327
+
+
+--------------2F92C1EB0FBFE44F90B883F5
 Content-Type: application/x-tar;
  name="poweron.tar"
 Content-Transfer-Encoding: base64
@@ -8993,5 +8996,5 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
---------------ECB1C48DD6EB0B129A9C9327--
+--------------2F92C1EB0FBFE44F90B883F5--
 
