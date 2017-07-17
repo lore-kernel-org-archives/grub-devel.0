@@ -1,43 +1,37 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1dXA86-0007zq-EZ
-	for mharc-grub-devel@gnu.org; Mon, 17 Jul 2017 13:48:22 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:45677)
+	id 1dXAi3-0000AY-K5
+	for mharc-grub-devel@gnu.org; Mon, 17 Jul 2017 14:25:31 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:56377)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <cjwatson@ubuntu.com>) id 1dXA84-0007zk-JN
-	for grub-devel@gnu.org; Mon, 17 Jul 2017 13:48:21 -0400
+	(envelope-from <ingegneriaforense@alice.it>) id 1dXAi0-00008l-OU
+	for grub-devel@gnu.org; Mon, 17 Jul 2017 14:25:30 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <cjwatson@ubuntu.com>) id 1dXA82-0007jZ-0j
-	for grub-devel@gnu.org; Mon, 17 Jul 2017 13:48:20 -0400
-Received: from a-painless.mh.aa.net.uk ([81.187.30.51]:39419)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <cjwatson@ubuntu.com>) id 1dXA81-0007jK-Q2
-	for grub-devel@gnu.org; Mon, 17 Jul 2017 13:48:17 -0400
-Received: from
-	3.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.4.1.b.e.2.f.f.b.0.b.8.0.1.0.0.2.ip6.arpa
-	([2001:8b0:bff2:eb14::3] helo=riva.pelham.vpn.ucam.org)
-	by a-painless.mh.aa.net.uk with esmtps
-	(TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256) (Exim 4.84_2)
-	(envelope-from <cjwatson@ubuntu.com>) id 1dXA7z-0004qs-5n
-	for grub-devel@gnu.org; Mon, 17 Jul 2017 18:48:16 +0100
-Received: from ns1.pelham.vpn.ucam.org ([172.20.153.2] helo=riva.ucam.org)
-	by riva.pelham.vpn.ucam.org with esmtp (Exim 4.89)
-	(envelope-from <cjwatson@ubuntu.com>) id 1dXA7w-0006tn-Gz
-	for grub-devel@gnu.org; Mon, 17 Jul 2017 18:48:12 +0100
-Date: Mon, 17 Jul 2017 18:48:12 +0100
-From: Colin Watson <cjwatson@ubuntu.com>
-To: grub-devel@gnu.org
-Subject: Re: R: Re: CAN GRUB DO WRITING OPERATIONS ON ATTACHED DRIVES ?
-Message-ID: <20170717174812.hl6praihusmgrv7w@riva.ucam.org>
-References: <15d5191fff8.ingegneriaforense@alice.it>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <15d5191fff8.ingegneriaforense@alice.it>
-User-Agent: NeoMutt/20170113 (1.7.2)
-X-Painless-Spam-Score: 0.6
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-	[fuzzy]
-X-Received-From: 81.187.30.51
+	(envelope-from <ingegneriaforense@alice.it>) id 1dXAhy-0000MC-2X
+	for grub-devel@gnu.org; Mon, 17 Jul 2017 14:25:28 -0400
+Received: from smtp303.alice.it ([82.57.200.119]:50915)
+	by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <ingegneriaforense@alice.it>) id 1dXAhx-0000Lp-MU
+	for grub-devel@gnu.org; Mon, 17 Jul 2017 14:25:26 -0400
+Received: from feu7-alice (82.57.204.62) by smtp303.alice.it (8.6.060.43)
+	id 5895009A072B96BB; Mon, 17 Jul 2017 20:25:23 +0200
+Received: from (93.40.197.118) by webmail7b.pc.tim.it;
+	Mon, 17 Jul 2017 20:25:23 +0200
+Message-ID: <15d51cc341a.ingegneriaforense@alice.it>
+Date: Mon, 17 Jul 2017 20:25:23 +0200 (CEST)
+From: "ingegneriaforense@alice.it" <ingegneriaforense@alice.it>
+Reply-To: "ingegneriaforense@alice.it" <ingegneriaforense@alice.it>
+To: <grub-devel@gnu.org>
+Subject: R: Re: R: Re: CAN GRUB DO WRITING OPERATIONS ON ATTACHED DRIVES ?
+Cc: cjwatson@ubuntu.com
+Mime-Version: 1.0
+Content-Type: multipart/alternative; 
+	boundary="----=_Part_98063_11587668.1500315923488"
+X-Originating-IP: 93.40.197.118:21946
+X-Priority: 1 (Highest)
+Importance: high
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 82.57.200.119
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -49,7 +43,43 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 17 Jul 2017 17:48:21 -0000
+X-List-Received-Date: Mon, 17 Jul 2017 18:25:30 -0000
+
+------=_Part_98063_11587668.1500315923488
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+
+Dear Colin,
+
+I apologize with you. I've used uppercase letter to only put in evidence my question. I had no intention to shouting. 
+
+Thank very much.
+
+Your reply is what i was looking for.
+
+Best Regards.
+
+Vincenzo.
+
+
+Forensic Consultant
+Tribunale di Lecce
+
+Studio: Strada di Garibaldi - Contrada Paradisi
+73010 Lequile (LE)
+
+cell: 339.7968555
+skype: vincenzo.di_salvo
+
+
+
+
+
+----Messaggio originale----
+Da: cjwatson@ubuntu.com
+Data: 17-lug-2017 19.48
+A: <grub-devel@gnu.org>
+Ogg: Re: R: Re: CAN GRUB DO WRITING OPERATIONS ON ATTACHED DRIVES ?
 
 On Mon, Jul 17, 2017 at 07:21:49PM +0200, ingegneriaforense@alice.it wrote:
 > CAN GRUB IMPLICITLY WRITE TO A DRIVE ATTACHED TO A COMPUTER ?
@@ -93,4 +123,66 @@ The low-level disk handling code is in grub-core/disk/.
 
 -- 
 Colin Watson                                       [cjwatson@ubuntu.com]
+
+_______________________________________________
+Grub-devel mailing list
+Grub-devel@gnu.org
+https://lists.gnu.org/mailman/listinfo/grub-devel
+
+
+
+
+------=_Part_98063_11587668.1500315923488
+Content-Type: text/html;charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Dear Colin,<br><br>I apologize with you. I've used uppercase letter to only=
+ put in evidence my question. I had no intention to shouting. <br><br>Thank=
+ very much.<br><br>Your reply is what i was looking for.<br><br>Best Regard=
+s.<br><br>Vincenzo.<br><br><br>Forensic Consultant<br>Tribunale di Lecce<br=
+><br>Studio: Strada di Garibaldi - Contrada Paradisi<br>73010 Lequile (LE)<=
+br><br>cell: 339.7968555<br>skype: vincenzo.di_salvo<br><br>
+<br>
+<blockquote>
+----Messaggio originale----<br>Da: cjwatson@ubuntu.com<br>Data: 17-lug-2017=
+ 19.48<br>A: &lt;grub-devel@gnu.org&gt;<br>Ogg: Re: R: Re: CAN GRUB DO WRIT=
+ING OPERATIONS ON ATTACHED DRIVES ?<br><br>On Mon, Jul 17, 2017 at 07:21:49=
+PM +0200, ingegneriaforense@alice.it wrote:<br>&gt; CAN GRUB IMPLICITLY WRI=
+TE TO A DRIVE ATTACHED TO A COMPUTER ?<br>&gt; <br>&gt; Implicitly means: w=
+ithout an explicit command from a user.<br><br>Please stop SHOUTING; it's g=
+enerally considered rather rude.<br><br>GRUB intentionally has no general f=
+ilesystem writing support.&nbsp; As far as<br>I'm aware there are exactly f=
+our ways for it to send any write commands<br>to disks:<br><br> 1) The "sav=
+e_env" command (grub-core/commands/loadenv.c) which writes<br>&nbsp;&nbsp;&=
+nbsp; key/value pairs to a small preallocated region of disk.&nbsp; This is=
+<br>&nbsp;&nbsp;&nbsp; used to communicate small amounts of information to =
+the OS, such as<br>&nbsp;&nbsp;&nbsp; whether the last request to boot a pa=
+rticular menu entry on only the<br>&nbsp;&nbsp;&nbsp; next boot has been co=
+mpleted.<br><br> 2) The "gptsync" command (grub-core/commands/gptsync.c), w=
+hich does<br>&nbsp;&nbsp;&nbsp; some MBR/GPT partition table mangling neede=
+d on some Apple models.<br><br> 3) The similar "mactelbless" and "macppcble=
+ss" commands<br>&nbsp;&nbsp;&nbsp; (grub-core/commands/macbless.c), which c=
+onfigure a file/directory on<br>&nbsp;&nbsp;&nbsp; some Apple filesystems t=
+o be the 'blessed' boot image for that<br>&nbsp;&nbsp;&nbsp; filesystem.<br=
+><br> 4) The "parttool" command (grub-core/commands/parttool.c,<br>&nbsp;&n=
+bsp;&nbsp; grub-core/parttool/), which can be used to make various<br>&nbsp=
+;&nbsp;&nbsp; modifications to MBR partition table entries.<br><br>GRUB is =
+scriptable, so it isn't possible to give a general answer to<br>your questi=
+on for all systems that might have custom configurations, but<br>the defaul=
+t configuration files only use the "save_env" and "parttool"<br>commands, t=
+he latter only in the case where a chainloadable operating<br>system was de=
+tected on a disk using the MBR partition table format.&nbsp; In<br>either c=
+ase, it isn't going to write to a random USB device that's<br>attached to a=
+ machine, although save_env might write to the device it<br>believes holds =
+/boot/grub/grubenv.<br><br>The low-level disk handling code is in grub-core=
+/disk/.<br><br>-- <br>Colin Watson&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp=
+;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&n=
+bsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp=
+;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [cjwatson@ubuntu.com]<br><br>________=
+_______________________________________<br>Grub-devel mailing list<br>Grub-=
+devel@gnu.org<br>https://lists.gnu.org/mailman/listinfo/grub-devel<br><br><=
+/blockquote><br>
+
+------=_Part_98063_11587668.1500315923488--
+
 
