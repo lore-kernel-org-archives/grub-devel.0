@@ -1,37 +1,35 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1dXAi3-0000AY-K5
-	for mharc-grub-devel@gnu.org; Mon, 17 Jul 2017 14:25:31 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:56377)
+	id 1dXPtt-0001QO-NP
+	for mharc-grub-devel@gnu.org; Tue, 18 Jul 2017 06:38:45 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:44576)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <ingegneriaforense@alice.it>) id 1dXAi0-00008l-OU
-	for grub-devel@gnu.org; Mon, 17 Jul 2017 14:25:30 -0400
+	(envelope-from <ingegneriaforense@alice.it>) id 1dXPtq-0001Om-MQ
+	for grub-devel@gnu.org; Tue, 18 Jul 2017 06:38:44 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <ingegneriaforense@alice.it>) id 1dXAhy-0000MC-2X
-	for grub-devel@gnu.org; Mon, 17 Jul 2017 14:25:28 -0400
-Received: from smtp303.alice.it ([82.57.200.119]:50915)
+	(envelope-from <ingegneriaforense@alice.it>) id 1dXPtl-0000LN-PU
+	for grub-devel@gnu.org; Tue, 18 Jul 2017 06:38:42 -0400
+Received: from smtp302.alice.it ([82.57.200.118]:19387)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <ingegneriaforense@alice.it>) id 1dXAhx-0000Lp-MU
-	for grub-devel@gnu.org; Mon, 17 Jul 2017 14:25:26 -0400
-Received: from feu7-alice (82.57.204.62) by smtp303.alice.it (8.6.060.43)
-	id 5895009A072B96BB; Mon, 17 Jul 2017 20:25:23 +0200
-Received: from (93.40.197.118) by webmail7b.pc.tim.it;
-	Mon, 17 Jul 2017 20:25:23 +0200
-Message-ID: <15d51cc341a.ingegneriaforense@alice.it>
-Date: Mon, 17 Jul 2017 20:25:23 +0200 (CEST)
+	(envelope-from <ingegneriaforense@alice.it>) id 1dXPtl-0000L4-8Y
+	for grub-devel@gnu.org; Tue, 18 Jul 2017 06:38:37 -0400
+Received: from feu36-alice (82.57.205.79) by smtp302.alice.it (8.6.060.43)
+	id 59695E5300354A6C; Tue, 18 Jul 2017 12:38:33 +0200
+Received: from (93.40.197.117) by webmail36b.pc.tim.it;
+	Tue, 18 Jul 2017 12:38:33 +0200
+Message-ID: <15d554729bb.ingegneriaforense@alice.it>
+Date: Tue, 18 Jul 2017 12:38:33 +0200 (CEST)
 From: "ingegneriaforense@alice.it" <ingegneriaforense@alice.it>
 Reply-To: "ingegneriaforense@alice.it" <ingegneriaforense@alice.it>
-To: <grub-devel@gnu.org>
+To: cjwatson@ubuntu.com
 Subject: R: Re: R: Re: CAN GRUB DO WRITING OPERATIONS ON ATTACHED DRIVES ?
-Cc: cjwatson@ubuntu.com
+Cc: <grub-devel@gnu.org>
 Mime-Version: 1.0
 Content-Type: multipart/alternative; 
-	boundary="----=_Part_98063_11587668.1500315923488"
-X-Originating-IP: 93.40.197.118:21946
-X-Priority: 1 (Highest)
-Importance: high
+	boundary="----=_Part_30095_19423803.1500374313416"
+X-Originating-IP: 93.40.197.117:5274
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 82.57.200.119
+X-Received-From: 82.57.200.118
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -43,19 +41,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 17 Jul 2017 18:25:30 -0000
+X-List-Received-Date: Tue, 18 Jul 2017 10:38:45 -0000
 
-------=_Part_98063_11587668.1500315923488
+------=_Part_30095_19423803.1500374313416
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
 Dear Colin,
 
-I apologize with you. I've used uppercase letter to only put in evidence my question. I had no intention to shouting. 
+I've read with interest your reply and i gave a look at the grub code.
 
-Thank very much.
+You wrote an important assertion: "GRUB intentionally has no filesystem writing support".
 
-Your reply is what i was looking for.
+So, the writing operations that grub can do, only be sent to a pre-allocated memory regions of the disk different in any case from that allocated by the OS for the filesystem, where the user data are stored.
+
+This means that grub never can corrupt the user data.
+
+Please, can you confirm if this my conclusion is right ?   Because is this the crucial question i need to solve.
+
+Thanks in advance.
 
 Best Regards.
 
@@ -132,16 +136,22 @@ https://lists.gnu.org/mailman/listinfo/grub-devel
 
 
 
-------=_Part_98063_11587668.1500315923488
+------=_Part_30095_19423803.1500374313416
 Content-Type: text/html;charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-Dear Colin,<br><br>I apologize with you. I've used uppercase letter to only=
- put in evidence my question. I had no intention to shouting. <br><br>Thank=
- very much.<br><br>Your reply is what i was looking for.<br><br>Best Regard=
-s.<br><br>Vincenzo.<br><br><br>Forensic Consultant<br>Tribunale di Lecce<br=
-><br>Studio: Strada di Garibaldi - Contrada Paradisi<br>73010 Lequile (LE)<=
-br><br>cell: 339.7968555<br>skype: vincenzo.di_salvo<br><br>
+Dear Colin,<br><br>I've read with interest your reply and i gave a look at =
+the grub code.<br><br>You wrote an important assertion: "GRUB intentionally=
+ has no filesystem writing support".<br><br>So, the writing operations that=
+ grub can do, only be sent to a pre-allocated memory regions of the disk di=
+fferent in any case from that allocated by the OS for the filesystem, where=
+ the user data are stored.<br><br>This means that <u>grub never can corrupt=
+ the user data.<br></u><br>Please, can you confirm if this my conclusion is=
+ right ?&nbsp;&nbsp; Because is this the crucial question i need to solve.<=
+br><br>Thanks in advance.<br><br>Best Regards.<br><br>Vincenzo.<br><br><br>=
+Forensic Consultant<br>Tribunale di Lecce<br><br>Studio: Strada di Garibald=
+i - Contrada Paradisi<br>73010 Lequile (LE)<br><br>cell: 339.7968555<br>sky=
+pe: vincenzo.di_salvo<br><br>
 <br>
 <blockquote>
 ----Messaggio originale----<br>Da: cjwatson@ubuntu.com<br>Data: 17-lug-2017=
@@ -183,6 +193,6 @@ _______________________________________<br>Grub-devel mailing list<br>Grub-=
 devel@gnu.org<br>https://lists.gnu.org/mailman/listinfo/grub-devel<br><br><=
 /blockquote><br>
 
-------=_Part_98063_11587668.1500315923488--
+------=_Part_30095_19423803.1500374313416--
 
 
