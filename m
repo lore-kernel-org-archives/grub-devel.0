@@ -1,47 +1,32 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1dXv60-0006cz-6q
-	for mharc-grub-devel@gnu.org; Wed, 19 Jul 2017 15:57:20 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:41501)
+	id 1dYAJQ-0004eS-RE
+	for mharc-grub-devel@gnu.org; Thu, 20 Jul 2017 08:12:12 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:37546)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <pjones@redhat.com>) id 1dXv5x-0006cs-AD
-	for grub-devel@gnu.org; Wed, 19 Jul 2017 15:57:18 -0400
+	(envelope-from <sf@sfritsch.de>) id 1dYAJO-0004e7-4T
+	for grub-devel@gnu.org; Thu, 20 Jul 2017 08:12:11 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <pjones@redhat.com>) id 1dXv5u-0001jh-4X
-	for grub-devel@gnu.org; Wed, 19 Jul 2017 15:57:17 -0400
-Received: from mx1.redhat.com ([209.132.183.28]:35698)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <pjones@redhat.com>) id 1dXv5t-0001ia-Uu
-	for grub-devel@gnu.org; Wed, 19 Jul 2017 15:57:14 -0400
-Received: from smtp.corp.redhat.com (int-mx03.intmail.prod.int.phx2.redhat.com
-	[10.5.11.13])
-	(using TLSv1.2 with cipher AECDH-AES256-SHA (256/256 bits))
-	(No client certificate requested)
-	by mx1.redhat.com (Postfix) with ESMTPS id BE2AD8BD26
-	for <grub-devel@gnu.org>; Wed, 19 Jul 2017 19:47:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.3.2 mx1.redhat.com BE2AD8BD26
-Authentication-Results: ext-mx04.extmail.prod.ext.phx2.redhat.com;
-	dmarc=none (p=none dis=none) header.from=redhat.com
-Authentication-Results: ext-mx04.extmail.prod.ext.phx2.redhat.com;
-	spf=pass smtp.mailfrom=pjones@redhat.com
-DKIM-Filter: OpenDKIM Filter v2.11.0 mx1.redhat.com BE2AD8BD26
-Received: from trillian.uncooperative.org.com (dhcp-10-20-1-221.bss.redhat.com
-	[10.20.1.221])
-	by smtp.corp.redhat.com (Postfix) with ESMTP id 44A7778406;
-	Wed, 19 Jul 2017 19:47:45 +0000 (UTC)
-From: Peter Jones <pjones@redhat.com>
-To: grub-devel@gnu.org
-Cc: Rob Clark <rclark@redhat.com>,
-	Peter Jones <pjones@redhat.com>
-Subject: [PATCH] Fix a segfault in lsefi
-Date: Wed, 19 Jul 2017 15:47:41 -0400
-Message-Id: <20170719194741.8800-1-pjones@redhat.com>
-X-Scanned-By: MIMEDefang 2.79 on 10.5.11.13
-X-Greylist: Sender IP whitelisted, not delayed by milter-greylist-4.5.16
-	(mx1.redhat.com [10.5.110.28]);
-	Wed, 19 Jul 2017 19:47:45 +0000 (UTC)
+	(envelope-from <sf@sfritsch.de>) id 1dYAJK-0006hA-T4
+	for grub-devel@gnu.org; Thu, 20 Jul 2017 08:12:10 -0400
+Received: from manul.sfritsch.de ([138.201.64.112]:37912)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+	(Exim 4.71) (envelope-from <sf@sfritsch.de>) id 1dYAJK-0006gX-Ln
+	for grub-devel@gnu.org; Thu, 20 Jul 2017 08:12:06 -0400
+Date: Thu, 20 Jul 2017 14:12:04 +0200 (CEST)
+From: Stefan Fritsch <sf@sfritsch.de>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: [PATCH] Implement checksum verification for gunzip
+In-Reply-To: <alpine.DEB.2.11.1605041337310.18623@eru.sfritsch.de>
+Message-ID: <alpine.DEB.2.11.1707201411050.21661@manul.sfritsch.de>
+References: <alpine.DEB.2.11.1605011429120.4698@eru.sfritsch.de>
+	<5728D67F.2010208@gmail.com>
+	<alpine.DEB.2.11.1605041337310.18623@eru.sfritsch.de>
+User-Agent: Alpine 2.11 (DEB 23 2013-08-11)
+MIME-Version: 1.0
+Content-Type: MULTIPART/MIXED; BOUNDARY="279736320-747779902-1500552724=:21661"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 	[fuzzy]
-X-Received-From: 209.132.183.28
+X-Received-From: 138.201.64.112
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -53,35 +38,56 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 19 Jul 2017 19:57:18 -0000
+X-List-Received-Date: Thu, 20 Jul 2017 12:12:11 -0000
 
-From: Rob Clark <rclark@redhat.com>
+  This message is in MIME format.  The first part should be readable text,
+  while the remaining parts are likely unreadable without MIME-aware tools.
 
-when protocols_per_handle returns error, we can't use the pointers we
-passed to it, and that includes trusting num_protocols.
+--279736320-747779902-1500552724=:21661
+Content-Type: TEXT/PLAIN; charset=utf-8
+Content-Transfer-Encoding: 8BIT
 
-Signed-off-by: Peter Jones <pjones@redhat.com>
----
- grub-core/commands/efi/lsefi.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+On Wed, 4 May 2016, Stefan Fritsch wrote:
 
-diff --git a/grub-core/commands/efi/lsefi.c b/grub-core/commands/efi/lsefi.c
-index d901c3892..d1ce99af4 100644
---- a/grub-core/commands/efi/lsefi.c
-+++ b/grub-core/commands/efi/lsefi.c
-@@ -109,8 +109,10 @@ grub_cmd_lsefi (grub_command_t cmd __attribute__ ((unused)),
- 
-       status = efi_call_3 (grub_efi_system_table->boot_services->protocols_per_handle,
- 			   handle, &protocols, &num_protocols);
--      if (status != GRUB_EFI_SUCCESS)
-+      if (status != GRUB_EFI_SUCCESS) {
- 	grub_printf ("Unable to retrieve protocols\n");
-+	continue;
-+      }
-       for (j = 0; j < num_protocols; j++)
- 	{
- 	  for (k = 0; k < ARRAY_SIZE (known_protocols); k++)
--- 
-2.13.3
+> On Tue, 3 May 2016, Andrei Borzenkov wrote:
+> 
+> > 01.05.2016 15:32, Stefan Fritsch пишет:
+> > > This implements the crc32 check for the gzip format. Support for zlib's
+> > > adler checksum is not included, yet.
+> > >     
+> > 
+> > That looks fine, but it is something for post 2.02. Ping if it gets forgot.
+> 
+> Sure.
 
+Ping. 2.02 is released now. Should I resend the patch? It still applies.
+
+Cheers,
+Stefan
+
+> > > diff --git a/contrib/grub2/grub-core/io/gzio.c b/contrib/grub2/grub-core/io/gzio.c
+> > > index 0f2ea6b..432f0aa 100644
+> > > --- a/contrib/grub2/grub-core/io/gzio.c
+> > > +++ b/contrib/grub2/grub-core/io/gzio.c
+> > > @@ -43,6 +43,7 @@
+> > >  #include <grub/dl.h>
+> > >  #include <grub/deflate.h>
+> > >  #include <grub/i18n.h>
+> > > +#include <grub/crypto.h>
+> > >  
+> > >  GRUB_MOD_LICENSE ("GPLv3+");
+> > >  
+> > > @@ -94,6 +95,14 @@ struct grub_gzio
+> > >    struct huft *tl;
+> > >    /* The distance code table.  */
+> > >    struct huft *td;
+> > > +  /* The checksum algorithm */
+> > > +  const gcry_md_spec_t *hdesc;
+> > 
+> > Are different algorithms possible?
+> > 
+> 
+> Yes. The struct is shared by zlib and gzip, and zlib uses adler instead of 
+> crc32.
+--279736320-747779902-1500552724=:21661--
 
