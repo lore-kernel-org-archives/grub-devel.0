@@ -1,43 +1,65 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1dalP9-0003WL-Qr
-	for mharc-grub-devel@gnu.org; Thu, 27 Jul 2017 12:12:51 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:34378)
+	id 1db9Dc-0002kr-Az
+	for mharc-grub-devel@gnu.org; Fri, 28 Jul 2017 13:38:32 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:53955)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1dalP7-0003RQ-6N
-	for grub-devel@gnu.org; Thu, 27 Jul 2017 12:12:50 -0400
+	(envelope-from <leif.lindholm@linaro.org>) id 1db9DZ-0002kL-LB
+	for grub-devel@gnu.org; Fri, 28 Jul 2017 13:38:30 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1dalP4-0004JL-HM
-	for grub-devel@gnu.org; Thu, 27 Jul 2017 12:12:49 -0400
-Received: from boksu.net-space.pl ([185.15.1.105]:45710)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
-	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1dalP4-0004Gw-5f
-	for grub-devel@gnu.org; Thu, 27 Jul 2017 12:12:46 -0400
-Received: (from localhost user: 'dkiper' uid#4000 fake: STDIN
-	(dkiper@boksu.net-space.pl)) by router-fw-old.local.net-space.pl
-	id S1799362AbdG0QMm (ORCPT <rfc822;grub-devel@gnu.org>);
-	Thu, 27 Jul 2017 18:12:42 +0200
-Date: Thu, 27 Jul 2017 18:12:42 +0200
-From: Daniel Kiper <dkiper@net-space.pl>
-To: phcoder@gmail.com, grub-devel@gnu.org
-Cc: Daniel Kiper <dkiper@net-space.pl>, lersek@redhat.com,
-	kraxel@redhat.com, agraf@suse.de, leif.lindholm@linaro.org,
-	ard.biesheuvel@linaro.org
-Subject: Re: [PATCH 6/7] efi: restrict arm/arm64 linux loader initrd placement
-Message-ID: <20170727161242.GN25491@router-fw-old.local.net-space.pl>
+	(envelope-from <leif.lindholm@linaro.org>) id 1db9DY-0005iJ-IE
+	for grub-devel@gnu.org; Fri, 28 Jul 2017 13:38:29 -0400
+Received: from mail-wm0-x229.google.com ([2a00:1450:400c:c09::229]:37643)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+	(Exim 4.71) (envelope-from <leif.lindholm@linaro.org>)
+	id 1db9DY-0005gF-9Y
+	for grub-devel@gnu.org; Fri, 28 Jul 2017 13:38:28 -0400
+Received: by mail-wm0-x229.google.com with SMTP id t201so2306996wmt.0
+	for <grub-devel@gnu.org>; Fri, 28 Jul 2017 10:38:26 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linaro.org; s=google;
+	h=date:from:to:cc:subject:message-id:references:mime-version
+	:content-disposition:in-reply-to:user-agent;
+	bh=EACC27GRUUrHPkFcXsCWLWO5urhgLquMoQY1nEo75Xg=;
+	b=dy4KhQDCZJxJ/s40AIwMjVlZ2aZ81lZn2SxQQC6nMRvxrXEhLG69gE3eYcAHhTag66
+	6MYOuODNSf2/Mmd4lyQ47oxlmkIXicyWge5lMlftSRu0vGWOXUOK2WX4BilmbaHVcuVV
+	RXqB4UrsLfLOwV9yHABxdN9UnSKWwMHhmTwoU=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20161025;
+	h=x-gm-message-state:date:from:to:cc:subject:message-id:references
+	:mime-version:content-disposition:in-reply-to:user-agent;
+	bh=EACC27GRUUrHPkFcXsCWLWO5urhgLquMoQY1nEo75Xg=;
+	b=MmlovGbrgw+CFJi9zE4HFPAdS1A3QAwDVV82BY930BD9/RTwLWhx+roM0JyoB988ZB
+	vYu0NXBIZrvVRSY174nhW1QvMU/7pFovhoB1gr1+W6BK+2peneafcW9dc/g6+pZr10Hv
+	dlT3cDUFWRa43J3MYv3og9cUEp5TJXa4nhO4Fi/JjE2EWwQUHuhgL5fTkAn7cs3wq8kS
+	tRFIDK/KOULVvbWpVRZ5f2DN1h0mohwZgt63aQHrZxEIUwUkIf9q4kzF4rM1A9jhxgy/
+	6lplutQXjCut8AnLF63HogfH8p4WlKHDWEHs2f7lyDwvXRPPyKd5BJ7gTDlwVqzCwLWH
+	54cw==
+X-Gm-Message-State: AIVw110HBXedkWXaOT3ZLSSjkYtcmqFXiMff8PvsiTF6URoitXt8IucL
+	8eWvW+lxc22GnO4e
+X-Received: by 10.28.197.65 with SMTP id v62mr5847105wmf.158.1501263505044;
+	Fri, 28 Jul 2017 10:38:25 -0700 (PDT)
+Received: from bivouac.eciton.net (bivouac.eciton.net.
+	[2a00:1098:0:86:1000:23:0:2]) by smtp.gmail.com with ESMTPSA id
+	185sm4887337wmn.33.2017.07.28.10.38.24
+	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Fri, 28 Jul 2017 10:38:24 -0700 (PDT)
+Date: Fri, 28 Jul 2017 18:38:22 +0100
+From: Leif Lindholm <leif.lindholm@linaro.org>
+To: Daniel Kiper <dkiper@net-space.pl>
+Cc: grub-devel@gnu.org, ard.biesheuvel@linaro.org, lersek@redhat.com,
+	agraf@suse.de, kraxel@redhat.com
+Subject: Re: [PATCH 1/7] efi: add grub_efi_get_dram_base() function for arm*
+Message-ID: <20170728173822.GS1501@bivouac.eciton.net>
 References: <20170612145341.3351-1-leif.lindholm@linaro.org>
-	<20170612145341.3351-7-leif.lindholm@linaro.org>
-	<20170727151604.GH25491@router-fw-old.local.net-space.pl>
-	<CAEaD8JOiuQyeTcmPrwvHsh0UMSCBVSrjUp=NWm+w+KfuKBP2GQ@mail.gmail.com>
-	<20170727154019.GK25491@router-fw-old.local.net-space.pl>
-	<CAEaD8JOF79iuRitCmQ9nMHRPpVf-3ZBuMbwh=kYVzsZObaA2Ng@mail.gmail.com>
-Mime-Version: 1.0
+	<20170612145341.3351-2-leif.lindholm@linaro.org>
+	<20170727142726.GC25491@router-fw-old.local.net-space.pl>
+MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <CAEaD8JOF79iuRitCmQ9nMHRPpVf-3ZBuMbwh=kYVzsZObaA2Ng@mail.gmail.com>
-User-Agent: Mutt/1.3.28i
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-	[fuzzy]
-X-Received-From: 185.15.1.105
+In-Reply-To: <20170727142726.GC25491@router-fw-old.local.net-space.pl>
+User-Agent: Mutt/1.5.23 (2014-03-12)
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 2a00:1450:400c:c09::229
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -49,100 +71,102 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 27 Jul 2017 16:12:50 -0000
+X-List-Received-Date: Fri, 28 Jul 2017 17:38:30 -0000
 
-On Thu, Jul 27, 2017 at 03:41:25PM +0000, Vladimir 'phcoder' Serbinenko wrote:
-> On Thu, Jul 27, 2017, 17:40 Daniel Kiper <dkiper@net-space.pl> wrote:
-> > On Thu, Jul 27, 2017 at 03:18:16PM +0000, Vladimir 'phcoder' Serbinenko
-> > wrote:
-> > > On Thu, Jul 27, 2017, 17:16 Daniel Kiper <dkiper@net-space.pl> wrote:
-> > > > On Mon, Jun 12, 2017 at 03:53:40PM +0100, Leif Lindholm wrote:
-> > > > > The 32-bit arm Linux kernel is built as a zImage, which
-> > self-decompresses
-> > > > > down to near start of RAM. In order for an initrd/initramfs to be
-> > > > > accessible, it needs to be placed within the first ~768MB of RAM.
-> > > > > The initrd loader built into the kernel EFI stub restricts this down
-> > to
-> > > > > 512MB for simplicity - so enable the same restriction in grub.
-> > > > >
-> > > > > For arm64, the requirement is within a 1GB aligned 32GB window also
-> > > > > covering the (runtime) kernel image. Since the EFI stub loader itself
-> > > > > will attempt to relocate to near start of RAM, force initrd to be
-> > loaded
-> > > > > completely within the first 32GB of RAM.
-> > > > >
-> > > > > Signed-off-by: Leif Lindholm <leif.lindholm@linaro.org>
-> > > > > ---
-> > > > >  grub-core/loader/arm64/linux.c | 39
-> > > > ++++++++++++++++++++++++++++++++++++++-
-> > > > >  1 file changed, 38 insertions(+), 1 deletion(-)
-> > > > >
-> > > > > diff --git a/grub-core/loader/arm64/linux.c
-> > > > b/grub-core/loader/arm64/linux.c
-> > > > > index 8cd44230d..7e989c2b9 100644
-> > > > > --- a/grub-core/loader/arm64/linux.c
-> > > > > +++ b/grub-core/loader/arm64/linux.c
-> > > > > @@ -35,6 +35,23 @@
-> > > > >
-> > > > >  GRUB_MOD_LICENSE ("GPLv3+");
-> > > > >
-> > > > > +/*
-> > > > > + * As per linux/Documentation/arm/Booting
-> > > > > + * ARM initrd needs to be covered by kernel linear mapping,
-> > > > > + * so place it in the first 512MB of DRAM.
-> > > > > + *
-> > > > > + * As per linux/Documentation/arm64/booting.txt
-> > > > > + * ARM64 initrd needs to be contained entirely within a 1GB aligned
-> > > > window
-> > > > > + * of up to 32GB of size that covers the kernel image as well.
-> > > > > + * Since the EFI stub loader will attempt to load the kernel near
-> > start
-> > > > of
-> > > > > + * RAM, place the buffer in the first 32GB of RAM.
-> > > > > + */
-> > > > > +#ifdef __arm__
-> > > > > +#define INITRD_MAX_ADDRESS_OFFSET (512U * 1024 * 1024)
-> > > > > +#else /* __aarch64__ */
-> > > > > +#define INITRD_MAX_ADDRESS_OFFSET (32ULL * 1024 * 1024 * 1024)
-> > > > > +#endif
-> > > > > +
-> > > > >  static grub_dl_t my_mod;
-> > > > >  static int loaded;
-> > > > >
-> > > > > @@ -194,6 +211,25 @@ grub_linux_unload (void)
-> > > > >    return GRUB_ERR_NONE;
-> > > > >  }
-> > > > >
-> > > > > +/*
-> > > > > + * This function returns a pointer to a legally allocated initrd
-> > buffer,
-> > > > > + * or NULL if unsuccessful
-> > > > > + */
-> > > > > +static void *
-> > > > > +allocate_initrd_mem (int initrd_pages)
-> > > > > +{
-> > > > > +  grub_addr_t max_addr;
-> > > > > +
-> > > > > +  if (grub_efi_get_dram_base (&max_addr) != GRUB_ERR_NONE)
-> > > > > +    return NULL;
-> > > > > +
-> > > > > +  max_addr += INITRD_MAX_ADDRESS_OFFSET - 1;
-> > > >
-> > > > I do not understand this. Why do not pass simply
-> > INITRD_MAX_ADDRESS_OFFSET
-> > > > instead of max_addr to grub_efi_allocate_pages_real()?
-> > > >
-> > > On ARM it's common for RAM to start at address different from 0
+On Thu, Jul 27, 2017 at 04:27:26PM +0200, Daniel Kiper wrote:
+> On Mon, Jun 12, 2017 at 03:53:35PM +0100, Leif Lindholm wrote:
+> > Since ARM platforms do not have a common memory map, add a helper
+> > function that finds the lowest address region with the EFI_MEMORY_WB
+> > attribute set in the UEFI memory map.
 > >
-> > OK, but, AIUI we have to load initrd no higher than
-> > INITRD_MAX_ADDRESS_OFFSET.
-> > So, we do not care where the region starts. We care where region ends.
-> > Am I missing something?
+> > Required for the arm/arm64 linux loader to restrict the initrd
+> > location to where it will be accessible by the kernel at runtime.
 > >
-> The limit is relative to the start of RAM.
+> > Signed-off-by: Leif Lindholm <leif.lindholm@linaro.org>
+> > ---
+> >  grub-core/kern/efi/mm.c | 42 ++++++++++++++++++++++++++++++++++++++++++
+> >  include/grub/efi/efi.h  |  1 +
+> >  2 files changed, 43 insertions(+)
+> >
+> > diff --git a/grub-core/kern/efi/mm.c b/grub-core/kern/efi/mm.c
+> > index 20a47aaf5..460a4b763 100644
+> > --- a/grub-core/kern/efi/mm.c
+> > +++ b/grub-core/kern/efi/mm.c
+> > @@ -525,3 +525,45 @@ grub_efi_mm_init (void)
+> >    grub_efi_free_pages ((grub_addr_t) memory_map,
+> >  		       2 * BYTES_TO_PAGES (MEMORY_MAP_SIZE));
+> >  }
+> > +
+> > +#if defined (__arm__) || defined (__aarch64__)
+> > +grub_err_t
+> > +grub_efi_get_dram_base(grub_addr_t *base_addr)
+> 
+> Please make this function more generic and get
+> attribute as an argument.
 
-OK, then it make sense. Thanks for clarification. I would just
-ask for a comment to avoid reader confusion.
+While I am normally a huge fan of making everything as generic as
+possible, this really is a very special case - and as far as I know,
+it is really only relevant to ARM/AArch64. I would expect other
+architectures to just have a static inline, return 0 in efi/memory.h,
+if we ended up merging even more Linux EFI stub loaders together.
 
-Daniel
+Or are you looking for some more multidimensional memory map lookup
+thing? If so, could you give me an example invocation to work
+against?
+
+> > +{
+> > +  grub_efi_memory_descriptor_t *memory_map;
+> > +  grub_efi_memory_descriptor_t *desc;
+> > +  grub_efi_uintn_t mmap_size;
+> > +  grub_efi_uintn_t desc_size;
+> > +
+> > +  mmap_size = (1 << GRUB_EFI_PAGE_SHIFT);
+> 
+> Could not you define GRUB_EFI_PAGE and use it here?
+
+Sure.
+
+> And why GRUB_EFI_PAGE_SHIFT and other stuff is defined
+> in include/grub/arm64/fdtload.h? It looks like generic
+> thing and should be in genric place too. Please fix it
+> if possible.
+
+Sure, I'll reorder that hunk (as you spotted in a later patch).
+
+> > +  while (1)
+> > +    {
+> > +      int ret;
+> > +
+> > +      memory_map = grub_malloc (mmap_size);
+> > +      if (! memory_map)
+> > +        return GRUB_ERR_OUT_OF_MEMORY;
+> > +      ret = grub_efi_get_memory_map (&mmap_size, memory_map, NULL,
+> > +				     &desc_size, NULL);
+> > +      if (ret > 0)
+> > +	break;
+> > +
+> > +      grub_free (memory_map);
+> > +      if (ret == 0)
+> > +	return GRUB_ERR_BUG;
+> > +
+> > +      mmap_size += (1 << GRUB_EFI_PAGE_SHIFT);
+> > +    }
+> 
+> Hmmm... This is not optimal. Please take a look at e.g.
+> grub_efi_finish_boot_services() how buffer for memory
+> map should be allocated.
+> 
+> And going further... Could you take a look at
+> grub_relocator_alloc_chunk_align() and
+> grub_relocator_alloc_chunk_addr(). Good example
+> is in grub-core/loader/multiboot_mbi2.c and
+> grub-core/loader/multiboot_elfxx.c. If you
+> use this machinery then there is a chance
+> that you do not duplicate code so much.
+
+Yeah, I can move the relevant bits from there to kern/efi/mm.c to
+start getting rid of the existing duplication.
+
+/
+    Leif
 
