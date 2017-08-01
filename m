@@ -1,37 +1,41 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1dcVsu-0008Ec-2o
-	for mharc-grub-devel@gnu.org; Tue, 01 Aug 2017 08:02:48 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:53125)
+	id 1dcVuZ-00009b-Qv
+	for mharc-grub-devel@gnu.org; Tue, 01 Aug 2017 08:04:31 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:53651)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1dcVsr-0008EF-FI
-	for grub-devel@gnu.org; Tue, 01 Aug 2017 08:02:46 -0400
+	(envelope-from <dkiper@net-space.pl>) id 1dcVuX-00009J-M4
+	for grub-devel@gnu.org; Tue, 01 Aug 2017 08:04:30 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1dcVsl-0006Sf-Rf
-	for grub-devel@gnu.org; Tue, 01 Aug 2017 08:02:45 -0400
-Received: from boksu.net-space.pl ([185.15.1.105]:33300)
+	(envelope-from <dkiper@net-space.pl>) id 1dcVuR-0007Hr-I8
+	for grub-devel@gnu.org; Tue, 01 Aug 2017 08:04:29 -0400
+Received: from boksu.net-space.pl ([185.15.1.105]:33317)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
-	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1dcVsl-0006RI-FC
-	for grub-devel@gnu.org; Tue, 01 Aug 2017 08:02:39 -0400
+	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1dcVuR-0007HC-5n
+	for grub-devel@gnu.org; Tue, 01 Aug 2017 08:04:23 -0400
 Received: (from localhost user: 'dkiper' uid#4000 fake: STDIN
 	(dkiper@boksu.net-space.pl)) by router-fw-old.local.net-space.pl
-	id S1799834AbdHAMCh (ORCPT <rfc822;grub-devel@gnu.org>);
-	Tue, 1 Aug 2017 14:02:37 +0200
-Date: Tue, 1 Aug 2017 14:02:37 +0200
+	id S1799842AbdHAMEU (ORCPT <rfc822;grub-devel@gnu.org>);
+	Tue, 1 Aug 2017 14:04:20 +0200
+Date: Tue, 1 Aug 2017 14:04:20 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
 To: Leif Lindholm <leif.lindholm@linaro.org>
-Cc: Daniel Kiper <dkiper@net-space.pl>, grub-devel@gnu.org,
-	ard.biesheuvel@linaro.org, lersek@redhat.com, agraf@suse.de,
-	kraxel@redhat.com
-Subject: Re: [PATCH 3/7] efi: move fdt helper library
-Message-ID: <20170801120237.GC1549@router-fw-old.local.net-space.pl>
+Cc: Daniel Kiper <dkiper@net-space.pl>, phcoder@gmail.com,
+	grub-devel@gnu.org, lersek@redhat.com, kraxel@redhat.com,
+	agraf@suse.de, ard.biesheuvel@linaro.org
+Subject: Re: [PATCH 6/7] efi: restrict arm/arm64 linux loader initrd placement
+Message-ID: <20170801120420.GD1549@router-fw-old.local.net-space.pl>
 References: <20170612145341.3351-1-leif.lindholm@linaro.org>
-	<20170612145341.3351-4-leif.lindholm@linaro.org>
-	<20170727145419.GE25491@router-fw-old.local.net-space.pl>
-	<20170728180842.GU1501@bivouac.eciton.net>
+	<20170612145341.3351-7-leif.lindholm@linaro.org>
+	<20170727151604.GH25491@router-fw-old.local.net-space.pl>
+	<CAEaD8JOiuQyeTcmPrwvHsh0UMSCBVSrjUp=NWm+w+KfuKBP2GQ@mail.gmail.com>
+	<20170727154019.GK25491@router-fw-old.local.net-space.pl>
+	<CAEaD8JOF79iuRitCmQ9nMHRPpVf-3ZBuMbwh=kYVzsZObaA2Ng@mail.gmail.com>
+	<20170727161242.GN25491@router-fw-old.local.net-space.pl>
+	<20170728184415.GX1501@bivouac.eciton.net>
 Mime-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20170728180842.GU1501@bivouac.eciton.net>
+In-Reply-To: <20170728184415.GX1501@bivouac.eciton.net>
 User-Agent: Mutt/1.3.28i
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 	[fuzzy]
@@ -47,77 +51,108 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 01 Aug 2017 12:02:46 -0000
+X-List-Received-Date: Tue, 01 Aug 2017 12:04:31 -0000
 
-On Fri, Jul 28, 2017 at 07:08:42PM +0100, Leif Lindholm wrote:
-> On Thu, Jul 27, 2017 at 04:54:19PM +0200, Daniel Kiper wrote:
-> > On Mon, Jun 12, 2017 at 03:53:37PM +0100, Leif Lindholm wrote:
-> > > There is nothing ARM64 (or even ARM) specific about the efi fdt helper
-> > > library, which is used for locating or overriding a firmware-provided
-> > > devicetree in a UEFI system - so move it to loader/efi for reuse.
+On Fri, Jul 28, 2017 at 07:44:15PM +0100, Leif Lindholm wrote:
+> On Thu, Jul 27, 2017 at 06:12:42PM +0200, Daniel Kiper wrote:
+> > On Thu, Jul 27, 2017 at 03:41:25PM +0000, Vladimir 'phcoder' Serbinenko wrote:
+> > > On Thu, Jul 27, 2017, 17:40 Daniel Kiper <dkiper@net-space.pl> wrote:
+> > > > On Thu, Jul 27, 2017 at 03:18:16PM +0000, Vladimir 'phcoder' Serbinenko
+> > > > wrote:
+> > > > > On Thu, Jul 27, 2017, 17:16 Daniel Kiper <dkiper@net-space.pl> wrote:
+> > > > > > On Mon, Jun 12, 2017 at 03:53:40PM +0100, Leif Lindholm wrote:
+> > > > > > > The 32-bit arm Linux kernel is built as a zImage, which
+> > > > self-decompresses
+> > > > > > > down to near start of RAM. In order for an initrd/initramfs to be
+> > > > > > > accessible, it needs to be placed within the first ~768MB of RAM.
+> > > > > > > The initrd loader built into the kernel EFI stub restricts this down
+> > > > to
+> > > > > > > 512MB for simplicity - so enable the same restriction in grub.
+> > > > > > >
+> > > > > > > For arm64, the requirement is within a 1GB aligned 32GB window also
+> > > > > > > covering the (runtime) kernel image. Since the EFI stub loader itself
+> > > > > > > will attempt to relocate to near start of RAM, force initrd to be
+> > > > loaded
+> > > > > > > completely within the first 32GB of RAM.
+> > > > > > >
+> > > > > > > Signed-off-by: Leif Lindholm <leif.lindholm@linaro.org>
+> > > > > > > ---
+> > > > > > >  grub-core/loader/arm64/linux.c | 39
+> > > > > > ++++++++++++++++++++++++++++++++++++++-
+> > > > > > >  1 file changed, 38 insertions(+), 1 deletion(-)
+> > > > > > >
+> > > > > > > diff --git a/grub-core/loader/arm64/linux.c
+> > > > > > b/grub-core/loader/arm64/linux.c
+> > > > > > > index 8cd44230d..7e989c2b9 100644
+> > > > > > > --- a/grub-core/loader/arm64/linux.c
+> > > > > > > +++ b/grub-core/loader/arm64/linux.c
+> > > > > > > @@ -35,6 +35,23 @@
+> > > > > > >
+> > > > > > >  GRUB_MOD_LICENSE ("GPLv3+");
+> > > > > > >
+> > > > > > > +/*
+> > > > > > > + * As per linux/Documentation/arm/Booting
+> > > > > > > + * ARM initrd needs to be covered by kernel linear mapping,
+> > > > > > > + * so place it in the first 512MB of DRAM.
+> > > > > > > + *
+> > > > > > > + * As per linux/Documentation/arm64/booting.txt
+> > > > > > > + * ARM64 initrd needs to be contained entirely within a 1GB aligned
+> > > > > > window
+> > > > > > > + * of up to 32GB of size that covers the kernel image as well.
+> > > > > > > + * Since the EFI stub loader will attempt to load the kernel near
+> > > > start
+> > > > > > of
+> > > > > > > + * RAM, place the buffer in the first 32GB of RAM.
+> > > > > > > + */
+> > > > > > > +#ifdef __arm__
+> > > > > > > +#define INITRD_MAX_ADDRESS_OFFSET (512U * 1024 * 1024)
+> > > > > > > +#else /* __aarch64__ */
+> > > > > > > +#define INITRD_MAX_ADDRESS_OFFSET (32ULL * 1024 * 1024 * 1024)
+> > > > > > > +#endif
+> > > > > > > +
+> > > > > > >  static grub_dl_t my_mod;
+> > > > > > >  static int loaded;
+> > > > > > >
+> > > > > > > @@ -194,6 +211,25 @@ grub_linux_unload (void)
+> > > > > > >    return GRUB_ERR_NONE;
+> > > > > > >  }
+> > > > > > >
+> > > > > > > +/*
+> > > > > > > + * This function returns a pointer to a legally allocated initrd
+> > > > buffer,
+> > > > > > > + * or NULL if unsuccessful
+> > > > > > > + */
+> > > > > > > +static void *
+> > > > > > > +allocate_initrd_mem (int initrd_pages)
+> > > > > > > +{
+> > > > > > > +  grub_addr_t max_addr;
+> > > > > > > +
+> > > > > > > +  if (grub_efi_get_dram_base (&max_addr) != GRUB_ERR_NONE)
+> > > > > > > +    return NULL;
+> > > > > > > +
+> > > > > > > +  max_addr += INITRD_MAX_ADDRESS_OFFSET - 1;
+> > > > > >
+> > > > > > I do not understand this. Why do not pass simply
+> > > > INITRD_MAX_ADDRESS_OFFSET
+> > > > > > instead of max_addr to grub_efi_allocate_pages_real()?
+> > > > > >
+> > > > > On ARM it's common for RAM to start at address different from 0
+> > > >
+> > > > OK, but, AIUI we have to load initrd no higher than
+> > > > INITRD_MAX_ADDRESS_OFFSET.
+> > > > So, we do not care where the region starts. We care where region ends.
+> > > > Am I missing something?
+> > > >
+> > > The limit is relative to the start of RAM.
 > >
-> > OK.
-> >
-> > > Move the fdtload.h include file to grub/efi
-> >
-> > This begs one patch...
+> > OK, then it make sense. Thanks for clarification. I would just
+> > ask for a comment to avoid reader confusion.
 >
-> Sure.
->
-> > > and move the EFI page size
-> > > definitions to grub/efi/memory.h. (These definitions refer strictly to
-> > > allocation operations, as opposed to translation granules.)
-> >
-> > Great! This is what I requested earlier. However, please put this in separate patch.
->
-> Sure.
->
-> > > ---
-> > >  grub-core/Makefile.core.def           | 2 +-
-> > >  grub-core/loader/arm64/linux.c        | 3 ++-
-> > >  grub-core/loader/arm64/xen_boot.c     | 3 ++-
-> > >  grub-core/loader/{arm64 => efi}/fdt.c | 3 ++-
-> > >  include/grub/{arm64 => efi}/fdtload.h | 3 ---
-> > >  include/grub/efi/memory.h             | 3 +++
-> > >  6 files changed, 10 insertions(+), 7 deletions(-)
-> > >  rename grub-core/loader/{arm64 => efi}/fdt.c (98%)
-> > >  rename include/grub/{arm64 => efi}/fdtload.h (89%)
-> > >
-> > > diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
-> > > index 1d86bd22e..a65c27f7f 100644
-> > > --- a/grub-core/Makefile.core.def
-> > > +++ b/grub-core/Makefile.core.def
-> > > @@ -1707,7 +1707,7 @@ module = {
-> > >
-> > >  module = {
-> > >    name = fdt;
-> > > -  arm64 = loader/arm64/fdt.c;
-> > > +  arm64 = loader/efi/fdt.c;
-> > >    common = lib/fdt.c;
-> > >    enable = fdt;
-> > >  };
-> > > diff --git a/grub-core/loader/arm64/linux.c b/grub-core/loader/arm64/linux.c
-> > > index 9519d2e4d..cac94d53d 100644
-> > > --- a/grub-core/loader/arm64/linux.c
-> > > +++ b/grub-core/loader/arm64/linux.c
-> > > @@ -26,8 +26,9 @@
-> > >  #include <grub/mm.h>
-> > >  #include <grub/types.h>
-> > >  #include <grub/cpu/linux.h>
-> > > -#include <grub/cpu/fdtload.h>
-> > >  #include <grub/efi/efi.h>
-> > > +#include <grub/efi/fdtload.h>
-> > > +#include <grub/efi/memory.h>
-> >
-> > Why do you shuffle and add headers?
->
-> The shuffling is to fit alphabetically sorted when moving from
-> cpu/fdtload.h to efi/fdtload.h.
->
-> The addition is because the EFI_PAGE_SHIFT & co moves from
-> cpu/fdtload.h into efi/memory.h.
+> Would moving this function next to the comment block this patch adds
+> to the top of the file be sufficient?
 
-OK, but say about this in commit message please.
+What if somebody adds another function before that one? So, please
+add a comment into the function body.
 
 Daniel
 
