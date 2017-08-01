@@ -1,70 +1,41 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1dbCvC-0002lW-8Z
-	for mharc-grub-devel@gnu.org; Fri, 28 Jul 2017 17:35:46 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:52658)
+	id 1dcVYc-0003nQ-RD
+	for mharc-grub-devel@gnu.org; Tue, 01 Aug 2017 07:41:51 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:46694)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1dbCv9-0002kf-7W
-	for grub-devel@gnu.org; Fri, 28 Jul 2017 17:35:45 -0400
+	(envelope-from <dkiper@net-space.pl>) id 1dcVYW-0003iL-5D
+	for grub-devel@gnu.org; Tue, 01 Aug 2017 07:41:49 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1dbCv8-00054i-CO
-	for grub-devel@gnu.org; Fri, 28 Jul 2017 17:35:43 -0400
-Received: from mail-wm0-x232.google.com ([2a00:1450:400c:c09::232]:33970)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <leif.lindholm@linaro.org>)
-	id 1dbCv8-00054B-2I
-	for grub-devel@gnu.org; Fri, 28 Jul 2017 17:35:42 -0400
-Received: by mail-wm0-x232.google.com with SMTP id t138so12455636wmt.1
-	for <grub-devel@gnu.org>; Fri, 28 Jul 2017 14:35:41 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linaro.org; s=google;
-	h=date:from:to:cc:subject:message-id:references:mime-version
-	:content-disposition:in-reply-to:user-agent;
-	bh=UjDEhyECRBvn6q767pvRyCUGYuqnVKpYpfsy+aAzHiU=;
-	b=GAPNrQBDUtOXAS7RbZ/qdY9ilbV7zAeL8ZkYj9L3fh6oe8Z5ZuVwlc/PyDgPQkJjAG
-	UZLqUYAt6a2GMo5rtD5vpLxdI88evg1duuEjogpdpzaScY0kBi5kq0Jll5z6cyQlIJPA
-	SSdd3lDtOutiCmizuJ/RtTiJEKWTGp2A7RhzM=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20161025;
-	h=x-gm-message-state:date:from:to:cc:subject:message-id:references
-	:mime-version:content-disposition:in-reply-to:user-agent;
-	bh=UjDEhyECRBvn6q767pvRyCUGYuqnVKpYpfsy+aAzHiU=;
-	b=S6V2t5hVCsNLJICxWsFBrG2NVDN/G2TXMBztUo3pwKDy/2IHJLT1+/5OFY7T2X/E2N
-	HrerOEB433M4gIpWyXFF6dgm/2A0vUTbq8ER6iUHu4iP6Ehv3gYUK2tgQuzJ5z0wzSfe
-	tAYYELybKYcbR710ZsAVQStndRlHOfpYg3nGXjA1rrNQMTYHnSDSU2wZ5g01Nx74RQQS
-	KR8GMAMqnr/54FUYxTxpZqLI+M+xLAZ5q9YrelhEif3AKyCDEnEPVCSZaHggRkXALns2
-	1kjnKulcYBs1sdrhTfO0Mdvu3in6T9HlmvQ6aIwrNuvpRwVOPLMnzPvIwVbyqvdxugK5
-	OkeA==
-X-Gm-Message-State: AIVw110XJ7Xxq4sKzq7r9YiICJHy7jgK3dSFhqgtjov653q9UIn5tyPQ
-	s8FU2f3SSeYdqvKqxm/rQw==
-X-Received: by 10.28.232.29 with SMTP id f29mr7078987wmh.55.1501277740706;
-	Fri, 28 Jul 2017 14:35:40 -0700 (PDT)
-Received: from bivouac.eciton.net (bivouac.eciton.net.
-	[2a00:1098:0:86:1000:23:0:2]) by smtp.gmail.com with ESMTPSA id
-	h192sm13155710wmd.15.2017.07.28.14.35.39
-	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Fri, 28 Jul 2017 14:35:40 -0700 (PDT)
-Date: Fri, 28 Jul 2017 22:35:38 +0100
-From: Leif Lindholm <leif.lindholm@linaro.org>
-To: Daniel Kiper <dkiper@net-space.pl>
-Cc: phcoder@gmail.com, grub-devel@gnu.org, lersek@redhat.com,
-	kraxel@redhat.com, agraf@suse.de, ard.biesheuvel@linaro.org
-Subject: Re: [PATCH 7/7] efi: change heap allocation type to
-	GRUB_EFI_LOADER_CODE
-Message-ID: <20170728213538.GY1501@bivouac.eciton.net>
+	(envelope-from <dkiper@net-space.pl>) id 1dcVYR-0003EF-D6
+	for grub-devel@gnu.org; Tue, 01 Aug 2017 07:41:44 -0400
+Received: from boksu.net-space.pl ([185.15.1.105]:33255)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
+	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1dcVYR-0003DD-0O
+	for grub-devel@gnu.org; Tue, 01 Aug 2017 07:41:39 -0400
+Received: (from localhost user: 'dkiper' uid#4000 fake: STDIN
+	(dkiper@boksu.net-space.pl)) by router-fw-old.local.net-space.pl
+	id S1799824AbdHALld (ORCPT <rfc822;grub-devel@gnu.org>);
+	Tue, 1 Aug 2017 13:41:33 +0200
+Date: Tue, 1 Aug 2017 13:41:33 +0200
+From: Daniel Kiper <dkiper@net-space.pl>
+To: Leif Lindholm <leif.lindholm@linaro.org>
+Cc: Daniel Kiper <dkiper@net-space.pl>, grub-devel@gnu.org,
+	ard.biesheuvel@linaro.org, lersek@redhat.com, agraf@suse.de,
+	kraxel@redhat.com
+Subject: Re: [PATCH 1/7] efi: add grub_efi_get_dram_base() function for arm*
+Message-ID: <20170801114133.GA1549@router-fw-old.local.net-space.pl>
 References: <20170612145341.3351-1-leif.lindholm@linaro.org>
-	<20170612145341.3351-8-leif.lindholm@linaro.org>
-	<20170727152936.GI25491@router-fw-old.local.net-space.pl>
-	<CAEaD8JP3G-P0oEmJJTcdD=xWSvZ0goURujqTDVaNvEAjNhpDnQ@mail.gmail.com>
-	<20170727154427.GL25491@router-fw-old.local.net-space.pl>
-	<CAEaD8JOzuf2J6m8=q5xLU-S+ik06wjsWXY0ZTKTftv4WmH7JEA@mail.gmail.com>
-	<20170727160618.GM25491@router-fw-old.local.net-space.pl>
-MIME-Version: 1.0
+	<20170612145341.3351-2-leif.lindholm@linaro.org>
+	<20170727142726.GC25491@router-fw-old.local.net-space.pl>
+	<20170728173822.GS1501@bivouac.eciton.net>
+Mime-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20170727160618.GM25491@router-fw-old.local.net-space.pl>
-User-Agent: Mutt/1.5.23 (2014-03-12)
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 2a00:1450:400c:c09::232
+In-Reply-To: <20170728173822.GS1501@bivouac.eciton.net>
+User-Agent: Mutt/1.3.28i
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+	[fuzzy]
+X-Received-From: 185.15.1.105
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -76,43 +47,51 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 28 Jul 2017 21:35:45 -0000
+X-List-Received-Date: Tue, 01 Aug 2017 11:41:50 -0000
 
-On Thu, Jul 27, 2017 at 06:06:18PM +0200, Daniel Kiper wrote:
-> > > > > > diff --git a/grub-core/kern/efi/mm.c b/grub-core/kern/efi/mm.c
-> > > > > > index 7b1763bc5..f27a48e68 100644
-> > > > > > --- a/grub-core/kern/efi/mm.c
-> > > > > > +++ b/grub-core/kern/efi/mm.c
-> > > > > > @@ -404,7 +404,9 @@ add_memory_regions (grub_efi_memory_descriptor_t
-> > > > > *memory_map,
-> > > > > >         pages = required_pages;
-> > > > > >       }
-> > > > > >
-> > > > > > -      addr = grub_efi_allocate_pages (start, pages);
-> > > > > > +      addr = grub_efi_allocate_pages_real (start, pages,
-> > > > > > +                                        GRUB_EFI_ALLOCATE_ADDRESS,
-> > > > > > +                                        GRUB_EFI_LOADER_CODE);
-> > > > >
-> > > > > Is it really needed? Is any module exectued in place or does it contain
-> > > > > code ready to run out of the box?
-> > > > >
-> > > > All the modules are loaded to heap
+On Fri, Jul 28, 2017 at 06:38:22PM +0100, Leif Lindholm wrote:
+> On Thu, Jul 27, 2017 at 04:27:26PM +0200, Daniel Kiper wrote:
+> > On Mon, Jun 12, 2017 at 03:53:35PM +0100, Leif Lindholm wrote:
+> > > Since ARM platforms do not have a common memory map, add a helper
+> > > function that finds the lowest address region with the EFI_MEMORY_WB
+> > > attribute set in the UEFI memory map.
 > > >
-> > > I do not see why modules have to be loaded into memory region with
-> > > GRUB_EFI_LOADER_CODE type.
+> > > Required for the arm/arm64 linux loader to restrict the initrd
+> > > location to where it will be accessible by the kernel at runtime.
+> > >
+> > > Signed-off-by: Leif Lindholm <leif.lindholm@linaro.org>
+> > > ---
+> > >  grub-core/kern/efi/mm.c | 42 ++++++++++++++++++++++++++++++++++++++++++
+> > >  include/grub/efi/efi.h  |  1 +
+> > >  2 files changed, 43 insertions(+)
+> > >
+> > > diff --git a/grub-core/kern/efi/mm.c b/grub-core/kern/efi/mm.c
+> > > index 20a47aaf5..460a4b763 100644
+> > > --- a/grub-core/kern/efi/mm.c
+> > > +++ b/grub-core/kern/efi/mm.c
+> > > @@ -525,3 +525,45 @@ grub_efi_mm_init (void)
+> > >    grub_efi_free_pages ((grub_addr_t) memory_map,
+> > >  		       2 * BYTES_TO_PAGES (MEMORY_MAP_SIZE));
+> > >  }
+> > > +
+> > > +#if defined (__arm__) || defined (__aarch64__)
+> > > +grub_err_t
+> > > +grub_efi_get_dram_base(grub_addr_t *base_addr)
 > >
-> > He means grub modules not initrd or multiboot modules
-> 
-> Ahhh... Right, then it should be correct. Though I would double
-> check it applies to GRUB2 modules only.
+> > Please make this function more generic and get
+> > attribute as an argument.
+>
+> While I am normally a huge fan of making everything as generic as
+> possible, this really is a very special case - and as far as I know,
+> it is really only relevant to ARM/AArch64. I would expect other
+> architectures to just have a static inline, return 0 in efi/memory.h,
+> if we ended up merging even more Linux EFI stub loaders together.
+>
+> Or are you looking for some more multidimensional memory map lookup
+> thing? If so, could you give me an example invocation to work
+> against?
 
-It applies to any executable code running until an operating system
-takes over.
+OK, let's leave it as is. Just change function name to grub_efi_get_ram_base().
 
-Don't get me wrong - this is more of a workaround than a fix for the
-grub module loading. But properly separating code/data and ro/rw
-regions is a much more invasive change which deserves more discussion.
-
-/
-    Leif
+Daniel
 
