@@ -1,55 +1,59 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1dcXYw-0005g4-9n
-	for mharc-grub-devel@gnu.org; Tue, 01 Aug 2017 09:50:18 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:57448)
+	id 1dcsT3-0008Mt-H9
+	for mharc-grub-devel@gnu.org; Wed, 02 Aug 2017 08:09:37 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:40101)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <f.dehghan96@gmail.com>) id 1dcW4y-0002oq-3O
-	for grub-devel@gnu.org; Tue, 01 Aug 2017 08:15:17 -0400
+	(envelope-from <f.dehghan@aut.ac.ir>) id 1dcowC-0000ry-8j
+	for grub-devel@gnu.org; Wed, 02 Aug 2017 04:23:29 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <f.dehghan96@gmail.com>) id 1dcW4x-0007ve-8A
-	for grub-devel@gnu.org; Tue, 01 Aug 2017 08:15:16 -0400
-Received: from mail-ua0-x22f.google.com ([2607:f8b0:400c:c08::22f]:35342)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <f.dehghan96@gmail.com>)
-	id 1dcW4x-0007us-3m
-	for grub-devel@gnu.org; Tue, 01 Aug 2017 08:15:15 -0400
-Received: by mail-ua0-x22f.google.com with SMTP id d29so6029261uai.2
-	for <grub-devel@gnu.org>; Tue, 01 Aug 2017 05:15:13 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
-	h=mime-version:from:date:message-id:subject:to;
-	bh=leUx90RKf9sX2a04gi+ZULv/W0+IsYhb43HqR/PgoJQ=;
-	b=ApMcOxcDHJ2ehJ5zHgPVSxQf7p1CbkNmlHoqRKsPE2SrMtaN+mAGkDCLW5K5Lb2cVx
-	oIDuy/1RfkIREH2fz8v3elDJet1WX5Avm3BvQgBia4BcyTsVQnV2/yIsZ/s4P86n+DH5
-	1ZvhKxH8DNioz0NVInq+KU6RTBc7hZUzx1SAYOXBFN0EDqA2W8Pj8GQW42NiDnXQWlgD
-	M/t5Ow2GVkm3s2x8enb4zL5td/izN9w3NEP1ThI8J1zuFMXB1Wzr2jAxbkvnVaq38CV8
-	9UFzCrM8lGRUo5Gs0Z9y3GK965HFOvBFJ238zreb/AtwYVbQfuzTilcmfX6lykwnJvnn
-	/SEA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20161025;
-	h=x-gm-message-state:mime-version:from:date:message-id:subject:to;
-	bh=leUx90RKf9sX2a04gi+ZULv/W0+IsYhb43HqR/PgoJQ=;
-	b=Piog7wFwf7eVJ1E5hYL//DnAxKbBoKL9z6JlU9ZLV4bNF1sApfIxumohMXRCfWKNQ8
-	6/SfOtotWVw9ja0oNN96tOGVzlIEe5VdlYHKAduGgiGg3jHQMDXwgaSqOZZP+eHOXGUL
-	cd4tM9MWvHjOPLrGQAThK39sJen6roFP+fvEdYLsd7JUTPoiihZoJn2NRLo37SPbZGFy
-	8mVEFr6ZySJBL+yNkiMy38gY40b7fF0zx/J34yuBzof9Zp61TyM0/adXcUFJsWWMBKps
-	R+DFpDc97pf2t3AnFws3MFz/JMt1RFR1JXcGLRYXhyuspAaGeRHQriAsNo3rHPAq9sK0
-	urSQ==
-X-Gm-Message-State: AIVw111GQbmLYkTlAAEUrFjnW8gGKZwRe3izf/HVzCKlv/CE/F2h9D53
-	RSRTEPuLTgiwTEMXgmjuhkL8NN7OJZuS
-X-Received: by 10.176.74.133 with SMTP id s5mr14255216uae.172.1501589712704;
-	Tue, 01 Aug 2017 05:15:12 -0700 (PDT)
-MIME-Version: 1.0
-Received: by 10.176.85.83 with HTTP; Tue, 1 Aug 2017 05:15:12 -0700 (PDT)
-From: faezeh dehghan <f.dehghan96@gmail.com>
-Date: Tue, 1 Aug 2017 16:45:12 +0430
-Message-ID: <CAHc9PUSCUrWi2OTa1YFRq4nFkATHcMfoGeP8rvvugHUYseTbug@mail.gmail.com>
-Subject: grub installer question
+	(envelope-from <f.dehghan@aut.ac.ir>) id 1dcow7-0002DE-6r
+	for grub-devel@gnu.org; Wed, 02 Aug 2017 04:23:28 -0400
+Received: from outgoing.aut.ac.ir ([194.225.34.16]:40345 helo=asg.aut.ac.ir)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <f.dehghan@aut.ac.ir>) id 1dcow6-0002AT-M4
+	for grub-devel@gnu.org; Wed, 02 Aug 2017 04:23:23 -0400
+Received: from [192.168.1.55] (port=35994 helo=mail.aut.ac.ir)
+	by asg.aut.ac.ir with esmtp (Exim 4.82_1-5b7a7c0-XX)
+	(envelope-from <f.dehghan@aut.ac.ir>) id 1dcovx-00023q-2g
+	for grub-devel@gnu.org; Wed, 02 Aug 2017 12:53:13 +0430
+Received: from mail-1.aut.ac.ir (192.168.1.40) by mail.aut.ac.ir (Axigen)
+	with (AES128-GCM-SHA256 encrypted) ESMTPS id 3EAA18;
+	Wed, 2 Aug 2017 12:47:25 +0430
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by mail-1.aut.ac.ir (Postfix) with ESMTP id 2BEB9104296
+	for <grub-devel@gnu.org>; Wed,  2 Aug 2017 13:16:34 +0430 (+0430)
+X-CTCH-RefID: str=0001.0A0C0205.59818BF1.023C, ss=1, re=0.000, recu=0.000,
+	reip=0.000, cl=1, cld=1, fgs=0
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=aut.ac.ir; s=chmail;
+	t=1501663594; bh=DW6Z1pJDjz4bg0qdrZd/+DIgckMjYbWSbtDIsmFx9sI=;
+	h=Date:From:To:Subject;
+	b=QYt/0Tw1LPCzbVg8tVmyPTjow/+zm/3Eyd6TAPdljWbO53tjbXknm87ht3vKAw40q
+	A8aN7BvF1J/Y5GkIkYRYiYBHr+8P05SWHgrtQUTdc1ozFjEkUf/7ZOlKe1z6ANrZUy
+	gi7uRxbKf+PLKN4fZ2AK/qCFo1Ofmbbsj+uG7J8Y=
+X-Virus-Scanned: amavisd-new at aut.ac.ir
+Received: from mail-1.aut.ac.ir ([127.0.0.1])
+	by localhost (mail-1.aut.ac.ir [127.0.0.1]) (amavisd-new, port 10024)
+	with ESMTP id ssd51q7VoKcl for <grub-devel@gnu.org>;
+	Wed,  2 Aug 2017 13:16:33 +0430 (+0430)
+Received: from mail-1.aut.ac.ir (mail-1.aut.ac.ir [192.168.1.40])
+	by mail-1.aut.ac.ir (Postfix) with ESMTP id C4A6D10032A
+	for <grub-devel@gnu.org>; Wed,  2 Aug 2017 13:16:32 +0430 (+0430)
+Date: Wed, 2 Aug 2017 13:16:32 +0430 (IRDT)
+From: f.dehghan@aut.ac.ir
 To: grub-devel@gnu.org
-Content-Type: multipart/alternative; boundary="f403045f90586c99480555b01922"
+Message-ID: <442236060.25770.1501663592278.JavaMail.Chmail@mail-1.aut.ac.ir>
+Subject: grub installer question
+MIME-Version: 1.0
+Content-Type: multipart/alternative; 
+	boundary="----=_Part_25769_1986515767.1501663592277"
+X-Originating-IP: [5.112.149.103]
+X-Mailer: Chmail 6.0.9_GA_2686 (Mozilla/5.0 (Windows NT 6.3; Win64; x64)
+	AppleWebKit/537.36 (KHTML,
+	like Gecko) Chrome/59.0.3071.115 Safari/537.36)
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 2607:f8b0:400c:c08::22f
-X-Mailman-Approved-At: Tue, 01 Aug 2017 09:50:16 -0400
+X-Received-From: 194.225.34.16
+X-Mailman-Approved-At: Wed, 02 Aug 2017 08:09:35 -0400
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -61,34 +65,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 01 Aug 2017 12:15:17 -0000
+X-List-Received-Date: Wed, 02 Aug 2017 08:23:29 -0000
 
---f403045f90586c99480555b01922
-Content-Type: text/plain; charset="UTF-8"
+------=_Part_25769_1986515767.1501663592277
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 7bit
 
-Hi
-I am a newie in grub and kernel development. I want to change the grub
-package (grub-installer(1.117+deb8u1)) and source so that it install
-modules like LVM instead of making modules and load them in grub shell
-after install. Is there any way of doing this ? I am so confused about the
-package modules and Makefiles and can't trace them .
+Hi 
+
+I am a newie in grub and kernel development. I want to change the grub package (grub-installer(1.117+deb8u1)) and source so that it install modules like LVM instead of making modules and load them in grub shell after install. Is there any way of doing this ? I am so confused about the package modules and Makefiles and can&#39;t trace them .
+
 Thanks for your attention  :D
 
---f403045f90586c99480555b01922
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+-- 
+This email was Anti Virus checked by  Security Gateway.
 
-<div dir=3D"ltr"><div class=3D"gmail_default" style=3D"font-family:&quot;ar=
-ial black&quot;,sans-serif;font-size:large;color:rgb(103,78,167)">Hi=C2=A0<=
-/div><div class=3D"gmail_default" style=3D"font-family:&quot;arial black&qu=
-ot;,sans-serif;font-size:large;color:rgb(103,78,167)">I am a newie in grub =
-and kernel development. I want to change the grub package (grub-installer(1=
-.117+deb8u1)) and source so that it install modules like LVM instead of mak=
-ing modules and load them in grub shell after install. Is there any way of =
-doing this ? I am so confused about the package modules and Makefiles and c=
-an&#39;t trace them .</div><div class=3D"gmail_default" style=3D"font-famil=
-y:&quot;arial black&quot;,sans-serif;font-size:large;color:rgb(103,78,167)"=
->Thanks for your attention =C2=A0:D</div></div>
+------=_Part_25769_1986515767.1501663592277
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: 7bit
 
---f403045f90586c99480555b01922--
+<html><head><style>body{height:100%;color:#000000;font-size:12pt;font-family:Times New Roman;}</style></head><body><p>Hi&nbsp;</p>
+
+<p>I am a newie in grub and kernel development. I want to change the grub package (grub-installer(1.117+deb8u1)) and source so that it install modules like LVM instead of making modules and load them in grub shell after install. Is there any way of doing this ? I am so confused about the package modules and Makefiles and can&#39;t trace them .</p>
+
+<p>Thanks for your attention &nbsp;:D</p>
+</body></html><pre>
+-- 
+This email was Anti Virus checked by  Security Gateway.</pre>
+
+------=_Part_25769_1986515767.1501663592277--
 
